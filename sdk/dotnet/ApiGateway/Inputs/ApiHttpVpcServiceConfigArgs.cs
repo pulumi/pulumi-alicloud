@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.ApiGateway.Inputs
         public Input<string>? AoneName { get; set; }
 
         /// <summary>
-        /// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        /// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         /// </summary>
         [Input("contentTypeCategory")]
         public Input<string>? ContentTypeCategory { get; set; }

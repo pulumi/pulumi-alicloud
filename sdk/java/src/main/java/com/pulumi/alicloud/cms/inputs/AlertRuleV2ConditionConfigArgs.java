@@ -9,9 +9,11 @@ import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigExpressEscalatio
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigPrometheusArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigSimpleEscalationArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigThresholdListArgs;
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigTriggerArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
@@ -24,6 +26,21 @@ import javax.annotation.Nullable;
 public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final AlertRuleV2ConditionConfigArgs Empty = new AlertRuleV2ConditionConfigArgs();
+
+    /**
+     * Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+     * 
+     */
+    @Import(name="absDeviation")
+    private @Nullable Output<Double> absDeviation;
+
+    /**
+     * @return Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+     * 
+     */
+    public Optional<Output<Double>> absDeviation() {
+        return Optional.ofNullable(this.absDeviation);
+    }
 
     /**
      * Aggregation Function
@@ -41,14 +58,44 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+     * Consecutive trigger count for `SLS_MULTI_CONDITION`.
+     * 
+     */
+    @Import(name="alertCount")
+    private @Nullable Output<Integer> alertCount;
+
+    /**
+     * @return Consecutive trigger count for `SLS_MULTI_CONDITION`.
+     * 
+     */
+    public Optional<Output<Integer>> alertCount() {
+        return Optional.ofNullable(this.alertCount);
+    }
+
+    /**
+     * Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+     * 
+     */
+    @Import(name="baselinePeriod")
+    private @Nullable Output<String> baselinePeriod;
+
+    /**
+     * @return Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+     * 
+     */
+    public Optional<Output<String>> baselinePeriod() {
+        return Optional.ofNullable(this.baselinePeriod);
+    }
+
+    /**
+     * Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
      * 
      */
     @Import(name="compareLists")
     private @Nullable Output<List<AlertRuleV2ConditionConfigCompareListArgs>> compareLists;
 
     /**
-     * @return Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+     * @return Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2ConditionConfigCompareListArgs>>> compareLists() {
@@ -56,29 +103,59 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+     * The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
      * 
      */
-    @Import(name="compositeEscalations")
-    private @Nullable Output<List<AlertRuleV2ConditionConfigCompositeEscalationArgs>> compositeEscalations;
+    @Import(name="compositeEscalation")
+    private @Nullable Output<AlertRuleV2ConditionConfigCompositeEscalationArgs> compositeEscalation;
 
     /**
-     * @return The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+     * @return The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
      * 
      */
-    public Optional<Output<List<AlertRuleV2ConditionConfigCompositeEscalationArgs>>> compositeEscalations() {
-        return Optional.ofNullable(this.compositeEscalations);
+    public Optional<Output<AlertRuleV2ConditionConfigCompositeEscalationArgs>> compositeEscalation() {
+        return Optional.ofNullable(this.compositeEscalation);
     }
 
     /**
-     * Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+     * Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+     * 
+     */
+    @Import(name="countOperator")
+    private @Nullable Output<String> countOperator;
+
+    /**
+     * @return Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+     * 
+     */
+    public Optional<Output<String>> countOperator() {
+        return Optional.ofNullable(this.countOperator);
+    }
+
+    /**
+     * Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+     * 
+     */
+    @Import(name="countThreshold")
+    private @Nullable Output<Integer> countThreshold;
+
+    /**
+     * @return Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+     * 
+     */
+    public Optional<Output<Integer>> countThreshold() {
+        return Optional.ofNullable(this.countThreshold);
+    }
+
+    /**
+     * Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
      * 
      */
     @Import(name="durationSecs")
     private @Nullable Output<Integer> durationSecs;
 
     /**
-     * @return Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+     * @return Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
      * 
      */
     public Optional<Output<Integer>> durationSecs() {
@@ -86,14 +163,29 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+     * Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+     * 
+     */
+    @Import(name="enableSeveritySuppression")
+    private @Nullable Output<Boolean> enableSeveritySuppression;
+
+    /**
+     * @return Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+     * 
+     */
+    public Optional<Output<Boolean>> enableSeveritySuppression() {
+        return Optional.ofNullable(this.enableSeveritySuppression);
+    }
+
+    /**
+     * The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
      * 
      */
     @Import(name="escalationType")
     private @Nullable Output<String> escalationType;
 
     /**
-     * @return The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+     * @return The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
      * 
      */
     public Optional<Output<String>> escalationType() {
@@ -101,14 +193,14 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+     * Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
      * 
      */
     @Import(name="expressEscalations")
     private @Nullable Output<List<AlertRuleV2ConditionConfigExpressEscalationArgs>> expressEscalations;
 
     /**
-     * @return Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+     * @return Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2ConditionConfigExpressEscalationArgs>>> expressEscalations() {
@@ -116,14 +208,14 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+     * The original V1 condition JSON string returned when `type = &#34;UNKNOWN_CONDITION&#34;` and parsing fails.
      * 
      */
     @Import(name="legacyRaw")
     private @Nullable Output<String> legacyRaw;
 
     /**
-     * @return The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+     * @return The original V1 condition JSON string returned when `type = &#34;UNKNOWN_CONDITION&#34;` and parsing fails.
      * 
      */
     public Optional<Output<String>> legacyRaw() {
@@ -131,14 +223,14 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+     * Returned when `type = &#34;UNKNOWN_CONDITION&#34;`, indicating that this rule cannot be edited through the new API.
      * 
      */
     @Import(name="legacyType")
     private @Nullable Output<String> legacyType;
 
     /**
-     * @return Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+     * @return Returned when `type = &#34;UNKNOWN_CONDITION&#34;`, indicating that this rule cannot be edited through the new API.
      * 
      */
     public Optional<Output<String>> legacyType() {
@@ -146,14 +238,149 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * No-data processing policy (type=CLOUD_MONITORING)
+     * Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+     * 
+     */
+    @Import(name="matchField")
+    private @Nullable Output<String> matchField;
+
+    /**
+     * @return Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+     * 
+     */
+    public Optional<Output<String>> matchField() {
+        return Optional.ofNullable(this.matchField);
+    }
+
+    /**
+     * Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+     * 
+     */
+    @Import(name="matchOperator")
+    private @Nullable Output<String> matchOperator;
+
+    /**
+     * @return Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+     * 
+     */
+    public Optional<Output<String>> matchOperator() {
+        return Optional.ofNullable(this.matchOperator);
+    }
+
+    /**
+     * Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+     * 
+     */
+    @Import(name="matchValue")
+    private @Nullable Output<String> matchValue;
+
+    /**
+     * @return Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+     * 
+     */
+    public Optional<Output<String>> matchValue() {
+        return Optional.ofNullable(this.matchValue);
+    }
+
+    /**
+     * Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+     * 
+     */
+    @Import(name="max")
+    private @Nullable Output<Double> max;
+
+    /**
+     * @return Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+     * 
+     */
+    public Optional<Output<Double>> max() {
+        return Optional.ofNullable(this.max);
+    }
+
+    /**
+     * Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+     * 
+     */
+    @Import(name="min")
+    private @Nullable Output<Double> min;
+
+    /**
+     * @return Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+     * 
+     */
+    public Optional<Output<Double>> min() {
+        return Optional.ofNullable(this.min);
+    }
+
+    /**
+     * No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+     * 
+     */
+    @Import(name="noDataAlertLevel")
+    private @Nullable Output<String> noDataAlertLevel;
+
+    /**
+     * @return No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+     * 
+     */
+    public Optional<Output<String>> noDataAlertLevel() {
+        return Optional.ofNullable(this.noDataAlertLevel);
+    }
+
+    /**
+     * No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = &#34;NO_DATA_TO_ALERT&#34;` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+     * 
+     */
+    @Import(name="noDataAlertSeverity")
+    private @Nullable Output<String> noDataAlertSeverity;
+
+    /**
+     * @return No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = &#34;NO_DATA_TO_ALERT&#34;` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+     * 
+     */
+    public Optional<Output<String>> noDataAlertSeverity() {
+        return Optional.ofNullable(this.noDataAlertSeverity);
+    }
+
+    /**
+     * Value appended when an APM simple or composite condition uses `noDataPolicy = &#34;APPEND_VALUE&#34;`. Explicit zero is supported.
+     * 
+     */
+    @Import(name="noDataAppendValue")
+    private @Nullable Output<Double> noDataAppendValue;
+
+    /**
+     * @return Value appended when an APM simple or composite condition uses `noDataPolicy = &#34;APPEND_VALUE&#34;`. Explicit zero is supported.
+     * 
+     */
+    public Optional<Output<Double>> noDataAppendValue() {
+        return Optional.ofNullable(this.noDataAppendValue);
+    }
+
+    /**
+     * Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+     * 
+     */
+    @Import(name="noDataDurationSecs")
+    private @Nullable Output<Integer> noDataDurationSecs;
+
+    /**
+     * @return Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+     * 
+     */
+    public Optional<Output<Integer>> noDataDurationSecs() {
+        return Optional.ofNullable(this.noDataDurationSecs);
+    }
+
+    /**
+     * No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
      * 
      */
     @Import(name="noDataPolicy")
     private @Nullable Output<String> noDataPolicy;
 
     /**
-     * @return No-data processing policy (type=CLOUD_MONITORING)
+     * @return No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
      * 
      */
     public Optional<Output<String>> noDataPolicy() {
@@ -161,14 +388,14 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Comparison Operator
+     * Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
      * 
      */
     @Import(name="operator")
     private @Nullable Output<String> operator;
 
     /**
-     * @return Comparison Operator
+     * @return Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
      * 
      */
     public Optional<Output<String>> operator() {
@@ -176,14 +403,14 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+     * The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
      * 
      */
     @Import(name="prometheuses")
     private @Nullable Output<List<AlertRuleV2ConditionConfigPrometheusArgs>> prometheuses;
 
     /**
-     * @return The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+     * @return The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2ConditionConfigPrometheusArgs>>> prometheuses() {
@@ -191,14 +418,14 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The logical relationship between multiple metrics
+     * The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
      * 
      */
     @Import(name="relation")
     private @Nullable Output<String> relation;
 
     /**
-     * @return The logical relationship between multiple metrics
+     * @return The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
      * 
      */
     public Optional<Output<String>> relation() {
@@ -206,14 +433,29 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+     * 
+     */
+    @Import(name="sensitivity")
+    private @Nullable Output<String> sensitivity;
+
+    /**
+     * @return Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+     * 
+     */
+    public Optional<Output<String>> sensitivity() {
+        return Optional.ofNullable(this.sensitivity);
+    }
+
+    /**
+     * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -221,29 +463,29 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+     * Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
      * 
      */
-    @Import(name="simpleEscalations")
-    private @Nullable Output<List<AlertRuleV2ConditionConfigSimpleEscalationArgs>> simpleEscalations;
+    @Import(name="simpleEscalation")
+    private @Nullable Output<AlertRuleV2ConditionConfigSimpleEscalationArgs> simpleEscalation;
 
     /**
-     * @return Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+     * @return Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
      * 
      */
-    public Optional<Output<List<AlertRuleV2ConditionConfigSimpleEscalationArgs>>> simpleEscalations() {
-        return Optional.ofNullable(this.simpleEscalations);
+    public Optional<Output<AlertRuleV2ConditionConfigSimpleEscalationArgs>> simpleEscalation() {
+        return Optional.ofNullable(this.simpleEscalation);
     }
 
     /**
-     * Threshold
+     * Threshold.
      * 
      */
     @Import(name="threshold")
     private @Nullable Output<Double> threshold;
 
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<Output<Double>> threshold() {
@@ -251,14 +493,14 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+     * Multi-threshold list for APM simple conditions. See `thresholdList` below.
      * 
      */
     @Import(name="thresholdLists")
     private @Nullable Output<List<AlertRuleV2ConditionConfigThresholdListArgs>> thresholdLists;
 
     /**
-     * @return Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+     * @return Multi-threshold list for APM simple conditions. See `thresholdList` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2ConditionConfigThresholdListArgs>>> thresholdLists() {
@@ -266,14 +508,29 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+     * Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = &#34;SIMPLE&#34;` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+     * 
+     */
+    @Import(name="triggers")
+    private @Nullable Output<List<AlertRuleV2ConditionConfigTriggerArgs>> triggers;
+
+    /**
+     * @return Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = &#34;SIMPLE&#34;` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+     * 
+     */
+    public Optional<Output<List<AlertRuleV2ConditionConfigTriggerArgs>>> triggers() {
+        return Optional.ofNullable(this.triggers);
+    }
+
+    /**
+     * The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+     * @return The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
      * 
      */
     public Output<String> type() {
@@ -313,22 +570,39 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
     private AlertRuleV2ConditionConfigArgs() {}
 
     private AlertRuleV2ConditionConfigArgs(AlertRuleV2ConditionConfigArgs $) {
+        this.absDeviation = $.absDeviation;
         this.aggregate = $.aggregate;
+        this.alertCount = $.alertCount;
+        this.baselinePeriod = $.baselinePeriod;
         this.compareLists = $.compareLists;
-        this.compositeEscalations = $.compositeEscalations;
+        this.compositeEscalation = $.compositeEscalation;
+        this.countOperator = $.countOperator;
+        this.countThreshold = $.countThreshold;
         this.durationSecs = $.durationSecs;
+        this.enableSeveritySuppression = $.enableSeveritySuppression;
         this.escalationType = $.escalationType;
         this.expressEscalations = $.expressEscalations;
         this.legacyRaw = $.legacyRaw;
         this.legacyType = $.legacyType;
+        this.matchField = $.matchField;
+        this.matchOperator = $.matchOperator;
+        this.matchValue = $.matchValue;
+        this.max = $.max;
+        this.min = $.min;
+        this.noDataAlertLevel = $.noDataAlertLevel;
+        this.noDataAlertSeverity = $.noDataAlertSeverity;
+        this.noDataAppendValue = $.noDataAppendValue;
+        this.noDataDurationSecs = $.noDataDurationSecs;
         this.noDataPolicy = $.noDataPolicy;
         this.operator = $.operator;
         this.prometheuses = $.prometheuses;
         this.relation = $.relation;
+        this.sensitivity = $.sensitivity;
         this.severity = $.severity;
-        this.simpleEscalations = $.simpleEscalations;
+        this.simpleEscalation = $.simpleEscalation;
         this.threshold = $.threshold;
         this.thresholdLists = $.thresholdLists;
+        this.triggers = $.triggers;
         this.type = $.type;
         this.yoyTimeUnit = $.yoyTimeUnit;
         this.yoyTimeValue = $.yoyTimeValue;
@@ -353,6 +627,27 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
+         * @param absDeviation Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder absDeviation(@Nullable Output<Double> absDeviation) {
+            $.absDeviation = absDeviation;
+            return this;
+        }
+
+        /**
+         * @param absDeviation Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder absDeviation(Double absDeviation) {
+            return absDeviation(Output.of(absDeviation));
+        }
+
+        /**
          * @param aggregate Aggregation Function
          * 
          * @return builder
@@ -374,7 +669,49 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param compareLists Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+         * @param alertCount Consecutive trigger count for `SLS_MULTI_CONDITION`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertCount(@Nullable Output<Integer> alertCount) {
+            $.alertCount = alertCount;
+            return this;
+        }
+
+        /**
+         * @param alertCount Consecutive trigger count for `SLS_MULTI_CONDITION`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder alertCount(Integer alertCount) {
+            return alertCount(Output.of(alertCount));
+        }
+
+        /**
+         * @param baselinePeriod Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder baselinePeriod(@Nullable Output<String> baselinePeriod) {
+            $.baselinePeriod = baselinePeriod;
+            return this;
+        }
+
+        /**
+         * @param baselinePeriod Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder baselinePeriod(String baselinePeriod) {
+            return baselinePeriod(Output.of(baselinePeriod));
+        }
+
+        /**
+         * @param compareLists Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
          * 
          * @return builder
          * 
@@ -385,7 +722,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param compareLists Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+         * @param compareLists Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
          * 
          * @return builder
          * 
@@ -395,7 +732,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param compareLists Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+         * @param compareLists Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
          * 
          * @return builder
          * 
@@ -405,38 +742,70 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param compositeEscalations The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+         * @param compositeEscalation The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder compositeEscalations(@Nullable Output<List<AlertRuleV2ConditionConfigCompositeEscalationArgs>> compositeEscalations) {
-            $.compositeEscalations = compositeEscalations;
+        public Builder compositeEscalation(@Nullable Output<AlertRuleV2ConditionConfigCompositeEscalationArgs> compositeEscalation) {
+            $.compositeEscalation = compositeEscalation;
             return this;
         }
 
         /**
-         * @param compositeEscalations The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+         * @param compositeEscalation The multi-metric composite trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;COMPOSITE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder compositeEscalations(List<AlertRuleV2ConditionConfigCompositeEscalationArgs> compositeEscalations) {
-            return compositeEscalations(Output.of(compositeEscalations));
+        public Builder compositeEscalation(AlertRuleV2ConditionConfigCompositeEscalationArgs compositeEscalation) {
+            return compositeEscalation(Output.of(compositeEscalation));
         }
 
         /**
-         * @param compositeEscalations The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+         * @param countOperator Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
          * 
          * @return builder
          * 
          */
-        public Builder compositeEscalations(AlertRuleV2ConditionConfigCompositeEscalationArgs... compositeEscalations) {
-            return compositeEscalations(List.of(compositeEscalations));
+        public Builder countOperator(@Nullable Output<String> countOperator) {
+            $.countOperator = countOperator;
+            return this;
         }
 
         /**
-         * @param durationSecs Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+         * @param countOperator Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder countOperator(String countOperator) {
+            return countOperator(Output.of(countOperator));
+        }
+
+        /**
+         * @param countThreshold Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder countThreshold(@Nullable Output<Integer> countThreshold) {
+            $.countThreshold = countThreshold;
+            return this;
+        }
+
+        /**
+         * @param countThreshold Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder countThreshold(Integer countThreshold) {
+            return countThreshold(Output.of(countThreshold));
+        }
+
+        /**
+         * @param durationSecs Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
          * 
          * @return builder
          * 
@@ -447,7 +816,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param durationSecs Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+         * @param durationSecs Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
          * 
          * @return builder
          * 
@@ -457,7 +826,28 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param escalationType The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+         * @param enableSeveritySuppression Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableSeveritySuppression(@Nullable Output<Boolean> enableSeveritySuppression) {
+            $.enableSeveritySuppression = enableSeveritySuppression;
+            return this;
+        }
+
+        /**
+         * @param enableSeveritySuppression Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder enableSeveritySuppression(Boolean enableSeveritySuppression) {
+            return enableSeveritySuppression(Output.of(enableSeveritySuppression));
+        }
+
+        /**
+         * @param escalationType The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
          * 
          * @return builder
          * 
@@ -468,7 +858,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param escalationType The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+         * @param escalationType The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
          * 
          * @return builder
          * 
@@ -478,7 +868,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param expressEscalations Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+         * @param expressEscalations Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
          * 
          * @return builder
          * 
@@ -489,7 +879,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param expressEscalations Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+         * @param expressEscalations Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
          * 
          * @return builder
          * 
@@ -499,7 +889,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param expressEscalations Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+         * @param expressEscalations Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
          * 
          * @return builder
          * 
@@ -509,7 +899,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param legacyRaw The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+         * @param legacyRaw The original V1 condition JSON string returned when `type = &#34;UNKNOWN_CONDITION&#34;` and parsing fails.
          * 
          * @return builder
          * 
@@ -520,7 +910,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param legacyRaw The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+         * @param legacyRaw The original V1 condition JSON string returned when `type = &#34;UNKNOWN_CONDITION&#34;` and parsing fails.
          * 
          * @return builder
          * 
@@ -530,7 +920,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param legacyType Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+         * @param legacyType Returned when `type = &#34;UNKNOWN_CONDITION&#34;`, indicating that this rule cannot be edited through the new API.
          * 
          * @return builder
          * 
@@ -541,7 +931,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param legacyType Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+         * @param legacyType Returned when `type = &#34;UNKNOWN_CONDITION&#34;`, indicating that this rule cannot be edited through the new API.
          * 
          * @return builder
          * 
@@ -551,7 +941,196 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param noDataPolicy No-data processing policy (type=CLOUD_MONITORING)
+         * @param matchField Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder matchField(@Nullable Output<String> matchField) {
+            $.matchField = matchField;
+            return this;
+        }
+
+        /**
+         * @param matchField Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder matchField(String matchField) {
+            return matchField(Output.of(matchField));
+        }
+
+        /**
+         * @param matchOperator Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder matchOperator(@Nullable Output<String> matchOperator) {
+            $.matchOperator = matchOperator;
+            return this;
+        }
+
+        /**
+         * @param matchOperator Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder matchOperator(String matchOperator) {
+            return matchOperator(Output.of(matchOperator));
+        }
+
+        /**
+         * @param matchValue Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder matchValue(@Nullable Output<String> matchValue) {
+            $.matchValue = matchValue;
+            return this;
+        }
+
+        /**
+         * @param matchValue Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder matchValue(String matchValue) {
+            return matchValue(Output.of(matchValue));
+        }
+
+        /**
+         * @param max Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder max(@Nullable Output<Double> max) {
+            $.max = max;
+            return this;
+        }
+
+        /**
+         * @param max Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder max(Double max) {
+            return max(Output.of(max));
+        }
+
+        /**
+         * @param min Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder min(@Nullable Output<Double> min) {
+            $.min = min;
+            return this;
+        }
+
+        /**
+         * @param min Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder min(Double min) {
+            return min(Output.of(min));
+        }
+
+        /**
+         * @param noDataAlertLevel No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataAlertLevel(@Nullable Output<String> noDataAlertLevel) {
+            $.noDataAlertLevel = noDataAlertLevel;
+            return this;
+        }
+
+        /**
+         * @param noDataAlertLevel No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataAlertLevel(String noDataAlertLevel) {
+            return noDataAlertLevel(Output.of(noDataAlertLevel));
+        }
+
+        /**
+         * @param noDataAlertSeverity No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = &#34;NO_DATA_TO_ALERT&#34;` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataAlertSeverity(@Nullable Output<String> noDataAlertSeverity) {
+            $.noDataAlertSeverity = noDataAlertSeverity;
+            return this;
+        }
+
+        /**
+         * @param noDataAlertSeverity No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = &#34;NO_DATA_TO_ALERT&#34;` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataAlertSeverity(String noDataAlertSeverity) {
+            return noDataAlertSeverity(Output.of(noDataAlertSeverity));
+        }
+
+        /**
+         * @param noDataAppendValue Value appended when an APM simple or composite condition uses `noDataPolicy = &#34;APPEND_VALUE&#34;`. Explicit zero is supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataAppendValue(@Nullable Output<Double> noDataAppendValue) {
+            $.noDataAppendValue = noDataAppendValue;
+            return this;
+        }
+
+        /**
+         * @param noDataAppendValue Value appended when an APM simple or composite condition uses `noDataPolicy = &#34;APPEND_VALUE&#34;`. Explicit zero is supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataAppendValue(Double noDataAppendValue) {
+            return noDataAppendValue(Output.of(noDataAppendValue));
+        }
+
+        /**
+         * @param noDataDurationSecs Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataDurationSecs(@Nullable Output<Integer> noDataDurationSecs) {
+            $.noDataDurationSecs = noDataDurationSecs;
+            return this;
+        }
+
+        /**
+         * @param noDataDurationSecs Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder noDataDurationSecs(Integer noDataDurationSecs) {
+            return noDataDurationSecs(Output.of(noDataDurationSecs));
+        }
+
+        /**
+         * @param noDataPolicy No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
          * 
          * @return builder
          * 
@@ -562,7 +1141,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param noDataPolicy No-data processing policy (type=CLOUD_MONITORING)
+         * @param noDataPolicy No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
          * 
          * @return builder
          * 
@@ -572,7 +1151,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param operator Comparison Operator
+         * @param operator Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
          * 
          * @return builder
          * 
@@ -583,7 +1162,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param operator Comparison Operator
+         * @param operator Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
          * 
          * @return builder
          * 
@@ -593,7 +1172,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param prometheuses The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+         * @param prometheuses The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
          * 
          * @return builder
          * 
@@ -604,7 +1183,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param prometheuses The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+         * @param prometheuses The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
          * 
          * @return builder
          * 
@@ -614,7 +1193,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param prometheuses The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+         * @param prometheuses The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
          * 
          * @return builder
          * 
@@ -624,7 +1203,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param relation The logical relationship between multiple metrics
+         * @param relation The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
          * 
          * @return builder
          * 
@@ -635,7 +1214,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param relation The logical relationship between multiple metrics
+         * @param relation The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
          * 
          * @return builder
          * 
@@ -645,7 +1224,28 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param sensitivity Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sensitivity(@Nullable Output<String> sensitivity) {
+            $.sensitivity = sensitivity;
+            return this;
+        }
+
+        /**
+         * @param sensitivity Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder sensitivity(String sensitivity) {
+            return sensitivity(Output.of(sensitivity));
+        }
+
+        /**
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -656,7 +1256,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -666,38 +1266,28 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param simpleEscalations Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+         * @param simpleEscalation Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder simpleEscalations(@Nullable Output<List<AlertRuleV2ConditionConfigSimpleEscalationArgs>> simpleEscalations) {
-            $.simpleEscalations = simpleEscalations;
+        public Builder simpleEscalation(@Nullable Output<AlertRuleV2ConditionConfigSimpleEscalationArgs> simpleEscalation) {
+            $.simpleEscalation = simpleEscalation;
             return this;
         }
 
         /**
-         * @param simpleEscalations Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+         * @param simpleEscalation Single-metric trigger configuration. Required when `type = &#34;CLOUD_MONITORING_CONDITION&#34;` and `escalationType = &#34;SIMPLE&#34;`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
          * 
          * @return builder
          * 
          */
-        public Builder simpleEscalations(List<AlertRuleV2ConditionConfigSimpleEscalationArgs> simpleEscalations) {
-            return simpleEscalations(Output.of(simpleEscalations));
+        public Builder simpleEscalation(AlertRuleV2ConditionConfigSimpleEscalationArgs simpleEscalation) {
+            return simpleEscalation(Output.of(simpleEscalation));
         }
 
         /**
-         * @param simpleEscalations Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder simpleEscalations(AlertRuleV2ConditionConfigSimpleEscalationArgs... simpleEscalations) {
-            return simpleEscalations(List.of(simpleEscalations));
-        }
-
-        /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 
@@ -708,7 +1298,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 
@@ -718,7 +1308,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param thresholdLists Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+         * @param thresholdLists Multi-threshold list for APM simple conditions. See `thresholdList` below.
          * 
          * @return builder
          * 
@@ -729,7 +1319,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param thresholdLists Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+         * @param thresholdLists Multi-threshold list for APM simple conditions. See `thresholdList` below.
          * 
          * @return builder
          * 
@@ -739,7 +1329,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param thresholdLists Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+         * @param thresholdLists Multi-threshold list for APM simple conditions. See `thresholdList` below.
          * 
          * @return builder
          * 
@@ -749,7 +1339,38 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param type The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+         * @param triggers Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = &#34;SIMPLE&#34;` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder triggers(@Nullable Output<List<AlertRuleV2ConditionConfigTriggerArgs>> triggers) {
+            $.triggers = triggers;
+            return this;
+        }
+
+        /**
+         * @param triggers Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = &#34;SIMPLE&#34;` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder triggers(List<AlertRuleV2ConditionConfigTriggerArgs> triggers) {
+            return triggers(Output.of(triggers));
+        }
+
+        /**
+         * @param triggers Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = &#34;SIMPLE&#34;` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder triggers(AlertRuleV2ConditionConfigTriggerArgs... triggers) {
+            return triggers(List.of(triggers));
+        }
+
+        /**
+         * @param type The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
          * 
          * @return builder
          * 
@@ -760,7 +1381,7 @@ public final class AlertRuleV2ConditionConfigArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param type The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+         * @param type The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
          * 
          * @return builder
          * 

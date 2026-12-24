@@ -78,6 +78,36 @@ public final class GetTransitRouterRouteTablePropagationsArgs extends com.pulumi
     }
 
     /**
+     * The ID of the network instance.
+     * 
+     */
+    @Import(name="transitRouterAttachmentResourceId")
+    private @Nullable Output<String> transitRouterAttachmentResourceId;
+
+    /**
+     * @return The ID of the network instance.
+     * 
+     */
+    public Optional<Output<String>> transitRouterAttachmentResourceId() {
+        return Optional.ofNullable(this.transitRouterAttachmentResourceId);
+    }
+
+    /**
+     * The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    @Import(name="transitRouterAttachmentResourceType")
+    private @Nullable Output<String> transitRouterAttachmentResourceType;
+
+    /**
+     * @return The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+     * 
+     */
+    public Optional<Output<String>> transitRouterAttachmentResourceType() {
+        return Optional.ofNullable(this.transitRouterAttachmentResourceType);
+    }
+
+    /**
      * The ID of the route table of the Enterprise Edition transit router.
      * 
      */
@@ -99,6 +129,8 @@ public final class GetTransitRouterRouteTablePropagationsArgs extends com.pulumi
         this.outputFile = $.outputFile;
         this.status = $.status;
         this.transitRouterAttachmentId = $.transitRouterAttachmentId;
+        this.transitRouterAttachmentResourceId = $.transitRouterAttachmentResourceId;
+        this.transitRouterAttachmentResourceType = $.transitRouterAttachmentResourceType;
         this.transitRouterRouteTableId = $.transitRouterRouteTableId;
     }
 
@@ -212,6 +244,48 @@ public final class GetTransitRouterRouteTablePropagationsArgs extends com.pulumi
          */
         public Builder transitRouterAttachmentId(String transitRouterAttachmentId) {
             return transitRouterAttachmentId(Output.of(transitRouterAttachmentId));
+        }
+
+        /**
+         * @param transitRouterAttachmentResourceId The ID of the network instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterAttachmentResourceId(@Nullable Output<String> transitRouterAttachmentResourceId) {
+            $.transitRouterAttachmentResourceId = transitRouterAttachmentResourceId;
+            return this;
+        }
+
+        /**
+         * @param transitRouterAttachmentResourceId The ID of the network instance.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterAttachmentResourceId(String transitRouterAttachmentResourceId) {
+            return transitRouterAttachmentResourceId(Output.of(transitRouterAttachmentResourceId));
+        }
+
+        /**
+         * @param transitRouterAttachmentResourceType The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterAttachmentResourceType(@Nullable Output<String> transitRouterAttachmentResourceType) {
+            $.transitRouterAttachmentResourceType = transitRouterAttachmentResourceType;
+            return this;
+        }
+
+        /**
+         * @param transitRouterAttachmentResourceType The type of the network instance. Valid values: `VPC`, `VBR`, `TR`, `VPN`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder transitRouterAttachmentResourceType(String transitRouterAttachmentResourceType) {
+            return transitRouterAttachmentResourceType(Output.of(transitRouterAttachmentResourceType));
         }
 
         /**

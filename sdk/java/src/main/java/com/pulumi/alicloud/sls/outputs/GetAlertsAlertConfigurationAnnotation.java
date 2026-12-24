@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfigurationAnnotation {
     /**
-     * @return Field name.
+     * @return (String) Field name.
      * 
      */
     private String key;
     /**
-     * @return Field value.
+     * @return (String) Field value.
      * 
      */
     private String value;
 
     private GetAlertsAlertConfigurationAnnotation() {}
     /**
-     * @return Field name.
+     * @return (String) Field name.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Field value.
+     * @return (String) Field value.
      * 
      */
     public String value() {

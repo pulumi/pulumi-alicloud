@@ -62,49 +62,49 @@ namespace Pulumi.AliCloud.Alb
         public Output<bool?> DryRun { get; private set; } = null!;
 
         /// <summary>
-        /// The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+        /// The HTTP code of the health check. The default value is `Http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `Http2xx`, `Http3xx`, `Http4xx`, or `Http5xx`.
         /// </summary>
         [Output("healthCheckCodes")]
         public Output<ImmutableArray<string>> HealthCheckCodes { get; private set; } = null!;
 
         /// <summary>
-        /// The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+        /// The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
         /// </summary>
         [Output("healthCheckConnectPort")]
         public Output<int> HealthCheckConnectPort { get; private set; } = null!;
 
         /// <summary>
-        /// The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+        /// The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `Domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
         /// </summary>
         [Output("healthCheckHost")]
         public Output<string> HealthCheckHost { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+        /// The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
         /// </summary>
         [Output("healthCheckHttpVersion")]
         public Output<string> HealthCheckHttpVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+        /// The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
         /// </summary>
         [Output("healthCheckInterval")]
         public Output<int> HealthCheckInterval { get; private set; } = null!;
 
         /// <summary>
-        /// The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+        /// The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
         /// </summary>
         [Output("healthCheckMethod")]
         public Output<string> HealthCheckMethod { get; private set; } = null!;
 
         /// <summary>
-        /// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+        /// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
         /// </summary>
         [Output("healthCheckPath")]
         public Output<string> HealthCheckPath { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol used for the health check. Value:
+        /// The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
         /// HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
         /// HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
         /// TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> HealthCheckTemplateName { get; private set; } = null!;
 
         /// <summary>
-        /// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        /// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         /// </summary>
         [Output("healthCheckTimeout")]
         public Output<int> HealthCheckTimeout { get; private set; } = null!;
@@ -207,7 +207,7 @@ namespace Pulumi.AliCloud.Alb
         private InputList<string>? _healthCheckCodes;
 
         /// <summary>
-        /// The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+        /// The HTTP code of the health check. The default value is `Http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `Http2xx`, `Http3xx`, `Http4xx`, or `Http5xx`.
         /// </summary>
         public InputList<string> HealthCheckCodes
         {
@@ -216,43 +216,43 @@ namespace Pulumi.AliCloud.Alb
         }
 
         /// <summary>
-        /// The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+        /// The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
         /// </summary>
         [Input("healthCheckConnectPort")]
         public Input<int>? HealthCheckConnectPort { get; set; }
 
         /// <summary>
-        /// The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+        /// The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `Domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
         /// </summary>
         [Input("healthCheckHost")]
         public Input<string>? HealthCheckHost { get; set; }
 
         /// <summary>
-        /// The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+        /// The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
         /// </summary>
         [Input("healthCheckHttpVersion")]
         public Input<string>? HealthCheckHttpVersion { get; set; }
 
         /// <summary>
-        /// The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+        /// The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
         /// </summary>
         [Input("healthCheckInterval")]
         public Input<int>? HealthCheckInterval { get; set; }
 
         /// <summary>
-        /// The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+        /// The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
         /// </summary>
         [Input("healthCheckMethod")]
         public Input<string>? HealthCheckMethod { get; set; }
 
         /// <summary>
-        /// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+        /// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
         /// </summary>
         [Input("healthCheckPath")]
         public Input<string>? HealthCheckPath { get; set; }
 
         /// <summary>
-        /// The protocol used for the health check. Value:
+        /// The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
         /// HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
         /// HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
         /// TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -268,7 +268,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string> HealthCheckTemplateName { get; set; } = null!;
 
         /// <summary>
-        /// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        /// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         /// </summary>
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }
@@ -323,7 +323,7 @@ namespace Pulumi.AliCloud.Alb
         private InputList<string>? _healthCheckCodes;
 
         /// <summary>
-        /// The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+        /// The HTTP code of the health check. The default value is `Http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `Http2xx`, `Http3xx`, `Http4xx`, or `Http5xx`.
         /// </summary>
         public InputList<string> HealthCheckCodes
         {
@@ -332,43 +332,43 @@ namespace Pulumi.AliCloud.Alb
         }
 
         /// <summary>
-        /// The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+        /// The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
         /// </summary>
         [Input("healthCheckConnectPort")]
         public Input<int>? HealthCheckConnectPort { get; set; }
 
         /// <summary>
-        /// The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+        /// The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `Domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
         /// </summary>
         [Input("healthCheckHost")]
         public Input<string>? HealthCheckHost { get; set; }
 
         /// <summary>
-        /// The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+        /// The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
         /// </summary>
         [Input("healthCheckHttpVersion")]
         public Input<string>? HealthCheckHttpVersion { get; set; }
 
         /// <summary>
-        /// The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+        /// The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
         /// </summary>
         [Input("healthCheckInterval")]
         public Input<int>? HealthCheckInterval { get; set; }
 
         /// <summary>
-        /// The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+        /// The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
         /// </summary>
         [Input("healthCheckMethod")]
         public Input<string>? HealthCheckMethod { get; set; }
 
         /// <summary>
-        /// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+        /// The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
         /// </summary>
         [Input("healthCheckPath")]
         public Input<string>? HealthCheckPath { get; set; }
 
         /// <summary>
-        /// The protocol used for the health check. Value:
+        /// The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
         /// HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
         /// HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
         /// TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -384,7 +384,7 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? HealthCheckTemplateName { get; set; }
 
         /// <summary>
-        /// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+        /// The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
         /// </summary>
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }

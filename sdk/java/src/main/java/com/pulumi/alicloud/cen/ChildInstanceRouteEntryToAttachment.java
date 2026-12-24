@@ -206,28 +206,28 @@ public class ChildInstanceRouteEntryToAttachment extends com.pulumi.resources.Cu
         return Codegen.optional(this.dryRun);
     }
     /**
-     * ServiceType
+     * (String) ServiceType
      * 
      */
     @Export(name="serviceType", refs={String.class}, tree="[0]")
     private Output<String> serviceType;
 
     /**
-     * @return ServiceType
+     * @return (String) ServiceType
      * 
      */
     public Output<String> serviceType() {
         return this.serviceType;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

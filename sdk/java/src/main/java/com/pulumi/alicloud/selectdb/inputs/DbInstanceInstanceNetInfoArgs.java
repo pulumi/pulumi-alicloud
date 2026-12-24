@@ -18,14 +18,14 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
     public static final DbInstanceInstanceNetInfoArgs Empty = new DbInstanceInstanceNetInfoArgs();
 
     /**
-     * The connection string of the instance.
+     * (String) The connection string of the instance.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return The connection string of the instance.
+     * @return (String) The connection string of the instance.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -33,14 +33,14 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The IP address of the instance.
+     * (String) The IP address of the instance.
      * 
      */
     @Import(name="dbIp")
     private @Nullable Output<String> dbIp;
 
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     public Optional<Output<String>> dbIp() {
@@ -48,14 +48,14 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The network type of the instance.
+     * (String) The network type of the instance.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -78,14 +78,14 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The VPC ID.
+     * (String) The VPC ID.
      * 
      */
     @Import(name="vpcInstanceId")
     private @Nullable Output<String> vpcInstanceId;
 
     /**
-     * @return The VPC ID.
+     * @return (String) The VPC ID.
      * 
      */
     public Optional<Output<String>> vpcInstanceId() {
@@ -137,7 +137,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param connectionString The connection string of the instance.
+         * @param connectionString (String) The connection string of the instance.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param connectionString The connection string of the instance.
+         * @param connectionString (String) The connection string of the instance.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param dbIp The IP address of the instance.
+         * @param dbIp (String) The IP address of the instance.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param dbIp The IP address of the instance.
+         * @param dbIp (String) The IP address of the instance.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param netType The network type of the instance.
+         * @param netType (String) The network type of the instance.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param netType The network type of the instance.
+         * @param netType (String) The network type of the instance.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param vpcInstanceId The VPC ID.
+         * @param vpcInstanceId (String) The VPC ID.
          * 
          * @return builder
          * 
@@ -242,7 +242,7 @@ public final class DbInstanceInstanceNetInfoArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param vpcInstanceId The VPC ID.
+         * @param vpcInstanceId (String) The VPC ID.
          * 
          * @return builder
          * 

@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly string AppName;
         /// <summary>
-        /// The list of IP addresses where the beta release of the configuration is performed.
+        /// (String) The list of IP addresses where the beta release of the configuration is performed.
         /// </summary>
         public readonly string BetaIps;
         /// <summary>
-        /// The content of the configuration.
+        /// (String) The content of the configuration.
         /// </summary>
         public readonly string Content;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly string DataId;
         /// <summary>
-        /// The description of the configuration.
+        /// (String) The description of the configuration.
         /// </summary>
         public readonly string Desc;
         /// <summary>
-        /// The encryption key.
+        /// (String) The encryption key.
         /// </summary>
         public readonly string EncryptedDataKey;
         /// <summary>
@@ -42,11 +42,11 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly string Group;
         /// <summary>
-        /// The ID of the Nacos Config. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;`.
+        /// (String) The ID of the Nacos Config. It is formatted to `&lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The message digest of the configuration.
+        /// (String) The message digest of the configuration.
         /// </summary>
         public readonly string Md5;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Mse.Outputs
         /// </summary>
         public readonly string Tags;
         /// <summary>
-        /// The format of the configuration. Supported formats include TEXT, JSON, and XML.
+        /// (String) The format of the configuration. Supported formats include TEXT, JSON, and XML.
         /// </summary>
         public readonly string Type;
 

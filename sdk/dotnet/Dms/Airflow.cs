@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.Dms
     public partial class Airflow : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// AirflowId
+        /// (String) AirflowId
         /// </summary>
         [Output("airflowId")]
         public Output<string> AirflowId { get; private set; } = null!;
@@ -107,7 +107,12 @@ namespace Pulumi.AliCloud.Dms
         public Output<string> AirflowName { get; private set; } = null!;
 
         /// <summary>
-        /// Airflow instance specifications
+        /// Airflow instance specifications. Supported values:
+        /// - `SMALL`: Small specification.
+        /// - `MEDIUM`: Medium specification.
+        /// - `LARGE`: Large specification.
+        /// - `XLARGE`: Extra large specification.
+        /// - `X2LARGE`: Double extra large specification.
         /// </summary>
         [Output("appSpec")]
         public Output<string> AppSpec { get; private set; } = null!;
@@ -143,7 +148,7 @@ namespace Pulumi.AliCloud.Dms
         public Output<string?> PluginsDir { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -249,7 +254,12 @@ namespace Pulumi.AliCloud.Dms
         public Input<string> AirflowName { get; set; } = null!;
 
         /// <summary>
-        /// Airflow instance specifications
+        /// Airflow instance specifications. Supported values:
+        /// - `SMALL`: Small specification.
+        /// - `MEDIUM`: Medium specification.
+        /// - `LARGE`: Large specification.
+        /// - `XLARGE`: Extra large specification.
+        /// - `X2LARGE`: Double extra large specification.
         /// </summary>
         [Input("appSpec", required: true)]
         public Input<string> AppSpec { get; set; } = null!;
@@ -341,7 +351,7 @@ namespace Pulumi.AliCloud.Dms
     public sealed class AirflowState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// AirflowId
+        /// (String) AirflowId
         /// </summary>
         [Input("airflowId")]
         public Input<string>? AirflowId { get; set; }
@@ -353,7 +363,12 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? AirflowName { get; set; }
 
         /// <summary>
-        /// Airflow instance specifications
+        /// Airflow instance specifications. Supported values:
+        /// - `SMALL`: Small specification.
+        /// - `MEDIUM`: Medium specification.
+        /// - `LARGE`: Large specification.
+        /// - `XLARGE`: Extra large specification.
+        /// - `X2LARGE`: Double extra large specification.
         /// </summary>
         [Input("appSpec")]
         public Input<string>? AppSpec { get; set; }
@@ -389,7 +404,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? PluginsDir { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

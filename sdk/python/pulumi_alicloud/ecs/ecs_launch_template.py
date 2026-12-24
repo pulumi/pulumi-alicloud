@@ -57,6 +57,7 @@ class EcsLaunchTemplateArgs:
                  security_enhancement_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_options: pulumi.Input[Optional['EcsLaunchTemplateSecurityOptionsArgs']] = None,
                  spot_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_price_limit: pulumi.Input[Optional[_builtins.float]] = None,
                  spot_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -80,9 +81,9 @@ class EcsLaunchTemplateArgs:
 
         :param pulumi.Input[_builtins.str] auto_release_time: Instance auto release time. The time is presented using the ISO8601 standard and in UTC time. The format is  YYYY-MM-DDTHH:MM:SSZ.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internet_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         :param pulumi.Input[Sequence[pulumi.Input['EcsLaunchTemplateDataDiskArgs']]] data_disks: The list of data disks created with instance. See `data_disks` below.
-        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to 1. It is conflict with `update_default_version_number`.
+        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to `1`. It is conflict with `update_default_version_number`.
         :param pulumi.Input[_builtins.str] deployment_set_id: The Deployment Set Id.
         :param pulumi.Input[_builtins.str] description: Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
         :param pulumi.Input[_builtins.bool] enable_vm_os_config: Whether to enable the instance operating system configuration.
@@ -90,20 +91,22 @@ class EcsLaunchTemplateArgs:
         :param pulumi.Input[_builtins.str] http_endpoint: Whether to enable access to instance metadata. Valid values:
                - enabled: Enabled.
                - disabled: Disabled.
-                 **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
         :param pulumi.Input[_builtins.int] http_put_response_hop_limit: The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
                
                > **NOTE:** From version 1.260.0, `http_put_response_hop_limit` can be modified.
         :param pulumi.Input[_builtins.str] http_tokens: Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
                - optional: Not mandatory.
                - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-                 **NOTE:** From version 1.260.0, `http_tokens` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_tokens` can be modified.
         :param pulumi.Input[_builtins.str] image_id: The Image ID.
         :param pulumi.Input['EcsLaunchTemplateImageOptionsArgs'] image_options: The options of images. See `image_options` below.
-        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
         :param pulumi.Input[_builtins.str] instance_charge_type: Billing methods. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
-        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, call resource_alicloud_instances to obtain the latest instance type list.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         :param pulumi.Input[_builtins.str] internet_charge_type: Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: The maximum inbound bandwidth from the Internet network, measured in Mbit/s. Value range: [1, 200].
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outbound bandwidth from the Internet, its unit of measurement is Mbit/s. Value range: [0, 100].
@@ -126,22 +129,23 @@ class EcsLaunchTemplateArgs:
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: Whether or not to activate the security enhancement feature and install network security software free of charge. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N to which to assign the instance.
+        :param pulumi.Input['EcsLaunchTemplateSecurityOptionsArgs'] security_options: The security options of the instance. See `security_options` below.
         :param pulumi.Input[_builtins.str] spot_duration: The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
         :param pulumi.Input[_builtins.float] spot_price_limit: Sets the maximum hourly instance price. Supports up to three decimal places.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. This parameter is valid and required only when InstanceChargeType is set to PostPaid. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
         :param pulumi.Input['EcsLaunchTemplateSystemDiskArgs'] system_disk: The System Disk. See `system_disk` below.
-        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`. This parameter conflicts with `system_disk`.
+        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[_builtins.str] system_disk_name: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to instance, block storage, and elastic network.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] template_resource_group_id: The template resource group id.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] template_tags: A mapping of tags to assign to the launch template.
         :param pulumi.Input[_builtins.bool] update_default_version_number: Whether to update the default version of the launch template to the latest version automatically. It is conflict with `default_version_number`.
-        :param pulumi.Input[_builtins.str] user_data: The User Data.
-        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead.
+        :param pulumi.Input[_builtins.str] user_data: The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `user_data` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
+        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead. This parameter conflicts with `user_data`.
         :param pulumi.Input[_builtins.str] version_description: The description of the launch template version. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: When creating a VPC-Connected instance, you must specify its VSwitch ID.
@@ -222,6 +226,8 @@ class EcsLaunchTemplateArgs:
             pulumi.set(__self__, "security_group_id", security_group_id)
         if security_group_ids is not None:
             pulumi.set(__self__, "security_group_ids", security_group_ids)
+        if security_options is not None:
+            pulumi.set(__self__, "security_options", security_options)
         if spot_duration is not None:
             pulumi.set(__self__, "spot_duration", spot_duration)
         if spot_price_limit is not None:
@@ -302,7 +308,7 @@ class EcsLaunchTemplateArgs:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -326,7 +332,7 @@ class EcsLaunchTemplateArgs:
     @pulumi.getter(name="defaultVersionNumber")
     def default_version_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the default launch template version. Default to 1. It is conflict with `update_default_version_number`.
+        The version number of the default launch template version. Default to `1`. It is conflict with `update_default_version_number`.
         """
         return pulumi.get(self, "default_version_number")
 
@@ -389,7 +395,8 @@ class EcsLaunchTemplateArgs:
         Whether to enable access to instance metadata. Valid values:
         - enabled: Enabled.
         - disabled: Disabled.
-          **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
+
+        > **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
         """
         return pulumi.get(self, "http_endpoint")
 
@@ -418,7 +425,8 @@ class EcsLaunchTemplateArgs:
         Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
         - optional: Not mandatory.
         - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-          **NOTE:** From version 1.260.0, `http_tokens` can be modified.
+
+        > **NOTE:** From version 1.260.0, `http_tokens` can be modified.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -454,7 +462,7 @@ class EcsLaunchTemplateArgs:
     @pulumi.getter(name="imageOwnerAlias")
     def image_owner_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+        Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
         """
         return pulumi.get(self, "image_owner_alias")
 
@@ -490,7 +498,7 @@ class EcsLaunchTemplateArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance type. For more information, call resource_alicloud_instances to obtain the latest instance type list.
+        Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         """
         return pulumi.get(self, "instance_type")
 
@@ -720,6 +728,18 @@ class EcsLaunchTemplateArgs:
         pulumi.set(self, "security_group_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="securityOptions")
+    def security_options(self) -> pulumi.Input[Optional['EcsLaunchTemplateSecurityOptionsArgs']]:
+        """
+        The security options of the instance. See `security_options` below.
+        """
+        return pulumi.get(self, "security_options")
+
+    @security_options.setter
+    def security_options(self, value: pulumi.Input[Optional['EcsLaunchTemplateSecurityOptionsArgs']]):
+        pulumi.set(self, "security_options", value)
+
+    @_builtins.property
     @pulumi.getter(name="spotDuration")
     def spot_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -772,7 +792,7 @@ class EcsLaunchTemplateArgs:
     @_utilities.deprecated("""Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -785,7 +805,7 @@ class EcsLaunchTemplateArgs:
     @_utilities.deprecated("""Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_description")
 
@@ -811,7 +831,7 @@ class EcsLaunchTemplateArgs:
     @_utilities.deprecated("""Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -873,7 +893,7 @@ class EcsLaunchTemplateArgs:
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The User Data.
+        The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `user_data` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -886,7 +906,7 @@ class EcsLaunchTemplateArgs:
     @_utilities.deprecated("""Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.""")
     def userdata(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.120.0, and use field `user_data` instead.
+        It has been deprecated from version 1.120.0, and use field `user_data` instead. This parameter conflicts with `user_data`.
         """
         return pulumi.get(self, "userdata")
 
@@ -983,6 +1003,7 @@ class _EcsLaunchTemplateState:
                  security_enhancement_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_options: pulumi.Input[Optional['EcsLaunchTemplateSecurityOptionsArgs']] = None,
                  spot_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_price_limit: pulumi.Input[Optional[_builtins.float]] = None,
                  spot_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1006,9 +1027,9 @@ class _EcsLaunchTemplateState:
 
         :param pulumi.Input[_builtins.str] auto_release_time: Instance auto release time. The time is presented using the ISO8601 standard and in UTC time. The format is  YYYY-MM-DDTHH:MM:SSZ.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internet_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         :param pulumi.Input[Sequence[pulumi.Input['EcsLaunchTemplateDataDiskArgs']]] data_disks: The list of data disks created with instance. See `data_disks` below.
-        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to 1. It is conflict with `update_default_version_number`.
+        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to `1`. It is conflict with `update_default_version_number`.
         :param pulumi.Input[_builtins.str] deployment_set_id: The Deployment Set Id.
         :param pulumi.Input[_builtins.str] description: Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
         :param pulumi.Input[_builtins.bool] enable_vm_os_config: Whether to enable the instance operating system configuration.
@@ -1016,20 +1037,22 @@ class _EcsLaunchTemplateState:
         :param pulumi.Input[_builtins.str] http_endpoint: Whether to enable access to instance metadata. Valid values:
                - enabled: Enabled.
                - disabled: Disabled.
-                 **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
         :param pulumi.Input[_builtins.int] http_put_response_hop_limit: The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
                
                > **NOTE:** From version 1.260.0, `http_put_response_hop_limit` can be modified.
         :param pulumi.Input[_builtins.str] http_tokens: Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
                - optional: Not mandatory.
                - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-                 **NOTE:** From version 1.260.0, `http_tokens` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_tokens` can be modified.
         :param pulumi.Input[_builtins.str] image_id: The Image ID.
         :param pulumi.Input['EcsLaunchTemplateImageOptionsArgs'] image_options: The options of images. See `image_options` below.
-        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
         :param pulumi.Input[_builtins.str] instance_charge_type: Billing methods. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
-        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, call resource_alicloud_instances to obtain the latest instance type list.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         :param pulumi.Input[_builtins.str] internet_charge_type: Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: The maximum inbound bandwidth from the Internet network, measured in Mbit/s. Value range: [1, 200].
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outbound bandwidth from the Internet, its unit of measurement is Mbit/s. Value range: [0, 100].
@@ -1037,7 +1060,7 @@ class _EcsLaunchTemplateState:
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the key pair.
                - Ignore this parameter for Windows instances. It is null by default. Even if you enter this parameter, only the  Password content is used.
                - The password logon method for Linux instances is set to forbidden upon initialization.
-        :param pulumi.Input[_builtins.int] latest_version_number: The latest version number of the launch template.
+        :param pulumi.Input[_builtins.int] latest_version_number: (Int) The latest version number of the launch template.
         :param pulumi.Input[_builtins.str] launch_template_name: The name of Launch Template.
         :param pulumi.Input[_builtins.str] name: It has been deprecated from version 1.120.0, and use field `launch_template_name` instead.
         :param pulumi.Input['EcsLaunchTemplateNetworkInterfacesArgs'] network_interfaces: The list of network interfaces created with instance. See `network_interfaces` below.
@@ -1053,22 +1076,23 @@ class _EcsLaunchTemplateState:
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: Whether or not to activate the security enhancement feature and install network security software free of charge. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N to which to assign the instance.
+        :param pulumi.Input['EcsLaunchTemplateSecurityOptionsArgs'] security_options: The security options of the instance. See `security_options` below.
         :param pulumi.Input[_builtins.str] spot_duration: The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
         :param pulumi.Input[_builtins.float] spot_price_limit: Sets the maximum hourly instance price. Supports up to three decimal places.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. This parameter is valid and required only when InstanceChargeType is set to PostPaid. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
         :param pulumi.Input['EcsLaunchTemplateSystemDiskArgs'] system_disk: The System Disk. See `system_disk` below.
-        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`. This parameter conflicts with `system_disk`.
+        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[_builtins.str] system_disk_name: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to instance, block storage, and elastic network.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] template_resource_group_id: The template resource group id.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] template_tags: A mapping of tags to assign to the launch template.
         :param pulumi.Input[_builtins.bool] update_default_version_number: Whether to update the default version of the launch template to the latest version automatically. It is conflict with `default_version_number`.
-        :param pulumi.Input[_builtins.str] user_data: The User Data.
-        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead.
+        :param pulumi.Input[_builtins.str] user_data: The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `user_data` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
+        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead. This parameter conflicts with `user_data`.
         :param pulumi.Input[_builtins.str] version_description: The description of the launch template version. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: When creating a VPC-Connected instance, you must specify its VSwitch ID.
@@ -1151,6 +1175,8 @@ class _EcsLaunchTemplateState:
             pulumi.set(__self__, "security_group_id", security_group_id)
         if security_group_ids is not None:
             pulumi.set(__self__, "security_group_ids", security_group_ids)
+        if security_options is not None:
+            pulumi.set(__self__, "security_options", security_options)
         if spot_duration is not None:
             pulumi.set(__self__, "spot_duration", spot_duration)
         if spot_price_limit is not None:
@@ -1231,7 +1257,7 @@ class _EcsLaunchTemplateState:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -1255,7 +1281,7 @@ class _EcsLaunchTemplateState:
     @pulumi.getter(name="defaultVersionNumber")
     def default_version_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the default launch template version. Default to 1. It is conflict with `update_default_version_number`.
+        The version number of the default launch template version. Default to `1`. It is conflict with `update_default_version_number`.
         """
         return pulumi.get(self, "default_version_number")
 
@@ -1318,7 +1344,8 @@ class _EcsLaunchTemplateState:
         Whether to enable access to instance metadata. Valid values:
         - enabled: Enabled.
         - disabled: Disabled.
-          **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
+
+        > **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
         """
         return pulumi.get(self, "http_endpoint")
 
@@ -1347,7 +1374,8 @@ class _EcsLaunchTemplateState:
         Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
         - optional: Not mandatory.
         - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-          **NOTE:** From version 1.260.0, `http_tokens` can be modified.
+
+        > **NOTE:** From version 1.260.0, `http_tokens` can be modified.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -1383,7 +1411,7 @@ class _EcsLaunchTemplateState:
     @pulumi.getter(name="imageOwnerAlias")
     def image_owner_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+        Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
         """
         return pulumi.get(self, "image_owner_alias")
 
@@ -1419,7 +1447,7 @@ class _EcsLaunchTemplateState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Instance type. For more information, call resource_alicloud_instances to obtain the latest instance type list.
+        Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1493,7 +1521,7 @@ class _EcsLaunchTemplateState:
     @pulumi.getter(name="latestVersionNumber")
     def latest_version_number(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The latest version number of the launch template.
+        (Int) The latest version number of the launch template.
         """
         return pulumi.get(self, "latest_version_number")
 
@@ -1661,6 +1689,18 @@ class _EcsLaunchTemplateState:
         pulumi.set(self, "security_group_ids", value)
 
     @_builtins.property
+    @pulumi.getter(name="securityOptions")
+    def security_options(self) -> pulumi.Input[Optional['EcsLaunchTemplateSecurityOptionsArgs']]:
+        """
+        The security options of the instance. See `security_options` below.
+        """
+        return pulumi.get(self, "security_options")
+
+    @security_options.setter
+    def security_options(self, value: pulumi.Input[Optional['EcsLaunchTemplateSecurityOptionsArgs']]):
+        pulumi.set(self, "security_options", value)
+
+    @_builtins.property
     @pulumi.getter(name="spotDuration")
     def spot_duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1713,7 +1753,7 @@ class _EcsLaunchTemplateState:
     @_utilities.deprecated("""Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -1726,7 +1766,7 @@ class _EcsLaunchTemplateState:
     @_utilities.deprecated("""Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_description")
 
@@ -1752,7 +1792,7 @@ class _EcsLaunchTemplateState:
     @_utilities.deprecated("""Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -1814,7 +1854,7 @@ class _EcsLaunchTemplateState:
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The User Data.
+        The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `user_data` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -1827,7 +1867,7 @@ class _EcsLaunchTemplateState:
     @_utilities.deprecated("""Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.""")
     def userdata(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It has been deprecated from version 1.120.0, and use field `user_data` instead.
+        It has been deprecated from version 1.120.0, and use field `user_data` instead. This parameter conflicts with `user_data`.
         """
         return pulumi.get(self, "userdata")
 
@@ -1926,6 +1966,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
                  security_enhancement_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_options: pulumi.Input[Optional[Union['EcsLaunchTemplateSecurityOptionsArgs', 'EcsLaunchTemplateSecurityOptionsArgsDict', 'outputs.EcsLaunchTemplateSecurityOptions']]] = None,
                  spot_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_price_limit: pulumi.Input[Optional[_builtins.float]] = None,
                  spot_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1952,6 +1993,8 @@ class EcsLaunchTemplate(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.120.0.
 
+        > **NOTE:** During ordinary refreshes, the `security_options` block is read back into state only when it is already present in state (for example after it was configured). Managing a template created without `security_options` does not add this block to state, so plans that do not update the template leave out-of-band `SecurityOptions` values untouched. Import restores the block and its public `trusted_system_mode` value when the remote object contains readable security options, but never restores the unreadable `enable_secure_boot` value. Creating a new version (for example by changing another versioned argument) is a full snapshot that does not carry out-of-band `SecurityOptions`, so those values are cleared by such an update. Declaring `security_options` for an imported template creates a new version, or replaces the template when `enable_secure_boot` changes.
+
         ## Example Usage
 
         Basic Usage
@@ -1962,7 +2005,6 @@ class EcsLaunchTemplate(pulumi.CustomResource):
 
         default = alicloud.get_zones(available_disk_category="cloud_efficiency",
             available_resource_creation="VSwitch")
-        default_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=default.zones[0].id)
         default_get_images = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
             owners="system")
         default_network = alicloud.vpc.Network("default",
@@ -1983,7 +2025,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
             host_name="terraform-example",
             instance_charge_type="PrePaid",
             instance_name="terraform-example",
-            instance_type=default_get_instance_types.instance_types[0].id,
+            instance_type="ecs.s6-c1m1.small",
             internet_charge_type="PayByBandwidth",
             internet_max_bandwidth_in=5,
             internet_max_bandwidth_out=5,
@@ -2054,9 +2096,9 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auto_release_time: Instance auto release time. The time is presented using the ISO8601 standard and in UTC time. The format is  YYYY-MM-DDTHH:MM:SSZ.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internet_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcsLaunchTemplateDataDiskArgs', 'EcsLaunchTemplateDataDiskArgsDict', 'outputs.EcsLaunchTemplateDataDisk']]]] data_disks: The list of data disks created with instance. See `data_disks` below.
-        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to 1. It is conflict with `update_default_version_number`.
+        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to `1`. It is conflict with `update_default_version_number`.
         :param pulumi.Input[_builtins.str] deployment_set_id: The Deployment Set Id.
         :param pulumi.Input[_builtins.str] description: Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
         :param pulumi.Input[_builtins.bool] enable_vm_os_config: Whether to enable the instance operating system configuration.
@@ -2064,20 +2106,22 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] http_endpoint: Whether to enable access to instance metadata. Valid values:
                - enabled: Enabled.
                - disabled: Disabled.
-                 **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
         :param pulumi.Input[_builtins.int] http_put_response_hop_limit: The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
                
                > **NOTE:** From version 1.260.0, `http_put_response_hop_limit` can be modified.
         :param pulumi.Input[_builtins.str] http_tokens: Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
                - optional: Not mandatory.
                - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-                 **NOTE:** From version 1.260.0, `http_tokens` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_tokens` can be modified.
         :param pulumi.Input[_builtins.str] image_id: The Image ID.
         :param pulumi.Input[Union['EcsLaunchTemplateImageOptionsArgs', 'EcsLaunchTemplateImageOptionsArgsDict', 'outputs.EcsLaunchTemplateImageOptions']] image_options: The options of images. See `image_options` below.
-        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
         :param pulumi.Input[_builtins.str] instance_charge_type: Billing methods. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
-        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, call resource_alicloud_instances to obtain the latest instance type list.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         :param pulumi.Input[_builtins.str] internet_charge_type: Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: The maximum inbound bandwidth from the Internet network, measured in Mbit/s. Value range: [1, 200].
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outbound bandwidth from the Internet, its unit of measurement is Mbit/s. Value range: [0, 100].
@@ -2100,22 +2144,23 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: Whether or not to activate the security enhancement feature and install network security software free of charge. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N to which to assign the instance.
+        :param pulumi.Input[Union['EcsLaunchTemplateSecurityOptionsArgs', 'EcsLaunchTemplateSecurityOptionsArgsDict', 'outputs.EcsLaunchTemplateSecurityOptions']] security_options: The security options of the instance. See `security_options` below.
         :param pulumi.Input[_builtins.str] spot_duration: The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
         :param pulumi.Input[_builtins.float] spot_price_limit: Sets the maximum hourly instance price. Supports up to three decimal places.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. This parameter is valid and required only when InstanceChargeType is set to PostPaid. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
         :param pulumi.Input[Union['EcsLaunchTemplateSystemDiskArgs', 'EcsLaunchTemplateSystemDiskArgsDict', 'outputs.EcsLaunchTemplateSystemDisk']] system_disk: The System Disk. See `system_disk` below.
-        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`. This parameter conflicts with `system_disk`.
+        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[_builtins.str] system_disk_name: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to instance, block storage, and elastic network.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] template_resource_group_id: The template resource group id.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] template_tags: A mapping of tags to assign to the launch template.
         :param pulumi.Input[_builtins.bool] update_default_version_number: Whether to update the default version of the launch template to the latest version automatically. It is conflict with `default_version_number`.
-        :param pulumi.Input[_builtins.str] user_data: The User Data.
-        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead.
+        :param pulumi.Input[_builtins.str] user_data: The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `user_data` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
+        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead. This parameter conflicts with `user_data`.
         :param pulumi.Input[_builtins.str] version_description: The description of the launch template version. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: When creating a VPC-Connected instance, you must specify its VSwitch ID.
@@ -2134,6 +2179,8 @@ class EcsLaunchTemplate(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.120.0.
 
+        > **NOTE:** During ordinary refreshes, the `security_options` block is read back into state only when it is already present in state (for example after it was configured). Managing a template created without `security_options` does not add this block to state, so plans that do not update the template leave out-of-band `SecurityOptions` values untouched. Import restores the block and its public `trusted_system_mode` value when the remote object contains readable security options, but never restores the unreadable `enable_secure_boot` value. Creating a new version (for example by changing another versioned argument) is a full snapshot that does not carry out-of-band `SecurityOptions`, so those values are cleared by such an update. Declaring `security_options` for an imported template creates a new version, or replaces the template when `enable_secure_boot` changes.
+
         ## Example Usage
 
         Basic Usage
@@ -2144,7 +2191,6 @@ class EcsLaunchTemplate(pulumi.CustomResource):
 
         default = alicloud.get_zones(available_disk_category="cloud_efficiency",
             available_resource_creation="VSwitch")
-        default_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=default.zones[0].id)
         default_get_images = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
             owners="system")
         default_network = alicloud.vpc.Network("default",
@@ -2165,7 +2211,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
             host_name="terraform-example",
             instance_charge_type="PrePaid",
             instance_name="terraform-example",
-            instance_type=default_get_instance_types.instance_types[0].id,
+            instance_type="ecs.s6-c1m1.small",
             internet_charge_type="PayByBandwidth",
             internet_max_bandwidth_in=5,
             internet_max_bandwidth_out=5,
@@ -2283,6 +2329,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
                  security_enhancement_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_options: pulumi.Input[Optional[Union['EcsLaunchTemplateSecurityOptionsArgs', 'EcsLaunchTemplateSecurityOptionsArgsDict', 'outputs.EcsLaunchTemplateSecurityOptions']]] = None,
                  spot_duration: pulumi.Input[Optional[_builtins.str]] = None,
                  spot_price_limit: pulumi.Input[Optional[_builtins.float]] = None,
                  spot_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2346,6 +2393,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
             __props__.__dict__["security_enhancement_strategy"] = security_enhancement_strategy
             __props__.__dict__["security_group_id"] = security_group_id
             __props__.__dict__["security_group_ids"] = security_group_ids
+            __props__.__dict__["security_options"] = security_options
             __props__.__dict__["spot_duration"] = spot_duration
             __props__.__dict__["spot_price_limit"] = spot_price_limit
             __props__.__dict__["spot_strategy"] = spot_strategy
@@ -2412,6 +2460,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
             security_enhancement_strategy: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            security_options: pulumi.Input[Optional[Union['EcsLaunchTemplateSecurityOptionsArgs', 'EcsLaunchTemplateSecurityOptionsArgsDict', 'outputs.EcsLaunchTemplateSecurityOptions']]] = None,
             spot_duration: pulumi.Input[Optional[_builtins.str]] = None,
             spot_price_limit: pulumi.Input[Optional[_builtins.float]] = None,
             spot_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2439,9 +2488,9 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auto_release_time: Instance auto release time. The time is presented using the ISO8601 standard and in UTC time. The format is  YYYY-MM-DDTHH:MM:SSZ.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internet_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        :param pulumi.Input[_builtins.int] auto_renew_period: The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcsLaunchTemplateDataDiskArgs', 'EcsLaunchTemplateDataDiskArgsDict', 'outputs.EcsLaunchTemplateDataDisk']]]] data_disks: The list of data disks created with instance. See `data_disks` below.
-        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to 1. It is conflict with `update_default_version_number`.
+        :param pulumi.Input[_builtins.int] default_version_number: The version number of the default launch template version. Default to `1`. It is conflict with `update_default_version_number`.
         :param pulumi.Input[_builtins.str] deployment_set_id: The Deployment Set Id.
         :param pulumi.Input[_builtins.str] description: Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
         :param pulumi.Input[_builtins.bool] enable_vm_os_config: Whether to enable the instance operating system configuration.
@@ -2449,20 +2498,22 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] http_endpoint: Whether to enable access to instance metadata. Valid values:
                - enabled: Enabled.
                - disabled: Disabled.
-                 **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
         :param pulumi.Input[_builtins.int] http_put_response_hop_limit: The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
                
                > **NOTE:** From version 1.260.0, `http_put_response_hop_limit` can be modified.
         :param pulumi.Input[_builtins.str] http_tokens: Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
                - optional: Not mandatory.
                - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-                 **NOTE:** From version 1.260.0, `http_tokens` can be modified.
+               
+               > **NOTE:** From version 1.260.0, `http_tokens` can be modified.
         :param pulumi.Input[_builtins.str] image_id: The Image ID.
         :param pulumi.Input[Union['EcsLaunchTemplateImageOptionsArgs', 'EcsLaunchTemplateImageOptionsArgsDict', 'outputs.EcsLaunchTemplateImageOptions']] image_options: The options of images. See `image_options` below.
-        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+        :param pulumi.Input[_builtins.str] image_owner_alias: Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
         :param pulumi.Input[_builtins.str] instance_charge_type: Billing methods. Valid values: `PostPaid`, `PrePaid`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
-        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, call resource_alicloud_instances to obtain the latest instance type list.
+        :param pulumi.Input[_builtins.str] instance_type: Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         :param pulumi.Input[_builtins.str] internet_charge_type: Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: The maximum inbound bandwidth from the Internet network, measured in Mbit/s. Value range: [1, 200].
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outbound bandwidth from the Internet, its unit of measurement is Mbit/s. Value range: [0, 100].
@@ -2470,7 +2521,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the key pair.
                - Ignore this parameter for Windows instances. It is null by default. Even if you enter this parameter, only the  Password content is used.
                - The password logon method for Linux instances is set to forbidden upon initialization.
-        :param pulumi.Input[_builtins.int] latest_version_number: The latest version number of the launch template.
+        :param pulumi.Input[_builtins.int] latest_version_number: (Int) The latest version number of the launch template.
         :param pulumi.Input[_builtins.str] launch_template_name: The name of Launch Template.
         :param pulumi.Input[_builtins.str] name: It has been deprecated from version 1.120.0, and use field `launch_template_name` instead.
         :param pulumi.Input[Union['EcsLaunchTemplateNetworkInterfacesArgs', 'EcsLaunchTemplateNetworkInterfacesArgsDict', 'outputs.EcsLaunchTemplateNetworkInterfaces']] network_interfaces: The list of network interfaces created with instance. See `network_interfaces` below.
@@ -2486,22 +2537,23 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: Whether or not to activate the security enhancement feature and install network security software free of charge. Valid values: `Active`, `Deactive`.
         :param pulumi.Input[_builtins.str] security_group_id: The security group ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The ID of security group N to which to assign the instance.
+        :param pulumi.Input[Union['EcsLaunchTemplateSecurityOptionsArgs', 'EcsLaunchTemplateSecurityOptionsArgsDict', 'outputs.EcsLaunchTemplateSecurityOptions']] security_options: The security options of the instance. See `security_options` below.
         :param pulumi.Input[_builtins.str] spot_duration: The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
         :param pulumi.Input[_builtins.float] spot_price_limit: Sets the maximum hourly instance price. Supports up to three decimal places.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy for a Pay-As-You-Go instance. This parameter is valid and required only when InstanceChargeType is set to PostPaid. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
         :param pulumi.Input[Union['EcsLaunchTemplateSystemDiskArgs', 'EcsLaunchTemplateSystemDiskArgsDict', 'outputs.EcsLaunchTemplateSystemDisk']] system_disk: The System Disk. See `system_disk` below.
-        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.str] system_disk_category: It has been deprecated from version 1.120.0, and use field `system_disk` instead. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`. This parameter conflicts with `system_disk`.
+        :param pulumi.Input[_builtins.str] system_disk_description: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[_builtins.str] system_disk_name: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
-        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        :param pulumi.Input[_builtins.int] system_disk_size: It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to instance, block storage, and elastic network.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.str] template_resource_group_id: The template resource group id.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] template_tags: A mapping of tags to assign to the launch template.
         :param pulumi.Input[_builtins.bool] update_default_version_number: Whether to update the default version of the launch template to the latest version automatically. It is conflict with `default_version_number`.
-        :param pulumi.Input[_builtins.str] user_data: The User Data.
-        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead.
+        :param pulumi.Input[_builtins.str] user_data: The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `user_data` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
+        :param pulumi.Input[_builtins.str] userdata: It has been deprecated from version 1.120.0, and use field `user_data` instead. This parameter conflicts with `user_data`.
         :param pulumi.Input[_builtins.str] version_description: The description of the launch template version. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: When creating a VPC-Connected instance, you must specify its VSwitch ID.
@@ -2548,6 +2600,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         __props__.__dict__["security_enhancement_strategy"] = security_enhancement_strategy
         __props__.__dict__["security_group_id"] = security_group_id
         __props__.__dict__["security_group_ids"] = security_group_ids
+        __props__.__dict__["security_options"] = security_options
         __props__.__dict__["spot_duration"] = spot_duration
         __props__.__dict__["spot_price_limit"] = spot_price_limit
         __props__.__dict__["spot_strategy"] = spot_strategy
@@ -2608,6 +2661,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
             security_enhancement_strategy: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             security_group_ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+            security_options: pulumi.Input[Optional[Union['EcsLaunchTemplateSecurityOptionsArgs', 'EcsLaunchTemplateSecurityOptionsArgsDict', 'outputs.EcsLaunchTemplateSecurityOptions']]] = None,
             spot_duration: pulumi.Input[Optional[_builtins.str]] = None,
             spot_price_limit: pulumi.Input[Optional[_builtins.float]] = None,
             spot_strategy: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2664,6 +2718,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         __props__["securityEnhancementStrategy"] = security_enhancement_strategy
         __props__["securityGroupId"] = security_group_id
         __props__["securityGroupIds"] = security_group_ids
+        __props__["securityOptions"] = security_options
         __props__["spotDuration"] = spot_duration
         __props__["spotPriceLimit"] = spot_price_limit
         __props__["spotStrategy"] = spot_strategy
@@ -2704,7 +2759,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Output[_builtins.int]:
         """
-        The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+        The auto-renewal period of the instance. Valid values when `period_unit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -2720,7 +2775,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @pulumi.getter(name="defaultVersionNumber")
     def default_version_number(self) -> pulumi.Output[_builtins.int]:
         """
-        The version number of the default launch template version. Default to 1. It is conflict with `update_default_version_number`.
+        The version number of the default launch template version. Default to `1`. It is conflict with `update_default_version_number`.
         """
         return pulumi.get(self, "default_version_number")
 
@@ -2763,7 +2818,8 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         Whether to enable access to instance metadata. Valid values:
         - enabled: Enabled.
         - disabled: Disabled.
-          **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
+
+        > **NOTE:** From version 1.260.0, `http_endpoint` can be modified.
         """
         return pulumi.get(self, "http_endpoint")
 
@@ -2784,7 +2840,8 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
         - optional: Not mandatory.
         - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-          **NOTE:** From version 1.260.0, `http_tokens` can be modified.
+
+        > **NOTE:** From version 1.260.0, `http_tokens` can be modified.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -2808,7 +2865,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @pulumi.getter(name="imageOwnerAlias")
     def image_owner_alias(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+        Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
         """
         return pulumi.get(self, "image_owner_alias")
 
@@ -2832,7 +2889,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Instance type. For more information, call resource_alicloud_instances to obtain the latest instance type list.
+        Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2882,7 +2939,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @pulumi.getter(name="latestVersionNumber")
     def latest_version_number(self) -> pulumi.Output[_builtins.int]:
         """
-        The latest version number of the launch template.
+        (Int) The latest version number of the launch template.
         """
         return pulumi.get(self, "latest_version_number")
 
@@ -2994,6 +3051,14 @@ class EcsLaunchTemplate(pulumi.CustomResource):
         return pulumi.get(self, "security_group_ids")
 
     @_builtins.property
+    @pulumi.getter(name="securityOptions")
+    def security_options(self) -> pulumi.Output[Optional['outputs.EcsLaunchTemplateSecurityOptions']]:
+        """
+        The security options of the instance. See `security_options` below.
+        """
+        return pulumi.get(self, "security_options")
+
+    @_builtins.property
     @pulumi.getter(name="spotDuration")
     def spot_duration(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -3030,7 +3095,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_category(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. Valid values: `all`, `cloud`, `ephemeral_ssd`, `cloud_essd`, `cloud_efficiency`, `cloud_ssd`, `local_disk`. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -3039,7 +3104,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_description(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_description")
 
@@ -3057,7 +3122,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.""")
     def system_disk_size(self) -> pulumi.Output[_builtins.int]:
         """
-        It has been deprecated from version 1.120.0, and use field `system_disk` instead.
+        It has been deprecated from version 1.120.0, and use field `system_disk` instead. This parameter conflicts with `system_disk`.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -3099,7 +3164,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @pulumi.getter(name="userData")
     def user_data(self) -> pulumi.Output[_builtins.str]:
         """
-        The User Data.
+        The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `user_data` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
         """
         return pulumi.get(self, "user_data")
 
@@ -3108,7 +3173,7 @@ class EcsLaunchTemplate(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.""")
     def userdata(self) -> pulumi.Output[_builtins.str]:
         """
-        It has been deprecated from version 1.120.0, and use field `user_data` instead.
+        It has been deprecated from version 1.120.0, and use field `user_data` instead. This parameter conflicts with `user_data`.
         """
         return pulumi.get(self, "userdata")
 

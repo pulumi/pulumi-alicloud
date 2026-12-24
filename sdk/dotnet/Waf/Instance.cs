@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Waf
     public partial class Instance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        /// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         /// </summary>
         [Output("bigScreen")]
         public Output<string> BigScreen { get; private set; } = null!;
@@ -85,7 +85,7 @@ namespace Pulumi.AliCloud.Waf
         public Output<string> ExclusiveIpPackage { get; private set; } = null!;
 
         /// <summary>
-        /// The extra bandwidth. Unit: Mbit/s.
+        /// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         /// </summary>
         [Output("extBandwidth")]
         public Output<string> ExtBandwidth { get; private set; } = null!;
@@ -97,27 +97,27 @@ namespace Pulumi.AliCloud.Waf
         public Output<string> ExtDomainPackage { get; private set; } = null!;
 
         /// <summary>
-        /// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+        /// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
         /// </summary>
         [Output("logStorage")]
         public Output<string> LogStorage { get; private set; } = null!;
 
         /// <summary>
-        /// Log storage period. Unit: day. Valid values: [180, 360].
+        /// Log storage period. Unit: day. Valid values: `180`, `360`.
         /// </summary>
         [Output("logTime")]
         public Output<string> LogTime { get; private set; } = null!;
 
         /// <summary>
-        /// Type of configuration change. Valid value: Upgrade.
+        /// Type of configuration change. Valid value: `Upgrade`.
         /// </summary>
         [Output("modifyType")]
         public Output<string?> ModifyType { get; private set; } = null!;
 
         /// <summary>
         /// Subscription plan:
-        /// * China site customers can purchase the following versions of China Mainland region, valid values: ["Version3", "Version4", "Version5"].
-        /// * China site customers can purchase the following versions of International region, valid values: ["VersionProAsia", "VersionBusinessAsia", "VersionEnterpriseAsia"]
+        /// * China site customers can purchase the following versions of China Mainland region, valid values: `Version3`, `Version4`, `Version5`.
+        /// * China site customers can purchase the following versions of International region, valid values: `VersionProAsia`, `VersionBusinessAsia`, `VersionEnterpriseAsia`
         /// * International site customers can purchase the following versions of China Mainland region: ["VersionProChina", "VersionBusinessChina", "VersionEnterpriseChina"]
         /// * International site customers can purchase the following versions of International region: ["VersionPro", "VersionBusiness", "VersionEnterprise"].
         /// </summary>
@@ -131,7 +131,7 @@ namespace Pulumi.AliCloud.Waf
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// Specify whether professional service is supported. Valid values: ["true", "false"]
+        /// Specify whether professional service is supported. Valid values: `True`, `False`
         /// </summary>
         [Output("prefessionalService")]
         public Output<string> PrefessionalService { get; private set; } = null!;
@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.Waf
         /// <summary>
         /// Renewal status of WAF service. Valid values:
         /// * AutoRenewal: The service time of WAF is renewed automatically.
-        /// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+        /// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Output("renewalStatus")]
         public Output<string?> RenewalStatus { get; private set; } = null!;
@@ -163,19 +163,19 @@ namespace Pulumi.AliCloud.Waf
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the instance.
+        /// (Int) The status of the instance.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+        /// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Output("subscriptionType")]
         public Output<string> SubscriptionType { get; private set; } = null!;
 
         /// <summary>
-        /// Specify whether Log service is supported. Valid values: ["true", "false"]
+        /// Specify whether Log service is supported. Valid values: `True`, `False`
         /// </summary>
         [Output("wafLog")]
         public Output<string> WafLog { get; private set; } = null!;
@@ -227,7 +227,7 @@ namespace Pulumi.AliCloud.Waf
     public sealed class InstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        /// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         /// </summary>
         [Input("bigScreen", required: true)]
         public Input<string> BigScreen { get; set; } = null!;
@@ -239,7 +239,7 @@ namespace Pulumi.AliCloud.Waf
         public Input<string> ExclusiveIpPackage { get; set; } = null!;
 
         /// <summary>
-        /// The extra bandwidth. Unit: Mbit/s.
+        /// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         /// </summary>
         [Input("extBandwidth", required: true)]
         public Input<string> ExtBandwidth { get; set; } = null!;
@@ -251,27 +251,27 @@ namespace Pulumi.AliCloud.Waf
         public Input<string> ExtDomainPackage { get; set; } = null!;
 
         /// <summary>
-        /// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+        /// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
         /// </summary>
         [Input("logStorage", required: true)]
         public Input<string> LogStorage { get; set; } = null!;
 
         /// <summary>
-        /// Log storage period. Unit: day. Valid values: [180, 360].
+        /// Log storage period. Unit: day. Valid values: `180`, `360`.
         /// </summary>
         [Input("logTime", required: true)]
         public Input<string> LogTime { get; set; } = null!;
 
         /// <summary>
-        /// Type of configuration change. Valid value: Upgrade.
+        /// Type of configuration change. Valid value: `Upgrade`.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
         /// Subscription plan:
-        /// * China site customers can purchase the following versions of China Mainland region, valid values: ["Version3", "Version4", "Version5"].
-        /// * China site customers can purchase the following versions of International region, valid values: ["VersionProAsia", "VersionBusinessAsia", "VersionEnterpriseAsia"]
+        /// * China site customers can purchase the following versions of China Mainland region, valid values: `Version3`, `Version4`, `Version5`.
+        /// * China site customers can purchase the following versions of International region, valid values: `VersionProAsia`, `VersionBusinessAsia`, `VersionEnterpriseAsia`
         /// * International site customers can purchase the following versions of China Mainland region: ["VersionProChina", "VersionBusinessChina", "VersionEnterpriseChina"]
         /// * International site customers can purchase the following versions of International region: ["VersionPro", "VersionBusiness", "VersionEnterprise"].
         /// </summary>
@@ -285,7 +285,7 @@ namespace Pulumi.AliCloud.Waf
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Specify whether professional service is supported. Valid values: ["true", "false"]
+        /// Specify whether professional service is supported. Valid values: `True`, `False`
         /// </summary>
         [Input("prefessionalService", required: true)]
         public Input<string> PrefessionalService { get; set; } = null!;
@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.Waf
         /// <summary>
         /// Renewal status of WAF service. Valid values:
         /// * AutoRenewal: The service time of WAF is renewed automatically.
-        /// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+        /// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
@@ -317,13 +317,13 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+        /// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Input("subscriptionType", required: true)]
         public Input<string> SubscriptionType { get; set; } = null!;
 
         /// <summary>
-        /// Specify whether Log service is supported. Valid values: ["true", "false"]
+        /// Specify whether Log service is supported. Valid values: `True`, `False`
         /// </summary>
         [Input("wafLog", required: true)]
         public Input<string> WafLog { get; set; } = null!;
@@ -337,7 +337,7 @@ namespace Pulumi.AliCloud.Waf
     public sealed class InstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Specify whether big screen is supported. Valid values: ["0", "1"]. "0" for false and "1" for true.
+        /// Specify whether big screen is supported. Valid values: `0`, `1`. "0" for false and "1" for true.
         /// </summary>
         [Input("bigScreen")]
         public Input<string>? BigScreen { get; set; }
@@ -349,7 +349,7 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? ExclusiveIpPackage { get; set; }
 
         /// <summary>
-        /// The extra bandwidth. Unit: Mbit/s.
+        /// The extra bandwidth. Unit: Mbit/s. Valid values: `0` to `5000`. The value must be a multiple of `50`.
         /// </summary>
         [Input("extBandwidth")]
         public Input<string>? ExtBandwidth { get; set; }
@@ -361,27 +361,27 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? ExtDomainPackage { get; set; }
 
         /// <summary>
-        /// Log storage size. Unit: T. Valid values: [3, 5, 10, 20, 50].
+        /// Log storage size. Unit: T. Valid values: `3`, `5`, `10`, `20`, `50`.
         /// </summary>
         [Input("logStorage")]
         public Input<string>? LogStorage { get; set; }
 
         /// <summary>
-        /// Log storage period. Unit: day. Valid values: [180, 360].
+        /// Log storage period. Unit: day. Valid values: `180`, `360`.
         /// </summary>
         [Input("logTime")]
         public Input<string>? LogTime { get; set; }
 
         /// <summary>
-        /// Type of configuration change. Valid value: Upgrade.
+        /// Type of configuration change. Valid value: `Upgrade`.
         /// </summary>
         [Input("modifyType")]
         public Input<string>? ModifyType { get; set; }
 
         /// <summary>
         /// Subscription plan:
-        /// * China site customers can purchase the following versions of China Mainland region, valid values: ["Version3", "Version4", "Version5"].
-        /// * China site customers can purchase the following versions of International region, valid values: ["VersionProAsia", "VersionBusinessAsia", "VersionEnterpriseAsia"]
+        /// * China site customers can purchase the following versions of China Mainland region, valid values: `Version3`, `Version4`, `Version5`.
+        /// * China site customers can purchase the following versions of International region, valid values: `VersionProAsia`, `VersionBusinessAsia`, `VersionEnterpriseAsia`
         /// * International site customers can purchase the following versions of China Mainland region: ["VersionProChina", "VersionBusinessChina", "VersionEnterpriseChina"]
         /// * International site customers can purchase the following versions of International region: ["VersionPro", "VersionBusiness", "VersionEnterprise"].
         /// </summary>
@@ -395,7 +395,7 @@ namespace Pulumi.AliCloud.Waf
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Specify whether professional service is supported. Valid values: ["true", "false"]
+        /// Specify whether professional service is supported. Valid values: `True`, `False`
         /// </summary>
         [Input("prefessionalService")]
         public Input<string>? PrefessionalService { get; set; }
@@ -415,7 +415,7 @@ namespace Pulumi.AliCloud.Waf
         /// <summary>
         /// Renewal status of WAF service. Valid values:
         /// * AutoRenewal: The service time of WAF is renewed automatically.
-        /// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: "On" and "Off". Default to "Off".
+        /// * ManualRenewal (default): The service time of WAF is renewed manually.Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Input("renewalStatus")]
         public Input<string>? RenewalStatus { get; set; }
@@ -427,19 +427,19 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the instance.
+        /// (Int) The status of the instance.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }
 
         /// <summary>
-        /// Subscription of WAF service. Valid values: ["Subscription", "PayAsYouGo"].
+        /// Subscription of WAF service. Valid values: `Subscription`, `PayAsYouGo`.
         /// </summary>
         [Input("subscriptionType")]
         public Input<string>? SubscriptionType { get; set; }
 
         /// <summary>
-        /// Specify whether Log service is supported. Valid values: ["true", "false"]
+        /// Specify whether Log service is supported. Valid values: `True`, `False`
         /// </summary>
         [Input("wafLog")]
         public Input<string>? WafLog { get; set; }

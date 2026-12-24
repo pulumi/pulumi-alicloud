@@ -108,14 +108,14 @@ public class HoneypotPreset extends com.pulumi.resources.CustomResource {
         return this.honeypotImageName;
     }
     /**
-     * Unique ID of honeypot Template
+     * (String) Unique ID of honeypot Template
      * 
      */
     @Export(name="honeypotPresetId", refs={String.class}, tree="[0]")
     private Output<String> honeypotPresetId;
 
     /**
-     * @return Unique ID of honeypot Template
+     * @return (String) Unique ID of honeypot Template
      * 
      */
     public Output<String> honeypotPresetId() {

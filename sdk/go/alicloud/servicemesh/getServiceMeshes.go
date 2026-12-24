@@ -44,13 +44,13 @@ type GetServiceMeshesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Service Mesh Service Meshes. Each element contains the following attributes:
+	// A list of Service Mesh Service Meshes.
 	Meshes    []GetServiceMeshesMesh `pulumi:"meshes"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// A list of Service Mesh names.
+	// (List) A list of Service Mesh names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the Service Mesh instance.
+	// (String) The status of the Service Mesh instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -105,7 +105,7 @@ func (o GetServiceMeshesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Service Mesh Service Meshes. Each element contains the following attributes:
+// A list of Service Mesh Service Meshes.
 func (o GetServiceMeshesResultOutput) Meshes() GetServiceMeshesMeshArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesResult) []GetServiceMeshesMesh { return v.Meshes }).(GetServiceMeshesMeshArrayOutput)
 }
@@ -114,7 +114,7 @@ func (o GetServiceMeshesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMeshesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Service Mesh names.
+// (List) A list of Service Mesh names.
 func (o GetServiceMeshesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -123,7 +123,7 @@ func (o GetServiceMeshesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMeshesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Service Mesh instance.
+// (String) The status of the Service Mesh instance.
 func (o GetServiceMeshesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMeshesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

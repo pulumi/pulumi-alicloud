@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
     public sealed class GetInstancesInstanceIpWhitelistResult
     {
         /// <summary>
-        /// The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
+        /// (String) The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
         /// </summary>
         public readonly string IpGroupAttribute;
         /// <summary>
-        /// IP whitelist group name
+        /// (String) IP whitelist group name.
         /// </summary>
         public readonly string IpGroupName;
         /// <summary>
-        /// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
+        /// (String) List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
         /// </summary>
         public readonly string SecurityIpList;
 

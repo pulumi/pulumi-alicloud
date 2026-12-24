@@ -30,7 +30,9 @@ class SecretArgs:
         """
         The set of arguments for constructing a Secret resource.
 
-        :param pulumi.Input[_builtins.str] gateway_type: The gateway type.
+        :param pulumi.Input[_builtins.str] gateway_type: The gateway type. Supported values:
+               - `API`: API gateway.
+               - `AI`: AI gateway.
         :param pulumi.Input['SecretKmsConfigArgs'] kms_config: The KMS config of the secret. See `kms_config` below.
         :param pulumi.Input[_builtins.str] secret_data: The KMS credential value.
         :param pulumi.Input[_builtins.str] secret_source: The source of the key.
@@ -50,7 +52,9 @@ class SecretArgs:
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The gateway type.
+        The gateway type. Supported values:
+        - `API`: API gateway.
+        - `AI`: AI gateway.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -135,16 +139,18 @@ class _SecretState:
         """
         Input properties used for looking up and filtering Secret resources.
 
-        :param pulumi.Input[_builtins.int] create_timestamp: The creation timestamp of the secret.
+        :param pulumi.Input[_builtins.int] create_timestamp: (Int) The creation timestamp of the secret.
         :param pulumi.Input[_builtins.str] description: The secret description.
-        :param pulumi.Input[_builtins.str] gateway_type: The gateway type.
+        :param pulumi.Input[_builtins.str] gateway_type: The gateway type. Supported values:
+               - `API`: API gateway.
+               - `AI`: AI gateway.
         :param pulumi.Input['SecretKmsConfigArgs'] kms_config: The KMS config of the secret. See `kms_config` below.
         :param pulumi.Input[_builtins.str] name: The secret name.
-        :param pulumi.Input[_builtins.int] reference_count: The reference count of the secret.
+        :param pulumi.Input[_builtins.int] reference_count: (Int) The reference count of the secret.
         :param pulumi.Input[_builtins.str] secret_data: The KMS credential value.
         :param pulumi.Input[_builtins.str] secret_source: The source of the key.
-        :param pulumi.Input[_builtins.str] status: The status of the secret.
-        :param pulumi.Input[_builtins.int] update_timestamp: The update timestamp of the secret.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the secret.
+        :param pulumi.Input[_builtins.int] update_timestamp: (Int) The update timestamp of the secret.
         """
         if create_timestamp is not None:
             pulumi.set(__self__, "create_timestamp", create_timestamp)
@@ -171,7 +177,7 @@ class _SecretState:
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation timestamp of the secret.
+        (Int) The creation timestamp of the secret.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -195,7 +201,9 @@ class _SecretState:
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The gateway type.
+        The gateway type. Supported values:
+        - `API`: API gateway.
+        - `AI`: AI gateway.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -231,7 +239,7 @@ class _SecretState:
     @pulumi.getter(name="referenceCount")
     def reference_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The reference count of the secret.
+        (Int) The reference count of the secret.
         """
         return pulumi.get(self, "reference_count")
 
@@ -267,7 +275,7 @@ class _SecretState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the secret.
+        (String) The status of the secret.
         """
         return pulumi.get(self, "status")
 
@@ -279,7 +287,7 @@ class _SecretState:
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The update timestamp of the secret.
+        (Int) The update timestamp of the secret.
         """
         return pulumi.get(self, "update_timestamp")
 
@@ -372,7 +380,9 @@ class Secret(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The secret description.
-        :param pulumi.Input[_builtins.str] gateway_type: The gateway type.
+        :param pulumi.Input[_builtins.str] gateway_type: The gateway type. Supported values:
+               - `API`: API gateway.
+               - `AI`: AI gateway.
         :param pulumi.Input[Union['SecretKmsConfigArgs', 'SecretKmsConfigArgsDict', 'outputs.SecretKmsConfig']] kms_config: The KMS config of the secret. See `kms_config` below.
         :param pulumi.Input[_builtins.str] name: The secret name.
         :param pulumi.Input[_builtins.str] secret_data: The KMS credential value.
@@ -529,16 +539,18 @@ class Secret(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_timestamp: The creation timestamp of the secret.
+        :param pulumi.Input[_builtins.int] create_timestamp: (Int) The creation timestamp of the secret.
         :param pulumi.Input[_builtins.str] description: The secret description.
-        :param pulumi.Input[_builtins.str] gateway_type: The gateway type.
+        :param pulumi.Input[_builtins.str] gateway_type: The gateway type. Supported values:
+               - `API`: API gateway.
+               - `AI`: AI gateway.
         :param pulumi.Input[Union['SecretKmsConfigArgs', 'SecretKmsConfigArgsDict', 'outputs.SecretKmsConfig']] kms_config: The KMS config of the secret. See `kms_config` below.
         :param pulumi.Input[_builtins.str] name: The secret name.
-        :param pulumi.Input[_builtins.int] reference_count: The reference count of the secret.
+        :param pulumi.Input[_builtins.int] reference_count: (Int) The reference count of the secret.
         :param pulumi.Input[_builtins.str] secret_data: The KMS credential value.
         :param pulumi.Input[_builtins.str] secret_source: The source of the key.
-        :param pulumi.Input[_builtins.str] status: The status of the secret.
-        :param pulumi.Input[_builtins.int] update_timestamp: The update timestamp of the secret.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the secret.
+        :param pulumi.Input[_builtins.int] update_timestamp: (Int) The update timestamp of the secret.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -586,7 +598,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="createTimestamp")
     def create_timestamp(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation timestamp of the secret.
+        (Int) The creation timestamp of the secret.
         """
         return pulumi.get(self, "create_timestamp")
 
@@ -602,7 +614,9 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The gateway type.
+        The gateway type. Supported values:
+        - `API`: API gateway.
+        - `AI`: AI gateway.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -626,7 +640,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="referenceCount")
     def reference_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The reference count of the secret.
+        (Int) The reference count of the secret.
         """
         return pulumi.get(self, "reference_count")
 
@@ -650,7 +664,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the secret.
+        (String) The status of the secret.
         """
         return pulumi.get(self, "status")
 
@@ -658,7 +672,7 @@ class Secret(pulumi.CustomResource):
     @pulumi.getter(name="updateTimestamp")
     def update_timestamp(self) -> pulumi.Output[_builtins.int]:
         """
-        The update timestamp of the secret.
+        (Int) The update timestamp of the secret.
         """
         return pulumi.get(self, "update_timestamp")
 

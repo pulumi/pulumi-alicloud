@@ -106,7 +106,7 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class GetPermissionArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// </summary>
         [Input("enable")]
         public string? Enable { get; set; }
@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class GetPermissionInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// </summary>
         [Input("enable")]
         public Input<string>? Enable { get; set; }
@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.KVStore
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

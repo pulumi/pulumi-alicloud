@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Output<string> SnapshotName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+        /// (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -181,7 +181,7 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Input<string>? SnapshotName { get; set; }
 
         /// <summary>
-        /// The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+        /// (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetCustomDomainsDomainResult
     {
         /// <summary>
-        /// The account id.
+        /// (String) The account id.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The API version of the Function Compute service.
+        /// (String) The API version of the Function Compute service.
         /// </summary>
         public readonly string ApiVersion;
         /// <summary>
         /// The configuration of HTTPS certificate.
         /// </summary>
-        public readonly Outputs.GetCustomDomainsDomainCertConfigResult CertConfig;
+        public readonly ImmutableArray<Outputs.GetCustomDomainsDomainCertConfigResult> CertConfigs;
         /// <summary>
-        /// The created time of the custom domain.
+        /// (String) The created time of the custom domain.
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// The custom domain name.
+        /// (String) The custom domain name.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The custom domain id, same as domain name.
+        /// (String) The custom domain id, same as domain name.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The last modified time of the custom domain.
+        /// (String) The last modified time of the custom domain.
         /// </summary>
         public readonly string LastModifiedTime;
         /// <summary>
-        /// The custom domain protocol.
+        /// (String) The custom domain protocol.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             string apiVersion,
 
-            Outputs.GetCustomDomainsDomainCertConfigResult certConfig,
+            ImmutableArray<Outputs.GetCustomDomainsDomainCertConfigResult> certConfigs,
 
             string createdTime,
 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.FC.Outputs
         {
             AccountId = accountId;
             ApiVersion = apiVersion;
-            CertConfig = certConfig;
+            CertConfigs = certConfigs;
             CreatedTime = createdTime;
             DomainName = domainName;
             Id = id;

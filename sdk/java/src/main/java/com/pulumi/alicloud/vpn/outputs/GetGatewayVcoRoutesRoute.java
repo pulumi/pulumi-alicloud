@@ -12,32 +12,32 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayVcoRoutesRoute {
     /**
-     * @return List of autonomous system numbers through which BGP routing entries pass.
+     * @return (String) List of autonomous system numbers through which BGP routing entries pass.
      * 
      */
     private String asPath;
     /**
-     * @return The creation time of the VPN destination route.
+     * @return (String) The creation time of the VPN destination route.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Vpn Gateway Vco Routes.
+     * @return (String) The ID of the Vpn Gateway Vco Routes.
      * 
      */
     private String id;
     /**
-     * @return The next hop of the destination route.
+     * @return (String) The next hop of the destination route.
      * 
      */
     private String nextHop;
     /**
-     * @return The destination network segment of the destination route.
+     * @return (String) The destination network segment of the destination route.
      * 
      */
     private String routeDest;
     /**
-     * @return The source CIDR block of the destination route.
+     * @return (String) The source CIDR block of the destination route.
      * 
      */
     private String source;
@@ -52,49 +52,49 @@ public final class GetGatewayVcoRoutesRoute {
      */
     private String vpnConnectionId;
     /**
-     * @return The weight value of the destination route.
+     * @return (Int) The weight value of the destination route.
      * 
      */
     private Integer weight;
 
     private GetGatewayVcoRoutesRoute() {}
     /**
-     * @return List of autonomous system numbers through which BGP routing entries pass.
+     * @return (String) List of autonomous system numbers through which BGP routing entries pass.
      * 
      */
     public String asPath() {
         return this.asPath;
     }
     /**
-     * @return The creation time of the VPN destination route.
+     * @return (String) The creation time of the VPN destination route.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Vpn Gateway Vco Routes.
+     * @return (String) The ID of the Vpn Gateway Vco Routes.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The next hop of the destination route.
+     * @return (String) The next hop of the destination route.
      * 
      */
     public String nextHop() {
         return this.nextHop;
     }
     /**
-     * @return The destination network segment of the destination route.
+     * @return (String) The destination network segment of the destination route.
      * 
      */
     public String routeDest() {
         return this.routeDest;
     }
     /**
-     * @return The source CIDR block of the destination route.
+     * @return (String) The source CIDR block of the destination route.
      * 
      */
     public String source() {
@@ -115,7 +115,7 @@ public final class GetGatewayVcoRoutesRoute {
         return this.vpnConnectionId;
     }
     /**
-     * @return The weight value of the destination route.
+     * @return (Int) The weight value of the destination route.
      * 
      */
     public Integer weight() {

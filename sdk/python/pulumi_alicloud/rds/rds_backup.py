@@ -25,6 +25,7 @@ class RdsBackupArgs:
                  backup_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  backup_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 expect_expire_time: pulumi.Input[Optional[_builtins.str]] = None,
                  remove_from_state: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         The set of arguments for constructing a RdsBackup resource.
@@ -40,7 +41,7 @@ class RdsBackupArgs:
                > **NOTE:**  * When using logical backup, the database must contain data (the data cannot be empty).
                
                > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
-        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] backup_strategy: The backup strategy. Valid values:
@@ -52,6 +53,62 @@ class RdsBackupArgs:
                > **NOTE:**  This parameter takes effect only when the `BackupStrategy` parameter is specified and its value is `db`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
+        :param pulumi.Input[_builtins.str] expect_expire_time: The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backup_retention_period`.
+               
+               > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backup_retention_period` to be set. The provider rejects `expect_expire_time` at plan time when `backup_retention_period` is not set.
+               
+               > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+               
+               > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+               
+               SQL Server single-database physical full backup with a retention period and an extended expire time:
+               
+               ```python
+               import pulumi
+               import pulumi_alicloud as alicloud
+               
+               example = alicloud.rds.get_zones(engine="SQLServer",
+                   engine_version="2019_ent",
+                   instance_charge_type="PostPaid",
+                   category="AlwaysOn",
+                   db_instance_storage_type="cloud_essd")
+               example_network = alicloud.vpc.Network("example",
+                   vpc_name="terraform-example",
+                   cidr_block="172.16.0.0/16")
+               example_switch = alicloud.vpc.Switch("example",
+                   vpc_id=example_network.id,
+                   cidr_block="172.16.0.0/24",
+                   zone_id=example.zones[0].id,
+                   vswitch_name="terraform-example")
+               example_instance = alicloud.rds.Instance("example",
+                   engine="SQLServer",
+                   engine_version="2019_ent",
+                   db_instance_storage_type="cloud_essd",
+                   instance_type="mssql.x4.medium.e2",
+                   instance_storage=20,
+                   vswitch_id=example_switch.id,
+                   instance_name="terraform-example",
+                   category="AlwaysOn",
+                   sql_collector_status="Enabled",
+                   sql_collector_config_value=30)
+               example_database = alicloud.rds.Database("example",
+                   instance_id=example_instance.id,
+                   data_base_name="exampledb",
+                   character_set="Chinese_PRC_CI_AS")
+               # expect_expire_time only extends the expire time: the new point must be
+               # later than the current expire time and no more than 730 days beyond it.
+               # Use a fixed UTC time point inside that window; timestamp()-based
+               # expressions change on every plan and never converge.
+               example_rds_backup = alicloud.rds.RdsBackup("example",
+                   db_instance_id=example_instance.id,
+                   backup_strategy="db",
+                   backup_method="Physical",
+                   backup_type="FullBackup",
+                   backup_retention_period=7,
+                   db_name=example_database.data_base_name,
+                   expect_expire_time="2028-11-01T00:00Z",
+                   remove_from_state=True)
+               ```
         :param pulumi.Input[_builtins.bool] remove_from_state: Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
         """
         pulumi.set(__self__, "db_instance_id", db_instance_id)
@@ -65,6 +122,8 @@ class RdsBackupArgs:
             pulumi.set(__self__, "backup_type", backup_type)
         if db_name is not None:
             pulumi.set(__self__, "db_name", db_name)
+        if expect_expire_time is not None:
+            pulumi.set(__self__, "expect_expire_time", expect_expire_time)
         if remove_from_state is not None:
             pulumi.set(__self__, "remove_from_state", remove_from_state)
 
@@ -105,7 +164,7 @@ class RdsBackupArgs:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -158,6 +217,73 @@ class RdsBackupArgs:
         pulumi.set(self, "db_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="expectExpireTime")
+    def expect_expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backup_retention_period`.
+
+        > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backup_retention_period` to be set. The provider rejects `expect_expire_time` at plan time when `backup_retention_period` is not set.
+
+        > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+
+        > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+
+        SQL Server single-database physical full backup with a retention period and an extended expire time:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        example = alicloud.rds.get_zones(engine="SQLServer",
+            engine_version="2019_ent",
+            instance_charge_type="PostPaid",
+            category="AlwaysOn",
+            db_instance_storage_type="cloud_essd")
+        example_network = alicloud.vpc.Network("example",
+            vpc_name="terraform-example",
+            cidr_block="172.16.0.0/16")
+        example_switch = alicloud.vpc.Switch("example",
+            vpc_id=example_network.id,
+            cidr_block="172.16.0.0/24",
+            zone_id=example.zones[0].id,
+            vswitch_name="terraform-example")
+        example_instance = alicloud.rds.Instance("example",
+            engine="SQLServer",
+            engine_version="2019_ent",
+            db_instance_storage_type="cloud_essd",
+            instance_type="mssql.x4.medium.e2",
+            instance_storage=20,
+            vswitch_id=example_switch.id,
+            instance_name="terraform-example",
+            category="AlwaysOn",
+            sql_collector_status="Enabled",
+            sql_collector_config_value=30)
+        example_database = alicloud.rds.Database("example",
+            instance_id=example_instance.id,
+            data_base_name="exampledb",
+            character_set="Chinese_PRC_CI_AS")
+        # expect_expire_time only extends the expire time: the new point must be
+        # later than the current expire time and no more than 730 days beyond it.
+        # Use a fixed UTC time point inside that window; timestamp()-based
+        # expressions change on every plan and never converge.
+        example_rds_backup = alicloud.rds.RdsBackup("example",
+            db_instance_id=example_instance.id,
+            backup_strategy="db",
+            backup_method="Physical",
+            backup_type="FullBackup",
+            backup_retention_period=7,
+            db_name=example_database.data_base_name,
+            expect_expire_time="2028-11-01T00:00Z",
+            remove_from_state=True)
+        ```
+        """
+        return pulumi.get(self, "expect_expire_time")
+
+    @expect_expire_time.setter
+    def expect_expire_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expect_expire_time", value)
+
+    @_builtins.property
     @pulumi.getter(name="removeFromState")
     def remove_from_state(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -174,19 +300,22 @@ class RdsBackupArgs:
 class _RdsBackupState:
     def __init__(__self__, *,
                  backup_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 backup_job_id: pulumi.Input[Optional[_builtins.str]] = None,
                  backup_method: pulumi.Input[Optional[_builtins.str]] = None,
                  backup_retention_period: pulumi.Input[Optional[_builtins.int]] = None,
                  backup_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  backup_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  db_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 expect_expire_time: pulumi.Input[Optional[_builtins.str]] = None,
                  remove_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  store_status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering RdsBackup resources.
 
-        :param pulumi.Input[_builtins.str] backup_id: The backup set ID.
+        :param pulumi.Input[_builtins.str] backup_id: (String) The backup set ID.
+        :param pulumi.Input[_builtins.str] backup_job_id: (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
         :param pulumi.Input[_builtins.str] backup_method: The backup type. Valid values:
                * `Logical`: logical backup (supported only for MySQL)
                * `Physical`: physical backup (supported for MySQL, SQL Server, and PostgreSQL)
@@ -197,7 +326,7 @@ class _RdsBackupState:
                > **NOTE:**  * When using logical backup, the database must contain data (the data cannot be empty).
                
                > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
-        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] backup_strategy: The backup strategy. Valid values:
@@ -210,12 +339,70 @@ class _RdsBackupState:
                > **NOTE:**  This parameter takes effect only when the `BackupStrategy` parameter is specified and its value is `db`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
+        :param pulumi.Input[_builtins.str] expect_expire_time: The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backup_retention_period`.
+               
+               > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backup_retention_period` to be set. The provider rejects `expect_expire_time` at plan time when `backup_retention_period` is not set.
+               
+               > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+               
+               > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+               
+               SQL Server single-database physical full backup with a retention period and an extended expire time:
+               
+               ```python
+               import pulumi
+               import pulumi_alicloud as alicloud
+               
+               example = alicloud.rds.get_zones(engine="SQLServer",
+                   engine_version="2019_ent",
+                   instance_charge_type="PostPaid",
+                   category="AlwaysOn",
+                   db_instance_storage_type="cloud_essd")
+               example_network = alicloud.vpc.Network("example",
+                   vpc_name="terraform-example",
+                   cidr_block="172.16.0.0/16")
+               example_switch = alicloud.vpc.Switch("example",
+                   vpc_id=example_network.id,
+                   cidr_block="172.16.0.0/24",
+                   zone_id=example.zones[0].id,
+                   vswitch_name="terraform-example")
+               example_instance = alicloud.rds.Instance("example",
+                   engine="SQLServer",
+                   engine_version="2019_ent",
+                   db_instance_storage_type="cloud_essd",
+                   instance_type="mssql.x4.medium.e2",
+                   instance_storage=20,
+                   vswitch_id=example_switch.id,
+                   instance_name="terraform-example",
+                   category="AlwaysOn",
+                   sql_collector_status="Enabled",
+                   sql_collector_config_value=30)
+               example_database = alicloud.rds.Database("example",
+                   instance_id=example_instance.id,
+                   data_base_name="exampledb",
+                   character_set="Chinese_PRC_CI_AS")
+               # expect_expire_time only extends the expire time: the new point must be
+               # later than the current expire time and no more than 730 days beyond it.
+               # Use a fixed UTC time point inside that window; timestamp()-based
+               # expressions change on every plan and never converge.
+               example_rds_backup = alicloud.rds.RdsBackup("example",
+                   db_instance_id=example_instance.id,
+                   backup_strategy="db",
+                   backup_method="Physical",
+                   backup_type="FullBackup",
+                   backup_retention_period=7,
+                   db_name=example_database.data_base_name,
+                   expect_expire_time="2028-11-01T00:00Z",
+                   remove_from_state=True)
+               ```
         :param pulumi.Input[_builtins.bool] remove_from_state: Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] store_status: Indicates whether the backup can be deleted.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] store_status: (String) Indicates whether the backup can be deleted.
         """
         if backup_id is not None:
             pulumi.set(__self__, "backup_id", backup_id)
+        if backup_job_id is not None:
+            pulumi.set(__self__, "backup_job_id", backup_job_id)
         if backup_method is not None:
             pulumi.set(__self__, "backup_method", backup_method)
         if backup_retention_period is not None:
@@ -228,6 +415,8 @@ class _RdsBackupState:
             pulumi.set(__self__, "db_instance_id", db_instance_id)
         if db_name is not None:
             pulumi.set(__self__, "db_name", db_name)
+        if expect_expire_time is not None:
+            pulumi.set(__self__, "expect_expire_time", expect_expire_time)
         if remove_from_state is not None:
             pulumi.set(__self__, "remove_from_state", remove_from_state)
         if status is not None:
@@ -239,13 +428,25 @@ class _RdsBackupState:
     @pulumi.getter(name="backupId")
     def backup_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The backup set ID.
+        (String) The backup set ID.
         """
         return pulumi.get(self, "backup_id")
 
     @backup_id.setter
     def backup_id(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "backup_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="backupJobId")
+    def backup_job_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+        """
+        return pulumi.get(self, "backup_job_id")
+
+    @backup_job_id.setter
+    def backup_job_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "backup_job_id", value)
 
     @_builtins.property
     @pulumi.getter(name="backupMethod")
@@ -272,7 +473,7 @@ class _RdsBackupState:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -337,6 +538,73 @@ class _RdsBackupState:
         pulumi.set(self, "db_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="expectExpireTime")
+    def expect_expire_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backup_retention_period`.
+
+        > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backup_retention_period` to be set. The provider rejects `expect_expire_time` at plan time when `backup_retention_period` is not set.
+
+        > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+
+        > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+
+        SQL Server single-database physical full backup with a retention period and an extended expire time:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        example = alicloud.rds.get_zones(engine="SQLServer",
+            engine_version="2019_ent",
+            instance_charge_type="PostPaid",
+            category="AlwaysOn",
+            db_instance_storage_type="cloud_essd")
+        example_network = alicloud.vpc.Network("example",
+            vpc_name="terraform-example",
+            cidr_block="172.16.0.0/16")
+        example_switch = alicloud.vpc.Switch("example",
+            vpc_id=example_network.id,
+            cidr_block="172.16.0.0/24",
+            zone_id=example.zones[0].id,
+            vswitch_name="terraform-example")
+        example_instance = alicloud.rds.Instance("example",
+            engine="SQLServer",
+            engine_version="2019_ent",
+            db_instance_storage_type="cloud_essd",
+            instance_type="mssql.x4.medium.e2",
+            instance_storage=20,
+            vswitch_id=example_switch.id,
+            instance_name="terraform-example",
+            category="AlwaysOn",
+            sql_collector_status="Enabled",
+            sql_collector_config_value=30)
+        example_database = alicloud.rds.Database("example",
+            instance_id=example_instance.id,
+            data_base_name="exampledb",
+            character_set="Chinese_PRC_CI_AS")
+        # expect_expire_time only extends the expire time: the new point must be
+        # later than the current expire time and no more than 730 days beyond it.
+        # Use a fixed UTC time point inside that window; timestamp()-based
+        # expressions change on every plan and never converge.
+        example_rds_backup = alicloud.rds.RdsBackup("example",
+            db_instance_id=example_instance.id,
+            backup_strategy="db",
+            backup_method="Physical",
+            backup_type="FullBackup",
+            backup_retention_period=7,
+            db_name=example_database.data_base_name,
+            expect_expire_time="2028-11-01T00:00Z",
+            remove_from_state=True)
+        ```
+        """
+        return pulumi.get(self, "expect_expire_time")
+
+    @expect_expire_time.setter
+    def expect_expire_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "expect_expire_time", value)
+
+    @_builtins.property
     @pulumi.getter(name="removeFromState")
     def remove_from_state(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -352,7 +620,7 @@ class _RdsBackupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -364,7 +632,7 @@ class _RdsBackupState:
     @pulumi.getter(name="storeStatus")
     def store_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Indicates whether the backup can be deleted.
+        (String) Indicates whether the backup can be deleted.
         """
         return pulumi.get(self, "store_status")
 
@@ -385,6 +653,7 @@ class RdsBackup(pulumi.CustomResource):
                  backup_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  db_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 expect_expire_time: pulumi.Input[Optional[_builtins.str]] = None,
                  remove_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         """
@@ -404,14 +673,34 @@ class RdsBackup(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        example = alicloud.rds.Instance("example",
+        example = alicloud.rds.get_zones(engine="MySQL",
+            engine_version="8.0",
+            instance_charge_type="PostPaid",
+            category="HighAvailability",
+            db_instance_storage_type="cloud_essd")
+        example_network = alicloud.vpc.Network("example",
+            vpc_name="terraform-example",
+            cidr_block="172.16.0.0/16")
+        example_switch = alicloud.vpc.Switch("example",
+            vpc_id=example_network.id,
+            cidr_block="172.16.0.0/24",
+            zone_id=example.zones[0].id,
+            vswitch_name="terraform-example")
+        example_instance = alicloud.rds.Instance("example",
             engine="MySQL",
-            engine_version="5.6",
-            instance_type="rds.mysql.t1.small",
-            instance_storage=30,
+            engine_version="8.0",
+            instance_type="mysql.x2.large.2c",
+            instance_storage=20,
             instance_charge_type="Postpaid",
-            db_instance_storage_type="local_ssd")
-        example_rds_backup = alicloud.rds.RdsBackup("example", db_instance_id=example.id)
+            instance_name="terraform-example",
+            vswitch_id=example_switch.id,
+            db_instance_storage_type="cloud_essd",
+            sql_collector_status="Enabled",
+            sql_collector_config_value=30)
+        example_rds_backup = alicloud.rds.RdsBackup("example",
+            db_instance_id=example_instance.id,
+            backup_method="Snapshot",
+            remove_from_state=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -437,7 +726,7 @@ class RdsBackup(pulumi.CustomResource):
                > **NOTE:**  * When using logical backup, the database must contain data (the data cannot be empty).
                
                > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
-        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] backup_strategy: The backup strategy. Valid values:
@@ -450,6 +739,62 @@ class RdsBackup(pulumi.CustomResource):
                > **NOTE:**  This parameter takes effect only when the `BackupStrategy` parameter is specified and its value is `db`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
+        :param pulumi.Input[_builtins.str] expect_expire_time: The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backup_retention_period`.
+               
+               > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backup_retention_period` to be set. The provider rejects `expect_expire_time` at plan time when `backup_retention_period` is not set.
+               
+               > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+               
+               > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+               
+               SQL Server single-database physical full backup with a retention period and an extended expire time:
+               
+               ```python
+               import pulumi
+               import pulumi_alicloud as alicloud
+               
+               example = alicloud.rds.get_zones(engine="SQLServer",
+                   engine_version="2019_ent",
+                   instance_charge_type="PostPaid",
+                   category="AlwaysOn",
+                   db_instance_storage_type="cloud_essd")
+               example_network = alicloud.vpc.Network("example",
+                   vpc_name="terraform-example",
+                   cidr_block="172.16.0.0/16")
+               example_switch = alicloud.vpc.Switch("example",
+                   vpc_id=example_network.id,
+                   cidr_block="172.16.0.0/24",
+                   zone_id=example.zones[0].id,
+                   vswitch_name="terraform-example")
+               example_instance = alicloud.rds.Instance("example",
+                   engine="SQLServer",
+                   engine_version="2019_ent",
+                   db_instance_storage_type="cloud_essd",
+                   instance_type="mssql.x4.medium.e2",
+                   instance_storage=20,
+                   vswitch_id=example_switch.id,
+                   instance_name="terraform-example",
+                   category="AlwaysOn",
+                   sql_collector_status="Enabled",
+                   sql_collector_config_value=30)
+               example_database = alicloud.rds.Database("example",
+                   instance_id=example_instance.id,
+                   data_base_name="exampledb",
+                   character_set="Chinese_PRC_CI_AS")
+               # expect_expire_time only extends the expire time: the new point must be
+               # later than the current expire time and no more than 730 days beyond it.
+               # Use a fixed UTC time point inside that window; timestamp()-based
+               # expressions change on every plan and never converge.
+               example_rds_backup = alicloud.rds.RdsBackup("example",
+                   db_instance_id=example_instance.id,
+                   backup_strategy="db",
+                   backup_method="Physical",
+                   backup_type="FullBackup",
+                   backup_retention_period=7,
+                   db_name=example_database.data_base_name,
+                   expect_expire_time="2028-11-01T00:00Z",
+                   remove_from_state=True)
+               ```
         :param pulumi.Input[_builtins.bool] remove_from_state: Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
         """
         ...
@@ -475,14 +820,34 @@ class RdsBackup(pulumi.CustomResource):
         import pulumi
         import pulumi_alicloud as alicloud
 
-        example = alicloud.rds.Instance("example",
+        example = alicloud.rds.get_zones(engine="MySQL",
+            engine_version="8.0",
+            instance_charge_type="PostPaid",
+            category="HighAvailability",
+            db_instance_storage_type="cloud_essd")
+        example_network = alicloud.vpc.Network("example",
+            vpc_name="terraform-example",
+            cidr_block="172.16.0.0/16")
+        example_switch = alicloud.vpc.Switch("example",
+            vpc_id=example_network.id,
+            cidr_block="172.16.0.0/24",
+            zone_id=example.zones[0].id,
+            vswitch_name="terraform-example")
+        example_instance = alicloud.rds.Instance("example",
             engine="MySQL",
-            engine_version="5.6",
-            instance_type="rds.mysql.t1.small",
-            instance_storage=30,
+            engine_version="8.0",
+            instance_type="mysql.x2.large.2c",
+            instance_storage=20,
             instance_charge_type="Postpaid",
-            db_instance_storage_type="local_ssd")
-        example_rds_backup = alicloud.rds.RdsBackup("example", db_instance_id=example.id)
+            instance_name="terraform-example",
+            vswitch_id=example_switch.id,
+            db_instance_storage_type="cloud_essd",
+            sql_collector_status="Enabled",
+            sql_collector_config_value=30)
+        example_rds_backup = alicloud.rds.RdsBackup("example",
+            db_instance_id=example_instance.id,
+            backup_method="Snapshot",
+            remove_from_state=True)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -517,6 +882,7 @@ class RdsBackup(pulumi.CustomResource):
                  backup_type: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
                  db_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 expect_expire_time: pulumi.Input[Optional[_builtins.str]] = None,
                  remove_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -535,8 +901,10 @@ class RdsBackup(pulumi.CustomResource):
                 raise TypeError("Missing required property 'db_instance_id'")
             __props__.__dict__["db_instance_id"] = db_instance_id
             __props__.__dict__["db_name"] = db_name
+            __props__.__dict__["expect_expire_time"] = expect_expire_time
             __props__.__dict__["remove_from_state"] = remove_from_state
             __props__.__dict__["backup_id"] = None
+            __props__.__dict__["backup_job_id"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["store_status"] = None
         super(RdsBackup, __self__).__init__(
@@ -550,12 +918,14 @@ class RdsBackup(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             backup_id: pulumi.Input[Optional[_builtins.str]] = None,
+            backup_job_id: pulumi.Input[Optional[_builtins.str]] = None,
             backup_method: pulumi.Input[Optional[_builtins.str]] = None,
             backup_retention_period: pulumi.Input[Optional[_builtins.int]] = None,
             backup_strategy: pulumi.Input[Optional[_builtins.str]] = None,
             backup_type: pulumi.Input[Optional[_builtins.str]] = None,
             db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             db_name: pulumi.Input[Optional[_builtins.str]] = None,
+            expect_expire_time: pulumi.Input[Optional[_builtins.str]] = None,
             remove_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             store_status: pulumi.Input[Optional[_builtins.str]] = None) -> 'RdsBackup':
@@ -566,7 +936,8 @@ class RdsBackup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] backup_id: The backup set ID.
+        :param pulumi.Input[_builtins.str] backup_id: (String) The backup set ID.
+        :param pulumi.Input[_builtins.str] backup_job_id: (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
         :param pulumi.Input[_builtins.str] backup_method: The backup type. Valid values:
                * `Logical`: logical backup (supported only for MySQL)
                * `Physical`: physical backup (supported for MySQL, SQL Server, and PostgreSQL)
@@ -577,7 +948,7 @@ class RdsBackup(pulumi.CustomResource):
                > **NOTE:**  * When using logical backup, the database must contain data (the data cannot be empty).
                
                > **NOTE:**  * MariaDB instances support only snapshot backup, but you must specify `Physical` for this parameter.
-        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        :param pulumi.Input[_builtins.int] backup_retention_period: When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         :param pulumi.Input[_builtins.str] backup_strategy: The backup strategy. Valid values:
@@ -590,21 +961,79 @@ class RdsBackup(pulumi.CustomResource):
                > **NOTE:**  This parameter takes effect only when the `BackupStrategy` parameter is specified and its value is `db`.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
+        :param pulumi.Input[_builtins.str] expect_expire_time: The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backup_retention_period`.
+               
+               > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backup_retention_period` to be set. The provider rejects `expect_expire_time` at plan time when `backup_retention_period` is not set.
+               
+               > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+               
+               > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+               
+               SQL Server single-database physical full backup with a retention period and an extended expire time:
+               
+               ```python
+               import pulumi
+               import pulumi_alicloud as alicloud
+               
+               example = alicloud.rds.get_zones(engine="SQLServer",
+                   engine_version="2019_ent",
+                   instance_charge_type="PostPaid",
+                   category="AlwaysOn",
+                   db_instance_storage_type="cloud_essd")
+               example_network = alicloud.vpc.Network("example",
+                   vpc_name="terraform-example",
+                   cidr_block="172.16.0.0/16")
+               example_switch = alicloud.vpc.Switch("example",
+                   vpc_id=example_network.id,
+                   cidr_block="172.16.0.0/24",
+                   zone_id=example.zones[0].id,
+                   vswitch_name="terraform-example")
+               example_instance = alicloud.rds.Instance("example",
+                   engine="SQLServer",
+                   engine_version="2019_ent",
+                   db_instance_storage_type="cloud_essd",
+                   instance_type="mssql.x4.medium.e2",
+                   instance_storage=20,
+                   vswitch_id=example_switch.id,
+                   instance_name="terraform-example",
+                   category="AlwaysOn",
+                   sql_collector_status="Enabled",
+                   sql_collector_config_value=30)
+               example_database = alicloud.rds.Database("example",
+                   instance_id=example_instance.id,
+                   data_base_name="exampledb",
+                   character_set="Chinese_PRC_CI_AS")
+               # expect_expire_time only extends the expire time: the new point must be
+               # later than the current expire time and no more than 730 days beyond it.
+               # Use a fixed UTC time point inside that window; timestamp()-based
+               # expressions change on every plan and never converge.
+               example_rds_backup = alicloud.rds.RdsBackup("example",
+                   db_instance_id=example_instance.id,
+                   backup_strategy="db",
+                   backup_method="Physical",
+                   backup_type="FullBackup",
+                   backup_retention_period=7,
+                   db_name=example_database.data_base_name,
+                   expect_expire_time="2028-11-01T00:00Z",
+                   remove_from_state=True)
+               ```
         :param pulumi.Input[_builtins.bool] remove_from_state: Remove form state when resource cannot be deleted. Valid values: `true` and `false`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[_builtins.str] store_status: Indicates whether the backup can be deleted.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
+        :param pulumi.Input[_builtins.str] store_status: (String) Indicates whether the backup can be deleted.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _RdsBackupState.__new__(_RdsBackupState)
 
         __props__.__dict__["backup_id"] = backup_id
+        __props__.__dict__["backup_job_id"] = backup_job_id
         __props__.__dict__["backup_method"] = backup_method
         __props__.__dict__["backup_retention_period"] = backup_retention_period
         __props__.__dict__["backup_strategy"] = backup_strategy
         __props__.__dict__["backup_type"] = backup_type
         __props__.__dict__["db_instance_id"] = db_instance_id
         __props__.__dict__["db_name"] = db_name
+        __props__.__dict__["expect_expire_time"] = expect_expire_time
         __props__.__dict__["remove_from_state"] = remove_from_state
         __props__.__dict__["status"] = status
         __props__.__dict__["store_status"] = store_status
@@ -614,23 +1043,27 @@ class RdsBackup(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             backup_id: pulumi.Input[Optional[_builtins.str]] = None,
+            backup_job_id: pulumi.Input[Optional[_builtins.str]] = None,
             backup_method: pulumi.Input[Optional[_builtins.str]] = None,
             backup_retention_period: pulumi.Input[Optional[_builtins.int]] = None,
             backup_strategy: pulumi.Input[Optional[_builtins.str]] = None,
             backup_type: pulumi.Input[Optional[_builtins.str]] = None,
             db_instance_id: pulumi.Input[Optional[_builtins.str]] = None,
             db_name: pulumi.Input[Optional[_builtins.str]] = None,
+            expect_expire_time: pulumi.Input[Optional[_builtins.str]] = None,
             remove_from_state: pulumi.Input[Optional[_builtins.bool]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             store_status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["backupId"] = backup_id
+        __props__["backupJobId"] = backup_job_id
         __props__["backupMethod"] = backup_method
         __props__["backupRetentionPeriod"] = backup_retention_period
         __props__["backupStrategy"] = backup_strategy
         __props__["backupType"] = backup_type
         __props__["dbInstanceId"] = db_instance_id
         __props__["dbName"] = db_name
+        __props__["expectExpireTime"] = expect_expire_time
         __props__["removeFromState"] = remove_from_state
         __props__["status"] = status
         __props__["storeStatus"] = store_status
@@ -640,9 +1073,17 @@ class RdsBackup(pulumi.CustomResource):
     @pulumi.getter(name="backupId")
     def backup_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The backup set ID.
+        (String) The backup set ID.
         """
         return pulumi.get(self, "backup_id")
+
+    @_builtins.property
+    @pulumi.getter(name="backupJobId")
+    def backup_job_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+        """
+        return pulumi.get(self, "backup_job_id")
 
     @_builtins.property
     @pulumi.getter(name="backupMethod")
@@ -665,7 +1106,7 @@ class RdsBackup(pulumi.CustomResource):
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        When the database engine is SQL Server, `BackupStrategy` is set to `db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
 
         > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         """
@@ -710,6 +1151,69 @@ class RdsBackup(pulumi.CustomResource):
         return pulumi.get(self, "db_name")
 
     @_builtins.property
+    @pulumi.getter(name="expectExpireTime")
+    def expect_expire_time(self) -> pulumi.Output[_builtins.str]:
+        """
+        The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `backup_retention_period`.
+
+        > **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `backup_retention_period` to be set. The provider rejects `expect_expire_time` at plan time when `backup_retention_period` is not set.
+
+        > **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+
+        > **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+
+        SQL Server single-database physical full backup with a retention period and an extended expire time:
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        example = alicloud.rds.get_zones(engine="SQLServer",
+            engine_version="2019_ent",
+            instance_charge_type="PostPaid",
+            category="AlwaysOn",
+            db_instance_storage_type="cloud_essd")
+        example_network = alicloud.vpc.Network("example",
+            vpc_name="terraform-example",
+            cidr_block="172.16.0.0/16")
+        example_switch = alicloud.vpc.Switch("example",
+            vpc_id=example_network.id,
+            cidr_block="172.16.0.0/24",
+            zone_id=example.zones[0].id,
+            vswitch_name="terraform-example")
+        example_instance = alicloud.rds.Instance("example",
+            engine="SQLServer",
+            engine_version="2019_ent",
+            db_instance_storage_type="cloud_essd",
+            instance_type="mssql.x4.medium.e2",
+            instance_storage=20,
+            vswitch_id=example_switch.id,
+            instance_name="terraform-example",
+            category="AlwaysOn",
+            sql_collector_status="Enabled",
+            sql_collector_config_value=30)
+        example_database = alicloud.rds.Database("example",
+            instance_id=example_instance.id,
+            data_base_name="exampledb",
+            character_set="Chinese_PRC_CI_AS")
+        # expect_expire_time only extends the expire time: the new point must be
+        # later than the current expire time and no more than 730 days beyond it.
+        # Use a fixed UTC time point inside that window; timestamp()-based
+        # expressions change on every plan and never converge.
+        example_rds_backup = alicloud.rds.RdsBackup("example",
+            db_instance_id=example_instance.id,
+            backup_strategy="db",
+            backup_method="Physical",
+            backup_type="FullBackup",
+            backup_retention_period=7,
+            db_name=example_database.data_base_name,
+            expect_expire_time="2028-11-01T00:00Z",
+            remove_from_state=True)
+        ```
+        """
+        return pulumi.get(self, "expect_expire_time")
+
+    @_builtins.property
     @pulumi.getter(name="removeFromState")
     def remove_from_state(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
@@ -721,7 +1225,7 @@ class RdsBackup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -729,7 +1233,7 @@ class RdsBackup(pulumi.CustomResource):
     @pulumi.getter(name="storeStatus")
     def store_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Indicates whether the backup can be deleted.
+        (String) Indicates whether the backup can be deleted.
         """
         return pulumi.get(self, "store_status")
 

@@ -17,14 +17,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
     public static final AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs Empty = new AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs();
 
     /**
-     * Comparison operator
+     * Comparison operator.
      * 
      */
     @Import(name="comparisonOperator")
     private @Nullable Output<String> comparisonOperator;
 
     /**
-     * @return Comparison operator
+     * @return Comparison operator.
      * 
      */
     public Optional<Output<String>> comparisonOperator() {
@@ -32,14 +32,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
     }
 
     /**
-     * Metric name
+     * Metric name.
      * 
      */
     @Import(name="metricName")
     private @Nullable Output<String> metricName;
 
     /**
-     * @return Metric name
+     * @return Metric name.
      * 
      */
     public Optional<Output<String>> metricName() {
@@ -47,14 +47,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
     }
 
     /**
-     * Collection period (s)
+     * Collection period in seconds.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return Collection period (s)
+     * @return Collection period in seconds.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -62,14 +62,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
     }
 
     /**
-     * Precondition
+     * Precondition.
      * 
      */
     @Import(name="preCondition")
     private @Nullable Output<String> preCondition;
 
     /**
-     * @return Precondition
+     * @return Precondition.
      * 
      */
     public Optional<Output<String>> preCondition() {
@@ -77,14 +77,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
     }
 
     /**
-     * Statistical Method
+     * Statistical method.
      * 
      */
     @Import(name="statistics")
     private @Nullable Output<String> statistics;
 
     /**
-     * @return Statistical Method
+     * @return Statistical method.
      * 
      */
     public Optional<Output<String>> statistics() {
@@ -92,14 +92,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
     }
 
     /**
-     * Threshold
+     * Threshold.
      * 
      */
     @Import(name="threshold")
     private @Nullable Output<String> threshold;
 
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<Output<String>> threshold() {
@@ -136,7 +136,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param comparisonOperator Comparison operator
+         * @param comparisonOperator Comparison operator.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param comparisonOperator Comparison operator
+         * @param comparisonOperator Comparison operator.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param metricName Metric name
+         * @param metricName Metric name.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param metricName Metric name
+         * @param metricName Metric name.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param period Collection period (s)
+         * @param period Collection period in seconds.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param period Collection period (s)
+         * @param period Collection period in seconds.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param preCondition Precondition
+         * @param preCondition Precondition.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param preCondition Precondition
+         * @param preCondition Precondition.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param statistics Statistical Method
+         * @param statistics Statistical method.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param statistics Statistical Method
+         * @param statistics Statistical method.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs e
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 

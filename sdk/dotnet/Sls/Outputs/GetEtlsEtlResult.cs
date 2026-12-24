@@ -16,43 +16,43 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Detailed configuration of data processing tasks
         /// </summary>
-        public readonly Outputs.GetEtlsEtlConfigurationResult Configuration;
+        public readonly ImmutableArray<Outputs.GetEtlsEtlConfigurationResult> Configurations;
         /// <summary>
-        /// Task creation time. Example value: 1718787534
+        /// (Int) Task creation time. Example value: 1718787534
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// Data Processing Task Description
+        /// (String) Data Processing Task Description
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Data processing task display name
+        /// (String) Data processing task display name
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Unique identification of data processing task
+        /// (String) Unique identification of data processing task
         /// </summary>
         public readonly string JobName;
         /// <summary>
-        /// The time when the task was last modified. Example value: 1718787681
+        /// (Int) The time when the task was last modified. Example value: 1718787681
         /// </summary>
         public readonly int LastModifiedTime;
         /// <summary>
-        /// The task ID. Example values:
+        /// (String) The task ID. Example values:
         /// </summary>
         public readonly string ScheduleId;
         /// <summary>
-        /// Task Status
+        /// (String) Task Status
         /// </summary>
         public readonly string Status;
 
         [OutputConstructor]
         private GetEtlsEtlResult(
-            Outputs.GetEtlsEtlConfigurationResult configuration,
+            ImmutableArray<Outputs.GetEtlsEtlConfigurationResult> configurations,
 
             int createTime,
 
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             string status)
         {
-            Configuration = configuration;
+            Configurations = configurations;
             CreateTime = createTime;
             Description = description;
             DisplayName = displayName;

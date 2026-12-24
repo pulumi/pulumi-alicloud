@@ -83,7 +83,7 @@ type SmartagFlowLog struct {
 	ProjectName pulumi.StringPtrOutput `pulumi:"projectName"`
 	// The ID of the region where Log Service is deployed. If `outputType` is set to `sls` or `all`, this parameter is required.
 	SlsRegionId pulumi.StringPtrOutput `pulumi:"slsRegionId"`
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -142,7 +142,7 @@ type smartagFlowLogState struct {
 	ProjectName *string `pulumi:"projectName"`
 	// The ID of the region where Log Service is deployed. If `outputType` is set to `sls` or `all`, this parameter is required.
 	SlsRegionId *string `pulumi:"slsRegionId"`
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status *string `pulumi:"status"`
 }
 
@@ -169,7 +169,7 @@ type SmartagFlowLogState struct {
 	ProjectName pulumi.StringPtrInput
 	// The ID of the region where Log Service is deployed. If `outputType` is set to `sls` or `all`, this parameter is required.
 	SlsRegionId pulumi.StringPtrInput
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status pulumi.StringPtrInput
 }
 
@@ -206,7 +206,7 @@ type smartagFlowLogArgs struct {
 	ProjectName *string `pulumi:"projectName"`
 	// The ID of the region where Log Service is deployed. If `outputType` is set to `sls` or `all`, this parameter is required.
 	SlsRegionId *string `pulumi:"slsRegionId"`
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status *string `pulumi:"status"`
 }
 
@@ -234,7 +234,7 @@ type SmartagFlowLogArgs struct {
 	ProjectName pulumi.StringPtrInput
 	// The ID of the region where Log Service is deployed. If `outputType` is set to `sls` or `all`, this parameter is required.
 	SlsRegionId pulumi.StringPtrInput
-	// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+	// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 	Status pulumi.StringPtrInput
 }
 
@@ -380,7 +380,7 @@ func (o SmartagFlowLogOutput) SlsRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SmartagFlowLog) pulumi.StringPtrOutput { return v.SlsRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the flow log. Valid values:  `Active`: The flow log is enabled. `Inactive`: The flow log is disabled.
+// The status of the flow log. Valid values:  `Active`, `Inactive`. `Inactive`: The flow log is disabled.
 func (o SmartagFlowLogOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SmartagFlowLog) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

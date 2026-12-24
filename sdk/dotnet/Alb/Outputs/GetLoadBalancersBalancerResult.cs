@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLoadBalancersBalancerAccessLogConfigResult> AccessLogConfigs;
         /// <summary>
-        /// The method in which IP addresses are assigned.
+        /// (String) The method in which IP addresses are assigned.
         /// </summary>
         public readonly string AddressAllocatedMode;
         /// <summary>
@@ -26,12 +26,12 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string AddressType;
         /// <summary>
-        /// The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
+        /// (String) The ID of the EIP bandwidth plan which is associated with an ALB instance that uses a
         /// public IP address.
         /// </summary>
         public readonly string BandwidthPackageId;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -39,11 +39,11 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLoadBalancersBalancerDeletionProtectionConfigResult> DeletionProtectionConfigs;
         /// <summary>
-        /// DNS Domain Name.
+        /// (String) DNS Domain Name.
         /// </summary>
         public readonly string DnsName;
         /// <summary>
-        /// The ID of the Load Balancer.
+        /// (String) The ID of the Load Balancer.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -55,16 +55,16 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string LoadBalancerBusinessStatus;
         /// <summary>
-        /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead.
+        /// Field `LoadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `LoadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
         /// </summary>
         [Obsolete(@"Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new parameter 'load_balancer_business_status' instead.")]
         public readonly string LoadBalancerBussinessStatus;
         /// <summary>
-        /// The edition of the ALB instance.
+        /// (String) The edition of the ALB instance.
         /// </summary>
         public readonly string LoadBalancerEdition;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>

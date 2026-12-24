@@ -61,6 +61,7 @@ class InstanceV2EngineList(dict):
         :param _builtins.str engine_type: Engine
                
                Enumeration value:
+               
                - `TABLE`: Wide table engine
                - `TSDB`: Time series Engine
                - `LSEARCH`: Search engine
@@ -73,10 +74,10 @@ class InstanceV2EngineList(dict):
                - `LROW`: Wide table Engine 3.0
                - `LSTREAM`: Stream engine
         :param Sequence['InstanceV2EngineListConnectAddressListArgs'] connect_address_lists: Connect Address List
-        :param _builtins.bool is_last_version: Whether it is the latest version
-        :param _builtins.str latest_version: Latest Version
+        :param _builtins.bool is_last_version: (Bool) Whether it is the latest version
+        :param _builtins.str latest_version: (String) Latest Version
         :param Sequence['InstanceV2EngineListNodeGroupArgs'] node_groups: Node Group List See `node_group` below.
-        :param _builtins.str version: Engine Version
+        :param _builtins.str version: (String) Engine Version
         """
         pulumi.set(__self__, "engine_type", engine_type)
         if connect_address_lists is not None:
@@ -97,6 +98,7 @@ class InstanceV2EngineList(dict):
         Engine
 
         Enumeration value:
+
         - `TABLE`: Wide table engine
         - `TSDB`: Time series Engine
         - `LSEARCH`: Search engine
@@ -123,7 +125,7 @@ class InstanceV2EngineList(dict):
     @pulumi.getter(name="isLastVersion")
     def is_last_version(self) -> Optional[_builtins.bool]:
         """
-        Whether it is the latest version
+        (Bool) Whether it is the latest version
         """
         return pulumi.get(self, "is_last_version")
 
@@ -131,7 +133,7 @@ class InstanceV2EngineList(dict):
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> Optional[_builtins.str]:
         """
-        Latest Version
+        (String) Latest Version
         """
         return pulumi.get(self, "latest_version")
 
@@ -147,7 +149,7 @@ class InstanceV2EngineList(dict):
     @pulumi.getter
     def version(self) -> Optional[_builtins.str]:
         """
-        Engine Version
+        (String) Engine Version
         """
         return pulumi.get(self, "version")
 
@@ -159,9 +161,9 @@ class InstanceV2EngineListConnectAddressList(dict):
                  port: Optional[_builtins.str] = None,
                  type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str address: Connect Address
-        :param _builtins.str port: Connect Port
-        :param _builtins.str type: Connect Type:
+        :param _builtins.str address: (String) Connect Address
+        :param _builtins.str port: (String) Connect Port
+        :param _builtins.str type: (String) Connect Type:
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -174,7 +176,7 @@ class InstanceV2EngineListConnectAddressList(dict):
     @pulumi.getter
     def address(self) -> Optional[_builtins.str]:
         """
-        Connect Address
+        (String) Connect Address
         """
         return pulumi.get(self, "address")
 
@@ -182,7 +184,7 @@ class InstanceV2EngineListConnectAddressList(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.str]:
         """
-        Connect Port
+        (String) Connect Port
         """
         return pulumi.get(self, "port")
 
@@ -190,7 +192,7 @@ class InstanceV2EngineListConnectAddressList(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Connect Type:
+        (String) Connect Type:
         """
         return pulumi.get(self, "type")
 
@@ -281,14 +283,14 @@ class InstanceV2EngineListNodeGroup(dict):
                - **lindorm.i2.4xlarge**, 16 cores 128GB(I2)
                - **lindorm.i2.8xlarge**, 32 cores 256GB(I2)
         :param _builtins.str resource_group_name: Resource group name
-        :param _builtins.str category: Node Type
-        :param _builtins.int cpu_core_count: Number of CPU cores
-        :param _builtins.bool enable_attach_local_disk: Whether to mount  local cloud disks
-        :param _builtins.int memory_size_gi_b: Node memory size
+        :param _builtins.str category: (String) Node Type
+        :param _builtins.int cpu_core_count: (Int) Number of CPU cores
+        :param _builtins.bool enable_attach_local_disk: (Bool) Whether to mount  local cloud disks
+        :param _builtins.int memory_size_gi_b: (Int) Node memory size
         :param _builtins.int node_disk_size: Local cloud disk storage capacity
         :param _builtins.str node_disk_type: Node Disk Type
-        :param _builtins.str spec_id: Spec Id
-        :param _builtins.str status: Node Status
+        :param _builtins.str spec_id: (String) Spec Id
+        :param _builtins.str status: (String) Node Status
         """
         pulumi.set(__self__, "node_count", node_count)
         pulumi.set(__self__, "node_spec", node_spec)
@@ -373,7 +375,7 @@ class InstanceV2EngineListNodeGroup(dict):
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        Node Type
+        (String) Node Type
         """
         return pulumi.get(self, "category")
 
@@ -381,7 +383,7 @@ class InstanceV2EngineListNodeGroup(dict):
     @pulumi.getter(name="cpuCoreCount")
     def cpu_core_count(self) -> Optional[_builtins.int]:
         """
-        Number of CPU cores
+        (Int) Number of CPU cores
         """
         return pulumi.get(self, "cpu_core_count")
 
@@ -389,7 +391,7 @@ class InstanceV2EngineListNodeGroup(dict):
     @pulumi.getter(name="enableAttachLocalDisk")
     def enable_attach_local_disk(self) -> Optional[_builtins.bool]:
         """
-        Whether to mount  local cloud disks
+        (Bool) Whether to mount  local cloud disks
         """
         return pulumi.get(self, "enable_attach_local_disk")
 
@@ -397,7 +399,7 @@ class InstanceV2EngineListNodeGroup(dict):
     @pulumi.getter(name="memorySizeGiB")
     def memory_size_gi_b(self) -> Optional[_builtins.int]:
         """
-        Node memory size
+        (Int) Node memory size
         """
         return pulumi.get(self, "memory_size_gi_b")
 
@@ -421,7 +423,7 @@ class InstanceV2EngineListNodeGroup(dict):
     @pulumi.getter(name="specId")
     def spec_id(self) -> Optional[_builtins.str]:
         """
-        Spec Id
+        (String) Spec Id
         """
         return pulumi.get(self, "spec_id")
 
@@ -429,7 +431,7 @@ class InstanceV2EngineListNodeGroup(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Node Status
+        (String) Node Status
         """
         return pulumi.get(self, "status")
 
@@ -520,40 +522,40 @@ class GetInstancesInstanceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str auto_renew: AutoRenew.
-        :param _builtins.int cold_storage: The cold storage capacity of the instance. Unit: GB.
-        :param _builtins.str create_time: The creation date of Instance.
-        :param _builtins.bool deletion_proection: The deletion protection of instance.
-        :param _builtins.str disk_category: The disk type of instance. Valid values: `capacity_cloud_storage`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
-        :param _builtins.str disk_usage: The usage of disk.
-        :param _builtins.str disk_warning_threshold: The threshold of disk.
-        :param _builtins.int engine_type: The type of Instance engine .
-        :param _builtins.str expired_time: The expiration time of Instance.
-        :param _builtins.int file_engine_node_count: The count of file engine.
-        :param _builtins.str file_engine_specification: The specification of file engine. Valid values: `lindorm.c.xlarge`.
-        :param _builtins.str id: The ID of the Instance.
-        :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str instance_name: The name of the instance.
-        :param _builtins.str instance_storage: The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
-        :param Sequence[_builtins.str] ip_white_lists: The ip white list of instance.
-        :param _builtins.int lts_node_count: The count of lindorm tunnel service.
-        :param _builtins.str lts_node_specification: The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
-        :param _builtins.str network_type: Instance network type, enumerative.VPC.
-        :param _builtins.str payment_type: The billing method. Valid values: `PayAsYouGo` and `Subscription`.
-        :param _builtins.int phoenix_node_count: The count of phoenix.
-        :param _builtins.str phoenix_node_specification: The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
-        :param _builtins.str resource_owner_id: The owner id of resource.
-        :param _builtins.int search_engine_node_count: The count of search engine.
-        :param _builtins.str search_engine_specification: The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
-        :param _builtins.str service_type: The service type of Instance, Valid values:  `lindorm`, `serverless_lindorm`, `lindorm_standalone`.
-        :param _builtins.str status: The status of Instance, enumerative: Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
-        :param _builtins.int table_engine_node_count: The count of table engine.
-        :param _builtins.str table_engine_specification: The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
-        :param _builtins.int time_series_engine_node_count: The count of time series engine.
-        :param _builtins.str time_serires_engine_specification: The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
-        :param _builtins.str vpc_id: The ID of the virtual private cloud (VPC) that is connected to the instance.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone ID of the instance.
+        :param _builtins.str auto_renew: (String) AutoRenew.
+        :param _builtins.int cold_storage: (Int) The cold storage capacity of the instance. Unit: GB.
+        :param _builtins.str create_time: (String) The creation date of Instance.
+        :param _builtins.bool deletion_proection: (Bool) The deletion protection of instance.
+        :param _builtins.str disk_category: (String) The disk type of instance. Valid values: `capacity_cloud_storage`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
+        :param _builtins.str disk_usage: (String) The usage of disk.
+        :param _builtins.str disk_warning_threshold: (String) The threshold of disk.
+        :param _builtins.int engine_type: (Int) The type of Instance engine .
+        :param _builtins.str expired_time: (String) The expiration time of Instance.
+        :param _builtins.int file_engine_node_count: (Int) The count of file engine.
+        :param _builtins.str file_engine_specification: (String) The specification of file engine. Valid values: `lindorm.c.xlarge`.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_name: (String) The name of the instance.
+        :param _builtins.str instance_storage: (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+        :param Sequence[_builtins.str] ip_white_lists: (List) The ip white list of instance.
+        :param _builtins.int lts_node_count: (Int) The count of lindorm tunnel service.
+        :param _builtins.str lts_node_specification: (String) The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
+        :param _builtins.str network_type: (String) Instance network type, enumerative.VPC.
+        :param _builtins.str payment_type: (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`.
+        :param _builtins.int phoenix_node_count: (Int) The count of phoenix.
+        :param _builtins.str phoenix_node_specification: (String) The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        :param _builtins.str resource_owner_id: (String) The owner id of resource.
+        :param _builtins.int search_engine_node_count: (Int) The count of search engine.
+        :param _builtins.str search_engine_specification: (String) The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        :param _builtins.str service_type: (String) The service type of Instance, Valid values:  `lindorm`, `serverless_lindorm`, `lindorm_standalone`.
+        :param _builtins.str status: Instance status, Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
+        :param _builtins.int table_engine_node_count: (Int) The count of table engine.
+        :param _builtins.str table_engine_specification: (String) The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        :param _builtins.int time_series_engine_node_count: (Int) The count of time series engine.
+        :param _builtins.str time_serires_engine_specification: (String) The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        :param _builtins.str vpc_id: (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The zone ID of the instance.
         """
         pulumi.set(__self__, "auto_renew", auto_renew)
         pulumi.set(__self__, "cold_storage", cold_storage)
@@ -594,7 +596,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> _builtins.str:
         """
-        AutoRenew.
+        (String) AutoRenew.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -602,7 +604,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="coldStorage")
     def cold_storage(self) -> _builtins.int:
         """
-        The cold storage capacity of the instance. Unit: GB.
+        (Int) The cold storage capacity of the instance. Unit: GB.
         """
         return pulumi.get(self, "cold_storage")
 
@@ -610,7 +612,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation date of Instance.
+        (String) The creation date of Instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -618,7 +620,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="deletionProection")
     def deletion_proection(self) -> _builtins.bool:
         """
-        The deletion protection of instance.
+        (Bool) The deletion protection of instance.
         """
         return pulumi.get(self, "deletion_proection")
 
@@ -626,7 +628,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="diskCategory")
     def disk_category(self) -> _builtins.str:
         """
-        The disk type of instance. Valid values: `capacity_cloud_storage`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
+        (String) The disk type of instance. Valid values: `capacity_cloud_storage`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`.
         """
         return pulumi.get(self, "disk_category")
 
@@ -634,7 +636,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="diskUsage")
     def disk_usage(self) -> _builtins.str:
         """
-        The usage of disk.
+        (String) The usage of disk.
         """
         return pulumi.get(self, "disk_usage")
 
@@ -642,7 +644,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="diskWarningThreshold")
     def disk_warning_threshold(self) -> _builtins.str:
         """
-        The threshold of disk.
+        (String) The threshold of disk.
         """
         return pulumi.get(self, "disk_warning_threshold")
 
@@ -650,7 +652,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="engineType")
     def engine_type(self) -> _builtins.int:
         """
-        The type of Instance engine .
+        (Int) The type of Instance engine .
         """
         return pulumi.get(self, "engine_type")
 
@@ -658,7 +660,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expiration time of Instance.
+        (String) The expiration time of Instance.
         """
         return pulumi.get(self, "expired_time")
 
@@ -666,7 +668,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="fileEngineNodeCount")
     def file_engine_node_count(self) -> _builtins.int:
         """
-        The count of file engine.
+        (Int) The count of file engine.
         """
         return pulumi.get(self, "file_engine_node_count")
 
@@ -674,7 +676,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="fileEngineSpecification")
     def file_engine_specification(self) -> _builtins.str:
         """
-        The specification of file engine. Valid values: `lindorm.c.xlarge`.
+        (String) The specification of file engine. Valid values: `lindorm.c.xlarge`.
         """
         return pulumi.get(self, "file_engine_specification")
 
@@ -682,7 +684,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -690,7 +692,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -698,7 +700,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the instance.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "instance_name")
 
@@ -706,7 +708,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceStorage")
     def instance_storage(self) -> _builtins.str:
         """
-        The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+        (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
         """
         return pulumi.get(self, "instance_storage")
 
@@ -714,7 +716,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="ipWhiteLists")
     def ip_white_lists(self) -> Sequence[_builtins.str]:
         """
-        The ip white list of instance.
+        (List) The ip white list of instance.
         """
         return pulumi.get(self, "ip_white_lists")
 
@@ -722,7 +724,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="ltsNodeCount")
     def lts_node_count(self) -> _builtins.int:
         """
-        The count of lindorm tunnel service.
+        (Int) The count of lindorm tunnel service.
         """
         return pulumi.get(self, "lts_node_count")
 
@@ -730,7 +732,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="ltsNodeSpecification")
     def lts_node_specification(self) -> _builtins.str:
         """
-        The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
+        (String) The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
         """
         return pulumi.get(self, "lts_node_specification")
 
@@ -738,7 +740,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        Instance network type, enumerative.VPC.
+        (String) Instance network type, enumerative.VPC.
         """
         return pulumi.get(self, "network_type")
 
@@ -746,7 +748,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method. Valid values: `PayAsYouGo` and `Subscription`.
+        (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -754,7 +756,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="phoenixNodeCount")
     def phoenix_node_count(self) -> _builtins.int:
         """
-        The count of phoenix.
+        (Int) The count of phoenix.
         """
         return pulumi.get(self, "phoenix_node_count")
 
@@ -762,7 +764,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="phoenixNodeSpecification")
     def phoenix_node_specification(self) -> _builtins.str:
         """
-        The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        (String) The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
         """
         return pulumi.get(self, "phoenix_node_specification")
 
@@ -770,7 +772,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="resourceOwnerId")
     def resource_owner_id(self) -> _builtins.str:
         """
-        The owner id of resource.
+        (String) The owner id of resource.
         """
         return pulumi.get(self, "resource_owner_id")
 
@@ -778,7 +780,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="searchEngineNodeCount")
     def search_engine_node_count(self) -> _builtins.int:
         """
-        The count of search engine.
+        (Int) The count of search engine.
         """
         return pulumi.get(self, "search_engine_node_count")
 
@@ -786,7 +788,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="searchEngineSpecification")
     def search_engine_specification(self) -> _builtins.str:
         """
-        The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        (String) The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
         """
         return pulumi.get(self, "search_engine_specification")
 
@@ -794,7 +796,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> _builtins.str:
         """
-        The service type of Instance, Valid values:  `lindorm`, `serverless_lindorm`, `lindorm_standalone`.
+        (String) The service type of Instance, Valid values:  `lindorm`, `serverless_lindorm`, `lindorm_standalone`.
         """
         return pulumi.get(self, "service_type")
 
@@ -802,7 +804,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of Instance, enumerative: Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
+        Instance status, Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
         """
         return pulumi.get(self, "status")
 
@@ -810,7 +812,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="tableEngineNodeCount")
     def table_engine_node_count(self) -> _builtins.int:
         """
-        The count of table engine.
+        (Int) The count of table engine.
         """
         return pulumi.get(self, "table_engine_node_count")
 
@@ -818,7 +820,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="tableEngineSpecification")
     def table_engine_specification(self) -> _builtins.str:
         """
-        The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        (String) The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
         """
         return pulumi.get(self, "table_engine_specification")
 
@@ -826,7 +828,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="timeSeriesEngineNodeCount")
     def time_series_engine_node_count(self) -> _builtins.int:
         """
-        The count of time series engine.
+        (Int) The count of time series engine.
         """
         return pulumi.get(self, "time_series_engine_node_count")
 
@@ -834,7 +836,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="timeSeriresEngineSpecification")
     def time_serires_engine_specification(self) -> _builtins.str:
         """
-        The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+        (String) The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
         """
         return pulumi.get(self, "time_serires_engine_specification")
 
@@ -842,7 +844,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the virtual private cloud (VPC) that is connected to the instance.
+        (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -850,7 +852,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -858,7 +860,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the instance.
+        (String) The zone ID of the instance.
         """
         return pulumi.get(self, "zone_id")
 

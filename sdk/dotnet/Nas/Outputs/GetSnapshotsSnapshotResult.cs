@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetSnapshotsSnapshotResult
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the snapshot.
+        /// (String) The description of the snapshot.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The type of the encryption.
+        /// (Int) The type of the encryption.
         /// </summary>
         public readonly int EncryptType;
         /// <summary>
-        /// The ID of the Snapshot.
+        /// (String) The ID of the Snapshot.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
+        /// (String) The progress of the snapshot creation. The value of this parameter is expressed as a percentage.
         /// </summary>
         public readonly string Progress;
         /// <summary>
-        /// The remaining time that is required to create the snapshot. Unit: seconds.
+        /// (Int) The remaining time that is required to create the snapshot. Unit: seconds.
         /// </summary>
         public readonly int RemainTime;
         /// <summary>
-        /// The retention period of the automatic snapshot. Unit: days.
+        /// (Int) The retention period of the automatic snapshot. Unit: days.
         /// </summary>
         public readonly int RetentionDays;
         /// <summary>
-        /// The ID of the resource.
+        /// (String) The ID of the resource.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
@@ -50,19 +50,19 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string SnapshotName;
         /// <summary>
-        /// The ID of the source file system.
+        /// (String) The ID of the source file system.
         /// </summary>
         public readonly string SourceFileSystemId;
         /// <summary>
-        /// The capacity of the source file system. Unit: GiB.
+        /// (String) The capacity of the source file system. Unit: GiB.
         /// </summary>
         public readonly string SourceFileSystemSize;
         /// <summary>
-        /// The version of the source file system.
+        /// (String) The version of the source file system.
         /// </summary>
         public readonly string SourceFileSystemVersion;
         /// <summary>
-        /// The status of the snapshot.
+        /// Status. Valid values: `Accomplished`, `Failed`, `Progressing`.
         /// </summary>
         public readonly string Status;
 

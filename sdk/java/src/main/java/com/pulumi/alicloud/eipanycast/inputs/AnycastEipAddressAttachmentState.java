@@ -34,8 +34,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
     /**
      * Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      * 
      */
     @Import(name="associationMode")
@@ -43,8 +43,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
     /**
      * @return Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      * 
      */
     public Optional<Output<String>> associationMode() {
@@ -83,8 +83,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
     /**
      * The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      * 
      */
     @Import(name="bindInstanceType")
@@ -92,8 +92,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
     /**
      * @return The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      * 
      */
     public Optional<Output<String>> bindInstanceType() {
@@ -101,14 +101,14 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
     }
 
     /**
-     * Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
+     * (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
      * 
      */
     @Import(name="bindTime")
     private @Nullable Output<String> bindTime;
 
     /**
-     * @return Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
+     * @return (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
      * 
      */
     public Optional<Output<String>> bindTime() {
@@ -146,14 +146,14 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
     }
 
     /**
-     * The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+     * (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+     * @return (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
      * 
      */
     public Optional<Output<String>> status() {
@@ -215,8 +215,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
         /**
          * @param associationMode Binding mode, value:
-         * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-         * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+         * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+         * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
          * 
          * @return builder
          * 
@@ -228,8 +228,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
         /**
          * @param associationMode Binding mode, value:
-         * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-         * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+         * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+         * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
          * 
          * @return builder
          * 
@@ -282,8 +282,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
         /**
          * @param bindInstanceType The type of the cloud resource instance to be bound. Value:
-         * - **SlbInstance**: a private network SLB instance.
-         * - **NetworkInterface**: ENI.
+         * - `SlbInstance`: a private network SLB instance.
+         * - `NetworkInterface`: ENI.
          * 
          * @return builder
          * 
@@ -295,8 +295,8 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
 
         /**
          * @param bindInstanceType The type of the cloud resource instance to be bound. Value:
-         * - **SlbInstance**: a private network SLB instance.
-         * - **NetworkInterface**: ENI.
+         * - `SlbInstance`: a private network SLB instance.
+         * - `NetworkInterface`: ENI.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param bindTime Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
+         * @param bindTime (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param bindTime Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
+         * @param bindTime (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: &#39;YYYY-MM-DDThh:mm:ssZ&#39;.
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+         * @param status (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class AnycastEipAddressAttachmentState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+         * @param status (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
          * 
          * @return builder
          * 

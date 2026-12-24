@@ -32,14 +32,14 @@ public final class AccountPrivilegeState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The privilege of one account access database. Valid values: [&#34;ReadOnly&#34;, &#34;ReadWrite&#34;], [&#34;DMLOnly&#34;, &#34;DDLOnly&#34;] added since version v1.101.0. Default to &#34;ReadOnly&#34;.
+     * The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
      * 
      */
     @Import(name="accountPrivilege")
     private @Nullable Output<String> accountPrivilege;
 
     /**
-     * @return The privilege of one account access database. Valid values: [&#34;ReadOnly&#34;, &#34;ReadWrite&#34;], [&#34;DMLOnly&#34;, &#34;DDLOnly&#34;] added since version v1.101.0. Default to &#34;ReadOnly&#34;.
+     * @return The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
      * 
      */
     public Optional<Output<String>> accountPrivilege() {
@@ -125,7 +125,7 @@ public final class AccountPrivilegeState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param accountPrivilege The privilege of one account access database. Valid values: [&#34;ReadOnly&#34;, &#34;ReadWrite&#34;], [&#34;DMLOnly&#34;, &#34;DDLOnly&#34;] added since version v1.101.0. Default to &#34;ReadOnly&#34;.
+         * @param accountPrivilege The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class AccountPrivilegeState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param accountPrivilege The privilege of one account access database. Valid values: [&#34;ReadOnly&#34;, &#34;ReadWrite&#34;], [&#34;DMLOnly&#34;, &#34;DDLOnly&#34;] added since version v1.101.0. Default to &#34;ReadOnly&#34;.
+         * @param accountPrivilege The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
          * 
          * @return builder
          * 

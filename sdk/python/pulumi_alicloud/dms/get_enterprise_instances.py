@@ -75,7 +75,7 @@ class GetEnterpriseInstancesResult:
     @pulumi.getter(name="envType")
     def env_type(self) -> Optional[_builtins.str]:
         """
-        The type of the environment to which the database instance belongs..
+        (String) The type of the environment to which the database instance belongs..
         """
         return pulumi.get(self, "env_type")
 
@@ -91,7 +91,7 @@ class GetEnterpriseInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of DMS Enterprise IDs (Each of them consists of host:port).
+        (List) A list of DMS Enterprise IDs (Each of them consists of host:port).
         """
         return pulumi.get(self, "ids")
 
@@ -104,7 +104,7 @@ class GetEnterpriseInstancesResult:
     @pulumi.getter(name="instanceSource")
     def instance_source(self) -> Optional[_builtins.str]:
         """
-        The ID of the database instance.
+        (String) The ID of the database instance.
         """
         return pulumi.get(self, "instance_source")
 
@@ -112,7 +112,7 @@ class GetEnterpriseInstancesResult:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        The ID of the database instance.
+        (String) The ID of the database instance.
         """
         return pulumi.get(self, "instance_type")
 
@@ -120,7 +120,7 @@ class GetEnterpriseInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetEnterpriseInstancesInstanceResult']:
         """
-        A list of KMS keys. Each element contains the following attributes:
+        A list of KMS keys.
         """
         return pulumi.get(self, "instances")
 
@@ -133,7 +133,7 @@ class GetEnterpriseInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of DMS Enterprise names.
+        (List) A list of DMS Enterprise names.
         """
         return pulumi.get(self, "names")
 
@@ -156,7 +156,7 @@ class GetEnterpriseInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the database instance.
+        (String) The status of the database instance.
         """
         return pulumi.get(self, "status")
 
@@ -202,7 +202,7 @@ def get_enterprise_instances(env_type: Optional[_builtins.str] = None,
     """
     This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.88.0+
+    > **NOTE:** Available since v1.88.0.
 
     ## Example Usage
 
@@ -221,14 +221,14 @@ def get_enterprise_instances(env_type: Optional[_builtins.str] = None,
 
 
     :param _builtins.str env_type: The type of the environment to which the database instance belongs.
-    :param _builtins.str instance_alias_regex: A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+    :param _builtins.str instance_alias_regex: A regex string to filter the results by the DMS Enterprise Instance `instance_alias`. It conflicts with `name_regex`.
     :param _builtins.str instance_source: The source of the database instance.
-    :param _builtins.str instance_type: The ID of the database instance.
-    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise Instance instance_alias.
-    :param _builtins.str net_type: The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+    :param _builtins.str instance_type: The type of the database instance.
+    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise Instance `instance_alias`. It conflicts with `instance_alias_regex`.
+    :param _builtins.str net_type: The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str search_key: The keyword used to query database instances.
-    :param _builtins.str status: Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+    :param _builtins.str status: Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
     :param _builtins.int tid: The ID of the tenant in Data Management (DMS) Enterprise.
     """
     __args__ = dict()
@@ -274,7 +274,7 @@ def get_enterprise_instances_output(env_type: pulumi.Input[Optional[_builtins.st
     """
     This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
 
-    > **NOTE:** Available in 1.88.0+
+    > **NOTE:** Available since v1.88.0.
 
     ## Example Usage
 
@@ -293,14 +293,14 @@ def get_enterprise_instances_output(env_type: pulumi.Input[Optional[_builtins.st
 
 
     :param _builtins.str env_type: The type of the environment to which the database instance belongs.
-    :param _builtins.str instance_alias_regex: A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+    :param _builtins.str instance_alias_regex: A regex string to filter the results by the DMS Enterprise Instance `instance_alias`. It conflicts with `name_regex`.
     :param _builtins.str instance_source: The source of the database instance.
-    :param _builtins.str instance_type: The ID of the database instance.
-    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise Instance instance_alias.
-    :param _builtins.str net_type: The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+    :param _builtins.str instance_type: The type of the database instance.
+    :param _builtins.str name_regex: A regex string to filter the results by the DMS Enterprise Instance `instance_alias`. It conflicts with `instance_alias_regex`.
+    :param _builtins.str net_type: The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str search_key: The keyword used to query database instances.
-    :param _builtins.str status: Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+    :param _builtins.str status: Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
     :param _builtins.int tid: The ID of the tenant in Data Management (DMS) Enterprise.
     """
     __args__ = dict()

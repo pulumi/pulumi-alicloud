@@ -18,18 +18,20 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetImagesArgs Empty = new GetImagesArgs();
 
     /**
-     * The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+     * The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
      * - `CreateEcs`: instance creation.
-     * - `ChangeOS`: replacement of the system disk or operating system.
+     * 
+     * &gt; **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
      * 
      */
     @Import(name="actionType")
     private @Nullable Output<String> actionType;
 
     /**
-     * @return The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+     * @return The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
      * - `CreateEcs`: instance creation.
-     * - `ChangeOS`: replacement of the system disk or operating system.
+     * 
+     * &gt; **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
      * 
      */
     public Optional<Output<String>> actionType() {
@@ -172,14 +174,14 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * If more than one result are returned, select the most recent one.
+     * If more than one result are returned, select the most recent one. Default Value: `false`.
      * 
      */
     @Import(name="mostRecent")
     private @Nullable Output<Boolean> mostRecent;
 
     /**
-     * @return If more than one result are returned, select the most recent one.
+     * @return If more than one result are returned, select the most recent one. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> mostRecent() {
@@ -187,14 +189,14 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A regex string to filter resulting images by name.
+     * A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
     /**
-     * @return A regex string to filter resulting images by name.
+     * @return A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
      * 
      */
     public Optional<Output<String>> nameRegex() {
@@ -232,14 +234,14 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+     * Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
      * 
      */
     @Import(name="owners")
     private @Nullable Output<String> owners;
 
     /**
-     * @return Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+     * @return Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
      * 
      */
     public Optional<Output<String>> owners() {
@@ -377,9 +379,10 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param actionType The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+         * @param actionType The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
          * - `CreateEcs`: instance creation.
-         * - `ChangeOS`: replacement of the system disk or operating system.
+         * 
+         * &gt; **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
          * 
          * @return builder
          * 
@@ -390,9 +393,10 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param actionType The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+         * @param actionType The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
          * - `CreateEcs`: instance creation.
-         * - `ChangeOS`: replacement of the system disk or operating system.
+         * 
+         * &gt; **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `actionType` to filter images for system disk or operating system replacement in the current Provider.
          * 
          * @return builder
          * 
@@ -591,7 +595,7 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param mostRecent If more than one result are returned, select the most recent one.
+         * @param mostRecent If more than one result are returned, select the most recent one. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -602,7 +606,7 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param mostRecent If more than one result are returned, select the most recent one.
+         * @param mostRecent If more than one result are returned, select the most recent one. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -612,7 +616,7 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter resulting images by name.
+         * @param nameRegex A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
          * 
          * @return builder
          * 
@@ -623,7 +627,7 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter resulting images by name.
+         * @param nameRegex A regex string to filter resulting images by name. At least one of `nameRegex`, `owners` and `imageOwnerId` must be specified.
          * 
          * @return builder
          * 
@@ -675,7 +679,7 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param owners Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+         * @param owners Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
          * 
          * @return builder
          * 
@@ -686,7 +690,7 @@ public final class GetImagesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param owners Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`.
+         * @param owners Filter results by a specific image owner. Valid items are `system`, `self`, `others`, `marketplace`. Valid values: `system`, `self`, `others`, `marketplace`.
          * 
          * @return builder
          * 

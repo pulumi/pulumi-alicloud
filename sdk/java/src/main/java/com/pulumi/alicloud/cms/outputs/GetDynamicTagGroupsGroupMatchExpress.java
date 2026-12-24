@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDynamicTagGroupsGroupMatchExpress {
     /**
-     * @return The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+     * @return (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
      * 
      */
     private String tagValue;
     /**
-     * @return Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
+     * @return (String) Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
      * 
      */
     private String tagValueMatchFunction;
 
     private GetDynamicTagGroupsGroupMatchExpress() {}
     /**
-     * @return The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+     * @return (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
      * 
      */
     public String tagValue() {
         return this.tagValue;
     }
     /**
-     * @return Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
+     * @return (String) Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
      * 
      */
     public String tagValueMatchFunction() {

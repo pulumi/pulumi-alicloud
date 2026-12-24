@@ -164,13 +164,13 @@ type AggregateDelivery struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
 	// Examples:[{"filterType":"ResourceType","values":["ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage","ACS::CDN::Domain","ACS::CEN::CenBandwidthPackage","ACS::CEN::CenInstance","ACS::CEN::Flowlog","ACS::DdosCoo::Instance"],"multiple":true}].
 	DeliveryChannelCondition pulumi.StringPtrOutput `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery method. This parameter is required when you modify a delivery method.
+	// (String) The ID of the delivery method. This parameter is required when you modify a delivery method.
 	DeliveryChannelId pulumi.StringOutput `pulumi:"deliveryChannelId"`
 	// The name of the delivery channel.
 	DeliveryChannelName pulumi.StringPtrOutput `pulumi:"deliveryChannelName"`
@@ -253,13 +253,13 @@ type aggregateDeliveryState struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
 	// Examples:[{"filterType":"ResourceType","values":["ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage","ACS::CDN::Domain","ACS::CEN::CenBandwidthPackage","ACS::CEN::CenInstance","ACS::CEN::Flowlog","ACS::DdosCoo::Instance"],"multiple":true}].
 	DeliveryChannelCondition *string `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery method. This parameter is required when you modify a delivery method.
+	// (String) The ID of the delivery method. This parameter is required when you modify a delivery method.
 	DeliveryChannelId *string `pulumi:"deliveryChannelId"`
 	// The name of the delivery channel.
 	DeliveryChannelName *string `pulumi:"deliveryChannelName"`
@@ -304,13 +304,13 @@ type AggregateDeliveryState struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
 	// Examples:[{"filterType":"ResourceType","values":["ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage","ACS::CDN::Domain","ACS::CEN::CenBandwidthPackage","ACS::CEN::CenInstance","ACS::CEN::Flowlog","ACS::DdosCoo::Instance"],"multiple":true}].
 	DeliveryChannelCondition pulumi.StringPtrInput
-	// The ID of the delivery method. This parameter is required when you modify a delivery method.
+	// (String) The ID of the delivery method. This parameter is required when you modify a delivery method.
 	DeliveryChannelId pulumi.StringPtrInput
 	// The name of the delivery channel.
 	DeliveryChannelName pulumi.StringPtrInput
@@ -365,7 +365,7 @@ type aggregateDeliveryArgs struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
@@ -415,7 +415,7 @@ type AggregateDeliveryArgs struct {
 	//
 	// If you specify the risk level or resource types for subscription events, this is as follows:
 	//
-	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+	// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 	//
 	// The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 	//
@@ -559,7 +559,7 @@ func (o AggregateDeliveryOutput) ConfigurationSnapshot() pulumi.BoolPtrOutput {
 //
 // If you specify the risk level or resource types for subscription events, this is as follows:
 //
-// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: 1, 2, and 3. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
+// The lowest risk level of the events to which you want to subscribe is in the following format: {"filterType":"RuleRiskLevel","value":"1","multiple":false}, The value field indicates the risk level of the events to which you want to subscribe. Valid values: `1`, `2`, and `3`. The value 1 indicates the high risk level, the value 2 indicates the medium risk level, and the value 3 indicates the low risk level.
 //
 // The setting of the resource types of the events to which you want to subscribe is in the following format: {"filterType":"ResourceType","values":["ACS::ACK::Cluster","ACS::ActionTrail::Trail","ACS::CBWP::CommonBandwidthPackage"],"multiple":true}, The values field indicates the resource types of the events to which you want to subscribe. The value of the field is a JSON array.
 //
@@ -568,7 +568,7 @@ func (o AggregateDeliveryOutput) DeliveryChannelCondition() pulumi.StringPtrOutp
 	return o.ApplyT(func(v *AggregateDelivery) pulumi.StringPtrOutput { return v.DeliveryChannelCondition }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the delivery method. This parameter is required when you modify a delivery method.
+// (String) The ID of the delivery method. This parameter is required when you modify a delivery method.
 func (o AggregateDeliveryOutput) DeliveryChannelId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateDelivery) pulumi.StringOutput { return v.DeliveryChannelId }).(pulumi.StringOutput)
 }

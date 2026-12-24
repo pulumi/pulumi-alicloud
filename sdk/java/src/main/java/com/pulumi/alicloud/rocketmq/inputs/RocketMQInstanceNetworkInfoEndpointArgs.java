@@ -17,14 +17,14 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
     public static final RocketMQInstanceNetworkInfoEndpointArgs Empty = new RocketMQInstanceNetworkInfoEndpointArgs();
 
     /**
-     * Access point type.
+     * (String) Access point type.
      * 
      */
     @Import(name="endpointType")
     private @Nullable Output<String> endpointType;
 
     /**
-     * @return Access point type.
+     * @return (String) Access point type.
      * 
      */
     public Optional<Output<String>> endpointType() {
@@ -32,14 +32,14 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
     }
 
     /**
-     * Access point address.
+     * (String) Access point address.
      * 
      */
     @Import(name="endpointUrl")
     private @Nullable Output<String> endpointUrl;
 
     /**
-     * @return Access point address.
+     * @return (String) Access point address.
      * 
      */
     public Optional<Output<String>> endpointUrl() {
@@ -47,14 +47,14 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
     }
 
     /**
-     * White list of access addresses.
+     * (List) White list of access addresses.
      * 
      */
     @Import(name="ipWhiteLists")
     private @Nullable Output<List<String>> ipWhiteLists;
 
     /**
-     * @return White list of access addresses.
+     * @return (List) White list of access addresses.
      * 
      */
     public Optional<Output<List<String>>> ipWhiteLists() {
@@ -88,7 +88,7 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
         }
 
         /**
-         * @param endpointType Access point type.
+         * @param endpointType (String) Access point type.
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
         }
 
         /**
-         * @param endpointType Access point type.
+         * @param endpointType (String) Access point type.
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
         }
 
         /**
-         * @param endpointUrl Access point address.
+         * @param endpointUrl (String) Access point address.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
         }
 
         /**
-         * @param endpointUrl Access point address.
+         * @param endpointUrl (String) Access point address.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
         }
 
         /**
-         * @param ipWhiteLists White list of access addresses.
+         * @param ipWhiteLists (List) White list of access addresses.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
         }
 
         /**
-         * @param ipWhiteLists White list of access addresses.
+         * @param ipWhiteLists (List) White list of access addresses.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class RocketMQInstanceNetworkInfoEndpointArgs extends com.pulumi.re
         }
 
         /**
-         * @param ipWhiteLists White list of access addresses.
+         * @param ipWhiteLists (List) White list of access addresses.
          * 
          * @return builder
          * 

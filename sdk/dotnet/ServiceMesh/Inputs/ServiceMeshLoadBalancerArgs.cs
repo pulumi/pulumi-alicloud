@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
     public sealed class ServiceMeshLoadBalancerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Instance ID of APIServer Load Balancer
+        /// (String) The Instance ID of APIServer Load Balancer
         /// </summary>
         [Input("apiServerLoadbalancerId")]
         public Input<string>? ApiServerLoadbalancerId { get; set; }
@@ -25,7 +25,9 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<bool>? ApiServerPublicEip { get; set; }
 
         /// <summary>
-        /// Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use PilotPublicEipId instead.
+        /// Indicates whether to use the IP address of a public network exposure Istio Pilot.
+        /// 
+        /// &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use PilotPublicEipId instead.
         /// </summary>
         [Input("pilotPublicEip")]
         public Input<bool>? PilotPublicEip { get; set; }
@@ -37,7 +39,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<string>? PilotPublicEipId { get; set; }
 
         /// <summary>
-        /// The Instance ID of Pilot Load Balancer
+        /// (String) The Instance ID of Pilot Load Balancer
         /// </summary>
         [Input("pilotPublicLoadbalancerId")]
         public Input<string>? PilotPublicLoadbalancerId { get; set; }

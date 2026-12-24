@@ -116,7 +116,9 @@ namespace Pulumi.AliCloud.ServiceMesh
     public partial class UserPermission : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `Permissions` below.
+        /// List of permissions.
+        /// 
+        /// &gt; **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `Permissions` below.
         /// </summary>
         [Output("permissions")]
         public Output<ImmutableArray<Outputs.UserPermissionPermission>> Permissions { get; private set; } = null!;
@@ -177,7 +179,9 @@ namespace Pulumi.AliCloud.ServiceMesh
         private InputList<Inputs.UserPermissionPermissionArgs>? _permissions;
 
         /// <summary>
-        /// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `Permissions` below.
+        /// List of permissions.
+        /// 
+        /// &gt; **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `Permissions` below.
         /// </summary>
         public InputList<Inputs.UserPermissionPermissionArgs> Permissions
         {
@@ -203,7 +207,9 @@ namespace Pulumi.AliCloud.ServiceMesh
         private InputList<Inputs.UserPermissionPermissionGetArgs>? _permissions;
 
         /// <summary>
-        /// List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `Permissions` below.
+        /// List of permissions.
+        /// 
+        /// &gt; **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `Permissions` below.
         /// </summary>
         public InputList<Inputs.UserPermissionPermissionGetArgs> Permissions
         {

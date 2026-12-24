@@ -13,216 +13,232 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsBackupPlansPlan {
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return (String) Backup type. Valid values: `COMPLETE`.
      * 
      */
     private String backupType;
+    /**
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
+     * 
+     */
     private String createTime;
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     private String createdTime;
+    /**
+     * @return (String) The detail of the backup plan.
+     * 
+     */
     private String detail;
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     private Boolean disabled;
     /**
-     * @return The ID of ecs backup plan.
+     * @return (String) The ID of ecs backup plan.
      * 
      */
     private String ecsBackupPlanId;
     /**
-     * @return The name of the backup plan.
+     * @return (String) The name of the backup plan.
      * 
      */
     private String ecsBackupPlanName;
     /**
-     * @return Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
+     * @return (String) Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
      * 
      */
     private String exclude;
     /**
-     * @return The ID of ecs backup plan.
+     * @return (String) The ID of ecs backup plan.
      * 
      */
     private String id;
     /**
-     * @return Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
+     * @return (String) Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
      * 
      */
     private String include;
     /**
-     * @return The ID of ECS instance.
+     * @return The ECS instance ID of the EcsBackupPlan used.
      * 
      */
     private String instanceId;
     /**
-     * @return Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+     * @return (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
      * 
      */
     private String options;
     /**
-     * @return Backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`
+     * @return (List) Backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`
      * 
      */
     private List<String> paths;
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     private String retention;
     /**
-     * @return Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     private String schedule;
     /**
-     * @return The type of backup source.
+     * @return (String) The type of backup source.
      * 
      */
     private String sourceType;
     /**
-     * @return Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+     * @return (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
      * 
      */
     private String speedLimit;
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of Backup vault.
+     * @return The Vault ID of the EcsBackupPlan used.
      * 
      */
     private String vaultId;
 
     private GetEcsBackupPlansPlan() {}
     /**
-     * @return Backup type. Valid values: `COMPLETE`.
+     * @return (String) Backup type. Valid values: `COMPLETE`.
      * 
      */
     public String backupType() {
         return this.backupType;
     }
+    /**
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
+     * 
+     */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
+    /**
+     * @return (String) The detail of the backup plan.
+     * 
+     */
     public String detail() {
         return this.detail;
     }
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     public Boolean disabled() {
         return this.disabled;
     }
     /**
-     * @return The ID of ecs backup plan.
+     * @return (String) The ID of ecs backup plan.
      * 
      */
     public String ecsBackupPlanId() {
         return this.ecsBackupPlanId;
     }
     /**
-     * @return The name of the backup plan.
+     * @return (String) The name of the backup plan.
      * 
      */
     public String ecsBackupPlanName() {
         return this.ecsBackupPlanName;
     }
     /**
-     * @return Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
+     * @return (String) Exclude path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/home/work&#92;&#34;]&#34;`
      * 
      */
     public String exclude() {
         return this.exclude;
     }
     /**
-     * @return The ID of ecs backup plan.
+     * @return (String) The ID of ecs backup plan.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
+     * @return (String) Include path. String of Json list. Up to 255 characters. e.g. `&#34;[&#92;&#34;/var&#92;&#34;]&#34;`
      * 
      */
     public String include() {
         return this.include;
     }
     /**
-     * @return The ID of ECS instance.
+     * @return The ECS instance ID of the EcsBackupPlan used.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+     * @return (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
      * 
      */
     public String options() {
         return this.options;
     }
     /**
-     * @return Backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`
+     * @return (List) Backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`
      * 
      */
     public List<String> paths() {
         return this.paths;
     }
     /**
-     * @return Backup retention days, the minimum is 1.
+     * @return (String) Backup retention days, the minimum is 1.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     public String schedule() {
         return this.schedule;
     }
     /**
-     * @return The type of backup source.
+     * @return (String) The type of backup source.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+     * @return (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
      * 
      */
     public String speedLimit() {
         return this.speedLimit;
     }
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of Backup vault.
+     * @return The Vault ID of the EcsBackupPlan used.
      * 
      */
     public String vaultId() {

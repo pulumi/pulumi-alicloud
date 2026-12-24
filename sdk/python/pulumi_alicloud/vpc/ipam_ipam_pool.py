@@ -47,7 +47,7 @@ class IpamIpamPoolArgs:
         :param pulumi.Input[_builtins.bool] clear_allocation_default_cidr_mask: Whether to clear the default network mask of the IPAM address pool. Value:
         :param pulumi.Input[_builtins.str] ip_version: The IP protocol version. Values: IPv4、IPv6.
         :param pulumi.Input[_builtins.str] ipam_pool_description: The description of the IPAM address pool.
-               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_name: The name of the resource.
         :param pulumi.Input[_builtins.str] ipv6_isp: The type of the IPv6 CIDR block of the VPC.
         :param pulumi.Input[_builtins.str] pool_region_id: The effective region of the IPAM address pool.
@@ -177,7 +177,7 @@ class IpamIpamPoolArgs:
     def ipam_pool_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the IPAM address pool.
-        It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_description")
 
@@ -291,20 +291,20 @@ class _IpamIpamPoolState:
                IPv4 network mask value range: 0 to 32 bits, and the IPv6 network mask value range is 0 to 128 bits.
         :param pulumi.Input[_builtins.bool] auto_import: Whether the automatic import function is enabled for the address pool.
         :param pulumi.Input[_builtins.bool] clear_allocation_default_cidr_mask: Whether to clear the default network mask of the IPAM address pool. Value:
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ip_version: The IP protocol version. Values: IPv4、IPv6.
         :param pulumi.Input[_builtins.str] ipam_pool_description: The description of the IPAM address pool.
-               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_name: The name of the resource.
         :param pulumi.Input[_builtins.str] ipam_scope_id: The ID of the IPAM scope.
         :param pulumi.Input[_builtins.str] ipv6_isp: The type of the IPv6 CIDR block of the VPC.
         :param pulumi.Input[_builtins.str] pool_region_id: The effective region of the IPAM address pool.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the IPAM hosting region.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the IPAM hosting region.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] source_ipam_pool_id: The instance ID of the source IPAM address pool.
                
                > **NOTE:**  If this parameter is not entered, the created address pool is the parent address pool.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         if allocation_default_cidr_mask is not None:
@@ -409,7 +409,7 @@ class _IpamIpamPoolState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -434,7 +434,7 @@ class _IpamIpamPoolState:
     def ipam_pool_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the IPAM address pool.
-        It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_description")
 
@@ -494,7 +494,7 @@ class _IpamIpamPoolState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the IPAM hosting region.
+        (String) The ID of the IPAM hosting region.
         """
         return pulumi.get(self, "region_id")
 
@@ -532,7 +532,7 @@ class _IpamIpamPoolState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -633,7 +633,7 @@ class IpamIpamPool(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] clear_allocation_default_cidr_mask: Whether to clear the default network mask of the IPAM address pool. Value:
         :param pulumi.Input[_builtins.str] ip_version: The IP protocol version. Values: IPv4、IPv6.
         :param pulumi.Input[_builtins.str] ipam_pool_description: The description of the IPAM address pool.
-               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_name: The name of the resource.
         :param pulumi.Input[_builtins.str] ipam_scope_id: The ID of the IPAM scope.
         :param pulumi.Input[_builtins.str] ipv6_isp: The type of the IPv6 CIDR block of the VPC.
@@ -796,20 +796,20 @@ class IpamIpamPool(pulumi.CustomResource):
                IPv4 network mask value range: 0 to 32 bits, and the IPv6 network mask value range is 0 to 128 bits.
         :param pulumi.Input[_builtins.bool] auto_import: Whether the automatic import function is enabled for the address pool.
         :param pulumi.Input[_builtins.bool] clear_allocation_default_cidr_mask: Whether to clear the default network mask of the IPAM address pool. Value:
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] ip_version: The IP protocol version. Values: IPv4、IPv6.
         :param pulumi.Input[_builtins.str] ipam_pool_description: The description of the IPAM address pool.
-               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+               It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param pulumi.Input[_builtins.str] ipam_pool_name: The name of the resource.
         :param pulumi.Input[_builtins.str] ipam_scope_id: The ID of the IPAM scope.
         :param pulumi.Input[_builtins.str] ipv6_isp: The type of the IPv6 CIDR block of the VPC.
         :param pulumi.Input[_builtins.str] pool_region_id: The effective region of the IPAM address pool.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the IPAM hosting region.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the IPAM hosting region.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] source_ipam_pool_id: The instance ID of the source IPAM address pool.
                
                > **NOTE:**  If this parameter is not entered, the created address pool is the parent address pool.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -922,7 +922,7 @@ class IpamIpamPool(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -939,7 +939,7 @@ class IpamIpamPool(pulumi.CustomResource):
     def ipam_pool_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the IPAM address pool.
-        It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_description")
 
@@ -979,7 +979,7 @@ class IpamIpamPool(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the IPAM hosting region.
+        (String) The ID of the IPAM hosting region.
         """
         return pulumi.get(self, "region_id")
 
@@ -1005,7 +1005,7 @@ class IpamIpamPool(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

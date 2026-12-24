@@ -15,6 +15,7 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'InstanceIpWhitelist',
     'InstanceSlbConnAddr',
     'InstanceUiProxyConnAddr',
     'InstanceZkConnAddr',
@@ -24,6 +25,70 @@ __all__ = [
     'GetInstancesInstanceResult',
     'GetZonesZoneResult',
 ]
+
+@pulumi.output_type
+class InstanceIpWhitelist(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "groupName":
+            suggest = "group_name"
+        elif key == "ipLists":
+            suggest = "ip_lists"
+        elif key == "ipVersion":
+            suggest = "ip_version"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in InstanceIpWhitelist. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        InstanceIpWhitelist.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        InstanceIpWhitelist.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 group_name: Optional[_builtins.str] = None,
+                 ip_lists: Optional[Sequence[_builtins.str]] = None,
+                 ip_version: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str group_name: (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+        :param Sequence[_builtins.str] ip_lists: (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+        :param _builtins.str ip_version: (Optional, String) The IP version of the group Valid values:
+        """
+        if group_name is not None:
+            pulumi.set(__self__, "group_name", group_name)
+        if ip_lists is not None:
+            pulumi.set(__self__, "ip_lists", ip_lists)
+        if ip_version is not None:
+            pulumi.set(__self__, "ip_version", ip_version)
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> Optional[_builtins.str]:
+        """
+        (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+        """
+        return pulumi.get(self, "group_name")
+
+    @_builtins.property
+    @pulumi.getter(name="ipLists")
+    def ip_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+        """
+        return pulumi.get(self, "ip_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="ipVersion")
+    def ip_version(self) -> Optional[_builtins.str]:
+        """
+        (Optional, String) The IP version of the group Valid values:
+        """
+        return pulumi.get(self, "ip_version")
+
 
 @pulumi.output_type
 class InstanceSlbConnAddr(dict):
@@ -53,9 +118,9 @@ class InstanceSlbConnAddr(dict):
                  conn_addr_port: Optional[_builtins.str] = None,
                  net_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str conn_addr: The Phoenix address.
-        :param _builtins.str conn_addr_port: The number of the port over which Phoenix connects to the instance.
-        :param _builtins.str net_type: The type of the network. Valid values:
+        :param _builtins.str conn_addr: (Computed, String) The Phoenix address.
+        :param _builtins.str conn_addr_port: (Computed, String) The number of the port over which Phoenix connects to the instance.
+        :param _builtins.str net_type: (Computed, String) The type of the network. Valid values:
         """
         if conn_addr is not None:
             pulumi.set(__self__, "conn_addr", conn_addr)
@@ -68,7 +133,7 @@ class InstanceSlbConnAddr(dict):
     @pulumi.getter(name="connAddr")
     def conn_addr(self) -> Optional[_builtins.str]:
         """
-        The Phoenix address.
+        (Computed, String) The Phoenix address.
         """
         return pulumi.get(self, "conn_addr")
 
@@ -76,7 +141,7 @@ class InstanceSlbConnAddr(dict):
     @pulumi.getter(name="connAddrPort")
     def conn_addr_port(self) -> Optional[_builtins.str]:
         """
-        The number of the port over which Phoenix connects to the instance.
+        (Computed, String) The number of the port over which Phoenix connects to the instance.
         """
         return pulumi.get(self, "conn_addr_port")
 
@@ -84,7 +149,7 @@ class InstanceSlbConnAddr(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> Optional[_builtins.str]:
         """
-        The type of the network. Valid values:
+        (Computed, String) The type of the network. Valid values:
         """
         return pulumi.get(self, "net_type")
 
@@ -117,9 +182,9 @@ class InstanceUiProxyConnAddr(dict):
                  conn_addr_port: Optional[_builtins.str] = None,
                  net_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str conn_addr: The Phoenix address.
-        :param _builtins.str conn_addr_port: The number of the port over which Phoenix connects to the instance.
-        :param _builtins.str net_type: The type of the network. Valid values:
+        :param _builtins.str conn_addr: (Computed, String) The Phoenix address.
+        :param _builtins.str conn_addr_port: (Computed, String) The number of the port over which Phoenix connects to the instance.
+        :param _builtins.str net_type: (Computed, String) The type of the network. Valid values:
         """
         if conn_addr is not None:
             pulumi.set(__self__, "conn_addr", conn_addr)
@@ -132,7 +197,7 @@ class InstanceUiProxyConnAddr(dict):
     @pulumi.getter(name="connAddr")
     def conn_addr(self) -> Optional[_builtins.str]:
         """
-        The Phoenix address.
+        (Computed, String) The Phoenix address.
         """
         return pulumi.get(self, "conn_addr")
 
@@ -140,7 +205,7 @@ class InstanceUiProxyConnAddr(dict):
     @pulumi.getter(name="connAddrPort")
     def conn_addr_port(self) -> Optional[_builtins.str]:
         """
-        The number of the port over which Phoenix connects to the instance.
+        (Computed, String) The number of the port over which Phoenix connects to the instance.
         """
         return pulumi.get(self, "conn_addr_port")
 
@@ -148,7 +213,7 @@ class InstanceUiProxyConnAddr(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> Optional[_builtins.str]:
         """
-        The type of the network. Valid values:
+        (Computed, String) The type of the network. Valid values:
         """
         return pulumi.get(self, "net_type")
 
@@ -181,9 +246,9 @@ class InstanceZkConnAddr(dict):
                  conn_addr_port: Optional[_builtins.str] = None,
                  net_type: Optional[_builtins.str] = None):
         """
-        :param _builtins.str conn_addr: The Phoenix address.
-        :param _builtins.str conn_addr_port: The number of the port over which Phoenix connects to the instance.
-        :param _builtins.str net_type: The type of the network. Valid values:
+        :param _builtins.str conn_addr: (Computed, String) The Phoenix address.
+        :param _builtins.str conn_addr_port: (Computed, String) The number of the port over which Phoenix connects to the instance.
+        :param _builtins.str net_type: (Computed, String) The type of the network. Valid values:
         """
         if conn_addr is not None:
             pulumi.set(__self__, "conn_addr", conn_addr)
@@ -196,7 +261,7 @@ class InstanceZkConnAddr(dict):
     @pulumi.getter(name="connAddr")
     def conn_addr(self) -> Optional[_builtins.str]:
         """
-        The Phoenix address.
+        (Computed, String) The Phoenix address.
         """
         return pulumi.get(self, "conn_addr")
 
@@ -204,7 +269,7 @@ class InstanceZkConnAddr(dict):
     @pulumi.getter(name="connAddrPort")
     def conn_addr_port(self) -> Optional[_builtins.str]:
         """
-        The number of the port over which Phoenix connects to the instance.
+        (Computed, String) The number of the port over which Phoenix connects to the instance.
         """
         return pulumi.get(self, "conn_addr_port")
 
@@ -212,7 +277,7 @@ class InstanceZkConnAddr(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> Optional[_builtins.str]:
         """
-        The type of the network. Valid values:
+        (Computed, String) The type of the network. Valid values:
         """
         return pulumi.get(self, "net_type")
 
@@ -230,15 +295,15 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
                  version: _builtins.str,
                  zone: _builtins.str):
         """
-        :param _builtins.str category: Name of the category, single or cluster.
-        :param _builtins.int cpu_size: Cpu size of the instance type.
-        :param _builtins.str engine: The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+        :param _builtins.str category: (String) Name of the category, single or cluster.
+        :param _builtins.int cpu_size: (Int) Cpu size of the instance type.
+        :param _builtins.str engine: The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
         :param _builtins.str instance_type: The hbase instance type of create hbase cluster instance.
-        :param _builtins.int max_core_count: Max count of the core instance nodes.
-        :param _builtins.int mem_size: Mem size of the instance type.
-        :param _builtins.str storage_type: Name of the storage type.
+        :param _builtins.int max_core_count: (Int) Max count of the core instance nodes.
+        :param _builtins.int mem_size: (Int) Mem size of the instance type.
+        :param _builtins.str storage_type: (String) Name of the storage type.
         :param _builtins.str version: The engine version, singlehbase/hbase=1.1/2.0, bds=1.0.
-        :param _builtins.str zone: Name of zone id.
+        :param _builtins.str zone: (String) Name of zone id.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "cpu_size", cpu_size)
@@ -254,7 +319,7 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Name of the category, single or cluster.
+        (String) Name of the category, single or cluster.
         """
         return pulumi.get(self, "category")
 
@@ -262,7 +327,7 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
     @pulumi.getter(name="cpuSize")
     def cpu_size(self) -> _builtins.int:
         """
-        Cpu size of the instance type.
+        (Int) Cpu size of the instance type.
         """
         return pulumi.get(self, "cpu_size")
 
@@ -270,7 +335,7 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+        The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
         """
         return pulumi.get(self, "engine")
 
@@ -286,7 +351,7 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
     @pulumi.getter(name="maxCoreCount")
     def max_core_count(self) -> _builtins.int:
         """
-        Max count of the core instance nodes.
+        (Int) Max count of the core instance nodes.
         """
         return pulumi.get(self, "max_core_count")
 
@@ -294,7 +359,7 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
     @pulumi.getter(name="memSize")
     def mem_size(self) -> _builtins.int:
         """
-        Mem size of the instance type.
+        (Int) Mem size of the instance type.
         """
         return pulumi.get(self, "mem_size")
 
@@ -302,7 +367,7 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        Name of the storage type.
+        (String) Name of the storage type.
         """
         return pulumi.get(self, "storage_type")
 
@@ -318,7 +383,7 @@ class GetInstanceTypesCoreInstanceTypeResult(dict):
     @pulumi.getter
     def zone(self) -> _builtins.str:
         """
-        Name of zone id.
+        (String) Name of zone id.
         """
         return pulumi.get(self, "zone")
 
@@ -330,9 +395,9 @@ class GetInstanceTypesMasterInstanceTypeResult(dict):
                  instance_type: _builtins.str,
                  mem_size: _builtins.int):
         """
-        :param _builtins.int cpu_size: Cpu size of the instance type.
+        :param _builtins.int cpu_size: (Int) Cpu size of the instance type.
         :param _builtins.str instance_type: The hbase instance type of create hbase cluster instance.
-        :param _builtins.int mem_size: Mem size of the instance type.
+        :param _builtins.int mem_size: (Int) Mem size of the instance type.
         """
         pulumi.set(__self__, "cpu_size", cpu_size)
         pulumi.set(__self__, "instance_type", instance_type)
@@ -342,7 +407,7 @@ class GetInstanceTypesMasterInstanceTypeResult(dict):
     @pulumi.getter(name="cpuSize")
     def cpu_size(self) -> _builtins.int:
         """
-        Cpu size of the instance type.
+        (Int) Cpu size of the instance type.
         """
         return pulumi.get(self, "cpu_size")
 
@@ -358,7 +423,7 @@ class GetInstanceTypesMasterInstanceTypeResult(dict):
     @pulumi.getter(name="memSize")
     def mem_size(self) -> _builtins.int:
         """
-        Mem size of the instance type.
+        (Int) Mem size of the instance type.
         """
         return pulumi.get(self, "mem_size")
 
@@ -370,9 +435,9 @@ class GetInstanceTypesTypeResult(dict):
                  mem_size: _builtins.int,
                  value: _builtins.str):
         """
-        :param _builtins.int cpu_size: Cpu size of the instance type.
-        :param _builtins.int mem_size: Mem size of the instance type.
-        :param _builtins.str value: Name of the instance type.
+        :param _builtins.int cpu_size: (Int) Cpu size of the instance type.
+        :param _builtins.int mem_size: (Int) Mem size of the instance type.
+        :param _builtins.str value: (String) Name of the instance type.
         """
         pulumi.set(__self__, "cpu_size", cpu_size)
         pulumi.set(__self__, "mem_size", mem_size)
@@ -382,7 +447,7 @@ class GetInstanceTypesTypeResult(dict):
     @pulumi.getter(name="cpuSize")
     def cpu_size(self) -> _builtins.int:
         """
-        Cpu size of the instance type.
+        (Int) Cpu size of the instance type.
         """
         return pulumi.get(self, "cpu_size")
 
@@ -390,7 +455,7 @@ class GetInstanceTypesTypeResult(dict):
     @pulumi.getter(name="memSize")
     def mem_size(self) -> _builtins.int:
         """
-        Mem size of the instance type.
+        (Int) Mem size of the instance type.
         """
         return pulumi.get(self, "mem_size")
 
@@ -398,7 +463,7 @@ class GetInstanceTypesTypeResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Name of the instance type.
+        (String) Name of the instance type.
         """
         return pulumi.get(self, "value")
 
@@ -429,27 +494,27 @@ class GetInstancesInstanceResult(dict):
                  zone_id: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str backup_status: The Backup Status of the instance.
-        :param _builtins.int core_disk_size: Core node disk size, unit:GB.
-        :param _builtins.str core_disk_type: Cloud_ssd or cloud_efficiency
-        :param _builtins.str core_instance_type: Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
-        :param _builtins.int core_node_count: Same with "core_instance_quantity"
-        :param _builtins.str created_time: The created time of the instance.
-        :param _builtins.bool deletion_protection: The switch of delete protection.
-        :param _builtins.str engine: The engine of the instance.
-        :param _builtins.str engine_version: The engine_version of the instance.
-        :param _builtins.str expire_time: The expire time of the instance.
-        :param _builtins.str id: The ID of the HBase instance.
-        :param _builtins.str master_instance_type: Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
-        :param _builtins.int master_node_count: The node count of master
-        :param _builtins.str name: The name of the HBase instance.
-        :param _builtins.str network_type: Classic network or VPC.
-        :param _builtins.str pay_type: Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
-        :param _builtins.str region_id: Region ID the instance belongs to.
-        :param _builtins.str status: Status of the instance.
-        :param _builtins.str vpc_id: VPC ID the instance belongs to.
-        :param _builtins.str vswitch_id: VSwitch ID the instance belongs to.
-        :param _builtins.str zone_id: Zone ID the instance belongs to.
+        :param _builtins.str backup_status: (String) The Backup Status of the instance.
+        :param _builtins.int core_disk_size: (Int) Core node disk size, unit:GB.
+        :param _builtins.str core_disk_type: (String) `cloud_ssd` or `cloud_efficiency`
+        :param _builtins.str core_instance_type: (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+        :param _builtins.int core_node_count: (Int) Same with "`core_instance_quantity`"
+        :param _builtins.str created_time: (String) The created time of the instance.
+        :param _builtins.bool deletion_protection: (Bool) The switch of delete protection.
+        :param _builtins.str engine: (String) The engine of the instance.
+        :param _builtins.str engine_version: (String) The `engine_version` of the instance.
+        :param _builtins.str expire_time: (String) The expire time of the instance.
+        :param _builtins.str id: (String) The ID of the HBase instance.
+        :param _builtins.str master_instance_type: (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+        :param _builtins.int master_node_count: (Int) The node count of master
+        :param _builtins.str name: (String) The name of the HBase instance.
+        :param _builtins.str network_type: (String) Classic network or VPC.
+        :param _builtins.str pay_type: (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+        :param _builtins.str region_id: (String) Region ID the instance belongs to.
+        :param _builtins.str status: (String) Status of the instance.
+        :param _builtins.str vpc_id: (String) VPC ID the instance belongs to.
+        :param _builtins.str vswitch_id: (String) VSwitch ID the instance belongs to.
+        :param _builtins.str zone_id: (String) Zone ID the instance belongs to.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "backup_status", backup_status)
@@ -480,7 +545,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="backupStatus")
     def backup_status(self) -> _builtins.str:
         """
-        The Backup Status of the instance.
+        (String) The Backup Status of the instance.
         """
         return pulumi.get(self, "backup_status")
 
@@ -488,7 +553,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="coreDiskSize")
     def core_disk_size(self) -> _builtins.int:
         """
-        Core node disk size, unit:GB.
+        (Int) Core node disk size, unit:GB.
         """
         return pulumi.get(self, "core_disk_size")
 
@@ -496,7 +561,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="coreDiskType")
     def core_disk_type(self) -> _builtins.str:
         """
-        Cloud_ssd or cloud_efficiency
+        (String) `cloud_ssd` or `cloud_efficiency`
         """
         return pulumi.get(self, "core_disk_type")
 
@@ -504,7 +569,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="coreInstanceType")
     def core_instance_type(self) -> _builtins.str:
         """
-        Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+        (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
         """
         return pulumi.get(self, "core_instance_type")
 
@@ -512,7 +577,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="coreNodeCount")
     def core_node_count(self) -> _builtins.int:
         """
-        Same with "core_instance_quantity"
+        (Int) Same with "`core_instance_quantity`"
         """
         return pulumi.get(self, "core_node_count")
 
@@ -520,7 +585,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createdTime")
     def created_time(self) -> _builtins.str:
         """
-        The created time of the instance.
+        (String) The created time of the instance.
         """
         return pulumi.get(self, "created_time")
 
@@ -528,7 +593,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        The switch of delete protection.
+        (Bool) The switch of delete protection.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -536,7 +601,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The engine of the instance.
+        (String) The engine of the instance.
         """
         return pulumi.get(self, "engine")
 
@@ -544,7 +609,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The engine_version of the instance.
+        (String) The `engine_version` of the instance.
         """
         return pulumi.get(self, "engine_version")
 
@@ -552,7 +617,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The expire time of the instance.
+        (String) The expire time of the instance.
         """
         return pulumi.get(self, "expire_time")
 
@@ -560,7 +625,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the HBase instance.
+        (String) The ID of the HBase instance.
         """
         return pulumi.get(self, "id")
 
@@ -568,7 +633,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="masterInstanceType")
     def master_instance_type(self) -> _builtins.str:
         """
-        Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+        (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
         """
         return pulumi.get(self, "master_instance_type")
 
@@ -576,7 +641,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="masterNodeCount")
     def master_node_count(self) -> _builtins.int:
         """
-        The node count of master
+        (Int) The node count of master
         """
         return pulumi.get(self, "master_node_count")
 
@@ -584,7 +649,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the HBase instance.
+        (String) The name of the HBase instance.
         """
         return pulumi.get(self, "name")
 
@@ -592,7 +657,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        Classic network or VPC.
+        (String) Classic network or VPC.
         """
         return pulumi.get(self, "network_type")
 
@@ -600,7 +665,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="payType")
     def pay_type(self) -> _builtins.str:
         """
-        Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+        (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
         """
         return pulumi.get(self, "pay_type")
 
@@ -608,7 +673,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the instance belongs to.
+        (String) Region ID the instance belongs to.
         """
         return pulumi.get(self, "region_id")
 
@@ -616,7 +681,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the instance.
+        (String) Status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -624,7 +689,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        VPC ID the instance belongs to.
+        (String) VPC ID the instance belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -632,7 +697,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        VSwitch ID the instance belongs to.
+        (String) VSwitch ID the instance belongs to.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -640,7 +705,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        Zone ID the instance belongs to.
+        (String) Zone ID the instance belongs to.
         """
         return pulumi.get(self, "zone_id")
 
@@ -658,7 +723,7 @@ class GetZonesZoneResult(dict):
     def __init__(__self__, *,
                  id: _builtins.str):
         """
-        :param _builtins.str id: ID of the zone.
+        :param _builtins.str id: (String) ID of the zone.
         """
         pulumi.set(__self__, "id", id)
 
@@ -666,7 +731,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 

@@ -59,14 +59,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the IPsec-VPN connection was created.
+     * (Int) The time when the IPsec-VPN connection was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The time when the IPsec-VPN connection was created.
+     * @return (Int) The time when the IPsec-VPN connection was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -209,7 +209,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
      * 
@@ -219,7 +219,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
      * 
@@ -230,18 +230,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * The network type of the IPsec connection. Supported values:
      * 
      */
     @Import(name="networkType")
     private @Nullable Output<String> networkType;
 
     /**
-     * @return The network type of the IPsec connection. Value:
-     * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-     * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+     * @return The network type of the IPsec connection. Supported values:
      * 
      */
     public Optional<Output<String>> networkType() {
@@ -264,14 +260,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -279,14 +275,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<Output<String>> status() {
@@ -444,7 +440,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the IPsec-VPN connection was created.
+         * @param createTime (Int) The time when the IPsec-VPN connection was created.
          * 
          * @return builder
          * 
@@ -455,7 +451,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the IPsec-VPN connection was created.
+         * @param createTime (Int) The time when the IPsec-VPN connection was created.
          * 
          * @return builder
          * 
@@ -664,7 +660,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
          * 
          * @return builder
          * 
@@ -678,7 +674,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;vpn_connection_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.216.0. New field `vpnConnectionName` instead.
          * 
          * @return builder
          * 
@@ -691,9 +687,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The network type of the IPsec connection. Value:
-         * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-         * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+         * @param networkType The network type of the IPsec connection. Supported values:
          * 
          * @return builder
          * 
@@ -704,9 +698,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkType The network type of the IPsec connection. Value:
-         * - **public**: public network, indicating that the IPsec connection establishes an encrypted communication channel through the public network.
-         * - **private**: private network, indicating that the IPsec connection establishes an encrypted communication channel through the private network.
+         * @param networkType The network type of the IPsec connection. Supported values:
          * 
          * @return builder
          * 
@@ -747,7 +739,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group.
+         * @param resourceGroupId (String) The ID of the resource group.
          * 
          * @return builder
          * 
@@ -758,7 +750,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group.
+         * @param resourceGroupId (String) The ID of the resource group.
          * 
          * @return builder
          * 
@@ -768,7 +760,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 
@@ -779,7 +771,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 

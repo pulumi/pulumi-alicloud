@@ -103,7 +103,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The User Group self ID.
+        /// (String) The User Group self ID.
         /// </summary>
         [Output("userGroupId")]
         public Output<string> UserGroupId { get; private set; } = null!;
@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The User Group self ID.
+        /// (String) The User Group self ID.
         /// </summary>
         [Input("userGroupId")]
         public Input<string>? UserGroupId { get; set; }

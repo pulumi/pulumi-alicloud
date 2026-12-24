@@ -53,7 +53,7 @@ class GetEnhancedNatAvailableZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of available zones IDs by the enhanced NAT gateway.
+        (List) A list of available zones IDs by the enhanced NAT gateway.
         """
         return pulumi.get(self, "ids")
 
@@ -66,7 +66,7 @@ class GetEnhancedNatAvailableZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetEnhancedNatAvailableZonesZoneResult']:
         """
-        A list of available zones. Each element contains the following attributes:
+        A list of available zones.
         """
         return pulumi.get(self, "zones")
 

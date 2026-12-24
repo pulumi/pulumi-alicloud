@@ -33,14 +33,18 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The policy for password-free read access.
+     * The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     @Import(name="authFreeReadPolicy")
     private @Nullable Output<String> authFreeReadPolicy;
 
     /**
-     * @return The policy for password-free read access.
+     * @return The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     public Optional<Output<String>> authFreeReadPolicy() {
@@ -48,14 +52,18 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The policy for password-free write access.
+     * The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      * 
      */
     @Import(name="authFreeWritePolicy")
     private @Nullable Output<String> authFreeWritePolicy;
 
     /**
-     * @return The policy for password-free write access.
+     * @return The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      * 
      */
     public Optional<Output<String>> authFreeWritePolicy() {
@@ -63,14 +71,14 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+     * (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+     * @return (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -108,14 +116,14 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * Payment Type.
+     * (String) Payment Type.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return Payment Type.
+     * @return (String) Payment Type.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -138,14 +146,14 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -238,7 +246,9 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param authFreeReadPolicy The policy for password-free read access.
+         * @param authFreeReadPolicy The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 
@@ -249,7 +259,9 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param authFreeReadPolicy The policy for password-free read access.
+         * @param authFreeReadPolicy The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 
@@ -259,7 +271,9 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param authFreeWritePolicy The policy for password-free write access.
+         * @param authFreeWritePolicy The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
          * 
          * @return builder
          * 
@@ -270,7 +284,9 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param authFreeWritePolicy The policy for password-free write access.
+         * @param authFreeWritePolicy The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
          * 
          * @return builder
          * 
@@ -280,7 +296,7 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+         * @param createTime (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
          * 
          * @return builder
          * 
@@ -291,7 +307,7 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+         * @param createTime (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
          * 
          * @return builder
          * 
@@ -343,7 +359,7 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param paymentType Payment Type.
+         * @param paymentType (String) Payment Type.
          * 
          * @return builder
          * 
@@ -354,7 +370,7 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param paymentType Payment Type.
+         * @param paymentType (String) Payment Type.
          * 
          * @return builder
          * 
@@ -385,7 +401,7 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -396,7 +412,7 @@ public final class PrometheusInstanceState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 

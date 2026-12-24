@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGateway {
     /**
-     * @return The backup vswitch id.
+     * @return (String) The backup vswitch id.
      * 
      */
     private String backupVswitchId;
@@ -23,22 +23,22 @@ public final class GetGatewaysGateway {
      */
     private String gatewayName;
     /**
-     * @return Gateway unique identification.
+     * @return (String) Gateway unique identification.
      * 
      */
     private String gatewayUniqueId;
     /**
-     * @return The ID of the Gateway.
+     * @return (String) The ID of the Gateway.
      * 
      */
     private String id;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return Number of Gateway Nodes.
+     * @return (String) Number of Gateway Nodes.
      * 
      */
     private String replica;
@@ -48,29 +48,29 @@ public final class GetGatewaysGateway {
      */
     private List<GetGatewaysGatewaySlbList> slbLists;
     /**
-     * @return Gateway Node Specifications.
+     * @return (String) Gateway Node Specifications.
      * 
      */
     private String spec;
     /**
-     * @return The status of the gateway.
+     * @return The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
      * 
      */
     private String status;
     /**
-     * @return The ID of the vpc.
+     * @return The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the vswitch.
+     * @return (String) The ID of the vswitch.
      * 
      */
     private String vswitchId;
 
     private GetGatewaysGateway() {}
     /**
-     * @return The backup vswitch id.
+     * @return (String) The backup vswitch id.
      * 
      */
     public String backupVswitchId() {
@@ -84,28 +84,28 @@ public final class GetGatewaysGateway {
         return this.gatewayName;
     }
     /**
-     * @return Gateway unique identification.
+     * @return (String) Gateway unique identification.
      * 
      */
     public String gatewayUniqueId() {
         return this.gatewayUniqueId;
     }
     /**
-     * @return The ID of the Gateway.
+     * @return (String) The ID of the Gateway.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Number of Gateway Nodes.
+     * @return (String) Number of Gateway Nodes.
      * 
      */
     public String replica() {
@@ -119,28 +119,28 @@ public final class GetGatewaysGateway {
         return this.slbLists;
     }
     /**
-     * @return Gateway Node Specifications.
+     * @return (String) Gateway Node Specifications.
      * 
      */
     public String spec() {
         return this.spec;
     }
     /**
-     * @return The status of the gateway.
+     * @return The status of the gateway. Valid values: `0`, `1`, `2`, `3`, `4`, `6`, `8`, `9`, `10`, `11`, `12`, `13`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of the vpc.
+     * @return The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the vswitch.
+     * @return (String) The ID of the vswitch.
      * 
      */
     public String vswitchId() {

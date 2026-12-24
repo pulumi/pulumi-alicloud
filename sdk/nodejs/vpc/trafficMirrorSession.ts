@@ -143,7 +143,7 @@ export class TrafficMirrorSession extends pulumi.CustomResource {
 
     /**
      * Whether to PreCheck only this request, value:
-     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
@@ -164,7 +164,7 @@ export class TrafficMirrorSession extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -270,7 +270,7 @@ export class TrafficMirrorSession extends pulumi.CustomResource {
 export interface TrafficMirrorSessionState {
     /**
      * Whether to PreCheck only this request, value:
-     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
      */
     dryRun?: pulumi.Input<boolean | undefined>;
@@ -291,7 +291,7 @@ export interface TrafficMirrorSessionState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -334,7 +334,7 @@ export interface TrafficMirrorSessionState {
 export interface TrafficMirrorSessionArgs {
     /**
      * Whether to PreCheck only this request, value:
-     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
      */
     dryRun?: pulumi.Input<boolean | undefined>;

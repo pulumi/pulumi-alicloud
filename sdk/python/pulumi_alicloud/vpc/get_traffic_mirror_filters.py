@@ -57,7 +57,7 @@ class GetTrafficMirrorFiltersResult:
     @pulumi.getter
     def filters(self) -> Sequence['outputs.GetTrafficMirrorFiltersFilterResult']:
         """
-        A list of Vpc Traffic Mirror Filters. Each element contains the following attributes:
+        A list of Vpc Traffic Mirror Filters.
         """
         return pulumi.get(self, "filters")
 
@@ -83,7 +83,7 @@ class GetTrafficMirrorFiltersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Traffic Mirror Filter names.
+        (List) A list of Traffic Mirror Filter names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetTrafficMirrorFiltersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
+        (String) The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
         """
         return pulumi.get(self, "status")
 
@@ -104,7 +104,7 @@ class GetTrafficMirrorFiltersResult:
     @pulumi.getter(name="trafficMirrorFilterName")
     def traffic_mirror_filter_name(self) -> Optional[_builtins.str]:
         """
-        The name of the filter.
+        (String) The name of the filter.
         """
         return pulumi.get(self, "traffic_mirror_filter_name")
 

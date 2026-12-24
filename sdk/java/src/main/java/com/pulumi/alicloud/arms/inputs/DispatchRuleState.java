@@ -37,14 +37,14 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+     * The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
      * 
      */
     @Import(name="dispatchType")
     private @Nullable Output<String> dispatchType;
 
     /**
-     * @return The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+     * @return The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
      * 
      */
     public Optional<Output<String>> dispatchType() {
@@ -67,14 +67,14 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+     * Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
      * 
      */
     @Import(name="isRecover")
     private @Nullable Output<Boolean> isRecover;
 
     /**
-     * @return Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+     * @return Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
      * 
      */
     public Optional<Output<Boolean>> isRecover() {
@@ -127,14 +127,14 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The resource status of Alert Dispatch Rule.
+     * (String) The resource status of Alert Dispatch Rule.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The resource status of Alert Dispatch Rule.
+     * @return (String) The resource status of Alert Dispatch Rule.
      * 
      */
     public Optional<Output<String>> status() {
@@ -194,7 +194,7 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dispatchType The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+         * @param dispatchType The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dispatchType The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+         * @param dispatchType The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isRecover Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+         * @param isRecover Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isRecover Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+         * @param isRecover Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The resource status of Alert Dispatch Rule.
+         * @param status (String) The resource status of Alert Dispatch Rule.
          * 
          * @return builder
          * 
@@ -371,7 +371,7 @@ public final class DispatchRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The resource status of Alert Dispatch Rule.
+         * @param status (String) The resource status of Alert Dispatch Rule.
          * 
          * @return builder
          * 

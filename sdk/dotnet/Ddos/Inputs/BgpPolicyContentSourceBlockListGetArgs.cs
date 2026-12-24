@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Ddos.Inputs
         public Input<int> ExceedLimitTimes { get; set; } = null!;
 
         /// <summary>
-        /// Type
+        /// The type of the policy, for example `L4`.
         /// </summary>
         [Input("type", required: true)]
         public Input<int> Type { get; set; } = null!;

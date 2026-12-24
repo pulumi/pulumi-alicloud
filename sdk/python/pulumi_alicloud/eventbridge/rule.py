@@ -250,46 +250,48 @@ class Rule(pulumi.CustomResource):
 
         ```python
         import pulumi
+        import json
         import pulumi_alicloud as alicloud
-        import pulumi_std as std
 
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = alicloud.get_account()
-        default_event_bus = alicloud.eventbridge.EventBus("default", event_bus_name=name)
-        queue1 = alicloud.mns.Queue("queue1", name=name)
-        mns_endpoint_a = std.format(input="acs:mns:cn-hangzhou:%s:queues/%s",
-            args=[
-                default.id,
-                queue1.name,
-            ]).result
-        fnf_endpoint = std.format(input="acs:fnf:cn-hangzhou:%s:flow/${flow}",
-            args=[default.id]).result
+        default = alicloud.eventbridge.EventBus("default", event_bus_name=name)
         example = alicloud.eventbridge.Rule("example",
-            event_bus_name=default_event_bus.event_bus_name,
+            event_bus_name=default.event_bus_name,
             rule_name=name,
             description="example",
-            filter_pattern="{\\"source\\":[\\"crmabc.newsletter\\"],\\"type\\":[\\"UserSignUp\\", \\"UserLogin\\"]}",
+            filter_pattern=json.dumps({
+                "source": ["crmabc.newsletter"],
+                "type": [
+                    "UserSignUp",
+                    "UserLogin",
+                ],
+            }),
             targets=[{
                 "target_id": "tf-example1",
-                "endpoint": mns_endpoint_a,
-                "type": "acs.mns.queue",
+                "endpoint": "http://www.aliyun.com",
+                "type": "http",
+                "push_retry_strategy": "BACKOFF_RETRY",
                 "param_lists": [
                     {
-                        "resource_key": "queue",
-                        "form": "CONSTANT",
-                        "value": "tf-testaccEbRule",
-                    },
-                    {
                         "resource_key": "Body",
-                        "form": "ORIGINAL",
+                        "form": "TEMPLATE",
+                        "template": "This is ${v1}",
+                        "value": json.dumps({
+                            "v1": "$.source",
+                        }),
                     },
                     {
+                        "resource_key": "url",
                         "form": "CONSTANT",
-                        "resource_key": "IsBase64Encode",
-                        "value": "true",
+                        "value": "http://www.aliyun.com",
+                    },
+                    {
+                        "resource_key": "Network",
+                        "form": "CONSTANT",
+                        "value": "PublicNetwork",
                     },
                 ],
             }])
@@ -334,46 +336,48 @@ class Rule(pulumi.CustomResource):
 
         ```python
         import pulumi
+        import json
         import pulumi_alicloud as alicloud
-        import pulumi_std as std
 
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
             name = "tf-example"
-        default = alicloud.get_account()
-        default_event_bus = alicloud.eventbridge.EventBus("default", event_bus_name=name)
-        queue1 = alicloud.mns.Queue("queue1", name=name)
-        mns_endpoint_a = std.format(input="acs:mns:cn-hangzhou:%s:queues/%s",
-            args=[
-                default.id,
-                queue1.name,
-            ]).result
-        fnf_endpoint = std.format(input="acs:fnf:cn-hangzhou:%s:flow/${flow}",
-            args=[default.id]).result
+        default = alicloud.eventbridge.EventBus("default", event_bus_name=name)
         example = alicloud.eventbridge.Rule("example",
-            event_bus_name=default_event_bus.event_bus_name,
+            event_bus_name=default.event_bus_name,
             rule_name=name,
             description="example",
-            filter_pattern="{\\"source\\":[\\"crmabc.newsletter\\"],\\"type\\":[\\"UserSignUp\\", \\"UserLogin\\"]}",
+            filter_pattern=json.dumps({
+                "source": ["crmabc.newsletter"],
+                "type": [
+                    "UserSignUp",
+                    "UserLogin",
+                ],
+            }),
             targets=[{
                 "target_id": "tf-example1",
-                "endpoint": mns_endpoint_a,
-                "type": "acs.mns.queue",
+                "endpoint": "http://www.aliyun.com",
+                "type": "http",
+                "push_retry_strategy": "BACKOFF_RETRY",
                 "param_lists": [
                     {
-                        "resource_key": "queue",
-                        "form": "CONSTANT",
-                        "value": "tf-testaccEbRule",
-                    },
-                    {
                         "resource_key": "Body",
-                        "form": "ORIGINAL",
+                        "form": "TEMPLATE",
+                        "template": "This is ${v1}",
+                        "value": json.dumps({
+                            "v1": "$.source",
+                        }),
                     },
                     {
+                        "resource_key": "url",
                         "form": "CONSTANT",
-                        "resource_key": "IsBase64Encode",
-                        "value": "true",
+                        "value": "http://www.aliyun.com",
+                    },
+                    {
+                        "resource_key": "Network",
+                        "form": "CONSTANT",
+                        "value": "PublicNetwork",
                     },
                 ],
             }])

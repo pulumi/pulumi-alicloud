@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Cdn.Outputs
         /// </summary>
         public readonly string FunctionName;
         /// <summary>
-        /// The ID of the Domain Config.
+        /// (String) The ID of the Domain Config.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the rule condition.
+        /// (String) The ID of the rule condition.
         /// </summary>
         public readonly string ParentId;
         /// <summary>

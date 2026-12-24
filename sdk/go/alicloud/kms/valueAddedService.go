@@ -72,17 +72,17 @@ import (
 type ValueAddedService struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// Prepaid cycle. Unit for year
+	// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// Automatic renewal period, in years.
+	// Automatic renewal period, in years. Valid values: `0` to `3`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrOutput `pulumi:"renewPeriod"`
@@ -92,7 +92,7 @@ type ValueAddedService struct {
 	// - ManualRenewal: The instance is manually renewed.
 	// - NotRenewal: The instance is not renewed.
 	RenewStatus pulumi.StringPtrOutput `pulumi:"renewStatus"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The value added service type. Valid values:
 	ValueAddedService pulumi.StringPtrOutput `pulumi:"valueAddedService"`
@@ -131,17 +131,17 @@ func GetValueAddedService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ValueAddedService resources.
 type valueAddedServiceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// Prepaid cycle. Unit for year
+	// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	Period *int `pulumi:"period"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
-	// Automatic renewal period, in years.
+	// Automatic renewal period, in years. Valid values: `0` to `3`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod *int `pulumi:"renewPeriod"`
@@ -151,24 +151,24 @@ type valueAddedServiceState struct {
 	// - ManualRenewal: The instance is manually renewed.
 	// - NotRenewal: The instance is not renewed.
 	RenewStatus *string `pulumi:"renewStatus"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The value added service type. Valid values:
 	ValueAddedService *string `pulumi:"valueAddedService"`
 }
 
 type ValueAddedServiceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// Prepaid cycle. Unit for year
+	// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	Period pulumi.IntPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
-	// Automatic renewal period, in years.
+	// Automatic renewal period, in years. Valid values: `0` to `3`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrInput
@@ -178,7 +178,7 @@ type ValueAddedServiceState struct {
 	// - ManualRenewal: The instance is manually renewed.
 	// - NotRenewal: The instance is not renewed.
 	RenewStatus pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The value added service type. Valid values:
 	ValueAddedService pulumi.StringPtrInput
@@ -195,13 +195,13 @@ func ValueAddedServiceExists(ctx *pulumi.Context,
 }
 
 type valueAddedServiceArgs struct {
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// Prepaid cycle. Unit for year
+	// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	Period *int `pulumi:"period"`
-	// Automatic renewal period, in years.
+	// Automatic renewal period, in years. Valid values: `0` to `3`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod *int `pulumi:"renewPeriod"`
@@ -217,13 +217,13 @@ type valueAddedServiceArgs struct {
 
 // The set of arguments for constructing a ValueAddedService resource.
 type ValueAddedServiceArgs struct {
-	// The payment type of the resource
+	// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringInput
-	// Prepaid cycle. Unit for year
+	// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 	Period pulumi.IntPtrInput
-	// Automatic renewal period, in years.
+	// Automatic renewal period, in years. Valid values: `0` to `3`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrInput
@@ -324,29 +324,29 @@ func (o ValueAddedServiceOutput) ToValueAddedServiceOutputWithContext(ctx contex
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ValueAddedServiceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValueAddedService) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource
+// The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
 func (o ValueAddedServiceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValueAddedService) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Prepaid cycle. Unit for year
+// Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 //
 // > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
 func (o ValueAddedServiceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ValueAddedService) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o ValueAddedServiceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValueAddedService) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Automatic renewal period, in years.
+// Automatic renewal period, in years. Valid values: `0` to `3`.
 //
 // > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 func (o ValueAddedServiceOutput) RenewPeriod() pulumi.IntPtrOutput {
@@ -362,7 +362,7 @@ func (o ValueAddedServiceOutput) RenewStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ValueAddedService) pulumi.StringPtrOutput { return v.RenewStatus }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o ValueAddedServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ValueAddedService) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

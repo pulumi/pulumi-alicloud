@@ -57,7 +57,7 @@ class GetAlarmsResult:
     @pulumi.getter
     def alarms(self) -> Sequence['outputs.GetAlarmsAlarmResult']:
         """
-        A list of alarms. Each element contains the following attributes:
+        A list of alarms.
         """
         return pulumi.get(self, "alarms")
 
@@ -73,7 +73,7 @@ class GetAlarmsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of alarm ids.
+        (List) A list of alarm ids.
         """
         return pulumi.get(self, "ids")
 
@@ -81,7 +81,7 @@ class GetAlarmsResult:
     @pulumi.getter(name="metricType")
     def metric_type(self) -> Optional[_builtins.str]:
         """
-        The type for the alarm's associated metric.
+        (String) The type for the alarm's associated metric.
         """
         return pulumi.get(self, "metric_type")
 
@@ -94,7 +94,7 @@ class GetAlarmsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of alarm names.
+        (List) A list of alarm names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetAlarmsResult:
     @pulumi.getter(name="scalingGroupId")
     def scaling_group_id(self) -> Optional[_builtins.str]:
         """
-        The scaling group associated with this alarm.
+        (String) The scaling group associated with this alarm.
         """
         return pulumi.get(self, "scaling_group_id")
 
@@ -137,11 +137,11 @@ def get_alarms(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides available alarm resources.
 
-    > **NOTE** Available in 1.72.0+
+    > **NOTE:** Available since v1.72.0+.
 
 
     :param Sequence[_builtins.str] ids: A list of alarm IDs.
-    :param _builtins.str metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+    :param _builtins.str metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
     :param _builtins.str name_regex: A regex string to filter resulting alarms by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str scaling_group_id: Scaling group id the alarms belong to.
@@ -173,11 +173,11 @@ def get_alarms_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins
     """
     This data source provides available alarm resources.
 
-    > **NOTE** Available in 1.72.0+
+    > **NOTE:** Available since v1.72.0+.
 
 
     :param Sequence[_builtins.str] ids: A list of alarm IDs.
-    :param _builtins.str metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+    :param _builtins.str metric_type: The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
     :param _builtins.str name_regex: A regex string to filter resulting alarms by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str scaling_group_id: Scaling group id the alarms belong to.

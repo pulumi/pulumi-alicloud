@@ -7,6 +7,7 @@ import com.pulumi.alicloud.vpc.outputs.VPCRouteEntryNextHopNextHopRelatedInfo;
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -14,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VPCRouteEntryNextHop {
     /**
-     * @return Whether the route is available.
+     * @return (Int) Whether the route is available.
      * 
      */
     private @Nullable Integer enabled;
     /**
-     * @return The region of the next instance.
+     * @return (String) The region of the next instance.
      * 
      */
     private @Nullable String nextHopRegionId;
@@ -27,7 +28,7 @@ public final class VPCRouteEntryNextHop {
      * @return Next hop information.
      * 
      */
-    private @Nullable VPCRouteEntryNextHopNextHopRelatedInfo nextHopRelatedInfo;
+    private @Nullable List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos;
     /**
      * @return ID of next hop
      * 
@@ -46,14 +47,14 @@ public final class VPCRouteEntryNextHop {
 
     private VPCRouteEntryNextHop() {}
     /**
-     * @return Whether the route is available.
+     * @return (Int) Whether the route is available.
      * 
      */
     public Optional<Integer> enabled() {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return The region of the next instance.
+     * @return (String) The region of the next instance.
      * 
      */
     public Optional<String> nextHopRegionId() {
@@ -63,8 +64,8 @@ public final class VPCRouteEntryNextHop {
      * @return Next hop information.
      * 
      */
-    public Optional<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfo() {
-        return Optional.ofNullable(this.nextHopRelatedInfo);
+    public List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos() {
+        return this.nextHopRelatedInfos == null ? List.of() : this.nextHopRelatedInfos;
     }
     /**
      * @return ID of next hop
@@ -99,7 +100,7 @@ public final class VPCRouteEntryNextHop {
     public static final class Builder {
         private @Nullable Integer enabled;
         private @Nullable String nextHopRegionId;
-        private @Nullable VPCRouteEntryNextHopNextHopRelatedInfo nextHopRelatedInfo;
+        private @Nullable List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos;
         private @Nullable String nexthopId;
         private @Nullable String nexthopType;
         private @Nullable Integer weight;
@@ -108,7 +109,7 @@ public final class VPCRouteEntryNextHop {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
     	      this.nextHopRegionId = defaults.nextHopRegionId;
-    	      this.nextHopRelatedInfo = defaults.nextHopRelatedInfo;
+    	      this.nextHopRelatedInfos = defaults.nextHopRelatedInfos;
     	      this.nexthopId = defaults.nexthopId;
     	      this.nexthopType = defaults.nexthopType;
     	      this.weight = defaults.weight;
@@ -127,10 +128,13 @@ public final class VPCRouteEntryNextHop {
             return this;
         }
         @CustomType.Setter
-        public Builder nextHopRelatedInfo(@Nullable VPCRouteEntryNextHopNextHopRelatedInfo nextHopRelatedInfo) {
+        public Builder nextHopRelatedInfos(@Nullable List<VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos) {
 
-            this.nextHopRelatedInfo = nextHopRelatedInfo;
+            this.nextHopRelatedInfos = nextHopRelatedInfos;
             return this;
+        }
+        public Builder nextHopRelatedInfos(VPCRouteEntryNextHopNextHopRelatedInfo... nextHopRelatedInfos) {
+            return nextHopRelatedInfos(List.of(nextHopRelatedInfos));
         }
         @CustomType.Setter
         public Builder nexthopId(@Nullable String nexthopId) {
@@ -154,7 +158,7 @@ public final class VPCRouteEntryNextHop {
             final var _resultValue = new VPCRouteEntryNextHop();
             _resultValue.enabled = enabled;
             _resultValue.nextHopRegionId = nextHopRegionId;
-            _resultValue.nextHopRelatedInfo = nextHopRelatedInfo;
+            _resultValue.nextHopRelatedInfos = nextHopRelatedInfos;
             _resultValue.nexthopId = nexthopId;
             _resultValue.nexthopType = nexthopType;
             _resultValue.weight = weight;

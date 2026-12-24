@@ -21,8 +21,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const instanceType = config.get("instanceType") || "ecs.n4.large";
- * const imageId = config.get("imageId") || "ubuntu_18_04_64_20G_alibase_20190624.vhd";
+ * const instanceType = config.get("instanceType") || "ecs.g7.large";
+ * const _default = alicloud.ecs.getImages({
+ *     nameRegex: "^ubuntu_[0-9]+_[0-9]+_x64*",
+ *     mostRecent: true,
+ *     owners: "system",
+ *     instanceType: instanceType,
+ * });
  * // Create a new ECS instance for VPC
  * const vpc = new alicloud.vpc.Network("vpc", {
  *     vpcName: name,
@@ -34,40 +39,39 @@ import * as utilities from "../utilities";
  *     description: "foo",
  *     vpcId: vpc.id,
  * });
- * const key = new alicloud.kms.Key("key", {
- *     description: "Hello KMS",
- *     pendingWindowInDays: 7,
- *     status: "Enabled",
+ * const key = alicloud.kms.getKeys({
+ *     filters: "[{\"Key\":\"KeyState\",\"Values\":[\"Enabled\"]},{\"Key\":\"KeySpec\",\"Values\":[\"Aliyun_AES_256\"]},{\"Key\":\"KeyUsage\",\"Values\":[\"ENCRYPT/DECRYPT\"]},{\"Key\":\"CreatorType\",\"Values\":[\"User\"]}]",
+ *     enableDetails: false,
  * });
- * const _default = alicloud.getZones({
- *     availableDiskCategory: "cloud_efficiency",
+ * const defaultGetZones = alicloud.getZones({
+ *     availableDiskCategory: "cloud_essd",
  *     availableResourceCreation: "VSwitch",
  *     availableInstanceType: instanceType,
  * });
  * const vswitch = new alicloud.vpc.Switch("vswitch", {
  *     vpcId: vpc.id,
  *     cidrBlock: "172.16.0.0/24",
- *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
+ *     zoneId: defaultGetZones.then(defaultGetZones => defaultGetZones.zones?.[0]?.id),
  *     vswitchName: name,
  * });
  * const instance = new alicloud.ecs.Instance("instance", {
- *     availabilityZone: _default.then(_default => _default.zones?.[0]?.id),
+ *     availabilityZone: defaultGetZones.then(defaultGetZones => defaultGetZones.zones?.[0]?.id),
  *     securityGroups: [group].map(__item => __item.id),
  *     instanceType: instanceType,
- *     systemDiskCategory: "cloud_efficiency",
+ *     systemDiskCategory: "cloud_essd",
  *     systemDiskName: name,
  *     systemDiskDescription: "test_foo_system_disk_description",
- *     imageId: imageId,
+ *     imageId: _default.then(_default => _default.images?.[0]?.id),
  *     instanceName: name,
  *     vswitchId: vswitch.id,
  *     internetMaxBandwidthOut: 10,
  *     dataDisks: [{
  *         name: "disk2",
  *         size: 20,
- *         category: "cloud_efficiency",
+ *         category: "cloud_essd",
  *         description: "disk2",
  *         encrypted: true,
- *         kmsKeyId: key.id,
+ *         kmsKeyId: key.then(key => key.ids?.[0]),
  *     }],
  * });
  * ```
@@ -127,6 +131,12 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
+     * A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+     *
+     * > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+     */
+    declare public readonly additionalAttributes: pulumi.Output<string[] | undefined>;
+    /**
      * Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
      *
      * @deprecated Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
@@ -139,7 +149,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly autoReleaseTime: pulumi.Output<string | undefined>;
     /**
-     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
      * - [1, 2, 3, 6, 12] when `periodUnit` in "Month"
      * - [1, 2, 3] when `periodUnit` in "Week"
      */
@@ -149,7 +159,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly availabilityZone: pulumi.Output<string>;
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      */
     declare public /*out*/ readonly cpu: pulumi.Output<number>;
     /**
@@ -157,11 +167,12 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly cpuOptions: pulumi.Output<outputs.ecs.InstanceCpuOptions>;
     /**
-     * (Available since v1.232.0) The time when the instance was created.
+     * (String, Available since v1.232.0) The time when the instance was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+     *
      * > **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
      */
     declare public readonly creditSpecification: pulumi.Output<string>;
@@ -170,7 +181,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly dataDisks: pulumi.Output<outputs.ecs.InstanceDataDisk[] | undefined>;
     /**
-     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
      */
     declare public readonly dedicatedHostId: pulumi.Output<string | undefined>;
     /**
@@ -178,11 +189,13 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
-     * The group number of the instance in a deployment set when the deployment set is use.
+     * (String) The group number of the instance in a deployment set when the deployment set is use.
      */
     declare public /*out*/ readonly deploymentSetGroupNo: pulumi.Output<string>;
     /**
-     * The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+     * The ID of the deployment set to which to deploy the instance.
+     *
+     * > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deploymentSetId` = "".
      */
     declare public readonly deploymentSetId: pulumi.Output<string | undefined>;
     /**
@@ -190,7 +203,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * Specifies whether to send a dry-run request. Default to false.
+     * Specifies whether to send a dry-run request. Default to `false`.
      * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
      * - false: A request is sent. If the validation succeeds, the instance is created.
      */
@@ -212,12 +225,12 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly enableNetworkEncryption: pulumi.Output<boolean>;
     /**
-     * (Available since v1.232.0) The expiration time of the instance.
+     * (String, Available since v1.232.0) The expiration time of the instance.
      */
     declare public /*out*/ readonly expiredTime: pulumi.Output<string>;
     /**
      * If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
      */
     declare public readonly forceDelete: pulumi.Output<boolean | undefined>;
     /**
@@ -234,17 +247,16 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly httpEndpoint: pulumi.Output<string>;
     /**
-     * **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+     * > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
      */
     declare public readonly httpPutResponseHopLimit: pulumi.Output<number>;
     /**
-     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
      * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-     * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
      */
     declare public readonly httpTokens: pulumi.Output<string>;
     /**
-     * The Image to use for the instance. ECS instance's image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+     * The Image to use for the instance. ECS instance's image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
      */
     declare public readonly imageId: pulumi.Output<string>;
     /**
@@ -252,14 +264,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly imageOptions: pulumi.Output<outputs.ecs.InstanceImageOptions>;
     /**
-     * Whether to change instance disks charge type when changing instance charge type.
+     * Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
      */
     declare public readonly includeDataDisks: pulumi.Output<boolean | undefined>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-     * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+     * The billing method of the instance. Supported values:
+     * - `PrePaid`: Subscription.
+     * - `PostPaid`: Pay-as-you-go.
+     *
+     * > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
      * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
      * there strongly recommends that `Don't change instanceChargeType frequentlly in one month`.
+     *
+     * > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
      */
     declare public readonly instanceChargeType: pulumi.Output<string>;
     /**
@@ -267,15 +284,19 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly instanceMetadataTags: pulumi.Output<string>;
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+     *
+     * > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
      */
     declare public readonly instanceName: pulumi.Output<string>;
     /**
-     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+     *
+     * > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
      */
     declare public readonly internetChargeType: pulumi.Output<string>;
     /**
@@ -285,15 +306,21 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly internetMaxBandwidthIn: pulumi.Output<number>;
     /**
-     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+     *
+     * > **NOTE:** From version 1.243.0, the default value `0` will be removed.
      */
     declare public readonly internetMaxBandwidthOut: pulumi.Output<number>;
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      */
     declare public readonly ipv6AddressCount: pulumi.Output<number>;
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+     *
+     * > **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
      */
     declare public readonly ipv6Addresses: pulumi.Output<string[]>;
     /**
@@ -301,8 +328,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly isOutdated: pulumi.Output<boolean | undefined>;
     /**
-     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+     *
      * > **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+     *
+     * > **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
      */
     declare public readonly keyName: pulumi.Output<string>;
     /**
@@ -341,7 +371,15 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly maintenanceTime: pulumi.Output<outputs.ecs.InstanceMaintenanceTime | undefined>;
     /**
-     * The memory size of the instance. Unit: MiB.
+     * The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+     *
+     * > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+     *
+     * > **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+     */
+    declare public readonly managedHostId: pulumi.Output<string | undefined>;
+    /**
+     * (Int) The memory size of the instance. Unit: MiB.
      */
     declare public /*out*/ readonly memory: pulumi.Output<number>;
     /**
@@ -363,17 +401,19 @@ export class Instance extends pulumi.CustomResource {
     /**
      * The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      */
-    declare public readonly networkInterfaces: pulumi.Output<outputs.ecs.InstanceNetworkInterfaces>;
+    declare public readonly networkInterfaces: pulumi.Output<outputs.ecs.InstanceNetworkInterface[]>;
     /**
-     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+     *
+     * > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
      */
     declare public readonly operatorType: pulumi.Output<string | undefined>;
     /**
-     * The name of the operating system of the instance.
+     * (String) The name of the operating system of the instance.
      */
     declare public /*out*/ readonly osName: pulumi.Output<string>;
     /**
-     * The type of the operating system of the instance.
+     * (String) The type of the operating system of the instance.
      */
     declare public /*out*/ readonly osType: pulumi.Output<string>;
     /**
@@ -393,11 +433,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<number>;
     /**
-     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
      */
     declare public readonly periodUnit: pulumi.Output<string | undefined>;
     /**
-     * The primary private IP address of the ENI.
+     * (String) The primary private IP address of the ENI.
      */
     declare public /*out*/ readonly primaryIpAddress: pulumi.Output<string>;
     /**
@@ -411,12 +451,14 @@ export class Instance extends pulumi.CustomResource {
     /**
      * The type of the private pool. Default value: `None`. Valid values:
      * - `Open`: Open private pool.
-     * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+     * - `Target`: Specified private pool.
      * - `None`: No private pool. The capacity in private pools is not used.
+     *
+     * > **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
      */
     declare public readonly privatePoolOptionsMatchCriteria: pulumi.Output<string>;
     /**
-     * The instance public ip.
+     * (String) The instance public ip.
      */
     declare public /*out*/ readonly publicIp: pulumi.Output<string>;
     /**
@@ -424,7 +466,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly queuePairNumber: pulumi.Output<number>;
     /**
-     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to "Normal". Valid values:
+     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -435,7 +477,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+     * The name of the Resource Access Management (RAM) role.
      *
      * > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
      *
@@ -447,25 +489,29 @@ export class Instance extends pulumi.CustomResource {
      *
      * > **NOTE:** From version 1.7.0, setting "internetMaxBandwidthOut" larger than 0 can allocate a public IP for an instance.
      * Setting "internetMaxBandwidthOut" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-     * However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+     * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is "PayByBandwidth".
      *
      * > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
+     *
+     * > **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
      *
      * @deprecated Field `roleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.
      */
     declare public readonly roleName: pulumi.Output<string>;
     /**
-     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+     *
+     * > **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
      */
     declare public readonly secondaryPrivateIpAddressCount: pulumi.Output<number>;
     /**
-     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
      */
     declare public readonly secondaryPrivateIps: pulumi.Output<string[]>;
     /**
-     * The security enhancement strategy.
-     * - Active: Enable security enhancement strategy, it only works on system images.
-     * - Deactive: Disable security enhancement strategy, it works on all images.
+     * The security enhancement strategy. Supported values:
+     * - `Active`: Enables the security enhancement strategy; it only works on system images.
+     * - `Deactive`: Disables the security enhancement strategy; it works on all images.
      *
      * > **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
      */
@@ -491,34 +537,39 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly spotInterruptionBehavior: pulumi.Output<string>;
     /**
-     * The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
+     * The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
      */
     declare public readonly spotPriceLimit: pulumi.Output<number>;
     /**
-     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is 'PostPaid'. Value range:
+     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
      * - NoSpot: A regular Pay-As-You-Go instance.
-     * - SpotWithPriceLimit: A price threshold for a spot instance
-     * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+     * - `SpotWithPriceLimit`: A price threshold for a spot instance
+     * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
      *
-     * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+     * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
      */
     declare public readonly spotStrategy: pulumi.Output<string>;
     /**
-     * (Available since v1.232.0) The time when the instance was last started.
+     * (String, Available since v1.232.0) The time when the instance was last started.
      */
     declare public /*out*/ readonly startTime: pulumi.Output<string>;
     /**
-     * The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
+     * The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+     *
+     * > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     *
      * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
      * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
      */
     declare public readonly stoppedMode: pulumi.Output<string>;
     /**
-     * The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+     * The ID of the automatic snapshot policy applied to the system disk.
+     *
+     * > **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
      */
     declare public readonly systemDiskAutoSnapshotPolicyId: pulumi.Output<string>;
     /**
@@ -526,7 +577,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly systemDiskBurstingEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+     * Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
      */
     declare public readonly systemDiskCategory: pulumi.Output<string>;
     /**
@@ -542,7 +593,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly systemDiskEncrypted: pulumi.Output<boolean>;
     /**
-     * (Available since v1.210.0) The ID of system disk.
+     * (String, Available since v1.210.0) The ID of system disk.
      */
     declare public /*out*/ readonly systemDiskId: pulumi.Output<string>;
     /**
@@ -562,7 +613,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly systemDiskProvisionedIops: pulumi.Output<number | undefined>;
     /**
-     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
      */
     declare public readonly systemDiskSize: pulumi.Output<number>;
     /**
@@ -610,6 +661,7 @@ export class Instance extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as InstanceState | undefined;
+            resourceInputs["additionalAttributes"] = state?.additionalAttributes;
             resourceInputs["allocatePublicIp"] = state?.allocatePublicIp;
             resourceInputs["autoReleaseTime"] = state?.autoReleaseTime;
             resourceInputs["autoRenewPeriod"] = state?.autoRenewPeriod;
@@ -657,6 +709,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["maintenanceAction"] = state?.maintenanceAction;
             resourceInputs["maintenanceNotify"] = state?.maintenanceNotify;
             resourceInputs["maintenanceTime"] = state?.maintenanceTime;
+            resourceInputs["managedHostId"] = state?.managedHostId;
             resourceInputs["memory"] = state?.memory;
             resourceInputs["networkCardIndex"] = state?.networkCardIndex;
             resourceInputs["networkInterfaceId"] = state?.networkInterfaceId;
@@ -710,6 +763,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["vswitchId"] = state?.vswitchId;
         } else {
             const args = argsOrState as InstanceArgs | undefined;
+            resourceInputs["additionalAttributes"] = args?.additionalAttributes;
             resourceInputs["allocatePublicIp"] = args?.allocatePublicIp;
             resourceInputs["autoReleaseTime"] = args?.autoReleaseTime;
             resourceInputs["autoRenewPeriod"] = args?.autoRenewPeriod;
@@ -753,6 +807,7 @@ export class Instance extends pulumi.CustomResource {
             resourceInputs["maintenanceAction"] = args?.maintenanceAction;
             resourceInputs["maintenanceNotify"] = args?.maintenanceNotify;
             resourceInputs["maintenanceTime"] = args?.maintenanceTime;
+            resourceInputs["managedHostId"] = args?.managedHostId;
             resourceInputs["networkCardIndex"] = args?.networkCardIndex;
             resourceInputs["networkInterfaceId"] = args?.networkInterfaceId;
             resourceInputs["networkInterfaceTrafficMode"] = args?.networkInterfaceTrafficMode;
@@ -821,6 +876,12 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
+     * A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+     *
+     * > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+     */
+    additionalAttributes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
      *
      * @deprecated Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
@@ -833,7 +894,7 @@ export interface InstanceState {
      */
     autoReleaseTime?: pulumi.Input<string | undefined>;
     /**
-     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
      * - [1, 2, 3, 6, 12] when `periodUnit` in "Month"
      * - [1, 2, 3] when `periodUnit` in "Week"
      */
@@ -843,7 +904,7 @@ export interface InstanceState {
      */
     availabilityZone?: pulumi.Input<string | undefined>;
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
@@ -851,11 +912,12 @@ export interface InstanceState {
      */
     cpuOptions?: pulumi.Input<inputs.ecs.InstanceCpuOptions | undefined>;
     /**
-     * (Available since v1.232.0) The time when the instance was created.
+     * (String, Available since v1.232.0) The time when the instance was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+     *
      * > **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
      */
     creditSpecification?: pulumi.Input<string | undefined>;
@@ -864,7 +926,7 @@ export interface InstanceState {
      */
     dataDisks?: pulumi.Input<pulumi.Input<inputs.ecs.InstanceDataDisk>[] | undefined>;
     /**
-     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
      */
     dedicatedHostId?: pulumi.Input<string | undefined>;
     /**
@@ -872,11 +934,13 @@ export interface InstanceState {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The group number of the instance in a deployment set when the deployment set is use.
+     * (String) The group number of the instance in a deployment set when the deployment set is use.
      */
     deploymentSetGroupNo?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+     * The ID of the deployment set to which to deploy the instance.
+     *
+     * > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deploymentSetId` = "".
      */
     deploymentSetId?: pulumi.Input<string | undefined>;
     /**
@@ -884,7 +948,7 @@ export interface InstanceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to send a dry-run request. Default to false.
+     * Specifies whether to send a dry-run request. Default to `false`.
      * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
      * - false: A request is sent. If the validation succeeds, the instance is created.
      */
@@ -906,12 +970,12 @@ export interface InstanceState {
      */
     enableNetworkEncryption?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.232.0) The expiration time of the instance.
+     * (String, Available since v1.232.0) The expiration time of the instance.
      */
     expiredTime?: pulumi.Input<string | undefined>;
     /**
      * If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -928,17 +992,16 @@ export interface InstanceState {
      */
     httpEndpoint?: pulumi.Input<string | undefined>;
     /**
-     * **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+     * > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
      */
     httpPutResponseHopLimit?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
      * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-     * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
      */
     httpTokens?: pulumi.Input<string | undefined>;
     /**
-     * The Image to use for the instance. ECS instance's image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+     * The Image to use for the instance. ECS instance's image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
      */
     imageId?: pulumi.Input<string | undefined>;
     /**
@@ -946,14 +1009,19 @@ export interface InstanceState {
      */
     imageOptions?: pulumi.Input<inputs.ecs.InstanceImageOptions | undefined>;
     /**
-     * Whether to change instance disks charge type when changing instance charge type.
+     * Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
      */
     includeDataDisks?: pulumi.Input<boolean | undefined>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-     * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+     * The billing method of the instance. Supported values:
+     * - `PrePaid`: Subscription.
+     * - `PostPaid`: Pay-as-you-go.
+     *
+     * > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
      * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
      * there strongly recommends that `Don't change instanceChargeType frequentlly in one month`.
+     *
+     * > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -961,15 +1029,19 @@ export interface InstanceState {
      */
     instanceMetadataTags?: pulumi.Input<string | undefined>;
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+     *
+     * > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+     *
+     * > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -979,15 +1051,21 @@ export interface InstanceState {
      */
     internetMaxBandwidthIn?: pulumi.Input<number | undefined>;
     /**
-     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+     *
+     * > **NOTE:** From version 1.243.0, the default value `0` will be removed.
      */
     internetMaxBandwidthOut?: pulumi.Input<number | undefined>;
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      */
     ipv6AddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+     *
+     * > **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
      */
     ipv6Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -995,8 +1073,11 @@ export interface InstanceState {
      */
     isOutdated?: pulumi.Input<boolean | undefined>;
     /**
-     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+     *
      * > **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+     *
+     * > **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
      */
     keyName?: pulumi.Input<string | undefined>;
     /**
@@ -1035,7 +1116,15 @@ export interface InstanceState {
      */
     maintenanceTime?: pulumi.Input<inputs.ecs.InstanceMaintenanceTime | undefined>;
     /**
-     * The memory size of the instance. Unit: MiB.
+     * The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+     *
+     * > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+     *
+     * > **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+     */
+    managedHostId?: pulumi.Input<string | undefined>;
+    /**
+     * (Int) The memory size of the instance. Unit: MiB.
      */
     memory?: pulumi.Input<number | undefined>;
     /**
@@ -1057,17 +1146,19 @@ export interface InstanceState {
     /**
      * The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      */
-    networkInterfaces?: pulumi.Input<inputs.ecs.InstanceNetworkInterfaces | undefined>;
+    networkInterfaces?: pulumi.Input<pulumi.Input<inputs.ecs.InstanceNetworkInterface>[] | undefined>;
     /**
-     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+     *
+     * > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
      */
     operatorType?: pulumi.Input<string | undefined>;
     /**
-     * The name of the operating system of the instance.
+     * (String) The name of the operating system of the instance.
      */
     osName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the operating system of the instance.
+     * (String) The type of the operating system of the instance.
      */
     osType?: pulumi.Input<string | undefined>;
     /**
@@ -1087,11 +1178,11 @@ export interface InstanceState {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
-     * The primary private IP address of the ENI.
+     * (String) The primary private IP address of the ENI.
      */
     primaryIpAddress?: pulumi.Input<string | undefined>;
     /**
@@ -1105,12 +1196,14 @@ export interface InstanceState {
     /**
      * The type of the private pool. Default value: `None`. Valid values:
      * - `Open`: Open private pool.
-     * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+     * - `Target`: Specified private pool.
      * - `None`: No private pool. The capacity in private pools is not used.
+     *
+     * > **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
      */
     privatePoolOptionsMatchCriteria?: pulumi.Input<string | undefined>;
     /**
-     * The instance public ip.
+     * (String) The instance public ip.
      */
     publicIp?: pulumi.Input<string | undefined>;
     /**
@@ -1118,7 +1211,7 @@ export interface InstanceState {
      */
     queuePairNumber?: pulumi.Input<number | undefined>;
     /**
-     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to "Normal". Valid values:
+     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -1129,7 +1222,7 @@ export interface InstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+     * The name of the Resource Access Management (RAM) role.
      *
      * > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
      *
@@ -1141,25 +1234,29 @@ export interface InstanceState {
      *
      * > **NOTE:** From version 1.7.0, setting "internetMaxBandwidthOut" larger than 0 can allocate a public IP for an instance.
      * Setting "internetMaxBandwidthOut" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-     * However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+     * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is "PayByBandwidth".
      *
      * > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
+     *
+     * > **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
      *
      * @deprecated Field `roleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.
      */
     roleName?: pulumi.Input<string | undefined>;
     /**
-     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+     *
+     * > **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
      */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
      */
     secondaryPrivateIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The security enhancement strategy.
-     * - Active: Enable security enhancement strategy, it only works on system images.
-     * - Deactive: Disable security enhancement strategy, it works on all images.
+     * The security enhancement strategy. Supported values:
+     * - `Active`: Enables the security enhancement strategy; it only works on system images.
+     * - `Deactive`: Disables the security enhancement strategy; it works on all images.
      *
      * > **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
      */
@@ -1185,34 +1282,39 @@ export interface InstanceState {
      */
     spotInterruptionBehavior?: pulumi.Input<string | undefined>;
     /**
-     * The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
+     * The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
      */
     spotPriceLimit?: pulumi.Input<number | undefined>;
     /**
-     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is 'PostPaid'. Value range:
+     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
      * - NoSpot: A regular Pay-As-You-Go instance.
-     * - SpotWithPriceLimit: A price threshold for a spot instance
-     * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+     * - `SpotWithPriceLimit`: A price threshold for a spot instance
+     * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
      *
-     * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+     * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.232.0) The time when the instance was last started.
+     * (String, Available since v1.232.0) The time when the instance was last started.
      */
     startTime?: pulumi.Input<string | undefined>;
     /**
-     * The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
+     * The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+     *
+     * > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     *
      * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
      * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
      */
     stoppedMode?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+     * The ID of the automatic snapshot policy applied to the system disk.
+     *
+     * > **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
      */
     systemDiskAutoSnapshotPolicyId?: pulumi.Input<string | undefined>;
     /**
@@ -1220,7 +1322,7 @@ export interface InstanceState {
      */
     systemDiskBurstingEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+     * Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
      */
     systemDiskCategory?: pulumi.Input<string | undefined>;
     /**
@@ -1236,7 +1338,7 @@ export interface InstanceState {
      */
     systemDiskEncrypted?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.210.0) The ID of system disk.
+     * (String, Available since v1.210.0) The ID of system disk.
      */
     systemDiskId?: pulumi.Input<string | undefined>;
     /**
@@ -1256,7 +1358,7 @@ export interface InstanceState {
      */
     systemDiskProvisionedIops?: pulumi.Input<number | undefined>;
     /**
-     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
      */
     systemDiskSize?: pulumi.Input<number | undefined>;
     /**
@@ -1297,6 +1399,12 @@ export interface InstanceState {
  */
 export interface InstanceArgs {
     /**
+     * A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+     *
+     * > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+     */
+    additionalAttributes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
      * Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
      *
      * @deprecated Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
@@ -1309,7 +1417,7 @@ export interface InstanceArgs {
      */
     autoReleaseTime?: pulumi.Input<string | undefined>;
     /**
-     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
      * - [1, 2, 3, 6, 12] when `periodUnit` in "Month"
      * - [1, 2, 3] when `periodUnit` in "Week"
      */
@@ -1323,7 +1431,8 @@ export interface InstanceArgs {
      */
     cpuOptions?: pulumi.Input<inputs.ecs.InstanceCpuOptions | undefined>;
     /**
-     * Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+     *
      * > **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
      */
     creditSpecification?: pulumi.Input<string | undefined>;
@@ -1332,7 +1441,7 @@ export interface InstanceArgs {
      */
     dataDisks?: pulumi.Input<pulumi.Input<inputs.ecs.InstanceDataDisk>[] | undefined>;
     /**
-     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
      */
     dedicatedHostId?: pulumi.Input<string | undefined>;
     /**
@@ -1340,7 +1449,9 @@ export interface InstanceArgs {
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+     * The ID of the deployment set to which to deploy the instance.
+     *
+     * > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deploymentSetId` = "".
      */
     deploymentSetId?: pulumi.Input<string | undefined>;
     /**
@@ -1348,7 +1459,7 @@ export interface InstanceArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to send a dry-run request. Default to false.
+     * Specifies whether to send a dry-run request. Default to `false`.
      * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
      * - false: A request is sent. If the validation succeeds, the instance is created.
      */
@@ -1371,7 +1482,7 @@ export interface InstanceArgs {
     enableNetworkEncryption?: pulumi.Input<boolean | undefined>;
     /**
      * If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
      */
     forceDelete?: pulumi.Input<boolean | undefined>;
     /**
@@ -1388,17 +1499,16 @@ export interface InstanceArgs {
      */
     httpEndpoint?: pulumi.Input<string | undefined>;
     /**
-     * **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+     * > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
      */
     httpPutResponseHopLimit?: pulumi.Input<number | undefined>;
     /**
-     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
      * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-     * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
      */
     httpTokens?: pulumi.Input<string | undefined>;
     /**
-     * The Image to use for the instance. ECS instance's image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+     * The Image to use for the instance. ECS instance's image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
      */
     imageId?: pulumi.Input<string | undefined>;
     /**
@@ -1406,14 +1516,19 @@ export interface InstanceArgs {
      */
     imageOptions?: pulumi.Input<inputs.ecs.InstanceImageOptions | undefined>;
     /**
-     * Whether to change instance disks charge type when changing instance charge type.
+     * Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
      */
     includeDataDisks?: pulumi.Input<boolean | undefined>;
     /**
-     * Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-     * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+     * The billing method of the instance. Supported values:
+     * - `PrePaid`: Subscription.
+     * - `PostPaid`: Pay-as-you-go.
+     *
+     * > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
      * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
      * there strongly recommends that `Don't change instanceChargeType frequentlly in one month`.
+     *
+     * > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
      */
     instanceChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -1421,15 +1536,19 @@ export interface InstanceArgs {
      */
     instanceMetadataTags?: pulumi.Input<string | undefined>;
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+     *
+     * > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+     *
+     * > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -1439,15 +1558,21 @@ export interface InstanceArgs {
      */
     internetMaxBandwidthIn?: pulumi.Input<number | undefined>;
     /**
-     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+     *
+     * > **NOTE:** From version 1.243.0, the default value `0` will be removed.
      */
     internetMaxBandwidthOut?: pulumi.Input<number | undefined>;
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      */
     ipv6AddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+     *
+     * > **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
      */
     ipv6Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -1455,8 +1580,11 @@ export interface InstanceArgs {
      */
     isOutdated?: pulumi.Input<boolean | undefined>;
     /**
-     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+     *
      * > **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+     *
+     * > **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
      */
     keyName?: pulumi.Input<string | undefined>;
     /**
@@ -1495,6 +1623,14 @@ export interface InstanceArgs {
      */
     maintenanceTime?: pulumi.Input<inputs.ecs.InstanceMaintenanceTime | undefined>;
     /**
+     * The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+     *
+     * > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+     *
+     * > **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+     */
+    managedHostId?: pulumi.Input<string | undefined>;
+    /**
      * The index of the network card for Primary ENI.
      */
     networkCardIndex?: pulumi.Input<number | undefined>;
@@ -1513,9 +1649,11 @@ export interface InstanceArgs {
     /**
      * The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      */
-    networkInterfaces?: pulumi.Input<inputs.ecs.InstanceNetworkInterfaces | undefined>;
+    networkInterfaces?: pulumi.Input<pulumi.Input<inputs.ecs.InstanceNetworkInterface>[] | undefined>;
     /**
-     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+     *
+     * > **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
      */
     operatorType?: pulumi.Input<string | undefined>;
     /**
@@ -1535,7 +1673,7 @@ export interface InstanceArgs {
      */
     period?: pulumi.Input<number | undefined>;
     /**
-     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
      */
     periodUnit?: pulumi.Input<string | undefined>;
     /**
@@ -1549,8 +1687,10 @@ export interface InstanceArgs {
     /**
      * The type of the private pool. Default value: `None`. Valid values:
      * - `Open`: Open private pool.
-     * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+     * - `Target`: Specified private pool.
      * - `None`: No private pool. The capacity in private pools is not used.
+     *
+     * > **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
      */
     privatePoolOptionsMatchCriteria?: pulumi.Input<string | undefined>;
     /**
@@ -1558,7 +1698,7 @@ export interface InstanceArgs {
      */
     queuePairNumber?: pulumi.Input<number | undefined>;
     /**
-     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to "Normal". Valid values:
+     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -1569,7 +1709,7 @@ export interface InstanceArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+     * The name of the Resource Access Management (RAM) role.
      *
      * > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
      *
@@ -1581,25 +1721,29 @@ export interface InstanceArgs {
      *
      * > **NOTE:** From version 1.7.0, setting "internetMaxBandwidthOut" larger than 0 can allocate a public IP for an instance.
      * Setting "internetMaxBandwidthOut" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-     * However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+     * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is "PayByBandwidth".
      *
      * > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
+     *
+     * > **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
      *
      * @deprecated Field `roleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.
      */
     roleName?: pulumi.Input<string | undefined>;
     /**
-     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+     *
+     * > **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
      */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
      */
     secondaryPrivateIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The security enhancement strategy.
-     * - Active: Enable security enhancement strategy, it only works on system images.
-     * - Deactive: Disable security enhancement strategy, it works on all images.
+     * The security enhancement strategy. Supported values:
+     * - `Active`: Enables the security enhancement strategy; it only works on system images.
+     * - `Deactive`: Disables the security enhancement strategy; it works on all images.
      *
      * > **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
      */
@@ -1625,30 +1769,35 @@ export interface InstanceArgs {
      */
     spotInterruptionBehavior?: pulumi.Input<string | undefined>;
     /**
-     * The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
+     * The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
      */
     spotPriceLimit?: pulumi.Input<number | undefined>;
     /**
-     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is 'PostPaid'. Value range:
+     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
      * - NoSpot: A regular Pay-As-You-Go instance.
-     * - SpotWithPriceLimit: A price threshold for a spot instance
-     * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+     * - `SpotWithPriceLimit`: A price threshold for a spot instance
+     * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
      *
-     * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+     * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
+     * The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+     *
+     * > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     *
      * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
      * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
      */
     stoppedMode?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+     * The ID of the automatic snapshot policy applied to the system disk.
+     *
+     * > **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
      */
     systemDiskAutoSnapshotPolicyId?: pulumi.Input<string | undefined>;
     /**
@@ -1656,7 +1805,7 @@ export interface InstanceArgs {
      */
     systemDiskBurstingEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+     * Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
      */
     systemDiskCategory?: pulumi.Input<string | undefined>;
     /**
@@ -1688,7 +1837,7 @@ export interface InstanceArgs {
      */
     systemDiskProvisionedIops?: pulumi.Input<number | undefined>;
     /**
-     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
      */
     systemDiskSize?: pulumi.Input<number | undefined>;
     /**

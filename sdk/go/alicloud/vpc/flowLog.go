@@ -130,15 +130,15 @@ import (
 type FlowLog struct {
 	pulumi.CustomResourceState
 
-	// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+	// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
 	AggregationInterval pulumi.StringOutput `pulumi:"aggregationInterval"`
-	// Business status
+	// (String) Business status
 	BusinessStatus pulumi.StringOutput `pulumi:"businessStatus"`
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The Description of the VPC Flow Log.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The flow log ID.
+	// (String) The flow log ID.
 	FlowLogId pulumi.StringOutput `pulumi:"flowLogId"`
 	// The Name of the VPC Flow Log.
 	FlowLogName pulumi.StringPtrOutput `pulumi:"flowLogName"`
@@ -148,7 +148,7 @@ type FlowLog struct {
 	LogStoreName pulumi.StringOutput `pulumi:"logStoreName"`
 	// The project that manages the captured traffic data.
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
@@ -167,7 +167,7 @@ type FlowLog struct {
 	// - *all**: indicates full acquisition.
 	// - *internetGateway**: indicates public network traffic collection.
 	TrafficPaths pulumi.StringArrayOutput `pulumi:"trafficPaths"`
-	// The type of traffic collected. Valid values:
+	// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
 	// - *All**: All traffic.
 	// - *Allow**: Access control allowedtraffic.
 	// - *Drop**: Access control denied traffic.
@@ -219,15 +219,15 @@ func GetFlowLog(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FlowLog resources.
 type flowLogState struct {
-	// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+	// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
 	AggregationInterval *string `pulumi:"aggregationInterval"`
-	// Business status
+	// (String) Business status
 	BusinessStatus *string `pulumi:"businessStatus"`
-	// Creation time
+	// (String) Creation time
 	CreateTime *string `pulumi:"createTime"`
 	// The Description of the VPC Flow Log.
 	Description *string `pulumi:"description"`
-	// The flow log ID.
+	// (String) The flow log ID.
 	FlowLogId *string `pulumi:"flowLogId"`
 	// The Name of the VPC Flow Log.
 	FlowLogName *string `pulumi:"flowLogName"`
@@ -237,7 +237,7 @@ type flowLogState struct {
 	LogStoreName *string `pulumi:"logStoreName"`
 	// The project that manages the captured traffic data.
 	ProjectName *string `pulumi:"projectName"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -256,7 +256,7 @@ type flowLogState struct {
 	// - *all**: indicates full acquisition.
 	// - *internetGateway**: indicates public network traffic collection.
 	TrafficPaths []string `pulumi:"trafficPaths"`
-	// The type of traffic collected. Valid values:
+	// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
 	// - *All**: All traffic.
 	// - *Allow**: Access control allowedtraffic.
 	// - *Drop**: Access control denied traffic.
@@ -264,15 +264,15 @@ type flowLogState struct {
 }
 
 type FlowLogState struct {
-	// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+	// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
 	AggregationInterval pulumi.StringPtrInput
-	// Business status
+	// (String) Business status
 	BusinessStatus pulumi.StringPtrInput
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringPtrInput
 	// The Description of the VPC Flow Log.
 	Description pulumi.StringPtrInput
-	// The flow log ID.
+	// (String) The flow log ID.
 	FlowLogId pulumi.StringPtrInput
 	// The Name of the VPC Flow Log.
 	FlowLogName pulumi.StringPtrInput
@@ -282,7 +282,7 @@ type FlowLogState struct {
 	LogStoreName pulumi.StringPtrInput
 	// The project that manages the captured traffic data.
 	ProjectName pulumi.StringPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -301,7 +301,7 @@ type FlowLogState struct {
 	// - *all**: indicates full acquisition.
 	// - *internetGateway**: indicates public network traffic collection.
 	TrafficPaths pulumi.StringArrayInput
-	// The type of traffic collected. Valid values:
+	// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
 	// - *All**: All traffic.
 	// - *Allow**: Access control allowedtraffic.
 	// - *Drop**: Access control denied traffic.
@@ -319,7 +319,7 @@ func FlowLogExists(ctx *pulumi.Context,
 }
 
 type flowLogArgs struct {
-	// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+	// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
 	AggregationInterval *string `pulumi:"aggregationInterval"`
 	// The Description of the VPC Flow Log.
 	Description *string `pulumi:"description"`
@@ -348,7 +348,7 @@ type flowLogArgs struct {
 	// - *all**: indicates full acquisition.
 	// - *internetGateway**: indicates public network traffic collection.
 	TrafficPaths []string `pulumi:"trafficPaths"`
-	// The type of traffic collected. Valid values:
+	// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
 	// - *All**: All traffic.
 	// - *Allow**: Access control allowedtraffic.
 	// - *Drop**: Access control denied traffic.
@@ -357,7 +357,7 @@ type flowLogArgs struct {
 
 // The set of arguments for constructing a FlowLog resource.
 type FlowLogArgs struct {
-	// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+	// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
 	AggregationInterval pulumi.StringPtrInput
 	// The Description of the VPC Flow Log.
 	Description pulumi.StringPtrInput
@@ -386,7 +386,7 @@ type FlowLogArgs struct {
 	// - *all**: indicates full acquisition.
 	// - *internetGateway**: indicates public network traffic collection.
 	TrafficPaths pulumi.StringArrayInput
-	// The type of traffic collected. Valid values:
+	// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
 	// - *All**: All traffic.
 	// - *Allow**: Access control allowedtraffic.
 	// - *Drop**: Access control denied traffic.
@@ -480,17 +480,17 @@ func (o FlowLogOutput) ToFlowLogOutputWithContext(ctx context.Context) FlowLogOu
 	return o
 }
 
-// The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+// The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
 func (o FlowLogOutput) AggregationInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.AggregationInterval }).(pulumi.StringOutput)
 }
 
-// Business status
+// (String) Business status
 func (o FlowLogOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// Creation time
+// (String) Creation time
 func (o FlowLogOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -500,7 +500,7 @@ func (o FlowLogOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The flow log ID.
+// (String) The flow log ID.
 func (o FlowLogOutput) FlowLogId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.FlowLogId }).(pulumi.StringOutput)
 }
@@ -525,7 +525,7 @@ func (o FlowLogOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o FlowLogOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -565,7 +565,7 @@ func (o FlowLogOutput) TrafficPaths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *FlowLog) pulumi.StringArrayOutput { return v.TrafficPaths }).(pulumi.StringArrayOutput)
 }
 
-// The type of traffic collected. Valid values:
+// The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
 // - *All**: All traffic.
 // - *Allow**: Access control allowedtraffic.
 // - *Drop**: Access control denied traffic.

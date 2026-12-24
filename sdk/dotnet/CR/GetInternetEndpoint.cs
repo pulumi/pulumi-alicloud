@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.CR
     public sealed class GetInternetEndpointResult
     {
         /// <summary>
-        /// The ACL entries of the Internet endpoint. Each element contains:
+        /// The ACL entries of the Internet endpoint.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInternetEndpointEntryResult> Entries;
         /// <summary>
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.CR
         public readonly string Id;
         public readonly string InstanceId;
         /// <summary>
-        /// The status of the Internet endpoint.
+        /// (String) The status of the Internet endpoint.
         /// </summary>
         public readonly string Status;
 

@@ -60,7 +60,7 @@ type GetKvAccountArgs struct {
 type GetKvAccountResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current kv account enable status.
+	// (String) The current kv account enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -99,7 +99,7 @@ func (o GetKvAccountResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKvAccountResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current kv account enable status.
+// (String) The current kv account enable status.
 func (o GetKvAccountResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetKvAccountResult) string { return v.Status }).(pulumi.StringOutput)
 }

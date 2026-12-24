@@ -75,7 +75,7 @@ class GetPrefixListsResult:
     @pulumi.getter
     def lists(self) -> Sequence['outputs.GetPrefixListsListResult']:
         """
-        A list of Vpc Prefix Lists. Each element contains the following attributes:
+        A list of Vpc Prefix Lists.
         """
         return pulumi.get(self, "lists")
 
@@ -88,7 +88,7 @@ class GetPrefixListsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Prefix List names.
+        (List) A list of Prefix List names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetPrefixListsResult:
     @pulumi.getter(name="prefixListName")
     def prefix_list_name(self) -> Optional[_builtins.str]:
         """
-        The name of the prefix list.
+        (String) The name of the prefix list.
         """
         return pulumi.get(self, "prefix_list_name")
 

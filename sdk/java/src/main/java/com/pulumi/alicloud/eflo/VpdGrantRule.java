@@ -92,14 +92,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eflo/vpdGrantRule:VpdGrantRule")
 public class VpdGrantRule extends com.pulumi.resources.CustomResource {
     /**
-     * The Creation time.
+     * (String) The Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The Creation time.
+     * @return (String) The Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -148,14 +148,14 @@ public class VpdGrantRule extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The Region ID.
+     * (String) The Region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The Region ID.
+     * @return (String) The Region ID.
      * 
      */
     public Output<String> regionId() {

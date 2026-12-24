@@ -118,7 +118,7 @@ class _InterRegionTrafficQosPolicyState:
         :param pulumi.Input[_builtins.str] bandwidth_guarantee_mode: Bandwidth guarantee mode. You can select by bandwidth or by bandwidth percentage. The default is by percentage.
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_policy_description: The description information of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_policy_name: The name of the traffic scheduling policy.
-        :param pulumi.Input[_builtins.str] status: The status of the traffic scheduling policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: Peer Attachment ID.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         """
@@ -175,7 +175,7 @@ class _InterRegionTrafficQosPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the traffic scheduling policy.
+        (String) The status of the traffic scheduling policy.
         """
         return pulumi.get(self, "status")
 
@@ -397,7 +397,7 @@ class InterRegionTrafficQosPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bandwidth_guarantee_mode: Bandwidth guarantee mode. You can select by bandwidth or by bandwidth percentage. The default is by percentage.
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_policy_description: The description information of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] inter_region_traffic_qos_policy_name: The name of the traffic scheduling policy.
-        :param pulumi.Input[_builtins.str] status: The status of the traffic scheduling policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the traffic scheduling policy.
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: Peer Attachment ID.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the forwarding router instance.
         """
@@ -459,7 +459,7 @@ class InterRegionTrafficQosPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the traffic scheduling policy.
+        (String) The status of the traffic scheduling policy.
         """
         return pulumi.get(self, "status")
 

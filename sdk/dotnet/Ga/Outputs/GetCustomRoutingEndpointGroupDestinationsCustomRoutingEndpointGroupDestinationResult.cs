@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The ID of the Custom Routing Endpoint Group Destination.
+        /// (String) The ID of the Custom Routing Endpoint Group Destination.
         /// </summary>
         public readonly string CustomRoutingEndpointGroupDestinationId;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly int FromPort;
         /// <summary>
-        /// The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_group_destination_id&gt;`.
+        /// (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `&lt;endpoint_group_id&gt;:&lt;custom_routing_endpoint_group_destination_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>

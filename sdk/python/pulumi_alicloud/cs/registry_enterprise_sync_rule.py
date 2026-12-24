@@ -47,6 +47,7 @@ class RegistryEnterpriseSyncRuleArgs:
         :param pulumi.Input[_builtins.str] sync_scope: The synchronization scope. Valid values:
                - `REPO`: Encrypts or decrypts data.
                - `NAMESPACE`: Generates or verifies a digital signature.
+               
                > **NOTE:** From version 1.240.0, `sync_scope` can be set.
         :param pulumi.Input[_builtins.str] sync_trigger: The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
                - `INITIATIVE`: Manually triggers the synchronization rule.
@@ -194,6 +195,7 @@ class RegistryEnterpriseSyncRuleArgs:
         The synchronization scope. Valid values:
         - `REPO`: Encrypts or decrypts data.
         - `NAMESPACE`: Generates or verifies a digital signature.
+
         > **NOTE:** From version 1.240.0, `sync_scope` can be set.
         """
         return pulumi.get(self, "sync_scope")
@@ -265,19 +267,20 @@ class _RegistryEnterpriseSyncRuleState:
         """
         Input properties used for looking up and filtering RegistryEnterpriseSyncRule resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.240.0) The time when the synchronization rule was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.240.0) The time when the synchronization rule was created.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry source instance.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.240.0. New field `sync_rule_name` instead.
         :param pulumi.Input[_builtins.str] namespace_name: The namespace name of the source instance.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.240.0) The region ID of the source instance.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.240.0) The region ID of the source instance.
         :param pulumi.Input[_builtins.str] repo_name: The image repository name of the source instance.
-        :param pulumi.Input[_builtins.str] repo_sync_rule_id: (Available since v1.240.0) The ID of the synchronization rule.
-        :param pulumi.Input[_builtins.str] rule_id: (Deprecated since v1.240.0) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
-        :param pulumi.Input[_builtins.str] sync_direction: The synchronization direction.
+        :param pulumi.Input[_builtins.str] repo_sync_rule_id: (String, Available since v1.240.0) The ID of the synchronization rule.
+        :param pulumi.Input[_builtins.str] rule_id: (Deprecated since v1.240.0, String) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
+        :param pulumi.Input[_builtins.str] sync_direction: (String) The synchronization direction.
         :param pulumi.Input[_builtins.str] sync_rule_name: The name of the sync rule.
         :param pulumi.Input[_builtins.str] sync_scope: The synchronization scope. Valid values:
                - `REPO`: Encrypts or decrypts data.
                - `NAMESPACE`: Generates or verifies a digital signature.
+               
                > **NOTE:** From version 1.240.0, `sync_scope` can be set.
         :param pulumi.Input[_builtins.str] sync_trigger: The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
                - `INITIATIVE`: Manually triggers the synchronization rule.
@@ -336,7 +339,7 @@ class _RegistryEnterpriseSyncRuleState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.240.0) The time when the synchronization rule was created.
+        (String, Available since v1.240.0) The time when the synchronization rule was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -385,7 +388,7 @@ class _RegistryEnterpriseSyncRuleState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.240.0) The region ID of the source instance.
+        (String, Available since v1.240.0) The region ID of the source instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -409,7 +412,7 @@ class _RegistryEnterpriseSyncRuleState:
     @pulumi.getter(name="repoSyncRuleId")
     def repo_sync_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.240.0) The ID of the synchronization rule.
+        (String, Available since v1.240.0) The ID of the synchronization rule.
         """
         return pulumi.get(self, "repo_sync_rule_id")
 
@@ -422,7 +425,7 @@ class _RegistryEnterpriseSyncRuleState:
     @_utilities.deprecated("""Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.""")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Deprecated since v1.240.0) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
+        (Deprecated since v1.240.0, String) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
         """
         return pulumi.get(self, "rule_id")
 
@@ -434,7 +437,7 @@ class _RegistryEnterpriseSyncRuleState:
     @pulumi.getter(name="syncDirection")
     def sync_direction(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The synchronization direction.
+        (String) The synchronization direction.
         """
         return pulumi.get(self, "sync_direction")
 
@@ -461,6 +464,7 @@ class _RegistryEnterpriseSyncRuleState:
         The synchronization scope. Valid values:
         - `REPO`: Encrypts or decrypts data.
         - `NAMESPACE`: Generates or verifies a digital signature.
+
         > **NOTE:** From version 1.240.0, `sync_scope` can be set.
         """
         return pulumi.get(self, "sync_scope")
@@ -671,6 +675,7 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] sync_scope: The synchronization scope. Valid values:
                - `REPO`: Encrypts or decrypts data.
                - `NAMESPACE`: Generates or verifies a digital signature.
+               
                > **NOTE:** From version 1.240.0, `sync_scope` can be set.
         :param pulumi.Input[_builtins.str] sync_trigger: The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
                - `INITIATIVE`: Manually triggers the synchronization rule.
@@ -875,19 +880,20 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.240.0) The time when the synchronization rule was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.240.0) The time when the synchronization rule was created.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Container Registry source instance.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.240.0. New field `sync_rule_name` instead.
         :param pulumi.Input[_builtins.str] namespace_name: The namespace name of the source instance.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.240.0) The region ID of the source instance.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.240.0) The region ID of the source instance.
         :param pulumi.Input[_builtins.str] repo_name: The image repository name of the source instance.
-        :param pulumi.Input[_builtins.str] repo_sync_rule_id: (Available since v1.240.0) The ID of the synchronization rule.
-        :param pulumi.Input[_builtins.str] rule_id: (Deprecated since v1.240.0) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
-        :param pulumi.Input[_builtins.str] sync_direction: The synchronization direction.
+        :param pulumi.Input[_builtins.str] repo_sync_rule_id: (String, Available since v1.240.0) The ID of the synchronization rule.
+        :param pulumi.Input[_builtins.str] rule_id: (Deprecated since v1.240.0, String) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
+        :param pulumi.Input[_builtins.str] sync_direction: (String) The synchronization direction.
         :param pulumi.Input[_builtins.str] sync_rule_name: The name of the sync rule.
         :param pulumi.Input[_builtins.str] sync_scope: The synchronization scope. Valid values:
                - `REPO`: Encrypts or decrypts data.
                - `NAMESPACE`: Generates or verifies a digital signature.
+               
                > **NOTE:** From version 1.240.0, `sync_scope` can be set.
         :param pulumi.Input[_builtins.str] sync_trigger: The policy configured to trigger the synchronization rule. Default value: `PASSIVE`. Valid values:
                - `INITIATIVE`: Manually triggers the synchronization rule.
@@ -969,7 +975,7 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.240.0) The time when the synchronization rule was created.
+        (String, Available since v1.240.0) The time when the synchronization rule was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1002,7 +1008,7 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.240.0) The region ID of the source instance.
+        (String, Available since v1.240.0) The region ID of the source instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -1018,7 +1024,7 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
     @pulumi.getter(name="repoSyncRuleId")
     def repo_sync_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.240.0) The ID of the synchronization rule.
+        (String, Available since v1.240.0) The ID of the synchronization rule.
         """
         return pulumi.get(self, "repo_sync_rule_id")
 
@@ -1027,7 +1033,7 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
     @_utilities.deprecated("""Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.""")
     def rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Deprecated since v1.240.0) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
+        (Deprecated since v1.240.0, String) Field `rule_id` has been deprecated from provider version 1.240.0. New field `repo_sync_rule_id` instead.
         """
         return pulumi.get(self, "rule_id")
 
@@ -1035,7 +1041,7 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
     @pulumi.getter(name="syncDirection")
     def sync_direction(self) -> pulumi.Output[_builtins.str]:
         """
-        The synchronization direction.
+        (String) The synchronization direction.
         """
         return pulumi.get(self, "sync_direction")
 
@@ -1054,6 +1060,7 @@ class RegistryEnterpriseSyncRule(pulumi.CustomResource):
         The synchronization scope. Valid values:
         - `REPO`: Encrypts or decrypts data.
         - `NAMESPACE`: Generates or verifies a digital signature.
+
         > **NOTE:** From version 1.240.0, `sync_scope` can be set.
         """
         return pulumi.get(self, "sync_scope")

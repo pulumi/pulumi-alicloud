@@ -239,7 +239,7 @@ class User(pulumi.CustomResource):
 
         For information about Quick BI User and how to use it, see [What is User](https://www.alibabacloud.com/help/doc-detail/33813.htm).
 
-        > **NOTE:** Available in v1.136.0+.
+        > **NOTE:** Available since v1.136.0+.
 
         ## Example Usage
 
@@ -288,7 +288,7 @@ class User(pulumi.CustomResource):
 
         For information about Quick BI User and how to use it, see [What is User](https://www.alibabacloud.com/help/doc-detail/33813.htm).
 
-        > **NOTE:** Available in v1.136.0+.
+        > **NOTE:** Available since v1.136.0+.
 
         ## Example Usage
 

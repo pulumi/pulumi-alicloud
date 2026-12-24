@@ -10,7 +10,7 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.FC
 {
     /// <summary>
-    /// Manages an asynchronous invocation configuration for a FC Function or Alias.\
+    /// Manages an asynchronous invocation configuration for a FC Function or Alias.
     ///  For the detailed information, please refer to the [developer guide](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-putfunctionasyncinvokeconfig).
     /// 
     /// &gt; **NOTE:** Available since v1.100.0.
@@ -21,7 +21,7 @@ namespace Pulumi.AliCloud.FC
     /// 
     /// ### Destination Configuration
     /// 
-    /// &gt; **NOTE** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
+    /// &gt; **NOTE:** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -48,20 +48,20 @@ namespace Pulumi.AliCloud.FC
     ///     var defaultRole = new AliCloud.Ram.Role("default", new()
     ///     {
     ///         Name = $"examplerole{defaultInteger.Result}",
-    ///         Document = @"\t{
-    /// \t\t\""Statement\"": [
-    /// \t\t  {
-    /// \t\t\t\""Action\"": \""sts:AssumeRole\"",
-    /// \t\t\t\""Effect\"": \""Allow\"",
-    /// \t\t\t\""Principal\"": {
-    /// \t\t\t  \""Service\"": [
-    /// \t\t\t\t\""fc.aliyuncs.com\""
-    /// \t\t\t  ]
-    /// \t\t\t}
-    /// \t\t  }
-    /// \t\t],
-    /// \t\t\""Version\"": \""1\""
-    /// \t}
+    ///         Document = @" {
+    ///   \""Statement\"": [
+    ///     {
+    ///    \""Action\"": \""sts:AssumeRole\"",
+    ///    \""Effect\"": \""Allow\"",
+    ///    \""Principal\"": {
+    ///      \""Service\"": [
+    ///     \""fc.aliyuncs.com\""
+    ///      ]
+    ///    }
+    ///     }
+    ///   ],
+    ///   \""Version\"": \""1\""
+    ///  }
     /// ",
     ///         Description = "this is a example",
     ///         Force = true,
@@ -70,16 +70,16 @@ namespace Pulumi.AliCloud.FC
     ///     var defaultPolicy = new AliCloud.Ram.Policy("default", new()
     ///     {
     ///         PolicyName = $"examplepolicy{defaultInteger.Result}",
-    ///         PolicyDocument = @"\t{
-    /// \t\t\""Version\"": \""1\"",
-    /// \t\t\""Statement\"": [
-    /// \t\t  {
-    /// \t\t\t\""Action\"": \""mns:*\"",
-    /// \t\t\t\""Resource\"": \""*\"",
-    /// \t\t\t\""Effect\"": \""Allow\""
-    /// \t\t  }
-    /// \t\t]
-    /// \t  }
+    ///         PolicyDocument = @" {
+    ///   \""Version\"": \""1\"",
+    ///   \""Statement\"": [
+    ///     {
+    ///    \""Action\"": \""mns:*\"",
+    ///    \""Resource\"": \""*\"",
+    ///    \""Effect\"": \""Allow\""
+    ///     }
+    ///   ]
+    ///    }
     /// ",
     ///     });
     /// 
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.FC
     public partial class FunctionAsyncInvokeConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The date this resource was created.
+        /// (String) The date this resource was created.
         /// </summary>
         [Output("createdTime")]
         public Output<string> CreatedTime { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.FC
         public Output<string> FunctionName { get; private set; } = null!;
 
         /// <summary>
-        /// The date this resource was last modified.
+        /// (String) The date this resource was last modified.
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
@@ -217,7 +217,7 @@ namespace Pulumi.AliCloud.FC
         public Output<int?> MaximumEventAgeInSeconds { get; private set; } = null!;
 
         /// <summary>
-        /// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        /// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         /// </summary>
         [Output("maximumRetryAttempts")]
         public Output<int?> MaximumRetryAttempts { get; private set; } = null!;
@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.FC
         public Input<int>? MaximumEventAgeInSeconds { get; set; }
 
         /// <summary>
-        /// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        /// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         /// </summary>
         [Input("maximumRetryAttempts")]
         public Input<int>? MaximumRetryAttempts { get; set; }
@@ -337,7 +337,7 @@ namespace Pulumi.AliCloud.FC
     public sealed class FunctionAsyncInvokeConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The date this resource was created.
+        /// (String) The date this resource was created.
         /// </summary>
         [Input("createdTime")]
         public Input<string>? CreatedTime { get; set; }
@@ -355,7 +355,7 @@ namespace Pulumi.AliCloud.FC
         public Input<string>? FunctionName { get; set; }
 
         /// <summary>
-        /// The date this resource was last modified.
+        /// (String) The date this resource was last modified.
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }
@@ -367,7 +367,7 @@ namespace Pulumi.AliCloud.FC
         public Input<int>? MaximumEventAgeInSeconds { get; set; }
 
         /// <summary>
-        /// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+        /// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
         /// </summary>
         [Input("maximumRetryAttempts")]
         public Input<int>? MaximumRetryAttempts { get; set; }

@@ -15,17 +15,17 @@ import java.util.Objects;
 @CustomType
 public final class GetCheckItemConfigsConfig {
     /**
-     * @return The ID of the check item.
+     * @return (Int) The ID of the check item.
      * 
      */
     private Integer checkId;
     /**
-     * @return The name of the check item.
+     * @return (String) The name of the check item.
      * 
      */
     private String checkShowName;
     /**
-     * @return The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+     * @return (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
      * 
      */
     private String checkType;
@@ -38,82 +38,82 @@ public final class GetCheckItemConfigsConfig {
      * @return The description of the check item.
      * 
      */
-    private GetCheckItemConfigsConfigDescription description;
+    private List<GetCheckItemConfigsConfigDescription> descriptions;
     /**
-     * @return The estimated quota that will be consumed by this check item.
+     * @return (Int) The estimated quota that will be consumed by this check item.
      * 
      */
     private Integer estimatedCount;
     /**
-     * @return The asset subtype of the cloud service. Valid values depend on `instanceType`:
-     * * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-     * * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-     * * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-     * * `WAF`: `DOMAIN`.
-     * * Other values: `INSTANCE`.
+     * @return (String) The asset subtype of the cloud service. Valid values depend on `instanceType`:
+     * - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+     * - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+     * - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+     * - `WAF`: `DOMAIN`.
+     * - Other values: `INSTANCE`.
      * 
      */
     private String instanceSubType;
     /**
-     * @return The asset type of the cloud service. Valid values:
-     * * `ECS`: Elastic Compute Service.
-     * * `SLB`: Server Load Balancer.
-     * * `RDS`: ApsaraDB RDS.
-     * * `MONGODB`: ApsaraDB for MongoDB.
-     * * `KVSTORE`: ApsaraDB for Redis.
-     * * `ACR`: Container Registry.
-     * * `CSK`: Container Service for Kubernetes.
-     * * `VPC`: Virtual Private Cloud.
-     * * `ACTIONTRAIL`: ActionTrail.
-     * * `CDN`: Alibaba Cloud CDN.
-     * * `CAS`: Certificate Management Service.
-     * * `RDC`: Apsara DevOps.
-     * * `RAM`: Resource Access Management.
-     * * `DDOS`: Anti-DDoS.
-     * * `WAF`: Web Application Firewall.
-     * * `OSS`: Object Storage Service.
-     * * `POLARDB`: PolarDB.
-     * * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-     * * `MSE`: Microservices Engine.
-     * * `NAS`: File Storage NAS.
-     * * `SDDP`: Sensitive Data Discovery and Protection.
-     * * `EIP`: Elastic IP Address.
+     * @return (String) The asset type of the cloud service. Valid values:
+     * - `ECS`: Elastic Compute Service.
+     * - `SLB`: Server Load Balancer.
+     * - `RDS`: ApsaraDB RDS.
+     * - `MONGODB`: ApsaraDB for MongoDB.
+     * - `KVSTORE`: ApsaraDB for Redis.
+     * - `ACR`: Container Registry.
+     * - `CSK`: Container Service for Kubernetes.
+     * - `VPC`: Virtual Private Cloud.
+     * - `ACTIONTRAIL`: ActionTrail.
+     * - `CDN`: Alibaba Cloud CDN.
+     * - `CAS`: Certificate Management Service.
+     * - `RDC`: Apsara DevOps.
+     * - `RAM`: Resource Access Management.
+     * - `DDOS`: Anti-DDoS.
+     * - `WAF`: Web Application Firewall.
+     * - `OSS`: Object Storage Service.
+     * - `POLARDB`: PolarDB.
+     * - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+     * - `MSE`: Microservices Engine.
+     * - `NAS`: File Storage NAS.
+     * - `SDDP`: Sensitive Data Discovery and Protection.
+     * - `EIP`: Elastic IP Address.
      * 
      */
     private String instanceType;
     /**
-     * @return The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+     * @return (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
      * 
      */
     private String riskLevel;
     /**
-     * @return The IDs of the sections associated with the check items.
+     * @return (List) The IDs of the sections associated with the check items.
      * 
      */
     private List<Integer> sectionIds;
     /**
-     * @return The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+     * @return (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
      * 
      */
     private String vendor;
 
     private GetCheckItemConfigsConfig() {}
     /**
-     * @return The ID of the check item.
+     * @return (Int) The ID of the check item.
      * 
      */
     public Integer checkId() {
         return this.checkId;
     }
     /**
-     * @return The name of the check item.
+     * @return (String) The name of the check item.
      * 
      */
     public String checkShowName() {
         return this.checkShowName;
     }
     /**
-     * @return The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+     * @return (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
      * 
      */
     public String checkType() {
@@ -130,73 +130,73 @@ public final class GetCheckItemConfigsConfig {
      * @return The description of the check item.
      * 
      */
-    public GetCheckItemConfigsConfigDescription description() {
-        return this.description;
+    public List<GetCheckItemConfigsConfigDescription> descriptions() {
+        return this.descriptions;
     }
     /**
-     * @return The estimated quota that will be consumed by this check item.
+     * @return (Int) The estimated quota that will be consumed by this check item.
      * 
      */
     public Integer estimatedCount() {
         return this.estimatedCount;
     }
     /**
-     * @return The asset subtype of the cloud service. Valid values depend on `instanceType`:
-     * * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-     * * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-     * * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-     * * `WAF`: `DOMAIN`.
-     * * Other values: `INSTANCE`.
+     * @return (String) The asset subtype of the cloud service. Valid values depend on `instanceType`:
+     * - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+     * - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+     * - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+     * - `WAF`: `DOMAIN`.
+     * - Other values: `INSTANCE`.
      * 
      */
     public String instanceSubType() {
         return this.instanceSubType;
     }
     /**
-     * @return The asset type of the cloud service. Valid values:
-     * * `ECS`: Elastic Compute Service.
-     * * `SLB`: Server Load Balancer.
-     * * `RDS`: ApsaraDB RDS.
-     * * `MONGODB`: ApsaraDB for MongoDB.
-     * * `KVSTORE`: ApsaraDB for Redis.
-     * * `ACR`: Container Registry.
-     * * `CSK`: Container Service for Kubernetes.
-     * * `VPC`: Virtual Private Cloud.
-     * * `ACTIONTRAIL`: ActionTrail.
-     * * `CDN`: Alibaba Cloud CDN.
-     * * `CAS`: Certificate Management Service.
-     * * `RDC`: Apsara DevOps.
-     * * `RAM`: Resource Access Management.
-     * * `DDOS`: Anti-DDoS.
-     * * `WAF`: Web Application Firewall.
-     * * `OSS`: Object Storage Service.
-     * * `POLARDB`: PolarDB.
-     * * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-     * * `MSE`: Microservices Engine.
-     * * `NAS`: File Storage NAS.
-     * * `SDDP`: Sensitive Data Discovery and Protection.
-     * * `EIP`: Elastic IP Address.
+     * @return (String) The asset type of the cloud service. Valid values:
+     * - `ECS`: Elastic Compute Service.
+     * - `SLB`: Server Load Balancer.
+     * - `RDS`: ApsaraDB RDS.
+     * - `MONGODB`: ApsaraDB for MongoDB.
+     * - `KVSTORE`: ApsaraDB for Redis.
+     * - `ACR`: Container Registry.
+     * - `CSK`: Container Service for Kubernetes.
+     * - `VPC`: Virtual Private Cloud.
+     * - `ACTIONTRAIL`: ActionTrail.
+     * - `CDN`: Alibaba Cloud CDN.
+     * - `CAS`: Certificate Management Service.
+     * - `RDC`: Apsara DevOps.
+     * - `RAM`: Resource Access Management.
+     * - `DDOS`: Anti-DDoS.
+     * - `WAF`: Web Application Firewall.
+     * - `OSS`: Object Storage Service.
+     * - `POLARDB`: PolarDB.
+     * - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+     * - `MSE`: Microservices Engine.
+     * - `NAS`: File Storage NAS.
+     * - `SDDP`: Sensitive Data Discovery and Protection.
+     * - `EIP`: Elastic IP Address.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+     * @return (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
      * 
      */
     public String riskLevel() {
         return this.riskLevel;
     }
     /**
-     * @return The IDs of the sections associated with the check items.
+     * @return (List) The IDs of the sections associated with the check items.
      * 
      */
     public List<Integer> sectionIds() {
         return this.sectionIds;
     }
     /**
-     * @return The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+     * @return (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
      * 
      */
     public String vendor() {
@@ -216,7 +216,7 @@ public final class GetCheckItemConfigsConfig {
         private String checkShowName;
         private String checkType;
         private List<GetCheckItemConfigsConfigCustomConfig> customConfigs;
-        private GetCheckItemConfigsConfigDescription description;
+        private List<GetCheckItemConfigsConfigDescription> descriptions;
         private Integer estimatedCount;
         private String instanceSubType;
         private String instanceType;
@@ -230,7 +230,7 @@ public final class GetCheckItemConfigsConfig {
     	      this.checkShowName = defaults.checkShowName;
     	      this.checkType = defaults.checkType;
     	      this.customConfigs = defaults.customConfigs;
-    	      this.description = defaults.description;
+    	      this.descriptions = defaults.descriptions;
     	      this.estimatedCount = defaults.estimatedCount;
     	      this.instanceSubType = defaults.instanceSubType;
     	      this.instanceType = defaults.instanceType;
@@ -275,12 +275,15 @@ public final class GetCheckItemConfigsConfig {
             return customConfigs(List.of(customConfigs));
         }
         @CustomType.Setter
-        public Builder description(GetCheckItemConfigsConfigDescription description) {
-            if (description == null) {
-              throw new MissingRequiredPropertyException("GetCheckItemConfigsConfig", "description");
+        public Builder descriptions(List<GetCheckItemConfigsConfigDescription> descriptions) {
+            if (descriptions == null) {
+              throw new MissingRequiredPropertyException("GetCheckItemConfigsConfig", "descriptions");
             }
-            this.description = description;
+            this.descriptions = descriptions;
             return this;
+        }
+        public Builder descriptions(GetCheckItemConfigsConfigDescription... descriptions) {
+            return descriptions(List.of(descriptions));
         }
         @CustomType.Setter
         public Builder estimatedCount(Integer estimatedCount) {
@@ -339,7 +342,7 @@ public final class GetCheckItemConfigsConfig {
             _resultValue.checkShowName = checkShowName;
             _resultValue.checkType = checkType;
             _resultValue.customConfigs = customConfigs;
-            _resultValue.description = description;
+            _resultValue.descriptions = descriptions;
             _resultValue.estimatedCount = estimatedCount;
             _resultValue.instanceSubType = instanceSubType;
             _resultValue.instanceType = instanceType;

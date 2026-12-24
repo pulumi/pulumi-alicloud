@@ -18,35 +18,35 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetElasticityAssurancesAssuranceAllocatedResourceResult> AllocatedResources;
         /// <summary>
-        /// Description of flexible guarantee service.
+        /// (String) Description of flexible guarantee service.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string ElasticityAssuranceId;
         /// <summary>
-        /// Flexible guarantee service failure time.
+        /// (String) Flexible guarantee service failure time.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// ID of flexible guarantee service.
+        /// (String) ID of flexible guarantee service.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+        /// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
         /// </summary>
         public readonly string InstanceChargeType;
         /// <summary>
-        /// The ID of the elasticity assurance.
+        /// (String) The ID of the elasticity assurance.
         /// </summary>
         public readonly string PrivatePoolOptionsId;
         /// <summary>
-        /// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
+        /// (String) The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
         /// </summary>
         public readonly string PrivatePoolOptionsMatchCriteria;
         /// <summary>
-        /// The name of the elasticity assurance.
+        /// (String) The name of the elasticity assurance.
         /// </summary>
         public readonly string PrivatePoolOptionsName;
         /// <summary>
@@ -54,11 +54,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Flexible guarantee service effective time.
+        /// (String) Flexible guarantee service effective time.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+        /// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
         /// </summary>
         public readonly string StartTimeType;
         /// <summary>
@@ -70,11 +70,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The total number of flexible guarantee services.
+        /// (String) The total number of flexible guarantee services.
         /// </summary>
         public readonly string TotalAssuranceTimes;
         /// <summary>
-        /// This parameter is not yet available.
+        /// (Int) This parameter is not yet available.
         /// </summary>
         public readonly int UsedAssuranceTimes;
 

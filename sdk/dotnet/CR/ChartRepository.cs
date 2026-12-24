@@ -89,7 +89,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> RepoName { get; private set; } = null!;
 
         /// <summary>
-        /// The namespace to which the repository belongs.
+        /// The name of the namespace.
         /// </summary>
         [Output("repoNamespaceName")]
         public Output<string> RepoNamespaceName { get; private set; } = null!;
@@ -99,6 +99,12 @@ namespace Pulumi.AliCloud.CR
         /// </summary>
         [Output("repoType")]
         public Output<string> RepoType { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The ID of the resource group.
+        /// </summary>
+        [Output("resourceGroupId")]
+        public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
         /// The summary about the repository.
@@ -165,7 +171,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string> RepoName { get; set; } = null!;
 
         /// <summary>
-        /// The namespace to which the repository belongs.
+        /// The name of the namespace.
         /// </summary>
         [Input("repoNamespaceName", required: true)]
         public Input<string> RepoNamespaceName { get; set; } = null!;
@@ -203,7 +209,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? RepoName { get; set; }
 
         /// <summary>
-        /// The namespace to which the repository belongs.
+        /// The name of the namespace.
         /// </summary>
         [Input("repoNamespaceName")]
         public Input<string>? RepoNamespaceName { get; set; }
@@ -213,6 +219,12 @@ namespace Pulumi.AliCloud.CR
         /// </summary>
         [Input("repoType")]
         public Input<string>? RepoType { get; set; }
+
+        /// <summary>
+        /// (String, Available since v2.8.0) The ID of the resource group.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
         /// The summary about the repository.

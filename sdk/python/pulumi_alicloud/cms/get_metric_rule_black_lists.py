@@ -69,7 +69,7 @@ class GetMetricRuleBlackListsResult:
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        (String) Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
         """
         return pulumi.get(self, "category")
 
@@ -85,7 +85,7 @@ class GetMetricRuleBlackListsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Metric Rule Black List IDs.
+        (List) A list of Metric Rule Black List IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -93,7 +93,7 @@ class GetMetricRuleBlackListsResult:
     @pulumi.getter
     def lists(self) -> Sequence['outputs.GetMetricRuleBlackListsListResult']:
         """
-        A list of Metric Rule Black List Entries. Each element contains the following attributes:
+        A list of Metric Rule Black List Entries.
         """
         return pulumi.get(self, "lists")
 
@@ -101,7 +101,7 @@ class GetMetricRuleBlackListsResult:
     @pulumi.getter(name="metricRuleBlackListId")
     def metric_rule_black_list_id(self) -> Optional[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "metric_rule_black_list_id")
 
@@ -114,7 +114,7 @@ class GetMetricRuleBlackListsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Metric Rule Black Lists.
+        (List) A list of name of Metric Rule Black Lists.
         """
         return pulumi.get(self, "names")
 
@@ -122,7 +122,7 @@ class GetMetricRuleBlackListsResult:
     @pulumi.getter
     def namespace(self) -> Optional[_builtins.str]:
         """
-        The data namespace of the cloud service.
+        (String) The data namespace of the cloud service.
         """
         return pulumi.get(self, "namespace")
 
@@ -180,7 +180,7 @@ def get_metric_rule_black_lists(category: Optional[_builtins.str] = None,
     """
     This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
 
-    > **NOTE:** Available in 1.194.0+
+    > **NOTE:** Available since v1.194.0+
 
     ## Example Usage
 
@@ -195,11 +195,12 @@ def get_metric_rule_black_lists(category: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str category: Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+    :param _builtins.str category: Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
     :param Sequence[_builtins.str] ids: A list of Metric Rule Black List IDs.
     :param _builtins.str metric_rule_black_list_id: The first ID of the resource
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str namespace: The data namespace of the cloud service.
+    :param _builtins.int order: The order of the Metric Rule Black List.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()
@@ -241,7 +242,7 @@ def get_metric_rule_black_lists_output(category: pulumi.Input[Optional[_builtins
     """
     This data source provides Cloud Monitor Service Metric Rule Black List available to the user.[What is Metric Rule Black List](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruleblacklist)
 
-    > **NOTE:** Available in 1.194.0+
+    > **NOTE:** Available since v1.194.0+
 
     ## Example Usage
 
@@ -256,11 +257,12 @@ def get_metric_rule_black_lists_output(category: pulumi.Input[Optional[_builtins
     ```
 
 
-    :param _builtins.str category: Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+    :param _builtins.str category: Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
     :param Sequence[_builtins.str] ids: A list of Metric Rule Black List IDs.
     :param _builtins.str metric_rule_black_list_id: The first ID of the resource
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str namespace: The data namespace of the cloud service.
+    :param _builtins.int order: The order of the Metric Rule Black List.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
     __args__ = dict()

@@ -33,7 +33,13 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
- * ECS Key Pair can be imported using the id, e.g.
+ * ### Identity Schema
+ *
+ * #### Required
+ *
+ * * `keyPairName` (String) The name of the key pair.
+ *
+ * ECS Key Pair can be imported using the `id`, e.g.
  *
  * ```sh
  * $ pulumi import alicloud:ecs/ecsKeyPair:EcsKeyPair example <id>
@@ -79,11 +85,11 @@ export class EcsKeyPair extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.237.0) The time when the key pair was created.
+     * (String, Available since v1.237.0) The time when the key pair was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The fingerprint of the key pair.
+     * (String) The fingerprint of the key pair.
      */
     declare public /*out*/ readonly fingerPrint: pulumi.Output<string>;
     /**
@@ -163,11 +169,11 @@ export class EcsKeyPair extends pulumi.CustomResource {
  */
 export interface EcsKeyPairState {
     /**
-     * (Available since v1.237.0) The time when the key pair was created.
+     * (String, Available since v1.237.0) The time when the key pair was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The fingerprint of the key pair.
+     * (String) The fingerprint of the key pair.
      */
     fingerPrint?: pulumi.Input<string | undefined>;
     /**

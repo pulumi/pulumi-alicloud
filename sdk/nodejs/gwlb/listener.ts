@@ -166,7 +166,7 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly loadBalancerId: pulumi.Output<string>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -174,7 +174,7 @@ export class Listener extends pulumi.CustomResource {
      */
     declare public readonly serverGroupId: pulumi.Output<string>;
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -248,7 +248,7 @@ export interface ListenerState {
      */
     loadBalancerId?: pulumi.Input<string | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -256,7 +256,7 @@ export interface ListenerState {
      */
     serverGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      */
     status?: pulumi.Input<string | undefined>;
     /**

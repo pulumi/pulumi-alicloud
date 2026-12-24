@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetHostsHostProtocol {
     /**
-     * @return Host fingerprint information, it is possible to uniquely identify a host.
+     * @return (String) Host fingerprint information, it is possible to uniquely identify a host.
      * 
      */
     private String hostFingerPrint;
     /**
-     * @return Host the service port of the RDS.
+     * @return (Int) Host the service port of the RDS.
      * 
      */
     private Integer port;
     /**
-     * @return The host uses the protocol name.
+     * @return (String) The host uses the protocol name.
      * 
      */
     private String protocolName;
 
     private GetHostsHostProtocol() {}
     /**
-     * @return Host fingerprint information, it is possible to uniquely identify a host.
+     * @return (String) Host fingerprint information, it is possible to uniquely identify a host.
      * 
      */
     public String hostFingerPrint() {
         return this.hostFingerPrint;
     }
     /**
-     * @return Host the service port of the RDS.
+     * @return (Int) Host the service port of the RDS.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The host uses the protocol name.
+     * @return (String) The host uses the protocol name.
      * 
      */
     public String protocolName() {

@@ -46,14 +46,14 @@ public final class BackendModelState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the Backend Model.
+     * (String) The ID of the Backend Model.
      * 
      */
     @Import(name="backendModelId")
     private @Nullable Output<String> backendModelId;
 
     /**
-     * @return The ID of the Backend Model.
+     * @return (String) The ID of the Backend Model.
      * 
      */
     public Optional<Output<String>> backendModelId() {
@@ -177,7 +177,7 @@ public final class BackendModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backendModelId The ID of the Backend Model.
+         * @param backendModelId (String) The ID of the Backend Model.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class BackendModelState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backendModelId The ID of the Backend Model.
+         * @param backendModelId (String) The ID of the Backend Model.
          * 
          * @return builder
          * 

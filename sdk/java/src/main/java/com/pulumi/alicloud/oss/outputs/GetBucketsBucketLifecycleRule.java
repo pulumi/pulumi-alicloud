@@ -8,55 +8,56 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetBucketsBucketLifecycleRule {
     /**
-     * @return Indicate whether the rule is enabled or not.
+     * @return (Bool) Indicate whether the rule is enabled or not.
      * 
      */
     private Boolean enabled;
     /**
-     * @return A list of one element containing expiration attributes of an object. It contains the following attributes:
+     * @return A list of one element containing expiration attributes of an object.
      * 
      */
-    private GetBucketsBucketLifecycleRuleExpiration expiration;
+    private List<GetBucketsBucketLifecycleRuleExpiration> expirations;
     /**
-     * @return Unique ID of the rule.
+     * @return (String) Unique ID of the rule.
      * 
      */
     private String id;
     /**
-     * @return Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+     * @return (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
      * 
      */
     private String prefix;
 
     private GetBucketsBucketLifecycleRule() {}
     /**
-     * @return Indicate whether the rule is enabled or not.
+     * @return (Bool) Indicate whether the rule is enabled or not.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return A list of one element containing expiration attributes of an object. It contains the following attributes:
+     * @return A list of one element containing expiration attributes of an object.
      * 
      */
-    public GetBucketsBucketLifecycleRuleExpiration expiration() {
-        return this.expiration;
+    public List<GetBucketsBucketLifecycleRuleExpiration> expirations() {
+        return this.expirations;
     }
     /**
-     * @return Unique ID of the rule.
+     * @return (String) Unique ID of the rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+     * @return (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
      * 
      */
     public String prefix() {
@@ -73,14 +74,14 @@ public final class GetBucketsBucketLifecycleRule {
     @CustomType.Builder
     public static final class Builder {
         private Boolean enabled;
-        private GetBucketsBucketLifecycleRuleExpiration expiration;
+        private List<GetBucketsBucketLifecycleRuleExpiration> expirations;
         private String id;
         private String prefix;
         public Builder() {}
         public Builder(GetBucketsBucketLifecycleRule defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.enabled = defaults.enabled;
-    	      this.expiration = defaults.expiration;
+    	      this.expirations = defaults.expirations;
     	      this.id = defaults.id;
     	      this.prefix = defaults.prefix;
         }
@@ -94,12 +95,15 @@ public final class GetBucketsBucketLifecycleRule {
             return this;
         }
         @CustomType.Setter
-        public Builder expiration(GetBucketsBucketLifecycleRuleExpiration expiration) {
-            if (expiration == null) {
-              throw new MissingRequiredPropertyException("GetBucketsBucketLifecycleRule", "expiration");
+        public Builder expirations(List<GetBucketsBucketLifecycleRuleExpiration> expirations) {
+            if (expirations == null) {
+              throw new MissingRequiredPropertyException("GetBucketsBucketLifecycleRule", "expirations");
             }
-            this.expiration = expiration;
+            this.expirations = expirations;
             return this;
+        }
+        public Builder expirations(GetBucketsBucketLifecycleRuleExpiration... expirations) {
+            return expirations(List.of(expirations));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -120,7 +124,7 @@ public final class GetBucketsBucketLifecycleRule {
         public GetBucketsBucketLifecycleRule build() {
             final var _resultValue = new GetBucketsBucketLifecycleRule();
             _resultValue.enabled = enabled;
-            _resultValue.expiration = expiration;
+            _resultValue.expirations = expirations;
             _resultValue.id = id;
             _resultValue.prefix = prefix;
             return _resultValue;

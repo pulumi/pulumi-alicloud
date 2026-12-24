@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.CloudSso
     public partial class User : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.262.1) The time when the user was created.
+        /// (String, Available since v1.262.1) The time when the user was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -126,6 +126,12 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string?> FirstName { get; private set; } = null!;
 
         /// <summary>
+        /// Specifies whether to generate a random password. Default value: `False`. When set to `True`, the system generates a random password and `Password` is not required. When set to `False` or left empty, the new password must be specified by `Password`. This parameter conflicts with `Password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `RequirePasswordResetForNextLogin = true` or reset the password separately.
+        /// </summary>
+        [Output("generateRandomPassword")]
+        public Output<bool?> GenerateRandomPassword { get; private set; } = null!;
+
+        /// <summary>
         /// The last name of the user. The last name can be up to 64 characters in length.
         /// </summary>
         [Output("lastName")]
@@ -138,10 +144,16 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> MfaAuthenticationSettings { get; private set; } = null!;
 
         /// <summary>
-        /// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        /// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `Password` from the configuration without setting `GenerateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `DirectoryId` or `UserName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `GenerateRandomPassword = true`.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
+
+        /// <summary>
+        /// Specifies whether the user must reset the password at the next logon. Default value: `False`. When set to `True`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `Password` or `GenerateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `True`, it is also sent whenever the password is reset.
+        /// </summary>
+        [Output("requirePasswordResetForNextLogin")]
+        public Output<bool?> RequirePasswordResetForNextLogin { get; private set; } = null!;
 
         /// <summary>
         /// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
@@ -156,7 +168,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the user.
+        /// (String) The ID of the user.
         /// </summary>
         [Output("userId")]
         public Output<string> UserId { get; private set; } = null!;
@@ -248,6 +260,12 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? FirstName { get; set; }
 
         /// <summary>
+        /// Specifies whether to generate a random password. Default value: `False`. When set to `True`, the system generates a random password and `Password` is not required. When set to `False` or left empty, the new password must be specified by `Password`. This parameter conflicts with `Password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `RequirePasswordResetForNextLogin = true` or reset the password separately.
+        /// </summary>
+        [Input("generateRandomPassword")]
+        public Input<bool>? GenerateRandomPassword { get; set; }
+
+        /// <summary>
         /// The last name of the user. The last name can be up to 64 characters in length.
         /// </summary>
         [Input("lastName")]
@@ -263,7 +281,7 @@ namespace Pulumi.AliCloud.CloudSso
         private Input<string>? _password;
 
         /// <summary>
-        /// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        /// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `Password` from the configuration without setting `GenerateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `DirectoryId` or `UserName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `GenerateRandomPassword = true`.
         /// </summary>
         public Input<string>? Password
         {
@@ -274,6 +292,12 @@ namespace Pulumi.AliCloud.CloudSso
                 _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// Specifies whether the user must reset the password at the next logon. Default value: `False`. When set to `True`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `Password` or `GenerateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `True`, it is also sent whenever the password is reset.
+        /// </summary>
+        [Input("requirePasswordResetForNextLogin")]
+        public Input<bool>? RequirePasswordResetForNextLogin { get; set; }
 
         /// <summary>
         /// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
@@ -308,7 +332,7 @@ namespace Pulumi.AliCloud.CloudSso
     public sealed class UserState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.262.1) The time when the user was created.
+        /// (String, Available since v1.262.1) The time when the user was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -344,6 +368,12 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? FirstName { get; set; }
 
         /// <summary>
+        /// Specifies whether to generate a random password. Default value: `False`. When set to `True`, the system generates a random password and `Password` is not required. When set to `False` or left empty, the new password must be specified by `Password`. This parameter conflicts with `Password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `RequirePasswordResetForNextLogin = true` or reset the password separately.
+        /// </summary>
+        [Input("generateRandomPassword")]
+        public Input<bool>? GenerateRandomPassword { get; set; }
+
+        /// <summary>
         /// The last name of the user. The last name can be up to 64 characters in length.
         /// </summary>
         [Input("lastName")]
@@ -359,7 +389,7 @@ namespace Pulumi.AliCloud.CloudSso
         private Input<string>? _password;
 
         /// <summary>
-        /// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        /// The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `Password` from the configuration without setting `GenerateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `DirectoryId` or `UserName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `GenerateRandomPassword = true`.
         /// </summary>
         public Input<string>? Password
         {
@@ -370,6 +400,12 @@ namespace Pulumi.AliCloud.CloudSso
                 _password = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
             }
         }
+
+        /// <summary>
+        /// Specifies whether the user must reset the password at the next logon. Default value: `False`. When set to `True`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `Password` or `GenerateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `True`, it is also sent whenever the password is reset.
+        /// </summary>
+        [Input("requirePasswordResetForNextLogin")]
+        public Input<bool>? RequirePasswordResetForNextLogin { get; set; }
 
         /// <summary>
         /// The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
@@ -390,7 +426,7 @@ namespace Pulumi.AliCloud.CloudSso
         }
 
         /// <summary>
-        /// The ID of the user.
+        /// (String) The ID of the user.
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }

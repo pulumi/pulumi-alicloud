@@ -16,12 +16,12 @@ public final class CustomDomainCertConfig {
      */
     private String certName;
     /**
-     * @return Certificate data of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * @return Certificate data of the HTTPS certificates, follow the `pem` format.
      * 
      */
     private String certificate;
     /**
-     * @return Private key of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * @return Private key of the HTTPS certificates, follow the `pem` format.
      * 
      */
     private String privateKey;
@@ -35,14 +35,14 @@ public final class CustomDomainCertConfig {
         return this.certName;
     }
     /**
-     * @return Certificate data of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * @return Certificate data of the HTTPS certificates, follow the `pem` format.
      * 
      */
     public String certificate() {
         return this.certificate;
     }
     /**
-     * @return Private key of the HTTPS certificates, follow the &#39;pem&#39; format.
+     * @return Private key of the HTTPS certificates, follow the `pem` format.
      * 
      */
     public String privateKey() {

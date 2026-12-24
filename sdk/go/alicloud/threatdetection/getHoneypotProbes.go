@@ -13,7 +13,7 @@ import (
 
 // This data source provides Threat Detection Honeypot Probe available to the user.[What is Honeypot Probe](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotprobe)
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0.
 //
 // ## Example Usage
 //
@@ -31,7 +31,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "tf-testAccThreatDetectionHoneypotProbe"
+//			name := "tf-exampleThreatDetectionHoneypotProbe"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
@@ -94,27 +94,28 @@ type GetHoneypotProbesArgs struct {
 	// A regex string to filter results by display name.
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
-	OutputFile  *string `pulumi:"outputFile"`
+	OutputFile *string `pulumi:"outputFile"`
+	// The status of the honeypot probe. Supported values:
 	ProbeStatus *string `pulumi:"probeStatus"`
-	// Probe type
+	// The probe type. Supported values:
 	ProbeType *string `pulumi:"probeType"`
 }
 
 // A collection of values returned by getHoneypotProbes.
 type GetHoneypotProbesResult struct {
-	// Probe name.
+	// (String) Probe name.
 	DisplayName   *string `pulumi:"displayName"`
 	EnableDetails *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Honeypot Probe IDs.
+	// (List) A list of Honeypot Probe IDs.
 	Ids         []string `pulumi:"ids"`
 	NameRegex   *string  `pulumi:"nameRegex"`
 	OutputFile  *string  `pulumi:"outputFile"`
 	ProbeStatus *string  `pulumi:"probeStatus"`
-	// Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
+	// (String) Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
 	ProbeType *string `pulumi:"probeType"`
-	// A list of Honeypot Probe Entries. Each element contains the following attributes:
+	// A list of Honeypot Probe Entries.
 	Probes []GetHoneypotProbesProbe `pulumi:"probes"`
 }
 
@@ -134,9 +135,10 @@ type GetHoneypotProbesOutputArgs struct {
 	// A regex string to filter results by display name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
-	OutputFile  pulumi.StringPtrInput `pulumi:"outputFile"`
+	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
+	// The status of the honeypot probe. Supported values:
 	ProbeStatus pulumi.StringPtrInput `pulumi:"probeStatus"`
-	// Probe type
+	// The probe type. Supported values:
 	ProbeType pulumi.StringPtrInput `pulumi:"probeType"`
 }
 
@@ -159,7 +161,7 @@ func (o GetHoneypotProbesResultOutput) ToGetHoneypotProbesResultOutputWithContex
 	return o
 }
 
-// Probe name.
+// (String) Probe name.
 func (o GetHoneypotProbesResultOutput) DisplayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotProbesResult) *string { return v.DisplayName }).(pulumi.StringPtrOutput)
 }
@@ -173,7 +175,7 @@ func (o GetHoneypotProbesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Honeypot Probe IDs.
+// (List) A list of Honeypot Probe IDs.
 func (o GetHoneypotProbesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotProbesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -190,12 +192,12 @@ func (o GetHoneypotProbesResultOutput) ProbeStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotProbesResult) *string { return v.ProbeStatus }).(pulumi.StringPtrOutput)
 }
 
-// Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
+// (String) Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
 func (o GetHoneypotProbesResultOutput) ProbeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetHoneypotProbesResult) *string { return v.ProbeType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Honeypot Probe Entries. Each element contains the following attributes:
+// A list of Honeypot Probe Entries.
 func (o GetHoneypotProbesResultOutput) Probes() GetHoneypotProbesProbeArrayOutput {
 	return o.ApplyT(func(v GetHoneypotProbesResult) []GetHoneypotProbesProbe { return v.Probes }).(GetHoneypotProbesProbeArrayOutput)
 }

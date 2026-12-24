@@ -314,16 +314,16 @@ namespace Pulumi.AliCloud.CR
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Artifact Lifecycle Rule IDs.
+        /// (List) A list of Artifact Lifecycle Rule IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Instance ID.
+        /// (String) Instance ID.
         /// </summary>
         public readonly string InstanceId;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Artifact Lifecycle Rule Entries. Each element contains the following attributes:
+        /// A list of Artifact Lifecycle Rule Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetArtifactLifecycleRulesRuleResult> Rules;
 

@@ -21,7 +21,7 @@ import javax.annotation.Nullable;
  * 
  * For information about ECS Command and how to use it, see [What is Command](https://www.alibabacloud.com/help/en/doc-detail/64844.htm).
  * 
- * &gt; **NOTE:** Available in v1.116.0+.
+ * &gt; **NOTE:** Available since v1.116.0.
  * 
  * ## Example Usage
  * 
@@ -50,7 +50,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var example = new Command("example", CommandArgs.builder()
- *             .name("tf-testAcc")
+ *             .name("tf-example")
  *             .commandContent("bHMK")
  *             .description("For Terraform Test")
  *             .type("RunShellScript")
@@ -76,14 +76,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/command:Command")
 public class Command extends com.pulumi.resources.CustomResource {
     /**
-     * The Base64-encoded content of the command.
+     * The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
      * 
      */
     @Export(name="commandContent", refs={String.class}, tree="[0]")
     private Output<String> commandContent;
 
     /**
-     * @return The Base64-encoded content of the command.
+     * @return The content of the command, which is a script of the type specified by `type` and must be Base64-encoded. The size cannot exceed 24 KB after Base64 encoding. When `enableParameter` is set to `true`, you can reference custom parameters in the script as `{{name}}`. For example, `bHMK` is the Base64-encoded content of the `ls` command.
      * 
      */
     public Output<String> commandContent() {
@@ -104,14 +104,14 @@ public class Command extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Specifies whether to use custom parameters in the command to be created. Default to: false.
+     * Specifies whether to use custom parameters in the command to be created. Default value: `false`.
      * 
      */
     @Export(name="enableParameter", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableParameter;
 
     /**
-     * @return Specifies whether to use custom parameters in the command to be created. Default to: false.
+     * @return Specifies whether to use custom parameters in the command to be created. Default value: `false`.
      * 
      */
     public Output<Optional<Boolean>> enableParameter() {
@@ -132,14 +132,14 @@ public class Command extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+     * The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
      * 
      */
     @Export(name="timeout", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> timeout;
 
     /**
-     * @return The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default to: `60`.
+     * @return The timeout period that is specified for the command to be run on ECS instances. Unit: seconds. Default value: `60`.
      * 
      */
     public Output<Optional<Integer>> timeout() {
@@ -160,18 +160,18 @@ public class Command extends com.pulumi.resources.CustomResource {
         return this.type;
     }
     /**
-     * The execution path of the command in the ECS instance.
+     * The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:&#92;Windows&#92;System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
      * 
      */
     @Export(name="workingDir", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> workingDir;
+    private Output<String> workingDir;
 
     /**
-     * @return The execution path of the command in the ECS instance.
+     * @return The execution path of the command in the ECS instance. The path can be up to 200 characters in length. If omitted when creating the command, the service default is used: `/root` for Linux instances and the directory where the Cloud Assistant Agent resides (for example, `C:&#92;Windows&#92;System32`) for Windows instances. When set to another directory, make sure that the directory exists on the ECS instance. Removing this argument from an existing resource, or setting it to an empty string, keeps the current value in the state instead of restoring the service default; returning to the service default requires recreating the resource. Changing this argument to another directory forces a new resource.
      * 
      */
-    public Output<Optional<String>> workingDir() {
-        return Codegen.optional(this.workingDir);
+    public Output<String> workingDir() {
+        return this.workingDir;
     }
 
     /**

@@ -56,7 +56,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) }{{@code
  *         var example = new Topic("example", TopicArgs.builder()
- *             .name("test-topic")
+ *             .name("example-topic")
  *             .build());
  * 
  *         // Example for create a MNS delivery channel

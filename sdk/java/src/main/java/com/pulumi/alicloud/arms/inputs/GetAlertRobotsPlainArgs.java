@@ -76,14 +76,14 @@ public final class GetAlertRobotsPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * The robot type.
+     * The robot type. Supported values:
      * 
      */
     @Import(name="robotType")
     private @Nullable String robotType;
 
     /**
-     * @return The robot type.
+     * @return The robot type. Supported values:
      * 
      */
     public Optional<String> robotType() {
@@ -173,7 +173,7 @@ public final class GetAlertRobotsPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param robotType The robot type.
+         * @param robotType The robot type. Supported values:
          * 
          * @return builder
          * 

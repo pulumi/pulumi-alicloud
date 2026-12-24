@@ -89,7 +89,7 @@ type HoneypotPreset struct {
 
 	// Honeypot mirror name
 	HoneypotImageName pulumi.StringOutput `pulumi:"honeypotImageName"`
-	// Unique ID of honeypot Template
+	// (String) Unique ID of honeypot Template
 	HoneypotPresetId pulumi.StringOutput `pulumi:"honeypotPresetId"`
 	// Honeypot template custom parameters. See `meta` below.
 	Meta HoneypotPresetMetaOutput `pulumi:"meta"`
@@ -143,7 +143,7 @@ func GetHoneypotPreset(ctx *pulumi.Context,
 type honeypotPresetState struct {
 	// Honeypot mirror name
 	HoneypotImageName *string `pulumi:"honeypotImageName"`
-	// Unique ID of honeypot Template
+	// (String) Unique ID of honeypot Template
 	HoneypotPresetId *string `pulumi:"honeypotPresetId"`
 	// Honeypot template custom parameters. See `meta` below.
 	Meta *HoneypotPresetMeta `pulumi:"meta"`
@@ -156,7 +156,7 @@ type honeypotPresetState struct {
 type HoneypotPresetState struct {
 	// Honeypot mirror name
 	HoneypotImageName pulumi.StringPtrInput
-	// Unique ID of honeypot Template
+	// (String) Unique ID of honeypot Template
 	HoneypotPresetId pulumi.StringPtrInput
 	// Honeypot template custom parameters. See `meta` below.
 	Meta HoneypotPresetMetaPtrInput
@@ -291,7 +291,7 @@ func (o HoneypotPresetOutput) HoneypotImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneypotPreset) pulumi.StringOutput { return v.HoneypotImageName }).(pulumi.StringOutput)
 }
 
-// Unique ID of honeypot Template
+// (String) Unique ID of honeypot Template
 func (o HoneypotPresetOutput) HoneypotPresetId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HoneypotPreset) pulumi.StringOutput { return v.HoneypotPresetId }).(pulumi.StringOutput)
 }

@@ -49,10 +49,10 @@ public final class HadoopDataSourceArgs extends com.pulumi.resources.ResourceArg
     /**
      * The type of the data source. Valid values:
      * 
-     * *   mysql
+     * * mysql
      * - postgresql
      * 
-     * *   hdfs
+     * * hdfs
      * - hive
      * 
      */
@@ -62,10 +62,10 @@ public final class HadoopDataSourceArgs extends com.pulumi.resources.ResourceArg
     /**
      * @return The type of the data source. Valid values:
      * 
-     * *   mysql
+     * * mysql
      * - postgresql
      * 
-     * *   hdfs
+     * * hdfs
      * - hive
      * 
      */
@@ -292,10 +292,10 @@ public final class HadoopDataSourceArgs extends com.pulumi.resources.ResourceArg
         /**
          * @param dataSourceType The type of the data source. Valid values:
          * 
-         * *   mysql
+         * * mysql
          * - postgresql
          * 
-         * *   hdfs
+         * * hdfs
          * - hive
          * 
          * @return builder
@@ -309,10 +309,10 @@ public final class HadoopDataSourceArgs extends com.pulumi.resources.ResourceArg
         /**
          * @param dataSourceType The type of the data source. Valid values:
          * 
-         * *   mysql
+         * * mysql
          * - postgresql
          * 
-         * *   hdfs
+         * * hdfs
          * - hive
          * 
          * @return builder

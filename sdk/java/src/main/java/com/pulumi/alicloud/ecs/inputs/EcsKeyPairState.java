@@ -17,14 +17,14 @@ public final class EcsKeyPairState extends com.pulumi.resources.ResourceArgs {
     public static final EcsKeyPairState Empty = new EcsKeyPairState();
 
     /**
-     * (Available since v1.237.0) The time when the key pair was created.
+     * (String, Available since v1.237.0) The time when the key pair was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.237.0) The time when the key pair was created.
+     * @return (String, Available since v1.237.0) The time when the key pair was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,14 +32,14 @@ public final class EcsKeyPairState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The fingerprint of the key pair.
+     * (String) The fingerprint of the key pair.
      * 
      */
     @Import(name="fingerPrint")
     private @Nullable Output<String> fingerPrint;
 
     /**
-     * @return The fingerprint of the key pair.
+     * @return (String) The fingerprint of the key pair.
      * 
      */
     public Optional<Output<String>> fingerPrint() {
@@ -194,7 +194,7 @@ public final class EcsKeyPairState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.237.0) The time when the key pair was created.
+         * @param createTime (String, Available since v1.237.0) The time when the key pair was created.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class EcsKeyPairState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.237.0) The time when the key pair was created.
+         * @param createTime (String, Available since v1.237.0) The time when the key pair was created.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class EcsKeyPairState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fingerPrint The fingerprint of the key pair.
+         * @param fingerPrint (String) The fingerprint of the key pair.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class EcsKeyPairState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param fingerPrint The fingerprint of the key pair.
+         * @param fingerPrint (String) The fingerprint of the key pair.
          * 
          * @return builder
          * 

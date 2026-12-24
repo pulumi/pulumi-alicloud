@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertsAlertConfigurationTemplateConfiguration {
     /**
-     * @return Template Annotations.
+     * @return (Map) Template Annotations.
      * 
      */
     private Map<String,String> annotations;
     /**
-     * @return Template Language.
+     * @return (String) Template Language.
      * 
      */
     private String lang;
     /**
-     * @return Template ID.
+     * @return (String) Template ID.
      * 
      */
     private String templateId;
     /**
-     * @return Template Variables.
+     * @return (Map) Template Variables.
      * 
      */
     private Map<String,String> tokens;
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     private String type;
     /**
-     * @return Fixed as 2.0.
+     * @return (String) Template Version.
      * 
      */
     private String version;
 
     private GetAlertsAlertConfigurationTemplateConfiguration() {}
     /**
-     * @return Template Annotations.
+     * @return (Map) Template Annotations.
      * 
      */
     public Map<String,String> annotations() {
         return this.annotations;
     }
     /**
-     * @return Template Language.
+     * @return (String) Template Language.
      * 
      */
     public String lang() {
         return this.lang;
     }
     /**
-     * @return Template ID.
+     * @return (String) Template ID.
      * 
      */
     public String templateId() {
         return this.templateId;
     }
     /**
-     * @return Template Variables.
+     * @return (Map) Template Variables.
      * 
      */
     public Map<String,String> tokens() {
         return this.tokens;
     }
     /**
-     * @return Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+     * @return (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return Fixed as 2.0.
+     * @return (String) Template Version.
      * 
      */
     public String version() {

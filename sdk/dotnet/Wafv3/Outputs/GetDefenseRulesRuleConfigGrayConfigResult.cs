@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigGrayConfigResult
     {
         /// <summary>
-        /// The percentage of traffic for which the canary release takes effect.
+        /// (Int) The percentage of traffic for which the canary release takes effect.
         /// </summary>
         public readonly int GrayRate;
         /// <summary>
-        /// The sub-feature of the statistical object.
+        /// (String) The sub-feature of the statistical object.
         /// </summary>
         public readonly string GraySubKey;
         /// <summary>
-        /// The type of the canary release object.
+        /// (String) The type of the canary release object.
         /// </summary>
         public readonly string GrayTarget;
 

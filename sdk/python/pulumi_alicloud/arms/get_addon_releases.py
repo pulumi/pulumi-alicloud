@@ -54,7 +54,7 @@ class GetAddonReleasesResult:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> _builtins.str:
         """
-        The environment ID.
+        (String) The environment ID.
         """
         return pulumi.get(self, "environment_id")
 
@@ -80,7 +80,7 @@ class GetAddonReleasesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ARMS Addon Release names.
+        (List) A list of ARMS Addon Release names.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetAddonReleasesResult:
     @pulumi.getter
     def releases(self) -> Sequence['outputs.GetAddonReleasesReleaseResult']:
         """
-        A list of ARMS Addon Releases. Each element contains the following attributes:
+        A list of ARMS Addon Releases.
         """
         return pulumi.get(self, "releases")
 

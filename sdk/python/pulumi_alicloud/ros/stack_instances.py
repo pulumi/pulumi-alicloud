@@ -35,7 +35,7 @@ class StackInstancesArgs:
         The set of arguments for constructing a StackInstances resource.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
-        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] account_ids: List of target Alibaba Cloud account IDs for self-managed permissions model. You can specify 1 to 50 accounts. This parameter conflicts with `deployment_targets`. This parameter cannot be modified after creation. Example: `["123456789012****", "098765432109****"]`.
         :param pulumi.Input[_builtins.str] deployment_options: List of deployment options for service-managed permissions. Currently only supports `IgnoreExisting`, which skips existing stack instances during deployment. This parameter cannot be modified after creation. Example: `["IgnoreExisting"]`.
         :param pulumi.Input['StackInstancesDeploymentTargetsArgs'] deployment_targets: Configuration block defining deployment targets for service-managed permissions model. This parameter conflicts with `account_ids`. Changes to `rd_folder_ids` and `account_ids` within this block support in-place updates. See `deployment_targets` below.
@@ -45,7 +45,7 @@ class StackInstancesArgs:
         :param pulumi.Input[_builtins.str] operation_description: Description of the stack instances operation. The description must be 1 to 256 characters in length.
         :param pulumi.Input['StackInstancesOperationPreferencesArgs'] operation_preferences: Configuration block defining preferences for how the operation is performed across multiple accounts and regions. See `operation_preferences` below.
         :param pulumi.Input[Sequence[pulumi.Input['StackInstancesParameterOverrideArgs']]] parameter_overrides: A set of parameters to override in the stack instances. See `parameter_overrides` below.
-        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         """
         pulumi.set(__self__, "region_ids", region_ids)
         pulumi.set(__self__, "stack_group_name", stack_group_name)
@@ -82,7 +82,7 @@ class StackInstancesArgs:
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -180,7 +180,7 @@ class StackInstancesArgs:
     @pulumi.getter(name="timeoutInMinutes")
     def timeout_in_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         """
         return pulumi.get(self, "timeout_in_minutes")
 
@@ -216,9 +216,9 @@ class _StackInstancesState:
         :param pulumi.Input['StackInstancesOperationPreferencesArgs'] operation_preferences: Configuration block defining preferences for how the operation is performed across multiple accounts and regions. See `operation_preferences` below.
         :param pulumi.Input[Sequence[pulumi.Input['StackInstancesParameterOverrideArgs']]] parameter_overrides: A set of parameters to override in the stack instances. See `parameter_overrides` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
-        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         :param pulumi.Input[Sequence[pulumi.Input['StackInstancesStackInstanceArgs']]] stack_instances: A list of stack instances with their latest operation tracking information. See `stack_instances` below.
-        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         """
         if account_ids is not None:
             pulumi.set(__self__, "account_ids", account_ids)
@@ -345,7 +345,7 @@ class _StackInstancesState:
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -369,7 +369,7 @@ class _StackInstancesState:
     @pulumi.getter(name="timeoutInMinutes")
     def timeout_in_minutes(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         """
         return pulumi.get(self, "timeout_in_minutes")
 
@@ -402,7 +402,7 @@ class StackInstances(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.279.0.
 
-        > **Note:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
+        > **NOTE:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
 
         ## Example Usage
 
@@ -415,7 +415,7 @@ class StackInstances(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-example"
+            name = "tf-example-si"
         this = alicloud.get_account()
         default = alicloud.ros.get_regions()
         default_stack_group = alicloud.ros.StackGroup("default",
@@ -462,10 +462,6 @@ class StackInstances(pulumi.CustomResource):
         6. **ForceNew Parameters**: Most parameters (`stack_group_name`, `region_ids`, `account_ids`, `disable_rollback`, `deployment_options`) require resource recreation if modified. `parameter_overrides`, `operation_preferences`, `timeout_in_minutes`, `operation_description`, and `deployment_targets` support in-place updates.
 
         7. **Empty Results**: If your deployment targets result in no stack instances being created (e.g., targeting an empty folder), the `stack_instances` attribute will be an empty list. This is expected behavior and does not indicate an error.
-
-        ## Import
-
-        ROS Stack Instances cannot be imported.
 
 
         :param str resource_name: The name of the resource.
@@ -480,8 +476,8 @@ class StackInstances(pulumi.CustomResource):
         :param pulumi.Input[Union['StackInstancesOperationPreferencesArgs', 'StackInstancesOperationPreferencesArgsDict', 'outputs.StackInstancesOperationPreferences']] operation_preferences: Configuration block defining preferences for how the operation is performed across multiple accounts and regions. See `operation_preferences` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StackInstancesParameterOverrideArgs', 'StackInstancesParameterOverrideArgsDict', 'outputs.StackInstancesParameterOverride']]]] parameter_overrides: A set of parameters to override in the stack instances. See `parameter_overrides` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
-        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
-        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         """
         ...
     @overload
@@ -496,7 +492,7 @@ class StackInstances(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.279.0.
 
-        > **Note:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
+        > **NOTE:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
 
         ## Example Usage
 
@@ -509,7 +505,7 @@ class StackInstances(pulumi.CustomResource):
         config = pulumi.Config()
         name = config.get("name")
         if name is None:
-            name = "tf-example"
+            name = "tf-example-si"
         this = alicloud.get_account()
         default = alicloud.ros.get_regions()
         default_stack_group = alicloud.ros.StackGroup("default",
@@ -556,10 +552,6 @@ class StackInstances(pulumi.CustomResource):
         6. **ForceNew Parameters**: Most parameters (`stack_group_name`, `region_ids`, `account_ids`, `disable_rollback`, `deployment_options`) require resource recreation if modified. `parameter_overrides`, `operation_preferences`, `timeout_in_minutes`, `operation_description`, and `deployment_targets` support in-place updates.
 
         7. **Empty Results**: If your deployment targets result in no stack instances being created (e.g., targeting an empty folder), the `stack_instances` attribute will be an empty list. This is expected behavior and does not indicate an error.
-
-        ## Import
-
-        ROS Stack Instances cannot be imported.
 
 
         :param str resource_name: The name of the resource.
@@ -651,9 +643,9 @@ class StackInstances(pulumi.CustomResource):
         :param pulumi.Input[Union['StackInstancesOperationPreferencesArgs', 'StackInstancesOperationPreferencesArgsDict', 'outputs.StackInstancesOperationPreferences']] operation_preferences: Configuration block defining preferences for how the operation is performed across multiple accounts and regions. See `operation_preferences` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StackInstancesParameterOverrideArgs', 'StackInstancesParameterOverrideArgsDict', 'outputs.StackInstancesParameterOverride']]]] parameter_overrides: A set of parameters to override in the stack instances. See `parameter_overrides` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] region_ids: List of target region IDs where stack instances will be deployed. You can specify 1 to 20 regions. This parameter cannot be modified after creation. Example: `["cn-beijing", "cn-shanghai"]`.
-        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        :param pulumi.Input[_builtins.str] stack_group_name: The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         :param pulumi.Input[Sequence[pulumi.Input[Union['StackInstancesStackInstanceArgs', 'StackInstancesStackInstanceArgsDict', 'outputs.StackInstancesStackInstance']]]] stack_instances: A list of stack instances with their latest operation tracking information. See `stack_instances` below.
-        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        :param pulumi.Input[_builtins.int] timeout_in_minutes: The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -770,7 +762,7 @@ class StackInstances(pulumi.CustomResource):
     @pulumi.getter(name="stackGroupName")
     def stack_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         """
         return pulumi.get(self, "stack_group_name")
 
@@ -786,7 +778,7 @@ class StackInstances(pulumi.CustomResource):
     @pulumi.getter(name="timeoutInMinutes")
     def timeout_in_minutes(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         """
         return pulumi.get(self, "timeout_in_minutes")
 

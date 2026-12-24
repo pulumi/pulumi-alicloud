@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        /// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `True` and `False`.
         /// </summary>
         [Output("enabled")]
         public Output<bool> Enabled { get; private set; } = null!;
@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        /// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `True` and `False`.
         /// </summary>
         [Input("enabled", required: true)]
         public Input<bool> Enabled { get; set; } = null!;
@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+        /// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `True` and `False`.
         /// </summary>
         [Input("enabled")]
         public Input<bool>? Enabled { get; set; }

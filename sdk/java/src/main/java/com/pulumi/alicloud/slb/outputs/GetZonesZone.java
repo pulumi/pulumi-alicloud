@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return ID of the zone. It is same as `masterZoneId`.
+     * @return (String) ID of the zone. It is same as `masterZoneId`.
      * 
      */
     private String id;
@@ -28,7 +28,7 @@ public final class GetZonesZone {
      */
     private String slaveZoneId;
     /**
-     * @return (Deprecated from 1.157.0) A list of slb slave zone ids in which the slb master zone.
+     * @return (Deprecated from 1.157.0, List) A list of slb slave zone ids in which the slb master zone.
      * It has been deprecated from v1.157.0 and use `slaveZoneId` instead.
      * 
      * @deprecated the attribute slbSlaveZoneIds has been deprecated from version 1.157.0 and use slaveZoneId instead.
@@ -44,7 +44,7 @@ public final class GetZonesZone {
 
     private GetZonesZone() {}
     /**
-     * @return ID of the zone. It is same as `masterZoneId`.
+     * @return (String) ID of the zone. It is same as `masterZoneId`.
      * 
      */
     public String id() {
@@ -65,7 +65,7 @@ public final class GetZonesZone {
         return this.slaveZoneId;
     }
     /**
-     * @return (Deprecated from 1.157.0) A list of slb slave zone ids in which the slb master zone.
+     * @return (Deprecated from 1.157.0, List) A list of slb slave zone ids in which the slb master zone.
      * It has been deprecated from v1.157.0 and use `slaveZoneId` instead.
      * 
      * @deprecated the attribute slbSlaveZoneIds has been deprecated from version 1.157.0 and use slaveZoneId instead.

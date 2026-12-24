@@ -30,8 +30,8 @@ class AttachmentArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group of a scaling configuration.
-        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
-        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
+        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
         :param pulumi.Input[_builtins.bool] lifecycle_hook: Specifies whether to trigger a lifecycle hook for the scaling group to which instances are being added.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] load_balancer_weights: The weight of ECS instance N or elastic container instance N as a backend server of the associated Server Load Balancer (SLB) instance. Valid values of N: 1 to 20. Valid values of this parameter: 1 to 100.
                
@@ -84,7 +84,7 @@ class AttachmentArgs:
     @pulumi.getter
     def entrusted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+        Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
         """
         return pulumi.get(self, "entrusted")
 
@@ -96,7 +96,7 @@ class AttachmentArgs:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -151,8 +151,8 @@ class _AttachmentState:
         """
         Input properties used for looking up and filtering Attachment resources.
 
-        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
-        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
+        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
         :param pulumi.Input[_builtins.bool] lifecycle_hook: Specifies whether to trigger a lifecycle hook for the scaling group to which instances are being added.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] load_balancer_weights: The weight of ECS instance N or elastic container instance N as a backend server of the associated Server Load Balancer (SLB) instance. Valid values of N: 1 to 20. Valid values of this parameter: 1 to 100.
@@ -185,7 +185,7 @@ class _AttachmentState:
     @pulumi.getter
     def entrusted(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+        Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
         """
         return pulumi.get(self, "entrusted")
 
@@ -197,7 +197,7 @@ class _AttachmentState:
     @pulumi.getter
     def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
         """
         return pulumi.get(self, "force")
 
@@ -378,8 +378,8 @@ class Attachment(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
-        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
+        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
         :param pulumi.Input[_builtins.bool] lifecycle_hook: Specifies whether to trigger a lifecycle hook for the scaling group to which instances are being added.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] load_balancer_weights: The weight of ECS instance N or elastic container instance N as a backend server of the associated Server Load Balancer (SLB) instance. Valid values of N: 1 to 20. Valid values of this parameter: 1 to 100.
@@ -563,8 +563,8 @@ class Attachment(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
-        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        :param pulumi.Input[_builtins.bool] entrusted: Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
+        :param pulumi.Input[_builtins.bool] force: Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: ID of the ECS instance to be attached to the scaling group. You can input up to 20 IDs.
         :param pulumi.Input[_builtins.bool] lifecycle_hook: Specifies whether to trigger a lifecycle hook for the scaling group to which instances are being added.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.int]]] load_balancer_weights: The weight of ECS instance N or elastic container instance N as a backend server of the associated Server Load Balancer (SLB) instance. Valid values of N: 1 to 20. Valid values of this parameter: 1 to 100.
@@ -614,7 +614,7 @@ class Attachment(pulumi.CustomResource):
     @pulumi.getter
     def entrusted(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+        Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
         """
         return pulumi.get(self, "entrusted")
 
@@ -622,7 +622,7 @@ class Attachment(pulumi.CustomResource):
     @pulumi.getter
     def force(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+        Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
         """
         return pulumi.get(self, "force")
 

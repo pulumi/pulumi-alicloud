@@ -13,31 +13,31 @@ namespace Pulumi.AliCloud.Ots.Inputs
     public sealed class TunnelChannelGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The id of the channel.
+        /// (String) The id of the channel.
         /// </summary>
         [Input("channelId")]
         public Input<string>? ChannelId { get; set; }
 
         /// <summary>
-        /// The latest consumption time of the channel, unix time in nanosecond.
+        /// (Int) The latest consumption time of the channel, unix time in nanosecond.
         /// </summary>
         [Input("channelRpo")]
         public Input<int>? ChannelRpo { get; set; }
 
         /// <summary>
-        /// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        /// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
         /// </summary>
         [Input("channelStatus")]
         public Input<string>? ChannelStatus { get; set; }
 
         /// <summary>
-        /// The type of the channel, valid values: `BaseData`, `Stream`.
+        /// (String) The type of the channel, valid values: `BaseData`, `Stream`.
         /// </summary>
         [Input("channelType")]
         public Input<string>? ChannelType { get; set; }
 
         /// <summary>
-        /// The client id of the channel.
+        /// (String) The client id of the channel.
         /// </summary>
         [Input("clientId")]
         public Input<string>? ClientId { get; set; }

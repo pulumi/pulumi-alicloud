@@ -13,7 +13,7 @@ import (
 
 // This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0+.
 //
 // ## Example Usage
 //
@@ -62,7 +62,8 @@ type GetChildInstanceRouteEntryToAttachmentsArgs struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// ServiceType
+	// The route hosting type. Supported values:
+	// - `TR`: The route is hosted by a transit router.
 	ServiceType *string `pulumi:"serviceType"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
@@ -70,20 +71,20 @@ type GetChildInstanceRouteEntryToAttachmentsArgs struct {
 
 // A collection of values returned by getChildInstanceRouteEntryToAttachments.
 type GetChildInstanceRouteEntryToAttachmentsResult struct {
-	// A list of Child Instance Route Entry To Attachment Entries. Each element contains the following attributes:
+	// A list of Child Instance Route Entry To Attachment Entries.
 	Attachments []GetChildInstanceRouteEntryToAttachmentsAttachment `pulumi:"attachments"`
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId *string `pulumi:"cenId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ChildInstanceRouteTableId string `pulumi:"childInstanceRouteTableId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+	// (List) Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ServiceType
+	// (String) ServiceType
 	ServiceType *string `pulumi:"serviceType"`
-	// TransitRouterAttachmentId
+	// (String) TransitRouterAttachmentId
 	TransitRouterAttachmentId string `pulumi:"transitRouterAttachmentId"`
 }
 
@@ -102,7 +103,8 @@ type GetChildInstanceRouteEntryToAttachmentsOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// ServiceType
+	// The route hosting type. Supported values:
+	// - `TR`: The route is hosted by a transit router.
 	ServiceType pulumi.StringPtrInput `pulumi:"serviceType"`
 	// TransitRouterAttachmentId
 	TransitRouterAttachmentId pulumi.StringInput `pulumi:"transitRouterAttachmentId"`
@@ -127,19 +129,19 @@ func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) ToGetChildInstanceR
 	return o
 }
 
-// A list of Child Instance Route Entry To Attachment Entries. Each element contains the following attributes:
+// A list of Child Instance Route Entry To Attachment Entries.
 func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) Attachments() GetChildInstanceRouteEntryToAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) []GetChildInstanceRouteEntryToAttachmentsAttachment {
 		return v.Attachments
 	}).(GetChildInstanceRouteEntryToAttachmentsAttachmentArrayOutput)
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) *string { return v.CenId }).(pulumi.StringPtrOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) ChildInstanceRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) string { return v.ChildInstanceRouteTableId }).(pulumi.StringOutput)
 }
@@ -149,7 +151,7 @@ func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) Id() pulumi.StringO
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+// (List) Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
 func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -158,12 +160,12 @@ func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) OutputFile() pulumi
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ServiceType
+// (String) ServiceType
 func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) ServiceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) *string { return v.ServiceType }).(pulumi.StringPtrOutput)
 }
 
-// TransitRouterAttachmentId
+// (String) TransitRouterAttachmentId
 func (o GetChildInstanceRouteEntryToAttachmentsResultOutput) TransitRouterAttachmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChildInstanceRouteEntryToAttachmentsResult) string { return v.TransitRouterAttachmentId }).(pulumi.StringOutput)
 }

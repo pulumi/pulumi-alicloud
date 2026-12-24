@@ -125,21 +125,21 @@ type GetRouterVbrChildInstancesArgs struct {
 
 // A collection of values returned by getRouterVbrChildInstances.
 type GetRouterVbrChildInstancesResult struct {
-	// The ID of the virtual border router instance.
+	// (String) The ID of the virtual border router instance.
 	ChildInstanceId *string `pulumi:"childInstanceId"`
-	// The region of the child instance.
+	// (String) The region of the child instance.
 	ChildInstanceRegionId *string `pulumi:"childInstanceRegionId"`
-	// The type of the child instance.
+	// (String) The type of the child instance.
 	ChildInstanceType *string `pulumi:"childInstanceType"`
-	// The ID of the Express Connect Router instance.
+	// (String) The ID of the Express Connect Router instance.
 	EcrId string `pulumi:"ecrId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Vbr Child Instances. Each element contains the following attributes:
+	// A list of Vbr Child Instances.
 	Instances  []GetRouterVbrChildInstancesInstance `pulumi:"instances"`
 	OutputFile *string                              `pulumi:"outputFile"`
-	// The deployment status of the associated instance.
+	// (String) The deployment status of the associated instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -185,22 +185,22 @@ func (o GetRouterVbrChildInstancesResultOutput) ToGetRouterVbrChildInstancesResu
 	return o
 }
 
-// The ID of the virtual border router instance.
+// (String) The ID of the virtual border router instance.
 func (o GetRouterVbrChildInstancesResultOutput) ChildInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) *string { return v.ChildInstanceId }).(pulumi.StringPtrOutput)
 }
 
-// The region of the child instance.
+// (String) The region of the child instance.
 func (o GetRouterVbrChildInstancesResultOutput) ChildInstanceRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) *string { return v.ChildInstanceRegionId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the child instance.
+// (String) The type of the child instance.
 func (o GetRouterVbrChildInstancesResultOutput) ChildInstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) *string { return v.ChildInstanceType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Express Connect Router instance.
+// (String) The ID of the Express Connect Router instance.
 func (o GetRouterVbrChildInstancesResultOutput) EcrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) string { return v.EcrId }).(pulumi.StringOutput)
 }
@@ -214,7 +214,7 @@ func (o GetRouterVbrChildInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Vbr Child Instances. Each element contains the following attributes:
+// A list of Vbr Child Instances.
 func (o GetRouterVbrChildInstancesResultOutput) Instances() GetRouterVbrChildInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) []GetRouterVbrChildInstancesInstance { return v.Instances }).(GetRouterVbrChildInstancesInstanceArrayOutput)
 }
@@ -223,7 +223,7 @@ func (o GetRouterVbrChildInstancesResultOutput) OutputFile() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The deployment status of the associated instance.
+// (String) The deployment status of the associated instance.
 func (o GetRouterVbrChildInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouterVbrChildInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

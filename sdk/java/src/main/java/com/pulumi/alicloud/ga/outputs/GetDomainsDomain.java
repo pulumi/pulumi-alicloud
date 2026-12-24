@@ -16,12 +16,12 @@ public final class GetDomainsDomain {
      */
     private String acceleratorId;
     /**
-     * @return The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+     * @return The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      * 
      */
     private String domain;
     /**
-     * @return The ID of the Ga Domain.
+     * @return (String) The ID of the Ga Domain.
      * 
      */
     private String id;
@@ -40,14 +40,14 @@ public final class GetDomainsDomain {
         return this.acceleratorId;
     }
     /**
-     * @return The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+     * @return The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return The ID of the Ga Domain.
+     * @return (String) The ID of the Ga Domain.
      * 
      */
     public String id() {

@@ -59,16 +59,16 @@ export interface GetNotificationsResult {
      */
     readonly id: string;
     /**
-     * A list of notification ids.
+     * (List) A list of notification ids.
      */
     readonly ids?: string[];
     /**
-     * A list of notifications. Each element contains the following attributes:
+     * A list of notifications.
      */
     readonly notifications: outputs.ess.GetNotificationsNotification[];
     readonly outputFile?: string;
     /**
-     * ID of the scaling group.
+     * (String) ID of the scaling group.
      */
     readonly scalingGroupId: string;
 }

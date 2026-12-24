@@ -862,7 +862,7 @@ type ReportTemplateReportScope struct {
 	// - CompliancePackId
 	// - RuleId
 	Key *string `pulumi:"key"`
-	// The matching logic. Currently, only In is supported.
+	// The matching logic. Currently, only In is supported. Valid values: `In`.
 	MatchType *string `pulumi:"matchType"`
 	// The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
 	Value *string `pulumi:"value"`
@@ -885,7 +885,7 @@ type ReportTemplateReportScopeArgs struct {
 	// - CompliancePackId
 	// - RuleId
 	Key pulumi.StringPtrInput `pulumi:"key"`
-	// The matching logic. Currently, only In is supported.
+	// The matching logic. Currently, only In is supported. Valid values: `In`.
 	MatchType pulumi.StringPtrInput `pulumi:"matchType"`
 	// The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
 	Value pulumi.StringPtrInput `pulumi:"value"`
@@ -950,7 +950,7 @@ func (o ReportTemplateReportScopeOutput) Key() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReportTemplateReportScope) *string { return v.Key }).(pulumi.StringPtrOutput)
 }
 
-// The matching logic. Currently, only In is supported.
+// The matching logic. Currently, only In is supported. Valid values: `In`.
 func (o ReportTemplateReportScopeOutput) MatchType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ReportTemplateReportScope) *string { return v.MatchType }).(pulumi.StringPtrOutput)
 }
@@ -981,9 +981,9 @@ func (o ReportTemplateReportScopeArrayOutput) Index(i pulumi.IntInput) ReportTem
 }
 
 type RuleCompliance struct {
-	// The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+	// (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
 	ComplianceType *string `pulumi:"complianceType"`
-	// The count of compliance.
+	// (Int) The count of compliance.
 	Count *int `pulumi:"count"`
 }
 
@@ -999,9 +999,9 @@ type RuleComplianceInput interface {
 }
 
 type RuleComplianceArgs struct {
-	// The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+	// (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
 	ComplianceType pulumi.StringPtrInput `pulumi:"complianceType"`
-	// The count of compliance.
+	// (Int) The count of compliance.
 	Count pulumi.IntPtrInput `pulumi:"count"`
 }
 
@@ -1017,45 +1017,29 @@ func (i RuleComplianceArgs) ToRuleComplianceOutputWithContext(ctx context.Contex
 	return pulumi.ToOutputWithContext(ctx, i).(RuleComplianceOutput)
 }
 
-func (i RuleComplianceArgs) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
-	return i.ToRuleCompliancePtrOutputWithContext(context.Background())
-}
-
-func (i RuleComplianceArgs) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(RuleComplianceOutput).ToRuleCompliancePtrOutputWithContext(ctx)
-}
-
-// RuleCompliancePtrInput is an input type that accepts RuleComplianceArgs, RuleCompliancePtr and RuleCompliancePtrOutput values.
-// You can construct a concrete instance of `RuleCompliancePtrInput` via:
+// RuleComplianceArrayInput is an input type that accepts RuleComplianceArray and RuleComplianceArrayOutput values.
+// You can construct a concrete instance of `RuleComplianceArrayInput` via:
 //
-//	        RuleComplianceArgs{...}
-//
-//	or:
-//
-//	        nil
-type RuleCompliancePtrInput interface {
+//	RuleComplianceArray{ RuleComplianceArgs{...} }
+type RuleComplianceArrayInput interface {
 	pulumi.Input
 
-	ToRuleCompliancePtrOutput() RuleCompliancePtrOutput
-	ToRuleCompliancePtrOutputWithContext(context.Context) RuleCompliancePtrOutput
+	ToRuleComplianceArrayOutput() RuleComplianceArrayOutput
+	ToRuleComplianceArrayOutputWithContext(context.Context) RuleComplianceArrayOutput
 }
 
-type ruleCompliancePtrType RuleComplianceArgs
+type RuleComplianceArray []RuleComplianceInput
 
-func RuleCompliancePtr(v *RuleComplianceArgs) RuleCompliancePtrInput {
-	return (*ruleCompliancePtrType)(v)
+func (RuleComplianceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleCompliance)(nil)).Elem()
 }
 
-func (*ruleCompliancePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**RuleCompliance)(nil)).Elem()
+func (i RuleComplianceArray) ToRuleComplianceArrayOutput() RuleComplianceArrayOutput {
+	return i.ToRuleComplianceArrayOutputWithContext(context.Background())
 }
 
-func (i *ruleCompliancePtrType) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
-	return i.ToRuleCompliancePtrOutputWithContext(context.Background())
-}
-
-func (i *ruleCompliancePtrType) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(RuleCompliancePtrOutput)
+func (i RuleComplianceArray) ToRuleComplianceArrayOutputWithContext(ctx context.Context) RuleComplianceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(RuleComplianceArrayOutput)
 }
 
 type RuleComplianceOutput struct{ *pulumi.OutputState }
@@ -1072,86 +1056,52 @@ func (o RuleComplianceOutput) ToRuleComplianceOutputWithContext(ctx context.Cont
 	return o
 }
 
-func (o RuleComplianceOutput) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
-	return o.ToRuleCompliancePtrOutputWithContext(context.Background())
-}
-
-func (o RuleComplianceOutput) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v RuleCompliance) *RuleCompliance {
-		return &v
-	}).(RuleCompliancePtrOutput)
-}
-
-// The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+// (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
 func (o RuleComplianceOutput) ComplianceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RuleCompliance) *string { return v.ComplianceType }).(pulumi.StringPtrOutput)
 }
 
-// The count of compliance.
+// (Int) The count of compliance.
 func (o RuleComplianceOutput) Count() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v RuleCompliance) *int { return v.Count }).(pulumi.IntPtrOutput)
 }
 
-type RuleCompliancePtrOutput struct{ *pulumi.OutputState }
+type RuleComplianceArrayOutput struct{ *pulumi.OutputState }
 
-func (RuleCompliancePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**RuleCompliance)(nil)).Elem()
+func (RuleComplianceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]RuleCompliance)(nil)).Elem()
 }
 
-func (o RuleCompliancePtrOutput) ToRuleCompliancePtrOutput() RuleCompliancePtrOutput {
+func (o RuleComplianceArrayOutput) ToRuleComplianceArrayOutput() RuleComplianceArrayOutput {
 	return o
 }
 
-func (o RuleCompliancePtrOutput) ToRuleCompliancePtrOutputWithContext(ctx context.Context) RuleCompliancePtrOutput {
+func (o RuleComplianceArrayOutput) ToRuleComplianceArrayOutputWithContext(ctx context.Context) RuleComplianceArrayOutput {
 	return o
 }
 
-func (o RuleCompliancePtrOutput) Elem() RuleComplianceOutput {
-	return o.ApplyT(func(v *RuleCompliance) RuleCompliance {
-		if v != nil {
-			return *v
-		}
-		var ret RuleCompliance
-		return ret
+func (o RuleComplianceArrayOutput) Index(i pulumi.IntInput) RuleComplianceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) RuleCompliance {
+		return vs[0].([]RuleCompliance)[vs[1].(int)]
 	}).(RuleComplianceOutput)
 }
 
-// The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
-func (o RuleCompliancePtrOutput) ComplianceType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *RuleCompliance) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ComplianceType
-	}).(pulumi.StringPtrOutput)
-}
-
-// The count of compliance.
-func (o RuleCompliancePtrOutput) Count() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *RuleCompliance) *int {
-		if v == nil {
-			return nil
-		}
-		return v.Count
-	}).(pulumi.IntPtrOutput)
-}
-
 type GetAggregateCompliancePacksPack struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId string `pulumi:"accountId"`
-	// The Aggregate Compliance Package Name.
+	// (String) The Aggregate Compliance Package Name.
 	AggregateCompliancePackName string `pulumi:"aggregateCompliancePackName"`
-	// The Aggregate Compliance Package Id.
+	// (String) The Aggregate Compliance Package Id.
 	AggregatorCompliancePackId string `pulumi:"aggregatorCompliancePackId"`
-	// The template ID of the Compliance Package.
+	// (String) The template ID of the Compliance Package.
 	CompliancePackTemplateId string `pulumi:"compliancePackTemplateId"`
 	// A list of The Aggregate Compliance Package Rules.
 	ConfigRules []GetAggregateCompliancePacksPackConfigRule `pulumi:"configRules"`
-	// The description of aggregate compliance pack.
+	// (String) The description of aggregate compliance pack.
 	Description string `pulumi:"description"`
-	// The ID of the Aggregate Compliance Pack.
+	// (String) The ID of the Aggregate Compliance Pack.
 	Id string `pulumi:"id"`
-	// The Risk Level.
+	// (Int) The Risk Level.
 	RiskLevel int `pulumi:"riskLevel"`
 	// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
 	Status string `pulumi:"status"`
@@ -1169,21 +1119,21 @@ type GetAggregateCompliancePacksPackInput interface {
 }
 
 type GetAggregateCompliancePacksPackArgs struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The Aggregate Compliance Package Name.
+	// (String) The Aggregate Compliance Package Name.
 	AggregateCompliancePackName pulumi.StringInput `pulumi:"aggregateCompliancePackName"`
-	// The Aggregate Compliance Package Id.
+	// (String) The Aggregate Compliance Package Id.
 	AggregatorCompliancePackId pulumi.StringInput `pulumi:"aggregatorCompliancePackId"`
-	// The template ID of the Compliance Package.
+	// (String) The template ID of the Compliance Package.
 	CompliancePackTemplateId pulumi.StringInput `pulumi:"compliancePackTemplateId"`
 	// A list of The Aggregate Compliance Package Rules.
 	ConfigRules GetAggregateCompliancePacksPackConfigRuleArrayInput `pulumi:"configRules"`
-	// The description of aggregate compliance pack.
+	// (String) The description of aggregate compliance pack.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Aggregate Compliance Pack.
+	// (String) The ID of the Aggregate Compliance Pack.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Risk Level.
+	// (Int) The Risk Level.
 	RiskLevel pulumi.IntInput `pulumi:"riskLevel"`
 	// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -1240,22 +1190,22 @@ func (o GetAggregateCompliancePacksPackOutput) ToGetAggregateCompliancePacksPack
 	return o
 }
 
-// The Aliyun User Id.
+// (String) The Aliyun User Id.
 func (o GetAggregateCompliancePacksPackOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPack) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The Aggregate Compliance Package Name.
+// (String) The Aggregate Compliance Package Name.
 func (o GetAggregateCompliancePacksPackOutput) AggregateCompliancePackName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPack) string { return v.AggregateCompliancePackName }).(pulumi.StringOutput)
 }
 
-// The Aggregate Compliance Package Id.
+// (String) The Aggregate Compliance Package Id.
 func (o GetAggregateCompliancePacksPackOutput) AggregatorCompliancePackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPack) string { return v.AggregatorCompliancePackId }).(pulumi.StringOutput)
 }
 
-// The template ID of the Compliance Package.
+// (String) The template ID of the Compliance Package.
 func (o GetAggregateCompliancePacksPackOutput) CompliancePackTemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPack) string { return v.CompliancePackTemplateId }).(pulumi.StringOutput)
 }
@@ -1267,17 +1217,17 @@ func (o GetAggregateCompliancePacksPackOutput) ConfigRules() GetAggregateComplia
 	}).(GetAggregateCompliancePacksPackConfigRuleArrayOutput)
 }
 
-// The description of aggregate compliance pack.
+// (String) The description of aggregate compliance pack.
 func (o GetAggregateCompliancePacksPackOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPack) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Aggregate Compliance Pack.
+// (String) The ID of the Aggregate Compliance Pack.
 func (o GetAggregateCompliancePacksPackOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPack) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Risk Level.
+// (Int) The Risk Level.
 func (o GetAggregateCompliancePacksPackOutput) RiskLevel() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPack) int { return v.RiskLevel }).(pulumi.IntOutput)
 }
@@ -1308,11 +1258,11 @@ func (o GetAggregateCompliancePacksPackArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetAggregateCompliancePacksPackConfigRule struct {
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId string `pulumi:"configRuleId"`
 	// A list of parameter rules.
 	ConfigRuleParameters []GetAggregateCompliancePacksPackConfigRuleConfigRuleParameter `pulumi:"configRuleParameters"`
-	// Managed Rule Identifier.
+	// (String) Managed Rule Identifier.
 	ManagedRuleIdentifier string `pulumi:"managedRuleIdentifier"`
 }
 
@@ -1328,11 +1278,11 @@ type GetAggregateCompliancePacksPackConfigRuleInput interface {
 }
 
 type GetAggregateCompliancePacksPackConfigRuleArgs struct {
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId pulumi.StringInput `pulumi:"configRuleId"`
 	// A list of parameter rules.
 	ConfigRuleParameters GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterArrayInput `pulumi:"configRuleParameters"`
-	// Managed Rule Identifier.
+	// (String) Managed Rule Identifier.
 	ManagedRuleIdentifier pulumi.StringInput `pulumi:"managedRuleIdentifier"`
 }
 
@@ -1387,7 +1337,7 @@ func (o GetAggregateCompliancePacksPackConfigRuleOutput) ToGetAggregateComplianc
 	return o
 }
 
-// The ID of the rule.
+// (String) The ID of the rule.
 func (o GetAggregateCompliancePacksPackConfigRuleOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPackConfigRule) string { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
@@ -1399,7 +1349,7 @@ func (o GetAggregateCompliancePacksPackConfigRuleOutput) ConfigRuleParameters() 
 	}).(GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterArrayOutput)
 }
 
-// Managed Rule Identifier.
+// (String) Managed Rule Identifier.
 func (o GetAggregateCompliancePacksPackConfigRuleOutput) ManagedRuleIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPackConfigRule) string { return v.ManagedRuleIdentifier }).(pulumi.StringOutput)
 }
@@ -1425,11 +1375,11 @@ func (o GetAggregateCompliancePacksPackConfigRuleArrayOutput) Index(i pulumi.Int
 }
 
 type GetAggregateCompliancePacksPackConfigRuleConfigRuleParameter struct {
-	// The Parameter Name.
+	// (String) The Parameter Name.
 	ParameterName string `pulumi:"parameterName"`
-	// The Parameter Value.
+	// (String) The Parameter Value.
 	ParameterValue string `pulumi:"parameterValue"`
-	// Required.
+	// (Bool) Required.
 	Required bool `pulumi:"required"`
 }
 
@@ -1445,11 +1395,11 @@ type GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterInput interface
 }
 
 type GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterArgs struct {
-	// The Parameter Name.
+	// (String) The Parameter Name.
 	ParameterName pulumi.StringInput `pulumi:"parameterName"`
-	// The Parameter Value.
+	// (String) The Parameter Value.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
-	// Required.
+	// (Bool) Required.
 	Required pulumi.BoolInput `pulumi:"required"`
 }
 
@@ -1504,17 +1454,17 @@ func (o GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterOutput) ToGe
 	return o
 }
 
-// The Parameter Name.
+// (String) The Parameter Name.
 func (o GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterOutput) ParameterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPackConfigRuleConfigRuleParameter) string { return v.ParameterName }).(pulumi.StringOutput)
 }
 
-// The Parameter Value.
+// (String) The Parameter Value.
 func (o GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPackConfigRuleConfigRuleParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
 
-// Required.
+// (Bool) Required.
 func (o GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterOutput) Required() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAggregateCompliancePacksPackConfigRuleConfigRuleParameter) bool { return v.Required }).(pulumi.BoolOutput)
 }
@@ -1540,53 +1490,53 @@ func (o GetAggregateCompliancePacksPackConfigRuleConfigRuleParameterArrayOutput)
 }
 
 type GetAggregateConfigRulesRule struct {
-	// The Aliyun User ID.
+	// (String) The Aliyun User ID.
 	AccountId string `pulumi:"accountId"`
 	// The config rule name.
 	AggregateConfigRuleName string `pulumi:"aggregateConfigRuleName"`
 	// The ID of aggregator.
 	AggregatorId string `pulumi:"aggregatorId"`
-	// The ID of Compliance Package.
+	// (String) The ID of Compliance Package.
 	CompliancePackId string `pulumi:"compliancePackId"`
 	// The Compliance information.
 	Compliances []GetAggregateConfigRulesRuleCompliance `pulumi:"compliances"`
-	// The config rule arn.
+	// (String) The config rule arn.
 	ConfigRuleArn string `pulumi:"configRuleArn"`
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId string `pulumi:"configRuleId"`
-	// The trigger types of config rules.
+	// (String) The trigger types of config rules.
 	ConfigRuleTriggerTypes string `pulumi:"configRuleTriggerTypes"`
-	// The description of the rule.
+	// (String) The description of the rule.
 	Description string `pulumi:"description"`
-	// Event source of the Config Rule.
+	// (String) Event source of the Config Rule.
 	EventSource string `pulumi:"eventSource"`
-	// The id of the resources to be evaluated against the rule.
+	// (String) The id of the resources to be evaluated against the rule.
 	ExcludeResourceIdsScope string `pulumi:"excludeResourceIdsScope"`
-	// The ID of the Aggregate Config Rule.
+	// (String) The ID of the Aggregate Config Rule.
 	Id string `pulumi:"id"`
-	// The settings of the input parameters for the rule.
+	// (Map) The settings of the input parameters for the rule.
 	InputParameters map[string]string `pulumi:"inputParameters"`
-	// The frequency of the compliance evaluations.
+	// (String) The frequency of the compliance evaluations.
 	MaximumExecutionFrequency string `pulumi:"maximumExecutionFrequency"`
-	// The timestamp when the rule was last modified.
+	// (String) The timestamp when the rule was last modified.
 	ModifiedTimestamp string `pulumi:"modifiedTimestamp"`
-	// The scope of resource region ids.
+	// (String) The scope of resource region ids.
 	RegionIdsScope string `pulumi:"regionIdsScope"`
-	// The scope of resource group ids.
+	// (String) The scope of resource group ids.
 	ResourceGroupIdsScope string `pulumi:"resourceGroupIdsScope"`
-	// The types of resources evaluated by the rule.
+	// (List) The types of resources evaluated by the rule.
 	ResourceTypesScopes []string `pulumi:"resourceTypesScopes"`
-	// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+	// The risk level. Supported values:
 	RiskLevel int `pulumi:"riskLevel"`
-	// The identifier of the managed rule or the arn of the custom function.
+	// (String) The identifier of the managed rule or the arn of the custom function.
 	SourceIdentifier string `pulumi:"sourceIdentifier"`
-	// The source owner of the Config Rule.
+	// (String) The source owner of the Config Rule.
 	SourceOwner string `pulumi:"sourceOwner"`
 	// The state of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
 	Status string `pulumi:"status"`
-	// The scope of tay key.
+	// (String) The scope of tay key.
 	TagKeyScope string `pulumi:"tagKeyScope"`
-	// The scope of tay value.
+	// (String) The scope of tay value.
 	TagValueScope string `pulumi:"tagValueScope"`
 }
 
@@ -1602,53 +1552,53 @@ type GetAggregateConfigRulesRuleInput interface {
 }
 
 type GetAggregateConfigRulesRuleArgs struct {
-	// The Aliyun User ID.
+	// (String) The Aliyun User ID.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
 	// The config rule name.
 	AggregateConfigRuleName pulumi.StringInput `pulumi:"aggregateConfigRuleName"`
 	// The ID of aggregator.
 	AggregatorId pulumi.StringInput `pulumi:"aggregatorId"`
-	// The ID of Compliance Package.
+	// (String) The ID of Compliance Package.
 	CompliancePackId pulumi.StringInput `pulumi:"compliancePackId"`
 	// The Compliance information.
 	Compliances GetAggregateConfigRulesRuleComplianceArrayInput `pulumi:"compliances"`
-	// The config rule arn.
+	// (String) The config rule arn.
 	ConfigRuleArn pulumi.StringInput `pulumi:"configRuleArn"`
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId pulumi.StringInput `pulumi:"configRuleId"`
-	// The trigger types of config rules.
+	// (String) The trigger types of config rules.
 	ConfigRuleTriggerTypes pulumi.StringInput `pulumi:"configRuleTriggerTypes"`
-	// The description of the rule.
+	// (String) The description of the rule.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Event source of the Config Rule.
+	// (String) Event source of the Config Rule.
 	EventSource pulumi.StringInput `pulumi:"eventSource"`
-	// The id of the resources to be evaluated against the rule.
+	// (String) The id of the resources to be evaluated against the rule.
 	ExcludeResourceIdsScope pulumi.StringInput `pulumi:"excludeResourceIdsScope"`
-	// The ID of the Aggregate Config Rule.
+	// (String) The ID of the Aggregate Config Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The settings of the input parameters for the rule.
+	// (Map) The settings of the input parameters for the rule.
 	InputParameters pulumi.StringMapInput `pulumi:"inputParameters"`
-	// The frequency of the compliance evaluations.
+	// (String) The frequency of the compliance evaluations.
 	MaximumExecutionFrequency pulumi.StringInput `pulumi:"maximumExecutionFrequency"`
-	// The timestamp when the rule was last modified.
+	// (String) The timestamp when the rule was last modified.
 	ModifiedTimestamp pulumi.StringInput `pulumi:"modifiedTimestamp"`
-	// The scope of resource region ids.
+	// (String) The scope of resource region ids.
 	RegionIdsScope pulumi.StringInput `pulumi:"regionIdsScope"`
-	// The scope of resource group ids.
+	// (String) The scope of resource group ids.
 	ResourceGroupIdsScope pulumi.StringInput `pulumi:"resourceGroupIdsScope"`
-	// The types of resources evaluated by the rule.
+	// (List) The types of resources evaluated by the rule.
 	ResourceTypesScopes pulumi.StringArrayInput `pulumi:"resourceTypesScopes"`
-	// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+	// The risk level. Supported values:
 	RiskLevel pulumi.IntInput `pulumi:"riskLevel"`
-	// The identifier of the managed rule or the arn of the custom function.
+	// (String) The identifier of the managed rule or the arn of the custom function.
 	SourceIdentifier pulumi.StringInput `pulumi:"sourceIdentifier"`
-	// The source owner of the Config Rule.
+	// (String) The source owner of the Config Rule.
 	SourceOwner pulumi.StringInput `pulumi:"sourceOwner"`
 	// The state of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The scope of tay key.
+	// (String) The scope of tay key.
 	TagKeyScope pulumi.StringInput `pulumi:"tagKeyScope"`
-	// The scope of tay value.
+	// (String) The scope of tay value.
 	TagValueScope pulumi.StringInput `pulumi:"tagValueScope"`
 }
 
@@ -1703,7 +1653,7 @@ func (o GetAggregateConfigRulesRuleOutput) ToGetAggregateConfigRulesRuleOutputWi
 	return o
 }
 
-// The Aliyun User ID.
+// (String) The Aliyun User ID.
 func (o GetAggregateConfigRulesRuleOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.AccountId }).(pulumi.StringOutput)
 }
@@ -1718,7 +1668,7 @@ func (o GetAggregateConfigRulesRuleOutput) AggregatorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.AggregatorId }).(pulumi.StringOutput)
 }
 
-// The ID of Compliance Package.
+// (String) The ID of Compliance Package.
 func (o GetAggregateConfigRulesRuleOutput) CompliancePackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.CompliancePackId }).(pulumi.StringOutput)
 }
@@ -1728,82 +1678,82 @@ func (o GetAggregateConfigRulesRuleOutput) Compliances() GetAggregateConfigRules
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) []GetAggregateConfigRulesRuleCompliance { return v.Compliances }).(GetAggregateConfigRulesRuleComplianceArrayOutput)
 }
 
-// The config rule arn.
+// (String) The config rule arn.
 func (o GetAggregateConfigRulesRuleOutput) ConfigRuleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.ConfigRuleArn }).(pulumi.StringOutput)
 }
 
-// The ID of the rule.
+// (String) The ID of the rule.
 func (o GetAggregateConfigRulesRuleOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
 
-// The trigger types of config rules.
+// (String) The trigger types of config rules.
 func (o GetAggregateConfigRulesRuleOutput) ConfigRuleTriggerTypes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.ConfigRuleTriggerTypes }).(pulumi.StringOutput)
 }
 
-// The description of the rule.
+// (String) The description of the rule.
 func (o GetAggregateConfigRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Event source of the Config Rule.
+// (String) Event source of the Config Rule.
 func (o GetAggregateConfigRulesRuleOutput) EventSource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.EventSource }).(pulumi.StringOutput)
 }
 
-// The id of the resources to be evaluated against the rule.
+// (String) The id of the resources to be evaluated against the rule.
 func (o GetAggregateConfigRulesRuleOutput) ExcludeResourceIdsScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.ExcludeResourceIdsScope }).(pulumi.StringOutput)
 }
 
-// The ID of the Aggregate Config Rule.
+// (String) The ID of the Aggregate Config Rule.
 func (o GetAggregateConfigRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The settings of the input parameters for the rule.
+// (Map) The settings of the input parameters for the rule.
 func (o GetAggregateConfigRulesRuleOutput) InputParameters() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) map[string]string { return v.InputParameters }).(pulumi.StringMapOutput)
 }
 
-// The frequency of the compliance evaluations.
+// (String) The frequency of the compliance evaluations.
 func (o GetAggregateConfigRulesRuleOutput) MaximumExecutionFrequency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.MaximumExecutionFrequency }).(pulumi.StringOutput)
 }
 
-// The timestamp when the rule was last modified.
+// (String) The timestamp when the rule was last modified.
 func (o GetAggregateConfigRulesRuleOutput) ModifiedTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.ModifiedTimestamp }).(pulumi.StringOutput)
 }
 
-// The scope of resource region ids.
+// (String) The scope of resource region ids.
 func (o GetAggregateConfigRulesRuleOutput) RegionIdsScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.RegionIdsScope }).(pulumi.StringOutput)
 }
 
-// The scope of resource group ids.
+// (String) The scope of resource group ids.
 func (o GetAggregateConfigRulesRuleOutput) ResourceGroupIdsScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.ResourceGroupIdsScope }).(pulumi.StringOutput)
 }
 
-// The types of resources evaluated by the rule.
+// (List) The types of resources evaluated by the rule.
 func (o GetAggregateConfigRulesRuleOutput) ResourceTypesScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) []string { return v.ResourceTypesScopes }).(pulumi.StringArrayOutput)
 }
 
-// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+// The risk level. Supported values:
 func (o GetAggregateConfigRulesRuleOutput) RiskLevel() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) int { return v.RiskLevel }).(pulumi.IntOutput)
 }
 
-// The identifier of the managed rule or the arn of the custom function.
+// (String) The identifier of the managed rule or the arn of the custom function.
 func (o GetAggregateConfigRulesRuleOutput) SourceIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.SourceIdentifier }).(pulumi.StringOutput)
 }
 
-// The source owner of the Config Rule.
+// (String) The source owner of the Config Rule.
 func (o GetAggregateConfigRulesRuleOutput) SourceOwner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.SourceOwner }).(pulumi.StringOutput)
 }
@@ -1813,12 +1763,12 @@ func (o GetAggregateConfigRulesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The scope of tay key.
+// (String) The scope of tay key.
 func (o GetAggregateConfigRulesRuleOutput) TagKeyScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.TagKeyScope }).(pulumi.StringOutput)
 }
 
-// The scope of tay value.
+// (String) The scope of tay value.
 func (o GetAggregateConfigRulesRuleOutput) TagValueScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRule) string { return v.TagValueScope }).(pulumi.StringOutput)
 }
@@ -1844,9 +1794,9 @@ func (o GetAggregateConfigRulesRuleArrayOutput) Index(i pulumi.IntInput) GetAggr
 }
 
 type GetAggregateConfigRulesRuleCompliance struct {
-	// The Compliance Type.
+	// (String) The Compliance Type.
 	ComplianceType string `pulumi:"complianceType"`
-	// The Count.
+	// (Int) The Count.
 	Count int `pulumi:"count"`
 }
 
@@ -1862,9 +1812,9 @@ type GetAggregateConfigRulesRuleComplianceInput interface {
 }
 
 type GetAggregateConfigRulesRuleComplianceArgs struct {
-	// The Compliance Type.
+	// (String) The Compliance Type.
 	ComplianceType pulumi.StringInput `pulumi:"complianceType"`
-	// The Count.
+	// (Int) The Count.
 	Count pulumi.IntInput `pulumi:"count"`
 }
 
@@ -1919,12 +1869,12 @@ func (o GetAggregateConfigRulesRuleComplianceOutput) ToGetAggregateConfigRulesRu
 	return o
 }
 
-// The Compliance Type.
+// (String) The Compliance Type.
 func (o GetAggregateConfigRulesRuleComplianceOutput) ComplianceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRuleCompliance) string { return v.ComplianceType }).(pulumi.StringOutput)
 }
 
-// The Count.
+// (Int) The Count.
 func (o GetAggregateConfigRulesRuleComplianceOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesRuleCompliance) int { return v.Count }).(pulumi.IntOutput)
 }
@@ -1950,33 +1900,33 @@ func (o GetAggregateConfigRulesRuleComplianceArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetAggregateDeliveriesDelivery struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId string `pulumi:"accountId"`
 	// The ID of the Aggregator.
 	AggregatorId string `pulumi:"aggregatorId"`
-	// Open or close delivery configuration change history.
+	// (Bool) Open or close delivery configuration change history.
 	ConfigurationItemChangeNotification bool `pulumi:"configurationItemChangeNotification"`
-	// Open or close timed snapshot of shipping resources.
+	// (Bool) Open or close timed snapshot of shipping resources.
 	ConfigurationSnapshot bool `pulumi:"configurationSnapshot"`
-	// The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
 	DeliveryChannelAssumeRoleArn string `pulumi:"deliveryChannelAssumeRoleArn"`
-	// The rule attached to the delivery method.
+	// (String) The rule attached to the delivery method.
 	DeliveryChannelCondition string `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery method.
+	// (String) The ID of the delivery method.
 	DeliveryChannelId string `pulumi:"deliveryChannelId"`
-	// The name of the delivery method.
+	// (String) The name of the delivery method.
 	DeliveryChannelName string `pulumi:"deliveryChannelName"`
-	// The ARN of the delivery destination.
+	// (String) The ARN of the delivery destination.
 	DeliveryChannelTargetArn string `pulumi:"deliveryChannelTargetArn"`
-	// The type of the delivery method.
+	// (String) The type of the delivery method.
 	DeliveryChannelType string `pulumi:"deliveryChannelType"`
-	// The description of the delivery method.
+	// (String) The description of the delivery method.
 	Description string `pulumi:"description"`
-	// The ID of the Aggregate Delivery.
+	// (String) The ID of the Aggregate Delivery.
 	Id string `pulumi:"id"`
-	// Open or close non-compliance events of delivery resources.
+	// (Bool) Open or close non-compliance events of delivery resources.
 	NonCompliantNotification bool `pulumi:"nonCompliantNotification"`
-	// The oss ARN of the delivery channel when the value data oversized limit.
+	// (String) The oss ARN of the delivery channel when the value data oversized limit.
 	OversizedDataOssTargetArn string `pulumi:"oversizedDataOssTargetArn"`
 	// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 	Status int `pulumi:"status"`
@@ -1994,33 +1944,33 @@ type GetAggregateDeliveriesDeliveryInput interface {
 }
 
 type GetAggregateDeliveriesDeliveryArgs struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
 	// The ID of the Aggregator.
 	AggregatorId pulumi.StringInput `pulumi:"aggregatorId"`
-	// Open or close delivery configuration change history.
+	// (Bool) Open or close delivery configuration change history.
 	ConfigurationItemChangeNotification pulumi.BoolInput `pulumi:"configurationItemChangeNotification"`
-	// Open or close timed snapshot of shipping resources.
+	// (Bool) Open or close timed snapshot of shipping resources.
 	ConfigurationSnapshot pulumi.BoolInput `pulumi:"configurationSnapshot"`
-	// The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
 	DeliveryChannelAssumeRoleArn pulumi.StringInput `pulumi:"deliveryChannelAssumeRoleArn"`
-	// The rule attached to the delivery method.
+	// (String) The rule attached to the delivery method.
 	DeliveryChannelCondition pulumi.StringInput `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery method.
+	// (String) The ID of the delivery method.
 	DeliveryChannelId pulumi.StringInput `pulumi:"deliveryChannelId"`
-	// The name of the delivery method.
+	// (String) The name of the delivery method.
 	DeliveryChannelName pulumi.StringInput `pulumi:"deliveryChannelName"`
-	// The ARN of the delivery destination.
+	// (String) The ARN of the delivery destination.
 	DeliveryChannelTargetArn pulumi.StringInput `pulumi:"deliveryChannelTargetArn"`
-	// The type of the delivery method.
+	// (String) The type of the delivery method.
 	DeliveryChannelType pulumi.StringInput `pulumi:"deliveryChannelType"`
-	// The description of the delivery method.
+	// (String) The description of the delivery method.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Aggregate Delivery.
+	// (String) The ID of the Aggregate Delivery.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Open or close non-compliance events of delivery resources.
+	// (Bool) Open or close non-compliance events of delivery resources.
 	NonCompliantNotification pulumi.BoolInput `pulumi:"nonCompliantNotification"`
-	// The oss ARN of the delivery channel when the value data oversized limit.
+	// (String) The oss ARN of the delivery channel when the value data oversized limit.
 	OversizedDataOssTargetArn pulumi.StringInput `pulumi:"oversizedDataOssTargetArn"`
 	// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 	Status pulumi.IntInput `pulumi:"status"`
@@ -2077,7 +2027,7 @@ func (o GetAggregateDeliveriesDeliveryOutput) ToGetAggregateDeliveriesDeliveryOu
 	return o
 }
 
-// The Aliyun User Id.
+// (String) The Aliyun User Id.
 func (o GetAggregateDeliveriesDeliveryOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.AccountId }).(pulumi.StringOutput)
 }
@@ -2087,62 +2037,62 @@ func (o GetAggregateDeliveriesDeliveryOutput) AggregatorId() pulumi.StringOutput
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.AggregatorId }).(pulumi.StringOutput)
 }
 
-// Open or close delivery configuration change history.
+// (Bool) Open or close delivery configuration change history.
 func (o GetAggregateDeliveriesDeliveryOutput) ConfigurationItemChangeNotification() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) bool { return v.ConfigurationItemChangeNotification }).(pulumi.BoolOutput)
 }
 
-// Open or close timed snapshot of shipping resources.
+// (Bool) Open or close timed snapshot of shipping resources.
 func (o GetAggregateDeliveriesDeliveryOutput) ConfigurationSnapshot() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) bool { return v.ConfigurationSnapshot }).(pulumi.BoolOutput)
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+// (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
 func (o GetAggregateDeliveriesDeliveryOutput) DeliveryChannelAssumeRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.DeliveryChannelAssumeRoleArn }).(pulumi.StringOutput)
 }
 
-// The rule attached to the delivery method.
+// (String) The rule attached to the delivery method.
 func (o GetAggregateDeliveriesDeliveryOutput) DeliveryChannelCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.DeliveryChannelCondition }).(pulumi.StringOutput)
 }
 
-// The ID of the delivery method.
+// (String) The ID of the delivery method.
 func (o GetAggregateDeliveriesDeliveryOutput) DeliveryChannelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.DeliveryChannelId }).(pulumi.StringOutput)
 }
 
-// The name of the delivery method.
+// (String) The name of the delivery method.
 func (o GetAggregateDeliveriesDeliveryOutput) DeliveryChannelName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.DeliveryChannelName }).(pulumi.StringOutput)
 }
 
-// The ARN of the delivery destination.
+// (String) The ARN of the delivery destination.
 func (o GetAggregateDeliveriesDeliveryOutput) DeliveryChannelTargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.DeliveryChannelTargetArn }).(pulumi.StringOutput)
 }
 
-// The type of the delivery method.
+// (String) The type of the delivery method.
 func (o GetAggregateDeliveriesDeliveryOutput) DeliveryChannelType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.DeliveryChannelType }).(pulumi.StringOutput)
 }
 
-// The description of the delivery method.
+// (String) The description of the delivery method.
 func (o GetAggregateDeliveriesDeliveryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Aggregate Delivery.
+// (String) The ID of the Aggregate Delivery.
 func (o GetAggregateDeliveriesDeliveryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Open or close non-compliance events of delivery resources.
+// (Bool) Open or close non-compliance events of delivery resources.
 func (o GetAggregateDeliveriesDeliveryOutput) NonCompliantNotification() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) bool { return v.NonCompliantNotification }).(pulumi.BoolOutput)
 }
 
-// The oss ARN of the delivery channel when the value data oversized limit.
+// (String) The oss ARN of the delivery channel when the value data oversized limit.
 func (o GetAggregateDeliveriesDeliveryOutput) OversizedDataOssTargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateDeliveriesDelivery) string { return v.OversizedDataOssTargetArn }).(pulumi.StringOutput)
 }
@@ -2173,21 +2123,21 @@ func (o GetAggregateDeliveriesDeliveryArrayOutput) Index(i pulumi.IntInput) GetA
 }
 
 type GetAggregatorsAggregator struct {
-	// Aggregator account uid.
+	// (String) Aggregator account uid.
 	AccountId string `pulumi:"accountId"`
 	// Account information in aggregator.
 	AggregatorAccounts []GetAggregatorsAggregatorAggregatorAccount `pulumi:"aggregatorAccounts"`
-	// The id of aggregator.
+	// (String) The id of aggregator.
 	AggregatorId string `pulumi:"aggregatorId"`
-	// The name of aggregator.
+	// (String) The name of aggregator.
 	AggregatorName string `pulumi:"aggregatorName"`
-	// The type of aggregator.
+	// (String) The type of aggregator.
 	AggregatorType string `pulumi:"aggregatorType"`
-	// The description of aggregator.
+	// (String) The description of aggregator.
 	Description string `pulumi:"description"`
-	// The id of the aggregator.
+	// (String) The id of the aggregator.
 	Id string `pulumi:"id"`
-	// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+	// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
 	Status string `pulumi:"status"`
 }
 
@@ -2203,21 +2153,21 @@ type GetAggregatorsAggregatorInput interface {
 }
 
 type GetAggregatorsAggregatorArgs struct {
-	// Aggregator account uid.
+	// (String) Aggregator account uid.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
 	// Account information in aggregator.
 	AggregatorAccounts GetAggregatorsAggregatorAggregatorAccountArrayInput `pulumi:"aggregatorAccounts"`
-	// The id of aggregator.
+	// (String) The id of aggregator.
 	AggregatorId pulumi.StringInput `pulumi:"aggregatorId"`
-	// The name of aggregator.
+	// (String) The name of aggregator.
 	AggregatorName pulumi.StringInput `pulumi:"aggregatorName"`
-	// The type of aggregator.
+	// (String) The type of aggregator.
 	AggregatorType pulumi.StringInput `pulumi:"aggregatorType"`
-	// The description of aggregator.
+	// (String) The description of aggregator.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The id of the aggregator.
+	// (String) The id of the aggregator.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+	// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2272,7 +2222,7 @@ func (o GetAggregatorsAggregatorOutput) ToGetAggregatorsAggregatorOutputWithCont
 	return o
 }
 
-// Aggregator account uid.
+// (String) Aggregator account uid.
 func (o GetAggregatorsAggregatorOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregator) string { return v.AccountId }).(pulumi.StringOutput)
 }
@@ -2284,32 +2234,32 @@ func (o GetAggregatorsAggregatorOutput) AggregatorAccounts() GetAggregatorsAggre
 	}).(GetAggregatorsAggregatorAggregatorAccountArrayOutput)
 }
 
-// The id of aggregator.
+// (String) The id of aggregator.
 func (o GetAggregatorsAggregatorOutput) AggregatorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregator) string { return v.AggregatorId }).(pulumi.StringOutput)
 }
 
-// The name of aggregator.
+// (String) The name of aggregator.
 func (o GetAggregatorsAggregatorOutput) AggregatorName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregator) string { return v.AggregatorName }).(pulumi.StringOutput)
 }
 
-// The type of aggregator.
+// (String) The type of aggregator.
 func (o GetAggregatorsAggregatorOutput) AggregatorType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregator) string { return v.AggregatorType }).(pulumi.StringOutput)
 }
 
-// The description of aggregator.
+// (String) The description of aggregator.
 func (o GetAggregatorsAggregatorOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregator) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The id of the aggregator.
+// (String) The id of the aggregator.
 func (o GetAggregatorsAggregatorOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregator) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
 func (o GetAggregatorsAggregatorOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregator) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2335,11 +2285,11 @@ func (o GetAggregatorsAggregatorArrayOutput) Index(i pulumi.IntInput) GetAggrega
 }
 
 type GetAggregatorsAggregatorAggregatorAccount struct {
-	// Aggregator account uid.
+	// (String) Aggregator account uid.
 	AccountId string `pulumi:"accountId"`
-	// Aggregator account name.
+	// (String) Aggregator account name.
 	AccountName string `pulumi:"accountName"`
-	// Aggregator account source type.
+	// (String) Aggregator account source type.
 	AccountType string `pulumi:"accountType"`
 }
 
@@ -2355,11 +2305,11 @@ type GetAggregatorsAggregatorAggregatorAccountInput interface {
 }
 
 type GetAggregatorsAggregatorAggregatorAccountArgs struct {
-	// Aggregator account uid.
+	// (String) Aggregator account uid.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// Aggregator account name.
+	// (String) Aggregator account name.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// Aggregator account source type.
+	// (String) Aggregator account source type.
 	AccountType pulumi.StringInput `pulumi:"accountType"`
 }
 
@@ -2414,17 +2364,17 @@ func (o GetAggregatorsAggregatorAggregatorAccountOutput) ToGetAggregatorsAggrega
 	return o
 }
 
-// Aggregator account uid.
+// (String) Aggregator account uid.
 func (o GetAggregatorsAggregatorAggregatorAccountOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregatorAggregatorAccount) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// Aggregator account name.
+// (String) Aggregator account name.
 func (o GetAggregatorsAggregatorAggregatorAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregatorAggregatorAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// Aggregator account source type.
+// (String) Aggregator account source type.
 func (o GetAggregatorsAggregatorAggregatorAccountOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregatorsAggregatorAggregatorAccount) string { return v.AccountType }).(pulumi.StringOutput)
 }
@@ -2450,23 +2400,23 @@ func (o GetAggregatorsAggregatorAggregatorAccountArrayOutput) Index(i pulumi.Int
 }
 
 type GetCompliancePacksPack struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId string `pulumi:"accountId"`
-	// The Compliance Package ID.
+	// (String) The Compliance Package ID.
 	CompliancePackId string `pulumi:"compliancePackId"`
-	// The Compliance Package Name.
+	// (String) The Compliance Package Name.
 	CompliancePackName string `pulumi:"compliancePackName"`
-	// The template ID of the Compliance Package.
+	// (String) The template ID of the Compliance Package.
 	CompliancePackTemplateId string `pulumi:"compliancePackTemplateId"`
 	// A list of The Compliance Package Rules.
 	ConfigRules []GetCompliancePacksPackConfigRule `pulumi:"configRules"`
-	// The description of compliance pack.
+	// (String) The description of compliance pack.
 	Description string `pulumi:"description"`
-	// The ID of the Compliance Pack.
+	// (String) The ID of the Compliance Pack.
 	Id string `pulumi:"id"`
-	// The Ris Level.
+	// (Int) The Ris Level.
 	RiskLevel int `pulumi:"riskLevel"`
-	// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+	// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
 	Status string `pulumi:"status"`
 }
 
@@ -2482,23 +2432,23 @@ type GetCompliancePacksPackInput interface {
 }
 
 type GetCompliancePacksPackArgs struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The Compliance Package ID.
+	// (String) The Compliance Package ID.
 	CompliancePackId pulumi.StringInput `pulumi:"compliancePackId"`
-	// The Compliance Package Name.
+	// (String) The Compliance Package Name.
 	CompliancePackName pulumi.StringInput `pulumi:"compliancePackName"`
-	// The template ID of the Compliance Package.
+	// (String) The template ID of the Compliance Package.
 	CompliancePackTemplateId pulumi.StringInput `pulumi:"compliancePackTemplateId"`
 	// A list of The Compliance Package Rules.
 	ConfigRules GetCompliancePacksPackConfigRuleArrayInput `pulumi:"configRules"`
-	// The description of compliance pack.
+	// (String) The description of compliance pack.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Compliance Pack.
+	// (String) The ID of the Compliance Pack.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Ris Level.
+	// (Int) The Ris Level.
 	RiskLevel pulumi.IntInput `pulumi:"riskLevel"`
-	// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+	// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2553,22 +2503,22 @@ func (o GetCompliancePacksPackOutput) ToGetCompliancePacksPackOutputWithContext(
 	return o
 }
 
-// The Aliyun User Id.
+// (String) The Aliyun User Id.
 func (o GetCompliancePacksPackOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The Compliance Package ID.
+// (String) The Compliance Package ID.
 func (o GetCompliancePacksPackOutput) CompliancePackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) string { return v.CompliancePackId }).(pulumi.StringOutput)
 }
 
-// The Compliance Package Name.
+// (String) The Compliance Package Name.
 func (o GetCompliancePacksPackOutput) CompliancePackName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) string { return v.CompliancePackName }).(pulumi.StringOutput)
 }
 
-// The template ID of the Compliance Package.
+// (String) The template ID of the Compliance Package.
 func (o GetCompliancePacksPackOutput) CompliancePackTemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) string { return v.CompliancePackTemplateId }).(pulumi.StringOutput)
 }
@@ -2578,22 +2528,22 @@ func (o GetCompliancePacksPackOutput) ConfigRules() GetCompliancePacksPackConfig
 	return o.ApplyT(func(v GetCompliancePacksPack) []GetCompliancePacksPackConfigRule { return v.ConfigRules }).(GetCompliancePacksPackConfigRuleArrayOutput)
 }
 
-// The description of compliance pack.
+// (String) The description of compliance pack.
 func (o GetCompliancePacksPackOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Compliance Pack.
+// (String) The ID of the Compliance Pack.
 func (o GetCompliancePacksPackOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Ris Level.
+// (Int) The Ris Level.
 func (o GetCompliancePacksPackOutput) RiskLevel() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) int { return v.RiskLevel }).(pulumi.IntOutput)
 }
 
-// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
 func (o GetCompliancePacksPackOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPack) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2619,11 +2569,11 @@ func (o GetCompliancePacksPackArrayOutput) Index(i pulumi.IntInput) GetComplianc
 }
 
 type GetCompliancePacksPackConfigRule struct {
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId string `pulumi:"configRuleId"`
 	// A list of parameter rules.
 	ConfigRuleParameters []GetCompliancePacksPackConfigRuleConfigRuleParameter `pulumi:"configRuleParameters"`
-	// Managed Rule Identifier.
+	// (String) Managed Rule Identifier.
 	ManagedRuleIdentifier string `pulumi:"managedRuleIdentifier"`
 }
 
@@ -2639,11 +2589,11 @@ type GetCompliancePacksPackConfigRuleInput interface {
 }
 
 type GetCompliancePacksPackConfigRuleArgs struct {
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId pulumi.StringInput `pulumi:"configRuleId"`
 	// A list of parameter rules.
 	ConfigRuleParameters GetCompliancePacksPackConfigRuleConfigRuleParameterArrayInput `pulumi:"configRuleParameters"`
-	// Managed Rule Identifier.
+	// (String) Managed Rule Identifier.
 	ManagedRuleIdentifier pulumi.StringInput `pulumi:"managedRuleIdentifier"`
 }
 
@@ -2698,7 +2648,7 @@ func (o GetCompliancePacksPackConfigRuleOutput) ToGetCompliancePacksPackConfigRu
 	return o
 }
 
-// The ID of the rule.
+// (String) The ID of the rule.
 func (o GetCompliancePacksPackConfigRuleOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPackConfigRule) string { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
@@ -2710,7 +2660,7 @@ func (o GetCompliancePacksPackConfigRuleOutput) ConfigRuleParameters() GetCompli
 	}).(GetCompliancePacksPackConfigRuleConfigRuleParameterArrayOutput)
 }
 
-// Managed Rule Identifier.
+// (String) Managed Rule Identifier.
 func (o GetCompliancePacksPackConfigRuleOutput) ManagedRuleIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPackConfigRule) string { return v.ManagedRuleIdentifier }).(pulumi.StringOutput)
 }
@@ -2736,11 +2686,11 @@ func (o GetCompliancePacksPackConfigRuleArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetCompliancePacksPackConfigRuleConfigRuleParameter struct {
-	// The Parameter Name.
+	// (String) The Parameter Name.
 	ParameterName string `pulumi:"parameterName"`
-	// The Parameter Value.
+	// (String) The Parameter Value.
 	ParameterValue string `pulumi:"parameterValue"`
-	// Required.
+	// (Bool) Required.
 	Required bool `pulumi:"required"`
 }
 
@@ -2756,11 +2706,11 @@ type GetCompliancePacksPackConfigRuleConfigRuleParameterInput interface {
 }
 
 type GetCompliancePacksPackConfigRuleConfigRuleParameterArgs struct {
-	// The Parameter Name.
+	// (String) The Parameter Name.
 	ParameterName pulumi.StringInput `pulumi:"parameterName"`
-	// The Parameter Value.
+	// (String) The Parameter Value.
 	ParameterValue pulumi.StringInput `pulumi:"parameterValue"`
-	// Required.
+	// (Bool) Required.
 	Required pulumi.BoolInput `pulumi:"required"`
 }
 
@@ -2815,17 +2765,17 @@ func (o GetCompliancePacksPackConfigRuleConfigRuleParameterOutput) ToGetComplian
 	return o
 }
 
-// The Parameter Name.
+// (String) The Parameter Name.
 func (o GetCompliancePacksPackConfigRuleConfigRuleParameterOutput) ParameterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPackConfigRuleConfigRuleParameter) string { return v.ParameterName }).(pulumi.StringOutput)
 }
 
-// The Parameter Value.
+// (String) The Parameter Value.
 func (o GetCompliancePacksPackConfigRuleConfigRuleParameterOutput) ParameterValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCompliancePacksPackConfigRuleConfigRuleParameter) string { return v.ParameterValue }).(pulumi.StringOutput)
 }
 
-// Required.
+// (Bool) Required.
 func (o GetCompliancePacksPackConfigRuleConfigRuleParameterOutput) Required() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCompliancePacksPackConfigRuleConfigRuleParameter) bool { return v.Required }).(pulumi.BoolOutput)
 }
@@ -2851,17 +2801,17 @@ func (o GetCompliancePacksPackConfigRuleConfigRuleParameterArrayOutput) Index(i 
 }
 
 type GetConfigurationRecordersRecorder struct {
-	// The ID of the Alicloud account.
+	// (String) The ID of the Alicloud account.
 	AccountId string `pulumi:"accountId"`
-	// The ID of the Config Configuration Recorder. Value as the `accountId`.
+	// (String) The ID of the Config Configuration Recorder. Value as the `accountId`.
 	Id string `pulumi:"id"`
-	// Enterprise version configuration audit enabled status.
+	// (String) Enterprise version configuration audit enabled status.
 	OrganizationEnableStatus string `pulumi:"organizationEnableStatus"`
-	// The ID of the Enterprise management account.
+	// (Int) The ID of the Enterprise management account.
 	OrganizationMasterId int `pulumi:"organizationMasterId"`
-	// A list of resource types to be monitored.
+	// (List) A list of resource types to be monitored.
 	ResourceTypes []string `pulumi:"resourceTypes"`
-	// Status of resource monitoring.
+	// (String) Status of resource monitoring.
 	Status string `pulumi:"status"`
 }
 
@@ -2877,17 +2827,17 @@ type GetConfigurationRecordersRecorderInput interface {
 }
 
 type GetConfigurationRecordersRecorderArgs struct {
-	// The ID of the Alicloud account.
+	// (String) The ID of the Alicloud account.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The ID of the Config Configuration Recorder. Value as the `accountId`.
+	// (String) The ID of the Config Configuration Recorder. Value as the `accountId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Enterprise version configuration audit enabled status.
+	// (String) Enterprise version configuration audit enabled status.
 	OrganizationEnableStatus pulumi.StringInput `pulumi:"organizationEnableStatus"`
-	// The ID of the Enterprise management account.
+	// (Int) The ID of the Enterprise management account.
 	OrganizationMasterId pulumi.IntInput `pulumi:"organizationMasterId"`
-	// A list of resource types to be monitored.
+	// (List) A list of resource types to be monitored.
 	ResourceTypes pulumi.StringArrayInput `pulumi:"resourceTypes"`
-	// Status of resource monitoring.
+	// (String) Status of resource monitoring.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2942,32 +2892,32 @@ func (o GetConfigurationRecordersRecorderOutput) ToGetConfigurationRecordersReco
 	return o
 }
 
-// The ID of the Alicloud account.
+// (String) The ID of the Alicloud account.
 func (o GetConfigurationRecordersRecorderOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigurationRecordersRecorder) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The ID of the Config Configuration Recorder. Value as the `accountId`.
+// (String) The ID of the Config Configuration Recorder. Value as the `accountId`.
 func (o GetConfigurationRecordersRecorderOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigurationRecordersRecorder) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Enterprise version configuration audit enabled status.
+// (String) Enterprise version configuration audit enabled status.
 func (o GetConfigurationRecordersRecorderOutput) OrganizationEnableStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigurationRecordersRecorder) string { return v.OrganizationEnableStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the Enterprise management account.
+// (Int) The ID of the Enterprise management account.
 func (o GetConfigurationRecordersRecorderOutput) OrganizationMasterId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetConfigurationRecordersRecorder) int { return v.OrganizationMasterId }).(pulumi.IntOutput)
 }
 
-// A list of resource types to be monitored.
+// (List) A list of resource types to be monitored.
 func (o GetConfigurationRecordersRecorderOutput) ResourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetConfigurationRecordersRecorder) []string { return v.ResourceTypes }).(pulumi.StringArrayOutput)
 }
 
-// Status of resource monitoring.
+// (String) Status of resource monitoring.
 func (o GetConfigurationRecordersRecorderOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConfigurationRecordersRecorder) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2993,31 +2943,31 @@ func (o GetConfigurationRecordersRecorderArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetDeliveriesDelivery struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId string `pulumi:"accountId"`
-	// Open or close delivery configuration change history.
+	// (Bool) Open or close delivery configuration change history.
 	ConfigurationItemChangeNotification bool `pulumi:"configurationItemChangeNotification"`
-	// Open or close timed snapshot of shipping resources.
+	// (Bool) Open or close timed snapshot of shipping resources.
 	ConfigurationSnapshot bool `pulumi:"configurationSnapshot"`
-	// The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
 	DeliveryChannelAssumeRoleArn string `pulumi:"deliveryChannelAssumeRoleArn"`
-	// The rule attached to the delivery method.
+	// (String) The rule attached to the delivery method.
 	DeliveryChannelCondition string `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery method.
+	// (String) The ID of the delivery method.
 	DeliveryChannelId string `pulumi:"deliveryChannelId"`
-	// The name of the delivery method.
+	// (String) The name of the delivery method.
 	DeliveryChannelName string `pulumi:"deliveryChannelName"`
-	// The ARN of the delivery destination.
+	// (String) The ARN of the delivery destination.
 	DeliveryChannelTargetArn string `pulumi:"deliveryChannelTargetArn"`
-	// The type of the delivery method.
+	// (String) The type of the delivery method.
 	DeliveryChannelType string `pulumi:"deliveryChannelType"`
-	// The description of the delivery method.
+	// (String) The description of the delivery method.
 	Description string `pulumi:"description"`
-	// The ID of the Delivery.
+	// (String) The ID of the Delivery.
 	Id string `pulumi:"id"`
-	// Open or close non-compliance events of delivery resources.
+	// (Bool) Open or close non-compliance events of delivery resources.
 	NonCompliantNotification bool `pulumi:"nonCompliantNotification"`
-	// The oss ARN of the delivery channel when the value data oversized limit.
+	// (String) The oss ARN of the delivery channel when the value data oversized limit.
 	OversizedDataOssTargetArn string `pulumi:"oversizedDataOssTargetArn"`
 	// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 	Status int `pulumi:"status"`
@@ -3035,31 +2985,31 @@ type GetDeliveriesDeliveryInput interface {
 }
 
 type GetDeliveriesDeliveryArgs struct {
-	// The Aliyun User Id.
+	// (String) The Aliyun User Id.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// Open or close delivery configuration change history.
+	// (Bool) Open or close delivery configuration change history.
 	ConfigurationItemChangeNotification pulumi.BoolInput `pulumi:"configurationItemChangeNotification"`
-	// Open or close timed snapshot of shipping resources.
+	// (Bool) Open or close timed snapshot of shipping resources.
 	ConfigurationSnapshot pulumi.BoolInput `pulumi:"configurationSnapshot"`
-	// The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
 	DeliveryChannelAssumeRoleArn pulumi.StringInput `pulumi:"deliveryChannelAssumeRoleArn"`
-	// The rule attached to the delivery method.
+	// (String) The rule attached to the delivery method.
 	DeliveryChannelCondition pulumi.StringInput `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery method.
+	// (String) The ID of the delivery method.
 	DeliveryChannelId pulumi.StringInput `pulumi:"deliveryChannelId"`
-	// The name of the delivery method.
+	// (String) The name of the delivery method.
 	DeliveryChannelName pulumi.StringInput `pulumi:"deliveryChannelName"`
-	// The ARN of the delivery destination.
+	// (String) The ARN of the delivery destination.
 	DeliveryChannelTargetArn pulumi.StringInput `pulumi:"deliveryChannelTargetArn"`
-	// The type of the delivery method.
+	// (String) The type of the delivery method.
 	DeliveryChannelType pulumi.StringInput `pulumi:"deliveryChannelType"`
-	// The description of the delivery method.
+	// (String) The description of the delivery method.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Delivery.
+	// (String) The ID of the Delivery.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Open or close non-compliance events of delivery resources.
+	// (Bool) Open or close non-compliance events of delivery resources.
 	NonCompliantNotification pulumi.BoolInput `pulumi:"nonCompliantNotification"`
-	// The oss ARN of the delivery channel when the value data oversized limit.
+	// (String) The oss ARN of the delivery channel when the value data oversized limit.
 	OversizedDataOssTargetArn pulumi.StringInput `pulumi:"oversizedDataOssTargetArn"`
 	// The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
 	Status pulumi.IntInput `pulumi:"status"`
@@ -3116,67 +3066,67 @@ func (o GetDeliveriesDeliveryOutput) ToGetDeliveriesDeliveryOutputWithContext(ct
 	return o
 }
 
-// The Aliyun User Id.
+// (String) The Aliyun User Id.
 func (o GetDeliveriesDeliveryOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// Open or close delivery configuration change history.
+// (Bool) Open or close delivery configuration change history.
 func (o GetDeliveriesDeliveryOutput) ConfigurationItemChangeNotification() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) bool { return v.ConfigurationItemChangeNotification }).(pulumi.BoolOutput)
 }
 
-// Open or close timed snapshot of shipping resources.
+// (Bool) Open or close timed snapshot of shipping resources.
 func (o GetDeliveriesDeliveryOutput) ConfigurationSnapshot() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) bool { return v.ConfigurationSnapshot }).(pulumi.BoolOutput)
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
+// (String) The Alibaba Cloud Resource Name (ARN) of the role to be assumed by the delivery method.
 func (o GetDeliveriesDeliveryOutput) DeliveryChannelAssumeRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.DeliveryChannelAssumeRoleArn }).(pulumi.StringOutput)
 }
 
-// The rule attached to the delivery method.
+// (String) The rule attached to the delivery method.
 func (o GetDeliveriesDeliveryOutput) DeliveryChannelCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.DeliveryChannelCondition }).(pulumi.StringOutput)
 }
 
-// The ID of the delivery method.
+// (String) The ID of the delivery method.
 func (o GetDeliveriesDeliveryOutput) DeliveryChannelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.DeliveryChannelId }).(pulumi.StringOutput)
 }
 
-// The name of the delivery method.
+// (String) The name of the delivery method.
 func (o GetDeliveriesDeliveryOutput) DeliveryChannelName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.DeliveryChannelName }).(pulumi.StringOutput)
 }
 
-// The ARN of the delivery destination.
+// (String) The ARN of the delivery destination.
 func (o GetDeliveriesDeliveryOutput) DeliveryChannelTargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.DeliveryChannelTargetArn }).(pulumi.StringOutput)
 }
 
-// The type of the delivery method.
+// (String) The type of the delivery method.
 func (o GetDeliveriesDeliveryOutput) DeliveryChannelType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.DeliveryChannelType }).(pulumi.StringOutput)
 }
 
-// The description of the delivery method.
+// (String) The description of the delivery method.
 func (o GetDeliveriesDeliveryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Delivery.
+// (String) The ID of the Delivery.
 func (o GetDeliveriesDeliveryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Open or close non-compliance events of delivery resources.
+// (Bool) Open or close non-compliance events of delivery resources.
 func (o GetDeliveriesDeliveryOutput) NonCompliantNotification() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) bool { return v.NonCompliantNotification }).(pulumi.BoolOutput)
 }
 
-// The oss ARN of the delivery channel when the value data oversized limit.
+// (String) The oss ARN of the delivery channel when the value data oversized limit.
 func (o GetDeliveriesDeliveryOutput) OversizedDataOssTargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveriesDelivery) string { return v.OversizedDataOssTargetArn }).(pulumi.StringOutput)
 }
@@ -3207,21 +3157,21 @@ func (o GetDeliveriesDeliveryArrayOutput) Index(i pulumi.IntInput) GetDeliveries
 }
 
 type GetDeliveryChannelsChannel struct {
-	// The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
 	DeliveryChannelAssumeRoleArn string `pulumi:"deliveryChannelAssumeRoleArn"`
-	// The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+	// (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
 	DeliveryChannelCondition string `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery channel.
+	// (String) The ID of the delivery channel.
 	DeliveryChannelId string `pulumi:"deliveryChannelId"`
-	// The name of the delivery channel.
+	// (String) The name of the delivery channel.
 	DeliveryChannelName string `pulumi:"deliveryChannelName"`
-	// The ARN of the delivery destination.
+	// (String) The ARN of the delivery destination.
 	DeliveryChannelTargetArn string `pulumi:"deliveryChannelTargetArn"`
-	// The type of the delivery channel.
+	// (String) The type of the delivery channel.
 	DeliveryChannelType string `pulumi:"deliveryChannelType"`
-	// The description of the delivery channel.
+	// (String) The description of the delivery channel.
 	Description string `pulumi:"description"`
-	// The ID of the Config Delivery Channel.
+	// (String) The ID of the Config Delivery Channel.
 	Id string `pulumi:"id"`
 	// The status of the config delivery channel. Valid values `0`: Disable delivery channel, `1`: Enable delivery channel.
 	Status int `pulumi:"status"`
@@ -3239,21 +3189,21 @@ type GetDeliveryChannelsChannelInput interface {
 }
 
 type GetDeliveryChannelsChannelArgs struct {
-	// The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
 	DeliveryChannelAssumeRoleArn pulumi.StringInput `pulumi:"deliveryChannelAssumeRoleArn"`
-	// The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+	// (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
 	DeliveryChannelCondition pulumi.StringInput `pulumi:"deliveryChannelCondition"`
-	// The ID of the delivery channel.
+	// (String) The ID of the delivery channel.
 	DeliveryChannelId pulumi.StringInput `pulumi:"deliveryChannelId"`
-	// The name of the delivery channel.
+	// (String) The name of the delivery channel.
 	DeliveryChannelName pulumi.StringInput `pulumi:"deliveryChannelName"`
-	// The ARN of the delivery destination.
+	// (String) The ARN of the delivery destination.
 	DeliveryChannelTargetArn pulumi.StringInput `pulumi:"deliveryChannelTargetArn"`
-	// The type of the delivery channel.
+	// (String) The type of the delivery channel.
 	DeliveryChannelType pulumi.StringInput `pulumi:"deliveryChannelType"`
-	// The description of the delivery channel.
+	// (String) The description of the delivery channel.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Config Delivery Channel.
+	// (String) The ID of the Config Delivery Channel.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The status of the config delivery channel. Valid values `0`: Disable delivery channel, `1`: Enable delivery channel.
 	Status pulumi.IntInput `pulumi:"status"`
@@ -3310,42 +3260,42 @@ func (o GetDeliveryChannelsChannelOutput) ToGetDeliveryChannelsChannelOutputWith
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+// (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
 func (o GetDeliveryChannelsChannelOutput) DeliveryChannelAssumeRoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.DeliveryChannelAssumeRoleArn }).(pulumi.StringOutput)
 }
 
-// The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+// (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
 func (o GetDeliveryChannelsChannelOutput) DeliveryChannelCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.DeliveryChannelCondition }).(pulumi.StringOutput)
 }
 
-// The ID of the delivery channel.
+// (String) The ID of the delivery channel.
 func (o GetDeliveryChannelsChannelOutput) DeliveryChannelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.DeliveryChannelId }).(pulumi.StringOutput)
 }
 
-// The name of the delivery channel.
+// (String) The name of the delivery channel.
 func (o GetDeliveryChannelsChannelOutput) DeliveryChannelName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.DeliveryChannelName }).(pulumi.StringOutput)
 }
 
-// The ARN of the delivery destination.
+// (String) The ARN of the delivery destination.
 func (o GetDeliveryChannelsChannelOutput) DeliveryChannelTargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.DeliveryChannelTargetArn }).(pulumi.StringOutput)
 }
 
-// The type of the delivery channel.
+// (String) The type of the delivery channel.
 func (o GetDeliveryChannelsChannelOutput) DeliveryChannelType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.DeliveryChannelType }).(pulumi.StringOutput)
 }
 
-// The description of the delivery channel.
+// (String) The description of the delivery channel.
 func (o GetDeliveryChannelsChannelOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Config Delivery Channel.
+// (String) The ID of the Config Delivery Channel.
 func (o GetDeliveryChannelsChannelOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeliveryChannelsChannel) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3376,59 +3326,59 @@ func (o GetDeliveryChannelsChannelArrayOutput) Index(i pulumi.IntInput) GetDeliv
 }
 
 type GetRulesRule struct {
-	// The ID of the Alibaba Cloud account.
+	// (String) The ID of the Alibaba Cloud account.
 	AccountId string `pulumi:"accountId"`
-	// The compliance package ID.
+	// (String) The compliance package ID.
 	CompliancePackId string `pulumi:"compliancePackId"`
 	// The information about the compliance evaluations based on the rule.
 	Compliances []GetRulesRuleCompliance `pulumi:"compliances"`
-	// The ARN of the Config Rule.
+	// (String) The ARN of the Config Rule.
 	ConfigRuleArn string `pulumi:"configRuleArn"`
-	// The ID of the Config Rule.
+	// (String) The ID of the Config Rule.
 	ConfigRuleId string `pulumi:"configRuleId"`
-	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
 	ConfigRuleState string `pulumi:"configRuleState"`
-	// (Available since v1.124.1) A list of trigger types of config rule.
+	// (String, Available since v1.124.1) A list of trigger types of config rule.
 	ConfigRuleTriggerTypes string `pulumi:"configRuleTriggerTypes"`
-	// The description of the Config Rule.
+	// (String) The description of the Config Rule.
 	Description string `pulumi:"description"`
-	// Event source of the Config Rule.
+	// (String) Event source of the Config Rule.
 	EventSource string `pulumi:"eventSource"`
-	// (Available since v1.124.1) The scope of exclude of resource ids.
+	// (String, Available since v1.124.1) The scope of exclude of resource ids.
 	ExcludeResourceIdsScope string `pulumi:"excludeResourceIdsScope"`
-	// The ID of the Config Rule.
+	// (String) The ID of the Config Rule.
 	Id string `pulumi:"id"`
-	// The input parameters of the Config Rule.
+	// (Map) The input parameters of the Config Rule.
 	InputParameters map[string]string `pulumi:"inputParameters"`
-	// (Available since v1.124.1) The frequency of maximum execution.
+	// (String, Available since v1.124.1) The frequency of maximum execution.
 	MaximumExecutionFrequency string `pulumi:"maximumExecutionFrequency"`
-	// the timestamp of the Config Rule modified.
+	// (String) the timestamp of the Config Rule modified.
 	ModifiedTimestamp string `pulumi:"modifiedTimestamp"`
-	// (Available since v1.124.1) The scope of region ids.
+	// (String, Available since v1.124.1) The scope of region ids.
 	RegionIdsScope string `pulumi:"regionIdsScope"`
-	// (Available since v1.124.1) The scope of resource group ids.
+	// (String, Available since v1.124.1) The scope of resource group ids.
 	ResourceGroupIdsScope string `pulumi:"resourceGroupIdsScope"`
-	// (Available since v1.124.1) The scope of resource types.
+	// (List, Available since v1.124.1) The scope of resource types.
 	ResourceTypesScopes []string `pulumi:"resourceTypesScopes"`
 	// The risk level of Config Rule. Valid values: `1`: Critical ,`2`: Warning , `3`: Info.
 	RiskLevel int `pulumi:"riskLevel"`
 	// The name of config rule.
 	RuleName string `pulumi:"ruleName"`
-	// The types of the resources to be evaluated against the rule.
+	// (List) The types of the resources to be evaluated against the rule.
 	ScopeComplianceResourceTypes []string `pulumi:"scopeComplianceResourceTypes"`
-	// Rule trigger mechanism.
+	// (String) Rule trigger mechanism.
 	SourceDetailMessageType string `pulumi:"sourceDetailMessageType"`
-	// The identifier of the managed rule or the arn of the custom function.
+	// (String) The identifier of the managed rule or the arn of the custom function.
 	SourceIdentifier string `pulumi:"sourceIdentifier"`
-	// Rule execution cycle.
+	// (String) Rule execution cycle.
 	SourceMaximumExecutionFrequency string `pulumi:"sourceMaximumExecutionFrequency"`
-	// The source owner of the Config Rule.
+	// (String) The source owner of the Config Rule.
 	SourceOwner string `pulumi:"sourceOwner"`
 	// The status of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
 	Status string `pulumi:"status"`
-	// (Available since v1.124.1) The scope of tag key.
+	// (String, Available since v1.124.1) The scope of tag key.
 	TagKeyScope string `pulumi:"tagKeyScope"`
-	// (Available since v1.124.1) The scope of tag value.
+	// (String, Available since v1.124.1) The scope of tag value.
 	TagValueScope string `pulumi:"tagValueScope"`
 }
 
@@ -3444,59 +3394,59 @@ type GetRulesRuleInput interface {
 }
 
 type GetRulesRuleArgs struct {
-	// The ID of the Alibaba Cloud account.
+	// (String) The ID of the Alibaba Cloud account.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The compliance package ID.
+	// (String) The compliance package ID.
 	CompliancePackId pulumi.StringInput `pulumi:"compliancePackId"`
 	// The information about the compliance evaluations based on the rule.
 	Compliances GetRulesRuleComplianceArrayInput `pulumi:"compliances"`
-	// The ARN of the Config Rule.
+	// (String) The ARN of the Config Rule.
 	ConfigRuleArn pulumi.StringInput `pulumi:"configRuleArn"`
-	// The ID of the Config Rule.
+	// (String) The ID of the Config Rule.
 	ConfigRuleId pulumi.StringInput `pulumi:"configRuleId"`
-	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
 	ConfigRuleState pulumi.StringInput `pulumi:"configRuleState"`
-	// (Available since v1.124.1) A list of trigger types of config rule.
+	// (String, Available since v1.124.1) A list of trigger types of config rule.
 	ConfigRuleTriggerTypes pulumi.StringInput `pulumi:"configRuleTriggerTypes"`
-	// The description of the Config Rule.
+	// (String) The description of the Config Rule.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Event source of the Config Rule.
+	// (String) Event source of the Config Rule.
 	EventSource pulumi.StringInput `pulumi:"eventSource"`
-	// (Available since v1.124.1) The scope of exclude of resource ids.
+	// (String, Available since v1.124.1) The scope of exclude of resource ids.
 	ExcludeResourceIdsScope pulumi.StringInput `pulumi:"excludeResourceIdsScope"`
-	// The ID of the Config Rule.
+	// (String) The ID of the Config Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The input parameters of the Config Rule.
+	// (Map) The input parameters of the Config Rule.
 	InputParameters pulumi.StringMapInput `pulumi:"inputParameters"`
-	// (Available since v1.124.1) The frequency of maximum execution.
+	// (String, Available since v1.124.1) The frequency of maximum execution.
 	MaximumExecutionFrequency pulumi.StringInput `pulumi:"maximumExecutionFrequency"`
-	// the timestamp of the Config Rule modified.
+	// (String) the timestamp of the Config Rule modified.
 	ModifiedTimestamp pulumi.StringInput `pulumi:"modifiedTimestamp"`
-	// (Available since v1.124.1) The scope of region ids.
+	// (String, Available since v1.124.1) The scope of region ids.
 	RegionIdsScope pulumi.StringInput `pulumi:"regionIdsScope"`
-	// (Available since v1.124.1) The scope of resource group ids.
+	// (String, Available since v1.124.1) The scope of resource group ids.
 	ResourceGroupIdsScope pulumi.StringInput `pulumi:"resourceGroupIdsScope"`
-	// (Available since v1.124.1) The scope of resource types.
+	// (List, Available since v1.124.1) The scope of resource types.
 	ResourceTypesScopes pulumi.StringArrayInput `pulumi:"resourceTypesScopes"`
 	// The risk level of Config Rule. Valid values: `1`: Critical ,`2`: Warning , `3`: Info.
 	RiskLevel pulumi.IntInput `pulumi:"riskLevel"`
 	// The name of config rule.
 	RuleName pulumi.StringInput `pulumi:"ruleName"`
-	// The types of the resources to be evaluated against the rule.
+	// (List) The types of the resources to be evaluated against the rule.
 	ScopeComplianceResourceTypes pulumi.StringArrayInput `pulumi:"scopeComplianceResourceTypes"`
-	// Rule trigger mechanism.
+	// (String) Rule trigger mechanism.
 	SourceDetailMessageType pulumi.StringInput `pulumi:"sourceDetailMessageType"`
-	// The identifier of the managed rule or the arn of the custom function.
+	// (String) The identifier of the managed rule or the arn of the custom function.
 	SourceIdentifier pulumi.StringInput `pulumi:"sourceIdentifier"`
-	// Rule execution cycle.
+	// (String) Rule execution cycle.
 	SourceMaximumExecutionFrequency pulumi.StringInput `pulumi:"sourceMaximumExecutionFrequency"`
-	// The source owner of the Config Rule.
+	// (String) The source owner of the Config Rule.
 	SourceOwner pulumi.StringInput `pulumi:"sourceOwner"`
 	// The status of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// (Available since v1.124.1) The scope of tag key.
+	// (String, Available since v1.124.1) The scope of tag key.
 	TagKeyScope pulumi.StringInput `pulumi:"tagKeyScope"`
-	// (Available since v1.124.1) The scope of tag value.
+	// (String, Available since v1.124.1) The scope of tag value.
 	TagValueScope pulumi.StringInput `pulumi:"tagValueScope"`
 }
 
@@ -3551,12 +3501,12 @@ func (o GetRulesRuleOutput) ToGetRulesRuleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The ID of the Alibaba Cloud account.
+// (String) The ID of the Alibaba Cloud account.
 func (o GetRulesRuleOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The compliance package ID.
+// (String) The compliance package ID.
 func (o GetRulesRuleOutput) CompliancePackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.CompliancePackId }).(pulumi.StringOutput)
 }
@@ -3566,72 +3516,72 @@ func (o GetRulesRuleOutput) Compliances() GetRulesRuleComplianceArrayOutput {
 	return o.ApplyT(func(v GetRulesRule) []GetRulesRuleCompliance { return v.Compliances }).(GetRulesRuleComplianceArrayOutput)
 }
 
-// The ARN of the Config Rule.
+// (String) The ARN of the Config Rule.
 func (o GetRulesRuleOutput) ConfigRuleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ConfigRuleArn }).(pulumi.StringOutput)
 }
 
-// The ID of the Config Rule.
+// (String) The ID of the Config Rule.
 func (o GetRulesRuleOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
 
-// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
 func (o GetRulesRuleOutput) ConfigRuleState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ConfigRuleState }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.1) A list of trigger types of config rule.
+// (String, Available since v1.124.1) A list of trigger types of config rule.
 func (o GetRulesRuleOutput) ConfigRuleTriggerTypes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ConfigRuleTriggerTypes }).(pulumi.StringOutput)
 }
 
-// The description of the Config Rule.
+// (String) The description of the Config Rule.
 func (o GetRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Event source of the Config Rule.
+// (String) Event source of the Config Rule.
 func (o GetRulesRuleOutput) EventSource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.EventSource }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.1) The scope of exclude of resource ids.
+// (String, Available since v1.124.1) The scope of exclude of resource ids.
 func (o GetRulesRuleOutput) ExcludeResourceIdsScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ExcludeResourceIdsScope }).(pulumi.StringOutput)
 }
 
-// The ID of the Config Rule.
+// (String) The ID of the Config Rule.
 func (o GetRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The input parameters of the Config Rule.
+// (Map) The input parameters of the Config Rule.
 func (o GetRulesRuleOutput) InputParameters() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetRulesRule) map[string]string { return v.InputParameters }).(pulumi.StringMapOutput)
 }
 
-// (Available since v1.124.1) The frequency of maximum execution.
+// (String, Available since v1.124.1) The frequency of maximum execution.
 func (o GetRulesRuleOutput) MaximumExecutionFrequency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.MaximumExecutionFrequency }).(pulumi.StringOutput)
 }
 
-// the timestamp of the Config Rule modified.
+// (String) the timestamp of the Config Rule modified.
 func (o GetRulesRuleOutput) ModifiedTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ModifiedTimestamp }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.1) The scope of region ids.
+// (String, Available since v1.124.1) The scope of region ids.
 func (o GetRulesRuleOutput) RegionIdsScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RegionIdsScope }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.1) The scope of resource group ids.
+// (String, Available since v1.124.1) The scope of resource group ids.
 func (o GetRulesRuleOutput) ResourceGroupIdsScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.ResourceGroupIdsScope }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.1) The scope of resource types.
+// (List, Available since v1.124.1) The scope of resource types.
 func (o GetRulesRuleOutput) ResourceTypesScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesRule) []string { return v.ResourceTypesScopes }).(pulumi.StringArrayOutput)
 }
@@ -3646,27 +3596,27 @@ func (o GetRulesRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// The types of the resources to be evaluated against the rule.
+// (List) The types of the resources to be evaluated against the rule.
 func (o GetRulesRuleOutput) ScopeComplianceResourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesRule) []string { return v.ScopeComplianceResourceTypes }).(pulumi.StringArrayOutput)
 }
 
-// Rule trigger mechanism.
+// (String) Rule trigger mechanism.
 func (o GetRulesRuleOutput) SourceDetailMessageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.SourceDetailMessageType }).(pulumi.StringOutput)
 }
 
-// The identifier of the managed rule or the arn of the custom function.
+// (String) The identifier of the managed rule or the arn of the custom function.
 func (o GetRulesRuleOutput) SourceIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.SourceIdentifier }).(pulumi.StringOutput)
 }
 
-// Rule execution cycle.
+// (String) Rule execution cycle.
 func (o GetRulesRuleOutput) SourceMaximumExecutionFrequency() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.SourceMaximumExecutionFrequency }).(pulumi.StringOutput)
 }
 
-// The source owner of the Config Rule.
+// (String) The source owner of the Config Rule.
 func (o GetRulesRuleOutput) SourceOwner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.SourceOwner }).(pulumi.StringOutput)
 }
@@ -3676,12 +3626,12 @@ func (o GetRulesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.1) The scope of tag key.
+// (String, Available since v1.124.1) The scope of tag key.
 func (o GetRulesRuleOutput) TagKeyScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.TagKeyScope }).(pulumi.StringOutput)
 }
 
-// (Available since v1.124.1) The scope of tag value.
+// (String, Available since v1.124.1) The scope of tag value.
 func (o GetRulesRuleOutput) TagValueScope() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRule) string { return v.TagValueScope }).(pulumi.StringOutput)
 }
@@ -3707,9 +3657,9 @@ func (o GetRulesRuleArrayOutput) Index(i pulumi.IntInput) GetRulesRuleOutput {
 }
 
 type GetRulesRuleCompliance struct {
-	// The compliance evaluation result of the target resources.
+	// (String) The compliance evaluation result of the target resources.
 	ComplianceType string `pulumi:"complianceType"`
-	// The number of resources with the specified compliance evaluation result.
+	// (Int) The number of resources with the specified compliance evaluation result.
 	Count int `pulumi:"count"`
 }
 
@@ -3725,9 +3675,9 @@ type GetRulesRuleComplianceInput interface {
 }
 
 type GetRulesRuleComplianceArgs struct {
-	// The compliance evaluation result of the target resources.
+	// (String) The compliance evaluation result of the target resources.
 	ComplianceType pulumi.StringInput `pulumi:"complianceType"`
-	// The number of resources with the specified compliance evaluation result.
+	// (Int) The number of resources with the specified compliance evaluation result.
 	Count pulumi.IntInput `pulumi:"count"`
 }
 
@@ -3782,12 +3732,12 @@ func (o GetRulesRuleComplianceOutput) ToGetRulesRuleComplianceOutputWithContext(
 	return o
 }
 
-// The compliance evaluation result of the target resources.
+// (String) The compliance evaluation result of the target resources.
 func (o GetRulesRuleComplianceOutput) ComplianceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesRuleCompliance) string { return v.ComplianceType }).(pulumi.StringOutput)
 }
 
-// The number of resources with the specified compliance evaluation result.
+// (Int) The number of resources with the specified compliance evaluation result.
 func (o GetRulesRuleComplianceOutput) Count() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRulesRuleCompliance) int { return v.Count }).(pulumi.IntOutput)
 }
@@ -3832,7 +3782,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ReportTemplateReportScopeInput)(nil)).Elem(), ReportTemplateReportScopeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ReportTemplateReportScopeArrayInput)(nil)).Elem(), ReportTemplateReportScopeArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RuleComplianceInput)(nil)).Elem(), RuleComplianceArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*RuleCompliancePtrInput)(nil)).Elem(), RuleComplianceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*RuleComplianceArrayInput)(nil)).Elem(), RuleComplianceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateCompliancePacksPackInput)(nil)).Elem(), GetAggregateCompliancePacksPackArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateCompliancePacksPackArrayInput)(nil)).Elem(), GetAggregateCompliancePacksPackArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAggregateCompliancePacksPackConfigRuleInput)(nil)).Elem(), GetAggregateCompliancePacksPackConfigRuleArgs{})
@@ -3884,7 +3834,7 @@ func init() {
 	pulumi.RegisterOutputType(ReportTemplateReportScopeOutput{})
 	pulumi.RegisterOutputType(ReportTemplateReportScopeArrayOutput{})
 	pulumi.RegisterOutputType(RuleComplianceOutput{})
-	pulumi.RegisterOutputType(RuleCompliancePtrOutput{})
+	pulumi.RegisterOutputType(RuleComplianceArrayOutput{})
 	pulumi.RegisterOutputType(GetAggregateCompliancePacksPackOutput{})
 	pulumi.RegisterOutputType(GetAggregateCompliancePacksPackArrayOutput{})
 	pulumi.RegisterOutputType(GetAggregateCompliancePacksPackConfigRuleOutput{})

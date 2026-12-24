@@ -214,7 +214,7 @@ type User struct {
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
 	// The user group. Valid values: `users`, `wheel`.
 	Group pulumi.StringOutput `pulumi:"group"`
-	// The user group ID.
+	// (String) The user group ID.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
 	// The SSH public-key content. This field is accepted only for create and is never returned. This parameter is mutually exclusive with the `password` parameter. This parameter takes effect when the cluster authentication method is set to key (not recommended).
 	//
@@ -224,7 +224,7 @@ type User struct {
 	//
 	// > **NOTE:** This parameter is only evaluated during resource creation and update. Modifying it in isolation will not trigger any action.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringOutput `pulumi:"userId"`
 	// The username.
 	UserName pulumi.StringOutput `pulumi:"userName"`
@@ -284,7 +284,7 @@ type userState struct {
 	ClusterId *string `pulumi:"clusterId"`
 	// The user group. Valid values: `users`, `wheel`.
 	Group *string `pulumi:"group"`
-	// The user group ID.
+	// (String) The user group ID.
 	GroupId *string `pulumi:"groupId"`
 	// The SSH public-key content. This field is accepted only for create and is never returned. This parameter is mutually exclusive with the `password` parameter. This parameter takes effect when the cluster authentication method is set to key (not recommended).
 	//
@@ -294,7 +294,7 @@ type userState struct {
 	//
 	// > **NOTE:** This parameter is only evaluated during resource creation and update. Modifying it in isolation will not trigger any action.
 	Password *string `pulumi:"password"`
-	// The user ID.
+	// (String) The user ID.
 	UserId *string `pulumi:"userId"`
 	// The username.
 	UserName *string `pulumi:"userName"`
@@ -305,7 +305,7 @@ type UserState struct {
 	ClusterId pulumi.StringPtrInput
 	// The user group. Valid values: `users`, `wheel`.
 	Group pulumi.StringPtrInput
-	// The user group ID.
+	// (String) The user group ID.
 	GroupId pulumi.StringPtrInput
 	// The SSH public-key content. This field is accepted only for create and is never returned. This parameter is mutually exclusive with the `password` parameter. This parameter takes effect when the cluster authentication method is set to key (not recommended).
 	//
@@ -315,7 +315,7 @@ type UserState struct {
 	//
 	// > **NOTE:** This parameter is only evaluated during resource creation and update. Modifying it in isolation will not trigger any action.
 	Password pulumi.StringPtrInput
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringPtrInput
 	// The username.
 	UserName pulumi.StringPtrInput
@@ -463,7 +463,7 @@ func (o UserOutput) Group() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Group }).(pulumi.StringOutput)
 }
 
-// The user group ID.
+// (String) The user group ID.
 func (o UserOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }
@@ -482,7 +482,7 @@ func (o UserOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *User) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
 
-// The user ID.
+// (String) The user ID.
 func (o UserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.UserId }).(pulumi.StringOutput)
 }

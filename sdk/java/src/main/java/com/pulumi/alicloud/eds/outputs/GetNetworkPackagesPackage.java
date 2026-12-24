@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetNetworkPackagesPackage {
     /**
-     * @return The bandwidth of package.
+     * @return (Int) The bandwidth of package.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The creation time of network package.
+     * @return (String) The creation time of network package.
      * 
      */
     private String createTime;
     /**
-     * @return The public IP address list of the network packet.
+     * @return (List) The public IP address list of the network packet.
      * 
      */
     private List<String> eipAddresses;
     /**
-     * @return The expired time of package.
+     * @return (String) The expired time of package.
      * 
      */
     private String expiredTime;
     /**
-     * @return The ID of the Network Package.
+     * @return (String) The ID of the Network Package.
      * 
      */
     private String id;
     /**
-     * @return The internet charge type  of  package.
+     * @return (String) The internet charge type  of  package.
      * 
      */
     private String internetChargeType;
     /**
-     * @return The ID of network package.
+     * @return (String) The ID of network package.
      * 
      */
     private String networkPackageId;
     /**
-     * @return The ID of office site.
+     * @return (String) The ID of office site.
      * 
      */
     private String officeSiteId;
     /**
-     * @return The name of office site.
+     * @return (String) The name of office site.
      * 
      */
     private String officeSiteName;
@@ -65,63 +65,63 @@ public final class GetNetworkPackagesPackage {
 
     private GetNetworkPackagesPackage() {}
     /**
-     * @return The bandwidth of package.
+     * @return (Int) The bandwidth of package.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The creation time of network package.
+     * @return (String) The creation time of network package.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The public IP address list of the network packet.
+     * @return (List) The public IP address list of the network packet.
      * 
      */
     public List<String> eipAddresses() {
         return this.eipAddresses;
     }
     /**
-     * @return The expired time of package.
+     * @return (String) The expired time of package.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The ID of the Network Package.
+     * @return (String) The ID of the Network Package.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The internet charge type  of  package.
+     * @return (String) The internet charge type  of  package.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return The ID of network package.
+     * @return (String) The ID of network package.
      * 
      */
     public String networkPackageId() {
         return this.networkPackageId;
     }
     /**
-     * @return The ID of office site.
+     * @return (String) The ID of office site.
      * 
      */
     public String officeSiteId() {
         return this.officeSiteId;
     }
     /**
-     * @return The name of office site.
+     * @return (String) The name of office site.
      * 
      */
     public String officeSiteName() {

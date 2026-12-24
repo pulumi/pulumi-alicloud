@@ -84,13 +84,19 @@ type Rule struct {
 
 	// The content type of the sensitive data detection rule. Valid values:
 	Category pulumi.IntOutput `pulumi:"category"`
-	// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+	// The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+	//
+	// > **NOTE:** From version 1.222.0, `content` can be modified.
 	Content pulumi.StringOutput `pulumi:"content"`
-	// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+	// The type of the content in the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
 	ContentCategory pulumi.StringOutput `pulumi:"contentCategory"`
-	// The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+	// (Int) The type of the sensitive data detection rule.
 	CustomType pulumi.IntOutput `pulumi:"customType"`
-	// The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+	// The description of the rule.
+	//
+	// > **NOTE:** From version 1.222.0, `description` cannot be modified.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The language of the content within the request and response. Default value: `zh`. Valid values:
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
@@ -100,15 +106,21 @@ type Rule struct {
 	ProductId pulumi.StringPtrOutput `pulumi:"productId"`
 	// The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
 	RiskLevelId pulumi.StringPtrOutput `pulumi:"riskLevelId"`
-	// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+	// The name of the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `ruleName` can be modified.
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
 	// The type of the sensitive data detection rule. Valid values:
 	RuleType pulumi.IntPtrOutput `pulumi:"ruleType"`
-	// The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+	// The statistical expression.
+	//
+	// > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
 	StatExpress pulumi.StringPtrOutput `pulumi:"statExpress"`
 	// Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
 	Status pulumi.IntOutput `pulumi:"status"`
-	// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+	// The code of the service to which the sensitive data detection rule is applied.
+	//
+	// > **NOTE:** From version 1.222.0, `target` cannot be modified.
 	Target pulumi.StringPtrOutput `pulumi:"target"`
 	// The risk level of the alert that is triggered. Valid values:
 	WarnLevel pulumi.IntPtrOutput `pulumi:"warnLevel"`
@@ -155,13 +167,19 @@ func GetRule(ctx *pulumi.Context,
 type ruleState struct {
 	// The content type of the sensitive data detection rule. Valid values:
 	Category *int `pulumi:"category"`
-	// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+	// The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+	//
+	// > **NOTE:** From version 1.222.0, `content` can be modified.
 	Content *string `pulumi:"content"`
-	// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+	// The type of the content in the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
 	ContentCategory *string `pulumi:"contentCategory"`
-	// The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+	// (Int) The type of the sensitive data detection rule.
 	CustomType *int `pulumi:"customType"`
-	// The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+	// The description of the rule.
+	//
+	// > **NOTE:** From version 1.222.0, `description` cannot be modified.
 	Description *string `pulumi:"description"`
 	// The language of the content within the request and response. Default value: `zh`. Valid values:
 	Lang *string `pulumi:"lang"`
@@ -171,15 +189,21 @@ type ruleState struct {
 	ProductId *string `pulumi:"productId"`
 	// The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
 	RiskLevelId *string `pulumi:"riskLevelId"`
-	// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+	// The name of the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `ruleName` can be modified.
 	RuleName *string `pulumi:"ruleName"`
 	// The type of the sensitive data detection rule. Valid values:
 	RuleType *int `pulumi:"ruleType"`
-	// The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+	// The statistical expression.
+	//
+	// > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
 	StatExpress *string `pulumi:"statExpress"`
 	// Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
 	Status *int `pulumi:"status"`
-	// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+	// The code of the service to which the sensitive data detection rule is applied.
+	//
+	// > **NOTE:** From version 1.222.0, `target` cannot be modified.
 	Target *string `pulumi:"target"`
 	// The risk level of the alert that is triggered. Valid values:
 	WarnLevel *int `pulumi:"warnLevel"`
@@ -188,13 +212,19 @@ type ruleState struct {
 type RuleState struct {
 	// The content type of the sensitive data detection rule. Valid values:
 	Category pulumi.IntPtrInput
-	// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+	// The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+	//
+	// > **NOTE:** From version 1.222.0, `content` can be modified.
 	Content pulumi.StringPtrInput
-	// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+	// The type of the content in the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
 	ContentCategory pulumi.StringPtrInput
-	// The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+	// (Int) The type of the sensitive data detection rule.
 	CustomType pulumi.IntPtrInput
-	// The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+	// The description of the rule.
+	//
+	// > **NOTE:** From version 1.222.0, `description` cannot be modified.
 	Description pulumi.StringPtrInput
 	// The language of the content within the request and response. Default value: `zh`. Valid values:
 	Lang pulumi.StringPtrInput
@@ -204,15 +234,21 @@ type RuleState struct {
 	ProductId pulumi.StringPtrInput
 	// The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
 	RiskLevelId pulumi.StringPtrInput
-	// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+	// The name of the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `ruleName` can be modified.
 	RuleName pulumi.StringPtrInput
 	// The type of the sensitive data detection rule. Valid values:
 	RuleType pulumi.IntPtrInput
-	// The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+	// The statistical expression.
+	//
+	// > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
 	StatExpress pulumi.StringPtrInput
 	// Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
 	Status pulumi.IntPtrInput
-	// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+	// The code of the service to which the sensitive data detection rule is applied.
+	//
+	// > **NOTE:** From version 1.222.0, `target` cannot be modified.
 	Target pulumi.StringPtrInput
 	// The risk level of the alert that is triggered. Valid values:
 	WarnLevel pulumi.IntPtrInput
@@ -231,11 +267,17 @@ func RuleExists(ctx *pulumi.Context,
 type ruleArgs struct {
 	// The content type of the sensitive data detection rule. Valid values:
 	Category int `pulumi:"category"`
-	// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+	// The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+	//
+	// > **NOTE:** From version 1.222.0, `content` can be modified.
 	Content string `pulumi:"content"`
-	// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+	// The type of the content in the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
 	ContentCategory *string `pulumi:"contentCategory"`
-	// The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+	// The description of the rule.
+	//
+	// > **NOTE:** From version 1.222.0, `description` cannot be modified.
 	Description *string `pulumi:"description"`
 	// The language of the content within the request and response. Default value: `zh`. Valid values:
 	Lang *string `pulumi:"lang"`
@@ -245,15 +287,21 @@ type ruleArgs struct {
 	ProductId *string `pulumi:"productId"`
 	// The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
 	RiskLevelId *string `pulumi:"riskLevelId"`
-	// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+	// The name of the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `ruleName` can be modified.
 	RuleName string `pulumi:"ruleName"`
 	// The type of the sensitive data detection rule. Valid values:
 	RuleType *int `pulumi:"ruleType"`
-	// The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+	// The statistical expression.
+	//
+	// > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
 	StatExpress *string `pulumi:"statExpress"`
 	// Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
 	Status *int `pulumi:"status"`
-	// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+	// The code of the service to which the sensitive data detection rule is applied.
+	//
+	// > **NOTE:** From version 1.222.0, `target` cannot be modified.
 	Target *string `pulumi:"target"`
 	// The risk level of the alert that is triggered. Valid values:
 	WarnLevel *int `pulumi:"warnLevel"`
@@ -263,11 +311,17 @@ type ruleArgs struct {
 type RuleArgs struct {
 	// The content type of the sensitive data detection rule. Valid values:
 	Category pulumi.IntInput
-	// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+	// The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+	//
+	// > **NOTE:** From version 1.222.0, `content` can be modified.
 	Content pulumi.StringInput
-	// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+	// The type of the content in the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
 	ContentCategory pulumi.StringPtrInput
-	// The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+	// The description of the rule.
+	//
+	// > **NOTE:** From version 1.222.0, `description` cannot be modified.
 	Description pulumi.StringPtrInput
 	// The language of the content within the request and response. Default value: `zh`. Valid values:
 	Lang pulumi.StringPtrInput
@@ -277,15 +331,21 @@ type RuleArgs struct {
 	ProductId pulumi.StringPtrInput
 	// The sensitivity level of the sensitive data that hits the sensitive data detection rule. Valid values:
 	RiskLevelId pulumi.StringPtrInput
-	// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+	// The name of the sensitive data detection rule.
+	//
+	// > **NOTE:** From version 1.222.0, `ruleName` can be modified.
 	RuleName pulumi.StringInput
 	// The type of the sensitive data detection rule. Valid values:
 	RuleType pulumi.IntPtrInput
-	// The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+	// The statistical expression.
+	//
+	// > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
 	StatExpress pulumi.StringPtrInput
 	// Sensitive Specifies whether to enable the sensitive data detection rule. Valid values:
 	Status pulumi.IntPtrInput
-	// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+	// The code of the service to which the sensitive data detection rule is applied.
+	//
+	// > **NOTE:** From version 1.222.0, `target` cannot be modified.
 	Target pulumi.StringPtrInput
 	// The risk level of the alert that is triggered. Valid values:
 	WarnLevel pulumi.IntPtrInput
@@ -383,22 +443,28 @@ func (o RuleOutput) Category() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntOutput { return v.Category }).(pulumi.IntOutput)
 }
 
-// The content of the sensitive data detection rule. **NOTE:** From version 1.222.0, `content` can be modified.
+// The content of the sensitive data detection rule, in JSON array format. Each element contains a `rule` array of matching conditions and a `ruleRelation` key. Each matching condition contains `operator` (the match operator, such as `contains`), `target` (the matched field) and `value` (the match value). For example, `[{"rule":[{"operator":"contains","target":"content","value":"example-content"}],"ruleRelation":"AND"}]`.
+//
+// > **NOTE:** From version 1.222.0, `content` can be modified.
 func (o RuleOutput) Content() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.Content }).(pulumi.StringOutput)
 }
 
-// The type of the content in the sensitive data detection rule. **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
+// The type of the content in the sensitive data detection rule.
+//
+// > **NOTE:** From version 1.222.0, `contentCategory` cannot be modified.
 func (o RuleOutput) ContentCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.ContentCategory }).(pulumi.StringOutput)
 }
 
-// The type of the sensitive data detection rule. **NOTE:** From version 1.222.0, `customType` cannot be specified when create Rule.
+// (Int) The type of the sensitive data detection rule.
 func (o RuleOutput) CustomType() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntOutput { return v.CustomType }).(pulumi.IntOutput)
 }
 
-// The description of the rule. **NOTE:** From version 1.222.0, `description` cannot be modified.
+// The description of the rule.
+//
+// > **NOTE:** From version 1.222.0, `description` cannot be modified.
 func (o RuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -423,7 +489,9 @@ func (o RuleOutput) RiskLevelId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringPtrOutput { return v.RiskLevelId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the sensitive data detection rule. **NOTE:** From version 1.222.0, `ruleName` can be modified.
+// The name of the sensitive data detection rule.
+//
+// > **NOTE:** From version 1.222.0, `ruleName` can be modified.
 func (o RuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.RuleName }).(pulumi.StringOutput)
 }
@@ -433,7 +501,9 @@ func (o RuleOutput) RuleType() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntPtrOutput { return v.RuleType }).(pulumi.IntPtrOutput)
 }
 
-// The statistical expression. **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
+// The statistical expression.
+//
+// > **NOTE:** From version 1.222.0, `statExpress` cannot be modified.
 func (o RuleOutput) StatExpress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringPtrOutput { return v.StatExpress }).(pulumi.StringPtrOutput)
 }
@@ -443,7 +513,9 @@ func (o RuleOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }
 
-// The code of the service to which the sensitive data detection rule is applied. **NOTE:** From version 1.222.0, `target` cannot be modified.
+// The code of the service to which the sensitive data detection rule is applied.
+//
+// > **NOTE:** From version 1.222.0, `target` cannot be modified.
 func (o RuleOutput) Target() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringPtrOutput { return v.Target }).(pulumi.StringPtrOutput)
 }

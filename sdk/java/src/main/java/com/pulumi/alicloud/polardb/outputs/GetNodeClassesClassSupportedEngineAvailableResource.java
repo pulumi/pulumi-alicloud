@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetNodeClassesClassSupportedEngineAvailableResource {
     /**
-     * @return The PolarDB node class type by the user.
+     * @return The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
      * 
      */
     private String dbNodeClass;
 
     private GetNodeClassesClassSupportedEngineAvailableResource() {}
     /**
-     * @return The PolarDB node class type by the user.
+     * @return The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
      * 
      */
     public String dbNodeClass() {

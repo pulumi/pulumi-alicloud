@@ -18,19 +18,19 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string AccountName;
         /// <summary>
-        /// The privilege of account access database.
+        /// (String) The privilege of account access database.
         /// </summary>
         public readonly string AccountPrivilege;
         /// <summary>
-        /// Privilege type of account.
+        /// (String) Privilege type of account.
         /// </summary>
         public readonly string AccountType;
         /// <summary>
-        /// The description of account.
+        /// (String) The description of account.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Account.
+        /// (String) The ID of the Account.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.KVStore.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The status of account.
+        /// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
         /// </summary>
         public readonly string Status;
 

@@ -90,15 +90,15 @@ type Domain struct {
 	CertId pulumi.StringOutput `pulumi:"certId"`
 	// The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
 	CertName pulumi.StringOutput `pulumi:"certName"`
-	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
 	CertRegion pulumi.StringOutput `pulumi:"certRegion"`
-	// The certificate type.
+	// The certificate type. Valid values: `upload`, `cas`, `free`.
 	CertType pulumi.StringOutput `pulumi:"certType"`
 	// The URL that is used for health checks.
 	CheckUrl pulumi.StringPtrOutput `pulumi:"checkUrl"`
-	// The CNAME domain name corresponding to the accelerated domain name.
+	// (String) The CNAME domain name corresponding to the accelerated domain name.
 	Cname pulumi.StringOutput `pulumi:"cname"`
-	// The time when the accelerated domain name was created.
+	// (String) The time when the accelerated domain name was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The accelerated domain name. You can specify multiple domain names and separate them with commas (,). You can specify up to 500 domain names in each request. The query results of multiple domain names are aggregated. If you do not specify this parameter, data of all accelerated domain names under your account is queried.
 	DomainName pulumi.StringOutput `pulumi:"domainName"`
@@ -116,7 +116,7 @@ type Domain struct {
 	Sources DomainSourceArrayOutput `pulumi:"sources"`
 	// The private key. Specify the private key only if you want to enable the SSL certificate.
 	SslPri pulumi.StringPtrOutput `pulumi:"sslPri"`
-	// Specifies whether to enable the SSL certificate. Valid values:
+	// Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
 	SslProtocol pulumi.StringPtrOutput `pulumi:"sslProtocol"`
 	// The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
 	SslPub pulumi.StringOutput `pulumi:"sslPub"`
@@ -172,15 +172,15 @@ type domainState struct {
 	CertId *string `pulumi:"certId"`
 	// The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
 	CertName *string `pulumi:"certName"`
-	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
 	CertRegion *string `pulumi:"certRegion"`
-	// The certificate type.
+	// The certificate type. Valid values: `upload`, `cas`, `free`.
 	CertType *string `pulumi:"certType"`
 	// The URL that is used for health checks.
 	CheckUrl *string `pulumi:"checkUrl"`
-	// The CNAME domain name corresponding to the accelerated domain name.
+	// (String) The CNAME domain name corresponding to the accelerated domain name.
 	Cname *string `pulumi:"cname"`
-	// The time when the accelerated domain name was created.
+	// (String) The time when the accelerated domain name was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The accelerated domain name. You can specify multiple domain names and separate them with commas (,). You can specify up to 500 domain names in each request. The query results of multiple domain names are aggregated. If you do not specify this parameter, data of all accelerated domain names under your account is queried.
 	DomainName *string `pulumi:"domainName"`
@@ -198,7 +198,7 @@ type domainState struct {
 	Sources []DomainSource `pulumi:"sources"`
 	// The private key. Specify the private key only if you want to enable the SSL certificate.
 	SslPri *string `pulumi:"sslPri"`
-	// Specifies whether to enable the SSL certificate. Valid values:
+	// Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
 	SslProtocol *string `pulumi:"sslProtocol"`
 	// The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
 	SslPub *string `pulumi:"sslPub"`
@@ -215,15 +215,15 @@ type DomainState struct {
 	CertId pulumi.StringPtrInput
 	// The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
 	CertName pulumi.StringPtrInput
-	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
 	CertRegion pulumi.StringPtrInput
-	// The certificate type.
+	// The certificate type. Valid values: `upload`, `cas`, `free`.
 	CertType pulumi.StringPtrInput
 	// The URL that is used for health checks.
 	CheckUrl pulumi.StringPtrInput
-	// The CNAME domain name corresponding to the accelerated domain name.
+	// (String) The CNAME domain name corresponding to the accelerated domain name.
 	Cname pulumi.StringPtrInput
-	// The time when the accelerated domain name was created.
+	// (String) The time when the accelerated domain name was created.
 	CreateTime pulumi.StringPtrInput
 	// The accelerated domain name. You can specify multiple domain names and separate them with commas (,). You can specify up to 500 domain names in each request. The query results of multiple domain names are aggregated. If you do not specify this parameter, data of all accelerated domain names under your account is queried.
 	DomainName pulumi.StringPtrInput
@@ -241,7 +241,7 @@ type DomainState struct {
 	Sources DomainSourceArrayInput
 	// The private key. Specify the private key only if you want to enable the SSL certificate.
 	SslPri pulumi.StringPtrInput
-	// Specifies whether to enable the SSL certificate. Valid values:
+	// Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
 	SslProtocol pulumi.StringPtrInput
 	// The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
 	SslPub pulumi.StringPtrInput
@@ -268,9 +268,9 @@ type domainArgs struct {
 	CertId *string `pulumi:"certId"`
 	// The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
 	CertName *string `pulumi:"certName"`
-	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
 	CertRegion *string `pulumi:"certRegion"`
-	// The certificate type.
+	// The certificate type. Valid values: `upload`, `cas`, `free`.
 	CertType *string `pulumi:"certType"`
 	// The URL that is used for health checks.
 	CheckUrl *string `pulumi:"checkUrl"`
@@ -290,7 +290,7 @@ type domainArgs struct {
 	Sources []DomainSource `pulumi:"sources"`
 	// The private key. Specify the private key only if you want to enable the SSL certificate.
 	SslPri *string `pulumi:"sslPri"`
-	// Specifies whether to enable the SSL certificate. Valid values:
+	// Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
 	SslProtocol *string `pulumi:"sslProtocol"`
 	// The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
 	SslPub *string `pulumi:"sslPub"`
@@ -308,9 +308,9 @@ type DomainArgs struct {
 	CertId pulumi.StringPtrInput
 	// The name of the new certificate. You can specify only one certificate name. This parameter is optional and valid only when `CertType` is set to `upload`.
 	CertName pulumi.StringPtrInput
-	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+	// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
 	CertRegion pulumi.StringPtrInput
-	// The certificate type.
+	// The certificate type. Valid values: `upload`, `cas`, `free`.
 	CertType pulumi.StringPtrInput
 	// The URL that is used for health checks.
 	CheckUrl pulumi.StringPtrInput
@@ -330,7 +330,7 @@ type DomainArgs struct {
 	Sources DomainSourceArrayInput
 	// The private key. Specify the private key only if you want to enable the SSL certificate.
 	SslPri pulumi.StringPtrInput
-	// Specifies whether to enable the SSL certificate. Valid values:
+	// Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
 	SslProtocol pulumi.StringPtrInput
 	// The content of the SSL certificate. Specify the content of the SSL certificate only if you want to enable the SSL certificate.
 	SslPub pulumi.StringPtrInput
@@ -439,12 +439,12 @@ func (o DomainOutput) CertName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.CertName }).(pulumi.StringOutput)
 }
 
-// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
 func (o DomainOutput) CertRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.CertRegion }).(pulumi.StringOutput)
 }
 
-// The certificate type.
+// The certificate type. Valid values: `upload`, `cas`, `free`.
 func (o DomainOutput) CertType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.CertType }).(pulumi.StringOutput)
 }
@@ -454,12 +454,12 @@ func (o DomainOutput) CheckUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.CheckUrl }).(pulumi.StringPtrOutput)
 }
 
-// The CNAME domain name corresponding to the accelerated domain name.
+// (String) The CNAME domain name corresponding to the accelerated domain name.
 func (o DomainOutput) Cname() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.Cname }).(pulumi.StringOutput)
 }
 
-// The time when the accelerated domain name was created.
+// (String) The time when the accelerated domain name was created.
 func (o DomainOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -504,7 +504,7 @@ func (o DomainOutput) SslPri() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.SslPri }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable the SSL certificate. Valid values:
+// Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
 func (o DomainOutput) SslProtocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringPtrOutput { return v.SslProtocol }).(pulumi.StringPtrOutput)
 }

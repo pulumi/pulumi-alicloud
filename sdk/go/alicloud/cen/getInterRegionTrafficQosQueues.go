@@ -13,7 +13,7 @@ import (
 
 // This data source provides Cen Inter Region Traffic Qos Queue available to the user.
 //
-// > **NOTE:** Available in 1.195.0+
+// > **NOTE:** Available since v1.195.0+
 //
 // ## Example Usage
 //
@@ -71,15 +71,15 @@ type GetInterRegionTrafficQosQueuesArgs struct {
 type GetInterRegionTrafficQosQueuesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Inter Region Traffic Qos Queue IDs.
+	// (List) A list of Inter Region Traffic Qos Queue IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Inter Region Traffic Qos Queues.
+	// (List) A list of name of Inter Region Traffic Qos Queues.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Inter Region Traffic Qos Queue Entries. Each element contains the following attributes:
+	// A list of Inter Region Traffic Qos Queue Entries.
 	Queues []GetInterRegionTrafficQosQueuesQueue `pulumi:"queues"`
-	// The ID of the traffic scheduling policy.
+	// (String) The ID of the traffic scheduling policy.
 	TrafficQosPolicyId string `pulumi:"trafficQosPolicyId"`
 }
 
@@ -124,7 +124,7 @@ func (o GetInterRegionTrafficQosQueuesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Inter Region Traffic Qos Queue IDs.
+// (List) A list of Inter Region Traffic Qos Queue IDs.
 func (o GetInterRegionTrafficQosQueuesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -133,7 +133,7 @@ func (o GetInterRegionTrafficQosQueuesResultOutput) NameRegex() pulumi.StringPtr
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Inter Region Traffic Qos Queues.
+// (List) A list of name of Inter Region Traffic Qos Queues.
 func (o GetInterRegionTrafficQosQueuesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -142,12 +142,12 @@ func (o GetInterRegionTrafficQosQueuesResultOutput) OutputFile() pulumi.StringPt
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Inter Region Traffic Qos Queue Entries. Each element contains the following attributes:
+// A list of Inter Region Traffic Qos Queue Entries.
 func (o GetInterRegionTrafficQosQueuesResultOutput) Queues() GetInterRegionTrafficQosQueuesQueueArrayOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesResult) []GetInterRegionTrafficQosQueuesQueue { return v.Queues }).(GetInterRegionTrafficQosQueuesQueueArrayOutput)
 }
 
-// The ID of the traffic scheduling policy.
+// (String) The ID of the traffic scheduling policy.
 func (o GetInterRegionTrafficQosQueuesResultOutput) TrafficQosPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInterRegionTrafficQosQueuesResult) string { return v.TrafficQosPolicyId }).(pulumi.StringOutput)
 }

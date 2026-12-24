@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Sls
     ///             
     ///             {
     ///                 { "Type", "input_file" },
-    ///                 { "FilePaths", "[\\\"/home/*.log\\\"]" },
+    ///                 { "FilePaths", "[\"/home/*.log\"]" },
     ///                 { "EnableContainerDiscovery", "false" },
     ///                 { "MaxDirSearchDepth", "0" },
     ///                 { "FileEncoding", "utf8" },
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Sls
     ///                 { "Type", "processor_parse_regex_native" },
     ///                 { "SourceKey", "content" },
     ///                 { "Regex", ".*" },
-    ///                 { "Keys", "[\\\"key1\\\",\\\"key2\\\"]" },
+    ///                 { "Keys", "[\"key1\",\"key2\"]" },
     ///             },
     ///         },
     ///         Flushers = new[]

@@ -17,14 +17,14 @@ public final class NetworkRouteTableArgs extends com.pulumi.resources.ResourceAr
     public static final NetworkRouteTableArgs Empty = new NetworkRouteTableArgs();
 
     /**
-     * The binding type of the created routing table. Value: `Gateway`.
+     * The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      * 
      */
     @Import(name="associateType", required=true)
     private Output<String> associateType;
 
     /**
-     * @return The binding type of the created routing table. Value: `Gateway`.
+     * @return The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      * 
      */
     public Output<String> associateType() {
@@ -104,7 +104,7 @@ public final class NetworkRouteTableArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param associateType The binding type of the created routing table. Value: `Gateway`.
+         * @param associateType The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class NetworkRouteTableArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param associateType The binding type of the created routing table. Value: `Gateway`.
+         * @param associateType The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
          * 
          * @return builder
          * 

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterRelateClusterInfoResult
     {
         /// <summary>
-        /// The ID of the associated cluster.
+        /// (String) The ID of the associated cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The name of the associated cluster.
+        /// The cluster name.
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// The cluster type of the associated cluster.
+        /// (String) Cluster type.
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// The status  of the associated cluster.
+        /// (String) The status of the associated cluster.
         /// </summary>
         public readonly string Status;
 

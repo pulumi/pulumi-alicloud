@@ -61,7 +61,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         public Input<Inputs.ServiceMeshMeshConfigOpaGetArgs>? Opa { get; set; }
 
         /// <summary>
-        /// Out to the traffic policy
+        /// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         /// </summary>
         [Input("outboundTrafficPolicy")]
         public Input<string>? OutboundTrafficPolicy { get; set; }
@@ -72,11 +72,17 @@ namespace Pulumi.AliCloud.ServiceMesh.Inputs
         [Input("pilot")]
         public Input<Inputs.ServiceMeshMeshConfigPilotGetArgs>? Pilot { get; set; }
 
+        [Input("prometheuses")]
+        private InputList<Inputs.ServiceMeshMeshConfigPrometheusGetArgs>? _prometheuses;
+
         /// <summary>
         /// Prometheus configuration
         /// </summary>
-        [Input("prometheus")]
-        public Input<Inputs.ServiceMeshMeshConfigPrometheusGetArgs>? Prometheus { get; set; }
+        public InputList<Inputs.ServiceMeshMeshConfigPrometheusGetArgs> Prometheuses
+        {
+            get => _prometheuses ?? (_prometheuses = new InputList<Inputs.ServiceMeshMeshConfigPrometheusGetArgs>());
+            set => _prometheuses = value;
+        }
 
         /// <summary>
         /// Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `Proxy` below.

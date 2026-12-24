@@ -191,14 +191,14 @@ public class DdosBgpInstance extends com.pulumi.resources.CustomResource {
         return this.normalBandwidth;
     }
     /**
-     * The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+     * The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+     * @return The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
      * 
      */
     public Output<Optional<Integer>> period() {
@@ -219,14 +219,14 @@ public class DdosBgpInstance extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * (Available since v1.259.0) The status of the Instance.
+     * (String, Available since v1.259.0) The status of the Instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.259.0) The status of the Instance.
+     * @return (String, Available since v1.259.0) The status of the Instance.
      * 
      */
     public Output<String> status() {

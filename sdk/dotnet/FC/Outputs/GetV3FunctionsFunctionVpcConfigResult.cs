@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetV3FunctionsFunctionVpcConfigResult
     {
         /// <summary>
-        /// Security group ID.
+        /// (String) Security group ID.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// VPC network ID.
+        /// (String) VPC network ID.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// Switch List.
+        /// (List) Switch List.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 

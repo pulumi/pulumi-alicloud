@@ -57,7 +57,7 @@ class GetCertificatesResult:
     @pulumi.getter
     def certificates(self) -> Sequence['outputs.GetCertificatesCertificateResult']:
         """
-        A list of Waf Certificates. Each element contains the following attributes:
+        A list of Waf Certificates.
         """
         return pulumi.get(self, "certificates")
 
@@ -65,7 +65,7 @@ class GetCertificatesResult:
     @pulumi.getter
     def domain(self) -> Optional[_builtins.str]:
         """
-        The domain that you want to add to WAF.
+        (String) The domain that you want to add to WAF.
         """
         return pulumi.get(self, "domain")
 
@@ -86,7 +86,7 @@ class GetCertificatesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        WAF instance ID.
+        (String) WAF instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -99,7 +99,7 @@ class GetCertificatesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Certificate names.
+        (List) A list of Certificate names.
         """
         return pulumi.get(self, "names")
 

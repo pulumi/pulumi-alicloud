@@ -14,41 +14,47 @@ namespace Pulumi.AliCloud.KVStore.Outputs
     public sealed class GetConnectionsConnectionResult
     {
         /// <summary>
-        /// The connection string of the instance.
+        /// (String) The connection string of the instance.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// The network type of the instance.
+        /// (String) The network type of the instance.
         /// </summary>
         public readonly string DbInstanceNetType;
         /// <summary>
-        /// The expiration time of the classic network address.
+        /// (String) The expiration time of the classic network address.
         /// </summary>
         public readonly string ExpiredTime;
+        /// <summary>
+        /// (String) The ID of the instance.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) The ID of the instance.
+        /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The IP address of the instance.
+        /// (String) The IP address of the instance.
         /// </summary>
         public readonly string IpAddress;
         /// <summary>
-        /// The port number of the instance.
+        /// (String) The port number of the instance.
         /// </summary>
         public readonly string Port;
         /// <summary>
-        /// The remaining validity period of the endpoint of the classic network.
+        /// (String) The remaining validity period of the endpoint of the classic network.
         /// </summary>
         public readonly string Upgradeable;
         /// <summary>
-        /// The ID of the VPC where the instance is deployed.
+        /// (String) The ID of the VPC where the instance is deployed.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+        /// (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
         /// </summary>
         public readonly string VpcInstanceId;
         /// <summary>
-        /// The ID of the vSwitch.
+        /// (String) The ID of the vSwitch.
         /// </summary>
         public readonly string VswitchId;
 

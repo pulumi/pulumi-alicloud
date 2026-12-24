@@ -48,7 +48,7 @@ public final class ApiRequestParameter {
      */
     private String required;
     /**
-     * @return Parameter type which supports values of &#39;STRING&#39;,&#39;INT&#39;,&#39;BOOLEAN&#39;,&#39;LONG&#39;,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
+     * @return Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
      * 
      */
     private String type;
@@ -104,7 +104,7 @@ public final class ApiRequestParameter {
         return this.required;
     }
     /**
-     * @return Parameter type which supports values of &#39;STRING&#39;,&#39;INT&#39;,&#39;BOOLEAN&#39;,&#39;LONG&#39;,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
+     * @return Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
      * 
      */
     public String type() {

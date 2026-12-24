@@ -128,7 +128,7 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] account_password: Account Password
         :param pulumi.Input[_builtins.str] character_type: The account Comment Information type. Value:
         :param pulumi.Input[_builtins.str] instance_id: Instance Id
-        :param pulumi.Input[_builtins.str] status: Account Status
+        :param pulumi.Input[_builtins.str] status: (String) Account Status
         """
         if account_description is not None:
             pulumi.set(__self__, "account_description", account_description)
@@ -210,7 +210,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Account Status
+        (String) Account Status
         """
         return pulumi.get(self, "status")
 
@@ -454,7 +454,7 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_password: Account Password
         :param pulumi.Input[_builtins.str] character_type: The account Comment Information type. Value:
         :param pulumi.Input[_builtins.str] instance_id: Instance Id
-        :param pulumi.Input[_builtins.str] status: Account Status
+        :param pulumi.Input[_builtins.str] status: (String) Account Status
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -533,7 +533,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Account Status
+        (String) Account Status
         """
         return pulumi.get(self, "status")
 

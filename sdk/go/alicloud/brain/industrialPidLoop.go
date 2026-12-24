@@ -38,7 +38,7 @@ import (
 //				PidLoopConfiguration: pulumi.String("YourLoopConfiguration"),
 //				PidLoopDcsType:       pulumi.String("standard"),
 //				PidLoopIsCrucial:     pulumi.Bool(true),
-//				PidLoopName:          pulumi.String("tf-testAcc"),
+//				PidLoopName:          pulumi.String("tf-example"),
 //				PidLoopType:          pulumi.String("0"),
 //				PidProjectId:         pulumi.String("856c6b8f-ca63-40a4-xxxx-xxxx"),
 //			})
@@ -63,7 +63,12 @@ import (
 type IndustrialPidLoop struct {
 	pulumi.CustomResourceState
 
-	// The Pid Loop Configuration.
+	// The configuration of the PID loop, in JSON format. The object contains the following keys:
+	// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+	// - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+	// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+	//
+	// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
 	PidLoopConfiguration pulumi.StringOutput `pulumi:"pidLoopConfiguration"`
 	// The dcs type of Pid Loop. Valid values: `standard`.
 	PidLoopDcsType pulumi.StringOutput `pulumi:"pidLoopDcsType"`
@@ -77,7 +82,7 @@ type IndustrialPidLoop struct {
 	PidLoopType pulumi.StringOutput `pulumi:"pidLoopType"`
 	// The pid project id.
 	PidProjectId pulumi.StringOutput `pulumi:"pidProjectId"`
-	// The status of Pid Loop.
+	// (String) The status of Pid Loop.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -129,7 +134,12 @@ func GetIndustrialPidLoop(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IndustrialPidLoop resources.
 type industrialPidLoopState struct {
-	// The Pid Loop Configuration.
+	// The configuration of the PID loop, in JSON format. The object contains the following keys:
+	// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+	// - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+	// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+	//
+	// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
 	PidLoopConfiguration *string `pulumi:"pidLoopConfiguration"`
 	// The dcs type of Pid Loop. Valid values: `standard`.
 	PidLoopDcsType *string `pulumi:"pidLoopDcsType"`
@@ -143,12 +153,17 @@ type industrialPidLoopState struct {
 	PidLoopType *string `pulumi:"pidLoopType"`
 	// The pid project id.
 	PidProjectId *string `pulumi:"pidProjectId"`
-	// The status of Pid Loop.
+	// (String) The status of Pid Loop.
 	Status *string `pulumi:"status"`
 }
 
 type IndustrialPidLoopState struct {
-	// The Pid Loop Configuration.
+	// The configuration of the PID loop, in JSON format. The object contains the following keys:
+	// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+	// - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+	// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+	//
+	// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
 	PidLoopConfiguration pulumi.StringPtrInput
 	// The dcs type of Pid Loop. Valid values: `standard`.
 	PidLoopDcsType pulumi.StringPtrInput
@@ -162,7 +177,7 @@ type IndustrialPidLoopState struct {
 	PidLoopType pulumi.StringPtrInput
 	// The pid project id.
 	PidProjectId pulumi.StringPtrInput
-	// The status of Pid Loop.
+	// (String) The status of Pid Loop.
 	Status pulumi.StringPtrInput
 }
 
@@ -177,7 +192,12 @@ func IndustrialPidLoopExists(ctx *pulumi.Context,
 }
 
 type industrialPidLoopArgs struct {
-	// The Pid Loop Configuration.
+	// The configuration of the PID loop, in JSON format. The object contains the following keys:
+	// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+	// - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+	// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+	//
+	// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
 	PidLoopConfiguration string `pulumi:"pidLoopConfiguration"`
 	// The dcs type of Pid Loop. Valid values: `standard`.
 	PidLoopDcsType string `pulumi:"pidLoopDcsType"`
@@ -195,7 +215,12 @@ type industrialPidLoopArgs struct {
 
 // The set of arguments for constructing a IndustrialPidLoop resource.
 type IndustrialPidLoopArgs struct {
-	// The Pid Loop Configuration.
+	// The configuration of the PID loop, in JSON format. The object contains the following keys:
+	// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+	// - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+	// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+	//
+	// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
 	PidLoopConfiguration pulumi.StringInput
 	// The dcs type of Pid Loop. Valid values: `standard`.
 	PidLoopDcsType pulumi.StringInput
@@ -298,7 +323,12 @@ func (o IndustrialPidLoopOutput) ToIndustrialPidLoopOutputWithContext(ctx contex
 	return o
 }
 
-// The Pid Loop Configuration.
+// The configuration of the PID loop, in JSON format. The object contains the following keys:
+// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `op`, `pv`, `sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `integral`, `splitRangeControl`, `kp`, `kd`, `ti`, `td`, `opParam`, `pvRange` and `spOperate`.
+// - `identParam` - (Object) The model identification parameters, including `delay` and `modelType`.
+// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+//
+// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
 func (o IndustrialPidLoopOutput) PidLoopConfiguration() pulumi.StringOutput {
 	return o.ApplyT(func(v *IndustrialPidLoop) pulumi.StringOutput { return v.PidLoopConfiguration }).(pulumi.StringOutput)
 }
@@ -333,7 +363,7 @@ func (o IndustrialPidLoopOutput) PidProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IndustrialPidLoop) pulumi.StringOutput { return v.PidProjectId }).(pulumi.StringOutput)
 }
 
-// The status of Pid Loop.
+// (String) The status of Pid Loop.
 func (o IndustrialPidLoopOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *IndustrialPidLoop) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

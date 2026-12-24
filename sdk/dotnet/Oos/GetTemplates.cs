@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Oos
         /// <summary>
         /// This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.92.0+.
+        /// &gt; **NOTE:** Available since v1.92.0.
         /// 
         /// ## Example Usage
         /// 
@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.Oos
         /// <summary>
         /// This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.92.0+.
+        /// &gt; **NOTE:** Available since v1.92.0.
         /// 
         /// ## Example Usage
         /// 
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Oos
         /// <summary>
         /// This data source provides a list of OOS Templates in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.92.0+.
+        /// &gt; **NOTE:** Available since v1.92.0.
         /// 
         /// ## Example Usage
         /// 
@@ -130,7 +130,13 @@ namespace Pulumi.AliCloud.Oos
     public sealed class GetTemplatesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The category of template.
+        /// The category of template. Supported values:
+        /// - `TimerTrigger`: Timer trigger template.
+        /// - `EventTrigger`: Event trigger template.
+        /// - `AlarmTrigger`: Alarm trigger template.
+        /// - `Other`: Other template.
+        /// 
+        /// &gt; **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
@@ -163,7 +169,7 @@ namespace Pulumi.AliCloud.Oos
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of OOS Template ids. Each element in the list is same as template_name.
+        /// A list of OOS Template ids. Each element in the list is same as `TemplateName`.
         /// </summary>
         public List<string> Ids
         {
@@ -172,7 +178,7 @@ namespace Pulumi.AliCloud.Oos
         }
 
         /// <summary>
-        /// A regex string to filter the results by the template_name.
+        /// A regex string to filter the results by the `TemplateName`.
         /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
@@ -220,7 +226,10 @@ namespace Pulumi.AliCloud.Oos
         public string? TemplateFormat { get; set; }
 
         /// <summary>
-        /// The type of OOS Template.
+        /// The type of OOS template. Supported values:
+        /// - `Automation`: Automation template.
+        /// - `State`: Configuration list (State) template.
+        /// - `Package`: Package template.
         /// </summary>
         [Input("templateType")]
         public string? TemplateType { get; set; }
@@ -234,7 +243,13 @@ namespace Pulumi.AliCloud.Oos
     public sealed class GetTemplatesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The category of template.
+        /// The category of template. Supported values:
+        /// - `TimerTrigger`: Timer trigger template.
+        /// - `EventTrigger`: Event trigger template.
+        /// - `AlarmTrigger`: Alarm trigger template.
+        /// - `Other`: Other template.
+        /// 
+        /// &gt; **NOTE:** The API description lists these categories with "etc."; additional categories may be supported.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -267,7 +282,7 @@ namespace Pulumi.AliCloud.Oos
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of OOS Template ids. Each element in the list is same as template_name.
+        /// A list of OOS Template ids. Each element in the list is same as `TemplateName`.
         /// </summary>
         public InputList<string> Ids
         {
@@ -276,7 +291,7 @@ namespace Pulumi.AliCloud.Oos
         }
 
         /// <summary>
-        /// A regex string to filter the results by the template_name.
+        /// A regex string to filter the results by the `TemplateName`.
         /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
@@ -324,7 +339,10 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? TemplateFormat { get; set; }
 
         /// <summary>
-        /// The type of OOS Template.
+        /// The type of OOS template. Supported values:
+        /// - `Automation`: Automation template.
+        /// - `State`: Configuration list (State) template.
+        /// - `Package`: Package template.
         /// </summary>
         [Input("templateType")]
         public Input<string>? TemplateType { get; set; }
@@ -339,33 +357,57 @@ namespace Pulumi.AliCloud.Oos
     [OutputType]
     public sealed class GetTemplatesResult
     {
+        /// <summary>
+        /// (String) The category of the template.
+        /// </summary>
         public readonly string? Category;
+        /// <summary>
+        /// (String) The user who created the template.
+        /// </summary>
         public readonly string? CreatedBy;
+        /// <summary>
+        /// (String) The time when the template was created.
+        /// </summary>
         public readonly string? CreatedDate;
         public readonly string? CreatedDateAfter;
+        /// <summary>
+        /// (Bool) Whether the template has a trigger.
+        /// </summary>
         public readonly bool? HasTrigger;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of OOS Template ids. Each element in the list is same as template_name.
+        /// (List) A list of OOS Template ids. Each element in the list is same as `TemplateName`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// (Available in v1.114.0+) A list of OOS Template names.
+        /// (List, Available in v1.114.0+) A list of OOS Template names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The sharing type of the template.
+        /// </summary>
         public readonly string? ShareType;
         public readonly string? SortField;
         public readonly string? SortOrder;
+        /// <summary>
+        /// (Map) The tag of the resource.
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (String) The format of the template.
+        /// </summary>
         public readonly string? TemplateFormat;
+        /// <summary>
+        /// (String) The type of the OOS Template.
+        /// </summary>
         public readonly string? TemplateType;
         /// <summary>
-        /// A list of OOS Templates. Each element contains the following attributes:
+        /// A list of OOS Templates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTemplatesTemplateResult> Templates;
 

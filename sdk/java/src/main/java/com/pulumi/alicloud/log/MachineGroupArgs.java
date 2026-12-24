@@ -33,14 +33,14 @@ public final class MachineGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default to &#34;ip&#34;.
+     * The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default value: `ip`.
      * 
      */
     @Import(name="identifyType")
     private @Nullable Output<String> identifyType;
 
     /**
-     * @return The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default to &#34;ip&#34;.
+     * @return The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default value: `ip`.
      * 
      */
     public Optional<Output<String>> identifyType() {
@@ -152,7 +152,7 @@ public final class MachineGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param identifyType The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default to &#34;ip&#34;.
+         * @param identifyType The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default value: `ip`.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class MachineGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param identifyType The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default to &#34;ip&#34;.
+         * @param identifyType The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default value: `ip`.
          * 
          * @return builder
          * 

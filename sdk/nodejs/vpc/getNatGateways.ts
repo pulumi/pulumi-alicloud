@@ -127,7 +127,7 @@ export interface GetNatGatewaysResult {
     readonly dryRun?: boolean;
     readonly enableDetails?: boolean;
     /**
-     * A list of Nat gateways. Each element contains the following attributes:
+     * A list of Nat gateways.
      */
     readonly gateways: outputs.vpc.GetNatGatewaysGateway[];
     /**
@@ -135,48 +135,48 @@ export interface GetNatGatewaysResult {
      */
     readonly id: string;
     /**
-     * (Optional) A list of Nat gateways IDs.
+     * (Optional, List) A list of Nat gateways IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Nat gateways names.
+     * (List) A list of Nat gateways names.
      */
     readonly names: string[];
     /**
-     * The name of the NAT gateway.
+     * (String) The name of the NAT gateway.
      */
     readonly natGatewayName?: string;
     /**
-     * The type of the NAT gateway.
+     * (String) The type of the NAT gateway.
      */
     readonly natType?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The billing method of the NAT gateway.
+     * (String) The billing method of the NAT gateway.
      */
     readonly paymentType?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The specification of the NAT gateway.
+     * (String) The specification of the NAT gateway.
      */
     readonly specification?: string;
     /**
-     * The status of the NAT gateway.
+     * (String) The status of the NAT gateway.
      */
     readonly status?: string;
     /**
-     * The tags of NAT gateway.
+     * (Map) The tags of NAT gateway.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * The ID of the VPC.
+     * (String) The ID of the VPC.
      */
     readonly vpcId?: string;
 }

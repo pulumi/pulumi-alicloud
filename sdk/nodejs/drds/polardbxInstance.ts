@@ -105,7 +105,7 @@ export class PolardbxInstance extends pulumi.CustomResource {
      */
     declare public readonly cnNodeCount: pulumi.Output<number>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -125,7 +125,7 @@ export class PolardbxInstance extends pulumi.CustomResource {
      */
     declare public readonly dnStorageSpace: pulumi.Output<string>;
     /**
-     * Engine version, default 5.7
+     * Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      */
     declare public readonly engineVersion: pulumi.Output<string>;
     /**
@@ -143,7 +143,7 @@ export class PolardbxInstance extends pulumi.CustomResource {
      */
     declare public readonly primaryZone: pulumi.Output<string>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -163,7 +163,7 @@ export class PolardbxInstance extends pulumi.CustomResource {
      */
     declare public readonly specifiedDnSpecMapJson: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -301,7 +301,7 @@ export interface PolardbxInstanceState {
      */
     cnNodeCount?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -321,7 +321,7 @@ export interface PolardbxInstanceState {
      */
     dnStorageSpace?: pulumi.Input<string | undefined>;
     /**
-     * Engine version, default 5.7
+     * Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**
@@ -339,7 +339,7 @@ export interface PolardbxInstanceState {
      */
     primaryZone?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -359,7 +359,7 @@ export interface PolardbxInstanceState {
      */
     specifiedDnSpecMapJson?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -421,7 +421,7 @@ export interface PolardbxInstanceArgs {
      */
     dnStorageSpace?: pulumi.Input<string | undefined>;
     /**
-     * Engine version, default 5.7
+     * Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      */
     engineVersion?: pulumi.Input<string | undefined>;
     /**

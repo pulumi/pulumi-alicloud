@@ -187,7 +187,7 @@ export interface GetUsersArgs {
  */
 export interface GetUsersResult {
     /**
-     * The cluster ID.
+     * (String) The cluster ID.
      */
     readonly clusterId: string;
     /**
@@ -197,12 +197,12 @@ export interface GetUsersResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of User names.
+     * (List) A list of User names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Users. Each element contains the following attributes:
+     * A list of Users.
      */
     readonly users: outputs.ehpc.GetUsersUser[];
 }

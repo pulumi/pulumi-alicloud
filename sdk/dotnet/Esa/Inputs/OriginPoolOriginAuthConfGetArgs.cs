@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Esa.Inputs
     public sealed class OriginPoolOriginAuthConfGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The AccessKey to be passed when AuthType is set to PrivateCrossAccount or private.
+        /// The AccessKey to be passed when AuthType is set to `PrivateCrossAccount` or private.
         /// </summary>
         [Input("accessKey")]
         public Input<string>? AccessKey { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<string>? Region { get; set; }
 
         /// <summary>
-        /// The SecretKey to be passed when AuthType is set to PrivateCrossAccount or private.
+        /// The SecretKey to be passed when AuthType is set to `PrivateCrossAccount` or private.
         /// </summary>
         [Input("secretKey")]
         public Input<string>? SecretKey { get; set; }

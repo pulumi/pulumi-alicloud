@@ -110,7 +110,7 @@ type EdgeContainerAppRecord struct {
 
 	// The application ID
 	AppId pulumi.StringOutput `pulumi:"appId"`
-	// The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+	// (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The associated domain name.
 	RecordName pulumi.StringOutput `pulumi:"recordName"`
@@ -156,7 +156,7 @@ func GetEdgeContainerAppRecord(ctx *pulumi.Context,
 type edgeContainerAppRecordState struct {
 	// The application ID
 	AppId *string `pulumi:"appId"`
-	// The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+	// (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
 	// The associated domain name.
 	RecordName *string `pulumi:"recordName"`
@@ -167,7 +167,7 @@ type edgeContainerAppRecordState struct {
 type EdgeContainerAppRecordState struct {
 	// The application ID
 	AppId pulumi.StringPtrInput
-	// The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+	// (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
 	// The associated domain name.
 	RecordName pulumi.StringPtrInput
@@ -296,7 +296,7 @@ func (o EdgeContainerAppRecordOutput) AppId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerAppRecord) pulumi.StringOutput { return v.AppId }).(pulumi.StringOutput)
 }
 
-// The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
+// (String) The time when the domain name was added. The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mm:ss format. The time is displayed in UTC.
 func (o EdgeContainerAppRecordOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EdgeContainerAppRecord) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

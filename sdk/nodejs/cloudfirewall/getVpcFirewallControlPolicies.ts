@@ -88,7 +88,7 @@ export interface GetVpcFirewallControlPoliciesArgs {
     pageNumber?: number;
     pageSize?: number;
     /**
-     * Access control over VPC firewalls strategy access traffic of the protocol type.
+     * Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      */
     proto?: string;
     /**
@@ -114,19 +114,19 @@ export interface GetVpcFirewallControlPoliciesArgs {
  */
 export interface GetVpcFirewallControlPoliciesResult {
     /**
-     * Access control over VPC firewalls are set in the access traffic via Alibaba cloud firewall way (ACT).
+     * (String) Access control over VPC firewalls are set in the access traffic via Alibaba cloud firewall way (ACT).
      */
     readonly aclAction?: string;
     /**
-     * Access control over VPC firewalls strategy unique identifier.
+     * (String) Access control over VPC firewalls strategy unique identifier.
      */
     readonly aclUuid?: string;
     /**
-     * Access control over VPC firewalls description of the strategy information.
+     * (String) Access control over VPC firewalls description of the strategy information.
      */
     readonly description?: string;
     /**
-     * Access control over VPC firewalls strategy the destination address in.
+     * (String) Access control over VPC firewalls strategy the destination address in.
      */
     readonly destination?: string;
     /**
@@ -136,30 +136,30 @@ export interface GetVpcFirewallControlPoliciesResult {
     readonly ids: string[];
     readonly lang?: string;
     /**
-     * The UID of the member account of the current Alibaba cloud account.
+     * (String) The UID of the member account of the current Alibaba cloud account.
      */
     readonly memberUid?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * A list of Cloud Firewall Vpc Firewall Control Policies. Each element contains the following attributes:
+     * A list of Cloud Firewall Vpc Firewall Control Policies.
      */
     readonly policies: outputs.cloudfirewall.GetVpcFirewallControlPoliciesPolicy[];
     /**
-     * Access control over VPC firewalls strategy access traffic of the protocol type.
+     * (String) Access control over VPC firewalls strategy access traffic of the protocol type.
      */
     readonly proto?: string;
     /**
-     * The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
+     * (Bool) The enabled status of the access control policy. The policy is enabled by default after it is created. Value:
      */
     readonly release?: boolean;
     /**
-     * Access control over VPC firewalls strategy in the source address.
+     * (String) Access control over VPC firewalls strategy in the source address.
      */
     readonly source?: string;
     /**
-     * The ID of the VPC firewall instance.
+     * (String) The ID of the VPC firewall instance.
      */
     readonly vpcFirewallId: string;
 }
@@ -245,7 +245,7 @@ export interface GetVpcFirewallControlPoliciesOutputArgs {
     pageNumber?: pulumi.Input<number | undefined>;
     pageSize?: pulumi.Input<number | undefined>;
     /**
-     * Access control over VPC firewalls strategy access traffic of the protocol type.
+     * Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      */
     proto?: pulumi.Input<string | undefined>;
     /**

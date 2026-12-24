@@ -47,20 +47,31 @@ class BandwidthPackageArgs:
         :param pulumi.Input[_builtins.bool] auto_use_coupon: Whether use vouchers. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] bandwidth_package_name: The name of the bandwidth packet.
         :param pulumi.Input[_builtins.str] bandwidth_type: The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+               
                > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
-        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+               
+               > **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_ida: Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_idb: Interworking area B of cross domain acceleration package. Only international stations support returning this parameter. Default value: `Global`.
         :param pulumi.Input[_builtins.str] description: The description of bandwidth package.
-        :param pulumi.Input[_builtins.str] duration: The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
+        :param pulumi.Input[_builtins.str] duration: The subscription duration.
+               
+               > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+               
+               > **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew a bandwidth packet. automatically or not. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
@@ -175,6 +186,7 @@ class BandwidthPackageArgs:
     def bandwidth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+
         > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
         """
         return pulumi.get(self, "bandwidth_type")
@@ -187,7 +199,9 @@ class BandwidthPackageArgs:
     @pulumi.getter(name="billingType")
     def billing_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
+        The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+
+        > **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
         """
         return pulumi.get(self, "billing_type")
 
@@ -235,7 +249,9 @@ class BandwidthPackageArgs:
     @pulumi.getter
     def duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
+        The subscription duration.
+
+        > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
         """
         return pulumi.get(self, "duration")
 
@@ -259,7 +275,9 @@ class BandwidthPackageArgs:
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -271,7 +289,9 @@ class BandwidthPackageArgs:
     @pulumi.getter
     def ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
+        The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+
+        > **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
         """
         return pulumi.get(self, "ratio")
 
@@ -298,7 +318,9 @@ class BandwidthPackageArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -350,21 +372,32 @@ class _BandwidthPackageState:
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth value of bandwidth packet.
         :param pulumi.Input[_builtins.str] bandwidth_package_name: The name of the bandwidth packet.
         :param pulumi.Input[_builtins.str] bandwidth_type: The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+               
                > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
-        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+               
+               > **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_ida: Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_idb: Interworking area B of cross domain acceleration package. Only international stations support returning this parameter. Default value: `Global`.
         :param pulumi.Input[_builtins.str] description: The description of bandwidth package.
-        :param pulumi.Input[_builtins.str] duration: The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
+        :param pulumi.Input[_builtins.str] duration: The subscription duration.
+               
+               > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+               
+               > **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew a bandwidth packet. automatically or not. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param pulumi.Input[_builtins.str] status: The status of the Bandwidth Package.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Bandwidth Package.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The type of the bandwidth packet. China station only supports return to basic. Valid values: `Basic`, `CrossDomain`.
         """
@@ -472,6 +505,7 @@ class _BandwidthPackageState:
     def bandwidth_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+
         > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
         """
         return pulumi.get(self, "bandwidth_type")
@@ -484,7 +518,9 @@ class _BandwidthPackageState:
     @pulumi.getter(name="billingType")
     def billing_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
+        The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+
+        > **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
         """
         return pulumi.get(self, "billing_type")
 
@@ -532,7 +568,9 @@ class _BandwidthPackageState:
     @pulumi.getter
     def duration(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
+        The subscription duration.
+
+        > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
         """
         return pulumi.get(self, "duration")
 
@@ -556,7 +594,9 @@ class _BandwidthPackageState:
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -568,7 +608,9 @@ class _BandwidthPackageState:
     @pulumi.getter
     def ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
+        The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+
+        > **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
         """
         return pulumi.get(self, "ratio")
 
@@ -595,7 +637,9 @@ class _BandwidthPackageState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -607,7 +651,7 @@ class _BandwidthPackageState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Bandwidth Package.
+        (String) The status of the Bandwidth Package.
         """
         return pulumi.get(self, "status")
 
@@ -674,6 +718,8 @@ class BandwidthPackage(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.112.0.
 
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+
         ## Example Usage
 
         Basic Usage
@@ -709,20 +755,31 @@ class BandwidthPackage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth value of bandwidth packet.
         :param pulumi.Input[_builtins.str] bandwidth_package_name: The name of the bandwidth packet.
         :param pulumi.Input[_builtins.str] bandwidth_type: The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+               
                > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
-        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+               
+               > **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_ida: Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_idb: Interworking area B of cross domain acceleration package. Only international stations support returning this parameter. Default value: `Global`.
         :param pulumi.Input[_builtins.str] description: The description of bandwidth package.
-        :param pulumi.Input[_builtins.str] duration: The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
+        :param pulumi.Input[_builtins.str] duration: The subscription duration.
+               
+               > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+               
+               > **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew a bandwidth packet. automatically or not. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The type of the bandwidth packet. China station only supports return to basic. Valid values: `Basic`, `CrossDomain`.
         """
@@ -740,6 +797,8 @@ class BandwidthPackage(pulumi.CustomResource):
         > **NOTE:** At present, The `ga.BandwidthPackage` created with `Subscription` cannot be deleted. you need to wait until the resource is outdated and released automatically.
 
         > **NOTE:** Available since v1.112.0.
+
+        > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 
         ## Example Usage
 
@@ -875,21 +934,32 @@ class BandwidthPackage(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] bandwidth: The bandwidth value of bandwidth packet.
         :param pulumi.Input[_builtins.str] bandwidth_package_name: The name of the bandwidth packet.
         :param pulumi.Input[_builtins.str] bandwidth_type: The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+               
                > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
-        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] billing_type: The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+               
+               > **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_ida: Interworking area A of cross domain acceleration package. Only international stations support returning this parameter. Default value: `China-mainland`.
         :param pulumi.Input[_builtins.str] cbn_geographic_region_idb: Interworking area B of cross domain acceleration package. Only international stations support returning this parameter. Default value: `Global`.
         :param pulumi.Input[_builtins.str] description: The description of bandwidth package.
-        :param pulumi.Input[_builtins.str] duration: The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
+        :param pulumi.Input[_builtins.str] duration: The subscription duration.
+               
+               > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the bandwidth. Default value: `Subscription`. Valid values: `PayAsYouGo`, `Subscription`.
-        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
-        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
+        :param pulumi.Input[_builtins.str] promotion_option_no: The code of the coupon.
+               
+               > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        :param pulumi.Input[_builtins.int] ratio: The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+               
+               > **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
         :param pulumi.Input[_builtins.str] renewal_status: Whether to renew a bandwidth packet. automatically or not. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
-        :param pulumi.Input[_builtins.str] status: The status of the Bandwidth Package.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Bandwidth Package.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] type: The type of the bandwidth packet. China station only supports return to basic. Valid values: `Basic`, `CrossDomain`.
         """
@@ -1007,6 +1077,7 @@ class BandwidthPackage(pulumi.CustomResource):
     def bandwidth_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The bandwidth type of the bandwidth. Valid values: `Advanced`, `Basic`, `Enhanced`. If `type` is set to `Basic`, this parameter is required.
+
         > **NOTE:** At present, only basic can be configured to enhanced, but not enhanced and advanced to other types of accelerated bandwidth.
         """
         return pulumi.get(self, "bandwidth_type")
@@ -1015,7 +1086,9 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter(name="billingType")
     def billing_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The billing type. Valid values: `PayBy95`, `PayByTraffic`. **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
+        The billing type. Valid values: `PayBy95`, `PayByTraffic`.
+
+        > **NOTE:** `billing_type` is valid only when `payment_type` is set to `PayAsYouGo`.
         """
         return pulumi.get(self, "billing_type")
 
@@ -1047,7 +1120,9 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter
     def duration(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The subscription duration. **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
+        The subscription duration.
+
+        > **NOTE:** The ForceNew attribute has be removed from version 1.148.0. If `payment_type` is set to `Subscription`, this parameter is required.
         """
         return pulumi.get(self, "duration")
 
@@ -1063,7 +1138,9 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter(name="promotionOptionNo")
     def promotion_option_no(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The code of the coupon. **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
+        The code of the coupon.
+
+        > **NOTE:** The `promotion_option_no` takes effect only for accounts registered on the international site (alibabacloud.com).
         """
         return pulumi.get(self, "promotion_option_no")
 
@@ -1071,7 +1148,9 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter
     def ratio(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`. **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
+        The minimum percentage for the pay-by-95th-percentile metering method. Valid values: `30` to `100`.
+
+        > **NOTE:** `ratio` is valid only when `billing_type` is set to `PayBy95`.
         """
         return pulumi.get(self, "ratio")
 
@@ -1090,7 +1169,9 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        The ID of the resource group.
+
+        > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -1098,7 +1179,7 @@ class BandwidthPackage(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Bandwidth Package.
+        (String) The status of the Bandwidth Package.
         """
         return pulumi.get(self, "status")
 

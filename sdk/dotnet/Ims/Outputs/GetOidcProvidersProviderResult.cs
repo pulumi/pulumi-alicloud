@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Ims.Outputs
     public sealed class GetOidcProvidersProviderResult
     {
         /// <summary>
-        /// ARN of OIDC identity provider.
+        /// (String) ARN of OIDC identity provider.
         /// </summary>
         public readonly string Arn;
         /// <summary>
-        /// Client ID.
+        /// (Set) Client ID.
         /// </summary>
         public readonly ImmutableArray<string> ClientIds;
         /// <summary>
-        /// Creation Time (UTC time).
+        /// (String) Creation Time (UTC time).
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Description of OIDC identity provider.
+        /// (String) Description of OIDC identity provider.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The authentication fingerprint of the HTTPS CA certificate.
+        /// (Set) The authentication fingerprint of the HTTPS CA certificate.
         /// </summary>
         public readonly ImmutableArray<string> Fingerprints;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+        /// (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
         /// </summary>
         public readonly int IssuanceLimitTime;
         /// <summary>
-        /// The issuer URL of the OIDC identity provider.
+        /// (String) The issuer URL of the OIDC identity provider.
         /// </summary>
         public readonly string IssuerUrl;
         /// <summary>
-        /// The name of the OIDC identity provider.
+        /// (String) The name of the OIDC identity provider.
         /// </summary>
         public readonly string OidcProviderName;
         /// <summary>
-        /// Modification Time (UTC time).
+        /// (String) Modification Time (UTC time).
         /// </summary>
         public readonly string UpdateTime;
 

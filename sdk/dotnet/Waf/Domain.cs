@@ -86,19 +86,19 @@ namespace Pulumi.AliCloud.Waf
         public Output<string?> ClusterType { get; private set; } = null!;
 
         /// <summary>
-        /// The CNAME record assigned by the WAF instance to the specified domain.
+        /// (String) The CNAME record assigned by the WAF instance to the specified domain.
         /// </summary>
         [Output("cname")]
         public Output<string> Cname { get; private set; } = null!;
 
         /// <summary>
-        /// The connection timeout for WAF exclusive clusters. Unit: seconds.
+        /// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
         /// </summary>
         [Output("connectionTime")]
         public Output<int?> ConnectionTime { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead.
+        /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead. This parameter conflicts with `DomainName`.
         /// </summary>
         [Output("domain")]
         [Obsolete(@"Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.")]
@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Waf
         public Output<ImmutableArray<string>> HttpPorts { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        /// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
         /// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Output("httpToUserIp")]
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Waf
         public Output<ImmutableArray<string>> HttpsPorts { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        /// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Output("httpsRedirect")]
         public Output<string?> HttpsRedirect { get; private set; } = null!;
@@ -160,15 +160,13 @@ namespace Pulumi.AliCloud.Waf
         public Output<string?> LoadBalancing { get; private set; } = null!;
 
         /// <summary>
-        /// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-        /// * key: The key of label
-        /// * value: The value of label
+        /// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `LogHeaders` below.
         /// </summary>
         [Output("logHeaders")]
         public Output<ImmutableArray<Outputs.DomainLogHeader>> LogHeaders { get; private set; } = null!;
 
         /// <summary>
-        /// The read timeout of a WAF exclusive cluster. Unit: seconds.
+        /// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         /// </summary>
         [Output("readTime")]
         public Output<int?> ReadTime { get; private set; } = null!;
@@ -186,7 +184,7 @@ namespace Pulumi.AliCloud.Waf
         public Output<ImmutableArray<string>> SourceIps { get; private set; } = null!;
 
         /// <summary>
-        /// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        /// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         /// </summary>
         [Output("writeTime")]
         public Output<int?> WriteTime { get; private set; } = null!;
@@ -244,13 +242,13 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? ClusterType { get; set; }
 
         /// <summary>
-        /// The connection timeout for WAF exclusive clusters. Unit: seconds.
+        /// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
         /// </summary>
         [Input("connectionTime")]
         public Input<int>? ConnectionTime { get; set; }
 
         /// <summary>
-        /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead.
+        /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead. This parameter conflicts with `DomainName`.
         /// </summary>
         [Input("domain")]
         [Obsolete(@"Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.")]
@@ -287,7 +285,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        /// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
         /// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Input("httpToUserIp")]
@@ -306,7 +304,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        /// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Input("httpsRedirect")]
         public Input<string>? HttpsRedirect { get; set; }
@@ -333,9 +331,7 @@ namespace Pulumi.AliCloud.Waf
         private InputList<Inputs.DomainLogHeaderArgs>? _logHeaders;
 
         /// <summary>
-        /// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-        /// * key: The key of label
-        /// * value: The value of label
+        /// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `LogHeaders` below.
         /// </summary>
         public InputList<Inputs.DomainLogHeaderArgs> LogHeaders
         {
@@ -344,7 +340,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// The read timeout of a WAF exclusive cluster. Unit: seconds.
+        /// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         /// </summary>
         [Input("readTime")]
         public Input<int>? ReadTime { get; set; }
@@ -368,7 +364,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        /// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         /// </summary>
         [Input("writeTime")]
         public Input<int>? WriteTime { get; set; }
@@ -388,19 +384,19 @@ namespace Pulumi.AliCloud.Waf
         public Input<string>? ClusterType { get; set; }
 
         /// <summary>
-        /// The CNAME record assigned by the WAF instance to the specified domain.
+        /// (String) The CNAME record assigned by the WAF instance to the specified domain.
         /// </summary>
         [Input("cname")]
         public Input<string>? Cname { get; set; }
 
         /// <summary>
-        /// The connection timeout for WAF exclusive clusters. Unit: seconds.
+        /// The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
         /// </summary>
         [Input("connectionTime")]
         public Input<int>? ConnectionTime { get; set; }
 
         /// <summary>
-        /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead.
+        /// Field `Domain` has been deprecated from version 1.94.0. Use `DomainName` instead. This parameter conflicts with `DomainName`.
         /// </summary>
         [Input("domain")]
         [Obsolete(@"Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.")]
@@ -437,7 +433,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+        /// Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
         /// By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Input("httpToUserIp")]
@@ -456,7 +452,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+        /// Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
         /// </summary>
         [Input("httpsRedirect")]
         public Input<string>? HttpsRedirect { get; set; }
@@ -483,9 +479,7 @@ namespace Pulumi.AliCloud.Waf
         private InputList<Inputs.DomainLogHeaderGetArgs>? _logHeaders;
 
         /// <summary>
-        /// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-        /// * key: The key of label
-        /// * value: The value of label
+        /// The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `LogHeaders` below.
         /// </summary>
         public InputList<Inputs.DomainLogHeaderGetArgs> LogHeaders
         {
@@ -494,7 +488,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// The read timeout of a WAF exclusive cluster. Unit: seconds.
+        /// The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
         /// </summary>
         [Input("readTime")]
         public Input<int>? ReadTime { get; set; }
@@ -518,7 +512,7 @@ namespace Pulumi.AliCloud.Waf
         }
 
         /// <summary>
-        /// The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+        /// The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
         /// </summary>
         [Input("writeTime")]
         public Input<int>? WriteTime { get; set; }

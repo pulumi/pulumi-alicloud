@@ -65,9 +65,9 @@ type GetTransitRouterAvailableResourcesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Cen Transit Router Available Resources. Each element contains the following attributes:
+	// A list of Cen Transit Router Available Resources.
 	Resources []GetTransitRouterAvailableResourcesResource `pulumi:"resources"`
-	// (Available since v1.225.0) Indicates whether the zone supports the multicast feature.
+	// (Bool, Available since v1.225.0) Indicates whether the zone supports the multicast feature.
 	SupportMulticast *bool `pulumi:"supportMulticast"`
 }
 
@@ -112,14 +112,14 @@ func (o GetTransitRouterAvailableResourcesResultOutput) OutputFile() pulumi.Stri
 	return o.ApplyT(func(v GetTransitRouterAvailableResourcesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Cen Transit Router Available Resources. Each element contains the following attributes:
+// A list of Cen Transit Router Available Resources.
 func (o GetTransitRouterAvailableResourcesResultOutput) Resources() GetTransitRouterAvailableResourcesResourceArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterAvailableResourcesResult) []GetTransitRouterAvailableResourcesResource {
 		return v.Resources
 	}).(GetTransitRouterAvailableResourcesResourceArrayOutput)
 }
 
-// (Available since v1.225.0) Indicates whether the zone supports the multicast feature.
+// (Bool, Available since v1.225.0) Indicates whether the zone supports the multicast feature.
 func (o GetTransitRouterAvailableResourcesResultOutput) SupportMulticast() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterAvailableResourcesResult) *bool { return v.SupportMulticast }).(pulumi.BoolPtrOutput)
 }

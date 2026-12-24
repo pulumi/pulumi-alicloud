@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.136.0.
 //
+// > **NOTE:** `ipv4Prefix` and `ipv4PrefixCount` require a reserved CIDR block on the vSwitch, which can be created with `vpc.VswitchCidrReservation`. Destroying a resource created with a prefix releases the whole `/28` prefix block (16 NAT IP addresses).
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -110,6 +112,10 @@ type NatIp struct {
 
 	// Specifies whether to only precheck the request. Valid values:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
+	// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+	Ipv4Prefix pulumi.StringOutput `pulumi:"ipv4Prefix"`
+	// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+	Ipv4PrefixCount pulumi.IntPtrOutput `pulumi:"ipv4PrefixCount"`
 	// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 	NatGatewayId pulumi.StringOutput `pulumi:"natGatewayId"`
 	// The NAT IP address to be created.
@@ -118,11 +124,11 @@ type NatIp struct {
 	NatIpCidr pulumi.StringOutput `pulumi:"natIpCidr"`
 	// The description of the NAT IP address. The description must be `2` to `256` characters in length and start with a letter. The description cannot start with `http://` or `https://`.
 	NatIpDescription pulumi.StringPtrOutput `pulumi:"natIpDescription"`
-	// Ihe ID of the Nat Ip.
+	// (String) Ihe ID of the Nat Ip.
 	NatIpId pulumi.StringOutput `pulumi:"natIpId"`
 	// The name of the NAT IP address. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. The name must start with a letter and cannot start with `http://` or `https://`.
 	NatIpName pulumi.StringPtrOutput `pulumi:"natIpName"`
-	// The status of the NAT IP address.
+	// (String) The status of the NAT IP address.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -164,6 +170,10 @@ func GetNatIp(ctx *pulumi.Context,
 type natIpState struct {
 	// Specifies whether to only precheck the request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
+	// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+	Ipv4Prefix *string `pulumi:"ipv4Prefix"`
+	// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+	Ipv4PrefixCount *int `pulumi:"ipv4PrefixCount"`
 	// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 	NatGatewayId *string `pulumi:"natGatewayId"`
 	// The NAT IP address to be created.
@@ -172,17 +182,21 @@ type natIpState struct {
 	NatIpCidr *string `pulumi:"natIpCidr"`
 	// The description of the NAT IP address. The description must be `2` to `256` characters in length and start with a letter. The description cannot start with `http://` or `https://`.
 	NatIpDescription *string `pulumi:"natIpDescription"`
-	// Ihe ID of the Nat Ip.
+	// (String) Ihe ID of the Nat Ip.
 	NatIpId *string `pulumi:"natIpId"`
 	// The name of the NAT IP address. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. The name must start with a letter and cannot start with `http://` or `https://`.
 	NatIpName *string `pulumi:"natIpName"`
-	// The status of the NAT IP address.
+	// (String) The status of the NAT IP address.
 	Status *string `pulumi:"status"`
 }
 
 type NatIpState struct {
 	// Specifies whether to only precheck the request. Valid values:
 	DryRun pulumi.BoolPtrInput
+	// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+	Ipv4Prefix pulumi.StringPtrInput
+	// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+	Ipv4PrefixCount pulumi.IntPtrInput
 	// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 	NatGatewayId pulumi.StringPtrInput
 	// The NAT IP address to be created.
@@ -191,11 +205,11 @@ type NatIpState struct {
 	NatIpCidr pulumi.StringPtrInput
 	// The description of the NAT IP address. The description must be `2` to `256` characters in length and start with a letter. The description cannot start with `http://` or `https://`.
 	NatIpDescription pulumi.StringPtrInput
-	// Ihe ID of the Nat Ip.
+	// (String) Ihe ID of the Nat Ip.
 	NatIpId pulumi.StringPtrInput
 	// The name of the NAT IP address. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. The name must start with a letter and cannot start with `http://` or `https://`.
 	NatIpName pulumi.StringPtrInput
-	// The status of the NAT IP address.
+	// (String) The status of the NAT IP address.
 	Status pulumi.StringPtrInput
 }
 
@@ -212,6 +226,10 @@ func NatIpExists(ctx *pulumi.Context,
 type natIpArgs struct {
 	// Specifies whether to only precheck the request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
+	// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+	Ipv4Prefix *string `pulumi:"ipv4Prefix"`
+	// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+	Ipv4PrefixCount *int `pulumi:"ipv4PrefixCount"`
 	// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 	NatGatewayId string `pulumi:"natGatewayId"`
 	// The NAT IP address to be created.
@@ -228,6 +246,10 @@ type natIpArgs struct {
 type NatIpArgs struct {
 	// Specifies whether to only precheck the request. Valid values:
 	DryRun pulumi.BoolPtrInput
+	// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+	Ipv4Prefix pulumi.StringPtrInput
+	// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+	Ipv4PrefixCount pulumi.IntPtrInput
 	// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 	NatGatewayId pulumi.StringInput
 	// The NAT IP address to be created.
@@ -332,6 +354,16 @@ func (o NatIpOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *NatIp) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
+// The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `natIpCidr`. The prefix mask must be `/28`. When `ipv4PrefixCount` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+func (o NatIpOutput) Ipv4Prefix() pulumi.StringOutput {
+	return o.ApplyT(func(v *NatIp) pulumi.StringOutput { return v.Ipv4Prefix }).(pulumi.StringOutput)
+}
+
+// The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+func (o NatIpOutput) Ipv4PrefixCount() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NatIp) pulumi.IntPtrOutput { return v.Ipv4PrefixCount }).(pulumi.IntPtrOutput)
+}
+
 // The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 func (o NatIpOutput) NatGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatIp) pulumi.StringOutput { return v.NatGatewayId }).(pulumi.StringOutput)
@@ -352,7 +384,7 @@ func (o NatIpOutput) NatIpDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NatIp) pulumi.StringPtrOutput { return v.NatIpDescription }).(pulumi.StringPtrOutput)
 }
 
-// Ihe ID of the Nat Ip.
+// (String) Ihe ID of the Nat Ip.
 func (o NatIpOutput) NatIpId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatIp) pulumi.StringOutput { return v.NatIpId }).(pulumi.StringOutput)
 }
@@ -362,7 +394,7 @@ func (o NatIpOutput) NatIpName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NatIp) pulumi.StringPtrOutput { return v.NatIpName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the NAT IP address.
+// (String) The status of the NAT IP address.
 func (o NatIpOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NatIp) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

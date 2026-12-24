@@ -98,40 +98,40 @@ type GetEcsNetworkInterfacesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The instance id.
+	// (String) The instance id.
 	InstanceId *string `pulumi:"instanceId"`
-	// A list of Ecs Network Interfaces. Each element contains the following attributes:
+	// A list of Ecs Network Interfaces.
 	Interfaces []GetEcsNetworkInterfacesInterface `pulumi:"interfaces"`
-	// The network interface name.
+	// (String) The network interface name.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
 	Name      *string `pulumi:"name"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of Network Interface names.
+	// (List) A list of Network Interface names.
 	Names []string `pulumi:"names"`
-	// The network interface name.
+	// (String) The network interface name.
 	NetworkInterfaceName *string `pulumi:"networkInterfaceName"`
 	OutputFile           *string `pulumi:"outputFile"`
-	// The primary private IP address of the ENI.
+	// (String) The primary private IP address of the ENI.
 	PrimaryIpAddress *string `pulumi:"primaryIpAddress"`
-	// The primary private IP address of the ENI.
+	// (String) The primary private IP address of the ENI.
 	//
 	// Deprecated: Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
 	PrivateIp *string `pulumi:"privateIp"`
-	// The resource group id.
+	// (String) The resource group id.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// Whether the user of the elastic network card is a cloud product or a virtual vendor.
+	// (Bool) Whether the user of the elastic network card is a cloud product or a virtual vendor.
 	ServiceManaged *bool `pulumi:"serviceManaged"`
-	// The status of the ENI.
+	// (String) The status of the ENI.
 	Status *string `pulumi:"status"`
-	// The tags.
+	// (Map) The tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The type of the ENI.
+	// (String) The type of the ENI.
 	Type *string `pulumi:"type"`
-	// The Vpc Id.
+	// (String) The Vpc Id.
 	VpcId *string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -208,17 +208,17 @@ func (o GetEcsNetworkInterfacesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The instance id.
+// (String) The instance id.
 func (o GetEcsNetworkInterfacesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ecs Network Interfaces. Each element contains the following attributes:
+// A list of Ecs Network Interfaces.
 func (o GetEcsNetworkInterfacesResultOutput) Interfaces() GetEcsNetworkInterfacesInterfaceArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) []GetEcsNetworkInterfacesInterface { return v.Interfaces }).(GetEcsNetworkInterfacesInterfaceArrayOutput)
 }
 
-// The network interface name.
+// (String) The network interface name.
 //
 // Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
 func (o GetEcsNetworkInterfacesResultOutput) Name() pulumi.StringPtrOutput {
@@ -229,12 +229,12 @@ func (o GetEcsNetworkInterfacesResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Network Interface names.
+// (List) A list of Network Interface names.
 func (o GetEcsNetworkInterfacesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The network interface name.
+// (String) The network interface name.
 func (o GetEcsNetworkInterfacesResultOutput) NetworkInterfaceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.NetworkInterfaceName }).(pulumi.StringPtrOutput)
 }
@@ -243,19 +243,19 @@ func (o GetEcsNetworkInterfacesResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The primary private IP address of the ENI.
+// (String) The primary private IP address of the ENI.
 func (o GetEcsNetworkInterfacesResultOutput) PrimaryIpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.PrimaryIpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The primary private IP address of the ENI.
+// (String) The primary private IP address of the ENI.
 //
 // Deprecated: Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
 func (o GetEcsNetworkInterfacesResultOutput) PrivateIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.PrivateIp }).(pulumi.StringPtrOutput)
 }
 
-// The resource group id.
+// (String) The resource group id.
 func (o GetEcsNetworkInterfacesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -264,32 +264,32 @@ func (o GetEcsNetworkInterfacesResultOutput) SecurityGroupId() pulumi.StringPtrO
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Whether the user of the elastic network card is a cloud product or a virtual vendor.
+// (Bool) Whether the user of the elastic network card is a cloud product or a virtual vendor.
 func (o GetEcsNetworkInterfacesResultOutput) ServiceManaged() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *bool { return v.ServiceManaged }).(pulumi.BoolPtrOutput)
 }
 
-// The status of the ENI.
+// (String) The status of the ENI.
 func (o GetEcsNetworkInterfacesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags.
+// (Map) The tags.
 func (o GetEcsNetworkInterfacesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The type of the ENI.
+// (String) The type of the ENI.
 func (o GetEcsNetworkInterfacesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The Vpc Id.
+// (String) The Vpc Id.
 func (o GetEcsNetworkInterfacesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetEcsNetworkInterfacesResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsNetworkInterfacesResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

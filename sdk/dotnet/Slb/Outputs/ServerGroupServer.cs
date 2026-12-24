@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+        /// The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
         /// </summary>
         public readonly ImmutableArray<string> ServerIds;
         /// <summary>
-        /// Specify the type of the backend server. Default value: `Ecs`. Valid values: `Ecs`, `Eni`.
+        /// Specify the type of the backend server. Default value: `Ecs`. Valid values: `Ecs`, `Eni`, `Eci`.
         /// </summary>
         public readonly string? Type;
         /// <summary>

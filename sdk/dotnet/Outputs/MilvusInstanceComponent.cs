@@ -28,7 +28,7 @@ namespace Pulumi.AliCloud.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.MilvusInstanceComponentDataDisk> DataDisks;
         /// <summary>
-        /// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+        /// Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
         /// </summary>
         public readonly string? DiskSizeType;
         /// <summary>

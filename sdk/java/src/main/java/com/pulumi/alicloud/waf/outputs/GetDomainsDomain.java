@@ -14,77 +14,77 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomain {
     /**
-     * @return The type of the WAF cluster.
+     * @return (String) The type of the WAF cluster.
      * 
      */
     private String clusterType;
     /**
-     * @return The CNAME record assigned by the WAF instance to the specified domain.
+     * @return (String) The CNAME record assigned by the WAF instance to the specified domain.
      * 
      */
     private String cname;
     /**
-     * @return The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
+     * @return (Int) The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
      * 
      */
     private Integer connectionTime;
     /**
-     * @return Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * @return (String) Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
      * 
      */
     private String domain;
     /**
-     * @return Name of the domain.
+     * @return (String) Name of the domain.
      * 
      */
     private String domainName;
     /**
-     * @return List of the HTTP 2.0 ports.
+     * @return (List) List of the HTTP 2.0 ports.
      * 
      */
     private List<String> http2Ports;
     /**
-     * @return List of the HTTP ports.
+     * @return (List) List of the HTTP ports.
      * 
      */
     private List<String> httpPorts;
     /**
-     * @return Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * @return (String) Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
      * 
      */
     private String httpToUserIp;
     /**
-     * @return List of the HTTPS ports.
+     * @return (List) List of the HTTPS ports.
      * 
      */
     private List<String> httpsPorts;
     /**
-     * @return Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
+     * @return (String) Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     private String httpsRedirect;
     /**
-     * @return The ID of domain self ID, value as `domainName`.
+     * @return (String) The ID of domain self ID, value as `domainName`.
      * 
      */
     private String id;
     /**
-     * @return Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and &#34;Off&#34;. Default to `Off`.
+     * @return (String) Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and &#34;Off&#34;. Default to `Off`.
      * 
      */
     private String isAccessProduct;
     /**
-     * @return The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
+     * @return (String) The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
      * 
      */
     private String loadBalancing;
     /**
-     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
+     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain.
      * 
      */
     private List<GetDomainsDomainLogHeader> logHeaders;
     /**
-     * @return The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * @return (Int) The read timeout of a WAF exclusive cluster. Unit: seconds.
      * 
      */
     private Integer readTime;
@@ -94,122 +94,122 @@ public final class GetDomainsDomain {
      */
     private String resourceGroupId;
     /**
-     * @return List of the IP address or domain of the origin server to which the specified domain points.
+     * @return (List) List of the IP address or domain of the origin server to which the specified domain points.
      * 
      */
     private List<String> sourceIps;
     /**
-     * @return The system data identifier that is used to control optimistic locking.
+     * @return (Int) The system data identifier that is used to control optimistic locking.
      * 
      */
     private Integer version;
     /**
-     * @return The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * @return (Int) The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
      * 
      */
     private Integer writeTime;
 
     private GetDomainsDomain() {}
     /**
-     * @return The type of the WAF cluster.
+     * @return (String) The type of the WAF cluster.
      * 
      */
     public String clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The CNAME record assigned by the WAF instance to the specified domain.
+     * @return (String) The CNAME record assigned by the WAF instance to the specified domain.
      * 
      */
     public String cname() {
         return this.cname;
     }
     /**
-     * @return The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
+     * @return (Int) The connection timeout for WAF exclusive clusters. Valid values: `PhysicalCluster` and `VirtualCluster`. Default to `PhysicalCluster`.
      * 
      */
     public Integer connectionTime() {
         return this.connectionTime;
     }
     /**
-     * @return Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * @return (String) Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return Name of the domain.
+     * @return (String) Name of the domain.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return List of the HTTP 2.0 ports.
+     * @return (List) List of the HTTP 2.0 ports.
      * 
      */
     public List<String> http2Ports() {
         return this.http2Ports;
     }
     /**
-     * @return List of the HTTP ports.
+     * @return (List) List of the HTTP ports.
      * 
      */
     public List<String> httpPorts() {
         return this.httpPorts;
     }
     /**
-     * @return Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * @return (String) Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
      * 
      */
     public String httpToUserIp() {
         return this.httpToUserIp;
     }
     /**
-     * @return List of the HTTPS ports.
+     * @return (List) List of the HTTPS ports.
      * 
      */
     public List<String> httpsPorts() {
         return this.httpsPorts;
     }
     /**
-     * @return Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
+     * @return (String) Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     public String httpsRedirect() {
         return this.httpsRedirect;
     }
     /**
-     * @return The ID of domain self ID, value as `domainName`.
+     * @return (String) The ID of domain self ID, value as `domainName`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and &#34;Off&#34;. Default to `Off`.
+     * @return (String) Specifies whether to configure a Layer-7 proxy, such as Anti-DDoS Pro or CDN, to filter the inbound traffic before it is forwarded to WAF. Valid values: `On` and &#34;Off&#34;. Default to `Off`.
      * 
      */
     public String isAccessProduct() {
         return this.isAccessProduct;
     }
     /**
-     * @return The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
+     * @return (String) The load balancing algorithm that is used to forward requests to the origin. Valid values: `IpHash` and `RoundRobin`. Default to `IpHash`.
      * 
      */
     public String loadBalancing() {
         return this.loadBalancing;
     }
     /**
-     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
+     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain.
      * 
      */
     public List<GetDomainsDomainLogHeader> logHeaders() {
         return this.logHeaders;
     }
     /**
-     * @return The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * @return (Int) The read timeout of a WAF exclusive cluster. Unit: seconds.
      * 
      */
     public Integer readTime() {
@@ -223,21 +223,21 @@ public final class GetDomainsDomain {
         return this.resourceGroupId;
     }
     /**
-     * @return List of the IP address or domain of the origin server to which the specified domain points.
+     * @return (List) List of the IP address or domain of the origin server to which the specified domain points.
      * 
      */
     public List<String> sourceIps() {
         return this.sourceIps;
     }
     /**
-     * @return The system data identifier that is used to control optimistic locking.
+     * @return (Int) The system data identifier that is used to control optimistic locking.
      * 
      */
     public Integer version() {
         return this.version;
     }
     /**
-     * @return The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * @return (Int) The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
      * 
      */
     public Integer writeTime() {

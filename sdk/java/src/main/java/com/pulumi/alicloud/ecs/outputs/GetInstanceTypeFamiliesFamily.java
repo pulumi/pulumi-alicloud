@@ -17,12 +17,12 @@ public final class GetInstanceTypeFamiliesFamily {
      */
     private String generation;
     /**
-     * @return ID of the instance type family.
+     * @return (String) ID of the instance type family.
      * 
      */
     private String id;
     /**
-     * @return A list of Zone to launch the instance.
+     * @return (List) A list of Zone to launch the instance.
      * 
      */
     private List<String> zoneIds;
@@ -36,14 +36,14 @@ public final class GetInstanceTypeFamiliesFamily {
         return this.generation;
     }
     /**
-     * @return ID of the instance type family.
+     * @return (String) ID of the instance type family.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return A list of Zone to launch the instance.
+     * @return (List) A list of Zone to launch the instance.
      * 
      */
     public List<String> zoneIds() {

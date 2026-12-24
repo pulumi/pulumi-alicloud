@@ -63,8 +63,6 @@ import (
 //
 // ```
 //
-// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-//
 // ### Example Multiple Condition Keys and Values
 //
 // ```go
@@ -151,8 +149,6 @@ import (
 //
 // ```
 //
-// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-//
 // ### Example Assume-Role Policy with RAM Principal
 //
 // ```go
@@ -202,8 +198,6 @@ import (
 //
 // ```
 //
-// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-//
 // ### Example Assume-Role Policy with Service Principal
 //
 // ```go
@@ -252,8 +246,6 @@ import (
 //	}
 //
 // ```
-//
-// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
 //
 // ### Example Assume-Role Policy with Federated Principal
 //
@@ -313,6 +305,26 @@ import (
 //
 // ```
 //
+// ## Example Output
+//
+// ### Basic Example
+//
+// `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+//
+// ### Example Multiple Condition Keys and Values
+//
+// `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+//
+// ### Example Assume-Role Policy with RAM Principal
+//
+// `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+//
+// ### Example Assume-Role Policy with Service Principal
+//
+// `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+//
+// ### Example Assume-Role Policy with Federated Principal
+//
 // `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
 func GetPolicyDocument(ctx *pulumi.Context, args *GetPolicyDocumentArgs, opts ...pulumi.InvokeOption) (*GetPolicyDocumentResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
@@ -330,13 +342,13 @@ type GetPolicyDocumentArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// Statement of the RAM policy document. See the following `Block statement`. See `statement` below.
 	Statements []GetPolicyDocumentStatement `pulumi:"statements"`
-	// Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+	// Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
 	Version *string `pulumi:"version"`
 }
 
 // A collection of values returned by getPolicyDocument.
 type GetPolicyDocumentResult struct {
-	// Standard policy document rendered based on the arguments above.
+	// (String) Standard policy document rendered based on the arguments above.
 	Document string `pulumi:"document"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string                       `pulumi:"id"`
@@ -356,7 +368,7 @@ type GetPolicyDocumentOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// Statement of the RAM policy document. See the following `Block statement`. See `statement` below.
 	Statements GetPolicyDocumentStatementArrayInput `pulumi:"statements"`
-	// Version of the RAM policy document. Valid value is `1`. Default value is `1`.
+	// Version of the RAM policy document. Valid value is `1`. Default value is `1`. Valid values: `1`.
 	Version pulumi.StringPtrInput `pulumi:"version"`
 }
 
@@ -379,7 +391,7 @@ func (o GetPolicyDocumentResultOutput) ToGetPolicyDocumentResultOutputWithContex
 	return o
 }
 
-// Standard policy document rendered based on the arguments above.
+// (String) Standard policy document rendered based on the arguments above.
 func (o GetPolicyDocumentResultOutput) Document() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPolicyDocumentResult) string { return v.Document }).(pulumi.StringOutput)
 }

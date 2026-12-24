@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetHostGroupsGroupResult
     {
         /// <summary>
-        /// Specify the New Host Group of Notes, Supports up to 500 Characters.
+        /// (String) Specify the New Host Group of Notes, Supports up to 500 Characters.
         /// </summary>
         public readonly string Comment;
         /// <summary>
-        /// Host Group ID.
+        /// (String) Host Group ID.
         /// </summary>
         public readonly string HostGroupId;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string HostGroupName;
         /// <summary>
-        /// The ID of the Host Group.
+        /// (String) The ID of the Host Group.
         /// </summary>
         public readonly string Id;
         /// <summary>

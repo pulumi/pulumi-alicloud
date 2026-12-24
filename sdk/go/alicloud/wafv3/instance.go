@@ -55,11 +55,11 @@ import (
 type Instance struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -93,20 +93,20 @@ func GetInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Instance resources.
 type instanceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	InstanceId *string `pulumi:"instanceId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 }
 
 type InstanceState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	InstanceId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 }
 
@@ -214,17 +214,17 @@ func (o InstanceOutput) ToInstanceOutputWithContext(ctx context.Context) Instanc
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o InstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o InstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.MaxCompute.Inputs
     public sealed class ProjectPropertiesTableLifecycleGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Project type
+        /// (String) Project type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

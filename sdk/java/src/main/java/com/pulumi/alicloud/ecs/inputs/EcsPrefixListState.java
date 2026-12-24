@@ -49,14 +49,14 @@ public final class EcsPrefixListState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The Entry. The details see Block `entry`.
+     * The Entry. See `entry` below.
      * 
      */
     @Import(name="entries")
     private @Nullable Output<List<EcsPrefixListEntryArgs>> entries;
 
     /**
-     * @return The Entry. The details see Block `entry`.
+     * @return The Entry. See `entry` below.
      * 
      */
     public Optional<Output<List<EcsPrefixListEntryArgs>>> entries() {
@@ -64,14 +64,14 @@ public final class EcsPrefixListState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The maximum number of entries that the prefix list can contain.  Valid values: 1 to 200.
+     * The maximum number of entries that the prefix list can contain.  Valid values: `1` to `200`.
      * 
      */
     @Import(name="maxEntries")
     private @Nullable Output<Integer> maxEntries;
 
     /**
-     * @return The maximum number of entries that the prefix list can contain.  Valid values: 1 to 200.
+     * @return The maximum number of entries that the prefix list can contain.  Valid values: `1` to `200`.
      * 
      */
     public Optional<Output<Integer>> maxEntries() {
@@ -164,7 +164,7 @@ public final class EcsPrefixListState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param entries The Entry. The details see Block `entry`.
+         * @param entries The Entry. See `entry` below.
          * 
          * @return builder
          * 
@@ -175,7 +175,7 @@ public final class EcsPrefixListState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param entries The Entry. The details see Block `entry`.
+         * @param entries The Entry. See `entry` below.
          * 
          * @return builder
          * 
@@ -185,7 +185,7 @@ public final class EcsPrefixListState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param entries The Entry. The details see Block `entry`.
+         * @param entries The Entry. See `entry` below.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class EcsPrefixListState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param maxEntries The maximum number of entries that the prefix list can contain.  Valid values: 1 to 200.
+         * @param maxEntries The maximum number of entries that the prefix list can contain.  Valid values: `1` to `200`.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class EcsPrefixListState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param maxEntries The maximum number of entries that the prefix list can contain.  Valid values: 1 to 200.
+         * @param maxEntries The maximum number of entries that the prefix list can contain.  Valid values: `1` to `200`.
          * 
          * @return builder
          * 

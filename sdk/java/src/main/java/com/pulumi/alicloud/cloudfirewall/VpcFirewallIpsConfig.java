@@ -149,14 +149,14 @@ public class VpcFirewallIpsConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.memberUid);
     }
     /**
-     * IPS rule Group
+     * The IPS rule group. Supported values:
      * 
      */
     @Export(name="ruleClass", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ruleClass;
 
     /**
-     * @return IPS rule Group
+     * @return The IPS rule group. Supported values:
      * 
      */
     public Output<Optional<String>> ruleClass() {

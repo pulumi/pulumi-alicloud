@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.196.0.
 //
+// > **NOTE:** Read and Update API calls in this resource use the shared bounded retry policy: throttling errors are retried until the operation timeout, transient infrastructure errors up to `3` times, and generic server errors up to `2` times for reads or `1` time for writes before the service error is returned. Create and Delete retain their existing lifecycle retry behavior.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -49,6 +51,8 @@ import (
 //			}
 //			defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
 //				InstanceTypeFamily: pulumi.StringRef("ecs.c6"),
+//				CpuCoreCount:       pulumi.IntRef(2),
+//				MemorySize:         pulumi.Float64Ref(4),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -62,10 +66,12 @@ import (
 //				PrivatePoolOptionsName:          pulumi.String(name),
 //				Period:                          pulumi.Int(1),
 //				PrivatePoolOptionsMatchCriteria: pulumi.String("Open"),
-//				InstanceType:                    pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
-//				PeriodUnit:                      pulumi.String("Month"),
-//				AssuranceTimes:                  pulumi.String("Unlimited"),
-//				ResourceGroupId:                 pulumi.String(_default.Ids[0]),
+//				InstanceTypes: pulumi.StringArray{
+//					pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				},
+//				PeriodUnit:      pulumi.String("Month"),
+//				AssuranceTimes:  pulumi.String("Unlimited"),
+//				ResourceGroupId: pulumi.String(_default.Ids[0]),
 //			})
 //			if err != nil {
 //				return err
@@ -88,7 +94,7 @@ import (
 type ElasticityAssurance struct {
 	pulumi.CustomResourceState
 
-	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
 	AssuranceTimes pulumi.StringOutput `pulumi:"assuranceTimes"`
 	// Specifies whether to enable auto-renewal for the elasticity assurance. Valid values:
 	// - true
@@ -96,7 +102,7 @@ type ElasticityAssurance struct {
 	//
 	// Default value: `false`.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+	// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
 	// - Default value when `PeriodUnit` is set to Month: 1.
 	// - Default value when `PeriodUnit` is set to Year: 12.
 	//
@@ -106,43 +112,53 @@ type ElasticityAssurance struct {
 	// - Month: Month
 	// - Year: Year
 	//
-	// Default value: Year
+	// Default value: `Year`
 	AutoRenewPeriodUnit pulumi.StringOutput `pulumi:"autoRenewPeriodUnit"`
 	// Description of flexible guarantee service.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ElasticityAssuranceId pulumi.StringOutput `pulumi:"elasticityAssuranceId"`
-	// Flexible guarantee service failure time.
+	// (String) Flexible guarantee service failure time.
 	EndTime pulumi.StringOutput `pulumi:"endTime"`
-	// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+	// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+	//
+	// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 	InstanceAmount pulumi.IntOutput `pulumi:"instanceAmount"`
-	// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
 	// Instance type. Currently, only one instance type is supported.
-	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
-	// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+	InstanceTypes pulumi.StringArrayOutput `pulumi:"instanceTypes"`
+	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+	// - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+	// - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+	// - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+	// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+	// (Bool, Available since v2.8.0) Whether `period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `period` (even to the derived value) clears this flag and marks the period as configured.
+	PeriodDerived pulumi.BoolOutput `pulumi:"periodDerived"`
+	// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
 	// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 	PrivatePoolOptionsMatchCriteria pulumi.StringOutput `pulumi:"privatePoolOptionsMatchCriteria"`
 	// The name of the flexible protection service.
 	PrivatePoolOptionsName pulumi.StringOutput `pulumi:"privatePoolOptionsName"`
-	// (Available since v1.261.0) The region ID of the elasticity assurance.
+	// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+	RecurrenceRules ElasticityAssuranceRecurrenceRuleArrayOutput `pulumi:"recurrenceRules"`
+	// (String, Available since v1.261.0) The region ID of the elasticity assurance.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// Flexible guarantee service effective time.
 	StartTime pulumi.StringOutput `pulumi:"startTime"`
-	// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType pulumi.StringOutput `pulumi:"startTimeType"`
-	// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+	// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag key-value pair information bound by the elastic guarantee service.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// This parameter is not yet available.
+	// (Int) This parameter is not yet available.
 	UsedAssuranceTimes pulumi.IntOutput `pulumi:"usedAssuranceTimes"`
 	// The zone ID of the region to which the elastic Protection Service belongs. Currently, only the creation of flexible protection services in one available area is supported.
 	ZoneIds pulumi.StringArrayOutput `pulumi:"zoneIds"`
@@ -158,8 +174,8 @@ func NewElasticityAssurance(ctx *pulumi.Context,
 	if args.InstanceAmount == nil {
 		return nil, errors.New("invalid value for required argument 'InstanceAmount'")
 	}
-	if args.InstanceType == nil {
-		return nil, errors.New("invalid value for required argument 'InstanceType'")
+	if args.InstanceTypes == nil {
+		return nil, errors.New("invalid value for required argument 'InstanceTypes'")
 	}
 	if args.ZoneIds == nil {
 		return nil, errors.New("invalid value for required argument 'ZoneIds'")
@@ -187,7 +203,7 @@ func GetElasticityAssurance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ElasticityAssurance resources.
 type elasticityAssuranceState struct {
-	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
 	AssuranceTimes *string `pulumi:"assuranceTimes"`
 	// Specifies whether to enable auto-renewal for the elasticity assurance. Valid values:
 	// - true
@@ -195,7 +211,7 @@ type elasticityAssuranceState struct {
 	//
 	// Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+	// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
 	// - Default value when `PeriodUnit` is set to Month: 1.
 	// - Default value when `PeriodUnit` is set to Year: 12.
 	//
@@ -205,50 +221,60 @@ type elasticityAssuranceState struct {
 	// - Month: Month
 	// - Year: Year
 	//
-	// Default value: Year
+	// Default value: `Year`
 	AutoRenewPeriodUnit *string `pulumi:"autoRenewPeriodUnit"`
 	// Description of flexible guarantee service.
 	Description *string `pulumi:"description"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ElasticityAssuranceId *string `pulumi:"elasticityAssuranceId"`
-	// Flexible guarantee service failure time.
+	// (String) Flexible guarantee service failure time.
 	EndTime *string `pulumi:"endTime"`
-	// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+	// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+	//
+	// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 	InstanceAmount *int `pulumi:"instanceAmount"`
-	// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// Instance type. Currently, only one instance type is supported.
-	InstanceType *string `pulumi:"instanceType"`
-	// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+	InstanceTypes []string `pulumi:"instanceTypes"`
+	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+	// - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+	// - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+	// - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+	// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
 	Period *int `pulumi:"period"`
-	// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+	// (Bool, Available since v2.8.0) Whether `period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `period` (even to the derived value) clears this flag and marks the period as configured.
+	PeriodDerived *bool `pulumi:"periodDerived"`
+	// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 	PrivatePoolOptionsMatchCriteria *string `pulumi:"privatePoolOptionsMatchCriteria"`
 	// The name of the flexible protection service.
 	PrivatePoolOptionsName *string `pulumi:"privatePoolOptionsName"`
-	// (Available since v1.261.0) The region ID of the elasticity assurance.
+	// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+	RecurrenceRules []ElasticityAssuranceRecurrenceRule `pulumi:"recurrenceRules"`
+	// (String, Available since v1.261.0) The region ID of the elasticity assurance.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Flexible guarantee service effective time.
 	StartTime *string `pulumi:"startTime"`
-	// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType *string `pulumi:"startTimeType"`
-	// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+	// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
 	Status *string `pulumi:"status"`
 	// The tag key-value pair information bound by the elastic guarantee service.
 	Tags map[string]string `pulumi:"tags"`
-	// This parameter is not yet available.
+	// (Int) This parameter is not yet available.
 	UsedAssuranceTimes *int `pulumi:"usedAssuranceTimes"`
 	// The zone ID of the region to which the elastic Protection Service belongs. Currently, only the creation of flexible protection services in one available area is supported.
 	ZoneIds []string `pulumi:"zoneIds"`
 }
 
 type ElasticityAssuranceState struct {
-	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
 	AssuranceTimes pulumi.StringPtrInput
 	// Specifies whether to enable auto-renewal for the elasticity assurance. Valid values:
 	// - true
@@ -256,7 +282,7 @@ type ElasticityAssuranceState struct {
 	//
 	// Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+	// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
 	// - Default value when `PeriodUnit` is set to Month: 1.
 	// - Default value when `PeriodUnit` is set to Year: 12.
 	//
@@ -266,43 +292,53 @@ type ElasticityAssuranceState struct {
 	// - Month: Month
 	// - Year: Year
 	//
-	// Default value: Year
+	// Default value: `Year`
 	AutoRenewPeriodUnit pulumi.StringPtrInput
 	// Description of flexible guarantee service.
 	Description pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	ElasticityAssuranceId pulumi.StringPtrInput
-	// Flexible guarantee service failure time.
+	// (String) Flexible guarantee service failure time.
 	EndTime pulumi.StringPtrInput
-	// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+	// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+	//
+	// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 	InstanceAmount pulumi.IntPtrInput
-	// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+	// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 	InstanceChargeType pulumi.StringPtrInput
 	// Instance type. Currently, only one instance type is supported.
-	InstanceType pulumi.StringPtrInput
-	// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+	InstanceTypes pulumi.StringArrayInput
+	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+	// - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+	// - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+	// - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+	// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
 	Period pulumi.IntPtrInput
-	// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+	// (Bool, Available since v2.8.0) Whether `period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `period` (even to the derived value) clears this flag and marks the period as configured.
+	PeriodDerived pulumi.BoolPtrInput
+	// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
 	PeriodUnit pulumi.StringPtrInput
 	// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 	PrivatePoolOptionsMatchCriteria pulumi.StringPtrInput
 	// The name of the flexible protection service.
 	PrivatePoolOptionsName pulumi.StringPtrInput
-	// (Available since v1.261.0) The region ID of the elasticity assurance.
+	// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+	RecurrenceRules ElasticityAssuranceRecurrenceRuleArrayInput
+	// (String, Available since v1.261.0) The region ID of the elasticity assurance.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// Flexible guarantee service effective time.
 	StartTime pulumi.StringPtrInput
-	// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+	// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 	StartTimeType pulumi.StringPtrInput
-	// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+	// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
 	Status pulumi.StringPtrInput
 	// The tag key-value pair information bound by the elastic guarantee service.
 	Tags pulumi.StringMapInput
-	// This parameter is not yet available.
+	// (Int) This parameter is not yet available.
 	UsedAssuranceTimes pulumi.IntPtrInput
 	// The zone ID of the region to which the elastic Protection Service belongs. Currently, only the creation of flexible protection services in one available area is supported.
 	ZoneIds pulumi.StringArrayInput
@@ -319,7 +355,7 @@ func ElasticityAssuranceExists(ctx *pulumi.Context,
 }
 
 type elasticityAssuranceArgs struct {
-	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
 	AssuranceTimes *string `pulumi:"assuranceTimes"`
 	// Specifies whether to enable auto-renewal for the elasticity assurance. Valid values:
 	// - true
@@ -327,7 +363,7 @@ type elasticityAssuranceArgs struct {
 	//
 	// Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+	// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
 	// - Default value when `PeriodUnit` is set to Month: 1.
 	// - Default value when `PeriodUnit` is set to Year: 12.
 	//
@@ -337,24 +373,32 @@ type elasticityAssuranceArgs struct {
 	// - Month: Month
 	// - Year: Year
 	//
-	// Default value: Year
+	// Default value: `Year`
 	AutoRenewPeriodUnit *string `pulumi:"autoRenewPeriodUnit"`
 	// Description of flexible guarantee service.
 	Description *string `pulumi:"description"`
-	// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+	// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+	//
+	// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 	InstanceAmount int `pulumi:"instanceAmount"`
 	// Instance type. Currently, only one instance type is supported.
-	InstanceType string `pulumi:"instanceType"`
-	// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+	InstanceTypes []string `pulumi:"instanceTypes"`
+	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+	// - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+	// - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+	// - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+	// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
 	Period *int `pulumi:"period"`
-	// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+	// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 	PrivatePoolOptionsMatchCriteria *string `pulumi:"privatePoolOptionsMatchCriteria"`
 	// The name of the flexible protection service.
 	PrivatePoolOptionsName *string `pulumi:"privatePoolOptionsName"`
+	// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+	RecurrenceRules []ElasticityAssuranceRecurrenceRule `pulumi:"recurrenceRules"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Flexible guarantee service effective time.
@@ -367,7 +411,7 @@ type elasticityAssuranceArgs struct {
 
 // The set of arguments for constructing a ElasticityAssurance resource.
 type ElasticityAssuranceArgs struct {
-	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+	// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
 	AssuranceTimes pulumi.StringPtrInput
 	// Specifies whether to enable auto-renewal for the elasticity assurance. Valid values:
 	// - true
@@ -375,7 +419,7 @@ type ElasticityAssuranceArgs struct {
 	//
 	// Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput
-	// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+	// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
 	// - Default value when `PeriodUnit` is set to Month: 1.
 	// - Default value when `PeriodUnit` is set to Year: 12.
 	//
@@ -385,24 +429,32 @@ type ElasticityAssuranceArgs struct {
 	// - Month: Month
 	// - Year: Year
 	//
-	// Default value: Year
+	// Default value: `Year`
 	AutoRenewPeriodUnit pulumi.StringPtrInput
 	// Description of flexible guarantee service.
 	Description pulumi.StringPtrInput
-	// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+	// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+	//
+	// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 	InstanceAmount pulumi.IntInput
 	// Instance type. Currently, only one instance type is supported.
-	InstanceType pulumi.StringInput
-	// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+	InstanceTypes pulumi.StringArrayInput
+	// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 	// - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 	// - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+	// - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+	// - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+	// - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+	// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
 	Period pulumi.IntPtrInput
-	// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+	// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
 	PeriodUnit pulumi.StringPtrInput
 	// The matching mode of flexible guarantee service. Possible values:-Open: flexible guarantee service for Open mode.-Target: specifies the flexible guarantee service of the mode.
 	PrivatePoolOptionsMatchCriteria pulumi.StringPtrInput
 	// The name of the flexible protection service.
 	PrivatePoolOptionsName pulumi.StringPtrInput
+	// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+	RecurrenceRules ElasticityAssuranceRecurrenceRuleArrayInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// Flexible guarantee service effective time.
@@ -500,7 +552,7 @@ func (o ElasticityAssuranceOutput) ToElasticityAssuranceOutputWithContext(ctx co
 	return o
 }
 
-// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+// The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
 func (o ElasticityAssuranceOutput) AssuranceTimes() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.AssuranceTimes }).(pulumi.StringOutput)
 }
@@ -514,7 +566,7 @@ func (o ElasticityAssuranceOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+// The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
 // - Default value when `PeriodUnit` is set to Month: 1.
 // - Default value when `PeriodUnit` is set to Year: 12.
 //
@@ -527,7 +579,7 @@ func (o ElasticityAssuranceOutput) AutoRenewPeriod() pulumi.IntPtrOutput {
 // - Month: Month
 // - Year: Year
 //
-// Default value: Year
+// Default value: `Year`
 func (o ElasticityAssuranceOutput) AutoRenewPeriodUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.AutoRenewPeriodUnit }).(pulumi.StringOutput)
 }
@@ -537,39 +589,50 @@ func (o ElasticityAssuranceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o ElasticityAssuranceOutput) ElasticityAssuranceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.ElasticityAssuranceId }).(pulumi.StringOutput)
 }
 
-// Flexible guarantee service failure time.
+// (String) Flexible guarantee service failure time.
 func (o ElasticityAssuranceOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+// The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+//
+// > **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
 func (o ElasticityAssuranceOutput) InstanceAmount() pulumi.IntOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.IntOutput { return v.InstanceAmount }).(pulumi.IntOutput)
 }
 
-// The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+// (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
 func (o ElasticityAssuranceOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
 // Instance type. Currently, only one instance type is supported.
-func (o ElasticityAssuranceOutput) InstanceType() pulumi.StringOutput {
-	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
+func (o ElasticityAssuranceOutput) InstanceTypes() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringArrayOutput { return v.InstanceTypes }).(pulumi.StringArrayOutput)
 }
 
-// Length of purchase. The unit of duration is determined by the 'period_unit' parameter. Default value: 1.
+// Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
 // - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
 // - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+// - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+// - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+// - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+// - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
 func (o ElasticityAssuranceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+// (Bool, Available since v2.8.0) Whether `period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `period` (even to the derived value) clears this flag and marks the period as configured.
+func (o ElasticityAssuranceOutput) PeriodDerived() pulumi.BoolOutput {
+	return o.ApplyT(func(v *ElasticityAssurance) pulumi.BoolOutput { return v.PeriodDerived }).(pulumi.BoolOutput)
+}
+
+// Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
 func (o ElasticityAssuranceOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
@@ -584,7 +647,12 @@ func (o ElasticityAssuranceOutput) PrivatePoolOptionsName() pulumi.StringOutput 
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.PrivatePoolOptionsName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.261.0) The region ID of the elasticity assurance.
+// The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+func (o ElasticityAssuranceOutput) RecurrenceRules() ElasticityAssuranceRecurrenceRuleArrayOutput {
+	return o.ApplyT(func(v *ElasticityAssurance) ElasticityAssuranceRecurrenceRuleArrayOutput { return v.RecurrenceRules }).(ElasticityAssuranceRecurrenceRuleArrayOutput)
+}
+
+// (String, Available since v1.261.0) The region ID of the elasticity assurance.
 func (o ElasticityAssuranceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -599,12 +667,12 @@ func (o ElasticityAssuranceOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+// (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
 func (o ElasticityAssuranceOutput) StartTimeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.StartTimeType }).(pulumi.StringOutput)
 }
 
-// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
 func (o ElasticityAssuranceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -614,7 +682,7 @@ func (o ElasticityAssuranceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// This parameter is not yet available.
+// (Int) This parameter is not yet available.
 func (o ElasticityAssuranceOutput) UsedAssuranceTimes() pulumi.IntOutput {
 	return o.ApplyT(func(v *ElasticityAssurance) pulumi.IntOutput { return v.UsedAssuranceTimes }).(pulumi.IntOutput)
 }

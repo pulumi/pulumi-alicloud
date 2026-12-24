@@ -142,16 +142,15 @@ type AggregateRemediation struct {
 	// The rule ID.
 	// For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
 	ConfigRuleId pulumi.StringOutput `pulumi:"configRuleId"`
-	// Correction of execution mode. Value:
-	// - NON_EXECUTION: Not executed.
-	// - AUTO_EXECUTION: Automatically executed.
-	// - MANUAL_EXECUTION: Execute manually.
-	// - NOT_CONFIG: Not set.
+	// The execution mode of the remediation. Supported values:
+	// - `NON_EXECUTION`: Not executed.
+	// - `AUTO_EXECUTION`: Automatically executed.
+	// - `MANUAL_EXECUTION`: Execute manually.
+	// - `NOT_CONFIG`: Not set.
 	InvokeType pulumi.StringOutput `pulumi:"invokeType"`
-	// Multi-account remediation ID
+	// (String) Multi-account remediation ID
 	RemediationId pulumi.StringOutput `pulumi:"remediationId"`
-	// Correct the parameters of the settings.
-	// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+	// The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
 	RemediationOriginParams pulumi.StringOutput `pulumi:"remediationOriginParams"`
 	// The source of the template to perform the correction. Value:
 	// - ALIYUN (default): Official website template.
@@ -160,9 +159,9 @@ type AggregateRemediation struct {
 	RemediationSourceType pulumi.StringPtrOutput `pulumi:"remediationSourceType"`
 	// The ID of the correction template.
 	RemediationTemplateId pulumi.StringOutput `pulumi:"remediationTemplateId"`
-	// Remediation type. Value:
-	// - OOS: Operation and maintenance orchestration (Template correction).
-	// - FC: Function Compute (custom correction).
+	// Remediation type. Supported values:
+	// - `OOS`: Operation and maintenance orchestration (template correction).
+	// - `FC`: Function Compute (custom correction).
 	RemediationType pulumi.StringOutput `pulumi:"remediationType"`
 }
 
@@ -226,16 +225,15 @@ type aggregateRemediationState struct {
 	// The rule ID.
 	// For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
 	ConfigRuleId *string `pulumi:"configRuleId"`
-	// Correction of execution mode. Value:
-	// - NON_EXECUTION: Not executed.
-	// - AUTO_EXECUTION: Automatically executed.
-	// - MANUAL_EXECUTION: Execute manually.
-	// - NOT_CONFIG: Not set.
+	// The execution mode of the remediation. Supported values:
+	// - `NON_EXECUTION`: Not executed.
+	// - `AUTO_EXECUTION`: Automatically executed.
+	// - `MANUAL_EXECUTION`: Execute manually.
+	// - `NOT_CONFIG`: Not set.
 	InvokeType *string `pulumi:"invokeType"`
-	// Multi-account remediation ID
+	// (String) Multi-account remediation ID
 	RemediationId *string `pulumi:"remediationId"`
-	// Correct the parameters of the settings.
-	// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+	// The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
 	RemediationOriginParams *string `pulumi:"remediationOriginParams"`
 	// The source of the template to perform the correction. Value:
 	// - ALIYUN (default): Official website template.
@@ -244,9 +242,9 @@ type aggregateRemediationState struct {
 	RemediationSourceType *string `pulumi:"remediationSourceType"`
 	// The ID of the correction template.
 	RemediationTemplateId *string `pulumi:"remediationTemplateId"`
-	// Remediation type. Value:
-	// - OOS: Operation and maintenance orchestration (Template correction).
-	// - FC: Function Compute (custom correction).
+	// Remediation type. Supported values:
+	// - `OOS`: Operation and maintenance orchestration (template correction).
+	// - `FC`: Function Compute (custom correction).
 	RemediationType *string `pulumi:"remediationType"`
 }
 
@@ -257,16 +255,15 @@ type AggregateRemediationState struct {
 	// The rule ID.
 	// For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
 	ConfigRuleId pulumi.StringPtrInput
-	// Correction of execution mode. Value:
-	// - NON_EXECUTION: Not executed.
-	// - AUTO_EXECUTION: Automatically executed.
-	// - MANUAL_EXECUTION: Execute manually.
-	// - NOT_CONFIG: Not set.
+	// The execution mode of the remediation. Supported values:
+	// - `NON_EXECUTION`: Not executed.
+	// - `AUTO_EXECUTION`: Automatically executed.
+	// - `MANUAL_EXECUTION`: Execute manually.
+	// - `NOT_CONFIG`: Not set.
 	InvokeType pulumi.StringPtrInput
-	// Multi-account remediation ID
+	// (String) Multi-account remediation ID
 	RemediationId pulumi.StringPtrInput
-	// Correct the parameters of the settings.
-	// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+	// The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
 	RemediationOriginParams pulumi.StringPtrInput
 	// The source of the template to perform the correction. Value:
 	// - ALIYUN (default): Official website template.
@@ -275,9 +272,9 @@ type AggregateRemediationState struct {
 	RemediationSourceType pulumi.StringPtrInput
 	// The ID of the correction template.
 	RemediationTemplateId pulumi.StringPtrInput
-	// Remediation type. Value:
-	// - OOS: Operation and maintenance orchestration (Template correction).
-	// - FC: Function Compute (custom correction).
+	// Remediation type. Supported values:
+	// - `OOS`: Operation and maintenance orchestration (template correction).
+	// - `FC`: Function Compute (custom correction).
 	RemediationType pulumi.StringPtrInput
 }
 
@@ -298,14 +295,13 @@ type aggregateRemediationArgs struct {
 	// The rule ID.
 	// For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
 	ConfigRuleId string `pulumi:"configRuleId"`
-	// Correction of execution mode. Value:
-	// - NON_EXECUTION: Not executed.
-	// - AUTO_EXECUTION: Automatically executed.
-	// - MANUAL_EXECUTION: Execute manually.
-	// - NOT_CONFIG: Not set.
+	// The execution mode of the remediation. Supported values:
+	// - `NON_EXECUTION`: Not executed.
+	// - `AUTO_EXECUTION`: Automatically executed.
+	// - `MANUAL_EXECUTION`: Execute manually.
+	// - `NOT_CONFIG`: Not set.
 	InvokeType string `pulumi:"invokeType"`
-	// Correct the parameters of the settings.
-	// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+	// The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
 	RemediationOriginParams string `pulumi:"remediationOriginParams"`
 	// The source of the template to perform the correction. Value:
 	// - ALIYUN (default): Official website template.
@@ -314,9 +310,9 @@ type aggregateRemediationArgs struct {
 	RemediationSourceType *string `pulumi:"remediationSourceType"`
 	// The ID of the correction template.
 	RemediationTemplateId string `pulumi:"remediationTemplateId"`
-	// Remediation type. Value:
-	// - OOS: Operation and maintenance orchestration (Template correction).
-	// - FC: Function Compute (custom correction).
+	// Remediation type. Supported values:
+	// - `OOS`: Operation and maintenance orchestration (template correction).
+	// - `FC`: Function Compute (custom correction).
 	RemediationType string `pulumi:"remediationType"`
 }
 
@@ -328,14 +324,13 @@ type AggregateRemediationArgs struct {
 	// The rule ID.
 	// For more information about how to obtain the rule ID, see [ListAggregateConfigRules].
 	ConfigRuleId pulumi.StringInput
-	// Correction of execution mode. Value:
-	// - NON_EXECUTION: Not executed.
-	// - AUTO_EXECUTION: Automatically executed.
-	// - MANUAL_EXECUTION: Execute manually.
-	// - NOT_CONFIG: Not set.
+	// The execution mode of the remediation. Supported values:
+	// - `NON_EXECUTION`: Not executed.
+	// - `AUTO_EXECUTION`: Automatically executed.
+	// - `MANUAL_EXECUTION`: Execute manually.
+	// - `NOT_CONFIG`: Not set.
 	InvokeType pulumi.StringInput
-	// Correct the parameters of the settings.
-	// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+	// The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
 	RemediationOriginParams pulumi.StringInput
 	// The source of the template to perform the correction. Value:
 	// - ALIYUN (default): Official website template.
@@ -344,9 +339,9 @@ type AggregateRemediationArgs struct {
 	RemediationSourceType pulumi.StringPtrInput
 	// The ID of the correction template.
 	RemediationTemplateId pulumi.StringInput
-	// Remediation type. Value:
-	// - OOS: Operation and maintenance orchestration (Template correction).
-	// - FC: Function Compute (custom correction).
+	// Remediation type. Supported values:
+	// - `OOS`: Operation and maintenance orchestration (template correction).
+	// - `FC`: Function Compute (custom correction).
 	RemediationType pulumi.StringInput
 }
 
@@ -449,22 +444,21 @@ func (o AggregateRemediationOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateRemediation) pulumi.StringOutput { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
 
-// Correction of execution mode. Value:
-// - NON_EXECUTION: Not executed.
-// - AUTO_EXECUTION: Automatically executed.
-// - MANUAL_EXECUTION: Execute manually.
-// - NOT_CONFIG: Not set.
+// The execution mode of the remediation. Supported values:
+// - `NON_EXECUTION`: Not executed.
+// - `AUTO_EXECUTION`: Automatically executed.
+// - `MANUAL_EXECUTION`: Execute manually.
+// - `NOT_CONFIG`: Not set.
 func (o AggregateRemediationOutput) InvokeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateRemediation) pulumi.StringOutput { return v.InvokeType }).(pulumi.StringOutput)
 }
 
-// Multi-account remediation ID
+// (String) Multi-account remediation ID
 func (o AggregateRemediationOutput) RemediationId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateRemediation) pulumi.StringOutput { return v.RemediationId }).(pulumi.StringOutput)
 }
 
-// Correct the parameters of the settings.
-// For more information about how to obtain the parameters of remediation settings, see the parameter 'Template definition' in ListRemediationTemplates '.
+// The parameters of the remediation settings, as a JSON object. The object contains a `properties` array, and each element describes one template parameter with the following keys:
 func (o AggregateRemediationOutput) RemediationOriginParams() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateRemediation) pulumi.StringOutput { return v.RemediationOriginParams }).(pulumi.StringOutput)
 }
@@ -482,9 +476,9 @@ func (o AggregateRemediationOutput) RemediationTemplateId() pulumi.StringOutput 
 	return o.ApplyT(func(v *AggregateRemediation) pulumi.StringOutput { return v.RemediationTemplateId }).(pulumi.StringOutput)
 }
 
-// Remediation type. Value:
-// - OOS: Operation and maintenance orchestration (Template correction).
-// - FC: Function Compute (custom correction).
+// Remediation type. Supported values:
+// - `OOS`: Operation and maintenance orchestration (template correction).
+// - `FC`: Function Compute (custom correction).
 func (o AggregateRemediationOutput) RemediationType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AggregateRemediation) pulumi.StringOutput { return v.RemediationType }).(pulumi.StringOutput)
 }

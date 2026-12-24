@@ -37,9 +37,9 @@ class VpcEndpointServiceArgs:
         """
         The set of arguments for constructing a VpcEndpointService resource.
 
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         :param pulumi.Input[_builtins.bool] auto_accept_connection: Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
-        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request.
         :param pulumi.Input[_builtins.str] payer: The payer of the endpoint service. Valid values:
                - `Endpoint`: the service consumer.
@@ -84,7 +84,7 @@ class VpcEndpointServiceArgs:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address version.
+        The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -108,7 +108,7 @@ class VpcEndpointServiceArgs:
     @pulumi.getter(name="connectBandwidth")
     def connect_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+        The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
         """
         return pulumi.get(self, "connect_bandwidth")
 
@@ -264,26 +264,26 @@ class _VpcEndpointServiceState:
         """
         Input properties used for looking up and filtering VpcEndpointService resources.
 
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         :param pulumi.Input[_builtins.bool] auto_accept_connection: Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
-        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
-        :param pulumi.Input[_builtins.str] create_time: The time when the endpoint service was created.
+        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the endpoint service was created.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request.
         :param pulumi.Input[_builtins.str] payer: The payer of the endpoint service. Valid values:
                - `Endpoint`: the service consumer.
                - `EndpointService`: the service provider.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region to which the endpoint service belongs.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region to which the endpoint service belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[Sequence[pulumi.Input['VpcEndpointServiceResourceArgs']]] resources: The service resources to associate with the endpoint service when it is created. A maximum of 10 service resources can be specified at creation. See `resource` below. This argument manages the full lifecycle of the associated service resources; do not use it together with the standalone `privatelink.VpcEndpointServiceResource` resource for the same endpoint service, as the two would conflict.
-        :param pulumi.Input[_builtins.str] service_business_status: The service state of the endpoint service.
+        :param pulumi.Input[_builtins.str] service_business_status: (String) The service state of the endpoint service.
         :param pulumi.Input[_builtins.str] service_description: The description of the endpoint service.
-        :param pulumi.Input[_builtins.str] service_domain: The domain name of the endpoint service.
+        :param pulumi.Input[_builtins.str] service_domain: (String) The domain name of the endpoint service.
         :param pulumi.Input[_builtins.str] service_resource_type: The service resource type. Value:
         :param pulumi.Input[_builtins.bool] service_support_ipv6: Specifies whether to enable IPv6 for the endpoint service. Valid values:
-        :param pulumi.Input[_builtins.str] status: The state of the endpoint service.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the endpoint service.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] supported_region_lists: The list of remote region IDs that are supported by the endpoint service.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] vpc_endpoint_service_name: The name of the endpoint service.
+        :param pulumi.Input[_builtins.str] vpc_endpoint_service_name: (String) The name of the endpoint service.
         :param pulumi.Input[_builtins.bool] zone_affinity_enabled: Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:
         """
         if address_ip_version is not None:
@@ -329,7 +329,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP address version.
+        The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -353,7 +353,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter(name="connectBandwidth")
     def connect_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+        The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
         """
         return pulumi.get(self, "connect_bandwidth")
 
@@ -365,7 +365,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the endpoint service was created.
+        (String) The time when the endpoint service was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -403,7 +403,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region to which the endpoint service belongs.
+        (String) The ID of the region to which the endpoint service belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -439,7 +439,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter(name="serviceBusinessStatus")
     def service_business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The service state of the endpoint service.
+        (String) The service state of the endpoint service.
         """
         return pulumi.get(self, "service_business_status")
 
@@ -463,7 +463,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain name of the endpoint service.
+        (String) The domain name of the endpoint service.
         """
         return pulumi.get(self, "service_domain")
 
@@ -499,7 +499,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the endpoint service.
+        (String) The state of the endpoint service.
         """
         return pulumi.get(self, "status")
 
@@ -535,7 +535,7 @@ class _VpcEndpointServiceState:
     @pulumi.getter(name="vpcEndpointServiceName")
     def vpc_endpoint_service_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the endpoint service.
+        (String) The name of the endpoint service.
         """
         return pulumi.get(self, "vpc_endpoint_service_name")
 
@@ -614,9 +614,9 @@ class VpcEndpointService(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         :param pulumi.Input[_builtins.bool] auto_accept_connection: Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
-        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request.
         :param pulumi.Input[_builtins.str] payer: The payer of the endpoint service. Valid values:
                - `Endpoint`: the service consumer.
@@ -764,26 +764,26 @@ class VpcEndpointService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         :param pulumi.Input[_builtins.bool] auto_accept_connection: Indicates whether the endpoint service automatically accepts endpoint connection requests. Valid values:
-        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
-        :param pulumi.Input[_builtins.str] create_time: The time when the endpoint service was created.
+        :param pulumi.Input[_builtins.int] connect_bandwidth: The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the endpoint service was created.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request.
         :param pulumi.Input[_builtins.str] payer: The payer of the endpoint service. Valid values:
                - `Endpoint`: the service consumer.
                - `EndpointService`: the service provider.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region to which the endpoint service belongs.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region to which the endpoint service belongs.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID.
         :param pulumi.Input[Sequence[pulumi.Input[Union['VpcEndpointServiceResourceArgs', 'VpcEndpointServiceResourceArgsDict', 'outputs.VpcEndpointServiceResource']]]] resources: The service resources to associate with the endpoint service when it is created. A maximum of 10 service resources can be specified at creation. See `resource` below. This argument manages the full lifecycle of the associated service resources; do not use it together with the standalone `privatelink.VpcEndpointServiceResource` resource for the same endpoint service, as the two would conflict.
-        :param pulumi.Input[_builtins.str] service_business_status: The service state of the endpoint service.
+        :param pulumi.Input[_builtins.str] service_business_status: (String) The service state of the endpoint service.
         :param pulumi.Input[_builtins.str] service_description: The description of the endpoint service.
-        :param pulumi.Input[_builtins.str] service_domain: The domain name of the endpoint service.
+        :param pulumi.Input[_builtins.str] service_domain: (String) The domain name of the endpoint service.
         :param pulumi.Input[_builtins.str] service_resource_type: The service resource type. Value:
         :param pulumi.Input[_builtins.bool] service_support_ipv6: Specifies whether to enable IPv6 for the endpoint service. Valid values:
-        :param pulumi.Input[_builtins.str] status: The state of the endpoint service.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the endpoint service.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] supported_region_lists: The list of remote region IDs that are supported by the endpoint service.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The list of tags.
-        :param pulumi.Input[_builtins.str] vpc_endpoint_service_name: The name of the endpoint service.
+        :param pulumi.Input[_builtins.str] vpc_endpoint_service_name: (String) The name of the endpoint service.
         :param pulumi.Input[_builtins.bool] zone_affinity_enabled: Specifies whether to first resolve the domain name of the nearest endpoint that is associated with the endpoint service. Valid values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -859,7 +859,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP address version.
+        The IP address version. Valid values: `IPv4`, `IPv6`, `DualStack`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -875,7 +875,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter(name="connectBandwidth")
     def connect_bandwidth(self) -> pulumi.Output[_builtins.int]:
         """
-        The default bandwidth of the endpoint connection. Valid values: 100 to 10240. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
+        The default bandwidth of the endpoint connection. Valid values: `100` to `10240`. Unit: Mbit/s. When `service_resource_type` is `slb`, this field can be read from the remote API. When `service_resource_type` is `nlb`, `alb`, or `gwlb`, this field can be configured but is not returned by the remote API.
         """
         return pulumi.get(self, "connect_bandwidth")
 
@@ -883,7 +883,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the endpoint service was created.
+        (String) The time when the endpoint service was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -909,7 +909,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region to which the endpoint service belongs.
+        (String) The ID of the region to which the endpoint service belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -933,7 +933,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter(name="serviceBusinessStatus")
     def service_business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The service state of the endpoint service.
+        (String) The service state of the endpoint service.
         """
         return pulumi.get(self, "service_business_status")
 
@@ -949,7 +949,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain name of the endpoint service.
+        (String) The domain name of the endpoint service.
         """
         return pulumi.get(self, "service_domain")
 
@@ -973,7 +973,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the endpoint service.
+        (String) The state of the endpoint service.
         """
         return pulumi.get(self, "status")
 
@@ -997,7 +997,7 @@ class VpcEndpointService(pulumi.CustomResource):
     @pulumi.getter(name="vpcEndpointServiceName")
     def vpc_endpoint_service_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the endpoint service.
+        (String) The name of the endpoint service.
         """
         return pulumi.get(self, "vpc_endpoint_service_name")
 

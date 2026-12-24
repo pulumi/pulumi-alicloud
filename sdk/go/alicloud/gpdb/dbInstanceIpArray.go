@@ -120,7 +120,7 @@ type DbInstanceIpArray struct {
 	//
 	// > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+	// The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
 	DbInstanceIpArrayAttribute pulumi.StringPtrOutput `pulumi:"dbInstanceIpArrayAttribute"`
 	// The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
 	//
@@ -182,7 +182,7 @@ type dbInstanceIpArrayState struct {
 	//
 	// > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+	// The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
 	DbInstanceIpArrayAttribute *string `pulumi:"dbInstanceIpArrayAttribute"`
 	// The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
 	//
@@ -206,7 +206,7 @@ type DbInstanceIpArrayState struct {
 	//
 	// > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId pulumi.StringPtrInput
-	// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+	// The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
 	DbInstanceIpArrayAttribute pulumi.StringPtrInput
 	// The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
 	//
@@ -240,7 +240,7 @@ type dbInstanceIpArrayArgs struct {
 	//
 	// > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+	// The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
 	DbInstanceIpArrayAttribute *string `pulumi:"dbInstanceIpArrayAttribute"`
 	// The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
 	//
@@ -265,7 +265,7 @@ type DbInstanceIpArrayArgs struct {
 	//
 	// > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId pulumi.StringInput
-	// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+	// The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
 	DbInstanceIpArrayAttribute pulumi.StringPtrInput
 	// The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
 	//
@@ -378,7 +378,7 @@ func (o DbInstanceIpArrayOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbInstanceIpArray) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+// The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
 func (o DbInstanceIpArrayOutput) DbInstanceIpArrayAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstanceIpArray) pulumi.StringPtrOutput { return v.DbInstanceIpArrayAttribute }).(pulumi.StringPtrOutput)
 }

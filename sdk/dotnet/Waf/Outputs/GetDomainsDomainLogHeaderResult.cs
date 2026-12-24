@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Waf.Outputs
     public sealed class GetDomainsDomainLogHeaderResult
     {
         /// <summary>
-        /// The key of label.
+        /// (String) The key of label.
         /// </summary>
         public readonly string Key;
         /// <summary>
-        /// The value of label.
+        /// (String) The value of label.
         /// </summary>
         public readonly string Value;
 

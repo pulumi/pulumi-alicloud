@@ -70,9 +70,6 @@ import (
 //				InstanceName:  pulumi.String(name),
 //				SubSeriesCode: pulumi.String("cluster_ha"),
 //				Remark:        pulumi.String("example"),
-//				Software: &rocketmq.RocketMQInstanceSoftwareArgs{
-//					MaintainTime: pulumi.String("02:00-06:00"),
-//				},
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //					"For":     pulumi.String("example"),
@@ -108,6 +105,7 @@ import (
 //				InstanceId:    default9hAb83.ID(),
 //				Username:      pulumi.String("tfexample"),
 //				Password:      pulumi.String("1741835136"),
+//				Remark:        pulumi.String("remark-example"),
 //			})
 //			if err != nil {
 //				return err
@@ -136,6 +134,8 @@ type Account struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The password of the account.
 	Password pulumi.StringOutput `pulumi:"password"`
+	// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+	Remark pulumi.StringOutput `pulumi:"remark"`
 	// The username of the account.
 	Username pulumi.StringOutput `pulumi:"username"`
 }
@@ -185,6 +185,8 @@ type accountState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The password of the account.
 	Password *string `pulumi:"password"`
+	// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+	Remark *string `pulumi:"remark"`
 	// The username of the account.
 	Username *string `pulumi:"username"`
 }
@@ -196,6 +198,8 @@ type AccountState struct {
 	InstanceId pulumi.StringPtrInput
 	// The password of the account.
 	Password pulumi.StringPtrInput
+	// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+	Remark pulumi.StringPtrInput
 	// The username of the account.
 	Username pulumi.StringPtrInput
 }
@@ -217,6 +221,8 @@ type accountArgs struct {
 	InstanceId string `pulumi:"instanceId"`
 	// The password of the account.
 	Password string `pulumi:"password"`
+	// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+	Remark *string `pulumi:"remark"`
 	// The username of the account.
 	Username string `pulumi:"username"`
 }
@@ -229,6 +235,8 @@ type AccountArgs struct {
 	InstanceId pulumi.StringInput
 	// The password of the account.
 	Password pulumi.StringInput
+	// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+	Remark pulumi.StringPtrInput
 	// The username of the account.
 	Username pulumi.StringInput
 }
@@ -333,6 +341,11 @@ func (o AccountOutput) InstanceId() pulumi.StringOutput {
 // The password of the account.
 func (o AccountOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Password }).(pulumi.StringOutput)
+}
+
+// The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+func (o AccountOutput) Remark() pulumi.StringOutput {
+	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Remark }).(pulumi.StringOutput)
 }
 
 // The username of the account.

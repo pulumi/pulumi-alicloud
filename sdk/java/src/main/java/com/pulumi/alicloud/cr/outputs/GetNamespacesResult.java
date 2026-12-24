@@ -20,18 +20,18 @@ public final class GetNamespacesResult {
      */
     private String id;
     /**
-     * @return A list of matched Container Registry namespaces. Its element is a namespace name.
+     * @return (List) A list of matched Container Registry namespaces. Its element is a namespace name.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of namespace names.
+     * @return (List) A list of namespace names.
      * 
      */
     private List<String> names;
     /**
-     * @return A list of matched Container Registry namespaces. Each element contains the following attributes:
+     * @return A list of matched Container Registry namespaces.
      * 
      */
     private List<GetNamespacesNamespace> namespaces;
@@ -46,7 +46,7 @@ public final class GetNamespacesResult {
         return this.id;
     }
     /**
-     * @return A list of matched Container Registry namespaces. Its element is a namespace name.
+     * @return (List) A list of matched Container Registry namespaces. Its element is a namespace name.
      * 
      */
     public List<String> ids() {
@@ -56,14 +56,14 @@ public final class GetNamespacesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of namespace names.
+     * @return (List) A list of namespace names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return A list of matched Container Registry namespaces. Each element contains the following attributes:
+     * @return A list of matched Container Registry namespaces.
      * 
      */
     public List<GetNamespacesNamespace> namespaces() {

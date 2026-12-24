@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolSpotPriceLimit {
     /**
-     * @return The type of the preemptible instance.
+     * @return (String) The type of the preemptible instance.
      * 
      */
     private String instanceType;
     /**
-     * @return The maximum price of a single instance.
+     * @return (String) The maximum price of a single instance.
      * 
      */
     private String priceLimit;
 
     private GetKubernetesNodePoolsNodepoolSpotPriceLimit() {}
     /**
-     * @return The type of the preemptible instance.
+     * @return (String) The type of the preemptible instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The maximum price of a single instance.
+     * @return (String) The maximum price of a single instance.
      * 
      */
     public String priceLimit() {

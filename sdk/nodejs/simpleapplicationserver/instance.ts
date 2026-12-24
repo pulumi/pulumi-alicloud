@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.135.0.
  *
+ * > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -97,7 +99,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly autoRenew: pulumi.Output<boolean | undefined>;
     /**
-     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+     *
+     * > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
      */
     declare public readonly autoRenewPeriod: pulumi.Output<number | undefined>;
     /**
@@ -130,6 +134,8 @@ export class Instance extends pulumi.CustomResource {
     declare public readonly planId: pulumi.Output<string>;
     /**
      * The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+     *
+     * > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
      */
     declare public readonly status: pulumi.Output<string>;
 
@@ -192,7 +198,9 @@ export interface InstanceState {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+     *
+     * > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -225,6 +233,8 @@ export interface InstanceState {
     planId?: pulumi.Input<string | undefined>;
     /**
      * The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+     *
+     * > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -238,7 +248,9 @@ export interface InstanceArgs {
      */
     autoRenew?: pulumi.Input<boolean | undefined>;
     /**
-     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+     *
+     * > **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
      */
     autoRenewPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -271,6 +283,8 @@ export interface InstanceArgs {
     planId: pulumi.Input<string>;
     /**
      * The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+     *
+     * > **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
      */
     status?: pulumi.Input<string | undefined>;
 }

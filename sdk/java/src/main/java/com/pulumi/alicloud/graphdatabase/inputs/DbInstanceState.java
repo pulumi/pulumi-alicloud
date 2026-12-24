@@ -19,14 +19,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     public static final DbInstanceState Empty = new DbInstanceState();
 
     /**
-     * (Available in 1.196.0+)  The connection string of the instance.
+     * (String, Available in 1.196.0+)  The connection string of the instance.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return (Available in 1.196.0+)  The connection string of the instance.
+     * @return (String, Available in 1.196.0+)  The connection string of the instance.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -169,14 +169,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available in 1.196.0+) The connection port of the instance.
+     * (String, Available in 1.196.0+) The connection port of the instance.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return (Available in 1.196.0+) The connection port of the instance.
+     * @return (String, Available in 1.196.0+) The connection port of the instance.
      * 
      */
     public Optional<Output<String>> port() {
@@ -184,14 +184,14 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * @return (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -282,7 +282,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available in 1.196.0+)  The connection string of the instance.
+         * @param connectionString (String, Available in 1.196.0+)  The connection string of the instance.
          * 
          * @return builder
          * 
@@ -293,7 +293,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString (Available in 1.196.0+)  The connection string of the instance.
+         * @param connectionString (String, Available in 1.196.0+)  The connection string of the instance.
          * 
          * @return builder
          * 
@@ -502,7 +502,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available in 1.196.0+) The connection port of the instance.
+         * @param port (String, Available in 1.196.0+) The connection port of the instance.
          * 
          * @return builder
          * 
@@ -513,7 +513,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port (Available in 1.196.0+) The connection port of the instance.
+         * @param port (String, Available in 1.196.0+) The connection port of the instance.
          * 
          * @return builder
          * 
@@ -523,7 +523,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+         * @param status (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
          * 
          * @return builder
          * 
@@ -534,7 +534,7 @@ public final class DbInstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+         * @param status (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
          * 
          * @return builder
          * 

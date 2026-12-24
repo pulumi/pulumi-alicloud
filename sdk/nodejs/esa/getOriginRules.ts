@@ -112,11 +112,11 @@ export interface GetOriginRulesArgs {
  */
 export interface GetOriginRulesResult {
     /**
-     * The ID of the Configuration.
+     * (String) The ID of the Configuration.
      */
     readonly configId?: string;
     /**
-     * The type of the Configuration.
+     * (String) The type of the Configuration.
      */
     readonly configType?: string;
     /**
@@ -126,21 +126,21 @@ export interface GetOriginRulesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Origin Rule names.
+     * (List) A list of Origin Rule names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * Rule name.
+     * (String) Rule name.
      */
     readonly ruleName?: string;
     /**
-     * A list of Origin Rules. Each element contains the following attributes:
+     * A list of Origin Rules.
      */
     readonly rules: outputs.esa.GetOriginRulesRule[];
     readonly siteId: string;
     /**
-     * The version of the site.
+     * (Int) The version of the site.
      */
     readonly siteVersion?: number;
 }

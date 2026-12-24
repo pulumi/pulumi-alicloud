@@ -26,7 +26,7 @@ class UserPolicyAttachmentArgs:
         The set of arguments for constructing a UserPolicyAttachment resource.
 
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Permission policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Permission policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] user_name: The name of the RAM user.
@@ -51,7 +51,7 @@ class UserPolicyAttachmentArgs:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Permission policy type.
+        Permission policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """
@@ -84,7 +84,7 @@ class _UserPolicyAttachmentState:
         Input properties used for looking up and filtering UserPolicyAttachment resources.
 
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Permission policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Permission policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] user_name: The name of the RAM user.
@@ -112,7 +112,7 @@ class _UserPolicyAttachmentState:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Permission policy type.
+        Permission policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """
@@ -211,7 +211,7 @@ class UserPolicyAttachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Permission policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Permission policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] user_name: The name of the RAM user.
@@ -342,7 +342,7 @@ class UserPolicyAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy.
-        :param pulumi.Input[_builtins.str] policy_type: Permission policy type.
+        :param pulumi.Input[_builtins.str] policy_type: Permission policy type. Valid values: `System`, `Custom`.
                - Custom: Custom policy.
                - System: System policy.
         :param pulumi.Input[_builtins.str] user_name: The name of the RAM user.
@@ -380,7 +380,7 @@ class UserPolicyAttachment(pulumi.CustomResource):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Permission policy type.
+        Permission policy type. Valid values: `System`, `Custom`.
         - Custom: Custom policy.
         - System: System policy.
         """

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationResult
     {
         /// <summary>
-        /// Whether to enable CNI.
+        /// (Bool) Whether to enable CNI.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The excluded namespace of the CNI.
+        /// (String) The excluded namespace of the CNI.
         /// </summary>
         public readonly string ExcludeNamespaces;
 

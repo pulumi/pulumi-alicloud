@@ -127,23 +127,23 @@ type GetGatewaysArgs struct {
 // A collection of values returned by getGateways.
 type GetGatewaysResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// Cloud-native API gateway ID.
+	// (String) Cloud-native API gateway ID.
 	GatewayId *string `pulumi:"gatewayId"`
-	// Query by exact match of the gateway name.
+	// (String) Query by exact match of the gateway name.
 	GatewayName *string `pulumi:"gatewayName"`
-	// A list of Gateway Entries. Each element contains the following attributes:
+	// A list of Gateway Entries.
 	Gateways []GetGatewaysGateway `pulumi:"gateways"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Gateway IDs.
+	// (List) A list of Gateway IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Gateways.
+	// (List) A list of name of Gateways.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the destination resource group.
+	// (String) The ID of the destination resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The tag of the resource.
+	// (Map) The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -195,17 +195,17 @@ func (o GetGatewaysResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// Cloud-native API gateway ID.
+// (String) Cloud-native API gateway ID.
 func (o GetGatewaysResultOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.GatewayId }).(pulumi.StringPtrOutput)
 }
 
-// Query by exact match of the gateway name.
+// (String) Query by exact match of the gateway name.
 func (o GetGatewaysResultOutput) GatewayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.GatewayName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Gateway Entries. Each element contains the following attributes:
+// A list of Gateway Entries.
 func (o GetGatewaysResultOutput) Gateways() GetGatewaysGatewayArrayOutput {
 	return o.ApplyT(func(v GetGatewaysResult) []GetGatewaysGateway { return v.Gateways }).(GetGatewaysGatewayArrayOutput)
 }
@@ -215,7 +215,7 @@ func (o GetGatewaysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Gateway IDs.
+// (List) A list of Gateway IDs.
 func (o GetGatewaysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewaysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -224,7 +224,7 @@ func (o GetGatewaysResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Gateways.
+// (List) A list of name of Gateways.
 func (o GetGatewaysResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewaysResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -233,12 +233,12 @@ func (o GetGatewaysResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the destination resource group.
+// (String) The ID of the destination resource group.
 func (o GetGatewaysResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The tag of the resource.
+// (Map) The tag of the resource.
 func (o GetGatewaysResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetGatewaysResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

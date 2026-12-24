@@ -38,6 +38,7 @@ import * as utilities from "../utilities";
  *     instanceChargeType: "PostPaid",
  *     category: "Basic",
  *     dbInstanceStorageType: "cloud_essd",
+ *     dbInstanceClass: "mysql.n2.medium.1",
  * }));
  * const exampleNetwork = new alicloud.vpc.Network("example", {
  *     vpcName: name,
@@ -50,14 +51,14 @@ import * as utilities from "../utilities";
  *     vswitchName: name,
  * });
  * const exampleSecurityGroup = new alicloud.ecs.SecurityGroup("example", {
- *     name: name,
+ *     securityGroupName: name,
  *     vpcId: exampleNetwork.id,
  * });
  * const exampleInstance = new alicloud.rds.Instance("example", {
  *     engine: "MySQL",
  *     engineVersion: "8.0",
  *     instanceType: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.instanceClass),
- *     instanceStorage: exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.min),
+ *     instanceStorage: output(exampleGetInstanceClasses.then(exampleGetInstanceClasses => exampleGetInstanceClasses.instanceClasses?.[0]?.storageRanges?.[0]?.min)).apply(x =>Number(x)),
  *     instanceChargeType: "Postpaid",
  *     instanceName: name,
  *     vswitchId: exampleSwitch.id,
@@ -67,18 +68,18 @@ import * as utilities from "../utilities";
  * });
  * const exampleRdsAccount = new alicloud.rds.RdsAccount("example", {
  *     dbInstanceId: exampleInstance.id,
- *     accountName: "test_mysql",
+ *     accountName: "example_mysql",
  *     accountPassword: "N1cetest",
  * });
  * const exampleDatabase = new alicloud.rds.Database("example", {
  *     instanceId: exampleInstance.id,
- *     name: name,
+ *     dataBaseName: name,
  * });
  * const exampleAccountPrivilege = new alicloud.rds.AccountPrivilege("example", {
  *     instanceId: exampleInstance.id,
  *     accountName: exampleRdsAccount.accountName,
  *     privilege: "ReadWrite",
- *     dbNames: [exampleDatabase.name],
+ *     dbNames: [exampleDatabase.dataBaseName],
  * });
  * const exampleSubscriptionJob = new alicloud.dts.SubscriptionJob("example", {
  *     dtsJobName: name,
@@ -87,12 +88,12 @@ import * as utilities from "../utilities";
  *     sourceEndpointRegion: example.then(example => example.regions?.[0]?.id),
  *     sourceEndpointInstanceType: "RDS",
  *     sourceEndpointInstanceId: exampleInstance.id,
- *     sourceEndpointDatabaseName: exampleDatabase.name,
+ *     sourceEndpointDatabaseName: exampleDatabase.dataBaseName,
  *     sourceEndpointUserName: exampleRdsAccount.accountName,
  *     sourceEndpointPassword: exampleRdsAccount.accountPassword,
- *     dbList: pulumi.jsonStringify(exampleDatabase.name.apply(name => {
- *         [name]: {
- *             name: name,
+ *     dbList: pulumi.jsonStringify(exampleDatabase.dataBaseName.apply(dataBaseName => {
+ *         [dataBaseName]: {
+ *             name: dataBaseName,
  *             all: true,
  *         },
  *     })),
@@ -107,11 +108,15 @@ import * as utilities from "../utilities";
  *
  * ## Import
  *
- * DTS Subscription Job can be imported using the id, e.g.
+ * DTS Subscription Job can be imported using its canonical `DtsJobId`, e.g.
  *
  * ```sh
- * $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example <id>
+ * $ pulumi import alicloud:dts/subscriptionJob:SubscriptionJob example <DtsJobId>
  * ```
+ *
+ * The import ID must exactly match `DtsJobId` returned by `DescribeDtsJobDetail`. A DTS instance ID (`DtsInstanceID`) is not a job ID, even if the detail API accepts it as a lookup key. Import rejects a different or missing job identity and does not automatically bind to another task.
+ *
+ * If existing state contains an instance ID, first back up the state and verify the intended job in DTS. Remove only the incorrect local state binding with `terraform state rm`, then explicitly import the verified `DtsJobId`. Do not delete the cloud job to correct its state binding. If the original job has been deleted or rebuilt, verify the replacement separately before importing it.
  */
 export class SubscriptionJob extends pulumi.CustomResource {
     /**
@@ -257,7 +262,7 @@ export class SubscriptionJob extends pulumi.CustomResource {
      */
     declare public readonly sourceEndpointPassword: pulumi.Output<string | undefined>;
     /**
-     * The port of source database.
+     * The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
      */
     declare public readonly sourceEndpointPort: pulumi.Output<string | undefined>;
     /**
@@ -269,11 +274,15 @@ export class SubscriptionJob extends pulumi.CustomResource {
      */
     declare public readonly sourceEndpointRole: pulumi.Output<string | undefined>;
     /**
+     * The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+     */
+    declare public readonly sourceEndpointSsl: pulumi.Output<string>;
+    /**
      * The username of source database instance account.
      */
     declare public readonly sourceEndpointUserName: pulumi.Output<string | undefined>;
     /**
-     * The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+     * The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -351,6 +360,7 @@ export class SubscriptionJob extends pulumi.CustomResource {
             resourceInputs["sourceEndpointPort"] = state?.sourceEndpointPort;
             resourceInputs["sourceEndpointRegion"] = state?.sourceEndpointRegion;
             resourceInputs["sourceEndpointRole"] = state?.sourceEndpointRole;
+            resourceInputs["sourceEndpointSsl"] = state?.sourceEndpointSsl;
             resourceInputs["sourceEndpointUserName"] = state?.sourceEndpointUserName;
             resourceInputs["status"] = state?.status;
             resourceInputs["subscriptionDataTypeDdl"] = state?.subscriptionDataTypeDdl;
@@ -404,6 +414,7 @@ export class SubscriptionJob extends pulumi.CustomResource {
             resourceInputs["sourceEndpointPort"] = args?.sourceEndpointPort;
             resourceInputs["sourceEndpointRegion"] = args?.sourceEndpointRegion;
             resourceInputs["sourceEndpointRole"] = args?.sourceEndpointRole;
+            resourceInputs["sourceEndpointSsl"] = args?.sourceEndpointSsl;
             resourceInputs["sourceEndpointUserName"] = args?.sourceEndpointUserName;
             resourceInputs["status"] = args?.status;
             resourceInputs["subscriptionDataTypeDdl"] = args?.subscriptionDataTypeDdl;
@@ -529,7 +540,7 @@ export interface SubscriptionJobState {
      */
     sourceEndpointPassword?: pulumi.Input<string | undefined>;
     /**
-     * The port of source database.
+     * The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
      */
     sourceEndpointPort?: pulumi.Input<string | undefined>;
     /**
@@ -541,11 +552,15 @@ export interface SubscriptionJobState {
      */
     sourceEndpointRole?: pulumi.Input<string | undefined>;
     /**
+     * The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+     */
+    sourceEndpointSsl?: pulumi.Input<string | undefined>;
+    /**
      * The username of source database instance account.
      */
     sourceEndpointUserName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+     * The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -691,7 +706,7 @@ export interface SubscriptionJobArgs {
      */
     sourceEndpointPassword?: pulumi.Input<string | undefined>;
     /**
-     * The port of source database.
+     * The port of source database. When the source database is a self-built database, this parameter is available and must be passed in.
      */
     sourceEndpointPort?: pulumi.Input<string | undefined>;
     /**
@@ -703,11 +718,15 @@ export interface SubscriptionJobArgs {
      */
     sourceEndpointRole?: pulumi.Input<string | undefined>;
     /**
+     * The connection method of the source instance. Valid values: `0` (an unencrypted connection), `1` (an SSL-secured connection). Only supported when the source endpoint is accessed as a cloud instance or as a self-managed database hosted on ECS. When `1` is configured and the source instance is an ApsaraDB RDS for MySQL instance, the SSL encryption feature of the source RDS instance must be enabled in advance, otherwise the task precheck fails and the task cannot be started.
+     */
+    sourceEndpointSsl?: pulumi.Input<string | undefined>;
+    /**
      * The username of source database instance account.
      */
     sourceEndpointUserName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the task. Valid values: `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
+     * The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`. When a task created, it is in this state of `NotStarted`. You can specify this state to `Normal` to start the job, and specify this state of `Abnormal` to stop the job. **Note: We treat the state `Starting` as the state of `Normal`, and consider the two states to be consistent on the user side.**
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ebs
         /// <summary>
         /// This data source provides Ebs Dedicated Block Storage Cluster available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Ebs
         /// <summary>
         /// This data source provides Ebs Dedicated Block Storage Cluster available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Ebs
         /// <summary>
         /// This data source provides Ebs Dedicated Block Storage Cluster available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0.
         /// 
         /// ## Example Usage
         /// 
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.Ebs
     public sealed class GetDedicatedBlockStorageClustersResult
     {
         /// <summary>
-        /// A list of Dedicated Block Storage Cluster Entries. Each element contains the following attributes:
+        /// A list of Dedicated Block Storage Cluster Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDedicatedBlockStorageClustersClusterResult> Clusters;
         /// <summary>
@@ -192,12 +192,12 @@ namespace Pulumi.AliCloud.Ebs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Dedicated Block Storage Cluster IDs.
+        /// (List) A list of Dedicated Block Storage Cluster IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Dedicated Block Storage Clusters.
+        /// (List) A list of name of Dedicated Block Storage Clusters.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

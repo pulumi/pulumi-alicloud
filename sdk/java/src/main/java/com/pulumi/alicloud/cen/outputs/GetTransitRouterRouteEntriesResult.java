@@ -4,6 +4,7 @@
 package com.pulumi.alicloud.cen.outputs;
 
 import com.pulumi.alicloud.cen.outputs.GetTransitRouterRouteEntriesEntry;
+import com.pulumi.alicloud.cen.outputs.GetTransitRouterRouteEntriesRouteFilter;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
@@ -15,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRouterRouteEntriesResult {
     /**
-     * @return A list of CEN Route Entries. Each element contains the following attributes:
+     * @return A list of CEN Route Entries.
      * 
      */
     private List<GetTransitRouterRouteEntriesEntry> entries;
@@ -25,30 +26,72 @@ public final class GetTransitRouterRouteEntriesResult {
      */
     private String id;
     /**
-     * @return A list of CEN Transit Router Route Entry IDs.
+     * @return (List) A list of CEN Transit Router Route Entry IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of CEN Transit Router Route Entry Names.
+     * @return (List) A list of CEN Transit Router Route Entry Names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
+    private @Nullable String prefixListId;
+    private @Nullable List<GetTransitRouterRouteEntriesRouteFilter> routeFilters;
+    /**
+     * @return (String) The status of the route entry in CEN.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The destination CIDR block of the route entry.
+     * 
+     */
+    private @Nullable String transitRouterRouteEntryDestinationCidrBlock;
     private @Nullable List<String> transitRouterRouteEntryIds;
     private @Nullable List<String> transitRouterRouteEntryNames;
     /**
-     * @return The status of the route entry in CEN.
+     * @return (String) ID of the next hop.
      * 
      */
+    private @Nullable String transitRouterRouteEntryNextHopId;
+    /**
+     * @return (String) The resource ID of the next hop.
+     * 
+     */
+    private @Nullable String transitRouterRouteEntryNextHopResourceId;
+    /**
+     * @return (String) The resource type of the next hop.
+     * 
+     */
+    private @Nullable String transitRouterRouteEntryNextHopResourceType;
+    /**
+     * @return (String) Type of the next hop.
+     * 
+     */
+    private @Nullable String transitRouterRouteEntryNextHopType;
+    /**
+     * @return (String) The origin resource ID of the route entry.
+     * 
+     */
+    private @Nullable String transitRouterRouteEntryOriginResourceId;
+    /**
+     * @return (String) The origin resource type of the route entry.
+     * 
+     */
+    private @Nullable String transitRouterRouteEntryOriginResourceType;
     private @Nullable String transitRouterRouteEntryStatus;
+    /**
+     * @return (String) Type of the route entry.
+     * 
+     */
+    private @Nullable String transitRouterRouteEntryType;
     private String transitRouterRouteTableId;
 
     private GetTransitRouterRouteEntriesResult() {}
     /**
-     * @return A list of CEN Route Entries. Each element contains the following attributes:
+     * @return A list of CEN Route Entries.
      * 
      */
     public List<GetTransitRouterRouteEntriesEntry> entries() {
@@ -62,7 +105,7 @@ public final class GetTransitRouterRouteEntriesResult {
         return this.id;
     }
     /**
-     * @return A list of CEN Transit Router Route Entry IDs.
+     * @return (List) A list of CEN Transit Router Route Entry IDs.
      * 
      */
     public List<String> ids() {
@@ -72,7 +115,7 @@ public final class GetTransitRouterRouteEntriesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of CEN Transit Router Route Entry Names.
+     * @return (List) A list of CEN Transit Router Route Entry Names.
      * 
      */
     public List<String> names() {
@@ -81,8 +124,25 @@ public final class GetTransitRouterRouteEntriesResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    public Optional<String> prefixListId() {
+        return Optional.ofNullable(this.prefixListId);
+    }
+    public List<GetTransitRouterRouteEntriesRouteFilter> routeFilters() {
+        return this.routeFilters == null ? List.of() : this.routeFilters;
+    }
+    /**
+     * @return (String) The status of the route entry in CEN.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
+    }
+    /**
+     * @return (String) The destination CIDR block of the route entry.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryDestinationCidrBlock() {
+        return Optional.ofNullable(this.transitRouterRouteEntryDestinationCidrBlock);
     }
     public List<String> transitRouterRouteEntryIds() {
         return this.transitRouterRouteEntryIds == null ? List.of() : this.transitRouterRouteEntryIds;
@@ -91,11 +151,56 @@ public final class GetTransitRouterRouteEntriesResult {
         return this.transitRouterRouteEntryNames == null ? List.of() : this.transitRouterRouteEntryNames;
     }
     /**
-     * @return The status of the route entry in CEN.
+     * @return (String) ID of the next hop.
      * 
      */
+    public Optional<String> transitRouterRouteEntryNextHopId() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopId);
+    }
+    /**
+     * @return (String) The resource ID of the next hop.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryNextHopResourceId() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopResourceId);
+    }
+    /**
+     * @return (String) The resource type of the next hop.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryNextHopResourceType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopResourceType);
+    }
+    /**
+     * @return (String) Type of the next hop.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryNextHopType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryNextHopType);
+    }
+    /**
+     * @return (String) The origin resource ID of the route entry.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryOriginResourceId() {
+        return Optional.ofNullable(this.transitRouterRouteEntryOriginResourceId);
+    }
+    /**
+     * @return (String) The origin resource type of the route entry.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryOriginResourceType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryOriginResourceType);
+    }
     public Optional<String> transitRouterRouteEntryStatus() {
         return Optional.ofNullable(this.transitRouterRouteEntryStatus);
+    }
+    /**
+     * @return (String) Type of the route entry.
+     * 
+     */
+    public Optional<String> transitRouterRouteEntryType() {
+        return Optional.ofNullable(this.transitRouterRouteEntryType);
     }
     public String transitRouterRouteTableId() {
         return this.transitRouterRouteTableId;
@@ -116,10 +221,20 @@ public final class GetTransitRouterRouteEntriesResult {
         private @Nullable String nameRegex;
         private List<String> names;
         private @Nullable String outputFile;
+        private @Nullable String prefixListId;
+        private @Nullable List<GetTransitRouterRouteEntriesRouteFilter> routeFilters;
         private @Nullable String status;
+        private @Nullable String transitRouterRouteEntryDestinationCidrBlock;
         private @Nullable List<String> transitRouterRouteEntryIds;
         private @Nullable List<String> transitRouterRouteEntryNames;
+        private @Nullable String transitRouterRouteEntryNextHopId;
+        private @Nullable String transitRouterRouteEntryNextHopResourceId;
+        private @Nullable String transitRouterRouteEntryNextHopResourceType;
+        private @Nullable String transitRouterRouteEntryNextHopType;
+        private @Nullable String transitRouterRouteEntryOriginResourceId;
+        private @Nullable String transitRouterRouteEntryOriginResourceType;
         private @Nullable String transitRouterRouteEntryStatus;
+        private @Nullable String transitRouterRouteEntryType;
         private String transitRouterRouteTableId;
         public Builder() {}
         public Builder(GetTransitRouterRouteEntriesResult defaults) {
@@ -130,10 +245,20 @@ public final class GetTransitRouterRouteEntriesResult {
     	      this.nameRegex = defaults.nameRegex;
     	      this.names = defaults.names;
     	      this.outputFile = defaults.outputFile;
+    	      this.prefixListId = defaults.prefixListId;
+    	      this.routeFilters = defaults.routeFilters;
     	      this.status = defaults.status;
+    	      this.transitRouterRouteEntryDestinationCidrBlock = defaults.transitRouterRouteEntryDestinationCidrBlock;
     	      this.transitRouterRouteEntryIds = defaults.transitRouterRouteEntryIds;
     	      this.transitRouterRouteEntryNames = defaults.transitRouterRouteEntryNames;
+    	      this.transitRouterRouteEntryNextHopId = defaults.transitRouterRouteEntryNextHopId;
+    	      this.transitRouterRouteEntryNextHopResourceId = defaults.transitRouterRouteEntryNextHopResourceId;
+    	      this.transitRouterRouteEntryNextHopResourceType = defaults.transitRouterRouteEntryNextHopResourceType;
+    	      this.transitRouterRouteEntryNextHopType = defaults.transitRouterRouteEntryNextHopType;
+    	      this.transitRouterRouteEntryOriginResourceId = defaults.transitRouterRouteEntryOriginResourceId;
+    	      this.transitRouterRouteEntryOriginResourceType = defaults.transitRouterRouteEntryOriginResourceType;
     	      this.transitRouterRouteEntryStatus = defaults.transitRouterRouteEntryStatus;
+    	      this.transitRouterRouteEntryType = defaults.transitRouterRouteEntryType;
     	      this.transitRouterRouteTableId = defaults.transitRouterRouteTableId;
         }
 
@@ -191,9 +316,30 @@ public final class GetTransitRouterRouteEntriesResult {
             return this;
         }
         @CustomType.Setter
+        public Builder prefixListId(@Nullable String prefixListId) {
+
+            this.prefixListId = prefixListId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder routeFilters(@Nullable List<GetTransitRouterRouteEntriesRouteFilter> routeFilters) {
+
+            this.routeFilters = routeFilters;
+            return this;
+        }
+        public Builder routeFilters(GetTransitRouterRouteEntriesRouteFilter... routeFilters) {
+            return routeFilters(List.of(routeFilters));
+        }
+        @CustomType.Setter
         public Builder status(@Nullable String status) {
 
             this.status = status;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryDestinationCidrBlock(@Nullable String transitRouterRouteEntryDestinationCidrBlock) {
+
+            this.transitRouterRouteEntryDestinationCidrBlock = transitRouterRouteEntryDestinationCidrBlock;
             return this;
         }
         @CustomType.Setter
@@ -215,9 +361,51 @@ public final class GetTransitRouterRouteEntriesResult {
             return transitRouterRouteEntryNames(List.of(transitRouterRouteEntryNames));
         }
         @CustomType.Setter
+        public Builder transitRouterRouteEntryNextHopId(@Nullable String transitRouterRouteEntryNextHopId) {
+
+            this.transitRouterRouteEntryNextHopId = transitRouterRouteEntryNextHopId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryNextHopResourceId(@Nullable String transitRouterRouteEntryNextHopResourceId) {
+
+            this.transitRouterRouteEntryNextHopResourceId = transitRouterRouteEntryNextHopResourceId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryNextHopResourceType(@Nullable String transitRouterRouteEntryNextHopResourceType) {
+
+            this.transitRouterRouteEntryNextHopResourceType = transitRouterRouteEntryNextHopResourceType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryNextHopType(@Nullable String transitRouterRouteEntryNextHopType) {
+
+            this.transitRouterRouteEntryNextHopType = transitRouterRouteEntryNextHopType;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryOriginResourceId(@Nullable String transitRouterRouteEntryOriginResourceId) {
+
+            this.transitRouterRouteEntryOriginResourceId = transitRouterRouteEntryOriginResourceId;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryOriginResourceType(@Nullable String transitRouterRouteEntryOriginResourceType) {
+
+            this.transitRouterRouteEntryOriginResourceType = transitRouterRouteEntryOriginResourceType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder transitRouterRouteEntryStatus(@Nullable String transitRouterRouteEntryStatus) {
 
             this.transitRouterRouteEntryStatus = transitRouterRouteEntryStatus;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder transitRouterRouteEntryType(@Nullable String transitRouterRouteEntryType) {
+
+            this.transitRouterRouteEntryType = transitRouterRouteEntryType;
             return this;
         }
         @CustomType.Setter
@@ -236,10 +424,20 @@ public final class GetTransitRouterRouteEntriesResult {
             _resultValue.nameRegex = nameRegex;
             _resultValue.names = names;
             _resultValue.outputFile = outputFile;
+            _resultValue.prefixListId = prefixListId;
+            _resultValue.routeFilters = routeFilters;
             _resultValue.status = status;
+            _resultValue.transitRouterRouteEntryDestinationCidrBlock = transitRouterRouteEntryDestinationCidrBlock;
             _resultValue.transitRouterRouteEntryIds = transitRouterRouteEntryIds;
             _resultValue.transitRouterRouteEntryNames = transitRouterRouteEntryNames;
+            _resultValue.transitRouterRouteEntryNextHopId = transitRouterRouteEntryNextHopId;
+            _resultValue.transitRouterRouteEntryNextHopResourceId = transitRouterRouteEntryNextHopResourceId;
+            _resultValue.transitRouterRouteEntryNextHopResourceType = transitRouterRouteEntryNextHopResourceType;
+            _resultValue.transitRouterRouteEntryNextHopType = transitRouterRouteEntryNextHopType;
+            _resultValue.transitRouterRouteEntryOriginResourceId = transitRouterRouteEntryOriginResourceId;
+            _resultValue.transitRouterRouteEntryOriginResourceType = transitRouterRouteEntryOriginResourceType;
             _resultValue.transitRouterRouteEntryStatus = transitRouterRouteEntryStatus;
+            _resultValue.transitRouterRouteEntryType = transitRouterRouteEntryType;
             _resultValue.transitRouterRouteTableId = transitRouterRouteTableId;
             return _resultValue;
         }

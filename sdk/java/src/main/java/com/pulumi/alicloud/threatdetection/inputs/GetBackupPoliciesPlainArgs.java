@@ -16,9 +16,17 @@ public final class GetBackupPoliciesPlainArgs extends com.pulumi.resources.Invok
 
     public static final GetBackupPoliciesPlainArgs Empty = new GetBackupPoliciesPlainArgs();
 
+    /**
+     * The page number. Must be greater than 0.
+     * 
+     */
     @Import(name="currentPage")
     private @Nullable Integer currentPage;
 
+    /**
+     * @return The page number. Must be greater than 0.
+     * 
+     */
     public Optional<Integer> currentPage() {
         return Optional.ofNullable(this.currentPage);
     }
@@ -106,14 +114,14 @@ public final class GetBackupPoliciesPlainArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+     * @return The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
      * 
      */
     public Optional<String> status() {
@@ -151,6 +159,12 @@ public final class GetBackupPoliciesPlainArgs extends com.pulumi.resources.Invok
             $ = new GetBackupPoliciesPlainArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param currentPage The page number. Must be greater than 0.
+         * 
+         * @return builder
+         * 
+         */
         public Builder currentPage(@Nullable Integer currentPage) {
             $.currentPage = currentPage;
             return this;
@@ -227,7 +241,7 @@ public final class GetBackupPoliciesPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param status The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+         * @param status The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
          * 
          * @return builder
          * 

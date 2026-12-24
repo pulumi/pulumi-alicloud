@@ -91,7 +91,7 @@ type GetTransitRouterRouteTablesArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+	// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	Status *string `pulumi:"status"`
 	// The ID of the Enterprise Edition transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
@@ -99,7 +99,7 @@ type GetTransitRouterRouteTablesArgs struct {
 	TransitRouterRouteTableIds []string `pulumi:"transitRouterRouteTableIds"`
 	// A list of name of the CEN Transit Router Route Table.
 	TransitRouterRouteTableNames []string `pulumi:"transitRouterRouteTableNames"`
-	// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+	// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	TransitRouterRouteTableStatus *string `pulumi:"transitRouterRouteTableStatus"`
 	// The type of the route table. Valid values: `System`, `Custom`.
 	TransitRouterRouteTableType *string `pulumi:"transitRouterRouteTableType"`
@@ -111,18 +111,18 @@ type GetTransitRouterRouteTablesResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Transit Router Route Table names.
+	// (List) A list of Transit Router Route Table names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the route table.
+	// (String) The status of the route table.
 	Status *string `pulumi:"status"`
-	// A list of Transit Router Route Tables. Each element contains the following attributes:
+	// A list of Transit Router Route Tables.
 	Tables                        []GetTransitRouterRouteTablesTable `pulumi:"tables"`
 	TransitRouterId               string                             `pulumi:"transitRouterId"`
 	TransitRouterRouteTableIds    []string                           `pulumi:"transitRouterRouteTableIds"`
 	TransitRouterRouteTableNames  []string                           `pulumi:"transitRouterRouteTableNames"`
 	TransitRouterRouteTableStatus *string                            `pulumi:"transitRouterRouteTableStatus"`
-	// The type of the route table.
+	// (String) The type of the route table.
 	TransitRouterRouteTableType *string `pulumi:"transitRouterRouteTableType"`
 }
 
@@ -139,7 +139,7 @@ type GetTransitRouterRouteTablesOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+	// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the Enterprise Edition transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
@@ -147,7 +147,7 @@ type GetTransitRouterRouteTablesOutputArgs struct {
 	TransitRouterRouteTableIds pulumi.StringArrayInput `pulumi:"transitRouterRouteTableIds"`
 	// A list of name of the CEN Transit Router Route Table.
 	TransitRouterRouteTableNames pulumi.StringArrayInput `pulumi:"transitRouterRouteTableNames"`
-	// The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+	// The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
 	TransitRouterRouteTableStatus pulumi.StringPtrInput `pulumi:"transitRouterRouteTableStatus"`
 	// The type of the route table. Valid values: `System`, `Custom`.
 	TransitRouterRouteTableType pulumi.StringPtrInput `pulumi:"transitRouterRouteTableType"`
@@ -185,7 +185,7 @@ func (o GetTransitRouterRouteTablesResultOutput) NameRegex() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetTransitRouterRouteTablesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Transit Router Route Table names.
+// (List) A list of Transit Router Route Table names.
 func (o GetTransitRouterRouteTablesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -194,12 +194,12 @@ func (o GetTransitRouterRouteTablesResultOutput) OutputFile() pulumi.StringPtrOu
 	return o.ApplyT(func(v GetTransitRouterRouteTablesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the route table.
+// (String) The status of the route table.
 func (o GetTransitRouterRouteTablesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of Transit Router Route Tables. Each element contains the following attributes:
+// A list of Transit Router Route Tables.
 func (o GetTransitRouterRouteTablesResultOutput) Tables() GetTransitRouterRouteTablesTableArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesResult) []GetTransitRouterRouteTablesTable { return v.Tables }).(GetTransitRouterRouteTablesTableArrayOutput)
 }
@@ -220,7 +220,7 @@ func (o GetTransitRouterRouteTablesResultOutput) TransitRouterRouteTableStatus()
 	return o.ApplyT(func(v GetTransitRouterRouteTablesResult) *string { return v.TransitRouterRouteTableStatus }).(pulumi.StringPtrOutput)
 }
 
-// The type of the route table.
+// (String) The type of the route table.
 func (o GetTransitRouterRouteTablesResultOutput) TransitRouterRouteTableType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterRouteTablesResult) *string { return v.TransitRouterRouteTableType }).(pulumi.StringPtrOutput)
 }

@@ -17,14 +17,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointPortArgs extends com.pul
     public static final ClickHouseEnterpriseDbClusterEndpointPortArgs Empty = new ClickHouseEnterpriseDbClusterEndpointPortArgs();
 
     /**
-     * The access port.
+     * (Int) The access port.
      * 
      */
     @Import(name="port")
     private @Nullable Output<Integer> port;
 
     /**
-     * @return The access port.
+     * @return (Int) The access port.
      * 
      */
     public Optional<Output<Integer>> port() {
@@ -32,14 +32,14 @@ public final class ClickHouseEnterpriseDbClusterEndpointPortArgs extends com.pul
     }
 
     /**
-     * The protocol type.
+     * (String) The protocol type.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol type.
+     * @return (String) The protocol type.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -72,7 +72,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointPortArgs extends com.pul
         }
 
         /**
-         * @param port The access port.
+         * @param port (Int) The access port.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointPortArgs extends com.pul
         }
 
         /**
-         * @param port The access port.
+         * @param port (Int) The access port.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointPortArgs extends com.pul
         }
 
         /**
-         * @param protocol The protocol type.
+         * @param protocol (String) The protocol type.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class ClickHouseEnterpriseDbClusterEndpointPortArgs extends com.pul
         }
 
         /**
-         * @param protocol The protocol type.
+         * @param protocol (String) The protocol type.
          * 
          * @return builder
          * 

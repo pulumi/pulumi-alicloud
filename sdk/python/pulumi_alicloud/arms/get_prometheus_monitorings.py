@@ -60,7 +60,7 @@ class GetPrometheusMonitoringsResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the Prometheus instance.
+        (String) The ID of the Prometheus instance.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -86,7 +86,7 @@ class GetPrometheusMonitoringsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Prometheus Monitoring names.
+        (List) A list of Prometheus Monitoring names.
         """
         return pulumi.get(self, "names")
 
@@ -99,7 +99,7 @@ class GetPrometheusMonitoringsResult:
     @pulumi.getter(name="prometheusMonitorings")
     def prometheus_monitorings(self) -> Sequence['outputs.GetPrometheusMonitoringsPrometheusMonitoringResult']:
         """
-        A list of Prometheus Monitorings. Each element contains the following attributes:
+        A list of Prometheus Monitorings.
         """
         return pulumi.get(self, "prometheus_monitorings")
 
@@ -107,7 +107,7 @@ class GetPrometheusMonitoringsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the monitoring configuration.
+        (String) The status of the monitoring configuration.
         """
         return pulumi.get(self, "status")
 
@@ -115,7 +115,7 @@ class GetPrometheusMonitoringsResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the monitoring configuration.
+        (String) The type of the monitoring configuration.
         """
         return pulumi.get(self, "type")
 

@@ -141,19 +141,19 @@ import (
 type ReadWriteSplittingConnection struct {
 	pulumi.CustomResourceState
 
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
 	ConnectionPrefix pulumi.StringPtrOutput `pulumi:"connectionPrefix"`
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
 	DistributionType pulumi.StringOutput `pulumi:"distributionType"`
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+	// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
 	MaxDelayTime pulumi.IntOutput `pulumi:"maxDelayTime"`
-	// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+	// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
 	Port pulumi.IntOutput `pulumi:"port"`
-	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distributionType is set to Custom.
+	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distributionType` is set to Custom.
 	Weight pulumi.StringMapOutput `pulumi:"weight"`
 }
 
@@ -193,36 +193,36 @@ func GetReadWriteSplittingConnection(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ReadWriteSplittingConnection resources.
 type readWriteSplittingConnectionState struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString *string `pulumi:"connectionString"`
 	// Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
 	DistributionType *string `pulumi:"distributionType"`
 	// The Id of instance that can run database.
 	InstanceId *string `pulumi:"instanceId"`
-	// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+	// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
 	MaxDelayTime *int `pulumi:"maxDelayTime"`
-	// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+	// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
 	Port *int `pulumi:"port"`
-	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distributionType is set to Custom.
+	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distributionType` is set to Custom.
 	Weight map[string]string `pulumi:"weight"`
 }
 
 type ReadWriteSplittingConnectionState struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
 	ConnectionPrefix pulumi.StringPtrInput
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString pulumi.StringPtrInput
 	// Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
 	DistributionType pulumi.StringPtrInput
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringPtrInput
-	// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+	// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
 	MaxDelayTime pulumi.IntPtrInput
-	// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+	// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
 	Port pulumi.IntPtrInput
-	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distributionType is set to Custom.
+	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distributionType` is set to Custom.
 	Weight pulumi.StringMapInput
 }
 
@@ -237,33 +237,33 @@ func ReadWriteSplittingConnectionExists(ctx *pulumi.Context,
 }
 
 type readWriteSplittingConnectionArgs struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
 	// Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
 	DistributionType string `pulumi:"distributionType"`
 	// The Id of instance that can run database.
 	InstanceId string `pulumi:"instanceId"`
-	// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+	// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
 	MaxDelayTime *int `pulumi:"maxDelayTime"`
-	// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+	// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
 	Port *int `pulumi:"port"`
-	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distributionType is set to Custom.
+	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distributionType` is set to Custom.
 	Weight map[string]string `pulumi:"weight"`
 }
 
 // The set of arguments for constructing a ReadWriteSplittingConnection resource.
 type ReadWriteSplittingConnectionArgs struct {
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
 	ConnectionPrefix pulumi.StringPtrInput
 	// Read weight distribution mode. Values are as follows: `Standard` indicates automatic weight distribution based on types, `Custom` indicates custom weight distribution.
 	DistributionType pulumi.StringInput
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringInput
-	// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+	// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
 	MaxDelayTime pulumi.IntPtrInput
-	// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+	// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
 	Port pulumi.IntPtrInput
-	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distributionType is set to Custom.
+	// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distributionType` is set to Custom.
 	Weight pulumi.StringMapInput
 }
 
@@ -354,12 +354,12 @@ func (o ReadWriteSplittingConnectionOutput) ToReadWriteSplittingConnectionOutput
 	return o
 }
 
-// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to <instance_id> + 'rw'.
+// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `<instance_id>` + `rw`.
 func (o ReadWriteSplittingConnectionOutput) ConnectionPrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ReadWriteSplittingConnection) pulumi.StringPtrOutput { return v.ConnectionPrefix }).(pulumi.StringPtrOutput)
 }
 
-// Connection instance string.
+// (String) Connection instance string.
 func (o ReadWriteSplittingConnectionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReadWriteSplittingConnection) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -374,17 +374,17 @@ func (o ReadWriteSplittingConnectionOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReadWriteSplittingConnection) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+// Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
 func (o ReadWriteSplittingConnectionOutput) MaxDelayTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *ReadWriteSplittingConnection) pulumi.IntOutput { return v.MaxDelayTime }).(pulumi.IntOutput)
 }
 
-// Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+// Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
 func (o ReadWriteSplittingConnectionOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v *ReadWriteSplittingConnection) pulumi.IntOutput { return v.Port }).(pulumi.IntOutput)
 }
 
-// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when distributionType is set to Custom.
+// Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {"Instanceid":"Weight","Instanceid":"Weight"}. This parameter must be set when `distributionType` is set to Custom.
 func (o ReadWriteSplittingConnectionOutput) Weight() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ReadWriteSplittingConnection) pulumi.StringMapOutput { return v.Weight }).(pulumi.StringMapOutput)
 }

@@ -7,11 +7,13 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .dedicated_block_storage_cluster import *
+from .disk_pool import *
 from .disk_replica_group import *
 from .disk_replica_pair import *
 from .enterprise_snapshot_policy import *
 from .enterprise_snapshot_policy_attachment import *
 from .get_dedicated_block_storage_clusters import *
+from .get_disk_pools import *
 from .get_disk_replica_groups import *
 from .get_disk_replica_pairs import *
 from .get_regions import *

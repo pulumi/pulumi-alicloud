@@ -138,28 +138,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cms/metricRuleBlackList:MetricRuleBlackList")
 public class MetricRuleBlackList extends com.pulumi.resources.CustomResource {
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * @return Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      * 
      */
     public Output<String> category() {
         return this.category;
     }
     /**
-     * The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * @return (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      * 
      */
     public Output<String> createTime() {
@@ -236,14 +236,14 @@ public class MetricRuleBlackList extends com.pulumi.resources.CustomResource {
         return this.isEnable;
     }
     /**
-     * The ID of the blacklist policy.
+     * (String) The ID of the blacklist policy.
      * 
      */
     @Export(name="metricRuleBlackListId", refs={String.class}, tree="[0]")
     private Output<String> metricRuleBlackListId;
 
     /**
-     * @return The ID of the blacklist policy.
+     * @return (String) The ID of the blacklist policy.
      * 
      */
     public Output<String> metricRuleBlackListId() {
@@ -306,28 +306,28 @@ public class MetricRuleBlackList extends com.pulumi.resources.CustomResource {
         return this.scopeType;
     }
     /**
-     * Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     @Export(name="scopeValues", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> scopeValues;
 
     /**
-     * @return Application Group ID list. The format is JSON Array.&gt; This parameter is displayed only when &#39;ScopeType&#39; is &#39;GROUP.
+     * @return Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      * 
      */
     public Output<Optional<List<String>>> scopeValues() {
         return Codegen.optional(this.scopeValues);
     }
     /**
-     * Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+     * (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     @Export(name="updateTime", refs={String.class}, tree="[0]")
     private Output<String> updateTime;
 
     /**
-     * @return Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+     * @return (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
      * 
      */
     public Output<String> updateTime() {

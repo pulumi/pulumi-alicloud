@@ -63,7 +63,7 @@ export interface GetJobTemplatesResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Ehpc Job Templates. Each element contains the following attributes:
+     * A list of Ehpc Job Templates.
      */
     readonly templates: outputs.ehpc.GetJobTemplatesTemplate[];
 }

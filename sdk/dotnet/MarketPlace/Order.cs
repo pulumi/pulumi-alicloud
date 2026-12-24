@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.MarketPlace
     public partial class Order : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Service providers customize additional components.
+        /// Service providers customize additional components. Default Value: `{}`.
         /// </summary>
         [Output("components")]
         public Output<ImmutableDictionary<string, string>?> Components { get; private set; } = null!;
@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.MarketPlace
         public Output<string?> CouponId { get; private set; } = null!;
 
         /// <summary>
-        /// The number of purchase cycles.
+        /// The number of purchase cycles. Default Value: `1`.
         /// </summary>
         [Output("duration")]
         public Output<int?> Duration { get; private set; } = null!;
@@ -92,13 +92,13 @@ namespace Pulumi.AliCloud.MarketPlace
         public Output<string> PricingCycle { get; private set; } = null!;
 
         /// <summary>
-        /// The ProductCode of market place product.
+        /// The `ProductCode` of market place product.
         /// </summary>
         [Output("productCode")]
         public Output<string> ProductCode { get; private set; } = null!;
 
         /// <summary>
-        /// The quantity of the market product will be purchased.
+        /// The quantity of the market product will be purchased. Default Value: `1`.
         /// </summary>
         [Output("quantity")]
         public Output<int?> Quantity { get; private set; } = null!;
@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.MarketPlace
         private InputMap<string>? _components;
 
         /// <summary>
-        /// Service providers customize additional components.
+        /// Service providers customize additional components. Default Value: `{}`.
         /// </summary>
         public InputMap<string> Components
         {
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.MarketPlace
         public Input<string>? CouponId { get; set; }
 
         /// <summary>
-        /// The number of purchase cycles.
+        /// The number of purchase cycles. Default Value: `1`.
         /// </summary>
         [Input("duration")]
         public Input<int>? Duration { get; set; }
@@ -192,13 +192,13 @@ namespace Pulumi.AliCloud.MarketPlace
         public Input<string> PricingCycle { get; set; } = null!;
 
         /// <summary>
-        /// The ProductCode of market place product.
+        /// The `ProductCode` of market place product.
         /// </summary>
         [Input("productCode", required: true)]
         public Input<string> ProductCode { get; set; } = null!;
 
         /// <summary>
-        /// The quantity of the market product will be purchased.
+        /// The quantity of the market product will be purchased. Default Value: `1`.
         /// </summary>
         [Input("quantity")]
         public Input<int>? Quantity { get; set; }
@@ -215,7 +215,7 @@ namespace Pulumi.AliCloud.MarketPlace
         private InputMap<string>? _components;
 
         /// <summary>
-        /// Service providers customize additional components.
+        /// Service providers customize additional components. Default Value: `{}`.
         /// </summary>
         public InputMap<string> Components
         {
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.MarketPlace
         public Input<string>? CouponId { get; set; }
 
         /// <summary>
-        /// The number of purchase cycles.
+        /// The number of purchase cycles. Default Value: `1`.
         /// </summary>
         [Input("duration")]
         public Input<int>? Duration { get; set; }
@@ -254,13 +254,13 @@ namespace Pulumi.AliCloud.MarketPlace
         public Input<string>? PricingCycle { get; set; }
 
         /// <summary>
-        /// The ProductCode of market place product.
+        /// The `ProductCode` of market place product.
         /// </summary>
         [Input("productCode")]
         public Input<string>? ProductCode { get; set; }
 
         /// <summary>
-        /// The quantity of the market product will be purchased.
+        /// The quantity of the market product will be purchased. Default Value: `1`.
         /// </summary>
         [Input("quantity")]
         public Input<int>? Quantity { get; set; }

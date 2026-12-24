@@ -82,35 +82,35 @@ export class HealthCheckTemplate extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+     * The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
      */
     declare public readonly healthCheckCodes: pulumi.Output<string[]>;
     /**
-     * The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+     * The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
      */
     declare public readonly healthCheckConnectPort: pulumi.Output<number>;
     /**
-     * The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+     * The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
      */
     declare public readonly healthCheckHost: pulumi.Output<string>;
     /**
-     * The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+     * The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
      */
     declare public readonly healthCheckHttpVersion: pulumi.Output<string>;
     /**
-     * The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+     * The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
      */
     declare public readonly healthCheckInterval: pulumi.Output<number>;
     /**
-     * The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+     * The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
      */
     declare public readonly healthCheckMethod: pulumi.Output<string>;
     /**
-     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
      */
     declare public readonly healthCheckPath: pulumi.Output<string>;
     /**
-     * The protocol used for the health check. Value:
+     * The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
      * HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
      * HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
      * TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -122,7 +122,7 @@ export class HealthCheckTemplate extends pulumi.CustomResource {
      */
     declare public readonly healthCheckTemplateName: pulumi.Output<string>;
     /**
-     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
      */
     declare public readonly healthCheckTimeout: pulumi.Output<number>;
     /**
@@ -207,35 +207,35 @@ export interface HealthCheckTemplateState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+     * The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
      */
     healthCheckCodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+     * The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
      */
     healthCheckConnectPort?: pulumi.Input<number | undefined>;
     /**
-     * The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+     * The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
      */
     healthCheckHost?: pulumi.Input<string | undefined>;
     /**
-     * The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+     * The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
      */
     healthCheckHttpVersion?: pulumi.Input<string | undefined>;
     /**
-     * The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+     * The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
      */
     healthCheckInterval?: pulumi.Input<number | undefined>;
     /**
-     * The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+     * The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
      */
     healthCheckMethod?: pulumi.Input<string | undefined>;
     /**
-     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
      */
     healthCheckPath?: pulumi.Input<string | undefined>;
     /**
-     * The protocol used for the health check. Value:
+     * The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
      * HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
      * HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
      * TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -247,7 +247,7 @@ export interface HealthCheckTemplateState {
      */
     healthCheckTemplateName?: pulumi.Input<string | undefined>;
     /**
-     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
      */
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -279,35 +279,35 @@ export interface HealthCheckTemplateArgs {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+     * The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
      */
     healthCheckCodes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+     * The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
      */
     healthCheckConnectPort?: pulumi.Input<number | undefined>;
     /**
-     * The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+     * The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
      */
     healthCheckHost?: pulumi.Input<string | undefined>;
     /**
-     * The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+     * The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
      */
     healthCheckHttpVersion?: pulumi.Input<string | undefined>;
     /**
-     * The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+     * The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
      */
     healthCheckInterval?: pulumi.Input<number | undefined>;
     /**
-     * The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+     * The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
      */
     healthCheckMethod?: pulumi.Input<string | undefined>;
     /**
-     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] @ $ ^ : ' , +. The URL must start with a forward slash (/).
+     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , +`. The URL must start with a forward slash (/).
      */
     healthCheckPath?: pulumi.Input<string | undefined>;
     /**
-     * The protocol used for the health check. Value:
+     * The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
      * HTTP (default): Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy.
      * HTTPS: Sends a HEAD or GET request to simulate the browser's access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
      * TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -319,7 +319,7 @@ export interface HealthCheckTemplateArgs {
      */
     healthCheckTemplateName: pulumi.Input<string>;
     /**
-     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
      */
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     /**

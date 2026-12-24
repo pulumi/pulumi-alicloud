@@ -16,13 +16,13 @@ namespace Pulumi.AliCloud.Cms.Inputs
         public Input<string>? PromQl { get; set; }
 
         /// <summary>
-        /// Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        /// Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         /// </summary>
         [Input("severity")]
         public Input<string>? Severity { get; set; }
 
         /// <summary>
-        /// Consecutive Trigger Count
+        /// Consecutive trigger count.
         /// </summary>
         [Input("times")]
         public Input<int>? Times { get; set; }

@@ -24,7 +24,7 @@ type ClusterApplicationConfig struct {
 	ConfigItemKey string `pulumi:"configItemKey"`
 	// The configuration item value of application installed.
 	ConfigItemValue string `pulumi:"configItemValue"`
-	// The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+	// The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
 	ConfigScope *string `pulumi:"configScope"`
 	// The configuration effected which node group id of emr cluster.
 	NodeGroupId *string `pulumi:"nodeGroupId"`
@@ -54,7 +54,7 @@ type ClusterApplicationConfigArgs struct {
 	ConfigItemKey pulumi.StringInput `pulumi:"configItemKey"`
 	// The configuration item value of application installed.
 	ConfigItemValue pulumi.StringInput `pulumi:"configItemValue"`
-	// The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+	// The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
 	ConfigScope pulumi.StringPtrInput `pulumi:"configScope"`
 	// The configuration effected which node group id of emr cluster.
 	NodeGroupId pulumi.StringPtrInput `pulumi:"nodeGroupId"`
@@ -138,7 +138,7 @@ func (o ClusterApplicationConfigOutput) ConfigItemValue() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterApplicationConfig) string { return v.ConfigItemValue }).(pulumi.StringOutput)
 }
 
-// The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+// The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
 func (o ClusterApplicationConfigOutput) ConfigScope() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterApplicationConfig) *string { return v.ConfigScope }).(pulumi.StringPtrOutput)
 }
@@ -174,9 +174,9 @@ func (o ClusterApplicationConfigArrayOutput) Index(i pulumi.IntInput) ClusterApp
 }
 
 type ClusterBootstrapScript struct {
-	// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+	// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
 	ExecutionFailStrategy string `pulumi:"executionFailStrategy"`
-	// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+	// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
 	ExecutionMoment string `pulumi:"executionMoment"`
 	// The bootstrap scripts execution target. See `nodeSelector` below.
 	NodeSelector ClusterBootstrapScriptNodeSelector `pulumi:"nodeSelector"`
@@ -204,9 +204,9 @@ type ClusterBootstrapScriptInput interface {
 }
 
 type ClusterBootstrapScriptArgs struct {
-	// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+	// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
 	ExecutionFailStrategy pulumi.StringInput `pulumi:"executionFailStrategy"`
-	// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+	// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
 	ExecutionMoment pulumi.StringInput `pulumi:"executionMoment"`
 	// The bootstrap scripts execution target. See `nodeSelector` below.
 	NodeSelector ClusterBootstrapScriptNodeSelectorInput `pulumi:"nodeSelector"`
@@ -273,12 +273,12 @@ func (o ClusterBootstrapScriptOutput) ToClusterBootstrapScriptOutputWithContext(
 	return o
 }
 
-// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+// The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
 func (o ClusterBootstrapScriptOutput) ExecutionFailStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterBootstrapScript) string { return v.ExecutionFailStrategy }).(pulumi.StringOutput)
 }
 
-// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+// The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
 func (o ClusterBootstrapScriptOutput) ExecutionMoment() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterBootstrapScript) string { return v.ExecutionMoment }).(pulumi.StringOutput)
 }
@@ -343,7 +343,7 @@ type ClusterBootstrapScriptNodeSelector struct {
 	NodeGroupTypes []string `pulumi:"nodeGroupTypes"`
 	// The bootstrap scripts execution target node names.
 	NodeNames []string `pulumi:"nodeNames"`
-	// The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+	// The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
 	NodeSelectType string `pulumi:"nodeSelectType"`
 }
 
@@ -371,7 +371,7 @@ type ClusterBootstrapScriptNodeSelectorArgs struct {
 	NodeGroupTypes pulumi.StringArrayInput `pulumi:"nodeGroupTypes"`
 	// The bootstrap scripts execution target node names.
 	NodeNames pulumi.StringArrayInput `pulumi:"nodeNames"`
-	// The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+	// The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
 	NodeSelectType pulumi.StringInput `pulumi:"nodeSelectType"`
 }
 
@@ -431,7 +431,7 @@ func (o ClusterBootstrapScriptNodeSelectorOutput) NodeNames() pulumi.StringArray
 	return o.ApplyT(func(v ClusterBootstrapScriptNodeSelector) []string { return v.NodeNames }).(pulumi.StringArrayOutput)
 }
 
-// The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+// The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
 func (o ClusterBootstrapScriptNodeSelectorOutput) NodeSelectType() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterBootstrapScriptNodeSelector) string { return v.NodeSelectType }).(pulumi.StringOutput)
 }
@@ -439,7 +439,7 @@ func (o ClusterBootstrapScriptNodeSelectorOutput) NodeSelectType() pulumi.String
 type ClusterNodeAttribute struct {
 	// Whether to enable data disk encryption.
 	DataDiskEncrypted *bool `pulumi:"dataDiskEncrypted"`
-	// The kms key id used to encrypt the data disk. It takes effect when dataDiskEncrypted is true.
+	// The kms key id used to encrypt the data disk. It takes effect when `dataDiskEncrypted` is true.
 	DataDiskKmsKeyId *string `pulumi:"dataDiskKmsKeyId"`
 	// The name of the key pair.
 	KeyPairName string `pulumi:"keyPairName"`
@@ -449,7 +449,7 @@ type ClusterNodeAttribute struct {
 	SecurityGroupId string `pulumi:"securityGroupId"`
 	// Whether to enable system disk encryption.
 	SystemDiskEncrypted *bool `pulumi:"systemDiskEncrypted"`
-	// The kms key id used to encrypt the system disk. It takes effect when systemDiskEncrypted is true.
+	// The kms key id used to encrypt the system disk. It takes effect when `systemDiskEncrypted` is true.
 	SystemDiskKmsKeyId *string `pulumi:"systemDiskKmsKeyId"`
 	// Used to retrieve instances belong to specified VPC.
 	VpcId string `pulumi:"vpcId"`
@@ -471,7 +471,7 @@ type ClusterNodeAttributeInput interface {
 type ClusterNodeAttributeArgs struct {
 	// Whether to enable data disk encryption.
 	DataDiskEncrypted pulumi.BoolPtrInput `pulumi:"dataDiskEncrypted"`
-	// The kms key id used to encrypt the data disk. It takes effect when dataDiskEncrypted is true.
+	// The kms key id used to encrypt the data disk. It takes effect when `dataDiskEncrypted` is true.
 	DataDiskKmsKeyId pulumi.StringPtrInput `pulumi:"dataDiskKmsKeyId"`
 	// The name of the key pair.
 	KeyPairName pulumi.StringInput `pulumi:"keyPairName"`
@@ -481,7 +481,7 @@ type ClusterNodeAttributeArgs struct {
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
 	// Whether to enable system disk encryption.
 	SystemDiskEncrypted pulumi.BoolPtrInput `pulumi:"systemDiskEncrypted"`
-	// The kms key id used to encrypt the system disk. It takes effect when systemDiskEncrypted is true.
+	// The kms key id used to encrypt the system disk. It takes effect when `systemDiskEncrypted` is true.
 	SystemDiskKmsKeyId pulumi.StringPtrInput `pulumi:"systemDiskKmsKeyId"`
 	// Used to retrieve instances belong to specified VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -545,7 +545,7 @@ func (o ClusterNodeAttributeOutput) DataDiskEncrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterNodeAttribute) *bool { return v.DataDiskEncrypted }).(pulumi.BoolPtrOutput)
 }
 
-// The kms key id used to encrypt the data disk. It takes effect when dataDiskEncrypted is true.
+// The kms key id used to encrypt the data disk. It takes effect when `dataDiskEncrypted` is true.
 func (o ClusterNodeAttributeOutput) DataDiskKmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterNodeAttribute) *string { return v.DataDiskKmsKeyId }).(pulumi.StringPtrOutput)
 }
@@ -570,7 +570,7 @@ func (o ClusterNodeAttributeOutput) SystemDiskEncrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterNodeAttribute) *bool { return v.SystemDiskEncrypted }).(pulumi.BoolPtrOutput)
 }
 
-// The kms key id used to encrypt the system disk. It takes effect when systemDiskEncrypted is true.
+// The kms key id used to encrypt the system disk. It takes effect when `systemDiskEncrypted` is true.
 func (o ClusterNodeAttributeOutput) SystemDiskKmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterNodeAttribute) *string { return v.SystemDiskKmsKeyId }).(pulumi.StringPtrOutput)
 }
@@ -608,27 +608,35 @@ func (o ClusterNodeAttributeArrayOutput) Index(i pulumi.IntInput) ClusterNodeAtt
 type ClusterNodeGroup struct {
 	// The node group of ack configuration for emr cluster to deploying on kubernetes. See `ackConfig` below.
 	AckConfig *ClusterNodeGroupAckConfig `pulumi:"ackConfig"`
-	// Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+	// Additional security Group IDS for Cluster, you can also specify this key for each node group.
+	//
+	// > **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
 	AdditionalSecurityGroupIds []string `pulumi:"additionalSecurityGroupIds"`
 	// The node group auto scaling policy for emr cluster. See `autoScalingPolicy` below.
 	AutoScalingPolicy *ClusterNodeGroupAutoScalingPolicy `pulumi:"autoScalingPolicy"`
-	// The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+	// The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+	//
+	// > **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
 	CostOptimizedConfig *ClusterNodeGroupCostOptimizedConfig `pulumi:"costOptimizedConfig"`
 	// Host Ecs data disks information in this node group. See `dataDisks` below.
 	DataDisks []ClusterNodeGroupDataDisk `pulumi:"dataDisks"`
-	// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+	// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+	//
+	// > **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
 	DeploymentSetStrategy *string `pulumi:"deploymentSetStrategy"`
 	// Enable emr cluster of task node graceful decommission, ’true’ or ‘false’ .
 	GracefulShutdown *bool `pulumi:"gracefulShutdown"`
-	// Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+	// Host Ecs instance types.
+	//
+	// > **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
 	InstanceTypes []string `pulumi:"instanceTypes"`
 	// Host Ecs number in this node group.
 	NodeCount int `pulumi:"nodeCount"`
 	// The node group name of emr cluster.
 	NodeGroupName string `pulumi:"nodeGroupName"`
-	// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+	// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
 	NodeGroupType string `pulumi:"nodeGroupType"`
-	// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+	// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
 	NodeResizeStrategy *string `pulumi:"nodeResizeStrategy"`
 	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription.
 	PaymentType *string `pulumi:"paymentType"`
@@ -644,9 +652,13 @@ type ClusterNodeGroup struct {
 	SubscriptionConfig *ClusterNodeGroupSubscriptionConfig `pulumi:"subscriptionConfig"`
 	// Host Ecs system disk information in this node group. See `systemDisk` below.
 	SystemDisk ClusterNodeGroupSystemDisk `pulumi:"systemDisk"`
-	// Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+	// Global vSwitch ids, you can also specify it in node group.
+	//
+	// > **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
 	VswitchIds []string `pulumi:"vswitchIds"`
-	// Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+	// Whether the node has a public IP address enabled.
+	//
+	// > **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
 	WithPublicIp *bool `pulumi:"withPublicIp"`
 }
 
@@ -664,27 +676,35 @@ type ClusterNodeGroupInput interface {
 type ClusterNodeGroupArgs struct {
 	// The node group of ack configuration for emr cluster to deploying on kubernetes. See `ackConfig` below.
 	AckConfig ClusterNodeGroupAckConfigPtrInput `pulumi:"ackConfig"`
-	// Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+	// Additional security Group IDS for Cluster, you can also specify this key for each node group.
+	//
+	// > **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
 	AdditionalSecurityGroupIds pulumi.StringArrayInput `pulumi:"additionalSecurityGroupIds"`
 	// The node group auto scaling policy for emr cluster. See `autoScalingPolicy` below.
 	AutoScalingPolicy ClusterNodeGroupAutoScalingPolicyPtrInput `pulumi:"autoScalingPolicy"`
-	// The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+	// The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+	//
+	// > **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
 	CostOptimizedConfig ClusterNodeGroupCostOptimizedConfigPtrInput `pulumi:"costOptimizedConfig"`
 	// Host Ecs data disks information in this node group. See `dataDisks` below.
 	DataDisks ClusterNodeGroupDataDiskArrayInput `pulumi:"dataDisks"`
-	// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+	// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+	//
+	// > **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
 	DeploymentSetStrategy pulumi.StringPtrInput `pulumi:"deploymentSetStrategy"`
 	// Enable emr cluster of task node graceful decommission, ’true’ or ‘false’ .
 	GracefulShutdown pulumi.BoolPtrInput `pulumi:"gracefulShutdown"`
-	// Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+	// Host Ecs instance types.
+	//
+	// > **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
 	InstanceTypes pulumi.StringArrayInput `pulumi:"instanceTypes"`
 	// Host Ecs number in this node group.
 	NodeCount pulumi.IntInput `pulumi:"nodeCount"`
 	// The node group name of emr cluster.
 	NodeGroupName pulumi.StringInput `pulumi:"nodeGroupName"`
-	// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+	// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
 	NodeGroupType pulumi.StringInput `pulumi:"nodeGroupType"`
-	// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+	// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
 	NodeResizeStrategy pulumi.StringPtrInput `pulumi:"nodeResizeStrategy"`
 	// Payment Type for this cluster. Supported value: PayAsYouGo or Subscription.
 	PaymentType pulumi.StringPtrInput `pulumi:"paymentType"`
@@ -700,9 +720,13 @@ type ClusterNodeGroupArgs struct {
 	SubscriptionConfig ClusterNodeGroupSubscriptionConfigPtrInput `pulumi:"subscriptionConfig"`
 	// Host Ecs system disk information in this node group. See `systemDisk` below.
 	SystemDisk ClusterNodeGroupSystemDiskInput `pulumi:"systemDisk"`
-	// Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+	// Global vSwitch ids, you can also specify it in node group.
+	//
+	// > **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
-	// Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+	// Whether the node has a public IP address enabled.
+	//
+	// > **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
 	WithPublicIp pulumi.BoolPtrInput `pulumi:"withPublicIp"`
 }
 
@@ -762,7 +786,9 @@ func (o ClusterNodeGroupOutput) AckConfig() ClusterNodeGroupAckConfigPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *ClusterNodeGroupAckConfig { return v.AckConfig }).(ClusterNodeGroupAckConfigPtrOutput)
 }
 
-// Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+// Additional security Group IDS for Cluster, you can also specify this key for each node group.
+//
+// > **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
 func (o ClusterNodeGroupOutput) AdditionalSecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) []string { return v.AdditionalSecurityGroupIds }).(pulumi.StringArrayOutput)
 }
@@ -772,7 +798,9 @@ func (o ClusterNodeGroupOutput) AutoScalingPolicy() ClusterNodeGroupAutoScalingP
 	return o.ApplyT(func(v ClusterNodeGroup) *ClusterNodeGroupAutoScalingPolicy { return v.AutoScalingPolicy }).(ClusterNodeGroupAutoScalingPolicyPtrOutput)
 }
 
-// The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+// The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+//
+// > **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
 func (o ClusterNodeGroupOutput) CostOptimizedConfig() ClusterNodeGroupCostOptimizedConfigPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *ClusterNodeGroupCostOptimizedConfig { return v.CostOptimizedConfig }).(ClusterNodeGroupCostOptimizedConfigPtrOutput)
 }
@@ -782,7 +810,9 @@ func (o ClusterNodeGroupOutput) DataDisks() ClusterNodeGroupDataDiskArrayOutput 
 	return o.ApplyT(func(v ClusterNodeGroup) []ClusterNodeGroupDataDisk { return v.DataDisks }).(ClusterNodeGroupDataDiskArrayOutput)
 }
 
-// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+// Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+//
+// > **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
 func (o ClusterNodeGroupOutput) DeploymentSetStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *string { return v.DeploymentSetStrategy }).(pulumi.StringPtrOutput)
 }
@@ -792,7 +822,9 @@ func (o ClusterNodeGroupOutput) GracefulShutdown() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *bool { return v.GracefulShutdown }).(pulumi.BoolPtrOutput)
 }
 
-// Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+// Host Ecs instance types.
+//
+// > **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
 func (o ClusterNodeGroupOutput) InstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) []string { return v.InstanceTypes }).(pulumi.StringArrayOutput)
 }
@@ -807,12 +839,12 @@ func (o ClusterNodeGroupOutput) NodeGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) string { return v.NodeGroupName }).(pulumi.StringOutput)
 }
 
-// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+// The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
 func (o ClusterNodeGroupOutput) NodeGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) string { return v.NodeGroupType }).(pulumi.StringOutput)
 }
 
-// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+// Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
 func (o ClusterNodeGroupOutput) NodeResizeStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *string { return v.NodeResizeStrategy }).(pulumi.StringPtrOutput)
 }
@@ -852,12 +884,16 @@ func (o ClusterNodeGroupOutput) SystemDisk() ClusterNodeGroupSystemDiskOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) ClusterNodeGroupSystemDisk { return v.SystemDisk }).(ClusterNodeGroupSystemDiskOutput)
 }
 
-// Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+// Global vSwitch ids, you can also specify it in node group.
+//
+// > **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
 func (o ClusterNodeGroupOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
 
-// Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+// Whether the node has a public IP address enabled.
+//
+// > **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
 func (o ClusterNodeGroupOutput) WithPublicIp() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *bool { return v.WithPublicIp }).(pulumi.BoolPtrOutput)
 }
@@ -2835,7 +2871,7 @@ type ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCondition struct 
 	ComparisonOperator string `pulumi:"comparisonOperator"`
 	// The metric name for this scaling rule specific metrics trigger.
 	MetricName string `pulumi:"metricName"`
-	// The statistics for this scaling rule specific metrics trigger.
+	// The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
 	Statistics string `pulumi:"statistics"`
 	// A mapping of tags to assign to the resource.
 	Tags []ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionTag `pulumi:"tags"`
@@ -2859,7 +2895,7 @@ type ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionArgs str
 	ComparisonOperator pulumi.StringInput `pulumi:"comparisonOperator"`
 	// The metric name for this scaling rule specific metrics trigger.
 	MetricName pulumi.StringInput `pulumi:"metricName"`
-	// The statistics for this scaling rule specific metrics trigger.
+	// The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
 	Statistics pulumi.StringInput `pulumi:"statistics"`
 	// A mapping of tags to assign to the resource.
 	Tags ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionTagArrayInput `pulumi:"tags"`
@@ -2932,7 +2968,7 @@ func (o ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionOutpu
 	}).(pulumi.StringOutput)
 }
 
-// The statistics for this scaling rule specific metrics trigger.
+// The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
 func (o ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerConditionOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterNodeGroupAutoScalingPolicyScalingRuleMetricsTriggerCondition) string {
 		return v.Statistics
@@ -3597,7 +3633,9 @@ func (o ClusterNodeGroupCostOptimizedConfigPtrOutput) SpotInstancePools() pulumi
 }
 
 type ClusterNodeGroupDataDisk struct {
-	// The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+	// The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+	//
+	// > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
 	Category string `pulumi:"category"`
 	// The count of a data disk.
 	Count *int `pulumi:"count"`
@@ -3619,7 +3657,9 @@ type ClusterNodeGroupDataDiskInput interface {
 }
 
 type ClusterNodeGroupDataDiskArgs struct {
-	// The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+	// The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+	//
+	// > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
 	Category pulumi.StringInput `pulumi:"category"`
 	// The count of a data disk.
 	Count pulumi.IntPtrInput `pulumi:"count"`
@@ -3680,7 +3720,9 @@ func (o ClusterNodeGroupDataDiskOutput) ToClusterNodeGroupDataDiskOutputWithCont
 	return o
 }
 
-// The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+// The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+//
+// > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
 func (o ClusterNodeGroupDataDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterNodeGroupDataDisk) string { return v.Category }).(pulumi.StringOutput)
 }
@@ -3985,15 +4027,15 @@ func (o ClusterNodeGroupSpotBidPriceArrayOutput) Index(i pulumi.IntInput) Cluste
 type ClusterNodeGroupSubscriptionConfig struct {
 	// Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
 	AutoPayOrder *bool `pulumi:"autoPayOrder"`
-	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	AutoRenewDurationUnit *string `pulumi:"autoRenewDurationUnit"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	PaymentDuration int `pulumi:"paymentDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	PaymentDurationUnit string `pulumi:"paymentDurationUnit"`
 }
 
@@ -4011,15 +4053,15 @@ type ClusterNodeGroupSubscriptionConfigInput interface {
 type ClusterNodeGroupSubscriptionConfigArgs struct {
 	// Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
 	AutoPayOrder pulumi.BoolPtrInput `pulumi:"autoPayOrder"`
-	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput `pulumi:"autoRenew"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	AutoRenewDuration pulumi.IntPtrInput `pulumi:"autoRenewDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	AutoRenewDurationUnit pulumi.StringPtrInput `pulumi:"autoRenewDurationUnit"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	PaymentDuration pulumi.IntInput `pulumi:"paymentDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	PaymentDurationUnit pulumi.StringInput `pulumi:"paymentDurationUnit"`
 }
 
@@ -4105,7 +4147,7 @@ func (o ClusterNodeGroupSubscriptionConfigOutput) AutoPayOrder() pulumi.BoolPtrO
 	return o.ApplyT(func(v ClusterNodeGroupSubscriptionConfig) *bool { return v.AutoPayOrder }).(pulumi.BoolPtrOutput)
 }
 
-// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 func (o ClusterNodeGroupSubscriptionConfigOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroupSubscriptionConfig) *bool { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
@@ -4115,7 +4157,7 @@ func (o ClusterNodeGroupSubscriptionConfigOutput) AutoRenewDuration() pulumi.Int
 	return o.ApplyT(func(v ClusterNodeGroupSubscriptionConfig) *int { return v.AutoRenewDuration }).(pulumi.IntPtrOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterNodeGroupSubscriptionConfigOutput) AutoRenewDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroupSubscriptionConfig) *string { return v.AutoRenewDurationUnit }).(pulumi.StringPtrOutput)
 }
@@ -4125,7 +4167,7 @@ func (o ClusterNodeGroupSubscriptionConfigOutput) PaymentDuration() pulumi.IntOu
 	return o.ApplyT(func(v ClusterNodeGroupSubscriptionConfig) int { return v.PaymentDuration }).(pulumi.IntOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterNodeGroupSubscriptionConfigOutput) PaymentDurationUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterNodeGroupSubscriptionConfig) string { return v.PaymentDurationUnit }).(pulumi.StringOutput)
 }
@@ -4164,7 +4206,7 @@ func (o ClusterNodeGroupSubscriptionConfigPtrOutput) AutoPayOrder() pulumi.BoolP
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 func (o ClusterNodeGroupSubscriptionConfigPtrOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ClusterNodeGroupSubscriptionConfig) *bool {
 		if v == nil {
@@ -4184,7 +4226,7 @@ func (o ClusterNodeGroupSubscriptionConfigPtrOutput) AutoRenewDuration() pulumi.
 	}).(pulumi.IntPtrOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterNodeGroupSubscriptionConfigPtrOutput) AutoRenewDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterNodeGroupSubscriptionConfig) *string {
 		if v == nil {
@@ -4204,7 +4246,7 @@ func (o ClusterNodeGroupSubscriptionConfigPtrOutput) PaymentDuration() pulumi.In
 	}).(pulumi.IntPtrOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterNodeGroupSubscriptionConfigPtrOutput) PaymentDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterNodeGroupSubscriptionConfig) *string {
 		if v == nil {
@@ -4215,7 +4257,9 @@ func (o ClusterNodeGroupSubscriptionConfigPtrOutput) PaymentDurationUnit() pulum
 }
 
 type ClusterNodeGroupSystemDisk struct {
-	// The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+	// The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+	//
+	// > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
 	Category string `pulumi:"category"`
 	// The count of a data disk.
 	Count *int `pulumi:"count"`
@@ -4237,7 +4281,9 @@ type ClusterNodeGroupSystemDiskInput interface {
 }
 
 type ClusterNodeGroupSystemDiskArgs struct {
-	// The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+	// The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+	//
+	// > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
 	Category pulumi.StringInput `pulumi:"category"`
 	// The count of a data disk.
 	Count pulumi.IntPtrInput `pulumi:"count"`
@@ -4273,7 +4319,9 @@ func (o ClusterNodeGroupSystemDiskOutput) ToClusterNodeGroupSystemDiskOutputWith
 	return o
 }
 
-// The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+// The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+//
+// > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
 func (o ClusterNodeGroupSystemDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterNodeGroupSystemDisk) string { return v.Category }).(pulumi.StringOutput)
 }
@@ -4296,15 +4344,15 @@ func (o ClusterNodeGroupSystemDiskOutput) Size() pulumi.IntOutput {
 type ClusterSubscriptionConfig struct {
 	// Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
 	AutoPayOrder *bool `pulumi:"autoPayOrder"`
-	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	AutoRenewDurationUnit *string `pulumi:"autoRenewDurationUnit"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	PaymentDuration int `pulumi:"paymentDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	PaymentDurationUnit string `pulumi:"paymentDurationUnit"`
 }
 
@@ -4322,15 +4370,15 @@ type ClusterSubscriptionConfigInput interface {
 type ClusterSubscriptionConfigArgs struct {
 	// Auto pay order for payment type of subscription, ’true’ or ‘false’ .  Default value is ’true’.
 	AutoPayOrder pulumi.BoolPtrInput `pulumi:"autoPayOrder"`
-	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+	// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 	AutoRenew pulumi.BoolPtrInput `pulumi:"autoRenew"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	AutoRenewDuration pulumi.IntPtrInput `pulumi:"autoRenewDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	AutoRenewDurationUnit pulumi.StringPtrInput `pulumi:"autoRenewDurationUnit"`
 	// If paymentType is Subscription, this should be specified. Supported value: 1、2、3、4、5、6、7、8、9、12、24、36、48.
 	PaymentDuration pulumi.IntInput `pulumi:"paymentDuration"`
-	// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+	// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 	PaymentDurationUnit pulumi.StringInput `pulumi:"paymentDurationUnit"`
 }
 
@@ -4416,7 +4464,7 @@ func (o ClusterSubscriptionConfigOutput) AutoPayOrder() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterSubscriptionConfig) *bool { return v.AutoPayOrder }).(pulumi.BoolPtrOutput)
 }
 
-// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 func (o ClusterSubscriptionConfigOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ClusterSubscriptionConfig) *bool { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
@@ -4426,7 +4474,7 @@ func (o ClusterSubscriptionConfigOutput) AutoRenewDuration() pulumi.IntPtrOutput
 	return o.ApplyT(func(v ClusterSubscriptionConfig) *int { return v.AutoRenewDuration }).(pulumi.IntPtrOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterSubscriptionConfigOutput) AutoRenewDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterSubscriptionConfig) *string { return v.AutoRenewDurationUnit }).(pulumi.StringPtrOutput)
 }
@@ -4436,7 +4484,7 @@ func (o ClusterSubscriptionConfigOutput) PaymentDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v ClusterSubscriptionConfig) int { return v.PaymentDuration }).(pulumi.IntOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterSubscriptionConfigOutput) PaymentDurationUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v ClusterSubscriptionConfig) string { return v.PaymentDurationUnit }).(pulumi.StringOutput)
 }
@@ -4475,7 +4523,7 @@ func (o ClusterSubscriptionConfigPtrOutput) AutoPayOrder() pulumi.BoolPtrOutput 
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
 func (o ClusterSubscriptionConfigPtrOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ClusterSubscriptionConfig) *bool {
 		if v == nil {
@@ -4495,7 +4543,7 @@ func (o ClusterSubscriptionConfigPtrOutput) AutoRenewDuration() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterSubscriptionConfigPtrOutput) AutoRenewDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterSubscriptionConfig) *string {
 		if v == nil {
@@ -4515,7 +4563,7 @@ func (o ClusterSubscriptionConfigPtrOutput) PaymentDuration() pulumi.IntPtrOutpu
 	}).(pulumi.IntPtrOutput)
 }
 
-// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
 func (o ClusterSubscriptionConfigPtrOutput) PaymentDurationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ClusterSubscriptionConfig) *string {
 		if v == nil {
@@ -4526,33 +4574,33 @@ func (o ClusterSubscriptionConfigPtrOutput) PaymentDurationUnit() pulumi.StringP
 }
 
 type GetClusterInstancesInstance struct {
-	// The emr cluster node group whether auto renew when payment type is 'Subscription'.
+	// (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
 	AutoRenew bool `pulumi:"autoRenew"`
-	// The emr cluster node group auto renew duration when payment type is 'Subscription'.
+	// (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
 	AutoRenewDuration int `pulumi:"autoRenewDuration"`
-	// The emr cluster node group auto renew duration unit when payment type is 'Subscription'.
+	// (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
 	AutoRenewDurationUnit string `pulumi:"autoRenewDurationUnit"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The expire time of the resource.
+	// (String) The expire time of the resource.
 	ExpireTime string `pulumi:"expireTime"`
-	// The emr cluster ecs instance ID.
+	// (String) The emr cluster ecs instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// The emr cluster ecs instance name.
+	// (String) The emr cluster ecs instance name.
 	InstanceName string `pulumi:"instanceName"`
-	// The emr cluster ecs instance state.
+	// (String) The emr cluster ecs instance state.
 	InstanceState string `pulumi:"instanceState"`
-	// The emr cluster ecs instance type.
+	// (String) The emr cluster ecs instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// The emr cluster node group ID.
+	// (String) The emr cluster node group ID.
 	NodeGroupId string `pulumi:"nodeGroupId"`
-	// The emr cluster node group type.
+	// (String) The emr cluster node group type.
 	NodeGroupType string `pulumi:"nodeGroupType"`
-	// The emr cluster ecs instance private ip.
+	// (String) The emr cluster ecs instance private ip.
 	PrivateIp string `pulumi:"privateIp"`
-	// The emr cluster ecs instance public ip.
+	// (String) The emr cluster ecs instance public ip.
 	PublicIp string `pulumi:"publicIp"`
-	// The emr cluster node group zone ID.
+	// (String) The emr cluster node group zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -4568,33 +4616,33 @@ type GetClusterInstancesInstanceInput interface {
 }
 
 type GetClusterInstancesInstanceArgs struct {
-	// The emr cluster node group whether auto renew when payment type is 'Subscription'.
+	// (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
 	AutoRenew pulumi.BoolInput `pulumi:"autoRenew"`
-	// The emr cluster node group auto renew duration when payment type is 'Subscription'.
+	// (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
 	AutoRenewDuration pulumi.IntInput `pulumi:"autoRenewDuration"`
-	// The emr cluster node group auto renew duration unit when payment type is 'Subscription'.
+	// (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
 	AutoRenewDurationUnit pulumi.StringInput `pulumi:"autoRenewDurationUnit"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The expire time of the resource.
+	// (String) The expire time of the resource.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The emr cluster ecs instance ID.
+	// (String) The emr cluster ecs instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The emr cluster ecs instance name.
+	// (String) The emr cluster ecs instance name.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The emr cluster ecs instance state.
+	// (String) The emr cluster ecs instance state.
 	InstanceState pulumi.StringInput `pulumi:"instanceState"`
-	// The emr cluster ecs instance type.
+	// (String) The emr cluster ecs instance type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The emr cluster node group ID.
+	// (String) The emr cluster node group ID.
 	NodeGroupId pulumi.StringInput `pulumi:"nodeGroupId"`
-	// The emr cluster node group type.
+	// (String) The emr cluster node group type.
 	NodeGroupType pulumi.StringInput `pulumi:"nodeGroupType"`
-	// The emr cluster ecs instance private ip.
+	// (String) The emr cluster ecs instance private ip.
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// The emr cluster ecs instance public ip.
+	// (String) The emr cluster ecs instance public ip.
 	PublicIp pulumi.StringInput `pulumi:"publicIp"`
-	// The emr cluster node group zone ID.
+	// (String) The emr cluster node group zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -4649,72 +4697,72 @@ func (o GetClusterInstancesInstanceOutput) ToGetClusterInstancesInstanceOutputWi
 	return o
 }
 
-// The emr cluster node group whether auto renew when payment type is 'Subscription'.
+// (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
 func (o GetClusterInstancesInstanceOutput) AutoRenew() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) bool { return v.AutoRenew }).(pulumi.BoolOutput)
 }
 
-// The emr cluster node group auto renew duration when payment type is 'Subscription'.
+// (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
 func (o GetClusterInstancesInstanceOutput) AutoRenewDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) int { return v.AutoRenewDuration }).(pulumi.IntOutput)
 }
 
-// The emr cluster node group auto renew duration unit when payment type is 'Subscription'.
+// (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
 func (o GetClusterInstancesInstanceOutput) AutoRenewDurationUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.AutoRenewDurationUnit }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetClusterInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The expire time of the resource.
+// (String) The expire time of the resource.
 func (o GetClusterInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The emr cluster ecs instance ID.
+// (String) The emr cluster ecs instance ID.
 func (o GetClusterInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The emr cluster ecs instance name.
+// (String) The emr cluster ecs instance name.
 func (o GetClusterInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The emr cluster ecs instance state.
+// (String) The emr cluster ecs instance state.
 func (o GetClusterInstancesInstanceOutput) InstanceState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.InstanceState }).(pulumi.StringOutput)
 }
 
-// The emr cluster ecs instance type.
+// (String) The emr cluster ecs instance type.
 func (o GetClusterInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The emr cluster node group ID.
+// (String) The emr cluster node group ID.
 func (o GetClusterInstancesInstanceOutput) NodeGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.NodeGroupId }).(pulumi.StringOutput)
 }
 
-// The emr cluster node group type.
+// (String) The emr cluster node group type.
 func (o GetClusterInstancesInstanceOutput) NodeGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.NodeGroupType }).(pulumi.StringOutput)
 }
 
-// The emr cluster ecs instance private ip.
+// (String) The emr cluster ecs instance private ip.
 func (o GetClusterInstancesInstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// The emr cluster ecs instance public ip.
+// (String) The emr cluster ecs instance public ip.
 func (o GetClusterInstancesInstanceOutput) PublicIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.PublicIp }).(pulumi.StringOutput)
 }
 
-// The emr cluster node group zone ID.
+// (String) The emr cluster node group zone ID.
 func (o GetClusterInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClusterInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -4740,31 +4788,31 @@ func (o GetClusterInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetClus
 }
 
 type GetClustersCluster struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ClusterId string `pulumi:"clusterId"`
 	// The cluster name.
 	ClusterName string `pulumi:"clusterName"`
-	// The state of the emr cluster.
+	// (String) The state of the emr cluster.
 	ClusterState string `pulumi:"clusterState"`
-	// The type of the emr cluster.
+	// (String) The type of the emr cluster.
 	ClusterType string `pulumi:"clusterType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The ecs default role belongs to this emr cluster.
+	// (String) The ecs default role belongs to this emr cluster.
 	EmrDefaultRole string `pulumi:"emrDefaultRole"`
-	// The end time of the resource.
+	// (String) The end time of the resource.
 	EndTime string `pulumi:"endTime"`
-	// The expire time of the resource.
+	// (String) The expire time of the resource.
 	ExpireTime string `pulumi:"expireTime"`
-	// The payment type of the emr cluster.
+	// (String) The payment type of the emr cluster.
 	PaymentType string `pulumi:"paymentType"`
-	// The ready time of the resource.
+	// (String) The ready time of the resource.
 	ReadyTime string `pulumi:"readyTime"`
-	// The release version of the resource.
+	// (String) The release version of the resource.
 	ReleaseVersion string `pulumi:"releaseVersion"`
 	// The Resource Group ID.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The cluster state change reason.
+	// (Map) The cluster state change reason.
 	StateChangeReason map[string]string `pulumi:"stateChangeReason"`
 	// A mapping of tags to assign to the resource.
 	Tags []GetClustersClusterTag `pulumi:"tags"`
@@ -4782,31 +4830,31 @@ type GetClustersClusterInput interface {
 }
 
 type GetClustersClusterArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
 	// The cluster name.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The state of the emr cluster.
+	// (String) The state of the emr cluster.
 	ClusterState pulumi.StringInput `pulumi:"clusterState"`
-	// The type of the emr cluster.
+	// (String) The type of the emr cluster.
 	ClusterType pulumi.StringInput `pulumi:"clusterType"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ecs default role belongs to this emr cluster.
+	// (String) The ecs default role belongs to this emr cluster.
 	EmrDefaultRole pulumi.StringInput `pulumi:"emrDefaultRole"`
-	// The end time of the resource.
+	// (String) The end time of the resource.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// The expire time of the resource.
+	// (String) The expire time of the resource.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The payment type of the emr cluster.
+	// (String) The payment type of the emr cluster.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The ready time of the resource.
+	// (String) The ready time of the resource.
 	ReadyTime pulumi.StringInput `pulumi:"readyTime"`
-	// The release version of the resource.
+	// (String) The release version of the resource.
 	ReleaseVersion pulumi.StringInput `pulumi:"releaseVersion"`
 	// The Resource Group ID.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The cluster state change reason.
+	// (Map) The cluster state change reason.
 	StateChangeReason pulumi.StringMapInput `pulumi:"stateChangeReason"`
 	// A mapping of tags to assign to the resource.
 	Tags GetClustersClusterTagArrayInput `pulumi:"tags"`
@@ -4863,7 +4911,7 @@ func (o GetClustersClusterOutput) ToGetClustersClusterOutputWithContext(ctx cont
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetClustersClusterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -4873,47 +4921,47 @@ func (o GetClustersClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The state of the emr cluster.
+// (String) The state of the emr cluster.
 func (o GetClustersClusterOutput) ClusterState() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterState }).(pulumi.StringOutput)
 }
 
-// The type of the emr cluster.
+// (String) The type of the emr cluster.
 func (o GetClustersClusterOutput) ClusterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ClusterType }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetClustersClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ecs default role belongs to this emr cluster.
+// (String) The ecs default role belongs to this emr cluster.
 func (o GetClustersClusterOutput) EmrDefaultRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.EmrDefaultRole }).(pulumi.StringOutput)
 }
 
-// The end time of the resource.
+// (String) The end time of the resource.
 func (o GetClustersClusterOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The expire time of the resource.
+// (String) The expire time of the resource.
 func (o GetClustersClusterOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The payment type of the emr cluster.
+// (String) The payment type of the emr cluster.
 func (o GetClustersClusterOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ready time of the resource.
+// (String) The ready time of the resource.
 func (o GetClustersClusterOutput) ReadyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ReadyTime }).(pulumi.StringOutput)
 }
 
-// The release version of the resource.
+// (String) The release version of the resource.
 func (o GetClustersClusterOutput) ReleaseVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ReleaseVersion }).(pulumi.StringOutput)
 }
@@ -4923,7 +4971,7 @@ func (o GetClustersClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersCluster) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The cluster state change reason.
+// (Map) The cluster state change reason.
 func (o GetClustersClusterOutput) StateChangeReason() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetClustersCluster) map[string]string { return v.StateChangeReason }).(pulumi.StringMapOutput)
 }
@@ -4954,7 +5002,9 @@ func (o GetClustersClusterArrayOutput) Index(i pulumi.IntInput) GetClustersClust
 }
 
 type GetClustersClusterTag struct {
-	Key   string `pulumi:"key"`
+	// (String) The key of the tag.
+	Key string `pulumi:"key"`
+	// (String) The value of the tag.
 	Value string `pulumi:"value"`
 }
 
@@ -4970,7 +5020,9 @@ type GetClustersClusterTagInput interface {
 }
 
 type GetClustersClusterTagArgs struct {
-	Key   pulumi.StringInput `pulumi:"key"`
+	// (String) The key of the tag.
+	Key pulumi.StringInput `pulumi:"key"`
+	// (String) The value of the tag.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -5025,10 +5077,12 @@ func (o GetClustersClusterTagOutput) ToGetClustersClusterTagOutputWithContext(ct
 	return o
 }
 
+// (String) The key of the tag.
 func (o GetClustersClusterTagOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterTag) string { return v.Key }).(pulumi.StringOutput)
 }
 
+// (String) The value of the tag.
 func (o GetClustersClusterTagOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetClustersClusterTag) string { return v.Value }).(pulumi.StringOutput)
 }

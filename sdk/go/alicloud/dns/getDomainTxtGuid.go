@@ -13,7 +13,7 @@ import (
 
 // Provides the generation of txt records to realize the retrieval and verification of domain names.
 //
-// > **NOTE:** Available in v1.80.0+.
+// > **NOTE:** Available since v1.80.0+
 //
 // ## Example Usage
 //
@@ -30,7 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			this, err := dns.GetDomainTxtGuid(ctx, &dns.GetDomainTxtGuidArgs{
-//				DomainName: "test111.abc",
+//				DomainName: "example111.abc",
 //				Type:       "ADD_SUB_DOMAIN",
 //			}, nil)
 //			if err != nil {
@@ -57,11 +57,11 @@ func GetDomainTxtGuid(ctx *pulumi.Context, args *GetDomainTxtGuidArgs, opts ...p
 type GetDomainTxtGuidArgs struct {
 	// Verified domain name.
 	DomainName string `pulumi:"domainName"`
-	// User language.
+	// User language. Valid values: `en`, `zh`, `jp`.
 	Lang *string `pulumi:"lang"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+	// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
 	Type string `pulumi:"type"`
 }
 
@@ -72,10 +72,10 @@ type GetDomainTxtGuidResult struct {
 	Id         string  `pulumi:"id"`
 	Lang       *string `pulumi:"lang"`
 	OutputFile *string `pulumi:"outputFile"`
-	// Host record.
+	// (String) Host record.
 	Rr   string `pulumi:"rr"`
 	Type string `pulumi:"type"`
-	// Record the value.
+	// (String) Record the value.
 	Value string `pulumi:"value"`
 }
 
@@ -88,11 +88,11 @@ func GetDomainTxtGuidOutput(ctx *pulumi.Context, args GetDomainTxtGuidOutputArgs
 type GetDomainTxtGuidOutputArgs struct {
 	// Verified domain name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// User language.
+	// User language. Valid values: `en`, `zh`, `jp`.
 	Lang pulumi.StringPtrInput `pulumi:"lang"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`.
+	// Txt verification function. Value:`ADD_SUB_DOMAIN`, `RETRIEVAL`. Valid values: `ADD_SUB_DOMAIN`, `RETRIEVAL`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -132,7 +132,7 @@ func (o GetDomainTxtGuidResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainTxtGuidResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Host record.
+// (String) Host record.
 func (o GetDomainTxtGuidResultOutput) Rr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainTxtGuidResult) string { return v.Rr }).(pulumi.StringOutput)
 }
@@ -141,7 +141,7 @@ func (o GetDomainTxtGuidResultOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainTxtGuidResult) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Record the value.
+// (String) Record the value.
 func (o GetDomainTxtGuidResultOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainTxtGuidResult) string { return v.Value }).(pulumi.StringOutput)
 }

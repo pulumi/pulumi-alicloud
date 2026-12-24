@@ -7,6 +7,7 @@ import com.pulumi.alicloud.threatdetection.inputs.SasTrailServiceTrailArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,14 +18,14 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
     public static final SasTrailState Empty = new SasTrailState();
 
     /**
-     * The service trace creation timestamp, in milliseconds.
+     * (Int) The service trace creation timestamp, in milliseconds.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The service trace creation timestamp, in milliseconds.
+     * @return (Int) The service trace creation timestamp, in milliseconds.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -33,24 +34,28 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      * 
      */
-    @Import(name="serviceTrail")
-    private @Nullable Output<SasTrailServiceTrailArgs> serviceTrail;
+    @Import(name="serviceTrails")
+    private @Nullable Output<List<SasTrailServiceTrailArgs>> serviceTrails;
 
     /**
      * @return Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      * 
      */
-    public Optional<Output<SasTrailServiceTrailArgs>> serviceTrail() {
-        return Optional.ofNullable(this.serviceTrail);
+    public Optional<Output<List<SasTrailServiceTrailArgs>>> serviceTrails() {
+        return Optional.ofNullable(this.serviceTrails);
     }
 
     private SasTrailState() {}
 
     private SasTrailState(SasTrailState $) {
         this.createTime = $.createTime;
-        this.serviceTrail = $.serviceTrail;
+        this.serviceTrails = $.serviceTrails;
     }
 
     public static Builder builder() {
@@ -72,7 +77,7 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The service trace creation timestamp, in milliseconds.
+         * @param createTime (Int) The service trace creation timestamp, in milliseconds.
          * 
          * @return builder
          * 
@@ -83,7 +88,7 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The service trace creation timestamp, in milliseconds.
+         * @param createTime (Int) The service trace creation timestamp, in milliseconds.
          * 
          * @return builder
          * 
@@ -93,24 +98,40 @@ public final class SasTrailState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceTrail Service trace configuration information.
+         * @param serviceTrails Service trace configuration information.
+         * - **on:** Open
+         * - **off:** off.
          * 
          * @return builder
          * 
          */
-        public Builder serviceTrail(@Nullable Output<SasTrailServiceTrailArgs> serviceTrail) {
-            $.serviceTrail = serviceTrail;
+        public Builder serviceTrails(@Nullable Output<List<SasTrailServiceTrailArgs>> serviceTrails) {
+            $.serviceTrails = serviceTrails;
             return this;
         }
 
         /**
-         * @param serviceTrail Service trace configuration information.
+         * @param serviceTrails Service trace configuration information.
+         * - **on:** Open
+         * - **off:** off.
          * 
          * @return builder
          * 
          */
-        public Builder serviceTrail(SasTrailServiceTrailArgs serviceTrail) {
-            return serviceTrail(Output.of(serviceTrail));
+        public Builder serviceTrails(List<SasTrailServiceTrailArgs> serviceTrails) {
+            return serviceTrails(Output.of(serviceTrails));
+        }
+
+        /**
+         * @param serviceTrails Service trace configuration information.
+         * - **on:** Open
+         * - **off:** off.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder serviceTrails(SasTrailServiceTrailArgs... serviceTrails) {
+            return serviceTrails(List.of(serviceTrails));
         }
 
         public SasTrailState build() {

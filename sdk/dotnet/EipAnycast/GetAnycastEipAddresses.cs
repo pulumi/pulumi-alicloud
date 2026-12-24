@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.EipAnycast
         /// <summary>
         /// This data source provides the Eipanycast Anycast Eip Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.113.0+.
+        /// &gt; **NOTE:** Available since v1.113.0.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.EipAnycast
         /// <summary>
         /// This data source provides the Eipanycast Anycast Eip Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.113.0+.
+        /// &gt; **NOTE:** Available since v1.113.0.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.EipAnycast
         /// <summary>
         /// This data source provides the Eipanycast Anycast Eip Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.113.0+.
+        /// &gt; **NOTE:** Available since v1.113.0.
         /// 
         /// ## Example Usage
         /// 
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.EipAnycast
         }
 
         /// <summary>
-        /// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+        /// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public string? InternetChargeType { get; set; }
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+        /// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public string? PaymentType { get; set; }
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public string? ServiceLocation { get; set; }
 
         /// <summary>
-        /// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+        /// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.EipAnycast
         }
 
         /// <summary>
-        /// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+        /// The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+        /// The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -282,7 +282,7 @@ namespace Pulumi.AliCloud.EipAnycast
         public Input<string>? ServiceLocation { get; set; }
 
         /// <summary>
-        /// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+        /// IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -297,22 +297,49 @@ namespace Pulumi.AliCloud.EipAnycast
     [OutputType]
     public sealed class GetAnycastEipAddressesResult
     {
+        /// <summary>
+        /// A list of Eipanycast Anycast Eip Addresses.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetAnycastEipAddressesAddressResult> Addresses;
+        /// <summary>
+        /// (String) Anycast EIP instance name.
+        /// </summary>
         public readonly string? AnycastEipAddressName;
         public readonly ImmutableArray<string> BindInstanceIds;
+        /// <summary>
+        /// (String) The business status of the Anycast EIP instance. -`Normal`: Normal state. -`FinancialLocked`: The status of arrears locked.
+        /// </summary>
         public readonly string? BusinessStatus;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+        /// </summary>
         public readonly string? InternetChargeType;
+        /// <summary>
+        /// (String) Anycast EIP instance IP address.
+        /// </summary>
         public readonly string? IpAddress;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Anycast Eip Address names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The payment model of Anycast EIP instance. "PostPaid": Refers to the post-paid mode.
+        /// </summary>
         public readonly string? PaymentType;
+        /// <summary>
+        /// (String) Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
+        /// </summary>
         public readonly string? ServiceLocation;
+        /// <summary>
+        /// (String) IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

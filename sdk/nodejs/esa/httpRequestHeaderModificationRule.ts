@@ -107,7 +107,7 @@ export class HttpRequestHeaderModificationRule extends pulumi.CustomResource {
     }
 
     /**
-     * Config Id
+     * (Int) Config Id
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -122,8 +122,6 @@ export class HttpRequestHeaderModificationRule extends pulumi.CustomResource {
     declare public readonly rule: pulumi.Output<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      */
     declare public readonly ruleEnable: pulumi.Output<string | undefined>;
     /**
@@ -139,7 +137,7 @@ export class HttpRequestHeaderModificationRule extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
 
@@ -191,7 +189,7 @@ export class HttpRequestHeaderModificationRule extends pulumi.CustomResource {
  */
 export interface HttpRequestHeaderModificationRuleState {
     /**
-     * Config Id
+     * (Int) Config Id
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -206,8 +204,6 @@ export interface HttpRequestHeaderModificationRuleState {
     rule?: pulumi.Input<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +219,7 @@ export interface HttpRequestHeaderModificationRuleState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
 }
@@ -244,8 +240,6 @@ export interface HttpRequestHeaderModificationRuleArgs {
     rule?: pulumi.Input<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**
@@ -261,7 +255,7 @@ export interface HttpRequestHeaderModificationRuleArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
 }

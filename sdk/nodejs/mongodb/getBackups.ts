@@ -107,11 +107,11 @@ export interface GetBackupsArgs {
  */
 export interface GetBackupsResult {
     /**
-     * Backup Id.
+     * (String) Backup Id.
      */
     readonly backupId?: string;
     /**
-     * A list of Backup Entries. Each element contains the following attributes:
+     * A list of Backup Entries.
      */
     readonly backups: outputs.mongodb.GetBackupsBackup[];
     readonly dbInstanceId: string;
@@ -122,7 +122,7 @@ export interface GetBackupsResult {
      */
     readonly id: string;
     /**
-     * A list of Backup IDs.
+     * (List) A list of Backup IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;

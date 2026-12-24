@@ -34,14 +34,16 @@ class GetIndustrialPidLoopsLoopResult(dict):
                  pid_project_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Pid Loop.
-        :param _builtins.str pid_loop_dcs_type: The dcs type of Pid Loop.
-        :param _builtins.str pid_loop_id: The ID of the Pid Loop.
-        :param _builtins.bool pid_loop_is_crucial: Whether is crucial Pid Loop.
+        :param _builtins.str id: (String) The ID of the Pid Loop.
+        :param _builtins.str pid_loop_configuration: (String) The configuration of Pid Loop.
+        :param _builtins.str pid_loop_dcs_type: (String) The dcs type of Pid Loop.
+        :param _builtins.str pid_loop_desc: (String) The description of Pid Loop.
+        :param _builtins.str pid_loop_id: (String) The ID of the Pid Loop.
+        :param _builtins.bool pid_loop_is_crucial: (Bool) Whether is crucial Pid Loop.
         :param _builtins.str pid_loop_name: The name of Pid Loop.
-        :param _builtins.str pid_loop_type: The type of Pid Loop.
+        :param _builtins.str pid_loop_type: (String) The type of Pid Loop.
         :param _builtins.str pid_project_id: The pid project id.
-        :param _builtins.str status: The status of Pid Loop.
+        :param _builtins.str status: The status of Pid Loop. Valid values: `0`, `1`.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "pid_loop_configuration", pid_loop_configuration)
@@ -58,33 +60,39 @@ class GetIndustrialPidLoopsLoopResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Pid Loop.
+        (String) The ID of the Pid Loop.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="pidLoopConfiguration")
     def pid_loop_configuration(self) -> _builtins.str:
+        """
+        (String) The configuration of Pid Loop.
+        """
         return pulumi.get(self, "pid_loop_configuration")
 
     @_builtins.property
     @pulumi.getter(name="pidLoopDcsType")
     def pid_loop_dcs_type(self) -> _builtins.str:
         """
-        The dcs type of Pid Loop.
+        (String) The dcs type of Pid Loop.
         """
         return pulumi.get(self, "pid_loop_dcs_type")
 
     @_builtins.property
     @pulumi.getter(name="pidLoopDesc")
     def pid_loop_desc(self) -> _builtins.str:
+        """
+        (String) The description of Pid Loop.
+        """
         return pulumi.get(self, "pid_loop_desc")
 
     @_builtins.property
     @pulumi.getter(name="pidLoopId")
     def pid_loop_id(self) -> _builtins.str:
         """
-        The ID of the Pid Loop.
+        (String) The ID of the Pid Loop.
         """
         return pulumi.get(self, "pid_loop_id")
 
@@ -92,7 +100,7 @@ class GetIndustrialPidLoopsLoopResult(dict):
     @pulumi.getter(name="pidLoopIsCrucial")
     def pid_loop_is_crucial(self) -> _builtins.bool:
         """
-        Whether is crucial Pid Loop.
+        (Bool) Whether is crucial Pid Loop.
         """
         return pulumi.get(self, "pid_loop_is_crucial")
 
@@ -108,7 +116,7 @@ class GetIndustrialPidLoopsLoopResult(dict):
     @pulumi.getter(name="pidLoopType")
     def pid_loop_type(self) -> _builtins.str:
         """
-        The type of Pid Loop.
+        (String) The type of Pid Loop.
         """
         return pulumi.get(self, "pid_loop_type")
 
@@ -124,7 +132,7 @@ class GetIndustrialPidLoopsLoopResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of Pid Loop.
+        The status of Pid Loop. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "status")
 
@@ -138,11 +146,11 @@ class GetIndustrialPidOrganizationsOrganizationResult(dict):
                  pid_organization_level: _builtins.int,
                  pid_organization_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Pid Organization.
-        :param _builtins.str parent_pid_organization_id: The parent organization id.
-        :param _builtins.str pid_organization_id: The organization id.
-        :param _builtins.int pid_organization_level: The organization level.
-        :param _builtins.str pid_organization_name: The organization name.
+        :param _builtins.str id: (String) The ID of the Pid Organization.
+        :param _builtins.str parent_pid_organization_id: (String) The parent organization id.
+        :param _builtins.str pid_organization_id: (String) The organization id.
+        :param _builtins.int pid_organization_level: (Int) The organization level.
+        :param _builtins.str pid_organization_name: (String) The organization name.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "parent_pid_organization_id", parent_pid_organization_id)
@@ -154,7 +162,7 @@ class GetIndustrialPidOrganizationsOrganizationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Pid Organization.
+        (String) The ID of the Pid Organization.
         """
         return pulumi.get(self, "id")
 
@@ -162,7 +170,7 @@ class GetIndustrialPidOrganizationsOrganizationResult(dict):
     @pulumi.getter(name="parentPidOrganizationId")
     def parent_pid_organization_id(self) -> _builtins.str:
         """
-        The parent organization id.
+        (String) The parent organization id.
         """
         return pulumi.get(self, "parent_pid_organization_id")
 
@@ -170,7 +178,7 @@ class GetIndustrialPidOrganizationsOrganizationResult(dict):
     @pulumi.getter(name="pidOrganizationId")
     def pid_organization_id(self) -> _builtins.str:
         """
-        The organization id.
+        (String) The organization id.
         """
         return pulumi.get(self, "pid_organization_id")
 
@@ -178,7 +186,7 @@ class GetIndustrialPidOrganizationsOrganizationResult(dict):
     @pulumi.getter(name="pidOrganizationLevel")
     def pid_organization_level(self) -> _builtins.int:
         """
-        The organization level.
+        (Int) The organization level.
         """
         return pulumi.get(self, "pid_organization_level")
 
@@ -186,7 +194,7 @@ class GetIndustrialPidOrganizationsOrganizationResult(dict):
     @pulumi.getter(name="pidOrganizationName")
     def pid_organization_name(self) -> _builtins.str:
         """
-        The organization name.
+        (String) The organization name.
         """
         return pulumi.get(self, "pid_organization_name")
 
@@ -200,10 +208,10 @@ class GetIndustrialPidProjectsProjectResult(dict):
                  pid_project_id: _builtins.str,
                  pid_project_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Pid Project.
+        :param _builtins.str id: (String) The ID of the Pid Project.
         :param _builtins.str pid_organization_id: The ID of Pid Organization.
-        :param _builtins.str pid_project_desc: The description of Pid Project.
-        :param _builtins.str pid_project_id: The ID of Pid Project.
+        :param _builtins.str pid_project_desc: (String) The description of Pid Project.
+        :param _builtins.str pid_project_id: (String) The ID of Pid Project.
         :param _builtins.str pid_project_name: The name of Pid Project.
         """
         pulumi.set(__self__, "id", id)
@@ -216,7 +224,7 @@ class GetIndustrialPidProjectsProjectResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Pid Project.
+        (String) The ID of the Pid Project.
         """
         return pulumi.get(self, "id")
 
@@ -232,7 +240,7 @@ class GetIndustrialPidProjectsProjectResult(dict):
     @pulumi.getter(name="pidProjectDesc")
     def pid_project_desc(self) -> _builtins.str:
         """
-        The description of Pid Project.
+        (String) The description of Pid Project.
         """
         return pulumi.get(self, "pid_project_desc")
 
@@ -240,7 +248,7 @@ class GetIndustrialPidProjectsProjectResult(dict):
     @pulumi.getter(name="pidProjectId")
     def pid_project_id(self) -> _builtins.str:
         """
-        The ID of Pid Project.
+        (String) The ID of Pid Project.
         """
         return pulumi.get(self, "pid_project_id")
 

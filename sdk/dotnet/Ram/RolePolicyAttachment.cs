@@ -33,21 +33,21 @@ namespace Pulumi.AliCloud.Ram
     ///     var role = new AliCloud.Ram.Role("role", new()
     ///     {
     ///         RoleName = "roleName",
-    ///         AssumeRolePolicyDocument = @"    {
-    ///       \""Statement\"": [
-    ///         {
-    ///           \""Action\"": \""sts:AssumeRole\"",
-    ///           \""Effect\"": \""Allow\"",
-    ///           \""Principal\"": {
-    ///             \""Service\"": [
-    ///               \""apigateway.aliyuncs.com\"", 
-    ///               \""ecs.aliyuncs.com\""
-    ///             ]
-    ///           }
-    ///         }
-    ///       ],
-    ///       \""Version\"": \""1\""
+    ///         AssumeRolePolicyDocument = @"{
+    ///   \""Statement\"": [
+    ///     {
+    ///       \""Action\"": \""sts:AssumeRole\"",
+    ///       \""Effect\"": \""Allow\"",
+    ///       \""Principal\"": {
+    ///         \""Service\"": [
+    ///           \""apigateway.aliyuncs.com\"",
+    ///           \""ecs.aliyuncs.com\""
+    ///         ]
+    ///       }
     ///     }
+    ///   ],
+    ///   \""Version\"": \""1\""
+    /// }
     /// ",
     ///         Description = "this is a role test.",
     ///     });
@@ -61,22 +61,22 @@ namespace Pulumi.AliCloud.Ram
     ///     var policy = new AliCloud.Ram.Policy("policy", new()
     ///     {
     ///         PolicyName = $"tf-example-{@default.Result}",
-    ///         PolicyDocument = @"  {
-    ///     \""Statement\"": [
-    ///       {
-    ///         \""Action\"": [
-    ///           \""oss:ListObjects\"",
-    ///           \""oss:GetObject\""
-    ///         ],
-    ///         \""Effect\"": \""Allow\"",
-    ///         \""Resource\"": [
-    ///           \""acs:oss:*:*:mybucket\"",
-    ///           \""acs:oss:*:*:mybucket/*\""
-    ///         ]
-    ///       }
-    ///     ],
-    ///       \""Version\"": \""1\""
-    ///   }
+    ///         PolicyDocument = @"{
+    ///   \""Statement\"": [
+    ///     {
+    ///       \""Action\"": [
+    ///         \""oss:ListObjects\"",
+    ///         \""oss:GetObject\""
+    ///       ],
+    ///       \""Effect\"": \""Allow\"",
+    ///       \""Resource\"": [
+    ///         \""acs:oss:*:*:mybucket\"",
+    ///         \""acs:oss:*:*:mybucket/*\""
+    ///       ]
+    ///     }
+    ///   ],
+    ///     \""Version\"": \""1\""
+    /// }
     /// ",
     ///         Description = "this is a policy test",
     ///     });
@@ -111,7 +111,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<string> PolicyName { get; private set; } = null!;
 
         /// <summary>
-        /// Policy type.
+        /// Policy type. Valid values: `System`, `Custom`.
         /// - Custom: Custom policy.
         /// - System: System policy.
         /// </summary>
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string> PolicyName { get; set; } = null!;
 
         /// <summary>
-        /// Policy type.
+        /// Policy type. Valid values: `System`, `Custom`.
         /// - Custom: Custom policy.
         /// - System: System policy.
         /// </summary>
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? PolicyName { get; set; }
 
         /// <summary>
-        /// Policy type.
+        /// Policy type. Valid values: `System`, `Custom`.
         /// - Custom: Custom policy.
         /// - System: System policy.
         /// </summary>

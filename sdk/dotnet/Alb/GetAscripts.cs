@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides Alb Ascript available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.Alb
         ///             defaultAlicloudAlbAscript.Id,
         ///         },
         ///         NameRegex = defaultAlicloudAlbAscript.Name,
-        ///         AscriptName = "test",
+        ///         AscriptName = "example",
         ///         ListenerId = listenerId,
         ///     });
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides Alb Ascript available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.Alb
         ///             defaultAlicloudAlbAscript.Id,
         ///         },
         ///         NameRegex = defaultAlicloudAlbAscript.Name,
-        ///         AscriptName = "test",
+        ///         AscriptName = "example",
         ///         ListenerId = listenerId,
         ///     });
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Alb
         /// <summary>
         /// This data source provides Alb Ascript available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.195.0+
+        /// &gt; **NOTE:** Available since v1.195.0.
         /// 
         /// ## Example Usage
         /// 
@@ -105,7 +105,7 @@ namespace Pulumi.AliCloud.Alb
         ///             defaultAlicloudAlbAscript.Id,
         ///         },
         ///         NameRegex = defaultAlicloudAlbAscript.Name,
-        ///         AscriptName = "test",
+        ///         AscriptName = "example",
         ///         ListenerId = listenerId,
         ///     });
         /// 
@@ -129,6 +129,9 @@ namespace Pulumi.AliCloud.Alb
         [Input("ascriptName")]
         public string? AscriptName { get; set; }
 
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
 
@@ -176,6 +179,9 @@ namespace Pulumi.AliCloud.Alb
         [Input("ascriptName")]
         public Input<string>? AscriptName { get; set; }
 
+        /// <summary>
+        /// Default to `False`. Set it to `True` can output more details about resource attributes.
+        /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
 
@@ -220,11 +226,11 @@ namespace Pulumi.AliCloud.Alb
     public sealed class GetAscriptsResult
     {
         /// <summary>
-        /// Script name.
+        /// (String) Script name.
         /// </summary>
         public readonly string? AscriptName;
         /// <summary>
-        /// A list of AScript Entries. Each element contains the following attributes:
+        /// A list of AScript Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAscriptsAscriptResult> Ascripts;
         public readonly bool? EnableDetails;
@@ -233,16 +239,16 @@ namespace Pulumi.AliCloud.Alb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of AScript IDs.
+        /// (List) A list of AScript IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Listener ID of script attribution.
+        /// (String) Listener ID of script attribution.
         /// </summary>
         public readonly string? ListenerId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of AScripts.
+        /// (List) A list of name of AScripts.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

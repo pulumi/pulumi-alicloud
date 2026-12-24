@@ -115,11 +115,11 @@ export class ArtifactSubscriptionRule extends pulumi.CustomResource {
      */
     declare public readonly accelerate: pulumi.Output<boolean | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly artifactSubscriptionRuleId: pulumi.Output<string>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -127,7 +127,7 @@ export class ArtifactSubscriptionRule extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * Modification time.
+     * (String) Modification time.
      */
     declare public /*out*/ readonly modifiedTime: pulumi.Output<string>;
     /**
@@ -147,7 +147,7 @@ export class ArtifactSubscriptionRule extends pulumi.CustomResource {
      */
     declare public readonly repoName: pulumi.Output<string>;
     /**
-     * Source domain.
+     * (String) Source domain.
      */
     declare public /*out*/ readonly sourceDomain: pulumi.Output<string>;
     /**
@@ -255,11 +255,11 @@ export interface ArtifactSubscriptionRuleState {
      */
     accelerate?: pulumi.Input<boolean | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     artifactSubscriptionRuleId?: pulumi.Input<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface ArtifactSubscriptionRuleState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * Modification time.
+     * (String) Modification time.
      */
     modifiedTime?: pulumi.Input<string | undefined>;
     /**
@@ -287,7 +287,7 @@ export interface ArtifactSubscriptionRuleState {
      */
     repoName?: pulumi.Input<string | undefined>;
     /**
-     * Source domain.
+     * (String) Source domain.
      */
     sourceDomain?: pulumi.Input<string | undefined>;
     /**

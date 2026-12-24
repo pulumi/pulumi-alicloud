@@ -58,6 +58,9 @@ class GetDBAuditInstanceResult:
     @_builtins.property
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of instance descriptions.
+        """
         return pulumi.get(self, "descriptions")
 
     @_builtins.property
@@ -76,6 +79,9 @@ class GetDBAuditInstanceResult:
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetDBAuditInstanceInstanceResult']:
+        """
+        A list of apis.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -86,6 +92,9 @@ class GetDBAuditInstanceResult:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        (Optional, Map) A map of tags assigned to the dbaudit instance.
+        """
         return pulumi.get(self, "tags")
 
 
@@ -110,7 +119,34 @@ def get_db_audit_instance(description_regex: Optional[_builtins.str] = None,
                           tags: Optional[Mapping[str, _builtins.str]] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetDBAuditInstanceResult:
     """
-    Use this data source to access information about an existing resource.
+    This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+
+    > **NOTE:** Available since v1.62.0.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    instance = alicloud.yundun.get_db_audit_instance(description_regex="^dbaudit")
+    pulumi.export("instance", [__item["id"] for __item in instance_alicloud_yundun_dbaudit_instance])
+    ```
+
+
+    :param _builtins.str description_regex: A regex string to filter results by the instance description.
+    :param Sequence[_builtins.str] ids: Matched instance IDs to filter data source result.
+    :param _builtins.str output_file: File name to persist data source output.
+    :param Mapping[str, _builtins.str] tags: A map of tags assigned to the dbaudit instance. It must be in the format:
+           
+           ```python
+           import pulumi
+           import pulumi_alicloud as alicloud
+           
+           instance = alicloud.yundun.get_db_audit_instance(tags={
+               "tagKey1": "tagValue1",
+           })
+           ```
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex
@@ -134,7 +170,34 @@ def get_db_audit_instance_output(description_regex: pulumi.Input[Optional[_built
                                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetDBAuditInstanceResult]:
     """
-    Use this data source to access information about an existing resource.
+    This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+
+    > **NOTE:** Available since v1.62.0.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    instance = alicloud.yundun.get_db_audit_instance(description_regex="^dbaudit")
+    pulumi.export("instance", [__item["id"] for __item in instance_alicloud_yundun_dbaudit_instance])
+    ```
+
+
+    :param _builtins.str description_regex: A regex string to filter results by the instance description.
+    :param Sequence[_builtins.str] ids: Matched instance IDs to filter data source result.
+    :param _builtins.str output_file: File name to persist data source output.
+    :param Mapping[str, _builtins.str] tags: A map of tags assigned to the dbaudit instance. It must be in the format:
+           
+           ```python
+           import pulumi
+           import pulumi_alicloud as alicloud
+           
+           instance = alicloud.yundun.get_db_audit_instance(tags={
+               "tagKey1": "tagValue1",
+           })
+           ```
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex

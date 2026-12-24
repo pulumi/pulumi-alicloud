@@ -21,12 +21,12 @@ public final class GetListenersResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
+     * @return (String) The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
      * 
      */
     private @Nullable String listenerProtocol;
     /**
-     * @return A list of Nlb Listeners. Each element contains the following attributes:
+     * @return A list of Nlb Listeners.
      * 
      */
     private List<GetListenersListener> listeners;
@@ -45,14 +45,14 @@ public final class GetListenersResult {
         return this.ids;
     }
     /**
-     * @return The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
+     * @return (String) The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
      * 
      */
     public Optional<String> listenerProtocol() {
         return Optional.ofNullable(this.listenerProtocol);
     }
     /**
-     * @return A list of Nlb Listeners. Each element contains the following attributes:
+     * @return A list of Nlb Listeners.
      * 
      */
     public List<GetListenersListener> listeners() {

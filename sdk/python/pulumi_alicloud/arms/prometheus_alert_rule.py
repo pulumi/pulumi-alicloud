@@ -43,7 +43,7 @@ class PrometheusAlertRuleArgs:
         :param pulumi.Input[_builtins.str] dispatch_rule_id: The ID of the notification policy. This parameter is required when the `notify_type` parameter is set to `DISPATCH_RULE`.
         :param pulumi.Input[Sequence[pulumi.Input['PrometheusAlertRuleLabelArgs']]] labels: The labels of the resource. See `labels` below.
         :param pulumi.Input[_builtins.str] notify_type: The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
-        :param pulumi.Input[_builtins.str] type: The type of the alert rule.
+        :param pulumi.Input[_builtins.str] type: The type of the alert rule. Supported values:
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "duration", duration)
@@ -173,7 +173,7 @@ class PrometheusAlertRuleArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the alert rule.
+        The type of the alert rule. Supported values:
         """
         return pulumi.get(self, "type")
 
@@ -208,10 +208,10 @@ class _PrometheusAlertRuleState:
         :param pulumi.Input[Sequence[pulumi.Input['PrometheusAlertRuleLabelArgs']]] labels: The labels of the resource. See `labels` below.
         :param pulumi.Input[_builtins.str] message: The message of the alert notification.
         :param pulumi.Input[_builtins.str] notify_type: The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
-        :param pulumi.Input[_builtins.int] prometheus_alert_rule_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.int] prometheus_alert_rule_id: (Int) The first ID of the resource.
         :param pulumi.Input[_builtins.str] prometheus_alert_rule_name: The name of the resource.
-        :param pulumi.Input[_builtins.int] status: The status of the resource. Valid values: `0`, `1`.
-        :param pulumi.Input[_builtins.str] type: The type of the alert rule.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the resource. Valid values: `0`, `1`.
+        :param pulumi.Input[_builtins.str] type: The type of the alert rule. Supported values:
         """
         if annotations is not None:
             pulumi.set(__self__, "annotations", annotations)
@@ -338,7 +338,7 @@ class _PrometheusAlertRuleState:
     @pulumi.getter(name="prometheusAlertRuleId")
     def prometheus_alert_rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The first ID of the resource.
+        (Int) The first ID of the resource.
         """
         return pulumi.get(self, "prometheus_alert_rule_id")
 
@@ -362,7 +362,7 @@ class _PrometheusAlertRuleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of the resource. Valid values: `0`, `1`.
+        (Int) The status of the resource. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "status")
 
@@ -374,7 +374,7 @@ class _PrometheusAlertRuleState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the alert rule.
+        The type of the alert rule. Supported values:
         """
         return pulumi.get(self, "type")
 
@@ -458,7 +458,7 @@ class PrometheusAlertRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] message: The message of the alert notification.
         :param pulumi.Input[_builtins.str] notify_type: The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
         :param pulumi.Input[_builtins.str] prometheus_alert_rule_name: The name of the resource.
-        :param pulumi.Input[_builtins.str] type: The type of the alert rule.
+        :param pulumi.Input[_builtins.str] type: The type of the alert rule. Supported values:
         """
         ...
     @overload
@@ -606,10 +606,10 @@ class PrometheusAlertRule(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['PrometheusAlertRuleLabelArgs', 'PrometheusAlertRuleLabelArgsDict', 'outputs.PrometheusAlertRuleLabel']]]] labels: The labels of the resource. See `labels` below.
         :param pulumi.Input[_builtins.str] message: The message of the alert notification.
         :param pulumi.Input[_builtins.str] notify_type: The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
-        :param pulumi.Input[_builtins.int] prometheus_alert_rule_id: The first ID of the resource.
+        :param pulumi.Input[_builtins.int] prometheus_alert_rule_id: (Int) The first ID of the resource.
         :param pulumi.Input[_builtins.str] prometheus_alert_rule_name: The name of the resource.
-        :param pulumi.Input[_builtins.int] status: The status of the resource. Valid values: `0`, `1`.
-        :param pulumi.Input[_builtins.str] type: The type of the alert rule.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the resource. Valid values: `0`, `1`.
+        :param pulumi.Input[_builtins.str] type: The type of the alert rule. Supported values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -717,7 +717,7 @@ class PrometheusAlertRule(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="notifyType")
-    def notify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def notify_type(self) -> pulumi.Output[_builtins.str]:
         """
         The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
         """
@@ -727,7 +727,7 @@ class PrometheusAlertRule(pulumi.CustomResource):
     @pulumi.getter(name="prometheusAlertRuleId")
     def prometheus_alert_rule_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The first ID of the resource.
+        (Int) The first ID of the resource.
         """
         return pulumi.get(self, "prometheus_alert_rule_id")
 
@@ -743,7 +743,7 @@ class PrometheusAlertRule(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of the resource. Valid values: `0`, `1`.
+        (Int) The status of the resource. Valid values: `0`, `1`.
         """
         return pulumi.get(self, "status")
 
@@ -751,7 +751,7 @@ class PrometheusAlertRule(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the alert rule.
+        The type of the alert rule. Supported values:
         """
         return pulumi.get(self, "type")
 

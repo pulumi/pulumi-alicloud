@@ -85,7 +85,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
     /**
      * The destination port in the access control policy.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      * 
      */
     @Import(name="destPort")
@@ -94,7 +94,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
     /**
      * @return The destination port in the access control policy.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      * 
      */
     public Optional<Output<String>> destPort() {
@@ -104,7 +104,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
     /**
      * Access control policy in the access traffic of the destination port address book name.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      * 
      */
     @Import(name="destPortGroup")
@@ -113,7 +113,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
     /**
      * @return Access control policy in the access traffic of the destination port address book name.
      * 
-     * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      * 
      */
     public Optional<Output<String>> destPortGroup() {
@@ -554,7 +554,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
         /**
          * @param destPort The destination port in the access control policy.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
          * 
          * @return builder
          * 
@@ -567,7 +567,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
         /**
          * @param destPort The destination port in the access control policy.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
          * 
          * @return builder
          * 
@@ -579,7 +579,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
         /**
          * @param destPortGroup Access control policy in the access traffic of the destination port address book name.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
          * 
          * @return builder
          * 
@@ -592,7 +592,7 @@ public final class FirewallVpcFirewallControlPolicyArgs extends com.pulumi.resou
         /**
          * @param destPortGroup Access control policy in the access traffic of the destination port address book name.
          * 
-         * -&gt;**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+         * &gt; **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
          * 
          * @return builder
          * 

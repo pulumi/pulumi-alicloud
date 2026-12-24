@@ -35,14 +35,14 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+     * The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
      * 
      */
     @Import(name="diskIds")
     private @Nullable Output<List<String>> diskIds;
 
     /**
-     * @return The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+     * @return The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
      * 
      */
     public Optional<Output<List<String>>> diskIds() {
@@ -50,14 +50,14 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+     * The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
      * 
      */
     @Import(name="excludeDiskIds")
     private @Nullable Output<List<String>> excludeDiskIds;
 
     /**
-     * @return The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+     * @return The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
      * 
      */
     public Optional<Output<List<String>>> excludeDiskIds() {
@@ -208,7 +208,7 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskIds The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+         * @param diskIds The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskIds The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+         * @param diskIds The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskIds The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+         * @param diskIds The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `excludeDiskId`.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param excludeDiskIds The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+         * @param excludeDiskIds The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param excludeDiskIds The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+         * @param excludeDiskIds The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class EcsSnapshotGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param excludeDiskIds The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+         * @param excludeDiskIds The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `diskId`.
          * 
          * @return builder
          * 

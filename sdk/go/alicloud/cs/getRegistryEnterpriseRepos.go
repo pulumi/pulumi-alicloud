@@ -108,15 +108,15 @@ type GetRegistryEnterpriseReposResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the Container Registry instance to which the Repository belongs.
+	// (String) The ID of the Container Registry instance to which the Repository belongs.
 	InstanceId string  `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of Repository names.
+	// (List) A list of Repository names.
 	Names []string `pulumi:"names"`
-	// The name of the namespace to which the Repository belongs.
+	// (String) The name of the namespace to which the Repository belongs.
 	Namespace  *string `pulumi:"namespace"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Repositories. Each element contains the following attributes:
+	// A list of Repositories.
 	Repos []GetRegistryEnterpriseReposRepo `pulumi:"repos"`
 }
 
@@ -173,7 +173,7 @@ func (o GetRegistryEnterpriseReposResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseReposResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the Container Registry instance to which the Repository belongs.
+// (String) The ID of the Container Registry instance to which the Repository belongs.
 func (o GetRegistryEnterpriseReposResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseReposResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -182,12 +182,12 @@ func (o GetRegistryEnterpriseReposResultOutput) NameRegex() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetRegistryEnterpriseReposResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Repository names.
+// (List) A list of Repository names.
 func (o GetRegistryEnterpriseReposResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseReposResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The name of the namespace to which the Repository belongs.
+// (String) The name of the namespace to which the Repository belongs.
 func (o GetRegistryEnterpriseReposResultOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseReposResult) *string { return v.Namespace }).(pulumi.StringPtrOutput)
 }
@@ -196,7 +196,7 @@ func (o GetRegistryEnterpriseReposResultOutput) OutputFile() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetRegistryEnterpriseReposResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Repositories. Each element contains the following attributes:
+// A list of Repositories.
 func (o GetRegistryEnterpriseReposResultOutput) Repos() GetRegistryEnterpriseReposRepoArrayOutput {
 	return o.ApplyT(func(v GetRegistryEnterpriseReposResult) []GetRegistryEnterpriseReposRepo { return v.Repos }).(GetRegistryEnterpriseReposRepoArrayOutput)
 }

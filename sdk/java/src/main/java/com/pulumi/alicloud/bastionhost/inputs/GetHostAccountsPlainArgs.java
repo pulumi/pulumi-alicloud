@@ -107,14 +107,14 @@ public final class GetHostAccountsPlainArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+     * Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
      * 
      */
     @Import(name="protocolName")
     private @Nullable String protocolName;
 
     /**
-     * @return Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+     * @return Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
      * 
      */
     public Optional<String> protocolName() {
@@ -228,7 +228,7 @@ public final class GetHostAccountsPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param protocolName Specify the new hosting account of the agreement name. Valid values: USING SSH and RDP.
+         * @param protocolName Specify the new hosting account of the agreement name. Valid values: `SSH` and `RDP`.
          * 
          * @return builder
          * 

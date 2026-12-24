@@ -22,6 +22,8 @@ class NatIpArgs:
                  nat_gateway_id: pulumi.Input[_builtins.str],
                  nat_ip_cidr: pulumi.Input[_builtins.str],
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ipv4_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 ipv4_prefix_count: pulumi.Input[Optional[_builtins.int]] = None,
                  nat_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip_description: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip_name: pulumi.Input[Optional[_builtins.str]] = None):
@@ -31,6 +33,8 @@ class NatIpArgs:
         :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         :param pulumi.Input[_builtins.str] nat_ip_cidr: The CIDR block to which the NAT IP address belongs.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck the request. Valid values:
+        :param pulumi.Input[_builtins.str] ipv4_prefix: The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `nat_ip_cidr`. The prefix mask must be `/28`. When `ipv4_prefix_count` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
         :param pulumi.Input[_builtins.str] nat_ip: The NAT IP address to be created.
         :param pulumi.Input[_builtins.str] nat_ip_description: The description of the NAT IP address. The description must be `2` to `256` characters in length and start with a letter. The description cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] nat_ip_name: The name of the NAT IP address. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. The name must start with a letter and cannot start with `http://` or `https://`.
@@ -39,6 +43,10 @@ class NatIpArgs:
         pulumi.set(__self__, "nat_ip_cidr", nat_ip_cidr)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
+        if ipv4_prefix is not None:
+            pulumi.set(__self__, "ipv4_prefix", ipv4_prefix)
+        if ipv4_prefix_count is not None:
+            pulumi.set(__self__, "ipv4_prefix_count", ipv4_prefix_count)
         if nat_ip is not None:
             pulumi.set(__self__, "nat_ip", nat_ip)
         if nat_ip_description is not None:
@@ -83,6 +91,30 @@ class NatIpArgs:
         pulumi.set(self, "dry_run", value)
 
     @_builtins.property
+    @pulumi.getter(name="ipv4Prefix")
+    def ipv4_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `nat_ip_cidr`. The prefix mask must be `/28`. When `ipv4_prefix_count` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        """
+        return pulumi.get(self, "ipv4_prefix")
+
+    @ipv4_prefix.setter
+    def ipv4_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ipv4_prefix", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipv4PrefixCount")
+    def ipv4_prefix_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+        """
+        return pulumi.get(self, "ipv4_prefix_count")
+
+    @ipv4_prefix_count.setter
+    def ipv4_prefix_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "ipv4_prefix_count", value)
+
+    @_builtins.property
     @pulumi.getter(name="natIp")
     def nat_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -123,6 +155,8 @@ class NatIpArgs:
 class _NatIpState:
     def __init__(__self__, *,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ipv4_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 ipv4_prefix_count: pulumi.Input[Optional[_builtins.int]] = None,
                  nat_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -134,16 +168,22 @@ class _NatIpState:
         Input properties used for looking up and filtering NatIp resources.
 
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck the request. Valid values:
+        :param pulumi.Input[_builtins.str] ipv4_prefix: The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `nat_ip_cidr`. The prefix mask must be `/28`. When `ipv4_prefix_count` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
         :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         :param pulumi.Input[_builtins.str] nat_ip: The NAT IP address to be created.
         :param pulumi.Input[_builtins.str] nat_ip_cidr: The CIDR block to which the NAT IP address belongs.
         :param pulumi.Input[_builtins.str] nat_ip_description: The description of the NAT IP address. The description must be `2` to `256` characters in length and start with a letter. The description cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] nat_ip_id: Ihe ID of the Nat Ip.
+        :param pulumi.Input[_builtins.str] nat_ip_id: (String) Ihe ID of the Nat Ip.
         :param pulumi.Input[_builtins.str] nat_ip_name: The name of the NAT IP address. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. The name must start with a letter and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] status: The status of the NAT IP address.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the NAT IP address.
         """
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
+        if ipv4_prefix is not None:
+            pulumi.set(__self__, "ipv4_prefix", ipv4_prefix)
+        if ipv4_prefix_count is not None:
+            pulumi.set(__self__, "ipv4_prefix_count", ipv4_prefix_count)
         if nat_gateway_id is not None:
             pulumi.set(__self__, "nat_gateway_id", nat_gateway_id)
         if nat_ip is not None:
@@ -170,6 +210,30 @@ class _NatIpState:
     @dry_run.setter
     def dry_run(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "dry_run", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipv4Prefix")
+    def ipv4_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `nat_ip_cidr`. The prefix mask must be `/28`. When `ipv4_prefix_count` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        """
+        return pulumi.get(self, "ipv4_prefix")
+
+    @ipv4_prefix.setter
+    def ipv4_prefix(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "ipv4_prefix", value)
+
+    @_builtins.property
+    @pulumi.getter(name="ipv4PrefixCount")
+    def ipv4_prefix_count(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+        """
+        return pulumi.get(self, "ipv4_prefix_count")
+
+    @ipv4_prefix_count.setter
+    def ipv4_prefix_count(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "ipv4_prefix_count", value)
 
     @_builtins.property
     @pulumi.getter(name="natGatewayId")
@@ -223,7 +287,7 @@ class _NatIpState:
     @pulumi.getter(name="natIpId")
     def nat_ip_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Ihe ID of the Nat Ip.
+        (String) Ihe ID of the Nat Ip.
         """
         return pulumi.get(self, "nat_ip_id")
 
@@ -247,7 +311,7 @@ class _NatIpState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the NAT IP address.
+        (String) The status of the NAT IP address.
         """
         return pulumi.get(self, "status")
 
@@ -263,6 +327,8 @@ class NatIp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ipv4_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 ipv4_prefix_count: pulumi.Input[Optional[_builtins.int]] = None,
                  nat_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -277,6 +343,8 @@ class NatIp(pulumi.CustomResource):
         For information about Nat Gateway Nat Ip and how to use it, see [What is Nat Ip](https://www.alibabacloud.com/help/en/nat-gateway/developer-reference/api-vpc-2016-04-28-createnatip-natgws).
 
         > **NOTE:** Available since v1.136.0.
+
+        > **NOTE:** `ipv4_prefix` and `ipv4_prefix_count` require a reserved CIDR block on the vSwitch, which can be created with `vpc.VswitchCidrReservation`. Destroying a resource created with a prefix releases the whole `/28` prefix block (16 NAT IP addresses).
 
         ## Example Usage
 
@@ -330,6 +398,8 @@ class NatIp(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck the request. Valid values:
+        :param pulumi.Input[_builtins.str] ipv4_prefix: The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `nat_ip_cidr`. The prefix mask must be `/28`. When `ipv4_prefix_count` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
         :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         :param pulumi.Input[_builtins.str] nat_ip: The NAT IP address to be created.
         :param pulumi.Input[_builtins.str] nat_ip_cidr: The CIDR block to which the NAT IP address belongs.
@@ -350,6 +420,8 @@ class NatIp(pulumi.CustomResource):
         For information about Nat Gateway Nat Ip and how to use it, see [What is Nat Ip](https://www.alibabacloud.com/help/en/nat-gateway/developer-reference/api-vpc-2016-04-28-createnatip-natgws).
 
         > **NOTE:** Available since v1.136.0.
+
+        > **NOTE:** `ipv4_prefix` and `ipv4_prefix_count` require a reserved CIDR block on the vSwitch, which can be created with `vpc.VswitchCidrReservation`. Destroying a resource created with a prefix releases the whole `/28` prefix block (16 NAT IP addresses).
 
         ## Example Usage
 
@@ -416,6 +488,8 @@ class NatIp(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 ipv4_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+                 ipv4_prefix_count: pulumi.Input[Optional[_builtins.int]] = None,
                  nat_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  nat_ip_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -431,6 +505,8 @@ class NatIp(pulumi.CustomResource):
             __props__ = NatIpArgs.__new__(NatIpArgs)
 
             __props__.__dict__["dry_run"] = dry_run
+            __props__.__dict__["ipv4_prefix"] = ipv4_prefix
+            __props__.__dict__["ipv4_prefix_count"] = ipv4_prefix_count
             if nat_gateway_id is None and not opts.urn:
                 raise TypeError("Missing required property 'nat_gateway_id'")
             __props__.__dict__["nat_gateway_id"] = nat_gateway_id
@@ -453,6 +529,8 @@ class NatIp(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            ipv4_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+            ipv4_prefix_count: pulumi.Input[Optional[_builtins.int]] = None,
             nat_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
             nat_ip: pulumi.Input[Optional[_builtins.str]] = None,
             nat_ip_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -468,19 +546,23 @@ class NatIp(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only precheck the request. Valid values:
+        :param pulumi.Input[_builtins.str] ipv4_prefix: The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `nat_ip_cidr`. The prefix mask must be `/28`. When `ipv4_prefix_count` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        :param pulumi.Input[_builtins.int] ipv4_prefix_count: The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
         :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         :param pulumi.Input[_builtins.str] nat_ip: The NAT IP address to be created.
         :param pulumi.Input[_builtins.str] nat_ip_cidr: The CIDR block to which the NAT IP address belongs.
         :param pulumi.Input[_builtins.str] nat_ip_description: The description of the NAT IP address. The description must be `2` to `256` characters in length and start with a letter. The description cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] nat_ip_id: Ihe ID of the Nat Ip.
+        :param pulumi.Input[_builtins.str] nat_ip_id: (String) Ihe ID of the Nat Ip.
         :param pulumi.Input[_builtins.str] nat_ip_name: The name of the NAT IP address. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter. The name must start with a letter and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] status: The status of the NAT IP address.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the NAT IP address.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _NatIpState.__new__(_NatIpState)
 
         __props__.__dict__["dry_run"] = dry_run
+        __props__.__dict__["ipv4_prefix"] = ipv4_prefix
+        __props__.__dict__["ipv4_prefix_count"] = ipv4_prefix_count
         __props__.__dict__["nat_gateway_id"] = nat_gateway_id
         __props__.__dict__["nat_ip"] = nat_ip
         __props__.__dict__["nat_ip_cidr"] = nat_ip_cidr
@@ -494,6 +576,8 @@ class NatIp(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            ipv4_prefix: pulumi.Input[Optional[_builtins.str]] = None,
+            ipv4_prefix_count: pulumi.Input[Optional[_builtins.int]] = None,
             nat_gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
             nat_ip: pulumi.Input[Optional[_builtins.str]] = None,
             nat_ip_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -503,6 +587,8 @@ class NatIp(pulumi.CustomResource):
             status: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["dryRun"] = dry_run
+        __props__["ipv4Prefix"] = ipv4_prefix
+        __props__["ipv4PrefixCount"] = ipv4_prefix_count
         __props__["natGatewayId"] = nat_gateway_id
         __props__["natIp"] = nat_ip
         __props__["natIpCidr"] = nat_ip_cidr
@@ -519,6 +605,22 @@ class NatIp(pulumi.CustomResource):
         Specifies whether to only precheck the request. Valid values:
         """
         return pulumi.get(self, "dry_run")
+
+    @_builtins.property
+    @pulumi.getter(name="ipv4Prefix")
+    def ipv4_prefix(self) -> pulumi.Output[_builtins.str]:
+        """
+        The IP prefix CIDR block to be created. The CIDR block must be located in the reserved CIDR block of the vSwitch to which the NAT gateway belongs, and the reserved CIDR block cannot be occupied. The CIDR block must also be contained in `nat_ip_cidr`. The prefix mask must be `/28`. When `ipv4_prefix_count` is specified, the prefix is automatically allocated and returned by the API. This parameter is used during resource creation and, when present, is also sent during deletion as the prefix release selector. It cannot be modified.
+        """
+        return pulumi.get(self, "ipv4_prefix")
+
+    @_builtins.property
+    @pulumi.getter(name="ipv4PrefixCount")
+    def ipv4_prefix_count(self) -> pulumi.Output[Optional[_builtins.int]]:
+        """
+        The number of IP prefixes to be automatically allocated. The IP prefixes are randomly allocated from the unallocated reserved CIDR blocks of the vSwitch to which the NAT gateway belongs. Valid values: `1`. Although the API accepts `1` to `10`, each `vpc.NatIp` resource owns one prefix and one NAT IP identity; values greater than `1` would leave additional NAT IP addresses unmanaged, so they are rejected during plan. Use one `vpc.NatIp` per prefix when more than one prefix is required. This parameter is only used during resource creation and is not returned by the API.
+        """
+        return pulumi.get(self, "ipv4_prefix_count")
 
     @_builtins.property
     @pulumi.getter(name="natGatewayId")
@@ -556,7 +658,7 @@ class NatIp(pulumi.CustomResource):
     @pulumi.getter(name="natIpId")
     def nat_ip_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Ihe ID of the Nat Ip.
+        (String) Ihe ID of the Nat Ip.
         """
         return pulumi.get(self, "nat_ip_id")
 
@@ -572,7 +674,7 @@ class NatIp(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the NAT IP address.
+        (String) The status of the NAT IP address.
         """
         return pulumi.get(self, "status")
 

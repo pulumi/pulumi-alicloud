@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetApplicationScalingRulesRuleScalingRuleMetric {
     /**
-     * @return The maximum number of instances.
+     * @return (Int) The maximum number of instances.
      * 
      */
     private Integer maxReplicas;
@@ -31,7 +31,7 @@ public final class GetApplicationScalingRulesRuleScalingRuleMetric {
      */
     private List<GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatus> metricsStatuses;
     /**
-     * @return The minimum number of instances.
+     * @return (Int) The minimum number of instances.
      * 
      */
     private Integer minReplicas;
@@ -48,7 +48,7 @@ public final class GetApplicationScalingRulesRuleScalingRuleMetric {
 
     private GetApplicationScalingRulesRuleScalingRuleMetric() {}
     /**
-     * @return The maximum number of instances.
+     * @return (Int) The maximum number of instances.
      * 
      */
     public Integer maxReplicas() {
@@ -69,7 +69,7 @@ public final class GetApplicationScalingRulesRuleScalingRuleMetric {
         return this.metricsStatuses;
     }
     /**
-     * @return The minimum number of instances.
+     * @return (Int) The minimum number of instances.
      * 
      */
     public Integer minReplicas() {

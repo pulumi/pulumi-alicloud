@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string HoneypotId;
         /// <summary>
-        /// The image ID of the honeypot.
+        /// (String) The image ID of the honeypot.
         /// </summary>
         public readonly string HoneypotImageId;
         /// <summary>
-        /// Honeypot mirror name.
+        /// (String) Honeypot mirror name.
         /// </summary>
         public readonly string HoneypotImageName;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string HoneypotName;
         /// <summary>
-        /// Honeypot ID. The value is the same as `HoneypotId`.
+        /// (String) Honeypot ID. The value is the same as `HoneypotId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// </summary>
         public readonly string NodeId;
         /// <summary>
-        /// The custom parameter ID of honeypot.
+        /// (String) The custom parameter ID of honeypot.
         /// </summary>
         public readonly string PresetId;
         /// <summary>
-        /// Honeypot status.
+        /// (List) Honeypot status.
         /// </summary>
         public readonly ImmutableArray<string> States;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string Status;
 

@@ -48,7 +48,7 @@ class GetIpv6CidrBlocksResult:
     @pulumi.getter
     def blocks(self) -> Sequence['outputs.GetIpv6CidrBlocksBlockResult']:
         """
-        A list of Ipv6 Cidr Block Entries. Each element contains the following attributes:
+        A list of Ipv6 Cidr Block Entries.
         """
         return pulumi.get(self, "blocks")
 
@@ -64,7 +64,7 @@ class GetIpv6CidrBlocksResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Ipv6 Cidr Block IDs.
+        (List) A list of Ipv6 Cidr Block IDs.
         """
         return pulumi.get(self, "ids")
 

@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the server load balancer attachments of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -42,6 +44,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the server load balancer attachments of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -69,6 +73,8 @@ namespace Pulumi.AliCloud.Slb
 
         /// <summary>
         /// This data source provides the server load balancer attachments of the current Alibaba Cloud user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
         /// 
         /// ## Example Usage
         /// 
@@ -173,7 +179,7 @@ namespace Pulumi.AliCloud.Slb
         public readonly string LoadBalancerId;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of SLB attachments. Each element contains the following attributes:
+        /// A list of SLB attachments.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAttachmentsSlbAttachmentResult> SlbAttachments;
 

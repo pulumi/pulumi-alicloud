@@ -14,27 +14,27 @@ import java.util.Objects;
 @CustomType
 public final class GetDbInstancesInstance {
     /**
-     * @return Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
+     * @return (String) Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
      * 
      */
     private String connectionString;
     /**
-     * @return Creation time, which follows the format of `YYYY-MM-DD &#39;T&#39;hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
+     * @return (String) Creation time, which follows the format of `YYYY-MM-DD &#39;T&#39;hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
      * 
      */
     private String createTime;
     /**
-     * @return The current kernel image version.
+     * @return (String) The current kernel image version.
      * 
      */
     private String currentMinorVersion;
     /**
-     * @return The category of the db instance.
+     * @return (String) The category of the db instance.
      * 
      */
     private String dbInstanceCategory;
     /**
-     * @return For example, instances can be grouped according to Cpu core count.
+     * @return (String) For example, instances can be grouped according to Cpu core count.
      * 
      */
     private String dbInstanceCpu;
@@ -44,172 +44,172 @@ public final class GetDbInstancesInstance {
      */
     private String dbInstanceDescription;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String dbInstanceId;
     /**
-     * @return IP ADDRESS whitelist for the instance group list.
+     * @return IP ADDRESS whitelist for the instance group list. See `dbInstanceIpArray` below.
      * 
      */
     private List<GetDbInstancesInstanceDbInstanceIpArray> dbInstanceIpArrays;
     /**
-     * @return Instance memory, which is measured in MB.
+     * @return (String) Instance memory, which is measured in MB.
      * 
      */
     private String dbInstanceMemory;
     /**
-     * @return The network type of the db instance.
+     * @return (String) The network type of the db instance.
      * 
      */
     private String dbInstanceNetworkType;
     /**
-     * @return Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
+     * @return (String) Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
      * 
      */
     private String dbInstanceStorageType;
     /**
-     * @return The type of the db instance.
+     * @return (String) The type of the db instance.
      * 
      */
     private String dbInstanceType;
     /**
-     * @return The class of the db node.
+     * @return (String) The class of the db node.
      * 
      */
     private String dbNodeClass;
     /**
-     * @return The count of the db node.
+     * @return (String) The count of the db node.
      * 
      */
     private String dbNodeCount;
     /**
-     * @return Instance storage space, which is measured in GB.
+     * @return (String) Instance storage space, which is measured in GB.
      * 
      */
     private String dbNodeStorage;
     /**
-     * @return Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
+     * @return (String) Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
      * 
      */
     private String dbVersion;
     /**
-     * @return The instance after it expires time for subscription instance.
+     * @return (String) The instance after it expires time for subscription instance.
      * 
      */
     private String expireTime;
     /**
-     * @return The expire status of the db instance.
+     * @return (String) The expire status of the db instance.
      * 
      */
     private String expired;
     /**
-     * @return The ID of the Db Instance.
+     * @return (String) The ID of the Db Instance.
      * 
      */
     private String id;
     /**
-     * @return The latest kernel image version.
+     * @return (String) The latest kernel image version.
      * 
      */
     private String latestMinorVersion;
     /**
-     * @return Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
+     * @return (String) Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
      * 
      */
     private String lockMode;
     /**
-     * @return An instance is locked the reason.
+     * @return (String) An instance is locked the reason.
      * 
      */
     private String lockReason;
     /**
-     * @return Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
+     * @return (String) Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
      * 
      */
     private String maintainTime;
     /**
-     * @return The master instance ID of the db instance.
+     * @return (String) The master instance ID of the db instance.
      * 
      */
     private String masterDbInstanceId;
     /**
-     * @return The paymen type of the resource.
+     * @return (String) The paymen type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return Application Port.
+     * @return (Int) Application Port.
      * 
      */
     private Integer port;
     /**
-     * @return The public connection string ID of the resource.
+     * @return (String) The public connection string ID of the resource.
      * 
      */
     private String publicConnectionString;
     /**
-     * @return The public port ID of the resource.
+     * @return (Int) The public port ID of the resource.
      * 
      */
     private Integer publicPort;
     /**
-     * @return The array of the readonly db instances.
+     * @return (List) The array of the readonly db instances.
      * 
      */
     private List<String> readOnlyDbInstanceIds;
     /**
-     * @return Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * @return Instance status. Value range: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`. Valid values: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
      * 
      */
     private String status;
     /**
-     * @return The vpc id of the db instance.
+     * @return (String) The vpc id of the db instance.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID of the resource.
+     * @return (String) The zone ID of the resource.
      * 
      */
     private String zoneId;
 
     private GetDbInstancesInstance() {}
     /**
-     * @return Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
+     * @return (String) Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return Creation time, which follows the format of `YYYY-MM-DD &#39;T&#39;hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
+     * @return (String) Creation time, which follows the format of `YYYY-MM-DD &#39;T&#39;hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The current kernel image version.
+     * @return (String) The current kernel image version.
      * 
      */
     public String currentMinorVersion() {
         return this.currentMinorVersion;
     }
     /**
-     * @return The category of the db instance.
+     * @return (String) The category of the db instance.
      * 
      */
     public String dbInstanceCategory() {
         return this.dbInstanceCategory;
     }
     /**
-     * @return For example, instances can be grouped according to Cpu core count.
+     * @return (String) For example, instances can be grouped according to Cpu core count.
      * 
      */
     public String dbInstanceCpu() {
@@ -223,189 +223,189 @@ public final class GetDbInstancesInstance {
         return this.dbInstanceDescription;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }
     /**
-     * @return IP ADDRESS whitelist for the instance group list.
+     * @return IP ADDRESS whitelist for the instance group list. See `dbInstanceIpArray` below.
      * 
      */
     public List<GetDbInstancesInstanceDbInstanceIpArray> dbInstanceIpArrays() {
         return this.dbInstanceIpArrays;
     }
     /**
-     * @return Instance memory, which is measured in MB.
+     * @return (String) Instance memory, which is measured in MB.
      * 
      */
     public String dbInstanceMemory() {
         return this.dbInstanceMemory;
     }
     /**
-     * @return The network type of the db instance.
+     * @return (String) The network type of the db instance.
      * 
      */
     public String dbInstanceNetworkType() {
         return this.dbInstanceNetworkType;
     }
     /**
-     * @return Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
+     * @return (String) Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
      * 
      */
     public String dbInstanceStorageType() {
         return this.dbInstanceStorageType;
     }
     /**
-     * @return The type of the db instance.
+     * @return (String) The type of the db instance.
      * 
      */
     public String dbInstanceType() {
         return this.dbInstanceType;
     }
     /**
-     * @return The class of the db node.
+     * @return (String) The class of the db node.
      * 
      */
     public String dbNodeClass() {
         return this.dbNodeClass;
     }
     /**
-     * @return The count of the db node.
+     * @return (String) The count of the db node.
      * 
      */
     public String dbNodeCount() {
         return this.dbNodeCount;
     }
     /**
-     * @return Instance storage space, which is measured in GB.
+     * @return (String) Instance storage space, which is measured in GB.
      * 
      */
     public String dbNodeStorage() {
         return this.dbNodeStorage;
     }
     /**
-     * @return Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
+     * @return (String) Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
      * 
      */
     public String dbVersion() {
         return this.dbVersion;
     }
     /**
-     * @return The instance after it expires time for subscription instance.
+     * @return (String) The instance after it expires time for subscription instance.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The expire status of the db instance.
+     * @return (String) The expire status of the db instance.
      * 
      */
     public String expired() {
         return this.expired;
     }
     /**
-     * @return The ID of the Db Instance.
+     * @return (String) The ID of the Db Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The latest kernel image version.
+     * @return (String) The latest kernel image version.
      * 
      */
     public String latestMinorVersion() {
         return this.latestMinorVersion;
     }
     /**
-     * @return Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
+     * @return (String) Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
      * 
      */
     public String lockMode() {
         return this.lockMode;
     }
     /**
-     * @return An instance is locked the reason.
+     * @return (String) An instance is locked the reason.
      * 
      */
     public String lockReason() {
         return this.lockReason;
     }
     /**
-     * @return Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
+     * @return (String) Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
      * 
      */
     public String maintainTime() {
         return this.maintainTime;
     }
     /**
-     * @return The master instance ID of the db instance.
+     * @return (String) The master instance ID of the db instance.
      * 
      */
     public String masterDbInstanceId() {
         return this.masterDbInstanceId;
     }
     /**
-     * @return The paymen type of the resource.
+     * @return (String) The paymen type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Application Port.
+     * @return (Int) Application Port.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The public connection string ID of the resource.
+     * @return (String) The public connection string ID of the resource.
      * 
      */
     public String publicConnectionString() {
         return this.publicConnectionString;
     }
     /**
-     * @return The public port ID of the resource.
+     * @return (Int) The public port ID of the resource.
      * 
      */
     public Integer publicPort() {
         return this.publicPort;
     }
     /**
-     * @return The array of the readonly db instances.
+     * @return (List) The array of the readonly db instances.
      * 
      */
     public List<String> readOnlyDbInstanceIds() {
         return this.readOnlyDbInstanceIds;
     }
     /**
-     * @return Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * @return Instance status. Value range: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`. Valid values: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The vpc id of the db instance.
+     * @return (String) The vpc id of the db instance.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID of the resource.
+     * @return (String) The zone ID of the resource.
      * 
      */
     public String zoneId() {

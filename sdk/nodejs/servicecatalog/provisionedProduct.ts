@@ -22,7 +22,7 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const config = new pulumi.Config();
- * const name = config.get("name") || "tf-testAccServiceCatalogProvisionedProduct";
+ * const name = config.get("name") || "tf-accServiceCatalogProvisionedProduct";
  * const _default = new alicloud.servicecatalog.ProvisionedProduct("default", {
  *     provisionedProductName: name,
  *     stackRegionId: "cn-hangzhou",
@@ -89,19 +89,19 @@ export class ProvisionedProduct extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the product instance
+     * (String) The creation time of the product instance
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The ID of the last instance operation task
+     * (String) The ID of the last instance operation task
      */
     declare public /*out*/ readonly lastProvisioningTaskId: pulumi.Output<string>;
     /**
-     * The ID of the last successful instance operation task
+     * (String) The ID of the last successful instance operation task
      */
     declare public /*out*/ readonly lastSuccessfulProvisioningTaskId: pulumi.Output<string>;
     /**
-     * The ID of the last task
+     * (String) The ID of the last task
      */
     declare public /*out*/ readonly lastTaskId: pulumi.Output<string>;
     /**
@@ -109,15 +109,15 @@ export class ProvisionedProduct extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly outputs: pulumi.Output<outputs.servicecatalog.ProvisionedProductOutput[]>;
     /**
-     * The RAM entity ID of the owner
+     * (String) The RAM entity ID of the owner
      */
     declare public /*out*/ readonly ownerPrincipalId: pulumi.Output<string>;
     /**
-     * The RAM entity type of the owner
+     * (String) The RAM entity type of the owner
      */
     declare public /*out*/ readonly ownerPrincipalType: pulumi.Output<string>;
     /**
-     * Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+     * Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
      */
     declare public readonly parameters: pulumi.Output<outputs.servicecatalog.ProvisionedProductParameter[] | undefined>;
     /**
@@ -129,7 +129,7 @@ export class ProvisionedProduct extends pulumi.CustomResource {
      */
     declare public readonly productId: pulumi.Output<string>;
     /**
-     * The name of the product
+     * (String) The name of the product
      */
     declare public /*out*/ readonly productName: pulumi.Output<string>;
     /**
@@ -137,11 +137,11 @@ export class ProvisionedProduct extends pulumi.CustomResource {
      */
     declare public readonly productVersionId: pulumi.Output<string>;
     /**
-     * The name of the product version
+     * (String) The name of the product version
      */
     declare public /*out*/ readonly productVersionName: pulumi.Output<string>;
     /**
-     * The ARN of the product instance
+     * (String) The ARN of the product instance
      */
     declare public /*out*/ readonly provisionedProductArn: pulumi.Output<string>;
     /**
@@ -153,11 +153,11 @@ export class ProvisionedProduct extends pulumi.CustomResource {
      */
     declare public readonly provisionedProductName: pulumi.Output<string>;
     /**
-     * Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
      */
     declare public /*out*/ readonly provisionedProductType: pulumi.Output<string>;
     /**
-     * The ID of the ROS stack
+     * (String) The ID of the ROS stack
      */
     declare public /*out*/ readonly stackId: pulumi.Output<string>;
     /**
@@ -165,11 +165,11 @@ export class ProvisionedProduct extends pulumi.CustomResource {
      */
     declare public readonly stackRegionId: pulumi.Output<string>;
     /**
-     * Instance status
+     * (String) Instance status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The status message of the product instance
+     * (String) The status message of the product instance
      */
     declare public /*out*/ readonly statusMessage: pulumi.Output<string>;
     /**
@@ -259,19 +259,19 @@ export class ProvisionedProduct extends pulumi.CustomResource {
  */
 export interface ProvisionedProductState {
     /**
-     * The creation time of the product instance
+     * (String) The creation time of the product instance
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the last instance operation task
+     * (String) The ID of the last instance operation task
      */
     lastProvisioningTaskId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the last successful instance operation task
+     * (String) The ID of the last successful instance operation task
      */
     lastSuccessfulProvisioningTaskId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the last task
+     * (String) The ID of the last task
      */
     lastTaskId?: pulumi.Input<string | undefined>;
     /**
@@ -279,15 +279,15 @@ export interface ProvisionedProductState {
      */
     outputs?: pulumi.Input<pulumi.Input<inputs.servicecatalog.ProvisionedProductOutput>[] | undefined>;
     /**
-     * The RAM entity ID of the owner
+     * (String) The RAM entity ID of the owner
      */
     ownerPrincipalId?: pulumi.Input<string | undefined>;
     /**
-     * The RAM entity type of the owner
+     * (String) The RAM entity type of the owner
      */
     ownerPrincipalType?: pulumi.Input<string | undefined>;
     /**
-     * Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+     * Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.servicecatalog.ProvisionedProductParameter>[] | undefined>;
     /**
@@ -299,7 +299,7 @@ export interface ProvisionedProductState {
      */
     productId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the product
+     * (String) The name of the product
      */
     productName?: pulumi.Input<string | undefined>;
     /**
@@ -307,11 +307,11 @@ export interface ProvisionedProductState {
      */
     productVersionId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the product version
+     * (String) The name of the product version
      */
     productVersionName?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the product instance
+     * (String) The ARN of the product instance
      */
     provisionedProductArn?: pulumi.Input<string | undefined>;
     /**
@@ -323,11 +323,11 @@ export interface ProvisionedProductState {
      */
     provisionedProductName?: pulumi.Input<string | undefined>;
     /**
-     * Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
+     * (String) Instance type.The value is RosStack, which indicates the stack of Alibaba Cloud resource orchestration service (ROS).
      */
     provisionedProductType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the ROS stack
+     * (String) The ID of the ROS stack
      */
     stackId?: pulumi.Input<string | undefined>;
     /**
@@ -335,11 +335,11 @@ export interface ProvisionedProductState {
      */
     stackRegionId?: pulumi.Input<string | undefined>;
     /**
-     * Instance status
+     * (String) Instance status
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The status message of the product instance
+     * (String) The status message of the product instance
      */
     statusMessage?: pulumi.Input<string | undefined>;
     /**
@@ -353,7 +353,7 @@ export interface ProvisionedProductState {
  */
 export interface ProvisionedProductArgs {
     /**
-     * Template parameters entered by the user.The maximum value of N is 200.See the following `Block Parameters`.
+     * Template parameters entered by the user.The maximum value of N is 200.See `parameters` below.
      */
     parameters?: pulumi.Input<pulumi.Input<inputs.servicecatalog.ProvisionedProductParameter>[] | undefined>;
     /**

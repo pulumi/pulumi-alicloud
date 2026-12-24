@@ -75,7 +75,7 @@ export interface GetDomainsArgs {
  */
 export interface GetDomainsResult {
     /**
-     * A list of Domain Entries. Each element contains the following attributes:
+     * A list of Domain Entries.
      */
     readonly domains: outputs.apig.GetDomainsDomain[];
     readonly enableDetails?: boolean;
@@ -84,17 +84,17 @@ export interface GetDomainsResult {
      */
     readonly id: string;
     /**
-     * A list of Domain IDs.
+     * (List) A list of Domain IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Domains.
+     * (List) A list of name of Domains.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
 }

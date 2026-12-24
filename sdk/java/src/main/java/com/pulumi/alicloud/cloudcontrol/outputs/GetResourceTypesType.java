@@ -3,7 +3,7 @@
 
 package com.pulumi.alicloud.cloudcontrol.outputs;
 
-import com.pulumi.alicloud.cloudcontrol.outputs.GetResourceTypesTypeHandlers;
+import com.pulumi.alicloud.cloudcontrol.outputs.GetResourceTypesTypeHandler;
 import com.pulumi.alicloud.cloudcontrol.outputs.GetResourceTypesTypeInfo;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -14,27 +14,27 @@ import java.util.Objects;
 @CustomType
 public final class GetResourceTypesType {
     /**
-     * @return Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+     * @return (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
      * 
      */
     private List<String> createOnlyProperties;
     /**
-     * @return Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+     * @return (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
      * 
      */
     private List<String> deleteOnlyProperties;
     /**
-     * @return A collection of attributes that can be used as the filter parameter during the list operation.
+     * @return (List) A collection of attributes that can be used as the filter parameter during the list operation.
      * 
      */
     private List<String> filterProperties;
     /**
-     * @return Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+     * @return (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
      * 
      */
     private List<String> getOnlyProperties;
     /**
-     * @return The collection of properties returned by the query.
+     * @return (List) The collection of properties returned by the query.
      * 
      */
     private List<String> getResponseProperties;
@@ -42,9 +42,9 @@ public final class GetResourceTypesType {
      * @return Supported resource operation information (including RAM permissions).
      * 
      */
-    private GetResourceTypesTypeHandlers handlers;
+    private List<GetResourceTypesTypeHandler> handlers;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -54,17 +54,17 @@ public final class GetResourceTypesType {
      */
     private List<GetResourceTypesTypeInfo> infos;
     /**
-     * @return Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+     * @return (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
      * 
      */
     private List<String> listOnlyProperties;
     /**
-     * @return Enumerates the returned property collection.
+     * @return (List) Enumerates the returned property collection.
      * 
      */
     private List<String> listResponseProperties;
     /**
-     * @return Resource ID
+     * @return (String) Resource ID
      * 
      */
     private String primaryIdentifier;
@@ -74,77 +74,77 @@ public final class GetResourceTypesType {
      */
     private String product;
     /**
-     * @return Resource attribute definition, where key is the attribute name and value is the attribute details.
+     * @return (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
      * 
      */
     private String properties;
     /**
-     * @return A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+     * @return (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
      * 
      */
     private List<String> publicProperties;
     /**
-     * @return A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+     * @return (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
      * 
      */
     private List<String> readOnlyProperties;
     /**
-     * @return Resource creation required parameter collection.
+     * @return (List) Resource creation required parameter collection.
      * 
      */
     private List<String> requireds;
     /**
-     * @return The resource type.
+     * @return (String) The resource type.
      * 
      */
     private String resourceType;
     /**
-     * @return A collection of sensitive attributes, such as passwords.
+     * @return (List) A collection of sensitive attributes, such as passwords.
      * 
      */
     private List<String> sensitiveInfoProperties;
     /**
-     * @return Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+     * @return (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
      * 
      */
     private List<String> updateOnlyProperties;
     /**
-     * @return A collection of properties that can be modified.
+     * @return (List) A collection of properties that can be modified.
      * 
      */
     private List<String> updateTypeProperties;
 
     private GetResourceTypesType() {}
     /**
-     * @return Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+     * @return (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
      * 
      */
     public List<String> createOnlyProperties() {
         return this.createOnlyProperties;
     }
     /**
-     * @return Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+     * @return (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
      * 
      */
     public List<String> deleteOnlyProperties() {
         return this.deleteOnlyProperties;
     }
     /**
-     * @return A collection of attributes that can be used as the filter parameter during the list operation.
+     * @return (List) A collection of attributes that can be used as the filter parameter during the list operation.
      * 
      */
     public List<String> filterProperties() {
         return this.filterProperties;
     }
     /**
-     * @return Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+     * @return (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
      * 
      */
     public List<String> getOnlyProperties() {
         return this.getOnlyProperties;
     }
     /**
-     * @return The collection of properties returned by the query.
+     * @return (List) The collection of properties returned by the query.
      * 
      */
     public List<String> getResponseProperties() {
@@ -154,11 +154,11 @@ public final class GetResourceTypesType {
      * @return Supported resource operation information (including RAM permissions).
      * 
      */
-    public GetResourceTypesTypeHandlers handlers() {
+    public List<GetResourceTypesTypeHandler> handlers() {
         return this.handlers;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -172,21 +172,21 @@ public final class GetResourceTypesType {
         return this.infos;
     }
     /**
-     * @return Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+     * @return (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
      * 
      */
     public List<String> listOnlyProperties() {
         return this.listOnlyProperties;
     }
     /**
-     * @return Enumerates the returned property collection.
+     * @return (List) Enumerates the returned property collection.
      * 
      */
     public List<String> listResponseProperties() {
         return this.listResponseProperties;
     }
     /**
-     * @return Resource ID
+     * @return (String) Resource ID
      * 
      */
     public String primaryIdentifier() {
@@ -200,56 +200,56 @@ public final class GetResourceTypesType {
         return this.product;
     }
     /**
-     * @return Resource attribute definition, where key is the attribute name and value is the attribute details.
+     * @return (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
      * 
      */
     public String properties() {
         return this.properties;
     }
     /**
-     * @return A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+     * @return (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
      * 
      */
     public List<String> publicProperties() {
         return this.publicProperties;
     }
     /**
-     * @return A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+     * @return (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
      * 
      */
     public List<String> readOnlyProperties() {
         return this.readOnlyProperties;
     }
     /**
-     * @return Resource creation required parameter collection.
+     * @return (List) Resource creation required parameter collection.
      * 
      */
     public List<String> requireds() {
         return this.requireds;
     }
     /**
-     * @return The resource type.
+     * @return (String) The resource type.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return A collection of sensitive attributes, such as passwords.
+     * @return (List) A collection of sensitive attributes, such as passwords.
      * 
      */
     public List<String> sensitiveInfoProperties() {
         return this.sensitiveInfoProperties;
     }
     /**
-     * @return Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+     * @return (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
      * 
      */
     public List<String> updateOnlyProperties() {
         return this.updateOnlyProperties;
     }
     /**
-     * @return A collection of properties that can be modified.
+     * @return (List) A collection of properties that can be modified.
      * 
      */
     public List<String> updateTypeProperties() {
@@ -270,7 +270,7 @@ public final class GetResourceTypesType {
         private List<String> filterProperties;
         private List<String> getOnlyProperties;
         private List<String> getResponseProperties;
-        private GetResourceTypesTypeHandlers handlers;
+        private List<GetResourceTypesTypeHandler> handlers;
         private String id;
         private List<GetResourceTypesTypeInfo> infos;
         private List<String> listOnlyProperties;
@@ -366,12 +366,15 @@ public final class GetResourceTypesType {
             return getResponseProperties(List.of(getResponseProperties));
         }
         @CustomType.Setter
-        public Builder handlers(GetResourceTypesTypeHandlers handlers) {
+        public Builder handlers(List<GetResourceTypesTypeHandler> handlers) {
             if (handlers == null) {
               throw new MissingRequiredPropertyException("GetResourceTypesType", "handlers");
             }
             this.handlers = handlers;
             return this;
+        }
+        public Builder handlers(GetResourceTypesTypeHandler... handlers) {
+            return handlers(List.of(handlers));
         }
         @CustomType.Setter
         public Builder id(String id) {

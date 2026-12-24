@@ -3,10 +3,13 @@
 
 package com.pulumi.alicloud.ots.outputs;
 
+import com.pulumi.alicloud.ots.outputs.SearchIndexSchemaFieldSchemaSubFieldSchema;
+import com.pulumi.alicloud.ots.outputs.SearchIndexSchemaFieldSchemaVectorOptions;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -14,90 +17,154 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SearchIndexSchemaFieldSchema {
     /**
-     * @return Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+     * @return Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
      * 
      */
     private @Nullable String analyzer;
     /**
-     * @return Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enableSortAndAgg is set to true.
+     * @return Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+     * 
+     */
+    private @Nullable List<String> dateFormatLists;
+    /**
+     * @return Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
      * 
      */
     private @Nullable Boolean enableSortAndAgg;
     /**
-     * @return The name of the field that is used to sort data. only required if sorterType is FieldSort.
+     * @return The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
      * 
      */
     private String fieldName;
     /**
-     * @return Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+     * @return Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
      * 
      */
     private String fieldType;
     /**
-     * @return Specifies whether to enable indexing for the column. Type: Boolean.
+     * @return Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
      * 
      */
     private @Nullable Boolean index;
     /**
-     * @return Specifies whether the value is an array. Type: Boolean.
+     * @return Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
      * 
      */
     private @Nullable Boolean isArray;
     /**
-     * @return Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+     * @return Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+     * 
+     */
+    private @Nullable Boolean isVirtualField;
+    /**
+     * @return Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+     * 
+     */
+    private @Nullable String sourceFieldName;
+    /**
+     * @return Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
      * 
      */
     private @Nullable Boolean store;
+    /**
+     * @return The sub-fields of a top-level field whose `fieldType` is `Nested`; required in that case. Only one nesting level is supported. See `subFieldSchemas` below. Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `isArray = true`, `store = true`, a non-empty `analyzer`, `enableSortAndAgg = true` and `isVirtualField = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+     * 
+     */
+    private @Nullable List<SearchIndexSchemaFieldSchemaSubFieldSchema> subFieldSchemas;
+    /**
+     * @return The vector settings of a field whose `fieldType` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vectorOptions` below. Available since v2.4.0.
+     * 
+     */
+    private @Nullable SearchIndexSchemaFieldSchemaVectorOptions vectorOptions;
 
     private SearchIndexSchemaFieldSchema() {}
     /**
-     * @return Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+     * @return Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
      * 
      */
     public Optional<String> analyzer() {
         return Optional.ofNullable(this.analyzer);
     }
     /**
-     * @return Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enableSortAndAgg is set to true.
+     * @return Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+     * 
+     */
+    public List<String> dateFormatLists() {
+        return this.dateFormatLists == null ? List.of() : this.dateFormatLists;
+    }
+    /**
+     * @return Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
      * 
      */
     public Optional<Boolean> enableSortAndAgg() {
         return Optional.ofNullable(this.enableSortAndAgg);
     }
     /**
-     * @return The name of the field that is used to sort data. only required if sorterType is FieldSort.
+     * @return The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
      * 
      */
     public String fieldName() {
         return this.fieldName;
     }
     /**
-     * @return Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+     * @return Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
      * 
      */
     public String fieldType() {
         return this.fieldType;
     }
     /**
-     * @return Specifies whether to enable indexing for the column. Type: Boolean.
+     * @return Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
      * 
      */
     public Optional<Boolean> index() {
         return Optional.ofNullable(this.index);
     }
     /**
-     * @return Specifies whether the value is an array. Type: Boolean.
+     * @return Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
      * 
      */
     public Optional<Boolean> isArray() {
         return Optional.ofNullable(this.isArray);
     }
     /**
-     * @return Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+     * @return Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+     * 
+     */
+    public Optional<Boolean> isVirtualField() {
+        return Optional.ofNullable(this.isVirtualField);
+    }
+    /**
+     * @return Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+     * 
+     */
+    public Optional<String> sourceFieldName() {
+        return Optional.ofNullable(this.sourceFieldName);
+    }
+    /**
+     * @return Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
      * 
      */
     public Optional<Boolean> store() {
         return Optional.ofNullable(this.store);
+    }
+    /**
+     * @return The sub-fields of a top-level field whose `fieldType` is `Nested`; required in that case. Only one nesting level is supported. See `subFieldSchemas` below. Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `isArray = true`, `store = true`, a non-empty `analyzer`, `enableSortAndAgg = true` and `isVirtualField = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+     * 
+     */
+    public List<SearchIndexSchemaFieldSchemaSubFieldSchema> subFieldSchemas() {
+        return this.subFieldSchemas == null ? List.of() : this.subFieldSchemas;
+    }
+    /**
+     * @return The vector settings of a field whose `fieldType` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vectorOptions` below. Available since v2.4.0.
+     * 
+     */
+    public Optional<SearchIndexSchemaFieldSchemaVectorOptions> vectorOptions() {
+        return Optional.ofNullable(this.vectorOptions);
     }
 
     public static Builder builder() {
@@ -110,22 +177,32 @@ public final class SearchIndexSchemaFieldSchema {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable String analyzer;
+        private @Nullable List<String> dateFormatLists;
         private @Nullable Boolean enableSortAndAgg;
         private String fieldName;
         private String fieldType;
         private @Nullable Boolean index;
         private @Nullable Boolean isArray;
+        private @Nullable Boolean isVirtualField;
+        private @Nullable String sourceFieldName;
         private @Nullable Boolean store;
+        private @Nullable List<SearchIndexSchemaFieldSchemaSubFieldSchema> subFieldSchemas;
+        private @Nullable SearchIndexSchemaFieldSchemaVectorOptions vectorOptions;
         public Builder() {}
         public Builder(SearchIndexSchemaFieldSchema defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.analyzer = defaults.analyzer;
+    	      this.dateFormatLists = defaults.dateFormatLists;
     	      this.enableSortAndAgg = defaults.enableSortAndAgg;
     	      this.fieldName = defaults.fieldName;
     	      this.fieldType = defaults.fieldType;
     	      this.index = defaults.index;
     	      this.isArray = defaults.isArray;
+    	      this.isVirtualField = defaults.isVirtualField;
+    	      this.sourceFieldName = defaults.sourceFieldName;
     	      this.store = defaults.store;
+    	      this.subFieldSchemas = defaults.subFieldSchemas;
+    	      this.vectorOptions = defaults.vectorOptions;
         }
 
         @CustomType.Setter
@@ -133,6 +210,15 @@ public final class SearchIndexSchemaFieldSchema {
 
             this.analyzer = analyzer;
             return this;
+        }
+        @CustomType.Setter
+        public Builder dateFormatLists(@Nullable List<String> dateFormatLists) {
+
+            this.dateFormatLists = dateFormatLists;
+            return this;
+        }
+        public Builder dateFormatLists(String... dateFormatLists) {
+            return dateFormatLists(List.of(dateFormatLists));
         }
         @CustomType.Setter
         public Builder enableSortAndAgg(@Nullable Boolean enableSortAndAgg) {
@@ -169,20 +255,52 @@ public final class SearchIndexSchemaFieldSchema {
             return this;
         }
         @CustomType.Setter
+        public Builder isVirtualField(@Nullable Boolean isVirtualField) {
+
+            this.isVirtualField = isVirtualField;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder sourceFieldName(@Nullable String sourceFieldName) {
+
+            this.sourceFieldName = sourceFieldName;
+            return this;
+        }
+        @CustomType.Setter
         public Builder store(@Nullable Boolean store) {
 
             this.store = store;
             return this;
         }
+        @CustomType.Setter
+        public Builder subFieldSchemas(@Nullable List<SearchIndexSchemaFieldSchemaSubFieldSchema> subFieldSchemas) {
+
+            this.subFieldSchemas = subFieldSchemas;
+            return this;
+        }
+        public Builder subFieldSchemas(SearchIndexSchemaFieldSchemaSubFieldSchema... subFieldSchemas) {
+            return subFieldSchemas(List.of(subFieldSchemas));
+        }
+        @CustomType.Setter
+        public Builder vectorOptions(@Nullable SearchIndexSchemaFieldSchemaVectorOptions vectorOptions) {
+
+            this.vectorOptions = vectorOptions;
+            return this;
+        }
         public SearchIndexSchemaFieldSchema build() {
             final var _resultValue = new SearchIndexSchemaFieldSchema();
             _resultValue.analyzer = analyzer;
+            _resultValue.dateFormatLists = dateFormatLists;
             _resultValue.enableSortAndAgg = enableSortAndAgg;
             _resultValue.fieldName = fieldName;
             _resultValue.fieldType = fieldType;
             _resultValue.index = index;
             _resultValue.isArray = isArray;
+            _resultValue.isVirtualField = isVirtualField;
+            _resultValue.sourceFieldName = sourceFieldName;
             _resultValue.store = store;
+            _resultValue.subFieldSchemas = subFieldSchemas;
+            _resultValue.vectorOptions = vectorOptions;
             return _resultValue;
         }
     }

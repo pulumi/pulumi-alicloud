@@ -53,7 +53,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultTransitRouterCidr, err := cen.NewTransitRouterCidr(ctx, "default", &cen.TransitRouterCidrArgs{
+//			_, err = cen.NewTransitRouterCidr(ctx, "default", &cen.TransitRouterCidrArgs{
 //				Cidr:             pulumi.String("192.168.10.0/24"),
 //				TransitRouterId:  defaultTransitRouter.TransitRouterId,
 //				PublishCidrRoute: pulumi.Bool(true),
@@ -64,9 +64,7 @@ import (
 //			defaultCustomerGateway, err := vpn.NewCustomerGateway(ctx, "default", &vpn.CustomerGatewayArgs{
 //				IpAddress:           pulumi.String("1.1.1.8"),
 //				CustomerGatewayName: pulumi.String(name),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				defaultTransitRouterCidr,
-//			}))
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -192,24 +190,24 @@ type GetTransitRouterVpnAttachmentsArgs struct {
 
 // A collection of values returned by getTransitRouterVpnAttachments.
 type GetTransitRouterVpnAttachmentsResult struct {
-	// A list of Transit Router Vpn Attachment Entries. Each element contains the following attributes:
+	// A list of Transit Router Vpn Attachment Entries.
 	Attachments []GetTransitRouterVpnAttachmentsAttachment `pulumi:"attachments"`
-	// (Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
+	// (String, Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
 	CenId *string `pulumi:"cenId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Transit Router Vpn Attachments.
+	// (List) A list of name of Transit Router Vpn Attachments.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the VPN connection.
+	// (String) The status of the VPN connection.
 	Status *string `pulumi:"status"`
-	// (Available since v1.245.0) The tag of the resource.
+	// (Map, Available since v1.245.0) The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// (Available since v1.245.0) The ID of the VPN attachment.
+	// (String, Available since v1.245.0) The ID of the VPN attachment.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
-	// The ID of the transit router.
+	// (String) The ID of the transit router.
 	TransitRouterId *string `pulumi:"transitRouterId"`
 }
 
@@ -257,14 +255,14 @@ func (o GetTransitRouterVpnAttachmentsResultOutput) ToGetTransitRouterVpnAttachm
 	return o
 }
 
-// A list of Transit Router Vpn Attachment Entries. Each element contains the following attributes:
+// A list of Transit Router Vpn Attachment Entries.
 func (o GetTransitRouterVpnAttachmentsResultOutput) Attachments() GetTransitRouterVpnAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) []GetTransitRouterVpnAttachmentsAttachment {
 		return v.Attachments
 	}).(GetTransitRouterVpnAttachmentsAttachmentArrayOutput)
 }
 
-// (Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
+// (String, Available since v1.245.0) The ID of the Cloud Enterprise Network (CEN) instance.
 func (o GetTransitRouterVpnAttachmentsResultOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) *string { return v.CenId }).(pulumi.StringPtrOutput)
 }
@@ -282,7 +280,7 @@ func (o GetTransitRouterVpnAttachmentsResultOutput) NameRegex() pulumi.StringPtr
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Transit Router Vpn Attachments.
+// (List) A list of name of Transit Router Vpn Attachments.
 func (o GetTransitRouterVpnAttachmentsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -291,22 +289,22 @@ func (o GetTransitRouterVpnAttachmentsResultOutput) OutputFile() pulumi.StringPt
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the VPN connection.
+// (String) The status of the VPN connection.
 func (o GetTransitRouterVpnAttachmentsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.245.0) The tag of the resource.
+// (Map, Available since v1.245.0) The tag of the resource.
 func (o GetTransitRouterVpnAttachmentsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// (Available since v1.245.0) The ID of the VPN attachment.
+// (String, Available since v1.245.0) The ID of the VPN attachment.
 func (o GetTransitRouterVpnAttachmentsResultOutput) TransitRouterAttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) *string { return v.TransitRouterAttachmentId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the transit router.
+// (String) The ID of the transit router.
 func (o GetTransitRouterVpnAttachmentsResultOutput) TransitRouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpnAttachmentsResult) *string { return v.TransitRouterId }).(pulumi.StringPtrOutput)
 }

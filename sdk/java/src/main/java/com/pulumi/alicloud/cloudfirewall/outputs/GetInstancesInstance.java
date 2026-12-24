@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The Creation time of the resource.
+     * @return (String) The Creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The end time of the resource..
+     * @return (String) The end time of the resource..
      * 
      */
     private String endTime;
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     private String id;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String instanceId;
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`.
+     * @return The payment type of the cloud firewall instance. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     private String paymentType;
     /**
-     * @return Automatic renewal period unit. Valid values: `Month`,`Year`.
+     * @return (String) Automatic renewal period unit. Valid values: `Month`,`Year`.
      * 
      */
     private String renewalDurationUnit;
     /**
-     * @return Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
+     * @return (String) Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
      * 
      */
     private String renewalStatus;
     /**
-     * @return The Status of Instance.
+     * @return (String) The Status of Instance.
      * 
      */
     private String status;
 
     private GetInstancesInstance() {}
     /**
-     * @return The Creation time of the resource.
+     * @return (String) The Creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The end time of the resource..
+     * @return (String) The end time of the resource..
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The ID of the Instance.
+     * @return (String) The ID of the Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The payment type of the resource. Valid values: `Subscription`.
+     * @return The payment type of the cloud firewall instance. Valid values: `PayAsYouGo`,`Subscription`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Automatic renewal period unit. Valid values: `Month`,`Year`.
+     * @return (String) Automatic renewal period unit. Valid values: `Month`,`Year`.
      * 
      */
     public String renewalDurationUnit() {
         return this.renewalDurationUnit;
     }
     /**
-     * @return Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
+     * @return (String) Automatic renewal status. Valid values: `AutoRenewal`,`ManualRenewal`. Default Value: `ManualRenewal`.
      * 
      */
     public String renewalStatus() {
         return this.renewalStatus;
     }
     /**
-     * @return The Status of Instance.
+     * @return (String) The Status of Instance.
      * 
      */
     public String status() {

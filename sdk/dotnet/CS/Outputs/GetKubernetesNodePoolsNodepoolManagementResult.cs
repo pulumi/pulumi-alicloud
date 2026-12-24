@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolManagementResult
     {
         /// <summary>
-        /// Whether to enable automatic repair. Valid values: `True`: Automatic repair. `False`: not automatically repaired.
+        /// (Bool) Whether to enable automatic repair. Valid values: `True`: Automatic repair. `False`: not automatically repaired.
         /// </summary>
         public readonly bool AutoRepair;
         /// <summary>
         /// Automatic repair node policy.
         /// </summary>
-        public readonly Outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult AutoRepairPolicy;
+        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult> AutoRepairPolicies;
         /// <summary>
-        /// Specifies whether to enable auto update. Valid values: `True`: enables auto update. `False`: disables auto update.
+        /// (Bool) Specifies whether to enable auto update. Valid values: `True`: enables auto update. `False`: disables auto update.
         /// </summary>
         public readonly bool AutoUpgrade;
         /// <summary>
         /// The auto update policy.
         /// </summary>
-        public readonly Outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult AutoUpgradePolicy;
+        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult> AutoUpgradePolicies;
         /// <summary>
-        /// Specifies whether to automatically patch CVE vulnerabilities. Valid values: `True`, `False`.
+        /// (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool AutoVulFix;
         /// <summary>
         /// The auto CVE patching policy.
         /// </summary>
-        public readonly Outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult AutoVulFixPolicy;
+        public readonly ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult> AutoVulFixPolicies;
         /// <summary>
-        /// Whether to enable automatic scaling. Value:- `True`: enables the node pool auto-scaling function.- `False`: Auto scaling is not enabled. When the value is false, other `AutoScaling` configuration parameters do not take effect.
+        /// (Bool) Whether to enable automatic scaling. Value:- `True`: enables the node pool auto-scaling function.- `False`: Auto scaling is not enabled. When the value is false, other `AutoScaling` configuration parameters do not take effect.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// Maximum number of unavailable nodes. Default value: 1. Value range:\[1,1000\].
+        /// (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:\[1,1000\].
         /// </summary>
         public readonly int MaxUnavailable;
         /// <summary>
-        /// Number of additional nodes. You have to specify one of surge, surge_percentage.
+        /// (Int) Number of additional nodes. You have to specify one of surge, `SurgePercentage`.
         /// </summary>
         public readonly int Surge;
         /// <summary>
-        /// Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        /// (Int) Proportion of additional nodes. You have to specify one of surge, `SurgePercentage`.
         /// </summary>
         public readonly int SurgePercentage;
 
@@ -58,15 +58,15 @@ namespace Pulumi.AliCloud.CS.Outputs
         private GetKubernetesNodePoolsNodepoolManagementResult(
             bool autoRepair,
 
-            Outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult autoRepairPolicy,
+            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicyResult> autoRepairPolicies,
 
             bool autoUpgrade,
 
-            Outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult autoUpgradePolicy,
+            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicyResult> autoUpgradePolicies,
 
             bool autoVulFix,
 
-            Outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult autoVulFixPolicy,
+            ImmutableArray<Outputs.GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicyResult> autoVulFixPolicies,
 
             bool enable,
 
@@ -77,11 +77,11 @@ namespace Pulumi.AliCloud.CS.Outputs
             int surgePercentage)
         {
             AutoRepair = autoRepair;
-            AutoRepairPolicy = autoRepairPolicy;
+            AutoRepairPolicies = autoRepairPolicies;
             AutoUpgrade = autoUpgrade;
-            AutoUpgradePolicy = autoUpgradePolicy;
+            AutoUpgradePolicies = autoUpgradePolicies;
             AutoVulFix = autoVulFix;
-            AutoVulFixPolicy = autoVulFixPolicy;
+            AutoVulFixPolicies = autoVulFixPolicies;
             Enable = enable;
             MaxUnavailable = maxUnavailable;
             Surge = surge;

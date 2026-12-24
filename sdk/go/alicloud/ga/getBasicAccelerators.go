@@ -70,27 +70,27 @@ type GetBasicAcceleratorsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getBasicAccelerators.
 type GetBasicAcceleratorsResult struct {
 	AcceleratorId *string `pulumi:"acceleratorId"`
-	// A list of Global Accelerator Basic Accelerators. Each element contains the following attributes:
+	// A list of Global Accelerator Basic Accelerators.
 	Accelerators []GetBasicAcceleratorsAccelerator `pulumi:"accelerators"`
-	// The bandwidth billing method.
+	// (String) The bandwidth billing method.
 	BandwidthBillingType *string `pulumi:"bandwidthBillingType"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Global Accelerator Basic Accelerator names.
+	// (List) A list of Global Accelerator Basic Accelerator names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The status of the Global Accelerator Basic Accelerator instance.
+	// (String) The status of the Global Accelerator Basic Accelerator instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -116,7 +116,7 @@ type GetBasicAcceleratorsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	PageNumber pulumi.IntPtrInput    `pulumi:"pageNumber"`
 	PageSize   pulumi.IntPtrInput    `pulumi:"pageSize"`
-	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+	// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -143,12 +143,12 @@ func (o GetBasicAcceleratorsResultOutput) AcceleratorId() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetBasicAcceleratorsResult) *string { return v.AcceleratorId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Global Accelerator Basic Accelerators. Each element contains the following attributes:
+// A list of Global Accelerator Basic Accelerators.
 func (o GetBasicAcceleratorsResultOutput) Accelerators() GetBasicAcceleratorsAcceleratorArrayOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsResult) []GetBasicAcceleratorsAccelerator { return v.Accelerators }).(GetBasicAcceleratorsAcceleratorArrayOutput)
 }
 
-// The bandwidth billing method.
+// (String) The bandwidth billing method.
 func (o GetBasicAcceleratorsResultOutput) BandwidthBillingType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsResult) *string { return v.BandwidthBillingType }).(pulumi.StringPtrOutput)
 }
@@ -166,7 +166,7 @@ func (o GetBasicAcceleratorsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Global Accelerator Basic Accelerator names.
+// (List) A list of Global Accelerator Basic Accelerator names.
 func (o GetBasicAcceleratorsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -183,7 +183,7 @@ func (o GetBasicAcceleratorsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The status of the Global Accelerator Basic Accelerator instance.
+// (String) The status of the Global Accelerator Basic Accelerator instance.
 func (o GetBasicAcceleratorsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetBasicAcceleratorsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

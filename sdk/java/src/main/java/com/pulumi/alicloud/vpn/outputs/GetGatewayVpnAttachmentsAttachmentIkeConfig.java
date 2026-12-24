@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewayVpnAttachmentsAttachmentIkeConfig {
     /**
-     * @return The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+     * @return (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
      * 
      */
     private String ikeAuthAlg;
     /**
-     * @return The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+     * @return (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
      * 
      */
     private String ikeEncAlg;
     /**
-     * @return The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+     * @return (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
      * 
      */
     private Integer ikeLifetime;
     /**
-     * @return IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+     * @return (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
      * 
      */
     private String ikeMode;
     /**
-     * @return The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+     * @return (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
      * 
      */
     private String ikePfs;
     /**
-     * @return Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+     * @return (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
      * 
      */
     private String ikeVersion;
     /**
-     * @return The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+     * @return (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
      * 
      */
     private String localId;
     /**
-     * @return The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. &#39;&#39;&#39;~! &#92;&#39;{@literal @}#$%^&amp; *()_-+ ={}[]|;:&#39;,./? &#39;&#39;&#39;-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. &gt; The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+     * @return (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. &#39;&#39;&#39;~! &#92;&#39;{@literal @}#$%^&amp; *()_-+ ={}[]|;:&#39;,./? &#39;&#39;&#39;-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. &gt; The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
      * 
      */
     private String psk;
     /**
-     * @return Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+     * @return (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
      * 
      */
     private String remoteId;
 
     private GetGatewayVpnAttachmentsAttachmentIkeConfig() {}
     /**
-     * @return The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+     * @return (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
      * 
      */
     public String ikeAuthAlg() {
         return this.ikeAuthAlg;
     }
     /**
-     * @return The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+     * @return (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
      * 
      */
     public String ikeEncAlg() {
         return this.ikeEncAlg;
     }
     /**
-     * @return The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+     * @return (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
      * 
      */
     public Integer ikeLifetime() {
         return this.ikeLifetime;
     }
     /**
-     * @return IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+     * @return (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
      * 
      */
     public String ikeMode() {
         return this.ikeMode;
     }
     /**
-     * @return The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+     * @return (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
      * 
      */
     public String ikePfs() {
         return this.ikePfs;
     }
     /**
-     * @return Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+     * @return (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
      * 
      */
     public String ikeVersion() {
         return this.ikeVersion;
     }
     /**
-     * @return The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+     * @return (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
      * 
      */
     public String localId() {
         return this.localId;
     }
     /**
-     * @return The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. &#39;&#39;&#39;~! &#92;&#39;{@literal @}#$%^&amp; *()_-+ ={}[]|;:&#39;,./? &#39;&#39;&#39;-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. &gt; The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+     * @return (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. &#39;&#39;&#39;~! &#92;&#39;{@literal @}#$%^&amp; *()_-+ ={}[]|;:&#39;,./? &#39;&#39;&#39;-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. &gt; The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
      * 
      */
     public String psk() {
         return this.psk;
     }
     /**
-     * @return Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+     * @return (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
      * 
      */
     public String remoteId() {

@@ -16,7 +16,9 @@ public final class RuleAttachmentVpc {
      */
     private String regionId;
     /**
-     * @return The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+     * @return The ID of the VPC.
+     * 
+     * &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
      * 
      */
     private String vpcId;
@@ -30,7 +32,9 @@ public final class RuleAttachmentVpc {
         return this.regionId;
     }
     /**
-     * @return The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+     * @return The ID of the VPC.
+     * 
+     * &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
      * 
      */
     public String vpcId() {

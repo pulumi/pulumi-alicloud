@@ -143,7 +143,7 @@ func GetGateways(ctx *pulumi.Context, args *GetGatewaysArgs, opts ...pulumi.Invo
 
 // A collection of arguments for invoking getGateways.
 type GetGatewaysArgs struct {
-	// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+	// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
 	BusinessStatus *string `pulumi:"businessStatus"`
 	// Indicates whether the IPsec-VPN feature is enabled.
 	//
@@ -159,9 +159,9 @@ type GetGatewaysArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// Save the result to the file.
 	OutputFile *string `pulumi:"outputFile"`
-	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
 	SslVpn *string `pulumi:"sslVpn"`
-	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
 	Status *string `pulumi:"status"`
 	// Use the VPC ID as the search key.
 	VpcId *string `pulumi:"vpcId"`
@@ -169,29 +169,29 @@ type GetGatewaysArgs struct {
 
 // A collection of values returned by getGateways.
 type GetGatewaysResult struct {
-	// The business status of the VPN gateway.
+	// (String) The business status of the VPN gateway.
 	BusinessStatus *string `pulumi:"businessStatus"`
-	// Whether the ipsec function is enabled.
+	// (String) Whether the ipsec function is enabled.
 	//
 	// Deprecated: Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.
 	EnableIpsec *bool   `pulumi:"enableIpsec"`
 	GatewayType *string `pulumi:"gatewayType"`
-	// A list of VPN gateways. Each element contains the following attributes:
+	// A list of VPN gateways.
 	Gateways []GetGatewaysGateway `pulumi:"gateways"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// IDs of the VPN.
+	// (List) IDs of the VPN.
 	Ids                    []string `pulumi:"ids"`
 	IncludeReservationData *bool    `pulumi:"includeReservationData"`
 	NameRegex              *string  `pulumi:"nameRegex"`
-	// names of the VPN.
+	// (List) names of the VPN.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// Whether the ssl function is enabled.
+	// (String) Whether the ssl function is enabled.
 	SslVpn *string `pulumi:"sslVpn"`
-	// The status of the VPN
+	// (String) The status of the VPN
 	Status *string `pulumi:"status"`
-	// ID of the VPC that the VPN belongs.
+	// (String) ID of the VPC that the VPN belongs.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -202,7 +202,7 @@ func GetGatewaysOutput(ctx *pulumi.Context, args GetGatewaysOutputArgs, opts ...
 
 // A collection of arguments for invoking getGateways.
 type GetGatewaysOutputArgs struct {
-	// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+	// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
 	BusinessStatus pulumi.StringPtrInput `pulumi:"businessStatus"`
 	// Indicates whether the IPsec-VPN feature is enabled.
 	//
@@ -218,9 +218,9 @@ type GetGatewaysOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// Save the result to the file.
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+	// Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
 	SslVpn pulumi.StringPtrInput `pulumi:"sslVpn"`
-	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+	// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// Use the VPC ID as the search key.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
@@ -245,12 +245,12 @@ func (o GetGatewaysResultOutput) ToGetGatewaysResultOutputWithContext(ctx contex
 	return o
 }
 
-// The business status of the VPN gateway.
+// (String) The business status of the VPN gateway.
 func (o GetGatewaysResultOutput) BusinessStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.BusinessStatus }).(pulumi.StringPtrOutput)
 }
 
-// Whether the ipsec function is enabled.
+// (String) Whether the ipsec function is enabled.
 //
 // Deprecated: Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.
 func (o GetGatewaysResultOutput) EnableIpsec() pulumi.BoolPtrOutput {
@@ -261,7 +261,7 @@ func (o GetGatewaysResultOutput) GatewayType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.GatewayType }).(pulumi.StringPtrOutput)
 }
 
-// A list of VPN gateways. Each element contains the following attributes:
+// A list of VPN gateways.
 func (o GetGatewaysResultOutput) Gateways() GetGatewaysGatewayArrayOutput {
 	return o.ApplyT(func(v GetGatewaysResult) []GetGatewaysGateway { return v.Gateways }).(GetGatewaysGatewayArrayOutput)
 }
@@ -271,7 +271,7 @@ func (o GetGatewaysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGatewaysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// IDs of the VPN.
+// (List) IDs of the VPN.
 func (o GetGatewaysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewaysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -284,7 +284,7 @@ func (o GetGatewaysResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// names of the VPN.
+// (List) names of the VPN.
 func (o GetGatewaysResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGatewaysResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -293,17 +293,17 @@ func (o GetGatewaysResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Whether the ssl function is enabled.
+// (String) Whether the ssl function is enabled.
 func (o GetGatewaysResultOutput) SslVpn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.SslVpn }).(pulumi.StringPtrOutput)
 }
 
-// The status of the VPN
+// (String) The status of the VPN
 func (o GetGatewaysResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// ID of the VPC that the VPN belongs.
+// (String) ID of the VPC that the VPN belongs.
 func (o GetGatewaysResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetGatewaysResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

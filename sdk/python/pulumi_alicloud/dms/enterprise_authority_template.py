@@ -82,9 +82,9 @@ class _EnterpriseAuthorityTemplateState:
         """
         Input properties used for looking up and filtering EnterpriseAuthorityTemplate resources.
 
-        :param pulumi.Input[_builtins.int] authority_template_id: Permission template ID.
+        :param pulumi.Input[_builtins.int] authority_template_id: (Int) Permission template ID.
         :param pulumi.Input[_builtins.str] authority_template_name: Permission Template name.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] description: Permission template description information.
         :param pulumi.Input[_builtins.int] tid: Tenant ID.
         """
@@ -103,7 +103,7 @@ class _EnterpriseAuthorityTemplateState:
     @pulumi.getter(name="authorityTemplateId")
     def authority_template_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Permission template ID.
+        (Int) Permission template ID.
         """
         return pulumi.get(self, "authority_template_id")
 
@@ -127,7 +127,7 @@ class _EnterpriseAuthorityTemplateState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -314,9 +314,9 @@ class EnterpriseAuthorityTemplate(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] authority_template_id: Permission template ID.
+        :param pulumi.Input[_builtins.int] authority_template_id: (Int) Permission template ID.
         :param pulumi.Input[_builtins.str] authority_template_name: Permission Template name.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] description: Permission template description information.
         :param pulumi.Input[_builtins.int] tid: Tenant ID.
         """
@@ -351,7 +351,7 @@ class EnterpriseAuthorityTemplate(pulumi.CustomResource):
     @pulumi.getter(name="authorityTemplateId")
     def authority_template_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Permission template ID.
+        (Int) Permission template ID.
         """
         return pulumi.get(self, "authority_template_id")
 
@@ -367,7 +367,7 @@ class EnterpriseAuthorityTemplate(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 

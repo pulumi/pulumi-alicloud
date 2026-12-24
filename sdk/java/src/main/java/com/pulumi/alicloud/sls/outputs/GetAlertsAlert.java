@@ -8,12 +8,13 @@ import com.pulumi.alicloud.sls.outputs.GetAlertsAlertSchedule;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetAlertsAlert {
     /**
-     * @return Alert rule ID, unique under Project
+     * @return (String) Alert rule ID, unique under Project
      * 
      */
     private String alertName;
@@ -21,19 +22,19 @@ public final class GetAlertsAlert {
      * @return Detailed configuration of alarm monitoring rules
      * 
      */
-    private GetAlertsAlertConfiguration configuration;
+    private List<GetAlertsAlertConfiguration> configurations;
     /**
-     * @return Compatible fields, set to empty strings.
+     * @return (String) Compatible fields, set to empty strings.
      * 
      */
     private String description;
     /**
-     * @return Display name of the alarm rule
+     * @return (String) Display name of the alarm rule
      * 
      */
     private String displayName;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -41,11 +42,11 @@ public final class GetAlertsAlert {
      * @return Check the frequency-dependent configuration
      * 
      */
-    private GetAlertsAlertSchedule schedule;
+    private List<GetAlertsAlertSchedule> schedules;
 
     private GetAlertsAlert() {}
     /**
-     * @return Alert rule ID, unique under Project
+     * @return (String) Alert rule ID, unique under Project
      * 
      */
     public String alertName() {
@@ -55,25 +56,25 @@ public final class GetAlertsAlert {
      * @return Detailed configuration of alarm monitoring rules
      * 
      */
-    public GetAlertsAlertConfiguration configuration() {
-        return this.configuration;
+    public List<GetAlertsAlertConfiguration> configurations() {
+        return this.configurations;
     }
     /**
-     * @return Compatible fields, set to empty strings.
+     * @return (String) Compatible fields, set to empty strings.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Display name of the alarm rule
+     * @return (String) Display name of the alarm rule
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -83,8 +84,8 @@ public final class GetAlertsAlert {
      * @return Check the frequency-dependent configuration
      * 
      */
-    public GetAlertsAlertSchedule schedule() {
-        return this.schedule;
+    public List<GetAlertsAlertSchedule> schedules() {
+        return this.schedules;
     }
 
     public static Builder builder() {
@@ -97,20 +98,20 @@ public final class GetAlertsAlert {
     @CustomType.Builder
     public static final class Builder {
         private String alertName;
-        private GetAlertsAlertConfiguration configuration;
+        private List<GetAlertsAlertConfiguration> configurations;
         private String description;
         private String displayName;
         private String id;
-        private GetAlertsAlertSchedule schedule;
+        private List<GetAlertsAlertSchedule> schedules;
         public Builder() {}
         public Builder(GetAlertsAlert defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.alertName = defaults.alertName;
-    	      this.configuration = defaults.configuration;
+    	      this.configurations = defaults.configurations;
     	      this.description = defaults.description;
     	      this.displayName = defaults.displayName;
     	      this.id = defaults.id;
-    	      this.schedule = defaults.schedule;
+    	      this.schedules = defaults.schedules;
         }
 
         @CustomType.Setter
@@ -122,12 +123,15 @@ public final class GetAlertsAlert {
             return this;
         }
         @CustomType.Setter
-        public Builder configuration(GetAlertsAlertConfiguration configuration) {
-            if (configuration == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlert", "configuration");
+        public Builder configurations(List<GetAlertsAlertConfiguration> configurations) {
+            if (configurations == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlert", "configurations");
             }
-            this.configuration = configuration;
+            this.configurations = configurations;
             return this;
+        }
+        public Builder configurations(GetAlertsAlertConfiguration... configurations) {
+            return configurations(List.of(configurations));
         }
         @CustomType.Setter
         public Builder description(String description) {
@@ -154,21 +158,24 @@ public final class GetAlertsAlert {
             return this;
         }
         @CustomType.Setter
-        public Builder schedule(GetAlertsAlertSchedule schedule) {
-            if (schedule == null) {
-              throw new MissingRequiredPropertyException("GetAlertsAlert", "schedule");
+        public Builder schedules(List<GetAlertsAlertSchedule> schedules) {
+            if (schedules == null) {
+              throw new MissingRequiredPropertyException("GetAlertsAlert", "schedules");
             }
-            this.schedule = schedule;
+            this.schedules = schedules;
             return this;
+        }
+        public Builder schedules(GetAlertsAlertSchedule... schedules) {
+            return schedules(List.of(schedules));
         }
         public GetAlertsAlert build() {
             final var _resultValue = new GetAlertsAlert();
             _resultValue.alertName = alertName;
-            _resultValue.configuration = configuration;
+            _resultValue.configurations = configurations;
             _resultValue.description = description;
             _resultValue.displayName = displayName;
             _resultValue.id = id;
-            _resultValue.schedule = schedule;
+            _resultValue.schedules = schedules;
             return _resultValue;
         }
     }

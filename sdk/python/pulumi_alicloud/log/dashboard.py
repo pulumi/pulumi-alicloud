@@ -28,7 +28,8 @@ class DashboardArgs:
         The set of arguments for constructing a Dashboard resource.
 
         :param pulumi.Input[_builtins.str] char_list: Configuration of charts in the dashboard.
-               **Note:** From version 1.164.0, `char_list` can set parameter "action".
+               
+               > **NOTE:** From version 1.164.0, `char_list` can set parameter "action".
         :param pulumi.Input[_builtins.str] dashboard_name: The name of the Log Dashboard.
         :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account.
         :param pulumi.Input[_builtins.str] attribute: Dashboard attribute.
@@ -47,7 +48,8 @@ class DashboardArgs:
     def char_list(self) -> pulumi.Input[_builtins.str]:
         """
         Configuration of charts in the dashboard.
-        **Note:** From version 1.164.0, `char_list` can set parameter "action".
+
+        > **NOTE:** From version 1.164.0, `char_list` can set parameter "action".
         """
         return pulumi.get(self, "char_list")
 
@@ -117,7 +119,8 @@ class _DashboardState:
 
         :param pulumi.Input[_builtins.str] attribute: Dashboard attribute.
         :param pulumi.Input[_builtins.str] char_list: Configuration of charts in the dashboard.
-               **Note:** From version 1.164.0, `char_list` can set parameter "action".
+               
+               > **NOTE:** From version 1.164.0, `char_list` can set parameter "action".
         :param pulumi.Input[_builtins.str] dashboard_name: The name of the Log Dashboard.
         :param pulumi.Input[_builtins.str] display_name: Dashboard alias.
         :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account.
@@ -150,7 +153,8 @@ class _DashboardState:
     def char_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Configuration of charts in the dashboard.
-        **Note:** From version 1.164.0, `char_list` can set parameter "action".
+
+        > **NOTE:** From version 1.164.0, `char_list` can set parameter "action".
         """
         return pulumi.get(self, "char_list")
 
@@ -288,7 +292,8 @@ class Dashboard(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] attribute: Dashboard attribute.
         :param pulumi.Input[_builtins.str] char_list: Configuration of charts in the dashboard.
-               **Note:** From version 1.164.0, `char_list` can set parameter "action".
+               
+               > **NOTE:** From version 1.164.0, `char_list` can set parameter "action".
         :param pulumi.Input[_builtins.str] dashboard_name: The name of the Log Dashboard.
         :param pulumi.Input[_builtins.str] display_name: Dashboard alias.
         :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account.
@@ -440,7 +445,8 @@ class Dashboard(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] attribute: Dashboard attribute.
         :param pulumi.Input[_builtins.str] char_list: Configuration of charts in the dashboard.
-               **Note:** From version 1.164.0, `char_list` can set parameter "action".
+               
+               > **NOTE:** From version 1.164.0, `char_list` can set parameter "action".
         :param pulumi.Input[_builtins.str] dashboard_name: The name of the Log Dashboard.
         :param pulumi.Input[_builtins.str] display_name: Dashboard alias.
         :param pulumi.Input[_builtins.str] project_name: The name of the log project. It is the only in one Alicloud account.
@@ -485,7 +491,8 @@ class Dashboard(pulumi.CustomResource):
     def char_list(self) -> pulumi.Output[_builtins.str]:
         """
         Configuration of charts in the dashboard.
-        **Note:** From version 1.164.0, `char_list` can set parameter "action".
+
+        > **NOTE:** From version 1.164.0, `char_list` can set parameter "action".
         """
         return pulumi.get(self, "char_list")
 

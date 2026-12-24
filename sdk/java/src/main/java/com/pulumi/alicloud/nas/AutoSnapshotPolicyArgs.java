@@ -42,14 +42,14 @@ public final class AutoSnapshotPolicyArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The file system type.
+     * The file system type. Valid values: `extreme`.
      * 
      */
     @Import(name="fileSystemType")
     private @Nullable Output<String> fileSystemType;
 
     /**
-     * @return The file system type.
+     * @return The file system type. Valid values: `extreme`.
      * 
      */
     public Optional<Output<String>> fileSystemType() {
@@ -169,7 +169,7 @@ public final class AutoSnapshotPolicyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param fileSystemType The file system type.
+         * @param fileSystemType The file system type. Valid values: `extreme`.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class AutoSnapshotPolicyArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param fileSystemType The file system type.
+         * @param fileSystemType The file system type. Valid values: `extreme`.
          * 
          * @return builder
          * 

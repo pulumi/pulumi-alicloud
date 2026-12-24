@@ -100,34 +100,24 @@ public final class DiJobArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Synchronization type, optional enumeration values are:
-     * 
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     * 
-     * RealtimeIncremental
-     * 
-     * Full
-     * 
-     * Offflineincremental
-     * 
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      * 
      */
     @Import(name="migrationType", required=true)
     private Output<String> migrationType;
 
     /**
-     * @return Synchronization type, optional enumeration values are:
-     * 
-     * Fulllandrealtimeincremental (full and real-time incremental)
-     * 
-     * RealtimeIncremental
-     * 
-     * Full
-     * 
-     * Offflineincremental
-     * 
-     * FullAndOfflineIncremental (full amount + offline increment)
+     * @return Synchronization type. Supported values:
+     * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+     * - `RealtimeIncremental`: Real-time incremental.
+     * - `Full`: Full.
+     * - `Offflineincremental`: Offline incremental.
+     * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
      * 
      */
     public Output<String> migrationType() {
@@ -375,17 +365,12 @@ public final class DiJobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param migrationType Synchronization type, optional enumeration values are:
-         * 
-         * Fulllandrealtimeincremental (full and real-time incremental)
-         * 
-         * RealtimeIncremental
-         * 
-         * Full
-         * 
-         * Offflineincremental
-         * 
-         * FullAndOfflineIncremental (full amount + offline increment)
+         * @param migrationType Synchronization type. Supported values:
+         * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+         * - `RealtimeIncremental`: Real-time incremental.
+         * - `Full`: Full.
+         * - `Offflineincremental`: Offline incremental.
+         * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
          * 
          * @return builder
          * 
@@ -396,17 +381,12 @@ public final class DiJobArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param migrationType Synchronization type, optional enumeration values are:
-         * 
-         * Fulllandrealtimeincremental (full and real-time incremental)
-         * 
-         * RealtimeIncremental
-         * 
-         * Full
-         * 
-         * Offflineincremental
-         * 
-         * FullAndOfflineIncremental (full amount + offline increment)
+         * @param migrationType Synchronization type. Supported values:
+         * - `Fulllandrealtimeincremental`: Full and real-time incremental.
+         * - `RealtimeIncremental`: Real-time incremental.
+         * - `Full`: Full.
+         * - `Offflineincremental`: Offline incremental.
+         * - `FullAndOfflineIncremental`: Full amount plus offline incremental.
          * 
          * @return builder
          * 

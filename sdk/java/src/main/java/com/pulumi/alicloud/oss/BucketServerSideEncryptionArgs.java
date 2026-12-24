@@ -32,14 +32,14 @@ public final class BucketServerSideEncryptionArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
      * 
      */
     @Import(name="kmsDataEncryption")
     private @Nullable Output<String> kmsDataEncryption;
 
     /**
-     * @return The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+     * @return The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
      * 
      */
     public Optional<Output<String>> kmsDataEncryption() {
@@ -62,14 +62,14 @@ public final class BucketServerSideEncryptionArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The server-side encryption method. Valid Values: KMS, AES256.
+     * The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
      * 
      */
     @Import(name="sseAlgorithm", required=true)
     private Output<String> sseAlgorithm;
 
     /**
-     * @return The server-side encryption method. Valid Values: KMS, AES256.
+     * @return The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
      * 
      */
     public Output<String> sseAlgorithm() {
@@ -125,7 +125,7 @@ public final class BucketServerSideEncryptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param kmsDataEncryption The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+         * @param kmsDataEncryption The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class BucketServerSideEncryptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param kmsDataEncryption The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+         * @param kmsDataEncryption The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class BucketServerSideEncryptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param sseAlgorithm The server-side encryption method. Valid Values: KMS, AES256.
+         * @param sseAlgorithm The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class BucketServerSideEncryptionArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param sseAlgorithm The server-side encryption method. Valid Values: KMS, AES256.
+         * @param sseAlgorithm The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
          * 
          * @return builder
          * 

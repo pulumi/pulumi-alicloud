@@ -12,7 +12,7 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+// > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in the future. Please use `cs.RegistryEnterpriseNamespace` instead.
 //
 // This resource will help you to manager Container Registry namespaces, see [What is Namespace](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createnamespace).
 //
@@ -78,7 +78,7 @@ type Namespace struct {
 
 	// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 	AutoCreate pulumi.BoolOutput `pulumi:"autoCreate"`
-	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
 	DefaultVisibility pulumi.StringOutput `pulumi:"defaultVisibility"`
 	// Name of Container Registry namespace.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -122,7 +122,7 @@ func GetNamespace(ctx *pulumi.Context,
 type namespaceState struct {
 	// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 	AutoCreate *bool `pulumi:"autoCreate"`
-	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
 	DefaultVisibility *string `pulumi:"defaultVisibility"`
 	// Name of Container Registry namespace.
 	Name *string `pulumi:"name"`
@@ -131,7 +131,7 @@ type namespaceState struct {
 type NamespaceState struct {
 	// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 	AutoCreate pulumi.BoolPtrInput
-	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
 	DefaultVisibility pulumi.StringPtrInput
 	// Name of Container Registry namespace.
 	Name pulumi.StringPtrInput
@@ -150,7 +150,7 @@ func NamespaceExists(ctx *pulumi.Context,
 type namespaceArgs struct {
 	// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 	AutoCreate bool `pulumi:"autoCreate"`
-	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
 	DefaultVisibility string `pulumi:"defaultVisibility"`
 	// Name of Container Registry namespace.
 	Name *string `pulumi:"name"`
@@ -160,7 +160,7 @@ type namespaceArgs struct {
 type NamespaceArgs struct {
 	// Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
 	AutoCreate pulumi.BoolInput
-	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+	// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
 	DefaultVisibility pulumi.StringInput
 	// Name of Container Registry namespace.
 	Name pulumi.StringPtrInput
@@ -258,7 +258,7 @@ func (o NamespaceOutput) AutoCreate() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Namespace) pulumi.BoolOutput { return v.AutoCreate }).(pulumi.BoolOutput)
 }
 
-// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+// `PUBLIC` or `PRIVATE`, default repository visibility in this namespace. Valid values: `PUBLIC`, `PRIVATE`.
 func (o NamespaceOutput) DefaultVisibility() pulumi.StringOutput {
 	return o.ApplyT(func(v *Namespace) pulumi.StringOutput { return v.DefaultVisibility }).(pulumi.StringOutput)
 }

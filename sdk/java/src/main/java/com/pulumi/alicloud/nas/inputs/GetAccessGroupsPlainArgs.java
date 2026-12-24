@@ -127,14 +127,14 @@ public final class GetAccessGroupsPlainArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * Specifies whether the time to return is in UTC. Valid values: true and false.
+     * Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
      * 
      */
     @Import(name="useutcDateTime")
     private @Nullable Boolean useutcDateTime;
 
     /**
-     * @return Specifies whether the time to return is in UTC. Valid values: true and false.
+     * @return Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
      * 
      */
     public Optional<Boolean> useutcDateTime() {
@@ -253,7 +253,7 @@ public final class GetAccessGroupsPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param useutcDateTime Specifies whether the time to return is in UTC. Valid values: true and false.
+         * @param useutcDateTime Specifies whether the time to return is in UTC. Valid values: `true` and `false`.
          * 
          * @return builder
          * 

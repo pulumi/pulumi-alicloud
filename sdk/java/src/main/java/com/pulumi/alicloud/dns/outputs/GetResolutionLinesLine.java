@@ -10,31 +10,39 @@ import java.util.Objects;
 
 @CustomType
 public final class GetResolutionLinesLine {
+    /**
+     * @return (String) Line code.
+     * 
+     */
     private String lineCode;
     /**
-     * @return Line display name.
+     * @return (String) Line display name.
      * 
      */
     private String lineDisplayName;
     /**
-     * @return Line name.
+     * @return (String) Line name.
      * 
      */
     private String lineName;
 
     private GetResolutionLinesLine() {}
+    /**
+     * @return (String) Line code.
+     * 
+     */
     public String lineCode() {
         return this.lineCode;
     }
     /**
-     * @return Line display name.
+     * @return (String) Line display name.
      * 
      */
     public String lineDisplayName() {
         return this.lineDisplayName;
     }
     /**
-     * @return Line name.
+     * @return (String) Line name.
      * 
      */
     public String lineName() {

@@ -153,12 +153,12 @@ namespace Pulumi.AliCloud.Mns
         public readonly string Id;
         public readonly string? NamePrefix;
         /// <summary>
-        /// A list of queue names.
+        /// (List) A list of queue names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of queues. Each element contains the following attributes:
+        /// A list of queues.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetQueuesQueueResult> Queues;
 

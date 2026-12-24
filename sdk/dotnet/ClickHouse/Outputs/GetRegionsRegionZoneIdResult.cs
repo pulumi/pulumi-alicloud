@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ClickHouse.Outputs
     public sealed class GetRegionsRegionZoneIdResult
     {
         /// <summary>
-        /// Whether to support vpc network.
+        /// (Bool) Whether to support vpc network.
         /// </summary>
         public readonly bool VpcEnabled;
         /// <summary>
-        /// The zone ID.
+        /// (String) The zone ID.
         /// </summary>
         public readonly string ZoneId;
 

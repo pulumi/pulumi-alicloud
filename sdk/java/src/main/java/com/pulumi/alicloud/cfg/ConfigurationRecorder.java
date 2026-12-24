@@ -73,42 +73,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cfg/configurationRecorder:ConfigurationRecorder")
 public class ConfigurationRecorder extends com.pulumi.resources.CustomResource {
     /**
-     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      * 
      */
     @Export(name="enterpriseEdition", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> enterpriseEdition;
 
     /**
-     * @return Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+     * @return Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `alicloud.cfg.Aggregator`.
      * 
      */
     public Output<Boolean> enterpriseEdition() {
         return this.enterpriseEdition;
     }
     /**
-     * Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+     * (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
      * 
      */
     @Export(name="organizationEnableStatus", refs={String.class}, tree="[0]")
     private Output<String> organizationEnableStatus;
 
     /**
-     * @return Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+     * @return (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
      * 
      */
     public Output<String> organizationEnableStatus() {
         return this.organizationEnableStatus;
     }
     /**
-     * The ID of the Enterprise management account.
+     * (Int) The ID of the Enterprise management account.
      * 
      */
     @Export(name="organizationMasterId", refs={Integer.class}, tree="[0]")
     private Output<Integer> organizationMasterId;
 
     /**
-     * @return The ID of the Enterprise management account.
+     * @return (Int) The ID of the Enterprise management account.
      * 
      */
     public Output<Integer> organizationMasterId() {
@@ -133,14 +133,14 @@ public class ConfigurationRecorder extends com.pulumi.resources.CustomResource {
         return this.resourceTypes;
     }
     /**
-     * Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+     * (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+     * @return (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
      * 
      */
     public Output<String> status() {

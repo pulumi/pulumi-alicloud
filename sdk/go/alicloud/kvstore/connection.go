@@ -115,7 +115,7 @@ import (
 type Connection struct {
 	pulumi.CustomResourceState
 
-	// The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+	// (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The prefix of the public endpoint. The prefix can be 8 to 64 characters in length, and can contain lowercase letters and digits. It must start with a lowercase letter.
 	ConnectionStringPrefix pulumi.StringOutput `pulumi:"connectionStringPrefix"`
@@ -164,7 +164,7 @@ func GetConnection(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Connection resources.
 type connectionState struct {
-	// The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+	// (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The prefix of the public endpoint. The prefix can be 8 to 64 characters in length, and can contain lowercase letters and digits. It must start with a lowercase letter.
 	ConnectionStringPrefix *string `pulumi:"connectionStringPrefix"`
@@ -175,7 +175,7 @@ type connectionState struct {
 }
 
 type ConnectionState struct {
-	// The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+	// (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 	ConnectionString pulumi.StringPtrInput
 	// The prefix of the public endpoint. The prefix can be 8 to 64 characters in length, and can contain lowercase letters and digits. It must start with a lowercase letter.
 	ConnectionStringPrefix pulumi.StringPtrInput
@@ -301,7 +301,7 @@ func (o ConnectionOutput) ToConnectionOutputWithContext(ctx context.Context) Con
 	return o
 }
 
-// The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
+// (String) The public connection string of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance.
 func (o ConnectionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }

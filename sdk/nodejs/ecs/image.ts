@@ -128,17 +128,17 @@ export class Image extends pulumi.CustomResource {
     }
 
     /**
-     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
      */
     declare public readonly architecture: pulumi.Output<string | undefined>;
     /**
      * The new boot mode of the image. Valid values:
      *
-     * *   BIOS: Basic Input/Output System (BIOS)
+     * * BIOS: Basic Input/Output System (BIOS)
      *
-     * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+     * * UEFI: Unified Extensible Firmware Interface (UEFI)
      *
-     * *   UEFI-Preferred: BIOS and UEFI
+     * * UEFI-Preferred: BIOS and UEFI
      *
      * > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
      *
@@ -146,7 +146,7 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly bootMode: pulumi.Output<string>;
     /**
-     * The create time
+     * (String) The create time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -176,7 +176,7 @@ export class Image extends pulumi.CustomResource {
      * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
      * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
      *
-     * Default value: false
+     * Default value: `false`
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
@@ -202,7 +202,7 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly licenseType: pulumi.Output<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+     * . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
      */
@@ -222,7 +222,7 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly snapshotId: pulumi.Output<string | undefined>;
     /**
-     * The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+     * (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -232,7 +232,9 @@ export class Image extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Indicates whether the image is available. Valid values:
+     * (Bool) Indicates whether the image is available. Valid values:
+     * * true: The image is available and can be used to create ECS instances.
+     * * false: The image is unavailable and cannot be used to create ECS instances.
      */
     declare public /*out*/ readonly usable: pulumi.Output<boolean>;
 
@@ -304,17 +306,17 @@ export class Image extends pulumi.CustomResource {
  */
 export interface ImageState {
     /**
-     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
      */
     architecture?: pulumi.Input<string | undefined>;
     /**
      * The new boot mode of the image. Valid values:
      *
-     * *   BIOS: Basic Input/Output System (BIOS)
+     * * BIOS: Basic Input/Output System (BIOS)
      *
-     * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+     * * UEFI: Unified Extensible Firmware Interface (UEFI)
      *
-     * *   UEFI-Preferred: BIOS and UEFI
+     * * UEFI-Preferred: BIOS and UEFI
      *
      * > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
      *
@@ -322,7 +324,7 @@ export interface ImageState {
      */
     bootMode?: pulumi.Input<string | undefined>;
     /**
-     * The create time
+     * (String) The create time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -352,7 +354,7 @@ export interface ImageState {
      * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
      * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
      *
-     * Default value: false
+     * Default value: `false`
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -378,7 +380,7 @@ export interface ImageState {
      */
     licenseType?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+     * . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
      */
@@ -398,7 +400,7 @@ export interface ImageState {
      */
     snapshotId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+     * (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -408,7 +410,9 @@ export interface ImageState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Indicates whether the image is available. Valid values:
+     * (Bool) Indicates whether the image is available. Valid values:
+     * * true: The image is available and can be used to create ECS instances.
+     * * false: The image is unavailable and cannot be used to create ECS instances.
      */
     usable?: pulumi.Input<boolean | undefined>;
 }
@@ -418,17 +422,17 @@ export interface ImageState {
  */
 export interface ImageArgs {
     /**
-     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86\_64`, `arm64`. Default value: `x86\_64`.
+     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86\_64`.
      */
     architecture?: pulumi.Input<string | undefined>;
     /**
      * The new boot mode of the image. Valid values:
      *
-     * *   BIOS: Basic Input/Output System (BIOS)
+     * * BIOS: Basic Input/Output System (BIOS)
      *
-     * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+     * * UEFI: Unified Extensible Firmware Interface (UEFI)
      *
-     * *   UEFI-Preferred: BIOS and UEFI
+     * * UEFI-Preferred: BIOS and UEFI
      *
      * > **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
      *
@@ -462,7 +466,7 @@ export interface ImageArgs {
      * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
      * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
      *
-     * Default value: false
+     * Default value: `false`
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -488,7 +492,7 @@ export interface ImageArgs {
      */
     licenseType?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.227.0. New field 'image_name' instead.
+     * . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.227.0. New field 'image_name' instead.
      */

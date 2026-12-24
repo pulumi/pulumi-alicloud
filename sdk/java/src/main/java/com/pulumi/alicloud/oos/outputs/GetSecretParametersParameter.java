@@ -13,37 +13,37 @@ import java.util.Objects;
 @CustomType
 public final class GetSecretParametersParameter {
     /**
-     * @return The constraints of the encryption parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The constraints of the encryption parameter.
      * 
      */
     private String constraints;
     /**
-     * @return The time when the encryption parameter was created.
+     * @return (String) The time when the encryption parameter was created.
      * 
      */
     private String createTime;
     /**
-     * @return The user who created the encryption parameter.
+     * @return (String) The user who created the encryption parameter.
      * 
      */
     private String createdBy;
     /**
-     * @return The description of the encryption parameter.
+     * @return (String) The description of the encryption parameter.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Secret Parameter.
+     * @return (String) The ID of the Secret Parameter.
      * 
      */
     private String id;
     /**
-     * @return The ID of the key of Key Management Service (KMS) that is used for encryption.
+     * @return (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
      * 
      */
     private String keyId;
     /**
-     * @return The version number of the encryption parameter.
+     * @return (Int) The version number of the encryption parameter.
      * 
      */
     private Integer parameterVersion;
@@ -53,7 +53,7 @@ public final class GetSecretParametersParameter {
      */
     private String resourceGroupId;
     /**
-     * @return The ID of the encryption parameter.
+     * @return (String) The ID of the encryption parameter.
      * 
      */
     private String secretParameterId;
@@ -63,7 +63,7 @@ public final class GetSecretParametersParameter {
      */
     private String secretParameterName;
     /**
-     * @return The share type of the encryption parameter.
+     * @return (String) The share type of the encryption parameter.
      * 
      */
     private String shareType;
@@ -73,71 +73,71 @@ public final class GetSecretParametersParameter {
      */
     private Map<String,String> tags;
     /**
-     * @return The type of the parameter.
+     * @return (String) The type of the parameter.
      * 
      */
     private String type;
     /**
-     * @return The user who updated the encryption parameter.
+     * @return (String) The user who updated the encryption parameter.
      * 
      */
     private String updatedBy;
     /**
-     * @return The time when the encryption parameter was updated.
+     * @return (String) The time when the encryption parameter was updated.
      * 
      */
     private String updatedDate;
     /**
-     * @return (Available since v1.231.0) The value of the encryption parameter. **Note:** `value` takes effect only if `withDecryption` is set to `true`.
+     * @return (String, Available since v1.231.0) The value of the encryption parameter.
      * 
      */
     private String value;
 
     private GetSecretParametersParameter() {}
     /**
-     * @return The constraints of the encryption parameter. **Note:** `constraints` takes effect only if `enableDetails` is set to `true`.
+     * @return (String) The constraints of the encryption parameter.
      * 
      */
     public String constraints() {
         return this.constraints;
     }
     /**
-     * @return The time when the encryption parameter was created.
+     * @return (String) The time when the encryption parameter was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The user who created the encryption parameter.
+     * @return (String) The user who created the encryption parameter.
      * 
      */
     public String createdBy() {
         return this.createdBy;
     }
     /**
-     * @return The description of the encryption parameter.
+     * @return (String) The description of the encryption parameter.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Secret Parameter.
+     * @return (String) The ID of the Secret Parameter.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the key of Key Management Service (KMS) that is used for encryption.
+     * @return (String) The ID of the key of Key Management Service (KMS) that is used for encryption.
      * 
      */
     public String keyId() {
         return this.keyId;
     }
     /**
-     * @return The version number of the encryption parameter.
+     * @return (Int) The version number of the encryption parameter.
      * 
      */
     public Integer parameterVersion() {
@@ -151,7 +151,7 @@ public final class GetSecretParametersParameter {
         return this.resourceGroupId;
     }
     /**
-     * @return The ID of the encryption parameter.
+     * @return (String) The ID of the encryption parameter.
      * 
      */
     public String secretParameterId() {
@@ -165,7 +165,7 @@ public final class GetSecretParametersParameter {
         return this.secretParameterName;
     }
     /**
-     * @return The share type of the encryption parameter.
+     * @return (String) The share type of the encryption parameter.
      * 
      */
     public String shareType() {
@@ -179,28 +179,28 @@ public final class GetSecretParametersParameter {
         return this.tags;
     }
     /**
-     * @return The type of the parameter.
+     * @return (String) The type of the parameter.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The user who updated the encryption parameter.
+     * @return (String) The user who updated the encryption parameter.
      * 
      */
     public String updatedBy() {
         return this.updatedBy;
     }
     /**
-     * @return The time when the encryption parameter was updated.
+     * @return (String) The time when the encryption parameter was updated.
      * 
      */
     public String updatedDate() {
         return this.updatedDate;
     }
     /**
-     * @return (Available since v1.231.0) The value of the encryption parameter. **Note:** `value` takes effect only if `withDecryption` is set to `true`.
+     * @return (String, Available since v1.231.0) The value of the encryption parameter.
      * 
      */
     public String value() {

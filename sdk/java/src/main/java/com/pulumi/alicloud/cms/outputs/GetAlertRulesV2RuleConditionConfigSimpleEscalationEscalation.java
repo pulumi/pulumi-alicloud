@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation {
     /**
-     * @return Comparison Operator.
+     * @return (String) Comparison Operator.
      * 
      */
     private String comparisonOperator;
     /**
-     * @return Precondition.
+     * @return (String) Precondition.
      * 
      */
     private String preCondition;
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     private String severity;
     /**
-     * @return Statistical Method.
+     * @return (String) Statistical Method.
      * 
      */
     private String statistics;
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     private String threshold;
     /**
-     * @return Consecutive Trigger Count.
+     * @return (Int) Consecutive Trigger Count.
      * 
      */
     private Integer times;
 
     private GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation() {}
     /**
-     * @return Comparison Operator.
+     * @return (String) Comparison Operator.
      * 
      */
     public String comparisonOperator() {
         return this.comparisonOperator;
     }
     /**
-     * @return Precondition.
+     * @return (String) Precondition.
      * 
      */
     public String preCondition() {
         return this.preCondition;
     }
     /**
-     * @return Severity Level.
+     * @return (String, Available since 待发布) Trigger severity level.
      * 
      */
     public String severity() {
         return this.severity;
     }
     /**
-     * @return Statistical Method.
+     * @return (String) Statistical Method.
      * 
      */
     public String statistics() {
         return this.statistics;
     }
     /**
-     * @return Threshold.
+     * @return (Float, Available since 待发布) Child numeric threshold.
      * 
      */
     public String threshold() {
         return this.threshold;
     }
     /**
-     * @return Consecutive Trigger Count.
+     * @return (Int) Consecutive Trigger Count.
      * 
      */
     public Integer times() {

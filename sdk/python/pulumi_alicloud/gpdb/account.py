@@ -36,7 +36,7 @@ class AccountArgs:
         :param pulumi.Input[_builtins.str] account_password: The password of the account. Exactly one of `account_password` and `account_password_wo` can be set.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. Exactly one of `account_password` and `account_password_wo` can be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_type: Account type. The value range is as follows:
                
                Normal: Normal account number.
@@ -127,7 +127,7 @@ class AccountArgs:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -187,7 +187,7 @@ class _AccountState:
         :param pulumi.Input[_builtins.str] account_password: The password of the account. Exactly one of `account_password` and `account_password_wo` can be set.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. Exactly one of `account_password` and `account_password_wo` can be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_type: Account type. The value range is as follows:
                
                Normal: Normal account number.
@@ -198,7 +198,7 @@ class _AccountState:
                - Must start with a letter.
                - Length cannot exceed 63 characters.
         :param pulumi.Input[_builtins.str] db_instance_id: The Adb pg instance ID.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if account_description is not None:
             pulumi.set(__self__, "account_description", account_description)
@@ -272,7 +272,7 @@ class _AccountState:
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -327,7 +327,7 @@ class _AccountState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -420,7 +420,7 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_password: The password of the account. Exactly one of `account_password` and `account_password_wo` can be set.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. Exactly one of `account_password` and `account_password_wo` can be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_type: Account type. The value range is as follows:
                
                Normal: Normal account number.
@@ -578,7 +578,7 @@ class Account(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] account_password: The password of the account. Exactly one of `account_password` and `account_password_wo` can be set.
         :param pulumi.Input[_builtins.str] account_password_wo: **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
                The write-only password of the account. It is only sent to the server when the resource is created or the `account_password_wo_version` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `account_password_wo_version`. Exactly one of `account_password` and `account_password_wo` can be set.
-        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        :param pulumi.Input[_builtins.int] account_password_wo_version: The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         :param pulumi.Input[_builtins.str] account_type: Account type. The value range is as follows:
                
                Normal: Normal account number.
@@ -589,7 +589,7 @@ class Account(pulumi.CustomResource):
                - Must start with a letter.
                - Length cannot exceed 63 characters.
         :param pulumi.Input[_builtins.str] db_instance_id: The Adb pg instance ID.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -667,7 +667,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter(name="accountPasswordWoVersion")
     def account_password_wo_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes.
+        The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `account_password_wo` changes. This parameter must be specified together with `account_password_wo`.
         """
         return pulumi.get(self, "account_password_wo_version")
 
@@ -706,7 +706,7 @@ class Account(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

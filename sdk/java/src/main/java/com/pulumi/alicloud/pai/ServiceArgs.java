@@ -18,14 +18,14 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
     public static final ServiceArgs Empty = new ServiceArgs();
 
     /**
-     * Whether to enter the development mode.
+     * Specifies whether to enter development mode. Valid values: `true`, `false`.
      * 
      */
     @Import(name="develop")
     private @Nullable Output<String> develop;
 
     /**
-     * @return Whether to enter the development mode.
+     * @return Specifies whether to enter development mode. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<String>> develop() {
@@ -33,14 +33,14 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+     * Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
      * 
      */
     @Import(name="serviceConfig", required=true)
     private Output<String> serviceConfig;
 
     /**
-     * @return Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+     * @return Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
      * 
      */
     public Output<String> serviceConfig() {
@@ -48,14 +48,46 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Service Current Status.
+     * The service status. Supported values:
+     * - `Creating`: Creating.
+     * - `Deploying`: Waiting for deployment to complete.
+     * - `Stopped`: Stopped.
+     * - `Failed`: Deployment failed.
+     * - `Stopping`: Stopping.
+     * - `Updating`: Updating; the instance is updated.
+     * - `HotUpdate`: Hot updating; the instance is not updated.
+     * - `Waiting`: Waiting for the instance to start.
+     * - `DeleteFailed`: Deletion failed.
+     * - `Starting`: Starting.
+     * - `Running`: Running.
+     * - `Scaling`: Scaling.
+     * - `Deleting`: Deleting.
+     * - `Pending`: Waiting for processing.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Service Current Status.
+     * @return The service status. Supported values:
+     * - `Creating`: Creating.
+     * - `Deploying`: Waiting for deployment to complete.
+     * - `Stopped`: Stopped.
+     * - `Failed`: Deployment failed.
+     * - `Stopping`: Stopping.
+     * - `Updating`: Updating; the instance is updated.
+     * - `HotUpdate`: Hot updating; the instance is not updated.
+     * - `Waiting`: Waiting for the instance to start.
+     * - `DeleteFailed`: Deletion failed.
+     * - `Starting`: Starting.
+     * - `Running`: Running.
+     * - `Scaling`: Scaling.
+     * - `Deleting`: Deleting.
+     * - `Pending`: Waiting for processing.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
      * 
      */
     public Optional<Output<String>> status() {
@@ -63,14 +95,14 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The tag of the resource.
+     * The custom label.
      * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
-     * @return The tag of the resource.
+     * @return The custom label.
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -78,14 +110,14 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Workspace id
+     * The workspace ID.
      * 
      */
     @Import(name="workspaceId")
     private @Nullable Output<String> workspaceId;
 
     /**
-     * @return Workspace id
+     * @return The workspace ID.
      * 
      */
     public Optional<Output<String>> workspaceId() {
@@ -121,7 +153,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param develop Whether to enter the development mode.
+         * @param develop Specifies whether to enter development mode. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -132,7 +164,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param develop Whether to enter the development mode.
+         * @param develop Specifies whether to enter development mode. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -142,7 +174,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceConfig Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+         * @param serviceConfig Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
          * 
          * @return builder
          * 
@@ -153,7 +185,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param serviceConfig Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+         * @param serviceConfig Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
          * 
          * @return builder
          * 
@@ -163,7 +195,23 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Service Current Status.
+         * @param status The service status. Supported values:
+         * - `Creating`: Creating.
+         * - `Deploying`: Waiting for deployment to complete.
+         * - `Stopped`: Stopped.
+         * - `Failed`: Deployment failed.
+         * - `Stopping`: Stopping.
+         * - `Updating`: Updating; the instance is updated.
+         * - `HotUpdate`: Hot updating; the instance is not updated.
+         * - `Waiting`: Waiting for the instance to start.
+         * - `DeleteFailed`: Deletion failed.
+         * - `Starting`: Starting.
+         * - `Running`: Running.
+         * - `Scaling`: Scaling.
+         * - `Deleting`: Deleting.
+         * - `Pending`: Waiting for processing.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
          * 
          * @return builder
          * 
@@ -174,7 +222,23 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Service Current Status.
+         * @param status The service status. Supported values:
+         * - `Creating`: Creating.
+         * - `Deploying`: Waiting for deployment to complete.
+         * - `Stopped`: Stopped.
+         * - `Failed`: Deployment failed.
+         * - `Stopping`: Stopping.
+         * - `Updating`: Updating; the instance is updated.
+         * - `HotUpdate`: Hot updating; the instance is not updated.
+         * - `Waiting`: Waiting for the instance to start.
+         * - `DeleteFailed`: Deletion failed.
+         * - `Starting`: Starting.
+         * - `Running`: Running.
+         * - `Scaling`: Scaling.
+         * - `Deleting`: Deleting.
+         * - `Pending`: Waiting for processing.
+         * 
+         * &gt; **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
          * 
          * @return builder
          * 
@@ -184,7 +248,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags The tag of the resource.
+         * @param tags The custom label.
          * 
          * @return builder
          * 
@@ -195,7 +259,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param tags The tag of the resource.
+         * @param tags The custom label.
          * 
          * @return builder
          * 
@@ -205,7 +269,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceId Workspace id
+         * @param workspaceId The workspace ID.
          * 
          * @return builder
          * 
@@ -216,7 +280,7 @@ public final class ServiceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspaceId Workspace id
+         * @param workspaceId The workspace ID.
          * 
          * @return builder
          * 

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetRouteTablesTableResult
     {
         /// <summary>
-        /// The description of the route table instance.
+        /// (String) The description of the route table instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// ID of the Route Table.
+        /// (String) ID of the Route Table.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Name of the route table.
+        /// (String) Name of the route table.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The route table id.
+        /// (String) The route table id.
         /// </summary>
         public readonly string RouteTableId;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string RouteTableName;
         /// <summary>
-        /// The route table type.
+        /// The route table type. Valid values: `System`, `Custom`.
         /// </summary>
         public readonly string RouteTableType;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// A list of vswitch id.
+        /// (List) A list of vswitch id.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 

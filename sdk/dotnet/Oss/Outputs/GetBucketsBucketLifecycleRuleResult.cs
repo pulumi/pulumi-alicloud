@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketLifecycleRuleResult
     {
         /// <summary>
-        /// Indicate whether the rule is enabled or not.
+        /// (Bool) Indicate whether the rule is enabled or not.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// A list of one element containing expiration attributes of an object. It contains the following attributes:
+        /// A list of one element containing expiration attributes of an object.
         /// </summary>
-        public readonly Outputs.GetBucketsBucketLifecycleRuleExpirationResult Expiration;
+        public readonly ImmutableArray<Outputs.GetBucketsBucketLifecycleRuleExpirationResult> Expirations;
         /// <summary>
-        /// Unique ID of the rule.
+        /// (String) Unique ID of the rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+        /// (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
         /// </summary>
         public readonly string Prefix;
 
@@ -34,14 +34,14 @@ namespace Pulumi.AliCloud.Oss.Outputs
         private GetBucketsBucketLifecycleRuleResult(
             bool enabled,
 
-            Outputs.GetBucketsBucketLifecycleRuleExpirationResult expiration,
+            ImmutableArray<Outputs.GetBucketsBucketLifecycleRuleExpirationResult> expirations,
 
             string id,
 
             string prefix)
         {
             Enabled = enabled;
-            Expiration = expiration;
+            Expirations = expirations;
             Id = id;
             Prefix = prefix;
         }

@@ -14,75 +14,75 @@ namespace Pulumi.AliCloud.Tsdb.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// Auto renew.
+        /// (String) Auto renew.
         /// </summary>
         public readonly string AutoRenew;
         /// <summary>
-        /// The cpu core number of instance.
+        /// (String) The cpu core number of instance.
         /// </summary>
         public readonly string CpuNumber;
         /// <summary>
-        /// The disk type of instance. `CloudSsd` refers to SSD disk, `CloudEfficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
+        /// (String) The disk type of instance. `CloudSsd` refers to SSD disk, `CloudEfficiency` refers to efficiency disk,`CloudEssd` refers to ESSD PL1 disk.
         /// </summary>
         public readonly string DiskCategory;
         /// <summary>
-        /// The engine type of instance. Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️.
+        /// The engine type of instance. Enumerative: `TsdbTsdb` refers to TSDB, `TsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `TsdbInfluxdb`, `TsdbTsdb`.
         /// </summary>
         public readonly string EngineType;
         /// <summary>
-        /// Instance expiration time.
+        /// (Int) Instance expiration time.
         /// </summary>
         public readonly int ExpiredTime;
         /// <summary>
-        /// The ID of the Instance.
+        /// (String) The ID of the Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The alias of the instance.
+        /// (String) The alias of the instance.
         /// </summary>
         public readonly string InstanceAlias;
         /// <summary>
-        /// The specification of the instance.
+        /// (String) The specification of the instance.
         /// </summary>
         public readonly string InstanceClass;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+        /// (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
         /// </summary>
         public readonly string InstanceStorage;
         /// <summary>
-        /// The memory size of instance.
+        /// (String) The memory size of instance.
         /// </summary>
         public readonly string MemorySize;
         /// <summary>
-        /// Instance network type.
+        /// (String) Instance network type.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+        /// (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+        /// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The vpc connection address of instance.
+        /// (String) The vpc connection address of instance.
         /// </summary>
         public readonly string VpcConnectionAddress;
         /// <summary>
-        /// The ID of the virtual private cloud (VPC) that is connected to the instance.
+        /// (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The zone ID of the instance.
+        /// (String) The zone ID of the instance.
         /// </summary>
         public readonly string ZoneId;
 

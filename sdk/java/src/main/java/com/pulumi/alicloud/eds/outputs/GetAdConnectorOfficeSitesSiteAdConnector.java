@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAdConnectorOfficeSitesSiteAdConnector {
     /**
-     * @return AD Connector across Zones, Its Connection Addresses.
+     * @return (String) AD Connector across Zones, Its Connection Addresses.
      * 
      */
     private String adConnectorAddress;
     /**
-     * @return AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+     * @return (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
      * 
      */
     private String connectorStatus;
     /**
-     * @return AD Connector Mount of the Card ID.
+     * @return (String) AD Connector Mount of the Card ID.
      * 
      */
     private String networkInterfaceId;
     /**
-     * @return AD Connector in the Network Corresponding to the ID of the vSwitch in.
+     * @return (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
      * 
      */
     private String vswitchId;
 
     private GetAdConnectorOfficeSitesSiteAdConnector() {}
     /**
-     * @return AD Connector across Zones, Its Connection Addresses.
+     * @return (String) AD Connector across Zones, Its Connection Addresses.
      * 
      */
     public String adConnectorAddress() {
         return this.adConnectorAddress;
     }
     /**
-     * @return AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
+     * @return (String) AD Connector of the State. Possible Values: Creating: in the Creation of. Connecting: Connection. Requires the User to Your Own Ad Configured on the Domain to Which. Running: Run. Expired: If You Are out-of-Date. CONNECT_ERROR: Connection Error.
      * 
      */
     public String connectorStatus() {
         return this.connectorStatus;
     }
     /**
-     * @return AD Connector Mount of the Card ID.
+     * @return (String) AD Connector Mount of the Card ID.
      * 
      */
     public String networkInterfaceId() {
         return this.networkInterfaceId;
     }
     /**
-     * @return AD Connector in the Network Corresponding to the ID of the vSwitch in.
+     * @return (String) AD Connector in the Network Corresponding to the ID of the vSwitch in.
      * 
      */
     public String vswitchId() {

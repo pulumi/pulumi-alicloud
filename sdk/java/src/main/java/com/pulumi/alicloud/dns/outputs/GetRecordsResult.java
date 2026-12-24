@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRecordsResult {
     /**
-     * @return Name of the domain the record belongs to.
+     * @return (String) Name of the domain the record belongs to.
      * 
      */
     private String domainName;
@@ -27,34 +27,34 @@ public final class GetRecordsResult {
      */
     private String id;
     /**
-     * @return A list of record IDs.
+     * @return (List) A list of record IDs.
      * 
      */
     private List<String> ids;
     private @Nullable Boolean isLocked;
     /**
-     * @return ISP line of the record.
+     * @return (String) ISP line of the record.
      * 
      */
     private @Nullable String line;
     private @Nullable String outputFile;
     /**
-     * @return A list of records. Each element contains the following attributes:
+     * @return A list of records.
      * 
      */
     private List<GetRecordsRecord> records;
     /**
-     * @return Status of the record.
+     * @return (String) Status of the record.
      * 
      */
     private @Nullable String status;
     /**
-     * @return Type of the record.
+     * @return (String) Type of the record.
      * 
      */
     private @Nullable String type;
     /**
-     * @return A list of entire URLs. Each item format as `&lt;host_record&gt;.&lt;domain_name&gt;`.
+     * @return (List) A list of entire URLs. Each item format as `&lt;host_record&gt;.&lt;domain_name&gt;`.
      * 
      */
     private List<String> urls;
@@ -62,7 +62,7 @@ public final class GetRecordsResult {
 
     private GetRecordsResult() {}
     /**
-     * @return Name of the domain the record belongs to.
+     * @return (String) Name of the domain the record belongs to.
      * 
      */
     public String domainName() {
@@ -79,7 +79,7 @@ public final class GetRecordsResult {
         return this.id;
     }
     /**
-     * @return A list of record IDs.
+     * @return (List) A list of record IDs.
      * 
      */
     public List<String> ids() {
@@ -89,7 +89,7 @@ public final class GetRecordsResult {
         return Optional.ofNullable(this.isLocked);
     }
     /**
-     * @return ISP line of the record.
+     * @return (String) ISP line of the record.
      * 
      */
     public Optional<String> line() {
@@ -99,28 +99,28 @@ public final class GetRecordsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of records. Each element contains the following attributes:
+     * @return A list of records.
      * 
      */
     public List<GetRecordsRecord> records() {
         return this.records;
     }
     /**
-     * @return Status of the record.
+     * @return (String) Status of the record.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return Type of the record.
+     * @return (String) Type of the record.
      * 
      */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
     /**
-     * @return A list of entire URLs. Each item format as `&lt;host_record&gt;.&lt;domain_name&gt;`.
+     * @return (List) A list of entire URLs. Each item format as `&lt;host_record&gt;.&lt;domain_name&gt;`.
      * 
      */
     public List<String> urls() {

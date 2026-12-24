@@ -136,7 +136,7 @@ export class RegistryEnterpriseSyncRule extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.240.0) The time when the synchronization rule was created.
+     * (String, Available since v1.240.0) The time when the synchronization rule was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -154,7 +154,7 @@ export class RegistryEnterpriseSyncRule extends pulumi.CustomResource {
      */
     declare public readonly namespaceName: pulumi.Output<string>;
     /**
-     * (Available since v1.240.0) The region ID of the source instance.
+     * (String, Available since v1.240.0) The region ID of the source instance.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -162,17 +162,17 @@ export class RegistryEnterpriseSyncRule extends pulumi.CustomResource {
      */
     declare public readonly repoName: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.240.0) The ID of the synchronization rule.
+     * (String, Available since v1.240.0) The ID of the synchronization rule.
      */
     declare public /*out*/ readonly repoSyncRuleId: pulumi.Output<string>;
     /**
-     * (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+     * (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      *
      * @deprecated Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      */
     declare public /*out*/ readonly ruleId: pulumi.Output<string>;
     /**
-     * The synchronization direction.
+     * (String) The synchronization direction.
      */
     declare public /*out*/ readonly syncDirection: pulumi.Output<string>;
     /**
@@ -183,6 +183,7 @@ export class RegistryEnterpriseSyncRule extends pulumi.CustomResource {
      * The synchronization scope. Valid values:
      * - `REPO`: Encrypts or decrypts data.
      * - `NAMESPACE`: Generates or verifies a digital signature.
+     *
      * > **NOTE:** From version 1.240.0, `syncScope` can be set.
      */
     declare public readonly syncScope: pulumi.Output<string>;
@@ -297,7 +298,7 @@ export class RegistryEnterpriseSyncRule extends pulumi.CustomResource {
  */
 export interface RegistryEnterpriseSyncRuleState {
     /**
-     * (Available since v1.240.0) The time when the synchronization rule was created.
+     * (String, Available since v1.240.0) The time when the synchronization rule was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -315,7 +316,7 @@ export interface RegistryEnterpriseSyncRuleState {
      */
     namespaceName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.240.0) The region ID of the source instance.
+     * (String, Available since v1.240.0) The region ID of the source instance.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -323,17 +324,17 @@ export interface RegistryEnterpriseSyncRuleState {
      */
     repoName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.240.0) The ID of the synchronization rule.
+     * (String, Available since v1.240.0) The ID of the synchronization rule.
      */
     repoSyncRuleId?: pulumi.Input<string | undefined>;
     /**
-     * (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+     * (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      *
      * @deprecated Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      */
     ruleId?: pulumi.Input<string | undefined>;
     /**
-     * The synchronization direction.
+     * (String) The synchronization direction.
      */
     syncDirection?: pulumi.Input<string | undefined>;
     /**
@@ -344,6 +345,7 @@ export interface RegistryEnterpriseSyncRuleState {
      * The synchronization scope. Valid values:
      * - `REPO`: Encrypts or decrypts data.
      * - `NAMESPACE`: Generates or verifies a digital signature.
+     *
      * > **NOTE:** From version 1.240.0, `syncScope` can be set.
      */
     syncScope?: pulumi.Input<string | undefined>;
@@ -409,6 +411,7 @@ export interface RegistryEnterpriseSyncRuleArgs {
      * The synchronization scope. Valid values:
      * - `REPO`: Encrypts or decrypts data.
      * - `NAMESPACE`: Generates or verifies a digital signature.
+     *
      * > **NOTE:** From version 1.240.0, `syncScope` can be set.
      */
     syncScope?: pulumi.Input<string | undefined>;

@@ -18,14 +18,20 @@ public final class GetClustersArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetClustersArgs Empty = new GetClustersArgs();
 
     /**
-     * Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     @Import(name="dbType")
     private @Nullable Output<String> dbType;
 
     /**
-     * @return Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * @return Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     public Optional<Output<String>> dbType() {
@@ -141,7 +147,10 @@ public final class GetClustersArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param dbType Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+         * @param dbType Database type. If no value is specified, all types are returned. Supported values:
+         * - `MySQL`: PolarDB for MySQL.
+         * - `PostgreSQL`: PolarDB for PostgreSQL.
+         * - `Oracle`: PolarDB for Oracle.
          * 
          * @return builder
          * 
@@ -152,7 +161,10 @@ public final class GetClustersArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param dbType Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+         * @param dbType Database type. If no value is specified, all types are returned. Supported values:
+         * - `MySQL`: PolarDB for MySQL.
+         * - `PostgreSQL`: PolarDB for PostgreSQL.
+         * - `Oracle`: PolarDB for Oracle.
          * 
          * @return builder
          * 

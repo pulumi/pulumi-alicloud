@@ -63,14 +63,14 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     @Import(name="networkMode", required=true)
     private Output<Integer> networkMode;
 
     /**
-     * @return The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+     * @return The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
      * 
      */
     public Output<Integer> networkMode() {
@@ -184,7 +184,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkMode The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+         * @param networkMode The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class ClusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param networkMode The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+         * @param networkMode The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
          * 
          * @return builder
          * 

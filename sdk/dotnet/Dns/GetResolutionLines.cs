@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.60.0.
+        /// &gt; **NOTE:** Available since v1.60.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.60.0.
+        /// &gt; **NOTE:** Available since v1.60.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides a list of DNS Resolution Lines in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.60.0.
+        /// &gt; **NOTE:** Available since v1.60.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -155,6 +155,10 @@ namespace Pulumi.AliCloud.Dns
 
         [Input("lineNames")]
         private List<string>? _lineNames;
+
+        /// <summary>
+        /// A list of line names.
+        /// </summary>
         public List<string> LineNames
         {
             get => _lineNames ?? (_lineNames = new List<string>());
@@ -219,6 +223,10 @@ namespace Pulumi.AliCloud.Dns
 
         [Input("lineNames")]
         private InputList<string>? _lineNames;
+
+        /// <summary>
+        /// A list of line names.
+        /// </summary>
         public InputList<string> LineNames
         {
             get => _lineNames ?? (_lineNames = new InputList<string>());
@@ -254,16 +262,16 @@ namespace Pulumi.AliCloud.Dns
         public readonly string Id;
         public readonly string? Lang;
         /// <summary>
-        /// Line code.
+        /// (List) A list of lines codes.
         /// </summary>
         public readonly ImmutableArray<string> LineCodes;
         /// <summary>
-        /// A list of line display names.
+        /// (List) A list of line display names.
         /// </summary>
         public readonly ImmutableArray<string> LineDisplayNames;
         public readonly ImmutableArray<string> LineNames;
         /// <summary>
-        /// A list of cloud resolution line. Each element contains the following attributes:
+        /// A list of cloud resolution line.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetResolutionLinesLineResult> Lines;
         public readonly string? OutputFile;

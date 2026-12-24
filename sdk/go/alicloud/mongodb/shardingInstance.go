@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.40.0.
 //
+// > **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // > **NOTE:**  The following regions don't support create Classic network MongoDB Sharding Instance.
 // [`cn-zhangjiakou`,`cn-huhehaote`,`ap-southeast-3`,`ap-southeast-5`,`me-east-1`,`ap-northeast-1`,`eu-west-1`]
 //
@@ -119,14 +121,20 @@ type ShardingInstance struct {
 
 	// Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
 	AccountPassword pulumi.StringPtrOutput `pulumi:"accountPassword"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+	AccountPasswordWo pulumi.StringPtrOutput `pulumi:"accountPasswordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+	AccountPasswordWoVersion pulumi.IntPtrOutput `pulumi:"accountPasswordWoVersion"`
 	// Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
 	// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+	//
 	// > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
 	AutoRenewDuration pulumi.IntOutput `pulumi:"autoRenewDuration"`
 	// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
 	BackupInterval pulumi.StringOutput `pulumi:"backupInterval"`
-	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
 	BackupPeriods pulumi.StringArrayOutput `pulumi:"backupPeriods"`
 	// The retention period of full backups.
 	BackupRetentionPeriod pulumi.IntOutput `pulumi:"backupRetentionPeriod"`
@@ -137,34 +145,44 @@ type ShardingInstance struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey pulumi.StringPtrOutput `pulumi:"cloudDiskEncryptionKey"`
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerLists ShardingInstanceConfigServerListArrayOutput `pulumi:"configServerLists"`
+	ConfigServerList ShardingInstanceConfigServerListOutput `pulumi:"configServerList"`
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection pulumi.BoolPtrOutput `pulumi:"dbInstanceReleaseProtection"`
 	// Specifies whether to enable the log backup feature. Valid values:
 	EnableBackupLog pulumi.IntOutput `pulumi:"enableBackupLog"`
 	// Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
 	Encrypted pulumi.BoolPtrOutput `pulumi:"encrypted"`
-	// The ID of the custom key.
+	// The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	EncryptionKey pulumi.StringOutput `pulumi:"encryptionKey"`
-	// The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+	// The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+	//
+	// > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
 	EncryptorName pulumi.StringOutput `pulumi:"encryptorName"`
-	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+	//
+	// > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
 	// Specifies whether to forcibly enable SSL encryption for connections. Valid values:
 	ForceEncryption pulumi.StringOutput `pulumi:"forceEncryption"`
 	// The list of Global Security Group Ids.
 	GlobalSecurityGroupLists pulumi.StringArrayOutput `pulumi:"globalSecurityGroupLists"`
-	// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+	// Configure the zone where the hidden node is located to deploy multiple zones.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
 	HiddenZoneId pulumi.StringPtrOutput `pulumi:"hiddenZoneId"`
-	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+	//
+	// > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
-	// (Available since v1.271.0) A list of instance keys.
+	// (List, Available since v1.271.0) A list of instance keys.
 	KeyIds pulumi.StringArrayOutput `pulumi:"keyIds"`
 	// An KMS encrypts password used to a instance. If the `accountPassword` is filled in, this field will be ignored.
 	KmsEncryptedPassword pulumi.StringPtrOutput `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapOutput `pulumi:"kmsEncryptionContext"`
-	// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+	// The number of days for which log backups are retained. Valid values: `7` to `730`.
+	//
+	// > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
 	LogBackupRetentionPeriod pulumi.IntOutput `pulumi:"logBackupRetentionPeriod"`
 	// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
 	MaintainEndTime pulumi.StringOutput `pulumi:"maintainEndTime"`
@@ -179,11 +197,12 @@ type ShardingInstance struct {
 	// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
 	// - `UPGRADE`: The specifications are upgraded.
 	// - `DOWNGRADE`: The specifications are downgraded.
-	//   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+	//
+	// > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
 	OrderType pulumi.StringPtrOutput `pulumi:"orderType"`
 	// Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
 	Parameters ShardingInstanceParameterArrayOutput `pulumi:"parameters"`
-	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
 	Period pulumi.IntOutput `pulumi:"period"`
 	// The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
 	ProtocolType pulumi.StringOutput `pulumi:"protocolType"`
@@ -192,13 +211,16 @@ type ShardingInstance struct {
 	// The ID of the Resource Group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+	//
 	// > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
 	RestoreTime pulumi.StringPtrOutput `pulumi:"restoreTime"`
-	// (Available since v1.42.0) Instance data backup retention days.
+	// (Int, Available since v1.42.0) Instance data backup retention days.
 	RetentionPeriod pulumi.IntOutput `pulumi:"retentionPeriod"`
 	// The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
 	RoleArn pulumi.StringOutput `pulumi:"roleArn"`
-	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
 	SecondaryZoneId pulumi.StringPtrOutput `pulumi:"secondaryZoneId"`
 	// The Security Group ID of ECS.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
@@ -218,19 +240,24 @@ type ShardingInstance struct {
 	// - `Open`: turn on SSL encryption.
 	// - `Close`: turn off SSL encryption.
 	// - `Update`: update SSL certificate.
+	//
 	// > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
 	SslAction pulumi.StringPtrOutput `pulumi:"sslAction"`
-	// (Available since v1.259.0) The status of the SSL feature.
+	// (String, Available since v1.259.0) The status of the SSL feature.
 	SslStatus pulumi.StringOutput `pulumi:"sslStatus"`
 	// The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
 	StorageEngine pulumi.StringOutput `pulumi:"storageEngine"`
-	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+	//
+	// > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
 	StorageType pulumi.StringOutput `pulumi:"storageType"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	TdeStatus pulumi.StringOutput `pulumi:"tdeStatus"`
-	// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+	// The ID of the VPC. ->
+	//
+	// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
@@ -260,8 +287,12 @@ func NewShardingInstance(ctx *pulumi.Context,
 	if args.AccountPassword != nil {
 		args.AccountPassword = pulumi.ToSecret(args.AccountPassword).(pulumi.StringPtrInput)
 	}
+	if args.AccountPasswordWo != nil {
+		args.AccountPasswordWo = pulumi.ToSecret(args.AccountPasswordWo).(pulumi.StringPtrInput)
+	}
 	secrets := pulumi.AdditionalSecretOutputs([]string{
 		"accountPassword",
+		"accountPasswordWo",
 	})
 	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
@@ -289,14 +320,20 @@ func GetShardingInstance(ctx *pulumi.Context,
 type shardingInstanceState struct {
 	// Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
 	AccountPassword *string `pulumi:"accountPassword"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
 	// Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+	//
 	// > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
 	// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
 	BackupInterval *string `pulumi:"backupInterval"`
-	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
 	BackupPeriods []string `pulumi:"backupPeriods"`
 	// The retention period of full backups.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
@@ -307,34 +344,44 @@ type shardingInstanceState struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey *string `pulumi:"cloudDiskEncryptionKey"`
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerLists []ShardingInstanceConfigServerList `pulumi:"configServerLists"`
+	ConfigServerList *ShardingInstanceConfigServerList `pulumi:"configServerList"`
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection *bool `pulumi:"dbInstanceReleaseProtection"`
 	// Specifies whether to enable the log backup feature. Valid values:
 	EnableBackupLog *int `pulumi:"enableBackupLog"`
 	// Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
 	Encrypted *bool `pulumi:"encrypted"`
-	// The ID of the custom key.
+	// The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	EncryptionKey *string `pulumi:"encryptionKey"`
-	// The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+	// The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+	//
+	// > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
 	EncryptorName *string `pulumi:"encryptorName"`
-	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+	//
+	// > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
 	EngineVersion *string `pulumi:"engineVersion"`
 	// Specifies whether to forcibly enable SSL encryption for connections. Valid values:
 	ForceEncryption *string `pulumi:"forceEncryption"`
 	// The list of Global Security Group Ids.
 	GlobalSecurityGroupLists []string `pulumi:"globalSecurityGroupLists"`
-	// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+	// Configure the zone where the hidden node is located to deploy multiple zones.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
 	HiddenZoneId *string `pulumi:"hiddenZoneId"`
-	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+	//
+	// > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// (Available since v1.271.0) A list of instance keys.
+	// (List, Available since v1.271.0) A list of instance keys.
 	KeyIds []string `pulumi:"keyIds"`
 	// An KMS encrypts password used to a instance. If the `accountPassword` is filled in, this field will be ignored.
 	KmsEncryptedPassword *string `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext map[string]string `pulumi:"kmsEncryptionContext"`
-	// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+	// The number of days for which log backups are retained. Valid values: `7` to `730`.
+	//
+	// > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
 	LogBackupRetentionPeriod *int `pulumi:"logBackupRetentionPeriod"`
 	// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
 	MaintainEndTime *string `pulumi:"maintainEndTime"`
@@ -349,11 +396,12 @@ type shardingInstanceState struct {
 	// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
 	// - `UPGRADE`: The specifications are upgraded.
 	// - `DOWNGRADE`: The specifications are downgraded.
-	//   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+	//
+	// > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
 	OrderType *string `pulumi:"orderType"`
 	// Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
 	Parameters []ShardingInstanceParameter `pulumi:"parameters"`
-	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
 	Period *int `pulumi:"period"`
 	// The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
 	ProtocolType *string `pulumi:"protocolType"`
@@ -362,13 +410,16 @@ type shardingInstanceState struct {
 	// The ID of the Resource Group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+	//
 	// > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
 	RestoreTime *string `pulumi:"restoreTime"`
-	// (Available since v1.42.0) Instance data backup retention days.
+	// (Int, Available since v1.42.0) Instance data backup retention days.
 	RetentionPeriod *int `pulumi:"retentionPeriod"`
 	// The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
 	RoleArn *string `pulumi:"roleArn"`
-	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
 	SecondaryZoneId *string `pulumi:"secondaryZoneId"`
 	// The Security Group ID of ECS.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -388,19 +439,24 @@ type shardingInstanceState struct {
 	// - `Open`: turn on SSL encryption.
 	// - `Close`: turn off SSL encryption.
 	// - `Update`: update SSL certificate.
+	//
 	// > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
 	SslAction *string `pulumi:"sslAction"`
-	// (Available since v1.259.0) The status of the SSL feature.
+	// (String, Available since v1.259.0) The status of the SSL feature.
 	SslStatus *string `pulumi:"sslStatus"`
 	// The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
 	StorageEngine *string `pulumi:"storageEngine"`
-	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+	//
+	// > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
 	StorageType *string `pulumi:"storageType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	TdeStatus *string `pulumi:"tdeStatus"`
-	// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+	// The ID of the VPC. ->
+	//
+	// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 	VpcId *string `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -414,14 +470,20 @@ type shardingInstanceState struct {
 type ShardingInstanceState struct {
 	// Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
 	AccountPassword pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+	AccountPasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+	AccountPasswordWoVersion pulumi.IntPtrInput
 	// Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
 	AutoRenew pulumi.BoolPtrInput
 	// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+	//
 	// > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
 	AutoRenewDuration pulumi.IntPtrInput
 	// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
 	BackupInterval pulumi.StringPtrInput
-	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
 	BackupPeriods pulumi.StringArrayInput
 	// The retention period of full backups.
 	BackupRetentionPeriod pulumi.IntPtrInput
@@ -432,34 +494,44 @@ type ShardingInstanceState struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey pulumi.StringPtrInput
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerLists ShardingInstanceConfigServerListArrayInput
+	ConfigServerList ShardingInstanceConfigServerListPtrInput
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection pulumi.BoolPtrInput
 	// Specifies whether to enable the log backup feature. Valid values:
 	EnableBackupLog pulumi.IntPtrInput
 	// Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
 	Encrypted pulumi.BoolPtrInput
-	// The ID of the custom key.
+	// The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	EncryptionKey pulumi.StringPtrInput
-	// The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+	// The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+	//
+	// > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
 	EncryptorName pulumi.StringPtrInput
-	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+	//
+	// > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
 	EngineVersion pulumi.StringPtrInput
 	// Specifies whether to forcibly enable SSL encryption for connections. Valid values:
 	ForceEncryption pulumi.StringPtrInput
 	// The list of Global Security Group Ids.
 	GlobalSecurityGroupLists pulumi.StringArrayInput
-	// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+	// Configure the zone where the hidden node is located to deploy multiple zones.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
 	HiddenZoneId pulumi.StringPtrInput
-	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+	//
+	// > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
 	InstanceChargeType pulumi.StringPtrInput
-	// (Available since v1.271.0) A list of instance keys.
+	// (List, Available since v1.271.0) A list of instance keys.
 	KeyIds pulumi.StringArrayInput
 	// An KMS encrypts password used to a instance. If the `accountPassword` is filled in, this field will be ignored.
 	KmsEncryptedPassword pulumi.StringPtrInput
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapInput
-	// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+	// The number of days for which log backups are retained. Valid values: `7` to `730`.
+	//
+	// > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
 	LogBackupRetentionPeriod pulumi.IntPtrInput
 	// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
 	MaintainEndTime pulumi.StringPtrInput
@@ -474,11 +546,12 @@ type ShardingInstanceState struct {
 	// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
 	// - `UPGRADE`: The specifications are upgraded.
 	// - `DOWNGRADE`: The specifications are downgraded.
-	//   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+	//
+	// > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
 	OrderType pulumi.StringPtrInput
 	// Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
 	Parameters ShardingInstanceParameterArrayInput
-	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
 	Period pulumi.IntPtrInput
 	// The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
 	ProtocolType pulumi.StringPtrInput
@@ -487,13 +560,16 @@ type ShardingInstanceState struct {
 	// The ID of the Resource Group.
 	ResourceGroupId pulumi.StringPtrInput
 	// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+	//
 	// > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
 	RestoreTime pulumi.StringPtrInput
-	// (Available since v1.42.0) Instance data backup retention days.
+	// (Int, Available since v1.42.0) Instance data backup retention days.
 	RetentionPeriod pulumi.IntPtrInput
 	// The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
 	RoleArn pulumi.StringPtrInput
-	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
 	SecondaryZoneId pulumi.StringPtrInput
 	// The Security Group ID of ECS.
 	SecurityGroupId pulumi.StringPtrInput
@@ -513,19 +589,24 @@ type ShardingInstanceState struct {
 	// - `Open`: turn on SSL encryption.
 	// - `Close`: turn off SSL encryption.
 	// - `Update`: update SSL certificate.
+	//
 	// > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
 	SslAction pulumi.StringPtrInput
-	// (Available since v1.259.0) The status of the SSL feature.
+	// (String, Available since v1.259.0) The status of the SSL feature.
 	SslStatus pulumi.StringPtrInput
 	// The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
 	StorageEngine pulumi.StringPtrInput
-	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+	//
+	// > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
 	StorageType pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	TdeStatus pulumi.StringPtrInput
-	// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+	// The ID of the VPC. ->
+	//
+	// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 	VpcId pulumi.StringPtrInput
 	// The virtual switch ID to launch DB instances in one VPC.
 	VswitchId pulumi.StringPtrInput
@@ -549,14 +630,20 @@ func ShardingInstanceExists(ctx *pulumi.Context,
 type shardingInstanceArgs struct {
 	// Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
 	AccountPassword *string `pulumi:"accountPassword"`
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
 	// Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+	//
 	// > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
 	AutoRenewDuration *int `pulumi:"autoRenewDuration"`
 	// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
 	BackupInterval *string `pulumi:"backupInterval"`
-	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
 	BackupPeriods []string `pulumi:"backupPeriods"`
 	// The retention period of full backups.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
@@ -567,32 +654,42 @@ type shardingInstanceArgs struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey *string `pulumi:"cloudDiskEncryptionKey"`
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerLists []ShardingInstanceConfigServerList `pulumi:"configServerLists"`
+	ConfigServerList *ShardingInstanceConfigServerList `pulumi:"configServerList"`
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection *bool `pulumi:"dbInstanceReleaseProtection"`
 	// Specifies whether to enable the log backup feature. Valid values:
 	EnableBackupLog *int `pulumi:"enableBackupLog"`
 	// Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
 	Encrypted *bool `pulumi:"encrypted"`
-	// The ID of the custom key.
+	// The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	EncryptionKey *string `pulumi:"encryptionKey"`
-	// The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+	// The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+	//
+	// > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
 	EncryptorName *string `pulumi:"encryptorName"`
-	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+	//
+	// > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
 	EngineVersion string `pulumi:"engineVersion"`
 	// Specifies whether to forcibly enable SSL encryption for connections. Valid values:
 	ForceEncryption *string `pulumi:"forceEncryption"`
 	// The list of Global Security Group Ids.
 	GlobalSecurityGroupLists []string `pulumi:"globalSecurityGroupLists"`
-	// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+	// Configure the zone where the hidden node is located to deploy multiple zones.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
 	HiddenZoneId *string `pulumi:"hiddenZoneId"`
-	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+	//
+	// > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// An KMS encrypts password used to a instance. If the `accountPassword` is filled in, this field will be ignored.
 	KmsEncryptedPassword *string `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext map[string]string `pulumi:"kmsEncryptionContext"`
-	// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+	// The number of days for which log backups are retained. Valid values: `7` to `730`.
+	//
+	// > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
 	LogBackupRetentionPeriod *int `pulumi:"logBackupRetentionPeriod"`
 	// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
 	MaintainEndTime *string `pulumi:"maintainEndTime"`
@@ -607,11 +704,12 @@ type shardingInstanceArgs struct {
 	// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
 	// - `UPGRADE`: The specifications are upgraded.
 	// - `DOWNGRADE`: The specifications are downgraded.
-	//   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+	//
+	// > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
 	OrderType *string `pulumi:"orderType"`
 	// Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
 	Parameters []ShardingInstanceParameter `pulumi:"parameters"`
-	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
 	Period *int `pulumi:"period"`
 	// The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
 	ProtocolType *string `pulumi:"protocolType"`
@@ -620,11 +718,14 @@ type shardingInstanceArgs struct {
 	// The ID of the Resource Group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+	//
 	// > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
 	RestoreTime *string `pulumi:"restoreTime"`
 	// The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
 	RoleArn *string `pulumi:"roleArn"`
-	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
 	SecondaryZoneId *string `pulumi:"secondaryZoneId"`
 	// The Security Group ID of ECS.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
@@ -644,17 +745,22 @@ type shardingInstanceArgs struct {
 	// - `Open`: turn on SSL encryption.
 	// - `Close`: turn off SSL encryption.
 	// - `Update`: update SSL certificate.
+	//
 	// > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
 	SslAction *string `pulumi:"sslAction"`
 	// The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
 	StorageEngine *string `pulumi:"storageEngine"`
-	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+	//
+	// > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
 	StorageType *string `pulumi:"storageType"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	TdeStatus *string `pulumi:"tdeStatus"`
-	// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+	// The ID of the VPC. ->
+	//
+	// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 	VpcId *string `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -667,14 +773,20 @@ type shardingInstanceArgs struct {
 type ShardingInstanceArgs struct {
 	// Password of the root account. It is a string of 6 to 32 characters and is composed of letters, numbers, and underlines.
 	AccountPassword pulumi.StringPtrInput
+	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+	AccountPasswordWo pulumi.StringPtrInput
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+	AccountPasswordWoVersion pulumi.IntPtrInput
 	// Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
 	AutoRenew pulumi.BoolPtrInput
 	// The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+	//
 	// > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
 	AutoRenewDuration pulumi.IntPtrInput
 	// The frequency at which high-frequency backups are created. Valid values: `-1`, `15`, `30`, `60`, `120`, `180`, `240`, `360`, `480`, `720`.
 	BackupInterval pulumi.StringPtrInput
-	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+	// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
 	BackupPeriods pulumi.StringArrayInput
 	// The retention period of full backups.
 	BackupRetentionPeriod pulumi.IntPtrInput
@@ -685,32 +797,42 @@ type ShardingInstanceArgs struct {
 	// The ID of the encryption key.
 	CloudDiskEncryptionKey pulumi.StringPtrInput
 	// The ConfigServer nodes of the instance. See `configServerList` below.
-	ConfigServerLists ShardingInstanceConfigServerListArrayInput
+	ConfigServerList ShardingInstanceConfigServerListPtrInput
 	// Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
 	DbInstanceReleaseProtection pulumi.BoolPtrInput
 	// Specifies whether to enable the log backup feature. Valid values:
 	EnableBackupLog pulumi.IntPtrInput
 	// Whether to enable cloud disk encryption. Default value: `false`. Valid values: `true`, `false`.
 	Encrypted pulumi.BoolPtrInput
-	// The ID of the custom key.
+	// The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	EncryptionKey pulumi.StringPtrInput
-	// The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+	// The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+	//
+	// > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
 	EncryptorName pulumi.StringPtrInput
-	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+	// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+	//
+	// > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
 	EngineVersion pulumi.StringInput
 	// Specifies whether to forcibly enable SSL encryption for connections. Valid values:
 	ForceEncryption pulumi.StringPtrInput
 	// The list of Global Security Group Ids.
 	GlobalSecurityGroupLists pulumi.StringArrayInput
-	// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+	// Configure the zone where the hidden node is located to deploy multiple zones.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
 	HiddenZoneId pulumi.StringPtrInput
-	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+	// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+	//
+	// > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
 	InstanceChargeType pulumi.StringPtrInput
 	// An KMS encrypts password used to a instance. If the `accountPassword` is filled in, this field will be ignored.
 	KmsEncryptedPassword pulumi.StringPtrInput
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating instance with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapInput
-	// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+	// The number of days for which log backups are retained. Valid values: `7` to `730`.
+	//
+	// > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
 	LogBackupRetentionPeriod pulumi.IntPtrInput
 	// The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time).
 	MaintainEndTime pulumi.StringPtrInput
@@ -725,11 +847,12 @@ type ShardingInstanceArgs struct {
 	// The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
 	// - `UPGRADE`: The specifications are upgraded.
 	// - `DOWNGRADE`: The specifications are downgraded.
-	//   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+	//
+	// > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
 	OrderType pulumi.StringPtrInput
 	// Set of parameters needs to be set after mongodb instance was launched. See `parameters` below.
 	Parameters ShardingInstanceParameterArrayInput
-	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+	// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
 	Period pulumi.IntPtrInput
 	// The type of the access protocol. Valid values: `mongodb` or `dynamodb`.
 	ProtocolType pulumi.StringPtrInput
@@ -738,11 +861,14 @@ type ShardingInstanceArgs struct {
 	// The ID of the Resource Group.
 	ResourceGroupId pulumi.StringPtrInput
 	// The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+	//
 	// > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
 	RestoreTime pulumi.StringPtrInput
 	// The Alibaba Cloud Resource Name (ARN) of the specified Resource Access Management (RAM) role.
 	RoleArn pulumi.StringPtrInput
-	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+	// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+	//
+	// > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
 	SecondaryZoneId pulumi.StringPtrInput
 	// The Security Group ID of ECS.
 	SecurityGroupId pulumi.StringPtrInput
@@ -762,17 +888,22 @@ type ShardingInstanceArgs struct {
 	// - `Open`: turn on SSL encryption.
 	// - `Close`: turn off SSL encryption.
 	// - `Update`: update SSL certificate.
+	//
 	// > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
 	SslAction pulumi.StringPtrInput
 	// The storage engine of the instance. Default value: `WiredTiger`. Valid values: `WiredTiger`, `RocksDB`.
 	StorageEngine pulumi.StringPtrInput
-	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+	// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+	//
+	// > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
 	StorageType pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+	// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 	TdeStatus pulumi.StringPtrInput
-	// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+	// The ID of the VPC. ->
+	//
+	// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 	VpcId pulumi.StringPtrInput
 	// The virtual switch ID to launch DB instances in one VPC.
 	VswitchId pulumi.StringPtrInput
@@ -873,12 +1004,24 @@ func (o ShardingInstanceOutput) AccountPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringPtrOutput { return v.AccountPassword }).(pulumi.StringPtrOutput)
 }
 
+// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+func (o ShardingInstanceOutput) AccountPasswordWo() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ShardingInstance) pulumi.StringPtrOutput { return v.AccountPasswordWo }).(pulumi.StringPtrOutput)
+}
+
+// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+func (o ShardingInstanceOutput) AccountPasswordWoVersion() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ShardingInstance) pulumi.IntPtrOutput { return v.AccountPasswordWoVersion }).(pulumi.IntPtrOutput)
+}
+
 // Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
 func (o ShardingInstanceOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
 // The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+//
 // > **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
 func (o ShardingInstanceOutput) AutoRenewDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.IntOutput { return v.AutoRenewDuration }).(pulumi.IntOutput)
@@ -889,7 +1032,7 @@ func (o ShardingInstanceOutput) BackupInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.BackupInterval }).(pulumi.StringOutput)
 }
 
-// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+// MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
 func (o ShardingInstanceOutput) BackupPeriods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringArrayOutput { return v.BackupPeriods }).(pulumi.StringArrayOutput)
 }
@@ -915,8 +1058,8 @@ func (o ShardingInstanceOutput) CloudDiskEncryptionKey() pulumi.StringPtrOutput 
 }
 
 // The ConfigServer nodes of the instance. See `configServerList` below.
-func (o ShardingInstanceOutput) ConfigServerLists() ShardingInstanceConfigServerListArrayOutput {
-	return o.ApplyT(func(v *ShardingInstance) ShardingInstanceConfigServerListArrayOutput { return v.ConfigServerLists }).(ShardingInstanceConfigServerListArrayOutput)
+func (o ShardingInstanceOutput) ConfigServerList() ShardingInstanceConfigServerListOutput {
+	return o.ApplyT(func(v *ShardingInstance) ShardingInstanceConfigServerListOutput { return v.ConfigServerList }).(ShardingInstanceConfigServerListOutput)
 }
 
 // Indicates whether release protection is enabled for the instance. Valid values: `true`, `false`.
@@ -934,17 +1077,21 @@ func (o ShardingInstanceOutput) Encrypted() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.BoolPtrOutput { return v.Encrypted }).(pulumi.BoolPtrOutput)
 }
 
-// The ID of the custom key.
+// The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 func (o ShardingInstanceOutput) EncryptionKey() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.EncryptionKey }).(pulumi.StringOutput)
 }
 
-// The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+// The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+//
+// > **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
 func (o ShardingInstanceOutput) EncryptorName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.EncryptorName }).(pulumi.StringOutput)
 }
 
-// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+// Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+//
+// > **NOTE:** From version 1.225.1, `engineVersion` can be modified.
 func (o ShardingInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
@@ -959,17 +1106,21 @@ func (o ShardingInstanceOutput) GlobalSecurityGroupLists() pulumi.StringArrayOut
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringArrayOutput { return v.GlobalSecurityGroupLists }).(pulumi.StringArrayOutput)
 }
 
-// Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+// Configure the zone where the hidden node is located to deploy multiple zones.
+//
+// > **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
 func (o ShardingInstanceOutput) HiddenZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringPtrOutput { return v.HiddenZoneId }).(pulumi.StringPtrOutput)
 }
 
-// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+// The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+//
+// > **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
 func (o ShardingInstanceOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.271.0) A list of instance keys.
+// (List, Available since v1.271.0) A list of instance keys.
 func (o ShardingInstanceOutput) KeyIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringArrayOutput { return v.KeyIds }).(pulumi.StringArrayOutput)
 }
@@ -984,7 +1135,9 @@ func (o ShardingInstanceOutput) KmsEncryptionContext() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringMapOutput { return v.KmsEncryptionContext }).(pulumi.StringMapOutput)
 }
 
-// The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+// The number of days for which log backups are retained. Valid values: `7` to `730`.
+//
+// > **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
 func (o ShardingInstanceOutput) LogBackupRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.IntOutput { return v.LogBackupRetentionPeriod }).(pulumi.IntOutput)
 }
@@ -1015,9 +1168,10 @@ func (o ShardingInstanceOutput) NetworkType() pulumi.StringOutput {
 }
 
 // The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
-//   - `UPGRADE`: The specifications are upgraded.
-//   - `DOWNGRADE`: The specifications are downgraded.
-//     **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+// - `UPGRADE`: The specifications are upgraded.
+// - `DOWNGRADE`: The specifications are downgraded.
+//
+// > **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
 func (o ShardingInstanceOutput) OrderType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringPtrOutput { return v.OrderType }).(pulumi.StringPtrOutput)
 }
@@ -1027,7 +1181,7 @@ func (o ShardingInstanceOutput) Parameters() ShardingInstanceParameterArrayOutpu
 	return o.ApplyT(func(v *ShardingInstance) ShardingInstanceParameterArrayOutput { return v.Parameters }).(ShardingInstanceParameterArrayOutput)
 }
 
-// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+// The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
 func (o ShardingInstanceOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.IntOutput { return v.Period }).(pulumi.IntOutput)
 }
@@ -1048,12 +1202,13 @@ func (o ShardingInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 }
 
 // The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+//
 // > **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
 func (o ShardingInstanceOutput) RestoreTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringPtrOutput { return v.RestoreTime }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.42.0) Instance data backup retention days.
+// (Int, Available since v1.42.0) Instance data backup retention days.
 func (o ShardingInstanceOutput) RetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.IntOutput { return v.RetentionPeriod }).(pulumi.IntOutput)
 }
@@ -1063,7 +1218,9 @@ func (o ShardingInstanceOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.RoleArn }).(pulumi.StringOutput)
 }
 
-// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+// Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+//
+// > **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
 func (o ShardingInstanceOutput) SecondaryZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringPtrOutput { return v.SecondaryZoneId }).(pulumi.StringPtrOutput)
 }
@@ -1104,12 +1261,13 @@ func (o ShardingInstanceOutput) SrcDbInstanceId() pulumi.StringPtrOutput {
 // - `Open`: turn on SSL encryption.
 // - `Close`: turn off SSL encryption.
 // - `Update`: update SSL certificate.
+//
 // > **NOTE:** Once `sslAction` is set, it isn't allowed to be removed from the Terraform code.
 func (o ShardingInstanceOutput) SslAction() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringPtrOutput { return v.SslAction }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.259.0) The status of the SSL feature.
+// (String, Available since v1.259.0) The status of the SSL feature.
 func (o ShardingInstanceOutput) SslStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.SslStatus }).(pulumi.StringOutput)
 }
@@ -1119,7 +1277,9 @@ func (o ShardingInstanceOutput) StorageEngine() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.StorageEngine }).(pulumi.StringOutput)
 }
 
-// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+// The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+//
+// > **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
 func (o ShardingInstanceOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.StorageType }).(pulumi.StringOutput)
 }
@@ -1129,12 +1289,14 @@ func (o ShardingInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+// The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
 func (o ShardingInstanceOutput) TdeStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.TdeStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+// The ID of the VPC. ->
+//
+// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 func (o ShardingInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingInstance) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }

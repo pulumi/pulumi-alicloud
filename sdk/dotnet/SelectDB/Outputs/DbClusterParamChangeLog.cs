@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
     public sealed class DbClusterParamChangeLog
     {
         /// <summary>
-        /// The id of parameter change.
+        /// (Int) The id of parameter change.
         /// </summary>
         public readonly int? ConfigId;
         /// <summary>
-        /// When the parameter change is created.
+        /// (String) When the parameter change is created.
         /// </summary>
         public readonly string? GmtCreated;
         /// <summary>
-        /// When the parameter change is modified.
+        /// (String) When the parameter change is modified.
         /// </summary>
         public readonly string? GmtModified;
         /// <summary>
-        /// Whether the parameter changing is applied.
+        /// (Bool) Whether the parameter changing is applied.
         /// </summary>
         public readonly bool? IsApplied;
         /// <summary>
-        /// Changed parameter name.
+        /// (String) Changed parameter name.
         /// </summary>
         public readonly string? Name;
         /// <summary>
-        /// The new value of parameter.
+        /// (String) The new value of parameter.
         /// </summary>
         public readonly string? NewValue;
         /// <summary>
-        /// The old value of parameter.
+        /// (String) The old value of parameter.
         /// </summary>
         public readonly string? OldValue;
 

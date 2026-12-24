@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.93.0+.
+ * > **NOTE:** Available since v1.93.0+.
  *
  * ## Example Usage
  *
@@ -74,7 +74,7 @@ export interface GetPolicyAttachmentsArgs {
  */
 export interface GetPolicyAttachmentsResult {
     /**
-     * A list of Resource Manager Policy Attachment. Each element contains the following attributes:
+     * A list of Resource Manager Policy Attachment.
      */
     readonly attachments: outputs.resourcemanager.GetPolicyAttachmentsAttachment[];
     /**
@@ -82,36 +82,36 @@ export interface GetPolicyAttachmentsResult {
      */
     readonly id: string;
     /**
-     * A list of Resource Manager Policy Attachment IDs.
+     * (List) A list of Resource Manager Policy Attachment IDs.
      */
     readonly ids: string[];
     readonly language?: string;
     readonly outputFile?: string;
     /**
-     * The name of the policy.
+     * (String) The name of the policy.
      */
     readonly policyName?: string;
     /**
-     * The type of the policy.
+     * (String) The type of the policy.
      */
     readonly policyType?: string;
     /**
-     * The name of the object to which the policy is attached.
+     * (String) The name of the object to which the policy is attached.
      */
     readonly principalName?: string;
     /**
-     * The type of the object to which the policy is attached.
+     * (String) The type of the object to which the policy is attached.
      */
     readonly principalType?: string;
     /**
-     * The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
+     * (String) The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
      */
     readonly resourceGroupId?: string;
 }
 /**
  * This data source provides the Resource Manager Policy Attachments of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.93.0+.
+ * > **NOTE:** Available since v1.93.0+.
  *
  * ## Example Usage
  *

@@ -117,13 +117,13 @@ type GetAccountsArgs struct {
 
 // A collection of values returned by getAccounts.
 type GetAccountsResult struct {
-	// A list of PolarDB cluster accounts. Each element contains the following attributes:
+	// A list of PolarDB cluster accounts.
 	Accounts    []GetAccountsAccount `pulumi:"accounts"`
 	DbClusterId string               `pulumi:"dbClusterId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string  `pulumi:"id"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// Account name of the cluster.
+	// (List) Account name of the cluster.
 	Names []string `pulumi:"names"`
 }
 
@@ -159,7 +159,7 @@ func (o GetAccountsResultOutput) ToGetAccountsResultOutputWithContext(ctx contex
 	return o
 }
 
-// A list of PolarDB cluster accounts. Each element contains the following attributes:
+// A list of PolarDB cluster accounts.
 func (o GetAccountsResultOutput) Accounts() GetAccountsAccountArrayOutput {
 	return o.ApplyT(func(v GetAccountsResult) []GetAccountsAccount { return v.Accounts }).(GetAccountsAccountArrayOutput)
 }
@@ -177,7 +177,7 @@ func (o GetAccountsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAccountsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// Account name of the cluster.
+// (List) Account name of the cluster.
 func (o GetAccountsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAccountsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

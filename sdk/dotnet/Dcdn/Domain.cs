@@ -87,13 +87,13 @@ namespace Pulumi.AliCloud.Dcdn
         public Output<string> CertName { get; private set; } = null!;
 
         /// <summary>
-        /// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `Cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+        /// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `Cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
         /// </summary>
         [Output("certRegion")]
         public Output<string> CertRegion { get; private set; } = null!;
 
         /// <summary>
-        /// The certificate type.
+        /// The certificate type. Valid values: `Upload`, `Cas`, `Free`.
         /// </summary>
         [Output("certType")]
         public Output<string> CertType { get; private set; } = null!;
@@ -105,13 +105,13 @@ namespace Pulumi.AliCloud.Dcdn
         public Output<string?> CheckUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The CNAME domain name corresponding to the accelerated domain name.
+        /// (String) The CNAME domain name corresponding to the accelerated domain name.
         /// </summary>
         [Output("cname")]
         public Output<string> Cname { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the accelerated domain name was created.
+        /// (String) The time when the accelerated domain name was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Dcdn
         public Output<string?> SslPri { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the SSL certificate. Valid values:
+        /// Specifies whether to enable the SSL certificate. Default Value: `Off`. Valid values:
         /// </summary>
         [Output("sslProtocol")]
         public Output<string?> SslProtocol { get; private set; } = null!;
@@ -257,13 +257,13 @@ namespace Pulumi.AliCloud.Dcdn
         public Input<string>? CertName { get; set; }
 
         /// <summary>
-        /// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `Cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+        /// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `Cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
         /// </summary>
         [Input("certRegion")]
         public Input<string>? CertRegion { get; set; }
 
         /// <summary>
-        /// The certificate type.
+        /// The certificate type. Valid values: `Upload`, `Cas`, `Free`.
         /// </summary>
         [Input("certType")]
         public Input<string>? CertType { get; set; }
@@ -339,7 +339,7 @@ namespace Pulumi.AliCloud.Dcdn
         }
 
         /// <summary>
-        /// Specifies whether to enable the SSL certificate. Valid values:
+        /// Specifies whether to enable the SSL certificate. Default Value: `Off`. Valid values:
         /// </summary>
         [Input("sslProtocol")]
         public Input<string>? SslProtocol { get; set; }
@@ -395,13 +395,13 @@ namespace Pulumi.AliCloud.Dcdn
         public Input<string>? CertName { get; set; }
 
         /// <summary>
-        /// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `Cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+        /// The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `Cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
         /// </summary>
         [Input("certRegion")]
         public Input<string>? CertRegion { get; set; }
 
         /// <summary>
-        /// The certificate type.
+        /// The certificate type. Valid values: `Upload`, `Cas`, `Free`.
         /// </summary>
         [Input("certType")]
         public Input<string>? CertType { get; set; }
@@ -413,13 +413,13 @@ namespace Pulumi.AliCloud.Dcdn
         public Input<string>? CheckUrl { get; set; }
 
         /// <summary>
-        /// The CNAME domain name corresponding to the accelerated domain name.
+        /// (String) The CNAME domain name corresponding to the accelerated domain name.
         /// </summary>
         [Input("cname")]
         public Input<string>? Cname { get; set; }
 
         /// <summary>
-        /// The time when the accelerated domain name was created.
+        /// (String) The time when the accelerated domain name was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -489,7 +489,7 @@ namespace Pulumi.AliCloud.Dcdn
         }
 
         /// <summary>
-        /// Specifies whether to enable the SSL certificate. Valid values:
+        /// Specifies whether to enable the SSL certificate. Default Value: `Off`. Valid values:
         /// </summary>
         [Input("sslProtocol")]
         public Input<string>? SslProtocol { get; set; }

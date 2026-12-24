@@ -32,14 +32,14 @@ public final class ProductVersionState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -107,14 +107,18 @@ public final class ProductVersionState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Template Type
+     * The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      * 
      */
     @Import(name="templateType")
     private @Nullable Output<String> templateType;
 
     /**
-     * @return Template Type
+     * @return The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      * 
      */
     public Optional<Output<String>> templateType() {
@@ -189,7 +193,7 @@ public final class ProductVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -200,7 +204,7 @@ public final class ProductVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -294,7 +298,9 @@ public final class ProductVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param templateType Template Type
+         * @param templateType The template type. Supported values:
+         * - `RosTerraformTemplate`: Terraform template supported by ROS.
+         * - `RosStandardTemplate`: Standard ROS template.
          * 
          * @return builder
          * 
@@ -305,7 +311,9 @@ public final class ProductVersionState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param templateType Template Type
+         * @param templateType The template type. Supported values:
+         * - `RosTerraformTemplate`: Terraform template supported by ROS.
+         * - `RosStandardTemplate`: Standard ROS template.
          * 
          * @return builder
          * 

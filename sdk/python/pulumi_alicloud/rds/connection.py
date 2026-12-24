@@ -30,8 +30,8 @@ class ConnectionArgs:
         :param pulumi.Input[_builtins.str] babelfish_port: The Tabular Data Stream (TDS) port of the instance for which Babelfish is enabled.
                
                > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
-        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: [1000-5999]. Default to 3306.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
+        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: `1000-5999`. Default to `3306`.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         if babelfish_port is not None:
@@ -71,7 +71,7 @@ class ConnectionArgs:
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -83,7 +83,7 @@ class ConnectionArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Internet connection port. Valid value: [1000-5999]. Default to 3306.
+        Internet connection port. Valid value: `1000-5999`. Default to `3306`.
         """
         return pulumi.get(self, "port")
 
@@ -107,11 +107,11 @@ class _ConnectionState:
         :param pulumi.Input[_builtins.str] babelfish_port: The Tabular Data Stream (TDS) port of the instance for which Babelfish is enabled.
                
                > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
-        :param pulumi.Input[_builtins.str] connection_string: Connection instance string.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection instance string.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.str] ip_address: The ip address of connection string.
-        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: [1000-5999]. Default to 3306.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The ip address of connection string.
+        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: `1000-5999`. Default to `3306`.
         """
         if babelfish_port is not None:
             pulumi.set(__self__, "babelfish_port", babelfish_port)
@@ -144,7 +144,7 @@ class _ConnectionState:
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -156,7 +156,7 @@ class _ConnectionState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Connection instance string.
+        (String) Connection instance string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -180,7 +180,7 @@ class _ConnectionState:
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ip address of connection string.
+        (String) The ip address of connection string.
         """
         return pulumi.get(self, "ip_address")
 
@@ -192,7 +192,7 @@ class _ConnectionState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Internet connection port. Valid value: [1000-5999]. Default to 3306.
+        Internet connection port. Valid value: `1000-5999`. Default to `3306`.
         """
         return pulumi.get(self, "port")
 
@@ -268,9 +268,9 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] babelfish_port: The Tabular Data Stream (TDS) port of the instance for which Babelfish is enabled.
                
                > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: [1000-5999]. Default to 3306.
+        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: `1000-5999`. Default to `3306`.
         """
         ...
     @overload
@@ -391,11 +391,11 @@ class Connection(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] babelfish_port: The Tabular Data Stream (TDS) port of the instance for which Babelfish is enabled.
                
                > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
-        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
-        :param pulumi.Input[_builtins.str] connection_string: Connection instance string.
+        :param pulumi.Input[_builtins.str] connection_prefix: Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
+        :param pulumi.Input[_builtins.str] connection_string: (String) Connection instance string.
         :param pulumi.Input[_builtins.str] instance_id: The Id of instance that can run database.
-        :param pulumi.Input[_builtins.str] ip_address: The ip address of connection string.
-        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: [1000-5999]. Default to 3306.
+        :param pulumi.Input[_builtins.str] ip_address: (String) The ip address of connection string.
+        :param pulumi.Input[_builtins.str] port: Internet connection port. Valid value: `1000-5999`. Default to `3306`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -441,7 +441,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="connectionPrefix")
     def connection_prefix(self) -> pulumi.Output[_builtins.str]:
         """
-        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+        Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
         """
         return pulumi.get(self, "connection_prefix")
 
@@ -449,7 +449,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        Connection instance string.
+        (String) Connection instance string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -465,7 +465,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The ip address of connection string.
+        (String) The ip address of connection string.
         """
         return pulumi.get(self, "ip_address")
 
@@ -473,7 +473,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Internet connection port. Valid value: [1000-5999]. Default to 3306.
+        Internet connection port. Valid value: `1000-5999`. Default to `3306`.
         """
         return pulumi.get(self, "port")
 

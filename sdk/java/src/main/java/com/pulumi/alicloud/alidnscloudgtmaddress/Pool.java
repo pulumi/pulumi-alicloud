@@ -81,10 +81,6 @@ import javax.annotation.Nullable;
 public class Pool extends com.pulumi.resources.CustomResource {
     /**
      * Load balancing strategy among addresses in the address pool:
-     * - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-     * - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-     * - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      * 
      */
     @Export(name="addressLbStrategy", refs={String.class}, tree="[0]")
@@ -92,10 +88,6 @@ public class Pool extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Load balancing strategy among addresses in the address pool:
-     * - round_robin: Round robin. For any incoming DNS query, all addresses are returned, and their order is rotated with each request.
-     * - sequence: Sequential. For any incoming DNS query, addresses with lower sequence numbers are returned first (the sequence number indicates the priority of an address, where a lower number means higher priority). If an address with a lower sequence number is unavailable, the next available address with the next lowest sequence number is returned.
-     * - weight: Weighted. Each address can be assigned a different weight, allowing DNS responses to return addresses according to their weight ratios.
-     * - source_nearest: Source proximity. This intelligent resolution feature allows GTM to return different addresses based on the geographic location of the DNS query source, enabling users to access the nearest available endpoint.
      * 
      */
     public Output<Optional<String>> addressLbStrategy() {
@@ -117,9 +109,8 @@ public class Pool extends com.pulumi.resources.CustomResource {
     }
     /**
      * Address pool type:
-     * - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-     * - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-     * - domain: Indicates that the service address to be resolved is a domain name.
+     * - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+     * - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
      * 
      */
     @Export(name="addressPoolType", refs={String.class}, tree="[0]")
@@ -127,23 +118,22 @@ public class Pool extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Address pool type:
-     * - IPv4: Indicates that the service address to be resolved is an IPv4 address.
-     * - IPv6: Indicates that the service address to be resolved is an IPv6 address.
-     * - domain: Indicates that the service address to be resolved is a domain name.
+     * - `IPv4`: Indicates that the service address to be resolved is an IPv4 address.
+     * - `IPv6`: Indicates that the service address to be resolved is an IPv6 address.
      * 
      */
     public Output<String> addressPoolType() {
         return this.addressPoolType;
     }
     /**
-     * Creation time of the address pool.
+     * (String) Creation time of the address pool.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time of the address pool.
+     * @return (String) Creation time of the address pool.
      * 
      */
     public Output<String> createTime() {
@@ -151,8 +141,6 @@ public class Pool extends com.pulumi.resources.CustomResource {
     }
     /**
      * Enable status of the address pool:
-     * - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-     * - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
      * 
      */
     @Export(name="enableStatus", refs={String.class}, tree="[0]")
@@ -160,8 +148,6 @@ public class Pool extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Enable status of the address pool:
-     * - enable: Enabled. The address pool participates in DNS resolution when its health check is normal.
-     * - disable: Disabled. The address pool does not participate in DNS resolution regardless of its health check status.
      * 
      */
     public Output<String> enableStatus() {
@@ -169,11 +155,6 @@ public class Pool extends com.pulumi.resources.CustomResource {
     }
     /**
      * Conditions for determining the health status of the address pool:
-     * - any_ok: At least one address in the address pool is available.
-     * - p30_ok: At least 30% of the addresses in the address pool are available.
-     * - p50_ok: At least 50% of the addresses in the address pool are available.
-     * - p70_ok: At least 70% of the addresses in the address pool are available.
-     * - all_ok: All addresses in the address pool are available.
      * 
      */
     @Export(name="healthJudgement", refs={String.class}, tree="[0]")
@@ -181,11 +162,6 @@ public class Pool extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Conditions for determining the health status of the address pool:
-     * - any_ok: At least one address in the address pool is available.
-     * - p30_ok: At least 30% of the addresses in the address pool are available.
-     * - p50_ok: At least 50% of the addresses in the address pool are available.
-     * - p70_ok: At least 70% of the addresses in the address pool are available.
-     * - all_ok: All addresses in the address pool are available.
      * 
      */
     public Output<String> healthJudgement() {
@@ -207,8 +183,6 @@ public class Pool extends com.pulumi.resources.CustomResource {
     }
     /**
      * Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
      * 
      */
     @Export(name="sequenceLbStrategyMode", refs={String.class}, tree="[0]")
@@ -216,8 +190,6 @@ public class Pool extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Service recovery mode for preceding resources when the load balancing strategy among addresses is set to sequential mode:
-     * - preemptive: Preemptive mode. When a preceding resource recovers, the address with the smaller sequence number is prioritized.
-     * - non_preemptive: Non-preemptive mode. When a preceding resource recovers, the current address continues to be used.
      * 
      */
     public Output<Optional<String>> sequenceLbStrategyMode() {

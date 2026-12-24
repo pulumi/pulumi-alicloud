@@ -107,7 +107,15 @@ namespace Pulumi.AliCloud.Apig
         public Output<string> HttpApiName { get; private set; } = null!;
 
         /// <summary>
-        /// AI model category
+        /// The AI model category. Only applicable when `Type` is `LLM`; it is not required for other API types. Supported values:
+        /// - `Text`: Text generation.
+        /// - `Image`: Image generation.
+        /// - `Audio`: Audio processing.
+        /// - `Video`: Video generation.
+        /// - `MultiModal`: Multimodal.
+        /// - `Embedding`: Vector embedding.
+        /// - `Rerank`: Reranking.
+        /// - `Others`: Others.
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -240,7 +248,15 @@ namespace Pulumi.AliCloud.Apig
         public Input<string> HttpApiName { get; set; } = null!;
 
         /// <summary>
-        /// AI model category
+        /// The AI model category. Only applicable when `Type` is `LLM`; it is not required for other API types. Supported values:
+        /// - `Text`: Text generation.
+        /// - `Image`: Image generation.
+        /// - `Audio`: Audio processing.
+        /// - `Video`: Video generation.
+        /// - `MultiModal`: Multimodal.
+        /// - `Embedding`: Vector embedding.
+        /// - `Rerank`: Reranking.
+        /// - `Others`: Others.
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -341,7 +357,15 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? HttpApiName { get; set; }
 
         /// <summary>
-        /// AI model category
+        /// The AI model category. Only applicable when `Type` is `LLM`; it is not required for other API types. Supported values:
+        /// - `Text`: Text generation.
+        /// - `Image`: Image generation.
+        /// - `Audio`: Audio processing.
+        /// - `Video`: Video generation.
+        /// - `MultiModal`: Multimodal.
+        /// - `Embedding`: Vector embedding.
+        /// - `Rerank`: Reranking.
+        /// - `Others`: Others.
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>

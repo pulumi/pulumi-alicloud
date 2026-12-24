@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Rds.Outputs
         /// </summary>
         public readonly string MasterUsername;
         /// <summary>
-        /// The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+        /// The migration mode of the instance. Valid values: `multi-db`, `single-db`.
         /// </summary>
         public readonly string MigrationMode;
 

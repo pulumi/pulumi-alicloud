@@ -14,59 +14,59 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetPrometheisPrometheiResult
     {
         /// <summary>
-        /// The token used to access the data source.
+        /// (String) The token used to access the data source.
         /// </summary>
         public readonly string AuthToken;
         /// <summary>
-        /// The ID of the cluster.
+        /// (String) The ID of the cluster.
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The name of the cluster.
+        /// (String) The name of the cluster.
         /// </summary>
         public readonly string ClusterName;
         /// <summary>
-        /// The type of the cluster.
+        /// (String) The type of the cluster.
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// The ID of the Grafana workspace.
+        /// (String) The ID of the Grafana workspace.
         /// </summary>
         public readonly string GrafanaInstanceId;
         /// <summary>
-        /// Http api public network address.
+        /// (String) Http api public network address.
         /// </summary>
         public readonly string HttpApiInterUrl;
         /// <summary>
-        /// Http api intranet address.
+        /// (String) Http api intranet address.
         /// </summary>
         public readonly string HttpApiIntraUrl;
         /// <summary>
-        /// The ID of the Prometheus.
+        /// (String) The ID of the Prometheus.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// PushGateway public network Url.
+        /// (String) PushGateway public network Url.
         /// </summary>
         public readonly string PushGateWayInterUrl;
         /// <summary>
-        /// PushGateway intranet Url.
+        /// (String) PushGateway intranet Url.
         /// </summary>
         public readonly string PushGateWayIntraUrl;
         /// <summary>
-        /// Public Url of remoteRead.
+        /// (String) Public Url of remoteRead.
         /// </summary>
         public readonly string RemoteReadInterUrl;
         /// <summary>
-        /// RemoteRead intranet Url.
+        /// (String) RemoteRead intranet Url.
         /// </summary>
         public readonly string RemoteReadIntraUrl;
         /// <summary>
-        /// RemoteWrite public Url.
+        /// (String) RemoteWrite public Url.
         /// </summary>
         public readonly string RemoteWriteInterUrl;
         /// <summary>
-        /// RemoteWrite Intranet Url.
+        /// (String) RemoteWrite Intranet Url.
         /// </summary>
         public readonly string RemoteWriteIntraUrl;
         /// <summary>
@@ -74,11 +74,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The ID of the security group.
+        /// (String) The ID of the security group.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The child instance json string of the globalView instance.
+        /// (String) The child instance json string of the globalView instance.
         /// </summary>
         public readonly string SubClustersJson;
         /// <summary>
@@ -86,11 +86,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The ID of the VPC.
+        /// (String) The ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the vSwitch.
+        /// (String) The ID of the vSwitch.
         /// </summary>
         public readonly string VswitchId;
 

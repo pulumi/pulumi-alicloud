@@ -47,16 +47,12 @@ public final class PrivateZoneArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * The ID of the region where PrivateZone is deployed.
      * 
-     * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
-     * 
      */
     @Import(name="hostRegionId", required=true)
     private Output<String> hostRegionId;
 
     /**
      * @return The ID of the region where PrivateZone is deployed.
-     * 
-     * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
      * 
      */
     public Output<String> hostRegionId() {
@@ -150,8 +146,6 @@ public final class PrivateZoneArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param hostRegionId The ID of the region where PrivateZone is deployed.
          * 
-         * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
-         * 
          * @return builder
          * 
          */
@@ -162,8 +156,6 @@ public final class PrivateZoneArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param hostRegionId The ID of the region where PrivateZone is deployed.
-         * 
-         * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
          * 
          * @return builder
          * 

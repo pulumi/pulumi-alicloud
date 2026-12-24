@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainExtensionsExtension {
     /**
-     * @return The domain name.
+     * @return (String) The domain name.
      * 
      */
     private String domain;
     /**
-     * @return The ID of the domain extension.
+     * @return (String) The ID of the domain extension.
      * 
      */
     private String id;
     /**
-     * @return The ID of the certificate used by the domain name.
+     * @return (String) The ID of the certificate used by the domain name.
      * 
      */
     private String serverCertificateId;
 
     private GetDomainExtensionsExtension() {}
     /**
-     * @return The domain name.
+     * @return (String) The domain name.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return The ID of the domain extension.
+     * @return (String) The ID of the domain extension.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the certificate used by the domain name.
+     * @return (String) The ID of the certificate used by the domain name.
      * 
      */
     public String serverCertificateId() {

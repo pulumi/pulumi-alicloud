@@ -88,7 +88,7 @@ export class Version extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -96,7 +96,7 @@ export class Version extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public readonly originVersion: pulumi.Output<number>;
     /**
@@ -104,11 +104,11 @@ export class Version extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public /*out*/ readonly siteVersion: pulumi.Output<number>;
     /**
-     * Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+     * (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -156,7 +156,7 @@ export class Version extends pulumi.CustomResource {
  */
 export interface VersionState {
     /**
-     * The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -164,7 +164,7 @@ export interface VersionState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     originVersion?: pulumi.Input<number | undefined>;
     /**
@@ -172,11 +172,11 @@ export interface VersionState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
-     * Site version status:：`online`.：`configuring`._faild`：`configureFaild`.
+     * (String) Site version status: `online`, `configuring`, `faild`, `configureFaild`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -190,7 +190,7 @@ export interface VersionArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     originVersion: pulumi.Input<number>;
     /**

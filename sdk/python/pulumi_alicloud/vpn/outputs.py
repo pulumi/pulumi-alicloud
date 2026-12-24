@@ -89,13 +89,13 @@ class ConnectionBgpConfig(dict):
                  status: Optional[_builtins.str] = None,
                  tunnel_cidr: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enable: specifies whether to enable BGP. Valid values: true and false (default).
+        :param _builtins.bool enable: specifies whether to enable BGP. Valid values: `true` and `false` (default).
         :param _builtins.str local_asn: the autonomous system number (ASN) on the Alibaba Cloud side.
-               Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+               Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
                Each segment is 16 bits in length. Enter the number in each segment in decimal format.
                For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
         :param _builtins.str local_bgp_ip: the BGP address on the Alibaba Cloud side. It must be an IP address that falls within the CIDR block of the IPsec tunnel.
-        :param _builtins.str status: The negotiation status of Tunnel.
+        :param _builtins.str status: (String) The negotiation status of Tunnel.
         :param _builtins.str tunnel_cidr: The CIDR block of the IPsec tunnel. The CIDR block must belong to 169.254.0.0/16 and the subnet mask is 30 bits in length.
         """
         if enable is not None:
@@ -113,7 +113,7 @@ class ConnectionBgpConfig(dict):
     @pulumi.getter
     def enable(self) -> Optional[_builtins.bool]:
         """
-        specifies whether to enable BGP. Valid values: true and false (default).
+        specifies whether to enable BGP. Valid values: `true` and `false` (default).
         """
         return pulumi.get(self, "enable")
 
@@ -122,7 +122,7 @@ class ConnectionBgpConfig(dict):
     def local_asn(self) -> Optional[_builtins.str]:
         """
         the autonomous system number (ASN) on the Alibaba Cloud side.
-        Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+        Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
         Each segment is 16 bits in length. Enter the number in each segment in decimal format.
         For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
         """
@@ -140,7 +140,7 @@ class ConnectionBgpConfig(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -163,9 +163,9 @@ class ConnectionHealthCheckConfig(dict):
                  sip: Optional[_builtins.str] = None):
         """
         :param _builtins.str dip: the destination IP address configured for health checks.
-        :param _builtins.bool enable: specifies whether to enable health checks. Valid values: true and false. Default value: false.
-        :param _builtins.int interval: the time interval of health check retries. Unit: seconds. Default value: 3.
-        :param _builtins.int retry: the maximum number of health check retries. Default value: 3.
+        :param _builtins.bool enable: specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
+        :param _builtins.int interval: the time interval of health check retries. Unit: seconds. Default value: `3`.
+        :param _builtins.int retry: the maximum number of health check retries. Default value: `3`.
         :param _builtins.str sip: the source IP address that is used for health checks.
         """
         if dip is not None:
@@ -191,7 +191,7 @@ class ConnectionHealthCheckConfig(dict):
     @pulumi.getter
     def enable(self) -> Optional[_builtins.bool]:
         """
-        specifies whether to enable health checks. Valid values: true and false. Default value: false.
+        specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
         """
         return pulumi.get(self, "enable")
 
@@ -199,7 +199,7 @@ class ConnectionHealthCheckConfig(dict):
     @pulumi.getter
     def interval(self) -> Optional[_builtins.int]:
         """
-        the time interval of health check retries. Unit: seconds. Default value: 3.
+        the time interval of health check retries. Unit: seconds. Default value: `3`.
         """
         return pulumi.get(self, "interval")
 
@@ -207,7 +207,7 @@ class ConnectionHealthCheckConfig(dict):
     @pulumi.getter
     def retry(self) -> Optional[_builtins.int]:
         """
-        the maximum number of health check retries. Default value: 3.
+        the maximum number of health check retries. Default value: `3`.
         """
         return pulumi.get(self, "retry")
 
@@ -264,18 +264,18 @@ class ConnectionIkeConfig(dict):
                  ike_version: Optional[_builtins.str] = None,
                  psk: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ike_auth_alg: the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
-        :param _builtins.str ike_enc_alg: the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
-        :param _builtins.int ike_lifetime: the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        :param _builtins.str ike_auth_alg: the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
+        :param _builtins.str ike_enc_alg: the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
+        :param _builtins.int ike_lifetime: the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         :param _builtins.str ike_local_id: the identifier of the VPN gateway. It can contain at most 100 characters. The default value is the IP address of the VPN gateway.
-        :param _builtins.str ike_mode: the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+        :param _builtins.str ike_mode: the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
                - main: This mode offers higher security during negotiations.
                - aggressive: This mode supports faster negotiations and a higher success rate.
-        :param _builtins.str ike_pfs: the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+        :param _builtins.str ike_pfs: the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         :param _builtins.str ike_remote_id: the identifier of the customer gateway. It can contain at most 100 characters. The default value is the IP address of the customer gateway.
-        :param _builtins.str ike_version: the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+        :param _builtins.str ike_version: the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
                Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
-        :param _builtins.str psk: the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+        :param _builtins.str psk: the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
         """
         if ike_auth_alg is not None:
             pulumi.set(__self__, "ike_auth_alg", ike_auth_alg)
@@ -300,7 +300,7 @@ class ConnectionIkeConfig(dict):
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> Optional[_builtins.str]:
         """
-        the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+        the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -308,7 +308,7 @@ class ConnectionIkeConfig(dict):
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> Optional[_builtins.str]:
         """
-        the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -316,7 +316,7 @@ class ConnectionIkeConfig(dict):
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> Optional[_builtins.int]:
         """
-        the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -332,7 +332,7 @@ class ConnectionIkeConfig(dict):
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> Optional[_builtins.str]:
         """
-        the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+        the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
         - main: This mode offers higher security during negotiations.
         - aggressive: This mode supports faster negotiations and a higher success rate.
         """
@@ -342,7 +342,7 @@ class ConnectionIkeConfig(dict):
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> Optional[_builtins.str]:
         """
-        the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+        the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -358,7 +358,7 @@ class ConnectionIkeConfig(dict):
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> Optional[_builtins.str]:
         """
-        the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+        the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
         Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
         """
         return pulumi.get(self, "ike_version")
@@ -367,7 +367,7 @@ class ConnectionIkeConfig(dict):
     @pulumi.getter
     def psk(self) -> Optional[_builtins.str]:
         """
-        the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+        the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
         """
         return pulumi.get(self, "psk")
 
@@ -403,10 +403,10 @@ class ConnectionIpsecConfig(dict):
                  ipsec_lifetime: Optional[_builtins.int] = None,
                  ipsec_pfs: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ipsec_auth_alg: the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
-        :param _builtins.str ipsec_enc_alg: the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
-        :param _builtins.int ipsec_lifetime: the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
-        :param _builtins.str ipsec_pfs: the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+        :param _builtins.str ipsec_auth_alg: the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
+        :param _builtins.str ipsec_enc_alg: the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
+        :param _builtins.int ipsec_lifetime: the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
+        :param _builtins.str ipsec_pfs: the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         """
         if ipsec_auth_alg is not None:
             pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
@@ -421,7 +421,7 @@ class ConnectionIpsecConfig(dict):
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> Optional[_builtins.str]:
         """
-        the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+        the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -429,7 +429,7 @@ class ConnectionIpsecConfig(dict):
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> Optional[_builtins.str]:
         """
-        the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -437,7 +437,7 @@ class ConnectionIpsecConfig(dict):
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> Optional[_builtins.int]:
         """
-        the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -445,7 +445,7 @@ class ConnectionIpsecConfig(dict):
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> Optional[_builtins.str]:
         """
-        the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+        the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -502,15 +502,15 @@ class ConnectionTunnelOptionsSpecification(dict):
         :param _builtins.str customer_gateway_id: The ID of the customer gateway in Tunnel.
         :param _builtins.bool enable_dpd: Wether enable Dpd detection.
         :param _builtins.bool enable_nat_traversal: enable nat traversal.
-        :param _builtins.str internet_ip: The local internet IP in Tunnel.
+        :param _builtins.str internet_ip: (String) The local internet IP in Tunnel.
         :param _builtins.str role: The role of Tunnel.
-        :param _builtins.str state: The state of Tunnel.
-        :param _builtins.str status: The negotiation status of Tunnel.
+        :param _builtins.str state: (String) The state of Tunnel.
+        :param _builtins.str status: (String) The negotiation status of Tunnel.
         :param 'ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs' tunnel_bgp_config: The bgp config of Tunnel. See `tunnel_bgp_config` below.
-        :param _builtins.str tunnel_id: The tunnel ID of IPsec-VPN connection.
+        :param _builtins.str tunnel_id: (String) The tunnel ID of IPsec-VPN connection.
         :param 'ConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs' tunnel_ike_config: The configuration of Phase 1 negotiations in Tunnel. See `tunnel_ike_config` below.
         :param 'ConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs' tunnel_ipsec_config: IPsec configuration in Tunnel. See `tunnel_ipsec_config` below.
-        :param _builtins.str zone_no: The zoneNo of tunnel.
+        :param _builtins.str zone_no: (String) The zoneNo of tunnel.
         """
         if customer_gateway_id is not None:
             pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
@@ -565,7 +565,7 @@ class ConnectionTunnelOptionsSpecification(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> Optional[_builtins.str]:
         """
-        The local internet IP in Tunnel.
+        (String) The local internet IP in Tunnel.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -581,7 +581,7 @@ class ConnectionTunnelOptionsSpecification(dict):
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        The state of Tunnel.
+        (String) The state of Tunnel.
         """
         return pulumi.get(self, "state")
 
@@ -589,7 +589,7 @@ class ConnectionTunnelOptionsSpecification(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -605,7 +605,7 @@ class ConnectionTunnelOptionsSpecification(dict):
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> Optional[_builtins.str]:
         """
-        The tunnel ID of IPsec-VPN connection.
+        (String) The tunnel ID of IPsec-VPN connection.
         """
         return pulumi.get(self, "tunnel_id")
 
@@ -629,7 +629,7 @@ class ConnectionTunnelOptionsSpecification(dict):
     @pulumi.getter(name="zoneNo")
     def zone_no(self) -> Optional[_builtins.str]:
         """
-        The zoneNo of tunnel.
+        (String) The zoneNo of tunnel.
         """
         return pulumi.get(self, "zone_no")
 
@@ -671,9 +671,9 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfig(dict):
                  peer_bgp_ip: Optional[_builtins.str] = None,
                  tunnel_cidr: Optional[_builtins.str] = None):
         """
-        :param _builtins.str bgp_status: Whether BGP function is turned on.
-        :param _builtins.str peer_asn: Peer asn.
-        :param _builtins.str peer_bgp_ip: Peer bgp ip.
+        :param _builtins.str bgp_status: (String) Whether BGP function is turned on.
+        :param _builtins.str peer_asn: (String) Peer asn.
+        :param _builtins.str peer_bgp_ip: (String) Peer bgp ip.
         """
         if bgp_status is not None:
             pulumi.set(__self__, "bgp_status", bgp_status)
@@ -692,7 +692,7 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfig(dict):
     @pulumi.getter(name="bgpStatus")
     def bgp_status(self) -> Optional[_builtins.str]:
         """
-        Whether BGP function is turned on.
+        (String) Whether BGP function is turned on.
         """
         return pulumi.get(self, "bgp_status")
 
@@ -710,7 +710,7 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfig(dict):
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> Optional[_builtins.str]:
         """
-        Peer asn.
+        (String) Peer asn.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -718,7 +718,7 @@ class ConnectionTunnelOptionsSpecificationTunnelBgpConfig(dict):
     @pulumi.getter(name="peerBgpIp")
     def peer_bgp_ip(self) -> Optional[_builtins.str]:
         """
-        Peer bgp ip.
+        (String) Peer bgp ip.
         """
         return pulumi.get(self, "peer_bgp_ip")
 
@@ -940,12 +940,12 @@ class GatewayVpnAttachmentBgpConfig(dict):
                  status: Optional[_builtins.str] = None,
                  tunnel_cidr: Optional[_builtins.str] = None):
         """
-        :param _builtins.bool enable: Whether to enable the BGP function. Valid values: true or false (default).
-        :param _builtins.int local_asn: The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+        :param _builtins.bool enable: Whether to enable the BGP function. Valid values: `true` or `false` (default).
+        :param _builtins.int local_asn: The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
         :param _builtins.str local_bgp_ip: The BGP address on the Alibaba Cloud side. This address is an IP address in the IPsec tunnel network segment.
                - Before adding the BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function. For more information, see BGP Dynamic Routing Bulletin.
                - We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. Please refer to the documentation for the private number range of the autonomous system number.
-        :param _builtins.str status: The negotiation status of Tunnel.
+        :param _builtins.str status: (String) The negotiation status of Tunnel.
         :param _builtins.str tunnel_cidr: IPsec tunnel network segment. This network segment must be a network segment with a mask length of 30 within 169.254.0.0/16
         """
         if enable is not None:
@@ -963,7 +963,7 @@ class GatewayVpnAttachmentBgpConfig(dict):
     @pulumi.getter
     def enable(self) -> Optional[_builtins.bool]:
         """
-        Whether to enable the BGP function. Valid values: true or false (default).
+        Whether to enable the BGP function. Valid values: `true` or `false` (default).
         """
         return pulumi.get(self, "enable")
 
@@ -971,7 +971,7 @@ class GatewayVpnAttachmentBgpConfig(dict):
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> Optional[_builtins.int]:
         """
-        The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+        The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
         """
         return pulumi.get(self, "local_asn")
 
@@ -989,7 +989,7 @@ class GatewayVpnAttachmentBgpConfig(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -1019,7 +1019,7 @@ class GatewayVpnAttachmentHealthCheckConfig(dict):
         :param _builtins.str policy: Whether to revoke the published route when the health check fails
         :param _builtins.int retry: Number of retries for health check.
         :param _builtins.str sip: SOURCE IP.
-        :param _builtins.str status: The negotiation status of Tunnel.
+        :param _builtins.str status: (String) The negotiation status of Tunnel.
         """
         if dip is not None:
             pulumi.set(__self__, "dip", dip)
@@ -1088,7 +1088,7 @@ class GatewayVpnAttachmentHealthCheckConfig(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -1137,12 +1137,12 @@ class GatewayVpnAttachmentIkeConfig(dict):
                  psk: Optional[_builtins.str] = None,
                  remote_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ike_auth_alg: The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
-        :param _builtins.str ike_enc_alg: The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
-        :param _builtins.int ike_lifetime: The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
-        :param _builtins.str ike_mode: IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
-        :param _builtins.str ike_pfs: The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
-        :param _builtins.str ike_version: The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+        :param _builtins.str ike_auth_alg: The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
+        :param _builtins.str ike_enc_alg: The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
+        :param _builtins.int ike_lifetime: The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
+        :param _builtins.str ike_mode: IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
+        :param _builtins.str ike_pfs: The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
+        :param _builtins.str ike_version: The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
         :param _builtins.str local_id: The identifier on the Alibaba Cloud side of the IPsec connection. The length is limited to 100 characters. The default value is leftId-not-exist
         :param _builtins.str psk: A pre-shared key for authentication between the VPN gateway and the local data center. The key length is 1~100 characters.
                - If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key.
@@ -1172,7 +1172,7 @@ class GatewayVpnAttachmentIkeConfig(dict):
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> Optional[_builtins.str]:
         """
-        The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+        The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -1180,7 +1180,7 @@ class GatewayVpnAttachmentIkeConfig(dict):
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> Optional[_builtins.str]:
         """
-        The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+        The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -1188,7 +1188,7 @@ class GatewayVpnAttachmentIkeConfig(dict):
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> Optional[_builtins.int]:
         """
-        The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+        The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -1196,7 +1196,7 @@ class GatewayVpnAttachmentIkeConfig(dict):
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> Optional[_builtins.str]:
         """
-        IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+        IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
         """
         return pulumi.get(self, "ike_mode")
 
@@ -1204,7 +1204,7 @@ class GatewayVpnAttachmentIkeConfig(dict):
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> Optional[_builtins.str]:
         """
-        The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+        The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -1212,7 +1212,7 @@ class GatewayVpnAttachmentIkeConfig(dict):
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> Optional[_builtins.str]:
         """
-        The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+        The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
         """
         return pulumi.get(self, "ike_version")
 
@@ -1274,10 +1274,10 @@ class GatewayVpnAttachmentIpsecConfig(dict):
                  ipsec_lifetime: Optional[_builtins.int] = None,
                  ipsec_pfs: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ipsec_auth_alg: The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
-        :param _builtins.str ipsec_enc_alg: The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
-        :param _builtins.int ipsec_lifetime: The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
-        :param _builtins.str ipsec_pfs: Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+        :param _builtins.str ipsec_auth_alg: The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
+        :param _builtins.str ipsec_enc_alg: The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
+        :param _builtins.int ipsec_lifetime: The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
+        :param _builtins.str ipsec_pfs: Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
         """
         if ipsec_auth_alg is not None:
             pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
@@ -1292,7 +1292,7 @@ class GatewayVpnAttachmentIpsecConfig(dict):
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> Optional[_builtins.str]:
         """
-        The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+        The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -1300,7 +1300,7 @@ class GatewayVpnAttachmentIpsecConfig(dict):
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> Optional[_builtins.str]:
         """
-        The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+        The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -1308,7 +1308,7 @@ class GatewayVpnAttachmentIpsecConfig(dict):
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> Optional[_builtins.int]:
         """
-        The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+        The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -1316,7 +1316,7 @@ class GatewayVpnAttachmentIpsecConfig(dict):
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> Optional[_builtins.str]:
         """
-        Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+        Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -1379,18 +1379,18 @@ class GatewayVpnAttachmentTunnelOptionsSpecification(dict):
         :param _builtins.int tunnel_index: The logical index identifying the tunnel. Each tunnel must have a unique index; configuration block order does not determine the index.
         :param _builtins.bool enable_dpd: Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:
         :param _builtins.bool enable_nat_traversal: Whether the NAT crossing function is enabled for the tunnel. Value:
-        :param _builtins.str internet_ip: The local internet IP in Tunnel.
+        :param _builtins.str internet_ip: (String) The local internet IP in Tunnel.
         :param _builtins.str role: The role reported by the service. The attachment create and update APIs do not accept this field. Configuration is accepted for backward compatibility but is ignored: it does not affect tunnel identity or trigger an update. State always reflects the role returned by the service.
-        :param _builtins.str state: The state of Tunnel.
-        :param _builtins.str status: The negotiation status of Tunnel.
+        :param _builtins.str state: (String) The state of Tunnel.
+        :param _builtins.str status: (String) The negotiation status of Tunnel.
         :param 'GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs' tunnel_bgp_config: Add the BGP configuration for the tunnel.
                
                > **NOTE:**  After you enable the BGP function for IPsec connections (that is, specify `EnableTunnelsBgp` as `true`), you must configure this parameter.
                See `tunnel_bgp_config` below.
-        :param _builtins.str tunnel_id: The tunnel ID of IPsec-VPN connection.
+        :param _builtins.str tunnel_id: (String) The tunnel ID of IPsec-VPN connection.
         :param 'GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs' tunnel_ike_config: Configuration information for the first phase negotiation. See `tunnel_ike_config` below.
         :param 'GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs' tunnel_ipsec_config: Configuration information for the second-stage negotiation. See `tunnel_ipsec_config` below.
-        :param _builtins.str zone_no: The zoneNo of tunnel.
+        :param _builtins.str zone_no: (String) The zoneNo of tunnel.
         """
         pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
         pulumi.set(__self__, "tunnel_index", tunnel_index)
@@ -1455,7 +1455,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecification(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> Optional[_builtins.str]:
         """
-        The local internet IP in Tunnel.
+        (String) The local internet IP in Tunnel.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -1471,7 +1471,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecification(dict):
     @pulumi.getter
     def state(self) -> Optional[_builtins.str]:
         """
-        The state of Tunnel.
+        (String) The state of Tunnel.
         """
         return pulumi.get(self, "state")
 
@@ -1479,7 +1479,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecification(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of Tunnel.
+        (String) The negotiation status of Tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -1498,7 +1498,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecification(dict):
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> Optional[_builtins.str]:
         """
-        The tunnel ID of IPsec-VPN connection.
+        (String) The tunnel ID of IPsec-VPN connection.
         """
         return pulumi.get(self, "tunnel_id")
 
@@ -1522,7 +1522,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecification(dict):
     @pulumi.getter(name="zoneNo")
     def zone_no(self) -> Optional[_builtins.str]:
         """
-        The zoneNo of tunnel.
+        (String) The zoneNo of tunnel.
         """
         return pulumi.get(self, "zone_no")
 
@@ -1564,9 +1564,9 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig(dict):
                  peer_bgp_ip: Optional[_builtins.str] = None,
                  tunnel_cidr: Optional[_builtins.str] = None):
         """
-        :param _builtins.str bgp_status: BGP status.
-        :param _builtins.str peer_asn: Peer asn.
-        :param _builtins.str peer_bgp_ip: Peer bgp ip.
+        :param _builtins.str bgp_status: (String) BGP status.
+        :param _builtins.str peer_asn: (String) Peer asn.
+        :param _builtins.str peer_bgp_ip: (String) Peer bgp ip.
         """
         if bgp_status is not None:
             pulumi.set(__self__, "bgp_status", bgp_status)
@@ -1585,7 +1585,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig(dict):
     @pulumi.getter(name="bgpStatus")
     def bgp_status(self) -> Optional[_builtins.str]:
         """
-        BGP status.
+        (String) BGP status.
         """
         return pulumi.get(self, "bgp_status")
 
@@ -1603,7 +1603,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig(dict):
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> Optional[_builtins.str]:
         """
-        Peer asn.
+        (String) Peer asn.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -1611,7 +1611,7 @@ class GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig(dict):
     @pulumi.getter(name="peerBgpIp")
     def peer_bgp_ip(self) -> Optional[_builtins.str]:
         """
-        Peer bgp ip.
+        (String) Peer bgp ip.
         """
         return pulumi.get(self, "peer_bgp_ip")
 
@@ -2022,20 +2022,23 @@ class GetConnectionsConnectionResult(dict):
                  vco_health_checks: Optional[Sequence['outputs.GetConnectionsConnectionVcoHealthCheckResult']] = None,
                  vpn_bgp_configs: Optional[Sequence['outputs.GetConnectionsConnectionVpnBgpConfigResult']] = None):
         """
+        :param _builtins.str create_time: (String) The creation time of the VPN connection.
         :param _builtins.str customer_gateway_id: Use the VPN customer gateway ID as the search key.
-        :param _builtins.bool enable_dpd: Wether enable Dpd detection.
-        :param _builtins.bool enable_nat_traversal: enable nat traversal.
-        :param _builtins.bool enable_tunnels_bgp: Enable tunnel bgp.
-        :param _builtins.str id: ID of the VPN connection.
-        :param _builtins.str local_subnet: The local subnet of the VPN connection.
-        :param _builtins.str name: The name of the VPN connection.
-        :param _builtins.str remote_subnet: The remote subnet of the VPN connection.
-        :param _builtins.str status: The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
-        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationArgs'] tunnel_options_specifications: The tunnel_options_specification supports the following:
+        :param _builtins.bool effect_immediately: (Bool) Whether the VPN connection takes effect immediately.
+        :param _builtins.bool enable_dpd: (Bool) Wether enable Dpd detection.
+        :param _builtins.bool enable_nat_traversal: (Bool) enable nat traversal.
+        :param _builtins.bool enable_tunnels_bgp: (Bool) Enable tunnel bgp.
+        :param _builtins.str id: (String) ID of the VPN connection.
+        :param _builtins.str local_subnet: (String) The local subnet of the VPN connection.
+        :param _builtins.str name: (String) The name of the VPN connection.
+        :param _builtins.str remote_subnet: (String) The remote subnet of the VPN connection.
+        :param _builtins.str status: (String) The status of the tunnel.
+        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationArgs'] tunnel_options_specifications: The `tunnel_options_specification`.
         :param _builtins.str vpn_gateway_id: Use the VPN gateway ID as the search key.
-        :param Sequence['GetConnectionsConnectionIkeConfigArgs'] ike_configs: The ike_config mapping supports the following:
-        :param Sequence['GetConnectionsConnectionIpsecConfigArgs'] ipsec_configs: The ipsec_config mapping supports the following:
-        :param Sequence['GetConnectionsConnectionVpnBgpConfigArgs'] vpn_bgp_configs: The vpn_bgp_config mapping supports the following:
+        :param Sequence['GetConnectionsConnectionIkeConfigArgs'] ike_configs: (Optional) The configurations of phase-one negotiation.
+        :param Sequence['GetConnectionsConnectionIpsecConfigArgs'] ipsec_configs: (Optional) The configurations of phase-two negotiation.
+        :param Sequence['GetConnectionsConnectionVcoHealthCheckArgs'] vco_health_checks: (Optional) The health check configuration information.
+        :param Sequence['GetConnectionsConnectionVpnBgpConfigArgs'] vpn_bgp_configs: (Optional) The configuration information for BGP.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
@@ -2062,6 +2065,9 @@ class GetConnectionsConnectionResult(dict):
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time of the VPN connection.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
@@ -2075,13 +2081,16 @@ class GetConnectionsConnectionResult(dict):
     @_builtins.property
     @pulumi.getter(name="effectImmediately")
     def effect_immediately(self) -> _builtins.bool:
+        """
+        (Bool) Whether the VPN connection takes effect immediately.
+        """
         return pulumi.get(self, "effect_immediately")
 
     @_builtins.property
     @pulumi.getter(name="enableDpd")
     def enable_dpd(self) -> _builtins.bool:
         """
-        Wether enable Dpd detection.
+        (Bool) Wether enable Dpd detection.
         """
         return pulumi.get(self, "enable_dpd")
 
@@ -2089,7 +2098,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="enableNatTraversal")
     def enable_nat_traversal(self) -> _builtins.bool:
         """
-        enable nat traversal.
+        (Bool) enable nat traversal.
         """
         return pulumi.get(self, "enable_nat_traversal")
 
@@ -2097,7 +2106,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="enableTunnelsBgp")
     def enable_tunnels_bgp(self) -> _builtins.bool:
         """
-        Enable tunnel bgp.
+        (Bool) Enable tunnel bgp.
         """
         return pulumi.get(self, "enable_tunnels_bgp")
 
@@ -2105,7 +2114,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the VPN connection.
+        (String) ID of the VPN connection.
         """
         return pulumi.get(self, "id")
 
@@ -2113,7 +2122,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="localSubnet")
     def local_subnet(self) -> _builtins.str:
         """
-        The local subnet of the VPN connection.
+        (String) The local subnet of the VPN connection.
         """
         return pulumi.get(self, "local_subnet")
 
@@ -2121,7 +2130,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the VPN connection.
+        (String) The name of the VPN connection.
         """
         return pulumi.get(self, "name")
 
@@ -2129,7 +2138,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="remoteSubnet")
     def remote_subnet(self) -> _builtins.str:
         """
-        The remote subnet of the VPN connection.
+        (String) The remote subnet of the VPN connection.
         """
         return pulumi.get(self, "remote_subnet")
 
@@ -2137,7 +2146,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+        (String) The status of the tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -2145,7 +2154,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="tunnelOptionsSpecifications")
     def tunnel_options_specifications(self) -> Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationResult']:
         """
-        The tunnel_options_specification supports the following:
+        The `tunnel_options_specification`.
         """
         return pulumi.get(self, "tunnel_options_specifications")
 
@@ -2161,7 +2170,7 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="ikeConfigs")
     def ike_configs(self) -> Optional[Sequence['outputs.GetConnectionsConnectionIkeConfigResult']]:
         """
-        The ike_config mapping supports the following:
+        (Optional) The configurations of phase-one negotiation.
         """
         return pulumi.get(self, "ike_configs")
 
@@ -2169,20 +2178,23 @@ class GetConnectionsConnectionResult(dict):
     @pulumi.getter(name="ipsecConfigs")
     def ipsec_configs(self) -> Optional[Sequence['outputs.GetConnectionsConnectionIpsecConfigResult']]:
         """
-        The ipsec_config mapping supports the following:
+        (Optional) The configurations of phase-two negotiation.
         """
         return pulumi.get(self, "ipsec_configs")
 
     @_builtins.property
     @pulumi.getter(name="vcoHealthChecks")
     def vco_health_checks(self) -> Optional[Sequence['outputs.GetConnectionsConnectionVcoHealthCheckResult']]:
+        """
+        (Optional) The health check configuration information.
+        """
         return pulumi.get(self, "vco_health_checks")
 
     @_builtins.property
     @pulumi.getter(name="vpnBgpConfigs")
     def vpn_bgp_configs(self) -> Optional[Sequence['outputs.GetConnectionsConnectionVpnBgpConfigResult']]:
         """
-        The vpn_bgp_config mapping supports the following:
+        (Optional) The configuration information for BGP.
         """
         return pulumi.get(self, "vpn_bgp_configs")
 
@@ -2200,15 +2212,15 @@ class GetConnectionsConnectionIkeConfigResult(dict):
                  ike_version: Optional[_builtins.str] = None,
                  psk: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ike_auth_alg: IKE auth Algorithm.
-        :param _builtins.str ike_enc_alg: IKE encript algorithm.
-        :param _builtins.int ike_lifetime: IKE lifetime.
-        :param _builtins.str ike_local_id: The identification of the VPN gateway.
-        :param _builtins.str ike_mode: IKE Mode.
-        :param _builtins.str ike_pfs: DH Group.
-        :param _builtins.str ike_remote_id: The identification of the customer gateway.
-        :param _builtins.str ike_version: IKE Version.
-        :param _builtins.str psk: Preshared secret key.
+        :param _builtins.str ike_auth_alg: (String) IKE auth Algorithm.
+        :param _builtins.str ike_enc_alg: (String) IKE encript algorithm.
+        :param _builtins.int ike_lifetime: (Int) IKE lifetime.
+        :param _builtins.str ike_local_id: (Optional, String) The identification of the VPN gateway.
+        :param _builtins.str ike_mode: (String) IKE Mode.
+        :param _builtins.str ike_pfs: (String) DH Group.
+        :param _builtins.str ike_remote_id: (Optional, String) The identification of the customer gateway.
+        :param _builtins.str ike_version: (String) IKE Version.
+        :param _builtins.str psk: (String) Preshared secret key.
         """
         if ike_auth_alg is not None:
             pulumi.set(__self__, "ike_auth_alg", ike_auth_alg)
@@ -2233,7 +2245,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> Optional[_builtins.str]:
         """
-        IKE auth Algorithm.
+        (String) IKE auth Algorithm.
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -2241,7 +2253,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> Optional[_builtins.str]:
         """
-        IKE encript algorithm.
+        (String) IKE encript algorithm.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -2249,7 +2261,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> Optional[_builtins.int]:
         """
-        IKE lifetime.
+        (Int) IKE lifetime.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -2257,7 +2269,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikeLocalId")
     def ike_local_id(self) -> Optional[_builtins.str]:
         """
-        The identification of the VPN gateway.
+        (Optional, String) The identification of the VPN gateway.
         """
         return pulumi.get(self, "ike_local_id")
 
@@ -2265,7 +2277,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> Optional[_builtins.str]:
         """
-        IKE Mode.
+        (String) IKE Mode.
         """
         return pulumi.get(self, "ike_mode")
 
@@ -2273,7 +2285,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> Optional[_builtins.str]:
         """
-        DH Group.
+        (String) DH Group.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -2281,7 +2293,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikeRemoteId")
     def ike_remote_id(self) -> Optional[_builtins.str]:
         """
-        The identification of the customer gateway.
+        (Optional, String) The identification of the customer gateway.
         """
         return pulumi.get(self, "ike_remote_id")
 
@@ -2289,7 +2301,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> Optional[_builtins.str]:
         """
-        IKE Version.
+        (String) IKE Version.
         """
         return pulumi.get(self, "ike_version")
 
@@ -2297,7 +2309,7 @@ class GetConnectionsConnectionIkeConfigResult(dict):
     @pulumi.getter
     def psk(self) -> Optional[_builtins.str]:
         """
-        Preshared secret key.
+        (String) Preshared secret key.
         """
         return pulumi.get(self, "psk")
 
@@ -2310,10 +2322,10 @@ class GetConnectionsConnectionIpsecConfigResult(dict):
                  ipsec_lifetime: Optional[_builtins.int] = None,
                  ipsec_pfs: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ipsec_auth_alg: IPsec Auth algorithm.
-        :param _builtins.str ipsec_enc_alg: IPsec Encript algorithm.
-        :param _builtins.int ipsec_lifetime: IPsec lifetime.
-        :param _builtins.str ipsec_pfs: DH Group.
+        :param _builtins.str ipsec_auth_alg: (String) IPsec Auth algorithm.
+        :param _builtins.str ipsec_enc_alg: (String) IPsec Encript algorithm.
+        :param _builtins.int ipsec_lifetime: (Int) IPsec lifetime.
+        :param _builtins.str ipsec_pfs: (String) DH Group.
         """
         if ipsec_auth_alg is not None:
             pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
@@ -2328,7 +2340,7 @@ class GetConnectionsConnectionIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> Optional[_builtins.str]:
         """
-        IPsec Auth algorithm.
+        (String) IPsec Auth algorithm.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -2336,7 +2348,7 @@ class GetConnectionsConnectionIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> Optional[_builtins.str]:
         """
-        IPsec Encript algorithm.
+        (String) IPsec Encript algorithm.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -2344,7 +2356,7 @@ class GetConnectionsConnectionIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> Optional[_builtins.int]:
         """
-        IPsec lifetime.
+        (Int) IPsec lifetime.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -2352,7 +2364,7 @@ class GetConnectionsConnectionIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> Optional[_builtins.str]:
         """
-        DH Group.
+        (String) DH Group.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -2367,20 +2379,24 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
                  role: _builtins.str,
                  state: _builtins.str,
                  status: _builtins.str,
-                 tunnel_bgp_config: 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult',
+                 tunnel_bgp_configs: Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult'],
                  tunnel_id: _builtins.str,
-                 tunnel_ike_config: 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult',
-                 tunnel_ipsec_config: 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult',
+                 tunnel_ike_configs: Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult'],
+                 tunnel_ipsec_configs: Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult'],
                  zone_no: _builtins.str):
         """
         :param _builtins.str customer_gateway_id: Use the VPN customer gateway ID as the search key.
-        :param _builtins.bool enable_dpd: Wether enable Dpd detection.
-        :param _builtins.bool enable_nat_traversal: enable nat traversal.
-        :param _builtins.str role: The role of Tunnel.
-        :param _builtins.str status: The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
-        :param 'GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs' tunnel_bgp_config: The bgp config of Tunnel.
-        :param 'GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs' tunnel_ike_config: The configuration of Phase 1 negotiations in Tunnel.
-        :param 'GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs' tunnel_ipsec_config: IPsec configuration in Tunnel.
+        :param _builtins.bool enable_dpd: (Bool) Wether enable Dpd detection.
+        :param _builtins.bool enable_nat_traversal: (Bool) enable nat traversal.
+        :param _builtins.str internet_ip: (String) The internet IP of the tunnel.
+        :param _builtins.str role: (String) The role of Tunnel.
+        :param _builtins.str state: (String) The state of the tunnel.
+        :param _builtins.str status: (String) The status of the tunnel.
+        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs'] tunnel_bgp_configs: The bgp config of Tunnel.
+        :param _builtins.str tunnel_id: (String) The ID of the tunnel.
+        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigArgs'] tunnel_ike_configs: The configuration of Phase 1 negotiations in Tunnel.
+        :param Sequence['GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigArgs'] tunnel_ipsec_configs: IPsec configuration in Tunnel.
+        :param _builtins.str zone_no: (String) The zone of the tunnel.
         """
         pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
         pulumi.set(__self__, "enable_dpd", enable_dpd)
@@ -2389,10 +2405,10 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
         pulumi.set(__self__, "role", role)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "status", status)
-        pulumi.set(__self__, "tunnel_bgp_config", tunnel_bgp_config)
+        pulumi.set(__self__, "tunnel_bgp_configs", tunnel_bgp_configs)
         pulumi.set(__self__, "tunnel_id", tunnel_id)
-        pulumi.set(__self__, "tunnel_ike_config", tunnel_ike_config)
-        pulumi.set(__self__, "tunnel_ipsec_config", tunnel_ipsec_config)
+        pulumi.set(__self__, "tunnel_ike_configs", tunnel_ike_configs)
+        pulumi.set(__self__, "tunnel_ipsec_configs", tunnel_ipsec_configs)
         pulumi.set(__self__, "zone_no", zone_no)
 
     @_builtins.property
@@ -2407,7 +2423,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
     @pulumi.getter(name="enableDpd")
     def enable_dpd(self) -> _builtins.bool:
         """
-        Wether enable Dpd detection.
+        (Bool) Wether enable Dpd detection.
         """
         return pulumi.get(self, "enable_dpd")
 
@@ -2415,68 +2431,80 @@ class GetConnectionsConnectionTunnelOptionsSpecificationResult(dict):
     @pulumi.getter(name="enableNatTraversal")
     def enable_nat_traversal(self) -> _builtins.bool:
         """
-        enable nat traversal.
+        (Bool) enable nat traversal.
         """
         return pulumi.get(self, "enable_nat_traversal")
 
     @_builtins.property
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
+        """
+        (String) The internet IP of the tunnel.
+        """
         return pulumi.get(self, "internet_ip")
 
     @_builtins.property
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The role of Tunnel.
+        (String) The role of Tunnel.
         """
         return pulumi.get(self, "role")
 
     @_builtins.property
     @pulumi.getter
     def state(self) -> _builtins.str:
+        """
+        (String) The state of the tunnel.
+        """
         return pulumi.get(self, "state")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+        (String) The status of the tunnel.
         """
         return pulumi.get(self, "status")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelBgpConfig")
-    def tunnel_bgp_config(self) -> 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult':
+    @pulumi.getter(name="tunnelBgpConfigs")
+    def tunnel_bgp_configs(self) -> Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult']:
         """
         The bgp config of Tunnel.
         """
-        return pulumi.get(self, "tunnel_bgp_config")
+        return pulumi.get(self, "tunnel_bgp_configs")
 
     @_builtins.property
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> _builtins.str:
+        """
+        (String) The ID of the tunnel.
+        """
         return pulumi.get(self, "tunnel_id")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIkeConfig")
-    def tunnel_ike_config(self) -> 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult':
+    @pulumi.getter(name="tunnelIkeConfigs")
+    def tunnel_ike_configs(self) -> Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult']:
         """
         The configuration of Phase 1 negotiations in Tunnel.
         """
-        return pulumi.get(self, "tunnel_ike_config")
+        return pulumi.get(self, "tunnel_ike_configs")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIpsecConfig")
-    def tunnel_ipsec_config(self) -> 'outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult':
+    @pulumi.getter(name="tunnelIpsecConfigs")
+    def tunnel_ipsec_configs(self) -> Sequence['outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult']:
         """
         IPsec configuration in Tunnel.
         """
-        return pulumi.get(self, "tunnel_ipsec_config")
+        return pulumi.get(self, "tunnel_ipsec_configs")
 
     @_builtins.property
     @pulumi.getter(name="zoneNo")
     def zone_no(self) -> _builtins.str:
+        """
+        (String) The zone of the tunnel.
+        """
         return pulumi.get(self, "zone_no")
 
 
@@ -2490,11 +2518,12 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult(di
                  peer_bgp_ip: _builtins.str,
                  tunnel_cidr: _builtins.str):
         """
-        :param _builtins.str local_asn: Local asn.
-        :param _builtins.str local_bgp_ip: Local bgp IP.
-        :param _builtins.str peer_asn: The counterpart autonomous system number.
-        :param _builtins.str peer_bgp_ip: The BGP address on the other side.
-        :param _builtins.str tunnel_cidr: BGP Tunnel CIDR.
+        :param _builtins.str bgp_status: (String) The BGP status.
+        :param _builtins.str local_asn: (String) Local asn.
+        :param _builtins.str local_bgp_ip: (String) Local bgp IP.
+        :param _builtins.str peer_asn: (String) The peer ASN.
+        :param _builtins.str peer_bgp_ip: (String) The peer BGP IP.
+        :param _builtins.str tunnel_cidr: (String) BGP Tunnel CIDR.
         """
         pulumi.set(__self__, "bgp_status", bgp_status)
         pulumi.set(__self__, "local_asn", local_asn)
@@ -2506,13 +2535,16 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult(di
     @_builtins.property
     @pulumi.getter(name="bgpStatus")
     def bgp_status(self) -> _builtins.str:
+        """
+        (String) The BGP status.
+        """
         return pulumi.get(self, "bgp_status")
 
     @_builtins.property
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> _builtins.str:
         """
-        Local asn.
+        (String) Local asn.
         """
         return pulumi.get(self, "local_asn")
 
@@ -2520,7 +2552,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult(di
     @pulumi.getter(name="localBgpIp")
     def local_bgp_ip(self) -> _builtins.str:
         """
-        Local bgp IP.
+        (String) Local bgp IP.
         """
         return pulumi.get(self, "local_bgp_ip")
 
@@ -2528,7 +2560,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult(di
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> _builtins.str:
         """
-        The counterpart autonomous system number.
+        (String) The peer ASN.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -2536,7 +2568,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult(di
     @pulumi.getter(name="peerBgpIp")
     def peer_bgp_ip(self) -> _builtins.str:
         """
-        The BGP address on the other side.
+        (String) The peer BGP IP.
         """
         return pulumi.get(self, "peer_bgp_ip")
 
@@ -2544,7 +2576,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult(di
     @pulumi.getter(name="tunnelCidr")
     def tunnel_cidr(self) -> _builtins.str:
         """
-        BGP Tunnel CIDR.
+        (String) BGP Tunnel CIDR.
         """
         return pulumi.get(self, "tunnel_cidr")
 
@@ -2562,15 +2594,15 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
                  psk: _builtins.str,
                  remote_id: _builtins.str):
         """
-        :param _builtins.str ike_auth_alg: IKE auth Algorithm.
-        :param _builtins.str ike_enc_alg: IKE encript algorithm.
-        :param _builtins.int ike_lifetime: IKE lifetime.
-        :param _builtins.str ike_mode: IKE Mode.
-        :param _builtins.str ike_pfs: DH Group.
-        :param _builtins.str ike_version: IKE Version.
-        :param _builtins.str local_id: The local Id.
-        :param _builtins.str psk: Preshared secret key.
-        :param _builtins.str remote_id: Remote ID.
+        :param _builtins.str ike_auth_alg: (String) IKE auth Algorithm.
+        :param _builtins.str ike_enc_alg: (String) IKE encript algorithm.
+        :param _builtins.int ike_lifetime: (Int) IKE lifetime.
+        :param _builtins.str ike_mode: (String) IKE Mode.
+        :param _builtins.str ike_pfs: (String) DH Group.
+        :param _builtins.str ike_version: (String) IKE Version.
+        :param _builtins.str local_id: (String) The local Id.
+        :param _builtins.str psk: (String) Preshared secret key.
+        :param _builtins.str remote_id: (String) Remote ID.
         """
         pulumi.set(__self__, "ike_auth_alg", ike_auth_alg)
         pulumi.set(__self__, "ike_enc_alg", ike_enc_alg)
@@ -2586,7 +2618,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> _builtins.str:
         """
-        IKE auth Algorithm.
+        (String) IKE auth Algorithm.
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -2594,7 +2626,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> _builtins.str:
         """
-        IKE encript algorithm.
+        (String) IKE encript algorithm.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -2602,7 +2634,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> _builtins.int:
         """
-        IKE lifetime.
+        (Int) IKE lifetime.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -2610,7 +2642,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> _builtins.str:
         """
-        IKE Mode.
+        (String) IKE Mode.
         """
         return pulumi.get(self, "ike_mode")
 
@@ -2618,7 +2650,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> _builtins.str:
         """
-        DH Group.
+        (String) DH Group.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -2626,7 +2658,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> _builtins.str:
         """
-        IKE Version.
+        (String) IKE Version.
         """
         return pulumi.get(self, "ike_version")
 
@@ -2634,7 +2666,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="localId")
     def local_id(self) -> _builtins.str:
         """
-        The local Id.
+        (String) The local Id.
         """
         return pulumi.get(self, "local_id")
 
@@ -2642,7 +2674,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter
     def psk(self) -> _builtins.str:
         """
-        Preshared secret key.
+        (String) Preshared secret key.
         """
         return pulumi.get(self, "psk")
 
@@ -2650,7 +2682,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult(di
     @pulumi.getter(name="remoteId")
     def remote_id(self) -> _builtins.str:
         """
-        Remote ID.
+        (String) Remote ID.
         """
         return pulumi.get(self, "remote_id")
 
@@ -2663,10 +2695,10 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult(
                  ipsec_lifetime: _builtins.int,
                  ipsec_pfs: _builtins.str):
         """
-        :param _builtins.str ipsec_auth_alg: IPsec Auth algorithm.
-        :param _builtins.str ipsec_enc_alg: IPsec Encript algorithm.
-        :param _builtins.int ipsec_lifetime: IPsec lifetime.
-        :param _builtins.str ipsec_pfs: DH Group.
+        :param _builtins.str ipsec_auth_alg: (String) IPsec Auth algorithm.
+        :param _builtins.str ipsec_enc_alg: (String) IPsec Encript algorithm.
+        :param _builtins.int ipsec_lifetime: (Int) IPsec lifetime.
+        :param _builtins.str ipsec_pfs: (String) DH Group.
         """
         pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
         pulumi.set(__self__, "ipsec_enc_alg", ipsec_enc_alg)
@@ -2677,7 +2709,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult(
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> _builtins.str:
         """
-        IPsec Auth algorithm.
+        (String) IPsec Auth algorithm.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -2685,7 +2717,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult(
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> _builtins.str:
         """
-        IPsec Encript algorithm.
+        (String) IPsec Encript algorithm.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -2693,7 +2725,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult(
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> _builtins.int:
         """
-        IPsec lifetime.
+        (Int) IPsec lifetime.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -2701,7 +2733,7 @@ class GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult(
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> _builtins.str:
         """
-        DH Group.
+        (String) DH Group.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -2716,12 +2748,12 @@ class GetConnectionsConnectionVcoHealthCheckResult(dict):
                  sip: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str dip: The destination ip address.
-        :param _builtins.str enable: The health check on status. Valid values: `true`, `false`.
-        :param _builtins.int interval: The time interval between health checks.
-        :param _builtins.int retry: The number of retries for health checks issued.
-        :param _builtins.str sip: The source ip address.
-        :param _builtins.str status: The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+        :param _builtins.str dip: (Optional, String) The destination ip address.
+        :param _builtins.str enable: (Optional, String) The health check on status. Valid values: `true`, `false`.
+        :param _builtins.int interval: (Optional, Int) The time interval between health checks.
+        :param _builtins.int retry: (Optional, Int) The number of retries for health checks issued.
+        :param _builtins.str sip: (Optional, String) The source ip address.
+        :param _builtins.str status: (String) The status of the tunnel.
         """
         if dip is not None:
             pulumi.set(__self__, "dip", dip)
@@ -2740,7 +2772,7 @@ class GetConnectionsConnectionVcoHealthCheckResult(dict):
     @pulumi.getter
     def dip(self) -> Optional[_builtins.str]:
         """
-        The destination ip address.
+        (Optional, String) The destination ip address.
         """
         return pulumi.get(self, "dip")
 
@@ -2748,7 +2780,7 @@ class GetConnectionsConnectionVcoHealthCheckResult(dict):
     @pulumi.getter
     def enable(self) -> Optional[_builtins.str]:
         """
-        The health check on status. Valid values: `true`, `false`.
+        (Optional, String) The health check on status. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "enable")
 
@@ -2756,7 +2788,7 @@ class GetConnectionsConnectionVcoHealthCheckResult(dict):
     @pulumi.getter
     def interval(self) -> Optional[_builtins.int]:
         """
-        The time interval between health checks.
+        (Optional, Int) The time interval between health checks.
         """
         return pulumi.get(self, "interval")
 
@@ -2764,7 +2796,7 @@ class GetConnectionsConnectionVcoHealthCheckResult(dict):
     @pulumi.getter
     def retry(self) -> Optional[_builtins.int]:
         """
-        The number of retries for health checks issued.
+        (Optional, Int) The number of retries for health checks issued.
         """
         return pulumi.get(self, "retry")
 
@@ -2772,7 +2804,7 @@ class GetConnectionsConnectionVcoHealthCheckResult(dict):
     @pulumi.getter
     def sip(self) -> Optional[_builtins.str]:
         """
-        The source ip address.
+        (Optional, String) The source ip address.
         """
         return pulumi.get(self, "sip")
 
@@ -2780,7 +2812,7 @@ class GetConnectionsConnectionVcoHealthCheckResult(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+        (String) The status of the tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -2796,13 +2828,13 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
                  status: Optional[_builtins.str] = None,
                  tunnel_cidr: Optional[_builtins.str] = None):
         """
-        :param _builtins.str auth_key: The authentication keys for BGP routing protocols.
-        :param _builtins.int local_asn: Local asn.
-        :param _builtins.str local_bgp_ip: Local bgp IP.
-        :param _builtins.int peer_asn: The counterpart autonomous system number.
-        :param _builtins.str peer_bgp_ip: The BGP address on the other side.
-        :param _builtins.str status: The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
-        :param _builtins.str tunnel_cidr: BGP Tunnel CIDR.
+        :param _builtins.str auth_key: (Optional, String) The authentication keys for BGP routing protocols.
+        :param _builtins.int local_asn: (String) Local asn.
+        :param _builtins.str local_bgp_ip: (String) Local bgp IP.
+        :param _builtins.int peer_asn: (String) The peer ASN.
+        :param _builtins.str peer_bgp_ip: (String) The peer BGP IP.
+        :param _builtins.str status: (String) The status of the tunnel.
+        :param _builtins.str tunnel_cidr: (String) BGP Tunnel CIDR.
         """
         if auth_key is not None:
             pulumi.set(__self__, "auth_key", auth_key)
@@ -2823,7 +2855,7 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
     @pulumi.getter(name="authKey")
     def auth_key(self) -> Optional[_builtins.str]:
         """
-        The authentication keys for BGP routing protocols.
+        (Optional, String) The authentication keys for BGP routing protocols.
         """
         return pulumi.get(self, "auth_key")
 
@@ -2831,7 +2863,7 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> Optional[_builtins.int]:
         """
-        Local asn.
+        (String) Local asn.
         """
         return pulumi.get(self, "local_asn")
 
@@ -2839,7 +2871,7 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
     @pulumi.getter(name="localBgpIp")
     def local_bgp_ip(self) -> Optional[_builtins.str]:
         """
-        Local bgp IP.
+        (String) Local bgp IP.
         """
         return pulumi.get(self, "local_bgp_ip")
 
@@ -2847,7 +2879,7 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> Optional[_builtins.int]:
         """
-        The counterpart autonomous system number.
+        (String) The peer ASN.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -2855,7 +2887,7 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
     @pulumi.getter(name="peerBgpIp")
     def peer_bgp_ip(self) -> Optional[_builtins.str]:
         """
-        The BGP address on the other side.
+        (String) The peer BGP IP.
         """
         return pulumi.get(self, "peer_bgp_ip")
 
@@ -2863,7 +2895,7 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of the BGP routing protocol. Valid values: `success`, `false`.
+        (String) The status of the tunnel.
         """
         return pulumi.get(self, "status")
 
@@ -2871,7 +2903,7 @@ class GetConnectionsConnectionVpnBgpConfigResult(dict):
     @pulumi.getter(name="tunnelCidr")
     def tunnel_cidr(self) -> Optional[_builtins.str]:
         """
-        BGP Tunnel CIDR.
+        (String) BGP Tunnel CIDR.
         """
         return pulumi.get(self, "tunnel_cidr")
 
@@ -2884,14 +2916,16 @@ class GetCustomerGatewaysGatewayResult(dict):
                  description: _builtins.str,
                  id: _builtins.str,
                  ip_address: _builtins.str,
-                 name: _builtins.str):
+                 name: _builtins.str,
+                 resource_group_id: _builtins.str):
         """
-        :param _builtins.int asn: The autonomous system number of the local data center gateway device of the VPN customer gateway.
-        :param _builtins.str create_time: The creation time of the VPN customer gateway.
-        :param _builtins.str description: The description of the VPN customer gateway.
-        :param _builtins.str id: ID of the VPN customer gateway .
-        :param _builtins.str ip_address: The ip address of the VPN customer gateway.
-        :param _builtins.str name: The name of the VPN customer gateway.
+        :param _builtins.int asn: (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
+        :param _builtins.str create_time: (String) The creation time of the VPN customer gateway.
+        :param _builtins.str description: (String) The description of the VPN customer gateway.
+        :param _builtins.str id: (String) ID of the VPN customer gateway .
+        :param _builtins.str ip_address: (String) The ip address of the VPN customer gateway.
+        :param _builtins.str name: (String) The name of the VPN customer gateway.
+        :param _builtins.str resource_group_id: (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
         """
         pulumi.set(__self__, "asn", asn)
         pulumi.set(__self__, "create_time", create_time)
@@ -2899,12 +2933,13 @@ class GetCustomerGatewaysGatewayResult(dict):
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "ip_address", ip_address)
         pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
 
     @_builtins.property
     @pulumi.getter
     def asn(self) -> _builtins.int:
         """
-        The autonomous system number of the local data center gateway device of the VPN customer gateway.
+        (Int) The autonomous system number of the local data center gateway device of the VPN customer gateway.
         """
         return pulumi.get(self, "asn")
 
@@ -2912,7 +2947,7 @@ class GetCustomerGatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the VPN customer gateway.
+        (String) The creation time of the VPN customer gateway.
         """
         return pulumi.get(self, "create_time")
 
@@ -2920,7 +2955,7 @@ class GetCustomerGatewaysGatewayResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the VPN customer gateway.
+        (String) The description of the VPN customer gateway.
         """
         return pulumi.get(self, "description")
 
@@ -2928,7 +2963,7 @@ class GetCustomerGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the VPN customer gateway .
+        (String) ID of the VPN customer gateway .
         """
         return pulumi.get(self, "id")
 
@@ -2936,7 +2971,7 @@ class GetCustomerGatewaysGatewayResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The ip address of the VPN customer gateway.
+        (String) The ip address of the VPN customer gateway.
         """
         return pulumi.get(self, "ip_address")
 
@@ -2944,9 +2979,17 @@ class GetCustomerGatewaysGatewayResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the VPN customer gateway.
+        (String) The name of the VPN customer gateway.
         """
         return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        (Computed, String, Available since v2.5.0) The ID of the resource group to which the VPN customer gateway belongs.
+        """
+        return pulumi.get(self, "resource_group_id")
 
 
 @pulumi.output_type
@@ -2959,6 +3002,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
                  gateway_type: _builtins.str,
                  id: _builtins.str,
                  network_type: _builtins.str,
+                 resource_group_id: _builtins.str,
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str],
                  vpc_id: _builtins.str,
@@ -2967,20 +3011,21 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
                  vpn_type: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.bool auto_propagate: Specifies whether to automatically propagate BGP routes to the VPC.
-        :param _builtins.int create_time: The time when the VPN gateway was created.
-        :param _builtins.str description: The description of the VPN gateway.
-        :param _builtins.str disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param _builtins.str gateway_type: VPN gateway type.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str network_type: Type of Gateway.
-        :param _builtins.str status: The status of the resource
-        :param Mapping[str, _builtins.str] tags: The Tag of.
+        :param _builtins.bool auto_propagate: (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
+        :param _builtins.int create_time: (Int) The time when the VPN gateway was created.
+        :param _builtins.str description: (String) The description of the VPN gateway.
+        :param _builtins.str disaster_recovery_vswitch_id: (String) The ID of the backup VSwitch to which the VPN gateway is attached.
+        :param _builtins.str gateway_type: (String) VPN gateway type.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str network_type: (String) Type of Gateway.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+        :param _builtins.str status: The status of the resource. Supported values:
+        :param Mapping[str, _builtins.str] tags: (Map) The Tag of.
         :param _builtins.str vpc_id: The ID of the VPC to which the VPN gateway belongs.
-        :param _builtins.str vpn_gateway_name: The name of the VPN gateway.
+        :param _builtins.str vpn_gateway_name: (String) The name of the VPN gateway.
         :param _builtins.str vpn_instance_id: The ID of the VPN gateway.
-        :param _builtins.str vpn_type: The Type of Vpn.
-        :param _builtins.str vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
+        :param _builtins.str vpn_type: (String) The Type of Vpn.
+        :param _builtins.str vswitch_id: (String) The ID of the VSwitch to which the VPN gateway is attached.
         """
         pulumi.set(__self__, "auto_propagate", auto_propagate)
         pulumi.set(__self__, "create_time", create_time)
@@ -2989,6 +3034,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
         pulumi.set(__self__, "gateway_type", gateway_type)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "network_type", network_type)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
         pulumi.set(__self__, "status", status)
         pulumi.set(__self__, "tags", tags)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -3001,7 +3047,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="autoPropagate")
     def auto_propagate(self) -> _builtins.bool:
         """
-        Specifies whether to automatically propagate BGP routes to the VPC.
+        (Bool) Specifies whether to automatically propagate BGP routes to the VPC.
         """
         return pulumi.get(self, "auto_propagate")
 
@@ -3009,7 +3055,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The time when the VPN gateway was created.
+        (Int) The time when the VPN gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -3017,7 +3063,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the VPN gateway.
+        (String) The description of the VPN gateway.
         """
         return pulumi.get(self, "description")
 
@@ -3025,7 +3071,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="disasterRecoveryVswitchId")
     def disaster_recovery_vswitch_id(self) -> _builtins.str:
         """
-        The ID of the backup VSwitch to which the VPN gateway is attached.
+        (String) The ID of the backup VSwitch to which the VPN gateway is attached.
         """
         return pulumi.get(self, "disaster_recovery_vswitch_id")
 
@@ -3033,7 +3079,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> _builtins.str:
         """
-        VPN gateway type.
+        (String) VPN gateway type.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -3041,7 +3087,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3049,15 +3095,23 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        Type of Gateway.
+        (String) Type of Gateway.
         """
         return pulumi.get(self, "network_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the resource group to which the VPN gateway belongs. Available since v2.5.0.
+        """
+        return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        The status of the resource. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -3065,7 +3119,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The Tag of.
+        (Map) The Tag of.
         """
         return pulumi.get(self, "tags")
 
@@ -3081,7 +3135,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="vpnGatewayName")
     def vpn_gateway_name(self) -> _builtins.str:
         """
-        The name of the VPN gateway.
+        (String) The name of the VPN gateway.
         """
         return pulumi.get(self, "vpn_gateway_name")
 
@@ -3097,7 +3151,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> _builtins.str:
         """
-        The Type of Vpn.
+        (String) The Type of Vpn.
         """
         return pulumi.get(self, "vpn_type")
 
@@ -3105,7 +3159,7 @@ class GetGatewayEnhancedVpnGatewaysGatewayResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the VSwitch to which the VPN gateway is attached.
+        (String) The ID of the VSwitch to which the VPN gateway is attached.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -3123,15 +3177,15 @@ class GetGatewayVcoRoutesRouteResult(dict):
                  vpn_connection_id: _builtins.str,
                  weight: _builtins.int):
         """
-        :param _builtins.str as_path: List of autonomous system numbers through which BGP routing entries pass.
-        :param _builtins.str create_time: The creation time of the VPN destination route.
-        :param _builtins.str id: The ID of the Vpn Gateway Vco Routes.
-        :param _builtins.str next_hop: The next hop of the destination route.
-        :param _builtins.str route_dest: The destination network segment of the destination route.
-        :param _builtins.str source: The source CIDR block of the destination route.
+        :param _builtins.str as_path: (String) List of autonomous system numbers through which BGP routing entries pass.
+        :param _builtins.str create_time: (String) The creation time of the VPN destination route.
+        :param _builtins.str id: (String) The ID of the Vpn Gateway Vco Routes.
+        :param _builtins.str next_hop: (String) The next hop of the destination route.
+        :param _builtins.str route_dest: (String) The destination network segment of the destination route.
+        :param _builtins.str source: (String) The source CIDR block of the destination route.
         :param _builtins.str status: The status of the vpn route entry. Valid values: `normal`, `published`.
         :param _builtins.str vpn_connection_id: The id of the vpn connection.
-        :param _builtins.int weight: The weight value of the destination route.
+        :param _builtins.int weight: (Int) The weight value of the destination route.
         """
         pulumi.set(__self__, "as_path", as_path)
         pulumi.set(__self__, "create_time", create_time)
@@ -3147,7 +3201,7 @@ class GetGatewayVcoRoutesRouteResult(dict):
     @pulumi.getter(name="asPath")
     def as_path(self) -> _builtins.str:
         """
-        List of autonomous system numbers through which BGP routing entries pass.
+        (String) List of autonomous system numbers through which BGP routing entries pass.
         """
         return pulumi.get(self, "as_path")
 
@@ -3155,7 +3209,7 @@ class GetGatewayVcoRoutesRouteResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the VPN destination route.
+        (String) The creation time of the VPN destination route.
         """
         return pulumi.get(self, "create_time")
 
@@ -3163,7 +3217,7 @@ class GetGatewayVcoRoutesRouteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpn Gateway Vco Routes.
+        (String) The ID of the Vpn Gateway Vco Routes.
         """
         return pulumi.get(self, "id")
 
@@ -3171,7 +3225,7 @@ class GetGatewayVcoRoutesRouteResult(dict):
     @pulumi.getter(name="nextHop")
     def next_hop(self) -> _builtins.str:
         """
-        The next hop of the destination route.
+        (String) The next hop of the destination route.
         """
         return pulumi.get(self, "next_hop")
 
@@ -3179,7 +3233,7 @@ class GetGatewayVcoRoutesRouteResult(dict):
     @pulumi.getter(name="routeDest")
     def route_dest(self) -> _builtins.str:
         """
-        The destination network segment of the destination route.
+        (String) The destination network segment of the destination route.
         """
         return pulumi.get(self, "route_dest")
 
@@ -3187,7 +3241,7 @@ class GetGatewayVcoRoutesRouteResult(dict):
     @pulumi.getter
     def source(self) -> _builtins.str:
         """
-        The source CIDR block of the destination route.
+        (String) The source CIDR block of the destination route.
         """
         return pulumi.get(self, "source")
 
@@ -3211,7 +3265,7 @@ class GetGatewayVcoRoutesRouteResult(dict):
     @pulumi.getter
     def weight(self) -> _builtins.int:
         """
-        The weight value of the destination route.
+        (Int) The weight value of the destination route.
         """
         return pulumi.get(self, "weight")
 
@@ -3244,30 +3298,30 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
                  vpn_attachment_name: _builtins.str,
                  vpn_connection_id: _builtins.str):
         """
-        :param _builtins.str attach_type: attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
+        :param _builtins.str attach_type: (String) attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
         :param Sequence['GetGatewayVpnAttachmentsAttachmentBgpConfigArgs'] bgp_configs: Bgp configuration information.- This parameter is supported when you create an vpn attachment in single-tunnel mode.
-        :param _builtins.str connection_status: IPsec connection status- **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str customer_gateway_id: The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
-        :param _builtins.bool effect_immediately: Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:- **true**: immediately starts IPsec negotiations after the configuration is complete.- **false** (default): starts IPsec negotiations when inbound traffic is received.
-        :param _builtins.bool enable_dpd: Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
-        :param _builtins.bool enable_nat_traversal: Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
-        :param _builtins.bool enable_tunnels_bgp: You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
+        :param _builtins.str connection_status: (String) IPsec connection status- `ike_sa_not_established`: Phase 1 negotiations failed.- `ike_sa_established`: Phase 1 negotiations succeeded.- `ipsec_sa_not_established`: Phase 2 negotiations failed.- `ipsec_sa_established`: Phase 2 negotiations succeeded.
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str customer_gateway_id: (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+        :param _builtins.bool effect_immediately: (Bool) Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values: `true` (immediately starts IPsec negotiations after the configuration is complete) and `false` (the default; starts IPsec negotiations when inbound traffic is received).
+        :param _builtins.bool enable_dpd: (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+        :param _builtins.bool enable_nat_traversal: (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+        :param _builtins.bool enable_tunnels_bgp: (Bool) You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
         :param Sequence['GetGatewayVpnAttachmentsAttachmentHealthCheckConfigArgs'] health_check_configs: This parameter is supported if you create an vpn attachment in single-tunnel mode.Health check configuration information.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetGatewayVpnAttachmentsAttachmentIkeConfigArgs'] ike_configs: The configurations of Phase 1 negotiations. - This parameter is supported if you create an vpn attachment in single-tunnel mode.
-        :param _builtins.str internet_ip: The local internet IP in Tunnel.
+        :param _builtins.str internet_ip: (String) The local internet IP in Tunnel.
         :param Sequence['GetGatewayVpnAttachmentsAttachmentIpsecConfigArgs'] ipsec_configs: Configuration negotiated in the second stage. - This parameter is supported if you create an vpn attachment in single-tunnel mode.
-        :param _builtins.str local_subnet: The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
-        :param _builtins.str network_type: network type- **public** (default)- **private**
-        :param _builtins.str remote_subnet: The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
-        :param _builtins.str resource_group_id: The ID of the resource group
+        :param _builtins.str local_subnet: (String) The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+        :param _builtins.str network_type: (String) network type- **public** (default)- **private**
+        :param _builtins.str remote_subnet: (String) The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group
         :param _builtins.str status: The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
-        :param Mapping[str, _builtins.str] tags: Tags
-        :param _builtins.str tunnel_bandwidth: The bandwidth specification of a single VPN tunnel. Valid values: **Standard** (default, 1 Gbps) and **Large** (3 Gbps).
-        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArgs'] tunnel_options_specifications: Configure the tunnel.-You can configure parameters in the **tunnel_options_specification** array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
-        :param _builtins.str vpn_attachment_name: vpn attachment name
-        :param _builtins.str vpn_connection_id: The first ID of the resource
+        :param Mapping[str, _builtins.str] tags: (Map) Tags
+        :param _builtins.str tunnel_bandwidth: (String) The bandwidth specification of a single VPN tunnel. Valid values: `Standard` (default, 1 Gbps) and **Large** (3 Gbps).
+        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationArgs'] tunnel_options_specifications: Configure the tunnel.-You can configure parameters in the `tunnel_options_specification` array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
+        :param _builtins.str vpn_attachment_name: (String) vpn attachment name
+        :param _builtins.str vpn_connection_id: (String) The first ID of the resource
         """
         pulumi.set(__self__, "attach_type", attach_type)
         pulumi.set(__self__, "bgp_configs", bgp_configs)
@@ -3298,7 +3352,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="attachType")
     def attach_type(self) -> _builtins.str:
         """
-        attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
+        (String) attach type- **CEN**: indicates that the IPsec-VPN connection is associated with a transit router of a Cloud Enterprise Network (CEN) instance.- **NO_ASSOCIATED**: indicates that the IPsec-VPN connection is not associated with any resource.
         """
         return pulumi.get(self, "attach_type")
 
@@ -3314,7 +3368,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="connectionStatus")
     def connection_status(self) -> _builtins.str:
         """
-        IPsec connection status- **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+        (String) IPsec connection status- `ike_sa_not_established`: Phase 1 negotiations failed.- `ike_sa_established`: Phase 1 negotiations succeeded.- `ipsec_sa_not_established`: Phase 2 negotiations failed.- `ipsec_sa_established`: Phase 2 negotiations succeeded.
         """
         return pulumi.get(self, "connection_status")
 
@@ -3322,7 +3376,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -3330,7 +3384,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="customerGatewayId")
     def customer_gateway_id(self) -> _builtins.str:
         """
-        The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+        (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
         """
         return pulumi.get(self, "customer_gateway_id")
 
@@ -3338,7 +3392,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="effectImmediately")
     def effect_immediately(self) -> _builtins.bool:
         """
-        Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values:- **true**: immediately starts IPsec negotiations after the configuration is complete.- **false** (default): starts IPsec negotiations when inbound traffic is received.
+        (Bool) Specifies whether to immediately start IPsec negotiations after the configuration takes effect. Valid values: `true` (immediately starts IPsec negotiations after the configuration is complete) and `false` (the default; starts IPsec negotiations when inbound traffic is received).
         """
         return pulumi.get(self, "effect_immediately")
 
@@ -3346,7 +3400,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="enableDpd")
     def enable_dpd(self) -> _builtins.bool:
         """
-        Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+        (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
         """
         return pulumi.get(self, "enable_dpd")
 
@@ -3354,7 +3408,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="enableNatTraversal")
     def enable_nat_traversal(self) -> _builtins.bool:
         """
-        Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+        (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
         """
         return pulumi.get(self, "enable_nat_traversal")
 
@@ -3362,7 +3416,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="enableTunnelsBgp")
     def enable_tunnels_bgp(self) -> _builtins.bool:
         """
-        You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
+        (Bool) You can configure this parameter when you create a vpn attachment in dual-tunnel mode.Whether to enable the BGP function for the tunnel. Value: **true** or **false** (default).> before adding BGP configuration, we recommend that you understand the working mechanism and usage restrictions of the BGP dynamic routing function.
         """
         return pulumi.get(self, "enable_tunnels_bgp")
 
@@ -3378,7 +3432,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3394,7 +3448,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The local internet IP in Tunnel.
+        (String) The local internet IP in Tunnel.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -3410,7 +3464,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="localSubnet")
     def local_subnet(self) -> _builtins.str:
         """
-        The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+        (String) The CIDR block on the VPC side. The CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.1.0/24,192.168.2.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
         """
         return pulumi.get(self, "local_subnet")
 
@@ -3418,7 +3472,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        network type- **public** (default)- **private**
+        (String) network type- **public** (default)- **private**
         """
         return pulumi.get(self, "network_type")
 
@@ -3426,7 +3480,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="remoteSubnet")
     def remote_subnet(self) -> _builtins.str:
         """
-        The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
+        (String) The CIDR block on the data center side. This CIDR block is used in Phase 2 negotiations.Separate multiple CIDR blocks with commas (,). Example: 192.168.3.0/24,192.168.4.0/24.The following routing modes are supported:- If you set LocalSubnet and RemoteSubnet to 0.0.0.0/0, the routing mode of the IPsec-VPN connection is set to Destination Routing Mode.- If you set LocalSubnet and RemoteSubnet to specific CIDR blocks, the routing mode of the IPsec-VPN connection is set to Protected Data Flows.
         """
         return pulumi.get(self, "remote_subnet")
 
@@ -3434,7 +3488,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group
+        (String) The ID of the resource group
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -3450,7 +3504,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        Tags
+        (Map) Tags
         """
         return pulumi.get(self, "tags")
 
@@ -3458,7 +3512,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="tunnelBandwidth")
     def tunnel_bandwidth(self) -> _builtins.str:
         """
-        The bandwidth specification of a single VPN tunnel. Valid values: **Standard** (default, 1 Gbps) and **Large** (3 Gbps).
+        (String) The bandwidth specification of a single VPN tunnel. Valid values: `Standard` (default, 1 Gbps) and **Large** (3 Gbps).
         """
         return pulumi.get(self, "tunnel_bandwidth")
 
@@ -3466,7 +3520,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="tunnelOptionsSpecifications")
     def tunnel_options_specifications(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult']:
         """
-        Configure the tunnel.-You can configure parameters in the **tunnel_options_specification** array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
+        Configure the tunnel.-You can configure parameters in the `tunnel_options_specification` array when you create a vpn attachment in dual-tunnel mode.-When creating a vpn attachment in dual-tunnel mode, you must add both tunnels for the vpn attachment to ensure that the vpn attachment has link redundancy. Only two tunnels can be added to a vpn attachment.
         """
         return pulumi.get(self, "tunnel_options_specifications")
 
@@ -3474,7 +3528,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpnAttachmentName")
     def vpn_attachment_name(self) -> _builtins.str:
         """
-        vpn attachment name
+        (String) vpn attachment name
         """
         return pulumi.get(self, "vpn_attachment_name")
 
@@ -3482,7 +3536,7 @@ class GetGatewayVpnAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpnConnectionId")
     def vpn_connection_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "vpn_connection_id")
 
@@ -3495,10 +3549,10 @@ class GetGatewayVpnAttachmentsAttachmentBgpConfigResult(dict):
                  status: _builtins.str,
                  tunnel_cidr: _builtins.str):
         """
-        :param _builtins.int local_asn: The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
-        :param _builtins.str local_bgp_ip: The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+        :param _builtins.int local_asn: (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
+        :param _builtins.str local_bgp_ip: (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
         :param _builtins.str status: The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
-        :param _builtins.str tunnel_cidr: The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+        :param _builtins.str tunnel_cidr: (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
         """
         pulumi.set(__self__, "local_asn", local_asn)
         pulumi.set(__self__, "local_bgp_ip", local_bgp_ip)
@@ -3509,7 +3563,7 @@ class GetGatewayVpnAttachmentsAttachmentBgpConfigResult(dict):
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> _builtins.int:
         """
-        The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+        (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
         """
         return pulumi.get(self, "local_asn")
 
@@ -3517,7 +3571,7 @@ class GetGatewayVpnAttachmentsAttachmentBgpConfigResult(dict):
     @pulumi.getter(name="localBgpIp")
     def local_bgp_ip(self) -> _builtins.str:
         """
-        The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+        (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
         """
         return pulumi.get(self, "local_bgp_ip")
 
@@ -3533,7 +3587,7 @@ class GetGatewayVpnAttachmentsAttachmentBgpConfigResult(dict):
     @pulumi.getter(name="tunnelCidr")
     def tunnel_cidr(self) -> _builtins.str:
         """
-        The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+        (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
         """
         return pulumi.get(self, "tunnel_cidr")
 
@@ -3549,12 +3603,12 @@ class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult(dict):
                  sip: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str dip: Target IP.
-        :param _builtins.bool enable: Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
-        :param _builtins.int interval: The health check retry interval, in seconds.
-        :param _builtins.str policy: Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
-        :param _builtins.int retry: Number of retries for health check.
-        :param _builtins.str sip: SOURCE IP.
+        :param _builtins.str dip: (String) Target IP.
+        :param _builtins.bool enable: (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+        :param _builtins.int interval: (Int) The health check retry interval, in seconds.
+        :param _builtins.str policy: (String) Whether to revoke the published route when the health check fails- `revoke_route`(default): withdraws published routes.- `reserve_route`: does not withdraw published routes.
+        :param _builtins.int retry: (Int) Number of retries for health check.
+        :param _builtins.str sip: (String) SOURCE IP.
         :param _builtins.str status: The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
         """
         pulumi.set(__self__, "dip", dip)
@@ -3569,7 +3623,7 @@ class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult(dict):
     @pulumi.getter
     def dip(self) -> _builtins.str:
         """
-        Target IP.
+        (String) Target IP.
         """
         return pulumi.get(self, "dip")
 
@@ -3577,7 +3631,7 @@ class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+        (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
         """
         return pulumi.get(self, "enable")
 
@@ -3585,7 +3639,7 @@ class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.int:
         """
-        The health check retry interval, in seconds.
+        (Int) The health check retry interval, in seconds.
         """
         return pulumi.get(self, "interval")
 
@@ -3593,7 +3647,7 @@ class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
+        (String) Whether to revoke the published route when the health check fails- `revoke_route`(default): withdraws published routes.- `reserve_route`: does not withdraw published routes.
         """
         return pulumi.get(self, "policy")
 
@@ -3601,7 +3655,7 @@ class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult(dict):
     @pulumi.getter
     def retry(self) -> _builtins.int:
         """
-        Number of retries for health check.
+        (Int) Number of retries for health check.
         """
         return pulumi.get(self, "retry")
 
@@ -3609,7 +3663,7 @@ class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult(dict):
     @pulumi.getter
     def sip(self) -> _builtins.str:
         """
-        SOURCE IP.
+        (String) SOURCE IP.
         """
         return pulumi.get(self, "sip")
 
@@ -3635,15 +3689,15 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
                  psk: _builtins.str,
                  remote_id: _builtins.str):
         """
-        :param _builtins.str ike_auth_alg: The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
-        :param _builtins.str ike_enc_alg: The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
-        :param _builtins.int ike_lifetime: The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
-        :param _builtins.str ike_mode: IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
-        :param _builtins.str ike_pfs: The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
-        :param _builtins.str ike_version: Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
-        :param _builtins.str local_id: The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
-        :param _builtins.str psk: The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
-        :param _builtins.str remote_id: Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        :param _builtins.str ike_auth_alg: (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
+        :param _builtins.str ike_enc_alg: (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
+        :param _builtins.int ike_lifetime: (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
+        :param _builtins.str ike_mode: (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
+        :param _builtins.str ike_pfs: (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
+        :param _builtins.str ike_version: (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+        :param _builtins.str local_id: (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        :param _builtins.str psk: (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+        :param _builtins.str remote_id: (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         """
         pulumi.set(__self__, "ike_auth_alg", ike_auth_alg)
         pulumi.set(__self__, "ike_enc_alg", ike_enc_alg)
@@ -3659,7 +3713,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> _builtins.str:
         """
-        The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+        (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -3667,7 +3721,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> _builtins.str:
         """
-        The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+        (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -3675,7 +3729,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> _builtins.int:
         """
-        The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+        (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -3683,7 +3737,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> _builtins.str:
         """
-        IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+        (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
         """
         return pulumi.get(self, "ike_mode")
 
@@ -3691,7 +3745,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> _builtins.str:
         """
-        The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+        (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -3699,7 +3753,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> _builtins.str:
         """
-        Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+        (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
         """
         return pulumi.get(self, "ike_version")
 
@@ -3707,7 +3761,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="localId")
     def local_id(self) -> _builtins.str:
         """
-        The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         """
         return pulumi.get(self, "local_id")
 
@@ -3715,7 +3769,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter
     def psk(self) -> _builtins.str:
         """
-        The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+        (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
         """
         return pulumi.get(self, "psk")
 
@@ -3723,7 +3777,7 @@ class GetGatewayVpnAttachmentsAttachmentIkeConfigResult(dict):
     @pulumi.getter(name="remoteId")
     def remote_id(self) -> _builtins.str:
         """
-        Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         """
         return pulumi.get(self, "remote_id")
 
@@ -3736,10 +3790,10 @@ class GetGatewayVpnAttachmentsAttachmentIpsecConfigResult(dict):
                  ipsec_lifetime: _builtins.int,
                  ipsec_pfs: _builtins.str):
         """
-        :param _builtins.str ipsec_auth_alg: The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
-        :param _builtins.str ipsec_enc_alg: The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
-        :param _builtins.int ipsec_lifetime: The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
-        :param _builtins.str ipsec_pfs: The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+        :param _builtins.str ipsec_auth_alg: (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
+        :param _builtins.str ipsec_enc_alg: (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
+        :param _builtins.int ipsec_lifetime: (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
+        :param _builtins.str ipsec_pfs: (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
         """
         pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
         pulumi.set(__self__, "ipsec_enc_alg", ipsec_enc_alg)
@@ -3750,7 +3804,7 @@ class GetGatewayVpnAttachmentsAttachmentIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> _builtins.str:
         """
-        The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+        (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -3758,7 +3812,7 @@ class GetGatewayVpnAttachmentsAttachmentIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> _builtins.str:
         """
-        The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+        (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -3766,7 +3820,7 @@ class GetGatewayVpnAttachmentsAttachmentIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> _builtins.int:
         """
-        The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+        (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -3774,7 +3828,7 @@ class GetGatewayVpnAttachmentsAttachmentIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> _builtins.str:
         """
-        The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+        (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -3789,26 +3843,26 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
                  role: _builtins.str,
                  state: _builtins.str,
                  status: _builtins.str,
-                 tunnel_bgp_config: 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult',
+                 tunnel_bgp_configs: Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult'],
                  tunnel_id: _builtins.str,
-                 tunnel_ike_config: 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult',
+                 tunnel_ike_configs: Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult'],
                  tunnel_index: _builtins.int,
-                 tunnel_ipsec_config: 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult',
+                 tunnel_ipsec_configs: Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult'],
                  zone_no: _builtins.str):
         """
-        :param _builtins.str customer_gateway_id: The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
-        :param _builtins.bool enable_dpd: Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
-        :param _builtins.bool enable_nat_traversal: Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
-        :param _builtins.str internet_ip: The local internet IP in Tunnel.
-        :param _builtins.str role: The role of Tunnel.
-        :param _builtins.str state: The state of Tunnel.
+        :param _builtins.str customer_gateway_id: (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+        :param _builtins.bool enable_dpd: (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+        :param _builtins.bool enable_nat_traversal: (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+        :param _builtins.str internet_ip: (String) The local internet IP in Tunnel.
+        :param _builtins.str role: (String) The role of Tunnel.
+        :param _builtins.str state: (String) The state of Tunnel.
         :param _builtins.str status: The status of the resource. Valid values: `init`, `active`, `attaching`, `attached`, `detaching`, `financialLocked`, `provisioning`, `updating`, `upgrading`, `deleted`.
-        :param 'GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs' tunnel_bgp_config: Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
-        :param _builtins.str tunnel_id: The tunnel ID of IPsec-VPN connection.
-        :param 'GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs' tunnel_ike_config: Configuration information for the first phase negotiation.
-        :param _builtins.int tunnel_index: The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
-        :param 'GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs' tunnel_ipsec_config: Configuration information for the second-stage negotiation.
-        :param _builtins.str zone_no: The zoneNo of tunnel.
+        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigArgs'] tunnel_bgp_configs: Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
+        :param _builtins.str tunnel_id: (String) The tunnel ID of IPsec-VPN connection.
+        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigArgs'] tunnel_ike_configs: Configuration information for the first phase negotiation.
+        :param _builtins.int tunnel_index: (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+        :param Sequence['GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigArgs'] tunnel_ipsec_configs: Configuration information for the second-stage negotiation.
+        :param _builtins.str zone_no: (String) The zoneNo of tunnel.
         """
         pulumi.set(__self__, "customer_gateway_id", customer_gateway_id)
         pulumi.set(__self__, "enable_dpd", enable_dpd)
@@ -3817,18 +3871,18 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
         pulumi.set(__self__, "role", role)
         pulumi.set(__self__, "state", state)
         pulumi.set(__self__, "status", status)
-        pulumi.set(__self__, "tunnel_bgp_config", tunnel_bgp_config)
+        pulumi.set(__self__, "tunnel_bgp_configs", tunnel_bgp_configs)
         pulumi.set(__self__, "tunnel_id", tunnel_id)
-        pulumi.set(__self__, "tunnel_ike_config", tunnel_ike_config)
+        pulumi.set(__self__, "tunnel_ike_configs", tunnel_ike_configs)
         pulumi.set(__self__, "tunnel_index", tunnel_index)
-        pulumi.set(__self__, "tunnel_ipsec_config", tunnel_ipsec_config)
+        pulumi.set(__self__, "tunnel_ipsec_configs", tunnel_ipsec_configs)
         pulumi.set(__self__, "zone_no", zone_no)
 
     @_builtins.property
     @pulumi.getter(name="customerGatewayId")
     def customer_gateway_id(self) -> _builtins.str:
         """
-        The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+        (String) The ID of the user gateway associated with the tunnel.> This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
         """
         return pulumi.get(self, "customer_gateway_id")
 
@@ -3836,7 +3890,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
     @pulumi.getter(name="enableDpd")
     def enable_dpd(self) -> _builtins.bool:
         """
-        Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+        (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
         """
         return pulumi.get(self, "enable_dpd")
 
@@ -3844,7 +3898,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
     @pulumi.getter(name="enableNatTraversal")
     def enable_nat_traversal(self) -> _builtins.bool:
         """
-        Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+        (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
         """
         return pulumi.get(self, "enable_nat_traversal")
 
@@ -3852,7 +3906,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The local internet IP in Tunnel.
+        (String) The local internet IP in Tunnel.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -3860,7 +3914,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The role of Tunnel.
+        (String) The role of Tunnel.
         """
         return pulumi.get(self, "role")
 
@@ -3868,7 +3922,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
     @pulumi.getter
     def state(self) -> _builtins.str:
         """
-        The state of Tunnel.
+        (String) The state of Tunnel.
         """
         return pulumi.get(self, "state")
 
@@ -3881,50 +3935,50 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult(dict):
         return pulumi.get(self, "status")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelBgpConfig")
-    def tunnel_bgp_config(self) -> 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult':
+    @pulumi.getter(name="tunnelBgpConfigs")
+    def tunnel_bgp_configs(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult']:
         """
         Add the BGP configuration for the tunnel.> After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
         """
-        return pulumi.get(self, "tunnel_bgp_config")
+        return pulumi.get(self, "tunnel_bgp_configs")
 
     @_builtins.property
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> _builtins.str:
         """
-        The tunnel ID of IPsec-VPN connection.
+        (String) The tunnel ID of IPsec-VPN connection.
         """
         return pulumi.get(self, "tunnel_id")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIkeConfig")
-    def tunnel_ike_config(self) -> 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult':
+    @pulumi.getter(name="tunnelIkeConfigs")
+    def tunnel_ike_configs(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult']:
         """
         Configuration information for the first phase negotiation.
         """
-        return pulumi.get(self, "tunnel_ike_config")
+        return pulumi.get(self, "tunnel_ike_configs")
 
     @_builtins.property
     @pulumi.getter(name="tunnelIndex")
     def tunnel_index(self) -> _builtins.int:
         """
-        The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+        (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
         """
         return pulumi.get(self, "tunnel_index")
 
     @_builtins.property
-    @pulumi.getter(name="tunnelIpsecConfig")
-    def tunnel_ipsec_config(self) -> 'outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult':
+    @pulumi.getter(name="tunnelIpsecConfigs")
+    def tunnel_ipsec_configs(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult']:
         """
         Configuration information for the second-stage negotiation.
         """
-        return pulumi.get(self, "tunnel_ipsec_config")
+        return pulumi.get(self, "tunnel_ipsec_configs")
 
     @_builtins.property
     @pulumi.getter(name="zoneNo")
     def zone_no(self) -> _builtins.str:
         """
-        The zoneNo of tunnel.
+        (String) The zoneNo of tunnel.
         """
         return pulumi.get(self, "zone_no")
 
@@ -3939,12 +3993,12 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfi
                  peer_bgp_ip: _builtins.str,
                  tunnel_cidr: _builtins.str):
         """
-        :param _builtins.str bgp_status: BGP status.
-        :param _builtins.int local_asn: The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
-        :param _builtins.str local_bgp_ip: The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
-        :param _builtins.str peer_asn: Peer asn.
-        :param _builtins.str peer_bgp_ip: Peer bgp ip.
-        :param _builtins.str tunnel_cidr: The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+        :param _builtins.str bgp_status: (String) BGP status.
+        :param _builtins.int local_asn: (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
+        :param _builtins.str local_bgp_ip: (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+        :param _builtins.str peer_asn: (String) Peer asn.
+        :param _builtins.str peer_bgp_ip: (String) Peer bgp ip.
+        :param _builtins.str tunnel_cidr: (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
         """
         pulumi.set(__self__, "bgp_status", bgp_status)
         pulumi.set(__self__, "local_asn", local_asn)
@@ -3957,7 +4011,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfi
     @pulumi.getter(name="bgpStatus")
     def bgp_status(self) -> _builtins.str:
         """
-        BGP status.
+        (String) BGP status.
         """
         return pulumi.get(self, "bgp_status")
 
@@ -3965,7 +4019,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfi
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> _builtins.int:
         """
-        The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: **45104**.> We recommend that you use the private number of the autonomous system number to establish a BGP connection with Alibaba Cloud. The private number range of the autonomous system number please consult the document yourself.
+        (Int) The number of the local (Alibaba Cloud) autonomous system of the tunnel. The value range of the autonomous system number is **1** to **4294967295**. Default value: `45104`.
         """
         return pulumi.get(self, "local_asn")
 
@@ -3973,7 +4027,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfi
     @pulumi.getter(name="localBgpIp")
     def local_bgp_ip(self) -> _builtins.str:
         """
-        The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
+        (String) The local BGP address of the tunnel (on the Alibaba Cloud side). This address is an IP address in the BGP network segment.
         """
         return pulumi.get(self, "local_bgp_ip")
 
@@ -3981,7 +4035,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfi
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> _builtins.str:
         """
-        Peer asn.
+        (String) Peer asn.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -3989,7 +4043,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfi
     @pulumi.getter(name="peerBgpIp")
     def peer_bgp_ip(self) -> _builtins.str:
         """
-        Peer bgp ip.
+        (String) Peer bgp ip.
         """
         return pulumi.get(self, "peer_bgp_ip")
 
@@ -3997,7 +4051,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfi
     @pulumi.getter(name="tunnelCidr")
     def tunnel_cidr(self) -> _builtins.str:
         """
-        The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
+        (String) The BGP network segment of the tunnel. The network segment must be a network segment with a mask length of 30 in 169.254.0.0/16, and cannot be 169.254.0.0/30, 169.254.1.0/30, 169.254.2.0/30, 169.254.3.0/30, 169.254.4.0/30, 169.254.5.0/30, 169.254.6.0/30, and 169.254.169.252/30.> the network segments of two tunnels under an IPsec connection cannot be the same.
         """
         return pulumi.get(self, "tunnel_cidr")
 
@@ -4015,15 +4069,15 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
                  psk: _builtins.str,
                  remote_id: _builtins.str):
         """
-        :param _builtins.str ike_auth_alg: The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
-        :param _builtins.str ike_enc_alg: The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
-        :param _builtins.int ike_lifetime: The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
-        :param _builtins.str ike_mode: IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
-        :param _builtins.str ike_pfs: The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
-        :param _builtins.str ike_version: Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
-        :param _builtins.str local_id: The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
-        :param _builtins.str psk: The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
-        :param _builtins.str remote_id: Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        :param _builtins.str ike_auth_alg: (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
+        :param _builtins.str ike_enc_alg: (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
+        :param _builtins.int ike_lifetime: (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
+        :param _builtins.str ike_mode: (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
+        :param _builtins.str ike_pfs: (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
+        :param _builtins.str ike_version: (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+        :param _builtins.str local_id: (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        :param _builtins.str psk: (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+        :param _builtins.str remote_id: (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         """
         pulumi.set(__self__, "ike_auth_alg", ike_auth_alg)
         pulumi.set(__self__, "ike_enc_alg", ike_enc_alg)
@@ -4039,7 +4093,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> _builtins.str:
         """
-        The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+        (String) The authentication algorithm negotiated in the first stage. Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -4047,7 +4101,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> _builtins.str:
         """
-        The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+        (String) The encryption algorithm negotiated in the first stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -4055,7 +4109,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> _builtins.int:
         """
-        The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+        (Int) The life cycle of SA negotiated in the first stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -4063,7 +4117,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> _builtins.str:
         """
-        IKE version of the negotiation mode. Value: **main** or **aggressive**. Default value: **main**.-**main**: main mode, high security during negotiation.-**aggressive**: Savage mode, fast negotiation and high negotiation success rate.
+        (String) IKE version of the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`. `main` is the main mode, which gives high security during negotiation; `aggressive` is the aggressive mode, which negotiates fast and has a high negotiation success rate.
         """
         return pulumi.get(self, "ike_mode")
 
@@ -4071,7 +4125,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> _builtins.str:
         """
-        The first stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **group1**, **group2**, **group5**, **group14**.
+        (String) The first stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -4079,7 +4133,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> _builtins.str:
         """
-        Version of the IKE protocol. Value: **ikev1** or **ikev2**. Default value: **ikev2**.Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
+        (String) Version of the IKE protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev2`. Compared with IKEv1, IKEv2 simplifies the SA negotiation process and provides better support for multiple network segments.
         """
         return pulumi.get(self, "ike_version")
 
@@ -4087,7 +4141,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="localId")
     def local_id(self) -> _builtins.str:
         """
-        The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        (String) The identifier of the local end of the tunnel (Alibaba Cloud side), which is used for the first phase of negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the tunnel.**LocalId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         """
         return pulumi.get(self, "local_id")
 
@@ -4095,7 +4149,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter
     def psk(self) -> _builtins.str:
         """
-        The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
+        (String) The pre-shared key is used for identity authentication between the tunnel and the tunnel peer.-The key can be 1 to 100 characters in length. It supports numbers, upper and lower case English letters, and characters on the right. It cannot contain spaces. '''~! \\'@#$%^& *()_-+ ={}[]|;:',./? '''-If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. > The pre-shared key of the tunnel and the tunnel peer must be the same, otherwise the system cannot establish the tunnel normally.
         """
         return pulumi.get(self, "psk")
 
@@ -4103,7 +4157,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfi
     @pulumi.getter(name="remoteId")
     def remote_id(self) -> _builtins.str:
         """
-        Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
+        (String) Identifier of the tunnel peer, which is used for the first-stage negotiation. The length is limited to 100 characters and cannot contain spaces. The default value is the IP address of the user gateway associated with the tunnel.- **RemoteId** supports the FQDN format. If you use the FQDN format, we recommend that you select **aggressive** (barbaric mode) as the negotiation mode.
         """
         return pulumi.get(self, "remote_id")
 
@@ -4116,10 +4170,10 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecCon
                  ipsec_lifetime: _builtins.int,
                  ipsec_pfs: _builtins.str):
         """
-        :param _builtins.str ipsec_auth_alg: The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
-        :param _builtins.str ipsec_enc_alg: The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
-        :param _builtins.int ipsec_lifetime: The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
-        :param _builtins.str ipsec_pfs: The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+        :param _builtins.str ipsec_auth_alg: (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
+        :param _builtins.str ipsec_enc_alg: (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
+        :param _builtins.int ipsec_lifetime: (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
+        :param _builtins.str ipsec_pfs: (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
         """
         pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
         pulumi.set(__self__, "ipsec_enc_alg", ipsec_enc_alg)
@@ -4130,7 +4184,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecCon
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> _builtins.str:
         """
-        The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+        (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `sha1`.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -4138,7 +4192,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecCon
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> _builtins.str:
         """
-        The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+        (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `aes`.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -4146,7 +4200,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecCon
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> _builtins.int:
         """
-        The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+        (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -4154,7 +4208,7 @@ class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecCon
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> _builtins.str:
         """
-        The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+        (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `disabled`, `group1`, `group2`, `group5` and `group14`. Default value: `group2`.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -4165,8 +4219,8 @@ class GetGatewayZonesZoneResult(dict):
                  zone_id: _builtins.str,
                  zone_name: _builtins.str):
         """
-        :param _builtins.str zone_id: The zone ID.
-        :param _builtins.str zone_name: The zone name.
+        :param _builtins.str zone_id: (String) The zone ID.
+        :param _builtins.str zone_name: (String) The zone name.
         """
         pulumi.set(__self__, "zone_id", zone_id)
         pulumi.set(__self__, "zone_name", zone_name)
@@ -4175,7 +4229,7 @@ class GetGatewayZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 
@@ -4183,7 +4237,7 @@ class GetGatewayZonesZoneResult(dict):
     @pulumi.getter(name="zoneName")
     def zone_name(self) -> _builtins.str:
         """
-        The zone name.
+        (String) The zone name.
         """
         return pulumi.get(self, "zone_name")
 
@@ -4216,30 +4270,30 @@ class GetGatewaysGatewayResult(dict):
                  vpn_type: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str auto_propagate: Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
-        :param _builtins.str business_status: Limit search to specific business status - valid value is "Normal", "FinancialLocked".
-        :param _builtins.str create_time: The creation time of the VPN gateway.
-        :param _builtins.str description: The description of the VPN
-        :param _builtins.str disaster_recovery_internet_ip: The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
-        :param _builtins.str disaster_recovery_vswitch_id: - The ID of the backup vSwitch to which the VPN gateway is attached.
+        :param _builtins.str auto_propagate: (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
+        :param _builtins.str business_status: Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
+        :param _builtins.str create_time: (String) The creation time of the VPN gateway.
+        :param _builtins.str description: (String) The description of the VPN
+        :param _builtins.str disaster_recovery_internet_ip: (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        :param _builtins.str disaster_recovery_vswitch_id: (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
         :param _builtins.str enable_ipsec: Indicates whether the IPsec-VPN feature is enabled.
-        :param _builtins.str enable_ssl: Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `ssl_vpn` instead.
-        :param _builtins.str end_time: The expiration time of the VPN gateway.
-        :param _builtins.str id: ID of the VPN.
-        :param _builtins.str instance_charge_type: The charge type of the VPN gateway.
-        :param _builtins.str internet_ip: The internet ip of the VPN.
-        :param _builtins.str name: The name of the VPN.
-        :param _builtins.str network_type: The network type of the VPN gateway.
-        :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str specification: The Specification of the VPN
-        :param _builtins.int ssl_connections: Total count of ssl vpn connections.
-        :param _builtins.str ssl_vpn: Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
-        :param _builtins.str ssl_vpn_internet_ip: The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
-        :param _builtins.str status: Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
-        :param Mapping[str, _builtins.str] tags: The Tag of.
+        :param _builtins.str enable_ssl: (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `ssl_vpn` instead.
+        :param _builtins.str end_time: (String) The expiration time of the VPN gateway.
+        :param _builtins.str id: (String) ID of the VPN.
+        :param _builtins.str instance_charge_type: (String) The charge type of the VPN gateway.
+        :param _builtins.str internet_ip: (String) The internet ip of the VPN.
+        :param _builtins.str name: (String) The name of the VPN.
+        :param _builtins.str network_type: (String) The network type of the VPN gateway.
+        :param _builtins.str resource_group_id: (String) The ID of the resource group.
+        :param _builtins.str specification: (String) The Specification of the VPN
+        :param _builtins.int ssl_connections: (Int) Total count of ssl vpn connections.
+        :param _builtins.str ssl_vpn: Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
+        :param _builtins.str ssl_vpn_internet_ip: (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        :param _builtins.str status: Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
+        :param Mapping[str, _builtins.str] tags: (Map) The Tag of.
         :param _builtins.str vpc_id: Use the VPC ID as the search key.
-        :param _builtins.str vpn_type: - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
-        :param _builtins.str vswitch_id: - The ID of the vSwitch to which the VPN gateway is attached.
+        :param _builtins.str vpn_type: (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        :param _builtins.str vswitch_id: (String) - The ID of the vSwitch to which the VPN gateway is attached.
         """
         pulumi.set(__self__, "auto_propagate", auto_propagate)
         pulumi.set(__self__, "business_status", business_status)
@@ -4270,7 +4324,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="autoPropagate")
     def auto_propagate(self) -> _builtins.str:
         """
-        Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
+        (String) Whether to automatically propagate BGP routes to the VPC. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "auto_propagate")
 
@@ -4278,7 +4332,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+        Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
         """
         return pulumi.get(self, "business_status")
 
@@ -4286,7 +4340,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the VPN gateway.
+        (String) The creation time of the VPN gateway.
         """
         return pulumi.get(self, "create_time")
 
@@ -4294,7 +4348,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the VPN
+        (String) The description of the VPN
         """
         return pulumi.get(self, "description")
 
@@ -4302,7 +4356,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="disasterRecoveryInternetIp")
     def disaster_recovery_internet_ip(self) -> _builtins.str:
         """
-        The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+        (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
         """
         return pulumi.get(self, "disaster_recovery_internet_ip")
 
@@ -4310,7 +4364,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="disasterRecoveryVswitchId")
     def disaster_recovery_vswitch_id(self) -> _builtins.str:
         """
-        - The ID of the backup vSwitch to which the VPN gateway is attached.
+        (String) - The ID of the backup vSwitch to which the VPN gateway is attached.
         """
         return pulumi.get(self, "disaster_recovery_vswitch_id")
 
@@ -4326,7 +4380,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="enableSsl")
     def enable_ssl(self) -> _builtins.str:
         """
-        Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `ssl_vpn` instead.
+        (String) Whether the ssl function is enabled. It has been deprecated from provider version 1.243.0, and using `ssl_vpn` instead.
         """
         return pulumi.get(self, "enable_ssl")
 
@@ -4334,7 +4388,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The expiration time of the VPN gateway.
+        (String) The expiration time of the VPN gateway.
         """
         return pulumi.get(self, "end_time")
 
@@ -4342,7 +4396,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the VPN.
+        (String) ID of the VPN.
         """
         return pulumi.get(self, "id")
 
@@ -4350,7 +4404,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
         """
-        The charge type of the VPN gateway.
+        (String) The charge type of the VPN gateway.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -4358,7 +4412,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The internet ip of the VPN.
+        (String) The internet ip of the VPN.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -4366,7 +4420,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the VPN.
+        (String) The name of the VPN.
         """
         return pulumi.get(self, "name")
 
@@ -4374,7 +4428,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type of the VPN gateway.
+        (String) The network type of the VPN gateway.
         """
         return pulumi.get(self, "network_type")
 
@@ -4382,7 +4436,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -4390,7 +4444,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def specification(self) -> _builtins.str:
         """
-        The Specification of the VPN
+        (String) The Specification of the VPN
         """
         return pulumi.get(self, "specification")
 
@@ -4398,7 +4452,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="sslConnections")
     def ssl_connections(self) -> _builtins.int:
         """
-        Total count of ssl vpn connections.
+        (Int) Total count of ssl vpn connections.
         """
         return pulumi.get(self, "ssl_connections")
 
@@ -4406,7 +4460,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="sslVpn")
     def ssl_vpn(self) -> _builtins.str:
         """
-        Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+        Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
         """
         return pulumi.get(self, "ssl_vpn")
 
@@ -4414,7 +4468,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="sslVpnInternetIp")
     def ssl_vpn_internet_ip(self) -> _builtins.str:
         """
-        The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+        (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
         """
         return pulumi.get(self, "ssl_vpn_internet_ip")
 
@@ -4422,7 +4476,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+        Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -4430,7 +4484,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The Tag of.
+        (Map) The Tag of.
         """
         return pulumi.get(self, "tags")
 
@@ -4446,7 +4500,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> _builtins.str:
         """
-        - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+        (String) - The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
         """
         return pulumi.get(self, "vpn_type")
 
@@ -4454,7 +4508,7 @@ class GetGatewaysGatewayResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        - The ID of the vSwitch to which the VPN gateway is attached.
+        (String) - The ID of the vSwitch to which the VPN gateway is attached.
         """
         return pulumi.get(self, "vswitch_id")
 

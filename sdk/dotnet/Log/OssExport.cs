@@ -113,38 +113,38 @@ namespace Pulumi.AliCloud.Log
         public Output<int> BufferSize { get; private set; } = null!;
 
         /// <summary>
-        /// OSS data storage compression method, support: `None`, `Snappy`, `Zstd`, `Gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+        /// OSS data storage compression method, support: `None`, `Snappy`, `Zstd`, `Gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `None`, `Zstd`, `Gzip`, `Snappy`.
         /// </summary>
         [Output("compressType")]
         public Output<string> CompressType { get; private set; } = null!;
 
         /// <summary>
-        /// Configure columns when `ContentType` is `Parquet` or `Orc`.
+        /// Configure columns when `ContentType` is `Parquet` or `Orc`. See `ConfigColumns` below.
         /// </summary>
         [Output("configColumns")]
         public Output<ImmutableArray<Outputs.OssExportConfigColumn>> ConfigColumns { get; private set; } = null!;
 
         /// <summary>
-        /// Storage format, only supports three types: `Json`, `Parquet`, `Orc`, `Csv`.
+        /// Storage format, only supports three types: `Json`, `Parquet`, `Orc`, `Csv`. Valid values: `Json`, `Parquet`, `Csv`, `Orc`.
         /// **According to the different format, please select the following parameters**
         /// </summary>
         [Output("contentType")]
         public Output<string> ContentType { get; private set; } = null!;
 
         /// <summary>
-        /// Field configuration in csv content_type.
+        /// Field configuration in csv `ContentType`.
         /// </summary>
         [Output("csvConfigColumns")]
         public Output<ImmutableArray<string>> CsvConfigColumns { get; private set; } = null!;
 
         /// <summary>
-        /// Separator configuration in csv content_type.
+        /// Separator configuration in csv `ContentType`.
         /// </summary>
         [Output("csvConfigDelimiter")]
         public Output<string?> CsvConfigDelimiter { get; private set; } = null!;
 
         /// <summary>
-        /// escape in csv content_type.
+        /// The escape character in csv `ContentType`, used to escape the `CsvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `alicloud.sls.OssExportSink` has no escape field in the csv contentDetail, where `Quote` is used to specify the custom escape character.
         /// </summary>
         [Output("csvConfigEscape")]
         public Output<string?> CsvConfigEscape { get; private set; } = null!;
@@ -156,25 +156,25 @@ namespace Pulumi.AliCloud.Log
         public Output<bool?> CsvConfigHeader { get; private set; } = null!;
 
         /// <summary>
-        /// lineFeed in csv content_type.
+        /// The line feed character in csv `ContentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `CsvConfigLinefeed = "\n"` explicitly if a newline is required.
         /// </summary>
         [Output("csvConfigLinefeed")]
         public Output<string?> CsvConfigLinefeed { get; private set; } = null!;
 
         /// <summary>
-        /// Invalid field content in csv content_type.
+        /// Invalid field content in csv `ContentType`.
         /// </summary>
         [Output("csvConfigNull")]
         public Output<string?> CsvConfigNull { get; private set; } = null!;
 
         /// <summary>
-        /// Escape character in csv content_type.
+        /// The quote character in csv `ContentType`, used to enclose fields that contain the `CsvConfigDelimiter` or other special characters.
         /// </summary>
         [Output("csvConfigQuote")]
         public Output<string?> CsvConfigQuote { get; private set; } = null!;
 
         /// <summary>
-        /// The display name for oss export.
+        /// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `DisplayName` explicitly. The corresponding `DisplayName` argument of the new resource `alicloud.sls.OssExportSink` is declared as Required.
         /// </summary>
         [Output("displayName")]
         public Output<string?> DisplayName { get; private set; } = null!;
@@ -310,7 +310,7 @@ namespace Pulumi.AliCloud.Log
         public Input<int> BufferSize { get; set; } = null!;
 
         /// <summary>
-        /// OSS data storage compression method, support: `None`, `Snappy`, `Zstd`, `Gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+        /// OSS data storage compression method, support: `None`, `Snappy`, `Zstd`, `Gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `None`, `Zstd`, `Gzip`, `Snappy`.
         /// </summary>
         [Input("compressType")]
         public Input<string>? CompressType { get; set; }
@@ -319,7 +319,7 @@ namespace Pulumi.AliCloud.Log
         private InputList<Inputs.OssExportConfigColumnArgs>? _configColumns;
 
         /// <summary>
-        /// Configure columns when `ContentType` is `Parquet` or `Orc`.
+        /// Configure columns when `ContentType` is `Parquet` or `Orc`. See `ConfigColumns` below.
         /// </summary>
         public InputList<Inputs.OssExportConfigColumnArgs> ConfigColumns
         {
@@ -328,7 +328,7 @@ namespace Pulumi.AliCloud.Log
         }
 
         /// <summary>
-        /// Storage format, only supports three types: `Json`, `Parquet`, `Orc`, `Csv`.
+        /// Storage format, only supports three types: `Json`, `Parquet`, `Orc`, `Csv`. Valid values: `Json`, `Parquet`, `Csv`, `Orc`.
         /// **According to the different format, please select the following parameters**
         /// </summary>
         [Input("contentType", required: true)]
@@ -338,7 +338,7 @@ namespace Pulumi.AliCloud.Log
         private InputList<string>? _csvConfigColumns;
 
         /// <summary>
-        /// Field configuration in csv content_type.
+        /// Field configuration in csv `ContentType`.
         /// </summary>
         public InputList<string> CsvConfigColumns
         {
@@ -347,13 +347,13 @@ namespace Pulumi.AliCloud.Log
         }
 
         /// <summary>
-        /// Separator configuration in csv content_type.
+        /// Separator configuration in csv `ContentType`.
         /// </summary>
         [Input("csvConfigDelimiter")]
         public Input<string>? CsvConfigDelimiter { get; set; }
 
         /// <summary>
-        /// escape in csv content_type.
+        /// The escape character in csv `ContentType`, used to escape the `CsvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `alicloud.sls.OssExportSink` has no escape field in the csv contentDetail, where `Quote` is used to specify the custom escape character.
         /// </summary>
         [Input("csvConfigEscape")]
         public Input<string>? CsvConfigEscape { get; set; }
@@ -365,25 +365,25 @@ namespace Pulumi.AliCloud.Log
         public Input<bool>? CsvConfigHeader { get; set; }
 
         /// <summary>
-        /// lineFeed in csv content_type.
+        /// The line feed character in csv `ContentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `CsvConfigLinefeed = "\n"` explicitly if a newline is required.
         /// </summary>
         [Input("csvConfigLinefeed")]
         public Input<string>? CsvConfigLinefeed { get; set; }
 
         /// <summary>
-        /// Invalid field content in csv content_type.
+        /// Invalid field content in csv `ContentType`.
         /// </summary>
         [Input("csvConfigNull")]
         public Input<string>? CsvConfigNull { get; set; }
 
         /// <summary>
-        /// Escape character in csv content_type.
+        /// The quote character in csv `ContentType`, used to enclose fields that contain the `CsvConfigDelimiter` or other special characters.
         /// </summary>
         [Input("csvConfigQuote")]
         public Input<string>? CsvConfigQuote { get; set; }
 
         /// <summary>
-        /// The display name for oss export.
+        /// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `DisplayName` explicitly. The corresponding `DisplayName` argument of the new resource `alicloud.sls.OssExportSink` is declared as Required.
         /// </summary>
         [Input("displayName")]
         public Input<string>? DisplayName { get; set; }
@@ -481,7 +481,7 @@ namespace Pulumi.AliCloud.Log
         public Input<int>? BufferSize { get; set; }
 
         /// <summary>
-        /// OSS data storage compression method, support: `None`, `Snappy`, `Zstd`, `Gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`.
+        /// OSS data storage compression method, support: `None`, `Snappy`, `Zstd`, `Gzip`. Among them, none means that the original data is not compressed, and snappy means that the data is compressed using the snappy algorithm, which can reduce the storage space usage of the `OSS Bucket`. Valid values: `None`, `Zstd`, `Gzip`, `Snappy`.
         /// </summary>
         [Input("compressType")]
         public Input<string>? CompressType { get; set; }
@@ -490,7 +490,7 @@ namespace Pulumi.AliCloud.Log
         private InputList<Inputs.OssExportConfigColumnGetArgs>? _configColumns;
 
         /// <summary>
-        /// Configure columns when `ContentType` is `Parquet` or `Orc`.
+        /// Configure columns when `ContentType` is `Parquet` or `Orc`. See `ConfigColumns` below.
         /// </summary>
         public InputList<Inputs.OssExportConfigColumnGetArgs> ConfigColumns
         {
@@ -499,7 +499,7 @@ namespace Pulumi.AliCloud.Log
         }
 
         /// <summary>
-        /// Storage format, only supports three types: `Json`, `Parquet`, `Orc`, `Csv`.
+        /// Storage format, only supports three types: `Json`, `Parquet`, `Orc`, `Csv`. Valid values: `Json`, `Parquet`, `Csv`, `Orc`.
         /// **According to the different format, please select the following parameters**
         /// </summary>
         [Input("contentType")]
@@ -509,7 +509,7 @@ namespace Pulumi.AliCloud.Log
         private InputList<string>? _csvConfigColumns;
 
         /// <summary>
-        /// Field configuration in csv content_type.
+        /// Field configuration in csv `ContentType`.
         /// </summary>
         public InputList<string> CsvConfigColumns
         {
@@ -518,13 +518,13 @@ namespace Pulumi.AliCloud.Log
         }
 
         /// <summary>
-        /// Separator configuration in csv content_type.
+        /// Separator configuration in csv `ContentType`.
         /// </summary>
         [Input("csvConfigDelimiter")]
         public Input<string>? CsvConfigDelimiter { get; set; }
 
         /// <summary>
-        /// escape in csv content_type.
+        /// The escape character in csv `ContentType`, used to escape the `CsvConfigQuote` character when it occurs inside a quoted field. This argument exists only in the old OSS export interface. The new interface used by `alicloud.sls.OssExportSink` has no escape field in the csv contentDetail, where `Quote` is used to specify the custom escape character.
         /// </summary>
         [Input("csvConfigEscape")]
         public Input<string>? CsvConfigEscape { get; set; }
@@ -536,25 +536,25 @@ namespace Pulumi.AliCloud.Log
         public Input<bool>? CsvConfigHeader { get; set; }
 
         /// <summary>
-        /// lineFeed in csv content_type.
+        /// The line feed character in csv `ContentType`. The provider sends an empty string when this argument is omitted, and the server treats the empty string as a valid value instead of applying the `\n` default. Set `CsvConfigLinefeed = "\n"` explicitly if a newline is required.
         /// </summary>
         [Input("csvConfigLinefeed")]
         public Input<string>? CsvConfigLinefeed { get; set; }
 
         /// <summary>
-        /// Invalid field content in csv content_type.
+        /// Invalid field content in csv `ContentType`.
         /// </summary>
         [Input("csvConfigNull")]
         public Input<string>? CsvConfigNull { get; set; }
 
         /// <summary>
-        /// Escape character in csv content_type.
+        /// The quote character in csv `ContentType`, used to enclose fields that contain the `CsvConfigDelimiter` or other special characters.
         /// </summary>
         [Input("csvConfigQuote")]
         public Input<string>? CsvConfigQuote { get; set; }
 
         /// <summary>
-        /// The display name for oss export.
+        /// The display name for oss export. Note: although this argument is marked as Optional in the schema, it is required on the server side. The SLS OSS export API rejects the delivery job if no display name is specified, so we recommend that you always set `DisplayName` explicitly. The corresponding `DisplayName` argument of the new resource `alicloud.sls.OssExportSink` is declared as Required.
         /// </summary>
         [Input("displayName")]
         public Input<string>? DisplayName { get; set; }

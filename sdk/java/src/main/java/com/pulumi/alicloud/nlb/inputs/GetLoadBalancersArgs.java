@@ -18,14 +18,14 @@ public final class GetLoadBalancersArgs extends com.pulumi.resources.InvokeArgs 
     public static final GetLoadBalancersArgs Empty = new GetLoadBalancersArgs();
 
     /**
-     * The IP version. Valid values: `ipv4`, `DualStack`.
+     * The IP version. Valid values: `Ipv4`, `DualStack`.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The IP version. Valid values: `ipv4`, `DualStack`.
+     * @return The IP version. Valid values: `Ipv4`, `DualStack`.
      * 
      */
     public Optional<Output<String>> addressIpVersion() {
@@ -182,9 +182,17 @@ public final class GetLoadBalancersArgs extends com.pulumi.resources.InvokeArgs 
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * A mapping of tags to assign to the resource.
+     * 
+     */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
+    /**
+     * @return A mapping of tags to assign to the resource.
+     * 
+     */
     public Optional<Output<Map<String,String>>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -257,7 +265,7 @@ public final class GetLoadBalancersArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param addressIpVersion The IP version. Valid values: `ipv4`, `DualStack`.
+         * @param addressIpVersion The IP version. Valid values: `Ipv4`, `DualStack`.
          * 
          * @return builder
          * 
@@ -268,7 +276,7 @@ public final class GetLoadBalancersArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param addressIpVersion The IP version. Valid values: `ipv4`, `DualStack`.
+         * @param addressIpVersion The IP version. Valid values: `Ipv4`, `DualStack`.
          * 
          * @return builder
          * 
@@ -507,11 +515,23 @@ public final class GetLoadBalancersArgs extends com.pulumi.resources.InvokeArgs 
             return status(Output.of(status));
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Output<Map<String,String>> tags) {
             $.tags = tags;
             return this;
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(Map<String,String> tags) {
             return tags(Output.of(tags));
         }

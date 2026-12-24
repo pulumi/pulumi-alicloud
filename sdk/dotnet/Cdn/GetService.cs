@@ -151,11 +151,11 @@ namespace Pulumi.AliCloud.Cdn
     public sealed class GetServiceResult
     {
         /// <summary>
-        /// The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
+        /// (String) The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
         /// </summary>
         public readonly string ChangingAffectTime;
         /// <summary>
-        /// The metering method for the next cycle.
+        /// (String) The metering method for the next cycle.
         /// </summary>
         public readonly string ChangingChargeType;
         public readonly string? Enable;
@@ -164,15 +164,15 @@ namespace Pulumi.AliCloud.Cdn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current billing method of the opened service, read back from the CDN service.
+        /// (String) The current billing method of the opened service, read back from the CDN service.
         /// </summary>
         public readonly string? InternetChargeType;
         /// <summary>
-        /// The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
+        /// (String) The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
         /// </summary>
         public readonly string OpeningTime;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetEnvServiceMonitorsMonitorResult
     {
         /// <summary>
-        /// The YAML configuration string.
+        /// (String) The YAML configuration string.
         /// </summary>
         public readonly string ConfigYaml;
         /// <summary>
-        /// The name of the ServiceMonitor.
+        /// (String) The name of the ServiceMonitor.
         /// </summary>
         public readonly string EnvServiceMonitorName;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
-        /// The ID of the ServiceMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_service_monitor_name&gt;`.
+        /// (String) The ID of the ServiceMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_service_monitor_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The namespace.
+        /// (String) The namespace.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the ServiceMonitor.
+        /// (String) The status of the ServiceMonitor.
         /// </summary>
         public readonly string Status;
 

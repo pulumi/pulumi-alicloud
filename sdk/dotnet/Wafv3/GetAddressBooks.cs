@@ -269,7 +269,7 @@ namespace Pulumi.AliCloud.Wafv3
     public sealed class GetAddressBooksResult
     {
         /// <summary>
-        /// A list of Address Book Entries. Each element contains the following attributes:
+        /// A list of Address Book Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAddressBooksBookResult> Books;
         public readonly bool? EnableDetails;
@@ -278,13 +278,13 @@ namespace Pulumi.AliCloud.Wafv3
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Address Book IDs.
+        /// (List) A list of Address Book IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string InstanceId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Address Books.
+        /// (List) A list of name of Address Books.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

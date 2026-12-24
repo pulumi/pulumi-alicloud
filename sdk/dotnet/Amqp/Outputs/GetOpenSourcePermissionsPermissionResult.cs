@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Amqp.Outputs
     public sealed class GetOpenSourcePermissionsPermissionResult
     {
         /// <summary>
-        /// Permission configuration, such as .
+        /// (String) Permission configuration, such as .
         /// </summary>
         public readonly string Configure;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Amqp.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Read permission, such as .
+        /// (String) Read permission, such as .
         /// </summary>
         public readonly string Read;
         /// <summary>
@@ -34,11 +34,11 @@ namespace Pulumi.AliCloud.Amqp.Outputs
         /// </summary>
         public readonly string UserName;
         /// <summary>
-        /// Vhost of the instance.
+        /// (String) Vhost of the instance.
         /// </summary>
         public readonly string Vhost;
         /// <summary>
-        /// Write permission, such as .
+        /// (String) Write permission, such as .
         /// </summary>
         public readonly string Write;
 

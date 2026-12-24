@@ -72,13 +72,14 @@ import javax.annotation.Nullable;
  * 
  *         var this_ = new GroupMetricRule("this", GroupMetricRuleArgs.builder()
  *             .groupId(defaultMonitorGroup.id())
+ *             .contactGroups(default_.id())
  *             .groupMetricRuleName(name)
  *             .category("ecs")
  *             .metricName("cpu_total")
  *             .namespace("acs_ecs_dashboard")
  *             .ruleId(name)
  *             .period(60)
- *             .interval("3600")
+ *             .interval("60")
  *             .silenceTime(85800)
  *             .noEffectiveInterval("00:00-05:30")
  *             .webhook("http://www.aliyun.com")
@@ -131,14 +132,14 @@ public class GroupMetricRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.category);
     }
     /**
-     * Alarm contact group.
+     * The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
      * 
      */
     @Export(name="contactGroups", refs={String.class}, tree="[0]")
     private Output<String> contactGroups;
 
     /**
-     * @return Alarm contact group.
+     * @return The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contactGroups = alicloud_cms_alarm_contact_group.default.id`. The `contactGroups` argument on `alicloud.cms.MonitorGroup` takes a list of names instead.
      * 
      */
     public Output<String> contactGroups() {
@@ -159,14 +160,14 @@ public class GroupMetricRule extends com.pulumi.resources.CustomResource {
         return this.dimensions;
     }
     /**
-     * The time period during which the alert rule is effective.
+     * The time window when the rule is active, for example `05:31-23:59`.
      * 
      */
     @Export(name="effectiveInterval", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> effectiveInterval;
 
     /**
-     * @return The time period during which the alert rule is effective.
+     * @return The time window when the rule is active, for example `05:31-23:59`.
      * 
      */
     public Output<Optional<String>> effectiveInterval() {
@@ -229,18 +230,18 @@ public class GroupMetricRule extends com.pulumi.resources.CustomResource {
         return this.groupMetricRuleName;
     }
     /**
-     * The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+     * The alert detection interval in seconds, for example `&#34;60&#34;`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
      * 
      */
     @Export(name="interval", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> interval;
+    private Output<String> interval;
 
     /**
-     * @return The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+     * @return The alert detection interval in seconds, for example `&#34;60&#34;`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
      * 
      */
-    public Output<Optional<String>> interval() {
-        return Codegen.optional(this.interval);
+    public Output<String> interval() {
+        return this.interval;
     }
     /**
      * The name of the metric.
@@ -271,28 +272,28 @@ public class GroupMetricRule extends com.pulumi.resources.CustomResource {
         return this.namespace;
     }
     /**
-     * The time period during which the alert rule is ineffective.
+     * The time window when the rule is inactive, for example `00:00-05:30`.
      * 
      */
     @Export(name="noEffectiveInterval", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> noEffectiveInterval;
 
     /**
-     * @return The time period during which the alert rule is ineffective.
+     * @return The time window when the rule is inactive, for example `00:00-05:30`.
      * 
      */
     public Output<Optional<String>> noEffectiveInterval() {
         return Codegen.optional(this.noEffectiveInterval);
     }
     /**
-     * The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output<Integer> period;
 
     /**
-     * @return The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+     * @return The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
      * 
      */
     public Output<Integer> period() {
@@ -327,14 +328,14 @@ public class GroupMetricRule extends com.pulumi.resources.CustomResource {
         return this.silenceTime;
     }
     /**
-     * The status of Group Metric Rule.
+     * (String) The status of Group Metric Rule.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of Group Metric Rule.
+     * @return (String) The status of Group Metric Rule.
      * 
      */
     public Output<String> status() {
@@ -355,14 +356,14 @@ public class GroupMetricRule extends com.pulumi.resources.CustomResource {
         return this.targets;
     }
     /**
-     * The callback URL.
+     * A publicly reachable callback URL that accepts HTTP `POST` notifications.
      * 
      */
     @Export(name="webhook", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> webhook;
 
     /**
-     * @return The callback URL.
+     * @return A publicly reachable callback URL that accepts HTTP `POST` notifications.
      * 
      */
     public Output<Optional<String>> webhook() {

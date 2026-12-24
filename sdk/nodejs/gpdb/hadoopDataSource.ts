@@ -229,7 +229,7 @@ export class HadoopDataSource extends pulumi.CustomResource {
     }
 
     /**
-     * Creation time
+     * (String) Creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -237,7 +237,7 @@ export class HadoopDataSource extends pulumi.CustomResource {
      */
     declare public readonly dataSourceDescription: pulumi.Output<string | undefined>;
     /**
-     * The data source ID.
+     * (Int) The data source ID.
      */
     declare public /*out*/ readonly dataSourceId: pulumi.Output<number>;
     /**
@@ -247,10 +247,10 @@ export class HadoopDataSource extends pulumi.CustomResource {
     /**
      * The type of the data source. Valid values:
      *
-     * *   mysql
+     * * mysql
      * - postgresql
      *
-     * *   hdfs
+     * * hdfs
      * - hive
      */
     declare public readonly dataSourceType: pulumi.Output<string | undefined>;
@@ -289,7 +289,7 @@ export class HadoopDataSource extends pulumi.CustomResource {
      */
     declare public readonly mapReduceConf: pulumi.Output<string | undefined>;
     /**
-     * Data Source Status
+     * (String) Data Source Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -356,7 +356,7 @@ export class HadoopDataSource extends pulumi.CustomResource {
  */
 export interface HadoopDataSourceState {
     /**
-     * Creation time
+     * (String) Creation time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -364,7 +364,7 @@ export interface HadoopDataSourceState {
      */
     dataSourceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The data source ID.
+     * (Int) The data source ID.
      */
     dataSourceId?: pulumi.Input<number | undefined>;
     /**
@@ -374,10 +374,10 @@ export interface HadoopDataSourceState {
     /**
      * The type of the data source. Valid values:
      *
-     * *   mysql
+     * * mysql
      * - postgresql
      *
-     * *   hdfs
+     * * hdfs
      * - hive
      */
     dataSourceType?: pulumi.Input<string | undefined>;
@@ -416,7 +416,7 @@ export interface HadoopDataSourceState {
      */
     mapReduceConf?: pulumi.Input<string | undefined>;
     /**
-     * Data Source Status
+     * (String) Data Source Status
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -440,10 +440,10 @@ export interface HadoopDataSourceArgs {
     /**
      * The type of the data source. Valid values:
      *
-     * *   mysql
+     * * mysql
      * - postgresql
      *
-     * *   hdfs
+     * * hdfs
      * - hive
      */
     dataSourceType?: pulumi.Input<string | undefined>;

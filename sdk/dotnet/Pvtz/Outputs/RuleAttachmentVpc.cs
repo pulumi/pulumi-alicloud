@@ -18,7 +18,9 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+        /// The ID of the VPC.
+        /// 
+        /// &gt; **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
         /// </summary>
         public readonly string VpcId;
 

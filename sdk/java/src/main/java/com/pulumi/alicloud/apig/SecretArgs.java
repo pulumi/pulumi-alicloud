@@ -33,14 +33,18 @@ public final class SecretArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The gateway type.
+     * The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      * 
      */
     @Import(name="gatewayType", required=true)
     private Output<String> gatewayType;
 
     /**
-     * @return The gateway type.
+     * @return The gateway type. Supported values:
+     * - `API`: API gateway.
+     * - `AI`: AI gateway.
      * 
      */
     public Output<String> gatewayType() {
@@ -158,7 +162,9 @@ public final class SecretArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayType The gateway type.
+         * @param gatewayType The gateway type. Supported values:
+         * - `API`: API gateway.
+         * - `AI`: AI gateway.
          * 
          * @return builder
          * 
@@ -169,7 +175,9 @@ public final class SecretArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayType The gateway type.
+         * @param gatewayType The gateway type. Supported values:
+         * - `API`: API gateway.
+         * - `AI`: AI gateway.
          * 
          * @return builder
          * 

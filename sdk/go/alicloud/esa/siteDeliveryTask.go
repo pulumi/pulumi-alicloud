@@ -41,24 +41,15 @@ import (
 //				name = param
 //			}
 //			_default, err := esa.GetSites(ctx, &esa.GetSitesArgs{
-//				PlanSubscribeType: pulumi.StringRef("enterpriseplan"),
+//				PlanSubscribeType: pulumi.StringRef("advancedplan"),
 //			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			resourceSiteHttpExample, err := esa.NewSite(ctx, "resource_Site_http_example", &esa.SiteArgs{
-//				SiteName:   pulumi.String("chenxin0116.site"),
-//				InstanceId: pulumi.String(_default.Sites[0].InstanceId),
-//				Coverage:   pulumi.String("overseas"),
-//				AccessType: pulumi.String("NS"),
-//			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = esa.NewSiteDeliveryTask(ctx, "default", &esa.SiteDeliveryTaskArgs{
 //				HttpDelivery: &esa.SiteDeliveryTaskHttpDeliveryArgs{
 //					StandardAuthParam: &esa.SiteDeliveryTaskHttpDeliveryStandardAuthParamArgs{
-//						PrivateKey:  pulumi.String("***"),
+//						PrivateKey:  pulumi.String("terraform-example-key"),
 //						UrlPath:     pulumi.String("v1/log/upload"),
 //						ExpiredTime: pulumi.Int(300),
 //					},
@@ -74,11 +65,11 @@ import (
 //				},
 //				DataCenter:   pulumi.String("global"),
 //				DiscardRate:  pulumi.Float64(0),
-//				TaskName:     pulumi.String("dcdn-example-task"),
+//				TaskName:     pulumi.Sprintf("%v-task", name),
 //				BusinessType: pulumi.String("dcdn_log_access_l1"),
 //				FieldName:    pulumi.String("ConsoleLog,CPUTime,Duration,ErrorCode,ErrorMessage,ResponseSize,ResponseStatus,RoutineName,ClientRequestID,LogTimestamp,FetchStatus,SubRequestID"),
 //				DeliveryType: pulumi.String("http"),
-//				SiteId:       resourceSiteHttpExample.ID(),
+//				SiteId:       pulumi.Int(_default.Sites[0].Id),
 //			})
 //			if err != nil {
 //				return err
@@ -98,10 +89,22 @@ import (
 // ```sh
 // $ pulumi import alicloud:esa/siteDeliveryTask:SiteDeliveryTask example <site_id>:<task_name>
 // ```
+//
+// The API can omit or mask `http_delivery.standard_auth_param.private_key`, `kafka_delivery.password`, `s3_delivery.secret_key`, and `s3_delivery.access_key`. Import therefore cannot recover those credentials. After importing an HTTP, Kafka, or S3 task, run `pulumi preview` and review any credential or delivery-block differences before applying.
+//
+// The API can also omit non-secret values. During a normal refresh, the provider retains existing configured values for omitted response fields. It also treats the observed HTTP `maxRetry = 0` and `standard_auth_param.expired_time = 0` responses, and Kafka `userName = ""` and `machanismType = ""` responses, as placeholders; other present response values remain authoritative. A new import has no prior configuration to retain, so it cannot faithfully reconstruct `http_delivery.max_retry`, `http_delivery.standard_auth_param.url_path`, `http_delivery.standard_auth_param.expired_time`, `oss_delivery.aliuid`, `kafka_delivery.user_name`, `kafka_delivery.machanism_type`, `s3_delivery.prefix_path`, or `s3_delivery.s3_cmpt` when the API omits them or returns these placeholders. Review those differences as well; do not suppress them in configuration.
+//
+// A normal apply rejects delivery-block changes because the update API cannot apply them. To adopt the credentials and delivery configuration from Terraform, deliberately replace the imported task and its interruption window:
+//
+// ```sh
+// $ pulumi up -replace=alicloud_esa_site_delivery_task.example
+// ```
+//
+// This destroys and recreates the task with the configured delivery values. You can instead run `terraform destroy` followed by `pulumi up`. Do not suppress these differences: after a successful replacement and refresh, a subsequent plan must be empty.
 type SiteDeliveryTask struct {
 	pulumi.CustomResourceState
 
-	// Real-time log type. Valid values:
+	// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
 	// - `dcdnLogAccessL1 (default)`: access log.
 	BusinessType pulumi.StringOutput `pulumi:"businessType"`
 	// Data Center. Values:
@@ -114,25 +117,25 @@ type SiteDeliveryTask struct {
 	FieldName pulumi.StringOutput `pulumi:"fieldName"`
 	// HTTP delivery configuration parameters. See `httpDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	HttpDelivery SiteDeliveryTaskHttpDeliveryPtrOutput `pulumi:"httpDelivery"`
 	// Kafka delivery configuration parameters. See `kafkaDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	KafkaDelivery SiteDeliveryTaskKafkaDeliveryPtrOutput `pulumi:"kafkaDelivery"`
 	// OSS delivery configuration. See `ossDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	OssDelivery SiteDeliveryTaskOssDeliveryPtrOutput `pulumi:"ossDelivery"`
 	// S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	S3Delivery SiteDeliveryTaskS3DeliveryPtrOutput `pulumi:"s3Delivery"`
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
 	// SLS delivery configuration. See `slsDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	SlsDelivery SiteDeliveryTaskSlsDeliveryPtrOutput `pulumi:"slsDelivery"`
 	// Task status, value:
 	Status pulumi.StringOutput `pulumi:"status"`
@@ -188,7 +191,7 @@ func GetSiteDeliveryTask(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SiteDeliveryTask resources.
 type siteDeliveryTaskState struct {
-	// Real-time log type. Valid values:
+	// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
 	// - `dcdnLogAccessL1 (default)`: access log.
 	BusinessType *string `pulumi:"businessType"`
 	// Data Center. Values:
@@ -201,25 +204,25 @@ type siteDeliveryTaskState struct {
 	FieldName *string `pulumi:"fieldName"`
 	// HTTP delivery configuration parameters. See `httpDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	HttpDelivery *SiteDeliveryTaskHttpDelivery `pulumi:"httpDelivery"`
 	// Kafka delivery configuration parameters. See `kafkaDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	KafkaDelivery *SiteDeliveryTaskKafkaDelivery `pulumi:"kafkaDelivery"`
 	// OSS delivery configuration. See `ossDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	OssDelivery *SiteDeliveryTaskOssDelivery `pulumi:"ossDelivery"`
 	// S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	S3Delivery *SiteDeliveryTaskS3Delivery `pulumi:"s3Delivery"`
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId *string `pulumi:"siteId"`
 	// SLS delivery configuration. See `slsDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	SlsDelivery *SiteDeliveryTaskSlsDelivery `pulumi:"slsDelivery"`
 	// Task status, value:
 	Status *string `pulumi:"status"`
@@ -228,7 +231,7 @@ type siteDeliveryTaskState struct {
 }
 
 type SiteDeliveryTaskState struct {
-	// Real-time log type. Valid values:
+	// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
 	// - `dcdnLogAccessL1 (default)`: access log.
 	BusinessType pulumi.StringPtrInput
 	// Data Center. Values:
@@ -241,25 +244,25 @@ type SiteDeliveryTaskState struct {
 	FieldName pulumi.StringPtrInput
 	// HTTP delivery configuration parameters. See `httpDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	HttpDelivery SiteDeliveryTaskHttpDeliveryPtrInput
 	// Kafka delivery configuration parameters. See `kafkaDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	KafkaDelivery SiteDeliveryTaskKafkaDeliveryPtrInput
 	// OSS delivery configuration. See `ossDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	OssDelivery SiteDeliveryTaskOssDeliveryPtrInput
 	// S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	S3Delivery SiteDeliveryTaskS3DeliveryPtrInput
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId pulumi.StringPtrInput
 	// SLS delivery configuration. See `slsDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	SlsDelivery SiteDeliveryTaskSlsDeliveryPtrInput
 	// Task status, value:
 	Status pulumi.StringPtrInput
@@ -278,7 +281,7 @@ func SiteDeliveryTaskExists(ctx *pulumi.Context,
 }
 
 type siteDeliveryTaskArgs struct {
-	// Real-time log type. Valid values:
+	// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
 	// - `dcdnLogAccessL1 (default)`: access log.
 	BusinessType string `pulumi:"businessType"`
 	// Data Center. Values:
@@ -291,25 +294,25 @@ type siteDeliveryTaskArgs struct {
 	FieldName string `pulumi:"fieldName"`
 	// HTTP delivery configuration parameters. See `httpDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	HttpDelivery *SiteDeliveryTaskHttpDelivery `pulumi:"httpDelivery"`
 	// Kafka delivery configuration parameters. See `kafkaDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	KafkaDelivery *SiteDeliveryTaskKafkaDelivery `pulumi:"kafkaDelivery"`
 	// OSS delivery configuration. See `ossDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	OssDelivery *SiteDeliveryTaskOssDelivery `pulumi:"ossDelivery"`
 	// S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	S3Delivery *SiteDeliveryTaskS3Delivery `pulumi:"s3Delivery"`
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId string `pulumi:"siteId"`
 	// SLS delivery configuration. See `slsDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	SlsDelivery *SiteDeliveryTaskSlsDelivery `pulumi:"slsDelivery"`
 	// Task status, value:
 	Status *string `pulumi:"status"`
@@ -319,7 +322,7 @@ type siteDeliveryTaskArgs struct {
 
 // The set of arguments for constructing a SiteDeliveryTask resource.
 type SiteDeliveryTaskArgs struct {
-	// Real-time log type. Valid values:
+	// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
 	// - `dcdnLogAccessL1 (default)`: access log.
 	BusinessType pulumi.StringInput
 	// Data Center. Values:
@@ -332,25 +335,25 @@ type SiteDeliveryTaskArgs struct {
 	FieldName pulumi.StringInput
 	// HTTP delivery configuration parameters. See `httpDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	HttpDelivery SiteDeliveryTaskHttpDeliveryPtrInput
 	// Kafka delivery configuration parameters. See `kafkaDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	KafkaDelivery SiteDeliveryTaskKafkaDeliveryPtrInput
 	// OSS delivery configuration. See `ossDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	OssDelivery SiteDeliveryTaskOssDeliveryPtrInput
 	// S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	S3Delivery SiteDeliveryTaskS3DeliveryPtrInput
 	// The site ID, which can be obtained by calling the [ListSites](https://help.aliyun.com/document_detail/2850189.html) interface.
 	SiteId pulumi.StringInput
 	// SLS delivery configuration. See `slsDelivery` below.
 	//
-	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+	// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 	SlsDelivery SiteDeliveryTaskSlsDeliveryPtrInput
 	// Task status, value:
 	Status pulumi.StringPtrInput
@@ -445,7 +448,7 @@ func (o SiteDeliveryTaskOutput) ToSiteDeliveryTaskOutputWithContext(ctx context.
 	return o
 }
 
-// Real-time log type. Valid values:
+// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
 // - `dcdnLogAccessL1 (default)`: access log.
 func (o SiteDeliveryTaskOutput) BusinessType() pulumi.StringOutput {
 	return o.ApplyT(func(v *SiteDeliveryTask) pulumi.StringOutput { return v.BusinessType }).(pulumi.StringOutput)
@@ -473,28 +476,28 @@ func (o SiteDeliveryTaskOutput) FieldName() pulumi.StringOutput {
 
 // HTTP delivery configuration parameters. See `httpDelivery` below.
 //
-// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 func (o SiteDeliveryTaskOutput) HttpDelivery() SiteDeliveryTaskHttpDeliveryPtrOutput {
 	return o.ApplyT(func(v *SiteDeliveryTask) SiteDeliveryTaskHttpDeliveryPtrOutput { return v.HttpDelivery }).(SiteDeliveryTaskHttpDeliveryPtrOutput)
 }
 
 // Kafka delivery configuration parameters. See `kafkaDelivery` below.
 //
-// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 func (o SiteDeliveryTaskOutput) KafkaDelivery() SiteDeliveryTaskKafkaDeliveryPtrOutput {
 	return o.ApplyT(func(v *SiteDeliveryTask) SiteDeliveryTaskKafkaDeliveryPtrOutput { return v.KafkaDelivery }).(SiteDeliveryTaskKafkaDeliveryPtrOutput)
 }
 
 // OSS delivery configuration. See `ossDelivery` below.
 //
-// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 func (o SiteDeliveryTaskOutput) OssDelivery() SiteDeliveryTaskOssDeliveryPtrOutput {
 	return o.ApplyT(func(v *SiteDeliveryTask) SiteDeliveryTaskOssDeliveryPtrOutput { return v.OssDelivery }).(SiteDeliveryTaskOssDeliveryPtrOutput)
 }
 
 // S3/S3 compatible delivery configuration parameters. See `s3Delivery` below.
 //
-// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 func (o SiteDeliveryTaskOutput) S3Delivery() SiteDeliveryTaskS3DeliveryPtrOutput {
 	return o.ApplyT(func(v *SiteDeliveryTask) SiteDeliveryTaskS3DeliveryPtrOutput { return v.S3Delivery }).(SiteDeliveryTaskS3DeliveryPtrOutput)
 }
@@ -506,7 +509,7 @@ func (o SiteDeliveryTaskOutput) SiteId() pulumi.StringOutput {
 
 // SLS delivery configuration. See `slsDelivery` below.
 //
-// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+// > **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
 func (o SiteDeliveryTaskOutput) SlsDelivery() SiteDeliveryTaskSlsDeliveryPtrOutput {
 	return o.ApplyT(func(v *SiteDeliveryTask) SiteDeliveryTaskSlsDeliveryPtrOutput { return v.SlsDelivery }).(SiteDeliveryTaskSlsDeliveryPtrOutput)
 }

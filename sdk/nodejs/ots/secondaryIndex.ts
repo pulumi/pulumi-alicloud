@@ -142,7 +142,7 @@ export class SecondaryIndex extends pulumi.CustomResource {
      */
     declare public readonly definedColumns: pulumi.Output<string[] | undefined>;
     /**
-     * whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+     * whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
      */
     declare public readonly includeBaseData: pulumi.Output<boolean>;
     /**
@@ -228,7 +228,7 @@ export interface SecondaryIndexState {
      */
     definedColumns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+     * whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
      */
     includeBaseData?: pulumi.Input<boolean | undefined>;
     /**
@@ -262,7 +262,7 @@ export interface SecondaryIndexArgs {
      */
     definedColumns?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * whether the index contains data that already exists in the data table. When includeBaseData is set to true, it means that stock data is included.
+     * whether the index contains data that already exists in the data table. When `includeBaseData` is set to true, it means that stock data is included.
      */
     includeBaseData: pulumi.Input<boolean>;
     /**

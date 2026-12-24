@@ -59,11 +59,17 @@ class PhysicalConnectionArgs:
                - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
                - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
                - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+               
                > **NOTE:** From version 1.185.0, `port_type` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `port_type` cannot be modified.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+               
                > **NOTE:** `period` and `pricing_cycle` are valid only when `status` is set to `Enabled`.
-        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
-        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit.
+               
+               > **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
+        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+               
+               > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
         :param pulumi.Input[_builtins.str] type: The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
         """
         pulumi.set(__self__, "access_point_id", access_point_id)
@@ -207,6 +213,7 @@ class PhysicalConnectionArgs:
         - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
         - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
         - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+
         > **NOTE:** From version 1.185.0, `port_type` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `port_type` cannot be modified.
         """
         return pulumi.get(self, "port_type")
@@ -220,6 +227,7 @@ class PhysicalConnectionArgs:
     def pricing_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+
         > **NOTE:** `period` and `pricing_cycle` are valid only when `status` is set to `Enabled`.
         """
         return pulumi.get(self, "pricing_cycle")
@@ -232,7 +240,9 @@ class PhysicalConnectionArgs:
     @pulumi.getter(name="redundantPhysicalConnectionId")
     def redundant_physical_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
+        The ID of the redundant Express Connect circuit.
+
+        > **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
         """
         return pulumi.get(self, "redundant_physical_connection_id")
 
@@ -244,7 +254,9 @@ class PhysicalConnectionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+        The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+
+        > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
         """
         return pulumi.get(self, "status")
 
@@ -296,7 +308,7 @@ class _PhysicalConnectionState:
                - `CO`: Other connectivity providers in the Chinese mainland.
                - `Equinix`: Equinix.
                - `Other`: Other connectivity providers outside the Chinese mainland.
-        :param pulumi.Input[_builtins.str] order_id: The ID of the order that is placed. **Note:** `order_id` takes effect only if `status` is set to `Enabled`.
+        :param pulumi.Input[_builtins.str] order_id: (String) The ID of the order that is placed.
         :param pulumi.Input[_builtins.str] peer_location: The geographical location of the data center.
         :param pulumi.Input[_builtins.int] period: The subscription duration. Valid values:
                - If `pricing_cycle` is set to `Month`. Valid values: `1` to `9`.
@@ -310,11 +322,17 @@ class _PhysicalConnectionState:
                - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
                - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
                - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+               
                > **NOTE:** From version 1.185.0, `port_type` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `port_type` cannot be modified.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+               
                > **NOTE:** `period` and `pricing_cycle` are valid only when `status` is set to `Enabled`.
-        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
-        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit.
+               
+               > **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
+        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+               
+               > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
         :param pulumi.Input[_builtins.str] type: The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
         """
         if access_point_id is not None:
@@ -416,7 +434,7 @@ class _PhysicalConnectionState:
     @pulumi.getter(name="orderId")
     def order_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the order that is placed. **Note:** `order_id` takes effect only if `status` is set to `Enabled`.
+        (String) The ID of the order that is placed.
         """
         return pulumi.get(self, "order_id")
 
@@ -474,6 +492,7 @@ class _PhysicalConnectionState:
         - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
         - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
         - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+
         > **NOTE:** From version 1.185.0, `port_type` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `port_type` cannot be modified.
         """
         return pulumi.get(self, "port_type")
@@ -487,6 +506,7 @@ class _PhysicalConnectionState:
     def pricing_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+
         > **NOTE:** `period` and `pricing_cycle` are valid only when `status` is set to `Enabled`.
         """
         return pulumi.get(self, "pricing_cycle")
@@ -499,7 +519,9 @@ class _PhysicalConnectionState:
     @pulumi.getter(name="redundantPhysicalConnectionId")
     def redundant_physical_connection_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
+        The ID of the redundant Express Connect circuit.
+
+        > **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
         """
         return pulumi.get(self, "redundant_physical_connection_id")
 
@@ -511,7 +533,9 @@ class _PhysicalConnectionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+        The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+
+        > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
         """
         return pulumi.get(self, "status")
 
@@ -624,11 +648,17 @@ class PhysicalConnection(pulumi.CustomResource):
                - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
                - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
                - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+               
                > **NOTE:** From version 1.185.0, `port_type` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `port_type` cannot be modified.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+               
                > **NOTE:** `period` and `pricing_cycle` are valid only when `status` is set to `Enabled`.
-        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
-        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit.
+               
+               > **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
+        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+               
+               > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
         :param pulumi.Input[_builtins.str] type: The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
         """
         ...
@@ -780,7 +810,7 @@ class PhysicalConnection(pulumi.CustomResource):
                - `CO`: Other connectivity providers in the Chinese mainland.
                - `Equinix`: Equinix.
                - `Other`: Other connectivity providers outside the Chinese mainland.
-        :param pulumi.Input[_builtins.str] order_id: The ID of the order that is placed. **Note:** `order_id` takes effect only if `status` is set to `Enabled`.
+        :param pulumi.Input[_builtins.str] order_id: (String) The ID of the order that is placed.
         :param pulumi.Input[_builtins.str] peer_location: The geographical location of the data center.
         :param pulumi.Input[_builtins.int] period: The subscription duration. Valid values:
                - If `pricing_cycle` is set to `Month`. Valid values: `1` to `9`.
@@ -794,11 +824,17 @@ class PhysicalConnection(pulumi.CustomResource):
                - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
                - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
                - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+               
                > **NOTE:** From version 1.185.0, `port_type` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `port_type` cannot be modified.
         :param pulumi.Input[_builtins.str] pricing_cycle: The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+               
                > **NOTE:** `period` and `pricing_cycle` are valid only when `status` is set to `Enabled`.
-        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
-        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+        :param pulumi.Input[_builtins.str] redundant_physical_connection_id: The ID of the redundant Express Connect circuit.
+               
+               > **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
+        :param pulumi.Input[_builtins.str] status: The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+               
+               > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
         :param pulumi.Input[_builtins.str] type: The type of Express Connect circuit. Default value: `VPC`. Valid values: `VPC`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -905,7 +941,7 @@ class PhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="orderId")
     def order_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the order that is placed. **Note:** `order_id` takes effect only if `status` is set to `Enabled`.
+        (String) The ID of the order that is placed.
         """
         return pulumi.get(self, "order_id")
 
@@ -947,6 +983,7 @@ class PhysicalConnection(pulumi.CustomResource):
         - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
         - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
         - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+
         > **NOTE:** From version 1.185.0, `port_type` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `port_type` cannot be modified.
         """
         return pulumi.get(self, "port_type")
@@ -956,6 +993,7 @@ class PhysicalConnection(pulumi.CustomResource):
     def pricing_cycle(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+
         > **NOTE:** `period` and `pricing_cycle` are valid only when `status` is set to `Enabled`.
         """
         return pulumi.get(self, "pricing_cycle")
@@ -964,7 +1002,9 @@ class PhysicalConnection(pulumi.CustomResource):
     @pulumi.getter(name="redundantPhysicalConnectionId")
     def redundant_physical_connection_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
+        The ID of the redundant Express Connect circuit.
+
+        > **NOTE:** From version 1.230.1, `redundant_physical_connection_id` cannot be modified.
         """
         return pulumi.get(self, "redundant_physical_connection_id")
 
@@ -972,7 +1012,9 @@ class PhysicalConnection(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+        The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+
+        > **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
         """
         return pulumi.get(self, "status")
 

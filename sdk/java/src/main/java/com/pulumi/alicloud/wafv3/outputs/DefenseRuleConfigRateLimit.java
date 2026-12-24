@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 public final class DefenseRuleConfigRateLimit {
     /**
      * @return The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-     * Valid values: 1 to 1800 seconds.
+     * Valid values: `1` to `1800` seconds.
      * 
      */
     private @Nullable Integer interval;
@@ -46,7 +46,7 @@ public final class DefenseRuleConfigRateLimit {
     private @Nullable Integer threshold;
     /**
      * @return The period of time during which you want the specified action to be valid. Unit: seconds.
-     * Valid values: 60 to 86400.
+     * Valid values: `60` to `86400`.
      * 
      */
     private @Nullable Integer ttl;
@@ -54,7 +54,7 @@ public final class DefenseRuleConfigRateLimit {
     private DefenseRuleConfigRateLimit() {}
     /**
      * @return The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-     * Valid values: 1 to 1800 seconds.
+     * Valid values: `1` to `1800` seconds.
      * 
      */
     public Optional<Integer> interval() {
@@ -95,7 +95,7 @@ public final class DefenseRuleConfigRateLimit {
     }
     /**
      * @return The period of time during which you want the specified action to be valid. Unit: seconds.
-     * Valid values: 60 to 86400.
+     * Valid values: `60` to `86400`.
      * 
      */
     public Optional<Integer> ttl() {

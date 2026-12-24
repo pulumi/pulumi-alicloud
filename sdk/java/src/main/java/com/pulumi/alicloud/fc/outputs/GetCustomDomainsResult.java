@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCustomDomainsResult {
     /**
-     * @return A list of custom domains, including the following attributes:
+     * @return A list of custom domains.
      * 
      */
     private List<GetCustomDomainsDomain> domains;
@@ -25,13 +25,13 @@ public final class GetCustomDomainsResult {
      */
     private String id;
     /**
-     * @return A list of custom domain ids.
+     * @return (List) A list of custom domain ids.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of custom domain names.
+     * @return (List) A list of custom domain names.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetCustomDomainsResult {
 
     private GetCustomDomainsResult() {}
     /**
-     * @return A list of custom domains, including the following attributes:
+     * @return A list of custom domains.
      * 
      */
     public List<GetCustomDomainsDomain> domains() {
@@ -53,7 +53,7 @@ public final class GetCustomDomainsResult {
         return this.id;
     }
     /**
-     * @return A list of custom domain ids.
+     * @return (List) A list of custom domain ids.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetCustomDomainsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of custom domain names.
+     * @return (List) A list of custom domain names.
      * 
      */
     public List<String> names() {

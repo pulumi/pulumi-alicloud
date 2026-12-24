@@ -28,14 +28,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     public static final GatewayState Empty = new GatewayState();
 
     /**
-     * The source from which the gateway was created.
+     * (String) The source from which the gateway was created.
      * 
      */
     @Import(name="createFrom")
     private @Nullable Output<String> createFrom;
 
     /**
-     * @return The source from which the gateway was created.
+     * @return (String) The source from which the gateway was created.
      * 
      */
     public Optional<Output<String>> createFrom() {
@@ -43,14 +43,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation timestamp. Unit: milliseconds.
+     * (Int) The creation timestamp. Unit: milliseconds.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation timestamp. Unit: milliseconds.
+     * @return (Int) The creation timestamp. Unit: milliseconds.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -73,14 +73,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Timestamp indicating when the subscription expires. Unit: milliseconds.
+     * (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
      * 
      */
     @Import(name="expireTime")
     private @Nullable Output<Integer> expireTime;
 
     /**
-     * @return Timestamp indicating when the subscription expires. Unit: milliseconds.
+     * @return (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
      * 
      */
     public Optional<Output<Integer>> expireTime() {
@@ -158,14 +158,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+     * The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
      * 
      */
     @Import(name="logConfig")
     private @Nullable Output<GatewayLogConfigArgs> logConfig;
 
     /**
-     * @return The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+     * @return The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
      * 
      */
     public Optional<Output<GatewayLogConfigArgs>> logConfig() {
@@ -189,8 +189,8 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Payment type. Valid values:
-     * - PayAsYouGo: Pay-as-you-go.
-     * - Subscription: Subscription.
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription.
      * 
      */
     @Import(name="paymentType")
@@ -198,8 +198,8 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Payment type. Valid values:
-     * - PayAsYouGo: Pay-as-you-go.
-     * - Subscription: Subscription.
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -237,16 +237,48 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Gateway specification:
-     * - apigw.small.x1: Small specification.
+     * Gateway specification. Supported values:
+     * - `apigw.small.x1`: Small specification.
+     * - `apigw.small.x2`: Small specification 2.
+     * - `apigw.small.x4`: Small specification 4.
+     * - `apigw.medium.x1`: Medium specification.
+     * - `apigw.medium.x2`: Medium specification 2.
+     * - `apigw.medium.x3`: Medium specification 3.
+     * - `apigw.large.x1`: Large specification.
+     * - `apigw.large.x2`: Large specification 2.
+     * - `apigw.large.x3`: Large specification 3.
+     * - `apigw.large.x4`: Large specification 4.
+     * - `apigw.dev.x1`: Developer specification.
+     * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+     * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+     * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+     * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+     * 
+     * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<String> spec;
 
     /**
-     * @return Gateway specification:
-     * - apigw.small.x1: Small specification.
+     * @return Gateway specification. Supported values:
+     * - `apigw.small.x1`: Small specification.
+     * - `apigw.small.x2`: Small specification 2.
+     * - `apigw.small.x4`: Small specification 4.
+     * - `apigw.medium.x1`: Medium specification.
+     * - `apigw.medium.x2`: Medium specification 2.
+     * - `apigw.medium.x3`: Medium specification 3.
+     * - `apigw.large.x1`: Large specification.
+     * - `apigw.large.x2`: Large specification 2.
+     * - `apigw.large.x3`: Large specification 3.
+     * - `apigw.large.x4`: Large specification 4.
+     * - `apigw.dev.x1`: Developer specification.
+     * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+     * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+     * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+     * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+     * 
+     * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
      * 
      */
     public Optional<Output<String>> spec() {
@@ -254,14 +286,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the gateway.
+     * (String) The status of the load balancer.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the gateway.
+     * @return (String) The status of the load balancer.
      * 
      */
     public Optional<Output<String>> status() {
@@ -284,14 +316,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The target version of the gateway instance.
+     * (String) The target version of the gateway instance.
      * 
      */
     @Import(name="targetVersion")
     private @Nullable Output<String> targetVersion;
 
     /**
-     * @return The target version of the gateway instance.
+     * @return (String) The target version of the gateway instance.
      * 
      */
     public Optional<Output<String>> targetVersion() {
@@ -299,14 +331,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The timestamp when the gateway was last updated. Unit: milliseconds.
+     * (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<Integer> updateTime;
 
     /**
-     * @return The timestamp when the gateway was last updated. Unit: milliseconds.
+     * @return (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
      * 
      */
     public Optional<Output<Integer>> updateTime() {
@@ -314,14 +346,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The current running version of the gateway instance.
+     * (String) The current running version of the gateway instance.
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return The current running version of the gateway instance.
+     * @return (String) The current running version of the gateway instance.
      * 
      */
     public Optional<Output<String>> version() {
@@ -359,14 +391,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+     * The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     @Import(name="zoneConfig")
     private @Nullable Output<GatewayZoneConfigArgs> zoneConfig;
 
     /**
-     * @return The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+     * @return The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     public Optional<Output<GatewayZoneConfigArgs>> zoneConfig() {
@@ -435,7 +467,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createFrom The source from which the gateway was created.
+         * @param createFrom (String) The source from which the gateway was created.
          * 
          * @return builder
          * 
@@ -446,7 +478,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createFrom The source from which the gateway was created.
+         * @param createFrom (String) The source from which the gateway was created.
          * 
          * @return builder
          * 
@@ -456,7 +488,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation timestamp. Unit: milliseconds.
+         * @param createTime (Int) The creation timestamp. Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -467,7 +499,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation timestamp. Unit: milliseconds.
+         * @param createTime (Int) The creation timestamp. Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -508,7 +540,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expireTime Timestamp indicating when the subscription expires. Unit: milliseconds.
+         * @param expireTime (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -519,7 +551,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expireTime Timestamp indicating when the subscription expires. Unit: milliseconds.
+         * @param expireTime (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -633,7 +665,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
          * 
          * @return builder
          * 
@@ -644,7 +676,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
          * 
          * @return builder
          * 
@@ -676,8 +708,8 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType Payment type. Valid values:
-         * - PayAsYouGo: Pay-as-you-go.
-         * - Subscription: Subscription.
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription.
          * 
          * @return builder
          * 
@@ -689,8 +721,8 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType Payment type. Valid values:
-         * - PayAsYouGo: Pay-as-you-go.
-         * - Subscription: Subscription.
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription.
          * 
          * @return builder
          * 
@@ -752,8 +784,24 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Gateway specification:
-         * - apigw.small.x1: Small specification.
+         * @param spec Gateway specification. Supported values:
+         * - `apigw.small.x1`: Small specification.
+         * - `apigw.small.x2`: Small specification 2.
+         * - `apigw.small.x4`: Small specification 4.
+         * - `apigw.medium.x1`: Medium specification.
+         * - `apigw.medium.x2`: Medium specification 2.
+         * - `apigw.medium.x3`: Medium specification 3.
+         * - `apigw.large.x1`: Large specification.
+         * - `apigw.large.x2`: Large specification 2.
+         * - `apigw.large.x3`: Large specification 3.
+         * - `apigw.large.x4`: Large specification 4.
+         * - `apigw.dev.x1`: Developer specification.
+         * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+         * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+         * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+         * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+         * 
+         * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
          * 
          * @return builder
          * 
@@ -764,8 +812,24 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Gateway specification:
-         * - apigw.small.x1: Small specification.
+         * @param spec Gateway specification. Supported values:
+         * - `apigw.small.x1`: Small specification.
+         * - `apigw.small.x2`: Small specification 2.
+         * - `apigw.small.x4`: Small specification 4.
+         * - `apigw.medium.x1`: Medium specification.
+         * - `apigw.medium.x2`: Medium specification 2.
+         * - `apigw.medium.x3`: Medium specification 3.
+         * - `apigw.large.x1`: Large specification.
+         * - `apigw.large.x2`: Large specification 2.
+         * - `apigw.large.x3`: Large specification 3.
+         * - `apigw.large.x4`: Large specification 4.
+         * - `apigw.dev.x1`: Developer specification.
+         * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+         * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+         * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+         * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+         * 
+         * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
          * 
          * @return builder
          * 
@@ -775,7 +839,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the gateway.
+         * @param status (String) The status of the load balancer.
          * 
          * @return builder
          * 
@@ -786,7 +850,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the gateway.
+         * @param status (String) The status of the load balancer.
          * 
          * @return builder
          * 
@@ -817,7 +881,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetVersion The target version of the gateway instance.
+         * @param targetVersion (String) The target version of the gateway instance.
          * 
          * @return builder
          * 
@@ -828,7 +892,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetVersion The target version of the gateway instance.
+         * @param targetVersion (String) The target version of the gateway instance.
          * 
          * @return builder
          * 
@@ -838,7 +902,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The timestamp when the gateway was last updated. Unit: milliseconds.
+         * @param updateTime (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -849,7 +913,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime The timestamp when the gateway was last updated. Unit: milliseconds.
+         * @param updateTime (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
          * 
          * @return builder
          * 
@@ -859,7 +923,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version The current running version of the gateway instance.
+         * @param version (String) The current running version of the gateway instance.
          * 
          * @return builder
          * 
@@ -870,7 +934,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version The current running version of the gateway instance.
+         * @param version (String) The current running version of the gateway instance.
          * 
          * @return builder
          * 
@@ -922,7 +986,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * 
          * @return builder
          * 
@@ -933,7 +997,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * 
          * @return builder
          * 

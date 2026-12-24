@@ -33,14 +33,14 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
     }
 
     /**
-     * specifies whether to enable health checks. Valid values: true and false. Default value: false.
+     * specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return specifies whether to enable health checks. Valid values: true and false. Default value: false.
+     * @return specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -48,14 +48,14 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
     }
 
     /**
-     * the time interval of health check retries. Unit: seconds. Default value: 3.
+     * the time interval of health check retries. Unit: seconds. Default value: `3`.
      * 
      */
     @Import(name="interval")
     private @Nullable Output<Integer> interval;
 
     /**
-     * @return the time interval of health check retries. Unit: seconds. Default value: 3.
+     * @return the time interval of health check retries. Unit: seconds. Default value: `3`.
      * 
      */
     public Optional<Output<Integer>> interval() {
@@ -63,14 +63,14 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
     }
 
     /**
-     * the maximum number of health check retries. Default value: 3.
+     * the maximum number of health check retries. Default value: `3`.
      * 
      */
     @Import(name="retry")
     private @Nullable Output<Integer> retry;
 
     /**
-     * @return the maximum number of health check retries. Default value: 3.
+     * @return the maximum number of health check retries. Default value: `3`.
      * 
      */
     public Optional<Output<Integer>> retry() {
@@ -142,7 +142,7 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param enable specifies whether to enable health checks. Valid values: true and false. Default value: false.
+         * @param enable specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param enable specifies whether to enable health checks. Valid values: true and false. Default value: false.
+         * @param enable specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param interval the time interval of health check retries. Unit: seconds. Default value: 3.
+         * @param interval the time interval of health check retries. Unit: seconds. Default value: `3`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param interval the time interval of health check retries. Unit: seconds. Default value: 3.
+         * @param interval the time interval of health check retries. Unit: seconds. Default value: `3`.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param retry the maximum number of health check retries. Default value: 3.
+         * @param retry the maximum number of health check retries. Default value: `3`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class ConnectionHealthCheckConfigArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param retry the maximum number of health check retries. Default value: 3.
+         * @param retry the maximum number of health check retries. Default value: `3`.
          * 
          * @return builder
          * 

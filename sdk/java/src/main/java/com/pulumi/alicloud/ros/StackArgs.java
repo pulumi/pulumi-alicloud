@@ -22,14 +22,14 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
     public static final StackArgs Empty = new StackArgs();
 
     /**
-     * Specifies whether to delete the stack after it is created.
+     * Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
      * 
      */
     @Import(name="createOption")
     private @Nullable Output<String> createOption;
 
     /**
-     * @return Specifies whether to delete the stack after it is created.
+     * @return Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
      * 
      */
     public Optional<Output<String>> createOption() {
@@ -82,14 +82,14 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+     * The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
      * 
      */
     @Import(name="parameters")
     private @Nullable Output<List<StackParameterArgs>> parameters;
 
     /**
-     * @return The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+     * @return The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
      * 
      */
     public Optional<Output<List<StackParameterArgs>>> parameters() {
@@ -157,14 +157,14 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     @Import(name="stackName", required=true)
     private Output<String> stackName;
 
     /**
-     * @return The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * @return The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
      * 
      */
     public Output<String> stackName() {
@@ -365,7 +365,7 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createOption Specifies whether to delete the stack after it is created.
+         * @param createOption Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
          * 
          * @return builder
          * 
@@ -376,7 +376,7 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createOption Specifies whether to delete the stack after it is created.
+         * @param createOption Specifies whether to delete the stack after it is created. Valid values: `KeepStackOnCreationComplete`, `AbandonStackOnCreationComplete`, `AbandonStackOnCreationRollbackComplete`, `ManuallyPay`, `RetryOnNoStock`. Defaults to `KeepStackOnCreationComplete`.
          * 
          * @return builder
          * 
@@ -459,7 +459,7 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+         * @param parameters The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
          * 
          * @return builder
          * 
@@ -470,7 +470,7 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+         * @param parameters The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param parameters The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template.
+         * @param parameters The parameters. If the parameter name and value are not specified, ROS will use the default value specified in the template. See `parameters` below.
          * 
          * @return builder
          * 
@@ -584,7 +584,7 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackName The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+         * @param stackName The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
          * 
          * @return builder
          * 
@@ -595,7 +595,7 @@ public final class StackArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stackName The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+         * @param stackName The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a letter.
          * 
          * @return builder
          * 

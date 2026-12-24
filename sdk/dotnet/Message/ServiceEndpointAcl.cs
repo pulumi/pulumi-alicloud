@@ -59,13 +59,13 @@ namespace Pulumi.AliCloud.Message
     {
         /// <summary>
         /// The ACL policy. Valid value:
-        /// - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         /// </summary>
         [Output("aclStrategy")]
         public Output<string> AclStrategy { get; private set; } = null!;
 
         /// <summary>
         /// The CIDR block.
+        /// 
         /// &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         /// </summary>
         [Output("cidr")]
@@ -73,7 +73,6 @@ namespace Pulumi.AliCloud.Message
 
         /// <summary>
         /// Access point type. Value:
-        /// - public: indicates a public access point. (Currently only public is supported)
         /// </summary>
         [Output("endpointType")]
         public Output<string> EndpointType { get; private set; } = null!;
@@ -126,13 +125,13 @@ namespace Pulumi.AliCloud.Message
     {
         /// <summary>
         /// The ACL policy. Valid value:
-        /// - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         /// </summary>
         [Input("aclStrategy", required: true)]
         public Input<string> AclStrategy { get; set; } = null!;
 
         /// <summary>
         /// The CIDR block.
+        /// 
         /// &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         /// </summary>
         [Input("cidr", required: true)]
@@ -140,7 +139,6 @@ namespace Pulumi.AliCloud.Message
 
         /// <summary>
         /// Access point type. Value:
-        /// - public: indicates a public access point. (Currently only public is supported)
         /// </summary>
         [Input("endpointType", required: true)]
         public Input<string> EndpointType { get; set; } = null!;
@@ -155,13 +153,13 @@ namespace Pulumi.AliCloud.Message
     {
         /// <summary>
         /// The ACL policy. Valid value:
-        /// - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
         /// </summary>
         [Input("aclStrategy")]
         public Input<string>? AclStrategy { get; set; }
 
         /// <summary>
         /// The CIDR block.
+        /// 
         /// &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
         /// </summary>
         [Input("cidr")]
@@ -169,7 +167,6 @@ namespace Pulumi.AliCloud.Message
 
         /// <summary>
         /// Access point type. Value:
-        /// - public: indicates a public access point. (Currently only public is supported)
         /// </summary>
         [Input("endpointType")]
         public Input<string>? EndpointType { get; set; }

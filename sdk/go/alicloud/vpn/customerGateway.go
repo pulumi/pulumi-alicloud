@@ -71,7 +71,7 @@ type CustomerGateway struct {
 
 	// Asn.
 	Asn pulumi.StringPtrOutput `pulumi:"asn"`
-	// The time when the customer gateway was created.
+	// (Int) The time when the customer gateway was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The name of the customer gateway.
 	CustomerGatewayName pulumi.StringOutput `pulumi:"customerGatewayName"`
@@ -79,10 +79,12 @@ type CustomerGateway struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The IP address of the customer gateway.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
+	// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// tag.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
@@ -124,7 +126,7 @@ func GetCustomerGateway(ctx *pulumi.Context,
 type customerGatewayState struct {
 	// Asn.
 	Asn *string `pulumi:"asn"`
-	// The time when the customer gateway was created.
+	// (Int) The time when the customer gateway was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The name of the customer gateway.
 	CustomerGatewayName *string `pulumi:"customerGatewayName"`
@@ -132,10 +134,12 @@ type customerGatewayState struct {
 	Description *string `pulumi:"description"`
 	// The IP address of the customer gateway.
 	IpAddress *string `pulumi:"ipAddress"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
 	Name *string `pulumi:"name"`
+	// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// tag.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
@@ -145,7 +149,7 @@ type customerGatewayState struct {
 type CustomerGatewayState struct {
 	// Asn.
 	Asn pulumi.StringPtrInput
-	// The time when the customer gateway was created.
+	// (Int) The time when the customer gateway was created.
 	CreateTime pulumi.IntPtrInput
 	// The name of the customer gateway.
 	CustomerGatewayName pulumi.StringPtrInput
@@ -153,10 +157,12 @@ type CustomerGatewayState struct {
 	Description pulumi.StringPtrInput
 	// The IP address of the customer gateway.
 	IpAddress pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
 	Name pulumi.StringPtrInput
+	// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+	ResourceGroupId pulumi.StringPtrInput
 	// tag.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
@@ -182,10 +188,12 @@ type customerGatewayArgs struct {
 	Description *string `pulumi:"description"`
 	// The IP address of the customer gateway.
 	IpAddress string `pulumi:"ipAddress"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
 	Name *string `pulumi:"name"`
+	// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// tag.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
@@ -202,10 +210,12 @@ type CustomerGatewayArgs struct {
 	Description pulumi.StringPtrInput
 	// The IP address of the customer gateway.
 	IpAddress pulumi.StringInput
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
 	Name pulumi.StringPtrInput
+	// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+	ResourceGroupId pulumi.StringPtrInput
 	// tag.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
@@ -304,7 +314,7 @@ func (o CustomerGatewayOutput) Asn() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CustomerGateway) pulumi.StringPtrOutput { return v.Asn }).(pulumi.StringPtrOutput)
 }
 
-// The time when the customer gateway was created.
+// (Int) The time when the customer gateway was created.
 func (o CustomerGatewayOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *CustomerGateway) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -324,11 +334,16 @@ func (o CustomerGatewayOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomerGateway) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.216.0. New field 'customer_gateway_name' instead.
+// . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.210.0. New field 'customer_gateway_name' instead.
 func (o CustomerGatewayOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomerGateway) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
+}
+
+// The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+func (o CustomerGatewayOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *CustomerGateway) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
 // tag.

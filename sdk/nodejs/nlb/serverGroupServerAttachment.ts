@@ -136,7 +136,7 @@ export class ServerGroupServerAttachment extends pulumi.CustomResource {
      */
     declare public readonly serverType: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -144,7 +144,7 @@ export class ServerGroupServerAttachment extends pulumi.CustomResource {
      */
     declare public readonly weight: pulumi.Output<number>;
     /**
-     * The zone ID of the server.
+     * (String) The zone ID of the server.
      */
     declare public /*out*/ readonly zoneId: pulumi.Output<string>;
 
@@ -234,7 +234,7 @@ export interface ServerGroupServerAttachmentState {
      */
     serverType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface ServerGroupServerAttachmentState {
      */
     weight?: pulumi.Input<number | undefined>;
     /**
-     * The zone ID of the server.
+     * (String) The zone ID of the server.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }

@@ -205,19 +205,19 @@ namespace Pulumi.AliCloud.Alb
         public Output<string> ListenerId { get; private set; } = null!;
 
         /// <summary>
-        /// Script execution location.
+        /// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
         /// </summary>
         [Output("position")]
         public Output<string> Position { get; private set; } = null!;
 
         /// <summary>
-        /// AScript script content.
+        /// The content of the AScript script to run at the specified `Position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         /// </summary>
         [Output("scriptContent")]
         public Output<string> ScriptContent { get; private set; } = null!;
 
         /// <summary>
-        /// Script status
+        /// (String) Script status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -311,13 +311,13 @@ namespace Pulumi.AliCloud.Alb
         public Input<string> ListenerId { get; set; } = null!;
 
         /// <summary>
-        /// Script execution location.
+        /// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
         /// </summary>
         [Input("position", required: true)]
         public Input<string> Position { get; set; } = null!;
 
         /// <summary>
-        /// AScript script content.
+        /// The content of the AScript script to run at the specified `Position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         /// </summary>
         [Input("scriptContent", required: true)]
         public Input<string> ScriptContent { get; set; } = null!;
@@ -373,19 +373,19 @@ namespace Pulumi.AliCloud.Alb
         public Input<string>? ListenerId { get; set; }
 
         /// <summary>
-        /// Script execution location.
+        /// Script execution location. Valid values: `RequestHead`, `RequestFoot`, `ResponseHead`.
         /// </summary>
         [Input("position")]
         public Input<string>? Position { get; set; }
 
         /// <summary>
-        /// AScript script content.
+        /// The content of the AScript script to run at the specified `Position`, in plain text. For example, `if and(match_re($uri, '^/1.txt$'), $arg_type) { rewrite(concat('/1.', $arg_type), 'break') }`.
         /// </summary>
         [Input("scriptContent")]
         public Input<string>? ScriptContent { get; set; }
 
         /// <summary>
-        /// Script status
+        /// (String) Script status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

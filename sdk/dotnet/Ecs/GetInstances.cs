@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+        /// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -188,6 +188,7 @@ namespace Pulumi.AliCloud.Ecs
 
         /// <summary>
         /// A map of tags assigned to the ECS instances. It must be in the format:
+        /// 
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -301,7 +302,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Instance status. Valid values: "Creating", "Starting", "Running", "Stopping" and "Stopped". If undefined, all statuses are considered.
+        /// Instance status. Valid values: `Disabled`, `Pending`, `Resetting`, `Running`, `Starting`, `Stopped`, `Stopping`, `Upgrading`. If undefined, all statuses are considered.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -311,6 +312,7 @@ namespace Pulumi.AliCloud.Ecs
 
         /// <summary>
         /// A map of tags assigned to the ECS instances. It must be in the format:
+        /// 
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -360,7 +362,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetInstancesResult
     {
         /// <summary>
-        /// Availability zone the instance belongs to.
+        /// (String) Availability zone the instance belongs to.
         /// </summary>
         public readonly string? AvailabilityZone;
         public readonly bool? EnableDetails;
@@ -370,45 +372,45 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Image ID the instance is using.
+        /// (String) Image ID the instance is using.
         /// </summary>
         public readonly string? ImageId;
         public readonly string? InstanceName;
         /// <summary>
-        /// A list of instances. Each element contains the following attributes:
+        /// A list of instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of instances names.
+        /// (List) A list of instances names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The Ram role name.
+        /// (String) The Ram role name.
         /// </summary>
         public readonly string? RamRoleName;
         /// <summary>
-        /// The Id of resource group.
+        /// (String) The Id of resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// Instance current status.
+        /// (String) Instance current status.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A map of tags assigned to the ECS instance.
+        /// (Map) A map of tags assigned to the ECS instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// ID of the VPC the instance belongs to.
+        /// (String) ID of the VPC the instance belongs to.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// ID of the vSwitch the instance belongs to.
+        /// (String) ID of the vSwitch the instance belongs to.
         /// </summary>
         public readonly string? VswitchId;
 

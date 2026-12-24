@@ -22,12 +22,12 @@ public final class GetInstanceClassInfosResult {
      */
     private String id;
     /**
-     * @return A list of Rds instance class codes.
+     * @return (List) A list of Rds instance class codes.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Rds available resource. Each element contains the following attributes:
+     * @return A list of Rds available resource.
      * 
      */
     private @Nullable List<GetInstanceClassInfosInfo> infos;
@@ -49,14 +49,14 @@ public final class GetInstanceClassInfosResult {
         return this.id;
     }
     /**
-     * @return A list of Rds instance class codes.
+     * @return (List) A list of Rds instance class codes.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Rds available resource. Each element contains the following attributes:
+     * @return A list of Rds available resource.
      * 
      */
     public List<GetInstanceClassInfosInfo> infos() {

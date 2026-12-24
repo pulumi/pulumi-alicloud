@@ -123,11 +123,11 @@ type ServerGroupServerAttachment struct {
 	// - `Eci`: an elastic container instance
 	// - `Ip`: an IP address
 	ServerType pulumi.StringOutput `pulumi:"serverType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the weight of a backend server is set to `0`, no requests are forwarded to the backend server.
 	Weight pulumi.IntOutput `pulumi:"weight"`
-	// The zone ID of the server.
+	// (String) The zone ID of the server.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
 
@@ -191,11 +191,11 @@ type serverGroupServerAttachmentState struct {
 	// - `Eci`: an elastic container instance
 	// - `Ip`: an IP address
 	ServerType *string `pulumi:"serverType"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the weight of a backend server is set to `0`, no requests are forwarded to the backend server.
 	Weight *int `pulumi:"weight"`
-	// The zone ID of the server.
+	// (String) The zone ID of the server.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -221,11 +221,11 @@ type ServerGroupServerAttachmentState struct {
 	// - `Eci`: an elastic container instance
 	// - `Ip`: an IP address
 	ServerType pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the weight of a backend server is set to `0`, no requests are forwarded to the backend server.
 	Weight pulumi.IntPtrInput
-	// The zone ID of the server.
+	// (String) The zone ID of the server.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -418,7 +418,7 @@ func (o ServerGroupServerAttachmentOutput) ServerType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroupServerAttachment) pulumi.StringOutput { return v.ServerType }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o ServerGroupServerAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroupServerAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -428,7 +428,7 @@ func (o ServerGroupServerAttachmentOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v *ServerGroupServerAttachment) pulumi.IntOutput { return v.Weight }).(pulumi.IntOutput)
 }
 
-// The zone ID of the server.
+// (String) The zone ID of the server.
 func (o ServerGroupServerAttachmentOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerGroupServerAttachment) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }

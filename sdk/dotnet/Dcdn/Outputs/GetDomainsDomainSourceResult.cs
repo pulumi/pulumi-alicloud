@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetDomainsDomainSourceResult
     {
         /// <summary>
-        /// The origin address.
+        /// (String) The origin address.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The status of the origin.
+        /// (String) The status of the origin.
         /// </summary>
         public readonly string Enabled;
         /// <summary>
-        /// The port number.
+        /// (Int) The port number.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The priority of the origin if multiple origins are specified.
+        /// (String) The priority of the origin if multiple origins are specified.
         /// </summary>
         public readonly string Priority;
         /// <summary>
-        /// The type of the origin. Valid values:
+        /// (String) The type of the origin. Valid values:
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The weight of the origin if multiple origins are specified.
+        /// (String) The weight of the origin if multiple origins are specified.
         /// </summary>
         public readonly string Weight;
 

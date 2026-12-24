@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available ECI scaling configuration resources.
         /// 
-        /// &gt; **NOTE:** Available since v1.294.0
+        /// &gt; **NOTE:** Available since v1.294.0.
         /// 
         /// ## Example Usage
         /// 
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available ECI scaling configuration resources.
         /// 
-        /// &gt; **NOTE:** Available since v1.294.0
+        /// &gt; **NOTE:** Available since v1.294.0.
         /// 
         /// ## Example Usage
         /// 
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available ECI scaling configuration resources.
         /// 
-        /// &gt; **NOTE:** Available since v1.294.0
+        /// &gt; **NOTE:** Available since v1.294.0.
         /// 
         /// ## Example Usage
         /// 
@@ -418,7 +418,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class GetEciScalingConfigurationsResult
     {
         /// <summary>
-        /// A list of ECI scaling configurations. Each element contains the following attributes:
+        /// A list of ECI scaling configurations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationResult> Configurations;
         /// <summary>
@@ -426,17 +426,17 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of scaling configuration IDs.
+        /// (List) A list of scaling configuration IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of scaling configuration names.
+        /// (List) A list of scaling configuration names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// ID of the scaling group.
+        /// (String) ID of the scaling group.
         /// </summary>
         public readonly string? ScalingGroupId;
 

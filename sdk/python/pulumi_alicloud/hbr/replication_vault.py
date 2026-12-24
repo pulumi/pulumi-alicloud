@@ -33,9 +33,12 @@ class ReplicationVaultArgs:
         :param pulumi.Input[_builtins.str] replication_source_vault_id: The vault ID of the source backup vault.
         :param pulumi.Input[_builtins.str] vault_name: The name of the backup vault.
         :param pulumi.Input[_builtins.str] description: The description of the backup vault.
-        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault.
+        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         :param pulumi.Input[_builtins.str] kms_key_id: Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
-        :param pulumi.Input[_builtins.str] vault_storage_class: Backup Vault Storage Class
+        :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of the backup vault. Supported values:
+               - `STANDARD`: Standard storage.
+               
+               > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         """
         pulumi.set(__self__, "replication_source_region_id", replication_source_region_id)
         pulumi.set(__self__, "replication_source_vault_id", replication_source_vault_id)
@@ -101,7 +104,7 @@ class ReplicationVaultArgs:
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption type of the backup vault.
+        The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         """
         return pulumi.get(self, "encrypt_type")
 
@@ -125,7 +128,10 @@ class ReplicationVaultArgs:
     @pulumi.getter(name="vaultStorageClass")
     def vault_storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup Vault Storage Class
+        The storage class of the backup vault. Supported values:
+        - `STANDARD`: Standard storage.
+
+        > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         """
         return pulumi.get(self, "vault_storage_class")
 
@@ -150,14 +156,17 @@ class _ReplicationVaultState:
         Input properties used for looking up and filtering ReplicationVault resources.
 
         :param pulumi.Input[_builtins.str] description: The description of the backup vault.
-        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault.
+        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         :param pulumi.Input[_builtins.str] kms_key_id: Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
-        :param pulumi.Input[_builtins.str] region_id: RegionId
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId
         :param pulumi.Input[_builtins.str] replication_source_region_id: The region ID of the source backup vault.
         :param pulumi.Input[_builtins.str] replication_source_vault_id: The vault ID of the source backup vault.
-        :param pulumi.Input[_builtins.str] status: The status of the mirror backup vault.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the mirror backup vault.
         :param pulumi.Input[_builtins.str] vault_name: The name of the backup vault.
-        :param pulumi.Input[_builtins.str] vault_storage_class: Backup Vault Storage Class
+        :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of the backup vault. Supported values:
+               - `STANDARD`: Standard storage.
+               
+               > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -194,7 +203,7 @@ class _ReplicationVaultState:
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The encryption type of the backup vault.
+        The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         """
         return pulumi.get(self, "encrypt_type")
 
@@ -218,7 +227,7 @@ class _ReplicationVaultState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RegionId
+        (String) RegionId
         """
         return pulumi.get(self, "region_id")
 
@@ -254,7 +263,7 @@ class _ReplicationVaultState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the mirror backup vault.
+        (String) The status of the mirror backup vault.
         """
         return pulumi.get(self, "status")
 
@@ -278,7 +287,10 @@ class _ReplicationVaultState:
     @pulumi.getter(name="vaultStorageClass")
     def vault_storage_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup Vault Storage Class
+        The storage class of the backup vault. Supported values:
+        - `STANDARD`: Standard storage.
+
+        > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         """
         return pulumi.get(self, "vault_storage_class")
 
@@ -350,12 +362,15 @@ class ReplicationVault(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the backup vault.
-        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault.
+        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         :param pulumi.Input[_builtins.str] kms_key_id: Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
         :param pulumi.Input[_builtins.str] replication_source_region_id: The region ID of the source backup vault.
         :param pulumi.Input[_builtins.str] replication_source_vault_id: The vault ID of the source backup vault.
         :param pulumi.Input[_builtins.str] vault_name: The name of the backup vault.
-        :param pulumi.Input[_builtins.str] vault_storage_class: Backup Vault Storage Class
+        :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of the backup vault. Supported values:
+               - `STANDARD`: Standard storage.
+               
+               > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         """
         ...
     @overload
@@ -482,14 +497,17 @@ class ReplicationVault(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the backup vault.
-        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault.
+        :param pulumi.Input[_builtins.str] encrypt_type: The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         :param pulumi.Input[_builtins.str] kms_key_id: Alibaba Cloud KMS custom Key or Alias. This parameter is required only when EncryptType = KMS.
-        :param pulumi.Input[_builtins.str] region_id: RegionId
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId
         :param pulumi.Input[_builtins.str] replication_source_region_id: The region ID of the source backup vault.
         :param pulumi.Input[_builtins.str] replication_source_vault_id: The vault ID of the source backup vault.
-        :param pulumi.Input[_builtins.str] status: The status of the mirror backup vault.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the mirror backup vault.
         :param pulumi.Input[_builtins.str] vault_name: The name of the backup vault.
-        :param pulumi.Input[_builtins.str] vault_storage_class: Backup Vault Storage Class
+        :param pulumi.Input[_builtins.str] vault_storage_class: The storage class of the backup vault. Supported values:
+               - `STANDARD`: Standard storage.
+               
+               > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -542,7 +560,7 @@ class ReplicationVault(pulumi.CustomResource):
     @pulumi.getter(name="encryptType")
     def encrypt_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The encryption type of the backup vault.
+        The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
         """
         return pulumi.get(self, "encrypt_type")
 
@@ -558,7 +576,7 @@ class ReplicationVault(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        RegionId
+        (String) RegionId
         """
         return pulumi.get(self, "region_id")
 
@@ -582,7 +600,7 @@ class ReplicationVault(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the mirror backup vault.
+        (String) The status of the mirror backup vault.
         """
         return pulumi.get(self, "status")
 
@@ -598,7 +616,10 @@ class ReplicationVault(pulumi.CustomResource):
     @pulumi.getter(name="vaultStorageClass")
     def vault_storage_class(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup Vault Storage Class
+        The storage class of the backup vault. Supported values:
+        - `STANDARD`: Standard storage.
+
+        > **NOTE:** The API description states that `STANDARD` is the only supported storage class.
         """
         return pulumi.get(self, "vault_storage_class")
 

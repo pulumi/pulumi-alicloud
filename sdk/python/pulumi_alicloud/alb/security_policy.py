@@ -30,7 +30,7 @@ class SecurityPolicyArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ciphers: The supported cipher suites, which are determined by the TLS protocol version.The specified cipher suites must be supported by at least one TLS protocol version that you select.
         :param pulumi.Input[_builtins.str] security_policy_name: The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -73,7 +73,7 @@ class SecurityPolicyArgs:
     @pulumi.getter(name="tlsVersions")
     def tls_versions(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         """
         return pulumi.get(self, "tls_versions")
 
@@ -135,9 +135,9 @@ class _SecurityPolicyState:
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_policy_name: The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         """
         if ciphers is not None:
             pulumi.set(__self__, "ciphers", ciphers)
@@ -206,7 +206,7 @@ class _SecurityPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -230,7 +230,7 @@ class _SecurityPolicyState:
     @pulumi.getter(name="tlsVersions")
     def tls_versions(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         """
         return pulumi.get(self, "tls_versions")
 
@@ -294,7 +294,7 @@ class SecurityPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_policy_name: The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         """
         ...
     @overload
@@ -408,9 +408,9 @@ class SecurityPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] security_policy_name: The name of the resource. The name must be 2 to 128 characters in length and must start with a letter. It can contain digits, periods (.), underscores (_), and hyphens (-).
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -481,7 +481,7 @@ class SecurityPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -497,7 +497,7 @@ class SecurityPolicy(pulumi.CustomResource):
     @pulumi.getter(name="tlsVersions")
     def tls_versions(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The TLS protocol versions that are supported. Valid values: TLSv1.0, TLSv1.1, TLSv1.2 and TLSv1.3.
+        The TLS protocol versions that are supported. Valid values: `TLSv1.0`, `TLSv1.1`, `TLSv1.2` and `TLSv1.3`.
         """
         return pulumi.get(self, "tls_versions")
 

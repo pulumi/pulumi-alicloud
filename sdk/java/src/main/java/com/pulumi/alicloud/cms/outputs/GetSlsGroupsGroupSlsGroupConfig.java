@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetSlsGroupsGroupSlsGroupConfig {
     /**
-     * @return The name of the Log Store.
+     * @return (String) The name of the Log Store.
      * 
      */
     private String slsLogstore;
     /**
-     * @return The name of the Project.
+     * @return (String) The name of the Project.
      * 
      */
     private String slsProject;
     /**
-     * @return The Sls Region.
+     * @return (String) The Sls Region.
      * 
      */
     private String slsRegion;
     /**
-     * @return The ID of the Sls User.
+     * @return (String) The ID of the Sls User.
      * 
      */
     private String slsUserId;
 
     private GetSlsGroupsGroupSlsGroupConfig() {}
     /**
-     * @return The name of the Log Store.
+     * @return (String) The name of the Log Store.
      * 
      */
     public String slsLogstore() {
         return this.slsLogstore;
     }
     /**
-     * @return The name of the Project.
+     * @return (String) The name of the Project.
      * 
      */
     public String slsProject() {
         return this.slsProject;
     }
     /**
-     * @return The Sls Region.
+     * @return (String) The Sls Region.
      * 
      */
     public String slsRegion() {
         return this.slsRegion;
     }
     /**
-     * @return The ID of the Sls User.
+     * @return (String) The ID of the Sls User.
      * 
      */
     public String slsUserId() {

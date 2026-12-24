@@ -99,14 +99,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/vswitchCidrReservation:VswitchCidrReservation")
 public class VswitchCidrReservation extends com.pulumi.resources.CustomResource {
     /**
-     * Reserved network segment CIdrBlock.
+     * Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      * 
      */
     @Export(name="cidrReservationCidr", refs={String.class}, tree="[0]")
     private Output<String> cidrReservationCidr;
 
     /**
-     * @return Reserved network segment CIdrBlock.
+     * @return Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      * 
      */
     public Output<String> cidrReservationCidr() {
@@ -141,28 +141,28 @@ public class VswitchCidrReservation extends com.pulumi.resources.CustomResource 
         return Codegen.optional(this.cidrReservationMask);
     }
     /**
-     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      * 
      */
     @Export(name="cidrReservationType", refs={String.class}, tree="[0]")
     private Output<String> cidrReservationType;
 
     /**
-     * @return Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * @return Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      * 
      */
     public Output<String> cidrReservationType() {
         return this.cidrReservationType;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -183,42 +183,42 @@ public class VswitchCidrReservation extends com.pulumi.resources.CustomResource 
         return this.ipVersion;
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The id of the vpc instance to which the reserved CIDR block belongs.
+     * (String) The id of the vpc instance to which the reserved CIDR block belongs.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
     private Output<String> vpcId;
 
     /**
-     * @return The id of the vpc instance to which the reserved CIDR block belongs.
+     * @return (String) The id of the vpc instance to which the reserved CIDR block belongs.
      * 
      */
     public Output<String> vpcId() {
         return this.vpcId;
     }
     /**
-     * The resource attribute field of the resource ID.
+     * (String) The resource attribute field of the resource ID.
      * 
      */
     @Export(name="vswitchCidrReservationId", refs={String.class}, tree="[0]")
     private Output<String> vswitchCidrReservationId;
 
     /**
-     * @return The resource attribute field of the resource ID.
+     * @return (String) The resource attribute field of the resource ID.
      * 
      */
     public Output<String> vswitchCidrReservationId() {

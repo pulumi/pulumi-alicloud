@@ -77,14 +77,14 @@ public final class ShardingAuditFilterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The region ID of the sharding cluster instance.
+     * (String) The region ID of the sharding cluster instance.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the sharding cluster instance.
+     * @return (String) The region ID of the sharding cluster instance.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -256,7 +256,7 @@ public final class ShardingAuditFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param regionId The region ID of the sharding cluster instance.
+         * @param regionId (String) The region ID of the sharding cluster instance.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class ShardingAuditFilterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param regionId The region ID of the sharding cluster instance.
+         * @param regionId (String) The region ID of the sharding cluster instance.
          * 
          * @return builder
          * 

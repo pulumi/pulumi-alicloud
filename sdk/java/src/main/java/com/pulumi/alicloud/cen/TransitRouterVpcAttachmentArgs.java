@@ -126,14 +126,14 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
     }
 
     /**
-     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+     * The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+     * @return The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -160,7 +160,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+     * Whether to enabled route table association.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
      * 
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      * 
@@ -170,7 +172,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
     private @Nullable Output<Boolean> routeTableAssociationEnabled;
 
     /**
-     * @return Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+     * @return Whether to enabled route table association.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
      * 
      * @deprecated Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead.
      * 
@@ -181,7 +185,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+     * Whether to enabled route table propagation.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
      * 
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      * 
@@ -191,7 +197,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
     private @Nullable Output<Boolean> routeTablePropagationEnabled;
 
     /**
-     * @return Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+     * @return Whether to enabled route table propagation.
+     * 
+     * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
      * 
      * @deprecated Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead.
      * 
@@ -218,7 +226,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
     /**
      * The description of the VPC connection.
-     * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+     * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      * 
      */
     @Import(name="transitRouterAttachmentDescription")
@@ -226,7 +234,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
     /**
      * @return The description of the VPC connection.
-     * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+     * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
      * 
      */
     public Optional<Output<String>> transitRouterAttachmentDescription() {
@@ -234,7 +242,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
+     * Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
      * 
@@ -244,7 +252,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
     private @Nullable Output<String> transitRouterAttachmentName;
 
     /**
-     * @return Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
+     * @return Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
      * 
@@ -271,7 +279,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
     /**
      * The name of the VPC connection.
-     * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
+     * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
      * 
      */
     @Import(name="transitRouterVpcAttachmentName")
@@ -279,7 +287,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
     /**
      * @return The name of the VPC connection.
-     * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
+     * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
      * 
      */
     public Optional<Output<String>> transitRouterVpcAttachmentName() {
@@ -529,7 +537,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param paymentType The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+         * @param paymentType The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -540,7 +548,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param paymentType The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+         * @param paymentType The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -575,7 +583,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param routeTableAssociationEnabled Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+         * @param routeTableAssociationEnabled Whether to enabled route table association.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
          * 
          * @return builder
          * 
@@ -589,7 +599,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param routeTableAssociationEnabled Whether to enabled route table association. **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
+         * @param routeTableAssociationEnabled Whether to enabled route table association.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTableAssociationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association.&#34;
          * 
          * @return builder
          * 
@@ -602,7 +614,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param routeTablePropagationEnabled Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+         * @param routeTablePropagationEnabled Whether to enabled route table propagation.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
          * 
          * @return builder
          * 
@@ -616,7 +630,9 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param routeTablePropagationEnabled Whether to enabled route table propagation. **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
+         * @param routeTablePropagationEnabled Whether to enabled route table propagation.
+         * 
+         * &gt; **NOTE:** &#34;Field `routeTablePropagationEnabled` has been deprecated from provider version 1.192.0. Please use the resource `alicloud.cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation.&#34;
          * 
          * @return builder
          * 
@@ -651,7 +667,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
         /**
          * @param transitRouterAttachmentDescription The description of the VPC connection.
-         * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+         * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -663,7 +679,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
         /**
          * @param transitRouterAttachmentDescription The description of the VPC connection.
-         * The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+         * The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
          * 
          * @return builder
          * 
@@ -673,7 +689,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param transitRouterAttachmentName Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
+         * @param transitRouterAttachmentName Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
          * 
          * @return builder
          * 
@@ -687,7 +703,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param transitRouterAttachmentName Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.230.1. New field &#39;transit_router_vpc_attachment_name&#39; instead.
+         * @param transitRouterAttachmentName Field `transitRouterAttachmentName` has been deprecated from provider version 1.230.1. New field `transitRouterVpcAttachmentName` instead.
          * 
          * @return builder
          * 
@@ -722,7 +738,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
         /**
          * @param transitRouterVpcAttachmentName The name of the VPC connection.
-         * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
+         * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
          * 
          * @return builder
          * 
@@ -734,7 +750,7 @@ public final class TransitRouterVpcAttachmentArgs extends com.pulumi.resources.R
 
         /**
          * @param transitRouterVpcAttachmentName The name of the VPC connection.
-         * The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
+         * The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (&#92;_), and hyphens (-). It must start with a letter.
          * 
          * @return builder
          * 

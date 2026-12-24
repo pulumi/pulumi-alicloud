@@ -39,14 +39,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+     * The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
      * 
      */
     @Import(name="healthCheckCodes")
     private @Nullable Output<List<String>> healthCheckCodes;
 
     /**
-     * @return The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+     * @return The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
      * 
      */
     public Optional<Output<List<String>>> healthCheckCodes() {
@@ -54,14 +54,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+     * The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
      * 
      */
     @Import(name="healthCheckConnectPort")
     private @Nullable Output<Integer> healthCheckConnectPort;
 
     /**
-     * @return The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+     * @return The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
      * 
      */
     public Optional<Output<Integer>> healthCheckConnectPort() {
@@ -69,14 +69,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+     * The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
      * 
      */
     @Import(name="healthCheckHost")
     private @Nullable Output<String> healthCheckHost;
 
     /**
-     * @return The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+     * @return The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
      * 
      */
     public Optional<Output<String>> healthCheckHost() {
@@ -84,14 +84,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+     * The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
      * 
      */
     @Import(name="healthCheckHttpVersion")
     private @Nullable Output<String> healthCheckHttpVersion;
 
     /**
-     * @return The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+     * @return The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
      * 
      */
     public Optional<Output<String>> healthCheckHttpVersion() {
@@ -99,14 +99,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+     * The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
      * 
      */
     @Import(name="healthCheckInterval")
     private @Nullable Output<Integer> healthCheckInterval;
 
     /**
-     * @return The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+     * @return The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
      * 
      */
     public Optional<Output<Integer>> healthCheckInterval() {
@@ -114,14 +114,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+     * The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
      * 
      */
     @Import(name="healthCheckMethod")
     private @Nullable Output<String> healthCheckMethod;
 
     /**
-     * @return The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+     * @return The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
      * 
      */
     public Optional<Output<String>> healthCheckMethod() {
@@ -129,14 +129,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] {@literal @} $ ^ : &#39; , +. The URL must start with a forward slash (/).
+     * The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] {@literal @} $ ^ : &#39; , +`. The URL must start with a forward slash (/).
      * 
      */
     @Import(name="healthCheckPath")
     private @Nullable Output<String> healthCheckPath;
 
     /**
-     * @return The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] {@literal @} $ ^ : &#39; , +. The URL must start with a forward slash (/).
+     * @return The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] {@literal @} $ ^ : &#39; , +`. The URL must start with a forward slash (/).
      * 
      */
     public Optional<Output<String>> healthCheckPath() {
@@ -144,7 +144,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The protocol used for the health check. Value:
+     * The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
      * HTTP (default): Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy.
      * HTTPS: Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
      * TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -155,7 +155,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     private @Nullable Output<String> healthCheckProtocol;
 
     /**
-     * @return The protocol used for the health check. Value:
+     * @return The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
      * HTTP (default): Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy.
      * HTTPS: Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
      * TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -182,14 +182,14 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+     * The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
      * 
      */
     @Import(name="healthCheckTimeout")
     private @Nullable Output<Integer> healthCheckTimeout;
 
     /**
-     * @return The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+     * @return The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
      * 
      */
     public Optional<Output<Integer>> healthCheckTimeout() {
@@ -320,7 +320,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckCodes The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+         * @param healthCheckCodes The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckCodes The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+         * @param healthCheckCodes The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckCodes The HTTP code of the health check. The default value is http_2xx. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: http_2xx, http_3xx, http_4xx, or http_5xx.
+         * @param healthCheckCodes The HTTP code of the health check. The default value is `http2xx`. The normal HTTP code for health check. Separate multiple codes with commas (,). Valid values: `http2xx`, `http3xx`, `http4xx`, or `http5xx`.
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckConnectPort The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+         * @param healthCheckConnectPort The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckConnectPort The number of the port that is used for health checks.  Valid values: 0 to 65535.  Default value: 0. This value indicates that the backend server is used for health checks.
+         * @param healthCheckConnectPort The number of the port that is used for health checks.  Valid values: `0` to `65535`.  Default value: `0`. This value indicates that the backend server is used for health checks.
          * 
          * @return builder
          * 
@@ -372,7 +372,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckHost The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+         * @param healthCheckHost The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckHost The domain name that is used for health checks. Valid values:  $SERVER_IP (default value): The private IP addresses of backend servers. If the $_ip parameter is set or the HealthCheckHost parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks.  domain: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.),and hyphens (-).
+         * @param healthCheckHost The domain name that is used for health checks. Valid values: `$SERVER_IP` (the default): The private IP addresses of backend servers. If the `$_ip` parameter is set or the `HealthCheckHost` parameter is not set, SLB uses the private IP addresses of backend servers as the domain names for health checks. `domain`: The domain name must be 1 to 80 characters in length, and can contain only letters, digits, periods (.) and hyphens (-).
          * 
          * @return builder
          * 
@@ -393,7 +393,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckHttpVersion The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+         * @param healthCheckHttpVersion The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
          * 
          * @return builder
          * 
@@ -404,7 +404,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckHttpVersion The version of the HTTP protocol.  Valid values: HTTP 1.0 and HTTP 1.1.  Default value: HTTP 1.1.
+         * @param healthCheckHttpVersion The version of the HTTP protocol.  Valid values: `HTTP1.0`, `HTTP1.1`.  Default value: `HTTP` 1.1.
          * 
          * @return builder
          * 
@@ -414,7 +414,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckInterval The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+         * @param healthCheckInterval The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
          * 
          * @return builder
          * 
@@ -425,7 +425,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckInterval The time interval between two consecutive health checks.  Valid values: 1 to 50. Unit: seconds.  Default value: 2.
+         * @param healthCheckInterval The time interval between two consecutive health checks.  Valid values: `1` to `50`. Unit: seconds.  Default value: `2`.
          * 
          * @return builder
          * 
@@ -435,7 +435,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckMethod The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+         * @param healthCheckMethod The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
          * 
          * @return builder
          * 
@@ -446,7 +446,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckMethod The health check method.  Valid values: GET and HEAD.  Default value: HEAD.
+         * @param healthCheckMethod The health check method.  Valid values: `GET` and `HEAD`.  Default value: `HEAD`.
          * 
          * @return builder
          * 
@@ -456,7 +456,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckPath The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] {@literal @} $ ^ : &#39; , +. The URL must start with a forward slash (/).
+         * @param healthCheckPath The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] {@literal @} $ ^ : &#39; , +`. The URL must start with a forward slash (/).
          * 
          * @return builder
          * 
@@ -467,7 +467,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckPath The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: _ ; ~ ! ( )* [ ] {@literal @} $ ^ : &#39; , +. The URL must start with a forward slash (/).
+         * @param healthCheckPath The URL that is used for health checks.  The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&amp;). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] {@literal @} $ ^ : &#39; , +`. The URL must start with a forward slash (/).
          * 
          * @return builder
          * 
@@ -477,7 +477,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckProtocol The protocol used for the health check. Value:
+         * @param healthCheckProtocol The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
          * HTTP (default): Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy.
          * HTTPS: Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
          * TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -492,7 +492,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckProtocol The protocol used for the health check. Value:
+         * @param healthCheckProtocol The protocol used for the health check. Value: Valid values: `HTTP`, `TCP`, `gRPC`, `HTTPS`.
          * HTTP (default): Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy.
          * HTTPS: Sends a HEAD or GET request to simulate the browser&#39;s access behavior to check whether the server application is healthy. (Data encryption is more secure than HTTP.)
          * TCP: Sends a SYN handshake packet to check whether the server port is alive.
@@ -527,7 +527,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckTimeout The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+         * @param healthCheckTimeout The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
          * 
          * @return builder
          * 
@@ -538,7 +538,7 @@ public final class HealthCheckTemplateState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param healthCheckTimeout The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: 1 to 300. Unit: seconds.  Default value: 5.
+         * @param healthCheckTimeout The timeout period of a health check response. If the backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the health check fails.  Valid values: `1` to `300`. Unit: seconds.  Default value: `5`.
          * 
          * @return builder
          * 

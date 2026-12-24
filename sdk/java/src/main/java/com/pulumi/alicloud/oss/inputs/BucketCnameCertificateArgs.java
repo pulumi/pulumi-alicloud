@@ -46,14 +46,14 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Certificate creation time
+     * (String) Certificate creation time
      * 
      */
     @Import(name="creationDate")
     private @Nullable Output<String> creationDate;
 
     /**
-     * @return Certificate creation time
+     * @return (String) Certificate creation time
      * 
      */
     public Optional<Output<String>> creationDate() {
@@ -61,14 +61,14 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Certificate Fingerprint
+     * (String) Certificate Fingerprint
      * 
      */
     @Import(name="fingerprint")
     private @Nullable Output<String> fingerprint;
 
     /**
-     * @return Certificate Fingerprint
+     * @return (String) Certificate Fingerprint
      * 
      */
     public Optional<Output<String>> fingerprint() {
@@ -91,14 +91,14 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Cname status
+     * (String) Certificate Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Cname status
+     * @return (String) Certificate Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -106,14 +106,14 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Certificate Type
+     * (String) Certificate Type
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Certificate Type
+     * @return (String) Certificate Type
      * 
      */
     public Optional<Output<String>> type() {
@@ -121,14 +121,14 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Certificate validity period end time
+     * (String) Certificate validity period end time
      * 
      */
     @Import(name="validEndDate")
     private @Nullable Output<String> validEndDate;
 
     /**
-     * @return Certificate validity period end time
+     * @return (String) Certificate validity period end time
      * 
      */
     public Optional<Output<String>> validEndDate() {
@@ -136,14 +136,14 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Certificate validity period start time
+     * (String) Certificate validity period start time
      * 
      */
     @Import(name="validStartDate")
     private @Nullable Output<String> validStartDate;
 
     /**
-     * @return Certificate validity period start time
+     * @return (String) Certificate validity period start time
      * 
      */
     public Optional<Output<String>> validStartDate() {
@@ -225,7 +225,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param creationDate Certificate creation time
+         * @param creationDate (String) Certificate creation time
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param creationDate Certificate creation time
+         * @param creationDate (String) Certificate creation time
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param fingerprint Certificate Fingerprint
+         * @param fingerprint (String) Certificate Fingerprint
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param fingerprint Certificate Fingerprint
+         * @param fingerprint (String) Certificate Fingerprint
          * 
          * @return builder
          * 
@@ -288,7 +288,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status Cname status
+         * @param status (String) Certificate Status
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status Cname status
+         * @param status (String) Certificate Status
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type Certificate Type
+         * @param type (String) Certificate Type
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type Certificate Type
+         * @param type (String) Certificate Type
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param validEndDate Certificate validity period end time
+         * @param validEndDate (String) Certificate validity period end time
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param validEndDate Certificate validity period end time
+         * @param validEndDate (String) Certificate validity period end time
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param validStartDate Certificate validity period start time
+         * @param validStartDate (String) Certificate validity period start time
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class BucketCnameCertificateArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param validStartDate Certificate validity period start time
+         * @param validStartDate (String) Certificate validity period start time
          * 
          * @return builder
          * 

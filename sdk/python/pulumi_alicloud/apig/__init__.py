@@ -7,23 +7,31 @@ from .. import _utilities
 import typing
 # Export this package's modules as members:
 from .ai_model_provider import *
+from .consumer_group import *
 from .domain import *
 from .environment import *
 from .gateway import *
 from .get_ai_model_providers import *
+from .get_consumer_groups import *
 from .get_domains import *
 from .get_gateways import *
+from .get_operations import *
+from .get_plugin_attachments import *
 from .get_plugin_classes import *
 from .get_plugins import *
 from .get_policies import *
+from .get_policy_attachments import *
 from .get_routes import *
 from .get_secrets import *
 from .get_services import *
 from .get_sources import *
 from .http_api import *
+from .operation import *
 from .plugin import *
+from .plugin_attachment import *
 from .plugin_class import *
 from .policy import *
+from .policy_attachment import *
 from .route import *
 from .secret import *
 from .service import *

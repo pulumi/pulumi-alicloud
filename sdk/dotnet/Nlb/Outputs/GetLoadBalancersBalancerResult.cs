@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Nlb.Outputs
     public sealed class GetLoadBalancersBalancerResult
     {
         /// <summary>
-        /// The IP version.
+        /// The IP version. Valid values: `Ipv4`, `DualStack`.
         /// </summary>
         public readonly string AddressIpVersion;
         /// <summary>
-        /// The type of IPv4 address used by the NLB instance.
+        /// The type of IPv4 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
         /// </summary>
         public readonly string AddressType;
         /// <summary>
-        /// The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
+        /// (String) The ID of the EIP bandwidth plan that is associated with the NLB instance if the NLB instance uses a public IP address.
         /// </summary>
         public readonly string BandwidthPackageId;
         /// <summary>
-        /// The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
+        /// (String) The time when the resource was created. The time is displayed in UTC in `yyyy-MM-ddTHH:mm:ssZ` format.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Indicates whether cross-zone load balancing is enabled for the NLB instance.
+        /// (Bool) Indicates whether cross-zone load balancing is enabled for the NLB instance.
         /// </summary>
         public readonly bool CrossZoneEnabled;
         /// <summary>
@@ -38,27 +38,27 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly string DnsName;
         /// <summary>
-        /// The ID of the NLB instance.
+        /// (String) The ID of the NLB instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type of IPv6 address used by the NLB instance.
+        /// The type of IPv6 address used by the NLB instance. Valid values: `Internet`, `Intranet`.
         /// </summary>
         public readonly string Ipv6AddressType;
         /// <summary>
-        /// The business status of the NLB instance.
+        /// The business status of the NLB instance. Valid values: `Abnormal`, `Normal`.
         /// </summary>
         public readonly string LoadBalancerBusinessStatus;
         /// <summary>
-        /// The ID of the NLB instance.
+        /// (String) The ID of the NLB instance.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// The name of the NLB instance.
+        /// (String) The name of the NLB instance.
         /// </summary>
         public readonly string LoadBalancerName;
         /// <summary>
-        /// The type of the SLB instance. Only Network is supported, which indicates NLB.
+        /// (String) The type of the SLB instance. Only Network is supported, which indicates NLB.
         /// </summary>
         public readonly string LoadBalancerType;
         /// <summary>
@@ -70,19 +70,19 @@ namespace Pulumi.AliCloud.Nlb.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The security group to which the NLB instance belongs.
+        /// (List) The security group to which the NLB instance belongs.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// The status of the NLB instance.
+        /// The status of the NLB instance. Valid values: `Inactive`, `Active`, `Provisioning`, `Configuring`, `Deleting`, `Deleted`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The tag of the resource.
+        /// A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The ID of the VPC where the NLB instance is deployed.
+        /// (String) The ID of the VPC where the NLB instance is deployed.
         /// </summary>
         public readonly string VpcId;
         /// <summary>

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAutoSnapshotPoliciesPolicyTargetTag {
     /**
-     * @return The key of the target tag.
+     * @return (String) The key of the target tag.
      * 
      */
     private String tagKey;
     /**
-     * @return The value of the target tag.
+     * @return (String) The value of the target tag.
      * 
      */
     private String tagValue;
 
     private GetAutoSnapshotPoliciesPolicyTargetTag() {}
     /**
-     * @return The key of the target tag.
+     * @return (String) The key of the target tag.
      * 
      */
     public String tagKey() {
         return this.tagKey;
     }
     /**
-     * @return The value of the target tag.
+     * @return (String) The value of the target tag.
      * 
      */
     public String tagValue() {

@@ -122,14 +122,14 @@ public class OriginCaCertificate extends com.pulumi.resources.CustomResource {
         return this.certificate;
     }
     /**
-     * Creation time.
+     * (String) Creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time.
+     * @return (String) Creation time.
      * 
      */
     public Output<String> createTime() {
@@ -150,14 +150,14 @@ public class OriginCaCertificate extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * OriginCaCertificate Id
+     * (String) OriginCaCertificate Id
      * 
      */
     @Export(name="originCaCertificateId", refs={String.class}, tree="[0]")
     private Output<String> originCaCertificateId;
 
     /**
-     * @return OriginCaCertificate Id
+     * @return (String) OriginCaCertificate Id
      * 
      */
     public Output<String> originCaCertificateId() {
@@ -178,14 +178,14 @@ public class OriginCaCertificate extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * Certificate status.
+     * (String) Certificate status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Certificate status.
+     * @return (String) Certificate status.
      * 
      */
     public Output<String> status() {

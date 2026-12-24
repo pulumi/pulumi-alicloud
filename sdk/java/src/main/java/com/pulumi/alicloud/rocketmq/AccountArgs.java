@@ -62,6 +62,21 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+     * 
+     */
+    @Import(name="remark")
+    private @Nullable Output<String> remark;
+
+    /**
+     * @return The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+     * 
+     */
+    public Optional<Output<String>> remark() {
+        return Optional.ofNullable(this.remark);
+    }
+
+    /**
      * The username of the account.
      * 
      */
@@ -82,6 +97,7 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
         this.accountStatus = $.accountStatus;
         this.instanceId = $.instanceId;
         this.password = $.password;
+        this.remark = $.remark;
         this.username = $.username;
     }
 
@@ -164,6 +180,27 @@ public final class AccountArgs extends com.pulumi.resources.ResourceArgs {
          */
         public Builder password(String password) {
             return password(Output.of(password));
+        }
+
+        /**
+         * @param remark The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder remark(@Nullable Output<String> remark) {
+            $.remark = remark;
+            return this;
+        }
+
+        /**
+         * @param remark The remark of the account. The length must be between 1 and 256 characters; an empty string is rejected during validation. When this argument is omitted or removed from the configuration, the existing remark on the server is retained and is not cleared.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder remark(String remark) {
+            return remark(Output.of(remark));
         }
 
         /**

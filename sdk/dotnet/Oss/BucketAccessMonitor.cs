@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+        /// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+        /// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable access tracking for the bucket. Valid values: Enabled: enables access tracking. Disabled: disables access tracking.
+        /// Specifies whether to enable access tracking for the bucket. Valid values: `Enabled`: enables access tracking. Disabled: disables access tracking.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

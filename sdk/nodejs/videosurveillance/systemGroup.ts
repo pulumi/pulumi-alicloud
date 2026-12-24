@@ -7,9 +7,9 @@ import * as utilities from "../utilities";
 /**
  * Provides a Video Surveillance System Group resource.
  *
- * For information about Video Surveillance System Group and how to use it, see [What is Group](https://help.aliyun.com/product/108765.html).
+ * For information about Video Surveillance System Group and how to use it, see [What is Group](https://www.alibabacloud.com/help/product/108765.html).
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0.
  *
  * ## Example Usage
  *
@@ -82,23 +82,23 @@ export class SystemGroup extends pulumi.CustomResource {
      */
     declare public readonly callback: pulumi.Output<string | undefined>;
     /**
-     * The capture image.
+     * (Int) The capture image.
      */
     declare public /*out*/ readonly captureImage: pulumi.Output<number>;
     /**
-     * The capture interval.
+     * (Int) The capture interval.
      */
     declare public /*out*/ readonly captureInterval: pulumi.Output<number>;
     /**
-     * The capture oss bucket.
+     * (String) The capture oss bucket.
      */
     declare public /*out*/ readonly captureOssBucket: pulumi.Output<string>;
     /**
-     * The capture oss path.
+     * (String) The capture oss path.
      */
     declare public /*out*/ readonly captureOssPath: pulumi.Output<string>;
     /**
-     * The capture video.
+     * (Int) The capture video.
      */
     declare public /*out*/ readonly captureVideo: pulumi.Output<number>;
     /**
@@ -118,7 +118,7 @@ export class SystemGroup extends pulumi.CustomResource {
      */
     declare public readonly inProtocol: pulumi.Output<string>;
     /**
-     * Whether to enable on-demand streaming. Default value:`false`.
+     * (Bool) Whether to enable on-demand streaming. Default value: `false`.
      */
     declare public /*out*/ readonly lazyPull: pulumi.Output<boolean>;
     /**
@@ -134,7 +134,7 @@ export class SystemGroup extends pulumi.CustomResource {
      */
     declare public readonly pushDomain: pulumi.Output<string>;
     /**
-     * Whether to open Group. Valid values: `on`,`off`.
+     * (Bool) Whether to open Group. Valid values: `on`,`off`.
      */
     declare public /*out*/ readonly status: pulumi.Output<boolean>;
 
@@ -213,23 +213,23 @@ export interface SystemGroupState {
      */
     callback?: pulumi.Input<string | undefined>;
     /**
-     * The capture image.
+     * (Int) The capture image.
      */
     captureImage?: pulumi.Input<number | undefined>;
     /**
-     * The capture interval.
+     * (Int) The capture interval.
      */
     captureInterval?: pulumi.Input<number | undefined>;
     /**
-     * The capture oss bucket.
+     * (String) The capture oss bucket.
      */
     captureOssBucket?: pulumi.Input<string | undefined>;
     /**
-     * The capture oss path.
+     * (String) The capture oss path.
      */
     captureOssPath?: pulumi.Input<string | undefined>;
     /**
-     * The capture video.
+     * (Int) The capture video.
      */
     captureVideo?: pulumi.Input<number | undefined>;
     /**
@@ -249,7 +249,7 @@ export interface SystemGroupState {
      */
     inProtocol?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable on-demand streaming. Default value:`false`.
+     * (Bool) Whether to enable on-demand streaming. Default value: `false`.
      */
     lazyPull?: pulumi.Input<boolean | undefined>;
     /**
@@ -265,7 +265,7 @@ export interface SystemGroupState {
      */
     pushDomain?: pulumi.Input<string | undefined>;
     /**
-     * Whether to open Group. Valid values: `on`,`off`.
+     * (Bool) Whether to open Group. Valid values: `on`,`off`.
      */
     status?: pulumi.Input<boolean | undefined>;
 }

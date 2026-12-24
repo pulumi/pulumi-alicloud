@@ -96,10 +96,10 @@ import (
 //				return err
 //			}
 //			_, err = gpdb.NewDbExtension(ctx, "default", &gpdb.DbExtensionArgs{
-//				ExtensionName:      pulumi.String("uuid-ossp"),
-//				DbInstanceId:       defaultqsmpIy.ID(),
-//				DatabaseName:       defaultPPmRVa.DatabaseName,
-//				IsLaexampleVersion: true,
+//				ExtensionName:   pulumi.String("uuid-ossp"),
+//				DbInstanceId:    defaultqsmpIy.ID(),
+//				DatabaseName:    defaultPPmRVa.DatabaseName,
+//				IsLatestVersion: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -122,7 +122,7 @@ import (
 type DbExtension struct {
 	pulumi.CustomResourceState
 
-	// Plug-in current version.
+	// (String) Plug-in current version.
 	CurrentVersion pulumi.StringOutput `pulumi:"currentVersion"`
 	// The name of the database.
 	DatabaseName pulumi.StringOutput `pulumi:"databaseName"`
@@ -130,19 +130,19 @@ type DbExtension struct {
 	//
 	// > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// Plug-in description.
+	// (String) Plug-in description.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// Plug-in id.
+	// (String) Plug-in id.
 	ExtensionId pulumi.StringOutput `pulumi:"extensionId"`
 	// The name of the extension to install. Each resource manages exactly one extension; multiple extension names are not supported.
 	ExtensionName pulumi.StringOutput `pulumi:"extensionName"`
-	// Whether the instance needs to be restarted for installation.
+	// (Bool) Whether the instance needs to be restarted for installation.
 	IsInstallNeedRestart pulumi.BoolOutput `pulumi:"isInstallNeedRestart"`
 	// Whether the extension is at its latest version. Setting it to true calls UpgradeExtensions to upgrade the extension to the latest version. Leaving it unset or setting it to false triggers no upgrade and does not downgrade the extension. On read, this field is refreshed with the actual value returned by the server.
 	IsLatestVersion pulumi.BoolOutput `pulumi:"isLatestVersion"`
-	// Plug-in latest version.
+	// (String) Plug-in latest version.
 	LatestVersion pulumi.StringOutput `pulumi:"latestVersion"`
-	// The status of the extension.
+	// (String) The status of the extension.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -185,7 +185,7 @@ func GetDbExtension(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DbExtension resources.
 type dbExtensionState struct {
-	// Plug-in current version.
+	// (String) Plug-in current version.
 	CurrentVersion *string `pulumi:"currentVersion"`
 	// The name of the database.
 	DatabaseName *string `pulumi:"databaseName"`
@@ -193,24 +193,24 @@ type dbExtensionState struct {
 	//
 	// > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// Plug-in description.
+	// (String) Plug-in description.
 	Description *string `pulumi:"description"`
-	// Plug-in id.
+	// (String) Plug-in id.
 	ExtensionId *string `pulumi:"extensionId"`
 	// The name of the extension to install. Each resource manages exactly one extension; multiple extension names are not supported.
 	ExtensionName *string `pulumi:"extensionName"`
-	// Whether the instance needs to be restarted for installation.
+	// (Bool) Whether the instance needs to be restarted for installation.
 	IsInstallNeedRestart *bool `pulumi:"isInstallNeedRestart"`
 	// Whether the extension is at its latest version. Setting it to true calls UpgradeExtensions to upgrade the extension to the latest version. Leaving it unset or setting it to false triggers no upgrade and does not downgrade the extension. On read, this field is refreshed with the actual value returned by the server.
 	IsLatestVersion *bool `pulumi:"isLatestVersion"`
-	// Plug-in latest version.
+	// (String) Plug-in latest version.
 	LatestVersion *string `pulumi:"latestVersion"`
-	// The status of the extension.
+	// (String) The status of the extension.
 	Status *string `pulumi:"status"`
 }
 
 type DbExtensionState struct {
-	// Plug-in current version.
+	// (String) Plug-in current version.
 	CurrentVersion pulumi.StringPtrInput
 	// The name of the database.
 	DatabaseName pulumi.StringPtrInput
@@ -218,19 +218,19 @@ type DbExtensionState struct {
 	//
 	// > **NOTE:**   You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query the information about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
 	DbInstanceId pulumi.StringPtrInput
-	// Plug-in description.
+	// (String) Plug-in description.
 	Description pulumi.StringPtrInput
-	// Plug-in id.
+	// (String) Plug-in id.
 	ExtensionId pulumi.StringPtrInput
 	// The name of the extension to install. Each resource manages exactly one extension; multiple extension names are not supported.
 	ExtensionName pulumi.StringPtrInput
-	// Whether the instance needs to be restarted for installation.
+	// (Bool) Whether the instance needs to be restarted for installation.
 	IsInstallNeedRestart pulumi.BoolPtrInput
 	// Whether the extension is at its latest version. Setting it to true calls UpgradeExtensions to upgrade the extension to the latest version. Leaving it unset or setting it to false triggers no upgrade and does not downgrade the extension. On read, this field is refreshed with the actual value returned by the server.
 	IsLatestVersion pulumi.BoolPtrInput
-	// Plug-in latest version.
+	// (String) Plug-in latest version.
 	LatestVersion pulumi.StringPtrInput
-	// The status of the extension.
+	// (String) The status of the extension.
 	Status pulumi.StringPtrInput
 }
 
@@ -358,7 +358,7 @@ func (o DbExtensionOutput) ToDbExtensionOutputWithContext(ctx context.Context) D
 	return o
 }
 
-// Plug-in current version.
+// (String) Plug-in current version.
 func (o DbExtensionOutput) CurrentVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.StringOutput { return v.CurrentVersion }).(pulumi.StringOutput)
 }
@@ -375,12 +375,12 @@ func (o DbExtensionOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// Plug-in description.
+// (String) Plug-in description.
 func (o DbExtensionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// Plug-in id.
+// (String) Plug-in id.
 func (o DbExtensionOutput) ExtensionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.StringOutput { return v.ExtensionId }).(pulumi.StringOutput)
 }
@@ -390,7 +390,7 @@ func (o DbExtensionOutput) ExtensionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.StringOutput { return v.ExtensionName }).(pulumi.StringOutput)
 }
 
-// Whether the instance needs to be restarted for installation.
+// (Bool) Whether the instance needs to be restarted for installation.
 func (o DbExtensionOutput) IsInstallNeedRestart() pulumi.BoolOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.BoolOutput { return v.IsInstallNeedRestart }).(pulumi.BoolOutput)
 }
@@ -400,12 +400,12 @@ func (o DbExtensionOutput) IsLatestVersion() pulumi.BoolOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.BoolOutput { return v.IsLatestVersion }).(pulumi.BoolOutput)
 }
 
-// Plug-in latest version.
+// (String) Plug-in latest version.
 func (o DbExtensionOutput) LatestVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.StringOutput { return v.LatestVersion }).(pulumi.StringOutput)
 }
 
-// The status of the extension.
+// (String) The status of the extension.
 func (o DbExtensionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbExtension) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

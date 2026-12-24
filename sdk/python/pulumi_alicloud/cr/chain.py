@@ -32,10 +32,16 @@ class ChainArgs:
 
         :param pulumi.Input[_builtins.str] chain_name: The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
         :param pulumi.Input[_builtins.str] instance_id: The ID of CR Enterprise Edition instance.
-        :param pulumi.Input[Sequence[pulumi.Input['ChainChainConfigArgs']]] chain_configs: The configuration of delivery chain. See `chain_config` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[Sequence[pulumi.Input['ChainChainConfigArgs']]] chain_configs: The configuration of delivery chain. See `chain_config` below.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         :param pulumi.Input[_builtins.str] description: The description delivery chain.
-        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository.
+               
+               > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         pulumi.set(__self__, "chain_name", chain_name)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -76,7 +82,9 @@ class ChainArgs:
     @pulumi.getter(name="chainConfigs")
     def chain_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ChainChainConfigArgs']]]]:
         """
-        The configuration of delivery chain. See `chain_config` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        The configuration of delivery chain. See `chain_config` below.
+
+        > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "chain_configs")
 
@@ -100,7 +108,9 @@ class ChainArgs:
     @pulumi.getter(name="repoName")
     def repo_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        The name of CR Enterprise Edition repository.
+
+        > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "repo_name")
 
@@ -112,7 +122,9 @@ class ChainArgs:
     @pulumi.getter(name="repoNamespaceName")
     def repo_namespace_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        The name of CR Enterprise Edition namespace.
+
+        > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "repo_namespace_name")
 
@@ -134,13 +146,19 @@ class _ChainState:
         """
         Input properties used for looking up and filtering Chain resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ChainChainConfigArgs']]] chain_configs: The configuration of delivery chain. See `chain_config` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
-        :param pulumi.Input[_builtins.str] chain_id: Delivery chain ID.
+        :param pulumi.Input[Sequence[pulumi.Input['ChainChainConfigArgs']]] chain_configs: The configuration of delivery chain. See `chain_config` below.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] chain_id: (String) Delivery chain ID.
         :param pulumi.Input[_builtins.str] chain_name: The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
         :param pulumi.Input[_builtins.str] description: The description delivery chain.
         :param pulumi.Input[_builtins.str] instance_id: The ID of CR Enterprise Edition instance.
-        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository.
+               
+               > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         if chain_configs is not None:
             pulumi.set(__self__, "chain_configs", chain_configs)
@@ -161,7 +179,9 @@ class _ChainState:
     @pulumi.getter(name="chainConfigs")
     def chain_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ChainChainConfigArgs']]]]:
         """
-        The configuration of delivery chain. See `chain_config` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        The configuration of delivery chain. See `chain_config` below.
+
+        > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "chain_configs")
 
@@ -173,7 +193,7 @@ class _ChainState:
     @pulumi.getter(name="chainId")
     def chain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Delivery chain ID.
+        (String) Delivery chain ID.
         """
         return pulumi.get(self, "chain_id")
 
@@ -221,7 +241,9 @@ class _ChainState:
     @pulumi.getter(name="repoName")
     def repo_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        The name of CR Enterprise Edition repository.
+
+        > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "repo_name")
 
@@ -233,7 +255,9 @@ class _ChainState:
     @pulumi.getter(name="repoNamespaceName")
     def repo_namespace_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        The name of CR Enterprise Edition namespace.
+
+        > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "repo_namespace_name")
 
@@ -426,12 +450,18 @@ class Chain(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ChainChainConfigArgs', 'ChainChainConfigArgsDict', 'outputs.ChainChainConfig']]]] chain_configs: The configuration of delivery chain. See `chain_config` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ChainChainConfigArgs', 'ChainChainConfigArgsDict', 'outputs.ChainChainConfig']]]] chain_configs: The configuration of delivery chain. See `chain_config` below.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         :param pulumi.Input[_builtins.str] chain_name: The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
         :param pulumi.Input[_builtins.str] description: The description delivery chain.
         :param pulumi.Input[_builtins.str] instance_id: The ID of CR Enterprise Edition instance.
-        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository.
+               
+               > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         ...
     @overload
@@ -673,13 +703,19 @@ class Chain(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ChainChainConfigArgs', 'ChainChainConfigArgsDict', 'outputs.ChainChainConfig']]]] chain_configs: The configuration of delivery chain. See `chain_config` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
-        :param pulumi.Input[_builtins.str] chain_id: Delivery chain ID.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ChainChainConfigArgs', 'ChainChainConfigArgsDict', 'outputs.ChainChainConfig']]]] chain_configs: The configuration of delivery chain. See `chain_config` below.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] chain_id: (String) Delivery chain ID.
         :param pulumi.Input[_builtins.str] chain_name: The name of delivery chain. The length of the name is 1-64 characters, lowercase English letters and numbers, and the separators "_", "-", "." can be used, noted that the separator cannot be at the first or last position.
         :param pulumi.Input[_builtins.str] description: The description delivery chain.
         :param pulumi.Input[_builtins.str] instance_id: The ID of CR Enterprise Edition instance.
-        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
-        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_name: The name of CR Enterprise Edition repository.
+               
+               > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        :param pulumi.Input[_builtins.str] repo_namespace_name: The name of CR Enterprise Edition namespace.
+               
+               > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -718,7 +754,9 @@ class Chain(pulumi.CustomResource):
     @pulumi.getter(name="chainConfigs")
     def chain_configs(self) -> pulumi.Output[Optional[Sequence['outputs.ChainChainConfig']]]:
         """
-        The configuration of delivery chain. See `chain_config` below. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        The configuration of delivery chain. See `chain_config` below.
+
+        > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "chain_configs")
 
@@ -726,7 +764,7 @@ class Chain(pulumi.CustomResource):
     @pulumi.getter(name="chainId")
     def chain_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Delivery chain ID.
+        (String) Delivery chain ID.
         """
         return pulumi.get(self, "chain_id")
 
@@ -758,7 +796,9 @@ class Chain(pulumi.CustomResource):
     @pulumi.getter(name="repoName")
     def repo_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of CR Enterprise Edition repository. **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
+        The name of CR Enterprise Edition repository.
+
+        > **NOTE:** This parameter must specify a correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "repo_name")
 
@@ -766,7 +806,9 @@ class Chain(pulumi.CustomResource):
     @pulumi.getter(name="repoNamespaceName")
     def repo_namespace_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of CR Enterprise Edition namespace. **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
+        The name of CR Enterprise Edition namespace.
+
+        > **NOTE:** This parameter must specify the correct value, otherwise the created resource will be incorrect.
         """
         return pulumi.get(self, "repo_namespace_name")
 

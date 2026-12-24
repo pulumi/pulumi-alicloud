@@ -17,6 +17,21 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetRulesArgs Empty = new GetRulesArgs();
 
     /**
+     * The direction of the forwarding rule. Valid values: `Request`, `Response`.
+     * 
+     */
+    @Import(name="direction")
+    private @Nullable Output<String> direction;
+
+    /**
+     * @return The direction of the forwarding rule. Valid values: `Request`, `Response`.
+     * 
+     */
+    public Optional<Output<String>> direction() {
+        return Optional.ofNullable(this.direction);
+    }
+
+    /**
      * A list of Rule IDs.
      * 
      */
@@ -124,6 +139,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     private GetRulesArgs() {}
 
     private GetRulesArgs(GetRulesArgs $) {
+        this.direction = $.direction;
         this.ids = $.ids;
         this.listenerIds = $.listenerIds;
         this.loadBalancerIds = $.loadBalancerIds;
@@ -149,6 +165,27 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
 
         public Builder(GetRulesArgs defaults) {
             $ = new GetRulesArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param direction The direction of the forwarding rule. Valid values: `Request`, `Response`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder direction(@Nullable Output<String> direction) {
+            $.direction = direction;
+            return this;
+        }
+
+        /**
+         * @param direction The direction of the forwarding rule. Valid values: `Request`, `Response`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder direction(String direction) {
+            return direction(Output.of(direction));
         }
 
         /**

@@ -127,10 +127,10 @@ import (
 //
 // ## Import
 //
-// CEN transit router route table propagation can be imported using the id, e.g.
+// CEN transit router route table propagation can be imported using the id, which consists of transitRouterAttachmentId and transit_router_route_table_id, e.g.
 //
 // ```sh
-// $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default tr-********:tr-attach-********
+// $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default <transit_router_attachment_id>:<transit_router_route_table_id>
 // ```
 type TransitRouterRouteTablePropagation struct {
 	pulumi.CustomResourceState
@@ -139,7 +139,7 @@ type TransitRouterRouteTablePropagation struct {
 	//
 	// > **NOTE:** The Zone of CEN has MasterZone and SlaveZone, first zoneId of zoneMapping need be MasterZone. We have a API to describeZones[API](https://help.aliyun.com/document_detail/261356.html)
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// The associating status of the network.
+	// (String) The associating status of the network.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID the transit router attachment.
 	TransitRouterAttachmentId pulumi.StringOutput `pulumi:"transitRouterAttachmentId"`
@@ -187,7 +187,7 @@ type transitRouterRouteTablePropagationState struct {
 	//
 	// > **NOTE:** The Zone of CEN has MasterZone and SlaveZone, first zoneId of zoneMapping need be MasterZone. We have a API to describeZones[API](https://help.aliyun.com/document_detail/261356.html)
 	DryRun *bool `pulumi:"dryRun"`
-	// The associating status of the network.
+	// (String) The associating status of the network.
 	Status *string `pulumi:"status"`
 	// The ID the transit router attachment.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
@@ -200,7 +200,7 @@ type TransitRouterRouteTablePropagationState struct {
 	//
 	// > **NOTE:** The Zone of CEN has MasterZone and SlaveZone, first zoneId of zoneMapping need be MasterZone. We have a API to describeZones[API](https://help.aliyun.com/document_detail/261356.html)
 	DryRun pulumi.BoolPtrInput
-	// The associating status of the network.
+	// (String) The associating status of the network.
 	Status pulumi.StringPtrInput
 	// The ID the transit router attachment.
 	TransitRouterAttachmentId pulumi.StringPtrInput
@@ -335,7 +335,7 @@ func (o TransitRouterRouteTablePropagationOutput) DryRun() pulumi.BoolPtrOutput 
 	return o.ApplyT(func(v *TransitRouterRouteTablePropagation) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// The associating status of the network.
+// (String) The associating status of the network.
 func (o TransitRouterRouteTablePropagationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterRouteTablePropagation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

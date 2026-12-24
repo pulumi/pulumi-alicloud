@@ -19,9 +19,63 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
+ * const current = alicloud.getAccount({});
  * const createBucket = new alicloud.oss.Bucket("CreateBucket", {storageClass: "Standard"});
+ * const destinationBucket = new alicloud.oss.Bucket("DestinationBucket", {storageClass: "Standard"});
+ * const defaultRole = new alicloud.ram.Role("default", {
+ *     roleName: `${name}-inventory`,
+ *     description: "The role that OSS assumes to export the inventory manifest.",
+ *     force: true,
+ *     assumeRolePolicyDocument: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": \\"sts:AssumeRole\\",
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Principal\\": {
+ *         \\"Service\\": [
+ *           \\"oss.aliyuncs.com\\"
+ *         ]
+ *       }
+ *     }
+ *   ],
+ *   \\"Version\\": \\"1\\"
+ * }
+ * `,
+ * });
+ * const defaultPolicy = new alicloud.ram.Policy("default", {
+ *     policyName: `${name}-inventory`,
+ *     force: true,
+ *     policyDocument: pulumi.interpolate`{
+ *   \"Statement\": [
+ *     {
+ *       \"Action\": [\"oss:GetObject\", \"oss:ListObjects\", \"oss:PutObject\", \"oss:AbortMultipartUpload\"],
+ *       \"Effect\": \"Allow\",
+ *       \"Resource\": [
+ *         \"acs:oss:*:*:${createBucket.id}\",
+ *         \"acs:oss:*:*:${createBucket.id}/*\",
+ *         \"acs:oss:*:*:${destinationBucket.id}/*\"
+ *       ]
+ *     }
+ *   ],
+ *   \"Version\": \"1\"
+ * }
+ * `,
+ * });
+ * const defaultRolePolicyAttachment = new alicloud.ram.RolePolicyAttachment("default", {
+ *     policyName: defaultPolicy.policyName,
+ *     policyType: defaultPolicy.type,
+ *     roleName: defaultRole.roleName,
+ * });
  * const defaultBucketInventory = new alicloud.oss.BucketInventory("default", {
- *     destination: {},
+ *     destination: {
+ *         ossBucketDestination: {
+ *             format: "CSV",
+ *             accountId: current.then(current => current.id),
+ *             roleArn: pulumi.all([current, defaultRolePolicyAttachment.roleName]).apply(([current, roleName]) => `acs:ram::${current.id}:role/${roleName}`),
+ *             bucket: pulumi.interpolate`acs:oss:::${destinationBucket.id}`,
+ *             prefix: "inventory/",
+ *         },
+ *     },
  *     optionalFields: {
  *         fields: [
  *             "Size",
@@ -30,18 +84,12 @@ import * as utilities from "../utilities";
  *         ],
  *     },
  *     bucket: createBucket.id,
- *     filter: {
- *         prefix: "Pics/",
- *         lowerSizeBound: 256,
- *         upperSizeBound: 999999,
- *         storageClass: "Standard",
- *     },
  *     includedObjectVersions: "Current",
  *     schedule: {
  *         frequency: "Daily",
  *     },
  *     inventoryId: "report01",
- *     isEnabled: false,
+ *     isEnabled: true,
  * });
  * const _default = alicloud.oss.getBucketInventoriesOutput({
  *     ids: [defaultBucketInventory.id],
@@ -82,7 +130,7 @@ export interface GetBucketInventoriesArgs {
  */
 export interface GetBucketInventoriesResult {
     /**
-     * The Bucket where the exported manifest file is stored.
+     * (String) The Bucket where the exported manifest file is stored.
      */
     readonly bucket: string;
     /**
@@ -90,11 +138,11 @@ export interface GetBucketInventoriesResult {
      */
     readonly id: string;
     /**
-     * A list of Bucket Inventory IDs.
+     * (List) A list of Bucket Inventory IDs.
      */
     readonly ids: string[];
     /**
-     * A list of Bucket Inventory Entries. Each element contains the following attributes:
+     * A list of Bucket Inventory Entries.
      */
     readonly inventories: outputs.oss.GetBucketInventoriesInventory[];
     readonly outputFile?: string;
@@ -112,9 +160,63 @@ export interface GetBucketInventoriesResult {
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
+ * const current = alicloud.getAccount({});
  * const createBucket = new alicloud.oss.Bucket("CreateBucket", {storageClass: "Standard"});
+ * const destinationBucket = new alicloud.oss.Bucket("DestinationBucket", {storageClass: "Standard"});
+ * const defaultRole = new alicloud.ram.Role("default", {
+ *     roleName: `${name}-inventory`,
+ *     description: "The role that OSS assumes to export the inventory manifest.",
+ *     force: true,
+ *     assumeRolePolicyDocument: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": \\"sts:AssumeRole\\",
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Principal\\": {
+ *         \\"Service\\": [
+ *           \\"oss.aliyuncs.com\\"
+ *         ]
+ *       }
+ *     }
+ *   ],
+ *   \\"Version\\": \\"1\\"
+ * }
+ * `,
+ * });
+ * const defaultPolicy = new alicloud.ram.Policy("default", {
+ *     policyName: `${name}-inventory`,
+ *     force: true,
+ *     policyDocument: pulumi.interpolate`{
+ *   \"Statement\": [
+ *     {
+ *       \"Action\": [\"oss:GetObject\", \"oss:ListObjects\", \"oss:PutObject\", \"oss:AbortMultipartUpload\"],
+ *       \"Effect\": \"Allow\",
+ *       \"Resource\": [
+ *         \"acs:oss:*:*:${createBucket.id}\",
+ *         \"acs:oss:*:*:${createBucket.id}/*\",
+ *         \"acs:oss:*:*:${destinationBucket.id}/*\"
+ *       ]
+ *     }
+ *   ],
+ *   \"Version\": \"1\"
+ * }
+ * `,
+ * });
+ * const defaultRolePolicyAttachment = new alicloud.ram.RolePolicyAttachment("default", {
+ *     policyName: defaultPolicy.policyName,
+ *     policyType: defaultPolicy.type,
+ *     roleName: defaultRole.roleName,
+ * });
  * const defaultBucketInventory = new alicloud.oss.BucketInventory("default", {
- *     destination: {},
+ *     destination: {
+ *         ossBucketDestination: {
+ *             format: "CSV",
+ *             accountId: current.then(current => current.id),
+ *             roleArn: pulumi.all([current, defaultRolePolicyAttachment.roleName]).apply(([current, roleName]) => `acs:ram::${current.id}:role/${roleName}`),
+ *             bucket: pulumi.interpolate`acs:oss:::${destinationBucket.id}`,
+ *             prefix: "inventory/",
+ *         },
+ *     },
  *     optionalFields: {
  *         fields: [
  *             "Size",
@@ -123,18 +225,12 @@ export interface GetBucketInventoriesResult {
  *         ],
  *     },
  *     bucket: createBucket.id,
- *     filter: {
- *         prefix: "Pics/",
- *         lowerSizeBound: 256,
- *         upperSizeBound: 999999,
- *         storageClass: "Standard",
- *     },
  *     includedObjectVersions: "Current",
  *     schedule: {
  *         frequency: "Daily",
  *     },
  *     inventoryId: "report01",
- *     isEnabled: false,
+ *     isEnabled: true,
  * });
  * const _default = alicloud.oss.getBucketInventoriesOutput({
  *     ids: [defaultBucketInventory.id],

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetEnvPodMonitorsMonitorResult
     {
         /// <summary>
-        /// The YAML configuration string.
+        /// (String) The YAML configuration string.
         /// </summary>
         public readonly string ConfigYaml;
         /// <summary>
-        /// The name of the PodMonitor.
+        /// (String) The name of the PodMonitor.
         /// </summary>
         public readonly string EnvPodMonitorName;
         /// <summary>
@@ -26,19 +26,19 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
-        /// The ID of the PodMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_pod_monitor_name&gt;`.
+        /// (String) The ID of the PodMonitor. It formats as `&lt;environment_id&gt;:&lt;namespace&gt;:&lt;env_pod_monitor_name&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The namespace.
+        /// (String) The namespace.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the PodMonitor.
+        /// (String) The status of the PodMonitor.
         /// </summary>
         public readonly string Status;
 

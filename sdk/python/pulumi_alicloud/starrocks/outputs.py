@@ -13,12 +13,16 @@ if sys.version_info >= (3, 11):
 else:
     from typing_extensions import NotRequired, TypedDict, TypeAlias
 from .. import _utilities
+from . import outputs
 
 __all__ = [
     'InstanceBackendNodeGroup',
     'InstanceFrontendNodeGroup',
     'InstanceObserverNodeGroup',
     'InstanceVswitch',
+    'GetInstancesInstanceResult',
+    'GetInstancesInstanceTagResult',
+    'GetInstancesInstanceVswitchResult',
 ]
 
 @pulumi.output_type
@@ -502,6 +506,357 @@ class InstanceVswitch(dict):
     def zone_id(self) -> Optional[_builtins.str]:
         """
         Zone ID of VSwitch.
+        """
+        return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetInstancesInstanceResult(dict):
+    def __init__(__self__, *,
+                 architecture: _builtins.str,
+                 compute_free: _builtins.bool,
+                 create_time: _builtins.int,
+                 enable_auto_minor_version_upgrade: _builtins.bool,
+                 enable_multi_az: _builtins.bool,
+                 enable_ssl: _builtins.bool,
+                 encrypted: _builtins.bool,
+                 expire_time: _builtins.int,
+                 instance_id: _builtins.str,
+                 instance_name: _builtins.str,
+                 kms_key_id: _builtins.str,
+                 maintainable_period: _builtins.str,
+                 minor_version: _builtins.str,
+                 oss_location: _builtins.str,
+                 package_type: _builtins.str,
+                 pay_type: _builtins.str,
+                 region_id: _builtins.str,
+                 resource_group_id: _builtins.str,
+                 run_mode: _builtins.str,
+                 running_time: _builtins.int,
+                 status: _builtins.str,
+                 tags: Sequence['outputs.GetInstancesInstanceTagResult'],
+                 version: _builtins.str,
+                 vpc_id: _builtins.str,
+                 vswitches: Sequence['outputs.GetInstancesInstanceVswitchResult']):
+        """
+        :param _builtins.str architecture: (String) The architecture of the instance.
+        :param _builtins.bool compute_free: (Bool) Whether the compute-free tier is enabled for the instance.
+        :param _builtins.int create_time: (Int) The creation time of the instance, in epoch milliseconds.
+        :param _builtins.bool enable_auto_minor_version_upgrade: (Bool) Whether automatic minor version upgrades are enabled for the instance.
+        :param _builtins.bool enable_multi_az: (Bool) Whether multi-AZ is enabled for the instance.
+        :param _builtins.bool enable_ssl: (Bool) Whether SSL is enabled for the instance.
+        :param _builtins.bool encrypted: (Bool) Whether the instance is encrypted.
+        :param _builtins.int expire_time: (Int) The expiration time of the instance, in epoch milliseconds.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_name: (String) The name of the instance.
+        :param _builtins.str kms_key_id: (String) The ID of the Key Management Service (KMS) key used to encrypt the instance.
+        :param _builtins.str maintainable_period: (String) The maintainable period of the instance.
+        :param _builtins.str minor_version: (String) The minor version of the instance.
+        :param _builtins.str oss_location: (String) The Object Storage Service (OSS) location used to store the data of the instance.
+        :param _builtins.str package_type: (String) The package type of the instance, e.g. `official`.
+        :param _builtins.str pay_type: (String) The payment type of the instance, e.g. `postPaid`.
+        :param _builtins.str region_id: (String) The region ID of the instance.
+        :param _builtins.str resource_group_id: The ID of the resource group that the instances belong to. The value is sent to the server as the `ResourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        :param _builtins.str run_mode: (String) The run mode of the instance, e.g. `shared_data`.
+        :param _builtins.int running_time: (Int) The running time of the instance, in seconds.
+        :param _builtins.str status: The instance statuses that the server uses to filter instances, e.g. `running`. Multiple statuses are separated by commas, e.g. `running,creating`, matching the `InstanceStatus` parameter semantics. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side with the same comma-separated semantics, so a server that ignores the parameter cannot widen the result.
+        :param Sequence['GetInstancesInstanceTagArgs'] tags: A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The values are sent to the server as the `Tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        :param _builtins.str version: (String) The major version of the instance.
+        :param _builtins.str vpc_id: (String) The ID of the VPC to which the instance belongs.
+        :param Sequence['GetInstancesInstanceVswitchArgs'] vswitches: A list of vSwitches attached to the instance. Each element contains:
+        """
+        pulumi.set(__self__, "architecture", architecture)
+        pulumi.set(__self__, "compute_free", compute_free)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "enable_auto_minor_version_upgrade", enable_auto_minor_version_upgrade)
+        pulumi.set(__self__, "enable_multi_az", enable_multi_az)
+        pulumi.set(__self__, "enable_ssl", enable_ssl)
+        pulumi.set(__self__, "encrypted", encrypted)
+        pulumi.set(__self__, "expire_time", expire_time)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_name", instance_name)
+        pulumi.set(__self__, "kms_key_id", kms_key_id)
+        pulumi.set(__self__, "maintainable_period", maintainable_period)
+        pulumi.set(__self__, "minor_version", minor_version)
+        pulumi.set(__self__, "oss_location", oss_location)
+        pulumi.set(__self__, "package_type", package_type)
+        pulumi.set(__self__, "pay_type", pay_type)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "resource_group_id", resource_group_id)
+        pulumi.set(__self__, "run_mode", run_mode)
+        pulumi.set(__self__, "running_time", running_time)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "version", version)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+        pulumi.set(__self__, "vswitches", vswitches)
+
+    @_builtins.property
+    @pulumi.getter
+    def architecture(self) -> _builtins.str:
+        """
+        (String) The architecture of the instance.
+        """
+        return pulumi.get(self, "architecture")
+
+    @_builtins.property
+    @pulumi.getter(name="computeFree")
+    def compute_free(self) -> _builtins.bool:
+        """
+        (Bool) Whether the compute-free tier is enabled for the instance.
+        """
+        return pulumi.get(self, "compute_free")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.int:
+        """
+        (Int) The creation time of the instance, in epoch milliseconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="enableAutoMinorVersionUpgrade")
+    def enable_auto_minor_version_upgrade(self) -> _builtins.bool:
+        """
+        (Bool) Whether automatic minor version upgrades are enabled for the instance.
+        """
+        return pulumi.get(self, "enable_auto_minor_version_upgrade")
+
+    @_builtins.property
+    @pulumi.getter(name="enableMultiAz")
+    def enable_multi_az(self) -> _builtins.bool:
+        """
+        (Bool) Whether multi-AZ is enabled for the instance.
+        """
+        return pulumi.get(self, "enable_multi_az")
+
+    @_builtins.property
+    @pulumi.getter(name="enableSsl")
+    def enable_ssl(self) -> _builtins.bool:
+        """
+        (Bool) Whether SSL is enabled for the instance.
+        """
+        return pulumi.get(self, "enable_ssl")
+
+    @_builtins.property
+    @pulumi.getter
+    def encrypted(self) -> _builtins.bool:
+        """
+        (Bool) Whether the instance is encrypted.
+        """
+        return pulumi.get(self, "encrypted")
+
+    @_builtins.property
+    @pulumi.getter(name="expireTime")
+    def expire_time(self) -> _builtins.int:
+        """
+        (Int) The expiration time of the instance, in epoch milliseconds.
+        """
+        return pulumi.get(self, "expire_time")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceName")
+    def instance_name(self) -> _builtins.str:
+        """
+        (String) The name of the instance.
+        """
+        return pulumi.get(self, "instance_name")
+
+    @_builtins.property
+    @pulumi.getter(name="kmsKeyId")
+    def kms_key_id(self) -> _builtins.str:
+        """
+        (String) The ID of the Key Management Service (KMS) key used to encrypt the instance.
+        """
+        return pulumi.get(self, "kms_key_id")
+
+    @_builtins.property
+    @pulumi.getter(name="maintainablePeriod")
+    def maintainable_period(self) -> _builtins.str:
+        """
+        (String) The maintainable period of the instance.
+        """
+        return pulumi.get(self, "maintainable_period")
+
+    @_builtins.property
+    @pulumi.getter(name="minorVersion")
+    def minor_version(self) -> _builtins.str:
+        """
+        (String) The minor version of the instance.
+        """
+        return pulumi.get(self, "minor_version")
+
+    @_builtins.property
+    @pulumi.getter(name="ossLocation")
+    def oss_location(self) -> _builtins.str:
+        """
+        (String) The Object Storage Service (OSS) location used to store the data of the instance.
+        """
+        return pulumi.get(self, "oss_location")
+
+    @_builtins.property
+    @pulumi.getter(name="packageType")
+    def package_type(self) -> _builtins.str:
+        """
+        (String) The package type of the instance, e.g. `official`.
+        """
+        return pulumi.get(self, "package_type")
+
+    @_builtins.property
+    @pulumi.getter(name="payType")
+    def pay_type(self) -> _builtins.str:
+        """
+        (String) The payment type of the instance, e.g. `postPaid`.
+        """
+        return pulumi.get(self, "pay_type")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID of the instance.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> _builtins.str:
+        """
+        The ID of the resource group that the instances belong to. The value is sent to the server as the `ResourceGroupId` parameter and is also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="runMode")
+    def run_mode(self) -> _builtins.str:
+        """
+        (String) The run mode of the instance, e.g. `shared_data`.
+        """
+        return pulumi.get(self, "run_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="runningTime")
+    def running_time(self) -> _builtins.int:
+        """
+        (Int) The running time of the instance, in seconds.
+        """
+        return pulumi.get(self, "running_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The instance statuses that the server uses to filter instances, e.g. `running`. Multiple statuses are separated by commas, e.g. `running,creating`, matching the `InstanceStatus` parameter semantics. The value is sent to the server as the `InstanceStatus` parameter and is also applied on the provider side with the same comma-separated semantics, so a server that ignores the parameter cannot widen the result.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Sequence['outputs.GetInstancesInstanceTagResult']:
+        """
+        A map of tags assigned to the instances. An instance must carry every configured tag to be returned. The values are sent to the server as the `Tag` parameter and are also applied on the provider side, so a server that ignores the parameter cannot widen the result.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        (String) The major version of the instance.
+        """
+        return pulumi.get(self, "version")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        """
+        (String) The ID of the VPC to which the instance belongs.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def vswitches(self) -> Sequence['outputs.GetInstancesInstanceVswitchResult']:
+        """
+        A list of vSwitches attached to the instance. Each element contains:
+        """
+        return pulumi.get(self, "vswitches")
+
+
+@pulumi.output_type
+class GetInstancesInstanceTagResult(dict):
+    def __init__(__self__, *,
+                 key: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str key: (String) The tag key.
+        :param _builtins.str value: (String) The tag value.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> _builtins.str:
+        """
+        (String) The tag key.
+        """
+        return pulumi.get(self, "key")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (String) The tag value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetInstancesInstanceVswitchResult(dict):
+    def __init__(__self__, *,
+                 primary: _builtins.bool,
+                 vswitch_id: _builtins.str,
+                 zone_id: _builtins.str):
+        """
+        :param _builtins.bool primary: (Bool) Whether the vSwitch is the primary one of the zone.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
+        :param _builtins.str zone_id: (String) The ID of the zone of the vSwitch.
+        """
+        pulumi.set(__self__, "primary", primary)
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def primary(self) -> _builtins.bool:
+        """
+        (Bool) Whether the vSwitch is the primary one of the zone.
+        """
+        return pulumi.get(self, "primary")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> _builtins.str:
+        """
+        (String) The ID of the vSwitch.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.str:
+        """
+        (String) The ID of the zone of the vSwitch.
         """
         return pulumi.get(self, "zone_id")
 

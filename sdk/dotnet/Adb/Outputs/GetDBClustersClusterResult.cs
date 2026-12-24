@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Adb.Outputs
     public sealed class GetDBClustersClusterResult
     {
         /// <summary>
-        /// Auto-renewal period of an cluster, in the unit of the month.
+        /// (Int) Auto-renewal period of an cluster, in the unit of the month.
         /// </summary>
         public readonly int AutoRenewPeriod;
         /// <summary>
@@ -22,55 +22,55 @@ namespace Pulumi.AliCloud.Adb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDBClustersClusterAvailableKernelVersionResult> AvailableKernelVersions;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string ChargeType;
         /// <summary>
-        /// The name of the service.
+        /// (String) The name of the service.
         /// </summary>
         public readonly string CommodityCode;
         /// <summary>
-        /// The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
+        /// (String) The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources.
         /// </summary>
         public readonly string ComputeResource;
         /// <summary>
-        /// The endpoint of the cluster.
+        /// (String) The endpoint of the cluster.
         /// </summary>
         public readonly string ConnectionString;
         /// <summary>
-        /// The CreateTime of the ADB cluster.
+        /// (String) The CreateTime of the ADB cluster.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The db cluster category.
+        /// (String) The db cluster category.
         /// </summary>
         public readonly string DbClusterCategory;
         /// <summary>
-        /// The db cluster id.
+        /// (String) The db cluster id.
         /// </summary>
         public readonly string DbClusterId;
         /// <summary>
-        /// The db cluster network type.
+        /// (String) The db cluster network type.
         /// </summary>
         public readonly string DbClusterNetworkType;
         /// <summary>
-        /// The db cluster type.
+        /// (String) The db cluster type.
         /// </summary>
         public readonly string DbClusterType;
         /// <summary>
-        /// The db cluster version.
+        /// (String) The db cluster version.
         /// </summary>
         public readonly string DbClusterVersion;
         /// <summary>
-        /// The db node class.
+        /// (String) The db node class.
         /// </summary>
         public readonly string DbNodeClass;
         /// <summary>
-        /// The db node count.
+        /// (Int) The db node count.
         /// </summary>
         public readonly int DbNodeCount;
         /// <summary>
-        /// The db node storage.
+        /// (Int) The db node storage.
         /// </summary>
         public readonly int DbNodeStorage;
         /// <summary>
@@ -78,83 +78,83 @@ namespace Pulumi.AliCloud.Adb.Outputs
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The type of the disk.
+        /// (String) The type of the disk.
         /// </summary>
         public readonly string DiskType;
         /// <summary>
-        /// The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
+        /// (String) The ID of the data synchronization task in Data Transmission Service (DTS). This parameter is valid only for analytic instances.
         /// </summary>
         public readonly string DtsJobId;
         /// <summary>
-        /// The elastic io resource.
+        /// (Int) The elastic io resource.
         /// </summary>
         public readonly int ElasticIoResource;
         /// <summary>
-        /// The engine of the database.
+        /// (String) The engine of the database.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// The engine version of the database.
+        /// (String) The engine version of the database.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The number of nodes. The node resources are used for data computing in elastic mode.
+        /// (String) The number of nodes. The node resources are used for data computing in elastic mode.
         /// </summary>
         public readonly string ExecutorCount;
         /// <summary>
-        /// The time when the cluster expires.
+        /// (String) The time when the cluster expires.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// Indicates whether the cluster has expired.
+        /// (String) Indicates whether the cluster has expired.
         /// </summary>
         public readonly string Expired;
         /// <summary>
-        /// The ID of the DBCluster.
+        /// (String) The ID of the DBCluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The minor version. Example: 3.1.9.
+        /// (String) The minor version. Example: 3.1.9.
         /// </summary>
         public readonly string KernelVersion;
         /// <summary>
-        /// The lock mode of the cluster.
+        /// (String) The lock mode of the cluster.
         /// </summary>
         public readonly string LockMode;
         /// <summary>
-        /// The reason why the cluster is locked.
+        /// (String) The reason why the cluster is locked.
         /// </summary>
         public readonly string LockReason;
         /// <summary>
-        /// The maintenance window of the cluster.
+        /// (String) The maintenance window of the cluster.
         /// </summary>
         public readonly string MaintainTime;
         /// <summary>
-        /// The lock mode of the cluster.
+        /// (String) The lock mode of the cluster.
         /// </summary>
         public readonly string Mode;
         /// <summary>
-        /// The db cluster network type.
+        /// (String) The db cluster network type.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The port that is used to access the cluster.
+        /// (Int) The port that is used to access the cluster.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
+        /// (String) The ID of the ApsaraDB RDS instance from which data is synchronized to the cluster. This parameter is valid only for analytic instances.
         /// </summary>
         public readonly string RdsInstanceId;
         /// <summary>
-        /// The region ID  of the resource.
+        /// (String) The region ID  of the resource.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of renewal.
+        /// (String) The status of renewal.
         /// </summary>
         public readonly string RenewalStatus;
         /// <summary>
@@ -162,15 +162,15 @@ namespace Pulumi.AliCloud.Adb.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// List of IP addresses allowed to access all databases of an cluster.
+        /// (List) List of IP addresses allowed to access all databases of an cluster.
         /// </summary>
         public readonly ImmutableArray<string> SecurityIps;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
+        /// (String) The specifications of storage resources in elastic mode. The resources are used for data read and write operations. The increase of resources can improve the read and write performance of your cluster.
         /// </summary>
         public readonly string StorageResource;
         /// <summary>
@@ -178,19 +178,19 @@ namespace Pulumi.AliCloud.Adb.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The vpc cloud instance id.
+        /// (String) The vpc cloud instance id.
         /// </summary>
         public readonly string VpcCloudInstanceId;
         /// <summary>
-        /// The vpc id.
+        /// (String) The vpc id.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The zone ID  of the resource.
+        /// (String) The zone ID  of the resource.
         /// </summary>
         public readonly string ZoneId;
 

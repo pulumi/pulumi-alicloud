@@ -69,15 +69,18 @@ class EcsInstanceSetArgs:
         The set of arguments for constructing a EcsInstanceSet resource.
 
         :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group ids to associate with.
         :param pulumi.Input[_builtins.int] amount: The number of instances that you want to create. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance. **Note:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance.
+               
+               > **NOTE:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.bool] boot_check_os_with_assistant: Indicate how to check instance ready to use. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input['EcsInstanceSetDataDiskArgs']]] data_disks: The list of data disks created with instance. See `data_disks` below.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If the `dedicated_host_id` is specified, the `spot_strategy` and `spot_price_limit`  are ignored. This is because preemptible instances cannot be created on dedicated hosts.
@@ -88,7 +91,7 @@ class EcsInstanceSetArgs:
         :param pulumi.Input[_builtins.str] host_name: The hostname of instance.
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of key pair that can login ECS instance successfully without password.
@@ -101,19 +104,25 @@ class EcsInstanceSetArgs:
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+               
+               > **NOTE:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.str] ram_role_name: The Instance RAM role name.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the instance belongs.
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Valid values:
                - `Active`: Enable security enhancement strategy, it only works on system images.
                - `Deactive`: Disable security enhancement strategy, it works on all images.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most.
+               
+               > **NOTE:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance. Valid values:
                - `NoSpot`: A regular Pay-As-You-Go instance.
                - `SpotWithPriceLimit`: A price threshold for a spot instance.
                - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-                 **Note:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
+               
+               > **NOTE:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
         :param pulumi.Input[_builtins.str] system_disk_category: The category of the system disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
@@ -227,7 +236,7 @@ class EcsInstanceSetArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of instance to start.
+        The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -275,7 +284,9 @@ class EcsInstanceSetArgs:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable auto-renewal for the instance. **Note:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
+        Whether to enable auto-renewal for the instance.
+
+        > **NOTE:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -290,7 +301,8 @@ class EcsInstanceSetArgs:
         Auto renewal period of an instance, in the unit of month. Valid values:
         - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
         - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-          **Note:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
+
+        > **NOTE:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -422,7 +434,7 @@ class EcsInstanceSetArgs:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
         """
         return pulumi.get(self, "instance_name")
 
@@ -545,7 +557,8 @@ class EcsInstanceSetArgs:
         The duration that you will buy the resource, in month. Valid values:
         - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
         - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-          **Note:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
+
+        > **NOTE:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "period")
 
@@ -557,7 +570,9 @@ class EcsInstanceSetArgs:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
+        The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+
+        > **NOTE:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -607,7 +622,9 @@ class EcsInstanceSetArgs:
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
+        The hourly price threshold of a instance. Three decimals is allowed at most.
+
+        > **NOTE:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -623,7 +640,8 @@ class EcsInstanceSetArgs:
         - `NoSpot`: A regular Pay-As-You-Go instance.
         - `SpotWithPriceLimit`: A price threshold for a spot instance.
         - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-          **Note:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
+
+        > **NOTE:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -805,11 +823,14 @@ class _EcsInstanceSetState:
 
         :param pulumi.Input[_builtins.int] amount: The number of instances that you want to create. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance. **Note:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance.
+               
+               > **NOTE:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.bool] boot_check_os_with_assistant: Indicate how to check instance ready to use. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input['EcsInstanceSetDataDiskArgs']]] data_disks: The list of data disks created with instance. See `data_disks` below.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If the `dedicated_host_id` is specified, the `spot_strategy` and `spot_price_limit`  are ignored. This is because preemptible instances cannot be created on dedicated hosts.
@@ -821,9 +842,9 @@ class _EcsInstanceSetState:
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance.
         :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of ECS Instance ID.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: (List) A list of ECS Instance ID.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of key pair that can login ECS instance successfully without password.
@@ -836,20 +857,26 @@ class _EcsInstanceSetState:
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+               
+               > **NOTE:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.str] ram_role_name: The Instance RAM role name.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the instance belongs.
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Valid values:
                - `Active`: Enable security enhancement strategy, it only works on system images.
                - `Deactive`: Disable security enhancement strategy, it works on all images.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group ids to associate with.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most.
+               
+               > **NOTE:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance. Valid values:
                - `NoSpot`: A regular Pay-As-You-Go instance.
                - `SpotWithPriceLimit`: A price threshold for a spot instance.
                - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-                 **Note:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
+               
+               > **NOTE:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
         :param pulumi.Input[_builtins.str] system_disk_category: The category of the system disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
@@ -980,7 +1007,9 @@ class _EcsInstanceSetState:
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable auto-renewal for the instance. **Note:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
+        Whether to enable auto-renewal for the instance.
+
+        > **NOTE:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -995,7 +1024,8 @@ class _EcsInstanceSetState:
         Auto renewal period of an instance, in the unit of month. Valid values:
         - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
         - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-          **Note:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
+
+        > **NOTE:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -1139,7 +1169,7 @@ class _EcsInstanceSetState:
     @pulumi.getter(name="instanceIds")
     def instance_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of ECS Instance ID.
+        (List) A list of ECS Instance ID.
         """
         return pulumi.get(self, "instance_ids")
 
@@ -1151,7 +1181,7 @@ class _EcsInstanceSetState:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
         """
         return pulumi.get(self, "instance_name")
 
@@ -1163,7 +1193,7 @@ class _EcsInstanceSetState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of instance to start.
+        The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1286,7 +1316,8 @@ class _EcsInstanceSetState:
         The duration that you will buy the resource, in month. Valid values:
         - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
         - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-          **Note:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
+
+        > **NOTE:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "period")
 
@@ -1298,7 +1329,9 @@ class _EcsInstanceSetState:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
+        The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+
+        > **NOTE:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -1360,7 +1393,9 @@ class _EcsInstanceSetState:
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
+        The hourly price threshold of a instance. Three decimals is allowed at most.
+
+        > **NOTE:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -1376,7 +1411,8 @@ class _EcsInstanceSetState:
         - `NoSpot`: A regular Pay-As-You-Go instance.
         - `SpotWithPriceLimit`: A price threshold for a spot instance.
         - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-          **Note:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
+
+        > **NOTE:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -1619,11 +1655,14 @@ class EcsInstanceSet(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] amount: The number of instances that you want to create. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance. **Note:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance.
+               
+               > **NOTE:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.bool] boot_check_os_with_assistant: Indicate how to check instance ready to use. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcsInstanceSetDataDiskArgs', 'EcsInstanceSetDataDiskArgsDict', 'outputs.EcsInstanceSetDataDisk']]]] data_disks: The list of data disks created with instance. See `data_disks` below.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If the `dedicated_host_id` is specified, the `spot_strategy` and `spot_price_limit`  are ignored. This is because preemptible instances cannot be created on dedicated hosts.
@@ -1635,8 +1674,8 @@ class EcsInstanceSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance.
         :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of key pair that can login ECS instance successfully without password.
@@ -1649,20 +1688,26 @@ class EcsInstanceSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+               
+               > **NOTE:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.str] ram_role_name: The Instance RAM role name.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the instance belongs.
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Valid values:
                - `Active`: Enable security enhancement strategy, it only works on system images.
                - `Deactive`: Disable security enhancement strategy, it works on all images.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group ids to associate with.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most.
+               
+               > **NOTE:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance. Valid values:
                - `NoSpot`: A regular Pay-As-You-Go instance.
                - `SpotWithPriceLimit`: A price threshold for a spot instance.
                - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-                 **Note:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
+               
+               > **NOTE:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
         :param pulumi.Input[_builtins.str] system_disk_category: The category of the system disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
@@ -1924,11 +1969,14 @@ class EcsInstanceSet(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] amount: The number of instances that you want to create. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
-        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance. **Note:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.bool] auto_renew: Whether to enable auto-renewal for the instance.
+               
+               > **NOTE:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.bool] boot_check_os_with_assistant: Indicate how to check instance ready to use. Valid values:
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcsInstanceSetDataDiskArgs', 'EcsInstanceSetDataDiskArgsDict', 'outputs.EcsInstanceSetDataDisk']]]] data_disks: The list of data disks created with instance. See `data_disks` below.
         :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If the `dedicated_host_id` is specified, the `spot_strategy` and `spot_price_limit`  are ignored. This is because preemptible instances cannot be created on dedicated hosts.
@@ -1940,9 +1988,9 @@ class EcsInstanceSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance.
         :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of ECS Instance ID.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: (List) A list of ECS Instance ID.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: The Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of key pair that can login ECS instance successfully without password.
@@ -1955,20 +2003,26 @@ class EcsInstanceSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. Valid values:
                - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
                - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-                 **Note:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
+               
+               > **NOTE:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+               
+               > **NOTE:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
         :param pulumi.Input[_builtins.str] ram_role_name: The Instance RAM role name.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the instance belongs.
         :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Valid values:
                - `Active`: Enable security enhancement strategy, it only works on system images.
                - `Deactive`: Disable security enhancement strategy, it works on all images.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: A list of security group ids to associate with.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance. Three decimals is allowed at most.
+               
+               > **NOTE:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
         :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance. Valid values:
                - `NoSpot`: A regular Pay-As-You-Go instance.
                - `SpotWithPriceLimit`: A price threshold for a spot instance.
                - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-                 **Note:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
+               
+               > **NOTE:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
         :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
         :param pulumi.Input[_builtins.str] system_disk_category: The category of the system disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with `http://` or `https://`.
@@ -2147,7 +2201,9 @@ class EcsInstanceSet(pulumi.CustomResource):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enable auto-renewal for the instance. **Note:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
+        Whether to enable auto-renewal for the instance.
+
+        > **NOTE:** `auto_renew` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -2158,7 +2214,8 @@ class EcsInstanceSet(pulumi.CustomResource):
         Auto renewal period of an instance, in the unit of month. Valid values:
         - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
         - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-          **Note:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
+
+        > **NOTE:** `auto_renew_period` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "auto_renew_period")
 
@@ -2254,7 +2311,7 @@ class EcsInstanceSet(pulumi.CustomResource):
     @pulumi.getter(name="instanceIds")
     def instance_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of ECS Instance ID.
+        (List) A list of ECS Instance ID.
         """
         return pulumi.get(self, "instance_ids")
 
@@ -2262,7 +2319,7 @@ class EcsInstanceSet(pulumi.CustomResource):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+        The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
         """
         return pulumi.get(self, "instance_name")
 
@@ -2270,7 +2327,7 @@ class EcsInstanceSet(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of instance to start.
+        The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2353,7 +2410,8 @@ class EcsInstanceSet(pulumi.CustomResource):
         The duration that you will buy the resource, in month. Valid values:
         - When `period_unit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
         - When `period_unit` is `Week`, Valid values: `1`, `2`, `3`.
-          **Note:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
+
+        > **NOTE:** `period` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "period")
 
@@ -2361,7 +2419,9 @@ class EcsInstanceSet(pulumi.CustomResource):
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
+        The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+
+        > **NOTE:** `period_unit` is valid only when `instance_charge_type` is set to `PrePaid`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -2403,7 +2463,9 @@ class EcsInstanceSet(pulumi.CustomResource):
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> pulumi.Output[_builtins.float]:
         """
-        The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
+        The hourly price threshold of a instance. Three decimals is allowed at most.
+
+        > **NOTE:** `spot_price_limit` takes effect only if `spot_strategy` is set to `SpotWithPriceLimit`.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -2415,7 +2477,8 @@ class EcsInstanceSet(pulumi.CustomResource):
         - `NoSpot`: A regular Pay-As-You-Go instance.
         - `SpotWithPriceLimit`: A price threshold for a spot instance.
         - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-          **Note:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
+
+        > **NOTE:** `spot_strategy` takes effect only if `instance_charge_type` is set to `PostPaid`.
         """
         return pulumi.get(self, "spot_strategy")
 

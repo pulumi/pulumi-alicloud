@@ -37,14 +37,14 @@ public final class ReportTemplateReportScopeArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The matching logic. Currently, only In is supported.
+     * The matching logic. Currently, only In is supported. Valid values: `In`.
      * 
      */
     @Import(name="matchType")
     private @Nullable Output<String> matchType;
 
     /**
-     * @return The matching logic. Currently, only In is supported.
+     * @return The matching logic. Currently, only In is supported. Valid values: `In`.
      * 
      */
     public Optional<Output<String>> matchType() {
@@ -120,7 +120,7 @@ public final class ReportTemplateReportScopeArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param matchType The matching logic. Currently, only In is supported.
+         * @param matchType The matching logic. Currently, only In is supported. Valid values: `In`.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ReportTemplateReportScopeArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param matchType The matching logic. Currently, only In is supported.
+         * @param matchType The matching logic. Currently, only In is supported. Valid values: `In`.
          * 
          * @return builder
          * 

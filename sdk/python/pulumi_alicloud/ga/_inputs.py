@@ -43,6 +43,8 @@ __all__ = [
     'ListenerForwardedForConfigArgsDict',
     'ListenerPortRangeArgs',
     'ListenerPortRangeArgsDict',
+    'ResourceAttachmentTimeoutsArgs',
+    'ResourceAttachmentTimeoutsArgsDict',
 ]
 
 class AcceleratorIpSetConfigArgsDict(TypedDict):
@@ -84,7 +86,7 @@ class AclAclEntryArgsDict(TypedDict):
     """
     entry_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+    The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
     """
 
 @pulumi.input_type
@@ -94,7 +96,7 @@ class AclAclEntryArgs:
                  entry_description: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] entry: The IP address(192.168.XX.XX) or CIDR(10.0.XX.XX/24) block that you want to add to the network ACL.
-        :param pulumi.Input[_builtins.str] entry_description: The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+        :param pulumi.Input[_builtins.str] entry_description: The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         if entry is not None:
             pulumi.set(__self__, "entry", entry)
@@ -117,7 +119,7 @@ class AclAclEntryArgs:
     @pulumi.getter(name="entryDescription")
     def entry_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+        The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         return pulumi.get(self, "entry_description")
 
@@ -197,6 +199,7 @@ class EndpointGroupEndpointConfigurationArgsDict(TypedDict):
     weight: pulumi.Input[_builtins.int]
     """
     The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+
     > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
     """
     enable_clientip_preservation: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
@@ -210,6 +213,7 @@ class EndpointGroupEndpointConfigurationArgsDict(TypedDict):
     sub_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The private IP address of the ENI.
+
     > **NOTE:** `sub_address` is valid only when `type` is set to `ENI`.
     """
     vpc_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -246,10 +250,12 @@ class EndpointGroupEndpointConfigurationArgs:
                - `ENI`: (Available since v1.232.0) An Elastic Network Interface (ENI).
                - `OSS`: (Available since v1.232.0) An Object Storage Service (OSS) bucket.
         :param pulumi.Input[_builtins.int] weight: The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+               
                > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
         :param pulumi.Input[_builtins.bool] enable_clientip_preservation: Indicates whether client IP addresses are reserved. Default Value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] enable_proxy_protocol: Specifies whether to preserve client IP addresses by using the ProxyProtocol module. Default Value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] sub_address: The private IP address of the ENI.
+               
                > **NOTE:** `sub_address` is valid only when `type` is set to `ENI`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the Virtual Private Cloud (VPC). This parameter is required only when the endpoint type is set to IpTarget.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: A list of vSwitches in the VPC. You can specify a maximum of two vSwitch IDs for an endpoint group of an intelligent routing listener. This parameter is required when the endpoint type is IpTarget. The vSwitch must belong to the VPC specified by the VpcId parameter.
@@ -307,6 +313,7 @@ class EndpointGroupEndpointConfigurationArgs:
     def weight(self) -> pulumi.Input[_builtins.int]:
         """
         The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+
         > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
         """
         return pulumi.get(self, "weight")
@@ -344,6 +351,7 @@ class EndpointGroupEndpointConfigurationArgs:
     def sub_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The private IP address of the ENI.
+
         > **NOTE:** `sub_address` is valid only when `type` is set to `ENI`.
         """
         return pulumi.get(self, "sub_address")
@@ -438,6 +446,7 @@ class ForwardingRuleRuleActionArgsDict(TypedDict):
     forward_group_config: NotRequired[pulumi.Input[Optional['ForwardingRuleRuleActionForwardGroupConfigArgsDict']]]
     """
     Forwarding configuration. See `forward_group_config` below.
+
     > **NOTE:** From version 1.207.0, We recommend that you do not use `forward_group_config`, and we recommend that you use the `rule_action_type` and `rule_action_value` to configure forwarding actions.
     """
     rule_action_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -456,6 +465,7 @@ class ForwardingRuleRuleActionArgs:
         :param pulumi.Input[_builtins.int] order: Forwarding priority.
         :param pulumi.Input[_builtins.str] rule_action_type: The type of the forwarding action. Valid values: `ForwardGroup`, `Redirect`, `FixResponse`, `Rewrite`, `AddHeader`, `RemoveHeader`, `Drop`.
         :param pulumi.Input['ForwardingRuleRuleActionForwardGroupConfigArgs'] forward_group_config: Forwarding configuration. See `forward_group_config` below.
+               
                > **NOTE:** From version 1.207.0, We recommend that you do not use `forward_group_config`, and we recommend that you use the `rule_action_type` and `rule_action_value` to configure forwarding actions.
         :param pulumi.Input[_builtins.str] rule_action_value: The value of the forwarding action type. For more information, see [How to use it](https://www.alibabacloud.com/help/en/global-accelerator/latest/api-ga-2019-11-20-createforwardingrules).
         """
@@ -495,6 +505,7 @@ class ForwardingRuleRuleActionArgs:
     def forward_group_config(self) -> pulumi.Input[Optional['ForwardingRuleRuleActionForwardGroupConfigArgs']]:
         """
         Forwarding configuration. See `forward_group_config` below.
+
         > **NOTE:** From version 1.207.0, We recommend that you do not use `forward_group_config`, and we recommend that you use the `rule_action_type` and `rule_action_value` to configure forwarding actions.
         """
         return pulumi.get(self, "forward_group_config")
@@ -575,11 +586,14 @@ class ForwardingRuleRuleActionForwardGroupConfigServerGroupTupleArgs:
 class ForwardingRuleRuleConditionArgsDict(TypedDict):
     rule_condition_type: pulumi.Input[_builtins.str]
     """
-    The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+    The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+
+    > **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
     """
     host_configs: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ForwardingRuleRuleConditionHostConfigArgsDict']]]]]
     """
     The configuration of the domain name. See `host_config` below.
+
     > **NOTE:** From version 1.231.0, We recommend that you do not use `path_config` or `host_config`, and we recommend that you use the `rule_condition_type` and `rule_condition_value` to configure forwarding conditions.
     """
     path_config: NotRequired[pulumi.Input[Optional['ForwardingRuleRuleConditionPathConfigArgsDict']]]
@@ -599,8 +613,11 @@ class ForwardingRuleRuleConditionArgs:
                  path_config: pulumi.Input[Optional['ForwardingRuleRuleConditionPathConfigArgs']] = None,
                  rule_condition_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] rule_condition_type: The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+        :param pulumi.Input[_builtins.str] rule_condition_type: The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+               
+               > **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
         :param pulumi.Input[Sequence[pulumi.Input['ForwardingRuleRuleConditionHostConfigArgs']]] host_configs: The configuration of the domain name. See `host_config` below.
+               
                > **NOTE:** From version 1.231.0, We recommend that you do not use `path_config` or `host_config`, and we recommend that you use the `rule_condition_type` and `rule_condition_value` to configure forwarding conditions.
         :param pulumi.Input['ForwardingRuleRuleConditionPathConfigArgs'] path_config: The configuration of the path. See `path_config` below.
         :param pulumi.Input[_builtins.str] rule_condition_value: The value of the forwarding condition type. For more information, see [How to use it](https://www.alibabacloud.com/help/en/global-accelerator/latest/api-ga-2019-11-20-createforwardingrules).
@@ -617,7 +634,9 @@ class ForwardingRuleRuleConditionArgs:
     @pulumi.getter(name="ruleConditionType")
     def rule_condition_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+        The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+
+        > **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
         """
         return pulumi.get(self, "rule_condition_type")
 
@@ -630,6 +649,7 @@ class ForwardingRuleRuleConditionArgs:
     def host_configs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ForwardingRuleRuleConditionHostConfigArgs']]]]:
         """
         The configuration of the domain name. See `host_config` below.
+
         > **NOTE:** From version 1.231.0, We recommend that you do not use `path_config` or `host_config`, and we recommend that you use the `rule_condition_type` and `rule_condition_value` to configure forwarding conditions.
         """
         return pulumi.get(self, "host_configs")
@@ -904,5 +924,74 @@ class ListenerPortRangeArgs:
     @to_port.setter
     def to_port(self, value: pulumi.Input[_builtins.int]):
         pulumi.set(self, "to_port", value)
+
+
+class ResourceAttachmentTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+    """
+
+@pulumi.input_type
+class ResourceAttachmentTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 read: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
 
 

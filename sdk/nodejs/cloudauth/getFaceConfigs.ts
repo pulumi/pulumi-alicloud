@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.137.0+.
+ * > **NOTE:** Available since v1.137.0+.
  *
  * ## Example Usage
  *
@@ -49,7 +49,7 @@ export interface GetFaceConfigsArgs {
      */
     ids?: string[];
     /**
-     * A regex string to filter results by biz_name.
+     * A regex string to filter results by `bizName`.
      */
     nameRegex?: string;
     /**
@@ -62,6 +62,9 @@ export interface GetFaceConfigsArgs {
  * A collection of values returned by getFaceConfigs.
  */
 export interface GetFaceConfigsResult {
+    /**
+     * A list of Cloudauth Face Configs.
+     */
     readonly configs: outputs.cloudauth.GetFaceConfigsConfig[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -69,13 +72,16 @@ export interface GetFaceConfigsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Face Config names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
 }
 /**
  * This data source provides the Cloudauth Face Configs of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.137.0+.
+ * > **NOTE:** Available since v1.137.0+.
  *
  * ## Example Usage
  *
@@ -115,7 +121,7 @@ export interface GetFaceConfigsOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A regex string to filter results by biz_name.
+     * A regex string to filter results by `bizName`.
      */
     nameRegex?: pulumi.Input<string | undefined>;
     /**

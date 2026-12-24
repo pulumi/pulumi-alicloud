@@ -79,28 +79,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/clientCertificate:ClientCertificate")
 public class ClientCertificate extends com.pulumi.resources.CustomResource {
     /**
-     * ClientCertificate Id
+     * (String) ClientCertificate Id
      * 
      */
     @Export(name="clientCertId", refs={String.class}, tree="[0]")
     private Output<String> clientCertId;
 
     /**
-     * @return ClientCertificate Id
+     * @return (String) ClientCertificate Id
      * 
      */
     public Output<String> clientCertId() {
         return this.clientCertId;
     }
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the certificate was created.
+     * @return (String) The time when the certificate was created.
      * 
      */
     public Output<String> createTime() {
@@ -125,7 +125,9 @@ public class ClientCertificate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.csr);
     }
     /**
-     * The private key algorithm type.
+     * The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -134,7 +136,9 @@ public class ClientCertificate extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> pkeyType;
 
     /**
-     * @return The private key algorithm type.
+     * @return The private key algorithm type. Required when `csr` is not provided. Supported values:
+     * - `RSA`: RSA algorithm.
+     * - `ECC`: ECC algorithm.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 

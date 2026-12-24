@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Flow Logs of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.122.0+.
+// > **NOTE:** Available since v1.122.0+.
 //
 // ## Example Usage
 //
@@ -84,21 +84,31 @@ type GetVpcFlowLogsArgs struct {
 
 // A collection of values returned by getVpcFlowLogs.
 type GetVpcFlowLogsResult struct {
+	// (String) The Description of flow log.
 	Description *string `pulumi:"description"`
+	// (String) The flow log name.
 	FlowLogName *string `pulumi:"flowLogName"`
 	// The provider-assigned unique ID for this managed resource.
-	Id           string              `pulumi:"id"`
-	Ids          []string            `pulumi:"ids"`
-	LogStoreName *string             `pulumi:"logStoreName"`
-	Logs         []GetVpcFlowLogsLog `pulumi:"logs"`
-	NameRegex    *string             `pulumi:"nameRegex"`
-	Names        []string            `pulumi:"names"`
-	OutputFile   *string             `pulumi:"outputFile"`
-	ProjectName  *string             `pulumi:"projectName"`
-	ResourceId   *string             `pulumi:"resourceId"`
-	ResourceType *string             `pulumi:"resourceType"`
-	Status       *string             `pulumi:"status"`
-	TrafficType  *string             `pulumi:"trafficType"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The log store name.
+	LogStoreName *string `pulumi:"logStoreName"`
+	// A list of Vpc Flow Logs.
+	Logs      []GetVpcFlowLogsLog `pulumi:"logs"`
+	NameRegex *string             `pulumi:"nameRegex"`
+	// (List) A list of Flow Log names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// (String) The project name.
+	ProjectName *string `pulumi:"projectName"`
+	// (String) The resource id.
+	ResourceId *string `pulumi:"resourceId"`
+	// (String) The resource type.
+	ResourceType *string `pulumi:"resourceType"`
+	// (String) The status of flow log.
+	Status *string `pulumi:"status"`
+	// (String) The traffic type.
+	TrafficType *string `pulumi:"trafficType"`
 }
 
 func GetVpcFlowLogsOutput(ctx *pulumi.Context, args GetVpcFlowLogsOutputArgs, opts ...pulumi.InvokeOption) GetVpcFlowLogsResultOutput {
@@ -151,10 +161,12 @@ func (o GetVpcFlowLogsResultOutput) ToGetVpcFlowLogsResultOutputWithContext(ctx 
 	return o
 }
 
+// (String) The Description of flow log.
 func (o GetVpcFlowLogsResultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
+// (String) The flow log name.
 func (o GetVpcFlowLogsResultOutput) FlowLogName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.FlowLogName }).(pulumi.StringPtrOutput)
 }
@@ -168,10 +180,12 @@ func (o GetVpcFlowLogsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The log store name.
 func (o GetVpcFlowLogsResultOutput) LogStoreName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.LogStoreName }).(pulumi.StringPtrOutput)
 }
 
+// A list of Vpc Flow Logs.
 func (o GetVpcFlowLogsResultOutput) Logs() GetVpcFlowLogsLogArrayOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) []GetVpcFlowLogsLog { return v.Logs }).(GetVpcFlowLogsLogArrayOutput)
 }
@@ -180,6 +194,7 @@ func (o GetVpcFlowLogsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Flow Log names.
 func (o GetVpcFlowLogsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -188,22 +203,27 @@ func (o GetVpcFlowLogsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The project name.
 func (o GetVpcFlowLogsResultOutput) ProjectName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.ProjectName }).(pulumi.StringPtrOutput)
 }
 
+// (String) The resource id.
 func (o GetVpcFlowLogsResultOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The resource type.
 func (o GetVpcFlowLogsResultOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of flow log.
 func (o GetVpcFlowLogsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// (String) The traffic type.
 func (o GetVpcFlowLogsResultOutput) TrafficType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsResult) *string { return v.TrafficType }).(pulumi.StringPtrOutput)
 }

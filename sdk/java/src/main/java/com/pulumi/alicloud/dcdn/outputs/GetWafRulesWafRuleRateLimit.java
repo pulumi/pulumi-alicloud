@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetWafRulesWafRuleRateLimit {
     /**
-     * @return The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+     * @return (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
      * 
      */
     private Integer interval;
@@ -24,29 +24,29 @@ public final class GetWafRulesWafRuleRateLimit {
      */
     private List<GetWafRulesWafRuleRateLimitStatus> statuses;
     /**
-     * @return The subfield of the target field.
+     * @return (String) The subfield of the target field.
      * 
      */
     private String subKey;
     /**
-     * @return The statistical field for frequency control.
+     * @return (String) The statistical field for frequency control.
      * 
      */
     private String target;
     /**
-     * @return The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+     * @return (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
      * 
      */
     private Integer threshold;
     /**
-     * @return The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+     * @return (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
      * 
      */
     private Integer ttl;
 
     private GetWafRulesWafRuleRateLimit() {}
     /**
-     * @return The statistical interval. Valid values: 5 to 1800. Unit: seconds.
+     * @return (Int) The statistical interval. Valid values: `5` to `1800`. Unit: seconds.
      * 
      */
     public Integer interval() {
@@ -60,28 +60,28 @@ public final class GetWafRulesWafRuleRateLimit {
         return this.statuses;
     }
     /**
-     * @return The subfield of the target field.
+     * @return (String) The subfield of the target field.
      * 
      */
     public String subKey() {
         return this.subKey;
     }
     /**
-     * @return The statistical field for frequency control.
+     * @return (String) The statistical field for frequency control.
      * 
      */
     public String target() {
         return this.target;
     }
     /**
-     * @return The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+     * @return (Int) The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
      * 
      */
     public Integer threshold() {
         return this.threshold;
     }
     /**
-     * @return The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+     * @return (Int) The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
      * 
      */
     public Integer ttl() {

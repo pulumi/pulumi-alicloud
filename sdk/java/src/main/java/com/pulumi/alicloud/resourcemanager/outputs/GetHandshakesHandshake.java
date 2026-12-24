@@ -11,52 +11,52 @@ import java.util.Objects;
 @CustomType
 public final class GetHandshakesHandshake {
     /**
-     * @return The time when the invitation expires.
+     * @return (String) The time when the invitation expires.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the invitation.
+     * @return (String) The ID of the invitation.
      * 
      */
     private String handshakeId;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String id;
     /**
-     * @return (Available in v1.114.0+) The real name of the invited account.
+     * @return (String, Available in v1.114.0+) The real name of the invited account.
      * 
      */
     private String invitedAccountRealName;
     /**
-     * @return The ID of the master account of the resource directory.
+     * @return (String) The ID of the master account of the resource directory.
      * 
      */
     private String masterAccountId;
     /**
-     * @return The name of the master account of the resource directory.
+     * @return (String) The name of the master account of the resource directory.
      * 
      */
     private String masterAccountName;
     /**
-     * @return (Available in v1.114.0+) The real name of the master account of the resource directory.
+     * @return (String, Available in v1.114.0+) The real name of the master account of the resource directory.
      * 
      */
     private String masterAccountRealName;
     /**
-     * @return The time when the invitation was modified.
+     * @return (String) The time when the invitation was modified.
      * 
      */
     private String modifyTime;
     /**
-     * @return The invitation note.
+     * @return (String) The invitation note.
      * 
      */
     private String note;
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     private String resourceDirectoryId;
@@ -66,82 +66,82 @@ public final class GetHandshakesHandshake {
      */
     private String status;
     /**
-     * @return The ID or logon email address of the invited account.
+     * @return (String) The ID or logon email address of the invited account.
      * 
      */
     private String targetEntity;
     /**
-     * @return The type of the invited account.
+     * @return (String) The type of the invited account.
      * 
      */
     private String targetType;
 
     private GetHandshakesHandshake() {}
     /**
-     * @return The time when the invitation expires.
+     * @return (String) The time when the invitation expires.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the invitation.
+     * @return (String) The ID of the invitation.
      * 
      */
     public String handshakeId() {
         return this.handshakeId;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available in v1.114.0+) The real name of the invited account.
+     * @return (String, Available in v1.114.0+) The real name of the invited account.
      * 
      */
     public String invitedAccountRealName() {
         return this.invitedAccountRealName;
     }
     /**
-     * @return The ID of the master account of the resource directory.
+     * @return (String) The ID of the master account of the resource directory.
      * 
      */
     public String masterAccountId() {
         return this.masterAccountId;
     }
     /**
-     * @return The name of the master account of the resource directory.
+     * @return (String) The name of the master account of the resource directory.
      * 
      */
     public String masterAccountName() {
         return this.masterAccountName;
     }
     /**
-     * @return (Available in v1.114.0+) The real name of the master account of the resource directory.
+     * @return (String, Available in v1.114.0+) The real name of the master account of the resource directory.
      * 
      */
     public String masterAccountRealName() {
         return this.masterAccountRealName;
     }
     /**
-     * @return The time when the invitation was modified.
+     * @return (String) The time when the invitation was modified.
      * 
      */
     public String modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return The invitation note.
+     * @return (String) The invitation note.
      * 
      */
     public String note() {
         return this.note;
     }
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     public String resourceDirectoryId() {
@@ -155,14 +155,14 @@ public final class GetHandshakesHandshake {
         return this.status;
     }
     /**
-     * @return The ID or logon email address of the invited account.
+     * @return (String) The ID or logon email address of the invited account.
      * 
      */
     public String targetEntity() {
         return this.targetEntity;
     }
     /**
-     * @return The type of the invited account.
+     * @return (String) The type of the invited account.
      * 
      */
     public String targetType() {

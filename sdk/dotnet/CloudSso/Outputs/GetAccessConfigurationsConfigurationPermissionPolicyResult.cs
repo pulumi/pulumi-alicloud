@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class GetAccessConfigurationsConfigurationPermissionPolicyResult
     {
         /// <summary>
-        /// The Creation time of policy.
+        /// (String) The Creation time of policy.
         /// </summary>
         public readonly string AddTime;
         /// <summary>
-        /// The Content of Policy.
+        /// (String) The Content of Policy.
         /// </summary>
         public readonly string PermissionPolicyDocument;
         /// <summary>
-        /// The Policy Name of policy.
+        /// (String) The Policy Name of policy.
         /// </summary>
         public readonly string PermissionPolicyName;
         /// <summary>
-        /// The Policy Type of policy. Valid values: `System`, `Inline`.
+        /// (String) The Policy Type of policy. Valid values: `System`, `Inline`.
         /// </summary>
         public readonly string PermissionPolicyType;
 

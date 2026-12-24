@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> HostVpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the cloud service.
+        /// (String) The status of the cloud service.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -255,7 +255,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? HostVpcId { get; set; }
 
         /// <summary>
-        /// The status of the cloud service.
+        /// (String) The status of the cloud service.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

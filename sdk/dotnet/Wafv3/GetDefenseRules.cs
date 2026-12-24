@@ -659,7 +659,7 @@ namespace Pulumi.AliCloud.Wafv3
     public sealed class GetDefenseRulesResult
     {
         /// <summary>
-        /// The protection rule type.
+        /// (String) The protection rule type.
         /// </summary>
         public readonly string? DefenseType;
         public readonly bool? EnableDetails;
@@ -668,18 +668,18 @@ namespace Pulumi.AliCloud.Wafv3
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Defense Rule IDs.
+        /// (List) A list of Defense Rule IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string InstanceId;
         public readonly string? OutputFile;
         public readonly string? Query;
         /// <summary>
-        /// The type of the rule.
+        /// (String) The type of the rule.
         /// </summary>
         public readonly string? RuleType;
         /// <summary>
-        /// A list of Defense Rule Entries. Each element contains the following attributes:
+        /// A list of Defense Rule Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleResult> Rules;
 

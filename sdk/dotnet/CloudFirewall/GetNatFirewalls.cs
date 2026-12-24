@@ -412,7 +412,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public string? RegionNo { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the NAT firewall. Supported values:
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -498,7 +498,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? RegionNo { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the NAT firewall. Supported values:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -520,7 +520,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class GetNatFirewallsResult
     {
         /// <summary>
-        /// A list of Nat Firewall Entries. Each element contains the following attributes:
+        /// A list of Nat Firewall Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNatFirewallsFirewallResult> Firewalls;
         /// <summary>
@@ -528,39 +528,39 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Nat Firewall IDs.
+        /// (List) A list of Nat Firewall IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;
         /// <summary>
-        /// Member Account ID
+        /// (Int) Member Account ID
         /// </summary>
         public readonly int? MemberUid;
         /// <summary>
-        /// NAT gateway ID
+        /// (String) NAT gateway ID
         /// </summary>
         public readonly string? NatGatewayId;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// NAT firewall ID
+        /// (String) NAT firewall ID
         /// </summary>
         public readonly string? ProxyId;
         /// <summary>
-        /// NAT firewall name
+        /// (String) NAT firewall name
         /// </summary>
         public readonly string? ProxyName;
         /// <summary>
-        /// The region ID of the NAT firewall.
+        /// (String) The region ID of the NAT firewall.
         /// </summary>
         public readonly string? RegionNo;
         /// <summary>
-        /// The status of the NAT firewall.
+        /// (String) The status of the NAT firewall.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the VPC instance.
+        /// (String) The ID of the VPC instance.
         /// </summary>
         public readonly string? VpcId;
 

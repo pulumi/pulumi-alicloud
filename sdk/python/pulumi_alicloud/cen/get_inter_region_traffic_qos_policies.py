@@ -87,7 +87,7 @@ class GetInterRegionTrafficQosPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Inter Region Traffic Qos Policy names.
+        (List) A list of Inter Region Traffic Qos Policy names.
         """
         return pulumi.get(self, "names")
 
@@ -100,7 +100,7 @@ class GetInterRegionTrafficQosPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetInterRegionTrafficQosPoliciesPolicyResult']:
         """
-        A list of Cen Inter Region Traffic Qos Policies. Each element contains the following attributes:
+        A list of Cen Inter Region Traffic Qos Policies.
         """
         return pulumi.get(self, "policies")
 
@@ -108,7 +108,7 @@ class GetInterRegionTrafficQosPoliciesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Inter Region Traffic Qos Policy.
+        (String) The status of the Inter Region Traffic Qos Policy.
         """
         return pulumi.get(self, "status")
 
@@ -131,7 +131,7 @@ class GetInterRegionTrafficQosPoliciesResult:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> _builtins.str:
         """
-        The ID of the inter-region connection.
+        (String) The ID of the inter-region connection.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -139,7 +139,7 @@ class GetInterRegionTrafficQosPoliciesResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> _builtins.str:
         """
-        The ID of the transit router.
+        (String) The ID of the transit router.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -177,7 +177,7 @@ def get_inter_region_traffic_qos_policies(ids: Optional[Sequence[_builtins.str]]
     """
     This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -201,7 +201,7 @@ def get_inter_region_traffic_qos_policies(ids: Optional[Sequence[_builtins.str]]
     :param Sequence[_builtins.str] ids: A list of Inter Region Traffic Qos Policy IDs.
     :param _builtins.str name_regex: A regex string to filter results by Inter Region Traffic Qos Policy name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+    :param _builtins.str status: The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
     :param _builtins.str traffic_qos_policy_description: The description of the QoS policy.
     :param _builtins.str traffic_qos_policy_id: The ID of the QoS policy.
     :param _builtins.str traffic_qos_policy_name: The name of the QoS policy.
@@ -247,7 +247,7 @@ def get_inter_region_traffic_qos_policies_output(ids: pulumi.Input[Optional[Sequ
     """
     This data source provides the Cen Inter Region Traffic Qos Policies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -271,7 +271,7 @@ def get_inter_region_traffic_qos_policies_output(ids: pulumi.Input[Optional[Sequ
     :param Sequence[_builtins.str] ids: A list of Inter Region Traffic Qos Policy IDs.
     :param _builtins.str name_regex: A regex string to filter results by Inter Region Traffic Qos Policy name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
+    :param _builtins.str status: The status of the traffic scheduling policy. Valid Value: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`. Valid values: `Creating`, `Active`, `Modifying`, `Deleting`, `Deleted`.
     :param _builtins.str traffic_qos_policy_description: The description of the QoS policy.
     :param _builtins.str traffic_qos_policy_id: The ID of the QoS policy.
     :param _builtins.str traffic_qos_policy_name: The name of the QoS policy.

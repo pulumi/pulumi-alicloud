@@ -45,7 +45,7 @@ class BgpGroupArgs:
                
                > **NOTE:** Note A router that runs BGP typically belongs to only one AS. If you need to replace an AS with a new one, but you cannot immediately modify BGP configurations due to business requirements, you can specify a fake AS number to establish a connection with the local end. This ensures service continuity in scenarios such as AS migration or AS merging.
         :param pulumi.Input[_builtins.int] local_asn: The custom ASN on the Alibaba Cloud side. Valid values:
-        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: 110.
+        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: `110`.
         """
         pulumi.set(__self__, "peer_asn", peer_asn)
         pulumi.set(__self__, "router_id", router_id)
@@ -182,7 +182,7 @@ class BgpGroupArgs:
     @pulumi.getter(name="routeLimit")
     def route_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of routes supported by a BGP peer. Default value: 110.
+        The maximum number of routes supported by a BGP peer. Default value: `110`.
         """
         return pulumi.get(self, "route_limit")
 
@@ -221,10 +221,10 @@ class _BgpGroupState:
                > **NOTE:** Note A router that runs BGP typically belongs to only one AS. If you need to replace an AS with a new one, but you cannot immediately modify BGP configurations due to business requirements, you can specify a fake AS number to establish a connection with the local end. This ensures service continuity in scenarios such as AS migration or AS merging.
         :param pulumi.Input[_builtins.int] local_asn: The custom ASN on the Alibaba Cloud side. Valid values:
         :param pulumi.Input[_builtins.int] peer_asn: The ASN of the gateway device in the data center.
-        :param pulumi.Input[_builtins.str] region_id: The Region ID of the BGP group.
-        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: 110.
+        :param pulumi.Input[_builtins.str] region_id: (String) The Region ID of the BGP group.
+        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: `110`.
         :param pulumi.Input[_builtins.str] router_id: The ID of the virtual border router (VBR) that is associated with the BGP group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if auth_key is not None:
             pulumi.set(__self__, "auth_key", auth_key)
@@ -355,7 +355,7 @@ class _BgpGroupState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Region ID of the BGP group.
+        (String) The Region ID of the BGP group.
         """
         return pulumi.get(self, "region_id")
 
@@ -367,7 +367,7 @@ class _BgpGroupState:
     @pulumi.getter(name="routeLimit")
     def route_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum number of routes supported by a BGP peer. Default value: 110.
+        The maximum number of routes supported by a BGP peer. Default value: `110`.
         """
         return pulumi.get(self, "route_limit")
 
@@ -391,7 +391,7 @@ class _BgpGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -485,7 +485,7 @@ class BgpGroup(pulumi.CustomResource):
                > **NOTE:** Note A router that runs BGP typically belongs to only one AS. If you need to replace an AS with a new one, but you cannot immediately modify BGP configurations due to business requirements, you can specify a fake AS number to establish a connection with the local end. This ensures service continuity in scenarios such as AS migration or AS merging.
         :param pulumi.Input[_builtins.int] local_asn: The custom ASN on the Alibaba Cloud side. Valid values:
         :param pulumi.Input[_builtins.int] peer_asn: The ASN of the gateway device in the data center.
-        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: 110.
+        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: `110`.
         :param pulumi.Input[_builtins.str] router_id: The ID of the virtual border router (VBR) that is associated with the BGP group.
         """
         ...
@@ -639,10 +639,10 @@ class BgpGroup(pulumi.CustomResource):
                > **NOTE:** Note A router that runs BGP typically belongs to only one AS. If you need to replace an AS with a new one, but you cannot immediately modify BGP configurations due to business requirements, you can specify a fake AS number to establish a connection with the local end. This ensures service continuity in scenarios such as AS migration or AS merging.
         :param pulumi.Input[_builtins.int] local_asn: The custom ASN on the Alibaba Cloud side. Valid values:
         :param pulumi.Input[_builtins.int] peer_asn: The ASN of the gateway device in the data center.
-        :param pulumi.Input[_builtins.str] region_id: The Region ID of the BGP group.
-        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: 110.
+        :param pulumi.Input[_builtins.str] region_id: (String) The Region ID of the BGP group.
+        :param pulumi.Input[_builtins.int] route_limit: The maximum number of routes supported by a BGP peer. Default value: `110`.
         :param pulumi.Input[_builtins.str] router_id: The ID of the virtual border router (VBR) that is associated with the BGP group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -764,7 +764,7 @@ class BgpGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Region ID of the BGP group.
+        (String) The Region ID of the BGP group.
         """
         return pulumi.get(self, "region_id")
 
@@ -772,7 +772,7 @@ class BgpGroup(pulumi.CustomResource):
     @pulumi.getter(name="routeLimit")
     def route_limit(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum number of routes supported by a BGP peer. Default value: 110.
+        The maximum number of routes supported by a BGP peer. Default value: `110`.
         """
         return pulumi.get(self, "route_limit")
 
@@ -788,7 +788,7 @@ class BgpGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

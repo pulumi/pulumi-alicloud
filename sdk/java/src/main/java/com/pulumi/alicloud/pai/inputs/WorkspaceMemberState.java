@@ -17,14 +17,14 @@ public final class WorkspaceMemberState extends com.pulumi.resources.ResourceArg
     public static final WorkspaceMemberState Empty = new WorkspaceMemberState();
 
     /**
-     * The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+     * (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+     * @return (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,14 +32,14 @@ public final class WorkspaceMemberState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The member ID.
+     * (String) The member ID.
      * 
      */
     @Import(name="memberId")
     private @Nullable Output<String> memberId;
 
     /**
-     * @return The member ID.
+     * @return (String) The member ID.
      * 
      */
     public Optional<Output<String>> memberId() {
@@ -120,7 +120,7 @@ public final class WorkspaceMemberState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+         * @param createTime (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class WorkspaceMemberState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
+         * @param createTime (String) The time when the workspace is created, in UTC. The time follows the ISO 8601 standard.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class WorkspaceMemberState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param memberId The member ID.
+         * @param memberId (String) The member ID.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class WorkspaceMemberState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param memberId The member ID.
+         * @param memberId (String) The member ID.
          * 
          * @return builder
          * 

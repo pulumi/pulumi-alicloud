@@ -57,11 +57,11 @@ export interface GetTransitRouterAvailableResourcesResult {
     readonly id: string;
     readonly outputFile?: string;
     /**
-     * A list of Cen Transit Router Available Resources. Each element contains the following attributes:
+     * A list of Cen Transit Router Available Resources.
      */
     readonly resources: outputs.cen.GetTransitRouterAvailableResourcesResource[];
     /**
-     * (Available since v1.225.0) Indicates whether the zone supports the multicast feature.
+     * (Bool, Available since v1.225.0) Indicates whether the zone supports the multicast feature.
      */
     readonly supportMulticast?: boolean;
 }

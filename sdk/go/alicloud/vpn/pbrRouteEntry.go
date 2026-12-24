@@ -18,6 +18,8 @@ import (
 //
 // For information about VPN Pbr Route Entry and how to use it, see [What is VPN Pbr Route Entry](https://www.alibabacloud.com/help/en/doc-detail/127248.html).
 //
+// > **NOTE:** The example requires an existing active IPsec VPN gateway that supports dual-tunnel IPsec connections and BGP. Set `vpnGatewayId` to that gateway's ID.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -40,10 +42,9 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := vpn.GetGateways(ctx, &vpn.GetGatewaysArgs{}, nil)
-//			if err != nil {
-//				return err
-//			}
+//			// The ID of an existing active IPsec VPN gateway that supports dual-tunnel IPsec connections and BGP.
+//			var vpnGatewayId interface{}
+//			cfg.RequireObject("vpnGatewayId", &vpnGatewayId)
 //			defaultCustomerGateway, err := vpn.NewCustomerGateway(ctx, "defaultCustomerGateway", &vpn.CustomerGatewayArgs{
 //				Description:         pulumi.String("defaultCustomerGateway"),
 //				IpAddress:           pulumi.String("2.2.2.5"),
@@ -62,8 +63,8 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			defaultConnection, err := vpn.NewConnection(ctx, "default", &vpn.ConnectionArgs{
-//				VpnGatewayId:      pulumi.String(_default.Ids[0]),
+//			_default, err := vpn.NewConnection(ctx, "default", &vpn.ConnectionArgs{
+//				VpnGatewayId:      pulumi.Any(vpnGatewayId),
 //				VpnConnectionName: pulumi.String(name),
 //				LocalSubnets: pulumi.StringArray{
 //					pulumi.String("3.0.0.0/24"),
@@ -136,10 +137,10 @@ import (
 //				return err
 //			}
 //			_, err = vpn.NewPbrRouteEntry(ctx, "default", &vpn.PbrRouteEntryArgs{
-//				VpnGatewayId: pulumi.String(_default.Ids[0]),
+//				VpnGatewayId: pulumi.Any(vpnGatewayId),
 //				RouteSource:  pulumi.String("192.168.1.0/24"),
 //				RouteDest:    pulumi.String("10.0.0.0/24"),
-//				NextHop:      defaultConnection.ID(),
+//				NextHop:      _default.ID(),
 //				Weight:       pulumi.Int(0),
 //				PublishVpc:   pulumi.Bool(false),
 //			})
@@ -161,22 +162,30 @@ import (
 // ```sh
 // $ pulumi import alicloud:vpn/pbrRouteEntry:PbrRouteEntry example <vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>
 // ```
+//
+// The four-part ID must match exactly one remote route entry. If primary/backup or other route entries share the same four-part key, the ID cannot disambiguate them and the import returns an error instead of selecting one.
 type PbrRouteEntry struct {
 	pulumi.CustomResourceState
 
+	// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The next hop of the policy-based route.
 	NextHop pulumi.StringOutput `pulumi:"nextHop"`
+	// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+	//
+	// > **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+	Priority pulumi.IntOutput `pulumi:"priority"`
 	// Whether to issue the destination route to the VPC.
 	PublishVpc pulumi.BoolOutput `pulumi:"publishVpc"`
 	// The destination CIDR block of the policy-based route.
 	RouteDest pulumi.StringOutput `pulumi:"routeDest"`
 	// The source CIDR block of the policy-based route.
 	RouteSource pulumi.StringOutput `pulumi:"routeSource"`
-	// The status of the vpn pbr route entry.
+	// (String) The status of the vpn pbr route entry.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the vpn gateway.
 	VpnGatewayId pulumi.StringOutput `pulumi:"vpnGatewayId"`
-	// The weight of the policy-based route. Valid values: 0 and 100.
+	// The weight of the policy-based route. Valid values: `0` and `100`.
 	Weight pulumi.IntOutput `pulumi:"weight"`
 }
 
@@ -228,36 +237,48 @@ func GetPbrRouteEntry(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PbrRouteEntry resources.
 type pbrRouteEntryState struct {
+	// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+	Description *string `pulumi:"description"`
 	// The next hop of the policy-based route.
 	NextHop *string `pulumi:"nextHop"`
+	// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+	//
+	// > **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+	Priority *int `pulumi:"priority"`
 	// Whether to issue the destination route to the VPC.
 	PublishVpc *bool `pulumi:"publishVpc"`
 	// The destination CIDR block of the policy-based route.
 	RouteDest *string `pulumi:"routeDest"`
 	// The source CIDR block of the policy-based route.
 	RouteSource *string `pulumi:"routeSource"`
-	// The status of the vpn pbr route entry.
+	// (String) The status of the vpn pbr route entry.
 	Status *string `pulumi:"status"`
 	// The ID of the vpn gateway.
 	VpnGatewayId *string `pulumi:"vpnGatewayId"`
-	// The weight of the policy-based route. Valid values: 0 and 100.
+	// The weight of the policy-based route. Valid values: `0` and `100`.
 	Weight *int `pulumi:"weight"`
 }
 
 type PbrRouteEntryState struct {
+	// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+	Description pulumi.StringPtrInput
 	// The next hop of the policy-based route.
 	NextHop pulumi.StringPtrInput
+	// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+	//
+	// > **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+	Priority pulumi.IntPtrInput
 	// Whether to issue the destination route to the VPC.
 	PublishVpc pulumi.BoolPtrInput
 	// The destination CIDR block of the policy-based route.
 	RouteDest pulumi.StringPtrInput
 	// The source CIDR block of the policy-based route.
 	RouteSource pulumi.StringPtrInput
-	// The status of the vpn pbr route entry.
+	// (String) The status of the vpn pbr route entry.
 	Status pulumi.StringPtrInput
 	// The ID of the vpn gateway.
 	VpnGatewayId pulumi.StringPtrInput
-	// The weight of the policy-based route. Valid values: 0 and 100.
+	// The weight of the policy-based route. Valid values: `0` and `100`.
 	Weight pulumi.IntPtrInput
 }
 
@@ -272,8 +293,14 @@ func PbrRouteEntryExists(ctx *pulumi.Context,
 }
 
 type pbrRouteEntryArgs struct {
+	// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+	Description *string `pulumi:"description"`
 	// The next hop of the policy-based route.
 	NextHop string `pulumi:"nextHop"`
+	// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+	//
+	// > **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+	Priority *int `pulumi:"priority"`
 	// Whether to issue the destination route to the VPC.
 	PublishVpc bool `pulumi:"publishVpc"`
 	// The destination CIDR block of the policy-based route.
@@ -282,14 +309,20 @@ type pbrRouteEntryArgs struct {
 	RouteSource string `pulumi:"routeSource"`
 	// The ID of the vpn gateway.
 	VpnGatewayId string `pulumi:"vpnGatewayId"`
-	// The weight of the policy-based route. Valid values: 0 and 100.
+	// The weight of the policy-based route. Valid values: `0` and `100`.
 	Weight int `pulumi:"weight"`
 }
 
 // The set of arguments for constructing a PbrRouteEntry resource.
 type PbrRouteEntryArgs struct {
+	// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+	Description pulumi.StringPtrInput
 	// The next hop of the policy-based route.
 	NextHop pulumi.StringInput
+	// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+	//
+	// > **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+	Priority pulumi.IntPtrInput
 	// Whether to issue the destination route to the VPC.
 	PublishVpc pulumi.BoolInput
 	// The destination CIDR block of the policy-based route.
@@ -298,7 +331,7 @@ type PbrRouteEntryArgs struct {
 	RouteSource pulumi.StringInput
 	// The ID of the vpn gateway.
 	VpnGatewayId pulumi.StringInput
-	// The weight of the policy-based route. Valid values: 0 and 100.
+	// The weight of the policy-based route. Valid values: `0` and `100`.
 	Weight pulumi.IntInput
 }
 
@@ -389,9 +422,21 @@ func (o PbrRouteEntryOutput) ToPbrRouteEntryOutputWithContext(ctx context.Contex
 	return o
 }
 
+// The description of the policy-based route. The description must be 1 to 100 characters in length. This field is only set when the route entry is created; changing it forces a new resource to be created. The Describe API does not return this field, so the imported state does not contain it and setting it after an import also creates a new resource.
+func (o PbrRouteEntryOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PbrRouteEntry) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
+}
+
 // The next hop of the policy-based route.
 func (o PbrRouteEntryOutput) NextHop() pulumi.StringOutput {
 	return o.ApplyT(func(v *PbrRouteEntry) pulumi.StringOutput { return v.NextHop }).(pulumi.StringOutput)
+}
+
+// The policy priority of the policy-based route. Valid values: `1` to `100`. A smaller value indicates a higher priority. Defaults to `10`. The server assigns this value when the argument is omitted during creation. If you later remove it from the configuration, the current value is retained; set `priority = 10` explicitly to restore `10`.
+//
+// > **NOTE:** Policy priority is available only for VPN gateways that support it; gateways on earlier versions return the `VpnPbrRouteEntryPriority.NotSupport` error when this argument is set. For more information, see [policy route matching rules](https://www.alibabacloud.com/help/doc-detail/110777.html).
+func (o PbrRouteEntryOutput) Priority() pulumi.IntOutput {
+	return o.ApplyT(func(v *PbrRouteEntry) pulumi.IntOutput { return v.Priority }).(pulumi.IntOutput)
 }
 
 // Whether to issue the destination route to the VPC.
@@ -409,7 +454,7 @@ func (o PbrRouteEntryOutput) RouteSource() pulumi.StringOutput {
 	return o.ApplyT(func(v *PbrRouteEntry) pulumi.StringOutput { return v.RouteSource }).(pulumi.StringOutput)
 }
 
-// The status of the vpn pbr route entry.
+// (String) The status of the vpn pbr route entry.
 func (o PbrRouteEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *PbrRouteEntry) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -419,7 +464,7 @@ func (o PbrRouteEntryOutput) VpnGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PbrRouteEntry) pulumi.StringOutput { return v.VpnGatewayId }).(pulumi.StringOutput)
 }
 
-// The weight of the policy-based route. Valid values: 0 and 100.
+// The weight of the policy-based route. Valid values: `0` and `100`.
 func (o PbrRouteEntryOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v *PbrRouteEntry) pulumi.IntOutput { return v.Weight }).(pulumi.IntOutput)
 }

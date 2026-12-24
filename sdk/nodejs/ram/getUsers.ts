@@ -35,22 +35,22 @@ import * as utilities from "../utilities";
  * });
  * const defaultPolicy = new alicloud.ram.Policy("default", {
  *     policyName: "ram-policy-example",
- *     policyDocument: `\\t\\t\\t{
- * \\t\\t\\t\\t\\"Statement\\": [
- * \\t\\t\\t\\t {
- * \\t\\t\\t\\t\\t\\"Action\\": [
- * \\t\\t\\t\\t\\t\\"oss:ListObjects\\",
- * \\t\\t\\t\\t\\t\\"oss:ListObjects\\"
- * \\t\\t\\t  \\t\\t],
- * \\t\\t\\t  \\t\\t\\"Effect\\": \\"Deny\\",
- * \\t\\t\\t  \\t\\t\\"Resource\\": [
- * \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket\\",
- * \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket/*\\"
- * \\t\\t\\t  \\t\\t]
- * \\t\\t\\t\\t }
- * \\t\\t  \\t\\t],
- * \\t\\t\\t\\t\\"Version\\": \\"1\\"
- * \\t\\t\\t}
+ *     policyDocument: `   {
+ *     \\"Statement\\": [
+ *      {
+ *      \\"Action\\": [
+ *      \\"oss:ListObjects\\",
+ *      \\"oss:ListObjects\\"
+ *        ],
+ *        \\"Effect\\": \\"Deny\\",
+ *        \\"Resource\\": [
+ *       \\"acs:oss:*:*:mybucket\\",
+ *       \\"acs:oss:*:*:mybucket/*\\"
+ *        ]
+ *      }
+ *       ],
+ *     \\"Version\\": \\"1\\"
+ *    }
  * `,
  *     description: "this is a policy example",
  *     force: true,
@@ -123,19 +123,19 @@ export interface GetUsersResult {
      */
     readonly id: string;
     /**
-     * A list of ram user IDs.
+     * (List) A list of ram user IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of ram user's name.
+     * (List) A list of ram user's name.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly policyName?: string;
     readonly policyType?: string;
     /**
-     * A list of users. Each element contains the following attributes:
+     * A list of users.
      */
     readonly users: outputs.ram.GetUsersUser[];
 }
@@ -168,22 +168,22 @@ export interface GetUsersResult {
  * });
  * const defaultPolicy = new alicloud.ram.Policy("default", {
  *     policyName: "ram-policy-example",
- *     policyDocument: `\\t\\t\\t{
- * \\t\\t\\t\\t\\"Statement\\": [
- * \\t\\t\\t\\t {
- * \\t\\t\\t\\t\\t\\"Action\\": [
- * \\t\\t\\t\\t\\t\\"oss:ListObjects\\",
- * \\t\\t\\t\\t\\t\\"oss:ListObjects\\"
- * \\t\\t\\t  \\t\\t],
- * \\t\\t\\t  \\t\\t\\"Effect\\": \\"Deny\\",
- * \\t\\t\\t  \\t\\t\\"Resource\\": [
- * \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket\\",
- * \\t\\t\\t\\t\\t\\t\\"acs:oss:*:*:mybucket/*\\"
- * \\t\\t\\t  \\t\\t]
- * \\t\\t\\t\\t }
- * \\t\\t  \\t\\t],
- * \\t\\t\\t\\t\\"Version\\": \\"1\\"
- * \\t\\t\\t}
+ *     policyDocument: `   {
+ *     \\"Statement\\": [
+ *      {
+ *      \\"Action\\": [
+ *      \\"oss:ListObjects\\",
+ *      \\"oss:ListObjects\\"
+ *        ],
+ *        \\"Effect\\": \\"Deny\\",
+ *        \\"Resource\\": [
+ *       \\"acs:oss:*:*:mybucket\\",
+ *       \\"acs:oss:*:*:mybucket/*\\"
+ *        ]
+ *      }
+ *       ],
+ *     \\"Version\\": \\"1\\"
+ *    }
  * `,
  *     description: "this is a policy example",
  *     force: true,

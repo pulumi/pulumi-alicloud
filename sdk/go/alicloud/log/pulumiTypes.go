@@ -120,8 +120,9 @@ func (o AlertAnnotationArrayOutput) Index(i pulumi.IntInput) AlertAnnotationOutp
 }
 
 type AlertGroupConfiguration struct {
+	// Group configuration's fields list when type is custom.
 	Fields []string `pulumi:"fields"`
-	// Group configuration type, including no_group, labels_auto, custom.
+	// Group configuration type, including `noGroup`, `labelsAuto`, custom.
 	Type string `pulumi:"type"`
 }
 
@@ -137,8 +138,9 @@ type AlertGroupConfigurationInput interface {
 }
 
 type AlertGroupConfigurationArgs struct {
+	// Group configuration's fields list when type is custom.
 	Fields pulumi.StringArrayInput `pulumi:"fields"`
-	// Group configuration type, including no_group, labels_auto, custom.
+	// Group configuration type, including `noGroup`, `labelsAuto`, custom.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -219,11 +221,12 @@ func (o AlertGroupConfigurationOutput) ToAlertGroupConfigurationPtrOutputWithCon
 	}).(AlertGroupConfigurationPtrOutput)
 }
 
+// Group configuration's fields list when type is custom.
 func (o AlertGroupConfigurationOutput) Fields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v AlertGroupConfiguration) []string { return v.Fields }).(pulumi.StringArrayOutput)
 }
 
-// Group configuration type, including no_group, labels_auto, custom.
+// Group configuration type, including `noGroup`, `labelsAuto`, custom.
 func (o AlertGroupConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertGroupConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -252,6 +255,7 @@ func (o AlertGroupConfigurationPtrOutput) Elem() AlertGroupConfigurationOutput {
 	}).(AlertGroupConfigurationOutput)
 }
 
+// Group configuration's fields list when type is custom.
 func (o AlertGroupConfigurationPtrOutput) Fields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AlertGroupConfiguration) []string {
 		if v == nil {
@@ -261,7 +265,7 @@ func (o AlertGroupConfigurationPtrOutput) Fields() pulumi.StringArrayOutput {
 	}).(pulumi.StringArrayOutput)
 }
 
-// Group configuration type, including no_group, labels_auto, custom.
+// Group configuration type, including `noGroup`, `labelsAuto`, custom.
 func (o AlertGroupConfigurationPtrOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertGroupConfiguration) *string {
 		if v == nil {
@@ -274,7 +278,7 @@ func (o AlertGroupConfigurationPtrOutput) Type() pulumi.StringPtrOutput {
 type AlertJoinConfiguration struct {
 	// Join condition.
 	Condition string `pulumi:"condition"`
-	// Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+	// Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
 	Type string `pulumi:"type"`
 }
 
@@ -292,7 +296,7 @@ type AlertJoinConfigurationInput interface {
 type AlertJoinConfigurationArgs struct {
 	// Join condition.
 	Condition pulumi.StringInput `pulumi:"condition"`
-	// Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+	// Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -352,7 +356,7 @@ func (o AlertJoinConfigurationOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertJoinConfiguration) string { return v.Condition }).(pulumi.StringOutput)
 }
 
-// Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+// Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
 func (o AlertJoinConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v AlertJoinConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -802,7 +806,7 @@ type AlertQueryList struct {
 	//
 	// Deprecated: Deprecated from 1.161.0+, use store
 	Logstore *string `pulumi:"logstore"`
-	// default disable, whether to use power sql. support auto, enable, disable.
+	// default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
 	PowerSqlMode *string `pulumi:"powerSqlMode"`
 	// Query project.
 	Project *string `pulumi:"project"`
@@ -844,7 +848,7 @@ type AlertQueryListArgs struct {
 	//
 	// Deprecated: Deprecated from 1.161.0+, use store
 	Logstore pulumi.StringPtrInput `pulumi:"logstore"`
-	// default disable, whether to use power sql. support auto, enable, disable.
+	// default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
 	PowerSqlMode pulumi.StringPtrInput `pulumi:"powerSqlMode"`
 	// Query project.
 	Project pulumi.StringPtrInput `pulumi:"project"`
@@ -937,7 +941,7 @@ func (o AlertQueryListOutput) Logstore() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertQueryList) *string { return v.Logstore }).(pulumi.StringPtrOutput)
 }
 
-// default disable, whether to use power sql. support auto, enable, disable.
+// default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
 func (o AlertQueryListOutput) PowerSqlMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertQueryList) *string { return v.PowerSqlMode }).(pulumi.StringPtrOutput)
 }
@@ -1007,12 +1011,14 @@ type AlertSchedule struct {
 	CronExpression *string `pulumi:"cronExpression"`
 	// Day of week when type is Weekly, including 0,1,2,3,4,5,6, 0 for Sunday, 1 for Monday
 	DayOfWeek *int `pulumi:"dayOfWeek"`
-	Delay     *int `pulumi:"delay"`
+	// Delay time for schedule.
+	Delay *int `pulumi:"delay"`
 	// Hour of day when type is Weekly/Daily.
 	Hour *int `pulumi:"hour"`
 	// Execution interval. 60 seconds minimum, such as 60s, 1h. used when type is FixedRate.
-	Interval       *string `pulumi:"interval"`
-	RunImmediately *bool   `pulumi:"runImmediately"`
+	Interval *string `pulumi:"interval"`
+	// Whether to run the alert immediately.
+	RunImmediately *bool `pulumi:"runImmediately"`
 	// Time zone for schedule.
 	TimeZone *string `pulumi:"timeZone"`
 	// including FixedRate,Hourly,Daily,Weekly,Cron.
@@ -1035,12 +1041,14 @@ type AlertScheduleArgs struct {
 	CronExpression pulumi.StringPtrInput `pulumi:"cronExpression"`
 	// Day of week when type is Weekly, including 0,1,2,3,4,5,6, 0 for Sunday, 1 for Monday
 	DayOfWeek pulumi.IntPtrInput `pulumi:"dayOfWeek"`
-	Delay     pulumi.IntPtrInput `pulumi:"delay"`
+	// Delay time for schedule.
+	Delay pulumi.IntPtrInput `pulumi:"delay"`
 	// Hour of day when type is Weekly/Daily.
 	Hour pulumi.IntPtrInput `pulumi:"hour"`
 	// Execution interval. 60 seconds minimum, such as 60s, 1h. used when type is FixedRate.
-	Interval       pulumi.StringPtrInput `pulumi:"interval"`
-	RunImmediately pulumi.BoolPtrInput   `pulumi:"runImmediately"`
+	Interval pulumi.StringPtrInput `pulumi:"interval"`
+	// Whether to run the alert immediately.
+	RunImmediately pulumi.BoolPtrInput `pulumi:"runImmediately"`
 	// Time zone for schedule.
 	TimeZone pulumi.StringPtrInput `pulumi:"timeZone"`
 	// including FixedRate,Hourly,Daily,Weekly,Cron.
@@ -1134,6 +1142,7 @@ func (o AlertScheduleOutput) DayOfWeek() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertSchedule) *int { return v.DayOfWeek }).(pulumi.IntPtrOutput)
 }
 
+// Delay time for schedule.
 func (o AlertScheduleOutput) Delay() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AlertSchedule) *int { return v.Delay }).(pulumi.IntPtrOutput)
 }
@@ -1148,6 +1157,7 @@ func (o AlertScheduleOutput) Interval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertSchedule) *string { return v.Interval }).(pulumi.StringPtrOutput)
 }
 
+// Whether to run the alert immediately.
 func (o AlertScheduleOutput) RunImmediately() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v AlertSchedule) *bool { return v.RunImmediately }).(pulumi.BoolPtrOutput)
 }
@@ -1206,6 +1216,7 @@ func (o AlertSchedulePtrOutput) DayOfWeek() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// Delay time for schedule.
 func (o AlertSchedulePtrOutput) Delay() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *AlertSchedule) *int {
 		if v == nil {
@@ -1235,6 +1246,7 @@ func (o AlertSchedulePtrOutput) Interval() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+// Whether to run the alert immediately.
 func (o AlertSchedulePtrOutput) RunImmediately() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AlertSchedule) *bool {
 		if v == nil {
@@ -1265,7 +1277,7 @@ func (o AlertSchedulePtrOutput) Type() pulumi.StringPtrOutput {
 }
 
 type AlertSeverityConfiguration struct {
-	// Severity when this condition is met.
+	// Severity when this condition is met. The map supports `condition` (condition for each row) and `countCondition` (count's condition for the rows met condition above) keys.
 	EvalCondition map[string]string `pulumi:"evalCondition"`
 	// Severity for new alert, including 2,4,6,8,10 for Report,Low,Medium,High,Critical.
 	Severity int `pulumi:"severity"`
@@ -1283,7 +1295,7 @@ type AlertSeverityConfigurationInput interface {
 }
 
 type AlertSeverityConfigurationArgs struct {
-	// Severity when this condition is met.
+	// Severity when this condition is met. The map supports `condition` (condition for each row) and `countCondition` (count's condition for the rows met condition above) keys.
 	EvalCondition pulumi.StringMapInput `pulumi:"evalCondition"`
 	// Severity for new alert, including 2,4,6,8,10 for Report,Low,Medium,High,Critical.
 	Severity pulumi.IntInput `pulumi:"severity"`
@@ -1340,7 +1352,7 @@ func (o AlertSeverityConfigurationOutput) ToAlertSeverityConfigurationOutputWith
 	return o
 }
 
-// Severity when this condition is met.
+// Severity when this condition is met. The map supports `condition` (condition for each row) and `countCondition` (count's condition for the rows met condition above) keys.
 func (o AlertSeverityConfigurationOutput) EvalCondition() pulumi.StringMapOutput {
 	return o.ApplyT(func(v AlertSeverityConfiguration) map[string]string { return v.EvalCondition }).(pulumi.StringMapOutput)
 }
@@ -1589,8 +1601,6 @@ type EtlEtlSink struct {
 	// Delivery target logstore access key secret.
 	AccessKeySecret *string `pulumi:"accessKeySecret"`
 	// LogETL datasets.
-	//
-	// > **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
 	Datasets []string `pulumi:"datasets"`
 	// Delivery target logstore region.
 	Endpoint string `pulumi:"endpoint"`
@@ -1627,8 +1637,6 @@ type EtlEtlSinkArgs struct {
 	// Delivery target logstore access key secret.
 	AccessKeySecret pulumi.StringPtrInput `pulumi:"accessKeySecret"`
 	// LogETL datasets.
-	//
-	// > **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
 	Datasets pulumi.StringArrayInput `pulumi:"datasets"`
 	// Delivery target logstore region.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
@@ -1710,8 +1718,6 @@ func (o EtlEtlSinkOutput) AccessKeySecret() pulumi.StringPtrOutput {
 }
 
 // LogETL datasets.
-//
-// > **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
 func (o EtlEtlSinkOutput) Datasets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v EtlEtlSink) []string { return v.Datasets }).(pulumi.StringArrayOutput)
 }
@@ -1883,7 +1889,9 @@ func (o OssExportConfigColumnArrayOutput) Index(i pulumi.IntInput) OssExportConf
 }
 
 type OssShipperParquetConfig struct {
+	// The name of the key.
 	Name string `pulumi:"name"`
+	// Type of configuration name.
 	Type string `pulumi:"type"`
 }
 
@@ -1899,7 +1907,9 @@ type OssShipperParquetConfigInput interface {
 }
 
 type OssShipperParquetConfigArgs struct {
+	// The name of the key.
 	Name pulumi.StringInput `pulumi:"name"`
+	// Type of configuration name.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1954,10 +1964,12 @@ func (o OssShipperParquetConfigOutput) ToOssShipperParquetConfigOutputWithContex
 	return o
 }
 
+// The name of the key.
 func (o OssShipperParquetConfigOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v OssShipperParquetConfig) string { return v.Name }).(pulumi.StringOutput)
 }
 
+// Type of configuration name.
 func (o OssShipperParquetConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v OssShipperParquetConfig) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1982,12 +1994,206 @@ func (o OssShipperParquetConfigArrayOutput) Index(i pulumi.IntInput) OssShipperP
 	}).(OssShipperParquetConfigOutput)
 }
 
+type SavedSearchTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read *string `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// SavedSearchTimeoutsInput is an input type that accepts SavedSearchTimeoutsArgs and SavedSearchTimeoutsOutput values.
+// You can construct a concrete instance of `SavedSearchTimeoutsInput` via:
+//
+//	SavedSearchTimeoutsArgs{...}
+type SavedSearchTimeoutsInput interface {
+	pulumi.Input
+
+	ToSavedSearchTimeoutsOutput() SavedSearchTimeoutsOutput
+	ToSavedSearchTimeoutsOutputWithContext(context.Context) SavedSearchTimeoutsOutput
+}
+
+type SavedSearchTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+	Read pulumi.StringPtrInput `pulumi:"read"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (SavedSearchTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*SavedSearchTimeouts)(nil)).Elem()
+}
+
+func (i SavedSearchTimeoutsArgs) ToSavedSearchTimeoutsOutput() SavedSearchTimeoutsOutput {
+	return i.ToSavedSearchTimeoutsOutputWithContext(context.Background())
+}
+
+func (i SavedSearchTimeoutsArgs) ToSavedSearchTimeoutsOutputWithContext(ctx context.Context) SavedSearchTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SavedSearchTimeoutsOutput)
+}
+
+func (i SavedSearchTimeoutsArgs) ToSavedSearchTimeoutsPtrOutput() SavedSearchTimeoutsPtrOutput {
+	return i.ToSavedSearchTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i SavedSearchTimeoutsArgs) ToSavedSearchTimeoutsPtrOutputWithContext(ctx context.Context) SavedSearchTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SavedSearchTimeoutsOutput).ToSavedSearchTimeoutsPtrOutputWithContext(ctx)
+}
+
+// SavedSearchTimeoutsPtrInput is an input type that accepts SavedSearchTimeoutsArgs, SavedSearchTimeoutsPtr and SavedSearchTimeoutsPtrOutput values.
+// You can construct a concrete instance of `SavedSearchTimeoutsPtrInput` via:
+//
+//	        SavedSearchTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type SavedSearchTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToSavedSearchTimeoutsPtrOutput() SavedSearchTimeoutsPtrOutput
+	ToSavedSearchTimeoutsPtrOutputWithContext(context.Context) SavedSearchTimeoutsPtrOutput
+}
+
+type savedSearchTimeoutsPtrType SavedSearchTimeoutsArgs
+
+func SavedSearchTimeoutsPtr(v *SavedSearchTimeoutsArgs) SavedSearchTimeoutsPtrInput {
+	return (*savedSearchTimeoutsPtrType)(v)
+}
+
+func (*savedSearchTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**SavedSearchTimeouts)(nil)).Elem()
+}
+
+func (i *savedSearchTimeoutsPtrType) ToSavedSearchTimeoutsPtrOutput() SavedSearchTimeoutsPtrOutput {
+	return i.ToSavedSearchTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *savedSearchTimeoutsPtrType) ToSavedSearchTimeoutsPtrOutputWithContext(ctx context.Context) SavedSearchTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SavedSearchTimeoutsPtrOutput)
+}
+
+type SavedSearchTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (SavedSearchTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*SavedSearchTimeouts)(nil)).Elem()
+}
+
+func (o SavedSearchTimeoutsOutput) ToSavedSearchTimeoutsOutput() SavedSearchTimeoutsOutput {
+	return o
+}
+
+func (o SavedSearchTimeoutsOutput) ToSavedSearchTimeoutsOutputWithContext(ctx context.Context) SavedSearchTimeoutsOutput {
+	return o
+}
+
+func (o SavedSearchTimeoutsOutput) ToSavedSearchTimeoutsPtrOutput() SavedSearchTimeoutsPtrOutput {
+	return o.ToSavedSearchTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o SavedSearchTimeoutsOutput) ToSavedSearchTimeoutsPtrOutputWithContext(ctx context.Context) SavedSearchTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v SavedSearchTimeouts) *SavedSearchTimeouts {
+		return &v
+	}).(SavedSearchTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SavedSearchTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SavedSearchTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o SavedSearchTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SavedSearchTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o SavedSearchTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SavedSearchTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SavedSearchTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SavedSearchTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type SavedSearchTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (SavedSearchTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**SavedSearchTimeouts)(nil)).Elem()
+}
+
+func (o SavedSearchTimeoutsPtrOutput) ToSavedSearchTimeoutsPtrOutput() SavedSearchTimeoutsPtrOutput {
+	return o
+}
+
+func (o SavedSearchTimeoutsPtrOutput) ToSavedSearchTimeoutsPtrOutputWithContext(ctx context.Context) SavedSearchTimeoutsPtrOutput {
+	return o
+}
+
+func (o SavedSearchTimeoutsPtrOutput) Elem() SavedSearchTimeoutsOutput {
+	return o.ApplyT(func(v *SavedSearchTimeouts) SavedSearchTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret SavedSearchTimeouts
+		return ret
+	}).(SavedSearchTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SavedSearchTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SavedSearchTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o SavedSearchTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SavedSearchTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+func (o SavedSearchTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SavedSearchTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o SavedSearchTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *SavedSearchTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type StoreEncryptConf struct {
 	// Enable encryption. Default false.
 	Enable *bool `pulumi:"enable"`
 	// Supported encryption type, only supports `default`(AES), `m4`.
 	EncryptType *string `pulumi:"encryptType"`
-	// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See userCmkInfo below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
+	// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `userCmkInfo` below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
 	UserCmkInfo *StoreEncryptConfUserCmkInfo `pulumi:"userCmkInfo"`
 }
 
@@ -2007,7 +2213,7 @@ type StoreEncryptConfArgs struct {
 	Enable pulumi.BoolPtrInput `pulumi:"enable"`
 	// Supported encryption type, only supports `default`(AES), `m4`.
 	EncryptType pulumi.StringPtrInput `pulumi:"encryptType"`
-	// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See userCmkInfo below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
+	// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `userCmkInfo` below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
 	UserCmkInfo StoreEncryptConfUserCmkInfoPtrInput `pulumi:"userCmkInfo"`
 }
 
@@ -2098,7 +2304,7 @@ func (o StoreEncryptConfOutput) EncryptType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreEncryptConf) *string { return v.EncryptType }).(pulumi.StringPtrOutput)
 }
 
-// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See userCmkInfo below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
+// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `userCmkInfo` below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
 func (o StoreEncryptConfOutput) UserCmkInfo() StoreEncryptConfUserCmkInfoPtrOutput {
 	return o.ApplyT(func(v StoreEncryptConf) *StoreEncryptConfUserCmkInfo { return v.UserCmkInfo }).(StoreEncryptConfUserCmkInfoPtrOutput)
 }
@@ -2147,7 +2353,7 @@ func (o StoreEncryptConfPtrOutput) EncryptType() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See userCmkInfo below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
+// User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `userCmkInfo` below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
 func (o StoreEncryptConfPtrOutput) UserCmkInfo() StoreEncryptConfUserCmkInfoPtrOutput {
 	return o.ApplyT(func(v *StoreEncryptConf) *StoreEncryptConfUserCmkInfo {
 		if v == nil {
@@ -2335,19 +2541,19 @@ func (o StoreEncryptConfUserCmkInfoPtrOutput) RegionId() pulumi.StringPtrOutput 
 type StoreIndexFieldSearch struct {
 	// The alias of one field.
 	Alias *string `pulumi:"alias"`
-	// Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
+	// Whether the case sensitive for the field. Default to `false`. It is valid when "type" is "text" or "json".
 	CaseSensitive *bool `pulumi:"caseSensitive"`
-	// Whether to enable field analytics. Default to true.
+	// Whether to enable field analytics. Default to `true`.
 	EnableAnalytics *bool `pulumi:"enableAnalytics"`
-	// Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+	// Whether includes the chinese for the field. Default to `false`. It is valid when "type" is "text" or "json".
 	IncludeChinese *bool `pulumi:"includeChinese"`
 	// Use nested index when type is json. See `jsonKeys` below.
 	JsonKeys []StoreIndexFieldSearchJsonKey `pulumi:"jsonKeys"`
-	// When using the jsonKeys field, this field is required.
+	// When using the `jsonKeys` field, this field is required.
 	Name string `pulumi:"name"`
 	// The string of several split words, like "\r", "#". It is valid when "type" is "text" or "json".
 	Token *string `pulumi:"token"`
-	// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+	// The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
 	Type *string `pulumi:"type"`
 }
 
@@ -2365,19 +2571,19 @@ type StoreIndexFieldSearchInput interface {
 type StoreIndexFieldSearchArgs struct {
 	// The alias of one field.
 	Alias pulumi.StringPtrInput `pulumi:"alias"`
-	// Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
+	// Whether the case sensitive for the field. Default to `false`. It is valid when "type" is "text" or "json".
 	CaseSensitive pulumi.BoolPtrInput `pulumi:"caseSensitive"`
-	// Whether to enable field analytics. Default to true.
+	// Whether to enable field analytics. Default to `true`.
 	EnableAnalytics pulumi.BoolPtrInput `pulumi:"enableAnalytics"`
-	// Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+	// Whether includes the chinese for the field. Default to `false`. It is valid when "type" is "text" or "json".
 	IncludeChinese pulumi.BoolPtrInput `pulumi:"includeChinese"`
 	// Use nested index when type is json. See `jsonKeys` below.
 	JsonKeys StoreIndexFieldSearchJsonKeyArrayInput `pulumi:"jsonKeys"`
-	// When using the jsonKeys field, this field is required.
+	// When using the `jsonKeys` field, this field is required.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The string of several split words, like "\r", "#". It is valid when "type" is "text" or "json".
 	Token pulumi.StringPtrInput `pulumi:"token"`
-	// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+	// The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -2437,17 +2643,17 @@ func (o StoreIndexFieldSearchOutput) Alias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearch) *string { return v.Alias }).(pulumi.StringPtrOutput)
 }
 
-// Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
+// Whether the case sensitive for the field. Default to `false`. It is valid when "type" is "text" or "json".
 func (o StoreIndexFieldSearchOutput) CaseSensitive() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearch) *bool { return v.CaseSensitive }).(pulumi.BoolPtrOutput)
 }
 
-// Whether to enable field analytics. Default to true.
+// Whether to enable field analytics. Default to `true`.
 func (o StoreIndexFieldSearchOutput) EnableAnalytics() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearch) *bool { return v.EnableAnalytics }).(pulumi.BoolPtrOutput)
 }
 
-// Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+// Whether includes the chinese for the field. Default to `false`. It is valid when "type" is "text" or "json".
 func (o StoreIndexFieldSearchOutput) IncludeChinese() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearch) *bool { return v.IncludeChinese }).(pulumi.BoolPtrOutput)
 }
@@ -2457,7 +2663,7 @@ func (o StoreIndexFieldSearchOutput) JsonKeys() StoreIndexFieldSearchJsonKeyArra
 	return o.ApplyT(func(v StoreIndexFieldSearch) []StoreIndexFieldSearchJsonKey { return v.JsonKeys }).(StoreIndexFieldSearchJsonKeyArrayOutput)
 }
 
-// When using the jsonKeys field, this field is required.
+// When using the `jsonKeys` field, this field is required.
 func (o StoreIndexFieldSearchOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearch) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -2467,7 +2673,7 @@ func (o StoreIndexFieldSearchOutput) Token() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearch) *string { return v.Token }).(pulumi.StringPtrOutput)
 }
 
-// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+// The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
 func (o StoreIndexFieldSearchOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearch) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2495,13 +2701,11 @@ func (o StoreIndexFieldSearchArrayOutput) Index(i pulumi.IntInput) StoreIndexFie
 type StoreIndexFieldSearchJsonKey struct {
 	// The alias of one field.
 	Alias *string `pulumi:"alias"`
-	// Whether to enable statistics. default to true.
-	//
-	// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
+	// Whether to enable statistics. default to `true`.
 	DocValue *bool `pulumi:"docValue"`
-	// When using the jsonKeys field, this field is required.
+	// When using the `jsonKeys` field, this field is required.
 	Name string `pulumi:"name"`
-	// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+	// The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
 	Type *string `pulumi:"type"`
 }
 
@@ -2519,13 +2723,11 @@ type StoreIndexFieldSearchJsonKeyInput interface {
 type StoreIndexFieldSearchJsonKeyArgs struct {
 	// The alias of one field.
 	Alias pulumi.StringPtrInput `pulumi:"alias"`
-	// Whether to enable statistics. default to true.
-	//
-	// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
+	// Whether to enable statistics. default to `true`.
 	DocValue pulumi.BoolPtrInput `pulumi:"docValue"`
-	// When using the jsonKeys field, this field is required.
+	// When using the `jsonKeys` field, this field is required.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+	// The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -2585,19 +2787,17 @@ func (o StoreIndexFieldSearchJsonKeyOutput) Alias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearchJsonKey) *string { return v.Alias }).(pulumi.StringPtrOutput)
 }
 
-// Whether to enable statistics. default to true.
-//
-// > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
+// Whether to enable statistics. default to `true`.
 func (o StoreIndexFieldSearchJsonKeyOutput) DocValue() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearchJsonKey) *bool { return v.DocValue }).(pulumi.BoolPtrOutput)
 }
 
-// When using the jsonKeys field, this field is required.
+// When using the `jsonKeys` field, this field is required.
 func (o StoreIndexFieldSearchJsonKeyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearchJsonKey) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+// The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
 func (o StoreIndexFieldSearchJsonKeyOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreIndexFieldSearchJsonKey) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -2623,9 +2823,9 @@ func (o StoreIndexFieldSearchJsonKeyArrayOutput) Index(i pulumi.IntInput) StoreI
 }
 
 type StoreIndexFullText struct {
-	// Whether the case sensitive. Default to false.
+	// Whether the case sensitive. Default to `false`.
 	CaseSensitive *bool `pulumi:"caseSensitive"`
-	// Whether includes the chinese. Default to false.
+	// Whether includes the chinese. Default to `false`.
 	IncludeChinese *bool `pulumi:"includeChinese"`
 	// The string of several split words, like "\r", "#"
 	Token *string `pulumi:"token"`
@@ -2643,9 +2843,9 @@ type StoreIndexFullTextInput interface {
 }
 
 type StoreIndexFullTextArgs struct {
-	// Whether the case sensitive. Default to false.
+	// Whether the case sensitive. Default to `false`.
 	CaseSensitive pulumi.BoolPtrInput `pulumi:"caseSensitive"`
-	// Whether includes the chinese. Default to false.
+	// Whether includes the chinese. Default to `false`.
 	IncludeChinese pulumi.BoolPtrInput `pulumi:"includeChinese"`
 	// The string of several split words, like "\r", "#"
 	Token pulumi.StringPtrInput `pulumi:"token"`
@@ -2728,12 +2928,12 @@ func (o StoreIndexFullTextOutput) ToStoreIndexFullTextPtrOutputWithContext(ctx c
 	}).(StoreIndexFullTextPtrOutput)
 }
 
-// Whether the case sensitive. Default to false.
+// Whether the case sensitive. Default to `false`.
 func (o StoreIndexFullTextOutput) CaseSensitive() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v StoreIndexFullText) *bool { return v.CaseSensitive }).(pulumi.BoolPtrOutput)
 }
 
-// Whether includes the chinese. Default to false.
+// Whether includes the chinese. Default to `false`.
 func (o StoreIndexFullTextOutput) IncludeChinese() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v StoreIndexFullText) *bool { return v.IncludeChinese }).(pulumi.BoolPtrOutput)
 }
@@ -2767,7 +2967,7 @@ func (o StoreIndexFullTextPtrOutput) Elem() StoreIndexFullTextOutput {
 	}).(StoreIndexFullTextOutput)
 }
 
-// Whether the case sensitive. Default to false.
+// Whether the case sensitive. Default to `false`.
 func (o StoreIndexFullTextPtrOutput) CaseSensitive() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *StoreIndexFullText) *bool {
 		if v == nil {
@@ -2777,7 +2977,7 @@ func (o StoreIndexFullTextPtrOutput) CaseSensitive() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Whether includes the chinese. Default to false.
+// Whether includes the chinese. Default to `false`.
 func (o StoreIndexFullTextPtrOutput) IncludeChinese() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *StoreIndexFullText) *bool {
 		if v == nil {
@@ -2798,13 +2998,13 @@ func (o StoreIndexFullTextPtrOutput) Token() pulumi.StringPtrOutput {
 }
 
 type StoreShard struct {
-	// The begin value of the shard range(MD5), included in the shard range.
+	// (String) The begin value of the shard range(MD5), included in the shard range.
 	BeginKey *string `pulumi:"beginKey"`
-	// The end value of the shard range(MD5), not included in shard range.
+	// (String) The end value of the shard range(MD5), not included in shard range.
 	EndKey *string `pulumi:"endKey"`
-	// The ID of the shard.
+	// (Int) The ID of the shard.
 	Id *int `pulumi:"id"`
-	// Shard status, only two status of `readwrite` and `readonly`.
+	// (String) Shard status, only two status of `readwrite` and `readonly`.
 	Status *string `pulumi:"status"`
 }
 
@@ -2820,13 +3020,13 @@ type StoreShardInput interface {
 }
 
 type StoreShardArgs struct {
-	// The begin value of the shard range(MD5), included in the shard range.
+	// (String) The begin value of the shard range(MD5), included in the shard range.
 	BeginKey pulumi.StringPtrInput `pulumi:"beginKey"`
-	// The end value of the shard range(MD5), not included in shard range.
+	// (String) The end value of the shard range(MD5), not included in shard range.
 	EndKey pulumi.StringPtrInput `pulumi:"endKey"`
-	// The ID of the shard.
+	// (Int) The ID of the shard.
 	Id pulumi.IntPtrInput `pulumi:"id"`
-	// Shard status, only two status of `readwrite` and `readonly`.
+	// (String) Shard status, only two status of `readwrite` and `readonly`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -2881,22 +3081,22 @@ func (o StoreShardOutput) ToStoreShardOutputWithContext(ctx context.Context) Sto
 	return o
 }
 
-// The begin value of the shard range(MD5), included in the shard range.
+// (String) The begin value of the shard range(MD5), included in the shard range.
 func (o StoreShardOutput) BeginKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreShard) *string { return v.BeginKey }).(pulumi.StringPtrOutput)
 }
 
-// The end value of the shard range(MD5), not included in shard range.
+// (String) The end value of the shard range(MD5), not included in shard range.
 func (o StoreShardOutput) EndKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreShard) *string { return v.EndKey }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the shard.
+// (Int) The ID of the shard.
 func (o StoreShardOutput) Id() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v StoreShard) *int { return v.Id }).(pulumi.IntPtrOutput)
 }
 
-// Shard status, only two status of `readwrite` and `readonly`.
+// (String) Shard status, only two status of `readwrite` and `readonly`.
 func (o StoreShardOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v StoreShard) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -2922,21 +3122,21 @@ func (o StoreShardArrayOutput) Index(i pulumi.IntInput) StoreShardOutput {
 }
 
 type GetProjectsProject struct {
-	// The description of the project.
+	// (String) The description of the project.
 	Description string `pulumi:"description"`
-	// The ID of the project.
+	// (String) The ID of the project.
 	Id string `pulumi:"id"`
-	// The last modify time of project.
+	// (String) The last modify time of project.
 	LastModifyTime string `pulumi:"lastModifyTime"`
-	// The owner of project.
+	// (String) The owner of project.
 	Owner string `pulumi:"owner"`
-	// The policy of project.
+	// (String, Available in 1.198.0+) The policy of project.
 	Policy string `pulumi:"policy"`
-	// The name of the project.
+	// (String) The name of the project.
 	ProjectName string `pulumi:"projectName"`
-	// The region of project.
+	// (String) The region of project.
 	Region string `pulumi:"region"`
-	// The status of project.
+	// The status of log project. Valid values `Normal` and `Disable`.
 	Status string `pulumi:"status"`
 }
 
@@ -2952,21 +3152,21 @@ type GetProjectsProjectInput interface {
 }
 
 type GetProjectsProjectArgs struct {
-	// The description of the project.
+	// (String) The description of the project.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the project.
+	// (String) The ID of the project.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The last modify time of project.
+	// (String) The last modify time of project.
 	LastModifyTime pulumi.StringInput `pulumi:"lastModifyTime"`
-	// The owner of project.
+	// (String) The owner of project.
 	Owner pulumi.StringInput `pulumi:"owner"`
-	// The policy of project.
+	// (String, Available in 1.198.0+) The policy of project.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// The name of the project.
+	// (String) The name of the project.
 	ProjectName pulumi.StringInput `pulumi:"projectName"`
-	// The region of project.
+	// (String) The region of project.
 	Region pulumi.StringInput `pulumi:"region"`
-	// The status of project.
+	// The status of log project. Valid values `Normal` and `Disable`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -3021,42 +3221,42 @@ func (o GetProjectsProjectOutput) ToGetProjectsProjectOutputWithContext(ctx cont
 	return o
 }
 
-// The description of the project.
+// (String) The description of the project.
 func (o GetProjectsProjectOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the project.
+// (String) The ID of the project.
 func (o GetProjectsProjectOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The last modify time of project.
+// (String) The last modify time of project.
 func (o GetProjectsProjectOutput) LastModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.LastModifyTime }).(pulumi.StringOutput)
 }
 
-// The owner of project.
+// (String) The owner of project.
 func (o GetProjectsProjectOutput) Owner() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.Owner }).(pulumi.StringOutput)
 }
 
-// The policy of project.
+// (String, Available in 1.198.0+) The policy of project.
 func (o GetProjectsProjectOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// The name of the project.
+// (String) The name of the project.
 func (o GetProjectsProjectOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// The region of project.
+// (String) The region of project.
 func (o GetProjectsProjectOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// The status of project.
+// The status of log project. Valid values `Normal` and `Disable`.
 func (o GetProjectsProjectOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetProjectsProject) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3081,10 +3281,161 @@ func (o GetProjectsProjectArrayOutput) Index(i pulumi.IntInput) GetProjectsProje
 	}).(GetProjectsProjectOutput)
 }
 
-type GetStoresStore struct {
-	// The ID of the store.
+type GetSavedSearchesSavedSearch struct {
+	// (String) The display name of the saved search.
+	DisplayName string `pulumi:"displayName"`
+	// (String) The id of the saved search, in the format `<project>:<name>`.
 	Id string `pulumi:"id"`
-	// The name of the store.
+	// (String) The logstore that the saved search applies to.
+	Logstore string `pulumi:"logstore"`
+	// (String) The name of the saved search.
+	Name string `pulumi:"name"`
+	// The name of the project to list saved searches for.
+	Project string `pulumi:"project"`
+	// (String) The query statement.
+	SearchQuery string `pulumi:"searchQuery"`
+	// (String) The topic of the logstore for the saved search; an empty string means no topic filter.
+	Topic string `pulumi:"topic"`
+}
+
+// GetSavedSearchesSavedSearchInput is an input type that accepts GetSavedSearchesSavedSearchArgs and GetSavedSearchesSavedSearchOutput values.
+// You can construct a concrete instance of `GetSavedSearchesSavedSearchInput` via:
+//
+//	GetSavedSearchesSavedSearchArgs{...}
+type GetSavedSearchesSavedSearchInput interface {
+	pulumi.Input
+
+	ToGetSavedSearchesSavedSearchOutput() GetSavedSearchesSavedSearchOutput
+	ToGetSavedSearchesSavedSearchOutputWithContext(context.Context) GetSavedSearchesSavedSearchOutput
+}
+
+type GetSavedSearchesSavedSearchArgs struct {
+	// (String) The display name of the saved search.
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// (String) The id of the saved search, in the format `<project>:<name>`.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The logstore that the saved search applies to.
+	Logstore pulumi.StringInput `pulumi:"logstore"`
+	// (String) The name of the saved search.
+	Name pulumi.StringInput `pulumi:"name"`
+	// The name of the project to list saved searches for.
+	Project pulumi.StringInput `pulumi:"project"`
+	// (String) The query statement.
+	SearchQuery pulumi.StringInput `pulumi:"searchQuery"`
+	// (String) The topic of the logstore for the saved search; an empty string means no topic filter.
+	Topic pulumi.StringInput `pulumi:"topic"`
+}
+
+func (GetSavedSearchesSavedSearchArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSavedSearchesSavedSearch)(nil)).Elem()
+}
+
+func (i GetSavedSearchesSavedSearchArgs) ToGetSavedSearchesSavedSearchOutput() GetSavedSearchesSavedSearchOutput {
+	return i.ToGetSavedSearchesSavedSearchOutputWithContext(context.Background())
+}
+
+func (i GetSavedSearchesSavedSearchArgs) ToGetSavedSearchesSavedSearchOutputWithContext(ctx context.Context) GetSavedSearchesSavedSearchOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSavedSearchesSavedSearchOutput)
+}
+
+// GetSavedSearchesSavedSearchArrayInput is an input type that accepts GetSavedSearchesSavedSearchArray and GetSavedSearchesSavedSearchArrayOutput values.
+// You can construct a concrete instance of `GetSavedSearchesSavedSearchArrayInput` via:
+//
+//	GetSavedSearchesSavedSearchArray{ GetSavedSearchesSavedSearchArgs{...} }
+type GetSavedSearchesSavedSearchArrayInput interface {
+	pulumi.Input
+
+	ToGetSavedSearchesSavedSearchArrayOutput() GetSavedSearchesSavedSearchArrayOutput
+	ToGetSavedSearchesSavedSearchArrayOutputWithContext(context.Context) GetSavedSearchesSavedSearchArrayOutput
+}
+
+type GetSavedSearchesSavedSearchArray []GetSavedSearchesSavedSearchInput
+
+func (GetSavedSearchesSavedSearchArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSavedSearchesSavedSearch)(nil)).Elem()
+}
+
+func (i GetSavedSearchesSavedSearchArray) ToGetSavedSearchesSavedSearchArrayOutput() GetSavedSearchesSavedSearchArrayOutput {
+	return i.ToGetSavedSearchesSavedSearchArrayOutputWithContext(context.Background())
+}
+
+func (i GetSavedSearchesSavedSearchArray) ToGetSavedSearchesSavedSearchArrayOutputWithContext(ctx context.Context) GetSavedSearchesSavedSearchArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetSavedSearchesSavedSearchArrayOutput)
+}
+
+type GetSavedSearchesSavedSearchOutput struct{ *pulumi.OutputState }
+
+func (GetSavedSearchesSavedSearchOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetSavedSearchesSavedSearch)(nil)).Elem()
+}
+
+func (o GetSavedSearchesSavedSearchOutput) ToGetSavedSearchesSavedSearchOutput() GetSavedSearchesSavedSearchOutput {
+	return o
+}
+
+func (o GetSavedSearchesSavedSearchOutput) ToGetSavedSearchesSavedSearchOutputWithContext(ctx context.Context) GetSavedSearchesSavedSearchOutput {
+	return o
+}
+
+// (String) The display name of the saved search.
+func (o GetSavedSearchesSavedSearchOutput) DisplayName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSavedSearchesSavedSearch) string { return v.DisplayName }).(pulumi.StringOutput)
+}
+
+// (String) The id of the saved search, in the format `<project>:<name>`.
+func (o GetSavedSearchesSavedSearchOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSavedSearchesSavedSearch) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The logstore that the saved search applies to.
+func (o GetSavedSearchesSavedSearchOutput) Logstore() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSavedSearchesSavedSearch) string { return v.Logstore }).(pulumi.StringOutput)
+}
+
+// (String) The name of the saved search.
+func (o GetSavedSearchesSavedSearchOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSavedSearchesSavedSearch) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// The name of the project to list saved searches for.
+func (o GetSavedSearchesSavedSearchOutput) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSavedSearchesSavedSearch) string { return v.Project }).(pulumi.StringOutput)
+}
+
+// (String) The query statement.
+func (o GetSavedSearchesSavedSearchOutput) SearchQuery() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSavedSearchesSavedSearch) string { return v.SearchQuery }).(pulumi.StringOutput)
+}
+
+// (String) The topic of the logstore for the saved search; an empty string means no topic filter.
+func (o GetSavedSearchesSavedSearchOutput) Topic() pulumi.StringOutput {
+	return o.ApplyT(func(v GetSavedSearchesSavedSearch) string { return v.Topic }).(pulumi.StringOutput)
+}
+
+type GetSavedSearchesSavedSearchArrayOutput struct{ *pulumi.OutputState }
+
+func (GetSavedSearchesSavedSearchArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetSavedSearchesSavedSearch)(nil)).Elem()
+}
+
+func (o GetSavedSearchesSavedSearchArrayOutput) ToGetSavedSearchesSavedSearchArrayOutput() GetSavedSearchesSavedSearchArrayOutput {
+	return o
+}
+
+func (o GetSavedSearchesSavedSearchArrayOutput) ToGetSavedSearchesSavedSearchArrayOutputWithContext(ctx context.Context) GetSavedSearchesSavedSearchArrayOutput {
+	return o
+}
+
+func (o GetSavedSearchesSavedSearchArrayOutput) Index(i pulumi.IntInput) GetSavedSearchesSavedSearchOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetSavedSearchesSavedSearch {
+		return vs[0].([]GetSavedSearchesSavedSearch)[vs[1].(int)]
+	}).(GetSavedSearchesSavedSearchOutput)
+}
+
+type GetStoresStore struct {
+	// (String) The ID of the store.
+	Id string `pulumi:"id"`
+	// (String) The name of the store.
 	StoreName string `pulumi:"storeName"`
 }
 
@@ -3100,9 +3451,9 @@ type GetStoresStoreInput interface {
 }
 
 type GetStoresStoreArgs struct {
-	// The ID of the store.
+	// (String) The ID of the store.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the store.
+	// (String) The name of the store.
 	StoreName pulumi.StringInput `pulumi:"storeName"`
 }
 
@@ -3157,12 +3508,12 @@ func (o GetStoresStoreOutput) ToGetStoresStoreOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The ID of the store.
+// (String) The ID of the store.
 func (o GetStoresStoreOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the store.
+// (String) The name of the store.
 func (o GetStoresStoreOutput) StoreName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStoresStore) string { return v.StoreName }).(pulumi.StringOutput)
 }
@@ -3214,6 +3565,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*OssExportConfigColumnArrayInput)(nil)).Elem(), OssExportConfigColumnArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OssShipperParquetConfigInput)(nil)).Elem(), OssShipperParquetConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*OssShipperParquetConfigArrayInput)(nil)).Elem(), OssShipperParquetConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SavedSearchTimeoutsInput)(nil)).Elem(), SavedSearchTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SavedSearchTimeoutsPtrInput)(nil)).Elem(), SavedSearchTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StoreEncryptConfInput)(nil)).Elem(), StoreEncryptConfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StoreEncryptConfPtrInput)(nil)).Elem(), StoreEncryptConfArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*StoreEncryptConfUserCmkInfoInput)(nil)).Elem(), StoreEncryptConfUserCmkInfoArgs{})
@@ -3228,6 +3581,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*StoreShardArrayInput)(nil)).Elem(), StoreShardArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectInput)(nil)).Elem(), GetProjectsProjectArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetProjectsProjectArrayInput)(nil)).Elem(), GetProjectsProjectArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSavedSearchesSavedSearchInput)(nil)).Elem(), GetSavedSearchesSavedSearchArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetSavedSearchesSavedSearchArrayInput)(nil)).Elem(), GetSavedSearchesSavedSearchArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStoresStoreInput)(nil)).Elem(), GetStoresStoreArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetStoresStoreArrayInput)(nil)).Elem(), GetStoresStoreArray{})
 	pulumi.RegisterOutputType(AlertAnnotationOutput{})
@@ -3256,6 +3611,8 @@ func init() {
 	pulumi.RegisterOutputType(OssExportConfigColumnArrayOutput{})
 	pulumi.RegisterOutputType(OssShipperParquetConfigOutput{})
 	pulumi.RegisterOutputType(OssShipperParquetConfigArrayOutput{})
+	pulumi.RegisterOutputType(SavedSearchTimeoutsOutput{})
+	pulumi.RegisterOutputType(SavedSearchTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(StoreEncryptConfOutput{})
 	pulumi.RegisterOutputType(StoreEncryptConfPtrOutput{})
 	pulumi.RegisterOutputType(StoreEncryptConfUserCmkInfoOutput{})
@@ -3270,6 +3627,8 @@ func init() {
 	pulumi.RegisterOutputType(StoreShardArrayOutput{})
 	pulumi.RegisterOutputType(GetProjectsProjectOutput{})
 	pulumi.RegisterOutputType(GetProjectsProjectArrayOutput{})
+	pulumi.RegisterOutputType(GetSavedSearchesSavedSearchOutput{})
+	pulumi.RegisterOutputType(GetSavedSearchesSavedSearchArrayOutput{})
 	pulumi.RegisterOutputType(GetStoresStoreOutput{})
 	pulumi.RegisterOutputType(GetStoresStoreArrayOutput{})
 }

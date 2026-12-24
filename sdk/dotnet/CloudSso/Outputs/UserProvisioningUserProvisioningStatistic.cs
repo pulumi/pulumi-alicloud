@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class UserProvisioningUserProvisioningStatistic
     {
         /// <summary>
-        /// Number of failed events
+        /// (Int) Number of failed events
         /// </summary>
         public readonly int? FailedEventCount;
         /// <summary>
-        /// Last Provisioning time
+        /// (String) Last Provisioning time
         /// </summary>
         public readonly string? GmtLatestSync;
 

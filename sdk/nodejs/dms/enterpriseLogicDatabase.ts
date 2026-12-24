@@ -86,35 +86,35 @@ export class EnterpriseLogicDatabase extends pulumi.CustomResource {
      */
     declare public readonly databaseIds: pulumi.Output<string[]>;
     /**
-     * Database type.
+     * (String) Database type.
      */
     declare public /*out*/ readonly dbType: pulumi.Output<string>;
     /**
-     * Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      */
     declare public /*out*/ readonly envType: pulumi.Output<string>;
     /**
-     * Whether it is a logical Library, the return value is true.
+     * (Bool) Whether it is a logical Library, the return value is true.
      */
     declare public /*out*/ readonly logic: pulumi.Output<boolean>;
     /**
-     * The ID of the logical Library.
+     * (Optional, String) The ID of the logical Library.
      */
     declare public readonly logicDatabaseId: pulumi.Output<string>;
     /**
-     * The user ID list of the logical library Owner.
+     * (List) The user ID list of the logical library Owner.
      */
     declare public /*out*/ readonly ownerIdLists: pulumi.Output<string[]>;
     /**
-     * The nickname list of the logical library Owner.
+     * (List) The nickname list of the logical library Owner.
      */
     declare public /*out*/ readonly ownerNameLists: pulumi.Output<string[]>;
     /**
-     * Logical Library name.
+     * (String) Logical Library name.
      */
     declare public /*out*/ readonly schemaName: pulumi.Output<string>;
     /**
-     * Logical library search name.
+     * (String) Logical library search name.
      */
     declare public /*out*/ readonly searchName: pulumi.Output<string>;
 
@@ -178,35 +178,35 @@ export interface EnterpriseLogicDatabaseState {
      */
     databaseIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Database type.
+     * (String) Database type.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**
-     * Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
+     * (String) Environment type, return value is as follows:-product: production environment-dev: development environment-pre: Advance Environment-test: test environment-sit:SIT environment-uat:UAT environment-pet: Pressure measurement environment-stag:STAG environment
      */
     envType?: pulumi.Input<string | undefined>;
     /**
-     * Whether it is a logical Library, the return value is true.
+     * (Bool) Whether it is a logical Library, the return value is true.
      */
     logic?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the logical Library.
+     * (Optional, String) The ID of the logical Library.
      */
     logicDatabaseId?: pulumi.Input<string | undefined>;
     /**
-     * The user ID list of the logical library Owner.
+     * (List) The user ID list of the logical library Owner.
      */
     ownerIdLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The nickname list of the logical library Owner.
+     * (List) The nickname list of the logical library Owner.
      */
     ownerNameLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Logical Library name.
+     * (String) Logical Library name.
      */
     schemaName?: pulumi.Input<string | undefined>;
     /**
-     * Logical library search name.
+     * (String) Logical library search name.
      */
     searchName?: pulumi.Input<string | undefined>;
 }
@@ -224,7 +224,7 @@ export interface EnterpriseLogicDatabaseArgs {
      */
     databaseIds: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The ID of the logical Library.
+     * (Optional, String) The ID of the logical Library.
      */
     logicDatabaseId?: pulumi.Input<string | undefined>;
 }

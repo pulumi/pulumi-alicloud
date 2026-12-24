@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** The `valueWo` and `valueWoVersion` arguments require Terraform v1.11.0 or later. When `valueWo` is in use, `value` reads back empty because it is not stored in the state or plan.
  *
+ * > **NOTE:** The `value` and `constraints` arguments use different encodings. `value` is a plain string; when `type` is `StringList`, separate the elements with commas (for example, `cn-hangzhou,cn-beijing` contains two elements) instead of encoding them as a JSON array string. `constraints` is a JSON-encoded string object, which can be built with `jsonencode({...})` in HCL.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -34,6 +36,30 @@ import * as utilities from "../utilities";
  *     resourceGroupId: _default.then(_default => _default.groups?.[0]?.id),
  * });
  * ```
+ *
+ * ### StringList Usage With Constraints
+ *
+ * The following example creates a `StringList` parameter whose value contains two regions and sets `constraints` as a JSON-encoded string object.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * const stringList = new alicloud.oos.Parameter("string_list", {
+ *     parameterName: "my-RegionList",
+ *     type: "StringList",
+ *     value: "cn-hangzhou,cn-beijing",
+ *     constraints: JSON.stringify({
+ *         AllowedValues: [
+ *             "cn-hangzhou",
+ *             "cn-beijing",
+ *         ],
+ *         AllowedPattern: "^cn-[a-z-]+(,cn-[a-z-]+)*$",
+ *     }),
+ * });
+ * ```
+ *
+ * In this example, `value` is the comma-separated string `cn-hangzhou,cn-beijing` (two elements), and `constraints` is a JSON string object validated by the OOS service. An invalid value is `value = "cn-hangzhou,invalid-region"`, which does not satisfy the configured `constraints`. Do not use `value = jsonencode(["cn-hangzhou", "cn-beijing"])`: `jsonencode` produces a JSON array string such as `["cn-hangzhou","cn-beijing"]`, which is not the comma-separated `StringList` encoding.
  *
  * 📚 Need more examples? VIEW MORE EXAMPLES
  *
@@ -85,7 +111,7 @@ export class Parameter extends pulumi.CustomResource {
     }
 
     /**
-     * The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+     * The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
      * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
      * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
      * * `MinLength`: The minimum length of the common parameter.
@@ -113,7 +139,7 @@ export class Parameter extends pulumi.CustomResource {
      */
     declare public readonly type: pulumi.Output<string>;
     /**
-     * The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+     * The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
      */
     declare public readonly value: pulumi.Output<string>;
     /**
@@ -122,7 +148,7 @@ export class Parameter extends pulumi.CustomResource {
      */
     declare public readonly valueWo: pulumi.Output<string | undefined>;
     /**
-     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
      */
     declare public readonly valueWoVersion: pulumi.Output<number | undefined>;
 
@@ -178,7 +204,7 @@ export class Parameter extends pulumi.CustomResource {
  */
 export interface ParameterState {
     /**
-     * The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+     * The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
      * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
      * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
      * * `MinLength`: The minimum length of the common parameter.
@@ -206,7 +232,7 @@ export interface ParameterState {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+     * The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
      */
     value?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +241,7 @@ export interface ParameterState {
      */
     valueWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
      */
     valueWoVersion?: pulumi.Input<number | undefined>;
 }
@@ -225,7 +251,7 @@ export interface ParameterState {
  */
 export interface ParameterArgs {
     /**
-     * The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+     * The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
      * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
      * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
      * * `MinLength`: The minimum length of the common parameter.
@@ -253,7 +279,7 @@ export interface ParameterArgs {
      */
     type: pulumi.Input<string>;
     /**
-     * The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+     * The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = "StringList"`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
      */
     value?: pulumi.Input<string | undefined>;
     /**
@@ -262,7 +288,7 @@ export interface ParameterArgs {
      */
     valueWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
      */
     valueWoVersion?: pulumi.Input<number | undefined>;
 }

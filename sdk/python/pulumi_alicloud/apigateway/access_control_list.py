@@ -29,8 +29,9 @@ class AccessControlListArgs:
 
         :param pulumi.Input[_builtins.str] access_control_list_name: Access control list name.
         :param pulumi.Input[Sequence[pulumi.Input['AccessControlListAclEntryArgs']]] acl_entrys: Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `acl_entrys` below.
-               **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: ipv4 and ipv6.
+               
+               > **NOTE:** Field `acl_entrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `apigateway.AclEntryAttachment`.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: `ipv4` and `ipv6`.
         """
         pulumi.set(__self__, "access_control_list_name", access_control_list_name)
         if acl_entrys is not None:
@@ -59,7 +60,8 @@ class AccessControlListArgs:
     def acl_entrys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AccessControlListAclEntryArgs']]]]:
         """
         Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `acl_entrys` below.
-        **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
+
+        > **NOTE:** Field `acl_entrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `apigateway.AclEntryAttachment`.
         """
         return pulumi.get(self, "acl_entrys")
 
@@ -71,7 +73,7 @@ class AccessControlListArgs:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP version. Valid values: ipv4 and ipv6.
+        The IP version. Valid values: `ipv4` and `ipv6`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -91,8 +93,9 @@ class _AccessControlListState:
 
         :param pulumi.Input[_builtins.str] access_control_list_name: Access control list name.
         :param pulumi.Input[Sequence[pulumi.Input['AccessControlListAclEntryArgs']]] acl_entrys: Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `acl_entrys` below.
-               **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: ipv4 and ipv6.
+               
+               > **NOTE:** Field `acl_entrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `apigateway.AclEntryAttachment`.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: `ipv4` and `ipv6`.
         """
         if access_control_list_name is not None:
             pulumi.set(__self__, "access_control_list_name", access_control_list_name)
@@ -122,7 +125,8 @@ class _AccessControlListState:
     def acl_entrys(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AccessControlListAclEntryArgs']]]]:
         """
         Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `acl_entrys` below.
-        **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
+
+        > **NOTE:** Field `acl_entrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `apigateway.AclEntryAttachment`.
         """
         return pulumi.get(self, "acl_entrys")
 
@@ -134,7 +138,7 @@ class _AccessControlListState:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP version. Valid values: ipv4 and ipv6.
+        The IP version. Valid values: `ipv4` and `ipv6`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -198,8 +202,9 @@ class AccessControlList(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_control_list_name: Access control list name.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessControlListAclEntryArgs', 'AccessControlListAclEntryArgsDict', 'outputs.AccessControlListAclEntry']]]] acl_entrys: Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `acl_entrys` below.
-               **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: ipv4 and ipv6.
+               
+               > **NOTE:** Field `acl_entrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `apigateway.AclEntryAttachment`.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: `ipv4` and `ipv6`.
         """
         ...
     @overload
@@ -304,8 +309,9 @@ class AccessControlList(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_control_list_name: Access control list name.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AccessControlListAclEntryArgs', 'AccessControlListAclEntryArgsDict', 'outputs.AccessControlListAclEntry']]]] acl_entrys: Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `acl_entrys` below.
-               **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: ipv4 and ipv6.
+               
+               > **NOTE:** Field `acl_entrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `apigateway.AclEntryAttachment`.
+        :param pulumi.Input[_builtins.str] address_ip_version: The IP version. Valid values: `ipv4` and `ipv6`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -342,7 +348,8 @@ class AccessControlList(pulumi.CustomResource):
     def acl_entrys(self) -> pulumi.Output[Sequence['outputs.AccessControlListAclEntry']]:
         """
         Information list of access control policies. You can add at most 50 IP addresses or CIDR blocks to an ACL in each call. If the IP address or CIDR block that you want to add to an ACL already exists, the IP address or CIDR block is not added. The entries that you add must be CIDR blocks. See `acl_entrys` below.
-        **NOTE:** Field 'acl_entrys' has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource 'alicloud_api_gateway_acl_entry_attachment'.
+
+        > **NOTE:** Field `acl_entrys` has been deprecated from provider version 1.228.0, and it will be removed in the future version. Please use the new resource `apigateway.AclEntryAttachment`.
         """
         return pulumi.get(self, "acl_entrys")
 
@@ -350,7 +357,7 @@ class AccessControlList(pulumi.CustomResource):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The IP version. Valid values: ipv4 and ipv6.
+        The IP version. Valid values: `ipv4` and `ipv6`.
         """
         return pulumi.get(self, "address_ip_version")
 

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides a list of Route Entries owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available in 1.37.0+.
+        /// &gt; **NOTE:** Available since v1.37.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Vpc
         ///     });
         /// 
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "tf-testAccRouteEntryConfig";
+        ///     var name = config.Get("name") ?? "tf-exampleAccRouteEntryConfig";
         ///     var fooNetwork = new AliCloud.Vpc.Network("foo", new()
         ///     {
         ///         Name = name,
@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides a list of Route Entries owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available in 1.37.0+.
+        /// &gt; **NOTE:** Available since v1.37.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.Vpc
         ///     });
         /// 
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "tf-testAccRouteEntryConfig";
+        ///     var name = config.Get("name") ?? "tf-exampleAccRouteEntryConfig";
         ///     var fooNetwork = new AliCloud.Vpc.Network("foo", new()
         ///     {
         ///         Name = name,
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides a list of Route Entries owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available in 1.37.0+.
+        /// &gt; **NOTE:** Available since v1.37.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Vpc
         ///     });
         /// 
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "tf-testAccRouteEntryConfig";
+        ///     var name = config.Get("name") ?? "tf-exampleAccRouteEntryConfig";
         ///     var fooNetwork = new AliCloud.Vpc.Network("foo", new()
         ///     {
         ///         Name = name,
@@ -355,7 +355,12 @@ namespace Pulumi.AliCloud.Vpc
         public string RouteTableId { get; set; } = null!;
 
         /// <summary>
-        /// The type of the route entry.
+        /// The type of the route entry. Supported values:
+        /// - `Custom`: Custom route.
+        /// - `System`: System route.
+        /// - `BGP`: BGP route.
+        /// - `CEN`: Cloud Enterprise Network (CEN) route.
+        /// - `ECR`: Express Connect Router route.
         /// </summary>
         [Input("type")]
         public string? Type { get; set; }
@@ -393,7 +398,12 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> RouteTableId { get; set; } = null!;
 
         /// <summary>
-        /// The type of the route entry.
+        /// The type of the route entry. Supported values:
+        /// - `Custom`: Custom route.
+        /// - `System`: System route.
+        /// - `BGP`: BGP route.
+        /// - `CEN`: Cloud Enterprise Network (CEN) route.
+        /// - `ECR`: Express Connect Router route.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -409,11 +419,11 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetRouteEntriesResult
     {
         /// <summary>
-        /// The destination CIDR block of the route entry.
+        /// (String) The destination CIDR block of the route entry.
         /// </summary>
         public readonly string? CidrBlock;
         /// <summary>
-        /// A list of Route Entries. Each element contains the following attributes:
+        /// A list of Route Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteEntriesEntryResult> Entries;
         /// <summary>
@@ -421,16 +431,16 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The instance ID of the next hop.
+        /// (String) The instance ID of the next hop.
         /// </summary>
         public readonly string? InstanceId;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the router table to which the route entry belongs.
+        /// (String) The ID of the router table to which the route entry belongs.
         /// </summary>
         public readonly string RouteTableId;
         /// <summary>
-        /// The type of the route entry.
+        /// (String) The type of the route entry.
         /// </summary>
         public readonly string? Type;
 

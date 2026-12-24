@@ -27,7 +27,18 @@ namespace Pulumi.AliCloud.Cms
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "terraform-example";
+        ///     var name = config.Get("name") ?? "tf-cms-alert-v2-d";
+        ///     var defaultProject = new AliCloud.Log.Project("default", new()
+        ///     {
+        ///         ProjectName = $"{name}-sls",
+        ///     });
+        /// 
+        ///     var defaultWorkspace = new AliCloud.Cms.Workspace("default", new()
+        ///     {
+        ///         WorkspaceName = name,
+        ///         SlsProject = defaultProject.ProjectName,
+        ///     });
+        /// 
         ///     var defaultAlertRuleV2 = new AliCloud.Cms.AlertRuleV2("default", new()
         ///     {
         ///         ContentTemplate = "umodel test alert on ${metric}",
@@ -50,10 +61,12 @@ namespace Pulumi.AliCloud.Cms
         ///         },
         ///         QueryConfig = new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigArgs
         ///         {
-        ///             EntityType = "instance",
+        ///             EntityType = "apm.service",
         ///             Type = "UMODEL_METRICSET_QUERY",
-        ///             EntityDomain = "ecs",
-        ///             Metric = "CPUUtilization",
+        ///             EntityDomain = "apm",
+        ///             Metric = "request_count",
+        ///             WindowSecs = 60,
+        ///             Aggregate = "AVG",
         ///             LabelFilters = new[]
         ///             {
         ///                 new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigLabelFilterArgs
@@ -69,25 +82,11 @@ namespace Pulumi.AliCloud.Cms
         ///                     Name = "env",
         ///                 },
         ///             },
-        ///             MetricSet = "acs_ecs_dashboard",
+        ///             MetricSet = "apm.metric.apm.service",
         ///         },
-        ///         DisplayName = "regression-umodel-10",
+        ///         DisplayName = name,
         ///         Enabled = true,
-        ///         NotifyConfig = new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigArgs
-        ///         {
-        ///             Type = "DIRECT_NOTIFY",
-        ///             Channels = new[]
-        ///             {
-        ///                 new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigChannelArgs
-        ///                 {
-        ///                     Type = "GROUP",
-        ///                     Identifiers = new[]
-        ///                     {
-        ///                         "regression-test",
-        ///                     },
-        ///                 },
-        ///             },
-        ///         },
+        ///         Workspace = defaultWorkspace.Id,
         ///         ConditionConfig = new AliCloud.Cms.Inputs.AlertRuleV2ConditionConfigArgs
         ///         {
         ///             Operator = "GT",
@@ -95,6 +94,16 @@ namespace Pulumi.AliCloud.Cms
         ///             Severity = "CRITICAL",
         ///             DurationSecs = 60,
         ///             Threshold = 90.0,
+        ///         },
+        ///         ObserveResourceConfig = new AliCloud.Cms.Inputs.AlertRuleV2ObserveResourceConfigArgs
+        ///         {
+        ///             RelationType = "ALL",
+        ///             Resources = new() { },
+        ///         },
+        ///         RcaConfig = new AliCloud.Cms.Inputs.AlertRuleV2RcaConfigArgs
+        ///         {
+        ///             EnableRca = false,
+        ///             DigitalEmployeeName = "employee-a",
         ///         },
         ///     });
         /// 
@@ -132,7 +141,18 @@ namespace Pulumi.AliCloud.Cms
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "terraform-example";
+        ///     var name = config.Get("name") ?? "tf-cms-alert-v2-d";
+        ///     var defaultProject = new AliCloud.Log.Project("default", new()
+        ///     {
+        ///         ProjectName = $"{name}-sls",
+        ///     });
+        /// 
+        ///     var defaultWorkspace = new AliCloud.Cms.Workspace("default", new()
+        ///     {
+        ///         WorkspaceName = name,
+        ///         SlsProject = defaultProject.ProjectName,
+        ///     });
+        /// 
         ///     var defaultAlertRuleV2 = new AliCloud.Cms.AlertRuleV2("default", new()
         ///     {
         ///         ContentTemplate = "umodel test alert on ${metric}",
@@ -155,10 +175,12 @@ namespace Pulumi.AliCloud.Cms
         ///         },
         ///         QueryConfig = new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigArgs
         ///         {
-        ///             EntityType = "instance",
+        ///             EntityType = "apm.service",
         ///             Type = "UMODEL_METRICSET_QUERY",
-        ///             EntityDomain = "ecs",
-        ///             Metric = "CPUUtilization",
+        ///             EntityDomain = "apm",
+        ///             Metric = "request_count",
+        ///             WindowSecs = 60,
+        ///             Aggregate = "AVG",
         ///             LabelFilters = new[]
         ///             {
         ///                 new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigLabelFilterArgs
@@ -174,25 +196,11 @@ namespace Pulumi.AliCloud.Cms
         ///                     Name = "env",
         ///                 },
         ///             },
-        ///             MetricSet = "acs_ecs_dashboard",
+        ///             MetricSet = "apm.metric.apm.service",
         ///         },
-        ///         DisplayName = "regression-umodel-10",
+        ///         DisplayName = name,
         ///         Enabled = true,
-        ///         NotifyConfig = new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigArgs
-        ///         {
-        ///             Type = "DIRECT_NOTIFY",
-        ///             Channels = new[]
-        ///             {
-        ///                 new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigChannelArgs
-        ///                 {
-        ///                     Type = "GROUP",
-        ///                     Identifiers = new[]
-        ///                     {
-        ///                         "regression-test",
-        ///                     },
-        ///                 },
-        ///             },
-        ///         },
+        ///         Workspace = defaultWorkspace.Id,
         ///         ConditionConfig = new AliCloud.Cms.Inputs.AlertRuleV2ConditionConfigArgs
         ///         {
         ///             Operator = "GT",
@@ -200,6 +208,16 @@ namespace Pulumi.AliCloud.Cms
         ///             Severity = "CRITICAL",
         ///             DurationSecs = 60,
         ///             Threshold = 90.0,
+        ///         },
+        ///         ObserveResourceConfig = new AliCloud.Cms.Inputs.AlertRuleV2ObserveResourceConfigArgs
+        ///         {
+        ///             RelationType = "ALL",
+        ///             Resources = new() { },
+        ///         },
+        ///         RcaConfig = new AliCloud.Cms.Inputs.AlertRuleV2RcaConfigArgs
+        ///         {
+        ///             EnableRca = false,
+        ///             DigitalEmployeeName = "employee-a",
         ///         },
         ///     });
         /// 
@@ -237,7 +255,18 @@ namespace Pulumi.AliCloud.Cms
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
         ///     var config = new Config();
-        ///     var name = config.Get("name") ?? "terraform-example";
+        ///     var name = config.Get("name") ?? "tf-cms-alert-v2-d";
+        ///     var defaultProject = new AliCloud.Log.Project("default", new()
+        ///     {
+        ///         ProjectName = $"{name}-sls",
+        ///     });
+        /// 
+        ///     var defaultWorkspace = new AliCloud.Cms.Workspace("default", new()
+        ///     {
+        ///         WorkspaceName = name,
+        ///         SlsProject = defaultProject.ProjectName,
+        ///     });
+        /// 
         ///     var defaultAlertRuleV2 = new AliCloud.Cms.AlertRuleV2("default", new()
         ///     {
         ///         ContentTemplate = "umodel test alert on ${metric}",
@@ -260,10 +289,12 @@ namespace Pulumi.AliCloud.Cms
         ///         },
         ///         QueryConfig = new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigArgs
         ///         {
-        ///             EntityType = "instance",
+        ///             EntityType = "apm.service",
         ///             Type = "UMODEL_METRICSET_QUERY",
-        ///             EntityDomain = "ecs",
-        ///             Metric = "CPUUtilization",
+        ///             EntityDomain = "apm",
+        ///             Metric = "request_count",
+        ///             WindowSecs = 60,
+        ///             Aggregate = "AVG",
         ///             LabelFilters = new[]
         ///             {
         ///                 new AliCloud.Cms.Inputs.AlertRuleV2QueryConfigLabelFilterArgs
@@ -279,25 +310,11 @@ namespace Pulumi.AliCloud.Cms
         ///                     Name = "env",
         ///                 },
         ///             },
-        ///             MetricSet = "acs_ecs_dashboard",
+        ///             MetricSet = "apm.metric.apm.service",
         ///         },
-        ///         DisplayName = "regression-umodel-10",
+        ///         DisplayName = name,
         ///         Enabled = true,
-        ///         NotifyConfig = new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigArgs
-        ///         {
-        ///             Type = "DIRECT_NOTIFY",
-        ///             Channels = new[]
-        ///             {
-        ///                 new AliCloud.Cms.Inputs.AlertRuleV2NotifyConfigChannelArgs
-        ///                 {
-        ///                     Type = "GROUP",
-        ///                     Identifiers = new[]
-        ///                     {
-        ///                         "regression-test",
-        ///                     },
-        ///                 },
-        ///             },
-        ///         },
+        ///         Workspace = defaultWorkspace.Id,
         ///         ConditionConfig = new AliCloud.Cms.Inputs.AlertRuleV2ConditionConfigArgs
         ///         {
         ///             Operator = "GT",
@@ -305,6 +322,16 @@ namespace Pulumi.AliCloud.Cms
         ///             Severity = "CRITICAL",
         ///             DurationSecs = 60,
         ///             Threshold = 90.0,
+        ///         },
+        ///         ObserveResourceConfig = new AliCloud.Cms.Inputs.AlertRuleV2ObserveResourceConfigArgs
+        ///         {
+        ///             RelationType = "ALL",
+        ///             Resources = new() { },
+        ///         },
+        ///         RcaConfig = new AliCloud.Cms.Inputs.AlertRuleV2RcaConfigArgs
+        ///         {
+        ///             EnableRca = false,
+        ///             DigitalEmployeeName = "employee-a",
         ///         },
         ///     });
         /// 
@@ -457,7 +484,7 @@ namespace Pulumi.AliCloud.Cms
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Workspace.
+        /// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
         /// </summary>
         [Input("workspace")]
         public string? Workspace { get; set; }
@@ -597,7 +624,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Workspace.
+        /// Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
         /// </summary>
         [Input("workspace")]
         public Input<string>? Workspace { get; set; }
@@ -635,16 +662,16 @@ namespace Pulumi.AliCloud.Cms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Alert Rule V2 IDs.
+        /// (List) A list of Alert Rule V2 IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Alert Rule V2 Entries. Each element contains the following attributes:
+        /// A list of Alert Rule V2 Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleResult> Rules;
         /// <summary>
-        /// Workspace.
+        /// (String) Workspace.
         /// </summary>
         public readonly string? Workspace;
 

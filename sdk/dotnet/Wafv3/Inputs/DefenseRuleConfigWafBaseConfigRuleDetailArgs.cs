@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         public Input<string>? RuleAction { get; set; }
 
         /// <summary>
-        /// The protection rule ID.
+        /// (Int) The protection rule ID.
         /// </summary>
         [Input("ruleId")]
         public Input<string>? RuleId { get; set; }

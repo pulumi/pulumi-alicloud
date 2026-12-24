@@ -51,6 +51,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SecurityPolicy{}
 	case "alicloud:alb/serverGroup:ServerGroup":
 		r = &ServerGroup{}
+	case "alicloud:alb/serverGroupAttachment:ServerGroupAttachment":
+		r = &ServerGroupAttachment{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -137,6 +139,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"alb/serverGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"alb/serverGroupAttachment",
 		&module{version},
 	)
 }

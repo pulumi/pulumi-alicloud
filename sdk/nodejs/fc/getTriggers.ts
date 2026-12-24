@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Function Compute triggers of the current Alibaba Cloud user.
  *
+ * > **NOTE:** Available since v1.17.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -70,23 +72,25 @@ export interface GetTriggersResult {
      */
     readonly id: string;
     /**
-     * A list of FC triggers ids.
+     * (List) A list of FC triggers ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of FC triggers names.
+     * (List) A list of FC triggers names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly serviceName: string;
     /**
-     * A list of FC triggers. Each element contains the following attributes:
+     * A list of FC triggers.
      */
     readonly triggers: outputs.fc.GetTriggersTrigger[];
 }
 /**
  * This data source provides the Function Compute triggers of the current Alibaba Cloud user.
+ *
+ * > **NOTE:** Available since v1.17.0+.
  *
  * ## Example Usage
  *

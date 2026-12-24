@@ -125,14 +125,14 @@ class _WorkspaceWorkspaceState:
         """
         Input properties used for looking up and filtering WorkspaceWorkspace resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The UTC time when the workspace is created. The time format is ISO8601.
+        :param pulumi.Input[_builtins.str] create_time: (String) The UTC time when the workspace is created. The time format is ISO8601.
         :param pulumi.Input[_builtins.str] description: Workspace description, no more than 80 characters.
         :param pulumi.Input[_builtins.str] display_name: It is recommended that you name the workspace based on the business attribute to identify the purpose of the workspace. If not configured, the default value is the workspace name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] env_types: Environments contained in the workspace:
                - Simple mode only production environment (prod).
                - Standard mode includes development environment (dev) and production environment (prod).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: Workspace state, possible values:
+        :param pulumi.Input[_builtins.str] status: (String) Workspace state, possible values:
         :param pulumi.Input[_builtins.str] workspace_name: The workspace name. The format is as follows:
                - 3 to 23 characters in length and can contain letters, underscores, or numbers.
                - Must start with a large or small letter.
@@ -157,7 +157,7 @@ class _WorkspaceWorkspaceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The UTC time when the workspace is created. The time format is ISO8601.
+        (String) The UTC time when the workspace is created. The time format is ISO8601.
         """
         return pulumi.get(self, "create_time")
 
@@ -219,7 +219,7 @@ class _WorkspaceWorkspaceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace state, possible values:
+        (String) Workspace state, possible values:
         """
         return pulumi.get(self, "status")
 
@@ -414,14 +414,14 @@ class WorkspaceWorkspace(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The UTC time when the workspace is created. The time format is ISO8601.
+        :param pulumi.Input[_builtins.str] create_time: (String) The UTC time when the workspace is created. The time format is ISO8601.
         :param pulumi.Input[_builtins.str] description: Workspace description, no more than 80 characters.
         :param pulumi.Input[_builtins.str] display_name: It is recommended that you name the workspace based on the business attribute to identify the purpose of the workspace. If not configured, the default value is the workspace name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] env_types: Environments contained in the workspace:
                - Simple mode only production environment (prod).
                - Standard mode includes development environment (dev) and production environment (prod).
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: Workspace state, possible values:
+        :param pulumi.Input[_builtins.str] status: (String) Workspace state, possible values:
         :param pulumi.Input[_builtins.str] workspace_name: The workspace name. The format is as follows:
                - 3 to 23 characters in length and can contain letters, underscores, or numbers.
                - Must start with a large or small letter.
@@ -464,7 +464,7 @@ class WorkspaceWorkspace(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The UTC time when the workspace is created. The time format is ISO8601.
+        (String) The UTC time when the workspace is created. The time format is ISO8601.
         """
         return pulumi.get(self, "create_time")
 
@@ -506,7 +506,7 @@ class WorkspaceWorkspace(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Workspace state, possible values:
+        (String) Workspace state, possible values:
         """
         return pulumi.get(self, "status")
 

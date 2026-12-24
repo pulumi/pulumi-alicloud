@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Quotas.Inputs
     public sealed class TemplateApplicationsQuotaApplicationDetailPeriodGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Quota calculation cycle unit.
+        /// (String) Quota calculation cycle unit.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The quota calculation period value.
+        /// (Int) The quota calculation period value.
         /// </summary>
         [Input("periodValue")]
         public Input<int>? PeriodValue { get; set; }

@@ -109,14 +109,32 @@ public final class GetRoutesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The deployment status of the route.
+     * The deployment status of the route. Supported values:
+     * - `Deploying`: Deploying.
+     * - `DeployedWithChanges`: Deployed with changes.
+     * - `Undeploying`: Undeploying.
+     * - `NotDeployed`: Not deployed.
+     * - `Deployed`: Deployed.
+     * - `UndeployFailed`: Undeploy failed.
+     * - `DeployFailed`: Deploy failed.
+     * 
+     * &gt; **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The deployment status of the route.
+     * @return The deployment status of the route. Supported values:
+     * - `Deploying`: Deploying.
+     * - `DeployedWithChanges`: Deployed with changes.
+     * - `Undeploying`: Undeploying.
+     * - `NotDeployed`: Not deployed.
+     * - `Deployed`: Deployed.
+     * - `UndeployFailed`: Undeploy failed.
+     * - `DeployFailed`: Deploy failed.
+     * 
+     * &gt; **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
      * 
      */
     public Optional<Output<String>> status() {
@@ -290,7 +308,16 @@ public final class GetRoutesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The deployment status of the route.
+         * @param status The deployment status of the route. Supported values:
+         * - `Deploying`: Deploying.
+         * - `DeployedWithChanges`: Deployed with changes.
+         * - `Undeploying`: Undeploying.
+         * - `NotDeployed`: Not deployed.
+         * - `Deployed`: Deployed.
+         * - `UndeployFailed`: Undeploy failed.
+         * - `DeployFailed`: Deploy failed.
+         * 
+         * &gt; **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
          * 
          * @return builder
          * 
@@ -301,7 +328,16 @@ public final class GetRoutesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The deployment status of the route.
+         * @param status The deployment status of the route. Supported values:
+         * - `Deploying`: Deploying.
+         * - `DeployedWithChanges`: Deployed with changes.
+         * - `Undeploying`: Undeploying.
+         * - `NotDeployed`: Not deployed.
+         * - `Deployed`: Deployed.
+         * - `UndeployFailed`: Undeploy failed.
+         * - `DeployFailed`: Deploy failed.
+         * 
+         * &gt; **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
          * 
          * @return builder
          * 

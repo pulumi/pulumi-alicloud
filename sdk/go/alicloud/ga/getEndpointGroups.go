@@ -165,18 +165,18 @@ type GetEndpointGroupsArgs struct {
 type GetEndpointGroupsResult struct {
 	AcceleratorId     string  `pulumi:"acceleratorId"`
 	EndpointGroupType *string `pulumi:"endpointGroupType"`
-	// A list of Ga Endpoint Groups. Each element contains the following attributes:
+	// A list of Ga Endpoint Groups.
 	Groups []GetEndpointGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the listener that is associated with the endpoint group.
+	// (String) The ID of the listener that is associated with the endpoint group.
 	ListenerId *string `pulumi:"listenerId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of Endpoint Group names.
+	// (List) A list of Endpoint Group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the endpoint group.
+	// (String) The status of the endpoint group.
 	Status *string `pulumi:"status"`
 }
 
@@ -230,7 +230,7 @@ func (o GetEndpointGroupsResultOutput) EndpointGroupType() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetEndpointGroupsResult) *string { return v.EndpointGroupType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ga Endpoint Groups. Each element contains the following attributes:
+// A list of Ga Endpoint Groups.
 func (o GetEndpointGroupsResultOutput) Groups() GetEndpointGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetEndpointGroupsResult) []GetEndpointGroupsGroup { return v.Groups }).(GetEndpointGroupsGroupArrayOutput)
 }
@@ -244,7 +244,7 @@ func (o GetEndpointGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEndpointGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the listener that is associated with the endpoint group.
+// (String) The ID of the listener that is associated with the endpoint group.
 func (o GetEndpointGroupsResultOutput) ListenerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEndpointGroupsResult) *string { return v.ListenerId }).(pulumi.StringPtrOutput)
 }
@@ -253,7 +253,7 @@ func (o GetEndpointGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEndpointGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Endpoint Group names.
+// (List) A list of Endpoint Group names.
 func (o GetEndpointGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEndpointGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -262,7 +262,7 @@ func (o GetEndpointGroupsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEndpointGroupsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the endpoint group.
+// (String) The status of the endpoint group.
 func (o GetEndpointGroupsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEndpointGroupsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

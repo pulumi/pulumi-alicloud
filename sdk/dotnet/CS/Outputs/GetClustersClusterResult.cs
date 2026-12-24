@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetClustersClusterResult
     {
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Intelligent managed mode configuration.
+        /// Intelligent managed mode configuration.
         /// </summary>
-        public readonly Outputs.GetClustersClusterAutoModeResult AutoMode;
+        public readonly ImmutableArray<Outputs.GetClustersClusterAutoModeResult> AutoModes;
         /// <summary>
-        /// The local domain name of the cluster.
+        /// (String) The local domain name of the cluster.
         /// </summary>
         public readonly string ClusterDomain;
         /// <summary>
@@ -48,35 +48,39 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string ClusterType;
         /// <summary>
-        /// The current version of the cluster.
+        /// (Available since v2.3.0)
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetClustersClusterConnectionResult> Connections;
+        /// <summary>
+        /// (String) The current version of the cluster.
         /// </summary>
         public readonly string CurrentVersion;
         /// <summary>
-        /// Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
+        /// (Bool) Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
         /// </summary>
         public readonly bool DeletionProtection;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IP protocol stack of the cluster.
+        /// (String) The IP protocol stack of the cluster.
         /// </summary>
         public readonly string IpStack;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. Cluster maintenance window.
+        /// Cluster maintenance window.
         /// </summary>
-        public readonly Outputs.GetClustersClusterMaintenanceWindowResult MaintenanceWindow;
+        public readonly ImmutableArray<Outputs.GetClustersClusterMaintenanceWindowResult> MaintenanceWindows;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The number of IP addresses per node, determined by specifying the CIDR block of the network.
+        /// (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
         /// </summary>
         public readonly string NodeCidrMask;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The automatic operations and maintenance policy for the cluster.
+        /// The automatic operations and maintenance policy for the cluster.
         /// </summary>
-        public readonly Outputs.GetClustersClusterOperationPolicyResult OperationPolicy;
+        public readonly ImmutableArray<Outputs.GetClustersClusterOperationPolicyResult> OperationPolicies;
         /// <summary>
-        /// The CIDR block for the pod network.
+        /// (String) The CIDR block for the pod network.
         /// </summary>
         public readonly string PodCidr;
         /// <summary>
@@ -88,49 +92,49 @@ namespace Pulumi.AliCloud.CS.Outputs
         /// </summary>
         public readonly string Profile;
         /// <summary>
-        /// kube-proxy proxy mode.
+        /// (String) kube-proxy proxy mode.
         /// </summary>
         public readonly string ProxyMode;
         /// <summary>
-        /// The region ID where the cluster is deployed.
+        /// (String) The region ID where the cluster is deployed.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The resource group ID of the cluster.
+        /// (String) The resource group ID of the cluster.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The security group ID for the control plane.
+        /// (String) The security group ID for the control plane.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The Service CIDR block.
+        /// (String) The Service CIDR block.
         /// </summary>
         public readonly string ServiceCidr;
         /// <summary>
-        /// Cluster operational status.
+        /// (String) Cluster operational status.
         /// </summary>
         public readonly string State;
         /// <summary>
-        /// Cluster resource tags.
+        /// (Map) Cluster resource tags.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Cluster time zone.
+        /// (String) Cluster time zone.
         /// </summary>
         public readonly string Timezone;
         /// <summary>
-        /// The Virtual Private Cloud (VPC) used by the cluster.
+        /// (String) The Virtual Private Cloud (VPC) used by the cluster.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// Virtual switches for the cluster control plane.
+        /// (List) Virtual switches for the cluster control plane.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 
         [OutputConstructor]
         private GetClustersClusterResult(
-            Outputs.GetClustersClusterAutoModeResult autoMode,
+            ImmutableArray<Outputs.GetClustersClusterAutoModeResult> autoModes,
 
             string clusterDomain,
 
@@ -142,6 +146,8 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string clusterType,
 
+            ImmutableArray<Outputs.GetClustersClusterConnectionResult> connections,
+
             string currentVersion,
 
             bool deletionProtection,
@@ -150,11 +156,11 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             string ipStack,
 
-            Outputs.GetClustersClusterMaintenanceWindowResult maintenanceWindow,
+            ImmutableArray<Outputs.GetClustersClusterMaintenanceWindowResult> maintenanceWindows,
 
             string nodeCidrMask,
 
-            Outputs.GetClustersClusterOperationPolicyResult operationPolicy,
+            ImmutableArray<Outputs.GetClustersClusterOperationPolicyResult> operationPolicies,
 
             string podCidr,
 
@@ -180,19 +186,20 @@ namespace Pulumi.AliCloud.CS.Outputs
 
             ImmutableArray<string> vswitchIds)
         {
-            AutoMode = autoMode;
+            AutoModes = autoModes;
             ClusterDomain = clusterDomain;
             ClusterId = clusterId;
             ClusterName = clusterName;
             ClusterSpec = clusterSpec;
             ClusterType = clusterType;
+            Connections = connections;
             CurrentVersion = currentVersion;
             DeletionProtection = deletionProtection;
             Id = id;
             IpStack = ipStack;
-            MaintenanceWindow = maintenanceWindow;
+            MaintenanceWindows = maintenanceWindows;
             NodeCidrMask = nodeCidrMask;
-            OperationPolicy = operationPolicy;
+            OperationPolicies = operationPolicies;
             PodCidr = podCidr;
             Profile = profile;
             ProxyMode = proxyMode;

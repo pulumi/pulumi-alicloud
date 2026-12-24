@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Output<string> GroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Group Monitoring Agent Process.
+        /// (String) The ID of the Group Monitoring Agent Process.
         /// </summary>
         [Output("groupMonitoringAgentProcessId")]
         public Output<string> GroupMonitoringAgentProcessId { get; private set; } = null!;
@@ -257,7 +257,7 @@ namespace Pulumi.AliCloud.CloudMonitor
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
-        /// The ID of the Group Monitoring Agent Process.
+        /// (String) The ID of the Group Monitoring Agent Process.
         /// </summary>
         [Input("groupMonitoringAgentProcessId")]
         public Input<string>? GroupMonitoringAgentProcessId { get; set; }

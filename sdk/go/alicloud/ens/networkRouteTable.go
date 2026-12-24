@@ -82,23 +82,23 @@ import (
 type NetworkRouteTable struct {
 	pulumi.CustomResourceState
 
-	// The binding type of the created routing table. Value: `Gateway`.
+	// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
 	AssociateType pulumi.StringOutput `pulumi:"associateType"`
-	// The creation time of the routing table.
+	// (String) The creation time of the routing table.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Whether it is the default gateway route table.
+	// (Computed, Bool) Whether it is the default gateway route table.
 	IsDefaultGatewayRouteTable pulumi.BoolOutput `pulumi:"isDefaultGatewayRouteTable"`
 	// The network ID.
 	NetworkId pulumi.StringOutput `pulumi:"networkId"`
-	// The ID of the routing table.
+	// (String) The ID of the routing table.
 	RouteTableId pulumi.StringOutput `pulumi:"routeTableId"`
 	// The name of the routing table. The length is 1 to 128 characters, but it cannot start with `http://` or `https://`.
 	RouteTableName pulumi.StringPtrOutput `pulumi:"routeTableName"`
-	// The type of the routing table. Value: `Custom`, `System`.
+	// (String) The type of the routing table. Value: `Custom`, `System`.
 	RouteTableType pulumi.StringOutput `pulumi:"routeTableType"`
-	// The status of the routing table.
+	// (String) The status of the routing table.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -138,44 +138,44 @@ func GetNetworkRouteTable(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering NetworkRouteTable resources.
 type networkRouteTableState struct {
-	// The binding type of the created routing table. Value: `Gateway`.
+	// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
 	AssociateType *string `pulumi:"associateType"`
-	// The creation time of the routing table.
+	// (String) The creation time of the routing table.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
-	// Whether it is the default gateway route table.
+	// (Computed, Bool) Whether it is the default gateway route table.
 	IsDefaultGatewayRouteTable *bool `pulumi:"isDefaultGatewayRouteTable"`
 	// The network ID.
 	NetworkId *string `pulumi:"networkId"`
-	// The ID of the routing table.
+	// (String) The ID of the routing table.
 	RouteTableId *string `pulumi:"routeTableId"`
 	// The name of the routing table. The length is 1 to 128 characters, but it cannot start with `http://` or `https://`.
 	RouteTableName *string `pulumi:"routeTableName"`
-	// The type of the routing table. Value: `Custom`, `System`.
+	// (String) The type of the routing table. Value: `Custom`, `System`.
 	RouteTableType *string `pulumi:"routeTableType"`
-	// The status of the routing table.
+	// (String) The status of the routing table.
 	Status *string `pulumi:"status"`
 }
 
 type NetworkRouteTableState struct {
-	// The binding type of the created routing table. Value: `Gateway`.
+	// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
 	AssociateType pulumi.StringPtrInput
-	// The creation time of the routing table.
+	// (String) The creation time of the routing table.
 	CreateTime pulumi.StringPtrInput
 	// The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
-	// Whether it is the default gateway route table.
+	// (Computed, Bool) Whether it is the default gateway route table.
 	IsDefaultGatewayRouteTable pulumi.BoolPtrInput
 	// The network ID.
 	NetworkId pulumi.StringPtrInput
-	// The ID of the routing table.
+	// (String) The ID of the routing table.
 	RouteTableId pulumi.StringPtrInput
 	// The name of the routing table. The length is 1 to 128 characters, but it cannot start with `http://` or `https://`.
 	RouteTableName pulumi.StringPtrInput
-	// The type of the routing table. Value: `Custom`, `System`.
+	// (String) The type of the routing table. Value: `Custom`, `System`.
 	RouteTableType pulumi.StringPtrInput
-	// The status of the routing table.
+	// (String) The status of the routing table.
 	Status pulumi.StringPtrInput
 }
 
@@ -190,7 +190,7 @@ func NetworkRouteTableExists(ctx *pulumi.Context,
 }
 
 type networkRouteTableArgs struct {
-	// The binding type of the created routing table. Value: `Gateway`.
+	// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
 	AssociateType string `pulumi:"associateType"`
 	// The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
@@ -202,7 +202,7 @@ type networkRouteTableArgs struct {
 
 // The set of arguments for constructing a NetworkRouteTable resource.
 type NetworkRouteTableArgs struct {
-	// The binding type of the created routing table. Value: `Gateway`.
+	// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
 	AssociateType pulumi.StringInput
 	// The description of the routing table. The length is 1 to 256 characters, but it cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
@@ -299,12 +299,12 @@ func (o NetworkRouteTableOutput) ToNetworkRouteTableOutputWithContext(ctx contex
 	return o
 }
 
-// The binding type of the created routing table. Value: `Gateway`.
+// The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
 func (o NetworkRouteTableOutput) AssociateType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringOutput { return v.AssociateType }).(pulumi.StringOutput)
 }
 
-// The creation time of the routing table.
+// (String) The creation time of the routing table.
 func (o NetworkRouteTableOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -314,7 +314,7 @@ func (o NetworkRouteTableOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Whether it is the default gateway route table.
+// (Computed, Bool) Whether it is the default gateway route table.
 func (o NetworkRouteTableOutput) IsDefaultGatewayRouteTable() pulumi.BoolOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.BoolOutput { return v.IsDefaultGatewayRouteTable }).(pulumi.BoolOutput)
 }
@@ -324,7 +324,7 @@ func (o NetworkRouteTableOutput) NetworkId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringOutput { return v.NetworkId }).(pulumi.StringOutput)
 }
 
-// The ID of the routing table.
+// (String) The ID of the routing table.
 func (o NetworkRouteTableOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringOutput { return v.RouteTableId }).(pulumi.StringOutput)
 }
@@ -334,12 +334,12 @@ func (o NetworkRouteTableOutput) RouteTableName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringPtrOutput { return v.RouteTableName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the routing table. Value: `Custom`, `System`.
+// (String) The type of the routing table. Value: `Custom`, `System`.
 func (o NetworkRouteTableOutput) RouteTableType() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringOutput { return v.RouteTableType }).(pulumi.StringOutput)
 }
 
-// The status of the routing table.
+// (String) The status of the routing table.
 func (o NetworkRouteTableOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *NetworkRouteTable) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterDbNode {
     /**
-     * @return The createTime of the db_nodes.
+     * @return (String) The `createTime` of the `dbNodes`.
      * 
      */
     private String createTime;
     /**
-     * @return The dbNodeClass of the db_nodes.
+     * @return (String) The `dbNodeClass` of the `dbNodes`.
      * 
      */
     private String dbNodeClass;
     /**
-     * @return The dbNodeId of the db_nodes.
+     * @return (String) The `dbNodeId` of the `dbNodes`.
      * 
      */
     private String dbNodeId;
     /**
-     * @return The dbNodeRole of the db_nodes.
+     * @return (String) The `dbNodeRole` of the `dbNodes`.
      * 
      */
     private String dbNodeRole;
     /**
-     * @return The dbNodeStatus of the db_nodes.
+     * @return (String) The `dbNodeStatus` of the `dbNodes`.
      * 
      */
     private String dbNodeStatus;
     /**
-     * @return The maxConnections of the db_nodes.
+     * @return (Int) The `maxConnections` of the `dbNodes`.
      * 
      */
     private Integer maxConnections;
     /**
-     * @return The maxIops of the db_nodes.
+     * @return (Int) The `maxIops` of the `dbNodes`.
      * 
      */
     private Integer maxIops;
     /**
-     * @return The regionId of the db_nodes.
+     * @return (String) The `regionId` of the `dbNodes`.
      * 
      */
     private String regionId;
     /**
-     * @return The zoneId of the db_nodes.
+     * @return (String) The `zoneId` of the `dbNodes`.
      * 
      */
     private String zoneId;
 
     private GetClustersClusterDbNode() {}
     /**
-     * @return The createTime of the db_nodes.
+     * @return (String) The `createTime` of the `dbNodes`.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The dbNodeClass of the db_nodes.
+     * @return (String) The `dbNodeClass` of the `dbNodes`.
      * 
      */
     public String dbNodeClass() {
         return this.dbNodeClass;
     }
     /**
-     * @return The dbNodeId of the db_nodes.
+     * @return (String) The `dbNodeId` of the `dbNodes`.
      * 
      */
     public String dbNodeId() {
         return this.dbNodeId;
     }
     /**
-     * @return The dbNodeRole of the db_nodes.
+     * @return (String) The `dbNodeRole` of the `dbNodes`.
      * 
      */
     public String dbNodeRole() {
         return this.dbNodeRole;
     }
     /**
-     * @return The dbNodeStatus of the db_nodes.
+     * @return (String) The `dbNodeStatus` of the `dbNodes`.
      * 
      */
     public String dbNodeStatus() {
         return this.dbNodeStatus;
     }
     /**
-     * @return The maxConnections of the db_nodes.
+     * @return (Int) The `maxConnections` of the `dbNodes`.
      * 
      */
     public Integer maxConnections() {
         return this.maxConnections;
     }
     /**
-     * @return The maxIops of the db_nodes.
+     * @return (Int) The `maxIops` of the `dbNodes`.
      * 
      */
     public Integer maxIops() {
         return this.maxIops;
     }
     /**
-     * @return The regionId of the db_nodes.
+     * @return (String) The `regionId` of the `dbNodes`.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The zoneId of the db_nodes.
+     * @return (String) The `zoneId` of the `dbNodes`.
      * 
      */
     public String zoneId() {

@@ -15,6 +15,18 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'AutoRepairPolicyRuleArgs',
+    'AutoRepairPolicyRuleArgsDict',
+    'AutoRepairPolicyRuleIncidentArgs',
+    'AutoRepairPolicyRuleIncidentArgsDict',
+    'AutoRepairPolicyRuleRepairProcedureArgs',
+    'AutoRepairPolicyRuleRepairProcedureArgsDict',
+    'AutoRepairPolicyRuleRepairProcedureInterventionArgs',
+    'AutoRepairPolicyRuleRepairProcedureInterventionArgsDict',
+    'AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgs',
+    'AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgsDict',
+    'AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgs',
+    'AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgsDict',
     'EdgeKubernetesAddonArgs',
     'EdgeKubernetesAddonArgsDict',
     'EdgeKubernetesCertificateAuthorityArgs',
@@ -131,27 +143,348 @@ __all__ = [
     'ServerlessKubernetesRrsaMetadataArgsDict',
 ]
 
+class AutoRepairPolicyRuleArgsDict(TypedDict):
+    incidents: pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleIncidentArgsDict']]]
+    """
+    The incidents that trigger the repair. See `incidents` below.
+    """
+    repair_procedures: pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleRepairProcedureArgsDict']]]
+    """
+    The repair procedures executed in order when the incidents are detected. See `repair_procedure` below. The procedures must be a subsequence of the built-in template of the incident, and the procedures marked as required in the template must be included. A procedure cannot be repeated, and `QuarantineNode` must be listed before `Evict` and `UnquarantineNode`.
+    """
+
+@pulumi.input_type
+class AutoRepairPolicyRuleArgs:
+    def __init__(__self__, *,
+                 incidents: pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleIncidentArgs']]],
+                 repair_procedures: pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleRepairProcedureArgs']]]):
+        """
+        :param pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleIncidentArgs']]] incidents: The incidents that trigger the repair. See `incidents` below.
+        :param pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleRepairProcedureArgs']]] repair_procedures: The repair procedures executed in order when the incidents are detected. See `repair_procedure` below. The procedures must be a subsequence of the built-in template of the incident, and the procedures marked as required in the template must be included. A procedure cannot be repeated, and `QuarantineNode` must be listed before `Evict` and `UnquarantineNode`.
+        """
+        pulumi.set(__self__, "incidents", incidents)
+        pulumi.set(__self__, "repair_procedures", repair_procedures)
+
+    @_builtins.property
+    @pulumi.getter
+    def incidents(self) -> pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleIncidentArgs']]]:
+        """
+        The incidents that trigger the repair. See `incidents` below.
+        """
+        return pulumi.get(self, "incidents")
+
+    @incidents.setter
+    def incidents(self, value: pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleIncidentArgs']]]):
+        pulumi.set(self, "incidents", value)
+
+    @_builtins.property
+    @pulumi.getter(name="repairProcedures")
+    def repair_procedures(self) -> pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleRepairProcedureArgs']]]:
+        """
+        The repair procedures executed in order when the incidents are detected. See `repair_procedure` below. The procedures must be a subsequence of the built-in template of the incident, and the procedures marked as required in the template must be included. A procedure cannot be repeated, and `QuarantineNode` must be listed before `Evict` and `UnquarantineNode`.
+        """
+        return pulumi.get(self, "repair_procedures")
+
+    @repair_procedures.setter
+    def repair_procedures(self, value: pulumi.Input[Sequence[pulumi.Input['AutoRepairPolicyRuleRepairProcedureArgs']]]):
+        pulumi.set(self, "repair_procedures", value)
+
+
+class AutoRepairPolicyRuleIncidentArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the auto repair policy.
+    """
+
+@pulumi.input_type
+class AutoRepairPolicyRuleIncidentArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the auto repair policy.
+        """
+        pulumi.set(__self__, "name", name)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the auto repair policy.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+
+class AutoRepairPolicyRuleRepairProcedureArgsDict(TypedDict):
+    name: pulumi.Input[_builtins.str]
+    """
+    The name of the auto repair policy.
+    """
+    config: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The configuration of the procedure as a JSON object, for example `jsonencode({ evict_timeout = 300 })` for `Evict`. An empty value and an empty JSON object are equivalent. See the `config` key table in Repair procedure reference for the accepted keys.
+    """
+    intervention: NotRequired[pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionArgsDict']]]
+    """
+    The manual approval configuration of the procedure. See `intervention` below.
+    """
+
+@pulumi.input_type
+class AutoRepairPolicyRuleRepairProcedureArgs:
+    def __init__(__self__, *,
+                 name: pulumi.Input[_builtins.str],
+                 config: pulumi.Input[Optional[_builtins.str]] = None,
+                 intervention: pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionArgs']] = None):
+        """
+        :param pulumi.Input[_builtins.str] name: The name of the auto repair policy.
+        :param pulumi.Input[_builtins.str] config: The configuration of the procedure as a JSON object, for example `jsonencode({ evict_timeout = 300 })` for `Evict`. An empty value and an empty JSON object are equivalent. See the `config` key table in Repair procedure reference for the accepted keys.
+        :param pulumi.Input['AutoRepairPolicyRuleRepairProcedureInterventionArgs'] intervention: The manual approval configuration of the procedure. See `intervention` below.
+        """
+        pulumi.set(__self__, "name", name)
+        if config is not None:
+            pulumi.set(__self__, "config", config)
+        if intervention is not None:
+            pulumi.set(__self__, "intervention", intervention)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the auto repair policy.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def config(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The configuration of the procedure as a JSON object, for example `jsonencode({ evict_timeout = 300 })` for `Evict`. An empty value and an empty JSON object are equivalent. See the `config` key table in Repair procedure reference for the accepted keys.
+        """
+        return pulumi.get(self, "config")
+
+    @config.setter
+    def config(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "config", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def intervention(self) -> pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionArgs']]:
+        """
+        The manual approval configuration of the procedure. See `intervention` below.
+        """
+        return pulumi.get(self, "intervention")
+
+    @intervention.setter
+    def intervention(self, value: pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionArgs']]):
+        pulumi.set(self, "intervention", value)
+
+
+class AutoRepairPolicyRuleRepairProcedureInterventionArgsDict(TypedDict):
+    approved_label: NotRequired[pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgsDict']]]
+    """
+    The label that marks the request as approved. The value must differ from the value of the inquiring label, for example `approved`. See `approved_label` below.
+
+    When manual approval is enabled, the procedure pauses after the inquiring label is written, and all subsequent procedures of the same policy wait until the approved label is written to the node.
+    """
+    enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Whether manual approval is required before the procedure runs. Defaults to `false`.
+    """
+    inquiring_label: NotRequired[pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgsDict']]]
+    """
+    The label written to the node to request approval. The key identifies the procedure, for example `intervention.autorepair.node.k8s.aliyun.com/<procedure_name>`, with the `hypernode` domain for Lingjun super nodes, and the value is the inquiry value, for example `inquiring`. See `inquiring_label` below.
+    """
+    type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    (String) The type of the auto repair policy. Valid values: `custom`, `builtin`.
+    """
+
+@pulumi.input_type
+class AutoRepairPolicyRuleRepairProcedureInterventionArgs:
+    def __init__(__self__, *,
+                 approved_label: pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgs']] = None,
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 inquiring_label: pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgs']] = None,
+                 type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input['AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgs'] approved_label: The label that marks the request as approved. The value must differ from the value of the inquiring label, for example `approved`. See `approved_label` below.
+               
+               When manual approval is enabled, the procedure pauses after the inquiring label is written, and all subsequent procedures of the same policy wait until the approved label is written to the node.
+        :param pulumi.Input[_builtins.bool] enable: Whether manual approval is required before the procedure runs. Defaults to `false`.
+        :param pulumi.Input['AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgs'] inquiring_label: The label written to the node to request approval. The key identifies the procedure, for example `intervention.autorepair.node.k8s.aliyun.com/<procedure_name>`, with the `hypernode` domain for Lingjun super nodes, and the value is the inquiry value, for example `inquiring`. See `inquiring_label` below.
+        :param pulumi.Input[_builtins.str] type: (String) The type of the auto repair policy. Valid values: `custom`, `builtin`.
+        """
+        if approved_label is not None:
+            pulumi.set(__self__, "approved_label", approved_label)
+        if enable is not None:
+            pulumi.set(__self__, "enable", enable)
+        if inquiring_label is not None:
+            pulumi.set(__self__, "inquiring_label", inquiring_label)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="approvedLabel")
+    def approved_label(self) -> pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgs']]:
+        """
+        The label that marks the request as approved. The value must differ from the value of the inquiring label, for example `approved`. See `approved_label` below.
+
+        When manual approval is enabled, the procedure pauses after the inquiring label is written, and all subsequent procedures of the same policy wait until the approved label is written to the node.
+        """
+        return pulumi.get(self, "approved_label")
+
+    @approved_label.setter
+    def approved_label(self, value: pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgs']]):
+        pulumi.set(self, "approved_label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether manual approval is required before the procedure runs. Defaults to `false`.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="inquiringLabel")
+    def inquiring_label(self) -> pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgs']]:
+        """
+        The label written to the node to request approval. The key identifies the procedure, for example `intervention.autorepair.node.k8s.aliyun.com/<procedure_name>`, with the `hypernode` domain for Lingjun super nodes, and the value is the inquiry value, for example `inquiring`. See `inquiring_label` below.
+        """
+        return pulumi.get(self, "inquiring_label")
+
+    @inquiring_label.setter
+    def inquiring_label(self, value: pulumi.Input[Optional['AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgs']]):
+        pulumi.set(self, "inquiring_label", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String) The type of the auto repair policy. Valid values: `custom`, `builtin`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "type", value)
+
+
+class AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The key of the label. Both labels must use the same key.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    The value of the label. It must differ from the value of the inquiring label.
+    """
+
+@pulumi.input_type
+class AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabelArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of the label. Both labels must use the same key.
+        :param pulumi.Input[_builtins.str] value: The value of the label. It must differ from the value of the inquiring label.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The key of the label. Both labels must use the same key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value of the label. It must differ from the value of the inquiring label.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
+class AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgsDict(TypedDict):
+    key: pulumi.Input[_builtins.str]
+    """
+    The key of the label. Both labels must use the same key.
+    """
+    value: pulumi.Input[_builtins.str]
+    """
+    The value of the label. It must differ from the value of the inquiring label.
+    """
+
+@pulumi.input_type
+class AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabelArgs:
+    def __init__(__self__, *,
+                 key: pulumi.Input[_builtins.str],
+                 value: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of the label. Both labels must use the same key.
+        :param pulumi.Input[_builtins.str] value: The value of the label. It must differ from the value of the inquiring label.
+        """
+        pulumi.set(__self__, "key", key)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def key(self) -> pulumi.Input[_builtins.str]:
+        """
+        The key of the label. Both labels must use the same key.
+        """
+        return pulumi.get(self, "key")
+
+    @key.setter
+    def key(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "key", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> pulumi.Input[_builtins.str]:
+        """
+        The value of the label. It must differ from the value of the inquiring label.
+        """
+        return pulumi.get(self, "value")
+
+    @value.setter
+    def value(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "value", value)
+
+
 class EdgeKubernetesAddonArgsDict(TypedDict):
     config: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+    The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
     """
     disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Disables the automatic installation of a component. Default is `false`.
 
     The following example is the definition of addons block, The type of this field is list:
-
-    ```
-    # install nginx ingress, conflict with SLB ingress
-    addons {
-    name = "nginx-ingress-controller"
-    # use internet
-    config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-    # if use intranet, detail below.
-    # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-    }
-    ```
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -170,21 +503,10 @@ class EdgeKubernetesAddonArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] config: The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        :param pulumi.Input[_builtins.str] config: The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         :param pulumi.Input[_builtins.bool] disabled: Disables the automatic installation of a component. Default is `false`.
                
                The following example is the definition of addons block, The type of this field is list:
-               
-               ```
-               # install nginx ingress, conflict with SLB ingress
-               addons {
-               name = "nginx-ingress-controller"
-               # use internet
-               config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               # if use intranet, detail below.
-               # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               }
-               ```
         :param pulumi.Input[_builtins.str] name: Name of the ACK add-on. The name must match one of the names returned by [DescribeAddons](https://help.aliyun.com/document_detail/171524.html).
         :param pulumi.Input[_builtins.str] version: It specifies the version of the component.
         """
@@ -201,7 +523,7 @@ class EdgeKubernetesAddonArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -216,17 +538,6 @@ class EdgeKubernetesAddonArgs:
         Disables the automatic installation of a component. Default is `false`.
 
         The following example is the definition of addons block, The type of this field is list:
-
-        ```
-        # install nginx ingress, conflict with SLB ingress
-        addons {
-        name = "nginx-ingress-controller"
-        # use internet
-        config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        # if use intranet, detail below.
-        # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        }
-        ```
         """
         return pulumi.get(self, "disabled")
 
@@ -262,15 +573,15 @@ class EdgeKubernetesAddonArgs:
 class EdgeKubernetesCertificateAuthorityArgsDict(TypedDict):
     client_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
     """
     client_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
     """
     cluster_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+    (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
     """
 
 @pulumi.input_type
@@ -280,9 +591,9 @@ class EdgeKubernetesCertificateAuthorityArgs:
                  client_key: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_cert: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_cert: The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_cert: (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         if client_cert is not None:
             pulumi.set(__self__, "client_cert", client_cert)
@@ -295,7 +606,7 @@ class EdgeKubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -307,7 +618,7 @@ class EdgeKubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clientKey")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -319,7 +630,7 @@ class EdgeKubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clusterCert")
     def cluster_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         return pulumi.get(self, "cluster_cert")
 
@@ -331,19 +642,19 @@ class EdgeKubernetesCertificateAuthorityArgs:
 class EdgeKubernetesConnectionArgsDict(TypedDict):
     api_server_internet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    API Server Internet endpoint.
+    (String) API Server Internet endpoint.
     """
     api_server_intranet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    API Server Intranet endpoint.
+    (String) API Server Intranet endpoint.
     """
     master_public_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Master node SSH IP address.
+    (String) Master node SSH IP address.
     """
     service_domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Service Access Domain.
+    (String) Service Access Domain.
     """
 
 @pulumi.input_type
@@ -354,10 +665,10 @@ class EdgeKubernetesConnectionArgs:
                  master_public_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  service_domain: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] api_server_internet: API Server Internet endpoint.
-        :param pulumi.Input[_builtins.str] api_server_intranet: API Server Intranet endpoint.
-        :param pulumi.Input[_builtins.str] master_public_ip: Master node SSH IP address.
-        :param pulumi.Input[_builtins.str] service_domain: Service Access Domain.
+        :param pulumi.Input[_builtins.str] api_server_internet: (String) API Server Internet endpoint.
+        :param pulumi.Input[_builtins.str] api_server_intranet: (String) API Server Intranet endpoint.
+        :param pulumi.Input[_builtins.str] master_public_ip: (String) Master node SSH IP address.
+        :param pulumi.Input[_builtins.str] service_domain: (String) Service Access Domain.
         """
         if api_server_internet is not None:
             pulumi.set(__self__, "api_server_internet", api_server_internet)
@@ -372,7 +683,7 @@ class EdgeKubernetesConnectionArgs:
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -384,7 +695,7 @@ class EdgeKubernetesConnectionArgs:
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -396,7 +707,7 @@ class EdgeKubernetesConnectionArgs:
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -408,7 +719,7 @@ class EdgeKubernetesConnectionArgs:
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -468,20 +779,13 @@ class EdgeKubernetesLogConfigArgs:
 class EdgeKubernetesRuntimeArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+    The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
     """
     version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The version of the runtime.
 
     The following example is the definition of runtime block:
-
-    ```
-    runtime = {
-    name = "containerd"
-    version = "1.6.28"
-    }
-    ```
     """
 
 @pulumi.input_type
@@ -490,17 +794,10 @@ class EdgeKubernetesRuntimeArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        :param pulumi.Input[_builtins.str] name: The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         :param pulumi.Input[_builtins.str] version: The version of the runtime.
                
                The following example is the definition of runtime block:
-               
-               ```
-               runtime = {
-               name = "containerd"
-               version = "1.6.28"
-               }
-               ```
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -511,7 +808,7 @@ class EdgeKubernetesRuntimeArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         """
         return pulumi.get(self, "name")
 
@@ -526,13 +823,6 @@ class EdgeKubernetesRuntimeArgs:
         The version of the runtime.
 
         The following example is the definition of runtime block:
-
-        ```
-        runtime = {
-        name = "containerd"
-        version = "1.6.28"
-        }
-        ```
         """
         return pulumi.get(self, "version")
 
@@ -548,7 +838,7 @@ class EdgeKubernetesWorkerDataDiskArgsDict(TypedDict):
     """
     category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the data disks. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd` and `cloud_essd`. Default to `cloud_efficiency`.
+    The type of the data disks. Valid values: `all`, `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `local_disk`. Default to `cloud_efficiency`.
     """
     device: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -556,7 +846,7 @@ class EdgeKubernetesWorkerDataDiskArgsDict(TypedDict):
     """
     encrypted: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+    Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
     """
     kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -593,9 +883,9 @@ class EdgeKubernetesWorkerDataDiskArgs:
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] auto_snapshot_policy_id: Worker node data disk auto snapshot policy.
-        :param pulumi.Input[_builtins.str] category: The type of the data disks. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd` and `cloud_essd`. Default to `cloud_efficiency`.
+        :param pulumi.Input[_builtins.str] category: The type of the data disks. Valid values: `all`, `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `local_disk`. Default to `cloud_efficiency`.
         :param pulumi.Input[_builtins.str] device: The device of the data disks.
-        :param pulumi.Input[_builtins.str] encrypted: Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+        :param pulumi.Input[_builtins.str] encrypted: Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
         :param pulumi.Input[_builtins.str] kms_key_id: The id of the kms key.
         :param pulumi.Input[_builtins.str] name: The name of the data disks.
         :param pulumi.Input[_builtins.str] performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
@@ -637,7 +927,7 @@ class EdgeKubernetesWorkerDataDiskArgs:
     @pulumi.getter
     def category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the data disks. Valid values: `cloud`, `cloud_efficiency`, `cloud_ssd` and `cloud_essd`. Default to `cloud_efficiency`.
+        The type of the data disks. Valid values: `all`, `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `local_disk`. Default to `cloud_efficiency`.
         """
         return pulumi.get(self, "category")
 
@@ -661,7 +951,7 @@ class EdgeKubernetesWorkerDataDiskArgs:
     @pulumi.getter
     def encrypted(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+        Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
         """
         return pulumi.get(self, "encrypted")
 
@@ -733,7 +1023,7 @@ class EdgeKubernetesWorkerDataDiskArgs:
 class EdgeKubernetesWorkerNodeArgsDict(TypedDict):
     id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ID of the node.
+    (String) ID of the node.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -741,7 +1031,7 @@ class EdgeKubernetesWorkerNodeArgsDict(TypedDict):
     """
     private_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private IP address of node.
+    (String) The private IP address of node.
     """
 
 @pulumi.input_type
@@ -751,9 +1041,9 @@ class EdgeKubernetesWorkerNodeArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_ip: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] id: ID of the node.
+        :param pulumi.Input[_builtins.str] id: (String) ID of the node.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] private_ip: The private IP address of node.
+        :param pulumi.Input[_builtins.str] private_ip: (String) The private IP address of node.
         """
         if id is not None:
             pulumi.set(__self__, "id", id)
@@ -766,7 +1056,7 @@ class EdgeKubernetesWorkerNodeArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the node.
+        (String) ID of the node.
         """
         return pulumi.get(self, "id")
 
@@ -790,7 +1080,7 @@ class EdgeKubernetesWorkerNodeArgs:
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IP address of node.
+        (String) The private IP address of node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -802,7 +1092,7 @@ class EdgeKubernetesWorkerNodeArgs:
 class KubernetesAddonArgsDict(TypedDict):
     config: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+    The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
     """
     disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -810,7 +1100,7 @@ class KubernetesAddonArgsDict(TypedDict):
 
     The following example is the definition of addons block, The type of this field is list:
 
-    ```
+    ```text
     # install nginx ingress, conflict with SLB ingress
     addons {
     name = "nginx-ingress-controller"
@@ -838,12 +1128,12 @@ class KubernetesAddonArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] config: The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        :param pulumi.Input[_builtins.str] config: The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         :param pulumi.Input[_builtins.bool] disabled: Disables the automatic installation of a component. Default is `false`.
                
                The following example is the definition of addons block, The type of this field is list:
                
-               ```
+               ```text
                # install nginx ingress, conflict with SLB ingress
                addons {
                name = "nginx-ingress-controller"
@@ -869,7 +1159,7 @@ class KubernetesAddonArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -885,7 +1175,7 @@ class KubernetesAddonArgs:
 
         The following example is the definition of addons block, The type of this field is list:
 
-        ```
+        ```text
         # install nginx ingress, conflict with SLB ingress
         addons {
         name = "nginx-ingress-controller"
@@ -999,15 +1289,15 @@ class KubernetesAutoscalerNodepoolArgs:
 class KubernetesCertificateAuthorityArgsDict(TypedDict):
     client_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
     """
     client_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
     """
     cluster_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+    (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
     """
 
 @pulumi.input_type
@@ -1017,9 +1307,9 @@ class KubernetesCertificateAuthorityArgs:
                  client_key: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_cert: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_cert: The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_cert: (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         if client_cert is not None:
             pulumi.set(__self__, "client_cert", client_cert)
@@ -1032,7 +1322,7 @@ class KubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -1044,7 +1334,7 @@ class KubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clientKey")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -1056,7 +1346,7 @@ class KubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clusterCert")
     def cluster_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         return pulumi.get(self, "cluster_cert")
 
@@ -1068,19 +1358,19 @@ class KubernetesCertificateAuthorityArgs:
 class KubernetesConnectionArgsDict(TypedDict):
     api_server_internet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    API Server Internet endpoint.
+    (String) API Server Internet endpoint.
     """
     api_server_intranet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    API Server Intranet endpoint.
+    (String) API Server Intranet endpoint.
     """
     master_public_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Master node SSH IP address.
+    (String) Master node SSH IP address.
     """
     service_domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Service Access Domain.
+    (String) Service Access Domain.
     """
 
 @pulumi.input_type
@@ -1091,10 +1381,10 @@ class KubernetesConnectionArgs:
                  master_public_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  service_domain: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] api_server_internet: API Server Internet endpoint.
-        :param pulumi.Input[_builtins.str] api_server_intranet: API Server Intranet endpoint.
-        :param pulumi.Input[_builtins.str] master_public_ip: Master node SSH IP address.
-        :param pulumi.Input[_builtins.str] service_domain: Service Access Domain.
+        :param pulumi.Input[_builtins.str] api_server_internet: (String) API Server Internet endpoint.
+        :param pulumi.Input[_builtins.str] api_server_intranet: (String) API Server Intranet endpoint.
+        :param pulumi.Input[_builtins.str] master_public_ip: (String) Master node SSH IP address.
+        :param pulumi.Input[_builtins.str] service_domain: (String) Service Access Domain.
         """
         if api_server_internet is not None:
             pulumi.set(__self__, "api_server_internet", api_server_internet)
@@ -1109,7 +1399,7 @@ class KubernetesConnectionArgs:
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -1121,7 +1411,7 @@ class KubernetesConnectionArgs:
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -1133,7 +1423,7 @@ class KubernetesConnectionArgs:
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -1145,7 +1435,7 @@ class KubernetesConnectionArgs:
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -1167,7 +1457,7 @@ class KubernetesDeleteOptionArgsDict(TypedDict):
     - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
     - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
 
-    ```
+    ```text
     ...
     // Specify delete_options as below when deleting cluster
     // delete SLB resources created by the Nginx Ingress Service
@@ -1206,7 +1496,7 @@ class KubernetesDeleteOptionArgs:
                - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
                - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
                
-               ```
+               ```text
                ...
                // Specify delete_options as below when deleting cluster
                // delete SLB resources created by the Nginx Ingress Service
@@ -1258,7 +1548,7 @@ class KubernetesDeleteOptionArgs:
         - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
         - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
 
-        ```
+        ```text
         ...
         // Specify delete_options as below when deleting cluster
         // delete SLB resources created by the Nginx Ingress Service
@@ -1293,7 +1583,7 @@ class KubernetesDeleteOptionArgs:
 class KubernetesMasterNodeArgsDict(TypedDict):
     id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    ID of the node.
+    (Computed, String) The id of a node.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1301,7 +1591,7 @@ class KubernetesMasterNodeArgsDict(TypedDict):
     """
     private_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The private IP address of node.
+    (Computed, String) The private ip of a node.
     """
 
 @pulumi.input_type
@@ -1311,9 +1601,9 @@ class KubernetesMasterNodeArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  private_ip: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] id: ID of the node.
+        :param pulumi.Input[_builtins.str] id: (Computed, String) The id of a node.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] private_ip: The private IP address of node.
+        :param pulumi.Input[_builtins.str] private_ip: (Computed, String) The private ip of a node.
         """
         if id is not None:
             pulumi.set(__self__, "id", id)
@@ -1326,7 +1616,7 @@ class KubernetesMasterNodeArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ID of the node.
+        (Computed, String) The id of a node.
         """
         return pulumi.get(self, "id")
 
@@ -1350,7 +1640,7 @@ class KubernetesMasterNodeArgs:
     @pulumi.getter(name="privateIp")
     def private_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private IP address of node.
+        (Computed, String) The private ip of a node.
         """
         return pulumi.get(self, "private_ip")
 
@@ -1382,7 +1672,7 @@ class KubernetesPermissionPermissionArgsDict(TypedDict):
     """
     namespace: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The namespace to which the permissions are scoped. This parameter is required only if you set role_type to namespace.
+    The namespace to which the permissions are scoped. This parameter is required only if you set `role_type` to namespace.
     """
 
 @pulumi.input_type
@@ -1400,7 +1690,7 @@ class KubernetesPermissionPermissionArgs:
         :param pulumi.Input[_builtins.str] role_type: The authorization type. Valid values `cluster`, `namespace` and `all-clusters`.
         :param pulumi.Input[_builtins.bool] is_custom: Specifies whether to perform a custom authorization. To perform a custom authorization, the value of `is_custom` must be `true`, and set `role_name` to a custom cluster role.
         :param pulumi.Input[_builtins.bool] is_ram_role: Specifies whether the permissions are granted to a RAM role. When `uid` is ram role id, the value of `is_ram_role` must be `true`.
-        :param pulumi.Input[_builtins.str] namespace: The namespace to which the permissions are scoped. This parameter is required only if you set role_type to namespace.
+        :param pulumi.Input[_builtins.str] namespace: The namespace to which the permissions are scoped. This parameter is required only if you set `role_type` to namespace.
         """
         pulumi.set(__self__, "cluster", cluster)
         pulumi.set(__self__, "role_name", role_name)
@@ -1476,7 +1766,7 @@ class KubernetesPermissionPermissionArgs:
     @pulumi.getter
     def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The namespace to which the permissions are scoped. This parameter is required only if you set role_type to namespace.
+        The namespace to which the permissions are scoped. This parameter is required only if you set `role_type` to namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -1488,7 +1778,7 @@ class KubernetesPermissionPermissionArgs:
 class KubernetesRuntimeArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+    The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
     """
     version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1496,7 +1786,7 @@ class KubernetesRuntimeArgsDict(TypedDict):
 
     The following example is the definition of runtime block:
 
-    ```
+    ```text
     runtime = {
     name = "containerd"
     version = "1.6.28"
@@ -1510,12 +1800,12 @@ class KubernetesRuntimeArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        :param pulumi.Input[_builtins.str] name: The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         :param pulumi.Input[_builtins.str] version: The version of the runtime.
                
                The following example is the definition of runtime block:
                
-               ```
+               ```text
                runtime = {
                name = "containerd"
                version = "1.6.28"
@@ -1531,7 +1821,7 @@ class KubernetesRuntimeArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+        The name of the runtime. Supported runtimes can be queried by data source `cs_get_kubernetes_version`.
         """
         return pulumi.get(self, "name")
 
@@ -1547,7 +1837,7 @@ class KubernetesRuntimeArgs:
 
         The following example is the definition of runtime block:
 
-        ```
+        ```text
         runtime = {
         name = "containerd"
         version = "1.6.28"
@@ -1564,7 +1854,7 @@ class KubernetesRuntimeArgs:
 class ManagedKubernetesAddonArgsDict(TypedDict):
     config: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+    If this parameter is left empty, no configurations are required. For more config information, see `cs_kubernetes_addon_metadata`.
     """
     disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -1578,183 +1868,81 @@ class ManagedKubernetesAddonArgsDict(TypedDict):
 
     `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
 
-    The `main.tf`:
+    Add the following `dynamic` block to the `cs.ManagedKubernetes` resource in your `main.tf`:
 
-    ```python
-    import pulumi
-    import pulumi_alicloud as alicloud
-    import pulumi_std as std
-
-    k8s = alicloud.cs.ManagedKubernetes("k8s", addons=[{
-        "name": output(std.lookup(map=entry["value"],
-            key="name",
-            default=cluster_addons).result).apply(lambda x: str(x)),
-        "config": output(std.lookup(map=entry["value"],
-            key="config",
-            default=cluster_addons).result).apply(lambda x: str(x)),
-        "version": output(std.lookup(map=entry["value"],
-            key="version",
-            default=cluster_addons).result).apply(lambda x: str(x)),
-        "disabled": output(std.lookup(map=entry["value"],
-            key="disabled",
-            default=cluster_addons).result).apply(lambda x: x == "true"),
-    } for entry in [{"key": k, "value": v} for k, v in sorted(cluster_addons.items())]])
+    ```text
+    dynamic "addons" {
+    for_each = var.cluster_addons
+    content {
+    name     = lookup(addons.value, "name", var.cluster_addons)
+    config   = lookup(addons.value, "config", var.cluster_addons)
+    version  = lookup(addons.value, "version", var.cluster_addons)
+    disabled = lookup(addons.value, "disabled", var.cluster_addons)
+    }
+    }
     ```
 
-    The `varibales.tf`:
+    The `cluster_addons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
 
-    ```
-    # Network-flannel is required, Conflicts With Network-terway
-    variable "cluster_addons" {
-    description = "Addon components in kubernetes cluster"
-
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-
-    default = [
+    ```text
+    cluster_addons = [
     {
-    "name"     = "flannel",
-    "config"   = "",
-    }
-    ]
-    }
-
-    # Network-terway is required, Conflicts With Network-flannel
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-
-    default = [
-    {
-    "name"     = "terway-eniip",
-    "config"   = "",
-    }
-    ]
-    }
-
-    # Storage-csi is required, Conflicts With Storage-flexvolume
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-
-    default = [
-    {
-    "name"     = "csi-plugin",
-    "config"   = "",
+    name   = "flannel"
+    config = ""
     },
     {
-    "name"     = "csi-provisioner",
-    "config"   = "",
-    }
-    ]
-    }
-
-    # Storage-flexvolume is required, Conflicts With Storage-csi
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-    default = [
+    name   = "csi-plugin"
+    config = ""
+    },
     {
-    "name"     = "flexvolume",
-    "config"   = "",
-    }
+    name   = "csi-provisioner"
+    config = ""
+    },
     ]
-    }
+    ```
 
-    # Log, Optional
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-    default = [
+    `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+
+    Append the optional components to the same list:
+
+    ```text
+    # Logs.
     {
-    "name"     = "logtail-ds",
-    "config"   = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}",
-    }
-    ]
-    }
-
-    # Ingress,Optional
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-
-    default = [
+    name   = "logtail-ds"
+    config = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}"
+    },
+    # Ingress. IngressSlbNetworkType is internet or intranet.
     {
-    "name"     = "nginx-ingress-controller",
-    "config"   = "{\\"IngressSlbNetworkType\\":\\"internet\\"}",
-    }
-    ]
-    }
-
-    # Ingress-Disable, Optional
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    disabled  = bool
-    }))
-
-    default = [
+    name   = "nginx-ingress-controller"
+    config = "{\\"IngressSlbNetworkType\\":\\"internet\\"}"
+    },
+    # Prometheus monitoring.
     {
-    "name"     = "nginx-ingress-controller",
-    "config"   = "",
-    "disabled": true,
-    }
-    ]
-
-    # Prometheus, Optional.
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-
-    default = [
+    name   = "arms-prometheus"
+    config = ""
+    },
+    # Event center.
     {
-    "name"     = "arms-prometheus",
-    "config"   = "",
-    }
-    ]
-    }
+    name   = "ack-node-problem-detector"
+    config = "{\\"sls_project_name\\":\\"\\"}"
+    },
+    # ACK default alert.
+    {
+    name   = "alicloud-monitor-controller"
+    config = "{\\"group_contact_ids\\":\\"[159]\\"}"
+    },
+    ```
 
-    # Event Center, Optional.
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-    default = [
+    To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
+
+    ```text
+    cluster_addons = [
     {
-    "name"     = "ack-node-problem-detector",
-    "config"   = "{\\"sls_project_name\\":\\"\\"}",
-    }
+    name     = "nginx-ingress-controller"
+    config   = ""
+    disabled = true
+    },
     ]
-    }
-    # ACK default alert, Optional.
-    variable "cluster_addons" {
-    type = list(object({
-    name      = string
-    config    = string
-    }))
-    default = [
-    {
-    "name"     = "alicloud-monitor-controller",
-    "config"   = "{\\"group_contact_ids\\":\\"[159]\\"}",
-    }
-    ]
-    }
     ```
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
@@ -1774,7 +1962,7 @@ class ManagedKubernetesAddonArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] config: If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+        :param pulumi.Input[_builtins.str] config: If this parameter is left empty, no configurations are required. For more config information, see `cs_kubernetes_addon_metadata`.
         :param pulumi.Input[_builtins.bool] disabled: It specifies whether to disable automatic installation.
                
                It is a new field since 1.75.0. You can specific network plugin, log component,ingress component and so on.
@@ -1785,183 +1973,81 @@ class ManagedKubernetesAddonArgs:
                
                `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
                
-               The `main.tf`:
+               Add the following `dynamic` block to the `cs.ManagedKubernetes` resource in your `main.tf`:
                
-               ```python
-               import pulumi
-               import pulumi_alicloud as alicloud
-               import pulumi_std as std
-               
-               k8s = alicloud.cs.ManagedKubernetes("k8s", addons=[{
-                   "name": output(std.lookup(map=entry["value"],
-                       key="name",
-                       default=cluster_addons).result).apply(lambda x: str(x)),
-                   "config": output(std.lookup(map=entry["value"],
-                       key="config",
-                       default=cluster_addons).result).apply(lambda x: str(x)),
-                   "version": output(std.lookup(map=entry["value"],
-                       key="version",
-                       default=cluster_addons).result).apply(lambda x: str(x)),
-                   "disabled": output(std.lookup(map=entry["value"],
-                       key="disabled",
-                       default=cluster_addons).result).apply(lambda x: x == "true"),
-               } for entry in [{"key": k, "value": v} for k, v in sorted(cluster_addons.items())]])
+               ```text
+               dynamic "addons" {
+               for_each = var.cluster_addons
+               content {
+               name     = lookup(addons.value, "name", var.cluster_addons)
+               config   = lookup(addons.value, "config", var.cluster_addons)
+               version  = lookup(addons.value, "version", var.cluster_addons)
+               disabled = lookup(addons.value, "disabled", var.cluster_addons)
+               }
+               }
                ```
                
-               The `varibales.tf`:
+               The `cluster_addons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
                
-               ```
-               # Network-flannel is required, Conflicts With Network-terway
-               variable "cluster_addons" {
-               description = "Addon components in kubernetes cluster"
-               
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
+               ```text
+               cluster_addons = [
                {
-               "name"     = "flannel",
-               "config"   = "",
-               }
-               ]
-               }
-               
-               # Network-terway is required, Conflicts With Network-flannel
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
-               {
-               "name"     = "terway-eniip",
-               "config"   = "",
-               }
-               ]
-               }
-               
-               # Storage-csi is required, Conflicts With Storage-flexvolume
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
-               {
-               "name"     = "csi-plugin",
-               "config"   = "",
+               name   = "flannel"
+               config = ""
                },
                {
-               "name"     = "csi-provisioner",
-               "config"   = "",
-               }
-               ]
-               }
-               
-               # Storage-flexvolume is required, Conflicts With Storage-csi
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
+               name   = "csi-plugin"
+               config = ""
+               },
                {
-               "name"     = "flexvolume",
-               "config"   = "",
-               }
+               name   = "csi-provisioner"
+               config = ""
+               },
                ]
-               }
+               ```
                
-               # Log, Optional
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
+               `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+               
+               Append the optional components to the same list:
+               
+               ```text
+               # Logs.
                {
-               "name"     = "logtail-ds",
-               "config"   = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}",
-               }
-               ]
-               }
-               
-               # Ingress,Optional
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
+               name   = "logtail-ds"
+               config = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}"
+               },
+               # Ingress. IngressSlbNetworkType is internet or intranet.
                {
-               "name"     = "nginx-ingress-controller",
-               "config"   = "{\\"IngressSlbNetworkType\\":\\"internet\\"}",
-               }
-               ]
-               }
-               
-               # Ingress-Disable, Optional
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               disabled  = bool
-               }))
-               
-               default = [
+               name   = "nginx-ingress-controller"
+               config = "{\\"IngressSlbNetworkType\\":\\"internet\\"}"
+               },
+               # Prometheus monitoring.
                {
-               "name"     = "nginx-ingress-controller",
-               "config"   = "",
-               "disabled": true,
-               }
-               ]
-               
-               # Prometheus, Optional.
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               
-               default = [
+               name   = "arms-prometheus"
+               config = ""
+               },
+               # Event center.
                {
-               "name"     = "arms-prometheus",
-               "config"   = "",
-               }
-               ]
-               }
+               name   = "ack-node-problem-detector"
+               config = "{\\"sls_project_name\\":\\"\\"}"
+               },
+               # ACK default alert.
+               {
+               name   = "alicloud-monitor-controller"
+               config = "{\\"group_contact_ids\\":\\"[159]\\"}"
+               },
+               ```
                
-               # Event Center, Optional.
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
+               To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
+               
+               ```text
+               cluster_addons = [
                {
-               "name"     = "ack-node-problem-detector",
-               "config"   = "{\\"sls_project_name\\":\\"\\"}",
-               }
+               name     = "nginx-ingress-controller"
+               config   = ""
+               disabled = true
+               },
                ]
-               }
-               # ACK default alert, Optional.
-               variable "cluster_addons" {
-               type = list(object({
-               name      = string
-               config    = string
-               }))
-               default = [
-               {
-               "name"     = "alicloud-monitor-controller",
-               "config"   = "{\\"group_contact_ids\\":\\"[159]\\"}",
-               }
-               ]
-               }
                ```
         :param pulumi.Input[_builtins.str] name: This parameter specifies the name of the component.
         :param pulumi.Input[_builtins.str] version: It specifies the version of the component.
@@ -1979,7 +2065,7 @@ class ManagedKubernetesAddonArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+        If this parameter is left empty, no configurations are required. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -2001,183 +2087,81 @@ class ManagedKubernetesAddonArgs:
 
         `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
 
-        The `main.tf`:
+        Add the following `dynamic` block to the `cs.ManagedKubernetes` resource in your `main.tf`:
 
-        ```python
-        import pulumi
-        import pulumi_alicloud as alicloud
-        import pulumi_std as std
-
-        k8s = alicloud.cs.ManagedKubernetes("k8s", addons=[{
-            "name": output(std.lookup(map=entry["value"],
-                key="name",
-                default=cluster_addons).result).apply(lambda x: str(x)),
-            "config": output(std.lookup(map=entry["value"],
-                key="config",
-                default=cluster_addons).result).apply(lambda x: str(x)),
-            "version": output(std.lookup(map=entry["value"],
-                key="version",
-                default=cluster_addons).result).apply(lambda x: str(x)),
-            "disabled": output(std.lookup(map=entry["value"],
-                key="disabled",
-                default=cluster_addons).result).apply(lambda x: x == "true"),
-        } for entry in [{"key": k, "value": v} for k, v in sorted(cluster_addons.items())]])
+        ```text
+        dynamic "addons" {
+        for_each = var.cluster_addons
+        content {
+        name     = lookup(addons.value, "name", var.cluster_addons)
+        config   = lookup(addons.value, "config", var.cluster_addons)
+        version  = lookup(addons.value, "version", var.cluster_addons)
+        disabled = lookup(addons.value, "disabled", var.cluster_addons)
+        }
+        }
         ```
 
-        The `varibales.tf`:
+        The `cluster_addons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
 
-        ```
-        # Network-flannel is required, Conflicts With Network-terway
-        variable "cluster_addons" {
-        description = "Addon components in kubernetes cluster"
-
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
+        ```text
+        cluster_addons = [
         {
-        "name"     = "flannel",
-        "config"   = "",
-        }
-        ]
-        }
-
-        # Network-terway is required, Conflicts With Network-flannel
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
-        {
-        "name"     = "terway-eniip",
-        "config"   = "",
-        }
-        ]
-        }
-
-        # Storage-csi is required, Conflicts With Storage-flexvolume
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
-        {
-        "name"     = "csi-plugin",
-        "config"   = "",
+        name   = "flannel"
+        config = ""
         },
         {
-        "name"     = "csi-provisioner",
-        "config"   = "",
-        }
-        ]
-        }
-
-        # Storage-flexvolume is required, Conflicts With Storage-csi
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
+        name   = "csi-plugin"
+        config = ""
+        },
         {
-        "name"     = "flexvolume",
-        "config"   = "",
-        }
+        name   = "csi-provisioner"
+        config = ""
+        },
         ]
-        }
+        ```
 
-        # Log, Optional
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
+        `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+
+        Append the optional components to the same list:
+
+        ```text
+        # Logs.
         {
-        "name"     = "logtail-ds",
-        "config"   = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}",
-        }
-        ]
-        }
-
-        # Ingress,Optional
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
+        name   = "logtail-ds"
+        config = "{\\"IngressDashboardEnabled\\":\\"true\\",\\"sls_project_name\\":\\"your-sls-project-name\\"}"
+        },
+        # Ingress. IngressSlbNetworkType is internet or intranet.
         {
-        "name"     = "nginx-ingress-controller",
-        "config"   = "{\\"IngressSlbNetworkType\\":\\"internet\\"}",
-        }
-        ]
-        }
-
-        # Ingress-Disable, Optional
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        disabled  = bool
-        }))
-
-        default = [
+        name   = "nginx-ingress-controller"
+        config = "{\\"IngressSlbNetworkType\\":\\"internet\\"}"
+        },
+        # Prometheus monitoring.
         {
-        "name"     = "nginx-ingress-controller",
-        "config"   = "",
-        "disabled": true,
-        }
-        ]
-
-        # Prometheus, Optional.
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-
-        default = [
+        name   = "arms-prometheus"
+        config = ""
+        },
+        # Event center.
         {
-        "name"     = "arms-prometheus",
-        "config"   = "",
-        }
-        ]
-        }
+        name   = "ack-node-problem-detector"
+        config = "{\\"sls_project_name\\":\\"\\"}"
+        },
+        # ACK default alert.
+        {
+        name   = "alicloud-monitor-controller"
+        config = "{\\"group_contact_ids\\":\\"[159]\\"}"
+        },
+        ```
 
-        # Event Center, Optional.
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
+        To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
+
+        ```text
+        cluster_addons = [
         {
-        "name"     = "ack-node-problem-detector",
-        "config"   = "{\\"sls_project_name\\":\\"\\"}",
-        }
+        name     = "nginx-ingress-controller"
+        config   = ""
+        disabled = true
+        },
         ]
-        }
-        # ACK default alert, Optional.
-        variable "cluster_addons" {
-        type = list(object({
-        name      = string
-        config    = string
-        }))
-        default = [
-        {
-        "name"     = "alicloud-monitor-controller",
-        "config"   = "{\\"group_contact_ids\\":\\"[159]\\"}",
-        }
-        ]
-        }
         ```
         """
         return pulumi.get(self, "disabled")
@@ -2292,15 +2276,15 @@ class ManagedKubernetesAutoModeArgs:
 class ManagedKubernetesCertificateAuthorityArgsDict(TypedDict):
     client_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
     """
     client_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+    From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
     """
     cluster_cert: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+    (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
     """
 
 @pulumi.input_type
@@ -2310,9 +2294,9 @@ class ManagedKubernetesCertificateAuthorityArgs:
                  client_key: pulumi.Input[Optional[_builtins.str]] = None,
                  cluster_cert: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_cert: The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_cert: (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         if client_cert is not None:
             pulumi.set(__self__, "client_cert", client_cert)
@@ -2325,7 +2309,7 @@ class ManagedKubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -2337,7 +2321,7 @@ class ManagedKubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clientKey")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -2349,7 +2333,7 @@ class ManagedKubernetesCertificateAuthorityArgs:
     @pulumi.getter(name="clusterCert")
     def cluster_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+        (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
         """
         return pulumi.get(self, "cluster_cert")
 
@@ -2361,19 +2345,19 @@ class ManagedKubernetesCertificateAuthorityArgs:
 class ManagedKubernetesConnectionArgsDict(TypedDict):
     api_server_internet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    API Server Internet endpoint.
+    (String) API Server Internet endpoint.
     """
     api_server_intranet: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    API Server Intranet endpoint.
+    (String) API Server Intranet endpoint.
     """
     master_public_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Master node SSH IP address.
+    (String) Master node SSH IP address.
     """
     service_domain: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Service Access Domain.
+    (String) Service Access Domain.
     """
 
 @pulumi.input_type
@@ -2384,10 +2368,10 @@ class ManagedKubernetesConnectionArgs:
                  master_public_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  service_domain: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] api_server_internet: API Server Internet endpoint.
-        :param pulumi.Input[_builtins.str] api_server_intranet: API Server Intranet endpoint.
-        :param pulumi.Input[_builtins.str] master_public_ip: Master node SSH IP address.
-        :param pulumi.Input[_builtins.str] service_domain: Service Access Domain.
+        :param pulumi.Input[_builtins.str] api_server_internet: (String) API Server Internet endpoint.
+        :param pulumi.Input[_builtins.str] api_server_intranet: (String) API Server Intranet endpoint.
+        :param pulumi.Input[_builtins.str] master_public_ip: (String) Master node SSH IP address.
+        :param pulumi.Input[_builtins.str] service_domain: (String) Service Access Domain.
         """
         if api_server_internet is not None:
             pulumi.set(__self__, "api_server_internet", api_server_internet)
@@ -2402,7 +2386,7 @@ class ManagedKubernetesConnectionArgs:
     @pulumi.getter(name="apiServerInternet")
     def api_server_internet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API Server Internet endpoint.
+        (String) API Server Internet endpoint.
         """
         return pulumi.get(self, "api_server_internet")
 
@@ -2414,7 +2398,7 @@ class ManagedKubernetesConnectionArgs:
     @pulumi.getter(name="apiServerIntranet")
     def api_server_intranet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        API Server Intranet endpoint.
+        (String) API Server Intranet endpoint.
         """
         return pulumi.get(self, "api_server_intranet")
 
@@ -2426,7 +2410,7 @@ class ManagedKubernetesConnectionArgs:
     @pulumi.getter(name="masterPublicIp")
     def master_public_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Master node SSH IP address.
+        (String) Master node SSH IP address.
         """
         return pulumi.get(self, "master_public_ip")
 
@@ -2438,7 +2422,7 @@ class ManagedKubernetesConnectionArgs:
     @pulumi.getter(name="serviceDomain")
     def service_domain(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service Access Domain.
+        (String) Service Access Domain.
         """
         return pulumi.get(self, "service_domain")
 
@@ -2503,7 +2487,7 @@ class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfigArgsDict(Type
     """
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the RRSA feature has been enabled.
+    (Bool) Whether the RRSA feature has been enabled.
     """
 
 @pulumi.input_type
@@ -2513,7 +2497,7 @@ class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfigArgs:
                  enabled: pulumi.Input[Optional[_builtins.bool]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] bind_vpcs: The list of VPCs where the API Server access domain name takes effect. By default, the VPC of the cluster is included.
-        :param pulumi.Input[_builtins.bool] enabled: Whether the RRSA feature has been enabled.
+        :param pulumi.Input[_builtins.bool] enabled: (Bool) Whether the RRSA feature has been enabled.
         """
         if bind_vpcs is not None:
             pulumi.set(__self__, "bind_vpcs", bind_vpcs)
@@ -2536,7 +2520,7 @@ class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfigArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -2627,7 +2611,7 @@ class ManagedKubernetesDeleteOptionArgsDict(TypedDict):
     - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
     - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
 
-    ```
+    ```text
     ...
     // Specify delete_options as below when deleting cluster
     // delete SLB resources created by the Nginx Ingress Service
@@ -2666,7 +2650,7 @@ class ManagedKubernetesDeleteOptionArgs:
                - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
                - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
                
-               ```
+               ```text
                ...
                // Specify delete_options as below when deleting cluster
                // delete SLB resources created by the Nginx Ingress Service
@@ -2718,7 +2702,7 @@ class ManagedKubernetesDeleteOptionArgs:
         - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
         - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
 
-        ```
+        ```text
         ...
         // Specify delete_options as below when deleting cluster
         // delete SLB resources created by the Nginx Ingress Service
@@ -2768,7 +2752,8 @@ class ManagedKubernetesMaintenanceWindowArgsDict(TypedDict):
     Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
 
     for example:
-    ```
+
+    ```text
     maintenance_window {
     enable            = true
     maintenance_time  = "2024-10-15T12:31:00.000+08:00"
@@ -2792,7 +2777,8 @@ class ManagedKubernetesMaintenanceWindowArgs:
         :param pulumi.Input[_builtins.str] weekly_period: Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
                
                for example:
-               ```
+               
+               ```text
                maintenance_window {
                enable            = true
                maintenance_time  = "2024-10-15T12:31:00.000+08:00"
@@ -2853,7 +2839,8 @@ class ManagedKubernetesMaintenanceWindowArgs:
         Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
 
         for example:
-        ```
+
+        ```text
         maintenance_window {
         enable            = true
         maintenance_time  = "2024-10-15T12:31:00.000+08:00"
@@ -2904,7 +2891,8 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgradeArgsDict(TypedDict):
     The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
 
     for example:
-    ```
+
+    ```text
     operation_policy {
     cluster_auto_upgrade {
     enabled = true
@@ -2915,7 +2903,7 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgradeArgsDict(TypedDict):
     """
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the RRSA feature has been enabled.
+    (Bool) Whether the RRSA feature has been enabled.
     """
 
 @pulumi.input_type
@@ -2927,7 +2915,8 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgradeArgs:
         :param pulumi.Input[_builtins.str] channel: The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
                
                for example:
-               ```
+               
+               ```text
                operation_policy {
                cluster_auto_upgrade {
                enabled = true
@@ -2935,7 +2924,7 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgradeArgs:
                }
                }
                ```
-        :param pulumi.Input[_builtins.bool] enabled: Whether the RRSA feature has been enabled.
+        :param pulumi.Input[_builtins.bool] enabled: (Bool) Whether the RRSA feature has been enabled.
         """
         if channel is not None:
             pulumi.set(__self__, "channel", channel)
@@ -2949,7 +2938,8 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgradeArgs:
         The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
 
         for example:
-        ```
+
+        ```text
         operation_policy {
         cluster_auto_upgrade {
         enabled = true
@@ -2968,7 +2958,7 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgradeArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -2980,19 +2970,19 @@ class ManagedKubernetesOperationPolicyClusterAutoUpgradeArgs:
 class ManagedKubernetesRrsaMetadataArgsDict(TypedDict):
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the RRSA feature has been enabled.
+    (Bool) Whether the RRSA feature has been enabled.
     """
     ram_oidc_provider_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The arn of OIDC provider that was registered in RAM.
+    (String) The arn of OIDC provider that was registered in RAM.
     """
     ram_oidc_provider_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of OIDC Provider that was registered in RAM.
+    (String) The name of OIDC Provider that was registered in RAM.
     """
     rrsa_oidc_issuer_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The issuer URL of RRSA OIDC Token.
+    (String) The issuer URL of RRSA OIDC Token.
     """
 
 @pulumi.input_type
@@ -3003,10 +2993,10 @@ class ManagedKubernetesRrsaMetadataArgs:
                  ram_oidc_provider_name: pulumi.Input[Optional[_builtins.str]] = None,
                  rrsa_oidc_issuer_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] enabled: Whether the RRSA feature has been enabled.
-        :param pulumi.Input[_builtins.str] ram_oidc_provider_arn: The arn of OIDC provider that was registered in RAM.
-        :param pulumi.Input[_builtins.str] ram_oidc_provider_name: The name of OIDC Provider that was registered in RAM.
-        :param pulumi.Input[_builtins.str] rrsa_oidc_issuer_url: The issuer URL of RRSA OIDC Token.
+        :param pulumi.Input[_builtins.bool] enabled: (Bool) Whether the RRSA feature has been enabled.
+        :param pulumi.Input[_builtins.str] ram_oidc_provider_arn: (String) The arn of OIDC provider that was registered in RAM.
+        :param pulumi.Input[_builtins.str] ram_oidc_provider_name: (String) The name of OIDC Provider that was registered in RAM.
+        :param pulumi.Input[_builtins.str] rrsa_oidc_issuer_url: (String) The issuer URL of RRSA OIDC Token.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -3021,7 +3011,7 @@ class ManagedKubernetesRrsaMetadataArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -3033,7 +3023,7 @@ class ManagedKubernetesRrsaMetadataArgs:
     @pulumi.getter(name="ramOidcProviderArn")
     def ram_oidc_provider_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arn of OIDC provider that was registered in RAM.
+        (String) The arn of OIDC provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_arn")
 
@@ -3045,7 +3035,7 @@ class ManagedKubernetesRrsaMetadataArgs:
     @pulumi.getter(name="ramOidcProviderName")
     def ram_oidc_provider_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of OIDC Provider that was registered in RAM.
+        (String) The name of OIDC Provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_name")
 
@@ -3057,7 +3047,7 @@ class ManagedKubernetesRrsaMetadataArgs:
     @pulumi.getter(name="rrsaOidcIssuerUrl")
     def rrsa_oidc_issuer_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The issuer URL of RRSA OIDC Token.
+        (String) The issuer URL of RRSA OIDC Token.
         """
         return pulumi.get(self, "rrsa_oidc_issuer_url")
 
@@ -3072,7 +3062,8 @@ class ManagedKubernetesUpgradePolicyArgsDict(TypedDict):
     Whether to upgrade only the control plane without upgrading worker nodes. Valid values: `true`, `false`. When set to `true`, only the cluster control plane components will be upgraded, and worker nodes will remain at their current version. Default is `false`.
 
     for example:
-    ```
+
+    ```text
     # Upgrade cluster version with control plane only
     version = "1.32.1-aliyun.1"
 
@@ -3092,7 +3083,8 @@ class ManagedKubernetesUpgradePolicyArgs:
         :param pulumi.Input[_builtins.bool] control_plane_only: Whether to upgrade only the control plane without upgrading worker nodes. Valid values: `true`, `false`. When set to `true`, only the cluster control plane components will be upgraded, and worker nodes will remain at their current version. Default is `false`.
                
                for example:
-               ```
+               
+               ```text
                # Upgrade cluster version with control plane only
                version = "1.32.1-aliyun.1"
                
@@ -3113,7 +3105,8 @@ class ManagedKubernetesUpgradePolicyArgs:
         Whether to upgrade only the control plane without upgrading worker nodes. Valid values: `true`, `false`. When set to `true`, only the cluster control plane components will be upgraded, and worker nodes will remain at their current version. Default is `false`.
 
         for example:
-        ```
+
+        ```text
         # Upgrade cluster version with control plane only
         version = "1.32.1-aliyun.1"
 
@@ -3163,7 +3156,7 @@ class NodePoolAutoModeArgs:
 class NodePoolContainerdConfigArgsDict(TypedDict):
     ignore_image_defined_volume: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Whether to ignore volumes defined in the image. Valid values: lowercase `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+    Whether to ignore volumes defined in the image. Valid values: `lowercase` `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
     """
     insecure_registries: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -3201,7 +3194,7 @@ class NodePoolContainerdConfigArgs:
                  max_concurrent_downloads: pulumi.Input[Optional[_builtins.int]] = None,
                  registry_mirrors: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] ignore_image_defined_volume: Whether to ignore volumes defined in the image. Valid values: lowercase `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+        :param pulumi.Input[_builtins.str] ignore_image_defined_volume: Whether to ignore volumes defined in the image. Valid values: `lowercase` `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] insecure_registries: Allow the container runtime to skip TLS certificate verification when pulling images. Typically used in test environments with self-signed certificate registries. The format is domain name or IP address without protocol prefix (e.g., `registry.example.com`, `192.168.1.1:5000`).
         :param pulumi.Input[_builtins.str] limit_core: The coredump size limit. Valid values: `""` or a canonical decimal integer string from `"0"` to `"9007199254740991"` (e.g. `"0"`, `"1024"`; forms like `"+10"` or `"010"` are not accepted). If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"0"`) writes the corresponding value. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
         :param pulumi.Input[_builtins.str] limit_mem_lock: The maximum locked memory limit. Valid values: `""` or a canonical decimal integer string from `"65536"` to `"9007199254740991"` (forms like `"+65536"` or `"065536"` are not accepted). If not set (or set to `""`), this option is not written to the node containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
@@ -3228,7 +3221,7 @@ class NodePoolContainerdConfigArgs:
     @pulumi.getter(name="ignoreImageDefinedVolume")
     def ignore_image_defined_volume(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to ignore volumes defined in the image. Valid values: lowercase `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+        Whether to ignore volumes defined in the image. Valid values: `lowercase` `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
         """
         return pulumi.get(self, "ignore_image_defined_volume")
 
@@ -3312,7 +3305,7 @@ class NodePoolContainerdConfigArgs:
 class NodePoolDataDiskArgsDict(TypedDict):
     auto_format: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Whether to automatically mount the data disk. Valid values: true and false.
+    Whether to automatically mount the data disk. Valid values: `true` and `false`.
     """
     auto_snapshot_policy_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3320,7 +3313,7 @@ class NodePoolDataDiskArgsDict(TypedDict):
     """
     bursting_enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+    Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloud_auto`.
     """
     category: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3332,11 +3325,11 @@ class NodePoolDataDiskArgsDict(TypedDict):
     """
     encrypted: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+    Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
     """
     file_system: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the mounted file system. Works when auto_format is true. Optional value: `ext4`, `xfs`.
+    The type of the mounted file system. Works when `auto_format` is true. Optional value: `ext4`, `xfs`.
     """
     kms_key_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3344,11 +3337,11 @@ class NodePoolDataDiskArgsDict(TypedDict):
     """
     mount_target: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Mount path. Works when auto_format is true.
+    The Mount path. Works when `auto_format` is true.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if auto_format is set.
+    The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `auto_format` is set.
     """
     performance_level: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3356,7 +3349,7 @@ class NodePoolDataDiskArgsDict(TypedDict):
     """
     provisioned_iops: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+    The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloud_auto`.
     """
     size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -3385,18 +3378,18 @@ class NodePoolDataDiskArgs:
                  size: pulumi.Input[Optional[_builtins.int]] = None,
                  snapshot_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] auto_format: Whether to automatically mount the data disk. Valid values: true and false.
+        :param pulumi.Input[_builtins.str] auto_format: Whether to automatically mount the data disk. Valid values: `true` and `false`.
         :param pulumi.Input[_builtins.str] auto_snapshot_policy_id: The ID of the automatic snapshot policy that you want to apply to the system disk.
-        :param pulumi.Input[_builtins.bool] bursting_enabled: Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+        :param pulumi.Input[_builtins.bool] bursting_enabled: Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloud_auto`.
         :param pulumi.Input[_builtins.str] category: The type of data disk. Default value: `cloud_efficiency`. Valid values:
         :param pulumi.Input[_builtins.str] device: The mount target of data disk N. Valid values of N: 1 to 16. If you do not specify this parameter, the system automatically assigns a mount target when Auto Scaling creates ECS instances. The name of the mount target ranges from /dev/xvdb to /dev/xvdz.
-        :param pulumi.Input[_builtins.str] encrypted: Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
-        :param pulumi.Input[_builtins.str] file_system: The type of the mounted file system. Works when auto_format is true. Optional value: `ext4`, `xfs`.
+        :param pulumi.Input[_builtins.str] encrypted: Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
+        :param pulumi.Input[_builtins.str] file_system: The type of the mounted file system. Works when `auto_format` is true. Optional value: `ext4`, `xfs`.
         :param pulumi.Input[_builtins.str] kms_key_id: The kms key id used to encrypt the data disk. It takes effect when `encrypted` is true.
-        :param pulumi.Input[_builtins.str] mount_target: The Mount path. Works when auto_format is true.
-        :param pulumi.Input[_builtins.str] name: The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if auto_format is set.
+        :param pulumi.Input[_builtins.str] mount_target: The Mount path. Works when `auto_format` is true.
+        :param pulumi.Input[_builtins.str] name: The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `auto_format` is set.
         :param pulumi.Input[_builtins.str] performance_level: Worker node data disk performance level, when `category` values `cloud_essd`, the optional values are `PL0`, `PL1`, `PL2` or `PL3`, but the specific performance level is related to the disk capacity. For more information, see [Enhanced SSDs](https://www.alibabacloud.com/help/doc-detail/122389.htm). Default is `PL1`.
-        :param pulumi.Input[_builtins.int] provisioned_iops: The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+        :param pulumi.Input[_builtins.int] provisioned_iops: The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloud_auto`.
         :param pulumi.Input[_builtins.int] size: The size of a data disk, Its valid value range [40~32768] in GB. Default to `40`.
         :param pulumi.Input[_builtins.str] snapshot_id: The ID of the snapshot that you want to use to create data disk N. Valid values of N: 1 to 16. If you specify this parameter, DataDisk.N.Size is ignored. The size of the disk is the same as the size of the specified snapshot. If you specify a snapshot that is created on or before July 15, 2013, the operation fails and InvalidSnapshot.TooOld is returned.
         """
@@ -3433,7 +3426,7 @@ class NodePoolDataDiskArgs:
     @pulumi.getter(name="autoFormat")
     def auto_format(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to automatically mount the data disk. Valid values: true and false.
+        Whether to automatically mount the data disk. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "auto_format")
 
@@ -3457,7 +3450,7 @@ class NodePoolDataDiskArgs:
     @pulumi.getter(name="burstingEnabled")
     def bursting_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+        Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloud_auto`.
         """
         return pulumi.get(self, "bursting_enabled")
 
@@ -3493,7 +3486,7 @@ class NodePoolDataDiskArgs:
     @pulumi.getter
     def encrypted(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+        Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
         """
         return pulumi.get(self, "encrypted")
 
@@ -3505,7 +3498,7 @@ class NodePoolDataDiskArgs:
     @pulumi.getter(name="fileSystem")
     def file_system(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the mounted file system. Works when auto_format is true. Optional value: `ext4`, `xfs`.
+        The type of the mounted file system. Works when `auto_format` is true. Optional value: `ext4`, `xfs`.
         """
         return pulumi.get(self, "file_system")
 
@@ -3529,7 +3522,7 @@ class NodePoolDataDiskArgs:
     @pulumi.getter(name="mountTarget")
     def mount_target(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Mount path. Works when auto_format is true.
+        The Mount path. Works when `auto_format` is true.
         """
         return pulumi.get(self, "mount_target")
 
@@ -3541,7 +3534,7 @@ class NodePoolDataDiskArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if auto_format is set.
+        The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `auto_format` is set.
         """
         return pulumi.get(self, "name")
 
@@ -3565,7 +3558,7 @@ class NodePoolDataDiskArgs:
     @pulumi.getter(name="provisionedIops")
     def provisioned_iops(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+        The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloud_auto`.
         """
         return pulumi.get(self, "provisioned_iops")
 
@@ -3651,13 +3644,6 @@ class NodePoolInstanceMetadataOptionsArgsDict(TypedDict):
     http_tokens: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     ECS instance metadata access mode configuration. Value range:
-
-    - 'optional': Compatible with both normal mode and reinforced mode.
-    - 'required': Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-
-    Default value: 'optional '.
-
-    This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
     """
 
 @pulumi.input_type
@@ -3666,13 +3652,6 @@ class NodePoolInstanceMetadataOptionsArgs:
                  http_tokens: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] http_tokens: ECS instance metadata access mode configuration. Value range:
-               
-               - 'optional': Compatible with both normal mode and reinforced mode.
-               - 'required': Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-               
-               Default value: 'optional '.
-               
-               This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
         """
         if http_tokens is not None:
             pulumi.set(__self__, "http_tokens", http_tokens)
@@ -3682,13 +3661,6 @@ class NodePoolInstanceMetadataOptionsArgs:
     def http_tokens(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         ECS instance metadata access mode configuration. Value range:
-
-        - 'optional': Compatible with both normal mode and reinforced mode.
-        - 'required': Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-
-        Default value: 'optional '.
-
-        This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -4771,7 +4743,7 @@ class NodePoolLabelArgs:
 class NodePoolManagementArgsDict(TypedDict):
     auto_repair: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see cs_kubernetes_addon for installation.
+    Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resource_ids` when it is queried. Turning `auto_repair` back on makes the retained policy take effect again. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `cs_kubernetes_addon` for installation.
     """
     auto_repair_policy: NotRequired[pulumi.Input[Optional['NodePoolManagementAutoRepairPolicyArgsDict']]]
     """
@@ -4795,19 +4767,19 @@ class NodePoolManagementArgsDict(TypedDict):
     """
     enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+    Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
     """
     max_unavailable: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Maximum number of unavailable nodes. Default value: 1. Value range:\\[1,1000\\].
+    Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
     """
     surge: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of additional nodes. You have to specify one of surge, surge_percentage.
+    Number of additional nodes. You have to specify one of surge, `surge_percentage`.
     """
     surge_percentage: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+    Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
     """
 
 @pulumi.input_type
@@ -4824,16 +4796,16 @@ class NodePoolManagementArgs:
                  surge: pulumi.Input[Optional[_builtins.int]] = None,
                  surge_percentage: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.bool] auto_repair: Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see cs_kubernetes_addon for installation.
+        :param pulumi.Input[_builtins.bool] auto_repair: Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resource_ids` when it is queried. Turning `auto_repair` back on makes the retained policy take effect again. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `cs_kubernetes_addon` for installation.
         :param pulumi.Input['NodePoolManagementAutoRepairPolicyArgs'] auto_repair_policy: Automatic repair node policy. See `auto_repair_policy` below.
         :param pulumi.Input[_builtins.bool] auto_upgrade: Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
         :param pulumi.Input['NodePoolManagementAutoUpgradePolicyArgs'] auto_upgrade_policy: The auto update policy. See `auto_upgrade_policy` below.
         :param pulumi.Input[_builtins.bool] auto_vul_fix: Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
         :param pulumi.Input['NodePoolManagementAutoVulFixPolicyArgs'] auto_vul_fix_policy: The auto CVE patching policy. See `auto_vul_fix_policy` below.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
-        :param pulumi.Input[_builtins.int] max_unavailable: Maximum number of unavailable nodes. Default value: 1. Value range:\\[1,1000\\].
-        :param pulumi.Input[_builtins.int] surge: Number of additional nodes. You have to specify one of surge, surge_percentage.
-        :param pulumi.Input[_builtins.int] surge_percentage: Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
+        :param pulumi.Input[_builtins.int] max_unavailable: Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
+        :param pulumi.Input[_builtins.int] surge: Number of additional nodes. You have to specify one of surge, `surge_percentage`.
+        :param pulumi.Input[_builtins.int] surge_percentage: Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         if auto_repair is not None:
             pulumi.set(__self__, "auto_repair", auto_repair)
@@ -4866,7 +4838,7 @@ class NodePoolManagementArgs:
     @pulumi.getter(name="autoRepair")
     def auto_repair(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see cs_kubernetes_addon for installation.
+        Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resource_ids` when it is queried. Turning `auto_repair` back on makes the retained policy take effect again. When `auto_repair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `cs_kubernetes_addon` for installation.
         """
         return pulumi.get(self, "auto_repair")
 
@@ -4938,7 +4910,7 @@ class NodePoolManagementArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+        Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
         """
         return pulumi.get(self, "enable")
 
@@ -4950,7 +4922,7 @@ class NodePoolManagementArgs:
     @pulumi.getter(name="maxUnavailable")
     def max_unavailable(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum number of unavailable nodes. Default value: 1. Value range:\\[1,1000\\].
+        Maximum number of unavailable nodes. Default value: `1`. Value range:\\[1,1000\\].
         """
         return pulumi.get(self, "max_unavailable")
 
@@ -4963,7 +4935,7 @@ class NodePoolManagementArgs:
     @_utilities.deprecated("""Field 'surge' has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.""")
     def surge(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of additional nodes. You have to specify one of surge, surge_percentage.
+        Number of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         return pulumi.get(self, "surge")
 
@@ -4976,7 +4948,7 @@ class NodePoolManagementArgs:
     @_utilities.deprecated("""Field 'surge_percentage' has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.""")
     def surge_percentage(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+        Proportion of additional nodes. You have to specify one of surge, `surge_percentage`.
         """
         return pulumi.get(self, "surge_percentage")
 
@@ -4986,6 +4958,20 @@ class NodePoolManagementArgs:
 
 
 class NodePoolManagementAutoRepairPolicyArgsDict(TypedDict):
+    auto_repair_policy_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the auto repair policy bound to the node pool. It takes precedence over `restart_node`. The value is only sent when it is non-empty: Terraform treats an empty attribute value as unset, so to suspend automatic repair set `auto_repair` to `false` instead of clearing this field. The binding is retained while auto repair is off and takes effect again when `auto_repair` is turned back on. Once a policy ID has been bound explicitly, removing the argument from the configuration does not unbind the policy. You can use `cs.AutoRepairPolicy` to create a custom policy, or reference a builtin policy returned by the `cs_get_auto_repair_policies` data source. The builtin policies are `r-repair-sys-comp-failure` (repair, restarting the node when needed) and `r-repair-sys-comp-failure-without-reboots` (repair without restarting the node). They replace the deprecated `restart_node` switch: `r-repair-sys-comp-failure` is equivalent to `restart_node = true` and `r-repair-sys-comp-failure-without-reboots` to `restart_node = false`. The policy subtype must match the node pool type (`ess` or `lingjun`).
+    """
+    max_parallel_repairing_nodes: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The maximum number of nodes that can be repaired simultaneously. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]` (decimals such as `2.5%` are accepted). Defaults to `1`. An empty value is treated as unset by Terraform and is not sent.
+    """
+    max_unhealthy_nodes_threshold: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The circuit breaker threshold for auto repair. When the number of unhealthy nodes in the node pool reaches this threshold, the node pool stops starting new repair actions. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]`. It must be greater than or equal to `max_parallel_repairing_nodes` when both are given in the same form (both a count or both a percentage). Defaults to `100%`. An empty value is treated as unset by Terraform and is not sent.
+
+    > **NOTE:** An auto repair policy can only be bound to a managed node pool of an ACK Pro cluster, and Auto mode node pools do not support auto repair policies. Binding a policy requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later; automatic fault diagnosis additionally requires `ack-node-problem-detector` at version `1.2.41` or later. The service validates the installed versions on every request and rejects requests whose add-on version is below the minimum, so install or upgrade the add-ons with cs_kubernetes_addon before enabling these features.
+    """
     restart_node: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
@@ -4994,15 +4980,71 @@ class NodePoolManagementAutoRepairPolicyArgsDict(TypedDict):
 @pulumi.input_type
 class NodePoolManagementAutoRepairPolicyArgs:
     def __init__(__self__, *,
+                 auto_repair_policy_id: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_parallel_repairing_nodes: pulumi.Input[Optional[_builtins.str]] = None,
+                 max_unhealthy_nodes_threshold: pulumi.Input[Optional[_builtins.str]] = None,
                  restart_node: pulumi.Input[Optional[_builtins.bool]] = None):
         """
+        :param pulumi.Input[_builtins.str] auto_repair_policy_id: The ID of the auto repair policy bound to the node pool. It takes precedence over `restart_node`. The value is only sent when it is non-empty: Terraform treats an empty attribute value as unset, so to suspend automatic repair set `auto_repair` to `false` instead of clearing this field. The binding is retained while auto repair is off and takes effect again when `auto_repair` is turned back on. Once a policy ID has been bound explicitly, removing the argument from the configuration does not unbind the policy. You can use `cs.AutoRepairPolicy` to create a custom policy, or reference a builtin policy returned by the `cs_get_auto_repair_policies` data source. The builtin policies are `r-repair-sys-comp-failure` (repair, restarting the node when needed) and `r-repair-sys-comp-failure-without-reboots` (repair without restarting the node). They replace the deprecated `restart_node` switch: `r-repair-sys-comp-failure` is equivalent to `restart_node = true` and `r-repair-sys-comp-failure-without-reboots` to `restart_node = false`. The policy subtype must match the node pool type (`ess` or `lingjun`).
+        :param pulumi.Input[_builtins.str] max_parallel_repairing_nodes: The maximum number of nodes that can be repaired simultaneously. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]` (decimals such as `2.5%` are accepted). Defaults to `1`. An empty value is treated as unset by Terraform and is not sent.
+        :param pulumi.Input[_builtins.str] max_unhealthy_nodes_threshold: The circuit breaker threshold for auto repair. When the number of unhealthy nodes in the node pool reaches this threshold, the node pool stops starting new repair actions. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]`. It must be greater than or equal to `max_parallel_repairing_nodes` when both are given in the same form (both a count or both a percentage). Defaults to `100%`. An empty value is treated as unset by Terraform and is not sent.
+               
+               > **NOTE:** An auto repair policy can only be bound to a managed node pool of an ACK Pro cluster, and Auto mode node pools do not support auto repair policies. Binding a policy requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later; automatic fault diagnosis additionally requires `ack-node-problem-detector` at version `1.2.41` or later. The service validates the installed versions on every request and rejects requests whose add-on version is below the minimum, so install or upgrade the add-ons with cs_kubernetes_addon before enabling these features.
         :param pulumi.Input[_builtins.bool] restart_node: Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
         """
+        if auto_repair_policy_id is not None:
+            pulumi.set(__self__, "auto_repair_policy_id", auto_repair_policy_id)
+        if max_parallel_repairing_nodes is not None:
+            pulumi.set(__self__, "max_parallel_repairing_nodes", max_parallel_repairing_nodes)
+        if max_unhealthy_nodes_threshold is not None:
+            pulumi.set(__self__, "max_unhealthy_nodes_threshold", max_unhealthy_nodes_threshold)
+        if restart_node is not None:
+            warnings.warn("""Field 'management.auto_repair_policy.restart_node' has been deprecated from provider version 2.3.0. Use 'management.auto_repair_policy.auto_repair_policy_id' instead: set it to 'r-repair-sys-comp-failure' to replace restart_node = true, or to 'r-repair-sys-comp-failure-without-reboots' to replace restart_node = false. When both are set, auto_repair_policy_id takes precedence and restart_node is ignored.""", DeprecationWarning)
+            pulumi.log.warn("""restart_node is deprecated: Field 'management.auto_repair_policy.restart_node' has been deprecated from provider version 2.3.0. Use 'management.auto_repair_policy.auto_repair_policy_id' instead: set it to 'r-repair-sys-comp-failure' to replace restart_node = true, or to 'r-repair-sys-comp-failure-without-reboots' to replace restart_node = false. When both are set, auto_repair_policy_id takes precedence and restart_node is ignored.""")
         if restart_node is not None:
             pulumi.set(__self__, "restart_node", restart_node)
 
     @_builtins.property
+    @pulumi.getter(name="autoRepairPolicyId")
+    def auto_repair_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the auto repair policy bound to the node pool. It takes precedence over `restart_node`. The value is only sent when it is non-empty: Terraform treats an empty attribute value as unset, so to suspend automatic repair set `auto_repair` to `false` instead of clearing this field. The binding is retained while auto repair is off and takes effect again when `auto_repair` is turned back on. Once a policy ID has been bound explicitly, removing the argument from the configuration does not unbind the policy. You can use `cs.AutoRepairPolicy` to create a custom policy, or reference a builtin policy returned by the `cs_get_auto_repair_policies` data source. The builtin policies are `r-repair-sys-comp-failure` (repair, restarting the node when needed) and `r-repair-sys-comp-failure-without-reboots` (repair without restarting the node). They replace the deprecated `restart_node` switch: `r-repair-sys-comp-failure` is equivalent to `restart_node = true` and `r-repair-sys-comp-failure-without-reboots` to `restart_node = false`. The policy subtype must match the node pool type (`ess` or `lingjun`).
+        """
+        return pulumi.get(self, "auto_repair_policy_id")
+
+    @auto_repair_policy_id.setter
+    def auto_repair_policy_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "auto_repair_policy_id", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxParallelRepairingNodes")
+    def max_parallel_repairing_nodes(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The maximum number of nodes that can be repaired simultaneously. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]` (decimals such as `2.5%` are accepted). Defaults to `1`. An empty value is treated as unset by Terraform and is not sent.
+        """
+        return pulumi.get(self, "max_parallel_repairing_nodes")
+
+    @max_parallel_repairing_nodes.setter
+    def max_parallel_repairing_nodes(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_parallel_repairing_nodes", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxUnhealthyNodesThreshold")
+    def max_unhealthy_nodes_threshold(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The circuit breaker threshold for auto repair. When the number of unhealthy nodes in the node pool reaches this threshold, the node pool stops starting new repair actions. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]`. It must be greater than or equal to `max_parallel_repairing_nodes` when both are given in the same form (both a count or both a percentage). Defaults to `100%`. An empty value is treated as unset by Terraform and is not sent.
+
+        > **NOTE:** An auto repair policy can only be bound to a managed node pool of an ACK Pro cluster, and Auto mode node pools do not support auto repair policies. Binding a policy requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later; automatic fault diagnosis additionally requires `ack-node-problem-detector` at version `1.2.41` or later. The service validates the installed versions on every request and rejects requests whose add-on version is below the minimum, so install or upgrade the add-ons with cs_kubernetes_addon before enabling these features.
+        """
+        return pulumi.get(self, "max_unhealthy_nodes_threshold")
+
+    @max_unhealthy_nodes_threshold.setter
+    def max_unhealthy_nodes_threshold(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "max_unhealthy_nodes_threshold", value)
+
+    @_builtins.property
     @pulumi.getter(name="restartNode")
+    @_utilities.deprecated("""Field 'management.auto_repair_policy.restart_node' has been deprecated from provider version 2.3.0. Use 'management.auto_repair_policy.auto_repair_policy_id' instead: set it to 'r-repair-sys-comp-failure' to replace restart_node = true, or to 'r-repair-sys-comp-failure-without-reboots' to replace restart_node = false. When both are set, auto_repair_policy_id takes precedence and restart_node is ignored.""")
     def restart_node(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
@@ -5300,11 +5342,11 @@ class NodePoolRollingPolicyArgs:
 class NodePoolScalingConfigArgsDict(TypedDict):
     eip_bandwidth: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+    Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internet_charge_type`.
     """
     eip_internet_charge_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
+    EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
     """
     enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -5312,7 +5354,7 @@ class NodePoolScalingConfigArgsDict(TypedDict):
     """
     is_bond_eip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to bind EIP for an instance. Default: `false`.
+    Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internet_charge_type`.
     """
     max_size: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -5338,10 +5380,10 @@ class NodePoolScalingConfigArgs:
                  min_size: pulumi.Input[Optional[_builtins.int]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] eip_bandwidth: Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
-        :param pulumi.Input[_builtins.str] eip_internet_charge_type: EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
+        :param pulumi.Input[_builtins.int] eip_bandwidth: Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internet_charge_type`.
+        :param pulumi.Input[_builtins.str] eip_internet_charge_type: EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
         :param pulumi.Input[_builtins.bool] enable: Whether to enable automatic scaling. Value:
-        :param pulumi.Input[_builtins.bool] is_bond_eip: Whether to bind EIP for an instance. Default: `false`.
+        :param pulumi.Input[_builtins.bool] is_bond_eip: Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internet_charge_type`.
         :param pulumi.Input[_builtins.int] max_size: Max number of instances in a auto scaling group, its valid value range [0~1000]. `max_size` has to be greater than `min_size`.
         :param pulumi.Input[_builtins.int] min_size: Min number of instances in a auto scaling group, its valid value range [0~1000].
         :param pulumi.Input[_builtins.str] type: Instance classification, not required. Vaild value: `cpu`, `gpu`, `gpushare` and `spot`. Default: `cpu`. The actual instance type is determined by `instance_types`.
@@ -5365,7 +5407,7 @@ class NodePoolScalingConfigArgs:
     @pulumi.getter(name="eipBandwidth")
     def eip_bandwidth(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+        Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internet_charge_type`.
         """
         return pulumi.get(self, "eip_bandwidth")
 
@@ -5377,7 +5419,7 @@ class NodePoolScalingConfigArgs:
     @pulumi.getter(name="eipInternetChargeType")
     def eip_internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one.
+        EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internet_charge_type`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
         """
         return pulumi.get(self, "eip_internet_charge_type")
 
@@ -5401,7 +5443,7 @@ class NodePoolScalingConfigArgs:
     @pulumi.getter(name="isBondEip")
     def is_bond_eip(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to bind EIP for an instance. Default: `false`.
+        Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internet_charge_type`.
         """
         return pulumi.get(self, "is_bond_eip")
 
@@ -5704,40 +5746,13 @@ class NodePoolUpgradePolicyArgs:
 class ServerlessKubernetesAddonArgsDict(TypedDict):
     config: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+    The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
     """
     disabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Disables the automatic installation of a component. Default is `false`.
 
     The following example is the definition of addons block, The type of this field is list:
-
-    ```
-    # install nginx ingress, conflict with ALB ingress
-    addons {
-    name = "nginx-ingress-controller"
-    # use internet
-    config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-    # if use intranet, detail below.
-    # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-    }
-    # install ALB ingress, conflict with nginx ingress
-    addons {
-    name = "alb-ingress-controller"
-    }
-    # install metric server
-    addons {
-    name = "metrics-server"
-    }
-    # install knative
-    addons {
-    name = "knative"
-    }
-    # install prometheus
-    addons {
-    name = "arms-prometheus"
-    }
-    ```
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -5756,37 +5771,10 @@ class ServerlessKubernetesAddonArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] config: The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        :param pulumi.Input[_builtins.str] config: The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         :param pulumi.Input[_builtins.bool] disabled: Disables the automatic installation of a component. Default is `false`.
                
                The following example is the definition of addons block, The type of this field is list:
-               
-               ```
-               # install nginx ingress, conflict with ALB ingress
-               addons {
-               name = "nginx-ingress-controller"
-               # use internet
-               config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               # if use intranet, detail below.
-               # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-               }
-               # install ALB ingress, conflict with nginx ingress
-               addons {
-               name = "alb-ingress-controller"
-               }
-               # install metric server
-               addons {
-               name = "metrics-server"
-               }
-               # install knative
-               addons {
-               name = "knative"
-               }
-               # install prometheus
-               addons {
-               name = "arms-prometheus"
-               }
-               ```
         :param pulumi.Input[_builtins.str] name: Name of the ACK add-on. The name must match one of the names returned by [DescribeAddons](https://help.aliyun.com/document_detail/171524.html).
         :param pulumi.Input[_builtins.str] version: It specifies the version of the component.
         """
@@ -5803,7 +5791,7 @@ class ServerlessKubernetesAddonArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        The ACK add-on configurations. For more config information, see `cs_kubernetes_addon_metadata`.
         """
         return pulumi.get(self, "config")
 
@@ -5818,33 +5806,6 @@ class ServerlessKubernetesAddonArgs:
         Disables the automatic installation of a component. Default is `false`.
 
         The following example is the definition of addons block, The type of this field is list:
-
-        ```
-        # install nginx ingress, conflict with ALB ingress
-        addons {
-        name = "nginx-ingress-controller"
-        # use internet
-        config = "{\\"IngressSlbNetworkType\\":\\"internet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        # if use intranet, detail below.
-        # config = "{\\"IngressSlbNetworkType\\":\\"intranet",\\"IngressSlbSpec\\":\\"slb.s2.small\\"}"
-        }
-        # install ALB ingress, conflict with nginx ingress
-        addons {
-        name = "alb-ingress-controller"
-        }
-        # install metric server
-        addons {
-        name = "metrics-server"
-        }
-        # install knative
-        addons {
-        name = "knative"
-        }
-        # install prometheus
-        addons {
-        name = "arms-prometheus"
-        }
-        ```
         """
         return pulumi.get(self, "disabled")
 
@@ -5890,35 +5851,6 @@ class ServerlessKubernetesDeleteOptionArgsDict(TypedDict):
     - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
     - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
     - `PrivateZone`: PrivateZone resources created by the cluster, default behavior is to retain, option to delete is available.
-    ```
-    ...
-    // Specify delete_options as below when deleting cluster
-    // delete SLB resources created by the Nginx Ingress Service
-    delete_options {
-    delete_mode = "delete"
-    resource_type = "SLB"
-    }
-    // delete ALB resources created by the ALB Ingress Controller
-    delete_options {
-    delete_mode = "delete"
-    resource_type = "ALB"
-    }
-    // delete SLS Project used by the cluster logging feature
-    delete_options {
-    delete_mode = "delete"
-    resource_type = "SLS_Data"
-    }
-    // delete SLS Project used for the managed cluster control plane logs
-    delete_options {
-    delete_mode = "delete"
-    resource_type = "SLS_ControlPlane"
-    }
-    // delete PrivateZone resources created by the cluster
-    delete_options {
-    delete_mode = "delete"
-    resource_type = "PrivateZone"
-    }
-    ```
     """
 
 @pulumi.input_type
@@ -5934,35 +5866,6 @@ class ServerlessKubernetesDeleteOptionArgs:
                - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
                - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
                - `PrivateZone`: PrivateZone resources created by the cluster, default behavior is to retain, option to delete is available.
-               ```
-               ...
-               // Specify delete_options as below when deleting cluster
-               // delete SLB resources created by the Nginx Ingress Service
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "SLB"
-               }
-               // delete ALB resources created by the ALB Ingress Controller
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "ALB"
-               }
-               // delete SLS Project used by the cluster logging feature
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "SLS_Data"
-               }
-               // delete SLS Project used for the managed cluster control plane logs
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "SLS_ControlPlane"
-               }
-               // delete PrivateZone resources created by the cluster
-               delete_options {
-               delete_mode = "delete"
-               resource_type = "PrivateZone"
-               }
-               ```
         """
         if delete_mode is not None:
             pulumi.set(__self__, "delete_mode", delete_mode)
@@ -5991,35 +5894,6 @@ class ServerlessKubernetesDeleteOptionArgs:
         - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
         - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
         - `PrivateZone`: PrivateZone resources created by the cluster, default behavior is to retain, option to delete is available.
-        ```
-        ...
-        // Specify delete_options as below when deleting cluster
-        // delete SLB resources created by the Nginx Ingress Service
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "SLB"
-        }
-        // delete ALB resources created by the ALB Ingress Controller
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "ALB"
-        }
-        // delete SLS Project used by the cluster logging feature
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "SLS_Data"
-        }
-        // delete SLS Project used for the managed cluster control plane logs
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "SLS_ControlPlane"
-        }
-        // delete PrivateZone resources created by the cluster
-        delete_options {
-        delete_mode = "delete"
-        resource_type = "PrivateZone"
-        }
-        ```
         """
         return pulumi.get(self, "resource_type")
 
@@ -6046,14 +5920,6 @@ class ServerlessKubernetesMaintenanceWindowArgsDict(TypedDict):
     Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
 
     for example:
-    ```
-    maintenance_window {
-    enable            = true
-    maintenance_time  = "2024-10-15T12:31:00.000+08:00"
-    duration          = "3h"
-    weekly_period     = "Monday,Friday"
-    }
-    ```
     """
 
 @pulumi.input_type
@@ -6070,14 +5936,6 @@ class ServerlessKubernetesMaintenanceWindowArgs:
         :param pulumi.Input[_builtins.str] weekly_period: Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
                
                for example:
-               ```
-               maintenance_window {
-               enable            = true
-               maintenance_time  = "2024-10-15T12:31:00.000+08:00"
-               duration          = "3h"
-               weekly_period     = "Monday,Friday"
-               }
-               ```
         """
         if duration is not None:
             pulumi.set(__self__, "duration", duration)
@@ -6131,14 +5989,6 @@ class ServerlessKubernetesMaintenanceWindowArgs:
         Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
 
         for example:
-        ```
-        maintenance_window {
-        enable            = true
-        maintenance_time  = "2024-10-15T12:31:00.000+08:00"
-        duration          = "3h"
-        weekly_period     = "Monday,Friday"
-        }
-        ```
         """
         return pulumi.get(self, "weekly_period")
 
@@ -6182,18 +6032,10 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgradeArgsDict(TypedDict):
     The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
 
     for example:
-    ```
-    operation_policy {
-    cluster_auto_upgrade {
-    enabled = true
-    channel = "stable"
-    }
-    }
-    ```
     """
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the RRSA feature has been enabled.
+    (Bool) Whether the RRSA feature has been enabled.
     """
 
 @pulumi.input_type
@@ -6205,15 +6047,7 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgradeArgs:
         :param pulumi.Input[_builtins.str] channel: The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
                
                for example:
-               ```
-               operation_policy {
-               cluster_auto_upgrade {
-               enabled = true
-               channel = "stable"
-               }
-               }
-               ```
-        :param pulumi.Input[_builtins.bool] enabled: Whether the RRSA feature has been enabled.
+        :param pulumi.Input[_builtins.bool] enabled: (Bool) Whether the RRSA feature has been enabled.
         """
         if channel is not None:
             pulumi.set(__self__, "channel", channel)
@@ -6227,14 +6061,6 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgradeArgs:
         The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
 
         for example:
-        ```
-        operation_policy {
-        cluster_auto_upgrade {
-        enabled = true
-        channel = "stable"
-        }
-        }
-        ```
         """
         return pulumi.get(self, "channel")
 
@@ -6246,7 +6072,7 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgradeArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -6258,19 +6084,19 @@ class ServerlessKubernetesOperationPolicyClusterAutoUpgradeArgs:
 class ServerlessKubernetesRrsaMetadataArgsDict(TypedDict):
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the RRSA feature has been enabled.
+    (Bool) Whether the RRSA feature has been enabled.
     """
     ram_oidc_provider_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The arn of OIDC provider that was registered in RAM.
+    (String) The arn of OIDC provider that was registered in RAM.
     """
     ram_oidc_provider_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of OIDC Provider that was registered in RAM.
+    (String) The name of OIDC Provider that was registered in RAM.
     """
     rrsa_oidc_issuer_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The issuer URL of RRSA OIDC Token.
+    (String) The issuer URL of RRSA OIDC Token.
     """
 
 @pulumi.input_type
@@ -6281,10 +6107,10 @@ class ServerlessKubernetesRrsaMetadataArgs:
                  ram_oidc_provider_name: pulumi.Input[Optional[_builtins.str]] = None,
                  rrsa_oidc_issuer_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] enabled: Whether the RRSA feature has been enabled.
-        :param pulumi.Input[_builtins.str] ram_oidc_provider_arn: The arn of OIDC provider that was registered in RAM.
-        :param pulumi.Input[_builtins.str] ram_oidc_provider_name: The name of OIDC Provider that was registered in RAM.
-        :param pulumi.Input[_builtins.str] rrsa_oidc_issuer_url: The issuer URL of RRSA OIDC Token.
+        :param pulumi.Input[_builtins.bool] enabled: (Bool) Whether the RRSA feature has been enabled.
+        :param pulumi.Input[_builtins.str] ram_oidc_provider_arn: (String) The arn of OIDC provider that was registered in RAM.
+        :param pulumi.Input[_builtins.str] ram_oidc_provider_name: (String) The name of OIDC Provider that was registered in RAM.
+        :param pulumi.Input[_builtins.str] rrsa_oidc_issuer_url: (String) The issuer URL of RRSA OIDC Token.
         """
         if enabled is not None:
             pulumi.set(__self__, "enabled", enabled)
@@ -6299,7 +6125,7 @@ class ServerlessKubernetesRrsaMetadataArgs:
     @pulumi.getter
     def enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the RRSA feature has been enabled.
+        (Bool) Whether the RRSA feature has been enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -6311,7 +6137,7 @@ class ServerlessKubernetesRrsaMetadataArgs:
     @pulumi.getter(name="ramOidcProviderArn")
     def ram_oidc_provider_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The arn of OIDC provider that was registered in RAM.
+        (String) The arn of OIDC provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_arn")
 
@@ -6323,7 +6149,7 @@ class ServerlessKubernetesRrsaMetadataArgs:
     @pulumi.getter(name="ramOidcProviderName")
     def ram_oidc_provider_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of OIDC Provider that was registered in RAM.
+        (String) The name of OIDC Provider that was registered in RAM.
         """
         return pulumi.get(self, "ram_oidc_provider_name")
 
@@ -6335,7 +6161,7 @@ class ServerlessKubernetesRrsaMetadataArgs:
     @pulumi.getter(name="rrsaOidcIssuerUrl")
     def rrsa_oidc_issuer_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The issuer URL of RRSA OIDC Token.
+        (String) The issuer URL of RRSA OIDC Token.
         """
         return pulumi.get(self, "rrsa_oidc_issuer_url")
 

@@ -15,6 +15,11 @@ export type DefenseResourceGroup = import("./defenseResourceGroup").DefenseResou
 export const DefenseResourceGroup: typeof import("./defenseResourceGroup").DefenseResourceGroup = null as any;
 utilities.lazyLoad(exports, ["DefenseResourceGroup"], () => require("./defenseResourceGroup"));
 
+export { DefenseResourceLogStatusArgs, DefenseResourceLogStatusState } from "./defenseResourceLogStatus";
+export type DefenseResourceLogStatus = import("./defenseResourceLogStatus").DefenseResourceLogStatus;
+export const DefenseResourceLogStatus: typeof import("./defenseResourceLogStatus").DefenseResourceLogStatus = null as any;
+utilities.lazyLoad(exports, ["DefenseResourceLogStatus"], () => require("./defenseResourceLogStatus"));
+
 export { DefenseRuleArgs, DefenseRuleState } from "./defenseRule";
 export type DefenseRule = import("./defenseRule").DefenseRule;
 export const DefenseRule: typeof import("./defenseRule").DefenseRule = null as any;
@@ -34,6 +39,16 @@ export { GetAddressBooksArgs, GetAddressBooksResult, GetAddressBooksOutputArgs }
 export const getAddressBooks: typeof import("./getAddressBooks").getAddressBooks = null as any;
 export const getAddressBooksOutput: typeof import("./getAddressBooks").getAddressBooksOutput = null as any;
 utilities.lazyLoad(exports, ["getAddressBooks","getAddressBooksOutput"], () => require("./getAddressBooks"));
+
+export { GetDefenseResourceLogStatusesArgs, GetDefenseResourceLogStatusesResult, GetDefenseResourceLogStatusesOutputArgs } from "./getDefenseResourceLogStatuses";
+export const getDefenseResourceLogStatuses: typeof import("./getDefenseResourceLogStatuses").getDefenseResourceLogStatuses = null as any;
+export const getDefenseResourceLogStatusesOutput: typeof import("./getDefenseResourceLogStatuses").getDefenseResourceLogStatusesOutput = null as any;
+utilities.lazyLoad(exports, ["getDefenseResourceLogStatuses","getDefenseResourceLogStatusesOutput"], () => require("./getDefenseResourceLogStatuses"));
+
+export { GetDefenseResourcesArgs, GetDefenseResourcesResult, GetDefenseResourcesOutputArgs } from "./getDefenseResources";
+export const getDefenseResources: typeof import("./getDefenseResources").getDefenseResources = null as any;
+export const getDefenseResourcesOutput: typeof import("./getDefenseResources").getDefenseResourcesOutput = null as any;
+utilities.lazyLoad(exports, ["getDefenseResources","getDefenseResourcesOutput"], () => require("./getDefenseResources"));
 
 export { GetDefenseRulesArgs, GetDefenseRulesResult, GetDefenseRulesOutputArgs } from "./getDefenseRules";
 export const getDefenseRules: typeof import("./getDefenseRules").getDefenseRules = null as any;
@@ -64,6 +79,8 @@ const _module = {
                 return new AddressBook(name, <any>undefined, { urn })
             case "alicloud:wafv3/defenseResourceGroup:DefenseResourceGroup":
                 return new DefenseResourceGroup(name, <any>undefined, { urn })
+            case "alicloud:wafv3/defenseResourceLogStatus:DefenseResourceLogStatus":
+                return new DefenseResourceLogStatus(name, <any>undefined, { urn })
             case "alicloud:wafv3/defenseRule:DefenseRule":
                 return new DefenseRule(name, <any>undefined, { urn })
             case "alicloud:wafv3/defenseTemplate:DefenseTemplate":
@@ -79,6 +96,7 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "wafv3/addressBook", _module)
 pulumi.runtime.registerResourceModule("alicloud", "wafv3/defenseResourceGroup", _module)
+pulumi.runtime.registerResourceModule("alicloud", "wafv3/defenseResourceLogStatus", _module)
 pulumi.runtime.registerResourceModule("alicloud", "wafv3/defenseRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "wafv3/defenseTemplate", _module)
 pulumi.runtime.registerResourceModule("alicloud", "wafv3/domain", _module)

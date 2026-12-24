@@ -24,15 +24,15 @@ __all__ = [
 class ProvisionedProductOutputArgsDict(TypedDict):
     description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Description of the output value defined in the template.
+    (String) Description of the output value defined in the template.
     """
     output_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the output value defined in the template.
+    (String) The name of the output value defined in the template.
     """
     output_value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The content of the output value defined in the template.
+    (String) The content of the output value defined in the template.
     """
 
 @pulumi.input_type
@@ -42,9 +42,9 @@ class ProvisionedProductOutputArgs:
                  output_key: pulumi.Input[Optional[_builtins.str]] = None,
                  output_value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] description: Description of the output value defined in the template.
-        :param pulumi.Input[_builtins.str] output_key: The name of the output value defined in the template.
-        :param pulumi.Input[_builtins.str] output_value: The content of the output value defined in the template.
+        :param pulumi.Input[_builtins.str] description: (String) Description of the output value defined in the template.
+        :param pulumi.Input[_builtins.str] output_key: (String) The name of the output value defined in the template.
+        :param pulumi.Input[_builtins.str] output_value: (String) The content of the output value defined in the template.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -57,7 +57,7 @@ class ProvisionedProductOutputArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Description of the output value defined in the template.
+        (String) Description of the output value defined in the template.
         """
         return pulumi.get(self, "description")
 
@@ -69,7 +69,7 @@ class ProvisionedProductOutputArgs:
     @pulumi.getter(name="outputKey")
     def output_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the output value defined in the template.
+        (String) The name of the output value defined in the template.
         """
         return pulumi.get(self, "output_key")
 
@@ -81,7 +81,7 @@ class ProvisionedProductOutputArgs:
     @pulumi.getter(name="outputValue")
     def output_value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The content of the output value defined in the template.
+        (String) The content of the output value defined in the template.
         """
         return pulumi.get(self, "output_value")
 

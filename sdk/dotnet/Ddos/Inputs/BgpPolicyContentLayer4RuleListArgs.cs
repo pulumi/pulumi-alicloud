@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Ddos.Inputs
     public sealed class BgpPolicyContentLayer4RuleListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// 1 for observation 2 for blocking.
+        /// The action of the layer 4 rule. Valid values: `Observe` and `Block`.
         /// </summary>
         [Input("action", required: true)]
         public Input<string> Action { get; set; } = null!;

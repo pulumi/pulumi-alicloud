@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Output<string> DefenseScene { get; private set; } = null!;
 
         /// <summary>
-        /// Template ID
+        /// (Int) Template ID
         /// </summary>
         [Output("defenseTemplateId")]
         public Output<int> DefenseTemplateId { get; private set; } = null!;
@@ -124,8 +124,6 @@ namespace Pulumi.AliCloud.Wafv3
 
         /// <summary>
         /// The type of the protection rule template. Valid values:
-        /// - **user_default:** default template.
-        /// - **user_custom:** custom template.
         /// </summary>
         [Output("templateType")]
         public Output<string> TemplateType { get; private set; } = null!;
@@ -246,8 +244,6 @@ namespace Pulumi.AliCloud.Wafv3
 
         /// <summary>
         /// The type of the protection rule template. Valid values:
-        /// - **user_default:** default template.
-        /// - **user_custom:** custom template.
         /// </summary>
         [Input("templateType", required: true)]
         public Input<string> TemplateType { get; set; } = null!;
@@ -267,7 +263,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? DefenseScene { get; set; }
 
         /// <summary>
-        /// Template ID
+        /// (Int) Template ID
         /// </summary>
         [Input("defenseTemplateId")]
         public Input<int>? DefenseTemplateId { get; set; }
@@ -336,8 +332,6 @@ namespace Pulumi.AliCloud.Wafv3
 
         /// <summary>
         /// The type of the protection rule template. Valid values:
-        /// - **user_default:** default template.
-        /// - **user_custom:** custom template.
         /// </summary>
         [Input("templateType")]
         public Input<string>? TemplateType { get; set; }

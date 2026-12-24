@@ -13,7 +13,9 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AccessConfigurationPermissionPolicy {
     /**
-     * @return The configurations of the inline policy. **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
+     * @return The configurations of the inline policy.
+     * 
+     * &gt; **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
      * 
      */
     private @Nullable String permissionPolicyDocument;
@@ -30,7 +32,9 @@ public final class AccessConfigurationPermissionPolicy {
 
     private AccessConfigurationPermissionPolicy() {}
     /**
-     * @return The configurations of the inline policy. **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
+     * @return The configurations of the inline policy.
+     * 
+     * &gt; **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
      * 
      */
     public Optional<String> permissionPolicyDocument() {

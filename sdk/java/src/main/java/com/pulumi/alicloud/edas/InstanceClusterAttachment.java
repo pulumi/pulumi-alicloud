@@ -129,6 +129,14 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Edas Instance Cluster Attachment can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:edas/instanceClusterAttachment:InstanceClusterAttachment example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:edas/instanceClusterAttachment:InstanceClusterAttachment")
 public class InstanceClusterAttachment extends com.pulumi.resources.CustomResource {
@@ -147,28 +155,28 @@ public class InstanceClusterAttachment extends com.pulumi.resources.CustomResour
         return this.clusterId;
     }
     /**
-     * The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+     * (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
      * 
      */
     @Export(name="clusterMemberIds", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> clusterMemberIds;
 
     /**
-     * @return The cluster members map of the resource supplied above. The key is instanceId and the value is cluster_member_id.
+     * @return (Map) The cluster members map of the resource supplied above. The key is `instanceId` and the value is `clusterMemberId`.
      * 
      */
     public Output<Map<String,String>> clusterMemberIds() {
         return this.clusterMemberIds;
     }
     /**
-     * The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+     * (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
      * 
      */
     @Export(name="ecuMap", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> ecuMap;
 
     /**
-     * @return The ecu map of the resource supplied above. The key is instanceId and the value is ecu_id.
+     * @return (Map) The ecu map of the resource supplied above. The key is `instanceId` and the value is `ecuId`.
      * 
      */
     public Output<Map<String,String>> ecuMap() {
@@ -189,14 +197,14 @@ public class InstanceClusterAttachment extends com.pulumi.resources.CustomResour
         return this.instanceIds;
     }
     /**
-     * The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+     * (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
      * 
      */
     @Export(name="statusMap", refs={Map.class,String.class,Integer.class}, tree="[0,1,2]")
     private Output<Map<String,Integer>> statusMap;
 
     /**
-     * @return The status map of the resource supplied above. The key is instanceId and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+     * @return (Map) The status map of the resource supplied above. The key is `instanceId` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
      * 
      */
     public Output<Map<String,Integer>> statusMap() {

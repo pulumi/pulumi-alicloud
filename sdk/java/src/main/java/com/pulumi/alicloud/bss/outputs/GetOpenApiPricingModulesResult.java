@@ -21,19 +21,31 @@ public final class GetOpenApiPricingModulesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Pricing Module Entries. Each element contains the following attributes:
+     * @return A list of Pricing Module Entries.
      * 
      */
     private List<GetOpenApiPricingModulesModule> modules;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Pricing Modules.
+     * @return (List) A list of name of Pricing Modules.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The product code.
+     * 
+     */
     private String productCode;
+    /**
+     * @return (String) The product type.
+     * 
+     */
     private @Nullable String productType;
+    /**
+     * @return (String) The subscription type.
+     * 
+     */
     private String subscriptionType;
 
     private GetOpenApiPricingModulesResult() {}
@@ -48,7 +60,7 @@ public final class GetOpenApiPricingModulesResult {
         return this.ids;
     }
     /**
-     * @return A list of Pricing Module Entries. Each element contains the following attributes:
+     * @return A list of Pricing Module Entries.
      * 
      */
     public List<GetOpenApiPricingModulesModule> modules() {
@@ -58,7 +70,7 @@ public final class GetOpenApiPricingModulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Pricing Modules.
+     * @return (List) A list of name of Pricing Modules.
      * 
      */
     public List<String> names() {
@@ -67,12 +79,24 @@ public final class GetOpenApiPricingModulesResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The product code.
+     * 
+     */
     public String productCode() {
         return this.productCode;
     }
+    /**
+     * @return (String) The product type.
+     * 
+     */
     public Optional<String> productType() {
         return Optional.ofNullable(this.productType);
     }
+    /**
+     * @return (String) The subscription type.
+     * 
+     */
     public String subscriptionType() {
         return this.subscriptionType;
     }

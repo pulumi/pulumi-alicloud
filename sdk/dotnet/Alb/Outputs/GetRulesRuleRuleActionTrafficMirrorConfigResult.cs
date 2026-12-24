@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRulesRuleRuleActionTrafficMirrorConfigMirrorGroupConfigResult> MirrorGroupConfigs;
         /// <summary>
-        /// The Mirror target type.
+        /// (String) The Mirror target type.
         /// </summary>
         public readonly string TargetType;
 

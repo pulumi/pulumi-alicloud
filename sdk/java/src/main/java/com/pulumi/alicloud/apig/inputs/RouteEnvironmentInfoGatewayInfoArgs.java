@@ -16,14 +16,14 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
     public static final RouteEnvironmentInfoGatewayInfoArgs Empty = new RouteEnvironmentInfoGatewayInfoArgs();
 
     /**
-     * The edition of the gateway instance.
+     * (String) The edition of the gateway instance.
      * 
      */
     @Import(name="gatewayEdition")
     private @Nullable Output<String> gatewayEdition;
 
     /**
-     * @return The edition of the gateway instance.
+     * @return (String) The edition of the gateway instance.
      * 
      */
     public Optional<Output<String>> gatewayEdition() {
@@ -31,14 +31,14 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
     }
 
     /**
-     * The ID of the Cloud-native API Gateway.
+     * (String) The ID of the Cloud-native API Gateway.
      * 
      */
     @Import(name="gatewayId")
     private @Nullable Output<String> gatewayId;
 
     /**
-     * @return The ID of the Cloud-native API Gateway.
+     * @return (String) The ID of the Cloud-native API Gateway.
      * 
      */
     public Optional<Output<String>> gatewayId() {
@@ -46,14 +46,14 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
     }
 
     /**
-     * The name of the second-level domain name.
+     * (String) The name of the second-level domain name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -87,7 +87,7 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
         }
 
         /**
-         * @param gatewayEdition The edition of the gateway instance.
+         * @param gatewayEdition (String) The edition of the gateway instance.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
         }
 
         /**
-         * @param gatewayEdition The edition of the gateway instance.
+         * @param gatewayEdition (String) The edition of the gateway instance.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
         }
 
         /**
-         * @param gatewayId The ID of the Cloud-native API Gateway.
+         * @param gatewayId (String) The ID of the Cloud-native API Gateway.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
         }
 
         /**
-         * @param gatewayId The ID of the Cloud-native API Gateway.
+         * @param gatewayId (String) The ID of the Cloud-native API Gateway.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class RouteEnvironmentInfoGatewayInfoArgs extends com.pulumi.resour
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 

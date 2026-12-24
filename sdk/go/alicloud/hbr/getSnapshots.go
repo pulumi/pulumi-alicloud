@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Hbr Snapshots of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.133.0+.
+// > **NOTE:** Available since v1.133.0.
 //
 // ## Example Usage
 //
@@ -96,24 +96,30 @@ func GetSnapshots(ctx *pulumi.Context, args *GetSnapshotsArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getSnapshots.
 type GetSnapshotsArgs struct {
-	// The bucket name of OSS. While sourceType equals `OSS`, this parameter must be set.
+	// The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
 	Bucket *string `pulumi:"bucket"`
-	// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+	// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+	//
+	// > **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
 	CompleteTime *string `pulumi:"completeTime"`
-	// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
+	// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
 	CompleteTimeChecker *string `pulumi:"completeTimeChecker"`
-	// File system creation timestamp of Nas. While sourceType equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+	// File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	CreateTime *string `pulumi:"createTime"`
-	// The File System ID of Nas. While sourceType equals `NAS`, this parameter must be set.
+	// The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// A list of Snapshot IDs.
 	Ids []string `pulumi:"ids"`
-	// The ID of ECS instance. The ecs backup client must have been installed on the host. While sourceType equals `ECS_FILE`, this parameter must be set.
+	// The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
 	InstanceId *string `pulumi:"instanceId"`
-	Limit      *int    `pulumi:"limit"`
+	// The limit of snapshots to query.
+	Limit *int `pulumi:"limit"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	Query      *string `pulumi:"query"`
+	// The query string used to filter snapshots.
+	Query *string `pulumi:"query"`
 	// Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
 	SourceType string `pulumi:"sourceType"`
 	// The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
@@ -124,22 +130,30 @@ type GetSnapshotsArgs struct {
 
 // A collection of values returned by getSnapshots.
 type GetSnapshotsResult struct {
-	Bucket              *string `pulumi:"bucket"`
+	// (String) (OSS) The name of OSS bucket.
+	Bucket *string `pulumi:"bucket"`
+	// (String) The time when the snapshot completed. UNIX time in seconds.
 	CompleteTime        *string `pulumi:"completeTime"`
 	CompleteTimeChecker *string `pulumi:"completeTimeChecker"`
-	CreateTime          *string `pulumi:"createTime"`
-	FileSystemId        *string `pulumi:"fileSystemId"`
+	// (String) (NAS) File System Creation Time of Nas. Unix Time Seconds.
+	CreateTime *string `pulumi:"createTime"`
+	// (String) (NAS) The ID of NAS File system.
+	FileSystemId *string `pulumi:"fileSystemId"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                 `pulumi:"id"`
-	Ids        []string               `pulumi:"ids"`
-	InstanceId *string                `pulumi:"instanceId"`
-	Limit      *int                   `pulumi:"limit"`
-	OutputFile *string                `pulumi:"outputFile"`
-	Query      *string                `pulumi:"query"`
-	Snapshots  []GetSnapshotsSnapshot `pulumi:"snapshots"`
-	SourceType string                 `pulumi:"sourceType"`
-	Status     *string                `pulumi:"status"`
-	VaultId    string                 `pulumi:"vaultId"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) (ECS_FILE) The ID of ECS instance.
+	InstanceId *string `pulumi:"instanceId"`
+	Limit      *int    `pulumi:"limit"`
+	OutputFile *string `pulumi:"outputFile"`
+	Query      *string `pulumi:"query"`
+	// A list of Hbr Snapshots.
+	Snapshots []GetSnapshotsSnapshot `pulumi:"snapshots"`
+	// (String) Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+	SourceType string `pulumi:"sourceType"`
+	// (String) The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+	Status  *string `pulumi:"status"`
+	VaultId string  `pulumi:"vaultId"`
 }
 
 func GetSnapshotsOutput(ctx *pulumi.Context, args GetSnapshotsOutputArgs, opts ...pulumi.InvokeOption) GetSnapshotsResultOutput {
@@ -149,24 +163,30 @@ func GetSnapshotsOutput(ctx *pulumi.Context, args GetSnapshotsOutputArgs, opts .
 
 // A collection of arguments for invoking getSnapshots.
 type GetSnapshotsOutputArgs struct {
-	// The bucket name of OSS. While sourceType equals `OSS`, this parameter must be set.
+	// The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
 	Bucket pulumi.StringPtrInput `pulumi:"bucket"`
-	// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z. **Note**: While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
+	// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+	//
+	// > **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
 	CompleteTime pulumi.StringPtrInput `pulumi:"completeTime"`
-	// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`.
+	// Complete time filter operator. Optional values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`. Valid values: `MATCH_TERM`, `GREATER_THAN`, `GREATER_THAN_OR_EQUAL`, `LESS_THAN`, `LESS_THAN_OR_EQUAL`, `BETWEEN`, `IN`, `NOT_IN`.
 	CompleteTimeChecker pulumi.StringPtrInput `pulumi:"completeTimeChecker"`
-	// File system creation timestamp of Nas. While sourceType equals `NAS`, this parameter must be set. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+	// File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	CreateTime pulumi.StringPtrInput `pulumi:"createTime"`
-	// The File System ID of Nas. While sourceType equals `NAS`, this parameter must be set.
+	// The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
 	FileSystemId pulumi.StringPtrInput `pulumi:"fileSystemId"`
 	// A list of Snapshot IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// The ID of ECS instance. The ecs backup client must have been installed on the host. While sourceType equals `ECS_FILE`, this parameter must be set.
+	// The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
-	Limit      pulumi.IntPtrInput    `pulumi:"limit"`
+	// The limit of snapshots to query.
+	Limit pulumi.IntPtrInput `pulumi:"limit"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	Query      pulumi.StringPtrInput `pulumi:"query"`
+	// The query string used to filter snapshots.
+	Query pulumi.StringPtrInput `pulumi:"query"`
 	// Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
 	// The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
@@ -194,10 +214,12 @@ func (o GetSnapshotsResultOutput) ToGetSnapshotsResultOutputWithContext(ctx cont
 	return o
 }
 
+// (String) (OSS) The name of OSS bucket.
 func (o GetSnapshotsResultOutput) Bucket() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.Bucket }).(pulumi.StringPtrOutput)
 }
 
+// (String) The time when the snapshot completed. UNIX time in seconds.
 func (o GetSnapshotsResultOutput) CompleteTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.CompleteTime }).(pulumi.StringPtrOutput)
 }
@@ -206,10 +228,12 @@ func (o GetSnapshotsResultOutput) CompleteTimeChecker() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.CompleteTimeChecker }).(pulumi.StringPtrOutput)
 }
 
+// (String) (NAS) File System Creation Time of Nas. Unix Time Seconds.
 func (o GetSnapshotsResultOutput) CreateTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.CreateTime }).(pulumi.StringPtrOutput)
 }
 
+// (String) (NAS) The ID of NAS File system.
 func (o GetSnapshotsResultOutput) FileSystemId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.FileSystemId }).(pulumi.StringPtrOutput)
 }
@@ -223,6 +247,7 @@ func (o GetSnapshotsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) (ECS_FILE) The ID of ECS instance.
 func (o GetSnapshotsResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
@@ -239,14 +264,17 @@ func (o GetSnapshotsResultOutput) Query() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.Query }).(pulumi.StringPtrOutput)
 }
 
+// A list of Hbr Snapshots.
 func (o GetSnapshotsResultOutput) Snapshots() GetSnapshotsSnapshotArrayOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) []GetSnapshotsSnapshot { return v.Snapshots }).(GetSnapshotsSnapshotArrayOutput)
 }
 
+// (String) Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
 func (o GetSnapshotsResultOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
+// (String) The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
 func (o GetSnapshotsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSnapshotsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

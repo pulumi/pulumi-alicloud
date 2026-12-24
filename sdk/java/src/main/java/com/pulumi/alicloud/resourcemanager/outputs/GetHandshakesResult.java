@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetHandshakesResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of Resource Manager Handshakes. Each element contains the following attributes:
+     * @return A list of Resource Manager Handshakes.
      * 
      */
     private List<GetHandshakesHandshake> handshakes;
@@ -27,13 +27,13 @@ public final class GetHandshakesResult {
      */
     private String id;
     /**
-     * @return A list of Resource Manager Handshake IDs.
+     * @return (List) A list of Resource Manager Handshake IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the invitation.
+     * @return (String) The status of the invitation.
      * 
      */
     private @Nullable String status;
@@ -43,7 +43,7 @@ public final class GetHandshakesResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of Resource Manager Handshakes. Each element contains the following attributes:
+     * @return A list of Resource Manager Handshakes.
      * 
      */
     public List<GetHandshakesHandshake> handshakes() {
@@ -57,7 +57,7 @@ public final class GetHandshakesResult {
         return this.id;
     }
     /**
-     * @return A list of Resource Manager Handshake IDs.
+     * @return (List) A list of Resource Manager Handshake IDs.
      * 
      */
     public List<String> ids() {
@@ -67,7 +67,7 @@ public final class GetHandshakesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the invitation.
+     * @return (String) The status of the invitation.
      * 
      */
     public Optional<String> status() {

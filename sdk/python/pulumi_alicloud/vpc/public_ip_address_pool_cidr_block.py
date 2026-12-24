@@ -28,6 +28,7 @@ class PublicIpAddressPoolCidrBlockArgs:
         :param pulumi.Input[_builtins.str] public_ip_address_pool_id: The ID of the VPC Public IP address pool.
         :param pulumi.Input[_builtins.str] cidr_block: The CIDR block.
         :param pulumi.Input[_builtins.int] cidr_mask: IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+               
                > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         """
         pulumi.set(__self__, "public_ip_address_pool_id", public_ip_address_pool_id)
@@ -65,6 +66,7 @@ class PublicIpAddressPoolCidrBlockArgs:
     def cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+
         > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         """
         return pulumi.get(self, "cidr_mask")
@@ -87,10 +89,11 @@ class _PublicIpAddressPoolCidrBlockState:
 
         :param pulumi.Input[_builtins.str] cidr_block: The CIDR block.
         :param pulumi.Input[_builtins.int] cidr_mask: IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+               
                > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] public_ip_address_pool_id: The ID of the VPC Public IP address pool.
-        :param pulumi.Input[_builtins.str] status: The status of the VPC Public Ip Address Pool Cidr Block.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC Public Ip Address Pool Cidr Block.
         """
         if cidr_block is not None:
             pulumi.set(__self__, "cidr_block", cidr_block)
@@ -120,6 +123,7 @@ class _PublicIpAddressPoolCidrBlockState:
     def cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
         IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+
         > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         """
         return pulumi.get(self, "cidr_mask")
@@ -132,7 +136,7 @@ class _PublicIpAddressPoolCidrBlockState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -156,7 +160,7 @@ class _PublicIpAddressPoolCidrBlockState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the VPC Public Ip Address Pool Cidr Block.
+        (String) The status of the VPC Public Ip Address Pool Cidr Block.
         """
         return pulumi.get(self, "status")
 
@@ -221,6 +225,7 @@ class PublicIpAddressPoolCidrBlock(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cidr_block: The CIDR block.
         :param pulumi.Input[_builtins.int] cidr_mask: IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+               
                > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         :param pulumi.Input[_builtins.str] public_ip_address_pool_id: The ID of the VPC Public IP address pool.
         """
@@ -330,10 +335,11 @@ class PublicIpAddressPoolCidrBlock(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cidr_block: The CIDR block.
         :param pulumi.Input[_builtins.int] cidr_mask: IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+               
                > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.str] public_ip_address_pool_id: The ID of the VPC Public IP address pool.
-        :param pulumi.Input[_builtins.str] status: The status of the VPC Public Ip Address Pool Cidr Block.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC Public Ip Address Pool Cidr Block.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -375,6 +381,7 @@ class PublicIpAddressPoolCidrBlock(pulumi.CustomResource):
     def cidr_mask(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
         IP address and network segment mask. After you enter the mask, the system automatically allocates the IP address network segment. Value range: **24** to **28**.
+
         > **NOTE:**  **CidrBlock** and **CidrMask** cannot be configured at the same time. Select one of them to configure.
         """
         return pulumi.get(self, "cidr_mask")
@@ -383,7 +390,7 @@ class PublicIpAddressPoolCidrBlock(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -399,7 +406,7 @@ class PublicIpAddressPoolCidrBlock(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the VPC Public Ip Address Pool Cidr Block.
+        (String) The status of the VPC Public Ip Address Pool Cidr Block.
         """
         return pulumi.get(self, "status")
 

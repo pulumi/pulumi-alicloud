@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomain {
     /**
-     * @return The CNAME assigned by WAF to the domain name.
+     * @return (String) The CNAME assigned by WAF to the domain name.
      * 
      */
     private String cname;
@@ -24,12 +24,12 @@ public final class GetDomainsDomain {
      */
     private String domain;
     /**
-     * @return The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
+     * @return (String) The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
      * 
      */
     private String domainId;
     /**
-     * @return The ID of the domain. It formats as `&lt;instance_id&gt;:&lt;domain&gt;`.
+     * @return (String) The ID of the domain. It formats as `&lt;instance_id&gt;:&lt;domain&gt;`.
      * 
      */
     private String id;
@@ -44,19 +44,19 @@ public final class GetDomainsDomain {
      */
     private List<GetDomainsDomainRedirect> redirects;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private String resourceManagerResourceGroupId;
     /**
-     * @return The status of the domain.
+     * @return (String) The status of the domain.
      * 
      */
     private String status;
 
     private GetDomainsDomain() {}
     /**
-     * @return The CNAME assigned by WAF to the domain name.
+     * @return (String) The CNAME assigned by WAF to the domain name.
      * 
      */
     public String cname() {
@@ -70,14 +70,14 @@ public final class GetDomainsDomain {
         return this.domain;
     }
     /**
-     * @return The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
+     * @return (String) The numeric domain ID assigned by WAF. Populated only when `enableDetails` is `true`.
      * 
      */
     public String domainId() {
         return this.domainId;
     }
     /**
-     * @return The ID of the domain. It formats as `&lt;instance_id&gt;:&lt;domain&gt;`.
+     * @return (String) The ID of the domain. It formats as `&lt;instance_id&gt;:&lt;domain&gt;`.
      * 
      */
     public String id() {
@@ -98,14 +98,14 @@ public final class GetDomainsDomain {
         return this.redirects;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public String resourceManagerResourceGroupId() {
         return this.resourceManagerResourceGroupId;
     }
     /**
-     * @return The status of the domain.
+     * @return (String) The status of the domain.
      * 
      */
     public String status() {

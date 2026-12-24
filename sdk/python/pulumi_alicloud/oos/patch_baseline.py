@@ -35,17 +35,17 @@ class PatchBaselineArgs:
 
         :param pulumi.Input[_builtins.str] approval_rules: This value follows the json format. For more details, see the description of [ApprovalRules in the Request parameters table for details](https://www.alibabacloud.com/help/zh/operation-orchestration-service/latest/api-oos-2019-06-01-createpatchbaseline).
         :param pulumi.Input[_builtins.str] operation_system: Operating system type. Supported values:
-               - Windows
-               - Ubuntu
-               - CentOS
-               - Debian
-               - AliyunLinux
-               - RedhatEnterpriseLinux
-               - Anolis
-               - Fedora
-               - Suse
-               - RockyLinux
-               - AlmaLinux.
+               - `Windows`
+               - `Ubuntu`
+               - `CentOS`
+               - `Debian`
+               - `AliyunLinux`
+               - `RedhatEnterpriseLinux`
+               - `Anolis`
+               - `Fedora`
+               - `Suse`
+               - `RockyLinux`
+               - `AlmaLinux`.
         :param pulumi.Input[_builtins.str] patch_baseline_name: Patch baseline name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_patches: List of approved patches.
         :param pulumi.Input[_builtins.bool] approved_patches_enable_non_security: Specifies whether approved patches include updates other than security updates.
@@ -93,17 +93,17 @@ class PatchBaselineArgs:
     def operation_system(self) -> pulumi.Input[_builtins.str]:
         """
         Operating system type. Supported values:
-        - Windows
-        - Ubuntu
-        - CentOS
-        - Debian
-        - AliyunLinux
-        - RedhatEnterpriseLinux
-        - Anolis
-        - Fedora
-        - Suse
-        - RockyLinux
-        - AlmaLinux.
+        - `Windows`
+        - `Ubuntu`
+        - `CentOS`
+        - `Debian`
+        - `AliyunLinux`
+        - `RedhatEnterpriseLinux`
+        - `Anolis`
+        - `Fedora`
+        - `Suse`
+        - `RockyLinux`
+        - `AlmaLinux`.
         """
         return pulumi.get(self, "operation_system")
 
@@ -241,20 +241,20 @@ class _PatchBaselineState:
         :param pulumi.Input[_builtins.str] approval_rules: This value follows the json format. For more details, see the description of [ApprovalRules in the Request parameters table for details](https://www.alibabacloud.com/help/zh/operation-orchestration-service/latest/api-oos-2019-06-01-createpatchbaseline).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_patches: List of approved patches.
         :param pulumi.Input[_builtins.bool] approved_patches_enable_non_security: Specifies whether approved patches include updates other than security updates.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] description: Description of the patch baseline.
         :param pulumi.Input[_builtins.str] operation_system: Operating system type. Supported values:
-               - Windows
-               - Ubuntu
-               - CentOS
-               - Debian
-               - AliyunLinux
-               - RedhatEnterpriseLinux
-               - Anolis
-               - Fedora
-               - Suse
-               - RockyLinux
-               - AlmaLinux.
+               - `Windows`
+               - `Ubuntu`
+               - `CentOS`
+               - `Debian`
+               - `AliyunLinux`
+               - `RedhatEnterpriseLinux`
+               - `Anolis`
+               - `Fedora`
+               - `Suse`
+               - `RockyLinux`
+               - `AlmaLinux`.
         :param pulumi.Input[_builtins.str] patch_baseline_name: Patch baseline name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rejected_patches: List of rejected patches.
         :param pulumi.Input[_builtins.str] rejected_patches_action: Rejected patches action. Valid values: `ALLOW_AS_DEPENDENCY`, `BLOCK`.
@@ -327,7 +327,7 @@ class _PatchBaselineState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -352,17 +352,17 @@ class _PatchBaselineState:
     def operation_system(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Operating system type. Supported values:
-        - Windows
-        - Ubuntu
-        - CentOS
-        - Debian
-        - AliyunLinux
-        - RedhatEnterpriseLinux
-        - Anolis
-        - Fedora
-        - Suse
-        - RockyLinux
-        - AlmaLinux.
+        - `Windows`
+        - `Ubuntu`
+        - `CentOS`
+        - `Debian`
+        - `AliyunLinux`
+        - `RedhatEnterpriseLinux`
+        - `Anolis`
+        - `Fedora`
+        - `Suse`
+        - `RockyLinux`
+        - `AlmaLinux`.
         """
         return pulumi.get(self, "operation_system")
 
@@ -483,7 +483,7 @@ class PatchBaseline(pulumi.CustomResource):
         default = alicloud.oos.PatchBaseline("default",
             patch_baseline_name=name,
             operation_system="Windows",
-            approval_rules="{\\"PatchRules\\":[{\\"EnableNonSecurity\\":true,\\"PatchFilterGroup\\":[{\\"Values\\":[\\"*\\"],\\"Key\\":\\"Product\\"},{\\"Values\\":[\\"Security\\",\\"Bugfix\\"],\\"Key\\":\\"Classification\\"},{\\"Values\\":[\\"Critical\\",\\"Important\\"],\\"Key\\":\\"Severity\\"}],\\"ApproveAfterDays\\":7,\\"ComplianceLevel\\":\\"Unspecified\\"}]}")
+            approval_rules="{\\"PatchRules\\":[{\\"EnableNonSecurity\\":true,\\"PatchFilterGroup\\":[{\\"Values\\":[\\"OS\\"],\\"Key\\":\\"PatchSet\\"},{\\"Values\\":[\\"Windows\\"],\\"Key\\":\\"ProductFamily\\"},{\\"Values\\":[\\"*\\"],\\"Key\\":\\"Product\\"},{\\"Values\\":[\\"Security\\",\\"Bugfix\\"],\\"Key\\":\\"Classification\\"},{\\"Values\\":[\\"Critical\\",\\"Important\\"],\\"Key\\":\\"Severity\\"}],\\"ApproveAfterDays\\":7,\\"ComplianceLevel\\":\\"Unspecified\\"}]}")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -504,17 +504,17 @@ class PatchBaseline(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] approved_patches_enable_non_security: Specifies whether approved patches include updates other than security updates.
         :param pulumi.Input[_builtins.str] description: Description of the patch baseline.
         :param pulumi.Input[_builtins.str] operation_system: Operating system type. Supported values:
-               - Windows
-               - Ubuntu
-               - CentOS
-               - Debian
-               - AliyunLinux
-               - RedhatEnterpriseLinux
-               - Anolis
-               - Fedora
-               - Suse
-               - RockyLinux
-               - AlmaLinux.
+               - `Windows`
+               - `Ubuntu`
+               - `CentOS`
+               - `Debian`
+               - `AliyunLinux`
+               - `RedhatEnterpriseLinux`
+               - `Anolis`
+               - `Fedora`
+               - `Suse`
+               - `RockyLinux`
+               - `AlmaLinux`.
         :param pulumi.Input[_builtins.str] patch_baseline_name: Patch baseline name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rejected_patches: List of rejected patches.
         :param pulumi.Input[_builtins.str] rejected_patches_action: Rejected patches action. Valid values: `ALLOW_AS_DEPENDENCY`, `BLOCK`.
@@ -550,7 +550,7 @@ class PatchBaseline(pulumi.CustomResource):
         default = alicloud.oos.PatchBaseline("default",
             patch_baseline_name=name,
             operation_system="Windows",
-            approval_rules="{\\"PatchRules\\":[{\\"EnableNonSecurity\\":true,\\"PatchFilterGroup\\":[{\\"Values\\":[\\"*\\"],\\"Key\\":\\"Product\\"},{\\"Values\\":[\\"Security\\",\\"Bugfix\\"],\\"Key\\":\\"Classification\\"},{\\"Values\\":[\\"Critical\\",\\"Important\\"],\\"Key\\":\\"Severity\\"}],\\"ApproveAfterDays\\":7,\\"ComplianceLevel\\":\\"Unspecified\\"}]}")
+            approval_rules="{\\"PatchRules\\":[{\\"EnableNonSecurity\\":true,\\"PatchFilterGroup\\":[{\\"Values\\":[\\"OS\\"],\\"Key\\":\\"PatchSet\\"},{\\"Values\\":[\\"Windows\\"],\\"Key\\":\\"ProductFamily\\"},{\\"Values\\":[\\"*\\"],\\"Key\\":\\"Product\\"},{\\"Values\\":[\\"Security\\",\\"Bugfix\\"],\\"Key\\":\\"Classification\\"},{\\"Values\\":[\\"Critical\\",\\"Important\\"],\\"Key\\":\\"Severity\\"}],\\"ApproveAfterDays\\":7,\\"ComplianceLevel\\":\\"Unspecified\\"}]}")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -649,20 +649,20 @@ class PatchBaseline(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] approval_rules: This value follows the json format. For more details, see the description of [ApprovalRules in the Request parameters table for details](https://www.alibabacloud.com/help/zh/operation-orchestration-service/latest/api-oos-2019-06-01-createpatchbaseline).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] approved_patches: List of approved patches.
         :param pulumi.Input[_builtins.bool] approved_patches_enable_non_security: Specifies whether approved patches include updates other than security updates.
-        :param pulumi.Input[_builtins.str] create_time: Creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time.
         :param pulumi.Input[_builtins.str] description: Description of the patch baseline.
         :param pulumi.Input[_builtins.str] operation_system: Operating system type. Supported values:
-               - Windows
-               - Ubuntu
-               - CentOS
-               - Debian
-               - AliyunLinux
-               - RedhatEnterpriseLinux
-               - Anolis
-               - Fedora
-               - Suse
-               - RockyLinux
-               - AlmaLinux.
+               - `Windows`
+               - `Ubuntu`
+               - `CentOS`
+               - `Debian`
+               - `AliyunLinux`
+               - `RedhatEnterpriseLinux`
+               - `Anolis`
+               - `Fedora`
+               - `Suse`
+               - `RockyLinux`
+               - `AlmaLinux`.
         :param pulumi.Input[_builtins.str] patch_baseline_name: Patch baseline name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] rejected_patches: List of rejected patches.
         :param pulumi.Input[_builtins.str] rejected_patches_action: Rejected patches action. Valid values: `ALLOW_AS_DEPENDENCY`, `BLOCK`.
@@ -746,7 +746,7 @@ class PatchBaseline(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time.
+        (String) Creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -763,17 +763,17 @@ class PatchBaseline(pulumi.CustomResource):
     def operation_system(self) -> pulumi.Output[_builtins.str]:
         """
         Operating system type. Supported values:
-        - Windows
-        - Ubuntu
-        - CentOS
-        - Debian
-        - AliyunLinux
-        - RedhatEnterpriseLinux
-        - Anolis
-        - Fedora
-        - Suse
-        - RockyLinux
-        - AlmaLinux.
+        - `Windows`
+        - `Ubuntu`
+        - `CentOS`
+        - `Debian`
+        - `AliyunLinux`
+        - `RedhatEnterpriseLinux`
+        - `Anolis`
+        - `Fedora`
+        - `Suse`
+        - `RockyLinux`
+        - `AlmaLinux`.
         """
         return pulumi.get(self, "operation_system")
 

@@ -133,11 +133,11 @@ export class OssScanConfig extends pulumi.CustomResource {
      */
     declare public readonly bucketNameLists: pulumi.Output<string[]>;
     /**
-     * The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
     declare public readonly decompressMaxFileCount: pulumi.Output<number | undefined>;
     /**
-     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
     declare public readonly decompressMaxLayer: pulumi.Output<number | undefined>;
     /**
@@ -255,11 +255,11 @@ export interface OssScanConfigState {
      */
     bucketNameLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
     decompressMaxFileCount?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
     decompressMaxLayer?: pulumi.Input<number | undefined>;
     /**
@@ -313,11 +313,11 @@ export interface OssScanConfigArgs {
      */
     bucketNameLists: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
     decompressMaxFileCount?: pulumi.Input<number | undefined>;
     /**
-     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+     * The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
      */
     decompressMaxLayer?: pulumi.Input<number | undefined>;
     /**

@@ -163,14 +163,14 @@ public class RegistryEnterpriseRepo extends com.pulumi.resources.CustomResource 
         return this.namespace;
     }
     /**
-     * The ID of the repository.
+     * (String) The ID of the repository.
      * 
      */
     @Export(name="repoId", refs={String.class}, tree="[0]")
     private Output<String> repoId;
 
     /**
-     * @return The ID of the repository.
+     * @return (String) The ID of the repository.
      * 
      */
     public Output<String> repoId() {

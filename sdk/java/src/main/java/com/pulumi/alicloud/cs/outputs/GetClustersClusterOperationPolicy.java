@@ -6,6 +6,7 @@ package com.pulumi.alicloud.cs.outputs;
 import com.pulumi.alicloud.cs.outputs.GetClustersClusterOperationPolicyClusterAutoUpgrade;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -14,15 +15,15 @@ public final class GetClustersClusterOperationPolicy {
      * @return Cluster automatic upgrade.
      * 
      */
-    private GetClustersClusterOperationPolicyClusterAutoUpgrade clusterAutoUpgrade;
+    private List<GetClustersClusterOperationPolicyClusterAutoUpgrade> clusterAutoUpgrades;
 
     private GetClustersClusterOperationPolicy() {}
     /**
      * @return Cluster automatic upgrade.
      * 
      */
-    public GetClustersClusterOperationPolicyClusterAutoUpgrade clusterAutoUpgrade() {
-        return this.clusterAutoUpgrade;
+    public List<GetClustersClusterOperationPolicyClusterAutoUpgrade> clusterAutoUpgrades() {
+        return this.clusterAutoUpgrades;
     }
 
     public static Builder builder() {
@@ -34,24 +35,27 @@ public final class GetClustersClusterOperationPolicy {
     }
     @CustomType.Builder
     public static final class Builder {
-        private GetClustersClusterOperationPolicyClusterAutoUpgrade clusterAutoUpgrade;
+        private List<GetClustersClusterOperationPolicyClusterAutoUpgrade> clusterAutoUpgrades;
         public Builder() {}
         public Builder(GetClustersClusterOperationPolicy defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.clusterAutoUpgrade = defaults.clusterAutoUpgrade;
+    	      this.clusterAutoUpgrades = defaults.clusterAutoUpgrades;
         }
 
         @CustomType.Setter
-        public Builder clusterAutoUpgrade(GetClustersClusterOperationPolicyClusterAutoUpgrade clusterAutoUpgrade) {
-            if (clusterAutoUpgrade == null) {
-              throw new MissingRequiredPropertyException("GetClustersClusterOperationPolicy", "clusterAutoUpgrade");
+        public Builder clusterAutoUpgrades(List<GetClustersClusterOperationPolicyClusterAutoUpgrade> clusterAutoUpgrades) {
+            if (clusterAutoUpgrades == null) {
+              throw new MissingRequiredPropertyException("GetClustersClusterOperationPolicy", "clusterAutoUpgrades");
             }
-            this.clusterAutoUpgrade = clusterAutoUpgrade;
+            this.clusterAutoUpgrades = clusterAutoUpgrades;
             return this;
+        }
+        public Builder clusterAutoUpgrades(GetClustersClusterOperationPolicyClusterAutoUpgrade... clusterAutoUpgrades) {
+            return clusterAutoUpgrades(List.of(clusterAutoUpgrades));
         }
         public GetClustersClusterOperationPolicy build() {
             final var _resultValue = new GetClustersClusterOperationPolicy();
-            _resultValue.clusterAutoUpgrade = clusterAutoUpgrade;
+            _resultValue.clusterAutoUpgrades = clusterAutoUpgrades;
             return _resultValue;
         }
     }

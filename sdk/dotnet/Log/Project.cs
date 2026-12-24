@@ -51,6 +51,8 @@ namespace Pulumi.AliCloud.Log
     /// 
     /// Project With Policy Usage
     /// 
+    /// Terraform compares the JSON content of `Policy` when planning. If you delete the policy outside Terraform while it is still configured, the next plan proposes restoring it. To clear a configured policy, remove the argument or set it to `"{}"`, then apply.
+    /// 
     /// ```csharp
     /// using System.Collections.Generic;
     /// using System.Linq;
@@ -114,10 +116,16 @@ namespace Pulumi.AliCloud.Log
     public partial class Project : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// CreateTime.
+        /// (String) CreateTime.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `Apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+        /// </summary>
+        [Output("dataRedundancyType")]
+        public Output<string> DataRedundancyType { get; private set; } = null!;
 
         /// <summary>
         /// Description.
@@ -126,20 +134,20 @@ namespace Pulumi.AliCloud.Log
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.223.0. New field `ProjectName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Log project policy, used to set a policy for a project.
+        /// The project's access policy as a JSON string. Use `Jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
         /// </summary>
         [Output("policy")]
         public Output<string?> Policy { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        /// The globally unique project name. Specify exactly one of `ProjectName` and the deprecated `Name`; use `ProjectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
         /// - The project name must be globally unique.
         /// - The name can contain only lowercase letters, digits, and hyphens (-).
         /// - It must start and end with a lowercase letter or number.
@@ -149,13 +157,19 @@ namespace Pulumi.AliCloud.Log
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
+        /// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `True` to enable the recycle bin or `False` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+        /// </summary>
+        [Output("recycleBinEnabled")]
+        public Output<bool> RecycleBinEnabled { get; private set; } = null!;
+
+        /// <summary>
         /// The ID of the resource group.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -215,26 +229,32 @@ namespace Pulumi.AliCloud.Log
     public sealed class ProjectArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `Apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+        /// </summary>
+        [Input("dataRedundancyType")]
+        public Input<string>? DataRedundancyType { get; set; }
+
+        /// <summary>
         /// Description.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.223.0. New field `ProjectName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Log project policy, used to set a policy for a project.
+        /// The project's access policy as a JSON string. Use `Jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        /// The globally unique project name. Specify exactly one of `ProjectName` and the deprecated `Name`; use `ProjectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
         /// - The project name must be globally unique.
         /// - The name can contain only lowercase letters, digits, and hyphens (-).
         /// - It must start and end with a lowercase letter or number.
@@ -242,6 +262,12 @@ namespace Pulumi.AliCloud.Log
         /// </summary>
         [Input("projectName")]
         public Input<string>? ProjectName { get; set; }
+
+        /// <summary>
+        /// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `True` to enable the recycle bin or `False` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+        /// </summary>
+        [Input("recycleBinEnabled")]
+        public Input<bool>? RecycleBinEnabled { get; set; }
 
         /// <summary>
         /// The ID of the resource group.
@@ -272,10 +298,16 @@ namespace Pulumi.AliCloud.Log
     public sealed class ProjectState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// CreateTime.
+        /// (String) CreateTime.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
+
+        /// <summary>
+        /// The data redundancy type of the project. Valid values: `LRS` and `ZRS`. If not specified, the project is created with the region default and the applied value is read back. In regions with multiple availability zones, the service applies `ZRS` by default and also when `LRS` is requested explicitly; regions with a single availability zone only support `LRS`. The applied value is read back after creation. **WARNING**: do not set this argument to `LRS` in a region with multiple availability zones: the service still creates the project as `ZRS`, so the read-back value never matches the configuration, every `Apply` destroys and recreates the whole project (including all of its Logstores and data), and the plan never converges. Omit the argument, or set it to `ZRS`. Changing this value forces the project to be replaced (destroyed and recreated). Before specifying `ZRS`, see [Storage redundancy](https://www.alibabacloud.com/help/sls/storage-redundancy) to confirm that the region supports ZRS.
+        /// </summary>
+        [Input("dataRedundancyType")]
+        public Input<string>? DataRedundancyType { get; set; }
 
         /// <summary>
         /// Description.
@@ -284,20 +316,20 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.223.0. New field 'project_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.223.0. New field `ProjectName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.223.0. New field 'project_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Log project policy, used to set a policy for a project.
+        /// The project's access policy as a JSON string. Use `Jsonencode` to encode a Terraform object or provide a JSON heredoc. Terraform checks the JSON syntax during planning.
         /// </summary>
         [Input("policy")]
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// The name of the log project. It is the only in one Alicloud account. The project name is globally unique in Alibaba Cloud and cannot be modified after it is created. The naming rules are as follows:
+        /// The globally unique project name. Specify exactly one of `ProjectName` and the deprecated `Name`; use `ProjectName` for new configurations. Changing the name replaces the project. The naming rules are as follows:
         /// - The project name must be globally unique.
         /// - The name can contain only lowercase letters, digits, and hyphens (-).
         /// - It must start and end with a lowercase letter or number.
@@ -307,13 +339,19 @@ namespace Pulumi.AliCloud.Log
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
+        /// Whether to enable the recycle bin of the project. If not specified, the value returned by the service is used and read back. Set `True` to enable the recycle bin or `False` to disable it. Removing this argument keeps the current value. Changing this value updates the project in place.
+        /// </summary>
+        [Input("recycleBinEnabled")]
+        public Input<bool>? RecycleBinEnabled { get; set; }
+
+        /// <summary>
         /// The ID of the resource group.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

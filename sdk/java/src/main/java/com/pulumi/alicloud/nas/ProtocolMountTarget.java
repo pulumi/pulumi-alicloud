@@ -133,7 +133,7 @@ import javax.annotation.Nullable;
 public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
     /**
      * The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      * 
      */
     @Export(name="accessGroupName", refs={String.class}, tree="[0]")
@@ -141,21 +141,21 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      * 
      */
     public Output<String> accessGroupName() {
         return this.accessGroupName;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -165,6 +165,7 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
      * Description of the protocol service mount target. Display as the export directory name in the console.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -177,6 +178,7 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
      * @return Description of the protocol service mount target. Display as the export directory name in the console.
      * 
      * Limitations:
+     * 
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -204,14 +206,14 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dryRun);
     }
     /**
-     * Protocol Service Mount Target ID
+     * (String) Protocol Service Mount Target ID
      * 
      */
     @Export(name="exportId", refs={String.class}, tree="[0]")
     private Output<String> exportId;
 
     /**
-     * @return Protocol Service Mount Target ID
+     * @return (String) Protocol Service Mount Target ID
      * 
      */
     public Output<String> exportId() {
@@ -235,6 +237,7 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
      * The ID of the Fileset to be mounted.
      * 
      * Limitations:
+     * 
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -247,6 +250,7 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
      * @return The ID of the Fileset to be mounted.
      * 
      * Limitations:
+     * 
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -259,11 +263,13 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
      * The path of the CPFS directory to be mounted.
      * 
      * Limitations:
+     * 
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      * 
      * Format:
+     * 
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -276,11 +282,13 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
      * @return The path of the CPFS directory to be mounted.
      * 
      * Limitations:
+     * 
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      * 
      * Format:
+     * 
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -304,14 +312,14 @@ public class ProtocolMountTarget extends com.pulumi.resources.CustomResource {
         return this.protocolServiceId;
     }
     /**
-     * Status
+     * (String) Status
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status
+     * @return (String) Status
      * 
      */
     public Output<String> status() {

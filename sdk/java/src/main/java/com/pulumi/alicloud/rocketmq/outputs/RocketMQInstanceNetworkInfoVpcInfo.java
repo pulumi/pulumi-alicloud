@@ -33,7 +33,7 @@ public final class RocketMQInstanceNetworkInfoVpcInfo {
     @Deprecated
     private @Nullable String vswitchId;
     /**
-     * @return Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+     * @return Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
      * 
      */
     private @Nullable List<RocketMQInstanceNetworkInfoVpcInfoVswitch> vswitches;
@@ -64,7 +64,7 @@ public final class RocketMQInstanceNetworkInfoVpcInfo {
         return Optional.ofNullable(this.vswitchId);
     }
     /**
-     * @return Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+     * @return Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
      * 
      */
     public List<RocketMQInstanceNetworkInfoVpcInfoVswitch> vswitches() {

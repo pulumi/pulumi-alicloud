@@ -69,7 +69,7 @@ class GetMountTargetsResult:
     @pulumi.getter(name="accessGroupName")
     def access_group_name(self) -> Optional[_builtins.str]:
         """
-        AccessGroup of The MountTarget.
+        (String) AccessGroup of The MountTarget.
         """
         return pulumi.get(self, "access_group_name")
 
@@ -90,7 +90,7 @@ class GetMountTargetsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of MountTargetDomain.
+        (List) A list of MountTargetDomain.
         """
         return pulumi.get(self, "ids")
 
@@ -99,7 +99,7 @@ class GetMountTargetsResult:
     @_utilities.deprecated("""Field 'mount_target_domain' has been deprecated from provider version 1.53.0. New field 'ids' replaces it.""")
     def mount_target_domain(self) -> Optional[_builtins.str]:
         """
-        MountTargetDomain of the MountTarget.
+        (String) MountTargetDomain of the MountTarget.
         """
         return pulumi.get(self, "mount_target_domain")
 
@@ -107,7 +107,7 @@ class GetMountTargetsResult:
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        (Available 1.95.0+) NetworkType of The MountTarget.
+        (String, Available 1.95.0+) NetworkType of The MountTarget.
         """
         return pulumi.get(self, "network_type")
 
@@ -120,7 +120,7 @@ class GetMountTargetsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        (Available 1.95.0+) The status of the mount target.
+        (String, Available 1.95.0+) The status of the mount target.
         """
         return pulumi.get(self, "status")
 
@@ -128,7 +128,7 @@ class GetMountTargetsResult:
     @pulumi.getter
     def targets(self) -> Sequence['outputs.GetMountTargetsTargetResult']:
         """
-        A list of MountTargetDomains. Each element contains the following attributes:
+        A list of MountTargetDomains.
         """
         return pulumi.get(self, "targets")
 
@@ -137,7 +137,7 @@ class GetMountTargetsResult:
     @_utilities.deprecated("""Field 'type' has been deprecated from provider version 1.95.0. New field 'network_type' replaces it.""")
     def type(self) -> Optional[_builtins.str]:
         """
-        Field `type` has been deprecated from provider version 1.95.0. New field `network_type` replaces it.
+        (String) Field `type` has been deprecated from provider version 1.95.0. New field `network_type` replaces it.
         """
         return pulumi.get(self, "type")
 
@@ -145,7 +145,7 @@ class GetMountTargetsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        VpcId of The MountTarget.
+        (String) VpcId of The MountTarget.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -153,7 +153,7 @@ class GetMountTargetsResult:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        VSwitchId of The MountTarget.
+        (String) VSwitchId of The MountTarget.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -192,7 +192,7 @@ def get_mount_targets(access_group_name: Optional[_builtins.str] = None,
     """
     This data source provides MountTargets available to the user.
 
-    > **NOTE**: Available in 1.35.0+
+    > **NOTE:** Available since v1.35.0+.
 
     ## Example Usage
 
@@ -200,8 +200,36 @@ def get_mount_targets(access_group_name: Optional[_builtins.str] = None,
     import pulumi
     import pulumi_alicloud as alicloud
 
-    example = alicloud.nas.get_mount_targets(file_system_id="1a2sc4d",
-        access_group_name="tf-testAccNasConfig")
+    default = alicloud.nas.get_zones(file_system_type="extreme")
+    count_size = len(default.zones)
+    zone_id = default.zones[count_size - 1].zone_id
+    example_network = alicloud.vpc.Network("example",
+        vpc_name="terraform-example",
+        cidr_block="172.17.3.0/24")
+    example_switch = alicloud.vpc.Switch("example",
+        vswitch_name=example_network.vpc_name,
+        cidr_block=example_network.cidr_block,
+        vpc_id=example_network.id,
+        zone_id=zone_id)
+    example_file_system = alicloud.nas.FileSystem("example",
+        protocol_type="NFS",
+        storage_type="advance",
+        file_system_type="extreme",
+        capacity=100,
+        zone_id=zone_id)
+    example_access_group = alicloud.nas.AccessGroup("example",
+        access_group_name="access_group_xxx",
+        access_group_type="Vpc",
+        description="test_access_group",
+        file_system_type="extreme")
+    example_mount_target = alicloud.nas.MountTarget("example",
+        file_system_id=example_file_system.id,
+        access_group_name=example_access_group.access_group_name,
+        vswitch_id=example_switch.id,
+        vpc_id=example_network.id,
+        network_type=example_access_group.access_group_type)
+    example = alicloud.nas.get_mount_targets_output(file_system_id=example_file_system.id,
+        access_group_name=example_mount_target.access_group_name)
     pulumi.export("theFirstMountTargetDomain", example.targets[0].id)
     ```
 
@@ -210,7 +238,8 @@ def get_mount_targets(access_group_name: Optional[_builtins.str] = None,
     :param _builtins.str file_system_id: The ID of the FileSystem that owns the MountTarget.
     :param Sequence[_builtins.str] ids: A list of MountTargetDomain.
     :param _builtins.str mount_target_domain: Field `mount_target_domain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
-    :param _builtins.str network_type: Filter results by a specific NetworkType.
+    :param _builtins.str network_type: Filter results by a specific network type. Supported values:
+           - `Vpc`: Virtual Private Cloud.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: Filter results by the status of mount target. Valid values: `Active`, `Inactive` and `Pending`.
     :param _builtins.str type: Field `type` has been deprecated from provider version 1.95.0. New field `network_type` replaces it.
@@ -258,7 +287,7 @@ def get_mount_targets_output(access_group_name: pulumi.Input[Optional[_builtins.
     """
     This data source provides MountTargets available to the user.
 
-    > **NOTE**: Available in 1.35.0+
+    > **NOTE:** Available since v1.35.0+.
 
     ## Example Usage
 
@@ -266,8 +295,36 @@ def get_mount_targets_output(access_group_name: pulumi.Input[Optional[_builtins.
     import pulumi
     import pulumi_alicloud as alicloud
 
-    example = alicloud.nas.get_mount_targets(file_system_id="1a2sc4d",
-        access_group_name="tf-testAccNasConfig")
+    default = alicloud.nas.get_zones(file_system_type="extreme")
+    count_size = len(default.zones)
+    zone_id = default.zones[count_size - 1].zone_id
+    example_network = alicloud.vpc.Network("example",
+        vpc_name="terraform-example",
+        cidr_block="172.17.3.0/24")
+    example_switch = alicloud.vpc.Switch("example",
+        vswitch_name=example_network.vpc_name,
+        cidr_block=example_network.cidr_block,
+        vpc_id=example_network.id,
+        zone_id=zone_id)
+    example_file_system = alicloud.nas.FileSystem("example",
+        protocol_type="NFS",
+        storage_type="advance",
+        file_system_type="extreme",
+        capacity=100,
+        zone_id=zone_id)
+    example_access_group = alicloud.nas.AccessGroup("example",
+        access_group_name="access_group_xxx",
+        access_group_type="Vpc",
+        description="test_access_group",
+        file_system_type="extreme")
+    example_mount_target = alicloud.nas.MountTarget("example",
+        file_system_id=example_file_system.id,
+        access_group_name=example_access_group.access_group_name,
+        vswitch_id=example_switch.id,
+        vpc_id=example_network.id,
+        network_type=example_access_group.access_group_type)
+    example = alicloud.nas.get_mount_targets_output(file_system_id=example_file_system.id,
+        access_group_name=example_mount_target.access_group_name)
     pulumi.export("theFirstMountTargetDomain", example.targets[0].id)
     ```
 
@@ -276,7 +333,8 @@ def get_mount_targets_output(access_group_name: pulumi.Input[Optional[_builtins.
     :param _builtins.str file_system_id: The ID of the FileSystem that owns the MountTarget.
     :param Sequence[_builtins.str] ids: A list of MountTargetDomain.
     :param _builtins.str mount_target_domain: Field `mount_target_domain` has been deprecated from provider version 1.53.0. New field `ids` replaces it.
-    :param _builtins.str network_type: Filter results by a specific NetworkType.
+    :param _builtins.str network_type: Filter results by a specific network type. Supported values:
+           - `Vpc`: Virtual Private Cloud.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str status: Filter results by the status of mount target. Valid values: `Active`, `Inactive` and `Pending`.
     :param _builtins.str type: Field `type` has been deprecated from provider version 1.95.0. New field `network_type` replaces it.

@@ -14,11 +14,13 @@ import java.lang.String;
 import javax.annotation.Nullable;
 
 /**
- * Provides a Tag Policy Attachment resource to attaches a policy to an object. After you attach a tag policy to an object.
+ * Attaches a tag policy to an account or a resource directory object. Destroying this resource detaches the policy; it does not delete the policy or the target object.
  * For information about Tag Policy Attachment and how to use it,
  * see [What is Policy Attachment](https://www.alibabacloud.com/help/en/resource-management/latest/attach-policy).
  * 
  * &gt; **NOTE:** Available since v1.204.0.
+ * 
+ * &gt; **NOTE:** Configure the provider for `cn-shanghai` and [enable the applicable Tag Policy mode](https://www.alibabacloud.com/help/en/resource-management/tag/user-guide/enable-the-tag-policy-feature) before using this resource.
  * 
  * ## Example Usage
  * 
@@ -50,7 +52,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) }{{@code
  *         final var config = ctx.config();
- *         final var name = config.get("name").orElse("tf-example");
+ *         final var name = config.get("name").orElse("tf_example");
  *         final var default = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
  * 
  *         var example = new Policy("example", PolicyArgs.builder()
@@ -58,7 +60,7 @@ import javax.annotation.Nullable;
  *             .policyDesc(name)
  *             .userType("USER")
  *             .policyContent("""
- * }&#92;{@code t}&#92;{@code t}{&#92;{@code "tags}&#92;{@code ":}{&#92;{@code "CostCenter}&#92;{@code ":}{&#92;{@code "tag_value}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":[}&#92;{@code "Beijing}&#92;{@code ",}&#92;{@code "Shanghai}&#92;{@code "]}}{@code ,}&#92;{@code "tag_key}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":}&#92;{@code "CostCenter}&#92;{@code "}}}}}{@code
+ * }{&#92;{@code "tags}&#92;{@code ":}{&#92;{@code "costcenter}&#92;{@code ":}{&#92;{@code "tag_value}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":[}&#92;{@code "Beijing}&#92;{@code ",}&#92;{@code "Shanghai}&#92;{@code "]}}{@code ,}&#92;{@code "tag_key}&#92;{@code ":}{&#92;{@code "}{@literal @@}{@code assign}&#92;{@code ":}&#92;{@code "CostCenter}&#92;{@code "}}}}}{@code
  *             """)
  *             .build());
  * 
@@ -87,42 +89,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:tag/policyAttachment:PolicyAttachment")
 public class PolicyAttachment extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the tag policy.
+     * The tag policy ID, for example `alicloud_tag_policy.example.id`.
      * 
      */
     @Export(name="policyId", refs={String.class}, tree="[0]")
     private Output<String> policyId;
 
     /**
-     * @return The ID of the tag policy.
+     * @return The tag policy ID, for example `alicloud_tag_policy.example.id`.
      * 
      */
     public Output<String> policyId() {
         return this.policyId;
     }
     /**
-     * The ID of the object.
+     * The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
      * 
      */
     @Export(name="targetId", refs={String.class}, tree="[0]")
     private Output<String> targetId;
 
     /**
-     * @return The ID of the object.
+     * @return The target ID. For `USER`, use the current Alibaba Cloud account ID, for example `data.alicloud_account.default.id`. For `ROOT` or `FOLDER`, use the corresponding resource directory folder ID. For `ACCOUNT`, use the member account ID. This argument is required by the provider in every mode.
      * 
      */
     public Output<String> targetId() {
         return this.targetId;
     }
     /**
-     * The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+     * The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
      * 
      */
     @Export(name="targetType", refs={String.class}, tree="[0]")
     private Output<String> targetType;
 
     /**
-     * @return The type of the object. Valid values: `USER`, `ROOT`, `FOLDER`, `ACCOUNT`.
+     * @return The target type. Valid values: `USER` for the current account in single-account mode; `ROOT` for the root folder, `FOLDER` for a non-root folder, and `ACCOUNT` for a member account in resource directory mode. Match this value to the mode of the tag policy.
      * 
      */
     public Output<String> targetType() {

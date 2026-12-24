@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.Pvtz
         public string? Keyword { get; set; }
 
         /// <summary>
-        /// The language of the response. Default value: `En`. Valid values: `En`, `Zh`.
+        /// The language of the response. Default value: `En`. Valid values: `En`, `Zh`, `Jp`.
         /// </summary>
         [Input("lang")]
         public string? Lang { get; set; }
@@ -242,7 +242,7 @@ namespace Pulumi.AliCloud.Pvtz
         public Input<string>? Keyword { get; set; }
 
         /// <summary>
-        /// The language of the response. Default value: `En`. Valid values: `En`, `Zh`.
+        /// The language of the response. Default value: `En`. Valid values: `En`, `Zh`, `Jp`.
         /// </summary>
         [Input("lang")]
         public Input<string>? Lang { get; set; }
@@ -305,19 +305,19 @@ namespace Pulumi.AliCloud.Pvtz
         public readonly string? Lang;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Zone names.
+        /// (List) A list of Zone names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? QueryRegionId;
         public readonly string? QueryVpcId;
         /// <summary>
-        /// The ID of the resource group to which the zone belongs.
+        /// (String) The ID of the resource group to which the zone belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SearchMode;
         /// <summary>
-        /// A list of Zone. Each element contains the following attributes:
+        /// A list of Zone.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

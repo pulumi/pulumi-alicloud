@@ -131,11 +131,13 @@ type Endpoint struct {
 
 	// The name of the resource.
 	EndpointName pulumi.StringOutput `pulumi:"endpointName"`
-	// The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+	// The Ip Configs. See `ipConfigs` below.
+	//
+	// > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
 	IpConfigs EndpointIpConfigArrayOutput `pulumi:"ipConfigs"`
 	// The ID of the Security Group.
 	SecurityGroupId pulumi.StringOutput `pulumi:"securityGroupId"`
-	// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+	// (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The VPC ID.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -190,11 +192,13 @@ func GetEndpoint(ctx *pulumi.Context,
 type endpointState struct {
 	// The name of the resource.
 	EndpointName *string `pulumi:"endpointName"`
-	// The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+	// The Ip Configs. See `ipConfigs` below.
+	//
+	// > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
 	IpConfigs []EndpointIpConfig `pulumi:"ipConfigs"`
 	// The ID of the Security Group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+	// (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
 	Status *string `pulumi:"status"`
 	// The VPC ID.
 	VpcId *string `pulumi:"vpcId"`
@@ -205,11 +209,13 @@ type endpointState struct {
 type EndpointState struct {
 	// The name of the resource.
 	EndpointName pulumi.StringPtrInput
-	// The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+	// The Ip Configs. See `ipConfigs` below.
+	//
+	// > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
 	IpConfigs EndpointIpConfigArrayInput
 	// The ID of the Security Group.
 	SecurityGroupId pulumi.StringPtrInput
-	// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+	// (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
 	Status pulumi.StringPtrInput
 	// The VPC ID.
 	VpcId pulumi.StringPtrInput
@@ -230,7 +236,9 @@ func EndpointExists(ctx *pulumi.Context,
 type endpointArgs struct {
 	// The name of the resource.
 	EndpointName string `pulumi:"endpointName"`
-	// The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+	// The Ip Configs. See `ipConfigs` below.
+	//
+	// > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
 	IpConfigs []EndpointIpConfig `pulumi:"ipConfigs"`
 	// The ID of the Security Group.
 	SecurityGroupId string `pulumi:"securityGroupId"`
@@ -244,7 +252,9 @@ type endpointArgs struct {
 type EndpointArgs struct {
 	// The name of the resource.
 	EndpointName pulumi.StringInput
-	// The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+	// The Ip Configs. See `ipConfigs` below.
+	//
+	// > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
 	IpConfigs EndpointIpConfigArrayInput
 	// The ID of the Security Group.
 	SecurityGroupId pulumi.StringInput
@@ -346,7 +356,9 @@ func (o EndpointOutput) EndpointName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringOutput { return v.EndpointName }).(pulumi.StringOutput)
 }
 
-// The Ip Configs. See `ipConfigs` below. **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
+// The Ip Configs. See `ipConfigs` below.
+//
+// > **NOTE:** In order to ensure high availability, add at least 2 and up to 6.
 func (o EndpointOutput) IpConfigs() EndpointIpConfigArrayOutput {
 	return o.ApplyT(func(v *Endpoint) EndpointIpConfigArrayOutput { return v.IpConfigs }).(EndpointIpConfigArrayOutput)
 }
@@ -356,7 +368,7 @@ func (o EndpointOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringOutput { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+// (String) The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
 func (o EndpointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Endpoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

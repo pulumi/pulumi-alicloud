@@ -20,37 +20,12 @@ import * as utilities from "../utilities";
  * const _default = alicloud.resourcemanager.getAccounts({
  *     status: "CreateSuccess",
  * });
- * const defaultTemplateApplications = new alicloud.quotas.TemplateApplications("default", {
- *     quotaActionCode: "vpc_whitelist/ha_vip_whitelist",
- *     productCode: "vpc",
- *     quotaCategory: "FlowControl",
- *     aliyunUids: [_default.then(_default => _default.ids?.[0])],
- *     desireValue: 6,
- *     noticeType: 0,
- *     envLanguage: "zh",
- *     reason: "example",
- *     dimensions: [
- *         {
- *             key: "apiName",
- *             value: "GetProductQuotaDimension",
- *         },
- *         {
- *             key: "apiVersion",
- *             value: "2020-05-10",
- *         },
- *         {
- *             key: "regionId",
- *             value: "cn-hangzhou",
- *         },
- *     ],
- * });
- * const defaultGetTemplateApplications = alicloud.quotas.getTemplateApplicationsOutput({
- *     ids: [defaultTemplateApplications.id],
+ * const defaultGetTemplateApplications = alicloud.quotas.getTemplateApplications({
  *     productCode: "vpc",
  *     quotaActionCode: "vpc_whitelist/ha_vip_whitelist",
  *     quotaCategory: "FlowControl",
  * });
- * export const alicloudQuotasTemplateApplicationsExampleId = defaultGetTemplateApplications.apply(defaultGetTemplateApplications => defaultGetTemplateApplications.applications?.[0]?.id);
+ * export const alicloudQuotasTemplateApplicationsExampleId = defaultGetTemplateApplications.then(defaultGetTemplateApplications => defaultGetTemplateApplications.applications?.[0]?.id);
  * ```
  */
 export function getTemplateApplications(args?: GetTemplateApplicationsArgs, opts?: pulumi.InvokeOptions): Promise<GetTemplateApplicationsResult> {
@@ -91,7 +66,10 @@ export interface GetTemplateApplicationsArgs {
      */
     quotaActionCode?: string;
     /**
-     * The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+     * The quota type. Supported values:
+     * - `CommonQuota`: Common quota.
+     * - `FlowControl`: Flow control.
+     * - `WhiteListLabel`: Whitelist label.
      */
     quotaCategory?: string;
 }
@@ -101,11 +79,11 @@ export interface GetTemplateApplicationsArgs {
  */
 export interface GetTemplateApplicationsResult {
     /**
-     * A list of Template Applications Entries. Each element contains the following attributes:
+     * A list of Template Applications Entries.
      */
     readonly applications: outputs.quotas.GetTemplateApplicationsApplication[];
     /**
-     * The ID of the quota application batch.
+     * (String) The ID of the quota application batch.
      */
     readonly batchQuotaApplicationId?: string;
     /**
@@ -113,20 +91,20 @@ export interface GetTemplateApplicationsResult {
      */
     readonly id: string;
     /**
-     * A list of Template Applications IDs.
+     * (List) A list of Template Applications IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
+     * (String) Cloud service name abbreviation.> For more information about cloud services that support quota centers, see Cloud services that support quota centers.
      */
     readonly productCode?: string;
     /**
-     * The quota ID.
+     * (String) The quota ID.
      */
     readonly quotaActionCode?: string;
     /**
-     * The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
+     * (String) The quota type. Value:-CommonQuota (default): Generic quota.-FlowControl:API rate quota.-WhiteListLabel: Equity quota.
      */
     readonly quotaCategory?: string;
 }
@@ -144,37 +122,12 @@ export interface GetTemplateApplicationsResult {
  * const _default = alicloud.resourcemanager.getAccounts({
  *     status: "CreateSuccess",
  * });
- * const defaultTemplateApplications = new alicloud.quotas.TemplateApplications("default", {
- *     quotaActionCode: "vpc_whitelist/ha_vip_whitelist",
- *     productCode: "vpc",
- *     quotaCategory: "FlowControl",
- *     aliyunUids: [_default.then(_default => _default.ids?.[0])],
- *     desireValue: 6,
- *     noticeType: 0,
- *     envLanguage: "zh",
- *     reason: "example",
- *     dimensions: [
- *         {
- *             key: "apiName",
- *             value: "GetProductQuotaDimension",
- *         },
- *         {
- *             key: "apiVersion",
- *             value: "2020-05-10",
- *         },
- *         {
- *             key: "regionId",
- *             value: "cn-hangzhou",
- *         },
- *     ],
- * });
- * const defaultGetTemplateApplications = alicloud.quotas.getTemplateApplicationsOutput({
- *     ids: [defaultTemplateApplications.id],
+ * const defaultGetTemplateApplications = alicloud.quotas.getTemplateApplications({
  *     productCode: "vpc",
  *     quotaActionCode: "vpc_whitelist/ha_vip_whitelist",
  *     quotaCategory: "FlowControl",
  * });
- * export const alicloudQuotasTemplateApplicationsExampleId = defaultGetTemplateApplications.apply(defaultGetTemplateApplications => defaultGetTemplateApplications.applications?.[0]?.id);
+ * export const alicloudQuotasTemplateApplicationsExampleId = defaultGetTemplateApplications.then(defaultGetTemplateApplications => defaultGetTemplateApplications.applications?.[0]?.id);
  * ```
  */
 export function getTemplateApplicationsOutput(args?: GetTemplateApplicationsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTemplateApplicationsResult> {
@@ -215,7 +168,10 @@ export interface GetTemplateApplicationsOutputArgs {
      */
     quotaActionCode?: pulumi.Input<string | undefined>;
     /**
-     * The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+     * The quota type. Supported values:
+     * - `CommonQuota`: Common quota.
+     * - `FlowControl`: Flow control.
+     * - `WhiteListLabel`: Whitelist label.
      */
     quotaCategory?: pulumi.Input<string | undefined>;
 }

@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceClassesInstanceClass {
     /**
-     * @return DB Instance available class.
+     * @return (String) DB Instance available class.
      * 
      */
     private String instanceClass;
     /**
-     * @return Unit price of instance specifications.
+     * @return (String) Unit price of instance specifications.
      * 
      */
     private String price;
@@ -36,14 +36,14 @@ public final class GetInstanceClassesInstanceClass {
 
     private GetInstanceClassesInstanceClass() {}
     /**
-     * @return DB Instance available class.
+     * @return (String) DB Instance available class.
      * 
      */
     public String instanceClass() {
         return this.instanceClass;
     }
     /**
-     * @return Unit price of instance specifications.
+     * @return (String) Unit price of instance specifications.
      * 
      */
     public String price() {

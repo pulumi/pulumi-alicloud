@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetHybridMonitorDatasDataValue {
     /**
-     * @return The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+     * @return (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
      * 
      */
     private String ts;
     /**
-     * @return The value of the monitoring indicator.
+     * @return (String) Label value.
      * 
      */
     private String value;
 
     private GetHybridMonitorDatasDataValue() {}
     /**
-     * @return The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+     * @return (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
      * 
      */
     public String ts() {
         return this.ts;
     }
     /**
-     * @return The value of the monitoring indicator.
+     * @return (String) Label value.
      * 
      */
     public String value() {

@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetLogAnalysesResult {
     /**
-     * @return A list of Log Analysis. Each element contains the following attributes:
+     * @return A list of Log Analysis.
      * 
      */
     private List<GetLogAnalysesAnalysis> analyses;
@@ -30,7 +30,7 @@ public final class GetLogAnalysesResult {
 
     private GetLogAnalysesResult() {}
     /**
-     * @return A list of Log Analysis. Each element contains the following attributes:
+     * @return A list of Log Analysis.
      * 
      */
     public List<GetLogAnalysesAnalysis> analyses() {

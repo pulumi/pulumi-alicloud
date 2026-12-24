@@ -120,20 +120,23 @@ func (o InstanceParameterArrayOutput) Index(i pulumi.IntInput) InstanceParameter
 }
 
 type InstanceReplicaSet struct {
-	// The connection address of the node.
+	// (String) The connection address of the node.
 	ConnectionDomain *string `pulumi:"connectionDomain"`
-	// The connection port of the node.
+	// (String) The connection port of the node.
 	ConnectionPort *string `pulumi:"connectionPort"`
-	// The network type of the instance. Valid values: `VPC`.
+	// The network type of the instance. Valid values: `Classic`, `VPC`.
+	//
 	// > **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
 	NetworkType *string `pulumi:"networkType"`
-	// The role of the node.
+	// (String) The role of the node.
 	ReplicaSetRole *string `pulumi:"replicaSetRole"`
-	// The id of the role.
+	// (String) The id of the role.
 	RoleId *string `pulumi:"roleId"`
-	// VPC instance ID.
+	// (String) VPC instance ID.
 	VpcCloudInstanceId *string `pulumi:"vpcCloudInstanceId"`
-	// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+	// The ID of the VPC. ->
+	//
+	// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 	VpcId *string `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -151,20 +154,23 @@ type InstanceReplicaSetInput interface {
 }
 
 type InstanceReplicaSetArgs struct {
-	// The connection address of the node.
+	// (String) The connection address of the node.
 	ConnectionDomain pulumi.StringPtrInput `pulumi:"connectionDomain"`
-	// The connection port of the node.
+	// (String) The connection port of the node.
 	ConnectionPort pulumi.StringPtrInput `pulumi:"connectionPort"`
-	// The network type of the instance. Valid values: `VPC`.
+	// The network type of the instance. Valid values: `Classic`, `VPC`.
+	//
 	// > **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
-	// The role of the node.
+	// (String) The role of the node.
 	ReplicaSetRole pulumi.StringPtrInput `pulumi:"replicaSetRole"`
-	// The id of the role.
+	// (String) The id of the role.
 	RoleId pulumi.StringPtrInput `pulumi:"roleId"`
-	// VPC instance ID.
+	// (String) VPC instance ID.
 	VpcCloudInstanceId pulumi.StringPtrInput `pulumi:"vpcCloudInstanceId"`
-	// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+	// The ID of the VPC. ->
+	//
+	// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
 	// The virtual switch ID to launch DB instances in one VPC.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
@@ -221,38 +227,41 @@ func (o InstanceReplicaSetOutput) ToInstanceReplicaSetOutputWithContext(ctx cont
 	return o
 }
 
-// The connection address of the node.
+// (String) The connection address of the node.
 func (o InstanceReplicaSetOutput) ConnectionDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceReplicaSet) *string { return v.ConnectionDomain }).(pulumi.StringPtrOutput)
 }
 
-// The connection port of the node.
+// (String) The connection port of the node.
 func (o InstanceReplicaSetOutput) ConnectionPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceReplicaSet) *string { return v.ConnectionPort }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the instance. Valid values: `VPC`.
+// The network type of the instance. Valid values: `Classic`, `VPC`.
+//
 // > **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
 func (o InstanceReplicaSetOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceReplicaSet) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
 
-// The role of the node.
+// (String) The role of the node.
 func (o InstanceReplicaSetOutput) ReplicaSetRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceReplicaSet) *string { return v.ReplicaSetRole }).(pulumi.StringPtrOutput)
 }
 
-// The id of the role.
+// (String) The id of the role.
 func (o InstanceReplicaSetOutput) RoleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceReplicaSet) *string { return v.RoleId }).(pulumi.StringPtrOutput)
 }
 
-// VPC instance ID.
+// (String) VPC instance ID.
 func (o InstanceReplicaSetOutput) VpcCloudInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceReplicaSet) *string { return v.VpcCloudInstanceId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+// The ID of the VPC. ->
+//
+// > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
 func (o InstanceReplicaSetOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceReplicaSet) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
@@ -398,13 +407,13 @@ func (o InstanceSecurityIpGroupArrayOutput) Index(i pulumi.IntInput) InstanceSec
 }
 
 type InstanceZoneInfo struct {
-	// The ID of the node.
+	// (String) The ID of the node.
 	InsName *string `pulumi:"insName"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType *string `pulumi:"nodeType"`
-	// The id of the role.
+	// (String) The id of the role.
 	RoleId *string `pulumi:"roleId"`
-	// The role of the node.
+	// (String) The role of the node.
 	RoleType *string `pulumi:"roleType"`
 	// The Zone to launch the DB instance. it supports multiple zone.
 	// If it is a multi-zone and `vswitchId` is specified, the vswitch must in one of them.
@@ -424,13 +433,13 @@ type InstanceZoneInfoInput interface {
 }
 
 type InstanceZoneInfoArgs struct {
-	// The ID of the node.
+	// (String) The ID of the node.
 	InsName pulumi.StringPtrInput `pulumi:"insName"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType pulumi.StringPtrInput `pulumi:"nodeType"`
-	// The id of the role.
+	// (String) The id of the role.
 	RoleId pulumi.StringPtrInput `pulumi:"roleId"`
-	// The role of the node.
+	// (String) The role of the node.
 	RoleType pulumi.StringPtrInput `pulumi:"roleType"`
 	// The Zone to launch the DB instance. it supports multiple zone.
 	// If it is a multi-zone and `vswitchId` is specified, the vswitch must in one of them.
@@ -489,22 +498,22 @@ func (o InstanceZoneInfoOutput) ToInstanceZoneInfoOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the node.
+// (String) The ID of the node.
 func (o InstanceZoneInfoOutput) InsName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceZoneInfo) *string { return v.InsName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the node.
+// (String) The type of the node.
 func (o InstanceZoneInfoOutput) NodeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceZoneInfo) *string { return v.NodeType }).(pulumi.StringPtrOutput)
 }
 
-// The id of the role.
+// (String) The id of the role.
 func (o InstanceZoneInfoOutput) RoleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceZoneInfo) *string { return v.RoleId }).(pulumi.StringPtrOutput)
 }
 
-// The role of the node.
+// (String) The role of the node.
 func (o InstanceZoneInfoOutput) RoleType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceZoneInfo) *string { return v.RoleType }).(pulumi.StringPtrOutput)
 }
@@ -537,17 +546,17 @@ func (o InstanceZoneInfoArrayOutput) Index(i pulumi.IntInput) InstanceZoneInfoOu
 }
 
 type PublicNetworkAddressReplicaSet struct {
-	// The connection address of the node.
+	// (String) The connection address of the node.
 	ConnectionDomain *string `pulumi:"connectionDomain"`
-	// The connection port of the node.
+	// (String) The connection port of the node.
 	ConnectionPort *string `pulumi:"connectionPort"`
-	// The connection type.
+	// (String) The connection type.
 	ConnectionType *string `pulumi:"connectionType"`
-	// The network type, should be always "Public".
+	// (String) The network type, should be always "Public".
 	NetworkType *string `pulumi:"networkType"`
-	// The role of the node.
+	// (String) The role of the node.
 	ReplicaSetRole *string `pulumi:"replicaSetRole"`
-	// The id of the role.
+	// (String) The id of the role.
 	RoleId *string `pulumi:"roleId"`
 }
 
@@ -563,17 +572,17 @@ type PublicNetworkAddressReplicaSetInput interface {
 }
 
 type PublicNetworkAddressReplicaSetArgs struct {
-	// The connection address of the node.
+	// (String) The connection address of the node.
 	ConnectionDomain pulumi.StringPtrInput `pulumi:"connectionDomain"`
-	// The connection port of the node.
+	// (String) The connection port of the node.
 	ConnectionPort pulumi.StringPtrInput `pulumi:"connectionPort"`
-	// The connection type.
+	// (String) The connection type.
 	ConnectionType pulumi.StringPtrInput `pulumi:"connectionType"`
-	// The network type, should be always "Public".
+	// (String) The network type, should be always "Public".
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
-	// The role of the node.
+	// (String) The role of the node.
 	ReplicaSetRole pulumi.StringPtrInput `pulumi:"replicaSetRole"`
-	// The id of the role.
+	// (String) The id of the role.
 	RoleId pulumi.StringPtrInput `pulumi:"roleId"`
 }
 
@@ -628,32 +637,32 @@ func (o PublicNetworkAddressReplicaSetOutput) ToPublicNetworkAddressReplicaSetOu
 	return o
 }
 
-// The connection address of the node.
+// (String) The connection address of the node.
 func (o PublicNetworkAddressReplicaSetOutput) ConnectionDomain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PublicNetworkAddressReplicaSet) *string { return v.ConnectionDomain }).(pulumi.StringPtrOutput)
 }
 
-// The connection port of the node.
+// (String) The connection port of the node.
 func (o PublicNetworkAddressReplicaSetOutput) ConnectionPort() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PublicNetworkAddressReplicaSet) *string { return v.ConnectionPort }).(pulumi.StringPtrOutput)
 }
 
-// The connection type.
+// (String) The connection type.
 func (o PublicNetworkAddressReplicaSetOutput) ConnectionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PublicNetworkAddressReplicaSet) *string { return v.ConnectionType }).(pulumi.StringPtrOutput)
 }
 
-// The network type, should be always "Public".
+// (String) The network type, should be always "Public".
 func (o PublicNetworkAddressReplicaSetOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PublicNetworkAddressReplicaSet) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
 
-// The role of the node.
+// (String) The role of the node.
 func (o PublicNetworkAddressReplicaSetOutput) ReplicaSetRole() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PublicNetworkAddressReplicaSet) *string { return v.ReplicaSetRole }).(pulumi.StringPtrOutput)
 }
 
-// The id of the role.
+// (String) The id of the role.
 func (o PublicNetworkAddressReplicaSetOutput) RoleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PublicNetworkAddressReplicaSet) *string { return v.RoleId }).(pulumi.StringPtrOutput)
 }
@@ -794,21 +803,21 @@ func (o ServerlessInstanceSecurityIpGroupArrayOutput) Index(i pulumi.IntInput) S
 }
 
 type ShardingInstanceConfigServerList struct {
-	// The connection address of the Config Server node.
+	// (String) The connection address of the Config Server node.
 	ConnectString *string `pulumi:"connectString"`
-	// The max connections of the Config Server node.
+	// (Int) The max connections of the Config Server node.
 	MaxConnections *int `pulumi:"maxConnections"`
-	// The maximum IOPS of the Config Server node.
+	// (Int) The maximum IOPS of the Config Server node.
 	MaxIops *int `pulumi:"maxIops"`
 	// The instance type of the ConfigServer node. Valid values: `mdb.shard.2x.xlarge.d`, `dds.cs.mid`.
 	NodeClass *string `pulumi:"nodeClass"`
-	// The description of the Config Server node.
+	// (String) The description of the Config Server node.
 	NodeDescription *string `pulumi:"nodeDescription"`
-	// The ID of the Config Server node.
+	// (String) The ID of the Config Server node.
 	NodeId *string `pulumi:"nodeId"`
 	// The storage space of the ConfigServer node.
 	NodeStorage *int `pulumi:"nodeStorage"`
-	// The connection port of the Config Server node.
+	// (Int) The connection port of the Config Server node.
 	Port *int `pulumi:"port"`
 }
 
@@ -824,21 +833,21 @@ type ShardingInstanceConfigServerListInput interface {
 }
 
 type ShardingInstanceConfigServerListArgs struct {
-	// The connection address of the Config Server node.
+	// (String) The connection address of the Config Server node.
 	ConnectString pulumi.StringPtrInput `pulumi:"connectString"`
-	// The max connections of the Config Server node.
+	// (Int) The max connections of the Config Server node.
 	MaxConnections pulumi.IntPtrInput `pulumi:"maxConnections"`
-	// The maximum IOPS of the Config Server node.
+	// (Int) The maximum IOPS of the Config Server node.
 	MaxIops pulumi.IntPtrInput `pulumi:"maxIops"`
 	// The instance type of the ConfigServer node. Valid values: `mdb.shard.2x.xlarge.d`, `dds.cs.mid`.
 	NodeClass pulumi.StringPtrInput `pulumi:"nodeClass"`
-	// The description of the Config Server node.
+	// (String) The description of the Config Server node.
 	NodeDescription pulumi.StringPtrInput `pulumi:"nodeDescription"`
-	// The ID of the Config Server node.
+	// (String) The ID of the Config Server node.
 	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
 	// The storage space of the ConfigServer node.
 	NodeStorage pulumi.IntPtrInput `pulumi:"nodeStorage"`
-	// The connection port of the Config Server node.
+	// (Int) The connection port of the Config Server node.
 	Port pulumi.IntPtrInput `pulumi:"port"`
 }
 
@@ -854,29 +863,45 @@ func (i ShardingInstanceConfigServerListArgs) ToShardingInstanceConfigServerList
 	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListOutput)
 }
 
-// ShardingInstanceConfigServerListArrayInput is an input type that accepts ShardingInstanceConfigServerListArray and ShardingInstanceConfigServerListArrayOutput values.
-// You can construct a concrete instance of `ShardingInstanceConfigServerListArrayInput` via:
+func (i ShardingInstanceConfigServerListArgs) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
+	return i.ToShardingInstanceConfigServerListPtrOutputWithContext(context.Background())
+}
+
+func (i ShardingInstanceConfigServerListArgs) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListOutput).ToShardingInstanceConfigServerListPtrOutputWithContext(ctx)
+}
+
+// ShardingInstanceConfigServerListPtrInput is an input type that accepts ShardingInstanceConfigServerListArgs, ShardingInstanceConfigServerListPtr and ShardingInstanceConfigServerListPtrOutput values.
+// You can construct a concrete instance of `ShardingInstanceConfigServerListPtrInput` via:
 //
-//	ShardingInstanceConfigServerListArray{ ShardingInstanceConfigServerListArgs{...} }
-type ShardingInstanceConfigServerListArrayInput interface {
+//	        ShardingInstanceConfigServerListArgs{...}
+//
+//	or:
+//
+//	        nil
+type ShardingInstanceConfigServerListPtrInput interface {
 	pulumi.Input
 
-	ToShardingInstanceConfigServerListArrayOutput() ShardingInstanceConfigServerListArrayOutput
-	ToShardingInstanceConfigServerListArrayOutputWithContext(context.Context) ShardingInstanceConfigServerListArrayOutput
+	ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput
+	ToShardingInstanceConfigServerListPtrOutputWithContext(context.Context) ShardingInstanceConfigServerListPtrOutput
 }
 
-type ShardingInstanceConfigServerListArray []ShardingInstanceConfigServerListInput
+type shardingInstanceConfigServerListPtrType ShardingInstanceConfigServerListArgs
 
-func (ShardingInstanceConfigServerListArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ShardingInstanceConfigServerList)(nil)).Elem()
+func ShardingInstanceConfigServerListPtr(v *ShardingInstanceConfigServerListArgs) ShardingInstanceConfigServerListPtrInput {
+	return (*shardingInstanceConfigServerListPtrType)(v)
 }
 
-func (i ShardingInstanceConfigServerListArray) ToShardingInstanceConfigServerListArrayOutput() ShardingInstanceConfigServerListArrayOutput {
-	return i.ToShardingInstanceConfigServerListArrayOutputWithContext(context.Background())
+func (*shardingInstanceConfigServerListPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ShardingInstanceConfigServerList)(nil)).Elem()
 }
 
-func (i ShardingInstanceConfigServerListArray) ToShardingInstanceConfigServerListArrayOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListArrayOutput)
+func (i *shardingInstanceConfigServerListPtrType) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
+	return i.ToShardingInstanceConfigServerListPtrOutputWithContext(context.Background())
+}
+
+func (i *shardingInstanceConfigServerListPtrType) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ShardingInstanceConfigServerListPtrOutput)
 }
 
 type ShardingInstanceConfigServerListOutput struct{ *pulumi.OutputState }
@@ -893,17 +918,27 @@ func (o ShardingInstanceConfigServerListOutput) ToShardingInstanceConfigServerLi
 	return o
 }
 
-// The connection address of the Config Server node.
+func (o ShardingInstanceConfigServerListOutput) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
+	return o.ToShardingInstanceConfigServerListPtrOutputWithContext(context.Background())
+}
+
+func (o ShardingInstanceConfigServerListOutput) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ShardingInstanceConfigServerList) *ShardingInstanceConfigServerList {
+		return &v
+	}).(ShardingInstanceConfigServerListPtrOutput)
+}
+
+// (String) The connection address of the Config Server node.
 func (o ShardingInstanceConfigServerListOutput) ConnectString() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *string { return v.ConnectString }).(pulumi.StringPtrOutput)
 }
 
-// The max connections of the Config Server node.
+// (Int) The max connections of the Config Server node.
 func (o ShardingInstanceConfigServerListOutput) MaxConnections() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *int { return v.MaxConnections }).(pulumi.IntPtrOutput)
 }
 
-// The maximum IOPS of the Config Server node.
+// (Int) The maximum IOPS of the Config Server node.
 func (o ShardingInstanceConfigServerListOutput) MaxIops() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *int { return v.MaxIops }).(pulumi.IntPtrOutput)
 }
@@ -913,12 +948,12 @@ func (o ShardingInstanceConfigServerListOutput) NodeClass() pulumi.StringPtrOutp
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *string { return v.NodeClass }).(pulumi.StringPtrOutput)
 }
 
-// The description of the Config Server node.
+// (String) The description of the Config Server node.
 func (o ShardingInstanceConfigServerListOutput) NodeDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *string { return v.NodeDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Config Server node.
+// (String) The ID of the Config Server node.
 func (o ShardingInstanceConfigServerListOutput) NodeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
@@ -928,39 +963,123 @@ func (o ShardingInstanceConfigServerListOutput) NodeStorage() pulumi.IntPtrOutpu
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *int { return v.NodeStorage }).(pulumi.IntPtrOutput)
 }
 
-// The connection port of the Config Server node.
+// (Int) The connection port of the Config Server node.
 func (o ShardingInstanceConfigServerListOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceConfigServerList) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
 
-type ShardingInstanceConfigServerListArrayOutput struct{ *pulumi.OutputState }
+type ShardingInstanceConfigServerListPtrOutput struct{ *pulumi.OutputState }
 
-func (ShardingInstanceConfigServerListArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ShardingInstanceConfigServerList)(nil)).Elem()
+func (ShardingInstanceConfigServerListPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ShardingInstanceConfigServerList)(nil)).Elem()
 }
 
-func (o ShardingInstanceConfigServerListArrayOutput) ToShardingInstanceConfigServerListArrayOutput() ShardingInstanceConfigServerListArrayOutput {
+func (o ShardingInstanceConfigServerListPtrOutput) ToShardingInstanceConfigServerListPtrOutput() ShardingInstanceConfigServerListPtrOutput {
 	return o
 }
 
-func (o ShardingInstanceConfigServerListArrayOutput) ToShardingInstanceConfigServerListArrayOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListArrayOutput {
+func (o ShardingInstanceConfigServerListPtrOutput) ToShardingInstanceConfigServerListPtrOutputWithContext(ctx context.Context) ShardingInstanceConfigServerListPtrOutput {
 	return o
 }
 
-func (o ShardingInstanceConfigServerListArrayOutput) Index(i pulumi.IntInput) ShardingInstanceConfigServerListOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ShardingInstanceConfigServerList {
-		return vs[0].([]ShardingInstanceConfigServerList)[vs[1].(int)]
+func (o ShardingInstanceConfigServerListPtrOutput) Elem() ShardingInstanceConfigServerListOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) ShardingInstanceConfigServerList {
+		if v != nil {
+			return *v
+		}
+		var ret ShardingInstanceConfigServerList
+		return ret
 	}).(ShardingInstanceConfigServerListOutput)
 }
 
+// (String) The connection address of the Config Server node.
+func (o ShardingInstanceConfigServerListPtrOutput) ConnectString() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ConnectString
+	}).(pulumi.StringPtrOutput)
+}
+
+// (Int) The max connections of the Config Server node.
+func (o ShardingInstanceConfigServerListPtrOutput) MaxConnections() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxConnections
+	}).(pulumi.IntPtrOutput)
+}
+
+// (Int) The maximum IOPS of the Config Server node.
+func (o ShardingInstanceConfigServerListPtrOutput) MaxIops() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
+		if v == nil {
+			return nil
+		}
+		return v.MaxIops
+	}).(pulumi.IntPtrOutput)
+}
+
+// The instance type of the ConfigServer node. Valid values: `mdb.shard.2x.xlarge.d`, `dds.cs.mid`.
+func (o ShardingInstanceConfigServerListPtrOutput) NodeClass() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NodeClass
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The description of the Config Server node.
+func (o ShardingInstanceConfigServerListPtrOutput) NodeDescription() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NodeDescription
+	}).(pulumi.StringPtrOutput)
+}
+
+// (String) The ID of the Config Server node.
+func (o ShardingInstanceConfigServerListPtrOutput) NodeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *string {
+		if v == nil {
+			return nil
+		}
+		return v.NodeId
+	}).(pulumi.StringPtrOutput)
+}
+
+// The storage space of the ConfigServer node.
+func (o ShardingInstanceConfigServerListPtrOutput) NodeStorage() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
+		if v == nil {
+			return nil
+		}
+		return v.NodeStorage
+	}).(pulumi.IntPtrOutput)
+}
+
+// (Int) The connection port of the Config Server node.
+func (o ShardingInstanceConfigServerListPtrOutput) Port() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ShardingInstanceConfigServerList) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Port
+	}).(pulumi.IntPtrOutput)
+}
+
 type ShardingInstanceMongoList struct {
-	// The connection address of the Config Server node.
+	// (String) The connection address of the Config Server node.
 	ConnectString *string `pulumi:"connectString"`
 	// The instance type of the mongo node. see [Instance specifications](https://www.alibabacloud.com/help/doc-detail/57141.htm).
 	NodeClass string `pulumi:"nodeClass"`
-	// The ID of the Config Server node.
+	// (String) The ID of the Config Server node.
 	NodeId *string `pulumi:"nodeId"`
-	// The connection port of the Config Server node.
+	// (Int) The connection port of the Config Server node.
 	Port *int `pulumi:"port"`
 }
 
@@ -976,13 +1095,13 @@ type ShardingInstanceMongoListInput interface {
 }
 
 type ShardingInstanceMongoListArgs struct {
-	// The connection address of the Config Server node.
+	// (String) The connection address of the Config Server node.
 	ConnectString pulumi.StringPtrInput `pulumi:"connectString"`
 	// The instance type of the mongo node. see [Instance specifications](https://www.alibabacloud.com/help/doc-detail/57141.htm).
 	NodeClass pulumi.StringInput `pulumi:"nodeClass"`
-	// The ID of the Config Server node.
+	// (String) The ID of the Config Server node.
 	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
-	// The connection port of the Config Server node.
+	// (Int) The connection port of the Config Server node.
 	Port pulumi.IntPtrInput `pulumi:"port"`
 }
 
@@ -1037,7 +1156,7 @@ func (o ShardingInstanceMongoListOutput) ToShardingInstanceMongoListOutputWithCo
 	return o
 }
 
-// The connection address of the Config Server node.
+// (String) The connection address of the Config Server node.
 func (o ShardingInstanceMongoListOutput) ConnectString() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceMongoList) *string { return v.ConnectString }).(pulumi.StringPtrOutput)
 }
@@ -1047,12 +1166,12 @@ func (o ShardingInstanceMongoListOutput) NodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v ShardingInstanceMongoList) string { return v.NodeClass }).(pulumi.StringOutput)
 }
 
-// The ID of the Config Server node.
+// (String) The ID of the Config Server node.
 func (o ShardingInstanceMongoListOutput) NodeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceMongoList) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
 
-// The connection port of the Config Server node.
+// (Int) The connection port of the Config Server node.
 func (o ShardingInstanceMongoListOutput) Port() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceMongoList) *int { return v.Port }).(pulumi.IntPtrOutput)
 }
@@ -1301,7 +1420,7 @@ func (o ShardingInstanceSecurityIpGroupArrayOutput) Index(i pulumi.IntInput) Sha
 type ShardingInstanceShardList struct {
 	// The instance type of the shard node. see [Instance specifications](https://www.alibabacloud.com/help/doc-detail/57141.htm).
 	NodeClass string `pulumi:"nodeClass"`
-	// The ID of the Config Server node.
+	// (String) The ID of the Config Server node.
 	NodeId *string `pulumi:"nodeId"`
 	// The storage space of the shard node.
 	// - Custom storage space; value range: [10, 1,000]
@@ -1325,7 +1444,7 @@ type ShardingInstanceShardListInput interface {
 type ShardingInstanceShardListArgs struct {
 	// The instance type of the shard node. see [Instance specifications](https://www.alibabacloud.com/help/doc-detail/57141.htm).
 	NodeClass pulumi.StringInput `pulumi:"nodeClass"`
-	// The ID of the Config Server node.
+	// (String) The ID of the Config Server node.
 	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
 	// The storage space of the shard node.
 	// - Custom storage space; value range: [10, 1,000]
@@ -1391,7 +1510,7 @@ func (o ShardingInstanceShardListOutput) NodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v ShardingInstanceShardList) string { return v.NodeClass }).(pulumi.StringOutput)
 }
 
-// The ID of the Config Server node.
+// (String) The ID of the Config Server node.
 func (o ShardingInstanceShardListOutput) NodeId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceShardList) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
@@ -1429,13 +1548,13 @@ func (o ShardingInstanceShardListArrayOutput) Index(i pulumi.IntInput) ShardingI
 }
 
 type ShardingInstanceZoneInfo struct {
-	// The ID of the node.
+	// (String) The ID of the node.
 	InsName *string `pulumi:"insName"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType *string `pulumi:"nodeType"`
-	// The role ID.
+	// (String) The role ID.
 	RoleId *string `pulumi:"roleId"`
-	// The role of the node.
+	// (String) The role of the node.
 	RoleType *string `pulumi:"roleType"`
 	// The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
 	// If it is a multi-zone and `vswitchId` is specified, the vswitch must in one of them.
@@ -1454,13 +1573,13 @@ type ShardingInstanceZoneInfoInput interface {
 }
 
 type ShardingInstanceZoneInfoArgs struct {
-	// The ID of the node.
+	// (String) The ID of the node.
 	InsName pulumi.StringPtrInput `pulumi:"insName"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType pulumi.StringPtrInput `pulumi:"nodeType"`
-	// The role ID.
+	// (String) The role ID.
 	RoleId pulumi.StringPtrInput `pulumi:"roleId"`
-	// The role of the node.
+	// (String) The role of the node.
 	RoleType pulumi.StringPtrInput `pulumi:"roleType"`
 	// The Zone to launch the DB instance. MongoDB Sharding Instance does not support multiple-zone.
 	// If it is a multi-zone and `vswitchId` is specified, the vswitch must in one of them.
@@ -1518,22 +1637,22 @@ func (o ShardingInstanceZoneInfoOutput) ToShardingInstanceZoneInfoOutputWithCont
 	return o
 }
 
-// The ID of the node.
+// (String) The ID of the node.
 func (o ShardingInstanceZoneInfoOutput) InsName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceZoneInfo) *string { return v.InsName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the node.
+// (String) The type of the node.
 func (o ShardingInstanceZoneInfoOutput) NodeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceZoneInfo) *string { return v.NodeType }).(pulumi.StringPtrOutput)
 }
 
-// The role ID.
+// (String) The role ID.
 func (o ShardingInstanceZoneInfoOutput) RoleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceZoneInfo) *string { return v.RoleId }).(pulumi.StringPtrOutput)
 }
 
-// The role of the node.
+// (String) The role of the node.
 func (o ShardingInstanceZoneInfoOutput) RoleType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingInstanceZoneInfo) *string { return v.RoleType }).(pulumi.StringPtrOutput)
 }
@@ -1565,25 +1684,25 @@ func (o ShardingInstanceZoneInfoArrayOutput) Index(i pulumi.IntInput) ShardingIn
 }
 
 type ShardingNetworkPrivateAddressNetworkAddress struct {
-	// The remaining duration of the classic network endpoint.
+	// (String) The remaining duration of the classic network endpoint.
 	ExpiredTime *string `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	NetworkAddress *string `pulumi:"networkAddress"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetworkType *string `pulumi:"networkType"`
 	// The ID of the Shard node or ConfigServer node.
 	NodeId *string `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType *string `pulumi:"nodeType"`
-	// The port that is used to connect to the instance.
+	// (String) The port that is used to connect to the instance.
 	Port *string `pulumi:"port"`
-	// The role of the node.
+	// (String) The role of the node.
 	Role *string `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
-	// The ID of the vSwitch in the VPC.
+	// (String) The ID of the vSwitch in the VPC.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -1599,25 +1718,25 @@ type ShardingNetworkPrivateAddressNetworkAddressInput interface {
 }
 
 type ShardingNetworkPrivateAddressNetworkAddressArgs struct {
-	// The remaining duration of the classic network endpoint.
+	// (String) The remaining duration of the classic network endpoint.
 	ExpiredTime pulumi.StringPtrInput `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	NetworkAddress pulumi.StringPtrInput `pulumi:"networkAddress"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
 	// The ID of the Shard node or ConfigServer node.
 	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType pulumi.StringPtrInput `pulumi:"nodeType"`
-	// The port that is used to connect to the instance.
+	// (String) The port that is used to connect to the instance.
 	Port pulumi.StringPtrInput `pulumi:"port"`
-	// The role of the node.
+	// (String) The role of the node.
 	Role pulumi.StringPtrInput `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
-	// The ID of the vSwitch in the VPC.
+	// (String) The ID of the vSwitch in the VPC.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
 }
 
@@ -1672,22 +1791,22 @@ func (o ShardingNetworkPrivateAddressNetworkAddressOutput) ToShardingNetworkPriv
 	return o
 }
 
-// The remaining duration of the classic network endpoint.
+// (String) The remaining duration of the classic network endpoint.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) ExpiredTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.ExpiredTime }).(pulumi.StringPtrOutput)
 }
 
-// The IP address of the instance.
+// (String) The IP address of the instance.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The connection string of the instance.
+// (String) The connection string of the instance.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) NetworkAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.NetworkAddress }).(pulumi.StringPtrOutput)
 }
 
-// The network type of the instance.
+// (String) The network type of the instance.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
@@ -1697,27 +1816,27 @@ func (o ShardingNetworkPrivateAddressNetworkAddressOutput) NodeId() pulumi.Strin
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the node.
+// (String) The type of the node.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) NodeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.NodeType }).(pulumi.StringPtrOutput)
 }
 
-// The port that is used to connect to the instance.
+// (String) The port that is used to connect to the instance.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.Port }).(pulumi.StringPtrOutput)
 }
 
-// The role of the node.
+// (String) The role of the node.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the vSwitch in the VPC.
+// (String) The ID of the vSwitch in the VPC.
 func (o ShardingNetworkPrivateAddressNetworkAddressOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPrivateAddressNetworkAddress) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }
@@ -1743,25 +1862,25 @@ func (o ShardingNetworkPrivateAddressNetworkAddressArrayOutput) Index(i pulumi.I
 }
 
 type ShardingNetworkPublicAddressNetworkAddress struct {
-	// The remaining duration of the classic network address. Unit: `seconds`.
+	// (String) The remaining duration of the classic network address. Unit: `seconds`.
 	ExpiredTime *string `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddress *string `pulumi:"networkAddress"`
-	// The network type.
+	// (String) The network type.
 	NetworkType *string `pulumi:"networkType"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId *string `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType *string `pulumi:"nodeType"`
-	// The port number.
+	// (String) The port number.
 	Port *string `pulumi:"port"`
-	// The role of the node.
+	// (String) The role of the node.
 	Role *string `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
-	// The vSwitch ID of the VPC.
+	// (String) The vSwitch ID of the VPC.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -1777,25 +1896,25 @@ type ShardingNetworkPublicAddressNetworkAddressInput interface {
 }
 
 type ShardingNetworkPublicAddressNetworkAddressArgs struct {
-	// The remaining duration of the classic network address. Unit: `seconds`.
+	// (String) The remaining duration of the classic network address. Unit: `seconds`.
 	ExpiredTime pulumi.StringPtrInput `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress pulumi.StringPtrInput `pulumi:"ipAddress"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddress pulumi.StringPtrInput `pulumi:"networkAddress"`
-	// The network type.
+	// (String) The network type.
 	NetworkType pulumi.StringPtrInput `pulumi:"networkType"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType pulumi.StringPtrInput `pulumi:"nodeType"`
-	// The port number.
+	// (String) The port number.
 	Port pulumi.StringPtrInput `pulumi:"port"`
-	// The role of the node.
+	// (String) The role of the node.
 	Role pulumi.StringPtrInput `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
-	// The vSwitch ID of the VPC.
+	// (String) The vSwitch ID of the VPC.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
 }
 
@@ -1850,22 +1969,22 @@ func (o ShardingNetworkPublicAddressNetworkAddressOutput) ToShardingNetworkPubli
 	return o
 }
 
-// The remaining duration of the classic network address. Unit: `seconds`.
+// (String) The remaining duration of the classic network address. Unit: `seconds`.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) ExpiredTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.ExpiredTime }).(pulumi.StringPtrOutput)
 }
 
-// The IP address of the instance.
+// (String) The IP address of the instance.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) IpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.IpAddress }).(pulumi.StringPtrOutput)
 }
 
-// The endpoint of the instance.
+// (String) The endpoint of the instance.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) NetworkAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.NetworkAddress }).(pulumi.StringPtrOutput)
 }
 
-// The network type.
+// (String) The network type.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
@@ -1875,27 +1994,27 @@ func (o ShardingNetworkPublicAddressNetworkAddressOutput) NodeId() pulumi.String
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.NodeId }).(pulumi.StringPtrOutput)
 }
 
-// The type of the node.
+// (String) The type of the node.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) NodeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.NodeType }).(pulumi.StringPtrOutput)
 }
 
-// The port number.
+// (String) The port number.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.Port }).(pulumi.StringPtrOutput)
 }
 
-// The role of the node.
+// (String) The role of the node.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) Role() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.Role }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// The vSwitch ID of the VPC.
+// (String) The vSwitch ID of the VPC.
 func (o ShardingNetworkPublicAddressNetworkAddressOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ShardingNetworkPublicAddressNetworkAddress) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }
@@ -1921,17 +2040,17 @@ func (o ShardingNetworkPublicAddressNetworkAddressArrayOutput) Index(i pulumi.In
 }
 
 type GetAccountsAccount struct {
-	// The description of the account.
+	// (String) The description of the account.
 	AccountDescription string `pulumi:"accountDescription"`
-	// The name of the account.
+	// The name of the account. Valid values: `root`.
 	AccountName string `pulumi:"accountName"`
-	// The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
+	// (String) The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
 	CharacterType string `pulumi:"characterType"`
-	// The ID of the Account. The value formats as `<instance_id>:<account_name>`.
+	// (String) The ID of the Account. The value formats as `<instance_id>:<account_name>`.
 	Id string `pulumi:"id"`
-	// The id of the instance to which the account belongs.
+	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The status of the account. Valid values: `Unavailable`, `Available`.
+	// (String) The status of the account. Valid values: `Unavailable`, `Available`.
 	Status string `pulumi:"status"`
 }
 
@@ -1947,17 +2066,17 @@ type GetAccountsAccountInput interface {
 }
 
 type GetAccountsAccountArgs struct {
-	// The description of the account.
+	// (String) The description of the account.
 	AccountDescription pulumi.StringInput `pulumi:"accountDescription"`
-	// The name of the account.
+	// The name of the account. Valid values: `root`.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
+	// (String) The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
 	CharacterType pulumi.StringInput `pulumi:"characterType"`
-	// The ID of the Account. The value formats as `<instance_id>:<account_name>`.
+	// (String) The ID of the Account. The value formats as `<instance_id>:<account_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The id of the instance to which the account belongs.
+	// The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The status of the account. Valid values: `Unavailable`, `Available`.
+	// (String) The status of the account. Valid values: `Unavailable`, `Available`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2012,32 +2131,32 @@ func (o GetAccountsAccountOutput) ToGetAccountsAccountOutputWithContext(ctx cont
 	return o
 }
 
-// The description of the account.
+// (String) The description of the account.
 func (o GetAccountsAccountOutput) AccountDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountDescription }).(pulumi.StringOutput)
 }
 
-// The name of the account.
+// The name of the account. Valid values: `root`.
 func (o GetAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
+// (String) The role of the account. Valid values: `db`, `cs`, `mongos`, `logic`, `normal`.
 func (o GetAccountsAccountOutput) CharacterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.CharacterType }).(pulumi.StringOutput)
 }
 
-// The ID of the Account. The value formats as `<instance_id>:<account_name>`.
+// (String) The ID of the Account. The value formats as `<instance_id>:<account_name>`.
 func (o GetAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The id of the instance to which the account belongs.
+// The ID of the instance.
 func (o GetAccountsAccountOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the account. Valid values: `Unavailable`, `Available`.
+// (String) The status of the account. Valid values: `Unavailable`, `Available`.
 func (o GetAccountsAccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2063,17 +2182,17 @@ func (o GetAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetAccountsAccou
 }
 
 type GetAuditPoliciesPolicy struct {
-	// The status of the log audit feature.
+	// (String) The status of the log audit feature.
 	AuditStatus string `pulumi:"auditStatus"`
 	// The id of the db instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+	// (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
 	HotStoragePeriod int `pulumi:"hotStoragePeriod"`
-	// The ID of the Audit Policy.
+	// (String) The ID of the Audit Policy.
 	Id string `pulumi:"id"`
-	// (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+	// (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
 	ServiceType string `pulumi:"serviceType"`
-	// (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+	// (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
 	StoragePeriod int `pulumi:"storagePeriod"`
 }
 
@@ -2089,17 +2208,17 @@ type GetAuditPoliciesPolicyInput interface {
 }
 
 type GetAuditPoliciesPolicyArgs struct {
-	// The status of the log audit feature.
+	// (String) The status of the log audit feature.
 	AuditStatus pulumi.StringInput `pulumi:"auditStatus"`
 	// The id of the db instance.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+	// (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
 	HotStoragePeriod pulumi.IntInput `pulumi:"hotStoragePeriod"`
-	// The ID of the Audit Policy.
+	// (String) The ID of the Audit Policy.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+	// (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
 	ServiceType pulumi.StringInput `pulumi:"serviceType"`
-	// (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+	// (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
 	StoragePeriod pulumi.IntInput `pulumi:"storagePeriod"`
 }
 
@@ -2154,7 +2273,7 @@ func (o GetAuditPoliciesPolicyOutput) ToGetAuditPoliciesPolicyOutputWithContext(
 	return o
 }
 
-// The status of the log audit feature.
+// (String) The status of the log audit feature.
 func (o GetAuditPoliciesPolicyOutput) AuditStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAuditPoliciesPolicy) string { return v.AuditStatus }).(pulumi.StringOutput)
 }
@@ -2164,22 +2283,22 @@ func (o GetAuditPoliciesPolicyOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAuditPoliciesPolicy) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
+// (Int, Available since v1.284.0) The hot storage duration (days) of the V2 audit log.
 func (o GetAuditPoliciesPolicyOutput) HotStoragePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAuditPoliciesPolicy) int { return v.HotStoragePeriod }).(pulumi.IntOutput)
 }
 
-// The ID of the Audit Policy.
+// (String) The ID of the Audit Policy.
 func (o GetAuditPoliciesPolicyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAuditPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
+// (String, Available since v1.284.0) The edition of the audit log, e.g. `Standard` or `V2_Standard`.
 func (o GetAuditPoliciesPolicyOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAuditPoliciesPolicy) string { return v.ServiceType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
+// (Int, Available since v1.284.0) The audit log retention duration, in days. For `V2_Standard` this is the cold storage duration.
 func (o GetAuditPoliciesPolicyOutput) StoragePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAuditPoliciesPolicy) int { return v.StoragePeriod }).(pulumi.IntOutput)
 }
@@ -2205,31 +2324,31 @@ func (o GetAuditPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetAuditPoli
 }
 
 type GetBackupsBackup struct {
-	// Backup DB Names.
+	// (String) Backup DB Names.
 	BackupDbNames string `pulumi:"backupDbNames"`
-	// Backup Download URL.
+	// (String) Backup Download URL.
 	BackupDownloadUrl string `pulumi:"backupDownloadUrl"`
-	// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupEndTime string `pulumi:"backupEndTime"`
 	// Backup Id.
 	BackupId string `pulumi:"backupId"`
-	// Backup Intranet DownloadURL.
+	// (String) Backup Intranet DownloadURL.
 	BackupIntranetDownloadUrl string `pulumi:"backupIntranetDownloadUrl"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The backup task ID.
+	// (String) The backup task ID.
 	BackupJobId string `pulumi:"backupJobId"`
-	// Backup Method.
+	// (String) Backup Method.
 	BackupMethod string `pulumi:"backupMethod"`
-	// Backup Mode.
+	// (String) Backup Mode.
 	BackupMode string `pulumi:"backupMode"`
-	// Backup Size.
+	// (Int) Backup Size.
 	BackupSize int `pulumi:"backupSize"`
-	// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupStartTime string `pulumi:"backupStartTime"`
-	// Backup Type.
+	// (String) Backup Type.
 	BackupType string `pulumi:"backupType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -2245,31 +2364,31 @@ type GetBackupsBackupInput interface {
 }
 
 type GetBackupsBackupArgs struct {
-	// Backup DB Names.
+	// (String) Backup DB Names.
 	BackupDbNames pulumi.StringInput `pulumi:"backupDbNames"`
-	// Backup Download URL.
+	// (String) Backup Download URL.
 	BackupDownloadUrl pulumi.StringInput `pulumi:"backupDownloadUrl"`
-	// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupEndTime pulumi.StringInput `pulumi:"backupEndTime"`
 	// Backup Id.
 	BackupId pulumi.StringInput `pulumi:"backupId"`
-	// Backup Intranet DownloadURL.
+	// (String) Backup Intranet DownloadURL.
 	BackupIntranetDownloadUrl pulumi.StringInput `pulumi:"backupIntranetDownloadUrl"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The backup task ID.
+	// (String) The backup task ID.
 	BackupJobId pulumi.StringInput `pulumi:"backupJobId"`
-	// Backup Method.
+	// (String) Backup Method.
 	BackupMethod pulumi.StringInput `pulumi:"backupMethod"`
-	// Backup Mode.
+	// (String) Backup Mode.
 	BackupMode pulumi.StringInput `pulumi:"backupMode"`
-	// Backup Size.
+	// (Int) Backup Size.
 	BackupSize pulumi.IntInput `pulumi:"backupSize"`
-	// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+	// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 	BackupStartTime pulumi.StringInput `pulumi:"backupStartTime"`
-	// Backup Type.
+	// (String) Backup Type.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2324,17 +2443,17 @@ func (o GetBackupsBackupOutput) ToGetBackupsBackupOutputWithContext(ctx context.
 	return o
 }
 
-// Backup DB Names.
+// (String) Backup DB Names.
 func (o GetBackupsBackupOutput) BackupDbNames() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupDbNames }).(pulumi.StringOutput)
 }
 
-// Backup Download URL.
+// (String) Backup Download URL.
 func (o GetBackupsBackupOutput) BackupDownloadUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupDownloadUrl }).(pulumi.StringOutput)
 }
 
-// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 func (o GetBackupsBackupOutput) BackupEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupEndTime }).(pulumi.StringOutput)
 }
@@ -2344,47 +2463,47 @@ func (o GetBackupsBackupOutput) BackupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupId }).(pulumi.StringOutput)
 }
 
-// Backup Intranet DownloadURL.
+// (String) Backup Intranet DownloadURL.
 func (o GetBackupsBackupOutput) BackupIntranetDownloadUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupIntranetDownloadUrl }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The backup task ID.
+// (String) The backup task ID.
 func (o GetBackupsBackupOutput) BackupJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupJobId }).(pulumi.StringOutput)
 }
 
-// Backup Method.
+// (String) Backup Method.
 func (o GetBackupsBackupOutput) BackupMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupMethod }).(pulumi.StringOutput)
 }
 
-// Backup Mode.
+// (String) Backup Mode.
 func (o GetBackupsBackupOutput) BackupMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupMode }).(pulumi.StringOutput)
 }
 
-// Backup Size.
+// (Int) Backup Size.
 func (o GetBackupsBackupOutput) BackupSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupsBackup) int { return v.BackupSize }).(pulumi.IntOutput)
 }
 
-// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
 func (o GetBackupsBackupOutput) BackupStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupStartTime }).(pulumi.StringOutput)
 }
 
-// Backup Type.
+// (String) Backup Type.
 func (o GetBackupsBackupOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetBackupsBackupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetBackupsBackupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupsBackup) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2412,41 +2531,41 @@ func (o GetBackupsBackupArrayOutput) Index(i pulumi.IntInput) GetBackupsBackupOu
 type GetInstancesInstance struct {
 	// The zone ID.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// The billing method of the instance.
+	// (String) The billing method of the instance.
 	ChargeType string `pulumi:"chargeType"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreationTime string `pulumi:"creationTime"`
-	// The database engine.
+	// (String) The database engine.
 	Engine string `pulumi:"engine"`
-	// The database engine version.
+	// (String) The database engine version.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The time when the instance expires.
+	// (String) The time when the instance expires.
 	ExpirationTime string `pulumi:"expirationTime"`
-	// The instance ID.
+	// (String) The instance ID.
 	Id string `pulumi:"id"`
 	// The instance type.
 	InstanceClass string `pulumi:"instanceClass"`
 	// The instance architecture. Default value: `replicate`. Valid values: `replicate`, `sharding`.
 	InstanceType string `pulumi:"instanceType"`
-	// The lock status of the instance.
+	// (String) The lock status of the instance.
 	LockMode string `pulumi:"lockMode"`
-	// The mongo nodes of the instance. **Note:** `mongos` takes effect only if `instanceType` is set to `sharding`.
+	// The mongo nodes of the instance.
 	Mongos []GetInstancesInstanceMongo `pulumi:"mongos"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	Name string `pulumi:"name"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetworkType string `pulumi:"networkType"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId string `pulumi:"regionId"`
-	// The number of nodes in the instance.
+	// (String) The number of nodes in the instance.
 	Replication string `pulumi:"replication"`
-	// (Available since v1.271.0) A list of time ranges available for point-in-time recovery. **Note:** `restoreRanges` takes effect only if `enableDetails` is set to `true`.
+	// (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
 	RestoreRanges []GetInstancesInstanceRestoreRange `pulumi:"restoreRanges"`
-	// The information of the shard node. **Note:** `shards` takes effect only if `instanceType` is set to `sharding`.
+	// The information of the shard node.
 	Shards []GetInstancesInstanceShard `pulumi:"shards"`
 	// The instance status.
 	Status string `pulumi:"status"`
-	// The storage space of the shard node.
+	// (Int) The storage space of the shard node.
 	Storage int `pulumi:"storage"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -2466,41 +2585,41 @@ type GetInstancesInstanceInput interface {
 type GetInstancesInstanceArgs struct {
 	// The zone ID.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// The billing method of the instance.
+	// (String) The billing method of the instance.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// The time when the instance was created.
+	// (String) The time when the instance was created.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The database engine.
+	// (String) The database engine.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The database engine version.
+	// (String) The database engine version.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The time when the instance expires.
+	// (String) The time when the instance expires.
 	ExpirationTime pulumi.StringInput `pulumi:"expirationTime"`
-	// The instance ID.
+	// (String) The instance ID.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The instance type.
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
 	// The instance architecture. Default value: `replicate`. Valid values: `replicate`, `sharding`.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The lock status of the instance.
+	// (String) The lock status of the instance.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The mongo nodes of the instance. **Note:** `mongos` takes effect only if `instanceType` is set to `sharding`.
+	// The mongo nodes of the instance.
 	Mongos GetInstancesInstanceMongoArrayInput `pulumi:"mongos"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The region ID of the instance.
+	// (String) The region ID of the instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The number of nodes in the instance.
+	// (String) The number of nodes in the instance.
 	Replication pulumi.StringInput `pulumi:"replication"`
-	// (Available since v1.271.0) A list of time ranges available for point-in-time recovery. **Note:** `restoreRanges` takes effect only if `enableDetails` is set to `true`.
+	// (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
 	RestoreRanges GetInstancesInstanceRestoreRangeArrayInput `pulumi:"restoreRanges"`
-	// The information of the shard node. **Note:** `shards` takes effect only if `instanceType` is set to `sharding`.
+	// The information of the shard node.
 	Shards GetInstancesInstanceShardArrayInput `pulumi:"shards"`
 	// The instance status.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The storage space of the shard node.
+	// (Int) The storage space of the shard node.
 	Storage pulumi.IntInput `pulumi:"storage"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -2562,32 +2681,32 @@ func (o GetInstancesInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// The billing method of the instance.
+// (String) The billing method of the instance.
 func (o GetInstancesInstanceOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// The time when the instance was created.
+// (String) The time when the instance was created.
 func (o GetInstancesInstanceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The database engine.
+// (String) The database engine.
 func (o GetInstancesInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The database engine version.
+// (String) The database engine version.
 func (o GetInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The time when the instance expires.
+// (String) The time when the instance expires.
 func (o GetInstancesInstanceOutput) ExpirationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpirationTime }).(pulumi.StringOutput)
 }
 
-// The instance ID.
+// (String) The instance ID.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2602,42 +2721,42 @@ func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The lock status of the instance.
+// (String) The lock status of the instance.
 func (o GetInstancesInstanceOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The mongo nodes of the instance. **Note:** `mongos` takes effect only if `instanceType` is set to `sharding`.
+// The mongo nodes of the instance.
 func (o GetInstancesInstanceOutput) Mongos() GetInstancesInstanceMongoArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceMongo { return v.Mongos }).(GetInstancesInstanceMongoArrayOutput)
 }
 
-// The name of the instance.
+// (String) The name of the instance.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The network type of the instance.
+// (String) The network type of the instance.
 func (o GetInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The region ID of the instance.
+// (String) The region ID of the instance.
 func (o GetInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The number of nodes in the instance.
+// (String) The number of nodes in the instance.
 func (o GetInstancesInstanceOutput) Replication() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Replication }).(pulumi.StringOutput)
 }
 
-// (Available since v1.271.0) A list of time ranges available for point-in-time recovery. **Note:** `restoreRanges` takes effect only if `enableDetails` is set to `true`.
+// (Available since v1.271.0) A list of time ranges available for point-in-time recovery.
 func (o GetInstancesInstanceOutput) RestoreRanges() GetInstancesInstanceRestoreRangeArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceRestoreRange { return v.RestoreRanges }).(GetInstancesInstanceRestoreRangeArrayOutput)
 }
 
-// The information of the shard node. **Note:** `shards` takes effect only if `instanceType` is set to `sharding`.
+// The information of the shard node.
 func (o GetInstancesInstanceOutput) Shards() GetInstancesInstanceShardArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceShard { return v.Shards }).(GetInstancesInstanceShardArrayOutput)
 }
@@ -2647,7 +2766,7 @@ func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The storage space of the shard node.
+// (Int) The storage space of the shard node.
 func (o GetInstancesInstanceOutput) Storage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Storage }).(pulumi.IntOutput)
 }
@@ -2678,11 +2797,11 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetInstancesInstanceMongo struct {
-	// The instance type of the shard node.
+	// (String) The instance type of the shard node.
 	Class string `pulumi:"class"`
-	// The description of the shard node.
+	// (String) The description of the shard node.
 	Description string `pulumi:"description"`
-	// The ID of the shard node.
+	// (String) The ID of the shard node.
 	NodeId string `pulumi:"nodeId"`
 }
 
@@ -2698,11 +2817,11 @@ type GetInstancesInstanceMongoInput interface {
 }
 
 type GetInstancesInstanceMongoArgs struct {
-	// The instance type of the shard node.
+	// (String) The instance type of the shard node.
 	Class pulumi.StringInput `pulumi:"class"`
-	// The description of the shard node.
+	// (String) The description of the shard node.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the shard node.
+	// (String) The ID of the shard node.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
 }
 
@@ -2757,17 +2876,17 @@ func (o GetInstancesInstanceMongoOutput) ToGetInstancesInstanceMongoOutputWithCo
 	return o
 }
 
-// The instance type of the shard node.
+// (String) The instance type of the shard node.
 func (o GetInstancesInstanceMongoOutput) Class() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceMongo) string { return v.Class }).(pulumi.StringOutput)
 }
 
-// The description of the shard node.
+// (String) The description of the shard node.
 func (o GetInstancesInstanceMongoOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceMongo) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the shard node.
+// (String) The ID of the shard node.
 func (o GetInstancesInstanceMongoOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceMongo) string { return v.NodeId }).(pulumi.StringOutput)
 }
@@ -2793,11 +2912,11 @@ func (o GetInstancesInstanceMongoArrayOutput) Index(i pulumi.IntInput) GetInstan
 }
 
 type GetInstancesInstanceRestoreRange struct {
-	// The beginning of the recoverable time range.
+	// (String) The beginning of the recoverable time range.
 	RestoreBeginTime string `pulumi:"restoreBeginTime"`
-	// The end of the recoverable time range.
+	// (String) The end of the recoverable time range.
 	RestoreEndTime string `pulumi:"restoreEndTime"`
-	// The restoration method.
+	// (String) The restoration method.
 	RestoreType string `pulumi:"restoreType"`
 }
 
@@ -2813,11 +2932,11 @@ type GetInstancesInstanceRestoreRangeInput interface {
 }
 
 type GetInstancesInstanceRestoreRangeArgs struct {
-	// The beginning of the recoverable time range.
+	// (String) The beginning of the recoverable time range.
 	RestoreBeginTime pulumi.StringInput `pulumi:"restoreBeginTime"`
-	// The end of the recoverable time range.
+	// (String) The end of the recoverable time range.
 	RestoreEndTime pulumi.StringInput `pulumi:"restoreEndTime"`
-	// The restoration method.
+	// (String) The restoration method.
 	RestoreType pulumi.StringInput `pulumi:"restoreType"`
 }
 
@@ -2872,17 +2991,17 @@ func (o GetInstancesInstanceRestoreRangeOutput) ToGetInstancesInstanceRestoreRan
 	return o
 }
 
-// The beginning of the recoverable time range.
+// (String) The beginning of the recoverable time range.
 func (o GetInstancesInstanceRestoreRangeOutput) RestoreBeginTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceRestoreRange) string { return v.RestoreBeginTime }).(pulumi.StringOutput)
 }
 
-// The end of the recoverable time range.
+// (String) The end of the recoverable time range.
 func (o GetInstancesInstanceRestoreRangeOutput) RestoreEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceRestoreRange) string { return v.RestoreEndTime }).(pulumi.StringOutput)
 }
 
-// The restoration method.
+// (String) The restoration method.
 func (o GetInstancesInstanceRestoreRangeOutput) RestoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceRestoreRange) string { return v.RestoreType }).(pulumi.StringOutput)
 }
@@ -2908,13 +3027,13 @@ func (o GetInstancesInstanceRestoreRangeArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetInstancesInstanceShard struct {
-	// The instance type of the shard node.
+	// (String) The instance type of the shard node.
 	Class string `pulumi:"class"`
-	// The description of the shard node.
+	// (String) The description of the shard node.
 	Description string `pulumi:"description"`
-	// The ID of the shard node.
+	// (String) The ID of the shard node.
 	NodeId string `pulumi:"nodeId"`
-	// The storage space of the shard node.
+	// (Int) The storage space of the shard node.
 	Storage int `pulumi:"storage"`
 }
 
@@ -2930,13 +3049,13 @@ type GetInstancesInstanceShardInput interface {
 }
 
 type GetInstancesInstanceShardArgs struct {
-	// The instance type of the shard node.
+	// (String) The instance type of the shard node.
 	Class pulumi.StringInput `pulumi:"class"`
-	// The description of the shard node.
+	// (String) The description of the shard node.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the shard node.
+	// (String) The ID of the shard node.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
-	// The storage space of the shard node.
+	// (Int) The storage space of the shard node.
 	Storage pulumi.IntInput `pulumi:"storage"`
 }
 
@@ -2991,22 +3110,22 @@ func (o GetInstancesInstanceShardOutput) ToGetInstancesInstanceShardOutputWithCo
 	return o
 }
 
-// The instance type of the shard node.
+// (String) The instance type of the shard node.
 func (o GetInstancesInstanceShardOutput) Class() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceShard) string { return v.Class }).(pulumi.StringOutput)
 }
 
-// The description of the shard node.
+// (String) The description of the shard node.
 func (o GetInstancesInstanceShardOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceShard) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the shard node.
+// (String) The ID of the shard node.
 func (o GetInstancesInstanceShardOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceShard) string { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The storage space of the shard node.
+// (Int) The storage space of the shard node.
 func (o GetInstancesInstanceShardOutput) Storage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstanceShard) int { return v.Storage }).(pulumi.IntOutput)
 }
@@ -3032,55 +3151,55 @@ func (o GetInstancesInstanceShardArrayOutput) Index(i pulumi.IntInput) GetInstan
 }
 
 type GetServerlessInstancesInstance struct {
-	// The read/write throughput consumed by the instance.
+	// (Int) The read/write throughput consumed by the instance.
 	CapacityUnit int `pulumi:"capacityUnit"`
 	// The db instance class.
 	DbInstanceClass string `pulumi:"dbInstanceClass"`
 	// The db instance description.
 	DbInstanceDescription string `pulumi:"dbInstanceDescription"`
-	// The db instance id.
+	// (String) The db instance id.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The db instance release protection.
+	// (Bool) The db instance release protection.
 	DbInstanceReleaseProtection bool `pulumi:"dbInstanceReleaseProtection"`
-	// The db instance storage.
+	// (Int) The db instance storage.
 	DbInstanceStorage int `pulumi:"dbInstanceStorage"`
-	// The database engine of the instance.
+	// (String) The database engine of the instance.
 	Engine string `pulumi:"engine"`
-	// The database version number. Valid values: `4.2`.
+	// (String) The database version number. Valid values: `4.2`.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+	// (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the Serverless Instance.
+	// (String) The ID of the Serverless Instance.
 	Id string `pulumi:"id"`
-	// Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+	// (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
 	KindCode string `pulumi:"kindCode"`
-	// The locked status of the instance.
+	// (String) The locked status of the instance.
 	LockMode string `pulumi:"lockMode"`
-	// The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+	// (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
 	MaintainEndTime string `pulumi:"maintainEndTime"`
-	// The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+	// (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
 	MaintainStartTime string `pulumi:"maintainStartTime"`
-	// Instance maximum connections.
+	// (Int) Instance maximum connections.
 	MaxConnections int `pulumi:"maxConnections"`
-	// The maximum IOPS of the instance.
+	// (Int) The maximum IOPS of the instance.
 	MaxIops int `pulumi:"maxIops"`
-	// The network type of the instance.
+	// The network type of the instance. Valid values: `Classic` or `VPC`.
 	NetworkType string `pulumi:"networkType"`
-	// The Payment type of the instance.
+	// (String) The Payment type of the instance.
 	PaymentType string `pulumi:"paymentType"`
-	// The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
+	// (String) The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
 	ProtocolType string `pulumi:"protocolType"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// The security ip list.
 	SecurityIpGroups []GetServerlessInstancesInstanceSecurityIpGroup `pulumi:"securityIpGroups"`
-	// The status of the instance.
+	// The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `released`.
 	Status string `pulumi:"status"`
-	// The storage engine used by the instance.
+	// (String) The storage engine used by the instance.
 	StorageEngine string `pulumi:"storageEngine"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Intranet secret free access mode.
+	// (String) Intranet secret free access mode.
 	VpcAuthMode string `pulumi:"vpcAuthMode"`
 	// The ID of the VPC network.
 	VpcId string `pulumi:"vpcId"`
@@ -3102,55 +3221,55 @@ type GetServerlessInstancesInstanceInput interface {
 }
 
 type GetServerlessInstancesInstanceArgs struct {
-	// The read/write throughput consumed by the instance.
+	// (Int) The read/write throughput consumed by the instance.
 	CapacityUnit pulumi.IntInput `pulumi:"capacityUnit"`
 	// The db instance class.
 	DbInstanceClass pulumi.StringInput `pulumi:"dbInstanceClass"`
 	// The db instance description.
 	DbInstanceDescription pulumi.StringInput `pulumi:"dbInstanceDescription"`
-	// The db instance id.
+	// (String) The db instance id.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The db instance release protection.
+	// (Bool) The db instance release protection.
 	DbInstanceReleaseProtection pulumi.BoolInput `pulumi:"dbInstanceReleaseProtection"`
-	// The db instance storage.
+	// (Int) The db instance storage.
 	DbInstanceStorage pulumi.IntInput `pulumi:"dbInstanceStorage"`
-	// The database engine of the instance.
+	// (String) The database engine of the instance.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The database version number. Valid values: `4.2`.
+	// (String) The database version number. Valid values: `4.2`.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+	// (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the Serverless Instance.
+	// (String) The ID of the Serverless Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+	// (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
 	KindCode pulumi.StringInput `pulumi:"kindCode"`
-	// The locked status of the instance.
+	// (String) The locked status of the instance.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+	// (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
 	MaintainEndTime pulumi.StringInput `pulumi:"maintainEndTime"`
-	// The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+	// (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
 	MaintainStartTime pulumi.StringInput `pulumi:"maintainStartTime"`
-	// Instance maximum connections.
+	// (Int) Instance maximum connections.
 	MaxConnections pulumi.IntInput `pulumi:"maxConnections"`
-	// The maximum IOPS of the instance.
+	// (Int) The maximum IOPS of the instance.
 	MaxIops pulumi.IntInput `pulumi:"maxIops"`
-	// The network type of the instance.
+	// The network type of the instance. Valid values: `Classic` or `VPC`.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The Payment type of the instance.
+	// (String) The Payment type of the instance.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
+	// (String) The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
 	ProtocolType pulumi.StringInput `pulumi:"protocolType"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// The security ip list.
 	SecurityIpGroups GetServerlessInstancesInstanceSecurityIpGroupArrayInput `pulumi:"securityIpGroups"`
-	// The status of the instance.
+	// The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `released`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The storage engine used by the instance.
+	// (String) The storage engine used by the instance.
 	StorageEngine pulumi.StringInput `pulumi:"storageEngine"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Intranet secret free access mode.
+	// (String) Intranet secret free access mode.
 	VpcAuthMode pulumi.StringInput `pulumi:"vpcAuthMode"`
 	// The ID of the VPC network.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -3211,7 +3330,7 @@ func (o GetServerlessInstancesInstanceOutput) ToGetServerlessInstancesInstanceOu
 	return o
 }
 
-// The read/write throughput consumed by the instance.
+// (Int) The read/write throughput consumed by the instance.
 func (o GetServerlessInstancesInstanceOutput) CapacityUnit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) int { return v.CapacityUnit }).(pulumi.IntOutput)
 }
@@ -3226,82 +3345,82 @@ func (o GetServerlessInstancesInstanceOutput) DbInstanceDescription() pulumi.Str
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.DbInstanceDescription }).(pulumi.StringOutput)
 }
 
-// The db instance id.
+// (String) The db instance id.
 func (o GetServerlessInstancesInstanceOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The db instance release protection.
+// (Bool) The db instance release protection.
 func (o GetServerlessInstancesInstanceOutput) DbInstanceReleaseProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) bool { return v.DbInstanceReleaseProtection }).(pulumi.BoolOutput)
 }
 
-// The db instance storage.
+// (Int) The db instance storage.
 func (o GetServerlessInstancesInstanceOutput) DbInstanceStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) int { return v.DbInstanceStorage }).(pulumi.IntOutput)
 }
 
-// The database engine of the instance.
+// (String) The database engine of the instance.
 func (o GetServerlessInstancesInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The database version number. Valid values: `4.2`.
+// (String) The database version number. Valid values: `4.2`.
 func (o GetServerlessInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
+// (String) The time when the subscription instance expires. The time is in the `yyyy-MM-ddTHH:mmZ` format. The time is displayed in UTC.
 func (o GetServerlessInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Serverless Instance.
+// (String) The ID of the Serverless Instance.
 func (o GetServerlessInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
+// (String) Indicates the type of the instance. Valid values: `0`: physical machine. `1`: ECS. `2`: DOCKER. `18`: k8s new architecture instance.
 func (o GetServerlessInstancesInstanceOutput) KindCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.KindCode }).(pulumi.StringOutput)
 }
 
-// The locked status of the instance.
+// (String) The locked status of the instance.
 func (o GetServerlessInstancesInstanceOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+// (String) The start time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
 func (o GetServerlessInstancesInstanceOutput) MaintainEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.MaintainEndTime }).(pulumi.StringOutput)
 }
 
-// The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
+// (String) The end time of the maintenance window. The time is in the `HH:mmZ` format. The time is displayed in UTC.
 func (o GetServerlessInstancesInstanceOutput) MaintainStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.MaintainStartTime }).(pulumi.StringOutput)
 }
 
-// Instance maximum connections.
+// (Int) Instance maximum connections.
 func (o GetServerlessInstancesInstanceOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) int { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// The maximum IOPS of the instance.
+// (Int) The maximum IOPS of the instance.
 func (o GetServerlessInstancesInstanceOutput) MaxIops() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) int { return v.MaxIops }).(pulumi.IntOutput)
 }
 
-// The network type of the instance.
+// The network type of the instance. Valid values: `Classic` or `VPC`.
 func (o GetServerlessInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The Payment type of the instance.
+// (String) The Payment type of the instance.
 func (o GetServerlessInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
+// (String) The access protocol type of the instance. Valid values: `mongodb`, `dynamodb`.
 func (o GetServerlessInstancesInstanceOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.ProtocolType }).(pulumi.StringOutput)
 }
@@ -3318,22 +3437,22 @@ func (o GetServerlessInstancesInstanceOutput) SecurityIpGroups() GetServerlessIn
 	}).(GetServerlessInstancesInstanceSecurityIpGroupArrayOutput)
 }
 
-// The status of the instance.
+// The instance status. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardSwitching`, `HASwitching`, `Importing`, `ImportingFromOthers`, `LinkSwitching`, `MinorVersionUpgrading`, `NodeCreating`, `NodeDeleting`, `Rebooting`, `Restoring`, `Running`, `SSLModifying`, `TDEModifying`, `TempDBInstanceCreating`, `Transing`, `TransingToOthers`, `released`.
 func (o GetServerlessInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The storage engine used by the instance.
+// (String) The storage engine used by the instance.
 func (o GetServerlessInstancesInstanceOutput) StorageEngine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.StorageEngine }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// A mapping of tags to assign to the resource.
 func (o GetServerlessInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Intranet secret free access mode.
+// (String) Intranet secret free access mode.
 func (o GetServerlessInstancesInstanceOutput) VpcAuthMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstance) string { return v.VpcAuthMode }).(pulumi.StringOutput)
 }
@@ -3374,11 +3493,11 @@ func (o GetServerlessInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetS
 }
 
 type GetServerlessInstancesInstanceSecurityIpGroup struct {
-	// The attribute of the IP whitelist. This parameter is empty by default.
+	// (String) The attribute of the IP whitelist. This parameter is empty by default.
 	SecurityIpGroupAttribute string `pulumi:"securityIpGroupAttribute"`
-	// The name of the IP whitelist.
+	// (String) The name of the IP whitelist.
 	SecurityIpGroupName string `pulumi:"securityIpGroupName"`
-	// The IP addresses in the whitelist.
+	// (String) The IP addresses in the whitelist.
 	SecurityIpList string `pulumi:"securityIpList"`
 }
 
@@ -3394,11 +3513,11 @@ type GetServerlessInstancesInstanceSecurityIpGroupInput interface {
 }
 
 type GetServerlessInstancesInstanceSecurityIpGroupArgs struct {
-	// The attribute of the IP whitelist. This parameter is empty by default.
+	// (String) The attribute of the IP whitelist. This parameter is empty by default.
 	SecurityIpGroupAttribute pulumi.StringInput `pulumi:"securityIpGroupAttribute"`
-	// The name of the IP whitelist.
+	// (String) The name of the IP whitelist.
 	SecurityIpGroupName pulumi.StringInput `pulumi:"securityIpGroupName"`
-	// The IP addresses in the whitelist.
+	// (String) The IP addresses in the whitelist.
 	SecurityIpList pulumi.StringInput `pulumi:"securityIpList"`
 }
 
@@ -3453,17 +3572,17 @@ func (o GetServerlessInstancesInstanceSecurityIpGroupOutput) ToGetServerlessInst
 	return o
 }
 
-// The attribute of the IP whitelist. This parameter is empty by default.
+// (String) The attribute of the IP whitelist. This parameter is empty by default.
 func (o GetServerlessInstancesInstanceSecurityIpGroupOutput) SecurityIpGroupAttribute() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstanceSecurityIpGroup) string { return v.SecurityIpGroupAttribute }).(pulumi.StringOutput)
 }
 
-// The name of the IP whitelist.
+// (String) The name of the IP whitelist.
 func (o GetServerlessInstancesInstanceSecurityIpGroupOutput) SecurityIpGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstanceSecurityIpGroup) string { return v.SecurityIpGroupName }).(pulumi.StringOutput)
 }
 
-// The IP addresses in the whitelist.
+// (String) The IP addresses in the whitelist.
 func (o GetServerlessInstancesInstanceSecurityIpGroupOutput) SecurityIpList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerlessInstancesInstanceSecurityIpGroup) string { return v.SecurityIpList }).(pulumi.StringOutput)
 }
@@ -3489,23 +3608,23 @@ func (o GetServerlessInstancesInstanceSecurityIpGroupArrayOutput) Index(i pulumi
 }
 
 type GetShardingAuditFiltersFilter struct {
-	// Audit state. Valid values: `enable`, `disabled`.
+	// (String) Audit state. Valid values: `enable`, `disabled`.
 	AuditStatus string `pulumi:"auditStatus"`
 	// The ID of the sharding cluster instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
+	// (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
 	Filter string `pulumi:"filter"`
-	// The hot storage duration of the audit log, in days.
+	// (Int) The hot storage duration of the audit log, in days.
 	HotStoragePeriod int `pulumi:"hotStoragePeriod"`
-	// The ID of the Sharding Audit Filter, same as `dbInstanceId`.
+	// (String) The ID of the Sharding Audit Filter, same as `dbInstanceId`.
 	Id string `pulumi:"id"`
-	// The region ID of the sharding cluster instance.
+	// (String) The region ID of the sharding cluster instance.
 	RegionId string `pulumi:"regionId"`
-	// The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
+	// (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
 	RoleType string `pulumi:"roleType"`
-	// The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+	// (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
 	ServiceType string `pulumi:"serviceType"`
-	// Audit log retention duration, in days.
+	// (Int) Audit log retention duration, in days.
 	StoragePeriod int `pulumi:"storagePeriod"`
 }
 
@@ -3521,23 +3640,23 @@ type GetShardingAuditFiltersFilterInput interface {
 }
 
 type GetShardingAuditFiltersFilterArgs struct {
-	// Audit state. Valid values: `enable`, `disabled`.
+	// (String) Audit state. Valid values: `enable`, `disabled`.
 	AuditStatus pulumi.StringInput `pulumi:"auditStatus"`
 	// The ID of the sharding cluster instance.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
+	// (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
 	Filter pulumi.StringInput `pulumi:"filter"`
-	// The hot storage duration of the audit log, in days.
+	// (Int) The hot storage duration of the audit log, in days.
 	HotStoragePeriod pulumi.IntInput `pulumi:"hotStoragePeriod"`
-	// The ID of the Sharding Audit Filter, same as `dbInstanceId`.
+	// (String) The ID of the Sharding Audit Filter, same as `dbInstanceId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The region ID of the sharding cluster instance.
+	// (String) The region ID of the sharding cluster instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
+	// (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
 	RoleType pulumi.StringInput `pulumi:"roleType"`
-	// The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+	// (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
 	ServiceType pulumi.StringInput `pulumi:"serviceType"`
-	// Audit log retention duration, in days.
+	// (Int) Audit log retention duration, in days.
 	StoragePeriod pulumi.IntInput `pulumi:"storagePeriod"`
 }
 
@@ -3592,7 +3711,7 @@ func (o GetShardingAuditFiltersFilterOutput) ToGetShardingAuditFiltersFilterOutp
 	return o
 }
 
-// Audit state. Valid values: `enable`, `disabled`.
+// (String) Audit state. Valid values: `enable`, `disabled`.
 func (o GetShardingAuditFiltersFilterOutput) AuditStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) string { return v.AuditStatus }).(pulumi.StringOutput)
 }
@@ -3602,37 +3721,37 @@ func (o GetShardingAuditFiltersFilterOutput) DbInstanceId() pulumi.StringOutput 
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
+// (String) The type of logs collected by the audit log feature of the instance. When every node role shares the same filter, this is that common value (for example `admin,slow`); otherwise it is the API's per-role merged view (for example `mongos@admin,slow-db@admin`).
 func (o GetShardingAuditFiltersFilterOutput) Filter() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) string { return v.Filter }).(pulumi.StringOutput)
 }
 
-// The hot storage duration of the audit log, in days.
+// (Int) The hot storage duration of the audit log, in days.
 func (o GetShardingAuditFiltersFilterOutput) HotStoragePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) int { return v.HotStoragePeriod }).(pulumi.IntOutput)
 }
 
-// The ID of the Sharding Audit Filter, same as `dbInstanceId`.
+// (String) The ID of the Sharding Audit Filter, same as `dbInstanceId`.
 func (o GetShardingAuditFiltersFilterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The region ID of the sharding cluster instance.
+// (String) The region ID of the sharding cluster instance.
 func (o GetShardingAuditFiltersFilterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
+// (String) The node role scope of the returned filter. The data source reads every node role at once, so the API returns its merged-view marker `logic` rather than a single role.
 func (o GetShardingAuditFiltersFilterOutput) RoleType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) string { return v.RoleType }).(pulumi.StringOutput)
 }
 
-// The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
+// (String) The edition of the audit log. Valid values: `Standard`, `V2_Standard`.
 func (o GetShardingAuditFiltersFilterOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) string { return v.ServiceType }).(pulumi.StringOutput)
 }
 
-// Audit log retention duration, in days.
+// (Int) Audit log retention duration, in days.
 func (o GetShardingAuditFiltersFilterOutput) StoragePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetShardingAuditFiltersFilter) int { return v.StoragePeriod }).(pulumi.IntOutput)
 }
@@ -3660,25 +3779,25 @@ func (o GetShardingAuditFiltersFilterArrayOutput) Index(i pulumi.IntInput) GetSh
 type GetShardingNetworkPrivateAddressesAddress struct {
 	// The db instance id.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The remaining duration of the classic network address. Unit: `seconds`.
+	// (String) The remaining duration of the classic network address. Unit: `seconds`.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress string `pulumi:"ipAddress"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddress string `pulumi:"networkAddress"`
-	// The type of the network.
+	// (String) The type of the network.
 	NetworkType string `pulumi:"networkType"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId string `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType string `pulumi:"nodeType"`
-	// The port number.
+	// (String) The port number.
 	Port string `pulumi:"port"`
-	// The role of the node.
+	// The role of the node. Valid values: `Primary` or `Secondary`.
 	Role string `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The vSwitch ID of the VPC.
+	// (String) The vSwitch ID of the VPC.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -3696,25 +3815,25 @@ type GetShardingNetworkPrivateAddressesAddressInput interface {
 type GetShardingNetworkPrivateAddressesAddressArgs struct {
 	// The db instance id.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The remaining duration of the classic network address. Unit: `seconds`.
+	// (String) The remaining duration of the classic network address. Unit: `seconds`.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddress pulumi.StringInput `pulumi:"networkAddress"`
-	// The type of the network.
+	// (String) The type of the network.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType pulumi.StringInput `pulumi:"nodeType"`
-	// The port number.
+	// (String) The port number.
 	Port pulumi.StringInput `pulumi:"port"`
-	// The role of the node.
+	// The role of the node. Valid values: `Primary` or `Secondary`.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vSwitch ID of the VPC.
+	// (String) The vSwitch ID of the VPC.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -3774,22 +3893,22 @@ func (o GetShardingNetworkPrivateAddressesAddressOutput) DbInstanceId() pulumi.S
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The remaining duration of the classic network address. Unit: `seconds`.
+// (String) The remaining duration of the classic network address. Unit: `seconds`.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The IP address of the instance.
+// (String) The IP address of the instance.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The endpoint of the instance.
+// (String) The endpoint of the instance.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) NetworkAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.NetworkAddress }).(pulumi.StringOutput)
 }
 
-// The type of the network.
+// (String) The type of the network.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.NetworkType }).(pulumi.StringOutput)
 }
@@ -3799,27 +3918,27 @@ func (o GetShardingNetworkPrivateAddressesAddressOutput) NodeId() pulumi.StringO
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The type of the node.
+// (String) The type of the node.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) NodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.NodeType }).(pulumi.StringOutput)
 }
 
-// The port number.
+// (String) The port number.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// The role of the node.
+// The role of the node. Valid values: `Primary` or `Secondary`.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vSwitch ID of the VPC.
+// (String) The vSwitch ID of the VPC.
 func (o GetShardingNetworkPrivateAddressesAddressOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPrivateAddressesAddress) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -3847,25 +3966,25 @@ func (o GetShardingNetworkPrivateAddressesAddressArrayOutput) Index(i pulumi.Int
 type GetShardingNetworkPublicAddressesAddress struct {
 	// The db instance id.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The remaining duration of the classic network address. Unit: `seconds`.
+	// (String) The remaining duration of the classic network address. Unit: `seconds`.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress string `pulumi:"ipAddress"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddress string `pulumi:"networkAddress"`
-	// The network type.
+	// (String) The network type.
 	NetworkType string `pulumi:"networkType"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId string `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType string `pulumi:"nodeType"`
-	// The port number.
+	// (String) The port number.
 	Port string `pulumi:"port"`
-	// The role of the node.
+	// The role of the node. Valid values: `Primary` or `Secondary`.
 	Role string `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The vSwitch ID of the VPC.
+	// (String) The vSwitch ID of the VPC.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -3883,25 +4002,25 @@ type GetShardingNetworkPublicAddressesAddressInput interface {
 type GetShardingNetworkPublicAddressesAddressArgs struct {
 	// The db instance id.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The remaining duration of the classic network address. Unit: `seconds`.
+	// (String) The remaining duration of the classic network address. Unit: `seconds`.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The IP address of the instance.
+	// (String) The IP address of the instance.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The endpoint of the instance.
+	// (String) The endpoint of the instance.
 	NetworkAddress pulumi.StringInput `pulumi:"networkAddress"`
-	// The network type.
+	// (String) The network type.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// The ID of the `mongos`, `shard`, or `Configserver` node in the sharded cluster instance.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
-	// The type of the node.
+	// (String) The type of the node.
 	NodeType pulumi.StringInput `pulumi:"nodeType"`
-	// The port number.
+	// (String) The port number.
 	Port pulumi.StringInput `pulumi:"port"`
-	// The role of the node.
+	// The role of the node. Valid values: `Primary` or `Secondary`.
 	Role pulumi.StringInput `pulumi:"role"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vSwitch ID of the VPC.
+	// (String) The vSwitch ID of the VPC.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -3961,22 +4080,22 @@ func (o GetShardingNetworkPublicAddressesAddressOutput) DbInstanceId() pulumi.St
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The remaining duration of the classic network address. Unit: `seconds`.
+// (String) The remaining duration of the classic network address. Unit: `seconds`.
 func (o GetShardingNetworkPublicAddressesAddressOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The IP address of the instance.
+// (String) The IP address of the instance.
 func (o GetShardingNetworkPublicAddressesAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The endpoint of the instance.
+// (String) The endpoint of the instance.
 func (o GetShardingNetworkPublicAddressesAddressOutput) NetworkAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.NetworkAddress }).(pulumi.StringOutput)
 }
 
-// The network type.
+// (String) The network type.
 func (o GetShardingNetworkPublicAddressesAddressOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.NetworkType }).(pulumi.StringOutput)
 }
@@ -3986,27 +4105,27 @@ func (o GetShardingNetworkPublicAddressesAddressOutput) NodeId() pulumi.StringOu
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The type of the node.
+// (String) The type of the node.
 func (o GetShardingNetworkPublicAddressesAddressOutput) NodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.NodeType }).(pulumi.StringOutput)
 }
 
-// The port number.
+// (String) The port number.
 func (o GetShardingNetworkPublicAddressesAddressOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// The role of the node.
+// The role of the node. Valid values: `Primary` or `Secondary`.
 func (o GetShardingNetworkPublicAddressesAddressOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetShardingNetworkPublicAddressesAddressOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vSwitch ID of the VPC.
+// (String) The vSwitch ID of the VPC.
 func (o GetShardingNetworkPublicAddressesAddressOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetShardingNetworkPublicAddressesAddress) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -4032,9 +4151,9 @@ func (o GetShardingNetworkPublicAddressesAddressArrayOutput) Index(i pulumi.IntI
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -4050,9 +4169,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -4107,12 +4226,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -4151,7 +4270,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessInstanceSecurityIpGroupInput)(nil)).Elem(), ServerlessInstanceSecurityIpGroupArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServerlessInstanceSecurityIpGroupArrayInput)(nil)).Elem(), ServerlessInstanceSecurityIpGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceConfigServerListInput)(nil)).Elem(), ShardingInstanceConfigServerListArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceConfigServerListArrayInput)(nil)).Elem(), ShardingInstanceConfigServerListArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceConfigServerListPtrInput)(nil)).Elem(), ShardingInstanceConfigServerListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceMongoListInput)(nil)).Elem(), ShardingInstanceMongoListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceMongoListArrayInput)(nil)).Elem(), ShardingInstanceMongoListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ShardingInstanceParameterInput)(nil)).Elem(), ShardingInstanceParameterArgs{})
@@ -4205,7 +4324,7 @@ func init() {
 	pulumi.RegisterOutputType(ServerlessInstanceSecurityIpGroupOutput{})
 	pulumi.RegisterOutputType(ServerlessInstanceSecurityIpGroupArrayOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceConfigServerListOutput{})
-	pulumi.RegisterOutputType(ShardingInstanceConfigServerListArrayOutput{})
+	pulumi.RegisterOutputType(ShardingInstanceConfigServerListPtrOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceMongoListOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceMongoListArrayOutput{})
 	pulumi.RegisterOutputType(ShardingInstanceParameterOutput{})

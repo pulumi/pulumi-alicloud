@@ -58,19 +58,23 @@ class TransitRouterVpcAttachmentArgs:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vpc attachment. Default value: `VPC`. Valid values: `VPC`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The description of the VPC connection.
-               The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+               The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field `transit_router_attachment_name` has been deprecated from provider version 1.230.1. New field `transit_router_vpc_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpc_attachment_name: The name of the VPC connection.
-               The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
+               The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] transit_router_vpc_attachment_options: TransitRouterVpcAttachmentOptions
         :param pulumi.Input[_builtins.str] vpc_owner_id: VpcOwnerId
         """
@@ -227,7 +231,7 @@ class TransitRouterVpcAttachmentArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -254,7 +258,9 @@ class TransitRouterVpcAttachmentArgs:
     @_utilities.deprecated("""Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead.""")
     def route_table_association_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        Whether to enabled route table association.
+
+        > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         """
         return pulumi.get(self, "route_table_association_enabled")
 
@@ -267,7 +273,9 @@ class TransitRouterVpcAttachmentArgs:
     @_utilities.deprecated("""Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead.""")
     def route_table_propagation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        Whether to enabled route table propagation.
+
+        > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         """
         return pulumi.get(self, "route_table_propagation_enabled")
 
@@ -292,7 +300,7 @@ class TransitRouterVpcAttachmentArgs:
     def transit_router_attachment_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the VPC connection.
-        The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
         """
         return pulumi.get(self, "transit_router_attachment_description")
 
@@ -305,7 +313,7 @@ class TransitRouterVpcAttachmentArgs:
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+        Field `transit_router_attachment_name` has been deprecated from provider version 1.230.1. New field `transit_router_vpc_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -330,7 +338,7 @@ class TransitRouterVpcAttachmentArgs:
     def transit_router_vpc_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the VPC connection.
-        The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
+        The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
         """
         return pulumi.get(self, "transit_router_vpc_attachment_name")
 
@@ -398,7 +406,7 @@ class _TransitRouterVpcAttachmentState:
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
                
                > **NOTE:** This parameter is only evaluated during resource creation and deletion. Modifying it in isolation will not trigger any action.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
         :param pulumi.Input[_builtins.bool] force_delete: Whether to forcibly delete the VPC connection. The value is:
         :param pulumi.Input['TransitRouterVpcAttachmentOptionsArgs'] options: A collection of feature attributes. See `options` below.
@@ -406,22 +414,26 @@ class _TransitRouterVpcAttachmentState:
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the VPC is deployed.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the VPC is deployed.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vpc attachment. Default value: `VPC`. Valid values: `VPC`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
-        :param pulumi.Input[_builtins.str] status: Status.
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.str] status: (String) Status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The description of the VPC connection.
-               The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID of the VPC connection.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+               The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_id: (String) The ID of the VPC connection.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field `transit_router_attachment_name` has been deprecated from provider version 1.230.1. New field `transit_router_vpc_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpc_attachment_name: The name of the VPC connection.
-               The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
+               The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] transit_router_vpc_attachment_options: TransitRouterVpcAttachmentOptions
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vpc_owner_id: VpcOwnerId
@@ -515,7 +527,7 @@ class _TransitRouterVpcAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -578,7 +590,7 @@ class _TransitRouterVpcAttachmentState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -590,7 +602,7 @@ class _TransitRouterVpcAttachmentState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the VPC is deployed.
+        (String) The ID of the region where the VPC is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -617,7 +629,9 @@ class _TransitRouterVpcAttachmentState:
     @_utilities.deprecated("""Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead.""")
     def route_table_association_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        Whether to enabled route table association.
+
+        > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         """
         return pulumi.get(self, "route_table_association_enabled")
 
@@ -630,7 +644,9 @@ class _TransitRouterVpcAttachmentState:
     @_utilities.deprecated("""Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead.""")
     def route_table_propagation_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        Whether to enabled route table propagation.
+
+        > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         """
         return pulumi.get(self, "route_table_propagation_enabled")
 
@@ -642,7 +658,7 @@ class _TransitRouterVpcAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -667,7 +683,7 @@ class _TransitRouterVpcAttachmentState:
     def transit_router_attachment_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the VPC connection.
-        The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
         """
         return pulumi.get(self, "transit_router_attachment_description")
 
@@ -679,7 +695,7 @@ class _TransitRouterVpcAttachmentState:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC connection.
+        (String) The ID of the VPC connection.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -692,7 +708,7 @@ class _TransitRouterVpcAttachmentState:
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+        Field `transit_router_attachment_name` has been deprecated from provider version 1.230.1. New field `transit_router_vpc_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -717,7 +733,7 @@ class _TransitRouterVpcAttachmentState:
     def transit_router_vpc_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the VPC connection.
-        The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
+        The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
         """
         return pulumi.get(self, "transit_router_vpc_attachment_name")
 
@@ -885,19 +901,23 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vpc attachment. Default value: `VPC`. Valid values: `VPC`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The description of the VPC connection.
-               The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+               The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field `transit_router_attachment_name` has been deprecated from provider version 1.230.1. New field `transit_router_vpc_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpc_attachment_name: The name of the VPC connection.
-               The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
+               The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] transit_router_vpc_attachment_options: TransitRouterVpcAttachmentOptions
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vpc_owner_id: VpcOwnerId
@@ -1095,7 +1115,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
                
                > **NOTE:** This parameter is only evaluated during resource creation and deletion. Modifying it in isolation will not trigger any action.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
         :param pulumi.Input[_builtins.bool] force_delete: Whether to forcibly delete the VPC connection. The value is:
         :param pulumi.Input[Union['TransitRouterVpcAttachmentOptionsArgs', 'TransitRouterVpcAttachmentOptionsArgsDict', 'outputs.TransitRouterVpcAttachmentOptions']] options: A collection of feature attributes. See `options` below.
@@ -1103,22 +1123,26 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
                
                - `PayByCenOwner`: the Alibaba Cloud account that owns the CEN instance.
                - `PayByResourceOwner`: the Alibaba Cloud account that owns the network instance.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the VPC is deployed.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the VPC is deployed.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router vpc attachment. Default value: `VPC`. Valid values: `VPC`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
-        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
-        :param pulumi.Input[_builtins.str] status: Status.
+        :param pulumi.Input[_builtins.bool] route_table_association_enabled: Whether to enabled route table association.
+               
+               > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Whether to enabled route table propagation.
+               
+               > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        :param pulumi.Input[_builtins.str] status: (String) Status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The description of the VPC connection.
-               The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID of the VPC connection.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+               The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_id: (String) The ID of the VPC connection.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: Field `transit_router_attachment_name` has been deprecated from provider version 1.230.1. New field `transit_router_vpc_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_vpc_attachment_name: The name of the VPC connection.
-               The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
+               The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] transit_router_vpc_attachment_options: TransitRouterVpcAttachmentOptions
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vpc_owner_id: VpcOwnerId
@@ -1229,7 +1253,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -1272,7 +1296,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method.
+        The billing method. The default value is `PayAsYouGo`, which specifies the pay-as-you-go billing method. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1280,7 +1304,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the VPC is deployed.
+        (String) The ID of the region where the VPC is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -1299,7 +1323,9 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead.""")
     def route_table_association_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table association. **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
+        Whether to enabled route table association.
+
+        > **NOTE:** "Field `route_table_association_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTableAssociation` instead, how to use alicloud_cen_transit_router_route_table_association."
         """
         return pulumi.get(self, "route_table_association_enabled")
 
@@ -1308,7 +1334,9 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead.""")
     def route_table_propagation_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to enabled route table propagation. **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
+        Whether to enabled route table propagation.
+
+        > **NOTE:** "Field `route_table_propagation_enabled` has been deprecated from provider version 1.192.0. Please use the resource `cen.TransitRouterRouteTablePropagation` instead, how to use alicloud_cen_transit_router_route_table_propagation."
         """
         return pulumi.get(self, "route_table_propagation_enabled")
 
@@ -1316,7 +1344,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -1333,7 +1361,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     def transit_router_attachment_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the VPC connection.
-        The description must be 2 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
+        The description must be 1 to 256 characters in length. The description must start with a letter but cannot start with `http://` or `https://`.
         """
         return pulumi.get(self, "transit_router_attachment_description")
 
@@ -1341,7 +1369,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the VPC connection.
+        (String) The ID of the VPC connection.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -1350,7 +1378,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Field 'transit_router_attachment_name' has been deprecated from provider version 1.230.1. New field 'transit_router_vpc_attachment_name' instead.
+        Field `transit_router_attachment_name` has been deprecated from provider version 1.230.1. New field `transit_router_vpc_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -1367,7 +1395,7 @@ class TransitRouterVpcAttachment(pulumi.CustomResource):
     def transit_router_vpc_attachment_name(self) -> pulumi.Output[_builtins.str]:
         """
         The name of the VPC connection.
-        The name must be 2 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
+        The name must be 1 to 128 characters in length, and can contain letters, digits, underscores (\\_), and hyphens (-). It must start with a letter.
         """
         return pulumi.get(self, "transit_router_vpc_attachment_name")
 

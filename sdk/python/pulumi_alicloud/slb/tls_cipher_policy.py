@@ -81,7 +81,7 @@ class _TlsCipherPolicyState:
         Input properties used for looking up and filtering TlsCipherPolicy resources.
 
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ciphers: The encryption algorithms supported. It depends on the value of `tls_versions`.
-        :param pulumi.Input[_builtins.str] status: TLS policy instance state.
+        :param pulumi.Input[_builtins.str] status: (String) TLS policy instance state.
         :param pulumi.Input[_builtins.str] tls_cipher_policy_name: TLS policy name. Length is from 2 to 128, or in both the English and Chinese characters must be with an uppercase/lowercase letter or a Chinese character and the beginning, may contain numbers, in dot `.`, underscore `_` or dash `-`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The version of TLS protocol. You can find the corresponding value description in the document center [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
         """
@@ -110,7 +110,7 @@ class _TlsCipherPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        TLS policy instance state.
+        (String) TLS policy instance state.
         """
         return pulumi.get(self, "status")
 
@@ -158,7 +158,7 @@ class TlsCipherPolicy(pulumi.CustomResource):
 
         For information about SLB Tls Cipher Policy and how to use it, see [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0+.
 
         ## Example Usage
 
@@ -205,7 +205,7 @@ class TlsCipherPolicy(pulumi.CustomResource):
 
         For information about SLB Tls Cipher Policy and how to use it, see [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
 
-        > **NOTE:** Available in v1.135.0+.
+        > **NOTE:** Available since v1.135.0+.
 
         ## Example Usage
 
@@ -294,7 +294,7 @@ class TlsCipherPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ciphers: The encryption algorithms supported. It depends on the value of `tls_versions`.
-        :param pulumi.Input[_builtins.str] status: TLS policy instance state.
+        :param pulumi.Input[_builtins.str] status: (String) TLS policy instance state.
         :param pulumi.Input[_builtins.str] tls_cipher_policy_name: TLS policy name. Length is from 2 to 128, or in both the English and Chinese characters must be with an uppercase/lowercase letter or a Chinese character and the beginning, may contain numbers, in dot `.`, underscore `_` or dash `-`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: The version of TLS protocol. You can find the corresponding value description in the document center [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
         """
@@ -334,7 +334,7 @@ class TlsCipherPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        TLS policy instance state.
+        (String) TLS policy instance state.
         """
         return pulumi.get(self, "status")
 

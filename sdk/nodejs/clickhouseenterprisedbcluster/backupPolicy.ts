@@ -98,7 +98,7 @@ export class BackupPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * Backup retention time.
+     * Backup retention period in `days` (`BackupRetentionPeriod`).
      */
     declare public readonly backupRetentionPeriod: pulumi.Output<number>;
     /**
@@ -106,7 +106,14 @@ export class BackupPolicy extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * Backup period.
+     * The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      */
     declare public readonly preferredBackupPeriod: pulumi.Output<string>;
     /**
@@ -160,7 +167,7 @@ export class BackupPolicy extends pulumi.CustomResource {
  */
 export interface BackupPolicyState {
     /**
-     * Backup retention time.
+     * Backup retention period in `days` (`BackupRetentionPeriod`).
      */
     backupRetentionPeriod?: pulumi.Input<number | undefined>;
     /**
@@ -168,7 +175,14 @@ export interface BackupPolicyState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Backup period.
+     * The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      */
     preferredBackupPeriod?: pulumi.Input<string | undefined>;
     /**
@@ -182,7 +196,7 @@ export interface BackupPolicyState {
  */
 export interface BackupPolicyArgs {
     /**
-     * Backup retention time.
+     * Backup retention period in `days` (`BackupRetentionPeriod`).
      */
     backupRetentionPeriod: pulumi.Input<number>;
     /**
@@ -190,7 +204,14 @@ export interface BackupPolicyArgs {
      */
     dbInstanceId: pulumi.Input<string>;
     /**
-     * Backup period.
+     * The backup period. Specify one or more backup days of the week, separated by commas (`,`). Supported values:
+     * - `Monday`: Monday.
+     * - `Tuesday`: Tuesday.
+     * - `Wednesday`: Wednesday.
+     * - `Thursday`: Thursday.
+     * - `Friday`: Friday.
+     * - `Saturday`: Saturday.
+     * - `Sunday`: Sunday.
      */
     preferredBackupPeriod: pulumi.Input<string>;
     /**

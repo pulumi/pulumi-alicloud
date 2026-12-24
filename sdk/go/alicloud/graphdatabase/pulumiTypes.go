@@ -129,71 +129,71 @@ func (o DbInstanceDbInstanceIpArrayArrayOutput) Index(i pulumi.IntInput) DbInsta
 }
 
 type GetDbInstancesInstance struct {
-	// Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
+	// (String) Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
 	ConnectionString string `pulumi:"connectionString"`
-	// Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
+	// (String) Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
 	CreateTime string `pulumi:"createTime"`
-	// The current kernel image version.
+	// (String) The current kernel image version.
 	CurrentMinorVersion string `pulumi:"currentMinorVersion"`
-	// The category of the db instance.
+	// (String) The category of the db instance.
 	DbInstanceCategory string `pulumi:"dbInstanceCategory"`
-	// For example, instances can be grouped according to Cpu core count.
+	// (String) For example, instances can be grouped according to Cpu core count.
 	DbInstanceCpu string `pulumi:"dbInstanceCpu"`
 	// According to the practical example or notes.
 	DbInstanceDescription string `pulumi:"dbInstanceDescription"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// IP ADDRESS whitelist for the instance group list.
+	// IP ADDRESS whitelist for the instance group list. See `dbInstanceIpArray` below.
 	DbInstanceIpArrays []GetDbInstancesInstanceDbInstanceIpArray `pulumi:"dbInstanceIpArrays"`
-	// Instance memory, which is measured in MB.
+	// (String) Instance memory, which is measured in MB.
 	DbInstanceMemory string `pulumi:"dbInstanceMemory"`
-	// The network type of the db instance.
+	// (String) The network type of the db instance.
 	DbInstanceNetworkType string `pulumi:"dbInstanceNetworkType"`
-	// Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
+	// (String) Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
 	DbInstanceStorageType string `pulumi:"dbInstanceStorageType"`
-	// The type of the db instance.
+	// (String) The type of the db instance.
 	DbInstanceType string `pulumi:"dbInstanceType"`
-	// The class of the db node.
+	// (String) The class of the db node.
 	DbNodeClass string `pulumi:"dbNodeClass"`
-	// The count of the db node.
+	// (String) The count of the db node.
 	DbNodeCount string `pulumi:"dbNodeCount"`
-	// Instance storage space, which is measured in GB.
+	// (String) Instance storage space, which is measured in GB.
 	DbNodeStorage string `pulumi:"dbNodeStorage"`
-	// Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
+	// (String) Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
 	DbVersion string `pulumi:"dbVersion"`
-	// The instance after it expires time for subscription instance.
+	// (String) The instance after it expires time for subscription instance.
 	ExpireTime string `pulumi:"expireTime"`
-	// The expire status of the db instance.
+	// (String) The expire status of the db instance.
 	Expired string `pulumi:"expired"`
-	// The ID of the Db Instance.
+	// (String) The ID of the Db Instance.
 	Id string `pulumi:"id"`
-	// The latest kernel image version.
+	// (String) The latest kernel image version.
 	LatestMinorVersion string `pulumi:"latestMinorVersion"`
-	// Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
+	// (String) Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
 	LockMode string `pulumi:"lockMode"`
-	// An instance is locked the reason.
+	// (String) An instance is locked the reason.
 	LockReason string `pulumi:"lockReason"`
-	// Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
+	// (String) Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
 	MaintainTime string `pulumi:"maintainTime"`
-	// The master instance ID of the db instance.
+	// (String) The master instance ID of the db instance.
 	MasterDbInstanceId string `pulumi:"masterDbInstanceId"`
-	// The paymen type of the resource.
+	// (String) The paymen type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// Application Port.
+	// (Int) Application Port.
 	Port int `pulumi:"port"`
-	// The public connection string ID of the resource.
+	// (String) The public connection string ID of the resource.
 	PublicConnectionString string `pulumi:"publicConnectionString"`
-	// The public port ID of the resource.
+	// (Int) The public port ID of the resource.
 	PublicPort int `pulumi:"publicPort"`
-	// The array of the readonly db instances.
+	// (List) The array of the readonly db instances.
 	ReadOnlyDbInstanceIds []string `pulumi:"readOnlyDbInstanceIds"`
-	// Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+	// Instance status. Value range: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`. Valid values: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
 	Status string `pulumi:"status"`
-	// The vpc id of the db instance.
+	// (String) The vpc id of the db instance.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID of the resource.
+	// (String) The zone ID of the resource.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -209,71 +209,71 @@ type GetDbInstancesInstanceInput interface {
 }
 
 type GetDbInstancesInstanceArgs struct {
-	// Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
+	// (String) Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
+	// (String) Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The current kernel image version.
+	// (String) The current kernel image version.
 	CurrentMinorVersion pulumi.StringInput `pulumi:"currentMinorVersion"`
-	// The category of the db instance.
+	// (String) The category of the db instance.
 	DbInstanceCategory pulumi.StringInput `pulumi:"dbInstanceCategory"`
-	// For example, instances can be grouped according to Cpu core count.
+	// (String) For example, instances can be grouped according to Cpu core count.
 	DbInstanceCpu pulumi.StringInput `pulumi:"dbInstanceCpu"`
 	// According to the practical example or notes.
 	DbInstanceDescription pulumi.StringInput `pulumi:"dbInstanceDescription"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// IP ADDRESS whitelist for the instance group list.
+	// IP ADDRESS whitelist for the instance group list. See `dbInstanceIpArray` below.
 	DbInstanceIpArrays GetDbInstancesInstanceDbInstanceIpArrayArrayInput `pulumi:"dbInstanceIpArrays"`
-	// Instance memory, which is measured in MB.
+	// (String) Instance memory, which is measured in MB.
 	DbInstanceMemory pulumi.StringInput `pulumi:"dbInstanceMemory"`
-	// The network type of the db instance.
+	// (String) The network type of the db instance.
 	DbInstanceNetworkType pulumi.StringInput `pulumi:"dbInstanceNetworkType"`
-	// Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
+	// (String) Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
 	DbInstanceStorageType pulumi.StringInput `pulumi:"dbInstanceStorageType"`
-	// The type of the db instance.
+	// (String) The type of the db instance.
 	DbInstanceType pulumi.StringInput `pulumi:"dbInstanceType"`
-	// The class of the db node.
+	// (String) The class of the db node.
 	DbNodeClass pulumi.StringInput `pulumi:"dbNodeClass"`
-	// The count of the db node.
+	// (String) The count of the db node.
 	DbNodeCount pulumi.StringInput `pulumi:"dbNodeCount"`
-	// Instance storage space, which is measured in GB.
+	// (String) Instance storage space, which is measured in GB.
 	DbNodeStorage pulumi.StringInput `pulumi:"dbNodeStorage"`
-	// Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
+	// (String) Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
 	DbVersion pulumi.StringInput `pulumi:"dbVersion"`
-	// The instance after it expires time for subscription instance.
+	// (String) The instance after it expires time for subscription instance.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The expire status of the db instance.
+	// (String) The expire status of the db instance.
 	Expired pulumi.StringInput `pulumi:"expired"`
-	// The ID of the Db Instance.
+	// (String) The ID of the Db Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The latest kernel image version.
+	// (String) The latest kernel image version.
 	LatestMinorVersion pulumi.StringInput `pulumi:"latestMinorVersion"`
-	// Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
+	// (String) Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// An instance is locked the reason.
+	// (String) An instance is locked the reason.
 	LockReason pulumi.StringInput `pulumi:"lockReason"`
-	// Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
+	// (String) Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
 	MaintainTime pulumi.StringInput `pulumi:"maintainTime"`
-	// The master instance ID of the db instance.
+	// (String) The master instance ID of the db instance.
 	MasterDbInstanceId pulumi.StringInput `pulumi:"masterDbInstanceId"`
-	// The paymen type of the resource.
+	// (String) The paymen type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Application Port.
+	// (Int) Application Port.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The public connection string ID of the resource.
+	// (String) The public connection string ID of the resource.
 	PublicConnectionString pulumi.StringInput `pulumi:"publicConnectionString"`
-	// The public port ID of the resource.
+	// (Int) The public port ID of the resource.
 	PublicPort pulumi.IntInput `pulumi:"publicPort"`
-	// The array of the readonly db instances.
+	// (List) The array of the readonly db instances.
 	ReadOnlyDbInstanceIds pulumi.StringArrayInput `pulumi:"readOnlyDbInstanceIds"`
-	// Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+	// Instance status. Value range: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`. Valid values: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The vpc id of the db instance.
+	// (String) The vpc id of the db instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID of the resource.
+	// (String) The zone ID of the resource.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -328,27 +328,27 @@ func (o GetDbInstancesInstanceOutput) ToGetDbInstancesInstanceOutputWithContext(
 	return o
 }
 
-// Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
+// (String) Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
 func (o GetDbInstancesInstanceOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
+// (String) Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
 func (o GetDbInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The current kernel image version.
+// (String) The current kernel image version.
 func (o GetDbInstancesInstanceOutput) CurrentMinorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.CurrentMinorVersion }).(pulumi.StringOutput)
 }
 
-// The category of the db instance.
+// (String) The category of the db instance.
 func (o GetDbInstancesInstanceOutput) DbInstanceCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceCategory }).(pulumi.StringOutput)
 }
 
-// For example, instances can be grouped according to Cpu core count.
+// (String) For example, instances can be grouped according to Cpu core count.
 func (o GetDbInstancesInstanceOutput) DbInstanceCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceCpu }).(pulumi.StringOutput)
 }
@@ -358,137 +358,137 @@ func (o GetDbInstancesInstanceOutput) DbInstanceDescription() pulumi.StringOutpu
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetDbInstancesInstanceOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// IP ADDRESS whitelist for the instance group list.
+// IP ADDRESS whitelist for the instance group list. See `dbInstanceIpArray` below.
 func (o GetDbInstancesInstanceOutput) DbInstanceIpArrays() GetDbInstancesInstanceDbInstanceIpArrayArrayOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) []GetDbInstancesInstanceDbInstanceIpArray { return v.DbInstanceIpArrays }).(GetDbInstancesInstanceDbInstanceIpArrayArrayOutput)
 }
 
-// Instance memory, which is measured in MB.
+// (String) Instance memory, which is measured in MB.
 func (o GetDbInstancesInstanceOutput) DbInstanceMemory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceMemory }).(pulumi.StringOutput)
 }
 
-// The network type of the db instance.
+// (String) The network type of the db instance.
 func (o GetDbInstancesInstanceOutput) DbInstanceNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceNetworkType }).(pulumi.StringOutput)
 }
 
-// Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
+// (String) Disk storage type. Valid values: `cloudEssd`, `cloudSsd`.
 func (o GetDbInstancesInstanceOutput) DbInstanceStorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceStorageType }).(pulumi.StringOutput)
 }
 
-// The type of the db instance.
+// (String) The type of the db instance.
 func (o GetDbInstancesInstanceOutput) DbInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbInstanceType }).(pulumi.StringOutput)
 }
 
-// The class of the db node.
+// (String) The class of the db node.
 func (o GetDbInstancesInstanceOutput) DbNodeClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbNodeClass }).(pulumi.StringOutput)
 }
 
-// The count of the db node.
+// (String) The count of the db node.
 func (o GetDbInstancesInstanceOutput) DbNodeCount() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbNodeCount }).(pulumi.StringOutput)
 }
 
-// Instance storage space, which is measured in GB.
+// (String) Instance storage space, which is measured in GB.
 func (o GetDbInstancesInstanceOutput) DbNodeStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbNodeStorage }).(pulumi.StringOutput)
 }
 
-// Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
+// (String) Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
 func (o GetDbInstancesInstanceOutput) DbVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.DbVersion }).(pulumi.StringOutput)
 }
 
-// The instance after it expires time for subscription instance.
+// (String) The instance after it expires time for subscription instance.
 func (o GetDbInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The expire status of the db instance.
+// (String) The expire status of the db instance.
 func (o GetDbInstancesInstanceOutput) Expired() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.Expired }).(pulumi.StringOutput)
 }
 
-// The ID of the Db Instance.
+// (String) The ID of the Db Instance.
 func (o GetDbInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The latest kernel image version.
+// (String) The latest kernel image version.
 func (o GetDbInstancesInstanceOutput) LatestMinorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.LatestMinorVersion }).(pulumi.StringOutput)
 }
 
-// Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
+// (String) Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
 func (o GetDbInstancesInstanceOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// An instance is locked the reason.
+// (String) An instance is locked the reason.
 func (o GetDbInstancesInstanceOutput) LockReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.LockReason }).(pulumi.StringOutput)
 }
 
-// Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
+// (String) Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
 func (o GetDbInstancesInstanceOutput) MaintainTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.MaintainTime }).(pulumi.StringOutput)
 }
 
-// The master instance ID of the db instance.
+// (String) The master instance ID of the db instance.
 func (o GetDbInstancesInstanceOutput) MasterDbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.MasterDbInstanceId }).(pulumi.StringOutput)
 }
 
-// The paymen type of the resource.
+// (String) The paymen type of the resource.
 func (o GetDbInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Application Port.
+// (Int) Application Port.
 func (o GetDbInstancesInstanceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The public connection string ID of the resource.
+// (String) The public connection string ID of the resource.
 func (o GetDbInstancesInstanceOutput) PublicConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.PublicConnectionString }).(pulumi.StringOutput)
 }
 
-// The public port ID of the resource.
+// (Int) The public port ID of the resource.
 func (o GetDbInstancesInstanceOutput) PublicPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) int { return v.PublicPort }).(pulumi.IntOutput)
 }
 
-// The array of the readonly db instances.
+// (List) The array of the readonly db instances.
 func (o GetDbInstancesInstanceOutput) ReadOnlyDbInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) []string { return v.ReadOnlyDbInstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+// Instance status. Value range: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`. Valid values: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
 func (o GetDbInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The vpc id of the db instance.
+// (String) The vpc id of the db instance.
 func (o GetDbInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetDbInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID of the resource.
+// (String) The zone ID of the resource.
 func (o GetDbInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }

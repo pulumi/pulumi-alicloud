@@ -13,9 +13,9 @@ import (
 
 // Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
 //
-// For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+// For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
 //
-// > **NOTE:** Available in v1.111.0+
+// > **NOTE:** Available since v1.111.0+
 //
 // > **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
 //
@@ -67,7 +67,7 @@ type GetServiceResult struct {
 	Enable *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
@@ -112,7 +112,7 @@ func (o GetServiceResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
+// (String) The current service enable status.
 func (o GetServiceResultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }

@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetAlertContactGroupsGroupResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string AlertContactGroupId;
         /// <summary>
@@ -22,15 +22,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string AlertContactGroupName;
         /// <summary>
-        /// contact ids.
+        /// (List) contact ids.
         /// </summary>
         public readonly ImmutableArray<string> ContactIds;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the Alert Contact Group.
+        /// (String) The ID of the Alert Contact Group.
         /// </summary>
         public readonly string Id;
 

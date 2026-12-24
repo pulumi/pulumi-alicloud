@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetAlertsAlertConfigurationSinkEventStoreResult
     {
         /// <summary>
-        /// Open.
+        /// (Bool) Open.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// SLS service endpoint.
+        /// (String) SLS service endpoint.
         /// </summary>
         public readonly string Endpoint;
         /// <summary>
-        /// Event Library Name.
+        /// (String) Event Library Name.
         /// </summary>
         public readonly string EventStore;
         /// <summary>
-        /// Project Name.
+        /// (String) Project Name.
         /// </summary>
         public readonly string Project;
         /// <summary>
-        /// Roles used to write alarm data to the event Library.
+        /// (String) Roles used to write alarm data to the event Library.
         /// </summary>
         public readonly string RoleArn;
 

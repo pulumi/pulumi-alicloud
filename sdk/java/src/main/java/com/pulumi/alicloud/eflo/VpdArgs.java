@@ -34,14 +34,18 @@ public final class VpdArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * The Resource group ID.
+     * 
+     * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * @return The Resource group ID.
+     * 
+     * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -143,7 +147,9 @@ public final class VpdArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The Resource group ID.
+         * 
+         * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 
@@ -154,7 +160,9 @@ public final class VpdArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+         * @param resourceGroupId The Resource group ID.
+         * 
+         * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
          * 
          * @return builder
          * 

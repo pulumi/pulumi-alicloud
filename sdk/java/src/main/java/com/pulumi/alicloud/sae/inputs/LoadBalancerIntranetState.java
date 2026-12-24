@@ -33,14 +33,14 @@ public final class LoadBalancerIntranetState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Use designated private network SLBs that have been purchased to support non-shared instances.
+     * (String) Use designated private network SLBs that have been purchased to support non-shared instances.
      * 
      */
     @Import(name="intranetIp")
     private @Nullable Output<String> intranetIp;
 
     /**
-     * @return Use designated private network SLBs that have been purchased to support non-shared instances.
+     * @return (String) Use designated private network SLBs that have been purchased to support non-shared instances.
      * 
      */
     public Optional<Output<String>> intranetIp() {
@@ -126,7 +126,7 @@ public final class LoadBalancerIntranetState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param intranetIp Use designated private network SLBs that have been purchased to support non-shared instances.
+         * @param intranetIp (String) Use designated private network SLBs that have been purchased to support non-shared instances.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class LoadBalancerIntranetState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param intranetIp Use designated private network SLBs that have been purchased to support non-shared instances.
+         * @param intranetIp (String) Use designated private network SLBs that have been purchased to support non-shared instances.
          * 
          * @return builder
          * 

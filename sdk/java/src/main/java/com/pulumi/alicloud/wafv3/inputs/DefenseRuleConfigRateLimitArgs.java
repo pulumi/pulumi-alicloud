@@ -19,7 +19,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
     /**
      * The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-     * Valid values: 1 to 1800 seconds.
+     * Valid values: `1` to `1800` seconds.
      * 
      */
     @Import(name="interval")
@@ -27,7 +27,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
     /**
      * @return The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-     * Valid values: 1 to 1800 seconds.
+     * Valid values: `1` to `1800` seconds.
      * 
      */
     public Optional<Output<Integer>> interval() {
@@ -106,7 +106,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
     /**
      * The period of time during which you want the specified action to be valid. Unit: seconds.
-     * Valid values: 60 to 86400.
+     * Valid values: `60` to `86400`.
      * 
      */
     @Import(name="ttl")
@@ -114,7 +114,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
     /**
      * @return The period of time during which you want the specified action to be valid. Unit: seconds.
-     * Valid values: 60 to 86400.
+     * Valid values: `60` to `86400`.
      * 
      */
     public Optional<Output<Integer>> ttl() {
@@ -152,7 +152,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
         /**
          * @param interval The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-         * Valid values: 1 to 1800 seconds.
+         * Valid values: `1` to `1800` seconds.
          * 
          * @return builder
          * 
@@ -164,7 +164,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
         /**
          * @param interval The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-         * Valid values: 1 to 1800 seconds.
+         * Valid values: `1` to `1800` seconds.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
         /**
          * @param ttl The period of time during which you want the specified action to be valid. Unit: seconds.
-         * Valid values: 60 to 86400.
+         * Valid values: `60` to `86400`.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class DefenseRuleConfigRateLimitArgs extends com.pulumi.resources.R
 
         /**
          * @param ttl The period of time during which you want the specified action to be valid. Unit: seconds.
-         * Valid values: 60 to 86400.
+         * Valid values: `60` to `86400`.
          * 
          * @return builder
          * 

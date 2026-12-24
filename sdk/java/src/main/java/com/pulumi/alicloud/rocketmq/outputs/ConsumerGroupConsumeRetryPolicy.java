@@ -23,7 +23,7 @@ public final class ConsumerGroupConsumeRetryPolicy {
      */
     private @Nullable Integer maxRetryTimes;
     /**
-     * @return Consume retry policy.
+     * @return Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
      * 
      */
     private @Nullable String retryPolicy;
@@ -44,7 +44,7 @@ public final class ConsumerGroupConsumeRetryPolicy {
         return Optional.ofNullable(this.maxRetryTimes);
     }
     /**
-     * @return Consume retry policy.
+     * @return Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
      * 
      */
     public Optional<String> retryPolicy() {

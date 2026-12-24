@@ -147,42 +147,42 @@ public class TrafficMarkingPolicy extends com.pulumi.resources.CustomResource {
         return this.markingDscp;
     }
     /**
-     * Priority
+     * The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
      * 
      */
     @Export(name="priority", refs={Integer.class}, tree="[0]")
     private Output<Integer> priority;
 
     /**
-     * @return Priority
+     * @return The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
      * 
      */
     public Output<Integer> priority() {
         return this.priority;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="trafficMarkingPolicyId", refs={String.class}, tree="[0]")
     private Output<String> trafficMarkingPolicyId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> trafficMarkingPolicyId() {

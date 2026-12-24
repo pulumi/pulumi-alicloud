@@ -6,6 +6,7 @@ package com.pulumi.alicloud.nas;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.nas.FileSystemArgs;
 import com.pulumi.alicloud.nas.inputs.FileSystemState;
+import com.pulumi.alicloud.nas.outputs.FileSystemAutoUpgradeConfig;
 import com.pulumi.alicloud.nas.outputs.FileSystemNfsAcl;
 import com.pulumi.alicloud.nas.outputs.FileSystemOptions;
 import com.pulumi.alicloud.nas.outputs.FileSystemRecycleBin;
@@ -142,6 +143,20 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:nas/fileSystem:FileSystem")
 public class FileSystem extends com.pulumi.resources.CustomResource {
     /**
+     * The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+     * 
+     */
+    @Export(name="autoUpgradeConfig", refs={FileSystemAutoUpgradeConfig.class}, tree="[0]")
+    private Output<FileSystemAutoUpgradeConfig> autoUpgradeConfig;
+
+    /**
+     * @return The automatic capacity expansion configuration. Only cpfsse file systems support this feature. See `autoUpgradeConfig` below.
+     * 
+     */
+    public Output<FileSystemAutoUpgradeConfig> autoUpgradeConfig() {
+        return this.autoUpgradeConfig;
+    }
+    /**
      * File system capacity.
      * 
      * Unit: GiB, required and valid when FileSystemType = extreme or cpfs.
@@ -172,14 +187,14 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return this.capacity;
     }
     /**
-     * CreateTime
+     * (String) CreateTime
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     public Output<String> createTime() {
@@ -190,8 +205,10 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
      * 
      * Restrictions:
      * - 2~128 English or Chinese characters in length.
-     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and &#39;https&#39;.
+     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and `https`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
+     * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
@@ -202,8 +219,10 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
      * 
      * Restrictions:
      * - 2~128 English or Chinese characters in length.
-     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and &#39;https&#39;.
+     * - Must start with upper and lower case letters or Chinese, and cannot start with &#39;http://&#39; and `https`.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
+     * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `description` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
      * 
      */
     public Output<Optional<String>> description() {
@@ -350,7 +369,7 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return this.options;
     }
     /**
-     * File transfer protocol type.
+     * File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
      * - When FileSystemType = standard, the values are NFS and SMB.
      * - When FileSystemType = extreme, the value is NFS.
      * - When FileSystemType = cpfs, the value is cpfs.
@@ -360,7 +379,7 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
     private Output<String> protocolType;
 
     /**
-     * @return File transfer protocol type.
+     * @return File transfer protocol type. Valid values: `NFS`, `SMB`, `cpfs`.
      * - When FileSystemType = standard, the values are NFS and SMB.
      * - When FileSystemType = extreme, the value is NFS.
      * - When FileSystemType = cpfs, the value is cpfs.
@@ -384,14 +403,14 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return this.recycleBin;
     }
     /**
-     * Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+     * Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
      * 
      */
     @Export(name="redundancyType", refs={String.class}, tree="[0]")
     private Output<String> redundancyType;
 
     /**
-     * @return Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: LRS.
+     * @return Storage redundancy type. Only effective for General CPFS. Options: Locally Redundant Storage (LRS), Zone-Redundant Storage (ZRS). Default value: `LRS`. Valid values: `LRS`, `ZRS`.
      * 
      */
     public Output<String> redundancyType() {
@@ -412,14 +431,14 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.redundancyVswitchIds);
     }
     /**
-     * RegionId
+     * (String) RegionId
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return RegionId
+     * @return (String) RegionId
      * 
      */
     public Output<String> regionId() {
@@ -428,12 +447,16 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
     /**
      * The ID of the resource group.
      * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
+     * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
      * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** For `standard` file system types, the NAS server writes `resourceGroupId` asynchronously after the file system is created. The Provider waits for this field to be persisted before the first read so that the value is correctly populated in state.
      * 
      */
     public Output<String> resourceGroupId() {
@@ -476,21 +499,21 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.snapshotId);
     }
     /**
-     * File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+     * (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
+     * @return (String) File system status. Includes:(such as creating a mount point) can only be performed when the file system is in the Running state.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The storage type.
+     * The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
      * - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
      * - When FileSystemType = extreme, the value is standard or advance.
      * - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).
@@ -501,7 +524,7 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
     private Output<String> storageType;
 
     /**
-     * @return The storage type.
+     * @return The storage type. Valid values: `Performance`, `Capacity`, `standard`, `advance`, `advance100`, `advance200`, `Premium`, `Agentic`.
      * - When FileSystemType = standard, the values are Performance, Capacity, Premium, and Agentic.
      * - When FileSystemType = extreme, the value is standard or advance.
      * - When FileSystemType = cpfs, the values are advance_100(100MB/s/TiB baseline) and advance_200(200MB/s/TiB baseline).

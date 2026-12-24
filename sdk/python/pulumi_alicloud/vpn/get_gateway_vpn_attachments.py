@@ -60,7 +60,7 @@ class GetGatewayVpnAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetGatewayVpnAttachmentsAttachmentResult']:
         """
-        A list of Vpn Attachment Entries. Each element contains the following attributes:
+        A list of Vpn Attachment Entries.
         """
         return pulumi.get(self, "attachments")
 
@@ -76,7 +76,7 @@ class GetGatewayVpnAttachmentsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpn Attachment IDs.
+        (List) A list of Vpn Attachment IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -89,7 +89,7 @@ class GetGatewayVpnAttachmentsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Vpn Attachments.
+        (List) A list of name of Vpn Attachments.
         """
         return pulumi.get(self, "names")
 
@@ -112,7 +112,7 @@ class GetGatewayVpnAttachmentsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The negotiation status of Tunnel. - **ike_sa_not_established**: Phase 1 negotiations failed.- **ike_sa_established**: Phase 1 negotiations succeeded.- **ipsec_sa_not_established**: Phase 2 negotiations failed.- **ipsec_sa_established**: Phase 2 negotiations succeeded.
+        (String) The negotiation status of Tunnel. - `ike_sa_not_established`: Phase 1 negotiations failed.- `ike_sa_established`: Phase 1 negotiations succeeded.- `ipsec_sa_not_established`: Phase 2 negotiations failed.- `ipsec_sa_established`: Phase 2 negotiations succeeded.
         """
         return pulumi.get(self, "status")
 

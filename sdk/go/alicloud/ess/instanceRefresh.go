@@ -155,6 +155,7 @@ import (
 //	}
 //
 // ```
+//
 // ### Deleting `ess.InstanceRefresh` or removing it from your configuration
 //
 // The `ess.InstanceRefresh` resource allows you to manage  `status = "RollbackInProgress"`  instance refresh, but Terraform cannot destroy it.

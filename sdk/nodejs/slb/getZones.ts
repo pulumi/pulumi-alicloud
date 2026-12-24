@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
  *
- * > **NOTE:** Available in v1.73.0+.
+ * > **NOTE:** Available since v1.73.0+.
  *
  * ## Example Usage
  *
@@ -41,18 +41,15 @@ export function getZones(args?: GetZonesArgs, opts?: pulumi.InvokeOptions): Prom
  */
 export interface GetZonesArgs {
     /**
-     * Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
+     * Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
      */
     availableSlbAddressIpVersion?: string;
     /**
-     * Filter the results by a slb instance network type. Valid values:
-     * * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-     * * classic_internet: a public-facing SLB instance.
-     * * classic_intranet: an internal SLB instance that is deployed in a classic network.
+     * Filter the results by a slb instance network type. Supported values:
      */
     availableSlbAddressType?: string;
     /**
-     * Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+     * Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
      *
      * @deprecated The parameter enableDetails has been deprecated from version v1.154.0+
      */
@@ -86,27 +83,27 @@ export interface GetZonesResult {
      */
     readonly id: string;
     /**
-     * A list of primary zone IDs.
+     * (List) A list of primary zone IDs.
      */
     readonly ids: string[];
     /**
-     * (Available in 1.157.0+) The primary zone.
+     * (String, Available in 1.157.0+) The primary zone.
      */
     readonly masterZoneId?: string;
     readonly outputFile?: string;
     /**
-     * (Available in 1.157.0+) The secondary zone.
+     * (String, Available in 1.157.0+) The secondary zone.
      */
     readonly slaveZoneId?: string;
     /**
-     * A list of availability zones. Each element contains the following attributes:
+     * A list of availability zones.
      */
     readonly zones: outputs.slb.GetZonesZone[];
 }
 /**
  * This data source provides availability zones for SLB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
  *
- * > **NOTE:** Available in v1.73.0+.
+ * > **NOTE:** Available since v1.73.0+.
  *
  * ## Example Usage
  *
@@ -138,18 +135,15 @@ export function getZonesOutput(args?: GetZonesOutputArgs, opts?: pulumi.InvokeOu
  */
 export interface GetZonesOutputArgs {
     /**
-     * Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
+     * Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
      */
     availableSlbAddressIpVersion?: pulumi.Input<string | undefined>;
     /**
-     * Filter the results by a slb instance network type. Valid values:
-     * * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-     * * classic_internet: a public-facing SLB instance.
-     * * classic_intranet: an internal SLB instance that is deployed in a classic network.
+     * Filter the results by a slb instance network type. Supported values:
      */
     availableSlbAddressType?: pulumi.Input<string | undefined>;
     /**
-     * Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+     * Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
      *
      * @deprecated The parameter enableDetails has been deprecated from version v1.154.0+
      */

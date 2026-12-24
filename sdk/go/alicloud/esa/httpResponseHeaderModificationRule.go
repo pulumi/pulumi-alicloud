@@ -113,7 +113,7 @@ import (
 type HttpResponseHeaderModificationRule struct {
 	pulumi.CustomResourceState
 
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Modify response headers, supporting add, delete, and modify operations. See `responseHeaderModification` below.
 	ResponseHeaderModifications HttpResponseHeaderModificationRuleResponseHeaderModificationArrayOutput `pulumi:"responseHeaderModifications"`
@@ -129,7 +129,7 @@ type HttpResponseHeaderModificationRule struct {
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
 	// The site ID.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 }
 
@@ -169,7 +169,7 @@ func GetHttpResponseHeaderModificationRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HttpResponseHeaderModificationRule resources.
 type httpResponseHeaderModificationRuleState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// Modify response headers, supporting add, delete, and modify operations. See `responseHeaderModification` below.
 	ResponseHeaderModifications []HttpResponseHeaderModificationRuleResponseHeaderModification `pulumi:"responseHeaderModifications"`
@@ -185,12 +185,12 @@ type httpResponseHeaderModificationRuleState struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
 type HttpResponseHeaderModificationRuleState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// Modify response headers, supporting add, delete, and modify operations. See `responseHeaderModification` below.
 	ResponseHeaderModifications HttpResponseHeaderModificationRuleResponseHeaderModificationArrayInput
@@ -206,7 +206,7 @@ type HttpResponseHeaderModificationRuleState struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -235,7 +235,7 @@ type httpResponseHeaderModificationRuleArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// The site ID.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 }
 
@@ -255,7 +255,7 @@ type HttpResponseHeaderModificationRuleArgs struct {
 	Sequence pulumi.IntPtrInput
 	// The site ID.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 }
 
@@ -346,7 +346,7 @@ func (o HttpResponseHeaderModificationRuleOutput) ToHttpResponseHeaderModificati
 	return o
 }
 
-// Config Id
+// (Int) Config Id
 func (o HttpResponseHeaderModificationRuleOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *HttpResponseHeaderModificationRule) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -385,7 +385,7 @@ func (o HttpResponseHeaderModificationRuleOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HttpResponseHeaderModificationRule) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o HttpResponseHeaderModificationRuleOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *HttpResponseHeaderModificationRule) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }

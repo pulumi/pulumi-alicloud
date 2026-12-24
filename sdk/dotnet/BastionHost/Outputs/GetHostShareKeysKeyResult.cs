@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetHostShareKeysKeyResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string HostShareKeyId;
         /// <summary>
-        /// The name of the host shared key.
+        /// (String) The name of the host shared key.
         /// </summary>
         public readonly string HostShareKeyName;
         /// <summary>
-        /// The ID of the Host Share Key.
+        /// (String) The ID of the Host Share Key.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The fingerprint of the private key.
+        /// (String) The fingerprint of the private key.
         /// </summary>
         public readonly string PrivateKeyFingerPrint;
 

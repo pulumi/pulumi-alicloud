@@ -5,6 +5,16 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { ExternalApplicationArgs, ExternalApplicationState } from "./externalApplication";
+export type ExternalApplication = import("./externalApplication").ExternalApplication;
+export const ExternalApplication: typeof import("./externalApplication").ExternalApplication = null as any;
+utilities.lazyLoad(exports, ["ExternalApplication"], () => require("./externalApplication"));
+
+export { GetDefaultDomainResult } from "./getDefaultDomain";
+export const getDefaultDomain: typeof import("./getDefaultDomain").getDefaultDomain = null as any;
+export const getDefaultDomainOutput: typeof import("./getDefaultDomain").getDefaultDomainOutput = null as any;
+utilities.lazyLoad(exports, ["getDefaultDomain","getDefaultDomainOutput"], () => require("./getDefaultDomain"));
+
 export { GetOidcProvidersArgs, GetOidcProvidersResult, GetOidcProvidersOutputArgs } from "./getOidcProviders";
 export const getOidcProviders: typeof import("./getOidcProviders").getOidcProviders = null as any;
 export const getOidcProvidersOutput: typeof import("./getOidcProviders").getOidcProvidersOutput = null as any;
@@ -15,16 +25,27 @@ export type OidcProvider = import("./oidcProvider").OidcProvider;
 export const OidcProvider: typeof import("./oidcProvider").OidcProvider = null as any;
 utilities.lazyLoad(exports, ["OidcProvider"], () => require("./oidcProvider"));
 
+export { UserArgs, UserState } from "./user";
+export type User = import("./user").User;
+export const User: typeof import("./user").User = null as any;
+utilities.lazyLoad(exports, ["User"], () => require("./user"));
+
 
 const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "alicloud:ims/externalApplication:ExternalApplication":
+                return new ExternalApplication(name, <any>undefined, { urn })
             case "alicloud:ims/oidcProvider:OidcProvider":
                 return new OidcProvider(name, <any>undefined, { urn })
+            case "alicloud:ims/user:User":
+                return new User(name, <any>undefined, { urn })
             default:
                 throw new Error(`unknown resource type ${type}`);
         }
     },
 };
+pulumi.runtime.registerResourceModule("alicloud", "ims/externalApplication", _module)
 pulumi.runtime.registerResourceModule("alicloud", "ims/oidcProvider", _module)
+pulumi.runtime.registerResourceModule("alicloud", "ims/user", _module)

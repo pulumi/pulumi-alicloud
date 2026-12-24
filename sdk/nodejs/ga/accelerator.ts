@@ -90,7 +90,9 @@ export class Accelerator extends pulumi.CustomResource {
      */
     declare public readonly autoUseCoupon: pulumi.Output<boolean | undefined>;
     /**
-     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+     *
+     * > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
      */
     declare public readonly bandwidth: pulumi.Output<number>;
     /**
@@ -100,7 +102,9 @@ export class Accelerator extends pulumi.CustomResource {
      */
     declare public readonly bandwidthBillingType: pulumi.Output<string>;
     /**
-     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+     *
+     * > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      */
     declare public readonly crossBorderMode: pulumi.Output<string>;
     /**
@@ -132,7 +136,9 @@ export class Accelerator extends pulumi.CustomResource {
      */
     declare public readonly pricingCycle: pulumi.Output<string | undefined>;
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     *
+     * > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      */
     declare public readonly promotionOptionNo: pulumi.Output<string | undefined>;
     /**
@@ -143,7 +149,9 @@ export class Accelerator extends pulumi.CustomResource {
      */
     declare public readonly renewalStatus: pulumi.Output<string>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
@@ -151,7 +159,7 @@ export class Accelerator extends pulumi.CustomResource {
      */
     declare public readonly spec: pulumi.Output<string | undefined>;
     /**
-     * The status of the GA instance.
+     * (String) The status of the GA instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -233,7 +241,9 @@ export interface AcceleratorState {
      */
     autoUseCoupon?: pulumi.Input<boolean | undefined>;
     /**
-     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+     *
+     * > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -243,7 +253,9 @@ export interface AcceleratorState {
      */
     bandwidthBillingType?: pulumi.Input<string | undefined>;
     /**
-     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+     *
+     * > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      */
     crossBorderMode?: pulumi.Input<string | undefined>;
     /**
@@ -275,7 +287,9 @@ export interface AcceleratorState {
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     *
+     * > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      */
     promotionOptionNo?: pulumi.Input<string | undefined>;
     /**
@@ -286,7 +300,9 @@ export interface AcceleratorState {
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -294,7 +310,7 @@ export interface AcceleratorState {
      */
     spec?: pulumi.Input<string | undefined>;
     /**
-     * The status of the GA instance.
+     * (String) The status of the GA instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -320,7 +336,9 @@ export interface AcceleratorArgs {
      */
     autoUseCoupon?: pulumi.Input<boolean | undefined>;
     /**
-     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`. **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
+     * The bandwidth of the GA instance. Unit: Mbps. Valid values: `200` to `5000`.
+     *
+     * > **NOTE:** This parameter is required only when `accessMode` in `ipSetConfig` is set to `Anycast`.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
@@ -330,7 +348,9 @@ export interface AcceleratorArgs {
      */
     bandwidthBillingType?: pulumi.Input<string | undefined>;
     /**
-     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`. **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
+     * The type of cross-border acceleration. Default value: `bgpPro`. Valid values: `bgpPro`, `private`.
+     *
+     * > **NOTE:** `crossBorderMode` is valid only when `crossBorderStatus` is set to `true`.
      */
     crossBorderMode?: pulumi.Input<string | undefined>;
     /**
@@ -362,7 +382,9 @@ export interface AcceleratorArgs {
      */
     pricingCycle?: pulumi.Input<string | undefined>;
     /**
-     * The code of the coupon. **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
+     * The code of the coupon.
+     *
+     * > **NOTE:** The `promotionOptionNo` takes effect only for accounts registered on the international site (alibabacloud.com).
      */
     promotionOptionNo?: pulumi.Input<string | undefined>;
     /**
@@ -373,7 +395,9 @@ export interface AcceleratorArgs {
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**

@@ -128,7 +128,7 @@ public class UserPolicyAttachment extends com.pulumi.resources.CustomResource {
         return this.policyName;
     }
     /**
-     * Permission policy type.
+     * Permission policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -137,7 +137,7 @@ public class UserPolicyAttachment extends com.pulumi.resources.CustomResource {
     private Output<String> policyType;
 
     /**
-     * @return Permission policy type.
+     * @return Permission policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 

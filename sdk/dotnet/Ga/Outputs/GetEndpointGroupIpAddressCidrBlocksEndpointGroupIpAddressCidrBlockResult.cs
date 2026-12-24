@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointGroupRegion;
         /// <summary>
-        /// The CIDR blocks.
+        /// (List) The CIDR blocks.
         /// </summary>
         public readonly ImmutableArray<string> IpAddressCidrBlocks;
         /// <summary>
-        /// The status of the list of endpoint group ip address cidr blocks.
+        /// (String) The status of the list of endpoint group ip address cidr blocks.
         /// </summary>
         public readonly string Status;
 

@@ -15,22 +15,22 @@ import java.util.Objects;
 @CustomType
 public final class GetForwardingRulesForwardingRule {
     /**
-     * @return Forwarding Policy ID.
+     * @return (String) Forwarding Policy ID.
      * 
      */
     private String forwardingRuleId;
     /**
-     * @return Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+     * @return (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
      * 
      */
     private String forwardingRuleName;
     /**
-     * @return Forwarding Policy Status.
+     * @return (String) Forwarding Policy Status.
      * 
      */
     private String forwardingRuleStatus;
     /**
-     * @return The resource ID in terraform of Forwarding Rule.
+     * @return (String) The resource ID in terraform of Forwarding Rule.
      * 
      */
     private String id;
@@ -40,7 +40,7 @@ public final class GetForwardingRulesForwardingRule {
      */
     private String listenerId;
     /**
-     * @return Forwarding policy priority.
+     * @return (Int) Forwarding policy priority.
      * 
      */
     private Integer priority;
@@ -57,28 +57,28 @@ public final class GetForwardingRulesForwardingRule {
 
     private GetForwardingRulesForwardingRule() {}
     /**
-     * @return Forwarding Policy ID.
+     * @return (String) Forwarding Policy ID.
      * 
      */
     public String forwardingRuleId() {
         return this.forwardingRuleId;
     }
     /**
-     * @return Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+     * @return (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
      * 
      */
     public String forwardingRuleName() {
         return this.forwardingRuleName;
     }
     /**
-     * @return Forwarding Policy Status.
+     * @return (String) Forwarding Policy Status.
      * 
      */
     public String forwardingRuleStatus() {
         return this.forwardingRuleStatus;
     }
     /**
-     * @return The resource ID in terraform of Forwarding Rule.
+     * @return (String) The resource ID in terraform of Forwarding Rule.
      * 
      */
     public String id() {
@@ -92,7 +92,7 @@ public final class GetForwardingRulesForwardingRule {
         return this.listenerId;
     }
     /**
-     * @return Forwarding policy priority.
+     * @return (Int) Forwarding policy priority.
      * 
      */
     public Integer priority() {

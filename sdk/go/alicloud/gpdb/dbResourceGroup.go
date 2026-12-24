@@ -124,7 +124,7 @@ type DbResourceGroup struct {
 
 	// The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
-	// Resource group configuration.
+	// The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
 	ResourceGroupConfig pulumi.StringOutput `pulumi:"resourceGroupConfig"`
 	// Resource group name.
 	ResourceGroupName pulumi.StringOutput `pulumi:"resourceGroupName"`
@@ -173,7 +173,7 @@ func GetDbResourceGroup(ctx *pulumi.Context,
 type dbResourceGroupState struct {
 	// The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
-	// Resource group configuration.
+	// The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
 	ResourceGroupConfig *string `pulumi:"resourceGroupConfig"`
 	// Resource group name.
 	ResourceGroupName *string `pulumi:"resourceGroupName"`
@@ -184,7 +184,7 @@ type dbResourceGroupState struct {
 type DbResourceGroupState struct {
 	// The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
 	DbInstanceId pulumi.StringPtrInput
-	// Resource group configuration.
+	// The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
 	ResourceGroupConfig pulumi.StringPtrInput
 	// Resource group name.
 	ResourceGroupName pulumi.StringPtrInput
@@ -205,7 +205,7 @@ func DbResourceGroupExists(ctx *pulumi.Context,
 type dbResourceGroupArgs struct {
 	// The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// Resource group configuration.
+	// The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
 	ResourceGroupConfig string `pulumi:"resourceGroupConfig"`
 	// Resource group name.
 	ResourceGroupName string `pulumi:"resourceGroupName"`
@@ -217,7 +217,7 @@ type dbResourceGroupArgs struct {
 type DbResourceGroupArgs struct {
 	// The instance ID.> You can call the DescribeDBInstances operation to view the instance IDs of all AnalyticDB PostgreSQL instances in the target region.
 	DbInstanceId pulumi.StringInput
-	// Resource group configuration.
+	// The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
 	ResourceGroupConfig pulumi.StringInput
 	// Resource group name.
 	ResourceGroupName pulumi.StringInput
@@ -317,7 +317,7 @@ func (o DbResourceGroupOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbResourceGroup) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// Resource group configuration.
+// The resource group configuration as a required JSON object. Each key is the name of a configuration item and each value is a number: `CpuRateLimit` (CPU limit, unit `%`), `MemoryLimit` (memory limit, unit `%`), `MemorySharedQuota` (shared memory quota, unit `%`, default `80`), `MemorySpillRatio` (memory spill threshold, unit `%`, default `0`) and `Concurrency` (maximum concurrency, default `20`). Provide all five keys in one object, for example `{"CpuRateLimit":10,"MemoryLimit":10,"MemorySharedQuota":80,"MemorySpillRatio":0,"Concurrency":10}`.
 func (o DbResourceGroupOutput) ResourceGroupConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v *DbResourceGroup) pulumi.StringOutput { return v.ResourceGroupConfig }).(pulumi.StringOutput)
 }

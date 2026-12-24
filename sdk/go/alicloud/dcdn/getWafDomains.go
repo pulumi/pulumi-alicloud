@@ -65,7 +65,7 @@ type GetWafDomainsArgs struct {
 
 // A collection of values returned by getWafDomains.
 type GetWafDomainsResult struct {
-	// A list of Dcdn Waf Domains. Each element contains the following attributes:
+	// A list of Dcdn Waf Domains.
 	Domains       []GetWafDomainsDomain `pulumi:"domains"`
 	EnableDetails *bool                 `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
@@ -111,7 +111,7 @@ func (o GetWafDomainsResultOutput) ToGetWafDomainsResultOutputWithContext(ctx co
 	return o
 }
 
-// A list of Dcdn Waf Domains. Each element contains the following attributes:
+// A list of Dcdn Waf Domains.
 func (o GetWafDomainsResultOutput) Domains() GetWafDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetWafDomainsResult) []GetWafDomainsDomain { return v.Domains }).(GetWafDomainsDomainArrayOutput)
 }

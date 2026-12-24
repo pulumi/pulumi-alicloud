@@ -120,11 +120,11 @@ export class MetricRuleBlackList extends pulumi.CustomResource {
     }
 
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      */
     declare public readonly category: pulumi.Output<string>;
     /**
-     * The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -148,7 +148,7 @@ export class MetricRuleBlackList extends pulumi.CustomResource {
      */
     declare public readonly isEnable: pulumi.Output<boolean>;
     /**
-     * The ID of the blacklist policy.
+     * (String) The ID of the blacklist policy.
      */
     declare public /*out*/ readonly metricRuleBlackListId: pulumi.Output<string>;
     /**
@@ -168,11 +168,11 @@ export class MetricRuleBlackList extends pulumi.CustomResource {
      */
     declare public readonly scopeType: pulumi.Output<string>;
     /**
-     * Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+     * Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      */
     declare public readonly scopeValues: pulumi.Output<string[] | undefined>;
     /**
-     * Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+     * (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
 
@@ -242,11 +242,11 @@ export class MetricRuleBlackList extends pulumi.CustomResource {
  */
 export interface MetricRuleBlackListState {
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+     * (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -270,7 +270,7 @@ export interface MetricRuleBlackListState {
      */
     isEnable?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the blacklist policy.
+     * (String) The ID of the blacklist policy.
      */
     metricRuleBlackListId?: pulumi.Input<string | undefined>;
     /**
@@ -290,11 +290,11 @@ export interface MetricRuleBlackListState {
      */
     scopeType?: pulumi.Input<string | undefined>;
     /**
-     * Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+     * Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      */
     scopeValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
+     * (String) Modify the timestamp of the alert blacklist policy.Unit: milliseconds.
      */
     updateTime?: pulumi.Input<string | undefined>;
 }
@@ -304,7 +304,7 @@ export interface MetricRuleBlackListState {
  */
 export interface MetricRuleBlackListArgs {
     /**
-     * Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+     * Cloud service classification. For example, Redis includes `kvstoreStandard`, `kvstoreSharding`, and `kvstoreSplitrw`.
      */
     category: pulumi.Input<string>;
     /**
@@ -344,7 +344,7 @@ export interface MetricRuleBlackListArgs {
      */
     scopeType?: pulumi.Input<string | undefined>;
     /**
-     * Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+     * Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
      */
     scopeValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

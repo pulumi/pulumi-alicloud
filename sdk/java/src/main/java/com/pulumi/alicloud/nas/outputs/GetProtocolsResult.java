@@ -20,7 +20,7 @@ public final class GetProtocolsResult {
     private String id;
     private @Nullable String outputFile;
     /**
-     * @return A list of supported protocol type..
+     * @return (List) A list of supported protocol type..
      * 
      */
     private List<String> protocols;
@@ -39,7 +39,7 @@ public final class GetProtocolsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of supported protocol type..
+     * @return (List) A list of supported protocol type..
      * 
      */
     public List<String> protocols() {

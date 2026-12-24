@@ -332,7 +332,7 @@ public final class CustomArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -342,7 +342,7 @@ public final class CustomArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-     * Valid values: 0 to 1024. Default value: 0.
+     * Valid values: `0` to `1024`. Default value: `0`.
      * 
      * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
      * 
@@ -1143,7 +1143,7 @@ public final class CustomArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param internetMaxBandwidthOut The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-         * Valid values: 0 to 1024. Default value: 0.
+         * Valid values: `0` to `1024`. Default value: `0`.
          * 
          * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
          * 
@@ -1157,7 +1157,7 @@ public final class CustomArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param internetMaxBandwidthOut The maximum outbound public bandwidth for Custom for SQL Server, measured in Mbit/s.
-         * Valid values: 0 to 1024. Default value: 0.
+         * Valid values: `0` to `1024`. Default value: `0`.
          * 
          * &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
          * 

@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0.
  *
  * ## Example Usage
  *
@@ -74,24 +74,24 @@ export interface GetHoneypotNodesResult {
      */
     readonly id: string;
     /**
-     * A list of Honeypot Node IDs.
+     * (List) A list of Honeypot Node IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Honeypot Node names.
+     * (List) A list of Honeypot Node names.
      */
     readonly names: string[];
     /**
-     * Honeypot management node id.
+     * (String) Honeypot management node id.
      */
     readonly nodeId?: string;
     /**
-     * Management node name.
+     * (String) Management node name.
      */
     readonly nodeName?: string;
     /**
-     * A list of Honeypot Node Entries. Each element contains the following attributes:
+     * A list of Honeypot Node Entries.
      */
     readonly nodes: outputs.threatdetection.GetHoneypotNodesNode[];
     readonly outputFile?: string;
@@ -101,7 +101,7 @@ export interface GetHoneypotNodesResult {
 /**
  * This data source provides Threat Detection Honeypot Node available to the user.[What is Honeypot Node](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-createhoneypotnode)
  *
- * > **NOTE:** Available in 1.195.0+
+ * > **NOTE:** Available since v1.195.0.
  *
  * ## Example Usage
  *

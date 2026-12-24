@@ -16,17 +16,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class FirewallVpcFirewallCenLocalVpc {
     /**
-     * @return The connection ID of the network instance.
+     * @return (String) The connection ID of the network instance.
      * 
      */
     private @Nullable String attachmentId;
     /**
-     * @return The connection name of the network instance.
+     * @return (String) The connection name of the network instance.
      * 
      */
     private @Nullable String attachmentName;
     /**
-     * @return The list of network segments protected by the VPC firewall.
+     * @return (List) The list of network segments protected by the VPC firewall.
      * 
      */
     private @Nullable List<String> defendCidrLists;
@@ -36,7 +36,7 @@ public final class FirewallVpcFirewallCenLocalVpc {
      */
     private @Nullable List<FirewallVpcFirewallCenLocalVpcEniList> eniLists;
     /**
-     * @return The ID of the vSwitch specified when the routing mode is manual mode.
+     * @return (String) The ID of the vSwitch specified when the routing mode is manual mode.
      * 
      */
     private @Nullable String manualVswitchId;
@@ -46,42 +46,42 @@ public final class FirewallVpcFirewallCenLocalVpc {
      */
     private String networkInstanceId;
     /**
-     * @return The name of the network instance.
+     * @return (String) The name of the network instance.
      * 
      */
     private @Nullable String networkInstanceName;
     /**
-     * @return The type of the network instance. Value: **VPC * *.
+     * @return (String) The type of the network instance. Value: **VPC**.
      * 
      */
     private @Nullable String networkInstanceType;
     /**
-     * @return The UID of the Alibaba Cloud account to which the VPC belongs.
+     * @return (String) The UID of the Alibaba Cloud account to which the VPC belongs.
      * 
      */
     private @Nullable String ownerId;
     /**
-     * @return The region ID of the VPC.
+     * @return (String) The region ID of the VPC.
      * 
      */
     private @Nullable String regionNo;
     /**
-     * @return Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+     * @return (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
      * 
      */
     private @Nullable String routeMode;
     /**
-     * @return Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+     * @return (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
      * 
      */
     private @Nullable String supportManualMode;
     /**
-     * @return The ID of the CEN-TR instance.
+     * @return (String) The ID of the CEN-TR instance.
      * 
      */
     private @Nullable String transitRouterId;
     /**
-     * @return The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+     * @return (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
      * 
      */
     private @Nullable String transitRouterType;
@@ -91,33 +91,33 @@ public final class FirewallVpcFirewallCenLocalVpc {
      */
     private @Nullable List<FirewallVpcFirewallCenLocalVpcVpcCidrTableList> vpcCidrTableLists;
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return The instance name of the VPC.
+     * @return (String) The instance name of the VPC.
      * 
      */
     private @Nullable String vpcName;
 
     private FirewallVpcFirewallCenLocalVpc() {}
     /**
-     * @return The connection ID of the network instance.
+     * @return (String) The connection ID of the network instance.
      * 
      */
     public Optional<String> attachmentId() {
         return Optional.ofNullable(this.attachmentId);
     }
     /**
-     * @return The connection name of the network instance.
+     * @return (String) The connection name of the network instance.
      * 
      */
     public Optional<String> attachmentName() {
         return Optional.ofNullable(this.attachmentName);
     }
     /**
-     * @return The list of network segments protected by the VPC firewall.
+     * @return (List) The list of network segments protected by the VPC firewall.
      * 
      */
     public List<String> defendCidrLists() {
@@ -131,7 +131,7 @@ public final class FirewallVpcFirewallCenLocalVpc {
         return this.eniLists == null ? List.of() : this.eniLists;
     }
     /**
-     * @return The ID of the vSwitch specified when the routing mode is manual mode.
+     * @return (String) The ID of the vSwitch specified when the routing mode is manual mode.
      * 
      */
     public Optional<String> manualVswitchId() {
@@ -145,56 +145,56 @@ public final class FirewallVpcFirewallCenLocalVpc {
         return this.networkInstanceId;
     }
     /**
-     * @return The name of the network instance.
+     * @return (String) The name of the network instance.
      * 
      */
     public Optional<String> networkInstanceName() {
         return Optional.ofNullable(this.networkInstanceName);
     }
     /**
-     * @return The type of the network instance. Value: **VPC * *.
+     * @return (String) The type of the network instance. Value: **VPC**.
      * 
      */
     public Optional<String> networkInstanceType() {
         return Optional.ofNullable(this.networkInstanceType);
     }
     /**
-     * @return The UID of the Alibaba Cloud account to which the VPC belongs.
+     * @return (String) The UID of the Alibaba Cloud account to which the VPC belongs.
      * 
      */
     public Optional<String> ownerId() {
         return Optional.ofNullable(this.ownerId);
     }
     /**
-     * @return The region ID of the VPC.
+     * @return (String) The region ID of the VPC.
      * 
      */
     public Optional<String> regionNo() {
         return Optional.ofNullable(this.regionNo);
     }
     /**
-     * @return Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+     * @return (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
      * 
      */
     public Optional<String> routeMode() {
         return Optional.ofNullable(this.routeMode);
     }
     /**
-     * @return Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+     * @return (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
      * 
      */
     public Optional<String> supportManualMode() {
         return Optional.ofNullable(this.supportManualMode);
     }
     /**
-     * @return The ID of the CEN-TR instance.
+     * @return (String) The ID of the CEN-TR instance.
      * 
      */
     public Optional<String> transitRouterId() {
         return Optional.ofNullable(this.transitRouterId);
     }
     /**
-     * @return The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+     * @return (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
      * 
      */
     public Optional<String> transitRouterType() {
@@ -208,14 +208,14 @@ public final class FirewallVpcFirewallCenLocalVpc {
         return this.vpcCidrTableLists == null ? List.of() : this.vpcCidrTableLists;
     }
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return The instance name of the VPC.
+     * @return (String) The instance name of the VPC.
      * 
      */
     public Optional<String> vpcName() {

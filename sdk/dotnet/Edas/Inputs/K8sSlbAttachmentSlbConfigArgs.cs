@@ -31,25 +31,25 @@ namespace Pulumi.AliCloud.Edas.Inputs
         }
 
         /// <summary>
-        /// The scheduler policy of SLB configuration, values can be 'rr'(round-robin) or 'wrr'(weighted round-robin).
+        /// The scheduler policy of SLB configuration, values can be `Rr`(round-robin) or `Wrr`(weighted round-robin). Valid values: `Rr`, `Wrr`.
         /// </summary>
         [Input("scheduler", required: true)]
         public Input<string> Scheduler { get; set; } = null!;
 
         /// <summary>
-        /// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with 'specification' field.
+        /// The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `Specification` field.
         /// </summary>
         [Input("slbId")]
         public Input<string>? SlbId { get; set; }
 
         /// <summary>
-        /// The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for 'slb.s1.small'.
+        /// The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
         /// </summary>
         [Input("specification")]
         public Input<string>? Specification { get; set; }
 
         /// <summary>
-        /// The type of SLB instance, values can be 'internet' or 'intranet'.
+        /// The type of SLB instance, values can be `Internet` or `Intranet`. Valid values: `Internet`, `Intranet`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

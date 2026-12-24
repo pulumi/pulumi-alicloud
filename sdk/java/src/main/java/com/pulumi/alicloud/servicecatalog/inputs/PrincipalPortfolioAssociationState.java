@@ -46,14 +46,18 @@ public final class PrincipalPortfolioAssociationState extends com.pulumi.resourc
     }
 
     /**
-     * RAM entity type
+     * The RAM entity type. Supported values:
+     * - `RamUser`: RAM user.
+     * - `RamRole`: RAM role.
      * 
      */
     @Import(name="principalType")
     private @Nullable Output<String> principalType;
 
     /**
-     * @return RAM entity type
+     * @return The RAM entity type. Supported values:
+     * - `RamUser`: RAM user.
+     * - `RamRole`: RAM role.
      * 
      */
     public Optional<Output<String>> principalType() {
@@ -129,7 +133,9 @@ public final class PrincipalPortfolioAssociationState extends com.pulumi.resourc
         }
 
         /**
-         * @param principalType RAM entity type
+         * @param principalType The RAM entity type. Supported values:
+         * - `RamUser`: RAM user.
+         * - `RamRole`: RAM role.
          * 
          * @return builder
          * 
@@ -140,7 +146,9 @@ public final class PrincipalPortfolioAssociationState extends com.pulumi.resourc
         }
 
         /**
-         * @param principalType RAM entity type
+         * @param principalType The RAM entity type. Supported values:
+         * - `RamUser`: RAM user.
+         * - `RamRole`: RAM role.
          * 
          * @return builder
          * 

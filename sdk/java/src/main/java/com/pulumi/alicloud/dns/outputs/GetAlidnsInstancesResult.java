@@ -21,12 +21,12 @@ public final class GetAlidnsInstancesResult {
      */
     private String id;
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     private List<GetAlidnsInstancesInstance> instances;
@@ -46,14 +46,14 @@ public final class GetAlidnsInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     public List<GetAlidnsInstancesInstance> instances() {

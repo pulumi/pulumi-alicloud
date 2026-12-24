@@ -63,14 +63,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+     * The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+     * @return The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -194,7 +194,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+         * @param status The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+         * @param status The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
          * 
          * @return builder
          * 

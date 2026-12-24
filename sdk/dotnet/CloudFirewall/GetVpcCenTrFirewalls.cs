@@ -574,7 +574,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public string? RegionNo { get; set; }
 
         /// <summary>
-        /// The routing pattern. Value: managed: indicates automatic mode
+        /// The routing mode. Supported values:
         /// </summary>
         [Input("routeMode")]
         public string? RouteMode { get; set; }
@@ -660,7 +660,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? RegionNo { get; set; }
 
         /// <summary>
-        /// The routing pattern. Value: managed: indicates automatic mode
+        /// The routing mode. Supported values:
         /// </summary>
         [Input("routeMode")]
         public Input<string>? RouteMode { get; set; }
@@ -682,24 +682,24 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class GetVpcCenTrFirewallsResult
     {
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string? CenId;
         public readonly int? CurrentPage;
         /// <summary>
-        /// Firewall ID
+        /// (String) Firewall ID
         /// </summary>
         public readonly string? FirewallId;
         /// <summary>
-        /// The name of Cloud Firewall.
+        /// (String) The name of Cloud Firewall.
         /// </summary>
         public readonly string? FirewallName;
         /// <summary>
-        /// The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.&gt; If this parameter is not set, the VPC boundary firewall in all states is queried.
+        /// (String) The status of the VPC boundary firewall. Value:-**opened**: opened-**closed**: closed-**notconfigured**: indicates that the VPC boundary firewall has not been configured yet.-**configured**: indicates that the VPC boundary firewall has been configured.-**creating**: indicates that a VPC boundary firewall is being created.-**opening**: indicates that the VPC border firewall is being enabled.-**deleting**: indicates that the VPC boundary firewall is being deleted.&gt; If this parameter is not set, the VPC boundary firewall in all states is queried.
         /// </summary>
         public readonly string? FirewallSwitchStatus;
         /// <summary>
-        /// A list of Vpc Cen Tr Firewall Entries. Each element contains the following attributes:
+        /// A list of Vpc Cen Tr Firewall Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcCenTrFirewallsFirewallResult> Firewalls;
         /// <summary>
@@ -707,22 +707,22 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpc Cen Tr Firewall IDs.
+        /// (List) A list of Vpc Cen Tr Firewall IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The region ID of the transit router instance.
+        /// (String) The region ID of the transit router instance.
         /// </summary>
         public readonly string? RegionNo;
         /// <summary>
-        /// The routing pattern. Value: managed: indicates automatic mode
+        /// (String) The routing pattern. Value: managed: indicates automatic mode
         /// </summary>
         public readonly string? RouteMode;
         /// <summary>
-        /// The ID of the transit router instance.
+        /// (String) The ID of the transit router instance.
         /// </summary>
         public readonly string? TransitRouterId;
 

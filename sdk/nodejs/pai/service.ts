@@ -96,31 +96,51 @@ export class Service extends pulumi.CustomResource {
     }
 
     /**
-     * Creation time of the service
+     * (String) Creation time of the service
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Whether to enter the development mode.
+     * Specifies whether to enter development mode. Valid values: `true`, `false`.
      */
     declare public readonly develop: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+     * Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
      */
     declare public readonly serviceConfig: pulumi.Output<string>;
     /**
-     * Service Current Status.
+     * (String, Available since v2.1.0) Unique Service ID
+     */
+    declare public /*out*/ readonly serviceUid: pulumi.Output<string>;
+    /**
+     * The service status. Supported values:
+     * - `Creating`: Creating.
+     * - `Deploying`: Waiting for deployment to complete.
+     * - `Stopped`: Stopped.
+     * - `Failed`: Deployment failed.
+     * - `Stopping`: Stopping.
+     * - `Updating`: Updating; the instance is updated.
+     * - `HotUpdate`: Hot updating; the instance is not updated.
+     * - `Waiting`: Waiting for the instance to start.
+     * - `DeleteFailed`: Deletion failed.
+     * - `Starting`: Starting.
+     * - `Running`: Running.
+     * - `Scaling`: Scaling.
+     * - `Deleting`: Deleting.
+     * - `Pending`: Waiting for processing.
+     *
+     * > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The tag of the resource.
+     * The custom label.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Workspace id
+     * The workspace ID.
      */
     declare public readonly workspaceId: pulumi.Output<string | undefined>;
 
@@ -141,6 +161,7 @@ export class Service extends pulumi.CustomResource {
             resourceInputs["develop"] = state?.develop;
             resourceInputs["regionId"] = state?.regionId;
             resourceInputs["serviceConfig"] = state?.serviceConfig;
+            resourceInputs["serviceUid"] = state?.serviceUid;
             resourceInputs["status"] = state?.status;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["workspaceId"] = state?.workspaceId;
@@ -156,6 +177,7 @@ export class Service extends pulumi.CustomResource {
             resourceInputs["workspaceId"] = args?.workspaceId;
             resourceInputs["createTime"] = undefined /*out*/;
             resourceInputs["regionId"] = undefined /*out*/;
+            resourceInputs["serviceUid"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Service.__pulumiType, name, resourceInputs, opts);
@@ -167,31 +189,51 @@ export class Service extends pulumi.CustomResource {
  */
 export interface ServiceState {
     /**
-     * Creation time of the service
+     * (String) Creation time of the service
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enter the development mode.
+     * Specifies whether to enter development mode. Valid values: `true`, `false`.
      */
     develop?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+     * Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
      */
     serviceConfig?: pulumi.Input<string | undefined>;
     /**
-     * Service Current Status.
+     * (String, Available since v2.1.0) Unique Service ID
+     */
+    serviceUid?: pulumi.Input<string | undefined>;
+    /**
+     * The service status. Supported values:
+     * - `Creating`: Creating.
+     * - `Deploying`: Waiting for deployment to complete.
+     * - `Stopped`: Stopped.
+     * - `Failed`: Deployment failed.
+     * - `Stopping`: Stopping.
+     * - `Updating`: Updating; the instance is updated.
+     * - `HotUpdate`: Hot updating; the instance is not updated.
+     * - `Waiting`: Waiting for the instance to start.
+     * - `DeleteFailed`: Deletion failed.
+     * - `Starting`: Starting.
+     * - `Running`: Running.
+     * - `Scaling`: Scaling.
+     * - `Deleting`: Deleting.
+     * - `Pending`: Waiting for processing.
+     *
+     * > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The tag of the resource.
+     * The custom label.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Workspace id
+     * The workspace ID.
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }
@@ -201,23 +243,39 @@ export interface ServiceState {
  */
 export interface ServiceArgs {
     /**
-     * Whether to enter the development mode.
+     * Specifies whether to enter development mode. Valid values: `true`, `false`.
      */
     develop?: pulumi.Input<string | undefined>;
     /**
-     * Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+     * Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
      */
     serviceConfig: pulumi.Input<string>;
     /**
-     * Service Current Status.
+     * The service status. Supported values:
+     * - `Creating`: Creating.
+     * - `Deploying`: Waiting for deployment to complete.
+     * - `Stopped`: Stopped.
+     * - `Failed`: Deployment failed.
+     * - `Stopping`: Stopping.
+     * - `Updating`: Updating; the instance is updated.
+     * - `HotUpdate`: Hot updating; the instance is not updated.
+     * - `Waiting`: Waiting for the instance to start.
+     * - `DeleteFailed`: Deletion failed.
+     * - `Starting`: Starting.
+     * - `Running`: Running.
+     * - `Scaling`: Scaling.
+     * - `Deleting`: Deleting.
+     * - `Pending`: Waiting for processing.
+     *
+     * > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The tag of the resource.
+     * The custom label.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Workspace id
+     * The workspace ID.
      */
     workspaceId?: pulumi.Input<string | undefined>;
 }

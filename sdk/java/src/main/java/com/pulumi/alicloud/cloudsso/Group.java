@@ -125,14 +125,14 @@ public class Group extends com.pulumi.resources.CustomResource {
         return this.directoryId;
     }
     /**
-     * The GroupId of the group.
+     * (String) The GroupId of the group.
      * 
      */
     @Export(name="groupId", refs={String.class}, tree="[0]")
     private Output<String> groupId;
 
     /**
-     * @return The GroupId of the group.
+     * @return (String) The GroupId of the group.
      * 
      */
     public Output<String> groupId() {

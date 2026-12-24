@@ -12,6 +12,8 @@ import com.pulumi.alicloud.ram.inputs.GetAccountAliasesArgs;
 import com.pulumi.alicloud.ram.inputs.GetAccountAliasesPlainArgs;
 import com.pulumi.alicloud.ram.inputs.GetGroupsArgs;
 import com.pulumi.alicloud.ram.inputs.GetGroupsPlainArgs;
+import com.pulumi.alicloud.ram.inputs.GetMfaDevicesArgs;
+import com.pulumi.alicloud.ram.inputs.GetMfaDevicesPlainArgs;
 import com.pulumi.alicloud.ram.inputs.GetPoliciesArgs;
 import com.pulumi.alicloud.ram.inputs.GetPoliciesPlainArgs;
 import com.pulumi.alicloud.ram.inputs.GetPolicyDocumentArgs;
@@ -27,9 +29,11 @@ import com.pulumi.alicloud.ram.inputs.GetSystemPolicysPlainArgs;
 import com.pulumi.alicloud.ram.inputs.GetUsersArgs;
 import com.pulumi.alicloud.ram.inputs.GetUsersPlainArgs;
 import com.pulumi.alicloud.ram.outputs.GetAccessKeyPolicyResult;
+import com.pulumi.alicloud.ram.outputs.GetAccountAccessKeyPolicyResult;
 import com.pulumi.alicloud.ram.outputs.GetAccountAliasResult;
 import com.pulumi.alicloud.ram.outputs.GetAccountAliasesResult;
 import com.pulumi.alicloud.ram.outputs.GetGroupsResult;
+import com.pulumi.alicloud.ram.outputs.GetMfaDevicesResult;
 import com.pulumi.alicloud.ram.outputs.GetPoliciesResult;
 import com.pulumi.alicloud.ram.outputs.GetPolicyDocumentResult;
 import com.pulumi.alicloud.ram.outputs.GetRolePolicyAttachmentsResult;
@@ -42,6 +46,7 @@ import com.pulumi.core.TypeShape;
 import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
+import com.pulumi.resources.InvokeArgs;
 import java.util.concurrent.CompletableFuture;
 
 public final class RamFunctions {
@@ -454,6 +459,300 @@ public final class RamFunctions {
      */
     public static CompletableFuture<GetAccessKeyPolicyResult> getAccessKeyPolicyPlain(GetAccessKeyPolicyPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:ram/getAccessKeyPolicy:getAccessKeyPolicy", TypeShape.of(GetAccessKeyPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the account-level network access restriction policy for permanent AccessKeys of the Alibaba Cloud account, both the primary account and its RAM users. The policy does not apply to STS tokens. RocketMQ, RabbitMQ, MQTT, Simple Message Queue (formerly MNS), EventBridge, CloudMonitor HTTP reporting, and Hologres are excluded from this policy.
+     * 
+     * For information about RAM Account Access Key Policy and how to use it, see [SetAccessKeyPolicyForAccount](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-setaccesskeypolicyforaccount).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ram.RamFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RamFunctions.getAccountAccessKeyPolicy(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("accessKeyPolicy", default_.accessKeyPolicy());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountAccessKeyPolicyResult> getAccountAccessKeyPolicy() {
+        return getAccountAccessKeyPolicy(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the account-level network access restriction policy for permanent AccessKeys of the Alibaba Cloud account, both the primary account and its RAM users. The policy does not apply to STS tokens. RocketMQ, RabbitMQ, MQTT, Simple Message Queue (formerly MNS), EventBridge, CloudMonitor HTTP reporting, and Hologres are excluded from this policy.
+     * 
+     * For information about RAM Account Access Key Policy and how to use it, see [SetAccessKeyPolicyForAccount](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-setaccesskeypolicyforaccount).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ram.RamFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RamFunctions.getAccountAccessKeyPolicy(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("accessKeyPolicy", default_.accessKeyPolicy());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountAccessKeyPolicyResult> getAccountAccessKeyPolicyPlain() {
+        return getAccountAccessKeyPolicyPlain(InvokeArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the account-level network access restriction policy for permanent AccessKeys of the Alibaba Cloud account, both the primary account and its RAM users. The policy does not apply to STS tokens. RocketMQ, RabbitMQ, MQTT, Simple Message Queue (formerly MNS), EventBridge, CloudMonitor HTTP reporting, and Hologres are excluded from this policy.
+     * 
+     * For information about RAM Account Access Key Policy and how to use it, see [SetAccessKeyPolicyForAccount](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-setaccesskeypolicyforaccount).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ram.RamFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RamFunctions.getAccountAccessKeyPolicy(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("accessKeyPolicy", default_.accessKeyPolicy());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountAccessKeyPolicyResult> getAccountAccessKeyPolicy(InvokeArgs args) {
+        return getAccountAccessKeyPolicy(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the account-level network access restriction policy for permanent AccessKeys of the Alibaba Cloud account, both the primary account and its RAM users. The policy does not apply to STS tokens. RocketMQ, RabbitMQ, MQTT, Simple Message Queue (formerly MNS), EventBridge, CloudMonitor HTTP reporting, and Hologres are excluded from this policy.
+     * 
+     * For information about RAM Account Access Key Policy and how to use it, see [SetAccessKeyPolicyForAccount](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-setaccesskeypolicyforaccount).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ram.RamFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RamFunctions.getAccountAccessKeyPolicy(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("accessKeyPolicy", default_.accessKeyPolicy());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountAccessKeyPolicyResult> getAccountAccessKeyPolicyPlain(InvokeArgs args) {
+        return getAccountAccessKeyPolicyPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the account-level network access restriction policy for permanent AccessKeys of the Alibaba Cloud account, both the primary account and its RAM users. The policy does not apply to STS tokens. RocketMQ, RabbitMQ, MQTT, Simple Message Queue (formerly MNS), EventBridge, CloudMonitor HTTP reporting, and Hologres are excluded from this policy.
+     * 
+     * For information about RAM Account Access Key Policy and how to use it, see [SetAccessKeyPolicyForAccount](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-setaccesskeypolicyforaccount).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ram.RamFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RamFunctions.getAccountAccessKeyPolicy(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("accessKeyPolicy", default_.accessKeyPolicy());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountAccessKeyPolicyResult> getAccountAccessKeyPolicy(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ram/getAccountAccessKeyPolicy:getAccountAccessKeyPolicy", TypeShape.of(GetAccountAccessKeyPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the account-level network access restriction policy for permanent AccessKeys of the Alibaba Cloud account, both the primary account and its RAM users. The policy does not apply to STS tokens. RocketMQ, RabbitMQ, MQTT, Simple Message Queue (formerly MNS), EventBridge, CloudMonitor HTTP reporting, and Hologres are excluded from this policy.
+     * 
+     * For information about RAM Account Access Key Policy and how to use it, see [SetAccessKeyPolicyForAccount](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-setaccesskeypolicyforaccount).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ram.RamFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RamFunctions.getAccountAccessKeyPolicy(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("accessKeyPolicy", default_.accessKeyPolicy());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAccountAccessKeyPolicyResult> getAccountAccessKeyPolicy(InvokeArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ram/getAccountAccessKeyPolicy:getAccountAccessKeyPolicy", TypeShape.of(GetAccountAccessKeyPolicyResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the account-level network access restriction policy for permanent AccessKeys of the Alibaba Cloud account, both the primary account and its RAM users. The policy does not apply to STS tokens. RocketMQ, RabbitMQ, MQTT, Simple Message Queue (formerly MNS), EventBridge, CloudMonitor HTTP reporting, and Hologres are excluded from this policy.
+     * 
+     * For information about RAM Account Access Key Policy and how to use it, see [SetAccessKeyPolicyForAccount](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-setaccesskeypolicyforaccount).
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.ram.RamFunctions;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = RamFunctions.getAccountAccessKeyPolicy(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
+     *         ctx.export("accessKeyPolicy", default_.accessKeyPolicy());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAccountAccessKeyPolicyResult> getAccountAccessKeyPolicyPlain(InvokeArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ram/getAccountAccessKeyPolicy:getAccountAccessKeyPolicy", TypeShape.of(GetAccountAccessKeyPolicyResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides an alias for the Alibaba Cloud account.
@@ -1093,6 +1392,97 @@ public final class RamFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:ram/getGroups:getGroups", TypeShape.of(GetGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Provides a list of RAM virtual MFA devices available to the caller in the current Alibaba Cloud account.
+     * 
+     * For information about RAM Virtual MFA Device and how to use it, see [ListVirtualMFADevices](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ram-2015-05-01-listvirtualmfadevices).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The list API does not return the device name. `virtualMfaDeviceName` is derived from the serial number (`acs:ram::&lt;account_id&gt;:mfa/&lt;device_name&gt;`), and `nameRegex` matches that derived name.
+     * 
+     */
+    public static Output<GetMfaDevicesResult> getMfaDevices() {
+        return getMfaDevices(GetMfaDevicesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of RAM virtual MFA devices available to the caller in the current Alibaba Cloud account.
+     * 
+     * For information about RAM Virtual MFA Device and how to use it, see [ListVirtualMFADevices](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ram-2015-05-01-listvirtualmfadevices).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The list API does not return the device name. `virtualMfaDeviceName` is derived from the serial number (`acs:ram::&lt;account_id&gt;:mfa/&lt;device_name&gt;`), and `nameRegex` matches that derived name.
+     * 
+     */
+    public static CompletableFuture<GetMfaDevicesResult> getMfaDevicesPlain() {
+        return getMfaDevicesPlain(GetMfaDevicesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of RAM virtual MFA devices available to the caller in the current Alibaba Cloud account.
+     * 
+     * For information about RAM Virtual MFA Device and how to use it, see [ListVirtualMFADevices](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ram-2015-05-01-listvirtualmfadevices).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The list API does not return the device name. `virtualMfaDeviceName` is derived from the serial number (`acs:ram::&lt;account_id&gt;:mfa/&lt;device_name&gt;`), and `nameRegex` matches that derived name.
+     * 
+     */
+    public static Output<GetMfaDevicesResult> getMfaDevices(GetMfaDevicesArgs args) {
+        return getMfaDevices(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of RAM virtual MFA devices available to the caller in the current Alibaba Cloud account.
+     * 
+     * For information about RAM Virtual MFA Device and how to use it, see [ListVirtualMFADevices](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ram-2015-05-01-listvirtualmfadevices).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The list API does not return the device name. `virtualMfaDeviceName` is derived from the serial number (`acs:ram::&lt;account_id&gt;:mfa/&lt;device_name&gt;`), and `nameRegex` matches that derived name.
+     * 
+     */
+    public static CompletableFuture<GetMfaDevicesResult> getMfaDevicesPlain(GetMfaDevicesPlainArgs args) {
+        return getMfaDevicesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of RAM virtual MFA devices available to the caller in the current Alibaba Cloud account.
+     * 
+     * For information about RAM Virtual MFA Device and how to use it, see [ListVirtualMFADevices](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ram-2015-05-01-listvirtualmfadevices).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The list API does not return the device name. `virtualMfaDeviceName` is derived from the serial number (`acs:ram::&lt;account_id&gt;:mfa/&lt;device_name&gt;`), and `nameRegex` matches that derived name.
+     * 
+     */
+    public static Output<GetMfaDevicesResult> getMfaDevices(GetMfaDevicesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ram/getMfaDevices:getMfaDevices", TypeShape.of(GetMfaDevicesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of RAM virtual MFA devices available to the caller in the current Alibaba Cloud account.
+     * 
+     * For information about RAM Virtual MFA Device and how to use it, see [ListVirtualMFADevices](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ram-2015-05-01-listvirtualmfadevices).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The list API does not return the device name. `virtualMfaDeviceName` is derived from the serial number (`acs:ram::&lt;account_id&gt;:mfa/&lt;device_name&gt;`), and `nameRegex` matches that derived name.
+     * 
+     */
+    public static Output<GetMfaDevicesResult> getMfaDevices(GetMfaDevicesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:ram/getMfaDevices:getMfaDevices", TypeShape.of(GetMfaDevicesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of RAM virtual MFA devices available to the caller in the current Alibaba Cloud account.
+     * 
+     * For information about RAM Virtual MFA Device and how to use it, see [ListVirtualMFADevices](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ram-2015-05-01-listvirtualmfadevices).
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** The list API does not return the device name. `virtualMfaDeviceName` is derived from the serial number (`acs:ram::&lt;account_id&gt;:mfa/&lt;device_name&gt;`), and `nameRegex` matches that derived name.
+     * 
+     */
+    public static CompletableFuture<GetMfaDevicesResult> getMfaDevicesPlain(GetMfaDevicesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:ram/getMfaDevices:getMfaDevices", TypeShape.of(GetMfaDevicesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the RAM Policies of the current Alibaba Cloud user.
      * 
      * &gt; **NOTE:** Available since v1.0.0.
@@ -1694,8 +2084,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-     * 
      * ### Example Multiple Condition Keys and Values
      * 
      * <pre>
@@ -1776,8 +2164,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with RAM Principal
      * 
      * <pre>
@@ -1828,8 +2214,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with Service Principal
      * 
      * <pre>
@@ -1879,8 +2263,6 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
-     * 
-     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
      * 
      * ### Example Assume-Role Policy with Federated Principal
      * 
@@ -1937,6 +2319,26 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Example Output
+     * 
+     * ### Basic Example
+     * 
+     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+     * 
+     * ### Example Multiple Condition Keys and Values
+     * 
+     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with RAM Principal
+     * 
+     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Service Principal
+     * 
+     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Federated Principal
      * 
      * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
      * 
@@ -2000,8 +2402,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-     * 
      * ### Example Multiple Condition Keys and Values
      * 
      * <pre>
@@ -2082,8 +2482,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with RAM Principal
      * 
      * <pre>
@@ -2134,8 +2532,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with Service Principal
      * 
      * <pre>
@@ -2185,8 +2581,6 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
-     * 
-     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
      * 
      * ### Example Assume-Role Policy with Federated Principal
      * 
@@ -2243,6 +2637,26 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Example Output
+     * 
+     * ### Basic Example
+     * 
+     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+     * 
+     * ### Example Multiple Condition Keys and Values
+     * 
+     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with RAM Principal
+     * 
+     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Service Principal
+     * 
+     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Federated Principal
      * 
      * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
      * 
@@ -2306,8 +2720,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-     * 
      * ### Example Multiple Condition Keys and Values
      * 
      * <pre>
@@ -2388,8 +2800,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with RAM Principal
      * 
      * <pre>
@@ -2440,8 +2850,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with Service Principal
      * 
      * <pre>
@@ -2491,8 +2899,6 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
-     * 
-     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
      * 
      * ### Example Assume-Role Policy with Federated Principal
      * 
@@ -2549,6 +2955,26 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Example Output
+     * 
+     * ### Basic Example
+     * 
+     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+     * 
+     * ### Example Multiple Condition Keys and Values
+     * 
+     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with RAM Principal
+     * 
+     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Service Principal
+     * 
+     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Federated Principal
      * 
      * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
      * 
@@ -2612,8 +3038,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-     * 
      * ### Example Multiple Condition Keys and Values
      * 
      * <pre>
@@ -2694,8 +3118,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with RAM Principal
      * 
      * <pre>
@@ -2746,8 +3168,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with Service Principal
      * 
      * <pre>
@@ -2797,8 +3217,6 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
-     * 
-     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
      * 
      * ### Example Assume-Role Policy with Federated Principal
      * 
@@ -2855,6 +3273,26 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Example Output
+     * 
+     * ### Basic Example
+     * 
+     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+     * 
+     * ### Example Multiple Condition Keys and Values
+     * 
+     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with RAM Principal
+     * 
+     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Service Principal
+     * 
+     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Federated Principal
      * 
      * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
      * 
@@ -2918,8 +3356,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-     * 
      * ### Example Multiple Condition Keys and Values
      * 
      * <pre>
@@ -3000,8 +3436,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with RAM Principal
      * 
      * <pre>
@@ -3052,8 +3486,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with Service Principal
      * 
      * <pre>
@@ -3103,8 +3535,6 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
-     * 
-     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
      * 
      * ### Example Assume-Role Policy with Federated Principal
      * 
@@ -3161,6 +3591,26 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Example Output
+     * 
+     * ### Basic Example
+     * 
+     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+     * 
+     * ### Example Multiple Condition Keys and Values
+     * 
+     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with RAM Principal
+     * 
+     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Service Principal
+     * 
+     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Federated Principal
      * 
      * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
      * 
@@ -3224,8 +3674,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-     * 
      * ### Example Multiple Condition Keys and Values
      * 
      * <pre>
@@ -3306,8 +3754,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with RAM Principal
      * 
      * <pre>
@@ -3358,8 +3804,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with Service Principal
      * 
      * <pre>
@@ -3409,8 +3853,6 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
-     * 
-     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
      * 
      * ### Example Assume-Role Policy with Federated Principal
      * 
@@ -3467,6 +3909,26 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
+     * 
+     * ## Example Output
+     * 
+     * ### Basic Example
+     * 
+     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+     * 
+     * ### Example Multiple Condition Keys and Values
+     * 
+     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with RAM Principal
+     * 
+     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Service Principal
+     * 
+     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Federated Principal
      * 
      * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
      * 
@@ -3530,8 +3992,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
-     * 
      * ### Example Multiple Condition Keys and Values
      * 
      * <pre>
@@ -3612,8 +4072,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with RAM Principal
      * 
      * <pre>
@@ -3664,8 +4122,6 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
-     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
-     * 
      * ### Example Assume-Role Policy with Service Principal
      * 
      * <pre>
@@ -3715,8 +4171,6 @@ public final class RamFunctions {
      * }
      * }
      * </pre>
-     * 
-     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
      * 
      * ### Example Assume-Role Policy with Federated Principal
      * 
@@ -3774,6 +4228,26 @@ public final class RamFunctions {
      * }
      * </pre>
      * 
+     * ## Example Output
+     * 
+     * ### Basic Example
+     * 
+     * `data.alicloud_ram_policy_document.basic_example.document` will evaluate to:
+     * 
+     * ### Example Multiple Condition Keys and Values
+     * 
+     * `data.alicloud_ram_policy_document.multiple_condition.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with RAM Principal
+     * 
+     * `data.alicloud_ram_policy_document.ram_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Service Principal
+     * 
+     * `data.alicloud_ram_policy_document.service_example.document` will evaluate to:
+     * 
+     * ### Example Assume-Role Policy with Federated Principal
+     * 
      * `data.alicloud_ram_policy_document.federated_example.document` will evaluate to:
      * 
      */
@@ -3822,21 +4296,21 @@ public final class RamFunctions {
      *         var role = new Role("role", RoleArgs.builder()
      *             .name("roleName")
      *             .document("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
      *     }{{@code
-     *       }&#92;{@code "Statement}&#92;{@code ": [
-     *         }{{@code
-     *           }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
-     *           }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *           }&#92;{@code "Principal}&#92;{@code ": }{{@code
-     *             }&#92;{@code "Service}&#92;{@code ": [
-     *               }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ", 
-     *               }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
-     *             ]
-     *           }}{@code
-     *         }}{@code
-     *       ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ",
+     *           }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
      *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a role test.")
      *             .build());
@@ -3849,22 +4323,22 @@ public final class RamFunctions {
      *         var policy = new Policy("policy", PolicyArgs.builder()
      *             .policyName(String.format("tf-example-%s", defaultInteger.get("result")))
      *             .policyDocument("""
-     *   }{{@code
-     *     }&#92;{@code "Statement}&#92;{@code ": [
-     *       }{{@code
-     *         }&#92;{@code "Action}&#92;{@code ": [
-     *           }&#92;{@code "oss:ListObjects}&#92;{@code ",
-     *           }&#92;{@code "oss:GetObject}&#92;{@code "
-     *         ],
-     *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *         }&#92;{@code "Resource}&#92;{@code ": [
-     *           }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     *           }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     *         ]
-     *       }}{@code
-     *     ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     *   }}{@code
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [
+     *         }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *         }&#92;{@code "oss:GetObject}&#92;{@code "
+     *       ],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a policy test")
      *             .build());
@@ -3932,21 +4406,21 @@ public final class RamFunctions {
      *         var role = new Role("role", RoleArgs.builder()
      *             .name("roleName")
      *             .document("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
      *     }{{@code
-     *       }&#92;{@code "Statement}&#92;{@code ": [
-     *         }{{@code
-     *           }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
-     *           }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *           }&#92;{@code "Principal}&#92;{@code ": }{{@code
-     *             }&#92;{@code "Service}&#92;{@code ": [
-     *               }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ", 
-     *               }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
-     *             ]
-     *           }}{@code
-     *         }}{@code
-     *       ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ",
+     *           }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
      *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a role test.")
      *             .build());
@@ -3959,22 +4433,22 @@ public final class RamFunctions {
      *         var policy = new Policy("policy", PolicyArgs.builder()
      *             .policyName(String.format("tf-example-%s", defaultInteger.get("result")))
      *             .policyDocument("""
-     *   }{{@code
-     *     }&#92;{@code "Statement}&#92;{@code ": [
-     *       }{{@code
-     *         }&#92;{@code "Action}&#92;{@code ": [
-     *           }&#92;{@code "oss:ListObjects}&#92;{@code ",
-     *           }&#92;{@code "oss:GetObject}&#92;{@code "
-     *         ],
-     *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *         }&#92;{@code "Resource}&#92;{@code ": [
-     *           }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     *           }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     *         ]
-     *       }}{@code
-     *     ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     *   }}{@code
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [
+     *         }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *         }&#92;{@code "oss:GetObject}&#92;{@code "
+     *       ],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a policy test")
      *             .build());
@@ -4042,21 +4516,21 @@ public final class RamFunctions {
      *         var role = new Role("role", RoleArgs.builder()
      *             .name("roleName")
      *             .document("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
      *     }{{@code
-     *       }&#92;{@code "Statement}&#92;{@code ": [
-     *         }{{@code
-     *           }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
-     *           }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *           }&#92;{@code "Principal}&#92;{@code ": }{{@code
-     *             }&#92;{@code "Service}&#92;{@code ": [
-     *               }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ", 
-     *               }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
-     *             ]
-     *           }}{@code
-     *         }}{@code
-     *       ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ",
+     *           }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
      *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a role test.")
      *             .build());
@@ -4069,22 +4543,22 @@ public final class RamFunctions {
      *         var policy = new Policy("policy", PolicyArgs.builder()
      *             .policyName(String.format("tf-example-%s", defaultInteger.get("result")))
      *             .policyDocument("""
-     *   }{{@code
-     *     }&#92;{@code "Statement}&#92;{@code ": [
-     *       }{{@code
-     *         }&#92;{@code "Action}&#92;{@code ": [
-     *           }&#92;{@code "oss:ListObjects}&#92;{@code ",
-     *           }&#92;{@code "oss:GetObject}&#92;{@code "
-     *         ],
-     *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *         }&#92;{@code "Resource}&#92;{@code ": [
-     *           }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     *           }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     *         ]
-     *       }}{@code
-     *     ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     *   }}{@code
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [
+     *         }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *         }&#92;{@code "oss:GetObject}&#92;{@code "
+     *       ],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a policy test")
      *             .build());
@@ -4152,21 +4626,21 @@ public final class RamFunctions {
      *         var role = new Role("role", RoleArgs.builder()
      *             .name("roleName")
      *             .document("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
      *     }{{@code
-     *       }&#92;{@code "Statement}&#92;{@code ": [
-     *         }{{@code
-     *           }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
-     *           }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *           }&#92;{@code "Principal}&#92;{@code ": }{{@code
-     *             }&#92;{@code "Service}&#92;{@code ": [
-     *               }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ", 
-     *               }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
-     *             ]
-     *           }}{@code
-     *         }}{@code
-     *       ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ",
+     *           }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
      *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a role test.")
      *             .build());
@@ -4179,22 +4653,22 @@ public final class RamFunctions {
      *         var policy = new Policy("policy", PolicyArgs.builder()
      *             .policyName(String.format("tf-example-%s", defaultInteger.get("result")))
      *             .policyDocument("""
-     *   }{{@code
-     *     }&#92;{@code "Statement}&#92;{@code ": [
-     *       }{{@code
-     *         }&#92;{@code "Action}&#92;{@code ": [
-     *           }&#92;{@code "oss:ListObjects}&#92;{@code ",
-     *           }&#92;{@code "oss:GetObject}&#92;{@code "
-     *         ],
-     *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *         }&#92;{@code "Resource}&#92;{@code ": [
-     *           }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     *           }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     *         ]
-     *       }}{@code
-     *     ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     *   }}{@code
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [
+     *         }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *         }&#92;{@code "oss:GetObject}&#92;{@code "
+     *       ],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a policy test")
      *             .build());
@@ -4262,21 +4736,21 @@ public final class RamFunctions {
      *         var role = new Role("role", RoleArgs.builder()
      *             .name("roleName")
      *             .document("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
      *     }{{@code
-     *       }&#92;{@code "Statement}&#92;{@code ": [
-     *         }{{@code
-     *           }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
-     *           }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *           }&#92;{@code "Principal}&#92;{@code ": }{{@code
-     *             }&#92;{@code "Service}&#92;{@code ": [
-     *               }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ", 
-     *               }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
-     *             ]
-     *           }}{@code
-     *         }}{@code
-     *       ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "apigateway.aliyuncs.com}&#92;{@code ",
+     *           }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
      *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a role test.")
      *             .build());
@@ -4289,22 +4763,22 @@ public final class RamFunctions {
      *         var policy = new Policy("policy", PolicyArgs.builder()
      *             .policyName(String.format("tf-example-%s", defaultInteger.get("result")))
      *             .policyDocument("""
-     *   }{{@code
-     *     }&#92;{@code "Statement}&#92;{@code ": [
-     *       }{{@code
-     *         }&#92;{@code "Action}&#92;{@code ": [
-     *           }&#92;{@code "oss:ListObjects}&#92;{@code ",
-     *           }&#92;{@code "oss:GetObject}&#92;{@code "
-     *         ],
-     *         }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
-     *         }&#92;{@code "Resource}&#92;{@code ": [
-     *           }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     *           }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     *         ]
-     *       }}{@code
-     *     ],
-     *       }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     *   }}{@code
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [
+     *         }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *         }&#92;{@code "oss:GetObject}&#92;{@code "
+     *       ],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
      *             """)
      *             .description("this is a policy test")
      *             .build());
@@ -5602,22 +6076,22 @@ public final class RamFunctions {
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
      *             .policyName("ram-policy-example")
      *             .policyDocument("""
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t]
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }}{@code
-     * }&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
+     *    }{{@code
+     *     }&#92;{@code "Statement}&#92;{@code ": [
+     *      }{{@code
+     *      }&#92;{@code "Action}&#92;{@code ": [
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code "
+     *        ],
+     *        }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
+     *        }&#92;{@code "Resource}&#92;{@code ": [
+     *       }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *       }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *        ]
+     *      }}{@code
+     *       ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *    }}{@code
      *             """)
      *             .description("this is a policy example")
      *             .force(true)
@@ -5708,22 +6182,22 @@ public final class RamFunctions {
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
      *             .policyName("ram-policy-example")
      *             .policyDocument("""
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t]
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }}{@code
-     * }&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
+     *    }{{@code
+     *     }&#92;{@code "Statement}&#92;{@code ": [
+     *      }{{@code
+     *      }&#92;{@code "Action}&#92;{@code ": [
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code "
+     *        ],
+     *        }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
+     *        }&#92;{@code "Resource}&#92;{@code ": [
+     *       }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *       }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *        ]
+     *      }}{@code
+     *       ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *    }}{@code
      *             """)
      *             .description("this is a policy example")
      *             .force(true)
@@ -5814,22 +6288,22 @@ public final class RamFunctions {
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
      *             .policyName("ram-policy-example")
      *             .policyDocument("""
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t]
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }}{@code
-     * }&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
+     *    }{{@code
+     *     }&#92;{@code "Statement}&#92;{@code ": [
+     *      }{{@code
+     *      }&#92;{@code "Action}&#92;{@code ": [
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code "
+     *        ],
+     *        }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
+     *        }&#92;{@code "Resource}&#92;{@code ": [
+     *       }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *       }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *        ]
+     *      }}{@code
+     *       ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *    }}{@code
      *             """)
      *             .description("this is a policy example")
      *             .force(true)
@@ -5920,22 +6394,22 @@ public final class RamFunctions {
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
      *             .policyName("ram-policy-example")
      *             .policyDocument("""
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t]
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }}{@code
-     * }&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
+     *    }{{@code
+     *     }&#92;{@code "Statement}&#92;{@code ": [
+     *      }{{@code
+     *      }&#92;{@code "Action}&#92;{@code ": [
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code "
+     *        ],
+     *        }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
+     *        }&#92;{@code "Resource}&#92;{@code ": [
+     *       }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *       }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *        ]
+     *      }}{@code
+     *       ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *    }}{@code
      *             """)
      *             .description("this is a policy example")
      *             .force(true)
@@ -6026,22 +6500,22 @@ public final class RamFunctions {
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
      *             .policyName("ram-policy-example")
      *             .policyDocument("""
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t]
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }}{@code
-     * }&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
+     *    }{{@code
+     *     }&#92;{@code "Statement}&#92;{@code ": [
+     *      }{{@code
+     *      }&#92;{@code "Action}&#92;{@code ": [
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code "
+     *        ],
+     *        }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
+     *        }&#92;{@code "Resource}&#92;{@code ": [
+     *       }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *       }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *        ]
+     *      }}{@code
+     *       ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *    }}{@code
      *             """)
      *             .description("this is a policy example")
      *             .force(true)
@@ -6132,22 +6606,22 @@ public final class RamFunctions {
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
      *             .policyName("ram-policy-example")
      *             .policyDocument("""
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t]
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }}{@code
-     * }&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
+     *    }{{@code
+     *     }&#92;{@code "Statement}&#92;{@code ": [
+     *      }{{@code
+     *      }&#92;{@code "Action}&#92;{@code ": [
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code "
+     *        ],
+     *        }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
+     *        }&#92;{@code "Resource}&#92;{@code ": [
+     *       }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *       }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *        ]
+     *      }}{@code
+     *       ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *    }}{@code
      *             """)
      *             .description("this is a policy example")
      *             .force(true)
@@ -6238,22 +6712,22 @@ public final class RamFunctions {
      *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
      *             .policyName("ram-policy-example")
      *             .policyDocument("""
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }{{@code
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "oss:ListObjects}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": [
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t]
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t }}{@code
-     * }&#92;{@code t}&#92;{@code t  }&#92;{@code t}&#92;{@code t],
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
-     * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
+     *    }{{@code
+     *     }&#92;{@code "Statement}&#92;{@code ": [
+     *      }{{@code
+     *      }&#92;{@code "Action}&#92;{@code ": [
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code ",
+     *      }&#92;{@code "oss:ListObjects}&#92;{@code "
+     *        ],
+     *        }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Deny}&#92;{@code ",
+     *        }&#92;{@code "Resource}&#92;{@code ": [
+     *       }&#92;{@code "acs:oss:*:*:mybucket}&#92;{@code ",
+     *       }&#92;{@code "acs:oss:*:*:mybucket/*}&#92;{@code "
+     *        ]
+     *      }}{@code
+     *       ],
+     *     }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     *    }}{@code
      *             """)
      *             .description("this is a policy example")
      *             .force(true)

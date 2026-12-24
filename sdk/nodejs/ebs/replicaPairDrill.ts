@@ -78,11 +78,11 @@ export class ReplicaPairDrill extends pulumi.CustomResource {
      */
     declare public readonly pairId: pulumi.Output<string>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly replicaPairDrillId: pulumi.Output<string>;
     /**
-     * Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+     * (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -125,11 +125,11 @@ export interface ReplicaPairDrillState {
      */
     pairId?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     replicaPairDrillId?: pulumi.Input<string | undefined>;
     /**
-     * Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+     * (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
      */
     status?: pulumi.Input<string | undefined>;
 }

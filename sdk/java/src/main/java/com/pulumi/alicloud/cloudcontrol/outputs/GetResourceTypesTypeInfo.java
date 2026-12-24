@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetResourceTypesTypeInfo {
     /**
-     * @return Payment formpaid (paid)(free).
+     * @return (String) Payment formpaid (paid)(free).
      * 
      */
     private String chargeType;
     /**
-     * @return Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+     * @return (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
      * 
      */
     private String deliveryScope;
     /**
-     * @return Resource type description.
+     * @return (String) Resource type description.
      * 
      */
     private String description;
     /**
-     * @return The resource type name.
+     * @return (String) The resource type name.
      * 
      */
     private String title;
 
     private GetResourceTypesTypeInfo() {}
     /**
-     * @return Payment formpaid (paid)(free).
+     * @return (String) Payment formpaid (paid)(free).
      * 
      */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+     * @return (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
      * 
      */
     public String deliveryScope() {
         return this.deliveryScope;
     }
     /**
-     * @return Resource type description.
+     * @return (String) Resource type description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The resource type name.
+     * @return (String) The resource type name.
      * 
      */
     public String title() {

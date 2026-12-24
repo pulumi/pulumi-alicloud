@@ -22,43 +22,33 @@ import (
 //
 // # Basic Usage
 //
+// This example uses the [contains-tag managed rule](https://help.aliyun.com/en/document_detail/209624.html), whose input parameters are `key` and `value`.
+//
 // ```go
 // package main
 //
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cfg"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := resourcemanager.GetResourceGroups(ctx, &resourcemanager.GetResourceGroupsArgs{
-//				Status: pulumi.StringRef("OK"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cfg.NewRule(ctx, "default", &cfg.RuleArgs{
-//				Description:             pulumi.String("If the resource matches one of the specified tag key-value pairs, the configuration is considered compliant."),
-//				SourceOwner:             pulumi.String("ALIYUN"),
-//				SourceIdentifier:        pulumi.String("contains-tag"),
-//				RiskLevel:               pulumi.Int(1),
-//				TagValueScope:           pulumi.String("example-value"),
-//				TagKeyScope:             pulumi.String("example-key"),
-//				ExcludeResourceIdsScope: pulumi.String("example-resource_id"),
-//				RegionIdsScope:          pulumi.String("cn-hangzhou"),
-//				ConfigRuleTriggerTypes:  pulumi.String("ConfigurationItemChangeNotification"),
-//				ResourceGroupIdsScope:   pulumi.String(_default.Ids[0]),
+//			_, err := cfg.NewRule(ctx, "default", &cfg.RuleArgs{
+//				Description:            pulumi.String("Check that ECS instances have the Environment tag set to production."),
+//				SourceOwner:            pulumi.String("ALIYUN"),
+//				SourceIdentifier:       pulumi.String("contains-tag"),
+//				RiskLevel:              pulumi.Int(1),
+//				ConfigRuleTriggerTypes: pulumi.String("ConfigurationItemChangeNotification"),
 //				ResourceTypesScopes: pulumi.StringArray{
-//					pulumi.String("ACS::RDS::DBInstance"),
+//					pulumi.String("ACS::ECS::Instance"),
 //				},
-//				RuleName: pulumi.String("contains-tag"),
+//				RuleName: pulumi.String("contains-tag-example"),
 //				InputParameters: pulumi.StringMap{
-//					"key1": pulumi.String("value1"),
-//					"key2": pulumi.String("value2"),
+//					"key":   pulumi.String("Environment"),
+//					"value": pulumi.String("production"),
 //				},
 //			})
 //			if err != nil {
@@ -82,59 +72,59 @@ import (
 type Rule struct {
 	pulumi.CustomResourceState
 
-	// The ID of Alicloud account.
+	// (Int) The ID of Alicloud account.
 	AccountId pulumi.IntOutput `pulumi:"accountId"`
-	// compliance information.
-	Compliance RuleComplianceOutput `pulumi:"compliance"`
-	// Compliance Package ID.
+	// (String) Compliance Package ID.
 	CompliancePackId pulumi.StringOutput `pulumi:"compliancePackId"`
-	// config rule arn.
+	// compliance information.
+	Compliances RuleComplianceArrayOutput `pulumi:"compliances"`
+	// (String) config rule arn.
 	ConfigRuleArn pulumi.StringOutput `pulumi:"configRuleArn"`
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId pulumi.StringOutput `pulumi:"configRuleId"`
-	// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+	// The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
 	ConfigRuleTriggerTypes pulumi.StringOutput `pulumi:"configRuleTriggerTypes"`
-	// The timestamp when the rule was created.
+	// (Int) The timestamp when the rule was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The description of the rule.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The event source of the rule.
+	// (String) The event source of the rule.
 	EventSource pulumi.StringOutput `pulumi:"eventSource"`
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope pulumi.StringPtrOutput `pulumi:"excludeResourceIdsScope"`
 	// The settings of the input parameters for the rule.
 	InputParameters pulumi.StringMapOutput `pulumi:"inputParameters"`
-	// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+	// The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
 	MaximumExecutionFrequency pulumi.StringOutput `pulumi:"maximumExecutionFrequency"`
-	// The timestamp when the rule was last modified.
+	// (Int) The timestamp when the rule was last modified.
 	ModifiedTimestamp pulumi.IntOutput `pulumi:"modifiedTimestamp"`
 	// The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
 	RegionIdsScope pulumi.StringPtrOutput `pulumi:"regionIdsScope"`
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope pulumi.StringPtrOutput `pulumi:"resourceGroupIdsScope"`
-	// The types of the resources to be evaluated against the rule.
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
 	ResourceTypesScopes pulumi.StringArrayOutput `pulumi:"resourceTypesScopes"`
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info
 	RiskLevel pulumi.IntOutput `pulumi:"riskLevel"`
 	// The name of the rule.
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
-	// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+	// Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
 	//
 	// Deprecated: Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
 	ScopeComplianceResourceTypes pulumi.StringOutput `pulumi:"scopeComplianceResourceTypes"`
-	// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+	// Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
 	//
 	// Deprecated: Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
 	SourceDetailMessageType pulumi.StringOutput `pulumi:"sourceDetailMessageType"`
 	// The identifier of the rule.  For a managed rule, the value is the name of the managed rule. For a custom rule, the value is the ARN of the custom rule.
 	SourceIdentifier pulumi.StringOutput `pulumi:"sourceIdentifier"`
-	// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+	// Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
 	//
 	// Deprecated: Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
 	SourceMaximumExecutionFrequency pulumi.StringOutput `pulumi:"sourceMaximumExecutionFrequency"`
 	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values:  `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule
 	SourceOwner pulumi.StringOutput `pulumi:"sourceOwner"`
-	// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+	// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The rule monitors the tag key, only applies to rules created based on managed rules.
 	TagKeyScope pulumi.StringPtrOutput `pulumi:"tagKeyScope"`
@@ -186,59 +176,59 @@ func GetRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Rule resources.
 type ruleState struct {
-	// The ID of Alicloud account.
+	// (Int) The ID of Alicloud account.
 	AccountId *int `pulumi:"accountId"`
-	// compliance information.
-	Compliance *RuleCompliance `pulumi:"compliance"`
-	// Compliance Package ID.
+	// (String) Compliance Package ID.
 	CompliancePackId *string `pulumi:"compliancePackId"`
-	// config rule arn.
+	// compliance information.
+	Compliances []RuleCompliance `pulumi:"compliances"`
+	// (String) config rule arn.
 	ConfigRuleArn *string `pulumi:"configRuleArn"`
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId *string `pulumi:"configRuleId"`
-	// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+	// The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
 	ConfigRuleTriggerTypes *string `pulumi:"configRuleTriggerTypes"`
-	// The timestamp when the rule was created.
+	// (Int) The timestamp when the rule was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The description of the rule.
 	Description *string `pulumi:"description"`
-	// The event source of the rule.
+	// (String) The event source of the rule.
 	EventSource *string `pulumi:"eventSource"`
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope *string `pulumi:"excludeResourceIdsScope"`
 	// The settings of the input parameters for the rule.
 	InputParameters map[string]string `pulumi:"inputParameters"`
-	// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+	// The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
 	MaximumExecutionFrequency *string `pulumi:"maximumExecutionFrequency"`
-	// The timestamp when the rule was last modified.
+	// (Int) The timestamp when the rule was last modified.
 	ModifiedTimestamp *int `pulumi:"modifiedTimestamp"`
 	// The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
 	RegionIdsScope *string `pulumi:"regionIdsScope"`
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope *string `pulumi:"resourceGroupIdsScope"`
-	// The types of the resources to be evaluated against the rule.
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
 	ResourceTypesScopes []string `pulumi:"resourceTypesScopes"`
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info
 	RiskLevel *int `pulumi:"riskLevel"`
 	// The name of the rule.
 	RuleName *string `pulumi:"ruleName"`
-	// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+	// Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
 	//
 	// Deprecated: Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
 	ScopeComplianceResourceTypes *string `pulumi:"scopeComplianceResourceTypes"`
-	// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+	// Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
 	//
 	// Deprecated: Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
 	SourceDetailMessageType *string `pulumi:"sourceDetailMessageType"`
 	// The identifier of the rule.  For a managed rule, the value is the name of the managed rule. For a custom rule, the value is the ARN of the custom rule.
 	SourceIdentifier *string `pulumi:"sourceIdentifier"`
-	// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+	// Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
 	//
 	// Deprecated: Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
 	SourceMaximumExecutionFrequency *string `pulumi:"sourceMaximumExecutionFrequency"`
 	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values:  `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule
 	SourceOwner *string `pulumi:"sourceOwner"`
-	// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+	// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
 	Status *string `pulumi:"status"`
 	// The rule monitors the tag key, only applies to rules created based on managed rules.
 	TagKeyScope *string `pulumi:"tagKeyScope"`
@@ -249,59 +239,59 @@ type ruleState struct {
 }
 
 type RuleState struct {
-	// The ID of Alicloud account.
+	// (Int) The ID of Alicloud account.
 	AccountId pulumi.IntPtrInput
-	// compliance information.
-	Compliance RuleCompliancePtrInput
-	// Compliance Package ID.
+	// (String) Compliance Package ID.
 	CompliancePackId pulumi.StringPtrInput
-	// config rule arn.
+	// compliance information.
+	Compliances RuleComplianceArrayInput
+	// (String) config rule arn.
 	ConfigRuleArn pulumi.StringPtrInput
-	// The ID of the rule.
+	// (String) The ID of the rule.
 	ConfigRuleId pulumi.StringPtrInput
-	// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+	// The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
 	ConfigRuleTriggerTypes pulumi.StringPtrInput
-	// The timestamp when the rule was created.
+	// (Int) The timestamp when the rule was created.
 	CreateTime pulumi.IntPtrInput
 	// The description of the rule.
 	Description pulumi.StringPtrInput
-	// The event source of the rule.
+	// (String) The event source of the rule.
 	EventSource pulumi.StringPtrInput
 	// The rule monitors excluded resource IDs, multiple of which are separated by commas, only applies to rules created based on managed rules, , custom rule this field is empty.
 	ExcludeResourceIdsScope pulumi.StringPtrInput
 	// The settings of the input parameters for the rule.
 	InputParameters pulumi.StringMapInput
-	// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+	// The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
 	MaximumExecutionFrequency pulumi.StringPtrInput
-	// The timestamp when the rule was last modified.
+	// (Int) The timestamp when the rule was last modified.
 	ModifiedTimestamp pulumi.IntPtrInput
 	// The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
 	RegionIdsScope pulumi.StringPtrInput
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope pulumi.StringPtrInput
-	// The types of the resources to be evaluated against the rule.
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
 	ResourceTypesScopes pulumi.StringArrayInput
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info
 	RiskLevel pulumi.IntPtrInput
 	// The name of the rule.
 	RuleName pulumi.StringPtrInput
-	// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+	// Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
 	//
 	// Deprecated: Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
 	ScopeComplianceResourceTypes pulumi.StringPtrInput
-	// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+	// Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
 	//
 	// Deprecated: Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
 	SourceDetailMessageType pulumi.StringPtrInput
 	// The identifier of the rule.  For a managed rule, the value is the name of the managed rule. For a custom rule, the value is the ARN of the custom rule.
 	SourceIdentifier pulumi.StringPtrInput
-	// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+	// Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
 	//
 	// Deprecated: Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
 	SourceMaximumExecutionFrequency pulumi.StringPtrInput
 	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values:  `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule
 	SourceOwner pulumi.StringPtrInput
-	// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+	// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
 	Status pulumi.StringPtrInput
 	// The rule monitors the tag key, only applies to rules created based on managed rules.
 	TagKeyScope pulumi.StringPtrInput
@@ -322,7 +312,7 @@ func RuleExists(ctx *pulumi.Context,
 }
 
 type ruleArgs struct {
-	// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+	// The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
 	ConfigRuleTriggerTypes *string `pulumi:"configRuleTriggerTypes"`
 	// The description of the rule.
 	Description *string `pulumi:"description"`
@@ -330,35 +320,35 @@ type ruleArgs struct {
 	ExcludeResourceIdsScope *string `pulumi:"excludeResourceIdsScope"`
 	// The settings of the input parameters for the rule.
 	InputParameters map[string]string `pulumi:"inputParameters"`
-	// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+	// The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
 	MaximumExecutionFrequency *string `pulumi:"maximumExecutionFrequency"`
 	// The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
 	RegionIdsScope *string `pulumi:"regionIdsScope"`
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope *string `pulumi:"resourceGroupIdsScope"`
-	// The types of the resources to be evaluated against the rule.
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
 	ResourceTypesScopes []string `pulumi:"resourceTypesScopes"`
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info
 	RiskLevel int `pulumi:"riskLevel"`
 	// The name of the rule.
 	RuleName string `pulumi:"ruleName"`
-	// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+	// Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
 	//
 	// Deprecated: Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
 	ScopeComplianceResourceTypes *string `pulumi:"scopeComplianceResourceTypes"`
-	// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+	// Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
 	//
 	// Deprecated: Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
 	SourceDetailMessageType *string `pulumi:"sourceDetailMessageType"`
 	// The identifier of the rule.  For a managed rule, the value is the name of the managed rule. For a custom rule, the value is the ARN of the custom rule.
 	SourceIdentifier string `pulumi:"sourceIdentifier"`
-	// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+	// Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
 	//
 	// Deprecated: Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
 	SourceMaximumExecutionFrequency *string `pulumi:"sourceMaximumExecutionFrequency"`
 	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values:  `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule
 	SourceOwner string `pulumi:"sourceOwner"`
-	// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+	// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
 	Status *string `pulumi:"status"`
 	// The rule monitors the tag key, only applies to rules created based on managed rules.
 	TagKeyScope *string `pulumi:"tagKeyScope"`
@@ -370,7 +360,7 @@ type ruleArgs struct {
 
 // The set of arguments for constructing a Rule resource.
 type RuleArgs struct {
-	// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+	// The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
 	ConfigRuleTriggerTypes pulumi.StringPtrInput
 	// The description of the rule.
 	Description pulumi.StringPtrInput
@@ -378,35 +368,35 @@ type RuleArgs struct {
 	ExcludeResourceIdsScope pulumi.StringPtrInput
 	// The settings of the input parameters for the rule.
 	InputParameters pulumi.StringMapInput
-	// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+	// The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
 	MaximumExecutionFrequency pulumi.StringPtrInput
 	// The rule monitors region IDs, separated by commas, only applies to rules created based on managed rules.
 	RegionIdsScope pulumi.StringPtrInput
 	// The rule monitors resource group IDs, separated by commas, only applies to rules created based on managed rules.
 	ResourceGroupIdsScope pulumi.StringPtrInput
-	// The types of the resources to be evaluated against the rule.
+	// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
 	ResourceTypesScopes pulumi.StringArrayInput
 	// The risk level of the resources that are not compliant with the rule. Valid values:  `1`: critical `2`: warning `3`: info
 	RiskLevel pulumi.IntInput
 	// The name of the rule.
 	RuleName pulumi.StringInput
-	// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+	// Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
 	//
 	// Deprecated: Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
 	ScopeComplianceResourceTypes pulumi.StringPtrInput
-	// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+	// Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
 	//
 	// Deprecated: Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
 	SourceDetailMessageType pulumi.StringPtrInput
 	// The identifier of the rule.  For a managed rule, the value is the name of the managed rule. For a custom rule, the value is the ARN of the custom rule.
 	SourceIdentifier pulumi.StringInput
-	// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+	// Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
 	//
 	// Deprecated: Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
 	SourceMaximumExecutionFrequency pulumi.StringPtrInput
 	// Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values:  `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule
 	SourceOwner pulumi.StringInput
-	// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+	// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
 	Status pulumi.StringPtrInput
 	// The rule monitors the tag key, only applies to rules created based on managed rules.
 	TagKeyScope pulumi.StringPtrInput
@@ -503,37 +493,37 @@ func (o RuleOutput) ToRuleOutputWithContext(ctx context.Context) RuleOutput {
 	return o
 }
 
-// The ID of Alicloud account.
+// (Int) The ID of Alicloud account.
 func (o RuleOutput) AccountId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntOutput { return v.AccountId }).(pulumi.IntOutput)
 }
 
-// compliance information.
-func (o RuleOutput) Compliance() RuleComplianceOutput {
-	return o.ApplyT(func(v *Rule) RuleComplianceOutput { return v.Compliance }).(RuleComplianceOutput)
-}
-
-// Compliance Package ID.
+// (String) Compliance Package ID.
 func (o RuleOutput) CompliancePackId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.CompliancePackId }).(pulumi.StringOutput)
 }
 
-// config rule arn.
+// compliance information.
+func (o RuleOutput) Compliances() RuleComplianceArrayOutput {
+	return o.ApplyT(func(v *Rule) RuleComplianceArrayOutput { return v.Compliances }).(RuleComplianceArrayOutput)
+}
+
+// (String) config rule arn.
 func (o RuleOutput) ConfigRuleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.ConfigRuleArn }).(pulumi.StringOutput)
 }
 
-// The ID of the rule.
+// (String) The ID of the rule.
 func (o RuleOutput) ConfigRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.ConfigRuleId }).(pulumi.StringOutput)
 }
 
-// The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+// The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
 func (o RuleOutput) ConfigRuleTriggerTypes() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.ConfigRuleTriggerTypes }).(pulumi.StringOutput)
 }
 
-// The timestamp when the rule was created.
+// (Int) The timestamp when the rule was created.
 func (o RuleOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -543,7 +533,7 @@ func (o RuleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The event source of the rule.
+// (String) The event source of the rule.
 func (o RuleOutput) EventSource() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.EventSource }).(pulumi.StringOutput)
 }
@@ -558,12 +548,12 @@ func (o RuleOutput) InputParameters() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringMapOutput { return v.InputParameters }).(pulumi.StringMapOutput)
 }
 
-// The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+// The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
 func (o RuleOutput) MaximumExecutionFrequency() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.MaximumExecutionFrequency }).(pulumi.StringOutput)
 }
 
-// The timestamp when the rule was last modified.
+// (Int) The timestamp when the rule was last modified.
 func (o RuleOutput) ModifiedTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v *Rule) pulumi.IntOutput { return v.ModifiedTimestamp }).(pulumi.IntOutput)
 }
@@ -578,7 +568,7 @@ func (o RuleOutput) ResourceGroupIdsScope() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringPtrOutput { return v.ResourceGroupIdsScope }).(pulumi.StringPtrOutput)
 }
 
-// The types of the resources to be evaluated against the rule.
+// The resource types to evaluate, such as `["ACS::ECS::Instance"]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
 func (o RuleOutput) ResourceTypesScopes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringArrayOutput { return v.ResourceTypesScopes }).(pulumi.StringArrayOutput)
 }
@@ -593,14 +583,14 @@ func (o RuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.RuleName }).(pulumi.StringOutput)
 }
 
-// Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
+// Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
 //
 // Deprecated: Field 'scope_compliance_resource_types' has been deprecated from provider version 1.124.1. New field 'resource_types_scope' instead.
 func (o RuleOutput) ScopeComplianceResourceTypes() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.ScopeComplianceResourceTypes }).(pulumi.StringOutput)
 }
 
-// Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
+// Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
 //
 // Deprecated: Field 'source_detail_message_type' has been deprecated from provider version 1.124.1. New field 'config_rule_trigger_types' instead.
 func (o RuleOutput) SourceDetailMessageType() pulumi.StringOutput {
@@ -612,7 +602,7 @@ func (o RuleOutput) SourceIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.SourceIdentifier }).(pulumi.StringOutput)
 }
 
-// Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
+// Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
 //
 // Deprecated: Field 'source_maximum_execution_frequency' has been deprecated from provider version 1.124.1. New field 'maximum_execution_frequency' instead.
 func (o RuleOutput) SourceMaximumExecutionFrequency() pulumi.StringOutput {
@@ -624,7 +614,7 @@ func (o RuleOutput) SourceOwner() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.SourceOwner }).(pulumi.StringOutput)
 }
 
-// The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+// The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
 func (o RuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Rule) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

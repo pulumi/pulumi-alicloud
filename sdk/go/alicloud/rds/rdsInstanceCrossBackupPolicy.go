@@ -117,21 +117,21 @@ import (
 type RdsInstanceCrossBackupPolicy struct {
 	pulumi.CustomResourceState
 
-	// The status of the overall cross-region backup switch on the instance. Valid values:
+	// (String) The status of the overall cross-region backup switch on the instance. Valid values:
 	// - Disabled
 	// - Enable
 	BackupEnabled pulumi.StringOutput `pulumi:"backupEnabled"`
-	// The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	BackupEnabledTime pulumi.StringOutput `pulumi:"backupEnabledTime"`
 	// The ID of the destination region where the cross-region backup files of the instance are stored.
 	CrossBackupRegion pulumi.StringOutput `pulumi:"crossBackupRegion"`
-	// The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+	// (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
 	CrossBackupType pulumi.StringOutput `pulumi:"crossBackupType"`
-	// The state of the instance. For more information, see Instance status.
+	// (String) The state of the instance. For more information, see Instance status.
 	DbInstanceStatus pulumi.StringOutput `pulumi:"dbInstanceStatus"`
 	// The ID of the instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The lock status of the instance. Valid values:
+	// (String) The lock status of the instance. Valid values:
 	// - Unlock: The instance is not locked.
 	// - ManualLock: The instance is manually locked.
 	// - LockByExpiration: The instance is locked upon expiration.
@@ -139,14 +139,14 @@ type RdsInstanceCrossBackupPolicy struct {
 	// - LockByDiskQuota: The instance is automatically locked because its storage space is exhausted. In this situation, the instance is inaccessible.
 	LockMode pulumi.StringOutput `pulumi:"lockMode"`
 	// The status of the cross-region log backup feature on the instance. Valid values:
-	// - Enable: Enables the feature.
-	// - Disabled: Disables the feature.
+	// - `Enable`: Enables the feature.
+	// - `Disabled`: Disables the feature.
 	LogBackupEnabled pulumi.StringOutput `pulumi:"logBackupEnabled"`
-	// The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	LogBackupEnabledTime pulumi.StringOutput `pulumi:"logBackupEnabledTime"`
-	// The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+	// (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
 	RetentType pulumi.StringOutput `pulumi:"retentType"`
-	// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+	// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
 	Retention pulumi.IntOutput `pulumi:"retention"`
 }
 
@@ -186,21 +186,21 @@ func GetRdsInstanceCrossBackupPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RdsInstanceCrossBackupPolicy resources.
 type rdsInstanceCrossBackupPolicyState struct {
-	// The status of the overall cross-region backup switch on the instance. Valid values:
+	// (String) The status of the overall cross-region backup switch on the instance. Valid values:
 	// - Disabled
 	// - Enable
 	BackupEnabled *string `pulumi:"backupEnabled"`
-	// The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	BackupEnabledTime *string `pulumi:"backupEnabledTime"`
 	// The ID of the destination region where the cross-region backup files of the instance are stored.
 	CrossBackupRegion *string `pulumi:"crossBackupRegion"`
-	// The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+	// (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
 	CrossBackupType *string `pulumi:"crossBackupType"`
-	// The state of the instance. For more information, see Instance status.
+	// (String) The state of the instance. For more information, see Instance status.
 	DbInstanceStatus *string `pulumi:"dbInstanceStatus"`
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The lock status of the instance. Valid values:
+	// (String) The lock status of the instance. Valid values:
 	// - Unlock: The instance is not locked.
 	// - ManualLock: The instance is manually locked.
 	// - LockByExpiration: The instance is locked upon expiration.
@@ -208,33 +208,33 @@ type rdsInstanceCrossBackupPolicyState struct {
 	// - LockByDiskQuota: The instance is automatically locked because its storage space is exhausted. In this situation, the instance is inaccessible.
 	LockMode *string `pulumi:"lockMode"`
 	// The status of the cross-region log backup feature on the instance. Valid values:
-	// - Enable: Enables the feature.
-	// - Disabled: Disables the feature.
+	// - `Enable`: Enables the feature.
+	// - `Disabled`: Disables the feature.
 	LogBackupEnabled *string `pulumi:"logBackupEnabled"`
-	// The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	LogBackupEnabledTime *string `pulumi:"logBackupEnabledTime"`
-	// The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+	// (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
 	RetentType *string `pulumi:"retentType"`
-	// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+	// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
 	Retention *int `pulumi:"retention"`
 }
 
 type RdsInstanceCrossBackupPolicyState struct {
-	// The status of the overall cross-region backup switch on the instance. Valid values:
+	// (String) The status of the overall cross-region backup switch on the instance. Valid values:
 	// - Disabled
 	// - Enable
 	BackupEnabled pulumi.StringPtrInput
-	// The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	BackupEnabledTime pulumi.StringPtrInput
 	// The ID of the destination region where the cross-region backup files of the instance are stored.
 	CrossBackupRegion pulumi.StringPtrInput
-	// The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+	// (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
 	CrossBackupType pulumi.StringPtrInput
-	// The state of the instance. For more information, see Instance status.
+	// (String) The state of the instance. For more information, see Instance status.
 	DbInstanceStatus pulumi.StringPtrInput
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The lock status of the instance. Valid values:
+	// (String) The lock status of the instance. Valid values:
 	// - Unlock: The instance is not locked.
 	// - ManualLock: The instance is manually locked.
 	// - LockByExpiration: The instance is locked upon expiration.
@@ -242,14 +242,14 @@ type RdsInstanceCrossBackupPolicyState struct {
 	// - LockByDiskQuota: The instance is automatically locked because its storage space is exhausted. In this situation, the instance is inaccessible.
 	LockMode pulumi.StringPtrInput
 	// The status of the cross-region log backup feature on the instance. Valid values:
-	// - Enable: Enables the feature.
-	// - Disabled: Disables the feature.
+	// - `Enable`: Enables the feature.
+	// - `Disabled`: Disables the feature.
 	LogBackupEnabled pulumi.StringPtrInput
-	// The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+	// (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 	LogBackupEnabledTime pulumi.StringPtrInput
-	// The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+	// (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
 	RetentType pulumi.StringPtrInput
-	// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+	// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
 	Retention pulumi.IntPtrInput
 }
 
@@ -269,10 +269,10 @@ type rdsInstanceCrossBackupPolicyArgs struct {
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
 	// The status of the cross-region log backup feature on the instance. Valid values:
-	// - Enable: Enables the feature.
-	// - Disabled: Disables the feature.
+	// - `Enable`: Enables the feature.
+	// - `Disabled`: Disables the feature.
 	LogBackupEnabled *string `pulumi:"logBackupEnabled"`
-	// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+	// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
 	Retention *int `pulumi:"retention"`
 }
 
@@ -283,10 +283,10 @@ type RdsInstanceCrossBackupPolicyArgs struct {
 	// The ID of the instance.
 	InstanceId pulumi.StringInput
 	// The status of the cross-region log backup feature on the instance. Valid values:
-	// - Enable: Enables the feature.
-	// - Disabled: Disables the feature.
+	// - `Enable`: Enables the feature.
+	// - `Disabled`: Disables the feature.
 	LogBackupEnabled pulumi.StringPtrInput
-	// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+	// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
 	Retention pulumi.IntPtrInput
 }
 
@@ -377,14 +377,14 @@ func (o RdsInstanceCrossBackupPolicyOutput) ToRdsInstanceCrossBackupPolicyOutput
 	return o
 }
 
-// The status of the overall cross-region backup switch on the instance. Valid values:
+// (String) The status of the overall cross-region backup switch on the instance. Valid values:
 // - Disabled
 // - Enable
 func (o RdsInstanceCrossBackupPolicyOutput) BackupEnabled() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.BackupEnabled }).(pulumi.StringOutput)
 }
 
-// The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o RdsInstanceCrossBackupPolicyOutput) BackupEnabledTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.BackupEnabledTime }).(pulumi.StringOutput)
 }
@@ -394,12 +394,12 @@ func (o RdsInstanceCrossBackupPolicyOutput) CrossBackupRegion() pulumi.StringOut
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.CrossBackupRegion }).(pulumi.StringOutput)
 }
 
-// The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+// (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
 func (o RdsInstanceCrossBackupPolicyOutput) CrossBackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.CrossBackupType }).(pulumi.StringOutput)
 }
 
-// The state of the instance. For more information, see Instance status.
+// (String) The state of the instance. For more information, see Instance status.
 func (o RdsInstanceCrossBackupPolicyOutput) DbInstanceStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.DbInstanceStatus }).(pulumi.StringOutput)
 }
@@ -409,7 +409,7 @@ func (o RdsInstanceCrossBackupPolicyOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The lock status of the instance. Valid values:
+// (String) The lock status of the instance. Valid values:
 // - Unlock: The instance is not locked.
 // - ManualLock: The instance is manually locked.
 // - LockByExpiration: The instance is locked upon expiration.
@@ -420,23 +420,23 @@ func (o RdsInstanceCrossBackupPolicyOutput) LockMode() pulumi.StringOutput {
 }
 
 // The status of the cross-region log backup feature on the instance. Valid values:
-// - Enable: Enables the feature.
-// - Disabled: Disables the feature.
+// - `Enable`: Enables the feature.
+// - `Disabled`: Disables the feature.
 func (o RdsInstanceCrossBackupPolicyOutput) LogBackupEnabled() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.LogBackupEnabled }).(pulumi.StringOutput)
 }
 
-// The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+// (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
 func (o RdsInstanceCrossBackupPolicyOutput) LogBackupEnabledTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.LogBackupEnabledTime }).(pulumi.StringOutput)
 }
 
-// The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+// (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
 func (o RdsInstanceCrossBackupPolicyOutput) RetentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.StringOutput { return v.RetentType }).(pulumi.StringOutput)
 }
 
-// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
 func (o RdsInstanceCrossBackupPolicyOutput) Retention() pulumi.IntOutput {
 	return o.ApplyT(func(v *RdsInstanceCrossBackupPolicy) pulumi.IntOutput { return v.Retention }).(pulumi.IntOutput)
 }

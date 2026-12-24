@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetHpcClustersClusterResult
     {
         /// <summary>
-        /// The description of ECS Hpc Cluster.
+        /// (String) The description of ECS Hpc Cluster.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Hpc Cluster.
+        /// (String) The ID of the Hpc Cluster.
         /// </summary>
         public readonly string HpcClusterId;
         /// <summary>
-        /// The ID of the Hpc Cluster.
+        /// (String) The ID of the Hpc Cluster.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of ECS Hpc Cluster.
+        /// (String) The name of ECS Hpc Cluster.
         /// </summary>
         public readonly string Name;
 

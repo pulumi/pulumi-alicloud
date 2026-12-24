@@ -96,11 +96,14 @@ type IntegrationPolicy struct {
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// The policy name.
 	IntegrationPolicyName pulumi.StringOutput `pulumi:"integrationPolicyName"`
-	// The policy type.
+	// The type of the integration policy. Valid values:
+	// - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+	// - `ECS`: The Elastic Compute Service hosts.
+	// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
 	PolicyType pulumi.StringOutput `pulumi:"policyType"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The workspace.
+	// The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
 	Workspace pulumi.StringOutput `pulumi:"workspace"`
 }
 
@@ -149,11 +152,14 @@ type integrationPolicyState struct {
 	Force *bool `pulumi:"force"`
 	// The policy name.
 	IntegrationPolicyName *string `pulumi:"integrationPolicyName"`
-	// The policy type.
+	// The type of the integration policy. Valid values:
+	// - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+	// - `ECS`: The Elastic Compute Service hosts.
+	// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
 	PolicyType *string `pulumi:"policyType"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
-	// The workspace.
+	// The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
 	Workspace *string `pulumi:"workspace"`
 }
 
@@ -164,11 +170,14 @@ type IntegrationPolicyState struct {
 	Force pulumi.BoolPtrInput
 	// The policy name.
 	IntegrationPolicyName pulumi.StringPtrInput
-	// The policy type.
+	// The type of the integration policy. Valid values:
+	// - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+	// - `ECS`: The Elastic Compute Service hosts.
+	// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
 	PolicyType pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
-	// The workspace.
+	// The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
 	Workspace pulumi.StringPtrInput
 }
 
@@ -189,9 +198,12 @@ type integrationPolicyArgs struct {
 	Force *bool `pulumi:"force"`
 	// The policy name.
 	IntegrationPolicyName string `pulumi:"integrationPolicyName"`
-	// The policy type.
+	// The type of the integration policy. Valid values:
+	// - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+	// - `ECS`: The Elastic Compute Service hosts.
+	// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
 	PolicyType string `pulumi:"policyType"`
-	// The workspace.
+	// The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
 	Workspace string `pulumi:"workspace"`
 }
 
@@ -203,9 +215,12 @@ type IntegrationPolicyArgs struct {
 	Force pulumi.BoolPtrInput
 	// The policy name.
 	IntegrationPolicyName pulumi.StringInput
-	// The policy type.
+	// The type of the integration policy. Valid values:
+	// - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+	// - `ECS`: The Elastic Compute Service hosts.
+	// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
 	PolicyType pulumi.StringInput
-	// The workspace.
+	// The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
 	Workspace pulumi.StringInput
 }
 
@@ -311,17 +326,20 @@ func (o IntegrationPolicyOutput) IntegrationPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntegrationPolicy) pulumi.StringOutput { return v.IntegrationPolicyName }).(pulumi.StringOutput)
 }
 
-// The policy type.
+// The type of the integration policy. Valid values:
+// - `CS`: The Container Service clusters. The `entityGroup` block specifies the cluster to integrate (`clusterId`).
+// - `ECS`: The Elastic Compute Service hosts.
+// - `Cloud`: The cloud services integrated through cloud add-ons, for example the `cloud-acs-ecs` add-on.
 func (o IntegrationPolicyOutput) PolicyType() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntegrationPolicy) pulumi.StringOutput { return v.PolicyType }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o IntegrationPolicyOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntegrationPolicy) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The workspace.
+// The ID of the workspace to which the policy belongs, for example the `id` of an `cms.Workspace` resource.
 func (o IntegrationPolicyOutput) Workspace() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntegrationPolicy) pulumi.StringOutput { return v.Workspace }).(pulumi.StringOutput)
 }

@@ -109,24 +109,24 @@ type GetServerGroupsArgs struct {
 // A collection of values returned by getServerGroups.
 type GetServerGroupsResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of Server Groups. Each element contains the following attributes:
+	// A list of Server Groups.
 	Groups []GetServerGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Server Group names.
+	// (List) A list of Server Group names.
 	Names           []string `pulumi:"names"`
 	OutputFile      *string  `pulumi:"outputFile"`
 	ResourceGroupId *string  `pulumi:"resourceGroupId"`
 	ServerGroupIds  []string `pulumi:"serverGroupIds"`
-	// The name of the Server Group.
+	// (String) The name of the Server Group.
 	ServerGroupName *string `pulumi:"serverGroupName"`
-	// The status of the server.
+	// (String) The status of the server.
 	Status *string `pulumi:"status"`
-	// The tags of the resource. **Note:** `tags` takes effect only if `enableDetails` is set to `true`.
+	// (Map) The tags of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -182,7 +182,7 @@ func (o GetServerGroupsResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Server Groups. Each element contains the following attributes:
+// A list of Server Groups.
 func (o GetServerGroupsResultOutput) Groups() GetServerGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []GetServerGroupsGroup { return v.Groups }).(GetServerGroupsGroupArrayOutput)
 }
@@ -200,7 +200,7 @@ func (o GetServerGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Server Group names.
+// (List) A list of Server Group names.
 func (o GetServerGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -217,22 +217,22 @@ func (o GetServerGroupsResultOutput) ServerGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []string { return v.ServerGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The name of the Server Group.
+// (String) The name of the Server Group.
 func (o GetServerGroupsResultOutput) ServerGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.ServerGroupName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the server.
+// (String) The status of the server.
 func (o GetServerGroupsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the resource. **Note:** `tags` takes effect only if `enableDetails` is set to `true`.
+// (Map) The tags of the resource.
 func (o GetServerGroupsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetServerGroupsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.Ens
     public partial class Snapshot : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+        /// (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.Ens
         public Output<string?> SnapshotName { get; private set; } = null!;
 
         /// <summary>
-        /// Snapshot Status. Valid values: creating, available, deleting, error.
+        /// (String) Snapshot Status. Valid values: `Creating`, `Available`, `Deleting`, `Error`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.Ens
     public sealed class SnapshotState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+        /// (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -207,7 +207,7 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? SnapshotName { get; set; }
 
         /// <summary>
-        /// Snapshot Status. Valid values: creating, available, deleting, error.
+        /// (String) Snapshot Status. Valid values: `Creating`, `Available`, `Deleting`, `Error`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

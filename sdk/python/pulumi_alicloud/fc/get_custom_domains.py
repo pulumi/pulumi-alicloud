@@ -51,7 +51,7 @@ class GetCustomDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetCustomDomainsDomainResult']:
         """
-        A list of custom domains, including the following attributes:
+        A list of custom domains.
         """
         return pulumi.get(self, "domains")
 
@@ -67,7 +67,7 @@ class GetCustomDomainsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of custom domain ids.
+        (List) A list of custom domain ids.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetCustomDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of custom domain names.
+        (List) A list of custom domain names.
         """
         return pulumi.get(self, "names")
 
@@ -111,7 +111,7 @@ def get_custom_domains(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in 1.98.0+
+    > **NOTE:** Available since v1.98.0
 
     ## Example Usage
 
@@ -149,7 +149,7 @@ def get_custom_domains_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_
     """
     This data source provides the Function Compute custom domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in 1.98.0+
+    > **NOTE:** Available since v1.98.0
 
     ## Example Usage
 

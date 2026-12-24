@@ -90,7 +90,7 @@ export class AiModelProvider extends pulumi.CustomResource {
      */
     declare public readonly gatewayId: pulumi.Output<string>;
     /**
-     * The number of model cards currently associated with the model supplier.
+     * (Int) The number of model cards currently associated with the model supplier.
      */
     declare public /*out*/ readonly modelCount: pulumi.Output<number>;
     /**
@@ -102,11 +102,11 @@ export class AiModelProvider extends pulumi.CustomResource {
      */
     declare public readonly serviceIds: pulumi.Output<string[] | undefined>;
     /**
-     * Model supplier source.
+     * (String) Model supplier source.
      */
     declare public /*out*/ readonly source: pulumi.Output<string>;
     /**
-     * The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+     * (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<string>;
 
@@ -167,7 +167,7 @@ export interface AiModelProviderState {
      */
     gatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The number of model cards currently associated with the model supplier.
+     * (Int) The number of model cards currently associated with the model supplier.
      */
     modelCount?: pulumi.Input<number | undefined>;
     /**
@@ -179,11 +179,11 @@ export interface AiModelProviderState {
      */
     serviceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Model supplier source.
+     * (String) Model supplier source.
      */
     source?: pulumi.Input<string | undefined>;
     /**
-     * The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+     * (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
      */
     updateTime?: pulumi.Input<string | undefined>;
 }

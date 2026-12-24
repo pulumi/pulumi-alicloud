@@ -21,30 +21,30 @@ public final class GetBandwidthPackagesResult {
      */
     private String id;
     /**
-     * @return A list of specific CEN Bandwidth Package IDs.
+     * @return (List) A list of specific CEN Bandwidth Package IDs.
      * 
      */
     private List<String> ids;
     private @Nullable Boolean includeReservationData;
     /**
-     * @return The ID of the CEN instance that are associated with the bandwidth package.
+     * @return (String) The ID of the CEN instance that are associated with the bandwidth package.
      * 
      */
     private @Nullable String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return (Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
+     * @return (List, Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of CEN bandwidth package. Each element contains the following attributes:
+     * @return A list of CEN bandwidth package.
      * 
      */
     private List<GetBandwidthPackagesPackage> packages;
     /**
-     * @return Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
+     * @return (String) Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
      * 
      */
     private @Nullable String status;
@@ -58,7 +58,7 @@ public final class GetBandwidthPackagesResult {
         return this.id;
     }
     /**
-     * @return A list of specific CEN Bandwidth Package IDs.
+     * @return (List) A list of specific CEN Bandwidth Package IDs.
      * 
      */
     public List<String> ids() {
@@ -68,7 +68,7 @@ public final class GetBandwidthPackagesResult {
         return Optional.ofNullable(this.includeReservationData);
     }
     /**
-     * @return The ID of the CEN instance that are associated with the bandwidth package.
+     * @return (String) The ID of the CEN instance that are associated with the bandwidth package.
      * 
      */
     public Optional<String> instanceId() {
@@ -78,7 +78,7 @@ public final class GetBandwidthPackagesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return (Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
+     * @return (List, Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
      * 
      */
     public List<String> names() {
@@ -88,14 +88,14 @@ public final class GetBandwidthPackagesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of CEN bandwidth package. Each element contains the following attributes:
+     * @return A list of CEN bandwidth package.
      * 
      */
     public List<GetBandwidthPackagesPackage> packages() {
         return this.packages;
     }
     /**
-     * @return Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
+     * @return (String) Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
      * 
      */
     public Optional<String> status() {

@@ -21,6 +21,7 @@ __all__ = ['InstanceArgs', 'Instance']
 @pulumi.input_type
 class InstanceArgs:
     def __init__(__self__, *,
+                 additional_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allocate_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_release_time: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
@@ -64,10 +65,11 @@ class InstanceArgs:
                  maintenance_action: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_notify: pulumi.Input[Optional[_builtins.bool]] = None,
                  maintenance_time: pulumi.Input[Optional['InstanceMaintenanceTimeArgs']] = None,
+                 managed_host_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']] = None,
+                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_inherit: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -111,23 +113,29 @@ class InstanceArgs:
         """
         The set of arguments for constructing a Instance resource.
 
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_attributes: A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+               
+               > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managed_host_id` is refreshed from the response only when `managed_host_id` is configured.
         :param pulumi.Input[_builtins.bool] allocate_public_ip: Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
                The time follows the ISO 8601 standard and is in UTC time. Format: yyyy-MM-ddTHH:mm:ssZ. It must be at least half an hour later than the current time and less than 3 years since the current time.
                Setting it to null can cancel automatic release feature, and the ECS instance will not be released automatically.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to 1. Valid value:
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to `1`. Valid value:
                - [1, 2, 3, 6, 12] when `period_unit` in "Month"
                - [1, 2, 3] when `period_unit` in "Week"
         :param pulumi.Input[_builtins.str] availability_zone: The Zone to start the instance in. It is ignored and will be computed when set `vswitch_id`.
         :param pulumi.Input['InstanceCpuOptionsArgs'] cpu_options: The options of cpu. See `cpu_options` below.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+               
                > **NOTE:** `credit_specification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceDataDiskArgs']]] data_disks: The list of data disks created with instance. **Note: The parameter is immutable after resource creation.** This resource only configures these disks during instance creation; it does not update or refresh the inline disk settings. See `data_disks` below.
-        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spot_strategy`, `spot_price_limit` and `managed_host_id`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. It does not work when the instance is spot. Default value: `false`.
-        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance.
+               
+               > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deployment_set_id` = "".
         :param pulumi.Input[_builtins.str] description: Description of the instance, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Default value is null.
-        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to false.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to `false`.
                - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
                - false: A request is sent. If the validation succeeds, the instance is created.
         :param pulumi.Input[_builtins.bool] enable_high_density_mode: Specifies whether to enable the high density mode for the instance. Valid values: `true`, `false`.
@@ -138,33 +146,50 @@ class InstanceArgs:
                
                > **NOTE:** VPC traffic encryption is currently in private preview. To use this feature, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to request access.
         :param pulumi.Input[_builtins.bool] force_delete: If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
         :param pulumi.Input[_builtins.str] host_name: Host name of the ECS, which is a string of at least two characters. “hostname” cannot start or end with “.” or “-“. In addition, two or more consecutive “.” or “-“ symbols are not allowed. On Windows, the host name can contain a maximum of 15 characters, which can be a combination of uppercase/lowercase letters, numerals, and “-“. The host name cannot contain dots (“.”) or contain only numeric characters. When it is changed, the instance will reboot to make the change take effect.
                On other OSs such as Linux, the host name can contain a maximum of 64 characters, which can be segments separated by dots (“.”), where each segment can contain uppercase/lowercase letters, numerals, or “_“. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. Default value: `enabled`.
-        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
-        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
+        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
                - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-               - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
-        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `image_id`, `launch_template_id` and `launch_template_name` must be specified.
         :param pulumi.Input['InstanceImageOptionsArgs'] image_options: The options of images. **Note: The parameter is immutable after resource creation.** See `image_options` below.
-        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-               **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Supported values:
+               - `PrePaid`: Subscription.
+               - `PostPaid`: Pay-as-you-go.
+               
+               > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
                However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
                there strongly recommends that `Don't change instance_charge_type frequentlly in one month`.
+               
+               > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
         :param pulumi.Input[_builtins.str] instance_metadata_tags: Specifies whether to expose the tags of the instance in the instance metadata. Valid values: `enabled`, `disabled`. Default value: `disabled`.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+               
+               > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`. At least one of `instance_type`, `launch_template_id` and `launch_template_name` must be specified.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+               
+               > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second). Value range: [1, 200]. If this value is not specified, then automatically sets it to 200 Mbps.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+               
+               > **NOTE:** From version 1.243.0, the default value `0` will be removed.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+               
+               > **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
         :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. **Note: The parameter is immutable after resource creation.** It only controls the I/O optimization option sent when creating the instance.
-        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+               
                > **NOTE:** When modifying `key_name`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+               
+               > **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating an instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] launch_template_id: The ID of the launch template. For more information, see [DescribeLaunchTemplates](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-describelaunchtemplates).To use a launch template to create an instance, you must use the `launch_template_id` or `launch_template_name` parameter to specify the launch template.
@@ -176,6 +201,11 @@ class InstanceArgs:
                * `AutoRedeploy` : fails the instance over, which may cause damage to the data disks attached to the instance.
         :param pulumi.Input[_builtins.bool] maintenance_notify: Specifies whether to send an event notification before instance shutdown. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input['InstanceMaintenanceTimeArgs'] maintenance_time: The time of maintenance. See `maintenance_time` below.
+        :param pulumi.Input[_builtins.str] managed_host_id: The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicated_host_id`.
+               
+               > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additional_attributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managed_host_id` is configured.
+               
+               > **NOTE:** You cannot specify both the `managed_host_id` and `dedicated_host_id` parameters.
         :param pulumi.Input[_builtins.int] network_card_index: The index of the network card for Primary ENI.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the Primary ENI.
                
@@ -183,8 +213,10 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input['InstanceNetworkInterfacesArgs'] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
-        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+               
+               > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
         :param pulumi.Input[_builtins.str] password: Password to an instance is a string of 8 to 30 characters. It must contain uppercase/lowercase letters and numerals, but cannot contain special symbols. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password preset in the image. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid and required when `instance_charge_type` is `PrePaid`. Valid values:
@@ -192,20 +224,22 @@ class InstanceArgs:
                - [1-3] when `period_unit` in "Week"
                
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
         :param pulumi.Input[_builtins.str] private_ip: Instance private IP address can be specified when you creating new instance. It is valid when `vswitch_id` is specified. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] private_pool_options_id: The ID of the private pool.
         :param pulumi.Input[_builtins.str] private_pool_options_match_criteria: The type of the private pool. Default value: `None`. Valid values:
                - `Open`: Open private pool.
-               - `Target`: Specified private pool. **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+               - `Target`: Specified private pool.
                - `None`: No private pool. The capacity in private pools is not used.
+               
+               > **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
         :param pulumi.Input[_builtins.int] queue_pair_number: The number of queues supported by the ERI.
-        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to "Normal". Valid values:
+        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the instance belongs.
-        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role.
                
                > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloud_efficiency` and `cloud_ssd` disk.
                
@@ -217,14 +251,18 @@ class InstanceArgs:
                
                > **NOTE:** From version 1.7.0, setting "internet_max_bandwidth_out" larger than 0 can allocate a public IP for an instance.
                Setting "internet_max_bandwidth_out" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-               However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+               However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internet_charge_type` is "PayByBandwidth".
                
                > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy.
-               - Active: Enable security enhancement strategy, it only works on system images.
-               - Deactive: Disable security enhancement strategy, it works on all images.
+               
+               > **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondary_private_ips`.
+               
+               > **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondary_private_ip_address_count`.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Supported values:
+               - `Active`: Enables the security enhancement strategy; it only works on system images.
+               - `Deactive`: Disables the security enhancement strategy; it works on all images.
                
                > **NOTE:** The ECS API does not return `security_enhancement_strategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `security_enhancement_strategy` is ignored and will not force the instance to be recreated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: A list of security group ids to associate with.
@@ -235,20 +273,25 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] spot_interruption_behavior: The interruption mode of the spot instance. Default value: `Terminate`. Valid values:
                - `Terminate`: The instance is released.
                - `Stop`: The instance is stopped in economical mode.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
-        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is 'PostPaid'. Value range:
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter `spot_strategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
+        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is `PostPaid`. Value range:
                - NoSpot: A regular Pay-As-You-Go instance.
-               - SpotWithPriceLimit: A price threshold for a spot instance
-               - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+               - `SpotWithPriceLimit`: A price threshold for a spot instance
+               - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
                
-               Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
-        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
-        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
+        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
+        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+               
+               > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               
                * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
                * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
-        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
+               
+               > **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
         :param pulumi.Input[_builtins.bool] system_disk_bursting_enabled: Specifies whether to enable the performance burst feature for the system disk. Valid values:
-        :param pulumi.Input[_builtins.str] system_disk_category: Valid values are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`. only is used to some none I/O optimized instance. Valid values `cloud_auto` Available since v1.184.0.
+        :param pulumi.Input[_builtins.str] system_disk_category: Valid values: `all`, `local_disk`, `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`, `cloud_essd_xc0`, `cloud_essd_xc1`. only is used to some none I/O optimized instance. `cloud_auto` is Available since v1.184.0. `cloud_essd_xc0` and `cloud_essd_xc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm to be used to encrypt the system disk. Valid values are `aes-256`, `sm4-128`. Default value is `aes-256`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Specifies whether to encrypt the system disk. Valid values: `true`,`false`. Default value: `false`.
@@ -256,7 +299,7 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk, Valid values: `PL0`, `PL1`, `PL2`, `PL3`, Default to `PL1`;For more information about ESSD, See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/122389.htm).
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: The provisioned read/write IOPS of the ESSD AutoPL disk to use as the system disk.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
         :param pulumi.Input[_builtins.str] system_disk_storage_cluster_id: The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as system disks when you create instances, you must specify this parameter. For more information about dedicated block storage clusters.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to `128` characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -271,6 +314,8 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch in VPC. This parameter must be set unless you can create classic network instances. When it is changed, the instance will reboot to make the change take effect.
         """
+        if additional_attributes is not None:
+            pulumi.set(__self__, "additional_attributes", additional_attributes)
         if allocate_public_ip is not None:
             warnings.warn("""Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.""", DeprecationWarning)
             pulumi.log.warn("""allocate_public_ip is deprecated: Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.""")
@@ -363,6 +408,8 @@ class InstanceArgs:
             pulumi.set(__self__, "maintenance_notify", maintenance_notify)
         if maintenance_time is not None:
             pulumi.set(__self__, "maintenance_time", maintenance_time)
+        if managed_host_id is not None:
+            pulumi.set(__self__, "managed_host_id", managed_host_id)
         if network_card_index is not None:
             pulumi.set(__self__, "network_card_index", network_card_index)
         if network_interface_id is not None:
@@ -456,6 +503,20 @@ class InstanceArgs:
             pulumi.set(__self__, "vswitch_id", vswitch_id)
 
     @_builtins.property
+    @pulumi.getter(name="additionalAttributes")
+    def additional_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+
+        > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managed_host_id` is refreshed from the response only when `managed_host_id` is configured.
+        """
+        return pulumi.get(self, "additional_attributes")
+
+    @additional_attributes.setter
+    def additional_attributes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_attributes", value)
+
+    @_builtins.property
     @pulumi.getter(name="allocatePublicIp")
     @_utilities.deprecated("""Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.""")
     def allocate_public_ip(self) -> pulumi.Input[Optional[_builtins.bool]]:
@@ -486,7 +547,7 @@ class InstanceArgs:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to 1. Valid value:
+        Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to `1`. Valid value:
         - [1, 2, 3, 6, 12] when `period_unit` in "Month"
         - [1, 2, 3] when `period_unit` in "Week"
         """
@@ -524,7 +585,8 @@ class InstanceArgs:
     @pulumi.getter(name="creditSpecification")
     def credit_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+
         > **NOTE:** `credit_specification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
         """
         return pulumi.get(self, "credit_specification")
@@ -549,7 +611,7 @@ class InstanceArgs:
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+        The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spot_strategy`, `spot_price_limit` and `managed_host_id`.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -573,7 +635,9 @@ class InstanceArgs:
     @pulumi.getter(name="deploymentSetId")
     def deployment_set_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+        The ID of the deployment set to which to deploy the instance.
+
+        > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deployment_set_id` = "".
         """
         return pulumi.get(self, "deployment_set_id")
 
@@ -597,7 +661,7 @@ class InstanceArgs:
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to send a dry-run request. Default to false.
+        Specifies whether to send a dry-run request. Default to `false`.
         - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
         - false: A request is sent. If the validation succeeds, the instance is created.
         """
@@ -652,7 +716,7 @@ class InstanceArgs:
     def force_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-        However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+        However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -701,7 +765,7 @@ class InstanceArgs:
     @pulumi.getter(name="httpPutResponseHopLimit")
     def http_put_response_hop_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+        > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
         """
         return pulumi.get(self, "http_put_response_hop_limit")
 
@@ -713,9 +777,8 @@ class InstanceArgs:
     @pulumi.getter(name="httpTokens")
     def http_tokens(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+        Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
         - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-        - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -727,7 +790,7 @@ class InstanceArgs:
     @pulumi.getter(name="imageId")
     def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+        The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `image_id`, `launch_template_id` and `launch_template_name` must be specified.
         """
         return pulumi.get(self, "image_id")
 
@@ -751,7 +814,7 @@ class InstanceArgs:
     @pulumi.getter(name="includeDataDisks")
     def include_data_disks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to change instance disks charge type when changing instance charge type.
+        Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
         """
         return pulumi.get(self, "include_data_disks")
 
@@ -763,10 +826,15 @@ class InstanceArgs:
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-        **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+        The billing method of the instance. Supported values:
+        - `PrePaid`: Subscription.
+        - `PostPaid`: Pay-as-you-go.
+
+        > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
         However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
         there strongly recommends that `Don't change instance_charge_type frequentlly in one month`.
+
+        > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -790,7 +858,9 @@ class InstanceArgs:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+        The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+
+        > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
         """
         return pulumi.get(self, "instance_name")
 
@@ -802,7 +872,7 @@ class InstanceArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`.
+        The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`. At least one of `instance_type`, `launch_template_id` and `launch_template_name` must be specified.
         """
         return pulumi.get(self, "instance_type")
 
@@ -814,7 +884,9 @@ class InstanceArgs:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+        Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+
+        > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -839,7 +911,9 @@ class InstanceArgs:
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+        Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+
+        > **NOTE:** From version 1.243.0, the default value `0` will be removed.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -851,7 +925,9 @@ class InstanceArgs:
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+
+        > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -863,7 +939,9 @@ class InstanceArgs:
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
+        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+
+        > **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -887,8 +965,11 @@ class InstanceArgs:
     @pulumi.getter(name="keyName")
     def key_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+        The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+
         > **NOTE:** When modifying `key_name`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+
+        > **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
         """
         return pulumi.get(self, "key_name")
 
@@ -996,6 +1077,22 @@ class InstanceArgs:
         pulumi.set(self, "maintenance_time", value)
 
     @_builtins.property
+    @pulumi.getter(name="managedHostId")
+    def managed_host_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicated_host_id`.
+
+        > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additional_attributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managed_host_id` is configured.
+
+        > **NOTE:** You cannot specify both the `managed_host_id` and `dedicated_host_id` parameters.
+        """
+        return pulumi.get(self, "managed_host_id")
+
+    @managed_host_id.setter
+    def managed_host_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "managed_host_id", value)
+
+    @_builtins.property
     @pulumi.getter(name="networkCardIndex")
     def network_card_index(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
@@ -1037,21 +1134,23 @@ class InstanceArgs:
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaces")
-    def network_interfaces(self) -> pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]:
+    def network_interfaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]:
         """
         The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         """
         return pulumi.get(self, "network_interfaces")
 
     @network_interfaces.setter
-    def network_interfaces(self, value: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]):
+    def network_interfaces(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]):
         pulumi.set(self, "network_interfaces", value)
 
     @_builtins.property
     @pulumi.getter(name="operatorType")
     def operator_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
+        The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+
+        > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
         """
         return pulumi.get(self, "operator_type")
 
@@ -1103,7 +1202,7 @@ class InstanceArgs:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The duration unit that you will buy the resource. It is valid when `instance_charge_type` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+        The duration unit that you will buy the resource. It is valid when `instance_charge_type` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -1141,8 +1240,10 @@ class InstanceArgs:
         """
         The type of the private pool. Default value: `None`. Valid values:
         - `Open`: Open private pool.
-        - `Target`: Specified private pool. **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+        - `Target`: Specified private pool.
         - `None`: No private pool. The capacity in private pools is not used.
+
+        > **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
         """
         return pulumi.get(self, "private_pool_options_match_criteria")
 
@@ -1166,7 +1267,7 @@ class InstanceArgs:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to "Normal". Valid values:
+        Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to `Normal`. Valid values:
         - `AutoRenewal`: Enable auto renewal.
         - `Normal`: Disable auto renewal.
         - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -1194,7 +1295,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field `role_name` has been deprecated from provider version 1.275.0. New resource `ecs.RamRoleAttachment` instead.""")
     def role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        The name of the Resource Access Management (RAM) role.
 
         > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloud_efficiency` and `cloud_ssd` disk.
 
@@ -1206,9 +1307,11 @@ class InstanceArgs:
 
         > **NOTE:** From version 1.7.0, setting "internet_max_bandwidth_out" larger than 0 can allocate a public IP for an instance.
         Setting "internet_max_bandwidth_out" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-        However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+        However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internet_charge_type` is "PayByBandwidth".
 
         > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
+
+        > **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
         """
         return pulumi.get(self, "role_name")
 
@@ -1220,7 +1323,9 @@ class InstanceArgs:
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
+        The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondary_private_ips`.
+
+        > **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -1232,7 +1337,7 @@ class InstanceArgs:
     @pulumi.getter(name="secondaryPrivateIps")
     def secondary_private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+        A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondary_private_ip_address_count`.
         """
         return pulumi.get(self, "secondary_private_ips")
 
@@ -1244,9 +1349,9 @@ class InstanceArgs:
     @pulumi.getter(name="securityEnhancementStrategy")
     def security_enhancement_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The security enhancement strategy.
-        - Active: Enable security enhancement strategy, it only works on system images.
-        - Deactive: Disable security enhancement strategy, it works on all images.
+        The security enhancement strategy. Supported values:
+        - `Active`: Enables the security enhancement strategy; it only works on system images.
+        - `Deactive`: Disables the security enhancement strategy; it works on all images.
 
         > **NOTE:** The ECS API does not return `security_enhancement_strategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `security_enhancement_strategy` is ignored and will not force the instance to be recreated.
         """
@@ -1312,7 +1417,7 @@ class InstanceArgs:
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
+        The hourly price threshold of a instance, and it takes effect only when parameter `spot_strategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -1324,12 +1429,12 @@ class InstanceArgs:
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is 'PostPaid'. Value range:
+        The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is `PostPaid`. Value range:
         - NoSpot: A regular Pay-As-You-Go instance.
-        - SpotWithPriceLimit: A price threshold for a spot instance
-        - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+        - `SpotWithPriceLimit`: A price threshold for a spot instance
+        - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
 
-        Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+        Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -1341,7 +1446,7 @@ class InstanceArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
+        The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
         """
         return pulumi.get(self, "status")
 
@@ -1353,7 +1458,10 @@ class InstanceArgs:
     @pulumi.getter(name="stoppedMode")
     def stopped_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+        The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+
+        > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+
         * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
         * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
         """
@@ -1367,7 +1475,9 @@ class InstanceArgs:
     @pulumi.getter(name="systemDiskAutoSnapshotPolicyId")
     def system_disk_auto_snapshot_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+        The ID of the automatic snapshot policy applied to the system disk.
+
+        > **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
         """
         return pulumi.get(self, "system_disk_auto_snapshot_policy_id")
 
@@ -1391,7 +1501,7 @@ class InstanceArgs:
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`. only is used to some none I/O optimized instance. Valid values `cloud_auto` Available since v1.184.0.
+        Valid values: `all`, `local_disk`, `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`, `cloud_essd_xc0`, `cloud_essd_xc1`. only is used to some none I/O optimized instance. `cloud_auto` is Available since v1.184.0. `cloud_essd_xc0` and `cloud_essd_xc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -1487,7 +1597,7 @@ class InstanceArgs:
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+        Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -1578,6 +1688,7 @@ class InstanceArgs:
 @pulumi.input_type
 class _InstanceState:
     def __init__(__self__, *,
+                 additional_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allocate_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_release_time: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
@@ -1625,11 +1736,12 @@ class _InstanceState:
                  maintenance_action: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_notify: pulumi.Input[Optional[_builtins.bool]] = None,
                  maintenance_time: pulumi.Input[Optional['InstanceMaintenanceTimeArgs']] = None,
+                 managed_host_id: pulumi.Input[Optional[_builtins.str]] = None,
                  memory: pulumi.Input[Optional[_builtins.int]] = None,
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']] = None,
+                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  os_name: pulumi.Input[Optional[_builtins.str]] = None,
                  os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1679,26 +1791,32 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_attributes: A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+               
+               > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managed_host_id` is refreshed from the response only when `managed_host_id` is configured.
         :param pulumi.Input[_builtins.bool] allocate_public_ip: Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
                The time follows the ISO 8601 standard and is in UTC time. Format: yyyy-MM-ddTHH:mm:ssZ. It must be at least half an hour later than the current time and less than 3 years since the current time.
                Setting it to null can cancel automatic release feature, and the ECS instance will not be released automatically.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to 1. Valid value:
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to `1`. Valid value:
                - [1, 2, 3, 6, 12] when `period_unit` in "Month"
                - [1, 2, 3] when `period_unit` in "Week"
         :param pulumi.Input[_builtins.str] availability_zone: The Zone to start the instance in. It is ignored and will be computed when set `vswitch_id`.
-        :param pulumi.Input[_builtins.int] cpu: The number of vCPUs.
+        :param pulumi.Input[_builtins.int] cpu: (Int) The number of vCPUs.
         :param pulumi.Input['InstanceCpuOptionsArgs'] cpu_options: The options of cpu. See `cpu_options` below.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.232.0) The time when the instance was created.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.232.0) The time when the instance was created.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+               
                > **NOTE:** `credit_specification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceDataDiskArgs']]] data_disks: The list of data disks created with instance. **Note: The parameter is immutable after resource creation.** This resource only configures these disks during instance creation; it does not update or refresh the inline disk settings. See `data_disks` below.
-        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spot_strategy`, `spot_price_limit` and `managed_host_id`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. It does not work when the instance is spot. Default value: `false`.
-        :param pulumi.Input[_builtins.str] deployment_set_group_no: The group number of the instance in a deployment set when the deployment set is use.
-        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+        :param pulumi.Input[_builtins.str] deployment_set_group_no: (String) The group number of the instance in a deployment set when the deployment set is use.
+        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance.
+               
+               > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deployment_set_id` = "".
         :param pulumi.Input[_builtins.str] description: Description of the instance, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Default value is null.
-        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to false.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to `false`.
                - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
                - false: A request is sent. If the validation succeeds, the instance is created.
         :param pulumi.Input[_builtins.bool] enable_high_density_mode: Specifies whether to enable the high density mode for the instance. Valid values: `true`, `false`.
@@ -1708,35 +1826,52 @@ class _InstanceState:
         :param pulumi.Input[_builtins.bool] enable_network_encryption: Specifies whether to enable network encryption for the instance. Valid values: `true`, `false`.
                
                > **NOTE:** VPC traffic encryption is currently in private preview. To use this feature, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to request access.
-        :param pulumi.Input[_builtins.str] expired_time: (Available since v1.232.0) The expiration time of the instance.
+        :param pulumi.Input[_builtins.str] expired_time: (String, Available since v1.232.0) The expiration time of the instance.
         :param pulumi.Input[_builtins.bool] force_delete: If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
         :param pulumi.Input[_builtins.str] host_name: Host name of the ECS, which is a string of at least two characters. “hostname” cannot start or end with “.” or “-“. In addition, two or more consecutive “.” or “-“ symbols are not allowed. On Windows, the host name can contain a maximum of 15 characters, which can be a combination of uppercase/lowercase letters, numerals, and “-“. The host name cannot contain dots (“.”) or contain only numeric characters. When it is changed, the instance will reboot to make the change take effect.
                On other OSs such as Linux, the host name can contain a maximum of 64 characters, which can be segments separated by dots (“.”), where each segment can contain uppercase/lowercase letters, numerals, or “_“. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. Default value: `enabled`.
-        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
-        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
+        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
                - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-               - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
-        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `image_id`, `launch_template_id` and `launch_template_name` must be specified.
         :param pulumi.Input['InstanceImageOptionsArgs'] image_options: The options of images. **Note: The parameter is immutable after resource creation.** See `image_options` below.
-        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-               **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Supported values:
+               - `PrePaid`: Subscription.
+               - `PostPaid`: Pay-as-you-go.
+               
+               > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
                However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
                there strongly recommends that `Don't change instance_charge_type frequentlly in one month`.
+               
+               > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
         :param pulumi.Input[_builtins.str] instance_metadata_tags: Specifies whether to expose the tags of the instance in the instance metadata. Valid values: `enabled`, `disabled`. Default value: `disabled`.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+               
+               > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`. At least one of `instance_type`, `launch_template_id` and `launch_template_name` must be specified.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+               
+               > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second). Value range: [1, 200]. If this value is not specified, then automatically sets it to 200 Mbps.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+               
+               > **NOTE:** From version 1.243.0, the default value `0` will be removed.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+               
+               > **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
         :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. **Note: The parameter is immutable after resource creation.** It only controls the I/O optimization option sent when creating the instance.
-        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+               
                > **NOTE:** When modifying `key_name`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+               
+               > **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating an instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] launch_template_id: The ID of the launch template. For more information, see [DescribeLaunchTemplates](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-describelaunchtemplates).To use a launch template to create an instance, you must use the `launch_template_id` or `launch_template_name` parameter to specify the launch template.
@@ -1748,7 +1883,12 @@ class _InstanceState:
                * `AutoRedeploy` : fails the instance over, which may cause damage to the data disks attached to the instance.
         :param pulumi.Input[_builtins.bool] maintenance_notify: Specifies whether to send an event notification before instance shutdown. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input['InstanceMaintenanceTimeArgs'] maintenance_time: The time of maintenance. See `maintenance_time` below.
-        :param pulumi.Input[_builtins.int] memory: The memory size of the instance. Unit: MiB.
+        :param pulumi.Input[_builtins.str] managed_host_id: The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicated_host_id`.
+               
+               > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additional_attributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managed_host_id` is configured.
+               
+               > **NOTE:** You cannot specify both the `managed_host_id` and `dedicated_host_id` parameters.
+        :param pulumi.Input[_builtins.int] memory: (Int) The memory size of the instance. Unit: MiB.
         :param pulumi.Input[_builtins.int] network_card_index: The index of the network card for Primary ENI.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the Primary ENI.
                
@@ -1756,10 +1896,12 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input['InstanceNetworkInterfacesArgs'] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
-        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
-        :param pulumi.Input[_builtins.str] os_name: The name of the operating system of the instance.
-        :param pulumi.Input[_builtins.str] os_type: The type of the operating system of the instance.
+        :param pulumi.Input[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+               
+               > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
+        :param pulumi.Input[_builtins.str] os_name: (String) The name of the operating system of the instance.
+        :param pulumi.Input[_builtins.str] os_type: (String) The type of the operating system of the instance.
         :param pulumi.Input[_builtins.str] password: Password to an instance is a string of 8 to 30 characters. It must contain uppercase/lowercase letters and numerals, but cannot contain special symbols. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password preset in the image. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid and required when `instance_charge_type` is `PrePaid`. Valid values:
@@ -1767,22 +1909,24 @@ class _InstanceState:
                - [1-3] when `period_unit` in "Week"
                
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
-        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI.
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
+        :param pulumi.Input[_builtins.str] primary_ip_address: (String) The primary private IP address of the ENI.
         :param pulumi.Input[_builtins.str] private_ip: Instance private IP address can be specified when you creating new instance. It is valid when `vswitch_id` is specified. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] private_pool_options_id: The ID of the private pool.
         :param pulumi.Input[_builtins.str] private_pool_options_match_criteria: The type of the private pool. Default value: `None`. Valid values:
                - `Open`: Open private pool.
-               - `Target`: Specified private pool. **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+               - `Target`: Specified private pool.
                - `None`: No private pool. The capacity in private pools is not used.
-        :param pulumi.Input[_builtins.str] public_ip: The instance public ip.
+               
+               > **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+        :param pulumi.Input[_builtins.str] public_ip: (String) The instance public ip.
         :param pulumi.Input[_builtins.int] queue_pair_number: The number of queues supported by the ERI.
-        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to "Normal". Valid values:
+        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the instance belongs.
-        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role.
                
                > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloud_efficiency` and `cloud_ssd` disk.
                
@@ -1794,14 +1938,18 @@ class _InstanceState:
                
                > **NOTE:** From version 1.7.0, setting "internet_max_bandwidth_out" larger than 0 can allocate a public IP for an instance.
                Setting "internet_max_bandwidth_out" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-               However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+               However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internet_charge_type` is "PayByBandwidth".
                
                > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy.
-               - Active: Enable security enhancement strategy, it only works on system images.
-               - Deactive: Disable security enhancement strategy, it works on all images.
+               
+               > **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondary_private_ips`.
+               
+               > **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondary_private_ip_address_count`.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Supported values:
+               - `Active`: Enables the security enhancement strategy; it only works on system images.
+               - `Deactive`: Disables the security enhancement strategy; it works on all images.
                
                > **NOTE:** The ECS API does not return `security_enhancement_strategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `security_enhancement_strategy` is ignored and will not force the instance to be recreated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: A list of security group ids to associate with.
@@ -1812,30 +1960,35 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] spot_interruption_behavior: The interruption mode of the spot instance. Default value: `Terminate`. Valid values:
                - `Terminate`: The instance is released.
                - `Stop`: The instance is stopped in economical mode.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
-        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is 'PostPaid'. Value range:
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter `spot_strategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
+        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is `PostPaid`. Value range:
                - NoSpot: A regular Pay-As-You-Go instance.
-               - SpotWithPriceLimit: A price threshold for a spot instance
-               - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+               - `SpotWithPriceLimit`: A price threshold for a spot instance
+               - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
                
-               Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
-        :param pulumi.Input[_builtins.str] start_time: (Available since v1.232.0) The time when the instance was last started.
-        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
-        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
+        :param pulumi.Input[_builtins.str] start_time: (String, Available since v1.232.0) The time when the instance was last started.
+        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
+        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+               
+               > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               
                * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
                * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
-        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
+               
+               > **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
         :param pulumi.Input[_builtins.bool] system_disk_bursting_enabled: Specifies whether to enable the performance burst feature for the system disk. Valid values:
-        :param pulumi.Input[_builtins.str] system_disk_category: Valid values are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`. only is used to some none I/O optimized instance. Valid values `cloud_auto` Available since v1.184.0.
+        :param pulumi.Input[_builtins.str] system_disk_category: Valid values: `all`, `local_disk`, `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`, `cloud_essd_xc0`, `cloud_essd_xc1`. only is used to some none I/O optimized instance. `cloud_auto` is Available since v1.184.0. `cloud_essd_xc0` and `cloud_essd_xc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm to be used to encrypt the system disk. Valid values are `aes-256`, `sm4-128`. Default value is `aes-256`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Specifies whether to encrypt the system disk. Valid values: `true`,`false`. Default value: `false`.
-        :param pulumi.Input[_builtins.str] system_disk_id: (Available since v1.210.0) The ID of system disk.
+        :param pulumi.Input[_builtins.str] system_disk_id: (String, Available since v1.210.0) The ID of system disk.
         :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The ID of the Key Management Service (KMS) key to be used for the system disk.
         :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk, Valid values: `PL0`, `PL1`, `PL2`, `PL3`, Default to `PL1`;For more information about ESSD, See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/122389.htm).
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: The provisioned read/write IOPS of the ESSD AutoPL disk to use as the system disk.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
         :param pulumi.Input[_builtins.str] system_disk_storage_cluster_id: The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as system disks when you create instances, you must specify this parameter. For more information about dedicated block storage clusters.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to `128` characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -1850,6 +2003,8 @@ class _InstanceState:
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
         :param pulumi.Input[_builtins.str] vswitch_id: The virtual switch ID to launch in VPC. This parameter must be set unless you can create classic network instances. When it is changed, the instance will reboot to make the change take effect.
         """
+        if additional_attributes is not None:
+            pulumi.set(__self__, "additional_attributes", additional_attributes)
         if allocate_public_ip is not None:
             warnings.warn("""Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.""", DeprecationWarning)
             pulumi.log.warn("""allocate_public_ip is deprecated: Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.""")
@@ -1950,6 +2105,8 @@ class _InstanceState:
             pulumi.set(__self__, "maintenance_notify", maintenance_notify)
         if maintenance_time is not None:
             pulumi.set(__self__, "maintenance_time", maintenance_time)
+        if managed_host_id is not None:
+            pulumi.set(__self__, "managed_host_id", managed_host_id)
         if memory is not None:
             pulumi.set(__self__, "memory", memory)
         if network_card_index is not None:
@@ -2057,6 +2214,20 @@ class _InstanceState:
             pulumi.set(__self__, "vswitch_id", vswitch_id)
 
     @_builtins.property
+    @pulumi.getter(name="additionalAttributes")
+    def additional_attributes(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+
+        > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managed_host_id` is refreshed from the response only when `managed_host_id` is configured.
+        """
+        return pulumi.get(self, "additional_attributes")
+
+    @additional_attributes.setter
+    def additional_attributes(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "additional_attributes", value)
+
+    @_builtins.property
     @pulumi.getter(name="allocatePublicIp")
     @_utilities.deprecated("""Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.""")
     def allocate_public_ip(self) -> pulumi.Input[Optional[_builtins.bool]]:
@@ -2087,7 +2258,7 @@ class _InstanceState:
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to 1. Valid value:
+        Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to `1`. Valid value:
         - [1, 2, 3, 6, 12] when `period_unit` in "Month"
         - [1, 2, 3] when `period_unit` in "Week"
         """
@@ -2113,7 +2284,7 @@ class _InstanceState:
     @pulumi.getter
     def cpu(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of vCPUs.
+        (Int) The number of vCPUs.
         """
         return pulumi.get(self, "cpu")
 
@@ -2137,7 +2308,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.232.0) The time when the instance was created.
+        (String, Available since v1.232.0) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -2149,7 +2320,8 @@ class _InstanceState:
     @pulumi.getter(name="creditSpecification")
     def credit_specification(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+
         > **NOTE:** `credit_specification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
         """
         return pulumi.get(self, "credit_specification")
@@ -2174,7 +2346,7 @@ class _InstanceState:
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+        The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spot_strategy`, `spot_price_limit` and `managed_host_id`.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -2198,7 +2370,7 @@ class _InstanceState:
     @pulumi.getter(name="deploymentSetGroupNo")
     def deployment_set_group_no(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The group number of the instance in a deployment set when the deployment set is use.
+        (String) The group number of the instance in a deployment set when the deployment set is use.
         """
         return pulumi.get(self, "deployment_set_group_no")
 
@@ -2210,7 +2382,9 @@ class _InstanceState:
     @pulumi.getter(name="deploymentSetId")
     def deployment_set_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+        The ID of the deployment set to which to deploy the instance.
+
+        > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deployment_set_id` = "".
         """
         return pulumi.get(self, "deployment_set_id")
 
@@ -2234,7 +2408,7 @@ class _InstanceState:
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to send a dry-run request. Default to false.
+        Specifies whether to send a dry-run request. Default to `false`.
         - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
         - false: A request is sent. If the validation succeeds, the instance is created.
         """
@@ -2288,7 +2462,7 @@ class _InstanceState:
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.232.0) The expiration time of the instance.
+        (String, Available since v1.232.0) The expiration time of the instance.
         """
         return pulumi.get(self, "expired_time")
 
@@ -2301,7 +2475,7 @@ class _InstanceState:
     def force_delete(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-        However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+        However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -2350,7 +2524,7 @@ class _InstanceState:
     @pulumi.getter(name="httpPutResponseHopLimit")
     def http_put_response_hop_limit(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+        > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
         """
         return pulumi.get(self, "http_put_response_hop_limit")
 
@@ -2362,9 +2536,8 @@ class _InstanceState:
     @pulumi.getter(name="httpTokens")
     def http_tokens(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+        Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
         - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-        - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -2376,7 +2549,7 @@ class _InstanceState:
     @pulumi.getter(name="imageId")
     def image_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+        The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `image_id`, `launch_template_id` and `launch_template_name` must be specified.
         """
         return pulumi.get(self, "image_id")
 
@@ -2400,7 +2573,7 @@ class _InstanceState:
     @pulumi.getter(name="includeDataDisks")
     def include_data_disks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to change instance disks charge type when changing instance charge type.
+        Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
         """
         return pulumi.get(self, "include_data_disks")
 
@@ -2412,10 +2585,15 @@ class _InstanceState:
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-        **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+        The billing method of the instance. Supported values:
+        - `PrePaid`: Subscription.
+        - `PostPaid`: Pay-as-you-go.
+
+        > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
         However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
         there strongly recommends that `Don't change instance_charge_type frequentlly in one month`.
+
+        > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -2439,7 +2617,9 @@ class _InstanceState:
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+        The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+
+        > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
         """
         return pulumi.get(self, "instance_name")
 
@@ -2451,7 +2631,7 @@ class _InstanceState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`.
+        The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`. At least one of `instance_type`, `launch_template_id` and `launch_template_name` must be specified.
         """
         return pulumi.get(self, "instance_type")
 
@@ -2463,7 +2643,9 @@ class _InstanceState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+        Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+
+        > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -2488,7 +2670,9 @@ class _InstanceState:
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+        Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+
+        > **NOTE:** From version 1.243.0, the default value `0` will be removed.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -2500,7 +2684,9 @@ class _InstanceState:
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+
+        > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -2512,7 +2698,9 @@ class _InstanceState:
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
+        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+
+        > **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -2536,8 +2724,11 @@ class _InstanceState:
     @pulumi.getter(name="keyName")
     def key_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+        The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+
         > **NOTE:** When modifying `key_name`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+
+        > **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
         """
         return pulumi.get(self, "key_name")
 
@@ -2645,10 +2836,26 @@ class _InstanceState:
         pulumi.set(self, "maintenance_time", value)
 
     @_builtins.property
+    @pulumi.getter(name="managedHostId")
+    def managed_host_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicated_host_id`.
+
+        > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additional_attributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managed_host_id` is configured.
+
+        > **NOTE:** You cannot specify both the `managed_host_id` and `dedicated_host_id` parameters.
+        """
+        return pulumi.get(self, "managed_host_id")
+
+    @managed_host_id.setter
+    def managed_host_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "managed_host_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def memory(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The memory size of the instance. Unit: MiB.
+        (Int) The memory size of the instance. Unit: MiB.
         """
         return pulumi.get(self, "memory")
 
@@ -2698,21 +2905,23 @@ class _InstanceState:
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaces")
-    def network_interfaces(self) -> pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]:
+    def network_interfaces(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]:
         """
         The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         """
         return pulumi.get(self, "network_interfaces")
 
     @network_interfaces.setter
-    def network_interfaces(self, value: pulumi.Input[Optional['InstanceNetworkInterfacesArgs']]):
+    def network_interfaces(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['InstanceNetworkInterfaceArgs']]]]):
         pulumi.set(self, "network_interfaces", value)
 
     @_builtins.property
     @pulumi.getter(name="operatorType")
     def operator_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
+        The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+
+        > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
         """
         return pulumi.get(self, "operator_type")
 
@@ -2724,7 +2933,7 @@ class _InstanceState:
     @pulumi.getter(name="osName")
     def os_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the operating system of the instance.
+        (String) The name of the operating system of the instance.
         """
         return pulumi.get(self, "os_name")
 
@@ -2736,7 +2945,7 @@ class _InstanceState:
     @pulumi.getter(name="osType")
     def os_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the operating system of the instance.
+        (String) The type of the operating system of the instance.
         """
         return pulumi.get(self, "os_type")
 
@@ -2788,7 +2997,7 @@ class _InstanceState:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The duration unit that you will buy the resource. It is valid when `instance_charge_type` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+        The duration unit that you will buy the resource. It is valid when `instance_charge_type` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -2800,7 +3009,7 @@ class _InstanceState:
     @pulumi.getter(name="primaryIpAddress")
     def primary_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The primary private IP address of the ENI.
+        (String) The primary private IP address of the ENI.
         """
         return pulumi.get(self, "primary_ip_address")
 
@@ -2838,8 +3047,10 @@ class _InstanceState:
         """
         The type of the private pool. Default value: `None`. Valid values:
         - `Open`: Open private pool.
-        - `Target`: Specified private pool. **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+        - `Target`: Specified private pool.
         - `None`: No private pool. The capacity in private pools is not used.
+
+        > **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
         """
         return pulumi.get(self, "private_pool_options_match_criteria")
 
@@ -2851,7 +3062,7 @@ class _InstanceState:
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance public ip.
+        (String) The instance public ip.
         """
         return pulumi.get(self, "public_ip")
 
@@ -2875,7 +3086,7 @@ class _InstanceState:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to "Normal". Valid values:
+        Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to `Normal`. Valid values:
         - `AutoRenewal`: Enable auto renewal.
         - `Normal`: Disable auto renewal.
         - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -2903,7 +3114,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field `role_name` has been deprecated from provider version 1.275.0. New resource `ecs.RamRoleAttachment` instead.""")
     def role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        The name of the Resource Access Management (RAM) role.
 
         > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloud_efficiency` and `cloud_ssd` disk.
 
@@ -2915,9 +3126,11 @@ class _InstanceState:
 
         > **NOTE:** From version 1.7.0, setting "internet_max_bandwidth_out" larger than 0 can allocate a public IP for an instance.
         Setting "internet_max_bandwidth_out" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-        However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+        However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internet_charge_type` is "PayByBandwidth".
 
         > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
+
+        > **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
         """
         return pulumi.get(self, "role_name")
 
@@ -2929,7 +3142,9 @@ class _InstanceState:
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
+        The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondary_private_ips`.
+
+        > **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -2941,7 +3156,7 @@ class _InstanceState:
     @pulumi.getter(name="secondaryPrivateIps")
     def secondary_private_ips(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+        A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondary_private_ip_address_count`.
         """
         return pulumi.get(self, "secondary_private_ips")
 
@@ -2953,9 +3168,9 @@ class _InstanceState:
     @pulumi.getter(name="securityEnhancementStrategy")
     def security_enhancement_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The security enhancement strategy.
-        - Active: Enable security enhancement strategy, it only works on system images.
-        - Deactive: Disable security enhancement strategy, it works on all images.
+        The security enhancement strategy. Supported values:
+        - `Active`: Enables the security enhancement strategy; it only works on system images.
+        - `Deactive`: Disables the security enhancement strategy; it works on all images.
 
         > **NOTE:** The ECS API does not return `security_enhancement_strategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `security_enhancement_strategy` is ignored and will not force the instance to be recreated.
         """
@@ -3021,7 +3236,7 @@ class _InstanceState:
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
+        The hourly price threshold of a instance, and it takes effect only when parameter `spot_strategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -3033,12 +3248,12 @@ class _InstanceState:
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is 'PostPaid'. Value range:
+        The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is `PostPaid`. Value range:
         - NoSpot: A regular Pay-As-You-Go instance.
-        - SpotWithPriceLimit: A price threshold for a spot instance
-        - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+        - `SpotWithPriceLimit`: A price threshold for a spot instance
+        - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
 
-        Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+        Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -3050,7 +3265,7 @@ class _InstanceState:
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.232.0) The time when the instance was last started.
+        (String, Available since v1.232.0) The time when the instance was last started.
         """
         return pulumi.get(self, "start_time")
 
@@ -3062,7 +3277,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
+        The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
         """
         return pulumi.get(self, "status")
 
@@ -3074,7 +3289,10 @@ class _InstanceState:
     @pulumi.getter(name="stoppedMode")
     def stopped_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+        The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+
+        > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+
         * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
         * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
         """
@@ -3088,7 +3306,9 @@ class _InstanceState:
     @pulumi.getter(name="systemDiskAutoSnapshotPolicyId")
     def system_disk_auto_snapshot_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+        The ID of the automatic snapshot policy applied to the system disk.
+
+        > **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
         """
         return pulumi.get(self, "system_disk_auto_snapshot_policy_id")
 
@@ -3112,7 +3332,7 @@ class _InstanceState:
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Valid values are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`. only is used to some none I/O optimized instance. Valid values `cloud_auto` Available since v1.184.0.
+        Valid values: `all`, `local_disk`, `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`, `cloud_essd_xc0`, `cloud_essd_xc1`. only is used to some none I/O optimized instance. `cloud_auto` is Available since v1.184.0. `cloud_essd_xc0` and `cloud_essd_xc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -3160,7 +3380,7 @@ class _InstanceState:
     @pulumi.getter(name="systemDiskId")
     def system_disk_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.210.0) The ID of system disk.
+        (String, Available since v1.210.0) The ID of system disk.
         """
         return pulumi.get(self, "system_disk_id")
 
@@ -3220,7 +3440,7 @@ class _InstanceState:
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+        Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
         """
         return pulumi.get(self, "system_disk_size")
 
@@ -3314,6 +3534,7 @@ class Instance(pulumi.CustomResource):
     def __init__(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allocate_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_release_time: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
@@ -3357,10 +3578,11 @@ class Instance(pulumi.CustomResource):
                  maintenance_action: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_notify: pulumi.Input[Optional[_builtins.bool]] = None,
                  maintenance_time: pulumi.Input[Optional[Union['InstanceMaintenanceTimeArgs', 'InstanceMaintenanceTimeArgsDict', 'outputs.InstanceMaintenanceTime']]] = None,
+                 managed_host_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
+                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_inherit: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3421,10 +3643,11 @@ class Instance(pulumi.CustomResource):
             name = "terraform-example"
         instance_type = config.get("instanceType")
         if instance_type is None:
-            instance_type = "ecs.n4.large"
-        image_id = config.get("imageId")
-        if image_id is None:
-            image_id = "ubuntu_18_04_64_20G_alibase_20190624.vhd"
+            instance_type = "ecs.g7.large"
+        default = alicloud.ecs.get_images(name_regex="^ubuntu_[0-9]+_[0-9]+_x64*",
+            most_recent=True,
+            owners="system",
+            instance_type=instance_type)
         # Create a new ECS instance for VPC
         vpc = alicloud.vpc.Network("vpc",
             vpc_name=name,
@@ -3434,36 +3657,34 @@ class Instance(pulumi.CustomResource):
             security_group_name=name,
             description="foo",
             vpc_id=vpc.id)
-        key = alicloud.kms.Key("key",
-            description="Hello KMS",
-            pending_window_in_days=7,
-            status="Enabled")
-        default = alicloud.get_zones(available_disk_category="cloud_efficiency",
+        key = alicloud.kms.get_keys(filters="[{\\"Key\\":\\"KeyState\\",\\"Values\\":[\\"Enabled\\"]},{\\"Key\\":\\"KeySpec\\",\\"Values\\":[\\"Aliyun_AES_256\\"]},{\\"Key\\":\\"KeyUsage\\",\\"Values\\":[\\"ENCRYPT/DECRYPT\\"]},{\\"Key\\":\\"CreatorType\\",\\"Values\\":[\\"User\\"]}]",
+            enable_details=False)
+        default_get_zones = alicloud.get_zones(available_disk_category="cloud_essd",
             available_resource_creation="VSwitch",
             available_instance_type=instance_type)
         vswitch = alicloud.vpc.Switch("vswitch",
             vpc_id=vpc.id,
             cidr_block="172.16.0.0/24",
-            zone_id=default.zones[0].id,
+            zone_id=default_get_zones.zones[0].id,
             vswitch_name=name)
         instance = alicloud.ecs.Instance("instance",
-            availability_zone=default.zones[0].id,
+            availability_zone=default_get_zones.zones[0].id,
             security_groups=[__item.id for __item in [group]],
             instance_type=instance_type,
-            system_disk_category="cloud_efficiency",
+            system_disk_category="cloud_essd",
             system_disk_name=name,
             system_disk_description="test_foo_system_disk_description",
-            image_id=image_id,
+            image_id=default.images[0].id,
             instance_name=name,
             vswitch_id=vswitch.id,
             internet_max_bandwidth_out=10,
             data_disks=[{
                 "name": "disk2",
                 "size": 20,
-                "category": "cloud_efficiency",
+                "category": "cloud_essd",
                 "description": "disk2",
                 "encrypted": True,
-                "kms_key_id": key.id,
+                "kms_key_id": key.ids[0],
             }])
         ```
 
@@ -3485,23 +3706,29 @@ class Instance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_attributes: A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+               
+               > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managed_host_id` is refreshed from the response only when `managed_host_id` is configured.
         :param pulumi.Input[_builtins.bool] allocate_public_ip: Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
                The time follows the ISO 8601 standard and is in UTC time. Format: yyyy-MM-ddTHH:mm:ssZ. It must be at least half an hour later than the current time and less than 3 years since the current time.
                Setting it to null can cancel automatic release feature, and the ECS instance will not be released automatically.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to 1. Valid value:
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to `1`. Valid value:
                - [1, 2, 3, 6, 12] when `period_unit` in "Month"
                - [1, 2, 3] when `period_unit` in "Week"
         :param pulumi.Input[_builtins.str] availability_zone: The Zone to start the instance in. It is ignored and will be computed when set `vswitch_id`.
         :param pulumi.Input[Union['InstanceCpuOptionsArgs', 'InstanceCpuOptionsArgsDict', 'outputs.InstanceCpuOptions']] cpu_options: The options of cpu. See `cpu_options` below.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+               
                > **NOTE:** `credit_specification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceDataDiskArgs', 'InstanceDataDiskArgsDict', 'outputs.InstanceDataDisk']]]] data_disks: The list of data disks created with instance. **Note: The parameter is immutable after resource creation.** This resource only configures these disks during instance creation; it does not update or refresh the inline disk settings. See `data_disks` below.
-        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spot_strategy`, `spot_price_limit` and `managed_host_id`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. It does not work when the instance is spot. Default value: `false`.
-        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance.
+               
+               > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deployment_set_id` = "".
         :param pulumi.Input[_builtins.str] description: Description of the instance, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Default value is null.
-        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to false.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to `false`.
                - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
                - false: A request is sent. If the validation succeeds, the instance is created.
         :param pulumi.Input[_builtins.bool] enable_high_density_mode: Specifies whether to enable the high density mode for the instance. Valid values: `true`, `false`.
@@ -3512,33 +3739,50 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:** VPC traffic encryption is currently in private preview. To use this feature, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to request access.
         :param pulumi.Input[_builtins.bool] force_delete: If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
         :param pulumi.Input[_builtins.str] host_name: Host name of the ECS, which is a string of at least two characters. “hostname” cannot start or end with “.” or “-“. In addition, two or more consecutive “.” or “-“ symbols are not allowed. On Windows, the host name can contain a maximum of 15 characters, which can be a combination of uppercase/lowercase letters, numerals, and “-“. The host name cannot contain dots (“.”) or contain only numeric characters. When it is changed, the instance will reboot to make the change take effect.
                On other OSs such as Linux, the host name can contain a maximum of 64 characters, which can be segments separated by dots (“.”), where each segment can contain uppercase/lowercase letters, numerals, or “_“. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. Default value: `enabled`.
-        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
-        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
+        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
                - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-               - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
-        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `image_id`, `launch_template_id` and `launch_template_name` must be specified.
         :param pulumi.Input[Union['InstanceImageOptionsArgs', 'InstanceImageOptionsArgsDict', 'outputs.InstanceImageOptions']] image_options: The options of images. **Note: The parameter is immutable after resource creation.** See `image_options` below.
-        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-               **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Supported values:
+               - `PrePaid`: Subscription.
+               - `PostPaid`: Pay-as-you-go.
+               
+               > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
                However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
                there strongly recommends that `Don't change instance_charge_type frequentlly in one month`.
+               
+               > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
         :param pulumi.Input[_builtins.str] instance_metadata_tags: Specifies whether to expose the tags of the instance in the instance metadata. Valid values: `enabled`, `disabled`. Default value: `disabled`.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+               
+               > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`. At least one of `instance_type`, `launch_template_id` and `launch_template_name` must be specified.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+               
+               > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second). Value range: [1, 200]. If this value is not specified, then automatically sets it to 200 Mbps.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+               
+               > **NOTE:** From version 1.243.0, the default value `0` will be removed.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+               
+               > **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
         :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. **Note: The parameter is immutable after resource creation.** It only controls the I/O optimization option sent when creating the instance.
-        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+               
                > **NOTE:** When modifying `key_name`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+               
+               > **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating an instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] launch_template_id: The ID of the launch template. For more information, see [DescribeLaunchTemplates](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-describelaunchtemplates).To use a launch template to create an instance, you must use the `launch_template_id` or `launch_template_name` parameter to specify the launch template.
@@ -3550,6 +3794,11 @@ class Instance(pulumi.CustomResource):
                * `AutoRedeploy` : fails the instance over, which may cause damage to the data disks attached to the instance.
         :param pulumi.Input[_builtins.bool] maintenance_notify: Specifies whether to send an event notification before instance shutdown. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[Union['InstanceMaintenanceTimeArgs', 'InstanceMaintenanceTimeArgsDict', 'outputs.InstanceMaintenanceTime']] maintenance_time: The time of maintenance. See `maintenance_time` below.
+        :param pulumi.Input[_builtins.str] managed_host_id: The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicated_host_id`.
+               
+               > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additional_attributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managed_host_id` is configured.
+               
+               > **NOTE:** You cannot specify both the `managed_host_id` and `dedicated_host_id` parameters.
         :param pulumi.Input[_builtins.int] network_card_index: The index of the network card for Primary ENI.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the Primary ENI.
                
@@ -3557,8 +3806,10 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
-        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+               
+               > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
         :param pulumi.Input[_builtins.str] password: Password to an instance is a string of 8 to 30 characters. It must contain uppercase/lowercase letters and numerals, but cannot contain special symbols. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password preset in the image. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid and required when `instance_charge_type` is `PrePaid`. Valid values:
@@ -3566,20 +3817,22 @@ class Instance(pulumi.CustomResource):
                - [1-3] when `period_unit` in "Week"
                
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
         :param pulumi.Input[_builtins.str] private_ip: Instance private IP address can be specified when you creating new instance. It is valid when `vswitch_id` is specified. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] private_pool_options_id: The ID of the private pool.
         :param pulumi.Input[_builtins.str] private_pool_options_match_criteria: The type of the private pool. Default value: `None`. Valid values:
                - `Open`: Open private pool.
-               - `Target`: Specified private pool. **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+               - `Target`: Specified private pool.
                - `None`: No private pool. The capacity in private pools is not used.
+               
+               > **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
         :param pulumi.Input[_builtins.int] queue_pair_number: The number of queues supported by the ERI.
-        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to "Normal". Valid values:
+        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the instance belongs.
-        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role.
                
                > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloud_efficiency` and `cloud_ssd` disk.
                
@@ -3591,14 +3844,18 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:** From version 1.7.0, setting "internet_max_bandwidth_out" larger than 0 can allocate a public IP for an instance.
                Setting "internet_max_bandwidth_out" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-               However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+               However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internet_charge_type` is "PayByBandwidth".
                
                > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy.
-               - Active: Enable security enhancement strategy, it only works on system images.
-               - Deactive: Disable security enhancement strategy, it works on all images.
+               
+               > **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondary_private_ips`.
+               
+               > **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondary_private_ip_address_count`.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Supported values:
+               - `Active`: Enables the security enhancement strategy; it only works on system images.
+               - `Deactive`: Disables the security enhancement strategy; it works on all images.
                
                > **NOTE:** The ECS API does not return `security_enhancement_strategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `security_enhancement_strategy` is ignored and will not force the instance to be recreated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: A list of security group ids to associate with.
@@ -3609,20 +3866,25 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] spot_interruption_behavior: The interruption mode of the spot instance. Default value: `Terminate`. Valid values:
                - `Terminate`: The instance is released.
                - `Stop`: The instance is stopped in economical mode.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
-        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is 'PostPaid'. Value range:
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter `spot_strategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
+        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is `PostPaid`. Value range:
                - NoSpot: A regular Pay-As-You-Go instance.
-               - SpotWithPriceLimit: A price threshold for a spot instance
-               - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+               - `SpotWithPriceLimit`: A price threshold for a spot instance
+               - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
                
-               Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
-        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
-        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
+        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
+        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+               
+               > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               
                * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
                * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
-        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
+               
+               > **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
         :param pulumi.Input[_builtins.bool] system_disk_bursting_enabled: Specifies whether to enable the performance burst feature for the system disk. Valid values:
-        :param pulumi.Input[_builtins.str] system_disk_category: Valid values are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`. only is used to some none I/O optimized instance. Valid values `cloud_auto` Available since v1.184.0.
+        :param pulumi.Input[_builtins.str] system_disk_category: Valid values: `all`, `local_disk`, `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`, `cloud_essd_xc0`, `cloud_essd_xc1`. only is used to some none I/O optimized instance. `cloud_auto` is Available since v1.184.0. `cloud_essd_xc0` and `cloud_essd_xc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm to be used to encrypt the system disk. Valid values are `aes-256`, `sm4-128`. Default value is `aes-256`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Specifies whether to encrypt the system disk. Valid values: `true`,`false`. Default value: `false`.
@@ -3630,7 +3892,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk, Valid values: `PL0`, `PL1`, `PL2`, `PL3`, Default to `PL1`;For more information about ESSD, See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/122389.htm).
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: The provisioned read/write IOPS of the ESSD AutoPL disk to use as the system disk.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
         :param pulumi.Input[_builtins.str] system_disk_storage_cluster_id: The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as system disks when you create instances, you must specify this parameter. For more information about dedicated block storage clusters.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to `128` characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -3670,10 +3932,11 @@ class Instance(pulumi.CustomResource):
             name = "terraform-example"
         instance_type = config.get("instanceType")
         if instance_type is None:
-            instance_type = "ecs.n4.large"
-        image_id = config.get("imageId")
-        if image_id is None:
-            image_id = "ubuntu_18_04_64_20G_alibase_20190624.vhd"
+            instance_type = "ecs.g7.large"
+        default = alicloud.ecs.get_images(name_regex="^ubuntu_[0-9]+_[0-9]+_x64*",
+            most_recent=True,
+            owners="system",
+            instance_type=instance_type)
         # Create a new ECS instance for VPC
         vpc = alicloud.vpc.Network("vpc",
             vpc_name=name,
@@ -3683,36 +3946,34 @@ class Instance(pulumi.CustomResource):
             security_group_name=name,
             description="foo",
             vpc_id=vpc.id)
-        key = alicloud.kms.Key("key",
-            description="Hello KMS",
-            pending_window_in_days=7,
-            status="Enabled")
-        default = alicloud.get_zones(available_disk_category="cloud_efficiency",
+        key = alicloud.kms.get_keys(filters="[{\\"Key\\":\\"KeyState\\",\\"Values\\":[\\"Enabled\\"]},{\\"Key\\":\\"KeySpec\\",\\"Values\\":[\\"Aliyun_AES_256\\"]},{\\"Key\\":\\"KeyUsage\\",\\"Values\\":[\\"ENCRYPT/DECRYPT\\"]},{\\"Key\\":\\"CreatorType\\",\\"Values\\":[\\"User\\"]}]",
+            enable_details=False)
+        default_get_zones = alicloud.get_zones(available_disk_category="cloud_essd",
             available_resource_creation="VSwitch",
             available_instance_type=instance_type)
         vswitch = alicloud.vpc.Switch("vswitch",
             vpc_id=vpc.id,
             cidr_block="172.16.0.0/24",
-            zone_id=default.zones[0].id,
+            zone_id=default_get_zones.zones[0].id,
             vswitch_name=name)
         instance = alicloud.ecs.Instance("instance",
-            availability_zone=default.zones[0].id,
+            availability_zone=default_get_zones.zones[0].id,
             security_groups=[__item.id for __item in [group]],
             instance_type=instance_type,
-            system_disk_category="cloud_efficiency",
+            system_disk_category="cloud_essd",
             system_disk_name=name,
             system_disk_description="test_foo_system_disk_description",
-            image_id=image_id,
+            image_id=default.images[0].id,
             instance_name=name,
             vswitch_id=vswitch.id,
             internet_max_bandwidth_out=10,
             data_disks=[{
                 "name": "disk2",
                 "size": 20,
-                "category": "cloud_efficiency",
+                "category": "cloud_essd",
                 "description": "disk2",
                 "encrypted": True,
-                "kms_key_id": key.id,
+                "kms_key_id": key.ids[0],
             }])
         ```
 
@@ -3747,6 +4008,7 @@ class Instance(pulumi.CustomResource):
     def _internal_init(__self__,
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
+                 additional_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  allocate_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
                  auto_release_time: pulumi.Input[Optional[_builtins.str]] = None,
                  auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
@@ -3790,10 +4052,11 @@ class Instance(pulumi.CustomResource):
                  maintenance_action: pulumi.Input[Optional[_builtins.str]] = None,
                  maintenance_notify: pulumi.Input[Optional[_builtins.bool]] = None,
                  maintenance_time: pulumi.Input[Optional[Union['InstanceMaintenanceTimeArgs', 'InstanceMaintenanceTimeArgsDict', 'outputs.InstanceMaintenanceTime']]] = None,
+                 managed_host_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
                  network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-                 network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
+                 network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
                  operator_type: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
                  password_inherit: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -3843,6 +4106,7 @@ class Instance(pulumi.CustomResource):
                 raise TypeError('__props__ is only valid when passed in combination with a valid opts.id to get an existing resource')
             __props__ = InstanceArgs.__new__(InstanceArgs)
 
+            __props__.__dict__["additional_attributes"] = additional_attributes
             __props__.__dict__["allocate_public_ip"] = allocate_public_ip
             __props__.__dict__["auto_release_time"] = auto_release_time
             __props__.__dict__["auto_renew_period"] = auto_renew_period
@@ -3886,6 +4150,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["maintenance_action"] = maintenance_action
             __props__.__dict__["maintenance_notify"] = maintenance_notify
             __props__.__dict__["maintenance_time"] = maintenance_time
+            __props__.__dict__["managed_host_id"] = managed_host_id
             __props__.__dict__["network_card_index"] = network_card_index
             __props__.__dict__["network_interface_id"] = network_interface_id
             __props__.__dict__["network_interface_traffic_mode"] = network_interface_traffic_mode
@@ -3953,6 +4218,7 @@ class Instance(pulumi.CustomResource):
     def get(resource_name: str,
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allocate_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_release_time: pulumi.Input[Optional[_builtins.str]] = None,
             auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
@@ -4000,11 +4266,12 @@ class Instance(pulumi.CustomResource):
             maintenance_action: pulumi.Input[Optional[_builtins.str]] = None,
             maintenance_notify: pulumi.Input[Optional[_builtins.bool]] = None,
             maintenance_time: pulumi.Input[Optional[Union['InstanceMaintenanceTimeArgs', 'InstanceMaintenanceTimeArgsDict', 'outputs.InstanceMaintenanceTime']]] = None,
+            managed_host_id: pulumi.Input[Optional[_builtins.str]] = None,
             memory: pulumi.Input[Optional[_builtins.int]] = None,
             network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
             network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
             network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
+            network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
             operator_type: pulumi.Input[Optional[_builtins.str]] = None,
             os_name: pulumi.Input[Optional[_builtins.str]] = None,
             os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4058,26 +4325,32 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] additional_attributes: A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+               
+               > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managed_host_id` is refreshed from the response only when `managed_host_id` is configured.
         :param pulumi.Input[_builtins.bool] allocate_public_ip: Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.
         :param pulumi.Input[_builtins.str] auto_release_time: The automatic release time of the `PostPaid` instance.
                The time follows the ISO 8601 standard and is in UTC time. Format: yyyy-MM-ddTHH:mm:ssZ. It must be at least half an hour later than the current time and less than 3 years since the current time.
                Setting it to null can cancel automatic release feature, and the ECS instance will not be released automatically.
-        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to 1. Valid value:
+        :param pulumi.Input[_builtins.int] auto_renew_period: Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to `1`. Valid value:
                - [1, 2, 3, 6, 12] when `period_unit` in "Month"
                - [1, 2, 3] when `period_unit` in "Week"
         :param pulumi.Input[_builtins.str] availability_zone: The Zone to start the instance in. It is ignored and will be computed when set `vswitch_id`.
-        :param pulumi.Input[_builtins.int] cpu: The number of vCPUs.
+        :param pulumi.Input[_builtins.int] cpu: (Int) The number of vCPUs.
         :param pulumi.Input[Union['InstanceCpuOptionsArgs', 'InstanceCpuOptionsArgsDict', 'outputs.InstanceCpuOptions']] cpu_options: The options of cpu. See `cpu_options` below.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.232.0) The time when the instance was created.
-        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.232.0) The time when the instance was created.
+        :param pulumi.Input[_builtins.str] credit_specification: Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+               
                > **NOTE:** `credit_specification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceDataDiskArgs', 'InstanceDataDiskArgsDict', 'outputs.InstanceDataDisk']]]] data_disks: The list of data disks created with instance. **Note: The parameter is immutable after resource creation.** This resource only configures these disks during instance creation; it does not update or refresh the inline disk settings. See `data_disks` below.
-        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spot_strategy`, `spot_price_limit` and `managed_host_id`.
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether enable the deletion protection or not. It does not work when the instance is spot. Default value: `false`.
-        :param pulumi.Input[_builtins.str] deployment_set_group_no: The group number of the instance in a deployment set when the deployment set is use.
-        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+        :param pulumi.Input[_builtins.str] deployment_set_group_no: (String) The group number of the instance in a deployment set when the deployment set is use.
+        :param pulumi.Input[_builtins.str] deployment_set_id: The ID of the deployment set to which to deploy the instance.
+               
+               > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deployment_set_id` = "".
         :param pulumi.Input[_builtins.str] description: Description of the instance, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Default value is null.
-        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to false.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to send a dry-run request. Default to `false`.
                - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
                - false: A request is sent. If the validation succeeds, the instance is created.
         :param pulumi.Input[_builtins.bool] enable_high_density_mode: Specifies whether to enable the high density mode for the instance. Valid values: `true`, `false`.
@@ -4087,35 +4360,52 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_network_encryption: Specifies whether to enable network encryption for the instance. Valid values: `true`, `false`.
                
                > **NOTE:** VPC traffic encryption is currently in private preview. To use this feature, [submit a ticket](https://selfservice.console.aliyun.com/ticket/createIndex) to request access.
-        :param pulumi.Input[_builtins.str] expired_time: (Available since v1.232.0) The expiration time of the instance.
+        :param pulumi.Input[_builtins.str] expired_time: (String, Available since v1.232.0) The expiration time of the instance.
         :param pulumi.Input[_builtins.bool] force_delete: If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+               However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
         :param pulumi.Input[_builtins.str] host_name: Host name of the ECS, which is a string of at least two characters. “hostname” cannot start or end with “.” or “-“. In addition, two or more consecutive “.” or “-“ symbols are not allowed. On Windows, the host name can contain a maximum of 15 characters, which can be a combination of uppercase/lowercase letters, numerals, and “-“. The host name cannot contain dots (“.”) or contain only numeric characters. When it is changed, the instance will reboot to make the change take effect.
                On other OSs such as Linux, the host name can contain a maximum of 64 characters, which can be segments separated by dots (“.”), where each segment can contain uppercase/lowercase letters, numerals, or “_“. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] hpc_cluster_id: The ID of the Elastic High Performance Computing (E-HPC) cluster to which to assign the instance.
         :param pulumi.Input[_builtins.str] http_endpoint: Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. Default value: `enabled`.
-        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
-        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+        :param pulumi.Input[_builtins.int] http_put_response_hop_limit: > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
+        :param pulumi.Input[_builtins.str] http_tokens: Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
                - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-               - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
-        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+        :param pulumi.Input[_builtins.str] image_id: The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `image_id`, `launch_template_id` and `launch_template_name` must be specified.
         :param pulumi.Input[Union['InstanceImageOptionsArgs', 'InstanceImageOptionsArgsDict', 'outputs.InstanceImageOptions']] image_options: The options of images. **Note: The parameter is immutable after resource creation.** See `image_options` below.
-        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-               **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+        :param pulumi.Input[_builtins.bool] include_data_disks: Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
+        :param pulumi.Input[_builtins.str] instance_charge_type: The billing method of the instance. Supported values:
+               - `PrePaid`: Subscription.
+               - `PostPaid`: Pay-as-you-go.
+               
+               > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
                However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
                there strongly recommends that `Don't change instance_charge_type frequentlly in one month`.
+               
+               > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
         :param pulumi.Input[_builtins.str] instance_metadata_tags: Specifies whether to expose the tags of the instance in the instance metadata. Valid values: `enabled`, `disabled`. Default value: `disabled`.
-        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
-        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`.
-        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+        :param pulumi.Input[_builtins.str] instance_name: The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+               
+               > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+        :param pulumi.Input[_builtins.str] instance_type: The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`. At least one of `instance_type`, `launch_template_id` and `launch_template_name` must be specified.
+        :param pulumi.Input[_builtins.str] internet_charge_type: Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+               
+               > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
         :param pulumi.Input[_builtins.int] internet_max_bandwidth_in: Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second). Value range: [1, 200]. If this value is not specified, then automatically sets it to 200 Mbps.
-        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
-        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
+        :param pulumi.Input[_builtins.int] internet_max_bandwidth_out: Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+               
+               > **NOTE:** From version 1.243.0, the default value `0` will be removed.
+        :param pulumi.Input[_builtins.int] ipv6_address_count: The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+               
+               > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+               
+               > **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
         :param pulumi.Input[_builtins.bool] is_outdated: Whether to use outdated instance type. **Note: The parameter is immutable after resource creation.** It only controls the I/O optimization option sent when creating the instance.
-        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+        :param pulumi.Input[_builtins.str] key_name: The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+               
                > **NOTE:** When modifying `key_name`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+               
+               > **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
         :param pulumi.Input[_builtins.str] kms_encrypted_password: An KMS encrypts password used to an instance. If the `password` is filled in, this field will be ignored. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] kms_encryption_context: An KMS encryption context used to decrypt `kms_encrypted_password` before creating or updating an instance with `kms_encrypted_password`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kms_encrypted_password` is set. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] launch_template_id: The ID of the launch template. For more information, see [DescribeLaunchTemplates](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-describelaunchtemplates).To use a launch template to create an instance, you must use the `launch_template_id` or `launch_template_name` parameter to specify the launch template.
@@ -4127,7 +4417,12 @@ class Instance(pulumi.CustomResource):
                * `AutoRedeploy` : fails the instance over, which may cause damage to the data disks attached to the instance.
         :param pulumi.Input[_builtins.bool] maintenance_notify: Specifies whether to send an event notification before instance shutdown. Valid values: `true`, `false`. Default value: `false`.
         :param pulumi.Input[Union['InstanceMaintenanceTimeArgs', 'InstanceMaintenanceTimeArgsDict', 'outputs.InstanceMaintenanceTime']] maintenance_time: The time of maintenance. See `maintenance_time` below.
-        :param pulumi.Input[_builtins.int] memory: The memory size of the instance. Unit: MiB.
+        :param pulumi.Input[_builtins.str] managed_host_id: The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicated_host_id`.
+               
+               > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additional_attributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managed_host_id` is configured.
+               
+               > **NOTE:** You cannot specify both the `managed_host_id` and `dedicated_host_id` parameters.
+        :param pulumi.Input[_builtins.int] memory: (Int) The memory size of the instance. Unit: MiB.
         :param pulumi.Input[_builtins.int] network_card_index: The index of the network card for Primary ENI.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the Primary ENI.
                
@@ -4135,10 +4430,12 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] network_interface_traffic_mode: The communication mode of the Primary ENI. Default value: `Standard`. Valid values:
                - `Standard`: Uses the TCP communication mode.
                - `HighPerformance`: Uses the remote direct memory access (RDMA) communication mode with Elastic RDMA Interface (ERI) enabled.
-        :param pulumi.Input[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
-        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
-        :param pulumi.Input[_builtins.str] os_name: The name of the operating system of the instance.
-        :param pulumi.Input[_builtins.str] os_type: The type of the operating system of the instance.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]] network_interfaces: The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
+        :param pulumi.Input[_builtins.str] operator_type: The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+               
+               > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
+        :param pulumi.Input[_builtins.str] os_name: (String) The name of the operating system of the instance.
+        :param pulumi.Input[_builtins.str] os_type: (String) The type of the operating system of the instance.
         :param pulumi.Input[_builtins.str] password: Password to an instance is a string of 8 to 30 characters. It must contain uppercase/lowercase letters and numerals, but cannot contain special symbols. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.bool] password_inherit: Specifies whether to use the password preset in the image. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.int] period: The duration that you will buy the resource, in month. It is valid and required when `instance_charge_type` is `PrePaid`. Valid values:
@@ -4146,22 +4443,24 @@ class Instance(pulumi.CustomResource):
                - [1-3] when `period_unit` in "Week"
                
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
-        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
-        :param pulumi.Input[_builtins.str] primary_ip_address: The primary private IP address of the ENI.
+        :param pulumi.Input[_builtins.str] period_unit: The duration unit that you will buy the resource. It is valid when `instance_charge_type` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
+        :param pulumi.Input[_builtins.str] primary_ip_address: (String) The primary private IP address of the ENI.
         :param pulumi.Input[_builtins.str] private_ip: Instance private IP address can be specified when you creating new instance. It is valid when `vswitch_id` is specified. When it is changed, the instance will reboot to make the change take effect.
         :param pulumi.Input[_builtins.str] private_pool_options_id: The ID of the private pool.
         :param pulumi.Input[_builtins.str] private_pool_options_match_criteria: The type of the private pool. Default value: `None`. Valid values:
                - `Open`: Open private pool.
-               - `Target`: Specified private pool. **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+               - `Target`: Specified private pool.
                - `None`: No private pool. The capacity in private pools is not used.
-        :param pulumi.Input[_builtins.str] public_ip: The instance public ip.
+               
+               > **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+        :param pulumi.Input[_builtins.str] public_ip: (String) The instance public ip.
         :param pulumi.Input[_builtins.int] queue_pair_number: The number of queues supported by the ERI.
-        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to "Normal". Valid values:
+        :param pulumi.Input[_builtins.str] renewal_status: Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to `Normal`. Valid values:
                - `AutoRenewal`: Enable auto renewal.
                - `Normal`: Disable auto renewal.
                - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
         :param pulumi.Input[_builtins.str] resource_group_id: The Id of resource group which the instance belongs.
-        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.str] role_name: The name of the Resource Access Management (RAM) role.
                
                > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloud_efficiency` and `cloud_ssd` disk.
                
@@ -4173,14 +4472,18 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:** From version 1.7.0, setting "internet_max_bandwidth_out" larger than 0 can allocate a public IP for an instance.
                Setting "internet_max_bandwidth_out" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-               However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+               However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internet_charge_type` is "PayByBandwidth".
                
                > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
-        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
-        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy.
-               - Active: Enable security enhancement strategy, it only works on system images.
-               - Deactive: Disable security enhancement strategy, it works on all images.
+               
+               > **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        :param pulumi.Input[_builtins.int] secondary_private_ip_address_count: The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondary_private_ips`.
+               
+               > **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] secondary_private_ips: A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondary_private_ip_address_count`.
+        :param pulumi.Input[_builtins.str] security_enhancement_strategy: The security enhancement strategy. Supported values:
+               - `Active`: Enables the security enhancement strategy; it only works on system images.
+               - `Deactive`: Disables the security enhancement strategy; it works on all images.
                
                > **NOTE:** The ECS API does not return `security_enhancement_strategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `security_enhancement_strategy` is ignored and will not force the instance to be recreated.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_groups: A list of security group ids to associate with.
@@ -4191,30 +4494,35 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] spot_interruption_behavior: The interruption mode of the spot instance. Default value: `Terminate`. Valid values:
                - `Terminate`: The instance is released.
                - `Stop`: The instance is stopped in economical mode.
-        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
-        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is 'PostPaid'. Value range:
+        :param pulumi.Input[_builtins.float] spot_price_limit: The hourly price threshold of a instance, and it takes effect only when parameter `spot_strategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
+        :param pulumi.Input[_builtins.str] spot_strategy: The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is `PostPaid`. Value range:
                - NoSpot: A regular Pay-As-You-Go instance.
-               - SpotWithPriceLimit: A price threshold for a spot instance
-               - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+               - `SpotWithPriceLimit`: A price threshold for a spot instance
+               - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
                
-               Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
-        :param pulumi.Input[_builtins.str] start_time: (Available since v1.232.0) The time when the instance was last started.
-        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
-        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
+        :param pulumi.Input[_builtins.str] start_time: (String, Available since v1.232.0) The time when the instance was last started.
+        :param pulumi.Input[_builtins.str] status: The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
+        :param pulumi.Input[_builtins.str] stopped_mode: The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+               
+               > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+               
                * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
                * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
-        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+        :param pulumi.Input[_builtins.str] system_disk_auto_snapshot_policy_id: The ID of the automatic snapshot policy applied to the system disk.
+               
+               > **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
         :param pulumi.Input[_builtins.bool] system_disk_bursting_enabled: Specifies whether to enable the performance burst feature for the system disk. Valid values:
-        :param pulumi.Input[_builtins.str] system_disk_category: Valid values are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`. only is used to some none I/O optimized instance. Valid values `cloud_auto` Available since v1.184.0.
+        :param pulumi.Input[_builtins.str] system_disk_category: Valid values: `all`, `local_disk`, `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`, `cloud_essd_xc0`, `cloud_essd_xc1`. only is used to some none I/O optimized instance. `cloud_auto` is Available since v1.184.0. `cloud_essd_xc0` and `cloud_essd_xc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
         :param pulumi.Input[_builtins.str] system_disk_description: The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_encrypt_algorithm: The algorithm to be used to encrypt the system disk. Valid values are `aes-256`, `sm4-128`. Default value is `aes-256`.
         :param pulumi.Input[_builtins.bool] system_disk_encrypted: Specifies whether to encrypt the system disk. Valid values: `true`,`false`. Default value: `false`.
-        :param pulumi.Input[_builtins.str] system_disk_id: (Available since v1.210.0) The ID of system disk.
+        :param pulumi.Input[_builtins.str] system_disk_id: (String, Available since v1.210.0) The ID of system disk.
         :param pulumi.Input[_builtins.str] system_disk_kms_key_id: The ID of the Key Management Service (KMS) key to be used for the system disk.
         :param pulumi.Input[_builtins.str] system_disk_name: The name of the system disk. The name must be 2 to 128 characters in length and can contain letters, digits, periods (.), colons (:), underscores (_), and hyphens (-). It must start with a letter and cannot start with http:// or https://.
         :param pulumi.Input[_builtins.str] system_disk_performance_level: The performance level of the ESSD used as the system disk, Valid values: `PL0`, `PL1`, `PL2`, `PL3`, Default to `PL1`;For more information about ESSD, See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/122389.htm).
         :param pulumi.Input[_builtins.int] system_disk_provisioned_iops: The provisioned read/write IOPS of the ESSD AutoPL disk to use as the system disk.
-        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+        :param pulumi.Input[_builtins.int] system_disk_size: Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
         :param pulumi.Input[_builtins.str] system_disk_storage_cluster_id: The ID of the dedicated block storage cluster. If you want to use disks in a dedicated block storage cluster as system disks when you create instances, you must specify this parameter. For more information about dedicated block storage clusters.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to `128` characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -4233,6 +4541,7 @@ class Instance(pulumi.CustomResource):
 
         __props__ = _InstanceState.__new__(_InstanceState)
 
+        __props__.__dict__["additional_attributes"] = additional_attributes
         __props__.__dict__["allocate_public_ip"] = allocate_public_ip
         __props__.__dict__["auto_release_time"] = auto_release_time
         __props__.__dict__["auto_renew_period"] = auto_renew_period
@@ -4280,6 +4589,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["maintenance_action"] = maintenance_action
         __props__.__dict__["maintenance_notify"] = maintenance_notify
         __props__.__dict__["maintenance_time"] = maintenance_time
+        __props__.__dict__["managed_host_id"] = managed_host_id
         __props__.__dict__["memory"] = memory
         __props__.__dict__["network_card_index"] = network_card_index
         __props__.__dict__["network_interface_id"] = network_interface_id
@@ -4336,6 +4646,7 @@ class Instance(pulumi.CustomResource):
     @staticmethod
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
+            additional_attributes: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
             allocate_public_ip: pulumi.Input[Optional[_builtins.bool]] = None,
             auto_release_time: pulumi.Input[Optional[_builtins.str]] = None,
             auto_renew_period: pulumi.Input[Optional[_builtins.int]] = None,
@@ -4383,11 +4694,12 @@ class Instance(pulumi.CustomResource):
             maintenance_action: pulumi.Input[Optional[_builtins.str]] = None,
             maintenance_notify: pulumi.Input[Optional[_builtins.bool]] = None,
             maintenance_time: pulumi.Input[Optional[Union['InstanceMaintenanceTimeArgs', 'InstanceMaintenanceTimeArgsDict', 'outputs.InstanceMaintenanceTime']]] = None,
+            managed_host_id: pulumi.Input[Optional[_builtins.str]] = None,
             memory: pulumi.Input[Optional[_builtins.int]] = None,
             network_card_index: pulumi.Input[Optional[_builtins.int]] = None,
             network_interface_id: pulumi.Input[Optional[_builtins.str]] = None,
             network_interface_traffic_mode: pulumi.Input[Optional[_builtins.str]] = None,
-            network_interfaces: pulumi.Input[Optional[Union['InstanceNetworkInterfacesArgs', 'InstanceNetworkInterfacesArgsDict', 'outputs.InstanceNetworkInterfaces']]] = None,
+            network_interfaces: pulumi.Input[Optional[Sequence[pulumi.Input[Union['InstanceNetworkInterfaceArgs', 'InstanceNetworkInterfaceArgsDict', 'outputs.InstanceNetworkInterface']]]]] = None,
             operator_type: pulumi.Input[Optional[_builtins.str]] = None,
             os_name: pulumi.Input[Optional[_builtins.str]] = None,
             os_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -4435,6 +4747,7 @@ class Instance(pulumi.CustomResource):
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
             vswitch_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
+        __props__["additionalAttributes"] = additional_attributes
         __props__["allocatePublicIp"] = allocate_public_ip
         __props__["autoReleaseTime"] = auto_release_time
         __props__["autoRenewPeriod"] = auto_renew_period
@@ -4482,6 +4795,7 @@ class Instance(pulumi.CustomResource):
         __props__["maintenanceAction"] = maintenance_action
         __props__["maintenanceNotify"] = maintenance_notify
         __props__["maintenanceTime"] = maintenance_time
+        __props__["managedHostId"] = managed_host_id
         __props__["memory"] = memory
         __props__["networkCardIndex"] = network_card_index
         __props__["networkInterfaceId"] = network_interface_id
@@ -4536,6 +4850,16 @@ class Instance(pulumi.CustomResource):
         return pulumi.runtime.exists_resource(None, 'alicloud:ecs/instance:Instance', id, __props__, opts or pulumi.ResourceOptions())
 
     @_builtins.property
+    @pulumi.getter(name="additionalAttributes")
+    def additional_attributes(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
+        """
+        A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+
+        > **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managed_host_id` is refreshed from the response only when `managed_host_id` is configured.
+        """
+        return pulumi.get(self, "additional_attributes")
+
+    @_builtins.property
     @pulumi.getter(name="allocatePublicIp")
     @_utilities.deprecated("""Field `allocate_public_ip` has been deprecated from provider version 1.7.0. Setting  `internet_max_bandwidth_out` larger than 0 will allocate public ip for instance.""")
     def allocate_public_ip(self) -> pulumi.Output[Optional[_builtins.bool]]:
@@ -4558,7 +4882,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="autoRenewPeriod")
     def auto_renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to 1. Valid value:
+        Auto renewal period of an instance, in the unit of month. It is valid when `instance_charge_type` is `PrePaid`. Default to `1`. Valid value:
         - [1, 2, 3, 6, 12] when `period_unit` in "Month"
         - [1, 2, 3] when `period_unit` in "Week"
         """
@@ -4576,7 +4900,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def cpu(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of vCPUs.
+        (Int) The number of vCPUs.
         """
         return pulumi.get(self, "cpu")
 
@@ -4592,7 +4916,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.232.0) The time when the instance was created.
+        (String, Available since v1.232.0) The time when the instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -4600,7 +4924,8 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="creditSpecification")
     def credit_specification(self) -> pulumi.Output[_builtins.str]:
         """
-        Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+        Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+
         > **NOTE:** `credit_specification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
         """
         return pulumi.get(self, "credit_specification")
@@ -4617,7 +4942,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+        The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spot_strategy` and `spot_price_limit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spot_strategy`, `spot_price_limit` and `managed_host_id`.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -4633,7 +4958,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="deploymentSetGroupNo")
     def deployment_set_group_no(self) -> pulumi.Output[_builtins.str]:
         """
-        The group number of the instance in a deployment set when the deployment set is use.
+        (String) The group number of the instance in a deployment set when the deployment set is use.
         """
         return pulumi.get(self, "deployment_set_group_no")
 
@@ -4641,7 +4966,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="deploymentSetId")
     def deployment_set_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when 'deployment_set_id' = "".
+        The ID of the deployment set to which to deploy the instance.
+
+        > **NOTE:** From version 1.176.0, instance's deploymentSetId can be removed when `deployment_set_id` = "".
         """
         return pulumi.get(self, "deployment_set_id")
 
@@ -4657,7 +4984,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to send a dry-run request. Default to false.
+        Specifies whether to send a dry-run request. Default to `false`.
         - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
         - false: A request is sent. If the validation succeeds, the instance is created.
         """
@@ -4695,7 +5022,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.232.0) The expiration time of the instance.
+        (String, Available since v1.232.0) The expiration time of the instance.
         """
         return pulumi.get(self, "expired_time")
 
@@ -4704,7 +5031,7 @@ class Instance(pulumi.CustomResource):
     def force_delete(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-        However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month".
+        However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that "Don't modify instance charge type frequentlly in one month". Default Value: `false`.
         """
         return pulumi.get(self, "force_delete")
 
@@ -4737,7 +5064,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="httpPutResponseHopLimit")
     def http_put_response_hop_limit(self) -> pulumi.Output[_builtins.int]:
         """
-        **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+        > **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
         """
         return pulumi.get(self, "http_put_response_hop_limit")
 
@@ -4745,9 +5072,8 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="httpTokens")
     def http_tokens(self) -> pulumi.Output[_builtins.str]:
         """
-        Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+        Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
         - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-        - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
         """
         return pulumi.get(self, "http_tokens")
 
@@ -4755,7 +5081,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="imageId")
     def image_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+        The Image to use for the instance. ECS instance's image can be replaced via changing `image_id`. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `image_id`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `image_id`, `launch_template_id` and `launch_template_name` must be specified.
         """
         return pulumi.get(self, "image_id")
 
@@ -4771,7 +5097,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="includeDataDisks")
     def include_data_disks(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to change instance disks charge type when changing instance charge type.
+        Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
         """
         return pulumi.get(self, "include_data_disks")
 
@@ -4779,10 +5105,15 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-        **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+        The billing method of the instance. Supported values:
+        - `PrePaid`: Subscription.
+        - `PostPaid`: Pay-as-you-go.
+
+        > **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
         However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
         there strongly recommends that `Don't change instance_charge_type frequentlly in one month`.
+
+        > **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -4798,7 +5129,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the ECS. This instance_name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+        The name of the ECS. This `instance_name` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with http:// or https://.
+
+        > **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
         """
         return pulumi.get(self, "instance_name")
 
@@ -4806,7 +5139,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`.
+        The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launch_template_id` or `launch_template_name` to specify a launch template, you must specify `instance_type`. At least one of `instance_type`, `launch_template_id` and `launch_template_name` must be specified.
         """
         return pulumi.get(self, "instance_type")
 
@@ -4814,7 +5147,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, 'PrePaid' instance cannot change the value to "PayByBandwidth" from "PayByTraffic". **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+        Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to "PayByBandwidth" from "PayByTraffic".
+
+        > **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -4831,7 +5166,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="internetMaxBandwidthOut")
     def internet_max_bandwidth_out(self) -> pulumi.Output[_builtins.int]:
         """
-        Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+        Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+
+        > **NOTE:** From version 1.243.0, the default value `0` will be removed.
         """
         return pulumi.get(self, "internet_max_bandwidth_out")
 
@@ -4839,7 +5176,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="ipv6AddressCount")
     def ipv6_address_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
+        The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6_addresses`.
+
+        > **NOTE:** You cannot specify both the `ipv6_addresses` and `ipv6_address_count` parameters.
         """
         return pulumi.get(self, "ipv6_address_count")
 
@@ -4847,7 +5186,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
+        A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6_address_count`.
+
+        > **NOTE:** From version 1.241.0, `ipv6_addresses` can be modified.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -4863,8 +5204,11 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="keyName")
     def key_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+        The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+
         > **NOTE:** When modifying `key_name`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+
+        > **NOTE:** From version 1.268.0, `key_name` can be modified. If you want to use `key_name`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
         """
         return pulumi.get(self, "key_name")
 
@@ -4936,10 +5280,22 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "maintenance_time")
 
     @_builtins.property
+    @pulumi.getter(name="managedHostId")
+    def managed_host_id(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicated_host_id`.
+
+        > **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additional_attributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managed_host_id` is configured.
+
+        > **NOTE:** You cannot specify both the `managed_host_id` and `dedicated_host_id` parameters.
+        """
+        return pulumi.get(self, "managed_host_id")
+
+    @_builtins.property
     @pulumi.getter
     def memory(self) -> pulumi.Output[_builtins.int]:
         """
-        The memory size of the instance. Unit: MiB.
+        (Int) The memory size of the instance. Unit: MiB.
         """
         return pulumi.get(self, "memory")
 
@@ -4973,7 +5329,7 @@ class Instance(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="networkInterfaces")
-    def network_interfaces(self) -> pulumi.Output['outputs.InstanceNetworkInterfaces']:
+    def network_interfaces(self) -> pulumi.Output[Sequence['outputs.InstanceNetworkInterface']]:
         """
         The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `network_interfaces` below.
         """
@@ -4983,7 +5339,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="operatorType")
     def operator_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
+        The operation type. It is valid when `instance_charge_type` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+
+        > **NOTE:** When the new instance type specified by the `instance_type` parameter has lower specifications than the current instance type, you must set `operator_type` to `downgrade`.
         """
         return pulumi.get(self, "operator_type")
 
@@ -4991,7 +5349,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="osName")
     def os_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the operating system of the instance.
+        (String) The name of the operating system of the instance.
         """
         return pulumi.get(self, "os_name")
 
@@ -4999,7 +5357,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="osType")
     def os_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the operating system of the instance.
+        (String) The type of the operating system of the instance.
         """
         return pulumi.get(self, "os_type")
 
@@ -5035,7 +5393,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The duration unit that you will buy the resource. It is valid when `instance_charge_type` is 'PrePaid'. Valid value: ["Week", "Month"]. Default to "Month".
+        The duration unit that you will buy the resource. It is valid when `instance_charge_type` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
         """
         return pulumi.get(self, "period_unit")
 
@@ -5043,7 +5401,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="primaryIpAddress")
     def primary_ip_address(self) -> pulumi.Output[_builtins.str]:
         """
-        The primary private IP address of the ENI.
+        (String) The primary private IP address of the ENI.
         """
         return pulumi.get(self, "primary_ip_address")
 
@@ -5069,8 +5427,10 @@ class Instance(pulumi.CustomResource):
         """
         The type of the private pool. Default value: `None`. Valid values:
         - `Open`: Open private pool.
-        - `Target`: Specified private pool. **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
+        - `Target`: Specified private pool.
         - `None`: No private pool. The capacity in private pools is not used.
+
+        > **NOTE:** If `private_pool_options_match_criteria` is set to `Target`, `private_pool_options_id` is required.
         """
         return pulumi.get(self, "private_pool_options_match_criteria")
 
@@ -5078,7 +5438,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="publicIp")
     def public_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance public ip.
+        (String) The instance public ip.
         """
         return pulumi.get(self, "public_ip")
 
@@ -5094,7 +5454,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to "Normal". Valid values:
+        Whether to renew an ECS instance automatically or not. It is valid when `instance_charge_type` is `PrePaid`. Default to `Normal`. Valid values:
         - `AutoRenewal`: Enable auto renewal.
         - `Normal`: Disable auto renewal.
         - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -5114,7 +5474,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field `role_name` has been deprecated from provider version 1.275.0. New resource `ecs.RamRoleAttachment` instead.""")
     def role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
+        The name of the Resource Access Management (RAM) role.
 
         > **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloud_efficiency` and `cloud_ssd` disk.
 
@@ -5126,9 +5486,11 @@ class Instance(pulumi.CustomResource):
 
         > **NOTE:** From version 1.7.0, setting "internet_max_bandwidth_out" larger than 0 can allocate a public IP for an instance.
         Setting "internet_max_bandwidth_out" to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-        However, at present, 'PrePaid' instance cannot narrow its max bandwidth out when its 'internet_charge_type' is "PayByBandwidth".
+        However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internet_charge_type` is "PayByBandwidth".
 
         > **NOTE:** From version 1.7.0, instance's type can be changed. When it is changed, the instance will reboot to make the change take effect.
+
+        > **NOTE:** From version 1.250.0, If you want to use `role_name`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `role_name` has been deprecated from provider version 1.275.0. New resource ecs.RamRoleAttachment instead. From version 1.276.0, `role_name` can be modified.
         """
         return pulumi.get(self, "role_name")
 
@@ -5136,7 +5498,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="secondaryPrivateIpAddressCount")
     def secondary_private_ip_address_count(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
+        The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondary_private_ips`.
+
+        > **NOTE:** To assign secondary private IP addresses, you must specify `secondary_private_ips` or `secondary_private_ip_address_count` but not both.
         """
         return pulumi.get(self, "secondary_private_ip_address_count")
 
@@ -5144,7 +5508,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="secondaryPrivateIps")
     def secondary_private_ips(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+        A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondary_private_ip_address_count`.
         """
         return pulumi.get(self, "secondary_private_ips")
 
@@ -5152,9 +5516,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="securityEnhancementStrategy")
     def security_enhancement_strategy(self) -> pulumi.Output[_builtins.str]:
         """
-        The security enhancement strategy.
-        - Active: Enable security enhancement strategy, it only works on system images.
-        - Deactive: Disable security enhancement strategy, it works on all images.
+        The security enhancement strategy. Supported values:
+        - `Active`: Enables the security enhancement strategy; it only works on system images.
+        - `Deactive`: Disables the security enhancement strategy; it works on all images.
 
         > **NOTE:** The ECS API does not return `security_enhancement_strategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `security_enhancement_strategy` is ignored and will not force the instance to be recreated.
         """
@@ -5200,7 +5564,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="spotPriceLimit")
     def spot_price_limit(self) -> pulumi.Output[_builtins.float]:
         """
-        The hourly price threshold of a instance, and it takes effect only when parameter 'spot_strategy' is 'SpotWithPriceLimit'. Three decimals is allowed at most.
+        The hourly price threshold of a instance, and it takes effect only when parameter `spot_strategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
         """
         return pulumi.get(self, "spot_price_limit")
 
@@ -5208,12 +5572,12 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="spotStrategy")
     def spot_strategy(self) -> pulumi.Output[_builtins.str]:
         """
-        The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is 'PostPaid'. Value range:
+        The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instance_charge_type` is `PostPaid`. Value range:
         - NoSpot: A regular Pay-As-You-Go instance.
-        - SpotWithPriceLimit: A price threshold for a spot instance
-        - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+        - `SpotWithPriceLimit`: A price threshold for a spot instance
+        - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
 
-        Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+        Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
         """
         return pulumi.get(self, "spot_strategy")
 
@@ -5221,7 +5585,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="startTime")
     def start_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.232.0) The time when the instance was last started.
+        (String, Available since v1.232.0) The time when the instance was last started.
         """
         return pulumi.get(self, "start_time")
 
@@ -5229,7 +5593,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance status. Valid values: ["Running", "Stopped"]. You can control the instance start and stop through this parameter. Default to `Running`.
+        The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
         """
         return pulumi.get(self, "status")
 
@@ -5237,7 +5601,10 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="stoppedMode")
     def stopped_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+        The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see "Enable the economical mode" in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+
+        > **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+
         * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
         * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
         """
@@ -5247,7 +5614,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskAutoSnapshotPolicyId")
     def system_disk_auto_snapshot_policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+        The ID of the automatic snapshot policy applied to the system disk.
+
+        > **NOTE:** If you want to use `system_disk_auto_snapshot_policy_id`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
         """
         return pulumi.get(self, "system_disk_auto_snapshot_policy_id")
 
@@ -5263,7 +5632,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskCategory")
     def system_disk_category(self) -> pulumi.Output[_builtins.str]:
         """
-        Valid values are `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`. only is used to some none I/O optimized instance. Valid values `cloud_auto` Available since v1.184.0.
+        Valid values: `all`, `local_disk`, `ephemeral_ssd`, `cloud_efficiency`, `cloud_ssd`, `cloud_essd`, `cloud`, `cloud_auto`, `cloud_essd_entry`, `cloud_essd_xc0`, `cloud_essd_xc1`. only is used to some none I/O optimized instance. `cloud_auto` is Available since v1.184.0. `cloud_essd_xc0` and `cloud_essd_xc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
         """
         return pulumi.get(self, "system_disk_category")
 
@@ -5295,7 +5664,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskId")
     def system_disk_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.210.0) The ID of system disk.
+        (String, Available since v1.210.0) The ID of system disk.
         """
         return pulumi.get(self, "system_disk_id")
 
@@ -5335,7 +5704,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="systemDiskSize")
     def system_disk_size(self) -> pulumi.Output[_builtins.int]:
         """
-        Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+        Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
         """
         return pulumi.get(self, "system_disk_size")
 

@@ -16,7 +16,7 @@ var _ = internal.GetEnvOrDefault
 type AlertConfiguration struct {
 	// Template Annotations.
 	Annotations []AlertConfigurationAnnotation `pulumi:"annotations"`
-	// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+	// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
 	AutoAnnotation *bool `pulumi:"autoAnnotation"`
 	// Alarm trigger condition. See `conditionConfiguration` below.
 	ConditionConfiguration *AlertConfigurationConditionConfiguration `pulumi:"conditionConfiguration"`
@@ -74,7 +74,7 @@ type AlertConfigurationInput interface {
 type AlertConfigurationArgs struct {
 	// Template Annotations.
 	Annotations AlertConfigurationAnnotationArrayInput `pulumi:"annotations"`
-	// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+	// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
 	AutoAnnotation pulumi.BoolPtrInput `pulumi:"autoAnnotation"`
 	// Alarm trigger condition. See `conditionConfiguration` below.
 	ConditionConfiguration AlertConfigurationConditionConfigurationPtrInput `pulumi:"conditionConfiguration"`
@@ -200,7 +200,7 @@ func (o AlertConfigurationOutput) Annotations() AlertConfigurationAnnotationArra
 	return o.ApplyT(func(v AlertConfiguration) []AlertConfigurationAnnotation { return v.Annotations }).(AlertConfigurationAnnotationArrayOutput)
 }
 
-// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
 func (o AlertConfigurationOutput) AutoAnnotation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v AlertConfiguration) *bool { return v.AutoAnnotation }).(pulumi.BoolPtrOutput)
 }
@@ -339,7 +339,7 @@ func (o AlertConfigurationPtrOutput) Annotations() AlertConfigurationAnnotationA
 	}).(AlertConfigurationAnnotationArrayOutput)
 }
 
-// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
 func (o AlertConfigurationPtrOutput) AutoAnnotation() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AlertConfiguration) *bool {
 		if v == nil {
@@ -658,7 +658,7 @@ func (o AlertConfigurationAnnotationArrayOutput) Index(i pulumi.IntInput) AlertC
 type AlertConfigurationConditionConfiguration struct {
 	// Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition *string `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition *string `pulumi:"countCondition"`
 }
 
@@ -676,7 +676,7 @@ type AlertConfigurationConditionConfigurationInput interface {
 type AlertConfigurationConditionConfigurationArgs struct {
 	// Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition pulumi.StringPtrInput `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition pulumi.StringPtrInput `pulumi:"countCondition"`
 }
 
@@ -762,7 +762,7 @@ func (o AlertConfigurationConditionConfigurationOutput) Condition() pulumi.Strin
 	return o.ApplyT(func(v AlertConfigurationConditionConfiguration) *string { return v.Condition }).(pulumi.StringPtrOutput)
 }
 
-// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o AlertConfigurationConditionConfigurationOutput) CountCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertConfigurationConditionConfiguration) *string { return v.CountCondition }).(pulumi.StringPtrOutput)
 }
@@ -801,7 +801,7 @@ func (o AlertConfigurationConditionConfigurationPtrOutput) Condition() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o AlertConfigurationConditionConfigurationPtrOutput) CountCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertConfigurationConditionConfiguration) *string {
 		if v == nil {
@@ -1663,7 +1663,7 @@ func (o AlertConfigurationSeverityConfigurationArrayOutput) Index(i pulumi.IntIn
 type AlertConfigurationSeverityConfigurationEvalCondition struct {
 	// Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition *string `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition *string `pulumi:"countCondition"`
 }
 
@@ -1681,7 +1681,7 @@ type AlertConfigurationSeverityConfigurationEvalConditionInput interface {
 type AlertConfigurationSeverityConfigurationEvalConditionArgs struct {
 	// Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition pulumi.StringPtrInput `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition pulumi.StringPtrInput `pulumi:"countCondition"`
 }
 
@@ -1767,7 +1767,7 @@ func (o AlertConfigurationSeverityConfigurationEvalConditionOutput) Condition() 
 	return o.ApplyT(func(v AlertConfigurationSeverityConfigurationEvalCondition) *string { return v.Condition }).(pulumi.StringPtrOutput)
 }
 
-// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o AlertConfigurationSeverityConfigurationEvalConditionOutput) CountCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertConfigurationSeverityConfigurationEvalCondition) *string { return v.CountCondition }).(pulumi.StringPtrOutput)
 }
@@ -1806,7 +1806,7 @@ func (o AlertConfigurationSeverityConfigurationEvalConditionPtrOutput) Condition
 	}).(pulumi.StringPtrOutput)
 }
 
-// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o AlertConfigurationSeverityConfigurationEvalConditionPtrOutput) CountCondition() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertConfigurationSeverityConfigurationEvalCondition) *string {
 		if v == nil {
@@ -2532,7 +2532,7 @@ func (o AlertConfigurationTemplateConfigurationPtrOutput) Version() pulumi.Strin
 }
 
 type AlertSchedule struct {
-	// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+	// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
 	CronExpression *string `pulumi:"cronExpression"`
 	// Timed task execution delay (unit: s).
 	Delay *int `pulumi:"delay"`
@@ -2558,7 +2558,7 @@ type AlertScheduleInput interface {
 }
 
 type AlertScheduleArgs struct {
-	// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+	// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
 	CronExpression pulumi.StringPtrInput `pulumi:"cronExpression"`
 	// Timed task execution delay (unit: s).
 	Delay pulumi.IntPtrInput `pulumi:"delay"`
@@ -2649,7 +2649,7 @@ func (o AlertScheduleOutput) ToAlertSchedulePtrOutputWithContext(ctx context.Con
 	}).(AlertSchedulePtrOutput)
 }
 
-// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
 func (o AlertScheduleOutput) CronExpression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AlertSchedule) *string { return v.CronExpression }).(pulumi.StringPtrOutput)
 }
@@ -2703,7 +2703,7 @@ func (o AlertSchedulePtrOutput) Elem() AlertScheduleOutput {
 	}).(AlertScheduleOutput)
 }
 
-// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
 func (o AlertSchedulePtrOutput) CronExpression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AlertSchedule) *string {
 		if v == nil {
@@ -2958,7 +2958,7 @@ func (o CollectionPolicyCentralizeConfigPtrOutput) DestTtl() pulumi.IntPtrOutput
 }
 
 type CollectionPolicyDataConfig struct {
-	// This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+	// (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
 	DataProject *string `pulumi:"dataProject"`
 	// This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration.
 	DataRegion *string `pulumi:"dataRegion"`
@@ -2976,7 +2976,7 @@ type CollectionPolicyDataConfigInput interface {
 }
 
 type CollectionPolicyDataConfigArgs struct {
-	// This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+	// (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
 	DataProject pulumi.StringPtrInput `pulumi:"dataProject"`
 	// This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration.
 	DataRegion pulumi.StringPtrInput `pulumi:"dataRegion"`
@@ -3059,7 +3059,7 @@ func (o CollectionPolicyDataConfigOutput) ToCollectionPolicyDataConfigPtrOutputW
 	}).(CollectionPolicyDataConfigPtrOutput)
 }
 
-// This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+// (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
 func (o CollectionPolicyDataConfigOutput) DataProject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v CollectionPolicyDataConfig) *string { return v.DataProject }).(pulumi.StringPtrOutput)
 }
@@ -3093,7 +3093,7 @@ func (o CollectionPolicyDataConfigPtrOutput) Elem() CollectionPolicyDataConfigOu
 	}).(CollectionPolicyDataConfigOutput)
 }
 
-// This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+// (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
 func (o CollectionPolicyDataConfigPtrOutput) DataProject() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CollectionPolicyDataConfig) *string {
 		if v == nil {
@@ -3118,9 +3118,9 @@ type CollectionPolicyPolicyConfig struct {
 	InstanceIds []string `pulumi:"instanceIds"`
 	// The set of regions to which instances belong. This parameter is valid only when resourceMode is set to attributeMode and supports wildcards. If the region set filter is an empty array, no region-based filtering is applied, and all instances satisfy the region condition. Otherwise, only instances whose region attribute is included in this region set are collected. The region set and resource tags work together. An instance is collected only if it satisfies both conditions.
 	Regions []string `pulumi:"regions"`
-	// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+	// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
 	ResourceMode string `pulumi:"resourceMode"`
-	// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\
+	// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
 	// If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
 	// Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
 	ResourceTags map[string]string `pulumi:"resourceTags"`
@@ -3142,9 +3142,9 @@ type CollectionPolicyPolicyConfigArgs struct {
 	InstanceIds pulumi.StringArrayInput `pulumi:"instanceIds"`
 	// The set of regions to which instances belong. This parameter is valid only when resourceMode is set to attributeMode and supports wildcards. If the region set filter is an empty array, no region-based filtering is applied, and all instances satisfy the region condition. Otherwise, only instances whose region attribute is included in this region set are collected. The region set and resource tags work together. An instance is collected only if it satisfies both conditions.
 	Regions pulumi.StringArrayInput `pulumi:"regions"`
-	// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+	// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
 	ResourceMode pulumi.StringInput `pulumi:"resourceMode"`
-	// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\
+	// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
 	// If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
 	// Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
 	ResourceTags pulumi.StringMapInput `pulumi:"resourceTags"`
@@ -3237,12 +3237,12 @@ func (o CollectionPolicyPolicyConfigOutput) Regions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v CollectionPolicyPolicyConfig) []string { return v.Regions }).(pulumi.StringArrayOutput)
 }
 
-// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
 func (o CollectionPolicyPolicyConfigOutput) ResourceMode() pulumi.StringOutput {
 	return o.ApplyT(func(v CollectionPolicyPolicyConfig) string { return v.ResourceMode }).(pulumi.StringOutput)
 }
 
-// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\
+// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
 // If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
 // Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
 func (o CollectionPolicyPolicyConfigOutput) ResourceTags() pulumi.StringMapOutput {
@@ -3293,7 +3293,7 @@ func (o CollectionPolicyPolicyConfigPtrOutput) Regions() pulumi.StringArrayOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
-// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+// Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
 func (o CollectionPolicyPolicyConfigPtrOutput) ResourceMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CollectionPolicyPolicyConfig) *string {
 		if v == nil {
@@ -3303,7 +3303,7 @@ func (o CollectionPolicyPolicyConfigPtrOutput) ResourceMode() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\
+// Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
 // If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
 // Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
 func (o CollectionPolicyPolicyConfigPtrOutput) ResourceTags() pulumi.StringMapOutput {
@@ -3471,10 +3471,318 @@ func (o CollectionPolicyResourceDirectoryPtrOutput) Members() pulumi.StringArray
 	}).(pulumi.StringArrayOutput)
 }
 
+type DashboardChart struct {
+	// The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+	Action string `pulumi:"action"`
+	// The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+	Display string `pulumi:"display"`
+	// The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+	Search string `pulumi:"search"`
+	// The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+	Title string `pulumi:"title"`
+	// The chart type, for example `linepro` or `map`.
+	Type string `pulumi:"type"`
+}
+
+// DashboardChartInput is an input type that accepts DashboardChartArgs and DashboardChartOutput values.
+// You can construct a concrete instance of `DashboardChartInput` via:
+//
+//	DashboardChartArgs{...}
+type DashboardChartInput interface {
+	pulumi.Input
+
+	ToDashboardChartOutput() DashboardChartOutput
+	ToDashboardChartOutputWithContext(context.Context) DashboardChartOutput
+}
+
+type DashboardChartArgs struct {
+	// The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+	Action pulumi.StringInput `pulumi:"action"`
+	// The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+	Display pulumi.StringInput `pulumi:"display"`
+	// The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+	Search pulumi.StringInput `pulumi:"search"`
+	// The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+	Title pulumi.StringInput `pulumi:"title"`
+	// The chart type, for example `linepro` or `map`.
+	Type pulumi.StringInput `pulumi:"type"`
+}
+
+func (DashboardChartArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardChart)(nil)).Elem()
+}
+
+func (i DashboardChartArgs) ToDashboardChartOutput() DashboardChartOutput {
+	return i.ToDashboardChartOutputWithContext(context.Background())
+}
+
+func (i DashboardChartArgs) ToDashboardChartOutputWithContext(ctx context.Context) DashboardChartOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardChartOutput)
+}
+
+// DashboardChartArrayInput is an input type that accepts DashboardChartArray and DashboardChartArrayOutput values.
+// You can construct a concrete instance of `DashboardChartArrayInput` via:
+//
+//	DashboardChartArray{ DashboardChartArgs{...} }
+type DashboardChartArrayInput interface {
+	pulumi.Input
+
+	ToDashboardChartArrayOutput() DashboardChartArrayOutput
+	ToDashboardChartArrayOutputWithContext(context.Context) DashboardChartArrayOutput
+}
+
+type DashboardChartArray []DashboardChartInput
+
+func (DashboardChartArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardChart)(nil)).Elem()
+}
+
+func (i DashboardChartArray) ToDashboardChartArrayOutput() DashboardChartArrayOutput {
+	return i.ToDashboardChartArrayOutputWithContext(context.Background())
+}
+
+func (i DashboardChartArray) ToDashboardChartArrayOutputWithContext(ctx context.Context) DashboardChartArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardChartArrayOutput)
+}
+
+type DashboardChartOutput struct{ *pulumi.OutputState }
+
+func (DashboardChartOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardChart)(nil)).Elem()
+}
+
+func (o DashboardChartOutput) ToDashboardChartOutput() DashboardChartOutput {
+	return o
+}
+
+func (o DashboardChartOutput) ToDashboardChartOutputWithContext(ctx context.Context) DashboardChartOutput {
+	return o
+}
+
+// The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+func (o DashboardChartOutput) Action() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardChart) string { return v.Action }).(pulumi.StringOutput)
+}
+
+// The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+func (o DashboardChartOutput) Display() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardChart) string { return v.Display }).(pulumi.StringOutput)
+}
+
+// The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+func (o DashboardChartOutput) Search() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardChart) string { return v.Search }).(pulumi.StringOutput)
+}
+
+// The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+func (o DashboardChartOutput) Title() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardChart) string { return v.Title }).(pulumi.StringOutput)
+}
+
+// The chart type, for example `linepro` or `map`.
+func (o DashboardChartOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v DashboardChart) string { return v.Type }).(pulumi.StringOutput)
+}
+
+type DashboardChartArrayOutput struct{ *pulumi.OutputState }
+
+func (DashboardChartArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]DashboardChart)(nil)).Elem()
+}
+
+func (o DashboardChartArrayOutput) ToDashboardChartArrayOutput() DashboardChartArrayOutput {
+	return o
+}
+
+func (o DashboardChartArrayOutput) ToDashboardChartArrayOutputWithContext(ctx context.Context) DashboardChartArrayOutput {
+	return o
+}
+
+func (o DashboardChartArrayOutput) Index(i pulumi.IntInput) DashboardChartOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) DashboardChart {
+		return vs[0].([]DashboardChart)[vs[1].(int)]
+	}).(DashboardChartOutput)
+}
+
+type DashboardTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// DashboardTimeoutsInput is an input type that accepts DashboardTimeoutsArgs and DashboardTimeoutsOutput values.
+// You can construct a concrete instance of `DashboardTimeoutsInput` via:
+//
+//	DashboardTimeoutsArgs{...}
+type DashboardTimeoutsInput interface {
+	pulumi.Input
+
+	ToDashboardTimeoutsOutput() DashboardTimeoutsOutput
+	ToDashboardTimeoutsOutputWithContext(context.Context) DashboardTimeoutsOutput
+}
+
+type DashboardTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DashboardTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardTimeouts)(nil)).Elem()
+}
+
+func (i DashboardTimeoutsArgs) ToDashboardTimeoutsOutput() DashboardTimeoutsOutput {
+	return i.ToDashboardTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DashboardTimeoutsArgs) ToDashboardTimeoutsOutputWithContext(ctx context.Context) DashboardTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardTimeoutsOutput)
+}
+
+func (i DashboardTimeoutsArgs) ToDashboardTimeoutsPtrOutput() DashboardTimeoutsPtrOutput {
+	return i.ToDashboardTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DashboardTimeoutsArgs) ToDashboardTimeoutsPtrOutputWithContext(ctx context.Context) DashboardTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardTimeoutsOutput).ToDashboardTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DashboardTimeoutsPtrInput is an input type that accepts DashboardTimeoutsArgs, DashboardTimeoutsPtr and DashboardTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DashboardTimeoutsPtrInput` via:
+//
+//	        DashboardTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DashboardTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDashboardTimeoutsPtrOutput() DashboardTimeoutsPtrOutput
+	ToDashboardTimeoutsPtrOutputWithContext(context.Context) DashboardTimeoutsPtrOutput
+}
+
+type dashboardTimeoutsPtrType DashboardTimeoutsArgs
+
+func DashboardTimeoutsPtr(v *DashboardTimeoutsArgs) DashboardTimeoutsPtrInput {
+	return (*dashboardTimeoutsPtrType)(v)
+}
+
+func (*dashboardTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardTimeouts)(nil)).Elem()
+}
+
+func (i *dashboardTimeoutsPtrType) ToDashboardTimeoutsPtrOutput() DashboardTimeoutsPtrOutput {
+	return i.ToDashboardTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *dashboardTimeoutsPtrType) ToDashboardTimeoutsPtrOutputWithContext(ctx context.Context) DashboardTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DashboardTimeoutsPtrOutput)
+}
+
+type DashboardTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DashboardTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DashboardTimeouts)(nil)).Elem()
+}
+
+func (o DashboardTimeoutsOutput) ToDashboardTimeoutsOutput() DashboardTimeoutsOutput {
+	return o
+}
+
+func (o DashboardTimeoutsOutput) ToDashboardTimeoutsOutputWithContext(ctx context.Context) DashboardTimeoutsOutput {
+	return o
+}
+
+func (o DashboardTimeoutsOutput) ToDashboardTimeoutsPtrOutput() DashboardTimeoutsPtrOutput {
+	return o.ToDashboardTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DashboardTimeoutsOutput) ToDashboardTimeoutsPtrOutputWithContext(ctx context.Context) DashboardTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DashboardTimeouts) *DashboardTimeouts {
+		return &v
+	}).(DashboardTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DashboardTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DashboardTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DashboardTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DashboardTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DashboardTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DashboardTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DashboardTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DashboardTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DashboardTimeouts)(nil)).Elem()
+}
+
+func (o DashboardTimeoutsPtrOutput) ToDashboardTimeoutsPtrOutput() DashboardTimeoutsPtrOutput {
+	return o
+}
+
+func (o DashboardTimeoutsPtrOutput) ToDashboardTimeoutsPtrOutputWithContext(ctx context.Context) DashboardTimeoutsPtrOutput {
+	return o
+}
+
+func (o DashboardTimeoutsPtrOutput) Elem() DashboardTimeoutsOutput {
+	return o.ApplyT(func(v *DashboardTimeouts) DashboardTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DashboardTimeouts
+		return ret
+	}).(DashboardTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DashboardTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DashboardTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DashboardTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DashboardTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type EtlConfiguration struct {
 	// The start timestamp of the processing time (accurate to the second). Enter 0 to start consuming from the first log received in the source Logstore.
 	FromTime int `pulumi:"fromTime"`
-	// The syntax type used for data transformation.
+	// The syntax type used for data transformation. Valid values: `SPL`.
 	Lang string `pulumi:"lang"`
 	// The name of the destination Logstore.
 	Logstore string `pulumi:"logstore"`
@@ -3504,7 +3812,7 @@ type EtlConfigurationInput interface {
 type EtlConfigurationArgs struct {
 	// The start timestamp of the processing time (accurate to the second). Enter 0 to start consuming from the first log received in the source Logstore.
 	FromTime pulumi.IntInput `pulumi:"fromTime"`
-	// The syntax type used for data transformation.
+	// The syntax type used for data transformation. Valid values: `SPL`.
 	Lang pulumi.StringInput `pulumi:"lang"`
 	// The name of the destination Logstore.
 	Logstore pulumi.StringInput `pulumi:"logstore"`
@@ -3602,7 +3910,7 @@ func (o EtlConfigurationOutput) FromTime() pulumi.IntOutput {
 	return o.ApplyT(func(v EtlConfiguration) int { return v.FromTime }).(pulumi.IntOutput)
 }
 
-// The syntax type used for data transformation.
+// The syntax type used for data transformation. Valid values: `SPL`.
 func (o EtlConfigurationOutput) Lang() pulumi.StringOutput {
 	return o.ApplyT(func(v EtlConfiguration) string { return v.Lang }).(pulumi.StringOutput)
 }
@@ -3671,7 +3979,7 @@ func (o EtlConfigurationPtrOutput) FromTime() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// The syntax type used for data transformation.
+// The syntax type used for data transformation. Valid values: `SPL`.
 func (o EtlConfigurationPtrOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EtlConfiguration) *string {
 		if v == nil {
@@ -4094,6 +4402,337 @@ func (o IndexLinePtrOutput) Tokens() pulumi.StringArrayOutput {
 		}
 		return v.Tokens
 	}).(pulumi.StringArrayOutput)
+}
+
+type IngestProcessorConfiguration struct {
+	// The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+	ParseFail *string `pulumi:"parseFail"`
+	// The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+	Spl string `pulumi:"spl"`
+}
+
+// IngestProcessorConfigurationInput is an input type that accepts IngestProcessorConfigurationArgs and IngestProcessorConfigurationOutput values.
+// You can construct a concrete instance of `IngestProcessorConfigurationInput` via:
+//
+//	IngestProcessorConfigurationArgs{...}
+type IngestProcessorConfigurationInput interface {
+	pulumi.Input
+
+	ToIngestProcessorConfigurationOutput() IngestProcessorConfigurationOutput
+	ToIngestProcessorConfigurationOutputWithContext(context.Context) IngestProcessorConfigurationOutput
+}
+
+type IngestProcessorConfigurationArgs struct {
+	// The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+	ParseFail pulumi.StringPtrInput `pulumi:"parseFail"`
+	// The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+	Spl pulumi.StringInput `pulumi:"spl"`
+}
+
+func (IngestProcessorConfigurationArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IngestProcessorConfiguration)(nil)).Elem()
+}
+
+func (i IngestProcessorConfigurationArgs) ToIngestProcessorConfigurationOutput() IngestProcessorConfigurationOutput {
+	return i.ToIngestProcessorConfigurationOutputWithContext(context.Background())
+}
+
+func (i IngestProcessorConfigurationArgs) ToIngestProcessorConfigurationOutputWithContext(ctx context.Context) IngestProcessorConfigurationOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IngestProcessorConfigurationOutput)
+}
+
+func (i IngestProcessorConfigurationArgs) ToIngestProcessorConfigurationPtrOutput() IngestProcessorConfigurationPtrOutput {
+	return i.ToIngestProcessorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i IngestProcessorConfigurationArgs) ToIngestProcessorConfigurationPtrOutputWithContext(ctx context.Context) IngestProcessorConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IngestProcessorConfigurationOutput).ToIngestProcessorConfigurationPtrOutputWithContext(ctx)
+}
+
+// IngestProcessorConfigurationPtrInput is an input type that accepts IngestProcessorConfigurationArgs, IngestProcessorConfigurationPtr and IngestProcessorConfigurationPtrOutput values.
+// You can construct a concrete instance of `IngestProcessorConfigurationPtrInput` via:
+//
+//	        IngestProcessorConfigurationArgs{...}
+//
+//	or:
+//
+//	        nil
+type IngestProcessorConfigurationPtrInput interface {
+	pulumi.Input
+
+	ToIngestProcessorConfigurationPtrOutput() IngestProcessorConfigurationPtrOutput
+	ToIngestProcessorConfigurationPtrOutputWithContext(context.Context) IngestProcessorConfigurationPtrOutput
+}
+
+type ingestProcessorConfigurationPtrType IngestProcessorConfigurationArgs
+
+func IngestProcessorConfigurationPtr(v *IngestProcessorConfigurationArgs) IngestProcessorConfigurationPtrInput {
+	return (*ingestProcessorConfigurationPtrType)(v)
+}
+
+func (*ingestProcessorConfigurationPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IngestProcessorConfiguration)(nil)).Elem()
+}
+
+func (i *ingestProcessorConfigurationPtrType) ToIngestProcessorConfigurationPtrOutput() IngestProcessorConfigurationPtrOutput {
+	return i.ToIngestProcessorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (i *ingestProcessorConfigurationPtrType) ToIngestProcessorConfigurationPtrOutputWithContext(ctx context.Context) IngestProcessorConfigurationPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IngestProcessorConfigurationPtrOutput)
+}
+
+type IngestProcessorConfigurationOutput struct{ *pulumi.OutputState }
+
+func (IngestProcessorConfigurationOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IngestProcessorConfiguration)(nil)).Elem()
+}
+
+func (o IngestProcessorConfigurationOutput) ToIngestProcessorConfigurationOutput() IngestProcessorConfigurationOutput {
+	return o
+}
+
+func (o IngestProcessorConfigurationOutput) ToIngestProcessorConfigurationOutputWithContext(ctx context.Context) IngestProcessorConfigurationOutput {
+	return o
+}
+
+func (o IngestProcessorConfigurationOutput) ToIngestProcessorConfigurationPtrOutput() IngestProcessorConfigurationPtrOutput {
+	return o.ToIngestProcessorConfigurationPtrOutputWithContext(context.Background())
+}
+
+func (o IngestProcessorConfigurationOutput) ToIngestProcessorConfigurationPtrOutputWithContext(ctx context.Context) IngestProcessorConfigurationPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IngestProcessorConfiguration) *IngestProcessorConfiguration {
+		return &v
+	}).(IngestProcessorConfigurationPtrOutput)
+}
+
+// The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+func (o IngestProcessorConfigurationOutput) ParseFail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IngestProcessorConfiguration) *string { return v.ParseFail }).(pulumi.StringPtrOutput)
+}
+
+// The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+func (o IngestProcessorConfigurationOutput) Spl() pulumi.StringOutput {
+	return o.ApplyT(func(v IngestProcessorConfiguration) string { return v.Spl }).(pulumi.StringOutput)
+}
+
+type IngestProcessorConfigurationPtrOutput struct{ *pulumi.OutputState }
+
+func (IngestProcessorConfigurationPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IngestProcessorConfiguration)(nil)).Elem()
+}
+
+func (o IngestProcessorConfigurationPtrOutput) ToIngestProcessorConfigurationPtrOutput() IngestProcessorConfigurationPtrOutput {
+	return o
+}
+
+func (o IngestProcessorConfigurationPtrOutput) ToIngestProcessorConfigurationPtrOutputWithContext(ctx context.Context) IngestProcessorConfigurationPtrOutput {
+	return o
+}
+
+func (o IngestProcessorConfigurationPtrOutput) Elem() IngestProcessorConfigurationOutput {
+	return o.ApplyT(func(v *IngestProcessorConfiguration) IngestProcessorConfiguration {
+		if v != nil {
+			return *v
+		}
+		var ret IngestProcessorConfiguration
+		return ret
+	}).(IngestProcessorConfigurationOutput)
+}
+
+// The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+func (o IngestProcessorConfigurationPtrOutput) ParseFail() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IngestProcessorConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return v.ParseFail
+	}).(pulumi.StringPtrOutput)
+}
+
+// The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+func (o IngestProcessorConfigurationPtrOutput) Spl() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IngestProcessorConfiguration) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Spl
+	}).(pulumi.StringPtrOutput)
+}
+
+type IngestProcessorTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// IngestProcessorTimeoutsInput is an input type that accepts IngestProcessorTimeoutsArgs and IngestProcessorTimeoutsOutput values.
+// You can construct a concrete instance of `IngestProcessorTimeoutsInput` via:
+//
+//	IngestProcessorTimeoutsArgs{...}
+type IngestProcessorTimeoutsInput interface {
+	pulumi.Input
+
+	ToIngestProcessorTimeoutsOutput() IngestProcessorTimeoutsOutput
+	ToIngestProcessorTimeoutsOutputWithContext(context.Context) IngestProcessorTimeoutsOutput
+}
+
+type IngestProcessorTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (IngestProcessorTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*IngestProcessorTimeouts)(nil)).Elem()
+}
+
+func (i IngestProcessorTimeoutsArgs) ToIngestProcessorTimeoutsOutput() IngestProcessorTimeoutsOutput {
+	return i.ToIngestProcessorTimeoutsOutputWithContext(context.Background())
+}
+
+func (i IngestProcessorTimeoutsArgs) ToIngestProcessorTimeoutsOutputWithContext(ctx context.Context) IngestProcessorTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IngestProcessorTimeoutsOutput)
+}
+
+func (i IngestProcessorTimeoutsArgs) ToIngestProcessorTimeoutsPtrOutput() IngestProcessorTimeoutsPtrOutput {
+	return i.ToIngestProcessorTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i IngestProcessorTimeoutsArgs) ToIngestProcessorTimeoutsPtrOutputWithContext(ctx context.Context) IngestProcessorTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IngestProcessorTimeoutsOutput).ToIngestProcessorTimeoutsPtrOutputWithContext(ctx)
+}
+
+// IngestProcessorTimeoutsPtrInput is an input type that accepts IngestProcessorTimeoutsArgs, IngestProcessorTimeoutsPtr and IngestProcessorTimeoutsPtrOutput values.
+// You can construct a concrete instance of `IngestProcessorTimeoutsPtrInput` via:
+//
+//	        IngestProcessorTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type IngestProcessorTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToIngestProcessorTimeoutsPtrOutput() IngestProcessorTimeoutsPtrOutput
+	ToIngestProcessorTimeoutsPtrOutputWithContext(context.Context) IngestProcessorTimeoutsPtrOutput
+}
+
+type ingestProcessorTimeoutsPtrType IngestProcessorTimeoutsArgs
+
+func IngestProcessorTimeoutsPtr(v *IngestProcessorTimeoutsArgs) IngestProcessorTimeoutsPtrInput {
+	return (*ingestProcessorTimeoutsPtrType)(v)
+}
+
+func (*ingestProcessorTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**IngestProcessorTimeouts)(nil)).Elem()
+}
+
+func (i *ingestProcessorTimeoutsPtrType) ToIngestProcessorTimeoutsPtrOutput() IngestProcessorTimeoutsPtrOutput {
+	return i.ToIngestProcessorTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *ingestProcessorTimeoutsPtrType) ToIngestProcessorTimeoutsPtrOutputWithContext(ctx context.Context) IngestProcessorTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(IngestProcessorTimeoutsPtrOutput)
+}
+
+type IngestProcessorTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (IngestProcessorTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*IngestProcessorTimeouts)(nil)).Elem()
+}
+
+func (o IngestProcessorTimeoutsOutput) ToIngestProcessorTimeoutsOutput() IngestProcessorTimeoutsOutput {
+	return o
+}
+
+func (o IngestProcessorTimeoutsOutput) ToIngestProcessorTimeoutsOutputWithContext(ctx context.Context) IngestProcessorTimeoutsOutput {
+	return o
+}
+
+func (o IngestProcessorTimeoutsOutput) ToIngestProcessorTimeoutsPtrOutput() IngestProcessorTimeoutsPtrOutput {
+	return o.ToIngestProcessorTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o IngestProcessorTimeoutsOutput) ToIngestProcessorTimeoutsPtrOutputWithContext(ctx context.Context) IngestProcessorTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v IngestProcessorTimeouts) *IngestProcessorTimeouts {
+		return &v
+	}).(IngestProcessorTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IngestProcessorTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IngestProcessorTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IngestProcessorTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IngestProcessorTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IngestProcessorTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v IngestProcessorTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type IngestProcessorTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (IngestProcessorTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**IngestProcessorTimeouts)(nil)).Elem()
+}
+
+func (o IngestProcessorTimeoutsPtrOutput) ToIngestProcessorTimeoutsPtrOutput() IngestProcessorTimeoutsPtrOutput {
+	return o
+}
+
+func (o IngestProcessorTimeoutsPtrOutput) ToIngestProcessorTimeoutsPtrOutputWithContext(ctx context.Context) IngestProcessorTimeoutsPtrOutput {
+	return o
+}
+
+func (o IngestProcessorTimeoutsPtrOutput) Elem() IngestProcessorTimeoutsOutput {
+	return o.ApplyT(func(v *IngestProcessorTimeouts) IngestProcessorTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret IngestProcessorTimeouts
+		return ret
+	}).(IngestProcessorTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IngestProcessorTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IngestProcessorTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o IngestProcessorTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IngestProcessorTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o IngestProcessorTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *IngestProcessorTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
 }
 
 type LogtailConfigOutputDetail struct {
@@ -4993,9 +5632,9 @@ func (o OssExportSinkConfigurationPtrOutput) ToTime() pulumi.IntPtrOutput {
 type OssExportSinkConfigurationSink struct {
 	// The OSS bucket.
 	Bucket string `pulumi:"bucket"`
-	// The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+	// The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
 	BufferInterval string `pulumi:"bufferInterval"`
-	// The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+	// The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
 	BufferSize string `pulumi:"bufferSize"`
 	// Supports four compression types, such as snappy, gzip, zstd, and none.
 	CompressionType string `pulumi:"compressionType"`
@@ -5019,7 +5658,7 @@ type OssExportSinkConfigurationSink struct {
 	//
 	// The invalid field content parameter is null to specify the delivery content when the field name does not exist.
 	//
-	// The escape character parameter "quote". Optional values are "" "," '", or" ".
+	// The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
 	//
 	// Example:{"null": "-", "header": false, "lineFeed": "\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
 	//
@@ -5031,15 +5670,15 @@ type OssExportSinkConfigurationSink struct {
 	//
 	// The columns parameter is the key of the log in the source Logstore and must carry the data type of the key, for example:{"columns": [{"name": "a", "type": "string"}, {"name": "B", "type": "string"}, {"name": "c", "type": "string": "string"}]}
 	ContentDetail string `pulumi:"contentDetail"`
-	// The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+	// The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
 	ContentType string `pulumi:"contentType"`
 	// The latency of data shipping. The value of this parameter cannot exceed the data retention period of the source Logstore.
 	DelaySeconds *int `pulumi:"delaySeconds"`
-	// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+	// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
 	Endpoint string `pulumi:"endpoint"`
 	// The directory is dynamically generated according to the time. The default value is% Y/%m/%d/%H/%M. The corresponding generated directory is, for example, 2017/01/23/12/00. Note that the partition format cannot start and end. Example values:%Y/%m/%d
 	PathFormat *string `pulumi:"pathFormat"`
-	// The partition format type. only support time
+	// The partition format type. only support time. Valid values: `time`.
 	PathFormatType *string `pulumi:"pathFormatType"`
 	// The prefix of the OSS object.
 	Prefix *string `pulumi:"prefix"`
@@ -5065,9 +5704,9 @@ type OssExportSinkConfigurationSinkInput interface {
 type OssExportSinkConfigurationSinkArgs struct {
 	// The OSS bucket.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
-	// The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+	// The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
 	BufferInterval pulumi.StringInput `pulumi:"bufferInterval"`
-	// The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+	// The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
 	BufferSize pulumi.StringInput `pulumi:"bufferSize"`
 	// Supports four compression types, such as snappy, gzip, zstd, and none.
 	CompressionType pulumi.StringInput `pulumi:"compressionType"`
@@ -5091,7 +5730,7 @@ type OssExportSinkConfigurationSinkArgs struct {
 	//
 	// The invalid field content parameter is null to specify the delivery content when the field name does not exist.
 	//
-	// The escape character parameter "quote". Optional values are "" "," '", or" ".
+	// The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
 	//
 	// Example:{"null": "-", "header": false, "lineFeed": "\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
 	//
@@ -5103,15 +5742,15 @@ type OssExportSinkConfigurationSinkArgs struct {
 	//
 	// The columns parameter is the key of the log in the source Logstore and must carry the data type of the key, for example:{"columns": [{"name": "a", "type": "string"}, {"name": "B", "type": "string"}, {"name": "c", "type": "string": "string"}]}
 	ContentDetail pulumi.StringInput `pulumi:"contentDetail"`
-	// The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+	// The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
 	ContentType pulumi.StringInput `pulumi:"contentType"`
 	// The latency of data shipping. The value of this parameter cannot exceed the data retention period of the source Logstore.
 	DelaySeconds pulumi.IntPtrInput `pulumi:"delaySeconds"`
-	// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+	// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
 	// The directory is dynamically generated according to the time. The default value is% Y/%m/%d/%H/%M. The corresponding generated directory is, for example, 2017/01/23/12/00. Note that the partition format cannot start and end. Example values:%Y/%m/%d
 	PathFormat pulumi.StringPtrInput `pulumi:"pathFormat"`
-	// The partition format type. only support time
+	// The partition format type. only support time. Valid values: `time`.
 	PathFormatType pulumi.StringPtrInput `pulumi:"pathFormatType"`
 	// The prefix of the OSS object.
 	Prefix pulumi.StringPtrInput `pulumi:"prefix"`
@@ -5205,12 +5844,12 @@ func (o OssExportSinkConfigurationSinkOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) string { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+// The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
 func (o OssExportSinkConfigurationSinkOutput) BufferInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) string { return v.BufferInterval }).(pulumi.StringOutput)
 }
 
-// The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+// The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
 func (o OssExportSinkConfigurationSinkOutput) BufferSize() pulumi.StringOutput {
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) string { return v.BufferSize }).(pulumi.StringOutput)
 }
@@ -5240,7 +5879,7 @@ func (o OssExportSinkConfigurationSinkOutput) CompressionType() pulumi.StringOut
 //
 // The invalid field content parameter is null to specify the delivery content when the field name does not exist.
 //
-// The escape character parameter "quote". Optional values are "" "," '", or" ".
+// The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
 //
 // Example:{"null": "-", "header": false, "lineFeed": "\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
 //
@@ -5255,7 +5894,7 @@ func (o OssExportSinkConfigurationSinkOutput) ContentDetail() pulumi.StringOutpu
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) string { return v.ContentDetail }).(pulumi.StringOutput)
 }
 
-// The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+// The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
 func (o OssExportSinkConfigurationSinkOutput) ContentType() pulumi.StringOutput {
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) string { return v.ContentType }).(pulumi.StringOutput)
 }
@@ -5265,7 +5904,7 @@ func (o OssExportSinkConfigurationSinkOutput) DelaySeconds() pulumi.IntPtrOutput
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) *int { return v.DelaySeconds }).(pulumi.IntPtrOutput)
 }
 
-// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
 func (o OssExportSinkConfigurationSinkOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) string { return v.Endpoint }).(pulumi.StringOutput)
 }
@@ -5275,7 +5914,7 @@ func (o OssExportSinkConfigurationSinkOutput) PathFormat() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) *string { return v.PathFormat }).(pulumi.StringPtrOutput)
 }
 
-// The partition format type. only support time
+// The partition format type. only support time. Valid values: `time`.
 func (o OssExportSinkConfigurationSinkOutput) PathFormatType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OssExportSinkConfigurationSink) *string { return v.PathFormatType }).(pulumi.StringPtrOutput)
 }
@@ -5334,7 +5973,7 @@ func (o OssExportSinkConfigurationSinkPtrOutput) Bucket() pulumi.StringPtrOutput
 	}).(pulumi.StringPtrOutput)
 }
 
-// The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+// The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
 func (o OssExportSinkConfigurationSinkPtrOutput) BufferInterval() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExportSinkConfigurationSink) *string {
 		if v == nil {
@@ -5344,7 +5983,7 @@ func (o OssExportSinkConfigurationSinkPtrOutput) BufferInterval() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
-// The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+// The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
 func (o OssExportSinkConfigurationSinkPtrOutput) BufferSize() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExportSinkConfigurationSink) *string {
 		if v == nil {
@@ -5384,7 +6023,7 @@ func (o OssExportSinkConfigurationSinkPtrOutput) CompressionType() pulumi.String
 //
 // The invalid field content parameter is null to specify the delivery content when the field name does not exist.
 //
-// The escape character parameter "quote". Optional values are "" "," '", or" ".
+// The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
 //
 // Example:{"null": "-", "header": false, "lineFeed": "\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
 //
@@ -5404,7 +6043,7 @@ func (o OssExportSinkConfigurationSinkPtrOutput) ContentDetail() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+// The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
 func (o OssExportSinkConfigurationSinkPtrOutput) ContentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExportSinkConfigurationSink) *string {
 		if v == nil {
@@ -5424,7 +6063,7 @@ func (o OssExportSinkConfigurationSinkPtrOutput) DelaySeconds() pulumi.IntPtrOut
 	}).(pulumi.IntPtrOutput)
 }
 
-// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+// The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
 func (o OssExportSinkConfigurationSinkPtrOutput) Endpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExportSinkConfigurationSink) *string {
 		if v == nil {
@@ -5444,7 +6083,7 @@ func (o OssExportSinkConfigurationSinkPtrOutput) PathFormat() pulumi.StringPtrOu
 	}).(pulumi.StringPtrOutput)
 }
 
-// The partition format type. only support time
+// The partition format type. only support time. Valid values: `time`.
 func (o OssExportSinkConfigurationSinkPtrOutput) PathFormatType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OssExportSinkConfigurationSink) *string {
 		if v == nil {
@@ -5495,7 +6134,7 @@ func (o OssExportSinkConfigurationSinkPtrOutput) TimeZone() pulumi.StringPtrOutp
 }
 
 type ScheduledSqlSchedule struct {
-	// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+	// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
 	CronExpression *string `pulumi:"cronExpression"`
 	// Delay duration.
 	Delay *int `pulumi:"delay"`
@@ -5526,7 +6165,7 @@ type ScheduledSqlScheduleInput interface {
 }
 
 type ScheduledSqlScheduleArgs struct {
-	// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+	// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
 	CronExpression pulumi.StringPtrInput `pulumi:"cronExpression"`
 	// Delay duration.
 	Delay pulumi.IntPtrInput `pulumi:"delay"`
@@ -5622,7 +6261,7 @@ func (o ScheduledSqlScheduleOutput) ToScheduledSqlSchedulePtrOutputWithContext(c
 	}).(ScheduledSqlSchedulePtrOutput)
 }
 
-// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
 func (o ScheduledSqlScheduleOutput) CronExpression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ScheduledSqlSchedule) *string { return v.CronExpression }).(pulumi.StringPtrOutput)
 }
@@ -5681,7 +6320,7 @@ func (o ScheduledSqlSchedulePtrOutput) Elem() ScheduledSqlScheduleOutput {
 	}).(ScheduledSqlScheduleOutput)
 }
 
-// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+// Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
 func (o ScheduledSqlSchedulePtrOutput) CronExpression() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScheduledSqlSchedule) *string {
 		if v == nil {
@@ -6187,19 +6826,271 @@ func (o ScheduledSqlScheduledSqlConfigurationPtrOutput) ToTimeExpr() pulumi.Stri
 	}).(pulumi.StringPtrOutput)
 }
 
+type ServiceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+}
+
+// ServiceTimeoutsInput is an input type that accepts ServiceTimeoutsArgs and ServiceTimeoutsOutput values.
+// You can construct a concrete instance of `ServiceTimeoutsInput` via:
+//
+//	ServiceTimeoutsArgs{...}
+type ServiceTimeoutsInput interface {
+	pulumi.Input
+
+	ToServiceTimeoutsOutput() ServiceTimeoutsOutput
+	ToServiceTimeoutsOutputWithContext(context.Context) ServiceTimeoutsOutput
+}
+
+type ServiceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+}
+
+func (ServiceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceTimeouts)(nil)).Elem()
+}
+
+func (i ServiceTimeoutsArgs) ToServiceTimeoutsOutput() ServiceTimeoutsOutput {
+	return i.ToServiceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ServiceTimeoutsArgs) ToServiceTimeoutsOutputWithContext(ctx context.Context) ServiceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceTimeoutsOutput)
+}
+
+func (i ServiceTimeoutsArgs) ToServiceTimeoutsPtrOutput() ServiceTimeoutsPtrOutput {
+	return i.ToServiceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ServiceTimeoutsArgs) ToServiceTimeoutsPtrOutputWithContext(ctx context.Context) ServiceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceTimeoutsOutput).ToServiceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ServiceTimeoutsPtrInput is an input type that accepts ServiceTimeoutsArgs, ServiceTimeoutsPtr and ServiceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ServiceTimeoutsPtrInput` via:
+//
+//	        ServiceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ServiceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToServiceTimeoutsPtrOutput() ServiceTimeoutsPtrOutput
+	ToServiceTimeoutsPtrOutputWithContext(context.Context) ServiceTimeoutsPtrOutput
+}
+
+type serviceTimeoutsPtrType ServiceTimeoutsArgs
+
+func ServiceTimeoutsPtr(v *ServiceTimeoutsArgs) ServiceTimeoutsPtrInput {
+	return (*serviceTimeoutsPtrType)(v)
+}
+
+func (*serviceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceTimeouts)(nil)).Elem()
+}
+
+func (i *serviceTimeoutsPtrType) ToServiceTimeoutsPtrOutput() ServiceTimeoutsPtrOutput {
+	return i.ToServiceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *serviceTimeoutsPtrType) ToServiceTimeoutsPtrOutputWithContext(ctx context.Context) ServiceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceTimeoutsPtrOutput)
+}
+
+type ServiceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ServiceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ServiceTimeouts)(nil)).Elem()
+}
+
+func (o ServiceTimeoutsOutput) ToServiceTimeoutsOutput() ServiceTimeoutsOutput {
+	return o
+}
+
+func (o ServiceTimeoutsOutput) ToServiceTimeoutsOutputWithContext(ctx context.Context) ServiceTimeoutsOutput {
+	return o
+}
+
+func (o ServiceTimeoutsOutput) ToServiceTimeoutsPtrOutput() ServiceTimeoutsPtrOutput {
+	return o.ToServiceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ServiceTimeoutsOutput) ToServiceTimeoutsPtrOutputWithContext(ctx context.Context) ServiceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServiceTimeouts) *ServiceTimeouts {
+		return &v
+	}).(ServiceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServiceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ServiceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+type ServiceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ServiceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ServiceTimeouts)(nil)).Elem()
+}
+
+func (o ServiceTimeoutsPtrOutput) ToServiceTimeoutsPtrOutput() ServiceTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServiceTimeoutsPtrOutput) ToServiceTimeoutsPtrOutputWithContext(ctx context.Context) ServiceTimeoutsPtrOutput {
+	return o
+}
+
+func (o ServiceTimeoutsPtrOutput) Elem() ServiceTimeoutsOutput {
+	return o.ApplyT(func(v *ServiceTimeouts) ServiceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ServiceTimeouts
+		return ret
+	}).(ServiceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ServiceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ServiceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+type StoreViewStore struct {
+	// The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+	Project string `pulumi:"project"`
+	// The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+	Query *string `pulumi:"query"`
+	// The name of the referenced logstore or metricstore. The store type must match `storeType`.
+	StoreName string `pulumi:"storeName"`
+}
+
+// StoreViewStoreInput is an input type that accepts StoreViewStoreArgs and StoreViewStoreOutput values.
+// You can construct a concrete instance of `StoreViewStoreInput` via:
+//
+//	StoreViewStoreArgs{...}
+type StoreViewStoreInput interface {
+	pulumi.Input
+
+	ToStoreViewStoreOutput() StoreViewStoreOutput
+	ToStoreViewStoreOutputWithContext(context.Context) StoreViewStoreOutput
+}
+
+type StoreViewStoreArgs struct {
+	// The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+	Project pulumi.StringInput `pulumi:"project"`
+	// The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+	Query pulumi.StringPtrInput `pulumi:"query"`
+	// The name of the referenced logstore or metricstore. The store type must match `storeType`.
+	StoreName pulumi.StringInput `pulumi:"storeName"`
+}
+
+func (StoreViewStoreArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*StoreViewStore)(nil)).Elem()
+}
+
+func (i StoreViewStoreArgs) ToStoreViewStoreOutput() StoreViewStoreOutput {
+	return i.ToStoreViewStoreOutputWithContext(context.Background())
+}
+
+func (i StoreViewStoreArgs) ToStoreViewStoreOutputWithContext(ctx context.Context) StoreViewStoreOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StoreViewStoreOutput)
+}
+
+// StoreViewStoreArrayInput is an input type that accepts StoreViewStoreArray and StoreViewStoreArrayOutput values.
+// You can construct a concrete instance of `StoreViewStoreArrayInput` via:
+//
+//	StoreViewStoreArray{ StoreViewStoreArgs{...} }
+type StoreViewStoreArrayInput interface {
+	pulumi.Input
+
+	ToStoreViewStoreArrayOutput() StoreViewStoreArrayOutput
+	ToStoreViewStoreArrayOutputWithContext(context.Context) StoreViewStoreArrayOutput
+}
+
+type StoreViewStoreArray []StoreViewStoreInput
+
+func (StoreViewStoreArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StoreViewStore)(nil)).Elem()
+}
+
+func (i StoreViewStoreArray) ToStoreViewStoreArrayOutput() StoreViewStoreArrayOutput {
+	return i.ToStoreViewStoreArrayOutputWithContext(context.Background())
+}
+
+func (i StoreViewStoreArray) ToStoreViewStoreArrayOutputWithContext(ctx context.Context) StoreViewStoreArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(StoreViewStoreArrayOutput)
+}
+
+type StoreViewStoreOutput struct{ *pulumi.OutputState }
+
+func (StoreViewStoreOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*StoreViewStore)(nil)).Elem()
+}
+
+func (o StoreViewStoreOutput) ToStoreViewStoreOutput() StoreViewStoreOutput {
+	return o
+}
+
+func (o StoreViewStoreOutput) ToStoreViewStoreOutputWithContext(ctx context.Context) StoreViewStoreOutput {
+	return o
+}
+
+// The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+func (o StoreViewStoreOutput) Project() pulumi.StringOutput {
+	return o.ApplyT(func(v StoreViewStore) string { return v.Project }).(pulumi.StringOutput)
+}
+
+// The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+func (o StoreViewStoreOutput) Query() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v StoreViewStore) *string { return v.Query }).(pulumi.StringPtrOutput)
+}
+
+// The name of the referenced logstore or metricstore. The store type must match `storeType`.
+func (o StoreViewStoreOutput) StoreName() pulumi.StringOutput {
+	return o.ApplyT(func(v StoreViewStore) string { return v.StoreName }).(pulumi.StringOutput)
+}
+
+type StoreViewStoreArrayOutput struct{ *pulumi.OutputState }
+
+func (StoreViewStoreArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]StoreViewStore)(nil)).Elem()
+}
+
+func (o StoreViewStoreArrayOutput) ToStoreViewStoreArrayOutput() StoreViewStoreArrayOutput {
+	return o
+}
+
+func (o StoreViewStoreArrayOutput) ToStoreViewStoreArrayOutputWithContext(ctx context.Context) StoreViewStoreArrayOutput {
+	return o
+}
+
+func (o StoreViewStoreArrayOutput) Index(i pulumi.IntInput) StoreViewStoreOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) StoreViewStore {
+		return vs[0].([]StoreViewStore)[vs[1].(int)]
+	}).(StoreViewStoreOutput)
+}
+
 type GetAlertsAlert struct {
-	// Alert rule ID, unique under Project
+	// (String) Alert rule ID, unique under Project
 	AlertName string `pulumi:"alertName"`
 	// Detailed configuration of alarm monitoring rules
-	Configuration GetAlertsAlertConfiguration `pulumi:"configuration"`
-	// Compatible fields, set to empty strings.
+	Configurations []GetAlertsAlertConfiguration `pulumi:"configurations"`
+	// (String) Compatible fields, set to empty strings.
 	Description string `pulumi:"description"`
-	// Display name of the alarm rule
+	// (String) Display name of the alarm rule
 	DisplayName string `pulumi:"displayName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Check the frequency-dependent configuration
-	Schedule GetAlertsAlertSchedule `pulumi:"schedule"`
+	Schedules []GetAlertsAlertSchedule `pulumi:"schedules"`
 }
 
 // GetAlertsAlertInput is an input type that accepts GetAlertsAlertArgs and GetAlertsAlertOutput values.
@@ -6214,18 +7105,18 @@ type GetAlertsAlertInput interface {
 }
 
 type GetAlertsAlertArgs struct {
-	// Alert rule ID, unique under Project
+	// (String) Alert rule ID, unique under Project
 	AlertName pulumi.StringInput `pulumi:"alertName"`
 	// Detailed configuration of alarm monitoring rules
-	Configuration GetAlertsAlertConfigurationInput `pulumi:"configuration"`
-	// Compatible fields, set to empty strings.
+	Configurations GetAlertsAlertConfigurationArrayInput `pulumi:"configurations"`
+	// (String) Compatible fields, set to empty strings.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Display name of the alarm rule
+	// (String) Display name of the alarm rule
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Check the frequency-dependent configuration
-	Schedule GetAlertsAlertScheduleInput `pulumi:"schedule"`
+	Schedules GetAlertsAlertScheduleArrayInput `pulumi:"schedules"`
 }
 
 func (GetAlertsAlertArgs) ElementType() reflect.Type {
@@ -6279,34 +7170,34 @@ func (o GetAlertsAlertOutput) ToGetAlertsAlertOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Alert rule ID, unique under Project
+// (String) Alert rule ID, unique under Project
 func (o GetAlertsAlertOutput) AlertName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlert) string { return v.AlertName }).(pulumi.StringOutput)
 }
 
 // Detailed configuration of alarm monitoring rules
-func (o GetAlertsAlertOutput) Configuration() GetAlertsAlertConfigurationOutput {
-	return o.ApplyT(func(v GetAlertsAlert) GetAlertsAlertConfiguration { return v.Configuration }).(GetAlertsAlertConfigurationOutput)
+func (o GetAlertsAlertOutput) Configurations() GetAlertsAlertConfigurationArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlert) []GetAlertsAlertConfiguration { return v.Configurations }).(GetAlertsAlertConfigurationArrayOutput)
 }
 
-// Compatible fields, set to empty strings.
+// (String) Compatible fields, set to empty strings.
 func (o GetAlertsAlertOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlert) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Display name of the alarm rule
+// (String) Display name of the alarm rule
 func (o GetAlertsAlertOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlert) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetAlertsAlertOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlert) string { return v.Id }).(pulumi.StringOutput)
 }
 
 // Check the frequency-dependent configuration
-func (o GetAlertsAlertOutput) Schedule() GetAlertsAlertScheduleOutput {
-	return o.ApplyT(func(v GetAlertsAlert) GetAlertsAlertSchedule { return v.Schedule }).(GetAlertsAlertScheduleOutput)
+func (o GetAlertsAlertOutput) Schedules() GetAlertsAlertScheduleArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlert) []GetAlertsAlertSchedule { return v.Schedules }).(GetAlertsAlertScheduleArrayOutput)
 }
 
 type GetAlertsAlertArrayOutput struct{ *pulumi.OutputState }
@@ -6330,49 +7221,49 @@ func (o GetAlertsAlertArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertOutput
 }
 
 type GetAlertsAlertConfiguration struct {
-	// Template Annotations.
+	// (Map) Template Annotations.
 	Annotations []GetAlertsAlertConfigurationAnnotation `pulumi:"annotations"`
-	// Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+	// (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
 	AutoAnnotation bool `pulumi:"autoAnnotation"`
 	// Alarm trigger condition.
-	ConditionConfiguration GetAlertsAlertConfigurationConditionConfiguration `pulumi:"conditionConfiguration"`
-	// The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+	ConditionConfigurations []GetAlertsAlertConfigurationConditionConfiguration `pulumi:"conditionConfigurations"`
+	// (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
 	Dashboard string `pulumi:"dashboard"`
 	// Group evaluation configuration.
-	GroupConfiguration GetAlertsAlertConfigurationGroupConfiguration `pulumi:"groupConfiguration"`
+	GroupConfigurations []GetAlertsAlertConfigurationGroupConfiguration `pulumi:"groupConfigurations"`
 	// Set operation configuration.
 	JoinConfigurations []GetAlertsAlertConfigurationJoinConfiguration `pulumi:"joinConfigurations"`
 	// Label.
 	Labels []GetAlertsAlertConfigurationLabel `pulumi:"labels"`
-	// Second-level timestamp representing the temporary shutdown deadline.
+	// (Int) Second-level timestamp representing the temporary shutdown deadline.
 	MuteUntil int `pulumi:"muteUntil"`
-	// Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+	// (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
 	NoDataFire bool `pulumi:"noDataFire"`
-	// Alarm severity when no data triggers an alarm.
+	// (Int) Alarm severity when no data triggers an alarm.
 	NoDataSeverity int `pulumi:"noDataSeverity"`
 	// Alert policy configuration.
-	PolicyConfiguration GetAlertsAlertConfigurationPolicyConfiguration `pulumi:"policyConfiguration"`
+	PolicyConfigurations []GetAlertsAlertConfigurationPolicyConfiguration `pulumi:"policyConfigurations"`
 	// Query the statistical list.
 	QueryLists []GetAlertsAlertConfigurationQueryList `pulumi:"queryLists"`
-	// Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+	// (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
 	SendResolved bool `pulumi:"sendResolved"`
 	// Trigger condition, set at least one trigger condition.
 	SeverityConfigurations []GetAlertsAlertConfigurationSeverityConfiguration `pulumi:"severityConfigurations"`
 	// Configuration of Alerts Sent to Alerthub.
-	SinkAlerthub GetAlertsAlertConfigurationSinkAlerthub `pulumi:"sinkAlerthub"`
+	SinkAlerthubs []GetAlertsAlertConfigurationSinkAlerthub `pulumi:"sinkAlerthubs"`
 	// Configure alerts sent to CloudMonitor.
-	SinkCms GetAlertsAlertConfigurationSinkCms `pulumi:"sinkCms"`
+	SinkCms []GetAlertsAlertConfigurationSinkCm `pulumi:"sinkCms"`
 	// Configuration of sending alarms to EventStore.
-	SinkEventStore GetAlertsAlertConfigurationSinkEventStore `pulumi:"sinkEventStore"`
-	// Customize the category of alarm monitoring rules.
+	SinkEventStores []GetAlertsAlertConfigurationSinkEventStore `pulumi:"sinkEventStores"`
+	// (List) Customize the category of alarm monitoring rules.
 	Tags []string `pulumi:"tags"`
 	// Alarm rule template configuration.
-	TemplateConfiguration GetAlertsAlertConfigurationTemplateConfiguration `pulumi:"templateConfiguration"`
-	// Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+	TemplateConfigurations []GetAlertsAlertConfigurationTemplateConfiguration `pulumi:"templateConfigurations"`
+	// (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
 	Threshold int `pulumi:"threshold"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type string `pulumi:"type"`
-	// Fixed as 2.0.
+	// (String) Template Version.
 	Version string `pulumi:"version"`
 }
 
@@ -6388,49 +7279,49 @@ type GetAlertsAlertConfigurationInput interface {
 }
 
 type GetAlertsAlertConfigurationArgs struct {
-	// Template Annotations.
+	// (Map) Template Annotations.
 	Annotations GetAlertsAlertConfigurationAnnotationArrayInput `pulumi:"annotations"`
-	// Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+	// (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
 	AutoAnnotation pulumi.BoolInput `pulumi:"autoAnnotation"`
 	// Alarm trigger condition.
-	ConditionConfiguration GetAlertsAlertConfigurationConditionConfigurationInput `pulumi:"conditionConfiguration"`
-	// The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+	ConditionConfigurations GetAlertsAlertConfigurationConditionConfigurationArrayInput `pulumi:"conditionConfigurations"`
+	// (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
 	Dashboard pulumi.StringInput `pulumi:"dashboard"`
 	// Group evaluation configuration.
-	GroupConfiguration GetAlertsAlertConfigurationGroupConfigurationInput `pulumi:"groupConfiguration"`
+	GroupConfigurations GetAlertsAlertConfigurationGroupConfigurationArrayInput `pulumi:"groupConfigurations"`
 	// Set operation configuration.
 	JoinConfigurations GetAlertsAlertConfigurationJoinConfigurationArrayInput `pulumi:"joinConfigurations"`
 	// Label.
 	Labels GetAlertsAlertConfigurationLabelArrayInput `pulumi:"labels"`
-	// Second-level timestamp representing the temporary shutdown deadline.
+	// (Int) Second-level timestamp representing the temporary shutdown deadline.
 	MuteUntil pulumi.IntInput `pulumi:"muteUntil"`
-	// Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+	// (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
 	NoDataFire pulumi.BoolInput `pulumi:"noDataFire"`
-	// Alarm severity when no data triggers an alarm.
+	// (Int) Alarm severity when no data triggers an alarm.
 	NoDataSeverity pulumi.IntInput `pulumi:"noDataSeverity"`
 	// Alert policy configuration.
-	PolicyConfiguration GetAlertsAlertConfigurationPolicyConfigurationInput `pulumi:"policyConfiguration"`
+	PolicyConfigurations GetAlertsAlertConfigurationPolicyConfigurationArrayInput `pulumi:"policyConfigurations"`
 	// Query the statistical list.
 	QueryLists GetAlertsAlertConfigurationQueryListArrayInput `pulumi:"queryLists"`
-	// Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+	// (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
 	SendResolved pulumi.BoolInput `pulumi:"sendResolved"`
 	// Trigger condition, set at least one trigger condition.
 	SeverityConfigurations GetAlertsAlertConfigurationSeverityConfigurationArrayInput `pulumi:"severityConfigurations"`
 	// Configuration of Alerts Sent to Alerthub.
-	SinkAlerthub GetAlertsAlertConfigurationSinkAlerthubInput `pulumi:"sinkAlerthub"`
+	SinkAlerthubs GetAlertsAlertConfigurationSinkAlerthubArrayInput `pulumi:"sinkAlerthubs"`
 	// Configure alerts sent to CloudMonitor.
-	SinkCms GetAlertsAlertConfigurationSinkCmsInput `pulumi:"sinkCms"`
+	SinkCms GetAlertsAlertConfigurationSinkCmArrayInput `pulumi:"sinkCms"`
 	// Configuration of sending alarms to EventStore.
-	SinkEventStore GetAlertsAlertConfigurationSinkEventStoreInput `pulumi:"sinkEventStore"`
-	// Customize the category of alarm monitoring rules.
+	SinkEventStores GetAlertsAlertConfigurationSinkEventStoreArrayInput `pulumi:"sinkEventStores"`
+	// (List) Customize the category of alarm monitoring rules.
 	Tags pulumi.StringArrayInput `pulumi:"tags"`
 	// Alarm rule template configuration.
-	TemplateConfiguration GetAlertsAlertConfigurationTemplateConfigurationInput `pulumi:"templateConfiguration"`
-	// Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+	TemplateConfigurations GetAlertsAlertConfigurationTemplateConfigurationArrayInput `pulumi:"templateConfigurations"`
+	// (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
 	Threshold pulumi.IntInput `pulumi:"threshold"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type pulumi.StringInput `pulumi:"type"`
-	// Fixed as 2.0.
+	// (String) Template Version.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -6444,6 +7335,31 @@ func (i GetAlertsAlertConfigurationArgs) ToGetAlertsAlertConfigurationOutput() G
 
 func (i GetAlertsAlertConfigurationArgs) ToGetAlertsAlertConfigurationOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationOutput)
+}
+
+// GetAlertsAlertConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationArray and GetAlertsAlertConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationArrayInput` via:
+//
+//	GetAlertsAlertConfigurationArray{ GetAlertsAlertConfigurationArgs{...} }
+type GetAlertsAlertConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationArrayOutput() GetAlertsAlertConfigurationArrayOutput
+	ToGetAlertsAlertConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationArrayOutput
+}
+
+type GetAlertsAlertConfigurationArray []GetAlertsAlertConfigurationInput
+
+func (GetAlertsAlertConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfiguration)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationArray) ToGetAlertsAlertConfigurationArrayOutput() GetAlertsAlertConfigurationArrayOutput {
+	return i.ToGetAlertsAlertConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationArray) ToGetAlertsAlertConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationArrayOutput)
 }
 
 type GetAlertsAlertConfigurationOutput struct{ *pulumi.OutputState }
@@ -6460,33 +7376,33 @@ func (o GetAlertsAlertConfigurationOutput) ToGetAlertsAlertConfigurationOutputWi
 	return o
 }
 
-// Template Annotations.
+// (Map) Template Annotations.
 func (o GetAlertsAlertConfigurationOutput) Annotations() GetAlertsAlertConfigurationAnnotationArrayOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationAnnotation { return v.Annotations }).(GetAlertsAlertConfigurationAnnotationArrayOutput)
 }
 
-// Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+// (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
 func (o GetAlertsAlertConfigurationOutput) AutoAnnotation() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) bool { return v.AutoAnnotation }).(pulumi.BoolOutput)
 }
 
 // Alarm trigger condition.
-func (o GetAlertsAlertConfigurationOutput) ConditionConfiguration() GetAlertsAlertConfigurationConditionConfigurationOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationConditionConfiguration {
-		return v.ConditionConfiguration
-	}).(GetAlertsAlertConfigurationConditionConfigurationOutput)
+func (o GetAlertsAlertConfigurationOutput) ConditionConfigurations() GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationConditionConfiguration {
+		return v.ConditionConfigurations
+	}).(GetAlertsAlertConfigurationConditionConfigurationArrayOutput)
 }
 
-// The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+// (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
 func (o GetAlertsAlertConfigurationOutput) Dashboard() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) string { return v.Dashboard }).(pulumi.StringOutput)
 }
 
 // Group evaluation configuration.
-func (o GetAlertsAlertConfigurationOutput) GroupConfiguration() GetAlertsAlertConfigurationGroupConfigurationOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationGroupConfiguration {
-		return v.GroupConfiguration
-	}).(GetAlertsAlertConfigurationGroupConfigurationOutput)
+func (o GetAlertsAlertConfigurationOutput) GroupConfigurations() GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationGroupConfiguration {
+		return v.GroupConfigurations
+	}).(GetAlertsAlertConfigurationGroupConfigurationArrayOutput)
 }
 
 // Set operation configuration.
@@ -6501,26 +7417,26 @@ func (o GetAlertsAlertConfigurationOutput) Labels() GetAlertsAlertConfigurationL
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationLabel { return v.Labels }).(GetAlertsAlertConfigurationLabelArrayOutput)
 }
 
-// Second-level timestamp representing the temporary shutdown deadline.
+// (Int) Second-level timestamp representing the temporary shutdown deadline.
 func (o GetAlertsAlertConfigurationOutput) MuteUntil() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) int { return v.MuteUntil }).(pulumi.IntOutput)
 }
 
-// Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+// (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
 func (o GetAlertsAlertConfigurationOutput) NoDataFire() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) bool { return v.NoDataFire }).(pulumi.BoolOutput)
 }
 
-// Alarm severity when no data triggers an alarm.
+// (Int) Alarm severity when no data triggers an alarm.
 func (o GetAlertsAlertConfigurationOutput) NoDataSeverity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) int { return v.NoDataSeverity }).(pulumi.IntOutput)
 }
 
 // Alert policy configuration.
-func (o GetAlertsAlertConfigurationOutput) PolicyConfiguration() GetAlertsAlertConfigurationPolicyConfigurationOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationPolicyConfiguration {
-		return v.PolicyConfiguration
-	}).(GetAlertsAlertConfigurationPolicyConfigurationOutput)
+func (o GetAlertsAlertConfigurationOutput) PolicyConfigurations() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationPolicyConfiguration {
+		return v.PolicyConfigurations
+	}).(GetAlertsAlertConfigurationPolicyConfigurationArrayOutput)
 }
 
 // Query the statistical list.
@@ -6528,7 +7444,7 @@ func (o GetAlertsAlertConfigurationOutput) QueryLists() GetAlertsAlertConfigurat
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationQueryList { return v.QueryLists }).(GetAlertsAlertConfigurationQueryListArrayOutput)
 }
 
-// Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+// (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
 func (o GetAlertsAlertConfigurationOutput) SendResolved() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) bool { return v.SendResolved }).(pulumi.BoolOutput)
 }
@@ -6541,51 +7457,73 @@ func (o GetAlertsAlertConfigurationOutput) SeverityConfigurations() GetAlertsAle
 }
 
 // Configuration of Alerts Sent to Alerthub.
-func (o GetAlertsAlertConfigurationOutput) SinkAlerthub() GetAlertsAlertConfigurationSinkAlerthubOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationSinkAlerthub { return v.SinkAlerthub }).(GetAlertsAlertConfigurationSinkAlerthubOutput)
+func (o GetAlertsAlertConfigurationOutput) SinkAlerthubs() GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationSinkAlerthub { return v.SinkAlerthubs }).(GetAlertsAlertConfigurationSinkAlerthubArrayOutput)
 }
 
 // Configure alerts sent to CloudMonitor.
-func (o GetAlertsAlertConfigurationOutput) SinkCms() GetAlertsAlertConfigurationSinkCmsOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationSinkCms { return v.SinkCms }).(GetAlertsAlertConfigurationSinkCmsOutput)
+func (o GetAlertsAlertConfigurationOutput) SinkCms() GetAlertsAlertConfigurationSinkCmArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationSinkCm { return v.SinkCms }).(GetAlertsAlertConfigurationSinkCmArrayOutput)
 }
 
 // Configuration of sending alarms to EventStore.
-func (o GetAlertsAlertConfigurationOutput) SinkEventStore() GetAlertsAlertConfigurationSinkEventStoreOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationSinkEventStore { return v.SinkEventStore }).(GetAlertsAlertConfigurationSinkEventStoreOutput)
+func (o GetAlertsAlertConfigurationOutput) SinkEventStores() GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationSinkEventStore {
+		return v.SinkEventStores
+	}).(GetAlertsAlertConfigurationSinkEventStoreArrayOutput)
 }
 
-// Customize the category of alarm monitoring rules.
+// (List) Customize the category of alarm monitoring rules.
 func (o GetAlertsAlertConfigurationOutput) Tags() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) []string { return v.Tags }).(pulumi.StringArrayOutput)
 }
 
 // Alarm rule template configuration.
-func (o GetAlertsAlertConfigurationOutput) TemplateConfiguration() GetAlertsAlertConfigurationTemplateConfigurationOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfiguration) GetAlertsAlertConfigurationTemplateConfiguration {
-		return v.TemplateConfiguration
-	}).(GetAlertsAlertConfigurationTemplateConfigurationOutput)
+func (o GetAlertsAlertConfigurationOutput) TemplateConfigurations() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfiguration) []GetAlertsAlertConfigurationTemplateConfiguration {
+		return v.TemplateConfigurations
+	}).(GetAlertsAlertConfigurationTemplateConfigurationArrayOutput)
 }
 
-// Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+// (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
 func (o GetAlertsAlertConfigurationOutput) Threshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) int { return v.Threshold }).(pulumi.IntOutput)
 }
 
-// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 func (o GetAlertsAlertConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Fixed as 2.0.
+// (String) Template Version.
 func (o GetAlertsAlertConfigurationOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfiguration) string { return v.Version }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfiguration)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationArrayOutput) ToGetAlertsAlertConfigurationArrayOutput() GetAlertsAlertConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationArrayOutput) ToGetAlertsAlertConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfiguration {
+		return vs[0].([]GetAlertsAlertConfiguration)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationOutput)
+}
+
 type GetAlertsAlertConfigurationAnnotation struct {
-	// Field name.
+	// (String) Field name.
 	Key string `pulumi:"key"`
-	// Field value.
+	// (String) Field value.
 	Value string `pulumi:"value"`
 }
 
@@ -6601,9 +7539,9 @@ type GetAlertsAlertConfigurationAnnotationInput interface {
 }
 
 type GetAlertsAlertConfigurationAnnotationArgs struct {
-	// Field name.
+	// (String) Field name.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Field value.
+	// (String) Field value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -6658,12 +7596,12 @@ func (o GetAlertsAlertConfigurationAnnotationOutput) ToGetAlertsAlertConfigurati
 	return o
 }
 
-// Field name.
+// (String) Field name.
 func (o GetAlertsAlertConfigurationAnnotationOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationAnnotation) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Field value.
+// (String) Field value.
 func (o GetAlertsAlertConfigurationAnnotationOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationAnnotation) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -6689,9 +7627,9 @@ func (o GetAlertsAlertConfigurationAnnotationArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetAlertsAlertConfigurationConditionConfiguration struct {
-	// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+	// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition string `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+	// (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition string `pulumi:"countCondition"`
 }
 
@@ -6707,9 +7645,9 @@ type GetAlertsAlertConfigurationConditionConfigurationInput interface {
 }
 
 type GetAlertsAlertConfigurationConditionConfigurationArgs struct {
-	// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+	// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition pulumi.StringInput `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+	// (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition pulumi.StringInput `pulumi:"countCondition"`
 }
 
@@ -6723,6 +7661,31 @@ func (i GetAlertsAlertConfigurationConditionConfigurationArgs) ToGetAlertsAlertC
 
 func (i GetAlertsAlertConfigurationConditionConfigurationArgs) ToGetAlertsAlertConfigurationConditionConfigurationOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationConditionConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationConditionConfigurationOutput)
+}
+
+// GetAlertsAlertConfigurationConditionConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationConditionConfigurationArray and GetAlertsAlertConfigurationConditionConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationConditionConfigurationArrayInput` via:
+//
+//	GetAlertsAlertConfigurationConditionConfigurationArray{ GetAlertsAlertConfigurationConditionConfigurationArgs{...} }
+type GetAlertsAlertConfigurationConditionConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationConditionConfigurationArrayOutput() GetAlertsAlertConfigurationConditionConfigurationArrayOutput
+	ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationConditionConfigurationArrayOutput
+}
+
+type GetAlertsAlertConfigurationConditionConfigurationArray []GetAlertsAlertConfigurationConditionConfigurationInput
+
+func (GetAlertsAlertConfigurationConditionConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationConditionConfiguration)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationConditionConfigurationArray) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutput() GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
+	return i.ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationConditionConfigurationArray) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationConditionConfigurationArrayOutput)
 }
 
 type GetAlertsAlertConfigurationConditionConfigurationOutput struct{ *pulumi.OutputState }
@@ -6739,20 +7702,40 @@ func (o GetAlertsAlertConfigurationConditionConfigurationOutput) ToGetAlertsAler
 	return o
 }
 
-// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 func (o GetAlertsAlertConfigurationConditionConfigurationOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationConditionConfiguration) string { return v.Condition }).(pulumi.StringOutput)
 }
 
-// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+// (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o GetAlertsAlertConfigurationConditionConfigurationOutput) CountCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationConditionConfiguration) string { return v.CountCondition }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertConfigurationConditionConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationConditionConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationConditionConfiguration)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationConditionConfigurationArrayOutput) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutput() GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationConditionConfigurationArrayOutput) ToGetAlertsAlertConfigurationConditionConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationConditionConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationConditionConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationConditionConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationConditionConfiguration {
+		return vs[0].([]GetAlertsAlertConfigurationConditionConfiguration)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationConditionConfigurationOutput)
+}
+
 type GetAlertsAlertConfigurationGroupConfiguration struct {
-	// The field used for grouping evaluation.When type is set to custom, fields must be set.
+	// (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
 	Fields []string `pulumi:"fields"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type string `pulumi:"type"`
 }
 
@@ -6768,9 +7751,9 @@ type GetAlertsAlertConfigurationGroupConfigurationInput interface {
 }
 
 type GetAlertsAlertConfigurationGroupConfigurationArgs struct {
-	// The field used for grouping evaluation.When type is set to custom, fields must be set.
+	// (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
 	Fields pulumi.StringArrayInput `pulumi:"fields"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -6784,6 +7767,31 @@ func (i GetAlertsAlertConfigurationGroupConfigurationArgs) ToGetAlertsAlertConfi
 
 func (i GetAlertsAlertConfigurationGroupConfigurationArgs) ToGetAlertsAlertConfigurationGroupConfigurationOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationGroupConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationGroupConfigurationOutput)
+}
+
+// GetAlertsAlertConfigurationGroupConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationGroupConfigurationArray and GetAlertsAlertConfigurationGroupConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationGroupConfigurationArrayInput` via:
+//
+//	GetAlertsAlertConfigurationGroupConfigurationArray{ GetAlertsAlertConfigurationGroupConfigurationArgs{...} }
+type GetAlertsAlertConfigurationGroupConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationGroupConfigurationArrayOutput() GetAlertsAlertConfigurationGroupConfigurationArrayOutput
+	ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationGroupConfigurationArrayOutput
+}
+
+type GetAlertsAlertConfigurationGroupConfigurationArray []GetAlertsAlertConfigurationGroupConfigurationInput
+
+func (GetAlertsAlertConfigurationGroupConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationGroupConfiguration)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationGroupConfigurationArray) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutput() GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
+	return i.ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationGroupConfigurationArray) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationGroupConfigurationArrayOutput)
 }
 
 type GetAlertsAlertConfigurationGroupConfigurationOutput struct{ *pulumi.OutputState }
@@ -6800,20 +7808,40 @@ func (o GetAlertsAlertConfigurationGroupConfigurationOutput) ToGetAlertsAlertCon
 	return o
 }
 
-// The field used for grouping evaluation.When type is set to custom, fields must be set.
+// (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
 func (o GetAlertsAlertConfigurationGroupConfigurationOutput) Fields() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationGroupConfiguration) []string { return v.Fields }).(pulumi.StringArrayOutput)
 }
 
-// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 func (o GetAlertsAlertConfigurationGroupConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationGroupConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertConfigurationGroupConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationGroupConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationGroupConfiguration)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationGroupConfigurationArrayOutput) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutput() GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationGroupConfigurationArrayOutput) ToGetAlertsAlertConfigurationGroupConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationGroupConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationGroupConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationGroupConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationGroupConfiguration {
+		return vs[0].([]GetAlertsAlertConfigurationGroupConfiguration)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationGroupConfigurationOutput)
+}
+
 type GetAlertsAlertConfigurationJoinConfiguration struct {
-	// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+	// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition string `pulumi:"condition"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type string `pulumi:"type"`
 }
 
@@ -6829,9 +7857,9 @@ type GetAlertsAlertConfigurationJoinConfigurationInput interface {
 }
 
 type GetAlertsAlertConfigurationJoinConfigurationArgs struct {
-	// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+	// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition pulumi.StringInput `pulumi:"condition"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -6886,12 +7914,12 @@ func (o GetAlertsAlertConfigurationJoinConfigurationOutput) ToGetAlertsAlertConf
 	return o
 }
 
-// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 func (o GetAlertsAlertConfigurationJoinConfigurationOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationJoinConfiguration) string { return v.Condition }).(pulumi.StringOutput)
 }
 
-// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 func (o GetAlertsAlertConfigurationJoinConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationJoinConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -6917,9 +7945,9 @@ func (o GetAlertsAlertConfigurationJoinConfigurationArrayOutput) Index(i pulumi.
 }
 
 type GetAlertsAlertConfigurationLabel struct {
-	// Field name.
+	// (String) Field name.
 	Key string `pulumi:"key"`
-	// Field value.
+	// (String) Field value.
 	Value string `pulumi:"value"`
 }
 
@@ -6935,9 +7963,9 @@ type GetAlertsAlertConfigurationLabelInput interface {
 }
 
 type GetAlertsAlertConfigurationLabelArgs struct {
-	// Field name.
+	// (String) Field name.
 	Key pulumi.StringInput `pulumi:"key"`
-	// Field value.
+	// (String) Field value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -6992,12 +8020,12 @@ func (o GetAlertsAlertConfigurationLabelOutput) ToGetAlertsAlertConfigurationLab
 	return o
 }
 
-// Field name.
+// (String) Field name.
 func (o GetAlertsAlertConfigurationLabelOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationLabel) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// Field value.
+// (String) Field value.
 func (o GetAlertsAlertConfigurationLabelOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationLabel) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -7023,11 +8051,11 @@ func (o GetAlertsAlertConfigurationLabelArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetAlertsAlertConfigurationPolicyConfiguration struct {
-	// The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
+	// (String) The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
 	ActionPolicyId string `pulumi:"actionPolicyId"`
-	// Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
+	// (String) Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
 	AlertPolicyId string `pulumi:"alertPolicyId"`
-	// Repeat the waiting time. For example, 5m, 1H, etc.
+	// (String) Repeat the waiting time. For example, 5m, 1H, etc.
 	RepeatInterval string `pulumi:"repeatInterval"`
 }
 
@@ -7043,11 +8071,11 @@ type GetAlertsAlertConfigurationPolicyConfigurationInput interface {
 }
 
 type GetAlertsAlertConfigurationPolicyConfigurationArgs struct {
-	// The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
+	// (String) The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
 	ActionPolicyId pulumi.StringInput `pulumi:"actionPolicyId"`
-	// Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
+	// (String) Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
 	AlertPolicyId pulumi.StringInput `pulumi:"alertPolicyId"`
-	// Repeat the waiting time. For example, 5m, 1H, etc.
+	// (String) Repeat the waiting time. For example, 5m, 1H, etc.
 	RepeatInterval pulumi.StringInput `pulumi:"repeatInterval"`
 }
 
@@ -7061,6 +8089,31 @@ func (i GetAlertsAlertConfigurationPolicyConfigurationArgs) ToGetAlertsAlertConf
 
 func (i GetAlertsAlertConfigurationPolicyConfigurationArgs) ToGetAlertsAlertConfigurationPolicyConfigurationOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationPolicyConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationPolicyConfigurationOutput)
+}
+
+// GetAlertsAlertConfigurationPolicyConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationPolicyConfigurationArray and GetAlertsAlertConfigurationPolicyConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationPolicyConfigurationArrayInput` via:
+//
+//	GetAlertsAlertConfigurationPolicyConfigurationArray{ GetAlertsAlertConfigurationPolicyConfigurationArgs{...} }
+type GetAlertsAlertConfigurationPolicyConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutput() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput
+	ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationPolicyConfigurationArrayOutput
+}
+
+type GetAlertsAlertConfigurationPolicyConfigurationArray []GetAlertsAlertConfigurationPolicyConfigurationInput
+
+func (GetAlertsAlertConfigurationPolicyConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationPolicyConfiguration)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationPolicyConfigurationArray) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutput() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
+	return i.ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationPolicyConfigurationArray) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationPolicyConfigurationArrayOutput)
 }
 
 type GetAlertsAlertConfigurationPolicyConfigurationOutput struct{ *pulumi.OutputState }
@@ -7077,47 +8130,67 @@ func (o GetAlertsAlertConfigurationPolicyConfigurationOutput) ToGetAlertsAlertCo
 	return o
 }
 
-// The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
+// (String) The ID of the action policy used.If the alert policy is in advanced mode and the selected alert policy is not configured with a dynamic action policy, set the actionPolicyId to an empty string.
 func (o GetAlertsAlertConfigurationPolicyConfigurationOutput) ActionPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationPolicyConfiguration) string { return v.ActionPolicyId }).(pulumi.StringOutput)
 }
 
-// Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
+// (String) Alarm policy ID.If it is in simple mode or normal mode, set it to sls.builtin.dynamic (dynamic alarm policy built into the system).For advanced mode, set it to the specified alarm policy ID.
 func (o GetAlertsAlertConfigurationPolicyConfigurationOutput) AlertPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationPolicyConfiguration) string { return v.AlertPolicyId }).(pulumi.StringOutput)
 }
 
-// Repeat the waiting time. For example, 5m, 1H, etc.
+// (String) Repeat the waiting time. For example, 5m, 1H, etc.
 func (o GetAlertsAlertConfigurationPolicyConfigurationOutput) RepeatInterval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationPolicyConfiguration) string { return v.RepeatInterval }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertConfigurationPolicyConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationPolicyConfiguration)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutput() GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) ToGetAlertsAlertConfigurationPolicyConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationPolicyConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationPolicyConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationPolicyConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationPolicyConfiguration {
+		return vs[0].([]GetAlertsAlertConfigurationPolicyConfiguration)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationPolicyConfigurationOutput)
+}
+
 type GetAlertsAlertConfigurationQueryList struct {
-	// Chart Name.
+	// (String) Chart Name.
 	ChartTitle string `pulumi:"chartTitle"`
-	// Dashboard ID.
+	// (String) Dashboard ID.
 	DashboardId string `pulumi:"dashboardId"`
-	// End time. When storeType is set to log or metric, end must be set.
+	// (String) End time. When storeType is set to log or metric, end must be set.
 	End string `pulumi:"end"`
-	// Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
+	// (String) Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
 	PowerSqlMode string `pulumi:"powerSqlMode"`
-	// Project Name.
+	// (String) Project Name.
 	Project string `pulumi:"project"`
-	// Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
+	// (String) Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
 	Query string `pulumi:"query"`
-	// Region of the target Project.
+	// (String) Region of the target Project.
 	Region string `pulumi:"region"`
-	// Roles used to write alarm data to the event Library.
+	// (String) Roles used to write alarm data to the event Library.
 	RoleArn string `pulumi:"roleArn"`
-	// Start time. When storeType is set to log or metric, start must be set.
+	// (String) Start time. When storeType is set to log or metric, start must be set.
 	Start string `pulumi:"start"`
-	// Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
+	// (String) Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
 	Store string `pulumi:"store"`
-	// Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
+	// (String) Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
 	StoreType string `pulumi:"storeType"`
-	// Time Type.
+	// (String) Time Type.
 	TimeSpanType string `pulumi:"timeSpanType"`
-	// Use of specific scene alarm front end.
+	// (String) Use of specific scene alarm front end.
 	Ui string `pulumi:"ui"`
 }
 
@@ -7133,31 +8206,31 @@ type GetAlertsAlertConfigurationQueryListInput interface {
 }
 
 type GetAlertsAlertConfigurationQueryListArgs struct {
-	// Chart Name.
+	// (String) Chart Name.
 	ChartTitle pulumi.StringInput `pulumi:"chartTitle"`
-	// Dashboard ID.
+	// (String) Dashboard ID.
 	DashboardId pulumi.StringInput `pulumi:"dashboardId"`
-	// End time. When storeType is set to log or metric, end must be set.
+	// (String) End time. When storeType is set to log or metric, end must be set.
 	End pulumi.StringInput `pulumi:"end"`
-	// Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
+	// (String) Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
 	PowerSqlMode pulumi.StringInput `pulumi:"powerSqlMode"`
-	// Project Name.
+	// (String) Project Name.
 	Project pulumi.StringInput `pulumi:"project"`
-	// Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
+	// (String) Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
 	Query pulumi.StringInput `pulumi:"query"`
-	// Region of the target Project.
+	// (String) Region of the target Project.
 	Region pulumi.StringInput `pulumi:"region"`
-	// Roles used to write alarm data to the event Library.
+	// (String) Roles used to write alarm data to the event Library.
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
-	// Start time. When storeType is set to log or metric, start must be set.
+	// (String) Start time. When storeType is set to log or metric, start must be set.
 	Start pulumi.StringInput `pulumi:"start"`
-	// Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
+	// (String) Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
 	Store pulumi.StringInput `pulumi:"store"`
-	// Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
+	// (String) Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
 	StoreType pulumi.StringInput `pulumi:"storeType"`
-	// Time Type.
+	// (String) Time Type.
 	TimeSpanType pulumi.StringInput `pulumi:"timeSpanType"`
-	// Use of specific scene alarm front end.
+	// (String) Use of specific scene alarm front end.
 	Ui pulumi.StringInput `pulumi:"ui"`
 }
 
@@ -7212,67 +8285,67 @@ func (o GetAlertsAlertConfigurationQueryListOutput) ToGetAlertsAlertConfiguratio
 	return o
 }
 
-// Chart Name.
+// (String) Chart Name.
 func (o GetAlertsAlertConfigurationQueryListOutput) ChartTitle() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.ChartTitle }).(pulumi.StringOutput)
 }
 
-// Dashboard ID.
+// (String) Dashboard ID.
 func (o GetAlertsAlertConfigurationQueryListOutput) DashboardId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.DashboardId }).(pulumi.StringOutput)
 }
 
-// End time. When storeType is set to log or metric, end must be set.
+// (String) End time. When storeType is set to log or metric, end must be set.
 func (o GetAlertsAlertConfigurationQueryListOutput) End() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.End }).(pulumi.StringOutput)
 }
 
-// Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
+// (String) Whether to use exclusive SQL. The value is as follows: auto: automatic switching. enable: Starts. disable: disable.
 func (o GetAlertsAlertConfigurationQueryListOutput) PowerSqlMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.PowerSqlMode }).(pulumi.StringOutput)
 }
 
-// Project Name.
+// (String) Project Name.
 func (o GetAlertsAlertConfigurationQueryListOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
+// (String) Query and analysis statements. When storeType is set to log or metric, query is set to the query analysis statement. When storeType is set to meta, set query to an empty string.
 func (o GetAlertsAlertConfigurationQueryListOutput) Query() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.Query }).(pulumi.StringOutput)
 }
 
-// Region of the target Project.
+// (String) Region of the target Project.
 func (o GetAlertsAlertConfigurationQueryListOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.Region }).(pulumi.StringOutput)
 }
 
-// Roles used to write alarm data to the event Library.
+// (String) Roles used to write alarm data to the event Library.
 func (o GetAlertsAlertConfigurationQueryListOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.RoleArn }).(pulumi.StringOutput)
 }
 
-// Start time. When storeType is set to log or metric, start must be set.
+// (String) Start time. When storeType is set to log or metric, start must be set.
 func (o GetAlertsAlertConfigurationQueryListOutput) Start() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.Start }).(pulumi.StringOutput)
 }
 
-// Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
+// (String) Query the Logstore, Metricstore, or resource data associated with the statistics. When storeType is set to log, store is set to the target Logstore. When storeType is set to metric, store is set to the target Metricstore. When storeType is set to meta, store is set to the target resource data name.
 func (o GetAlertsAlertConfigurationQueryListOutput) Store() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.Store }).(pulumi.StringOutput)
 }
 
-// Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
+// (String) Query the data source type. The value is as follows: log: Logstore. metric: Time series Library. meta: resource data.
 func (o GetAlertsAlertConfigurationQueryListOutput) StoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.StoreType }).(pulumi.StringOutput)
 }
 
-// Time Type.
+// (String) Time Type.
 func (o GetAlertsAlertConfigurationQueryListOutput) TimeSpanType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.TimeSpanType }).(pulumi.StringOutput)
 }
 
-// Use of specific scene alarm front end.
+// (String) Use of specific scene alarm front end.
 func (o GetAlertsAlertConfigurationQueryListOutput) Ui() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationQueryList) string { return v.Ui }).(pulumi.StringOutput)
 }
@@ -7299,8 +8372,8 @@ func (o GetAlertsAlertConfigurationQueryListArrayOutput) Index(i pulumi.IntInput
 
 type GetAlertsAlertConfigurationSeverityConfiguration struct {
 	// Trigger condition.
-	EvalCondition GetAlertsAlertConfigurationSeverityConfigurationEvalCondition `pulumi:"evalCondition"`
-	// Alarm severity.
+	EvalConditions []GetAlertsAlertConfigurationSeverityConfigurationEvalCondition `pulumi:"evalConditions"`
+	// (Int) Alarm severity.
 	Severity int `pulumi:"severity"`
 }
 
@@ -7317,8 +8390,8 @@ type GetAlertsAlertConfigurationSeverityConfigurationInput interface {
 
 type GetAlertsAlertConfigurationSeverityConfigurationArgs struct {
 	// Trigger condition.
-	EvalCondition GetAlertsAlertConfigurationSeverityConfigurationEvalConditionInput `pulumi:"evalCondition"`
-	// Alarm severity.
+	EvalConditions GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput `pulumi:"evalConditions"`
+	// (Int) Alarm severity.
 	Severity pulumi.IntInput `pulumi:"severity"`
 }
 
@@ -7374,13 +8447,13 @@ func (o GetAlertsAlertConfigurationSeverityConfigurationOutput) ToGetAlertsAlert
 }
 
 // Trigger condition.
-func (o GetAlertsAlertConfigurationSeverityConfigurationOutput) EvalCondition() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfiguration) GetAlertsAlertConfigurationSeverityConfigurationEvalCondition {
-		return v.EvalCondition
-	}).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput)
+func (o GetAlertsAlertConfigurationSeverityConfigurationOutput) EvalConditions() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfiguration) []GetAlertsAlertConfigurationSeverityConfigurationEvalCondition {
+		return v.EvalConditions
+	}).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput)
 }
 
-// Alarm severity.
+// (Int) Alarm severity.
 func (o GetAlertsAlertConfigurationSeverityConfigurationOutput) Severity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfiguration) int { return v.Severity }).(pulumi.IntOutput)
 }
@@ -7406,9 +8479,9 @@ func (o GetAlertsAlertConfigurationSeverityConfigurationArrayOutput) Index(i pul
 }
 
 type GetAlertsAlertConfigurationSeverityConfigurationEvalCondition struct {
-	// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+	// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition string `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+	// (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition string `pulumi:"countCondition"`
 }
 
@@ -7424,9 +8497,9 @@ type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionInput interfac
 }
 
 type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs struct {
-	// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+	// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 	Condition pulumi.StringInput `pulumi:"condition"`
-	// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+	// (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 	CountCondition pulumi.StringInput `pulumi:"countCondition"`
 }
 
@@ -7440,6 +8513,31 @@ func (i GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs) ToGet
 
 func (i GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput)
+}
+
+// GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput is an input type that accepts GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray and GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput` via:
+//
+//	GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray{ GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs{...} }
+type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput
+	ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput
+}
+
+type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray []GetAlertsAlertConfigurationSeverityConfigurationEvalConditionInput
+
+func (GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSeverityConfigurationEvalCondition)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
+	return i.ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput)
 }
 
 type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput struct{ *pulumi.OutputState }
@@ -7456,18 +8554,38 @@ func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput) ToG
 	return o
 }
 
-// Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
+// (String) Data matching expression.When the data content does not need to be determined, set it to an empty string.In other cases, it needs to be set as an expression, for example, errCnt> 10.
 func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput) Condition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfigurationEvalCondition) string { return v.Condition }).(pulumi.StringOutput)
 }
 
-// The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such as__count__> 3.
+// (String) The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions.If data exists, it is satisfied. Set it to an empty string.In other cases, it needs to be set as an expression, such `as__count__`> 3.
 func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput) CountCondition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSeverityConfigurationEvalCondition) string { return v.CountCondition }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSeverityConfigurationEvalCondition)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput() GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) ToGetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSeverityConfigurationEvalCondition {
+		return vs[0].([]GetAlertsAlertConfigurationSeverityConfigurationEvalCondition)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput)
+}
+
 type GetAlertsAlertConfigurationSinkAlerthub struct {
-	// Open.
+	// (Bool) Open.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -7483,7 +8601,7 @@ type GetAlertsAlertConfigurationSinkAlerthubInput interface {
 }
 
 type GetAlertsAlertConfigurationSinkAlerthubArgs struct {
-	// Open.
+	// (Bool) Open.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
@@ -7497,6 +8615,31 @@ func (i GetAlertsAlertConfigurationSinkAlerthubArgs) ToGetAlertsAlertConfigurati
 
 func (i GetAlertsAlertConfigurationSinkAlerthubArgs) ToGetAlertsAlertConfigurationSinkAlerthubOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkAlerthubOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkAlerthubOutput)
+}
+
+// GetAlertsAlertConfigurationSinkAlerthubArrayInput is an input type that accepts GetAlertsAlertConfigurationSinkAlerthubArray and GetAlertsAlertConfigurationSinkAlerthubArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkAlerthubArrayInput` via:
+//
+//	GetAlertsAlertConfigurationSinkAlerthubArray{ GetAlertsAlertConfigurationSinkAlerthubArgs{...} }
+type GetAlertsAlertConfigurationSinkAlerthubArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationSinkAlerthubArrayOutput() GetAlertsAlertConfigurationSinkAlerthubArrayOutput
+	ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkAlerthubArrayOutput
+}
+
+type GetAlertsAlertConfigurationSinkAlerthubArray []GetAlertsAlertConfigurationSinkAlerthubInput
+
+func (GetAlertsAlertConfigurationSinkAlerthubArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkAlerthub)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationSinkAlerthubArray) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutput() GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
+	return i.ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationSinkAlerthubArray) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkAlerthubArrayOutput)
 }
 
 type GetAlertsAlertConfigurationSinkAlerthubOutput struct{ *pulumi.OutputState }
@@ -7513,73 +8656,138 @@ func (o GetAlertsAlertConfigurationSinkAlerthubOutput) ToGetAlertsAlertConfigura
 	return o
 }
 
-// Open.
+// (Bool) Open.
 func (o GetAlertsAlertConfigurationSinkAlerthubOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkAlerthub) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-type GetAlertsAlertConfigurationSinkCms struct {
-	// Open.
+type GetAlertsAlertConfigurationSinkAlerthubArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationSinkAlerthubArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkAlerthub)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationSinkAlerthubArrayOutput) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutput() GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSinkAlerthubArrayOutput) ToGetAlertsAlertConfigurationSinkAlerthubArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkAlerthubArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSinkAlerthubArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSinkAlerthubOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSinkAlerthub {
+		return vs[0].([]GetAlertsAlertConfigurationSinkAlerthub)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationSinkAlerthubOutput)
+}
+
+type GetAlertsAlertConfigurationSinkCm struct {
+	// (Bool) Open.
 	Enabled bool `pulumi:"enabled"`
 }
 
-// GetAlertsAlertConfigurationSinkCmsInput is an input type that accepts GetAlertsAlertConfigurationSinkCmsArgs and GetAlertsAlertConfigurationSinkCmsOutput values.
-// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkCmsInput` via:
+// GetAlertsAlertConfigurationSinkCmInput is an input type that accepts GetAlertsAlertConfigurationSinkCmArgs and GetAlertsAlertConfigurationSinkCmOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkCmInput` via:
 //
-//	GetAlertsAlertConfigurationSinkCmsArgs{...}
-type GetAlertsAlertConfigurationSinkCmsInput interface {
+//	GetAlertsAlertConfigurationSinkCmArgs{...}
+type GetAlertsAlertConfigurationSinkCmInput interface {
 	pulumi.Input
 
-	ToGetAlertsAlertConfigurationSinkCmsOutput() GetAlertsAlertConfigurationSinkCmsOutput
-	ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkCmsOutput
+	ToGetAlertsAlertConfigurationSinkCmOutput() GetAlertsAlertConfigurationSinkCmOutput
+	ToGetAlertsAlertConfigurationSinkCmOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkCmOutput
 }
 
-type GetAlertsAlertConfigurationSinkCmsArgs struct {
-	// Open.
+type GetAlertsAlertConfigurationSinkCmArgs struct {
+	// (Bool) Open.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
 }
 
-func (GetAlertsAlertConfigurationSinkCmsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCms)(nil)).Elem()
+func (GetAlertsAlertConfigurationSinkCmArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
 }
 
-func (i GetAlertsAlertConfigurationSinkCmsArgs) ToGetAlertsAlertConfigurationSinkCmsOutput() GetAlertsAlertConfigurationSinkCmsOutput {
-	return i.ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(context.Background())
+func (i GetAlertsAlertConfigurationSinkCmArgs) ToGetAlertsAlertConfigurationSinkCmOutput() GetAlertsAlertConfigurationSinkCmOutput {
+	return i.ToGetAlertsAlertConfigurationSinkCmOutputWithContext(context.Background())
 }
 
-func (i GetAlertsAlertConfigurationSinkCmsArgs) ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkCmsOutput)
+func (i GetAlertsAlertConfigurationSinkCmArgs) ToGetAlertsAlertConfigurationSinkCmOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkCmOutput)
 }
 
-type GetAlertsAlertConfigurationSinkCmsOutput struct{ *pulumi.OutputState }
+// GetAlertsAlertConfigurationSinkCmArrayInput is an input type that accepts GetAlertsAlertConfigurationSinkCmArray and GetAlertsAlertConfigurationSinkCmArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkCmArrayInput` via:
+//
+//	GetAlertsAlertConfigurationSinkCmArray{ GetAlertsAlertConfigurationSinkCmArgs{...} }
+type GetAlertsAlertConfigurationSinkCmArrayInput interface {
+	pulumi.Input
 
-func (GetAlertsAlertConfigurationSinkCmsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCms)(nil)).Elem()
+	ToGetAlertsAlertConfigurationSinkCmArrayOutput() GetAlertsAlertConfigurationSinkCmArrayOutput
+	ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkCmArrayOutput
 }
 
-func (o GetAlertsAlertConfigurationSinkCmsOutput) ToGetAlertsAlertConfigurationSinkCmsOutput() GetAlertsAlertConfigurationSinkCmsOutput {
+type GetAlertsAlertConfigurationSinkCmArray []GetAlertsAlertConfigurationSinkCmInput
+
+func (GetAlertsAlertConfigurationSinkCmArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationSinkCmArray) ToGetAlertsAlertConfigurationSinkCmArrayOutput() GetAlertsAlertConfigurationSinkCmArrayOutput {
+	return i.ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationSinkCmArray) ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkCmArrayOutput)
+}
+
+type GetAlertsAlertConfigurationSinkCmOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationSinkCmOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationSinkCmOutput) ToGetAlertsAlertConfigurationSinkCmOutput() GetAlertsAlertConfigurationSinkCmOutput {
 	return o
 }
 
-func (o GetAlertsAlertConfigurationSinkCmsOutput) ToGetAlertsAlertConfigurationSinkCmsOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmsOutput {
+func (o GetAlertsAlertConfigurationSinkCmOutput) ToGetAlertsAlertConfigurationSinkCmOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmOutput {
 	return o
 }
 
-// Open.
-func (o GetAlertsAlertConfigurationSinkCmsOutput) Enabled() pulumi.BoolOutput {
-	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkCms) bool { return v.Enabled }).(pulumi.BoolOutput)
+// (Bool) Open.
+func (o GetAlertsAlertConfigurationSinkCmOutput) Enabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkCm) bool { return v.Enabled }).(pulumi.BoolOutput)
+}
+
+type GetAlertsAlertConfigurationSinkCmArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationSinkCmArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkCm)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationSinkCmArrayOutput) ToGetAlertsAlertConfigurationSinkCmArrayOutput() GetAlertsAlertConfigurationSinkCmArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSinkCmArrayOutput) ToGetAlertsAlertConfigurationSinkCmArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkCmArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSinkCmArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSinkCmOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSinkCm {
+		return vs[0].([]GetAlertsAlertConfigurationSinkCm)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationSinkCmOutput)
 }
 
 type GetAlertsAlertConfigurationSinkEventStore struct {
-	// Open.
+	// (Bool) Open.
 	Enabled bool `pulumi:"enabled"`
-	// SLS service endpoint.
+	// (String) SLS service endpoint.
 	Endpoint string `pulumi:"endpoint"`
-	// Event Library Name.
+	// (String) Event Library Name.
 	EventStore string `pulumi:"eventStore"`
-	// Project Name.
+	// (String) Project Name.
 	Project string `pulumi:"project"`
-	// Roles used to write alarm data to the event Library.
+	// (String) Roles used to write alarm data to the event Library.
 	RoleArn string `pulumi:"roleArn"`
 }
 
@@ -7595,15 +8803,15 @@ type GetAlertsAlertConfigurationSinkEventStoreInput interface {
 }
 
 type GetAlertsAlertConfigurationSinkEventStoreArgs struct {
-	// Open.
+	// (Bool) Open.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// SLS service endpoint.
+	// (String) SLS service endpoint.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// Event Library Name.
+	// (String) Event Library Name.
 	EventStore pulumi.StringInput `pulumi:"eventStore"`
-	// Project Name.
+	// (String) Project Name.
 	Project pulumi.StringInput `pulumi:"project"`
-	// Roles used to write alarm data to the event Library.
+	// (String) Roles used to write alarm data to the event Library.
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
 }
 
@@ -7617,6 +8825,31 @@ func (i GetAlertsAlertConfigurationSinkEventStoreArgs) ToGetAlertsAlertConfigura
 
 func (i GetAlertsAlertConfigurationSinkEventStoreArgs) ToGetAlertsAlertConfigurationSinkEventStoreOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkEventStoreOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkEventStoreOutput)
+}
+
+// GetAlertsAlertConfigurationSinkEventStoreArrayInput is an input type that accepts GetAlertsAlertConfigurationSinkEventStoreArray and GetAlertsAlertConfigurationSinkEventStoreArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationSinkEventStoreArrayInput` via:
+//
+//	GetAlertsAlertConfigurationSinkEventStoreArray{ GetAlertsAlertConfigurationSinkEventStoreArgs{...} }
+type GetAlertsAlertConfigurationSinkEventStoreArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationSinkEventStoreArrayOutput() GetAlertsAlertConfigurationSinkEventStoreArrayOutput
+	ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationSinkEventStoreArrayOutput
+}
+
+type GetAlertsAlertConfigurationSinkEventStoreArray []GetAlertsAlertConfigurationSinkEventStoreInput
+
+func (GetAlertsAlertConfigurationSinkEventStoreArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkEventStore)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationSinkEventStoreArray) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutput() GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
+	return i.ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationSinkEventStoreArray) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationSinkEventStoreArrayOutput)
 }
 
 type GetAlertsAlertConfigurationSinkEventStoreOutput struct{ *pulumi.OutputState }
@@ -7633,43 +8866,63 @@ func (o GetAlertsAlertConfigurationSinkEventStoreOutput) ToGetAlertsAlertConfigu
 	return o
 }
 
-// Open.
+// (Bool) Open.
 func (o GetAlertsAlertConfigurationSinkEventStoreOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkEventStore) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// SLS service endpoint.
+// (String) SLS service endpoint.
 func (o GetAlertsAlertConfigurationSinkEventStoreOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkEventStore) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Event Library Name.
+// (String) Event Library Name.
 func (o GetAlertsAlertConfigurationSinkEventStoreOutput) EventStore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkEventStore) string { return v.EventStore }).(pulumi.StringOutput)
 }
 
-// Project Name.
+// (String) Project Name.
 func (o GetAlertsAlertConfigurationSinkEventStoreOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkEventStore) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// Roles used to write alarm data to the event Library.
+// (String) Roles used to write alarm data to the event Library.
 func (o GetAlertsAlertConfigurationSinkEventStoreOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationSinkEventStore) string { return v.RoleArn }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertConfigurationSinkEventStoreArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationSinkEventStoreArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationSinkEventStore)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationSinkEventStoreArrayOutput) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutput() GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSinkEventStoreArrayOutput) ToGetAlertsAlertConfigurationSinkEventStoreArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationSinkEventStoreArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationSinkEventStoreArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationSinkEventStoreOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationSinkEventStore {
+		return vs[0].([]GetAlertsAlertConfigurationSinkEventStore)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationSinkEventStoreOutput)
+}
+
 type GetAlertsAlertConfigurationTemplateConfiguration struct {
-	// Template Annotations.
+	// (Map) Template Annotations.
 	Annotations map[string]string `pulumi:"annotations"`
-	// Template Language.
+	// (String) Template Language.
 	Lang string `pulumi:"lang"`
-	// Template ID.
+	// (String) Template ID.
 	TemplateId string `pulumi:"templateId"`
-	// Template Variables.
+	// (Map) Template Variables.
 	Tokens map[string]string `pulumi:"tokens"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type string `pulumi:"type"`
-	// Fixed as 2.0.
+	// (String) Template Version.
 	Version string `pulumi:"version"`
 }
 
@@ -7685,17 +8938,17 @@ type GetAlertsAlertConfigurationTemplateConfigurationInput interface {
 }
 
 type GetAlertsAlertConfigurationTemplateConfigurationArgs struct {
-	// Template Annotations.
+	// (Map) Template Annotations.
 	Annotations pulumi.StringMapInput `pulumi:"annotations"`
-	// Template Language.
+	// (String) Template Language.
 	Lang pulumi.StringInput `pulumi:"lang"`
-	// Template ID.
+	// (String) Template ID.
 	TemplateId pulumi.StringInput `pulumi:"templateId"`
-	// Template Variables.
+	// (Map) Template Variables.
 	Tokens pulumi.StringMapInput `pulumi:"tokens"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type pulumi.StringInput `pulumi:"type"`
-	// Fixed as 2.0.
+	// (String) Template Version.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -7709,6 +8962,31 @@ func (i GetAlertsAlertConfigurationTemplateConfigurationArgs) ToGetAlertsAlertCo
 
 func (i GetAlertsAlertConfigurationTemplateConfigurationArgs) ToGetAlertsAlertConfigurationTemplateConfigurationOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationTemplateConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationTemplateConfigurationOutput)
+}
+
+// GetAlertsAlertConfigurationTemplateConfigurationArrayInput is an input type that accepts GetAlertsAlertConfigurationTemplateConfigurationArray and GetAlertsAlertConfigurationTemplateConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertConfigurationTemplateConfigurationArrayInput` via:
+//
+//	GetAlertsAlertConfigurationTemplateConfigurationArray{ GetAlertsAlertConfigurationTemplateConfigurationArgs{...} }
+type GetAlertsAlertConfigurationTemplateConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutput() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput
+	ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(context.Context) GetAlertsAlertConfigurationTemplateConfigurationArrayOutput
+}
+
+type GetAlertsAlertConfigurationTemplateConfigurationArray []GetAlertsAlertConfigurationTemplateConfigurationInput
+
+func (GetAlertsAlertConfigurationTemplateConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationTemplateConfiguration)(nil)).Elem()
+}
+
+func (i GetAlertsAlertConfigurationTemplateConfigurationArray) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutput() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
+	return i.ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertConfigurationTemplateConfigurationArray) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertConfigurationTemplateConfigurationArrayOutput)
 }
 
 type GetAlertsAlertConfigurationTemplateConfigurationOutput struct{ *pulumi.OutputState }
@@ -7725,48 +9003,68 @@ func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) ToGetAlertsAlert
 	return o
 }
 
-// Template Annotations.
+// (Map) Template Annotations.
 func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) Annotations() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationTemplateConfiguration) map[string]string { return v.Annotations }).(pulumi.StringMapOutput)
 }
 
-// Template Language.
+// (String) Template Language.
 func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) Lang() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationTemplateConfiguration) string { return v.Lang }).(pulumi.StringOutput)
 }
 
-// Template ID.
+// (String) Template ID.
 func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationTemplateConfiguration) string { return v.TemplateId }).(pulumi.StringOutput)
 }
 
-// Template Variables.
+// (Map) Template Variables.
 func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) Tokens() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationTemplateConfiguration) map[string]string { return v.Tokens }).(pulumi.StringMapOutput)
 }
 
-// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationTemplateConfiguration) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Fixed as 2.0.
+// (String) Template Version.
 func (o GetAlertsAlertConfigurationTemplateConfigurationOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertConfigurationTemplateConfiguration) string { return v.Version }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertConfigurationTemplateConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertConfigurationTemplateConfiguration)(nil)).Elem()
+}
+
+func (o GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutput() GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) ToGetAlertsAlertConfigurationTemplateConfigurationArrayOutputWithContext(ctx context.Context) GetAlertsAlertConfigurationTemplateConfigurationArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertConfigurationTemplateConfigurationArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertConfigurationTemplateConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertConfigurationTemplateConfiguration {
+		return vs[0].([]GetAlertsAlertConfigurationTemplateConfiguration)[vs[1].(int)]
+	}).(GetAlertsAlertConfigurationTemplateConfigurationOutput)
+}
+
 type GetAlertsAlertSchedule struct {
-	// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
+	// (String) Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
 	CronExpression string `pulumi:"cronExpression"`
-	// Timed task execution delay (unit: s).
+	// (Int) Timed task execution delay (unit: s).
 	Delay int `pulumi:"delay"`
-	// Fixed interval for scheduling.
+	// (String) Fixed interval for scheduling.
 	Interval string `pulumi:"interval"`
-	// Dispatch immediately.
+	// (Bool) Dispatch immediately.
 	RunImmdiately bool `pulumi:"runImmdiately"`
-	// The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
+	// (String) The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
 	TimeZone string `pulumi:"timeZone"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type string `pulumi:"type"`
 }
 
@@ -7782,17 +9080,17 @@ type GetAlertsAlertScheduleInput interface {
 }
 
 type GetAlertsAlertScheduleArgs struct {
-	// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
+	// (String) Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
 	CronExpression pulumi.StringInput `pulumi:"cronExpression"`
-	// Timed task execution delay (unit: s).
+	// (Int) Timed task execution delay (unit: s).
 	Delay pulumi.IntInput `pulumi:"delay"`
-	// Fixed interval for scheduling.
+	// (String) Fixed interval for scheduling.
 	Interval pulumi.StringInput `pulumi:"interval"`
-	// Dispatch immediately.
+	// (Bool) Dispatch immediately.
 	RunImmdiately pulumi.BoolInput `pulumi:"runImmdiately"`
-	// The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
+	// (String) The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
 	TimeZone pulumi.StringInput `pulumi:"timeZone"`
-	// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+	// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -7806,6 +9104,31 @@ func (i GetAlertsAlertScheduleArgs) ToGetAlertsAlertScheduleOutput() GetAlertsAl
 
 func (i GetAlertsAlertScheduleArgs) ToGetAlertsAlertScheduleOutputWithContext(ctx context.Context) GetAlertsAlertScheduleOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertScheduleOutput)
+}
+
+// GetAlertsAlertScheduleArrayInput is an input type that accepts GetAlertsAlertScheduleArray and GetAlertsAlertScheduleArrayOutput values.
+// You can construct a concrete instance of `GetAlertsAlertScheduleArrayInput` via:
+//
+//	GetAlertsAlertScheduleArray{ GetAlertsAlertScheduleArgs{...} }
+type GetAlertsAlertScheduleArrayInput interface {
+	pulumi.Input
+
+	ToGetAlertsAlertScheduleArrayOutput() GetAlertsAlertScheduleArrayOutput
+	ToGetAlertsAlertScheduleArrayOutputWithContext(context.Context) GetAlertsAlertScheduleArrayOutput
+}
+
+type GetAlertsAlertScheduleArray []GetAlertsAlertScheduleInput
+
+func (GetAlertsAlertScheduleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertSchedule)(nil)).Elem()
+}
+
+func (i GetAlertsAlertScheduleArray) ToGetAlertsAlertScheduleArrayOutput() GetAlertsAlertScheduleArrayOutput {
+	return i.ToGetAlertsAlertScheduleArrayOutputWithContext(context.Background())
+}
+
+func (i GetAlertsAlertScheduleArray) ToGetAlertsAlertScheduleArrayOutputWithContext(ctx context.Context) GetAlertsAlertScheduleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetAlertsAlertScheduleArrayOutput)
 }
 
 type GetAlertsAlertScheduleOutput struct{ *pulumi.OutputState }
@@ -7822,54 +9145,74 @@ func (o GetAlertsAlertScheduleOutput) ToGetAlertsAlertScheduleOutputWithContext(
 	return o
 }
 
-// Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
+// (String) Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00.When type is set to Cron, cronExpression must be set.
 func (o GetAlertsAlertScheduleOutput) CronExpression() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertSchedule) string { return v.CronExpression }).(pulumi.StringOutput)
 }
 
-// Timed task execution delay (unit: s).
+// (Int) Timed task execution delay (unit: s).
 func (o GetAlertsAlertScheduleOutput) Delay() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlertsAlertSchedule) int { return v.Delay }).(pulumi.IntOutput)
 }
 
-// Fixed interval for scheduling.
+// (String) Fixed interval for scheduling.
 func (o GetAlertsAlertScheduleOutput) Interval() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertSchedule) string { return v.Interval }).(pulumi.StringOutput)
 }
 
-// Dispatch immediately.
+// (Bool) Dispatch immediately.
 func (o GetAlertsAlertScheduleOutput) RunImmdiately() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlertsAlertSchedule) bool { return v.RunImmdiately }).(pulumi.BoolOutput)
 }
 
-// The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
+// (String) The time zone where the Cron expression is located. The default value is null, indicating the eighth zone in the east.
 func (o GetAlertsAlertScheduleOutput) TimeZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertSchedule) string { return v.TimeZone }).(pulumi.StringOutput)
 }
 
-// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
 func (o GetAlertsAlertScheduleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlertsAlertSchedule) string { return v.Type }).(pulumi.StringOutput)
 }
 
+type GetAlertsAlertScheduleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetAlertsAlertScheduleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetAlertsAlertSchedule)(nil)).Elem()
+}
+
+func (o GetAlertsAlertScheduleArrayOutput) ToGetAlertsAlertScheduleArrayOutput() GetAlertsAlertScheduleArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertScheduleArrayOutput) ToGetAlertsAlertScheduleArrayOutputWithContext(ctx context.Context) GetAlertsAlertScheduleArrayOutput {
+	return o
+}
+
+func (o GetAlertsAlertScheduleArrayOutput) Index(i pulumi.IntInput) GetAlertsAlertScheduleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetAlertsAlertSchedule {
+		return vs[0].([]GetAlertsAlertSchedule)[vs[1].(int)]
+	}).(GetAlertsAlertScheduleOutput)
+}
+
 type GetEtlsEtl struct {
 	// Detailed configuration of data processing tasks
-	Configuration GetEtlsEtlConfiguration `pulumi:"configuration"`
-	// Task creation time. Example value: 1718787534
+	Configurations []GetEtlsEtlConfiguration `pulumi:"configurations"`
+	// (Int) Task creation time. Example value: 1718787534
 	CreateTime int `pulumi:"createTime"`
-	// Data Processing Task Description
+	// (String) Data Processing Task Description
 	Description string `pulumi:"description"`
-	// Data processing task display name
+	// (String) Data processing task display name
 	DisplayName string `pulumi:"displayName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// Unique identification of data processing task
+	// (String) Unique identification of data processing task
 	JobName string `pulumi:"jobName"`
-	// The time when the task was last modified. Example value: 1718787681
+	// (Int) The time when the task was last modified. Example value: 1718787681
 	LastModifiedTime int `pulumi:"lastModifiedTime"`
-	// The task ID. Example values:
+	// (String) The task ID. Example values:
 	ScheduleId string `pulumi:"scheduleId"`
-	// Task Status
+	// (String) Task Status
 	Status string `pulumi:"status"`
 }
 
@@ -7886,22 +9229,22 @@ type GetEtlsEtlInput interface {
 
 type GetEtlsEtlArgs struct {
 	// Detailed configuration of data processing tasks
-	Configuration GetEtlsEtlConfigurationInput `pulumi:"configuration"`
-	// Task creation time. Example value: 1718787534
+	Configurations GetEtlsEtlConfigurationArrayInput `pulumi:"configurations"`
+	// (Int) Task creation time. Example value: 1718787534
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// Data Processing Task Description
+	// (String) Data Processing Task Description
 	Description pulumi.StringInput `pulumi:"description"`
-	// Data processing task display name
+	// (String) Data processing task display name
 	DisplayName pulumi.StringInput `pulumi:"displayName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Unique identification of data processing task
+	// (String) Unique identification of data processing task
 	JobName pulumi.StringInput `pulumi:"jobName"`
-	// The time when the task was last modified. Example value: 1718787681
+	// (Int) The time when the task was last modified. Example value: 1718787681
 	LastModifiedTime pulumi.IntInput `pulumi:"lastModifiedTime"`
-	// The task ID. Example values:
+	// (String) The task ID. Example values:
 	ScheduleId pulumi.StringInput `pulumi:"scheduleId"`
-	// Task Status
+	// (String) Task Status
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -7957,46 +9300,46 @@ func (o GetEtlsEtlOutput) ToGetEtlsEtlOutputWithContext(ctx context.Context) Get
 }
 
 // Detailed configuration of data processing tasks
-func (o GetEtlsEtlOutput) Configuration() GetEtlsEtlConfigurationOutput {
-	return o.ApplyT(func(v GetEtlsEtl) GetEtlsEtlConfiguration { return v.Configuration }).(GetEtlsEtlConfigurationOutput)
+func (o GetEtlsEtlOutput) Configurations() GetEtlsEtlConfigurationArrayOutput {
+	return o.ApplyT(func(v GetEtlsEtl) []GetEtlsEtlConfiguration { return v.Configurations }).(GetEtlsEtlConfigurationArrayOutput)
 }
 
-// Task creation time. Example value: 1718787534
+// (Int) Task creation time. Example value: 1718787534
 func (o GetEtlsEtlOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEtlsEtl) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// Data Processing Task Description
+// (String) Data Processing Task Description
 func (o GetEtlsEtlOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtl) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Data processing task display name
+// (String) Data processing task display name
 func (o GetEtlsEtlOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtl) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetEtlsEtlOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtl) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Unique identification of data processing task
+// (String) Unique identification of data processing task
 func (o GetEtlsEtlOutput) JobName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtl) string { return v.JobName }).(pulumi.StringOutput)
 }
 
-// The time when the task was last modified. Example value: 1718787681
+// (Int) The time when the task was last modified. Example value: 1718787681
 func (o GetEtlsEtlOutput) LastModifiedTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEtlsEtl) int { return v.LastModifiedTime }).(pulumi.IntOutput)
 }
 
-// The task ID. Example values:
+// (String) The task ID. Example values:
 func (o GetEtlsEtlOutput) ScheduleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtl) string { return v.ScheduleId }).(pulumi.StringOutput)
 }
 
-// Task Status
+// (String) Task Status
 func (o GetEtlsEtlOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtl) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -8022,21 +9365,21 @@ func (o GetEtlsEtlArrayOutput) Index(i pulumi.IntInput) GetEtlsEtlOutput {
 }
 
 type GetEtlsEtlConfiguration struct {
-	// Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+	// (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
 	FromTime int `pulumi:"fromTime"`
-	// Data processing syntax type.
+	// (String) Data processing syntax type.
 	Lang string `pulumi:"lang"`
 	// Source Logstore Name.
 	Logstore string `pulumi:"logstore"`
-	// Advanced parameter configuration.
+	// (Map) Advanced parameter configuration.
 	Parameters map[string]string `pulumi:"parameters"`
-	// The ARN role that authorizes writing to the target Logstore.
+	// (String) The ARN role that authorizes writing to the target Logstore.
 	RoleArn string `pulumi:"roleArn"`
-	// Processing script.
+	// (String) Processing script.
 	Script string `pulumi:"script"`
 	// Processing result output target list.
 	Sinks []GetEtlsEtlConfigurationSink `pulumi:"sinks"`
-	// Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+	// (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
 	ToTime int `pulumi:"toTime"`
 }
 
@@ -8052,21 +9395,21 @@ type GetEtlsEtlConfigurationInput interface {
 }
 
 type GetEtlsEtlConfigurationArgs struct {
-	// Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+	// (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
 	FromTime pulumi.IntInput `pulumi:"fromTime"`
-	// Data processing syntax type.
+	// (String) Data processing syntax type.
 	Lang pulumi.StringInput `pulumi:"lang"`
 	// Source Logstore Name.
 	Logstore pulumi.StringInput `pulumi:"logstore"`
-	// Advanced parameter configuration.
+	// (Map) Advanced parameter configuration.
 	Parameters pulumi.StringMapInput `pulumi:"parameters"`
-	// The ARN role that authorizes writing to the target Logstore.
+	// (String) The ARN role that authorizes writing to the target Logstore.
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
-	// Processing script.
+	// (String) Processing script.
 	Script pulumi.StringInput `pulumi:"script"`
 	// Processing result output target list.
 	Sinks GetEtlsEtlConfigurationSinkArrayInput `pulumi:"sinks"`
-	// Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+	// (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
 	ToTime pulumi.IntInput `pulumi:"toTime"`
 }
 
@@ -8080,6 +9423,31 @@ func (i GetEtlsEtlConfigurationArgs) ToGetEtlsEtlConfigurationOutput() GetEtlsEt
 
 func (i GetEtlsEtlConfigurationArgs) ToGetEtlsEtlConfigurationOutputWithContext(ctx context.Context) GetEtlsEtlConfigurationOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetEtlsEtlConfigurationOutput)
+}
+
+// GetEtlsEtlConfigurationArrayInput is an input type that accepts GetEtlsEtlConfigurationArray and GetEtlsEtlConfigurationArrayOutput values.
+// You can construct a concrete instance of `GetEtlsEtlConfigurationArrayInput` via:
+//
+//	GetEtlsEtlConfigurationArray{ GetEtlsEtlConfigurationArgs{...} }
+type GetEtlsEtlConfigurationArrayInput interface {
+	pulumi.Input
+
+	ToGetEtlsEtlConfigurationArrayOutput() GetEtlsEtlConfigurationArrayOutput
+	ToGetEtlsEtlConfigurationArrayOutputWithContext(context.Context) GetEtlsEtlConfigurationArrayOutput
+}
+
+type GetEtlsEtlConfigurationArray []GetEtlsEtlConfigurationInput
+
+func (GetEtlsEtlConfigurationArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetEtlsEtlConfiguration)(nil)).Elem()
+}
+
+func (i GetEtlsEtlConfigurationArray) ToGetEtlsEtlConfigurationArrayOutput() GetEtlsEtlConfigurationArrayOutput {
+	return i.ToGetEtlsEtlConfigurationArrayOutputWithContext(context.Background())
+}
+
+func (i GetEtlsEtlConfigurationArray) ToGetEtlsEtlConfigurationArrayOutputWithContext(ctx context.Context) GetEtlsEtlConfigurationArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetEtlsEtlConfigurationArrayOutput)
 }
 
 type GetEtlsEtlConfigurationOutput struct{ *pulumi.OutputState }
@@ -8096,12 +9464,12 @@ func (o GetEtlsEtlConfigurationOutput) ToGetEtlsEtlConfigurationOutputWithContex
 	return o
 }
 
-// Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
+// (Int) Processing time start timestamp (accurate to the second). Enter 0 when the first log received from the source Logstore is consumed.
 func (o GetEtlsEtlConfigurationOutput) FromTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) int { return v.FromTime }).(pulumi.IntOutput)
 }
 
-// Data processing syntax type.
+// (String) Data processing syntax type.
 func (o GetEtlsEtlConfigurationOutput) Lang() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) string { return v.Lang }).(pulumi.StringOutput)
 }
@@ -8111,17 +9479,17 @@ func (o GetEtlsEtlConfigurationOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) string { return v.Logstore }).(pulumi.StringOutput)
 }
 
-// Advanced parameter configuration.
+// (Map) Advanced parameter configuration.
 func (o GetEtlsEtlConfigurationOutput) Parameters() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) map[string]string { return v.Parameters }).(pulumi.StringMapOutput)
 }
 
-// The ARN role that authorizes writing to the target Logstore.
+// (String) The ARN role that authorizes writing to the target Logstore.
 func (o GetEtlsEtlConfigurationOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) string { return v.RoleArn }).(pulumi.StringOutput)
 }
 
-// Processing script.
+// (String) Processing script.
 func (o GetEtlsEtlConfigurationOutput) Script() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) string { return v.Script }).(pulumi.StringOutput)
 }
@@ -8131,23 +9499,43 @@ func (o GetEtlsEtlConfigurationOutput) Sinks() GetEtlsEtlConfigurationSinkArrayO
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) []GetEtlsEtlConfigurationSink { return v.Sinks }).(GetEtlsEtlConfigurationSinkArrayOutput)
 }
 
-// Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
+// (Int) Processing time end timestamp (accurate to seconds). When continuous consumption is stopped manually, fill in 0.
 func (o GetEtlsEtlConfigurationOutput) ToTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfiguration) int { return v.ToTime }).(pulumi.IntOutput)
 }
 
+type GetEtlsEtlConfigurationArrayOutput struct{ *pulumi.OutputState }
+
+func (GetEtlsEtlConfigurationArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetEtlsEtlConfiguration)(nil)).Elem()
+}
+
+func (o GetEtlsEtlConfigurationArrayOutput) ToGetEtlsEtlConfigurationArrayOutput() GetEtlsEtlConfigurationArrayOutput {
+	return o
+}
+
+func (o GetEtlsEtlConfigurationArrayOutput) ToGetEtlsEtlConfigurationArrayOutputWithContext(ctx context.Context) GetEtlsEtlConfigurationArrayOutput {
+	return o
+}
+
+func (o GetEtlsEtlConfigurationArrayOutput) Index(i pulumi.IntInput) GetEtlsEtlConfigurationOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetEtlsEtlConfiguration {
+		return vs[0].([]GetEtlsEtlConfiguration)[vs[1].(int)]
+	}).(GetEtlsEtlConfigurationOutput)
+}
+
 type GetEtlsEtlConfigurationSink struct {
-	// Write Result Set.
+	// (List) Write Result Set.
 	Datasets []string `pulumi:"datasets"`
-	// The endpoint of the region where the target Project is located.
+	// (String) The endpoint of the region where the target Project is located.
 	Endpoint string `pulumi:"endpoint"`
 	// Source Logstore Name.
 	Logstore string `pulumi:"logstore"`
-	// Output Destination Name.
+	// (String) Output Destination Name.
 	Name string `pulumi:"name"`
 	// Project Name
 	Project string `pulumi:"project"`
-	// The ARN role that authorizes writing to the target Logstore.
+	// (String) The ARN role that authorizes writing to the target Logstore.
 	RoleArn string `pulumi:"roleArn"`
 }
 
@@ -8163,17 +9551,17 @@ type GetEtlsEtlConfigurationSinkInput interface {
 }
 
 type GetEtlsEtlConfigurationSinkArgs struct {
-	// Write Result Set.
+	// (List) Write Result Set.
 	Datasets pulumi.StringArrayInput `pulumi:"datasets"`
-	// The endpoint of the region where the target Project is located.
+	// (String) The endpoint of the region where the target Project is located.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
 	// Source Logstore Name.
 	Logstore pulumi.StringInput `pulumi:"logstore"`
-	// Output Destination Name.
+	// (String) Output Destination Name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Project Name
 	Project pulumi.StringInput `pulumi:"project"`
-	// The ARN role that authorizes writing to the target Logstore.
+	// (String) The ARN role that authorizes writing to the target Logstore.
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
 }
 
@@ -8228,12 +9616,12 @@ func (o GetEtlsEtlConfigurationSinkOutput) ToGetEtlsEtlConfigurationSinkOutputWi
 	return o
 }
 
-// Write Result Set.
+// (List) Write Result Set.
 func (o GetEtlsEtlConfigurationSinkOutput) Datasets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfigurationSink) []string { return v.Datasets }).(pulumi.StringArrayOutput)
 }
 
-// The endpoint of the region where the target Project is located.
+// (String) The endpoint of the region where the target Project is located.
 func (o GetEtlsEtlConfigurationSinkOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfigurationSink) string { return v.Endpoint }).(pulumi.StringOutput)
 }
@@ -8243,7 +9631,7 @@ func (o GetEtlsEtlConfigurationSinkOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfigurationSink) string { return v.Logstore }).(pulumi.StringOutput)
 }
 
-// Output Destination Name.
+// (String) Output Destination Name.
 func (o GetEtlsEtlConfigurationSinkOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfigurationSink) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -8253,7 +9641,7 @@ func (o GetEtlsEtlConfigurationSinkOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfigurationSink) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// The ARN role that authorizes writing to the target Logstore.
+// (String) The ARN role that authorizes writing to the target Logstore.
 func (o GetEtlsEtlConfigurationSinkOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsEtlConfigurationSink) string { return v.RoleArn }).(pulumi.StringOutput)
 }
@@ -8279,19 +9667,19 @@ func (o GetEtlsEtlConfigurationSinkArrayOutput) Index(i pulumi.IntInput) GetEtls
 }
 
 type GetIndexsIndex struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// Field index
+	// (String) Field index
 	Keys string `pulumi:"keys"`
 	// Full-text index
-	Line GetIndexsIndexLine `pulumi:"line"`
-	// The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+	Lines []GetIndexsIndexLine `pulumi:"lines"`
+	// (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
 	LogReduceBlackLists []string `pulumi:"logReduceBlackLists"`
-	// The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+	// (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
 	LogReduceWhiteLists []string `pulumi:"logReduceWhiteLists"`
-	// Maximum length of statistical field
+	// (Int) Maximum length of statistical field
 	MaxTextLen int `pulumi:"maxTextLen"`
-	// Log index storage time
+	// (Int) Log index storage time
 	Ttl int `pulumi:"ttl"`
 }
 
@@ -8307,19 +9695,19 @@ type GetIndexsIndexInput interface {
 }
 
 type GetIndexsIndexArgs struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Field index
+	// (String) Field index
 	Keys pulumi.StringInput `pulumi:"keys"`
 	// Full-text index
-	Line GetIndexsIndexLineInput `pulumi:"line"`
-	// The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+	Lines GetIndexsIndexLineArrayInput `pulumi:"lines"`
+	// (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
 	LogReduceBlackLists pulumi.StringArrayInput `pulumi:"logReduceBlackLists"`
-	// The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+	// (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
 	LogReduceWhiteLists pulumi.StringArrayInput `pulumi:"logReduceWhiteLists"`
-	// Maximum length of statistical field
+	// (Int) Maximum length of statistical field
 	MaxTextLen pulumi.IntInput `pulumi:"maxTextLen"`
-	// Log index storage time
+	// (Int) Log index storage time
 	Ttl pulumi.IntInput `pulumi:"ttl"`
 }
 
@@ -8374,37 +9762,37 @@ func (o GetIndexsIndexOutput) ToGetIndexsIndexOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetIndexsIndexOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndexsIndex) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Field index
+// (String) Field index
 func (o GetIndexsIndexOutput) Keys() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndexsIndex) string { return v.Keys }).(pulumi.StringOutput)
 }
 
 // Full-text index
-func (o GetIndexsIndexOutput) Line() GetIndexsIndexLineOutput {
-	return o.ApplyT(func(v GetIndexsIndex) GetIndexsIndexLine { return v.Line }).(GetIndexsIndexLineOutput)
+func (o GetIndexsIndexOutput) Lines() GetIndexsIndexLineArrayOutput {
+	return o.ApplyT(func(v GetIndexsIndex) []GetIndexsIndexLine { return v.Lines }).(GetIndexsIndexLineArrayOutput)
 }
 
-// The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+// (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
 func (o GetIndexsIndexOutput) LogReduceBlackLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndexsIndex) []string { return v.LogReduceBlackLists }).(pulumi.StringArrayOutput)
 }
 
-// The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+// (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
 func (o GetIndexsIndexOutput) LogReduceWhiteLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndexsIndex) []string { return v.LogReduceWhiteLists }).(pulumi.StringArrayOutput)
 }
 
-// Maximum length of statistical field
+// (Int) Maximum length of statistical field
 func (o GetIndexsIndexOutput) MaxTextLen() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIndexsIndex) int { return v.MaxTextLen }).(pulumi.IntOutput)
 }
 
-// Log index storage time
+// (Int) Log index storage time
 func (o GetIndexsIndexOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIndexsIndex) int { return v.Ttl }).(pulumi.IntOutput)
 }
@@ -8430,15 +9818,15 @@ func (o GetIndexsIndexArrayOutput) Index(i pulumi.IntInput) GetIndexsIndexOutput
 }
 
 type GetIndexsIndexLine struct {
-	// Is case sensitive.
+	// (Bool) Is case sensitive.
 	CaseSensitive bool `pulumi:"caseSensitive"`
-	// Does it include Chinese.
+	// (Bool) Does it include Chinese.
 	Chn bool `pulumi:"chn"`
-	// List of excluded fields.
+	// (List) List of excluded fields.
 	ExcludeKeys []string `pulumi:"excludeKeys"`
-	// Include field list.
+	// (List) Include field list.
 	IncludeKeys []string `pulumi:"includeKeys"`
-	// Delimiter.
+	// (List) Delimiter.
 	Tokens []string `pulumi:"tokens"`
 }
 
@@ -8454,15 +9842,15 @@ type GetIndexsIndexLineInput interface {
 }
 
 type GetIndexsIndexLineArgs struct {
-	// Is case sensitive.
+	// (Bool) Is case sensitive.
 	CaseSensitive pulumi.BoolInput `pulumi:"caseSensitive"`
-	// Does it include Chinese.
+	// (Bool) Does it include Chinese.
 	Chn pulumi.BoolInput `pulumi:"chn"`
-	// List of excluded fields.
+	// (List) List of excluded fields.
 	ExcludeKeys pulumi.StringArrayInput `pulumi:"excludeKeys"`
-	// Include field list.
+	// (List) Include field list.
 	IncludeKeys pulumi.StringArrayInput `pulumi:"includeKeys"`
-	// Delimiter.
+	// (List) Delimiter.
 	Tokens pulumi.StringArrayInput `pulumi:"tokens"`
 }
 
@@ -8476,6 +9864,31 @@ func (i GetIndexsIndexLineArgs) ToGetIndexsIndexLineOutput() GetIndexsIndexLineO
 
 func (i GetIndexsIndexLineArgs) ToGetIndexsIndexLineOutputWithContext(ctx context.Context) GetIndexsIndexLineOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetIndexsIndexLineOutput)
+}
+
+// GetIndexsIndexLineArrayInput is an input type that accepts GetIndexsIndexLineArray and GetIndexsIndexLineArrayOutput values.
+// You can construct a concrete instance of `GetIndexsIndexLineArrayInput` via:
+//
+//	GetIndexsIndexLineArray{ GetIndexsIndexLineArgs{...} }
+type GetIndexsIndexLineArrayInput interface {
+	pulumi.Input
+
+	ToGetIndexsIndexLineArrayOutput() GetIndexsIndexLineArrayOutput
+	ToGetIndexsIndexLineArrayOutputWithContext(context.Context) GetIndexsIndexLineArrayOutput
+}
+
+type GetIndexsIndexLineArray []GetIndexsIndexLineInput
+
+func (GetIndexsIndexLineArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIndexsIndexLine)(nil)).Elem()
+}
+
+func (i GetIndexsIndexLineArray) ToGetIndexsIndexLineArrayOutput() GetIndexsIndexLineArrayOutput {
+	return i.ToGetIndexsIndexLineArrayOutputWithContext(context.Background())
+}
+
+func (i GetIndexsIndexLineArray) ToGetIndexsIndexLineArrayOutputWithContext(ctx context.Context) GetIndexsIndexLineArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetIndexsIndexLineArrayOutput)
 }
 
 type GetIndexsIndexLineOutput struct{ *pulumi.OutputState }
@@ -8492,33 +9905,53 @@ func (o GetIndexsIndexLineOutput) ToGetIndexsIndexLineOutputWithContext(ctx cont
 	return o
 }
 
-// Is case sensitive.
+// (Bool) Is case sensitive.
 func (o GetIndexsIndexLineOutput) CaseSensitive() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIndexsIndexLine) bool { return v.CaseSensitive }).(pulumi.BoolOutput)
 }
 
-// Does it include Chinese.
+// (Bool) Does it include Chinese.
 func (o GetIndexsIndexLineOutput) Chn() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIndexsIndexLine) bool { return v.Chn }).(pulumi.BoolOutput)
 }
 
-// List of excluded fields.
+// (List) List of excluded fields.
 func (o GetIndexsIndexLineOutput) ExcludeKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndexsIndexLine) []string { return v.ExcludeKeys }).(pulumi.StringArrayOutput)
 }
 
-// Include field list.
+// (List) Include field list.
 func (o GetIndexsIndexLineOutput) IncludeKeys() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndexsIndexLine) []string { return v.IncludeKeys }).(pulumi.StringArrayOutput)
 }
 
-// Delimiter.
+// (List) Delimiter.
 func (o GetIndexsIndexLineOutput) Tokens() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndexsIndexLine) []string { return v.Tokens }).(pulumi.StringArrayOutput)
 }
 
+type GetIndexsIndexLineArrayOutput struct{ *pulumi.OutputState }
+
+func (GetIndexsIndexLineArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetIndexsIndexLine)(nil)).Elem()
+}
+
+func (o GetIndexsIndexLineArrayOutput) ToGetIndexsIndexLineArrayOutput() GetIndexsIndexLineArrayOutput {
+	return o
+}
+
+func (o GetIndexsIndexLineArrayOutput) ToGetIndexsIndexLineArrayOutputWithContext(ctx context.Context) GetIndexsIndexLineArrayOutput {
+	return o
+}
+
+func (o GetIndexsIndexLineArrayOutput) Index(i pulumi.IntInput) GetIndexsIndexLineOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetIndexsIndexLine {
+		return vs[0].([]GetIndexsIndexLine)[vs[1].(int)]
+	}).(GetIndexsIndexLineOutput)
+}
+
 type GetLogtailConfigsConfig struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The name of the resource
 	LogtailConfigName string `pulumi:"logtailConfigName"`
@@ -8536,7 +9969,7 @@ type GetLogtailConfigsConfigInput interface {
 }
 
 type GetLogtailConfigsConfigArgs struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The name of the resource
 	LogtailConfigName pulumi.StringInput `pulumi:"logtailConfigName"`
@@ -8593,7 +10026,7 @@ func (o GetLogtailConfigsConfigOutput) ToGetLogtailConfigsConfigOutputWithContex
 	return o
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetLogtailConfigsConfigOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogtailConfigsConfig) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8626,7 +10059,7 @@ func (o GetLogtailConfigsConfigArrayOutput) Index(i pulumi.IntInput) GetLogtailC
 type GetMachineGroupsGroup struct {
 	// Machine Group name
 	GroupName string `pulumi:"groupName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 }
 
@@ -8644,7 +10077,7 @@ type GetMachineGroupsGroupInput interface {
 type GetMachineGroupsGroupArgs struct {
 	// Machine Group name
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -8704,7 +10137,7 @@ func (o GetMachineGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMachineGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetMachineGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMachineGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8730,27 +10163,27 @@ func (o GetMachineGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetMachineGro
 }
 
 type GetMetricStoresMetricStore struct {
-	// Whether to record the IP address of the requester.
+	// (Bool) Whether to record the IP address of the requester.
 	AppendMeta bool `pulumi:"appendMeta"`
-	// Whether automatic shard splitting is enabled.
+	// (Bool) Whether automatic shard splitting is enabled.
 	AutoSplit bool `pulumi:"autoSplit"`
-	// The time when the MetricStore was created.
+	// (Int) The time when the MetricStore was created.
 	CreateTime int `pulumi:"createTime"`
-	// The data retention period in the hot storage tier, in days.
+	// (Int) The data retention period in the hot storage tier, in days.
 	HotTtl int `pulumi:"hotTtl"`
-	// The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
+	// (String) The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
 	Id string `pulumi:"id"`
-	// The time when the MetricStore was last modified.
+	// (Int) The time when the MetricStore was last modified.
 	LastModifyTime int `pulumi:"lastModifyTime"`
-	// The maximum number of shards to split.
+	// (Int) The maximum number of shards to split.
 	MaxSplitShardCount int `pulumi:"maxSplitShardCount"`
-	// The name of the MetricStore.
+	// (String) The name of the MetricStore.
 	MetricStoreName string `pulumi:"metricStoreName"`
-	// The type of the MetricStore.
+	// (String) The type of the MetricStore.
 	Mode string `pulumi:"mode"`
-	// The number of shards.
+	// (Int) The number of shards.
 	ShardCount int `pulumi:"shardCount"`
-	// The data retention period in days.
+	// (Int) The data retention period in days.
 	Ttl int `pulumi:"ttl"`
 }
 
@@ -8766,27 +10199,27 @@ type GetMetricStoresMetricStoreInput interface {
 }
 
 type GetMetricStoresMetricStoreArgs struct {
-	// Whether to record the IP address of the requester.
+	// (Bool) Whether to record the IP address of the requester.
 	AppendMeta pulumi.BoolInput `pulumi:"appendMeta"`
-	// Whether automatic shard splitting is enabled.
+	// (Bool) Whether automatic shard splitting is enabled.
 	AutoSplit pulumi.BoolInput `pulumi:"autoSplit"`
-	// The time when the MetricStore was created.
+	// (Int) The time when the MetricStore was created.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The data retention period in the hot storage tier, in days.
+	// (Int) The data retention period in the hot storage tier, in days.
 	HotTtl pulumi.IntInput `pulumi:"hotTtl"`
-	// The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
+	// (String) The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The time when the MetricStore was last modified.
+	// (Int) The time when the MetricStore was last modified.
 	LastModifyTime pulumi.IntInput `pulumi:"lastModifyTime"`
-	// The maximum number of shards to split.
+	// (Int) The maximum number of shards to split.
 	MaxSplitShardCount pulumi.IntInput `pulumi:"maxSplitShardCount"`
-	// The name of the MetricStore.
+	// (String) The name of the MetricStore.
 	MetricStoreName pulumi.StringInput `pulumi:"metricStoreName"`
-	// The type of the MetricStore.
+	// (String) The type of the MetricStore.
 	Mode pulumi.StringInput `pulumi:"mode"`
-	// The number of shards.
+	// (Int) The number of shards.
 	ShardCount pulumi.IntInput `pulumi:"shardCount"`
-	// The data retention period in days.
+	// (Int) The data retention period in days.
 	Ttl pulumi.IntInput `pulumi:"ttl"`
 }
 
@@ -8841,57 +10274,57 @@ func (o GetMetricStoresMetricStoreOutput) ToGetMetricStoresMetricStoreOutputWith
 	return o
 }
 
-// Whether to record the IP address of the requester.
+// (Bool) Whether to record the IP address of the requester.
 func (o GetMetricStoresMetricStoreOutput) AppendMeta() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) bool { return v.AppendMeta }).(pulumi.BoolOutput)
 }
 
-// Whether automatic shard splitting is enabled.
+// (Bool) Whether automatic shard splitting is enabled.
 func (o GetMetricStoresMetricStoreOutput) AutoSplit() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) bool { return v.AutoSplit }).(pulumi.BoolOutput)
 }
 
-// The time when the MetricStore was created.
+// (Int) The time when the MetricStore was created.
 func (o GetMetricStoresMetricStoreOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The data retention period in the hot storage tier, in days.
+// (Int) The data retention period in the hot storage tier, in days.
 func (o GetMetricStoresMetricStoreOutput) HotTtl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) int { return v.HotTtl }).(pulumi.IntOutput)
 }
 
-// The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
+// (String) The ID of the MetricStore. The value is formatted as `<project_name>:<metric_store_name>`.
 func (o GetMetricStoresMetricStoreOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The time when the MetricStore was last modified.
+// (Int) The time when the MetricStore was last modified.
 func (o GetMetricStoresMetricStoreOutput) LastModifyTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) int { return v.LastModifyTime }).(pulumi.IntOutput)
 }
 
-// The maximum number of shards to split.
+// (Int) The maximum number of shards to split.
 func (o GetMetricStoresMetricStoreOutput) MaxSplitShardCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) int { return v.MaxSplitShardCount }).(pulumi.IntOutput)
 }
 
-// The name of the MetricStore.
+// (String) The name of the MetricStore.
 func (o GetMetricStoresMetricStoreOutput) MetricStoreName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) string { return v.MetricStoreName }).(pulumi.StringOutput)
 }
 
-// The type of the MetricStore.
+// (String) The type of the MetricStore.
 func (o GetMetricStoresMetricStoreOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) string { return v.Mode }).(pulumi.StringOutput)
 }
 
-// The number of shards.
+// (Int) The number of shards.
 func (o GetMetricStoresMetricStoreOutput) ShardCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) int { return v.ShardCount }).(pulumi.IntOutput)
 }
 
-// The data retention period in days.
+// (Int) The data retention period in days.
 func (o GetMetricStoresMetricStoreOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetMetricStoresMetricStore) int { return v.Ttl }).(pulumi.IntOutput)
 }
@@ -8955,12 +10388,20 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectionPolicyPolicyConfigPtrInput)(nil)).Elem(), CollectionPolicyPolicyConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectionPolicyResourceDirectoryInput)(nil)).Elem(), CollectionPolicyResourceDirectoryArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CollectionPolicyResourceDirectoryPtrInput)(nil)).Elem(), CollectionPolicyResourceDirectoryArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardChartInput)(nil)).Elem(), DashboardChartArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardChartArrayInput)(nil)).Elem(), DashboardChartArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardTimeoutsInput)(nil)).Elem(), DashboardTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DashboardTimeoutsPtrInput)(nil)).Elem(), DashboardTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EtlConfigurationInput)(nil)).Elem(), EtlConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EtlConfigurationPtrInput)(nil)).Elem(), EtlConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EtlConfigurationSinkInput)(nil)).Elem(), EtlConfigurationSinkArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EtlConfigurationSinkArrayInput)(nil)).Elem(), EtlConfigurationSinkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexLineInput)(nil)).Elem(), IndexLineArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*IndexLinePtrInput)(nil)).Elem(), IndexLineArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IngestProcessorConfigurationInput)(nil)).Elem(), IngestProcessorConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IngestProcessorConfigurationPtrInput)(nil)).Elem(), IngestProcessorConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IngestProcessorTimeoutsInput)(nil)).Elem(), IngestProcessorTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*IngestProcessorTimeoutsPtrInput)(nil)).Elem(), IngestProcessorTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LogtailConfigOutputDetailInput)(nil)).Elem(), LogtailConfigOutputDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*LogtailConfigOutputDetailPtrInput)(nil)).Elem(), LogtailConfigOutputDetailArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*MachineGroupGroupAttributeInput)(nil)).Elem(), MachineGroupGroupAttributeArgs{})
@@ -8977,36 +10418,52 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledSqlSchedulePtrInput)(nil)).Elem(), ScheduledSqlScheduleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledSqlScheduledSqlConfigurationInput)(nil)).Elem(), ScheduledSqlScheduledSqlConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ScheduledSqlScheduledSqlConfigurationPtrInput)(nil)).Elem(), ScheduledSqlScheduledSqlConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceTimeoutsInput)(nil)).Elem(), ServiceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceTimeoutsPtrInput)(nil)).Elem(), ServiceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StoreViewStoreInput)(nil)).Elem(), StoreViewStoreArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*StoreViewStoreArrayInput)(nil)).Elem(), StoreViewStoreArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertInput)(nil)).Elem(), GetAlertsAlertArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertArrayInput)(nil)).Elem(), GetAlertsAlertArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationAnnotationInput)(nil)).Elem(), GetAlertsAlertConfigurationAnnotationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationAnnotationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationAnnotationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationConditionConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationConditionConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationConditionConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationConditionConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationGroupConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationGroupConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationGroupConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationGroupConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationJoinConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationJoinConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationJoinConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationJoinConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationLabelInput)(nil)).Elem(), GetAlertsAlertConfigurationLabelArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationLabelArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationLabelArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationPolicyConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationPolicyConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationPolicyConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationPolicyConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationQueryListInput)(nil)).Elem(), GetAlertsAlertConfigurationQueryListArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationQueryListArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationQueryListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationEvalConditionInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkAlerthubInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkAlerthubArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkCmsInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkCmsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkAlerthubArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkAlerthubArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkCmInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkCmArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkCmArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkCmArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkEventStoreInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkEventStoreArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationSinkEventStoreArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationSinkEventStoreArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationTemplateConfigurationInput)(nil)).Elem(), GetAlertsAlertConfigurationTemplateConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertConfigurationTemplateConfigurationArrayInput)(nil)).Elem(), GetAlertsAlertConfigurationTemplateConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertScheduleInput)(nil)).Elem(), GetAlertsAlertScheduleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetAlertsAlertScheduleArrayInput)(nil)).Elem(), GetAlertsAlertScheduleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlInput)(nil)).Elem(), GetEtlsEtlArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlArrayInput)(nil)).Elem(), GetEtlsEtlArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationInput)(nil)).Elem(), GetEtlsEtlConfigurationArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationArrayInput)(nil)).Elem(), GetEtlsEtlConfigurationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationSinkInput)(nil)).Elem(), GetEtlsEtlConfigurationSinkArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetEtlsEtlConfigurationSinkArrayInput)(nil)).Elem(), GetEtlsEtlConfigurationSinkArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexInput)(nil)).Elem(), GetIndexsIndexArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexArrayInput)(nil)).Elem(), GetIndexsIndexArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexLineInput)(nil)).Elem(), GetIndexsIndexLineArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetIndexsIndexLineArrayInput)(nil)).Elem(), GetIndexsIndexLineArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLogtailConfigsConfigInput)(nil)).Elem(), GetLogtailConfigsConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetLogtailConfigsConfigArrayInput)(nil)).Elem(), GetLogtailConfigsConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMachineGroupsGroupInput)(nil)).Elem(), GetMachineGroupsGroupArgs{})
@@ -9051,12 +10508,20 @@ func init() {
 	pulumi.RegisterOutputType(CollectionPolicyPolicyConfigPtrOutput{})
 	pulumi.RegisterOutputType(CollectionPolicyResourceDirectoryOutput{})
 	pulumi.RegisterOutputType(CollectionPolicyResourceDirectoryPtrOutput{})
+	pulumi.RegisterOutputType(DashboardChartOutput{})
+	pulumi.RegisterOutputType(DashboardChartArrayOutput{})
+	pulumi.RegisterOutputType(DashboardTimeoutsOutput{})
+	pulumi.RegisterOutputType(DashboardTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(EtlConfigurationOutput{})
 	pulumi.RegisterOutputType(EtlConfigurationPtrOutput{})
 	pulumi.RegisterOutputType(EtlConfigurationSinkOutput{})
 	pulumi.RegisterOutputType(EtlConfigurationSinkArrayOutput{})
 	pulumi.RegisterOutputType(IndexLineOutput{})
 	pulumi.RegisterOutputType(IndexLinePtrOutput{})
+	pulumi.RegisterOutputType(IngestProcessorConfigurationOutput{})
+	pulumi.RegisterOutputType(IngestProcessorConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(IngestProcessorTimeoutsOutput{})
+	pulumi.RegisterOutputType(IngestProcessorTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(LogtailConfigOutputDetailOutput{})
 	pulumi.RegisterOutputType(LogtailConfigOutputDetailPtrOutput{})
 	pulumi.RegisterOutputType(MachineGroupGroupAttributeOutput{})
@@ -9073,36 +10538,52 @@ func init() {
 	pulumi.RegisterOutputType(ScheduledSqlSchedulePtrOutput{})
 	pulumi.RegisterOutputType(ScheduledSqlScheduledSqlConfigurationOutput{})
 	pulumi.RegisterOutputType(ScheduledSqlScheduledSqlConfigurationPtrOutput{})
+	pulumi.RegisterOutputType(ServiceTimeoutsOutput{})
+	pulumi.RegisterOutputType(ServiceTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(StoreViewStoreOutput{})
+	pulumi.RegisterOutputType(StoreViewStoreArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationAnnotationOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationAnnotationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationConditionConfigurationOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationConditionConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationGroupConfigurationOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationGroupConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationJoinConfigurationOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationJoinConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationLabelOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationLabelArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationPolicyConfigurationOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationPolicyConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationQueryListOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationQueryListArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSeverityConfigurationEvalConditionArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkAlerthubOutput{})
-	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkCmsOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkAlerthubArrayOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkCmOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkCmArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkEventStoreOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationSinkEventStoreArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertConfigurationTemplateConfigurationOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertConfigurationTemplateConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetAlertsAlertScheduleOutput{})
+	pulumi.RegisterOutputType(GetAlertsAlertScheduleArrayOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlArrayOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlConfigurationOutput{})
+	pulumi.RegisterOutputType(GetEtlsEtlConfigurationArrayOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlConfigurationSinkOutput{})
 	pulumi.RegisterOutputType(GetEtlsEtlConfigurationSinkArrayOutput{})
 	pulumi.RegisterOutputType(GetIndexsIndexOutput{})
 	pulumi.RegisterOutputType(GetIndexsIndexArrayOutput{})
 	pulumi.RegisterOutputType(GetIndexsIndexLineOutput{})
+	pulumi.RegisterOutputType(GetIndexsIndexLineArrayOutput{})
 	pulumi.RegisterOutputType(GetLogtailConfigsConfigOutput{})
 	pulumi.RegisterOutputType(GetLogtailConfigsConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetMachineGroupsGroupOutput{})

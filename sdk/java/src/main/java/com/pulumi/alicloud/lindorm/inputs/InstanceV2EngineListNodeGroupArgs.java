@@ -19,14 +19,14 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
     public static final InstanceV2EngineListNodeGroupArgs Empty = new InstanceV2EngineListNodeGroupArgs();
 
     /**
-     * Node Type
+     * (String) Node Type
      * 
      */
     @Import(name="category")
     private @Nullable Output<String> category;
 
     /**
-     * @return Node Type
+     * @return (String) Node Type
      * 
      */
     public Optional<Output<String>> category() {
@@ -34,14 +34,14 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
     }
 
     /**
-     * Number of CPU cores
+     * (Int) Number of CPU cores
      * 
      */
     @Import(name="cpuCoreCount")
     private @Nullable Output<Integer> cpuCoreCount;
 
     /**
-     * @return Number of CPU cores
+     * @return (Int) Number of CPU cores
      * 
      */
     public Optional<Output<Integer>> cpuCoreCount() {
@@ -49,14 +49,14 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
     }
 
     /**
-     * Whether to mount  local cloud disks
+     * (Bool) Whether to mount  local cloud disks
      * 
      */
     @Import(name="enableAttachLocalDisk")
     private @Nullable Output<Boolean> enableAttachLocalDisk;
 
     /**
-     * @return Whether to mount  local cloud disks
+     * @return (Bool) Whether to mount  local cloud disks
      * 
      */
     public Optional<Output<Boolean>> enableAttachLocalDisk() {
@@ -64,14 +64,14 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
     }
 
     /**
-     * Node memory size
+     * (Int) Node memory size
      * 
      */
     @Import(name="memorySizeGiB")
     private @Nullable Output<Integer> memorySizeGiB;
 
     /**
-     * @return Node memory size
+     * @return (Int) Node memory size
      * 
      */
     public Optional<Output<Integer>> memorySizeGiB() {
@@ -224,14 +224,14 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
     }
 
     /**
-     * Spec Id
+     * (String) Spec Id
      * 
      */
     @Import(name="specId")
     private @Nullable Output<String> specId;
 
     /**
-     * @return Spec Id
+     * @return (String) Spec Id
      * 
      */
     public Optional<Output<String>> specId() {
@@ -239,14 +239,14 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
     }
 
     /**
-     * Node Status
+     * (String) Node Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Node Status
+     * @return (String) Node Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -288,7 +288,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param category Node Type
+         * @param category (String) Node Type
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param category Node Type
+         * @param category (String) Node Type
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param cpuCoreCount Number of CPU cores
+         * @param cpuCoreCount (Int) Number of CPU cores
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param cpuCoreCount Number of CPU cores
+         * @param cpuCoreCount (Int) Number of CPU cores
          * 
          * @return builder
          * 
@@ -330,7 +330,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param enableAttachLocalDisk Whether to mount  local cloud disks
+         * @param enableAttachLocalDisk (Bool) Whether to mount  local cloud disks
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param enableAttachLocalDisk Whether to mount  local cloud disks
+         * @param enableAttachLocalDisk (Bool) Whether to mount  local cloud disks
          * 
          * @return builder
          * 
@@ -351,7 +351,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param memorySizeGiB Node memory size
+         * @param memorySizeGiB (Int) Node memory size
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param memorySizeGiB Node memory size
+         * @param memorySizeGiB (Int) Node memory size
          * 
          * @return builder
          * 
@@ -547,7 +547,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param specId Spec Id
+         * @param specId (String) Spec Id
          * 
          * @return builder
          * 
@@ -558,7 +558,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param specId Spec Id
+         * @param specId (String) Spec Id
          * 
          * @return builder
          * 
@@ -568,7 +568,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param status Node Status
+         * @param status (String) Node Status
          * 
          * @return builder
          * 
@@ -579,7 +579,7 @@ public final class InstanceV2EngineListNodeGroupArgs extends com.pulumi.resource
         }
 
         /**
-         * @param status Node Status
+         * @param status (String) Node Status
          * 
          * @return builder
          * 

@@ -175,7 +175,7 @@ import (
 type LoadBalancerAccessLogConfigAttachment struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the load balancing instance.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
@@ -224,7 +224,7 @@ func GetLoadBalancerAccessLogConfigAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering LoadBalancerAccessLogConfigAttachment resources.
 type loadBalancerAccessLogConfigAttachmentState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the load balancing instance.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
@@ -235,7 +235,7 @@ type loadBalancerAccessLogConfigAttachmentState struct {
 }
 
 type LoadBalancerAccessLogConfigAttachmentState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The ID of the load balancing instance.
 	LoadBalancerId pulumi.StringPtrInput
@@ -361,7 +361,7 @@ func (o LoadBalancerAccessLogConfigAttachmentOutput) ToLoadBalancerAccessLogConf
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o LoadBalancerAccessLogConfigAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerAccessLogConfigAttachment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

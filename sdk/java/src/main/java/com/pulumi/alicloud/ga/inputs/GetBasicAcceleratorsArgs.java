@@ -113,14 +113,14 @@ public final class GetBasicAcceleratorsArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+     * The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+     * @return The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -298,7 +298,7 @@ public final class GetBasicAcceleratorsArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param status The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+         * @param status The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
          * 
          * @return builder
          * 
@@ -309,7 +309,7 @@ public final class GetBasicAcceleratorsArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param status The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+         * @param status The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
          * 
          * @return builder
          * 

@@ -174,14 +174,14 @@ public class HanaBackupPlan extends com.pulumi.resources.CustomResource {
         return this.databaseName;
     }
     /**
-     * The id of the plan.
+     * (String) The id of the plan.
      * 
      */
     @Export(name="planId", refs={String.class}, tree="[0]")
     private Output<String> planId;
 
     /**
-     * @return The id of the plan.
+     * @return (String) The id of the plan.
      * 
      */
     public Output<String> planId() {

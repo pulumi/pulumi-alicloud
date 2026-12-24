@@ -111,7 +111,7 @@ export class Airflow extends pulumi.CustomResource {
     }
 
     /**
-     * AirflowId
+     * (String) AirflowId
      */
     declare public /*out*/ readonly airflowId: pulumi.Output<string>;
     /**
@@ -119,7 +119,12 @@ export class Airflow extends pulumi.CustomResource {
      */
     declare public readonly airflowName: pulumi.Output<string>;
     /**
-     * Airflow instance specifications
+     * Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      */
     declare public readonly appSpec: pulumi.Output<string>;
     /**
@@ -143,7 +148,7 @@ export class Airflow extends pulumi.CustomResource {
      */
     declare public readonly pluginsDir: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -272,7 +277,7 @@ export class Airflow extends pulumi.CustomResource {
  */
 export interface AirflowState {
     /**
-     * AirflowId
+     * (String) AirflowId
      */
     airflowId?: pulumi.Input<string | undefined>;
     /**
@@ -280,7 +285,12 @@ export interface AirflowState {
      */
     airflowName?: pulumi.Input<string | undefined>;
     /**
-     * Airflow instance specifications
+     * Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      */
     appSpec?: pulumi.Input<string | undefined>;
     /**
@@ -304,7 +314,7 @@ export interface AirflowState {
      */
     pluginsDir?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -350,7 +360,12 @@ export interface AirflowArgs {
      */
     airflowName: pulumi.Input<string>;
     /**
-     * Airflow instance specifications
+     * Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      */
     appSpec: pulumi.Input<string>;
     /**

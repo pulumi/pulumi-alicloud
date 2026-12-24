@@ -123,7 +123,7 @@ export class Queue extends pulumi.CustomResource {
      */
     declare public readonly maxLength: pulumi.Output<string | undefined>;
     /**
-     * The priority of the queue.
+     * The priority of the queue. Valid values: `1` to `10` (recommended).
      */
     declare public readonly maximumPriority: pulumi.Output<number | undefined>;
     /**
@@ -218,7 +218,7 @@ export interface QueueState {
      */
     maxLength?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the queue.
+     * The priority of the queue. Valid values: `1` to `10` (recommended).
      */
     maximumPriority?: pulumi.Input<number | undefined>;
     /**
@@ -264,7 +264,7 @@ export interface QueueArgs {
      */
     maxLength?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the queue.
+     * The priority of the queue. Valid values: `1` to `10` (recommended).
      */
     maximumPriority?: pulumi.Input<number | undefined>;
     /**

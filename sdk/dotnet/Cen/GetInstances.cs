@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN instances available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.18.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -46,6 +48,8 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides CEN instances available to the user.
         /// 
+        /// &gt; **NOTE:** Available since v1.18.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -77,6 +81,8 @@ namespace Pulumi.AliCloud.Cen
 
         /// <summary>
         /// This data source provides CEN instances available to the user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.18.0.
         /// 
         /// ## Example Usage
         /// 
@@ -136,7 +142,7 @@ namespace Pulumi.AliCloud.Cen
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+        /// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -186,7 +192,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+        /// The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -218,25 +224,25 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of CEN instances IDs.
+        /// (List) A list of CEN instances IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of CEN instances. Each element contains the following attributes:
+        /// A list of CEN instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of CEN instances names.
+        /// (List) A list of CEN instances names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// Status of the CEN instance, including "Creating", "Active" and "Deleting".
+        /// (String) Status of the CEN instance, including "Creating", "Active" and "Deleting".
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A map of tags assigned to the Cen Instance.
+        /// (Map) A map of tags assigned to the Cen Instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

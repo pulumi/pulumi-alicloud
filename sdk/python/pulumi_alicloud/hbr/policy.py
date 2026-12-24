@@ -102,7 +102,7 @@ class _PolicyState:
         """
         Input properties used for looking up and filtering Policy resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Policy creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Policy creation time
         :param pulumi.Input[_builtins.str] policy_description: The policy description.
         :param pulumi.Input[_builtins.str] policy_name: Policy Name
         :param pulumi.Input[_builtins.str] policy_type: The policy type. The UDM_ECS_ONLY and STANDARD types are supported. The policy with PolicyType = UDM_ECS_ONLY can only be used for ECS instances. The policy with PolicyType = STANDARD can only be used for data sources other than ECS instances.
@@ -123,7 +123,7 @@ class _PolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy creation time
+        (String) Policy creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -359,7 +359,7 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Policy creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Policy creation time
         :param pulumi.Input[_builtins.str] policy_description: The policy description.
         :param pulumi.Input[_builtins.str] policy_name: Policy Name
         :param pulumi.Input[_builtins.str] policy_type: The policy type. The UDM_ECS_ONLY and STANDARD types are supported. The policy with PolicyType = UDM_ECS_ONLY can only be used for ECS instances. The policy with PolicyType = STANDARD can only be used for data sources other than ECS instances.
@@ -396,7 +396,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy creation time
+        (String) Policy creation time
         """
         return pulumi.get(self, "create_time")
 

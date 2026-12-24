@@ -109,17 +109,21 @@ type WafRule struct {
 
 	// Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
 	Action pulumi.StringPtrOutput `pulumi:"action"`
-	// Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+	// Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl`.
 	CcStatus pulumi.StringOutput `pulumi:"ccStatus"`
 	// The blocked regions in the Chinese mainland, separated by commas (,).
 	CnRegionList pulumi.StringPtrOutput `pulumi:"cnRegionList"`
-	// Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+	// Conditions that trigger the rule. See `conditions` below.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
 	Conditions WafRuleConditionArrayOutput `pulumi:"conditions"`
-	// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+	// (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
 	DefenseScene pulumi.StringOutput `pulumi:"defenseScene"`
 	// The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
 	Effect pulumi.StringPtrOutput `pulumi:"effect"`
-	// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+	// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
 	GmtModified pulumi.StringOutput `pulumi:"gmtModified"`
 	// Blocked regions outside the Chinese mainland, separated by commas (,).
 	OtherRegionList pulumi.StringPtrOutput `pulumi:"otherRegionList"`
@@ -127,19 +131,23 @@ type WafRule struct {
 	PolicyId pulumi.StringOutput `pulumi:"policyId"`
 	// The rules of rate limiting. If you set `ccStatus` to on, you must configure this parameter. See `rateLimit` below.
 	RateLimit WafRuleRateLimitPtrOutput `pulumi:"rateLimit"`
-	// The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+	// The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
 	RegularRules pulumi.StringArrayOutput `pulumi:"regularRules"`
-	// Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:["sqli", "xss", "codeExec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+	// Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`codeExec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
 	RegularTypes pulumi.StringArrayOutput `pulumi:"regularTypes"`
 	// Filter by IP address.
 	RemoteAddrs pulumi.StringArrayOutput `pulumi:"remoteAddrs"`
-	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+	//
+	// > **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
 	RuleName pulumi.StringOutput `pulumi:"ruleName"`
 	// The types of the protection policies.
 	Scenes pulumi.StringArrayOutput `pulumi:"scenes"`
-	// The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+	// The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+	//
+	// > **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
 	WafGroupIds pulumi.StringPtrOutput `pulumi:"wafGroupIds"`
 }
 
@@ -181,17 +189,21 @@ func GetWafRule(ctx *pulumi.Context,
 type wafRuleState struct {
 	// Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
 	Action *string `pulumi:"action"`
-	// Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+	// Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl`.
 	CcStatus *string `pulumi:"ccStatus"`
 	// The blocked regions in the Chinese mainland, separated by commas (,).
 	CnRegionList *string `pulumi:"cnRegionList"`
-	// Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+	// Conditions that trigger the rule. See `conditions` below.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
 	Conditions []WafRuleCondition `pulumi:"conditions"`
-	// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+	// (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
 	DefenseScene *string `pulumi:"defenseScene"`
 	// The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
 	Effect *string `pulumi:"effect"`
-	// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+	// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
 	GmtModified *string `pulumi:"gmtModified"`
 	// Blocked regions outside the Chinese mainland, separated by commas (,).
 	OtherRegionList *string `pulumi:"otherRegionList"`
@@ -199,36 +211,44 @@ type wafRuleState struct {
 	PolicyId *string `pulumi:"policyId"`
 	// The rules of rate limiting. If you set `ccStatus` to on, you must configure this parameter. See `rateLimit` below.
 	RateLimit *WafRuleRateLimit `pulumi:"rateLimit"`
-	// The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+	// The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
 	RegularRules []string `pulumi:"regularRules"`
-	// Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:["sqli", "xss", "codeExec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+	// Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`codeExec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
 	RegularTypes []string `pulumi:"regularTypes"`
 	// Filter by IP address.
 	RemoteAddrs []string `pulumi:"remoteAddrs"`
-	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+	//
+	// > **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
 	RuleName *string `pulumi:"ruleName"`
 	// The types of the protection policies.
 	Scenes []string `pulumi:"scenes"`
-	// The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+	// The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
 	Status *string `pulumi:"status"`
-	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+	//
+	// > **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
 	WafGroupIds *string `pulumi:"wafGroupIds"`
 }
 
 type WafRuleState struct {
 	// Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
 	Action pulumi.StringPtrInput
-	// Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+	// Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl`.
 	CcStatus pulumi.StringPtrInput
 	// The blocked regions in the Chinese mainland, separated by commas (,).
 	CnRegionList pulumi.StringPtrInput
-	// Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+	// Conditions that trigger the rule. See `conditions` below.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
 	Conditions WafRuleConditionArrayInput
-	// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+	// (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
 	DefenseScene pulumi.StringPtrInput
 	// The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
 	Effect pulumi.StringPtrInput
-	// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+	// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
 	GmtModified pulumi.StringPtrInput
 	// Blocked regions outside the Chinese mainland, separated by commas (,).
 	OtherRegionList pulumi.StringPtrInput
@@ -236,19 +256,23 @@ type WafRuleState struct {
 	PolicyId pulumi.StringPtrInput
 	// The rules of rate limiting. If you set `ccStatus` to on, you must configure this parameter. See `rateLimit` below.
 	RateLimit WafRuleRateLimitPtrInput
-	// The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+	// The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
 	RegularRules pulumi.StringArrayInput
-	// Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:["sqli", "xss", "codeExec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+	// Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`codeExec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
 	RegularTypes pulumi.StringArrayInput
 	// Filter by IP address.
 	RemoteAddrs pulumi.StringArrayInput
-	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+	//
+	// > **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
 	RuleName pulumi.StringPtrInput
 	// The types of the protection policies.
 	Scenes pulumi.StringArrayInput
-	// The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+	// The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
 	Status pulumi.StringPtrInput
-	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+	//
+	// > **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
 	WafGroupIds pulumi.StringPtrInput
 }
 
@@ -265,11 +289,15 @@ func WafRuleExists(ctx *pulumi.Context,
 type wafRuleArgs struct {
 	// Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
 	Action *string `pulumi:"action"`
-	// Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+	// Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl`.
 	CcStatus *string `pulumi:"ccStatus"`
 	// The blocked regions in the Chinese mainland, separated by commas (,).
 	CnRegionList *string `pulumi:"cnRegionList"`
-	// Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+	// Conditions that trigger the rule. See `conditions` below.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
 	Conditions []WafRuleCondition `pulumi:"conditions"`
 	// The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
 	Effect *string `pulumi:"effect"`
@@ -279,19 +307,23 @@ type wafRuleArgs struct {
 	PolicyId string `pulumi:"policyId"`
 	// The rules of rate limiting. If you set `ccStatus` to on, you must configure this parameter. See `rateLimit` below.
 	RateLimit *WafRuleRateLimit `pulumi:"rateLimit"`
-	// The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+	// The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
 	RegularRules []string `pulumi:"regularRules"`
-	// Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:["sqli", "xss", "codeExec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+	// Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`codeExec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
 	RegularTypes []string `pulumi:"regularTypes"`
 	// Filter by IP address.
 	RemoteAddrs []string `pulumi:"remoteAddrs"`
-	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+	//
+	// > **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
 	RuleName string `pulumi:"ruleName"`
 	// The types of the protection policies.
 	Scenes []string `pulumi:"scenes"`
-	// The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+	// The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
 	Status *string `pulumi:"status"`
-	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+	//
+	// > **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
 	WafGroupIds *string `pulumi:"wafGroupIds"`
 }
 
@@ -299,11 +331,15 @@ type wafRuleArgs struct {
 type WafRuleArgs struct {
 	// Specifies the action of the rule. Valid values: `block`, `monitor`, `js`, `deny`.
 	Action pulumi.StringPtrInput
-	// Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+	// Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl`.
 	CcStatus pulumi.StringPtrInput
 	// The blocked regions in the Chinese mainland, separated by commas (,).
 	CnRegionList pulumi.StringPtrInput
-	// Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+	// Conditions that trigger the rule. See `conditions` below.
+	//
+	// > **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
 	Conditions WafRuleConditionArrayInput
 	// The effective scope of the rate limiting blacklist. If you set ccStatus to on, you must configure this parameter. Valid values: `rule` (takes effect for the current rule) and `service` (takes effect globally).
 	Effect pulumi.StringPtrInput
@@ -313,19 +349,23 @@ type WafRuleArgs struct {
 	PolicyId pulumi.StringInput
 	// The rules of rate limiting. If you set `ccStatus` to on, you must configure this parameter. See `rateLimit` below.
 	RateLimit WafRuleRateLimitPtrInput
-	// The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+	// The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
 	RegularRules pulumi.StringArrayInput
-	// Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:["sqli", "xss", "codeExec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+	// Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`codeExec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
 	RegularTypes pulumi.StringArrayInput
 	// Filter by IP address.
 	RemoteAddrs pulumi.StringArrayInput
-	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+	// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+	//
+	// > **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
 	RuleName pulumi.StringInput
 	// The types of the protection policies.
 	Scenes pulumi.StringArrayInput
-	// The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+	// The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
 	Status pulumi.StringPtrInput
-	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+	// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+	//
+	// > **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
 	WafGroupIds pulumi.StringPtrInput
 }
 
@@ -421,7 +461,9 @@ func (o WafRuleOutput) Action() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringPtrOutput { return v.Action }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable rate limiting. Valid values: `on` and `off`. **NOTE:** This parameter is required when policy is of type `customAcl`.
+// Specifies whether to enable rate limiting. Valid values: `on` and `off`.
+//
+// > **NOTE:** This parameter is required when policy is of type `customAcl`.
 func (o WafRuleOutput) CcStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringOutput { return v.CcStatus }).(pulumi.StringOutput)
 }
@@ -431,12 +473,14 @@ func (o WafRuleOutput) CnRegionList() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringPtrOutput { return v.CnRegionList }).(pulumi.StringPtrOutput)
 }
 
-// Conditions that trigger the rule. See `conditions` below. **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
+// Conditions that trigger the rule. See `conditions` below.
+//
+// > **NOTE:** This parameter is required when policy is of type `customAcl` or `whitelist`.
 func (o WafRuleOutput) Conditions() WafRuleConditionArrayOutput {
 	return o.ApplyT(func(v *WafRule) WafRuleConditionArrayOutput { return v.Conditions }).(WafRuleConditionArrayOutput)
 }
 
-// The type of protection policy. The following scenarios are supported:-waf_group:Web basic protection-custom_acl: Custom protection policy-whitelist: whitelist
+// (String) The type of protection policy. The following scenarios are supported:-`wafGroup`:Web basic protection-`customAcl`: Custom protection policy-whitelist: whitelist
 func (o WafRuleOutput) DefenseScene() pulumi.StringOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringOutput { return v.DefenseScene }).(pulumi.StringOutput)
 }
@@ -446,7 +490,7 @@ func (o WafRuleOutput) Effect() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringPtrOutput { return v.Effect }).(pulumi.StringPtrOutput)
 }
 
-// Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
+// (String) Revised the time. The date format is based on ISO8601 notation and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.
 func (o WafRuleOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringOutput { return v.GmtModified }).(pulumi.StringOutput)
 }
@@ -466,12 +510,12 @@ func (o WafRuleOutput) RateLimit() WafRuleRateLimitPtrOutput {
 	return o.ApplyT(func(v *WafRule) WafRuleRateLimitPtrOutput { return v.RateLimit }).(WafRuleRateLimitPtrOutput)
 }
 
-// The regular expression.e, when wafGroup appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
+// The regular expression.e, when `wafGroup` appears in tags, this value can be filled in, and only one list of six digits in string format can appear with regultypes.
 func (o WafRuleOutput) RegularRules() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringArrayOutput { return v.RegularRules }).(pulumi.StringArrayOutput)
 }
 
-// Regular rule type, when wafGroup appears in tags, this value can be filled in, optional values:["sqli", "xss", "codeExec", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
+// Regular rule type, when `wafGroup` appears in tags, this value can be filled in, optional values:["sqli", "xss", "`codeExec`", "crlf", "lfileii", "rfileii", "webshell", "vvip", "other"]
 func (o WafRuleOutput) RegularTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringArrayOutput { return v.RegularTypes }).(pulumi.StringArrayOutput)
 }
@@ -481,7 +525,9 @@ func (o WafRuleOutput) RemoteAddrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringArrayOutput { return v.RemoteAddrs }).(pulumi.StringArrayOutput)
 }
 
-// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_). **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
+// The name of the protection rule. The name can be up to 64 characters in length and can contain letters, digits, and underscores (_).
+//
+// > **NOTE:** This parameter cannot be modified when policy is of type `regionBlock`.
 func (o WafRuleOutput) RuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringOutput { return v.RuleName }).(pulumi.StringOutput)
 }
@@ -491,12 +537,14 @@ func (o WafRuleOutput) Scenes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringArrayOutput { return v.Scenes }).(pulumi.StringArrayOutput)
 }
 
-// The status of the waf rule. Valid values: `on` and `off`. Default value: on.
+// The status of the waf rule. Valid values: `on` and `off`. Default value: `on`.
 func (o WafRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas. **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
+// The id of the waf rule group. The default value is "1012". Multiple rules are separated by commas.
+//
+// > **NOTE:** This parameter is valid only when policy is of type `wafGroup`.
 func (o WafRuleOutput) WafGroupIds() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.StringPtrOutput { return v.WafGroupIds }).(pulumi.StringPtrOutput)
 }

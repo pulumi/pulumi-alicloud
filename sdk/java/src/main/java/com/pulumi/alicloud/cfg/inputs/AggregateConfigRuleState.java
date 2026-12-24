@@ -50,14 +50,14 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+     * (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
      * 
      */
     @Import(name="configRuleId")
     private @Nullable Output<String> configRuleId;
 
     /**
-     * @return (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+     * @return (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
      * 
      */
     public Optional<Output<String>> configRuleId() {
@@ -68,6 +68,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
      * The trigger type of the rule. Valid values:
      * - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
      * - `ScheduledNotification`: The rule is periodically triggered.
+     * 
      * &gt; **NOTE:** Separate multiple trigger types with commas (,).
      * 
      */
@@ -78,6 +79,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
      * @return The trigger type of the rule. Valid values:
      * - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
      * - `ScheduledNotification`: The rule is periodically triggered.
+     * 
      * &gt; **NOTE:** Separate multiple trigger types with commas (,).
      * 
      */
@@ -116,14 +118,14 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+     * Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
      * 
      */
     @Import(name="excludeTagsScopes")
     private @Nullable Output<List<AggregateConfigRuleExcludeTagsScopeArgs>> excludeTagsScopes;
 
     /**
-     * @return The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+     * @return Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
      * 
      */
     public Optional<Output<List<AggregateConfigRuleExcludeTagsScopeArgs>>> excludeTagsScopes() {
@@ -131,14 +133,14 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The settings map of the input parameters for the rule.
+     * The input parameter names and values required by the selected rule template.
      * 
      */
     @Import(name="inputParameters")
     private @Nullable Output<Map<String,String>> inputParameters;
 
     /**
-     * @return The settings map of the input parameters for the rule.
+     * @return The input parameter names and values required by the selected rule template.
      * 
      */
     public Optional<Output<Map<String,String>>> inputParameters() {
@@ -191,14 +193,14 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+     * The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
      * 
      */
     @Import(name="resourceTypesScopes")
     private @Nullable Output<List<String>> resourceTypesScopes;
 
     /**
-     * @return Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+     * @return The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
      * 
      */
     public Optional<Output<List<String>>> resourceTypesScopes() {
@@ -236,14 +238,14 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+     * Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
      * 
      */
     @Import(name="sourceOwner")
     private @Nullable Output<String> sourceOwner;
 
     /**
-     * @return Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+     * @return Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
      * 
      */
     public Optional<Output<String>> sourceOwner() {
@@ -379,7 +381,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param configRuleId (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+         * @param configRuleId (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
          * 
          * @return builder
          * 
@@ -390,7 +392,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param configRuleId (Available since v1.141.0) The rule ID of Aggregate Config Rule.
+         * @param configRuleId (String, Available since v1.141.0) The rule ID of Aggregate Config Rule.
          * 
          * @return builder
          * 
@@ -403,6 +405,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
          * @param configRuleTriggerTypes The trigger type of the rule. Valid values:
          * - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
          * - `ScheduledNotification`: The rule is periodically triggered.
+         * 
          * &gt; **NOTE:** Separate multiple trigger types with commas (,).
          * 
          * @return builder
@@ -417,6 +420,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
          * @param configRuleTriggerTypes The trigger type of the rule. Valid values:
          * - `ConfigurationItemChangeNotification`: The rule is triggered by configuration changes.
          * - `ScheduledNotification`: The rule is periodically triggered.
+         * 
          * &gt; **NOTE:** Separate multiple trigger types with commas (,).
          * 
          * @return builder
@@ -469,7 +473,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param excludeTagsScopes The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+         * @param excludeTagsScopes Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
          * 
          * @return builder
          * 
@@ -480,7 +484,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param excludeTagsScopes The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+         * @param excludeTagsScopes Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
          * 
          * @return builder
          * 
@@ -490,7 +494,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param excludeTagsScopes The rule monitors excluded tags, only applies to rules created based on managed rules. See `excludeTagsScope` below for details.
+         * @param excludeTagsScopes Tag key-value pairs used to exclude resources from evaluation. Applies only to managed rules. See `excludeTagsScope` below for details.
          * 
          * @return builder
          * 
@@ -500,7 +504,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param inputParameters The settings map of the input parameters for the rule.
+         * @param inputParameters The input parameter names and values required by the selected rule template.
          * 
          * @return builder
          * 
@@ -511,7 +515,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param inputParameters The settings map of the input parameters for the rule.
+         * @param inputParameters The input parameter names and values required by the selected rule template.
          * 
          * @return builder
          * 
@@ -584,7 +588,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param resourceTypesScopes Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+         * @param resourceTypesScopes The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
          * 
          * @return builder
          * 
@@ -595,7 +599,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param resourceTypesScopes Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+         * @param resourceTypesScopes The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
          * 
          * @return builder
          * 
@@ -605,7 +609,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param resourceTypesScopes Resource types to be evaluated. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
+         * @param resourceTypesScopes The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. [Alibaba Cloud services that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
          * 
          * @return builder
          * 
@@ -657,7 +661,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param sourceOwner Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+         * @param sourceOwner Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
          * 
          * @return builder
          * 
@@ -668,7 +672,7 @@ public final class AggregateConfigRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param sourceOwner Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `CUSTOM_FC`: The rule is a custom rule and you own the rule. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
+         * @param sourceOwner Specifies whether you or Alibaba Cloud owns and manages the rule. Valid values: `ALIYUN`, `CUSTOM_FC`. `ALIYUN`: The rule is a managed rule and Alibaba Cloud owns the rule.
          * 
          * @return builder
          * 

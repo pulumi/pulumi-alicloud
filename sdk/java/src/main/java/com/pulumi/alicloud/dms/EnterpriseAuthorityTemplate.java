@@ -81,14 +81,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dms/enterpriseAuthorityTemplate:EnterpriseAuthorityTemplate")
 public class EnterpriseAuthorityTemplate extends com.pulumi.resources.CustomResource {
     /**
-     * Permission template ID.
+     * (Int) Permission template ID.
      * 
      */
     @Export(name="authorityTemplateId", refs={Integer.class}, tree="[0]")
     private Output<Integer> authorityTemplateId;
 
     /**
-     * @return Permission template ID.
+     * @return (Int) Permission template ID.
      * 
      */
     public Output<Integer> authorityTemplateId() {
@@ -109,14 +109,14 @@ public class EnterpriseAuthorityTemplate extends com.pulumi.resources.CustomReso
         return this.authorityTemplateName;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {

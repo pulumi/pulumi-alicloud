@@ -34,7 +34,9 @@ class ClientCertificateArgs:
         :param pulumi.Input[_builtins.str] csr: Certificate signing request content.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type.
+        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type. Required when `csr` is not provided. Supported values:
+               - `RSA`: RSA algorithm.
+               - `ECC`: ECC algorithm.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] status: The certificate status. Valid values: `revoked`, `active`.
@@ -92,7 +94,9 @@ class ClientCertificateArgs:
     @pulumi.getter(name="pkeyType")
     def pkey_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private key algorithm type.
+        The private key algorithm type. Required when `csr` is not provided. Supported values:
+        - `RSA`: RSA algorithm.
+        - `ECC`: ECC algorithm.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
@@ -128,12 +132,14 @@ class _ClientCertificateState:
         """
         Input properties used for looking up and filtering ClientCertificate resources.
 
-        :param pulumi.Input[_builtins.str] client_cert_id: ClientCertificate Id
-        :param pulumi.Input[_builtins.str] create_time: The time when the certificate was created.
+        :param pulumi.Input[_builtins.str] client_cert_id: (String) ClientCertificate Id
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the certificate was created.
         :param pulumi.Input[_builtins.str] csr: Certificate signing request content.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type.
+        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type. Required when `csr` is not provided. Supported values:
+               - `RSA`: RSA algorithm.
+               - `ECC`: ECC algorithm.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] site_id: Site Id
@@ -161,7 +167,7 @@ class _ClientCertificateState:
     @pulumi.getter(name="clientCertId")
     def client_cert_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ClientCertificate Id
+        (String) ClientCertificate Id
         """
         return pulumi.get(self, "client_cert_id")
 
@@ -173,7 +179,7 @@ class _ClientCertificateState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the certificate was created.
+        (String) The time when the certificate was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -199,7 +205,9 @@ class _ClientCertificateState:
     @pulumi.getter(name="pkeyType")
     def pkey_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private key algorithm type.
+        The private key algorithm type. Required when `csr` is not provided. Supported values:
+        - `RSA`: RSA algorithm.
+        - `ECC`: ECC algorithm.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """
@@ -299,7 +307,9 @@ class ClientCertificate(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] csr: Certificate signing request content.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type.
+        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type. Required when `csr` is not provided. Supported values:
+               - `RSA`: RSA algorithm.
+               - `ECC`: ECC algorithm.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] site_id: Site Id
@@ -412,12 +422,14 @@ class ClientCertificate(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] client_cert_id: ClientCertificate Id
-        :param pulumi.Input[_builtins.str] create_time: The time when the certificate was created.
+        :param pulumi.Input[_builtins.str] client_cert_id: (String) ClientCertificate Id
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the certificate was created.
         :param pulumi.Input[_builtins.str] csr: Certificate signing request content.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type.
+        :param pulumi.Input[_builtins.str] pkey_type: The private key algorithm type. Required when `csr` is not provided. Supported values:
+               - `RSA`: RSA algorithm.
+               - `ECC`: ECC algorithm.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] site_id: Site Id
@@ -463,7 +475,7 @@ class ClientCertificate(pulumi.CustomResource):
     @pulumi.getter(name="clientCertId")
     def client_cert_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ClientCertificate Id
+        (String) ClientCertificate Id
         """
         return pulumi.get(self, "client_cert_id")
 
@@ -471,7 +483,7 @@ class ClientCertificate(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the certificate was created.
+        (String) The time when the certificate was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -489,7 +501,9 @@ class ClientCertificate(pulumi.CustomResource):
     @pulumi.getter(name="pkeyType")
     def pkey_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The private key algorithm type.
+        The private key algorithm type. Required when `csr` is not provided. Supported values:
+        - `RSA`: RSA algorithm.
+        - `ECC`: ECC algorithm.
 
         > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         """

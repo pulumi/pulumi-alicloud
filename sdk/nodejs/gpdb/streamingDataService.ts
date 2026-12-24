@@ -106,7 +106,7 @@ export class StreamingDataService extends pulumi.CustomResource {
     }
 
     /**
-     * Create time
+     * (String) Create time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -118,7 +118,7 @@ export class StreamingDataService extends pulumi.CustomResource {
      */
     declare public readonly serviceDescription: pulumi.Output<string | undefined>;
     /**
-     * Service ID
+     * (String) Service ID
      */
     declare public /*out*/ readonly serviceId: pulumi.Output<string>;
     /**
@@ -126,11 +126,11 @@ export class StreamingDataService extends pulumi.CustomResource {
      */
     declare public readonly serviceName: pulumi.Output<string>;
     /**
-     * Resource Specifications
+     * The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      */
     declare public readonly serviceSpec: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -183,7 +183,7 @@ export class StreamingDataService extends pulumi.CustomResource {
  */
 export interface StreamingDataServiceState {
     /**
-     * Create time
+     * (String) Create time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -195,7 +195,7 @@ export interface StreamingDataServiceState {
      */
     serviceDescription?: pulumi.Input<string | undefined>;
     /**
-     * Service ID
+     * (String) Service ID
      */
     serviceId?: pulumi.Input<string | undefined>;
     /**
@@ -203,11 +203,11 @@ export interface StreamingDataServiceState {
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
-     * Resource Specifications
+     * The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      */
     serviceSpec?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -229,7 +229,7 @@ export interface StreamingDataServiceArgs {
      */
     serviceName: pulumi.Input<string>;
     /**
-     * Resource Specifications
+     * The resource specification in CU (compute units). Valid values are `2`, `4`, `8` and `16`.
      */
     serviceSpec: pulumi.Input<string>;
 }

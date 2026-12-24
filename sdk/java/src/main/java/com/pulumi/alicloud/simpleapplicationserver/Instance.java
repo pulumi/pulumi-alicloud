@@ -23,6 +23,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.135.0.
  * 
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -110,14 +112,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+     * The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> autoRenewPeriod;
 
     /**
-     * @return The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
+     * @return The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+     * 
+     * &gt; **NOTE:** The attribute `autoRenew` is valid when the attribute is `true`.
      * 
      */
     public Output<Optional<Integer>> autoRenewPeriod() {
@@ -224,12 +230,16 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
      * 
+     * &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
+     * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
      * @return The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+     * 
+     * &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `status` does not initiate an upgrade; change `planId` to upgrade the instance plan.
      * 
      */
     public Output<String> status() {

@@ -80,14 +80,14 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+     * The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
      * 
      */
     @Import(name="logConfig")
     private @Nullable Output<GatewayLogConfigArgs> logConfig;
 
     /**
-     * @return The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+     * @return The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
      * 
      */
     public Optional<Output<GatewayLogConfigArgs>> logConfig() {
@@ -111,8 +111,8 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Payment type. Valid values:
-     * - PayAsYouGo: Pay-as-you-go.
-     * - Subscription: Subscription.
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription.
      * 
      */
     @Import(name="paymentType", required=true)
@@ -120,8 +120,8 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Payment type. Valid values:
-     * - PayAsYouGo: Pay-as-you-go.
-     * - Subscription: Subscription.
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription.
      * 
      */
     public Output<String> paymentType() {
@@ -144,16 +144,48 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Gateway specification:
-     * - apigw.small.x1: Small specification.
+     * Gateway specification. Supported values:
+     * - `apigw.small.x1`: Small specification.
+     * - `apigw.small.x2`: Small specification 2.
+     * - `apigw.small.x4`: Small specification 4.
+     * - `apigw.medium.x1`: Medium specification.
+     * - `apigw.medium.x2`: Medium specification 2.
+     * - `apigw.medium.x3`: Medium specification 3.
+     * - `apigw.large.x1`: Large specification.
+     * - `apigw.large.x2`: Large specification 2.
+     * - `apigw.large.x3`: Large specification 3.
+     * - `apigw.large.x4`: Large specification 4.
+     * - `apigw.dev.x1`: Developer specification.
+     * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+     * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+     * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+     * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+     * 
+     * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
      * 
      */
     @Import(name="spec")
     private @Nullable Output<String> spec;
 
     /**
-     * @return Gateway specification:
-     * - apigw.small.x1: Small specification.
+     * @return Gateway specification. Supported values:
+     * - `apigw.small.x1`: Small specification.
+     * - `apigw.small.x2`: Small specification 2.
+     * - `apigw.small.x4`: Small specification 4.
+     * - `apigw.medium.x1`: Medium specification.
+     * - `apigw.medium.x2`: Medium specification 2.
+     * - `apigw.medium.x3`: Medium specification 3.
+     * - `apigw.large.x1`: Large specification.
+     * - `apigw.large.x2`: Large specification 2.
+     * - `apigw.large.x3`: Large specification 3.
+     * - `apigw.large.x4`: Large specification 4.
+     * - `apigw.dev.x1`: Developer specification.
+     * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+     * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+     * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+     * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+     * 
+     * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
      * 
      */
     public Optional<Output<String>> spec() {
@@ -206,14 +238,14 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+     * The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     @Import(name="zoneConfig", required=true)
     private Output<GatewayZoneConfigArgs> zoneConfig;
 
     /**
-     * @return The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+     * @return The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
      * 
      */
     public Output<GatewayZoneConfigArgs> zoneConfig() {
@@ -345,7 +377,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
          * 
          * @return builder
          * 
@@ -356,7 +388,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param logConfig The log configuration for the gateway instance. See `logConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
          * 
          * @return builder
          * 
@@ -388,8 +420,8 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType Payment type. Valid values:
-         * - PayAsYouGo: Pay-as-you-go.
-         * - Subscription: Subscription.
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription.
          * 
          * @return builder
          * 
@@ -401,8 +433,8 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType Payment type. Valid values:
-         * - PayAsYouGo: Pay-as-you-go.
-         * - Subscription: Subscription.
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription.
          * 
          * @return builder
          * 
@@ -433,8 +465,24 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Gateway specification:
-         * - apigw.small.x1: Small specification.
+         * @param spec Gateway specification. Supported values:
+         * - `apigw.small.x1`: Small specification.
+         * - `apigw.small.x2`: Small specification 2.
+         * - `apigw.small.x4`: Small specification 4.
+         * - `apigw.medium.x1`: Medium specification.
+         * - `apigw.medium.x2`: Medium specification 2.
+         * - `apigw.medium.x3`: Medium specification 3.
+         * - `apigw.large.x1`: Large specification.
+         * - `apigw.large.x2`: Large specification 2.
+         * - `apigw.large.x3`: Large specification 3.
+         * - `apigw.large.x4`: Large specification 4.
+         * - `apigw.dev.x1`: Developer specification.
+         * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+         * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+         * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+         * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+         * 
+         * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
          * 
          * @return builder
          * 
@@ -445,8 +493,24 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spec Gateway specification:
-         * - apigw.small.x1: Small specification.
+         * @param spec Gateway specification. Supported values:
+         * - `apigw.small.x1`: Small specification.
+         * - `apigw.small.x2`: Small specification 2.
+         * - `apigw.small.x4`: Small specification 4.
+         * - `apigw.medium.x1`: Medium specification.
+         * - `apigw.medium.x2`: Medium specification 2.
+         * - `apigw.medium.x3`: Medium specification 3.
+         * - `apigw.large.x1`: Large specification.
+         * - `apigw.large.x2`: Large specification 2.
+         * - `apigw.large.x3`: Large specification 3.
+         * - `apigw.large.x4`: Large specification 4.
+         * - `apigw.dev.x1`: Developer specification.
+         * - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+         * - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+         * - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+         * - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+         * 
+         * &gt; **NOTE:** `spec` is required when `gatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `gatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
          * 
          * @return builder
          * 
@@ -519,7 +583,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * 
          * @return builder
          * 
@@ -530,7 +594,7 @@ public final class GatewayArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation.**
+         * @param zoneConfig The availability zone selection option for the gateway. See `zoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
          * 
          * @return builder
          * 

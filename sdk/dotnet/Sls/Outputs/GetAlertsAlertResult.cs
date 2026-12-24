@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetAlertsAlertResult
     {
         /// <summary>
-        /// Alert rule ID, unique under Project
+        /// (String) Alert rule ID, unique under Project
         /// </summary>
         public readonly string AlertName;
         /// <summary>
         /// Detailed configuration of alarm monitoring rules
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationResult Configuration;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationResult> Configurations;
         /// <summary>
-        /// Compatible fields, set to empty strings.
+        /// (String) Compatible fields, set to empty strings.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Display name of the alarm rule
+        /// (String) Display name of the alarm rule
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
         /// Check the frequency-dependent configuration
         /// </summary>
-        public readonly Outputs.GetAlertsAlertScheduleResult Schedule;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertScheduleResult> Schedules;
 
         [OutputConstructor]
         private GetAlertsAlertResult(
             string alertName,
 
-            Outputs.GetAlertsAlertConfigurationResult configuration,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationResult> configurations,
 
             string description,
 
@@ -50,14 +50,14 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             string id,
 
-            Outputs.GetAlertsAlertScheduleResult schedule)
+            ImmutableArray<Outputs.GetAlertsAlertScheduleResult> schedules)
         {
             AlertName = alertName;
-            Configuration = configuration;
+            Configurations = configurations;
             Description = description;
             DisplayName = displayName;
             Id = id;
-            Schedule = schedule;
+            Schedules = schedules;
         }
     }
 }

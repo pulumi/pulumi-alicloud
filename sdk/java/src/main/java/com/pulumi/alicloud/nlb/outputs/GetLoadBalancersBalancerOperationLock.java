@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetLoadBalancersBalancerOperationLock {
     /**
-     * @return The reason why the NLB instance is locked.
+     * @return (String) The reason why the NLB instance is locked.
      * 
      */
     private String lockReason;
     /**
-     * @return The type of lock.
+     * @return (String) The type of lock.
      * 
      */
     private String lockType;
 
     private GetLoadBalancersBalancerOperationLock() {}
     /**
-     * @return The reason why the NLB instance is locked.
+     * @return (String) The reason why the NLB instance is locked.
      * 
      */
     public String lockReason() {
         return this.lockReason;
     }
     /**
-     * @return The type of lock.
+     * @return (String) The type of lock.
      * 
      */
     public String lockType() {

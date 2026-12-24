@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public partial class BaselineStrategy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the baseline check policy.
+        /// (String) The ID of the baseline check policy.
         /// </summary>
         [Output("baselineStrategyId")]
         public Output<string> BaselineStrategyId { get; private set; } = null!;
@@ -69,8 +69,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The type of policy. Value:
-        /// * **common**: standard policy
-        /// * **custom**: custom policy
         /// </summary>
         [Output("customType")]
         public Output<string> CustomType { get; private set; } = null!;
@@ -111,8 +109,7 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The method of adding assets that take effect from the policy. Value:
-        /// * **groupId**: Added by asset group.
-        /// * **uuid**: Add by single asset.
+        /// * `groupId`: Added by asset group.
         /// </summary>
         [Output("targetType")]
         public Output<string> TargetType { get; private set; } = null!;
@@ -171,8 +168,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The type of policy. Value:
-        /// * **common**: standard policy
-        /// * **custom**: custom policy
         /// </summary>
         [Input("customType", required: true)]
         public Input<string> CustomType { get; set; } = null!;
@@ -213,8 +208,7 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The method of adding assets that take effect from the policy. Value:
-        /// * **groupId**: Added by asset group.
-        /// * **uuid**: Add by single asset.
+        /// * `groupId`: Added by asset group.
         /// </summary>
         [Input("targetType", required: true)]
         public Input<string> TargetType { get; set; } = null!;
@@ -228,7 +222,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class BaselineStrategyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the baseline check policy.
+        /// (String) The ID of the baseline check policy.
         /// </summary>
         [Input("baselineStrategyId")]
         public Input<string>? BaselineStrategyId { get; set; }
@@ -241,8 +235,6 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The type of policy. Value:
-        /// * **common**: standard policy
-        /// * **custom**: custom policy
         /// </summary>
         [Input("customType")]
         public Input<string>? CustomType { get; set; }
@@ -283,8 +275,7 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// The method of adding assets that take effect from the policy. Value:
-        /// * **groupId**: Added by asset group.
-        /// * **uuid**: Add by single asset.
+        /// * `groupId`: Added by asset group.
         /// </summary>
         [Input("targetType")]
         public Input<string>? TargetType { get; set; }

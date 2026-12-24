@@ -18,9 +18,17 @@ public final class GetEnterpriseProxyAccessesArgs extends com.pulumi.resources.I
 
     public static final GetEnterpriseProxyAccessesArgs Empty = new GetEnterpriseProxyAccessesArgs();
 
+    /**
+     * Whether to retrieve the access details.
+     * 
+     */
     @Import(name="enableDetails")
     private @Nullable Output<Boolean> enableDetails;
 
+    /**
+     * @return Whether to retrieve the access details.
+     * 
+     */
     public Optional<Output<Boolean>> enableDetails() {
         return Optional.ofNullable(this.enableDetails);
     }
@@ -97,11 +105,23 @@ public final class GetEnterpriseProxyAccessesArgs extends com.pulumi.resources.I
             $ = new GetEnterpriseProxyAccessesArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param enableDetails Whether to retrieve the access details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enableDetails(@Nullable Output<Boolean> enableDetails) {
             $.enableDetails = enableDetails;
             return this;
         }
 
+        /**
+         * @param enableDetails Whether to retrieve the access details.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enableDetails(Boolean enableDetails) {
             return enableDetails(Output.of(enableDetails));
         }

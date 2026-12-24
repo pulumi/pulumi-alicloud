@@ -61,6 +61,7 @@ import * as utilities from "../utilities";
  *     sourceInstanceIdsReverseMatch: false,
  *     destinationInstanceIds: [exampleShInstanceAttachment.childInstanceId],
  *     destinationInstanceIdsReverseMatch: false,
+ *     destinationRegionIds: [destinationRegion],
  *     sourceRouteTableIds: [exampleHz.routeTableId],
  *     destinationRouteTableIds: [exampleSh.routeTableId],
  *     sourceChildInstanceTypes: ["VPC"],
@@ -129,7 +130,7 @@ export class RouteMap extends pulumi.CustomResource {
     }
 
     /**
-     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
      */
     declare public readonly asPathMatchMode: pulumi.Output<string | undefined>;
     /**
@@ -141,15 +142,15 @@ export class RouteMap extends pulumi.CustomResource {
      */
     declare public readonly cenRegionId: pulumi.Output<string>;
     /**
-     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
      */
     declare public readonly cidrMatchMode: pulumi.Output<string | undefined>;
     /**
-     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
      */
     declare public readonly communityMatchMode: pulumi.Output<string | undefined>;
     /**
-     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
      */
     declare public readonly communityOperateMode: pulumi.Output<string | undefined>;
     /**
@@ -157,7 +158,7 @@ export class RouteMap extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+     * A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
      */
     declare public readonly destinationChildInstanceTypes: pulumi.Output<string[] | undefined>;
     /**
@@ -169,15 +170,19 @@ export class RouteMap extends pulumi.CustomResource {
      */
     declare public readonly destinationInstanceIds: pulumi.Output<string[] | undefined>;
     /**
-     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      */
     declare public readonly destinationInstanceIdsReverseMatch: pulumi.Output<boolean | undefined>;
+    /**
+     * A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+     */
+    declare public readonly destinationRegionIds: pulumi.Output<string[] | undefined>;
     /**
      * A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
      */
     declare public readonly destinationRouteTableIds: pulumi.Output<string[] | undefined>;
     /**
-     * The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+     * The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
      */
     declare public readonly mapResult: pulumi.Output<string>;
     /**
@@ -209,15 +214,15 @@ export class RouteMap extends pulumi.CustomResource {
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
-     * ID of the RouteMap. It is available in 1.161.0+.
+     * (String) ID of the RouteMap. It is available in 1.161.0+.
      */
     declare public /*out*/ readonly routeMapId: pulumi.Output<string>;
     /**
-     * A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+     * A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
      */
     declare public readonly routeTypes: pulumi.Output<string[] | undefined>;
     /**
-     * A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+     * A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
      */
     declare public readonly sourceChildInstanceTypes: pulumi.Output<string[] | undefined>;
     /**
@@ -225,7 +230,7 @@ export class RouteMap extends pulumi.CustomResource {
      */
     declare public readonly sourceInstanceIds: pulumi.Output<string[] | undefined>;
     /**
-     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      */
     declare public readonly sourceInstanceIdsReverseMatch: pulumi.Output<boolean | undefined>;
     /**
@@ -237,7 +242,7 @@ export class RouteMap extends pulumi.CustomResource {
      */
     declare public readonly sourceRouteTableIds: pulumi.Output<string[] | undefined>;
     /**
-     * (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+     * (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -245,7 +250,7 @@ export class RouteMap extends pulumi.CustomResource {
      */
     declare public readonly transitRouterRouteTableId: pulumi.Output<string>;
     /**
-     * The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+     * The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
      */
     declare public readonly transmitDirection: pulumi.Output<string>;
 
@@ -273,6 +278,7 @@ export class RouteMap extends pulumi.CustomResource {
             resourceInputs["destinationCidrBlocks"] = state?.destinationCidrBlocks;
             resourceInputs["destinationInstanceIds"] = state?.destinationInstanceIds;
             resourceInputs["destinationInstanceIdsReverseMatch"] = state?.destinationInstanceIdsReverseMatch;
+            resourceInputs["destinationRegionIds"] = state?.destinationRegionIds;
             resourceInputs["destinationRouteTableIds"] = state?.destinationRouteTableIds;
             resourceInputs["mapResult"] = state?.mapResult;
             resourceInputs["matchAsns"] = state?.matchAsns;
@@ -320,6 +326,7 @@ export class RouteMap extends pulumi.CustomResource {
             resourceInputs["destinationCidrBlocks"] = args?.destinationCidrBlocks;
             resourceInputs["destinationInstanceIds"] = args?.destinationInstanceIds;
             resourceInputs["destinationInstanceIdsReverseMatch"] = args?.destinationInstanceIdsReverseMatch;
+            resourceInputs["destinationRegionIds"] = args?.destinationRegionIds;
             resourceInputs["destinationRouteTableIds"] = args?.destinationRouteTableIds;
             resourceInputs["mapResult"] = args?.mapResult;
             resourceInputs["matchAsns"] = args?.matchAsns;
@@ -350,7 +357,7 @@ export class RouteMap extends pulumi.CustomResource {
  */
 export interface RouteMapState {
     /**
-     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
      */
     asPathMatchMode?: pulumi.Input<string | undefined>;
     /**
@@ -362,15 +369,15 @@ export interface RouteMapState {
      */
     cenRegionId?: pulumi.Input<string | undefined>;
     /**
-     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
      */
     cidrMatchMode?: pulumi.Input<string | undefined>;
     /**
-     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
      */
     communityMatchMode?: pulumi.Input<string | undefined>;
     /**
-     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
      */
     communityOperateMode?: pulumi.Input<string | undefined>;
     /**
@@ -378,7 +385,7 @@ export interface RouteMapState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+     * A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
      */
     destinationChildInstanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -390,15 +397,19 @@ export interface RouteMapState {
      */
     destinationInstanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      */
     destinationInstanceIdsReverseMatch?: pulumi.Input<boolean | undefined>;
+    /**
+     * A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+     */
+    destinationRegionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
      */
     destinationRouteTableIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+     * The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
      */
     mapResult?: pulumi.Input<string | undefined>;
     /**
@@ -430,15 +441,15 @@ export interface RouteMapState {
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * ID of the RouteMap. It is available in 1.161.0+.
+     * (String) ID of the RouteMap. It is available in 1.161.0+.
      */
     routeMapId?: pulumi.Input<string | undefined>;
     /**
-     * A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+     * A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
      */
     routeTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+     * A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
      */
     sourceChildInstanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -446,7 +457,7 @@ export interface RouteMapState {
      */
     sourceInstanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      */
     sourceInstanceIdsReverseMatch?: pulumi.Input<boolean | undefined>;
     /**
@@ -458,7 +469,7 @@ export interface RouteMapState {
      */
     sourceRouteTableIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Computed) The status of route map. Valid values: ["Creating", "Active", "Deleting"].
+     * (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -466,7 +477,7 @@ export interface RouteMapState {
      */
     transitRouterRouteTableId?: pulumi.Input<string | undefined>;
     /**
-     * The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+     * The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
      */
     transmitDirection?: pulumi.Input<string | undefined>;
 }
@@ -476,7 +487,7 @@ export interface RouteMapState {
  */
 export interface RouteMapArgs {
     /**
-     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
      */
     asPathMatchMode?: pulumi.Input<string | undefined>;
     /**
@@ -488,15 +499,15 @@ export interface RouteMapArgs {
      */
     cenRegionId: pulumi.Input<string>;
     /**
-     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
      */
     cidrMatchMode?: pulumi.Input<string | undefined>;
     /**
-     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: ["Include", "Complete"].
+     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
      */
     communityMatchMode?: pulumi.Input<string | undefined>;
     /**
-     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: ["Additive", "Replace"].
+     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
      */
     communityOperateMode?: pulumi.Input<string | undefined>;
     /**
@@ -504,7 +515,7 @@ export interface RouteMapArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * A match statement that indicates the list of destination instance types. Valid values: ["VPC", "VBR", "CCN", "VPN"].
+     * A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
      */
     destinationChildInstanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -516,15 +527,19 @@ export interface RouteMapArgs {
      */
     destinationInstanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      */
     destinationInstanceIdsReverseMatch?: pulumi.Input<boolean | undefined>;
+    /**
+     * A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+     */
+    destinationRegionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
      */
     destinationRouteTableIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The action that is performed to a route if the route matches all the match conditions. Valid values: ["Permit", "Deny"].
+     * The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
      */
     mapResult: pulumi.Input<string>;
     /**
@@ -556,11 +571,11 @@ export interface RouteMapArgs {
      */
     priority: pulumi.Input<number>;
     /**
-     * A match statement that indicates the list of route types. Valid values: ["System", "Custom", "BGP"].
+     * A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
      */
     routeTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A match statement that indicates the list of source instance types. Valid values: ["VPC", "VBR", "CCN"].
+     * A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
      */
     sourceChildInstanceTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -568,7 +583,7 @@ export interface RouteMapArgs {
      */
     sourceInstanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: ["false", "true"]. Default to "false".
+     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      */
     sourceInstanceIdsReverseMatch?: pulumi.Input<boolean | undefined>;
     /**
@@ -584,7 +599,7 @@ export interface RouteMapArgs {
      */
     transitRouterRouteTableId?: pulumi.Input<string | undefined>;
     /**
-     * The direction in which the route map is applied. Valid values: ["RegionIn", "RegionOut"].
+     * The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
      */
     transmitDirection: pulumi.Input<string>;
 }

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
     public sealed class GetPoliciesPolicyResult
     {
         /// <summary>
-        /// The number of times the policy is referenced.
+        /// (Int) The number of times the policy is referenced.
         /// </summary>
         public readonly int AttachmentCount;
         /// <summary>
-        /// The default version of the policy.
+        /// (String) The default version of the policy.
         /// </summary>
         public readonly string DefaultVersion;
         /// <summary>
-        /// The description of the policy.
+        /// (String) The description of the policy.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the policy.
+        /// (String) The ID of the policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the policy.
+        /// (String) The name of the policy.
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
         /// </summary>
         public readonly string PolicyType;
         /// <summary>
-        /// The time when the policy was updated.
+        /// (String) The time when the policy was updated.
         /// </summary>
         public readonly string UpdateDate;
 

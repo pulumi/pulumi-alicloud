@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0.
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0.
         /// 
         /// ## Example Usage
         /// 
@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.ResourceManager
         /// <summary>
         /// This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:**  Available in 1.86.0+.
+        /// &gt; **NOTE:** Available since v1.86.0.
         /// 
         /// ## Example Usage
         /// 
@@ -189,17 +189,17 @@ namespace Pulumi.AliCloud.ResourceManager
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of role IDs.
+        /// (List) A list of role IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of role names.
+        /// (List) A list of role names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of roles. Each element contains the following attributes:
+        /// A list of roles.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRolesRoleResult> Roles;
 

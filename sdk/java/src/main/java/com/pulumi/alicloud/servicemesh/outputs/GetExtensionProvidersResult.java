@@ -22,23 +22,23 @@ public final class GetExtensionProvidersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Extension Provider names.
+     * @return (List) A list of Extension Provider names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Service Mesh Extension Providers. Each element contains the following attributes:
+     * @return A list of Service Mesh Extension Providers.
      * 
      */
     private List<GetExtensionProvidersProvider> providers;
     /**
-     * @return The ID of the Service Mesh.
+     * @return (String) The ID of the Service Mesh.
      * 
      */
     private String serviceMeshId;
     /**
-     * @return The type of the Service Mesh Extension Provider.
+     * @return (String) The type of the Service Mesh Extension Provider.
      * 
      */
     private String type;
@@ -58,7 +58,7 @@ public final class GetExtensionProvidersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Extension Provider names.
+     * @return (List) A list of Extension Provider names.
      * 
      */
     public List<String> names() {
@@ -68,21 +68,21 @@ public final class GetExtensionProvidersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Service Mesh Extension Providers. Each element contains the following attributes:
+     * @return A list of Service Mesh Extension Providers.
      * 
      */
     public List<GetExtensionProvidersProvider> providers() {
         return this.providers;
     }
     /**
-     * @return The ID of the Service Mesh.
+     * @return (String) The ID of the Service Mesh.
      * 
      */
     public String serviceMeshId() {
         return this.serviceMeshId;
     }
     /**
-     * @return The type of the Service Mesh Extension Provider.
+     * @return (String) The type of the Service Mesh Extension Provider.
      * 
      */
     public String type() {

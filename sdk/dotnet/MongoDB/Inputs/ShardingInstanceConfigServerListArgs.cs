@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
     public sealed class ShardingInstanceConfigServerListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection address of the Config Server node.
+        /// (String) The connection address of the Config Server node.
         /// </summary>
         [Input("connectString")]
         public Input<string>? ConnectString { get; set; }
 
         /// <summary>
-        /// The max connections of the Config Server node.
+        /// (Int) The max connections of the Config Server node.
         /// </summary>
         [Input("maxConnections")]
         public Input<int>? MaxConnections { get; set; }
 
         /// <summary>
-        /// The maximum IOPS of the Config Server node.
+        /// (Int) The maximum IOPS of the Config Server node.
         /// </summary>
         [Input("maxIops")]
         public Input<int>? MaxIops { get; set; }
@@ -37,13 +37,13 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
         public Input<string>? NodeClass { get; set; }
 
         /// <summary>
-        /// The description of the Config Server node.
+        /// (String) The description of the Config Server node.
         /// </summary>
         [Input("nodeDescription")]
         public Input<string>? NodeDescription { get; set; }
 
         /// <summary>
-        /// The ID of the Config Server node.
+        /// (String) The ID of the Config Server node.
         /// </summary>
         [Input("nodeId")]
         public Input<string>? NodeId { get; set; }
@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
         public Input<int>? NodeStorage { get; set; }
 
         /// <summary>
-        /// The connection port of the Config Server node.
+        /// (Int) The connection port of the Config Server node.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }

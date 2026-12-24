@@ -8,7 +8,9 @@ import com.pulumi.alicloud.cms.inputs.AlertRuleV2ArmsIntegrationConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2ConditionConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2DatasourceConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2NotifyConfigArgs;
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2ObserveResourceConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2QueryConfigArgs;
+import com.pulumi.alicloud.cms.inputs.AlertRuleV2RcaConfigArgs;
 import com.pulumi.alicloud.cms.inputs.AlertRuleV2ScheduleConfigArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
@@ -40,14 +42,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      * 
      */
     @Import(name="alertRuleV2Id")
     private @Nullable Output<String> alertRuleV2Id;
 
     /**
-     * @return The unique identifier of the alert rule, mapped to a UUID (system-generated).
+     * @return (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
      * 
      */
     public Optional<Output<String>> alertRuleV2Id() {
@@ -100,14 +102,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The alert content template.
+     * The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      * 
      */
     @Import(name="contentTemplate")
     private @Nullable Output<String> contentTemplate;
 
     /**
-     * @return The alert content template.
+     * @return The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
      * 
      */
     public Optional<Output<String>> contentTemplate() {
@@ -115,14 +117,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creation time (read-only), in ISO 8601 format.
+     * (String) Creation time (read-only), in ISO 8601 format.
      * 
      */
     @Import(name="createdAt")
     private @Nullable Output<String> createdAt;
 
     /**
-     * @return Creation time (read-only), in ISO 8601 format.
+     * @return (String) Creation time (read-only), in ISO 8601 format.
      * 
      */
     public Optional<Output<String>> createdAt() {
@@ -145,14 +147,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Data source type (read-only, derived).
+     * (String) Data source type (read-only, derived).
      * 
      */
     @Import(name="datasourceType")
     private @Nullable Output<String> datasourceType;
 
     /**
-     * @return Data source type (read-only, derived).
+     * @return (String) Data source type (read-only, derived).
      * 
      */
     public Optional<Output<String>> datasourceType() {
@@ -220,14 +222,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Notification policy ID (read-only, derived).
+     * (String) Notification policy ID (read-only, derived).
      * 
      */
     @Import(name="notifyStrategyId")
     private @Nullable Output<String> notifyStrategyId;
 
     /**
-     * @return Notification policy ID (read-only, derived).
+     * @return (String) Notification policy ID (read-only, derived).
      * 
      */
     public Optional<Output<String>> notifyStrategyId() {
@@ -235,14 +237,29 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * Observable resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    @Import(name="observeResourceConfig")
+    private @Nullable Output<AlertRuleV2ObserveResourceConfigArgs> observeResourceConfig;
+
+    /**
+     * @return Observable resource configuration. See `observeResourceConfig` below.
+     * 
+     */
+    public Optional<Output<AlertRuleV2ObserveResourceConfigArgs>> observeResourceConfig() {
+        return Optional.ofNullable(this.observeResourceConfig);
+    }
+
+    /**
+     * (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      * 
      */
     @Import(name="observeResourceGlobalScope")
     private @Nullable Output<Boolean> observeResourceGlobalScope;
 
     /**
-     * @return Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+     * @return (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
      * 
      */
     public Optional<Output<Boolean>> observeResourceGlobalScope() {
@@ -250,14 +267,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Observable resource type (read-only, derived).
+     * (String) Observable resource type (read-only, derived).
      * 
      */
     @Import(name="observeResourceType")
     private @Nullable Output<String> observeResourceType;
 
     /**
-     * @return Observable resource type (read-only, derived).
+     * @return (String) Observable resource type (read-only, derived).
      * 
      */
     public Optional<Output<String>> observeResourceType() {
@@ -265,14 +282,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The partition key.
+     * (String) The partition key.
      * 
      */
     @Import(name="partitionKey")
     private @Nullable Output<String> partitionKey;
 
     /**
-     * @return The partition key.
+     * @return (String) The partition key.
      * 
      */
     public Optional<Output<String>> partitionKey() {
@@ -295,6 +312,21 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * RCA configuration. See `rcaConfig` below.
+     * 
+     */
+    @Import(name="rcaConfig")
+    private @Nullable Output<AlertRuleV2RcaConfigArgs> rcaConfig;
+
+    /**
+     * @return RCA configuration. See `rcaConfig` below.
+     * 
+     */
+    public Optional<Output<AlertRuleV2RcaConfigArgs>> rcaConfig() {
+        return Optional.ofNullable(this.rcaConfig);
+    }
+
+    /**
      * Unified scheduling configuration. See `scheduleConfig` below.
      * 
      */
@@ -310,14 +342,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The severity levels covered by this rule, separated by commas (read-only derived).
+     * (String) The severity levels covered by this rule, separated by commas (read-only derived).
      * 
      */
     @Import(name="severityLevels")
     private @Nullable Output<String> severityLevels;
 
     /**
-     * @return The severity levels covered by this rule, separated by commas (read-only derived).
+     * @return (String) The severity levels covered by this rule, separated by commas (read-only derived).
      * 
      */
     public Optional<Output<String>> severityLevels() {
@@ -325,14 +357,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Alert status (read-only).
+     * (String) Alert status (read-only).
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Alert status (read-only).
+     * @return (String) Alert status (read-only).
      * 
      */
     public Optional<Output<String>> status() {
@@ -340,14 +372,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The update time (read-only), in ISO 8601 format.
+     * (String) The update time (read-only), in ISO 8601 format.
      * 
      */
     @Import(name="updatedAt")
     private @Nullable Output<String> updatedAt;
 
     /**
-     * @return The update time (read-only), in ISO 8601 format.
+     * @return (String) The update time (read-only), in ISO 8601 format.
      * 
      */
     public Optional<Output<String>> updatedAt() {
@@ -355,14 +387,14 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Workspace.
+     * Workspace. The example creates and references a CloudMonitor workspace.
      * 
      */
     @Import(name="workspace")
     private @Nullable Output<String> workspace;
 
     /**
-     * @return Workspace.
+     * @return Workspace. The example creates and references a CloudMonitor workspace.
      * 
      */
     public Optional<Output<String>> workspace() {
@@ -386,10 +418,12 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         this.labels = $.labels;
         this.notifyConfig = $.notifyConfig;
         this.notifyStrategyId = $.notifyStrategyId;
+        this.observeResourceConfig = $.observeResourceConfig;
         this.observeResourceGlobalScope = $.observeResourceGlobalScope;
         this.observeResourceType = $.observeResourceType;
         this.partitionKey = $.partitionKey;
         this.queryConfig = $.queryConfig;
+        this.rcaConfig = $.rcaConfig;
         this.scheduleConfig = $.scheduleConfig;
         this.severityLevels = $.severityLevels;
         this.status = $.status;
@@ -437,7 +471,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alertRuleV2Id The unique identifier of the alert rule, mapped to a UUID (system-generated).
+         * @param alertRuleV2Id (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
          * 
          * @return builder
          * 
@@ -448,7 +482,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param alertRuleV2Id The unique identifier of the alert rule, mapped to a UUID (system-generated).
+         * @param alertRuleV2Id (Computed, String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
          * 
          * @return builder
          * 
@@ -521,7 +555,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentTemplate The alert content template.
+         * @param contentTemplate The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
          * 
          * @return builder
          * 
@@ -532,7 +566,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param contentTemplate The alert content template.
+         * @param contentTemplate The alert content template. The template is plain text that may reference alert fields through `${...}` placeholders resolved when the alert fires, for example `umodel test alert on ${metric}`.
          * 
          * @return builder
          * 
@@ -542,7 +576,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdAt Creation time (read-only), in ISO 8601 format.
+         * @param createdAt (String) Creation time (read-only), in ISO 8601 format.
          * 
          * @return builder
          * 
@@ -553,7 +587,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createdAt Creation time (read-only), in ISO 8601 format.
+         * @param createdAt (String) Creation time (read-only), in ISO 8601 format.
          * 
          * @return builder
          * 
@@ -584,7 +618,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param datasourceType Data source type (read-only, derived).
+         * @param datasourceType (String) Data source type (read-only, derived).
          * 
          * @return builder
          * 
@@ -595,7 +629,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param datasourceType Data source type (read-only, derived).
+         * @param datasourceType (String) Data source type (read-only, derived).
          * 
          * @return builder
          * 
@@ -689,7 +723,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notifyStrategyId Notification policy ID (read-only, derived).
+         * @param notifyStrategyId (String) Notification policy ID (read-only, derived).
          * 
          * @return builder
          * 
@@ -700,7 +734,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param notifyStrategyId Notification policy ID (read-only, derived).
+         * @param notifyStrategyId (String) Notification policy ID (read-only, derived).
          * 
          * @return builder
          * 
@@ -710,7 +744,28 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param observeResourceGlobalScope Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+         * @param observeResourceConfig Observable resource configuration. See `observeResourceConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder observeResourceConfig(@Nullable Output<AlertRuleV2ObserveResourceConfigArgs> observeResourceConfig) {
+            $.observeResourceConfig = observeResourceConfig;
+            return this;
+        }
+
+        /**
+         * @param observeResourceConfig Observable resource configuration. See `observeResourceConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder observeResourceConfig(AlertRuleV2ObserveResourceConfigArgs observeResourceConfig) {
+            return observeResourceConfig(Output.of(observeResourceConfig));
+        }
+
+        /**
+         * @param observeResourceGlobalScope (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
          * 
          * @return builder
          * 
@@ -721,7 +776,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param observeResourceGlobalScope Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+         * @param observeResourceGlobalScope (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
          * 
          * @return builder
          * 
@@ -731,7 +786,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param observeResourceType Observable resource type (read-only, derived).
+         * @param observeResourceType (String) Observable resource type (read-only, derived).
          * 
          * @return builder
          * 
@@ -742,7 +797,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param observeResourceType Observable resource type (read-only, derived).
+         * @param observeResourceType (String) Observable resource type (read-only, derived).
          * 
          * @return builder
          * 
@@ -752,7 +807,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionKey The partition key.
+         * @param partitionKey (String) The partition key.
          * 
          * @return builder
          * 
@@ -763,7 +818,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionKey The partition key.
+         * @param partitionKey (String) The partition key.
          * 
          * @return builder
          * 
@@ -794,6 +849,27 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param rcaConfig RCA configuration. See `rcaConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rcaConfig(@Nullable Output<AlertRuleV2RcaConfigArgs> rcaConfig) {
+            $.rcaConfig = rcaConfig;
+            return this;
+        }
+
+        /**
+         * @param rcaConfig RCA configuration. See `rcaConfig` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder rcaConfig(AlertRuleV2RcaConfigArgs rcaConfig) {
+            return rcaConfig(Output.of(rcaConfig));
+        }
+
+        /**
          * @param scheduleConfig Unified scheduling configuration. See `scheduleConfig` below.
          * 
          * @return builder
@@ -815,7 +891,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param severityLevels The severity levels covered by this rule, separated by commas (read-only derived).
+         * @param severityLevels (String) The severity levels covered by this rule, separated by commas (read-only derived).
          * 
          * @return builder
          * 
@@ -826,7 +902,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param severityLevels The severity levels covered by this rule, separated by commas (read-only derived).
+         * @param severityLevels (String) The severity levels covered by this rule, separated by commas (read-only derived).
          * 
          * @return builder
          * 
@@ -836,7 +912,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Alert status (read-only).
+         * @param status (String) Alert status (read-only).
          * 
          * @return builder
          * 
@@ -847,7 +923,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Alert status (read-only).
+         * @param status (String) Alert status (read-only).
          * 
          * @return builder
          * 
@@ -857,7 +933,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedAt The update time (read-only), in ISO 8601 format.
+         * @param updatedAt (String) The update time (read-only), in ISO 8601 format.
          * 
          * @return builder
          * 
@@ -868,7 +944,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updatedAt The update time (read-only), in ISO 8601 format.
+         * @param updatedAt (String) The update time (read-only), in ISO 8601 format.
          * 
          * @return builder
          * 
@@ -878,7 +954,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspace Workspace.
+         * @param workspace Workspace. The example creates and references a CloudMonitor workspace.
          * 
          * @return builder
          * 
@@ -889,7 +965,7 @@ public final class AlertRuleV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param workspace Workspace.
+         * @param workspace Workspace. The example creates and references a CloudMonitor workspace.
          * 
          * @return builder
          * 

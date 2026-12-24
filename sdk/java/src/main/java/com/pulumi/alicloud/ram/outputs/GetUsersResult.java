@@ -21,13 +21,13 @@ public final class GetUsersResult {
      */
     private String id;
     /**
-     * @return A list of ram user IDs.
+     * @return (List) A list of ram user IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of ram user&#39;s name.
+     * @return (List) A list of ram user&#39;s name.
      * 
      */
     private List<String> names;
@@ -35,7 +35,7 @@ public final class GetUsersResult {
     private @Nullable String policyName;
     private @Nullable String policyType;
     /**
-     * @return A list of users. Each element contains the following attributes:
+     * @return A list of users.
      * 
      */
     private List<GetUsersUser> users;
@@ -52,7 +52,7 @@ public final class GetUsersResult {
         return this.id;
     }
     /**
-     * @return A list of ram user IDs.
+     * @return (List) A list of ram user IDs.
      * 
      */
     public List<String> ids() {
@@ -62,7 +62,7 @@ public final class GetUsersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of ram user&#39;s name.
+     * @return (List) A list of ram user&#39;s name.
      * 
      */
     public List<String> names() {
@@ -78,7 +78,7 @@ public final class GetUsersResult {
         return Optional.ofNullable(this.policyType);
     }
     /**
-     * @return A list of users. Each element contains the following attributes:
+     * @return A list of users.
      * 
      */
     public List<GetUsersUser> users() {

@@ -260,7 +260,7 @@ namespace Pulumi.AliCloud.Gpdb
     public partial class HadoopDataSource : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -272,7 +272,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> DataSourceDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The data source ID.
+        /// (Int) The data source ID.
         /// </summary>
         [Output("dataSourceId")]
         public Output<int> DataSourceId { get; private set; } = null!;
@@ -286,10 +286,10 @@ namespace Pulumi.AliCloud.Gpdb
         /// <summary>
         /// The type of the data source. Valid values:
         /// 
-        /// *   mysql
+        /// * mysql
         /// - postgresql
         /// 
-        /// *   hdfs
+        /// * hdfs
         /// - hive
         /// </summary>
         [Output("dataSourceType")]
@@ -346,7 +346,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> MapReduceConf { get; private set; } = null!;
 
         /// <summary>
-        /// Data Source Status
+        /// (String) Data Source Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -418,10 +418,10 @@ namespace Pulumi.AliCloud.Gpdb
         /// <summary>
         /// The type of the data source. Valid values:
         /// 
-        /// *   mysql
+        /// * mysql
         /// - postgresql
         /// 
-        /// *   hdfs
+        /// * hdfs
         /// - hive
         /// </summary>
         [Input("dataSourceType")]
@@ -492,7 +492,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class HadoopDataSourceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -504,7 +504,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DataSourceDescription { get; set; }
 
         /// <summary>
-        /// The data source ID.
+        /// (Int) The data source ID.
         /// </summary>
         [Input("dataSourceId")]
         public Input<int>? DataSourceId { get; set; }
@@ -518,10 +518,10 @@ namespace Pulumi.AliCloud.Gpdb
         /// <summary>
         /// The type of the data source. Valid values:
         /// 
-        /// *   mysql
+        /// * mysql
         /// - postgresql
         /// 
-        /// *   hdfs
+        /// * hdfs
         /// - hive
         /// </summary>
         [Input("dataSourceType")]
@@ -578,7 +578,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? MapReduceConf { get; set; }
 
         /// <summary>
-        /// Data Source Status
+        /// (String) Data Source Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

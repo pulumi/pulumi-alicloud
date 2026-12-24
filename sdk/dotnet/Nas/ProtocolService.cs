@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.Nas
     public partial class ProtocolService : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the protocol server service was created. The UTC time.
+        /// (String) The time when the protocol server service was created. The UTC time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -96,6 +96,7 @@ namespace Pulumi.AliCloud.Nas
         /// Description of the agreement service.
         /// 
         /// Limitations:
+        /// 
         /// - Length is 2~128 English or Chinese characters.
         /// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
         /// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -109,6 +110,7 @@ namespace Pulumi.AliCloud.Nas
         /// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
         /// 
         /// Value:
+        /// 
         /// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
         /// - false (default): Send a normal request and directly create an instance after passing the check.
         /// 
@@ -124,15 +126,15 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> FileSystemId { get; private set; } = null!;
 
         /// <summary>
-        /// Protocol Service ID
+        /// (String) Protocol Service ID
         /// </summary>
         [Output("protocolServiceId")]
         public Output<string> ProtocolServiceId { get; private set; } = null!;
 
         /// <summary>
-        /// The specification of the protocol machine cluster.
+        /// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
         /// - Value range: General、CL1、CL2
-        /// - Default value: General
+        /// - Default value: `General`
         /// </summary>
         [Output("protocolSpec")]
         public Output<string> ProtocolSpec { get; private set; } = null!;
@@ -144,16 +146,17 @@ namespace Pulumi.AliCloud.Nas
         public Output<int> ProtocolThroughput { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol type supported by the protocol service.
+        /// The protocol type supported by the protocol service. Valid values: `NFS`.
         /// 
         /// Value range:
+        /// 
         /// - NFS: Protocol Service supports NFS protocol access.
         /// </summary>
         [Output("protocolType")]
         public Output<string> ProtocolType { get; private set; } = null!;
 
         /// <summary>
-        /// Agreement service status.
+        /// (String) Agreement service status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -220,6 +223,7 @@ namespace Pulumi.AliCloud.Nas
         /// Description of the agreement service.
         /// 
         /// Limitations:
+        /// 
         /// - Length is 2~128 English or Chinese characters.
         /// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
         /// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -233,6 +237,7 @@ namespace Pulumi.AliCloud.Nas
         /// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
         /// 
         /// Value:
+        /// 
         /// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
         /// - false (default): Send a normal request and directly create an instance after passing the check.
         /// 
@@ -248,9 +253,9 @@ namespace Pulumi.AliCloud.Nas
         public Input<string> FileSystemId { get; set; } = null!;
 
         /// <summary>
-        /// The specification of the protocol machine cluster.
+        /// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
         /// - Value range: General、CL1、CL2
-        /// - Default value: General
+        /// - Default value: `General`
         /// </summary>
         [Input("protocolSpec", required: true)]
         public Input<string> ProtocolSpec { get; set; } = null!;
@@ -262,9 +267,10 @@ namespace Pulumi.AliCloud.Nas
         public Input<int>? ProtocolThroughput { get; set; }
 
         /// <summary>
-        /// The protocol type supported by the protocol service.
+        /// The protocol type supported by the protocol service. Valid values: `NFS`.
         /// 
         /// Value range:
+        /// 
         /// - NFS: Protocol Service supports NFS protocol access.
         /// </summary>
         [Input("protocolType", required: true)]
@@ -291,7 +297,7 @@ namespace Pulumi.AliCloud.Nas
     public sealed class ProtocolServiceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the protocol server service was created. The UTC time.
+        /// (String) The time when the protocol server service was created. The UTC time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -300,6 +306,7 @@ namespace Pulumi.AliCloud.Nas
         /// Description of the agreement service.
         /// 
         /// Limitations:
+        /// 
         /// - Length is 2~128 English or Chinese characters.
         /// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
         /// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -313,6 +320,7 @@ namespace Pulumi.AliCloud.Nas
         /// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
         /// 
         /// Value:
+        /// 
         /// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
         /// - false (default): Send a normal request and directly create an instance after passing the check.
         /// 
@@ -328,15 +336,15 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? FileSystemId { get; set; }
 
         /// <summary>
-        /// Protocol Service ID
+        /// (String) Protocol Service ID
         /// </summary>
         [Input("protocolServiceId")]
         public Input<string>? ProtocolServiceId { get; set; }
 
         /// <summary>
-        /// The specification of the protocol machine cluster.
+        /// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
         /// - Value range: General、CL1、CL2
-        /// - Default value: General
+        /// - Default value: `General`
         /// </summary>
         [Input("protocolSpec")]
         public Input<string>? ProtocolSpec { get; set; }
@@ -348,16 +356,17 @@ namespace Pulumi.AliCloud.Nas
         public Input<int>? ProtocolThroughput { get; set; }
 
         /// <summary>
-        /// The protocol type supported by the protocol service.
+        /// The protocol type supported by the protocol service. Valid values: `NFS`.
         /// 
         /// Value range:
+        /// 
         /// - NFS: Protocol Service supports NFS protocol access.
         /// </summary>
         [Input("protocolType")]
         public Input<string>? ProtocolType { get; set; }
 
         /// <summary>
-        /// Agreement service status.
+        /// (String) Agreement service status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

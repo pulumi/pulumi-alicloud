@@ -33,18 +33,14 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
     }
 
     /**
-     * Whether to enable statistics. default to true.
-     * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
+     * Whether to enable statistics. default to `true`.
      * 
      */
     @Import(name="docValue")
     private @Nullable Output<Boolean> docValue;
 
     /**
-     * @return Whether to enable statistics. default to true.
-     * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
+     * @return Whether to enable statistics. default to `true`.
      * 
      */
     public Optional<Output<Boolean>> docValue() {
@@ -52,14 +48,14 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
     }
 
     /**
-     * When using the jsonKeys field, this field is required.
+     * When using the `jsonKeys` field, this field is required.
      * 
      */
     @Import(name="name", required=true)
     private Output<String> name;
 
     /**
-     * @return When using the jsonKeys field, this field is required.
+     * @return When using the `jsonKeys` field, this field is required.
      * 
      */
     public Output<String> name() {
@@ -67,14 +63,14 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
     }
 
     /**
-     * The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+     * @return The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
      * 
      */
     public Optional<Output<String>> type() {
@@ -130,9 +126,7 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param docValue Whether to enable statistics. default to true.
-         * 
-         * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
+         * @param docValue Whether to enable statistics. default to `true`.
          * 
          * @return builder
          * 
@@ -143,9 +137,7 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param docValue Whether to enable statistics. default to true.
-         * 
-         * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
+         * @param docValue Whether to enable statistics. default to `true`.
          * 
          * @return builder
          * 
@@ -155,7 +147,7 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param name When using the jsonKeys field, this field is required.
+         * @param name When using the `jsonKeys` field, this field is required.
          * 
          * @return builder
          * 
@@ -166,7 +158,7 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param name When using the jsonKeys field, this field is required.
+         * @param name When using the `jsonKeys` field, this field is required.
          * 
          * @return builder
          * 
@@ -176,7 +168,7 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+         * @param type The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
          * 
          * @return builder
          * 
@@ -187,7 +179,7 @@ public final class StoreIndexFieldSearchJsonKeyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param type The type of one field. Valid values: [&#34;long&#34;, &#34;text&#34;, &#34;double&#34;]. Default to &#34;long&#34;
+         * @param type The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
          * 
          * @return builder
          * 

@@ -44,10 +44,10 @@ import * as utilities from "../utilities";
  *     name: name,
  *     storageType: "cloud_auto",
  *     provisionedIops: 60,
- *     configServerLists: [{
+ *     configServerList: {
  *         nodeClass: "mdb.shard.2x.xlarge.d",
  *         nodeStorage: 40,
- *     }],
+ *     },
  *     mongoLists: [
  *         {
  *             nodeClass: "mdb.shard.2x.xlarge.d",
@@ -186,7 +186,7 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly nodeClass: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly nodeId: pulumi.Output<string>;
     /**
@@ -212,7 +212,7 @@ export class Node extends pulumi.CustomResource {
     /**
      * The number of read-only nodes in the Shard.
      *
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      *
      * > **NOTE:**  This parameter is currently only supported by China Station.
      */
@@ -222,7 +222,7 @@ export class Node extends pulumi.CustomResource {
      */
     declare public readonly shardDirect: pulumi.Output<boolean | undefined>;
     /**
-     * Running status of node in sharded cluster
+     * (String) Running status of node in sharded cluster
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -354,7 +354,7 @@ export interface NodeState {
      */
     nodeClass?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     nodeId?: pulumi.Input<string | undefined>;
     /**
@@ -380,7 +380,7 @@ export interface NodeState {
     /**
      * The number of read-only nodes in the Shard.
      *
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      *
      * > **NOTE:**  This parameter is currently only supported by China Station.
      */
@@ -390,7 +390,7 @@ export interface NodeState {
      */
     shardDirect?: pulumi.Input<boolean | undefined>;
     /**
-     * Running status of node in sharded cluster
+     * (String) Running status of node in sharded cluster
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -483,7 +483,7 @@ export interface NodeArgs {
     /**
      * The number of read-only nodes in the Shard.
      *
-     * Value range: `0` to `5` (integer). Default value: **0 * *.
+     * Value range: `0` to `5` (integer). Default value: `0`.
      *
      * > **NOTE:**  This parameter is currently only supported by China Station.
      */

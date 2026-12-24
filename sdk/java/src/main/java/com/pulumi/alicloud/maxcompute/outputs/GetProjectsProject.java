@@ -4,32 +4,33 @@
 package com.pulumi.alicloud.maxcompute.outputs;
 
 import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectIpWhiteList;
-import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectProperties;
-import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectSecurityProperties;
+import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectProperty;
+import com.pulumi.alicloud.maxcompute.outputs.GetProjectsProjectSecurityProperty;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetProjectsProject {
     /**
-     * @return Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
+     * @return (String) Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
      * 
      */
     private String comment;
     /**
-     * @return View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
+     * @return (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
      * 
      */
     private String costStorage;
     /**
-     * @return Represents the creation time of the project
+     * @return (String) Represents the creation time of the project
      * 
      */
     private String createTime;
     /**
-     * @return Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
+     * @return (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
     private String defaultQuota;
@@ -37,14 +38,14 @@ public final class GetProjectsProject {
      * @return IP whitelist
      * 
      */
-    private GetProjectsProjectIpWhiteList ipWhiteList;
+    private List<GetProjectsProjectIpWhiteList> ipWhiteLists;
     /**
-     * @return Project owner
+     * @return (String) Project owner
      * 
      */
     private String owner;
     /**
-     * @return The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
+     * @return (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
      * 
      */
     private String projectName;
@@ -52,47 +53,47 @@ public final class GetProjectsProject {
      * @return Project base attributes
      * 
      */
-    private GetProjectsProjectProperties properties;
+    private List<GetProjectsProjectProperty> properties;
     /**
      * @return Security-related attributes
      * 
      */
-    private GetProjectsProjectSecurityProperties securityProperties;
+    private List<GetProjectsProjectSecurityProperty> securityProperties;
     /**
-     * @return The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * @return (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
      * 
      */
     private String status;
     /**
-     * @return Project type
+     * @return (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
      * 
      */
     private String type;
 
     private GetProjectsProject() {}
     /**
-     * @return Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
+     * @return (String) Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
      * 
      */
     public String comment() {
         return this.comment;
     }
     /**
-     * @return View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
+     * @return (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
      * 
      */
     public String costStorage() {
         return this.costStorage;
     }
     /**
-     * @return Represents the creation time of the project
+     * @return (String) Represents the creation time of the project
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
+     * @return (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
      * 
      */
     public String defaultQuota() {
@@ -102,18 +103,18 @@ public final class GetProjectsProject {
      * @return IP whitelist
      * 
      */
-    public GetProjectsProjectIpWhiteList ipWhiteList() {
-        return this.ipWhiteList;
+    public List<GetProjectsProjectIpWhiteList> ipWhiteLists() {
+        return this.ipWhiteLists;
     }
     /**
-     * @return Project owner
+     * @return (String) Project owner
      * 
      */
     public String owner() {
         return this.owner;
     }
     /**
-     * @return The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
+     * @return (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
      * 
      */
     public String projectName() {
@@ -123,25 +124,25 @@ public final class GetProjectsProject {
      * @return Project base attributes
      * 
      */
-    public GetProjectsProjectProperties properties() {
+    public List<GetProjectsProjectProperty> properties() {
         return this.properties;
     }
     /**
      * @return Security-related attributes
      * 
      */
-    public GetProjectsProjectSecurityProperties securityProperties() {
+    public List<GetProjectsProjectSecurityProperty> securityProperties() {
         return this.securityProperties;
     }
     /**
-     * @return The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+     * @return (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Project type
+     * @return (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
      * 
      */
     public String type() {
@@ -161,11 +162,11 @@ public final class GetProjectsProject {
         private String costStorage;
         private String createTime;
         private String defaultQuota;
-        private GetProjectsProjectIpWhiteList ipWhiteList;
+        private List<GetProjectsProjectIpWhiteList> ipWhiteLists;
         private String owner;
         private String projectName;
-        private GetProjectsProjectProperties properties;
-        private GetProjectsProjectSecurityProperties securityProperties;
+        private List<GetProjectsProjectProperty> properties;
+        private List<GetProjectsProjectSecurityProperty> securityProperties;
         private String status;
         private String type;
         public Builder() {}
@@ -175,7 +176,7 @@ public final class GetProjectsProject {
     	      this.costStorage = defaults.costStorage;
     	      this.createTime = defaults.createTime;
     	      this.defaultQuota = defaults.defaultQuota;
-    	      this.ipWhiteList = defaults.ipWhiteList;
+    	      this.ipWhiteLists = defaults.ipWhiteLists;
     	      this.owner = defaults.owner;
     	      this.projectName = defaults.projectName;
     	      this.properties = defaults.properties;
@@ -217,12 +218,15 @@ public final class GetProjectsProject {
             return this;
         }
         @CustomType.Setter
-        public Builder ipWhiteList(GetProjectsProjectIpWhiteList ipWhiteList) {
-            if (ipWhiteList == null) {
-              throw new MissingRequiredPropertyException("GetProjectsProject", "ipWhiteList");
+        public Builder ipWhiteLists(List<GetProjectsProjectIpWhiteList> ipWhiteLists) {
+            if (ipWhiteLists == null) {
+              throw new MissingRequiredPropertyException("GetProjectsProject", "ipWhiteLists");
             }
-            this.ipWhiteList = ipWhiteList;
+            this.ipWhiteLists = ipWhiteLists;
             return this;
+        }
+        public Builder ipWhiteLists(GetProjectsProjectIpWhiteList... ipWhiteLists) {
+            return ipWhiteLists(List.of(ipWhiteLists));
         }
         @CustomType.Setter
         public Builder owner(String owner) {
@@ -241,20 +245,26 @@ public final class GetProjectsProject {
             return this;
         }
         @CustomType.Setter
-        public Builder properties(GetProjectsProjectProperties properties) {
+        public Builder properties(List<GetProjectsProjectProperty> properties) {
             if (properties == null) {
               throw new MissingRequiredPropertyException("GetProjectsProject", "properties");
             }
             this.properties = properties;
             return this;
         }
+        public Builder properties(GetProjectsProjectProperty... properties) {
+            return properties(List.of(properties));
+        }
         @CustomType.Setter
-        public Builder securityProperties(GetProjectsProjectSecurityProperties securityProperties) {
+        public Builder securityProperties(List<GetProjectsProjectSecurityProperty> securityProperties) {
             if (securityProperties == null) {
               throw new MissingRequiredPropertyException("GetProjectsProject", "securityProperties");
             }
             this.securityProperties = securityProperties;
             return this;
+        }
+        public Builder securityProperties(GetProjectsProjectSecurityProperty... securityProperties) {
+            return securityProperties(List.of(securityProperties));
         }
         @CustomType.Setter
         public Builder status(String status) {
@@ -278,7 +288,7 @@ public final class GetProjectsProject {
             _resultValue.costStorage = costStorage;
             _resultValue.createTime = createTime;
             _resultValue.defaultQuota = defaultQuota;
-            _resultValue.ipWhiteList = ipWhiteList;
+            _resultValue.ipWhiteLists = ipWhiteLists;
             _resultValue.owner = owner;
             _resultValue.projectName = projectName;
             _resultValue.properties = properties;

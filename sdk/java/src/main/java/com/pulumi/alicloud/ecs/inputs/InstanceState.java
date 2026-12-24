@@ -7,7 +7,7 @@ import com.pulumi.alicloud.ecs.inputs.InstanceCpuOptionsArgs;
 import com.pulumi.alicloud.ecs.inputs.InstanceDataDiskArgs;
 import com.pulumi.alicloud.ecs.inputs.InstanceImageOptionsArgs;
 import com.pulumi.alicloud.ecs.inputs.InstanceMaintenanceTimeArgs;
-import com.pulumi.alicloud.ecs.inputs.InstanceNetworkInterfacesArgs;
+import com.pulumi.alicloud.ecs.inputs.InstanceNetworkInterfaceArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
@@ -24,6 +24,25 @@ import javax.annotation.Nullable;
 public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     public static final InstanceState Empty = new InstanceState();
+
+    /**
+     * A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+     * 
+     * &gt; **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+     * 
+     */
+    @Import(name="additionalAttributes")
+    private @Nullable Output<List<String>> additionalAttributes;
+
+    /**
+     * @return A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+     * 
+     * &gt; **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+     * 
+     */
+    public Optional<Output<List<String>>> additionalAttributes() {
+        return Optional.ofNullable(this.additionalAttributes);
+    }
 
     /**
      * Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
@@ -66,7 +85,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+     * Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
      * - [1, 2, 3, 6, 12] when `periodUnit` in &#34;Month&#34;
      * - [1, 2, 3] when `periodUnit` in &#34;Week&#34;
      * 
@@ -75,7 +94,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+     * @return Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
      * - [1, 2, 3, 6, 12] when `periodUnit` in &#34;Month&#34;
      * - [1, 2, 3] when `periodUnit` in &#34;Week&#34;
      * 
@@ -100,14 +119,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      * 
      */
     @Import(name="cpu")
     private @Nullable Output<Integer> cpu;
 
     /**
-     * @return The number of vCPUs.
+     * @return (Int) The number of vCPUs.
      * 
      */
     public Optional<Output<Integer>> cpu() {
@@ -130,14 +149,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.232.0) The time when the instance was created.
+     * (String, Available since v1.232.0) The time when the instance was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.232.0) The time when the instance was created.
+     * @return (String, Available since v1.232.0) The time when the instance was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -145,7 +164,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+     * 
      * &gt; **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
      * 
      */
@@ -153,7 +173,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> creditSpecification;
 
     /**
-     * @return Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+     * @return Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+     * 
      * &gt; **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
      * 
      */
@@ -177,14 +198,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+     * The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
      * 
      */
     @Import(name="dedicatedHostId")
     private @Nullable Output<String> dedicatedHostId;
 
     /**
-     * @return The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+     * @return The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
      * 
      */
     public Optional<Output<String>> dedicatedHostId() {
@@ -207,14 +228,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The group number of the instance in a deployment set when the deployment set is use.
+     * (String) The group number of the instance in a deployment set when the deployment set is use.
      * 
      */
     @Import(name="deploymentSetGroupNo")
     private @Nullable Output<String> deploymentSetGroupNo;
 
     /**
-     * @return The group number of the instance in a deployment set when the deployment set is use.
+     * @return (String) The group number of the instance in a deployment set when the deployment set is use.
      * 
      */
     public Optional<Output<String>> deploymentSetGroupNo() {
@@ -222,14 +243,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when &#39;deployment_set_id&#39; = &#34;&#34;.
+     * The ID of the deployment set to which to deploy the instance.
+     * 
+     * &gt; **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when `deploymentSetId` = &#34;&#34;.
      * 
      */
     @Import(name="deploymentSetId")
     private @Nullable Output<String> deploymentSetId;
 
     /**
-     * @return The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when &#39;deployment_set_id&#39; = &#34;&#34;.
+     * @return The ID of the deployment set to which to deploy the instance.
+     * 
+     * &gt; **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when `deploymentSetId` = &#34;&#34;.
      * 
      */
     public Optional<Output<String>> deploymentSetId() {
@@ -252,7 +277,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to send a dry-run request. Default to false.
+     * Specifies whether to send a dry-run request. Default to `false`.
      * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
      * - false: A request is sent. If the validation succeeds, the instance is created.
      * 
@@ -261,7 +286,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Boolean> dryRun;
 
     /**
-     * @return Specifies whether to send a dry-run request. Default to false.
+     * @return Specifies whether to send a dry-run request. Default to `false`.
      * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
      * - false: A request is sent. If the validation succeeds, the instance is created.
      * 
@@ -324,14 +349,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.232.0) The expiration time of the instance.
+     * (String, Available since v1.232.0) The expiration time of the instance.
      * 
      */
     @Import(name="expiredTime")
     private @Nullable Output<String> expiredTime;
 
     /**
-     * @return (Available since v1.232.0) The expiration time of the instance.
+     * @return (String, Available since v1.232.0) The expiration time of the instance.
      * 
      */
     public Optional<Output<String>> expiredTime() {
@@ -340,7 +365,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;.
+     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;. Default Value: `false`.
      * 
      */
     @Import(name="forceDelete")
@@ -348,7 +373,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;.
+     * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> forceDelete() {
@@ -403,14 +428,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+     * &gt; **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
      * 
      */
     @Import(name="httpPutResponseHopLimit")
     private @Nullable Output<Integer> httpPutResponseHopLimit;
 
     /**
-     * @return **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+     * @return &gt; **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
      * 
      */
     public Optional<Output<Integer>> httpPutResponseHopLimit() {
@@ -418,18 +443,16 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+     * Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
      * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-     * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
      * 
      */
     @Import(name="httpTokens")
     private @Nullable Output<String> httpTokens;
 
     /**
-     * @return Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+     * @return Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
      * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-     * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
      * 
      */
     public Optional<Output<String>> httpTokens() {
@@ -437,14 +460,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+     * The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     @Import(name="imageId")
     private @Nullable Output<String> imageId;
 
     /**
-     * @return The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+     * @return The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     public Optional<Output<String>> imageId() {
@@ -467,14 +490,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to change instance disks charge type when changing instance charge type.
+     * Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
      * 
      */
     @Import(name="includeDataDisks")
     private @Nullable Output<Boolean> includeDataDisks;
 
     /**
-     * @return Whether to change instance disks charge type when changing instance charge type.
+     * @return Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
      * 
      */
     public Optional<Output<Boolean>> includeDataDisks() {
@@ -482,20 +505,30 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-     * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+     * The billing method of the instance. Supported values:
+     * - `PrePaid`: Subscription.
+     * - `PostPaid`: Pay-as-you-go.
+     * 
+     * &gt; **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
      * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
      * there strongly recommends that `Don&#39;t change instanceChargeType frequentlly in one month`.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
      * 
      */
     @Import(name="instanceChargeType")
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-     * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+     * @return The billing method of the instance. Supported values:
+     * - `PrePaid`: Subscription.
+     * - `PostPaid`: Pay-as-you-go.
+     * 
+     * &gt; **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
      * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
      * there strongly recommends that `Don&#39;t change instanceChargeType frequentlly in one month`.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
      * 
      */
     public Optional<Output<String>> instanceChargeType() {
@@ -518,14 +551,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
      * 
      */
     @Import(name="instanceName")
     private @Nullable Output<String> instanceName;
 
     /**
-     * @return The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+     * @return The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
      * 
      */
     public Optional<Output<String>> instanceName() {
@@ -533,14 +570,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+     * The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+     * @return The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -548,14 +585,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, &#39;PrePaid&#39; instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;. **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+     * Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable Output<String> internetChargeType;
 
     /**
-     * @return Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, &#39;PrePaid&#39; instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;. **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+     * @return Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;.
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
      * 
      */
     public Optional<Output<String>> internetChargeType() {
@@ -584,14 +625,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+     * Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `0` will be removed.
      * 
      */
     @Import(name="internetMaxBandwidthOut")
     private @Nullable Output<Integer> internetMaxBandwidthOut;
 
     /**
-     * @return Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+     * @return Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+     * 
+     * &gt; **NOTE:** From version 1.243.0, the default value `0` will be removed.
      * 
      */
     public Optional<Output<Integer>> internetMaxBandwidthOut() {
@@ -599,14 +644,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      * 
      */
     @Import(name="ipv6AddressCount")
     private @Nullable Output<Integer> ipv6AddressCount;
 
     /**
-     * @return The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * @return The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      * 
      */
     public Optional<Output<Integer>> ipv6AddressCount() {
@@ -614,14 +663,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
      * 
      */
     @Import(name="ipv6Addresses")
     private @Nullable Output<List<String>> ipv6Addresses;
 
     /**
-     * @return A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+     * @return A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+     * 
+     * &gt; **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
      * 
      */
     public Optional<Output<List<String>>> ipv6Addresses() {
@@ -644,16 +697,22 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+     * The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+     * 
      * &gt; **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+     * 
+     * &gt; **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
      * 
      */
     @Import(name="keyName")
     private @Nullable Output<String> keyName;
 
     /**
-     * @return The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+     * @return The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+     * 
      * &gt; **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+     * 
+     * &gt; **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
      * 
      */
     public Optional<Output<String>> keyName() {
@@ -787,14 +846,37 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The memory size of the instance. Unit: MiB.
+     * The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+     * 
+     * &gt; **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+     * 
+     */
+    @Import(name="managedHostId")
+    private @Nullable Output<String> managedHostId;
+
+    /**
+     * @return The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+     * 
+     * &gt; **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+     * 
+     */
+    public Optional<Output<String>> managedHostId() {
+        return Optional.ofNullable(this.managedHostId);
+    }
+
+    /**
+     * (Int) The memory size of the instance. Unit: MiB.
      * 
      */
     @Import(name="memory")
     private @Nullable Output<Integer> memory;
 
     /**
-     * @return The memory size of the instance. Unit: MiB.
+     * @return (Int) The memory size of the instance. Unit: MiB.
      * 
      */
     public Optional<Output<Integer>> memory() {
@@ -859,25 +941,29 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * 
      */
     @Import(name="networkInterfaces")
-    private @Nullable Output<InstanceNetworkInterfacesArgs> networkInterfaces;
+    private @Nullable Output<List<InstanceNetworkInterfaceArgs>> networkInterfaces;
 
     /**
      * @return The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
      * 
      */
-    public Optional<Output<InstanceNetworkInterfacesArgs>> networkInterfaces() {
+    public Optional<Output<List<InstanceNetworkInterfaceArgs>>> networkInterfaces() {
         return Optional.ofNullable(this.networkInterfaces);
     }
 
     /**
-     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+     * The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+     * 
+     * &gt; **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
      * 
      */
     @Import(name="operatorType")
     private @Nullable Output<String> operatorType;
 
     /**
-     * @return The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+     * @return The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+     * 
+     * &gt; **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
      * 
      */
     public Optional<Output<String>> operatorType() {
@@ -885,14 +971,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the operating system of the instance.
+     * (String) The name of the operating system of the instance.
      * 
      */
     @Import(name="osName")
     private @Nullable Output<String> osName;
 
     /**
-     * @return The name of the operating system of the instance.
+     * @return (String) The name of the operating system of the instance.
      * 
      */
     public Optional<Output<String>> osName() {
@@ -900,14 +986,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the operating system of the instance.
+     * (String) The type of the operating system of the instance.
      * 
      */
     @Import(name="osType")
     private @Nullable Output<String> osType;
 
     /**
-     * @return The type of the operating system of the instance.
+     * @return (String) The type of the operating system of the instance.
      * 
      */
     public Optional<Output<String>> osType() {
@@ -968,14 +1054,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is &#39;PrePaid&#39;. Valid value: [&#34;Week&#34;, &#34;Month&#34;]. Default to &#34;Month&#34;.
+     * The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
      * 
      */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
     /**
-     * @return The duration unit that you will buy the resource. It is valid when `instanceChargeType` is &#39;PrePaid&#39;. Valid value: [&#34;Week&#34;, &#34;Month&#34;]. Default to &#34;Month&#34;.
+     * @return The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -983,14 +1069,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The primary private IP address of the ENI.
+     * (String) The primary private IP address of the ENI.
      * 
      */
     @Import(name="primaryIpAddress")
     private @Nullable Output<String> primaryIpAddress;
 
     /**
-     * @return The primary private IP address of the ENI.
+     * @return (String) The primary private IP address of the ENI.
      * 
      */
     public Optional<Output<String>> primaryIpAddress() {
@@ -1030,8 +1116,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * The type of the private pool. Default value: `None`. Valid values:
      * - `Open`: Open private pool.
-     * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+     * - `Target`: Specified private pool.
      * - `None`: No private pool. The capacity in private pools is not used.
+     * 
+     * &gt; **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
      * 
      */
     @Import(name="privatePoolOptionsMatchCriteria")
@@ -1040,8 +1128,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The type of the private pool. Default value: `None`. Valid values:
      * - `Open`: Open private pool.
-     * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+     * - `Target`: Specified private pool.
      * - `None`: No private pool. The capacity in private pools is not used.
+     * 
+     * &gt; **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
      * 
      */
     public Optional<Output<String>> privatePoolOptionsMatchCriteria() {
@@ -1049,14 +1139,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance public ip.
+     * (String) The instance public ip.
      * 
      */
     @Import(name="publicIp")
     private @Nullable Output<String> publicIp;
 
     /**
-     * @return The instance public ip.
+     * @return (String) The instance public ip.
      * 
      */
     public Optional<Output<String>> publicIp() {
@@ -1079,7 +1169,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to &#34;Normal&#34;. Valid values:
+     * Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -1089,7 +1179,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> renewalStatus;
 
     /**
-     * @return Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to &#34;Normal&#34;. Valid values:
+     * @return Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
      * - `AutoRenewal`: Enable auto renewal.
      * - `Normal`: Disable auto renewal.
      * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -1115,7 +1205,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+     * The name of the Resource Access Management (RAM) role.
      * 
      * &gt; **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
      * 
@@ -1127,9 +1217,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * 
      * &gt; **NOTE:** From version 1.7.0, setting &#34;internetMaxBandwidthOut&#34; larger than 0 can allocate a public IP for an instance.
      * Setting &#34;internetMaxBandwidthOut&#34; to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-     * However, at present, &#39;PrePaid&#39; instance cannot narrow its max bandwidth out when its &#39;internet_charge_type&#39; is &#34;PayByBandwidth&#34;.
+     * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is &#34;PayByBandwidth&#34;.
      * 
      * &gt; **NOTE:** From version 1.7.0, instance&#39;s type can be changed. When it is changed, the instance will reboot to make the change take effect.
+     * 
+     * &gt; **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
      * 
      * @deprecated Field `roleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.
      * 
@@ -1139,7 +1231,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> roleName;
 
     /**
-     * @return The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+     * @return The name of the Resource Access Management (RAM) role.
      * 
      * &gt; **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
      * 
@@ -1151,9 +1243,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
      * 
      * &gt; **NOTE:** From version 1.7.0, setting &#34;internetMaxBandwidthOut&#34; larger than 0 can allocate a public IP for an instance.
      * Setting &#34;internetMaxBandwidthOut&#34; to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-     * However, at present, &#39;PrePaid&#39; instance cannot narrow its max bandwidth out when its &#39;internet_charge_type&#39; is &#34;PayByBandwidth&#34;.
+     * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is &#34;PayByBandwidth&#34;.
      * 
      * &gt; **NOTE:** From version 1.7.0, instance&#39;s type can be changed. When it is changed, the instance will reboot to make the change take effect.
+     * 
+     * &gt; **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
      * 
      * @deprecated Field `roleName` has been deprecated from provider version 1.275.0. New resource `alicloud.ecs.RamRoleAttachment` instead.
      * 
@@ -1164,14 +1258,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+     * The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+     * 
+     * &gt; **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
      * 
      */
     @Import(name="secondaryPrivateIpAddressCount")
     private @Nullable Output<Integer> secondaryPrivateIpAddressCount;
 
     /**
-     * @return The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+     * @return The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+     * 
+     * &gt; **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
      * 
      */
     public Optional<Output<Integer>> secondaryPrivateIpAddressCount() {
@@ -1179,14 +1277,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+     * A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
      * 
      */
     @Import(name="secondaryPrivateIps")
     private @Nullable Output<List<String>> secondaryPrivateIps;
 
     /**
-     * @return A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+     * @return A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
      * 
      */
     public Optional<Output<List<String>>> secondaryPrivateIps() {
@@ -1194,9 +1292,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The security enhancement strategy.
-     * - Active: Enable security enhancement strategy, it only works on system images.
-     * - Deactive: Disable security enhancement strategy, it works on all images.
+     * The security enhancement strategy. Supported values:
+     * - `Active`: Enables the security enhancement strategy; it only works on system images.
+     * - `Deactive`: Disables the security enhancement strategy; it works on all images.
      * 
      * &gt; **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
      * 
@@ -1205,9 +1303,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> securityEnhancementStrategy;
 
     /**
-     * @return The security enhancement strategy.
-     * - Active: Enable security enhancement strategy, it only works on system images.
-     * - Deactive: Disable security enhancement strategy, it works on all images.
+     * @return The security enhancement strategy. Supported values:
+     * - `Active`: Enables the security enhancement strategy; it only works on system images.
+     * - `Deactive`: Disables the security enhancement strategy; it works on all images.
      * 
      * &gt; **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
      * 
@@ -1285,14 +1383,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The hourly price threshold of a instance, and it takes effect only when parameter &#39;spot_strategy&#39; is &#39;SpotWithPriceLimit&#39;. Three decimals is allowed at most.
+     * The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
      * 
      */
     @Import(name="spotPriceLimit")
     private @Nullable Output<Double> spotPriceLimit;
 
     /**
-     * @return The hourly price threshold of a instance, and it takes effect only when parameter &#39;spot_strategy&#39; is &#39;SpotWithPriceLimit&#39;. Three decimals is allowed at most.
+     * @return The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
      * 
      */
     public Optional<Output<Double>> spotPriceLimit() {
@@ -1300,24 +1398,24 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is &#39;PostPaid&#39;. Value range:
+     * The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
      * - NoSpot: A regular Pay-As-You-Go instance.
-     * - SpotWithPriceLimit: A price threshold for a spot instance
-     * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+     * - `SpotWithPriceLimit`: A price threshold for a spot instance
+     * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
      * 
-     * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+     * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
      * 
      */
     @Import(name="spotStrategy")
     private @Nullable Output<String> spotStrategy;
 
     /**
-     * @return The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is &#39;PostPaid&#39;. Value range:
+     * @return The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
      * - NoSpot: A regular Pay-As-You-Go instance.
-     * - SpotWithPriceLimit: A price threshold for a spot instance
-     * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+     * - `SpotWithPriceLimit`: A price threshold for a spot instance
+     * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
      * 
-     * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+     * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
      * 
      */
     public Optional<Output<String>> spotStrategy() {
@@ -1325,14 +1423,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.232.0) The time when the instance was last started.
+     * (String, Available since v1.232.0) The time when the instance was last started.
      * 
      */
     @Import(name="startTime")
     private @Nullable Output<String> startTime;
 
     /**
-     * @return (Available since v1.232.0) The time when the instance was last started.
+     * @return (String, Available since v1.232.0) The time when the instance was last started.
      * 
      */
     public Optional<Output<String>> startTime() {
@@ -1340,14 +1438,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance status. Valid values: [&#34;Running&#34;, &#34;Stopped&#34;]. You can control the instance start and stop through this parameter. Default to `Running`.
+     * The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The instance status. Valid values: [&#34;Running&#34;, &#34;Stopped&#34;]. You can control the instance start and stop through this parameter. Default to `Running`.
+     * @return The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -1355,7 +1453,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+     * 
+     * &gt; **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * 
      * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
      * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
      * 
@@ -1364,7 +1465,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> stoppedMode;
 
     /**
-     * @return The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * @return The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+     * 
+     * &gt; **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+     * 
      * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
      * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
      * 
@@ -1374,14 +1478,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+     * The ID of the automatic snapshot policy applied to the system disk.
+     * 
+     * &gt; **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
      * 
      */
     @Import(name="systemDiskAutoSnapshotPolicyId")
     private @Nullable Output<String> systemDiskAutoSnapshotPolicyId;
 
     /**
-     * @return The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+     * @return The ID of the automatic snapshot policy applied to the system disk.
+     * 
+     * &gt; **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
      * 
      */
     public Optional<Output<String>> systemDiskAutoSnapshotPolicyId() {
@@ -1404,14 +1512,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+     * Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
      * 
      */
     @Import(name="systemDiskCategory")
     private @Nullable Output<String> systemDiskCategory;
 
     /**
-     * @return Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+     * @return Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
      * 
      */
     public Optional<Output<String>> systemDiskCategory() {
@@ -1464,14 +1572,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.210.0) The ID of system disk.
+     * (String, Available since v1.210.0) The ID of system disk.
      * 
      */
     @Import(name="systemDiskId")
     private @Nullable Output<String> systemDiskId;
 
     /**
-     * @return (Available since v1.210.0) The ID of system disk.
+     * @return (String, Available since v1.210.0) The ID of system disk.
      * 
      */
     public Optional<Output<String>> systemDiskId() {
@@ -1539,14 +1647,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+     * Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
      * 
      */
     @Import(name="systemDiskSize")
     private @Nullable Output<Integer> systemDiskSize;
 
     /**
-     * @return Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+     * @return Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
      * 
      */
     public Optional<Output<Integer>> systemDiskSize() {
@@ -1660,6 +1768,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     private InstanceState() {}
 
     private InstanceState(InstanceState $) {
+        this.additionalAttributes = $.additionalAttributes;
         this.allocatePublicIp = $.allocatePublicIp;
         this.autoReleaseTime = $.autoReleaseTime;
         this.autoRenewPeriod = $.autoRenewPeriod;
@@ -1707,6 +1816,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         this.maintenanceAction = $.maintenanceAction;
         this.maintenanceNotify = $.maintenanceNotify;
         this.maintenanceTime = $.maintenanceTime;
+        this.managedHostId = $.managedHostId;
         this.memory = $.memory;
         this.networkCardIndex = $.networkCardIndex;
         this.networkInterfaceId = $.networkInterfaceId;
@@ -1779,6 +1889,43 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param additionalAttributes A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+         * 
+         * &gt; **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalAttributes(@Nullable Output<List<String>> additionalAttributes) {
+            $.additionalAttributes = additionalAttributes;
+            return this;
+        }
+
+        /**
+         * @param additionalAttributes A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+         * 
+         * &gt; **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalAttributes(List<String> additionalAttributes) {
+            return additionalAttributes(Output.of(additionalAttributes));
+        }
+
+        /**
+         * @param additionalAttributes A set of additional attributes that the provider requests when reading the instance through the `DescribeInstances` API. It only affects the data returned during `terraform refresh` and `pulumi import`, and changing it does not trigger any API call that modifies the instance. Configured values are merged into the default set of `META_OPTIONS`, `NETWORK_PRIMARY_ENI_IP`, `LOGIN_AS_NON_ROOT`, `DISK_HIGH_DENSITY_MODE` and `CPU_OPTIONS_TOPOLOGY_TYPE` that the provider always requests, so existing reads keep working. Other useful values include `DDH_CLUSTER`, `PRIVATE_DNS_OPTIONS`, `CURRENT_OS_NVME_SUPPORTED` and `MANAGED_HOST_ID`.
+         * 
+         * &gt; **NOTE:** The provider always merges its five default attributes into every `DescribeInstances` query and the API accepts at most `10` values, so at most `5` additional values can be set here. `MANAGED_HOST_ID` is requested only when configured here and makes the API return the managed host ID inside `AdditionalInfo`; the state value of `managedHostId` is refreshed from the response only when `managedHostId` is configured.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder additionalAttributes(String... additionalAttributes) {
+            return additionalAttributes(List.of(additionalAttributes));
+        }
+
+        /**
          * @param allocatePublicIp Field `allocatePublicIp` has been deprecated from provider version 1.7.0. Setting  `internetMaxBandwidthOut` larger than 0 will allocate public ip for instance.
          * 
          * @return builder
@@ -1831,7 +1978,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+         * @param autoRenewPeriod Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
          * - [1, 2, 3, 6, 12] when `periodUnit` in &#34;Month&#34;
          * - [1, 2, 3] when `periodUnit` in &#34;Week&#34;
          * 
@@ -1844,7 +1991,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to 1. Valid value:
+         * @param autoRenewPeriod Auto renewal period of an instance, in the unit of month. It is valid when `instanceChargeType` is `PrePaid`. Default to `1`. Valid value:
          * - [1, 2, 3, 6, 12] when `periodUnit` in &#34;Month&#34;
          * - [1, 2, 3] when `periodUnit` in &#34;Week&#34;
          * 
@@ -1877,7 +2024,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The number of vCPUs.
+         * @param cpu (Int) The number of vCPUs.
          * 
          * @return builder
          * 
@@ -1888,7 +2035,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cpu The number of vCPUs.
+         * @param cpu (Int) The number of vCPUs.
          * 
          * @return builder
          * 
@@ -1919,7 +2066,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.232.0) The time when the instance was created.
+         * @param createTime (String, Available since v1.232.0) The time when the instance was created.
          * 
          * @return builder
          * 
@@ -1930,7 +2077,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.232.0) The time when the instance was created.
+         * @param createTime (String, Available since v1.232.0) The time when the instance was created.
          * 
          * @return builder
          * 
@@ -1940,7 +2087,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+         * 
          * &gt; **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
          * 
          * @return builder
@@ -1952,7 +2100,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: &#39;Standard&#39;, &#39;Unlimited&#39;.
+         * @param creditSpecification Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
+         * 
          * &gt; **NOTE:** `creditSpecification` is only supported by burstable instance families (e.g. `t5`, `t6`). For an existing or imported instance whose instance type does not support credit specification, this field is empty in the state and configuring it does not take effect; no change will be applied, which avoids the `Credit.NotFound` error from the API.
          * 
          * @return builder
@@ -1994,7 +2143,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dedicatedHostId The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+         * @param dedicatedHostId The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
          * 
          * @return builder
          * 
@@ -2005,7 +2154,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dedicatedHostId The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts.
+         * @param dedicatedHostId The ID of the dedicated host on which to create the instance. If you set the DedicatedHostId parameter, the `spotStrategy` and `spotPriceLimit` parameters cannot be set. This is because preemptible instances cannot be created on dedicated hosts. It conflicts with `spotStrategy`, `spotPriceLimit` and `managedHostId`.
          * 
          * @return builder
          * 
@@ -2036,7 +2185,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deploymentSetGroupNo The group number of the instance in a deployment set when the deployment set is use.
+         * @param deploymentSetGroupNo (String) The group number of the instance in a deployment set when the deployment set is use.
          * 
          * @return builder
          * 
@@ -2047,7 +2196,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deploymentSetGroupNo The group number of the instance in a deployment set when the deployment set is use.
+         * @param deploymentSetGroupNo (String) The group number of the instance in a deployment set when the deployment set is use.
          * 
          * @return builder
          * 
@@ -2057,7 +2206,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deploymentSetId The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when &#39;deployment_set_id&#39; = &#34;&#34;.
+         * @param deploymentSetId The ID of the deployment set to which to deploy the instance.
+         * 
+         * &gt; **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when `deploymentSetId` = &#34;&#34;.
          * 
          * @return builder
          * 
@@ -2068,7 +2219,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deploymentSetId The ID of the deployment set to which to deploy the instance. **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when &#39;deployment_set_id&#39; = &#34;&#34;.
+         * @param deploymentSetId The ID of the deployment set to which to deploy the instance.
+         * 
+         * &gt; **NOTE:** From version 1.176.0, instance&#39;s deploymentSetId can be removed when `deploymentSetId` = &#34;&#34;.
          * 
          * @return builder
          * 
@@ -2099,7 +2252,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dryRun Specifies whether to send a dry-run request. Default to false.
+         * @param dryRun Specifies whether to send a dry-run request. Default to `false`.
          * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
          * - false: A request is sent. If the validation succeeds, the instance is created.
          * 
@@ -2112,7 +2265,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dryRun Specifies whether to send a dry-run request. Default to false.
+         * @param dryRun Specifies whether to send a dry-run request. Default to `false`.
          * - true: Only a dry-run request is sent and no instance is created. The system checks whether the required parameters are set, and validates the request format, service permissions, and available ECS instances. If the validation fails, the corresponding error code is returned. If the validation succeeds, the `DryRunOperation` error code is returned.
          * - false: A request is sent. If the validation succeeds, the instance is created.
          * 
@@ -2195,7 +2348,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expiredTime (Available since v1.232.0) The expiration time of the instance.
+         * @param expiredTime (String, Available since v1.232.0) The expiration time of the instance.
          * 
          * @return builder
          * 
@@ -2206,7 +2359,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expiredTime (Available since v1.232.0) The expiration time of the instance.
+         * @param expiredTime (String, Available since v1.232.0) The expiration time of the instance.
          * 
          * @return builder
          * 
@@ -2217,7 +2370,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param forceDelete If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-         * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;.
+         * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -2229,7 +2382,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param forceDelete If it is true, the `PrePaid` instance will be change to `PostPaid` and then deleted forcibly.
-         * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;.
+         * However, because of changing instance charge type has CPU core count quota limitation, so strongly recommand that &#34;Don&#39;t modify instance charge type frequentlly in one month&#34;. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -2304,7 +2457,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpPutResponseHopLimit **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+         * @param httpPutResponseHopLimit &gt; **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
          * 
          * @return builder
          * 
@@ -2315,7 +2468,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpPutResponseHopLimit **NOTE:**: This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: 1 to 64. Default value: 1.
+         * @param httpPutResponseHopLimit &gt; **NOTE:** : This parameter is not available for use yet. The HTTP PUT response hop limit for accessing instance metadata. Valid values: `1` to `64`. Default value: `1`.
          * 
          * @return builder
          * 
@@ -2325,9 +2478,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpTokens Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+         * @param httpTokens Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
          * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-         * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
          * 
          * @return builder
          * 
@@ -2338,9 +2490,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpTokens Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: optional. Valid values:
+         * @param httpTokens Specifies whether to forcefully use the security-enhanced mode (IMDSv2) to access instance metadata. Default value: `optional`. Valid values:
          * - optional: does not forcefully use the security-enhanced mode (IMDSv2).
-         * - required: forcefully uses the security-enhanced mode (IMDSv2). After you set this parameter to required, you cannot access instance metadata in normal mode.
          * 
          * @return builder
          * 
@@ -2350,7 +2501,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageId The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+         * @param imageId The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
          * 
          * @return builder
          * 
@@ -2361,7 +2512,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageId The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:
+         * @param imageId The Image to use for the instance. ECS instance&#39;s image can be replaced via changing `imageId`. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `imageId`. How the change is applied is controlled by the provider argument `features.ecs_instance.replace_on_image_update`:. At least one of `imageId`, `launchTemplateId` and `launchTemplateName` must be specified.
          * 
          * @return builder
          * 
@@ -2392,7 +2543,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param includeDataDisks Whether to change instance disks charge type when changing instance charge type.
+         * @param includeDataDisks Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -2403,7 +2554,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param includeDataDisks Whether to change instance disks charge type when changing instance charge type.
+         * @param includeDataDisks Whether to change instance disks charge type when changing instance charge type. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -2413,10 +2564,15 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-         * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+         * @param instanceChargeType The billing method of the instance. Supported values:
+         * - `PrePaid`: Subscription.
+         * - `PostPaid`: Pay-as-you-go.
+         * 
+         * &gt; **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
          * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
          * there strongly recommends that `Don&#39;t change instanceChargeType frequentlly in one month`.
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
          * 
          * @return builder
          * 
@@ -2427,10 +2583,15 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceChargeType Valid values are `PrePaid`, `PostPaid`. **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
-         * **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
+         * @param instanceChargeType The billing method of the instance. Supported values:
+         * - `PrePaid`: Subscription.
+         * - `PostPaid`: Pay-as-you-go.
+         * 
+         * &gt; **NOTE:** Since 1.9.6, it can be changed each other between `PostPaid` and `PrePaid`.
          * However, since [some limitation about CPU core count in one month](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/modifyinstancechargetype),
          * there strongly recommends that `Don&#39;t change instanceChargeType frequentlly in one month`.
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `PostPaid` will be removed.
          * 
          * @return builder
          * 
@@ -2461,7 +2622,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceName The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+         * @param instanceName The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://.
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
          * 
          * @return builder
          * 
@@ -2472,7 +2635,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceName The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://. **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
+         * @param instanceName The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with http:// or https://.
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `ECS-Instance` will be removed.
          * 
          * @return builder
          * 
@@ -2482,7 +2647,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+         * @param instanceType The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
          * 
          * @return builder
          * 
@@ -2493,7 +2658,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`.
+         * @param instanceType The type of instance to start. When it is changed, the instance will reboot to make the change take effect. If you do not use `launchTemplateId` or `launchTemplateName` to specify a launch template, you must specify `instanceType`. At least one of `instanceType`, `launchTemplateId` and `launchTemplateName` must be specified.
          * 
          * @return builder
          * 
@@ -2503,7 +2668,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, &#39;PrePaid&#39; instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;. **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+         * @param internetChargeType Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;.
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
          * 
          * @return builder
          * 
@@ -2514,7 +2681,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetChargeType Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, &#39;PrePaid&#39; instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;. **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
+         * @param internetChargeType Internet charge type of the instance, Valid values are `PayByBandwidth`, `PayByTraffic`. At present, `PrePaid` instance cannot change the value to &#34;PayByBandwidth&#34; from &#34;PayByTraffic&#34;.
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `PayByTraffic` will be removed.
          * 
          * @return builder
          * 
@@ -2551,7 +2720,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetMaxBandwidthOut Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+         * @param internetMaxBandwidthOut Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `0` will be removed.
          * 
          * @return builder
          * 
@@ -2562,7 +2733,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param internetMaxBandwidthOut Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100]. **NOTE:** From version 1.243.0, the default value `0` will be removed.
+         * @param internetMaxBandwidthOut Maximum outgoing bandwidth to the public network, measured in Mbps (Mega bit per second). Value range:  [0, 100].
+         * 
+         * &gt; **NOTE:** From version 1.243.0, the default value `0` will be removed.
          * 
          * @return builder
          * 
@@ -2572,7 +2745,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
          * 
          * @return builder
          * 
@@ -2583,7 +2758,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
          * 
          * @return builder
          * 
@@ -2593,7 +2770,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+         * 
+         * &gt; **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
          * 
          * @return builder
          * 
@@ -2604,7 +2783,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+         * 
+         * &gt; **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
          * 
          * @return builder
          * 
@@ -2614,7 +2795,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
+         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
+         * 
+         * &gt; **NOTE:** From version 1.241.0, `ipv6Addresses` can be modified.
          * 
          * @return builder
          * 
@@ -2645,8 +2828,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyName The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+         * @param keyName The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+         * 
          * &gt; **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+         * 
+         * &gt; **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
          * 
          * @return builder
          * 
@@ -2657,8 +2843,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keyName The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid. **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
+         * @param keyName The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
+         * 
          * &gt; **NOTE:** When modifying `keyName`, if the instance status is `Running`, the ECS instance will be rebooted; If the instance status is `Stopped`, the ECS instance status will be changed to `Running`.
+         * 
+         * &gt; **NOTE:** From version 1.268.0, `keyName` can be modified. If you want to use `keyName`, We recommend you to use the resource alicloud_ecs_key_pair_attachment.
          * 
          * @return builder
          * 
@@ -2842,7 +3031,36 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memory The memory size of the instance. Unit: MiB.
+         * @param managedHostId The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+         * 
+         * &gt; **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedHostId(@Nullable Output<String> managedHostId) {
+            $.managedHostId = managedHostId;
+            return this;
+        }
+
+        /**
+         * @param managedHostId The ID of the managed host on which to create the instance, such as `mh-f2d3647ca21****`. The managed host refers to the physical machine in the intelligent fully-managed resource pool. It conflicts with `dedicatedHostId`.
+         * 
+         * &gt; **NOTE:** The managed host of an instance cannot be changed after creation. Modifying it in the configuration triggers a replacement of the instance. The API returns the managed host ID only when `additionalAttributes` contains `MANAGED_HOST_ID`, and the value is refreshed into the state only while `managedHostId` is configured.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `managedHostId` and `dedicatedHostId` parameters.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder managedHostId(String managedHostId) {
+            return managedHostId(Output.of(managedHostId));
+        }
+
+        /**
+         * @param memory (Int) The memory size of the instance. Unit: MiB.
          * 
          * @return builder
          * 
@@ -2853,7 +3071,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memory The memory size of the instance. Unit: MiB.
+         * @param memory (Int) The memory size of the instance. Unit: MiB.
          * 
          * @return builder
          * 
@@ -2939,7 +3157,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder networkInterfaces(@Nullable Output<InstanceNetworkInterfacesArgs> networkInterfaces) {
+        public Builder networkInterfaces(@Nullable Output<List<InstanceNetworkInterfaceArgs>> networkInterfaces) {
             $.networkInterfaces = networkInterfaces;
             return this;
         }
@@ -2950,12 +3168,24 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * @return builder
          * 
          */
-        public Builder networkInterfaces(InstanceNetworkInterfacesArgs networkInterfaces) {
+        public Builder networkInterfaces(List<InstanceNetworkInterfaceArgs> networkInterfaces) {
             return networkInterfaces(Output.of(networkInterfaces));
         }
 
         /**
-         * @param operatorType The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+         * @param networkInterfaces The list of network interfaces created with instance. **Note: The parameter is immutable after resource creation.** See `networkInterfaces` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkInterfaces(InstanceNetworkInterfaceArgs... networkInterfaces) {
+            return networkInterfaces(List.of(networkInterfaces));
+        }
+
+        /**
+         * @param operatorType The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+         * 
+         * &gt; **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
          * 
          * @return builder
          * 
@@ -2966,7 +3196,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param operatorType The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`. **NOTE:**  When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
+         * @param operatorType The operation type. It is valid when `instanceChargeType` is `PrePaid`. Default value: `upgrade`. Valid values: `upgrade`, `downgrade`.
+         * 
+         * &gt; **NOTE:** When the new instance type specified by the `instanceType` parameter has lower specifications than the current instance type, you must set `operatorType` to `downgrade`.
          * 
          * @return builder
          * 
@@ -2976,7 +3208,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osName The name of the operating system of the instance.
+         * @param osName (String) The name of the operating system of the instance.
          * 
          * @return builder
          * 
@@ -2987,7 +3219,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osName The name of the operating system of the instance.
+         * @param osName (String) The name of the operating system of the instance.
          * 
          * @return builder
          * 
@@ -2997,7 +3229,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osType The type of the operating system of the instance.
+         * @param osType (String) The type of the operating system of the instance.
          * 
          * @return builder
          * 
@@ -3008,7 +3240,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osType The type of the operating system of the instance.
+         * @param osType (String) The type of the operating system of the instance.
          * 
          * @return builder
          * 
@@ -3089,7 +3321,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit The duration unit that you will buy the resource. It is valid when `instanceChargeType` is &#39;PrePaid&#39;. Valid value: [&#34;Week&#34;, &#34;Month&#34;]. Default to &#34;Month&#34;.
+         * @param periodUnit The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
          * 
          * @return builder
          * 
@@ -3100,7 +3332,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit The duration unit that you will buy the resource. It is valid when `instanceChargeType` is &#39;PrePaid&#39;. Valid value: [&#34;Week&#34;, &#34;Month&#34;]. Default to &#34;Month&#34;.
+         * @param periodUnit The duration unit that you will buy the resource. It is valid when `instanceChargeType` is `PrePaid`. Valid value: `Week`, `Month`. Default to `Month`. Valid values: `Week`, `Month`.
          * 
          * @return builder
          * 
@@ -3110,7 +3342,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param primaryIpAddress The primary private IP address of the ENI.
+         * @param primaryIpAddress (String) The primary private IP address of the ENI.
          * 
          * @return builder
          * 
@@ -3121,7 +3353,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param primaryIpAddress The primary private IP address of the ENI.
+         * @param primaryIpAddress (String) The primary private IP address of the ENI.
          * 
          * @return builder
          * 
@@ -3175,8 +3407,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param privatePoolOptionsMatchCriteria The type of the private pool. Default value: `None`. Valid values:
          * - `Open`: Open private pool.
-         * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+         * - `Target`: Specified private pool.
          * - `None`: No private pool. The capacity in private pools is not used.
+         * 
+         * &gt; **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
          * 
          * @return builder
          * 
@@ -3189,8 +3423,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param privatePoolOptionsMatchCriteria The type of the private pool. Default value: `None`. Valid values:
          * - `Open`: Open private pool.
-         * - `Target`: Specified private pool. **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
+         * - `Target`: Specified private pool.
          * - `None`: No private pool. The capacity in private pools is not used.
+         * 
+         * &gt; **NOTE:** If `privatePoolOptionsMatchCriteria` is set to `Target`, `privatePoolOptionsId` is required.
          * 
          * @return builder
          * 
@@ -3200,7 +3436,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicIp The instance public ip.
+         * @param publicIp (String) The instance public ip.
          * 
          * @return builder
          * 
@@ -3211,7 +3447,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param publicIp The instance public ip.
+         * @param publicIp (String) The instance public ip.
          * 
          * @return builder
          * 
@@ -3242,7 +3478,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalStatus Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to &#34;Normal&#34;. Valid values:
+         * @param renewalStatus Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
          * - `AutoRenewal`: Enable auto renewal.
          * - `Normal`: Disable auto renewal.
          * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -3256,7 +3492,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalStatus Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to &#34;Normal&#34;. Valid values:
+         * @param renewalStatus Whether to renew an ECS instance automatically or not. It is valid when `instanceChargeType` is `PrePaid`. Default to `Normal`. Valid values:
          * - `AutoRenewal`: Enable auto renewal.
          * - `Normal`: Disable auto renewal.
          * - `NotRenewal`: No renewal any longer. After you specify this value, Alibaba Cloud stop sending notification of instance expiry, and only gives a brief reminder on the third day before the instance expiry.
@@ -3290,7 +3526,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleName The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+         * @param roleName The name of the Resource Access Management (RAM) role.
          * 
          * &gt; **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
          * 
@@ -3302,9 +3538,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * 
          * &gt; **NOTE:** From version 1.7.0, setting &#34;internetMaxBandwidthOut&#34; larger than 0 can allocate a public IP for an instance.
          * Setting &#34;internetMaxBandwidthOut&#34; to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-         * However, at present, &#39;PrePaid&#39; instance cannot narrow its max bandwidth out when its &#39;internet_charge_type&#39; is &#34;PayByBandwidth&#34;.
+         * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is &#34;PayByBandwidth&#34;.
          * 
          * &gt; **NOTE:** From version 1.7.0, instance&#39;s type can be changed. When it is changed, the instance will reboot to make the change take effect.
+         * 
+         * &gt; **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
          * 
          * @return builder
          * 
@@ -3318,7 +3556,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleName The name of the Resource Access Management (RAM) role. **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
+         * @param roleName The name of the Resource Access Management (RAM) role.
          * 
          * &gt; **NOTE:** System disk category `cloud` has been outdated and it only can be used none I/O Optimized ECS instances. Recommend `cloudEfficiency` and `cloudSsd` disk.
          * 
@@ -3330,9 +3568,11 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
          * 
          * &gt; **NOTE:** From version 1.7.0, setting &#34;internetMaxBandwidthOut&#34; larger than 0 can allocate a public IP for an instance.
          * Setting &#34;internetMaxBandwidthOut&#34; to 0 can release allocated public IP for VPC instance(For Classic instnace, its public IP cannot be release once it allocated, even thougth its bandwidth out is 0).
-         * However, at present, &#39;PrePaid&#39; instance cannot narrow its max bandwidth out when its &#39;internet_charge_type&#39; is &#34;PayByBandwidth&#34;.
+         * However, at present, `PrePaid` instance cannot narrow its max bandwidth out when its `internetChargeType` is &#34;PayByBandwidth&#34;.
          * 
          * &gt; **NOTE:** From version 1.7.0, instance&#39;s type can be changed. When it is changed, the instance will reboot to make the change take effect.
+         * 
+         * &gt; **NOTE:** From version 1.250.0, If you want to use `roleName`, We recommend you to use the resource alicloud_ecs_ram_role_attachment. Field `roleName` has been deprecated from provider version 1.275.0. New resource alicloud.ecs.RamRoleAttachment instead. From version 1.276.0, `roleName` can be modified.
          * 
          * @return builder
          * 
@@ -3345,7 +3585,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryPrivateIpAddressCount The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+         * @param secondaryPrivateIpAddressCount The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+         * 
+         * &gt; **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
          * 
          * @return builder
          * 
@@ -3356,7 +3598,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryPrivateIpAddressCount The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
+         * @param secondaryPrivateIpAddressCount The number of private IP addresses to be automatically assigned from within the CIDR block of the vswitch. It conflicts with `secondaryPrivateIps`.
+         * 
+         * &gt; **NOTE:** To assign secondary private IP addresses, you must specify `secondaryPrivateIps` or `secondaryPrivateIpAddressCount` but not both.
          * 
          * @return builder
          * 
@@ -3366,7 +3610,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryPrivateIps A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+         * @param secondaryPrivateIps A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
          * 
          * @return builder
          * 
@@ -3377,7 +3621,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryPrivateIps A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+         * @param secondaryPrivateIps A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
          * 
          * @return builder
          * 
@@ -3387,7 +3631,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secondaryPrivateIps A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch.
+         * @param secondaryPrivateIps A list of Secondary private IP addresses which is selected from within the CIDR block of the vSwitch. It conflicts with `secondaryPrivateIpAddressCount`.
          * 
          * @return builder
          * 
@@ -3397,9 +3641,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityEnhancementStrategy The security enhancement strategy.
-         * - Active: Enable security enhancement strategy, it only works on system images.
-         * - Deactive: Disable security enhancement strategy, it works on all images.
+         * @param securityEnhancementStrategy The security enhancement strategy. Supported values:
+         * - `Active`: Enables the security enhancement strategy; it only works on system images.
+         * - `Deactive`: Disables the security enhancement strategy; it works on all images.
          * 
          * &gt; **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
          * 
@@ -3412,9 +3656,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityEnhancementStrategy The security enhancement strategy.
-         * - Active: Enable security enhancement strategy, it only works on system images.
-         * - Deactive: Disable security enhancement strategy, it works on all images.
+         * @param securityEnhancementStrategy The security enhancement strategy. Supported values:
+         * - `Active`: Enables the security enhancement strategy; it only works on system images.
+         * - `Deactive`: Disables the security enhancement strategy; it works on all images.
          * 
          * &gt; **NOTE:** The ECS API does not return `securityEnhancementStrategy`, so the provider cannot read it back into the state. For an imported instance (or an instance created without this field), the state value is empty; in this case, configuring or changing `securityEnhancementStrategy` is ignored and will not force the instance to be recreated.
          * 
@@ -3530,7 +3774,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotPriceLimit The hourly price threshold of a instance, and it takes effect only when parameter &#39;spot_strategy&#39; is &#39;SpotWithPriceLimit&#39;. Three decimals is allowed at most.
+         * @param spotPriceLimit The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
          * 
          * @return builder
          * 
@@ -3541,7 +3785,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotPriceLimit The hourly price threshold of a instance, and it takes effect only when parameter &#39;spot_strategy&#39; is &#39;SpotWithPriceLimit&#39;. Three decimals is allowed at most.
+         * @param spotPriceLimit The hourly price threshold of a instance, and it takes effect only when parameter `spotStrategy` is `SpotWithPriceLimit`. Three decimals is allowed at most.
          * 
          * @return builder
          * 
@@ -3551,12 +3795,12 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotStrategy The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is &#39;PostPaid&#39;. Value range:
+         * @param spotStrategy The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
          * - NoSpot: A regular Pay-As-You-Go instance.
-         * - SpotWithPriceLimit: A price threshold for a spot instance
-         * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+         * - `SpotWithPriceLimit`: A price threshold for a spot instance
+         * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
          * 
-         * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+         * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
          * 
          * @return builder
          * 
@@ -3567,12 +3811,12 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotStrategy The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is &#39;PostPaid&#39;. Value range:
+         * @param spotStrategy The spot strategy of a Pay-As-You-Go instance, and it takes effect only when parameter `instanceChargeType` is `PostPaid`. Value range:
          * - NoSpot: A regular Pay-As-You-Go instance.
-         * - SpotWithPriceLimit: A price threshold for a spot instance
-         * - SpotAsPriceGo: A price that is based on the highest Pay-As-You-Go instance
+         * - `SpotWithPriceLimit`: A price threshold for a spot instance
+         * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance
          * 
-         * Default to NoSpot. Note: Currently, the spot instance only supports domestic site account.
+         * Default to `NoSpot`. Note: Currently, the spot instance only supports domestic site account.
          * 
          * @return builder
          * 
@@ -3582,7 +3826,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startTime (Available since v1.232.0) The time when the instance was last started.
+         * @param startTime (String, Available since v1.232.0) The time when the instance was last started.
          * 
          * @return builder
          * 
@@ -3593,7 +3837,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param startTime (Available since v1.232.0) The time when the instance was last started.
+         * @param startTime (String, Available since v1.232.0) The time when the instance was last started.
          * 
          * @return builder
          * 
@@ -3603,7 +3847,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance status. Valid values: [&#34;Running&#34;, &#34;Stopped&#34;]. You can control the instance start and stop through this parameter. Default to `Running`.
+         * @param status The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
          * 
          * @return builder
          * 
@@ -3614,7 +3858,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The instance status. Valid values: [&#34;Running&#34;, &#34;Stopped&#34;]. You can control the instance start and stop through this parameter. Default to `Running`.
+         * @param status The instance status. Valid values: `Running`, `Stopped`. You can control the instance start and stop through this parameter. Default to `Running`.
          * 
          * @return builder
          * 
@@ -3624,7 +3868,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stoppedMode The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+         * @param stoppedMode The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+         * 
+         * &gt; **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+         * 
          * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
          * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
          * 
@@ -3637,7 +3884,10 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stoppedMode The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`,`KeepCharging`, `Not-applicable`. Default value: If the prerequisites required for enabling the economical mode are met, and you have enabled this mode in the ECS console, the default value is `StopCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode). Otherwise, the default value is `KeepCharging`. **Note:** `Not-applicable`: Economical mode is not applicable to the instance.`
+         * @param stoppedMode The stop mode of the pay-as-you-go instance. Valid values: `StopCharging`, `KeepCharging`, `Not-applicable`. The default value is `StopCharging` when the prerequisites required for enabling the economical mode are met and the mode is enabled in the ECS console; otherwise it is `KeepCharging`. For more information, see &#34;Enable the economical mode&#34; in [Economical mode](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/economical-mode).
+         * 
+         * &gt; **NOTE:** `Not-applicable`: Economical mode is not applicable to the instance.`
+         * 
          * * `KeepCharging`: standard mode. Billing of the instance continues after the instance is stopped, and resources are retained for the instance.
          * * `StopCharging`: economical mode. Billing of some resources of the instance stops after the instance is stopped. When the instance is stopped, its resources such as vCPUs, memory, and public IP address are released. You may be unable to restart the instance if some types of resources are out of stock in the current region.
          * 
@@ -3649,7 +3899,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskAutoSnapshotPolicyId The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+         * @param systemDiskAutoSnapshotPolicyId The ID of the automatic snapshot policy applied to the system disk.
+         * 
+         * &gt; **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
          * 
          * @return builder
          * 
@@ -3660,7 +3912,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskAutoSnapshotPolicyId The ID of the automatic snapshot policy applied to the system disk. **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
+         * @param systemDiskAutoSnapshotPolicyId The ID of the automatic snapshot policy applied to the system disk.
+         * 
+         * &gt; **NOTE:** If you want to use `systemDiskAutoSnapshotPolicyId`, We recommend you to use the resource alicloud_ecs_auto_snapshot_policy_attachment.
          * 
          * @return builder
          * 
@@ -3691,7 +3945,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskCategory Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+         * @param systemDiskCategory Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
          * 
          * @return builder
          * 
@@ -3702,7 +3956,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskCategory Valid values are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`. only is used to some none I/O optimized instance. Valid values `cloudAuto` Available since v1.184.0.
+         * @param systemDiskCategory Valid values: `all`, `localDisk`, `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`, `cloudAuto`, `cloudEssdEntry`, `cloudEssdXc0`, `cloudEssdXc1`. only is used to some none I/O optimized instance. `cloudAuto` is Available since v1.184.0. `cloudEssdXc0` and `cloudEssdXc1` are Available since v2.2.0 and only supported in government cloud (政务云) regions.
          * 
          * @return builder
          * 
@@ -3775,7 +4029,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskId (Available since v1.210.0) The ID of system disk.
+         * @param systemDiskId (String, Available since v1.210.0) The ID of system disk.
          * 
          * @return builder
          * 
@@ -3786,7 +4040,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskId (Available since v1.210.0) The ID of system disk.
+         * @param systemDiskId (String, Available since v1.210.0) The ID of system disk.
          * 
          * @return builder
          * 
@@ -3880,7 +4134,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskSize Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+         * @param systemDiskSize Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
          * 
          * @return builder
          * 
@@ -3891,7 +4145,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDiskSize Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. Default value: max{40, ImageSize}.
+         * @param systemDiskSize Size of the system disk, measured in GiB. Value range: [20, 500]. The specified value must be equal to or greater than max{20, Imagesize}. The default value is `max{40, ImageSize}`.
          * 
          * @return builder
          * 

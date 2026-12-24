@@ -59,7 +59,7 @@ class GetKubernetesAddonsResult:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The id of kubernetes cluster.
+        (String) The id of kubernetes cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -85,7 +85,7 @@ class GetKubernetesAddonsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of addon names.
+        (List) A list of addon names.
         """
         return pulumi.get(self, "names")
 
@@ -152,7 +152,7 @@ def get_kubernetes_addons(cluster_id: Optional[_builtins.str] = None,
 
 
     :param _builtins.str cluster_id: The id of kubernetes cluster.
-    :param Sequence[_builtins.str] ids: A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure <cluster_ud>:<addon_name>.
+    :param Sequence[_builtins.str] ids: A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `<cluster_ud>:<addon_name>`.
     :param _builtins.str name_regex: A regex string to filter results by addon name.
     """
     __args__ = dict()
@@ -217,7 +217,7 @@ def get_kubernetes_addons_output(cluster_id: pulumi.Input[Optional[_builtins.str
 
 
     :param _builtins.str cluster_id: The id of kubernetes cluster.
-    :param Sequence[_builtins.str] ids: A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure <cluster_ud>:<addon_name>.
+    :param Sequence[_builtins.str] ids: A list of addon IDs. The id of addon consists of the cluster id and the addon name, with the structure `<cluster_ud>:<addon_name>`.
     :param _builtins.str name_regex: A regex string to filter results by addon name.
     """
     __args__ = dict()

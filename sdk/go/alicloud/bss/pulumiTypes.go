@@ -13,22 +13,819 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type GetOpenApiAccountBillItem struct {
+	// (Float) The amount adjusted by the service for the record, in the currency of the account.
+	AdjustAmount float64 `pulumi:"adjustAmount"`
+	// (String) The ID of the billing account the record was settled with.
+	BillAccountId string `pulumi:"billAccountId"`
+	// (String) The name of the billing account the record was settled with.
+	BillAccountName string `pulumi:"billAccountName"`
+	// The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billingCycle`.
+	BillingDate string `pulumi:"billingDate"`
+	// (String) The business type of the record.
+	BizType string `pulumi:"bizType"`
+	// (Float) The cash amount of the record.
+	CashAmount float64 `pulumi:"cashAmount"`
+	// (String) The cost unit the record belongs to.
+	CostUnit string `pulumi:"costUnit"`
+	// (String) The currency of the amounts of the record.
+	Currency string `pulumi:"currency"`
+	// (Float) The amount settled by cash coupons.
+	DeductedByCashCoupons float64 `pulumi:"deductedByCashCoupons"`
+	// (Float) The amount settled by coupons.
+	DeductedByCoupons float64 `pulumi:"deductedByCoupons"`
+	// (Float) The amount settled by prepaid cards.
+	DeductedByPrepaidCard float64 `pulumi:"deductedByPrepaidCard"`
+	// (Float) The discount applied to the record.
+	InvoiceDiscount float64 `pulumi:"invoiceDiscount"`
+	// (Float) The amount still to be settled.
+	OutstandingAmount float64 `pulumi:"outstandingAmount"`
+	// (String) The UID of the resource owner account.
+	OwnerId string `pulumi:"ownerId"`
+	// (String) The name of the resource owner account.
+	OwnerName string `pulumi:"ownerName"`
+	// (Float) The amount paid for the record.
+	PaymentAmount float64 `pulumi:"paymentAmount"`
+	// (String) The product code of the expense center, which differs from the `productCode` of some products.
+	PipCode string `pulumi:"pipCode"`
+	// (Float) The payable amount of the record, before the settlement channels are applied.
+	PretaxAmount float64 `pulumi:"pretaxAmount"`
+	// (Float) The original amount of the record.
+	PretaxGrossAmount float64 `pulumi:"pretaxGrossAmount"`
+	// The product code to limit the query to, such as `ecs`. Requires `isGroupByProduct = true`: the service returns the product code of a record only in a product-grouped query, so the data source can verify the returned records against the code only then, and the configuration is rejected otherwise. Every returned record is checked against the code and only the matching ones are exported, because the service has been observed to answer a filtered query with the bill of every product. A code no product can match is answered with an empty bill. When omitted the bill of every product is returned.
+	ProductCode string `pulumi:"productCode"`
+	// (String) The product name of the record. Present only when `isGroupByProduct` is `true`.
+	ProductName string `pulumi:"productName"`
+	// (String) The subscription type of the record: `Subscription` for prepaid, `PayAsYouGo` for postpaid. Present only when `isGroupByProduct` is `true`.
+	SubscriptionType string `pulumi:"subscriptionType"`
+}
+
+// GetOpenApiAccountBillItemInput is an input type that accepts GetOpenApiAccountBillItemArgs and GetOpenApiAccountBillItemOutput values.
+// You can construct a concrete instance of `GetOpenApiAccountBillItemInput` via:
+//
+//	GetOpenApiAccountBillItemArgs{...}
+type GetOpenApiAccountBillItemInput interface {
+	pulumi.Input
+
+	ToGetOpenApiAccountBillItemOutput() GetOpenApiAccountBillItemOutput
+	ToGetOpenApiAccountBillItemOutputWithContext(context.Context) GetOpenApiAccountBillItemOutput
+}
+
+type GetOpenApiAccountBillItemArgs struct {
+	// (Float) The amount adjusted by the service for the record, in the currency of the account.
+	AdjustAmount pulumi.Float64Input `pulumi:"adjustAmount"`
+	// (String) The ID of the billing account the record was settled with.
+	BillAccountId pulumi.StringInput `pulumi:"billAccountId"`
+	// (String) The name of the billing account the record was settled with.
+	BillAccountName pulumi.StringInput `pulumi:"billAccountName"`
+	// The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billingCycle`.
+	BillingDate pulumi.StringInput `pulumi:"billingDate"`
+	// (String) The business type of the record.
+	BizType pulumi.StringInput `pulumi:"bizType"`
+	// (Float) The cash amount of the record.
+	CashAmount pulumi.Float64Input `pulumi:"cashAmount"`
+	// (String) The cost unit the record belongs to.
+	CostUnit pulumi.StringInput `pulumi:"costUnit"`
+	// (String) The currency of the amounts of the record.
+	Currency pulumi.StringInput `pulumi:"currency"`
+	// (Float) The amount settled by cash coupons.
+	DeductedByCashCoupons pulumi.Float64Input `pulumi:"deductedByCashCoupons"`
+	// (Float) The amount settled by coupons.
+	DeductedByCoupons pulumi.Float64Input `pulumi:"deductedByCoupons"`
+	// (Float) The amount settled by prepaid cards.
+	DeductedByPrepaidCard pulumi.Float64Input `pulumi:"deductedByPrepaidCard"`
+	// (Float) The discount applied to the record.
+	InvoiceDiscount pulumi.Float64Input `pulumi:"invoiceDiscount"`
+	// (Float) The amount still to be settled.
+	OutstandingAmount pulumi.Float64Input `pulumi:"outstandingAmount"`
+	// (String) The UID of the resource owner account.
+	OwnerId pulumi.StringInput `pulumi:"ownerId"`
+	// (String) The name of the resource owner account.
+	OwnerName pulumi.StringInput `pulumi:"ownerName"`
+	// (Float) The amount paid for the record.
+	PaymentAmount pulumi.Float64Input `pulumi:"paymentAmount"`
+	// (String) The product code of the expense center, which differs from the `productCode` of some products.
+	PipCode pulumi.StringInput `pulumi:"pipCode"`
+	// (Float) The payable amount of the record, before the settlement channels are applied.
+	PretaxAmount pulumi.Float64Input `pulumi:"pretaxAmount"`
+	// (Float) The original amount of the record.
+	PretaxGrossAmount pulumi.Float64Input `pulumi:"pretaxGrossAmount"`
+	// The product code to limit the query to, such as `ecs`. Requires `isGroupByProduct = true`: the service returns the product code of a record only in a product-grouped query, so the data source can verify the returned records against the code only then, and the configuration is rejected otherwise. Every returned record is checked against the code and only the matching ones are exported, because the service has been observed to answer a filtered query with the bill of every product. A code no product can match is answered with an empty bill. When omitted the bill of every product is returned.
+	ProductCode pulumi.StringInput `pulumi:"productCode"`
+	// (String) The product name of the record. Present only when `isGroupByProduct` is `true`.
+	ProductName pulumi.StringInput `pulumi:"productName"`
+	// (String) The subscription type of the record: `Subscription` for prepaid, `PayAsYouGo` for postpaid. Present only when `isGroupByProduct` is `true`.
+	SubscriptionType pulumi.StringInput `pulumi:"subscriptionType"`
+}
+
+func (GetOpenApiAccountBillItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpenApiAccountBillItem)(nil)).Elem()
+}
+
+func (i GetOpenApiAccountBillItemArgs) ToGetOpenApiAccountBillItemOutput() GetOpenApiAccountBillItemOutput {
+	return i.ToGetOpenApiAccountBillItemOutputWithContext(context.Background())
+}
+
+func (i GetOpenApiAccountBillItemArgs) ToGetOpenApiAccountBillItemOutputWithContext(ctx context.Context) GetOpenApiAccountBillItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpenApiAccountBillItemOutput)
+}
+
+// GetOpenApiAccountBillItemArrayInput is an input type that accepts GetOpenApiAccountBillItemArray and GetOpenApiAccountBillItemArrayOutput values.
+// You can construct a concrete instance of `GetOpenApiAccountBillItemArrayInput` via:
+//
+//	GetOpenApiAccountBillItemArray{ GetOpenApiAccountBillItemArgs{...} }
+type GetOpenApiAccountBillItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOpenApiAccountBillItemArrayOutput() GetOpenApiAccountBillItemArrayOutput
+	ToGetOpenApiAccountBillItemArrayOutputWithContext(context.Context) GetOpenApiAccountBillItemArrayOutput
+}
+
+type GetOpenApiAccountBillItemArray []GetOpenApiAccountBillItemInput
+
+func (GetOpenApiAccountBillItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpenApiAccountBillItem)(nil)).Elem()
+}
+
+func (i GetOpenApiAccountBillItemArray) ToGetOpenApiAccountBillItemArrayOutput() GetOpenApiAccountBillItemArrayOutput {
+	return i.ToGetOpenApiAccountBillItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpenApiAccountBillItemArray) ToGetOpenApiAccountBillItemArrayOutputWithContext(ctx context.Context) GetOpenApiAccountBillItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpenApiAccountBillItemArrayOutput)
+}
+
+type GetOpenApiAccountBillItemOutput struct{ *pulumi.OutputState }
+
+func (GetOpenApiAccountBillItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpenApiAccountBillItem)(nil)).Elem()
+}
+
+func (o GetOpenApiAccountBillItemOutput) ToGetOpenApiAccountBillItemOutput() GetOpenApiAccountBillItemOutput {
+	return o
+}
+
+func (o GetOpenApiAccountBillItemOutput) ToGetOpenApiAccountBillItemOutputWithContext(ctx context.Context) GetOpenApiAccountBillItemOutput {
+	return o
+}
+
+// (Float) The amount adjusted by the service for the record, in the currency of the account.
+func (o GetOpenApiAccountBillItemOutput) AdjustAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.AdjustAmount }).(pulumi.Float64Output)
+}
+
+// (String) The ID of the billing account the record was settled with.
+func (o GetOpenApiAccountBillItemOutput) BillAccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.BillAccountId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the billing account the record was settled with.
+func (o GetOpenApiAccountBillItemOutput) BillAccountName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.BillAccountName }).(pulumi.StringOutput)
+}
+
+// The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billingCycle`.
+func (o GetOpenApiAccountBillItemOutput) BillingDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.BillingDate }).(pulumi.StringOutput)
+}
+
+// (String) The business type of the record.
+func (o GetOpenApiAccountBillItemOutput) BizType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.BizType }).(pulumi.StringOutput)
+}
+
+// (Float) The cash amount of the record.
+func (o GetOpenApiAccountBillItemOutput) CashAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.CashAmount }).(pulumi.Float64Output)
+}
+
+// (String) The cost unit the record belongs to.
+func (o GetOpenApiAccountBillItemOutput) CostUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.CostUnit }).(pulumi.StringOutput)
+}
+
+// (String) The currency of the amounts of the record.
+func (o GetOpenApiAccountBillItemOutput) Currency() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.Currency }).(pulumi.StringOutput)
+}
+
+// (Float) The amount settled by cash coupons.
+func (o GetOpenApiAccountBillItemOutput) DeductedByCashCoupons() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.DeductedByCashCoupons }).(pulumi.Float64Output)
+}
+
+// (Float) The amount settled by coupons.
+func (o GetOpenApiAccountBillItemOutput) DeductedByCoupons() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.DeductedByCoupons }).(pulumi.Float64Output)
+}
+
+// (Float) The amount settled by prepaid cards.
+func (o GetOpenApiAccountBillItemOutput) DeductedByPrepaidCard() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.DeductedByPrepaidCard }).(pulumi.Float64Output)
+}
+
+// (Float) The discount applied to the record.
+func (o GetOpenApiAccountBillItemOutput) InvoiceDiscount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.InvoiceDiscount }).(pulumi.Float64Output)
+}
+
+// (Float) The amount still to be settled.
+func (o GetOpenApiAccountBillItemOutput) OutstandingAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.OutstandingAmount }).(pulumi.Float64Output)
+}
+
+// (String) The UID of the resource owner account.
+func (o GetOpenApiAccountBillItemOutput) OwnerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.OwnerId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the resource owner account.
+func (o GetOpenApiAccountBillItemOutput) OwnerName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.OwnerName }).(pulumi.StringOutput)
+}
+
+// (Float) The amount paid for the record.
+func (o GetOpenApiAccountBillItemOutput) PaymentAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.PaymentAmount }).(pulumi.Float64Output)
+}
+
+// (String) The product code of the expense center, which differs from the `productCode` of some products.
+func (o GetOpenApiAccountBillItemOutput) PipCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.PipCode }).(pulumi.StringOutput)
+}
+
+// (Float) The payable amount of the record, before the settlement channels are applied.
+func (o GetOpenApiAccountBillItemOutput) PretaxAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.PretaxAmount }).(pulumi.Float64Output)
+}
+
+// (Float) The original amount of the record.
+func (o GetOpenApiAccountBillItemOutput) PretaxGrossAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) float64 { return v.PretaxGrossAmount }).(pulumi.Float64Output)
+}
+
+// The product code to limit the query to, such as `ecs`. Requires `isGroupByProduct = true`: the service returns the product code of a record only in a product-grouped query, so the data source can verify the returned records against the code only then, and the configuration is rejected otherwise. Every returned record is checked against the code and only the matching ones are exported, because the service has been observed to answer a filtered query with the bill of every product. A code no product can match is answered with an empty bill. When omitted the bill of every product is returned.
+func (o GetOpenApiAccountBillItemOutput) ProductCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.ProductCode }).(pulumi.StringOutput)
+}
+
+// (String) The product name of the record. Present only when `isGroupByProduct` is `true`.
+func (o GetOpenApiAccountBillItemOutput) ProductName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.ProductName }).(pulumi.StringOutput)
+}
+
+// (String) The subscription type of the record: `Subscription` for prepaid, `PayAsYouGo` for postpaid. Present only when `isGroupByProduct` is `true`.
+func (o GetOpenApiAccountBillItemOutput) SubscriptionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiAccountBillItem) string { return v.SubscriptionType }).(pulumi.StringOutput)
+}
+
+type GetOpenApiAccountBillItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpenApiAccountBillItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpenApiAccountBillItem)(nil)).Elem()
+}
+
+func (o GetOpenApiAccountBillItemArrayOutput) ToGetOpenApiAccountBillItemArrayOutput() GetOpenApiAccountBillItemArrayOutput {
+	return o
+}
+
+func (o GetOpenApiAccountBillItemArrayOutput) ToGetOpenApiAccountBillItemArrayOutputWithContext(ctx context.Context) GetOpenApiAccountBillItemArrayOutput {
+	return o
+}
+
+func (o GetOpenApiAccountBillItemArrayOutput) Index(i pulumi.IntInput) GetOpenApiAccountBillItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpenApiAccountBillItem {
+		return vs[0].([]GetOpenApiAccountBillItem)[vs[1].(int)]
+	}).(GetOpenApiAccountBillItemOutput)
+}
+
+type GetOpenApiInstanceBillItem struct {
+	// (Float) The amount adjusted by the service for the record, in the currency of the account.
+	AdjustAmount float64 `pulumi:"adjustAmount"`
+	// (Float) The amount of the record after the discount was applied.
+	AfterDiscountAmount float64 `pulumi:"afterDiscountAmount"`
+	// (String) The ID of the billing account the record was settled with.
+	BillAccountId string `pulumi:"billAccountId"`
+	// (String) The name of the billing account the record was settled with.
+	BillAccountName string `pulumi:"billAccountName"`
+	// The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billingCycle`.
+	BillingDate string `pulumi:"billingDate"`
+	// (String) The billing item of the record, such as `bandwidth` or `computingCapacity`. Present only when `isBillingItem` is `true`.
+	BillingItem string `pulumi:"billingItem"`
+	// (String) The code of the billing item.
+	BillingItemCode string `pulumi:"billingItemCode"`
+	// (String) The billing type of the record.
+	BillingType string `pulumi:"billingType"`
+	// (String) The business type of the record.
+	BizType string `pulumi:"bizType"`
+	// (Float) The cash amount of the record.
+	CashAmount float64 `pulumi:"cashAmount"`
+	// (String) The commodity code of the record.
+	CommodityCode string `pulumi:"commodityCode"`
+	// (String) The cost unit the record belongs to.
+	CostUnit string `pulumi:"costUnit"`
+	// (String) The currency of the amounts of the record.
+	Currency string `pulumi:"currency"`
+	// (Float) The amount settled by cash coupons.
+	DeductedByCashCoupons float64 `pulumi:"deductedByCashCoupons"`
+	// (Float) The amount settled by coupons.
+	DeductedByCoupons float64 `pulumi:"deductedByCoupons"`
+	// (Float) The amount settled by prepaid cards.
+	DeductedByPrepaidCard float64 `pulumi:"deductedByPrepaidCard"`
+	// (String) The resource packages that settled the usage of the record. Present only when `isBillingItem` is `true`.
+	DeductedByResourcePackage string `pulumi:"deductedByResourcePackage"`
+	// (String) The configuration of the instance, as the service recorded it at billing time.
+	InstanceConfig string `pulumi:"instanceConfig"`
+	// The ID of the instance to limit the query to.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The specification of the instance.
+	InstanceSpec string `pulumi:"instanceSpec"`
+	// (String) The public IP address of the instance.
+	InternetIp string `pulumi:"internetIp"`
+	// (String) The internal IP address of the instance.
+	IntranetIp string `pulumi:"intranetIp"`
+	// (Float) The discount applied to the record.
+	InvoiceDiscount float64 `pulumi:"invoiceDiscount"`
+	// (String) The billing item name of the record.
+	Item string `pulumi:"item"`
+	// (String) The display name of the billing item.
+	ItemName string `pulumi:"itemName"`
+	// (String) The list price of the billing item. Present only when `isBillingItem` is `true`.
+	ListPrice string `pulumi:"listPrice"`
+	// (String) The unit of the list price. Present only when `isBillingItem` is `true`.
+	ListPriceUnit string `pulumi:"listPriceUnit"`
+	// (String) The display name of the instance.
+	NickName string `pulumi:"nickName"`
+	// (Float) The amount still to be settled.
+	OutstandingAmount float64 `pulumi:"outstandingAmount"`
+	// (String) The UID of the resource owner account.
+	OwnerId string `pulumi:"ownerId"`
+	// (Float) The amount paid for the record.
+	PaymentAmount float64 `pulumi:"paymentAmount"`
+	// The product code of the expense center to limit the query to. It matches the product codes the expense center reports, which differ from the `productCode` values of some products.
+	PipCode string `pulumi:"pipCode"`
+	// (Float) The payable amount of the record, before the settlement channels are applied.
+	PretaxAmount float64 `pulumi:"pretaxAmount"`
+	// (Float) The original amount of the record.
+	PretaxGrossAmount float64 `pulumi:"pretaxGrossAmount"`
+	// The product code to limit the query to, such as `ecs`. When omitted the bill of every product is returned. A `productCode` that no product can match makes the query return an empty bill: `items` is empty and `totalCount` is `0`.
+	ProductCode string `pulumi:"productCode"`
+	// (String) The product detail of the record.
+	ProductDetail string `pulumi:"productDetail"`
+	// (String) The product name of the record.
+	ProductName string `pulumi:"productName"`
+	// The product type to limit the query to, such as `rds`.
+	ProductType string `pulumi:"productType"`
+	// (String) The region the usage was attributed to.
+	Region string `pulumi:"region"`
+	// (String) The resource group the instance belongs to.
+	ResourceGroup string `pulumi:"resourceGroup"`
+	// (String) The service period of the usage.
+	ServicePeriod string `pulumi:"servicePeriod"`
+	// (String) The unit of the service period.
+	ServicePeriodUnit string `pulumi:"servicePeriodUnit"`
+	// The subscription type to limit the query to. Valid values: `Subscription` for prepaid, `PayAsYouGo` for postpaid.
+	SubscriptionType string `pulumi:"subscriptionType"`
+	// (String) The tags of the instance.
+	Tag string `pulumi:"tag"`
+	// (String) The usage of the billing item. Present only when `isBillingItem` is `true`.
+	Usage string `pulumi:"usage"`
+	// (String) The unit of the usage. Present only when `isBillingItem` is `true`.
+	UsageUnit string `pulumi:"usageUnit"`
+	// (String) The zone the usage was attributed to.
+	Zone string `pulumi:"zone"`
+}
+
+// GetOpenApiInstanceBillItemInput is an input type that accepts GetOpenApiInstanceBillItemArgs and GetOpenApiInstanceBillItemOutput values.
+// You can construct a concrete instance of `GetOpenApiInstanceBillItemInput` via:
+//
+//	GetOpenApiInstanceBillItemArgs{...}
+type GetOpenApiInstanceBillItemInput interface {
+	pulumi.Input
+
+	ToGetOpenApiInstanceBillItemOutput() GetOpenApiInstanceBillItemOutput
+	ToGetOpenApiInstanceBillItemOutputWithContext(context.Context) GetOpenApiInstanceBillItemOutput
+}
+
+type GetOpenApiInstanceBillItemArgs struct {
+	// (Float) The amount adjusted by the service for the record, in the currency of the account.
+	AdjustAmount pulumi.Float64Input `pulumi:"adjustAmount"`
+	// (Float) The amount of the record after the discount was applied.
+	AfterDiscountAmount pulumi.Float64Input `pulumi:"afterDiscountAmount"`
+	// (String) The ID of the billing account the record was settled with.
+	BillAccountId pulumi.StringInput `pulumi:"billAccountId"`
+	// (String) The name of the billing account the record was settled with.
+	BillAccountName pulumi.StringInput `pulumi:"billAccountName"`
+	// The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billingCycle`.
+	BillingDate pulumi.StringInput `pulumi:"billingDate"`
+	// (String) The billing item of the record, such as `bandwidth` or `computingCapacity`. Present only when `isBillingItem` is `true`.
+	BillingItem pulumi.StringInput `pulumi:"billingItem"`
+	// (String) The code of the billing item.
+	BillingItemCode pulumi.StringInput `pulumi:"billingItemCode"`
+	// (String) The billing type of the record.
+	BillingType pulumi.StringInput `pulumi:"billingType"`
+	// (String) The business type of the record.
+	BizType pulumi.StringInput `pulumi:"bizType"`
+	// (Float) The cash amount of the record.
+	CashAmount pulumi.Float64Input `pulumi:"cashAmount"`
+	// (String) The commodity code of the record.
+	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
+	// (String) The cost unit the record belongs to.
+	CostUnit pulumi.StringInput `pulumi:"costUnit"`
+	// (String) The currency of the amounts of the record.
+	Currency pulumi.StringInput `pulumi:"currency"`
+	// (Float) The amount settled by cash coupons.
+	DeductedByCashCoupons pulumi.Float64Input `pulumi:"deductedByCashCoupons"`
+	// (Float) The amount settled by coupons.
+	DeductedByCoupons pulumi.Float64Input `pulumi:"deductedByCoupons"`
+	// (Float) The amount settled by prepaid cards.
+	DeductedByPrepaidCard pulumi.Float64Input `pulumi:"deductedByPrepaidCard"`
+	// (String) The resource packages that settled the usage of the record. Present only when `isBillingItem` is `true`.
+	DeductedByResourcePackage pulumi.StringInput `pulumi:"deductedByResourcePackage"`
+	// (String) The configuration of the instance, as the service recorded it at billing time.
+	InstanceConfig pulumi.StringInput `pulumi:"instanceConfig"`
+	// The ID of the instance to limit the query to.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The specification of the instance.
+	InstanceSpec pulumi.StringInput `pulumi:"instanceSpec"`
+	// (String) The public IP address of the instance.
+	InternetIp pulumi.StringInput `pulumi:"internetIp"`
+	// (String) The internal IP address of the instance.
+	IntranetIp pulumi.StringInput `pulumi:"intranetIp"`
+	// (Float) The discount applied to the record.
+	InvoiceDiscount pulumi.Float64Input `pulumi:"invoiceDiscount"`
+	// (String) The billing item name of the record.
+	Item pulumi.StringInput `pulumi:"item"`
+	// (String) The display name of the billing item.
+	ItemName pulumi.StringInput `pulumi:"itemName"`
+	// (String) The list price of the billing item. Present only when `isBillingItem` is `true`.
+	ListPrice pulumi.StringInput `pulumi:"listPrice"`
+	// (String) The unit of the list price. Present only when `isBillingItem` is `true`.
+	ListPriceUnit pulumi.StringInput `pulumi:"listPriceUnit"`
+	// (String) The display name of the instance.
+	NickName pulumi.StringInput `pulumi:"nickName"`
+	// (Float) The amount still to be settled.
+	OutstandingAmount pulumi.Float64Input `pulumi:"outstandingAmount"`
+	// (String) The UID of the resource owner account.
+	OwnerId pulumi.StringInput `pulumi:"ownerId"`
+	// (Float) The amount paid for the record.
+	PaymentAmount pulumi.Float64Input `pulumi:"paymentAmount"`
+	// The product code of the expense center to limit the query to. It matches the product codes the expense center reports, which differ from the `productCode` values of some products.
+	PipCode pulumi.StringInput `pulumi:"pipCode"`
+	// (Float) The payable amount of the record, before the settlement channels are applied.
+	PretaxAmount pulumi.Float64Input `pulumi:"pretaxAmount"`
+	// (Float) The original amount of the record.
+	PretaxGrossAmount pulumi.Float64Input `pulumi:"pretaxGrossAmount"`
+	// The product code to limit the query to, such as `ecs`. When omitted the bill of every product is returned. A `productCode` that no product can match makes the query return an empty bill: `items` is empty and `totalCount` is `0`.
+	ProductCode pulumi.StringInput `pulumi:"productCode"`
+	// (String) The product detail of the record.
+	ProductDetail pulumi.StringInput `pulumi:"productDetail"`
+	// (String) The product name of the record.
+	ProductName pulumi.StringInput `pulumi:"productName"`
+	// The product type to limit the query to, such as `rds`.
+	ProductType pulumi.StringInput `pulumi:"productType"`
+	// (String) The region the usage was attributed to.
+	Region pulumi.StringInput `pulumi:"region"`
+	// (String) The resource group the instance belongs to.
+	ResourceGroup pulumi.StringInput `pulumi:"resourceGroup"`
+	// (String) The service period of the usage.
+	ServicePeriod pulumi.StringInput `pulumi:"servicePeriod"`
+	// (String) The unit of the service period.
+	ServicePeriodUnit pulumi.StringInput `pulumi:"servicePeriodUnit"`
+	// The subscription type to limit the query to. Valid values: `Subscription` for prepaid, `PayAsYouGo` for postpaid.
+	SubscriptionType pulumi.StringInput `pulumi:"subscriptionType"`
+	// (String) The tags of the instance.
+	Tag pulumi.StringInput `pulumi:"tag"`
+	// (String) The usage of the billing item. Present only when `isBillingItem` is `true`.
+	Usage pulumi.StringInput `pulumi:"usage"`
+	// (String) The unit of the usage. Present only when `isBillingItem` is `true`.
+	UsageUnit pulumi.StringInput `pulumi:"usageUnit"`
+	// (String) The zone the usage was attributed to.
+	Zone pulumi.StringInput `pulumi:"zone"`
+}
+
+func (GetOpenApiInstanceBillItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpenApiInstanceBillItem)(nil)).Elem()
+}
+
+func (i GetOpenApiInstanceBillItemArgs) ToGetOpenApiInstanceBillItemOutput() GetOpenApiInstanceBillItemOutput {
+	return i.ToGetOpenApiInstanceBillItemOutputWithContext(context.Background())
+}
+
+func (i GetOpenApiInstanceBillItemArgs) ToGetOpenApiInstanceBillItemOutputWithContext(ctx context.Context) GetOpenApiInstanceBillItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpenApiInstanceBillItemOutput)
+}
+
+// GetOpenApiInstanceBillItemArrayInput is an input type that accepts GetOpenApiInstanceBillItemArray and GetOpenApiInstanceBillItemArrayOutput values.
+// You can construct a concrete instance of `GetOpenApiInstanceBillItemArrayInput` via:
+//
+//	GetOpenApiInstanceBillItemArray{ GetOpenApiInstanceBillItemArgs{...} }
+type GetOpenApiInstanceBillItemArrayInput interface {
+	pulumi.Input
+
+	ToGetOpenApiInstanceBillItemArrayOutput() GetOpenApiInstanceBillItemArrayOutput
+	ToGetOpenApiInstanceBillItemArrayOutputWithContext(context.Context) GetOpenApiInstanceBillItemArrayOutput
+}
+
+type GetOpenApiInstanceBillItemArray []GetOpenApiInstanceBillItemInput
+
+func (GetOpenApiInstanceBillItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpenApiInstanceBillItem)(nil)).Elem()
+}
+
+func (i GetOpenApiInstanceBillItemArray) ToGetOpenApiInstanceBillItemArrayOutput() GetOpenApiInstanceBillItemArrayOutput {
+	return i.ToGetOpenApiInstanceBillItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpenApiInstanceBillItemArray) ToGetOpenApiInstanceBillItemArrayOutputWithContext(ctx context.Context) GetOpenApiInstanceBillItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpenApiInstanceBillItemArrayOutput)
+}
+
+type GetOpenApiInstanceBillItemOutput struct{ *pulumi.OutputState }
+
+func (GetOpenApiInstanceBillItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpenApiInstanceBillItem)(nil)).Elem()
+}
+
+func (o GetOpenApiInstanceBillItemOutput) ToGetOpenApiInstanceBillItemOutput() GetOpenApiInstanceBillItemOutput {
+	return o
+}
+
+func (o GetOpenApiInstanceBillItemOutput) ToGetOpenApiInstanceBillItemOutputWithContext(ctx context.Context) GetOpenApiInstanceBillItemOutput {
+	return o
+}
+
+// (Float) The amount adjusted by the service for the record, in the currency of the account.
+func (o GetOpenApiInstanceBillItemOutput) AdjustAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.AdjustAmount }).(pulumi.Float64Output)
+}
+
+// (Float) The amount of the record after the discount was applied.
+func (o GetOpenApiInstanceBillItemOutput) AfterDiscountAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.AfterDiscountAmount }).(pulumi.Float64Output)
+}
+
+// (String) The ID of the billing account the record was settled with.
+func (o GetOpenApiInstanceBillItemOutput) BillAccountId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.BillAccountId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the billing account the record was settled with.
+func (o GetOpenApiInstanceBillItemOutput) BillAccountName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.BillAccountName }).(pulumi.StringOutput)
+}
+
+// The billing date to query, in `yyyy-MM-dd` format. Required when `granularity` is `DAILY`, and the month of the date must match `billingCycle`.
+func (o GetOpenApiInstanceBillItemOutput) BillingDate() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.BillingDate }).(pulumi.StringOutput)
+}
+
+// (String) The billing item of the record, such as `bandwidth` or `computingCapacity`. Present only when `isBillingItem` is `true`.
+func (o GetOpenApiInstanceBillItemOutput) BillingItem() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.BillingItem }).(pulumi.StringOutput)
+}
+
+// (String) The code of the billing item.
+func (o GetOpenApiInstanceBillItemOutput) BillingItemCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.BillingItemCode }).(pulumi.StringOutput)
+}
+
+// (String) The billing type of the record.
+func (o GetOpenApiInstanceBillItemOutput) BillingType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.BillingType }).(pulumi.StringOutput)
+}
+
+// (String) The business type of the record.
+func (o GetOpenApiInstanceBillItemOutput) BizType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.BizType }).(pulumi.StringOutput)
+}
+
+// (Float) The cash amount of the record.
+func (o GetOpenApiInstanceBillItemOutput) CashAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.CashAmount }).(pulumi.Float64Output)
+}
+
+// (String) The commodity code of the record.
+func (o GetOpenApiInstanceBillItemOutput) CommodityCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.CommodityCode }).(pulumi.StringOutput)
+}
+
+// (String) The cost unit the record belongs to.
+func (o GetOpenApiInstanceBillItemOutput) CostUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.CostUnit }).(pulumi.StringOutput)
+}
+
+// (String) The currency of the amounts of the record.
+func (o GetOpenApiInstanceBillItemOutput) Currency() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.Currency }).(pulumi.StringOutput)
+}
+
+// (Float) The amount settled by cash coupons.
+func (o GetOpenApiInstanceBillItemOutput) DeductedByCashCoupons() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.DeductedByCashCoupons }).(pulumi.Float64Output)
+}
+
+// (Float) The amount settled by coupons.
+func (o GetOpenApiInstanceBillItemOutput) DeductedByCoupons() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.DeductedByCoupons }).(pulumi.Float64Output)
+}
+
+// (Float) The amount settled by prepaid cards.
+func (o GetOpenApiInstanceBillItemOutput) DeductedByPrepaidCard() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.DeductedByPrepaidCard }).(pulumi.Float64Output)
+}
+
+// (String) The resource packages that settled the usage of the record. Present only when `isBillingItem` is `true`.
+func (o GetOpenApiInstanceBillItemOutput) DeductedByResourcePackage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.DeductedByResourcePackage }).(pulumi.StringOutput)
+}
+
+// (String) The configuration of the instance, as the service recorded it at billing time.
+func (o GetOpenApiInstanceBillItemOutput) InstanceConfig() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.InstanceConfig }).(pulumi.StringOutput)
+}
+
+// The ID of the instance to limit the query to.
+func (o GetOpenApiInstanceBillItemOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The specification of the instance.
+func (o GetOpenApiInstanceBillItemOutput) InstanceSpec() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.InstanceSpec }).(pulumi.StringOutput)
+}
+
+// (String) The public IP address of the instance.
+func (o GetOpenApiInstanceBillItemOutput) InternetIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.InternetIp }).(pulumi.StringOutput)
+}
+
+// (String) The internal IP address of the instance.
+func (o GetOpenApiInstanceBillItemOutput) IntranetIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.IntranetIp }).(pulumi.StringOutput)
+}
+
+// (Float) The discount applied to the record.
+func (o GetOpenApiInstanceBillItemOutput) InvoiceDiscount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.InvoiceDiscount }).(pulumi.Float64Output)
+}
+
+// (String) The billing item name of the record.
+func (o GetOpenApiInstanceBillItemOutput) Item() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.Item }).(pulumi.StringOutput)
+}
+
+// (String) The display name of the billing item.
+func (o GetOpenApiInstanceBillItemOutput) ItemName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ItemName }).(pulumi.StringOutput)
+}
+
+// (String) The list price of the billing item. Present only when `isBillingItem` is `true`.
+func (o GetOpenApiInstanceBillItemOutput) ListPrice() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ListPrice }).(pulumi.StringOutput)
+}
+
+// (String) The unit of the list price. Present only when `isBillingItem` is `true`.
+func (o GetOpenApiInstanceBillItemOutput) ListPriceUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ListPriceUnit }).(pulumi.StringOutput)
+}
+
+// (String) The display name of the instance.
+func (o GetOpenApiInstanceBillItemOutput) NickName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.NickName }).(pulumi.StringOutput)
+}
+
+// (Float) The amount still to be settled.
+func (o GetOpenApiInstanceBillItemOutput) OutstandingAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.OutstandingAmount }).(pulumi.Float64Output)
+}
+
+// (String) The UID of the resource owner account.
+func (o GetOpenApiInstanceBillItemOutput) OwnerId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.OwnerId }).(pulumi.StringOutput)
+}
+
+// (Float) The amount paid for the record.
+func (o GetOpenApiInstanceBillItemOutput) PaymentAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.PaymentAmount }).(pulumi.Float64Output)
+}
+
+// The product code of the expense center to limit the query to. It matches the product codes the expense center reports, which differ from the `productCode` values of some products.
+func (o GetOpenApiInstanceBillItemOutput) PipCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.PipCode }).(pulumi.StringOutput)
+}
+
+// (Float) The payable amount of the record, before the settlement channels are applied.
+func (o GetOpenApiInstanceBillItemOutput) PretaxAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.PretaxAmount }).(pulumi.Float64Output)
+}
+
+// (Float) The original amount of the record.
+func (o GetOpenApiInstanceBillItemOutput) PretaxGrossAmount() pulumi.Float64Output {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) float64 { return v.PretaxGrossAmount }).(pulumi.Float64Output)
+}
+
+// The product code to limit the query to, such as `ecs`. When omitted the bill of every product is returned. A `productCode` that no product can match makes the query return an empty bill: `items` is empty and `totalCount` is `0`.
+func (o GetOpenApiInstanceBillItemOutput) ProductCode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ProductCode }).(pulumi.StringOutput)
+}
+
+// (String) The product detail of the record.
+func (o GetOpenApiInstanceBillItemOutput) ProductDetail() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ProductDetail }).(pulumi.StringOutput)
+}
+
+// (String) The product name of the record.
+func (o GetOpenApiInstanceBillItemOutput) ProductName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ProductName }).(pulumi.StringOutput)
+}
+
+// The product type to limit the query to, such as `rds`.
+func (o GetOpenApiInstanceBillItemOutput) ProductType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ProductType }).(pulumi.StringOutput)
+}
+
+// (String) The region the usage was attributed to.
+func (o GetOpenApiInstanceBillItemOutput) Region() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.Region }).(pulumi.StringOutput)
+}
+
+// (String) The resource group the instance belongs to.
+func (o GetOpenApiInstanceBillItemOutput) ResourceGroup() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ResourceGroup }).(pulumi.StringOutput)
+}
+
+// (String) The service period of the usage.
+func (o GetOpenApiInstanceBillItemOutput) ServicePeriod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ServicePeriod }).(pulumi.StringOutput)
+}
+
+// (String) The unit of the service period.
+func (o GetOpenApiInstanceBillItemOutput) ServicePeriodUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.ServicePeriodUnit }).(pulumi.StringOutput)
+}
+
+// The subscription type to limit the query to. Valid values: `Subscription` for prepaid, `PayAsYouGo` for postpaid.
+func (o GetOpenApiInstanceBillItemOutput) SubscriptionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.SubscriptionType }).(pulumi.StringOutput)
+}
+
+// (String) The tags of the instance.
+func (o GetOpenApiInstanceBillItemOutput) Tag() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.Tag }).(pulumi.StringOutput)
+}
+
+// (String) The usage of the billing item. Present only when `isBillingItem` is `true`.
+func (o GetOpenApiInstanceBillItemOutput) Usage() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.Usage }).(pulumi.StringOutput)
+}
+
+// (String) The unit of the usage. Present only when `isBillingItem` is `true`.
+func (o GetOpenApiInstanceBillItemOutput) UsageUnit() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.UsageUnit }).(pulumi.StringOutput)
+}
+
+// (String) The zone the usage was attributed to.
+func (o GetOpenApiInstanceBillItemOutput) Zone() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiInstanceBillItem) string { return v.Zone }).(pulumi.StringOutput)
+}
+
+type GetOpenApiInstanceBillItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpenApiInstanceBillItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpenApiInstanceBillItem)(nil)).Elem()
+}
+
+func (o GetOpenApiInstanceBillItemArrayOutput) ToGetOpenApiInstanceBillItemArrayOutput() GetOpenApiInstanceBillItemArrayOutput {
+	return o
+}
+
+func (o GetOpenApiInstanceBillItemArrayOutput) ToGetOpenApiInstanceBillItemArrayOutputWithContext(ctx context.Context) GetOpenApiInstanceBillItemArrayOutput {
+	return o
+}
+
+func (o GetOpenApiInstanceBillItemArrayOutput) Index(i pulumi.IntInput) GetOpenApiInstanceBillItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpenApiInstanceBillItem {
+		return vs[0].([]GetOpenApiInstanceBillItem)[vs[1].(int)]
+	}).(GetOpenApiInstanceBillItemOutput)
+}
+
 type GetOpenApiPricingModulesModule struct {
-	// Property Code.
+	// (String) Property Code.
 	Code string `pulumi:"code"`
-	// A list of Price Module IDs.
+	// (String) The ID of the pricing module. The value is formulated as `<product_code>:<product_type>:<subscription_type>:<code>`.
 	Id string `pulumi:"id"`
-	// Attribute name.
+	// (String) Attribute name.
 	PricingModuleName string `pulumi:"pricingModuleName"`
 	// The product code.
 	ProductCode string `pulumi:"productCode"`
 	// The product type.
 	ProductType string `pulumi:"productType"`
-	// Subscription type. Value:
-	// * Subscription: Prepaid.
-	// * PayAsYouGo: postpaid.
+	// Subscription type. Supported values:
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Postpaid.
 	SubscriptionType string `pulumi:"subscriptionType"`
-	// Attribute unit.
+	// (String) Attribute unit.
 	Unit string `pulumi:"unit"`
 	// Property.
 	Values []GetOpenApiPricingModulesModuleValue `pulumi:"values"`
@@ -46,21 +843,21 @@ type GetOpenApiPricingModulesModuleInput interface {
 }
 
 type GetOpenApiPricingModulesModuleArgs struct {
-	// Property Code.
+	// (String) Property Code.
 	Code pulumi.StringInput `pulumi:"code"`
-	// A list of Price Module IDs.
+	// (String) The ID of the pricing module. The value is formulated as `<product_code>:<product_type>:<subscription_type>:<code>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Attribute name.
+	// (String) Attribute name.
 	PricingModuleName pulumi.StringInput `pulumi:"pricingModuleName"`
 	// The product code.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
 	// The product type.
 	ProductType pulumi.StringInput `pulumi:"productType"`
-	// Subscription type. Value:
-	// * Subscription: Prepaid.
-	// * PayAsYouGo: postpaid.
+	// Subscription type. Supported values:
+	// - `Subscription`: Prepaid.
+	// - `PayAsYouGo`: Postpaid.
 	SubscriptionType pulumi.StringInput `pulumi:"subscriptionType"`
-	// Attribute unit.
+	// (String) Attribute unit.
 	Unit pulumi.StringInput `pulumi:"unit"`
 	// Property.
 	Values GetOpenApiPricingModulesModuleValueArrayInput `pulumi:"values"`
@@ -117,17 +914,17 @@ func (o GetOpenApiPricingModulesModuleOutput) ToGetOpenApiPricingModulesModuleOu
 	return o
 }
 
-// Property Code.
+// (String) Property Code.
 func (o GetOpenApiPricingModulesModuleOutput) Code() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModule) string { return v.Code }).(pulumi.StringOutput)
 }
 
-// A list of Price Module IDs.
+// (String) The ID of the pricing module. The value is formulated as `<product_code>:<product_type>:<subscription_type>:<code>`.
 func (o GetOpenApiPricingModulesModuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Attribute name.
+// (String) Attribute name.
 func (o GetOpenApiPricingModulesModuleOutput) PricingModuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModule) string { return v.PricingModuleName }).(pulumi.StringOutput)
 }
@@ -142,14 +939,14 @@ func (o GetOpenApiPricingModulesModuleOutput) ProductType() pulumi.StringOutput 
 	return o.ApplyT(func(v GetOpenApiPricingModulesModule) string { return v.ProductType }).(pulumi.StringOutput)
 }
 
-// Subscription type. Value:
-// * Subscription: Prepaid.
-// * PayAsYouGo: postpaid.
+// Subscription type. Supported values:
+// - `Subscription`: Prepaid.
+// - `PayAsYouGo`: Postpaid.
 func (o GetOpenApiPricingModulesModuleOutput) SubscriptionType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModule) string { return v.SubscriptionType }).(pulumi.StringOutput)
 }
 
-// Attribute unit.
+// (String) Attribute unit.
 func (o GetOpenApiPricingModulesModuleOutput) Unit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModule) string { return v.Unit }).(pulumi.StringOutput)
 }
@@ -180,15 +977,15 @@ func (o GetOpenApiPricingModulesModuleArrayOutput) Index(i pulumi.IntInput) GetO
 }
 
 type GetOpenApiPricingModulesModuleValue struct {
-	// The module Code corresponds to the attribute value.
+	// (String) The module Code corresponds to the attribute value.
 	Name string `pulumi:"name"`
-	// Module value description information.
+	// (String) Module value description information.
 	Remark string `pulumi:"remark"`
-	// The attribute value type corresponding to the module Code. Value:
+	// (String) The attribute value type corresponding to the module Code. Value:
 	// * single_float: single value type.
 	// * range_float: range value type.
 	Type string `pulumi:"type"`
-	// The module Code corresponds to the attribute value.
+	// (String) The module Code corresponds to the attribute value.
 	// > format 1024-1024000 when Type = range_float: 1024 means from 1024 to 1024000, step size 1024.
 	Value string `pulumi:"value"`
 }
@@ -205,15 +1002,15 @@ type GetOpenApiPricingModulesModuleValueInput interface {
 }
 
 type GetOpenApiPricingModulesModuleValueArgs struct {
-	// The module Code corresponds to the attribute value.
+	// (String) The module Code corresponds to the attribute value.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Module value description information.
+	// (String) Module value description information.
 	Remark pulumi.StringInput `pulumi:"remark"`
-	// The attribute value type corresponding to the module Code. Value:
+	// (String) The attribute value type corresponding to the module Code. Value:
 	// * single_float: single value type.
 	// * range_float: range value type.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The module Code corresponds to the attribute value.
+	// (String) The module Code corresponds to the attribute value.
 	// > format 1024-1024000 when Type = range_float: 1024 means from 1024 to 1024000, step size 1024.
 	Value pulumi.StringInput `pulumi:"value"`
 }
@@ -269,24 +1066,24 @@ func (o GetOpenApiPricingModulesModuleValueOutput) ToGetOpenApiPricingModulesMod
 	return o
 }
 
-// The module Code corresponds to the attribute value.
+// (String) The module Code corresponds to the attribute value.
 func (o GetOpenApiPricingModulesModuleValueOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModuleValue) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Module value description information.
+// (String) Module value description information.
 func (o GetOpenApiPricingModulesModuleValueOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModuleValue) string { return v.Remark }).(pulumi.StringOutput)
 }
 
-// The attribute value type corresponding to the module Code. Value:
+// (String) The attribute value type corresponding to the module Code. Value:
 // * single_float: single value type.
 // * range_float: range value type.
 func (o GetOpenApiPricingModulesModuleValueOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModuleValue) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The module Code corresponds to the attribute value.
+// (String) The module Code corresponds to the attribute value.
 // > format 1024-1024000 when Type = range_float: 1024 means from 1024 to 1024000, step size 1024.
 func (o GetOpenApiPricingModulesModuleValueOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiPricingModulesModuleValue) string { return v.Value }).(pulumi.StringOutput)
@@ -313,15 +1110,15 @@ func (o GetOpenApiPricingModulesModuleValueArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetOpenApiProductsProduct struct {
-	// The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
+	// (String) The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
 	Id string `pulumi:"id"`
-	// Product code.
+	// (String) Product code.
 	ProductCode string `pulumi:"productCode"`
-	// Product name.
+	// (String) Product name.
 	ProductName string `pulumi:"productName"`
-	// Type of product.
+	// (String) Type of product.
 	ProductType string `pulumi:"productType"`
-	// Subscription type. Value:
+	// (String) Subscription type. Value:
 	// * Subscription: Prepaid.
 	// * PayAsYouGo: postpaid.
 	SubscriptionType string `pulumi:"subscriptionType"`
@@ -339,15 +1136,15 @@ type GetOpenApiProductsProductInput interface {
 }
 
 type GetOpenApiProductsProductArgs struct {
-	// The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
+	// (String) The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Product code.
+	// (String) Product code.
 	ProductCode pulumi.StringInput `pulumi:"productCode"`
-	// Product name.
+	// (String) Product name.
 	ProductName pulumi.StringInput `pulumi:"productName"`
-	// Type of product.
+	// (String) Type of product.
 	ProductType pulumi.StringInput `pulumi:"productType"`
-	// Subscription type. Value:
+	// (String) Subscription type. Value:
 	// * Subscription: Prepaid.
 	// * PayAsYouGo: postpaid.
 	SubscriptionType pulumi.StringInput `pulumi:"subscriptionType"`
@@ -404,27 +1201,27 @@ func (o GetOpenApiProductsProductOutput) ToGetOpenApiProductsProductOutputWithCo
 	return o
 }
 
-// The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
+// (String) The ID of the product. The value is formulated as `<product_code>:<product_type>:<subscription_type>`.
 func (o GetOpenApiProductsProductOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiProductsProduct) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Product code.
+// (String) Product code.
 func (o GetOpenApiProductsProductOutput) ProductCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiProductsProduct) string { return v.ProductCode }).(pulumi.StringOutput)
 }
 
-// Product name.
+// (String) Product name.
 func (o GetOpenApiProductsProductOutput) ProductName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiProductsProduct) string { return v.ProductName }).(pulumi.StringOutput)
 }
 
-// Type of product.
+// (String) Type of product.
 func (o GetOpenApiProductsProductOutput) ProductType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenApiProductsProduct) string { return v.ProductType }).(pulumi.StringOutput)
 }
 
-// Subscription type. Value:
+// (String) Subscription type. Value:
 // * Subscription: Prepaid.
 // * PayAsYouGo: postpaid.
 func (o GetOpenApiProductsProductOutput) SubscriptionType() pulumi.StringOutput {
@@ -451,17 +1248,207 @@ func (o GetOpenApiProductsProductArrayOutput) Index(i pulumi.IntInput) GetOpenAp
 	}).(GetOpenApiProductsProductOutput)
 }
 
+type GetOpenApiReportDefinitionsReportDefinition struct {
+	// (String) The first billing cycle pushed by the subscription, in `yyyy-MM` format.
+	BeginBillingCycle string `pulumi:"beginBillingCycle"`
+	// (String) The ID of the subscription. It equals `reportTaskId`.
+	Id string `pulumi:"id"`
+	// (String) The name of the OSS bucket that receives the bill files.
+	OssBucketName string `pulumi:"ossBucketName"`
+	// (Int) The UID of the OSS bucket owner.
+	OssBucketOwnerAccountId int `pulumi:"ossBucketOwnerAccountId"`
+	// (String) The directory in the OSS bucket that receives the bill files.
+	OssBucketPath string `pulumi:"ossBucketPath"`
+	// (String) The display name of the delivery channel.
+	ReportSourceName string `pulumi:"reportSourceName"`
+	// (String) The delivery channel of the subscription.
+	ReportSourceType string `pulumi:"reportSourceType"`
+	// (Int) The ID of the bill subscription task.
+	ReportTaskId int `pulumi:"reportTaskId"`
+	// (String) The report type of the subscription, as returned by the list operation. The API reference still documents legacy report type names for this member, but the service returns the type the subscription was created with.
+	ReportType string `pulumi:"reportType"`
+	// (String) The time the subscription was created, in `YYYY-MM-DD HH:mm:ss` format.
+	SubscribeCreateTime string `pulumi:"subscribeCreateTime"`
+}
+
+// GetOpenApiReportDefinitionsReportDefinitionInput is an input type that accepts GetOpenApiReportDefinitionsReportDefinitionArgs and GetOpenApiReportDefinitionsReportDefinitionOutput values.
+// You can construct a concrete instance of `GetOpenApiReportDefinitionsReportDefinitionInput` via:
+//
+//	GetOpenApiReportDefinitionsReportDefinitionArgs{...}
+type GetOpenApiReportDefinitionsReportDefinitionInput interface {
+	pulumi.Input
+
+	ToGetOpenApiReportDefinitionsReportDefinitionOutput() GetOpenApiReportDefinitionsReportDefinitionOutput
+	ToGetOpenApiReportDefinitionsReportDefinitionOutputWithContext(context.Context) GetOpenApiReportDefinitionsReportDefinitionOutput
+}
+
+type GetOpenApiReportDefinitionsReportDefinitionArgs struct {
+	// (String) The first billing cycle pushed by the subscription, in `yyyy-MM` format.
+	BeginBillingCycle pulumi.StringInput `pulumi:"beginBillingCycle"`
+	// (String) The ID of the subscription. It equals `reportTaskId`.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The name of the OSS bucket that receives the bill files.
+	OssBucketName pulumi.StringInput `pulumi:"ossBucketName"`
+	// (Int) The UID of the OSS bucket owner.
+	OssBucketOwnerAccountId pulumi.IntInput `pulumi:"ossBucketOwnerAccountId"`
+	// (String) The directory in the OSS bucket that receives the bill files.
+	OssBucketPath pulumi.StringInput `pulumi:"ossBucketPath"`
+	// (String) The display name of the delivery channel.
+	ReportSourceName pulumi.StringInput `pulumi:"reportSourceName"`
+	// (String) The delivery channel of the subscription.
+	ReportSourceType pulumi.StringInput `pulumi:"reportSourceType"`
+	// (Int) The ID of the bill subscription task.
+	ReportTaskId pulumi.IntInput `pulumi:"reportTaskId"`
+	// (String) The report type of the subscription, as returned by the list operation. The API reference still documents legacy report type names for this member, but the service returns the type the subscription was created with.
+	ReportType pulumi.StringInput `pulumi:"reportType"`
+	// (String) The time the subscription was created, in `YYYY-MM-DD HH:mm:ss` format.
+	SubscribeCreateTime pulumi.StringInput `pulumi:"subscribeCreateTime"`
+}
+
+func (GetOpenApiReportDefinitionsReportDefinitionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpenApiReportDefinitionsReportDefinition)(nil)).Elem()
+}
+
+func (i GetOpenApiReportDefinitionsReportDefinitionArgs) ToGetOpenApiReportDefinitionsReportDefinitionOutput() GetOpenApiReportDefinitionsReportDefinitionOutput {
+	return i.ToGetOpenApiReportDefinitionsReportDefinitionOutputWithContext(context.Background())
+}
+
+func (i GetOpenApiReportDefinitionsReportDefinitionArgs) ToGetOpenApiReportDefinitionsReportDefinitionOutputWithContext(ctx context.Context) GetOpenApiReportDefinitionsReportDefinitionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpenApiReportDefinitionsReportDefinitionOutput)
+}
+
+// GetOpenApiReportDefinitionsReportDefinitionArrayInput is an input type that accepts GetOpenApiReportDefinitionsReportDefinitionArray and GetOpenApiReportDefinitionsReportDefinitionArrayOutput values.
+// You can construct a concrete instance of `GetOpenApiReportDefinitionsReportDefinitionArrayInput` via:
+//
+//	GetOpenApiReportDefinitionsReportDefinitionArray{ GetOpenApiReportDefinitionsReportDefinitionArgs{...} }
+type GetOpenApiReportDefinitionsReportDefinitionArrayInput interface {
+	pulumi.Input
+
+	ToGetOpenApiReportDefinitionsReportDefinitionArrayOutput() GetOpenApiReportDefinitionsReportDefinitionArrayOutput
+	ToGetOpenApiReportDefinitionsReportDefinitionArrayOutputWithContext(context.Context) GetOpenApiReportDefinitionsReportDefinitionArrayOutput
+}
+
+type GetOpenApiReportDefinitionsReportDefinitionArray []GetOpenApiReportDefinitionsReportDefinitionInput
+
+func (GetOpenApiReportDefinitionsReportDefinitionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpenApiReportDefinitionsReportDefinition)(nil)).Elem()
+}
+
+func (i GetOpenApiReportDefinitionsReportDefinitionArray) ToGetOpenApiReportDefinitionsReportDefinitionArrayOutput() GetOpenApiReportDefinitionsReportDefinitionArrayOutput {
+	return i.ToGetOpenApiReportDefinitionsReportDefinitionArrayOutputWithContext(context.Background())
+}
+
+func (i GetOpenApiReportDefinitionsReportDefinitionArray) ToGetOpenApiReportDefinitionsReportDefinitionArrayOutputWithContext(ctx context.Context) GetOpenApiReportDefinitionsReportDefinitionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetOpenApiReportDefinitionsReportDefinitionArrayOutput)
+}
+
+type GetOpenApiReportDefinitionsReportDefinitionOutput struct{ *pulumi.OutputState }
+
+func (GetOpenApiReportDefinitionsReportDefinitionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetOpenApiReportDefinitionsReportDefinition)(nil)).Elem()
+}
+
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) ToGetOpenApiReportDefinitionsReportDefinitionOutput() GetOpenApiReportDefinitionsReportDefinitionOutput {
+	return o
+}
+
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) ToGetOpenApiReportDefinitionsReportDefinitionOutputWithContext(ctx context.Context) GetOpenApiReportDefinitionsReportDefinitionOutput {
+	return o
+}
+
+// (String) The first billing cycle pushed by the subscription, in `yyyy-MM` format.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) BeginBillingCycle() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.BeginBillingCycle }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the subscription. It equals `reportTaskId`.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The name of the OSS bucket that receives the bill files.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) OssBucketName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.OssBucketName }).(pulumi.StringOutput)
+}
+
+// (Int) The UID of the OSS bucket owner.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) OssBucketOwnerAccountId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) int { return v.OssBucketOwnerAccountId }).(pulumi.IntOutput)
+}
+
+// (String) The directory in the OSS bucket that receives the bill files.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) OssBucketPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.OssBucketPath }).(pulumi.StringOutput)
+}
+
+// (String) The display name of the delivery channel.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) ReportSourceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.ReportSourceName }).(pulumi.StringOutput)
+}
+
+// (String) The delivery channel of the subscription.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) ReportSourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.ReportSourceType }).(pulumi.StringOutput)
+}
+
+// (Int) The ID of the bill subscription task.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) ReportTaskId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) int { return v.ReportTaskId }).(pulumi.IntOutput)
+}
+
+// (String) The report type of the subscription, as returned by the list operation. The API reference still documents legacy report type names for this member, but the service returns the type the subscription was created with.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) ReportType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.ReportType }).(pulumi.StringOutput)
+}
+
+// (String) The time the subscription was created, in `YYYY-MM-DD HH:mm:ss` format.
+func (o GetOpenApiReportDefinitionsReportDefinitionOutput) SubscribeCreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetOpenApiReportDefinitionsReportDefinition) string { return v.SubscribeCreateTime }).(pulumi.StringOutput)
+}
+
+type GetOpenApiReportDefinitionsReportDefinitionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetOpenApiReportDefinitionsReportDefinitionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetOpenApiReportDefinitionsReportDefinition)(nil)).Elem()
+}
+
+func (o GetOpenApiReportDefinitionsReportDefinitionArrayOutput) ToGetOpenApiReportDefinitionsReportDefinitionArrayOutput() GetOpenApiReportDefinitionsReportDefinitionArrayOutput {
+	return o
+}
+
+func (o GetOpenApiReportDefinitionsReportDefinitionArrayOutput) ToGetOpenApiReportDefinitionsReportDefinitionArrayOutputWithContext(ctx context.Context) GetOpenApiReportDefinitionsReportDefinitionArrayOutput {
+	return o
+}
+
+func (o GetOpenApiReportDefinitionsReportDefinitionArrayOutput) Index(i pulumi.IntInput) GetOpenApiReportDefinitionsReportDefinitionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetOpenApiReportDefinitionsReportDefinition {
+		return vs[0].([]GetOpenApiReportDefinitionsReportDefinition)[vs[1].(int)]
+	}).(GetOpenApiReportDefinitionsReportDefinitionOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiAccountBillItemInput)(nil)).Elem(), GetOpenApiAccountBillItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiAccountBillItemArrayInput)(nil)).Elem(), GetOpenApiAccountBillItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiInstanceBillItemInput)(nil)).Elem(), GetOpenApiInstanceBillItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiInstanceBillItemArrayInput)(nil)).Elem(), GetOpenApiInstanceBillItemArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiPricingModulesModuleInput)(nil)).Elem(), GetOpenApiPricingModulesModuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiPricingModulesModuleArrayInput)(nil)).Elem(), GetOpenApiPricingModulesModuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiPricingModulesModuleValueInput)(nil)).Elem(), GetOpenApiPricingModulesModuleValueArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiPricingModulesModuleValueArrayInput)(nil)).Elem(), GetOpenApiPricingModulesModuleValueArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiProductsProductInput)(nil)).Elem(), GetOpenApiProductsProductArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiProductsProductArrayInput)(nil)).Elem(), GetOpenApiProductsProductArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiReportDefinitionsReportDefinitionInput)(nil)).Elem(), GetOpenApiReportDefinitionsReportDefinitionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetOpenApiReportDefinitionsReportDefinitionArrayInput)(nil)).Elem(), GetOpenApiReportDefinitionsReportDefinitionArray{})
+	pulumi.RegisterOutputType(GetOpenApiAccountBillItemOutput{})
+	pulumi.RegisterOutputType(GetOpenApiAccountBillItemArrayOutput{})
+	pulumi.RegisterOutputType(GetOpenApiInstanceBillItemOutput{})
+	pulumi.RegisterOutputType(GetOpenApiInstanceBillItemArrayOutput{})
 	pulumi.RegisterOutputType(GetOpenApiPricingModulesModuleOutput{})
 	pulumi.RegisterOutputType(GetOpenApiPricingModulesModuleArrayOutput{})
 	pulumi.RegisterOutputType(GetOpenApiPricingModulesModuleValueOutput{})
 	pulumi.RegisterOutputType(GetOpenApiPricingModulesModuleValueArrayOutput{})
 	pulumi.RegisterOutputType(GetOpenApiProductsProductOutput{})
 	pulumi.RegisterOutputType(GetOpenApiProductsProductArrayOutput{})
+	pulumi.RegisterOutputType(GetOpenApiReportDefinitionsReportDefinitionOutput{})
+	pulumi.RegisterOutputType(GetOpenApiReportDefinitionsReportDefinitionArrayOutput{})
 }

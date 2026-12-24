@@ -15,6 +15,10 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'ErrorPagesRedirectRuleErrorPagesRedirectArgs',
+    'ErrorPagesRedirectRuleErrorPagesRedirectArgsDict',
+    'ErrorPagesRedirectRuleTimeoutsArgs',
+    'ErrorPagesRedirectRuleTimeoutsArgsDict',
     'HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArgs',
     'HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArgsDict',
     'HttpIncomingResponseHeaderModificationRuleResponseHeaderModificationArgs',
@@ -146,6 +150,122 @@ __all__ = [
     'GetWafRulesetsQueryArgsArgs',
     'GetWafRulesetsQueryArgsArgsDict',
 ]
+
+class ErrorPagesRedirectRuleErrorPagesRedirectArgsDict(TypedDict):
+    status_code: pulumi.Input[_builtins.str]
+    """
+    The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+    """
+    target_url: pulumi.Input[_builtins.str]
+    """
+    The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+    """
+
+@pulumi.input_type
+class ErrorPagesRedirectRuleErrorPagesRedirectArgs:
+    def __init__(__self__, *,
+                 status_code: pulumi.Input[_builtins.str],
+                 target_url: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] status_code: The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+        :param pulumi.Input[_builtins.str] target_url: The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+        """
+        pulumi.set(__self__, "status_code", status_code)
+        pulumi.set(__self__, "target_url", target_url)
+
+    @_builtins.property
+    @pulumi.getter(name="statusCode")
+    def status_code(self) -> pulumi.Input[_builtins.str]:
+        """
+        The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+        """
+        return pulumi.get(self, "status_code")
+
+    @status_code.setter
+    def status_code(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "status_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="targetUrl")
+    def target_url(self) -> pulumi.Input[_builtins.str]:
+        """
+        The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+        """
+        return pulumi.get(self, "target_url")
+
+    @target_url.setter
+    def target_url(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "target_url", value)
+
+
+class ErrorPagesRedirectRuleTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class ErrorPagesRedirectRuleTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
 
 class HttpIncomingRequestHeaderModificationRuleRequestHeaderModificationArgsDict(TypedDict):
     name: pulumi.Input[_builtins.str]
@@ -555,7 +675,7 @@ class LoadBalancerMonitorArgsDict(TypedDict):
     """
     monitoring_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Probe Point Region, default to Global
+    Probe Point Region, default to `Global`
     - `Global`: Global.
     - `ChineseMainland`: Chinese mainland.
     - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -600,7 +720,7 @@ class LoadBalancerMonitorArgs:
         :param pulumi.Input[_builtins.str] header: The HTTP headers to be included in the health check request.
         :param pulumi.Input[_builtins.int] interval: The monitoring interval, such as 60 seconds, checks the frequency.
         :param pulumi.Input[_builtins.str] method: Monitor request methods, such as GET, methods in the HTTP protocol.
-        :param pulumi.Input[_builtins.str] monitoring_region: Probe Point Region, default to Global
+        :param pulumi.Input[_builtins.str] monitoring_region: Probe Point Region, default to `Global`
                - `Global`: Global.
                - `ChineseMainland`: Chinese mainland.
                - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -722,7 +842,7 @@ class LoadBalancerMonitorArgs:
     @pulumi.getter(name="monitoringRegion")
     def monitoring_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Probe Point Region, default to Global
+        Probe Point Region, default to `Global`
         - `Global`: Global.
         - `ChineseMainland`: Chinese mainland.
         - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -1108,7 +1228,7 @@ class OriginPoolOriginArgsDict(TypedDict):
     """
     origin_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Origin ID.
+    (String) Origin ID.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1138,7 +1258,7 @@ class OriginPoolOriginArgs:
         :param pulumi.Input[_builtins.str] header: The request header that is sent when returning to the source. Only Host is supported.
         :param pulumi.Input[_builtins.str] ip_version_policy: The IP protocol version for back-to-origin requests. Default value: `round_robin`. Valid values:
         :param pulumi.Input[_builtins.str] name: Origin Name.
-        :param pulumi.Input[_builtins.str] origin_id: Origin ID.
+        :param pulumi.Input[_builtins.str] origin_id: (String) Origin ID.
         :param pulumi.Input[_builtins.str] type: The type of the origin. Valid values:
         :param pulumi.Input[_builtins.int] weight: Weight, 0-100.
         """
@@ -1237,7 +1357,7 @@ class OriginPoolOriginArgs:
     @pulumi.getter(name="originId")
     def origin_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Origin ID.
+        (String) Origin ID.
         """
         return pulumi.get(self, "origin_id")
 
@@ -1273,7 +1393,7 @@ class OriginPoolOriginArgs:
 class OriginPoolOriginAuthConfArgsDict(TypedDict):
     access_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The AccessKey to be passed when AuthType is set to private_cross_account or private.
+    The AccessKey to be passed when AuthType is set to `private_cross_account` or private.
     """
     auth_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1285,7 +1405,7 @@ class OriginPoolOriginAuthConfArgsDict(TypedDict):
     """
     secret_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The SecretKey to be passed when AuthType is set to private_cross_account or private.
+    The SecretKey to be passed when AuthType is set to `private_cross_account` or private.
     """
     version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1301,10 +1421,10 @@ class OriginPoolOriginAuthConfArgs:
                  secret_key: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] access_key: The AccessKey to be passed when AuthType is set to private_cross_account or private.
+        :param pulumi.Input[_builtins.str] access_key: The AccessKey to be passed when AuthType is set to `private_cross_account` or private.
         :param pulumi.Input[_builtins.str] auth_type: Authentication type.
         :param pulumi.Input[_builtins.str] region: The Region of the source station to be transmitted when the source station is AWS S3.
-        :param pulumi.Input[_builtins.str] secret_key: The SecretKey to be passed when AuthType is set to private_cross_account or private.
+        :param pulumi.Input[_builtins.str] secret_key: The SecretKey to be passed when AuthType is set to `private_cross_account` or private.
         :param pulumi.Input[_builtins.str] version: The signature version to be transmitted when the source station is AWS S3.
         """
         if access_key is not None:
@@ -1322,7 +1442,7 @@ class OriginPoolOriginAuthConfArgs:
     @pulumi.getter(name="accessKey")
     def access_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The AccessKey to be passed when AuthType is set to private_cross_account or private.
+        The AccessKey to be passed when AuthType is set to `private_cross_account` or private.
         """
         return pulumi.get(self, "access_key")
 
@@ -1358,7 +1478,7 @@ class OriginPoolOriginAuthConfArgs:
     @pulumi.getter(name="secretKey")
     def secret_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The SecretKey to be passed when AuthType is set to private_cross_account or private.
+        The SecretKey to be passed when AuthType is set to `private_cross_account` or private.
         """
         return pulumi.get(self, "secret_key")
 
@@ -1382,7 +1502,7 @@ class OriginPoolOriginAuthConfArgs:
 class RecordAuthConfArgsDict(TypedDict):
     access_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+    The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_cross_account`, or when the SourceType is S3 and AuthType is private.
     """
     auth_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1394,7 +1514,7 @@ class RecordAuthConfArgsDict(TypedDict):
     """
     secret_key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+    The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_same_account`, or when the SourceType is S3 and AuthType is private.
     """
     version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1410,10 +1530,10 @@ class RecordAuthConfArgs:
                  secret_key: pulumi.Input[Optional[_builtins.str]] = None,
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] access_key: The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+        :param pulumi.Input[_builtins.str] access_key: The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_cross_account`, or when the SourceType is S3 and AuthType is private.
         :param pulumi.Input[_builtins.str] auth_type: The authentication type of the origin server. Different origins support different authentication types. The type of origin refers to the SourceType parameter in this operation. If the type of origin is OSS or S3, you must specify the authentication type of the origin. Valid values:
         :param pulumi.Input[_builtins.str] region: The region of the origin. If the origin type is S3, you must specify this value. You can get the region information from the official website of S3.
-        :param pulumi.Input[_builtins.str] secret_key: The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+        :param pulumi.Input[_builtins.str] secret_key: The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_same_account`, or when the SourceType is S3 and AuthType is private.
         :param pulumi.Input[_builtins.str] version: The version of the signature algorithm. This parameter is required when the origin type is S3 and AuthType is private. The following two types are supported:
         """
         if access_key is not None:
@@ -1431,7 +1551,7 @@ class RecordAuthConfArgs:
     @pulumi.getter(name="accessKey")
     def access_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+        The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_cross_account`, or when the SourceType is S3 and AuthType is private.
         """
         return pulumi.get(self, "access_key")
 
@@ -1467,7 +1587,7 @@ class RecordAuthConfArgs:
     @pulumi.getter(name="secretKey")
     def secret_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+        The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `private_same_account`, or when the SourceType is S3 and AuthType is private.
         """
         return pulumi.get(self, "secret_key")
 
@@ -1808,7 +1928,7 @@ class RoutineCodeDeploymentCodeVersionArgsDict(TypedDict):
     """
     percentage: pulumi.Input[_builtins.int]
     """
-    The traffic percentage of this code version. Valid values: 1 to 100.
+    The traffic percentage of this code version. Valid values: `1` to `100`.
     """
 
 @pulumi.input_type
@@ -1818,7 +1938,7 @@ class RoutineCodeDeploymentCodeVersionArgs:
                  percentage: pulumi.Input[_builtins.int]):
         """
         :param pulumi.Input[_builtins.str] code_version: The committed code version to deploy.
-        :param pulumi.Input[_builtins.int] percentage: The traffic percentage of this code version. Valid values: 1 to 100.
+        :param pulumi.Input[_builtins.int] percentage: The traffic percentage of this code version. Valid values: `1` to `100`.
         """
         pulumi.set(__self__, "code_version", code_version)
         pulumi.set(__self__, "percentage", percentage)
@@ -1839,7 +1959,7 @@ class RoutineCodeDeploymentCodeVersionArgs:
     @pulumi.getter
     def percentage(self) -> pulumi.Input[_builtins.int]:
         """
-        The traffic percentage of this code version. Valid values: 1 to 100.
+        The traffic percentage of this code version. Valid values: `1` to `100`.
         """
         return pulumi.get(self, "percentage")
 
@@ -2634,11 +2754,11 @@ class SiteSiteWafSettingsBandwidthAbuseProtectionArgsDict(TypedDict):
     """
     id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Rule ID.
+    (Int) Rule ID.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the resource
+    (String) The status of the resource
     """
 
 @pulumi.input_type
@@ -2649,8 +2769,8 @@ class SiteSiteWafSettingsBandwidthAbuseProtectionArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action.Valid values:
-        :param pulumi.Input[_builtins.int] id: Rule ID.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.int] id: (Int) Rule ID.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -2675,7 +2795,7 @@ class SiteSiteWafSettingsBandwidthAbuseProtectionArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -2687,7 +2807,7 @@ class SiteSiteWafSettingsBandwidthAbuseProtectionArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -2812,7 +2932,7 @@ class SiteSiteWafSettingsBotManagementDefiniteBotsArgsDict(TypedDict):
     """
     id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Rule ID.
+    (Int) Rule ID.
     """
 
 @pulumi.input_type
@@ -2822,7 +2942,7 @@ class SiteSiteWafSettingsBotManagementDefiniteBotsArgs:
                  id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action.Valid values:
-        :param pulumi.Input[_builtins.int] id: Rule ID.
+        :param pulumi.Input[_builtins.int] id: (Int) Rule ID.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -2845,7 +2965,7 @@ class SiteSiteWafSettingsBotManagementDefiniteBotsArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -2919,7 +3039,7 @@ class SiteSiteWafSettingsBotManagementLikelyBotsArgsDict(TypedDict):
     """
     id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Rule ID.
+    (Int) Rule ID.
     """
 
 @pulumi.input_type
@@ -2929,7 +3049,7 @@ class SiteSiteWafSettingsBotManagementLikelyBotsArgs:
                  id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action.Valid values:
-        :param pulumi.Input[_builtins.int] id: Rule ID.
+        :param pulumi.Input[_builtins.int] id: (Int) Rule ID.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -2952,7 +3072,7 @@ class SiteSiteWafSettingsBotManagementLikelyBotsArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -2968,7 +3088,7 @@ class SiteSiteWafSettingsBotManagementVerifiedBotsArgsDict(TypedDict):
     """
     id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Rule ID.
+    (Int) Rule ID.
     """
 
 @pulumi.input_type
@@ -2978,7 +3098,7 @@ class SiteSiteWafSettingsBotManagementVerifiedBotsArgs:
                  id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.str] action: Action.Valid values:
-        :param pulumi.Input[_builtins.int] id: Rule ID.
+        :param pulumi.Input[_builtins.int] id: (Int) Rule ID.
         """
         if action is not None:
             pulumi.set(__self__, "action", action)
@@ -3001,7 +3121,7 @@ class SiteSiteWafSettingsBotManagementVerifiedBotsArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "id")
 
@@ -3119,7 +3239,7 @@ class TransportLayerApplicationRuleArgsDict(TypedDict):
     """
     rule_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Rule ID.
+    (Int) Rule ID.
     """
 
 @pulumi.input_type
@@ -3148,7 +3268,7 @@ class TransportLayerApplicationRuleArgs:
         :param pulumi.Input[_builtins.str] source_port: Source Port
         :param pulumi.Input[_builtins.str] source_type: Origin type, supporting:
         :param pulumi.Input[_builtins.str] comment: Comment information for the rule (optional).
-        :param pulumi.Input[_builtins.int] rule_id: Rule ID.
+        :param pulumi.Input[_builtins.int] rule_id: (Int) Rule ID.
         """
         pulumi.set(__self__, "client_ip_pass_through_mode", client_ip_pass_through_mode)
         pulumi.set(__self__, "edge_port", edge_port)
@@ -3256,7 +3376,7 @@ class TransportLayerApplicationRuleArgs:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Rule ID.
+        (Int) Rule ID.
         """
         return pulumi.get(self, "rule_id")
 
@@ -3292,7 +3412,7 @@ class WafRuleConfigArgsDict(TypedDict):
     """
     managed_group_id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The ID of the managed rule group (deprecated).
+    (Int) The ID of the managed rule group (deprecated).
     """
     managed_list: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -3374,7 +3494,7 @@ class WafRuleConfigArgs:
         :param pulumi.Input['WafRuleConfigAppSdkArgs'] app_sdk: Mobile app SDK-related configurations. See `app_sdk` below.
         :param pulumi.Input[_builtins.str] expression: The match expression used to evaluate incoming requests.
         :param pulumi.Input[_builtins.int] id: The ID of the custom error page, which can be obtained by calling the ListPages operation.
-        :param pulumi.Input[_builtins.int] managed_group_id: The ID of the managed rule group (deprecated).
+        :param pulumi.Input[_builtins.int] managed_group_id: (Int) The ID of the managed rule group (deprecated).
         :param pulumi.Input[_builtins.str] managed_list: The name of the managed list applied to this rule.
         :param pulumi.Input[Sequence[pulumi.Input['WafRuleConfigManagedRulesetArgs']]] managed_rulesets: The managed rulesets referenced by this rule and their configurations. See `managed_rulesets` below.
         :param pulumi.Input[_builtins.str] name: The package name of an authorized application.
@@ -3507,7 +3627,7 @@ class WafRuleConfigArgs:
     @pulumi.getter(name="managedGroupId")
     def managed_group_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ID of the managed rule group (deprecated).
+        (Int) The ID of the managed rule group (deprecated).
         """
         return pulumi.get(self, "managed_group_id")
 
@@ -3810,7 +3930,7 @@ class WafRuleConfigActionsResponseArgsDict(TypedDict):
     code: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The internal unique ID of the WAF rule.
+    (Int) The internal unique ID of the WAF rule.
     """
 
 @pulumi.input_type
@@ -3819,7 +3939,7 @@ class WafRuleConfigActionsResponseArgs:
                  code: pulumi.Input[Optional[_builtins.int]] = None,
                  id: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] id: The internal unique ID of the WAF rule.
+        :param pulumi.Input[_builtins.int] id: (Int) The internal unique ID of the WAF rule.
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -3839,7 +3959,7 @@ class WafRuleConfigActionsResponseArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The internal unique ID of the WAF rule.
+        (Int) The internal unique ID of the WAF rule.
         """
         return pulumi.get(self, "id")
 
@@ -4049,11 +4169,11 @@ class WafRuleConfigManagedRulesetArgsDict(TypedDict):
     """
     number_enabled: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Number of rules currently enabled.
+    (Int) Number of rules currently enabled.
     """
     number_total: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Total number of rules in this ruleset.
+    (Int) Total number of rules in this ruleset.
     """
     protection_level: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -4072,8 +4192,8 @@ class WafRuleConfigManagedRulesetArgs:
         """
         :param pulumi.Input[_builtins.int] attack_type: The primary attack type targeted by this ruleset.
         :param pulumi.Input[Sequence[pulumi.Input['WafRuleConfigManagedRulesetManagedRuleArgs']]] managed_rules: The individual managed rules included in this ruleset. See `managed_rules` below.
-        :param pulumi.Input[_builtins.int] number_enabled: Number of rules currently enabled.
-        :param pulumi.Input[_builtins.int] number_total: Total number of rules in this ruleset.
+        :param pulumi.Input[_builtins.int] number_enabled: (Int) Number of rules currently enabled.
+        :param pulumi.Input[_builtins.int] number_total: (Int) Total number of rules in this ruleset.
         :param pulumi.Input[_builtins.int] protection_level: The protection strength level assigned to this ruleset.
         """
         if action is not None:
@@ -4126,7 +4246,7 @@ class WafRuleConfigManagedRulesetArgs:
     @pulumi.getter(name="numberEnabled")
     def number_enabled(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of rules currently enabled.
+        (Int) Number of rules currently enabled.
         """
         return pulumi.get(self, "number_enabled")
 
@@ -4138,7 +4258,7 @@ class WafRuleConfigManagedRulesetArgs:
     @pulumi.getter(name="numberTotal")
     def number_total(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Total number of rules in this ruleset.
+        (Int) Total number of rules in this ruleset.
         """
         return pulumi.get(self, "number_total")
 
@@ -4163,7 +4283,7 @@ class WafRuleConfigManagedRulesetManagedRuleArgsDict(TypedDict):
     action: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The internal unique ID of the WAF rule.
+    (Int) The internal unique ID of the WAF rule.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -4177,7 +4297,7 @@ class WafRuleConfigManagedRulesetManagedRuleArgs:
                  id: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] id: The internal unique ID of the WAF rule.
+        :param pulumi.Input[_builtins.int] id: (Int) The internal unique ID of the WAF rule.
         :param pulumi.Input[_builtins.str] status: The status of the managed rule: whether it is enabled or disabled.
         """
         if action is not None:
@@ -4200,7 +4320,7 @@ class WafRuleConfigManagedRulesetManagedRuleArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The internal unique ID of the WAF rule.
+        (Int) The internal unique ID of the WAF rule.
         """
         return pulumi.get(self, "id")
 
@@ -5097,7 +5217,7 @@ class WafRuleSharedActionsResponseArgsDict(TypedDict):
     code: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     id: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The internal unique ID of the WAF rule.
+    (Int) The internal unique ID of the WAF rule.
     """
 
 @pulumi.input_type
@@ -5106,7 +5226,7 @@ class WafRuleSharedActionsResponseArgs:
                  code: pulumi.Input[Optional[_builtins.int]] = None,
                  id: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.int] id: The internal unique ID of the WAF rule.
+        :param pulumi.Input[_builtins.int] id: (Int) The internal unique ID of the WAF rule.
         """
         if code is not None:
             pulumi.set(__self__, "code", code)
@@ -5126,7 +5246,7 @@ class WafRuleSharedActionsResponseArgs:
     @pulumi.getter
     def id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The internal unique ID of the WAF rule.
+        (Int) The internal unique ID of the WAF rule.
         """
         return pulumi.get(self, "id")
 

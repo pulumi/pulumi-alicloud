@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<int> Bps { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the threshold to query. Valid values: `Defense`,`Blackhole`.
+        /// The type of the threshold to query. Valid values: `Defense`.
         /// </summary>
         [Output("ddosType")]
         public Output<string> DdosType { get; private set; } = null!;
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Ddos
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The instance type of the public IP address asset. Value: `Ecs`,`Slb`,`Eip`.
+        /// The instance type of the public IP address asset. Value: `Ecs`,`Slb`,`Eip`. Valid values: `Ecs`, `Slb`, `Eip`.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
@@ -100,13 +100,13 @@ namespace Pulumi.AliCloud.Ddos
         public Output<bool> IsAuto { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum traffic scrubbing threshold. Unit: Mbit/s.
+        /// (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
         /// </summary>
         [Output("maxBps")]
         public Output<int> MaxBps { get; private set; } = null!;
 
         /// <summary>
-        /// The maximum packet scrubbing threshold. Unit: pps.
+        /// (Int) The maximum packet scrubbing threshold. Unit: pps.
         /// </summary>
         [Output("maxPps")]
         public Output<int> MaxPps { get; private set; } = null!;
@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<int>? Bps { get; set; }
 
         /// <summary>
-        /// The type of the threshold to query. Valid values: `Defense`,`Blackhole`.
+        /// The type of the threshold to query. Valid values: `Defense`.
         /// </summary>
         [Input("ddosType", required: true)]
         public Input<string> DdosType { get; set; } = null!;
@@ -182,7 +182,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The instance type of the public IP address asset. Value: `Ecs`,`Slb`,`Eip`.
+        /// The instance type of the public IP address asset. Value: `Ecs`,`Slb`,`Eip`. Valid values: `Ecs`, `Slb`, `Eip`.
         /// </summary>
         [Input("instanceType", required: true)]
         public Input<string> InstanceType { get; set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<int>? Bps { get; set; }
 
         /// <summary>
-        /// The type of the threshold to query. Valid values: `Defense`,`Blackhole`.
+        /// The type of the threshold to query. Valid values: `Defense`.
         /// </summary>
         [Input("ddosType")]
         public Input<string>? DdosType { get; set; }
@@ -232,7 +232,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The instance type of the public IP address asset. Value: `Ecs`,`Slb`,`Eip`.
+        /// The instance type of the public IP address asset. Value: `Ecs`,`Slb`,`Eip`. Valid values: `Ecs`, `Slb`, `Eip`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -250,13 +250,13 @@ namespace Pulumi.AliCloud.Ddos
         public Input<bool>? IsAuto { get; set; }
 
         /// <summary>
-        /// The maximum traffic scrubbing threshold. Unit: Mbit/s.
+        /// (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
         /// </summary>
         [Input("maxBps")]
         public Input<int>? MaxBps { get; set; }
 
         /// <summary>
-        /// The maximum packet scrubbing threshold. Unit: pps.
+        /// (Int) The maximum packet scrubbing threshold. Unit: pps.
         /// </summary>
         [Input("maxPps")]
         public Input<int>? MaxPps { get; set; }

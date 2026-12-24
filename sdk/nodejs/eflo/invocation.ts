@@ -71,7 +71,7 @@ export class Invocation extends pulumi.CustomResource {
     }
 
     /**
-     * The command content. You need to pay attention:
+     * The command content. You can pass the script as plain text or as a Base64-encoded string, and set `contentEncoding` to match; it defaults to `PlainText`. For example, `ZWNobyAxMjM=` is the Base64 encoding of `echo 123`. You need to pay attention:
      * - Specify the parameter 'EnableParameter = true' to enable the custom parameter feature in the command content.
      * - Define custom parameters in the form of {{}} inclusion, and spaces and line breaks before and after the parameter name in '{{}}' are ignored.
      * - The number of custom parameters cannot exceed 20.
@@ -88,7 +88,7 @@ export class Invocation extends pulumi.CustomResource {
      * - PlainText: no encoding, using PlainText transmission.
      * - Base64:Base64 encoding.
      *
-     * Default value: PlainText. If you fill it randomly or wrongly, the value will be treated as a PlainText.
+     * Default value: `PlainText`. If you fill it randomly or wrongly, the value will be treated as a PlainText.
      */
     declare public readonly contentEncoding: pulumi.Output<string | undefined>;
     /**
@@ -97,7 +97,7 @@ export class Invocation extends pulumi.CustomResource {
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
      * Whether custom parameters are included in the command.
-     * Default value: false.
+     * Default value: `false`.
      */
     declare public readonly enableParameter: pulumi.Output<boolean | undefined>;
     /**
@@ -113,7 +113,7 @@ export class Invocation extends pulumi.CustomResource {
      * - The offset of the time zone relative to Greenwich Mean Time: E.G. GMT +8:00 (East Zone 8), GMT-7 (West Zone 7), etc. When using the GMT format, the hour bit does not support adding leading zeros.
      * - Time zone abbreviation: Only UTC (Coordinated Universal Time) is supported.
      *
-     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? * * 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
+     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? ** 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
      */
     declare public readonly frequency: pulumi.Output<string | undefined>;
     /**
@@ -129,12 +129,13 @@ export class Invocation extends pulumi.CustomResource {
      */
     declare public readonly nodeIdLists: pulumi.Output<string[] | undefined>;
     /**
-     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is 'echo {{name}}', the key-value pair'{"name":"Jack"}'can be passed through the 'Parameter' parameter'. The custom parameter will automatically replace the variable value 'name' to get a new command that actually executes 'echo Jack '.
+     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is 'echo {{name}}', the key-value pair'{"name":"Jack"}'can be passed through the 'Parameter' parameter'. The custom parameter will automatically replace the variable value `name` to get a new command that actually executes 'echo Jack '.
      *
      * The number of custom parameters ranges from 0 to 10, and you need to pay attention:
+     *
      * - The key is not allowed to be an empty string and supports a maximum of 64 characters.
      * - The value is allowed to be an empty string.
-     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through 'KeepCommand.
+     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through `KeepCommand`.
      * - The set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed in, you can use an empty string instead.
      *
      * The default value is empty, which means that the parameter is unset and the custom parameter is disabled.
@@ -143,12 +144,13 @@ export class Invocation extends pulumi.CustomResource {
     /**
      * Sets the way the command is executed. Value range:
      * - Once: Execute the command immediately.
-     * - Period: executes the command regularly. When the value of this parameter is 'Period', the 'Frequency' parameter must also be specified.
+     * - Period: executes the command regularly. When the value of this parameter is `Period`, the `Frequency` parameter must also be specified.
      * - NextRebootOnly: Automatically execute the command when the instance is next started.
      * - EveryReboot: The command is automatically executed every time the instance is started.
      *
      * Default:
-     * - When the'frequency' parameter is not specified, the default value is'once '.
+     *
+     * - When the'frequency' parameter is not specified, the default value is `once`.
      * - When the'frequency' parameter is specified, regardless of whether the parameter value has been set or not, it will be processed according to'period.
      */
     declare public readonly repeatMode: pulumi.Output<string | undefined>;
@@ -159,7 +161,7 @@ export class Invocation extends pulumi.CustomResource {
      */
     declare public readonly terminationMode: pulumi.Output<string | undefined>;
     /**
-     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: 60.
+     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: `60`.
      */
     declare public readonly timeout: pulumi.Output<number | undefined>;
     /**
@@ -229,7 +231,7 @@ export class Invocation extends pulumi.CustomResource {
  */
 export interface InvocationState {
     /**
-     * The command content. You need to pay attention:
+     * The command content. You can pass the script as plain text or as a Base64-encoded string, and set `contentEncoding` to match; it defaults to `PlainText`. For example, `ZWNobyAxMjM=` is the Base64 encoding of `echo 123`. You need to pay attention:
      * - Specify the parameter 'EnableParameter = true' to enable the custom parameter feature in the command content.
      * - Define custom parameters in the form of {{}} inclusion, and spaces and line breaks before and after the parameter name in '{{}}' are ignored.
      * - The number of custom parameters cannot exceed 20.
@@ -246,7 +248,7 @@ export interface InvocationState {
      * - PlainText: no encoding, using PlainText transmission.
      * - Base64:Base64 encoding.
      *
-     * Default value: PlainText. If you fill it randomly or wrongly, the value will be treated as a PlainText.
+     * Default value: `PlainText`. If you fill it randomly or wrongly, the value will be treated as a PlainText.
      */
     contentEncoding?: pulumi.Input<string | undefined>;
     /**
@@ -255,7 +257,7 @@ export interface InvocationState {
     description?: pulumi.Input<string | undefined>;
     /**
      * Whether custom parameters are included in the command.
-     * Default value: false.
+     * Default value: `false`.
      */
     enableParameter?: pulumi.Input<boolean | undefined>;
     /**
@@ -271,7 +273,7 @@ export interface InvocationState {
      * - The offset of the time zone relative to Greenwich Mean Time: E.G. GMT +8:00 (East Zone 8), GMT-7 (West Zone 7), etc. When using the GMT format, the hour bit does not support adding leading zeros.
      * - Time zone abbreviation: Only UTC (Coordinated Universal Time) is supported.
      *
-     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? * * 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
+     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? ** 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
      */
     frequency?: pulumi.Input<string | undefined>;
     /**
@@ -287,12 +289,13 @@ export interface InvocationState {
      */
     nodeIdLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is 'echo {{name}}', the key-value pair'{"name":"Jack"}'can be passed through the 'Parameter' parameter'. The custom parameter will automatically replace the variable value 'name' to get a new command that actually executes 'echo Jack '.
+     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is 'echo {{name}}', the key-value pair'{"name":"Jack"}'can be passed through the 'Parameter' parameter'. The custom parameter will automatically replace the variable value `name` to get a new command that actually executes 'echo Jack '.
      *
      * The number of custom parameters ranges from 0 to 10, and you need to pay attention:
+     *
      * - The key is not allowed to be an empty string and supports a maximum of 64 characters.
      * - The value is allowed to be an empty string.
-     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through 'KeepCommand.
+     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through `KeepCommand`.
      * - The set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed in, you can use an empty string instead.
      *
      * The default value is empty, which means that the parameter is unset and the custom parameter is disabled.
@@ -301,12 +304,13 @@ export interface InvocationState {
     /**
      * Sets the way the command is executed. Value range:
      * - Once: Execute the command immediately.
-     * - Period: executes the command regularly. When the value of this parameter is 'Period', the 'Frequency' parameter must also be specified.
+     * - Period: executes the command regularly. When the value of this parameter is `Period`, the `Frequency` parameter must also be specified.
      * - NextRebootOnly: Automatically execute the command when the instance is next started.
      * - EveryReboot: The command is automatically executed every time the instance is started.
      *
      * Default:
-     * - When the'frequency' parameter is not specified, the default value is'once '.
+     *
+     * - When the'frequency' parameter is not specified, the default value is `once`.
      * - When the'frequency' parameter is specified, regardless of whether the parameter value has been set or not, it will be processed according to'period.
      */
     repeatMode?: pulumi.Input<string | undefined>;
@@ -317,7 +321,7 @@ export interface InvocationState {
      */
     terminationMode?: pulumi.Input<string | undefined>;
     /**
-     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: 60.
+     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: `60`.
      */
     timeout?: pulumi.Input<number | undefined>;
     /**
@@ -337,7 +341,7 @@ export interface InvocationState {
  */
 export interface InvocationArgs {
     /**
-     * The command content. You need to pay attention:
+     * The command content. You can pass the script as plain text or as a Base64-encoded string, and set `contentEncoding` to match; it defaults to `PlainText`. For example, `ZWNobyAxMjM=` is the Base64 encoding of `echo 123`. You need to pay attention:
      * - Specify the parameter 'EnableParameter = true' to enable the custom parameter feature in the command content.
      * - Define custom parameters in the form of {{}} inclusion, and spaces and line breaks before and after the parameter name in '{{}}' are ignored.
      * - The number of custom parameters cannot exceed 20.
@@ -354,7 +358,7 @@ export interface InvocationArgs {
      * - PlainText: no encoding, using PlainText transmission.
      * - Base64:Base64 encoding.
      *
-     * Default value: PlainText. If you fill it randomly or wrongly, the value will be treated as a PlainText.
+     * Default value: `PlainText`. If you fill it randomly or wrongly, the value will be treated as a PlainText.
      */
     contentEncoding?: pulumi.Input<string | undefined>;
     /**
@@ -363,7 +367,7 @@ export interface InvocationArgs {
     description?: pulumi.Input<string | undefined>;
     /**
      * Whether custom parameters are included in the command.
-     * Default value: false.
+     * Default value: `false`.
      */
     enableParameter?: pulumi.Input<boolean | undefined>;
     /**
@@ -379,7 +383,7 @@ export interface InvocationArgs {
      * - The offset of the time zone relative to Greenwich Mean Time: E.G. GMT +8:00 (East Zone 8), GMT-7 (West Zone 7), etc. When using the GMT format, the hour bit does not support adding leading zeros.
      * - Time zone abbreviation: Only UTC (Coordinated Universal Time) is supported.
      *
-     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? * * 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
+     * For example, in China/Shanghai time, the command will be executed once every day at 10:15 am in 2022 in the format 0 15 10? ** 2022 Asia/Shanghai; In the eastern 8th District time, it will be executed every half hour from 10:00 a.m. to 11:30 a.m. every day in 2022, in the format of 0 0/30 10-11 * *? 2022 GMT +8:00; In UTC time, starting from 2022, it will be executed every 5 minutes from 14:00 P.M. to 14:55 p. M. Every two years in October, in the format of 0 0/5 14*10? 2022/2 UTC.
      */
     frequency?: pulumi.Input<string | undefined>;
     /**
@@ -395,12 +399,13 @@ export interface InvocationArgs {
      */
     nodeIdLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is 'echo {{name}}', the key-value pair'{"name":"Jack"}'can be passed through the 'Parameter' parameter'. The custom parameter will automatically replace the variable value 'name' to get a new command that actually executes 'echo Jack '.
+     * When the command contains custom parameters, the key-value pair of the custom parameters passed in when the command is executed. For example, if the command content is 'echo {{name}}', the key-value pair'{"name":"Jack"}'can be passed through the 'Parameter' parameter'. The custom parameter will automatically replace the variable value `name` to get a new command that actually executes 'echo Jack '.
      *
      * The number of custom parameters ranges from 0 to 10, and you need to pay attention:
+     *
      * - The key is not allowed to be an empty string and supports a maximum of 64 characters.
      * - The value is allowed to be an empty string.
-     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through 'KeepCommand.
+     * - After the custom parameters and the original command content are encoded in Base64, if the command is saved, the size of the command content after Base64 encoding cannot exceed 18KB. If the command is not saved, the size of the command content after Base64 encoding cannot exceed 24KB. You can set whether to keep the command through `KeepCommand`.
      * - The set of custom parameter names must be a subset of the parameter set defined when the command is created. For parameters that are not passed in, you can use an empty string instead.
      *
      * The default value is empty, which means that the parameter is unset and the custom parameter is disabled.
@@ -409,12 +414,13 @@ export interface InvocationArgs {
     /**
      * Sets the way the command is executed. Value range:
      * - Once: Execute the command immediately.
-     * - Period: executes the command regularly. When the value of this parameter is 'Period', the 'Frequency' parameter must also be specified.
+     * - Period: executes the command regularly. When the value of this parameter is `Period`, the `Frequency` parameter must also be specified.
      * - NextRebootOnly: Automatically execute the command when the instance is next started.
      * - EveryReboot: The command is automatically executed every time the instance is started.
      *
      * Default:
-     * - When the'frequency' parameter is not specified, the default value is'once '.
+     *
+     * - When the'frequency' parameter is not specified, the default value is `once`.
      * - When the'frequency' parameter is specified, regardless of whether the parameter value has been set or not, it will be processed according to'period.
      */
     repeatMode?: pulumi.Input<string | undefined>;
@@ -425,7 +431,7 @@ export interface InvocationArgs {
      */
     terminationMode?: pulumi.Input<string | undefined>;
     /**
-     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: 60.
+     * The timeout period for command execution. Unit: seconds. A timeout occurs when a command cannot be run due to a process, a missing module, or a missing cloud assistant Agent. After the timeout, the command process is forcibly terminated. Default value: `60`.
      */
     timeout?: pulumi.Input<number | undefined>;
     /**

@@ -156,14 +156,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:rds/dbInstanceEndpointAddress:DbInstanceEndpointAddress")
 public class DbInstanceEndpointAddress extends com.pulumi.resources.CustomResource {
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public Output<String> connectionString() {
@@ -212,28 +212,28 @@ public class DbInstanceEndpointAddress extends com.pulumi.resources.CustomResour
         return this.dbInstanceId;
     }
     /**
-     * The IP address of the endpoint.
+     * (String) The IP address of the endpoint.
      * 
      */
     @Export(name="ipAddress", refs={String.class}, tree="[0]")
     private Output<String> ipAddress;
 
     /**
-     * @return The IP address of the endpoint.
+     * @return (String) The IP address of the endpoint.
      * 
      */
     public Output<String> ipAddress() {
         return this.ipAddress;
     }
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      * 
      */
     @Export(name="ipType", refs={String.class}, tree="[0]")
     private Output<String> ipType;
 
     /**
-     * @return The type of the IP address.
+     * @return (String) The type of the IP address.
      * 
      */
     public Output<String> ipType() {

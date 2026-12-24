@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string CidrBlock;
         /// <summary>
-        /// Time of creation.
+        /// (String) Time of creation.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Description of the VPC
+        /// (String) Description of the VPC
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -30,19 +30,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string DhcpOptionsSetId;
         /// <summary>
-        /// The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+        /// (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
         /// </summary>
         public readonly string DhcpOptionsSetStatus;
         /// <summary>
-        /// Indicates whether the Domain Name System (DNS) feature is enabled.
+        /// (String) Indicates whether the Domain Name System (DNS) feature is enabled.
         /// </summary>
         public readonly string DnsHostnameStatus;
         /// <summary>
-        /// ID of the VPC.
+        /// (String) ID of the VPC.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IPv6 CIDR block of the VPC.
+        /// (String) The IPv6 CIDR block of the VPC.
         /// </summary>
         public readonly string Ipv6CidrBlock;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly bool IsDefault;
         /// <summary>
-        /// ID of the region where the VPC is located.
+        /// (String) ID of the region where the VPC is located.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -58,19 +58,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Route table ID of the VRouter.
+        /// (String) Route table ID of the VRouter.
         /// </summary>
         public readonly string RouteTableId;
         /// <summary>
-        /// The ID of the VRouter.
+        /// (String) The ID of the VRouter.
         /// </summary>
         public readonly string RouterId;
         /// <summary>
-        /// A list of secondary IPv4 CIDR blocks of the VPC.
+        /// (List) A list of secondary IPv4 CIDR blocks of the VPC.
         /// </summary>
         public readonly ImmutableArray<string> SecondaryCidrBlocks;
         /// <summary>
-        /// Filter results by a specific status. Valid value are `Pending` and `Available`.
+        /// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -78,11 +78,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// A list of user CIDRs.
+        /// (List) A list of user CIDRs.
         /// </summary>
         public readonly ImmutableArray<string> UserCidrs;
         /// <summary>
-        /// ID of the VPC.
+        /// (String) ID of the VPC.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
@@ -90,11 +90,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string VpcName;
         /// <summary>
-        /// ID of the VRouter.
+        /// (String) ID of the VRouter.
         /// </summary>
         public readonly string VrouterId;
         /// <summary>
-        /// List of vSwitch IDs in the specified VPC
+        /// (List) List of vSwitch IDs in the specified VPC
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 

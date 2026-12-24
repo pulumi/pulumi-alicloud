@@ -23,19 +23,19 @@ public final class GetPrefixListsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Vpc Prefix Lists. Each element contains the following attributes:
+     * @return A list of Vpc Prefix Lists.
      * 
      */
     private List<GetPrefixListsList> lists;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Prefix List names.
+     * @return (List) A list of Prefix List names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The name of the prefix list.
+     * @return (String) The name of the prefix list.
      * 
      */
     private @Nullable String prefixListName;
@@ -55,7 +55,7 @@ public final class GetPrefixListsResult {
         return this.ids;
     }
     /**
-     * @return A list of Vpc Prefix Lists. Each element contains the following attributes:
+     * @return A list of Vpc Prefix Lists.
      * 
      */
     public List<GetPrefixListsList> lists() {
@@ -65,7 +65,7 @@ public final class GetPrefixListsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Prefix List names.
+     * @return (List) A list of Prefix List names.
      * 
      */
     public List<String> names() {
@@ -75,7 +75,7 @@ public final class GetPrefixListsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the prefix list.
+     * @return (String) The name of the prefix list.
      * 
      */
     public Optional<String> prefixListName() {

@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
         }
 
         /// <summary>
-        /// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+        /// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
         /// </summary>
         [Input("autoAnnotation")]
         public Input<bool>? AutoAnnotation { get; set; }

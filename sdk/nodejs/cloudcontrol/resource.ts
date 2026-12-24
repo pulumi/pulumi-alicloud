@@ -98,7 +98,7 @@ export class Resource extends pulumi.CustomResource {
      */
     declare public readonly product: pulumi.Output<string>;
     /**
-     * The collection of properties for the resource.
+     * (String) The collection of properties for the resource.
      */
     declare public /*out*/ readonly resourceAttributes: pulumi.Output<string>;
     /**
@@ -162,7 +162,7 @@ export interface ResourceState {
      */
     product?: pulumi.Input<string | undefined>;
     /**
-     * The collection of properties for the resource.
+     * (String) The collection of properties for the resource.
      */
     resourceAttributes?: pulumi.Input<string | undefined>;
     /**

@@ -86,7 +86,7 @@ export class RoutineRelatedRecord extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The record ID.
+     * (Int) The record ID.
      */
     declare public /*out*/ readonly recordId: pulumi.Output<number>;
     /**
@@ -98,7 +98,7 @@ export class RoutineRelatedRecord extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * (Available since v1.282.0) site name.
+     * (String, Available since v1.282.0) site name.
      */
     declare public /*out*/ readonly siteName: pulumi.Output<string>;
 
@@ -148,7 +148,7 @@ export interface RoutineRelatedRecordState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The record ID.
+     * (Int) The record ID.
      */
     recordId?: pulumi.Input<number | undefined>;
     /**
@@ -160,7 +160,7 @@ export interface RoutineRelatedRecordState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.282.0) site name.
+     * (String, Available since v1.282.0) site name.
      */
     siteName?: pulumi.Input<string | undefined>;
 }

@@ -29,22 +29,22 @@ public final class GetEciScalingConfigurationsConfiguration {
      */
     private List<GetEciScalingConfigurationsConfigurationAcrRegistryInfo> acrRegistryInfos;
     /**
-     * @return Maximum running time of the container group.
+     * @return (Int) Maximum running time of the container group.
      * 
      */
     private Integer activeDeadlineSeconds;
     /**
-     * @return Whether to automatically create an EIP.
+     * @return (Bool) Whether to automatically create an EIP.
      * 
      */
     private Boolean autoCreateEip;
     /**
-     * @return Whether to automatically match image caches.
+     * @return (Bool) Whether to automatically match image caches.
      * 
      */
     private Boolean autoMatchImageCache;
     /**
-     * @return Name of the container group.
+     * @return (String) Name of the container group.
      * 
      */
     private String containerGroupName;
@@ -54,32 +54,32 @@ public final class GetEciScalingConfigurationsConfiguration {
      */
     private List<GetEciScalingConfigurationsConfigurationContainer> containers;
     /**
-     * @return Whether cost optimization is enabled.
+     * @return (Bool) Whether cost optimization is enabled.
      * 
      */
     private Boolean costOptimization;
     /**
-     * @return CPU size.
+     * @return (Float) CPU size.
      * 
      */
     private Double cpu;
     /**
-     * @return Number of CPU cores.
+     * @return (Int) Number of CPU cores.
      * 
      */
     private Integer cpuOptionsCore;
     /**
-     * @return Number of threads per CPU core.
+     * @return (Int) Number of threads per CPU core.
      * 
      */
     private Integer cpuOptionsThreadsPerCore;
     /**
-     * @return Creation time of the scaling configuration.
+     * @return (String) Creation time of the scaling configuration.
      * 
      */
     private String creationTime;
     /**
-     * @return Description of the scaling configuration.
+     * @return (String) Description of the scaling configuration.
      * 
      */
     private String description;
@@ -89,27 +89,27 @@ public final class GetEciScalingConfigurationsConfiguration {
      */
     private List<GetEciScalingConfigurationsConfigurationDnsConfigOption> dnsConfigOptions;
     /**
-     * @return DNS policy of the container group.
+     * @return (String) DNS policy of the container group.
      * 
      */
     private String dnsPolicy;
     /**
-     * @return Egress bandwidth.
+     * @return (Int) Egress bandwidth.
      * 
      */
     private Integer egressBandwidth;
     /**
-     * @return EIP bandwidth.
+     * @return (Int) EIP bandwidth.
      * 
      */
     private Integer eipBandwidth;
     /**
-     * @return Whether Simple Log Service is enabled.
+     * @return (Bool) Whether Simple Log Service is enabled.
      * 
      */
     private Boolean enableSls;
     /**
-     * @return Ephemeral storage size.
+     * @return (Int) Ephemeral storage size.
      * 
      */
     private Integer ephemeralStorage;
@@ -119,12 +119,12 @@ public final class GetEciScalingConfigurationsConfiguration {
      */
     private List<GetEciScalingConfigurationsConfigurationHostAlias> hostAliases;
     /**
-     * @return Hostname of the container group.
+     * @return (String) Hostname of the container group.
      * 
      */
     private String hostName;
     /**
-     * @return ID of the scaling configuration.
+     * @return (String) ID of the scaling configuration.
      * 
      */
     private String id;
@@ -134,12 +134,12 @@ public final class GetEciScalingConfigurationsConfiguration {
      */
     private List<GetEciScalingConfigurationsConfigurationImageRegistryCredential> imageRegistryCredentials;
     /**
-     * @return ID of the image cache.
+     * @return (String) ID of the image cache.
      * 
      */
     private String imageSnapshotId;
     /**
-     * @return Ingress bandwidth.
+     * @return (Int) Ingress bandwidth.
      * 
      */
     private Integer ingressBandwidth;
@@ -149,52 +149,52 @@ public final class GetEciScalingConfigurationsConfiguration {
      */
     private List<GetEciScalingConfigurationsConfigurationInitContainer> initContainers;
     /**
-     * @return Instance family level.
+     * @return (String) Instance family level.
      * 
      */
     private String instanceFamilyLevel;
     /**
-     * @return Instance types.
+     * @return (List) Instance types.
      * 
      */
     private List<String> instanceTypes;
     /**
-     * @return Number of IPv6 addresses.
+     * @return (Int) Number of IPv6 addresses.
      * 
      */
     private Integer ipv6AddressCount;
     /**
-     * @return Lifecycle state of the scaling configuration.
+     * @return (String) Lifecycle state of the scaling configuration.
      * 
      */
     private String lifecycleState;
     /**
-     * @return Weight of the container group in a load balancer.
+     * @return (Int) Weight of the container group in a load balancer.
      * 
      */
     private Integer loadBalancerWeight;
     /**
-     * @return Memory size.
+     * @return (Float) Memory size.
      * 
      */
     private Double memory;
     /**
-     * @return Name of the RAM role.
+     * @return (String) Name of the RAM role.
      * 
      */
     private String ramRoleName;
     /**
-     * @return ID of the resource group.
+     * @return (String) ID of the resource group.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return Restart policy for containers.
+     * @return (String) Restart policy for containers.
      * 
      */
     private String restartPolicy;
     /**
-     * @return Name of the scaling configuration.
+     * @return (String) Name of the scaling configuration.
      * 
      */
     private String scalingConfigurationName;
@@ -209,27 +209,27 @@ public final class GetEciScalingConfigurationsConfiguration {
      */
     private List<GetEciScalingConfigurationsConfigurationSecurityContextSysctl> securityContextSysctls;
     /**
-     * @return ID of the security group.
+     * @return (String) ID of the security group.
      * 
      */
     private String securityGroupId;
     /**
-     * @return Maximum hourly spot price.
+     * @return (Float) Maximum hourly spot price.
      * 
      */
     private Double spotPriceLimit;
     /**
-     * @return Spot strategy.
+     * @return (String) Spot strategy.
      * 
      */
     private String spotStrategy;
     /**
-     * @return Tags of the scaling configuration.
+     * @return (Optional, Map) Tags of the scaling configuration.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return Grace period before container termination.
+     * @return (Int) Grace period before container termination.
      * 
      */
     private Integer terminationGracePeriodSeconds;
@@ -248,28 +248,28 @@ public final class GetEciScalingConfigurationsConfiguration {
         return this.acrRegistryInfos;
     }
     /**
-     * @return Maximum running time of the container group.
+     * @return (Int) Maximum running time of the container group.
      * 
      */
     public Integer activeDeadlineSeconds() {
         return this.activeDeadlineSeconds;
     }
     /**
-     * @return Whether to automatically create an EIP.
+     * @return (Bool) Whether to automatically create an EIP.
      * 
      */
     public Boolean autoCreateEip() {
         return this.autoCreateEip;
     }
     /**
-     * @return Whether to automatically match image caches.
+     * @return (Bool) Whether to automatically match image caches.
      * 
      */
     public Boolean autoMatchImageCache() {
         return this.autoMatchImageCache;
     }
     /**
-     * @return Name of the container group.
+     * @return (String) Name of the container group.
      * 
      */
     public String containerGroupName() {
@@ -283,42 +283,42 @@ public final class GetEciScalingConfigurationsConfiguration {
         return this.containers;
     }
     /**
-     * @return Whether cost optimization is enabled.
+     * @return (Bool) Whether cost optimization is enabled.
      * 
      */
     public Boolean costOptimization() {
         return this.costOptimization;
     }
     /**
-     * @return CPU size.
+     * @return (Float) CPU size.
      * 
      */
     public Double cpu() {
         return this.cpu;
     }
     /**
-     * @return Number of CPU cores.
+     * @return (Int) Number of CPU cores.
      * 
      */
     public Integer cpuOptionsCore() {
         return this.cpuOptionsCore;
     }
     /**
-     * @return Number of threads per CPU core.
+     * @return (Int) Number of threads per CPU core.
      * 
      */
     public Integer cpuOptionsThreadsPerCore() {
         return this.cpuOptionsThreadsPerCore;
     }
     /**
-     * @return Creation time of the scaling configuration.
+     * @return (String) Creation time of the scaling configuration.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Description of the scaling configuration.
+     * @return (String) Description of the scaling configuration.
      * 
      */
     public String description() {
@@ -332,35 +332,35 @@ public final class GetEciScalingConfigurationsConfiguration {
         return this.dnsConfigOptions;
     }
     /**
-     * @return DNS policy of the container group.
+     * @return (String) DNS policy of the container group.
      * 
      */
     public String dnsPolicy() {
         return this.dnsPolicy;
     }
     /**
-     * @return Egress bandwidth.
+     * @return (Int) Egress bandwidth.
      * 
      */
     public Integer egressBandwidth() {
         return this.egressBandwidth;
     }
     /**
-     * @return EIP bandwidth.
+     * @return (Int) EIP bandwidth.
      * 
      */
     public Integer eipBandwidth() {
         return this.eipBandwidth;
     }
     /**
-     * @return Whether Simple Log Service is enabled.
+     * @return (Bool) Whether Simple Log Service is enabled.
      * 
      */
     public Boolean enableSls() {
         return this.enableSls;
     }
     /**
-     * @return Ephemeral storage size.
+     * @return (Int) Ephemeral storage size.
      * 
      */
     public Integer ephemeralStorage() {
@@ -374,14 +374,14 @@ public final class GetEciScalingConfigurationsConfiguration {
         return this.hostAliases;
     }
     /**
-     * @return Hostname of the container group.
+     * @return (String) Hostname of the container group.
      * 
      */
     public String hostName() {
         return this.hostName;
     }
     /**
-     * @return ID of the scaling configuration.
+     * @return (String) ID of the scaling configuration.
      * 
      */
     public String id() {
@@ -395,14 +395,14 @@ public final class GetEciScalingConfigurationsConfiguration {
         return this.imageRegistryCredentials;
     }
     /**
-     * @return ID of the image cache.
+     * @return (String) ID of the image cache.
      * 
      */
     public String imageSnapshotId() {
         return this.imageSnapshotId;
     }
     /**
-     * @return Ingress bandwidth.
+     * @return (Int) Ingress bandwidth.
      * 
      */
     public Integer ingressBandwidth() {
@@ -416,70 +416,70 @@ public final class GetEciScalingConfigurationsConfiguration {
         return this.initContainers;
     }
     /**
-     * @return Instance family level.
+     * @return (String) Instance family level.
      * 
      */
     public String instanceFamilyLevel() {
         return this.instanceFamilyLevel;
     }
     /**
-     * @return Instance types.
+     * @return (List) Instance types.
      * 
      */
     public List<String> instanceTypes() {
         return this.instanceTypes;
     }
     /**
-     * @return Number of IPv6 addresses.
+     * @return (Int) Number of IPv6 addresses.
      * 
      */
     public Integer ipv6AddressCount() {
         return this.ipv6AddressCount;
     }
     /**
-     * @return Lifecycle state of the scaling configuration.
+     * @return (String) Lifecycle state of the scaling configuration.
      * 
      */
     public String lifecycleState() {
         return this.lifecycleState;
     }
     /**
-     * @return Weight of the container group in a load balancer.
+     * @return (Int) Weight of the container group in a load balancer.
      * 
      */
     public Integer loadBalancerWeight() {
         return this.loadBalancerWeight;
     }
     /**
-     * @return Memory size.
+     * @return (Float) Memory size.
      * 
      */
     public Double memory() {
         return this.memory;
     }
     /**
-     * @return Name of the RAM role.
+     * @return (String) Name of the RAM role.
      * 
      */
     public String ramRoleName() {
         return this.ramRoleName;
     }
     /**
-     * @return ID of the resource group.
+     * @return (String) ID of the resource group.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return Restart policy for containers.
+     * @return (String) Restart policy for containers.
      * 
      */
     public String restartPolicy() {
         return this.restartPolicy;
     }
     /**
-     * @return Name of the scaling configuration.
+     * @return (String) Name of the scaling configuration.
      * 
      */
     public String scalingConfigurationName() {
@@ -500,35 +500,35 @@ public final class GetEciScalingConfigurationsConfiguration {
         return this.securityContextSysctls;
     }
     /**
-     * @return ID of the security group.
+     * @return (String) ID of the security group.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return Maximum hourly spot price.
+     * @return (Float) Maximum hourly spot price.
      * 
      */
     public Double spotPriceLimit() {
         return this.spotPriceLimit;
     }
     /**
-     * @return Spot strategy.
+     * @return (String) Spot strategy.
      * 
      */
     public String spotStrategy() {
         return this.spotStrategy;
     }
     /**
-     * @return Tags of the scaling configuration.
+     * @return (Optional, Map) Tags of the scaling configuration.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return Grace period before container termination.
+     * @return (Int) Grace period before container termination.
      * 
      */
     public Integer terminationGracePeriodSeconds() {

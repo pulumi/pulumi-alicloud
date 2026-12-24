@@ -37,14 +37,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the application. Valid value `polarclaw`.
+     * The type of the application. Supported values:
      * 
      */
     @Import(name="applicationType", required=true)
     private Output<String> applicationType;
 
     /**
-     * @return The type of the application. Valid value `polarclaw`.
+     * @return The type of the application. Supported values:
      * 
      */
     public Output<String> applicationType() {
@@ -52,14 +52,14 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The architecture of the application. Valid value `x86`.
+     * The CPU architecture of the application. Supported values:
      * 
      */
     @Import(name="architecture", required=true)
     private Output<String> architecture;
 
     /**
-     * @return The architecture of the application. Valid value `x86`.
+     * @return The CPU architecture of the application. Supported values:
      * 
      */
     public Output<String> architecture() {
@@ -217,14 +217,20 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+     * The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
      * 
      */
     @Import(name="modifyMode")
     private @Nullable Output<String> modifyMode;
 
     /**
-     * @return The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+     * @return The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
      * 
      */
     public Optional<Output<String>> modifyMode() {
@@ -263,6 +269,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -271,6 +278,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -468,7 +476,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param applicationType The type of the application. Valid value `polarclaw`.
+         * @param applicationType The type of the application. Supported values:
          * 
          * @return builder
          * 
@@ -479,7 +487,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param applicationType The type of the application. Valid value `polarclaw`.
+         * @param applicationType The type of the application. Supported values:
          * 
          * @return builder
          * 
@@ -489,7 +497,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param architecture The architecture of the application. Valid value `x86`.
+         * @param architecture The CPU architecture of the application. Supported values:
          * 
          * @return builder
          * 
@@ -500,7 +508,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param architecture The architecture of the application. Valid value `x86`.
+         * @param architecture The CPU architecture of the application. Supported values:
          * 
          * @return builder
          * 
@@ -730,7 +738,10 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyMode The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+         * @param modifyMode The method for modifying the IP whitelist. Supported values:
+         * - `Cover`: Overwrites the original IP whitelist (default).
+         * - `Append`: Appends IP addresses.
+         * - `Delete`: Deletes IP addresses.
          * 
          * @return builder
          * 
@@ -741,7 +752,10 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyMode The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+         * @param modifyMode The method for modifying the IP whitelist. Supported values:
+         * - `Cover`: Overwrites the original IP whitelist (default).
+         * - `Append`: Appends IP addresses.
+         * - `Delete`: Deletes IP addresses.
          * 
          * @return builder
          * 
@@ -804,6 +818,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param period The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
          * 
          * @return builder
@@ -816,6 +831,7 @@ public final class ApplicationArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param period The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+         * 
          * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
          * 
          * @return builder

@@ -123,28 +123,28 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return this.certName;
     }
     /**
-     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      * 
      */
     @Export(name="certRegion", refs={String.class}, tree="[0]")
     private Output<String> certRegion;
 
     /**
-     * @return The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: **cn-hangzhou**. Valid values: **cn-hangzhou** and **ap-southeast-1**.
+     * @return The region of the SSL certificate. This parameter takes effect only when `CertType` is set to `cas`. Default value: `cn-hangzhou`. Valid values: `cn-hangzhou` and **ap-southeast-1**.
      * 
      */
     public Output<String> certRegion() {
         return this.certRegion;
     }
     /**
-     * The certificate type.
+     * The certificate type. Valid values: `upload`, `cas`, `free`.
      * 
      */
     @Export(name="certType", refs={String.class}, tree="[0]")
     private Output<String> certType;
 
     /**
-     * @return The certificate type.
+     * @return The certificate type. Valid values: `upload`, `cas`, `free`.
      * 
      */
     public Output<String> certType() {
@@ -165,28 +165,28 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.checkUrl);
     }
     /**
-     * The CNAME domain name corresponding to the accelerated domain name.
+     * (String) The CNAME domain name corresponding to the accelerated domain name.
      * 
      */
     @Export(name="cname", refs={String.class}, tree="[0]")
     private Output<String> cname;
 
     /**
-     * @return The CNAME domain name corresponding to the accelerated domain name.
+     * @return (String) The CNAME domain name corresponding to the accelerated domain name.
      * 
      */
     public Output<String> cname() {
         return this.cname;
     }
     /**
-     * The time when the accelerated domain name was created.
+     * (String) The time when the accelerated domain name was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the accelerated domain name was created.
+     * @return (String) The time when the accelerated domain name was created.
      * 
      */
     public Output<String> createTime() {
@@ -305,14 +305,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sslPri);
     }
     /**
-     * Specifies whether to enable the SSL certificate. Valid values:
+     * Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      * 
      */
     @Export(name="sslProtocol", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sslProtocol;
 
     /**
-     * @return Specifies whether to enable the SSL certificate. Valid values:
+     * @return Specifies whether to enable the SSL certificate. Default Value: `off`. Valid values:
      * 
      */
     public Output<Optional<String>> sslProtocol() {

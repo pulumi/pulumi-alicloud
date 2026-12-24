@@ -72,9 +72,9 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
         /// 
-        /// Default value: 3
+        /// Default value: `3`
         /// 
-        /// &gt; **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+        /// &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         /// </summary>
         [Output("groupCount")]
         public Output<int?> GroupCount { get; private set; } = null!;
@@ -84,13 +84,13 @@ namespace Pulumi.AliCloud.Rds
         /// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
         /// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
         /// 
-        /// Default value: CancelMembershipAndStart.
+        /// Default value: `CancelMembershipAndStart`.
         /// </summary>
         [Output("onUnableToRedeployFailedInstance")]
         public Output<string?> OnUnableToRedeployFailedInstance { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -101,7 +101,7 @@ namespace Pulumi.AliCloud.Rds
         /// - `AvailabilityGroup`: the high availability policy of the deployment set group.
         /// - `LowLatency`: Network low latency policy.
         /// 
-        /// Default value: Availability.
+        /// Default value: `Availability`.
         /// </summary>
         [Output("strategy")]
         public Output<string> Strategy { get; private set; } = null!;
@@ -167,9 +167,9 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
         /// 
-        /// Default value: 3
+        /// Default value: `3`
         /// 
-        /// &gt; **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+        /// &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         /// </summary>
         [Input("groupCount")]
         public Input<int>? GroupCount { get; set; }
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Rds
         /// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
         /// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
         /// 
-        /// Default value: CancelMembershipAndStart.
+        /// Default value: `CancelMembershipAndStart`.
         /// </summary>
         [Input("onUnableToRedeployFailedInstance")]
         public Input<string>? OnUnableToRedeployFailedInstance { get; set; }
@@ -190,7 +190,7 @@ namespace Pulumi.AliCloud.Rds
         /// - `AvailabilityGroup`: the high availability policy of the deployment set group.
         /// - `LowLatency`: Network low latency policy.
         /// 
-        /// Default value: Availability.
+        /// Default value: `Availability`.
         /// </summary>
         [Input("strategy")]
         public Input<string>? Strategy { get; set; }
@@ -218,9 +218,9 @@ namespace Pulumi.AliCloud.Rds
         /// <summary>
         /// Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
         /// 
-        /// Default value: 3
+        /// Default value: `3`
         /// 
-        /// &gt; **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+        /// &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         /// </summary>
         [Input("groupCount")]
         public Input<int>? GroupCount { get; set; }
@@ -230,13 +230,13 @@ namespace Pulumi.AliCloud.Rds
         /// - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
         /// - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
         /// 
-        /// Default value: CancelMembershipAndStart.
+        /// Default value: `CancelMembershipAndStart`.
         /// </summary>
         [Input("onUnableToRedeployFailedInstance")]
         public Input<string>? OnUnableToRedeployFailedInstance { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Rds
         /// - `AvailabilityGroup`: the high availability policy of the deployment set group.
         /// - `LowLatency`: Network low latency policy.
         /// 
-        /// Default value: Availability.
+        /// Default value: `Availability`.
         /// </summary>
         [Input("strategy")]
         public Input<string>? Strategy { get; set; }

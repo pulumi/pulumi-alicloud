@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class ShardingInstanceMongoList
     {
         /// <summary>
-        /// The connection address of the Config Server node.
+        /// (String) The connection address of the Config Server node.
         /// </summary>
         public readonly string? ConnectString;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly string NodeClass;
         /// <summary>
-        /// The ID of the Config Server node.
+        /// (String) The ID of the Config Server node.
         /// </summary>
         public readonly string? NodeId;
         /// <summary>
-        /// The connection port of the Config Server node.
+        /// (Int) The connection port of the Config Server node.
         /// </summary>
         public readonly int? Port;
 

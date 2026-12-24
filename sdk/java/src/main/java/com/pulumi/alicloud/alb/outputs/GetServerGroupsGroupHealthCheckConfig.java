@@ -14,146 +14,146 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupsGroupHealthCheckConfig {
     /**
-     * @return The status code for a successful health check. Multiple status codes can be specified as a list.
+     * @return (List) The status code for a successful health check. Multiple status codes can be specified as a list.
      * 
      */
     private List<String> healthCheckCodes;
     /**
-     * @return The port of the backend server that is used for health checks.
+     * @return (Int) The port of the backend server that is used for health checks.
      * 
      */
     private Integer healthCheckConnectPort;
     /**
-     * @return Indicates whether health checks are enabled.
+     * @return (Bool) Indicates whether health checks are enabled.
      * 
      */
     private Boolean healthCheckEnabled;
     /**
-     * @return The domain name that is used for health checks.
+     * @return (String) The domain name that is used for health checks.
      * 
      */
     private String healthCheckHost;
     /**
-     * @return HTTP protocol version.
+     * @return (String) HTTP protocol version.
      * 
      */
     private String healthCheckHttpVersion;
     /**
-     * @return The time interval between two consecutive health checks.
+     * @return (Int) The time interval between two consecutive health checks.
      * 
      */
     private Integer healthCheckInterval;
     /**
-     * @return Health check method.
+     * @return (String) Health check method.
      * 
      */
     private String healthCheckMethod;
     /**
-     * @return The forwarding rule path of health checks.
+     * @return (String) The forwarding rule path of health checks.
      * 
      */
     private String healthCheckPath;
     /**
-     * @return Health check protocol.
+     * @return (String) Health check protocol.
      * 
      */
     private String healthCheckProtocol;
     /**
-     * @return The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
+     * @return (Int) The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
      * 
      */
     private Integer healthCheckTimeout;
     /**
-     * @return The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
+     * @return (Int) The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
      * 
      */
     private Integer healthyThreshold;
     /**
-     * @return The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
+     * @return (Int) The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
      * 
      */
     private Integer unhealthyThreshold;
 
     private GetServerGroupsGroupHealthCheckConfig() {}
     /**
-     * @return The status code for a successful health check. Multiple status codes can be specified as a list.
+     * @return (List) The status code for a successful health check. Multiple status codes can be specified as a list.
      * 
      */
     public List<String> healthCheckCodes() {
         return this.healthCheckCodes;
     }
     /**
-     * @return The port of the backend server that is used for health checks.
+     * @return (Int) The port of the backend server that is used for health checks.
      * 
      */
     public Integer healthCheckConnectPort() {
         return this.healthCheckConnectPort;
     }
     /**
-     * @return Indicates whether health checks are enabled.
+     * @return (Bool) Indicates whether health checks are enabled.
      * 
      */
     public Boolean healthCheckEnabled() {
         return this.healthCheckEnabled;
     }
     /**
-     * @return The domain name that is used for health checks.
+     * @return (String) The domain name that is used for health checks.
      * 
      */
     public String healthCheckHost() {
         return this.healthCheckHost;
     }
     /**
-     * @return HTTP protocol version.
+     * @return (String) HTTP protocol version.
      * 
      */
     public String healthCheckHttpVersion() {
         return this.healthCheckHttpVersion;
     }
     /**
-     * @return The time interval between two consecutive health checks.
+     * @return (Int) The time interval between two consecutive health checks.
      * 
      */
     public Integer healthCheckInterval() {
         return this.healthCheckInterval;
     }
     /**
-     * @return Health check method.
+     * @return (String) Health check method.
      * 
      */
     public String healthCheckMethod() {
         return this.healthCheckMethod;
     }
     /**
-     * @return The forwarding rule path of health checks.
+     * @return (String) The forwarding rule path of health checks.
      * 
      */
     public String healthCheckPath() {
         return this.healthCheckPath;
     }
     /**
-     * @return Health check protocol.
+     * @return (String) Health check protocol.
      * 
      */
     public String healthCheckProtocol() {
         return this.healthCheckProtocol;
     }
     /**
-     * @return The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
+     * @return (Int) The timeout period of a health check response. If a backend Elastic Compute Service (ECS) instance does not send an expected response within the specified period of time, the ECS instance is considered unhealthy.
      * 
      */
     public Integer healthCheckTimeout() {
         return this.healthCheckTimeout;
     }
     /**
-     * @return The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
+     * @return (Int) The number of health checks that an unhealthy backend server must pass consecutively before it is declared healthy. In this case, the health check state is changed from fail to success.
      * 
      */
     public Integer healthyThreshold() {
         return this.healthyThreshold;
     }
     /**
-     * @return The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
+     * @return (Int) The number of consecutive health checks that a healthy backend server must consecutively fail before it is declared unhealthy. In this case, the health check state is changed from success to fail.
      * 
      */
     public Integer unhealthyThreshold() {

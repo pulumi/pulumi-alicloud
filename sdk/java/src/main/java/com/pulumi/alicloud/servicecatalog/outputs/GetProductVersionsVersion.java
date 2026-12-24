@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetProductVersionsVersion {
     /**
-     * @return Whether the version is activated
+     * @return (Bool) Whether the version is activated
      * 
      */
     private Boolean active;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return Version description
+     * @return (String) Version description
      * 
      */
     private String description;
     /**
-     * @return Administrator guidance
+     * @return (String) Administrator guidance
      * 
      */
     private String guidance;
     /**
-     * @return ID of product version.
+     * @return (String) ID of product version.
      * 
      */
     private String id;
@@ -42,57 +42,57 @@ public final class GetProductVersionsVersion {
      */
     private String productId;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String productVersionId;
     /**
-     * @return The name of the resource
+     * @return (String) The name of the resource
      * 
      */
     private String productVersionName;
     /**
-     * @return Template Type
+     * @return (String) Template Type
      * 
      */
     private String templateType;
     /**
-     * @return Template URL
+     * @return (String) Template URL
      * 
      */
     private String templateUrl;
 
     private GetProductVersionsVersion() {}
     /**
-     * @return Whether the version is activated
+     * @return (Bool) Whether the version is activated
      * 
      */
     public Boolean active() {
         return this.active;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Version description
+     * @return (String) Version description
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Administrator guidance
+     * @return (String) Administrator guidance
      * 
      */
     public String guidance() {
         return this.guidance;
     }
     /**
-     * @return ID of product version.
+     * @return (String) ID of product version.
      * 
      */
     public String id() {
@@ -106,28 +106,28 @@ public final class GetProductVersionsVersion {
         return this.productId;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String productVersionId() {
         return this.productVersionId;
     }
     /**
-     * @return The name of the resource
+     * @return (String) The name of the resource
      * 
      */
     public String productVersionName() {
         return this.productVersionName;
     }
     /**
-     * @return Template Type
+     * @return (String) Template Type
      * 
      */
     public String templateType() {
         return this.templateType;
     }
     /**
-     * @return Template URL
+     * @return (String) Template URL
      * 
      */
     public String templateUrl() {

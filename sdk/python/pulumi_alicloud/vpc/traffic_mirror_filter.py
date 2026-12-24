@@ -31,13 +31,11 @@ class TrafficMirrorFilterArgs:
         """
         The set of arguments for constructing a TrafficMirrorFilter resource.
 
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-               - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-               - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
-        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterEgressRuleArgs']]] egress_rules: Information about the outbound rule. See the following `Block EgressRules`.
-        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterIngressRuleArgs']]] ingress_rules: Inward direction rule information. See the following `Block IngressRules`.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only perform a dry run for this request. Valid values:
+        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterEgressRuleArgs']]] egress_rules: The information about the outbound rules. See `egress_rules` below.
+        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterIngressRuleArgs']]] ingress_rules: The information about the inbound rules. See `ingress_rules` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPC belongs.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of this resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_description: The description of the TrafficMirrorFilter.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_name: The name of the TrafficMirrorFilter.
         """
@@ -60,9 +58,7 @@ class TrafficMirrorFilterArgs:
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to PreCheck only this request. Value:
-        - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-        - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+        Specifies whether to only perform a dry run for this request. Valid values:
         """
         return pulumi.get(self, "dry_run")
 
@@ -74,7 +70,7 @@ class TrafficMirrorFilterArgs:
     @pulumi.getter(name="egressRules")
     def egress_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TrafficMirrorFilterEgressRuleArgs']]]]:
         """
-        Information about the outbound rule. See the following `Block EgressRules`.
+        The information about the outbound rules. See `egress_rules` below.
         """
         return pulumi.get(self, "egress_rules")
 
@@ -86,7 +82,7 @@ class TrafficMirrorFilterArgs:
     @pulumi.getter(name="ingressRules")
     def ingress_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TrafficMirrorFilterIngressRuleArgs']]]]:
         """
-        Inward direction rule information. See the following `Block IngressRules`.
+        The information about the inbound rules. See `ingress_rules` below.
         """
         return pulumi.get(self, "ingress_rules")
 
@@ -110,7 +106,7 @@ class TrafficMirrorFilterArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The tags of this resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -157,14 +153,12 @@ class _TrafficMirrorFilterState:
         """
         Input properties used for looking up and filtering TrafficMirrorFilter resources.
 
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-               - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-               - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
-        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterEgressRuleArgs']]] egress_rules: Information about the outbound rule. See the following `Block EgressRules`.
-        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterIngressRuleArgs']]] ingress_rules: Inward direction rule information. See the following `Block IngressRules`.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only perform a dry run for this request. Valid values:
+        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterEgressRuleArgs']]] egress_rules: The information about the outbound rules. See `egress_rules` below.
+        :param pulumi.Input[Sequence[pulumi.Input['TrafficMirrorFilterIngressRuleArgs']]] ingress_rules: The information about the inbound rules. See `ingress_rules` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPC belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of this resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Traffic Mirror Filter.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_description: The description of the TrafficMirrorFilter.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_name: The name of the TrafficMirrorFilter.
         """
@@ -189,9 +183,7 @@ class _TrafficMirrorFilterState:
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to PreCheck only this request. Value:
-        - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-        - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+        Specifies whether to only perform a dry run for this request. Valid values:
         """
         return pulumi.get(self, "dry_run")
 
@@ -203,7 +195,7 @@ class _TrafficMirrorFilterState:
     @pulumi.getter(name="egressRules")
     def egress_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TrafficMirrorFilterEgressRuleArgs']]]]:
         """
-        Information about the outbound rule. See the following `Block EgressRules`.
+        The information about the outbound rules. See `egress_rules` below.
         """
         return pulumi.get(self, "egress_rules")
 
@@ -215,7 +207,7 @@ class _TrafficMirrorFilterState:
     @pulumi.getter(name="ingressRules")
     def ingress_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TrafficMirrorFilterIngressRuleArgs']]]]:
         """
-        Inward direction rule information. See the following `Block IngressRules`.
+        The information about the inbound rules. See `ingress_rules` below.
         """
         return pulumi.get(self, "ingress_rules")
 
@@ -239,7 +231,7 @@ class _TrafficMirrorFilterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the Traffic Mirror Filter.
         """
         return pulumi.get(self, "status")
 
@@ -251,7 +243,7 @@ class _TrafficMirrorFilterState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The tags of this resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -317,25 +309,11 @@ class TrafficMirrorFilter(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default3i_xhoa = alicloud.resourcemanager.ResourceGroup("default3iXhoa",
-            display_name="testname03",
-            resource_group_name=name)
-        defaultd_nz2qk = alicloud.resourcemanager.ResourceGroup("defaultdNz2qk",
-            display_name="testname04",
-            resource_group_name=f"{name}1")
-        default = alicloud.vpc.TrafficMirrorFilter("default",
-            traffic_mirror_filter_description="test",
+        default = alicloud.resourcemanager.get_resource_groups()
+        default_traffic_mirror_filter = alicloud.vpc.TrafficMirrorFilter("default",
             traffic_mirror_filter_name=name,
-            resource_group_id=default3i_xhoa.id,
-            egress_rules=[{
-                "priority": 1,
-                "protocol": "TCP",
-                "action": "accept",
-                "destination_cidr_block": "32.0.0.0/4",
-                "destination_port_range": "80/80",
-                "source_cidr_block": "16.0.0.0/4",
-                "source_port_range": "80/80",
-            }],
+            traffic_mirror_filter_description=name,
+            resource_group_id=default.ids[1],
             ingress_rules=[{
                 "priority": 1,
                 "protocol": "TCP",
@@ -343,6 +321,15 @@ class TrafficMirrorFilter(pulumi.CustomResource):
                 "destination_cidr_block": "10.64.0.0/10",
                 "destination_port_range": "80/80",
                 "source_cidr_block": "10.0.0.0/8",
+                "source_port_range": "80/80",
+            }],
+            egress_rules=[{
+                "priority": 1,
+                "protocol": "TCP",
+                "action": "accept",
+                "destination_cidr_block": "32.0.0.0/4",
+                "destination_port_range": "80/80",
+                "source_cidr_block": "16.0.0.0/4",
                 "source_port_range": "80/80",
             }])
         ```
@@ -360,13 +347,11 @@ class TrafficMirrorFilter(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-               - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-               - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterEgressRuleArgs', 'TrafficMirrorFilterEgressRuleArgsDict', 'outputs.TrafficMirrorFilterEgressRule']]]] egress_rules: Information about the outbound rule. See the following `Block EgressRules`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterIngressRuleArgs', 'TrafficMirrorFilterIngressRuleArgsDict', 'outputs.TrafficMirrorFilterIngressRule']]]] ingress_rules: Inward direction rule information. See the following `Block IngressRules`.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only perform a dry run for this request. Valid values:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterEgressRuleArgs', 'TrafficMirrorFilterEgressRuleArgsDict', 'outputs.TrafficMirrorFilterEgressRule']]]] egress_rules: The information about the outbound rules. See `egress_rules` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterIngressRuleArgs', 'TrafficMirrorFilterIngressRuleArgsDict', 'outputs.TrafficMirrorFilterIngressRule']]]] ingress_rules: The information about the inbound rules. See `ingress_rules` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPC belongs.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of this resource.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_description: The description of the TrafficMirrorFilter.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_name: The name of the TrafficMirrorFilter.
         """
@@ -395,25 +380,11 @@ class TrafficMirrorFilter(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default3i_xhoa = alicloud.resourcemanager.ResourceGroup("default3iXhoa",
-            display_name="testname03",
-            resource_group_name=name)
-        defaultd_nz2qk = alicloud.resourcemanager.ResourceGroup("defaultdNz2qk",
-            display_name="testname04",
-            resource_group_name=f"{name}1")
-        default = alicloud.vpc.TrafficMirrorFilter("default",
-            traffic_mirror_filter_description="test",
+        default = alicloud.resourcemanager.get_resource_groups()
+        default_traffic_mirror_filter = alicloud.vpc.TrafficMirrorFilter("default",
             traffic_mirror_filter_name=name,
-            resource_group_id=default3i_xhoa.id,
-            egress_rules=[{
-                "priority": 1,
-                "protocol": "TCP",
-                "action": "accept",
-                "destination_cidr_block": "32.0.0.0/4",
-                "destination_port_range": "80/80",
-                "source_cidr_block": "16.0.0.0/4",
-                "source_port_range": "80/80",
-            }],
+            traffic_mirror_filter_description=name,
+            resource_group_id=default.ids[1],
             ingress_rules=[{
                 "priority": 1,
                 "protocol": "TCP",
@@ -421,6 +392,15 @@ class TrafficMirrorFilter(pulumi.CustomResource):
                 "destination_cidr_block": "10.64.0.0/10",
                 "destination_port_range": "80/80",
                 "source_cidr_block": "10.0.0.0/8",
+                "source_port_range": "80/80",
+            }],
+            egress_rules=[{
+                "priority": 1,
+                "protocol": "TCP",
+                "action": "accept",
+                "destination_cidr_block": "32.0.0.0/4",
+                "destination_port_range": "80/80",
+                "source_cidr_block": "16.0.0.0/4",
                 "source_port_range": "80/80",
             }])
         ```
@@ -500,14 +480,12 @@ class TrafficMirrorFilter(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-               - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-               - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterEgressRuleArgs', 'TrafficMirrorFilterEgressRuleArgsDict', 'outputs.TrafficMirrorFilterEgressRule']]]] egress_rules: Information about the outbound rule. See the following `Block EgressRules`.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterIngressRuleArgs', 'TrafficMirrorFilterIngressRuleArgsDict', 'outputs.TrafficMirrorFilterIngressRule']]]] ingress_rules: Inward direction rule information. See the following `Block IngressRules`.
+        :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to only perform a dry run for this request. Valid values:
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterEgressRuleArgs', 'TrafficMirrorFilterEgressRuleArgsDict', 'outputs.TrafficMirrorFilterEgressRule']]]] egress_rules: The information about the outbound rules. See `egress_rules` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMirrorFilterIngressRuleArgs', 'TrafficMirrorFilterIngressRuleArgsDict', 'outputs.TrafficMirrorFilterIngressRule']]]] ingress_rules: The information about the inbound rules. See `ingress_rules` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPC belongs.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of this resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Traffic Mirror Filter.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_description: The description of the TrafficMirrorFilter.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_name: The name of the TrafficMirrorFilter.
         """
@@ -551,9 +529,7 @@ class TrafficMirrorFilter(pulumi.CustomResource):
     @pulumi.getter(name="dryRun")
     def dry_run(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to PreCheck only this request. Value:
-        - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-        - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+        Specifies whether to only perform a dry run for this request. Valid values:
         """
         return pulumi.get(self, "dry_run")
 
@@ -561,7 +537,7 @@ class TrafficMirrorFilter(pulumi.CustomResource):
     @pulumi.getter(name="egressRules")
     def egress_rules(self) -> pulumi.Output[Sequence['outputs.TrafficMirrorFilterEgressRule']]:
         """
-        Information about the outbound rule. See the following `Block EgressRules`.
+        The information about the outbound rules. See `egress_rules` below.
         """
         return pulumi.get(self, "egress_rules")
 
@@ -569,7 +545,7 @@ class TrafficMirrorFilter(pulumi.CustomResource):
     @pulumi.getter(name="ingressRules")
     def ingress_rules(self) -> pulumi.Output[Sequence['outputs.TrafficMirrorFilterIngressRule']]:
         """
-        Inward direction rule information. See the following `Block IngressRules`.
+        The information about the inbound rules. See `ingress_rules` below.
         """
         return pulumi.get(self, "ingress_rules")
 
@@ -585,7 +561,7 @@ class TrafficMirrorFilter(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the Traffic Mirror Filter.
         """
         return pulumi.get(self, "status")
 
@@ -593,7 +569,7 @@ class TrafficMirrorFilter(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        The tags of this resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 

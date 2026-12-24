@@ -12,98 +12,98 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessGroupsGroup {
     /**
-     * @return The length of `description` does not exceed 100 bytes.
+     * @return (String) The length of `description` does not exceed 100 bytes.
      * 
      */
     private String accessGroupId;
     /**
-     * @return The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
+     * @return (String) The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
      * 
      */
     private String accessGroupName;
     /**
-     * @return The CreateTime of Access Group.
+     * @return (String) The CreateTime of Access Group.
      * 
      */
     private String createTime;
     /**
-     * @return The Description of Access Group. The length Of `description` does not exceed 100 bytes.
+     * @return (String) The Description of Access Group. The length Of `description` does not exceed 100 bytes.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Access Group.
+     * @return (String) The ID of the Access Group.
      * 
      */
     private String id;
     /**
-     * @return The Number of attached mountpoint.
+     * @return (Int) The Number of attached mountpoint.
      * 
      */
     private Integer mountPointCount;
     /**
-     * @return The NetworkType of Access Group. Valid values: `VPC`.
+     * @return (String) The NetworkType of Access Group. Valid values: `VPC`.
      * 
      */
     private String networkType;
     /**
-     * @return The Number of access rule.
+     * @return (Int) The Number of access rule.
      * 
      */
     private Integer ruleCount;
 
     private GetAccessGroupsGroup() {}
     /**
-     * @return The length of `description` does not exceed 100 bytes.
+     * @return (String) The length of `description` does not exceed 100 bytes.
      * 
      */
     public String accessGroupId() {
         return this.accessGroupId;
     }
     /**
-     * @return The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
+     * @return (String) The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
      * 
      */
     public String accessGroupName() {
         return this.accessGroupName;
     }
     /**
-     * @return The CreateTime of Access Group.
+     * @return (String) The CreateTime of Access Group.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The Description of Access Group. The length Of `description` does not exceed 100 bytes.
+     * @return (String) The Description of Access Group. The length Of `description` does not exceed 100 bytes.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Access Group.
+     * @return (String) The ID of the Access Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Number of attached mountpoint.
+     * @return (Int) The Number of attached mountpoint.
      * 
      */
     public Integer mountPointCount() {
         return this.mountPointCount;
     }
     /**
-     * @return The NetworkType of Access Group. Valid values: `VPC`.
+     * @return (String) The NetworkType of Access Group. Valid values: `VPC`.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return The Number of access rule.
+     * @return (Int) The Number of access rule.
      * 
      */
     public Integer ruleCount() {

@@ -25,6 +25,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Caster{}
 	case "alicloud:live/domain:Domain":
 		r = &Domain{}
+	case "alicloud:live/privateLine:PrivateLine":
+		r = &PrivateLine{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -46,6 +48,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"live/domain",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"live/privateLine",
 		&module{version},
 	)
 }

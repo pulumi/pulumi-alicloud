@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomDomainsDomainCertConfig {
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     private String certName;
     /**
-     * @return Certificate data of the HTTPS certificates, follow the &#39;pem&#39;.
+     * @return (String) Certificate data of the HTTPS certificates, follow the `pem`.
      * 
      */
     private String certificate;
 
     private GetCustomDomainsDomainCertConfig() {}
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     public String certName() {
         return this.certName;
     }
     /**
-     * @return Certificate data of the HTTPS certificates, follow the &#39;pem&#39;.
+     * @return (String) Certificate data of the HTTPS certificates, follow the `pem`.
      * 
      */
     public String certificate() {

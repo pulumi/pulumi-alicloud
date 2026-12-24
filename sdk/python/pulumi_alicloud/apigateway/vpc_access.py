@@ -117,7 +117,7 @@ class _VpcAccessState:
         :param pulumi.Input[_builtins.str] instance_id: The ID of an ECS or SLB instance in the VPC.
         :param pulumi.Input[_builtins.str] name: The name of the authorization. The name must be unique.
         :param pulumi.Input[_builtins.int] port: The port number that corresponds to the instance.
-        :param pulumi.Input[_builtins.str] vpc_access_id: The ID of the Vpc Access.
+        :param pulumi.Input[_builtins.str] vpc_access_id: (String) The ID of the Vpc Access.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. The VPC must be an available one that belongs to the same account as the API.
         :param pulumi.Input[_builtins.str] vpc_target_host_name: The host of the backend service.
         """
@@ -174,7 +174,7 @@ class _VpcAccessState:
     @pulumi.getter(name="vpcAccessId")
     def vpc_access_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Vpc Access.
+        (String) The ID of the Vpc Access.
         """
         return pulumi.get(self, "vpc_access_id")
 
@@ -442,7 +442,7 @@ class VpcAccess(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] instance_id: The ID of an ECS or SLB instance in the VPC.
         :param pulumi.Input[_builtins.str] name: The name of the authorization. The name must be unique.
         :param pulumi.Input[_builtins.int] port: The port number that corresponds to the instance.
-        :param pulumi.Input[_builtins.str] vpc_access_id: The ID of the Vpc Access.
+        :param pulumi.Input[_builtins.str] vpc_access_id: (String) The ID of the Vpc Access.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. The VPC must be an available one that belongs to the same account as the API.
         :param pulumi.Input[_builtins.str] vpc_target_host_name: The host of the backend service.
         """
@@ -504,7 +504,7 @@ class VpcAccess(pulumi.CustomResource):
     @pulumi.getter(name="vpcAccessId")
     def vpc_access_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Vpc Access.
+        (String) The ID of the Vpc Access.
         """
         return pulumi.get(self, "vpc_access_id")
 

@@ -67,12 +67,12 @@ type GetTopicSubscriptionsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	NamePrefix *string `pulumi:"namePrefix"`
-	// A list of subscription names.
+	// (List) A list of subscription names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of subscriptions. Each element contains the following attributes:
+	// A list of subscriptions.
 	Subscriptions []GetTopicSubscriptionsSubscription `pulumi:"subscriptions"`
-	// The topic which The subscription belongs to was named with the name.
+	// (String) The topic which The subscription belongs to was named with the name.
 	TopicName string `pulumi:"topicName"`
 }
 
@@ -119,7 +119,7 @@ func (o GetTopicSubscriptionsResultOutput) NamePrefix() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsResult) *string { return v.NamePrefix }).(pulumi.StringPtrOutput)
 }
 
-// A list of subscription names.
+// (List) A list of subscription names.
 func (o GetTopicSubscriptionsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -128,12 +128,12 @@ func (o GetTopicSubscriptionsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of subscriptions. Each element contains the following attributes:
+// A list of subscriptions.
 func (o GetTopicSubscriptionsResultOutput) Subscriptions() GetTopicSubscriptionsSubscriptionArrayOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsResult) []GetTopicSubscriptionsSubscription { return v.Subscriptions }).(GetTopicSubscriptionsSubscriptionArrayOutput)
 }
 
-// The topic which The subscription belongs to was named with the name.
+// (String) The topic which The subscription belongs to was named with the name.
 func (o GetTopicSubscriptionsResultOutput) TopicName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTopicSubscriptionsResult) string { return v.TopicName }).(pulumi.StringOutput)
 }

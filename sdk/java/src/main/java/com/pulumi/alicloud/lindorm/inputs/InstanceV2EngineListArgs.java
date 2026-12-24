@@ -39,6 +39,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
      * Engine
      * 
      * Enumeration value:
+     * 
      * - `TABLE`: Wide table engine
      * - `TSDB`: Time series Engine
      * - `LSEARCH`: Search engine
@@ -59,6 +60,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
      * @return Engine
      * 
      * Enumeration value:
+     * 
      * - `TABLE`: Wide table engine
      * - `TSDB`: Time series Engine
      * - `LSEARCH`: Search engine
@@ -77,14 +79,14 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Whether it is the latest version
+     * (Bool) Whether it is the latest version
      * 
      */
     @Import(name="isLastVersion")
     private @Nullable Output<Boolean> isLastVersion;
 
     /**
-     * @return Whether it is the latest version
+     * @return (Bool) Whether it is the latest version
      * 
      */
     public Optional<Output<Boolean>> isLastVersion() {
@@ -92,14 +94,14 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Latest Version
+     * (String) Latest Version
      * 
      */
     @Import(name="latestVersion")
     private @Nullable Output<String> latestVersion;
 
     /**
-     * @return Latest Version
+     * @return (String) Latest Version
      * 
      */
     public Optional<Output<String>> latestVersion() {
@@ -122,14 +124,14 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Engine Version
+     * (String) Engine Version
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return Engine Version
+     * @return (String) Engine Version
      * 
      */
     public Optional<Output<String>> version() {
@@ -200,6 +202,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
          * @param engineType Engine
          * 
          * Enumeration value:
+         * 
          * - `TABLE`: Wide table engine
          * - `TSDB`: Time series Engine
          * - `LSEARCH`: Search engine
@@ -224,6 +227,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
          * @param engineType Engine
          * 
          * Enumeration value:
+         * 
          * - `TABLE`: Wide table engine
          * - `TSDB`: Time series Engine
          * - `LSEARCH`: Search engine
@@ -244,7 +248,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param isLastVersion Whether it is the latest version
+         * @param isLastVersion (Bool) Whether it is the latest version
          * 
          * @return builder
          * 
@@ -255,7 +259,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param isLastVersion Whether it is the latest version
+         * @param isLastVersion (Bool) Whether it is the latest version
          * 
          * @return builder
          * 
@@ -265,7 +269,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param latestVersion Latest Version
+         * @param latestVersion (String) Latest Version
          * 
          * @return builder
          * 
@@ -276,7 +280,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param latestVersion Latest Version
+         * @param latestVersion (String) Latest Version
          * 
          * @return builder
          * 
@@ -317,7 +321,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version Engine Version
+         * @param version (String) Engine Version
          * 
          * @return builder
          * 
@@ -328,7 +332,7 @@ public final class InstanceV2EngineListArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version Engine Version
+         * @param version (String) Engine Version
          * 
          * @return builder
          * 

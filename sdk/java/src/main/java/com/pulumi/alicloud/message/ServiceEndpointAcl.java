@@ -79,7 +79,6 @@ import javax.annotation.Nullable;
 public class ServiceEndpointAcl extends com.pulumi.resources.CustomResource {
     /**
      * The ACL policy. Valid value:
-     * - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
      * 
      */
     @Export(name="aclStrategy", refs={String.class}, tree="[0]")
@@ -87,7 +86,6 @@ public class ServiceEndpointAcl extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The ACL policy. Valid value:
-     * - allow: indicates that the current endpoint allows access from the corresponding CIDR block. (Only allow is supported)
      * 
      */
     public Output<String> aclStrategy() {
@@ -95,6 +93,7 @@ public class ServiceEndpointAcl extends com.pulumi.resources.CustomResource {
     }
     /**
      * The CIDR block.
+     * 
      * &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
      * 
      */
@@ -103,6 +102,7 @@ public class ServiceEndpointAcl extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The CIDR block.
+     * 
      * &gt; **NOTE:** To ensure business stability, the system is configured by default with a CIDR (0.0.0.0/0) that allows access from all source addresses. If you need to remove this default configuration, you can do so by importing and deleting the CIDR using Terraform, or by manually deleting it in the console.
      * 
      */
@@ -111,7 +111,6 @@ public class ServiceEndpointAcl extends com.pulumi.resources.CustomResource {
     }
     /**
      * Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     @Export(name="endpointType", refs={String.class}, tree="[0]")
@@ -119,7 +118,6 @@ public class ServiceEndpointAcl extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      * 
      */
     public Output<String> endpointType() {

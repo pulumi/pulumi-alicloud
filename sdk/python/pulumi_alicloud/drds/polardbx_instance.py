@@ -53,7 +53,7 @@ class PolardbxInstanceArgs:
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the virtual switch.
         :param pulumi.Input[_builtins.str] description: Instance remarks
         :param pulumi.Input[_builtins.str] dn_storage_space: Storage space per storage node, in GB. Only applicable when `storage_type` is `cloud_auto`; leave unset for `custom_local_ssd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
-        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7
+        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         :param pulumi.Input[_builtins.bool] is_read_db_instance: Whether the instance is read-only.
         :param pulumi.Input[_builtins.str] primary_db_instance_name: If the instance is a read-only instance, you must specify the primary instance.
                
@@ -226,7 +226,7 @@ class PolardbxInstanceArgs:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Engine version, default 5.7
+        Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -389,23 +389,23 @@ class _PolardbxInstanceState:
 
         :param pulumi.Input[_builtins.str] cn_class: Compute node (CN) specifications. Since v1.285.0 the field is mutable and supports in-place class change. Refer to the `CnClass` parameter in the [CreateDBInstance API reference](https://www.alibabacloud.com/help/en/polardb/polardb-for-xscale/api-createdbinstance-1) for the list of valid values.
         :param pulumi.Input[_builtins.int] cn_node_count: Number of computing nodes.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Instance remarks
         :param pulumi.Input[_builtins.str] dn_class: Storage node (DN) specifications. Since v1.285.0 the field is mutable and supports in-place class change. Refer to the `DnClass` parameter in the [CreateDBInstance API reference](https://www.alibabacloud.com/help/en/polardb/polardb-for-xscale/api-createdbinstance-1) for the list of valid values.
         :param pulumi.Input[_builtins.int] dn_node_count: The number of storage nodes.
         :param pulumi.Input[_builtins.str] dn_storage_space: Storage space per storage node, in GB. Only applicable when `storage_type` is `cloud_auto`; leave unset for `custom_local_ssd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
-        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7
+        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         :param pulumi.Input[_builtins.bool] is_read_db_instance: Whether the instance is read-only.
         :param pulumi.Input[_builtins.str] primary_db_instance_name: If the instance is a read-only instance, you must specify the primary instance.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] primary_zone: Primary Availability Zone.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID can be empty. This parameter is not supported for the time being.
         :param pulumi.Input[_builtins.str] secondary_zone: Secondary availability zone.
         :param pulumi.Input[_builtins.bool] specified_dn_scale: Whether the storage node specification is customized per DN during a class change. Used together with `specified_dn_spec_map_json`.
         :param pulumi.Input[_builtins.str] specified_dn_spec_map_json: JSON string describing the per-DN target specification during a class change.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] storage_type: Storage type of the instance. Valid values:
         :param pulumi.Input[_builtins.str] switch_time: Scheduled switch start time in `yyyy-MM-ddTHH:mm:ssZ` (UTC); the actual switch runs during `[T, T + 30m]`.
         :param pulumi.Input[_builtins.str] switch_time_mode: Effective time policy applied to a class change. Valid values:
@@ -491,7 +491,7 @@ class _PolardbxInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -551,7 +551,7 @@ class _PolardbxInstanceState:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Engine version, default 5.7
+        Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -601,7 +601,7 @@ class _PolardbxInstanceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -661,7 +661,7 @@ class _PolardbxInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -842,7 +842,7 @@ class PolardbxInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] dn_class: Storage node (DN) specifications. Since v1.285.0 the field is mutable and supports in-place class change. Refer to the `DnClass` parameter in the [CreateDBInstance API reference](https://www.alibabacloud.com/help/en/polardb/polardb-for-xscale/api-createdbinstance-1) for the list of valid values.
         :param pulumi.Input[_builtins.int] dn_node_count: The number of storage nodes.
         :param pulumi.Input[_builtins.str] dn_storage_space: Storage space per storage node, in GB. Only applicable when `storage_type` is `cloud_auto`; leave unset for `custom_local_ssd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
-        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7
+        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         :param pulumi.Input[_builtins.bool] is_read_db_instance: Whether the instance is read-only.
         :param pulumi.Input[_builtins.str] primary_db_instance_name: If the instance is a read-only instance, you must specify the primary instance.
                
@@ -1046,23 +1046,23 @@ class PolardbxInstance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cn_class: Compute node (CN) specifications. Since v1.285.0 the field is mutable and supports in-place class change. Refer to the `CnClass` parameter in the [CreateDBInstance API reference](https://www.alibabacloud.com/help/en/polardb/polardb-for-xscale/api-createdbinstance-1) for the list of valid values.
         :param pulumi.Input[_builtins.int] cn_node_count: Number of computing nodes.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Instance remarks
         :param pulumi.Input[_builtins.str] dn_class: Storage node (DN) specifications. Since v1.285.0 the field is mutable and supports in-place class change. Refer to the `DnClass` parameter in the [CreateDBInstance API reference](https://www.alibabacloud.com/help/en/polardb/polardb-for-xscale/api-createdbinstance-1) for the list of valid values.
         :param pulumi.Input[_builtins.int] dn_node_count: The number of storage nodes.
         :param pulumi.Input[_builtins.str] dn_storage_space: Storage space per storage node, in GB. Only applicable when `storage_type` is `cloud_auto`; leave unset for `custom_local_ssd` instances. Since v1.285.0 the field is mutable and supports in-place resize.
-        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7
+        :param pulumi.Input[_builtins.str] engine_version: Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         :param pulumi.Input[_builtins.bool] is_read_db_instance: Whether the instance is read-only.
         :param pulumi.Input[_builtins.str] primary_db_instance_name: If the instance is a read-only instance, you must specify the primary instance.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] primary_zone: Primary Availability Zone.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID can be empty. This parameter is not supported for the time being.
         :param pulumi.Input[_builtins.str] secondary_zone: Secondary availability zone.
         :param pulumi.Input[_builtins.bool] specified_dn_scale: Whether the storage node specification is customized per DN during a class change. Used together with `specified_dn_spec_map_json`.
         :param pulumi.Input[_builtins.str] specified_dn_spec_map_json: JSON string describing the per-DN target specification during a class change.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] storage_type: Storage type of the instance. Valid values:
         :param pulumi.Input[_builtins.str] switch_time: Scheduled switch start time in `yyyy-MM-ddTHH:mm:ssZ` (UTC); the actual switch runs during `[T, T + 30m]`.
         :param pulumi.Input[_builtins.str] switch_time_mode: Effective time policy applied to a class change. Valid values:
@@ -1175,7 +1175,7 @@ class PolardbxInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1215,7 +1215,7 @@ class PolardbxInstance(pulumi.CustomResource):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> pulumi.Output[_builtins.str]:
         """
-        Engine version, default 5.7
+        Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         """
         return pulumi.get(self, "engine_version")
 
@@ -1249,7 +1249,7 @@ class PolardbxInstance(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -1289,7 +1289,7 @@ class PolardbxInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

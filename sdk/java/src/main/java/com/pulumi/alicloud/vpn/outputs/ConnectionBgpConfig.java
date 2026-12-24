@@ -13,13 +13,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ConnectionBgpConfig {
     /**
-     * @return specifies whether to enable BGP. Valid values: true and false (default).
+     * @return specifies whether to enable BGP. Valid values: `true` and `false` (default).
      * 
      */
     private @Nullable Boolean enable;
     /**
      * @return the autonomous system number (ASN) on the Alibaba Cloud side.
-     * Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+     * Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
      * Each segment is 16 bits in length. Enter the number in each segment in decimal format.
      * For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
      * 
@@ -31,7 +31,7 @@ public final class ConnectionBgpConfig {
      */
     private @Nullable String localBgpIp;
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     private @Nullable String status;
@@ -43,7 +43,7 @@ public final class ConnectionBgpConfig {
 
     private ConnectionBgpConfig() {}
     /**
-     * @return specifies whether to enable BGP. Valid values: true and false (default).
+     * @return specifies whether to enable BGP. Valid values: `true` and `false` (default).
      * 
      */
     public Optional<Boolean> enable() {
@@ -51,7 +51,7 @@ public final class ConnectionBgpConfig {
     }
     /**
      * @return the autonomous system number (ASN) on the Alibaba Cloud side.
-     * Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+     * Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
      * Each segment is 16 bits in length. Enter the number in each segment in decimal format.
      * For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
      * 
@@ -67,7 +67,7 @@ public final class ConnectionBgpConfig {
         return Optional.ofNullable(this.localBgpIp);
     }
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<String> status() {

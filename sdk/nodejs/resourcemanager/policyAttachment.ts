@@ -24,14 +24,14 @@ import * as utilities from "../utilities";
  * const exampleUser = new alicloud.ram.User("example", {name: name});
  * const examplePolicy = new alicloud.resourcemanager.Policy("example", {
  *     policyName: name,
- *     policyDocument: `\\t\\t{
- * \\t\\t\\t\\"Statement\\": [{
- * \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
- * \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
- * \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
- * \\t\\t\\t}],
- * \\t\\t\\t\\"Version\\": \\"1\\"
- * \\t\\t}
+ *     policyDocument: `  {
+ *    \\"Statement\\": [{
+ *     \\"Action\\": [\\"oss:*\\"],
+ *     \\"Effect\\": \\"Allow\\",
+ *     \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+ *    }],
+ *    \\"Version\\": \\"1\\"
+ *   }
  * `,
  * });
  * const example = alicloud.resourcemanager.getResourceGroups({

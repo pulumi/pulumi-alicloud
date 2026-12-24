@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.134.0+.
+        /// &gt; **NOTE:** Available since v1.134.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.134.0+.
+        /// &gt; **NOTE:** Available since v1.134.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.134.0+.
+        /// &gt; **NOTE:** Available since v1.134.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -318,7 +318,17 @@ namespace Pulumi.AliCloud.Vpc
     [OutputType]
     public sealed class GetDhcpOptionsSetsResult
     {
+        /// <summary>
+        /// (String) The root domain, for example, example.com. After a DHCP options set is associated with a
+        /// Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
+        /// ECS instances in the VPC network.
+        /// </summary>
         public readonly string? DhcpOptionsSetName;
+        /// <summary>
+        /// (String) The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
+        /// Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
+        /// instances in the VPC network.
+        /// </summary>
         public readonly string? DomainName;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
@@ -326,9 +336,18 @@ namespace Pulumi.AliCloud.Vpc
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Dhcp Options Set names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of Vpc Dhcp Options Sets.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetDhcpOptionsSetsSetResult> Sets;
+        /// <summary>
+        /// (String) The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
+        /// </summary>
         public readonly string? Status;
 
         [OutputConstructor]

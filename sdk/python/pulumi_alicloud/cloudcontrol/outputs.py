@@ -21,12 +21,12 @@ __all__ = [
     'GetPricesPricePromotionDetailResult',
     'GetProductsProductResult',
     'GetResourceTypesTypeResult',
-    'GetResourceTypesTypeHandlersResult',
-    'GetResourceTypesTypeHandlersCreateResult',
-    'GetResourceTypesTypeHandlersDeleteResult',
-    'GetResourceTypesTypeHandlersGetResult',
-    'GetResourceTypesTypeHandlersListResult',
-    'GetResourceTypesTypeHandlersUpdateResult',
+    'GetResourceTypesTypeHandlerResult',
+    'GetResourceTypesTypeHandlerCreateResult',
+    'GetResourceTypesTypeHandlerDeleteResult',
+    'GetResourceTypesTypeHandlerGetResult',
+    'GetResourceTypesTypeHandlerListResult',
+    'GetResourceTypesTypeHandlerUpdateResult',
     'GetResourceTypesTypeInfoResult',
 ]
 
@@ -40,12 +40,12 @@ class GetPricesPriceResult(dict):
                  promotion_details: Sequence['outputs.GetPricesPricePromotionDetailResult'],
                  trade_price: _builtins.float):
         """
-        :param _builtins.str currency: Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
-        :param _builtins.float discount_price: Discount
+        :param _builtins.str currency: (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+        :param _builtins.float discount_price: (Float) Discount
         :param Sequence['GetPricesPriceModuleDetailArgs'] module_details: Pricing Module Price Details
-        :param _builtins.float original_price: Original Price
+        :param _builtins.float original_price: (Float) Original Price
         :param Sequence['GetPricesPricePromotionDetailArgs'] promotion_details: Offer Details
-        :param _builtins.float trade_price: Preferential price
+        :param _builtins.float trade_price: (Float) Preferential price
         """
         pulumi.set(__self__, "currency", currency)
         pulumi.set(__self__, "discount_price", discount_price)
@@ -58,7 +58,7 @@ class GetPricesPriceResult(dict):
     @pulumi.getter
     def currency(self) -> _builtins.str:
         """
-        Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+        (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
         """
         return pulumi.get(self, "currency")
 
@@ -66,7 +66,7 @@ class GetPricesPriceResult(dict):
     @pulumi.getter(name="discountPrice")
     def discount_price(self) -> _builtins.float:
         """
-        Discount
+        (Float) Discount
         """
         return pulumi.get(self, "discount_price")
 
@@ -82,7 +82,7 @@ class GetPricesPriceResult(dict):
     @pulumi.getter(name="originalPrice")
     def original_price(self) -> _builtins.float:
         """
-        Original Price
+        (Float) Original Price
         """
         return pulumi.get(self, "original_price")
 
@@ -98,7 +98,7 @@ class GetPricesPriceResult(dict):
     @pulumi.getter(name="tradePrice")
     def trade_price(self) -> _builtins.float:
         """
-        Preferential price
+        (Float) Preferential price
         """
         return pulumi.get(self, "trade_price")
 
@@ -113,12 +113,12 @@ class GetPricesPriceModuleDetailResult(dict):
                  original_cost: _builtins.float,
                  price_type: _builtins.str):
         """
-        :param _builtins.float cost_after_discount: Preferential price.
-        :param _builtins.float invoice_discount: Discount.
-        :param _builtins.str module_code: Valuation Module Identification.
-        :param _builtins.str module_name: Pricing Module Name.
-        :param _builtins.float original_cost: Original Price.
-        :param _builtins.str price_type: Price Type.
+        :param _builtins.float cost_after_discount: (Float) Preferential price.
+        :param _builtins.float invoice_discount: (Float) Discount.
+        :param _builtins.str module_code: (String) Valuation Module Identification.
+        :param _builtins.str module_name: (String) Pricing Module Name.
+        :param _builtins.float original_cost: (Float) Original Price.
+        :param _builtins.str price_type: (String) Price Type.
         """
         pulumi.set(__self__, "cost_after_discount", cost_after_discount)
         pulumi.set(__self__, "invoice_discount", invoice_discount)
@@ -131,7 +131,7 @@ class GetPricesPriceModuleDetailResult(dict):
     @pulumi.getter(name="costAfterDiscount")
     def cost_after_discount(self) -> _builtins.float:
         """
-        Preferential price.
+        (Float) Preferential price.
         """
         return pulumi.get(self, "cost_after_discount")
 
@@ -139,7 +139,7 @@ class GetPricesPriceModuleDetailResult(dict):
     @pulumi.getter(name="invoiceDiscount")
     def invoice_discount(self) -> _builtins.float:
         """
-        Discount.
+        (Float) Discount.
         """
         return pulumi.get(self, "invoice_discount")
 
@@ -147,7 +147,7 @@ class GetPricesPriceModuleDetailResult(dict):
     @pulumi.getter(name="moduleCode")
     def module_code(self) -> _builtins.str:
         """
-        Valuation Module Identification.
+        (String) Valuation Module Identification.
         """
         return pulumi.get(self, "module_code")
 
@@ -155,7 +155,7 @@ class GetPricesPriceModuleDetailResult(dict):
     @pulumi.getter(name="moduleName")
     def module_name(self) -> _builtins.str:
         """
-        Pricing Module Name.
+        (String) Pricing Module Name.
         """
         return pulumi.get(self, "module_name")
 
@@ -163,7 +163,7 @@ class GetPricesPriceModuleDetailResult(dict):
     @pulumi.getter(name="originalCost")
     def original_cost(self) -> _builtins.float:
         """
-        Original Price.
+        (Float) Original Price.
         """
         return pulumi.get(self, "original_cost")
 
@@ -171,7 +171,7 @@ class GetPricesPriceModuleDetailResult(dict):
     @pulumi.getter(name="priceType")
     def price_type(self) -> _builtins.str:
         """
-        Price Type.
+        (String) Price Type.
         """
         return pulumi.get(self, "price_type")
 
@@ -183,9 +183,9 @@ class GetPricesPricePromotionDetailResult(dict):
                  promotion_id: _builtins.int,
                  promotion_name: _builtins.str):
         """
-        :param _builtins.str promotion_desc: Offer Description.
-        :param _builtins.int promotion_id: Offer logo.
-        :param _builtins.str promotion_name: Offer Name.
+        :param _builtins.str promotion_desc: (String) Offer Description.
+        :param _builtins.int promotion_id: (Int) Offer logo.
+        :param _builtins.str promotion_name: (String) Offer Name.
         """
         pulumi.set(__self__, "promotion_desc", promotion_desc)
         pulumi.set(__self__, "promotion_id", promotion_id)
@@ -195,7 +195,7 @@ class GetPricesPricePromotionDetailResult(dict):
     @pulumi.getter(name="promotionDesc")
     def promotion_desc(self) -> _builtins.str:
         """
-        Offer Description.
+        (String) Offer Description.
         """
         return pulumi.get(self, "promotion_desc")
 
@@ -203,7 +203,7 @@ class GetPricesPricePromotionDetailResult(dict):
     @pulumi.getter(name="promotionId")
     def promotion_id(self) -> _builtins.int:
         """
-        Offer logo.
+        (Int) Offer logo.
         """
         return pulumi.get(self, "promotion_id")
 
@@ -211,7 +211,7 @@ class GetPricesPricePromotionDetailResult(dict):
     @pulumi.getter(name="promotionName")
     def promotion_name(self) -> _builtins.str:
         """
-        Offer Name.
+        (String) Offer Name.
         """
         return pulumi.get(self, "promotion_name")
 
@@ -223,9 +223,9 @@ class GetProductsProductResult(dict):
                  product_code: _builtins.str,
                  product_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str product_code: The first ID of the resource
-        :param _builtins.str product_name: The name of the resource
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str product_code: (String) The first ID of the resource
+        :param _builtins.str product_name: (String) The name of the resource
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "product_code", product_code)
@@ -235,7 +235,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -243,7 +243,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="productCode")
     def product_code(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "product_code")
 
@@ -251,7 +251,7 @@ class GetProductsProductResult(dict):
     @pulumi.getter(name="productName")
     def product_name(self) -> _builtins.str:
         """
-        The name of the resource
+        (String) The name of the resource
         """
         return pulumi.get(self, "product_name")
 
@@ -264,7 +264,7 @@ class GetResourceTypesTypeResult(dict):
                  filter_properties: Sequence[_builtins.str],
                  get_only_properties: Sequence[_builtins.str],
                  get_response_properties: Sequence[_builtins.str],
-                 handlers: 'outputs.GetResourceTypesTypeHandlersResult',
+                 handlers: Sequence['outputs.GetResourceTypesTypeHandlerResult'],
                  id: _builtins.str,
                  infos: Sequence['outputs.GetResourceTypesTypeInfoResult'],
                  list_only_properties: Sequence[_builtins.str],
@@ -280,26 +280,26 @@ class GetResourceTypesTypeResult(dict):
                  update_only_properties: Sequence[_builtins.str],
                  update_type_properties: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] create_only_properties: Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
-        :param Sequence[_builtins.str] delete_only_properties: Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
-        :param Sequence[_builtins.str] filter_properties: A collection of attributes that can be used as the filter parameter during the list operation.
-        :param Sequence[_builtins.str] get_only_properties: Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
-        :param Sequence[_builtins.str] get_response_properties: The collection of properties returned by the query.
-        :param 'GetResourceTypesTypeHandlersArgs' handlers: Supported resource operation information (including RAM permissions).
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param Sequence[_builtins.str] create_only_properties: (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+        :param Sequence[_builtins.str] delete_only_properties: (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+        :param Sequence[_builtins.str] filter_properties: (List) A collection of attributes that can be used as the filter parameter during the list operation.
+        :param Sequence[_builtins.str] get_only_properties: (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+        :param Sequence[_builtins.str] get_response_properties: (List) The collection of properties returned by the query.
+        :param Sequence['GetResourceTypesTypeHandlerArgs'] handlers: Supported resource operation information (including RAM permissions).
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetResourceTypesTypeInfoArgs'] infos: Basic information about the resource type.
-        :param Sequence[_builtins.str] list_only_properties: Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
-        :param Sequence[_builtins.str] list_response_properties: Enumerates the returned property collection.
-        :param _builtins.str primary_identifier: Resource ID
+        :param Sequence[_builtins.str] list_only_properties: (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+        :param Sequence[_builtins.str] list_response_properties: (List) Enumerates the returned property collection.
+        :param _builtins.str primary_identifier: (String) Resource ID
         :param _builtins.str product: Product Code.
-        :param _builtins.str properties: Resource attribute definition, where key is the attribute name and value is the attribute details.
-        :param Sequence[_builtins.str] public_properties: A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
-        :param Sequence[_builtins.str] read_only_properties: A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
-        :param Sequence[_builtins.str] requireds: Resource creation required parameter collection.
-        :param _builtins.str resource_type: The resource type.
-        :param Sequence[_builtins.str] sensitive_info_properties: A collection of sensitive attributes, such as passwords.
-        :param Sequence[_builtins.str] update_only_properties: Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
-        :param Sequence[_builtins.str] update_type_properties: A collection of properties that can be modified.
+        :param _builtins.str properties: (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
+        :param Sequence[_builtins.str] public_properties: (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+        :param Sequence[_builtins.str] read_only_properties: (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+        :param Sequence[_builtins.str] requireds: (List) Resource creation required parameter collection.
+        :param _builtins.str resource_type: (String) The resource type.
+        :param Sequence[_builtins.str] sensitive_info_properties: (List) A collection of sensitive attributes, such as passwords.
+        :param Sequence[_builtins.str] update_only_properties: (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+        :param Sequence[_builtins.str] update_type_properties: (List) A collection of properties that can be modified.
         """
         pulumi.set(__self__, "create_only_properties", create_only_properties)
         pulumi.set(__self__, "delete_only_properties", delete_only_properties)
@@ -326,7 +326,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="createOnlyProperties")
     def create_only_properties(self) -> Sequence[_builtins.str]:
         """
-        Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
+        (List) Create an operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the creation operation.
         """
         return pulumi.get(self, "create_only_properties")
 
@@ -334,7 +334,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="deleteOnlyProperties")
     def delete_only_properties(self) -> Sequence[_builtins.str]:
         """
-        Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
+        (List) Delete operation private parameter collection. The attribute is not returned in the resource query operation, but the parameter is required in the delete operation.
         """
         return pulumi.get(self, "delete_only_properties")
 
@@ -342,7 +342,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="filterProperties")
     def filter_properties(self) -> Sequence[_builtins.str]:
         """
-        A collection of attributes that can be used as the filter parameter during the list operation.
+        (List) A collection of attributes that can be used as the filter parameter during the list operation.
         """
         return pulumi.get(self, "filter_properties")
 
@@ -350,7 +350,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="getOnlyProperties")
     def get_only_properties(self) -> Sequence[_builtins.str]:
         """
-        Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
+        (List) Query operation private parameter collection. The attribute is not returned in the resource query operation, but the input parameter is required in the query operation.
         """
         return pulumi.get(self, "get_only_properties")
 
@@ -358,13 +358,13 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="getResponseProperties")
     def get_response_properties(self) -> Sequence[_builtins.str]:
         """
-        The collection of properties returned by the query.
+        (List) The collection of properties returned by the query.
         """
         return pulumi.get(self, "get_response_properties")
 
     @_builtins.property
     @pulumi.getter
-    def handlers(self) -> 'outputs.GetResourceTypesTypeHandlersResult':
+    def handlers(self) -> Sequence['outputs.GetResourceTypesTypeHandlerResult']:
         """
         Supported resource operation information (including RAM permissions).
         """
@@ -374,7 +374,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -390,7 +390,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="listOnlyProperties")
     def list_only_properties(self) -> Sequence[_builtins.str]:
         """
-        Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
+        (List) Enumerate the operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters that need to be passed in the enumeration operation.
         """
         return pulumi.get(self, "list_only_properties")
 
@@ -398,7 +398,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="listResponseProperties")
     def list_response_properties(self) -> Sequence[_builtins.str]:
         """
-        Enumerates the returned property collection.
+        (List) Enumerates the returned property collection.
         """
         return pulumi.get(self, "list_response_properties")
 
@@ -406,7 +406,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="primaryIdentifier")
     def primary_identifier(self) -> _builtins.str:
         """
-        Resource ID
+        (String) Resource ID
         """
         return pulumi.get(self, "primary_identifier")
 
@@ -422,7 +422,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter
     def properties(self) -> _builtins.str:
         """
-        Resource attribute definition, where key is the attribute name and value is the attribute details.
+        (String) Resource attribute definition, where key is the attribute name and value is the attribute details.
         """
         return pulumi.get(self, "properties")
 
@@ -430,7 +430,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="publicProperties")
     def public_properties(self) -> Sequence[_builtins.str]:
         """
-        A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
+        (List) A collection of public attributes, which are the basic attributes of the resource. Non-Operation private parameters.
         """
         return pulumi.get(self, "public_properties")
 
@@ -438,7 +438,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="readOnlyProperties")
     def read_only_properties(self) -> Sequence[_builtins.str]:
         """
-        A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
+        (List) A set of read-only parameters. It is returned only in the list or get Operation. It is not used as an input parameter during creation and change.
         """
         return pulumi.get(self, "read_only_properties")
 
@@ -446,7 +446,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter
     def requireds(self) -> Sequence[_builtins.str]:
         """
-        Resource creation required parameter collection.
+        (List) Resource creation required parameter collection.
         """
         return pulumi.get(self, "requireds")
 
@@ -454,7 +454,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The resource type.
+        (String) The resource type.
         """
         return pulumi.get(self, "resource_type")
 
@@ -462,7 +462,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="sensitiveInfoProperties")
     def sensitive_info_properties(self) -> Sequence[_builtins.str]:
         """
-        A collection of sensitive attributes, such as passwords.
+        (List) A collection of sensitive attributes, such as passwords.
         """
         return pulumi.get(self, "sensitive_info_properties")
 
@@ -470,7 +470,7 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="updateOnlyProperties")
     def update_only_properties(self) -> Sequence[_builtins.str]:
         """
-        Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
+        (List) Update operation private parameter collection. The attributes are not returned in the resource query operation, but the parameters are required in the update operation.
         """
         return pulumi.get(self, "update_only_properties")
 
@@ -478,25 +478,25 @@ class GetResourceTypesTypeResult(dict):
     @pulumi.getter(name="updateTypeProperties")
     def update_type_properties(self) -> Sequence[_builtins.str]:
         """
-        A collection of properties that can be modified.
+        (List) A collection of properties that can be modified.
         """
         return pulumi.get(self, "update_type_properties")
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlersResult(dict):
+class GetResourceTypesTypeHandlerResult(dict):
     def __init__(__self__, *,
-                 creates: Sequence['outputs.GetResourceTypesTypeHandlersCreateResult'],
-                 deletes: Sequence['outputs.GetResourceTypesTypeHandlersDeleteResult'],
-                 gets: Sequence['outputs.GetResourceTypesTypeHandlersGetResult'],
-                 lists: Sequence['outputs.GetResourceTypesTypeHandlersListResult'],
-                 updates: Sequence['outputs.GetResourceTypesTypeHandlersUpdateResult']):
+                 creates: Sequence['outputs.GetResourceTypesTypeHandlerCreateResult'],
+                 deletes: Sequence['outputs.GetResourceTypesTypeHandlerDeleteResult'],
+                 gets: Sequence['outputs.GetResourceTypesTypeHandlerGetResult'],
+                 lists: Sequence['outputs.GetResourceTypesTypeHandlerListResult'],
+                 updates: Sequence['outputs.GetResourceTypesTypeHandlerUpdateResult']):
         """
-        :param Sequence['GetResourceTypesTypeHandlersCreateArgs'] creates: Create operation association information.
-        :param Sequence['GetResourceTypesTypeHandlersDeleteArgs'] deletes: Delete operation association information.
-        :param Sequence['GetResourceTypesTypeHandlersGetArgs'] gets: Query operation association information.
-        :param Sequence['GetResourceTypesTypeHandlersListArgs'] lists: List operation association information.
-        :param Sequence['GetResourceTypesTypeHandlersUpdateArgs'] updates: Update operation association information.
+        :param Sequence['GetResourceTypesTypeHandlerCreateArgs'] creates: Create operation association information.
+        :param Sequence['GetResourceTypesTypeHandlerDeleteArgs'] deletes: Delete operation association information.
+        :param Sequence['GetResourceTypesTypeHandlerGetArgs'] gets: Query operation association information.
+        :param Sequence['GetResourceTypesTypeHandlerListArgs'] lists: List operation association information.
+        :param Sequence['GetResourceTypesTypeHandlerUpdateArgs'] updates: Update operation association information.
         """
         pulumi.set(__self__, "creates", creates)
         pulumi.set(__self__, "deletes", deletes)
@@ -506,7 +506,7 @@ class GetResourceTypesTypeHandlersResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def creates(self) -> Sequence['outputs.GetResourceTypesTypeHandlersCreateResult']:
+    def creates(self) -> Sequence['outputs.GetResourceTypesTypeHandlerCreateResult']:
         """
         Create operation association information.
         """
@@ -514,7 +514,7 @@ class GetResourceTypesTypeHandlersResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def deletes(self) -> Sequence['outputs.GetResourceTypesTypeHandlersDeleteResult']:
+    def deletes(self) -> Sequence['outputs.GetResourceTypesTypeHandlerDeleteResult']:
         """
         Delete operation association information.
         """
@@ -522,7 +522,7 @@ class GetResourceTypesTypeHandlersResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def gets(self) -> Sequence['outputs.GetResourceTypesTypeHandlersGetResult']:
+    def gets(self) -> Sequence['outputs.GetResourceTypesTypeHandlerGetResult']:
         """
         Query operation association information.
         """
@@ -530,7 +530,7 @@ class GetResourceTypesTypeHandlersResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def lists(self) -> Sequence['outputs.GetResourceTypesTypeHandlersListResult']:
+    def lists(self) -> Sequence['outputs.GetResourceTypesTypeHandlerListResult']:
         """
         List operation association information.
         """
@@ -538,7 +538,7 @@ class GetResourceTypesTypeHandlersResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def updates(self) -> Sequence['outputs.GetResourceTypesTypeHandlersUpdateResult']:
+    def updates(self) -> Sequence['outputs.GetResourceTypesTypeHandlerUpdateResult']:
         """
         Update operation association information.
         """
@@ -546,11 +546,11 @@ class GetResourceTypesTypeHandlersResult(dict):
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlersCreateResult(dict):
+class GetResourceTypesTypeHandlerCreateResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] permissions: The collection of required RAM permission information.
+        :param Sequence[_builtins.str] permissions: (List) The collection of required RAM permission information.
         """
         pulumi.set(__self__, "permissions", permissions)
 
@@ -558,17 +558,17 @@ class GetResourceTypesTypeHandlersCreateResult(dict):
     @pulumi.getter
     def permissions(self) -> Sequence[_builtins.str]:
         """
-        The collection of required RAM permission information.
+        (List) The collection of required RAM permission information.
         """
         return pulumi.get(self, "permissions")
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlersDeleteResult(dict):
+class GetResourceTypesTypeHandlerDeleteResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] permissions: The collection of required RAM permission information.
+        :param Sequence[_builtins.str] permissions: (List) The collection of required RAM permission information.
         """
         pulumi.set(__self__, "permissions", permissions)
 
@@ -576,17 +576,17 @@ class GetResourceTypesTypeHandlersDeleteResult(dict):
     @pulumi.getter
     def permissions(self) -> Sequence[_builtins.str]:
         """
-        The collection of required RAM permission information.
+        (List) The collection of required RAM permission information.
         """
         return pulumi.get(self, "permissions")
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlersGetResult(dict):
+class GetResourceTypesTypeHandlerGetResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] permissions: The collection of required RAM permission information.
+        :param Sequence[_builtins.str] permissions: (List) The collection of required RAM permission information.
         """
         pulumi.set(__self__, "permissions", permissions)
 
@@ -594,17 +594,17 @@ class GetResourceTypesTypeHandlersGetResult(dict):
     @pulumi.getter
     def permissions(self) -> Sequence[_builtins.str]:
         """
-        The collection of required RAM permission information.
+        (List) The collection of required RAM permission information.
         """
         return pulumi.get(self, "permissions")
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlersListResult(dict):
+class GetResourceTypesTypeHandlerListResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] permissions: The collection of required RAM permission information.
+        :param Sequence[_builtins.str] permissions: (List) The collection of required RAM permission information.
         """
         pulumi.set(__self__, "permissions", permissions)
 
@@ -612,17 +612,17 @@ class GetResourceTypesTypeHandlersListResult(dict):
     @pulumi.getter
     def permissions(self) -> Sequence[_builtins.str]:
         """
-        The collection of required RAM permission information.
+        (List) The collection of required RAM permission information.
         """
         return pulumi.get(self, "permissions")
 
 
 @pulumi.output_type
-class GetResourceTypesTypeHandlersUpdateResult(dict):
+class GetResourceTypesTypeHandlerUpdateResult(dict):
     def __init__(__self__, *,
                  permissions: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] permissions: The collection of required RAM permission information.
+        :param Sequence[_builtins.str] permissions: (List) The collection of required RAM permission information.
         """
         pulumi.set(__self__, "permissions", permissions)
 
@@ -630,7 +630,7 @@ class GetResourceTypesTypeHandlersUpdateResult(dict):
     @pulumi.getter
     def permissions(self) -> Sequence[_builtins.str]:
         """
-        The collection of required RAM permission information.
+        (List) The collection of required RAM permission information.
         """
         return pulumi.get(self, "permissions")
 
@@ -643,10 +643,10 @@ class GetResourceTypesTypeInfoResult(dict):
                  description: _builtins.str,
                  title: _builtins.str):
         """
-        :param _builtins.str charge_type: Payment formpaid (paid)(free).
-        :param _builtins.str delivery_scope: Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
-        :param _builtins.str description: Resource type description.
-        :param _builtins.str title: The resource type name.
+        :param _builtins.str charge_type: (String) Payment formpaid (paid)(free).
+        :param _builtins.str delivery_scope: (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+        :param _builtins.str description: (String) Resource type description.
+        :param _builtins.str title: (String) The resource type name.
         """
         pulumi.set(__self__, "charge_type", charge_type)
         pulumi.set(__self__, "delivery_scope", delivery_scope)
@@ -657,7 +657,7 @@ class GetResourceTypesTypeInfoResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        Payment formpaid (paid)(free).
+        (String) Payment formpaid (paid)(free).
         """
         return pulumi.get(self, "charge_type")
 
@@ -665,7 +665,7 @@ class GetResourceTypesTypeInfoResult(dict):
     @pulumi.getter(name="deliveryScope")
     def delivery_scope(self) -> _builtins.str:
         """
-        Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
+        (String) Delivery Levelcenter (centralized deployment level)region (regional deployment level)zone (Availability zone deployment level).
         """
         return pulumi.get(self, "delivery_scope")
 
@@ -673,7 +673,7 @@ class GetResourceTypesTypeInfoResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Resource type description.
+        (String) Resource type description.
         """
         return pulumi.get(self, "description")
 
@@ -681,7 +681,7 @@ class GetResourceTypesTypeInfoResult(dict):
     @pulumi.getter
     def title(self) -> _builtins.str:
         """
-        The resource type name.
+        (String) The resource type name.
         """
         return pulumi.get(self, "title")
 

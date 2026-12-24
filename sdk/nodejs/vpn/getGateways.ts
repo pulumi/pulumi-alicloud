@@ -92,7 +92,7 @@ export function getGateways(args?: GetGatewaysArgs, opts?: pulumi.InvokeOptions)
  */
 export interface GetGatewaysArgs {
     /**
-     * Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+     * Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
      */
     businessStatus?: string;
     /**
@@ -122,11 +122,11 @@ export interface GetGatewaysArgs {
      */
     outputFile?: string;
     /**
-     * Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+     * Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
      */
     sslVpn?: string;
     /**
-     * Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+     * Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
      */
     status?: string;
     /**
@@ -140,18 +140,18 @@ export interface GetGatewaysArgs {
  */
 export interface GetGatewaysResult {
     /**
-     * The business status of the VPN gateway.
+     * (String) The business status of the VPN gateway.
      */
     readonly businessStatus?: string;
     /**
-     * Whether the ipsec function is enabled.
+     * (String) Whether the ipsec function is enabled.
      *
      * @deprecated Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.
      */
     readonly enableIpsec?: boolean;
     readonly gatewayType?: string;
     /**
-     * A list of VPN gateways. Each element contains the following attributes:
+     * A list of VPN gateways.
      */
     readonly gateways: outputs.vpn.GetGatewaysGateway[];
     /**
@@ -159,26 +159,26 @@ export interface GetGatewaysResult {
      */
     readonly id: string;
     /**
-     * IDs of the VPN.
+     * (List) IDs of the VPN.
      */
     readonly ids: string[];
     readonly includeReservationData?: boolean;
     readonly nameRegex?: string;
     /**
-     * names of the VPN.
+     * (List) names of the VPN.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * Whether the ssl function is enabled.
+     * (String) Whether the ssl function is enabled.
      */
     readonly sslVpn?: string;
     /**
-     * The status of the VPN
+     * (String) The status of the VPN
      */
     readonly status?: string;
     /**
-     * ID of the VPC that the VPN belongs.
+     * (String) ID of the VPC that the VPN belongs.
      */
     readonly vpcId?: string;
 }
@@ -268,7 +268,7 @@ export function getGatewaysOutput(args?: GetGatewaysOutputArgs, opts?: pulumi.In
  */
 export interface GetGatewaysOutputArgs {
     /**
-     * Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+     * Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
      */
     businessStatus?: pulumi.Input<string | undefined>;
     /**
@@ -298,11 +298,11 @@ export interface GetGatewaysOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`.
+     * Indicates whether the SSL-VPN feature is enabled. Valid value is `enable`, `disable`. Valid values: `enable`, `disable`.
      */
     sslVpn?: pulumi.Input<string | undefined>;
     /**
-     * Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+     * Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

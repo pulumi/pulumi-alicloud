@@ -92,14 +92,14 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+     * (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -143,14 +143,14 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * (Available since v1.236.0) The region ID of the automatic snapshot policy.
+     * (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.236.0) The region ID of the automatic snapshot policy.
+     * @return (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -205,14 +205,14 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status of the automatic snapshot policy.
+     * (String) The status of the automatic snapshot policy.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the automatic snapshot policy.
+     * @return (String) The status of the automatic snapshot policy.
      * 
      */
     public Optional<Output<String>> status() {
@@ -425,7 +425,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -436,7 +436,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+         * @param createTime (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -494,7 +494,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param regionId (Available since v1.236.0) The region ID of the automatic snapshot policy.
+         * @param regionId (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
          * 
          * @return builder
          * 
@@ -505,7 +505,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param regionId (Available since v1.236.0) The region ID of the automatic snapshot policy.
+         * @param regionId (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
          * 
          * @return builder
          * 
@@ -590,7 +590,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the automatic snapshot policy.
+         * @param status (String) The status of the automatic snapshot policy.
          * 
          * @return builder
          * 
@@ -601,7 +601,7 @@ public final class AutoSnapshotPolicyState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the automatic snapshot policy.
+         * @param status (String) The status of the automatic snapshot policy.
          * 
          * @return builder
          * 

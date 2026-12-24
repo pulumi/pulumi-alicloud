@@ -104,15 +104,15 @@ type Connection struct {
 	//
 	// > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
 	BabelfishPort pulumi.StringOutput `pulumi:"babelfishPort"`
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
 	ConnectionPrefix pulumi.StringOutput `pulumi:"connectionPrefix"`
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString pulumi.StringOutput `pulumi:"connectionString"`
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// Internet connection port. Valid value: [1000-5999]. Default to 3306.
+	// Internet connection port. Valid value: `1000-5999`. Default to `3306`.
 	Port pulumi.StringPtrOutput `pulumi:"port"`
 }
 
@@ -153,15 +153,15 @@ type connectionState struct {
 	//
 	// > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
 	BabelfishPort *string `pulumi:"babelfishPort"`
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString *string `pulumi:"connectionString"`
 	// The Id of instance that can run database.
 	InstanceId *string `pulumi:"instanceId"`
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress *string `pulumi:"ipAddress"`
-	// Internet connection port. Valid value: [1000-5999]. Default to 3306.
+	// Internet connection port. Valid value: `1000-5999`. Default to `3306`.
 	Port *string `pulumi:"port"`
 }
 
@@ -170,15 +170,15 @@ type ConnectionState struct {
 	//
 	// > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
 	BabelfishPort pulumi.StringPtrInput
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
 	ConnectionPrefix pulumi.StringPtrInput
-	// Connection instance string.
+	// (String) Connection instance string.
 	ConnectionString pulumi.StringPtrInput
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringPtrInput
-	// The ip address of connection string.
+	// (String) The ip address of connection string.
 	IpAddress pulumi.StringPtrInput
-	// Internet connection port. Valid value: [1000-5999]. Default to 3306.
+	// Internet connection port. Valid value: `1000-5999`. Default to `3306`.
 	Port pulumi.StringPtrInput
 }
 
@@ -197,11 +197,11 @@ type connectionArgs struct {
 	//
 	// > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
 	BabelfishPort *string `pulumi:"babelfishPort"`
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
 	ConnectionPrefix *string `pulumi:"connectionPrefix"`
 	// The Id of instance that can run database.
 	InstanceId string `pulumi:"instanceId"`
-	// Internet connection port. Valid value: [1000-5999]. Default to 3306.
+	// Internet connection port. Valid value: `1000-5999`. Default to `3306`.
 	Port *string `pulumi:"port"`
 }
 
@@ -211,11 +211,11 @@ type ConnectionArgs struct {
 	//
 	// > **NOTE:** This parameter applies only to ApsaraDB RDS for PostgreSQL instances. For more information about Babelfish for ApsaraDB RDS for PostgreSQL, see [Introduction to Babelfish](https://www.alibabacloud.com/help/en/apsaradb-for-rds/latest/babelfish-for-pg).
 	BabelfishPort pulumi.StringPtrInput
-	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+	// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
 	ConnectionPrefix pulumi.StringPtrInput
 	// The Id of instance that can run database.
 	InstanceId pulumi.StringInput
-	// Internet connection port. Valid value: [1000-5999]. Default to 3306.
+	// Internet connection port. Valid value: `1000-5999`. Default to `3306`.
 	Port pulumi.StringPtrInput
 }
 
@@ -313,12 +313,12 @@ func (o ConnectionOutput) BabelfishPort() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.BabelfishPort }).(pulumi.StringOutput)
 }
 
-// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to <instance_id> + 'tf'.
+// Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 40 characters. Default to `<instance_id>` + `tf`.
 func (o ConnectionOutput) ConnectionPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionPrefix }).(pulumi.StringOutput)
 }
 
-// Connection instance string.
+// (String) Connection instance string.
 func (o ConnectionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.ConnectionString }).(pulumi.StringOutput)
 }
@@ -328,12 +328,12 @@ func (o ConnectionOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ip address of connection string.
+// (String) The ip address of connection string.
 func (o ConnectionOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// Internet connection port. Valid value: [1000-5999]. Default to 3306.
+// Internet connection port. Valid value: `1000-5999`. Default to `3306`.
 func (o ConnectionOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Connection) pulumi.StringPtrOutput { return v.Port }).(pulumi.StringPtrOutput)
 }

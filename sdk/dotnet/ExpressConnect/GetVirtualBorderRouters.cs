@@ -329,20 +329,20 @@ namespace Pulumi.AliCloud.ExpressConnect
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Virtual Border Router names.
+        /// (List) A list of Virtual Border Router names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Express Connect Virtual Border Routers. Each element contains the following attributes:
+        /// A list of Express Connect Virtual Border Routers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVirtualBorderRoutersRouterResult> Routers;
         /// <summary>
-        /// The VBR state.
+        /// (String) The VBR state.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags of the Virtual Border Router.
+        /// (Map) The tags of the Virtual Border Router.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

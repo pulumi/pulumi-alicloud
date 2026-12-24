@@ -64,7 +64,7 @@ class GetListenersResult:
     @pulumi.getter(name="listenerProtocol")
     def listener_protocol(self) -> Optional[_builtins.str]:
         """
-        The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
+        (String) The listening protocol. Valid values: `TCP`, `UDP`, or `TCPSSL`.
         """
         return pulumi.get(self, "listener_protocol")
 
@@ -72,7 +72,7 @@ class GetListenersResult:
     @pulumi.getter
     def listeners(self) -> Sequence['outputs.GetListenersListenerResult']:
         """
-        A list of Nlb Listeners. Each element contains the following attributes:
+        A list of Nlb Listeners.
         """
         return pulumi.get(self, "listeners")
 

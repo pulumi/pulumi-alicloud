@@ -22,13 +22,13 @@ public final class GetLaunchOptionsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return (Available since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+     * @return (Available since v1.197.0) A list of Launch Option Entries.
      * 
      */
     private List<GetLaunchOptionsLaunchOption> launchOptions;
     private @Nullable String nameRegex;
     /**
-     * @return (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+     * @return (Deprecated since v1.197.0) A list of Launch Option Entries.
      * 
      * @deprecated Field &#39;options&#39; has been deprecated from provider version 1.197.0.
      * 
@@ -50,7 +50,7 @@ public final class GetLaunchOptionsResult {
         return this.ids;
     }
     /**
-     * @return (Available since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+     * @return (Available since v1.197.0) A list of Launch Option Entries.
      * 
      */
     public List<GetLaunchOptionsLaunchOption> launchOptions() {
@@ -60,7 +60,7 @@ public final class GetLaunchOptionsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+     * @return (Deprecated since v1.197.0) A list of Launch Option Entries.
      * 
      * @deprecated Field &#39;options&#39; has been deprecated from provider version 1.197.0.
      * 

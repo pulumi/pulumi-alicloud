@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetDedicatedHostsHostNetworkAttributeResult
     {
         /// <summary>
-        /// The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
+        /// (Int) The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds.
         /// </summary>
         public readonly int SlbUdpTimeout;
         /// <summary>
-        /// (Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
+        /// (Int, Available since v1.123.1) The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds.
         /// </summary>
         public readonly int UdpTimeout;
 

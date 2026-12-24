@@ -119,14 +119,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:gpdb/externalDataService:ExternalDataService")
 public class ExternalDataService extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -161,14 +161,14 @@ public class ExternalDataService extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceDescription);
     }
     /**
-     * Service ID
+     * (Int) Service ID
      * 
      */
     @Export(name="serviceId", refs={Integer.class}, tree="[0]")
     private Output<Integer> serviceId;
 
     /**
-     * @return Service ID
+     * @return (Int) Service ID
      * 
      */
     public Output<Integer> serviceId() {
@@ -189,28 +189,28 @@ public class ExternalDataService extends com.pulumi.resources.CustomResource {
         return this.serviceName;
     }
     /**
-     * Service Specifications
+     * The service specification in CU (compute units). The supported value is `8`.
      * 
      */
     @Export(name="serviceSpec", refs={String.class}, tree="[0]")
     private Output<String> serviceSpec;
 
     /**
-     * @return Service Specifications
+     * @return The service specification in CU (compute units). The supported value is `8`.
      * 
      */
     public Output<String> serviceSpec() {
         return this.serviceSpec;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

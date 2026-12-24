@@ -54,7 +54,7 @@ export interface GetGroupsArgs {
      */
     policyName?: string;
     /**
-     * Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well.
+     * Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well. Valid values: `System`, `Custom`.
      */
     policyType?: string;
     /**
@@ -68,7 +68,7 @@ export interface GetGroupsArgs {
  */
 export interface GetGroupsResult {
     /**
-     * A list of groups. Each element contains the following attributes:
+     * A list of groups.
      */
     readonly groups: outputs.ram.GetGroupsGroup[];
     /**
@@ -77,7 +77,7 @@ export interface GetGroupsResult {
     readonly id: string;
     readonly nameRegex?: string;
     /**
-     * A list of ram group names.
+     * (List) A list of ram group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -133,7 +133,7 @@ export interface GetGroupsOutputArgs {
      */
     policyName?: pulumi.Input<string | undefined>;
     /**
-     * Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well.
+     * Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policyName` as well. Valid values: `System`, `Custom`.
      */
     policyType?: pulumi.Input<string | undefined>;
     /**

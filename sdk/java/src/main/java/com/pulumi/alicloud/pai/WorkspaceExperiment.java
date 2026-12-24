@@ -6,11 +6,14 @@ package com.pulumi.alicloud.pai;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.pai.WorkspaceExperimentArgs;
 import com.pulumi.alicloud.pai.inputs.WorkspaceExperimentState;
+import com.pulumi.alicloud.pai.outputs.WorkspaceExperimentLabel;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
 import java.lang.String;
+import java.util.List;
+import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
@@ -83,14 +86,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:pai/workspaceExperiment:WorkspaceExperiment")
 public class WorkspaceExperiment extends com.pulumi.resources.CustomResource {
     /**
-     * Experimental Visibility
+     * Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
      * 
      */
     @Export(name="accessibility", refs={String.class}, tree="[0]")
     private Output<String> accessibility;
 
     /**
-     * @return Experimental Visibility
+     * @return Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
      * 
      */
     public Output<String> accessibility() {
@@ -111,14 +114,14 @@ public class WorkspaceExperiment extends com.pulumi.resources.CustomResource {
         return this.artifactUri;
     }
     /**
-     * GmtCreateTime is time when this entity is created.
+     * (String) GmtCreateTime is time when this entity is created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return GmtCreateTime is time when this entity is created.
+     * @return (String) GmtCreateTime is time when this entity is created.
      * 
      */
     public Output<String> createTime() {
@@ -137,6 +140,20 @@ public class WorkspaceExperiment extends com.pulumi.resources.CustomResource {
      */
     public Output<String> experimentName() {
         return this.experimentName;
+    }
+    /**
+     * Labels are tags of the experiment. See `labels` below.
+     * 
+     */
+    @Export(name="labels", refs={List.class,WorkspaceExperimentLabel.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<WorkspaceExperimentLabel>> labels;
+
+    /**
+     * @return Labels are tags of the experiment. See `labels` below.
+     * 
+     */
+    public Output<Optional<List<WorkspaceExperimentLabel>>> labels() {
+        return Codegen.optional(this.labels);
     }
     /**
      * WorkspaceId is the workspace id which contains the experiment

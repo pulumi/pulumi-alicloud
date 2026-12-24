@@ -60,7 +60,7 @@ class GetTransitRouterMulticastDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetTransitRouterMulticastDomainsDomainResult']:
         """
-        A list of Cen Transit Router Multicast Domains. Each element contains the following attributes:
+        A list of Cen Transit Router Multicast Domains.
         """
         return pulumi.get(self, "domains")
 
@@ -86,7 +86,7 @@ class GetTransitRouterMulticastDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Transit Router Multicast Domain names.
+        (List) A list of Transit Router Multicast Domain names.
         """
         return pulumi.get(self, "names")
 
@@ -99,7 +99,7 @@ class GetTransitRouterMulticastDomainsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the Transit Router Multicast Domain.
+        (String) The status of the Transit Router Multicast Domain.
         """
         return pulumi.get(self, "status")
 
@@ -107,7 +107,7 @@ class GetTransitRouterMulticastDomainsResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> _builtins.str:
         """
-        The ID of the transit router.
+        (String) The ID of the transit router.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -115,7 +115,7 @@ class GetTransitRouterMulticastDomainsResult:
     @pulumi.getter(name="transitRouterMulticastDomainId")
     def transit_router_multicast_domain_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Transit Router Multicast Domain.
+        (String) The ID of the Transit Router Multicast Domain.
         """
         return pulumi.get(self, "transit_router_multicast_domain_id")
 
@@ -147,7 +147,7 @@ def get_transit_router_multicast_domains(ids: Optional[Sequence[_builtins.str]] 
     """
     This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -169,7 +169,7 @@ def get_transit_router_multicast_domains(ids: Optional[Sequence[_builtins.str]] 
     :param Sequence[_builtins.str] ids: A list of Transit Router Multicast Domain IDs.
     :param _builtins.str name_regex: A regex string to filter results by Transit Router Multicast Domain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the multicast domain. Valid Value: `Active`.
+    :param _builtins.str status: The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
     :param _builtins.str transit_router_id: The ID of the transit router.
     :param _builtins.str transit_router_multicast_domain_id: The ID of the multicast domain.
     """
@@ -203,7 +203,7 @@ def get_transit_router_multicast_domains_output(ids: pulumi.Input[Optional[Seque
     """
     This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.195.0+.
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -225,7 +225,7 @@ def get_transit_router_multicast_domains_output(ids: pulumi.Input[Optional[Seque
     :param Sequence[_builtins.str] ids: A list of Transit Router Multicast Domain IDs.
     :param _builtins.str name_regex: A regex string to filter results by Transit Router Multicast Domain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the multicast domain. Valid Value: `Active`.
+    :param _builtins.str status: The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
     :param _builtins.str transit_router_id: The ID of the transit router.
     :param _builtins.str transit_router_multicast_domain_id: The ID of the multicast domain.
     """

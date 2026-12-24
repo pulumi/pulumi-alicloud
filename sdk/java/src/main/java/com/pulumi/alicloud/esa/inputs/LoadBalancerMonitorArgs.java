@@ -123,7 +123,7 @@ public final class LoadBalancerMonitorArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Probe Point Region, default to Global
+     * Probe Point Region, default to `Global`
      * - `Global`: Global.
      * - `ChineseMainland`: Chinese mainland.
      * - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -133,7 +133,7 @@ public final class LoadBalancerMonitorArgs extends com.pulumi.resources.Resource
     private @Nullable Output<String> monitoringRegion;
 
     /**
-     * @return Probe Point Region, default to Global
+     * @return Probe Point Region, default to `Global`
      * - `Global`: Global.
      * - `ChineseMainland`: Chinese mainland.
      * - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -386,7 +386,7 @@ public final class LoadBalancerMonitorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param monitoringRegion Probe Point Region, default to Global
+         * @param monitoringRegion Probe Point Region, default to `Global`
          * - `Global`: Global.
          * - `ChineseMainland`: Chinese mainland.
          * - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -400,7 +400,7 @@ public final class LoadBalancerMonitorArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param monitoringRegion Probe Point Region, default to Global
+         * @param monitoringRegion Probe Point Region, default to `Global`
          * - `Global`: Global.
          * - `ChineseMainland`: Chinese mainland.
          * - `OutsideChineseMainland`: Global (excluding the Chinese mainland).

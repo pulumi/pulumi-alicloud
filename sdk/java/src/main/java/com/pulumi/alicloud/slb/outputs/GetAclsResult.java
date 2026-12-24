@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAclsResult {
     /**
-     * @return A list of SLB  acls. Each element contains the following attributes:
+     * @return A list of SLB acls.
      * 
      */
     private List<GetAclsAcl> acls;
@@ -26,31 +26,31 @@ public final class GetAclsResult {
      */
     private String id;
     /**
-     * @return A list of SLB acls IDs.
+     * @return (List) A list of SLB acls IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SLB acls names.
+     * @return (List) A list of SLB acls names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return Resource group ID.
+     * @return (String) Resource group ID.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Optional, Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetAclsResult() {}
     /**
-     * @return A list of SLB  acls. Each element contains the following attributes:
+     * @return A list of SLB acls.
      * 
      */
     public List<GetAclsAcl> acls() {
@@ -64,7 +64,7 @@ public final class GetAclsResult {
         return this.id;
     }
     /**
-     * @return A list of SLB acls IDs.
+     * @return (List) A list of SLB acls IDs.
      * 
      */
     public List<String> ids() {
@@ -74,7 +74,7 @@ public final class GetAclsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SLB acls names.
+     * @return (List) A list of SLB acls names.
      * 
      */
     public List<String> names() {
@@ -84,14 +84,14 @@ public final class GetAclsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Resource group ID.
+     * @return (String) Resource group ID.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Optional, Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

@@ -13,6 +13,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Map;
@@ -37,12 +38,27 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.vpc.Network;
+ * import com.pulumi.alicloud.vpc.NetworkArgs;
+ * import com.pulumi.alicloud.vpc.Switch;
+ * import com.pulumi.alicloud.vpc.SwitchArgs;
+ * import com.pulumi.alicloud.apig.Gateway;
+ * import com.pulumi.alicloud.apig.GatewayArgs;
+ * import com.pulumi.alicloud.apig.inputs.GatewayNetworkAccessConfigArgs;
+ * import com.pulumi.alicloud.apig.inputs.GatewayZoneConfigArgs;
+ * import com.pulumi.alicloud.apig.inputs.GatewayVpcArgs;
+ * import com.pulumi.alicloud.apig.inputs.GatewayVswitchArgs;
+ * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigArgs;
+ * import com.pulumi.alicloud.apig.inputs.GatewayLogConfigSlsArgs;
+ * import com.pulumi.alicloud.apig.Service;
+ * import com.pulumi.alicloud.apig.ServiceArgs;
  * import com.pulumi.alicloud.apig.HttpApi;
  * import com.pulumi.alicloud.apig.HttpApiArgs;
  * import com.pulumi.alicloud.apig.Route;
  * import com.pulumi.alicloud.apig.RouteArgs;
  * import com.pulumi.alicloud.apig.inputs.RouteBackendArgs;
  * import com.pulumi.alicloud.apig.inputs.RouteBackendServiceArgs;
+ * import com.pulumi.alicloud.apig.inputs.RouteEnvironmentInfoArgs;
  * import com.pulumi.alicloud.apig.inputs.RouteMatchArgs;
  * import com.pulumi.alicloud.apig.inputs.RouteMatchPathArgs;
  * import com.pulumi.alicloud.apig.inputs.RouteMatchHeaderArgs;
@@ -62,6 +78,55 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("terraform-example");
+ *         var default_ = new Network("default", NetworkArgs.builder()
+ *             .cidrBlock("172.16.0.0/12")
+ *             .vpcName(name)
+ *             .build());
+ * 
+ *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
+ *             .vpcId(default_.id())
+ *             .zoneId("cn-hangzhou-k")
+ *             .cidrBlock("172.16.1.0/24")
+ *             .build());
+ * 
+ *         var routeGatewayArr = new Gateway("routeGatewayArr", GatewayArgs.builder()
+ *             .networkAccessConfig(GatewayNetworkAccessConfigArgs.builder()
+ *                 .type("Internet")
+ *                 .build())
+ *             .zoneConfig(GatewayZoneConfigArgs.builder()
+ *                 .selectOption("Auto")
+ *                 .build())
+ *             .vpc(GatewayVpcArgs.builder()
+ *                 .vpcId(default_.id())
+ *                 .build())
+ *             .vswitch(GatewayVswitchArgs.builder()
+ *                 .vswitchId(defaultSwitch.id())
+ *                 .build())
+ *             .gatewayType("API")
+ *             .paymentType("PayAsYouGo")
+ *             .gatewayName(String.format("%sgw", name))
+ *             .spec("apigw.small.x1")
+ *             .logConfig(GatewayLogConfigArgs.builder()
+ *                 .sls(GatewayLogConfigSlsArgs.builder()
+ *                     .enable(true)
+ *                     .build())
+ *                 .build())
+ *             .build());
+ * 
+ *         var routeSvcArr1 = new Service("routeSvcArr1", ServiceArgs.builder()
+ *             .serviceName(String.format("%ssvc1", name))
+ *             .sourceType("DNS")
+ *             .gatewayId(routeGatewayArr.id())
+ *             .addresses("httpbin.org:80")
+ *             .build());
+ * 
+ *         var routeSvcArr2 = new Service("routeSvcArr2", ServiceArgs.builder()
+ *             .serviceName(String.format("%ssvc2", name))
+ *             .sourceType("DNS")
+ *             .gatewayId(routeGatewayArr.id())
+ *             .addresses("httpbin.org:80")
+ *             .build());
+ * 
  *         var routeHttpapiArr = new HttpApi("routeHttpapiArr", HttpApiArgs.builder()
  *             .httpApiName("cspec-route-arr-httpapi")
  *             .protocols("HTTP")
@@ -70,33 +135,29 @@ import javax.annotation.Nullable;
  *             .basePath("/cspec-route-arr")
  *             .build());
  * 
- *         var default_ = new Route("default", RouteArgs.builder()
- *             .domainInfos(Arrays.asList(            
- *                 Map.ofEntries(
- *                 ),
- *                 Map.ofEntries(
- *                 )))
+ *         var defaultRoute = new Route("defaultRoute", RouteArgs.builder()
  *             .backend(RouteBackendArgs.builder()
  *                 .services(                
  *                     RouteBackendServiceArgs.builder()
- *                         .version("v1.0")
  *                         .port(8080)
  *                         .protocol("HTTP")
  *                         .weight(70)
- *                         .serviceId("svc-a")
+ *                         .serviceId(routeSvcArr1.id())
  *                         .build(),
  *                     RouteBackendServiceArgs.builder()
- *                         .version("v1.0")
  *                         .port(8081)
  *                         .protocol("HTTP")
  *                         .weight(30)
- *                         .serviceId("svc-b")
+ *                         .serviceId(routeSvcArr2.id())
  *                         .build())
- *                 .scene("SingleService")
+ *                 .scene("MultiServiceByRatio")
  *                 .build())
  *             .description("array route description")
  *             .routeName("cspec-arr-route")
  *             .httpApiId(routeHttpapiArr.id())
+ *             .environmentInfo(RouteEnvironmentInfoArgs.builder()
+ *                 .environmentId(routeGatewayArr.environments().applyValue(_environments -> _environments.get(0).environmentId()))
+ *                 .build())
  *             .match(RouteMatchArgs.builder()
  *                 .path(RouteMatchPathArgs.builder()
  *                     .type("Prefix")
@@ -165,32 +226,62 @@ public class Route extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.backend);
     }
     /**
-     * Indicates whether the route is a built-in route.
+     * (String) Indicates whether the route is a built-in route.
      * 
      */
     @Export(name="builtin", refs={String.class}, tree="[0]")
     private Output<String> builtin;
 
     /**
-     * @return Indicates whether the route is a built-in route.
+     * @return (String) Indicates whether the route is a built-in route.
      * 
      */
     public Output<String> builtin() {
         return this.builtin;
     }
     /**
-     * The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
+    }
+    /**
+     * Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+     * 
+     * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     * 
+     * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     * 
+     */
+    @Export(name="deploy", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> deploy;
+
+    /**
+     * @return Specifies whether to publish (deploy) the route after it is created or updated. When it is set to `true`, the route is deployed via BatchDeployHttpApiRoutes after every creation or change, and the resource waits until the route deployment status becomes `Deployed`.
+     * 
+     * &gt; **NOTE:** Available since v2.5.0.
+     * 
+     * &gt; **NOTE:** Route publishing only deploys routes associated with a publishable domain (the default sub-domain of the route&#39;s environment). If `domainIds` is not configured, the environment default sub-domain is bound to the route automatically before publishing. Explicitly configuring `domainIds` disables this automatic binding: publishing always uses exactly the configured domains, so `domainIds = []` clears the route&#39;s domains and a route left without any publishable domain will not reach the `Deployed` state.
+     * 
+     * &gt; **NOTE:** Route publishing is rejected by the API for HTTP APIs whose type does not support route-level deployment; for example, `Rest`-type HTTP APIs return `InvalidParameter.HttpApiTypeNotSupported` on publish. For those APIs, publishing is done at the API level (DeployHttpApi) instead.
+     * 
+     * &gt; **NOTE:** This resource does not take a deployed route offline. Setting `deploy` to `false` only stops Terraform from publishing the route; an already deployed route stays online. To take routes offline, undeploy the HTTP API in the console or use the UndeployHttpApi API.
+     * 
+     */
+    public Output<Optional<Boolean>> deploy() {
+        return Codegen.optional(this.deploy);
     }
     /**
      * The description of the route.
@@ -239,14 +330,14 @@ public class Route extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.environmentInfo);
     }
     /**
-     * The publishing status of the route on each gateway.
+     * (Map) The publishing status of the route on each gateway.
      * 
      */
     @Export(name="gatewayStatus", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> gatewayStatus;
 
     /**
-     * @return The publishing status of the route on each gateway.
+     * @return (Map) The publishing status of the route on each gateway.
      * 
      */
     public Output<Map<String,String>> gatewayStatus() {
@@ -281,14 +372,14 @@ public class Route extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.match);
     }
     /**
-     * The unique identifier of the APIG HTTP API route generated by the service backend.
+     * (String) The unique identifier of the APIG HTTP API route generated by the service backend.
      * 
      */
     @Export(name="routeId", refs={String.class}, tree="[0]")
     private Output<String> routeId;
 
     /**
-     * @return The unique identifier of the APIG HTTP API route generated by the service backend.
+     * @return (String) The unique identifier of the APIG HTTP API route generated by the service backend.
      * 
      */
     public Output<String> routeId() {
@@ -313,28 +404,28 @@ public class Route extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.routeName);
     }
     /**
-     * The deployment status of the route.
+     * (String) The deployment status of the route.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The deployment status of the route.
+     * @return (String) The deployment status of the route.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The update time in Greenwich Mean Time (GMT).
+     * (String) The update time in Greenwich Mean Time (GMT).
      * 
      */
     @Export(name="updateTime", refs={String.class}, tree="[0]")
     private Output<String> updateTime;
 
     /**
-     * @return The update time in Greenwich Mean Time (GMT).
+     * @return (String) The update time in Greenwich Mean Time (GMT).
      * 
      */
     public Output<String> updateTime() {

@@ -97,8 +97,7 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class GetZonesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Database type. Options are `Redis`, `Memcache`. Default to `Redis`.
-        /// * ProductType - (Optional, Available since v1.130.0+) The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+        /// Database type. Options are `Redis`, `Memcache`. Default to `Redis`. Valid values: `Redis`, `Memcache`.
         /// </summary>
         [Input("engine")]
         public string? Engine { get; set; }
@@ -121,6 +120,9 @@ namespace Pulumi.AliCloud.KVStore
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
+        /// <summary>
+        /// The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+        /// </summary>
         [Input("productType")]
         public string? ProductType { get; set; }
 
@@ -133,8 +135,7 @@ namespace Pulumi.AliCloud.KVStore
     public sealed class GetZonesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Database type. Options are `Redis`, `Memcache`. Default to `Redis`.
-        /// * ProductType - (Optional, Available since v1.130.0+) The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+        /// Database type. Options are `Redis`, `Memcache`. Default to `Redis`. Valid values: `Redis`, `Memcache`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -157,6 +158,9 @@ namespace Pulumi.AliCloud.KVStore
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
+        /// <summary>
+        /// The type of the service. Valid values: `Local`, `Tair_rdb`, `Tair_scm`, `Tair_essd`, `OnECS`.
+        /// </summary>
         [Input("productType")]
         public Input<string>? ProductType { get; set; }
 
@@ -176,7 +180,7 @@ namespace Pulumi.AliCloud.KVStore
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of zone IDs.
+        /// (List) A list of zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceChargeType;
@@ -184,7 +188,7 @@ namespace Pulumi.AliCloud.KVStore
         public readonly string? OutputFile;
         public readonly string? ProductType;
         /// <summary>
-        /// A list of availability zones. Each element contains the following attributes:
+        /// A list of availability zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

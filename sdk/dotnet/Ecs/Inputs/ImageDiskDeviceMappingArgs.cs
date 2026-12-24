@@ -29,31 +29,31 @@ namespace Pulumi.AliCloud.Ecs.Inputs
         public Input<string>? DiskType { get; set; }
 
         /// <summary>
-        /// Image format.
+        /// (String) Image format.
         /// </summary>
         [Input("format")]
         public Input<string>? Format { get; set; }
 
         /// <summary>
-        /// Import the bucket of the OSS to which the image belongs.
+        /// (String) Import the bucket of the OSS to which the image belongs.
         /// </summary>
         [Input("importOssBucket")]
         public Input<string>? ImportOssBucket { get; set; }
 
         /// <summary>
-        /// Import the object of the OSS to which the image file belongs.
+        /// (String) Import the object of the OSS to which the image file belongs.
         /// </summary>
         [Input("importOssObject")]
         public Input<string>? ImportOssObject { get; set; }
 
         /// <summary>
-        /// Copy the progress of the task.
+        /// (String) Copy the progress of the task.
         /// </summary>
         [Input("progress")]
         public Input<string>? Progress { get; set; }
 
         /// <summary>
-        /// For an image being replicated, return the remaining time of the replication task, in seconds.
+        /// (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
         /// </summary>
         [Input("remainTime")]
         public Input<int>? RemainTime { get; set; }
@@ -61,8 +61,8 @@ namespace Pulumi.AliCloud.Ecs.Inputs
         /// <summary>
         /// The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
         /// - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-        /// *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-        /// *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+        /// * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+        /// * For other disks, the valid values range from 20 to 32768, and the default value is 20.
         /// - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
         /// </summary>
         [Input("size")]

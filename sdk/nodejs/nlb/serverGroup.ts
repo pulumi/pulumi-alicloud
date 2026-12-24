@@ -111,6 +111,9 @@ export class ServerGroup extends pulumi.CustomResource {
 
     /**
      * The protocol version. Valid values:
+     *
+     * - `Ipv4` (default): IPv4
+     * - `DualStack`: dual stack
      */
     declare public readonly addressIpVersion: pulumi.Output<string>;
     /**
@@ -118,17 +121,17 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly anyPortEnabled: pulumi.Output<boolean>;
     /**
-     * . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+     * . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
      *
      * @deprecated Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
      */
     declare public readonly connectionDrain: pulumi.Output<boolean>;
     /**
-     * Specifies whether to enable connection draining. Valid values:
+     * Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
      */
     declare public readonly connectionDrainEnabled: pulumi.Output<boolean>;
     /**
-     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
      */
     declare public readonly connectionDrainTimeout: pulumi.Output<number>;
     /**
@@ -149,15 +152,15 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly preserveClientIpEnabled: pulumi.Output<boolean>;
     /**
-     * The protocol used to forward requests to the backend servers. Valid values:
+     * The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
      *
      * - `TCP` (default)
      * - `UDP`
-     * - `TCPSSL`
+     * - `TCP_UDP`
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
-     * The ID of the region where the NLB instance is deployed.
+     * (String) The ID of the region where the NLB instance is deployed.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -166,12 +169,12 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
      *
-     * - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-     * - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-     * - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-     * - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+     * - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+     * - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+     * - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+     * - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
      * - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
      */
     declare public readonly scheduler: pulumi.Output<string>;
@@ -188,7 +191,7 @@ export class ServerGroup extends pulumi.CustomResource {
      */
     declare public readonly serverGroupType: pulumi.Output<string>;
     /**
-     * Server group status. Value:
+     * (String) Server group status. Value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -271,6 +274,9 @@ export class ServerGroup extends pulumi.CustomResource {
 export interface ServerGroupState {
     /**
      * The protocol version. Valid values:
+     *
+     * - `Ipv4` (default): IPv4
+     * - `DualStack`: dual stack
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
@@ -278,17 +284,17 @@ export interface ServerGroupState {
      */
     anyPortEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+     * . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
      *
      * @deprecated Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
      */
     connectionDrain?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies whether to enable connection draining. Valid values:
+     * Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
      */
     connectionDrainEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
      */
     connectionDrainTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -309,15 +315,15 @@ export interface ServerGroupState {
      */
     preserveClientIpEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The protocol used to forward requests to the backend servers. Valid values:
+     * The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
      *
      * - `TCP` (default)
      * - `UDP`
-     * - `TCPSSL`
+     * - `TCP_UDP`
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region where the NLB instance is deployed.
+     * (String) The ID of the region where the NLB instance is deployed.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -326,12 +332,12 @@ export interface ServerGroupState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
      *
-     * - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-     * - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-     * - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-     * - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+     * - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+     * - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+     * - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+     * - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
      * - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
      */
     scheduler?: pulumi.Input<string | undefined>;
@@ -348,7 +354,7 @@ export interface ServerGroupState {
      */
     serverGroupType?: pulumi.Input<string | undefined>;
     /**
-     * Server group status. Value:
+     * (String) Server group status. Value:
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -371,6 +377,9 @@ export interface ServerGroupState {
 export interface ServerGroupArgs {
     /**
      * The protocol version. Valid values:
+     *
+     * - `Ipv4` (default): IPv4
+     * - `DualStack`: dual stack
      */
     addressIpVersion?: pulumi.Input<string | undefined>;
     /**
@@ -378,17 +387,17 @@ export interface ServerGroupArgs {
      */
     anyPortEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+     * . Field `connectionDrain` has been deprecated from provider version 1.231.0. New field `connectionDrainEnabled` instead.
      *
      * @deprecated Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.
      */
     connectionDrain?: pulumi.Input<boolean | undefined>;
     /**
-     * Specifies whether to enable connection draining. Valid values:
+     * Specifies whether to enable connection draining. This parameter conflicts with `connectionDrain`. Valid values:
      */
     connectionDrainEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+     * The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
      */
     connectionDrainTimeout?: pulumi.Input<number | undefined>;
     /**
@@ -409,11 +418,11 @@ export interface ServerGroupArgs {
      */
     preserveClientIpEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The protocol used to forward requests to the backend servers. Valid values:
+     * The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
      *
      * - `TCP` (default)
      * - `UDP`
-     * - `TCPSSL`
+     * - `TCP_UDP`
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
@@ -422,12 +431,12 @@ export interface ServerGroupArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The scheduling algorithm. Valid values:
+     * The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
      *
-     * - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-     * - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-     * - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-     * - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+     * - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+     * - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+     * - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+     * - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
      * - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
      */
     scheduler?: pulumi.Input<string | undefined>;

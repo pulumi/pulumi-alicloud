@@ -33,14 +33,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     @Import(name="instanceStatus")
     private @Nullable Output<Integer> instanceStatus;
 
     /**
-     * @return The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * @return (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     public Optional<Output<Integer>> instanceStatus() {
@@ -48,14 +48,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+     * (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<Integer> instanceType;
 
     /**
-     * @return The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+     * @return (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
      * 
      */
     public Optional<Output<Integer>> instanceType() {
@@ -84,14 +84,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Platinum edition instance expiration time.
+     * (String) Platinum edition instance expiration time.
      * 
      */
     @Import(name="releaseTime")
     private @Nullable Output<String> releaseTime;
 
     /**
-     * @return Platinum edition instance expiration time.
+     * @return (String) Platinum edition instance expiration time.
      * 
      */
     public Optional<Output<String>> releaseTime() {
@@ -114,14 +114,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+     * @return (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -200,7 +200,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceStatus The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+         * @param instanceStatus (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceStatus The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+         * @param instanceStatus (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+         * @param instanceType (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
+         * @param instanceType (Int) The edition of instance. 1 represents the postPaid edition, and 2 represents the platinum edition.
          * 
          * @return builder
          * 
@@ -269,7 +269,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param releaseTime Platinum edition instance expiration time.
+         * @param releaseTime (String) Platinum edition instance expiration time.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param releaseTime Platinum edition instance expiration time.
+         * @param releaseTime (String) Platinum edition instance expiration time.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+         * @param status (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
+         * @param status (Int) The status of instance. 1 represents the platinum edition instance is in deployment. 2 represents the postpaid edition instance are overdue. 5 represents the postpaid or platinum edition instance is in service. 7 represents the platinum version instance is in upgrade and the service is available.
          * 
          * @return builder
          * 

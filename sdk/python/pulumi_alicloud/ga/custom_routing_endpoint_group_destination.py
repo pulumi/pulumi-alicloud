@@ -99,13 +99,13 @@ class _CustomRoutingEndpointGroupDestinationState:
         """
         Input properties used for looking up and filtering CustomRoutingEndpointGroupDestination resources.
 
-        :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
-        :param pulumi.Input[_builtins.str] custom_routing_endpoint_group_destination_id: The ID of the Custom Routing Endpoint Group Destination.
+        :param pulumi.Input[_builtins.str] accelerator_id: (String) The ID of the GA instance.
+        :param pulumi.Input[_builtins.str] custom_routing_endpoint_group_destination_id: (String) The ID of the Custom Routing Endpoint Group Destination.
         :param pulumi.Input[_builtins.str] endpoint_group_id: The ID of the endpoint group.
         :param pulumi.Input[_builtins.int] from_port: The start port of the backend service port range of the endpoint group. The `from_port` value must be smaller than or equal to the `to_port` value. Valid values: `1` to `65499`.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+        :param pulumi.Input[_builtins.str] listener_id: (String) The ID of the listener.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocols: The backend service protocol of the endpoint group. Valid values: `TCP`, `UDP`, `TCP, UDP`.
-        :param pulumi.Input[_builtins.str] status: The status of the Custom Routing Endpoint Group Destination.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Custom Routing Endpoint Group Destination.
         :param pulumi.Input[_builtins.int] to_port: The end port of the backend service port range of the endpoint group. The `from_port` value must be smaller than or equal to the `to_port` value. Valid values: `1` to `65499`.
         """
         if accelerator_id is not None:
@@ -129,7 +129,7 @@ class _CustomRoutingEndpointGroupDestinationState:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -141,7 +141,7 @@ class _CustomRoutingEndpointGroupDestinationState:
     @pulumi.getter(name="customRoutingEndpointGroupDestinationId")
     def custom_routing_endpoint_group_destination_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Custom Routing Endpoint Group Destination.
+        (String) The ID of the Custom Routing Endpoint Group Destination.
         """
         return pulumi.get(self, "custom_routing_endpoint_group_destination_id")
 
@@ -177,7 +177,7 @@ class _CustomRoutingEndpointGroupDestinationState:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -201,7 +201,7 @@ class _CustomRoutingEndpointGroupDestinationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Custom Routing Endpoint Group Destination.
+        (String) The status of the Custom Routing Endpoint Group Destination.
         """
         return pulumi.get(self, "status")
 
@@ -443,13 +443,13 @@ class CustomRoutingEndpointGroupDestination(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] accelerator_id: The ID of the GA instance.
-        :param pulumi.Input[_builtins.str] custom_routing_endpoint_group_destination_id: The ID of the Custom Routing Endpoint Group Destination.
+        :param pulumi.Input[_builtins.str] accelerator_id: (String) The ID of the GA instance.
+        :param pulumi.Input[_builtins.str] custom_routing_endpoint_group_destination_id: (String) The ID of the Custom Routing Endpoint Group Destination.
         :param pulumi.Input[_builtins.str] endpoint_group_id: The ID of the endpoint group.
         :param pulumi.Input[_builtins.int] from_port: The start port of the backend service port range of the endpoint group. The `from_port` value must be smaller than or equal to the `to_port` value. Valid values: `1` to `65499`.
-        :param pulumi.Input[_builtins.str] listener_id: The ID of the listener.
+        :param pulumi.Input[_builtins.str] listener_id: (String) The ID of the listener.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] protocols: The backend service protocol of the endpoint group. Valid values: `TCP`, `UDP`, `TCP, UDP`.
-        :param pulumi.Input[_builtins.str] status: The status of the Custom Routing Endpoint Group Destination.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Custom Routing Endpoint Group Destination.
         :param pulumi.Input[_builtins.int] to_port: The end port of the backend service port range of the endpoint group. The `from_port` value must be smaller than or equal to the `to_port` value. Valid values: `1` to `65499`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -492,7 +492,7 @@ class CustomRoutingEndpointGroupDestination(pulumi.CustomResource):
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -500,7 +500,7 @@ class CustomRoutingEndpointGroupDestination(pulumi.CustomResource):
     @pulumi.getter(name="customRoutingEndpointGroupDestinationId")
     def custom_routing_endpoint_group_destination_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Custom Routing Endpoint Group Destination.
+        (String) The ID of the Custom Routing Endpoint Group Destination.
         """
         return pulumi.get(self, "custom_routing_endpoint_group_destination_id")
 
@@ -524,7 +524,7 @@ class CustomRoutingEndpointGroupDestination(pulumi.CustomResource):
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -540,7 +540,7 @@ class CustomRoutingEndpointGroupDestination(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Custom Routing Endpoint Group Destination.
+        (String) The status of the Custom Routing Endpoint Group Destination.
         """
         return pulumi.get(self, "status")
 

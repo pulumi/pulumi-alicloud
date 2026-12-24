@@ -69,7 +69,7 @@ class GetCustomRoutingEndpointGroupDestinationsResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -77,7 +77,7 @@ class GetCustomRoutingEndpointGroupDestinationsResult:
     @pulumi.getter(name="customRoutingEndpointGroupDestinations")
     def custom_routing_endpoint_group_destinations(self) -> Sequence['outputs.GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestinationResult']:
         """
-        A list of Custom Routing Endpoint Group Destinations. Each element contains the following attributes:
+        A list of Custom Routing Endpoint Group Destinations.
         """
         return pulumi.get(self, "custom_routing_endpoint_group_destinations")
 
@@ -85,7 +85,7 @@ class GetCustomRoutingEndpointGroupDestinationsResult:
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Custom Routing Endpoint Group.
+        (String) The ID of the Custom Routing Endpoint Group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -93,7 +93,7 @@ class GetCustomRoutingEndpointGroupDestinationsResult:
     @pulumi.getter(name="fromPort")
     def from_port(self) -> Optional[_builtins.int]:
         """
-        The start port of the backend service port range of the endpoint group.
+        (Int) The start port of the backend service port range of the endpoint group.
         """
         return pulumi.get(self, "from_port")
 
@@ -114,7 +114,7 @@ class GetCustomRoutingEndpointGroupDestinationsResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -137,7 +137,7 @@ class GetCustomRoutingEndpointGroupDestinationsResult:
     @pulumi.getter
     def protocols(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The backend service protocol of the endpoint group.
+        (List) The backend service protocol of the endpoint group.
         """
         return pulumi.get(self, "protocols")
 
@@ -145,7 +145,7 @@ class GetCustomRoutingEndpointGroupDestinationsResult:
     @pulumi.getter(name="toPort")
     def to_port(self) -> Optional[_builtins.int]:
         """
-        The end port of the backend service port range of the endpoint group.
+        (Int) The end port of the backend service port range of the endpoint group.
         """
         return pulumi.get(self, "to_port")
 

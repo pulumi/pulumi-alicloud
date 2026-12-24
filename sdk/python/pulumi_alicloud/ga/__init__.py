@@ -50,5 +50,6 @@ from .get_ip_sets import *
 from .get_listeners import *
 from .ip_set import *
 from .listener import *
+from .resource_attachment import *
 from ._inputs import *
 from . import outputs

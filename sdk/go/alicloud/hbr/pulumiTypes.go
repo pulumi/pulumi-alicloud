@@ -14,7 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type OtsBackupPlanOtsDetail struct {
-	// The names of the destination tables in the Tablestore instance. **Note:** Required while sourceType equals `OTS_TABLE`.
+	// The names of the destination tables in the Tablestore instance.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 	TableNames []string `pulumi:"tableNames"`
 }
 
@@ -30,7 +32,9 @@ type OtsBackupPlanOtsDetailInput interface {
 }
 
 type OtsBackupPlanOtsDetailArgs struct {
-	// The names of the destination tables in the Tablestore instance. **Note:** Required while sourceType equals `OTS_TABLE`.
+	// The names of the destination tables in the Tablestore instance.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 	TableNames pulumi.StringArrayInput `pulumi:"tableNames"`
 }
 
@@ -85,7 +89,9 @@ func (o OtsBackupPlanOtsDetailOutput) ToOtsBackupPlanOtsDetailOutputWithContext(
 	return o
 }
 
-// The names of the destination tables in the Tablestore instance. **Note:** Required while sourceType equals `OTS_TABLE`.
+// The names of the destination tables in the Tablestore instance.
+//
+// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 func (o OtsBackupPlanOtsDetailOutput) TableNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v OtsBackupPlanOtsDetail) []string { return v.TableNames }).(pulumi.StringArrayOutput)
 }
@@ -111,15 +117,24 @@ func (o OtsBackupPlanOtsDetailArrayOutput) Index(i pulumi.IntInput) OtsBackupPla
 }
 
 type OtsBackupPlanRule struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 	BackupType *string `pulumi:"backupType"`
-	// Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+	// Whether to disable the backup task. Valid values: `true`, `false`.
 	Disabled *bool `pulumi:"disabled"`
 	// Backup retention days, the minimum is 1.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 	Retention *string `pulumi:"retention"`
-	// The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+	// The name of the backup rule.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
 	RuleName *string `pulumi:"ruleName"`
 	// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
+	//
 	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule *string `pulumi:"schedule"`
 }
@@ -136,15 +151,24 @@ type OtsBackupPlanRuleInput interface {
 }
 
 type OtsBackupPlanRuleArgs struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 	BackupType pulumi.StringPtrInput `pulumi:"backupType"`
-	// Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+	// Whether to disable the backup task. Valid values: `true`, `false`.
 	Disabled pulumi.BoolPtrInput `pulumi:"disabled"`
 	// Backup retention days, the minimum is 1.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 	Retention pulumi.StringPtrInput `pulumi:"retention"`
-	// The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+	// The name of the backup rule.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
 	RuleName pulumi.StringPtrInput `pulumi:"ruleName"`
 	// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+	//
+	// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
+	//
 	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule pulumi.StringPtrInput `pulumi:"schedule"`
 }
@@ -200,27 +224,36 @@ func (o OtsBackupPlanRuleOutput) ToOtsBackupPlanRuleOutputWithContext(ctx contex
 	return o
 }
 
-// Backup type. Valid values: `COMPLETE`.
+// The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+//
+// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 func (o OtsBackupPlanRuleOutput) BackupType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OtsBackupPlanRule) *string { return v.BackupType }).(pulumi.StringPtrOutput)
 }
 
-// Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+// Whether to disable the backup task. Valid values: `true`, `false`.
 func (o OtsBackupPlanRuleOutput) Disabled() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v OtsBackupPlanRule) *bool { return v.Disabled }).(pulumi.BoolPtrOutput)
 }
 
 // Backup retention days, the minimum is 1.
+//
+// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
 func (o OtsBackupPlanRuleOutput) Retention() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OtsBackupPlanRule) *string { return v.Retention }).(pulumi.StringPtrOutput)
 }
 
-// The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+// The name of the backup rule.
+//
+// > **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
 func (o OtsBackupPlanRuleOutput) RuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OtsBackupPlanRule) *string { return v.RuleName }).(pulumi.StringPtrOutput)
 }
 
 // Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+//
+// > **NOTE:** Required while sourceType equals `OTS_TABLE`.
+//
 // - `startTime` Backup start time, UNIX time seconds.
 func (o OtsBackupPlanRuleOutput) Schedule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v OtsBackupPlanRule) *string { return v.Schedule }).(pulumi.StringPtrOutput)
@@ -923,11 +956,11 @@ func (o PolicyBindingAdvancedOptionsUdmDetailPtrOutput) TimeoutInSeconds() pulum
 type PolicyRule struct {
 	// This parameter is required only when the value of `RuleType` is **TRANSITION. The minimum value is 30, and the Retention-ArchiveDays needs to be greater than or equal to 60
 	ArchiveDays *int `pulumi:"archiveDays"`
-	// This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+	// This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
 	BackupType *string `pulumi:"backupType"`
 	// This parameter is required only when the value of RuleType is TAG. See `dataSourceFilters` below.
 	DataSourceFilters []PolicyRuleDataSourceFilter `pulumi:"dataSourceFilters"`
-	// Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+	// Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
 	Immutable *bool `pulumi:"immutable"`
 	// This parameter is required only when `RuleType` is set to `BACKUP`
 	KeepLatestSnapshots *int `pulumi:"keepLatestSnapshots"`
@@ -937,7 +970,7 @@ type PolicyRule struct {
 	Retention *int `pulumi:"retention"`
 	// This parameter is required only when the value of `RuleType` is `TRANSITION`. See `retentionRules` below.
 	RetentionRules []PolicyRuleRetentionRule `pulumi:"retentionRules"`
-	// Rule ID
+	// (String) Rule ID
 	RuleId *string `pulumi:"ruleId"`
 	// Rule Type. Valid values: `BACKUP`, `TRANSITION`, `REPLICATION`, `TAG` and `SECURITY`. The `SECURITY` value is used for immutable backup rules, where backups cannot be deleted until the retention period expires.
 	RuleType string `pulumi:"ruleType"`
@@ -963,11 +996,11 @@ type PolicyRuleInput interface {
 type PolicyRuleArgs struct {
 	// This parameter is required only when the value of `RuleType` is **TRANSITION. The minimum value is 30, and the Retention-ArchiveDays needs to be greater than or equal to 60
 	ArchiveDays pulumi.IntPtrInput `pulumi:"archiveDays"`
-	// This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+	// This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
 	BackupType pulumi.StringPtrInput `pulumi:"backupType"`
 	// This parameter is required only when the value of RuleType is TAG. See `dataSourceFilters` below.
 	DataSourceFilters PolicyRuleDataSourceFilterArrayInput `pulumi:"dataSourceFilters"`
-	// Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+	// Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
 	Immutable pulumi.BoolPtrInput `pulumi:"immutable"`
 	// This parameter is required only when `RuleType` is set to `BACKUP`
 	KeepLatestSnapshots pulumi.IntPtrInput `pulumi:"keepLatestSnapshots"`
@@ -977,7 +1010,7 @@ type PolicyRuleArgs struct {
 	Retention pulumi.IntPtrInput `pulumi:"retention"`
 	// This parameter is required only when the value of `RuleType` is `TRANSITION`. See `retentionRules` below.
 	RetentionRules PolicyRuleRetentionRuleArrayInput `pulumi:"retentionRules"`
-	// Rule ID
+	// (String) Rule ID
 	RuleId pulumi.StringPtrInput `pulumi:"ruleId"`
 	// Rule Type. Valid values: `BACKUP`, `TRANSITION`, `REPLICATION`, `TAG` and `SECURITY`. The `SECURITY` value is used for immutable backup rules, where backups cannot be deleted until the retention period expires.
 	RuleType pulumi.StringInput `pulumi:"ruleType"`
@@ -1045,7 +1078,7 @@ func (o PolicyRuleOutput) ArchiveDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v PolicyRule) *int { return v.ArchiveDays }).(pulumi.IntPtrOutput)
 }
 
-// This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+// This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
 func (o PolicyRuleOutput) BackupType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyRule) *string { return v.BackupType }).(pulumi.StringPtrOutput)
 }
@@ -1055,7 +1088,7 @@ func (o PolicyRuleOutput) DataSourceFilters() PolicyRuleDataSourceFilterArrayOut
 	return o.ApplyT(func(v PolicyRule) []PolicyRuleDataSourceFilter { return v.DataSourceFilters }).(PolicyRuleDataSourceFilterArrayOutput)
 }
 
-// Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+// Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
 func (o PolicyRuleOutput) Immutable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v PolicyRule) *bool { return v.Immutable }).(pulumi.BoolPtrOutput)
 }
@@ -1080,7 +1113,7 @@ func (o PolicyRuleOutput) RetentionRules() PolicyRuleRetentionRuleArrayOutput {
 	return o.ApplyT(func(v PolicyRule) []PolicyRuleRetentionRule { return v.RetentionRules }).(PolicyRuleRetentionRuleArrayOutput)
 }
 
-// Rule ID
+// (String) Rule ID
 func (o PolicyRuleOutput) RuleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyRule) *string { return v.RuleId }).(pulumi.StringPtrOutput)
 }
@@ -1223,7 +1256,7 @@ func (o PolicyRuleDataSourceFilterArrayOutput) Index(i pulumi.IntInput) PolicyRu
 }
 
 type PolicyRuleRetentionRule struct {
-	// Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+	// Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
 	AdvancedRetentionType *string `pulumi:"advancedRetentionType"`
 	// Retention time, in days
 	Retention *int `pulumi:"retention"`
@@ -1241,7 +1274,7 @@ type PolicyRuleRetentionRuleInput interface {
 }
 
 type PolicyRuleRetentionRuleArgs struct {
-	// Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+	// Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
 	AdvancedRetentionType pulumi.StringPtrInput `pulumi:"advancedRetentionType"`
 	// Retention time, in days
 	Retention pulumi.IntPtrInput `pulumi:"retention"`
@@ -1298,7 +1331,7 @@ func (o PolicyRuleRetentionRuleOutput) ToPolicyRuleRetentionRuleOutputWithContex
 	return o
 }
 
-// Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+// Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
 func (o PolicyRuleRetentionRuleOutput) AdvancedRetentionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PolicyRuleRetentionRule) *string { return v.AdvancedRetentionType }).(pulumi.StringPtrOutput)
 }
@@ -1583,9 +1616,13 @@ func (o RestoreJobOtsDetailPtrOutput) OverwriteExisting() pulumi.BoolPtrOutput {
 type ServerBackupPlanDetail struct {
 	// Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
 	AppConsistent bool `pulumi:"appConsistent"`
-	// Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	DestinationRegionId *string `pulumi:"destinationRegionId"`
-	// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	DestinationRetention *int `pulumi:"destinationRetention"`
 	// The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
 	DiskIdLists []string `pulumi:"diskIdLists"`
@@ -1617,9 +1654,13 @@ type ServerBackupPlanDetailInput interface {
 type ServerBackupPlanDetailArgs struct {
 	// Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
 	AppConsistent pulumi.BoolInput `pulumi:"appConsistent"`
-	// Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	DestinationRegionId pulumi.StringPtrInput `pulumi:"destinationRegionId"`
-	// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+	//
+	// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 	DestinationRetention pulumi.IntPtrInput `pulumi:"destinationRetention"`
 	// The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
 	DiskIdLists pulumi.StringArrayInput `pulumi:"diskIdLists"`
@@ -1693,12 +1734,16 @@ func (o ServerBackupPlanDetailOutput) AppConsistent() pulumi.BoolOutput {
 	return o.ApplyT(func(v ServerBackupPlanDetail) bool { return v.AppConsistent }).(pulumi.BoolOutput)
 }
 
-// Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+//
+// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 func (o ServerBackupPlanDetailOutput) DestinationRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServerBackupPlanDetail) *string { return v.DestinationRegionId }).(pulumi.StringPtrOutput)
 }
 
-// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+//
+// > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
 func (o ServerBackupPlanDetailOutput) DestinationRetention() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v ServerBackupPlanDetail) *int { return v.DestinationRetention }).(pulumi.IntPtrOutput)
 }
@@ -1880,68 +1925,69 @@ func (o GetBackupJobsFilterArrayOutput) Index(i pulumi.IntInput) GetBackupJobsFi
 }
 
 type GetBackupJobsJob struct {
-	// The actual data volume of the backup task (After deduplication) . Unit byte.
+	// (String) The actual data volume of the backup task (After deduplication) . Unit byte.
 	ActualBytes string `pulumi:"actualBytes"`
-	// The actual number of items in the backup task. (Currently only file backup is available).
+	// (String) The actual number of items in the backup task. (Currently only file backup is available).
 	ActualItems string `pulumi:"actualItems"`
-	// The name of backup job.
+	// (String) The name of backup job.
 	BackJobName string `pulumi:"backJobName"`
-	// The ID of the backup job.
+	// (String) The ID of the backup job.
 	BackupJobId string `pulumi:"backupJobId"`
-	// Backup type. Valid values: `COMPLETE`(full backup).
+	// (String) Backup type. Valid values: `COMPLETE`(full backup).
 	BackupType string `pulumi:"backupType"`
-	// The name of target OSS bucket.
+	// (String) The name of target OSS bucket.
 	Bucket string `pulumi:"bucket"`
-	// The amount of backup data (Incremental). Unit byte.
+	// (String) The amount of backup data (Incremental). Unit byte.
 	BytesDone string `pulumi:"bytesDone"`
-	// The total amount of data sources. Unit byte.
+	// (String) The total amount of data sources. Unit byte.
 	BytesTotal string `pulumi:"bytesTotal"`
-	// The completion time of backup job. UNIX time seconds.
+	// (String) The completion time of backup job. UNIX time seconds.
 	CompleteTime string `pulumi:"completeTime"`
-	// The creation time of backup job. UNIX time seconds.
+	// (String) The creation time of backup job. UNIX time seconds.
 	CreateTime string `pulumi:"createTime"`
-	// The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+	// (String, Available in v1.190.0+) The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 	CrossAccountRoleName string `pulumi:"crossAccountRoleName"`
-	// The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+	// (String, Available in v1.190.0+) The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 	CrossAccountType string `pulumi:"crossAccountType"`
-	// The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+	// (Int, Available in v1.190.0+) The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 	CrossAccountUserId int `pulumi:"crossAccountUserId"`
-	// Error message.
+	// (String) Error message.
 	ErrorMessage string `pulumi:"errorMessage"`
-	// Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
+	// (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
 	Exclude string `pulumi:"exclude"`
-	// The ID of destination file system.
+	// (String) The ID of destination file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The ID of the backup job.
+	// (String) The ID of the backup job.
 	Id string `pulumi:"id"`
-	// Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
+	// (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
 	Include string `pulumi:"include"`
-	// The ID of target ECS instance.
+	// (String) The ID of target ECS instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The number of items restore job recovered.
+	// (String) The number of items restore job recovered.
 	ItemsDone string `pulumi:"itemsDone"`
-	// The total number of items restore job recovered.
+	// (String) The total number of items restore job recovered.
 	ItemsTotal string `pulumi:"itemsTotal"`
-	// File system creation time. UNIX time in seconds.
-	NasCreateTime string                      `pulumi:"nasCreateTime"`
-	OtsDetails    []GetBackupJobsJobOtsDetail `pulumi:"otsDetails"`
-	// List of backup path. e.g. `["/home", "/var"]`.
+	// (String) File system creation time. UNIX time in seconds.
+	NasCreateTime string `pulumi:"nasCreateTime"`
+	// The details about the Table store instance.
+	OtsDetails []GetBackupJobsJobOtsDetail `pulumi:"otsDetails"`
+	// (List) List of backup path. e.g. `["/home", "/var"]`.
 	Paths []string `pulumi:"paths"`
-	// The ID of a backup plan.
+	// (String) The ID of a backup plan.
 	PlanId string `pulumi:"planId"`
-	// The prefix of Oss bucket files.
+	// (String) The prefix of Oss bucket files.
 	Prefix string `pulumi:"prefix"`
-	// Backup progress. The value is 100%*100.
+	// (String) Backup progress. The value is 100%*100.
 	Progress string `pulumi:"progress"`
-	// The type of data source. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `UDM_DISK`.
+	// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `UDM_ECS_DISK`.
 	SourceType string `pulumi:"sourceType"`
-	// The scheduled backup start time. UNIX time seconds.
+	// (String) The scheduled backup start time. UNIX time seconds.
 	StartTime string `pulumi:"startTime"`
-	// The status of restore job. Valid values: `COMPLETE` , `PARTIAL_COMPLETE`, `FAILED`.
+	// The status of backup job. Valid values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`, `UNAVAILABLE`.
 	Status string `pulumi:"status"`
-	// The update time of backup job. UNIX time seconds.
+	// (String) The update time of backup job. UNIX time seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// (String) The ID of backup vault.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -1957,68 +2003,69 @@ type GetBackupJobsJobInput interface {
 }
 
 type GetBackupJobsJobArgs struct {
-	// The actual data volume of the backup task (After deduplication) . Unit byte.
+	// (String) The actual data volume of the backup task (After deduplication) . Unit byte.
 	ActualBytes pulumi.StringInput `pulumi:"actualBytes"`
-	// The actual number of items in the backup task. (Currently only file backup is available).
+	// (String) The actual number of items in the backup task. (Currently only file backup is available).
 	ActualItems pulumi.StringInput `pulumi:"actualItems"`
-	// The name of backup job.
+	// (String) The name of backup job.
 	BackJobName pulumi.StringInput `pulumi:"backJobName"`
-	// The ID of the backup job.
+	// (String) The ID of the backup job.
 	BackupJobId pulumi.StringInput `pulumi:"backupJobId"`
-	// Backup type. Valid values: `COMPLETE`(full backup).
+	// (String) Backup type. Valid values: `COMPLETE`(full backup).
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// The name of target OSS bucket.
+	// (String) The name of target OSS bucket.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
-	// The amount of backup data (Incremental). Unit byte.
+	// (String) The amount of backup data (Incremental). Unit byte.
 	BytesDone pulumi.StringInput `pulumi:"bytesDone"`
-	// The total amount of data sources. Unit byte.
+	// (String) The total amount of data sources. Unit byte.
 	BytesTotal pulumi.StringInput `pulumi:"bytesTotal"`
-	// The completion time of backup job. UNIX time seconds.
+	// (String) The completion time of backup job. UNIX time seconds.
 	CompleteTime pulumi.StringInput `pulumi:"completeTime"`
-	// The creation time of backup job. UNIX time seconds.
+	// (String) The creation time of backup job. UNIX time seconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+	// (String, Available in v1.190.0+) The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 	CrossAccountRoleName pulumi.StringInput `pulumi:"crossAccountRoleName"`
-	// The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+	// (String, Available in v1.190.0+) The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 	CrossAccountType pulumi.StringInput `pulumi:"crossAccountType"`
-	// The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+	// (Int, Available in v1.190.0+) The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 	CrossAccountUserId pulumi.IntInput `pulumi:"crossAccountUserId"`
-	// Error message.
+	// (String) Error message.
 	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
+	// (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
 	Exclude pulumi.StringInput `pulumi:"exclude"`
-	// The ID of destination file system.
+	// (String) The ID of destination file system.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The ID of the backup job.
+	// (String) The ID of the backup job.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
+	// (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
 	Include pulumi.StringInput `pulumi:"include"`
-	// The ID of target ECS instance.
+	// (String) The ID of target ECS instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The number of items restore job recovered.
+	// (String) The number of items restore job recovered.
 	ItemsDone pulumi.StringInput `pulumi:"itemsDone"`
-	// The total number of items restore job recovered.
+	// (String) The total number of items restore job recovered.
 	ItemsTotal pulumi.StringInput `pulumi:"itemsTotal"`
-	// File system creation time. UNIX time in seconds.
-	NasCreateTime pulumi.StringInput                  `pulumi:"nasCreateTime"`
-	OtsDetails    GetBackupJobsJobOtsDetailArrayInput `pulumi:"otsDetails"`
-	// List of backup path. e.g. `["/home", "/var"]`.
+	// (String) File system creation time. UNIX time in seconds.
+	NasCreateTime pulumi.StringInput `pulumi:"nasCreateTime"`
+	// The details about the Table store instance.
+	OtsDetails GetBackupJobsJobOtsDetailArrayInput `pulumi:"otsDetails"`
+	// (List) List of backup path. e.g. `["/home", "/var"]`.
 	Paths pulumi.StringArrayInput `pulumi:"paths"`
-	// The ID of a backup plan.
+	// (String) The ID of a backup plan.
 	PlanId pulumi.StringInput `pulumi:"planId"`
-	// The prefix of Oss bucket files.
+	// (String) The prefix of Oss bucket files.
 	Prefix pulumi.StringInput `pulumi:"prefix"`
-	// Backup progress. The value is 100%*100.
+	// (String) Backup progress. The value is 100%*100.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The type of data source. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `UDM_DISK`.
+	// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `UDM_ECS_DISK`.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// The scheduled backup start time. UNIX time seconds.
+	// (String) The scheduled backup start time. UNIX time seconds.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The status of restore job. Valid values: `COMPLETE` , `PARTIAL_COMPLETE`, `FAILED`.
+	// The status of backup job. Valid values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`, `UNAVAILABLE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The update time of backup job. UNIX time seconds.
+	// (String) The update time of backup job. UNIX time seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// (String) The ID of backup vault.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -2073,161 +2120,162 @@ func (o GetBackupJobsJobOutput) ToGetBackupJobsJobOutputWithContext(ctx context.
 	return o
 }
 
-// The actual data volume of the backup task (After deduplication) . Unit byte.
+// (String) The actual data volume of the backup task (After deduplication) . Unit byte.
 func (o GetBackupJobsJobOutput) ActualBytes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.ActualBytes }).(pulumi.StringOutput)
 }
 
-// The actual number of items in the backup task. (Currently only file backup is available).
+// (String) The actual number of items in the backup task. (Currently only file backup is available).
 func (o GetBackupJobsJobOutput) ActualItems() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.ActualItems }).(pulumi.StringOutput)
 }
 
-// The name of backup job.
+// (String) The name of backup job.
 func (o GetBackupJobsJobOutput) BackJobName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.BackJobName }).(pulumi.StringOutput)
 }
 
-// The ID of the backup job.
+// (String) The ID of the backup job.
 func (o GetBackupJobsJobOutput) BackupJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.BackupJobId }).(pulumi.StringOutput)
 }
 
-// Backup type. Valid values: `COMPLETE`(full backup).
+// (String) Backup type. Valid values: `COMPLETE`(full backup).
 func (o GetBackupJobsJobOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// The name of target OSS bucket.
+// (String) The name of target OSS bucket.
 func (o GetBackupJobsJobOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// The amount of backup data (Incremental). Unit byte.
+// (String) The amount of backup data (Incremental). Unit byte.
 func (o GetBackupJobsJobOutput) BytesDone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.BytesDone }).(pulumi.StringOutput)
 }
 
-// The total amount of data sources. Unit byte.
+// (String) The total amount of data sources. Unit byte.
 func (o GetBackupJobsJobOutput) BytesTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.BytesTotal }).(pulumi.StringOutput)
 }
 
-// The completion time of backup job. UNIX time seconds.
+// (String) The completion time of backup job. UNIX time seconds.
 func (o GetBackupJobsJobOutput) CompleteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.CompleteTime }).(pulumi.StringOutput)
 }
 
-// The creation time of backup job. UNIX time seconds.
+// (String) The creation time of backup job. UNIX time seconds.
 func (o GetBackupJobsJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+// (String, Available in v1.190.0+) The role name created in the original account RAM backup by the cross account managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 func (o GetBackupJobsJobOutput) CrossAccountRoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.CrossAccountRoleName }).(pulumi.StringOutput)
 }
 
-// The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+// (String, Available in v1.190.0+) The type of the cross account backup. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 func (o GetBackupJobsJobOutput) CrossAccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.CrossAccountType }).(pulumi.StringOutput)
 }
 
-// The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
+// (Int, Available in v1.190.0+) The original account ID of the cross account backup managed by the current account. It is valid only when `sourceType` is `ECS_FILE`, `NAS`, `OSS` or `OTS`.
 func (o GetBackupJobsJobOutput) CrossAccountUserId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) int { return v.CrossAccountUserId }).(pulumi.IntOutput)
 }
 
-// Error message.
+// (String) Error message.
 func (o GetBackupJobsJobOutput) ErrorMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.ErrorMessage }).(pulumi.StringOutput)
 }
 
-// Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
+// (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
 func (o GetBackupJobsJobOutput) Exclude() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.Exclude }).(pulumi.StringOutput)
 }
 
-// The ID of destination file system.
+// (String) The ID of destination file system.
 func (o GetBackupJobsJobOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The ID of the backup job.
+// (String) The ID of the backup job.
 func (o GetBackupJobsJobOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
+// (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
 func (o GetBackupJobsJobOutput) Include() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.Include }).(pulumi.StringOutput)
 }
 
-// The ID of target ECS instance.
+// (String) The ID of target ECS instance.
 func (o GetBackupJobsJobOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The number of items restore job recovered.
+// (String) The number of items restore job recovered.
 func (o GetBackupJobsJobOutput) ItemsDone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.ItemsDone }).(pulumi.StringOutput)
 }
 
-// The total number of items restore job recovered.
+// (String) The total number of items restore job recovered.
 func (o GetBackupJobsJobOutput) ItemsTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.ItemsTotal }).(pulumi.StringOutput)
 }
 
-// File system creation time. UNIX time in seconds.
+// (String) File system creation time. UNIX time in seconds.
 func (o GetBackupJobsJobOutput) NasCreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.NasCreateTime }).(pulumi.StringOutput)
 }
 
+// The details about the Table store instance.
 func (o GetBackupJobsJobOutput) OtsDetails() GetBackupJobsJobOtsDetailArrayOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) []GetBackupJobsJobOtsDetail { return v.OtsDetails }).(GetBackupJobsJobOtsDetailArrayOutput)
 }
 
-// List of backup path. e.g. `["/home", "/var"]`.
+// (List) List of backup path. e.g. `["/home", "/var"]`.
 func (o GetBackupJobsJobOutput) Paths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) []string { return v.Paths }).(pulumi.StringArrayOutput)
 }
 
-// The ID of a backup plan.
+// (String) The ID of a backup plan.
 func (o GetBackupJobsJobOutput) PlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.PlanId }).(pulumi.StringOutput)
 }
 
-// The prefix of Oss bucket files.
+// (String) The prefix of Oss bucket files.
 func (o GetBackupJobsJobOutput) Prefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.Prefix }).(pulumi.StringOutput)
 }
 
-// Backup progress. The value is 100%*100.
+// (String) Backup progress. The value is 100%*100.
 func (o GetBackupJobsJobOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The type of data source. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `UDM_DISK`.
+// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `UDM_ECS_DISK`.
 func (o GetBackupJobsJobOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// The scheduled backup start time. UNIX time seconds.
+// (String) The scheduled backup start time. UNIX time seconds.
 func (o GetBackupJobsJobOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The status of restore job. Valid values: `COMPLETE` , `PARTIAL_COMPLETE`, `FAILED`.
+// The status of backup job. Valid values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`, `UNAVAILABLE`.
 func (o GetBackupJobsJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update time of backup job. UNIX time seconds.
+// (String) The update time of backup job. UNIX time seconds.
 func (o GetBackupJobsJobOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of backup vault.
+// (String) The ID of backup vault.
 func (o GetBackupJobsJobOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupJobsJob) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -2253,6 +2301,7 @@ func (o GetBackupJobsJobArrayOutput) Index(i pulumi.IntInput) GetBackupJobsJobOu
 }
 
 type GetBackupJobsJobOtsDetail struct {
+	// (List) The names of the destination tables in the Tablestore instance.
 	TableNames []string `pulumi:"tableNames"`
 }
 
@@ -2268,6 +2317,7 @@ type GetBackupJobsJobOtsDetailInput interface {
 }
 
 type GetBackupJobsJobOtsDetailArgs struct {
+	// (List) The names of the destination tables in the Tablestore instance.
 	TableNames pulumi.StringArrayInput `pulumi:"tableNames"`
 }
 
@@ -2322,6 +2372,7 @@ func (o GetBackupJobsJobOtsDetailOutput) ToGetBackupJobsJobOtsDetailOutputWithCo
 	return o
 }
 
+// (List) The names of the destination tables in the Tablestore instance.
 func (o GetBackupJobsJobOtsDetailOutput) TableNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackupJobsJobOtsDetail) []string { return v.TableNames }).(pulumi.StringArrayOutput)
 }
@@ -2347,59 +2398,59 @@ func (o GetBackupJobsJobOtsDetailArrayOutput) Index(i pulumi.IntInput) GetBackup
 }
 
 type GetEcsBackupClientsClient struct {
-	// The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+	// (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
 	ArchType string `pulumi:"archType"`
-	// Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+	// (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
 	BackupStatus string `pulumi:"backupStatus"`
-	// The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+	// (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
 	ClientType string `pulumi:"clientType"`
-	// The version of client.
+	// (String) The version of client.
 	ClientVersion string `pulumi:"clientVersion"`
-	// The creation time of client. Unix time in seconds.
+	// (String) The creation time of client. Unix time in seconds.
 	CreateTime string `pulumi:"createTime"`
-	// The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+	// (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
 	DataNetworkType string `pulumi:"dataNetworkType"`
-	// The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-	// * `USE_CONTROL_PROXY` (Default, the same with control plane)
-	// * `CUSTOM` (Custom configuration items for the HTTP protocol).
+	// (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+	// - `USE_CONTROL_PROXY` (Default, the same with control plane)
+	// - `CUSTOM` (Custom configuration items for the HTTP protocol).
 	DataProxySetting string `pulumi:"dataProxySetting"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	EcsBackupClientId string `pulumi:"ecsBackupClientId"`
-	// The hostname of ECS instance.
+	// (String) The hostname of ECS instance.
 	Hostname string `pulumi:"hostname"`
-	// The ID of the Ecs Backup Client.
+	// (String) The ID of the Ecs Backup Client.
 	Id string `pulumi:"id"`
-	// The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+	// (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of ECS instance.
+	// (String) The name of ECS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The last heartbeat time of client. Unix Time Seconds.
+	// (String) The last heartbeat time of client. Unix Time Seconds.
 	LastHeartBeatTime string `pulumi:"lastHeartBeatTime"`
-	// The latest version of client.
+	// (String) The latest version of client.
 	MaxClientVersion string `pulumi:"maxClientVersion"`
-	// The number of CPU cores used by a single backup task, 0 means no restrictions.
+	// (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
 	MaxCpuCore string `pulumi:"maxCpuCore"`
-	// The number of concurrent jobs for a single backup task, 0 means no restrictions.
+	// (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
 	MaxWorker string `pulumi:"maxWorker"`
-	// The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
+	// (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
 	OsType string `pulumi:"osType"`
-	// Intranet IP address of the instance, only available for ECS file backup client.
+	// (String) Intranet IP address of the instance, only available for ECS file backup client.
 	PrivateIpv4 string `pulumi:"privateIpv4"`
-	// Custom data plane proxy server host address.
+	// (String) Custom data plane proxy server host address.
 	ProxyHost string `pulumi:"proxyHost"`
-	// The password of custom data plane proxy server.
+	// (String) The password of custom data plane proxy server.
 	ProxyPassword string `pulumi:"proxyPassword"`
-	// Custom data plane proxy server host port.
+	// (String) Custom data plane proxy server host port.
 	ProxyPort string `pulumi:"proxyPort"`
-	// The username of custom data plane proxy server.
+	// (String) The username of custom data plane proxy server.
 	ProxyUser string `pulumi:"proxyUser"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
 	Status string `pulumi:"status"`
-	// The update time of client. Unix Time Seconds.
+	// (String) The update time of client. Unix Time Seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
+	// (Bool) Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 	UseHttps bool `pulumi:"useHttps"`
-	// The ID of Zone.
+	// (String) The ID of Zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -2415,59 +2466,59 @@ type GetEcsBackupClientsClientInput interface {
 }
 
 type GetEcsBackupClientsClientArgs struct {
-	// The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+	// (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
 	ArchType pulumi.StringInput `pulumi:"archType"`
-	// Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+	// (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
 	BackupStatus pulumi.StringInput `pulumi:"backupStatus"`
-	// The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+	// (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
 	ClientType pulumi.StringInput `pulumi:"clientType"`
-	// The version of client.
+	// (String) The version of client.
 	ClientVersion pulumi.StringInput `pulumi:"clientVersion"`
-	// The creation time of client. Unix time in seconds.
+	// (String) The creation time of client. Unix time in seconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+	// (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
 	DataNetworkType pulumi.StringInput `pulumi:"dataNetworkType"`
-	// The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-	// * `USE_CONTROL_PROXY` (Default, the same with control plane)
-	// * `CUSTOM` (Custom configuration items for the HTTP protocol).
+	// (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+	// - `USE_CONTROL_PROXY` (Default, the same with control plane)
+	// - `CUSTOM` (Custom configuration items for the HTTP protocol).
 	DataProxySetting pulumi.StringInput `pulumi:"dataProxySetting"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	EcsBackupClientId pulumi.StringInput `pulumi:"ecsBackupClientId"`
-	// The hostname of ECS instance.
+	// (String) The hostname of ECS instance.
 	Hostname pulumi.StringInput `pulumi:"hostname"`
-	// The ID of the Ecs Backup Client.
+	// (String) The ID of the Ecs Backup Client.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+	// (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of ECS instance.
+	// (String) The name of ECS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The last heartbeat time of client. Unix Time Seconds.
+	// (String) The last heartbeat time of client. Unix Time Seconds.
 	LastHeartBeatTime pulumi.StringInput `pulumi:"lastHeartBeatTime"`
-	// The latest version of client.
+	// (String) The latest version of client.
 	MaxClientVersion pulumi.StringInput `pulumi:"maxClientVersion"`
-	// The number of CPU cores used by a single backup task, 0 means no restrictions.
+	// (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
 	MaxCpuCore pulumi.StringInput `pulumi:"maxCpuCore"`
-	// The number of concurrent jobs for a single backup task, 0 means no restrictions.
+	// (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
 	MaxWorker pulumi.StringInput `pulumi:"maxWorker"`
-	// The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
+	// (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
 	OsType pulumi.StringInput `pulumi:"osType"`
-	// Intranet IP address of the instance, only available for ECS file backup client.
+	// (String) Intranet IP address of the instance, only available for ECS file backup client.
 	PrivateIpv4 pulumi.StringInput `pulumi:"privateIpv4"`
-	// Custom data plane proxy server host address.
+	// (String) Custom data plane proxy server host address.
 	ProxyHost pulumi.StringInput `pulumi:"proxyHost"`
-	// The password of custom data plane proxy server.
+	// (String) The password of custom data plane proxy server.
 	ProxyPassword pulumi.StringInput `pulumi:"proxyPassword"`
-	// Custom data plane proxy server host port.
+	// (String) Custom data plane proxy server host port.
 	ProxyPort pulumi.StringInput `pulumi:"proxyPort"`
-	// The username of custom data plane proxy server.
+	// (String) The username of custom data plane proxy server.
 	ProxyUser pulumi.StringInput `pulumi:"proxyUser"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The update time of client. Unix Time Seconds.
+	// (String) The update time of client. Unix Time Seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
+	// (Bool) Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 	UseHttps pulumi.BoolInput `pulumi:"useHttps"`
-	// The ID of Zone.
+	// (String) The ID of Zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -2522,134 +2573,134 @@ func (o GetEcsBackupClientsClientOutput) ToGetEcsBackupClientsClientOutputWithCo
 	return o
 }
 
-// The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
+// (String) The system architecture of client, only the ECS File Backup Client is available. Valid values: `AMD64` , `386`.
 func (o GetEcsBackupClientsClientOutput) ArchType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ArchType }).(pulumi.StringOutput)
 }
 
-// Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
+// (String) Client protected status. Valid values: `UNPROTECTED`, `PROTECTED`.
 func (o GetEcsBackupClientsClientOutput) BackupStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.BackupStatus }).(pulumi.StringOutput)
 }
 
-// The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
+// (String) The type of client. Valid values: `ECS_CLIENT` (ECS File Backup Client).
 func (o GetEcsBackupClientsClientOutput) ClientType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ClientType }).(pulumi.StringOutput)
 }
 
-// The version of client.
+// (String) The version of client.
 func (o GetEcsBackupClientsClientOutput) ClientVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ClientVersion }).(pulumi.StringOutput)
 }
 
-// The creation time of client. Unix time in seconds.
+// (String) The creation time of client. Unix time in seconds.
 func (o GetEcsBackupClientsClientOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
+// (String) The data plane access point type. Valid Values: `PUBLIC`, `VPC`, `CLASSIC`.
 func (o GetEcsBackupClientsClientOutput) DataNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.DataNetworkType }).(pulumi.StringOutput)
 }
 
-// The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
-// * `USE_CONTROL_PROXY` (Default, the same with control plane)
-// * `CUSTOM` (Custom configuration items for the HTTP protocol).
+// (String) The data plane proxy settings. Valid Values: `DISABLE`, `USE_CONTROL_PROXY`, `CUSTOM`.
+// - `USE_CONTROL_PROXY` (Default, the same with control plane)
+// - `CUSTOM` (Custom configuration items for the HTTP protocol).
 func (o GetEcsBackupClientsClientOutput) DataProxySetting() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.DataProxySetting }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetEcsBackupClientsClientOutput) EcsBackupClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.EcsBackupClientId }).(pulumi.StringOutput)
 }
 
-// The hostname of ECS instance.
+// (String) The hostname of ECS instance.
 func (o GetEcsBackupClientsClientOutput) Hostname() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.Hostname }).(pulumi.StringOutput)
 }
 
-// The ID of the Ecs Backup Client.
+// (String) The ID of the Ecs Backup Client.
 func (o GetEcsBackupClientsClientOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
+// (String) The ID of ECS instance. When the client type is ECS file backup client, it indicates the ID of ECS instance. When the client type is a local file backup client, it is a hardware fingerprint generated based on system information.
 func (o GetEcsBackupClientsClientOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of ECS instance.
+// (String) The name of ECS instance.
 func (o GetEcsBackupClientsClientOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The last heartbeat time of client. Unix Time Seconds.
+// (String) The last heartbeat time of client. Unix Time Seconds.
 func (o GetEcsBackupClientsClientOutput) LastHeartBeatTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.LastHeartBeatTime }).(pulumi.StringOutput)
 }
 
-// The latest version of client.
+// (String) The latest version of client.
 func (o GetEcsBackupClientsClientOutput) MaxClientVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.MaxClientVersion }).(pulumi.StringOutput)
 }
 
-// The number of CPU cores used by a single backup task, 0 means no restrictions.
+// (String) The number of CPU cores used by a single backup task, 0 means no restrictions.
 func (o GetEcsBackupClientsClientOutput) MaxCpuCore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.MaxCpuCore }).(pulumi.StringOutput)
 }
 
-// The number of concurrent jobs for a single backup task, 0 means no restrictions.
+// (String) The number of concurrent jobs for a single backup task, 0 means no restrictions.
 func (o GetEcsBackupClientsClientOutput) MaxWorker() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.MaxWorker }).(pulumi.StringOutput)
 }
 
-// The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
+// (String) The operating system type of client, only the ECS File Backup Client is available. Valid values: `windows`, `linux`.
 func (o GetEcsBackupClientsClientOutput) OsType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.OsType }).(pulumi.StringOutput)
 }
 
-// Intranet IP address of the instance, only available for ECS file backup client.
+// (String) Intranet IP address of the instance, only available for ECS file backup client.
 func (o GetEcsBackupClientsClientOutput) PrivateIpv4() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.PrivateIpv4 }).(pulumi.StringOutput)
 }
 
-// Custom data plane proxy server host address.
+// (String) Custom data plane proxy server host address.
 func (o GetEcsBackupClientsClientOutput) ProxyHost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ProxyHost }).(pulumi.StringOutput)
 }
 
-// The password of custom data plane proxy server.
+// (String) The password of custom data plane proxy server.
 func (o GetEcsBackupClientsClientOutput) ProxyPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ProxyPassword }).(pulumi.StringOutput)
 }
 
-// Custom data plane proxy server host port.
+// (String) Custom data plane proxy server host port.
 func (o GetEcsBackupClientsClientOutput) ProxyPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ProxyPort }).(pulumi.StringOutput)
 }
 
-// The username of custom data plane proxy server.
+// (String) The username of custom data plane proxy server.
 func (o GetEcsBackupClientsClientOutput) ProxyUser() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ProxyUser }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `REGISTERED`, `STOPPED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `UNKNOWN`, `UPGRADE_FAILED`, `UPGRADING`.
 func (o GetEcsBackupClientsClientOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update time of client. Unix Time Seconds.
+// (String) The update time of client. Unix Time Seconds.
 func (o GetEcsBackupClientsClientOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
+// (Bool) Indicates whether to use the HTTPS protocol. Valid values: `true`, `false`.
 func (o GetEcsBackupClientsClientOutput) UseHttps() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) bool { return v.UseHttps }).(pulumi.BoolOutput)
 }
 
-// The ID of Zone.
+// (String) The ID of Zone.
 func (o GetEcsBackupClientsClientOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupClientsClient) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -2675,42 +2726,44 @@ func (o GetEcsBackupClientsClientArrayOutput) Index(i pulumi.IntInput) GetEcsBac
 }
 
 type GetEcsBackupPlansPlan struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// (String) Backup type. Valid values: `COMPLETE`.
 	BackupType string `pulumi:"backupType"`
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreateTime string `pulumi:"createTime"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime string `pulumi:"createdTime"`
-	Detail      string `pulumi:"detail"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (String) The detail of the backup plan.
+	Detail string `pulumi:"detail"`
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled bool `pulumi:"disabled"`
-	// The ID of ecs backup plan.
+	// (String) The ID of ecs backup plan.
 	EcsBackupPlanId string `pulumi:"ecsBackupPlanId"`
-	// The name of the backup plan.
+	// (String) The name of the backup plan.
 	EcsBackupPlanName string `pulumi:"ecsBackupPlanName"`
-	// Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
+	// (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
 	Exclude string `pulumi:"exclude"`
-	// The ID of ecs backup plan.
+	// (String) The ID of ecs backup plan.
 	Id string `pulumi:"id"`
-	// Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
+	// (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
 	Include string `pulumi:"include"`
-	// The ID of ECS instance.
+	// The ECS instance ID of the EcsBackupPlan used.
 	InstanceId string `pulumi:"instanceId"`
-	// Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+	// (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
 	Options string `pulumi:"options"`
-	// Backup path. e.g. `["/home", "/var"]`
+	// (List) Backup path. e.g. `["/home", "/var"]`
 	Paths []string `pulumi:"paths"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention string `pulumi:"retention"`
-	// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule string `pulumi:"schedule"`
-	// The type of backup source.
+	// (String) The type of backup source.
 	SourceType string `pulumi:"sourceType"`
-	// Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+	// (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 	SpeedLimit string `pulumi:"speedLimit"`
-	// The update time of the backup plan. UNIX time in seconds.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of Backup vault.
+	// The Vault ID of the EcsBackupPlan used.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -2726,42 +2779,44 @@ type GetEcsBackupPlansPlanInput interface {
 }
 
 type GetEcsBackupPlansPlanArgs struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// (String) Backup type. Valid values: `COMPLETE`.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	Detail      pulumi.StringInput `pulumi:"detail"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (String) The detail of the backup plan.
+	Detail pulumi.StringInput `pulumi:"detail"`
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// The ID of ecs backup plan.
+	// (String) The ID of ecs backup plan.
 	EcsBackupPlanId pulumi.StringInput `pulumi:"ecsBackupPlanId"`
-	// The name of the backup plan.
+	// (String) The name of the backup plan.
 	EcsBackupPlanName pulumi.StringInput `pulumi:"ecsBackupPlanName"`
-	// Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
+	// (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
 	Exclude pulumi.StringInput `pulumi:"exclude"`
-	// The ID of ecs backup plan.
+	// (String) The ID of ecs backup plan.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
+	// (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
 	Include pulumi.StringInput `pulumi:"include"`
-	// The ID of ECS instance.
+	// The ECS instance ID of the EcsBackupPlan used.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+	// (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
 	Options pulumi.StringInput `pulumi:"options"`
-	// Backup path. e.g. `["/home", "/var"]`
+	// (List) Backup path. e.g. `["/home", "/var"]`
 	Paths pulumi.StringArrayInput `pulumi:"paths"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule pulumi.StringInput `pulumi:"schedule"`
-	// The type of backup source.
+	// (String) The type of backup source.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+	// (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 	SpeedLimit pulumi.StringInput `pulumi:"speedLimit"`
-	// The update time of the backup plan. UNIX time in seconds.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of Backup vault.
+	// The Vault ID of the EcsBackupPlan used.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -2816,96 +2871,98 @@ func (o GetEcsBackupPlansPlanOutput) ToGetEcsBackupPlansPlanOutputWithContext(ct
 	return o
 }
 
-// Backup type. Valid values: `COMPLETE`.
+// (String) Backup type. Valid values: `COMPLETE`.
 func (o GetEcsBackupPlansPlanOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
+// (String) The creation time of the backup plan. UNIX time in seconds.
 func (o GetEcsBackupPlansPlanOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The creation time of the backup plan. UNIX time in seconds.
+// (String) The creation time of the backup plan. UNIX time in seconds.
 func (o GetEcsBackupPlansPlanOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
+// (String) The detail of the backup plan.
 func (o GetEcsBackupPlansPlanOutput) Detail() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.Detail }).(pulumi.StringOutput)
 }
 
-// Whether to be suspended. Valid values: `true`, `false`.
+// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 func (o GetEcsBackupPlansPlanOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// The ID of ecs backup plan.
+// (String) The ID of ecs backup plan.
 func (o GetEcsBackupPlansPlanOutput) EcsBackupPlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.EcsBackupPlanId }).(pulumi.StringOutput)
 }
 
-// The name of the backup plan.
+// (String) The name of the backup plan.
 func (o GetEcsBackupPlansPlanOutput) EcsBackupPlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.EcsBackupPlanName }).(pulumi.StringOutput)
 }
 
-// Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
+// (String) Exclude path. String of Json list. Up to 255 characters. e.g. `"[\"/home/work\"]"`
 func (o GetEcsBackupPlansPlanOutput) Exclude() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.Exclude }).(pulumi.StringOutput)
 }
 
-// The ID of ecs backup plan.
+// (String) The ID of ecs backup plan.
 func (o GetEcsBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
+// (String) Include path. String of Json list. Up to 255 characters. e.g. `"[\"/var\"]"`
 func (o GetEcsBackupPlansPlanOutput) Include() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.Include }).(pulumi.StringOutput)
 }
 
-// The ID of ECS instance.
+// The ECS instance ID of the EcsBackupPlan used.
 func (o GetEcsBackupPlansPlanOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
+// (String) Windows operating system with application consistency using VSS. eg: {`UseVSS`:false}.
 func (o GetEcsBackupPlansPlanOutput) Options() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.Options }).(pulumi.StringOutput)
 }
 
-// Backup path. e.g. `["/home", "/var"]`
+// (List) Backup path. e.g. `["/home", "/var"]`
 func (o GetEcsBackupPlansPlanOutput) Paths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) []string { return v.Paths }).(pulumi.StringArrayOutput)
 }
 
-// Backup retention days, the minimum is 1.
+// (String) Backup retention days, the minimum is 1.
 func (o GetEcsBackupPlansPlanOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-// * `startTime` Backup start time, UNIX time seconds.
+// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+// - `startTime` Backup start time, UNIX time seconds.
 func (o GetEcsBackupPlansPlanOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.Schedule }).(pulumi.StringOutput)
 }
 
-// The type of backup source.
+// (String) The type of backup source.
 func (o GetEcsBackupPlansPlanOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
+// (String) Flow control. The format is: {start}|{end}|{bandwidth}. Use `|` to separate multiple flow control configurations, multiple flow control configurations not allowed to have overlapping times.
 func (o GetEcsBackupPlansPlanOutput) SpeedLimit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.SpeedLimit }).(pulumi.StringOutput)
 }
 
-// The update time of the backup plan. UNIX time in seconds.
+// (String) The update time of the backup plan. UNIX time in seconds.
 func (o GetEcsBackupPlansPlanOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of Backup vault.
+// The Vault ID of the EcsBackupPlan used.
 func (o GetEcsBackupPlansPlanOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEcsBackupPlansPlan) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -2931,33 +2988,33 @@ func (o GetEcsBackupPlansPlanArrayOutput) Index(i pulumi.IntInput) GetEcsBackupP
 }
 
 type GetHanaBackupClientsHanaBackupClient struct {
-	// The alert settings.
+	// (String) The alert settings.
 	AlertSetting string `pulumi:"alertSetting"`
 	// The ID of the backup client.
 	ClientId string `pulumi:"clientId"`
-	// The name of the backup client.
+	// (String) The name of the backup client.
 	ClientName string `pulumi:"clientName"`
-	// The type of the backup client.
+	// (String) The type of the backup client.
 	ClientType string `pulumi:"clientType"`
-	// The version number of the backup client.
+	// (String) The version number of the backup client.
 	ClientVersion string `pulumi:"clientVersion"`
 	// The ID of the SAP HANA instance.
 	ClusterId string `pulumi:"clusterId"`
-	// The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
+	// (String) The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
 	Id string `pulumi:"id"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The maximum version number of the backup client.
+	// (String) The maximum version number of the backup client.
 	MaxVersion string `pulumi:"maxVersion"`
-	// The network type.
+	// (String) The network type.
 	NetworkType string `pulumi:"networkType"`
 	// The status of the Hana Backup Client. Valid Values: `REGISTERED`, `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `UPGRADING`, `UPGRADE_FAILED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `STOPPED`, `UNKNOWN`.
 	Status string `pulumi:"status"`
-	// The status information.
+	// (String) The status information.
 	StatusMessage string `pulumi:"statusMessage"`
-	// Indicates whether data is transmitted over HTTPS.
+	// (Bool) Indicates whether data is transmitted over HTTPS.
 	UseHttps bool `pulumi:"useHttps"`
 	// The ID of the backup vault.
 	VaultId string `pulumi:"vaultId"`
@@ -2975,33 +3032,33 @@ type GetHanaBackupClientsHanaBackupClientInput interface {
 }
 
 type GetHanaBackupClientsHanaBackupClientArgs struct {
-	// The alert settings.
+	// (String) The alert settings.
 	AlertSetting pulumi.StringInput `pulumi:"alertSetting"`
 	// The ID of the backup client.
 	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The name of the backup client.
+	// (String) The name of the backup client.
 	ClientName pulumi.StringInput `pulumi:"clientName"`
-	// The type of the backup client.
+	// (String) The type of the backup client.
 	ClientType pulumi.StringInput `pulumi:"clientType"`
-	// The version number of the backup client.
+	// (String) The version number of the backup client.
 	ClientVersion pulumi.StringInput `pulumi:"clientVersion"`
 	// The ID of the SAP HANA instance.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
+	// (String) The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the ECS instance.
+	// (String) The name of the ECS instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The maximum version number of the backup client.
+	// (String) The maximum version number of the backup client.
 	MaxVersion pulumi.StringInput `pulumi:"maxVersion"`
-	// The network type.
+	// (String) The network type.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// The status of the Hana Backup Client. Valid Values: `REGISTERED`, `ACTIVATED`, `DEACTIVATED`, `INSTALLING`, `INSTALL_FAILED`, `NOT_INSTALLED`, `UPGRADING`, `UPGRADE_FAILED`, `UNINSTALLING`, `UNINSTALL_FAILED`, `STOPPED`, `UNKNOWN`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The status information.
+	// (String) The status information.
 	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
-	// Indicates whether data is transmitted over HTTPS.
+	// (Bool) Indicates whether data is transmitted over HTTPS.
 	UseHttps pulumi.BoolInput `pulumi:"useHttps"`
 	// The ID of the backup vault.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
@@ -3058,7 +3115,7 @@ func (o GetHanaBackupClientsHanaBackupClientOutput) ToGetHanaBackupClientsHanaBa
 	return o
 }
 
-// The alert settings.
+// (String) The alert settings.
 func (o GetHanaBackupClientsHanaBackupClientOutput) AlertSetting() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.AlertSetting }).(pulumi.StringOutput)
 }
@@ -3068,17 +3125,17 @@ func (o GetHanaBackupClientsHanaBackupClientOutput) ClientId() pulumi.StringOutp
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.ClientId }).(pulumi.StringOutput)
 }
 
-// The name of the backup client.
+// (String) The name of the backup client.
 func (o GetHanaBackupClientsHanaBackupClientOutput) ClientName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.ClientName }).(pulumi.StringOutput)
 }
 
-// The type of the backup client.
+// (String) The type of the backup client.
 func (o GetHanaBackupClientsHanaBackupClientOutput) ClientType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.ClientType }).(pulumi.StringOutput)
 }
 
-// The version number of the backup client.
+// (String) The version number of the backup client.
 func (o GetHanaBackupClientsHanaBackupClientOutput) ClientVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.ClientVersion }).(pulumi.StringOutput)
 }
@@ -3088,27 +3145,27 @@ func (o GetHanaBackupClientsHanaBackupClientOutput) ClusterId() pulumi.StringOut
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
+// (String) The id of the Hana Backup Client. It formats as `<vault_id>:<client_id>`.
 func (o GetHanaBackupClientsHanaBackupClientOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetHanaBackupClientsHanaBackupClientOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the ECS instance.
+// (String) The name of the ECS instance.
 func (o GetHanaBackupClientsHanaBackupClientOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The maximum version number of the backup client.
+// (String) The maximum version number of the backup client.
 func (o GetHanaBackupClientsHanaBackupClientOutput) MaxVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.MaxVersion }).(pulumi.StringOutput)
 }
 
-// The network type.
+// (String) The network type.
 func (o GetHanaBackupClientsHanaBackupClientOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.NetworkType }).(pulumi.StringOutput)
 }
@@ -3118,12 +3175,12 @@ func (o GetHanaBackupClientsHanaBackupClientOutput) Status() pulumi.StringOutput
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The status information.
+// (String) The status information.
 func (o GetHanaBackupClientsHanaBackupClientOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// Indicates whether data is transmitted over HTTPS.
+// (Bool) Indicates whether data is transmitted over HTTPS.
 func (o GetHanaBackupClientsHanaBackupClientOutput) UseHttps() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHanaBackupClientsHanaBackupClient) bool { return v.UseHttps }).(pulumi.BoolOutput)
 }
@@ -3154,26 +3211,27 @@ func (o GetHanaBackupClientsHanaBackupClientArrayOutput) Index(i pulumi.IntInput
 }
 
 type GetHanaBackupPlansPlan struct {
-	// The backup prefix.
+	// (String) The backup prefix.
 	BackupPrefix string `pulumi:"backupPrefix"`
-	// The backup type.
+	// (String) The backup type.
 	BackupType string `pulumi:"backupType"`
 	// The ID of the SAP HANA instance.
 	ClusterId string `pulumi:"clusterId"`
 	// The name of the database.
 	DatabaseName string `pulumi:"databaseName"`
-	// The ID of the resource.
-	Id        string `pulumi:"id"`
+	// (String) The ID of the resource.
+	Id string `pulumi:"id"`
+	// (String) The total number of pages.
 	PageTotal string `pulumi:"pageTotal"`
-	// The ID of the backup plan.
+	// (String) The ID of the backup plan.
 	PlanId string `pulumi:"planId"`
-	// The name of the backup plan.
+	// (String) The name of the backup plan.
 	PlanName string `pulumi:"planName"`
-	// The backup policy.
+	// (String) The backup policy.
 	Schedule string `pulumi:"schedule"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
-	// The ID of the backup vault.
+	// The id of the vault.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -3189,26 +3247,27 @@ type GetHanaBackupPlansPlanInput interface {
 }
 
 type GetHanaBackupPlansPlanArgs struct {
-	// The backup prefix.
+	// (String) The backup prefix.
 	BackupPrefix pulumi.StringInput `pulumi:"backupPrefix"`
-	// The backup type.
+	// (String) The backup type.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
 	// The ID of the SAP HANA instance.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
 	// The name of the database.
 	DatabaseName pulumi.StringInput `pulumi:"databaseName"`
-	// The ID of the resource.
-	Id        pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the resource.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The total number of pages.
 	PageTotal pulumi.StringInput `pulumi:"pageTotal"`
-	// The ID of the backup plan.
+	// (String) The ID of the backup plan.
 	PlanId pulumi.StringInput `pulumi:"planId"`
-	// The name of the backup plan.
+	// (String) The name of the backup plan.
 	PlanName pulumi.StringInput `pulumi:"planName"`
-	// The backup policy.
+	// (String) The backup policy.
 	Schedule pulumi.StringInput `pulumi:"schedule"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the backup vault.
+	// The id of the vault.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -3263,12 +3322,12 @@ func (o GetHanaBackupPlansPlanOutput) ToGetHanaBackupPlansPlanOutputWithContext(
 	return o
 }
 
-// The backup prefix.
+// (String) The backup prefix.
 func (o GetHanaBackupPlansPlanOutput) BackupPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.BackupPrefix }).(pulumi.StringOutput)
 }
 
-// The backup type.
+// (String) The backup type.
 func (o GetHanaBackupPlansPlanOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.BackupType }).(pulumi.StringOutput)
 }
@@ -3283,36 +3342,37 @@ func (o GetHanaBackupPlansPlanOutput) DatabaseName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.DatabaseName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetHanaBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) The total number of pages.
 func (o GetHanaBackupPlansPlanOutput) PageTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.PageTotal }).(pulumi.StringOutput)
 }
 
-// The ID of the backup plan.
+// (String) The ID of the backup plan.
 func (o GetHanaBackupPlansPlanOutput) PlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.PlanId }).(pulumi.StringOutput)
 }
 
-// The name of the backup plan.
+// (String) The name of the backup plan.
 func (o GetHanaBackupPlansPlanOutput) PlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.PlanName }).(pulumi.StringOutput)
 }
 
-// The backup policy.
+// (String) The backup policy.
 func (o GetHanaBackupPlansPlanOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.Schedule }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetHanaBackupPlansPlanOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the backup vault.
+// The id of the vault.
 func (o GetHanaBackupPlansPlanOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaBackupPlansPlan) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -3338,31 +3398,35 @@ func (o GetHanaBackupPlansPlanArrayOutput) Index(i pulumi.IntInput) GetHanaBacku
 }
 
 type GetHanaInstancesInstance struct {
-	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+	// (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
 	AlertSetting string `pulumi:"alertSetting"`
-	// The ID of the SAP HANA instance.
+	// (String) The ID of the SAP HANA instance.
 	HanaInstanceId string `pulumi:"hanaInstanceId"`
-	// The name of the SAP HANA instance.
+	// (String) The name of the SAP HANA instance.
 	HanaName string `pulumi:"hanaName"`
-	// The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+	// (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
 	Host string `pulumi:"host"`
-	// The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
+	// (String) The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
 	Id string `pulumi:"id"`
-	// The instance number of the SAP HANA system.
+	// (Int) The instance number of the SAP HANA system.
 	InstanceNumber int `pulumi:"instanceNumber"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The status of the SAP HANA instance.
+	// The status of the SAP HANA instance. Valid values:
+	// - `INITIALIZING`: The instance is being initialized.
+	// - `INITIALIZED`: The instance is registered.
+	// - `INVALID_HANA_NODE`: The instance is invalid.
+	// - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
 	Status string `pulumi:"status"`
-	// The status information.
+	// (String) The status information.
 	StatusMessage string `pulumi:"statusMessage"`
-	// Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+	// (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
 	UseSsl bool `pulumi:"useSsl"`
-	// The username of the SYSTEMDB database.
+	// (String) The username of the SYSTEMDB database.
 	UserName string `pulumi:"userName"`
-	// Indicates whether the SSL certificate of the SAP HANA instance is verified.
+	// (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
 	ValidateCertificate bool `pulumi:"validateCertificate"`
-	// The ID of the backup vault.
+	// The id of the vault.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -3378,31 +3442,35 @@ type GetHanaInstancesInstanceInput interface {
 }
 
 type GetHanaInstancesInstanceArgs struct {
-	// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+	// (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
 	AlertSetting pulumi.StringInput `pulumi:"alertSetting"`
-	// The ID of the SAP HANA instance.
+	// (String) The ID of the SAP HANA instance.
 	HanaInstanceId pulumi.StringInput `pulumi:"hanaInstanceId"`
-	// The name of the SAP HANA instance.
+	// (String) The name of the SAP HANA instance.
 	HanaName pulumi.StringInput `pulumi:"hanaName"`
-	// The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+	// (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
 	Host pulumi.StringInput `pulumi:"host"`
-	// The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
+	// (String) The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The instance number of the SAP HANA system.
+	// (Int) The instance number of the SAP HANA system.
 	InstanceNumber pulumi.IntInput `pulumi:"instanceNumber"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The status of the SAP HANA instance.
+	// The status of the SAP HANA instance. Valid values:
+	// - `INITIALIZING`: The instance is being initialized.
+	// - `INITIALIZED`: The instance is registered.
+	// - `INVALID_HANA_NODE`: The instance is invalid.
+	// - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The status information.
+	// (String) The status information.
 	StatusMessage pulumi.StringInput `pulumi:"statusMessage"`
-	// Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+	// (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
 	UseSsl pulumi.BoolInput `pulumi:"useSsl"`
-	// The username of the SYSTEMDB database.
+	// (String) The username of the SYSTEMDB database.
 	UserName pulumi.StringInput `pulumi:"userName"`
-	// Indicates whether the SSL certificate of the SAP HANA instance is verified.
+	// (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
 	ValidateCertificate pulumi.BoolInput `pulumi:"validateCertificate"`
-	// The ID of the backup vault.
+	// The id of the vault.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -3457,67 +3525,71 @@ func (o GetHanaInstancesInstanceOutput) ToGetHanaInstancesInstanceOutputWithCont
 	return o
 }
 
-// The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+// (String) The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
 func (o GetHanaInstancesInstanceOutput) AlertSetting() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.AlertSetting }).(pulumi.StringOutput)
 }
 
-// The ID of the SAP HANA instance.
+// (String) The ID of the SAP HANA instance.
 func (o GetHanaInstancesInstanceOutput) HanaInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.HanaInstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the SAP HANA instance.
+// (String) The name of the SAP HANA instance.
 func (o GetHanaInstancesInstanceOutput) HanaName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.HanaName }).(pulumi.StringOutput)
 }
 
-// The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
+// (String) The private or internal IP address of the host where the primary node of the SAP HANA instance resides.
 func (o GetHanaInstancesInstanceOutput) Host() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.Host }).(pulumi.StringOutput)
 }
 
-// The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
+// (String) The ID of the Hana Instance. The value formats as `<vault_id>:<hana_instance_id>`.
 func (o GetHanaInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The instance number of the SAP HANA system.
+// (Int) The instance number of the SAP HANA system.
 func (o GetHanaInstancesInstanceOutput) InstanceNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) int { return v.InstanceNumber }).(pulumi.IntOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetHanaInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the SAP HANA instance.
+// The status of the SAP HANA instance. Valid values:
+// - `INITIALIZING`: The instance is being initialized.
+// - `INITIALIZED`: The instance is registered.
+// - `INVALID_HANA_NODE`: The instance is invalid.
+// - `INITIALIZE_FAILED`: The client fails to be installed on the instance.
 func (o GetHanaInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The status information.
+// (String) The status information.
 func (o GetHanaInstancesInstanceOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.StatusMessage }).(pulumi.StringOutput)
 }
 
-// Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
+// (Bool) Indicates whether the SAP HANA instance is connected over Secure Sockets Layer (SSL).
 func (o GetHanaInstancesInstanceOutput) UseSsl() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) bool { return v.UseSsl }).(pulumi.BoolOutput)
 }
 
-// The username of the SYSTEMDB database.
+// (String) The username of the SYSTEMDB database.
 func (o GetHanaInstancesInstanceOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.UserName }).(pulumi.StringOutput)
 }
 
-// Indicates whether the SSL certificate of the SAP HANA instance is verified.
+// (Bool) Indicates whether the SSL certificate of the SAP HANA instance is verified.
 func (o GetHanaInstancesInstanceOutput) ValidateCertificate() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) bool { return v.ValidateCertificate }).(pulumi.BoolOutput)
 }
 
-// The ID of the backup vault.
+// The id of the vault.
 func (o GetHanaInstancesInstanceOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHanaInstancesInstance) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -3543,34 +3615,34 @@ func (o GetHanaInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetHanaIns
 }
 
 type GetNasBackupPlansPlan struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// (String) Backup type. Valid values: `COMPLETE`.
 	BackupType string `pulumi:"backupType"`
-	// File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
+	// (String) File System Creation Time.
 	CreateTime string `pulumi:"createTime"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime string `pulumi:"createdTime"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled bool `pulumi:"disabled"`
-	// The File System ID of Nas.
+	// The Nas fileSystem instance ID of the EcsBackupPlan used.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The ID of Nas backup plan.
+	// (String) The ID of Nas backup plan.
 	Id string `pulumi:"id"`
-	// The ID of Nas backup plan.
+	// (String) The ID of Nas backup plan.
 	NasBackupPlanId string `pulumi:"nasBackupPlanId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	NasBackupPlanName string `pulumi:"nasBackupPlanName"`
-	// Options field of Nas backup plan.
+	// (String) Options field of Nas backup plan.
 	Options string `pulumi:"options"`
-	// List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
+	// (List) List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
 	Paths []string `pulumi:"paths"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention string `pulumi:"retention"`
-	// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule string `pulumi:"schedule"`
-	// The update time of the backup plan. UNIX time in seconds.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The backup vault ID of the NasBackupPlan used.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -3586,34 +3658,34 @@ type GetNasBackupPlansPlanInput interface {
 }
 
 type GetNasBackupPlansPlanArgs struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// (String) Backup type. Valid values: `COMPLETE`.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
+	// (String) File System Creation Time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// The File System ID of Nas.
+	// The Nas fileSystem instance ID of the EcsBackupPlan used.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The ID of Nas backup plan.
+	// (String) The ID of Nas backup plan.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of Nas backup plan.
+	// (String) The ID of Nas backup plan.
 	NasBackupPlanId pulumi.StringInput `pulumi:"nasBackupPlanId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	NasBackupPlanName pulumi.StringInput `pulumi:"nasBackupPlanName"`
-	// Options field of Nas backup plan.
+	// (String) Options field of Nas backup plan.
 	Options pulumi.StringInput `pulumi:"options"`
-	// List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
+	// (List) List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
 	Paths pulumi.StringArrayInput `pulumi:"paths"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule pulumi.StringInput `pulumi:"schedule"`
-	// The update time of the backup plan. UNIX time in seconds.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The backup vault ID of the NasBackupPlan used.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -3668,73 +3740,73 @@ func (o GetNasBackupPlansPlanOutput) ToGetNasBackupPlansPlanOutputWithContext(ct
 	return o
 }
 
-// Backup type. Valid values: `COMPLETE`.
+// (String) Backup type. Valid values: `COMPLETE`.
 func (o GetNasBackupPlansPlanOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// File System Creation Time. **Note** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST`.
+// (String) File System Creation Time.
 func (o GetNasBackupPlansPlanOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The creation time of the backup plan. UNIX time in seconds.
+// (String) The creation time of the backup plan. UNIX time in seconds.
 func (o GetNasBackupPlansPlanOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// Whether to be suspended. Valid values: `true`, `false`.
+// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 func (o GetNasBackupPlansPlanOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// The File System ID of Nas.
+// The Nas fileSystem instance ID of the EcsBackupPlan used.
 func (o GetNasBackupPlansPlanOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The ID of Nas backup plan.
+// (String) The ID of Nas backup plan.
 func (o GetNasBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of Nas backup plan.
+// (String) The ID of Nas backup plan.
 func (o GetNasBackupPlansPlanOutput) NasBackupPlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.NasBackupPlanId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetNasBackupPlansPlanOutput) NasBackupPlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.NasBackupPlanName }).(pulumi.StringOutput)
 }
 
-// Options field of Nas backup plan.
+// (String) Options field of Nas backup plan.
 func (o GetNasBackupPlansPlanOutput) Options() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.Options }).(pulumi.StringOutput)
 }
 
-// List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
+// (List) List of backup path. Up to 65536 Characters. e.g.`["/home", "/var"]`
 func (o GetNasBackupPlansPlanOutput) Paths() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) []string { return v.Paths }).(pulumi.StringArrayOutput)
 }
 
-// Backup retention days, the minimum is 1.
+// (String) Backup retention days, the minimum is 1.
 func (o GetNasBackupPlansPlanOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
-// * `startTime` Backup start time, UNIX time seconds.
+// (String) Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+// - `startTime` Backup start time, UNIX time seconds.
 func (o GetNasBackupPlansPlanOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.Schedule }).(pulumi.StringOutput)
 }
 
-// The update time of the backup plan. UNIX time in seconds.
+// (String) The update time of the backup plan. UNIX time in seconds.
 func (o GetNasBackupPlansPlanOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of backup vault.
+// The backup vault ID of the NasBackupPlan used.
 func (o GetNasBackupPlansPlanOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNasBackupPlansPlan) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -3760,30 +3832,30 @@ func (o GetNasBackupPlansPlanArrayOutput) Index(i pulumi.IntInput) GetNasBackupP
 }
 
 type GetOssBackupPlansPlan struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// (String) Backup type. Valid values: `COMPLETE`.
 	BackupType string `pulumi:"backupType"`
 	// The name of OSS bucket.
 	Bucket string `pulumi:"bucket"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime string `pulumi:"createdTime"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled bool `pulumi:"disabled"`
-	// The ID of Oss backup plan.
+	// (String) The ID of Oss backup plan.
 	Id string `pulumi:"id"`
-	// The ID of Oss backup plan.
+	// (String) The ID of Oss backup plan.
 	OssBackupPlanId string `pulumi:"ossBackupPlanId"`
-	// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+	// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
 	OssBackupPlanName string `pulumi:"ossBackupPlanName"`
-	// Backup prefix.
+	// (String) Backup prefix.
 	Prefix string `pulumi:"prefix"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention string `pulumi:"retention"`
-	// Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule string `pulumi:"schedule"`
-	// The update time of the backup plan. UNIX time in seconds.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The ID of backup vault the OssBackupPlan used.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -3799,30 +3871,30 @@ type GetOssBackupPlansPlanInput interface {
 }
 
 type GetOssBackupPlansPlanArgs struct {
-	// Backup type. Valid values: `COMPLETE`.
+	// (String) Backup type. Valid values: `COMPLETE`.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
 	// The name of OSS bucket.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// The ID of Oss backup plan.
+	// (String) The ID of Oss backup plan.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of Oss backup plan.
+	// (String) The ID of Oss backup plan.
 	OssBackupPlanId pulumi.StringInput `pulumi:"ossBackupPlanId"`
-	// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+	// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
 	OssBackupPlanName pulumi.StringInput `pulumi:"ossBackupPlanName"`
-	// Backup prefix.
+	// (String) Backup prefix.
 	Prefix pulumi.StringInput `pulumi:"prefix"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule pulumi.StringInput `pulumi:"schedule"`
-	// The update time of the backup plan. UNIX time in seconds.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The ID of backup vault the OssBackupPlan used.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -3877,7 +3949,7 @@ func (o GetOssBackupPlansPlanOutput) ToGetOssBackupPlansPlanOutputWithContext(ct
 	return o
 }
 
-// Backup type. Valid values: `COMPLETE`.
+// (String) Backup type. Valid values: `COMPLETE`.
 func (o GetOssBackupPlansPlanOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.BackupType }).(pulumi.StringOutput)
 }
@@ -3887,53 +3959,53 @@ func (o GetOssBackupPlansPlanOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// The creation time of the backup plan. UNIX time in seconds.
+// (String) The creation time of the backup plan. UNIX time in seconds.
 func (o GetOssBackupPlansPlanOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// Whether to be suspended. Valid values: `true`, `false`.
+// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 func (o GetOssBackupPlansPlanOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// The ID of Oss backup plan.
+// (String) The ID of Oss backup plan.
 func (o GetOssBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of Oss backup plan.
+// (String) The ID of Oss backup plan.
 func (o GetOssBackupPlansPlanOutput) OssBackupPlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.OssBackupPlanId }).(pulumi.StringOutput)
 }
 
-// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
 func (o GetOssBackupPlansPlanOutput) OssBackupPlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.OssBackupPlanName }).(pulumi.StringOutput)
 }
 
-// Backup prefix.
+// (String) Backup prefix.
 func (o GetOssBackupPlansPlanOutput) Prefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.Prefix }).(pulumi.StringOutput)
 }
 
-// Backup retention days, the minimum is 1.
+// (String) Backup retention days, the minimum is 1.
 func (o GetOssBackupPlansPlanOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-// * `startTime` Backup start time, UNIX time seconds.
+// (String) Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+// - `startTime` Backup start time, UNIX time seconds.
 func (o GetOssBackupPlansPlanOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.Schedule }).(pulumi.StringOutput)
 }
 
-// The update time of the backup plan. UNIX time in seconds.
+// (String) The update time of the backup plan. UNIX time in seconds.
 func (o GetOssBackupPlansPlanOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of backup vault.
+// The ID of backup vault the OssBackupPlan used.
 func (o GetOssBackupPlansPlanOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOssBackupPlansPlan) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -3959,30 +4031,30 @@ func (o GetOssBackupPlansPlanArrayOutput) Index(i pulumi.IntInput) GetOssBackupP
 }
 
 type GetOtsBackupPlansPlan struct {
-	// The Backup type. Valid values: `COMPLETE`.
+	// (String) The Backup type. Valid values: `COMPLETE`.
 	BackupType string `pulumi:"backupType"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime string `pulumi:"createdTime"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled bool `pulumi:"disabled"`
-	// The ID of ots backup plan.
+	// (String) The ID of ots backup plan.
 	Id string `pulumi:"id"`
-	// The ID of ots backup plan.
+	// (String) The ID of ots backup plan.
 	OtsBackupPlanId string `pulumi:"otsBackupPlanId"`
-	// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
-	OtsBackupPlanName string                           `pulumi:"otsBackupPlanName"`
-	OtsDetails        []GetOtsBackupPlansPlanOtsDetail `pulumi:"otsDetails"`
-	// The Backup retention days, the minimum is 1.
+	// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+	OtsBackupPlanName string `pulumi:"otsBackupPlanName"`
+	// The details about the Tablestore instance.
+	OtsDetails []GetOtsBackupPlansPlanOtsDetail `pulumi:"otsDetails"`
+	// (String) The Backup retention days, the minimum is 1.
 	Retention string `pulumi:"retention"`
-	// The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule string `pulumi:"schedule"`
-	// The type of the data source.
+	// (String) The type of the data source.
 	SourceType string `pulumi:"sourceType"`
-	// The update time of the backup plan. UNIX time in seconds.
-	// *ots_detail - The details about the Tablestore instance.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The ID of backup vault the OtsBackupPlan used.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -3998,30 +4070,30 @@ type GetOtsBackupPlansPlanInput interface {
 }
 
 type GetOtsBackupPlansPlanArgs struct {
-	// The Backup type. Valid values: `COMPLETE`.
+	// (String) The Backup type. Valid values: `COMPLETE`.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// The creation time of the backup plan. UNIX time in seconds.
+	// (String) The creation time of the backup plan. UNIX time in seconds.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// Whether to be suspended. Valid values: `true`, `false`.
+	// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// The ID of ots backup plan.
+	// (String) The ID of ots backup plan.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of ots backup plan.
+	// (String) The ID of ots backup plan.
 	OtsBackupPlanId pulumi.StringInput `pulumi:"otsBackupPlanId"`
-	// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
-	OtsBackupPlanName pulumi.StringInput                       `pulumi:"otsBackupPlanName"`
-	OtsDetails        GetOtsBackupPlansPlanOtsDetailArrayInput `pulumi:"otsDetails"`
-	// The Backup retention days, the minimum is 1.
+	// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+	OtsBackupPlanName pulumi.StringInput `pulumi:"otsBackupPlanName"`
+	// The details about the Tablestore instance.
+	OtsDetails GetOtsBackupPlansPlanOtsDetailArrayInput `pulumi:"otsDetails"`
+	// (String) The Backup retention days, the minimum is 1.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-	// * `startTime` Backup start time, UNIX time seconds.
+	// (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+	// - `startTime` Backup start time, UNIX time seconds.
 	Schedule pulumi.StringInput `pulumi:"schedule"`
-	// The type of the data source.
+	// (String) The type of the data source.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// The update time of the backup plan. UNIX time in seconds.
-	// *ots_detail - The details about the Tablestore instance.
+	// (String) The update time of the backup plan. UNIX time in seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The ID of backup vault the OtsBackupPlan used.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -4076,63 +4148,63 @@ func (o GetOtsBackupPlansPlanOutput) ToGetOtsBackupPlansPlanOutputWithContext(ct
 	return o
 }
 
-// The Backup type. Valid values: `COMPLETE`.
+// (String) The Backup type. Valid values: `COMPLETE`.
 func (o GetOtsBackupPlansPlanOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// The creation time of the backup plan. UNIX time in seconds.
+// (String) The creation time of the backup plan. UNIX time in seconds.
 func (o GetOtsBackupPlansPlanOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// Whether to be suspended. Valid values: `true`, `false`.
+// (Bool) Whether to be suspended. Valid values: `true`, `false`.
 func (o GetOtsBackupPlansPlanOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// The ID of ots backup plan.
+// (String) The ID of ots backup plan.
 func (o GetOtsBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of ots backup plan.
+// (String) The ID of ots backup plan.
 func (o GetOtsBackupPlansPlanOutput) OtsBackupPlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.OtsBackupPlanId }).(pulumi.StringOutput)
 }
 
-// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
 func (o GetOtsBackupPlansPlanOutput) OtsBackupPlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.OtsBackupPlanName }).(pulumi.StringOutput)
 }
 
+// The details about the Tablestore instance.
 func (o GetOtsBackupPlansPlanOutput) OtsDetails() GetOtsBackupPlansPlanOtsDetailArrayOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) []GetOtsBackupPlansPlanOtsDetail { return v.OtsDetails }).(GetOtsBackupPlansPlanOtsDetailArrayOutput)
 }
 
-// The Backup retention days, the minimum is 1.
+// (String) The Backup retention days, the minimum is 1.
 func (o GetOtsBackupPlansPlanOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-// * `startTime` Backup start time, UNIX time seconds.
+// (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+// - `startTime` Backup start time, UNIX time seconds.
 func (o GetOtsBackupPlansPlanOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.Schedule }).(pulumi.StringOutput)
 }
 
-// The type of the data source.
+// (String) The type of the data source.
 func (o GetOtsBackupPlansPlanOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// The update time of the backup plan. UNIX time in seconds.
-// *ots_detail - The details about the Tablestore instance.
+// (String) The update time of the backup plan. UNIX time in seconds.
 func (o GetOtsBackupPlansPlanOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of backup vault.
+// The ID of backup vault the OtsBackupPlan used.
 func (o GetOtsBackupPlansPlanOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlan) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -4158,6 +4230,7 @@ func (o GetOtsBackupPlansPlanArrayOutput) Index(i pulumi.IntInput) GetOtsBackupP
 }
 
 type GetOtsBackupPlansPlanOtsDetail struct {
+	// (List) The names of the destination tables in the Tablestore instance.
 	TableNames []string `pulumi:"tableNames"`
 }
 
@@ -4173,6 +4246,7 @@ type GetOtsBackupPlansPlanOtsDetailInput interface {
 }
 
 type GetOtsBackupPlansPlanOtsDetailArgs struct {
+	// (List) The names of the destination tables in the Tablestore instance.
 	TableNames pulumi.StringArrayInput `pulumi:"tableNames"`
 }
 
@@ -4227,6 +4301,7 @@ func (o GetOtsBackupPlansPlanOtsDetailOutput) ToGetOtsBackupPlansPlanOtsDetailOu
 	return o
 }
 
+// (List) The names of the destination tables in the Tablestore instance.
 func (o GetOtsBackupPlansPlanOtsDetailOutput) TableNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetOtsBackupPlansPlanOtsDetail) []string { return v.TableNames }).(pulumi.StringArrayOutput)
 }
@@ -4252,47 +4327,47 @@ func (o GetOtsBackupPlansPlanOtsDetailArrayOutput) Index(i pulumi.IntInput) GetO
 }
 
 type GetOtsSnapshotsSnapshot struct {
-	// The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+	// (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
 	ActualBytes string `pulumi:"actualBytes"`
-	// The backup type. Valid value: `COMPLETE`, which indicates full backup.
+	// (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
 	BackupType string `pulumi:"backupType"`
-	// The total amount of data. Unit: bytes.
+	// (String) The total amount of data. Unit: bytes.
 	BytesTotal string `pulumi:"bytesTotal"`
-	// The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
 	CompleteTime string `pulumi:"completeTime"`
-	// The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
 	CreateTime string `pulumi:"createTime"`
-	// The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
 	CreatedTime string `pulumi:"createdTime"`
-	// The ID of the backup snapshot.
+	// (String) The ID of the backup snapshot.
 	Id string `pulumi:"id"`
-	// The name of the Table store instance.
+	// (String) The name of the Table store instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The ID of the backup job.
+	// (String) The ID of the backup job.
 	JobId string `pulumi:"jobId"`
-	// The hash value of the parent backup snapshot.
+	// (String) The hash value of the parent backup snapshot.
 	ParentSnapshotHash string `pulumi:"parentSnapshotHash"`
-	// The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+	// (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
 	RangeEnd string `pulumi:"rangeEnd"`
-	// The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+	// (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
 	RangeStart string `pulumi:"rangeStart"`
-	// The retention period of the backup snapshot.
+	// (String) The retention period of the backup snapshot.
 	Retention string `pulumi:"retention"`
-	// The hash value of the backup snapshot.
+	// (String) The hash value of the backup snapshot.
 	SnapshotHash string `pulumi:"snapshotHash"`
-	// The ID of the backup snapshot.
+	// (String) The ID of the backup snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
-	// The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+	// (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
 	SourceType string `pulumi:"sourceType"`
-	// The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
+	// The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
 	StartTime string `pulumi:"startTime"`
-	// The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+	// (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
 	Status string `pulumi:"status"`
-	// The name of the table in the Table store instance.
+	// (String) The name of the table in the Table store instance.
 	TableName string `pulumi:"tableName"`
-	// The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of the backup vault that stores the backup snapshot.
+	// (String) The ID of the backup vault that stores the backup snapshot.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -4308,47 +4383,47 @@ type GetOtsSnapshotsSnapshotInput interface {
 }
 
 type GetOtsSnapshotsSnapshotArgs struct {
-	// The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+	// (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
 	ActualBytes pulumi.StringInput `pulumi:"actualBytes"`
-	// The backup type. Valid value: `COMPLETE`, which indicates full backup.
+	// (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// The total amount of data. Unit: bytes.
+	// (String) The total amount of data. Unit: bytes.
 	BytesTotal pulumi.StringInput `pulumi:"bytesTotal"`
-	// The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
 	CompleteTime pulumi.StringInput `pulumi:"completeTime"`
-	// The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// The ID of the backup snapshot.
+	// (String) The ID of the backup snapshot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the Table store instance.
+	// (String) The name of the Table store instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The ID of the backup job.
+	// (String) The ID of the backup job.
 	JobId pulumi.StringInput `pulumi:"jobId"`
-	// The hash value of the parent backup snapshot.
+	// (String) The hash value of the parent backup snapshot.
 	ParentSnapshotHash pulumi.StringInput `pulumi:"parentSnapshotHash"`
-	// The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+	// (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
 	RangeEnd pulumi.StringInput `pulumi:"rangeEnd"`
-	// The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+	// (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
 	RangeStart pulumi.StringInput `pulumi:"rangeStart"`
-	// The retention period of the backup snapshot.
+	// (String) The retention period of the backup snapshot.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// The hash value of the backup snapshot.
+	// (String) The hash value of the backup snapshot.
 	SnapshotHash pulumi.StringInput `pulumi:"snapshotHash"`
-	// The ID of the backup snapshot.
+	// (String) The ID of the backup snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+	// (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
+	// The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+	// (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The name of the table in the Table store instance.
+	// (String) The name of the table in the Table store instance.
 	TableName pulumi.StringInput `pulumi:"tableName"`
-	// The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+	// (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of the backup vault that stores the backup snapshot.
+	// (String) The ID of the backup vault that stores the backup snapshot.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -4403,107 +4478,107 @@ func (o GetOtsSnapshotsSnapshotOutput) ToGetOtsSnapshotsSnapshotOutputWithContex
 	return o
 }
 
-// The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
+// (String) The actual amount of backup snapshots after duplicates are removed. Unit: bytes.
 func (o GetOtsSnapshotsSnapshotOutput) ActualBytes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.ActualBytes }).(pulumi.StringOutput)
 }
 
-// The backup type. Valid value: `COMPLETE`, which indicates full backup.
+// (String) The backup type. Valid value: `COMPLETE`, which indicates full backup.
 func (o GetOtsSnapshotsSnapshotOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// The total amount of data. Unit: bytes.
+// (String) The total amount of data. Unit: bytes.
 func (o GetOtsSnapshotsSnapshotOutput) BytesTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.BytesTotal }).(pulumi.StringOutput)
 }
 
-// The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
+// (String) The time when the backup snapshot was completed. This value is a UNIX timestamp. Unit: seconds.
 func (o GetOtsSnapshotsSnapshotOutput) CompleteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.CompleteTime }).(pulumi.StringOutput)
 }
 
-// The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
+// (String) The time when the Table store instance was created. This value is a UNIX timestamp. Unit: seconds.
 func (o GetOtsSnapshotsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
+// (String) The time when the backup snapshot was created. This value is a UNIX timestamp. Unit: seconds.
 func (o GetOtsSnapshotsSnapshotOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of the backup snapshot.
+// (String) The ID of the backup snapshot.
 func (o GetOtsSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the Table store instance.
+// (String) The name of the Table store instance.
 func (o GetOtsSnapshotsSnapshotOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The ID of the backup job.
+// (String) The ID of the backup job.
 func (o GetOtsSnapshotsSnapshotOutput) JobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.JobId }).(pulumi.StringOutput)
 }
 
-// The hash value of the parent backup snapshot.
+// (String) The hash value of the parent backup snapshot.
 func (o GetOtsSnapshotsSnapshotOutput) ParentSnapshotHash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.ParentSnapshotHash }).(pulumi.StringOutput)
 }
 
-// The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
+// (String) The time when the backup job ended. This value is a UNIX timestamp. Unit: milliseconds.
 func (o GetOtsSnapshotsSnapshotOutput) RangeEnd() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.RangeEnd }).(pulumi.StringOutput)
 }
 
-// The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
+// (String) The time when the backup job started. This value is a UNIX timestamp. Unit: milliseconds.
 func (o GetOtsSnapshotsSnapshotOutput) RangeStart() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.RangeStart }).(pulumi.StringOutput)
 }
 
-// The retention period of the backup snapshot.
+// (String) The retention period of the backup snapshot.
 func (o GetOtsSnapshotsSnapshotOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// The hash value of the backup snapshot.
+// (String) The hash value of the backup snapshot.
 func (o GetOtsSnapshotsSnapshotOutput) SnapshotHash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.SnapshotHash }).(pulumi.StringOutput)
 }
 
-// The ID of the backup snapshot.
+// (String) The ID of the backup snapshot.
 func (o GetOtsSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
+// (String) The type of the data source. Valid values: `ECS_FILE`,`PARTIAL_COMPLETE`,`FAILED`
 func (o GetOtsSnapshotsSnapshotOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// The start time of the backup snapshot. This value is a UNIX timestamp. Unit: seconds.
+// The start time of the backup. This value must be a UNIX timestamp. Unit: milliseconds.
 func (o GetOtsSnapshotsSnapshotOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
+// (String) The status of the backup job. Valid values: `COMPLETE`,`PARTIAL_COMPLETE`,`FAILED`.
 func (o GetOtsSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The name of the table in the Table store instance.
+// (String) The name of the table in the Table store instance.
 func (o GetOtsSnapshotsSnapshotOutput) TableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.TableName }).(pulumi.StringOutput)
 }
 
-// The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
+// (String) The time when the backup snapshot was updated. This value is a UNIX timestamp. Unit: seconds.
 func (o GetOtsSnapshotsSnapshotOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of the backup vault that stores the backup snapshot.
+// (String) The ID of the backup vault that stores the backup snapshot.
 func (o GetOtsSnapshotsSnapshotOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOtsSnapshotsSnapshot) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -4528,8 +4603,791 @@ func (o GetOtsSnapshotsSnapshotArrayOutput) Index(i pulumi.IntInput) GetOtsSnaps
 	}).(GetOtsSnapshotsSnapshotOutput)
 }
 
+type GetProtectedResourceSnapshotsSnapshot struct {
+	// (Int) The amount of data written, in bytes.
+	ActualBytes int `pulumi:"actualBytes"`
+	// (Int) The number of actual items.
+	ActualItems int `pulumi:"actualItems"`
+	// (String) The backup type, for example `COMPLETE`.
+	BackupType string `pulumi:"backupType"`
+	// (Int) The amount of data backed up, in bytes.
+	BytesDone int `pulumi:"bytesDone"`
+	// (Int) The total amount of data to be backed up, in bytes.
+	BytesTotal int `pulumi:"bytesTotal"`
+	// (String) The ID of the backup client or the data source.
+	ClientId string `pulumi:"clientId"`
+	// (Int) The completion time of the backup snapshot, in seconds.
+	CompleteTime int `pulumi:"completeTime"`
+	// (Int) The creation time of the backup snapshot, in seconds.
+	CreateTime int `pulumi:"createTime"`
+	// (String) The backup paths excluded from the backup job.
+	Exclude string `pulumi:"exclude"`
+	// (Int) The expiration time of the backup snapshot, in seconds.
+	ExpireTime int `pulumi:"expireTime"`
+	// (String) The backup paths included in the backup job.
+	Include string `pulumi:"include"`
+	// (String) The ID of the backup data source instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of the Tablestore instance.
+	InstanceName string `pulumi:"instanceName"`
+	// (Int) The number of items backed up.
+	ItemsDone int `pulumi:"itemsDone"`
+	// (Int) The total number of items to be backed up.
+	ItemsTotal int `pulumi:"itemsTotal"`
+	// (String) The ID of the backup job.
+	JobId string `pulumi:"jobId"`
+	// (String) The backup path.
+	Path string `pulumi:"path"`
+	// (List) The list of backup paths.
+	Paths []string `pulumi:"paths"`
+	// (String) The ID of the backup plan.
+	PlanId string `pulumi:"planId"`
+	// (Int) The size of the protected source data, in bytes.
+	ProtectedDataSize int `pulumi:"protectedDataSize"`
+	// (Int) The retention period of the backup snapshot, in days.
+	Retention int `pulumi:"retention"`
+	// (String) The hash value of the backup snapshot.
+	SnapshotHash string `pulumi:"snapshotHash"`
+	// (String) The ID of the backup snapshot.
+	SnapshotId string `pulumi:"snapshotId"`
+	// The backup source type. It must match the source type of the protected resource. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `CPFS`.
+	SourceType string `pulumi:"sourceType"`
+	// (String) The status of the backup snapshot. Valid values: `COMPLETE` (completed), `ARCHIVING` (being archived), `PARTIAL_COMPLETE` (partially completed).
+	Status string `pulumi:"status"`
+	// (String) The storage class of the backup snapshot. Valid values: `STANDARD` (standard storage), `ARCHIVE` (archive storage).
+	StorageClass string `pulumi:"storageClass"`
+	// (String) The name of the Tablestore table.
+	TableName string `pulumi:"tableName"`
+	// The ID of the backup vault used to filter the snapshots.
+	VaultId string `pulumi:"vaultId"`
+}
+
+// GetProtectedResourceSnapshotsSnapshotInput is an input type that accepts GetProtectedResourceSnapshotsSnapshotArgs and GetProtectedResourceSnapshotsSnapshotOutput values.
+// You can construct a concrete instance of `GetProtectedResourceSnapshotsSnapshotInput` via:
+//
+//	GetProtectedResourceSnapshotsSnapshotArgs{...}
+type GetProtectedResourceSnapshotsSnapshotInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourceSnapshotsSnapshotOutput() GetProtectedResourceSnapshotsSnapshotOutput
+	ToGetProtectedResourceSnapshotsSnapshotOutputWithContext(context.Context) GetProtectedResourceSnapshotsSnapshotOutput
+}
+
+type GetProtectedResourceSnapshotsSnapshotArgs struct {
+	// (Int) The amount of data written, in bytes.
+	ActualBytes pulumi.IntInput `pulumi:"actualBytes"`
+	// (Int) The number of actual items.
+	ActualItems pulumi.IntInput `pulumi:"actualItems"`
+	// (String) The backup type, for example `COMPLETE`.
+	BackupType pulumi.StringInput `pulumi:"backupType"`
+	// (Int) The amount of data backed up, in bytes.
+	BytesDone pulumi.IntInput `pulumi:"bytesDone"`
+	// (Int) The total amount of data to be backed up, in bytes.
+	BytesTotal pulumi.IntInput `pulumi:"bytesTotal"`
+	// (String) The ID of the backup client or the data source.
+	ClientId pulumi.StringInput `pulumi:"clientId"`
+	// (Int) The completion time of the backup snapshot, in seconds.
+	CompleteTime pulumi.IntInput `pulumi:"completeTime"`
+	// (Int) The creation time of the backup snapshot, in seconds.
+	CreateTime pulumi.IntInput `pulumi:"createTime"`
+	// (String) The backup paths excluded from the backup job.
+	Exclude pulumi.StringInput `pulumi:"exclude"`
+	// (Int) The expiration time of the backup snapshot, in seconds.
+	ExpireTime pulumi.IntInput `pulumi:"expireTime"`
+	// (String) The backup paths included in the backup job.
+	Include pulumi.StringInput `pulumi:"include"`
+	// (String) The ID of the backup data source instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of the Tablestore instance.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (Int) The number of items backed up.
+	ItemsDone pulumi.IntInput `pulumi:"itemsDone"`
+	// (Int) The total number of items to be backed up.
+	ItemsTotal pulumi.IntInput `pulumi:"itemsTotal"`
+	// (String) The ID of the backup job.
+	JobId pulumi.StringInput `pulumi:"jobId"`
+	// (String) The backup path.
+	Path pulumi.StringInput `pulumi:"path"`
+	// (List) The list of backup paths.
+	Paths pulumi.StringArrayInput `pulumi:"paths"`
+	// (String) The ID of the backup plan.
+	PlanId pulumi.StringInput `pulumi:"planId"`
+	// (Int) The size of the protected source data, in bytes.
+	ProtectedDataSize pulumi.IntInput `pulumi:"protectedDataSize"`
+	// (Int) The retention period of the backup snapshot, in days.
+	Retention pulumi.IntInput `pulumi:"retention"`
+	// (String) The hash value of the backup snapshot.
+	SnapshotHash pulumi.StringInput `pulumi:"snapshotHash"`
+	// (String) The ID of the backup snapshot.
+	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
+	// The backup source type. It must match the source type of the protected resource. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `CPFS`.
+	SourceType pulumi.StringInput `pulumi:"sourceType"`
+	// (String) The status of the backup snapshot. Valid values: `COMPLETE` (completed), `ARCHIVING` (being archived), `PARTIAL_COMPLETE` (partially completed).
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The storage class of the backup snapshot. Valid values: `STANDARD` (standard storage), `ARCHIVE` (archive storage).
+	StorageClass pulumi.StringInput `pulumi:"storageClass"`
+	// (String) The name of the Tablestore table.
+	TableName pulumi.StringInput `pulumi:"tableName"`
+	// The ID of the backup vault used to filter the snapshots.
+	VaultId pulumi.StringInput `pulumi:"vaultId"`
+}
+
+func (GetProtectedResourceSnapshotsSnapshotArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourceSnapshotsSnapshot)(nil)).Elem()
+}
+
+func (i GetProtectedResourceSnapshotsSnapshotArgs) ToGetProtectedResourceSnapshotsSnapshotOutput() GetProtectedResourceSnapshotsSnapshotOutput {
+	return i.ToGetProtectedResourceSnapshotsSnapshotOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourceSnapshotsSnapshotArgs) ToGetProtectedResourceSnapshotsSnapshotOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsSnapshotOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourceSnapshotsSnapshotOutput)
+}
+
+// GetProtectedResourceSnapshotsSnapshotArrayInput is an input type that accepts GetProtectedResourceSnapshotsSnapshotArray and GetProtectedResourceSnapshotsSnapshotArrayOutput values.
+// You can construct a concrete instance of `GetProtectedResourceSnapshotsSnapshotArrayInput` via:
+//
+//	GetProtectedResourceSnapshotsSnapshotArray{ GetProtectedResourceSnapshotsSnapshotArgs{...} }
+type GetProtectedResourceSnapshotsSnapshotArrayInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourceSnapshotsSnapshotArrayOutput() GetProtectedResourceSnapshotsSnapshotArrayOutput
+	ToGetProtectedResourceSnapshotsSnapshotArrayOutputWithContext(context.Context) GetProtectedResourceSnapshotsSnapshotArrayOutput
+}
+
+type GetProtectedResourceSnapshotsSnapshotArray []GetProtectedResourceSnapshotsSnapshotInput
+
+func (GetProtectedResourceSnapshotsSnapshotArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedResourceSnapshotsSnapshot)(nil)).Elem()
+}
+
+func (i GetProtectedResourceSnapshotsSnapshotArray) ToGetProtectedResourceSnapshotsSnapshotArrayOutput() GetProtectedResourceSnapshotsSnapshotArrayOutput {
+	return i.ToGetProtectedResourceSnapshotsSnapshotArrayOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourceSnapshotsSnapshotArray) ToGetProtectedResourceSnapshotsSnapshotArrayOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsSnapshotArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourceSnapshotsSnapshotArrayOutput)
+}
+
+type GetProtectedResourceSnapshotsSnapshotOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourceSnapshotsSnapshotOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourceSnapshotsSnapshot)(nil)).Elem()
+}
+
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ToGetProtectedResourceSnapshotsSnapshotOutput() GetProtectedResourceSnapshotsSnapshotOutput {
+	return o
+}
+
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ToGetProtectedResourceSnapshotsSnapshotOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsSnapshotOutput {
+	return o
+}
+
+// (Int) The amount of data written, in bytes.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ActualBytes() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.ActualBytes }).(pulumi.IntOutput)
+}
+
+// (Int) The number of actual items.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ActualItems() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.ActualItems }).(pulumi.IntOutput)
+}
+
+// (String) The backup type, for example `COMPLETE`.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) BackupType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.BackupType }).(pulumi.StringOutput)
+}
+
+// (Int) The amount of data backed up, in bytes.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) BytesDone() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.BytesDone }).(pulumi.IntOutput)
+}
+
+// (Int) The total amount of data to be backed up, in bytes.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) BytesTotal() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.BytesTotal }).(pulumi.IntOutput)
+}
+
+// (String) The ID of the backup client or the data source.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ClientId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.ClientId }).(pulumi.StringOutput)
+}
+
+// (Int) The completion time of the backup snapshot, in seconds.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) CompleteTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.CompleteTime }).(pulumi.IntOutput)
+}
+
+// (Int) The creation time of the backup snapshot, in seconds.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) CreateTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.CreateTime }).(pulumi.IntOutput)
+}
+
+// (String) The backup paths excluded from the backup job.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) Exclude() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.Exclude }).(pulumi.StringOutput)
+}
+
+// (Int) The expiration time of the backup snapshot, in seconds.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ExpireTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.ExpireTime }).(pulumi.IntOutput)
+}
+
+// (String) The backup paths included in the backup job.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) Include() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.Include }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the backup data source instance.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the Tablestore instance.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.InstanceName }).(pulumi.StringOutput)
+}
+
+// (Int) The number of items backed up.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ItemsDone() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.ItemsDone }).(pulumi.IntOutput)
+}
+
+// (Int) The total number of items to be backed up.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ItemsTotal() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.ItemsTotal }).(pulumi.IntOutput)
+}
+
+// (String) The ID of the backup job.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) JobId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.JobId }).(pulumi.StringOutput)
+}
+
+// (String) The backup path.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// (List) The list of backup paths.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) Paths() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) []string { return v.Paths }).(pulumi.StringArrayOutput)
+}
+
+// (String) The ID of the backup plan.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) PlanId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.PlanId }).(pulumi.StringOutput)
+}
+
+// (Int) The size of the protected source data, in bytes.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) ProtectedDataSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.ProtectedDataSize }).(pulumi.IntOutput)
+}
+
+// (Int) The retention period of the backup snapshot, in days.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) Retention() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) int { return v.Retention }).(pulumi.IntOutput)
+}
+
+// (String) The hash value of the backup snapshot.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) SnapshotHash() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.SnapshotHash }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the backup snapshot.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
+}
+
+// The backup source type. It must match the source type of the protected resource. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `CPFS`.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) SourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.SourceType }).(pulumi.StringOutput)
+}
+
+// (String) The status of the backup snapshot. Valid values: `COMPLETE` (completed), `ARCHIVING` (being archived), `PARTIAL_COMPLETE` (partially completed).
+func (o GetProtectedResourceSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The storage class of the backup snapshot. Valid values: `STANDARD` (standard storage), `ARCHIVE` (archive storage).
+func (o GetProtectedResourceSnapshotsSnapshotOutput) StorageClass() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.StorageClass }).(pulumi.StringOutput)
+}
+
+// (String) The name of the Tablestore table.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) TableName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.TableName }).(pulumi.StringOutput)
+}
+
+// The ID of the backup vault used to filter the snapshots.
+func (o GetProtectedResourceSnapshotsSnapshotOutput) VaultId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsSnapshot) string { return v.VaultId }).(pulumi.StringOutput)
+}
+
+type GetProtectedResourceSnapshotsSnapshotArrayOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourceSnapshotsSnapshotArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedResourceSnapshotsSnapshot)(nil)).Elem()
+}
+
+func (o GetProtectedResourceSnapshotsSnapshotArrayOutput) ToGetProtectedResourceSnapshotsSnapshotArrayOutput() GetProtectedResourceSnapshotsSnapshotArrayOutput {
+	return o
+}
+
+func (o GetProtectedResourceSnapshotsSnapshotArrayOutput) ToGetProtectedResourceSnapshotsSnapshotArrayOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsSnapshotArrayOutput {
+	return o
+}
+
+func (o GetProtectedResourceSnapshotsSnapshotArrayOutput) Index(i pulumi.IntInput) GetProtectedResourceSnapshotsSnapshotOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProtectedResourceSnapshotsSnapshot {
+		return vs[0].([]GetProtectedResourceSnapshotsSnapshot)[vs[1].(int)]
+	}).(GetProtectedResourceSnapshotsSnapshotOutput)
+}
+
+type GetProtectedResourceSnapshotsTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read *string `pulumi:"read"`
+}
+
+// GetProtectedResourceSnapshotsTimeoutsInput is an input type that accepts GetProtectedResourceSnapshotsTimeoutsArgs and GetProtectedResourceSnapshotsTimeoutsOutput values.
+// You can construct a concrete instance of `GetProtectedResourceSnapshotsTimeoutsInput` via:
+//
+//	GetProtectedResourceSnapshotsTimeoutsArgs{...}
+type GetProtectedResourceSnapshotsTimeoutsInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourceSnapshotsTimeoutsOutput() GetProtectedResourceSnapshotsTimeoutsOutput
+	ToGetProtectedResourceSnapshotsTimeoutsOutputWithContext(context.Context) GetProtectedResourceSnapshotsTimeoutsOutput
+}
+
+type GetProtectedResourceSnapshotsTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (GetProtectedResourceSnapshotsTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourceSnapshotsTimeouts)(nil)).Elem()
+}
+
+func (i GetProtectedResourceSnapshotsTimeoutsArgs) ToGetProtectedResourceSnapshotsTimeoutsOutput() GetProtectedResourceSnapshotsTimeoutsOutput {
+	return i.ToGetProtectedResourceSnapshotsTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourceSnapshotsTimeoutsArgs) ToGetProtectedResourceSnapshotsTimeoutsOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourceSnapshotsTimeoutsOutput)
+}
+
+func (i GetProtectedResourceSnapshotsTimeoutsArgs) ToGetProtectedResourceSnapshotsTimeoutsPtrOutput() GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return i.ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourceSnapshotsTimeoutsArgs) ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourceSnapshotsTimeoutsOutput).ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GetProtectedResourceSnapshotsTimeoutsPtrInput is an input type that accepts GetProtectedResourceSnapshotsTimeoutsArgs, GetProtectedResourceSnapshotsTimeoutsPtr and GetProtectedResourceSnapshotsTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GetProtectedResourceSnapshotsTimeoutsPtrInput` via:
+//
+//	        GetProtectedResourceSnapshotsTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetProtectedResourceSnapshotsTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourceSnapshotsTimeoutsPtrOutput() GetProtectedResourceSnapshotsTimeoutsPtrOutput
+	ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(context.Context) GetProtectedResourceSnapshotsTimeoutsPtrOutput
+}
+
+type getProtectedResourceSnapshotsTimeoutsPtrType GetProtectedResourceSnapshotsTimeoutsArgs
+
+func GetProtectedResourceSnapshotsTimeoutsPtr(v *GetProtectedResourceSnapshotsTimeoutsArgs) GetProtectedResourceSnapshotsTimeoutsPtrInput {
+	return (*getProtectedResourceSnapshotsTimeoutsPtrType)(v)
+}
+
+func (*getProtectedResourceSnapshotsTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetProtectedResourceSnapshotsTimeouts)(nil)).Elem()
+}
+
+func (i *getProtectedResourceSnapshotsTimeoutsPtrType) ToGetProtectedResourceSnapshotsTimeoutsPtrOutput() GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return i.ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *getProtectedResourceSnapshotsTimeoutsPtrType) ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourceSnapshotsTimeoutsPtrOutput)
+}
+
+type GetProtectedResourceSnapshotsTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourceSnapshotsTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourceSnapshotsTimeouts)(nil)).Elem()
+}
+
+func (o GetProtectedResourceSnapshotsTimeoutsOutput) ToGetProtectedResourceSnapshotsTimeoutsOutput() GetProtectedResourceSnapshotsTimeoutsOutput {
+	return o
+}
+
+func (o GetProtectedResourceSnapshotsTimeoutsOutput) ToGetProtectedResourceSnapshotsTimeoutsOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsTimeoutsOutput {
+	return o
+}
+
+func (o GetProtectedResourceSnapshotsTimeoutsOutput) ToGetProtectedResourceSnapshotsTimeoutsPtrOutput() GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return o.ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GetProtectedResourceSnapshotsTimeoutsOutput) ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetProtectedResourceSnapshotsTimeouts) *GetProtectedResourceSnapshotsTimeouts {
+		return &v
+	}).(GetProtectedResourceSnapshotsTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetProtectedResourceSnapshotsTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetProtectedResourceSnapshotsTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type GetProtectedResourceSnapshotsTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourceSnapshotsTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetProtectedResourceSnapshotsTimeouts)(nil)).Elem()
+}
+
+func (o GetProtectedResourceSnapshotsTimeoutsPtrOutput) ToGetProtectedResourceSnapshotsTimeoutsPtrOutput() GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetProtectedResourceSnapshotsTimeoutsPtrOutput) ToGetProtectedResourceSnapshotsTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourceSnapshotsTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetProtectedResourceSnapshotsTimeoutsPtrOutput) Elem() GetProtectedResourceSnapshotsTimeoutsOutput {
+	return o.ApplyT(func(v *GetProtectedResourceSnapshotsTimeouts) GetProtectedResourceSnapshotsTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GetProtectedResourceSnapshotsTimeouts
+		return ret
+	}).(GetProtectedResourceSnapshotsTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetProtectedResourceSnapshotsTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetProtectedResourceSnapshotsTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetProtectedResourcesResource struct {
+	// (Int) The number of backup plans.
+	BackupPlanCount int `pulumi:"backupPlanCount"`
+	// (String) The product capability that created the protected resource, for example `HBR` or `BASIC`.
+	CreatedByProduct string `pulumi:"createdByProduct"`
+	// (Int) The size of the protected data, in bytes.
+	ProtectedDataSize int `pulumi:"protectedDataSize"`
+	// (String) The ID of the protected resource, for example `pr-*`.
+	ProtectedResourceId string `pulumi:"protectedResourceId"`
+	// The ID of the protected resource. When `sourceType` is `CPFS`, the value is a CPFS file system ID.
+	ResourceId string `pulumi:"resourceId"`
+	// (Int) The ID of the Alibaba Cloud account to which the protected resource belongs.
+	ResourceOwnerId int `pulumi:"resourceOwnerId"`
+	// (String) The region ID of the protected resource.
+	ResourceRegionId string `pulumi:"resourceRegionId"`
+	// (Int) The number of backup snapshots.
+	SnapshotCount int `pulumi:"snapshotCount"`
+	// The backup source type used to filter the protected resources. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `CPFS`.
+	SourceType string `pulumi:"sourceType"`
+}
+
+// GetProtectedResourcesResourceInput is an input type that accepts GetProtectedResourcesResourceArgs and GetProtectedResourcesResourceOutput values.
+// You can construct a concrete instance of `GetProtectedResourcesResourceInput` via:
+//
+//	GetProtectedResourcesResourceArgs{...}
+type GetProtectedResourcesResourceInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourcesResourceOutput() GetProtectedResourcesResourceOutput
+	ToGetProtectedResourcesResourceOutputWithContext(context.Context) GetProtectedResourcesResourceOutput
+}
+
+type GetProtectedResourcesResourceArgs struct {
+	// (Int) The number of backup plans.
+	BackupPlanCount pulumi.IntInput `pulumi:"backupPlanCount"`
+	// (String) The product capability that created the protected resource, for example `HBR` or `BASIC`.
+	CreatedByProduct pulumi.StringInput `pulumi:"createdByProduct"`
+	// (Int) The size of the protected data, in bytes.
+	ProtectedDataSize pulumi.IntInput `pulumi:"protectedDataSize"`
+	// (String) The ID of the protected resource, for example `pr-*`.
+	ProtectedResourceId pulumi.StringInput `pulumi:"protectedResourceId"`
+	// The ID of the protected resource. When `sourceType` is `CPFS`, the value is a CPFS file system ID.
+	ResourceId pulumi.StringInput `pulumi:"resourceId"`
+	// (Int) The ID of the Alibaba Cloud account to which the protected resource belongs.
+	ResourceOwnerId pulumi.IntInput `pulumi:"resourceOwnerId"`
+	// (String) The region ID of the protected resource.
+	ResourceRegionId pulumi.StringInput `pulumi:"resourceRegionId"`
+	// (Int) The number of backup snapshots.
+	SnapshotCount pulumi.IntInput `pulumi:"snapshotCount"`
+	// The backup source type used to filter the protected resources. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `CPFS`.
+	SourceType pulumi.StringInput `pulumi:"sourceType"`
+}
+
+func (GetProtectedResourcesResourceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourcesResource)(nil)).Elem()
+}
+
+func (i GetProtectedResourcesResourceArgs) ToGetProtectedResourcesResourceOutput() GetProtectedResourcesResourceOutput {
+	return i.ToGetProtectedResourcesResourceOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourcesResourceArgs) ToGetProtectedResourcesResourceOutputWithContext(ctx context.Context) GetProtectedResourcesResourceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourcesResourceOutput)
+}
+
+// GetProtectedResourcesResourceArrayInput is an input type that accepts GetProtectedResourcesResourceArray and GetProtectedResourcesResourceArrayOutput values.
+// You can construct a concrete instance of `GetProtectedResourcesResourceArrayInput` via:
+//
+//	GetProtectedResourcesResourceArray{ GetProtectedResourcesResourceArgs{...} }
+type GetProtectedResourcesResourceArrayInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourcesResourceArrayOutput() GetProtectedResourcesResourceArrayOutput
+	ToGetProtectedResourcesResourceArrayOutputWithContext(context.Context) GetProtectedResourcesResourceArrayOutput
+}
+
+type GetProtectedResourcesResourceArray []GetProtectedResourcesResourceInput
+
+func (GetProtectedResourcesResourceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedResourcesResource)(nil)).Elem()
+}
+
+func (i GetProtectedResourcesResourceArray) ToGetProtectedResourcesResourceArrayOutput() GetProtectedResourcesResourceArrayOutput {
+	return i.ToGetProtectedResourcesResourceArrayOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourcesResourceArray) ToGetProtectedResourcesResourceArrayOutputWithContext(ctx context.Context) GetProtectedResourcesResourceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourcesResourceArrayOutput)
+}
+
+type GetProtectedResourcesResourceOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourcesResourceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourcesResource)(nil)).Elem()
+}
+
+func (o GetProtectedResourcesResourceOutput) ToGetProtectedResourcesResourceOutput() GetProtectedResourcesResourceOutput {
+	return o
+}
+
+func (o GetProtectedResourcesResourceOutput) ToGetProtectedResourcesResourceOutputWithContext(ctx context.Context) GetProtectedResourcesResourceOutput {
+	return o
+}
+
+// (Int) The number of backup plans.
+func (o GetProtectedResourcesResourceOutput) BackupPlanCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) int { return v.BackupPlanCount }).(pulumi.IntOutput)
+}
+
+// (String) The product capability that created the protected resource, for example `HBR` or `BASIC`.
+func (o GetProtectedResourcesResourceOutput) CreatedByProduct() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) string { return v.CreatedByProduct }).(pulumi.StringOutput)
+}
+
+// (Int) The size of the protected data, in bytes.
+func (o GetProtectedResourcesResourceOutput) ProtectedDataSize() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) int { return v.ProtectedDataSize }).(pulumi.IntOutput)
+}
+
+// (String) The ID of the protected resource, for example `pr-*`.
+func (o GetProtectedResourcesResourceOutput) ProtectedResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) string { return v.ProtectedResourceId }).(pulumi.StringOutput)
+}
+
+// The ID of the protected resource. When `sourceType` is `CPFS`, the value is a CPFS file system ID.
+func (o GetProtectedResourcesResourceOutput) ResourceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) string { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+// (Int) The ID of the Alibaba Cloud account to which the protected resource belongs.
+func (o GetProtectedResourcesResourceOutput) ResourceOwnerId() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) int { return v.ResourceOwnerId }).(pulumi.IntOutput)
+}
+
+// (String) The region ID of the protected resource.
+func (o GetProtectedResourcesResourceOutput) ResourceRegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) string { return v.ResourceRegionId }).(pulumi.StringOutput)
+}
+
+// (Int) The number of backup snapshots.
+func (o GetProtectedResourcesResourceOutput) SnapshotCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) int { return v.SnapshotCount }).(pulumi.IntOutput)
+}
+
+// The backup source type used to filter the protected resources. Valid values: `ECS_FILE`, `COMMON_FILE_SYSTEM`, `COMMON_NAS`, `File`, `NAS`, `OSS`, `OTS`, `UDM_ECS`, `CPFS`.
+func (o GetProtectedResourcesResourceOutput) SourceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetProtectedResourcesResource) string { return v.SourceType }).(pulumi.StringOutput)
+}
+
+type GetProtectedResourcesResourceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourcesResourceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetProtectedResourcesResource)(nil)).Elem()
+}
+
+func (o GetProtectedResourcesResourceArrayOutput) ToGetProtectedResourcesResourceArrayOutput() GetProtectedResourcesResourceArrayOutput {
+	return o
+}
+
+func (o GetProtectedResourcesResourceArrayOutput) ToGetProtectedResourcesResourceArrayOutputWithContext(ctx context.Context) GetProtectedResourcesResourceArrayOutput {
+	return o
+}
+
+func (o GetProtectedResourcesResourceArrayOutput) Index(i pulumi.IntInput) GetProtectedResourcesResourceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetProtectedResourcesResource {
+		return vs[0].([]GetProtectedResourcesResource)[vs[1].(int)]
+	}).(GetProtectedResourcesResourceOutput)
+}
+
+type GetProtectedResourcesTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read *string `pulumi:"read"`
+}
+
+// GetProtectedResourcesTimeoutsInput is an input type that accepts GetProtectedResourcesTimeoutsArgs and GetProtectedResourcesTimeoutsOutput values.
+// You can construct a concrete instance of `GetProtectedResourcesTimeoutsInput` via:
+//
+//	GetProtectedResourcesTimeoutsArgs{...}
+type GetProtectedResourcesTimeoutsInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourcesTimeoutsOutput() GetProtectedResourcesTimeoutsOutput
+	ToGetProtectedResourcesTimeoutsOutputWithContext(context.Context) GetProtectedResourcesTimeoutsOutput
+}
+
+type GetProtectedResourcesTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Read pulumi.StringPtrInput `pulumi:"read"`
+}
+
+func (GetProtectedResourcesTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourcesTimeouts)(nil)).Elem()
+}
+
+func (i GetProtectedResourcesTimeoutsArgs) ToGetProtectedResourcesTimeoutsOutput() GetProtectedResourcesTimeoutsOutput {
+	return i.ToGetProtectedResourcesTimeoutsOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourcesTimeoutsArgs) ToGetProtectedResourcesTimeoutsOutputWithContext(ctx context.Context) GetProtectedResourcesTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourcesTimeoutsOutput)
+}
+
+func (i GetProtectedResourcesTimeoutsArgs) ToGetProtectedResourcesTimeoutsPtrOutput() GetProtectedResourcesTimeoutsPtrOutput {
+	return i.ToGetProtectedResourcesTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i GetProtectedResourcesTimeoutsArgs) ToGetProtectedResourcesTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourcesTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourcesTimeoutsOutput).ToGetProtectedResourcesTimeoutsPtrOutputWithContext(ctx)
+}
+
+// GetProtectedResourcesTimeoutsPtrInput is an input type that accepts GetProtectedResourcesTimeoutsArgs, GetProtectedResourcesTimeoutsPtr and GetProtectedResourcesTimeoutsPtrOutput values.
+// You can construct a concrete instance of `GetProtectedResourcesTimeoutsPtrInput` via:
+//
+//	        GetProtectedResourcesTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type GetProtectedResourcesTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToGetProtectedResourcesTimeoutsPtrOutput() GetProtectedResourcesTimeoutsPtrOutput
+	ToGetProtectedResourcesTimeoutsPtrOutputWithContext(context.Context) GetProtectedResourcesTimeoutsPtrOutput
+}
+
+type getProtectedResourcesTimeoutsPtrType GetProtectedResourcesTimeoutsArgs
+
+func GetProtectedResourcesTimeoutsPtr(v *GetProtectedResourcesTimeoutsArgs) GetProtectedResourcesTimeoutsPtrInput {
+	return (*getProtectedResourcesTimeoutsPtrType)(v)
+}
+
+func (*getProtectedResourcesTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetProtectedResourcesTimeouts)(nil)).Elem()
+}
+
+func (i *getProtectedResourcesTimeoutsPtrType) ToGetProtectedResourcesTimeoutsPtrOutput() GetProtectedResourcesTimeoutsPtrOutput {
+	return i.ToGetProtectedResourcesTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *getProtectedResourcesTimeoutsPtrType) ToGetProtectedResourcesTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourcesTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetProtectedResourcesTimeoutsPtrOutput)
+}
+
+type GetProtectedResourcesTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourcesTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetProtectedResourcesTimeouts)(nil)).Elem()
+}
+
+func (o GetProtectedResourcesTimeoutsOutput) ToGetProtectedResourcesTimeoutsOutput() GetProtectedResourcesTimeoutsOutput {
+	return o
+}
+
+func (o GetProtectedResourcesTimeoutsOutput) ToGetProtectedResourcesTimeoutsOutputWithContext(ctx context.Context) GetProtectedResourcesTimeoutsOutput {
+	return o
+}
+
+func (o GetProtectedResourcesTimeoutsOutput) ToGetProtectedResourcesTimeoutsPtrOutput() GetProtectedResourcesTimeoutsPtrOutput {
+	return o.ToGetProtectedResourcesTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o GetProtectedResourcesTimeoutsOutput) ToGetProtectedResourcesTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourcesTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v GetProtectedResourcesTimeouts) *GetProtectedResourcesTimeouts {
+		return &v
+	}).(GetProtectedResourcesTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetProtectedResourcesTimeoutsOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetProtectedResourcesTimeouts) *string { return v.Read }).(pulumi.StringPtrOutput)
+}
+
+type GetProtectedResourcesTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (GetProtectedResourcesTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**GetProtectedResourcesTimeouts)(nil)).Elem()
+}
+
+func (o GetProtectedResourcesTimeoutsPtrOutput) ToGetProtectedResourcesTimeoutsPtrOutput() GetProtectedResourcesTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetProtectedResourcesTimeoutsPtrOutput) ToGetProtectedResourcesTimeoutsPtrOutputWithContext(ctx context.Context) GetProtectedResourcesTimeoutsPtrOutput {
+	return o
+}
+
+func (o GetProtectedResourcesTimeoutsPtrOutput) Elem() GetProtectedResourcesTimeoutsOutput {
+	return o.ApplyT(func(v *GetProtectedResourcesTimeouts) GetProtectedResourcesTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret GetProtectedResourcesTimeouts
+		return ret
+	}).(GetProtectedResourcesTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o GetProtectedResourcesTimeoutsPtrOutput) Read() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *GetProtectedResourcesTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Read
+	}).(pulumi.StringPtrOutput)
+}
+
 type GetReplicationVaultRegionsRegion struct {
-	// The ID of the replication region.
+	// (String) The ID of the replication region.
 	ReplicationRegionId string `pulumi:"replicationRegionId"`
 }
 
@@ -4545,7 +5403,7 @@ type GetReplicationVaultRegionsRegionInput interface {
 }
 
 type GetReplicationVaultRegionsRegionArgs struct {
-	// The ID of the replication region.
+	// (String) The ID of the replication region.
 	ReplicationRegionId pulumi.StringInput `pulumi:"replicationRegionId"`
 }
 
@@ -4600,7 +5458,7 @@ func (o GetReplicationVaultRegionsRegionOutput) ToGetReplicationVaultRegionsRegi
 	return o
 }
 
-// The ID of the replication region.
+// (String) The ID of the replication region.
 func (o GetReplicationVaultRegionsRegionOutput) ReplicationRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetReplicationVaultRegionsRegion) string { return v.ReplicationRegionId }).(pulumi.StringOutput)
 }
@@ -4626,65 +5484,69 @@ func (o GetReplicationVaultRegionsRegionArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetRestoreJobsJob struct {
-	// The actual size of Snapshot.
+	// (String) The actual size of Snapshot.
 	ActualBytes string `pulumi:"actualBytes"`
-	// The actual number of files.
+	// (String) The actual number of files.
 	ActualItems string `pulumi:"actualItems"`
-	// The size of restore job recovered.
+	// (String) The size of restore job recovered.
 	BytesDone string `pulumi:"bytesDone"`
-	// The total size of restore job recovered.
+	// (String) The total size of restore job recovered.
 	BytesTotal string `pulumi:"bytesTotal"`
-	// The completion time of restore Job.
+	// (String) The completion time of restore Job.
 	CompleteTime string `pulumi:"completeTime"`
-	// The creation time of restore job.
+	// (String) The creation time of restore job.
 	CreateTime string `pulumi:"createTime"`
-	ErrorFile  string `pulumi:"errorFile"`
-	// The error message of recovery task execution.
+	// (String) The error file of the recovery task.
+	ErrorFile string `pulumi:"errorFile"`
+	// (String) The error message of recovery task execution.
 	ErrorMessage string `pulumi:"errorMessage"`
-	// The expiration time of restore job. Unix Time in seconds.
+	// (String) The expiration time of restore job. Unix Time in seconds.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the restore job.
+	// (String) The ID of the restore job.
 	Id string `pulumi:"id"`
-	// The number of items restore job recovered.
+	// (String) The number of items restore job recovered.
 	ItemsDone string `pulumi:"itemsDone"`
-	// The total number of items restore job recovered.
+	// (String) The total number of items restore job recovered.
 	ItemsTotal string `pulumi:"itemsTotal"`
-	// Recovery Options.
-	Options  string `pulumi:"options"`
+	// (String) Recovery Options.
+	Options string `pulumi:"options"`
+	// (String) The parent ID of the restore job.
 	ParentId string `pulumi:"parentId"`
-	// The recovery progress.
+	// (Int) The recovery progress.
 	Progress int `pulumi:"progress"`
-	// The ID of restore job.
+	// (String) The ID of restore job.
 	RestoreJobId string `pulumi:"restoreJobId"`
-	// The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
+	// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
 	RestoreType string `pulumi:"restoreType"`
-	// The hashcode of Snapshot.
+	// (String) The hashcode of Snapshot.
 	SnapshotHash string `pulumi:"snapshotHash"`
-	// The ID of Snapshot.
+	// (String) The ID of Snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
-	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
 	SourceType string `pulumi:"sourceType"`
-	// The start time of restore job. Unix Time in Seconds.
+	// (String) The start time of restore job. Unix Time in Seconds.
 	StartTime string `pulumi:"startTime"`
-	// The status of restore job.
+	// The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
 	Status string `pulumi:"status"`
-	// The name of target ofo OSS bucket.
-	TargetBucket   string `pulumi:"targetBucket"`
+	// The name of target OSS bucket.
+	TargetBucket string `pulumi:"targetBucket"`
+	// (String) The target client ID.
 	TargetClientId string `pulumi:"targetClientId"`
-	// The creation time of destination file system.
-	TargetCreateTime   string `pulumi:"targetCreateTime"`
+	// (String) The creation time of destination file system.
+	TargetCreateTime string `pulumi:"targetCreateTime"`
+	// (String) The target data source ID.
 	TargetDataSourceId string `pulumi:"targetDataSourceId"`
-	// The ID of destination file system.
+	// Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
 	TargetFileSystemId string `pulumi:"targetFileSystemId"`
 	// The ID of target ECS instance.
 	TargetInstanceId string `pulumi:"targetInstanceId"`
-	// The target file path of ECS instance.
+	// (String) The target file path of ECS instance.
 	TargetPath string `pulumi:"targetPath"`
-	// The file prefix of target OSS object.
+	// (String) The file prefix of target OSS object.
 	TargetPrefix string `pulumi:"targetPrefix"`
-	// The update Time of restore job. Unix Time in Seconds.
+	// (String) The update Time of restore job. Unix Time in Seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The list of backup vault IDs.
 	VaultId string `pulumi:"vaultId"`
 }
 
@@ -4700,65 +5562,69 @@ type GetRestoreJobsJobInput interface {
 }
 
 type GetRestoreJobsJobArgs struct {
-	// The actual size of Snapshot.
+	// (String) The actual size of Snapshot.
 	ActualBytes pulumi.StringInput `pulumi:"actualBytes"`
-	// The actual number of files.
+	// (String) The actual number of files.
 	ActualItems pulumi.StringInput `pulumi:"actualItems"`
-	// The size of restore job recovered.
+	// (String) The size of restore job recovered.
 	BytesDone pulumi.StringInput `pulumi:"bytesDone"`
-	// The total size of restore job recovered.
+	// (String) The total size of restore job recovered.
 	BytesTotal pulumi.StringInput `pulumi:"bytesTotal"`
-	// The completion time of restore Job.
+	// (String) The completion time of restore Job.
 	CompleteTime pulumi.StringInput `pulumi:"completeTime"`
-	// The creation time of restore job.
+	// (String) The creation time of restore job.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	ErrorFile  pulumi.StringInput `pulumi:"errorFile"`
-	// The error message of recovery task execution.
+	// (String) The error file of the recovery task.
+	ErrorFile pulumi.StringInput `pulumi:"errorFile"`
+	// (String) The error message of recovery task execution.
 	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// The expiration time of restore job. Unix Time in seconds.
+	// (String) The expiration time of restore job. Unix Time in seconds.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the restore job.
+	// (String) The ID of the restore job.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The number of items restore job recovered.
+	// (String) The number of items restore job recovered.
 	ItemsDone pulumi.StringInput `pulumi:"itemsDone"`
-	// The total number of items restore job recovered.
+	// (String) The total number of items restore job recovered.
 	ItemsTotal pulumi.StringInput `pulumi:"itemsTotal"`
-	// Recovery Options.
-	Options  pulumi.StringInput `pulumi:"options"`
+	// (String) Recovery Options.
+	Options pulumi.StringInput `pulumi:"options"`
+	// (String) The parent ID of the restore job.
 	ParentId pulumi.StringInput `pulumi:"parentId"`
-	// The recovery progress.
+	// (Int) The recovery progress.
 	Progress pulumi.IntInput `pulumi:"progress"`
-	// The ID of restore job.
+	// (String) The ID of restore job.
 	RestoreJobId pulumi.StringInput `pulumi:"restoreJobId"`
-	// The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
+	// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
 	RestoreType pulumi.StringInput `pulumi:"restoreType"`
-	// The hashcode of Snapshot.
+	// (String) The hashcode of Snapshot.
 	SnapshotHash pulumi.StringInput `pulumi:"snapshotHash"`
-	// The ID of Snapshot.
+	// (String) The ID of Snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// The start time of restore job. Unix Time in Seconds.
+	// (String) The start time of restore job. Unix Time in Seconds.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The status of restore job.
+	// The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The name of target ofo OSS bucket.
-	TargetBucket   pulumi.StringInput `pulumi:"targetBucket"`
+	// The name of target OSS bucket.
+	TargetBucket pulumi.StringInput `pulumi:"targetBucket"`
+	// (String) The target client ID.
 	TargetClientId pulumi.StringInput `pulumi:"targetClientId"`
-	// The creation time of destination file system.
-	TargetCreateTime   pulumi.StringInput `pulumi:"targetCreateTime"`
+	// (String) The creation time of destination file system.
+	TargetCreateTime pulumi.StringInput `pulumi:"targetCreateTime"`
+	// (String) The target data source ID.
 	TargetDataSourceId pulumi.StringInput `pulumi:"targetDataSourceId"`
-	// The ID of destination file system.
+	// Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
 	TargetFileSystemId pulumi.StringInput `pulumi:"targetFileSystemId"`
 	// The ID of target ECS instance.
 	TargetInstanceId pulumi.StringInput `pulumi:"targetInstanceId"`
-	// The target file path of ECS instance.
+	// (String) The target file path of ECS instance.
 	TargetPath pulumi.StringInput `pulumi:"targetPath"`
-	// The file prefix of target OSS object.
+	// (String) The file prefix of target OSS object.
 	TargetPrefix pulumi.StringInput `pulumi:"targetPrefix"`
-	// The update Time of restore job. Unix Time in Seconds.
+	// (String) The update Time of restore job. Unix Time in Seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of backup vault.
+	// The list of backup vault IDs.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
 }
 
@@ -4813,133 +5679,137 @@ func (o GetRestoreJobsJobOutput) ToGetRestoreJobsJobOutputWithContext(ctx contex
 	return o
 }
 
-// The actual size of Snapshot.
+// (String) The actual size of Snapshot.
 func (o GetRestoreJobsJobOutput) ActualBytes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ActualBytes }).(pulumi.StringOutput)
 }
 
-// The actual number of files.
+// (String) The actual number of files.
 func (o GetRestoreJobsJobOutput) ActualItems() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ActualItems }).(pulumi.StringOutput)
 }
 
-// The size of restore job recovered.
+// (String) The size of restore job recovered.
 func (o GetRestoreJobsJobOutput) BytesDone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.BytesDone }).(pulumi.StringOutput)
 }
 
-// The total size of restore job recovered.
+// (String) The total size of restore job recovered.
 func (o GetRestoreJobsJobOutput) BytesTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.BytesTotal }).(pulumi.StringOutput)
 }
 
-// The completion time of restore Job.
+// (String) The completion time of restore Job.
 func (o GetRestoreJobsJobOutput) CompleteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.CompleteTime }).(pulumi.StringOutput)
 }
 
-// The creation time of restore job.
+// (String) The creation time of restore job.
 func (o GetRestoreJobsJobOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
+// (String) The error file of the recovery task.
 func (o GetRestoreJobsJobOutput) ErrorFile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ErrorFile }).(pulumi.StringOutput)
 }
 
-// The error message of recovery task execution.
+// (String) The error message of recovery task execution.
 func (o GetRestoreJobsJobOutput) ErrorMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ErrorMessage }).(pulumi.StringOutput)
 }
 
-// The expiration time of restore job. Unix Time in seconds.
+// (String) The expiration time of restore job. Unix Time in seconds.
 func (o GetRestoreJobsJobOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the restore job.
+// (String) The ID of the restore job.
 func (o GetRestoreJobsJobOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The number of items restore job recovered.
+// (String) The number of items restore job recovered.
 func (o GetRestoreJobsJobOutput) ItemsDone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ItemsDone }).(pulumi.StringOutput)
 }
 
-// The total number of items restore job recovered.
+// (String) The total number of items restore job recovered.
 func (o GetRestoreJobsJobOutput) ItemsTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ItemsTotal }).(pulumi.StringOutput)
 }
 
-// Recovery Options.
+// (String) Recovery Options.
 func (o GetRestoreJobsJobOutput) Options() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.Options }).(pulumi.StringOutput)
 }
 
+// (String) The parent ID of the restore job.
 func (o GetRestoreJobsJobOutput) ParentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.ParentId }).(pulumi.StringOutput)
 }
 
-// The recovery progress.
+// (Int) The recovery progress.
 func (o GetRestoreJobsJobOutput) Progress() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) int { return v.Progress }).(pulumi.IntOutput)
 }
 
-// The ID of restore job.
+// (String) The ID of restore job.
 func (o GetRestoreJobsJobOutput) RestoreJobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.RestoreJobId }).(pulumi.StringOutput)
 }
 
-// The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`.
+// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
 func (o GetRestoreJobsJobOutput) RestoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.RestoreType }).(pulumi.StringOutput)
 }
 
-// The hashcode of Snapshot.
+// (String) The hashcode of Snapshot.
 func (o GetRestoreJobsJobOutput) SnapshotHash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.SnapshotHash }).(pulumi.StringOutput)
 }
 
-// The ID of Snapshot.
+// (String) The ID of Snapshot.
 func (o GetRestoreJobsJobOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
 func (o GetRestoreJobsJobOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// The start time of restore job. Unix Time in Seconds.
+// (String) The start time of restore job. Unix Time in Seconds.
 func (o GetRestoreJobsJobOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The status of restore job.
+// The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
 func (o GetRestoreJobsJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The name of target ofo OSS bucket.
+// The name of target OSS bucket.
 func (o GetRestoreJobsJobOutput) TargetBucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetBucket }).(pulumi.StringOutput)
 }
 
+// (String) The target client ID.
 func (o GetRestoreJobsJobOutput) TargetClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetClientId }).(pulumi.StringOutput)
 }
 
-// The creation time of destination file system.
+// (String) The creation time of destination file system.
 func (o GetRestoreJobsJobOutput) TargetCreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetCreateTime }).(pulumi.StringOutput)
 }
 
+// (String) The target data source ID.
 func (o GetRestoreJobsJobOutput) TargetDataSourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetDataSourceId }).(pulumi.StringOutput)
 }
 
-// The ID of destination file system.
+// Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
 func (o GetRestoreJobsJobOutput) TargetFileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetFileSystemId }).(pulumi.StringOutput)
 }
@@ -4949,22 +5819,22 @@ func (o GetRestoreJobsJobOutput) TargetInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetInstanceId }).(pulumi.StringOutput)
 }
 
-// The target file path of ECS instance.
+// (String) The target file path of ECS instance.
 func (o GetRestoreJobsJobOutput) TargetPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetPath }).(pulumi.StringOutput)
 }
 
-// The file prefix of target OSS object.
+// (String) The file prefix of target OSS object.
 func (o GetRestoreJobsJobOutput) TargetPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.TargetPrefix }).(pulumi.StringOutput)
 }
 
-// The update Time of restore job. Unix Time in Seconds.
+// (String) The update Time of restore job. Unix Time in Seconds.
 func (o GetRestoreJobsJobOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of backup vault.
+// The list of backup vault IDs.
 func (o GetRestoreJobsJobOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsJob) string { return v.VaultId }).(pulumi.StringOutput)
 }
@@ -5096,23 +5966,23 @@ func (o GetServerBackupPlansFilterArrayOutput) Index(i pulumi.IntInput) GetServe
 }
 
 type GetServerBackupPlansPlan struct {
-	// The creation time of backup plan.
+	// (String) The creation time of backup plan.
 	CreateTime string `pulumi:"createTime"`
 	// ECS server backup plan details.
 	Details []GetServerBackupPlansPlanDetail `pulumi:"details"`
-	// Whether to disable the backup task. Valid values: `true`, `false`.
+	// (Bool) Whether to disable the backup task. Valid values: `true`, `false`.
 	Disabled bool `pulumi:"disabled"`
-	// The ID of the server backup plan.
+	// (String) The ID of the server backup plan.
 	EcsServerBackupPlanId string `pulumi:"ecsServerBackupPlanId"`
-	// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+	// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
 	EcsServerBackupPlanName string `pulumi:"ecsServerBackupPlanName"`
-	// The ID of the server backup plan.
+	// (String) The ID of the server backup plan.
 	Id string `pulumi:"id"`
-	// The ID of ECS Instance.
+	// (String) The ID of ECS Instance.
 	InstanceId string `pulumi:"instanceId"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention string `pulumi:"retention"`
-	// Backup strategy.
+	// (String) Backup strategy.
 	Schedule string `pulumi:"schedule"`
 }
 
@@ -5128,23 +5998,23 @@ type GetServerBackupPlansPlanInput interface {
 }
 
 type GetServerBackupPlansPlanArgs struct {
-	// The creation time of backup plan.
+	// (String) The creation time of backup plan.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// ECS server backup plan details.
 	Details GetServerBackupPlansPlanDetailArrayInput `pulumi:"details"`
-	// Whether to disable the backup task. Valid values: `true`, `false`.
+	// (Bool) Whether to disable the backup task. Valid values: `true`, `false`.
 	Disabled pulumi.BoolInput `pulumi:"disabled"`
-	// The ID of the server backup plan.
+	// (String) The ID of the server backup plan.
 	EcsServerBackupPlanId pulumi.StringInput `pulumi:"ecsServerBackupPlanId"`
-	// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+	// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
 	EcsServerBackupPlanName pulumi.StringInput `pulumi:"ecsServerBackupPlanName"`
-	// The ID of the server backup plan.
+	// (String) The ID of the server backup plan.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of ECS Instance.
+	// (String) The ID of ECS Instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Backup retention days, the minimum is 1.
+	// (String) Backup retention days, the minimum is 1.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// Backup strategy.
+	// (String) Backup strategy.
 	Schedule pulumi.StringInput `pulumi:"schedule"`
 }
 
@@ -5199,7 +6069,7 @@ func (o GetServerBackupPlansPlanOutput) ToGetServerBackupPlansPlanOutputWithCont
 	return o
 }
 
-// The creation time of backup plan.
+// (String) The creation time of backup plan.
 func (o GetServerBackupPlansPlanOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -5209,37 +6079,37 @@ func (o GetServerBackupPlansPlanOutput) Details() GetServerBackupPlansPlanDetail
 	return o.ApplyT(func(v GetServerBackupPlansPlan) []GetServerBackupPlansPlanDetail { return v.Details }).(GetServerBackupPlansPlanDetailArrayOutput)
 }
 
-// Whether to disable the backup task. Valid values: `true`, `false`.
+// (Bool) Whether to disable the backup task. Valid values: `true`, `false`.
 func (o GetServerBackupPlansPlanOutput) Disabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) bool { return v.Disabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the server backup plan.
+// (String) The ID of the server backup plan.
 func (o GetServerBackupPlansPlanOutput) EcsServerBackupPlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) string { return v.EcsServerBackupPlanId }).(pulumi.StringOutput)
 }
 
-// The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+// (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
 func (o GetServerBackupPlansPlanOutput) EcsServerBackupPlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) string { return v.EcsServerBackupPlanName }).(pulumi.StringOutput)
 }
 
-// The ID of the server backup plan.
+// (String) The ID of the server backup plan.
 func (o GetServerBackupPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of ECS Instance.
+// (String) The ID of ECS Instance.
 func (o GetServerBackupPlansPlanOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Backup retention days, the minimum is 1.
+// (String) Backup retention days, the minimum is 1.
 func (o GetServerBackupPlansPlanOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// Backup strategy.
+// (String) Backup strategy.
 func (o GetServerBackupPlansPlanOutput) Schedule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlan) string { return v.Schedule }).(pulumi.StringOutput)
 }
@@ -5265,25 +6135,25 @@ func (o GetServerBackupPlansPlanArrayOutput) Index(i pulumi.IntInput) GetServerB
 }
 
 type GetServerBackupPlansPlanDetail struct {
-	// Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
+	// (Bool) Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
 	AppConsistent bool `pulumi:"appConsistent"`
-	// Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// (String) Only vaild when DoCopy is true. The destination region ID when replicating to another region.
 	DestinationRegionId string `pulumi:"destinationRegionId"`
-	// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// (Int) Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently.
 	DestinationRetention int `pulumi:"destinationRetention"`
-	// The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
+	// (List) The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
 	DiskIdLists []string `pulumi:"diskIdLists"`
-	// Whether replicate to another region. Valid values: `true`, `false`.
+	// (Bool) Whether replicate to another region. Valid values: `true`, `false`.
 	DoCopy bool `pulumi:"doCopy"`
-	// Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
+	// (Bool) Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
 	EnableFsFreeze bool `pulumi:"enableFsFreeze"`
-	// Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+	// (String) Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
 	PostScriptPath string `pulumi:"postScriptPath"`
-	// Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+	// (String) Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
 	PreScriptPath string `pulumi:"preScriptPath"`
-	// Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
+	// (Bool) Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
 	SnapshotGroup bool `pulumi:"snapshotGroup"`
-	// Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
+	// (Int) Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
 	TimeoutInSeconds int `pulumi:"timeoutInSeconds"`
 }
 
@@ -5299,25 +6169,25 @@ type GetServerBackupPlansPlanDetailInput interface {
 }
 
 type GetServerBackupPlansPlanDetailArgs struct {
-	// Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
+	// (Bool) Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
 	AppConsistent pulumi.BoolInput `pulumi:"appConsistent"`
-	// Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// (String) Only vaild when DoCopy is true. The destination region ID when replicating to another region.
 	DestinationRegionId pulumi.StringInput `pulumi:"destinationRegionId"`
-	// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+	// (Int) Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently.
 	DestinationRetention pulumi.IntInput `pulumi:"destinationRetention"`
-	// The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
+	// (List) The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
 	DiskIdLists pulumi.StringArrayInput `pulumi:"diskIdLists"`
-	// Whether replicate to another region. Valid values: `true`, `false`.
+	// (Bool) Whether replicate to another region. Valid values: `true`, `false`.
 	DoCopy pulumi.BoolInput `pulumi:"doCopy"`
-	// Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
+	// (Bool) Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
 	EnableFsFreeze pulumi.BoolInput `pulumi:"enableFsFreeze"`
-	// Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+	// (String) Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
 	PostScriptPath pulumi.StringInput `pulumi:"postScriptPath"`
-	// Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+	// (String) Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
 	PreScriptPath pulumi.StringInput `pulumi:"preScriptPath"`
-	// Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
+	// (Bool) Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
 	SnapshotGroup pulumi.BoolInput `pulumi:"snapshotGroup"`
-	// Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
+	// (Int) Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
 	TimeoutInSeconds pulumi.IntInput `pulumi:"timeoutInSeconds"`
 }
 
@@ -5372,52 +6242,52 @@ func (o GetServerBackupPlansPlanDetailOutput) ToGetServerBackupPlansPlanDetailOu
 	return o
 }
 
-// Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
+// (Bool) Whether to turn on application consistency. The application consistency snapshot backs up memory data and ongoing database transactions at the time of snapshot creation to ensure the consistency of application system data and database transactions. By applying consistent snapshots, there is no data damage or loss, so as to avoid log rollback during database startup and ensure that the application is in a consistent startup state. Valid values: `true`, `false`.
 func (o GetServerBackupPlansPlanDetailOutput) AppConsistent() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) bool { return v.AppConsistent }).(pulumi.BoolOutput)
 }
 
-// Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// (String) Only vaild when DoCopy is true. The destination region ID when replicating to another region.
 func (o GetServerBackupPlansPlanDetailOutput) DestinationRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) string { return v.DestinationRegionId }).(pulumi.StringOutput)
 }
 
-// Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+// (Int) Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently.
 func (o GetServerBackupPlansPlanDetailOutput) DestinationRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) int { return v.DestinationRetention }).(pulumi.IntOutput)
 }
 
-// The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
+// (List) The list of cloud disks to be backed up in the ECS instance. When not specified, a snapshot is executed for all the disks on the ECS instance.
 func (o GetServerBackupPlansPlanDetailOutput) DiskIdLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) []string { return v.DiskIdLists }).(pulumi.StringArrayOutput)
 }
 
-// Whether replicate to another region. Valid values: `true`, `false`.
+// (Bool) Whether replicate to another region. Valid values: `true`, `false`.
 func (o GetServerBackupPlansPlanDetailOutput) DoCopy() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) bool { return v.DoCopy }).(pulumi.BoolOutput)
 }
 
-// Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
+// (Bool) Only the Linux system is valid. Whether to use the Linux FsFreeze mechanism to ensure that the file system is read-only consistent before creating a storage snapshot. The default is True. Valid values: `true`, `false`.
 func (o GetServerBackupPlansPlanDetailOutput) EnableFsFreeze() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) bool { return v.EnableFsFreeze }).(pulumi.BoolOutput)
 }
 
-// Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+// (String) Only vaild for the linux system when AppConsistent is true. The application thaw script path (e.g. /tmp/postscript.sh). The postscript.sh script must meet the following conditions: in terms of permissions, only the root user as the owner has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
 func (o GetServerBackupPlansPlanDetailOutput) PostScriptPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) string { return v.PostScriptPath }).(pulumi.StringOutput)
 }
 
-// Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
+// (String) Only vaild for the linux system when AppConsistent is true. Apply the freeze script path (e.g. /tmp/prescript.sh). prescript.sh scripts must meet the following conditions: in terms of permissions, only root, as the owner, has read, write, and execute permissions, that is, 700 permissions. In terms of content, the script content needs to be customized according to the application itself. This indicates that this parameter must be set when creating an application consistency snapshot for a Linux instance. If the script is set incorrectly (for example, permissions, save path, or file name are set incorrectly), the resulting snapshot is a file system consistency snapshot.
 func (o GetServerBackupPlansPlanDetailOutput) PreScriptPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) string { return v.PreScriptPath }).(pulumi.StringOutput)
 }
 
-// Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
+// (Bool) Whether to turn on file system consistency. If SnapshotGroup is true, when AppConsistent is true but the relevant conditions are not met or AppConsistent is false, the resulting snapshot will be a file system consistency snapshot. The file system consistency ensures that the file system memory and disk information are synchronized at the time of snapshot creation, and the file system write operation is frozen to make the file system in a consistent state. The file system consistency snapshot can prevent the operating system from performing disk inspection and repair operations such as CHKDSK or fsck after restart. Valid values: `true`, `false`.
 func (o GetServerBackupPlansPlanDetailOutput) SnapshotGroup() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) bool { return v.SnapshotGroup }).(pulumi.BoolOutput)
 }
 
-// Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
+// (Int) Only the Linux system is valid, and the IO freeze timeout period. The default is 30 seconds.
 func (o GetServerBackupPlansPlanDetailOutput) TimeoutInSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerBackupPlansPlanDetail) int { return v.TimeoutInSeconds }).(pulumi.IntOutput)
 }
@@ -5443,58 +6313,63 @@ func (o GetServerBackupPlansPlanDetailArrayOutput) Index(i pulumi.IntInput) GetS
 }
 
 type GetSnapshotsSnapshot struct {
-	// The actual data volume of the snapshot. Unit byte.
+	// (String) The actual data volume of the snapshot. Unit byte.
 	ActualBytes string `pulumi:"actualBytes"`
-	// The actual number of items in the snapshot. (Currently only file backup is available).
+	// (String) The actual number of items in the snapshot. (Currently only file backup is available).
 	ActualItems string `pulumi:"actualItems"`
-	// Backup type. Possible values: `COMPLETE` (full backup).
+	// (String) Backup type. Possible values: `COMPLETE` (full backup).
 	BackupType string `pulumi:"backupType"`
-	// The name of OSS bucket.
+	// The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
 	Bucket string `pulumi:"bucket"`
-	// The incremental amount of backup data. Unit byte.
+	// (String) The incremental amount of backup data. Unit byte.
 	BytesDone string `pulumi:"bytesDone"`
-	// The total amount of data sources. Unit byte.
+	// (String) The total amount of data sources. Unit byte.
 	BytesTotal string `pulumi:"bytesTotal"`
-	// The ID of ECS backup client.
+	// (String) (ECS_FILE) The ID of ECS backup client.
 	ClientId string `pulumi:"clientId"`
-	// The time when the snapshot completed. UNIX time in seconds.
+	// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+	//
+	// > **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
 	CompleteTime string `pulumi:"completeTime"`
-	// File System Creation Time of Nas. Unix Time Seconds.
+	// File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	CreateTime string `pulumi:"createTime"`
-	// Snapshot creation time. UNIX time in seconds.
+	// (String) Snapshot creation time. UNIX time in seconds.
 	CreatedTime string `pulumi:"createdTime"`
-	ErrorFile   string `pulumi:"errorFile"`
-	// The ID of NAS File system.
+	// (String) The error file of the snapshot.
+	ErrorFile string `pulumi:"errorFile"`
+	// The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id string `pulumi:"id"`
-	// The ID of ECS instance.
+	// The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
 	InstanceId string `pulumi:"instanceId"`
-	// The number of backup items. (Currently only file backup is available).
+	// (String) The number of backup items. (Currently only file backup is available).
 	ItemsDone string `pulumi:"itemsDone"`
-	// The total number of data source items. (Currently only file backup is available).
+	// (String) The total number of data source items. (Currently only file backup is available).
 	ItemsTotal string `pulumi:"itemsTotal"`
-	// The job ID of backup task.
+	// (String) The job ID of backup task.
 	JobId string `pulumi:"jobId"`
-	// The hashcode of parent backup snapshot.
+	// (String) The hashcode of parent backup snapshot.
 	ParentSnapshotHash string `pulumi:"parentSnapshotHash"`
-	// Backup Path.
+	// (String) (ECS_FILE, NAS) Backup Path.
 	Path string `pulumi:"path"`
-	// Backup file prefix.
+	// (String) (OSS) Backup file prefix.
 	Prefix string `pulumi:"prefix"`
-	// The number of days to keep.
+	// (String) The number of days to keep.
 	Retention string `pulumi:"retention"`
-	// The hashcode of Snapshot.
+	// (String) The hashcode of Snapshot.
 	SnapshotHash string `pulumi:"snapshotHash"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
-	// Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+	// Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
 	SourceType string `pulumi:"sourceType"`
-	// The start time of the snapshot. UNIX time in seconds.
+	// (String) The start time of the snapshot. UNIX time in seconds.
 	StartTime string `pulumi:"startTime"`
-	// The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+	// The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
 	Status string `pulumi:"status"`
-	// The update time of snapshot. UNIX time in seconds.
+	// (String) The update time of snapshot. UNIX time in seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
 }
 
@@ -5510,58 +6385,63 @@ type GetSnapshotsSnapshotInput interface {
 }
 
 type GetSnapshotsSnapshotArgs struct {
-	// The actual data volume of the snapshot. Unit byte.
+	// (String) The actual data volume of the snapshot. Unit byte.
 	ActualBytes pulumi.StringInput `pulumi:"actualBytes"`
-	// The actual number of items in the snapshot. (Currently only file backup is available).
+	// (String) The actual number of items in the snapshot. (Currently only file backup is available).
 	ActualItems pulumi.StringInput `pulumi:"actualItems"`
-	// Backup type. Possible values: `COMPLETE` (full backup).
+	// (String) Backup type. Possible values: `COMPLETE` (full backup).
 	BackupType pulumi.StringInput `pulumi:"backupType"`
-	// The name of OSS bucket.
+	// The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
 	Bucket pulumi.StringInput `pulumi:"bucket"`
-	// The incremental amount of backup data. Unit byte.
+	// (String) The incremental amount of backup data. Unit byte.
 	BytesDone pulumi.StringInput `pulumi:"bytesDone"`
-	// The total amount of data sources. Unit byte.
+	// (String) The total amount of data sources. Unit byte.
 	BytesTotal pulumi.StringInput `pulumi:"bytesTotal"`
-	// The ID of ECS backup client.
+	// (String) (ECS_FILE) The ID of ECS backup client.
 	ClientId pulumi.StringInput `pulumi:"clientId"`
-	// The time when the snapshot completed. UNIX time in seconds.
+	// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+	//
+	// > **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
 	CompleteTime pulumi.StringInput `pulumi:"completeTime"`
-	// File System Creation Time of Nas. Unix Time Seconds.
+	// File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+	//
+	// > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Snapshot creation time. UNIX time in seconds.
+	// (String) Snapshot creation time. UNIX time in seconds.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	ErrorFile   pulumi.StringInput `pulumi:"errorFile"`
-	// The ID of NAS File system.
+	// (String) The error file of the snapshot.
+	ErrorFile pulumi.StringInput `pulumi:"errorFile"`
+	// The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of ECS instance.
+	// The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The number of backup items. (Currently only file backup is available).
+	// (String) The number of backup items. (Currently only file backup is available).
 	ItemsDone pulumi.StringInput `pulumi:"itemsDone"`
-	// The total number of data source items. (Currently only file backup is available).
+	// (String) The total number of data source items. (Currently only file backup is available).
 	ItemsTotal pulumi.StringInput `pulumi:"itemsTotal"`
-	// The job ID of backup task.
+	// (String) The job ID of backup task.
 	JobId pulumi.StringInput `pulumi:"jobId"`
-	// The hashcode of parent backup snapshot.
+	// (String) The hashcode of parent backup snapshot.
 	ParentSnapshotHash pulumi.StringInput `pulumi:"parentSnapshotHash"`
-	// Backup Path.
+	// (String) (ECS_FILE, NAS) Backup Path.
 	Path pulumi.StringInput `pulumi:"path"`
-	// Backup file prefix.
+	// (String) (OSS) Backup file prefix.
 	Prefix pulumi.StringInput `pulumi:"prefix"`
-	// The number of days to keep.
+	// (String) The number of days to keep.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// The hashcode of Snapshot.
+	// (String) The hashcode of Snapshot.
 	SnapshotHash pulumi.StringInput `pulumi:"snapshotHash"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+	// Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
-	// The start time of the snapshot. UNIX time in seconds.
+	// (String) The start time of the snapshot. UNIX time in seconds.
 	StartTime pulumi.StringInput `pulumi:"startTime"`
-	// The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+	// The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The update time of snapshot. UNIX time in seconds.
+	// (String) The update time of snapshot. UNIX time in seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
 }
 
@@ -5616,136 +6496,141 @@ func (o GetSnapshotsSnapshotOutput) ToGetSnapshotsSnapshotOutputWithContext(ctx 
 	return o
 }
 
-// The actual data volume of the snapshot. Unit byte.
+// (String) The actual data volume of the snapshot. Unit byte.
 func (o GetSnapshotsSnapshotOutput) ActualBytes() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ActualBytes }).(pulumi.StringOutput)
 }
 
-// The actual number of items in the snapshot. (Currently only file backup is available).
+// (String) The actual number of items in the snapshot. (Currently only file backup is available).
 func (o GetSnapshotsSnapshotOutput) ActualItems() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ActualItems }).(pulumi.StringOutput)
 }
 
-// Backup type. Possible values: `COMPLETE` (full backup).
+// (String) Backup type. Possible values: `COMPLETE` (full backup).
 func (o GetSnapshotsSnapshotOutput) BackupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.BackupType }).(pulumi.StringOutput)
 }
 
-// The name of OSS bucket.
+// The bucket name of OSS. While `sourceType` equals `OSS`, this parameter must be set.
 func (o GetSnapshotsSnapshotOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// The incremental amount of backup data. Unit byte.
+// (String) The incremental amount of backup data. Unit byte.
 func (o GetSnapshotsSnapshotOutput) BytesDone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.BytesDone }).(pulumi.StringOutput)
 }
 
-// The total amount of data sources. Unit byte.
+// (String) The total amount of data sources. Unit byte.
 func (o GetSnapshotsSnapshotOutput) BytesTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.BytesTotal }).(pulumi.StringOutput)
 }
 
-// The ID of ECS backup client.
+// (String) (ECS_FILE) The ID of ECS backup client.
 func (o GetSnapshotsSnapshotOutput) ClientId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ClientId }).(pulumi.StringOutput)
 }
 
-// The time when the snapshot completed. UNIX time in seconds.
+// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+//
+// > **NOTE:** : While `completeTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
 func (o GetSnapshotsSnapshotOutput) CompleteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.CompleteTime }).(pulumi.StringOutput)
 }
 
-// File System Creation Time of Nas. Unix Time Seconds.
+// File system creation timestamp of Nas. While `sourceType` equals `NAS`, this parameter must be set.
+//
+// > **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
 func (o GetSnapshotsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Snapshot creation time. UNIX time in seconds.
+// (String) Snapshot creation time. UNIX time in seconds.
 func (o GetSnapshotsSnapshotOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
+// (String) The error file of the snapshot.
 func (o GetSnapshotsSnapshotOutput) ErrorFile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ErrorFile }).(pulumi.StringOutput)
 }
 
-// The ID of NAS File system.
+// The File System ID of Nas. While `sourceType` equals `NAS`, this parameter must be set.
 func (o GetSnapshotsSnapshotOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The ID of the Snapshot.
+// (String) The ID of the Snapshot.
 func (o GetSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of ECS instance.
+// The ID of ECS instance. The ecs backup client must have been installed on the host. While `sourceType` equals `ECS_FILE`, this parameter must be set.
 func (o GetSnapshotsSnapshotOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The number of backup items. (Currently only file backup is available).
+// (String) The number of backup items. (Currently only file backup is available).
 func (o GetSnapshotsSnapshotOutput) ItemsDone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ItemsDone }).(pulumi.StringOutput)
 }
 
-// The total number of data source items. (Currently only file backup is available).
+// (String) The total number of data source items. (Currently only file backup is available).
 func (o GetSnapshotsSnapshotOutput) ItemsTotal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ItemsTotal }).(pulumi.StringOutput)
 }
 
-// The job ID of backup task.
+// (String) The job ID of backup task.
 func (o GetSnapshotsSnapshotOutput) JobId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.JobId }).(pulumi.StringOutput)
 }
 
-// The hashcode of parent backup snapshot.
+// (String) The hashcode of parent backup snapshot.
 func (o GetSnapshotsSnapshotOutput) ParentSnapshotHash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.ParentSnapshotHash }).(pulumi.StringOutput)
 }
 
-// Backup Path.
+// (String) (ECS_FILE, NAS) Backup Path.
 func (o GetSnapshotsSnapshotOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// Backup file prefix.
+// (String) (OSS) Backup file prefix.
 func (o GetSnapshotsSnapshotOutput) Prefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Prefix }).(pulumi.StringOutput)
 }
 
-// The number of days to keep.
+// (String) The number of days to keep.
 func (o GetSnapshotsSnapshotOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// The hashcode of Snapshot.
+// (String) The hashcode of Snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotHash() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotHash }).(pulumi.StringOutput)
 }
 
-// The ID of the Snapshot.
+// (String) The ID of the Snapshot.
 func (o GetSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+// Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
 func (o GetSnapshotsSnapshotOutput) SourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.SourceType }).(pulumi.StringOutput)
 }
 
-// The start time of the snapshot. UNIX time in seconds.
+// (String) The start time of the snapshot. UNIX time in seconds.
 func (o GetSnapshotsSnapshotOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+// The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
 func (o GetSnapshotsSnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update time of snapshot. UNIX time in seconds.
+// (String) The update time of snapshot. UNIX time in seconds.
 func (o GetSnapshotsSnapshotOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnapshotsSnapshot) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
@@ -5771,11 +6656,11 @@ func (o GetSnapshotsSnapshotArrayOutput) Index(i pulumi.IntInput) GetSnapshotsSn
 }
 
 type GetUdmSnapshotsSnapshot struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
 	// Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
 	DiskId string `pulumi:"diskId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// ECS instance ID
 	InstanceId string `pulumi:"instanceId"`
@@ -5785,7 +6670,7 @@ type GetUdmSnapshotsSnapshot struct {
 	SourceType string `pulumi:"sourceType"`
 	// Start Time
 	StartTime int `pulumi:"startTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	UdmSnapshotId string `pulumi:"udmSnapshotId"`
 }
 
@@ -5801,11 +6686,11 @@ type GetUdmSnapshotsSnapshotInput interface {
 }
 
 type GetUdmSnapshotsSnapshotArgs struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// Cloud disk ID. This field is valid only when SourceType = UDM_ECS_DISK.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// ECS instance ID
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -5815,7 +6700,7 @@ type GetUdmSnapshotsSnapshotArgs struct {
 	SourceType pulumi.StringInput `pulumi:"sourceType"`
 	// Start Time
 	StartTime pulumi.IntInput `pulumi:"startTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	UdmSnapshotId pulumi.StringInput `pulumi:"udmSnapshotId"`
 }
 
@@ -5870,7 +6755,7 @@ func (o GetUdmSnapshotsSnapshotOutput) ToGetUdmSnapshotsSnapshotOutputWithContex
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetUdmSnapshotsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsSnapshot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -5880,7 +6765,7 @@ func (o GetUdmSnapshotsSnapshotOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsSnapshot) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetUdmSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5905,7 +6790,7 @@ func (o GetUdmSnapshotsSnapshotOutput) StartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsSnapshot) int { return v.StartTime }).(pulumi.IntOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetUdmSnapshotsSnapshotOutput) UdmSnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUdmSnapshotsSnapshot) string { return v.UdmSnapshotId }).(pulumi.StringOutput)
 }
@@ -5931,60 +6816,57 @@ func (o GetUdmSnapshotsSnapshotArrayOutput) Index(i pulumi.IntInput) GetUdmSnaps
 }
 
 type GetVaultsVault struct {
-	// The name of the OSS bucket of the Vault.
+	// (String) The name of the OSS bucket of the Vault.
 	BucketName string `pulumi:"bucketName"`
-	// The amount of backup data. The unit is Byte.
+	// (String) The amount of backup data. The unit is Byte.
 	BytesDone string `pulumi:"bytesDone"`
-	// The creation time of the Vault. UNIX time in seconds.
+	// (String) The creation time of the Vault. UNIX time in seconds.
 	CreatedTime string `pulumi:"createdTime"`
-	// Whether to enable the deduplication function for the database backup Vault.
+	// (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
 	Dedup bool `pulumi:"dedup"`
-	// The description of the vault.
+	// (String) The description of the vault.
 	Description string `pulumi:"description"`
-	// The ID of vault.
+	// (String) The ID of vault.
 	Id string `pulumi:"id"`
-	// Index available.
+	// (Bool) (Not yet open) Index available.
 	IndexAvailable bool `pulumi:"indexAvailable"`
-	// Index level.
+	// (String) (Not yet open) Index level.
 	IndexLevel string `pulumi:"indexLevel"`
-	// Index update time.
+	// (String) (Not yet open) Index update time.
 	IndexUpdateTime string `pulumi:"indexUpdateTime"`
-	// The time of the last remote backup synchronization.
+	// (String) The time of the last remote backup synchronization.
 	LatestReplicationTime string `pulumi:"latestReplicationTime"`
-	// Billing model, possible values:
-	// * `FREE` is not billed
-	// * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-	// * `V2` new version of metering mode
-	// * `AEGIS` Billing method for cloud security use
-	// * `UNI_BACKUP` the backup of deduplication database
-	// * `ARCHIVE` archive library.
+	// (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
 	PaymentType string `pulumi:"paymentType"`
-	// Whether it is a remote backup warehouse. It's a boolean value.
+	// (Bool) Whether it is a remote backup warehouse. It's a boolean value.
 	Replication bool `pulumi:"replication"`
-	// The region ID to which the remote backup Vault belongs.
+	// (String) The region ID to which the remote backup Vault belongs.
 	ReplicationSourceRegionId string `pulumi:"replicationSourceRegionId"`
-	// The source vault ID of the remote backup Vault.
+	// (String) The source vault ID of the remote backup Vault.
 	ReplicationSourceVaultId string `pulumi:"replicationSourceVaultId"`
-	// Warehouse-level data retention days, only valid for archive libraries.
+	// (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
 	Retention string `pulumi:"retention"`
-	// Whether to enable the backup search function.
-	SearchEnabled bool     `pulumi:"searchEnabled"`
-	SourceTypes   []string `pulumi:"sourceTypes"`
+	// (Bool) (Not yet open) Whether to enable the backup search function.
+	SearchEnabled bool `pulumi:"searchEnabled"`
+	// (List) The list of data source types supported by the vault.
+	SourceTypes []string `pulumi:"sourceTypes"`
 	// The status of Vault. Valid values: `CREATED`, `ERROR`, `UNKNOWN`.
 	Status string `pulumi:"status"`
-	// Backup vault storage usage. The unit is Byte.
+	// (String) Backup vault storage usage. The unit is Byte.
 	StorageSize string `pulumi:"storageSize"`
-	// The update time of the Vault. UNIX time in seconds.
+	// (String) The update time of the Vault. UNIX time in seconds.
 	UpdatedTime string `pulumi:"updatedTime"`
-	// The ID of vault, same as `id`.
+	// (String) The ID of vault, same as `id`.
 	VaultId string `pulumi:"vaultId"`
-	// The name of vault.
+	// (String) The name of vault.
 	VaultName string `pulumi:"vaultName"`
-	// Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+	// (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
 	VaultStatusMessage string `pulumi:"vaultStatusMessage"`
-	// The storage class of vault. Valid values: `STANDARD`.
+	// (String) The storage class of vault. Valid values: `STANDARD`.
 	VaultStorageClass string `pulumi:"vaultStorageClass"`
-	// The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+	// VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+	// - `STANDARD` - used in OSS, NAS and ECS File backup.
+	// - `OTS_BACKUP` -  used in OTS backup.
 	VaultType string `pulumi:"vaultType"`
 }
 
@@ -6000,60 +6882,57 @@ type GetVaultsVaultInput interface {
 }
 
 type GetVaultsVaultArgs struct {
-	// The name of the OSS bucket of the Vault.
+	// (String) The name of the OSS bucket of the Vault.
 	BucketName pulumi.StringInput `pulumi:"bucketName"`
-	// The amount of backup data. The unit is Byte.
+	// (String) The amount of backup data. The unit is Byte.
 	BytesDone pulumi.StringInput `pulumi:"bytesDone"`
-	// The creation time of the Vault. UNIX time in seconds.
+	// (String) The creation time of the Vault. UNIX time in seconds.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// Whether to enable the deduplication function for the database backup Vault.
+	// (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
 	Dedup pulumi.BoolInput `pulumi:"dedup"`
-	// The description of the vault.
+	// (String) The description of the vault.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of vault.
+	// (String) The ID of vault.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Index available.
+	// (Bool) (Not yet open) Index available.
 	IndexAvailable pulumi.BoolInput `pulumi:"indexAvailable"`
-	// Index level.
+	// (String) (Not yet open) Index level.
 	IndexLevel pulumi.StringInput `pulumi:"indexLevel"`
-	// Index update time.
+	// (String) (Not yet open) Index update time.
 	IndexUpdateTime pulumi.StringInput `pulumi:"indexUpdateTime"`
-	// The time of the last remote backup synchronization.
+	// (String) The time of the last remote backup synchronization.
 	LatestReplicationTime pulumi.StringInput `pulumi:"latestReplicationTime"`
-	// Billing model, possible values:
-	// * `FREE` is not billed
-	// * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-	// * `V2` new version of metering mode
-	// * `AEGIS` Billing method for cloud security use
-	// * `UNI_BACKUP` the backup of deduplication database
-	// * `ARCHIVE` archive library.
+	// (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Whether it is a remote backup warehouse. It's a boolean value.
+	// (Bool) Whether it is a remote backup warehouse. It's a boolean value.
 	Replication pulumi.BoolInput `pulumi:"replication"`
-	// The region ID to which the remote backup Vault belongs.
+	// (String) The region ID to which the remote backup Vault belongs.
 	ReplicationSourceRegionId pulumi.StringInput `pulumi:"replicationSourceRegionId"`
-	// The source vault ID of the remote backup Vault.
+	// (String) The source vault ID of the remote backup Vault.
 	ReplicationSourceVaultId pulumi.StringInput `pulumi:"replicationSourceVaultId"`
-	// Warehouse-level data retention days, only valid for archive libraries.
+	// (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
 	Retention pulumi.StringInput `pulumi:"retention"`
-	// Whether to enable the backup search function.
-	SearchEnabled pulumi.BoolInput        `pulumi:"searchEnabled"`
-	SourceTypes   pulumi.StringArrayInput `pulumi:"sourceTypes"`
+	// (Bool) (Not yet open) Whether to enable the backup search function.
+	SearchEnabled pulumi.BoolInput `pulumi:"searchEnabled"`
+	// (List) The list of data source types supported by the vault.
+	SourceTypes pulumi.StringArrayInput `pulumi:"sourceTypes"`
 	// The status of Vault. Valid values: `CREATED`, `ERROR`, `UNKNOWN`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Backup vault storage usage. The unit is Byte.
+	// (String) Backup vault storage usage. The unit is Byte.
 	StorageSize pulumi.StringInput `pulumi:"storageSize"`
-	// The update time of the Vault. UNIX time in seconds.
+	// (String) The update time of the Vault. UNIX time in seconds.
 	UpdatedTime pulumi.StringInput `pulumi:"updatedTime"`
-	// The ID of vault, same as `id`.
+	// (String) The ID of vault, same as `id`.
 	VaultId pulumi.StringInput `pulumi:"vaultId"`
-	// The name of vault.
+	// (String) The name of vault.
 	VaultName pulumi.StringInput `pulumi:"vaultName"`
-	// Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+	// (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
 	VaultStatusMessage pulumi.StringInput `pulumi:"vaultStatusMessage"`
-	// The storage class of vault. Valid values: `STANDARD`.
+	// (String) The storage class of vault. Valid values: `STANDARD`.
 	VaultStorageClass pulumi.StringInput `pulumi:"vaultStorageClass"`
-	// The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+	// VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+	// - `STANDARD` - used in OSS, NAS and ECS File backup.
+	// - `OTS_BACKUP` -  used in OTS backup.
 	VaultType pulumi.StringInput `pulumi:"vaultType"`
 }
 
@@ -6108,92 +6987,87 @@ func (o GetVaultsVaultOutput) ToGetVaultsVaultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The name of the OSS bucket of the Vault.
+// (String) The name of the OSS bucket of the Vault.
 func (o GetVaultsVaultOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.BucketName }).(pulumi.StringOutput)
 }
 
-// The amount of backup data. The unit is Byte.
+// (String) The amount of backup data. The unit is Byte.
 func (o GetVaultsVaultOutput) BytesDone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.BytesDone }).(pulumi.StringOutput)
 }
 
-// The creation time of the Vault. UNIX time in seconds.
+// (String) The creation time of the Vault. UNIX time in seconds.
 func (o GetVaultsVaultOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// Whether to enable the deduplication function for the database backup Vault.
+// (Bool) (Internal use) Whether to enable the deduplication function for the database backup Vault.
 func (o GetVaultsVaultOutput) Dedup() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetVaultsVault) bool { return v.Dedup }).(pulumi.BoolOutput)
 }
 
-// The description of the vault.
+// (String) The description of the vault.
 func (o GetVaultsVaultOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of vault.
+// (String) The ID of vault.
 func (o GetVaultsVaultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Index available.
+// (Bool) (Not yet open) Index available.
 func (o GetVaultsVaultOutput) IndexAvailable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetVaultsVault) bool { return v.IndexAvailable }).(pulumi.BoolOutput)
 }
 
-// Index level.
+// (String) (Not yet open) Index level.
 func (o GetVaultsVaultOutput) IndexLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.IndexLevel }).(pulumi.StringOutput)
 }
 
-// Index update time.
+// (String) (Not yet open) Index update time.
 func (o GetVaultsVaultOutput) IndexUpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.IndexUpdateTime }).(pulumi.StringOutput)
 }
 
-// The time of the last remote backup synchronization.
+// (String) The time of the last remote backup synchronization.
 func (o GetVaultsVaultOutput) LatestReplicationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.LatestReplicationTime }).(pulumi.StringOutput)
 }
 
-// Billing model, possible values:
-// * `FREE` is not billed
-// * `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items
-// * `V2` new version of metering mode
-// * `AEGIS` Billing method for cloud security use
-// * `UNI_BACKUP` the backup of deduplication database
-// * `ARCHIVE` archive library.
+// (String) Billing model, possible values: `FREE` is not billed, `V1` common vault billing model, including back-end storage capacity, client licenses and other billing items, `V2` new version of metering mode, `AEGIS` Billing method for cloud security use, `UNI_BACKUP` the backup of deduplication database, `ARCHIVE` archive library.
 func (o GetVaultsVaultOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Whether it is a remote backup warehouse. It's a boolean value.
+// (Bool) Whether it is a remote backup warehouse. It's a boolean value.
 func (o GetVaultsVaultOutput) Replication() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetVaultsVault) bool { return v.Replication }).(pulumi.BoolOutput)
 }
 
-// The region ID to which the remote backup Vault belongs.
+// (String) The region ID to which the remote backup Vault belongs.
 func (o GetVaultsVaultOutput) ReplicationSourceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.ReplicationSourceRegionId }).(pulumi.StringOutput)
 }
 
-// The source vault ID of the remote backup Vault.
+// (String) The source vault ID of the remote backup Vault.
 func (o GetVaultsVaultOutput) ReplicationSourceVaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.ReplicationSourceVaultId }).(pulumi.StringOutput)
 }
 
-// Warehouse-level data retention days, only valid for archive libraries.
+// (String) (Not yet open) Warehouse-level data retention days, only valid for archive libraries.
 func (o GetVaultsVaultOutput) Retention() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.Retention }).(pulumi.StringOutput)
 }
 
-// Whether to enable the backup search function.
+// (Bool) (Not yet open) Whether to enable the backup search function.
 func (o GetVaultsVaultOutput) SearchEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetVaultsVault) bool { return v.SearchEnabled }).(pulumi.BoolOutput)
 }
 
+// (List) The list of data source types supported by the vault.
 func (o GetVaultsVaultOutput) SourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVaultsVault) []string { return v.SourceTypes }).(pulumi.StringArrayOutput)
 }
@@ -6203,37 +7077,39 @@ func (o GetVaultsVaultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Backup vault storage usage. The unit is Byte.
+// (String) Backup vault storage usage. The unit is Byte.
 func (o GetVaultsVaultOutput) StorageSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.StorageSize }).(pulumi.StringOutput)
 }
 
-// The update time of the Vault. UNIX time in seconds.
+// (String) The update time of the Vault. UNIX time in seconds.
 func (o GetVaultsVaultOutput) UpdatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.UpdatedTime }).(pulumi.StringOutput)
 }
 
-// The ID of vault, same as `id`.
+// (String) The ID of vault, same as `id`.
 func (o GetVaultsVaultOutput) VaultId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.VaultId }).(pulumi.StringOutput)
 }
 
-// The name of vault.
+// (String) The name of vault.
 func (o GetVaultsVaultOutput) VaultName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.VaultName }).(pulumi.StringOutput)
 }
 
-// Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
+// (String) Error status information of Vault. Only valid for remote backup warehouses. Only the remote backup warehouse is valid.
 func (o GetVaultsVaultOutput) VaultStatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.VaultStatusMessage }).(pulumi.StringOutput)
 }
 
-// The storage class of vault. Valid values: `STANDARD`.
+// (String) The storage class of vault. Valid values: `STANDARD`.
 func (o GetVaultsVaultOutput) VaultStorageClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.VaultStorageClass }).(pulumi.StringOutput)
 }
 
-// The type of Vault. Valid values: `STANDARD`,`OTS_BACKUP`.
+// VaultType. Valid values: `STANDARD`,`OTS_BACKUP`.
+// - `STANDARD` - used in OSS, NAS and ECS File backup.
+// - `OTS_BACKUP` -  used in OTS backup.
 func (o GetVaultsVaultOutput) VaultType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVaultsVault) string { return v.VaultType }).(pulumi.StringOutput)
 }
@@ -6307,6 +7183,14 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOtsBackupPlansPlanOtsDetailArrayInput)(nil)).Elem(), GetOtsBackupPlansPlanOtsDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOtsSnapshotsSnapshotInput)(nil)).Elem(), GetOtsSnapshotsSnapshotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetOtsSnapshotsSnapshotArrayInput)(nil)).Elem(), GetOtsSnapshotsSnapshotArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourceSnapshotsSnapshotInput)(nil)).Elem(), GetProtectedResourceSnapshotsSnapshotArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourceSnapshotsSnapshotArrayInput)(nil)).Elem(), GetProtectedResourceSnapshotsSnapshotArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourceSnapshotsTimeoutsInput)(nil)).Elem(), GetProtectedResourceSnapshotsTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourceSnapshotsTimeoutsPtrInput)(nil)).Elem(), GetProtectedResourceSnapshotsTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourcesResourceInput)(nil)).Elem(), GetProtectedResourcesResourceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourcesResourceArrayInput)(nil)).Elem(), GetProtectedResourcesResourceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourcesTimeoutsInput)(nil)).Elem(), GetProtectedResourcesTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetProtectedResourcesTimeoutsPtrInput)(nil)).Elem(), GetProtectedResourcesTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetReplicationVaultRegionsRegionInput)(nil)).Elem(), GetReplicationVaultRegionsRegionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetReplicationVaultRegionsRegionArrayInput)(nil)).Elem(), GetReplicationVaultRegionsRegionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetRestoreJobsJobInput)(nil)).Elem(), GetRestoreJobsJobArgs{})
@@ -6371,6 +7255,14 @@ func init() {
 	pulumi.RegisterOutputType(GetOtsBackupPlansPlanOtsDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetOtsSnapshotsSnapshotOutput{})
 	pulumi.RegisterOutputType(GetOtsSnapshotsSnapshotArrayOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourceSnapshotsSnapshotOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourceSnapshotsSnapshotArrayOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourceSnapshotsTimeoutsOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourceSnapshotsTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourcesResourceOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourcesResourceArrayOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourcesTimeoutsOutput{})
+	pulumi.RegisterOutputType(GetProtectedResourcesTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(GetReplicationVaultRegionsRegionOutput{})
 	pulumi.RegisterOutputType(GetReplicationVaultRegionsRegionArrayOutput{})
 	pulumi.RegisterOutputType(GetRestoreJobsJobOutput{})

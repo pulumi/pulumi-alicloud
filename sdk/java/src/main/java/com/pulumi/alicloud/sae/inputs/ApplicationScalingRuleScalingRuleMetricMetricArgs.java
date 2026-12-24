@@ -42,7 +42,8 @@ public final class ApplicationScalingRuleScalingRuleMetricMetricArgs extends com
      * - SLB_RT: The average response time of public network SLB within 15 seconds.
      * - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
      * - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-     *   **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+     * 
+     * &gt; **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
      * 
      */
     @Import(name="metricType")
@@ -59,7 +60,8 @@ public final class ApplicationScalingRuleScalingRuleMetricMetricArgs extends com
      * - SLB_RT: The average response time of public network SLB within 15 seconds.
      * - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
      * - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-     *   **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+     * 
+     * &gt; **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
      * 
      */
     public Optional<Output<String>> metricType() {
@@ -187,7 +189,8 @@ public final class ApplicationScalingRuleScalingRuleMetricMetricArgs extends com
          * - SLB_RT: The average response time of public network SLB within 15 seconds.
          * - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
          * - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-         *   **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+         * 
+         * &gt; **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
          * 
          * @return builder
          * 
@@ -208,7 +211,8 @@ public final class ApplicationScalingRuleScalingRuleMetricMetricArgs extends com
          * - SLB_RT: The average response time of public network SLB within 15 seconds.
          * - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
          * - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-         *   **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+         * 
+         * &gt; **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
          * 
          * @return builder
          * 

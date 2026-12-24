@@ -8,25 +8,70 @@ import com.pulumi.alicloud.polardb.inputs.GetAccountsArgs;
 import com.pulumi.alicloud.polardb.inputs.GetAccountsPlainArgs;
 import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
 import com.pulumi.alicloud.polardb.inputs.GetClustersPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetCrossCloudLevelsArgs;
+import com.pulumi.alicloud.polardb.inputs.GetCrossCloudLevelsPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
+import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsPlainArgs;
 import com.pulumi.alicloud.polardb.inputs.GetDatabasesArgs;
 import com.pulumi.alicloud.polardb.inputs.GetDatabasesPlainArgs;
 import com.pulumi.alicloud.polardb.inputs.GetEndpointsArgs;
 import com.pulumi.alicloud.polardb.inputs.GetEndpointsPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayBudgetPoliciesArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayBudgetPoliciesPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumerGroupsArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumerGroupsPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumersArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumersPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayCostRulesArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayCostRulesPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayModelApisArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayModelApisPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayModelServicesArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayModelServicesPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayRateLimitPoliciesArgs;
+import com.pulumi.alicloud.polardb.inputs.GetGatewayRateLimitPoliciesPlainArgs;
 import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
 import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetKnowledgeBasesArgs;
+import com.pulumi.alicloud.polardb.inputs.GetKnowledgeBasesPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetLakebaseTenantTokenArgs;
+import com.pulumi.alicloud.polardb.inputs.GetLakebaseTenantTokenPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetNetworkChannelsArgs;
+import com.pulumi.alicloud.polardb.inputs.GetNetworkChannelsPlainArgs;
 import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
 import com.pulumi.alicloud.polardb.inputs.GetNodeClassesPlainArgs;
 import com.pulumi.alicloud.polardb.inputs.GetParameterGroupsArgs;
 import com.pulumi.alicloud.polardb.inputs.GetParameterGroupsPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesPlainArgs;
+import com.pulumi.alicloud.polardb.inputs.GetSearchArgs;
+import com.pulumi.alicloud.polardb.inputs.GetSearchPlainArgs;
 import com.pulumi.alicloud.polardb.inputs.GetZonesArgs;
 import com.pulumi.alicloud.polardb.inputs.GetZonesPlainArgs;
 import com.pulumi.alicloud.polardb.outputs.GetAccountsResult;
 import com.pulumi.alicloud.polardb.outputs.GetClustersResult;
+import com.pulumi.alicloud.polardb.outputs.GetCrossCloudLevelsResult;
+import com.pulumi.alicloud.polardb.outputs.GetCrossCloudRegionMappingsResult;
+import com.pulumi.alicloud.polardb.outputs.GetCrossCloudRegionsResult;
 import com.pulumi.alicloud.polardb.outputs.GetDatabasesResult;
 import com.pulumi.alicloud.polardb.outputs.GetEndpointsResult;
+import com.pulumi.alicloud.polardb.outputs.GetGatewayBudgetPoliciesResult;
+import com.pulumi.alicloud.polardb.outputs.GetGatewayConsumerGroupsResult;
+import com.pulumi.alicloud.polardb.outputs.GetGatewayConsumersResult;
+import com.pulumi.alicloud.polardb.outputs.GetGatewayCostRulesResult;
+import com.pulumi.alicloud.polardb.outputs.GetGatewayModelApisResult;
+import com.pulumi.alicloud.polardb.outputs.GetGatewayModelServicesResult;
+import com.pulumi.alicloud.polardb.outputs.GetGatewayRateLimitPoliciesResult;
 import com.pulumi.alicloud.polardb.outputs.GetGlobalDatabaseNetworksResult;
+import com.pulumi.alicloud.polardb.outputs.GetKnowledgeBasesResult;
+import com.pulumi.alicloud.polardb.outputs.GetLakebaseTenantTokenResult;
+import com.pulumi.alicloud.polardb.outputs.GetNetworkChannelsResult;
 import com.pulumi.alicloud.polardb.outputs.GetNodeClassesResult;
 import com.pulumi.alicloud.polardb.outputs.GetParameterGroupsResult;
+import com.pulumi.alicloud.polardb.outputs.GetPolarFsInstancesResult;
+import com.pulumi.alicloud.polardb.outputs.GetSearchResult;
 import com.pulumi.alicloud.polardb.outputs.GetZonesResult;
 import com.pulumi.core.Output;
 import com.pulumi.core.TypeShape;
@@ -522,75 +567,7 @@ public final class PolardbFunctions {
      * 
      * &gt; **NOTE:** Available since v1.66.0+.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         final var polardbClustersDs = PolardbFunctions.getClusters(GetClustersArgs.builder()
-     *             .descriptionRegex(cluster.id())
-     *             .status("Running")
-     *             .build());
-     * 
-     *         ctx.export("firstPolardbClusterId", polardbClustersDs.applyValue(_polardbClustersDs -> _polardbClustersDs.clusters().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
      * 
      */
     public static Output<GetClustersResult> getClusters() {
@@ -602,75 +579,7 @@ public final class PolardbFunctions {
      * 
      * &gt; **NOTE:** Available since v1.66.0+.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         final var polardbClustersDs = PolardbFunctions.getClusters(GetClustersArgs.builder()
-     *             .descriptionRegex(cluster.id())
-     *             .status("Running")
-     *             .build());
-     * 
-     *         ctx.export("firstPolardbClusterId", polardbClustersDs.applyValue(_polardbClustersDs -> _polardbClustersDs.clusters().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
      * 
      */
     public static CompletableFuture<GetClustersResult> getClustersPlain() {
@@ -682,75 +591,7 @@ public final class PolardbFunctions {
      * 
      * &gt; **NOTE:** Available since v1.66.0+.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         final var polardbClustersDs = PolardbFunctions.getClusters(GetClustersArgs.builder()
-     *             .descriptionRegex(cluster.id())
-     *             .status("Running")
-     *             .build());
-     * 
-     *         ctx.export("firstPolardbClusterId", polardbClustersDs.applyValue(_polardbClustersDs -> _polardbClustersDs.clusters().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
      * 
      */
     public static Output<GetClustersResult> getClusters(GetClustersArgs args) {
@@ -762,75 +603,7 @@ public final class PolardbFunctions {
      * 
      * &gt; **NOTE:** Available since v1.66.0+.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         final var polardbClustersDs = PolardbFunctions.getClusters(GetClustersArgs.builder()
-     *             .descriptionRegex(cluster.id())
-     *             .status("Running")
-     *             .build());
-     * 
-     *         ctx.export("firstPolardbClusterId", polardbClustersDs.applyValue(_polardbClustersDs -> _polardbClustersDs.clusters().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
      * 
      */
     public static CompletableFuture<GetClustersResult> getClustersPlain(GetClustersPlainArgs args) {
@@ -842,75 +615,7 @@ public final class PolardbFunctions {
      * 
      * &gt; **NOTE:** Available since v1.66.0+.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         final var polardbClustersDs = PolardbFunctions.getClusters(GetClustersArgs.builder()
-     *             .descriptionRegex(cluster.id())
-     *             .status("Running")
-     *             .build());
-     * 
-     *         ctx.export("firstPolardbClusterId", polardbClustersDs.applyValue(_polardbClustersDs -> _polardbClustersDs.clusters().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
      * 
      */
     public static Output<GetClustersResult> getClusters(GetClustersArgs args, InvokeOptions options) {
@@ -922,75 +627,7 @@ public final class PolardbFunctions {
      * 
      * &gt; **NOTE:** Available since v1.66.0+.
      * 
-     * ## Example Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         final var polardbClustersDs = PolardbFunctions.getClusters(GetClustersArgs.builder()
-     *             .descriptionRegex(cluster.id())
-     *             .status("Running")
-     *             .build());
-     * 
-     *         ctx.export("firstPolardbClusterId", polardbClustersDs.applyValue(_polardbClustersDs -> _polardbClustersDs.clusters().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
+     * &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
      * 
      */
     public static Output<GetClustersResult> getClusters(GetClustersArgs args, InvokeOutputOptions options) {
@@ -1002,6 +639,72 @@ public final class PolardbFunctions {
      * 
      * &gt; **NOTE:** Available since v1.66.0+.
      * 
+     * &gt; **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
+     * 
+     */
+    public static CompletableFuture<GetClustersResult> getClustersPlain(GetClustersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getClusters:getClusters", TypeShape.of(GetClustersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud supported specifications (levels) of a cross-cloud resource pool. The resource pool ID (`projectId`) can be queried with the `alicloud.polardb.getCrossCloudRegions` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCrossCloudLevelsResult> getCrossCloudLevels(GetCrossCloudLevelsArgs args) {
+        return getCrossCloudLevels(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud supported specifications (levels) of a cross-cloud resource pool. The resource pool ID (`projectId`) can be queried with the `alicloud.polardb.getCrossCloudRegions` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudLevelsResult> getCrossCloudLevelsPlain(GetCrossCloudLevelsPlainArgs args) {
+        return getCrossCloudLevelsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud supported specifications (levels) of a cross-cloud resource pool. The resource pool ID (`projectId`) can be queried with the `alicloud.polardb.getCrossCloudRegions` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCrossCloudLevelsResult> getCrossCloudLevels(GetCrossCloudLevelsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getCrossCloudLevels:getCrossCloudLevels", TypeShape.of(GetCrossCloudLevelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud supported specifications (levels) of a cross-cloud resource pool. The resource pool ID (`projectId`) can be queried with the `alicloud.polardb.getCrossCloudRegions` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static Output<GetCrossCloudLevelsResult> getCrossCloudLevels(GetCrossCloudLevelsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getCrossCloudLevels:getCrossCloudLevels", TypeShape.of(GetCrossCloudLevelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud supported specifications (levels) of a cross-cloud resource pool. The resource pool ID (`projectId`) can be queried with the `alicloud.polardb.getCrossCloudRegions` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudLevelsResult> getCrossCloudLevelsPlain(GetCrossCloudLevelsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getCrossCloudLevels:getCrossCloudLevels", TypeShape.of(GetCrossCloudLevelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud region mappings: each entry maps a region of the third-party cloud to the corresponding Alibaba Cloud region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1012,14 +715,7 @@ public final class PolardbFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetClustersArgs;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -1033,48 +729,592 @@ public final class PolardbFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
+     *         final var default = PolardbFunctions.getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
      *             .build());
      * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         final var polardbClustersDs = PolardbFunctions.getClusters(GetClustersArgs.builder()
-     *             .descriptionRegex(cluster.id())
-     *             .status("Running")
-     *             .build());
-     * 
-     *         ctx.export("firstPolardbClusterId", polardbClustersDs.applyValue(_polardbClustersDs -> _polardbClustersDs.clusters().get(0).id()));
+     *         ctx.export("polardbCrossCloudRegionMappings", default_.mappings());
      *     }
      * }
      * }
      * </pre>
      * 
      */
-    public static CompletableFuture<GetClustersResult> getClustersPlain(GetClustersPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("alicloud:polardb/getClusters:getClusters", TypeShape.of(GetClustersResult.class), args, Utilities.withVersion(options));
+    public static Output<GetCrossCloudRegionMappingsResult> getCrossCloudRegionMappings() {
+        return getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud region mappings: each entry maps a region of the third-party cloud to the corresponding Alibaba Cloud region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegionMappings", default_.mappings());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudRegionMappingsResult> getCrossCloudRegionMappingsPlain() {
+        return getCrossCloudRegionMappingsPlain(GetCrossCloudRegionMappingsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud region mappings: each entry maps a region of the third-party cloud to the corresponding Alibaba Cloud region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegionMappings", default_.mappings());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCrossCloudRegionMappingsResult> getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs args) {
+        return getCrossCloudRegionMappings(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud region mappings: each entry maps a region of the third-party cloud to the corresponding Alibaba Cloud region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegionMappings", default_.mappings());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudRegionMappingsResult> getCrossCloudRegionMappingsPlain(GetCrossCloudRegionMappingsPlainArgs args) {
+        return getCrossCloudRegionMappingsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud region mappings: each entry maps a region of the third-party cloud to the corresponding Alibaba Cloud region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegionMappings", default_.mappings());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCrossCloudRegionMappingsResult> getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getCrossCloudRegionMappings:getCrossCloudRegionMappings", TypeShape.of(GetCrossCloudRegionMappingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud region mappings: each entry maps a region of the third-party cloud to the corresponding Alibaba Cloud region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegionMappings", default_.mappings());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCrossCloudRegionMappingsResult> getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getCrossCloudRegionMappings:getCrossCloudRegionMappings", TypeShape.of(GetCrossCloudRegionMappingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud region mappings: each entry maps a region of the third-party cloud to the corresponding Alibaba Cloud region.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionMappingsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegionMappings(GetCrossCloudRegionMappingsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegionMappings", default_.mappings());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudRegionMappingsResult> getCrossCloudRegionMappingsPlain(GetCrossCloudRegionMappingsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getCrossCloudRegionMappings:getCrossCloudRegionMappings", TypeShape.of(GetCrossCloudRegionMappingsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud opened regions, optionally filtered by cloud provider and database engine. Each region belongs to a cross-cloud resource pool, whose ID is required by the `alicloud.polardb.getCrossCloudLevels` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegions(GetCrossCloudRegionsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .dbType("MySQL")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegions", default_.regions());
+     *         ctx.export("polardbCrossCloudResourcePoolIds", default_.regions().stream().map(element -> element.projectId()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCrossCloudRegionsResult> getCrossCloudRegions() {
+        return getCrossCloudRegions(GetCrossCloudRegionsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud opened regions, optionally filtered by cloud provider and database engine. Each region belongs to a cross-cloud resource pool, whose ID is required by the `alicloud.polardb.getCrossCloudLevels` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegions(GetCrossCloudRegionsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .dbType("MySQL")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegions", default_.regions());
+     *         ctx.export("polardbCrossCloudResourcePoolIds", default_.regions().stream().map(element -> element.projectId()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudRegionsResult> getCrossCloudRegionsPlain() {
+        return getCrossCloudRegionsPlain(GetCrossCloudRegionsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud opened regions, optionally filtered by cloud provider and database engine. Each region belongs to a cross-cloud resource pool, whose ID is required by the `alicloud.polardb.getCrossCloudLevels` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegions(GetCrossCloudRegionsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .dbType("MySQL")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegions", default_.regions());
+     *         ctx.export("polardbCrossCloudResourcePoolIds", default_.regions().stream().map(element -> element.projectId()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCrossCloudRegionsResult> getCrossCloudRegions(GetCrossCloudRegionsArgs args) {
+        return getCrossCloudRegions(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud opened regions, optionally filtered by cloud provider and database engine. Each region belongs to a cross-cloud resource pool, whose ID is required by the `alicloud.polardb.getCrossCloudLevels` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegions(GetCrossCloudRegionsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .dbType("MySQL")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegions", default_.regions());
+     *         ctx.export("polardbCrossCloudResourcePoolIds", default_.regions().stream().map(element -> element.projectId()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudRegionsResult> getCrossCloudRegionsPlain(GetCrossCloudRegionsPlainArgs args) {
+        return getCrossCloudRegionsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud opened regions, optionally filtered by cloud provider and database engine. Each region belongs to a cross-cloud resource pool, whose ID is required by the `alicloud.polardb.getCrossCloudLevels` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegions(GetCrossCloudRegionsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .dbType("MySQL")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegions", default_.regions());
+     *         ctx.export("polardbCrossCloudResourcePoolIds", default_.regions().stream().map(element -> element.projectId()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCrossCloudRegionsResult> getCrossCloudRegions(GetCrossCloudRegionsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getCrossCloudRegions:getCrossCloudRegions", TypeShape.of(GetCrossCloudRegionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud opened regions, optionally filtered by cloud provider and database engine. Each region belongs to a cross-cloud resource pool, whose ID is required by the `alicloud.polardb.getCrossCloudLevels` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegions(GetCrossCloudRegionsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .dbType("MySQL")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegions", default_.regions());
+     *         ctx.export("polardbCrossCloudResourcePoolIds", default_.regions().stream().map(element -> element.projectId()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetCrossCloudRegionsResult> getCrossCloudRegions(GetCrossCloudRegionsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getCrossCloudRegions:getCrossCloudRegions", TypeShape.of(GetCrossCloudRegionsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides a list of PolarDB cross-cloud opened regions, optionally filtered by cloud provider and database engine. Each region belongs to a cross-cloud resource pool, whose ID is required by the `alicloud.polardb.getCrossCloudLevels` data source.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetCrossCloudRegionsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = PolardbFunctions.getCrossCloudRegions(GetCrossCloudRegionsArgs.builder()
+     *             .cloudProvider("HuaweiCloud")
+     *             .dbType("MySQL")
+     *             .build());
+     * 
+     *         ctx.export("polardbCrossCloudRegions", default_.regions());
+     *         ctx.export("polardbCrossCloudResourcePoolIds", default_.regions().stream().map(element -> element.projectId()).collect(toList()));
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetCrossCloudRegionsResult> getCrossCloudRegionsPlain(GetCrossCloudRegionsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getCrossCloudRegions:getCrossCloudRegions", TypeShape.of(GetCrossCloudRegionsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * The `alicloud.polardb.getDatabases` data source provides a collection of PolarDB cluster database available in Alibaba Cloud account.
@@ -1972,13 +2212,11 @@ public final class PolardbFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:polardb/getEndpoints:getEndpoints", TypeShape.of(GetEndpointsResult.class), args, Utilities.withVersion(options));
     }
     /**
-     * This data source provides the PolarDB Global Database Networks of the current Alibaba Cloud user.
+     * Provides a list of PolarDB AI Gateway Budget Policies.
      * 
-     * &gt; **NOTE:** Available since v1.181.0+.
+     * &gt; **NOTE:** Available since v2.1.0.
      * 
      * ## Example Usage
-     * 
-     * Basic Usage
      * 
      * <pre>
      * {@code
@@ -1988,16 +2226,7 @@ public final class PolardbFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayBudgetPoliciesArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -2011,53 +2240,1485 @@ public final class PolardbFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
+     *         final var example = PolardbFunctions.getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .budgetDimensionType("Consumer")
      *             .build());
      * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
-     *             .dbClusterId(cluster.id())
-     *             .description(cluster.id())
-     *             .build());
-     * 
-     *         final var ids = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .ids(defaultGlobalDatabaseNetwork.id())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId1", ids.applyValue(_ids -> _ids.networks().get(0).id()));
-     *         final var description = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .description(defaultGlobalDatabaseNetwork.description())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId2", description.applyValue(_description -> _description.networks().get(0).id()));
      *     }
      * }
      * }
      * </pre>
+     * 
+     */
+    public static Output<GetGatewayBudgetPoliciesResult> getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs args) {
+        return getGatewayBudgetPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Budget Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayBudgetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .budgetDimensionType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayBudgetPoliciesResult> getGatewayBudgetPoliciesPlain(GetGatewayBudgetPoliciesPlainArgs args) {
+        return getGatewayBudgetPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Budget Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayBudgetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .budgetDimensionType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayBudgetPoliciesResult> getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayBudgetPolicies:getGatewayBudgetPolicies", TypeShape.of(GetGatewayBudgetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Budget Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayBudgetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .budgetDimensionType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayBudgetPoliciesResult> getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayBudgetPolicies:getGatewayBudgetPolicies", TypeShape.of(GetGatewayBudgetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Budget Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayBudgetPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayBudgetPolicies(GetGatewayBudgetPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .budgetDimensionType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayBudgetPoliciesResult> getGatewayBudgetPoliciesPlain(GetGatewayBudgetPoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGatewayBudgetPolicies:getGatewayBudgetPolicies", TypeShape.of(GetGatewayBudgetPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumer Groups.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayConsumerGroupsResult> getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs args) {
+        return getGatewayConsumerGroups(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumer Groups.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayConsumerGroupsResult> getGatewayConsumerGroupsPlain(GetGatewayConsumerGroupsPlainArgs args) {
+        return getGatewayConsumerGroupsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumer Groups.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayConsumerGroupsResult> getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayConsumerGroups:getGatewayConsumerGroups", TypeShape.of(GetGatewayConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumer Groups.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayConsumerGroupsResult> getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayConsumerGroups:getGatewayConsumerGroups", TypeShape.of(GetGatewayConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumer Groups.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumerGroupsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumerGroups(GetGatewayConsumerGroupsArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayConsumerGroupsResult> getGatewayConsumerGroupsPlain(GetGatewayConsumerGroupsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGatewayConsumerGroups:getGatewayConsumerGroups", TypeShape.of(GetGatewayConsumerGroupsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumers. API keys are deliberately omitted.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumers(GetGatewayConsumersArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .consumerGroupId(exampleAlicloudPolardbGatewayConsumerGroup.get("consumerGroupId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayConsumersResult> getGatewayConsumers(GetGatewayConsumersArgs args) {
+        return getGatewayConsumers(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumers. API keys are deliberately omitted.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumers(GetGatewayConsumersArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .consumerGroupId(exampleAlicloudPolardbGatewayConsumerGroup.get("consumerGroupId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayConsumersResult> getGatewayConsumersPlain(GetGatewayConsumersPlainArgs args) {
+        return getGatewayConsumersPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumers. API keys are deliberately omitted.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumers(GetGatewayConsumersArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .consumerGroupId(exampleAlicloudPolardbGatewayConsumerGroup.get("consumerGroupId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayConsumersResult> getGatewayConsumers(GetGatewayConsumersArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayConsumers:getGatewayConsumers", TypeShape.of(GetGatewayConsumersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumers. API keys are deliberately omitted.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumers(GetGatewayConsumersArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .consumerGroupId(exampleAlicloudPolardbGatewayConsumerGroup.get("consumerGroupId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayConsumersResult> getGatewayConsumers(GetGatewayConsumersArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayConsumers:getGatewayConsumers", TypeShape.of(GetGatewayConsumersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Consumers. API keys are deliberately omitted.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayConsumersArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayConsumers(GetGatewayConsumersArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .consumerGroupId(exampleAlicloudPolardbGatewayConsumerGroup.get("consumerGroupId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayConsumersResult> getGatewayConsumersPlain(GetGatewayConsumersPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGatewayConsumers:getGatewayConsumers", TypeShape.of(GetGatewayConsumersResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway cost rules.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayCostRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayCostRules(GetGatewayCostRulesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .modelServiceId(exampleAlicloudPolardbGatewayModelService.get("modelServiceId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayCostRulesResult> getGatewayCostRules(GetGatewayCostRulesArgs args) {
+        return getGatewayCostRules(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway cost rules.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayCostRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayCostRules(GetGatewayCostRulesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .modelServiceId(exampleAlicloudPolardbGatewayModelService.get("modelServiceId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayCostRulesResult> getGatewayCostRulesPlain(GetGatewayCostRulesPlainArgs args) {
+        return getGatewayCostRulesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway cost rules.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayCostRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayCostRules(GetGatewayCostRulesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .modelServiceId(exampleAlicloudPolardbGatewayModelService.get("modelServiceId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayCostRulesResult> getGatewayCostRules(GetGatewayCostRulesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayCostRules:getGatewayCostRules", TypeShape.of(GetGatewayCostRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway cost rules.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayCostRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayCostRules(GetGatewayCostRulesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .modelServiceId(exampleAlicloudPolardbGatewayModelService.get("modelServiceId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayCostRulesResult> getGatewayCostRules(GetGatewayCostRulesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayCostRules:getGatewayCostRules", TypeShape.of(GetGatewayCostRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway cost rules.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayCostRulesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayCostRules(GetGatewayCostRulesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .modelServiceId(exampleAlicloudPolardbGatewayModelService.get("modelServiceId"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayCostRulesResult> getGatewayCostRulesPlain(GetGatewayCostRulesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGatewayCostRules:getGatewayCostRules", TypeShape.of(GetGatewayCostRulesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model APIs.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelApisArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelApis(GetGatewayModelApisArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .status("Enable")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayModelApisResult> getGatewayModelApis(GetGatewayModelApisArgs args) {
+        return getGatewayModelApis(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model APIs.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelApisArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelApis(GetGatewayModelApisArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .status("Enable")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayModelApisResult> getGatewayModelApisPlain(GetGatewayModelApisPlainArgs args) {
+        return getGatewayModelApisPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model APIs.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelApisArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelApis(GetGatewayModelApisArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .status("Enable")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayModelApisResult> getGatewayModelApis(GetGatewayModelApisArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayModelApis:getGatewayModelApis", TypeShape.of(GetGatewayModelApisResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model APIs.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelApisArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelApis(GetGatewayModelApisArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .status("Enable")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayModelApisResult> getGatewayModelApis(GetGatewayModelApisArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayModelApis:getGatewayModelApis", TypeShape.of(GetGatewayModelApisResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model APIs.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelApisArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelApis(GetGatewayModelApisArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .status("Enable")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayModelApisResult> getGatewayModelApisPlain(GetGatewayModelApisPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGatewayModelApis:getGatewayModelApis", TypeShape.of(GetGatewayModelApisResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model services. API keys are intentionally not exported.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelServicesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelServices(GetGatewayModelServicesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .protocol("openai")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayModelServicesResult> getGatewayModelServices(GetGatewayModelServicesArgs args) {
+        return getGatewayModelServices(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model services. API keys are intentionally not exported.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelServicesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelServices(GetGatewayModelServicesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .protocol("openai")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayModelServicesResult> getGatewayModelServicesPlain(GetGatewayModelServicesPlainArgs args) {
+        return getGatewayModelServicesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model services. API keys are intentionally not exported.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelServicesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelServices(GetGatewayModelServicesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .protocol("openai")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayModelServicesResult> getGatewayModelServices(GetGatewayModelServicesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayModelServices:getGatewayModelServices", TypeShape.of(GetGatewayModelServicesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model services. API keys are intentionally not exported.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelServicesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelServices(GetGatewayModelServicesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .protocol("openai")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayModelServicesResult> getGatewayModelServices(GetGatewayModelServicesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayModelServices:getGatewayModelServices", TypeShape.of(GetGatewayModelServicesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway model services. API keys are intentionally not exported.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayModelServicesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayModelServices(GetGatewayModelServicesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .protocol("openai")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayModelServicesResult> getGatewayModelServicesPlain(GetGatewayModelServicesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGatewayModelServices:getGatewayModelServices", TypeShape.of(GetGatewayModelServicesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Rate Limit Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayRateLimitPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .scopeType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayRateLimitPoliciesResult> getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs args) {
+        return getGatewayRateLimitPolicies(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Rate Limit Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayRateLimitPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .scopeType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayRateLimitPoliciesResult> getGatewayRateLimitPoliciesPlain(GetGatewayRateLimitPoliciesPlainArgs args) {
+        return getGatewayRateLimitPoliciesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Rate Limit Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayRateLimitPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .scopeType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayRateLimitPoliciesResult> getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayRateLimitPolicies:getGatewayRateLimitPolicies", TypeShape.of(GetGatewayRateLimitPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Rate Limit Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayRateLimitPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .scopeType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetGatewayRateLimitPoliciesResult> getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getGatewayRateLimitPolicies:getGatewayRateLimitPolicies", TypeShape.of(GetGatewayRateLimitPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB AI Gateway Rate Limit Policies.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetGatewayRateLimitPoliciesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getGatewayRateLimitPolicies(GetGatewayRateLimitPoliciesArgs.builder()
+     *             .gatewayId(exampleAlicloudPolardbGateway.get("id"))
+     *             .scopeType("Consumer")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetGatewayRateLimitPoliciesResult> getGatewayRateLimitPoliciesPlain(GetGatewayRateLimitPoliciesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGatewayRateLimitPolicies:getGatewayRateLimitPolicies", TypeShape.of(GetGatewayRateLimitPoliciesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the PolarDB Global Database Networks of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.181.0+.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
      * 
      */
     public static Output<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworks() {
@@ -2072,85 +3733,6 @@ public final class PolardbFunctions {
      * 
      * Basic Usage
      * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
-     *             .dbClusterId(cluster.id())
-     *             .description(cluster.id())
-     *             .build());
-     * 
-     *         final var ids = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .ids(defaultGlobalDatabaseNetwork.id())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId1", ids.applyValue(_ids -> _ids.networks().get(0).id()));
-     *         final var description = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .description(defaultGlobalDatabaseNetwork.description())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId2", description.applyValue(_description -> _description.networks().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static CompletableFuture<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworksPlain() {
         return getGlobalDatabaseNetworksPlain(GetGlobalDatabaseNetworksPlainArgs.Empty, InvokeOptions.Empty);
@@ -2163,85 +3745,6 @@ public final class PolardbFunctions {
      * ## Example Usage
      * 
      * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
-     *             .dbClusterId(cluster.id())
-     *             .description(cluster.id())
-     *             .build());
-     * 
-     *         final var ids = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .ids(defaultGlobalDatabaseNetwork.id())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId1", ids.applyValue(_ids -> _ids.networks().get(0).id()));
-     *         final var description = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .description(defaultGlobalDatabaseNetwork.description())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId2", description.applyValue(_description -> _description.networks().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static Output<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs args) {
@@ -2256,85 +3759,6 @@ public final class PolardbFunctions {
      * 
      * Basic Usage
      * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
-     *             .dbClusterId(cluster.id())
-     *             .description(cluster.id())
-     *             .build());
-     * 
-     *         final var ids = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .ids(defaultGlobalDatabaseNetwork.id())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId1", ids.applyValue(_ids -> _ids.networks().get(0).id()));
-     *         final var description = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .description(defaultGlobalDatabaseNetwork.description())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId2", description.applyValue(_description -> _description.networks().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static CompletableFuture<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworksPlain(GetGlobalDatabaseNetworksPlainArgs args) {
         return getGlobalDatabaseNetworksPlain(args, InvokeOptions.Empty);
@@ -2347,85 +3771,6 @@ public final class PolardbFunctions {
      * ## Example Usage
      * 
      * Basic Usage
-     * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
-     *             .dbClusterId(cluster.id())
-     *             .description(cluster.id())
-     *             .build());
-     * 
-     *         final var ids = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .ids(defaultGlobalDatabaseNetwork.id())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId1", ids.applyValue(_ids -> _ids.networks().get(0).id()));
-     *         final var description = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .description(defaultGlobalDatabaseNetwork.description())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId2", description.applyValue(_description -> _description.networks().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
      * 
      */
     public static Output<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs args, InvokeOptions options) {
@@ -2440,85 +3785,6 @@ public final class PolardbFunctions {
      * 
      * Basic Usage
      * 
-     * <pre>
-     * {@code
-     * package generated_program;
-     * 
-     * import com.pulumi.Context;
-     * import com.pulumi.Pulumi;
-     * import com.pulumi.core.Output;
-     * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
-     * import java.util.ArrayList;
-     * import java.util.Arrays;
-     * import java.util.Map;
-     * import java.io.File;
-     * import java.nio.file.Files;
-     * import java.nio.file.Paths;
-     * 
-     * public class App {
-     *     public static void main(String[] args) {
-     *         Pulumi.run(App::stack);
-     *     }
-     * 
-     *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
-     *             .build());
-     * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
-     *             .dbClusterId(cluster.id())
-     *             .description(cluster.id())
-     *             .build());
-     * 
-     *         final var ids = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .ids(defaultGlobalDatabaseNetwork.id())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId1", ids.applyValue(_ids -> _ids.networks().get(0).id()));
-     *         final var description = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .description(defaultGlobalDatabaseNetwork.description())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId2", description.applyValue(_description -> _description.networks().get(0).id()));
-     *     }
-     * }
-     * }
-     * </pre>
-     * 
      */
     public static Output<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:polardb/getGlobalDatabaseNetworks:getGlobalDatabaseNetworks", TypeShape.of(GetGlobalDatabaseNetworksResult.class), args, Utilities.withVersion(options));
@@ -2532,6 +3798,108 @@ public final class PolardbFunctions {
      * 
      * Basic Usage
      * 
+     */
+    public static CompletableFuture<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworksPlain(GetGlobalDatabaseNetworksPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGlobalDatabaseNetworks:getGlobalDatabaseNetworks", TypeShape.of(GetGlobalDatabaseNetworksResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB Knowledge Bases.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Pass the ID of an existing PolarDB AI Knowledge Space as `knowledgeSpaceId`, and optionally filter by `keyword`, `status` or `ids`; the matched knowledge base IDs are backfilled into the state.
+     * 
+     */
+    public static Output<GetKnowledgeBasesResult> getKnowledgeBases() {
+        return getKnowledgeBases(GetKnowledgeBasesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB Knowledge Bases.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Pass the ID of an existing PolarDB AI Knowledge Space as `knowledgeSpaceId`, and optionally filter by `keyword`, `status` or `ids`; the matched knowledge base IDs are backfilled into the state.
+     * 
+     */
+    public static CompletableFuture<GetKnowledgeBasesResult> getKnowledgeBasesPlain() {
+        return getKnowledgeBasesPlain(GetKnowledgeBasesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB Knowledge Bases.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Pass the ID of an existing PolarDB AI Knowledge Space as `knowledgeSpaceId`, and optionally filter by `keyword`, `status` or `ids`; the matched knowledge base IDs are backfilled into the state.
+     * 
+     */
+    public static Output<GetKnowledgeBasesResult> getKnowledgeBases(GetKnowledgeBasesArgs args) {
+        return getKnowledgeBases(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB Knowledge Bases.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Pass the ID of an existing PolarDB AI Knowledge Space as `knowledgeSpaceId`, and optionally filter by `keyword`, `status` or `ids`; the matched knowledge base IDs are backfilled into the state.
+     * 
+     */
+    public static CompletableFuture<GetKnowledgeBasesResult> getKnowledgeBasesPlain(GetKnowledgeBasesPlainArgs args) {
+        return getKnowledgeBasesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB Knowledge Bases.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Pass the ID of an existing PolarDB AI Knowledge Space as `knowledgeSpaceId`, and optionally filter by `keyword`, `status` or `ids`; the matched knowledge base IDs are backfilled into the state.
+     * 
+     */
+    public static Output<GetKnowledgeBasesResult> getKnowledgeBases(GetKnowledgeBasesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getKnowledgeBases:getKnowledgeBases", TypeShape.of(GetKnowledgeBasesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB Knowledge Bases.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Pass the ID of an existing PolarDB AI Knowledge Space as `knowledgeSpaceId`, and optionally filter by `keyword`, `status` or `ids`; the matched knowledge base IDs are backfilled into the state.
+     * 
+     */
+    public static Output<GetKnowledgeBasesResult> getKnowledgeBases(GetKnowledgeBasesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getKnowledgeBases:getKnowledgeBases", TypeShape.of(GetKnowledgeBasesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB Knowledge Bases.
+     * 
+     * &gt; **NOTE:** Available since v2.7.0.
+     * 
+     * ## Example Usage
+     * 
+     * Pass the ID of an existing PolarDB AI Knowledge Space as `knowledgeSpaceId`, and optionally filter by `keyword`, `status` or `ids`; the matched knowledge base IDs are backfilled into the state.
+     * 
+     */
+    public static CompletableFuture<GetKnowledgeBasesResult> getKnowledgeBasesPlain(GetKnowledgeBasesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getKnowledgeBases:getKnowledgeBases", TypeShape.of(GetKnowledgeBasesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Lakebase tenant token for a PolarFS instance.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -2540,16 +3908,7 @@ public final class PolardbFunctions {
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.polardb.PolardbFunctions;
-     * import com.pulumi.alicloud.polardb.inputs.GetNodeClassesArgs;
-     * import com.pulumi.alicloud.vpc.Network;
-     * import com.pulumi.alicloud.vpc.NetworkArgs;
-     * import com.pulumi.alicloud.vpc.Switch;
-     * import com.pulumi.alicloud.vpc.SwitchArgs;
-     * import com.pulumi.alicloud.polardb.Cluster;
-     * import com.pulumi.alicloud.polardb.ClusterArgs;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetwork;
-     * import com.pulumi.alicloud.polardb.GlobalDatabaseNetworkArgs;
-     * import com.pulumi.alicloud.polardb.inputs.GetGlobalDatabaseNetworksArgs;
+     * import com.pulumi.alicloud.polardb.inputs.GetLakebaseTenantTokenArgs;
      * import java.util.ArrayList;
      * import java.util.Arrays;
      * import java.util.Map;
@@ -2563,57 +3922,466 @@ public final class PolardbFunctions {
      *     }
      * 
      *     public static void stack(Context ctx) {
-     *         final var this = PolardbFunctions.getNodeClasses(GetNodeClassesArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .category("Normal")
+     *         final var example = PolardbFunctions.getLakebaseTenantToken(GetLakebaseTenantTokenArgs.builder()
+     *             .polarFsInstanceId(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .dbClusterId(exampleAlicloudPolardbCluster.get("id"))
+     *             .subdir("/home/project")
+     *             .tenant("admin")
      *             .build());
      * 
-     *         var default_ = new Network("default", NetworkArgs.builder()
-     *             .vpcName("terraform-example")
-     *             .cidrBlock("172.16.0.0/16")
-     *             .build());
-     * 
-     *         var defaultSwitch = new Switch("defaultSwitch", SwitchArgs.builder()
-     *             .vpcId(default_.id())
-     *             .cidrBlock("172.16.0.0/24")
-     *             .zoneId(this_.classes()[0].zoneId())
-     *             .vswitchName("terraform-example")
-     *             .build());
-     * 
-     *         var cluster = new Cluster("cluster", ClusterArgs.builder()
-     *             .dbType("MySQL")
-     *             .dbVersion("8.0")
-     *             .payType("PostPaid")
-     *             .dbNodeCount(2)
-     *             .dbNodeClass(this_.classes()[0].supportedEngines()[0].availableResources()[0].dbNodeClass())
-     *             .vswitchId(defaultSwitch.id())
-     *             .build());
-     * 
-     *         var defaultGlobalDatabaseNetwork = new GlobalDatabaseNetwork("defaultGlobalDatabaseNetwork", GlobalDatabaseNetworkArgs.builder()
-     *             .dbClusterId(cluster.id())
-     *             .description(cluster.id())
-     *             .build());
-     * 
-     *         final var ids = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .ids(defaultGlobalDatabaseNetwork.id())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId1", ids.applyValue(_ids -> _ids.networks().get(0).id()));
-     *         final var description = PolardbFunctions.getGlobalDatabaseNetworks(GetGlobalDatabaseNetworksArgs.builder()
-     *             .description(defaultGlobalDatabaseNetwork.description())
-     *             .build());
-     * 
-     *         ctx.export("polardbGlobalDatabaseNetworkId2", description.applyValue(_description -> _description.networks().get(0).id()));
      *     }
      * }
      * }
      * </pre>
      * 
      */
-    public static CompletableFuture<GetGlobalDatabaseNetworksResult> getGlobalDatabaseNetworksPlain(GetGlobalDatabaseNetworksPlainArgs args, InvokeOptions options) {
-        return Deployment.getInstance().invokeAsync("alicloud:polardb/getGlobalDatabaseNetworks:getGlobalDatabaseNetworks", TypeShape.of(GetGlobalDatabaseNetworksResult.class), args, Utilities.withVersion(options));
+    public static Output<GetLakebaseTenantTokenResult> getLakebaseTenantToken(GetLakebaseTenantTokenArgs args) {
+        return getLakebaseTenantToken(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Lakebase tenant token for a PolarFS instance.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetLakebaseTenantTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getLakebaseTenantToken(GetLakebaseTenantTokenArgs.builder()
+     *             .polarFsInstanceId(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .dbClusterId(exampleAlicloudPolardbCluster.get("id"))
+     *             .subdir("/home/project")
+     *             .tenant("admin")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakebaseTenantTokenResult> getLakebaseTenantTokenPlain(GetLakebaseTenantTokenPlainArgs args) {
+        return getLakebaseTenantTokenPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Retrieves a Lakebase tenant token for a PolarFS instance.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetLakebaseTenantTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getLakebaseTenantToken(GetLakebaseTenantTokenArgs.builder()
+     *             .polarFsInstanceId(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .dbClusterId(exampleAlicloudPolardbCluster.get("id"))
+     *             .subdir("/home/project")
+     *             .tenant("admin")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakebaseTenantTokenResult> getLakebaseTenantToken(GetLakebaseTenantTokenArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getLakebaseTenantToken:getLakebaseTenantToken", TypeShape.of(GetLakebaseTenantTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Lakebase tenant token for a PolarFS instance.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetLakebaseTenantTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getLakebaseTenantToken(GetLakebaseTenantTokenArgs.builder()
+     *             .polarFsInstanceId(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .dbClusterId(exampleAlicloudPolardbCluster.get("id"))
+     *             .subdir("/home/project")
+     *             .tenant("admin")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetLakebaseTenantTokenResult> getLakebaseTenantToken(GetLakebaseTenantTokenArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getLakebaseTenantToken:getLakebaseTenantToken", TypeShape.of(GetLakebaseTenantTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Retrieves a Lakebase tenant token for a PolarFS instance.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetLakebaseTenantTokenArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getLakebaseTenantToken(GetLakebaseTenantTokenArgs.builder()
+     *             .polarFsInstanceId(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .dbClusterId(exampleAlicloudPolardbCluster.get("id"))
+     *             .subdir("/home/project")
+     *             .tenant("admin")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetLakebaseTenantTokenResult> getLakebaseTenantTokenPlain(GetLakebaseTenantTokenPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getLakebaseTenantToken:getLakebaseTenantToken", TypeShape.of(GetLakebaseTenantTokenResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Queries existing PolarDB network channels using `DescribeNetworkChannel`. The returned channel names can be used when configuring PostgreSQL logical replication.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This data source only queries existing channels. It does not create network channels, enable logical replication, or execute `CREATE SUBSCRIPTION`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetNetworkChannelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var sourceDbClusterId = config.require("sourceDbClusterId");
+     *         final var channelName = config.require("channelName");
+     *         final var replication = PolardbFunctions.getNetworkChannels(GetNetworkChannelsArgs.builder()
+     *             .dbClusterId(sourceDbClusterId)
+     *             .channelName(channelName)
+     *             .build());
+     * 
+     *         ctx.export("channelNames", replication.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * For a source cluster created in the same Terraform configuration, set `dbClusterId = alicloud_polardb_cluster.source.id` to establish the dependency. An empty result returns empty `names` and `channels` lists; check that a channel exists before indexing either list.
+     * 
+     * The caller needs `polardb:DescribeNetworkChannel` permission for the source cluster. Database credentials are not required by this data source and should not be included in its configuration.
+     * 
+     */
+    public static Output<GetNetworkChannelsResult> getNetworkChannels(GetNetworkChannelsArgs args) {
+        return getNetworkChannels(args, InvokeOptions.Empty);
+    }
+    /**
+     * Queries existing PolarDB network channels using `DescribeNetworkChannel`. The returned channel names can be used when configuring PostgreSQL logical replication.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This data source only queries existing channels. It does not create network channels, enable logical replication, or execute `CREATE SUBSCRIPTION`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetNetworkChannelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var sourceDbClusterId = config.require("sourceDbClusterId");
+     *         final var channelName = config.require("channelName");
+     *         final var replication = PolardbFunctions.getNetworkChannels(GetNetworkChannelsArgs.builder()
+     *             .dbClusterId(sourceDbClusterId)
+     *             .channelName(channelName)
+     *             .build());
+     * 
+     *         ctx.export("channelNames", replication.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * For a source cluster created in the same Terraform configuration, set `dbClusterId = alicloud_polardb_cluster.source.id` to establish the dependency. An empty result returns empty `names` and `channels` lists; check that a channel exists before indexing either list.
+     * 
+     * The caller needs `polardb:DescribeNetworkChannel` permission for the source cluster. Database credentials are not required by this data source and should not be included in its configuration.
+     * 
+     */
+    public static CompletableFuture<GetNetworkChannelsResult> getNetworkChannelsPlain(GetNetworkChannelsPlainArgs args) {
+        return getNetworkChannelsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Queries existing PolarDB network channels using `DescribeNetworkChannel`. The returned channel names can be used when configuring PostgreSQL logical replication.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This data source only queries existing channels. It does not create network channels, enable logical replication, or execute `CREATE SUBSCRIPTION`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetNetworkChannelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var sourceDbClusterId = config.require("sourceDbClusterId");
+     *         final var channelName = config.require("channelName");
+     *         final var replication = PolardbFunctions.getNetworkChannels(GetNetworkChannelsArgs.builder()
+     *             .dbClusterId(sourceDbClusterId)
+     *             .channelName(channelName)
+     *             .build());
+     * 
+     *         ctx.export("channelNames", replication.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * For a source cluster created in the same Terraform configuration, set `dbClusterId = alicloud_polardb_cluster.source.id` to establish the dependency. An empty result returns empty `names` and `channels` lists; check that a channel exists before indexing either list.
+     * 
+     * The caller needs `polardb:DescribeNetworkChannel` permission for the source cluster. Database credentials are not required by this data source and should not be included in its configuration.
+     * 
+     */
+    public static Output<GetNetworkChannelsResult> getNetworkChannels(GetNetworkChannelsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getNetworkChannels:getNetworkChannels", TypeShape.of(GetNetworkChannelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Queries existing PolarDB network channels using `DescribeNetworkChannel`. The returned channel names can be used when configuring PostgreSQL logical replication.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This data source only queries existing channels. It does not create network channels, enable logical replication, or execute `CREATE SUBSCRIPTION`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetNetworkChannelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var sourceDbClusterId = config.require("sourceDbClusterId");
+     *         final var channelName = config.require("channelName");
+     *         final var replication = PolardbFunctions.getNetworkChannels(GetNetworkChannelsArgs.builder()
+     *             .dbClusterId(sourceDbClusterId)
+     *             .channelName(channelName)
+     *             .build());
+     * 
+     *         ctx.export("channelNames", replication.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * For a source cluster created in the same Terraform configuration, set `dbClusterId = alicloud_polardb_cluster.source.id` to establish the dependency. An empty result returns empty `names` and `channels` lists; check that a channel exists before indexing either list.
+     * 
+     * The caller needs `polardb:DescribeNetworkChannel` permission for the source cluster. Database credentials are not required by this data source and should not be included in its configuration.
+     * 
+     */
+    public static Output<GetNetworkChannelsResult> getNetworkChannels(GetNetworkChannelsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getNetworkChannels:getNetworkChannels", TypeShape.of(GetNetworkChannelsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Queries existing PolarDB network channels using `DescribeNetworkChannel`. The returned channel names can be used when configuring PostgreSQL logical replication.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** This data source only queries existing channels. It does not create network channels, enable logical replication, or execute `CREATE SUBSCRIPTION`.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetNetworkChannelsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var config = ctx.config();
+     *         final var sourceDbClusterId = config.require("sourceDbClusterId");
+     *         final var channelName = config.require("channelName");
+     *         final var replication = PolardbFunctions.getNetworkChannels(GetNetworkChannelsArgs.builder()
+     *             .dbClusterId(sourceDbClusterId)
+     *             .channelName(channelName)
+     *             .build());
+     * 
+     *         ctx.export("channelNames", replication.names());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * For a source cluster created in the same Terraform configuration, set `dbClusterId = alicloud_polardb_cluster.source.id` to establish the dependency. An empty result returns empty `names` and `channels` lists; check that a channel exists before indexing either list.
+     * 
+     * The caller needs `polardb:DescribeNetworkChannel` permission for the source cluster. Database credentials are not required by this data source and should not be included in its configuration.
+     * 
+     */
+    public static CompletableFuture<GetNetworkChannelsResult> getNetworkChannelsPlain(GetNetworkChannelsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getNetworkChannels:getNetworkChannels", TypeShape.of(GetNetworkChannelsResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the PolarDB node classes resource available info of Alibaba Cloud.
@@ -3231,9 +4999,378 @@ public final class PolardbFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:polardb/getParameterGroups:getParameterGroups", TypeShape.of(GetParameterGroupsResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * Provides a list of PolarDB PolarFS instances.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getPolarFsInstances(GetPolarFsInstancesArgs.builder()
+     *             .ids(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolarFsInstancesResult> getPolarFsInstances() {
+        return getPolarFsInstances(GetPolarFsInstancesArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB PolarFS instances.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getPolarFsInstances(GetPolarFsInstancesArgs.builder()
+     *             .ids(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPolarFsInstancesResult> getPolarFsInstancesPlain() {
+        return getPolarFsInstancesPlain(GetPolarFsInstancesPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB PolarFS instances.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getPolarFsInstances(GetPolarFsInstancesArgs.builder()
+     *             .ids(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolarFsInstancesResult> getPolarFsInstances(GetPolarFsInstancesArgs args) {
+        return getPolarFsInstances(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB PolarFS instances.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getPolarFsInstances(GetPolarFsInstancesArgs.builder()
+     *             .ids(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPolarFsInstancesResult> getPolarFsInstancesPlain(GetPolarFsInstancesPlainArgs args) {
+        return getPolarFsInstancesPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides a list of PolarDB PolarFS instances.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getPolarFsInstances(GetPolarFsInstancesArgs.builder()
+     *             .ids(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolarFsInstancesResult> getPolarFsInstances(GetPolarFsInstancesArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getPolarFsInstances:getPolarFsInstances", TypeShape.of(GetPolarFsInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB PolarFS instances.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getPolarFsInstances(GetPolarFsInstancesArgs.builder()
+     *             .ids(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetPolarFsInstancesResult> getPolarFsInstances(GetPolarFsInstancesArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getPolarFsInstances:getPolarFsInstances", TypeShape.of(GetPolarFsInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides a list of PolarDB PolarFS instances.
+     * 
+     * &gt; **NOTE:** Available since v2.1.0.
+     * 
+     * ## Example Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.polardb.PolardbFunctions;
+     * import com.pulumi.alicloud.polardb.inputs.GetPolarFsInstancesArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var example = PolardbFunctions.getPolarFsInstances(GetPolarFsInstancesArgs.builder()
+     *             .ids(exampleAlicloudPolardbPolarFs.get("id"))
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetPolarFsInstancesResult> getPolarFsInstancesPlain(GetPolarFsInstancesPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getPolarFsInstances:getPolarFsInstances", TypeShape.of(GetPolarFsInstancesResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the PolarDB Search engine information attached to a cluster: the AutoETL status and links, the access whitelist, the global security IP group relations, the upload access status, the dictionary files, the plugins and the Search version.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The Search APIs of PolarDB are released group by group. A `dbClusterId` whose cluster no longer exists fails the data source read through the status query&#39;s not-found verdict, instead of returning an all-null result with a filled `id`. A section whose query answers a not-found error for an absent feature is returned null, and every other API error, including an API of a group not approved for the account yet, fails the data source read.
+     * 
+     * ## Example Usage
+     * 
+     * Read the Search engine information of one cluster by setting `dbClusterId`; `dbName` narrows the AutoETL status and link list to one database of that cluster.
+     * 
+     */
+    public static Output<GetSearchResult> getSearch(GetSearchArgs args) {
+        return getSearch(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the PolarDB Search engine information attached to a cluster: the AutoETL status and links, the access whitelist, the global security IP group relations, the upload access status, the dictionary files, the plugins and the Search version.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The Search APIs of PolarDB are released group by group. A `dbClusterId` whose cluster no longer exists fails the data source read through the status query&#39;s not-found verdict, instead of returning an all-null result with a filled `id`. A section whose query answers a not-found error for an absent feature is returned null, and every other API error, including an API of a group not approved for the account yet, fails the data source read.
+     * 
+     * ## Example Usage
+     * 
+     * Read the Search engine information of one cluster by setting `dbClusterId`; `dbName` narrows the AutoETL status and link list to one database of that cluster.
+     * 
+     */
+    public static CompletableFuture<GetSearchResult> getSearchPlain(GetSearchPlainArgs args) {
+        return getSearchPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * Provides the PolarDB Search engine information attached to a cluster: the AutoETL status and links, the access whitelist, the global security IP group relations, the upload access status, the dictionary files, the plugins and the Search version.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The Search APIs of PolarDB are released group by group. A `dbClusterId` whose cluster no longer exists fails the data source read through the status query&#39;s not-found verdict, instead of returning an all-null result with a filled `id`. A section whose query answers a not-found error for an absent feature is returned null, and every other API error, including an API of a group not approved for the account yet, fails the data source read.
+     * 
+     * ## Example Usage
+     * 
+     * Read the Search engine information of one cluster by setting `dbClusterId`; `dbName` narrows the AutoETL status and link list to one database of that cluster.
+     * 
+     */
+    public static Output<GetSearchResult> getSearch(GetSearchArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getSearch:getSearch", TypeShape.of(GetSearchResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the PolarDB Search engine information attached to a cluster: the AutoETL status and links, the access whitelist, the global security IP group relations, the upload access status, the dictionary files, the plugins and the Search version.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The Search APIs of PolarDB are released group by group. A `dbClusterId` whose cluster no longer exists fails the data source read through the status query&#39;s not-found verdict, instead of returning an all-null result with a filled `id`. A section whose query answers a not-found error for an absent feature is returned null, and every other API error, including an API of a group not approved for the account yet, fails the data source read.
+     * 
+     * ## Example Usage
+     * 
+     * Read the Search engine information of one cluster by setting `dbClusterId`; `dbName` narrows the AutoETL status and link list to one database of that cluster.
+     * 
+     */
+    public static Output<GetSearchResult> getSearch(GetSearchArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:polardb/getSearch:getSearch", TypeShape.of(GetSearchResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * Provides the PolarDB Search engine information attached to a cluster: the AutoETL status and links, the access whitelist, the global security IP group relations, the upload access status, the dictionary files, the plugins and the Search version.
+     * 
+     * &gt; **NOTE:** Available since v2.4.0.
+     * 
+     * &gt; **NOTE:** The Search APIs of PolarDB are released group by group. A `dbClusterId` whose cluster no longer exists fails the data source read through the status query&#39;s not-found verdict, instead of returning an all-null result with a filled `id`. A section whose query answers a not-found error for an absent feature is returned null, and every other API error, including an API of a group not approved for the account yet, fails the data source read.
+     * 
+     * ## Example Usage
+     * 
+     * Read the Search engine information of one cluster by setting `dbClusterId`; `dbName` narrows the AutoETL status and link list to one database of that cluster.
+     * 
+     */
+    public static CompletableFuture<GetSearchResult> getSearchPlain(GetSearchPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:polardb/getSearch:getSearch", TypeShape.of(GetSearchResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides availability zones for PolarDB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -3275,7 +5412,7 @@ public final class PolardbFunctions {
     /**
      * This data source provides availability zones for PolarDB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -3317,7 +5454,7 @@ public final class PolardbFunctions {
     /**
      * This data source provides availability zones for PolarDB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -3359,7 +5496,7 @@ public final class PolardbFunctions {
     /**
      * This data source provides availability zones for PolarDB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -3401,7 +5538,7 @@ public final class PolardbFunctions {
     /**
      * This data source provides availability zones for PolarDB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -3443,7 +5580,7 @@ public final class PolardbFunctions {
     /**
      * This data source provides availability zones for PolarDB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 
@@ -3485,7 +5622,7 @@ public final class PolardbFunctions {
     /**
      * This data source provides availability zones for PolarDB that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
-     * &gt; **NOTE:** Available in v1.74.0+.
+     * &gt; **NOTE:** Available since v1.74.0+.
      * 
      * ## Example Usage
      * 

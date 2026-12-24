@@ -81,7 +81,7 @@ import (
 type Account struct {
 	pulumi.CustomResourceState
 
-	// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+	// . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
 	//
 	// Deprecated: Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
 	AbandonAbleCheckIds pulumi.StringArrayOutput `pulumi:"abandonAbleCheckIds"`
@@ -99,23 +99,19 @@ type Account struct {
 	FolderId pulumi.StringOutput `pulumi:"folderId"`
 	// Whether to force delete the account.
 	ForceDelete pulumi.BoolPtrOutput `pulumi:"forceDelete"`
-	// Ways for members to join the resource directory.  invited, created
+	// (String) Ways for members to join the resource directory.  invited, created
 	JoinMethod pulumi.StringOutput `pulumi:"joinMethod"`
-	// The time when the member joined the resource directory
+	// (String) The time when the member joined the resource directory
 	JoinTime pulumi.StringOutput `pulumi:"joinTime"`
-	// The modification time of the invitation
+	// (String) The modification time of the invitation
 	ModifyTime pulumi.StringOutput `pulumi:"modifyTime"`
 	// The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
 	PayerAccountId pulumi.StringPtrOutput `pulumi:"payerAccountId"`
 	// The identity type of the member. Valid values:
-	// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-	// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-	//
-	// > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
 	ResellAccountType pulumi.StringPtrOutput `pulumi:"resellAccountType"`
-	// Resource directory ID
+	// (String) Resource directory ID
 	ResourceDirectoryId pulumi.StringOutput `pulumi:"resourceDirectoryId"`
-	// Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+	// (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -158,7 +154,7 @@ func GetAccount(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Account resources.
 type accountState struct {
-	// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+	// . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
 	//
 	// Deprecated: Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
 	AbandonAbleCheckIds []string `pulumi:"abandonAbleCheckIds"`
@@ -176,23 +172,19 @@ type accountState struct {
 	FolderId *string `pulumi:"folderId"`
 	// Whether to force delete the account.
 	ForceDelete *bool `pulumi:"forceDelete"`
-	// Ways for members to join the resource directory.  invited, created
+	// (String) Ways for members to join the resource directory.  invited, created
 	JoinMethod *string `pulumi:"joinMethod"`
-	// The time when the member joined the resource directory
+	// (String) The time when the member joined the resource directory
 	JoinTime *string `pulumi:"joinTime"`
-	// The modification time of the invitation
+	// (String) The modification time of the invitation
 	ModifyTime *string `pulumi:"modifyTime"`
 	// The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
 	PayerAccountId *string `pulumi:"payerAccountId"`
 	// The identity type of the member. Valid values:
-	// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-	// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-	//
-	// > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
 	ResellAccountType *string `pulumi:"resellAccountType"`
-	// Resource directory ID
+	// (String) Resource directory ID
 	ResourceDirectoryId *string `pulumi:"resourceDirectoryId"`
-	// Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+	// (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -203,7 +195,7 @@ type accountState struct {
 }
 
 type AccountState struct {
-	// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+	// . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
 	//
 	// Deprecated: Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
 	AbandonAbleCheckIds pulumi.StringArrayInput
@@ -221,23 +213,19 @@ type AccountState struct {
 	FolderId pulumi.StringPtrInput
 	// Whether to force delete the account.
 	ForceDelete pulumi.BoolPtrInput
-	// Ways for members to join the resource directory.  invited, created
+	// (String) Ways for members to join the resource directory.  invited, created
 	JoinMethod pulumi.StringPtrInput
-	// The time when the member joined the resource directory
+	// (String) The time when the member joined the resource directory
 	JoinTime pulumi.StringPtrInput
-	// The modification time of the invitation
+	// (String) The modification time of the invitation
 	ModifyTime pulumi.StringPtrInput
 	// The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
 	PayerAccountId pulumi.StringPtrInput
 	// The identity type of the member. Valid values:
-	// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-	// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-	//
-	// > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
 	ResellAccountType pulumi.StringPtrInput
-	// Resource directory ID
+	// (String) Resource directory ID
 	ResourceDirectoryId pulumi.StringPtrInput
-	// Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+	// (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -258,7 +246,7 @@ func AccountExists(ctx *pulumi.Context,
 }
 
 type accountArgs struct {
-	// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+	// . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
 	//
 	// Deprecated: Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
 	AbandonAbleCheckIds []string `pulumi:"abandonAbleCheckIds"`
@@ -279,10 +267,6 @@ type accountArgs struct {
 	// The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
 	PayerAccountId *string `pulumi:"payerAccountId"`
 	// The identity type of the member. Valid values:
-	// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-	// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-	//
-	// > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
 	ResellAccountType *string `pulumi:"resellAccountType"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -294,7 +278,7 @@ type accountArgs struct {
 
 // The set of arguments for constructing a Account resource.
 type AccountArgs struct {
-	// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+	// . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
 	//
 	// Deprecated: Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
 	AbandonAbleCheckIds pulumi.StringArrayInput
@@ -315,10 +299,6 @@ type AccountArgs struct {
 	// The settlement account ID. If it is left blank, the newly created member will be used for self-settlement.
 	PayerAccountId pulumi.StringPtrInput
 	// The identity type of the member. Valid values:
-	// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-	// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-	//
-	// > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
 	ResellAccountType pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -415,7 +395,7 @@ func (o AccountOutput) ToAccountOutputWithContext(ctx context.Context) AccountOu
 	return o
 }
 
-// . Field 'abandon_able_check_id' has been deprecated from provider version 1.249.0. New field 'abandonable_check_id' instead.
+// . Field `abandonAbleCheckId` has been deprecated from provider version 1.249.0. New field `abandonableCheckId` instead.
 //
 // Deprecated: Field 'abandon_able_check_id' has been deprecated since provider version 1.248.0. New field 'abandonable_check_id' instead.
 func (o AccountOutput) AbandonAbleCheckIds() pulumi.StringArrayOutput {
@@ -451,17 +431,17 @@ func (o AccountOutput) ForceDelete() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Account) pulumi.BoolPtrOutput { return v.ForceDelete }).(pulumi.BoolPtrOutput)
 }
 
-// Ways for members to join the resource directory.  invited, created
+// (String) Ways for members to join the resource directory.  invited, created
 func (o AccountOutput) JoinMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.JoinMethod }).(pulumi.StringOutput)
 }
 
-// The time when the member joined the resource directory
+// (String) The time when the member joined the resource directory
 func (o AccountOutput) JoinTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.JoinTime }).(pulumi.StringOutput)
 }
 
-// The modification time of the invitation
+// (String) The modification time of the invitation
 func (o AccountOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.ModifyTime }).(pulumi.StringOutput)
 }
@@ -472,20 +452,16 @@ func (o AccountOutput) PayerAccountId() pulumi.StringPtrOutput {
 }
 
 // The identity type of the member. Valid values:
-// - resell: The member is an account for a reseller. This is the default value. A relationship is automatically established between the member and the reseller. The management account of the resource directory must be used as the billing account of the member.
-// - non_resell: The member is not an account for a reseller. The member is an account that is not associated with a reseller. You can directly use the account to purchase Alibaba Cloud resources. The member is used as its own billing account.
-//
-// > **NOTE:**  This parameter is available only for resellers at the international site (alibabacloud.com).
 func (o AccountOutput) ResellAccountType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringPtrOutput { return v.ResellAccountType }).(pulumi.StringPtrOutput)
 }
 
-// Resource directory ID
+// (String) Resource directory ID
 func (o AccountOutput) ResourceDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.ResourceDirectoryId }).(pulumi.StringOutput)
 }
 
-// Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
+// (String) Member joining status.  CreateSuccess,CreateVerifying,CreateFailed,CreateExpired,CreateCancelled,PromoteVerifying,PromoteFailed,PromoteExpired,PromoteCancelled,PromoteSuccess,InviteSuccess,Removed
 func (o AccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

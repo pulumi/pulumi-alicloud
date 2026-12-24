@@ -158,6 +158,14 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Edas Slb Attachment can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:edas/slbAttachment:SlbAttachment example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:edas/slbAttachment:SlbAttachment")
 public class SlbAttachment extends com.pulumi.resources.CustomResource {
@@ -218,28 +226,28 @@ public class SlbAttachment extends com.pulumi.resources.CustomResource {
         return this.slbIp;
     }
     /**
-     * Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+     * (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
      * 
      */
     @Export(name="slbStatus", refs={String.class}, tree="[0]")
     private Output<String> slbStatus;
 
     /**
-     * @return Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
+     * @return (String) Running Status of SLB instance. Inactive：The instance is stopped, and listener will not monitor and forward traffic. Active：The instance is running. After the instance is created, the default state is active. Locked：The instance is locked, the instance has been owed or locked by Alibaba Cloud. Expired: The instance has expired.
      * 
      */
     public Output<String> slbStatus() {
         return this.slbStatus;
     }
     /**
-     * The type of the bound SLB instance.
+     * The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return The type of the bound SLB instance.
+     * @return The type of the bound SLB instance. Valid values: `internet`, `intranet`.
      * 
      */
     public Output<String> type() {
@@ -260,14 +268,14 @@ public class SlbAttachment extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.vserverGroupId);
     }
     /**
-     * VPC related vswitch ID.
+     * (String) VPC related vswitch ID.
      * 
      */
     @Export(name="vswitchId", refs={String.class}, tree="[0]")
     private Output<String> vswitchId;
 
     /**
-     * @return VPC related vswitch ID.
+     * @return (String) VPC related vswitch ID.
      * 
      */
     public Output<String> vswitchId() {

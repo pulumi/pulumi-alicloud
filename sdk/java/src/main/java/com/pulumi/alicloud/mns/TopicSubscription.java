@@ -59,7 +59,7 @@ import javax.annotation.Nullable;
  *             .topicName("tf-example-mnstopic")
  *             .name("tf-example-mnstopic-sub")
  *             .filterTag("test")
- *             .endpoint("http://www.xxx.com/xxx")
+ *             .endpoint("http://www.example.com/xxx")
  *             .notifyStrategy("BACKOFF_RETRY")
  *             .notifyContentFormat("XML")
  *             .build());
@@ -84,9 +84,10 @@ import javax.annotation.Nullable;
 public class TopicSubscription extends com.pulumi.resources.CustomResource {
     /**
      * The endpoint has three format. Available values format:
-     * - `HTTP Format`: http://xxx.com/xxx
-     * - `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
-     * - `Email Format`: mail:directmail:{MailAddress}
+     * 
+     * * `HTTP Format`: `http://xxx.com/xxx`
+     * * `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
+     * * `Email Format`: mail:directmail:{MailAddress}
      * 
      */
     @Export(name="endpoint", refs={String.class}, tree="[0]")
@@ -94,9 +95,10 @@ public class TopicSubscription extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The endpoint has three format. Available values format:
-     * - `HTTP Format`: http://xxx.com/xxx
-     * - `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
-     * - `Email Format`: mail:directmail:{MailAddress}
+     * 
+     * * `HTTP Format`: `http://xxx.com/xxx`
+     * * `Queue Format`: acs:mns:{REGION}:{AccountID}:queues/{QueueName}
+     * * `Email Format`: mail:directmail:{MailAddress}
      * 
      */
     public Output<String> endpoint() {

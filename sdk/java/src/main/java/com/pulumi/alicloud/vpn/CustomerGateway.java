@@ -93,14 +93,14 @@ public class CustomerGateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.asn);
     }
     /**
-     * The time when the customer gateway was created.
+     * (Int) The time when the customer gateway was created.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The time when the customer gateway was created.
+     * @return (Int) The time when the customer gateway was created.
      * 
      */
     public Output<Integer> createTime() {
@@ -149,7 +149,7 @@ public class CustomerGateway extends com.pulumi.resources.CustomResource {
         return this.ipAddress;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;customer_gateway_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.210.0. New field &#39;customer_gateway_name&#39; instead.
      * 
@@ -159,11 +159,25 @@ public class CustomerGateway extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.216.0. New field &#39;customer_gateway_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.216.0. New field `customerGatewayName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
+    }
+    /**
+     * The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+     * 
+     */
+    @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
+    private Output<String> resourceGroupId;
+
+    /**
+     * @return The ID of the resource group to which the customer gateway belongs. If not specified, the customer gateway will belong to the default resource group. An empty string is not supported; to move an existing customer gateway back to the default resource group, set the ID of that resource group explicitly. Removing this argument from the configuration keeps the current resource group of an existing customer gateway.
+     * 
+     */
+    public Output<String> resourceGroupId() {
+        return this.resourceGroupId;
     }
     /**
      * tag.

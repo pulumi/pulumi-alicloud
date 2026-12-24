@@ -184,14 +184,14 @@ public final class GetSitesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+     * The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
      * 
      */
     @Import(name="siteSearchType")
     private @Nullable String siteSearchType;
 
     /**
-     * @return The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+     * @return The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
      * 
      */
     public Optional<String> siteSearchType() {
@@ -199,14 +199,14 @@ public final class GetSitesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the resource
+     * The status of the site. Supported values:
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the site. Supported values:
      * 
      */
     public Optional<String> status() {
@@ -397,7 +397,7 @@ public final class GetSitesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param siteSearchType The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+         * @param siteSearchType The search match pattern for the site name. The default value is exact match. Valid values: `prefix` (matches the prefix), `suffix` (matches the suffix), `exact` (exact match) and `fuzzy` (fuzzy match).
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class GetSitesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the resource
+         * @param status The status of the site. Supported values:
          * 
          * @return builder
          * 

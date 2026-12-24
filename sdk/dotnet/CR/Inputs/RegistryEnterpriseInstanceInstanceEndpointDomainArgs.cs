@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.CR.Inputs
     public sealed class RegistryEnterpriseInstanceInstanceEndpointDomainArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Domain
+        /// (String) Domain
         /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// Domain Type
+        /// (String) Domain Type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

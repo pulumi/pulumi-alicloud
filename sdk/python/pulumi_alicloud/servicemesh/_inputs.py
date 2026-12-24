@@ -85,7 +85,7 @@ class ServiceMeshExtraConfigurationArgs:
 class ServiceMeshLoadBalancerArgsDict(TypedDict):
     api_server_loadbalancer_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Instance ID of APIServer Load Balancer
+    (String) The Instance ID of APIServer Load Balancer
     """
     api_server_public_eip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -93,7 +93,9 @@ class ServiceMeshLoadBalancerArgsDict(TypedDict):
     """
     pilot_public_eip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
+    Indicates whether to use the IP address of a public network exposure Istio Pilot.
+
+    > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
     """
     pilot_public_eip_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -101,7 +103,7 @@ class ServiceMeshLoadBalancerArgsDict(TypedDict):
     """
     pilot_public_loadbalancer_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Instance ID of Pilot Load Balancer
+    (String) The Instance ID of Pilot Load Balancer
     """
 
 @pulumi.input_type
@@ -113,11 +115,13 @@ class ServiceMeshLoadBalancerArgs:
                  pilot_public_eip_id: pulumi.Input[Optional[_builtins.str]] = None,
                  pilot_public_loadbalancer_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] api_server_loadbalancer_id: The Instance ID of APIServer Load Balancer
+        :param pulumi.Input[_builtins.str] api_server_loadbalancer_id: (String) The Instance ID of APIServer Load Balancer
         :param pulumi.Input[_builtins.bool] api_server_public_eip: Indicates whether to use the IP address of a public network exposed API Server
-        :param pulumi.Input[_builtins.bool] pilot_public_eip: Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
+        :param pulumi.Input[_builtins.bool] pilot_public_eip: Indicates whether to use the IP address of a public network exposure Istio Pilot.
+               
+               > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
         :param pulumi.Input[_builtins.str] pilot_public_eip_id: the EIP instance id of Pilot load balancer.
-        :param pulumi.Input[_builtins.str] pilot_public_loadbalancer_id: The Instance ID of Pilot Load Balancer
+        :param pulumi.Input[_builtins.str] pilot_public_loadbalancer_id: (String) The Instance ID of Pilot Load Balancer
         """
         if api_server_loadbalancer_id is not None:
             pulumi.set(__self__, "api_server_loadbalancer_id", api_server_loadbalancer_id)
@@ -134,7 +138,7 @@ class ServiceMeshLoadBalancerArgs:
     @pulumi.getter(name="apiServerLoadbalancerId")
     def api_server_loadbalancer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Instance ID of APIServer Load Balancer
+        (String) The Instance ID of APIServer Load Balancer
         """
         return pulumi.get(self, "api_server_loadbalancer_id")
 
@@ -158,7 +162,9 @@ class ServiceMeshLoadBalancerArgs:
     @pulumi.getter(name="pilotPublicEip")
     def pilot_public_eip(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
+        Indicates whether to use the IP address of a public network exposure Istio Pilot.
+
+        > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
         """
         return pulumi.get(self, "pilot_public_eip")
 
@@ -182,7 +188,7 @@ class ServiceMeshLoadBalancerArgs:
     @pulumi.getter(name="pilotPublicLoadbalancerId")
     def pilot_public_loadbalancer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Instance ID of Pilot Load Balancer
+        (String) The Instance ID of Pilot Load Balancer
         """
         return pulumi.get(self, "pilot_public_loadbalancer_id")
 
@@ -226,13 +232,13 @@ class ServiceMeshMeshConfigArgsDict(TypedDict):
     """
     outbound_traffic_policy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Out to the traffic policy
+    Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
     """
     pilot: NotRequired[pulumi.Input[Optional['ServiceMeshMeshConfigPilotArgsDict']]]
     """
     Link trace sampling information See `pilot` below.
     """
-    prometheus: NotRequired[pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgsDict']]]
+    prometheuses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgsDict']]]]]
     """
     Prometheus configuration
     """
@@ -266,7 +272,7 @@ class ServiceMeshMeshConfigArgs:
                  opa: pulumi.Input[Optional['ServiceMeshMeshConfigOpaArgs']] = None,
                  outbound_traffic_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  pilot: pulumi.Input[Optional['ServiceMeshMeshConfigPilotArgs']] = None,
-                 prometheus: pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgs']] = None,
+                 prometheuses: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]]] = None,
                  proxy: pulumi.Input[Optional['ServiceMeshMeshConfigProxyArgs']] = None,
                  sidecar_injector: pulumi.Input[Optional['ServiceMeshMeshConfigSidecarInjectorArgs']] = None,
                  telemetry: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -280,9 +286,9 @@ class ServiceMeshMeshConfigArgs:
         :param pulumi.Input[_builtins.str] include_ip_ranges: The IP ADDRESS range
         :param pulumi.Input['ServiceMeshMeshConfigKialiArgs'] kiali: Kiali configuration See `kiali` below.
         :param pulumi.Input['ServiceMeshMeshConfigOpaArgs'] opa: The open-door policy of agent (OPA) plug-in information See `opa` below.
-        :param pulumi.Input[_builtins.str] outbound_traffic_policy: Out to the traffic policy
+        :param pulumi.Input[_builtins.str] outbound_traffic_policy: Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         :param pulumi.Input['ServiceMeshMeshConfigPilotArgs'] pilot: Link trace sampling information See `pilot` below.
-        :param pulumi.Input['ServiceMeshMeshConfigPrometheusArgs'] prometheus: Prometheus configuration
+        :param pulumi.Input[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]] prometheuses: Prometheus configuration
         :param pulumi.Input['ServiceMeshMeshConfigProxyArgs'] proxy: Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
         :param pulumi.Input['ServiceMeshMeshConfigSidecarInjectorArgs'] sidecar_injector: Sidecar injector configuration See `sidecar_injector` below.
         :param pulumi.Input[_builtins.bool] telemetry: Whether to enable acquisition Prometheus metrics (it is recommended that you use [Alibaba Cloud Prometheus monitoring](https://arms.console.aliyun.com/)
@@ -308,8 +314,8 @@ class ServiceMeshMeshConfigArgs:
             pulumi.set(__self__, "outbound_traffic_policy", outbound_traffic_policy)
         if pilot is not None:
             pulumi.set(__self__, "pilot", pilot)
-        if prometheus is not None:
-            pulumi.set(__self__, "prometheus", prometheus)
+        if prometheuses is not None:
+            pulumi.set(__self__, "prometheuses", prometheuses)
         if proxy is not None:
             pulumi.set(__self__, "proxy", proxy)
         if sidecar_injector is not None:
@@ -419,7 +425,7 @@ class ServiceMeshMeshConfigArgs:
     @pulumi.getter(name="outboundTrafficPolicy")
     def outbound_traffic_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Out to the traffic policy
+        Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         """
         return pulumi.get(self, "outbound_traffic_policy")
 
@@ -441,15 +447,15 @@ class ServiceMeshMeshConfigArgs:
 
     @_builtins.property
     @pulumi.getter
-    def prometheus(self) -> pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgs']]:
+    def prometheuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]]]:
         """
         Prometheus configuration
         """
-        return pulumi.get(self, "prometheus")
+        return pulumi.get(self, "prometheuses")
 
-    @prometheus.setter
-    def prometheus(self, value: pulumi.Input[Optional['ServiceMeshMeshConfigPrometheusArgs']]):
-        pulumi.set(self, "prometheus", value)
+    @prometheuses.setter
+    def prometheuses(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ServiceMeshMeshConfigPrometheusArgs']]]]):
+        pulumi.set(self, "prometheuses", value)
 
     @_builtins.property
     @pulumi.getter
@@ -749,11 +755,11 @@ class ServiceMeshMeshConfigControlPlaneLogArgs:
 class ServiceMeshMeshConfigKialiArgsDict(TypedDict):
     aggregated_kiali_address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+    (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
     """
     auth_strategy: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+    The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
     """
     custom_prometheus_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -761,11 +767,11 @@ class ServiceMeshMeshConfigKialiArgsDict(TypedDict):
     """
     distributed_kiali_access_tokens: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+    (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
     """
     distributed_kiali_addresses: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+    (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
     """
     enabled: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -797,11 +803,11 @@ class ServiceMeshMeshConfigKialiArgsDict(TypedDict):
     """
     url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Kiali service address
+    (String) Kiali service address
     """
     use_populated_arms_prometheus: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+    (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
     """
 
 @pulumi.input_type
@@ -822,11 +828,11 @@ class ServiceMeshMeshConfigKialiArgs:
                  url: pulumi.Input[Optional[_builtins.str]] = None,
                  use_populated_arms_prometheus: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] aggregated_kiali_address: When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
-        :param pulumi.Input[_builtins.str] auth_strategy: The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+        :param pulumi.Input[_builtins.str] aggregated_kiali_address: (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+        :param pulumi.Input[_builtins.str] auth_strategy: The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
         :param pulumi.Input[_builtins.str] custom_prometheus_url: When the mesh topology cannot automatically use the integrated ARMS Prometheus, you need to use this property to specify a custom Prometheus HTTP API Url. The corresponding Prometheus instance needs to have been configured to collect Istio metrics in the cluster within the service mesh.
-        :param pulumi.Input[_builtins.str] distributed_kiali_access_tokens: The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
-        :param pulumi.Input[_builtins.str] distributed_kiali_addresses: When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+        :param pulumi.Input[_builtins.str] distributed_kiali_access_tokens: (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+        :param pulumi.Input[_builtins.str] distributed_kiali_addresses: (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
         :param pulumi.Input[_builtins.bool] enabled: Enable CNI
         :param pulumi.Input[_builtins.bool] integrate_clb: Whether to integrate CLB for mesh topology services to provide external access.
         :param pulumi.Input[_builtins.str] kiali_arms_auth_tokens: When the mesh topology automatically uses the integrated ARMS Prometheus, if the ARMS Prometheus instance in the cluster has token authentication enabled, you need to use this property to provide the corresponding authentication token for the mesh topology. The key of the property is the Kubernetes cluster id, and the value is the authentication token of the ARMS Prometheus instance corresponding to the cluster. (Service mesh instance version 1.15.3.113 or above is required)
@@ -834,8 +840,8 @@ class ServiceMeshMeshConfigKialiArgs:
         :param pulumi.Input['ServiceMeshMeshConfigKialiOpenIdConfigArgs'] open_id_config: When the mesh topology's authentication policy is openid, the configuration used when the mesh topology and OIDC application are connected. If the authentication policy is openid, this configuration must be provided. See `open_id_config` below.
         :param pulumi.Input['ServiceMeshMeshConfigKialiRamOauthConfigArgs'] ram_oauth_config: When the authentication strategy of the mesh topology is ramoauth, the mesh topology will be connected to the RAM OAuth application to log in with the Alibaba Cloud account. In this case, this attribute must be provided to configure the connection with the RAM OAuth application. See `ram_oauth_config` below.
         :param pulumi.Input['ServiceMeshMeshConfigKialiServerConfigArgs'] server_config: When you need to configure external access to the mesh topology through ASM gateway or other means, and access the mesh topology through a custom domain name or address, you need to specify this property. (The service mesh instance version must be 1.16.4.5 or above) See `server_config` below.
-        :param pulumi.Input[_builtins.str] url: Kiali service address
-        :param pulumi.Input[_builtins.bool] use_populated_arms_prometheus: Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+        :param pulumi.Input[_builtins.str] url: (String) Kiali service address
+        :param pulumi.Input[_builtins.bool] use_populated_arms_prometheus: (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
         """
         if aggregated_kiali_address is not None:
             pulumi.set(__self__, "aggregated_kiali_address", aggregated_kiali_address)
@@ -870,7 +876,7 @@ class ServiceMeshMeshConfigKialiArgs:
     @pulumi.getter(name="aggregatedKialiAddress")
     def aggregated_kiali_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+        (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
         """
         return pulumi.get(self, "aggregated_kiali_address")
 
@@ -882,7 +888,7 @@ class ServiceMeshMeshConfigKialiArgs:
     @pulumi.getter(name="authStrategy")
     def auth_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+        The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
         """
         return pulumi.get(self, "auth_strategy")
 
@@ -906,7 +912,7 @@ class ServiceMeshMeshConfigKialiArgs:
     @pulumi.getter(name="distributedKialiAccessTokens")
     def distributed_kiali_access_tokens(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+        (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
         """
         return pulumi.get(self, "distributed_kiali_access_tokens")
 
@@ -918,7 +924,7 @@ class ServiceMeshMeshConfigKialiArgs:
     @pulumi.getter(name="distributedKialiAddresses")
     def distributed_kiali_addresses(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+        (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
         """
         return pulumi.get(self, "distributed_kiali_addresses")
 
@@ -1014,7 +1020,7 @@ class ServiceMeshMeshConfigKialiArgs:
     @pulumi.getter
     def url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Kiali service address
+        (String) Kiali service address
         """
         return pulumi.get(self, "url")
 
@@ -1026,7 +1032,7 @@ class ServiceMeshMeshConfigKialiArgs:
     @pulumi.getter(name="usePopulatedArmsPrometheus")
     def use_populated_arms_prometheus(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+        (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
         """
         return pulumi.get(self, "use_populated_arms_prometheus")
 
@@ -1168,7 +1174,7 @@ class ServiceMeshMeshConfigKialiServerConfigArgsDict(TypedDict):
     """
     web_schema: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+    The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
     """
 
 @pulumi.input_type
@@ -1182,7 +1188,7 @@ class ServiceMeshMeshConfigKialiServerConfigArgs:
         :param pulumi.Input[_builtins.str] web_fqdn: The domain name or address used when accessing the mesh topology in a custom way
         :param pulumi.Input[_builtins.int] web_port: The port used when accessing the mesh topology in a custom way
         :param pulumi.Input[_builtins.str] web_root: The root path of the service when accessing the mesh topology in a custom way
-        :param pulumi.Input[_builtins.str] web_schema: The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+        :param pulumi.Input[_builtins.str] web_schema: The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
         """
         if web_fqdn is not None:
             pulumi.set(__self__, "web_fqdn", web_fqdn)
@@ -1233,7 +1239,7 @@ class ServiceMeshMeshConfigKialiServerConfigArgs:
     @pulumi.getter(name="webSchema")
     def web_schema(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+        The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
         """
         return pulumi.get(self, "web_schema")
 
@@ -1423,11 +1429,11 @@ class ServiceMeshMeshConfigPilotArgs:
 class ServiceMeshMeshConfigPrometheusArgsDict(TypedDict):
     external_url: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+    (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
     """
     use_external: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to enable external Prometheus
+    (Bool) Whether to enable external Prometheus
     """
 
 @pulumi.input_type
@@ -1436,8 +1442,8 @@ class ServiceMeshMeshConfigPrometheusArgs:
                  external_url: pulumi.Input[Optional[_builtins.str]] = None,
                  use_external: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.str] external_url: Prometheus service addresses (enabled external Prometheus when the system automatically populates)
-        :param pulumi.Input[_builtins.bool] use_external: Whether to enable external Prometheus
+        :param pulumi.Input[_builtins.str] external_url: (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+        :param pulumi.Input[_builtins.bool] use_external: (Bool) Whether to enable external Prometheus
         """
         if external_url is not None:
             pulumi.set(__self__, "external_url", external_url)
@@ -1448,7 +1454,7 @@ class ServiceMeshMeshConfigPrometheusArgs:
     @pulumi.getter(name="externalUrl")
     def external_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+        (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
         """
         return pulumi.get(self, "external_url")
 
@@ -1460,7 +1466,7 @@ class ServiceMeshMeshConfigPrometheusArgs:
     @pulumi.getter(name="useExternal")
     def use_external(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to enable external Prometheus
+        (Bool) Whether to enable external Prometheus
         """
         return pulumi.get(self, "use_external")
 
@@ -1609,7 +1615,7 @@ class ServiceMeshMeshConfigSidecarInjectorArgsDict(TypedDict):
     """
     sidecar_injector_webhook_as_yaml: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Other automatic injection Sidecar configuration (in YAML format)
+    (String) Other automatic injection Sidecar configuration (in YAML format)
     """
 
 @pulumi.input_type
@@ -1631,7 +1637,7 @@ class ServiceMeshMeshConfigSidecarInjectorArgs:
         :param pulumi.Input[_builtins.str] limit_memory: Sidecar injector Pods on the throttle
         :param pulumi.Input[_builtins.str] request_cpu: Sidecar injector Pods on the requested resource
         :param pulumi.Input[_builtins.str] request_memory: Sidecar injector Pods on the requested resource
-        :param pulumi.Input[_builtins.str] sidecar_injector_webhook_as_yaml: Other automatic injection Sidecar configuration (in YAML format)
+        :param pulumi.Input[_builtins.str] sidecar_injector_webhook_as_yaml: (String) Other automatic injection Sidecar configuration (in YAML format)
         """
         if auto_injection_policy_enabled is not None:
             pulumi.set(__self__, "auto_injection_policy_enabled", auto_injection_policy_enabled)
@@ -1738,7 +1744,7 @@ class ServiceMeshMeshConfigSidecarInjectorArgs:
     @pulumi.getter(name="sidecarInjectorWebhookAsYaml")
     def sidecar_injector_webhook_as_yaml(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Other automatic injection Sidecar configuration (in YAML format)
+        (String) Other automatic injection Sidecar configuration (in YAML format)
         """
         return pulumi.get(self, "sidecar_injector_webhook_as_yaml")
 
@@ -1801,28 +1807,28 @@ class ServiceMeshNetworkArgsDict(TypedDict):
     """
     VPC ID
     """
-    vswitche_list: pulumi.Input[_builtins.str]
+    vswitche_lists: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
     Virtual Switch ID
     """
     security_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Security group ID
+    (String) Security group ID
     """
 
 @pulumi.input_type
 class ServiceMeshNetworkArgs:
     def __init__(__self__, *,
                  vpc_id: pulumi.Input[_builtins.str],
-                 vswitche_list: pulumi.Input[_builtins.str],
+                 vswitche_lists: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]],
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] vpc_id: VPC ID
-        :param pulumi.Input[_builtins.str] vswitche_list: Virtual Switch ID
-        :param pulumi.Input[_builtins.str] security_group_id: Security group ID
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitche_lists: Virtual Switch ID
+        :param pulumi.Input[_builtins.str] security_group_id: (String) Security group ID
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
-        pulumi.set(__self__, "vswitche_list", vswitche_list)
+        pulumi.set(__self__, "vswitche_lists", vswitche_lists)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
 
@@ -1839,22 +1845,22 @@ class ServiceMeshNetworkArgs:
         pulumi.set(self, "vpc_id", value)
 
     @_builtins.property
-    @pulumi.getter(name="vswitcheList")
-    def vswitche_list(self) -> pulumi.Input[_builtins.str]:
+    @pulumi.getter(name="vswitcheLists")
+    def vswitche_lists(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
         Virtual Switch ID
         """
-        return pulumi.get(self, "vswitche_list")
+        return pulumi.get(self, "vswitche_lists")
 
-    @vswitche_list.setter
-    def vswitche_list(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "vswitche_list", value)
+    @vswitche_lists.setter
+    def vswitche_lists(self, value: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]):
+        pulumi.set(self, "vswitche_lists", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Security group ID
+        (String) Security group ID
         """
         return pulumi.get(self, "security_group_id")
 
@@ -1881,7 +1887,7 @@ class UserPermissionPermissionArgsDict(TypedDict):
     """
     role_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The role type. Valid Value: `custom`.
+    The role type. Valid Value: `custom`. Valid values: `custom`.
     """
     service_mesh_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1903,7 +1909,7 @@ class UserPermissionPermissionArgs:
                - `istio-admin`:  The administrator.
                - `istio-ops`: The administrator of the service mesh resource.
                - `istio-readonly`: The read only permission.
-        :param pulumi.Input[_builtins.str] role_type: The role type. Valid Value: `custom`.
+        :param pulumi.Input[_builtins.str] role_type: The role type. Valid Value: `custom`. Valid values: `custom`.
         :param pulumi.Input[_builtins.str] service_mesh_id: The service mesh id.
         """
         if is_custom is not None:
@@ -1960,7 +1966,7 @@ class UserPermissionPermissionArgs:
     @pulumi.getter(name="roleType")
     def role_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role type. Valid Value: `custom`.
+        The role type. Valid Value: `custom`. Valid values: `custom`.
         """
         return pulumi.get(self, "role_type")
 

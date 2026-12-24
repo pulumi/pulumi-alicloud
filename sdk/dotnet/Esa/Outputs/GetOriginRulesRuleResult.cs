@@ -22,79 +22,79 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string ConfigType;
         /// <summary>
-        /// Overrides the DNS record for the origin request.
+        /// (String) Overrides the DNS record for the origin request.
         /// </summary>
         public readonly string DnsRecord;
         /// <summary>
-        /// Specifies whether to follow 302 redirects from the origin.
+        /// (String) Specifies whether to follow 302 redirects from the origin.
         /// </summary>
         public readonly string Follow302Enable;
         /// <summary>
-        /// The maximum number of 302 redirects to follow.
+        /// (String) The maximum number of 302 redirects to follow.
         /// </summary>
         public readonly string Follow302MaxTries;
         /// <summary>
-        /// Specifies whether to retain the original request parameters when following a redirect.
+        /// (String) Specifies whether to retain the original request parameters when following a redirect.
         /// </summary>
         public readonly string Follow302RetainArgs;
         /// <summary>
-        /// Specifies whether to retain the original request header when following a redirect.
+        /// (String) Specifies whether to retain the original request header when following a redirect.
         /// </summary>
         public readonly string Follow302RetainHeader;
         /// <summary>
-        /// The host to use for the origin request after following a 302 redirect.
+        /// (String) The host to use for the origin request after following a 302 redirect.
         /// </summary>
         public readonly string Follow302TargetHost;
         /// <summary>
-        /// The ID of the Origin Rule.
+        /// (String) The ID of the Origin Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Host header carried in the origin request.
+        /// (String) The Host header carried in the origin request.
         /// </summary>
         public readonly string OriginHost;
         /// <summary>
-        /// The origin server port used for origin requests over HTTP.
+        /// (String) The origin server port used for origin requests over HTTP.
         /// </summary>
         public readonly string OriginHttpPort;
         /// <summary>
-        /// The origin server port used for origin requests over HTTPS.
+        /// (String) The origin server port used for origin requests over HTTPS.
         /// </summary>
         public readonly string OriginHttpsPort;
         /// <summary>
-        /// Specifies whether mTLS is enabled.
+        /// (String) Specifies whether mTLS is enabled.
         /// </summary>
         public readonly string OriginMtls;
         /// <summary>
-        /// The read timeout, in seconds, for the origin server.
+        /// (String) The read timeout, in seconds, for the origin server.
         /// </summary>
         public readonly string OriginReadTimeout;
         /// <summary>
-        /// The protocol used for origin requests.
+        /// (String) The protocol used for origin requests.
         /// </summary>
         public readonly string OriginScheme;
         /// <summary>
-        /// The SNI carried in the origin request.
+        /// (String) The SNI carried in the origin request.
         /// </summary>
         public readonly string OriginSni;
         /// <summary>
-        /// Specifies whether to verify the origin server certificate.
+        /// (String) Specifies whether to verify the origin server certificate.
         /// </summary>
         public readonly string OriginVerify;
         /// <summary>
-        /// Specifies whether to use range-based requests to retrieve files from the origin.
+        /// (String) Specifies whether to use range-based requests to retrieve files from the origin.
         /// </summary>
         public readonly string Range;
         /// <summary>
-        /// The size of each chunk for range requests.
+        /// (String) The size of each chunk for range requests.
         /// </summary>
         public readonly string RangeChunkSize;
         /// <summary>
-        /// Rule content.
+        /// (String) Rule content.
         /// </summary>
         public readonly string Rule;
         /// <summary>
-        /// Rule switch.
+        /// (String) Rule switch.
         /// </summary>
         public readonly string RuleEnable;
         /// <summary>
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// The rule execution order prioritizes lower numerical values.
+        /// (Int) The rule execution order prioritizes lower numerical values.
         /// </summary>
         public readonly int Sequence;
         /// <summary>

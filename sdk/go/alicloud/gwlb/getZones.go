@@ -67,10 +67,10 @@ type GetZonesResult struct {
 	AcceptLanguage *string `pulumi:"acceptLanguage"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Zone IDs.
+	// (List) A list of Zone IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Zone Entries. Each element contains the following attributes:
+	// A list of Zone Entries.
 	Zones []GetZonesZone `pulumi:"zones"`
 }
 
@@ -120,7 +120,7 @@ func (o GetZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Zone IDs.
+// (List) A list of Zone IDs.
 func (o GetZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -129,7 +129,7 @@ func (o GetZonesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Zone Entries. Each element contains the following attributes:
+// A list of Zone Entries.
 func (o GetZonesResultOutput) Zones() GetZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []GetZonesZone { return v.Zones }).(GetZonesZoneArrayOutput)
 }

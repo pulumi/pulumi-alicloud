@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// QoS queue bandwidth percentage.
         /// 
-        /// - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+        /// - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
         /// - When the QoS queue type is `Default`, this field is "-".
         /// </summary>
         [Output("bandwidthPercent")]
@@ -92,20 +92,20 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The description of the QoS queue.
-        /// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 256 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("queueDescription")]
         public Output<string?> QueueDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the QoS queue.
+        /// (String) The ID of the QoS queue.
         /// </summary>
         [Output("queueId")]
         public Output<string> QueueId { get; private set; } = null!;
 
         /// <summary>
         /// The name of the QoS queue.
-        /// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 128 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Output("queueName")]
         public Output<string?> QueueName { get; private set; } = null!;
@@ -122,7 +122,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> QueueType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// QoS queue bandwidth percentage.
         /// 
-        /// - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+        /// - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
         /// - When the QoS queue type is `Default`, this field is "-".
         /// </summary>
         [Input("bandwidthPercent")]
@@ -190,14 +190,14 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The description of the QoS queue.
-        /// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 256 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("queueDescription")]
         public Input<string>? QueueDescription { get; set; }
 
         /// <summary>
         /// The name of the QoS queue.
-        /// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 128 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("queueName")]
         public Input<string>? QueueName { get; set; }
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// <summary>
         /// QoS queue bandwidth percentage.
         /// 
-        /// - When the QoS queue type is `Medium`, this field must be entered. Valid values: 1 to 100.
+        /// - When the QoS queue type is `Medium`, this field must be entered. Valid values: `1` to `100`.
         /// - When the QoS queue type is `Default`, this field is "-".
         /// </summary>
         [Input("bandwidthPercent")]
@@ -238,20 +238,20 @@ namespace Pulumi.AliCloud.ExpressConnect
 
         /// <summary>
         /// The description of the QoS queue.
-        /// The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 256 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("queueDescription")]
         public Input<string>? QueueDescription { get; set; }
 
         /// <summary>
-        /// The ID of the QoS queue.
+        /// (String) The ID of the QoS queue.
         /// </summary>
         [Input("queueId")]
         public Input<string>? QueueId { get; set; }
 
         /// <summary>
         /// The name of the QoS queue.
-        /// The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        /// The length is 0 to 128 characters and cannot start with `http://` or `Https`.
         /// </summary>
         [Input("queueName")]
         public Input<string>? QueueName { get; set; }
@@ -268,7 +268,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? QueueType { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

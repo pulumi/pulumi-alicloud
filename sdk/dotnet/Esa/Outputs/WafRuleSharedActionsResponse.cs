@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
     {
         public readonly int? Code;
         /// <summary>
-        /// The internal unique ID of the WAF rule.
+        /// (Int) The internal unique ID of the WAF rule.
         /// </summary>
         public readonly int? Id;
 

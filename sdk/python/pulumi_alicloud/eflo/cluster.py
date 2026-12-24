@@ -38,13 +38,14 @@ class ClusterArgs:
 
         :param pulumi.Input[_builtins.str] cluster_description: cluster description
         :param pulumi.Input[_builtins.str] cluster_name: ClusterName
-        :param pulumi.Input[_builtins.str] cluster_type: cluster type
-        :param pulumi.Input[Sequence[pulumi.Input['ClusterComponentArgs']]] components: Component (software instance) See `components` below.
+        :param pulumi.Input[_builtins.str] cluster_type: The cluster type. Supported values:
+               - `Lite`: Lite cluster.
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterComponentArgs']]] components: Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[_builtins.str] hpn_zone: Cluster Number
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
-        :param pulumi.Input['ClusterNetworksArgs'] networks: Network Information See `networks` below.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
+        :param pulumi.Input['ClusterNetworksArgs'] networks: Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nimiz_vswitches: Node virtual switch
-        :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupArgs']]] node_groups: Node Group List See `node_groups` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupArgs']]] node_groups: Node Group List See `node_groups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[_builtins.bool] open_eni_jumbo_frame: Whether the network interface supports jumbo frames
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag
@@ -102,7 +103,8 @@ class ClusterArgs:
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        cluster type
+        The cluster type. Supported values:
+        - `Lite`: Lite cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -114,7 +116,7 @@ class ClusterArgs:
     @pulumi.getter
     def components(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterComponentArgs']]]]:
         """
-        Component (software instance) See `components` below.
+        Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "components")
 
@@ -138,7 +140,7 @@ class ClusterArgs:
     @pulumi.getter(name="ignoreFailedNodeTasks")
     def ignore_failed_node_tasks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to allow skipping failed nodes. Default value: False
+        Whether to allow skipping failed nodes. Default value: `False`
         """
         return pulumi.get(self, "ignore_failed_node_tasks")
 
@@ -150,7 +152,7 @@ class ClusterArgs:
     @pulumi.getter
     def networks(self) -> pulumi.Input[Optional['ClusterNetworksArgs']]:
         """
-        Network Information See `networks` below.
+        Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "networks")
 
@@ -174,7 +176,7 @@ class ClusterArgs:
     @pulumi.getter(name="nodeGroups")
     def node_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterNodeGroupArgs']]]]:
         """
-        Node Group List See `node_groups` below.
+        Node Group List See `node_groups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "node_groups")
 
@@ -241,17 +243,18 @@ class _ClusterState:
 
         :param pulumi.Input[_builtins.str] cluster_description: cluster description
         :param pulumi.Input[_builtins.str] cluster_name: ClusterName
-        :param pulumi.Input[_builtins.str] cluster_type: cluster type
-        :param pulumi.Input[Sequence[pulumi.Input['ClusterComponentArgs']]] components: Component (software instance) See `components` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] cluster_type: The cluster type. Supported values:
+               - `Lite`: Lite cluster.
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterComponentArgs']]] components: Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] hpn_zone: Cluster Number
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
-        :param pulumi.Input['ClusterNetworksArgs'] networks: Network Information See `networks` below.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
+        :param pulumi.Input['ClusterNetworksArgs'] networks: Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nimiz_vswitches: Node virtual switch
-        :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupArgs']]] node_groups: Node Group List See `node_groups` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ClusterNodeGroupArgs']]] node_groups: Node Group List See `node_groups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[_builtins.bool] open_eni_jumbo_frame: Whether the network interface supports jumbo frames
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag
         """
         if cluster_description is not None:
@@ -311,7 +314,8 @@ class _ClusterState:
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        cluster type
+        The cluster type. Supported values:
+        - `Lite`: Lite cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -323,7 +327,7 @@ class _ClusterState:
     @pulumi.getter
     def components(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterComponentArgs']]]]:
         """
-        Component (software instance) See `components` below.
+        Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "components")
 
@@ -335,7 +339,7 @@ class _ClusterState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -359,7 +363,7 @@ class _ClusterState:
     @pulumi.getter(name="ignoreFailedNodeTasks")
     def ignore_failed_node_tasks(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to allow skipping failed nodes. Default value: False
+        Whether to allow skipping failed nodes. Default value: `False`
         """
         return pulumi.get(self, "ignore_failed_node_tasks")
 
@@ -371,7 +375,7 @@ class _ClusterState:
     @pulumi.getter
     def networks(self) -> pulumi.Input[Optional['ClusterNetworksArgs']]:
         """
-        Network Information See `networks` below.
+        Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "networks")
 
@@ -395,7 +399,7 @@ class _ClusterState:
     @pulumi.getter(name="nodeGroups")
     def node_groups(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ClusterNodeGroupArgs']]]]:
         """
-        Node Group List See `node_groups` below.
+        Node Group List See `node_groups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "node_groups")
 
@@ -431,7 +435,7 @@ class _ClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -586,13 +590,14 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_description: cluster description
         :param pulumi.Input[_builtins.str] cluster_name: ClusterName
-        :param pulumi.Input[_builtins.str] cluster_type: cluster type
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterComponentArgs', 'ClusterComponentArgsDict', 'outputs.ClusterComponent']]]] components: Component (software instance) See `components` below.
+        :param pulumi.Input[_builtins.str] cluster_type: The cluster type. Supported values:
+               - `Lite`: Lite cluster.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterComponentArgs', 'ClusterComponentArgsDict', 'outputs.ClusterComponent']]]] components: Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[_builtins.str] hpn_zone: Cluster Number
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
-        :param pulumi.Input[Union['ClusterNetworksArgs', 'ClusterNetworksArgsDict', 'outputs.ClusterNetworks']] networks: Network Information See `networks` below.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
+        :param pulumi.Input[Union['ClusterNetworksArgs', 'ClusterNetworksArgsDict', 'outputs.ClusterNetworks']] networks: Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nimiz_vswitches: Node virtual switch
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterNodeGroupArgs', 'ClusterNodeGroupArgsDict', 'outputs.ClusterNodeGroup']]]] node_groups: Node Group List See `node_groups` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterNodeGroupArgs', 'ClusterNodeGroupArgsDict', 'outputs.ClusterNodeGroup']]]] node_groups: Node Group List See `node_groups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[_builtins.bool] open_eni_jumbo_frame: Whether the network interface supports jumbo frames
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag
@@ -797,17 +802,18 @@ class Cluster(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_description: cluster description
         :param pulumi.Input[_builtins.str] cluster_name: ClusterName
-        :param pulumi.Input[_builtins.str] cluster_type: cluster type
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterComponentArgs', 'ClusterComponentArgsDict', 'outputs.ClusterComponent']]]] components: Component (software instance) See `components` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] cluster_type: The cluster type. Supported values:
+               - `Lite`: Lite cluster.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterComponentArgs', 'ClusterComponentArgsDict', 'outputs.ClusterComponent']]]] components: Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] hpn_zone: Cluster Number
-        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: False
-        :param pulumi.Input[Union['ClusterNetworksArgs', 'ClusterNetworksArgsDict', 'outputs.ClusterNetworks']] networks: Network Information See `networks` below.
+        :param pulumi.Input[_builtins.bool] ignore_failed_node_tasks: Whether to allow skipping failed nodes. Default value: `False`
+        :param pulumi.Input[Union['ClusterNetworksArgs', 'ClusterNetworksArgsDict', 'outputs.ClusterNetworks']] networks: Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] nimiz_vswitches: Node virtual switch
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterNodeGroupArgs', 'ClusterNodeGroupArgsDict', 'outputs.ClusterNodeGroup']]]] node_groups: Node Group List See `node_groups` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ClusterNodeGroupArgs', 'ClusterNodeGroupArgsDict', 'outputs.ClusterNodeGroup']]]] node_groups: Node Group List See `node_groups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         :param pulumi.Input[_builtins.bool] open_eni_jumbo_frame: Whether the network interface supports jumbo frames
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: tag
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -884,7 +890,8 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        cluster type
+        The cluster type. Supported values:
+        - `Lite`: Lite cluster.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -892,7 +899,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def components(self) -> pulumi.Output[Optional[Sequence['outputs.ClusterComponent']]]:
         """
-        Component (software instance) See `components` below.
+        Component (software instance) See `components` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "components")
 
@@ -900,7 +907,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -916,7 +923,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="ignoreFailedNodeTasks")
     def ignore_failed_node_tasks(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to allow skipping failed nodes. Default value: False
+        Whether to allow skipping failed nodes. Default value: `False`
         """
         return pulumi.get(self, "ignore_failed_node_tasks")
 
@@ -924,7 +931,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def networks(self) -> pulumi.Output[Optional['outputs.ClusterNetworks']]:
         """
-        Network Information See `networks` below.
+        Network Information See `networks` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "networks")
 
@@ -940,7 +947,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter(name="nodeGroups")
     def node_groups(self) -> pulumi.Output[Optional[Sequence['outputs.ClusterNodeGroup']]]:
         """
-        Node Group List See `node_groups` below.
+        Node Group List See `node_groups` below. **Note: The parameter is immutable after resource creation.** It is applied only when the cluster is created; this resource does not update it for an existing cluster, and a change to this argument is not applied.
         """
         return pulumi.get(self, "node_groups")
 
@@ -964,7 +971,7 @@ class Cluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

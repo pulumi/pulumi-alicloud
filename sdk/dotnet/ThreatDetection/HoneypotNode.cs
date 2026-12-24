@@ -69,7 +69,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<int> AvailableProbeNum { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -87,7 +87,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<ImmutableArray<string>> SecurityGroupProbeIpLists { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (Int) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -189,7 +189,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<int>? AvailableProbeNum { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         }
 
         /// <summary>
-        /// The status of the resource
+        /// (Int) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

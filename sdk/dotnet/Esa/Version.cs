@@ -68,7 +68,7 @@ namespace Pulumi.AliCloud.Esa
     public partial class Version : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Output("originVersion")]
         public Output<int> OriginVersion { get; private set; } = null!;
@@ -92,13 +92,13 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Output("siteVersion")]
         public Output<int> SiteVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Site version status:：`Online`.：`Configuring`._faild`：`ConfigureFaild`.
+        /// (String) Site version status: `Online`, `Configuring`, `Faild`, `ConfigureFaild`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("originVersion", required: true)]
         public Input<int> OriginVersion { get; set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class VersionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        /// (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("originVersion")]
         public Input<int>? OriginVersion { get; set; }
@@ -200,13 +200,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        /// (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `Version` 0.
         /// </summary>
         [Input("siteVersion")]
         public Input<int>? SiteVersion { get; set; }
 
         /// <summary>
-        /// Site version status:：`Online`.：`Configuring`._faild`：`ConfigureFaild`.
+        /// (String) Site version status: `Online`, `Configuring`, `Faild`, `ConfigureFaild`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

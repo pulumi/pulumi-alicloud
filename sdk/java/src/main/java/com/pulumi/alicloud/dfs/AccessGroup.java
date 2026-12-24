@@ -92,14 +92,14 @@ public class AccessGroup extends com.pulumi.resources.CustomResource {
         return this.accessGroupName;
     }
     /**
-     * The creation time of the permission group resource.
+     * (String) The creation time of the permission group resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the permission group resource.
+     * @return (String) The creation time of the permission group resource.
      * 
      */
     public Output<String> createTime() {
@@ -120,14 +120,14 @@ public class AccessGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The permission group type. Only VPC (VPC) is supported.
+     * The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      * 
      */
     @Export(name="networkType", refs={String.class}, tree="[0]")
     private Output<String> networkType;
 
     /**
-     * @return The permission group type. Only VPC (VPC) is supported.
+     * @return The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
      * 
      */
     public Output<String> networkType() {

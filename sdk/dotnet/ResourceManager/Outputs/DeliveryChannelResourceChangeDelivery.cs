@@ -33,6 +33,7 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
         /// The type of the delivery destination.
         /// 
         /// Valid values:
+        /// 
         /// - SLS
         /// </summary>
         public readonly string? TargetType;

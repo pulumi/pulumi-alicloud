@@ -26,10 +26,10 @@ class GetAgentsAgentResult(dict):
                  agent_name: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.str agent_id: The agent id.
-        :param _builtins.str agent_key: Service space signature, which is used when PAAS interface specifies the service space.
+        :param _builtins.str agent_id: (String) The agent id.
+        :param _builtins.str agent_key: (String) Service space signature, which is used when PAAS interface specifies the service space.
         :param _builtins.str agent_name: The name of the agent.
-        :param _builtins.str id: ID of the agent.
+        :param _builtins.str id: (String) ID of the agent.
         """
         pulumi.set(__self__, "agent_id", agent_id)
         pulumi.set(__self__, "agent_key", agent_key)
@@ -40,7 +40,7 @@ class GetAgentsAgentResult(dict):
     @pulumi.getter(name="agentId")
     def agent_id(self) -> _builtins.str:
         """
-        The agent id.
+        (String) The agent id.
         """
         return pulumi.get(self, "agent_id")
 
@@ -48,7 +48,7 @@ class GetAgentsAgentResult(dict):
     @pulumi.getter(name="agentKey")
     def agent_key(self) -> _builtins.str:
         """
-        Service space signature, which is used when PAAS interface specifies the service space.
+        (String) Service space signature, which is used when PAAS interface specifies the service space.
         """
         return pulumi.get(self, "agent_key")
 
@@ -64,7 +64,7 @@ class GetAgentsAgentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the agent.
+        (String) ID of the agent.
         """
         return pulumi.get(self, "id")
 

@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Oss.Inputs
     public sealed class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The status of the data replication task. Can be starting, doing and closing.
+        /// (String) The status of the data replication task. Can be starting, doing and closing.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

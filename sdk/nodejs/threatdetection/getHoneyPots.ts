@@ -80,11 +80,11 @@ export interface GetHoneyPotsArgs {
  */
 export interface GetHoneyPotsResult {
     /**
-     * Honeypot ID.
+     * (String) Honeypot ID.
      */
     readonly honeypotId?: string;
     /**
-     * Honeypot custom name.
+     * (String) Honeypot custom name.
      */
     readonly honeypotName?: string;
     /**
@@ -92,18 +92,18 @@ export interface GetHoneyPotsResult {
      */
     readonly id: string;
     /**
-     * A list of Honey Pot IDs.
+     * (List) A list of Honey Pot IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * The ID of the honeypot management node.
+     * (String) The ID of the honeypot management node.
      */
     readonly nodeId?: string;
     readonly nodeName?: string;
     readonly outputFile?: string;
     /**
-     * A list of Honey Pot Entries. Each element contains the following attributes:
+     * A list of Honey Pot Entries.
      */
     readonly pots: outputs.threatdetection.GetHoneyPotsPot[];
 }

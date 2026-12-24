@@ -130,11 +130,11 @@ export class StreamingDataSource extends pulumi.CustomResource {
     }
 
     /**
-     * Creation time
+     * (String) Creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The configurations of the data source.
+     * The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
      */
     declare public readonly dataSourceConfig: pulumi.Output<string>;
     /**
@@ -142,7 +142,7 @@ export class StreamingDataSource extends pulumi.CustomResource {
      */
     declare public readonly dataSourceDescription: pulumi.Output<string | undefined>;
     /**
-     * The data source ID.
+     * (String) The data source ID.
      */
     declare public /*out*/ readonly dataSourceId: pulumi.Output<string>;
     /**
@@ -150,7 +150,7 @@ export class StreamingDataSource extends pulumi.CustomResource {
      */
     declare public readonly dataSourceName: pulumi.Output<string>;
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      */
     declare public readonly dataSourceType: pulumi.Output<string>;
     /**
@@ -164,7 +164,7 @@ export class StreamingDataSource extends pulumi.CustomResource {
      */
     declare public readonly serviceId: pulumi.Output<number>;
     /**
-     * Service Status:
+     * (String) Service Status:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -227,11 +227,11 @@ export class StreamingDataSource extends pulumi.CustomResource {
  */
 export interface StreamingDataSourceState {
     /**
-     * Creation time
+     * (String) Creation time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The configurations of the data source.
+     * The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
      */
     dataSourceConfig?: pulumi.Input<string | undefined>;
     /**
@@ -239,7 +239,7 @@ export interface StreamingDataSourceState {
      */
     dataSourceDescription?: pulumi.Input<string | undefined>;
     /**
-     * The data source ID.
+     * (String) The data source ID.
      */
     dataSourceId?: pulumi.Input<string | undefined>;
     /**
@@ -247,7 +247,7 @@ export interface StreamingDataSourceState {
      */
     dataSourceName?: pulumi.Input<string | undefined>;
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      */
     dataSourceType?: pulumi.Input<string | undefined>;
     /**
@@ -261,7 +261,7 @@ export interface StreamingDataSourceState {
      */
     serviceId?: pulumi.Input<number | undefined>;
     /**
-     * Service Status:
+     * (String) Service Status:
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -271,7 +271,7 @@ export interface StreamingDataSourceState {
  */
 export interface StreamingDataSourceArgs {
     /**
-     * The configurations of the data source.
+     * The data source configuration as a required JSON object with Kafka connection fields: `brokers` (string, comma-separated Kafka broker endpoints, for example `kafka-1:9092,kafka-2:9092`) and `topic` (string, the source topic name) identify and locate the source; the additional parsing controls are `format` (string, for example `delimited`) and `delimiter` (string, the field delimiter used with `delimited`). For example `{"brokers":"kafka-1:9092,kafka-2:9092","delimiter":"|","format":"delimited","topic":"example-topic"}`.
      */
     dataSourceConfig: pulumi.Input<string>;
     /**
@@ -283,7 +283,7 @@ export interface StreamingDataSourceArgs {
      */
     dataSourceName: pulumi.Input<string>;
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      */
     dataSourceType: pulumi.Input<string>;
     /**

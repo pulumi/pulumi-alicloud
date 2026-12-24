@@ -13,8 +13,17 @@ namespace Pulumi.AliCloud.Dds.Outputs
     [OutputType]
     public sealed class GetMongoInstancesInstanceRestoreRangeResult
     {
+        /// <summary>
+        /// (String) The beginning of the recoverable time range.
+        /// </summary>
         public readonly string RestoreBeginTime;
+        /// <summary>
+        /// (String) The end of the recoverable time range.
+        /// </summary>
         public readonly string RestoreEndTime;
+        /// <summary>
+        /// (String) The restoration method.
+        /// </summary>
         public readonly string RestoreType;
 
         [OutputConstructor]

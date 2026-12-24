@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Oos
     public partial class DefaultPatchBaseline : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the patch baseline.
+        /// (String) The ID of the patch baseline.
         /// </summary>
         [Output("patchBaselineId")]
         public Output<string> PatchBaselineId { get; private set; } = null!;
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Oos
     public sealed class DefaultPatchBaselineState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the patch baseline.
+        /// (String) The ID of the patch baseline.
         /// </summary>
         [Input("patchBaselineId")]
         public Input<string>? PatchBaselineId { get; set; }

@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Ots.Outputs
     public sealed class TunnelChannel
     {
         /// <summary>
-        /// The id of the channel.
+        /// (String) The id of the channel.
         /// </summary>
         public readonly string? ChannelId;
         /// <summary>
-        /// The latest consumption time of the channel, unix time in nanosecond.
+        /// (Int) The latest consumption time of the channel, unix time in nanosecond.
         /// </summary>
         public readonly int? ChannelRpo;
         /// <summary>
-        /// The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+        /// (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
         /// </summary>
         public readonly string? ChannelStatus;
         /// <summary>
-        /// The type of the channel, valid values: `BaseData`, `Stream`.
+        /// (String) The type of the channel, valid values: `BaseData`, `Stream`.
         /// </summary>
         public readonly string? ChannelType;
         /// <summary>
-        /// The client id of the channel.
+        /// (String) The client id of the channel.
         /// </summary>
         public readonly string? ClientId;
 

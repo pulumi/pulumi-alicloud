@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
     public sealed class DirectorySamlServiceProviderGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ACS URL of SP.
+        /// (String) ACS URL of SP.
         /// </summary>
         [Input("acsUrl")]
         public Input<string>? AcsUrl { get; set; }
@@ -31,13 +31,13 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
         public Input<string>? CertificateType { get; set; }
 
         /// <summary>
-        /// SP metadata document (Base64 encoding).
+        /// (String) SP metadata document (Base64 encoding).
         /// </summary>
         [Input("encodedMetadataDocument")]
         public Input<string>? EncodedMetadataDocument { get; set; }
 
         /// <summary>
-        /// SP identity.
+        /// (String) SP identity.
         /// </summary>
         [Input("entityId")]
         public Input<string>? EntityId { get; set; }

@@ -77,14 +77,14 @@ public final class GetIpv6InternetBandwidthsArgs extends com.pulumi.resources.In
     }
 
     /**
-     * The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+     * @return The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -214,7 +214,7 @@ public final class GetIpv6InternetBandwidthsArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+         * @param status The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class GetIpv6InternetBandwidthsArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+         * @param status The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
          * 
          * @return builder
          * 

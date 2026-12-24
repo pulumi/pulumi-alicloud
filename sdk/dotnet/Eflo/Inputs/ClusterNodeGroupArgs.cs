@@ -13,10 +13,38 @@ namespace Pulumi.AliCloud.Eflo.Inputs
     public sealed class ClusterNodeGroupArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Whether to enable file system mounting.
+        /// </summary>
+        [Input("fileSystemMountEnabled")]
+        public Input<bool>? FileSystemMountEnabled { get; set; }
+
+        /// <summary>
         /// System Image ID
         /// </summary>
         [Input("imageId")]
         public Input<string>? ImageId { get; set; }
+
+        /// <summary>
+        /// The name of the key pair.
+        /// </summary>
+        [Input("keyPairName")]
+        public Input<string>? KeyPairName { get; set; }
+
+        [Input("loginPassword")]
+        private Input<string>? _loginPassword;
+
+        /// <summary>
+        /// Login Password
+        /// </summary>
+        public Input<string>? LoginPassword
+        {
+            get => _loginPassword;
+            set
+            {
+                var emptySecret = Output.CreateSecret(0);
+                _loginPassword = Output.Tuple<Input<string>?, int>(value, emptySecret).Apply(t => t.Item1);
+            }
+        }
 
         /// <summary>
         /// Model
@@ -49,10 +77,28 @@ namespace Pulumi.AliCloud.Eflo.Inputs
         }
 
         /// <summary>
+        /// The RAM role name of the node.
+        /// </summary>
+        [Input("ramRoleName")]
+        public Input<string>? RamRoleName { get; set; }
+
+        /// <summary>
+        /// System disk configuration. See `SystemDisk` below.
+        /// </summary>
+        [Input("systemDisk")]
+        public Input<Inputs.ClusterNodeGroupSystemDiskArgs>? SystemDisk { get; set; }
+
+        /// <summary>
         /// Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
+
+        /// <summary>
+        /// Whether to enable GPU splitting.
+        /// </summary>
+        [Input("virtualGpuEnabled")]
+        public Input<bool>? VirtualGpuEnabled { get; set; }
 
         /// <summary>
         /// Zone ID

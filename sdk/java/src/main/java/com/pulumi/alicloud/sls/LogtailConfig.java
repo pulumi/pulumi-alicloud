@@ -164,14 +164,14 @@ public class LogtailConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.inputDetail);
     }
     /**
-     * Method of log entry
+     * Method of log entry. Valid values: `plugin`, `file`.
      * 
      */
     @Export(name="inputType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> inputType;
 
     /**
-     * @return Method of log entry
+     * @return Method of log entry. Valid values: `plugin`, `file`.
      * 
      */
     public Output<Optional<String>> inputType() {

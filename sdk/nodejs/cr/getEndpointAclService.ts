@@ -54,7 +54,7 @@ export interface GetEndpointAclServiceArgs {
      */
     instanceId: string;
     /**
-     * The ModuleName. Valid values: `Registry`.
+     * The ModuleName. Valid values: `Chart`, `Registry`.
      *
      * > **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
      *
@@ -76,7 +76,7 @@ export interface GetEndpointAclServiceResult {
     readonly instanceId: string;
     readonly moduleName?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status: string;
 }
@@ -130,7 +130,7 @@ export interface GetEndpointAclServiceOutputArgs {
      */
     instanceId: pulumi.Input<string>;
     /**
-     * The ModuleName. Valid values: `Registry`.
+     * The ModuleName. Valid values: `Chart`, `Registry`.
      *
      * > **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
      *

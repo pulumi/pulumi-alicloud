@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesNodePoolsNodepoolScalingConfigResult
     {
         /// <summary>
-        /// Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+        /// (Int) Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
         /// </summary>
         public readonly int EipBandwidth;
         /// <summary>
-        /// EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `InternetChargeType`. EIP and public network IP can only choose one.
+        /// (String) EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `InternetChargeType`. EIP and public network IP can only choose one.
         /// </summary>
         public readonly string EipInternetChargeType;
         /// <summary>
-        /// Whether to enable automatic scaling. Value:- `True`: enables the node pool auto-scaling function.- `False`: Auto scaling is not enabled. When the value is false, other `AutoScaling` configuration parameters do not take effect.
+        /// (Bool) Whether to enable automatic scaling. Value:- `True`: enables the node pool auto-scaling function.- `False`: Auto scaling is not enabled. When the value is false, other `AutoScaling` configuration parameters do not take effect.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// Whether to bind EIP for an instance. Default: `False`.
+        /// (Bool) Whether to bind EIP for an instance. Default: `False`.
         /// </summary>
         public readonly bool IsBondEip;
         /// <summary>
-        /// Max number of instances in a auto scaling group, its valid value range [0~1000]. `MaxSize` has to be greater than `MinSize`.
+        /// (Int) Max number of instances in a auto scaling group, its valid value range [0~1000]. `MaxSize` has to be greater than `MinSize`.
         /// </summary>
         public readonly int MaxSize;
         /// <summary>
-        /// Min number of instances in a auto scaling group, its valid value range [0~1000].
+        /// (Int) Min number of instances in a auto scaling group, its valid value range [0~1000].
         /// </summary>
         public readonly int MinSize;
         /// <summary>
-        /// Instance classification, not required. Vaild value: `Cpu`, `Gpu`, `Gpushare` and `Spot`. Default: `Cpu`. The actual instance type is determined by `InstanceTypes`.
+        /// (String) Instance classification, not required. Vaild value: `Cpu`, `Gpu`, `Gpushare` and `Spot`. Default: `Cpu`. The actual instance type is determined by `InstanceTypes`.
         /// </summary>
         public readonly string Type;
 

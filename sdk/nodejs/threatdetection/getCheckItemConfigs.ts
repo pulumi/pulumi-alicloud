@@ -73,7 +73,7 @@ export interface GetCheckItemConfigsArgs {
  */
 export interface GetCheckItemConfigsResult {
     /**
-     * A list of Check Item Config Entries. Each element contains the following attributes:
+     * A list of Check Item Config Entries.
      */
     readonly configs: outputs.threatdetection.GetCheckItemConfigsConfig[];
     /**
@@ -81,7 +81,7 @@ export interface GetCheckItemConfigsResult {
      */
     readonly id: string;
     /**
-     * A list of Check Item Config IDs.
+     * (List) A list of Check Item Config IDs.
      */
     readonly ids: string[];
     readonly lang?: string;

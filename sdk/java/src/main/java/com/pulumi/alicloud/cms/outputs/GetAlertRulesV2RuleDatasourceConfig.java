@@ -3,82 +3,108 @@
 
 package com.pulumi.alicloud.cms.outputs;
 
+import com.pulumi.alicloud.cms.outputs.GetAlertRulesV2RuleDatasourceConfigStore;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetAlertRulesV2RuleDatasourceConfig {
     /**
-     * @return The Prometheus instance ID.
+     * @return (String) The Prometheus instance ID.
      * 
      */
     private String instanceId;
     /**
-     * @return The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+     * @return (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
      * 
      */
     private String legacyRaw;
     /**
-     * @return Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+     * @return (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
      * 
      */
     private String legacyType;
     /**
-     * @return The cloud service category.
+     * @return (String, Available since 待发布) Observed resource product category.
      * 
      */
     private String productCategory;
     /**
-     * @return The region ID.
+     * @return (String, Available since 待发布) SLS project name.
+     * 
+     */
+    private String project;
+    /**
+     * @return (String) The region ID.
      * 
      */
     private String regionId;
     /**
-     * @return The scheduling type.
+     * @return (List, Available since 待发布) Ordered SLS stores. See `stores` below.
+     * 
+     */
+    private List<GetAlertRulesV2RuleDatasourceConfigStore> stores;
+    /**
+     * @return (String) The scheduling type.
      * 
      */
     private String type;
 
     private GetAlertRulesV2RuleDatasourceConfig() {}
     /**
-     * @return The Prometheus instance ID.
+     * @return (String) The Prometheus instance ID.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+     * @return (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
      * 
      */
     public String legacyRaw() {
         return this.legacyRaw;
     }
     /**
-     * @return Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+     * @return (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
      * 
      */
     public String legacyType() {
         return this.legacyType;
     }
     /**
-     * @return The cloud service category.
+     * @return (String, Available since 待发布) Observed resource product category.
      * 
      */
     public String productCategory() {
         return this.productCategory;
     }
     /**
-     * @return The region ID.
+     * @return (String, Available since 待发布) SLS project name.
+     * 
+     */
+    public String project() {
+        return this.project;
+    }
+    /**
+     * @return (String) The region ID.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The scheduling type.
+     * @return (List, Available since 待发布) Ordered SLS stores. See `stores` below.
+     * 
+     */
+    public List<GetAlertRulesV2RuleDatasourceConfigStore> stores() {
+        return this.stores;
+    }
+    /**
+     * @return (String) The scheduling type.
      * 
      */
     public String type() {
@@ -98,7 +124,9 @@ public final class GetAlertRulesV2RuleDatasourceConfig {
         private String legacyRaw;
         private String legacyType;
         private String productCategory;
+        private String project;
         private String regionId;
+        private List<GetAlertRulesV2RuleDatasourceConfigStore> stores;
         private String type;
         public Builder() {}
         public Builder(GetAlertRulesV2RuleDatasourceConfig defaults) {
@@ -107,7 +135,9 @@ public final class GetAlertRulesV2RuleDatasourceConfig {
     	      this.legacyRaw = defaults.legacyRaw;
     	      this.legacyType = defaults.legacyType;
     	      this.productCategory = defaults.productCategory;
+    	      this.project = defaults.project;
     	      this.regionId = defaults.regionId;
+    	      this.stores = defaults.stores;
     	      this.type = defaults.type;
         }
 
@@ -144,12 +174,31 @@ public final class GetAlertRulesV2RuleDatasourceConfig {
             return this;
         }
         @CustomType.Setter
+        public Builder project(String project) {
+            if (project == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleDatasourceConfig", "project");
+            }
+            this.project = project;
+            return this;
+        }
+        @CustomType.Setter
         public Builder regionId(String regionId) {
             if (regionId == null) {
               throw new MissingRequiredPropertyException("GetAlertRulesV2RuleDatasourceConfig", "regionId");
             }
             this.regionId = regionId;
             return this;
+        }
+        @CustomType.Setter
+        public Builder stores(List<GetAlertRulesV2RuleDatasourceConfigStore> stores) {
+            if (stores == null) {
+              throw new MissingRequiredPropertyException("GetAlertRulesV2RuleDatasourceConfig", "stores");
+            }
+            this.stores = stores;
+            return this;
+        }
+        public Builder stores(GetAlertRulesV2RuleDatasourceConfigStore... stores) {
+            return stores(List.of(stores));
         }
         @CustomType.Setter
         public Builder type(String type) {
@@ -165,7 +214,9 @@ public final class GetAlertRulesV2RuleDatasourceConfig {
             _resultValue.legacyRaw = legacyRaw;
             _resultValue.legacyType = legacyType;
             _resultValue.productCategory = productCategory;
+            _resultValue.project = project;
             _resultValue.regionId = regionId;
+            _resultValue.stores = stores;
             _resultValue.type = type;
             return _resultValue;
         }

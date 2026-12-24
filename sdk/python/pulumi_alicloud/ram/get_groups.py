@@ -57,7 +57,7 @@ class GetGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetGroupsGroupResult']:
         """
-        A list of groups. Each element contains the following attributes:
+        A list of groups.
         """
         return pulumi.get(self, "groups")
 
@@ -78,7 +78,7 @@ class GetGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of ram group names.
+        (List) A list of ram group names.
         """
         return pulumi.get(self, "names")
 
@@ -146,7 +146,7 @@ def get_groups(name_regex: Optional[_builtins.str] = None,
     :param _builtins.str name_regex: A regex string to filter the returned groups by their names.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str policy_name: Filter the results by a specific policy name. If you set this parameter without setting `policy_type`, it will be automatically set to `System`.
-    :param _builtins.str policy_type: Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policy_name` as well.
+    :param _builtins.str policy_type: Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policy_name` as well. Valid values: `System`, `Custom`.
     :param _builtins.str user_name: Filter the results by a specific the user name.
     """
     __args__ = dict()
@@ -194,7 +194,7 @@ def get_groups_output(name_regex: pulumi.Input[Optional[_builtins.str]] = None,
     :param _builtins.str name_regex: A regex string to filter the returned groups by their names.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str policy_name: Filter the results by a specific policy name. If you set this parameter without setting `policy_type`, it will be automatically set to `System`.
-    :param _builtins.str policy_type: Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policy_name` as well.
+    :param _builtins.str policy_type: Filter the results by a specific policy type. Valid items are `Custom` and `System`. If you set this parameter, you must set `policy_name` as well. Valid values: `System`, `Custom`.
     :param _builtins.str user_name: Filter the results by a specific the user name.
     """
     __args__ = dict()

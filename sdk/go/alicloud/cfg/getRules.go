@@ -56,7 +56,7 @@ func GetRules(ctx *pulumi.Context, args *GetRulesArgs, opts ...pulumi.InvokeOpti
 
 // A collection of arguments for invoking getRules.
 type GetRulesArgs struct {
-	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
 	//
 	// Deprecated: Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.
 	ConfigRuleState *string `pulumi:"configRuleState"`
@@ -78,26 +78,26 @@ type GetRulesArgs struct {
 
 // A collection of values returned by getRules.
 type GetRulesResult struct {
-	// The state of the Config Rule.
+	// (String) The state of the Config Rule.
 	//
 	// Deprecated: Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.
 	ConfigRuleState *string `pulumi:"configRuleState"`
 	EnableDetails   *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Config Rule IDs.
+	// (List) A list of Config Rule IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Config Rule names.
+	// (List) A list of Config Rule names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The risk level of the Config Rule.
+	// (Int) The risk level of the Config Rule.
 	RiskLevel *int `pulumi:"riskLevel"`
-	// The name of the Config Rule.
+	// (String) The name of the Config Rule.
 	RuleName *string `pulumi:"ruleName"`
-	// A list of Config Rules. Each element contains the following attributes:
+	// A list of Config Rules.
 	Rules []GetRulesRule `pulumi:"rules"`
-	// (Available since v1.124.1) The status of config rule.
+	// (String, Available since v1.124.1) The status of config rule.
 	Status *string `pulumi:"status"`
 }
 
@@ -108,7 +108,7 @@ func GetRulesOutput(ctx *pulumi.Context, args GetRulesOutputArgs, opts ...pulumi
 
 // A collection of arguments for invoking getRules.
 type GetRulesOutputArgs struct {
-	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+	// Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
 	//
 	// Deprecated: Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.
 	ConfigRuleState pulumi.StringPtrInput `pulumi:"configRuleState"`
@@ -147,7 +147,7 @@ func (o GetRulesResultOutput) ToGetRulesResultOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The state of the Config Rule.
+// (String) The state of the Config Rule.
 //
 // Deprecated: Field 'config_rule_state' has been deprecated from provider version 1.124.1. New field 'status' instead.
 func (o GetRulesResultOutput) ConfigRuleState() pulumi.StringPtrOutput {
@@ -163,7 +163,7 @@ func (o GetRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Config Rule IDs.
+// (List) A list of Config Rule IDs.
 func (o GetRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -172,7 +172,7 @@ func (o GetRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Rule names.
+// (List) A list of Config Rule names.
 func (o GetRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -181,22 +181,22 @@ func (o GetRulesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The risk level of the Config Rule.
+// (Int) The risk level of the Config Rule.
 func (o GetRulesResultOutput) RiskLevel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *int { return v.RiskLevel }).(pulumi.IntPtrOutput)
 }
 
-// The name of the Config Rule.
+// (String) The name of the Config Rule.
 func (o GetRulesResultOutput) RuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.RuleName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Rules. Each element contains the following attributes:
+// A list of Config Rules.
 func (o GetRulesResultOutput) Rules() GetRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetRulesResult) []GetRulesRule { return v.Rules }).(GetRulesRuleArrayOutput)
 }
 
-// (Available since v1.124.1) The status of config rule.
+// (String, Available since v1.124.1) The status of config rule.
 func (o GetRulesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRulesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

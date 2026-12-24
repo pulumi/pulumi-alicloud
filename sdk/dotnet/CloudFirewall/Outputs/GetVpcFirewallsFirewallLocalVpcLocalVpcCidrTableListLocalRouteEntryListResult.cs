@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetVpcFirewallsFirewallLocalVpcLocalVpcCidrTableListLocalRouteEntryListResult
     {
         /// <summary>
-        /// The target network segment of the local VPC.
+        /// (String) The target network segment of the local VPC.
         /// </summary>
         public readonly string LocalDestinationCidr;
         /// <summary>
-        /// The ID of the next-hop instance in the local VPC.
+        /// (String) The ID of the next-hop instance in the local VPC.
         /// </summary>
         public readonly string LocalNextHopInstanceId;
 

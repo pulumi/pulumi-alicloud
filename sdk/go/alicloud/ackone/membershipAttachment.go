@@ -131,15 +131,13 @@ import (
 //			}
 //			defaultCluster, err := ackone.NewCluster(ctx, "default", &ackone.ClusterArgs{
 //				Network: &ackone.ClusterNetworkArgs{
-//					VpcId: _default.ID(),
+//					VpcId: defaultManagedKubernetes.VpcId,
 //					Vswitches: pulumi.StringArray{
 //						defaultSwitch.ID(),
 //					},
 //				},
 //				ArgocdEnabled: pulumi.Bool(false),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				defaultManagedKubernetes,
-//			}))
+//			})
 //			if err != nil {
 //				return err
 //			}

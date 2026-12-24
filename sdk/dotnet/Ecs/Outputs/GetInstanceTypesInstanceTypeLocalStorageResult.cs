@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetInstanceTypesInstanceTypeLocalStorageResult
     {
         /// <summary>
-        /// The number of local storage devices that an instance has been attached to.
+        /// (String) The number of local storage devices that an instance has been attached to.
         /// </summary>
         public readonly string Amount;
         /// <summary>
-        /// The capacity of a local storage in GB.
+        /// (String) The capacity of a local storage in GB.
         /// </summary>
         public readonly string Capacity;
         /// <summary>
-        /// The category of local storage that an instance has been attached to.
+        /// (String) The category of local storage that an instance has been attached to.
         /// </summary>
         public readonly string Category;
 

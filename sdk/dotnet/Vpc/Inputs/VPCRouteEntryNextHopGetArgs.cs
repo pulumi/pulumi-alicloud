@@ -13,22 +13,28 @@ namespace Pulumi.AliCloud.Vpc.Inputs
     public sealed class VPCRouteEntryNextHopGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the route is available.
+        /// (Int) Whether the route is available.
         /// </summary>
         [Input("enabled")]
         public Input<int>? Enabled { get; set; }
 
         /// <summary>
-        /// The region of the next instance.
+        /// (String) The region of the next instance.
         /// </summary>
         [Input("nextHopRegionId")]
         public Input<string>? NextHopRegionId { get; set; }
 
+        [Input("nextHopRelatedInfos")]
+        private InputList<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoGetArgs>? _nextHopRelatedInfos;
+
         /// <summary>
         /// Next hop information.
         /// </summary>
-        [Input("nextHopRelatedInfo")]
-        public Input<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoGetArgs>? NextHopRelatedInfo { get; set; }
+        public InputList<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoGetArgs> NextHopRelatedInfos
+        {
+            get => _nextHopRelatedInfos ?? (_nextHopRelatedInfos = new InputList<Inputs.VPCRouteEntryNextHopNextHopRelatedInfoGetArgs>());
+            set => _nextHopRelatedInfos = value;
+        }
 
         /// <summary>
         /// ID of next hop

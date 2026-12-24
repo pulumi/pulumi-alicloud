@@ -17,14 +17,14 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
     public static final StoreShardArgs Empty = new StoreShardArgs();
 
     /**
-     * The begin value of the shard range(MD5), included in the shard range.
+     * (String) The begin value of the shard range(MD5), included in the shard range.
      * 
      */
     @Import(name="beginKey")
     private @Nullable Output<String> beginKey;
 
     /**
-     * @return The begin value of the shard range(MD5), included in the shard range.
+     * @return (String) The begin value of the shard range(MD5), included in the shard range.
      * 
      */
     public Optional<Output<String>> beginKey() {
@@ -32,14 +32,14 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The end value of the shard range(MD5), not included in shard range.
+     * (String) The end value of the shard range(MD5), not included in shard range.
      * 
      */
     @Import(name="endKey")
     private @Nullable Output<String> endKey;
 
     /**
-     * @return The end value of the shard range(MD5), not included in shard range.
+     * @return (String) The end value of the shard range(MD5), not included in shard range.
      * 
      */
     public Optional<Output<String>> endKey() {
@@ -47,14 +47,14 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the shard.
+     * (Int) The ID of the shard.
      * 
      */
     @Import(name="id")
     private @Nullable Output<Integer> id;
 
     /**
-     * @return The ID of the shard.
+     * @return (Int) The ID of the shard.
      * 
      */
     public Optional<Output<Integer>> id() {
@@ -62,14 +62,14 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Shard status, only two status of `readwrite` and `readonly`.
+     * (String) Shard status, only two status of `readwrite` and `readonly`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Shard status, only two status of `readwrite` and `readonly`.
+     * @return (String) Shard status, only two status of `readwrite` and `readonly`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -104,7 +104,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param beginKey The begin value of the shard range(MD5), included in the shard range.
+         * @param beginKey (String) The begin value of the shard range(MD5), included in the shard range.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param beginKey The begin value of the shard range(MD5), included in the shard range.
+         * @param beginKey (String) The begin value of the shard range(MD5), included in the shard range.
          * 
          * @return builder
          * 
@@ -125,7 +125,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endKey The end value of the shard range(MD5), not included in shard range.
+         * @param endKey (String) The end value of the shard range(MD5), not included in shard range.
          * 
          * @return builder
          * 
@@ -136,7 +136,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endKey The end value of the shard range(MD5), not included in shard range.
+         * @param endKey (String) The end value of the shard range(MD5), not included in shard range.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param id The ID of the shard.
+         * @param id (Int) The ID of the shard.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param id The ID of the shard.
+         * @param id (Int) The ID of the shard.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Shard status, only two status of `readwrite` and `readonly`.
+         * @param status (String) Shard status, only two status of `readwrite` and `readonly`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class StoreShardArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Shard status, only two status of `readwrite` and `readonly`.
+         * @param status (String) Shard status, only two status of `readwrite` and `readonly`.
          * 
          * @return builder
          * 

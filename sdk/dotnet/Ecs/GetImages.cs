@@ -15,6 +15,8 @@ namespace Pulumi.AliCloud.Ecs
         /// This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
         /// other public images and the ones available on the image market.
         /// 
+        /// &gt; **NOTE:** Available since v0.1.0
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -45,6 +47,8 @@ namespace Pulumi.AliCloud.Ecs
         /// This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
         /// other public images and the ones available on the image market.
         /// 
+        /// &gt; **NOTE:** Available since v0.1.0
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -74,6 +78,8 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides available image resources. It contains user's private images, system images provided by Alibaba Cloud,
         /// other public images and the ones available on the image market.
+        /// 
+        /// &gt; **NOTE:** Available since v0.1.0
         /// 
         /// ## Example Usage
         /// 
@@ -106,9 +112,10 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetImagesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+        /// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
         /// - `CreateEcs`: instance creation.
-        /// - `ChangeOS`: replacement of the system disk or operating system.
+        /// 
+        /// &gt; **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `ActionType` to filter images for system disk or operating system replacement in the current Provider.
         /// </summary>
         [Input("actionType")]
         public string? ActionType { get; set; }
@@ -168,13 +175,13 @@ namespace Pulumi.AliCloud.Ecs
         public bool? IsSupportIoOptimized { get; set; }
 
         /// <summary>
-        /// If more than one result are returned, select the most recent one.
+        /// If more than one result are returned, select the most recent one. Default Value: `False`.
         /// </summary>
         [Input("mostRecent")]
         public bool? MostRecent { get; set; }
 
         /// <summary>
-        /// A regex string to filter resulting images by name.
+        /// A regex string to filter resulting images by name. At least one of `NameRegex`, `Owners` and `ImageOwnerId` must be specified.
         /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
@@ -192,7 +199,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Filter results by a specific image owner. Valid items are `System`, `Self`, `Others`, `Marketplace`.
+        /// Filter results by a specific image owner. Valid items are `System`, `Self`, `Others`, `Marketplace`. Valid values: `System`, `Self`, `Others`, `Marketplace`.
         /// </summary>
         [Input("owners")]
         public string? Owners { get; set; }
@@ -248,9 +255,10 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetImagesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values:
+        /// The scenario in which the image will be used. Default value: `CreateEcs`. Valid values: `CreateEcs`.
         /// - `CreateEcs`: instance creation.
-        /// - `ChangeOS`: replacement of the system disk or operating system.
+        /// 
+        /// &gt; **NOTE:** The ECS API uses `ChangeOS` for system disk or operating system replacement. The current Provider accepts `CreateOS` and rejects `ChangeOS`; neither value is a supported configuration for this scenario. Do not use `ActionType` to filter images for system disk or operating system replacement in the current Provider.
         /// </summary>
         [Input("actionType")]
         public Input<string>? ActionType { get; set; }
@@ -310,13 +318,13 @@ namespace Pulumi.AliCloud.Ecs
         public Input<bool>? IsSupportIoOptimized { get; set; }
 
         /// <summary>
-        /// If more than one result are returned, select the most recent one.
+        /// If more than one result are returned, select the most recent one. Default Value: `False`.
         /// </summary>
         [Input("mostRecent")]
         public Input<bool>? MostRecent { get; set; }
 
         /// <summary>
-        /// A regex string to filter resulting images by name.
+        /// A regex string to filter resulting images by name. At least one of `NameRegex`, `Owners` and `ImageOwnerId` must be specified.
         /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
@@ -334,7 +342,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Filter results by a specific image owner. Valid items are `System`, `Self`, `Others`, `Marketplace`.
+        /// Filter results by a specific image owner. Valid items are `System`, `Self`, `Others`, `Marketplace`. Valid values: `System`, `Self`, `Others`, `Marketplace`.
         /// </summary>
         [Input("owners")]
         public Input<string>? Owners { get; set; }
@@ -393,7 +401,7 @@ namespace Pulumi.AliCloud.Ecs
     {
         public readonly string? ActionType;
         /// <summary>
-        /// The platform type of the image system: i386 or x86_64.
+        /// (String) The platform type of the image system: i386 or `X8664`.
         /// </summary>
         public readonly string? Architecture;
         public readonly bool? DryRun;
@@ -402,35 +410,50 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of image IDs.
+        /// (List) A list of image IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? ImageFamily;
+        /// <summary>
+        /// (String) The ID of the image.
+        /// </summary>
         public readonly string? ImageId;
         public readonly string? ImageName;
         public readonly string? ImageOwnerId;
         /// <summary>
-        /// A `DiskDeviceMappings` block as defined below. A list of images.
+        /// A list of images.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetImagesImageResult> Images;
         public readonly string? InstanceType;
         public readonly bool? IsSupportCloudInit;
+        /// <summary>
+        /// (Bool) Whether the image can be used on I/O optimized instances.
+        /// </summary>
         public readonly bool? IsSupportIoOptimized;
         public readonly bool? MostRecent;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (String) The type of the operating system.
+        /// </summary>
         public readonly string? OsType;
         public readonly string? OutputFile;
         public readonly string? Owners;
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The snapshot ID.
+        /// (String) The snapshot ID.
         /// </summary>
         public readonly string? SnapshotId;
         /// <summary>
-        /// The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
+        /// (String) The status of the image. Possible values: `UnAvailable`, `Available`, `Creating` and `CreateFailed`.
         /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (Optional, Map) A map of tags assigned to the image.
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (String) The usage of the image.
+        /// </summary>
         public readonly string? Usage;
 
         [OutputConstructor]

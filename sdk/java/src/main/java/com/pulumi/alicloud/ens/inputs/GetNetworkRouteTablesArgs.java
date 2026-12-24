@@ -16,14 +16,18 @@ public final class GetNetworkRouteTablesArgs extends com.pulumi.resources.Invoke
     public static final GetNetworkRouteTablesArgs Empty = new GetNetworkRouteTablesArgs();
 
     /**
-     * The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      * 
      */
     @Import(name="associateType")
     private @Nullable Output<String> associateType;
 
     /**
-     * @return The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * @return The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      * 
      */
     public Optional<Output<String>> associateType() {
@@ -91,14 +95,18 @@ public final class GetNetworkRouteTablesArgs extends com.pulumi.resources.Invoke
     }
 
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      * 
      */
     @Import(name="routeTableType")
     private @Nullable Output<String> routeTableType;
 
     /**
-     * @return The type of the routing table. Value: `Custom`, `System`.
+     * @return The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      * 
      */
     public Optional<Output<String>> routeTableType() {
@@ -135,7 +143,9 @@ public final class GetNetworkRouteTablesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param associateType The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+         * @param associateType The binding type of the routing table. Supported values:
+         * - `VSwitch`: VSwitch.
+         * - `Gateway`: Gateway.
          * 
          * @return builder
          * 
@@ -146,7 +156,9 @@ public final class GetNetworkRouteTablesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param associateType The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+         * @param associateType The binding type of the routing table. Supported values:
+         * - `VSwitch`: VSwitch.
+         * - `Gateway`: Gateway.
          * 
          * @return builder
          * 
@@ -240,7 +252,9 @@ public final class GetNetworkRouteTablesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param routeTableType The type of the routing table. Value: `Custom`, `System`.
+         * @param routeTableType The type of the routing table. Supported values:
+         * - `Custom`: Custom.
+         * - `System`: System.
          * 
          * @return builder
          * 
@@ -251,7 +265,9 @@ public final class GetNetworkRouteTablesArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param routeTableType The type of the routing table. Value: `Custom`, `System`.
+         * @param routeTableType The type of the routing table. Supported values:
+         * - `Custom`: Custom.
+         * - `System`: System.
          * 
          * @return builder
          * 

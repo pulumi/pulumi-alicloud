@@ -44,7 +44,9 @@ class DedicatedHostArgs:
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable the auto-renewal feature.
         :param pulumi.Input[_builtins.str] host_name: The name of the host. The name must be `1` to `64` characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter.
         :param pulumi.Input[_builtins.str] image_category: Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
-        :param pulumi.Input[_builtins.str] os_password: Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        :param pulumi.Input[_builtins.str] os_password: Host password.
+               
+               > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Year`, `Month`, `Week`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] used_time: The subscription duration of the host. Valid values:
@@ -186,7 +188,9 @@ class DedicatedHostArgs:
     @pulumi.getter(name="osPassword")
     def os_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        Host password.
+
+        > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         """
         return pulumi.get(self, "os_password")
 
@@ -258,14 +262,16 @@ class _DedicatedHostState:
         :param pulumi.Input[_builtins.str] allocation_status: Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable the auto-renewal feature.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster.
-        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the host.
+        :param pulumi.Input[_builtins.str] dedicated_host_id: (String) The ID of the host.
         :param pulumi.Input[_builtins.str] host_class: The instance type of the host. For more information about the supported instance types of hosts, see [Host specification details](https://www.alibabacloud.com/help/doc-detail/206343.htm).
         :param pulumi.Input[_builtins.str] host_name: The name of the host. The name must be `1` to `64` characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter.
         :param pulumi.Input[_builtins.str] image_category: Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
-        :param pulumi.Input[_builtins.str] os_password: Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        :param pulumi.Input[_builtins.str] os_password: Host password.
+               
+               > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Year`, `Month`, `Week`.
-        :param pulumi.Input[_builtins.str] status: The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] used_time: The subscription duration of the host. Valid values:
                * If the Period parameter is set to `Year`, the value of the UsedTime parameter ranges from `1` to `5`.
@@ -345,7 +351,7 @@ class _DedicatedHostState:
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the host.
+        (String) The ID of the host.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -393,7 +399,9 @@ class _DedicatedHostState:
     @pulumi.getter(name="osPassword")
     def os_password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        Host password.
+
+        > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         """
         return pulumi.get(self, "os_password")
 
@@ -429,7 +437,7 @@ class _DedicatedHostState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+        (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
         """
         return pulumi.get(self, "status")
 
@@ -589,7 +597,9 @@ class DedicatedHost(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] host_class: The instance type of the host. For more information about the supported instance types of hosts, see [Host specification details](https://www.alibabacloud.com/help/doc-detail/206343.htm).
         :param pulumi.Input[_builtins.str] host_name: The name of the host. The name must be `1` to `64` characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter.
         :param pulumi.Input[_builtins.str] image_category: Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
-        :param pulumi.Input[_builtins.str] os_password: Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        :param pulumi.Input[_builtins.str] os_password: Host password.
+               
+               > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Year`, `Month`, `Week`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -777,14 +787,16 @@ class DedicatedHost(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] allocation_status: Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
         :param pulumi.Input[_builtins.bool] auto_renew: Specifies whether to enable the auto-renewal feature.
         :param pulumi.Input[_builtins.str] dedicated_host_group_id: The ID of the dedicated cluster.
-        :param pulumi.Input[_builtins.str] dedicated_host_id: The ID of the host.
+        :param pulumi.Input[_builtins.str] dedicated_host_id: (String) The ID of the host.
         :param pulumi.Input[_builtins.str] host_class: The instance type of the host. For more information about the supported instance types of hosts, see [Host specification details](https://www.alibabacloud.com/help/doc-detail/206343.htm).
         :param pulumi.Input[_builtins.str] host_name: The name of the host. The name must be `1` to `64` characters in length and can contain letters, digits, underscores (_), and hyphens (-). The name must start with a letter.
         :param pulumi.Input[_builtins.str] image_category: Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
-        :param pulumi.Input[_builtins.str] os_password: Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        :param pulumi.Input[_builtins.str] os_password: Host password.
+               
+               > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.str] period: The unit of the subscription duration. Valid values: `Year`, `Month`, `Week`.
-        :param pulumi.Input[_builtins.str] status: The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] used_time: The subscription duration of the host. Valid values:
                * If the Period parameter is set to `Year`, the value of the UsedTime parameter ranges from `1` to `5`.
@@ -878,7 +890,7 @@ class DedicatedHost(pulumi.CustomResource):
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the host.
+        (String) The ID of the host.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -910,7 +922,9 @@ class DedicatedHost(pulumi.CustomResource):
     @pulumi.getter(name="osPassword")
     def os_password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+        Host password.
+
+        > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
         """
         return pulumi.get(self, "os_password")
 
@@ -934,7 +948,7 @@ class DedicatedHost(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+        (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
         """
         return pulumi.get(self, "status")
 

@@ -17,12 +17,12 @@ public final class GetDesktopTypesType {
      */
     private String cpuCount;
     /**
-     * @return The size of the data disk. Unit: GiB.
+     * @return (String) The size of the data disk. Unit: GiB.
      * 
      */
     private String dataDiskSize;
     /**
-     * @return Specification ID.
+     * @return (String) Specification ID.
      * 
      */
     private String desktopTypeId;
@@ -32,17 +32,17 @@ public final class GetDesktopTypesType {
      */
     private Double gpuCount;
     /**
-     * @return The GPU video memory.
+     * @return (String) The GPU video memory.
      * 
      */
     private String gpuSpec;
     /**
-     * @return The ID of the Desktop Type.
+     * @return (String) The ID of the Desktop Type.
      * 
      */
     private String id;
     /**
-     * @return The Specification family.
+     * @return The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
      * 
      */
     private String instanceTypeFamily;
@@ -52,12 +52,12 @@ public final class GetDesktopTypesType {
      */
     private String memorySize;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `SUFFICIENT`.
      * 
      */
     private String status;
     /**
-     * @return The size of the system disk. Unit: GiB.
+     * @return (String) The size of the system disk. Unit: GiB.
      * 
      */
     private String systemDiskSize;
@@ -71,14 +71,14 @@ public final class GetDesktopTypesType {
         return this.cpuCount;
     }
     /**
-     * @return The size of the data disk. Unit: GiB.
+     * @return (String) The size of the data disk. Unit: GiB.
      * 
      */
     public String dataDiskSize() {
         return this.dataDiskSize;
     }
     /**
-     * @return Specification ID.
+     * @return (String) Specification ID.
      * 
      */
     public String desktopTypeId() {
@@ -92,21 +92,21 @@ public final class GetDesktopTypesType {
         return this.gpuCount;
     }
     /**
-     * @return The GPU video memory.
+     * @return (String) The GPU video memory.
      * 
      */
     public String gpuSpec() {
         return this.gpuSpec;
     }
     /**
-     * @return The ID of the Desktop Type.
+     * @return (String) The ID of the Desktop Type.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Specification family.
+     * @return The Specification family. Valid values: `eds.graphics`, `eds.hf`, `eds.general`, `ecd.graphics`, `ecd.performance`, `ecd.advanced`, `ecd.basic`.
      * 
      */
     public String instanceTypeFamily() {
@@ -120,14 +120,14 @@ public final class GetDesktopTypesType {
         return this.memorySize;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `SUFFICIENT`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The size of the system disk. Unit: GiB.
+     * @return (String) The size of the system disk. Unit: GiB.
      * 
      */
     public String systemDiskSize() {

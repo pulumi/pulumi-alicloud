@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Redis.Outputs
     public sealed class GetGlobalSecurityIpGroupsGroupResult
     {
         /// <summary>
-        /// The name of the IP whitelist template.
+        /// (String) The name of the IP whitelist template.
         /// </summary>
         public readonly string GlobalIpGroupName;
         /// <summary>
-        /// The IP address in the whitelist template.
+        /// (String) The IP address in the whitelist template.
         /// </summary>
         public readonly string GlobalIpList;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Redis.Outputs
         /// </summary>
         public readonly string GlobalSecurityGroupId;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         public readonly string RegionId;
 

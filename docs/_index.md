@@ -515,13 +515,13 @@ variable "name" {
 The Alicloud provider accepts several ways to enter credentials for authentication.
 The following methods are supported, in this order, and explained below:
 
-- Static credentials
-- Environment variables
-- Shared credentials/configuration file
-- ECS Instance Role
-- Assuming A RAM Role
-- Assuming A RAM Role With OIDC
-- Sidecar Credentials
+* Static credentials
+* Environment variables
+* Shared credentials/configuration file
+* ECS Instance Role
+* Assuming A RAM Role
+* Assuming A RAM Role With OIDC
+* Sidecar Credentials
 ### Static credentials
 
 Static credentials can be provided by adding `accessKey`, `secretKey` and `region` in-line in the
@@ -593,17 +593,75 @@ Usage:
 ```bash
 pulumi config set alicloud:accessKey '<One-AccessKeyId-With-AssumeRole-Policy>'
 pulumi config set alicloud:secretKey '<One-AccessKeySecret-With-AssumeRole-Policy>'
-pulumi config set --path 'alicloud:assumeRole.roleArn' acs:ram::ACCOUNT_ID:role/ROLE_NAME
-pulumi config set --path 'alicloud:assumeRole.policy' 'Policy Content'
-pulumi config set --path 'alicloud:assumeRole.sessionName' 'A Role Session Name'
-pulumi config set --path 'alicloud:assumeRole.sessionExpiration' 999
+pulumi config set --path 'alicloud:assumeRoles[0].roleArn' acs:ram::ACCOUNT_ID:role/ROLE_NAME
+pulumi config set --path 'alicloud:assumeRoles[0].policy' 'Policy Content'
+pulumi config set --path 'alicloud:assumeRoles[0].sessionName' 'A Role Session Name'
+pulumi config set --path 'alicloud:assumeRoles[0].sessionExpiration' 999
 ```
+#### Chained Role Assumption
+
+Multiple `assumeRole` blocks may be declared, and their order matters: the
+first block is the primary role assumption as above, and every following block
+is an additional hop. Each hop assumes its role using the session credentials
+produced by the previous hop, so the provider finally operates with the
+credentials of the last role. A single block keeps exactly the previous
+behavior.
+
+```bash
+pulumi config set alicloud:accessKey '<One-AccessKeyId-With-AssumeRole-Policy>'
+pulumi config set alicloud:secretKey '<One-AccessKeySecret-With-AssumeRole-Policy>'
+pulumi config set --path 'alicloud:assumeRoles[0].roleArn' acs:ram::ACCOUNT_ID:role/FIRST_ROLE_NAME
+pulumi config set --path 'alicloud:assumeRoles[0].sessionName' first-hop
+pulumi config set --path 'alicloud:assumeRoles[0].sessionExpiration' 3600
+pulumi config set --path 'alicloud:assumeRoles[1].roleArn' acs:ram::ANOTHER_ACCOUNT_ID:role/SECOND_ROLE_NAME
+pulumi config set --path 'alicloud:assumeRoles[1].sessionName' second-hop
+pulumi config set --path 'alicloud:assumeRoles[1].sessionExpiration' 3600
+```
+
+The second role must allow the first role to assume it. The environment
+fallbacks (`ALICLOUD_ASSUME_ROLE_ARN` / `ALIBABA_CLOUD_ROLE_ARN` and
+`ALICLOUD_ASSUME_ROLE_SESSION_NAME` / `ALIBABA_CLOUD_ROLE_SESSION_NAME`)
+apply to the first block only, and only when the corresponding attribute is
+omitted; they never fill a chained block. An explicitly empty `roleArn` in
+the first block still means "do not perform role switching" and is not
+replaced by the environment value, while a first block that omits
+`roleArn` without any fallback is rejected. Every chained block must
+declare its own `roleArn`; a chained block that omits it is rejected with
+an error instead of silently re-assuming the primary role. A chained block
+that omits `sessionName` uses `pulumi`, and its session expiration
+defaults to 3600 seconds. The
+`ALICLOUD_ASSUME_ROLE_SESSION_EXPIRATION` environment variable and the
+profile's `expiredSeconds` are not applied to chained hops either.
+
+When you declare two or more blocks, Pulumi must know all configured
+values (`roleArn`, `sessionName`, `policy`, `externalId`, and
+`sessionExpiration`) for every hop, including the first, when it configures
+the provider. The provider resolves at most ten `assumeRole` blocks.
+
+Chained `assumeRole` blocks require long-lived (static accessKey /
+secret_key) base credentials. Declaring chained blocks together with
+`ecsRoleName`, `assumeRoleWithOidc`, a profile session or an explicit
+`securityToken` is rejected: the base session would expire before the chain
+can be re-resolved. When a long-running apply outlives the final session,
+the provider re-resolves the whole chain from the static credentials of the
+primary hop, so earlier hops do not need to outlive the final one. The
+session expiration of every hop is requested when the underlying credentials
+library issues the AssumeRole call; the library rejects values below 900
+seconds when the hop credential is built, and STS rejects values above the
+role's maximum session duration.
+
+Every hop of a chain shares the same HTTP timeouts for its STS calls. They
+follow the provider-level `clientConnectTimeout` / `clientReadTimeout`
+values, which default to 60 seconds; when either is explicitly configured as
+0, the chain uses a 10-second default for that timeout instead, so a stalled
+STS endpoint fails the chain fast. A single (unchained) `assumeRole` block
+keeps the previous no-default behavior.
 ### Assuming A RAM Role With OIDC
 
 If provided with a role ARN and a token from a service account OpenID Connect (OIDC),
 the Alibaba Cloud Provider will attempt to assume this role using the supplied credentials.
 
-**NOTE:** Assuming-Role-With-OIDC is a no-AK auth type, and there is no need setting accessKey and secretKey while using it.
+> **NOTE:** Assuming-Role-With-OIDC is a no-AK auth type, and there is no need setting accessKey and secretKey while using it.
 
 Usage:
 
@@ -640,7 +698,7 @@ pulumi config set alicloud:profile ExternalProfile
 ```
 ### Custom Product Sign Version
 
-Some Alibaba Cloud products support more than one API signature version. The provider lets you override the signature version per product through the `signVersion` block. Currently `oss` and `sls` are supported. Note that the OSS SDK client defaults to signature `v4` since v1.278.0 (it was `v1` in earlier versions); set `oss = "v1"` explicitly if you still need the legacy signature.
+Use the `signVersion` block to configure request signing for a provider instance. Set `default = "v4"` for an EO provider instance with the station's product endpoints and physical signing region. A separate public cloud provider instance can keep its existing signing behavior by omitting this setting. Product-specific values take precedence.
 
 Usage:
 
@@ -713,17 +771,20 @@ provider configuration:
   Can also be set with the `ALIBABA_CLOUD_PROFILE` environment variable since v1.228.0.
   Environment variable `ALICLOUD_PROFILE` has been deprecated since v1.228.0.
 
-* `assumeRole` - (Optional) An `assumeRole` block. Only one `assumeRole` block may be in the configuration.
+* `assumeRole` - (Optional) One or more `assumeRole` blocks, assumed in declaration order. A single block keeps the historical behavior.
 
 * `assumeRoleWithOidc` - (Optional, Available since v1.220.0) Configuration block for assuming an RAM role using an OIDC. See the `assumeRoleWithOidc` section below. Only one `assumeRoleWithOidc` block may be in the configuration.
 
 * `credentialsUri` - (Optional, Available since v1.141.0) The URI of sidecar credentials service.
   Can also be set with the `ALIBABA_CLOUD_CREDENTIALS_URI` environment variable since v1.228.0.
   Environment variable `ALICLOUD_CREDENTIALS_URI` has been deprecated since v1.228.0.
+  The provider requests this URI again before the returned STS token expires, so a rotating sidecar
+  keeps a long-running apply authenticated. The refresh relies on the response carrying an RFC3339
+  `Expiration` field; without it the credentials are read once at provider configuration.
 
 * `endpoints` - (Optional) An `endpoints` block to support custom endpoints.
 
-* `signVersion` - (Optional, Available since v1.215.0) A `signVersion` block to specify the signature version used for the API requests of certain cloud products (currently `oss` and `sls`). Only one `signVersion` block may be in the configuration.
+* `signVersion` - (Optional, Available since v1.215.0) A `signVersion` block to specify default and product-specific request signing. Only one block may be configured per provider instance.
 
 * `skipRegionValidation` - (Optional, Available since v1.52.0) Skip static validation of region ID. Used by users of alternative AlibabaCloud-like APIs or users w/ access to regions that are not public (yet).
   Can also be set with the `ALICLOUD_SKIP_REGION_VALIDATION` environment variable since v1.287.0.
@@ -735,34 +796,61 @@ provider configuration:
 
 * `protocol` - (Optional, Available since v1.72.0) The Protocol of used by API request. Valid values: `HTTP` and `HTTPS`. Default to `HTTPS`.
 
-* `clientReadTimeout` - (Optional, Available since v1.125.0) The maximum timeout in millisecond second of the client read request. Default to 60000.
+* `clientReadTimeout` - (Optional, Available since v1.125.0) The maximum timeout in millisecond second of the client read request. Default to `60000`. The value must be non-negative.
 
-* `clientConnectTimeout` - (Optional, Available since v1.125.0) The maximum timeout in millisecond second of the client connection server. Default to 60000.
+* `clientConnectTimeout` - (Optional, Available since v1.125.0) The maximum timeout in millisecond second of the client connection server. Default to `60000`. The value must be non-negative.
 
 * `maxRetryTimeout` - (Optional, Available since v1.183.0) The maximum retry timeout in second of the request. Default to `0`.
 
 * `sourceIp` - (Optional, Available since v1.104.0) The source IP for the assume role invoking. Can also be set with the `ALIBABA_CLOUD_SOURCE_IP` or `ALICLOUD_SOURCE_IP` environment variable.
 
 * `secureTransport` - (Optional, Available since v1.136.0) The security transport for the assume role invoking. Can also be set with the `ALIBABA_CLOUD_SECURE_TRANSPORT` or `ALICLOUD_SECURE_TRANSPORT` environment variable.
+
+---
 ### `assumeRole`
 
-* `roleArn` - (Required) The ARN of the role to assume. If ARN is set to an empty string, it does not perform role switching.
-  Can also be set with the `ALIBABA_CLOUD_ROLE_ARN` environment variable since v1.228.0.
-  Environment variable `ALICLOUD_ASSUME_ROLE_ARN` has been deprecated since v1.228.0.
+The provider accepts multiple `assumeRole` blocks, and the declaration order
+matters: the first block is the primary role assumption, and every following
+block is a chained hop assumed with the session credentials produced by the
+previous hop. See Chained Role Assumption above.
+A configuration with a single block keeps the historical behavior: the
+environment fallbacks apply when `roleArn` / `sessionName` are omitted, the
+session name defaults to `pulumi`, and an explicitly empty `roleArn`
+disables role switching. Omitting `roleArn` without any fallback is
+rejected.
+
+With a single block, `roleArn` can reference a role created in the same
+apply, for example `roleArn = alicloud_ram_role.example.arn`. Until the
+ARN is known, plan-time reads use the existing credentials. If the ARN is
+known, the provider assumes that role with the arguments available during
+planning. Make session policies available at plan time if they must restrict
+those reads. Pulumi supplies the resolved values at apply. Use
+`dependsOn` to defer a function that needs the new role or its policy
+attachment.
+
+* `roleArn` - (Optional) The ARN of the role to assume. If ARN is set to an empty string, it does not perform role switching.
+  Can be set with the `ALIBABA_CLOUD_ROLE_ARN` environment variable since v1.228.0 when the attribute is omitted;
+  `ALICLOUD_ASSUME_ROLE_ARN` is its deprecated synonym since v1.228.0.
   Pulumi executes configuration on account with provided credentials.
+  These fallbacks apply to the first block only: every chained block must declare a non-empty
+  `roleArn` of its own, known at configure time, and a first block that omits `roleArn` without
+  any fallback is rejected.
 
 * `policy` - (Optional) A more restrictive policy to apply to the temporary credentials. This gives you a way to further restrict the permissions for the resulting temporary
   security credentials. You cannot use the passed policy to grant permissions that are in excess of those allowed by the access policy of the role that is being assumed.
 
-* `sessionName` - (Optional) The session name to use when assuming the role. If omitted, 'pulumi' is passed to the AssumeRole call as session name.
+* `sessionName` - (Optional) The session name to use when assuming the role. If omitted, `pulumi` is passed to the AssumeRole call as session name.
   Can also be set with the `ALIBABA_CLOUD_ROLE_SESSION_NAME` environment variable since v1.228.0.
   Environment variable `ALICLOUD_ASSUME_ROLE_SESSION_NAME` has been deprecated since v1.228.0.
+  Both environment variables apply to the first block only and only when `sessionName` is omitted; a chained block that omits `sessionName` uses `pulumi`.
 
-* `sessionExpiration` - (Optional) The time after which the established session for assuming role expires. Valid value range: [900-43200] seconds. Default to 3600 (in this case Alicloud use own default value). It supports environment variable `ALICLOUD_ASSUME_ROLE_SESSION_EXPIRATION`.
+* `sessionExpiration` - (Optional) The time after which the established session for assuming role expires. Valid value range: [900-43200] seconds. Default to `3600` (in this case Alicloud use own default value). It supports environment variable `ALICLOUD_ASSUME_ROLE_SESSION_EXPIRATION`, which applies to the first block only.
 
 * `externalId` - (Optional, Available since v1.207.1) The external ID of the RAM role.
   This parameter is provided by an external party and is used to prevent the confused deputy problem.
   The value must be 2 to 1,224 characters in length and can contain letters, digits, and the following special characters:`= , . @ : / - _`.
+
+---
 ### `assumeRoleWithOidc`
 
 The `assumeRoleWithOidc` configuration block supports the following arguments:
@@ -771,24 +859,44 @@ The `assumeRoleWithOidc` configuration block supports the following arguments:
 * `roleArn` - (Required) ARN of the RAM Role to assume. Can also be set with the `ALIBABA_CLOUD_ROLE_ARN` environment variable.
 * `oidcToken` - (Optional) Value of a RRSA security token from an OIDC Idp. One of `oidcToken` or `oidcTokenFile` is required.
   Can also be set with the `ALIBABA_CLOUD_OIDC_TOKEN` environment variable.
+  The token is exchanged for an STS token only once during provider configuration and is not refreshed afterwards;
+  an apply that runs longer than the resulting STS session fails with `InvalidSecurityToken.Expired`. Prefer `oidcTokenFile` for long applies.
 * `oidcTokenFile` - (Optional) File containing a RRSA security token from an OIDC. One of `oidcTokenFile` or `oidcToken` is required.
   Can also be set with the `ALIBABA_CLOUD_OIDC_TOKEN_FILE` environment variable.
-* `roleSessionName` - (Optional) The session name to use when assuming the role. If omitted, 'pulumi' is passed to the AssumeRoleWithOIDC call as session name.
+  The file is re-read and the role is re-assumed whenever the STS session is about to expire, so applies longer than one session are supported
+  as long as the file keeps containing a valid OIDC token.
+* `roleSessionName` - (Optional) The session name to use when assuming the role. If omitted, `pulumi` is passed to the AssumeRoleWithOIDC call as session name.
   Can also be set with the `ALIBABA_CLOUD_ROLE_SESSION_NAME` environment variable.
-* `sessionExpiration` - (Optional) The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+* `sessionExpiration` - (Optional) The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: `3600`.
 * `policy` - (Optional) The policy that specifies the permissions of the returned STS token. You can use this parameter to grant the STS token fewer permissions than the permissions granted to the RAM role.
 ### `signVersion`
 
-The `signVersion` configuration block overrides the signature version used by the SDK client of specific cloud products. See Custom Product Sign Version for an example. The following configuration inputs are supported:
+The `signVersion` configuration block applies to one provider instance. See Custom Product Sign Version for an example.
+
+* `default` - (Optional) Set to `v4` to sign supported API requests with V4 using the configured physical region. Set the product endpoints for your EO station. For regions outside the built-in region list, use `skipRegionValidation = true`. Omitting this setting preserves existing signing behavior. Explicit `oss`, `sls` and `mns` settings override the default for their respective products. The `alicloud_fc_*` resources and functions built on the FC 1.0 client are signed with V4 as well. Calls that still use a legacy SDK send its original signature to the endpoint. An endpoint that requires V4 can reject those calls.
 
 * `oss` - (Optional) The signature version used by the OSS SDK client. Valid values: `v1`, `v4`. Starting from v1.278.0, the default value is changed from `v1` to `v4`; in earlier versions the default was `v1`. Set this field to `v1` explicitly if you need to keep using the legacy signature.
 
-->**NOTE:** `v2` is no longer accepted starting from v1.278.0; the value will be treated as the default and the client will fall back to `v4`.
+  > **NOTE:** `v2` is no longer accepted starting from v1.278.0; the value will be treated as the default and the client will fall back to `v4`.
 
 * `sls` - (Optional) The signature version used by the SLS (Log Service) SDK client. Valid values: `v1`, `v4`. Defaults to `v1`. Full v4 signature support across all `alicloud_sls_*` / `alicloud_log_*` resources is available since v1.276.0.
+
+* `mns` - (Optional) The signature version used by the MNS message queue data plane requests. Valid values: `v1`, `v4`. Defaults to `v1`; setting `default = "v4"` (without an explicit `mns = "v1"`) signs the queue, topic, subscription and account-level (OpenService) operations of the deprecated `alicloud_mns_*` resources and functions with V4. The `mns` (or `mnsEndpoint`) endpoint and the provider `region` are used as the data plane endpoint and the physical signing region.
+
+* `ecs` - (Optional) Overrides `default` for the ECS calls this provider makes (including the `alicloud.getRegions` function). Valid values: `v1`, `v4`. Takes effect only when `default = "v4"`; with any other default the legacy `v1` signature is used.
+
+* `cms` - (Optional) Overrides `default` for the CMS (Cloud Monitor) calls this provider makes (alarm contacts, contact groups and site monitors). Valid values: `v1`, `v4`. Takes effect only when `default = "v4"`; with any other default the legacy `v1` signature is used.
+
+* `nas` - (Optional) Overrides `default` for the NAS calls this provider makes (including the open-service call of the `alicloud.nas.getService` function). Valid values: `v1`, `v4`. Takes effect only when `default = "v4"`; with any other default the legacy `v1` signature is used.
+
+  > **NOTE:** Unlike `oss` and `sls`, the `ecs`, `cms` and `nas` keys reject any other value at plan time — a misspelled version would otherwise silently fall back to the default signing path instead of the intended override.
+
+* `ots` - (Optional) The signature version used by the OTS (Tablestore) request paths: the control plane, the REST data plane, the table client, and the tunnel client. Set `default = "v4"` to enable V4; set `ots = "v1"` to keep OTS on its legacy signature under that default. An explicit `ots = "v4"` requires `default = "v4"`. Valid values: `v1`, `v4`. Defaults to `v1`. Under `v4` the instance endpoint set in the `endpoints` block (`ots` key) or the deprecated `otsEndpoint` argument is also used for the REST data plane.
+
+* `vpc` - (Optional) Overrides `default` for VPC requests, including cross-product VPC lookups. Set `v1` to keep legacy signing when `default = "v4"`, or `v4` to use V4. Other values fail validation.
 ### `features`
 
-The `features` configuration block groups the arguments that change how a resource behaves, as opposed to which account, region or endpoint the provider talks to. Every argument in it is optional, so leaving the block out keeps the provider's default behaviour. The arguments of this block have no environment variable equivalent, and can only be set in the provider configuration.
+The `features` configuration block groups the arguments that change how a resource behaves, as opposed to which account, region or endpoint the provider talks to. Every argument in it is optional, so leaving the block out keeps the provider's default behavior. The arguments of this block have no environment variable equivalent, and can only be set in the provider configuration.
 
 ```bash
 pulumi config set --path 'alicloud:features.ecsInstance.replaceOnImageUpdate' true
@@ -796,7 +904,7 @@ pulumi config set --path 'alicloud:features.ecsInstance.replaceOnImageUpdate' tr
 
 The following configuration inputs are supported:
 
-* `ecsInstance` - (Optional) An `ecsInstance` block that changes how the alicloud.ecs.Instance resource behaves. Only one `ecsInstance` block may be in the configuration.
+* `ecsInstance` - (Optional) An `ecsInstance` block that changes how the `alicloud.ecs.Instance` resource behaves. Only one `ecsInstance` block may be in the configuration.
 ### `features-ecs_instance`
 
 The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resource only. The following configuration inputs are supported:
@@ -810,7 +918,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
   > **NOTE:** A new `imageId` that is not known until apply time, because it is read from a resource or a function that has yet to be created, is applied in place: `pulumi preview` cannot report a replacement for a value it does not have. Run `pulumi up` again after the new image exists to get the replacement.
 ### `endpoints`
 
-**NOTE:** Due to certain API restrictions, the endpoints pointing to the area should be consistent with the `regionId`.
+> **NOTE:** Due to certain API restrictions, the endpoints pointing to the area should be consistent with the `regionId`.
 
 * `ecs` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ECS endpoints.
 
@@ -840,7 +948,9 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `kms` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom KMS endpoints.
 
-* `ots` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+* `ots` - (Optional) Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `alicloud.ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
+
+* `otsOpenapi` - (Optional) Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
 
 * `cms` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Cloud Monitor endpoints.
 
@@ -856,7 +966,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `gpdb` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom GPDB endpoints.
 
-* `kvstore` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+* `kvstore` - (Optional, Deprecated) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
 
 * `polardb` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
 
@@ -968,7 +1078,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `efloController` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom efloctrl endpoints.
 
-* `efloCnp` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom efloCnp endpoints.
+* `efloCnp` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `efloCnp` endpoints.
 
 * `srvcatalog` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom srvcatalog endpoints.
 
@@ -1004,7 +1114,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `ddosbasic` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ddosbasic endpoints.
 
-* `antiddosPublic` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom antiddosPublic endpoints.
+* `antiddosPublic` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `antiddosPublic` endpoints.
 
 * `smartag` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom smartag endpoints.
 
@@ -1016,7 +1126,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `edsuser` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom edsuser endpoints.
 
-* `edsUser` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom edsUser endpoints.
+* `edsUser` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `edsUser` endpoints.
 
 * `acr` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom acr endpoints.
 
@@ -1026,7 +1136,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `mhub` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom mhub endpoints.
 
-* `quickbiPublic` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quickbiPublic endpoints.
+* `quickbiPublic` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `quickbiPublic` endpoints.
 
 * `gdb` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom gdb endpoints.
 
@@ -1034,7 +1144,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `devopsrdc` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom devopsrdc endpoints.
 
-* `swasOpen` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom swasOpen endpoints.
+* `swasOpen` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `swasOpen` endpoints.
 
 * `selectdb` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom selectdb endpoints.
 
@@ -1042,13 +1152,13 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `mscopensubscription` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom mscopensubscription endpoints.
 
-* `dataworksPublic` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom dataworksPublic endpoints.
+* `dataworksPublic` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `dataworksPublic` endpoints.
 
-* `hcsSgw` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom hcsSgw endpoints.
+* `hcsSgw` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `hcsSgw` endpoints.
 
 * `cloudphone` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom cloudphone endpoints.
 
-* `redisa` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+* `redisa` - (Optional, Deprecated) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
 
 * `gwsecd` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom gwsecd endpoints.
 
@@ -1066,7 +1176,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `cds` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom cds endpoints.
 
-* `eventbridge` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom eventbridgeShare endpoints.
+* `eventbridge` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `eventbridgeShare` endpoints.
 
 * `sgw` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom sgw endpoints.
 
@@ -1074,7 +1184,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `ims` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ims endpoints.
 
-* `brainIndustrial` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom brainIndustrial endpoints.
+* `brainIndustrial` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `brainIndustrial` endpoints.
 
 * `ressharing` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ressharing endpoints.
 
@@ -1090,7 +1200,7 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `ros` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ros endpoints.
 
-* `rKvstore` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+* `rKvstore` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
 
 * `config` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom config endpoints.
 
@@ -1106,21 +1216,21 @@ The `ecsInstance` configuration block applies to the alicloud.ecs.Instance resou
 
 * `resourcemanager` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcemanager endpoints.
 
-* `wafOpenapi` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom wafOpenapi endpoints.
+* `wafOpenapi` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `wafOpenapi` endpoints.
 
 * `cassandra` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom cassandra endpoints.
 
 * `polardbx` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom polardbx endpoints.
 
-* `fcOpen` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom fcOpen endpoints.
+* `fcOpen` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `fcOpen` endpoints.
 
 * `cloudapi` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom cloudapi endpoints.
 
 * `apig` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom apig endpoints.
 
-* `devopsRdc` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom devopsRdc endpoints.
+* `devopsRdc` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `devopsRdc` endpoints.
 
-* `mnsOpen` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom mnsOpen endpoints.
+* `mnsOpen` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom `mnsOpen` endpoints.
 
 * `rocketmq` - (Optional) Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rocketmq endpoints.
 

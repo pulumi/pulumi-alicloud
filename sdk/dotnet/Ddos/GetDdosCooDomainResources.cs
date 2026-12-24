@@ -151,7 +151,7 @@ namespace Pulumi.AliCloud.Ddos
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Match the pattern.
+        /// Match the pattern. Valid values: `Fuzzy`, `Exact`.
         /// </summary>
         [Input("queryDomainPattern")]
         public string? QueryDomainPattern { get; set; }
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.Ddos
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Match the pattern.
+        /// Match the pattern. Valid values: `Fuzzy`, `Exact`.
         /// </summary>
         [Input("queryDomainPattern")]
         public Input<string>? QueryDomainPattern { get; set; }
@@ -216,13 +216,13 @@ namespace Pulumi.AliCloud.Ddos
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list ID of instance that you want to associate.
+        /// (List) A list ID of instance that you want to associate.
         /// </summary>
         public readonly ImmutableArray<string> InstanceIds;
         public readonly string? OutputFile;
         public readonly string? QueryDomainPattern;
         /// <summary>
-        /// A list of Ddoscoo Domain Resources. Each element contains the following attributes:
+        /// A list of Ddoscoo Domain Resources.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDdosCooDomainResourcesResourceResult> Resources;
 

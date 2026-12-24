@@ -193,7 +193,7 @@ export class WaitingRoomEvent extends pulumi.CustomResource {
      */
     declare public readonly totalActiveUsers: pulumi.Output<string>;
     /**
-     * The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+     * (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
      */
     declare public /*out*/ readonly waitingRoomEventId: pulumi.Output<number>;
     /**
@@ -378,7 +378,7 @@ export interface WaitingRoomEventState {
      */
     totalActiveUsers?: pulumi.Input<string | undefined>;
     /**
-     * The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+     * (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
      */
     waitingRoomEventId?: pulumi.Input<number | undefined>;
     /**

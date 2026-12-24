@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> CertificateValue { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+        /// (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -277,7 +277,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? CertificateValue { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -317,7 +317,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
+        /// (String) Certificate status.(within 30 days).- issued.- applying.- application failed.- canceled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

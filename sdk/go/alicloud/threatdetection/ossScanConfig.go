@@ -133,9 +133,9 @@ type OssScanConfig struct {
 	AllKeyPrefix pulumi.BoolOutput `pulumi:"allKeyPrefix"`
 	// The names of the buckets.
 	BucketNameLists pulumi.StringArrayOutput `pulumi:"bucketNameLists"`
-	// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxFileCount pulumi.IntPtrOutput `pulumi:"decompressMaxFileCount"`
-	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxLayer pulumi.IntPtrOutput `pulumi:"decompressMaxLayer"`
 	// The decryption methods.
 	DecryptionLists pulumi.StringArrayOutput `pulumi:"decryptionLists"`
@@ -209,9 +209,9 @@ type ossScanConfigState struct {
 	AllKeyPrefix *bool `pulumi:"allKeyPrefix"`
 	// The names of the buckets.
 	BucketNameLists []string `pulumi:"bucketNameLists"`
-	// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxFileCount *int `pulumi:"decompressMaxFileCount"`
-	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxLayer *int `pulumi:"decompressMaxLayer"`
 	// The decryption methods.
 	DecryptionLists []string `pulumi:"decryptionLists"`
@@ -238,9 +238,9 @@ type OssScanConfigState struct {
 	AllKeyPrefix pulumi.BoolPtrInput
 	// The names of the buckets.
 	BucketNameLists pulumi.StringArrayInput
-	// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxFileCount pulumi.IntPtrInput
-	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxLayer pulumi.IntPtrInput
 	// The decryption methods.
 	DecryptionLists pulumi.StringArrayInput
@@ -277,9 +277,9 @@ type ossScanConfigArgs struct {
 	AllKeyPrefix *bool `pulumi:"allKeyPrefix"`
 	// The names of the buckets.
 	BucketNameLists []string `pulumi:"bucketNameLists"`
-	// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxFileCount *int `pulumi:"decompressMaxFileCount"`
-	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxLayer *int `pulumi:"decompressMaxLayer"`
 	// The decryption methods.
 	DecryptionLists []string `pulumi:"decryptionLists"`
@@ -307,9 +307,9 @@ type OssScanConfigArgs struct {
 	AllKeyPrefix pulumi.BoolPtrInput
 	// The names of the buckets.
 	BucketNameLists pulumi.StringArrayInput
-	// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxFileCount pulumi.IntPtrInput
-	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+	// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 	DecompressMaxLayer pulumi.IntPtrInput
 	// The decryption methods.
 	DecryptionLists pulumi.StringArrayInput
@@ -428,12 +428,12 @@ func (o OssScanConfigOutput) BucketNameLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OssScanConfig) pulumi.StringArrayOutput { return v.BucketNameLists }).(pulumi.StringArrayOutput)
 }
 
-// The maximum number of objects that can be extracted during decompression. Valid values: 1 to 1000. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+// The maximum number of objects that can be extracted during decompression. Valid values: `1` to `1000`. If the maximum number of objects that can be extracted is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 func (o OssScanConfigOutput) DecompressMaxFileCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OssScanConfig) pulumi.IntPtrOutput { return v.DecompressMaxFileCount }).(pulumi.IntPtrOutput)
 }
 
-// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: 1 to 5. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
+// The maximum number of decompression levels when multi-level packages are decompressed. Valid values: `1` to `5`. If the maximum number of decompression levels is reached, the decompression operation immediately ends and the detection of extracted objects is not affected.
 func (o OssScanConfigOutput) DecompressMaxLayer() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *OssScanConfig) pulumi.IntPtrOutput { return v.DecompressMaxLayer }).(pulumi.IntPtrOutput)
 }

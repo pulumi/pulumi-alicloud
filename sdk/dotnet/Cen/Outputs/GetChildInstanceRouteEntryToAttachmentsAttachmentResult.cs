@@ -22,19 +22,20 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string ChildInstanceRouteTableId;
         /// <summary>
-        /// DestinationCidrBlock
+        /// (String) DestinationCidrBlock
         /// </summary>
         public readonly string DestinationCidrBlock;
         /// <summary>
-        /// The ID of the resource. The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
+        /// (String) The ID of the resource. The value is formulated as `&lt;cen_id&gt;:&lt;child_instance_route_table_id&gt;:&lt;transit_router_attachment_id&gt;:&lt;destination_cidr_block&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ServiceType
+        /// The route hosting type. Supported values:
+        /// - `TR`: The route is hosted by a transit router.
         /// </summary>
         public readonly string ServiceType;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string Status;
         /// <summary>

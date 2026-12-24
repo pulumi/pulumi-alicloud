@@ -121,7 +121,7 @@ export class ForwardEntry extends pulumi.CustomResource {
      */
     declare public readonly externalPort: pulumi.Output<string>;
     /**
-     * (Available since v1.43.0) The id of the forward entry on the server.
+     * (String, Available since v1.43.0) The id of the forward entry on the server.
      */
     declare public /*out*/ readonly forwardEntryId: pulumi.Output<string>;
     /**
@@ -158,7 +158,7 @@ export class ForwardEntry extends pulumi.CustomResource {
      */
     declare public readonly portBreak: pulumi.Output<boolean | undefined>;
     /**
-     * (Available since v1.119.1) The status of forward entry.
+     * (String, Available since v1.119.1) The status of forward entry.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -239,7 +239,7 @@ export interface ForwardEntryState {
      */
     externalPort?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.43.0) The id of the forward entry on the server.
+     * (String, Available since v1.43.0) The id of the forward entry on the server.
      */
     forwardEntryId?: pulumi.Input<string | undefined>;
     /**
@@ -276,7 +276,7 @@ export interface ForwardEntryState {
      */
     portBreak?: pulumi.Input<boolean | undefined>;
     /**
-     * (Available since v1.119.1) The status of forward entry.
+     * (String, Available since v1.119.1) The status of forward entry.
      */
     status?: pulumi.Input<string | undefined>;
 }

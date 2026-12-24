@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigPrometheus {
     /**
-     * @return The  service addresses of the Prometheus.
+     * @return (String) The  service addresses of the Prometheus.
      * 
      */
     private String externalUrl;
     /**
-     * @return Whether to enable external Prometheus.
+     * @return (Bool) Whether to enable external Prometheus.
      * 
      */
     private Boolean useExternal;
 
     private GetServiceMeshesMeshMeshConfigPrometheus() {}
     /**
-     * @return The  service addresses of the Prometheus.
+     * @return (String) The  service addresses of the Prometheus.
      * 
      */
     public String externalUrl() {
         return this.externalUrl;
     }
     /**
-     * @return Whether to enable external Prometheus.
+     * @return (Bool) Whether to enable external Prometheus.
      * 
      */
     public Boolean useExternal() {

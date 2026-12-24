@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterSoftwareInfoSoftwareResult
     {
         /// <summary>
-        /// The name of the service.
+        /// (String) The name of the service.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// The internal name of the service.
+        /// (String) The internal name of the service.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Whether it shows.
+        /// (Bool) Whether it shows.
         /// </summary>
         public readonly bool OnlyDisplay;
         /// <summary>
-        /// Startup type.
+        /// (Int) Startup type.
         /// </summary>
         public readonly int StartTpe;
         /// <summary>
-        /// Service version.
+        /// (String) Service version.
         /// </summary>
         public readonly string Version;
 

@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetShardingAuditFiltersResult {
     /**
-     * @return The ID of the sharding cluster instance.
+     * @return (String) The ID of the sharding cluster instance.
      * 
      */
     private String dbInstanceId;
     /**
-     * @return A list of Sharding Audit Filter. Each element contains the following attributes:
+     * @return A list of Sharding Audit Filter.
      * 
      */
     private List<GetShardingAuditFiltersFilter> filters;
@@ -33,14 +33,14 @@ public final class GetShardingAuditFiltersResult {
 
     private GetShardingAuditFiltersResult() {}
     /**
-     * @return The ID of the sharding cluster instance.
+     * @return (String) The ID of the sharding cluster instance.
      * 
      */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }
     /**
-     * @return A list of Sharding Audit Filter. Each element contains the following attributes:
+     * @return A list of Sharding Audit Filter.
      * 
      */
     public List<GetShardingAuditFiltersFilter> filters() {

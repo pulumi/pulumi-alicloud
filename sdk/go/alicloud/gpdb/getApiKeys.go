@@ -71,9 +71,9 @@ type GetApiKeysArgs struct {
 type GetApiKeysResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Api Key IDs.
+	// (List) A list of Api Key IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Api Key Entries. Each element contains the following attributes:
+	// A list of Api Key Entries.
 	Keys        []GetApiKeysKey `pulumi:"keys"`
 	OutputFile  *string         `pulumi:"outputFile"`
 	WorkspaceId string          `pulumi:"workspaceId"`
@@ -118,12 +118,12 @@ func (o GetApiKeysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Api Key IDs.
+// (List) A list of Api Key IDs.
 func (o GetApiKeysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetApiKeysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Api Key Entries. Each element contains the following attributes:
+// A list of Api Key Entries.
 func (o GetApiKeysResultOutput) Keys() GetApiKeysKeyArrayOutput {
 	return o.ApplyT(func(v GetApiKeysResult) []GetApiKeysKey { return v.Keys }).(GetApiKeysKeyArrayOutput)
 }

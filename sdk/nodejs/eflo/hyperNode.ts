@@ -96,7 +96,7 @@ export class HyperNode extends pulumi.CustomResource {
      */
     declare public readonly clusterId: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -132,11 +132,11 @@ export class HyperNode extends pulumi.CustomResource {
      */
     declare public readonly paymentDuration: pulumi.Output<number | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -144,7 +144,7 @@ export class HyperNode extends pulumi.CustomResource {
      */
     declare public readonly renewalDuration: pulumi.Output<number | undefined>;
     /**
-     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
      */
     declare public readonly renewalStatus: pulumi.Output<string>;
     /**
@@ -162,7 +162,7 @@ export class HyperNode extends pulumi.CustomResource {
      */
     declare public readonly stageNum: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -265,7 +265,7 @@ export interface HyperNodeState {
      */
     clusterId?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -301,11 +301,11 @@ export interface HyperNodeState {
      */
     paymentDuration?: pulumi.Input<number | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -313,7 +313,7 @@ export interface HyperNodeState {
      */
     renewalDuration?: pulumi.Input<number | undefined>;
     /**
-     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**
@@ -331,7 +331,7 @@ export interface HyperNodeState {
      */
     stageNum?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -397,7 +397,7 @@ export interface HyperNodeArgs {
      */
     paymentDuration?: pulumi.Input<number | undefined>;
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`.
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -405,7 +405,7 @@ export interface HyperNodeArgs {
      */
     renewalDuration?: pulumi.Input<number | undefined>;
     /**
-     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
      */
     renewalStatus?: pulumi.Input<string | undefined>;
     /**

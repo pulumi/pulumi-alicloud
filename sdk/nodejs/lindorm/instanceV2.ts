@@ -129,6 +129,7 @@ export class InstanceV2 extends pulumi.CustomResource {
      * Deployment Scenario
      *
      * Enumeration value:
+     *
      * - **1.0**: Single Zone
      * - **2.0**: Multi-AZ Basic Edition
      * - **3.0**: Multi-AZ High Availability Edition
@@ -160,6 +161,7 @@ export class InstanceV2 extends pulumi.CustomResource {
      * Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
      *
      * Enumeration value:
+     *
      * - `StandardStorage`: Standard cloud storage
      * - **Performance storage**: Performance-based cloud storage
      * - **Capacity Storage**: Capacity-based cloud storage
@@ -187,12 +189,15 @@ export class InstanceV2 extends pulumi.CustomResource {
      * Resource attribute fields representing payment types
      *
      * Enumeration value:
+     *
      * - `PREPAY`: Prepaid mode
      * - `POSTPAY`: Postpay mode
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * Purchase duration unit: Month, Year
+     * Purchase duration unit. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
@@ -206,7 +211,7 @@ export class InstanceV2 extends pulumi.CustomResource {
      */
     declare public readonly primaryZoneId: pulumi.Output<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -336,6 +341,7 @@ export interface InstanceV2State {
      * Deployment Scenario
      *
      * Enumeration value:
+     *
      * - **1.0**: Single Zone
      * - **2.0**: Multi-AZ Basic Edition
      * - **3.0**: Multi-AZ High Availability Edition
@@ -367,6 +373,7 @@ export interface InstanceV2State {
      * Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
      *
      * Enumeration value:
+     *
      * - `StandardStorage`: Standard cloud storage
      * - **Performance storage**: Performance-based cloud storage
      * - **Capacity Storage**: Capacity-based cloud storage
@@ -394,12 +401,15 @@ export interface InstanceV2State {
      * Resource attribute fields representing payment types
      *
      * Enumeration value:
+     *
      * - `PREPAY`: Prepaid mode
      * - `POSTPAY`: Postpay mode
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * Purchase duration unit: Month, Year
+     * Purchase duration unit. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */
@@ -413,7 +423,7 @@ export interface InstanceV2State {
      */
     primaryZoneId?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -458,6 +468,7 @@ export interface InstanceV2Args {
      * Deployment Scenario
      *
      * Enumeration value:
+     *
      * - **1.0**: Single Zone
      * - **2.0**: Multi-AZ Basic Edition
      * - **3.0**: Multi-AZ High Availability Edition
@@ -489,6 +500,7 @@ export interface InstanceV2Args {
      * Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
      *
      * Enumeration value:
+     *
      * - `StandardStorage`: Standard cloud storage
      * - **Performance storage**: Performance-based cloud storage
      * - **Capacity Storage**: Capacity-based cloud storage
@@ -516,12 +528,15 @@ export interface InstanceV2Args {
      * Resource attribute fields representing payment types
      *
      * Enumeration value:
+     *
      * - `PREPAY`: Prepaid mode
      * - `POSTPAY`: Postpay mode
      */
     paymentType: pulumi.Input<string>;
     /**
-     * Purchase duration unit: Month, Year
+     * Purchase duration unit. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
      *
      * > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      */

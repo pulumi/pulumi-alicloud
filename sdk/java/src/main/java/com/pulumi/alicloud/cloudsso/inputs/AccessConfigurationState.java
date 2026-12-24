@@ -20,14 +20,14 @@ public final class AccessConfigurationState extends com.pulumi.resources.Resourc
     public static final AccessConfigurationState Empty = new AccessConfigurationState();
 
     /**
-     * The ID of the Access Configuration.
+     * (String) The ID of the Access Configuration.
      * 
      */
     @Import(name="accessConfigurationId")
     private @Nullable Output<String> accessConfigurationId;
 
     /**
-     * @return The ID of the Access Configuration.
+     * @return (String) The ID of the Access Configuration.
      * 
      */
     public Optional<Output<String>> accessConfigurationId() {
@@ -82,7 +82,7 @@ public final class AccessConfigurationState extends com.pulumi.resources.Resourc
     /**
      * This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
      * 
-     * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+     * &gt; **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
      * 
      */
     @Import(name="forceRemovePermissionPolicies")
@@ -91,7 +91,7 @@ public final class AccessConfigurationState extends com.pulumi.resources.Resourc
     /**
      * @return This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
      * 
-     * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+     * &gt; **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
      * 
      */
     public Optional<Output<Boolean>> forceRemovePermissionPolicies() {
@@ -175,7 +175,7 @@ public final class AccessConfigurationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param accessConfigurationId The ID of the Access Configuration.
+         * @param accessConfigurationId (String) The ID of the Access Configuration.
          * 
          * @return builder
          * 
@@ -186,7 +186,7 @@ public final class AccessConfigurationState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param accessConfigurationId The ID of the Access Configuration.
+         * @param accessConfigurationId (String) The ID of the Access Configuration.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class AccessConfigurationState extends com.pulumi.resources.Resourc
         /**
          * @param forceRemovePermissionPolicies This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
          * 
-         * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+         * &gt; **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class AccessConfigurationState extends com.pulumi.resources.Resourc
         /**
          * @param forceRemovePermissionPolicies This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
          * 
-         * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+         * &gt; **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
          * 
          * @return builder
          * 

@@ -87,14 +87,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:wafv3/addressBook:AddressBook")
 public class AddressBook extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Address Book.
+     * (String) The ID of the Address Book.
      * 
      */
     @Export(name="addressBookId", refs={String.class}, tree="[0]")
     private Output<String> addressBookId;
 
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     public Output<String> addressBookId() {

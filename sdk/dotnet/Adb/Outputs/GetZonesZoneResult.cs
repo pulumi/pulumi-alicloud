@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Adb.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// ID of the zone.
+        /// (String) ID of the zone.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of zone ids in which the multi zone.
+        /// (List) A list of zone ids in which the multi zone.
         /// </summary>
         public readonly ImmutableArray<string> MultiZoneIds;
 

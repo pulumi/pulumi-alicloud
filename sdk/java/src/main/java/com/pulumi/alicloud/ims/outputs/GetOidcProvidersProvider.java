@@ -13,122 +13,122 @@ import java.util.Objects;
 @CustomType
 public final class GetOidcProvidersProvider {
     /**
-     * @return ARN of OIDC identity provider.
+     * @return (String) ARN of OIDC identity provider.
      * 
      */
     private String arn;
     /**
-     * @return Client ID.
+     * @return (Set) Client ID.
      * 
      */
     private List<String> clientIds;
     /**
-     * @return Creation Time (UTC time).
+     * @return (String) Creation Time (UTC time).
      * 
      */
     private String createTime;
     /**
-     * @return Description of OIDC identity provider.
+     * @return (String) Description of OIDC identity provider.
      * 
      */
     private String description;
     /**
-     * @return The authentication fingerprint of the HTTPS CA certificate.
+     * @return (Set) The authentication fingerprint of the HTTPS CA certificate.
      * 
      */
     private List<String> fingerprints;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+     * @return (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
      * 
      */
     private Integer issuanceLimitTime;
     /**
-     * @return The issuer URL of the OIDC identity provider.
+     * @return (String) The issuer URL of the OIDC identity provider.
      * 
      */
     private String issuerUrl;
     /**
-     * @return The name of the OIDC identity provider.
+     * @return (String) The name of the OIDC identity provider.
      * 
      */
     private String oidcProviderName;
     /**
-     * @return Modification Time (UTC time).
+     * @return (String) Modification Time (UTC time).
      * 
      */
     private String updateTime;
 
     private GetOidcProvidersProvider() {}
     /**
-     * @return ARN of OIDC identity provider.
+     * @return (String) ARN of OIDC identity provider.
      * 
      */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return Client ID.
+     * @return (Set) Client ID.
      * 
      */
     public List<String> clientIds() {
         return this.clientIds;
     }
     /**
-     * @return Creation Time (UTC time).
+     * @return (String) Creation Time (UTC time).
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Description of OIDC identity provider.
+     * @return (String) Description of OIDC identity provider.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The authentication fingerprint of the HTTPS CA certificate.
+     * @return (Set) The authentication fingerprint of the HTTPS CA certificate.
      * 
      */
     public List<String> fingerprints() {
         return this.fingerprints;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
+     * @return (Int) The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.Unit: hours. Value range: 1~168.
      * 
      */
     public Integer issuanceLimitTime() {
         return this.issuanceLimitTime;
     }
     /**
-     * @return The issuer URL of the OIDC identity provider.
+     * @return (String) The issuer URL of the OIDC identity provider.
      * 
      */
     public String issuerUrl() {
         return this.issuerUrl;
     }
     /**
-     * @return The name of the OIDC identity provider.
+     * @return (String) The name of the OIDC identity provider.
      * 
      */
     public String oidcProviderName() {
         return this.oidcProviderName;
     }
     /**
-     * @return Modification Time (UTC time).
+     * @return (String) Modification Time (UTC time).
      * 
      */
     public String updateTime() {

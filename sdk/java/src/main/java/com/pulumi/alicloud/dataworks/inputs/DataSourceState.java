@@ -47,14 +47,14 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (Int) The creation time of the resource
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -62,14 +62,14 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Creator of the data source
+     * (String) Creator of the data source
      * 
      */
     @Import(name="createUser")
     private @Nullable Output<String> createUser;
 
     /**
-     * @return Creator of the data source
+     * @return (String) Creator of the data source
      * 
      */
     public Optional<Output<String>> createUser() {
@@ -77,14 +77,14 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The first ID of the resource
+     * (Int) The first ID of the resource
      * 
      */
     @Import(name="dataSourceId")
     private @Nullable Output<Integer> dataSourceId;
 
     /**
-     * @return The first ID of the resource
+     * @return (Int) The first ID of the resource
      * 
      */
     public Optional<Output<Integer>> dataSourceId() {
@@ -122,14 +122,14 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Modification time
+     * (Int) Modification time
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<Integer> modifyTime;
 
     /**
-     * @return Modification time
+     * @return (Int) Modification time
      * 
      */
     public Optional<Output<Integer>> modifyTime() {
@@ -137,14 +137,14 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Modifier of the data source
+     * (String) Modifier of the data source
      * 
      */
     @Import(name="modifyUser")
     private @Nullable Output<String> modifyUser;
 
     /**
-     * @return Modifier of the data source
+     * @return (String) Modifier of the data source
      * 
      */
     public Optional<Output<String>> modifyUser() {
@@ -167,14 +167,14 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Business Unique Key of Data Source
+     * (String) Business Unique Key of Data Source
      * 
      */
     @Import(name="qualifiedName")
     private @Nullable Output<String> qualifiedName;
 
     /**
-     * @return Business Unique Key of Data Source
+     * @return (String) Business Unique Key of Data Source
      * 
      */
     public Optional<Output<String>> qualifiedName() {
@@ -274,7 +274,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (Int) The creation time of the resource
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (Int) The creation time of the resource
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createUser Creator of the data source
+         * @param createUser (String) Creator of the data source
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createUser Creator of the data source
+         * @param createUser (String) Creator of the data source
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataSourceId The first ID of the resource
+         * @param dataSourceId (Int) The first ID of the resource
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dataSourceId The first ID of the resource
+         * @param dataSourceId (Int) The first ID of the resource
          * 
          * @return builder
          * 
@@ -379,7 +379,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime Modification time
+         * @param modifyTime (Int) Modification time
          * 
          * @return builder
          * 
@@ -390,7 +390,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime Modification time
+         * @param modifyTime (Int) Modification time
          * 
          * @return builder
          * 
@@ -400,7 +400,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyUser Modifier of the data source
+         * @param modifyUser (String) Modifier of the data source
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyUser Modifier of the data source
+         * @param modifyUser (String) Modifier of the data source
          * 
          * @return builder
          * 
@@ -442,7 +442,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param qualifiedName Business Unique Key of Data Source
+         * @param qualifiedName (String) Business Unique Key of Data Source
          * 
          * @return builder
          * 
@@ -453,7 +453,7 @@ public final class DataSourceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param qualifiedName Business Unique Key of Data Source
+         * @param qualifiedName (String) Business Unique Key of Data Source
          * 
          * @return builder
          * 

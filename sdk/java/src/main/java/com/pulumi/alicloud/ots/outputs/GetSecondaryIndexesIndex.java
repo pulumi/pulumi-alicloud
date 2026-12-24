@@ -17,17 +17,17 @@ public final class GetSecondaryIndexesIndex {
      */
     private List<String> definedColumns;
     /**
-     * @return The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
+     * @return (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The index name of the OTS Table which could not be changed.
+     * @return (String) The index name of the OTS Table which could not be changed.
      * 
      */
     private String indexName;
     /**
-     * @return The index type of the OTS Table which could not be changed.
+     * @return (String) The index type of the OTS Table which could not be changed.
      * 
      */
     private String indexType;
@@ -37,7 +37,7 @@ public final class GetSecondaryIndexesIndex {
      */
     private String instanceName;
     /**
-     * @return A list of primary keys for index, referenced from Table&#39;s primary keys or predefined columns.
+     * @return (List) A list of primary keys for index, referenced from Table&#39;s primary keys or predefined columns.
      * 
      */
     private List<String> primaryKeys;
@@ -56,21 +56,21 @@ public final class GetSecondaryIndexesIndex {
         return this.definedColumns;
     }
     /**
-     * @return The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
+     * @return (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The index name of the OTS Table which could not be changed.
+     * @return (String) The index name of the OTS Table which could not be changed.
      * 
      */
     public String indexName() {
         return this.indexName;
     }
     /**
-     * @return The index type of the OTS Table which could not be changed.
+     * @return (String) The index type of the OTS Table which could not be changed.
      * 
      */
     public String indexType() {
@@ -84,7 +84,7 @@ public final class GetSecondaryIndexesIndex {
         return this.instanceName;
     }
     /**
-     * @return A list of primary keys for index, referenced from Table&#39;s primary keys or predefined columns.
+     * @return (List) A list of primary keys for index, referenced from Table&#39;s primary keys or predefined columns.
      * 
      */
     public List<String> primaryKeys() {

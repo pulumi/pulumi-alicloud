@@ -84,14 +84,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ens/snapshot:Snapshot")
 public class Snapshot extends com.pulumi.resources.CustomResource {
     /**
-     * Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+     * (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+     * @return (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
      * 
      */
     public Output<String> createTime() {
@@ -154,14 +154,14 @@ public class Snapshot extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.snapshotName);
     }
     /**
-     * Snapshot Status. Valid values: creating, available, deleting, error.
+     * (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Snapshot Status. Valid values: creating, available, deleting, error.
+     * @return (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
      * 
      */
     public Output<String> status() {

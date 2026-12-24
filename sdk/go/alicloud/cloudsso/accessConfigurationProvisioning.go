@@ -18,111 +18,7 @@ import (
 //
 // > **NOTE:** Available since v1.148.0.
 //
-// ## Example Usage
-//
-// # Basic Usage
-//
-// ```go
-// package main
-//
-// import (
-//
-//	"fmt"
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cloudsso"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/resourcemanager"
-//	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
-//	"github.com/pulumi/pulumi-std/sdk/go/std"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
-//
-// )
-// func main() {
-// pulumi.Run(func(ctx *pulumi.Context) error {
-// cfg := config.New(ctx, "")
-// name := "tf-example";
-// if param := cfg.Get("name"); param != ""{
-// name = param
-// }
-// _default, err := cloudsso.GetDirectories(ctx, &cloudsso.GetDirectoriesArgs{
-// }, nil);
-// if err != nil {
-// return err
-// }
-// defaultGetResourceDirectories, err := resourcemanager.GetResourceDirectories(ctx, &resourcemanager.GetResourceDirectoriesArgs{
-// }, nil);
-// if err != nil {
-// return err
-// }
-// var tmp0 pulumi.Int
-// if bool(len(_default.Ids) > 0) {
-// tmp0 = 0
-// } else {
-// tmp0 = 1
-// }
-// var defaultDirectory []*cloudsso.Directory
-//
-//	for index := 0; index < tmp0; index++ {
-//	    key0 := index
-//
-// __res, err := cloudsso.NewDirectory(ctx, fmt.Sprintf("default-%v", key0), &cloudsso.DirectoryArgs{
-// DirectoryName: pulumi.String(name),
-// })
-// if err != nil {
-// return err
-// }
-// defaultDirectory = append(defaultDirectory, __res)
-// }
-// var tmp1 pulumi.Any
-// if bool(len(_default.Ids) > 0) {
-// tmp1 = _default.Ids[0]
-// } else {
-// tmp1 = std.Concat(ctx, &std.ConcatArgs{
-// Input: []interface{}{
-// %!v(PANIC=Format method: fatal: A failure has occurred: unlowered splat expression @ example.pp:14,12-34),
-// []string{
-// "",
-// },
-// },
-// }, nil).Result[0]
-// }
-// directoryId := tmp1;
-// defaultInteger, err := random.NewInteger(ctx, "default", &random.IntegerArgs{
-// Min: 10000,
-// Max: 99999,
-// })
-// if err != nil {
-// return err
-// }
-// _, err = cloudsso.NewUser(ctx, "default", &cloudsso.UserArgs{
-// DirectoryId: directoryId,
-// UserName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-// })
-// if err != nil {
-// return err
-// }
-// defaultAccessConfiguration, err := cloudsso.NewAccessConfiguration(ctx, "default", &cloudsso.AccessConfigurationArgs{
-// AccessConfigurationName: pulumi.Sprintf("%v-%v", name, defaultInteger.Result),
-// DirectoryId: directoryId,
-// })
-// if err != nil {
-// return err
-// }
-// _, err = cloudsso.NewAccessConfigurationProvisioning(ctx, "default", &cloudsso.AccessConfigurationProvisioningArgs{
-// DirectoryId: directoryId,
-// AccessConfigurationId: defaultAccessConfiguration.AccessConfigurationId,
-// TargetType: pulumi.String("RD-Account"),
-// TargetId: pulumi.String(defaultGetResourceDirectories.Directories[0].MasterAccountId),
-// })
-// if err != nil {
-// return err
-// }
-// return nil
-// })
-// }
-// ```
-//
-// 📚 Need more examples? VIEW MORE EXAMPLES
+// > **NOTE:** A CloudSSO management account can have only one directory. If your account already has a directory, set the `directoryId` variable to that directory ID so the example reuses it instead of creating a new directory.
 //
 // ## Import
 //
@@ -138,7 +34,7 @@ type AccessConfigurationProvisioning struct {
 	AccessConfigurationId pulumi.StringOutput `pulumi:"accessConfigurationId"`
 	// The ID of the Directory.
 	DirectoryId pulumi.StringOutput `pulumi:"directoryId"`
-	// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+	// The status of the resource. Valid values: `Provisioned`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the target to create the resource range.
 	TargetId pulumi.StringOutput `pulumi:"targetId"`
@@ -192,7 +88,7 @@ type accessConfigurationProvisioningState struct {
 	AccessConfigurationId *string `pulumi:"accessConfigurationId"`
 	// The ID of the Directory.
 	DirectoryId *string `pulumi:"directoryId"`
-	// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+	// The status of the resource. Valid values: `Provisioned`.
 	Status *string `pulumi:"status"`
 	// The ID of the target to create the resource range.
 	TargetId *string `pulumi:"targetId"`
@@ -205,7 +101,7 @@ type AccessConfigurationProvisioningState struct {
 	AccessConfigurationId pulumi.StringPtrInput
 	// The ID of the Directory.
 	DirectoryId pulumi.StringPtrInput
-	// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+	// The status of the resource. Valid values: `Provisioned`.
 	Status pulumi.StringPtrInput
 	// The ID of the target to create the resource range.
 	TargetId pulumi.StringPtrInput
@@ -228,7 +124,7 @@ type accessConfigurationProvisioningArgs struct {
 	AccessConfigurationId string `pulumi:"accessConfigurationId"`
 	// The ID of the Directory.
 	DirectoryId string `pulumi:"directoryId"`
-	// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+	// The status of the resource. Valid values: `Provisioned`.
 	Status *string `pulumi:"status"`
 	// The ID of the target to create the resource range.
 	TargetId string `pulumi:"targetId"`
@@ -242,7 +138,7 @@ type AccessConfigurationProvisioningArgs struct {
 	AccessConfigurationId pulumi.StringInput
 	// The ID of the Directory.
 	DirectoryId pulumi.StringInput
-	// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+	// The status of the resource. Valid values: `Provisioned`.
 	Status pulumi.StringPtrInput
 	// The ID of the target to create the resource range.
 	TargetId pulumi.StringInput
@@ -347,7 +243,7 @@ func (o AccessConfigurationProvisioningOutput) DirectoryId() pulumi.StringOutput
 	return o.ApplyT(func(v *AccessConfigurationProvisioning) pulumi.StringOutput { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+// The status of the resource. Valid values: `Provisioned`.
 func (o AccessConfigurationProvisioningOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessConfigurationProvisioning) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

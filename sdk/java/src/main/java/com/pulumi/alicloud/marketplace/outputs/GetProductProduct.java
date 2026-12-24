@@ -13,50 +13,50 @@ import java.util.Objects;
 @CustomType
 public final class GetProductProduct {
     /**
-     * @return The code of the product.
+     * @return (String) The code of the product.
      * 
      */
     private String code;
     /**
-     * @return The description of the product.
+     * @return (String) The description of the product.
      * 
      */
     private String description;
     /**
-     * @return The name of the product.
+     * @return (String) The name of the product.
      * 
      */
     private String name;
     /**
-     * @return A list of one element containing sku attributes of an object. Each element contains the following attributes:
+     * @return A list of one element containing sku attributes of an object.
      * 
      */
     private List<GetProductProductSkus> skuses;
 
     private GetProductProduct() {}
     /**
-     * @return The code of the product.
+     * @return (String) The code of the product.
      * 
      */
     public String code() {
         return this.code;
     }
     /**
-     * @return The description of the product.
+     * @return (String) The description of the product.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The name of the product.
+     * @return (String) The name of the product.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return A list of one element containing sku attributes of an object. Each element contains the following attributes:
+     * @return A list of one element containing sku attributes of an object.
      * 
      */
     public List<GetProductProductSkus> skuses() {

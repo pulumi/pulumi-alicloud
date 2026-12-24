@@ -61,14 +61,14 @@ public final class PolarDbExtensionState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Default version.
+     * (String) Default version.
      * 
      */
     @Import(name="defaultVersion")
     private @Nullable Output<String> defaultVersion;
 
     /**
-     * @return Default version.
+     * @return (String) Default version.
      * 
      */
     public Optional<Output<String>> defaultVersion() {
@@ -198,7 +198,7 @@ public final class PolarDbExtensionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param defaultVersion Default version.
+         * @param defaultVersion (String) Default version.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class PolarDbExtensionState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param defaultVersion Default version.
+         * @param defaultVersion (String) Default version.
          * 
          * @return builder
          * 

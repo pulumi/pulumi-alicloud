@@ -11,22 +11,22 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterMulticastDomainSourcesSource {
     /**
-     * @return The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+     * @return (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
      * 
      */
     private String groupIpAddress;
     /**
-     * @return The id of the resource.
+     * @return (String) The id of the resource.
      * 
      */
     private String id;
     /**
-     * @return ENI ID of the multicast source.
+     * @return (String) ENI ID of the multicast source.
      * 
      */
     private String networkInterfaceId;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
@@ -36,35 +36,35 @@ public final class GetTransitRouterMulticastDomainSourcesSource {
      */
     private String transitRouterMulticastDomainId;
     /**
-     * @return The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+     * @return (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
      * 
      */
     private String vpcId;
 
     private GetTransitRouterMulticastDomainSourcesSource() {}
     /**
-     * @return The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
+     * @return (String) The IP address of the multicast group to which the multicast source belongs. Value range: **224.0.0.1** to **239.255.255.254**. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you.
      * 
      */
     public String groupIpAddress() {
         return this.groupIpAddress;
     }
     /**
-     * @return The id of the resource.
+     * @return (String) The id of the resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return ENI ID of the multicast source.
+     * @return (String) ENI ID of the multicast source.
      * 
      */
     public String networkInterfaceId() {
         return this.networkInterfaceId;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {
@@ -78,7 +78,7 @@ public final class GetTransitRouterMulticastDomainSourcesSource {
         return this.transitRouterMulticastDomainId;
     }
     /**
-     * @return The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
+     * @return (String) The VPC to which the ENI of the multicast source belongs. This field is mandatory for VPCs that is owned by another accounts.
      * 
      */
     public String vpcId() {

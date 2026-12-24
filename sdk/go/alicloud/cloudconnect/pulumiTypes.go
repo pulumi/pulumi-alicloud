@@ -14,14 +14,15 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetNetworksNetwork struct {
-	// CidrBlock of the CCN instance.
-	CidrBlock   string `pulumi:"cidrBlock"`
+	// (String) CidrBlock of the CCN instance.
+	CidrBlock string `pulumi:"cidrBlock"`
+	// (String) The description of the CCN instance.
 	Description string `pulumi:"description"`
-	// ID of the CCN instance.
+	// (String) ID of the CCN instance.
 	Id string `pulumi:"id"`
-	// IsDefault of the CCN instance.
+	// (Bool) IsDefault of the CCN instance.
 	IsDefault bool `pulumi:"isDefault"`
-	// Name of the CCN instance.
+	// (String) Name of the CCN instance.
 	Name string `pulumi:"name"`
 }
 
@@ -37,14 +38,15 @@ type GetNetworksNetworkInput interface {
 }
 
 type GetNetworksNetworkArgs struct {
-	// CidrBlock of the CCN instance.
-	CidrBlock   pulumi.StringInput `pulumi:"cidrBlock"`
+	// (String) CidrBlock of the CCN instance.
+	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
+	// (String) The description of the CCN instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the CCN instance.
+	// (String) ID of the CCN instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// IsDefault of the CCN instance.
+	// (Bool) IsDefault of the CCN instance.
 	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
-	// Name of the CCN instance.
+	// (String) Name of the CCN instance.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -99,26 +101,27 @@ func (o GetNetworksNetworkOutput) ToGetNetworksNetworkOutputWithContext(ctx cont
 	return o
 }
 
-// CidrBlock of the CCN instance.
+// (String) CidrBlock of the CCN instance.
 func (o GetNetworksNetworkOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksNetwork) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
+// (String) The description of the CCN instance.
 func (o GetNetworksNetworkOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksNetwork) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the CCN instance.
+// (String) ID of the CCN instance.
 func (o GetNetworksNetworkOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksNetwork) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// IsDefault of the CCN instance.
+// (Bool) IsDefault of the CCN instance.
 func (o GetNetworksNetworkOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNetworksNetwork) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
 
-// Name of the CCN instance.
+// (String) Name of the CCN instance.
 func (o GetNetworksNetworkOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksNetwork) string { return v.Name }).(pulumi.StringOutput)
 }

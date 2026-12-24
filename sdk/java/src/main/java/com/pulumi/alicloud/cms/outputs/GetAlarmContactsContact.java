@@ -12,154 +12,160 @@ import java.util.Objects;
 @CustomType
 public final class GetAlarmContactsContact {
     /**
-     * @return The name of the alarm contact.
+     * @return (String) The name of the alarm contact.
      * 
      */
     private String alarmContactName;
     /**
-     * @return The TradeManager ID of the alarm contact.
+     * @return (String) The TradeManager ID of the alarm contact.
      * 
      */
     private String channelsAliim;
     /**
-     * @return The webhook URL of the DingTalk chatbot.
+     * @return (String) The webhook URL of the DingTalk chatbot.
      * 
      */
     private String channelsDingWebHook;
     /**
-     * @return The email address of the alarm contact.
+     * @return (String) The email address of the alarm contact.
      * 
      */
     private String channelsMail;
     /**
-     * @return The phone number of the alarm contact.
+     * @return (String) The phone number of the alarm contact.
      * 
      */
     private String channelsSms;
     /**
-     * @return Indicates whether the TradeManager ID is valid.
+     * @return (String) Indicates whether the TradeManager ID is valid.
      * 
      */
     private String channelsStateAliim;
     /**
-     * @return Indicates whether the DingTalk chatbot is normal.
+     * @return (String) Indicates whether the DingTalk chatbot is normal.
      * 
      */
     private String channelsStateDingWebHook;
     /**
-     * @return The status of the email address.
+     * @return (String) The status of the email address.
      * 
      */
     private String channelsStateMail;
     /**
-     * @return The status of the phone number.
-     * * `Lang` - The language type of the alarm.
+     * @return (String) The status of the phone number.
      * 
      */
     private String channelsStatusSms;
     /**
-     * @return The alert groups to which the alarm contact is added.
+     * @return (List) The alert groups to which the alarm contact is added.
      * 
      */
     private List<String> contactGroups;
     /**
-     * @return The description of the alarm contact.
+     * @return (String) The description of the alarm contact.
      * 
      */
     private String describe;
     /**
-     * @return The ID of the alarm contact.
+     * @return (String) The ID of the alarm contact.
      * 
      */
     private String id;
+    /**
+     * @return (String) The language type of the alarm.
+     * 
+     */
     private String lang;
 
     private GetAlarmContactsContact() {}
     /**
-     * @return The name of the alarm contact.
+     * @return (String) The name of the alarm contact.
      * 
      */
     public String alarmContactName() {
         return this.alarmContactName;
     }
     /**
-     * @return The TradeManager ID of the alarm contact.
+     * @return (String) The TradeManager ID of the alarm contact.
      * 
      */
     public String channelsAliim() {
         return this.channelsAliim;
     }
     /**
-     * @return The webhook URL of the DingTalk chatbot.
+     * @return (String) The webhook URL of the DingTalk chatbot.
      * 
      */
     public String channelsDingWebHook() {
         return this.channelsDingWebHook;
     }
     /**
-     * @return The email address of the alarm contact.
+     * @return (String) The email address of the alarm contact.
      * 
      */
     public String channelsMail() {
         return this.channelsMail;
     }
     /**
-     * @return The phone number of the alarm contact.
+     * @return (String) The phone number of the alarm contact.
      * 
      */
     public String channelsSms() {
         return this.channelsSms;
     }
     /**
-     * @return Indicates whether the TradeManager ID is valid.
+     * @return (String) Indicates whether the TradeManager ID is valid.
      * 
      */
     public String channelsStateAliim() {
         return this.channelsStateAliim;
     }
     /**
-     * @return Indicates whether the DingTalk chatbot is normal.
+     * @return (String) Indicates whether the DingTalk chatbot is normal.
      * 
      */
     public String channelsStateDingWebHook() {
         return this.channelsStateDingWebHook;
     }
     /**
-     * @return The status of the email address.
+     * @return (String) The status of the email address.
      * 
      */
     public String channelsStateMail() {
         return this.channelsStateMail;
     }
     /**
-     * @return The status of the phone number.
-     * * `Lang` - The language type of the alarm.
+     * @return (String) The status of the phone number.
      * 
      */
     public String channelsStatusSms() {
         return this.channelsStatusSms;
     }
     /**
-     * @return The alert groups to which the alarm contact is added.
+     * @return (List) The alert groups to which the alarm contact is added.
      * 
      */
     public List<String> contactGroups() {
         return this.contactGroups;
     }
     /**
-     * @return The description of the alarm contact.
+     * @return (String) The description of the alarm contact.
      * 
      */
     public String describe() {
         return this.describe;
     }
     /**
-     * @return The ID of the alarm contact.
+     * @return (String) The ID of the alarm contact.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) The language type of the alarm.
+     * 
+     */
     public String lang() {
         return this.lang;
     }

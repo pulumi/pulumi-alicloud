@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
  * 
  * For information about Cassandra Backup Plan and how to use it, see [What is Backup Plan](https://www.alibabacloud.com/help/doc-detail/157522.htm).
  * 
- * &gt; **NOTE:** Available in v1.128.0+.
+ * &gt; **NOTE:** Available since v1.128.0.
  * 
  * &gt; **DEPRECATED:**  This resource has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
  * 
@@ -106,14 +106,14 @@ public class BackupPlan extends com.pulumi.resources.CustomResource {
         return this.dataCenterId;
     }
     /**
-     * The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+     * The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
      * 
      */
     @Export(name="retentionPeriod", refs={Integer.class}, tree="[0]")
     private Output<Integer> retentionPeriod;
 
     /**
-     * @return The duration for which you want to retain the backup. Valid values: 1 to 30. Unit: days. Default value: `30`.
+     * @return The duration for which you want to retain the backup. Valid values: `1` to `30`. Unit: days. Default value: `30`.
      * 
      */
     public Output<Integer> retentionPeriod() {

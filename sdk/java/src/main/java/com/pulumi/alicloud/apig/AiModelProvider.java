@@ -107,14 +107,14 @@ public class AiModelProvider extends com.pulumi.resources.CustomResource {
         return this.gatewayId;
     }
     /**
-     * The number of model cards currently associated with the model supplier.
+     * (Int) The number of model cards currently associated with the model supplier.
      * 
      */
     @Export(name="modelCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> modelCount;
 
     /**
-     * @return The number of model cards currently associated with the model supplier.
+     * @return (Int) The number of model cards currently associated with the model supplier.
      * 
      */
     public Output<Integer> modelCount() {
@@ -149,28 +149,28 @@ public class AiModelProvider extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.serviceIds);
     }
     /**
-     * Model supplier source.
+     * (String) Model supplier source.
      * 
      */
     @Export(name="source", refs={String.class}, tree="[0]")
     private Output<String> source;
 
     /**
-     * @return Model supplier source.
+     * @return (String) Model supplier source.
      * 
      */
     public Output<String> source() {
         return this.source;
     }
     /**
-     * The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+     * (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
      * 
      */
     @Export(name="updateTime", refs={String.class}, tree="[0]")
     private Output<String> updateTime;
 
     /**
-     * @return The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+     * @return (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
      * 
      */
     public Output<String> updateTime() {

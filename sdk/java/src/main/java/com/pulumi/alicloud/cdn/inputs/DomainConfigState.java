@@ -18,14 +18,14 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
     public static final DomainConfigState Empty = new DomainConfigState();
 
     /**
-     * (Available since v1.132.0) The ID of the domain config function.
+     * (String, Available since v1.132.0) The ID of the domain config function.
      * 
      */
     @Import(name="configId")
     private @Nullable Output<String> configId;
 
     /**
-     * @return (Available since v1.132.0) The ID of the domain config function.
+     * @return (String, Available since v1.132.0) The ID of the domain config function.
      * 
      */
     public Optional<Output<String>> configId() {
@@ -93,14 +93,14 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.132.0) The Status of the function.
+     * (String, Available since v1.132.0) The Status of the function.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Available since v1.132.0) The Status of the function.
+     * @return (String, Available since v1.132.0) The Status of the function.
      * 
      */
     public Optional<Output<String>> status() {
@@ -137,7 +137,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId (Available since v1.132.0) The ID of the domain config function.
+         * @param configId (String, Available since v1.132.0) The ID of the domain config function.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId (Available since v1.132.0) The ID of the domain config function.
+         * @param configId (String, Available since v1.132.0) The ID of the domain config function.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.132.0) The Status of the function.
+         * @param status (String, Available since v1.132.0) The Status of the function.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.132.0) The Status of the function.
+         * @param status (String, Available since v1.132.0) The Status of the function.
          * 
          * @return builder
          * 

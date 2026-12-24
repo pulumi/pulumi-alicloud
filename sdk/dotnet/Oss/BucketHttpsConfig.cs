@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<Outputs.BucketHttpsConfigCipherSuit> CipherSuit { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        /// Specifies whether to enable TLS version management for the bucket. Valid values: `True`, `False`.
         /// </summary>
         [Output("enable")]
         public Output<bool> Enable { get; private set; } = null!;
@@ -158,7 +158,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketHttpsConfigCipherSuitArgs>? CipherSuit { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        /// Specifies whether to enable TLS version management for the bucket. Valid values: `True`, `False`.
         /// </summary>
         [Input("enable", required: true)]
         public Input<bool> Enable { get; set; } = null!;
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<Inputs.BucketHttpsConfigCipherSuitGetArgs>? CipherSuit { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        /// Specifies whether to enable TLS version management for the bucket. Valid values: `True`, `False`.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }

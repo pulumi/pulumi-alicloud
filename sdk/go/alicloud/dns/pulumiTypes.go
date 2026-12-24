@@ -329,7 +329,9 @@ type AddressPoolAddress struct {
 	// * `LineCodes`: List of home lineCodes.
 	// * `lineCodeRectifyType`: The rectification type of the line code. Default value: `AUTO`. Valid values: `NO_NEED`: no need for rectification. `RECTIFIED`: rectified. `AUTO`: automatic rectification.
 	AttributeInfo string `pulumi:"attributeInfo"`
-	// The weight of the address. **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
+	// The weight of the address.
+	//
+	// > **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
 	LbaWeight *int `pulumi:"lbaWeight"`
 	// The type of the address. Valid values:`SMART`, `ONLINE` and `OFFLINE`.
 	Mode string `pulumi:"mode"`
@@ -355,7 +357,9 @@ type AddressPoolAddressArgs struct {
 	// * `LineCodes`: List of home lineCodes.
 	// * `lineCodeRectifyType`: The rectification type of the line code. Default value: `AUTO`. Valid values: `NO_NEED`: no need for rectification. `RECTIFIED`: rectified. `AUTO`: automatic rectification.
 	AttributeInfo pulumi.StringInput `pulumi:"attributeInfo"`
-	// The weight of the address. **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
+	// The weight of the address.
+	//
+	// > **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
 	LbaWeight pulumi.IntPtrInput `pulumi:"lbaWeight"`
 	// The type of the address. Valid values:`SMART`, `ONLINE` and `OFFLINE`.
 	Mode pulumi.StringInput `pulumi:"mode"`
@@ -426,7 +430,9 @@ func (o AddressPoolAddressOutput) AttributeInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v AddressPoolAddress) string { return v.AttributeInfo }).(pulumi.StringOutput)
 }
 
-// The weight of the address. **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
+// The weight of the address.
+//
+// > **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
 func (o AddressPoolAddressOutput) LbaWeight() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AddressPoolAddress) *int { return v.LbaWeight }).(pulumi.IntPtrOutput)
 }
@@ -816,53 +822,55 @@ func (o MonitorConfigIspCityNodeArrayOutput) Index(i pulumi.IntInput) MonitorCon
 }
 
 type GetAccessStrategiesStrategy struct {
-	// The primary/secondary switchover policy for address pool groups.
+	// (String) The primary/secondary switchover policy for address pool groups.
 	AccessMode string `pulumi:"accessMode"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AccessStrategyId string `pulumi:"accessStrategyId"`
-	// The time when the access policy was created.
+	// (String) The time when the access policy was created.
 	CreateTime string `pulumi:"createTime"`
-	// The timestamp that indicates when the access policy was created.
+	// (String) The timestamp that indicates when the access policy was created.
 	CreateTimestamp string `pulumi:"createTimestamp"`
-	// The type of the primary address pool.
+	// (String) The type of the primary address pool.
 	DefaultAddrPoolType string `pulumi:"defaultAddrPoolType"`
 	// The address pools in the primary address pool group.
 	DefaultAddrPools []GetAccessStrategiesStrategyDefaultAddrPool `pulumi:"defaultAddrPools"`
-	// The number of addresses currently available in the primary address pool.
+	// (Int) The number of addresses currently available in the primary address pool.
 	DefaultAvailableAddrNum int `pulumi:"defaultAvailableAddrNum"`
-	// Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+	// (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
 	DefaultLatencyOptimization string `pulumi:"defaultLatencyOptimization"`
-	// The load balancing policy of the primary address pool group.
+	// (String) The load balancing policy of the primary address pool group.
 	DefaultLbaStrategy string `pulumi:"defaultLbaStrategy"`
-	// The maximum number of addresses returned by the primary address pool set.
+	// (Int) The maximum number of addresses returned by the primary address pool set.
 	DefaultMaxReturnAddrNum int `pulumi:"defaultMaxReturnAddrNum"`
-	// The minimum number of available addresses for the primary address pool set.
+	// (Int) The minimum number of available addresses for the primary address pool set.
 	DefaultMinAvailableAddrNum int `pulumi:"defaultMinAvailableAddrNum"`
-	// The type of the active address pool group.
+	// (String) The type of the active address pool group.
 	EffectiveAddrPoolGroupType string `pulumi:"effectiveAddrPoolGroupType"`
-	// The type of the secondary address pool.
+	// (String) The type of the secondary address pool.
 	FailoverAddrPoolType string `pulumi:"failoverAddrPoolType"`
 	// The address pools in the secondary address pool group.
 	FailoverAddrPools []GetAccessStrategiesStrategyFailoverAddrPool `pulumi:"failoverAddrPools"`
-	// The number of available addresses in the standby address pool.
+	// (Int) The number of available addresses in the standby address pool.
 	FailoverAvailableAddrNum int `pulumi:"failoverAvailableAddrNum"`
-	// Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+	// (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
 	FailoverLatencyOptimization string `pulumi:"failoverLatencyOptimization"`
-	// The load balancing policy of the secondary address pool group.
+	// (String) The load balancing policy of the secondary address pool group.
 	FailoverLbaStrategy string `pulumi:"failoverLbaStrategy"`
-	// The maximum number of returned addresses in the standby address pool.
+	// (Int) The maximum number of returned addresses in the standby address pool.
 	FailoverMaxReturnAddrNum int `pulumi:"failoverMaxReturnAddrNum"`
-	// The minimum number of available addresses in the standby address pool.
+	// (Int) The minimum number of available addresses in the standby address pool.
 	FailoverMinAvailableAddrNum int `pulumi:"failoverMinAvailableAddrNum"`
-	// The ID of the Access Strategy.
+	// (String) The ID of the Access Strategy.
 	Id string `pulumi:"id"`
 	// The Id of the associated instance.
 	InstanceId string `pulumi:"instanceId"`
 	// List of source regions.
 	Lines []GetAccessStrategiesStrategyLine `pulumi:"lines"`
-	// The type of the access policy.
+	// The type of the access policy. Valid values:
+	// - `GEO`: based on geographic location.
+	// - `LATENCY`: Based on delay.
 	StrategyMode string `pulumi:"strategyMode"`
-	// The name of the access policy.
+	// (String) The name of the access policy.
 	StrategyName string `pulumi:"strategyName"`
 }
 
@@ -878,53 +886,55 @@ type GetAccessStrategiesStrategyInput interface {
 }
 
 type GetAccessStrategiesStrategyArgs struct {
-	// The primary/secondary switchover policy for address pool groups.
+	// (String) The primary/secondary switchover policy for address pool groups.
 	AccessMode pulumi.StringInput `pulumi:"accessMode"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AccessStrategyId pulumi.StringInput `pulumi:"accessStrategyId"`
-	// The time when the access policy was created.
+	// (String) The time when the access policy was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The timestamp that indicates when the access policy was created.
+	// (String) The timestamp that indicates when the access policy was created.
 	CreateTimestamp pulumi.StringInput `pulumi:"createTimestamp"`
-	// The type of the primary address pool.
+	// (String) The type of the primary address pool.
 	DefaultAddrPoolType pulumi.StringInput `pulumi:"defaultAddrPoolType"`
 	// The address pools in the primary address pool group.
 	DefaultAddrPools GetAccessStrategiesStrategyDefaultAddrPoolArrayInput `pulumi:"defaultAddrPools"`
-	// The number of addresses currently available in the primary address pool.
+	// (Int) The number of addresses currently available in the primary address pool.
 	DefaultAvailableAddrNum pulumi.IntInput `pulumi:"defaultAvailableAddrNum"`
-	// Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+	// (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
 	DefaultLatencyOptimization pulumi.StringInput `pulumi:"defaultLatencyOptimization"`
-	// The load balancing policy of the primary address pool group.
+	// (String) The load balancing policy of the primary address pool group.
 	DefaultLbaStrategy pulumi.StringInput `pulumi:"defaultLbaStrategy"`
-	// The maximum number of addresses returned by the primary address pool set.
+	// (Int) The maximum number of addresses returned by the primary address pool set.
 	DefaultMaxReturnAddrNum pulumi.IntInput `pulumi:"defaultMaxReturnAddrNum"`
-	// The minimum number of available addresses for the primary address pool set.
+	// (Int) The minimum number of available addresses for the primary address pool set.
 	DefaultMinAvailableAddrNum pulumi.IntInput `pulumi:"defaultMinAvailableAddrNum"`
-	// The type of the active address pool group.
+	// (String) The type of the active address pool group.
 	EffectiveAddrPoolGroupType pulumi.StringInput `pulumi:"effectiveAddrPoolGroupType"`
-	// The type of the secondary address pool.
+	// (String) The type of the secondary address pool.
 	FailoverAddrPoolType pulumi.StringInput `pulumi:"failoverAddrPoolType"`
 	// The address pools in the secondary address pool group.
 	FailoverAddrPools GetAccessStrategiesStrategyFailoverAddrPoolArrayInput `pulumi:"failoverAddrPools"`
-	// The number of available addresses in the standby address pool.
+	// (Int) The number of available addresses in the standby address pool.
 	FailoverAvailableAddrNum pulumi.IntInput `pulumi:"failoverAvailableAddrNum"`
-	// Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+	// (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
 	FailoverLatencyOptimization pulumi.StringInput `pulumi:"failoverLatencyOptimization"`
-	// The load balancing policy of the secondary address pool group.
+	// (String) The load balancing policy of the secondary address pool group.
 	FailoverLbaStrategy pulumi.StringInput `pulumi:"failoverLbaStrategy"`
-	// The maximum number of returned addresses in the standby address pool.
+	// (Int) The maximum number of returned addresses in the standby address pool.
 	FailoverMaxReturnAddrNum pulumi.IntInput `pulumi:"failoverMaxReturnAddrNum"`
-	// The minimum number of available addresses in the standby address pool.
+	// (Int) The minimum number of available addresses in the standby address pool.
 	FailoverMinAvailableAddrNum pulumi.IntInput `pulumi:"failoverMinAvailableAddrNum"`
-	// The ID of the Access Strategy.
+	// (String) The ID of the Access Strategy.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Id of the associated instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
 	// List of source regions.
 	Lines GetAccessStrategiesStrategyLineArrayInput `pulumi:"lines"`
-	// The type of the access policy.
+	// The type of the access policy. Valid values:
+	// - `GEO`: based on geographic location.
+	// - `LATENCY`: Based on delay.
 	StrategyMode pulumi.StringInput `pulumi:"strategyMode"`
-	// The name of the access policy.
+	// (String) The name of the access policy.
 	StrategyName pulumi.StringInput `pulumi:"strategyName"`
 }
 
@@ -979,27 +989,27 @@ func (o GetAccessStrategiesStrategyOutput) ToGetAccessStrategiesStrategyOutputWi
 	return o
 }
 
-// The primary/secondary switchover policy for address pool groups.
+// (String) The primary/secondary switchover policy for address pool groups.
 func (o GetAccessStrategiesStrategyOutput) AccessMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.AccessMode }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetAccessStrategiesStrategyOutput) AccessStrategyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.AccessStrategyId }).(pulumi.StringOutput)
 }
 
-// The time when the access policy was created.
+// (String) The time when the access policy was created.
 func (o GetAccessStrategiesStrategyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The timestamp that indicates when the access policy was created.
+// (String) The timestamp that indicates when the access policy was created.
 func (o GetAccessStrategiesStrategyOutput) CreateTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.CreateTimestamp }).(pulumi.StringOutput)
 }
 
-// The type of the primary address pool.
+// (String) The type of the primary address pool.
 func (o GetAccessStrategiesStrategyOutput) DefaultAddrPoolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.DefaultAddrPoolType }).(pulumi.StringOutput)
 }
@@ -1011,37 +1021,37 @@ func (o GetAccessStrategiesStrategyOutput) DefaultAddrPools() GetAccessStrategie
 	}).(GetAccessStrategiesStrategyDefaultAddrPoolArrayOutput)
 }
 
-// The number of addresses currently available in the primary address pool.
+// (Int) The number of addresses currently available in the primary address pool.
 func (o GetAccessStrategiesStrategyOutput) DefaultAvailableAddrNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) int { return v.DefaultAvailableAddrNum }).(pulumi.IntOutput)
 }
 
-// Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
+// (String) Indicates whether scheduling optimization for latency resolution was enabled for the primary address pool group.
 func (o GetAccessStrategiesStrategyOutput) DefaultLatencyOptimization() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.DefaultLatencyOptimization }).(pulumi.StringOutput)
 }
 
-// The load balancing policy of the primary address pool group.
+// (String) The load balancing policy of the primary address pool group.
 func (o GetAccessStrategiesStrategyOutput) DefaultLbaStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.DefaultLbaStrategy }).(pulumi.StringOutput)
 }
 
-// The maximum number of addresses returned by the primary address pool set.
+// (Int) The maximum number of addresses returned by the primary address pool set.
 func (o GetAccessStrategiesStrategyOutput) DefaultMaxReturnAddrNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) int { return v.DefaultMaxReturnAddrNum }).(pulumi.IntOutput)
 }
 
-// The minimum number of available addresses for the primary address pool set.
+// (Int) The minimum number of available addresses for the primary address pool set.
 func (o GetAccessStrategiesStrategyOutput) DefaultMinAvailableAddrNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) int { return v.DefaultMinAvailableAddrNum }).(pulumi.IntOutput)
 }
 
-// The type of the active address pool group.
+// (String) The type of the active address pool group.
 func (o GetAccessStrategiesStrategyOutput) EffectiveAddrPoolGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.EffectiveAddrPoolGroupType }).(pulumi.StringOutput)
 }
 
-// The type of the secondary address pool.
+// (String) The type of the secondary address pool.
 func (o GetAccessStrategiesStrategyOutput) FailoverAddrPoolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.FailoverAddrPoolType }).(pulumi.StringOutput)
 }
@@ -1053,32 +1063,32 @@ func (o GetAccessStrategiesStrategyOutput) FailoverAddrPools() GetAccessStrategi
 	}).(GetAccessStrategiesStrategyFailoverAddrPoolArrayOutput)
 }
 
-// The number of available addresses in the standby address pool.
+// (Int) The number of available addresses in the standby address pool.
 func (o GetAccessStrategiesStrategyOutput) FailoverAvailableAddrNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) int { return v.FailoverAvailableAddrNum }).(pulumi.IntOutput)
 }
 
-// Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
+// (String) Indicates whether scheduling optimization for latency resolution was enabled for the secondary address pool group.
 func (o GetAccessStrategiesStrategyOutput) FailoverLatencyOptimization() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.FailoverLatencyOptimization }).(pulumi.StringOutput)
 }
 
-// The load balancing policy of the secondary address pool group.
+// (String) The load balancing policy of the secondary address pool group.
 func (o GetAccessStrategiesStrategyOutput) FailoverLbaStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.FailoverLbaStrategy }).(pulumi.StringOutput)
 }
 
-// The maximum number of returned addresses in the standby address pool.
+// (Int) The maximum number of returned addresses in the standby address pool.
 func (o GetAccessStrategiesStrategyOutput) FailoverMaxReturnAddrNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) int { return v.FailoverMaxReturnAddrNum }).(pulumi.IntOutput)
 }
 
-// The minimum number of available addresses in the standby address pool.
+// (Int) The minimum number of available addresses in the standby address pool.
 func (o GetAccessStrategiesStrategyOutput) FailoverMinAvailableAddrNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) int { return v.FailoverMinAvailableAddrNum }).(pulumi.IntOutput)
 }
 
-// The ID of the Access Strategy.
+// (String) The ID of the Access Strategy.
 func (o GetAccessStrategiesStrategyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1093,12 +1103,14 @@ func (o GetAccessStrategiesStrategyOutput) Lines() GetAccessStrategiesStrategyLi
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) []GetAccessStrategiesStrategyLine { return v.Lines }).(GetAccessStrategiesStrategyLineArrayOutput)
 }
 
-// The type of the access policy.
+// The type of the access policy. Valid values:
+// - `GEO`: based on geographic location.
+// - `LATENCY`: Based on delay.
 func (o GetAccessStrategiesStrategyOutput) StrategyMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.StrategyMode }).(pulumi.StringOutput)
 }
 
-// The name of the access policy.
+// (String) The name of the access policy.
 func (o GetAccessStrategiesStrategyOutput) StrategyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategy) string { return v.StrategyName }).(pulumi.StringOutput)
 }
@@ -1124,13 +1136,13 @@ func (o GetAccessStrategiesStrategyArrayOutput) Index(i pulumi.IntInput) GetAcce
 }
 
 type GetAccessStrategiesStrategyDefaultAddrPool struct {
-	// The number of addresses in the address pool.
+	// (Int) The number of addresses in the address pool.
 	AddrCount int `pulumi:"addrCount"`
-	// The ID of the address pool.
+	// (String) The ID of the address pool.
 	AddrPoolId string `pulumi:"addrPoolId"`
-	// The weight of the address pool.
+	// (Int) The weight of the address pool.
 	LbaWeight int `pulumi:"lbaWeight"`
-	// The name of the address pool.
+	// (String) The name of the address pool.
 	Name string `pulumi:"name"`
 }
 
@@ -1146,13 +1158,13 @@ type GetAccessStrategiesStrategyDefaultAddrPoolInput interface {
 }
 
 type GetAccessStrategiesStrategyDefaultAddrPoolArgs struct {
-	// The number of addresses in the address pool.
+	// (Int) The number of addresses in the address pool.
 	AddrCount pulumi.IntInput `pulumi:"addrCount"`
-	// The ID of the address pool.
+	// (String) The ID of the address pool.
 	AddrPoolId pulumi.StringInput `pulumi:"addrPoolId"`
-	// The weight of the address pool.
+	// (Int) The weight of the address pool.
 	LbaWeight pulumi.IntInput `pulumi:"lbaWeight"`
-	// The name of the address pool.
+	// (String) The name of the address pool.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -1207,22 +1219,22 @@ func (o GetAccessStrategiesStrategyDefaultAddrPoolOutput) ToGetAccessStrategiesS
 	return o
 }
 
-// The number of addresses in the address pool.
+// (Int) The number of addresses in the address pool.
 func (o GetAccessStrategiesStrategyDefaultAddrPoolOutput) AddrCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyDefaultAddrPool) int { return v.AddrCount }).(pulumi.IntOutput)
 }
 
-// The ID of the address pool.
+// (String) The ID of the address pool.
 func (o GetAccessStrategiesStrategyDefaultAddrPoolOutput) AddrPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyDefaultAddrPool) string { return v.AddrPoolId }).(pulumi.StringOutput)
 }
 
-// The weight of the address pool.
+// (Int) The weight of the address pool.
 func (o GetAccessStrategiesStrategyDefaultAddrPoolOutput) LbaWeight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyDefaultAddrPool) int { return v.LbaWeight }).(pulumi.IntOutput)
 }
 
-// The name of the address pool.
+// (String) The name of the address pool.
 func (o GetAccessStrategiesStrategyDefaultAddrPoolOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyDefaultAddrPool) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1248,13 +1260,13 @@ func (o GetAccessStrategiesStrategyDefaultAddrPoolArrayOutput) Index(i pulumi.In
 }
 
 type GetAccessStrategiesStrategyFailoverAddrPool struct {
-	// The number of addresses in the address pool.
+	// (Int) The number of addresses in the address pool.
 	AddrCount int `pulumi:"addrCount"`
-	// The ID of the address pool.
+	// (String) The ID of the address pool.
 	AddrPoolId string `pulumi:"addrPoolId"`
-	// The weight of the address pool.
+	// (Int) The weight of the address pool.
 	LbaWeight int `pulumi:"lbaWeight"`
-	// The name of the address pool.
+	// (String) The name of the address pool.
 	Name string `pulumi:"name"`
 }
 
@@ -1270,13 +1282,13 @@ type GetAccessStrategiesStrategyFailoverAddrPoolInput interface {
 }
 
 type GetAccessStrategiesStrategyFailoverAddrPoolArgs struct {
-	// The number of addresses in the address pool.
+	// (Int) The number of addresses in the address pool.
 	AddrCount pulumi.IntInput `pulumi:"addrCount"`
-	// The ID of the address pool.
+	// (String) The ID of the address pool.
 	AddrPoolId pulumi.StringInput `pulumi:"addrPoolId"`
-	// The weight of the address pool.
+	// (Int) The weight of the address pool.
 	LbaWeight pulumi.IntInput `pulumi:"lbaWeight"`
-	// The name of the address pool.
+	// (String) The name of the address pool.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -1331,22 +1343,22 @@ func (o GetAccessStrategiesStrategyFailoverAddrPoolOutput) ToGetAccessStrategies
 	return o
 }
 
-// The number of addresses in the address pool.
+// (Int) The number of addresses in the address pool.
 func (o GetAccessStrategiesStrategyFailoverAddrPoolOutput) AddrCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyFailoverAddrPool) int { return v.AddrCount }).(pulumi.IntOutput)
 }
 
-// The ID of the address pool.
+// (String) The ID of the address pool.
 func (o GetAccessStrategiesStrategyFailoverAddrPoolOutput) AddrPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyFailoverAddrPool) string { return v.AddrPoolId }).(pulumi.StringOutput)
 }
 
-// The weight of the address pool.
+// (Int) The weight of the address pool.
 func (o GetAccessStrategiesStrategyFailoverAddrPoolOutput) LbaWeight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyFailoverAddrPool) int { return v.LbaWeight }).(pulumi.IntOutput)
 }
 
-// The name of the address pool.
+// (String) The name of the address pool.
 func (o GetAccessStrategiesStrategyFailoverAddrPoolOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyFailoverAddrPool) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1372,13 +1384,13 @@ func (o GetAccessStrategiesStrategyFailoverAddrPoolArrayOutput) Index(i pulumi.I
 }
 
 type GetAccessStrategiesStrategyLine struct {
-	// The code of the source region group.
+	// (String) The code of the source region group.
 	GroupCode string `pulumi:"groupCode"`
-	// The name of the source region group.
+	// (String) The name of the source region group.
 	GroupName string `pulumi:"groupName"`
-	// The line code of the source region.
+	// (String) The line code of the source region.
 	LineCode string `pulumi:"lineCode"`
-	// The line name of the source region.
+	// (String) The line name of the source region.
 	LineName string `pulumi:"lineName"`
 }
 
@@ -1394,13 +1406,13 @@ type GetAccessStrategiesStrategyLineInput interface {
 }
 
 type GetAccessStrategiesStrategyLineArgs struct {
-	// The code of the source region group.
+	// (String) The code of the source region group.
 	GroupCode pulumi.StringInput `pulumi:"groupCode"`
-	// The name of the source region group.
+	// (String) The name of the source region group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The line code of the source region.
+	// (String) The line code of the source region.
 	LineCode pulumi.StringInput `pulumi:"lineCode"`
-	// The line name of the source region.
+	// (String) The line name of the source region.
 	LineName pulumi.StringInput `pulumi:"lineName"`
 }
 
@@ -1455,22 +1467,22 @@ func (o GetAccessStrategiesStrategyLineOutput) ToGetAccessStrategiesStrategyLine
 	return o
 }
 
-// The code of the source region group.
+// (String) The code of the source region group.
 func (o GetAccessStrategiesStrategyLineOutput) GroupCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyLine) string { return v.GroupCode }).(pulumi.StringOutput)
 }
 
-// The name of the source region group.
+// (String) The name of the source region group.
 func (o GetAccessStrategiesStrategyLineOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyLine) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The line code of the source region.
+// (String) The line code of the source region.
 func (o GetAccessStrategiesStrategyLineOutput) LineCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyLine) string { return v.LineCode }).(pulumi.StringOutput)
 }
 
-// The line name of the source region.
+// (String) The line name of the source region.
 func (o GetAccessStrategiesStrategyLineOutput) LineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessStrategiesStrategyLine) string { return v.LineName }).(pulumi.StringOutput)
 }
@@ -1496,31 +1508,31 @@ func (o GetAccessStrategiesStrategyLineArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetAddressPoolsPool struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AddressPoolId string `pulumi:"addressPoolId"`
-	// The name of the address pool.
+	// (String) The name of the address pool.
 	AddressPoolName string `pulumi:"addressPoolName"`
-	// The address lists of the Address Pool.
+	// (String) The address that you want to add to the address pool.
 	Addresses []GetAddressPoolsPoolAddress `pulumi:"addresses"`
-	// The time when the address pool was created.
+	// (String) The time when the address pool was created.
 	CreateTime string `pulumi:"createTime"`
-	// The timestamp that indicates when the address pool was created.
+	// (String) The timestamp that indicates when the address pool was created.
 	CreateTimestamp string `pulumi:"createTimestamp"`
-	// The ID of the Address Pool.
+	// (String) The ID of the Address Pool.
 	Id string `pulumi:"id"`
 	// The id of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The load balancing policy of the address pool.
+	// (String) The load balancing policy of the address pool.
 	LbaStrategy string `pulumi:"lbaStrategy"`
-	// The ID of the health check task.
+	// (String) The ID of the health check task.
 	MonitorConfigId string `pulumi:"monitorConfigId"`
-	// Indicates whether health checks are configured.
+	// (String) Indicates whether health checks are configured.
 	MonitorStatus string `pulumi:"monitorStatus"`
-	// The type of the address pool.
+	// (String) The type of the address pool.
 	Type string `pulumi:"type"`
-	// The time when the address pool was updated.
+	// (String) The time when the address pool was updated.
 	UpdateTime string `pulumi:"updateTime"`
-	// The timestamp that indicates when the address pool was updated.
+	// (String) The timestamp that indicates when the address pool was updated.
 	UpdateTimestamp string `pulumi:"updateTimestamp"`
 }
 
@@ -1536,31 +1548,31 @@ type GetAddressPoolsPoolInput interface {
 }
 
 type GetAddressPoolsPoolArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	AddressPoolId pulumi.StringInput `pulumi:"addressPoolId"`
-	// The name of the address pool.
+	// (String) The name of the address pool.
 	AddressPoolName pulumi.StringInput `pulumi:"addressPoolName"`
-	// The address lists of the Address Pool.
+	// (String) The address that you want to add to the address pool.
 	Addresses GetAddressPoolsPoolAddressArrayInput `pulumi:"addresses"`
-	// The time when the address pool was created.
+	// (String) The time when the address pool was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The timestamp that indicates when the address pool was created.
+	// (String) The timestamp that indicates when the address pool was created.
 	CreateTimestamp pulumi.StringInput `pulumi:"createTimestamp"`
-	// The ID of the Address Pool.
+	// (String) The ID of the Address Pool.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The id of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The load balancing policy of the address pool.
+	// (String) The load balancing policy of the address pool.
 	LbaStrategy pulumi.StringInput `pulumi:"lbaStrategy"`
-	// The ID of the health check task.
+	// (String) The ID of the health check task.
 	MonitorConfigId pulumi.StringInput `pulumi:"monitorConfigId"`
-	// Indicates whether health checks are configured.
+	// (String) Indicates whether health checks are configured.
 	MonitorStatus pulumi.StringInput `pulumi:"monitorStatus"`
-	// The type of the address pool.
+	// (String) The type of the address pool.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The time when the address pool was updated.
+	// (String) The time when the address pool was updated.
 	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
-	// The timestamp that indicates when the address pool was updated.
+	// (String) The timestamp that indicates when the address pool was updated.
 	UpdateTimestamp pulumi.StringInput `pulumi:"updateTimestamp"`
 }
 
@@ -1615,32 +1627,32 @@ func (o GetAddressPoolsPoolOutput) ToGetAddressPoolsPoolOutputWithContext(ctx co
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetAddressPoolsPoolOutput) AddressPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.AddressPoolId }).(pulumi.StringOutput)
 }
 
-// The name of the address pool.
+// (String) The name of the address pool.
 func (o GetAddressPoolsPoolOutput) AddressPoolName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.AddressPoolName }).(pulumi.StringOutput)
 }
 
-// The address lists of the Address Pool.
+// (String) The address that you want to add to the address pool.
 func (o GetAddressPoolsPoolOutput) Addresses() GetAddressPoolsPoolAddressArrayOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) []GetAddressPoolsPoolAddress { return v.Addresses }).(GetAddressPoolsPoolAddressArrayOutput)
 }
 
-// The time when the address pool was created.
+// (String) The time when the address pool was created.
 func (o GetAddressPoolsPoolOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The timestamp that indicates when the address pool was created.
+// (String) The timestamp that indicates when the address pool was created.
 func (o GetAddressPoolsPoolOutput) CreateTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.CreateTimestamp }).(pulumi.StringOutput)
 }
 
-// The ID of the Address Pool.
+// (String) The ID of the Address Pool.
 func (o GetAddressPoolsPoolOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1650,32 +1662,32 @@ func (o GetAddressPoolsPoolOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The load balancing policy of the address pool.
+// (String) The load balancing policy of the address pool.
 func (o GetAddressPoolsPoolOutput) LbaStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.LbaStrategy }).(pulumi.StringOutput)
 }
 
-// The ID of the health check task.
+// (String) The ID of the health check task.
 func (o GetAddressPoolsPoolOutput) MonitorConfigId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.MonitorConfigId }).(pulumi.StringOutput)
 }
 
-// Indicates whether health checks are configured.
+// (String) Indicates whether health checks are configured.
 func (o GetAddressPoolsPoolOutput) MonitorStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.MonitorStatus }).(pulumi.StringOutput)
 }
 
-// The type of the address pool.
+// (String) The type of the address pool.
 func (o GetAddressPoolsPoolOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The time when the address pool was updated.
+// (String) The time when the address pool was updated.
 func (o GetAddressPoolsPoolOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.UpdateTime }).(pulumi.StringOutput)
 }
 
-// The timestamp that indicates when the address pool was updated.
+// (String) The timestamp that indicates when the address pool was updated.
 func (o GetAddressPoolsPoolOutput) UpdateTimestamp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPool) string { return v.UpdateTimestamp }).(pulumi.StringOutput)
 }
@@ -1701,15 +1713,15 @@ func (o GetAddressPoolsPoolArrayOutput) Index(i pulumi.IntInput) GetAddressPools
 }
 
 type GetAddressPoolsPoolAddress struct {
-	// The address that you want to add to the address pool.
+	// (String) The address that you want to add to the address pool.
 	Address string `pulumi:"address"`
-	// The source region of the address.
+	// (String) The source region of the address.
 	AttributeInfo string `pulumi:"attributeInfo"`
-	// The weight of the address.
+	// (Int) The weight of the address.
 	LbaWeight int `pulumi:"lbaWeight"`
-	// The type of the address.
+	// (String) The type of the address.
 	Mode string `pulumi:"mode"`
-	// The description of the address.
+	// (String) The description of the address.
 	Remark string `pulumi:"remark"`
 }
 
@@ -1725,15 +1737,15 @@ type GetAddressPoolsPoolAddressInput interface {
 }
 
 type GetAddressPoolsPoolAddressArgs struct {
-	// The address that you want to add to the address pool.
+	// (String) The address that you want to add to the address pool.
 	Address pulumi.StringInput `pulumi:"address"`
-	// The source region of the address.
+	// (String) The source region of the address.
 	AttributeInfo pulumi.StringInput `pulumi:"attributeInfo"`
-	// The weight of the address.
+	// (Int) The weight of the address.
 	LbaWeight pulumi.IntInput `pulumi:"lbaWeight"`
-	// The type of the address.
+	// (String) The type of the address.
 	Mode pulumi.StringInput `pulumi:"mode"`
-	// The description of the address.
+	// (String) The description of the address.
 	Remark pulumi.StringInput `pulumi:"remark"`
 }
 
@@ -1788,27 +1800,27 @@ func (o GetAddressPoolsPoolAddressOutput) ToGetAddressPoolsPoolAddressOutputWith
 	return o
 }
 
-// The address that you want to add to the address pool.
+// (String) The address that you want to add to the address pool.
 func (o GetAddressPoolsPoolAddressOutput) Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPoolAddress) string { return v.Address }).(pulumi.StringOutput)
 }
 
-// The source region of the address.
+// (String) The source region of the address.
 func (o GetAddressPoolsPoolAddressOutput) AttributeInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPoolAddress) string { return v.AttributeInfo }).(pulumi.StringOutput)
 }
 
-// The weight of the address.
+// (Int) The weight of the address.
 func (o GetAddressPoolsPoolAddressOutput) LbaWeight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAddressPoolsPoolAddress) int { return v.LbaWeight }).(pulumi.IntOutput)
 }
 
-// The type of the address.
+// (String) The type of the address.
 func (o GetAddressPoolsPoolAddressOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPoolAddress) string { return v.Mode }).(pulumi.StringOutput)
 }
 
-// The description of the address.
+// (String) The description of the address.
 func (o GetAddressPoolsPoolAddressOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressPoolsPoolAddress) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -1834,13 +1846,13 @@ func (o GetAddressPoolsPoolAddressArrayOutput) Index(i pulumi.IntInput) GetAddre
 }
 
 type GetAlidnsDomainGroupsGroup struct {
-	// Number of domain names in the group.
+	// (Int) Number of domain names in the group.
 	DomainCount int `pulumi:"domainCount"`
-	// Id of the domain group.
+	// (String) Id of the domain group.
 	GroupId string `pulumi:"groupId"`
-	// The name of the domain group.
+	// (String) The name of the domain group.
 	GroupName string `pulumi:"groupName"`
-	// Id of the instance.
+	// (String) Id of the instance.
 	Id string `pulumi:"id"`
 }
 
@@ -1856,13 +1868,13 @@ type GetAlidnsDomainGroupsGroupInput interface {
 }
 
 type GetAlidnsDomainGroupsGroupArgs struct {
-	// Number of domain names in the group.
+	// (Int) Number of domain names in the group.
 	DomainCount pulumi.IntInput `pulumi:"domainCount"`
-	// Id of the domain group.
+	// (String) Id of the domain group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The name of the domain group.
+	// (String) The name of the domain group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// Id of the instance.
+	// (String) Id of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -1917,22 +1929,22 @@ func (o GetAlidnsDomainGroupsGroupOutput) ToGetAlidnsDomainGroupsGroupOutputWith
 	return o
 }
 
-// Number of domain names in the group.
+// (Int) Number of domain names in the group.
 func (o GetAlidnsDomainGroupsGroupOutput) DomainCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlidnsDomainGroupsGroup) int { return v.DomainCount }).(pulumi.IntOutput)
 }
 
-// Id of the domain group.
+// (String) Id of the domain group.
 func (o GetAlidnsDomainGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The name of the domain group.
+// (String) The name of the domain group.
 func (o GetAlidnsDomainGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// Id of the instance.
+// (String) Id of the instance.
 func (o GetAlidnsDomainGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1960,49 +1972,49 @@ func (o GetAlidnsDomainGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAlidn
 type GetAlidnsDomainsDomain struct {
 	// Specifies whether the domain is from Alibaba Cloud or not.
 	AliDomain bool `pulumi:"aliDomain"`
-	// List of available TTLs.
+	// (List) List of available TTLs.
 	AvailableTtls []int `pulumi:"availableTtls"`
-	// DNS list of domain names in the resolution system.
+	// (List) DNS list of domain names in the resolution system.
 	DnsServers []string `pulumi:"dnsServers"`
-	// ID of the domain.
+	// (String) ID of the domain.
 	DomainId string `pulumi:"domainId"`
-	// Name of the domain.
+	// (String) Name of the domain.
 	DomainName string `pulumi:"domainName"`
 	// Domain group ID, if not filled, the default is all groups.
 	GroupId string `pulumi:"groupId"`
-	// Name of group that contains the domain.
+	// (String) Name of group that contains the domain.
 	GroupName string `pulumi:"groupName"`
-	// The Id of resource.
+	// (String) The Id of resource.
 	Id string `pulumi:"id"`
-	// Whether it is in black hole.
+	// (Bool) Whether it is in black hole.
 	InBlackHole bool `pulumi:"inBlackHole"`
-	// Whether it is cleaning.
+	// (Bool) Whether it is cleaning.
 	InClean bool `pulumi:"inClean"`
 	// Cloud analysis product ID.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the DNS request line.
+	// (String) The type of the DNS request line.
 	LineType string `pulumi:"lineType"`
-	// Minimum TTL.
+	// (Int) Minimum TTL.
 	MinTtl int `pulumi:"minTtl"`
-	// Punycode of the Chinese domain.
+	// (String) Punycode of the Chinese domain.
 	PunyCode string `pulumi:"punyCode"`
-	// Tree-like analytical line list.
+	// (String) Tree-like analytical line list.
 	RecordLineTreeJson string `pulumi:"recordLineTreeJson"`
 	// Parse the line data list.
 	RecordLines []GetAlidnsDomainsDomainRecordLine `pulumi:"recordLines"`
-	// Whether it is a regional route.
+	// (Bool) Whether it is a regional route.
 	RegionLines bool `pulumi:"regionLines"`
-	// The Id of resource group which the dns belongs.
+	// (String) The Id of resource group which the dns belongs.
 	Remark string `pulumi:"remark"`
 	// The Id of resource group which the dns belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Whether to allow auxiliary dns.
+	// (Bool) Whether to allow auxiliary dns.
 	SlaveDns bool `pulumi:"slaveDns"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// Cloud analysis version code.
 	VersionCode string `pulumi:"versionCode"`
-	// Cloud analysis version name of the domain.
+	// (String) Cloud analysis version name of the domain.
 	VersionName string `pulumi:"versionName"`
 }
 
@@ -2020,49 +2032,49 @@ type GetAlidnsDomainsDomainInput interface {
 type GetAlidnsDomainsDomainArgs struct {
 	// Specifies whether the domain is from Alibaba Cloud or not.
 	AliDomain pulumi.BoolInput `pulumi:"aliDomain"`
-	// List of available TTLs.
+	// (List) List of available TTLs.
 	AvailableTtls pulumi.IntArrayInput `pulumi:"availableTtls"`
-	// DNS list of domain names in the resolution system.
+	// (List) DNS list of domain names in the resolution system.
 	DnsServers pulumi.StringArrayInput `pulumi:"dnsServers"`
-	// ID of the domain.
+	// (String) ID of the domain.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// Name of the domain.
+	// (String) Name of the domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
 	// Domain group ID, if not filled, the default is all groups.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// Name of group that contains the domain.
+	// (String) Name of group that contains the domain.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The Id of resource.
+	// (String) The Id of resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether it is in black hole.
+	// (Bool) Whether it is in black hole.
 	InBlackHole pulumi.BoolInput `pulumi:"inBlackHole"`
-	// Whether it is cleaning.
+	// (Bool) Whether it is cleaning.
 	InClean pulumi.BoolInput `pulumi:"inClean"`
 	// Cloud analysis product ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The type of the DNS request line.
+	// (String) The type of the DNS request line.
 	LineType pulumi.StringInput `pulumi:"lineType"`
-	// Minimum TTL.
+	// (Int) Minimum TTL.
 	MinTtl pulumi.IntInput `pulumi:"minTtl"`
-	// Punycode of the Chinese domain.
+	// (String) Punycode of the Chinese domain.
 	PunyCode pulumi.StringInput `pulumi:"punyCode"`
-	// Tree-like analytical line list.
+	// (String) Tree-like analytical line list.
 	RecordLineTreeJson pulumi.StringInput `pulumi:"recordLineTreeJson"`
 	// Parse the line data list.
 	RecordLines GetAlidnsDomainsDomainRecordLineArrayInput `pulumi:"recordLines"`
-	// Whether it is a regional route.
+	// (Bool) Whether it is a regional route.
 	RegionLines pulumi.BoolInput `pulumi:"regionLines"`
-	// The Id of resource group which the dns belongs.
+	// (String) The Id of resource group which the dns belongs.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// The Id of resource group which the dns belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Whether to allow auxiliary dns.
+	// (Bool) Whether to allow auxiliary dns.
 	SlaveDns pulumi.BoolInput `pulumi:"slaveDns"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// Cloud analysis version code.
 	VersionCode pulumi.StringInput `pulumi:"versionCode"`
-	// Cloud analysis version name of the domain.
+	// (String) Cloud analysis version name of the domain.
 	VersionName pulumi.StringInput `pulumi:"versionName"`
 }
 
@@ -2122,22 +2134,22 @@ func (o GetAlidnsDomainsDomainOutput) AliDomain() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) bool { return v.AliDomain }).(pulumi.BoolOutput)
 }
 
-// List of available TTLs.
+// (List) List of available TTLs.
 func (o GetAlidnsDomainsDomainOutput) AvailableTtls() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) []int { return v.AvailableTtls }).(pulumi.IntArrayOutput)
 }
 
-// DNS list of domain names in the resolution system.
+// (List) DNS list of domain names in the resolution system.
 func (o GetAlidnsDomainsDomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) []string { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
 
-// ID of the domain.
+// (String) ID of the domain.
 func (o GetAlidnsDomainsDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// Name of the domain.
+// (String) Name of the domain.
 func (o GetAlidnsDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
@@ -2147,22 +2159,22 @@ func (o GetAlidnsDomainsDomainOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// Name of group that contains the domain.
+// (String) Name of group that contains the domain.
 func (o GetAlidnsDomainsDomainOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The Id of resource.
+// (String) The Id of resource.
 func (o GetAlidnsDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether it is in black hole.
+// (Bool) Whether it is in black hole.
 func (o GetAlidnsDomainsDomainOutput) InBlackHole() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) bool { return v.InBlackHole }).(pulumi.BoolOutput)
 }
 
-// Whether it is cleaning.
+// (Bool) Whether it is cleaning.
 func (o GetAlidnsDomainsDomainOutput) InClean() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) bool { return v.InClean }).(pulumi.BoolOutput)
 }
@@ -2172,22 +2184,22 @@ func (o GetAlidnsDomainsDomainOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the DNS request line.
+// (String) The type of the DNS request line.
 func (o GetAlidnsDomainsDomainOutput) LineType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.LineType }).(pulumi.StringOutput)
 }
 
-// Minimum TTL.
+// (Int) Minimum TTL.
 func (o GetAlidnsDomainsDomainOutput) MinTtl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) int { return v.MinTtl }).(pulumi.IntOutput)
 }
 
-// Punycode of the Chinese domain.
+// (String) Punycode of the Chinese domain.
 func (o GetAlidnsDomainsDomainOutput) PunyCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.PunyCode }).(pulumi.StringOutput)
 }
 
-// Tree-like analytical line list.
+// (String) Tree-like analytical line list.
 func (o GetAlidnsDomainsDomainOutput) RecordLineTreeJson() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.RecordLineTreeJson }).(pulumi.StringOutput)
 }
@@ -2197,12 +2209,12 @@ func (o GetAlidnsDomainsDomainOutput) RecordLines() GetAlidnsDomainsDomainRecord
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) []GetAlidnsDomainsDomainRecordLine { return v.RecordLines }).(GetAlidnsDomainsDomainRecordLineArrayOutput)
 }
 
-// Whether it is a regional route.
+// (Bool) Whether it is a regional route.
 func (o GetAlidnsDomainsDomainOutput) RegionLines() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) bool { return v.RegionLines }).(pulumi.BoolOutput)
 }
 
-// The Id of resource group which the dns belongs.
+// (String) The Id of resource group which the dns belongs.
 func (o GetAlidnsDomainsDomainOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -2212,7 +2224,7 @@ func (o GetAlidnsDomainsDomainOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Whether to allow auxiliary dns.
+// (Bool) Whether to allow auxiliary dns.
 func (o GetAlidnsDomainsDomainOutput) SlaveDns() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) bool { return v.SlaveDns }).(pulumi.BoolOutput)
 }
@@ -2227,7 +2239,7 @@ func (o GetAlidnsDomainsDomainOutput) VersionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.VersionCode }).(pulumi.StringOutput)
 }
 
-// Cloud analysis version name of the domain.
+// (String) Cloud analysis version name of the domain.
 func (o GetAlidnsDomainsDomainOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomain) string { return v.VersionName }).(pulumi.StringOutput)
 }
@@ -2253,13 +2265,13 @@ func (o GetAlidnsDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetAlidnsDom
 }
 
 type GetAlidnsDomainsDomainRecordLine struct {
-	// The code of the parent line, or empty if there is none.
+	// (String) The code of the parent line, or empty if there is none.
 	FatherCode string `pulumi:"fatherCode"`
-	// Sub-line Code.
+	// (String) Sub-line Code.
 	LineCode string `pulumi:"lineCode"`
-	// Parent line display name.
+	// (String) Parent line display name.
 	LineDisplayName string `pulumi:"lineDisplayName"`
-	// Sub-line display name.
+	// (String) Sub-line display name.
 	LineName string `pulumi:"lineName"`
 }
 
@@ -2275,13 +2287,13 @@ type GetAlidnsDomainsDomainRecordLineInput interface {
 }
 
 type GetAlidnsDomainsDomainRecordLineArgs struct {
-	// The code of the parent line, or empty if there is none.
+	// (String) The code of the parent line, or empty if there is none.
 	FatherCode pulumi.StringInput `pulumi:"fatherCode"`
-	// Sub-line Code.
+	// (String) Sub-line Code.
 	LineCode pulumi.StringInput `pulumi:"lineCode"`
-	// Parent line display name.
+	// (String) Parent line display name.
 	LineDisplayName pulumi.StringInput `pulumi:"lineDisplayName"`
-	// Sub-line display name.
+	// (String) Sub-line display name.
 	LineName pulumi.StringInput `pulumi:"lineName"`
 }
 
@@ -2336,22 +2348,22 @@ func (o GetAlidnsDomainsDomainRecordLineOutput) ToGetAlidnsDomainsDomainRecordLi
 	return o
 }
 
-// The code of the parent line, or empty if there is none.
+// (String) The code of the parent line, or empty if there is none.
 func (o GetAlidnsDomainsDomainRecordLineOutput) FatherCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomainRecordLine) string { return v.FatherCode }).(pulumi.StringOutput)
 }
 
-// Sub-line Code.
+// (String) Sub-line Code.
 func (o GetAlidnsDomainsDomainRecordLineOutput) LineCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomainRecordLine) string { return v.LineCode }).(pulumi.StringOutput)
 }
 
-// Parent line display name.
+// (String) Parent line display name.
 func (o GetAlidnsDomainsDomainRecordLineOutput) LineDisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomainRecordLine) string { return v.LineDisplayName }).(pulumi.StringOutput)
 }
 
-// Sub-line display name.
+// (String) Sub-line display name.
 func (o GetAlidnsDomainsDomainRecordLineOutput) LineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsDomainsDomainRecordLine) string { return v.LineName }).(pulumi.StringOutput)
 }
@@ -2377,21 +2389,21 @@ func (o GetAlidnsDomainsDomainRecordLineArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetAlidnsInstancesInstance struct {
-	// DNS security level.
+	// (String) DNS security level.
 	DnsSecurity string `pulumi:"dnsSecurity"`
-	// (Available in 1.124.1+) The domain name.
+	// (String, Available in 1.124.1+) The domain name.
 	Domain string `pulumi:"domain"`
-	// Number of domain names bound.
+	// (String) Number of domain names bound.
 	DomainNumbers string `pulumi:"domainNumbers"`
-	// Id of the instance.
+	// (String) Id of the instance.
 	Id string `pulumi:"id"`
-	// Id of the instance resource.
+	// (String) Id of the instance resource.
 	InstanceId string `pulumi:"instanceId"`
-	// (Available in 1.124.1+) The payment type of alidns instance.
+	// (String, Available in 1.124.1+) The payment type of alidns instance.
 	PaymentType string `pulumi:"paymentType"`
-	// Paid package version.
+	// (String) Paid package version.
 	VersionCode string `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName string `pulumi:"versionName"`
 }
 
@@ -2407,21 +2419,21 @@ type GetAlidnsInstancesInstanceInput interface {
 }
 
 type GetAlidnsInstancesInstanceArgs struct {
-	// DNS security level.
+	// (String) DNS security level.
 	DnsSecurity pulumi.StringInput `pulumi:"dnsSecurity"`
-	// (Available in 1.124.1+) The domain name.
+	// (String, Available in 1.124.1+) The domain name.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// Number of domain names bound.
+	// (String) Number of domain names bound.
 	DomainNumbers pulumi.StringInput `pulumi:"domainNumbers"`
-	// Id of the instance.
+	// (String) Id of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Id of the instance resource.
+	// (String) Id of the instance resource.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// (Available in 1.124.1+) The payment type of alidns instance.
+	// (String, Available in 1.124.1+) The payment type of alidns instance.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Paid package version.
+	// (String) Paid package version.
 	VersionCode pulumi.StringInput `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName pulumi.StringInput `pulumi:"versionName"`
 }
 
@@ -2476,42 +2488,42 @@ func (o GetAlidnsInstancesInstanceOutput) ToGetAlidnsInstancesInstanceOutputWith
 	return o
 }
 
-// DNS security level.
+// (String) DNS security level.
 func (o GetAlidnsInstancesInstanceOutput) DnsSecurity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.DnsSecurity }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The domain name.
+// (String, Available in 1.124.1+) The domain name.
 func (o GetAlidnsInstancesInstanceOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Number of domain names bound.
+// (String) Number of domain names bound.
 func (o GetAlidnsInstancesInstanceOutput) DomainNumbers() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.DomainNumbers }).(pulumi.StringOutput)
 }
 
-// Id of the instance.
+// (String) Id of the instance.
 func (o GetAlidnsInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Id of the instance resource.
+// (String) Id of the instance resource.
 func (o GetAlidnsInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// (Available in 1.124.1+) The payment type of alidns instance.
+// (String, Available in 1.124.1+) The payment type of alidns instance.
 func (o GetAlidnsInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Paid package version.
+// (String) Paid package version.
 func (o GetAlidnsInstancesInstanceOutput) VersionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.VersionCode }).(pulumi.StringOutput)
 }
 
-// Paid package version name.
+// (String) Paid package version name.
 func (o GetAlidnsInstancesInstanceOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsInstancesInstance) string { return v.VersionName }).(pulumi.StringOutput)
 }
@@ -2539,27 +2551,27 @@ func (o GetAlidnsInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetAlidn
 type GetAlidnsRecordsRecord struct {
 	// The domain name associated to the records.
 	DomainName string `pulumi:"domainName"`
-	// ID of the resource.
+	// (String) ID of the resource.
 	Id string `pulumi:"id"`
-	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
 	Line string `pulumi:"line"`
-	// Indicates whether the record is locked.
+	// (Bool) Indicates whether the record is locked.
 	Locked bool `pulumi:"locked"`
-	// Priority of the `MX` record.
+	// (Int) Priority of the `MX` record.
 	Priority int `pulumi:"priority"`
-	// ID of the record.
+	// (String) ID of the record.
 	RecordId string `pulumi:"recordId"`
-	// The remark of the domain record.  **NOTE:** Available in 1.144.0+.
+	// (String) The remark of the domain record.
 	Remark string `pulumi:"remark"`
-	// Host record of the domain.
+	// (String) Host record of the domain.
 	Rr string `pulumi:"rr"`
-	// Record status. Valid values: `ENABLE` and `DISABLE`.
+	// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
 	Status string `pulumi:"status"`
-	// TTL of the record.
+	// (Int) TTL of the record.
 	Ttl int `pulumi:"ttl"`
-	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type string `pulumi:"type"`
-	// Host record value of the domain.
+	// (String) Host record value of the domain.
 	Value string `pulumi:"value"`
 }
 
@@ -2577,27 +2589,27 @@ type GetAlidnsRecordsRecordInput interface {
 type GetAlidnsRecordsRecordArgs struct {
 	// The domain name associated to the records.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// ID of the resource.
+	// (String) ID of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+	// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
 	Line pulumi.StringInput `pulumi:"line"`
-	// Indicates whether the record is locked.
+	// (Bool) Indicates whether the record is locked.
 	Locked pulumi.BoolInput `pulumi:"locked"`
-	// Priority of the `MX` record.
+	// (Int) Priority of the `MX` record.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// ID of the record.
+	// (String) ID of the record.
 	RecordId pulumi.StringInput `pulumi:"recordId"`
-	// The remark of the domain record.  **NOTE:** Available in 1.144.0+.
+	// (String) The remark of the domain record.
 	Remark pulumi.StringInput `pulumi:"remark"`
-	// Host record of the domain.
+	// (String) Host record of the domain.
 	Rr pulumi.StringInput `pulumi:"rr"`
-	// Record status. Valid values: `ENABLE` and `DISABLE`.
+	// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// TTL of the record.
+	// (Int) TTL of the record.
 	Ttl pulumi.IntInput `pulumi:"ttl"`
-	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// Host record value of the domain.
+	// (String) Host record value of the domain.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2657,57 +2669,57 @@ func (o GetAlidnsRecordsRecordOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// ID of the resource.
+// (String) ID of the resource.
 func (o GetAlidnsRecordsRecordOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `default`.
 func (o GetAlidnsRecordsRecordOutput) Line() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.Line }).(pulumi.StringOutput)
 }
 
-// Indicates whether the record is locked.
+// (Bool) Indicates whether the record is locked.
 func (o GetAlidnsRecordsRecordOutput) Locked() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) bool { return v.Locked }).(pulumi.BoolOutput)
 }
 
-// Priority of the `MX` record.
+// (Int) Priority of the `MX` record.
 func (o GetAlidnsRecordsRecordOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// ID of the record.
+// (String) ID of the record.
 func (o GetAlidnsRecordsRecordOutput) RecordId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.RecordId }).(pulumi.StringOutput)
 }
 
-// The remark of the domain record.  **NOTE:** Available in 1.144.0+.
+// (String) The remark of the domain record.
 func (o GetAlidnsRecordsRecordOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.Remark }).(pulumi.StringOutput)
 }
 
-// Host record of the domain.
+// (String) Host record of the domain.
 func (o GetAlidnsRecordsRecordOutput) Rr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.Rr }).(pulumi.StringOutput)
 }
 
-// Record status. Valid values: `ENABLE` and `DISABLE`.
+// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
 func (o GetAlidnsRecordsRecordOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// TTL of the record.
+// (Int) TTL of the record.
 func (o GetAlidnsRecordsRecordOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) int { return v.Ttl }).(pulumi.IntOutput)
 }
 
-// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 func (o GetAlidnsRecordsRecordOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Host record value of the domain.
+// (String) Host record value of the domain.
 func (o GetAlidnsRecordsRecordOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlidnsRecordsRecord) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -2733,15 +2745,15 @@ func (o GetAlidnsRecordsRecordArrayOutput) Index(i pulumi.IntInput) GetAlidnsRec
 }
 
 type GetCustomLinesLine struct {
-	// The Custom line Code.
+	// (String) The Custom line Code.
 	Code string `pulumi:"code"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	CustomLineId string `pulumi:"customLineId"`
-	// Line name.
+	// (String) Line name.
 	CustomLineName string `pulumi:"customLineName"`
 	// The Domain name.
 	DomainName string `pulumi:"domainName"`
-	// The ID of the Custom Line.
+	// (String) The ID of the Custom Line.
 	Id string `pulumi:"id"`
 	// The IP segment list.
 	IpSegmentLists []GetCustomLinesLineIpSegmentList `pulumi:"ipSegmentLists"`
@@ -2759,15 +2771,15 @@ type GetCustomLinesLineInput interface {
 }
 
 type GetCustomLinesLineArgs struct {
-	// The Custom line Code.
+	// (String) The Custom line Code.
 	Code pulumi.StringInput `pulumi:"code"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	CustomLineId pulumi.StringInput `pulumi:"customLineId"`
-	// Line name.
+	// (String) Line name.
 	CustomLineName pulumi.StringInput `pulumi:"customLineName"`
 	// The Domain name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The ID of the Custom Line.
+	// (String) The ID of the Custom Line.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The IP segment list.
 	IpSegmentLists GetCustomLinesLineIpSegmentListArrayInput `pulumi:"ipSegmentLists"`
@@ -2824,17 +2836,17 @@ func (o GetCustomLinesLineOutput) ToGetCustomLinesLineOutputWithContext(ctx cont
 	return o
 }
 
-// The Custom line Code.
+// (String) The Custom line Code.
 func (o GetCustomLinesLineOutput) Code() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesLine) string { return v.Code }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetCustomLinesLineOutput) CustomLineId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesLine) string { return v.CustomLineId }).(pulumi.StringOutput)
 }
 
-// Line name.
+// (String) Line name.
 func (o GetCustomLinesLineOutput) CustomLineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesLine) string { return v.CustomLineName }).(pulumi.StringOutput)
 }
@@ -2844,7 +2856,7 @@ func (o GetCustomLinesLineOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesLine) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Line.
+// (String) The ID of the Custom Line.
 func (o GetCustomLinesLineOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesLine) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2875,9 +2887,9 @@ func (o GetCustomLinesLineArrayOutput) Index(i pulumi.IntInput) GetCustomLinesLi
 }
 
 type GetCustomLinesLineIpSegmentList struct {
-	// The end IP address of the CIDR block.
+	// (String) The end IP address of the CIDR block.
 	EndIp string `pulumi:"endIp"`
-	// The start IP address of the CIDR block.
+	// (String) The start IP address of the CIDR block.
 	StartIp string `pulumi:"startIp"`
 }
 
@@ -2893,9 +2905,9 @@ type GetCustomLinesLineIpSegmentListInput interface {
 }
 
 type GetCustomLinesLineIpSegmentListArgs struct {
-	// The end IP address of the CIDR block.
+	// (String) The end IP address of the CIDR block.
 	EndIp pulumi.StringInput `pulumi:"endIp"`
-	// The start IP address of the CIDR block.
+	// (String) The start IP address of the CIDR block.
 	StartIp pulumi.StringInput `pulumi:"startIp"`
 }
 
@@ -2950,12 +2962,12 @@ func (o GetCustomLinesLineIpSegmentListOutput) ToGetCustomLinesLineIpSegmentList
 	return o
 }
 
-// The end IP address of the CIDR block.
+// (String) The end IP address of the CIDR block.
 func (o GetCustomLinesLineIpSegmentListOutput) EndIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesLineIpSegmentList) string { return v.EndIp }).(pulumi.StringOutput)
 }
 
-// The start IP address of the CIDR block.
+// (String) The start IP address of the CIDR block.
 func (o GetCustomLinesLineIpSegmentListOutput) StartIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomLinesLineIpSegmentList) string { return v.StartIp }).(pulumi.StringOutput)
 }
@@ -2981,7 +2993,9 @@ func (o GetCustomLinesLineIpSegmentListArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetDomainGroupsGroup struct {
-	GroupId   string `pulumi:"groupId"`
+	// (String) The ID of the group.
+	GroupId string `pulumi:"groupId"`
+	// (String) The name of the group.
 	GroupName string `pulumi:"groupName"`
 }
 
@@ -2997,7 +3011,9 @@ type GetDomainGroupsGroupInput interface {
 }
 
 type GetDomainGroupsGroupArgs struct {
-	GroupId   pulumi.StringInput `pulumi:"groupId"`
+	// (String) The ID of the group.
+	GroupId pulumi.StringInput `pulumi:"groupId"`
+	// (String) The name of the group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
 }
 
@@ -3052,10 +3068,12 @@ func (o GetDomainGroupsGroupOutput) ToGetDomainGroupsGroupOutputWithContext(ctx 
 	return o
 }
 
+// (String) The ID of the group.
 func (o GetDomainGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
+// (String) The name of the group.
 func (o GetDomainGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
@@ -3081,16 +3099,26 @@ func (o GetDomainGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetDomainGroup
 }
 
 type GetDomainRecordsRecord struct {
-	DomainName string  `pulumi:"domainName"`
-	HostRecord string  `pulumi:"hostRecord"`
-	Line       string  `pulumi:"line"`
-	Locked     bool    `pulumi:"locked"`
-	Priority   int     `pulumi:"priority"`
-	RecordId   string  `pulumi:"recordId"`
-	Status     string  `pulumi:"status"`
-	Ttl        float64 `pulumi:"ttl"`
-	Type       string  `pulumi:"type"`
-	Value      string  `pulumi:"value"`
+	// The domain name associated with the records.
+	DomainName string `pulumi:"domainName"`
+	// (String) The host record.
+	HostRecord string `pulumi:"hostRecord"`
+	// The ISP line of the record.
+	Line string `pulumi:"line"`
+	// (Bool) Whether the record is locked.
+	Locked bool `pulumi:"locked"`
+	// (Int) The priority of the MX record.
+	Priority int `pulumi:"priority"`
+	// (String) The ID of the record.
+	RecordId string `pulumi:"recordId"`
+	// The status of the record. Valid values: `enable` and `disable`.
+	Status string `pulumi:"status"`
+	// (Float) The TTL of the record.
+	Ttl float64 `pulumi:"ttl"`
+	// The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+	Type string `pulumi:"type"`
+	// (String) The value of the record.
+	Value string `pulumi:"value"`
 }
 
 // GetDomainRecordsRecordInput is an input type that accepts GetDomainRecordsRecordArgs and GetDomainRecordsRecordOutput values.
@@ -3105,16 +3133,26 @@ type GetDomainRecordsRecordInput interface {
 }
 
 type GetDomainRecordsRecordArgs struct {
-	DomainName pulumi.StringInput  `pulumi:"domainName"`
-	HostRecord pulumi.StringInput  `pulumi:"hostRecord"`
-	Line       pulumi.StringInput  `pulumi:"line"`
-	Locked     pulumi.BoolInput    `pulumi:"locked"`
-	Priority   pulumi.IntInput     `pulumi:"priority"`
-	RecordId   pulumi.StringInput  `pulumi:"recordId"`
-	Status     pulumi.StringInput  `pulumi:"status"`
-	Ttl        pulumi.Float64Input `pulumi:"ttl"`
-	Type       pulumi.StringInput  `pulumi:"type"`
-	Value      pulumi.StringInput  `pulumi:"value"`
+	// The domain name associated with the records.
+	DomainName pulumi.StringInput `pulumi:"domainName"`
+	// (String) The host record.
+	HostRecord pulumi.StringInput `pulumi:"hostRecord"`
+	// The ISP line of the record.
+	Line pulumi.StringInput `pulumi:"line"`
+	// (Bool) Whether the record is locked.
+	Locked pulumi.BoolInput `pulumi:"locked"`
+	// (Int) The priority of the MX record.
+	Priority pulumi.IntInput `pulumi:"priority"`
+	// (String) The ID of the record.
+	RecordId pulumi.StringInput `pulumi:"recordId"`
+	// The status of the record. Valid values: `enable` and `disable`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (Float) The TTL of the record.
+	Ttl pulumi.Float64Input `pulumi:"ttl"`
+	// The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
+	Type pulumi.StringInput `pulumi:"type"`
+	// (String) The value of the record.
+	Value pulumi.StringInput `pulumi:"value"`
 }
 
 func (GetDomainRecordsRecordArgs) ElementType() reflect.Type {
@@ -3168,42 +3206,52 @@ func (o GetDomainRecordsRecordOutput) ToGetDomainRecordsRecordOutputWithContext(
 	return o
 }
 
+// The domain name associated with the records.
 func (o GetDomainRecordsRecordOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
+// (String) The host record.
 func (o GetDomainRecordsRecordOutput) HostRecord() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) string { return v.HostRecord }).(pulumi.StringOutput)
 }
 
+// The ISP line of the record.
 func (o GetDomainRecordsRecordOutput) Line() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) string { return v.Line }).(pulumi.StringOutput)
 }
 
+// (Bool) Whether the record is locked.
 func (o GetDomainRecordsRecordOutput) Locked() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) bool { return v.Locked }).(pulumi.BoolOutput)
 }
 
+// (Int) The priority of the MX record.
 func (o GetDomainRecordsRecordOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) int { return v.Priority }).(pulumi.IntOutput)
 }
 
+// (String) The ID of the record.
 func (o GetDomainRecordsRecordOutput) RecordId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) string { return v.RecordId }).(pulumi.StringOutput)
 }
 
+// The status of the record. Valid values: `enable` and `disable`.
 func (o GetDomainRecordsRecordOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) string { return v.Status }).(pulumi.StringOutput)
 }
 
+// (Float) The TTL of the record.
 func (o GetDomainRecordsRecordOutput) Ttl() pulumi.Float64Output {
 	return o.ApplyT(func(v GetDomainRecordsRecord) float64 { return v.Ttl }).(pulumi.Float64Output)
 }
 
+// The type of the domain record. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL` and `FORWORD_URL`.
 func (o GetDomainRecordsRecordOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) string { return v.Type }).(pulumi.StringOutput)
 }
 
+// (String) The value of the record.
 func (o GetDomainRecordsRecordOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainRecordsRecord) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -3230,46 +3278,50 @@ func (o GetDomainRecordsRecordArrayOutput) Index(i pulumi.IntInput) GetDomainRec
 
 type GetDomainsDomain struct {
 	// Specifies whether the domain is from Alibaba Cloud or not.
-	AliDomain     bool  `pulumi:"aliDomain"`
+	AliDomain bool `pulumi:"aliDomain"`
+	// (List) The list of available TTLs.
 	AvailableTtls []int `pulumi:"availableTtls"`
-	// DNS list of domain names in the resolution system.
+	// (List) DNS list of domain names in the resolution system.
 	DnsServers []string `pulumi:"dnsServers"`
-	// ID of the domain.
+	// (String) ID of the domain.
 	DomainId string `pulumi:"domainId"`
-	// Name of the domain.
+	// (String) Name of the domain.
 	DomainName string `pulumi:"domainName"`
 	// Domain group ID, if not filled, the default is all groups.
 	GroupId string `pulumi:"groupId"`
-	// Name of group that contains the domain.
+	// (String) Name of group that contains the domain.
 	GroupName string `pulumi:"groupName"`
-	// The Id of resource.
+	// (String) The Id of resource.
 	Id string `pulumi:"id"`
-	// Whether it is in black hole.
+	// (Bool) Whether it is in black hole.
 	InBlackHole bool `pulumi:"inBlackHole"`
-	// Whether it is cleaning.
+	// (Bool) Whether it is cleaning.
 	InClean bool `pulumi:"inClean"`
 	// Cloud analysis product ID.
 	InstanceId string `pulumi:"instanceId"`
-	LineType   string `pulumi:"lineType"`
-	// Minimum TTL.
+	// (String) The type of the DNS line.
+	LineType string `pulumi:"lineType"`
+	// (Int) Minimum TTL.
 	MinTtl int `pulumi:"minTtl"`
-	// Punycode of the Chinese domain.
+	// (String) Punycode of the Chinese domain.
 	PunyCode string `pulumi:"punyCode"`
-	// Tree-like analytical line list.
-	RecordLineTreeJson string                       `pulumi:"recordLineTreeJson"`
-	RecordLines        []GetDomainsDomainRecordLine `pulumi:"recordLines"`
-	// Whether it is a regional route.
+	// (String) Tree-like analytical line list.
+	RecordLineTreeJson string `pulumi:"recordLineTreeJson"`
+	// The list of record lines.
+	RecordLines []GetDomainsDomainRecordLine `pulumi:"recordLines"`
+	// (Bool) Whether it is a regional route.
 	RegionLines bool `pulumi:"regionLines"`
-	// The Id of resource group which the dns belongs.
+	// (String) The Id of resource group which the dns belongs.
 	Remark string `pulumi:"remark"`
 	// The Id of resource group which the dns belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Whether to allow auxiliary dns.
+	// (Bool) Whether to allow auxiliary dns.
 	SlaveDns bool `pulumi:"slaveDns"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// Cloud analysis version code.
 	VersionCode string `pulumi:"versionCode"`
+	// (String) The version name of the domain.
 	VersionName string `pulumi:"versionName"`
 }
 
@@ -3286,46 +3338,50 @@ type GetDomainsDomainInput interface {
 
 type GetDomainsDomainArgs struct {
 	// Specifies whether the domain is from Alibaba Cloud or not.
-	AliDomain     pulumi.BoolInput     `pulumi:"aliDomain"`
+	AliDomain pulumi.BoolInput `pulumi:"aliDomain"`
+	// (List) The list of available TTLs.
 	AvailableTtls pulumi.IntArrayInput `pulumi:"availableTtls"`
-	// DNS list of domain names in the resolution system.
+	// (List) DNS list of domain names in the resolution system.
 	DnsServers pulumi.StringArrayInput `pulumi:"dnsServers"`
-	// ID of the domain.
+	// (String) ID of the domain.
 	DomainId pulumi.StringInput `pulumi:"domainId"`
-	// Name of the domain.
+	// (String) Name of the domain.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
 	// Domain group ID, if not filled, the default is all groups.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// Name of group that contains the domain.
+	// (String) Name of group that contains the domain.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The Id of resource.
+	// (String) The Id of resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether it is in black hole.
+	// (Bool) Whether it is in black hole.
 	InBlackHole pulumi.BoolInput `pulumi:"inBlackHole"`
-	// Whether it is cleaning.
+	// (Bool) Whether it is cleaning.
 	InClean pulumi.BoolInput `pulumi:"inClean"`
 	// Cloud analysis product ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	LineType   pulumi.StringInput `pulumi:"lineType"`
-	// Minimum TTL.
+	// (String) The type of the DNS line.
+	LineType pulumi.StringInput `pulumi:"lineType"`
+	// (Int) Minimum TTL.
 	MinTtl pulumi.IntInput `pulumi:"minTtl"`
-	// Punycode of the Chinese domain.
+	// (String) Punycode of the Chinese domain.
 	PunyCode pulumi.StringInput `pulumi:"punyCode"`
-	// Tree-like analytical line list.
-	RecordLineTreeJson pulumi.StringInput                   `pulumi:"recordLineTreeJson"`
-	RecordLines        GetDomainsDomainRecordLineArrayInput `pulumi:"recordLines"`
-	// Whether it is a regional route.
+	// (String) Tree-like analytical line list.
+	RecordLineTreeJson pulumi.StringInput `pulumi:"recordLineTreeJson"`
+	// The list of record lines.
+	RecordLines GetDomainsDomainRecordLineArrayInput `pulumi:"recordLines"`
+	// (Bool) Whether it is a regional route.
 	RegionLines pulumi.BoolInput `pulumi:"regionLines"`
-	// The Id of resource group which the dns belongs.
+	// (String) The Id of resource group which the dns belongs.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// The Id of resource group which the dns belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Whether to allow auxiliary dns.
+	// (Bool) Whether to allow auxiliary dns.
 	SlaveDns pulumi.BoolInput `pulumi:"slaveDns"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// Cloud analysis version code.
 	VersionCode pulumi.StringInput `pulumi:"versionCode"`
+	// (String) The version name of the domain.
 	VersionName pulumi.StringInput `pulumi:"versionName"`
 }
 
@@ -3385,21 +3441,22 @@ func (o GetDomainsDomainOutput) AliDomain() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomain) bool { return v.AliDomain }).(pulumi.BoolOutput)
 }
 
+// (List) The list of available TTLs.
 func (o GetDomainsDomainOutput) AvailableTtls() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []int { return v.AvailableTtls }).(pulumi.IntArrayOutput)
 }
 
-// DNS list of domain names in the resolution system.
+// (List) DNS list of domain names in the resolution system.
 func (o GetDomainsDomainOutput) DnsServers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []string { return v.DnsServers }).(pulumi.StringArrayOutput)
 }
 
-// ID of the domain.
+// (String) ID of the domain.
 func (o GetDomainsDomainOutput) DomainId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainId }).(pulumi.StringOutput)
 }
 
-// Name of the domain.
+// (String) Name of the domain.
 func (o GetDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
@@ -3409,22 +3466,22 @@ func (o GetDomainsDomainOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// Name of group that contains the domain.
+// (String) Name of group that contains the domain.
 func (o GetDomainsDomainOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The Id of resource.
+// (String) The Id of resource.
 func (o GetDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether it is in black hole.
+// (Bool) Whether it is in black hole.
 func (o GetDomainsDomainOutput) InBlackHole() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomain) bool { return v.InBlackHole }).(pulumi.BoolOutput)
 }
 
-// Whether it is cleaning.
+// (Bool) Whether it is cleaning.
 func (o GetDomainsDomainOutput) InClean() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomain) bool { return v.InClean }).(pulumi.BoolOutput)
 }
@@ -3434,35 +3491,37 @@ func (o GetDomainsDomainOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (String) The type of the DNS line.
 func (o GetDomainsDomainOutput) LineType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.LineType }).(pulumi.StringOutput)
 }
 
-// Minimum TTL.
+// (Int) Minimum TTL.
 func (o GetDomainsDomainOutput) MinTtl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDomainsDomain) int { return v.MinTtl }).(pulumi.IntOutput)
 }
 
-// Punycode of the Chinese domain.
+// (String) Punycode of the Chinese domain.
 func (o GetDomainsDomainOutput) PunyCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.PunyCode }).(pulumi.StringOutput)
 }
 
-// Tree-like analytical line list.
+// (String) Tree-like analytical line list.
 func (o GetDomainsDomainOutput) RecordLineTreeJson() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.RecordLineTreeJson }).(pulumi.StringOutput)
 }
 
+// The list of record lines.
 func (o GetDomainsDomainOutput) RecordLines() GetDomainsDomainRecordLineArrayOutput {
 	return o.ApplyT(func(v GetDomainsDomain) []GetDomainsDomainRecordLine { return v.RecordLines }).(GetDomainsDomainRecordLineArrayOutput)
 }
 
-// Whether it is a regional route.
+// (Bool) Whether it is a regional route.
 func (o GetDomainsDomainOutput) RegionLines() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomain) bool { return v.RegionLines }).(pulumi.BoolOutput)
 }
 
-// The Id of resource group which the dns belongs.
+// (String) The Id of resource group which the dns belongs.
 func (o GetDomainsDomainOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -3472,7 +3531,7 @@ func (o GetDomainsDomainOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Whether to allow auxiliary dns.
+// (Bool) Whether to allow auxiliary dns.
 func (o GetDomainsDomainOutput) SlaveDns() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDomainsDomain) bool { return v.SlaveDns }).(pulumi.BoolOutput)
 }
@@ -3487,6 +3546,7 @@ func (o GetDomainsDomainOutput) VersionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.VersionCode }).(pulumi.StringOutput)
 }
 
+// (String) The version name of the domain.
 func (o GetDomainsDomainOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomain) string { return v.VersionName }).(pulumi.StringOutput)
 }
@@ -3512,10 +3572,14 @@ func (o GetDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetDomainsDomainOu
 }
 
 type GetDomainsDomainRecordLine struct {
-	FatherCode      string `pulumi:"fatherCode"`
-	LineCode        string `pulumi:"lineCode"`
+	// (String) The code of the parent line.
+	FatherCode string `pulumi:"fatherCode"`
+	// (String) The code of the line.
+	LineCode string `pulumi:"lineCode"`
+	// (String) The display name of the line.
 	LineDisplayName string `pulumi:"lineDisplayName"`
-	LineName        string `pulumi:"lineName"`
+	// (String) The name of the line.
+	LineName string `pulumi:"lineName"`
 }
 
 // GetDomainsDomainRecordLineInput is an input type that accepts GetDomainsDomainRecordLineArgs and GetDomainsDomainRecordLineOutput values.
@@ -3530,10 +3594,14 @@ type GetDomainsDomainRecordLineInput interface {
 }
 
 type GetDomainsDomainRecordLineArgs struct {
-	FatherCode      pulumi.StringInput `pulumi:"fatherCode"`
-	LineCode        pulumi.StringInput `pulumi:"lineCode"`
+	// (String) The code of the parent line.
+	FatherCode pulumi.StringInput `pulumi:"fatherCode"`
+	// (String) The code of the line.
+	LineCode pulumi.StringInput `pulumi:"lineCode"`
+	// (String) The display name of the line.
 	LineDisplayName pulumi.StringInput `pulumi:"lineDisplayName"`
-	LineName        pulumi.StringInput `pulumi:"lineName"`
+	// (String) The name of the line.
+	LineName pulumi.StringInput `pulumi:"lineName"`
 }
 
 func (GetDomainsDomainRecordLineArgs) ElementType() reflect.Type {
@@ -3587,18 +3655,22 @@ func (o GetDomainsDomainRecordLineOutput) ToGetDomainsDomainRecordLineOutputWith
 	return o
 }
 
+// (String) The code of the parent line.
 func (o GetDomainsDomainRecordLineOutput) FatherCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRecordLine) string { return v.FatherCode }).(pulumi.StringOutput)
 }
 
+// (String) The code of the line.
 func (o GetDomainsDomainRecordLineOutput) LineCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRecordLine) string { return v.LineCode }).(pulumi.StringOutput)
 }
 
+// (String) The display name of the line.
 func (o GetDomainsDomainRecordLineOutput) LineDisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRecordLine) string { return v.LineDisplayName }).(pulumi.StringOutput)
 }
 
+// (String) The name of the line.
 func (o GetDomainsDomainRecordLineOutput) LineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainsDomainRecordLine) string { return v.LineName }).(pulumi.StringOutput)
 }
@@ -3624,9 +3696,9 @@ func (o GetDomainsDomainRecordLineArrayOutput) Index(i pulumi.IntInput) GetDomai
 }
 
 type GetGroupsGroup struct {
-	// Id of the group.
+	// (String) Id of the group.
 	GroupId string `pulumi:"groupId"`
-	// Name of the group.
+	// (String) Name of the group.
 	GroupName string `pulumi:"groupName"`
 }
 
@@ -3642,9 +3714,9 @@ type GetGroupsGroupInput interface {
 }
 
 type GetGroupsGroupArgs struct {
-	// Id of the group.
+	// (String) Id of the group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// Name of the group.
+	// (String) Name of the group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
 }
 
@@ -3699,12 +3771,12 @@ func (o GetGroupsGroupOutput) ToGetGroupsGroupOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Id of the group.
+// (String) Id of the group.
 func (o GetGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// Name of the group.
+// (String) Name of the group.
 func (o GetGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
@@ -3732,37 +3804,37 @@ func (o GetGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetGroupsGroupOutput
 type GetGtmInstancesInstance struct {
 	// The alert notification methods.
 	AlertConfigs []GetGtmInstancesInstanceAlertConfig `pulumi:"alertConfigs"`
-	// The alert group.
+	// (List) The alert group.
 	AlertGroups []string `pulumi:"alertGroups"`
-	// The access type of the CNAME domain name.
+	// (String) The access type of the CNAME domain name.
 	CnameType string `pulumi:"cnameType"`
-	// The CreateTime of the Gtm Instance.
+	// (String) The CreateTime of the Gtm Instance.
 	CreateTime string `pulumi:"createTime"`
-	// The ExpireTime of the Gtm Instance.
+	// (String) The ExpireTime of the Gtm Instance.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the Gtm Instance.
+	// (String) The ID of the Gtm Instance.
 	Id string `pulumi:"id"`
-	// The ID of the Gtm Instance.
+	// (String) The ID of the Gtm Instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the Gtm Instance.
+	// (String) The name of the Gtm Instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The version of the instance.
+	// (String) The version of the instance.
 	PackageEdition string `pulumi:"packageEdition"`
-	// The paymentype of the resource.
+	// (String) The paymentype of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The Public Network domain name access method.
+	// (String) The Public Network domain name access method.
 	PublicCnameMode string `pulumi:"publicCnameMode"`
-	// The CNAME access domain name.
+	// (String) The CNAME access domain name.
 	PublicRr string `pulumi:"publicRr"`
-	// The website domain name that the user uses on the Internet.
+	// (String) The website domain name that the user uses on the Internet.
 	PublicUserDomainName string `pulumi:"publicUserDomainName"`
-	// The domain name that is used to access GTM over the Internet.
+	// (String) The domain name that is used to access GTM over the Internet.
 	PublicZoneName string `pulumi:"publicZoneName"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The type of the access policy.
+	// (String) The type of the access policy.
 	StrategyMode string `pulumi:"strategyMode"`
-	// The global time to live.
+	// (Int) The global time to live.
 	Ttl int `pulumi:"ttl"`
 }
 
@@ -3780,37 +3852,37 @@ type GetGtmInstancesInstanceInput interface {
 type GetGtmInstancesInstanceArgs struct {
 	// The alert notification methods.
 	AlertConfigs GetGtmInstancesInstanceAlertConfigArrayInput `pulumi:"alertConfigs"`
-	// The alert group.
+	// (List) The alert group.
 	AlertGroups pulumi.StringArrayInput `pulumi:"alertGroups"`
-	// The access type of the CNAME domain name.
+	// (String) The access type of the CNAME domain name.
 	CnameType pulumi.StringInput `pulumi:"cnameType"`
-	// The CreateTime of the Gtm Instance.
+	// (String) The CreateTime of the Gtm Instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ExpireTime of the Gtm Instance.
+	// (String) The ExpireTime of the Gtm Instance.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the Gtm Instance.
+	// (String) The ID of the Gtm Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Gtm Instance.
+	// (String) The ID of the Gtm Instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the Gtm Instance.
+	// (String) The name of the Gtm Instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The version of the instance.
+	// (String) The version of the instance.
 	PackageEdition pulumi.StringInput `pulumi:"packageEdition"`
-	// The paymentype of the resource.
+	// (String) The paymentype of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The Public Network domain name access method.
+	// (String) The Public Network domain name access method.
 	PublicCnameMode pulumi.StringInput `pulumi:"publicCnameMode"`
-	// The CNAME access domain name.
+	// (String) The CNAME access domain name.
 	PublicRr pulumi.StringInput `pulumi:"publicRr"`
-	// The website domain name that the user uses on the Internet.
+	// (String) The website domain name that the user uses on the Internet.
 	PublicUserDomainName pulumi.StringInput `pulumi:"publicUserDomainName"`
-	// The domain name that is used to access GTM over the Internet.
+	// (String) The domain name that is used to access GTM over the Internet.
 	PublicZoneName pulumi.StringInput `pulumi:"publicZoneName"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The type of the access policy.
+	// (String) The type of the access policy.
 	StrategyMode pulumi.StringInput `pulumi:"strategyMode"`
-	// The global time to live.
+	// (Int) The global time to live.
 	Ttl pulumi.IntInput `pulumi:"ttl"`
 }
 
@@ -3870,67 +3942,67 @@ func (o GetGtmInstancesInstanceOutput) AlertConfigs() GetGtmInstancesInstanceAle
 	return o.ApplyT(func(v GetGtmInstancesInstance) []GetGtmInstancesInstanceAlertConfig { return v.AlertConfigs }).(GetGtmInstancesInstanceAlertConfigArrayOutput)
 }
 
-// The alert group.
+// (List) The alert group.
 func (o GetGtmInstancesInstanceOutput) AlertGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) []string { return v.AlertGroups }).(pulumi.StringArrayOutput)
 }
 
-// The access type of the CNAME domain name.
+// (String) The access type of the CNAME domain name.
 func (o GetGtmInstancesInstanceOutput) CnameType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.CnameType }).(pulumi.StringOutput)
 }
 
-// The CreateTime of the Gtm Instance.
+// (String) The CreateTime of the Gtm Instance.
 func (o GetGtmInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ExpireTime of the Gtm Instance.
+// (String) The ExpireTime of the Gtm Instance.
 func (o GetGtmInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Gtm Instance.
+// (String) The ID of the Gtm Instance.
 func (o GetGtmInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Gtm Instance.
+// (String) The ID of the Gtm Instance.
 func (o GetGtmInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the Gtm Instance.
+// (String) The name of the Gtm Instance.
 func (o GetGtmInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The version of the instance.
+// (String) The version of the instance.
 func (o GetGtmInstancesInstanceOutput) PackageEdition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.PackageEdition }).(pulumi.StringOutput)
 }
 
-// The paymentype of the resource.
+// (String) The paymentype of the resource.
 func (o GetGtmInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The Public Network domain name access method.
+// (String) The Public Network domain name access method.
 func (o GetGtmInstancesInstanceOutput) PublicCnameMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.PublicCnameMode }).(pulumi.StringOutput)
 }
 
-// The CNAME access domain name.
+// (String) The CNAME access domain name.
 func (o GetGtmInstancesInstanceOutput) PublicRr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.PublicRr }).(pulumi.StringOutput)
 }
 
-// The website domain name that the user uses on the Internet.
+// (String) The website domain name that the user uses on the Internet.
 func (o GetGtmInstancesInstanceOutput) PublicUserDomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.PublicUserDomainName }).(pulumi.StringOutput)
 }
 
-// The domain name that is used to access GTM over the Internet.
+// (String) The domain name that is used to access GTM over the Internet.
 func (o GetGtmInstancesInstanceOutput) PublicZoneName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.PublicZoneName }).(pulumi.StringOutput)
 }
@@ -3940,12 +4012,12 @@ func (o GetGtmInstancesInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The type of the access policy.
+// (String) The type of the access policy.
 func (o GetGtmInstancesInstanceOutput) StrategyMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) string { return v.StrategyMode }).(pulumi.StringOutput)
 }
 
-// The global time to live.
+// (Int) The global time to live.
 func (o GetGtmInstancesInstanceOutput) Ttl() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstance) int { return v.Ttl }).(pulumi.IntOutput)
 }
@@ -3971,13 +4043,13 @@ func (o GetGtmInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetGtmInsta
 }
 
 type GetGtmInstancesInstanceAlertConfig struct {
-	// Whether to configure DingTalk notifications.
+	// (Bool) Whether to configure DingTalk notifications.
 	DingtalkNotice bool `pulumi:"dingtalkNotice"`
-	// Whether to configure mail notification.
+	// (Bool) Whether to configure mail notification.
 	EmailNotice bool `pulumi:"emailNotice"`
-	// The Alarm Event Type.
+	// (String) The Alarm Event Type.
 	NoticeType string `pulumi:"noticeType"`
-	// Whether to configure SMS notification.
+	// (Bool) Whether to configure SMS notification.
 	SmsNotice bool `pulumi:"smsNotice"`
 }
 
@@ -3993,13 +4065,13 @@ type GetGtmInstancesInstanceAlertConfigInput interface {
 }
 
 type GetGtmInstancesInstanceAlertConfigArgs struct {
-	// Whether to configure DingTalk notifications.
+	// (Bool) Whether to configure DingTalk notifications.
 	DingtalkNotice pulumi.BoolInput `pulumi:"dingtalkNotice"`
-	// Whether to configure mail notification.
+	// (Bool) Whether to configure mail notification.
 	EmailNotice pulumi.BoolInput `pulumi:"emailNotice"`
-	// The Alarm Event Type.
+	// (String) The Alarm Event Type.
 	NoticeType pulumi.StringInput `pulumi:"noticeType"`
-	// Whether to configure SMS notification.
+	// (Bool) Whether to configure SMS notification.
 	SmsNotice pulumi.BoolInput `pulumi:"smsNotice"`
 }
 
@@ -4054,22 +4126,22 @@ func (o GetGtmInstancesInstanceAlertConfigOutput) ToGetGtmInstancesInstanceAlert
 	return o
 }
 
-// Whether to configure DingTalk notifications.
+// (Bool) Whether to configure DingTalk notifications.
 func (o GetGtmInstancesInstanceAlertConfigOutput) DingtalkNotice() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstanceAlertConfig) bool { return v.DingtalkNotice }).(pulumi.BoolOutput)
 }
 
-// Whether to configure mail notification.
+// (Bool) Whether to configure mail notification.
 func (o GetGtmInstancesInstanceAlertConfigOutput) EmailNotice() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstanceAlertConfig) bool { return v.EmailNotice }).(pulumi.BoolOutput)
 }
 
-// The Alarm Event Type.
+// (String) The Alarm Event Type.
 func (o GetGtmInstancesInstanceAlertConfigOutput) NoticeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstanceAlertConfig) string { return v.NoticeType }).(pulumi.StringOutput)
 }
 
-// Whether to configure SMS notification.
+// (Bool) Whether to configure SMS notification.
 func (o GetGtmInstancesInstanceAlertConfigOutput) SmsNotice() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetGtmInstancesInstanceAlertConfig) bool { return v.SmsNotice }).(pulumi.BoolOutput)
 }
@@ -4095,19 +4167,21 @@ func (o GetGtmInstancesInstanceAlertConfigArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetInstancesInstance struct {
-	// DNS security level.
+	// (String) DNS security level.
 	DnsSecurity string `pulumi:"dnsSecurity"`
-	Domain      string `pulumi:"domain"`
-	// Number of domain names bound.
+	// (String) The domain name bound to the instance.
+	Domain string `pulumi:"domain"`
+	// (String) Number of domain names bound.
 	DomainNumbers string `pulumi:"domainNumbers"`
-	// Id of the instance.
+	// (String) Id of the instance.
 	Id string `pulumi:"id"`
-	// Id of the instance resource.
-	InstanceId  string `pulumi:"instanceId"`
+	// (String) Id of the instance resource.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The billing method of the instance.
 	PaymentType string `pulumi:"paymentType"`
-	// Paid package version.
+	// (String) Paid package version.
 	VersionCode string `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName string `pulumi:"versionName"`
 }
 
@@ -4123,19 +4197,21 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// DNS security level.
+	// (String) DNS security level.
 	DnsSecurity pulumi.StringInput `pulumi:"dnsSecurity"`
-	Domain      pulumi.StringInput `pulumi:"domain"`
-	// Number of domain names bound.
+	// (String) The domain name bound to the instance.
+	Domain pulumi.StringInput `pulumi:"domain"`
+	// (String) Number of domain names bound.
 	DomainNumbers pulumi.StringInput `pulumi:"domainNumbers"`
-	// Id of the instance.
+	// (String) Id of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Id of the instance resource.
-	InstanceId  pulumi.StringInput `pulumi:"instanceId"`
+	// (String) Id of the instance resource.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The billing method of the instance.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Paid package version.
+	// (String) Paid package version.
 	VersionCode pulumi.StringInput `pulumi:"versionCode"`
-	// Paid package version name.
+	// (String) Paid package version name.
 	VersionName pulumi.StringInput `pulumi:"versionName"`
 }
 
@@ -4190,40 +4266,42 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// DNS security level.
+// (String) DNS security level.
 func (o GetInstancesInstanceOutput) DnsSecurity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DnsSecurity }).(pulumi.StringOutput)
 }
 
+// (String) The domain name bound to the instance.
 func (o GetInstancesInstanceOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Number of domain names bound.
+// (String) Number of domain names bound.
 func (o GetInstancesInstanceOutput) DomainNumbers() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DomainNumbers }).(pulumi.StringOutput)
 }
 
-// Id of the instance.
+// (String) Id of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Id of the instance resource.
+// (String) Id of the instance resource.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
+// (String) The billing method of the instance.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Paid package version.
+// (String) Paid package version.
 func (o GetInstancesInstanceOutput) VersionCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VersionCode }).(pulumi.StringOutput)
 }
 
-// Paid package version name.
+// (String) Paid package version name.
 func (o GetInstancesInstanceOutput) VersionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VersionName }).(pulumi.StringOutput)
 }
@@ -4251,23 +4329,23 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 type GetRecordsRecord struct {
 	// The domain name associated to the records.
 	DomainName string `pulumi:"domainName"`
-	// Host record of the domain.
+	// (String) Host record of the domain.
 	HostRecord string `pulumi:"hostRecord"`
 	// ISP line. Valid items are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
 	Line string `pulumi:"line"`
-	// Indicates whether the record is locked.
+	// (Bool) Indicates whether the record is locked.
 	Locked bool `pulumi:"locked"`
-	// Priority of the `MX` record.
+	// (Int) Priority of the `MX` record.
 	Priority int `pulumi:"priority"`
-	// ID of the record.
+	// (String) ID of the record.
 	RecordId string `pulumi:"recordId"`
-	// Record status. Valid items are `ENABLE` and `DISABLE`.
+	// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
 	Status string `pulumi:"status"`
-	// TTL of the record.
+	// (Float) TTL of the record.
 	Ttl float64 `pulumi:"ttl"`
-	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type string `pulumi:"type"`
-	// Host record value of the domain.
+	// (String) Host record value of the domain.
 	Value string `pulumi:"value"`
 }
 
@@ -4285,23 +4363,23 @@ type GetRecordsRecordInput interface {
 type GetRecordsRecordArgs struct {
 	// The domain name associated to the records.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// Host record of the domain.
+	// (String) Host record of the domain.
 	HostRecord pulumi.StringInput `pulumi:"hostRecord"`
 	// ISP line. Valid items are `default`, `telecom`, `unicom`, `mobile`, `oversea`, `edu`, `drpeng`, `btvn`, .etc. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/doc-detail/29807.htm)
 	Line pulumi.StringInput `pulumi:"line"`
-	// Indicates whether the record is locked.
+	// (Bool) Indicates whether the record is locked.
 	Locked pulumi.BoolInput `pulumi:"locked"`
-	// Priority of the `MX` record.
+	// (Int) Priority of the `MX` record.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// ID of the record.
+	// (String) ID of the record.
 	RecordId pulumi.StringInput `pulumi:"recordId"`
-	// Record status. Valid items are `ENABLE` and `DISABLE`.
+	// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// TTL of the record.
+	// (Float) TTL of the record.
 	Ttl pulumi.Float64Input `pulumi:"ttl"`
-	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+	// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// Host record value of the domain.
+	// (String) Host record value of the domain.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -4361,7 +4439,7 @@ func (o GetRecordsRecordOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsRecord) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// Host record of the domain.
+// (String) Host record of the domain.
 func (o GetRecordsRecordOutput) HostRecord() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsRecord) string { return v.HostRecord }).(pulumi.StringOutput)
 }
@@ -4371,37 +4449,37 @@ func (o GetRecordsRecordOutput) Line() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsRecord) string { return v.Line }).(pulumi.StringOutput)
 }
 
-// Indicates whether the record is locked.
+// (Bool) Indicates whether the record is locked.
 func (o GetRecordsRecordOutput) Locked() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetRecordsRecord) bool { return v.Locked }).(pulumi.BoolOutput)
 }
 
-// Priority of the `MX` record.
+// (Int) Priority of the `MX` record.
 func (o GetRecordsRecordOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetRecordsRecord) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// ID of the record.
+// (String) ID of the record.
 func (o GetRecordsRecordOutput) RecordId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsRecord) string { return v.RecordId }).(pulumi.StringOutput)
 }
 
-// Record status. Valid items are `ENABLE` and `DISABLE`.
+// Record status. Valid items are `ENABLE` and `DISABLE`. Valid values: `enable`, `disable`.
 func (o GetRecordsRecordOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsRecord) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// TTL of the record.
+// (Float) TTL of the record.
 func (o GetRecordsRecordOutput) Ttl() pulumi.Float64Output {
 	return o.ApplyT(func(v GetRecordsRecord) float64 { return v.Ttl }).(pulumi.Float64Output)
 }
 
-// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+// Record type. Valid items are `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` . Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
 func (o GetRecordsRecordOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsRecord) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// Host record value of the domain.
+// (String) Host record value of the domain.
 func (o GetRecordsRecordOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRecordsRecord) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -4427,10 +4505,11 @@ func (o GetRecordsRecordArrayOutput) Index(i pulumi.IntInput) GetRecordsRecordOu
 }
 
 type GetResolutionLinesLine struct {
+	// (String) Line code.
 	LineCode string `pulumi:"lineCode"`
-	// Line display name.
+	// (String) Line display name.
 	LineDisplayName string `pulumi:"lineDisplayName"`
-	// Line name.
+	// (String) Line name.
 	LineName string `pulumi:"lineName"`
 }
 
@@ -4446,10 +4525,11 @@ type GetResolutionLinesLineInput interface {
 }
 
 type GetResolutionLinesLineArgs struct {
+	// (String) Line code.
 	LineCode pulumi.StringInput `pulumi:"lineCode"`
-	// Line display name.
+	// (String) Line display name.
 	LineDisplayName pulumi.StringInput `pulumi:"lineDisplayName"`
-	// Line name.
+	// (String) Line name.
 	LineName pulumi.StringInput `pulumi:"lineName"`
 }
 
@@ -4504,16 +4584,17 @@ func (o GetResolutionLinesLineOutput) ToGetResolutionLinesLineOutputWithContext(
 	return o
 }
 
+// (String) Line code.
 func (o GetResolutionLinesLineOutput) LineCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResolutionLinesLine) string { return v.LineCode }).(pulumi.StringOutput)
 }
 
-// Line display name.
+// (String) Line display name.
 func (o GetResolutionLinesLineOutput) LineDisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResolutionLinesLine) string { return v.LineDisplayName }).(pulumi.StringOutput)
 }
 
-// Line name.
+// (String) Line name.
 func (o GetResolutionLinesLineOutput) LineName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetResolutionLinesLine) string { return v.LineName }).(pulumi.StringOutput)
 }

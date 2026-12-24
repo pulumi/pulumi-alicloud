@@ -95,7 +95,9 @@ export interface GetAlidnsDomainsArgs {
      */
     resourceGroupId?: string;
     /**
-     * Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+     * Search mode. Supported values:
+     * - `LIKE`: Fuzzy search.
+     * - `EXACT`: Exact search.
      */
     searchMode?: string;
     /**
@@ -117,17 +119,17 @@ export interface GetAlidnsDomainsArgs {
  */
 export interface GetAlidnsDomainsResult {
     /**
-     * Indicates whether the domain is an Alibaba Cloud domain.
+     * (Bool) Indicates whether the domain is an Alibaba Cloud domain.
      */
     readonly aliDomain?: boolean;
     readonly domainNameRegex?: string;
     /**
-     * A list of domains. Each element contains the following attributes:
+     * A list of domains.
      */
     readonly domains: outputs.dns.GetAlidnsDomainsDomain[];
     readonly enableDetails?: boolean;
     /**
-     * Id of group that contains the domain.
+     * (String) Id of group that contains the domain.
      */
     readonly groupId?: string;
     readonly groupNameRegex?: string;
@@ -136,32 +138,32 @@ export interface GetAlidnsDomainsResult {
      */
     readonly id: string;
     /**
-     * A list of domain IDs.
+     * (List) A list of domain IDs.
      */
     readonly ids: string[];
     /**
-     * Cloud analysis product ID of the domain.
+     * (String) Cloud analysis product ID of the domain.
      */
     readonly instanceId?: string;
     readonly keyWord?: string;
     readonly lang?: string;
     /**
-     * A list of domain names.
+     * (List) A list of domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The Id of resource group which the dns belongs.
+     * (String) The Id of resource group which the dns belongs.
      */
     readonly resourceGroupId?: string;
     readonly searchMode?: string;
     readonly starmark?: boolean;
     /**
-     * Tags of the domain.
+     * (Map) Tags of the domain.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * Cloud resolution version ID.
+     * (String) Cloud resolution version ID.
      */
     readonly versionCode?: string;
 }
@@ -254,7 +256,9 @@ export interface GetAlidnsDomainsOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Search mode, `LIKE` fuzzy search, `EXACT` exact search.
+     * Search mode. Supported values:
+     * - `LIKE`: Fuzzy search.
+     * - `EXACT`: Exact search.
      */
     searchMode?: pulumi.Input<string | undefined>;
     /**

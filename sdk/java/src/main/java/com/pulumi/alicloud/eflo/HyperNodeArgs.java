@@ -149,14 +149,14 @@ public final class HyperNodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Valid values: `Subscription`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Valid values: `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -179,14 +179,14 @@ public final class HyperNodeArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+     * Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
      * 
      */
     @Import(name="renewalStatus")
     private @Nullable Output<String> renewalStatus;
 
     /**
-     * @return Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+     * @return Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
      * 
      */
     public Optional<Output<String>> renewalStatus() {
@@ -548,7 +548,7 @@ public final class HyperNodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -559,7 +559,7 @@ public final class HyperNodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -590,7 +590,7 @@ public final class HyperNodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalStatus Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+         * @param renewalStatus Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
          * 
          * @return builder
          * 
@@ -601,7 +601,7 @@ public final class HyperNodeArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalStatus Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+         * @param renewalStatus Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
          * 
          * @return builder
          * 

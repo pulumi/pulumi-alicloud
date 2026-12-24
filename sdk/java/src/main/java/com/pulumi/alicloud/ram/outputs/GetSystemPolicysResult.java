@@ -20,19 +20,19 @@ public final class GetSystemPolicysResult {
      */
     private String id;
     /**
-     * @return A list of System Policy IDs.
+     * @return (List) A list of System Policy IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of System Policys.
+     * @return (List) A list of name of System Policys.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of System Policy Entries. Each element contains the following attributes:
+     * @return A list of System Policy Entries.
      * 
      */
     private List<GetSystemPolicysPolicy> policys;
@@ -46,7 +46,7 @@ public final class GetSystemPolicysResult {
         return this.id;
     }
     /**
-     * @return A list of System Policy IDs.
+     * @return (List) A list of System Policy IDs.
      * 
      */
     public List<String> ids() {
@@ -56,7 +56,7 @@ public final class GetSystemPolicysResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of System Policys.
+     * @return (List) A list of name of System Policys.
      * 
      */
     public List<String> names() {
@@ -66,7 +66,7 @@ public final class GetSystemPolicysResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of System Policy Entries. Each element contains the following attributes:
+     * @return A list of System Policy Entries.
      * 
      */
     public List<GetSystemPolicysPolicy> policys() {

@@ -14,27 +14,27 @@ import java.util.Objects;
 @CustomType
 public final class GetHistoryDeliveryJobsJob {
     /**
-     * @return The time when the task was created.
+     * @return (String) The time when the task was created.
      * 
      */
     private String createTime;
     /**
-     * @return The time when the task ended.
+     * @return (String) The time when the task ended.
      * 
      */
     private String endTime;
     /**
-     * @return The resource ID in terraform of History Delivery Job.
+     * @return (String) The resource ID in terraform of History Delivery Job.
      * 
      */
     private String historyDeliveryJobId;
     /**
-     * @return The home region of the trail.
+     * @return (String) The home region of the trail.
      * 
      */
     private String homeRegion;
     /**
-     * @return The ID of the History Delivery Job.
+     * @return (String) The ID of the History Delivery Job.
      * 
      */
     private String id;
@@ -44,7 +44,7 @@ public final class GetHistoryDeliveryJobsJob {
      */
     private List<GetHistoryDeliveryJobsJobJobStatus> jobStatuses;
     /**
-     * @return The time when the task started.
+     * @return (String) The time when the task started.
      * 
      */
     private String startTime;
@@ -54,47 +54,47 @@ public final class GetHistoryDeliveryJobsJob {
      */
     private Integer status;
     /**
-     * @return The name of the trail.
+     * @return (String) The name of the trail.
      * 
      */
     private String trailName;
     /**
-     * @return The time when the task was updated.
+     * @return (String) The time when the task was updated.
      * 
      */
     private String updatedTime;
 
     private GetHistoryDeliveryJobsJob() {}
     /**
-     * @return The time when the task was created.
+     * @return (String) The time when the task was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The time when the task ended.
+     * @return (String) The time when the task ended.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The resource ID in terraform of History Delivery Job.
+     * @return (String) The resource ID in terraform of History Delivery Job.
      * 
      */
     public String historyDeliveryJobId() {
         return this.historyDeliveryJobId;
     }
     /**
-     * @return The home region of the trail.
+     * @return (String) The home region of the trail.
      * 
      */
     public String homeRegion() {
         return this.homeRegion;
     }
     /**
-     * @return The ID of the History Delivery Job.
+     * @return (String) The ID of the History Delivery Job.
      * 
      */
     public String id() {
@@ -108,7 +108,7 @@ public final class GetHistoryDeliveryJobsJob {
         return this.jobStatuses;
     }
     /**
-     * @return The time when the task started.
+     * @return (String) The time when the task started.
      * 
      */
     public String startTime() {
@@ -122,14 +122,14 @@ public final class GetHistoryDeliveryJobsJob {
         return this.status;
     }
     /**
-     * @return The name of the trail.
+     * @return (String) The name of the trail.
      * 
      */
     public String trailName() {
         return this.trailName;
     }
     /**
-     * @return The time when the task was updated.
+     * @return (String) The time when the task was updated.
      * 
      */
     public String updatedTime() {

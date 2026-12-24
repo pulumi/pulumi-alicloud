@@ -13,80 +13,88 @@ import java.util.Objects;
 @CustomType
 public final class GetEventSourcesSource {
     /**
-     * @return The detail describe of event source.
+     * @return (String) The detail describe of event source.
      * 
      */
     private String description;
     /**
-     * @return The code name of event source.
+     * @return (String) The code name of event source.
      * 
      */
     private String eventSourceName;
     /**
-     * @return The config of external data source.
+     * @return (Map) The config of external data source.
      * 
      */
     private Map<String,String> externalSourceConfig;
     /**
-     * @return The type of external data source.
+     * @return (String) The type of external data source.
      * 
      */
     private String externalSourceType;
     /**
-     * @return The ID of the Event Source.
+     * @return (String) The ID of the Event Source.
      * 
      */
     private String id;
     /**
-     * @return Whether to connect to an external data source.
+     * @return (Bool) Whether to connect to an external data source.
      * 
      */
     private Boolean linkedExternalSource;
+    /**
+     * @return (String) The type of the event source.
+     * 
+     */
     private String type;
 
     private GetEventSourcesSource() {}
     /**
-     * @return The detail describe of event source.
+     * @return (String) The detail describe of event source.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The code name of event source.
+     * @return (String) The code name of event source.
      * 
      */
     public String eventSourceName() {
         return this.eventSourceName;
     }
     /**
-     * @return The config of external data source.
+     * @return (Map) The config of external data source.
      * 
      */
     public Map<String,String> externalSourceConfig() {
         return this.externalSourceConfig;
     }
     /**
-     * @return The type of external data source.
+     * @return (String) The type of external data source.
      * 
      */
     public String externalSourceType() {
         return this.externalSourceType;
     }
     /**
-     * @return The ID of the Event Source.
+     * @return (String) The ID of the Event Source.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether to connect to an external data source.
+     * @return (Bool) Whether to connect to an external data source.
      * 
      */
     public Boolean linkedExternalSource() {
         return this.linkedExternalSource;
     }
+    /**
+     * @return (String) The type of the event source.
+     * 
+     */
     public String type() {
         return this.type;
     }

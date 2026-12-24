@@ -22,97 +22,97 @@ public final class GetOriginRulesRule {
      */
     private String configType;
     /**
-     * @return Overrides the DNS record for the origin request.
+     * @return (String) Overrides the DNS record for the origin request.
      * 
      */
     private String dnsRecord;
     /**
-     * @return Specifies whether to follow 302 redirects from the origin.
+     * @return (String) Specifies whether to follow 302 redirects from the origin.
      * 
      */
     private String follow302Enable;
     /**
-     * @return The maximum number of 302 redirects to follow.
+     * @return (String) The maximum number of 302 redirects to follow.
      * 
      */
     private String follow302MaxTries;
     /**
-     * @return Specifies whether to retain the original request parameters when following a redirect.
+     * @return (String) Specifies whether to retain the original request parameters when following a redirect.
      * 
      */
     private String follow302RetainArgs;
     /**
-     * @return Specifies whether to retain the original request header when following a redirect.
+     * @return (String) Specifies whether to retain the original request header when following a redirect.
      * 
      */
     private String follow302RetainHeader;
     /**
-     * @return The host to use for the origin request after following a 302 redirect.
+     * @return (String) The host to use for the origin request after following a 302 redirect.
      * 
      */
     private String follow302TargetHost;
     /**
-     * @return The ID of the Origin Rule.
+     * @return (String) The ID of the Origin Rule.
      * 
      */
     private String id;
     /**
-     * @return The Host header carried in the origin request.
+     * @return (String) The Host header carried in the origin request.
      * 
      */
     private String originHost;
     /**
-     * @return The origin server port used for origin requests over HTTP.
+     * @return (String) The origin server port used for origin requests over HTTP.
      * 
      */
     private String originHttpPort;
     /**
-     * @return The origin server port used for origin requests over HTTPS.
+     * @return (String) The origin server port used for origin requests over HTTPS.
      * 
      */
     private String originHttpsPort;
     /**
-     * @return Specifies whether mTLS is enabled.
+     * @return (String) Specifies whether mTLS is enabled.
      * 
      */
     private String originMtls;
     /**
-     * @return The read timeout, in seconds, for the origin server.
+     * @return (String) The read timeout, in seconds, for the origin server.
      * 
      */
     private String originReadTimeout;
     /**
-     * @return The protocol used for origin requests.
+     * @return (String) The protocol used for origin requests.
      * 
      */
     private String originScheme;
     /**
-     * @return The SNI carried in the origin request.
+     * @return (String) The SNI carried in the origin request.
      * 
      */
     private String originSni;
     /**
-     * @return Specifies whether to verify the origin server certificate.
+     * @return (String) Specifies whether to verify the origin server certificate.
      * 
      */
     private String originVerify;
     /**
-     * @return Specifies whether to use range-based requests to retrieve files from the origin.
+     * @return (String) Specifies whether to use range-based requests to retrieve files from the origin.
      * 
      */
     private String range;
     /**
-     * @return The size of each chunk for range requests.
+     * @return (String) The size of each chunk for range requests.
      * 
      */
     private String rangeChunkSize;
     /**
-     * @return Rule content.
+     * @return (String) Rule content.
      * 
      */
     private String rule;
     /**
-     * @return Rule switch.
+     * @return (String) Rule switch.
      * 
      */
     private String ruleEnable;
@@ -122,7 +122,7 @@ public final class GetOriginRulesRule {
      */
     private String ruleName;
     /**
-     * @return The rule execution order prioritizes lower numerical values.
+     * @return (Int) The rule execution order prioritizes lower numerical values.
      * 
      */
     private Integer sequence;
@@ -148,133 +148,133 @@ public final class GetOriginRulesRule {
         return this.configType;
     }
     /**
-     * @return Overrides the DNS record for the origin request.
+     * @return (String) Overrides the DNS record for the origin request.
      * 
      */
     public String dnsRecord() {
         return this.dnsRecord;
     }
     /**
-     * @return Specifies whether to follow 302 redirects from the origin.
+     * @return (String) Specifies whether to follow 302 redirects from the origin.
      * 
      */
     public String follow302Enable() {
         return this.follow302Enable;
     }
     /**
-     * @return The maximum number of 302 redirects to follow.
+     * @return (String) The maximum number of 302 redirects to follow.
      * 
      */
     public String follow302MaxTries() {
         return this.follow302MaxTries;
     }
     /**
-     * @return Specifies whether to retain the original request parameters when following a redirect.
+     * @return (String) Specifies whether to retain the original request parameters when following a redirect.
      * 
      */
     public String follow302RetainArgs() {
         return this.follow302RetainArgs;
     }
     /**
-     * @return Specifies whether to retain the original request header when following a redirect.
+     * @return (String) Specifies whether to retain the original request header when following a redirect.
      * 
      */
     public String follow302RetainHeader() {
         return this.follow302RetainHeader;
     }
     /**
-     * @return The host to use for the origin request after following a 302 redirect.
+     * @return (String) The host to use for the origin request after following a 302 redirect.
      * 
      */
     public String follow302TargetHost() {
         return this.follow302TargetHost;
     }
     /**
-     * @return The ID of the Origin Rule.
+     * @return (String) The ID of the Origin Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Host header carried in the origin request.
+     * @return (String) The Host header carried in the origin request.
      * 
      */
     public String originHost() {
         return this.originHost;
     }
     /**
-     * @return The origin server port used for origin requests over HTTP.
+     * @return (String) The origin server port used for origin requests over HTTP.
      * 
      */
     public String originHttpPort() {
         return this.originHttpPort;
     }
     /**
-     * @return The origin server port used for origin requests over HTTPS.
+     * @return (String) The origin server port used for origin requests over HTTPS.
      * 
      */
     public String originHttpsPort() {
         return this.originHttpsPort;
     }
     /**
-     * @return Specifies whether mTLS is enabled.
+     * @return (String) Specifies whether mTLS is enabled.
      * 
      */
     public String originMtls() {
         return this.originMtls;
     }
     /**
-     * @return The read timeout, in seconds, for the origin server.
+     * @return (String) The read timeout, in seconds, for the origin server.
      * 
      */
     public String originReadTimeout() {
         return this.originReadTimeout;
     }
     /**
-     * @return The protocol used for origin requests.
+     * @return (String) The protocol used for origin requests.
      * 
      */
     public String originScheme() {
         return this.originScheme;
     }
     /**
-     * @return The SNI carried in the origin request.
+     * @return (String) The SNI carried in the origin request.
      * 
      */
     public String originSni() {
         return this.originSni;
     }
     /**
-     * @return Specifies whether to verify the origin server certificate.
+     * @return (String) Specifies whether to verify the origin server certificate.
      * 
      */
     public String originVerify() {
         return this.originVerify;
     }
     /**
-     * @return Specifies whether to use range-based requests to retrieve files from the origin.
+     * @return (String) Specifies whether to use range-based requests to retrieve files from the origin.
      * 
      */
     public String range() {
         return this.range;
     }
     /**
-     * @return The size of each chunk for range requests.
+     * @return (String) The size of each chunk for range requests.
      * 
      */
     public String rangeChunkSize() {
         return this.rangeChunkSize;
     }
     /**
-     * @return Rule content.
+     * @return (String) Rule content.
      * 
      */
     public String rule() {
         return this.rule;
     }
     /**
-     * @return Rule switch.
+     * @return (String) Rule switch.
      * 
      */
     public String ruleEnable() {
@@ -288,7 +288,7 @@ public final class GetOriginRulesRule {
         return this.ruleName;
     }
     /**
-     * @return The rule execution order prioritizes lower numerical values.
+     * @return (Int) The rule execution order prioritizes lower numerical values.
      * 
      */
     public Integer sequence() {

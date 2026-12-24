@@ -13,7 +13,7 @@ import (
 
 // This data source provides availability zones for Cassandra that can be accessed by an Alibaba Cloud account within the region configured in the provider.
 //
-// > **NOTE:** Available in v1.88.0+.
+// > **NOTE:** Available since v1.88.0+.
 //
 // > **DEPRECATED:**  This data source has been [deprecated](https://www.alibabacloud.com/help/en/apsaradb-for-cassandra/latest/cassandra-delisting-notice) from version `1.220.0`.
 //
@@ -70,11 +70,11 @@ type GetZonesArgs struct {
 type GetZonesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of zone IDs.
+	// (List) A list of zone IDs.
 	Ids        []string `pulumi:"ids"`
 	Multi      *bool    `pulumi:"multi"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of availability zones. Each element contains the following attributes:
+	// A list of availability zones.
 	Zones []GetZonesZone `pulumi:"zones"`
 }
 
@@ -115,7 +115,7 @@ func (o GetZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone IDs.
+// (List) A list of zone IDs.
 func (o GetZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -128,7 +128,7 @@ func (o GetZonesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetZonesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of availability zones. Each element contains the following attributes:
+// A list of availability zones.
 func (o GetZonesResultOutput) Zones() GetZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetZonesResult) []GetZonesZone { return v.Zones }).(GetZonesZoneArrayOutput)
 }

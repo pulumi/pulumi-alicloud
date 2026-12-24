@@ -173,7 +173,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> NetworkInterfaceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -281,7 +281,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? NetworkInterfaceId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

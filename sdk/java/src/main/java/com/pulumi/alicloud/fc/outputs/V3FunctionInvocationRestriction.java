@@ -18,7 +18,7 @@ public final class V3FunctionInvocationRestriction {
      */
     private @Nullable Boolean disable;
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction
      * 
      */
     private @Nullable String lastModifiedTime;
@@ -37,7 +37,7 @@ public final class V3FunctionInvocationRestriction {
         return Optional.ofNullable(this.disable);
     }
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction
      * 
      */
     public Optional<String> lastModifiedTime() {

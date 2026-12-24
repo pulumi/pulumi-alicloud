@@ -98,7 +98,7 @@ type RouteTableAttachment struct {
 
 	// The ID of the route table to be bound to the switch.
 	RouteTableId pulumi.StringOutput `pulumi:"routeTableId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the switch to bind the route table.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
@@ -142,7 +142,7 @@ func GetRouteTableAttachment(ctx *pulumi.Context,
 type routeTableAttachmentState struct {
 	// The ID of the route table to be bound to the switch.
 	RouteTableId *string `pulumi:"routeTableId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The ID of the switch to bind the route table.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -151,7 +151,7 @@ type routeTableAttachmentState struct {
 type RouteTableAttachmentState struct {
 	// The ID of the route table to be bound to the switch.
 	RouteTableId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The ID of the switch to bind the route table.
 	VswitchId pulumi.StringPtrInput
@@ -274,7 +274,7 @@ func (o RouteTableAttachmentOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTableAttachment) pulumi.StringOutput { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o RouteTableAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *RouteTableAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

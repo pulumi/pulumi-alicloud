@@ -51,9 +51,9 @@ class _BucketDataRedundancyTransitionState:
         Input properties used for looking up and filtering BucketDataRedundancyTransition resources.
 
         :param pulumi.Input[_builtins.str] bucket: Storage space name.
-        :param pulumi.Input[_builtins.str] create_time: Stores the creation time of the redundant transformation task.
-        :param pulumi.Input[_builtins.str] status: Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
-        :param pulumi.Input[_builtins.str] task_id: Unique identification of the storage redundancy conversion task.
+        :param pulumi.Input[_builtins.str] create_time: (String) Stores the creation time of the redundant transformation task.
+        :param pulumi.Input[_builtins.str] status: (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+        :param pulumi.Input[_builtins.str] task_id: (String) Unique identification of the storage redundancy conversion task.
         """
         if bucket is not None:
             pulumi.set(__self__, "bucket", bucket)
@@ -80,7 +80,7 @@ class _BucketDataRedundancyTransitionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Stores the creation time of the redundant transformation task.
+        (String) Stores the creation time of the redundant transformation task.
         """
         return pulumi.get(self, "create_time")
 
@@ -92,7 +92,7 @@ class _BucketDataRedundancyTransitionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+        (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
         """
         return pulumi.get(self, "status")
 
@@ -104,7 +104,7 @@ class _BucketDataRedundancyTransitionState:
     @pulumi.getter(name="taskId")
     def task_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unique identification of the storage redundancy conversion task.
+        (String) Unique identification of the storage redundancy conversion task.
         """
         return pulumi.get(self, "task_id")
 
@@ -264,9 +264,9 @@ class BucketDataRedundancyTransition(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: Storage space name.
-        :param pulumi.Input[_builtins.str] create_time: Stores the creation time of the redundant transformation task.
-        :param pulumi.Input[_builtins.str] status: Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
-        :param pulumi.Input[_builtins.str] task_id: Unique identification of the storage redundancy conversion task.
+        :param pulumi.Input[_builtins.str] create_time: (String) Stores the creation time of the redundant transformation task.
+        :param pulumi.Input[_builtins.str] status: (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+        :param pulumi.Input[_builtins.str] task_id: (String) Unique identification of the storage redundancy conversion task.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -304,7 +304,7 @@ class BucketDataRedundancyTransition(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Stores the creation time of the redundant transformation task.
+        (String) Stores the creation time of the redundant transformation task.
         """
         return pulumi.get(self, "create_time")
 
@@ -312,7 +312,7 @@ class BucketDataRedundancyTransition(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
+        (String) Stores the state of the redundant translation task. The values are as follows:  Queueing: in the queue.  Processing: In progress.  Finished: Finished.
         """
         return pulumi.get(self, "status")
 
@@ -320,7 +320,7 @@ class BucketDataRedundancyTransition(pulumi.CustomResource):
     @pulumi.getter(name="taskId")
     def task_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Unique identification of the storage redundancy conversion task.
+        (String) Unique identification of the storage redundancy conversion task.
         """
         return pulumi.get(self, "task_id")
 

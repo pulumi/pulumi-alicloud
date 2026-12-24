@@ -33,14 +33,16 @@ class TriggerArgs:
 
         :param pulumi.Input[_builtins.str] function: The Function Compute function name.
         :param pulumi.Input[_builtins.str] service: The Function Compute service name.
-        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mns_topic", "cdn_events", "eventbridge"].
+        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events`, `eventbridge`.
                
                > **NOTE:** Config does not support modification when type is mns_topic.
-               **NOTE:** type = cdn_events, available in 1.47.0+.
-               **NOTE:** type = eventbridge, available in 1.173.0+.
-        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "mns_topic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
-        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "mns_topic".It is conflict with `config`.
-        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "name_prefix".
+               
+               > **NOTE:** type = cdn_events, available in 1.47.0+.
+               
+               > **NOTE:** type = eventbridge, available in 1.173.0+.
+        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "`mns_topic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "`mns_topic`".It is conflict with `config`.
+        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "`name_prefix`".
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only trigger name. It is conflict with "name".
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         :param pulumi.Input[_builtins.str] source_arn: Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
@@ -89,11 +91,13 @@ class TriggerArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[_builtins.str]:
         """
-        The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mns_topic", "cdn_events", "eventbridge"].
+        The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events`, `eventbridge`.
 
         > **NOTE:** Config does not support modification when type is mns_topic.
-        **NOTE:** type = cdn_events, available in 1.47.0+.
-        **NOTE:** type = eventbridge, available in 1.173.0+.
+
+        > **NOTE:** type = cdn_events, available in 1.47.0+.
+
+        > **NOTE:** type = eventbridge, available in 1.173.0+.
         """
         return pulumi.get(self, "type")
 
@@ -105,7 +109,7 @@ class TriggerArgs:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The config of Function Compute trigger.It is valid when `type` is not "mns_topic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        The config of Function Compute trigger.It is valid when `type` is not "`mns_topic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
         """
         return pulumi.get(self, "config")
 
@@ -117,7 +121,7 @@ class TriggerArgs:
     @pulumi.getter(name="configMns")
     def config_mns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The config of Function Compute trigger when the type is "mns_topic".It is conflict with `config`.
+        The config of Function Compute trigger when the type is "`mns_topic`".It is conflict with `config`.
         """
         return pulumi.get(self, "config_mns")
 
@@ -129,7 +133,7 @@ class TriggerArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Function Compute trigger name. It is the only in one service and is conflict with "name_prefix".
+        The Function Compute trigger name. It is the only in one service and is conflict with "`name_prefix`".
         """
         return pulumi.get(self, "name")
 
@@ -191,21 +195,23 @@ class _TriggerState:
         """
         Input properties used for looking up and filtering Trigger resources.
 
-        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "mns_topic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
-        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "mns_topic".It is conflict with `config`.
+        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "`mns_topic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "`mns_topic`".It is conflict with `config`.
         :param pulumi.Input[_builtins.str] function: The Function Compute function name.
-        :param pulumi.Input[_builtins.str] last_modified: The date this resource was last modified.
-        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "name_prefix".
+        :param pulumi.Input[_builtins.str] last_modified: (String) The date this resource was last modified.
+        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "`name_prefix`".
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only trigger name. It is conflict with "name".
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         :param pulumi.Input[_builtins.str] service: The Function Compute service name.
         :param pulumi.Input[_builtins.str] source_arn: Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
-        :param pulumi.Input[_builtins.str] trigger_id: The Function Compute trigger ID.
-        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mns_topic", "cdn_events", "eventbridge"].
+        :param pulumi.Input[_builtins.str] trigger_id: (String) The Function Compute trigger ID.
+        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events`, `eventbridge`.
                
                > **NOTE:** Config does not support modification when type is mns_topic.
-               **NOTE:** type = cdn_events, available in 1.47.0+.
-               **NOTE:** type = eventbridge, available in 1.173.0+.
+               
+               > **NOTE:** type = cdn_events, available in 1.47.0+.
+               
+               > **NOTE:** type = eventbridge, available in 1.173.0+.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -234,7 +240,7 @@ class _TriggerState:
     @pulumi.getter
     def config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The config of Function Compute trigger.It is valid when `type` is not "mns_topic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        The config of Function Compute trigger.It is valid when `type` is not "`mns_topic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
         """
         return pulumi.get(self, "config")
 
@@ -246,7 +252,7 @@ class _TriggerState:
     @pulumi.getter(name="configMns")
     def config_mns(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The config of Function Compute trigger when the type is "mns_topic".It is conflict with `config`.
+        The config of Function Compute trigger when the type is "`mns_topic`".It is conflict with `config`.
         """
         return pulumi.get(self, "config_mns")
 
@@ -270,7 +276,7 @@ class _TriggerState:
     @pulumi.getter(name="lastModified")
     def last_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified")
 
@@ -282,7 +288,7 @@ class _TriggerState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Function Compute trigger name. It is the only in one service and is conflict with "name_prefix".
+        The Function Compute trigger name. It is the only in one service and is conflict with "`name_prefix`".
         """
         return pulumi.get(self, "name")
 
@@ -342,7 +348,7 @@ class _TriggerState:
     @pulumi.getter(name="triggerId")
     def trigger_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Function Compute trigger ID.
+        (String) The Function Compute trigger ID.
         """
         return pulumi.get(self, "trigger_id")
 
@@ -354,11 +360,13 @@ class _TriggerState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mns_topic", "cdn_events", "eventbridge"].
+        The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events`, `eventbridge`.
 
         > **NOTE:** Config does not support modification when type is mns_topic.
-        **NOTE:** type = cdn_events, available in 1.47.0+.
-        **NOTE:** type = eventbridge, available in 1.173.0+.
+
+        > **NOTE:** type = cdn_events, available in 1.47.0+.
+
+        > **NOTE:** type = eventbridge, available in 1.173.0+.
         """
         return pulumi.get(self, "type")
 
@@ -387,7 +395,7 @@ class Trigger(pulumi.CustomResource):
         Provides an Alicloud Function Compute Trigger resource. Based on trigger, execute your code in response to events in Alibaba Cloud.
          For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createtrigger).
 
-        > **NOTE:** The resource requires a provider field 'account_id'. See account_id.
+        > **NOTE:** The resource requires a provider field `account_id`. See account_id.
 
         > **NOTE:** Available since v1.93.0.
 
@@ -496,7 +504,7 @@ class Trigger(pulumi.CustomResource):
                 }},
                 \\"enable\\": true
             }}
-          
+
         \"\"\")
         )
         ```
@@ -895,19 +903,21 @@ class Trigger(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "mns_topic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
-        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "mns_topic".It is conflict with `config`.
+        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "`mns_topic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "`mns_topic`".It is conflict with `config`.
         :param pulumi.Input[_builtins.str] function: The Function Compute function name.
-        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "name_prefix".
+        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "`name_prefix`".
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only trigger name. It is conflict with "name".
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         :param pulumi.Input[_builtins.str] service: The Function Compute service name.
         :param pulumi.Input[_builtins.str] source_arn: Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
-        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mns_topic", "cdn_events", "eventbridge"].
+        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events`, `eventbridge`.
                
                > **NOTE:** Config does not support modification when type is mns_topic.
-               **NOTE:** type = cdn_events, available in 1.47.0+.
-               **NOTE:** type = eventbridge, available in 1.173.0+.
+               
+               > **NOTE:** type = cdn_events, available in 1.47.0+.
+               
+               > **NOTE:** type = eventbridge, available in 1.173.0+.
         """
         ...
     @overload
@@ -919,7 +929,7 @@ class Trigger(pulumi.CustomResource):
         Provides an Alicloud Function Compute Trigger resource. Based on trigger, execute your code in response to events in Alibaba Cloud.
          For information about Service and how to use it, see [What is Function Compute](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-createtrigger).
 
-        > **NOTE:** The resource requires a provider field 'account_id'. See account_id.
+        > **NOTE:** The resource requires a provider field `account_id`. See account_id.
 
         > **NOTE:** Available since v1.93.0.
 
@@ -1028,7 +1038,7 @@ class Trigger(pulumi.CustomResource):
                 }},
                 \\"enable\\": true
             }}
-          
+
         \"\"\")
         )
         ```
@@ -1503,21 +1513,23 @@ class Trigger(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "mns_topic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
-        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "mns_topic".It is conflict with `config`.
+        :param pulumi.Input[_builtins.str] config: The config of Function Compute trigger.It is valid when `type` is not "`mns_topic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        :param pulumi.Input[_builtins.str] config_mns: The config of Function Compute trigger when the type is "`mns_topic`".It is conflict with `config`.
         :param pulumi.Input[_builtins.str] function: The Function Compute function name.
-        :param pulumi.Input[_builtins.str] last_modified: The date this resource was last modified.
-        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "name_prefix".
+        :param pulumi.Input[_builtins.str] last_modified: (String) The date this resource was last modified.
+        :param pulumi.Input[_builtins.str] name: The Function Compute trigger name. It is the only in one service and is conflict with "`name_prefix`".
         :param pulumi.Input[_builtins.str] name_prefix: Setting a prefix to get a only trigger name. It is conflict with "name".
         :param pulumi.Input[_builtins.str] role: RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
         :param pulumi.Input[_builtins.str] service: The Function Compute service name.
         :param pulumi.Input[_builtins.str] source_arn: Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
-        :param pulumi.Input[_builtins.str] trigger_id: The Function Compute trigger ID.
-        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mns_topic", "cdn_events", "eventbridge"].
+        :param pulumi.Input[_builtins.str] trigger_id: (String) The Function Compute trigger ID.
+        :param pulumi.Input[_builtins.str] type: The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events`, `eventbridge`.
                
                > **NOTE:** Config does not support modification when type is mns_topic.
-               **NOTE:** type = cdn_events, available in 1.47.0+.
-               **NOTE:** type = eventbridge, available in 1.173.0+.
+               
+               > **NOTE:** type = cdn_events, available in 1.47.0+.
+               
+               > **NOTE:** type = eventbridge, available in 1.173.0+.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1568,7 +1580,7 @@ class Trigger(pulumi.CustomResource):
     @pulumi.getter
     def config(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The config of Function Compute trigger.It is valid when `type` is not "mns_topic".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+        The config of Function Compute trigger.It is valid when `type` is not "`mns_topic`".See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
         """
         return pulumi.get(self, "config")
 
@@ -1576,7 +1588,7 @@ class Trigger(pulumi.CustomResource):
     @pulumi.getter(name="configMns")
     def config_mns(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The config of Function Compute trigger when the type is "mns_topic".It is conflict with `config`.
+        The config of Function Compute trigger when the type is "`mns_topic`".It is conflict with `config`.
         """
         return pulumi.get(self, "config_mns")
 
@@ -1592,7 +1604,7 @@ class Trigger(pulumi.CustomResource):
     @pulumi.getter(name="lastModified")
     def last_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        The date this resource was last modified.
+        (String) The date this resource was last modified.
         """
         return pulumi.get(self, "last_modified")
 
@@ -1600,7 +1612,7 @@ class Trigger(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        The Function Compute trigger name. It is the only in one service and is conflict with "name_prefix".
+        The Function Compute trigger name. It is the only in one service and is conflict with "`name_prefix`".
         """
         return pulumi.get(self, "name")
 
@@ -1640,7 +1652,7 @@ class Trigger(pulumi.CustomResource):
     @pulumi.getter(name="triggerId")
     def trigger_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The Function Compute trigger ID.
+        (String) The Function Compute trigger ID.
         """
         return pulumi.get(self, "trigger_id")
 
@@ -1648,11 +1660,13 @@ class Trigger(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        The Type of the trigger. Valid values: ["oss", "log", "timer", "http", "mns_topic", "cdn_events", "eventbridge"].
+        The Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mns_topic`, `cdn_events`, `eventbridge`.
 
         > **NOTE:** Config does not support modification when type is mns_topic.
-        **NOTE:** type = cdn_events, available in 1.47.0+.
-        **NOTE:** type = eventbridge, available in 1.173.0+.
+
+        > **NOTE:** type = cdn_events, available in 1.47.0+.
+
+        > **NOTE:** type = eventbridge, available in 1.173.0+.
         """
         return pulumi.get(self, "type")
 

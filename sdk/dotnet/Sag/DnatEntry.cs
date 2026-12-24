@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Sag
         public Output<string> InternalPort { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        /// The protocol type. Valid values: `Any`, `Tcp`, `Udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         /// </summary>
         [Output("ipProtocol")]
         public Output<string> IpProtocol { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Sag
         public Output<string> SagId { get; private set; } = null!;
 
         /// <summary>
-        /// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        /// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string> InternalPort { get; set; } = null!;
 
         /// <summary>
-        /// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        /// The protocol type. Valid values: `Any`, `Tcp`, `Udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         /// </summary>
         [Input("ipProtocol", required: true)]
         public Input<string> IpProtocol { get; set; } = null!;
@@ -188,7 +188,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string> SagId { get; set; } = null!;
 
         /// <summary>
-        /// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        /// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? InternalPort { get; set; }
 
         /// <summary>
-        /// The protocol type. Valid values: TCP: Forwards packets of the TCP protocol. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
+        /// The protocol type. Valid values: `Any`, `Tcp`, `Udp`. UDP: Forwards packets of the UDP protocol. Any: Forwards packets of all protocols.
         /// </summary>
         [Input("ipProtocol")]
         public Input<string>? IpProtocol { get; set; }
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Sag
         public Input<string>? SagId { get; set; }
 
         /// <summary>
-        /// The DNAT type. Valid values: Intranet: DNAT of private IP addresses. Internet: DNAT of public IP addresses
+        /// The DNAT type. Valid values: `Internet`, `Intranet`. Internet: DNAT of public IP addresses
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

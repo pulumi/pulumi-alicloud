@@ -52,7 +52,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public partial class StageModel : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the Stage Model.
+        /// (String) The creation time of the Stage Model.
         /// </summary>
         [Output("createdTime")]
         public Output<string> CreatedTime { get; private set; } = null!;
@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The last modified time of the Stage Model.
+        /// (String) The last modified time of the Stage Model.
         /// </summary>
         [Output("modifiedTime")]
         public Output<string> ModifiedTime { get; private set; } = null!;
@@ -76,19 +76,19 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string> StageModelAlias { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Stage Model.
+        /// (String) The ID of the Stage Model.
         /// </summary>
         [Output("stageModelId")]
         public Output<string> StageModelId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        /// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `Cannot` be `RELEASE`, `PRE`, or `TEST`.
         /// </summary>
         [Output("stageModelName")]
         public Output<string> StageModelName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+        /// (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string> StageModelAlias { get; set; } = null!;
 
         /// <summary>
-        /// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        /// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `Cannot` be `RELEASE`, `PRE`, or `TEST`.
         /// </summary>
         [Input("stageModelName", required: true)]
         public Input<string> StageModelName { get; set; } = null!;
@@ -166,7 +166,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class StageModelState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the Stage Model.
+        /// (String) The creation time of the Stage Model.
         /// </summary>
         [Input("createdTime")]
         public Input<string>? CreatedTime { get; set; }
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The last modified time of the Stage Model.
+        /// (String) The last modified time of the Stage Model.
         /// </summary>
         [Input("modifiedTime")]
         public Input<string>? ModifiedTime { get; set; }
@@ -190,19 +190,19 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? StageModelAlias { get; set; }
 
         /// <summary>
-        /// The ID of the Stage Model.
+        /// (String) The ID of the Stage Model.
         /// </summary>
         [Input("stageModelId")]
         public Input<string>? StageModelId { get; set; }
 
         /// <summary>
-        /// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+        /// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `Cannot` be `RELEASE`, `PRE`, or `TEST`.
         /// </summary>
         [Input("stageModelName")]
         public Input<string>? StageModelName { get; set; }
 
         /// <summary>
-        /// The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+        /// (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

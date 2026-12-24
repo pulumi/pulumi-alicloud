@@ -102,23 +102,23 @@ export interface GetWafRulesetsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Waf Ruleset names.
+     * (List) A list of Waf Ruleset names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The WAF operation phase.
+     * (String) The WAF operation phase.
      */
     readonly phase: string;
     readonly queryArgs?: outputs.esa.GetWafRulesetsQueryArgs;
     /**
-     * A list of Waf Rulesets. Each element contains the following attributes:
+     * A list of Waf Rulesets.
      */
     readonly sets: outputs.esa.GetWafRulesetsSet[];
     readonly siteId: string;
     readonly siteVersion: number;
     /**
-     * The status of the rule set.
+     * (String) The status of the rule set.
      */
     readonly status?: string;
 }

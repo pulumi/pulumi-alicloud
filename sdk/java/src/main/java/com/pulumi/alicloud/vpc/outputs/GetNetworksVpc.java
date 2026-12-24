@@ -19,12 +19,12 @@ public final class GetNetworksVpc {
      */
     private String cidrBlock;
     /**
-     * @return Time of creation.
+     * @return (String) Time of creation.
      * 
      */
     private String creationTime;
     /**
-     * @return Description of the VPC
+     * @return (String) Description of the VPC
      * 
      */
     private String description;
@@ -34,22 +34,22 @@ public final class GetNetworksVpc {
      */
     private String dhcpOptionsSetId;
     /**
-     * @return The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+     * @return (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
      * 
      */
     private String dhcpOptionsSetStatus;
     /**
-     * @return Indicates whether the Domain Name System (DNS) feature is enabled.
+     * @return (String) Indicates whether the Domain Name System (DNS) feature is enabled.
      * 
      */
     private String dnsHostnameStatus;
     /**
-     * @return ID of the VPC.
+     * @return (String) ID of the VPC.
      * 
      */
     private String id;
     /**
-     * @return The IPv6 CIDR block of the VPC.
+     * @return (String) The IPv6 CIDR block of the VPC.
      * 
      */
     private String ipv6CidrBlock;
@@ -59,7 +59,7 @@ public final class GetNetworksVpc {
      */
     private Boolean isDefault;
     /**
-     * @return ID of the region where the VPC is located.
+     * @return (String) ID of the region where the VPC is located.
      * 
      */
     private String regionId;
@@ -69,22 +69,22 @@ public final class GetNetworksVpc {
      */
     private String resourceGroupId;
     /**
-     * @return Route table ID of the VRouter.
+     * @return (String) Route table ID of the VRouter.
      * 
      */
     private String routeTableId;
     /**
-     * @return The ID of the VRouter.
+     * @return (String) The ID of the VRouter.
      * 
      */
     private String routerId;
     /**
-     * @return A list of secondary IPv4 CIDR blocks of the VPC.
+     * @return (List) A list of secondary IPv4 CIDR blocks of the VPC.
      * 
      */
     private List<String> secondaryCidrBlocks;
     /**
-     * @return Filter results by a specific status. Valid value are `Pending` and `Available`.
+     * @return Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
      * 
      */
     private String status;
@@ -94,12 +94,12 @@ public final class GetNetworksVpc {
      */
     private Map<String,String> tags;
     /**
-     * @return A list of user CIDRs.
+     * @return (List) A list of user CIDRs.
      * 
      */
     private List<String> userCidrs;
     /**
-     * @return ID of the VPC.
+     * @return (String) ID of the VPC.
      * 
      */
     private String vpcId;
@@ -109,12 +109,12 @@ public final class GetNetworksVpc {
      */
     private String vpcName;
     /**
-     * @return ID of the VRouter.
+     * @return (String) ID of the VRouter.
      * 
      */
     private String vrouterId;
     /**
-     * @return List of vSwitch IDs in the specified VPC
+     * @return (List) List of vSwitch IDs in the specified VPC
      * 
      */
     private List<String> vswitchIds;
@@ -128,14 +128,14 @@ public final class GetNetworksVpc {
         return this.cidrBlock;
     }
     /**
-     * @return Time of creation.
+     * @return (String) Time of creation.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Description of the VPC
+     * @return (String) Description of the VPC
      * 
      */
     public String description() {
@@ -149,28 +149,28 @@ public final class GetNetworksVpc {
         return this.dhcpOptionsSetId;
     }
     /**
-     * @return The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+     * @return (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
      * 
      */
     public String dhcpOptionsSetStatus() {
         return this.dhcpOptionsSetStatus;
     }
     /**
-     * @return Indicates whether the Domain Name System (DNS) feature is enabled.
+     * @return (String) Indicates whether the Domain Name System (DNS) feature is enabled.
      * 
      */
     public String dnsHostnameStatus() {
         return this.dnsHostnameStatus;
     }
     /**
-     * @return ID of the VPC.
+     * @return (String) ID of the VPC.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The IPv6 CIDR block of the VPC.
+     * @return (String) The IPv6 CIDR block of the VPC.
      * 
      */
     public String ipv6CidrBlock() {
@@ -184,7 +184,7 @@ public final class GetNetworksVpc {
         return this.isDefault;
     }
     /**
-     * @return ID of the region where the VPC is located.
+     * @return (String) ID of the region where the VPC is located.
      * 
      */
     public String regionId() {
@@ -198,28 +198,28 @@ public final class GetNetworksVpc {
         return this.resourceGroupId;
     }
     /**
-     * @return Route table ID of the VRouter.
+     * @return (String) Route table ID of the VRouter.
      * 
      */
     public String routeTableId() {
         return this.routeTableId;
     }
     /**
-     * @return The ID of the VRouter.
+     * @return (String) The ID of the VRouter.
      * 
      */
     public String routerId() {
         return this.routerId;
     }
     /**
-     * @return A list of secondary IPv4 CIDR blocks of the VPC.
+     * @return (List) A list of secondary IPv4 CIDR blocks of the VPC.
      * 
      */
     public List<String> secondaryCidrBlocks() {
         return this.secondaryCidrBlocks;
     }
     /**
-     * @return Filter results by a specific status. Valid value are `Pending` and `Available`.
+     * @return Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
      * 
      */
     public String status() {
@@ -233,14 +233,14 @@ public final class GetNetworksVpc {
         return this.tags;
     }
     /**
-     * @return A list of user CIDRs.
+     * @return (List) A list of user CIDRs.
      * 
      */
     public List<String> userCidrs() {
         return this.userCidrs;
     }
     /**
-     * @return ID of the VPC.
+     * @return (String) ID of the VPC.
      * 
      */
     public String vpcId() {
@@ -254,14 +254,14 @@ public final class GetNetworksVpc {
         return this.vpcName;
     }
     /**
-     * @return ID of the VRouter.
+     * @return (String) ID of the VRouter.
      * 
      */
     public String vrouterId() {
         return this.vrouterId;
     }
     /**
-     * @return List of vSwitch IDs in the specified VPC
+     * @return (List) List of vSwitch IDs in the specified VPC
      * 
      */
     public List<String> vswitchIds() {

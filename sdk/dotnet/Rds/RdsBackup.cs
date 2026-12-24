@@ -30,19 +30,48 @@ namespace Pulumi.AliCloud.Rds
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var example = new AliCloud.Rds.Instance("example", new()
+    ///     var example = AliCloud.Rds.GetZones.Invoke(new()
     ///     {
     ///         Engine = "MySQL",
-    ///         EngineVersion = "5.6",
-    ///         InstanceType = "rds.mysql.t1.small",
-    ///         InstanceStorage = 30,
+    ///         EngineVersion = "8.0",
+    ///         InstanceChargeType = "PostPaid",
+    ///         Category = "HighAvailability",
+    ///         DbInstanceStorageType = "cloud_essd",
+    ///     });
+    /// 
+    ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+    ///     {
+    ///         VpcName = "terraform-example",
+    ///         CidrBlock = "172.16.0.0/16",
+    ///     });
+    /// 
+    ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+    ///     {
+    ///         VpcId = exampleNetwork.Id,
+    ///         CidrBlock = "172.16.0.0/24",
+    ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+    ///         VswitchName = "terraform-example",
+    ///     });
+    /// 
+    ///     var exampleInstance = new AliCloud.Rds.Instance("example", new()
+    ///     {
+    ///         Engine = "MySQL",
+    ///         EngineVersion = "8.0",
+    ///         InstanceType = "mysql.x2.large.2c",
+    ///         InstanceStorage = 20,
     ///         InstanceChargeType = "Postpaid",
-    ///         DbInstanceStorageType = "local_ssd",
+    ///         InstanceName = "terraform-example",
+    ///         VswitchId = exampleSwitch.Id,
+    ///         DbInstanceStorageType = "cloud_essd",
+    ///         SqlCollectorStatus = "Enabled",
+    ///         SqlCollectorConfigValue = 30,
     ///     });
     /// 
     ///     var exampleRdsBackup = new AliCloud.Rds.RdsBackup("example", new()
     ///     {
-    ///         DbInstanceId = example.Id,
+    ///         DbInstanceId = exampleInstance.Id,
+    ///         BackupMethod = "Snapshot",
+    ///         RemoveFromState = true,
     ///     });
     /// 
     /// });
@@ -62,10 +91,16 @@ namespace Pulumi.AliCloud.Rds
     public partial class RdsBackup : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The backup set ID.
+        /// (String) The backup set ID.
         /// </summary>
         [Output("backupId")]
         public Output<string> BackupId { get; private set; } = null!;
+
+        /// <summary>
+        /// (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+        /// </summary>
+        [Output("backupJobId")]
+        public Output<string> BackupJobId { get; private set; } = null!;
 
         /// <summary>
         /// The backup type. Valid values:
@@ -83,7 +118,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> BackupMethod { get; private set; } = null!;
 
         /// <summary>
-        /// When the database engine is SQL Server, `BackupStrategy` is set to `Db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        /// When the database engine is SQL Server, `BackupStrategy` is set to `Db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -121,19 +156,104 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> DbName { get; private set; } = null!;
 
         /// <summary>
+        /// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `BackupRetentionPeriod`.
+        /// 
+        /// &gt; **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `Db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `BackupRetentionPeriod` to be set. The provider rejects `ExpectExpireTime` at plan time when `BackupRetentionPeriod` is not set.
+        /// 
+        /// &gt; **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+        /// 
+        /// &gt; **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+        /// 
+        /// SQL Server single-database physical full backup with a retention period and an extended expire time:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = AliCloud.Rds.GetZones.Invoke(new()
+        ///     {
+        ///         Engine = "SQLServer",
+        ///         EngineVersion = "2019_ent",
+        ///         InstanceChargeType = "PostPaid",
+        ///         Category = "AlwaysOn",
+        ///         DbInstanceStorageType = "cloud_essd",
+        ///     });
+        /// 
+        ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+        ///     {
+        ///         VpcName = "terraform-example",
+        ///         CidrBlock = "172.16.0.0/16",
+        ///     });
+        /// 
+        ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+        ///     {
+        ///         VpcId = exampleNetwork.Id,
+        ///         CidrBlock = "172.16.0.0/24",
+        ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+        ///         VswitchName = "terraform-example",
+        ///     });
+        /// 
+        ///     var exampleInstance = new AliCloud.Rds.Instance("example", new()
+        ///     {
+        ///         Engine = "SQLServer",
+        ///         EngineVersion = "2019_ent",
+        ///         DbInstanceStorageType = "cloud_essd",
+        ///         InstanceType = "mssql.x4.medium.e2",
+        ///         InstanceStorage = 20,
+        ///         VswitchId = exampleSwitch.Id,
+        ///         InstanceName = "terraform-example",
+        ///         Category = "AlwaysOn",
+        ///         SqlCollectorStatus = "Enabled",
+        ///         SqlCollectorConfigValue = 30,
+        ///     });
+        /// 
+        ///     var exampleDatabase = new AliCloud.Rds.Database("example", new()
+        ///     {
+        ///         InstanceId = exampleInstance.Id,
+        ///         DataBaseName = "exampledb",
+        ///         CharacterSet = "Chinese_PRC_CI_AS",
+        ///     });
+        /// 
+        ///     // expect_expire_time only extends the expire time: the new point must be
+        ///     // later than the current expire time and no more than 730 days beyond it.
+        ///     // Use a fixed UTC time point inside that window; timestamp()-based
+        ///     // expressions change on every plan and never converge.
+        ///     var exampleRdsBackup = new AliCloud.Rds.RdsBackup("example", new()
+        ///     {
+        ///         DbInstanceId = exampleInstance.Id,
+        ///         BackupStrategy = "db",
+        ///         BackupMethod = "Physical",
+        ///         BackupType = "FullBackup",
+        ///         BackupRetentionPeriod = 7,
+        ///         DbName = exampleDatabase.DataBaseName,
+        ///         ExpectExpireTime = "2028-11-01T00:00Z",
+        ///         RemoveFromState = true,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
+        [Output("expectExpireTime")]
+        public Output<string> ExpectExpireTime { get; private set; } = null!;
+
+        /// <summary>
         /// Remove form state when resource cannot be deleted. Valid values: `True` and `False`.
         /// </summary>
         [Output("removeFromState")]
         public Output<bool?> RemoveFromState { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether the backup can be deleted.
+        /// (String) Indicates whether the backup can be deleted.
         /// </summary>
         [Output("storeStatus")]
         public Output<string> StoreStatus { get; private set; } = null!;
@@ -200,7 +320,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? BackupMethod { get; set; }
 
         /// <summary>
-        /// When the database engine is SQL Server, `BackupStrategy` is set to `Db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        /// When the database engine is SQL Server, `BackupStrategy` is set to `Db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -238,6 +358,91 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbName { get; set; }
 
         /// <summary>
+        /// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `BackupRetentionPeriod`.
+        /// 
+        /// &gt; **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `Db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `BackupRetentionPeriod` to be set. The provider rejects `ExpectExpireTime` at plan time when `BackupRetentionPeriod` is not set.
+        /// 
+        /// &gt; **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+        /// 
+        /// &gt; **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+        /// 
+        /// SQL Server single-database physical full backup with a retention period and an extended expire time:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = AliCloud.Rds.GetZones.Invoke(new()
+        ///     {
+        ///         Engine = "SQLServer",
+        ///         EngineVersion = "2019_ent",
+        ///         InstanceChargeType = "PostPaid",
+        ///         Category = "AlwaysOn",
+        ///         DbInstanceStorageType = "cloud_essd",
+        ///     });
+        /// 
+        ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+        ///     {
+        ///         VpcName = "terraform-example",
+        ///         CidrBlock = "172.16.0.0/16",
+        ///     });
+        /// 
+        ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+        ///     {
+        ///         VpcId = exampleNetwork.Id,
+        ///         CidrBlock = "172.16.0.0/24",
+        ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+        ///         VswitchName = "terraform-example",
+        ///     });
+        /// 
+        ///     var exampleInstance = new AliCloud.Rds.Instance("example", new()
+        ///     {
+        ///         Engine = "SQLServer",
+        ///         EngineVersion = "2019_ent",
+        ///         DbInstanceStorageType = "cloud_essd",
+        ///         InstanceType = "mssql.x4.medium.e2",
+        ///         InstanceStorage = 20,
+        ///         VswitchId = exampleSwitch.Id,
+        ///         InstanceName = "terraform-example",
+        ///         Category = "AlwaysOn",
+        ///         SqlCollectorStatus = "Enabled",
+        ///         SqlCollectorConfigValue = 30,
+        ///     });
+        /// 
+        ///     var exampleDatabase = new AliCloud.Rds.Database("example", new()
+        ///     {
+        ///         InstanceId = exampleInstance.Id,
+        ///         DataBaseName = "exampledb",
+        ///         CharacterSet = "Chinese_PRC_CI_AS",
+        ///     });
+        /// 
+        ///     // expect_expire_time only extends the expire time: the new point must be
+        ///     // later than the current expire time and no more than 730 days beyond it.
+        ///     // Use a fixed UTC time point inside that window; timestamp()-based
+        ///     // expressions change on every plan and never converge.
+        ///     var exampleRdsBackup = new AliCloud.Rds.RdsBackup("example", new()
+        ///     {
+        ///         DbInstanceId = exampleInstance.Id,
+        ///         BackupStrategy = "db",
+        ///         BackupMethod = "Physical",
+        ///         BackupType = "FullBackup",
+        ///         BackupRetentionPeriod = 7,
+        ///         DbName = exampleDatabase.DataBaseName,
+        ///         ExpectExpireTime = "2028-11-01T00:00Z",
+        ///         RemoveFromState = true,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
+        [Input("expectExpireTime")]
+        public Input<string>? ExpectExpireTime { get; set; }
+
+        /// <summary>
         /// Remove form state when resource cannot be deleted. Valid values: `True` and `False`.
         /// </summary>
         [Input("removeFromState")]
@@ -252,10 +457,16 @@ namespace Pulumi.AliCloud.Rds
     public sealed class RdsBackupState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The backup set ID.
+        /// (String) The backup set ID.
         /// </summary>
         [Input("backupId")]
         public Input<string>? BackupId { get; set; }
+
+        /// <summary>
+        /// (String, Available since v2.2.0) The backup job ID. This is a create-only attribute returned by the CreateBackup API. It cannot be recovered via Read or Import because DescribeBackups does not return this field.
+        /// </summary>
+        [Input("backupJobId")]
+        public Input<string>? BackupJobId { get; set; }
 
         /// <summary>
         /// The backup type. Valid values:
@@ -273,7 +484,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? BackupMethod { get; set; }
 
         /// <summary>
-        /// When the database engine is SQL Server, `BackupStrategy` is set to `Db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: 7 to 730 days, or - 1 (permanent retention).
+        /// When the database engine is SQL Server, `BackupStrategy` is set to `Db`, `BackupMethod` is `Physical`, and `BackupType` is `FullBackup`, you can specify the retention period for the backup set. Valid values: `7` to `730` days, or - 1 (permanent retention).
         /// 
         /// &gt; **NOTE:** This parameter is immutable. Changing it after creation has no effect.
         /// </summary>
@@ -311,19 +522,104 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbName { get; set; }
 
         /// <summary>
+        /// The expire time to extend the backup set to, in UTC format `yyyy-MM-ddTHH:mmZ`. Values with non-zero seconds are rejected at plan time: the API truncates them, which would leave a permanent diff. When set at creation, the provider calls ModifyBackupSetExpireTime right after the backup set is created; changing it afterwards updates the expire time in place. This parameter must be specified together with `BackupRetentionPeriod`.
+        /// 
+        /// &gt; **NOTE:** This parameter is supported only when the database engine is SQL Server, `BackupStrategy` is `Db`, `BackupMethod` is `Physical`, `BackupType` is `FullBackup` and the backup set is in the `Success` state, which also requires `BackupRetentionPeriod` to be set. The provider rejects `ExpectExpireTime` at plan time when `BackupRetentionPeriod` is not set.
+        /// 
+        /// &gt; **NOTE:** The specified time point cannot be earlier than the current expire time and cannot be more than 730 days later than it; the expire time can only be extended, never shortened. Use a fixed UTC time point at minute precision, as in the example below; expressions based on `timestamp()` are re-evaluated on every plan and never converge to a stable value.
+        /// 
+        /// &gt; **NOTE:** This attribute cannot be removed from the configuration once set. The API only supports extending the expire time.
+        /// 
+        /// SQL Server single-database physical full backup with a retention period and an extended expire time:
+        /// 
+        /// ```csharp
+        /// using System.Collections.Generic;
+        /// using System.Linq;
+        /// using Pulumi;
+        /// using AliCloud = Pulumi.AliCloud;
+        /// 
+        /// return await Deployment.RunAsync(() =&gt; 
+        /// {
+        ///     var example = AliCloud.Rds.GetZones.Invoke(new()
+        ///     {
+        ///         Engine = "SQLServer",
+        ///         EngineVersion = "2019_ent",
+        ///         InstanceChargeType = "PostPaid",
+        ///         Category = "AlwaysOn",
+        ///         DbInstanceStorageType = "cloud_essd",
+        ///     });
+        /// 
+        ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
+        ///     {
+        ///         VpcName = "terraform-example",
+        ///         CidrBlock = "172.16.0.0/16",
+        ///     });
+        /// 
+        ///     var exampleSwitch = new AliCloud.Vpc.Switch("example", new()
+        ///     {
+        ///         VpcId = exampleNetwork.Id,
+        ///         CidrBlock = "172.16.0.0/24",
+        ///         ZoneId = example.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
+        ///         VswitchName = "terraform-example",
+        ///     });
+        /// 
+        ///     var exampleInstance = new AliCloud.Rds.Instance("example", new()
+        ///     {
+        ///         Engine = "SQLServer",
+        ///         EngineVersion = "2019_ent",
+        ///         DbInstanceStorageType = "cloud_essd",
+        ///         InstanceType = "mssql.x4.medium.e2",
+        ///         InstanceStorage = 20,
+        ///         VswitchId = exampleSwitch.Id,
+        ///         InstanceName = "terraform-example",
+        ///         Category = "AlwaysOn",
+        ///         SqlCollectorStatus = "Enabled",
+        ///         SqlCollectorConfigValue = 30,
+        ///     });
+        /// 
+        ///     var exampleDatabase = new AliCloud.Rds.Database("example", new()
+        ///     {
+        ///         InstanceId = exampleInstance.Id,
+        ///         DataBaseName = "exampledb",
+        ///         CharacterSet = "Chinese_PRC_CI_AS",
+        ///     });
+        /// 
+        ///     // expect_expire_time only extends the expire time: the new point must be
+        ///     // later than the current expire time and no more than 730 days beyond it.
+        ///     // Use a fixed UTC time point inside that window; timestamp()-based
+        ///     // expressions change on every plan and never converge.
+        ///     var exampleRdsBackup = new AliCloud.Rds.RdsBackup("example", new()
+        ///     {
+        ///         DbInstanceId = exampleInstance.Id,
+        ///         BackupStrategy = "db",
+        ///         BackupMethod = "Physical",
+        ///         BackupType = "FullBackup",
+        ///         BackupRetentionPeriod = 7,
+        ///         DbName = exampleDatabase.DataBaseName,
+        ///         ExpectExpireTime = "2028-11-01T00:00Z",
+        ///         RemoveFromState = true,
+        ///     });
+        /// 
+        /// });
+        /// ```
+        /// </summary>
+        [Input("expectExpireTime")]
+        public Input<string>? ExpectExpireTime { get; set; }
+
+        /// <summary>
         /// Remove form state when resource cannot be deleted. Valid values: `True` and `False`.
         /// </summary>
         [Input("removeFromState")]
         public Input<bool>? RemoveFromState { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Indicates whether the backup can be deleted.
+        /// (String) Indicates whether the backup can be deleted.
         /// </summary>
         [Input("storeStatus")]
         public Input<string>? StoreStatus { get; set; }

@@ -17,7 +17,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     public static final PolicyArgs Empty = new PolicyArgs();
 
     /**
-     * The version of the policy. Default to v1.
+     * The version of the policy. Default to `v1`.
      * 
      * @deprecated Field &#39;default_version&#39; has been deprecated from provider version 1.90.0
      * 
@@ -27,7 +27,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> defaultVersion;
 
     /**
-     * @return The version of the policy. Default to v1.
+     * @return The version of the policy. Default to `v1`.
      * 
      * @deprecated Field &#39;default_version&#39; has been deprecated from provider version 1.90.0
      * 
@@ -110,7 +110,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultVersion The version of the policy. Default to v1.
+         * @param defaultVersion The version of the policy. Default to `v1`.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param defaultVersion The version of the policy. Default to v1.
+         * @param defaultVersion The version of the policy. Default to `v1`.
          * 
          * @return builder
          * 

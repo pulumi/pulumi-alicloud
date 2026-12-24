@@ -69,11 +69,11 @@ export interface GetCertificatesArgs {
  */
 export interface GetCertificatesResult {
     /**
-     * A list of Waf Certificates. Each element contains the following attributes:
+     * A list of Waf Certificates.
      */
     readonly certificates: outputs.waf.GetCertificatesCertificate[];
     /**
-     * The domain that you want to add to WAF.
+     * (String) The domain that you want to add to WAF.
      */
     readonly domain?: string;
     /**
@@ -82,12 +82,12 @@ export interface GetCertificatesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * WAF instance ID.
+     * (String) WAF instance ID.
      */
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of Certificate names.
+     * (List) A list of Certificate names.
      */
     readonly names: string[];
     readonly outputFile?: string;

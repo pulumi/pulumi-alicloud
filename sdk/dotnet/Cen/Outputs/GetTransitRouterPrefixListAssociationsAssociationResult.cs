@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterPrefixListAssociationsAssociationResult
     {
         /// <summary>
-        /// The ID of the Cen Transit Router Prefix List Association. It formats as `&lt;prefix_list_id&gt;:&lt;transit_router_id&gt;:&lt;transit_router_table_id&gt;:&lt;next_hop&gt;`.
+        /// (String) The ID of the Cen Transit Router Prefix List Association. It formats as `&lt;prefix_list_id&gt;:&lt;transit_router_id&gt;:&lt;transit_router_table_id&gt;:&lt;next_hop&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the next hop connection.
+        /// (String) The ID of the next hop connection.
         /// </summary>
         public readonly string NextHop;
         /// <summary>
-        /// The ID of the network instance associated with the next hop connection.
+        /// (String) The ID of the network instance associated with the next hop connection.
         /// </summary>
         public readonly string NextHopInstanceId;
         /// <summary>
-        /// The type of the next hop.
+        /// (String) The type of the next hop.
         /// </summary>
         public readonly string NextHopType;
         /// <summary>
@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string PrefixListId;
         /// <summary>
-        /// The status of the prefix list.
+        /// The status of the prefix list. Valid Value: `Active`, `Updating`. Valid values: `Active`, `Updating`.
         /// </summary>
         public readonly string Status;
         /// <summary>

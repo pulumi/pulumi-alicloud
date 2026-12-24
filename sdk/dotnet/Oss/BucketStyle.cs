@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// Style category, valid values: image, document, video.
+        /// Style category, valid values: `Image`, `Document`, `Video`.
         /// </summary>
         [Output("category")]
         public Output<string> Category { get; private set; } = null!;
@@ -88,7 +88,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Content { get; private set; } = null!;
 
         /// <summary>
-        /// Image Style Creation Time
+        /// (String) Image Style Creation Time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// Style category, valid values: image, document, video.
+        /// Style category, valid values: `Image`, `Document`, `Video`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -184,7 +184,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// Style category, valid values: image, document, video.
+        /// Style category, valid values: `Image`, `Document`, `Video`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -196,7 +196,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Content { get; set; }
 
         /// <summary>
-        /// Image Style Creation Time
+        /// (String) Image Style Creation Time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

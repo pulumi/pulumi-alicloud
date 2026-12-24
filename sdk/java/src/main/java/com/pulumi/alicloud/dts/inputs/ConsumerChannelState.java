@@ -16,14 +16,14 @@ public final class ConsumerChannelState extends com.pulumi.resources.ResourceArg
     public static final ConsumerChannelState Empty = new ConsumerChannelState();
 
     /**
-     * The ID of the consumer group.
+     * (String) The ID of the consumer group.
      * 
      */
     @Import(name="consumerGroupId")
     private @Nullable Output<String> consumerGroupId;
 
     /**
-     * @return The ID of the consumer group.
+     * @return (String) The ID of the consumer group.
      * 
      */
     public Optional<Output<String>> consumerGroupId() {
@@ -119,7 +119,7 @@ public final class ConsumerChannelState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param consumerGroupId The ID of the consumer group.
+         * @param consumerGroupId (String) The ID of the consumer group.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class ConsumerChannelState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param consumerGroupId The ID of the consumer group.
+         * @param consumerGroupId (String) The ID of the consumer group.
          * 
          * @return builder
          * 

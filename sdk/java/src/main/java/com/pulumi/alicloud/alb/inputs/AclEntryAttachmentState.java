@@ -84,14 +84,14 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+     * (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+     * @return (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
      * 
      */
     public Optional<Output<String>> status() {
@@ -227,7 +227,7 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+         * @param status (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
          * 
          * @return builder
          * 
@@ -238,7 +238,7 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
+         * @param status (String) The status of the resource. Only exported when `entry` is set. When `entries` is set, the status of each entry is exported in its `entries` block.
          * 
          * @return builder
          * 

@@ -41,24 +41,24 @@ class GetInstancesInstanceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str auto_renew: Auto renew.
-        :param _builtins.str cpu_number: The cpu core number of instance.
-        :param _builtins.str disk_category: The disk type of instance. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
-        :param _builtins.str engine_type: The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
-        :param _builtins.int expired_time: Instance expiration time.
-        :param _builtins.str id: The ID of the Instance.
-        :param _builtins.str instance_alias: The alias of the instance.
-        :param _builtins.str instance_class: The specification of the instance.
-        :param _builtins.str instance_id: The ID of the instance.
-        :param _builtins.str instance_storage: The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
-        :param _builtins.str memory_size: The memory size of instance.
-        :param _builtins.str network_type: Instance network type.
-        :param _builtins.str payment_type: The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
-        :param _builtins.str status: Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
-        :param _builtins.str vpc_connection_address: The vpc connection address of instance.
-        :param _builtins.str vpc_id: The ID of the virtual private cloud (VPC) that is connected to the instance.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone ID of the instance.
+        :param _builtins.str auto_renew: (String) Auto renew.
+        :param _builtins.str cpu_number: (String) The cpu core number of instance.
+        :param _builtins.str disk_category: (String) The disk type of instance. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk,`cloud_essd` refers to ESSD PL1 disk.
+        :param _builtins.str engine_type: The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
+        :param _builtins.int expired_time: (Int) Instance expiration time.
+        :param _builtins.str id: (String) The ID of the Instance.
+        :param _builtins.str instance_alias: (String) The alias of the instance.
+        :param _builtins.str instance_class: (String) The specification of the instance.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_storage: (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+        :param _builtins.str memory_size: (String) The memory size of instance.
+        :param _builtins.str network_type: (String) Instance network type.
+        :param _builtins.str payment_type: (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+        :param _builtins.str status: Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
+        :param _builtins.str vpc_connection_address: (String) The vpc connection address of instance.
+        :param _builtins.str vpc_id: (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The zone ID of the instance.
         """
         pulumi.set(__self__, "auto_renew", auto_renew)
         pulumi.set(__self__, "cpu_number", cpu_number)
@@ -83,7 +83,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="autoRenew")
     def auto_renew(self) -> _builtins.str:
         """
-        Auto renew.
+        (String) Auto renew.
         """
         return pulumi.get(self, "auto_renew")
 
@@ -91,7 +91,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="cpuNumber")
     def cpu_number(self) -> _builtins.str:
         """
-        The cpu core number of instance.
+        (String) The cpu core number of instance.
         """
         return pulumi.get(self, "cpu_number")
 
@@ -99,7 +99,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="diskCategory")
     def disk_category(self) -> _builtins.str:
         """
-        The disk type of instance. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk,cloud_essd refers to ESSD PL1 disk.
+        (String) The disk type of instance. `cloud_ssd` refers to SSD disk, `cloud_efficiency` refers to efficiency disk,`cloud_essd` refers to ESSD PL1 disk.
         """
         return pulumi.get(self, "disk_category")
 
@@ -107,7 +107,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="engineType")
     def engine_type(self) -> _builtins.str:
         """
-        The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️.
+        The engine type of instance. Enumerative: `tsdb_tsdb` refers to TSDB, `tsdb_influxdb` refers to TSDB for InfluxDB️. Valid values: `tsdb_influxdb`, `tsdb_tsdb`.
         """
         return pulumi.get(self, "engine_type")
 
@@ -115,7 +115,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.int:
         """
-        Instance expiration time.
+        (Int) Instance expiration time.
         """
         return pulumi.get(self, "expired_time")
 
@@ -123,7 +123,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Instance.
+        (String) The ID of the Instance.
         """
         return pulumi.get(self, "id")
 
@@ -131,7 +131,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceAlias")
     def instance_alias(self) -> _builtins.str:
         """
-        The alias of the instance.
+        (String) The alias of the instance.
         """
         return pulumi.get(self, "instance_alias")
 
@@ -139,7 +139,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> _builtins.str:
         """
-        The specification of the instance.
+        (String) The specification of the instance.
         """
         return pulumi.get(self, "instance_class")
 
@@ -147,7 +147,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -155,7 +155,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceStorage")
     def instance_storage(self) -> _builtins.str:
         """
-        The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+        (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
         """
         return pulumi.get(self, "instance_storage")
 
@@ -163,7 +163,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="memorySize")
     def memory_size(self) -> _builtins.str:
         """
-        The memory size of instance.
+        (String) The memory size of instance.
         """
         return pulumi.get(self, "memory_size")
 
@@ -171,7 +171,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        Instance network type.
+        (String) Instance network type.
         """
         return pulumi.get(self, "network_type")
 
@@ -179,7 +179,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
+        (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
         """
         return pulumi.get(self, "payment_type")
 
@@ -187,7 +187,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status, enumerative: ACTIVATION,DELETED, CREATING,CLASS_CHANGING,LOCKED.
+        Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`. Valid values: `ACTIVATION`, `CLASS_CHANGING`, `CREATING`, `DELETED`, `LOCKED`.
         """
         return pulumi.get(self, "status")
 
@@ -195,7 +195,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcConnectionAddress")
     def vpc_connection_address(self) -> _builtins.str:
         """
-        The vpc connection address of instance.
+        (String) The vpc connection address of instance.
         """
         return pulumi.get(self, "vpc_connection_address")
 
@@ -203,7 +203,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the virtual private cloud (VPC) that is connected to the instance.
+        (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -211,7 +211,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -219,7 +219,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the instance.
+        (String) The zone ID of the instance.
         """
         return pulumi.get(self, "zone_id")
 
@@ -231,9 +231,9 @@ class GetZonesZoneResult(dict):
                  local_name: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of zone.
-        :param _builtins.str local_name: The local name.
-        :param _builtins.str zone_id: The zone ID.
+        :param _builtins.str id: (String) The ID of zone.
+        :param _builtins.str local_name: (String) The local name.
+        :param _builtins.str zone_id: (String) The zone ID.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "local_name", local_name)
@@ -243,7 +243,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of zone.
+        (String) The ID of zone.
         """
         return pulumi.get(self, "id")
 
@@ -251,7 +251,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        The local name.
+        (String) The local name.
         """
         return pulumi.get(self, "local_name")
 
@@ -259,7 +259,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID.
+        (String) The zone ID.
         """
         return pulumi.get(self, "zone_id")
 

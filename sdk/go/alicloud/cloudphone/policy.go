@@ -79,11 +79,11 @@ import (
 type Policy struct {
 	pulumi.CustomResourceState
 
-	// Whether to turn on local camera redirection.
+	// Whether to turn on local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect pulumi.StringOutput `pulumi:"cameraRedirect"`
-	// Clipboard permissions.
+	// Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
 	Clipboard pulumi.StringOutput `pulumi:"clipboard"`
-	// Whether to lock the resolution.
+	// Whether to lock the resolution. Valid values: `on`, `off`.
 	LockResolution pulumi.StringOutput `pulumi:"lockResolution"`
 	// Network redirection. See `netRedirectPolicy` below.
 	NetRedirectPolicy PolicyNetRedirectPolicyOutput `pulumi:"netRedirectPolicy"`
@@ -125,11 +125,11 @@ func GetPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Policy resources.
 type policyState struct {
-	// Whether to turn on local camera redirection.
+	// Whether to turn on local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect *string `pulumi:"cameraRedirect"`
-	// Clipboard permissions.
+	// Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
 	Clipboard *string `pulumi:"clipboard"`
-	// Whether to lock the resolution.
+	// Whether to lock the resolution. Valid values: `on`, `off`.
 	LockResolution *string `pulumi:"lockResolution"`
 	// Network redirection. See `netRedirectPolicy` below.
 	NetRedirectPolicy *PolicyNetRedirectPolicy `pulumi:"netRedirectPolicy"`
@@ -142,11 +142,11 @@ type policyState struct {
 }
 
 type PolicyState struct {
-	// Whether to turn on local camera redirection.
+	// Whether to turn on local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect pulumi.StringPtrInput
-	// Clipboard permissions.
+	// Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
 	Clipboard pulumi.StringPtrInput
-	// Whether to lock the resolution.
+	// Whether to lock the resolution. Valid values: `on`, `off`.
 	LockResolution pulumi.StringPtrInput
 	// Network redirection. See `netRedirectPolicy` below.
 	NetRedirectPolicy PolicyNetRedirectPolicyPtrInput
@@ -169,11 +169,11 @@ func PolicyExists(ctx *pulumi.Context,
 }
 
 type policyArgs struct {
-	// Whether to turn on local camera redirection.
+	// Whether to turn on local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect *string `pulumi:"cameraRedirect"`
-	// Clipboard permissions.
+	// Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
 	Clipboard *string `pulumi:"clipboard"`
-	// Whether to lock the resolution.
+	// Whether to lock the resolution. Valid values: `on`, `off`.
 	LockResolution *string `pulumi:"lockResolution"`
 	// Network redirection. See `netRedirectPolicy` below.
 	NetRedirectPolicy *PolicyNetRedirectPolicy `pulumi:"netRedirectPolicy"`
@@ -187,11 +187,11 @@ type policyArgs struct {
 
 // The set of arguments for constructing a Policy resource.
 type PolicyArgs struct {
-	// Whether to turn on local camera redirection.
+	// Whether to turn on local camera redirection. Valid values: `on`, `off`.
 	CameraRedirect pulumi.StringPtrInput
-	// Clipboard permissions.
+	// Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
 	Clipboard pulumi.StringPtrInput
-	// Whether to lock the resolution.
+	// Whether to lock the resolution. Valid values: `on`, `off`.
 	LockResolution pulumi.StringPtrInput
 	// Network redirection. See `netRedirectPolicy` below.
 	NetRedirectPolicy PolicyNetRedirectPolicyPtrInput
@@ -290,17 +290,17 @@ func (o PolicyOutput) ToPolicyOutputWithContext(ctx context.Context) PolicyOutpu
 	return o
 }
 
-// Whether to turn on local camera redirection.
+// Whether to turn on local camera redirection. Valid values: `on`, `off`.
 func (o PolicyOutput) CameraRedirect() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.CameraRedirect }).(pulumi.StringOutput)
 }
 
-// Clipboard permissions.
+// Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
 func (o PolicyOutput) Clipboard() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.Clipboard }).(pulumi.StringOutput)
 }
 
-// Whether to lock the resolution.
+// Whether to lock the resolution. Valid values: `on`, `off`.
 func (o PolicyOutput) LockResolution() pulumi.StringOutput {
 	return o.ApplyT(func(v *Policy) pulumi.StringOutput { return v.LockResolution }).(pulumi.StringOutput)
 }

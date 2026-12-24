@@ -18,7 +18,8 @@ public final class ClusterDbClusterIpArrayArgs extends com.pulumi.resources.Reso
 
     /**
      * The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-     * **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+     * 
+     * &gt; **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
      * 
      */
     @Import(name="dbClusterIpArrayName")
@@ -26,7 +27,8 @@ public final class ClusterDbClusterIpArrayArgs extends com.pulumi.resources.Reso
 
     /**
      * @return The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-     * **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+     * 
+     * &gt; **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
      * 
      */
     public Optional<Output<String>> dbClusterIpArrayName() {
@@ -34,16 +36,24 @@ public final class ClusterDbClusterIpArrayArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-     * **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+     * The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
+     * 
+     * &gt; **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
      * 
      */
     @Import(name="modifyMode")
     private @Nullable Output<String> modifyMode;
 
     /**
-     * @return The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-     * **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+     * @return The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
+     * 
+     * &gt; **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
      * 
      */
     public Optional<Output<String>> modifyMode() {
@@ -93,7 +103,8 @@ public final class ClusterDbClusterIpArrayArgs extends com.pulumi.resources.Reso
 
         /**
          * @param dbClusterIpArrayName The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-         * **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+         * 
+         * &gt; **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
          * 
          * @return builder
          * 
@@ -105,7 +116,8 @@ public final class ClusterDbClusterIpArrayArgs extends com.pulumi.resources.Reso
 
         /**
          * @param dbClusterIpArrayName The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-         * **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+         * 
+         * &gt; **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
          * 
          * @return builder
          * 
@@ -115,8 +127,12 @@ public final class ClusterDbClusterIpArrayArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param modifyMode The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-         * **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+         * @param modifyMode The method for modifying the IP whitelist. Supported values:
+         * - `Cover`: Overwrites the original IP whitelist (default).
+         * - `Append`: Appends IP addresses.
+         * - `Delete`: Deletes IP addresses.
+         * 
+         * &gt; **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
          * 
          * @return builder
          * 
@@ -127,8 +143,12 @@ public final class ClusterDbClusterIpArrayArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param modifyMode The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-         * **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+         * @param modifyMode The method for modifying the IP whitelist. Supported values:
+         * - `Cover`: Overwrites the original IP whitelist (default).
+         * - `Append`: Appends IP addresses.
+         * - `Delete`: Deletes IP addresses.
+         * 
+         * &gt; **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
          * 
          * @return builder
          * 

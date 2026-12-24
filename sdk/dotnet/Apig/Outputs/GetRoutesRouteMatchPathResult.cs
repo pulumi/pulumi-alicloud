@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetRoutesRouteMatchPathResult
     {
         /// <summary>
-        /// The matching rule for the query parameter.
+        /// (String) The matching rule for the query parameter.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The parameter value.
+        /// (String) The parameter value.
         /// </summary>
         public readonly string Value;
 

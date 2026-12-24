@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigControlPlaneLogResult
     {
         /// <summary>
-        /// Whether to enable CNI.
+        /// (Bool) Whether to enable CNI.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The Service grid audit that to the project.
+        /// (String) The Service grid audit that to the project.
         /// </summary>
         public readonly string Project;
 

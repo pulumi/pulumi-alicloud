@@ -105,7 +105,7 @@ type WafRule struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
-	// The unique identifier of the WAF rule.
+	// (Int) The unique identifier of the WAF rule.
 	WafRuleId pulumi.IntOutput `pulumi:"wafRuleId"`
 }
 
@@ -161,7 +161,7 @@ type wafRuleState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion *int `pulumi:"siteVersion"`
-	// The unique identifier of the WAF rule.
+	// (Int) The unique identifier of the WAF rule.
 	WafRuleId *int `pulumi:"wafRuleId"`
 }
 
@@ -182,7 +182,7 @@ type WafRuleState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion pulumi.IntPtrInput
-	// The unique identifier of the WAF rule.
+	// (Int) The unique identifier of the WAF rule.
 	WafRuleId pulumi.IntPtrInput
 }
 
@@ -356,7 +356,7 @@ func (o WafRuleOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }
 
-// The unique identifier of the WAF rule.
+// (Int) The unique identifier of the WAF rule.
 func (o WafRuleOutput) WafRuleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *WafRule) pulumi.IntOutput { return v.WafRuleId }).(pulumi.IntOutput)
 }

@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZoneBindVpc {
     /**
-     * @return The region ID of the VPC.
+     * @return (String) The region ID of the VPC.
      * 
      */
     private String regionId;
     /**
-     * @return The name of the region where the VPC resides.
+     * @return (String) The name of the region where the VPC resides.
      * 
      */
     private String regionName;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The Name of the VPC.
+     * @return (String) The Name of the VPC.
      * 
      */
     private String vpcName;
 
     private GetZonesZoneBindVpc() {}
     /**
-     * @return The region ID of the VPC.
+     * @return (String) The region ID of the VPC.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The name of the region where the VPC resides.
+     * @return (String) The name of the region where the VPC resides.
      * 
      */
     public String regionName() {
         return this.regionName;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The Name of the VPC.
+     * @return (String) The Name of the VPC.
      * 
      */
     public String vpcName() {

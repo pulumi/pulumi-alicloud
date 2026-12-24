@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class VPCRouteEntryRoutePublishTarget {
     /**
-     * @return Route Publish Status
+     * @return (String) Route Publish Status
      * 
      */
     private @Nullable String publishStatus;
@@ -23,14 +23,14 @@ public final class VPCRouteEntryRoutePublishTarget {
      */
     private @Nullable String targetInstanceId;
     /**
-     * @return Route publish target type
+     * @return Route publish target type. Valid values: `ECR`.
      * 
      */
     private String targetType;
 
     private VPCRouteEntryRoutePublishTarget() {}
     /**
-     * @return Route Publish Status
+     * @return (String) Route Publish Status
      * 
      */
     public Optional<String> publishStatus() {
@@ -44,7 +44,7 @@ public final class VPCRouteEntryRoutePublishTarget {
         return Optional.ofNullable(this.targetInstanceId);
     }
     /**
-     * @return Route publish target type
+     * @return Route publish target type. Valid values: `ECR`.
      * 
      */
     public String targetType() {

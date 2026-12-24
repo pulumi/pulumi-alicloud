@@ -84,14 +84,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:polardb/batchTask:BatchTask")
 public class BatchTask extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the batch operation returned by the API.
+     * (String) The ID of the batch operation returned by the API.
      * 
      */
     @Export(name="batchId", refs={String.class}, tree="[0]")
     private Output<String> batchId;
 
     /**
-     * @return The ID of the batch operation returned by the API.
+     * @return (String) The ID of the batch operation returned by the API.
      * 
      */
     public Output<String> batchId() {
@@ -154,14 +154,14 @@ public class BatchTask extends com.pulumi.resources.CustomResource {
         return this.taskParams;
     }
     /**
-     * The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+     * (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
      * 
      */
     @Export(name="taskStatus", refs={String.class}, tree="[0]")
     private Output<String> taskStatus;
 
     /**
-     * @return The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+     * @return (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
      * 
      */
     public Output<String> taskStatus() {

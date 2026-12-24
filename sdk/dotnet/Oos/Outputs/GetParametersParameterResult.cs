@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Oos.Outputs
     public sealed class GetParametersParameterResult
     {
         /// <summary>
-        /// The constraints of the common parameter. **Note:** `Constraints` takes effect only if `EnableDetails` is set to `True`.
+        /// (String) The constraints of the common parameter.
         /// </summary>
         public readonly string Constraints;
         /// <summary>
-        /// The time when the common parameter was created.
+        /// (String) The time when the common parameter was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The user who created the common parameter.
+        /// (String) The user who created the common parameter.
         /// </summary>
         public readonly string CreatedBy;
         /// <summary>
-        /// The description of the common parameter.
+        /// (String) The description of the common parameter.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Parameter. Its value is same as `ParameterName`.
+        /// (String) The ID of the Parameter. Its value is same as `ParameterName`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the common parameter.
+        /// (String) The ID of the common parameter.
         /// </summary>
         public readonly string ParameterId;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string ParameterName;
         /// <summary>
-        /// The version number of the common parameter.
+        /// (Int) The version number of the common parameter.
         /// </summary>
         public readonly int ParameterVersion;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The share type of the common parameter.
+        /// (String) The share type of the common parameter.
         /// </summary>
         public readonly string ShareType;
         /// <summary>
@@ -62,15 +62,15 @@ namespace Pulumi.AliCloud.Oos.Outputs
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The user who updated the common parameter.
+        /// (String) The user who updated the common parameter.
         /// </summary>
         public readonly string UpdatedBy;
         /// <summary>
-        /// The time when the common parameter was updated.
+        /// (String) The time when the common parameter was updated.
         /// </summary>
         public readonly string UpdatedDate;
         /// <summary>
-        /// (Available since v1.231.0) The value of the common parameter. **Note:** `Value` takes effect only if `EnableDetails` is set to `True`.
+        /// (String, Available since v1.231.0) The value of the common parameter.
         /// </summary>
         public readonly string Value;
 

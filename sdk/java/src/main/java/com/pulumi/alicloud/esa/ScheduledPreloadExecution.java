@@ -127,14 +127,14 @@ public class ScheduledPreloadExecution extends com.pulumi.resources.CustomResour
         return this.interval;
     }
     /**
-     * The ID of the prefetch plan.
+     * (String) The ID of the prefetch plan.
      * 
      */
     @Export(name="scheduledPreloadExecutionId", refs={String.class}, tree="[0]")
     private Output<String> scheduledPreloadExecutionId;
 
     /**
-     * @return The ID of the prefetch plan.
+     * @return (String) The ID of the prefetch plan.
      * 
      */
     public Output<String> scheduledPreloadExecutionId() {
@@ -183,14 +183,14 @@ public class ScheduledPreloadExecution extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.startTime);
     }
     /**
-     * The status of the prefetch plan, including the following statuses.
+     * (String) The status of the prefetch plan, including the following statuses.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the prefetch plan, including the following statuses.
+     * @return (String) The status of the prefetch plan, including the following statuses.
      * 
      */
     public Output<String> status() {

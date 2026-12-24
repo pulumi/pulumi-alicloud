@@ -94,7 +94,7 @@ type VscMountPoint struct {
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
 	// The collection of ECS instances on which the HDFS file system is mounted. **The current property is not available**.
 	Instances VscMountPointInstanceArrayOutput `pulumi:"instances"`
-	// VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+	// (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
 	MountPointId pulumi.StringOutput `pulumi:"mountPointId"`
 }
 
@@ -139,7 +139,7 @@ type vscMountPointState struct {
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// The collection of ECS instances on which the HDFS file system is mounted. **The current property is not available**.
 	Instances []VscMountPointInstance `pulumi:"instances"`
-	// VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+	// (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
 	MountPointId *string `pulumi:"mountPointId"`
 }
 
@@ -152,7 +152,7 @@ type VscMountPointState struct {
 	FileSystemId pulumi.StringPtrInput
 	// The collection of ECS instances on which the HDFS file system is mounted. **The current property is not available**.
 	Instances VscMountPointInstanceArrayInput
-	// VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+	// (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
 	MountPointId pulumi.StringPtrInput
 }
 
@@ -292,7 +292,7 @@ func (o VscMountPointOutput) Instances() VscMountPointInstanceArrayOutput {
 	return o.ApplyT(func(v *VscMountPoint) VscMountPointInstanceArrayOutput { return v.Instances }).(VscMountPointInstanceArrayOutput)
 }
 
-// VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
+// (String) VSC mount point ID, which is the unique identifier of the vsc mount point and is used to access the associated HDFS file system.
 func (o VscMountPointOutput) MountPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VscMountPoint) pulumi.StringOutput { return v.MountPointId }).(pulumi.StringOutput)
 }

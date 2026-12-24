@@ -12,362 +12,362 @@ import java.util.Objects;
 @CustomType
 public final class GetDedicatedHostsHost {
     /**
-     * @return Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
+     * @return Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
      * 
      */
     private String allocationStatus;
     /**
-     * @return The ID of the bastion host with which the host is associated.
+     * @return (String) The ID of the bastion host with which the host is associated.
      * 
      */
     private String bastionInstanceId;
     /**
-     * @return The numeric value of the CPU over commit ratio of the dedicated cluster.
+     * @return (String) The numeric value of the CPU over commit ratio of the dedicated cluster.
      * 
      */
     private String cpuAllocationRatio;
     /**
-     * @return The number of CPU cores used by the host.
+     * @return (String) The number of CPU cores used by the host.
      * 
      */
     private String cpuUsed;
     /**
-     * @return The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the dedicated cluster in which the host is created.
+     * @return The ID of the dedicated cluster.
      * 
      */
     private String dedicatedHostGroupId;
     /**
-     * @return The ID of the host.
+     * @return (String) The ID of the host.
      * 
      */
     private String dedicatedHostId;
     /**
-     * @return The disk usage in percentage.
+     * @return (String) The disk usage in percentage.
      * 
      */
     private String diskAllocationRatio;
     /**
-     * @return The Elastic Compute Service (ECS) instance type.
+     * @return (String) The Elastic Compute Service (ECS) instance type.
      * 
      */
     private String ecsClassCode;
     /**
-     * @return The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     private String endTime;
     /**
-     * @return The type of the database engine that is used by the host.
+     * @return (String) The type of the database engine that is used by the host.
      * 
      */
     private String engine;
     /**
-     * @return The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     private String expiredTime;
     /**
-     * @return The instance type of the host.
+     * @return (String) The instance type of the host.
      * 
      */
     private String hostClass;
     /**
-     * @return The number of CPU cores specified for the host. Unit: `core`.
+     * @return (String) The number of CPU cores specified for the host. Unit: `core`.
      * 
      */
     private String hostCpu;
     /**
-     * @return The memory of the host. Unit: `GB`.
+     * @return (String) The memory of the host. Unit: `GB`.
      * 
      */
     private String hostMem;
     /**
-     * @return The name of the host.
+     * @return (String) The name of the host.
      * 
      */
     private String hostName;
     /**
-     * @return The total storage capacity of the host. Unit: `GB`.
+     * @return (String) The total storage capacity of the host. Unit: `GB`.
      * 
      */
     private String hostStorage;
     /**
-     * @return The storage type of the host.
+     * @return The storage type of the host. Valid values: `dhgLocalSsd` or `dhgCloudSsd`. `dhgLocalSsd`: specifies that the host uses local SSDs. `dhgCloudSsd`: specifies that the host uses enhanced SSDs (ESSDs).
      * 
      */
     private String hostType;
     /**
-     * @return The ID of the Dedicated Host. The value formats as `&lt;dedicated_host_group_id&gt;:&lt;dedicated_host_id&gt;`.
+     * @return (String) The ID of the Dedicated Host. The value formats as `&lt;dedicated_host_group_id&gt;:&lt;dedicated_host_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The image type of the host.
+     * @return (String) The image type of the host.
      * 
      */
     private String imageCategory;
     /**
-     * @return The IP address of the host.
+     * @return (String) The IP address of the host.
      * 
      */
     private String ipAddress;
     /**
-     * @return The memory usage in percentage.
+     * @return (String) The memory usage in percentage.
      * 
      */
     private String memAllocationRatio;
     /**
-     * @return The amount of memory used by the host. Unit: `GB`.
+     * @return (String) The amount of memory used by the host. Unit: `GB`.
      * 
      */
     private String memoryUsed;
     /**
-     * @return Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
+     * @return (String) Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
      * 
      */
     private String openPermission;
     /**
-     * @return The state of the host.
+     * @return The state of the host. Supported values:
      * 
      */
     private String status;
     /**
-     * @return The storage usage of the host. Unit: `GB`.
+     * @return (String) The storage usage of the host. Unit: `GB`.
      * 
      */
     private String storageUsed;
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The ID of the virtual private cloud (VPC) to which the host is connected.
+     * @return (String) The ID of the virtual private cloud (VPC) to which the host is connected.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID of the host.
+     * @return The ID of the zone.
      * 
      */
     private String zoneId;
 
     private GetDedicatedHostsHost() {}
     /**
-     * @return Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
+     * @return Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
      * 
      */
     public String allocationStatus() {
         return this.allocationStatus;
     }
     /**
-     * @return The ID of the bastion host with which the host is associated.
+     * @return (String) The ID of the bastion host with which the host is associated.
      * 
      */
     public String bastionInstanceId() {
         return this.bastionInstanceId;
     }
     /**
-     * @return The numeric value of the CPU over commit ratio of the dedicated cluster.
+     * @return (String) The numeric value of the CPU over commit ratio of the dedicated cluster.
      * 
      */
     public String cpuAllocationRatio() {
         return this.cpuAllocationRatio;
     }
     /**
-     * @return The number of CPU cores used by the host.
+     * @return (String) The number of CPU cores used by the host.
      * 
      */
     public String cpuUsed() {
         return this.cpuUsed;
     }
     /**
-     * @return The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the dedicated cluster in which the host is created.
+     * @return The ID of the dedicated cluster.
      * 
      */
     public String dedicatedHostGroupId() {
         return this.dedicatedHostGroupId;
     }
     /**
-     * @return The ID of the host.
+     * @return (String) The ID of the host.
      * 
      */
     public String dedicatedHostId() {
         return this.dedicatedHostId;
     }
     /**
-     * @return The disk usage in percentage.
+     * @return (String) The disk usage in percentage.
      * 
      */
     public String diskAllocationRatio() {
         return this.diskAllocationRatio;
     }
     /**
-     * @return The Elastic Compute Service (ECS) instance type.
+     * @return (String) The Elastic Compute Service (ECS) instance type.
      * 
      */
     public String ecsClassCode() {
         return this.ecsClassCode;
     }
     /**
-     * @return The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The type of the database engine that is used by the host.
+     * @return (String) The type of the database engine that is used by the host.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+     * @return (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The instance type of the host.
+     * @return (String) The instance type of the host.
      * 
      */
     public String hostClass() {
         return this.hostClass;
     }
     /**
-     * @return The number of CPU cores specified for the host. Unit: `core`.
+     * @return (String) The number of CPU cores specified for the host. Unit: `core`.
      * 
      */
     public String hostCpu() {
         return this.hostCpu;
     }
     /**
-     * @return The memory of the host. Unit: `GB`.
+     * @return (String) The memory of the host. Unit: `GB`.
      * 
      */
     public String hostMem() {
         return this.hostMem;
     }
     /**
-     * @return The name of the host.
+     * @return (String) The name of the host.
      * 
      */
     public String hostName() {
         return this.hostName;
     }
     /**
-     * @return The total storage capacity of the host. Unit: `GB`.
+     * @return (String) The total storage capacity of the host. Unit: `GB`.
      * 
      */
     public String hostStorage() {
         return this.hostStorage;
     }
     /**
-     * @return The storage type of the host.
+     * @return The storage type of the host. Valid values: `dhgLocalSsd` or `dhgCloudSsd`. `dhgLocalSsd`: specifies that the host uses local SSDs. `dhgCloudSsd`: specifies that the host uses enhanced SSDs (ESSDs).
      * 
      */
     public String hostType() {
         return this.hostType;
     }
     /**
-     * @return The ID of the Dedicated Host. The value formats as `&lt;dedicated_host_group_id&gt;:&lt;dedicated_host_id&gt;`.
+     * @return (String) The ID of the Dedicated Host. The value formats as `&lt;dedicated_host_group_id&gt;:&lt;dedicated_host_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The image type of the host.
+     * @return (String) The image type of the host.
      * 
      */
     public String imageCategory() {
         return this.imageCategory;
     }
     /**
-     * @return The IP address of the host.
+     * @return (String) The IP address of the host.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The memory usage in percentage.
+     * @return (String) The memory usage in percentage.
      * 
      */
     public String memAllocationRatio() {
         return this.memAllocationRatio;
     }
     /**
-     * @return The amount of memory used by the host. Unit: `GB`.
+     * @return (String) The amount of memory used by the host. Unit: `GB`.
      * 
      */
     public String memoryUsed() {
         return this.memoryUsed;
     }
     /**
-     * @return Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
+     * @return (String) Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
      * 
      */
     public String openPermission() {
         return this.openPermission;
     }
     /**
-     * @return The state of the host.
+     * @return The state of the host. Supported values:
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The storage usage of the host. Unit: `GB`.
+     * @return (String) The storage usage of the host. Unit: `GB`.
      * 
      */
     public String storageUsed() {
         return this.storageUsed;
     }
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The ID of the virtual private cloud (VPC) to which the host is connected.
+     * @return (String) The ID of the virtual private cloud (VPC) to which the host is connected.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID of the host.
+     * @return The ID of the zone.
      * 
      */
     public String zoneId() {

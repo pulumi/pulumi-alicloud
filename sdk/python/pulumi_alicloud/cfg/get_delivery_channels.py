@@ -54,7 +54,7 @@ class GetDeliveryChannelsResult:
     @pulumi.getter
     def channels(self) -> Sequence['outputs.GetDeliveryChannelsChannelResult']:
         """
-        A list of Config Delivery Channels. Each element contains the following attributes:
+        A list of Config Delivery Channels.
         """
         return pulumi.get(self, "channels")
 
@@ -70,7 +70,7 @@ class GetDeliveryChannelsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Config Delivery Channel IDs.
+        (List) A list of Config Delivery Channel IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetDeliveryChannelsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Config Delivery Channel names.
+        (List) A list of Config Delivery Channel names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetDeliveryChannelsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.int]:
         """
-        The status of the delivery channel.
+        (Int) The status of the delivery channel.
         """
         return pulumi.get(self, "status")
 

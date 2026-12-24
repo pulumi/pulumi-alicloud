@@ -134,7 +134,7 @@ export interface GetLoadBalancersArgs {
      */
     loadBalancerBusinessStatus?: string;
     /**
-     * Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+     * Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
      *
      * @deprecated Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.
      */
@@ -186,11 +186,11 @@ export interface GetLoadBalancersArgs {
  */
 export interface GetLoadBalancersResult {
     /**
-     * The type of IP address that the ALB instance uses to provide services.
+     * (String) The type of IP address that the ALB instance uses to provide services.
      */
     readonly addressType?: string;
     /**
-     * A list of Alb Load Balancers. Each element contains the following attributes:
+     * A list of Alb Load Balancers.
      */
     readonly balancers: outputs.alb.GetLoadBalancersBalancer[];
     readonly enableDetails?: boolean;
@@ -200,45 +200,45 @@ export interface GetLoadBalancersResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * (Available since v1.142.0) Load Balancing of the Service Status.
+     * (String, Available since v1.142.0) Load Balancing of the Service Status.
      */
     readonly loadBalancerBusinessStatus?: string;
     /**
-     * (Deprecated since v1.142.0) Load Balancing of the Service Status. **NOTE:** Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+     * (Deprecated since v1.142.0, String) Load Balancing of the Service Status.
      *
      * @deprecated Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.
      */
     readonly loadBalancerBussinessStatus?: string;
     readonly loadBalancerIds?: string[];
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     readonly loadBalancerName?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Load Balancer names.
+     * (List) A list of Load Balancer names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * (Available since v1.250.0) The zone status.
+     * (String, Available since v1.250.0) The zone status.
      */
     readonly status?: string;
     /**
-     * The tag of the resource.
+     * (Map) The tag of the resource.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
+     * (String) The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
      */
     readonly vpcId?: string;
     readonly vpcIds?: string[];
     /**
-     * The ID of the zone to which the ALB instance belongs.
+     * (String) The ID of the zone to which the ALB instance belongs.
      */
     readonly zoneId?: string;
 }
@@ -370,7 +370,7 @@ export interface GetLoadBalancersOutputArgs {
      */
     loadBalancerBusinessStatus?: pulumi.Input<string | undefined>;
     /**
-     * Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead.
+     * Field `loadBalancerBussinessStatus` has been deprecated from provider version 1.142.0. New field `loadBalancerBusinessStatus` instead. Valid values: `Abnormal`, `Normal`.
      *
      * @deprecated Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.
      */

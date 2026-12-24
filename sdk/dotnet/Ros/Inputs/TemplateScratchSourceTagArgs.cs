@@ -16,7 +16,9 @@ namespace Pulumi.AliCloud.Ros.Inputs
         private InputMap<string>? _resourceTags;
 
         /// <summary>
-        /// Source label. **NOTE:** A maximum of 10 source labels can be configured.
+        /// Source label.
+        /// 
+        /// &gt; **NOTE:** A maximum of 10 source labels can be configured.
         /// </summary>
         public InputMap<string> ResourceTags
         {
@@ -26,6 +28,12 @@ namespace Pulumi.AliCloud.Ros.Inputs
 
         [Input("resourceTypeFilters")]
         private InputList<string>? _resourceTypeFilters;
+
+        /// <summary>
+        /// Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+        /// 
+        /// &gt; **NOTE:** A maximum of `20` resource type filter can be configured.
+        /// </summary>
         public InputList<string> ResourceTypeFilters
         {
             get => _resourceTypeFilters ?? (_resourceTypeFilters = new InputList<string>());

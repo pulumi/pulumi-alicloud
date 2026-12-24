@@ -16,14 +16,14 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
     public static final ProvisionedProductOutputArgs Empty = new ProvisionedProductOutputArgs();
 
     /**
-     * Description of the output value defined in the template.
+     * (String) Description of the output value defined in the template.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return Description of the output value defined in the template.
+     * @return (String) Description of the output value defined in the template.
      * 
      */
     public Optional<Output<String>> description() {
@@ -31,14 +31,14 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The name of the output value defined in the template.
+     * (String) The name of the output value defined in the template.
      * 
      */
     @Import(name="outputKey")
     private @Nullable Output<String> outputKey;
 
     /**
-     * @return The name of the output value defined in the template.
+     * @return (String) The name of the output value defined in the template.
      * 
      */
     public Optional<Output<String>> outputKey() {
@@ -46,14 +46,14 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The content of the output value defined in the template.
+     * (String) The content of the output value defined in the template.
      * 
      */
     @Import(name="outputValue")
     private @Nullable Output<String> outputValue;
 
     /**
-     * @return The content of the output value defined in the template.
+     * @return (String) The content of the output value defined in the template.
      * 
      */
     public Optional<Output<String>> outputValue() {
@@ -87,7 +87,7 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param description Description of the output value defined in the template.
+         * @param description (String) Description of the output value defined in the template.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param description Description of the output value defined in the template.
+         * @param description (String) Description of the output value defined in the template.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param outputKey The name of the output value defined in the template.
+         * @param outputKey (String) The name of the output value defined in the template.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param outputKey The name of the output value defined in the template.
+         * @param outputKey (String) The name of the output value defined in the template.
          * 
          * @return builder
          * 
@@ -129,7 +129,7 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param outputValue The content of the output value defined in the template.
+         * @param outputValue (String) The content of the output value defined in the template.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class ProvisionedProductOutputArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param outputValue The content of the output value defined in the template.
+         * @param outputValue (String) The content of the output value defined in the template.
          * 
          * @return builder
          * 

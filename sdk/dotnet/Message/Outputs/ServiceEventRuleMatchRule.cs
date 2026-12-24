@@ -13,18 +13,9 @@ namespace Pulumi.AliCloud.Message.Outputs
     [OutputType]
     public sealed class ServiceEventRuleMatchRule
     {
-        /// <summary>
-        /// Match state. valid values: `True`, `False`.
-        /// </summary>
         public readonly string? MatchState;
         public readonly string? Name;
-        /// <summary>
-        /// Prefix matching rule.
-        /// </summary>
         public readonly string? Prefix;
-        /// <summary>
-        /// Suffix matching rule.
-        /// </summary>
         public readonly string? Suffix;
 
         [OutputConstructor]

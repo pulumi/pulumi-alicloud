@@ -87,22 +87,26 @@ type SupabaseProject struct {
 	// - Support for special characters:! @#$%^& *()_+-=
 	// - Length is 8~32 characters.
 	AccountPassword pulumi.StringOutput `pulumi:"accountPassword"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// cloud disk performance level
+	// The cloud disk performance level. Default value: `PL0`. Supported values:
+	// - `PL0`: PL0 performance level.
+	// - `PL1`: PL1 performance level.
+	// - `PL2`: PL2 performance level.
+	// - `PL3`: PL3 performance level.
 	DiskPerformanceLevel pulumi.StringOutput `pulumi:"diskPerformanceLevel"`
 	// The project name. The naming rules are as follows:
 	// - 1~128 characters in length.
 	// - Can only contain English letters, numbers, dashes (-) and underscores (_).
 	// - Must begin with an English letter or an underscore (_).
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
-	// The performance level of the Supabase instance.
+	// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
 	ProjectSpec pulumi.StringOutput `pulumi:"projectSpec"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The IP address whitelist.
 	SecurityIpLists pulumi.StringArrayOutput `pulumi:"securityIpLists"`
-	// The status of the Supabase instance.
+	// (String) The status of the Supabase instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The storage capacity of the instance. Unit: GB.
 	StorageSize pulumi.IntOutput `pulumi:"storageSize"`
@@ -177,22 +181,26 @@ type supabaseProjectState struct {
 	// - Support for special characters:! @#$%^& *()_+-=
 	// - Length is 8~32 characters.
 	AccountPassword *string `pulumi:"accountPassword"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// cloud disk performance level
+	// The cloud disk performance level. Default value: `PL0`. Supported values:
+	// - `PL0`: PL0 performance level.
+	// - `PL1`: PL1 performance level.
+	// - `PL2`: PL2 performance level.
+	// - `PL3`: PL3 performance level.
 	DiskPerformanceLevel *string `pulumi:"diskPerformanceLevel"`
 	// The project name. The naming rules are as follows:
 	// - 1~128 characters in length.
 	// - Can only contain English letters, numbers, dashes (-) and underscores (_).
 	// - Must begin with an English letter or an underscore (_).
 	ProjectName *string `pulumi:"projectName"`
-	// The performance level of the Supabase instance.
+	// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
 	ProjectSpec *string `pulumi:"projectSpec"`
-	// The region ID.
+	// (String) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The IP address whitelist.
 	SecurityIpLists []string `pulumi:"securityIpLists"`
-	// The status of the Supabase instance.
+	// (String) The status of the Supabase instance.
 	Status *string `pulumi:"status"`
 	// The storage capacity of the instance. Unit: GB.
 	StorageSize *int `pulumi:"storageSize"`
@@ -210,22 +218,26 @@ type SupabaseProjectState struct {
 	// - Support for special characters:! @#$%^& *()_+-=
 	// - Length is 8~32 characters.
 	AccountPassword pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// cloud disk performance level
+	// The cloud disk performance level. Default value: `PL0`. Supported values:
+	// - `PL0`: PL0 performance level.
+	// - `PL1`: PL1 performance level.
+	// - `PL2`: PL2 performance level.
+	// - `PL3`: PL3 performance level.
 	DiskPerformanceLevel pulumi.StringPtrInput
 	// The project name. The naming rules are as follows:
 	// - 1~128 characters in length.
 	// - Can only contain English letters, numbers, dashes (-) and underscores (_).
 	// - Must begin with an English letter or an underscore (_).
 	ProjectName pulumi.StringPtrInput
-	// The performance level of the Supabase instance.
+	// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
 	ProjectSpec pulumi.StringPtrInput
-	// The region ID.
+	// (String) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The IP address whitelist.
 	SecurityIpLists pulumi.StringArrayInput
-	// The status of the Supabase instance.
+	// (String) The status of the Supabase instance.
 	Status pulumi.StringPtrInput
 	// The storage capacity of the instance. Unit: GB.
 	StorageSize pulumi.IntPtrInput
@@ -253,14 +265,18 @@ type supabaseProjectArgs struct {
 	// - Support for special characters:! @#$%^& *()_+-=
 	// - Length is 8~32 characters.
 	AccountPassword string `pulumi:"accountPassword"`
-	// cloud disk performance level
+	// The cloud disk performance level. Default value: `PL0`. Supported values:
+	// - `PL0`: PL0 performance level.
+	// - `PL1`: PL1 performance level.
+	// - `PL2`: PL2 performance level.
+	// - `PL3`: PL3 performance level.
 	DiskPerformanceLevel *string `pulumi:"diskPerformanceLevel"`
 	// The project name. The naming rules are as follows:
 	// - 1~128 characters in length.
 	// - Can only contain English letters, numbers, dashes (-) and underscores (_).
 	// - Must begin with an English letter or an underscore (_).
 	ProjectName string `pulumi:"projectName"`
-	// The performance level of the Supabase instance.
+	// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
 	ProjectSpec string `pulumi:"projectSpec"`
 	// The IP address whitelist.
 	SecurityIpLists []string `pulumi:"securityIpLists"`
@@ -281,14 +297,18 @@ type SupabaseProjectArgs struct {
 	// - Support for special characters:! @#$%^& *()_+-=
 	// - Length is 8~32 characters.
 	AccountPassword pulumi.StringInput
-	// cloud disk performance level
+	// The cloud disk performance level. Default value: `PL0`. Supported values:
+	// - `PL0`: PL0 performance level.
+	// - `PL1`: PL1 performance level.
+	// - `PL2`: PL2 performance level.
+	// - `PL3`: PL3 performance level.
 	DiskPerformanceLevel pulumi.StringPtrInput
 	// The project name. The naming rules are as follows:
 	// - 1~128 characters in length.
 	// - Can only contain English letters, numbers, dashes (-) and underscores (_).
 	// - Must begin with an English letter or an underscore (_).
 	ProjectName pulumi.StringInput
-	// The performance level of the Supabase instance.
+	// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
 	ProjectSpec pulumi.StringInput
 	// The IP address whitelist.
 	SecurityIpLists pulumi.StringArrayInput
@@ -397,12 +417,16 @@ func (o SupabaseProjectOutput) AccountPassword() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringOutput { return v.AccountPassword }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o SupabaseProjectOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// cloud disk performance level
+// The cloud disk performance level. Default value: `PL0`. Supported values:
+// - `PL0`: PL0 performance level.
+// - `PL1`: PL1 performance level.
+// - `PL2`: PL2 performance level.
+// - `PL3`: PL3 performance level.
 func (o SupabaseProjectOutput) DiskPerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringOutput { return v.DiskPerformanceLevel }).(pulumi.StringOutput)
 }
@@ -415,12 +439,12 @@ func (o SupabaseProjectOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringOutput { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// The performance level of the Supabase instance.
+// The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
 func (o SupabaseProjectOutput) ProjectSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringOutput { return v.ProjectSpec }).(pulumi.StringOutput)
 }
 
-// The region ID.
+// (String) The region ID.
 func (o SupabaseProjectOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -430,7 +454,7 @@ func (o SupabaseProjectOutput) SecurityIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringArrayOutput { return v.SecurityIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The status of the Supabase instance.
+// (String) The status of the Supabase instance.
 func (o SupabaseProjectOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SupabaseProject) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -102,7 +102,7 @@ export class Ipv6Address extends pulumi.CustomResource {
      */
     declare public readonly addressType: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -122,7 +122,7 @@ export class Ipv6Address extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource.  Available, Pending and Deleting.
+     * (String) The status of the resource.  Available, Pending and Deleting.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -187,7 +187,7 @@ export interface Ipv6AddressState {
      */
     addressType?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -207,7 +207,7 @@ export interface Ipv6AddressState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.  Available, Pending and Deleting.
+     * (String) The status of the resource.  Available, Pending and Deleting.
      */
     status?: pulumi.Input<string | undefined>;
     /**

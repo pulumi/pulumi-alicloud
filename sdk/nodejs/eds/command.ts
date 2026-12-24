@@ -122,7 +122,7 @@ export class Command extends pulumi.CustomResource {
     }
 
     /**
-     * The Contents of the Script to Base64 Encoded Transmission.
+     * The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      */
     declare public readonly commandContent: pulumi.Output<string>;
     /**
@@ -138,7 +138,7 @@ export class Command extends pulumi.CustomResource {
      */
     declare public readonly desktopId: pulumi.Output<string>;
     /**
-     * Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+     * (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -193,7 +193,7 @@ export class Command extends pulumi.CustomResource {
  */
 export interface CommandState {
     /**
-     * The Contents of the Script to Base64 Encoded Transmission.
+     * The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      */
     commandContent?: pulumi.Input<string | undefined>;
     /**
@@ -209,7 +209,7 @@ export interface CommandState {
      */
     desktopId?: pulumi.Input<string | undefined>;
     /**
-     * Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+     * (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface CommandState {
  */
 export interface CommandArgs {
     /**
-     * The Contents of the Script to Base64 Encoded Transmission.
+     * The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      */
     commandContent: pulumi.Input<string>;
     /**

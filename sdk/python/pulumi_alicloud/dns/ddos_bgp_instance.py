@@ -42,7 +42,7 @@ class DdosBgpInstanceArgs:
         :param pulumi.Input[_builtins.int] base_bandwidth: The basic protection bandwidth of the Anti-DDoS Origin Enterprise instance. Default value: `20`. Valid values: `20`.
         :param pulumi.Input[_builtins.str] instance_name: The name of the instance.
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.259.0. New field `instance_name` instead.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The key of the tag that is added to the Anti-DDoS Origin instance.
         :param pulumi.Input[_builtins.str] type: The protection package type of the DDoS native protection instance. Default value: `Enterprise`. Valid values: `Enterprise`, `Professional`.
@@ -160,7 +160,7 @@ class DdosBgpInstanceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         """
         return pulumi.get(self, "period")
 
@@ -232,9 +232,9 @@ class _DdosBgpInstanceState:
                - `IPv6`
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.259.0. New field `instance_name` instead.
         :param pulumi.Input[_builtins.int] normal_bandwidth: The normal clean bandwidth. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
-        :param pulumi.Input[_builtins.str] status: (Available since v1.259.0) The status of the Instance.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.259.0) The status of the Instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The key of the tag that is added to the Anti-DDoS Origin instance.
         :param pulumi.Input[_builtins.str] type: The protection package type of the DDoS native protection instance. Default value: `Enterprise`. Valid values: `Enterprise`, `Professional`.
         """
@@ -357,7 +357,7 @@ class _DdosBgpInstanceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         """
         return pulumi.get(self, "period")
 
@@ -381,7 +381,7 @@ class _DdosBgpInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.259.0) The status of the Instance.
+        (String, Available since v1.259.0) The status of the Instance.
         """
         return pulumi.get(self, "status")
 
@@ -492,7 +492,7 @@ class DdosBgpInstance(pulumi.CustomResource):
                - `IPv6`
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.259.0. New field `instance_name` instead.
         :param pulumi.Input[_builtins.int] normal_bandwidth: The normal clean bandwidth. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The key of the tag that is added to the Anti-DDoS Origin instance.
         :param pulumi.Input[_builtins.str] type: The protection package type of the DDoS native protection instance. Default value: `Enterprise`. Valid values: `Enterprise`, `Professional`.
@@ -641,9 +641,9 @@ class DdosBgpInstance(pulumi.CustomResource):
                - `IPv6`
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.259.0. New field `instance_name` instead.
         :param pulumi.Input[_builtins.int] normal_bandwidth: The normal clean bandwidth. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         :param pulumi.Input[_builtins.str] resource_group_id: Resource Group ID
-        :param pulumi.Input[_builtins.str] status: (Available since v1.259.0) The status of the Instance.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.259.0) The status of the Instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The key of the tag that is added to the Anti-DDoS Origin instance.
         :param pulumi.Input[_builtins.str] type: The protection package type of the DDoS native protection instance. Default value: `Enterprise`. Valid values: `Enterprise`, `Professional`.
         """
@@ -758,7 +758,7 @@ class DdosBgpInstance(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify "period".
+        The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify "period".
         """
         return pulumi.get(self, "period")
 
@@ -774,7 +774,7 @@ class DdosBgpInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.259.0) The status of the Instance.
+        (String, Available since v1.259.0) The status of the Instance.
         """
         return pulumi.get(self, "status")
 

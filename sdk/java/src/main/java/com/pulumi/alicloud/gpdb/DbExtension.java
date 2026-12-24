@@ -107,7 +107,7 @@ import javax.annotation.Nullable;
  *             .extensionName("uuid-ossp")
  *             .dbInstanceId(defaultqsmpIy.id())
  *             .databaseName(defaultPPmRVa.databaseName())
- *             .isLaexampleVersion(true)
+ *             .isLatestVersion(true)
  *             .build());
  * 
  *     }
@@ -129,14 +129,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:gpdb/dbExtension:DbExtension")
 public class DbExtension extends com.pulumi.resources.CustomResource {
     /**
-     * Plug-in current version.
+     * (String) Plug-in current version.
      * 
      */
     @Export(name="currentVersion", refs={String.class}, tree="[0]")
     private Output<String> currentVersion;
 
     /**
-     * @return Plug-in current version.
+     * @return (String) Plug-in current version.
      * 
      */
     public Output<String> currentVersion() {
@@ -175,28 +175,28 @@ public class DbExtension extends com.pulumi.resources.CustomResource {
         return this.dbInstanceId;
     }
     /**
-     * Plug-in description.
+     * (String) Plug-in description.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output<String> description;
 
     /**
-     * @return Plug-in description.
+     * @return (String) Plug-in description.
      * 
      */
     public Output<String> description() {
         return this.description;
     }
     /**
-     * Plug-in id.
+     * (String) Plug-in id.
      * 
      */
     @Export(name="extensionId", refs={String.class}, tree="[0]")
     private Output<String> extensionId;
 
     /**
-     * @return Plug-in id.
+     * @return (String) Plug-in id.
      * 
      */
     public Output<String> extensionId() {
@@ -217,14 +217,14 @@ public class DbExtension extends com.pulumi.resources.CustomResource {
         return this.extensionName;
     }
     /**
-     * Whether the instance needs to be restarted for installation.
+     * (Bool) Whether the instance needs to be restarted for installation.
      * 
      */
     @Export(name="isInstallNeedRestart", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isInstallNeedRestart;
 
     /**
-     * @return Whether the instance needs to be restarted for installation.
+     * @return (Bool) Whether the instance needs to be restarted for installation.
      * 
      */
     public Output<Boolean> isInstallNeedRestart() {
@@ -245,28 +245,28 @@ public class DbExtension extends com.pulumi.resources.CustomResource {
         return this.isLatestVersion;
     }
     /**
-     * Plug-in latest version.
+     * (String) Plug-in latest version.
      * 
      */
     @Export(name="latestVersion", refs={String.class}, tree="[0]")
     private Output<String> latestVersion;
 
     /**
-     * @return Plug-in latest version.
+     * @return (String) Plug-in latest version.
      * 
      */
     public Output<String> latestVersion() {
         return this.latestVersion;
     }
     /**
-     * The status of the extension.
+     * (String) The status of the extension.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the extension.
+     * @return (String) The status of the extension.
      * 
      */
     public Output<String> status() {

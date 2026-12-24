@@ -25,6 +25,8 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.237.0.
  * 
+ * &gt; **NOTE:** `alicloud.sls.OssExportSink` and `alicloud.log.OssExport` provide the same capability of shipping data from a Logstore to OSS. This resource is based on the new SLS OSS export interface (CreateOSSExport of SLS API 2020-12-30), while `alicloud.log.OssExport` is based on the old interface and is no longer maintained. It is recommended to use this resource for new configurations. For details about the deprecated `alicloud.log.OssExport`, see alicloud_log_oss_export.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -121,7 +123,7 @@ import javax.annotation.Nullable;
  *                         )))
  *                     .bufferInterval("300")
  *                     .bufferSize("256")
- *                     .endpoint("https://oss-cn-shanghai-internal.aliyuncs.com")
+ *                     .endpoint("https://oss-cn-hangzhou-internal.aliyuncs.com")
  *                     .build())
  *                 .fromTime(1732165733)
  *                 .toTime(1732166733)
@@ -163,14 +165,14 @@ public class OssExportSink extends com.pulumi.resources.CustomResource {
         return this.configuration;
     }
     /**
-     * Creation time. Example value: 1718787534
+     * (Int) Creation time. Example value: 1718787534
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Creation time. Example value: 1718787534
+     * @return (Int) Creation time. Example value: 1718787534
      * 
      */
     public Output<Integer> createTime() {
@@ -233,14 +235,14 @@ public class OssExportSink extends com.pulumi.resources.CustomResource {
         return this.project;
     }
     /**
-     * The status of the post task. Example value: RUNNING
+     * (String) The status of the post task. Example value: RUNNING
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the post task. Example value: RUNNING
+     * @return (String) The status of the post task. Example value: RUNNING
      * 
      */
     public Output<String> status() {

@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccountDatabasePrivilege {
     /**
-     * @return The type of permission for the account.
+     * @return (String) The type of permission for the account.
      * 
      */
     private String accountPrivilege;
     /**
-     * @return The specific permissions corresponding to the type of account permissions.
+     * @return (String) The specific permissions corresponding to the type of account permissions.
      * 
      */
     private String accountPrivilegeDetail;
     /**
-     * @return Database name.
+     * @return (String) Database name.
      * 
      */
     private String dbName;
 
     private GetAccountsAccountDatabasePrivilege() {}
     /**
-     * @return The type of permission for the account.
+     * @return (String) The type of permission for the account.
      * 
      */
     public String accountPrivilege() {
         return this.accountPrivilege;
     }
     /**
-     * @return The specific permissions corresponding to the type of account permissions.
+     * @return (String) The specific permissions corresponding to the type of account permissions.
      * 
      */
     public String accountPrivilegeDetail() {
         return this.accountPrivilegeDetail;
     }
     /**
-     * @return Database name.
+     * @return (String) Database name.
      * 
      */
     public String dbName() {

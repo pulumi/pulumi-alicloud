@@ -128,23 +128,6 @@ import (
 //	}
 //
 // ```
-//
-// ## Argument Reference
-//
-// The following arguments are supported:
-//
-// * `ids` - (Optional)  A list of ENI IDs.
-// * `nameRegex` - (Optional) A regex string to filter results by ENI name.
-// * `vpcId` - (Optional) The VPC ID linked to ENIs.
-// * `vswitchId` - (Optional) The vSwitch ID linked to ENIs.
-// * `privateIp` - (Optional) The primary private IP address of the ENI.
-// * `securityGroupId` - (Optional) The security group ID linked to ENIs.
-// * `name` - (Optional) The name of the ENIs.
-// * `type` - (Optional) The type of ENIs, Only support for "Primary" or "Secondary".
-// * `instanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-// * `tags` - (Optional) A map of tags assigned to ENIs.
-// * `outputFile` - (Optional) The name of output file that saves the filter results.
-// * `resourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
 func GetNetworkInterfaces(ctx *pulumi.Context, args *GetNetworkInterfacesArgs, opts ...pulumi.InvokeOption) (*GetNetworkInterfacesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetNetworkInterfacesResult
@@ -157,33 +140,41 @@ func GetNetworkInterfaces(ctx *pulumi.Context, args *GetNetworkInterfacesArgs, o
 
 // A collection of arguments for invoking getNetworkInterfaces.
 type GetNetworkInterfacesArgs struct {
+	// A list of ENI IDs.
 	Ids []string `pulumi:"ids"`
-	// ID of the instance that the ENI is attached to.
+	// The ECS instance ID that the ENI is attached to.
 	InstanceId *string `pulumi:"instanceId"`
-	// Name of the ENI.
+	// The name of the ENIs. Deprecated; use `networkInterfaceName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
-	Name                 *string `pulumi:"name"`
-	NameRegex            *string `pulumi:"nameRegex"`
+	Name *string `pulumi:"name"`
+	// A regex string to filter results by ENI name.
+	NameRegex *string `pulumi:"nameRegex"`
+	// The name of the ENI.
 	NetworkInterfaceName *string `pulumi:"networkInterfaceName"`
-	OutputFile           *string `pulumi:"outputFile"`
-	PrimaryIpAddress     *string `pulumi:"primaryIpAddress"`
-	// Primary private IP of the ENI.
+	// The name of output file that saves the filter results.
+	OutputFile *string `pulumi:"outputFile"`
+	// The primary private IP address of the ENI.
+	PrimaryIpAddress *string `pulumi:"primaryIpAddress"`
+	// The primary private IP address of the ENI. Deprecated; use `primaryIpAddress` instead.
 	//
 	// Deprecated: Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
 	PrivateIp *string `pulumi:"privateIp"`
-	// The Id of resource group.
+	// The Id of resource group which the network interface belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
+	// The security group ID linked to ENIs.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	ServiceManaged  *bool   `pulumi:"serviceManaged"`
-	// Current status of the ENI.
+	// Whether the ENI is service managed.
+	ServiceManaged *bool `pulumi:"serviceManaged"`
+	// The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
 	Status *string `pulumi:"status"`
-	// A map of tags assigned to the ENI.
+	// A map of tags assigned to ENIs.
 	Tags map[string]string `pulumi:"tags"`
-	Type *string           `pulumi:"type"`
-	// ID of the VPC that the ENI belongs to.
+	// The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
+	Type *string `pulumi:"type"`
+	// The VPC ID linked to ENIs.
 	VpcId *string `pulumi:"vpcId"`
-	// ID of the vSwitch that the ENI is linked to.
+	// The vSwitch ID linked to ENIs.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -192,35 +183,40 @@ type GetNetworkInterfacesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// ID of the instance that the ENI is attached to.
+	// (String) ID of the instance that the ENI is attached to.
 	InstanceId *string `pulumi:"instanceId"`
-	// A list of ENIs. Each element contains the following attributes:
+	// A list of ENIs.
 	Interfaces []GetNetworkInterfacesInterface `pulumi:"interfaces"`
-	// Name of the ENI.
+	// (String) Name of the ENI.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
-	Name                 *string  `pulumi:"name"`
-	NameRegex            *string  `pulumi:"nameRegex"`
-	Names                []string `pulumi:"names"`
-	NetworkInterfaceName *string  `pulumi:"networkInterfaceName"`
-	OutputFile           *string  `pulumi:"outputFile"`
-	PrimaryIpAddress     *string  `pulumi:"primaryIpAddress"`
-	// Primary private IP of the ENI.
+	Name      *string `pulumi:"name"`
+	NameRegex *string `pulumi:"nameRegex"`
+	// (List) A list of ENI names.
+	Names []string `pulumi:"names"`
+	// (String) The name of the ENI.
+	NetworkInterfaceName *string `pulumi:"networkInterfaceName"`
+	OutputFile           *string `pulumi:"outputFile"`
+	// (String) The primary private IP address.
+	PrimaryIpAddress *string `pulumi:"primaryIpAddress"`
+	// (String) Primary private IP of the ENI.
 	//
 	// Deprecated: Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
 	PrivateIp *string `pulumi:"privateIp"`
-	// The Id of resource group.
+	// (String) The Id of resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	ServiceManaged  *bool   `pulumi:"serviceManaged"`
-	// Current status of the ENI.
+	// (Bool) Whether the ENI is service managed.
+	ServiceManaged *bool `pulumi:"serviceManaged"`
+	// (String) Current status of the ENI.
 	Status *string `pulumi:"status"`
-	// A map of tags assigned to the ENI.
+	// (Map) A map of tags assigned to the ENI.
 	Tags map[string]string `pulumi:"tags"`
-	Type *string           `pulumi:"type"`
-	// ID of the VPC that the ENI belongs to.
+	// (String) The type of the ENI.
+	Type *string `pulumi:"type"`
+	// (String) ID of the VPC that the ENI belongs to.
 	VpcId *string `pulumi:"vpcId"`
-	// ID of the vSwitch that the ENI is linked to.
+	// (String) ID of the vSwitch that the ENI is linked to.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
@@ -231,33 +227,41 @@ func GetNetworkInterfacesOutput(ctx *pulumi.Context, args GetNetworkInterfacesOu
 
 // A collection of arguments for invoking getNetworkInterfaces.
 type GetNetworkInterfacesOutputArgs struct {
+	// A list of ENI IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
-	// ID of the instance that the ENI is attached to.
+	// The ECS instance ID that the ENI is attached to.
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
-	// Name of the ENI.
+	// The name of the ENIs. Deprecated; use `networkInterfaceName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
-	Name                 pulumi.StringPtrInput `pulumi:"name"`
-	NameRegex            pulumi.StringPtrInput `pulumi:"nameRegex"`
+	Name pulumi.StringPtrInput `pulumi:"name"`
+	// A regex string to filter results by ENI name.
+	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
+	// The name of the ENI.
 	NetworkInterfaceName pulumi.StringPtrInput `pulumi:"networkInterfaceName"`
-	OutputFile           pulumi.StringPtrInput `pulumi:"outputFile"`
-	PrimaryIpAddress     pulumi.StringPtrInput `pulumi:"primaryIpAddress"`
-	// Primary private IP of the ENI.
+	// The name of output file that saves the filter results.
+	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
+	// The primary private IP address of the ENI.
+	PrimaryIpAddress pulumi.StringPtrInput `pulumi:"primaryIpAddress"`
+	// The primary private IP address of the ENI. Deprecated; use `primaryIpAddress` instead.
 	//
 	// Deprecated: Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
 	PrivateIp pulumi.StringPtrInput `pulumi:"privateIp"`
-	// The Id of resource group.
+	// The Id of resource group which the network interface belongs.
 	ResourceGroupId pulumi.StringPtrInput `pulumi:"resourceGroupId"`
+	// The security group ID linked to ENIs.
 	SecurityGroupId pulumi.StringPtrInput `pulumi:"securityGroupId"`
-	ServiceManaged  pulumi.BoolPtrInput   `pulumi:"serviceManaged"`
-	// Current status of the ENI.
+	// Whether the ENI is service managed.
+	ServiceManaged pulumi.BoolPtrInput `pulumi:"serviceManaged"`
+	// The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// A map of tags assigned to the ENI.
+	// A map of tags assigned to ENIs.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
-	// ID of the VPC that the ENI belongs to.
+	// The VPC ID linked to ENIs.
 	VpcId pulumi.StringPtrInput `pulumi:"vpcId"`
-	// ID of the vSwitch that the ENI is linked to.
+	// The vSwitch ID linked to ENIs.
 	VswitchId pulumi.StringPtrInput `pulumi:"vswitchId"`
 }
 
@@ -289,17 +293,17 @@ func (o GetNetworkInterfacesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// ID of the instance that the ENI is attached to.
+// (String) ID of the instance that the ENI is attached to.
 func (o GetNetworkInterfacesResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// A list of ENIs. Each element contains the following attributes:
+// A list of ENIs.
 func (o GetNetworkInterfacesResultOutput) Interfaces() GetNetworkInterfacesInterfaceArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) []GetNetworkInterfacesInterface { return v.Interfaces }).(GetNetworkInterfacesInterfaceArrayOutput)
 }
 
-// Name of the ENI.
+// (String) Name of the ENI.
 //
 // Deprecated: Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
 func (o GetNetworkInterfacesResultOutput) Name() pulumi.StringPtrOutput {
@@ -310,10 +314,12 @@ func (o GetNetworkInterfacesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of ENI names.
 func (o GetNetworkInterfacesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
+// (String) The name of the ENI.
 func (o GetNetworkInterfacesResultOutput) NetworkInterfaceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.NetworkInterfaceName }).(pulumi.StringPtrOutput)
 }
@@ -322,18 +328,19 @@ func (o GetNetworkInterfacesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The primary private IP address.
 func (o GetNetworkInterfacesResultOutput) PrimaryIpAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.PrimaryIpAddress }).(pulumi.StringPtrOutput)
 }
 
-// Primary private IP of the ENI.
+// (String) Primary private IP of the ENI.
 //
 // Deprecated: Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
 func (o GetNetworkInterfacesResultOutput) PrivateIp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.PrivateIp }).(pulumi.StringPtrOutput)
 }
 
-// The Id of resource group.
+// (String) The Id of resource group.
 func (o GetNetworkInterfacesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -342,30 +349,32 @@ func (o GetNetworkInterfacesResultOutput) SecurityGroupId() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
+// (Bool) Whether the ENI is service managed.
 func (o GetNetworkInterfacesResultOutput) ServiceManaged() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *bool { return v.ServiceManaged }).(pulumi.BoolPtrOutput)
 }
 
-// Current status of the ENI.
+// (String) Current status of the ENI.
 func (o GetNetworkInterfacesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A map of tags assigned to the ENI.
+// (Map) A map of tags assigned to the ENI.
 func (o GetNetworkInterfacesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// (String) The type of the ENI.
 func (o GetNetworkInterfacesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// ID of the VPC that the ENI belongs to.
+// (String) ID of the VPC that the ENI belongs to.
 func (o GetNetworkInterfacesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// ID of the vSwitch that the ENI is linked to.
+// (String) ID of the vSwitch that the ENI is linked to.
 func (o GetNetworkInterfacesResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworkInterfacesResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }

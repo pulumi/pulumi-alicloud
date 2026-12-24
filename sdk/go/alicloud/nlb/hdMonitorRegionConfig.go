@@ -71,7 +71,7 @@ type HdMonitorRegionConfig struct {
 	LogProject pulumi.StringOutput `pulumi:"logProject"`
 	// The name of the MetricStore.
 	MetricStore pulumi.StringOutput `pulumi:"metricStore"`
-	// The ID of the region in which the resource resides.
+	// (String) The ID of the region in which the resource resides.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 }
 
@@ -115,7 +115,7 @@ type hdMonitorRegionConfigState struct {
 	LogProject *string `pulumi:"logProject"`
 	// The name of the MetricStore.
 	MetricStore *string `pulumi:"metricStore"`
-	// The ID of the region in which the resource resides.
+	// (String) The ID of the region in which the resource resides.
 	RegionId *string `pulumi:"regionId"`
 }
 
@@ -124,7 +124,7 @@ type HdMonitorRegionConfigState struct {
 	LogProject pulumi.StringPtrInput
 	// The name of the MetricStore.
 	MetricStore pulumi.StringPtrInput
-	// The ID of the region in which the resource resides.
+	// (String) The ID of the region in which the resource resides.
 	RegionId pulumi.StringPtrInput
 }
 
@@ -250,7 +250,7 @@ func (o HdMonitorRegionConfigOutput) MetricStore() pulumi.StringOutput {
 	return o.ApplyT(func(v *HdMonitorRegionConfig) pulumi.StringOutput { return v.MetricStore }).(pulumi.StringOutput)
 }
 
-// The ID of the region in which the resource resides.
+// (String) The ID of the region in which the resource resides.
 func (o HdMonitorRegionConfigOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HdMonitorRegionConfig) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

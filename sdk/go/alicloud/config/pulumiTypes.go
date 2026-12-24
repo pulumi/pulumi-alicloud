@@ -13,215 +13,6 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
-type ReportTemplateReportScope struct {
-	// Key for reporting scope, currently supported:
-	// - AggregatorId
-	// - CompliancePackId
-	// - RuleId
-	Key *string `pulumi:"key"`
-	// The matching logic. Currently, only In is supported.
-	MatchType *string `pulumi:"matchType"`
-	// The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
-	Value *string `pulumi:"value"`
-}
-
-// ReportTemplateReportScopeInput is an input type that accepts ReportTemplateReportScopeArgs and ReportTemplateReportScopeOutput values.
-// You can construct a concrete instance of `ReportTemplateReportScopeInput` via:
-//
-//	ReportTemplateReportScopeArgs{...}
-type ReportTemplateReportScopeInput interface {
-	pulumi.Input
-
-	ToReportTemplateReportScopeOutput() ReportTemplateReportScopeOutput
-	ToReportTemplateReportScopeOutputWithContext(context.Context) ReportTemplateReportScopeOutput
-}
-
-type ReportTemplateReportScopeArgs struct {
-	// Key for reporting scope, currently supported:
-	// - AggregatorId
-	// - CompliancePackId
-	// - RuleId
-	Key pulumi.StringPtrInput `pulumi:"key"`
-	// The matching logic. Currently, only In is supported.
-	MatchType pulumi.StringPtrInput `pulumi:"matchType"`
-	// The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
-	Value pulumi.StringPtrInput `pulumi:"value"`
-}
-
-func (ReportTemplateReportScopeArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*ReportTemplateReportScope)(nil)).Elem()
-}
-
-func (i ReportTemplateReportScopeArgs) ToReportTemplateReportScopeOutput() ReportTemplateReportScopeOutput {
-	return i.ToReportTemplateReportScopeOutputWithContext(context.Background())
-}
-
-func (i ReportTemplateReportScopeArgs) ToReportTemplateReportScopeOutputWithContext(ctx context.Context) ReportTemplateReportScopeOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ReportTemplateReportScopeOutput)
-}
-
-// ReportTemplateReportScopeArrayInput is an input type that accepts ReportTemplateReportScopeArray and ReportTemplateReportScopeArrayOutput values.
-// You can construct a concrete instance of `ReportTemplateReportScopeArrayInput` via:
-//
-//	ReportTemplateReportScopeArray{ ReportTemplateReportScopeArgs{...} }
-type ReportTemplateReportScopeArrayInput interface {
-	pulumi.Input
-
-	ToReportTemplateReportScopeArrayOutput() ReportTemplateReportScopeArrayOutput
-	ToReportTemplateReportScopeArrayOutputWithContext(context.Context) ReportTemplateReportScopeArrayOutput
-}
-
-type ReportTemplateReportScopeArray []ReportTemplateReportScopeInput
-
-func (ReportTemplateReportScopeArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ReportTemplateReportScope)(nil)).Elem()
-}
-
-func (i ReportTemplateReportScopeArray) ToReportTemplateReportScopeArrayOutput() ReportTemplateReportScopeArrayOutput {
-	return i.ToReportTemplateReportScopeArrayOutputWithContext(context.Background())
-}
-
-func (i ReportTemplateReportScopeArray) ToReportTemplateReportScopeArrayOutputWithContext(ctx context.Context) ReportTemplateReportScopeArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ReportTemplateReportScopeArrayOutput)
-}
-
-type ReportTemplateReportScopeOutput struct{ *pulumi.OutputState }
-
-func (ReportTemplateReportScopeOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*ReportTemplateReportScope)(nil)).Elem()
-}
-
-func (o ReportTemplateReportScopeOutput) ToReportTemplateReportScopeOutput() ReportTemplateReportScopeOutput {
-	return o
-}
-
-func (o ReportTemplateReportScopeOutput) ToReportTemplateReportScopeOutputWithContext(ctx context.Context) ReportTemplateReportScopeOutput {
-	return o
-}
-
-// Key for reporting scope, currently supported:
-// - AggregatorId
-// - CompliancePackId
-// - RuleId
-func (o ReportTemplateReportScopeOutput) Key() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ReportTemplateReportScope) *string { return v.Key }).(pulumi.StringPtrOutput)
-}
-
-// The matching logic. Currently, only In is supported.
-func (o ReportTemplateReportScopeOutput) MatchType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ReportTemplateReportScope) *string { return v.MatchType }).(pulumi.StringPtrOutput)
-}
-
-// The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
-func (o ReportTemplateReportScopeOutput) Value() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v ReportTemplateReportScope) *string { return v.Value }).(pulumi.StringPtrOutput)
-}
-
-type ReportTemplateReportScopeArrayOutput struct{ *pulumi.OutputState }
-
-func (ReportTemplateReportScopeArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]ReportTemplateReportScope)(nil)).Elem()
-}
-
-func (o ReportTemplateReportScopeArrayOutput) ToReportTemplateReportScopeArrayOutput() ReportTemplateReportScopeArrayOutput {
-	return o
-}
-
-func (o ReportTemplateReportScopeArrayOutput) ToReportTemplateReportScopeArrayOutputWithContext(ctx context.Context) ReportTemplateReportScopeArrayOutput {
-	return o
-}
-
-func (o ReportTemplateReportScopeArrayOutput) Index(i pulumi.IntInput) ReportTemplateReportScopeOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ReportTemplateReportScope {
-		return vs[0].([]ReportTemplateReportScope)[vs[1].(int)]
-	}).(ReportTemplateReportScopeOutput)
-}
-
-type AssumeRole struct {
-	ExternalId *string `pulumi:"externalId"`
-	// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
-	Policy *string `pulumi:"policy"`
-	// The ARN of a RAM role to assume prior to making API calls.
-	RoleArn string `pulumi:"roleArn"`
-	// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
-	SessionExpiration *int `pulumi:"sessionExpiration"`
-	// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
-	SessionName *string `pulumi:"sessionName"`
-}
-
-// AssumeRoleInput is an input type that accepts AssumeRoleArgs and AssumeRoleOutput values.
-// You can construct a concrete instance of `AssumeRoleInput` via:
-//
-//	AssumeRoleArgs{...}
-type AssumeRoleInput interface {
-	pulumi.Input
-
-	ToAssumeRoleOutput() AssumeRoleOutput
-	ToAssumeRoleOutputWithContext(context.Context) AssumeRoleOutput
-}
-
-type AssumeRoleArgs struct {
-	ExternalId pulumi.StringPtrInput `pulumi:"externalId"`
-	// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
-	Policy pulumi.StringPtrInput `pulumi:"policy"`
-	// The ARN of a RAM role to assume prior to making API calls.
-	RoleArn pulumi.StringInput `pulumi:"roleArn"`
-	// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
-	SessionExpiration pulumi.IntPtrInput `pulumi:"sessionExpiration"`
-	// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
-	SessionName pulumi.StringPtrInput `pulumi:"sessionName"`
-}
-
-func (AssumeRoleArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*AssumeRole)(nil)).Elem()
-}
-
-func (i AssumeRoleArgs) ToAssumeRoleOutput() AssumeRoleOutput {
-	return i.ToAssumeRoleOutputWithContext(context.Background())
-}
-
-func (i AssumeRoleArgs) ToAssumeRoleOutputWithContext(ctx context.Context) AssumeRoleOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(AssumeRoleOutput)
-}
-
-type AssumeRoleOutput struct{ *pulumi.OutputState }
-
-func (AssumeRoleOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*AssumeRole)(nil)).Elem()
-}
-
-func (o AssumeRoleOutput) ToAssumeRoleOutput() AssumeRoleOutput {
-	return o
-}
-
-func (o AssumeRoleOutput) ToAssumeRoleOutputWithContext(ctx context.Context) AssumeRoleOutput {
-	return o
-}
-
-func (o AssumeRoleOutput) ExternalId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AssumeRole) *string { return v.ExternalId }).(pulumi.StringPtrOutput)
-}
-
-// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
-func (o AssumeRoleOutput) Policy() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AssumeRole) *string { return v.Policy }).(pulumi.StringPtrOutput)
-}
-
-// The ARN of a RAM role to assume prior to making API calls.
-func (o AssumeRoleOutput) RoleArn() pulumi.StringOutput {
-	return o.ApplyT(func(v AssumeRole) string { return v.RoleArn }).(pulumi.StringOutput)
-}
-
-// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
-func (o AssumeRoleOutput) SessionExpiration() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v AssumeRole) *int { return v.SessionExpiration }).(pulumi.IntPtrOutput)
-}
-
-// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
-func (o AssumeRoleOutput) SessionName() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v AssumeRole) *string { return v.SessionName }).(pulumi.StringPtrOutput)
-}
-
 type AssumeRoleWithOidc struct {
 	// ARN of the OIDC IdP.
 	OidcProviderArn string  `pulumi:"oidcProviderArn"`
@@ -234,7 +25,7 @@ type AssumeRoleWithOidc struct {
 	RoleArn string `pulumi:"roleArn"`
 	// The custom name of the role session. Set this parameter based on your business requirements. In most cases, this parameter is set to the identity of the user who calls the operation, for example, the username.
 	RoleSessionName *string `pulumi:"roleSessionName"`
-	// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+	// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
 	SessionExpiration *int `pulumi:"sessionExpiration"`
 }
 
@@ -261,7 +52,7 @@ type AssumeRoleWithOidcArgs struct {
 	RoleArn pulumi.StringInput `pulumi:"roleArn"`
 	// The custom name of the role session. Set this parameter based on your business requirements. In most cases, this parameter is set to the identity of the user who calls the operation, for example, the username.
 	RoleSessionName pulumi.StringPtrInput `pulumi:"roleSessionName"`
-	// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+	// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
 	SessionExpiration pulumi.IntPtrInput `pulumi:"sessionExpiration"`
 }
 
@@ -320,9 +111,139 @@ func (o AssumeRoleWithOidcOutput) RoleSessionName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v AssumeRoleWithOidc) *string { return v.RoleSessionName }).(pulumi.StringPtrOutput)
 }
 
-// The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+// The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
 func (o AssumeRoleWithOidcOutput) SessionExpiration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AssumeRoleWithOidc) *int { return v.SessionExpiration }).(pulumi.IntPtrOutput)
+}
+
+type AssumeRoles struct {
+	ExternalId *string `pulumi:"externalId"`
+	// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+	Policy *string `pulumi:"policy"`
+	// The ARN of a RAM role to assume prior to making API calls.
+	RoleArn *string `pulumi:"roleArn"`
+	// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
+	SessionExpiration *int `pulumi:"sessionExpiration"`
+	// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
+	SessionName *string `pulumi:"sessionName"`
+}
+
+// AssumeRolesInput is an input type that accepts AssumeRolesArgs and AssumeRolesOutput values.
+// You can construct a concrete instance of `AssumeRolesInput` via:
+//
+//	AssumeRolesArgs{...}
+type AssumeRolesInput interface {
+	pulumi.Input
+
+	ToAssumeRolesOutput() AssumeRolesOutput
+	ToAssumeRolesOutputWithContext(context.Context) AssumeRolesOutput
+}
+
+type AssumeRolesArgs struct {
+	ExternalId pulumi.StringPtrInput `pulumi:"externalId"`
+	// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+	Policy pulumi.StringPtrInput `pulumi:"policy"`
+	// The ARN of a RAM role to assume prior to making API calls.
+	RoleArn pulumi.StringPtrInput `pulumi:"roleArn"`
+	// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
+	SessionExpiration pulumi.IntPtrInput `pulumi:"sessionExpiration"`
+	// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
+	SessionName pulumi.StringPtrInput `pulumi:"sessionName"`
+}
+
+func (AssumeRolesArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*AssumeRoles)(nil)).Elem()
+}
+
+func (i AssumeRolesArgs) ToAssumeRolesOutput() AssumeRolesOutput {
+	return i.ToAssumeRolesOutputWithContext(context.Background())
+}
+
+func (i AssumeRolesArgs) ToAssumeRolesOutputWithContext(ctx context.Context) AssumeRolesOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AssumeRolesOutput)
+}
+
+// AssumeRolesArrayInput is an input type that accepts AssumeRolesArray and AssumeRolesArrayOutput values.
+// You can construct a concrete instance of `AssumeRolesArrayInput` via:
+//
+//	AssumeRolesArray{ AssumeRolesArgs{...} }
+type AssumeRolesArrayInput interface {
+	pulumi.Input
+
+	ToAssumeRolesArrayOutput() AssumeRolesArrayOutput
+	ToAssumeRolesArrayOutputWithContext(context.Context) AssumeRolesArrayOutput
+}
+
+type AssumeRolesArray []AssumeRolesInput
+
+func (AssumeRolesArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AssumeRoles)(nil)).Elem()
+}
+
+func (i AssumeRolesArray) ToAssumeRolesArrayOutput() AssumeRolesArrayOutput {
+	return i.ToAssumeRolesArrayOutputWithContext(context.Background())
+}
+
+func (i AssumeRolesArray) ToAssumeRolesArrayOutputWithContext(ctx context.Context) AssumeRolesArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(AssumeRolesArrayOutput)
+}
+
+type AssumeRolesOutput struct{ *pulumi.OutputState }
+
+func (AssumeRolesOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*AssumeRoles)(nil)).Elem()
+}
+
+func (o AssumeRolesOutput) ToAssumeRolesOutput() AssumeRolesOutput {
+	return o
+}
+
+func (o AssumeRolesOutput) ToAssumeRolesOutputWithContext(ctx context.Context) AssumeRolesOutput {
+	return o
+}
+
+func (o AssumeRolesOutput) ExternalId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AssumeRoles) *string { return v.ExternalId }).(pulumi.StringPtrOutput)
+}
+
+// The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+func (o AssumeRolesOutput) Policy() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AssumeRoles) *string { return v.Policy }).(pulumi.StringPtrOutput)
+}
+
+// The ARN of a RAM role to assume prior to making API calls.
+func (o AssumeRolesOutput) RoleArn() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AssumeRoles) *string { return v.RoleArn }).(pulumi.StringPtrOutput)
+}
+
+// The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
+func (o AssumeRolesOutput) SessionExpiration() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v AssumeRoles) *int { return v.SessionExpiration }).(pulumi.IntPtrOutput)
+}
+
+// The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
+func (o AssumeRolesOutput) SessionName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v AssumeRoles) *string { return v.SessionName }).(pulumi.StringPtrOutput)
+}
+
+type AssumeRolesArrayOutput struct{ *pulumi.OutputState }
+
+func (AssumeRolesArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]AssumeRoles)(nil)).Elem()
+}
+
+func (o AssumeRolesArrayOutput) ToAssumeRolesArrayOutput() AssumeRolesArrayOutput {
+	return o
+}
+
+func (o AssumeRolesArrayOutput) ToAssumeRolesArrayOutputWithContext(ctx context.Context) AssumeRolesArrayOutput {
+	return o
+}
+
+func (o AssumeRolesArrayOutput) Index(i pulumi.IntInput) AssumeRolesOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) AssumeRoles {
+		return vs[0].([]AssumeRoles)[vs[1].(int)]
+	}).(AssumeRolesOutput)
 }
 
 type Endpoints struct {
@@ -519,7 +440,9 @@ type Endpoints struct {
 	Iot *string `pulumi:"iot"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom KMS endpoints.
 	Kms *string `pulumi:"kms"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+	//
+	// Deprecated: Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Kvstore *string `pulumi:"kvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Location Service endpoints.
 	Location *string `pulumi:"location"`
@@ -557,8 +480,10 @@ type Endpoints struct {
 	Opensearch *string `pulumi:"opensearch"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom OSS endpoints.
 	Oss *string `pulumi:"oss"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+	// Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
 	Ots *string `pulumi:"ots"`
+	// Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+	OtsOpenapi *string `pulumi:"otsOpenapi"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
 	Polardb *string `pulumi:"polardb"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom DRDS endpoints.
@@ -573,13 +498,15 @@ type Endpoints struct {
 	QuickbiPublic *string `pulumi:"quickbiPublic"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quotas endpoints.
 	Quotas *string `pulumi:"quotas"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
 	RKvstore *string `pulumi:"rKvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RAM endpoints.
 	Ram *string `pulumi:"ram"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RDS endpoints.
 	Rds *string `pulumi:"rds"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+	//
+	// Deprecated: Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Redisa *string `pulumi:"redisa"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcemanager endpoints.
 	Resourcemanager *string `pulumi:"resourcemanager"`
@@ -843,7 +770,9 @@ type EndpointsArgs struct {
 	Iot pulumi.StringPtrInput `pulumi:"iot"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom KMS endpoints.
 	Kms pulumi.StringPtrInput `pulumi:"kms"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+	//
+	// Deprecated: Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Kvstore pulumi.StringPtrInput `pulumi:"kvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Location Service endpoints.
 	Location pulumi.StringPtrInput `pulumi:"location"`
@@ -881,8 +810,10 @@ type EndpointsArgs struct {
 	Opensearch pulumi.StringPtrInput `pulumi:"opensearch"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom OSS endpoints.
 	Oss pulumi.StringPtrInput `pulumi:"oss"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+	// Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
 	Ots pulumi.StringPtrInput `pulumi:"ots"`
+	// Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+	OtsOpenapi pulumi.StringPtrInput `pulumi:"otsOpenapi"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
 	Polardb pulumi.StringPtrInput `pulumi:"polardb"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom DRDS endpoints.
@@ -897,13 +828,15 @@ type EndpointsArgs struct {
 	QuickbiPublic pulumi.StringPtrInput `pulumi:"quickbiPublic"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quotas endpoints.
 	Quotas pulumi.StringPtrInput `pulumi:"quotas"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
 	RKvstore pulumi.StringPtrInput `pulumi:"rKvstore"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RAM endpoints.
 	Ram pulumi.StringPtrInput `pulumi:"ram"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RDS endpoints.
 	Rds pulumi.StringPtrInput `pulumi:"rds"`
-	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+	//
+	// Deprecated: Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 	Redisa pulumi.StringPtrInput `pulumi:"redisa"`
 	// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcemanager endpoints.
 	Resourcemanager pulumi.StringPtrInput `pulumi:"resourcemanager"`
@@ -1506,7 +1439,9 @@ func (o EndpointsOutput) Kms() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.Kms }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+//
+// Deprecated: Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 func (o EndpointsOutput) Kvstore() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.Kvstore }).(pulumi.StringPtrOutput)
 }
@@ -1601,9 +1536,14 @@ func (o EndpointsOutput) Oss() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.Oss }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+// Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
 func (o EndpointsOutput) Ots() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.Ots }).(pulumi.StringPtrOutput)
+}
+
+// Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+func (o EndpointsOutput) OtsOpenapi() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v Endpoints) *string { return v.OtsOpenapi }).(pulumi.StringPtrOutput)
 }
 
 // Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
@@ -1641,7 +1581,7 @@ func (o EndpointsOutput) Quotas() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.Quotas }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
 func (o EndpointsOutput) RKvstore() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.RKvstore }).(pulumi.StringPtrOutput)
 }
@@ -1656,7 +1596,9 @@ func (o EndpointsOutput) Rds() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.Rds }).(pulumi.StringPtrOutput)
 }
 
-// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+// Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+//
+// Deprecated: Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
 func (o EndpointsOutput) Redisa() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v Endpoints) *string { return v.Redisa }).(pulumi.StringPtrOutput)
 }
@@ -2013,8 +1955,21 @@ func (o FeaturesEcsInstancePtrOutput) ReplaceOnImageUpdate() pulumi.BoolPtrOutpu
 }
 
 type SignVersion struct {
+	// Overrides the default request signature version for CMS calls.
+	Cms *string `pulumi:"cms"`
+	// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+	Default *string `pulumi:"default"`
+	// Overrides the default request signature version for ECS calls.
+	Ecs *string `pulumi:"ecs"`
+	// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+	Mns *string `pulumi:"mns"`
+	// Overrides the default request signature version for NAS calls.
+	Nas *string `pulumi:"nas"`
 	Oss *string `pulumi:"oss"`
+	Ots *string `pulumi:"ots"`
 	Sls *string `pulumi:"sls"`
+	// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+	Vpc *string `pulumi:"vpc"`
 }
 
 // SignVersionInput is an input type that accepts SignVersionArgs and SignVersionOutput values.
@@ -2029,8 +1984,21 @@ type SignVersionInput interface {
 }
 
 type SignVersionArgs struct {
+	// Overrides the default request signature version for CMS calls.
+	Cms pulumi.StringPtrInput `pulumi:"cms"`
+	// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+	Default pulumi.StringPtrInput `pulumi:"default"`
+	// Overrides the default request signature version for ECS calls.
+	Ecs pulumi.StringPtrInput `pulumi:"ecs"`
+	// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+	Mns pulumi.StringPtrInput `pulumi:"mns"`
+	// Overrides the default request signature version for NAS calls.
+	Nas pulumi.StringPtrInput `pulumi:"nas"`
 	Oss pulumi.StringPtrInput `pulumi:"oss"`
+	Ots pulumi.StringPtrInput `pulumi:"ots"`
 	Sls pulumi.StringPtrInput `pulumi:"sls"`
+	// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+	Vpc pulumi.StringPtrInput `pulumi:"vpc"`
 }
 
 func (SignVersionArgs) ElementType() reflect.Type {
@@ -2059,29 +2027,61 @@ func (o SignVersionOutput) ToSignVersionOutputWithContext(ctx context.Context) S
 	return o
 }
 
+// Overrides the default request signature version for CMS calls.
+func (o SignVersionOutput) Cms() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SignVersion) *string { return v.Cms }).(pulumi.StringPtrOutput)
+}
+
+// Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+func (o SignVersionOutput) Default() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SignVersion) *string { return v.Default }).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for ECS calls.
+func (o SignVersionOutput) Ecs() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SignVersion) *string { return v.Ecs }).(pulumi.StringPtrOutput)
+}
+
+// MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+func (o SignVersionOutput) Mns() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SignVersion) *string { return v.Mns }).(pulumi.StringPtrOutput)
+}
+
+// Overrides the default request signature version for NAS calls.
+func (o SignVersionOutput) Nas() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SignVersion) *string { return v.Nas }).(pulumi.StringPtrOutput)
+}
+
 func (o SignVersionOutput) Oss() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SignVersion) *string { return v.Oss }).(pulumi.StringPtrOutput)
+}
+
+func (o SignVersionOutput) Ots() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SignVersion) *string { return v.Ots }).(pulumi.StringPtrOutput)
 }
 
 func (o SignVersionOutput) Sls() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SignVersion) *string { return v.Sls }).(pulumi.StringPtrOutput)
 }
 
+// Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+func (o SignVersionOutput) Vpc() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v SignVersion) *string { return v.Vpc }).(pulumi.StringPtrOutput)
+}
+
 func init() {
-	pulumi.RegisterInputType(reflect.TypeOf((*ReportTemplateReportScopeInput)(nil)).Elem(), ReportTemplateReportScopeArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ReportTemplateReportScopeArrayInput)(nil)).Elem(), ReportTemplateReportScopeArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*AssumeRoleInput)(nil)).Elem(), AssumeRoleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*AssumeRoleWithOidcInput)(nil)).Elem(), AssumeRoleWithOidcArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AssumeRolesInput)(nil)).Elem(), AssumeRolesArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*AssumeRolesArrayInput)(nil)).Elem(), AssumeRolesArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EndpointsInput)(nil)).Elem(), EndpointsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*EndpointsArrayInput)(nil)).Elem(), EndpointsArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FeaturesInput)(nil)).Elem(), FeaturesArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FeaturesEcsInstanceInput)(nil)).Elem(), FeaturesEcsInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*FeaturesEcsInstancePtrInput)(nil)).Elem(), FeaturesEcsInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SignVersionInput)(nil)).Elem(), SignVersionArgs{})
-	pulumi.RegisterOutputType(ReportTemplateReportScopeOutput{})
-	pulumi.RegisterOutputType(ReportTemplateReportScopeArrayOutput{})
-	pulumi.RegisterOutputType(AssumeRoleOutput{})
 	pulumi.RegisterOutputType(AssumeRoleWithOidcOutput{})
+	pulumi.RegisterOutputType(AssumeRolesOutput{})
+	pulumi.RegisterOutputType(AssumeRolesArrayOutput{})
 	pulumi.RegisterOutputType(EndpointsOutput{})
 	pulumi.RegisterOutputType(EndpointsArrayOutput{})
 	pulumi.RegisterOutputType(FeaturesOutput{})

@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class RouteMatchQueryParamGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the second-level domain name.
+        /// (String) The name of the second-level domain name.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        /// The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetGatewaysGatewayLoadBalancerResult
     {
         /// <summary>
-        /// The address of the load balancer for the gateway.
+        /// (String) The address of the load balancer for the gateway.
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// IP version:.
+        /// (String) IP version:.
         /// </summary>
         public readonly string AddressIpVersion;
         /// <summary>
-        /// Load balancer address type:.
+        /// (String) Load balancer address type:.
         /// </summary>
         public readonly string AddressType;
         /// <summary>
-        /// Indicates whether this is the default ingress address of the gateway.
+        /// (Bool) Indicates whether this is the default ingress address of the gateway.
         /// </summary>
         public readonly bool GatewayDefault;
         /// <summary>
-        /// The list of IPv4 addresses.
+        /// (List) The list of IPv4 addresses.
         /// </summary>
         public readonly ImmutableArray<string> Ipv4Addresses;
         /// <summary>
-        /// The list of IPv6 addresses.
+        /// (List) The list of IPv6 addresses.
         /// </summary>
         public readonly ImmutableArray<string> Ipv6Addresses;
         /// <summary>
-        /// The ID of the load balancer associated with the gateway.
+        /// (String) The ID of the load balancer associated with the gateway.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// Load balancing provisioning mode for the gateway:.
+        /// (String) Load balancing provisioning mode for the gateway:.
         /// </summary>
         public readonly string Mode;
         /// <summary>
@@ -50,11 +50,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayLoadBalancerPortResult> Ports;
         /// <summary>
-        /// Gateway status:.
+        /// (String) Load balancer status:.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Load balancer type:.
+        /// (String) Load balancer type:.
         /// </summary>
         public readonly string Type;
 

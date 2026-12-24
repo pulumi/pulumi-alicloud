@@ -16,14 +16,14 @@ public final class FirewallRuleState extends com.pulumi.resources.ResourceArgs {
     public static final FirewallRuleState Empty = new FirewallRuleState();
 
     /**
-     * The ID of the firewall rule.
+     * (String) The ID of the firewall rule.
      * 
      */
     @Import(name="firewallRuleId")
     private @Nullable Output<String> firewallRuleId;
 
     /**
-     * @return The ID of the firewall rule.
+     * @return (String) The ID of the firewall rule.
      * 
      */
     public Optional<Output<String>> firewallRuleId() {
@@ -119,7 +119,7 @@ public final class FirewallRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallRuleId The ID of the firewall rule.
+         * @param firewallRuleId (String) The ID of the firewall rule.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class FirewallRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param firewallRuleId The ID of the firewall rule.
+         * @param firewallRuleId (String) The ID of the firewall rule.
          * 
          * @return builder
          * 

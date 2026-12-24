@@ -26,12 +26,12 @@ class MscSubContractArgs:
         """
         The set of arguments for constructing a MscSubContract resource.
 
-        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name.
+               
+               > **NOTE:** The name must be 2 to 12 characters in length.
         :param pulumi.Input[_builtins.str] email: The User's Contact Email Address.
         :param pulumi.Input[_builtins.str] mobile: The User's Telephone.
         :param pulumi.Input[_builtins.str] position: The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-               
-               > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
         """
         pulumi.set(__self__, "contact_name", contact_name)
         pulumi.set(__self__, "email", email)
@@ -42,7 +42,9 @@ class MscSubContractArgs:
     @pulumi.getter(name="contactName")
     def contact_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        The User's Contact Name.
+
+        > **NOTE:** The name must be 2 to 12 characters in length.
         """
         return pulumi.get(self, "contact_name")
 
@@ -79,8 +81,6 @@ class MscSubContractArgs:
     def position(self) -> pulumi.Input[_builtins.str]:
         """
         The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-
-        > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
         """
         return pulumi.get(self, "position")
 
@@ -99,12 +99,12 @@ class _MscSubContractState:
         """
         Input properties used for looking up and filtering MscSubContract resources.
 
-        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name.
+               
+               > **NOTE:** The name must be 2 to 12 characters in length.
         :param pulumi.Input[_builtins.str] email: The User's Contact Email Address.
         :param pulumi.Input[_builtins.str] mobile: The User's Telephone.
         :param pulumi.Input[_builtins.str] position: The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-               
-               > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
         """
         if contact_name is not None:
             pulumi.set(__self__, "contact_name", contact_name)
@@ -119,7 +119,9 @@ class _MscSubContractState:
     @pulumi.getter(name="contactName")
     def contact_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        The User's Contact Name.
+
+        > **NOTE:** The name must be 2 to 12 characters in length.
         """
         return pulumi.get(self, "contact_name")
 
@@ -156,8 +158,6 @@ class _MscSubContractState:
     def position(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-
-        > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
         """
         return pulumi.get(self, "position")
 
@@ -181,6 +181,8 @@ class MscSubContract(pulumi.CustomResource):
         Provides a Msc Sub Contact resource.
 
         > **NOTE:** Available since v1.132.0.
+
+        > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
 
         ## Example Usage
 
@@ -214,12 +216,12 @@ class MscSubContract(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name.
+               
+               > **NOTE:** The name must be 2 to 12 characters in length.
         :param pulumi.Input[_builtins.str] email: The User's Contact Email Address.
         :param pulumi.Input[_builtins.str] mobile: The User's Telephone.
         :param pulumi.Input[_builtins.str] position: The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-               
-               > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
         """
         ...
     @overload
@@ -231,6 +233,8 @@ class MscSubContract(pulumi.CustomResource):
         Provides a Msc Sub Contact resource.
 
         > **NOTE:** Available since v1.132.0.
+
+        > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
 
         ## Example Usage
 
@@ -323,12 +327,12 @@ class MscSubContract(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        :param pulumi.Input[_builtins.str] contact_name: The User's Contact Name.
+               
+               > **NOTE:** The name must be 2 to 12 characters in length.
         :param pulumi.Input[_builtins.str] email: The User's Contact Email Address.
         :param pulumi.Input[_builtins.str] mobile: The User's Telephone.
         :param pulumi.Input[_builtins.str] position: The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-               
-               > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -358,7 +362,9 @@ class MscSubContract(pulumi.CustomResource):
     @pulumi.getter(name="contactName")
     def contact_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The User's Contact Name. **Note:** The name must be 2 to 12 characters in length.
+        The User's Contact Name.
+
+        > **NOTE:** The name must be 2 to 12 characters in length.
         """
         return pulumi.get(self, "contact_name")
 
@@ -383,8 +389,6 @@ class MscSubContract(pulumi.CustomResource):
     def position(self) -> pulumi.Output[_builtins.str]:
         """
         The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-
-        > **NOTE:** When the user creates a contact, the user should use `get_msc_sub_contact_verification_message` to receive the verification message and confirm it.
         """
         return pulumi.get(self, "position")
 

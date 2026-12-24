@@ -11,27 +11,27 @@ import java.util.Objects;
 @CustomType
 public final class GetStudioApplicationsApplication {
     /**
-     * @return The ID of the Application.
+     * @return (String) The ID of the Application.
      * 
      */
     private String applicationId;
     /**
-     * @return The name of the Application.
+     * @return (String) The name of the Application.
      * 
      */
     private String applicationName;
     /**
-     * @return The creation time of the Application.
+     * @return (String) The creation time of the Application.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Application.
+     * @return (String) The ID of the Application.
      * 
      */
     private String id;
     /**
-     * @return The image url of the Application.
+     * @return (String) The image url of the Application.
      * 
      */
     private String imageUrl;
@@ -46,7 +46,7 @@ public final class GetStudioApplicationsApplication {
      */
     private String status;
     /**
-     * @return (Deprecated) The topo url of the Application.
+     * @return (Deprecated, String) The topo url of the Application.
      * 
      * @deprecated Field &#39;topo_url&#39; has been deprecated and it is no longer returned by the server.
      * 
@@ -56,35 +56,35 @@ public final class GetStudioApplicationsApplication {
 
     private GetStudioApplicationsApplication() {}
     /**
-     * @return The ID of the Application.
+     * @return (String) The ID of the Application.
      * 
      */
     public String applicationId() {
         return this.applicationId;
     }
     /**
-     * @return The name of the Application.
+     * @return (String) The name of the Application.
      * 
      */
     public String applicationName() {
         return this.applicationName;
     }
     /**
-     * @return The creation time of the Application.
+     * @return (String) The creation time of the Application.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Application.
+     * @return (String) The ID of the Application.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The image url of the Application.
+     * @return (String) The image url of the Application.
      * 
      */
     public String imageUrl() {
@@ -105,7 +105,7 @@ public final class GetStudioApplicationsApplication {
         return this.status;
     }
     /**
-     * @return (Deprecated) The topo url of the Application.
+     * @return (Deprecated, String) The topo url of the Application.
      * 
      * @deprecated Field &#39;topo_url&#39; has been deprecated and it is no longer returned by the server.
      * 

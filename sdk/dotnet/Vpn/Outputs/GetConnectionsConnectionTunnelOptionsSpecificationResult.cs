@@ -18,36 +18,48 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// </summary>
         public readonly string CustomerGatewayId;
         /// <summary>
-        /// Wether enable Dpd detection.
+        /// (Bool) Wether enable Dpd detection.
         /// </summary>
         public readonly bool EnableDpd;
         /// <summary>
-        /// enable nat traversal.
+        /// (Bool) enable nat traversal.
         /// </summary>
         public readonly bool EnableNatTraversal;
+        /// <summary>
+        /// (String) The internet IP of the tunnel.
+        /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The role of Tunnel.
+        /// (String) The role of Tunnel.
         /// </summary>
         public readonly string Role;
+        /// <summary>
+        /// (String) The state of the tunnel.
+        /// </summary>
         public readonly string State;
         /// <summary>
-        /// The negotiation status of the BGP routing protocol. Valid values: `Success`, `False`.
+        /// (String) The status of the tunnel.
         /// </summary>
         public readonly string Status;
         /// <summary>
         /// The bgp config of Tunnel.
         /// </summary>
-        public readonly Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult TunnelBgpConfig;
+        public readonly ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult> TunnelBgpConfigs;
+        /// <summary>
+        /// (String) The ID of the tunnel.
+        /// </summary>
         public readonly string TunnelId;
         /// <summary>
         /// The configuration of Phase 1 negotiations in Tunnel.
         /// </summary>
-        public readonly Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult TunnelIkeConfig;
+        public readonly ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult> TunnelIkeConfigs;
         /// <summary>
         /// IPsec configuration in Tunnel.
         /// </summary>
-        public readonly Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult TunnelIpsecConfig;
+        public readonly ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult> TunnelIpsecConfigs;
+        /// <summary>
+        /// (String) The zone of the tunnel.
+        /// </summary>
         public readonly string ZoneNo;
 
         [OutputConstructor]
@@ -66,13 +78,13 @@ namespace Pulumi.AliCloud.Vpn.Outputs
 
             string status,
 
-            Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult tunnelBgpConfig,
+            ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelBgpConfigResult> tunnelBgpConfigs,
 
             string tunnelId,
 
-            Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult tunnelIkeConfig,
+            ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIkeConfigResult> tunnelIkeConfigs,
 
-            Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult tunnelIpsecConfig,
+            ImmutableArray<Outputs.GetConnectionsConnectionTunnelOptionsSpecificationTunnelIpsecConfigResult> tunnelIpsecConfigs,
 
             string zoneNo)
         {
@@ -83,10 +95,10 @@ namespace Pulumi.AliCloud.Vpn.Outputs
             Role = role;
             State = state;
             Status = status;
-            TunnelBgpConfig = tunnelBgpConfig;
+            TunnelBgpConfigs = tunnelBgpConfigs;
             TunnelId = tunnelId;
-            TunnelIkeConfig = tunnelIkeConfig;
-            TunnelIpsecConfig = tunnelIpsecConfig;
+            TunnelIkeConfigs = tunnelIkeConfigs;
+            TunnelIpsecConfigs = tunnelIpsecConfigs;
             ZoneNo = zoneNo;
         }
     }

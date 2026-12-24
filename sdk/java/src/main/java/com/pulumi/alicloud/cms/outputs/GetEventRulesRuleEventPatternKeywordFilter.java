@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEventRulesRuleEventPatternKeywordFilter {
     /**
-     * @return The keywords that are used to match events.
+     * @return (List) The keywords that are used to match events.
      * 
      */
     private List<String> keyWords;
     /**
-     * @return The relationship between multiple keywords in a condition.
+     * @return (String) The relationship between multiple keywords in a condition.
      * 
      */
     private String relation;
 
     private GetEventRulesRuleEventPatternKeywordFilter() {}
     /**
-     * @return The keywords that are used to match events.
+     * @return (List) The keywords that are used to match events.
      * 
      */
     public List<String> keyWords() {
         return this.keyWords;
     }
     /**
-     * @return The relationship between multiple keywords in a condition.
+     * @return (String) The relationship between multiple keywords in a condition.
      * 
      */
     public String relation() {

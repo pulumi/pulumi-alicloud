@@ -247,11 +247,11 @@ namespace Pulumi.AliCloud.CloudSso
     public sealed class GetUserProvisioningEventsResult
     {
         /// <summary>
-        /// Directory ID
+        /// (String) Directory ID
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// A list of User Provisioning Event Entries. Each element contains the following attributes:
+        /// A list of User Provisioning Event Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetUserProvisioningEventsEventResult> Events;
         /// <summary>
@@ -259,12 +259,12 @@ namespace Pulumi.AliCloud.CloudSso
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of User Provisioning Event IDs.
+        /// (List) A list of User Provisioning Event IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the User Provisioning.
+        /// (String) The ID of the User Provisioning.
         /// </summary>
         public readonly string? UserProvisioningId;
 

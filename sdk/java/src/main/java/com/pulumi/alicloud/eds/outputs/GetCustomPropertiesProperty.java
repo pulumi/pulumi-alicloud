@@ -13,17 +13,17 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomPropertiesProperty {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String customPropertyId;
     /**
-     * @return The ID of the Custom Property.
+     * @return (String) The ID of the Custom Property.
      * 
      */
     private String id;
     /**
-     * @return The Custom attribute key.
+     * @return (String) The Custom attribute key.
      * 
      */
     private String propertyKey;
@@ -35,21 +35,21 @@ public final class GetCustomPropertiesProperty {
 
     private GetCustomPropertiesProperty() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String customPropertyId() {
         return this.customPropertyId;
     }
     /**
-     * @return The ID of the Custom Property.
+     * @return (String) The ID of the Custom Property.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Custom attribute key.
+     * @return (String) The Custom attribute key.
      * 
      */
     public String propertyKey() {

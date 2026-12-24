@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The bandwidth of Cloud Bastionhost instance.
+        /// (String) The bandwidth of Cloud Bastionhost instance.
         /// </summary>
         public readonly string Bandwidth;
         /// <summary>
-        /// The instance's remark.
+        /// (String) The instance's remark.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The instance's id.
+        /// (String) The instance's id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The instance's status.
+        /// (String) The instance's status.
         /// </summary>
         public readonly string InstanceStatus;
         /// <summary>
-        /// The instance's license code.
+        /// (String) The instance's license code.
         /// </summary>
         public readonly string LicenseCode;
         /// <summary>
-        /// The instance's private domain name.
+        /// (String) The instance's private domain name.
         /// </summary>
         public readonly string PrivateDomain;
         /// <summary>
-        /// The instance's public domain name.
+        /// (String) The instance's public domain name.
         /// </summary>
         public readonly string PublicDomain;
         /// <summary>
-        /// The instance's public network access configuration.
+        /// (Bool) The instance's public network access configuration.
         /// </summary>
         public readonly bool PublicNetworkAccess;
         /// <summary>
-        /// The instance's security group configuration.
+        /// (List) The instance's security group configuration.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// The storage of Cloud Bastionhost instance in TB.
+        /// (String) The storage of Cloud Bastionhost instance in TB.
         /// </summary>
         public readonly string Storage;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.BastionHost.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The instance's vSwitch ID.
+        /// (String) The instance's vSwitch ID.
         /// </summary>
         public readonly string UserVswitchId;
 

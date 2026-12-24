@@ -48,14 +48,14 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+     * Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
      * 
      */
     @Import(name="checkDomainShow")
     private @Nullable Output<Boolean> checkDomainShow;
 
     /**
-     * @return Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+     * @return Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
      * 
      */
     public Optional<Output<Boolean>> checkDomainShow() {
@@ -152,22 +152,30 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.resourceGroupId);
     }
 
+    /**
+     * The security token.
+     * 
+     */
     @Import(name="securityToken")
     private @Nullable Output<String> securityToken;
 
+    /**
+     * @return The security token.
+     * 
+     */
     public Optional<Output<String>> securityToken() {
         return Optional.ofNullable(this.securityToken);
     }
 
     /**
-     * The status of DCDN Domain.
+     * The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of DCDN Domain.
+     * @return The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -251,7 +259,7 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param checkDomainShow Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+         * @param checkDomainShow Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
          * 
          * @return builder
          * 
@@ -262,7 +270,7 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param checkDomainShow Specifies whether to display the domains in the checking, check_failed, or configureFailed status. Valid values: `true` or `false`.
+         * @param checkDomainShow Specifies whether to display the domains in the checking, `checkFailed`, or `configureFailed` status. Valid values: `true` or `false`.
          * 
          * @return builder
          * 
@@ -407,17 +415,29 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
             return resourceGroupId(Output.of(resourceGroupId));
         }
 
+        /**
+         * @param securityToken The security token.
+         * 
+         * @return builder
+         * 
+         */
         public Builder securityToken(@Nullable Output<String> securityToken) {
             $.securityToken = securityToken;
             return this;
         }
 
+        /**
+         * @param securityToken The security token.
+         * 
+         * @return builder
+         * 
+         */
         public Builder securityToken(String securityToken) {
             return securityToken(Output.of(securityToken));
         }
 
         /**
-         * @param status The status of DCDN Domain.
+         * @param status The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
          * 
          * @return builder
          * 
@@ -428,7 +448,7 @@ public final class GetDomainsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of DCDN Domain.
+         * @param status The status of DCDN Domain. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
          * 
          * @return builder
          * 

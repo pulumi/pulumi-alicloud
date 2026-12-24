@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage {
     /**
-     * @return The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+     * @return (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The ID of the cross-region acceleration bandwidth plan.
+     * @return (String) The ID of the cross-region acceleration bandwidth plan.
      * 
      */
     private String instanceId;
 
     private GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackage() {}
     /**
-     * @return The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+     * @return (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The ID of the cross-region acceleration bandwidth plan.
+     * @return (String) The ID of the cross-region acceleration bandwidth plan.
      * 
      */
     public String instanceId() {

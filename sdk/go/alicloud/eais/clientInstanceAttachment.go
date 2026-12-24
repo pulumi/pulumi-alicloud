@@ -177,15 +177,26 @@ type ClientInstanceAttachment struct {
 	Category pulumi.StringPtrOutput `pulumi:"category"`
 	// The ID of the ECS or ECI instance bound to the EAIS instance.
 	ClientInstanceId pulumi.StringOutput `pulumi:"clientInstanceId"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The Ei instance specification, which is used to filter matching specifications for updating.
 	EiInstanceType pulumi.StringOutput `pulumi:"eiInstanceType"`
 	// The EAIS instance ID.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -229,15 +240,26 @@ type clientInstanceAttachmentState struct {
 	Category *string `pulumi:"category"`
 	// The ID of the ECS or ECI instance bound to the EAIS instance.
 	ClientInstanceId *string `pulumi:"clientInstanceId"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The Ei instance specification, which is used to filter matching specifications for updating.
 	EiInstanceType *string `pulumi:"eiInstanceType"`
 	// The EAIS instance ID.
 	InstanceId *string `pulumi:"instanceId"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
 	Status *string `pulumi:"status"`
 }
 
@@ -246,15 +268,26 @@ type ClientInstanceAttachmentState struct {
 	Category pulumi.StringPtrInput
 	// The ID of the ECS or ECI instance bound to the EAIS instance.
 	ClientInstanceId pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The Ei instance specification, which is used to filter matching specifications for updating.
 	EiInstanceType pulumi.StringPtrInput
 	// The EAIS instance ID.
 	InstanceId pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
 	Status pulumi.StringPtrInput
 }
 
@@ -277,7 +310,18 @@ type clientInstanceAttachmentArgs struct {
 	EiInstanceType *string `pulumi:"eiInstanceType"`
 	// The EAIS instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
 	Status *string `pulumi:"status"`
 }
 
@@ -291,7 +335,18 @@ type ClientInstanceAttachmentArgs struct {
 	EiInstanceType pulumi.StringPtrInput
 	// The EAIS instance ID.
 	InstanceId pulumi.StringInput
-	// The status of the resource
+	// The status of the EAIS instance. Supported values:
+	// - `Attaching`: The instance is being attached.
+	// - `Available`: The instance is available.
+	// - `Bindable`: The instance is ready to be bound.
+	// - `Bound`: The instance is bound.
+	// - `Detaching`: The instance is being detached.
+	// - `InUse`: The instance is in use.
+	// - `Starting`: The instance is starting.
+	// - `Stopped`: The instance is stopped.
+	// - `Unavailable`: The instance is unavailable.
+	//
+	// > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
 	Status pulumi.StringPtrInput
 }
 
@@ -392,7 +447,7 @@ func (o ClientInstanceAttachmentOutput) ClientInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientInstanceAttachment) pulumi.StringOutput { return v.ClientInstanceId }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o ClientInstanceAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientInstanceAttachment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -407,12 +462,23 @@ func (o ClientInstanceAttachmentOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientInstanceAttachment) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o ClientInstanceAttachmentOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientInstanceAttachment) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// The status of the EAIS instance. Supported values:
+// - `Attaching`: The instance is being attached.
+// - `Available`: The instance is available.
+// - `Bindable`: The instance is ready to be bound.
+// - `Bound`: The instance is bound.
+// - `Detaching`: The instance is being detached.
+// - `InUse`: The instance is in use.
+// - `Starting`: The instance is starting.
+// - `Stopped`: The instance is stopped.
+// - `Unavailable`: The instance is unavailable.
+//
+// > **NOTE:** Setting `status` takes effect only when `category` is `ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `category` is `eais` (the default) or not set, changes to `status` are ignored.
 func (o ClientInstanceAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ClientInstanceAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

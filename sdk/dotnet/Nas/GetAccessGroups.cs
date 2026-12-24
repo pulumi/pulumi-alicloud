@@ -155,7 +155,7 @@ namespace Pulumi.AliCloud.Nas
         public string? Type { get; set; }
 
         /// <summary>
-        /// Specifies whether the time to return is in UTC. Valid values: true and false.
+        /// Specifies whether the time to return is in UTC. Valid values: `True` and `False`.
         /// </summary>
         [Input("useutcDateTime")]
         public bool? UseutcDateTime { get; set; }
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// Specifies whether the time to return is in UTC. Valid values: true and false.
+        /// Specifies whether the time to return is in UTC. Valid values: `True` and `False`.
         /// </summary>
         [Input("useutcDateTime")]
         public Input<bool>? UseutcDateTime { get; set; }
@@ -228,20 +228,20 @@ namespace Pulumi.AliCloud.Nas
     public sealed class GetAccessGroupsResult
     {
         /// <summary>
-        /// (Available in 1.95.0+) The name of the AccessGroup.
+        /// (String, Available in 1.95.0+) The name of the AccessGroup.
         /// </summary>
         public readonly string? AccessGroupName;
         /// <summary>
-        /// (Available in 1.95.0+) The type of the AccessGroup.
+        /// (String, Available in 1.95.0+) The type of the AccessGroup.
         /// </summary>
         public readonly string? AccessGroupType;
         /// <summary>
-        /// Description of the AccessGroup.
+        /// (String) Description of the AccessGroup.
         /// </summary>
         public readonly string? Description;
         public readonly string? FileSystemType;
         /// <summary>
-        /// A list of AccessGroups. Each element contains the following attributes:
+        /// A list of AccessGroups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessGroupsGroupResult> Groups;
         /// <summary>
@@ -249,17 +249,17 @@ namespace Pulumi.AliCloud.Nas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of AccessGroup IDs, the value is set to `Names`. After version 1.95.0 the item value as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`.
+        /// (List) A list of AccessGroup IDs, the value is set to `Names`. After version 1.95.0 the item value as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of AccessGroup names.
+        /// (List) A list of AccessGroup names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `AccessGroupType` after version 1.95.0.
+        /// (String) AccessGroupType of the AccessGroup. It is the same as `AccessGroupType` since version 1.95.0.
         /// </summary>
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.95.0. New field 'access_group_type' replaces it.")]
         public readonly string? Type;

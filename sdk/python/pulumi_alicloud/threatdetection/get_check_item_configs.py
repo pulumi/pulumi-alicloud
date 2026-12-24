@@ -57,7 +57,7 @@ class GetCheckItemConfigsResult:
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetCheckItemConfigsConfigResult']:
         """
-        A list of Check Item Config Entries. Each element contains the following attributes:
+        A list of Check Item Config Entries.
         """
         return pulumi.get(self, "configs")
 
@@ -73,7 +73,7 @@ class GetCheckItemConfigsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Check Item Config IDs.
+        (List) A list of Check Item Config IDs.
         """
         return pulumi.get(self, "ids")
 

@@ -18,14 +18,14 @@ public final class AuditLogConfigState extends com.pulumi.resources.ResourceArgs
     public static final AuditLogConfigState Empty = new AuditLogConfigState();
 
     /**
-     * Instance Creation Time.
+     * (String) Instance Creation Time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Instance Creation Time.
+     * @return (String) Instance Creation Time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -90,14 +90,14 @@ public final class AuditLogConfigState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -133,7 +133,7 @@ public final class AuditLogConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime Instance Creation Time.
+         * @param createTime (String) Instance Creation Time.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class AuditLogConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime Instance Creation Time.
+         * @param createTime (String) Instance Creation Time.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class AuditLogConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class AuditLogConfigState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

@@ -20,13 +20,13 @@ public final class GetDiskReplicaPairsResult {
      */
     private String id;
     /**
-     * @return A list of Disk Replica Pair IDs.
+     * @return (List) A list of Disk Replica Pair IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Disk Replica Pair Entries. Each element contains the following attributes:
+     * @return A list of Disk Replica Pair Entries.
      * 
      */
     private List<GetDiskReplicaPairsPair> pairs;
@@ -42,7 +42,7 @@ public final class GetDiskReplicaPairsResult {
         return this.id;
     }
     /**
-     * @return A list of Disk Replica Pair IDs.
+     * @return (List) A list of Disk Replica Pair IDs.
      * 
      */
     public List<String> ids() {
@@ -52,7 +52,7 @@ public final class GetDiskReplicaPairsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Disk Replica Pair Entries. Each element contains the following attributes:
+     * @return A list of Disk Replica Pair Entries.
      * 
      */
     public List<GetDiskReplicaPairsPair> pairs() {

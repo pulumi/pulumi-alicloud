@@ -39,13 +39,17 @@ class TrafficMirrorFilterEgressRuleInitArgs:
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_id: The ID of the filter.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
-        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
-        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `rule_action` must be specified.
+        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck this request only. Value:
-               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
-        :param pulumi.Input[_builtins.str] rule_action: . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
-        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] rule_action: . Field `rule_action` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
+        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         """
         pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
         pulumi.set(__self__, "priority", priority)
@@ -132,7 +136,7 @@ class TrafficMirrorFilterEgressRuleInitArgs:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `rule_action` must be specified.
         """
         return pulumi.get(self, "action")
 
@@ -144,7 +148,9 @@ class TrafficMirrorFilterEgressRuleInitArgs:
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+
+        > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         """
         return pulumi.get(self, "destination_port_range")
 
@@ -157,7 +163,7 @@ class TrafficMirrorFilterEgressRuleInitArgs:
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to PreCheck this request only. Value:
-        - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         """
         return pulumi.get(self, "dry_run")
@@ -171,7 +177,7 @@ class TrafficMirrorFilterEgressRuleInitArgs:
     @_utilities.deprecated("""Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.""")
     def rule_action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        . Field `rule_action` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
         """
         return pulumi.get(self, "rule_action")
 
@@ -183,7 +189,9 @@ class TrafficMirrorFilterEgressRuleInitArgs:
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+
+        > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         """
         return pulumi.get(self, "source_port_range")
 
@@ -210,19 +218,23 @@ class _TrafficMirrorFilterEgressRuleState:
         """
         Input properties used for looking up and filtering TrafficMirrorFilterEgressRule resources.
 
-        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `rule_action` must be specified.
         :param pulumi.Input[_builtins.str] destination_cidr_block: The destination CIDR block of the outbound traffic.
-        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck this request only. Value:
-               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         :param pulumi.Input[_builtins.int] priority: The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
         :param pulumi.Input[_builtins.str] protocol: The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
-        :param pulumi.Input[_builtins.str] rule_action: . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        :param pulumi.Input[_builtins.str] rule_action: . Field `rule_action` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
         :param pulumi.Input[_builtins.str] source_cidr_block: The source CIDR block of the outbound traffic.
-        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
-        :param pulumi.Input[_builtins.str] status: The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
-        :param pulumi.Input[_builtins.str] traffic_mirror_filter_egress_rule_id: The ID of the outbound rule.
+        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+        :param pulumi.Input[_builtins.str] traffic_mirror_filter_egress_rule_id: (String) The ID of the outbound rule.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_id: The ID of the filter.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -259,7 +271,7 @@ class _TrafficMirrorFilterEgressRuleState:
     @pulumi.getter
     def action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `rule_action` must be specified.
         """
         return pulumi.get(self, "action")
 
@@ -283,7 +295,9 @@ class _TrafficMirrorFilterEgressRuleState:
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+
+        > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         """
         return pulumi.get(self, "destination_port_range")
 
@@ -296,7 +310,7 @@ class _TrafficMirrorFilterEgressRuleState:
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to PreCheck this request only. Value:
-        - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         """
         return pulumi.get(self, "dry_run")
@@ -334,7 +348,7 @@ class _TrafficMirrorFilterEgressRuleState:
     @_utilities.deprecated("""Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.""")
     def rule_action(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        . Field `rule_action` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
         """
         return pulumi.get(self, "rule_action")
 
@@ -358,7 +372,9 @@ class _TrafficMirrorFilterEgressRuleState:
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+
+        > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         """
         return pulumi.get(self, "source_port_range")
 
@@ -370,7 +386,7 @@ class _TrafficMirrorFilterEgressRuleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+        (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -382,7 +398,7 @@ class _TrafficMirrorFilterEgressRuleState:
     @pulumi.getter(name="trafficMirrorFilterEgressRuleId")
     def traffic_mirror_filter_egress_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the outbound rule.
+        (String) The ID of the outbound rule.
         """
         return pulumi.get(self, "traffic_mirror_filter_egress_rule_id")
 
@@ -460,17 +476,21 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `rule_action` must be specified.
         :param pulumi.Input[_builtins.str] destination_cidr_block: The destination CIDR block of the outbound traffic.
-        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck this request only. Value:
-               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         :param pulumi.Input[_builtins.int] priority: The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
         :param pulumi.Input[_builtins.str] protocol: The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
-        :param pulumi.Input[_builtins.str] rule_action: . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        :param pulumi.Input[_builtins.str] rule_action: . Field `rule_action` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
         :param pulumi.Input[_builtins.str] source_cidr_block: The source CIDR block of the outbound traffic.
-        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_id: The ID of the filter.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -602,19 +622,23 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        :param pulumi.Input[_builtins.str] action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `rule_action` must be specified.
         :param pulumi.Input[_builtins.str] destination_cidr_block: The destination CIDR block of the outbound traffic.
-        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] destination_port_range: The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck this request only. Value:
-               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         :param pulumi.Input[_builtins.int] priority: The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
         :param pulumi.Input[_builtins.str] protocol: The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
-        :param pulumi.Input[_builtins.str] rule_action: . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        :param pulumi.Input[_builtins.str] rule_action: . Field `rule_action` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
         :param pulumi.Input[_builtins.str] source_cidr_block: The source CIDR block of the outbound traffic.
-        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
-        :param pulumi.Input[_builtins.str] status: The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
-        :param pulumi.Input[_builtins.str] traffic_mirror_filter_egress_rule_id: The ID of the outbound rule.
+        :param pulumi.Input[_builtins.str] source_port_range: The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+               
+               > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+        :param pulumi.Input[_builtins.str] traffic_mirror_filter_egress_rule_id: (String) The ID of the outbound rule.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_id: The ID of the filter.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -671,7 +695,7 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
     @pulumi.getter
     def action(self) -> pulumi.Output[_builtins.str]:
         """
-        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `rule_action` must be specified.
         """
         return pulumi.get(self, "action")
 
@@ -687,7 +711,9 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> pulumi.Output[_builtins.str]:
         """
-        The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+
+        > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         """
         return pulumi.get(self, "destination_port_range")
 
@@ -696,7 +722,7 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
     def dry_run(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Whether to PreCheck this request only. Value:
-        - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
         """
         return pulumi.get(self, "dry_run")
@@ -722,7 +748,7 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.""")
     def rule_action(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+        . Field `rule_action` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
         """
         return pulumi.get(self, "rule_action")
 
@@ -738,7 +764,9 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> pulumi.Output[_builtins.str]:
         """
-        The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+        The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+
+        > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
         """
         return pulumi.get(self, "source_port_range")
 
@@ -746,7 +774,7 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+        (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -754,7 +782,7 @@ class TrafficMirrorFilterEgressRule(pulumi.CustomResource):
     @pulumi.getter(name="trafficMirrorFilterEgressRuleId")
     def traffic_mirror_filter_egress_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the outbound rule.
+        (String) The ID of the outbound rule.
         """
         return pulumi.get(self, "traffic_mirror_filter_egress_rule_id")
 

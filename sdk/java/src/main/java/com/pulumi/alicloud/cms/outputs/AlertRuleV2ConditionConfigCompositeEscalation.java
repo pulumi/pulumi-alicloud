@@ -15,50 +15,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class AlertRuleV2ConditionConfigCompositeEscalation {
     /**
-     * @return Trigger Condition List See `escalations` below.
+     * @return Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     private @Nullable List<AlertRuleV2ConditionConfigCompositeEscalationEscalation> escalations;
     /**
-     * @return The logical relationship between multiple metrics
+     * @return The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
      * 
      */
     private @Nullable String relation;
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     private @Nullable String severity;
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     private @Nullable Integer times;
 
     private AlertRuleV2ConditionConfigCompositeEscalation() {}
     /**
-     * @return Trigger Condition List See `escalations` below.
+     * @return Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     public List<AlertRuleV2ConditionConfigCompositeEscalationEscalation> escalations() {
         return this.escalations == null ? List.of() : this.escalations;
     }
     /**
-     * @return The logical relationship between multiple metrics
+     * @return The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
      * 
      */
     public Optional<String> relation() {
         return Optional.ofNullable(this.relation);
     }
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<String> severity() {
         return Optional.ofNullable(this.severity);
     }
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Integer> times() {

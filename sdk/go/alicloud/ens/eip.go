@@ -74,7 +74,7 @@ type Eip struct {
 
 	// The maximum bandwidth of the EIP. Default value: `5`. Valid values: `5` to `10000`. Unit: Mbit/s.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
-	// The creation time of the EIP instance.
+	// (String) The creation time of the EIP instance.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the EIP.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -82,13 +82,13 @@ type Eip struct {
 	EipName pulumi.StringPtrOutput `pulumi:"eipName"`
 	// Ens node ID.
 	EnsRegionId pulumi.StringOutput `pulumi:"ensRegionId"`
-	// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+	// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
 	InternetChargeType pulumi.StringOutput `pulumi:"internetChargeType"`
 	// The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
 	Isp pulumi.StringOutput `pulumi:"isp"`
-	// The billing method of the EIP. Valid value: `PayAsYouGo`.
+	// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The status of the EIP.
+	// (String) The status of the EIP.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -133,7 +133,7 @@ func GetEip(ctx *pulumi.Context,
 type eipState struct {
 	// The maximum bandwidth of the EIP. Default value: `5`. Valid values: `5` to `10000`. Unit: Mbit/s.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// The creation time of the EIP instance.
+	// (String) The creation time of the EIP instance.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the EIP.
 	Description *string `pulumi:"description"`
@@ -141,20 +141,20 @@ type eipState struct {
 	EipName *string `pulumi:"eipName"`
 	// Ens node ID.
 	EnsRegionId *string `pulumi:"ensRegionId"`
-	// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+	// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
 	Isp *string `pulumi:"isp"`
-	// The billing method of the EIP. Valid value: `PayAsYouGo`.
+	// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The status of the EIP.
+	// (String) The status of the EIP.
 	Status *string `pulumi:"status"`
 }
 
 type EipState struct {
 	// The maximum bandwidth of the EIP. Default value: `5`. Valid values: `5` to `10000`. Unit: Mbit/s.
 	Bandwidth pulumi.IntPtrInput
-	// The creation time of the EIP instance.
+	// (String) The creation time of the EIP instance.
 	CreateTime pulumi.StringPtrInput
 	// The description of the EIP.
 	Description pulumi.StringPtrInput
@@ -162,13 +162,13 @@ type EipState struct {
 	EipName pulumi.StringPtrInput
 	// Ens node ID.
 	EnsRegionId pulumi.StringPtrInput
-	// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+	// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
 	InternetChargeType pulumi.StringPtrInput
 	// The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
 	Isp pulumi.StringPtrInput
-	// The billing method of the EIP. Valid value: `PayAsYouGo`.
+	// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringPtrInput
-	// The status of the EIP.
+	// (String) The status of the EIP.
 	Status pulumi.StringPtrInput
 }
 
@@ -191,11 +191,11 @@ type eipArgs struct {
 	EipName *string `pulumi:"eipName"`
 	// Ens node ID.
 	EnsRegionId string `pulumi:"ensRegionId"`
-	// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+	// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
 	InternetChargeType string `pulumi:"internetChargeType"`
 	// The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
 	Isp *string `pulumi:"isp"`
-	// The billing method of the EIP. Valid value: `PayAsYouGo`.
+	// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
 }
 
@@ -209,11 +209,11 @@ type EipArgs struct {
 	EipName pulumi.StringPtrInput
 	// Ens node ID.
 	EnsRegionId pulumi.StringInput
-	// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+	// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
 	InternetChargeType pulumi.StringInput
 	// The Internet service provider. Valid value: `cmcc`, `unicom`, `telecom`.
 	Isp pulumi.StringPtrInput
-	// The billing method of the EIP. Valid value: `PayAsYouGo`.
+	// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 	PaymentType pulumi.StringInput
 }
 
@@ -309,7 +309,7 @@ func (o EipOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *Eip) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The creation time of the EIP instance.
+// (String) The creation time of the EIP instance.
 func (o EipOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Eip) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -329,7 +329,7 @@ func (o EipOutput) EnsRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Eip) pulumi.StringOutput { return v.EnsRegionId }).(pulumi.StringOutput)
 }
 
-// The metering method of the EIP. Valid value: `95BandwidthByMonth`.
+// The metering method of the EIP. Valid value: `95BandwidthByMonth`. Valid values: `95BandwidthByMonth`.
 func (o EipOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Eip) pulumi.StringOutput { return v.InternetChargeType }).(pulumi.StringOutput)
 }
@@ -339,12 +339,12 @@ func (o EipOutput) Isp() pulumi.StringOutput {
 	return o.ApplyT(func(v *Eip) pulumi.StringOutput { return v.Isp }).(pulumi.StringOutput)
 }
 
-// The billing method of the EIP. Valid value: `PayAsYouGo`.
+// The billing method of the EIP. Valid value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
 func (o EipOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Eip) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The status of the EIP.
+// (String) The status of the EIP.
 func (o EipOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Eip) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

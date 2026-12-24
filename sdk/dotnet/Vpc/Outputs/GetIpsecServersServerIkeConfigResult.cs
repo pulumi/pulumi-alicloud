@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetIpsecServersServerIkeConfigResult
     {
         /// <summary>
-        /// The IKE authentication algorithm.
+        /// (String) The IKE authentication algorithm.
         /// </summary>
         public readonly string IkeAuthAlg;
         /// <summary>
-        /// The IKE encryption algorithm.
+        /// (String) The IKE encryption algorithm.
         /// </summary>
         public readonly string IkeEncAlg;
         /// <summary>
-        /// The IKE lifetime. Unit: seconds.
+        /// (Int) The IKE lifetime. Unit: seconds.
         /// </summary>
         public readonly int IkeLifetime;
         /// <summary>
-        /// The IKE negotiation mode.
+        /// (String) The IKE negotiation mode.
         /// </summary>
         public readonly string IkeMode;
         /// <summary>
-        /// Diffie-Hellman key exchange algorithm.
+        /// (String) Diffie-Hellman key exchange algorithm.
         /// </summary>
         public readonly string IkePfs;
         /// <summary>
-        /// The IKE version.
+        /// (String) The IKE version.
         /// </summary>
         public readonly string IkeVersion;
         /// <summary>
-        /// IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+        /// (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
         /// </summary>
         public readonly string LocalId;
         /// <summary>
-        /// The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+        /// (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
         /// </summary>
         public readonly string RemoteId;
 

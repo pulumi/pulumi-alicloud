@@ -256,13 +256,13 @@ namespace Pulumi.AliCloud.Esa
         public string? SiteName { get; set; }
 
         /// <summary>
-        /// The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+        /// The search match pattern for the site name. The default value is exact match. Valid values: `Prefix` (matches the prefix), `Suffix` (matches the suffix), `Exact` (exact match) and `Fuzzy` (fuzzy match).
         /// </summary>
         [Input("siteSearchType")]
         public string? SiteSearchType { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the site. Supported values:
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -360,13 +360,13 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteName { get; set; }
 
         /// <summary>
-        /// The search match pattern for the site name. The default value is exact match. Valid values:-**prefix**: matches the prefix.-**suffix**: The suffix matches.-**exact**: exact match.-**fuzzy**: fuzzy match.
+        /// The search match pattern for the site name. The default value is exact match. Valid values: `Prefix` (matches the prefix), `Suffix` (matches the suffix), `Exact` (exact match) and `Fuzzy` (fuzzy match).
         /// </summary>
         [Input("siteSearchType")]
         public Input<string>? SiteSearchType { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the site. Supported values:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -394,11 +394,11 @@ namespace Pulumi.AliCloud.Esa
     public sealed class GetSitesResult
     {
         /// <summary>
-        /// Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
+        /// (String) Access type. Value:-**NS**: Managed access via NS.-**CNAME**: access through CNAME.
         /// </summary>
         public readonly string? AccessType;
         /// <summary>
-        /// Acceleration area
+        /// (String) Acceleration area
         /// </summary>
         public readonly string? Coverage;
         /// <summary>
@@ -406,12 +406,12 @@ namespace Pulumi.AliCloud.Esa
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Site IDs.
+        /// (List) A list of Site IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Sites.
+        /// (List) A list of name of Sites.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly bool? OnlyEnterprise;
@@ -420,20 +420,20 @@ namespace Pulumi.AliCloud.Esa
         public readonly int? PageSize;
         public readonly string? PlanSubscribeType;
         /// <summary>
-        /// The ID of the resource group
+        /// (String) The ID of the resource group
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// Site Name
+        /// (String) Site Name
         /// </summary>
         public readonly string? SiteName;
         public readonly string? SiteSearchType;
         /// <summary>
-        /// A list of Site Entries. Each element contains the following attributes:
+        /// A list of Site Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSitesSiteResult> Sites;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string? Status;
         public readonly ImmutableDictionary<string, string>? Tags;

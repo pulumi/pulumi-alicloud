@@ -14,19 +14,19 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetBindingsBinding struct {
-	// X-match Attributes. Valid Values: All: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
+	// (String) X-match Attributes. Valid Values: `All`: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
 	Argument string `pulumi:"argument"`
-	// The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
+	// (String) The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
 	BindingKey string `pulumi:"bindingKey"`
-	// The Target Binding Types.
+	// (String) The Target Binding Types.
 	BindingType string `pulumi:"bindingType"`
-	// The Target Queue Or Exchange of the Name.
+	// (String) The Target Queue Or Exchange of the Name.
 	DestinationName string `pulumi:"destinationName"`
-	// The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
+	// (String) The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
 	Id string `pulumi:"id"`
 	// Instance Id.
 	InstanceId string `pulumi:"instanceId"`
-	// The Source Exchange Name.
+	// (String) The Source Exchange Name.
 	SourceExchange string `pulumi:"sourceExchange"`
 	// Virtualhost Name.
 	VirtualHostName string `pulumi:"virtualHostName"`
@@ -44,19 +44,19 @@ type GetBindingsBindingInput interface {
 }
 
 type GetBindingsBindingArgs struct {
-	// X-match Attributes. Valid Values: All: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
+	// (String) X-match Attributes. Valid Values: `All`: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
 	Argument pulumi.StringInput `pulumi:"argument"`
-	// The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
+	// (String) The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
 	BindingKey pulumi.StringInput `pulumi:"bindingKey"`
-	// The Target Binding Types.
+	// (String) The Target Binding Types.
 	BindingType pulumi.StringInput `pulumi:"bindingType"`
-	// The Target Queue Or Exchange of the Name.
+	// (String) The Target Queue Or Exchange of the Name.
 	DestinationName pulumi.StringInput `pulumi:"destinationName"`
-	// The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
+	// (String) The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Instance Id.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The Source Exchange Name.
+	// (String) The Source Exchange Name.
 	SourceExchange pulumi.StringInput `pulumi:"sourceExchange"`
 	// Virtualhost Name.
 	VirtualHostName pulumi.StringInput `pulumi:"virtualHostName"`
@@ -113,27 +113,27 @@ func (o GetBindingsBindingOutput) ToGetBindingsBindingOutputWithContext(ctx cont
 	return o
 }
 
-// X-match Attributes. Valid Values: All: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
+// (String) X-match Attributes. Valid Values: `All`: Default Value, All the Message Header of Key-Value Pairs Stored in the Must Match. Any: at Least One Pair of the Message Header of Key-Value Pairs Stored in the Must Match. This Parameter Applies Only to Headers Exchange Other Types of Exchange Is Invalid. Other Types of Exchange Here Can Either Be an Arbitrary Value.
 func (o GetBindingsBindingOutput) Argument() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBindingsBinding) string { return v.Argument }).(pulumi.StringOutput)
 }
 
-// The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
+// (String) The Binding Key. The Source of the Binding Exchange Non-Topic Type: Can Only Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). Length from 1 to 255 Characters. The Source of the Binding Exchange Topic Type: Can Contain Letters, Lowercase Letters, Numbers, and the Dash (-), the Underscore Character (_), English Periods (.) and the at Sign (@). If You Include the Hash (.
 func (o GetBindingsBindingOutput) BindingKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBindingsBinding) string { return v.BindingKey }).(pulumi.StringOutput)
 }
 
-// The Target Binding Types.
+// (String) The Target Binding Types.
 func (o GetBindingsBindingOutput) BindingType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBindingsBinding) string { return v.BindingType }).(pulumi.StringOutput)
 }
 
-// The Target Queue Or Exchange of the Name.
+// (String) The Target Queue Or Exchange of the Name.
 func (o GetBindingsBindingOutput) DestinationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBindingsBinding) string { return v.DestinationName }).(pulumi.StringOutput)
 }
 
-// The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
+// (String) The ID of the Binding. The value formats as `<instance_id>:<virtual_host_name>:<source_exchange>:<destination_name>`.
 func (o GetBindingsBindingOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBindingsBinding) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -143,7 +143,7 @@ func (o GetBindingsBindingOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBindingsBinding) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The Source Exchange Name.
+// (String) The Source Exchange Name.
 func (o GetBindingsBindingOutput) SourceExchange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBindingsBinding) string { return v.SourceExchange }).(pulumi.StringOutput)
 }
@@ -174,17 +174,17 @@ func (o GetBindingsBindingArrayOutput) Index(i pulumi.IntInput) GetBindingsBindi
 }
 
 type GetExchangesExchange struct {
-	// The attributes.
+	// (Map) The attributes.
 	Attributes map[string]string `pulumi:"attributes"`
-	// Indicates whether the Auto Delete attribute is configured.
+	// (Bool) Indicates whether the Auto Delete attribute is configured.
 	AutoDeleteState bool `pulumi:"autoDeleteState"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime string `pulumi:"createTime"`
-	// The name of the exchange.
+	// (String) The name of the exchange.
 	ExchangeName string `pulumi:"exchangeName"`
-	// The type of the exchange.
+	// (String) The type of the exchange.
 	ExchangeType string `pulumi:"exchangeType"`
-	// The ID of the Exchange. Its value is same as Queue Name.
+	// (String) The ID of the Exchange. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
@@ -204,17 +204,17 @@ type GetExchangesExchangeInput interface {
 }
 
 type GetExchangesExchangeArgs struct {
-	// The attributes.
+	// (Map) The attributes.
 	Attributes pulumi.StringMapInput `pulumi:"attributes"`
-	// Indicates whether the Auto Delete attribute is configured.
+	// (Bool) Indicates whether the Auto Delete attribute is configured.
 	AutoDeleteState pulumi.BoolInput `pulumi:"autoDeleteState"`
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The name of the exchange.
+	// (String) The name of the exchange.
 	ExchangeName pulumi.StringInput `pulumi:"exchangeName"`
-	// The type of the exchange.
+	// (String) The type of the exchange.
 	ExchangeType pulumi.StringInput `pulumi:"exchangeType"`
-	// The ID of the Exchange. Its value is same as Queue Name.
+	// (String) The ID of the Exchange. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -273,32 +273,32 @@ func (o GetExchangesExchangeOutput) ToGetExchangesExchangeOutputWithContext(ctx 
 	return o
 }
 
-// The attributes.
+// (Map) The attributes.
 func (o GetExchangesExchangeOutput) Attributes() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetExchangesExchange) map[string]string { return v.Attributes }).(pulumi.StringMapOutput)
 }
 
-// Indicates whether the Auto Delete attribute is configured.
+// (Bool) Indicates whether the Auto Delete attribute is configured.
 func (o GetExchangesExchangeOutput) AutoDeleteState() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetExchangesExchange) bool { return v.AutoDeleteState }).(pulumi.BoolOutput)
 }
 
-// The creation time.
+// (String) The creation time.
 func (o GetExchangesExchangeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExchangesExchange) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The name of the exchange.
+// (String) The name of the exchange.
 func (o GetExchangesExchangeOutput) ExchangeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExchangesExchange) string { return v.ExchangeName }).(pulumi.StringOutput)
 }
 
-// The type of the exchange.
+// (String) The type of the exchange.
 func (o GetExchangesExchangeOutput) ExchangeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExchangesExchange) string { return v.ExchangeType }).(pulumi.StringOutput)
 }
 
-// The ID of the Exchange. Its value is same as Queue Name.
+// (String) The ID of the Exchange. Its value is same as Queue Name.
 func (o GetExchangesExchangeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExchangesExchange) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -334,35 +334,35 @@ func (o GetExchangesExchangeArrayOutput) Index(i pulumi.IntInput) GetExchangesEx
 }
 
 type GetInstancesInstance struct {
-	// The timestamp that indicates when the order was created.
+	// (String) The timestamp that indicates when the order was created.
 	CreateTime string `pulumi:"createTime"`
-	// The timestamp that indicates when the instance expires.
+	// (String) The timestamp that indicates when the instance expires.
 	ExpireTime string `pulumi:"expireTime"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
-	// THe instance Id.
+	// (String) THe instance Id.
 	InstanceId string `pulumi:"instanceId"`
-	// THe instance name.
+	// (String) THe instance name.
 	InstanceName string `pulumi:"instanceName"`
-	// The instance type.
+	// (String) The instance type.
 	InstanceType string `pulumi:"instanceType"`
-	// The billing method of the instance. **Note:** `paymentType` takes effect only if `enableDetails` is set to `true`.
+	// (String) The billing method of the instance.
 	PaymentType string `pulumi:"paymentType"`
-	// The virtual private cloud (VPC) endpoint of the instance.
+	// (String) The virtual private cloud (VPC) endpoint of the instance.
 	PrivateEndPoint string `pulumi:"privateEndPoint"`
-	// The public endpoint of the instance.
+	// (String) The public endpoint of the instance.
 	PublicEndpoint string `pulumi:"publicEndpoint"`
-	// Auto renewal period of an instance. **Note:** `renewalDuration` takes effect only if `enableDetails` is set to `true`.
+	// (Int) Auto renewal period of an instance.
 	RenewalDuration int `pulumi:"renewalDuration"`
-	// Automatic renewal period unit. **Note:** `renewalDurationUnit` takes effect only if `enableDetails` is set to `true`.
+	// (String) Automatic renewal period unit.
 	RenewalDurationUnit string `pulumi:"renewalDurationUnit"`
-	// Whether to renew an instance automatically or not. **Note:** `renewalStatus` takes effect only if `enableDetails` is set to `true`.
+	// (String) Whether to renew an instance automatically or not.
 	RenewalStatus string `pulumi:"renewalStatus"`
-	// (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+	// (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
 	ServerlessSwitch bool `pulumi:"serverlessSwitch"`
 	// The status of the resource. Valid values: `DEPLOYING`, `SERVING`, `EXPIRED`, `RELEASED`.
 	Status string `pulumi:"status"`
-	// Indicates whether the instance supports elastic IP addresses (EIPs).
+	// (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
 	SupportEip bool `pulumi:"supportEip"`
 }
 
@@ -378,35 +378,35 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The timestamp that indicates when the order was created.
+	// (String) The timestamp that indicates when the order was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The timestamp that indicates when the instance expires.
+	// (String) The timestamp that indicates when the instance expires.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// THe instance Id.
+	// (String) THe instance Id.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// THe instance name.
+	// (String) THe instance name.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The instance type.
+	// (String) The instance type.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The billing method of the instance. **Note:** `paymentType` takes effect only if `enableDetails` is set to `true`.
+	// (String) The billing method of the instance.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The virtual private cloud (VPC) endpoint of the instance.
+	// (String) The virtual private cloud (VPC) endpoint of the instance.
 	PrivateEndPoint pulumi.StringInput `pulumi:"privateEndPoint"`
-	// The public endpoint of the instance.
+	// (String) The public endpoint of the instance.
 	PublicEndpoint pulumi.StringInput `pulumi:"publicEndpoint"`
-	// Auto renewal period of an instance. **Note:** `renewalDuration` takes effect only if `enableDetails` is set to `true`.
+	// (Int) Auto renewal period of an instance.
 	RenewalDuration pulumi.IntInput `pulumi:"renewalDuration"`
-	// Automatic renewal period unit. **Note:** `renewalDurationUnit` takes effect only if `enableDetails` is set to `true`.
+	// (String) Automatic renewal period unit.
 	RenewalDurationUnit pulumi.StringInput `pulumi:"renewalDurationUnit"`
-	// Whether to renew an instance automatically or not. **Note:** `renewalStatus` takes effect only if `enableDetails` is set to `true`.
+	// (String) Whether to renew an instance automatically or not.
 	RenewalStatus pulumi.StringInput `pulumi:"renewalStatus"`
-	// (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+	// (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
 	ServerlessSwitch pulumi.BoolInput `pulumi:"serverlessSwitch"`
 	// The status of the resource. Valid values: `DEPLOYING`, `SERVING`, `EXPIRED`, `RELEASED`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Indicates whether the instance supports elastic IP addresses (EIPs).
+	// (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
 	SupportEip pulumi.BoolInput `pulumi:"supportEip"`
 }
 
@@ -461,67 +461,67 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The timestamp that indicates when the order was created.
+// (String) The timestamp that indicates when the order was created.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The timestamp that indicates when the instance expires.
+// (String) The timestamp that indicates when the instance expires.
 func (o GetInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// THe instance Id.
+// (String) THe instance Id.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// THe instance name.
+// (String) THe instance name.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The instance type.
+// (String) The instance type.
 func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The billing method of the instance. **Note:** `paymentType` takes effect only if `enableDetails` is set to `true`.
+// (String) The billing method of the instance.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The virtual private cloud (VPC) endpoint of the instance.
+// (String) The virtual private cloud (VPC) endpoint of the instance.
 func (o GetInstancesInstanceOutput) PrivateEndPoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PrivateEndPoint }).(pulumi.StringOutput)
 }
 
-// The public endpoint of the instance.
+// (String) The public endpoint of the instance.
 func (o GetInstancesInstanceOutput) PublicEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PublicEndpoint }).(pulumi.StringOutput)
 }
 
-// Auto renewal period of an instance. **Note:** `renewalDuration` takes effect only if `enableDetails` is set to `true`.
+// (Int) Auto renewal period of an instance.
 func (o GetInstancesInstanceOutput) RenewalDuration() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.RenewalDuration }).(pulumi.IntOutput)
 }
 
-// Automatic renewal period unit. **Note:** `renewalDurationUnit` takes effect only if `enableDetails` is set to `true`.
+// (String) Automatic renewal period unit.
 func (o GetInstancesInstanceOutput) RenewalDurationUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RenewalDurationUnit }).(pulumi.StringOutput)
 }
 
-// Whether to renew an instance automatically or not. **Note:** `renewalStatus` takes effect only if `enableDetails` is set to `true`.
+// (String) Whether to renew an instance automatically or not.
 func (o GetInstancesInstanceOutput) RenewalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RenewalStatus }).(pulumi.StringOutput)
 }
 
-// (Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
+// (Bool, Available since v1.283.0) Whether the Serverless elastic capability is enabled on the instance.
 func (o GetInstancesInstanceOutput) ServerlessSwitch() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.ServerlessSwitch }).(pulumi.BoolOutput)
 }
@@ -531,7 +531,7 @@ func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Indicates whether the instance supports elastic IP addresses (EIPs).
+// (Bool) Indicates whether the instance supports elastic IP addresses (EIPs).
 func (o GetInstancesInstanceOutput) SupportEip() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.SupportEip }).(pulumi.BoolOutput)
 }
@@ -557,15 +557,15 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetOpenSourceAccountsAccount struct {
-	// Description.
+	// (String) Description.
 	Description string `pulumi:"description"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// User password.
+	// (Sensitive, String) User password.
 	Password string `pulumi:"password"`
-	// User name.
+	// (String) User name.
 	UserName string `pulumi:"userName"`
 }
 
@@ -581,15 +581,15 @@ type GetOpenSourceAccountsAccountInput interface {
 }
 
 type GetOpenSourceAccountsAccountArgs struct {
-	// Description.
+	// (String) Description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// User password.
+	// (Sensitive, String) User password.
 	Password pulumi.StringInput `pulumi:"password"`
-	// User name.
+	// (String) User name.
 	UserName pulumi.StringInput `pulumi:"userName"`
 }
 
@@ -644,12 +644,12 @@ func (o GetOpenSourceAccountsAccountOutput) ToGetOpenSourceAccountsAccountOutput
 	return o
 }
 
-// Description.
+// (String) Description.
 func (o GetOpenSourceAccountsAccountOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsAccount) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetOpenSourceAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -659,12 +659,12 @@ func (o GetOpenSourceAccountsAccountOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsAccount) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// User password.
+// (Sensitive, String) User password.
 func (o GetOpenSourceAccountsAccountOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsAccount) string { return v.Password }).(pulumi.StringOutput)
 }
 
-// User name.
+// (String) User name.
 func (o GetOpenSourceAccountsAccountOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourceAccountsAccount) string { return v.UserName }).(pulumi.StringOutput)
 }
@@ -690,19 +690,19 @@ func (o GetOpenSourceAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetOpe
 }
 
 type GetOpenSourcePermissionsPermission struct {
-	// Permission configuration, such as .
+	// (String) Permission configuration, such as .
 	Configure string `pulumi:"configure"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// Instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// Read permission, such as .
+	// (String) Read permission, such as .
 	Read string `pulumi:"read"`
 	// Username.
 	UserName string `pulumi:"userName"`
-	// Vhost of the instance.
+	// (String) Vhost of the instance.
 	Vhost string `pulumi:"vhost"`
-	// Write permission, such as .
+	// (String) Write permission, such as .
 	Write string `pulumi:"write"`
 }
 
@@ -718,19 +718,19 @@ type GetOpenSourcePermissionsPermissionInput interface {
 }
 
 type GetOpenSourcePermissionsPermissionArgs struct {
-	// Permission configuration, such as .
+	// (String) Permission configuration, such as .
 	Configure pulumi.StringInput `pulumi:"configure"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Read permission, such as .
+	// (String) Read permission, such as .
 	Read pulumi.StringInput `pulumi:"read"`
 	// Username.
 	UserName pulumi.StringInput `pulumi:"userName"`
-	// Vhost of the instance.
+	// (String) Vhost of the instance.
 	Vhost pulumi.StringInput `pulumi:"vhost"`
-	// Write permission, such as .
+	// (String) Write permission, such as .
 	Write pulumi.StringInput `pulumi:"write"`
 }
 
@@ -785,12 +785,12 @@ func (o GetOpenSourcePermissionsPermissionOutput) ToGetOpenSourcePermissionsPerm
 	return o
 }
 
-// Permission configuration, such as .
+// (String) Permission configuration, such as .
 func (o GetOpenSourcePermissionsPermissionOutput) Configure() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsPermission) string { return v.Configure }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetOpenSourcePermissionsPermissionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsPermission) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -800,7 +800,7 @@ func (o GetOpenSourcePermissionsPermissionOutput) InstanceId() pulumi.StringOutp
 	return o.ApplyT(func(v GetOpenSourcePermissionsPermission) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Read permission, such as .
+// (String) Read permission, such as .
 func (o GetOpenSourcePermissionsPermissionOutput) Read() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsPermission) string { return v.Read }).(pulumi.StringOutput)
 }
@@ -810,12 +810,12 @@ func (o GetOpenSourcePermissionsPermissionOutput) UserName() pulumi.StringOutput
 	return o.ApplyT(func(v GetOpenSourcePermissionsPermission) string { return v.UserName }).(pulumi.StringOutput)
 }
 
-// Vhost of the instance.
+// (String) Vhost of the instance.
 func (o GetOpenSourcePermissionsPermissionOutput) Vhost() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsPermission) string { return v.Vhost }).(pulumi.StringOutput)
 }
 
-// Write permission, such as .
+// (String) Write permission, such as .
 func (o GetOpenSourcePermissionsPermissionOutput) Write() pulumi.StringOutput {
 	return o.ApplyT(func(v GetOpenSourcePermissionsPermission) string { return v.Write }).(pulumi.StringOutput)
 }
@@ -841,21 +841,21 @@ func (o GetOpenSourcePermissionsPermissionArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetQueuesQueue struct {
-	// The attributes for the Queue.
+	// (Map) The attributes for the Queue.
 	Attributes map[string]string `pulumi:"attributes"`
-	// Specifies whether the Auto Delete attribute is configured.
+	// (Bool) Specifies whether the Auto Delete attribute is configured.
 	AutoDeleteState bool `pulumi:"autoDeleteState"`
-	// CreateTime.
+	// (String) CreateTime.
 	CreateTime string `pulumi:"createTime"`
-	// Specifies whether the queue is an exclusive queue.
+	// (Bool) Specifies whether the queue is an exclusive queue.
 	ExclusiveState bool `pulumi:"exclusiveState"`
-	// The ID of the Queue. Its value is same as Queue Name.
+	// (String) The ID of the Queue. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The last consume time.
+	// (String) The last consume time.
 	LastConsumeTime string `pulumi:"lastConsumeTime"`
-	// The queue name.
+	// (String) The queue name.
 	QueueName string `pulumi:"queueName"`
 	// The name of the virtual host.
 	VirtualHostName string `pulumi:"virtualHostName"`
@@ -873,21 +873,21 @@ type GetQueuesQueueInput interface {
 }
 
 type GetQueuesQueueArgs struct {
-	// The attributes for the Queue.
+	// (Map) The attributes for the Queue.
 	Attributes pulumi.StringMapInput `pulumi:"attributes"`
-	// Specifies whether the Auto Delete attribute is configured.
+	// (Bool) Specifies whether the Auto Delete attribute is configured.
 	AutoDeleteState pulumi.BoolInput `pulumi:"autoDeleteState"`
-	// CreateTime.
+	// (String) CreateTime.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Specifies whether the queue is an exclusive queue.
+	// (Bool) Specifies whether the queue is an exclusive queue.
 	ExclusiveState pulumi.BoolInput `pulumi:"exclusiveState"`
-	// The ID of the Queue. Its value is same as Queue Name.
+	// (String) The ID of the Queue. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The last consume time.
+	// (String) The last consume time.
 	LastConsumeTime pulumi.StringInput `pulumi:"lastConsumeTime"`
-	// The queue name.
+	// (String) The queue name.
 	QueueName pulumi.StringInput `pulumi:"queueName"`
 	// The name of the virtual host.
 	VirtualHostName pulumi.StringInput `pulumi:"virtualHostName"`
@@ -944,27 +944,27 @@ func (o GetQueuesQueueOutput) ToGetQueuesQueueOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The attributes for the Queue.
+// (Map) The attributes for the Queue.
 func (o GetQueuesQueueOutput) Attributes() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetQueuesQueue) map[string]string { return v.Attributes }).(pulumi.StringMapOutput)
 }
 
-// Specifies whether the Auto Delete attribute is configured.
+// (Bool) Specifies whether the Auto Delete attribute is configured.
 func (o GetQueuesQueueOutput) AutoDeleteState() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetQueuesQueue) bool { return v.AutoDeleteState }).(pulumi.BoolOutput)
 }
 
-// CreateTime.
+// (String) CreateTime.
 func (o GetQueuesQueueOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueue) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Specifies whether the queue is an exclusive queue.
+// (Bool) Specifies whether the queue is an exclusive queue.
 func (o GetQueuesQueueOutput) ExclusiveState() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetQueuesQueue) bool { return v.ExclusiveState }).(pulumi.BoolOutput)
 }
 
-// The ID of the Queue. Its value is same as Queue Name.
+// (String) The ID of the Queue. Its value is same as Queue Name.
 func (o GetQueuesQueueOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueue) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -974,12 +974,12 @@ func (o GetQueuesQueueOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueue) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The last consume time.
+// (String) The last consume time.
 func (o GetQueuesQueueOutput) LastConsumeTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueue) string { return v.LastConsumeTime }).(pulumi.StringOutput)
 }
 
-// The queue name.
+// (String) The queue name.
 func (o GetQueuesQueueOutput) QueueName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetQueuesQueue) string { return v.QueueName }).(pulumi.StringOutput)
 }
@@ -1010,19 +1010,19 @@ func (o GetQueuesQueueArrayOutput) Index(i pulumi.IntInput) GetQueuesQueueOutput
 }
 
 type GetStaticAccountsAccount struct {
-	// Access key.
+	// (String) Access key.
 	AccessKey string `pulumi:"accessKey"`
-	// Create time stamp. Unix timestamp, to millisecond level.
+	// (String) Create time stamp. Unix timestamp, to millisecond level.
 	CreateTime string `pulumi:"createTime"`
-	// The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
 	Id string `pulumi:"id"`
 	// InstanceId
 	InstanceId string `pulumi:"instanceId"`
-	// The ID of the user's primary account.
+	// (String) The ID of the user's primary account.
 	MasterUid string `pulumi:"masterUid"`
-	// Static password.
+	// (Sensitive, String) Static password.
 	Password string `pulumi:"password"`
-	// Static username.
+	// (String) Static username.
 	UserName string `pulumi:"userName"`
 }
 
@@ -1038,19 +1038,19 @@ type GetStaticAccountsAccountInput interface {
 }
 
 type GetStaticAccountsAccountArgs struct {
-	// Access key.
+	// (String) Access key.
 	AccessKey pulumi.StringInput `pulumi:"accessKey"`
-	// Create time stamp. Unix timestamp, to millisecond level.
+	// (String) Create time stamp. Unix timestamp, to millisecond level.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
+	// (String) The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// InstanceId
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The ID of the user's primary account.
+	// (String) The ID of the user's primary account.
 	MasterUid pulumi.StringInput `pulumi:"masterUid"`
-	// Static password.
+	// (Sensitive, String) Static password.
 	Password pulumi.StringInput `pulumi:"password"`
-	// Static username.
+	// (String) Static username.
 	UserName pulumi.StringInput `pulumi:"userName"`
 }
 
@@ -1105,17 +1105,17 @@ func (o GetStaticAccountsAccountOutput) ToGetStaticAccountsAccountOutputWithCont
 	return o
 }
 
-// Access key.
+// (String) Access key.
 func (o GetStaticAccountsAccountOutput) AccessKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStaticAccountsAccount) string { return v.AccessKey }).(pulumi.StringOutput)
 }
 
-// Create time stamp. Unix timestamp, to millisecond level.
+// (String) Create time stamp. Unix timestamp, to millisecond level.
 func (o GetStaticAccountsAccountOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStaticAccountsAccount) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
+// (String) The `key` of the resource supplied above.The value is formulated as `<instance_id>:<access_key>`.
 func (o GetStaticAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStaticAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1125,17 +1125,17 @@ func (o GetStaticAccountsAccountOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStaticAccountsAccount) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the user's primary account.
+// (String) The ID of the user's primary account.
 func (o GetStaticAccountsAccountOutput) MasterUid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStaticAccountsAccount) string { return v.MasterUid }).(pulumi.StringOutput)
 }
 
-// Static password.
+// (Sensitive, String) Static password.
 func (o GetStaticAccountsAccountOutput) Password() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStaticAccountsAccount) string { return v.Password }).(pulumi.StringOutput)
 }
 
-// Static username.
+// (String) Static username.
 func (o GetStaticAccountsAccountOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetStaticAccountsAccount) string { return v.UserName }).(pulumi.StringOutput)
 }
@@ -1161,11 +1161,11 @@ func (o GetStaticAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetStaticA
 }
 
 type GetVirtualHostsHost struct {
-	// The ID of the Virtual Host.
+	// (String) The ID of the Virtual Host.
 	Id string `pulumi:"id"`
 	// InstanceId.
 	InstanceId string `pulumi:"instanceId"`
-	// VirtualHostName.
+	// (String) VirtualHostName.
 	VirtualHostName string `pulumi:"virtualHostName"`
 }
 
@@ -1181,11 +1181,11 @@ type GetVirtualHostsHostInput interface {
 }
 
 type GetVirtualHostsHostArgs struct {
-	// The ID of the Virtual Host.
+	// (String) The ID of the Virtual Host.
 	Id pulumi.StringInput `pulumi:"id"`
 	// InstanceId.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// VirtualHostName.
+	// (String) VirtualHostName.
 	VirtualHostName pulumi.StringInput `pulumi:"virtualHostName"`
 }
 
@@ -1240,7 +1240,7 @@ func (o GetVirtualHostsHostOutput) ToGetVirtualHostsHostOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the Virtual Host.
+// (String) The ID of the Virtual Host.
 func (o GetVirtualHostsHostOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualHostsHost) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1250,7 +1250,7 @@ func (o GetVirtualHostsHostOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualHostsHost) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// VirtualHostName.
+// (String) VirtualHostName.
 func (o GetVirtualHostsHostOutput) VirtualHostName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVirtualHostsHost) string { return v.VirtualHostName }).(pulumi.StringOutput)
 }

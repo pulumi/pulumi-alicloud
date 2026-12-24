@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetSlsGroupsGroupSlsGroupConfigResult
     {
         /// <summary>
-        /// The name of the Log Store.
+        /// (String) The name of the Log Store.
         /// </summary>
         public readonly string SlsLogstore;
         /// <summary>
-        /// The name of the Project.
+        /// (String) The name of the Project.
         /// </summary>
         public readonly string SlsProject;
         /// <summary>
-        /// The Sls Region.
+        /// (String) The Sls Region.
         /// </summary>
         public readonly string SlsRegion;
         /// <summary>
-        /// The ID of the Sls User.
+        /// (String) The ID of the Sls User.
         /// </summary>
         public readonly string SlsUserId;
 

@@ -115,7 +115,7 @@ export interface GetDispatchRulesArgs {
  */
 export interface GetDispatchRulesResult {
     /**
-     * The name of the dispatch rule.
+     * (String) The name of the dispatch rule.
      */
     readonly dispatchRuleName?: string;
     readonly enableDetails?: boolean;
@@ -126,12 +126,12 @@ export interface GetDispatchRulesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Dispatch Rule names.
+     * (List) A list of Dispatch Rule names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Arms Dispatch Rules. Each element contains the following attributes:
+     * A list of Arms Dispatch Rules.
      */
     readonly rules: outputs.arms.GetDispatchRulesRule[];
 }

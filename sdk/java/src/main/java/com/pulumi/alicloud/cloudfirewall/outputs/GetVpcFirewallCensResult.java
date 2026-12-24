@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVpcFirewallCensResult {
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private @Nullable String cenId;
     /**
-     * @return A list of Vpc Firewall Cen Entries. Each element contains the following attributes:
+     * @return A list of Vpc Firewall Cen Entries.
      * 
      */
     private List<GetVpcFirewallCensCen> cens;
@@ -31,18 +31,14 @@ public final class GetVpcFirewallCensResult {
      */
     private String id;
     /**
-     * @return A list of Vpc Firewall Cen IDs.
+     * @return (List) A list of Vpc Firewall Cen IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String lang;
-    /**
-     * @return The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-     * 
-     */
     private @Nullable String memberUid;
     /**
-     * @return The ID of the VPC instance that created the VPC firewall.
+     * @return (String) The ID of the VPC instance that created the VPC firewall.
      * 
      */
     private @Nullable String networkInstanceId;
@@ -50,31 +46,31 @@ public final class GetVpcFirewallCensResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return Firewall switch status
+     * @return (String) Firewall switch status
      * 
      */
     private @Nullable String status;
     /**
-     * @return VPC firewall ID
+     * @return (String) VPC firewall ID
      * 
      */
     private @Nullable String vpcFirewallId;
     /**
-     * @return The name of the VPC firewall instance.
+     * @return (String) The name of the VPC firewall instance.
      * 
      */
     private @Nullable String vpcFirewallName;
 
     private GetVpcFirewallCensResult() {}
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public Optional<String> cenId() {
         return Optional.ofNullable(this.cenId);
     }
     /**
-     * @return A list of Vpc Firewall Cen Entries. Each element contains the following attributes:
+     * @return A list of Vpc Firewall Cen Entries.
      * 
      */
     public List<GetVpcFirewallCensCen> cens() {
@@ -88,7 +84,7 @@ public final class GetVpcFirewallCensResult {
         return this.id;
     }
     /**
-     * @return A list of Vpc Firewall Cen IDs.
+     * @return (List) A list of Vpc Firewall Cen IDs.
      * 
      */
     public List<String> ids() {
@@ -97,15 +93,11 @@ public final class GetVpcFirewallCensResult {
     public Optional<String> lang() {
         return Optional.ofNullable(this.lang);
     }
-    /**
-     * @return The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-     * 
-     */
     public Optional<String> memberUid() {
         return Optional.ofNullable(this.memberUid);
     }
     /**
-     * @return The ID of the VPC instance that created the VPC firewall.
+     * @return (String) The ID of the VPC instance that created the VPC firewall.
      * 
      */
     public Optional<String> networkInstanceId() {
@@ -121,21 +113,21 @@ public final class GetVpcFirewallCensResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return Firewall switch status
+     * @return (String) Firewall switch status
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return VPC firewall ID
+     * @return (String) VPC firewall ID
      * 
      */
     public Optional<String> vpcFirewallId() {
         return Optional.ofNullable(this.vpcFirewallId);
     }
     /**
-     * @return The name of the VPC firewall instance.
+     * @return (String) The name of the VPC firewall instance.
      * 
      */
     public Optional<String> vpcFirewallName() {

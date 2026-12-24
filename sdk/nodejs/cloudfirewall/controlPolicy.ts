@@ -88,21 +88,23 @@ export class ControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly aclAction: pulumi.Output<string>;
     /**
-     * (Available since v1.148.0) The unique ID of the access control policy.
+     * (String, Available since v1.148.0) The unique ID of the access control policy.
      */
     declare public /*out*/ readonly aclUuid: pulumi.Output<string>;
     /**
      * The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+     *
      * > **NOTE:** If `proto` is set to `TCP`, you can set `applicationName` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationName` to `ANY`.
      */
     declare public readonly applicationName: pulumi.Output<string | undefined>;
     /**
      * The application types supported by the access control policy.
+     *
      * > **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
      */
     declare public readonly applicationNameLists: pulumi.Output<string[] | undefined>;
     /**
-     * (Available since v1.232.0) The time when the access control policy was created.
+     * (String, Available since v1.232.0) The time when the access control policy was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -110,11 +112,15 @@ export class ControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The destination port in the access control policy. **Note:** If `destPortType` is set to `port`, you must specify `destPort`.
+     * The destination port in the access control policy.
+     *
+     * > **NOTE:** If `destPortType` is set to `port`, you must specify `destPort`.
      */
     declare public readonly destPort: pulumi.Output<string>;
     /**
-     * The name of the destination port address book in the access control policy. **Note:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
+     * The name of the destination port address book in the access control policy.
+     *
+     * > **NOTE:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
      */
     declare public readonly destPortGroup: pulumi.Output<string | undefined>;
     /**
@@ -142,6 +148,7 @@ export class ControlPolicy extends pulumi.CustomResource {
     declare public readonly domainResolveType: pulumi.Output<string | undefined>;
     /**
      * The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     *
      * > **NOTE:** If `repeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `startTime` and `endTime` must be set.
      */
     declare public readonly endTime: pulumi.Output<number | undefined>;
@@ -154,7 +161,7 @@ export class ControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
-     * The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+     * The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      */
     declare public readonly proto: pulumi.Output<string>;
     /**
@@ -165,11 +172,13 @@ export class ControlPolicy extends pulumi.CustomResource {
      * The days of a week or of a month on which the access control policy takes effect. Valid values:
      * - If `repeatType` is set to `Weekly`. Valid values: `0` to `6`.
      * - If `repeatType` is set to `Monthly`. Valid values: `1` to `31`.
+     *
      * > **NOTE:** If `repeatType` is set to `Weekly`, or `Monthly`, `repeatDays` must be set.
      */
     declare public readonly repeatDays: pulumi.Output<number[] | undefined>;
     /**
      * The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     *
      * > **NOTE:** If `repeatType` is set to `Daily`, `Weekly`, or `Monthly`, `repeatStartTime` and `repeatEndTime` must be set.
      */
     declare public readonly repeatEndTime: pulumi.Output<string | undefined>;
@@ -309,21 +318,23 @@ export interface ControlPolicyState {
      */
     aclAction?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.148.0) The unique ID of the access control policy.
+     * (String, Available since v1.148.0) The unique ID of the access control policy.
      */
     aclUuid?: pulumi.Input<string | undefined>;
     /**
      * The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+     *
      * > **NOTE:** If `proto` is set to `TCP`, you can set `applicationName` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationName` to `ANY`.
      */
     applicationName?: pulumi.Input<string | undefined>;
     /**
      * The application types supported by the access control policy.
+     *
      * > **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
      */
     applicationNameLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Available since v1.232.0) The time when the access control policy was created.
+     * (String, Available since v1.232.0) The time when the access control policy was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -331,11 +342,15 @@ export interface ControlPolicyState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The destination port in the access control policy. **Note:** If `destPortType` is set to `port`, you must specify `destPort`.
+     * The destination port in the access control policy.
+     *
+     * > **NOTE:** If `destPortType` is set to `port`, you must specify `destPort`.
      */
     destPort?: pulumi.Input<string | undefined>;
     /**
-     * The name of the destination port address book in the access control policy. **Note:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
+     * The name of the destination port address book in the access control policy.
+     *
+     * > **NOTE:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
      */
     destPortGroup?: pulumi.Input<string | undefined>;
     /**
@@ -363,6 +378,7 @@ export interface ControlPolicyState {
     domainResolveType?: pulumi.Input<string | undefined>;
     /**
      * The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     *
      * > **NOTE:** If `repeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `startTime` and `endTime` must be set.
      */
     endTime?: pulumi.Input<number | undefined>;
@@ -375,7 +391,7 @@ export interface ControlPolicyState {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+     * The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      */
     proto?: pulumi.Input<string | undefined>;
     /**
@@ -386,11 +402,13 @@ export interface ControlPolicyState {
      * The days of a week or of a month on which the access control policy takes effect. Valid values:
      * - If `repeatType` is set to `Weekly`. Valid values: `0` to `6`.
      * - If `repeatType` is set to `Monthly`. Valid values: `1` to `31`.
+     *
      * > **NOTE:** If `repeatType` is set to `Weekly`, or `Monthly`, `repeatDays` must be set.
      */
     repeatDays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     *
      * > **NOTE:** If `repeatType` is set to `Daily`, `Weekly`, or `Monthly`, `repeatStartTime` and `repeatEndTime` must be set.
      */
     repeatEndTime?: pulumi.Input<string | undefined>;
@@ -435,11 +453,13 @@ export interface ControlPolicyArgs {
     aclAction: pulumi.Input<string>;
     /**
      * The application type supported by the access control policy. Valid values: `ANY`, `HTTP`, `HTTPS`, `MQTT`, `Memcache`, `MongoDB`, `MySQL`, `RDP`, `Redis`, `SMTP`, `SMTPS`, `SSH`, `SSL`, `VNC`.
+     *
      * > **NOTE:** If `proto` is set to `TCP`, you can set `applicationName` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationName` to `ANY`.
      */
     applicationName?: pulumi.Input<string | undefined>;
     /**
      * The application types supported by the access control policy.
+     *
      * > **NOTE:** If `proto` is set to `TCP`, you can set `applicationNameList` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `applicationNameList` to `["ANY"]`. From version 1.232.0, You must specify at least one of the `applicationNameList` and `applicationName`. If you specify both `applicationNameList` and `applicationName`, only the `applicationNameList` takes effect.
      */
     applicationNameLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -448,11 +468,15 @@ export interface ControlPolicyArgs {
      */
     description: pulumi.Input<string>;
     /**
-     * The destination port in the access control policy. **Note:** If `destPortType` is set to `port`, you must specify `destPort`.
+     * The destination port in the access control policy.
+     *
+     * > **NOTE:** If `destPortType` is set to `port`, you must specify `destPort`.
      */
     destPort?: pulumi.Input<string | undefined>;
     /**
-     * The name of the destination port address book in the access control policy. **Note:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
+     * The name of the destination port address book in the access control policy.
+     *
+     * > **NOTE:** If `destPortType` is set to `group`, you must specify `destPortGroup`.
      */
     destPortGroup?: pulumi.Input<string | undefined>;
     /**
@@ -480,6 +504,7 @@ export interface ControlPolicyArgs {
     domainResolveType?: pulumi.Input<string | undefined>;
     /**
      * The time when the access control policy stops taking effect. The value is a UNIX timestamp. Unit: seconds. The value must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     *
      * > **NOTE:** If `repeatType` is set to `None`, `Daily`, `Weekly`, or `Monthly`, `startTime` and `endTime` must be set.
      */
     endTime?: pulumi.Input<number | undefined>;
@@ -492,7 +517,7 @@ export interface ControlPolicyArgs {
      */
     lang?: pulumi.Input<string | undefined>;
     /**
-     * The protocol type supported by the access control policy. Valid values: `ANY`, `  TCP `, `UDP`, `ICMP`.
+     * The protocol type supported by the access control policy. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      */
     proto: pulumi.Input<string>;
     /**
@@ -503,11 +528,13 @@ export interface ControlPolicyArgs {
      * The days of a week or of a month on which the access control policy takes effect. Valid values:
      * - If `repeatType` is set to `Weekly`. Valid values: `0` to `6`.
      * - If `repeatType` is set to `Monthly`. Valid values: `1` to `31`.
+     *
      * > **NOTE:** If `repeatType` is set to `Weekly`, or `Monthly`, `repeatDays` must be set.
      */
     repeatDays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
     /**
      * The point in time when the recurrence ends. Example: `23:30`. The end time must be on the hour or on the half hour, and at least 30 minutes later than the start time.
+     *
      * > **NOTE:** If `repeatType` is set to `Daily`, `Weekly`, or `Monthly`, `repeatStartTime` and `repeatEndTime` must be set.
      */
     repeatEndTime?: pulumi.Input<string | undefined>;

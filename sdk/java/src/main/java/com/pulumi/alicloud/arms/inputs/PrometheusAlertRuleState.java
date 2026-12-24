@@ -140,14 +140,14 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The first ID of the resource.
+     * (Int) The first ID of the resource.
      * 
      */
     @Import(name="prometheusAlertRuleId")
     private @Nullable Output<Integer> prometheusAlertRuleId;
 
     /**
-     * @return The first ID of the resource.
+     * @return (Int) The first ID of the resource.
      * 
      */
     public Optional<Output<Integer>> prometheusAlertRuleId() {
@@ -170,14 +170,14 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the resource. Valid values: `0`, `1`.
+     * (Int) The status of the resource. Valid values: `0`, `1`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the resource. Valid values: `0`, `1`.
+     * @return (Int) The status of the resource. Valid values: `0`, `1`.
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -185,14 +185,14 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The type of the alert rule.
+     * The type of the alert rule. Supported values:
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the alert rule.
+     * @return The type of the alert rule. Supported values:
      * 
      */
     public Optional<Output<String>> type() {
@@ -423,7 +423,7 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param prometheusAlertRuleId The first ID of the resource.
+         * @param prometheusAlertRuleId (Int) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param prometheusAlertRuleId The first ID of the resource.
+         * @param prometheusAlertRuleId (Int) The first ID of the resource.
          * 
          * @return builder
          * 
@@ -465,7 +465,7 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource. Valid values: `0`, `1`.
+         * @param status (Int) The status of the resource. Valid values: `0`, `1`.
          * 
          * @return builder
          * 
@@ -476,7 +476,7 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the resource. Valid values: `0`, `1`.
+         * @param status (Int) The status of the resource. Valid values: `0`, `1`.
          * 
          * @return builder
          * 
@@ -486,7 +486,7 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The type of the alert rule.
+         * @param type The type of the alert rule. Supported values:
          * 
          * @return builder
          * 
@@ -497,7 +497,7 @@ public final class PrometheusAlertRuleState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param type The type of the alert rule.
+         * @param type The type of the alert rule. Supported values:
          * 
          * @return builder
          * 

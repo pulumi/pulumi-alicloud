@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Ros Templates of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.108.0+.
+ * > **NOTE:** Available since v1.108.0.
  *
  * ## Example Usage
  *
@@ -69,7 +69,7 @@ export interface GetTemplatesArgs {
      */
     tags?: {[key: string]: string};
     /**
-     * The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      */
     templateName?: string;
 }
@@ -85,17 +85,32 @@ export interface GetTemplatesResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Template names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) Share Type.
+     */
     readonly shareType?: string;
+    /**
+     * (Map) Tags.
+     */
     readonly tags?: {[key: string]: string};
+    /**
+     * (String) The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+     */
     readonly templateName?: string;
+    /**
+     * A list of Ros Templates.
+     */
     readonly templates: outputs.ros.GetTemplatesTemplate[];
 }
 /**
  * This data source provides the Ros Templates of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.108.0+.
+ * > **NOTE:** Available since v1.108.0.
  *
  * ## Example Usage
  *
@@ -155,7 +170,7 @@ export interface GetTemplatesOutputArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+     * The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
      */
     templateName?: pulumi.Input<string | undefined>;
 }

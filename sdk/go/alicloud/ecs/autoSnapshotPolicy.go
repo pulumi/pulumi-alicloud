@@ -82,7 +82,7 @@ type AutoSnapshotPolicy struct {
 	CopiedSnapshotsRetentionDays pulumi.IntOutput `pulumi:"copiedSnapshotsRetentionDays"`
 	// The encryption parameters for cross-region snapshot replication. See `copyEncryptionConfiguration` below.
 	CopyEncryptionConfiguration AutoSnapshotPolicyCopyEncryptionConfigurationPtrOutput `pulumi:"copyEncryptionConfiguration"`
-	// (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable cross-region replication for snapshots. Valid values: `true`, `false`.
 	EnableCrossRegionCopy pulumi.BoolPtrOutput `pulumi:"enableCrossRegionCopy"`
@@ -90,7 +90,7 @@ type AutoSnapshotPolicy struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.236.0. New field `autoSnapshotPolicyName` instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// (Available since v1.236.0) The region ID of the automatic snapshot policy.
+	// (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The days of the week on which to create automatic snapshots. Valid values: `1` to `7`, which correspond to the days of the week. For example, `1` indicates Monday. One or more days can be specified.
 	RepeatWeekdays pulumi.StringArrayOutput `pulumi:"repeatWeekdays"`
@@ -99,7 +99,7 @@ type AutoSnapshotPolicy struct {
 	// The retention period of the automatic snapshots. Unit: days. Valid values:
 	// - `-1`: Automatic snapshots are retained until they are deleted.
 	RetentionDays pulumi.IntOutput `pulumi:"retentionDays"`
-	// The status of the automatic snapshot policy.
+	// (String) The status of the automatic snapshot policy.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -169,7 +169,7 @@ type autoSnapshotPolicyState struct {
 	CopiedSnapshotsRetentionDays *int `pulumi:"copiedSnapshotsRetentionDays"`
 	// The encryption parameters for cross-region snapshot replication. See `copyEncryptionConfiguration` below.
 	CopyEncryptionConfiguration *AutoSnapshotPolicyCopyEncryptionConfiguration `pulumi:"copyEncryptionConfiguration"`
-	// (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable cross-region replication for snapshots. Valid values: `true`, `false`.
 	EnableCrossRegionCopy *bool `pulumi:"enableCrossRegionCopy"`
@@ -177,7 +177,7 @@ type autoSnapshotPolicyState struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.236.0. New field `autoSnapshotPolicyName` instead.
 	Name *string `pulumi:"name"`
-	// (Available since v1.236.0) The region ID of the automatic snapshot policy.
+	// (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
 	RegionId *string `pulumi:"regionId"`
 	// The days of the week on which to create automatic snapshots. Valid values: `1` to `7`, which correspond to the days of the week. For example, `1` indicates Monday. One or more days can be specified.
 	RepeatWeekdays []string `pulumi:"repeatWeekdays"`
@@ -186,7 +186,7 @@ type autoSnapshotPolicyState struct {
 	// The retention period of the automatic snapshots. Unit: days. Valid values:
 	// - `-1`: Automatic snapshots are retained until they are deleted.
 	RetentionDays *int `pulumi:"retentionDays"`
-	// The status of the automatic snapshot policy.
+	// (String) The status of the automatic snapshot policy.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -218,7 +218,7 @@ type AutoSnapshotPolicyState struct {
 	CopiedSnapshotsRetentionDays pulumi.IntPtrInput
 	// The encryption parameters for cross-region snapshot replication. See `copyEncryptionConfiguration` below.
 	CopyEncryptionConfiguration AutoSnapshotPolicyCopyEncryptionConfigurationPtrInput
-	// (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+	// (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable cross-region replication for snapshots. Valid values: `true`, `false`.
 	EnableCrossRegionCopy pulumi.BoolPtrInput
@@ -226,7 +226,7 @@ type AutoSnapshotPolicyState struct {
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.236.0. New field `autoSnapshotPolicyName` instead.
 	Name pulumi.StringPtrInput
-	// (Available since v1.236.0) The region ID of the automatic snapshot policy.
+	// (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
 	RegionId pulumi.StringPtrInput
 	// The days of the week on which to create automatic snapshots. Valid values: `1` to `7`, which correspond to the days of the week. For example, `1` indicates Monday. One or more days can be specified.
 	RepeatWeekdays pulumi.StringArrayInput
@@ -235,7 +235,7 @@ type AutoSnapshotPolicyState struct {
 	// The retention period of the automatic snapshots. Unit: days. Valid values:
 	// - `-1`: Automatic snapshots are retained until they are deleted.
 	RetentionDays pulumi.IntPtrInput
-	// The status of the automatic snapshot policy.
+	// (String) The status of the automatic snapshot policy.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -464,7 +464,7 @@ func (o AutoSnapshotPolicyOutput) CopyEncryptionConfiguration() AutoSnapshotPoli
 	}).(AutoSnapshotPolicyCopyEncryptionConfigurationPtrOutput)
 }
 
-// (Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
+// (String, Available since v1.236.0) The time when the automatic snapshot policy was created. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mm:ssZ format. The time is displayed in UTC.
 func (o AutoSnapshotPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -481,7 +481,7 @@ func (o AutoSnapshotPolicyOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.236.0) The region ID of the automatic snapshot policy.
+// (String, Available since v1.236.0) The region ID of the automatic snapshot policy.
 func (o AutoSnapshotPolicyOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -502,7 +502,7 @@ func (o AutoSnapshotPolicyOutput) RetentionDays() pulumi.IntOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.IntOutput { return v.RetentionDays }).(pulumi.IntOutput)
 }
 
-// The status of the automatic snapshot policy.
+// (String) The status of the automatic snapshot policy.
 func (o AutoSnapshotPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AutoSnapshotPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

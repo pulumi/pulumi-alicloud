@@ -16,6 +16,7 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'GadInstanceTimeouts',
     'GetConsumerChannelsChannelResult',
     'GetInstancesInstanceResult',
     'GetMigrationJobsJobResult',
@@ -23,6 +24,49 @@ __all__ = [
     'GetSubscriptionJobsJobSubscriptionHostResult',
     'GetSynchronizationJobsJobResult',
 ]
+
+@pulumi.output_type
+class GadInstanceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: Maximum retry and wait duration for this operation, for example 10m.
+        :param _builtins.str delete: Maximum retry and wait duration for this operation, for example 10m.
+        :param _builtins.str update: Maximum retry and wait duration for this operation, for example 10m.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        Maximum retry and wait duration for this operation, for example 10m.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        Maximum retry and wait duration for this operation, for example 10m.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        Maximum retry and wait duration for this operation, for example 10m.
+        """
+        return pulumi.get(self, "update")
+
 
 @pulumi.output_type
 class GetConsumerChannelsChannelResult(dict):
@@ -35,13 +79,13 @@ class GetConsumerChannelsChannelResult(dict):
                  message_delay: _builtins.int,
                  unconsumed_data: _builtins.int):
         """
-        :param _builtins.str consumer_group_id: The ID of the consumer group.
-        :param _builtins.str consumer_group_name: The name of the consumer group.
-        :param _builtins.str consumer_group_user_name: The username of the consumer group.
-        :param _builtins.str consumption_checkpoint: The time point when the client consumed the last message in the subscription channel.
-        :param _builtins.str id: The ID of the Consumer Channel.
-        :param _builtins.int message_delay: The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
-        :param _builtins.int unconsumed_data: The total number of unconsumed messages.
+        :param _builtins.str consumer_group_id: (String) The ID of the consumer group.
+        :param _builtins.str consumer_group_name: (String) The name of the consumer group.
+        :param _builtins.str consumer_group_user_name: (String) The username of the consumer group.
+        :param _builtins.str consumption_checkpoint: (String) The time point when the client consumed the last message in the subscription channel.
+        :param _builtins.str id: (String) The ID of the Consumer Channel.
+        :param _builtins.int message_delay: (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+        :param _builtins.int unconsumed_data: (Int) The total number of unconsumed messages.
         """
         pulumi.set(__self__, "consumer_group_id", consumer_group_id)
         pulumi.set(__self__, "consumer_group_name", consumer_group_name)
@@ -55,7 +99,7 @@ class GetConsumerChannelsChannelResult(dict):
     @pulumi.getter(name="consumerGroupId")
     def consumer_group_id(self) -> _builtins.str:
         """
-        The ID of the consumer group.
+        (String) The ID of the consumer group.
         """
         return pulumi.get(self, "consumer_group_id")
 
@@ -63,7 +107,7 @@ class GetConsumerChannelsChannelResult(dict):
     @pulumi.getter(name="consumerGroupName")
     def consumer_group_name(self) -> _builtins.str:
         """
-        The name of the consumer group.
+        (String) The name of the consumer group.
         """
         return pulumi.get(self, "consumer_group_name")
 
@@ -71,7 +115,7 @@ class GetConsumerChannelsChannelResult(dict):
     @pulumi.getter(name="consumerGroupUserName")
     def consumer_group_user_name(self) -> _builtins.str:
         """
-        The username of the consumer group.
+        (String) The username of the consumer group.
         """
         return pulumi.get(self, "consumer_group_user_name")
 
@@ -79,7 +123,7 @@ class GetConsumerChannelsChannelResult(dict):
     @pulumi.getter(name="consumptionCheckpoint")
     def consumption_checkpoint(self) -> _builtins.str:
         """
-        The time point when the client consumed the last message in the subscription channel.
+        (String) The time point when the client consumed the last message in the subscription channel.
         """
         return pulumi.get(self, "consumption_checkpoint")
 
@@ -87,7 +131,7 @@ class GetConsumerChannelsChannelResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Consumer Channel.
+        (String) The ID of the Consumer Channel.
         """
         return pulumi.get(self, "id")
 
@@ -95,7 +139,7 @@ class GetConsumerChannelsChannelResult(dict):
     @pulumi.getter(name="messageDelay")
     def message_delay(self) -> _builtins.int:
         """
-        The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+        (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
         """
         return pulumi.get(self, "message_delay")
 
@@ -103,7 +147,7 @@ class GetConsumerChannelsChannelResult(dict):
     @pulumi.getter(name="unconsumedData")
     def unconsumed_data(self) -> _builtins.int:
         """
-        The total number of unconsumed messages.
+        (Int) The total number of unconsumed messages.
         """
         return pulumi.get(self, "unconsumed_data")
 
@@ -126,19 +170,20 @@ class GetInstancesInstanceResult(dict):
                  type: _builtins.str,
                  tags: Optional[Mapping[str, _builtins.str]] = None):
         """
-        :param _builtins.str create_time: Instance creation time
-        :param _builtins.str destination_endpoint_engine_name: The target database engine type.
-        :param _builtins.str destination_region: The destination instance region.
-        :param _builtins.str dts_instance_id: The ID of the subscription instance.
-        :param _builtins.str id: The ID of the instance.
-        :param _builtins.str instance_class: The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
-        :param _builtins.str payment_type: The payment type of the resource.
+        :param _builtins.str create_time: (String) Instance creation time
+        :param _builtins.str destination_endpoint_engine_name: (String) The target database engine type.
+        :param _builtins.str destination_region: (String) The target instance region.
+        :param _builtins.str dts_instance_id: (String) The ID of the subscription instance.
+        :param _builtins.str id: (String) The ID of the instance.
+        :param _builtins.str instance_class: (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+        :param _builtins.str instance_name: (String) The name of the instance.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
         :param _builtins.str resource_group_id: Resource Group ID
-        :param _builtins.str source_endpoint_engine_name: Source instance database engine type.
-        :param _builtins.str source_region: The source instance region.
-        :param _builtins.str status: Instance status.
-        :param _builtins.str type: The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
-        :param Mapping[str, _builtins.str] tags: The tag value corresponding to the tag key.
+        :param _builtins.str source_endpoint_engine_name: (String) Source instance database engine type.
+        :param _builtins.str source_region: (String) The source instance region.
+        :param _builtins.str status: (String) Instance status.
+        :param _builtins.str type: (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
+        :param Mapping[str, _builtins.str] tags: (Optional, Map) The tag value corresponding to the tag key.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "destination_endpoint_engine_name", destination_endpoint_engine_name)
@@ -160,7 +205,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Instance creation time
+        (String) Instance creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -168,7 +213,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="destinationEndpointEngineName")
     def destination_endpoint_engine_name(self) -> _builtins.str:
         """
-        The target database engine type.
+        (String) The target database engine type.
         """
         return pulumi.get(self, "destination_endpoint_engine_name")
 
@@ -176,7 +221,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="destinationRegion")
     def destination_region(self) -> _builtins.str:
         """
-        The destination instance region.
+        (String) The target instance region.
         """
         return pulumi.get(self, "destination_region")
 
@@ -184,7 +229,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dtsInstanceId")
     def dts_instance_id(self) -> _builtins.str:
         """
-        The ID of the subscription instance.
+        (String) The ID of the subscription instance.
         """
         return pulumi.get(self, "dts_instance_id")
 
@@ -192,7 +237,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -200,20 +245,23 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> _builtins.str:
         """
-        The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+        (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
         """
         return pulumi.get(self, "instance_class")
 
     @_builtins.property
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
+        """
+        (String) The name of the instance.
+        """
         return pulumi.get(self, "instance_name")
 
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -229,7 +277,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sourceEndpointEngineName")
     def source_endpoint_engine_name(self) -> _builtins.str:
         """
-        Source instance database engine type.
+        (String) Source instance database engine type.
         """
         return pulumi.get(self, "source_endpoint_engine_name")
 
@@ -237,7 +285,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="sourceRegion")
     def source_region(self) -> _builtins.str:
         """
-        The source instance region.
+        (String) The source instance region.
         """
         return pulumi.get(self, "source_region")
 
@@ -245,7 +293,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status.
+        (String) Instance status.
         """
         return pulumi.get(self, "status")
 
@@ -253,7 +301,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
+        (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
         """
         return pulumi.get(self, "type")
 
@@ -261,7 +309,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag value corresponding to the tag key.
+        (Optional, Map) The tag value corresponding to the tag key.
         """
         return pulumi.get(self, "tags")
 
@@ -300,36 +348,36 @@ class GetMigrationJobsJobResult(dict):
                  status: _builtins.str,
                  structure_initialization: _builtins.bool):
         """
-        :param _builtins.bool data_initialization: Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
-        :param _builtins.bool data_synchronization: Whether to perform incremental data migration for migration types or synchronization values include:
-        :param _builtins.str db_list: The Migration object, in the format of JSON strings.
-        :param _builtins.str destination_endpoint_data_base_name: The name of migrate the database.
-        :param _builtins.str destination_endpoint_engine_name: The type of destination database.
-        :param _builtins.str destination_endpoint_instance_id: The ID of destination instance.
-        :param _builtins.str destination_endpoint_instance_type: The type of destination instance.
-        :param _builtins.str destination_endpoint_ip: The ip of source endpoint.
-        :param _builtins.str destination_endpoint_oracle_sid: The SID of Oracle database.
-        :param _builtins.str destination_endpoint_port: The port of source endpoint.
-        :param _builtins.str destination_endpoint_region: The region of destination instance.
-        :param _builtins.str destination_endpoint_user_name: The username of database account.
-        :param _builtins.str dts_instance_id: The Migration instance ID. The ID of `dts.MigrationInstance`.
-        :param _builtins.str dts_job_id: The ID of the Migration Job.
-        :param _builtins.str dts_job_name: The name of synchronization job.
-        :param _builtins.str id: The ID of the Migration Job. Its value is same as `dts_job_id`.
-        :param _builtins.str payment_type: The payment type of the Migration Instance.
-        :param _builtins.str source_endpoint_database_name: The name of migrate the database.
-        :param _builtins.str source_endpoint_engine_name: The type of source database.
-        :param _builtins.str source_endpoint_instance_id: The ID of source instance.
-        :param _builtins.str source_endpoint_instance_type: The type of source instance.
-        :param _builtins.str source_endpoint_ip: The ip of source endpoint.
-        :param _builtins.str source_endpoint_oracle_sid: The SID of Oracle database.
-        :param _builtins.str source_endpoint_owner_id: The Alibaba Cloud account ID to which the source instance belongs.
-        :param _builtins.str source_endpoint_port: The port of source endpoint.
-        :param _builtins.str source_endpoint_region: The region of source instance.
-        :param _builtins.str source_endpoint_role: The name of the role configured for the cloud account to which the source instance belongs.
-        :param _builtins.str source_endpoint_user_name: The username of database account.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.bool structure_initialization: Whether to perform a database table structure to migrate or initialization.
+        :param _builtins.bool data_initialization: (Bool) Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
+        :param _builtins.bool data_synchronization: (Bool) Whether to perform incremental data migration for migration types or synchronization values include:
+        :param _builtins.str db_list: (String) The Migration object, in the format of JSON strings.
+        :param _builtins.str destination_endpoint_data_base_name: (String) The name of migrate the database.
+        :param _builtins.str destination_endpoint_engine_name: (String) The type of destination database.
+        :param _builtins.str destination_endpoint_instance_id: (String) The ID of destination instance.
+        :param _builtins.str destination_endpoint_instance_type: (String) The type of destination instance.
+        :param _builtins.str destination_endpoint_ip: (String) The ip of source endpoint.
+        :param _builtins.str destination_endpoint_oracle_sid: (String) The SID of Oracle database.
+        :param _builtins.str destination_endpoint_port: (String) The port of source endpoint.
+        :param _builtins.str destination_endpoint_region: (String) The region of destination instance.
+        :param _builtins.str destination_endpoint_user_name: (String) The username of database account.
+        :param _builtins.str dts_instance_id: (String) The Migration instance ID. The ID of `dts.MigrationInstance`.
+        :param _builtins.str dts_job_id: (String) The ID of the Migration Job.
+        :param _builtins.str dts_job_name: (String) The name of synchronization job.
+        :param _builtins.str id: (String) The ID of the Migration Job. Its value is same as `dts_job_id`.
+        :param _builtins.str payment_type: (String) The payment type of the Migration Instance.
+        :param _builtins.str source_endpoint_database_name: (String) The name of migrate the database.
+        :param _builtins.str source_endpoint_engine_name: (String) The type of source database.
+        :param _builtins.str source_endpoint_instance_id: (String) The ID of source instance.
+        :param _builtins.str source_endpoint_instance_type: (String) The type of source instance.
+        :param _builtins.str source_endpoint_ip: (String) The ip of source endpoint.
+        :param _builtins.str source_endpoint_oracle_sid: (String) The SID of Oracle database.
+        :param _builtins.str source_endpoint_owner_id: (String) The Alibaba Cloud account ID to which the source instance belongs.
+        :param _builtins.str source_endpoint_port: (String) The port of source endpoint.
+        :param _builtins.str source_endpoint_region: (String) The region of source instance.
+        :param _builtins.str source_endpoint_role: (String) The name of the role configured for the cloud account to which the source instance belongs.
+        :param _builtins.str source_endpoint_user_name: (String) The username of database account.
+        :param _builtins.str status: (String) The status of the resource.
+        :param _builtins.bool structure_initialization: (Bool) Whether to perform a database table structure to migrate or initialization.
         """
         pulumi.set(__self__, "data_initialization", data_initialization)
         pulumi.set(__self__, "data_synchronization", data_synchronization)
@@ -366,7 +414,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="dataInitialization")
     def data_initialization(self) -> _builtins.bool:
         """
-        Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
+        (Bool) Whether or not to execute DTS supports schema migration, full data migration, or full-data initialization.
         """
         return pulumi.get(self, "data_initialization")
 
@@ -374,7 +422,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="dataSynchronization")
     def data_synchronization(self) -> _builtins.bool:
         """
-        Whether to perform incremental data migration for migration types or synchronization values include:
+        (Bool) Whether to perform incremental data migration for migration types or synchronization values include:
         """
         return pulumi.get(self, "data_synchronization")
 
@@ -382,7 +430,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="dbList")
     def db_list(self) -> _builtins.str:
         """
-        The Migration object, in the format of JSON strings.
+        (String) The Migration object, in the format of JSON strings.
         """
         return pulumi.get(self, "db_list")
 
@@ -390,7 +438,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointDataBaseName")
     def destination_endpoint_data_base_name(self) -> _builtins.str:
         """
-        The name of migrate the database.
+        (String) The name of migrate the database.
         """
         return pulumi.get(self, "destination_endpoint_data_base_name")
 
@@ -398,7 +446,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointEngineName")
     def destination_endpoint_engine_name(self) -> _builtins.str:
         """
-        The type of destination database.
+        (String) The type of destination database.
         """
         return pulumi.get(self, "destination_endpoint_engine_name")
 
@@ -406,7 +454,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointInstanceId")
     def destination_endpoint_instance_id(self) -> _builtins.str:
         """
-        The ID of destination instance.
+        (String) The ID of destination instance.
         """
         return pulumi.get(self, "destination_endpoint_instance_id")
 
@@ -414,7 +462,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointInstanceType")
     def destination_endpoint_instance_type(self) -> _builtins.str:
         """
-        The type of destination instance.
+        (String) The type of destination instance.
         """
         return pulumi.get(self, "destination_endpoint_instance_type")
 
@@ -422,7 +470,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointIp")
     def destination_endpoint_ip(self) -> _builtins.str:
         """
-        The ip of source endpoint.
+        (String) The ip of source endpoint.
         """
         return pulumi.get(self, "destination_endpoint_ip")
 
@@ -430,7 +478,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointOracleSid")
     def destination_endpoint_oracle_sid(self) -> _builtins.str:
         """
-        The SID of Oracle database.
+        (String) The SID of Oracle database.
         """
         return pulumi.get(self, "destination_endpoint_oracle_sid")
 
@@ -438,7 +486,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointPort")
     def destination_endpoint_port(self) -> _builtins.str:
         """
-        The port of source endpoint.
+        (String) The port of source endpoint.
         """
         return pulumi.get(self, "destination_endpoint_port")
 
@@ -446,7 +494,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointRegion")
     def destination_endpoint_region(self) -> _builtins.str:
         """
-        The region of destination instance.
+        (String) The region of destination instance.
         """
         return pulumi.get(self, "destination_endpoint_region")
 
@@ -454,7 +502,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointUserName")
     def destination_endpoint_user_name(self) -> _builtins.str:
         """
-        The username of database account.
+        (String) The username of database account.
         """
         return pulumi.get(self, "destination_endpoint_user_name")
 
@@ -462,7 +510,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="dtsInstanceId")
     def dts_instance_id(self) -> _builtins.str:
         """
-        The Migration instance ID. The ID of `dts.MigrationInstance`.
+        (String) The Migration instance ID. The ID of `dts.MigrationInstance`.
         """
         return pulumi.get(self, "dts_instance_id")
 
@@ -470,7 +518,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="dtsJobId")
     def dts_job_id(self) -> _builtins.str:
         """
-        The ID of the Migration Job.
+        (String) The ID of the Migration Job.
         """
         return pulumi.get(self, "dts_job_id")
 
@@ -478,7 +526,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="dtsJobName")
     def dts_job_name(self) -> _builtins.str:
         """
-        The name of synchronization job.
+        (String) The name of synchronization job.
         """
         return pulumi.get(self, "dts_job_name")
 
@@ -486,7 +534,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Migration Job. Its value is same as `dts_job_id`.
+        (String) The ID of the Migration Job. Its value is same as `dts_job_id`.
         """
         return pulumi.get(self, "id")
 
@@ -494,7 +542,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the Migration Instance.
+        (String) The payment type of the Migration Instance.
         """
         return pulumi.get(self, "payment_type")
 
@@ -502,7 +550,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointDatabaseName")
     def source_endpoint_database_name(self) -> _builtins.str:
         """
-        The name of migrate the database.
+        (String) The name of migrate the database.
         """
         return pulumi.get(self, "source_endpoint_database_name")
 
@@ -510,7 +558,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointEngineName")
     def source_endpoint_engine_name(self) -> _builtins.str:
         """
-        The type of source database.
+        (String) The type of source database.
         """
         return pulumi.get(self, "source_endpoint_engine_name")
 
@@ -518,7 +566,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceId")
     def source_endpoint_instance_id(self) -> _builtins.str:
         """
-        The ID of source instance.
+        (String) The ID of source instance.
         """
         return pulumi.get(self, "source_endpoint_instance_id")
 
@@ -526,7 +574,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceType")
     def source_endpoint_instance_type(self) -> _builtins.str:
         """
-        The type of source instance.
+        (String) The type of source instance.
         """
         return pulumi.get(self, "source_endpoint_instance_type")
 
@@ -534,7 +582,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointIp")
     def source_endpoint_ip(self) -> _builtins.str:
         """
-        The ip of source endpoint.
+        (String) The ip of source endpoint.
         """
         return pulumi.get(self, "source_endpoint_ip")
 
@@ -542,7 +590,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointOracleSid")
     def source_endpoint_oracle_sid(self) -> _builtins.str:
         """
-        The SID of Oracle database.
+        (String) The SID of Oracle database.
         """
         return pulumi.get(self, "source_endpoint_oracle_sid")
 
@@ -550,7 +598,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointOwnerId")
     def source_endpoint_owner_id(self) -> _builtins.str:
         """
-        The Alibaba Cloud account ID to which the source instance belongs.
+        (String) The Alibaba Cloud account ID to which the source instance belongs.
         """
         return pulumi.get(self, "source_endpoint_owner_id")
 
@@ -558,7 +606,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointPort")
     def source_endpoint_port(self) -> _builtins.str:
         """
-        The port of source endpoint.
+        (String) The port of source endpoint.
         """
         return pulumi.get(self, "source_endpoint_port")
 
@@ -566,7 +614,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointRegion")
     def source_endpoint_region(self) -> _builtins.str:
         """
-        The region of source instance.
+        (String) The region of source instance.
         """
         return pulumi.get(self, "source_endpoint_region")
 
@@ -574,7 +622,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointRole")
     def source_endpoint_role(self) -> _builtins.str:
         """
-        The name of the role configured for the cloud account to which the source instance belongs.
+        (String) The name of the role configured for the cloud account to which the source instance belongs.
         """
         return pulumi.get(self, "source_endpoint_role")
 
@@ -582,7 +630,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointUserName")
     def source_endpoint_user_name(self) -> _builtins.str:
         """
-        The username of database account.
+        (String) The username of database account.
         """
         return pulumi.get(self, "source_endpoint_user_name")
 
@@ -590,7 +638,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -598,7 +646,7 @@ class GetMigrationJobsJobResult(dict):
     @pulumi.getter(name="structureInitialization")
     def structure_initialization(self) -> _builtins.bool:
         """
-        Whether to perform a database table structure to migrate or initialization.
+        (Bool) Whether to perform a database table structure to migrate or initialization.
         """
         return pulumi.get(self, "structure_initialization")
 
@@ -635,34 +683,34 @@ class GetSubscriptionJobsJobResult(dict):
                  subscription_instance_vswitch_id: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str checkpoint: Subscription start time in Unix timestamp format.
-        :param _builtins.str create_time: The creation time of subscription job instance.
-        :param _builtins.str db_list: Subscription object, in the format of JSON strings.
-        :param _builtins.str dts_instance_id: The ID of subscription job instance.
-        :param _builtins.str dts_job_id: The ID of subscription job instance.
-        :param _builtins.str dts_job_name: The name of subscription job instance.
-        :param _builtins.str expire_time: The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
-        :param _builtins.str id: The ID of the Subscription Job.
-        :param _builtins.str payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
-        :param _builtins.str source_endpoint_database_name: To subscribe to the name of the database.
-        :param _builtins.str source_endpoint_engine_name: The source database type value is MySQL or Oracle.
-        :param _builtins.str source_endpoint_instance_id: The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
-        :param _builtins.str source_endpoint_instance_type: The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
-        :param _builtins.str source_endpoint_ip: The IP of source endpoint.
-        :param _builtins.str source_endpoint_oracle_sid: The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
-        :param _builtins.str source_endpoint_owner_id: The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
-        :param _builtins.str source_endpoint_port: The  port of source database.
-        :param _builtins.str source_endpoint_region: The region of source database.
-        :param _builtins.str source_endpoint_role: Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
-        :param _builtins.str source_endpoint_user_name: The username of source database instance account.
-        :param _builtins.str status: The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
-        :param _builtins.bool subscription_data_type_ddl: Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
-        :param _builtins.bool subscription_data_type_dml: Whether to subscribe the DML type of data. Valid values: `true`, `false`.
+        :param _builtins.str checkpoint: (String) Subscription start time in Unix timestamp format.
+        :param _builtins.str create_time: (String) The creation time of subscription job instance.
+        :param _builtins.str db_list: (String) Subscription object, in the format of JSON strings.
+        :param _builtins.str dts_instance_id: (String) The ID of subscription job instance.
+        :param _builtins.str dts_job_id: (String) The ID of subscription job instance.
+        :param _builtins.str dts_job_name: (String) The name of subscription job instance.
+        :param _builtins.str expire_time: (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        :param _builtins.str id: (String) The ID of the Subscription Job.
+        :param _builtins.str payment_type: (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        :param _builtins.str source_endpoint_database_name: (String) To subscribe to the name of the database.
+        :param _builtins.str source_endpoint_engine_name: (String) The source database type value is MySQL or Oracle.
+        :param _builtins.str source_endpoint_instance_id: (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+        :param _builtins.str source_endpoint_instance_type: (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
+        :param _builtins.str source_endpoint_ip: (String) The IP of source endpoint.
+        :param _builtins.str source_endpoint_oracle_sid: (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+        :param _builtins.str source_endpoint_owner_id: (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+        :param _builtins.str source_endpoint_port: (String) The  port of source database.
+        :param _builtins.str source_endpoint_region: (String) The region of source database.
+        :param _builtins.str source_endpoint_role: (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+        :param _builtins.str source_endpoint_user_name: (String) The username of source database instance account.
+        :param _builtins.str status: The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
+        :param _builtins.bool subscription_data_type_ddl: (Bool) Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
+        :param _builtins.bool subscription_data_type_dml: (Bool) Whether to subscribe the DML type of data. Valid values: `true`, `false`.
         :param Sequence['GetSubscriptionJobsJobSubscriptionHostArgs'] subscription_hosts: Network information.
-        :param _builtins.str subscription_instance_network_type: The type of subscription instance network. Valid value: `classic`, `vpc`.
-        :param _builtins.str subscription_instance_vpc_id: The ID of subscription instance vpc.
-        :param _builtins.str subscription_instance_vswitch_id: The ID of subscription instance vswitch.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource.
+        :param _builtins.str subscription_instance_network_type: (String) The type of subscription instance network. Valid value: `classic`, `vpc`.
+        :param _builtins.str subscription_instance_vpc_id: (String) The ID of subscription instance vpc.
+        :param _builtins.str subscription_instance_vswitch_id: (String) The ID of subscription instance vswitch.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to filter results.
         """
         pulumi.set(__self__, "checkpoint", checkpoint)
         pulumi.set(__self__, "create_time", create_time)
@@ -697,7 +745,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter
     def checkpoint(self) -> _builtins.str:
         """
-        Subscription start time in Unix timestamp format.
+        (String) Subscription start time in Unix timestamp format.
         """
         return pulumi.get(self, "checkpoint")
 
@@ -705,7 +753,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of subscription job instance.
+        (String) The creation time of subscription job instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -713,7 +761,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="dbList")
     def db_list(self) -> _builtins.str:
         """
-        Subscription object, in the format of JSON strings.
+        (String) Subscription object, in the format of JSON strings.
         """
         return pulumi.get(self, "db_list")
 
@@ -721,7 +769,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="dtsInstanceId")
     def dts_instance_id(self) -> _builtins.str:
         """
-        The ID of subscription job instance.
+        (String) The ID of subscription job instance.
         """
         return pulumi.get(self, "dts_instance_id")
 
@@ -729,7 +777,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="dtsJobId")
     def dts_job_id(self) -> _builtins.str:
         """
-        The ID of subscription job instance.
+        (String) The ID of subscription job instance.
         """
         return pulumi.get(self, "dts_job_id")
 
@@ -737,7 +785,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="dtsJobName")
     def dts_job_name(self) -> _builtins.str:
         """
-        The name of subscription job instance.
+        (String) The name of subscription job instance.
         """
         return pulumi.get(self, "dts_job_name")
 
@@ -745,7 +793,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        (String) The Expiration Time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
         """
         return pulumi.get(self, "expire_time")
 
@@ -753,7 +801,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Subscription Job.
+        (String) The ID of the Subscription Job.
         """
         return pulumi.get(self, "id")
 
@@ -761,7 +809,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        (String) The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -769,7 +817,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointDatabaseName")
     def source_endpoint_database_name(self) -> _builtins.str:
         """
-        To subscribe to the name of the database.
+        (String) To subscribe to the name of the database.
         """
         return pulumi.get(self, "source_endpoint_database_name")
 
@@ -777,7 +825,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointEngineName")
     def source_endpoint_engine_name(self) -> _builtins.str:
         """
-        The source database type value is MySQL or Oracle.
+        (String) The source database type value is MySQL or Oracle.
         """
         return pulumi.get(self, "source_endpoint_engine_name")
 
@@ -785,7 +833,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceId")
     def source_endpoint_instance_id(self) -> _builtins.str:
         """
-        The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
+        (String) The ID of source instance. Only when the type of source database instance was RDS MySQL, PolarDB-X 1.0, PolarDB MySQL, this parameter can be available and must be set.
         """
         return pulumi.get(self, "source_endpoint_instance_id")
 
@@ -793,7 +841,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceType")
     def source_endpoint_instance_type(self) -> _builtins.str:
         """
-        The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
+        (String) The type of source instance. Valid values: `RDS`, `PolarDB`, `DRDS`, `LocalInstance`, `ECS`, `Express`, `CEN`, `dg`.
         """
         return pulumi.get(self, "source_endpoint_instance_type")
 
@@ -801,7 +849,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointIp")
     def source_endpoint_ip(self) -> _builtins.str:
         """
-        The IP of source endpoint.
+        (String) The IP of source endpoint.
         """
         return pulumi.get(self, "source_endpoint_ip")
 
@@ -809,7 +857,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointOracleSid")
     def source_endpoint_oracle_sid(self) -> _builtins.str:
         """
-        The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
+        (String) The SID of Oracle Database. When the source database is self-built Oracle and the Oracle database is a non-RAC instance, this parameter is available and must be passed in.
         """
         return pulumi.get(self, "source_endpoint_oracle_sid")
 
@@ -817,7 +865,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointOwnerId")
     def source_endpoint_owner_id(self) -> _builtins.str:
         """
-        The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
+        (String) The Alibaba Cloud account ID to which the source instance belongs. This parameter is only available when configuring data subscriptions across Alibaba Cloud accounts and must be passed in.
         """
         return pulumi.get(self, "source_endpoint_owner_id")
 
@@ -825,7 +873,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointPort")
     def source_endpoint_port(self) -> _builtins.str:
         """
-        The  port of source database.
+        (String) The  port of source database.
         """
         return pulumi.get(self, "source_endpoint_port")
 
@@ -833,7 +881,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointRegion")
     def source_endpoint_region(self) -> _builtins.str:
         """
-        The region of source database.
+        (String) The region of source database.
         """
         return pulumi.get(self, "source_endpoint_region")
 
@@ -841,7 +889,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointRole")
     def source_endpoint_role(self) -> _builtins.str:
         """
-        Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
+        (String) Both the authorization roles. When the source instance and configure subscriptions task of the Alibaba Cloud account is not the same as the need to pass the parameter, to specify the source of the authorization roles, to allow configuration subscription task of the Alibaba Cloud account to access the source of the source instance information.
         """
         return pulumi.get(self, "source_endpoint_role")
 
@@ -849,7 +897,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointUserName")
     def source_endpoint_user_name(self) -> _builtins.str:
         """
-        The username of source database instance account.
+        (String) The username of source database instance account.
         """
         return pulumi.get(self, "source_endpoint_user_name")
 
@@ -857,7 +905,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the task. Valid values: `NotStarted`, `Normal`, `Abnormal`. When a task created, it is in this state of `NotStarted`. You can specify this state of `Normal` to start the job, and specify this state of `Abnormal` to stop the job.
+        The status of the task. Valid values: `Abnormal`, `Downgrade`, `Locked`, `Normal`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Starting`, `Upgrade`.
         """
         return pulumi.get(self, "status")
 
@@ -865,7 +913,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="subscriptionDataTypeDdl")
     def subscription_data_type_ddl(self) -> _builtins.bool:
         """
-        Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
+        (Bool) Whether to subscribe the DDL type of data. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "subscription_data_type_ddl")
 
@@ -873,7 +921,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="subscriptionDataTypeDml")
     def subscription_data_type_dml(self) -> _builtins.bool:
         """
-        Whether to subscribe the DML type of data. Valid values: `true`, `false`.
+        (Bool) Whether to subscribe the DML type of data. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "subscription_data_type_dml")
 
@@ -889,7 +937,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="subscriptionInstanceNetworkType")
     def subscription_instance_network_type(self) -> _builtins.str:
         """
-        The type of subscription instance network. Valid value: `classic`, `vpc`.
+        (String) The type of subscription instance network. Valid value: `classic`, `vpc`.
         """
         return pulumi.get(self, "subscription_instance_network_type")
 
@@ -897,7 +945,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="subscriptionInstanceVpcId")
     def subscription_instance_vpc_id(self) -> _builtins.str:
         """
-        The ID of subscription instance vpc.
+        (String) The ID of subscription instance vpc.
         """
         return pulumi.get(self, "subscription_instance_vpc_id")
 
@@ -905,7 +953,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter(name="subscriptionInstanceVswitchId")
     def subscription_instance_vswitch_id(self) -> _builtins.str:
         """
-        The ID of subscription instance vswitch.
+        (String) The ID of subscription instance vswitch.
         """
         return pulumi.get(self, "subscription_instance_vswitch_id")
 
@@ -913,7 +961,7 @@ class GetSubscriptionJobsJobResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tag of the resource.
+        A mapping of tags to filter results.
         """
         return pulumi.get(self, "tags")
 
@@ -925,9 +973,9 @@ class GetSubscriptionJobsJobSubscriptionHostResult(dict):
                  public_host: _builtins.str,
                  vpc_host: _builtins.str):
         """
-        :param _builtins.str private_host: Classic network address.
-        :param _builtins.str public_host: Public network address.
-        :param _builtins.str vpc_host: VPC network address.
+        :param _builtins.str private_host: (String) Classic network address.
+        :param _builtins.str public_host: (String) Public network address.
+        :param _builtins.str vpc_host: (String) VPC network address.
         """
         pulumi.set(__self__, "private_host", private_host)
         pulumi.set(__self__, "public_host", public_host)
@@ -937,7 +985,7 @@ class GetSubscriptionJobsJobSubscriptionHostResult(dict):
     @pulumi.getter(name="privateHost")
     def private_host(self) -> _builtins.str:
         """
-        Classic network address.
+        (String) Classic network address.
         """
         return pulumi.get(self, "private_host")
 
@@ -945,7 +993,7 @@ class GetSubscriptionJobsJobSubscriptionHostResult(dict):
     @pulumi.getter(name="publicHost")
     def public_host(self) -> _builtins.str:
         """
-        Public network address.
+        (String) Public network address.
         """
         return pulumi.get(self, "public_host")
 
@@ -953,7 +1001,7 @@ class GetSubscriptionJobsJobSubscriptionHostResult(dict):
     @pulumi.getter(name="vpcHost")
     def vpc_host(self) -> _builtins.str:
         """
-        VPC network address.
+        (String) VPC network address.
         """
         return pulumi.get(self, "vpc_host")
 
@@ -995,35 +1043,39 @@ class GetSynchronizationJobsJobResult(dict):
                  structure_initialization: _builtins.bool,
                  synchronization_direction: _builtins.str):
         """
-        :param _builtins.str checkpoint: Start time in Unix timestamp format.
-        :param _builtins.bool data_initialization: Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
-        :param _builtins.bool data_synchronization: Whether to perform incremental data migration for migration types or synchronization.
-        :param _builtins.str db_list: Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
-        :param _builtins.str destination_endpoint_data_base_name: The name of migrate the database.
-        :param _builtins.str destination_endpoint_engine_name: The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
-        :param _builtins.str destination_endpoint_instance_id: The ID of destination instance.
-        :param _builtins.str destination_endpoint_instance_type: The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
-        :param _builtins.str destination_endpoint_ip: The ip of source endpoint.
-        :param _builtins.str destination_endpoint_oracle_sid: The SID of Oracle database.
-        :param _builtins.str destination_endpoint_port: The port of source endpoint.
-        :param _builtins.str destination_endpoint_region: The region of destination instance.
-        :param _builtins.str destination_endpoint_user_name: The username of database account.
-        :param _builtins.str dts_job_name: The name of synchronization job.
-        :param _builtins.str id: The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
-        :param _builtins.str source_endpoint_database_name: The name of migrate the database.
-        :param _builtins.str source_endpoint_engine_name: The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
-        :param _builtins.str source_endpoint_instance_id: The ID of source instance.
-        :param _builtins.str source_endpoint_instance_type: The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
-        :param _builtins.str source_endpoint_ip: The ip of source endpoint.
-        :param _builtins.str source_endpoint_oracle_sid: The SID of Oracle database.
-        :param _builtins.str source_endpoint_owner_id: The Alibaba Cloud account ID to which the source instance belongs.
-        :param _builtins.str source_endpoint_port: The port of source endpoint.
-        :param _builtins.str source_endpoint_region: The region of source instance.
-        :param _builtins.str source_endpoint_role: The name of the role configured for the cloud account to which the source instance belongs.
-        :param _builtins.str source_endpoint_user_name: The username of database account.
-        :param _builtins.str status: The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
-        :param _builtins.bool structure_initialization: Whether to perform a database table structure to migrate or initialization values include:
-        :param _builtins.str synchronization_direction: Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+        :param _builtins.str checkpoint: (String) Start time in Unix timestamp format.
+        :param _builtins.str create_time: (String) The creation time of synchronization job.
+        :param _builtins.bool data_initialization: (Bool) Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
+        :param _builtins.bool data_synchronization: (Bool) Whether to perform incremental data migration for migration types or synchronization.
+        :param _builtins.str db_list: (String) Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+        :param _builtins.str destination_endpoint_data_base_name: (String) The name of migrate the database.
+        :param _builtins.str destination_endpoint_engine_name: (String) The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
+        :param _builtins.str destination_endpoint_instance_id: (String) The ID of destination instance.
+        :param _builtins.str destination_endpoint_instance_type: (String) The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        :param _builtins.str destination_endpoint_ip: (String) The ip of source endpoint.
+        :param _builtins.str destination_endpoint_oracle_sid: (String) The SID of Oracle database.
+        :param _builtins.str destination_endpoint_port: (String) The port of source endpoint.
+        :param _builtins.str destination_endpoint_region: (String) The region of destination instance.
+        :param _builtins.str destination_endpoint_user_name: (String) The username of database account.
+        :param _builtins.str dts_instance_id: (String) The ID of synchronization instance.
+        :param _builtins.str dts_job_id: (String) The ID of synchronization job.
+        :param _builtins.str dts_job_name: (String) The name of synchronization job.
+        :param _builtins.str expire_time: (String) The expiration time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        :param _builtins.str id: (String) The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
+        :param _builtins.str source_endpoint_database_name: (String) The name of migrate the database.
+        :param _builtins.str source_endpoint_engine_name: (String) The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
+        :param _builtins.str source_endpoint_instance_id: (String) The ID of source instance.
+        :param _builtins.str source_endpoint_instance_type: (String) The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        :param _builtins.str source_endpoint_ip: (String) The ip of source endpoint.
+        :param _builtins.str source_endpoint_oracle_sid: (String) The SID of Oracle database.
+        :param _builtins.str source_endpoint_owner_id: (String) The Alibaba Cloud account ID to which the source instance belongs.
+        :param _builtins.str source_endpoint_port: (String) The port of source endpoint.
+        :param _builtins.str source_endpoint_region: (String) The region of source instance.
+        :param _builtins.str source_endpoint_role: (String) The name of the role configured for the cloud account to which the source instance belongs.
+        :param _builtins.str source_endpoint_user_name: (String) The username of database account.
+        :param _builtins.str status: The status of the resource. Valid values: `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Initializing`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Suspending`, `Synchronizing`, `Upgrade`. `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Upgrade`.
+        :param _builtins.bool structure_initialization: (Bool) Whether to perform a database table structure to migrate or initialization values include:
+        :param _builtins.str synchronization_direction: (String) Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
         """
         pulumi.set(__self__, "checkpoint", checkpoint)
         pulumi.set(__self__, "create_time", create_time)
@@ -1063,20 +1115,23 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter
     def checkpoint(self) -> _builtins.str:
         """
-        Start time in Unix timestamp format.
+        (String) Start time in Unix timestamp format.
         """
         return pulumi.get(self, "checkpoint")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time of synchronization job.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter(name="dataInitialization")
     def data_initialization(self) -> _builtins.bool:
         """
-        Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
+        (Bool) Whether to execute DTS supports schema migration, full data migration, or full-data initialization.
         """
         return pulumi.get(self, "data_initialization")
 
@@ -1084,7 +1139,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="dataSynchronization")
     def data_synchronization(self) -> _builtins.bool:
         """
-        Whether to perform incremental data migration for migration types or synchronization.
+        (Bool) Whether to perform incremental data migration for migration types or synchronization.
         """
         return pulumi.get(self, "data_synchronization")
 
@@ -1092,7 +1147,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="dbList")
     def db_list(self) -> _builtins.str:
         """
-        Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+        (String) Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
         """
         return pulumi.get(self, "db_list")
 
@@ -1100,7 +1155,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointDataBaseName")
     def destination_endpoint_data_base_name(self) -> _builtins.str:
         """
-        The name of migrate the database.
+        (String) The name of migrate the database.
         """
         return pulumi.get(self, "destination_endpoint_data_base_name")
 
@@ -1108,7 +1163,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointEngineName")
     def destination_endpoint_engine_name(self) -> _builtins.str:
         """
-        The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
+        (String) The type of destination database. Valid values: `ADB20`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`.
         """
         return pulumi.get(self, "destination_endpoint_engine_name")
 
@@ -1116,7 +1171,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointInstanceId")
     def destination_endpoint_instance_id(self) -> _builtins.str:
         """
-        The ID of destination instance.
+        (String) The ID of destination instance.
         """
         return pulumi.get(self, "destination_endpoint_instance_id")
 
@@ -1124,7 +1179,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointInstanceType")
     def destination_endpoint_instance_type(self) -> _builtins.str:
         """
-        The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        (String) The type of destination instance. Valid values: `ads`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
         """
         return pulumi.get(self, "destination_endpoint_instance_type")
 
@@ -1132,7 +1187,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointIp")
     def destination_endpoint_ip(self) -> _builtins.str:
         """
-        The ip of source endpoint.
+        (String) The ip of source endpoint.
         """
         return pulumi.get(self, "destination_endpoint_ip")
 
@@ -1140,7 +1195,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointOracleSid")
     def destination_endpoint_oracle_sid(self) -> _builtins.str:
         """
-        The SID of Oracle database.
+        (String) The SID of Oracle database.
         """
         return pulumi.get(self, "destination_endpoint_oracle_sid")
 
@@ -1148,7 +1203,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointPort")
     def destination_endpoint_port(self) -> _builtins.str:
         """
-        The port of source endpoint.
+        (String) The port of source endpoint.
         """
         return pulumi.get(self, "destination_endpoint_port")
 
@@ -1156,7 +1211,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointRegion")
     def destination_endpoint_region(self) -> _builtins.str:
         """
-        The region of destination instance.
+        (String) The region of destination instance.
         """
         return pulumi.get(self, "destination_endpoint_region")
 
@@ -1164,38 +1219,47 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="destinationEndpointUserName")
     def destination_endpoint_user_name(self) -> _builtins.str:
         """
-        The username of database account.
+        (String) The username of database account.
         """
         return pulumi.get(self, "destination_endpoint_user_name")
 
     @_builtins.property
     @pulumi.getter(name="dtsInstanceId")
     def dts_instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of synchronization instance.
+        """
         return pulumi.get(self, "dts_instance_id")
 
     @_builtins.property
     @pulumi.getter(name="dtsJobId")
     def dts_job_id(self) -> _builtins.str:
+        """
+        (String) The ID of synchronization job.
+        """
         return pulumi.get(self, "dts_job_id")
 
     @_builtins.property
     @pulumi.getter(name="dtsJobName")
     def dts_job_name(self) -> _builtins.str:
         """
-        The name of synchronization job.
+        (String) The name of synchronization job.
         """
         return pulumi.get(self, "dts_job_name")
 
     @_builtins.property
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
+        """
+        (String) The expiration time. Formatting with yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        """
         return pulumi.get(self, "expire_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
+        (String) The ID of synchronizing instance. It's the ID of resource `dts.SynchronizationInstance`.
         """
         return pulumi.get(self, "id")
 
@@ -1203,7 +1267,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointDatabaseName")
     def source_endpoint_database_name(self) -> _builtins.str:
         """
-        The name of migrate the database.
+        (String) The name of migrate the database.
         """
         return pulumi.get(self, "source_endpoint_database_name")
 
@@ -1211,7 +1275,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointEngineName")
     def source_endpoint_engine_name(self) -> _builtins.str:
         """
-        The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
+        (String) The type of source database. Valid values: `AS400`, `DB2`, `DMSPOLARDB`, `HBASE`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `POSTGRESQL`, `TERADATA`.
         """
         return pulumi.get(self, "source_endpoint_engine_name")
 
@@ -1219,7 +1283,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceId")
     def source_endpoint_instance_id(self) -> _builtins.str:
         """
-        The ID of source instance.
+        (String) The ID of source instance.
         """
         return pulumi.get(self, "source_endpoint_instance_id")
 
@@ -1227,7 +1291,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointInstanceType")
     def source_endpoint_instance_type(self) -> _builtins.str:
         """
-        The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        (String) The type of source instance. Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
         """
         return pulumi.get(self, "source_endpoint_instance_type")
 
@@ -1235,7 +1299,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointIp")
     def source_endpoint_ip(self) -> _builtins.str:
         """
-        The ip of source endpoint.
+        (String) The ip of source endpoint.
         """
         return pulumi.get(self, "source_endpoint_ip")
 
@@ -1243,7 +1307,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointOracleSid")
     def source_endpoint_oracle_sid(self) -> _builtins.str:
         """
-        The SID of Oracle database.
+        (String) The SID of Oracle database.
         """
         return pulumi.get(self, "source_endpoint_oracle_sid")
 
@@ -1251,7 +1315,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointOwnerId")
     def source_endpoint_owner_id(self) -> _builtins.str:
         """
-        The Alibaba Cloud account ID to which the source instance belongs.
+        (String) The Alibaba Cloud account ID to which the source instance belongs.
         """
         return pulumi.get(self, "source_endpoint_owner_id")
 
@@ -1259,7 +1323,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointPort")
     def source_endpoint_port(self) -> _builtins.str:
         """
-        The port of source endpoint.
+        (String) The port of source endpoint.
         """
         return pulumi.get(self, "source_endpoint_port")
 
@@ -1267,7 +1331,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointRegion")
     def source_endpoint_region(self) -> _builtins.str:
         """
-        The region of source instance.
+        (String) The region of source instance.
         """
         return pulumi.get(self, "source_endpoint_region")
 
@@ -1275,7 +1339,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointRole")
     def source_endpoint_role(self) -> _builtins.str:
         """
-        The name of the role configured for the cloud account to which the source instance belongs.
+        (String) The name of the role configured for the cloud account to which the source instance belongs.
         """
         return pulumi.get(self, "source_endpoint_role")
 
@@ -1283,7 +1347,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="sourceEndpointUserName")
     def source_endpoint_user_name(self) -> _builtins.str:
         """
-        The username of database account.
+        (String) The username of database account.
         """
         return pulumi.get(self, "source_endpoint_user_name")
 
@@ -1291,7 +1355,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+        The status of the resource. Valid values: `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Initializing`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Suspending`, `Synchronizing`, `Upgrade`. `Downgrade`, `Failed`, `Finished`, `InitializeFailed`, `Locked`, `Modifying`, `NotConfigured`, `NotStarted`, `PreCheckPass`, `PrecheckFailed`, `Prechecking`, `Retrying`, `Upgrade`.
         """
         return pulumi.get(self, "status")
 
@@ -1299,7 +1363,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="structureInitialization")
     def structure_initialization(self) -> _builtins.bool:
         """
-        Whether to perform a database table structure to migrate or initialization values include:
+        (Bool) Whether to perform a database table structure to migrate or initialization values include:
         """
         return pulumi.get(self, "structure_initialization")
 
@@ -1307,7 +1371,7 @@ class GetSynchronizationJobsJobResult(dict):
     @pulumi.getter(name="synchronizationDirection")
     def synchronization_direction(self) -> _builtins.str:
         """
-        Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
+        (String) Synchronization direction. Valid values: `Forward`, `Reverse`. Only when the property `sync_architecture` of the `dts.SynchronizationInstance` was `bidirectional` this parameter should be passed, otherwise this parameter should not be specified.
         """
         return pulumi.get(self, "synchronization_direction")
 

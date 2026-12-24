@@ -32,13 +32,18 @@ __all__ = [
     'QuotaSubQuotaInfoListParameter',
     'TunnelQuotaTimerQuotaTimer',
     'TunnelQuotaTimerQuotaTimerTunnelQuotaParameter',
+    'GetJobJobSubStatusListResult',
+    'GetJobSceneResultResult',
     'GetProjectsProjectResult',
     'GetProjectsProjectIpWhiteListResult',
-    'GetProjectsProjectPropertiesResult',
-    'GetProjectsProjectPropertiesEncryptionResult',
-    'GetProjectsProjectPropertiesTableLifecycleResult',
-    'GetProjectsProjectSecurityPropertiesResult',
-    'GetProjectsProjectSecurityPropertiesProjectProtectionResult',
+    'GetProjectsProjectPropertyResult',
+    'GetProjectsProjectPropertyEncryptionResult',
+    'GetProjectsProjectPropertyTableLifecycleResult',
+    'GetProjectsProjectSecurityPropertyResult',
+    'GetProjectsProjectSecurityPropertyProjectProtectionResult',
+    'GetQuotasQuotaResult',
+    'GetQuotasQuotaSubQuotaInfoListResult',
+    'GetQuotasQuotaSubQuotaInfoListParameterResult',
 ]
 
 @pulumi.output_type
@@ -145,7 +150,8 @@ class ProjectProperties(dict):
         :param _builtins.bool enable_decimal2: Whether to turn on Decimal2.0.
         :param _builtins.bool enable_dr: Enable multi-AZ storage disaster tolerance. Valid values: `true`, `false`.
         :param 'ProjectPropertiesEncryptionArgs' encryption: Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
-               > **NOTE :**:
+               
+               > **NOTE:**
                To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.
                
                To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.
@@ -212,7 +218,8 @@ class ProjectProperties(dict):
     def encryption(self) -> Optional['outputs.ProjectPropertiesEncryption']:
         """
         Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
-        > **NOTE :**:
+
+        > **NOTE:**
         To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.
 
         To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.
@@ -322,7 +329,7 @@ class ProjectPropertiesTableLifecycle(dict):
                  type: Optional[_builtins.str] = None,
                  value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str type: Project type
+        :param _builtins.str type: (String) Project type
         :param _builtins.str value: The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
         """
         if type is not None:
@@ -334,7 +341,7 @@ class ProjectPropertiesTableLifecycle(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Project type
+        (String) Project type
         """
         return pulumi.get(self, "type")
 
@@ -393,7 +400,7 @@ class ProjectSecurityProperties(dict):
         :param _builtins.bool object_creator_has_grant_permission: The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
         :param 'ProjectSecurityPropertiesProjectProtectionArgs' project_protection: Project protection See `project_protection` below.
         :param _builtins.bool using_acl: Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
-        :param _builtins.bool using_policy: Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        :param _builtins.bool using_policy: Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
         if enable_download_privilege is not None:
             pulumi.set(__self__, "enable_download_privilege", enable_download_privilege)
@@ -462,7 +469,7 @@ class ProjectSecurityProperties(dict):
     @pulumi.getter(name="usingPolicy")
     def using_policy(self) -> Optional[_builtins.bool]:
         """
-        Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
         return pulumi.get(self, "using_policy")
 
@@ -600,8 +607,8 @@ class QuotaPlanQuotaParameter(dict):
         :param _builtins.int elastic_reserved_cu: The value of elastic Reserved CUs.
                
                > **NOTE:**  The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota..
-        :param _builtins.int max_cu: The value of maxCU in Reserved CUs.
-        :param _builtins.int min_cu: The value of minCU in Reserved CUs.
+        :param _builtins.int max_cu: (Int) The value of maxCU in Reserved CUs.
+        :param _builtins.int min_cu: (Int) The value of minCU in Reserved CUs.
         """
         pulumi.set(__self__, "elastic_reserved_cu", elastic_reserved_cu)
         if max_cu is not None:
@@ -623,7 +630,7 @@ class QuotaPlanQuotaParameter(dict):
     @pulumi.getter(name="maxCu")
     def max_cu(self) -> Optional[_builtins.int]:
         """
-        The value of maxCU in Reserved CUs.
+        (Int) The value of maxCU in Reserved CUs.
         """
         return pulumi.get(self, "max_cu")
 
@@ -631,7 +638,7 @@ class QuotaPlanQuotaParameter(dict):
     @pulumi.getter(name="minCu")
     def min_cu(self) -> Optional[_builtins.int]:
         """
-        The value of minCU in Reserved CUs.
+        (Int) The value of minCU in Reserved CUs.
         """
         return pulumi.get(self, "min_cu")
 
@@ -714,8 +721,8 @@ class QuotaPlanQuotaSubQuotaInfoListParameter(dict):
         :param _builtins.int elastic_reserved_cu: The value of elastic Reserved CUs.
                
                > **NOTE:**  The total number of elastically reserved CUs in all the level-2 quotas is equal to the number of elastically reserved CUs in the level-1 quota..
-        :param _builtins.int max_cu: The value of maxCU in Reserved CUs.
-        :param _builtins.int min_cu: The value of minCU in Reserved CUs.
+        :param _builtins.int max_cu: (Int) The value of maxCU in Reserved CUs.
+        :param _builtins.int min_cu: (Int) The value of minCU in Reserved CUs.
         """
         pulumi.set(__self__, "elastic_reserved_cu", elastic_reserved_cu)
         pulumi.set(__self__, "max_cu", max_cu)
@@ -735,7 +742,7 @@ class QuotaPlanQuotaSubQuotaInfoListParameter(dict):
     @pulumi.getter(name="maxCu")
     def max_cu(self) -> _builtins.int:
         """
-        The value of maxCU in Reserved CUs.
+        (Int) The value of maxCU in Reserved CUs.
         """
         return pulumi.get(self, "max_cu")
 
@@ -743,7 +750,7 @@ class QuotaPlanQuotaSubQuotaInfoListParameter(dict):
     @pulumi.getter(name="minCu")
     def min_cu(self) -> _builtins.int:
         """
-        The value of minCU in Reserved CUs.
+        (Int) The value of minCU in Reserved CUs.
         """
         return pulumi.get(self, "min_cu")
 
@@ -756,7 +763,7 @@ class QuotaScheduleScheduleList(dict):
                  condition: Optional['outputs.QuotaScheduleScheduleListCondition'] = None):
         """
         :param _builtins.str plan: The name of the quota plan.
-        :param _builtins.str type: The type of the quota plan. Valid values: daily
+        :param _builtins.str type: The type of the quota plan. Valid values: `daily`
                
                > **NOTE:** Currently, only daily is supported.
         :param 'QuotaScheduleScheduleListConditionArgs' condition: The value of effective condition. See `condition` below.
@@ -778,7 +785,7 @@ class QuotaScheduleScheduleList(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the quota plan. Valid values: daily
+        The type of the quota plan. Valid values: `daily`
 
         > **NOTE:** Currently, only daily is supported.
         """
@@ -921,10 +928,10 @@ class QuotaSubQuotaInfoListParameter(dict):
         :param _builtins.int min_cu: The value of minCU in Reserved CUs.
                
                > **NOTE:**  -- The total value of minCU in all the level-2 quotas is equal to the value of minCU in the level-1 quota.    -- The value of minCU must be less than or equal to the value of maxCU in the level-2 quota and less than or equal to the value of minCU in the level-1 quota that you purchased.
-        :param _builtins.bool enable_priority: Enable priority. Valid values: true/false, default: false
-        :param _builtins.bool force_reserved_min: Exclusive or not. Valid values: true/false, default: false
-        :param _builtins.str scheduler_type: Scheduling policy. Valid values: Fifo/Fair, default: Fifo
-        :param _builtins.int single_job_cu_limit: Single job CU upper limit. Valid value: greater than or equal to 1
+        :param _builtins.bool enable_priority: Enable priority. Valid values: `true`/`false`, default: `false`
+        :param _builtins.bool force_reserved_min: Exclusive or not. Valid values: `true`/`false`, default: `false`
+        :param _builtins.str scheduler_type: Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
+        :param _builtins.int single_job_cu_limit: Single job CU upper limit. Valid value: `greater` than or equal to 1
                
                > **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to "null" or any other invalid value
         """
@@ -963,7 +970,7 @@ class QuotaSubQuotaInfoListParameter(dict):
     @pulumi.getter(name="enablePriority")
     def enable_priority(self) -> Optional[_builtins.bool]:
         """
-        Enable priority. Valid values: true/false, default: false
+        Enable priority. Valid values: `true`/`false`, default: `false`
         """
         return pulumi.get(self, "enable_priority")
 
@@ -971,7 +978,7 @@ class QuotaSubQuotaInfoListParameter(dict):
     @pulumi.getter(name="forceReservedMin")
     def force_reserved_min(self) -> Optional[_builtins.bool]:
         """
-        Exclusive or not. Valid values: true/false, default: false
+        Exclusive or not. Valid values: `true`/`false`, default: `false`
         """
         return pulumi.get(self, "force_reserved_min")
 
@@ -979,7 +986,7 @@ class QuotaSubQuotaInfoListParameter(dict):
     @pulumi.getter(name="schedulerType")
     def scheduler_type(self) -> Optional[_builtins.str]:
         """
-        Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+        Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
         """
         return pulumi.get(self, "scheduler_type")
 
@@ -987,7 +994,7 @@ class QuotaSubQuotaInfoListParameter(dict):
     @pulumi.getter(name="singleJobCuLimit")
     def single_job_cu_limit(self) -> Optional[_builtins.int]:
         """
-        Single job CU upper limit. Valid value: greater than or equal to 1
+        Single job CU upper limit. Valid value: `greater` than or equal to 1
 
         > **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to "null" or any other invalid value
         """
@@ -1109,37 +1116,150 @@ class TunnelQuotaTimerQuotaTimerTunnelQuotaParameter(dict):
 
 
 @pulumi.output_type
+class GetJobJobSubStatusListResult(dict):
+    def __init__(__self__, *,
+                 code: _builtins.int,
+                 description: _builtins.str,
+                 start_time: _builtins.str):
+        """
+        :param _builtins.int code: (Read-Only, Int) The code of the job sub-status.
+        :param _builtins.str description: (Read-Only, String) The description of the job sub-status.
+        :param _builtins.str start_time: (Read-Only, String) The start time of the job sub-status.
+        """
+        pulumi.set(__self__, "code", code)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "start_time", start_time)
+
+    @_builtins.property
+    @pulumi.getter
+    def code(self) -> _builtins.int:
+        """
+        (Read-Only, Int) The code of the job sub-status.
+        """
+        return pulumi.get(self, "code")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (Read-Only, String) The description of the job sub-status.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="startTime")
+    def start_time(self) -> _builtins.str:
+        """
+        (Read-Only, String) The start time of the job sub-status.
+        """
+        return pulumi.get(self, "start_time")
+
+
+@pulumi.output_type
+class GetJobSceneResultResult(dict):
+    def __init__(__self__, *,
+                 description: _builtins.str,
+                 params: Mapping[str, _builtins.str],
+                 scene: _builtins.str,
+                 scene_tag: _builtins.str,
+                 summary: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str description: (Read-Only, String) The description of the job sub-status.
+        :param Mapping[str, _builtins.str] params: (Read-Only, Map) The diagnosis parameters. This is returned only for applicable diagnosis scenes.
+        :param _builtins.str scene: (Read-Only, String) The intelligent diagnosis scene.
+        :param _builtins.str scene_tag: (Read-Only, String) The intelligent diagnosis result tag.
+        :param _builtins.str summary: (Read-Only, String) The brief description of the intelligent diagnosis result.
+        :param _builtins.str type: (Read-Only, String) The intelligent diagnosis result type.
+        """
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "params", params)
+        pulumi.set(__self__, "scene", scene)
+        pulumi.set(__self__, "scene_tag", scene_tag)
+        pulumi.set(__self__, "summary", summary)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (Read-Only, String) The description of the job sub-status.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter
+    def params(self) -> Mapping[str, _builtins.str]:
+        """
+        (Read-Only, Map) The diagnosis parameters. This is returned only for applicable diagnosis scenes.
+        """
+        return pulumi.get(self, "params")
+
+    @_builtins.property
+    @pulumi.getter
+    def scene(self) -> _builtins.str:
+        """
+        (Read-Only, String) The intelligent diagnosis scene.
+        """
+        return pulumi.get(self, "scene")
+
+    @_builtins.property
+    @pulumi.getter(name="sceneTag")
+    def scene_tag(self) -> _builtins.str:
+        """
+        (Read-Only, String) The intelligent diagnosis result tag.
+        """
+        return pulumi.get(self, "scene_tag")
+
+    @_builtins.property
+    @pulumi.getter
+    def summary(self) -> _builtins.str:
+        """
+        (Read-Only, String) The brief description of the intelligent diagnosis result.
+        """
+        return pulumi.get(self, "summary")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (Read-Only, String) The intelligent diagnosis result type.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
 class GetProjectsProjectResult(dict):
     def __init__(__self__, *,
                  comment: _builtins.str,
                  cost_storage: _builtins.str,
                  create_time: _builtins.str,
                  default_quota: _builtins.str,
-                 ip_white_list: 'outputs.GetProjectsProjectIpWhiteListResult',
+                 ip_white_lists: Sequence['outputs.GetProjectsProjectIpWhiteListResult'],
                  owner: _builtins.str,
                  project_name: _builtins.str,
-                 properties: 'outputs.GetProjectsProjectPropertiesResult',
-                 security_properties: 'outputs.GetProjectsProjectSecurityPropertiesResult',
+                 properties: Sequence['outputs.GetProjectsProjectPropertyResult'],
+                 security_properties: Sequence['outputs.GetProjectsProjectSecurityPropertyResult'],
                  status: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str comment: Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
-        :param _builtins.str cost_storage: View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
-        :param _builtins.str create_time: Represents the creation time of the project
-        :param _builtins.str default_quota: Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
-        :param 'GetProjectsProjectIpWhiteListArgs' ip_white_list: IP whitelist
-        :param _builtins.str owner: Project owner
-        :param _builtins.str project_name: The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
-        :param 'GetProjectsProjectPropertiesArgs' properties: Project base attributes
-        :param 'GetProjectsProjectSecurityPropertiesArgs' security_properties: Security-related attributes
-        :param _builtins.str status: The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
-        :param _builtins.str type: Project type
+        :param _builtins.str comment: (String) Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
+        :param _builtins.str cost_storage: (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
+        :param _builtins.str create_time: (String) Represents the creation time of the project
+        :param _builtins.str default_quota: (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
+        :param Sequence['GetProjectsProjectIpWhiteListArgs'] ip_white_lists: IP whitelist
+        :param _builtins.str owner: (String) Project owner
+        :param _builtins.str project_name: (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
+        :param Sequence['GetProjectsProjectPropertyArgs'] properties: Project base attributes
+        :param Sequence['GetProjectsProjectSecurityPropertyArgs'] security_properties: Security-related attributes
+        :param _builtins.str status: (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        :param _builtins.str type: (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
         """
         pulumi.set(__self__, "comment", comment)
         pulumi.set(__self__, "cost_storage", cost_storage)
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "default_quota", default_quota)
-        pulumi.set(__self__, "ip_white_list", ip_white_list)
+        pulumi.set(__self__, "ip_white_lists", ip_white_lists)
         pulumi.set(__self__, "owner", owner)
         pulumi.set(__self__, "project_name", project_name)
         pulumi.set(__self__, "properties", properties)
@@ -1151,7 +1271,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def comment(self) -> _builtins.str:
         """
-        Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
+        (String) Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
         """
         return pulumi.get(self, "comment")
 
@@ -1159,7 +1279,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="costStorage")
     def cost_storage(self) -> _builtins.str:
         """
-        View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
+        (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
         """
         return pulumi.get(self, "cost_storage")
 
@@ -1167,7 +1287,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Represents the creation time of the project
+        (String) Represents the creation time of the project
         """
         return pulumi.get(self, "create_time")
 
@@ -1175,23 +1295,23 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="defaultQuota")
     def default_quota(self) -> _builtins.str:
         """
-        Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
+        (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         """
         return pulumi.get(self, "default_quota")
 
     @_builtins.property
-    @pulumi.getter(name="ipWhiteList")
-    def ip_white_list(self) -> 'outputs.GetProjectsProjectIpWhiteListResult':
+    @pulumi.getter(name="ipWhiteLists")
+    def ip_white_lists(self) -> Sequence['outputs.GetProjectsProjectIpWhiteListResult']:
         """
         IP whitelist
         """
-        return pulumi.get(self, "ip_white_list")
+        return pulumi.get(self, "ip_white_lists")
 
     @_builtins.property
     @pulumi.getter
     def owner(self) -> _builtins.str:
         """
-        Project owner
+        (String) Project owner
         """
         return pulumi.get(self, "owner")
 
@@ -1199,13 +1319,13 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="projectName")
     def project_name(self) -> _builtins.str:
         """
-        The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
+        (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
         """
         return pulumi.get(self, "project_name")
 
     @_builtins.property
     @pulumi.getter
-    def properties(self) -> 'outputs.GetProjectsProjectPropertiesResult':
+    def properties(self) -> Sequence['outputs.GetProjectsProjectPropertyResult']:
         """
         Project base attributes
         """
@@ -1213,7 +1333,7 @@ class GetProjectsProjectResult(dict):
 
     @_builtins.property
     @pulumi.getter(name="securityProperties")
-    def security_properties(self) -> 'outputs.GetProjectsProjectSecurityPropertiesResult':
+    def security_properties(self) -> Sequence['outputs.GetProjectsProjectSecurityPropertyResult']:
         """
         Security-related attributes
         """
@@ -1223,7 +1343,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
         """
         return pulumi.get(self, "status")
 
@@ -1231,7 +1351,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Project type
+        (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
         """
         return pulumi.get(self, "type")
 
@@ -1242,8 +1362,8 @@ class GetProjectsProjectIpWhiteListResult(dict):
                  ip_list: _builtins.str,
                  vpc_ip_list: _builtins.str):
         """
-        :param _builtins.str ip_list: Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.> **NOTE:** If you only configure a classic network IP address whitelist, access to the classic network is restricted and all access to the VPC is prohibited.
-        :param _builtins.str vpc_ip_list: Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.> **NOTE:** If you only configure a VPC network IP address whitelist, access to the VPC network is restricted and access to the classic network is prohibited.
+        :param _builtins.str ip_list: (String) Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.->
+        :param _builtins.str vpc_ip_list: (String) Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.->
         """
         pulumi.set(__self__, "ip_list", ip_list)
         pulumi.set(__self__, "vpc_ip_list", vpc_ip_list)
@@ -1252,7 +1372,7 @@ class GetProjectsProjectIpWhiteListResult(dict):
     @pulumi.getter(name="ipList")
     def ip_list(self) -> _builtins.str:
         """
-        Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.> **NOTE:** If you only configure a classic network IP address whitelist, access to the classic network is restricted and all access to the VPC is prohibited.
+        (String) Set the IP address whitelist in the classic network. Only devices in the whitelist are allowed to access the project.->
         """
         return pulumi.get(self, "ip_list")
 
@@ -1260,38 +1380,38 @@ class GetProjectsProjectIpWhiteListResult(dict):
     @pulumi.getter(name="vpcIpList")
     def vpc_ip_list(self) -> _builtins.str:
         """
-        Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.> **NOTE:** If you only configure a VPC network IP address whitelist, access to the VPC network is restricted and access to the classic network is prohibited.
+        (String) Set the IP address whitelist in the VPC network to allow only devices in the whitelist to access the project space.->
         """
         return pulumi.get(self, "vpc_ip_list")
 
 
 @pulumi.output_type
-class GetProjectsProjectPropertiesResult(dict):
+class GetProjectsProjectPropertyResult(dict):
     def __init__(__self__, *,
                  allow_full_scan: _builtins.bool,
                  enable_decimal2: _builtins.bool,
-                 encryption: 'outputs.GetProjectsProjectPropertiesEncryptionResult',
+                 encryptions: Sequence['outputs.GetProjectsProjectPropertyEncryptionResult'],
                  retention_days: _builtins.int,
                  sql_metering_max: _builtins.str,
-                 table_lifecycle: 'outputs.GetProjectsProjectPropertiesTableLifecycleResult',
+                 table_lifecycles: Sequence['outputs.GetProjectsProjectPropertyTableLifecycleResult'],
                  timezone: _builtins.str,
                  type_system: _builtins.str):
         """
-        :param _builtins.bool allow_full_scan: Whether to allow full table scan. Default: false.
-        :param _builtins.bool enable_decimal2: Whether to turn on Decimal2.0.
-        :param 'GetProjectsProjectPropertiesEncryptionArgs' encryption: Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)> **NOTE :**:To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.You can turn on storage encryption only for projects that have not turned on storage encryption. For projects that have turned on storage encryption, you cannot turn off storage encryption or change the encryption algorithm.
-        :param _builtins.int retention_days: Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
-        :param _builtins.str sql_metering_max: Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
-        :param 'GetProjectsProjectPropertiesTableLifecycleArgs' table_lifecycle: Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
-        :param _builtins.str timezone: Project time zone, example value: Asia/Shanghai.
-        :param _builtins.str type_system: Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
+        :param _builtins.bool allow_full_scan: (Bool) Whether to allow full table scan. Default: `false`.
+        :param _builtins.bool enable_decimal2: (Bool) Whether to turn on Decimal2.0.
+        :param Sequence['GetProjectsProjectPropertyEncryptionArgs'] encryptions: Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
+        :param _builtins.int retention_days: (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
+        :param _builtins.str sql_metering_max: (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
+        :param Sequence['GetProjectsProjectPropertyTableLifecycleArgs'] table_lifecycles: Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
+        :param _builtins.str timezone: (String) Project time zone, example value: Asia/Shanghai.
+        :param _builtins.str type_system: (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
         """
         pulumi.set(__self__, "allow_full_scan", allow_full_scan)
         pulumi.set(__self__, "enable_decimal2", enable_decimal2)
-        pulumi.set(__self__, "encryption", encryption)
+        pulumi.set(__self__, "encryptions", encryptions)
         pulumi.set(__self__, "retention_days", retention_days)
         pulumi.set(__self__, "sql_metering_max", sql_metering_max)
-        pulumi.set(__self__, "table_lifecycle", table_lifecycle)
+        pulumi.set(__self__, "table_lifecycles", table_lifecycles)
         pulumi.set(__self__, "timezone", timezone)
         pulumi.set(__self__, "type_system", type_system)
 
@@ -1299,7 +1419,7 @@ class GetProjectsProjectPropertiesResult(dict):
     @pulumi.getter(name="allowFullScan")
     def allow_full_scan(self) -> _builtins.bool:
         """
-        Whether to allow full table scan. Default: false.
+        (Bool) Whether to allow full table scan. Default: `false`.
         """
         return pulumi.get(self, "allow_full_scan")
 
@@ -1307,23 +1427,23 @@ class GetProjectsProjectPropertiesResult(dict):
     @pulumi.getter(name="enableDecimal2")
     def enable_decimal2(self) -> _builtins.bool:
         """
-        Whether to turn on Decimal2.0.
+        (Bool) Whether to turn on Decimal2.0.
         """
         return pulumi.get(self, "enable_decimal2")
 
     @_builtins.property
     @pulumi.getter
-    def encryption(self) -> 'outputs.GetProjectsProjectPropertiesEncryptionResult':
+    def encryptions(self) -> Sequence['outputs.GetProjectsProjectPropertyEncryptionResult']:
         """
-        Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)> **NOTE :**:To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.You can turn on storage encryption only for projects that have not turned on storage encryption. For projects that have turned on storage encryption, you cannot turn off storage encryption or change the encryption algorithm.
+        Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)->
         """
-        return pulumi.get(self, "encryption")
+        return pulumi.get(self, "encryptions")
 
     @_builtins.property
     @pulumi.getter(name="retentionDays")
     def retention_days(self) -> _builtins.int:
         """
-        Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
+        (Int) Set the number of days to retain backup data. During this time, you can restore the current version to any backup version. The value range of days is [0,30], and the default value is 1. 0 means backup is turned off.The effective policy after adjusting the backup cycle is:Extend the backup cycle: The new backup cycle takes effect on the same day.Shorten the backup cycle: The system will automatically delete backup data that has exceeded the retention cycle.
         """
         return pulumi.get(self, "retention_days")
 
@@ -1331,23 +1451,23 @@ class GetProjectsProjectPropertiesResult(dict):
     @pulumi.getter(name="sqlMeteringMax")
     def sql_metering_max(self) -> _builtins.str:
         """
-        Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
+        (String) Set the maximum threshold of single SQL consumption, that is, set the ODPS. SQL. metering.value.max attribute. For details, see [Consumption Monitoring Alarm](https://www.alibabacloud.com/help/en/maxcompute/product-overview/consumption-control).Unit: scan volume (GB)* complexity.
         """
         return pulumi.get(self, "sql_metering_max")
 
     @_builtins.property
-    @pulumi.getter(name="tableLifecycle")
-    def table_lifecycle(self) -> 'outputs.GetProjectsProjectPropertiesTableLifecycleResult':
+    @pulumi.getter(name="tableLifecycles")
+    def table_lifecycles(self) -> Sequence['outputs.GetProjectsProjectPropertyTableLifecycleResult']:
         """
         Set whether the lifecycle of the table in the project needs to be configured, that is, set the ODPS. table.lifecycle property,.
         """
-        return pulumi.get(self, "table_lifecycle")
+        return pulumi.get(self, "table_lifecycles")
 
     @_builtins.property
     @pulumi.getter
     def timezone(self) -> _builtins.str:
         """
-        Project time zone, example value: Asia/Shanghai.
+        (String) Project time zone, example value: Asia/Shanghai.
         """
         return pulumi.get(self, "timezone")
 
@@ -1355,21 +1475,21 @@ class GetProjectsProjectPropertiesResult(dict):
     @pulumi.getter(name="typeSystem")
     def type_system(self) -> _builtins.str:
         """
-        Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
+        (String) Data type version. Value:(1/2/hive)1: The original MaxCompute type system.2: New type system introduced by MaxCompute 2.0.hive: the type system of the Hive compatibility mode introduced by MaxCompute 2.0.
         """
         return pulumi.get(self, "type_system")
 
 
 @pulumi.output_type
-class GetProjectsProjectPropertiesEncryptionResult(dict):
+class GetProjectsProjectPropertyEncryptionResult(dict):
     def __init__(__self__, *,
                  algorithm: _builtins.str,
                  enable: _builtins.bool,
                  key: _builtins.str):
         """
-        :param _builtins.str algorithm: The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
-        :param _builtins.bool enable: Only enable function is supported. Value: (true).
-        :param _builtins.str key: The encryption algorithm Key, the Key type used by the project, including the Default Key (MaxCompute Default Key) and the self-contained Key (BYOK). The MaxCompute Default Key is the Default Key created inside MaxCompute.
+        :param _builtins.str algorithm: (String) The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
+        :param _builtins.bool enable: (Bool) Only enable function is supported. Value: (true).
+        :param _builtins.str key: (String) The encryption algorithm Key, the Key type used by the project, including the Default Key (MaxCompute Default Key) and the self-contained Key (BYOK). The MaxCompute Default Key is the Default Key created inside MaxCompute.
         """
         pulumi.set(__self__, "algorithm", algorithm)
         pulumi.set(__self__, "enable", enable)
@@ -1379,7 +1499,7 @@ class GetProjectsProjectPropertiesEncryptionResult(dict):
     @pulumi.getter
     def algorithm(self) -> _builtins.str:
         """
-        The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
+        (String) The encryption algorithm supported by the key, including AES256, AESCTR, and RC4.
         """
         return pulumi.get(self, "algorithm")
 
@@ -1387,7 +1507,7 @@ class GetProjectsProjectPropertiesEncryptionResult(dict):
     @pulumi.getter
     def enable(self) -> _builtins.bool:
         """
-        Only enable function is supported. Value: (true).
+        (Bool) Only enable function is supported. Value: (true).
         """
         return pulumi.get(self, "enable")
 
@@ -1395,19 +1515,19 @@ class GetProjectsProjectPropertiesEncryptionResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The encryption algorithm Key, the Key type used by the project, including the Default Key (MaxCompute Default Key) and the self-contained Key (BYOK). The MaxCompute Default Key is the Default Key created inside MaxCompute.
+        (String) The encryption algorithm Key, the Key type used by the project, including the Default Key (MaxCompute Default Key) and the self-contained Key (BYOK). The MaxCompute Default Key is the Default Key created inside MaxCompute.
         """
         return pulumi.get(self, "key")
 
 
 @pulumi.output_type
-class GetProjectsProjectPropertiesTableLifecycleResult(dict):
+class GetProjectsProjectPropertyTableLifecycleResult(dict):
     def __init__(__self__, *,
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str type: Project type
-        :param _builtins.str value: The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
+        :param _builtins.str type: (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
+        :param _builtins.str value: (String) The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
         """
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -1416,7 +1536,7 @@ class GetProjectsProjectPropertiesTableLifecycleResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        Project type
+        (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
         """
         return pulumi.get(self, "type")
 
@@ -1424,35 +1544,35 @@ class GetProjectsProjectPropertiesTableLifecycleResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
+        (String) The value of the life cycle, in days. The value range is 1~37231, and the default value is 37231.
         """
         return pulumi.get(self, "value")
 
 
 @pulumi.output_type
-class GetProjectsProjectSecurityPropertiesResult(dict):
+class GetProjectsProjectSecurityPropertyResult(dict):
     def __init__(__self__, *,
                  enable_download_privilege: _builtins.bool,
                  label_security: _builtins.bool,
                  object_creator_has_access_permission: _builtins.bool,
                  object_creator_has_grant_permission: _builtins.bool,
-                 project_protection: 'outputs.GetProjectsProjectSecurityPropertiesProjectProtectionResult',
+                 project_protections: Sequence['outputs.GetProjectsProjectSecurityPropertyProjectProtectionResult'],
                  using_acl: _builtins.bool,
                  using_policy: _builtins.bool):
         """
-        :param _builtins.bool enable_download_privilege: Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
-        :param _builtins.bool label_security: Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
-        :param _builtins.bool object_creator_has_access_permission: Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
-        :param _builtins.bool object_creator_has_grant_permission: The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
-        :param 'GetProjectsProjectSecurityPropertiesProjectProtectionArgs' project_protection: Project protection.
-        :param _builtins.bool using_acl: Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
-        :param _builtins.bool using_policy: Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        :param _builtins.bool enable_download_privilege: (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
+        :param _builtins.bool label_security: (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
+        :param _builtins.bool object_creator_has_access_permission: (Bool) Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
+        :param _builtins.bool object_creator_has_grant_permission: (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
+        :param Sequence['GetProjectsProjectSecurityPropertyProjectProtectionArgs'] project_protections: Project protection.
+        :param _builtins.bool using_acl: (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        :param _builtins.bool using_policy: (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
         pulumi.set(__self__, "enable_download_privilege", enable_download_privilege)
         pulumi.set(__self__, "label_security", label_security)
         pulumi.set(__self__, "object_creator_has_access_permission", object_creator_has_access_permission)
         pulumi.set(__self__, "object_creator_has_grant_permission", object_creator_has_grant_permission)
-        pulumi.set(__self__, "project_protection", project_protection)
+        pulumi.set(__self__, "project_protections", project_protections)
         pulumi.set(__self__, "using_acl", using_acl)
         pulumi.set(__self__, "using_policy", using_policy)
 
@@ -1460,7 +1580,7 @@ class GetProjectsProjectSecurityPropertiesResult(dict):
     @pulumi.getter(name="enableDownloadPrivilege")
     def enable_download_privilege(self) -> _builtins.bool:
         """
-        Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
+        (Bool) Set whether to enable the [Download permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/download-control), that is, set the ODPS. security.enabledownloadprivilege property.
         """
         return pulumi.get(self, "enable_download_privilege")
 
@@ -1468,7 +1588,7 @@ class GetProjectsProjectSecurityPropertiesResult(dict):
     @pulumi.getter(name="labelSecurity")
     def label_security(self) -> _builtins.bool:
         """
-        Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
+        (Bool) Set whether to use the [Label permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/label-based-access-control), that is, set the LabelSecurity attribute, which is not used by default.
         """
         return pulumi.get(self, "label_security")
 
@@ -1476,7 +1596,7 @@ class GetProjectsProjectSecurityPropertiesResult(dict):
     @pulumi.getter(name="objectCreatorHasAccessPermission")
     def object_creator_has_access_permission(self) -> _builtins.bool:
         """
-        Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
+        (Bool) Sets whether to allow the creator of the object to have access to the object, I .e. sets the attribute. The default is the allowed state.
         """
         return pulumi.get(self, "object_creator_has_access_permission")
 
@@ -1484,23 +1604,23 @@ class GetProjectsProjectSecurityPropertiesResult(dict):
     @pulumi.getter(name="objectCreatorHasGrantPermission")
     def object_creator_has_grant_permission(self) -> _builtins.bool:
         """
-        The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
+        (Bool) The ObjectCreatorHasGrantPermission attribute is set to allow the object creator to have the authorization permission on the object. The default is the allowed state.
         """
         return pulumi.get(self, "object_creator_has_grant_permission")
 
     @_builtins.property
-    @pulumi.getter(name="projectProtection")
-    def project_protection(self) -> 'outputs.GetProjectsProjectSecurityPropertiesProjectProtectionResult':
+    @pulumi.getter(name="projectProtections")
+    def project_protections(self) -> Sequence['outputs.GetProjectsProjectSecurityPropertyProjectProtectionResult']:
         """
         Project protection.
         """
-        return pulumi.get(self, "project_protection")
+        return pulumi.get(self, "project_protections")
 
     @_builtins.property
     @pulumi.getter(name="usingAcl")
     def using_acl(self) -> _builtins.bool:
         """
-        Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        (Bool) Set whether to use the [ACL permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/maxcompute-permissions), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
         return pulumi.get(self, "using_acl")
 
@@ -1508,19 +1628,19 @@ class GetProjectsProjectSecurityPropertiesResult(dict):
     @pulumi.getter(name="usingPolicy")
     def using_policy(self) -> _builtins.bool:
         """
-        Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+        (Bool) Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
         """
         return pulumi.get(self, "using_policy")
 
 
 @pulumi.output_type
-class GetProjectsProjectSecurityPropertiesProjectProtectionResult(dict):
+class GetProjectsProjectSecurityPropertyProjectProtectionResult(dict):
     def __init__(__self__, *,
                  exception_policy: _builtins.str,
                  protected: _builtins.bool):
         """
-        :param _builtins.str exception_policy: Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
-        :param _builtins.bool protected: Whether enabled, value:(true/false).
+        :param _builtins.str exception_policy: (String) Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
+        :param _builtins.bool protected: (Bool) Whether enabled, value:(true/false).
         """
         pulumi.set(__self__, "exception_policy", exception_policy)
         pulumi.set(__self__, "protected", protected)
@@ -1529,7 +1649,7 @@ class GetProjectsProjectSecurityPropertiesProjectProtectionResult(dict):
     @pulumi.getter(name="exceptionPolicy")
     def exception_policy(self) -> _builtins.str:
         """
-        Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
+        (String) Set [Exceptions or Trusted Items](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/project-data-protection).
         """
         return pulumi.get(self, "exception_policy")
 
@@ -1537,8 +1657,271 @@ class GetProjectsProjectSecurityPropertiesProjectProtectionResult(dict):
     @pulumi.getter
     def protected(self) -> _builtins.bool:
         """
-        Whether enabled, value:(true/false).
+        (Bool) Whether enabled, value:(true/false).
         """
         return pulumi.get(self, "protected")
+
+
+@pulumi.output_type
+class GetQuotasQuotaResult(dict):
+    def __init__(__self__, *,
+                 cluster: _builtins.str,
+                 create_time: _builtins.int,
+                 id: _builtins.str,
+                 name: _builtins.str,
+                 nick_name: _builtins.str,
+                 payment_type: _builtins.str,
+                 region_id: _builtins.str,
+                 status: _builtins.str,
+                 sub_quota_info_lists: Sequence['outputs.GetQuotasQuotaSubQuotaInfoListResult'],
+                 tenant_id: _builtins.str,
+                 type: _builtins.str,
+                 version: _builtins.str):
+        """
+        :param _builtins.str cluster: (String) The cluster of the quota.
+        :param _builtins.int create_time: (Int) The timestamp when the quota was created, in milliseconds.
+        :param _builtins.str id: (String) The ID of the quota.
+        :param _builtins.str name: (String) The name of the quota.
+        :param _builtins.str nick_name: (String) The nick name of the sub quota.
+        :param _builtins.str payment_type: The billing method of the quotas. Valid values: `Subscription` and `PayAsYouGo`. When omitted, quotas of both billing methods are returned.
+        :param _builtins.str region_id: (String) The region ID of the quota.
+        :param _builtins.str status: (String) The status of the sub quota.
+        :param Sequence['GetQuotasQuotaSubQuotaInfoListArgs'] sub_quota_info_lists: (List) A list of sub quotas contained in the quota.
+        :param _builtins.str tenant_id: (String) The ID of the tenant that owns the quota.
+        :param _builtins.str type: (String) The type of the sub quota.
+        :param _builtins.str version: (String) The version of the quota.
+        """
+        pulumi.set(__self__, "cluster", cluster)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "nick_name", nick_name)
+        pulumi.set(__self__, "payment_type", payment_type)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "sub_quota_info_lists", sub_quota_info_lists)
+        pulumi.set(__self__, "tenant_id", tenant_id)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "version", version)
+
+    @_builtins.property
+    @pulumi.getter
+    def cluster(self) -> _builtins.str:
+        """
+        (String) The cluster of the quota.
+        """
+        return pulumi.get(self, "cluster")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.int:
+        """
+        (Int) The timestamp when the quota was created, in milliseconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the quota.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The name of the quota.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="nickName")
+    def nick_name(self) -> _builtins.str:
+        """
+        (String) The nick name of the sub quota.
+        """
+        return pulumi.get(self, "nick_name")
+
+    @_builtins.property
+    @pulumi.getter(name="paymentType")
+    def payment_type(self) -> _builtins.str:
+        """
+        The billing method of the quotas. Valid values: `Subscription` and `PayAsYouGo`. When omitted, quotas of both billing methods are returned.
+        """
+        return pulumi.get(self, "payment_type")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String) The region ID of the quota.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the sub quota.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="subQuotaInfoLists")
+    def sub_quota_info_lists(self) -> Sequence['outputs.GetQuotasQuotaSubQuotaInfoListResult']:
+        """
+        (List) A list of sub quotas contained in the quota.
+        """
+        return pulumi.get(self, "sub_quota_info_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="tenantId")
+    def tenant_id(self) -> _builtins.str:
+        """
+        (String) The ID of the tenant that owns the quota.
+        """
+        return pulumi.get(self, "tenant_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (String) The type of the sub quota.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        (String) The version of the quota.
+        """
+        return pulumi.get(self, "version")
+
+
+@pulumi.output_type
+class GetQuotasQuotaSubQuotaInfoListResult(dict):
+    def __init__(__self__, *,
+                 nick_name: _builtins.str,
+                 parameter: 'outputs.GetQuotasQuotaSubQuotaInfoListParameterResult',
+                 status: _builtins.str,
+                 type: _builtins.str):
+        """
+        :param _builtins.str nick_name: (String) The nick name of the sub quota.
+        :param 'GetQuotasQuotaSubQuotaInfoListParameterArgs' parameter: (Object) The scheduling parameters of the sub quota, returned as a single nested object. The `parameter` block of the `maxcompute.Quota` resource wraps the same scheduling parameters in a list with at most one element for configuration, while this data source returns the object as the API reports it, so its attributes are referenced directly without a list index, for example `data.alicloud_max_compute_quotas.default.quotas[0].sub_quota_info_list[0].parameter.max_cu`. Keys the API omits are reported as `null`.
+        :param _builtins.str status: (String) The status of the sub quota.
+        :param _builtins.str type: (String) The type of the sub quota.
+        """
+        pulumi.set(__self__, "nick_name", nick_name)
+        pulumi.set(__self__, "parameter", parameter)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="nickName")
+    def nick_name(self) -> _builtins.str:
+        """
+        (String) The nick name of the sub quota.
+        """
+        return pulumi.get(self, "nick_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def parameter(self) -> 'outputs.GetQuotasQuotaSubQuotaInfoListParameterResult':
+        """
+        (Object) The scheduling parameters of the sub quota, returned as a single nested object. The `parameter` block of the `maxcompute.Quota` resource wraps the same scheduling parameters in a list with at most one element for configuration, while this data source returns the object as the API reports it, so its attributes are referenced directly without a list index, for example `data.alicloud_max_compute_quotas.default.quotas[0].sub_quota_info_list[0].parameter.max_cu`. Keys the API omits are reported as `null`.
+        """
+        return pulumi.get(self, "parameter")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the sub quota.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (String) The type of the sub quota.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetQuotasQuotaSubQuotaInfoListParameterResult(dict):
+    def __init__(__self__, *,
+                 enable_priority: _builtins.bool,
+                 force_reserved_min: _builtins.bool,
+                 max_cu: _builtins.int,
+                 min_cu: _builtins.int,
+                 scheduler_type: _builtins.str,
+                 single_job_cu_limit: _builtins.int):
+        """
+        :param _builtins.bool enable_priority: (Bool) Whether the sub quota priority is enabled.
+        :param _builtins.bool force_reserved_min: (Bool) Whether to force the reserved minimum compute units.
+        :param _builtins.int max_cu: (Int) The maximum number of compute units of the sub quota.
+        :param _builtins.int min_cu: (Int) The minimum number of compute units of the sub quota.
+        :param _builtins.str scheduler_type: (String) The scheduler type of the sub quota.
+        :param _builtins.int single_job_cu_limit: (Int) The compute unit limit of a single job in the sub quota.
+        """
+        pulumi.set(__self__, "enable_priority", enable_priority)
+        pulumi.set(__self__, "force_reserved_min", force_reserved_min)
+        pulumi.set(__self__, "max_cu", max_cu)
+        pulumi.set(__self__, "min_cu", min_cu)
+        pulumi.set(__self__, "scheduler_type", scheduler_type)
+        pulumi.set(__self__, "single_job_cu_limit", single_job_cu_limit)
+
+    @_builtins.property
+    @pulumi.getter(name="enablePriority")
+    def enable_priority(self) -> _builtins.bool:
+        """
+        (Bool) Whether the sub quota priority is enabled.
+        """
+        return pulumi.get(self, "enable_priority")
+
+    @_builtins.property
+    @pulumi.getter(name="forceReservedMin")
+    def force_reserved_min(self) -> _builtins.bool:
+        """
+        (Bool) Whether to force the reserved minimum compute units.
+        """
+        return pulumi.get(self, "force_reserved_min")
+
+    @_builtins.property
+    @pulumi.getter(name="maxCu")
+    def max_cu(self) -> _builtins.int:
+        """
+        (Int) The maximum number of compute units of the sub quota.
+        """
+        return pulumi.get(self, "max_cu")
+
+    @_builtins.property
+    @pulumi.getter(name="minCu")
+    def min_cu(self) -> _builtins.int:
+        """
+        (Int) The minimum number of compute units of the sub quota.
+        """
+        return pulumi.get(self, "min_cu")
+
+    @_builtins.property
+    @pulumi.getter(name="schedulerType")
+    def scheduler_type(self) -> _builtins.str:
+        """
+        (String) The scheduler type of the sub quota.
+        """
+        return pulumi.get(self, "scheduler_type")
+
+    @_builtins.property
+    @pulumi.getter(name="singleJobCuLimit")
+    def single_job_cu_limit(self) -> _builtins.int:
+        """
+        (Int) The compute unit limit of a single job in the sub quota.
+        """
+        return pulumi.get(self, "single_job_cu_limit")
 
 

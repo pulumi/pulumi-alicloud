@@ -91,6 +91,9 @@ namespace Pulumi.AliCloud.Nlb
     {
         /// <summary>
         /// The protocol version. Valid values:
+        /// 
+        /// - `Ipv4` (default): IPv4
+        /// - `DualStack`: dual stack
         /// </summary>
         [Output("addressIpVersion")]
         public Output<string> AddressIpVersion { get; private set; } = null!;
@@ -102,20 +105,20 @@ namespace Pulumi.AliCloud.Nlb
         public Output<bool> AnyPortEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+        /// . Field `ConnectionDrain` has been deprecated from provider version 1.231.0. New field `ConnectionDrainEnabled` instead.
         /// </summary>
         [Output("connectionDrain")]
         [Obsolete(@"Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.")]
         public Output<bool> ConnectionDrain { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable connection draining. Valid values:
+        /// Specifies whether to enable connection draining. This parameter conflicts with `ConnectionDrain`. Valid values:
         /// </summary>
         [Output("connectionDrainEnabled")]
         public Output<bool> ConnectionDrainEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        /// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         /// </summary>
         [Output("connectionDrainTimeout")]
         public Output<int> ConnectionDrainTimeout { get; private set; } = null!;
@@ -144,17 +147,17 @@ namespace Pulumi.AliCloud.Nlb
         public Output<bool> PreserveClientIpEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol used to forward requests to the backend servers. Valid values:
+        /// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
         /// 
         /// - `TCP` (default)
         /// - `UDP`
-        /// - `TCPSSL`
+        /// - `TCP_UDP`
         /// </summary>
         [Output("protocol")]
         public Output<string> Protocol { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the region where the NLB instance is deployed.
+        /// (String) The ID of the region where the NLB instance is deployed.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -167,12 +170,12 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The scheduling algorithm. Valid values:
+        /// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
         /// 
-        /// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-        /// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-        /// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-        /// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+        /// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+        /// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+        /// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+        /// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
         /// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         /// </summary>
         [Output("scheduler")]
@@ -195,7 +198,7 @@ namespace Pulumi.AliCloud.Nlb
         public Output<string> ServerGroupType { get; private set; } = null!;
 
         /// <summary>
-        /// Server group status. Value:
+        /// (String) Server group status. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -264,6 +267,9 @@ namespace Pulumi.AliCloud.Nlb
     {
         /// <summary>
         /// The protocol version. Valid values:
+        /// 
+        /// - `Ipv4` (default): IPv4
+        /// - `DualStack`: dual stack
         /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
@@ -275,20 +281,20 @@ namespace Pulumi.AliCloud.Nlb
         public Input<bool>? AnyPortEnabled { get; set; }
 
         /// <summary>
-        /// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+        /// . Field `ConnectionDrain` has been deprecated from provider version 1.231.0. New field `ConnectionDrainEnabled` instead.
         /// </summary>
         [Input("connectionDrain")]
         [Obsolete(@"Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.")]
         public Input<bool>? ConnectionDrain { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable connection draining. Valid values:
+        /// Specifies whether to enable connection draining. This parameter conflicts with `ConnectionDrain`. Valid values:
         /// </summary>
         [Input("connectionDrainEnabled")]
         public Input<bool>? ConnectionDrainEnabled { get; set; }
 
         /// <summary>
-        /// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        /// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         /// </summary>
         [Input("connectionDrainTimeout")]
         public Input<int>? ConnectionDrainTimeout { get; set; }
@@ -317,11 +323,11 @@ namespace Pulumi.AliCloud.Nlb
         public Input<bool>? PreserveClientIpEnabled { get; set; }
 
         /// <summary>
-        /// The protocol used to forward requests to the backend servers. Valid values:
+        /// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
         /// 
         /// - `TCP` (default)
         /// - `UDP`
-        /// - `TCPSSL`
+        /// - `TCP_UDP`
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
@@ -334,12 +340,12 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The scheduling algorithm. Valid values:
+        /// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
         /// 
-        /// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-        /// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-        /// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-        /// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+        /// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+        /// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+        /// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+        /// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
         /// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         /// </summary>
         [Input("scheduler")]
@@ -393,6 +399,9 @@ namespace Pulumi.AliCloud.Nlb
     {
         /// <summary>
         /// The protocol version. Valid values:
+        /// 
+        /// - `Ipv4` (default): IPv4
+        /// - `DualStack`: dual stack
         /// </summary>
         [Input("addressIpVersion")]
         public Input<string>? AddressIpVersion { get; set; }
@@ -404,20 +413,20 @@ namespace Pulumi.AliCloud.Nlb
         public Input<bool>? AnyPortEnabled { get; set; }
 
         /// <summary>
-        /// . Field 'connection_drain' has been deprecated from provider version 1.231.0. New field 'connection_drain_enabled' instead.
+        /// . Field `ConnectionDrain` has been deprecated from provider version 1.231.0. New field `ConnectionDrainEnabled` instead.
         /// </summary>
         [Input("connectionDrain")]
         [Obsolete(@"Field 'connection_drain' has been deprecated since provider version 1.214.0. New field 'connection_drain_enabled' instead.")]
         public Input<bool>? ConnectionDrain { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable connection draining. Valid values:
+        /// Specifies whether to enable connection draining. This parameter conflicts with `ConnectionDrain`. Valid values:
         /// </summary>
         [Input("connectionDrainEnabled")]
         public Input<bool>? ConnectionDrainEnabled { get; set; }
 
         /// <summary>
-        /// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `900`.
+        /// The timeout period of connection draining. Unit: seconds. Valid values: `10` to `3600`. For accounts not in the UID whitelist, the service accepts only the default range `0` to `900` seconds, so a value greater than `900` passes Provider validation but is rejected by the service at apply time; for accounts in the UID whitelist, the upper limit can be extended to `3600` seconds.
         /// </summary>
         [Input("connectionDrainTimeout")]
         public Input<int>? ConnectionDrainTimeout { get; set; }
@@ -446,17 +455,17 @@ namespace Pulumi.AliCloud.Nlb
         public Input<bool>? PreserveClientIpEnabled { get; set; }
 
         /// <summary>
-        /// The protocol used to forward requests to the backend servers. Valid values:
+        /// The protocol used to forward requests to the backend servers. Valid values: `TCP`, `UDP`, `TCP_UDP`, `TCPSSL`.
         /// 
         /// - `TCP` (default)
         /// - `UDP`
-        /// - `TCPSSL`
+        /// - `TCP_UDP`
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }
 
         /// <summary>
-        /// The ID of the region where the NLB instance is deployed.
+        /// (String) The ID of the region where the NLB instance is deployed.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -469,12 +478,12 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The scheduling algorithm. Valid values:
+        /// The scheduling algorithm. Valid values: `Wrr`, `Rr`, `Qch`, `Tch`, `Sch`, `Wlc`.
         /// 
-        /// - **Wrr:** The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
-        /// - **Rr:** The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
-        /// - **Sch:** Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
-        /// - **Tch:** Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
+        /// - `Wrr`: The weighted round-robin algorithm is used. Backend servers with higher weights receive more requests than backend servers with lower weights. This is the default value.
+        /// - `Rr`: The round-robin algorithm is used. Requests are forwarded to backend servers in sequence.
+        /// - `Sch`: Source IP hashing is used. Requests from the same source IP address are forwarded to the same backend server.
+        /// - `Tch`: Four-element hashing is used. It specifies consistent hashing that is based on four factors: source IP address, destination IP address, source port, and destination port. Requests that contain the same information based on the four factors are forwarded to the same backend server.
         /// - `Qch`: QUIC ID hashing. Requests that contain the same QUIC ID are forwarded to the same backend server.
         /// </summary>
         [Input("scheduler")]
@@ -497,7 +506,7 @@ namespace Pulumi.AliCloud.Nlb
         public Input<string>? ServerGroupType { get; set; }
 
         /// <summary>
-        /// Server group status. Value:
+        /// (String) Server group status. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -99,7 +99,7 @@ class _ApplicationScaleState:
 
         :param pulumi.Input[_builtins.str] app_id: The ID of the application that you want to deploy.
         :param pulumi.Input[_builtins.str] deploy_group: The ID of the instance group to which you want to add ECS instances to scale out the application.
-        :param pulumi.Input[_builtins.str] ecc_info: The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+        :param pulumi.Input[_builtins.str] ecc_info: (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ecu_infos: The IDs of the Elastic Compute Unit (ECU) where you want to deploy the application. Type: List.
         :param pulumi.Input[_builtins.bool] force_status: This parameter specifies whether to forcibly remove an ECS instance where the application is deployed. It is set as true only after the ECS instance expires. In normal cases, this parameter do not need to be specified.
         """
@@ -142,7 +142,7 @@ class _ApplicationScaleState:
     @pulumi.getter(name="eccInfo")
     def ecc_info(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+        (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
         """
         return pulumi.get(self, "ecc_info")
 
@@ -259,6 +259,14 @@ class ApplicationScale(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Edas Application Scale can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:edas/applicationScale:ApplicationScale example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -346,6 +354,14 @@ class ApplicationScale(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Edas Application Scale can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:edas/applicationScale:ApplicationScale example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param ApplicationScaleArgs args: The arguments to use to populate this resource's properties.
@@ -410,7 +426,7 @@ class ApplicationScale(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] app_id: The ID of the application that you want to deploy.
         :param pulumi.Input[_builtins.str] deploy_group: The ID of the instance group to which you want to add ECS instances to scale out the application.
-        :param pulumi.Input[_builtins.str] ecc_info: The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+        :param pulumi.Input[_builtins.str] ecc_info: (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ecu_infos: The IDs of the Elastic Compute Unit (ECU) where you want to deploy the application. Type: List.
         :param pulumi.Input[_builtins.bool] force_status: This parameter specifies whether to forcibly remove an ECS instance where the application is deployed. It is set as true only after the ECS instance expires. In normal cases, this parameter do not need to be specified.
         """
@@ -461,7 +477,7 @@ class ApplicationScale(pulumi.CustomResource):
     @pulumi.getter(name="eccInfo")
     def ecc_info(self) -> pulumi.Output[_builtins.str]:
         """
-        The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
+        (String) The ecc information of the resource supplied above. The value is formulated as `<ecc1,ecc2>`.
         """
         return pulumi.get(self, "ecc_info")
 

@@ -15,23 +15,23 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouterTrAssociationsResult {
     /**
-     * @return The ID of the association between the Express Connect Router and the TR.
+     * @return (String) The ID of the association between the Express Connect Router and the TR.
      * 
      */
     private @Nullable String associationId;
     private @Nullable String associationRegionId;
     /**
-     * @return A list of Tr Associations. Each element contains the following attributes:
+     * @return A list of Tr Associations.
      * 
      */
     private List<GetRouterTrAssociationsAssociation> associations;
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     private @Nullable String cenId;
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     private String ecrId;
@@ -43,19 +43,19 @@ public final class GetRouterTrAssociationsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The status of the association.
+     * @return (String) The status of the association.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the TR instance.
+     * @return (String) The ID of the TR instance.
      * 
      */
     private @Nullable String transitRouterId;
 
     private GetRouterTrAssociationsResult() {}
     /**
-     * @return The ID of the association between the Express Connect Router and the TR.
+     * @return (String) The ID of the association between the Express Connect Router and the TR.
      * 
      */
     public Optional<String> associationId() {
@@ -65,21 +65,21 @@ public final class GetRouterTrAssociationsResult {
         return Optional.ofNullable(this.associationRegionId);
     }
     /**
-     * @return A list of Tr Associations. Each element contains the following attributes:
+     * @return A list of Tr Associations.
      * 
      */
     public List<GetRouterTrAssociationsAssociation> associations() {
         return this.associations;
     }
     /**
-     * @return The ID of the CEN instance.
+     * @return (String) The ID of the CEN instance.
      * 
      */
     public Optional<String> cenId() {
         return Optional.ofNullable(this.cenId);
     }
     /**
-     * @return The ID of the Express Connect Router instance.
+     * @return (String) The ID of the Express Connect Router instance.
      * 
      */
     public String ecrId() {
@@ -99,14 +99,14 @@ public final class GetRouterTrAssociationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the association.
+     * @return (String) The status of the association.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the TR instance.
+     * @return (String) The ID of the TR instance.
      * 
      */
     public Optional<String> transitRouterId() {

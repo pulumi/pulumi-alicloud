@@ -145,14 +145,14 @@ public class AcceleratorSpareIpAttachment extends com.pulumi.resources.CustomRes
         return this.spareIp;
     }
     /**
-     * The status of the standby CNAME IP address.
+     * (String) The status of the standby CNAME IP address.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the standby CNAME IP address.
+     * @return (String) The status of the standby CNAME IP address.
      * 
      */
     public Output<String> status() {

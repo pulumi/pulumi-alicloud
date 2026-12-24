@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -57,11 +57,11 @@ export interface GetTransitRouterMulticastDomainAssociationsArgs {
      */
     resourceId?: string;
     /**
-     * The type of resource associated with the multicast domain. Valid Value: `VPC`.
+     * The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
      */
     resourceType?: string;
     /**
-     * The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+     * The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
      */
     status?: string;
     /**
@@ -83,7 +83,7 @@ export interface GetTransitRouterMulticastDomainAssociationsArgs {
  */
 export interface GetTransitRouterMulticastDomainAssociationsResult {
     /**
-     * A list of Cen Transit Router Multicast Domain Associations. Each element contains the following attributes:
+     * A list of Cen Transit Router Multicast Domain Associations.
      */
     readonly associations: outputs.cen.GetTransitRouterMulticastDomainAssociationsAssociation[];
     /**
@@ -93,34 +93,34 @@ export interface GetTransitRouterMulticastDomainAssociationsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource associated with the multicast domain.
+     * (String) The ID of the resource associated with the multicast domain.
      */
     readonly resourceId?: string;
     /**
-     * The type of resource associated with the multicast domain.
+     * (String) The type of resource associated with the multicast domain.
      */
     readonly resourceType?: string;
     /**
-     * The status of the associated resource.
+     * (String) The status of the associated resource.
      */
     readonly status?: string;
     /**
-     * The ID of the network instance connection.
+     * (String) The ID of the network instance connection.
      */
     readonly transitRouterAttachmentId?: string;
     /**
-     * The ID of the multicast domain.
+     * (String) The ID of the multicast domain.
      */
     readonly transitRouterMulticastDomainId: string;
     /**
-     * The ID of the vSwitch.
+     * (String) The ID of the vSwitch.
      */
     readonly vswitchId?: string;
 }
 /**
  * This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.195.0+.
+ * > **NOTE:** Available since v1.195.0+.
  *
  * ## Example Usage
  *
@@ -168,11 +168,11 @@ export interface GetTransitRouterMulticastDomainAssociationsOutputArgs {
      */
     resourceId?: pulumi.Input<string | undefined>;
     /**
-     * The type of resource associated with the multicast domain. Valid Value: `VPC`.
+     * The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+     * The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

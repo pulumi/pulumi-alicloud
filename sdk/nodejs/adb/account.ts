@@ -128,7 +128,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * (Available since v1.273.0) The status of the account.
+     * (String, Available since v1.273.0) The status of the account.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -224,7 +224,7 @@ export interface AccountState {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * (Available since v1.273.0) The status of the account.
+     * (String, Available since v1.273.0) The status of the account.
      */
     status?: pulumi.Input<string | undefined>;
     /**

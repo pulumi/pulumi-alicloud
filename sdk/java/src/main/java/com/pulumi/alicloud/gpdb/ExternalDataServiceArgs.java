@@ -62,14 +62,14 @@ public final class ExternalDataServiceArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Service Specifications
+     * The service specification in CU (compute units). The supported value is `8`.
      * 
      */
     @Import(name="serviceSpec", required=true)
     private Output<String> serviceSpec;
 
     /**
-     * @return Service Specifications
+     * @return The service specification in CU (compute units). The supported value is `8`.
      * 
      */
     public Output<String> serviceSpec() {
@@ -167,7 +167,7 @@ public final class ExternalDataServiceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serviceSpec Service Specifications
+         * @param serviceSpec The service specification in CU (compute units). The supported value is `8`.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ExternalDataServiceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param serviceSpec Service Specifications
+         * @param serviceSpec The service specification in CU (compute units). The supported value is `8`.
          * 
          * @return builder
          * 

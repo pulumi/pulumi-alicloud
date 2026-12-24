@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetDispatchRulesRuleNotifyRuleNotifyObject {
     /**
-     * @return The name of the contact or contact group.
+     * @return (String) The name of the contact or contact group.
      * 
      */
     private String name;
     /**
-     * @return The ID of the contact or contact group.
+     * @return (String) The ID of the contact or contact group.
      * 
      */
     private String notifyObjectId;
     /**
-     * @return The type of the alert contact.
+     * @return (String) The type of the alert contact.
      * 
      */
     private String notifyType;
 
     private GetDispatchRulesRuleNotifyRuleNotifyObject() {}
     /**
-     * @return The name of the contact or contact group.
+     * @return (String) The name of the contact or contact group.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of the contact or contact group.
+     * @return (String) The ID of the contact or contact group.
      * 
      */
     public String notifyObjectId() {
         return this.notifyObjectId;
     }
     /**
-     * @return The type of the alert contact.
+     * @return (String) The type of the alert contact.
      * 
      */
     public String notifyType() {

@@ -139,7 +139,7 @@ public class GroupPolicyAttachment extends com.pulumi.resources.CustomResource {
         return this.policyName;
     }
     /**
-     * Policy type.
+     * Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -148,7 +148,7 @@ public class GroupPolicyAttachment extends com.pulumi.resources.CustomResource {
     private Output<String> policyType;
 
     /**
-     * @return Policy type.
+     * @return Policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 

@@ -30,7 +30,7 @@ class ListenerArgs:
                  acl_config: pulumi.Input[Optional['ListenerAclConfigArgs']] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCaCertificateArgs']]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional['ListenerCertificatesArgs']] = None,
+                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  http2_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -47,25 +47,33 @@ class ListenerArgs:
 
         :param pulumi.Input[Sequence[pulumi.Input['ListenerDefaultActionArgs']]] default_actions: The Default Rule Action List See `default_actions` below.
         :param pulumi.Input[_builtins.int] listener_port: The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
-        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         :param pulumi.Input[_builtins.str] load_balancer_id: The SLB Instance Id.
         :param pulumi.Input[_builtins.bool] access_log_record_customized_headers_enabled: Access Log Whether to Enable Carry Custom Header Field. Valid values: `true`, `false`. Default Value: `false`.
                
                > **NOTE:**  Only Instances outside the Security Group to Access the Log Switch `accesslogenabled` Open, in Order to Set This Parameter to the `true`.
         :param pulumi.Input['ListenerAccessLogTracingConfigArgs'] access_log_tracing_config: Xtrace Configuration Information. See `access_log_tracing_config` below.
-        :param pulumi.Input['ListenerAclConfigArgs'] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details. **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+        :param pulumi.Input['ListenerAclConfigArgs'] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details.
+               
+               > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input['ListenerCaCertificateArgs']]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input['ListenerCertificatesArgs'] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ListenerCertificateArgs']]] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         :param pulumi.Input[_builtins.str] listener_description: Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
         :param pulumi.Input['ListenerQuicConfigArgs'] quic_config: Configuration Associated with the QuIC Listening See `quic_config` below.
-        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         :param pulumi.Input[_builtins.str] security_policy_id: Security Policy
-        :param pulumi.Input[_builtins.str] status: The Current IP Address of the Listened State
+        :param pulumi.Input[_builtins.str] status: The current status of the listener. Supported values:
+               - `Provisioning`: Provisioning.
+               - `Running`: Running.
+               - `Configuring`: Configuring.
+               - `Stopped`: Stopped.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input['ListenerXForwardedForConfigArgs'] x_forwarded_for_config: xforwardfor Related Attribute Configuration See `x_forwarded_for_config` below.
         """
@@ -139,7 +147,7 @@ class ListenerArgs:
     @pulumi.getter(name="listenerProtocol")
     def listener_protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         """
         return pulumi.get(self, "listener_protocol")
 
@@ -190,7 +198,9 @@ class ListenerArgs:
     @_utilities.deprecated("""Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.""")
     def acl_config(self) -> pulumi.Input[Optional['ListenerAclConfigArgs']]:
         """
-        The configurations of the access control lists (ACLs). See `acl_config` below for details. **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+        The configurations of the access control lists (ACLs). See `acl_config` below for details.
+
+        > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         """
         return pulumi.get(self, "acl_config")
 
@@ -224,14 +234,14 @@ class ListenerArgs:
 
     @_builtins.property
     @pulumi.getter
-    def certificates(self) -> pulumi.Input[Optional['ListenerCertificatesArgs']]:
+    def certificates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]:
         """
         The list of certificates. See `certificates` below.
         """
         return pulumi.get(self, "certificates")
 
     @certificates.setter
-    def certificates(self, value: pulumi.Input[Optional['ListenerCertificatesArgs']]):
+    def certificates(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]):
         pulumi.set(self, "certificates", value)
 
     @_builtins.property
@@ -250,7 +260,7 @@ class ListenerArgs:
     @pulumi.getter(name="gzipEnabled")
     def gzip_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+        Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
         """
         return pulumi.get(self, "gzip_enabled")
 
@@ -262,7 +272,7 @@ class ListenerArgs:
     @pulumi.getter(name="http2Enabled")
     def http2_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+        Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
         """
         return pulumi.get(self, "http2_enabled")
 
@@ -274,7 +284,7 @@ class ListenerArgs:
     @pulumi.getter(name="idleTimeout")
     def idle_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         """
         return pulumi.get(self, "idle_timeout")
 
@@ -310,7 +320,7 @@ class ListenerArgs:
     @pulumi.getter(name="requestTimeout")
     def request_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         """
         return pulumi.get(self, "request_timeout")
 
@@ -334,7 +344,13 @@ class ListenerArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Current IP Address of the Listened State
+        The current status of the listener. Supported values:
+        - `Provisioning`: Provisioning.
+        - `Running`: Running.
+        - `Configuring`: Configuring.
+        - `Stopped`: Stopped.
+
+        > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         """
         return pulumi.get(self, "status")
 
@@ -375,7 +391,7 @@ class _ListenerState:
                  acl_config: pulumi.Input[Optional['ListenerAclConfigArgs']] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCaCertificateArgs']]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional['ListenerCertificatesArgs']] = None,
+                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]] = None,
                  default_actions: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerDefaultActionArgs']]]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -398,23 +414,31 @@ class _ListenerState:
                
                > **NOTE:**  Only Instances outside the Security Group to Access the Log Switch `accesslogenabled` Open, in Order to Set This Parameter to the `true`.
         :param pulumi.Input['ListenerAccessLogTracingConfigArgs'] access_log_tracing_config: Xtrace Configuration Information. See `access_log_tracing_config` below.
-        :param pulumi.Input['ListenerAclConfigArgs'] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details. **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+        :param pulumi.Input['ListenerAclConfigArgs'] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details.
+               
+               > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input['ListenerCaCertificateArgs']]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input['ListenerCertificatesArgs'] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input[Sequence[pulumi.Input['ListenerCertificateArgs']]] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[Sequence[pulumi.Input['ListenerDefaultActionArgs']]] default_actions: The Default Rule Action List See `default_actions` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         :param pulumi.Input[_builtins.str] listener_description: Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
         :param pulumi.Input[_builtins.int] listener_port: The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
-        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         :param pulumi.Input[_builtins.str] load_balancer_id: The SLB Instance Id.
         :param pulumi.Input['ListenerQuicConfigArgs'] quic_config: Configuration Associated with the QuIC Listening See `quic_config` below.
-        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         :param pulumi.Input[_builtins.str] security_policy_id: Security Policy
-        :param pulumi.Input[_builtins.str] status: The Current IP Address of the Listened State
+        :param pulumi.Input[_builtins.str] status: The current status of the listener. Supported values:
+               - `Provisioning`: Provisioning.
+               - `Running`: Running.
+               - `Configuring`: Configuring.
+               - `Stopped`: Stopped.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input['ListenerXForwardedForConfigArgs'] x_forwarded_for_config: xforwardfor Related Attribute Configuration See `x_forwarded_for_config` below.
         """
@@ -495,7 +519,9 @@ class _ListenerState:
     @_utilities.deprecated("""Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.""")
     def acl_config(self) -> pulumi.Input[Optional['ListenerAclConfigArgs']]:
         """
-        The configurations of the access control lists (ACLs). See `acl_config` below for details. **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+        The configurations of the access control lists (ACLs). See `acl_config` below for details.
+
+        > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         """
         return pulumi.get(self, "acl_config")
 
@@ -529,14 +555,14 @@ class _ListenerState:
 
     @_builtins.property
     @pulumi.getter
-    def certificates(self) -> pulumi.Input[Optional['ListenerCertificatesArgs']]:
+    def certificates(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]:
         """
         The list of certificates. See `certificates` below.
         """
         return pulumi.get(self, "certificates")
 
     @certificates.setter
-    def certificates(self, value: pulumi.Input[Optional['ListenerCertificatesArgs']]):
+    def certificates(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ListenerCertificateArgs']]]]):
         pulumi.set(self, "certificates", value)
 
     @_builtins.property
@@ -567,7 +593,7 @@ class _ListenerState:
     @pulumi.getter(name="gzipEnabled")
     def gzip_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+        Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
         """
         return pulumi.get(self, "gzip_enabled")
 
@@ -579,7 +605,7 @@ class _ListenerState:
     @pulumi.getter(name="http2Enabled")
     def http2_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+        Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
         """
         return pulumi.get(self, "http2_enabled")
 
@@ -591,7 +617,7 @@ class _ListenerState:
     @pulumi.getter(name="idleTimeout")
     def idle_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         """
         return pulumi.get(self, "idle_timeout")
 
@@ -627,7 +653,7 @@ class _ListenerState:
     @pulumi.getter(name="listenerProtocol")
     def listener_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         """
         return pulumi.get(self, "listener_protocol")
 
@@ -663,7 +689,7 @@ class _ListenerState:
     @pulumi.getter(name="requestTimeout")
     def request_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         """
         return pulumi.get(self, "request_timeout")
 
@@ -687,7 +713,13 @@ class _ListenerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Current IP Address of the Listened State
+        The current status of the listener. Supported values:
+        - `Provisioning`: Provisioning.
+        - `Running`: Running.
+        - `Configuring`: Configuring.
+        - `Stopped`: Stopped.
+
+        > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         """
         return pulumi.get(self, "status")
 
@@ -731,7 +763,7 @@ class Listener(pulumi.CustomResource):
                  acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
+                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
                  default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -771,11 +803,6 @@ class Listener(pulumi.CustomResource):
             name = "tf_example"
         default = alicloud.alb.get_zones()
         default_get_resource_groups = alicloud.resourcemanager.get_resource_groups()
-        default_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=default.zones[0].id,
-            cpu_core_count=1,
-            memory_size=float(2))
-        default_get_images = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
-            owners="system")
         default_network = alicloud.vpc.Network("default",
             vpc_name=name,
             cidr_block="10.4.0.0/16")
@@ -788,10 +815,6 @@ class Listener(pulumi.CustomResource):
                 zone_id=default.zones[default_switch_range["value"]].id,
                 vswitch_name=std.format(input=f"{name}_%d",
                     args=[default_switch_range["value"] + 1]).result))
-        default_security_group = alicloud.ecs.SecurityGroup("default",
-            security_group_name=name,
-            description=name,
-            vpc_id=default_network.id)
         default_load_balancer = alicloud.alb.LoadBalancer("default",
             vpc_id=default_network.id,
             address_type="Internet",
@@ -818,15 +841,9 @@ class Listener(pulumi.CustomResource):
             modification_protection_config={
                 "status": "NonProtection",
             })
-        default_instance = alicloud.ecs.Instance("default",
-            availability_zone=default.zones[0].id,
-            instance_name=name,
-            image_id=default_get_images.images[0].id,
-            instance_type=default_get_instance_types.instance_types[0].id,
-            security_groups=[default_security_group.id],
-            vswitch_id=default_switch[0].id)
         default_server_group = alicloud.alb.ServerGroup("default",
             protocol="HTTP",
+            server_group_type="Ip",
             vpc_id=default_network.id,
             server_group_name=name,
             resource_group_id=default_get_resource_groups.groups[0].id,
@@ -856,9 +873,11 @@ class Listener(pulumi.CustomResource):
             servers=[{
                 "description": name,
                 "port": 80,
-                "server_id": default_instance.id,
-                "server_ip": default_instance.private_ip,
-                "server_type": "Ecs",
+                "server_id": std.cidrhost_output(input=default_switch[0].cidr_block,
+                    host=2).result,
+                "server_ip": std.cidrhost_output(input=default_switch[0].cidr_block,
+                    host=2).result,
+                "server_type": "Ip",
                 "weight": 10,
             }])
         default_listener = alicloud.alb.Listener("default",
@@ -893,23 +912,31 @@ class Listener(pulumi.CustomResource):
                
                > **NOTE:**  Only Instances outside the Security Group to Access the Log Switch `accesslogenabled` Open, in Order to Set This Parameter to the `true`.
         :param pulumi.Input[Union['ListenerAccessLogTracingConfigArgs', 'ListenerAccessLogTracingConfigArgsDict', 'outputs.ListenerAccessLogTracingConfig']] access_log_tracing_config: Xtrace Configuration Information. See `access_log_tracing_config` below.
-        :param pulumi.Input[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details. **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+        :param pulumi.Input[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details.
+               
+               > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]] default_actions: The Default Rule Action List See `default_actions` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         :param pulumi.Input[_builtins.str] listener_description: Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
         :param pulumi.Input[_builtins.int] listener_port: The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
-        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         :param pulumi.Input[_builtins.str] load_balancer_id: The SLB Instance Id.
         :param pulumi.Input[Union['ListenerQuicConfigArgs', 'ListenerQuicConfigArgsDict', 'outputs.ListenerQuicConfig']] quic_config: Configuration Associated with the QuIC Listening See `quic_config` below.
-        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         :param pulumi.Input[_builtins.str] security_policy_id: Security Policy
-        :param pulumi.Input[_builtins.str] status: The Current IP Address of the Listened State
+        :param pulumi.Input[_builtins.str] status: The current status of the listener. Supported values:
+               - `Provisioning`: Provisioning.
+               - `Running`: Running.
+               - `Configuring`: Configuring.
+               - `Stopped`: Stopped.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[Union['ListenerXForwardedForConfigArgs', 'ListenerXForwardedForConfigArgsDict', 'outputs.ListenerXForwardedForConfig']] x_forwarded_for_config: xforwardfor Related Attribute Configuration See `x_forwarded_for_config` below.
         """
@@ -942,11 +969,6 @@ class Listener(pulumi.CustomResource):
             name = "tf_example"
         default = alicloud.alb.get_zones()
         default_get_resource_groups = alicloud.resourcemanager.get_resource_groups()
-        default_get_instance_types = alicloud.ecs.get_instance_types(availability_zone=default.zones[0].id,
-            cpu_core_count=1,
-            memory_size=float(2))
-        default_get_images = alicloud.ecs.get_images(name_regex="^ubuntu_18.*64",
-            owners="system")
         default_network = alicloud.vpc.Network("default",
             vpc_name=name,
             cidr_block="10.4.0.0/16")
@@ -959,10 +981,6 @@ class Listener(pulumi.CustomResource):
                 zone_id=default.zones[default_switch_range["value"]].id,
                 vswitch_name=std.format(input=f"{name}_%d",
                     args=[default_switch_range["value"] + 1]).result))
-        default_security_group = alicloud.ecs.SecurityGroup("default",
-            security_group_name=name,
-            description=name,
-            vpc_id=default_network.id)
         default_load_balancer = alicloud.alb.LoadBalancer("default",
             vpc_id=default_network.id,
             address_type="Internet",
@@ -989,15 +1007,9 @@ class Listener(pulumi.CustomResource):
             modification_protection_config={
                 "status": "NonProtection",
             })
-        default_instance = alicloud.ecs.Instance("default",
-            availability_zone=default.zones[0].id,
-            instance_name=name,
-            image_id=default_get_images.images[0].id,
-            instance_type=default_get_instance_types.instance_types[0].id,
-            security_groups=[default_security_group.id],
-            vswitch_id=default_switch[0].id)
         default_server_group = alicloud.alb.ServerGroup("default",
             protocol="HTTP",
+            server_group_type="Ip",
             vpc_id=default_network.id,
             server_group_name=name,
             resource_group_id=default_get_resource_groups.groups[0].id,
@@ -1027,9 +1039,11 @@ class Listener(pulumi.CustomResource):
             servers=[{
                 "description": name,
                 "port": 80,
-                "server_id": default_instance.id,
-                "server_ip": default_instance.private_ip,
-                "server_type": "Ecs",
+                "server_id": std.cidrhost_output(input=default_switch[0].cidr_block,
+                    host=2).result,
+                "server_ip": std.cidrhost_output(input=default_switch[0].cidr_block,
+                    host=2).result,
+                "server_type": "Ip",
                 "weight": 10,
             }])
         default_listener = alicloud.alb.Listener("default",
@@ -1078,7 +1092,7 @@ class Listener(pulumi.CustomResource):
                  acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
                  ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
                  ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-                 certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
+                 certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
                  default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
                  gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1147,7 +1161,7 @@ class Listener(pulumi.CustomResource):
             acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
             ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
             ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
+            certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
             default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
             gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1174,23 +1188,31 @@ class Listener(pulumi.CustomResource):
                
                > **NOTE:**  Only Instances outside the Security Group to Access the Log Switch `accesslogenabled` Open, in Order to Set This Parameter to the `true`.
         :param pulumi.Input[Union['ListenerAccessLogTracingConfigArgs', 'ListenerAccessLogTracingConfigArgsDict', 'outputs.ListenerAccessLogTracingConfig']] access_log_tracing_config: Xtrace Configuration Information. See `access_log_tracing_config` below.
-        :param pulumi.Input[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details. **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+        :param pulumi.Input[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']] acl_config: The configurations of the access control lists (ACLs). See `acl_config` below for details.
+               
+               > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]] ca_certificates: The list of certificates. See `ca_certificates` below.
         :param pulumi.Input[_builtins.bool] ca_enabled: Whether to turn on two-way authentication. Value:
-        :param pulumi.Input[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']] certificates: The list of certificates. See `certificates` below.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]] certificates: The list of certificates. See `certificates` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]] default_actions: The Default Rule Action List See `default_actions` below.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
-        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
-        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        :param pulumi.Input[_builtins.bool] gzip_enabled: Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.bool] http2_enabled: Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
+        :param pulumi.Input[_builtins.int] idle_timeout: Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         :param pulumi.Input[_builtins.str] listener_description: Set the IP Address of the Listened Description. Length Is from 2 to 256 Characters.
         :param pulumi.Input[_builtins.int] listener_port: The SLB Instance Front-End, and Those of the Ports Used. Value: 1~65535.
-        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        :param pulumi.Input[_builtins.str] listener_protocol: Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         :param pulumi.Input[_builtins.str] load_balancer_id: The SLB Instance Id.
         :param pulumi.Input[Union['ListenerQuicConfigArgs', 'ListenerQuicConfigArgsDict', 'outputs.ListenerQuicConfig']] quic_config: Configuration Associated with the QuIC Listening See `quic_config` below.
-        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        :param pulumi.Input[_builtins.int] request_timeout: The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         :param pulumi.Input[_builtins.str] security_policy_id: Security Policy
-        :param pulumi.Input[_builtins.str] status: The Current IP Address of the Listened State
+        :param pulumi.Input[_builtins.str] status: The current status of the listener. Supported values:
+               - `Provisioning`: Provisioning.
+               - `Running`: Running.
+               - `Configuring`: Configuring.
+               - `Stopped`: Stopped.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[Union['ListenerXForwardedForConfigArgs', 'ListenerXForwardedForConfigArgsDict', 'outputs.ListenerXForwardedForConfig']] x_forwarded_for_config: xforwardfor Related Attribute Configuration See `x_forwarded_for_config` below.
         """
@@ -1229,7 +1251,7 @@ class Listener(pulumi.CustomResource):
             acl_config: pulumi.Input[Optional[Union['ListenerAclConfigArgs', 'ListenerAclConfigArgsDict', 'outputs.ListenerAclConfig']]] = None,
             ca_certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCaCertificateArgs', 'ListenerCaCertificateArgsDict', 'outputs.ListenerCaCertificate']]]]] = None,
             ca_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
-            certificates: pulumi.Input[Optional[Union['ListenerCertificatesArgs', 'ListenerCertificatesArgsDict', 'outputs.ListenerCertificates']]] = None,
+            certificates: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerCertificateArgs', 'ListenerCertificateArgsDict', 'outputs.ListenerCertificate']]]]] = None,
             default_actions: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ListenerDefaultActionArgs', 'ListenerDefaultActionArgsDict', 'outputs.ListenerDefaultAction']]]]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
             gzip_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -1292,7 +1314,9 @@ class Listener(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'acl_config' has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_listener_acl_attachment'.""")
     def acl_config(self) -> pulumi.Output['outputs.ListenerAclConfig']:
         """
-        The configurations of the access control lists (ACLs). See `acl_config` below for details. **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
+        The configurations of the access control lists (ACLs). See `acl_config` below for details.
+
+        > **NOTE:** Field `acl_config` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alb.ListenerAclAttachment`.,
         """
         return pulumi.get(self, "acl_config")
 
@@ -1314,7 +1338,7 @@ class Listener(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def certificates(self) -> pulumi.Output[Optional['outputs.ListenerCertificates']]:
+    def certificates(self) -> pulumi.Output[Optional[Sequence['outputs.ListenerCertificate']]]:
         """
         The list of certificates. See `certificates` below.
         """
@@ -1340,7 +1364,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="gzipEnabled")
     def gzip_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+        Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
         """
         return pulumi.get(self, "gzip_enabled")
 
@@ -1348,7 +1372,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="http2Enabled")
     def http2_enabled(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+        Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
         """
         return pulumi.get(self, "http2_enabled")
 
@@ -1356,7 +1380,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="idleTimeout")
     def idle_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        Specify the Connection Idle Timeout Value: 0~600 Seconds.
+        Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
         """
         return pulumi.get(self, "idle_timeout")
 
@@ -1380,7 +1404,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="listenerProtocol")
     def listener_protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+        Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
         """
         return pulumi.get(self, "listener_protocol")
 
@@ -1404,7 +1428,7 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter(name="requestTimeout")
     def request_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+        The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
         """
         return pulumi.get(self, "request_timeout")
 
@@ -1420,7 +1444,13 @@ class Listener(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The Current IP Address of the Listened State
+        The current status of the listener. Supported values:
+        - `Provisioning`: Provisioning.
+        - `Running`: Running.
+        - `Configuring`: Configuring.
+        - `Stopped`: Stopped.
+
+        > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
         """
         return pulumi.get(self, "status")
 

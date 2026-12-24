@@ -53,8 +53,8 @@ class InstanceArgs:
         The set of arguments for constructing a Instance resource.
 
         :param pulumi.Input[_builtins.str] payment_type: The Payment type. Valid value:
-               - Subscription: Pre-paid.
-               - PayAsYouGo: Post-paid, and for serverless Edition.
+               - `Subscription`: Pre-paid.
+               - `PayAsYouGo`: Post-paid, and for serverless Edition.
         :param pulumi.Input[_builtins.str] auth_model: The authentication mode of the instance. Default value: `ram`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Renewal method. Automatic renewal: true; Manual renewal: false. When RenewalStatus has a value, the value of RenewalStatus shall prevail.
         :param pulumi.Input[_builtins.str] edition: The deployment architecture for Serverless instances. Valid values:
@@ -65,27 +65,24 @@ class InstanceArgs:
                > **NOTE:** SKU eligibility is validated by the AMQP API when the instance is created, and unsupported combinations are rejected by the backend. Storage encryption cannot be enabled or modified after creation. Changing `encrypted_instance` replaces the instance.
         :param pulumi.Input[_builtins.str] instance_name: The instance name.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Valid values:
-               - professional: professional Edition
-               - enterprise: enterprise Edition
-               - vip: Platinum Edition.
-               - serverless: Serverless Edition.
-               > **NOTE:** Do not set `instance_type` when creating a serverless instance. Set `payment_type = "PayAsYouGo"` and choose `serverless_charge_type = "onDemand"` or `serverless_charge_type = "provisioned"`.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encrypted_instance = true` when the instance is created. Changing `kms_key_id` replaces the instance.
         :param pulumi.Input[_builtins.str] listener_mode: The Listener mode. Valid values: `tcp_and_ssl`, `ssl_only`.
         :param pulumi.Input[_builtins.int] max_connections: The maximum number of connections, according to the value given on the purchase page of the cloud message queue RabbitMQ version console.
         :param pulumi.Input[_builtins.str] max_eip_tps: Peak TPS traffic of the public network, which must be a multiple of 128, unit: times per second.
         :param pulumi.Input[_builtins.str] max_tps: Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
         :param pulumi.Input[_builtins.str] modify_type: This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-               - Upgrade: Upgrade
-               - Downgrade: Downgrading.
+               - `Upgrade`: Upgrade
+               - `Downgrade`: Downgrading.
         :param pulumi.Input[_builtins.int] period: Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
-        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year.
+        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.int] provisioned_capacity: The provisioned TPS capacity for reserved + elastic instances.
         :param pulumi.Input[_builtins.str] queue_capacity: Configure the maximum number of queues. The value range is as follows:  Professional version:[50,1000], minimum modification step size is 5  Enterprise Edition:[200,6000], minimum modification step size is 100  Platinum version:[10000,80000], minimum modification step size is 100.
         :param pulumi.Input[_builtins.int] renewal_duration: The number of automatic renewal cycles.
-        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. **NOTE:** From version 1.274.0, `security_group_id` is required.
+        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
+        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+               
+               > **NOTE:** From version 1.274.0, `security_group_id` is required.
         :param pulumi.Input[_builtins.str] serverless_charge_type: The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
         :param pulumi.Input[_builtins.bool] serverless_switch: Whether to enable the Serverless elastic capability on the instance.
         :param pulumi.Input[_builtins.str] storage_size: Configure the message storage space. Unit: GB. The value is as follows:  Professional Edition and Enterprise Edition: Fixed to 0. Description A value of 0 indicates that the Professional Edition and Enterprise Edition instances do not charge storage fees, but do not have storage space. Platinum version example: m × 100, where the value range of m is [7,28].
@@ -93,8 +90,12 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.bool] support_tracing: Whether to activate the message trace function. The values are as follows:  true: Enable message trace function false: message trace function is not enabled Description The Platinum Edition instance provides the 15-day message trace function free of charge. The trace function can only be enabled and the trace storage duration can only be set to 15 days. For instances of other specifications, you can enable or disable the trace function.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] tracing_storage_time: Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **NOTE:** From version 1.274.0, `vpc_id` is required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values. **NOTE:** From version 1.274.0, `vswitch_ids` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
+               
+               > **NOTE:** From version 1.274.0, `vpc_id` is required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values.
+               
+               > **NOTE:** From version 1.274.0, `vswitch_ids` is required.
         """
         pulumi.set(__self__, "payment_type", payment_type)
         if auth_model is not None:
@@ -161,8 +162,8 @@ class InstanceArgs:
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
         The Payment type. Valid value:
-        - Subscription: Pre-paid.
-        - PayAsYouGo: Post-paid, and for serverless Edition.
+        - `Subscription`: Pre-paid.
+        - `PayAsYouGo`: Post-paid, and for serverless Edition.
         """
         return pulumi.get(self, "payment_type")
 
@@ -239,11 +240,6 @@ class InstanceArgs:
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance type. Valid values:
-        - professional: professional Edition
-        - enterprise: enterprise Edition
-        - vip: Platinum Edition.
-        - serverless: Serverless Edition.
-        > **NOTE:** Do not set `instance_type` when creating a serverless instance. Set `payment_type = "PayAsYouGo"` and choose `serverless_charge_type = "onDemand"` or `serverless_charge_type = "provisioned"`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -316,8 +312,8 @@ class InstanceArgs:
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-        - Upgrade: Upgrade
-        - Downgrade: Downgrading.
+        - `Upgrade`: Upgrade
+        - `Downgrade`: Downgrading.
         """
         return pulumi.get(self, "modify_type")
 
@@ -341,7 +337,7 @@ class InstanceArgs:
     @pulumi.getter(name="periodCycle")
     def period_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prepaid cycle units. Value: Month, Year.
+        Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "period_cycle")
 
@@ -389,7 +385,7 @@ class InstanceArgs:
     @pulumi.getter(name="renewalDurationUnit")
     def renewal_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+        Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "renewal_duration_unit")
 
@@ -401,7 +397,7 @@ class InstanceArgs:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+        The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -413,7 +409,9 @@ class InstanceArgs:
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the security group. **NOTE:** From version 1.274.0, `security_group_id` is required.
+        The ID of the security group.
+
+        > **NOTE:** From version 1.274.0, `security_group_id` is required.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -509,7 +507,9 @@ class InstanceArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC. **NOTE:** From version 1.274.0, `vpc_id` is required.
+        The ID of the VPC.
+
+        > **NOTE:** From version 1.274.0, `vpc_id` is required.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -521,7 +521,9 @@ class InstanceArgs:
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values. **NOTE:** From version 1.274.0, `vswitch_ids` is required.
+        The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values.
+
+        > **NOTE:** From version 1.274.0, `vswitch_ids` is required.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -570,7 +572,7 @@ class _InstanceState:
 
         :param pulumi.Input[_builtins.str] auth_model: The authentication mode of the instance. Default value: `ram`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Renewal method. Automatic renewal: true; Manual renewal: false. When RenewalStatus has a value, the value of RenewalStatus shall prevail.
-        :param pulumi.Input[_builtins.str] create_time: The time when the order was created. Unix timestamp, to millisecond level.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the order was created. Unix timestamp, to millisecond level.
         :param pulumi.Input[_builtins.str] edition: The deployment architecture for Serverless instances. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted_instance: Whether to enable storage encryption when creating the instance. When set to `true`, `kms_key_id` must also be specified. AMQP currently supports storage encryption for the following SKU combinations:
                - `instance_type = "vip"`.
@@ -579,40 +581,41 @@ class _InstanceState:
                > **NOTE:** SKU eligibility is validated by the AMQP API when the instance is created, and unsupported combinations are rejected by the backend. Storage encryption cannot be enabled or modified after creation. Changing `encrypted_instance` replaces the instance.
         :param pulumi.Input[_builtins.str] instance_name: The instance name.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Valid values:
-               - professional: professional Edition
-               - enterprise: enterprise Edition
-               - vip: Platinum Edition.
-               - serverless: Serverless Edition.
-               > **NOTE:** Do not set `instance_type` when creating a serverless instance. Set `payment_type = "PayAsYouGo"` and choose `serverless_charge_type = "onDemand"` or `serverless_charge_type = "provisioned"`.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encrypted_instance = true` when the instance is created. Changing `kms_key_id` replaces the instance.
         :param pulumi.Input[_builtins.str] listener_mode: The Listener mode. Valid values: `tcp_and_ssl`, `ssl_only`.
         :param pulumi.Input[_builtins.int] max_connections: The maximum number of connections, according to the value given on the purchase page of the cloud message queue RabbitMQ version console.
         :param pulumi.Input[_builtins.str] max_eip_tps: Peak TPS traffic of the public network, which must be a multiple of 128, unit: times per second.
         :param pulumi.Input[_builtins.str] max_tps: Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
         :param pulumi.Input[_builtins.str] modify_type: This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-               - Upgrade: Upgrade
-               - Downgrade: Downgrading.
+               - `Upgrade`: Upgrade
+               - `Downgrade`: Downgrading.
         :param pulumi.Input[_builtins.str] payment_type: The Payment type. Valid value:
-               - Subscription: Pre-paid.
-               - PayAsYouGo: Post-paid, and for serverless Edition.
+               - `Subscription`: Pre-paid.
+               - `PayAsYouGo`: Post-paid, and for serverless Edition.
         :param pulumi.Input[_builtins.int] period: Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
-        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year.
+        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.int] provisioned_capacity: The provisioned TPS capacity for reserved + elastic instances.
         :param pulumi.Input[_builtins.str] queue_capacity: Configure the maximum number of queues. The value range is as follows:  Professional version:[50,1000], minimum modification step size is 5  Enterprise Edition:[200,6000], minimum modification step size is 100  Platinum version:[10000,80000], minimum modification step size is 100.
         :param pulumi.Input[_builtins.int] renewal_duration: The number of automatic renewal cycles.
-        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. **NOTE:** From version 1.274.0, `security_group_id` is required.
+        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
+        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+               
+               > **NOTE:** From version 1.274.0, `security_group_id` is required.
         :param pulumi.Input[_builtins.str] serverless_charge_type: The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
         :param pulumi.Input[_builtins.bool] serverless_switch: Whether to enable the Serverless elastic capability on the instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] storage_size: Configure the message storage space. Unit: GB. The value is as follows:  Professional Edition and Enterprise Edition: Fixed to 0. Description A value of 0 indicates that the Professional Edition and Enterprise Edition instances do not charge storage fees, but do not have storage space. Platinum version example: m × 100, where the value range of m is [7,28].
         :param pulumi.Input[_builtins.bool] support_eip: Whether to support public network.
         :param pulumi.Input[_builtins.bool] support_tracing: Whether to activate the message trace function. The values are as follows:  true: Enable message trace function false: message trace function is not enabled Description The Platinum Edition instance provides the 15-day message trace function free of charge. The trace function can only be enabled and the trace storage duration can only be set to 15 days. For instances of other specifications, you can enable or disable the trace function.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] tracing_storage_time: Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **NOTE:** From version 1.274.0, `vpc_id` is required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values. **NOTE:** From version 1.274.0, `vswitch_ids` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
+               
+               > **NOTE:** From version 1.274.0, `vpc_id` is required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values.
+               
+               > **NOTE:** From version 1.274.0, `vswitch_ids` is required.
         """
         if auth_model is not None:
             pulumi.set(__self__, "auth_model", auth_model)
@@ -707,7 +710,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the order was created. Unix timestamp, to millisecond level.
+        (String) The time when the order was created. Unix timestamp, to millisecond level.
         """
         return pulumi.get(self, "create_time")
 
@@ -760,11 +763,6 @@ class _InstanceState:
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Instance type. Valid values:
-        - professional: professional Edition
-        - enterprise: enterprise Edition
-        - vip: Platinum Edition.
-        - serverless: Serverless Edition.
-        > **NOTE:** Do not set `instance_type` when creating a serverless instance. Set `payment_type = "PayAsYouGo"` and choose `serverless_charge_type = "onDemand"` or `serverless_charge_type = "provisioned"`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -837,8 +835,8 @@ class _InstanceState:
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-        - Upgrade: Upgrade
-        - Downgrade: Downgrading.
+        - `Upgrade`: Upgrade
+        - `Downgrade`: Downgrading.
         """
         return pulumi.get(self, "modify_type")
 
@@ -851,8 +849,8 @@ class _InstanceState:
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The Payment type. Valid value:
-        - Subscription: Pre-paid.
-        - PayAsYouGo: Post-paid, and for serverless Edition.
+        - `Subscription`: Pre-paid.
+        - `PayAsYouGo`: Post-paid, and for serverless Edition.
         """
         return pulumi.get(self, "payment_type")
 
@@ -876,7 +874,7 @@ class _InstanceState:
     @pulumi.getter(name="periodCycle")
     def period_cycle(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Prepaid cycle units. Value: Month, Year.
+        Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "period_cycle")
 
@@ -924,7 +922,7 @@ class _InstanceState:
     @pulumi.getter(name="renewalDurationUnit")
     def renewal_duration_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+        Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "renewal_duration_unit")
 
@@ -936,7 +934,7 @@ class _InstanceState:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+        The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -948,7 +946,9 @@ class _InstanceState:
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the security group. **NOTE:** From version 1.274.0, `security_group_id` is required.
+        The ID of the security group.
+
+        > **NOTE:** From version 1.274.0, `security_group_id` is required.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -984,7 +984,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1056,7 +1056,9 @@ class _InstanceState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the VPC. **NOTE:** From version 1.274.0, `vpc_id` is required.
+        The ID of the VPC.
+
+        > **NOTE:** From version 1.274.0, `vpc_id` is required.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1068,7 +1070,9 @@ class _InstanceState:
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values. **NOTE:** From version 1.274.0, `vswitch_ids` is required.
+        The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values.
+
+        > **NOTE:** From version 1.274.0, `vswitch_ids` is required.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -1243,9 +1247,11 @@ class Instance(pulumi.CustomResource):
 
         ### Deleting `amqp.Instance` or removing it from your configuration
 
-        The `amqp.Instance` resource allows you to manage  `payment_type = "PayAsYouGo"`  instance, but Terraform cannot destroy it.
-        Deleting the subscription resource or removing it from your configuration will remove it from your state file and management, but will not destroy the Instance.
-        You can resume managing the subscription instance via the AlibabaCloud Console.
+        This resource supports destroying both post-paid and subscription instances. Post-paid instances (`payment_type = "PayAsYouGo"`, including Serverless instances) are released through the `amqp-open DeleteInstance` API, and subscription (`payment_type = "Subscription"`) instances are unsubscribed through the BSS `RefundInstance` API. Deleting the resource or removing it from your configuration removes it from your state file and releases the instance; Terraform waits until the instance no longer exists before completing.
+
+        > **NOTE:** To keep the instance managed outside of Terraform without releasing it, use `lifecycle { prevent_destroy = true }` or `terraform state rm` instead of removing the resource block; simply removing the block releases the instance.
+
+        > **NOTE:** Unsubscribing a subscription instance is subject to BSS business rules (for example, an existing refunding order blocks a new refund) and may take longer than the default `delete` timeout (5 minutes, of which 3 minutes are a fixed initial delay before polling). If the refund is slow to take effect, raise `timeouts { delete = ... }` accordingly. Destroy is idempotent: re-running destroy after the instance is already released or the refund order already exists succeeds without error.
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
@@ -1270,30 +1276,27 @@ class Instance(pulumi.CustomResource):
                > **NOTE:** SKU eligibility is validated by the AMQP API when the instance is created, and unsupported combinations are rejected by the backend. Storage encryption cannot be enabled or modified after creation. Changing `encrypted_instance` replaces the instance.
         :param pulumi.Input[_builtins.str] instance_name: The instance name.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Valid values:
-               - professional: professional Edition
-               - enterprise: enterprise Edition
-               - vip: Platinum Edition.
-               - serverless: Serverless Edition.
-               > **NOTE:** Do not set `instance_type` when creating a serverless instance. Set `payment_type = "PayAsYouGo"` and choose `serverless_charge_type = "onDemand"` or `serverless_charge_type = "provisioned"`.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encrypted_instance = true` when the instance is created. Changing `kms_key_id` replaces the instance.
         :param pulumi.Input[_builtins.str] listener_mode: The Listener mode. Valid values: `tcp_and_ssl`, `ssl_only`.
         :param pulumi.Input[_builtins.int] max_connections: The maximum number of connections, according to the value given on the purchase page of the cloud message queue RabbitMQ version console.
         :param pulumi.Input[_builtins.str] max_eip_tps: Peak TPS traffic of the public network, which must be a multiple of 128, unit: times per second.
         :param pulumi.Input[_builtins.str] max_tps: Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
         :param pulumi.Input[_builtins.str] modify_type: This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-               - Upgrade: Upgrade
-               - Downgrade: Downgrading.
+               - `Upgrade`: Upgrade
+               - `Downgrade`: Downgrading.
         :param pulumi.Input[_builtins.str] payment_type: The Payment type. Valid value:
-               - Subscription: Pre-paid.
-               - PayAsYouGo: Post-paid, and for serverless Edition.
+               - `Subscription`: Pre-paid.
+               - `PayAsYouGo`: Post-paid, and for serverless Edition.
         :param pulumi.Input[_builtins.int] period: Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
-        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year.
+        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.int] provisioned_capacity: The provisioned TPS capacity for reserved + elastic instances.
         :param pulumi.Input[_builtins.str] queue_capacity: Configure the maximum number of queues. The value range is as follows:  Professional version:[50,1000], minimum modification step size is 5  Enterprise Edition:[200,6000], minimum modification step size is 100  Platinum version:[10000,80000], minimum modification step size is 100.
         :param pulumi.Input[_builtins.int] renewal_duration: The number of automatic renewal cycles.
-        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. **NOTE:** From version 1.274.0, `security_group_id` is required.
+        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
+        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+               
+               > **NOTE:** From version 1.274.0, `security_group_id` is required.
         :param pulumi.Input[_builtins.str] serverless_charge_type: The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
         :param pulumi.Input[_builtins.bool] serverless_switch: Whether to enable the Serverless elastic capability on the instance.
         :param pulumi.Input[_builtins.str] storage_size: Configure the message storage space. Unit: GB. The value is as follows:  Professional Edition and Enterprise Edition: Fixed to 0. Description A value of 0 indicates that the Professional Edition and Enterprise Edition instances do not charge storage fees, but do not have storage space. Platinum version example: m × 100, where the value range of m is [7,28].
@@ -1301,8 +1304,12 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] support_tracing: Whether to activate the message trace function. The values are as follows:  true: Enable message trace function false: message trace function is not enabled Description The Platinum Edition instance provides the 15-day message trace function free of charge. The trace function can only be enabled and the trace storage duration can only be set to 15 days. For instances of other specifications, you can enable or disable the trace function.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] tracing_storage_time: Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **NOTE:** From version 1.274.0, `vpc_id` is required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values. **NOTE:** From version 1.274.0, `vswitch_ids` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
+               
+               > **NOTE:** From version 1.274.0, `vpc_id` is required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values.
+               
+               > **NOTE:** From version 1.274.0, `vswitch_ids` is required.
         """
         ...
     @overload
@@ -1439,9 +1446,11 @@ class Instance(pulumi.CustomResource):
 
         ### Deleting `amqp.Instance` or removing it from your configuration
 
-        The `amqp.Instance` resource allows you to manage  `payment_type = "PayAsYouGo"`  instance, but Terraform cannot destroy it.
-        Deleting the subscription resource or removing it from your configuration will remove it from your state file and management, but will not destroy the Instance.
-        You can resume managing the subscription instance via the AlibabaCloud Console.
+        This resource supports destroying both post-paid and subscription instances. Post-paid instances (`payment_type = "PayAsYouGo"`, including Serverless instances) are released through the `amqp-open DeleteInstance` API, and subscription (`payment_type = "Subscription"`) instances are unsubscribed through the BSS `RefundInstance` API. Deleting the resource or removing it from your configuration removes it from your state file and releases the instance; Terraform waits until the instance no longer exists before completing.
+
+        > **NOTE:** To keep the instance managed outside of Terraform without releasing it, use `lifecycle { prevent_destroy = true }` or `terraform state rm` instead of removing the resource block; simply removing the block releases the instance.
+
+        > **NOTE:** Unsubscribing a subscription instance is subject to BSS business rules (for example, an existing refunding order blocks a new refund) and may take longer than the default `delete` timeout (5 minutes, of which 3 minutes are a fixed initial delay before polling). If the refund is slow to take effect, raise `timeouts { delete = ... }` accordingly. Destroy is idempotent: re-running destroy after the instance is already released or the refund order already exists succeeds without error.
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
@@ -1593,7 +1602,7 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] auth_model: The authentication mode of the instance. Default value: `ram`. Valid values:
         :param pulumi.Input[_builtins.bool] auto_renew: Renewal method. Automatic renewal: true; Manual renewal: false. When RenewalStatus has a value, the value of RenewalStatus shall prevail.
-        :param pulumi.Input[_builtins.str] create_time: The time when the order was created. Unix timestamp, to millisecond level.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the order was created. Unix timestamp, to millisecond level.
         :param pulumi.Input[_builtins.str] edition: The deployment architecture for Serverless instances. Valid values:
         :param pulumi.Input[_builtins.bool] encrypted_instance: Whether to enable storage encryption when creating the instance. When set to `true`, `kms_key_id` must also be specified. AMQP currently supports storage encryption for the following SKU combinations:
                - `instance_type = "vip"`.
@@ -1602,40 +1611,41 @@ class Instance(pulumi.CustomResource):
                > **NOTE:** SKU eligibility is validated by the AMQP API when the instance is created, and unsupported combinations are rejected by the backend. Storage encryption cannot be enabled or modified after creation. Changing `encrypted_instance` replaces the instance.
         :param pulumi.Input[_builtins.str] instance_name: The instance name.
         :param pulumi.Input[_builtins.str] instance_type: Instance type. Valid values:
-               - professional: professional Edition
-               - enterprise: enterprise Edition
-               - vip: Platinum Edition.
-               - serverless: Serverless Edition.
-               > **NOTE:** Do not set `instance_type` when creating a serverless instance. Set `payment_type = "PayAsYouGo"` and choose `serverless_charge_type = "onDemand"` or `serverless_charge_type = "provisioned"`.
         :param pulumi.Input[_builtins.str] kms_key_id: The ID of the KMS key used for storage encryption. The key must be in the same region as the instance, enabled, symmetric, and usable for encryption and decryption. This argument must be specified together with `encrypted_instance = true` when the instance is created. Changing `kms_key_id` replaces the instance.
         :param pulumi.Input[_builtins.str] listener_mode: The Listener mode. Valid values: `tcp_and_ssl`, `ssl_only`.
         :param pulumi.Input[_builtins.int] max_connections: The maximum number of connections, according to the value given on the purchase page of the cloud message queue RabbitMQ version console.
         :param pulumi.Input[_builtins.str] max_eip_tps: Peak TPS traffic of the public network, which must be a multiple of 128, unit: times per second.
         :param pulumi.Input[_builtins.str] max_tps: Configure the private network TPS traffic peak, please set the value according to the cloud message queue RabbitMQ version of the console purchase page given.
         :param pulumi.Input[_builtins.str] modify_type: This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-               - Upgrade: Upgrade
-               - Downgrade: Downgrading.
+               - `Upgrade`: Upgrade
+               - `Downgrade`: Downgrading.
         :param pulumi.Input[_builtins.str] payment_type: The Payment type. Valid value:
-               - Subscription: Pre-paid.
-               - PayAsYouGo: Post-paid, and for serverless Edition.
+               - `Subscription`: Pre-paid.
+               - `PayAsYouGo`: Post-paid, and for serverless Edition.
         :param pulumi.Input[_builtins.int] period: Prepayment cycle, unit: periodCycle. This parameter is valid when PaymentType is set to Subscription.
-        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year.
+        :param pulumi.Input[_builtins.str] period_cycle: Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         :param pulumi.Input[_builtins.int] provisioned_capacity: The provisioned TPS capacity for reserved + elastic instances.
         :param pulumi.Input[_builtins.str] queue_capacity: Configure the maximum number of queues. The value range is as follows:  Professional version:[50,1000], minimum modification step size is 5  Enterprise Edition:[200,6000], minimum modification step size is 100  Platinum version:[10000,80000], minimum modification step size is 100.
         :param pulumi.Input[_builtins.int] renewal_duration: The number of automatic renewal cycles.
-        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
-        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group. **NOTE:** From version 1.274.0, `security_group_id` is required.
+        :param pulumi.Input[_builtins.str] renewal_duration_unit: Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
+        :param pulumi.Input[_builtins.str] renewal_status: The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
+        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+               
+               > **NOTE:** From version 1.274.0, `security_group_id` is required.
         :param pulumi.Input[_builtins.str] serverless_charge_type: The billing type of the serverless instance. Valid values: `onDemand`, `provisioned`.
         :param pulumi.Input[_builtins.bool] serverless_switch: Whether to enable the Serverless elastic capability on the instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.str] storage_size: Configure the message storage space. Unit: GB. The value is as follows:  Professional Edition and Enterprise Edition: Fixed to 0. Description A value of 0 indicates that the Professional Edition and Enterprise Edition instances do not charge storage fees, but do not have storage space. Platinum version example: m × 100, where the value range of m is [7,28].
         :param pulumi.Input[_builtins.bool] support_eip: Whether to support public network.
         :param pulumi.Input[_builtins.bool] support_tracing: Whether to activate the message trace function. The values are as follows:  true: Enable message trace function false: message trace function is not enabled Description The Platinum Edition instance provides the 15-day message trace function free of charge. The trace function can only be enabled and the trace storage duration can only be set to 15 days. For instances of other specifications, you can enable or disable the trace function.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.int] tracing_storage_time: Configure the storage duration of message traces. Unit: Days. The value is as follows:  3:3 days 7:7 days 15:15 days This parameter is valid when SupportTracing is true.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC. **NOTE:** From version 1.274.0, `vpc_id` is required.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values. **NOTE:** From version 1.274.0, `vswitch_ids` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC.
+               
+               > **NOTE:** From version 1.274.0, `vpc_id` is required.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values.
+               
+               > **NOTE:** From version 1.274.0, `vswitch_ids` is required.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1765,7 +1775,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the order was created. Unix timestamp, to millisecond level.
+        (String) The time when the order was created. Unix timestamp, to millisecond level.
         """
         return pulumi.get(self, "create_time")
 
@@ -1802,11 +1812,6 @@ class Instance(pulumi.CustomResource):
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
         Instance type. Valid values:
-        - professional: professional Edition
-        - enterprise: enterprise Edition
-        - vip: Platinum Edition.
-        - serverless: Serverless Edition.
-        > **NOTE:** Do not set `instance_type` when creating a serverless instance. Set `payment_type = "PayAsYouGo"` and choose `serverless_charge_type = "onDemand"` or `serverless_charge_type = "provisioned"`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1855,8 +1860,8 @@ class Instance(pulumi.CustomResource):
     def modify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-        - Upgrade: Upgrade
-        - Downgrade: Downgrading.
+        - `Upgrade`: Upgrade
+        - `Downgrade`: Downgrading.
         """
         return pulumi.get(self, "modify_type")
 
@@ -1865,8 +1870,8 @@ class Instance(pulumi.CustomResource):
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
         The Payment type. Valid value:
-        - Subscription: Pre-paid.
-        - PayAsYouGo: Post-paid, and for serverless Edition.
+        - `Subscription`: Pre-paid.
+        - `PayAsYouGo`: Post-paid, and for serverless Edition.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1882,7 +1887,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="periodCycle")
     def period_cycle(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Prepaid cycle units. Value: Month, Year.
+        Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "period_cycle")
 
@@ -1914,7 +1919,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="renewalDurationUnit")
     def renewal_duration_unit(self) -> pulumi.Output[_builtins.str]:
         """
-        Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+        Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
         """
         return pulumi.get(self, "renewal_duration_unit")
 
@@ -1922,7 +1927,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+        The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -1930,7 +1935,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the security group. **NOTE:** From version 1.274.0, `security_group_id` is required.
+        The ID of the security group.
+
+        > **NOTE:** From version 1.274.0, `security_group_id` is required.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -1954,7 +1961,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -2002,7 +2009,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the VPC. **NOTE:** From version 1.274.0, `vpc_id` is required.
+        The ID of the VPC.
+
+        > **NOTE:** From version 1.274.0, `vpc_id` is required.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2010,7 +2019,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values. **NOTE:** From version 1.274.0, `vswitch_ids` is required.
+        The IDs of the vSwitches with which the instance is associated. `vswitch_ids` only supports setting two values.
+
+        > **NOTE:** From version 1.274.0, `vswitch_ids` is required.
         """
         return pulumi.get(self, "vswitch_ids")
 

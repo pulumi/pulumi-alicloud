@@ -17,42 +17,42 @@ public final class GetIntegrationExportersIntegrationExporter {
      */
     private String clusterId;
     /**
-     * @return Integration Exporter Type.
+     * @return (String) Integration Exporter Type.
      * 
      */
     private String exporterType;
     /**
-     * @return The ID of the Integration Exporter. It formats as `&lt;cluster_id&gt;:&lt;integration_type&gt;:&lt;instance_id&gt;`.
+     * @return (String) The ID of the Integration Exporter. It formats as `&lt;cluster_id&gt;:&lt;integration_type&gt;:&lt;instance_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Integration Exporter instance.
+     * @return (Int) The ID of the Integration Exporter instance.
      * 
      */
     private Integer instanceId;
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The type of prometheus integration.
+     * @return The type of prometheus integration. Supported values:
      * 
      */
     private String integrationType;
     /**
-     * @return Exporter configuration parameter json string.
+     * @return (String) Exporter configuration parameter json string.
      * 
      */
     private String param;
     /**
-     * @return Monitor the target address.
+     * @return (String) Monitor the target address.
      * 
      */
     private String target;
     /**
-     * @return The version information.
+     * @return (String) The version information.
      * 
      */
     private String version;
@@ -66,56 +66,56 @@ public final class GetIntegrationExportersIntegrationExporter {
         return this.clusterId;
     }
     /**
-     * @return Integration Exporter Type.
+     * @return (String) Integration Exporter Type.
      * 
      */
     public String exporterType() {
         return this.exporterType;
     }
     /**
-     * @return The ID of the Integration Exporter. It formats as `&lt;cluster_id&gt;:&lt;integration_type&gt;:&lt;instance_id&gt;`.
+     * @return (String) The ID of the Integration Exporter. It formats as `&lt;cluster_id&gt;:&lt;integration_type&gt;:&lt;instance_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Integration Exporter instance.
+     * @return (Int) The ID of the Integration Exporter instance.
      * 
      */
     public Integer instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The type of prometheus integration.
+     * @return The type of prometheus integration. Supported values:
      * 
      */
     public String integrationType() {
         return this.integrationType;
     }
     /**
-     * @return Exporter configuration parameter json string.
+     * @return (String) Exporter configuration parameter json string.
      * 
      */
     public String param() {
         return this.param;
     }
     /**
-     * @return Monitor the target address.
+     * @return (String) Monitor the target address.
      * 
      */
     public String target() {
         return this.target;
     }
     /**
-     * @return The version information.
+     * @return (String) The version information.
      * 
      */
     public String version() {

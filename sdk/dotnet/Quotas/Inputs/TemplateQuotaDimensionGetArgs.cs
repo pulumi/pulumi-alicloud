@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Quotas.Inputs
     public sealed class TemplateQuotaDimensionGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Key of quota_dimensions.
+        /// The Key of `QuotaDimensions`.
         /// </summary>
         [Input("key")]
         public Input<string>? Key { get; set; }
 
         /// <summary>
-        /// The Value of quota_dimensions.
+        /// The Value of `QuotaDimensions`.
         /// </summary>
         [Input("value")]
         public Input<string>? Value { get; set; }

@@ -78,7 +78,7 @@ export interface GetIpv6CidrBlocksArgs {
  */
 export interface GetIpv6CidrBlocksResult {
     /**
-     * A list of Ipv6 Cidr Block Entries. Each element contains the following attributes:
+     * A list of Ipv6 Cidr Block Entries.
      */
     readonly blocks: outputs.vpc.GetIpv6CidrBlocksBlock[];
     /**
@@ -86,7 +86,7 @@ export interface GetIpv6CidrBlocksResult {
      */
     readonly id: string;
     /**
-     * A list of Ipv6 Cidr Block IDs.
+     * (List) A list of Ipv6 Cidr Block IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;

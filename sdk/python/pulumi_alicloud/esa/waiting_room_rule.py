@@ -123,7 +123,7 @@ class _WaitingRoomRuleState:
                - on: open.
                - off: close.
         :param pulumi.Input[_builtins.str] waiting_room_id: Waiting room ID, used to identify a specific waiting room. It can be obtained by calling the [listwaitingroom](https://help.aliyun.com/document_detail/2850279.html) interface.
-        :param pulumi.Input[_builtins.int] waiting_room_rule_id: The rule ID, which can be used to query a specific rule.
+        :param pulumi.Input[_builtins.int] waiting_room_rule_id: (Int) The rule ID, which can be used to query a specific rule.
         """
         if rule is not None:
             pulumi.set(__self__, "rule", rule)
@@ -204,7 +204,7 @@ class _WaitingRoomRuleState:
     @pulumi.getter(name="waitingRoomRuleId")
     def waiting_room_rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The rule ID, which can be used to query a specific rule.
+        (Int) The rule ID, which can be used to query a specific rule.
         """
         return pulumi.get(self, "waiting_room_rule_id")
 
@@ -440,7 +440,7 @@ class WaitingRoomRule(pulumi.CustomResource):
                - on: open.
                - off: close.
         :param pulumi.Input[_builtins.str] waiting_room_id: Waiting room ID, used to identify a specific waiting room. It can be obtained by calling the [listwaitingroom](https://help.aliyun.com/document_detail/2850279.html) interface.
-        :param pulumi.Input[_builtins.int] waiting_room_rule_id: The rule ID, which can be used to query a specific rule.
+        :param pulumi.Input[_builtins.int] waiting_room_rule_id: (Int) The rule ID, which can be used to query a specific rule.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -518,7 +518,7 @@ class WaitingRoomRule(pulumi.CustomResource):
     @pulumi.getter(name="waitingRoomRuleId")
     def waiting_room_rule_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The rule ID, which can be used to query a specific rule.
+        (Int) The rule ID, which can be used to query a specific rule.
         """
         return pulumi.get(self, "waiting_room_rule_id")
 

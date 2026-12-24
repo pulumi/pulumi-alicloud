@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a list of alarm contact owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available in v1.99.0+.
+ * > **NOTE:** Available since v1.99.0+.
  *
  * ## Example Usage
  *
@@ -76,7 +76,7 @@ export interface GetAlarmContactsResult {
     readonly chanelType?: string;
     readonly chanelValue?: string;
     /**
-     * A list of alarm contacts. Each element contains the following attributes:
+     * A list of alarm contacts.
      */
     readonly contacts: outputs.cms.GetAlarmContactsContact[];
     /**
@@ -84,12 +84,12 @@ export interface GetAlarmContactsResult {
      */
     readonly id: string;
     /**
-     * A list of alarm contact IDs.
+     * (List) A list of alarm contact IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of alarm contact names.
+     * (List) A list of alarm contact names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -97,7 +97,7 @@ export interface GetAlarmContactsResult {
 /**
  * Provides a list of alarm contact owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available in v1.99.0+.
+ * > **NOTE:** Available since v1.99.0+.
  *
  * ## Example Usage
  *

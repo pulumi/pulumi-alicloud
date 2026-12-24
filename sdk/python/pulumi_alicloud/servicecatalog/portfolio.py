@@ -82,9 +82,9 @@ class _PortfolioState:
         """
         Input properties used for looking up and filtering Portfolio resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the portfolio
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the portfolio
         :param pulumi.Input[_builtins.str] description: The description of the portfolio
-        :param pulumi.Input[_builtins.str] portfolio_arn: The ARN of the portfolio
+        :param pulumi.Input[_builtins.str] portfolio_arn: (String) The ARN of the portfolio
         :param pulumi.Input[_builtins.str] portfolio_name: The name of the portfolio
         :param pulumi.Input[_builtins.str] provider_name: The provider name of the portfolio
         """
@@ -103,7 +103,7 @@ class _PortfolioState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the portfolio
+        (String) The creation time of the portfolio
         """
         return pulumi.get(self, "create_time")
 
@@ -127,7 +127,7 @@ class _PortfolioState:
     @pulumi.getter(name="portfolioArn")
     def portfolio_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the portfolio
+        (String) The ARN of the portfolio
         """
         return pulumi.get(self, "portfolio_arn")
 
@@ -310,9 +310,9 @@ class Portfolio(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the portfolio
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the portfolio
         :param pulumi.Input[_builtins.str] description: The description of the portfolio
-        :param pulumi.Input[_builtins.str] portfolio_arn: The ARN of the portfolio
+        :param pulumi.Input[_builtins.str] portfolio_arn: (String) The ARN of the portfolio
         :param pulumi.Input[_builtins.str] portfolio_name: The name of the portfolio
         :param pulumi.Input[_builtins.str] provider_name: The provider name of the portfolio
         """
@@ -347,7 +347,7 @@ class Portfolio(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the portfolio
+        (String) The creation time of the portfolio
         """
         return pulumi.get(self, "create_time")
 
@@ -363,7 +363,7 @@ class Portfolio(pulumi.CustomResource):
     @pulumi.getter(name="portfolioArn")
     def portfolio_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the portfolio
+        (String) The ARN of the portfolio
         """
         return pulumi.get(self, "portfolio_arn")
 

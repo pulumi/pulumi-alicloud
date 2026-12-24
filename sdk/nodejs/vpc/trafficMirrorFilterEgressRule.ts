@@ -80,7 +80,7 @@ export class TrafficMirrorFilterEgressRule extends pulumi.CustomResource {
     }
 
     /**
-     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `ruleAction` must be specified.
      */
     declare public readonly action: pulumi.Output<string>;
     /**
@@ -88,12 +88,14 @@ export class TrafficMirrorFilterEgressRule extends pulumi.CustomResource {
      */
     declare public readonly destinationCidrBlock: pulumi.Output<string>;
     /**
-     * The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     *
+     * > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      */
     declare public readonly destinationPortRange: pulumi.Output<string>;
     /**
      * Whether to PreCheck this request only. Value:
-     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
@@ -106,7 +108,7 @@ export class TrafficMirrorFilterEgressRule extends pulumi.CustomResource {
      */
     declare public readonly protocol: pulumi.Output<string>;
     /**
-     * . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+     * . Field `ruleAction` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
      *
      * @deprecated Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.
      */
@@ -116,15 +118,17 @@ export class TrafficMirrorFilterEgressRule extends pulumi.CustomResource {
      */
     declare public readonly sourceCidrBlock: pulumi.Output<string>;
     /**
-     * The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     *
+     * > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      */
     declare public readonly sourcePortRange: pulumi.Output<string>;
     /**
-     * The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+     * (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The ID of the outbound rule.
+     * (String) The ID of the outbound rule.
      */
     declare public /*out*/ readonly trafficMirrorFilterEgressRuleId: pulumi.Output<string>;
     /**
@@ -199,7 +203,7 @@ export class TrafficMirrorFilterEgressRule extends pulumi.CustomResource {
  */
 export interface TrafficMirrorFilterEgressRuleState {
     /**
-     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `ruleAction` must be specified.
      */
     action?: pulumi.Input<string | undefined>;
     /**
@@ -207,12 +211,14 @@ export interface TrafficMirrorFilterEgressRuleState {
      */
     destinationCidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     *
+     * > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      */
     destinationPortRange?: pulumi.Input<string | undefined>;
     /**
      * Whether to PreCheck this request only. Value:
-     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
      */
     dryRun?: pulumi.Input<boolean | undefined>;
@@ -225,7 +231,7 @@ export interface TrafficMirrorFilterEgressRuleState {
      */
     protocol?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+     * . Field `ruleAction` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
      *
      * @deprecated Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.
      */
@@ -235,15 +241,17 @@ export interface TrafficMirrorFilterEgressRuleState {
      */
     sourceCidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     *
+     * > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      */
     sourcePortRange?: pulumi.Input<string | undefined>;
     /**
-     * The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
+     * (String) The state of the inbound rule. `Creating`, `Created`, `Modifying` and `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the outbound rule.
+     * (String) The ID of the outbound rule.
      */
     trafficMirrorFilterEgressRuleId?: pulumi.Input<string | undefined>;
     /**
@@ -259,7 +267,7 @@ export interface TrafficMirrorFilterEgressRuleState {
  */
 export interface TrafficMirrorFilterEgressRuleArgs {
     /**
-     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+     * The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic. Exactly one of `action`, `ruleAction` must be specified.
      */
     action?: pulumi.Input<string | undefined>;
     /**
@@ -267,12 +275,14 @@ export interface TrafficMirrorFilterEgressRuleArgs {
      */
     destinationCidrBlock: pulumi.Input<string>;
     /**
-     * The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The destination CIDR block of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     *
+     * > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      */
     destinationPortRange?: pulumi.Input<string | undefined>;
     /**
      * Whether to PreCheck this request only. Value:
-     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+     * - **true**: sends a check request and does not create inbound or outbound rules. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates an inbound or outbound direction rule after checking.
      */
     dryRun?: pulumi.Input<boolean | undefined>;
@@ -285,7 +295,7 @@ export interface TrafficMirrorFilterEgressRuleArgs {
      */
     protocol: pulumi.Input<string>;
     /**
-     * . Field 'rule_action' has been deprecated from provider version 1.211.0. New field 'action' instead.
+     * . Field `ruleAction` has been deprecated from provider version 1.211.0. New field `action` instead. Valid values: `accept`, `drop`.
      *
      * @deprecated Field 'rule_action' has been deprecated since provider version 1.211.0. New field 'action' instead.
      */
@@ -295,7 +305,9 @@ export interface TrafficMirrorFilterEgressRuleArgs {
      */
     sourceCidrBlock: pulumi.Input<string>;
     /**
-     * The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`. **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
+     * The source port range of the outbound traffic. Valid values: `1` to `65535`. Separate the first port and last port with a forward slash (/), for example, `1/200` or `80/80`. A value of `-1/-1` indicates that all ports are available. Therefore, do not set the value to `-1/-1`.
+     *
+     * > **NOTE:** When `protocol` is `ICMP`, this parameter is invalid.
      */
     sourcePortRange?: pulumi.Input<string | undefined>;
     /**

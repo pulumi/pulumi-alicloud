@@ -31,7 +31,7 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cen.GetTransitRouterService(ctx, &cen.GetTransitRouterServiceArgs{
+//			_, err := cen.LookupTransitRouterService(ctx, &cen.LookupTransitRouterServiceArgs{
 //				Enable: pulumi.StringRef("On"),
 //			}, nil)
 //			if err != nil {
@@ -42,9 +42,9 @@ import (
 //	}
 //
 // ```
-func GetTransitRouterService(ctx *pulumi.Context, args *GetTransitRouterServiceArgs, opts ...pulumi.InvokeOption) (*GetTransitRouterServiceResult, error) {
+func LookupTransitRouterService(ctx *pulumi.Context, args *LookupTransitRouterServiceArgs, opts ...pulumi.InvokeOption) (*LookupTransitRouterServiceResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
-	var rv GetTransitRouterServiceResult
+	var rv LookupTransitRouterServiceResult
 	err := ctx.Invoke("alicloud:cen/getTransitRouterService:getTransitRouterService", args, &rv, opts...)
 	if err != nil {
 		return nil, err
@@ -53,7 +53,7 @@ func GetTransitRouterService(ctx *pulumi.Context, args *GetTransitRouterServiceA
 }
 
 // A collection of arguments for invoking getTransitRouterService.
-type GetTransitRouterServiceArgs struct {
+type LookupTransitRouterServiceArgs struct {
 	// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
 	//
 	// > **NOTE:** Setting `enable = "On"` to open the CEN Transit Router Service that means you have read and agreed the [CEN Terms of Service](https://help.aliyun.com/document_detail/66667.html). The service can not closed once it is opened.
@@ -61,60 +61,60 @@ type GetTransitRouterServiceArgs struct {
 }
 
 // A collection of values returned by getTransitRouterService.
-type GetTransitRouterServiceResult struct {
+type LookupTransitRouterServiceResult struct {
 	Enable *string `pulumi:"enable"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// The current service enable status.
+	// (String) The current service enable status.
 	Status string `pulumi:"status"`
 }
 
-func GetTransitRouterServiceOutput(ctx *pulumi.Context, args GetTransitRouterServiceOutputArgs, opts ...pulumi.InvokeOption) GetTransitRouterServiceResultOutput {
+func LookupTransitRouterServiceOutput(ctx *pulumi.Context, args LookupTransitRouterServiceOutputArgs, opts ...pulumi.InvokeOption) LookupTransitRouterServiceResultOutput {
 	options := pulumi.InvokeOutputOptions{InvokeOptions: internal.PkgInvokeDefaultOpts(opts)}
-	return ctx.InvokeOutput("alicloud:cen/getTransitRouterService:getTransitRouterService", args, GetTransitRouterServiceResultOutput{}, options).(GetTransitRouterServiceResultOutput)
+	return ctx.InvokeOutput("alicloud:cen/getTransitRouterService:getTransitRouterService", args, LookupTransitRouterServiceResultOutput{}, options).(LookupTransitRouterServiceResultOutput)
 }
 
 // A collection of arguments for invoking getTransitRouterService.
-type GetTransitRouterServiceOutputArgs struct {
+type LookupTransitRouterServiceOutputArgs struct {
 	// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
 	//
 	// > **NOTE:** Setting `enable = "On"` to open the CEN Transit Router Service that means you have read and agreed the [CEN Terms of Service](https://help.aliyun.com/document_detail/66667.html). The service can not closed once it is opened.
 	Enable pulumi.StringPtrInput `pulumi:"enable"`
 }
 
-func (GetTransitRouterServiceOutputArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetTransitRouterServiceArgs)(nil)).Elem()
+func (LookupTransitRouterServiceOutputArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupTransitRouterServiceArgs)(nil)).Elem()
 }
 
 // A collection of values returned by getTransitRouterService.
-type GetTransitRouterServiceResultOutput struct{ *pulumi.OutputState }
+type LookupTransitRouterServiceResultOutput struct{ *pulumi.OutputState }
 
-func (GetTransitRouterServiceResultOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetTransitRouterServiceResult)(nil)).Elem()
+func (LookupTransitRouterServiceResultOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*LookupTransitRouterServiceResult)(nil)).Elem()
 }
 
-func (o GetTransitRouterServiceResultOutput) ToGetTransitRouterServiceResultOutput() GetTransitRouterServiceResultOutput {
+func (o LookupTransitRouterServiceResultOutput) ToLookupTransitRouterServiceResultOutput() LookupTransitRouterServiceResultOutput {
 	return o
 }
 
-func (o GetTransitRouterServiceResultOutput) ToGetTransitRouterServiceResultOutputWithContext(ctx context.Context) GetTransitRouterServiceResultOutput {
+func (o LookupTransitRouterServiceResultOutput) ToLookupTransitRouterServiceResultOutputWithContext(ctx context.Context) LookupTransitRouterServiceResultOutput {
 	return o
 }
 
-func (o GetTransitRouterServiceResultOutput) Enable() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v GetTransitRouterServiceResult) *string { return v.Enable }).(pulumi.StringPtrOutput)
+func (o LookupTransitRouterServiceResultOutput) Enable() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v LookupTransitRouterServiceResult) *string { return v.Enable }).(pulumi.StringPtrOutput)
 }
 
 // The provider-assigned unique ID for this managed resource.
-func (o GetTransitRouterServiceResultOutput) Id() pulumi.StringOutput {
-	return o.ApplyT(func(v GetTransitRouterServiceResult) string { return v.Id }).(pulumi.StringOutput)
+func (o LookupTransitRouterServiceResultOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupTransitRouterServiceResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The current service enable status.
-func (o GetTransitRouterServiceResultOutput) Status() pulumi.StringOutput {
-	return o.ApplyT(func(v GetTransitRouterServiceResult) string { return v.Status }).(pulumi.StringOutput)
+// (String) The current service enable status.
+func (o LookupTransitRouterServiceResultOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v LookupTransitRouterServiceResult) string { return v.Status }).(pulumi.StringOutput)
 }
 
 func init() {
-	pulumi.RegisterOutputType(GetTransitRouterServiceResultOutput{})
+	pulumi.RegisterOutputType(LookupTransitRouterServiceResultOutput{})
 }

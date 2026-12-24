@@ -15,7 +15,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     {
         /// <summary>
         /// The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-        /// Valid values: 1 to 1800 seconds.
+        /// Valid values: `1` to `1800` seconds.
         /// </summary>
         public readonly int? Interval;
         /// <summary>
@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         public readonly int? Threshold;
         /// <summary>
         /// The period of time during which you want the specified action to be valid. Unit: seconds.
-        /// Valid values: 60 to 86400.
+        /// Valid values: `60` to `86400`.
         /// </summary>
         public readonly int? Ttl;
 

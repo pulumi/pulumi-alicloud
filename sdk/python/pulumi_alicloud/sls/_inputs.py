@@ -53,12 +53,20 @@ __all__ = [
     'CollectionPolicyPolicyConfigArgsDict',
     'CollectionPolicyResourceDirectoryArgs',
     'CollectionPolicyResourceDirectoryArgsDict',
+    'DashboardChartArgs',
+    'DashboardChartArgsDict',
+    'DashboardTimeoutsArgs',
+    'DashboardTimeoutsArgsDict',
     'EtlConfigurationArgs',
     'EtlConfigurationArgsDict',
     'EtlConfigurationSinkArgs',
     'EtlConfigurationSinkArgsDict',
     'IndexLineArgs',
     'IndexLineArgsDict',
+    'IngestProcessorConfigurationArgs',
+    'IngestProcessorConfigurationArgsDict',
+    'IngestProcessorTimeoutsArgs',
+    'IngestProcessorTimeoutsArgsDict',
     'LogtailConfigOutputDetailArgs',
     'LogtailConfigOutputDetailArgsDict',
     'MachineGroupGroupAttributeArgs',
@@ -75,6 +83,10 @@ __all__ = [
     'ScheduledSqlScheduleArgsDict',
     'ScheduledSqlScheduledSqlConfigurationArgs',
     'ScheduledSqlScheduledSqlConfigurationArgsDict',
+    'ServiceTimeoutsArgs',
+    'ServiceTimeoutsArgsDict',
+    'StoreViewStoreArgs',
+    'StoreViewStoreArgsDict',
 ]
 
 class AlertConfigurationArgsDict(TypedDict):
@@ -84,7 +96,7 @@ class AlertConfigurationArgsDict(TypedDict):
     """
     auto_annotation: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+    Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
     """
     condition_configuration: NotRequired[pulumi.Input[Optional['AlertConfigurationConditionConfigurationArgsDict']]]
     """
@@ -194,7 +206,7 @@ class AlertConfigurationArgs:
                  version: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[Sequence[pulumi.Input['AlertConfigurationAnnotationArgs']]] annotations: Template Annotations.
-        :param pulumi.Input[_builtins.bool] auto_annotation: Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+        :param pulumi.Input[_builtins.bool] auto_annotation: Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
         :param pulumi.Input['AlertConfigurationConditionConfigurationArgs'] condition_configuration: Alarm trigger condition. See `condition_configuration` below.
         :param pulumi.Input[_builtins.str] dashboard: The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
         :param pulumi.Input['AlertConfigurationGroupConfigurationArgs'] group_configuration: Group evaluation configuration. See `group_configuration` below.
@@ -277,7 +289,7 @@ class AlertConfigurationArgs:
     @pulumi.getter(name="autoAnnotation")
     def auto_annotation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+        Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
         """
         return pulumi.get(self, "auto_annotation")
 
@@ -582,7 +594,7 @@ class AlertConfigurationConditionConfigurationArgsDict(TypedDict):
     """
     count_condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+    The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
     """
 
 @pulumi.input_type
@@ -592,7 +604,7 @@ class AlertConfigurationConditionConfigurationArgs:
                  count_condition: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] condition: Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
-        :param pulumi.Input[_builtins.str] count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        :param pulumi.Input[_builtins.str] count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         if condition is not None:
             pulumi.set(__self__, "condition", condition)
@@ -615,7 +627,7 @@ class AlertConfigurationConditionConfigurationArgs:
     @pulumi.getter(name="countCondition")
     def count_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         return pulumi.get(self, "count_condition")
 
@@ -1151,7 +1163,7 @@ class AlertConfigurationSeverityConfigurationEvalConditionArgsDict(TypedDict):
     """
     count_condition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+    The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
     """
 
 @pulumi.input_type
@@ -1161,7 +1173,7 @@ class AlertConfigurationSeverityConfigurationEvalConditionArgs:
                  count_condition: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] condition: Data matching expression. When the data content does not need to be determined, set it to an empty string. In other cases, it needs to be set as an expression, for example, errCnt> 10.
-        :param pulumi.Input[_builtins.str] count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        :param pulumi.Input[_builtins.str] count_condition: The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         if condition is not None:
             pulumi.set(__self__, "condition", condition)
@@ -1184,7 +1196,7 @@ class AlertConfigurationSeverityConfigurationEvalConditionArgs:
     @pulumi.getter(name="countCondition")
     def count_condition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+        The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
         """
         return pulumi.get(self, "count_condition")
 
@@ -1485,7 +1497,7 @@ class AlertConfigurationTemplateConfigurationArgs:
 class AlertScheduleArgsDict(TypedDict):
     cron_expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+    Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
     """
     delay: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -1518,7 +1530,7 @@ class AlertScheduleArgs:
                  time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] cron_expression: Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+        :param pulumi.Input[_builtins.str] cron_expression: Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
         :param pulumi.Input[_builtins.int] delay: Timed task execution delay (unit: s).
         :param pulumi.Input[_builtins.str] interval: Fixed interval for scheduling.
         :param pulumi.Input[_builtins.bool] run_immdiately: Dispatch immediately.
@@ -1542,7 +1554,7 @@ class AlertScheduleArgs:
     @pulumi.getter(name="cronExpression")
     def cron_expression(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+        Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
         """
         return pulumi.get(self, "cron_expression")
 
@@ -1703,7 +1715,7 @@ class CollectionPolicyCentralizeConfigArgs:
 class CollectionPolicyDataConfigArgsDict(TypedDict):
     data_project: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+    (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
     """
     data_region: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1716,7 +1728,7 @@ class CollectionPolicyDataConfigArgs:
                  data_project: pulumi.Input[Optional[_builtins.str]] = None,
                  data_region: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] data_project: This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+        :param pulumi.Input[_builtins.str] data_project: (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
         :param pulumi.Input[_builtins.str] data_region: This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration.
         """
         if data_project is not None:
@@ -1728,7 +1740,7 @@ class CollectionPolicyDataConfigArgs:
     @pulumi.getter(name="dataProject")
     def data_project(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+        (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
         """
         return pulumi.get(self, "data_project")
 
@@ -1752,7 +1764,7 @@ class CollectionPolicyDataConfigArgs:
 class CollectionPolicyPolicyConfigArgsDict(TypedDict):
     resource_mode: pulumi.Input[_builtins.str]
     """
-    Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+    Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
     """
     instance_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
@@ -1764,7 +1776,7 @@ class CollectionPolicyPolicyConfigArgsDict(TypedDict):
     """
     resource_tags: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
-    Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\\
+    Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
     If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
     Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
     """
@@ -1777,10 +1789,10 @@ class CollectionPolicyPolicyConfigArgs:
                  regions: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
                  resource_tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
-        :param pulumi.Input[_builtins.str] resource_mode: Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+        :param pulumi.Input[_builtins.str] resource_mode: Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The set of instance IDs. This parameter is valid only when resourceMode is set to instanceMode. Only instances whose IDs are included in this set are collected.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] regions: The set of regions to which instances belong. This parameter is valid only when resourceMode is set to attributeMode and supports wildcards. If the region set filter is an empty array, no region-based filtering is applied, and all instances satisfy the region condition. Otherwise, only instances whose region attribute is included in this region set are collected. The region set and resource tags work together. An instance is collected only if it satisfies both conditions.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] resource_tags: Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\\
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] resource_tags: Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
                If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
                Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
         """
@@ -1796,7 +1808,7 @@ class CollectionPolicyPolicyConfigArgs:
     @pulumi.getter(name="resourceMode")
     def resource_mode(self) -> pulumi.Input[_builtins.str]:
         """
-        Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+        Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
         """
         return pulumi.get(self, "resource_mode")
 
@@ -1832,7 +1844,7 @@ class CollectionPolicyPolicyConfigArgs:
     @pulumi.getter(name="resourceTags")
     def resource_tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\\
+        Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
         If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
         Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
         """
@@ -1892,6 +1904,179 @@ class CollectionPolicyResourceDirectoryArgs:
         pulumi.set(self, "members", value)
 
 
+class DashboardChartArgsDict(TypedDict):
+    action: pulumi.Input[_builtins.str]
+    """
+    The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+    """
+    display: pulumi.Input[_builtins.str]
+    """
+    The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+    """
+    search: pulumi.Input[_builtins.str]
+    """
+    The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+    """
+    title: pulumi.Input[_builtins.str]
+    """
+    The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    The chart type, for example `linepro` or `map`.
+    """
+
+@pulumi.input_type
+class DashboardChartArgs:
+    def __init__(__self__, *,
+                 action: pulumi.Input[_builtins.str],
+                 display: pulumi.Input[_builtins.str],
+                 search: pulumi.Input[_builtins.str],
+                 title: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] action: The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        :param pulumi.Input[_builtins.str] display: The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        :param pulumi.Input[_builtins.str] search: The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+        :param pulumi.Input[_builtins.str] title: The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+        :param pulumi.Input[_builtins.str] type: The chart type, for example `linepro` or `map`.
+        """
+        pulumi.set(__self__, "action", action)
+        pulumi.set(__self__, "display", display)
+        pulumi.set(__self__, "search", search)
+        pulumi.set(__self__, "title", title)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def action(self) -> pulumi.Input[_builtins.str]:
+        """
+        The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        """
+        return pulumi.get(self, "action")
+
+    @action.setter
+    def action(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "action", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def display(self) -> pulumi.Input[_builtins.str]:
+        """
+        The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+        """
+        return pulumi.get(self, "display")
+
+    @display.setter
+    def display(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "display", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def search(self) -> pulumi.Input[_builtins.str]:
+        """
+        The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+        """
+        return pulumi.get(self, "search")
+
+    @search.setter
+    def search(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "search", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def title(self) -> pulumi.Input[_builtins.str]:
+        """
+        The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+        """
+        return pulumi.get(self, "title")
+
+    @title.setter
+    def title(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "title", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        The chart type, for example `linepro` or `map`.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class DashboardTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class DashboardTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
 class EtlConfigurationArgsDict(TypedDict):
     from_time: pulumi.Input[_builtins.int]
     """
@@ -1899,7 +2084,7 @@ class EtlConfigurationArgsDict(TypedDict):
     """
     lang: pulumi.Input[_builtins.str]
     """
-    The syntax type used for data transformation.
+    The syntax type used for data transformation. Valid values: `SPL`.
     """
     logstore: pulumi.Input[_builtins.str]
     """
@@ -1939,7 +2124,7 @@ class EtlConfigurationArgs:
                  parameters: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
         :param pulumi.Input[_builtins.int] from_time: The start timestamp of the processing time (accurate to the second). Enter 0 to start consuming from the first log received in the source Logstore.
-        :param pulumi.Input[_builtins.str] lang: The syntax type used for data transformation.
+        :param pulumi.Input[_builtins.str] lang: The syntax type used for data transformation. Valid values: `SPL`.
         :param pulumi.Input[_builtins.str] logstore: The name of the destination Logstore.
         :param pulumi.Input[_builtins.str] role_arn: The ARN of the role authorized to write to the destination Logstore.
         :param pulumi.Input[_builtins.str] script: Processing script.
@@ -1973,7 +2158,7 @@ class EtlConfigurationArgs:
     @pulumi.getter
     def lang(self) -> pulumi.Input[_builtins.str]:
         """
-        The syntax type used for data transformation.
+        The syntax type used for data transformation. Valid values: `SPL`.
         """
         return pulumi.get(self, "lang")
 
@@ -2281,6 +2466,123 @@ class IndexLineArgs:
     @include_keys.setter
     def include_keys(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
         pulumi.set(self, "include_keys", value)
+
+
+class IngestProcessorConfigurationArgsDict(TypedDict):
+    spl: pulumi.Input[_builtins.str]
+    """
+    The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+    """
+    parse_fail: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+    """
+
+@pulumi.input_type
+class IngestProcessorConfigurationArgs:
+    def __init__(__self__, *,
+                 spl: pulumi.Input[_builtins.str],
+                 parse_fail: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] spl: The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+        :param pulumi.Input[_builtins.str] parse_fail: The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+        """
+        pulumi.set(__self__, "spl", spl)
+        if parse_fail is not None:
+            pulumi.set(__self__, "parse_fail", parse_fail)
+
+    @_builtins.property
+    @pulumi.getter
+    def spl(self) -> pulumi.Input[_builtins.str]:
+        """
+        The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+        """
+        return pulumi.get(self, "spl")
+
+    @spl.setter
+    def spl(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "spl", value)
+
+    @_builtins.property
+    @pulumi.getter(name="parseFail")
+    def parse_fail(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+        """
+        return pulumi.get(self, "parse_fail")
+
+    @parse_fail.setter
+    def parse_fail(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "parse_fail", value)
+
+
+class IngestProcessorTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class IngestProcessorTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
 
 
 class LogtailConfigOutputDetailArgsDict(TypedDict):
@@ -2649,11 +2951,11 @@ class OssExportSinkConfigurationSinkArgsDict(TypedDict):
     """
     buffer_interval: pulumi.Input[_builtins.str]
     """
-    The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+    The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
     """
     buffer_size: pulumi.Input[_builtins.str]
     """
-    The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+    The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
     """
     compression_type: pulumi.Input[_builtins.str]
     """
@@ -2681,7 +2983,7 @@ class OssExportSinkConfigurationSinkArgsDict(TypedDict):
 
     The invalid field content parameter is null to specify the delivery content when the field name does not exist.
 
-    The escape character parameter "quote". Optional values are "" "," '", or" ".
+    The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
 
     Example:{"null": "-", "header": false, "lineFeed": "\\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
 
@@ -2695,11 +2997,11 @@ class OssExportSinkConfigurationSinkArgsDict(TypedDict):
     """
     content_type: pulumi.Input[_builtins.str]
     """
-    The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+    The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
     """
     endpoint: pulumi.Input[_builtins.str]
     """
-    The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+    The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
     """
     role_arn: pulumi.Input[_builtins.str]
     """
@@ -2719,7 +3021,7 @@ class OssExportSinkConfigurationSinkArgsDict(TypedDict):
     """
     path_format_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The partition format type. only support time
+    The partition format type. only support time. Valid values: `time`.
     """
     prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2749,8 +3051,8 @@ class OssExportSinkConfigurationSinkArgs:
                  suffix: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] bucket: The OSS bucket.
-        :param pulumi.Input[_builtins.str] buffer_interval: The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
-        :param pulumi.Input[_builtins.str] buffer_size: The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+        :param pulumi.Input[_builtins.str] buffer_interval: The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
+        :param pulumi.Input[_builtins.str] buffer_size: The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
         :param pulumi.Input[_builtins.str] compression_type: Supports four compression types, such as snappy, gzip, zstd, and none.
         :param pulumi.Input[_builtins.str] content_detail: The OSS file content details. Note: the value of this parameter should be updated based on the value of the contentType parameter.
                
@@ -2772,7 +3074,7 @@ class OssExportSinkConfigurationSinkArgs:
                
                The invalid field content parameter is null to specify the delivery content when the field name does not exist.
                
-               The escape character parameter "quote". Optional values are "" "," '", or" ".
+               The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
                
                Example:{"null": "-", "header": false, "lineFeed": "\\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
                
@@ -2783,13 +3085,13 @@ class OssExportSinkConfigurationSinkArgs:
                When the contentType value is set to orc, the parameters of the contentDetail value are as follows:
                
                The columns parameter is the key of the log in the source Logstore and must carry the data type of the key, for example:{"columns": [{"name": "a", "type": "string"}, {"name": "B", "type": "string"}, {"name": "c", "type": "string": "string"}]}
-        :param pulumi.Input[_builtins.str] content_type: The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
-        :param pulumi.Input[_builtins.str] endpoint: The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+        :param pulumi.Input[_builtins.str] content_type: The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
+        :param pulumi.Input[_builtins.str] endpoint: The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
         :param pulumi.Input[_builtins.str] role_arn: The ARN of the RAM role that is used to write data to OSS. Example value: acs:ram::xxxxxxx
         :param pulumi.Input[_builtins.str] time_zone: The time zone. Example value: +0800
         :param pulumi.Input[_builtins.int] delay_seconds: The latency of data shipping. The value of this parameter cannot exceed the data retention period of the source Logstore.
         :param pulumi.Input[_builtins.str] path_format: The directory is dynamically generated according to the time. The default value is% Y/%m/%d/%H/%M. The corresponding generated directory is, for example, 2017/01/23/12/00. Note that the partition format cannot start and end. Example values:%Y/%m/%d
-        :param pulumi.Input[_builtins.str] path_format_type: The partition format type. only support time
+        :param pulumi.Input[_builtins.str] path_format_type: The partition format type. only support time. Valid values: `time`.
         :param pulumi.Input[_builtins.str] prefix: The prefix of the OSS object.
         :param pulumi.Input[_builtins.str] suffix: The suffix of the OSS object.
         """
@@ -2829,7 +3131,7 @@ class OssExportSinkConfigurationSinkArgs:
     @pulumi.getter(name="bufferInterval")
     def buffer_interval(self) -> pulumi.Input[_builtins.str]:
         """
-        The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+        The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
         """
         return pulumi.get(self, "buffer_interval")
 
@@ -2841,7 +3143,7 @@ class OssExportSinkConfigurationSinkArgs:
     @pulumi.getter(name="bufferSize")
     def buffer_size(self) -> pulumi.Input[_builtins.str]:
         """
-        The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+        The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
         """
         return pulumi.get(self, "buffer_size")
 
@@ -2885,7 +3187,7 @@ class OssExportSinkConfigurationSinkArgs:
 
         The invalid field content parameter is null to specify the delivery content when the field name does not exist.
 
-        The escape character parameter "quote". Optional values are "" "," '", or" ".
+        The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
 
         Example:{"null": "-", "header": false, "lineFeed": "\\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
 
@@ -2907,7 +3209,7 @@ class OssExportSinkConfigurationSinkArgs:
     @pulumi.getter(name="contentType")
     def content_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+        The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
         """
         return pulumi.get(self, "content_type")
 
@@ -2919,7 +3221,7 @@ class OssExportSinkConfigurationSinkArgs:
     @pulumi.getter
     def endpoint(self) -> pulumi.Input[_builtins.str]:
         """
-        The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+        The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
         """
         return pulumi.get(self, "endpoint")
 
@@ -2979,7 +3281,7 @@ class OssExportSinkConfigurationSinkArgs:
     @pulumi.getter(name="pathFormatType")
     def path_format_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The partition format type. only support time
+        The partition format type. only support time. Valid values: `time`.
         """
         return pulumi.get(self, "path_format_type")
 
@@ -3015,7 +3317,7 @@ class OssExportSinkConfigurationSinkArgs:
 class ScheduledSqlScheduleArgsDict(TypedDict):
     cron_expression: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+    Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
     """
     delay: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -3053,7 +3355,7 @@ class ScheduledSqlScheduleArgs:
                  time_zone: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] cron_expression: Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+        :param pulumi.Input[_builtins.str] cron_expression: Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
         :param pulumi.Input[_builtins.int] delay: Delay duration.
         :param pulumi.Input[_builtins.str] interval: Time interval, such as 5m or 1h.
         :param pulumi.Input[_builtins.bool] run_immediately: Specifies whether to run the OSS import job immediately after it is created.
@@ -3082,7 +3384,7 @@ class ScheduledSqlScheduleArgs:
     @pulumi.getter(name="cronExpression")
     def cron_expression(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+        Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
         """
         return pulumi.get(self, "cron_expression")
 
@@ -3503,5 +3805,101 @@ class ScheduledSqlScheduledSqlConfigurationArgs:
     @to_time_expr.setter
     def to_time_expr(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "to_time_expr", value)
+
+
+class ServiceTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class ServiceTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+
+class StoreViewStoreArgsDict(TypedDict):
+    project: pulumi.Input[_builtins.str]
+    """
+    The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+    """
+    store_name: pulumi.Input[_builtins.str]
+    """
+    The name of the referenced logstore or metricstore. The store type must match `store_type`.
+    """
+    query: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+    """
+
+@pulumi.input_type
+class StoreViewStoreArgs:
+    def __init__(__self__, *,
+                 project: pulumi.Input[_builtins.str],
+                 store_name: pulumi.Input[_builtins.str],
+                 query: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] project: The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+        :param pulumi.Input[_builtins.str] store_name: The name of the referenced logstore or metricstore. The store type must match `store_type`.
+        :param pulumi.Input[_builtins.str] query: The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+        """
+        pulumi.set(__self__, "project", project)
+        pulumi.set(__self__, "store_name", store_name)
+        if query is not None:
+            pulumi.set(__self__, "query", query)
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+        """
+        return pulumi.get(self, "project")
+
+    @project.setter
+    def project(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "project", value)
+
+    @_builtins.property
+    @pulumi.getter(name="storeName")
+    def store_name(self) -> pulumi.Input[_builtins.str]:
+        """
+        The name of the referenced logstore or metricstore. The store type must match `store_type`.
+        """
+        return pulumi.get(self, "store_name")
+
+    @store_name.setter
+    def store_name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "store_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def query(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+        """
+        return pulumi.get(self, "query")
+
+    @query.setter
+    def query(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "query", value)
 
 

@@ -83,13 +83,13 @@ export class FileSystem extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the file system instance.
+     * (String) The creation time of the file system instance.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * Redundancy mode of the file system. Value:
-     * - LRS (default): Local redundancy.
-     * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+     * - `LRS` (default): Local redundancy.
+     * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
      */
     declare public readonly dataRedundancyType: pulumi.Output<string | undefined>;
     /**
@@ -109,7 +109,7 @@ export class FileSystem extends pulumi.CustomResource {
      */
     declare public readonly partitionNumber: pulumi.Output<number | undefined>;
     /**
-     * The protocol type. Value: `HDFS`, `PANGU`.
+     * The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
      */
     declare public readonly protocolType: pulumi.Output<string>;
     /**
@@ -117,7 +117,7 @@ export class FileSystem extends pulumi.CustomResource {
      */
     declare public readonly provisionedThroughputInMiBps: pulumi.Output<number | undefined>;
     /**
-     * (Available since v1.242.0) The region ID of the File System.
+     * (String, Available since v1.242.0) The region ID of the File System.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -129,11 +129,11 @@ export class FileSystem extends pulumi.CustomResource {
      */
     declare public readonly storageSetName: pulumi.Output<string | undefined>;
     /**
-     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
      */
     declare public readonly storageType: pulumi.Output<string>;
     /**
-     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
      */
     declare public readonly throughputMode: pulumi.Output<string>;
     /**
@@ -207,13 +207,13 @@ export class FileSystem extends pulumi.CustomResource {
  */
 export interface FileSystemState {
     /**
-     * The creation time of the file system instance.
+     * (String) The creation time of the file system instance.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * Redundancy mode of the file system. Value:
-     * - LRS (default): Local redundancy.
-     * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+     * - `LRS` (default): Local redundancy.
+     * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
      */
     dataRedundancyType?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface FileSystemState {
      */
     partitionNumber?: pulumi.Input<number | undefined>;
     /**
-     * The protocol type. Value: `HDFS`, `PANGU`.
+     * The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
      */
     protocolType?: pulumi.Input<string | undefined>;
     /**
@@ -241,7 +241,7 @@ export interface FileSystemState {
      */
     provisionedThroughputInMiBps?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.242.0) The region ID of the File System.
+     * (String, Available since v1.242.0) The region ID of the File System.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -253,11 +253,11 @@ export interface FileSystemState {
      */
     storageSetName?: pulumi.Input<string | undefined>;
     /**
-     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
      */
     storageType?: pulumi.Input<string | undefined>;
     /**
-     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
      */
     throughputMode?: pulumi.Input<string | undefined>;
     /**
@@ -272,8 +272,8 @@ export interface FileSystemState {
 export interface FileSystemArgs {
     /**
      * Redundancy mode of the file system. Value:
-     * - LRS (default): Local redundancy.
-     * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
+     * - `LRS` (default): Local redundancy.
+     * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  'zoneId1,zoneId2 '.
      */
     dataRedundancyType?: pulumi.Input<string | undefined>;
     /**
@@ -293,7 +293,7 @@ export interface FileSystemArgs {
      */
     partitionNumber?: pulumi.Input<number | undefined>;
     /**
-     * The protocol type. Value: `HDFS`, `PANGU`.
+     * The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
      */
     protocolType: pulumi.Input<string>;
     /**
@@ -309,11 +309,11 @@ export interface FileSystemArgs {
      */
     storageSetName?: pulumi.Input<string | undefined>;
     /**
-     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
      */
     storageType: pulumi.Input<string>;
     /**
-     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
      */
     throughputMode?: pulumi.Input<string | undefined>;
     /**

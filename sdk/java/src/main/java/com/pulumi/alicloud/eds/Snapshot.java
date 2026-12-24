@@ -187,14 +187,14 @@ public class Snapshot extends com.pulumi.resources.CustomResource {
         return this.sourceDiskType;
     }
     /**
-     * The status of the snapshot.
+     * (String) The status of the snapshot.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the snapshot.
+     * @return (String) The status of the snapshot.
      * 
      */
     public Output<String> status() {

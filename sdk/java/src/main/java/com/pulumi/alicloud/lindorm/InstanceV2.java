@@ -160,6 +160,7 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
      * Deployment Scenario
      * 
      * Enumeration value:
+     * 
      * - **1.0**: Single Zone
      * - **2.0**: Multi-AZ Basic Edition
      * - **3.0**: Multi-AZ High Availability Edition
@@ -174,6 +175,7 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
      * @return Deployment Scenario
      * 
      * Enumeration value:
+     * 
      * - **1.0**: Single Zone
      * - **2.0**: Multi-AZ Basic Edition
      * - **3.0**: Multi-AZ High Availability Edition
@@ -246,6 +248,7 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
      * Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
      * 
      * Enumeration value:
+     * 
      * - `StandardStorage`: Standard cloud storage
      * - **Performance storage**: Performance-based cloud storage
      * - **Capacity Storage**: Capacity-based cloud storage
@@ -258,6 +261,7 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
      * @return Cloud storage type, the sales page storage type supports cloud storage and local sites. If you select cloud storage, this parameter is required.
      * 
      * Enumeration value:
+     * 
      * - `StandardStorage`: Standard cloud storage
      * - **Performance storage**: Performance-based cloud storage
      * - **Capacity Storage**: Capacity-based cloud storage
@@ -330,6 +334,7 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
      * Resource attribute fields representing payment types
      * 
      * Enumeration value:
+     * 
      * - `PREPAY`: Prepaid mode
      * - `POSTPAY`: Postpay mode
      * 
@@ -341,6 +346,7 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
      * @return Resource attribute fields representing payment types
      * 
      * Enumeration value:
+     * 
      * - `PREPAY`: Prepaid mode
      * - `POSTPAY`: Postpay mode
      * 
@@ -349,7 +355,9 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * Purchase duration unit: Month, Year
+     * Purchase duration unit. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -358,7 +366,9 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> pricingCycle;
 
     /**
-     * @return Purchase duration unit: Month, Year
+     * @return Purchase duration unit. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
      * 
      * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
@@ -395,14 +405,14 @@ public class InstanceV2 extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.primaryZoneId);
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {

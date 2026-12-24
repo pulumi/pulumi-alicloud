@@ -21,27 +21,27 @@ import java.util.Objects;
 @CustomType
 public final class GetGatewaysGateway {
     /**
-     * @return The source from which the gateway was created.
+     * @return (String) The source from which the gateway was created.
      * 
      */
     private String createFrom;
     /**
-     * @return Creation timestamp.
+     * @return (Int) Creation timestamp.
      * 
      */
     private Integer createTime;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of environments associated with the gateway.
+     * @return The list of environments associated with the gateway.
      * 
      */
     private List<GetGatewaysGatewayEnvironment> environments;
     /**
-     * @return Timestamp indicating when the subscription expires.
+     * @return (Int) Timestamp indicating when the subscription expires.
      * 
      */
     private Integer expireTime;
     /**
-     * @return Gateway instance edition:.
+     * @return (String) Gateway instance edition:.
      * 
      */
     private String gatewayEdition;
@@ -56,12 +56,12 @@ public final class GetGatewaysGateway {
      */
     private String gatewayName;
     /**
-     * @return The gateway type.
+     * @return (String) The gateway type.
      * 
      */
     private String gatewayType;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -71,7 +71,7 @@ public final class GetGatewaysGateway {
      */
     private List<GetGatewaysGatewayLoadBalancer> loadBalancers;
     /**
-     * @return Payment type:.
+     * @return (String) Payment type:.
      * 
      */
     private String paymentType;
@@ -86,12 +86,12 @@ public final class GetGatewaysGateway {
      */
     private List<GetGatewaysGatewaySecurityGroup> securityGroups;
     /**
-     * @return Gateway specification:.
+     * @return (String) Gateway specification:.
      * 
      */
     private String spec;
     /**
-     * @return Gateway status:.
+     * @return (String) Load balancer status:.
      * 
      */
     private String status;
@@ -106,17 +106,17 @@ public final class GetGatewaysGateway {
      */
     private Map<String,String> tags;
     /**
-     * @return The target version of the gateway instance.
+     * @return (String) The target version of the gateway instance.
      * 
      */
     private String targetVersion;
     /**
-     * @return The timestamp when the resource was last updated.
+     * @return (Int) The timestamp when the resource was last updated.
      * 
      */
     private Integer updateTime;
     /**
-     * @return The current running version of the gateway instance.
+     * @return (String) The current running version of the gateway instance.
      * 
      */
     private String version;
@@ -126,7 +126,7 @@ public final class GetGatewaysGateway {
      */
     private List<GetGatewaysGatewayVpc> vpcs;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The vSwitch associated with the gateway.
+     * @return The vSwitch associated with the gateway.
      * 
      */
     private List<GetGatewaysGatewayVswitch> vswitches;
@@ -138,35 +138,35 @@ public final class GetGatewaysGateway {
 
     private GetGatewaysGateway() {}
     /**
-     * @return The source from which the gateway was created.
+     * @return (String) The source from which the gateway was created.
      * 
      */
     public String createFrom() {
         return this.createFrom;
     }
     /**
-     * @return Creation timestamp.
+     * @return (Int) Creation timestamp.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The list of environments associated with the gateway.
+     * @return The list of environments associated with the gateway.
      * 
      */
     public List<GetGatewaysGatewayEnvironment> environments() {
         return this.environments;
     }
     /**
-     * @return Timestamp indicating when the subscription expires.
+     * @return (Int) Timestamp indicating when the subscription expires.
      * 
      */
     public Integer expireTime() {
         return this.expireTime;
     }
     /**
-     * @return Gateway instance edition:.
+     * @return (String) Gateway instance edition:.
      * 
      */
     public String gatewayEdition() {
@@ -187,14 +187,14 @@ public final class GetGatewaysGateway {
         return this.gatewayName;
     }
     /**
-     * @return The gateway type.
+     * @return (String) The gateway type.
      * 
      */
     public String gatewayType() {
         return this.gatewayType;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -208,7 +208,7 @@ public final class GetGatewaysGateway {
         return this.loadBalancers;
     }
     /**
-     * @return Payment type:.
+     * @return (String) Payment type:.
      * 
      */
     public String paymentType() {
@@ -229,14 +229,14 @@ public final class GetGatewaysGateway {
         return this.securityGroups;
     }
     /**
-     * @return Gateway specification:.
+     * @return (String) Gateway specification:.
      * 
      */
     public String spec() {
         return this.spec;
     }
     /**
-     * @return Gateway status:.
+     * @return (String) Load balancer status:.
      * 
      */
     public String status() {
@@ -257,21 +257,21 @@ public final class GetGatewaysGateway {
         return this.tags;
     }
     /**
-     * @return The target version of the gateway instance.
+     * @return (String) The target version of the gateway instance.
      * 
      */
     public String targetVersion() {
         return this.targetVersion;
     }
     /**
-     * @return The timestamp when the resource was last updated.
+     * @return (Int) The timestamp when the resource was last updated.
      * 
      */
     public Integer updateTime() {
         return this.updateTime;
     }
     /**
-     * @return The current running version of the gateway instance.
+     * @return (String) The current running version of the gateway instance.
      * 
      */
     public String version() {
@@ -285,7 +285,7 @@ public final class GetGatewaysGateway {
         return this.vpcs;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The vSwitch associated with the gateway.
+     * @return The vSwitch associated with the gateway.
      * 
      */
     public List<GetGatewaysGatewayVswitch> vswitches() {

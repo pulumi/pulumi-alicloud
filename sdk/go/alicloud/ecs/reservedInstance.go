@@ -16,6 +16,8 @@ import (
 //
 // > **NOTE:** Available since v1.65.0.
 //
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. A reserved instance cannot be released and remains valid until it expires. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // ```go
@@ -57,6 +59,10 @@ import (
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
+// ## Removing ecs.ReservedInstance from your configuration
+//
+// The ecs.ReservedInstance resource allows you to manage your ReservedInstance, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the ReservedInstance.
+//
 // ## Import
 //
 // reservedInstance can be imported using id, e.g.
@@ -67,15 +73,15 @@ import (
 type ReservedInstance struct {
 	pulumi.CustomResourceState
 
-	// Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+	// (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
 	AllocationStatus pulumi.StringOutput `pulumi:"allocationStatus"`
-	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
 	AutoRenewPeriod pulumi.IntOutput `pulumi:"autoRenewPeriod"`
-	// The time when the reserved instance was created.
+	// (String) The time when the reserved instance was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The time when the reserved instance expires.
+	// (String) The time when the reserved instance expires.
 	ExpiredTime pulumi.StringOutput `pulumi:"expiredTime"`
 	// Number of instances allocated to an RI (An RI is a coupon that includes one or more allocated instances.).
 	InstanceAmount pulumi.IntOutput `pulumi:"instanceAmount"`
@@ -92,13 +98,17 @@ type ReservedInstance struct {
 	OfferingType pulumi.StringOutput `pulumi:"offeringType"`
 	// Details about the lock status of the reserved instance.
 	OperationLocks ReservedInstanceOperationLockArrayOutput `pulumi:"operationLocks"`
-	// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+	// The validity period of the reserved instance. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
 	// - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
 	// - When `periodUnit` is `Month`, Valid values: `1`.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+	//
+	// > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
-	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
 	Platform pulumi.StringOutput `pulumi:"platform"`
 	// Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
 	RenewalStatus pulumi.StringOutput `pulumi:"renewalStatus"`
@@ -106,11 +116,11 @@ type ReservedInstance struct {
 	ReservedInstanceName pulumi.StringOutput `pulumi:"reservedInstanceName"`
 	// Resource group ID.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
 	Scope pulumi.StringOutput `pulumi:"scope"`
-	// The time when the reserved instance took effect.
+	// (String) The time when the reserved instance took effect.
 	StartTime pulumi.StringOutput `pulumi:"startTime"`
-	// The status of the reserved instance.
+	// (String) The status of the reserved instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -151,15 +161,15 @@ func GetReservedInstance(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ReservedInstance resources.
 type reservedInstanceState struct {
-	// Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+	// (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
 	AllocationStatus *string `pulumi:"allocationStatus"`
-	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
-	// The time when the reserved instance was created.
+	// (String) The time when the reserved instance was created.
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
-	// The time when the reserved instance expires.
+	// (String) The time when the reserved instance expires.
 	ExpiredTime *string `pulumi:"expiredTime"`
 	// Number of instances allocated to an RI (An RI is a coupon that includes one or more allocated instances.).
 	InstanceAmount *int `pulumi:"instanceAmount"`
@@ -176,13 +186,17 @@ type reservedInstanceState struct {
 	OfferingType *string `pulumi:"offeringType"`
 	// Details about the lock status of the reserved instance.
 	OperationLocks []ReservedInstanceOperationLock `pulumi:"operationLocks"`
-	// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+	// The validity period of the reserved instance. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
 	// - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
 	// - When `periodUnit` is `Month`, Valid values: `1`.
 	Period *int `pulumi:"period"`
-	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+	//
+	// > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
 	Platform *string `pulumi:"platform"`
 	// Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -190,11 +204,11 @@ type reservedInstanceState struct {
 	ReservedInstanceName *string `pulumi:"reservedInstanceName"`
 	// Resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
 	Scope *string `pulumi:"scope"`
-	// The time when the reserved instance took effect.
+	// (String) The time when the reserved instance took effect.
 	StartTime *string `pulumi:"startTime"`
-	// The status of the reserved instance.
+	// (String) The status of the reserved instance.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -203,15 +217,15 @@ type reservedInstanceState struct {
 }
 
 type ReservedInstanceState struct {
-	// Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+	// (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
 	AllocationStatus pulumi.StringPtrInput
-	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
 	AutoRenewPeriod pulumi.IntPtrInput
-	// The time when the reserved instance was created.
+	// (String) The time when the reserved instance was created.
 	CreateTime pulumi.StringPtrInput
 	// Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
-	// The time when the reserved instance expires.
+	// (String) The time when the reserved instance expires.
 	ExpiredTime pulumi.StringPtrInput
 	// Number of instances allocated to an RI (An RI is a coupon that includes one or more allocated instances.).
 	InstanceAmount pulumi.IntPtrInput
@@ -228,13 +242,17 @@ type ReservedInstanceState struct {
 	OfferingType pulumi.StringPtrInput
 	// Details about the lock status of the reserved instance.
 	OperationLocks ReservedInstanceOperationLockArrayInput
-	// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+	// The validity period of the reserved instance. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
 	// - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
 	// - When `periodUnit` is `Month`, Valid values: `1`.
 	Period pulumi.IntPtrInput
-	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+	//
+	// > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
 	PeriodUnit pulumi.StringPtrInput
-	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
 	Platform pulumi.StringPtrInput
 	// Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
 	RenewalStatus pulumi.StringPtrInput
@@ -242,11 +260,11 @@ type ReservedInstanceState struct {
 	ReservedInstanceName pulumi.StringPtrInput
 	// Resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
-	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
 	Scope pulumi.StringPtrInput
-	// The time when the reserved instance took effect.
+	// (String) The time when the reserved instance took effect.
 	StartTime pulumi.StringPtrInput
-	// The status of the reserved instance.
+	// (String) The status of the reserved instance.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -265,7 +283,7 @@ func ReservedInstanceExists(ctx *pulumi.Context,
 }
 
 type reservedInstanceArgs struct {
-	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
@@ -282,13 +300,17 @@ type reservedInstanceArgs struct {
 	// - `Partial Upfront`: A portion of upfront payment.
 	// - `All Upfront`: Full upfront payment.
 	OfferingType *string `pulumi:"offeringType"`
-	// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+	// The validity period of the reserved instance. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
 	// - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
 	// - When `periodUnit` is `Month`, Valid values: `1`.
 	Period *int `pulumi:"period"`
-	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+	//
+	// > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
 	Platform *string `pulumi:"platform"`
 	// Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -296,7 +318,7 @@ type reservedInstanceArgs struct {
 	ReservedInstanceName *string `pulumi:"reservedInstanceName"`
 	// Resource group ID.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
 	Scope *string `pulumi:"scope"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -306,7 +328,7 @@ type reservedInstanceArgs struct {
 
 // The set of arguments for constructing a ReservedInstance resource.
 type ReservedInstanceArgs struct {
-	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+	// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
 	AutoRenewPeriod pulumi.IntPtrInput
 	// Description of the RI. 2 to 256 English or Chinese characters. It cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
@@ -323,13 +345,17 @@ type ReservedInstanceArgs struct {
 	// - `Partial Upfront`: A portion of upfront payment.
 	// - `All Upfront`: Full upfront payment.
 	OfferingType pulumi.StringPtrInput
-	// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+	// The validity period of the reserved instance. Default value: `1`.
+	//
+	// > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
 	// - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
 	// - When `periodUnit` is `Month`, Valid values: `1`.
 	Period pulumi.IntPtrInput
-	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+	// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+	//
+	// > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
 	PeriodUnit pulumi.StringPtrInput
-	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+	// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
 	Platform pulumi.StringPtrInput
 	// Automatic renewal status. Valid values: `AutoRenewal`,`Normal`.
 	RenewalStatus pulumi.StringPtrInput
@@ -337,7 +363,7 @@ type ReservedInstanceArgs struct {
 	ReservedInstanceName pulumi.StringPtrInput
 	// Resource group ID.
 	ResourceGroupId pulumi.StringPtrInput
-	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+	// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
 	Scope pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -432,17 +458,17 @@ func (o ReservedInstanceOutput) ToReservedInstanceOutputWithContext(ctx context.
 	return o
 }
 
-// Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
+// (String) Indicates the sharing status of the reserved instance when the AllocationType parameter is set to Shared. Valid values: `allocated`: The reserved instance is allocated to another account. `beAllocated`: The reserved instance is allocated by another account.
 func (o ReservedInstanceOutput) AllocationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.AllocationStatus }).(pulumi.StringOutput)
 }
 
-// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: 1, 12, 36, and 60. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
+// The auto-renewal term of the reserved instance. This parameter takes effect only when AutoRenew is set to true. Valid values: `1`, `12`, `36`, and `60`. Default value when `periodUnit` is set to Month: 1 Default value when `periodUnit` is set to Year: 12
 func (o ReservedInstanceOutput) AutoRenewPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.IntOutput { return v.AutoRenewPeriod }).(pulumi.IntOutput)
 }
 
-// The time when the reserved instance was created.
+// (String) The time when the reserved instance was created.
 func (o ReservedInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -452,7 +478,7 @@ func (o ReservedInstanceOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The time when the reserved instance expires.
+// (String) The time when the reserved instance expires.
 func (o ReservedInstanceOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.ExpiredTime }).(pulumi.StringOutput)
 }
@@ -487,19 +513,23 @@ func (o ReservedInstanceOutput) OperationLocks() ReservedInstanceOperationLockAr
 	return o.ApplyT(func(v *ReservedInstance) ReservedInstanceOperationLockArrayOutput { return v.OperationLocks }).(ReservedInstanceOperationLockArrayOutput)
 }
 
-// The validity period of the reserved instance. Default value: `1`. **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
+// The validity period of the reserved instance. Default value: `1`.
+//
+// > **NOTE:** From version 1.183.0, `period` can be set to `5`, when `periodUnit` is `Year`.
 // - When `periodUnit` is `Year`, Valid values: `1`, `3`, `5`.
 // - When `periodUnit` is `Month`, Valid values: `1`.
 func (o ReservedInstanceOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
+// The unit of the validity period of the reserved instance. Valid value: `Month`, `Year`. Default value: `Year`. Valid values: `Month`, `Year`.
+//
+// > **NOTE:** From version 1.183.0, `periodUnit` can be set to `Month`.
 func (o ReservedInstanceOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
 
-// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`.
+// The operating system type of the image used by the instance. Optional values: `Windows`, `Linux`. Default is `Linux`. Valid values: `Windows`, `Linux`.
 func (o ReservedInstanceOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.Platform }).(pulumi.StringOutput)
 }
@@ -519,17 +549,17 @@ func (o ReservedInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`.
+// Scope of the RI. Optional values: `Region`: region-level, `Zone`: zone-level. Default is `Region`. Valid values: `Region`, `Zone`.
 func (o ReservedInstanceOutput) Scope() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.Scope }).(pulumi.StringOutput)
 }
 
-// The time when the reserved instance took effect.
+// (String) The time when the reserved instance took effect.
 func (o ReservedInstanceOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The status of the reserved instance.
+// (String) The status of the reserved instance.
 func (o ReservedInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ReservedInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

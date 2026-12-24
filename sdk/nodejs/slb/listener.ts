@@ -27,22 +27,17 @@ import * as utilities from "../utilities";
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
  * import * as alicloud from "@pulumi/alicloud";
- * import * as random from "@pulumi/random";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "tf-example";
- * const _default = new random.index.Integer("default", {
- *     min: 10000,
- *     max: 99999,
- * });
  * const listener = new alicloud.slb.ApplicationLoadBalancer("listener", {
- *     loadBalancerName: `${name}-${_default.result}`,
+ *     loadBalancerName: name,
  *     internetChargeType: "PayByTraffic",
  *     addressType: "internet",
  *     instanceChargeType: "PayByCLCU",
  * });
  * const listenerAcl = new alicloud.slb.Acl("listener", {
- *     name: `${name}-${_default.result}`,
+ *     name: name,
  *     ipVersion: "ipv4",
  * });
  * const listenerListener = new alicloud.slb.Listener("listener", {
@@ -74,15 +69,18 @@ import * as utilities from "../utilities";
  *     requestTimeout: 80,
  *     idleTimeout: 30,
  * });
- * const first = new alicloud.slb.AclEntryAttachment("first", {
+ * const _default = new alicloud.slb.AclEntryAttachment("default", {
  *     aclId: listenerAcl.id,
- *     entry: "10.10.10.0/24",
- *     comment: "first",
- * });
- * const second = new alicloud.slb.AclEntryAttachment("second", {
- *     aclId: listenerAcl.id,
- *     entry: "168.10.10.0/24",
- *     comment: "second",
+ *     entries: [
+ *         {
+ *             entry: "10.10.10.0/24",
+ *             comment: "first",
+ *         },
+ *         {
+ *             entry: "168.10.10.0/24",
+ *             comment: "second",
+ *         },
+ *     ],
  * });
  * ```
  *
@@ -96,7 +94,7 @@ import * as utilities from "../utilities";
  * $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<protocol>:<frontend_port>
  * ```
  *
- * **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
+ * > **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
  *
  * ```sh
  * $ pulumi import alicloud:slb/listener:Listener example <load_balancer_id>:<frontend_port>
@@ -151,6 +149,8 @@ export class Listener extends pulumi.CustomResource {
     declare public readonly backendPort: pulumi.Output<number | undefined>;
     declare public readonly bandwidth: pulumi.Output<number>;
     declare public readonly caCertificateId: pulumi.Output<string | undefined>;
+    declare public readonly connectionDrain: pulumi.Output<string>;
+    declare public readonly connectionDrainTimeout: pulumi.Output<number>;
     declare public readonly cookie: pulumi.Output<string | undefined>;
     declare public readonly cookieTimeout: pulumi.Output<number | undefined>;
     declare public readonly deleteProtectionValidation: pulumi.Output<boolean | undefined>;
@@ -163,9 +163,11 @@ export class Listener extends pulumi.CustomResource {
     declare public readonly healthCheck: pulumi.Output<string | undefined>;
     declare public readonly healthCheckConnectPort: pulumi.Output<number>;
     declare public readonly healthCheckDomain: pulumi.Output<string | undefined>;
+    declare public readonly healthCheckExp: pulumi.Output<string>;
     declare public readonly healthCheckHttpCode: pulumi.Output<string>;
     declare public readonly healthCheckInterval: pulumi.Output<number | undefined>;
     declare public readonly healthCheckMethod: pulumi.Output<string>;
+    declare public readonly healthCheckReq: pulumi.Output<string>;
     declare public readonly healthCheckTimeout: pulumi.Output<number | undefined>;
     declare public readonly healthCheckType: pulumi.Output<string | undefined>;
     declare public readonly healthCheckUri: pulumi.Output<string | undefined>;
@@ -187,6 +189,7 @@ export class Listener extends pulumi.CustomResource {
     declare public readonly sslCertificateId: pulumi.Output<string>;
     declare public readonly stickySession: pulumi.Output<string | undefined>;
     declare public readonly stickySessionType: pulumi.Output<string | undefined>;
+    declare public readonly synProxy: pulumi.Output<string>;
     declare public readonly tlsCipherPolicy: pulumi.Output<string | undefined>;
     declare public readonly unhealthyThreshold: pulumi.Output<number | undefined>;
     /**
@@ -214,6 +217,8 @@ export class Listener extends pulumi.CustomResource {
             resourceInputs["backendPort"] = state?.backendPort;
             resourceInputs["bandwidth"] = state?.bandwidth;
             resourceInputs["caCertificateId"] = state?.caCertificateId;
+            resourceInputs["connectionDrain"] = state?.connectionDrain;
+            resourceInputs["connectionDrainTimeout"] = state?.connectionDrainTimeout;
             resourceInputs["cookie"] = state?.cookie;
             resourceInputs["cookieTimeout"] = state?.cookieTimeout;
             resourceInputs["deleteProtectionValidation"] = state?.deleteProtectionValidation;
@@ -226,9 +231,11 @@ export class Listener extends pulumi.CustomResource {
             resourceInputs["healthCheck"] = state?.healthCheck;
             resourceInputs["healthCheckConnectPort"] = state?.healthCheckConnectPort;
             resourceInputs["healthCheckDomain"] = state?.healthCheckDomain;
+            resourceInputs["healthCheckExp"] = state?.healthCheckExp;
             resourceInputs["healthCheckHttpCode"] = state?.healthCheckHttpCode;
             resourceInputs["healthCheckInterval"] = state?.healthCheckInterval;
             resourceInputs["healthCheckMethod"] = state?.healthCheckMethod;
+            resourceInputs["healthCheckReq"] = state?.healthCheckReq;
             resourceInputs["healthCheckTimeout"] = state?.healthCheckTimeout;
             resourceInputs["healthCheckType"] = state?.healthCheckType;
             resourceInputs["healthCheckUri"] = state?.healthCheckUri;
@@ -247,6 +254,7 @@ export class Listener extends pulumi.CustomResource {
             resourceInputs["sslCertificateId"] = state?.sslCertificateId;
             resourceInputs["stickySession"] = state?.stickySession;
             resourceInputs["stickySessionType"] = state?.stickySessionType;
+            resourceInputs["synProxy"] = state?.synProxy;
             resourceInputs["tlsCipherPolicy"] = state?.tlsCipherPolicy;
             resourceInputs["unhealthyThreshold"] = state?.unhealthyThreshold;
             resourceInputs["xForwardedFor"] = state?.xForwardedFor;
@@ -268,6 +276,8 @@ export class Listener extends pulumi.CustomResource {
             resourceInputs["backendPort"] = args?.backendPort;
             resourceInputs["bandwidth"] = args?.bandwidth;
             resourceInputs["caCertificateId"] = args?.caCertificateId;
+            resourceInputs["connectionDrain"] = args?.connectionDrain;
+            resourceInputs["connectionDrainTimeout"] = args?.connectionDrainTimeout;
             resourceInputs["cookie"] = args?.cookie;
             resourceInputs["cookieTimeout"] = args?.cookieTimeout;
             resourceInputs["deleteProtectionValidation"] = args?.deleteProtectionValidation;
@@ -280,9 +290,11 @@ export class Listener extends pulumi.CustomResource {
             resourceInputs["healthCheck"] = args?.healthCheck;
             resourceInputs["healthCheckConnectPort"] = args?.healthCheckConnectPort;
             resourceInputs["healthCheckDomain"] = args?.healthCheckDomain;
+            resourceInputs["healthCheckExp"] = args?.healthCheckExp;
             resourceInputs["healthCheckHttpCode"] = args?.healthCheckHttpCode;
             resourceInputs["healthCheckInterval"] = args?.healthCheckInterval;
             resourceInputs["healthCheckMethod"] = args?.healthCheckMethod;
+            resourceInputs["healthCheckReq"] = args?.healthCheckReq;
             resourceInputs["healthCheckTimeout"] = args?.healthCheckTimeout;
             resourceInputs["healthCheckType"] = args?.healthCheckType;
             resourceInputs["healthCheckUri"] = args?.healthCheckUri;
@@ -301,6 +313,7 @@ export class Listener extends pulumi.CustomResource {
             resourceInputs["sslCertificateId"] = args?.sslCertificateId;
             resourceInputs["stickySession"] = args?.stickySession;
             resourceInputs["stickySessionType"] = args?.stickySessionType;
+            resourceInputs["synProxy"] = args?.synProxy;
             resourceInputs["tlsCipherPolicy"] = args?.tlsCipherPolicy;
             resourceInputs["unhealthyThreshold"] = args?.unhealthyThreshold;
             resourceInputs["xForwardedFor"] = args?.xForwardedFor;
@@ -324,6 +337,8 @@ export interface ListenerState {
     backendPort?: pulumi.Input<number | undefined>;
     bandwidth?: pulumi.Input<number | undefined>;
     caCertificateId?: pulumi.Input<string | undefined>;
+    connectionDrain?: pulumi.Input<string | undefined>;
+    connectionDrainTimeout?: pulumi.Input<number | undefined>;
     cookie?: pulumi.Input<string | undefined>;
     cookieTimeout?: pulumi.Input<number | undefined>;
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
@@ -336,9 +351,11 @@ export interface ListenerState {
     healthCheck?: pulumi.Input<string | undefined>;
     healthCheckConnectPort?: pulumi.Input<number | undefined>;
     healthCheckDomain?: pulumi.Input<string | undefined>;
+    healthCheckExp?: pulumi.Input<string | undefined>;
     healthCheckHttpCode?: pulumi.Input<string | undefined>;
     healthCheckInterval?: pulumi.Input<number | undefined>;
     healthCheckMethod?: pulumi.Input<string | undefined>;
+    healthCheckReq?: pulumi.Input<string | undefined>;
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     healthCheckType?: pulumi.Input<string | undefined>;
     healthCheckUri?: pulumi.Input<string | undefined>;
@@ -360,6 +377,7 @@ export interface ListenerState {
     sslCertificateId?: pulumi.Input<string | undefined>;
     stickySession?: pulumi.Input<string | undefined>;
     stickySessionType?: pulumi.Input<string | undefined>;
+    synProxy?: pulumi.Input<string | undefined>;
     tlsCipherPolicy?: pulumi.Input<string | undefined>;
     unhealthyThreshold?: pulumi.Input<number | undefined>;
     /**
@@ -382,6 +400,8 @@ export interface ListenerArgs {
     backendPort?: pulumi.Input<number | undefined>;
     bandwidth?: pulumi.Input<number | undefined>;
     caCertificateId?: pulumi.Input<string | undefined>;
+    connectionDrain?: pulumi.Input<string | undefined>;
+    connectionDrainTimeout?: pulumi.Input<number | undefined>;
     cookie?: pulumi.Input<string | undefined>;
     cookieTimeout?: pulumi.Input<number | undefined>;
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
@@ -394,9 +414,11 @@ export interface ListenerArgs {
     healthCheck?: pulumi.Input<string | undefined>;
     healthCheckConnectPort?: pulumi.Input<number | undefined>;
     healthCheckDomain?: pulumi.Input<string | undefined>;
+    healthCheckExp?: pulumi.Input<string | undefined>;
     healthCheckHttpCode?: pulumi.Input<string | undefined>;
     healthCheckInterval?: pulumi.Input<number | undefined>;
     healthCheckMethod?: pulumi.Input<string | undefined>;
+    healthCheckReq?: pulumi.Input<string | undefined>;
     healthCheckTimeout?: pulumi.Input<number | undefined>;
     healthCheckType?: pulumi.Input<string | undefined>;
     healthCheckUri?: pulumi.Input<string | undefined>;
@@ -418,6 +440,7 @@ export interface ListenerArgs {
     sslCertificateId?: pulumi.Input<string | undefined>;
     stickySession?: pulumi.Input<string | undefined>;
     stickySessionType?: pulumi.Input<string | undefined>;
+    synProxy?: pulumi.Input<string | undefined>;
     tlsCipherPolicy?: pulumi.Input<string | undefined>;
     unhealthyThreshold?: pulumi.Input<number | undefined>;
     /**

@@ -70,21 +70,21 @@ import javax.annotation.Nullable;
  * Cloud Firewall Ai Traffic Analysis Status can be imported using the id, e.g.
  * 
  * ```sh
- * $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example 
+ * $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example
  * ```
  * 
  */
 @ResourceType(type="alicloud:cloudfirewall/aiTrafficAnalysisStatus:AiTrafficAnalysisStatus")
 public class AiTrafficAnalysisStatus extends com.pulumi.resources.CustomResource {
     /**
-     * Status
+     * Status. Valid values: `Open`, `Close`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status
+     * @return Status. Valid values: `Open`, `Close`.
      * 
      */
     public Output<String> status() {

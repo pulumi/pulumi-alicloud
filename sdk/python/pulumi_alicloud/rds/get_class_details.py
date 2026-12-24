@@ -77,7 +77,7 @@ class GetClassDetailsResult:
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The RDS edition of the instance. Valid values:
+        (String) The RDS edition of the instance. Valid values:
         * **Basic**: Basic Edition.
         * **HighAvailability**: High-availability Edition.
         * **AlwaysOn**: Cluster Edition.
@@ -94,7 +94,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="classGroup")
     def class_group(self) -> _builtins.str:
         """
-        The specification family.
+        (String) The specification family.
         """
         return pulumi.get(self, "class_group")
 
@@ -107,7 +107,7 @@ class GetClassDetailsResult:
     @pulumi.getter
     def cpu(self) -> _builtins.str:
         """
-        The number of CPU cores corresponding to the instance specification. Unit: pieces.
+        (String) The number of CPU cores corresponding to the instance specification. Unit: pieces.
         """
         return pulumi.get(self, "cpu")
 
@@ -115,7 +115,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="dbInstanceStorageType")
     def db_instance_storage_type(self) -> _builtins.str:
         """
-        The storage type of the instance. Valid values:
+        (String) The storage type of the instance. Valid values:
         * **local_ssd**: specifies to use local SSDs.
         * **cloud_ssd**: specifies to use standard SSDs.
         * **cloud_essd**: specifies to use enhanced SSDs (ESSDs).
@@ -146,7 +146,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="instructionSetArch")
     def instruction_set_arch(self) -> _builtins.str:
         """
-        The architecture of the instance type.
+        (String) The architecture of the instance type.
         """
         return pulumi.get(self, "instruction_set_arch")
 
@@ -154,7 +154,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> _builtins.str:
         """
-        The maximum number of connections.
+        (String) The maximum number of connections.
         """
         return pulumi.get(self, "max_connections")
 
@@ -162,7 +162,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="maxIombps")
     def max_iombps(self) -> _builtins.str:
         """
-        The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
+        (String) The maximum IO bandwidth corresponding to the instance specification. Unit: Mbps.
         """
         return pulumi.get(self, "max_iombps")
 
@@ -170,7 +170,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="maxIops")
     def max_iops(self) -> _builtins.str:
         """
-        The maximum IOPS of the instance.
+        (String) The maximum IOPS of the instance.
         """
         return pulumi.get(self, "max_iops")
 
@@ -178,7 +178,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="memoryClass")
     def memory_class(self) -> _builtins.str:
         """
-        The memory capacity that is supported by the instance type. Unit: GB.
+        (String) The memory capacity that is supported by the instance type. Unit: GB.
         """
         return pulumi.get(self, "memory_class")
 
@@ -186,7 +186,7 @@ class GetClassDetailsResult:
     @pulumi.getter(name="referencePrice")
     def reference_price(self) -> _builtins.str:
         """
-        The fee that you must pay for the instance type. Unit: cent (RMB).
+        (String) The fee that you must pay for the instance type. Unit: cent (RMB).
         """
         return pulumi.get(self, "reference_price")
 
@@ -241,15 +241,11 @@ def get_class_details(class_code: Optional[_builtins.str] = None,
 
     :param _builtins.str class_code: The code of the instance type.
     :param _builtins.str commodity_code: The commodity code of the instance. Valid values:
-           * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-           * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-           * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-           * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-           * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-           * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-           * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-    :param _builtins.str engine: Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+    :param _builtins.str engine: Database type. Supported values:
+           - `MySQL`: MySQL.
+           - `SQLServer`: SQL Server.
+           - `PostgreSQL`: PostgreSQL.
+           - `MariaDB`: MariaDB.
     :param _builtins.str engine_version: Database version. Value options:
            - MySQL: [ 5.5、5.6、5.7、8.0、8.4 ]
            - SQLServer: [ 2008r2、08r2_ent_ha、2012、2012_ent_ha、2012_std_ha、2012_web、2014_std_ha、2016_ent_ha、2016_std_ha、2016_web、2017_std_ha、2017_ent、2019_std_ha、2019_ent、2022_web、2022_std_ha、2022_ent、2025_std、2025_ent ]
@@ -307,15 +303,11 @@ def get_class_details_output(class_code: pulumi.Input[Optional[_builtins.str]] =
 
     :param _builtins.str class_code: The code of the instance type.
     :param _builtins.str commodity_code: The commodity code of the instance. Valid values:
-           * **bards**: The instance is a pay-as-you-go primary instance. This value is available on the China site (aliyun.com).
-           * **rds**: The instance is a subscription primary instance. This value is available on the China site (aliyun.com).
-           * **rords**: The instance is a pay-as-you-go read-only instance. This value is available on the China site (aliyun.com).
-           * **rds_rordspre_public_cn**: The instance is a subscription read-only instance. This value is available on the China site (aliyun.com).
-           * **bards_intl**: The instance is a pay-as-you-go primary instance. This value is available on the International site (alibabacloud.com).
-           * **rds_intl**: The instance is a subscription primary instance. This value is available on the International site (alibabacloud.com).
-           * **rords_intl**: The instance is a pay-as-you-go read-only instance. This value is available on the International site (alibabacloud.com).
-           * **rds_rordspre_public_intl**: The instance is a subscription read-only instance. This value is available on the International site (alibabacloud.com).
-    :param _builtins.str engine: Database type. Value options: MySQL, SQLServer, PostgreSQL, MariaDB.
+    :param _builtins.str engine: Database type. Supported values:
+           - `MySQL`: MySQL.
+           - `SQLServer`: SQL Server.
+           - `PostgreSQL`: PostgreSQL.
+           - `MariaDB`: MariaDB.
     :param _builtins.str engine_version: Database version. Value options:
            - MySQL: [ 5.5、5.6、5.7、8.0、8.4 ]
            - SQLServer: [ 2008r2、08r2_ent_ha、2012、2012_ent_ha、2012_std_ha、2012_web、2014_std_ha、2016_ent_ha、2016_std_ha、2016_web、2017_std_ha、2017_ent、2019_std_ha、2019_ent、2022_web、2022_std_ha、2022_ent、2025_std、2025_ent ]

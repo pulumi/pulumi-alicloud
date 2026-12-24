@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetCaCertificatesCertificate {
     /**
-     * @return (Available in v1.123.1+) CA certificate ID.
+     * @return (String, Available in v1.123.1+) CA certificate ID.
      * 
      */
     private String caCertificateId;
     /**
-     * @return (Available in v1.123.1+) CA certificate name.
+     * @return (String, Available in v1.123.1+) CA certificate name.
      * 
      */
     private String caCertificateName;
     /**
-     * @return CA certificate common name.
+     * @return (String) CA certificate common name.
      * 
      */
     private String commonName;
     /**
-     * @return CA certificate created timestamp.
+     * @return (Int) CA certificate created timestamp.
      * 
      */
     private Integer createdTimestamp;
     /**
-     * @return CA certificate expired time.
+     * @return (String) CA certificate expired time.
      * 
      */
     private String expiredTime;
     /**
-     * @return CA certificate expired timestamp.
+     * @return (Int) CA certificate expired timestamp.
      * 
      */
     private Integer expiredTimestamp;
     /**
-     * @return CA certificate fingerprint.
+     * @return (String) CA certificate fingerprint.
      * 
      */
     private String fingerprint;
     /**
-     * @return CA certificate ID.
+     * @return (String) CA certificate ID.
      * 
      */
     private String id;
     /**
-     * @return (Deprecated from v1.123.1) Deprecated and replace by `caCertificateName`.
+     * @return (String) The name of the CA certificate. It is the same as `caCertificateName`.
      * 
      */
     private String name;
@@ -70,63 +70,63 @@ public final class GetCaCertificatesCertificate {
 
     private GetCaCertificatesCertificate() {}
     /**
-     * @return (Available in v1.123.1+) CA certificate ID.
+     * @return (String, Available in v1.123.1+) CA certificate ID.
      * 
      */
     public String caCertificateId() {
         return this.caCertificateId;
     }
     /**
-     * @return (Available in v1.123.1+) CA certificate name.
+     * @return (String, Available in v1.123.1+) CA certificate name.
      * 
      */
     public String caCertificateName() {
         return this.caCertificateName;
     }
     /**
-     * @return CA certificate common name.
+     * @return (String) CA certificate common name.
      * 
      */
     public String commonName() {
         return this.commonName;
     }
     /**
-     * @return CA certificate created timestamp.
+     * @return (Int) CA certificate created timestamp.
      * 
      */
     public Integer createdTimestamp() {
         return this.createdTimestamp;
     }
     /**
-     * @return CA certificate expired time.
+     * @return (String) CA certificate expired time.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return CA certificate expired timestamp.
+     * @return (Int) CA certificate expired timestamp.
      * 
      */
     public Integer expiredTimestamp() {
         return this.expiredTimestamp;
     }
     /**
-     * @return CA certificate fingerprint.
+     * @return (String) CA certificate fingerprint.
      * 
      */
     public String fingerprint() {
         return this.fingerprint;
     }
     /**
-     * @return CA certificate ID.
+     * @return (String) CA certificate ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Deprecated from v1.123.1) Deprecated and replace by `caCertificateName`.
+     * @return (String) The name of the CA certificate. It is the same as `caCertificateName`.
      * 
      */
     public String name() {

@@ -65,14 +65,18 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
+     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
      * 
      */
     @Import(name="ipv4PrefixCount")
     private @Nullable Output<Integer> ipv4PrefixCount;
 
     /**
-     * @return The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
+     * @return The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
      * 
      */
     public Optional<Output<Integer>> ipv4PrefixCount() {
@@ -80,14 +84,14 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
      * 
      */
     @Import(name="ipv4Prefixes")
     private @Nullable Output<List<String>> ipv4Prefixes;
 
     /**
-     * @return A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+     * @return A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
      * 
      */
     public Optional<Output<List<String>>> ipv4Prefixes() {
@@ -95,14 +99,18 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      * 
      */
     @Import(name="ipv6AddressCount")
     private @Nullable Output<Integer> ipv6AddressCount;
 
     /**
-     * @return The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * @return The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     * 
+     * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      * 
      */
     public Optional<Output<Integer>> ipv6AddressCount() {
@@ -110,14 +118,14 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
      * 
      */
     @Import(name="ipv6Addresses")
     private @Nullable Output<List<String>> ipv6Addresses;
 
     /**
-     * @return A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+     * @return A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
      * 
      */
     public Optional<Output<List<String>>> ipv6Addresses() {
@@ -125,14 +133,14 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The MAC address of the ENI.
+     * (String) The MAC address of the ENI.
      * 
      */
     @Import(name="mac")
     private @Nullable Output<String> mac;
 
     /**
-     * @return The MAC address of the ENI.
+     * @return (String) The MAC address of the ENI.
      * 
      */
     public Optional<Output<String>> mac() {
@@ -191,14 +199,14 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `privateIp`.
      * 
      */
     @Import(name="primaryIpAddress")
     private @Nullable Output<String> primaryIpAddress;
 
     /**
-     * @return The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+     * @return The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `privateIp`.
      * 
      */
     public Optional<Output<String>> primaryIpAddress() {
@@ -206,7 +214,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
+     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      * 
      * @deprecated Field &#39;private_ip&#39; has been deprecated from provider version 1.123.1. New field &#39;primary_ip_address&#39; instead
      * 
@@ -216,7 +224,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     private @Nullable Output<String> privateIp;
 
     /**
-     * @return Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
+     * @return Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      * 
      * @deprecated Field &#39;private_ip&#39; has been deprecated from provider version 1.123.1. New field &#39;primary_ip_address&#39; instead
      * 
@@ -227,14 +235,14 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      */
     @Import(name="privateIpAddresses")
     private @Nullable Output<List<String>> privateIpAddresses;
 
     /**
-     * @return Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+     * @return Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      */
     public Optional<Output<List<String>>> privateIpAddresses() {
@@ -242,7 +250,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      * @deprecated Field &#39;private_ips&#39; has been deprecated from provider version 1.123.1. New field &#39;private_ip_addresses&#39; instead
      * 
@@ -252,7 +260,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     private @Nullable Output<List<String>> privateIps;
 
     /**
-     * @return Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+     * @return Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      * @deprecated Field &#39;private_ips&#39; has been deprecated from provider version 1.123.1. New field &#39;private_ip_addresses&#39; instead
      * 
@@ -263,7 +271,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead
+     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      * @deprecated Field &#39;private_ips_count&#39; has been deprecated from provider version 1.123.1. New field &#39;secondary_private_ip_address_count&#39; instead
      * 
@@ -273,7 +281,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     private @Nullable Output<Integer> privateIpsCount;
 
     /**
-     * @return Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead
+     * @return Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      * @deprecated Field &#39;private_ips_count&#39; has been deprecated from provider version 1.123.1. New field &#39;secondary_private_ip_address_count&#39; instead
      * 
@@ -314,14 +322,14 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The number of private IP addresses that can be automatically created by ECS.
+     * The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      */
     @Import(name="secondaryPrivateIpAddressCount")
     private @Nullable Output<Integer> secondaryPrivateIpAddressCount;
 
     /**
-     * @return The number of private IP addresses that can be automatically created by ECS.
+     * @return The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      * 
      */
     public Optional<Output<Integer>> secondaryPrivateIpAddressCount() {
@@ -329,14 +337,18 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+     * 
+     * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      * 
      */
     @Import(name="securityGroupIds")
     private @Nullable Output<List<String>> securityGroupIds;
 
     /**
-     * @return The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * @return The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+     * 
+     * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      * 
      */
     public Optional<Output<List<String>>> securityGroupIds() {
@@ -344,7 +356,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+     * 
+     * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      * 
      * @deprecated Field &#39;security_groups&#39; has been deprecated from provider version 1.123.1. New field &#39;security_group_ids&#39; instead
      * 
@@ -354,7 +368,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     private @Nullable Output<List<String>> securityGroups;
 
     /**
-     * @return Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * @return Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+     * 
+     * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      * 
      * @deprecated Field &#39;security_groups&#39; has been deprecated from provider version 1.123.1. New field &#39;security_group_ids&#39; instead
      * 
@@ -380,14 +396,14 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The status of the ENI.
+     * (String) The status of the ENI.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the ENI.
+     * @return (String) The status of the ENI.
      * 
      */
     public Optional<Output<String>> status() {
@@ -536,7 +552,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv4PrefixCount The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
+         * @param ipv4PrefixCount The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
          * 
          * @return builder
          * 
@@ -547,7 +565,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv4PrefixCount The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
+         * @param ipv4PrefixCount The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
          * 
          * @return builder
          * 
@@ -557,7 +577,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv4Prefixes A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+         * @param ipv4Prefixes A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
          * 
          * @return builder
          * 
@@ -568,7 +588,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv4Prefixes A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+         * @param ipv4Prefixes A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
          * 
          * @return builder
          * 
@@ -578,7 +598,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv4Prefixes A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+         * @param ipv4Prefixes A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
          * 
          * @return builder
          * 
@@ -588,7 +608,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
          * 
          * @return builder
          * 
@@ -599,7 +621,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+         * @param ipv6AddressCount The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+         * 
+         * &gt; **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
          * 
          * @return builder
          * 
@@ -609,7 +633,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
          * 
          * @return builder
          * 
@@ -620,7 +644,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
          * 
          * @return builder
          * 
@@ -630,7 +654,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+         * @param ipv6Addresses A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
          * 
          * @return builder
          * 
@@ -640,7 +664,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param mac The MAC address of the ENI.
+         * @param mac (String) The MAC address of the ENI.
          * 
          * @return builder
          * 
@@ -651,7 +675,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param mac The MAC address of the ENI.
+         * @param mac (String) The MAC address of the ENI.
          * 
          * @return builder
          * 
@@ -730,7 +754,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param primaryIpAddress The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+         * @param primaryIpAddress The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `privateIp`.
          * 
          * @return builder
          * 
@@ -741,7 +765,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param primaryIpAddress The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+         * @param primaryIpAddress The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `privateIp`.
          * 
          * @return builder
          * 
@@ -751,7 +775,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIp Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
+         * @param privateIp Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
          * 
          * @return builder
          * 
@@ -765,7 +789,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIp Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
+         * @param privateIp Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
          * 
          * @return builder
          * 
@@ -778,7 +802,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIpAddresses Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+         * @param privateIpAddresses Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -789,7 +813,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIpAddresses Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+         * @param privateIpAddresses Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -799,7 +823,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIpAddresses Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+         * @param privateIpAddresses Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -809,7 +833,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIps Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+         * @param privateIps Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -823,7 +847,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIps Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+         * @param privateIps Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -836,7 +860,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIps Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+         * @param privateIps Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -849,7 +873,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIpsCount Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead
+         * @param privateIpsCount Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -863,7 +887,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param privateIpsCount Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead
+         * @param privateIpsCount Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -918,7 +942,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param secondaryPrivateIpAddressCount The number of private IP addresses that can be automatically created by ECS.
+         * @param secondaryPrivateIpAddressCount The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -929,7 +953,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param secondaryPrivateIpAddressCount The number of private IP addresses that can be automatically created by ECS.
+         * @param secondaryPrivateIpAddressCount The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
          * 
          * @return builder
          * 
@@ -939,7 +963,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroupIds The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+         * @param securityGroupIds The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+         * 
+         * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
          * 
          * @return builder
          * 
@@ -950,7 +976,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroupIds The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+         * @param securityGroupIds The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+         * 
+         * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
          * 
          * @return builder
          * 
@@ -960,7 +988,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroupIds The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+         * @param securityGroupIds The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+         * 
+         * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
          * 
          * @return builder
          * 
@@ -970,7 +1000,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroups Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+         * @param securityGroups Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+         * 
+         * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
          * 
          * @return builder
          * 
@@ -984,7 +1016,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroups Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+         * @param securityGroups Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+         * 
+         * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
          * 
          * @return builder
          * 
@@ -997,7 +1031,9 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param securityGroups Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+         * @param securityGroups Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+         * 
+         * &gt; **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
          * 
          * @return builder
          * 
@@ -1031,7 +1067,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the ENI.
+         * @param status (String) The status of the ENI.
          * 
          * @return builder
          * 
@@ -1042,7 +1078,7 @@ public final class EcsNetworkInterfaceState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status The status of the ENI.
+         * @param status (String) The status of the ENI.
          * 
          * @return builder
          * 

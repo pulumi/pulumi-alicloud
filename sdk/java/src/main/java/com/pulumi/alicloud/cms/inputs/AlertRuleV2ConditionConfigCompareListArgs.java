@@ -17,17 +17,9 @@ public final class AlertRuleV2ConditionConfigCompareListArgs extends com.pulumi.
 
     public static final AlertRuleV2ConditionConfigCompareListArgs Empty = new AlertRuleV2ConditionConfigCompareListArgs();
 
-    /**
-     * Aggregation Function
-     * 
-     */
     @Import(name="aggregate")
     private @Nullable Output<String> aggregate;
 
-    /**
-     * @return Aggregation Function
-     * 
-     */
     public Optional<Output<String>> aggregate() {
         return Optional.ofNullable(this.aggregate);
     }
@@ -40,14 +32,14 @@ public final class AlertRuleV2ConditionConfigCompareListArgs extends com.pulumi.
     }
 
     /**
-     * Threshold
+     * Threshold.
      * 
      */
     @Import(name="threshold")
     private @Nullable Output<Double> threshold;
 
     /**
-     * @return Threshold
+     * @return Threshold.
      * 
      */
     public Optional<Output<Double>> threshold() {
@@ -112,23 +104,11 @@ public final class AlertRuleV2ConditionConfigCompareListArgs extends com.pulumi.
             $ = new AlertRuleV2ConditionConfigCompareListArgs(Objects.requireNonNull(defaults));
         }
 
-        /**
-         * @param aggregate Aggregation Function
-         * 
-         * @return builder
-         * 
-         */
         public Builder aggregate(@Nullable Output<String> aggregate) {
             $.aggregate = aggregate;
             return this;
         }
 
-        /**
-         * @param aggregate Aggregation Function
-         * 
-         * @return builder
-         * 
-         */
         public Builder aggregate(String aggregate) {
             return aggregate(Output.of(aggregate));
         }
@@ -143,7 +123,7 @@ public final class AlertRuleV2ConditionConfigCompareListArgs extends com.pulumi.
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 
@@ -154,7 +134,7 @@ public final class AlertRuleV2ConditionConfigCompareListArgs extends com.pulumi.
         }
 
         /**
-         * @param threshold Threshold
+         * @param threshold Threshold.
          * 
          * @return builder
          * 

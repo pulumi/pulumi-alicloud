@@ -14,142 +14,148 @@ import java.util.Objects;
 @CustomType
 public final class GetOtsBackupPlansPlan {
     /**
-     * @return The Backup type. Valid values: `COMPLETE`.
+     * @return (String) The Backup type. Valid values: `COMPLETE`.
      * 
      */
     private String backupType;
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     private String createdTime;
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     private Boolean disabled;
     /**
-     * @return The ID of ots backup plan.
+     * @return (String) The ID of ots backup plan.
      * 
      */
     private String id;
     /**
-     * @return The ID of ots backup plan.
+     * @return (String) The ID of ots backup plan.
      * 
      */
     private String otsBackupPlanId;
     /**
-     * @return The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+     * @return (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
      * 
      */
     private String otsBackupPlanName;
+    /**
+     * @return The details about the Tablestore instance.
+     * 
+     */
     private List<GetOtsBackupPlansPlanOtsDetail> otsDetails;
     /**
-     * @return The Backup retention days, the minimum is 1.
+     * @return (String) The Backup retention days, the minimum is 1.
      * 
      */
     private String retention;
     /**
-     * @return The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     private String schedule;
     /**
-     * @return The type of the data source.
+     * @return (String) The type of the data source.
      * 
      */
     private String sourceType;
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
-     * *ots_detail - The details about the Tablestore instance.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     private String updatedTime;
     /**
-     * @return The ID of backup vault.
+     * @return The ID of backup vault the OtsBackupPlan used.
      * 
      */
     private String vaultId;
 
     private GetOtsBackupPlansPlan() {}
     /**
-     * @return The Backup type. Valid values: `COMPLETE`.
+     * @return (String) The Backup type. Valid values: `COMPLETE`.
      * 
      */
     public String backupType() {
         return this.backupType;
     }
     /**
-     * @return The creation time of the backup plan. UNIX time in seconds.
+     * @return (String) The creation time of the backup plan. UNIX time in seconds.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return Whether to be suspended. Valid values: `true`, `false`.
+     * @return (Bool) Whether to be suspended. Valid values: `true`, `false`.
      * 
      */
     public Boolean disabled() {
         return this.disabled;
     }
     /**
-     * @return The ID of ots backup plan.
+     * @return (String) The ID of ots backup plan.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of ots backup plan.
+     * @return (String) The ID of ots backup plan.
      * 
      */
     public String otsBackupPlanId() {
         return this.otsBackupPlanId;
     }
     /**
-     * @return The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
+     * @return (String) The name of the backup plan. 1~64 characters, the backup plan name of each data source type in a single warehouse required to be unique.
      * 
      */
     public String otsBackupPlanName() {
         return this.otsBackupPlanName;
     }
+    /**
+     * @return The details about the Tablestore instance.
+     * 
+     */
     public List<GetOtsBackupPlansPlanOtsDetail> otsDetails() {
         return this.otsDetails;
     }
     /**
-     * @return The Backup retention days, the minimum is 1.
+     * @return (String) The Backup retention days, the minimum is 1.
      * 
      */
     public String retention() {
         return this.retention;
     }
     /**
-     * @return The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
-     * * `startTime` Backup start time, UNIX time seconds.
+     * @return (String) The Backup strategy. Optional format: I|{startTime}|{interval}. It means to execute a backup task every {interval} starting from {startTime}. The backup task for the elapsed time will not be compensated. If the last backup task is not completed yet, the next backup task will not be triggered.
+     * - `startTime` Backup start time, UNIX time seconds.
      * 
      */
     public String schedule() {
         return this.schedule;
     }
     /**
-     * @return The type of the data source.
+     * @return (String) The type of the data source.
      * 
      */
     public String sourceType() {
         return this.sourceType;
     }
     /**
-     * @return The update time of the backup plan. UNIX time in seconds.
-     * *ots_detail - The details about the Tablestore instance.
+     * @return (String) The update time of the backup plan. UNIX time in seconds.
      * 
      */
     public String updatedTime() {
         return this.updatedTime;
     }
     /**
-     * @return The ID of backup vault.
+     * @return The ID of backup vault the OtsBackupPlan used.
      * 
      */
     public String vaultId() {

@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? AvailabilityZone { get; set; }
 
         /// <summary>
-        /// Disk category. Valid values: `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `CloudAuto`, `CloudEssdEntry`.
+        /// Disk category. Valid values: `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `CloudAuto`, `CloudEssdEntry`, `CloudRegionalDiskAuto`.
         /// </summary>
         [Input("category")]
         public string? Category { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.Ecs
         public string? DiskType { get; set; }
 
         /// <summary>
-        /// Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+        /// Specifies whether to check the validity of the request without actually making the request.request Default value: `False`. Valid values:
         /// </summary>
         [Input("dryRun")]
         public bool? DryRun { get; set; }
@@ -356,7 +356,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// Field `Type` has been deprecated from provider version 1.122.0. New field `DiskType` instead.
+        /// Field `Type` has been deprecated from provider version 1.122.0. New field `DiskType` instead. Valid values: `System`, `Data`, `All`.
         /// </summary>
         [Input("type")]
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.")]
@@ -402,7 +402,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? AvailabilityZone { get; set; }
 
         /// <summary>
-        /// Disk category. Valid values: `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `CloudAuto`, `CloudEssdEntry`.
+        /// Disk category. Valid values: `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `EphemeralSsd`, `CloudAuto`, `CloudEssdEntry`, `CloudRegionalDiskAuto`.
         /// </summary>
         [Input("category")]
         public Input<string>? Category { get; set; }
@@ -432,7 +432,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? DiskType { get; set; }
 
         /// <summary>
-        /// Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+        /// Specifies whether to check the validity of the request without actually making the request.request Default value: `False`. Valid values:
         /// </summary>
         [Input("dryRun")]
         public Input<bool>? DryRun { get; set; }
@@ -558,7 +558,7 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// Field `Type` has been deprecated from provider version 1.122.0. New field `DiskType` instead.
+        /// Field `Type` has been deprecated from provider version 1.122.0. New field `DiskType` instead. Valid values: `System`, `Data`, `All`.
         /// </summary>
         [Input("type")]
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.")]
@@ -582,50 +582,50 @@ namespace Pulumi.AliCloud.Ecs
     {
         public readonly ImmutableArray<string> AdditionalAttributes;
         /// <summary>
-        /// Query cloud disks based on the automatic snapshot policy ID.
+        /// (String) Query cloud disks based on the automatic snapshot policy ID.
         /// </summary>
         public readonly string? AutoSnapshotPolicyId;
         /// <summary>
-        /// Availability zone of the disk.
+        /// (String) Availability zone of the disk.
         /// </summary>
         [Obsolete(@"Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead")]
         public readonly string? AvailabilityZone;
         /// <summary>
-        /// Disk category.
+        /// (String) Disk category.
         /// </summary>
         public readonly string? Category;
         /// <summary>
-        /// Indicates whether the automatic snapshot is deleted when the disk is released.
+        /// (Bool) Indicates whether the automatic snapshot is deleted when the disk is released.
         /// </summary>
         public readonly bool? DeleteAutoSnapshot;
         /// <summary>
-        /// Indicates whether the disk is released together with the instance.
+        /// (Bool) Indicates whether the disk is released together with the instance.
         /// </summary>
         public readonly bool? DeleteWithInstance;
         /// <summary>
-        /// The disk name.
+        /// (String) The disk name.
         /// </summary>
         public readonly string? DiskName;
         /// <summary>
-        /// The type of the disk.
+        /// (String) The type of the disk.
         /// </summary>
         public readonly string? DiskType;
         /// <summary>
-        /// A list of Ecs Disks. Each element contains the following attributes:
+        /// A list of Ecs Disks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsDisksDiskResult> Disks;
         public readonly bool? DryRun;
         /// <summary>
-        /// Whether the disk implements an automatic snapshot policy.
+        /// (Bool) Whether the disk implements an automatic snapshot policy.
         /// </summary>
         public readonly bool? EnableAutoSnapshot;
         /// <summary>
-        /// Whether the disk implements an automatic snapshot policy.
+        /// (Bool) Whether the disk implements an automatic snapshot policy.
         /// </summary>
         public readonly bool? EnableAutomatedSnapshotPolicy;
         public readonly bool? EnableShared;
         /// <summary>
-        /// Indicate whether the disk is encrypted or not.
+        /// (String) Indicate whether the disk is encrypted or not.
         /// </summary>
         public readonly string? Encrypted;
         /// <summary>
@@ -634,16 +634,16 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The instance ID of the disk mount.
+        /// (String) The instance ID of the disk mount.
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
-        /// The ID of the KMS key that is used for the cloud disk.
+        /// (String) The ID of the KMS key that is used for the cloud disk.
         /// </summary>
         public readonly string? KmsKeyId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Disk names.
+        /// (List) A list of Disk names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
@@ -654,37 +654,37 @@ namespace Pulumi.AliCloud.Ecs
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// Payment method for disk.
+        /// (String) Payment method for disk.
         /// </summary>
         public readonly string? PaymentType;
         /// <summary>
-        /// Whether the disk is unmountable.
+        /// (Bool) Whether the disk is unmountable.
         /// </summary>
         public readonly bool? Portable;
         /// <summary>
-        /// The Id of resource group.
+        /// (String) The Id of resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+        /// (String) Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
         /// </summary>
         public readonly string? SnapshotId;
         /// <summary>
-        /// Current status.
+        /// (String) Current status.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A map of tags assigned to the disk.
+        /// (Map) A map of tags assigned to the disk.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         public readonly int TotalCount;
         /// <summary>
-        /// The type of the disk.
+        /// (String) The type of the disk.
         /// </summary>
         [Obsolete(@"Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.")]
         public readonly string? Type;
         /// <summary>
-        /// The zone id.
+        /// (String) The zone id.
         /// </summary>
         public readonly string? ZoneId;
 

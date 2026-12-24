@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetGreyTagRoutesRouteDubboRule {
     /**
-     * @return The conditional Patterns for Grayscale Rules.
+     * @return (String) The Conditional Patterns for Grayscale Rules.
      * 
      */
     private String condition;
     /**
-     * @return The service group.
+     * @return (String) The service group.
      * 
      */
     private String group;
@@ -28,31 +28,31 @@ public final class GetGreyTagRoutesRouteDubboRule {
      */
     private List<GetGreyTagRoutesRouteDubboRuleItem> items;
     /**
-     * @return The method name
+     * @return (String) The method name
      * 
      */
     private String methodName;
     /**
-     * @return The service name.
+     * @return (String) The service name.
      * 
      */
     private String serviceName;
     /**
-     * @return The service version.
+     * @return (String) The service version.
      * 
      */
     private String version;
 
     private GetGreyTagRoutesRouteDubboRule() {}
     /**
-     * @return The conditional Patterns for Grayscale Rules.
+     * @return (String) The Conditional Patterns for Grayscale Rules.
      * 
      */
     public String condition() {
         return this.condition;
     }
     /**
-     * @return The service group.
+     * @return (String) The service group.
      * 
      */
     public String group() {
@@ -66,21 +66,21 @@ public final class GetGreyTagRoutesRouteDubboRule {
         return this.items;
     }
     /**
-     * @return The method name
+     * @return (String) The method name
      * 
      */
     public String methodName() {
         return this.methodName;
     }
     /**
-     * @return The service name.
+     * @return (String) The service name.
      * 
      */
     public String serviceName() {
         return this.serviceName;
     }
     /**
-     * @return The service version.
+     * @return (String) The service version.
      * 
      */
     public String version() {

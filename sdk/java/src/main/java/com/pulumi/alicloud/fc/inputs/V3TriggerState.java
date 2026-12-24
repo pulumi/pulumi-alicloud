@@ -7,6 +7,7 @@ import com.pulumi.alicloud.fc.inputs.V3TriggerHttpTriggerArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,14 +18,14 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
     public static final V3TriggerState Empty = new V3TriggerState();
 
     /**
-     * Creation time
+     * (String) Creation time
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -65,15 +66,15 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
      * (Available since v1.234.0) HTTP trigger information
      * 
      */
-    @Import(name="httpTrigger")
-    private @Nullable Output<V3TriggerHttpTriggerArgs> httpTrigger;
+    @Import(name="httpTriggers")
+    private @Nullable Output<List<V3TriggerHttpTriggerArgs>> httpTriggers;
 
     /**
      * @return (Available since v1.234.0) HTTP trigger information
      * 
      */
-    public Optional<Output<V3TriggerHttpTriggerArgs>> httpTrigger() {
-        return Optional.ofNullable(this.httpTrigger);
+    public Optional<Output<List<V3TriggerHttpTriggerArgs>>> httpTriggers() {
+        return Optional.ofNullable(this.httpTriggers);
     }
 
     /**
@@ -92,14 +93,14 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.234.0) The last modified time of the trigger
+     * (String, Available since v1.234.0) The last modified time of the trigger
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return (Available since v1.234.0) The last modified time of the trigger
+     * @return (String, Available since v1.234.0) The last modified time of the trigger
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -137,14 +138,14 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the trigger
+     * (String) The state of the trigger
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the trigger
+     * @return (String) The state of the trigger
      * 
      */
     public Optional<Output<String>> status() {
@@ -152,14 +153,14 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.234.0) Resource identity of the function
+     * (String, Available since v1.234.0) Resource identity of the function
      * 
      */
     @Import(name="targetArn")
     private @Nullable Output<String> targetArn;
 
     /**
-     * @return (Available since v1.234.0) Resource identity of the function
+     * @return (String, Available since v1.234.0) Resource identity of the function
      * 
      */
     public Optional<Output<String>> targetArn() {
@@ -167,14 +168,14 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Trigger configuration. The configuration varies for different types of triggers.
+     * The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
      * 
      */
     @Import(name="triggerConfig")
     private @Nullable Output<String> triggerConfig;
 
     /**
-     * @return Trigger configuration. The configuration varies for different types of triggers.
+     * @return The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
      * 
      */
     public Optional<Output<String>> triggerConfig() {
@@ -182,14 +183,14 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.234.0) Trigger ID
+     * (String, Available since v1.234.0) Trigger ID
      * 
      */
     @Import(name="triggerId")
     private @Nullable Output<String> triggerId;
 
     /**
-     * @return (Available since v1.234.0) Trigger ID
+     * @return (String, Available since v1.234.0) Trigger ID
      * 
      */
     public Optional<Output<String>> triggerId() {
@@ -212,14 +213,14 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      * 
      */
     @Import(name="triggerType")
     private @Nullable Output<String> triggerType;
 
     /**
-     * @return The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * @return The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      * 
      */
     public Optional<Output<String>> triggerType() {
@@ -232,7 +233,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         this.createTime = $.createTime;
         this.description = $.description;
         this.functionName = $.functionName;
-        this.httpTrigger = $.httpTrigger;
+        this.httpTriggers = $.httpTriggers;
         this.invocationRole = $.invocationRole;
         this.lastModifiedTime = $.lastModifiedTime;
         this.qualifier = $.qualifier;
@@ -264,7 +265,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -275,7 +276,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time
+         * @param createTime (String) Creation time
          * 
          * @return builder
          * 
@@ -327,24 +328,34 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param httpTrigger (Available since v1.234.0) HTTP trigger information
+         * @param httpTriggers (Available since v1.234.0) HTTP trigger information
          * 
          * @return builder
          * 
          */
-        public Builder httpTrigger(@Nullable Output<V3TriggerHttpTriggerArgs> httpTrigger) {
-            $.httpTrigger = httpTrigger;
+        public Builder httpTriggers(@Nullable Output<List<V3TriggerHttpTriggerArgs>> httpTriggers) {
+            $.httpTriggers = httpTriggers;
             return this;
         }
 
         /**
-         * @param httpTrigger (Available since v1.234.0) HTTP trigger information
+         * @param httpTriggers (Available since v1.234.0) HTTP trigger information
          * 
          * @return builder
          * 
          */
-        public Builder httpTrigger(V3TriggerHttpTriggerArgs httpTrigger) {
-            return httpTrigger(Output.of(httpTrigger));
+        public Builder httpTriggers(List<V3TriggerHttpTriggerArgs> httpTriggers) {
+            return httpTriggers(Output.of(httpTriggers));
+        }
+
+        /**
+         * @param httpTriggers (Available since v1.234.0) HTTP trigger information
+         * 
+         * @return builder
+         * 
+         */
+        public Builder httpTriggers(V3TriggerHttpTriggerArgs... httpTriggers) {
+            return httpTriggers(List.of(httpTriggers));
         }
 
         /**
@@ -369,7 +380,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime (Available since v1.234.0) The last modified time of the trigger
+         * @param lastModifiedTime (String, Available since v1.234.0) The last modified time of the trigger
          * 
          * @return builder
          * 
@@ -380,7 +391,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime (Available since v1.234.0) The last modified time of the trigger
+         * @param lastModifiedTime (String, Available since v1.234.0) The last modified time of the trigger
          * 
          * @return builder
          * 
@@ -432,7 +443,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the trigger
+         * @param status (String) The state of the trigger
          * 
          * @return builder
          * 
@@ -443,7 +454,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the trigger
+         * @param status (String) The state of the trigger
          * 
          * @return builder
          * 
@@ -453,7 +464,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetArn (Available since v1.234.0) Resource identity of the function
+         * @param targetArn (String, Available since v1.234.0) Resource identity of the function
          * 
          * @return builder
          * 
@@ -464,7 +475,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param targetArn (Available since v1.234.0) Resource identity of the function
+         * @param targetArn (String, Available since v1.234.0) Resource identity of the function
          * 
          * @return builder
          * 
@@ -474,7 +485,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerConfig Trigger configuration. The configuration varies for different types of triggers.
+         * @param triggerConfig The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
          * 
          * @return builder
          * 
@@ -485,7 +496,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerConfig Trigger configuration. The configuration varies for different types of triggers.
+         * @param triggerConfig The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
          * 
          * @return builder
          * 
@@ -495,7 +506,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerId (Available since v1.234.0) Trigger ID
+         * @param triggerId (String, Available since v1.234.0) Trigger ID
          * 
          * @return builder
          * 
@@ -506,7 +517,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerId (Available since v1.234.0) Trigger ID
+         * @param triggerId (String, Available since v1.234.0) Trigger ID
          * 
          * @return builder
          * 
@@ -537,7 +548,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerType The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+         * @param triggerType The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
          * 
          * @return builder
          * 
@@ -548,7 +559,7 @@ public final class V3TriggerState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param triggerType The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+         * @param triggerType The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
          * 
          * @return builder
          * 

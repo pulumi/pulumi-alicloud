@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketInventoriesInventoryDestinationOssBucketDestination {
     /**
-     * @return The account ID granted by the Bucket owner.
+     * @return (String) The account ID granted by the Bucket owner.
      * 
      */
     private String accountId;
@@ -28,24 +28,24 @@ public final class GetBucketInventoriesInventoryDestinationOssBucketDestination 
      */
     private List<GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryption> encryptions;
     /**
-     * @return The file format of the manifest file.
+     * @return (String) The file format of the manifest file.
      * 
      */
     private String format;
     /**
-     * @return The match prefix of the filter rule.
+     * @return (String) The match prefix of the filter rule.
      * 
      */
     private String prefix;
     /**
-     * @return The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+     * @return (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
      * 
      */
     private String roleArn;
 
     private GetBucketInventoriesInventoryDestinationOssBucketDestination() {}
     /**
-     * @return The account ID granted by the Bucket owner.
+     * @return (String) The account ID granted by the Bucket owner.
      * 
      */
     public String accountId() {
@@ -66,21 +66,21 @@ public final class GetBucketInventoriesInventoryDestinationOssBucketDestination 
         return this.encryptions;
     }
     /**
-     * @return The file format of the manifest file.
+     * @return (String) The file format of the manifest file.
      * 
      */
     public String format() {
         return this.format;
     }
     /**
-     * @return The match prefix of the filter rule.
+     * @return (String) The match prefix of the filter rule.
      * 
      */
     public String prefix() {
         return this.prefix;
     }
     /**
-     * @return The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+     * @return (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
      * 
      */
     public String roleArn() {

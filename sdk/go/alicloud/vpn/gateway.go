@@ -22,6 +22,8 @@ import (
 //
 // > **NOTE:** Available since v1.13.0.
 //
+// > **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -124,45 +126,45 @@ type Gateway struct {
 	AutoPropagate pulumi.BoolPtrOutput `pulumi:"autoPropagate"`
 	// The Bandwidth specification of the VPN gateway. Unit: Mbps.  If you want to create a public VPN gateway, the value is 5, 10, 20, 50, 100, 200, 500, or 1000. If you want to create a private VPN gateway, the value is 200 or 1000.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
-	// The business status of the VPN gateway.
+	// (String) The business status of the VPN gateway.
 	BusinessStatus pulumi.StringOutput `pulumi:"businessStatus"`
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// The description of the VPN gateway.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+	// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
 	DisasterRecoveryInternetIp pulumi.StringOutput `pulumi:"disasterRecoveryInternetIp"`
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringOutput `pulumi:"disasterRecoveryVswitchId"`
-	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
 	EnableIpsec pulumi.BoolPtrOutput `pulumi:"enableIpsec"`
-	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	EnableSsl pulumi.BoolPtrOutput `pulumi:"enableSsl"`
-	// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+	// . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.
 	InstanceChargeType pulumi.StringOutput `pulumi:"instanceChargeType"`
-	// The internet ip of the VPN.
+	// (String) The internet ip of the VPN.
 	InternetIp pulumi.StringOutput `pulumi:"internetIp"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
 	NetworkType pulumi.StringOutput `pulumi:"networkType"`
-	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// Maximum number of clients.
 	SslConnections pulumi.IntOutput `pulumi:"sslConnections"`
-	// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+	// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
 	SslVpnInternetIp pulumi.StringOutput `pulumi:"sslVpnInternetIp"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The Tag of.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -170,7 +172,7 @@ type Gateway struct {
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
 	// The name of the VPN gateway.
 	VpnGatewayName pulumi.StringOutput `pulumi:"vpnGatewayName"`
-	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
 	VpnType pulumi.StringOutput `pulumi:"vpnType"`
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
@@ -218,45 +220,45 @@ type gatewayState struct {
 	AutoPropagate *bool `pulumi:"autoPropagate"`
 	// The Bandwidth specification of the VPN gateway. Unit: Mbps.  If you want to create a public VPN gateway, the value is 5, 10, 20, 50, 100, 200, 500, or 1000. If you want to create a private VPN gateway, the value is 200 or 1000.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// The business status of the VPN gateway.
+	// (String) The business status of the VPN gateway.
 	BusinessStatus *string `pulumi:"businessStatus"`
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime *int `pulumi:"createTime"`
 	// The description of the VPN gateway.
 	Description *string `pulumi:"description"`
-	// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+	// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
 	DisasterRecoveryInternetIp *string `pulumi:"disasterRecoveryInternetIp"`
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId *string `pulumi:"disasterRecoveryVswitchId"`
-	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
 	EnableIpsec *bool `pulumi:"enableIpsec"`
-	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	EnableSsl *bool `pulumi:"enableSsl"`
-	// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+	// . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// The internet ip of the VPN.
+	// (String) The internet ip of the VPN.
 	InternetIp *string `pulumi:"internetIp"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.
 	Name *string `pulumi:"name"`
-	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
 	NetworkType *string `pulumi:"networkType"`
-	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
 	Period *int `pulumi:"period"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Maximum number of clients.
 	SslConnections *int `pulumi:"sslConnections"`
-	// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+	// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
 	SslVpnInternetIp *string `pulumi:"sslVpnInternetIp"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The Tag of.
 	Tags map[string]string `pulumi:"tags"`
@@ -264,7 +266,7 @@ type gatewayState struct {
 	VpcId *string `pulumi:"vpcId"`
 	// The name of the VPN gateway.
 	VpnGatewayName *string `pulumi:"vpnGatewayName"`
-	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
 	VpnType *string `pulumi:"vpnType"`
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -277,45 +279,45 @@ type GatewayState struct {
 	AutoPropagate pulumi.BoolPtrInput
 	// The Bandwidth specification of the VPN gateway. Unit: Mbps.  If you want to create a public VPN gateway, the value is 5, 10, 20, 50, 100, 200, 500, or 1000. If you want to create a private VPN gateway, the value is 200 or 1000.
 	Bandwidth pulumi.IntPtrInput
-	// The business status of the VPN gateway.
+	// (String) The business status of the VPN gateway.
 	BusinessStatus pulumi.StringPtrInput
-	// The time when the VPN gateway was created.
+	// (Int) The time when the VPN gateway was created.
 	CreateTime pulumi.IntPtrInput
 	// The description of the VPN gateway.
 	Description pulumi.StringPtrInput
-	// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+	// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
 	DisasterRecoveryInternetIp pulumi.StringPtrInput
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringPtrInput
-	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
 	EnableIpsec pulumi.BoolPtrInput
-	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	EnableSsl pulumi.BoolPtrInput
-	// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+	// . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.
 	InstanceChargeType pulumi.StringPtrInput
-	// The internet ip of the VPN.
+	// (String) The internet ip of the VPN.
 	InternetIp pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.
 	Name pulumi.StringPtrInput
-	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
 	NetworkType pulumi.StringPtrInput
-	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringPtrInput
-	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
 	Period pulumi.IntPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
 	// Maximum number of clients.
 	SslConnections pulumi.IntPtrInput
-	// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+	// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
 	SslVpnInternetIp pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The Tag of.
 	Tags pulumi.StringMapInput
@@ -323,7 +325,7 @@ type GatewayState struct {
 	VpcId pulumi.StringPtrInput
 	// The name of the VPN gateway.
 	VpnGatewayName pulumi.StringPtrInput
-	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
 	VpnType pulumi.StringPtrInput
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringPtrInput
@@ -350,25 +352,25 @@ type gatewayArgs struct {
 	Description *string `pulumi:"description"`
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId *string `pulumi:"disasterRecoveryVswitchId"`
-	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
 	EnableIpsec *bool `pulumi:"enableIpsec"`
-	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	EnableSsl *bool `pulumi:"enableSsl"`
-	// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+	// . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.
 	Name *string `pulumi:"name"`
-	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
 	NetworkType *string `pulumi:"networkType"`
-	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType *string `pulumi:"paymentType"`
-	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
 	Period *int `pulumi:"period"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -380,7 +382,7 @@ type gatewayArgs struct {
 	VpcId string `pulumi:"vpcId"`
 	// The name of the VPN gateway.
 	VpnGatewayName *string `pulumi:"vpnGatewayName"`
-	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
 	VpnType *string `pulumi:"vpnType"`
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -398,25 +400,25 @@ type GatewayArgs struct {
 	Description pulumi.StringPtrInput
 	// The ID of the backup VSwitch to which the VPN gateway is attached.
 	DisasterRecoveryVswitchId pulumi.StringPtrInput
-	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+	// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
 	EnableIpsec pulumi.BoolPtrInput
-	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+	// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	EnableSsl pulumi.BoolPtrInput
-	// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+	// . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
 	//
 	// Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.
 	InstanceChargeType pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+	// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.
 	Name pulumi.StringPtrInput
-	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+	// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
 	NetworkType pulumi.StringPtrInput
-	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+	// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
 	PaymentType pulumi.StringPtrInput
-	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+	// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
 	Period pulumi.IntPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -428,7 +430,7 @@ type GatewayArgs struct {
 	VpcId pulumi.StringInput
 	// The name of the VPN gateway.
 	VpnGatewayName pulumi.StringPtrInput
-	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+	// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
 	VpnType pulumi.StringPtrInput
 	// The ID of the VSwitch to which the VPN gateway is attached.
 	VswitchId pulumi.StringPtrInput
@@ -536,12 +538,12 @@ func (o GatewayOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The business status of the VPN gateway.
+// (String) The business status of the VPN gateway.
 func (o GatewayOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The time when the VPN gateway was created.
+// (Int) The time when the VPN gateway was created.
 func (o GatewayOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -551,7 +553,7 @@ func (o GatewayOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
+// (String) The backup public IP address of the VPN gateway. The second IP address assigned by the system to create an IPsec-VPN connection. This parameter is returned only when the VPN gateway supports the dual-tunnel mode.
 func (o GatewayOutput) DisasterRecoveryInternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.DisasterRecoveryInternetIp }).(pulumi.StringOutput)
 }
@@ -561,48 +563,48 @@ func (o GatewayOutput) DisasterRecoveryVswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.DisasterRecoveryVswitchId }).(pulumi.StringOutput)
 }
 
-// Enable or Disable IPSec VPN. At least one type of VPN should be enabled.
+// Enable or Disable IPSec VPN. At least one type of VPN should be enabled. Default Value: `true`.
 func (o GatewayOutput) EnableIpsec() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.BoolPtrOutput { return v.EnableIpsec }).(pulumi.BoolPtrOutput)
 }
 
-// Enable or Disable SSL VPN.  At least one type of VPN should be enabled.
+// Enable or Disable SSL VPN.  At least one type of VPN should be enabled. Default Value: `false`.
 //
 // The following arguments will be discarded. Please use new fields as soon as possible:
 func (o GatewayOutput) EnableSsl() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.BoolPtrOutput { return v.EnableSsl }).(pulumi.BoolPtrOutput)
 }
 
-// . Field 'instance_charge_type' has been deprecated from provider version 1.216.0. New field 'payment_type' instead.
+// . Field `instanceChargeType` has been deprecated from provider version 1.216.0. New field `paymentType` instead. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`.
 //
 // Deprecated: Field 'instance_charge_type' has been deprecated since provider version 1.215.0. New field 'payment_type' instead.
 func (o GatewayOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// The internet ip of the VPN.
+// (String) The internet ip of the VPN.
 func (o GatewayOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.216.0. New field 'vpn_gateway_name' instead.
+// . Field `name` has been deprecated from provider version 1.216.0. New field `vpnGatewayName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'vpn_gateway_name' instead.
 func (o GatewayOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway.
+// The network type of the VPN gateway. Value:  public (default): public VPN gateway. private: private network VPN gateway. Valid values: `public`, `private`.
 func (o GatewayOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid.
+// Type of payment. Value: Subscription: prepaid PayAsYouGo: Post-paid. Valid values: `Subscription`, `PayAsYouGo`, `PostPaid`, `PrePaid`. This parameter conflicts with `instanceChargeType`.
 func (o GatewayOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The filed is only required while the InstanceChargeType is PrePaid. Valid values: [1-9, 12, 24, 36]. Default to 1.
+// The filed is only required while the InstanceChargeType is PrePaid. Valid values: `1-9`, `12`, `24`, `36`. Default to `1`.
 func (o GatewayOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
@@ -617,12 +619,12 @@ func (o GatewayOutput) SslConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.IntOutput { return v.SslConnections }).(pulumi.IntOutput)
 }
 
-// The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
+// (String) The IP address of the SSL-VPN connection. This parameter is returned only when the VPN gateway is a public VPN gateway and supports only the single-tunnel mode. In addition, the VPN gateway must have the SSL-VPN feature enabled.
 func (o GatewayOutput) SslVpnInternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.SslVpnInternetIp }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -642,7 +644,7 @@ func (o GatewayOutput) VpnGatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.VpnGatewayName }).(pulumi.StringOutput)
 }
 
-// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type.
+// The VPN gateway type. Value:  Normal (default): Normal type. NationalStandard: National Secret type. Valid values: `Normal`, `NationalStandard`.
 func (o GatewayOutput) VpnType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Gateway) pulumi.StringOutput { return v.VpnType }).(pulumi.StringOutput)
 }

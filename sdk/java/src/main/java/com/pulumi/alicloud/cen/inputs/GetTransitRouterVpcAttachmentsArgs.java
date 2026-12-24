@@ -63,6 +63,21 @@ public final class GetTransitRouterVpcAttachmentsArgs extends com.pulumi.resourc
     }
 
     /**
+     * The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     * 
+     */
+    @Import(name="orderType")
+    private @Nullable Output<String> orderType;
+
+    /**
+     * @return The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     * 
+     */
+    public Optional<Output<String>> orderType() {
+        return Optional.ofNullable(this.orderType);
+    }
+
+    /**
      * File name where to save data source results (after running `pulumi preview`).
      * 
      */
@@ -143,6 +158,7 @@ public final class GetTransitRouterVpcAttachmentsArgs extends com.pulumi.resourc
         this.cenId = $.cenId;
         this.ids = $.ids;
         this.nameRegex = $.nameRegex;
+        this.orderType = $.orderType;
         this.outputFile = $.outputFile;
         this.status = $.status;
         this.transitRouterAttachmentId = $.transitRouterAttachmentId;
@@ -239,6 +255,27 @@ public final class GetTransitRouterVpcAttachmentsArgs extends com.pulumi.resourc
          */
         public Builder nameRegex(String nameRegex) {
             return nameRegex(Output.of(nameRegex));
+        }
+
+        /**
+         * @param orderType The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder orderType(@Nullable Output<String> orderType) {
+            $.orderType = orderType;
+            return this;
+        }
+
+        /**
+         * @param orderType The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder orderType(String orderType) {
+            return orderType(Output.of(orderType));
         }
 
         /**

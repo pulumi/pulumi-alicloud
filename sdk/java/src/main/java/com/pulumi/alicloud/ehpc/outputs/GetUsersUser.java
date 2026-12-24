@@ -16,27 +16,27 @@ public final class GetUsersUser {
      */
     private String clusterId;
     /**
-     * @return The name of the permission group.
+     * @return (String) The name of the permission group.
      * 
      */
     private String group;
     /**
-     * @return The permission group ID.
+     * @return (String) The permission group ID.
      * 
      */
     private String groupId;
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     private String id;
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     private String userId;
     /**
-     * @return The username.
+     * @return (String) The username.
      * 
      */
     private String userName;
@@ -50,35 +50,35 @@ public final class GetUsersUser {
         return this.clusterId;
     }
     /**
-     * @return The name of the permission group.
+     * @return (String) The name of the permission group.
      * 
      */
     public String group() {
         return this.group;
     }
     /**
-     * @return The permission group ID.
+     * @return (String) The permission group ID.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public String userId() {
         return this.userId;
     }
     /**
-     * @return The username.
+     * @return (String) The username.
      * 
      */
     public String userName() {

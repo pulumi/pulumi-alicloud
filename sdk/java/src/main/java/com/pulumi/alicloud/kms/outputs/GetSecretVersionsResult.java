@@ -22,20 +22,20 @@ public final class GetSecretVersionsResult {
      */
     private String id;
     /**
-     * @return A list of Kms Secret Version ids.
+     * @return (List) A list of Kms Secret Version ids.
      * 
      */
     private List<String> ids;
     private @Nullable String includeDeprecated;
     private @Nullable String outputFile;
     /**
-     * @return The name of the secret.
+     * @return (String) The name of the secret.
      * 
      */
     private String secretName;
     private @Nullable String versionStage;
     /**
-     * @return A list of KMS Secret Versions. Each element contains the following attributes:
+     * @return A list of KMS Secret Versions.
      * 
      */
     private List<GetSecretVersionsVersion> versions;
@@ -52,7 +52,7 @@ public final class GetSecretVersionsResult {
         return this.id;
     }
     /**
-     * @return A list of Kms Secret Version ids.
+     * @return (List) A list of Kms Secret Version ids.
      * 
      */
     public List<String> ids() {
@@ -65,7 +65,7 @@ public final class GetSecretVersionsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the secret.
+     * @return (String) The name of the secret.
      * 
      */
     public String secretName() {
@@ -75,7 +75,7 @@ public final class GetSecretVersionsResult {
         return Optional.ofNullable(this.versionStage);
     }
     /**
-     * @return A list of KMS Secret Versions. Each element contains the following attributes:
+     * @return A list of KMS Secret Versions.
      * 
      */
     public List<GetSecretVersionsVersion> versions() {

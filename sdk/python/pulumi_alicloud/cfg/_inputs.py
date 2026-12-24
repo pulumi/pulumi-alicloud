@@ -417,7 +417,7 @@ class ReportTemplateReportScopeArgsDict(TypedDict):
     """
     match_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The matching logic. Currently, only In is supported.
+    The matching logic. Currently, only In is supported. Valid values: `In`.
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -435,7 +435,7 @@ class ReportTemplateReportScopeArgs:
                - AggregatorId
                - CompliancePackId
                - RuleId
-        :param pulumi.Input[_builtins.str] match_type: The matching logic. Currently, only In is supported.
+        :param pulumi.Input[_builtins.str] match_type: The matching logic. Currently, only In is supported. Valid values: `In`.
         :param pulumi.Input[_builtins.str] value: The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
         """
         if key is not None:
@@ -464,7 +464,7 @@ class ReportTemplateReportScopeArgs:
     @pulumi.getter(name="matchType")
     def match_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The matching logic. Currently, only In is supported.
+        The matching logic. Currently, only In is supported. Valid values: `In`.
         """
         return pulumi.get(self, "match_type")
 
@@ -488,11 +488,11 @@ class ReportTemplateReportScopeArgs:
 class RuleComplianceArgsDict(TypedDict):
     compliance_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+    (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
     """
     count: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The count of compliance.
+    (Int) The count of compliance.
     """
 
 @pulumi.input_type
@@ -501,8 +501,8 @@ class RuleComplianceArgs:
                  compliance_type: pulumi.Input[Optional[_builtins.str]] = None,
                  count: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] compliance_type: The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
-        :param pulumi.Input[_builtins.int] count: The count of compliance.
+        :param pulumi.Input[_builtins.str] compliance_type: (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+        :param pulumi.Input[_builtins.int] count: (Int) The count of compliance.
         """
         if compliance_type is not None:
             pulumi.set(__self__, "compliance_type", compliance_type)
@@ -513,7 +513,7 @@ class RuleComplianceArgs:
     @pulumi.getter(name="complianceType")
     def compliance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+        (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
         """
         return pulumi.get(self, "compliance_type")
 
@@ -525,7 +525,7 @@ class RuleComplianceArgs:
     @pulumi.getter
     def count(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The count of compliance.
+        (Int) The count of compliance.
         """
         return pulumi.get(self, "count")
 

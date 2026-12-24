@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
     public sealed class GetTopicsTopicResult
     {
         /// <summary>
-        /// The id of the topic.
+        /// (String) The id of the topic.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        /// (Bool) Indicates whether namespaces are available. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
         /// </summary>
         public readonly bool IndependentNaming;
         /// <summary>
@@ -26,27 +26,27 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        /// (Int) The type of the message. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
         /// </summary>
         public readonly int MessageType;
         /// <summary>
-        /// The ID of the topic owner, which is the Alibaba Cloud UID.
+        /// (String) The ID of the topic owner, which is the Alibaba Cloud UID.
         /// </summary>
         public readonly string Owner;
         /// <summary>
-        /// This attribute is used to set the read-write mode for the topic.
+        /// (Int) This attribute is used to set the read-write mode for the topic.
         /// </summary>
         public readonly int Perm;
         /// <summary>
-        /// The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
+        /// (Int) The relation ID. Read [Fields in PublishInfoDo](https://www.alibabacloud.com/help/doc-detail/29590.html) for further details.
         /// </summary>
         public readonly int Relation;
         /// <summary>
-        /// The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
+        /// (String) The name of the relation, for example, owner, publishable, subscribable, and publishable and subscribable.
         /// </summary>
         public readonly string RelationName;
         /// <summary>
-        /// Remark of the topic.
+        /// (String) Remark of the topic.
         /// </summary>
         public readonly string Remark;
         /// <summary>
@@ -54,11 +54,11 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The name of the topic.
+        /// (String) The name of the topic.
         /// </summary>
         public readonly string Topic;
         /// <summary>
-        /// The name of the topic.
+        /// (String) The name of the topic.
         /// </summary>
         public readonly string TopicName;
 

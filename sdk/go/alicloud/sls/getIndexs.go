@@ -153,9 +153,9 @@ type GetIndexsArgs struct {
 type GetIndexsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Index IDs.
+	// (List) A list of Index IDs.
 	Ids []string `pulumi:"ids"`
-	// A list of Index Entries. Each element contains the following attributes:
+	// A list of Index Entries.
 	Indexs       []GetIndexsIndex `pulumi:"indexs"`
 	LogstoreName string           `pulumi:"logstoreName"`
 	OutputFile   *string          `pulumi:"outputFile"`
@@ -203,12 +203,12 @@ func (o GetIndexsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIndexsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Index IDs.
+// (List) A list of Index IDs.
 func (o GetIndexsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIndexsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Index Entries. Each element contains the following attributes:
+// A list of Index Entries.
 func (o GetIndexsResultOutput) Indexs() GetIndexsIndexArrayOutput {
 	return o.ApplyT(func(v GetIndexsResult) []GetIndexsIndex { return v.Indexs }).(GetIndexsIndexArrayOutput)
 }

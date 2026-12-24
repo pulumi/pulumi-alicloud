@@ -38,14 +38,14 @@ public final class TransitRouterRouteEntryState extends com.pulumi.resources.Res
     }
 
     /**
-     * The associating status of the Transit Router.
+     * (String) The associating status of the Transit Router.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The associating status of the Transit Router.
+     * @return (String) The associating status of the Transit Router.
      * 
      */
     public Optional<Output<String>> status() {
@@ -83,14 +83,14 @@ public final class TransitRouterRouteEntryState extends com.pulumi.resources.Res
     }
 
     /**
-     * The ID of the route entry.
+     * (String) The ID of the route entry.
      * 
      */
     @Import(name="transitRouterRouteEntryId")
     private @Nullable Output<String> transitRouterRouteEntryId;
 
     /**
-     * @return The ID of the route entry.
+     * @return (String) The ID of the route entry.
      * 
      */
     public Optional<Output<String>> transitRouterRouteEntryId() {
@@ -217,7 +217,7 @@ public final class TransitRouterRouteEntryState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The associating status of the Transit Router.
+         * @param status (String) The associating status of the Transit Router.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class TransitRouterRouteEntryState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status The associating status of the Transit Router.
+         * @param status (String) The associating status of the Transit Router.
          * 
          * @return builder
          * 
@@ -280,7 +280,7 @@ public final class TransitRouterRouteEntryState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param transitRouterRouteEntryId The ID of the route entry.
+         * @param transitRouterRouteEntryId (String) The ID of the route entry.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class TransitRouterRouteEntryState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param transitRouterRouteEntryId The ID of the route entry.
+         * @param transitRouterRouteEntryId (String) The ID of the route entry.
          * 
          * @return builder
          * 

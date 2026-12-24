@@ -8,6 +8,7 @@ import com.pulumi.alicloud.ots.TableArgs;
 import com.pulumi.alicloud.ots.inputs.TableState;
 import com.pulumi.alicloud.ots.outputs.TableDefinedColumn;
 import com.pulumi.alicloud.ots.outputs.TablePrimaryKey;
+import com.pulumi.alicloud.ots.outputs.TableStreamSpecification;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -22,10 +23,14 @@ import javax.annotation.Nullable;
 /**
  * Provides an OTS table resource.
  * 
- * &gt; **NOTE:** From Provider version 1.10.0, the provider field &#39;ots_instance_name&#39; has been deprecated and
- * you should use resource alicloud_ots_table&#39;s new field &#39;instance_name&#39; and &#39;table_name&#39; to re-import this resource.
+ * &gt; **NOTE:** From Provider version 1.10.0, the provider field `otsInstanceName` has been deprecated and
+ * you should use resource alicloud_ots_table&#39;s new field `instanceName` and `tableName` to re-import this resource.
  * 
  * &gt; **NOTE:** Available since v1.9.2.
+ * 
+ * &gt; **NOTE:** Stream enabled outside Terraform, for example by an OTS tunnel, is preserved while it is unmanaged. A configured `streamSpecification` block is managed by Terraform. Importing a table with Stream enabled adopts that Stream into Terraform management immediately, so include the desired block in the configuration; without it, the next plan proposes removing Stream. Removing a managed block or setting `enableStream = false` disables Stream explicitly.
+ * 
+ * &gt; **NOTE:** A table can have at most one primary key with `autoIncrement` enabled, the primary key with `autoIncrement` enabled cannot be the first primary key (the partition key) of the table, and `enableLocalTxn` cannot be enabled together with a primary key that enables `autoIncrement`.
  * 
  * ## Example Usage
  * 
@@ -44,6 +49,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.ots.TableArgs;
  * import com.pulumi.alicloud.ots.inputs.TablePrimaryKeyArgs;
  * import com.pulumi.alicloud.ots.inputs.TableDefinedColumnArgs;
+ * import com.pulumi.alicloud.ots.inputs.TableStreamSpecificationArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -76,7 +82,7 @@ import javax.annotation.Nullable;
  * 
  *         var defaultTable = new Table("defaultTable", TableArgs.builder()
  *             .instanceName(defaultInstance.name())
- *             .tableName("tf_example")
+ *             .tableName("terraform_example")
  *             .timeToLive(-1)
  *             .maxVersion(1)
  *             .enableSse(true)
@@ -107,6 +113,137 @@ import javax.annotation.Nullable;
  *                     .name("col3")
  *                     .type("Binary")
  *                     .build())
+ *             .streamSpecification(TableStreamSpecificationArgs.builder()
+ *                 .enableStream(true)
+ *                 .expirationTime(24)
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Auto-Increment Primary Key
+ * 
+ * The following example creates a table whose second primary key column is an auto-increment column. The first primary key column is the partition key and cannot be auto-incremented.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.random.Integer;
+ * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.alicloud.ots.Instance;
+ * import com.pulumi.alicloud.ots.InstanceArgs;
+ * import com.pulumi.alicloud.ots.Table;
+ * import com.pulumi.alicloud.ots.TableArgs;
+ * import com.pulumi.alicloud.ots.inputs.TablePrimaryKeyArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var config = ctx.config();
+ *         final var name = config.get("name").orElse("tf-example");
+ *         var default_ = new Integer("default", IntegerArgs.builder()
+ *             .min(10000)
+ *             .max(99999)
+ *             .build());
+ * 
+ *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+ *             .name(String.format("%s-%s", name,default_.get("result")))
+ *             .description(name)
+ *             .accessedBy("Any")
+ *             .build());
+ * 
+ *         var defaultTable = new Table("defaultTable", TableArgs.builder()
+ *             .instanceName(defaultInstance.name())
+ *             .tableName("terraform_example_auto_increment")
+ *             .timeToLive(-1)
+ *             .maxVersion(1)
+ *             .primaryKeys(            
+ *                 TablePrimaryKeyArgs.builder()
+ *                     .name("pk1")
+ *                     .type("Integer")
+ *                     .build(),
+ *                 TablePrimaryKeyArgs.builder()
+ *                     .name("pk2")
+ *                     .type("Integer")
+ *                     .autoIncrement(true)
+ *                     .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
+ * ### Local Transaction
+ * 
+ * The following example creates a table with local transactions enabled.
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.random.Integer;
+ * import com.pulumi.random.IntegerArgs;
+ * import com.pulumi.alicloud.ots.Instance;
+ * import com.pulumi.alicloud.ots.InstanceArgs;
+ * import com.pulumi.alicloud.ots.Table;
+ * import com.pulumi.alicloud.ots.TableArgs;
+ * import com.pulumi.alicloud.ots.inputs.TablePrimaryKeyArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         final var config = ctx.config();
+ *         final var name = config.get("name").orElse("tf-example");
+ *         var default_ = new Integer("default", IntegerArgs.builder()
+ *             .min(10000)
+ *             .max(99999)
+ *             .build());
+ * 
+ *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
+ *             .name(String.format("%s-%s", name,default_.get("result")))
+ *             .description(name)
+ *             .accessedBy("Any")
+ *             .build());
+ * 
+ *         var defaultTable = new Table("defaultTable", TableArgs.builder()
+ *             .instanceName(defaultInstance.name())
+ *             .tableName("terraform_example_local_txn")
+ *             .timeToLive(-1)
+ *             .maxVersion(1)
+ *             .enableLocalTxn(true)
+ *             .primaryKeys(TablePrimaryKeyArgs.builder()
+ *                 .name("pk1")
+ *                 .type("Integer")
+ *                 .build())
  *             .build());
  * 
  *     }
@@ -156,28 +293,42 @@ public class Table extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.definedColumns);
     }
     /**
-     * The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+     * The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
      * 
      */
     @Export(name="deviationCellVersionInSec", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> deviationCellVersionInSec;
 
     /**
-     * @return The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+     * @return The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
      * 
      */
     public Output<Optional<String>> deviationCellVersionInSec() {
         return Codegen.optional(this.deviationCellVersionInSec);
     }
     /**
-     * Whether enable OTS server side encryption. Default value is false.
+     * Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+     * 
+     */
+    @Export(name="enableLocalTxn", refs={Boolean.class}, tree="[0]")
+    private Output</* @Nullable */ Boolean> enableLocalTxn;
+
+    /**
+     * @return Specifies whether to enable local transactions for the table. Defaults to `false`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `false` in state and declaring `true` for an imported table forces a new resource.
+     * 
+     */
+    public Output<Optional<Boolean>> enableLocalTxn() {
+        return Codegen.optional(this.enableLocalTxn);
+    }
+    /**
+     * Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Export(name="enableSse", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enableSse;
 
     /**
-     * @return Whether enable OTS server side encryption. Default value is false.
+     * @return Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Output<Optional<Boolean>> enableSse() {
@@ -226,46 +377,74 @@ public class Table extends com.pulumi.resources.CustomResource {
         return this.primaryKeys;
     }
     /**
-     * . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Export(name="sseKeyId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sseKeyId;
 
     /**
-     * @return . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * @return . The key ID of secret. `sseKeyId` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Output<Optional<String>> sseKeyId() {
         return Codegen.optional(this.sseKeyId);
     }
     /**
-     * The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+     * The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Export(name="sseKeyType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sseKeyType;
 
     /**
-     * @return The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+     * @return The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Output<Optional<String>> sseKeyType() {
         return Codegen.optional(this.sseKeyType);
     }
     /**
-     * The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     @Export(name="sseRoleArn", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sseRoleArn;
 
     /**
-     * @return The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`.
+     * @return The arn of role that can access kms service. `sseRoleArn` is valid only when `sseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
      * 
      */
     public Output<Optional<String>> sseRoleArn() {
         return Codegen.optional(this.sseRoleArn);
+    }
+    /**
+     * The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `streamSpecification` below.
+     * 
+     */
+    @Export(name="streamSpecification", refs={TableStreamSpecification.class}, tree="[0]")
+    private Output</* @Nullable */ TableStreamSpecification> streamSpecification;
+
+    /**
+     * @return The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `streamSpecification` below.
+     * 
+     */
+    public Output<Optional<TableStreamSpecification>> streamSpecification() {
+        return Codegen.optional(this.streamSpecification);
+    }
+    /**
+     * (Bool) Whether Terraform manages the table&#39;s Stream configuration. It is `true` when the configuration declares a `streamSpecification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+     * 
+     */
+    @Export(name="streamSpecificationManaged", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> streamSpecificationManaged;
+
+    /**
+     * @return (Bool) Whether Terraform manages the table&#39;s Stream configuration. It is `true` when the configuration declares a `streamSpecification` block or when an imported table already has Stream enabled. It is `false` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+     * 
+     */
+    public Output<Boolean> streamSpecificationManaged() {
+        return this.streamSpecificationManaged;
     }
     /**
      * The table name of the OTS instance. If changed, a new table would be created.

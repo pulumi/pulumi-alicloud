@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketWebsiteResult
     {
         /// <summary>
-        /// Key of the HTML document containing the error page.
+        /// (String) Key of the HTML document containing the error page.
         /// </summary>
         public readonly string ErrorDocument;
         /// <summary>
-        /// Key of the HTML document containing the home page.
+        /// (String) Key of the HTML document containing the home page.
         /// </summary>
         public readonly string IndexDocument;
 

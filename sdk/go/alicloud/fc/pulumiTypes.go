@@ -153,9 +153,9 @@ func (o AliasRoutingConfigPtrOutput) AdditionalVersionWeights() pulumi.Float64Ma
 type CustomDomainCertConfig struct {
 	// The name of the certificate, used to distinguish different certificates.
 	CertName string `pulumi:"certName"`
-	// Certificate data of the HTTPS certificates, follow the 'pem' format.
+	// Certificate data of the HTTPS certificates, follow the `pem` format.
 	Certificate string `pulumi:"certificate"`
-	// Private key of the HTTPS certificates, follow the 'pem' format.
+	// Private key of the HTTPS certificates, follow the `pem` format.
 	PrivateKey string `pulumi:"privateKey"`
 }
 
@@ -173,9 +173,9 @@ type CustomDomainCertConfigInput interface {
 type CustomDomainCertConfigArgs struct {
 	// The name of the certificate, used to distinguish different certificates.
 	CertName pulumi.StringInput `pulumi:"certName"`
-	// Certificate data of the HTTPS certificates, follow the 'pem' format.
+	// Certificate data of the HTTPS certificates, follow the `pem` format.
 	Certificate pulumi.StringInput `pulumi:"certificate"`
-	// Private key of the HTTPS certificates, follow the 'pem' format.
+	// Private key of the HTTPS certificates, follow the `pem` format.
 	PrivateKey pulumi.StringInput `pulumi:"privateKey"`
 }
 
@@ -261,12 +261,12 @@ func (o CustomDomainCertConfigOutput) CertName() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainCertConfig) string { return v.CertName }).(pulumi.StringOutput)
 }
 
-// Certificate data of the HTTPS certificates, follow the 'pem' format.
+// Certificate data of the HTTPS certificates, follow the `pem` format.
 func (o CustomDomainCertConfigOutput) Certificate() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainCertConfig) string { return v.Certificate }).(pulumi.StringOutput)
 }
 
-// Private key of the HTTPS certificates, follow the 'pem' format.
+// Private key of the HTTPS certificates, follow the `pem` format.
 func (o CustomDomainCertConfigOutput) PrivateKey() pulumi.StringOutput {
 	return o.ApplyT(func(v CustomDomainCertConfig) string { return v.PrivateKey }).(pulumi.StringOutput)
 }
@@ -305,7 +305,7 @@ func (o CustomDomainCertConfigPtrOutput) CertName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Certificate data of the HTTPS certificates, follow the 'pem' format.
+// Certificate data of the HTTPS certificates, follow the `pem` format.
 func (o CustomDomainCertConfigPtrOutput) Certificate() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CustomDomainCertConfig) *string {
 		if v == nil {
@@ -315,7 +315,7 @@ func (o CustomDomainCertConfigPtrOutput) Certificate() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Private key of the HTTPS certificates, follow the 'pem' format.
+// Private key of the HTTPS certificates, follow the `pem` format.
 func (o CustomDomainCertConfigPtrOutput) PrivateKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CustomDomainCertConfig) *string {
 		if v == nil {
@@ -1543,7 +1543,7 @@ func (o ServiceNasConfigMountPointArrayOutput) Index(i pulumi.IntInput) ServiceN
 }
 
 type ServiceTracingConfig struct {
-	// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+	// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
 	Params map[string]string `pulumi:"params"`
 	// Tracing protocol type. Currently, only Jaeger is supported.
 	Type string `pulumi:"type"`
@@ -1561,7 +1561,7 @@ type ServiceTracingConfigInput interface {
 }
 
 type ServiceTracingConfigArgs struct {
-	// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+	// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
 	Params pulumi.StringMapInput `pulumi:"params"`
 	// Tracing protocol type. Currently, only Jaeger is supported.
 	Type pulumi.StringInput `pulumi:"type"`
@@ -1644,7 +1644,7 @@ func (o ServiceTracingConfigOutput) ToServiceTracingConfigPtrOutputWithContext(c
 	}).(ServiceTracingConfigPtrOutput)
 }
 
-// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
 func (o ServiceTracingConfigOutput) Params() pulumi.StringMapOutput {
 	return o.ApplyT(func(v ServiceTracingConfig) map[string]string { return v.Params }).(pulumi.StringMapOutput)
 }
@@ -1678,7 +1678,7 @@ func (o ServiceTracingConfigPtrOutput) Elem() ServiceTracingConfigOutput {
 	}).(ServiceTracingConfigOutput)
 }
 
-// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+// Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
 func (o ServiceTracingConfigPtrOutput) Params() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ServiceTracingConfig) map[string]string {
 		if v == nil {
@@ -3837,7 +3837,7 @@ func (o V3AsyncInvokeConfigDestinationConfigOnSuccessPtrOutput) Destination() pu
 type V3CustomDomainAuthConfig struct {
 	// Authentication Information
 	AuthInfo *string `pulumi:"authInfo"`
-	// Authentication type. anonymous, function, or jwt.
+	// Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
 	AuthType *string `pulumi:"authType"`
 }
 
@@ -3855,7 +3855,7 @@ type V3CustomDomainAuthConfigInput interface {
 type V3CustomDomainAuthConfigArgs struct {
 	// Authentication Information
 	AuthInfo pulumi.StringPtrInput `pulumi:"authInfo"`
-	// Authentication type. anonymous, function, or jwt.
+	// Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
 	AuthType pulumi.StringPtrInput `pulumi:"authType"`
 }
 
@@ -3941,7 +3941,7 @@ func (o V3CustomDomainAuthConfigOutput) AuthInfo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3CustomDomainAuthConfig) *string { return v.AuthInfo }).(pulumi.StringPtrOutput)
 }
 
-// Authentication type. anonymous, function, or jwt.
+// Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
 func (o V3CustomDomainAuthConfigOutput) AuthType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3CustomDomainAuthConfig) *string { return v.AuthType }).(pulumi.StringPtrOutput)
 }
@@ -3980,7 +3980,7 @@ func (o V3CustomDomainAuthConfigPtrOutput) AuthInfo() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Authentication type. anonymous, function, or jwt.
+// Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
 func (o V3CustomDomainAuthConfigPtrOutput) AuthType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3CustomDomainAuthConfig) *string {
 		if v == nil {
@@ -5171,9 +5171,9 @@ func (o V3CustomDomainRouteConfigRouteRewriteConfigWildcardRuleArrayOutput) Inde
 type V3CustomDomainTlsConfig struct {
 	// List of TLS cipher suites
 	CipherSuites []string `pulumi:"cipherSuites"`
-	// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+	// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 	MaxVersion *string `pulumi:"maxVersion"`
-	// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+	// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 	MinVersion *string `pulumi:"minVersion"`
 }
 
@@ -5191,9 +5191,9 @@ type V3CustomDomainTlsConfigInput interface {
 type V3CustomDomainTlsConfigArgs struct {
 	// List of TLS cipher suites
 	CipherSuites pulumi.StringArrayInput `pulumi:"cipherSuites"`
-	// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+	// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 	MaxVersion pulumi.StringPtrInput `pulumi:"maxVersion"`
-	// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+	// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 	MinVersion pulumi.StringPtrInput `pulumi:"minVersion"`
 }
 
@@ -5279,12 +5279,12 @@ func (o V3CustomDomainTlsConfigOutput) CipherSuites() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v V3CustomDomainTlsConfig) []string { return v.CipherSuites }).(pulumi.StringArrayOutput)
 }
 
-// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 func (o V3CustomDomainTlsConfigOutput) MaxVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3CustomDomainTlsConfig) *string { return v.MaxVersion }).(pulumi.StringPtrOutput)
 }
 
-// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 func (o V3CustomDomainTlsConfigOutput) MinVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3CustomDomainTlsConfig) *string { return v.MinVersion }).(pulumi.StringPtrOutput)
 }
@@ -5323,7 +5323,7 @@ func (o V3CustomDomainTlsConfigPtrOutput) CipherSuites() pulumi.StringArrayOutpu
 	}).(pulumi.StringArrayOutput)
 }
 
-// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+// The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 func (o V3CustomDomainTlsConfigPtrOutput) MaxVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3CustomDomainTlsConfig) *string {
 		if v == nil {
@@ -5333,7 +5333,7 @@ func (o V3CustomDomainTlsConfigPtrOutput) MaxVersion() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+// TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
 func (o V3CustomDomainTlsConfigPtrOutput) MinVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3CustomDomainTlsConfig) *string {
 		if v == nil {
@@ -5678,8 +5678,8 @@ type V3FunctionCustomContainerConfig struct {
 	// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
 	//
 	// Deprecated: Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
-	AccelerationInfo *V3FunctionCustomContainerConfigAccelerationInfo `pulumi:"accelerationInfo"`
-	// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+	AccelerationInfos []V3FunctionCustomContainerConfigAccelerationInfo `pulumi:"accelerationInfos"`
+	// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
 	//
 	// Deprecated: Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
 	AccelerationType *string `pulumi:"accelerationType"`
@@ -5699,7 +5699,7 @@ type V3FunctionCustomContainerConfig struct {
 	Port *int `pulumi:"port"`
 	// The configuration of the custom image registry. See `registryConfig` below.
 	RegistryConfig *V3FunctionCustomContainerConfigRegistryConfig `pulumi:"registryConfig"`
-	// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+	// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
 	ResolvedImageUri *string `pulumi:"resolvedImageUri"`
 }
 
@@ -5718,8 +5718,8 @@ type V3FunctionCustomContainerConfigArgs struct {
 	// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
 	//
 	// Deprecated: Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
-	AccelerationInfo V3FunctionCustomContainerConfigAccelerationInfoPtrInput `pulumi:"accelerationInfo"`
-	// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+	AccelerationInfos V3FunctionCustomContainerConfigAccelerationInfoArrayInput `pulumi:"accelerationInfos"`
+	// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
 	//
 	// Deprecated: Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
 	AccelerationType pulumi.StringPtrInput `pulumi:"accelerationType"`
@@ -5739,7 +5739,7 @@ type V3FunctionCustomContainerConfigArgs struct {
 	Port pulumi.IntPtrInput `pulumi:"port"`
 	// The configuration of the custom image registry. See `registryConfig` below.
 	RegistryConfig V3FunctionCustomContainerConfigRegistryConfigPtrInput `pulumi:"registryConfig"`
-	// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+	// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
 	ResolvedImageUri pulumi.StringPtrInput `pulumi:"resolvedImageUri"`
 }
 
@@ -5823,13 +5823,13 @@ func (o V3FunctionCustomContainerConfigOutput) ToV3FunctionCustomContainerConfig
 // (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
 //
 // Deprecated: Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
-func (o V3FunctionCustomContainerConfigOutput) AccelerationInfo() V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return o.ApplyT(func(v V3FunctionCustomContainerConfig) *V3FunctionCustomContainerConfigAccelerationInfo {
-		return v.AccelerationInfo
-	}).(V3FunctionCustomContainerConfigAccelerationInfoPtrOutput)
+func (o V3FunctionCustomContainerConfigOutput) AccelerationInfos() V3FunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return o.ApplyT(func(v V3FunctionCustomContainerConfig) []V3FunctionCustomContainerConfigAccelerationInfo {
+		return v.AccelerationInfos
+	}).(V3FunctionCustomContainerConfigAccelerationInfoArrayOutput)
 }
 
-// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
 //
 // Deprecated: Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
 func (o V3FunctionCustomContainerConfigOutput) AccelerationType() pulumi.StringPtrOutput {
@@ -5877,7 +5877,7 @@ func (o V3FunctionCustomContainerConfigOutput) RegistryConfig() V3FunctionCustom
 	}).(V3FunctionCustomContainerConfigRegistryConfigPtrOutput)
 }
 
-// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
 func (o V3FunctionCustomContainerConfigOutput) ResolvedImageUri() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3FunctionCustomContainerConfig) *string { return v.ResolvedImageUri }).(pulumi.StringPtrOutput)
 }
@@ -5909,16 +5909,16 @@ func (o V3FunctionCustomContainerConfigPtrOutput) Elem() V3FunctionCustomContain
 // (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
 //
 // Deprecated: Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
-func (o V3FunctionCustomContainerConfigPtrOutput) AccelerationInfo() V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return o.ApplyT(func(v *V3FunctionCustomContainerConfig) *V3FunctionCustomContainerConfigAccelerationInfo {
+func (o V3FunctionCustomContainerConfigPtrOutput) AccelerationInfos() V3FunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return o.ApplyT(func(v *V3FunctionCustomContainerConfig) []V3FunctionCustomContainerConfigAccelerationInfo {
 		if v == nil {
 			return nil
 		}
-		return v.AccelerationInfo
-	}).(V3FunctionCustomContainerConfigAccelerationInfoPtrOutput)
+		return v.AccelerationInfos
+	}).(V3FunctionCustomContainerConfigAccelerationInfoArrayOutput)
 }
 
-// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
 //
 // Deprecated: Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
 func (o V3FunctionCustomContainerConfigPtrOutput) AccelerationType() pulumi.StringPtrOutput {
@@ -6002,7 +6002,7 @@ func (o V3FunctionCustomContainerConfigPtrOutput) RegistryConfig() V3FunctionCus
 	}).(V3FunctionCustomContainerConfigRegistryConfigPtrOutput)
 }
 
-// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
 func (o V3FunctionCustomContainerConfigPtrOutput) ResolvedImageUri() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3FunctionCustomContainerConfig) *string {
 		if v == nil {
@@ -6013,7 +6013,7 @@ func (o V3FunctionCustomContainerConfigPtrOutput) ResolvedImageUri() pulumi.Stri
 }
 
 type V3FunctionCustomContainerConfigAccelerationInfo struct {
-	// Image Acceleration Status (Deprecated)
+	// (Deprecated, String) Image Acceleration Status (Deprecated)
 	//
 	// Deprecated: Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)
 	Status *string `pulumi:"status"`
@@ -6031,7 +6031,7 @@ type V3FunctionCustomContainerConfigAccelerationInfoInput interface {
 }
 
 type V3FunctionCustomContainerConfigAccelerationInfoArgs struct {
-	// Image Acceleration Status (Deprecated)
+	// (Deprecated, String) Image Acceleration Status (Deprecated)
 	//
 	// Deprecated: Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)
 	Status pulumi.StringPtrInput `pulumi:"status"`
@@ -6049,45 +6049,29 @@ func (i V3FunctionCustomContainerConfigAccelerationInfoArgs) ToV3FunctionCustomC
 	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionCustomContainerConfigAccelerationInfoOutput)
 }
 
-func (i V3FunctionCustomContainerConfigAccelerationInfoArgs) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutput() V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return i.ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(context.Background())
-}
-
-func (i V3FunctionCustomContainerConfigAccelerationInfoArgs) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(ctx context.Context) V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionCustomContainerConfigAccelerationInfoOutput).ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(ctx)
-}
-
-// V3FunctionCustomContainerConfigAccelerationInfoPtrInput is an input type that accepts V3FunctionCustomContainerConfigAccelerationInfoArgs, V3FunctionCustomContainerConfigAccelerationInfoPtr and V3FunctionCustomContainerConfigAccelerationInfoPtrOutput values.
-// You can construct a concrete instance of `V3FunctionCustomContainerConfigAccelerationInfoPtrInput` via:
+// V3FunctionCustomContainerConfigAccelerationInfoArrayInput is an input type that accepts V3FunctionCustomContainerConfigAccelerationInfoArray and V3FunctionCustomContainerConfigAccelerationInfoArrayOutput values.
+// You can construct a concrete instance of `V3FunctionCustomContainerConfigAccelerationInfoArrayInput` via:
 //
-//	        V3FunctionCustomContainerConfigAccelerationInfoArgs{...}
-//
-//	or:
-//
-//	        nil
-type V3FunctionCustomContainerConfigAccelerationInfoPtrInput interface {
+//	V3FunctionCustomContainerConfigAccelerationInfoArray{ V3FunctionCustomContainerConfigAccelerationInfoArgs{...} }
+type V3FunctionCustomContainerConfigAccelerationInfoArrayInput interface {
 	pulumi.Input
 
-	ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutput() V3FunctionCustomContainerConfigAccelerationInfoPtrOutput
-	ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(context.Context) V3FunctionCustomContainerConfigAccelerationInfoPtrOutput
+	ToV3FunctionCustomContainerConfigAccelerationInfoArrayOutput() V3FunctionCustomContainerConfigAccelerationInfoArrayOutput
+	ToV3FunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(context.Context) V3FunctionCustomContainerConfigAccelerationInfoArrayOutput
 }
 
-type v3functionCustomContainerConfigAccelerationInfoPtrType V3FunctionCustomContainerConfigAccelerationInfoArgs
+type V3FunctionCustomContainerConfigAccelerationInfoArray []V3FunctionCustomContainerConfigAccelerationInfoInput
 
-func V3FunctionCustomContainerConfigAccelerationInfoPtr(v *V3FunctionCustomContainerConfigAccelerationInfoArgs) V3FunctionCustomContainerConfigAccelerationInfoPtrInput {
-	return (*v3functionCustomContainerConfigAccelerationInfoPtrType)(v)
+func (V3FunctionCustomContainerConfigAccelerationInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]V3FunctionCustomContainerConfigAccelerationInfo)(nil)).Elem()
 }
 
-func (*v3functionCustomContainerConfigAccelerationInfoPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**V3FunctionCustomContainerConfigAccelerationInfo)(nil)).Elem()
+func (i V3FunctionCustomContainerConfigAccelerationInfoArray) ToV3FunctionCustomContainerConfigAccelerationInfoArrayOutput() V3FunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return i.ToV3FunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(context.Background())
 }
 
-func (i *v3functionCustomContainerConfigAccelerationInfoPtrType) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutput() V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return i.ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(context.Background())
-}
-
-func (i *v3functionCustomContainerConfigAccelerationInfoPtrType) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(ctx context.Context) V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionCustomContainerConfigAccelerationInfoPtrOutput)
+func (i V3FunctionCustomContainerConfigAccelerationInfoArray) ToV3FunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(ctx context.Context) V3FunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionCustomContainerConfigAccelerationInfoArrayOutput)
 }
 
 type V3FunctionCustomContainerConfigAccelerationInfoOutput struct{ *pulumi.OutputState }
@@ -6104,57 +6088,31 @@ func (o V3FunctionCustomContainerConfigAccelerationInfoOutput) ToV3FunctionCusto
 	return o
 }
 
-func (o V3FunctionCustomContainerConfigAccelerationInfoOutput) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutput() V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return o.ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(context.Background())
-}
-
-func (o V3FunctionCustomContainerConfigAccelerationInfoOutput) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(ctx context.Context) V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v V3FunctionCustomContainerConfigAccelerationInfo) *V3FunctionCustomContainerConfigAccelerationInfo {
-		return &v
-	}).(V3FunctionCustomContainerConfigAccelerationInfoPtrOutput)
-}
-
-// Image Acceleration Status (Deprecated)
+// (Deprecated, String) Image Acceleration Status (Deprecated)
 //
 // Deprecated: Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)
 func (o V3FunctionCustomContainerConfigAccelerationInfoOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3FunctionCustomContainerConfigAccelerationInfo) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-type V3FunctionCustomContainerConfigAccelerationInfoPtrOutput struct{ *pulumi.OutputState }
+type V3FunctionCustomContainerConfigAccelerationInfoArrayOutput struct{ *pulumi.OutputState }
 
-func (V3FunctionCustomContainerConfigAccelerationInfoPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**V3FunctionCustomContainerConfigAccelerationInfo)(nil)).Elem()
+func (V3FunctionCustomContainerConfigAccelerationInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]V3FunctionCustomContainerConfigAccelerationInfo)(nil)).Elem()
 }
 
-func (o V3FunctionCustomContainerConfigAccelerationInfoPtrOutput) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutput() V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
+func (o V3FunctionCustomContainerConfigAccelerationInfoArrayOutput) ToV3FunctionCustomContainerConfigAccelerationInfoArrayOutput() V3FunctionCustomContainerConfigAccelerationInfoArrayOutput {
 	return o
 }
 
-func (o V3FunctionCustomContainerConfigAccelerationInfoPtrOutput) ToV3FunctionCustomContainerConfigAccelerationInfoPtrOutputWithContext(ctx context.Context) V3FunctionCustomContainerConfigAccelerationInfoPtrOutput {
+func (o V3FunctionCustomContainerConfigAccelerationInfoArrayOutput) ToV3FunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(ctx context.Context) V3FunctionCustomContainerConfigAccelerationInfoArrayOutput {
 	return o
 }
 
-func (o V3FunctionCustomContainerConfigAccelerationInfoPtrOutput) Elem() V3FunctionCustomContainerConfigAccelerationInfoOutput {
-	return o.ApplyT(func(v *V3FunctionCustomContainerConfigAccelerationInfo) V3FunctionCustomContainerConfigAccelerationInfo {
-		if v != nil {
-			return *v
-		}
-		var ret V3FunctionCustomContainerConfigAccelerationInfo
-		return ret
+func (o V3FunctionCustomContainerConfigAccelerationInfoArrayOutput) Index(i pulumi.IntInput) V3FunctionCustomContainerConfigAccelerationInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) V3FunctionCustomContainerConfigAccelerationInfo {
+		return vs[0].([]V3FunctionCustomContainerConfigAccelerationInfo)[vs[1].(int)]
 	}).(V3FunctionCustomContainerConfigAccelerationInfoOutput)
-}
-
-// Image Acceleration Status (Deprecated)
-//
-// Deprecated: Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)
-func (o V3FunctionCustomContainerConfigAccelerationInfoPtrOutput) Status() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *V3FunctionCustomContainerConfigAccelerationInfo) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Status
-	}).(pulumi.StringPtrOutput)
 }
 
 type V3FunctionCustomContainerConfigHealthCheckConfig struct {
@@ -7711,12 +7669,15 @@ func (o V3FunctionCustomRuntimeConfigHealthCheckConfigPtrOutput) TimeoutSeconds(
 }
 
 type V3FunctionGpuConfig struct {
-	// GPU memory specification, unit: MB, multiple of 1024MB
+	// GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
 	GpuMemorySize *int `pulumi:"gpuMemorySize"`
-	// GPU card architecture.
+	// GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
 	// - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
 	// - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-	// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+	// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+	// - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+	// - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+	// - g1 is the same as fc.gpu.tesla.1.
 	GpuType *string `pulumi:"gpuType"`
 }
 
@@ -7732,12 +7693,15 @@ type V3FunctionGpuConfigInput interface {
 }
 
 type V3FunctionGpuConfigArgs struct {
-	// GPU memory specification, unit: MB, multiple of 1024MB
+	// GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
 	GpuMemorySize pulumi.IntPtrInput `pulumi:"gpuMemorySize"`
-	// GPU card architecture.
+	// GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
 	// - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
 	// - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-	// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+	// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+	// - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+	// - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+	// - g1 is the same as fc.gpu.tesla.1.
 	GpuType pulumi.StringPtrInput `pulumi:"gpuType"`
 }
 
@@ -7818,15 +7782,18 @@ func (o V3FunctionGpuConfigOutput) ToV3FunctionGpuConfigPtrOutputWithContext(ctx
 	}).(V3FunctionGpuConfigPtrOutput)
 }
 
-// GPU memory specification, unit: MB, multiple of 1024MB
+// GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
 func (o V3FunctionGpuConfigOutput) GpuMemorySize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v V3FunctionGpuConfig) *int { return v.GpuMemorySize }).(pulumi.IntPtrOutput)
 }
 
-// GPU card architecture.
+// GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
 // - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
 // - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+// - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+// - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+// - g1 is the same as fc.gpu.tesla.1.
 func (o V3FunctionGpuConfigOutput) GpuType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3FunctionGpuConfig) *string { return v.GpuType }).(pulumi.StringPtrOutput)
 }
@@ -7855,7 +7822,7 @@ func (o V3FunctionGpuConfigPtrOutput) Elem() V3FunctionGpuConfigOutput {
 	}).(V3FunctionGpuConfigOutput)
 }
 
-// GPU memory specification, unit: MB, multiple of 1024MB
+// GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
 func (o V3FunctionGpuConfigPtrOutput) GpuMemorySize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *V3FunctionGpuConfig) *int {
 		if v == nil {
@@ -7865,10 +7832,13 @@ func (o V3FunctionGpuConfigPtrOutput) GpuMemorySize() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// GPU card architecture.
+// GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
 // - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
 // - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+// - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+// - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+// - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+// - g1 is the same as fc.gpu.tesla.1.
 func (o V3FunctionGpuConfigPtrOutput) GpuType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3FunctionGpuConfig) *string {
 		if v == nil {
@@ -8366,7 +8336,7 @@ func (o V3FunctionInstanceLifecycleConfigPreStopPtrOutput) Timeout() pulumi.IntP
 type V3FunctionInvocationRestriction struct {
 	// Whether invocation is disabled
 	Disable *bool `pulumi:"disable"`
-	// Last time the function was Updated
+	// (String) Last modified time of invocation restriction
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// Disable Reason
 	Reason *string `pulumi:"reason"`
@@ -8386,7 +8356,7 @@ type V3FunctionInvocationRestrictionInput interface {
 type V3FunctionInvocationRestrictionArgs struct {
 	// Whether invocation is disabled
 	Disable pulumi.BoolPtrInput `pulumi:"disable"`
-	// Last time the function was Updated
+	// (String) Last modified time of invocation restriction
 	LastModifiedTime pulumi.StringPtrInput `pulumi:"lastModifiedTime"`
 	// Disable Reason
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
@@ -8474,7 +8444,7 @@ func (o V3FunctionInvocationRestrictionOutput) Disable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v V3FunctionInvocationRestriction) *bool { return v.Disable }).(pulumi.BoolPtrOutput)
 }
 
-// Last time the function was Updated
+// (String) Last modified time of invocation restriction
 func (o V3FunctionInvocationRestrictionOutput) LastModifiedTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3FunctionInvocationRestriction) *string { return v.LastModifiedTime }).(pulumi.StringPtrOutput)
 }
@@ -8518,7 +8488,7 @@ func (o V3FunctionInvocationRestrictionPtrOutput) Disable() pulumi.BoolPtrOutput
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Last time the function was Updated
+// (String) Last modified time of invocation restriction
 func (o V3FunctionInvocationRestrictionPtrOutput) LastModifiedTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3FunctionInvocationRestriction) *string {
 		if v == nil {
@@ -8543,7 +8513,7 @@ type V3FunctionLogConfig struct {
 	EnableInstanceMetrics *bool `pulumi:"enableInstanceMetrics"`
 	// After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
 	EnableRequestMetrics *bool `pulumi:"enableRequestMetrics"`
-	// Log Line First Matching Rules
+	// Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
 	LogBeginRule *string `pulumi:"logBeginRule"`
 	// The Logstore name of log service.
 	Logstore *string `pulumi:"logstore"`
@@ -8567,7 +8537,7 @@ type V3FunctionLogConfigArgs struct {
 	EnableInstanceMetrics pulumi.BoolPtrInput `pulumi:"enableInstanceMetrics"`
 	// After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
 	EnableRequestMetrics pulumi.BoolPtrInput `pulumi:"enableRequestMetrics"`
-	// Log Line First Matching Rules
+	// Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
 	LogBeginRule pulumi.StringPtrInput `pulumi:"logBeginRule"`
 	// The Logstore name of log service.
 	Logstore pulumi.StringPtrInput `pulumi:"logstore"`
@@ -8662,7 +8632,7 @@ func (o V3FunctionLogConfigOutput) EnableRequestMetrics() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v V3FunctionLogConfig) *bool { return v.EnableRequestMetrics }).(pulumi.BoolPtrOutput)
 }
 
-// Log Line First Matching Rules
+// Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
 func (o V3FunctionLogConfigOutput) LogBeginRule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3FunctionLogConfig) *string { return v.LogBeginRule }).(pulumi.StringPtrOutput)
 }
@@ -8721,7 +8691,7 @@ func (o V3FunctionLogConfigPtrOutput) EnableRequestMetrics() pulumi.BoolPtrOutpu
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Log Line First Matching Rules
+// Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
 func (o V3FunctionLogConfigPtrOutput) LogBeginRule() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *V3FunctionLogConfig) *string {
 		if v == nil {
@@ -9306,9 +9276,9 @@ func (o V3FunctionOssMountConfigMountPointArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type V3FunctionTracingConfig struct {
-	// Tracing parameters
+	// (Map) Tracing parameters
 	Params map[string]string `pulumi:"params"`
-	// The tracing protocol type. Currently, only Jaeger is supported.
+	// (String) The tracing protocol type. Currently, only Jaeger is supported.
 	Type *string `pulumi:"type"`
 }
 
@@ -9324,9 +9294,9 @@ type V3FunctionTracingConfigInput interface {
 }
 
 type V3FunctionTracingConfigArgs struct {
-	// Tracing parameters
+	// (Map) Tracing parameters
 	Params pulumi.StringMapInput `pulumi:"params"`
-	// The tracing protocol type. Currently, only Jaeger is supported.
+	// (String) The tracing protocol type. Currently, only Jaeger is supported.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -9342,45 +9312,29 @@ func (i V3FunctionTracingConfigArgs) ToV3FunctionTracingConfigOutputWithContext(
 	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionTracingConfigOutput)
 }
 
-func (i V3FunctionTracingConfigArgs) ToV3FunctionTracingConfigPtrOutput() V3FunctionTracingConfigPtrOutput {
-	return i.ToV3FunctionTracingConfigPtrOutputWithContext(context.Background())
-}
-
-func (i V3FunctionTracingConfigArgs) ToV3FunctionTracingConfigPtrOutputWithContext(ctx context.Context) V3FunctionTracingConfigPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionTracingConfigOutput).ToV3FunctionTracingConfigPtrOutputWithContext(ctx)
-}
-
-// V3FunctionTracingConfigPtrInput is an input type that accepts V3FunctionTracingConfigArgs, V3FunctionTracingConfigPtr and V3FunctionTracingConfigPtrOutput values.
-// You can construct a concrete instance of `V3FunctionTracingConfigPtrInput` via:
+// V3FunctionTracingConfigArrayInput is an input type that accepts V3FunctionTracingConfigArray and V3FunctionTracingConfigArrayOutput values.
+// You can construct a concrete instance of `V3FunctionTracingConfigArrayInput` via:
 //
-//	        V3FunctionTracingConfigArgs{...}
-//
-//	or:
-//
-//	        nil
-type V3FunctionTracingConfigPtrInput interface {
+//	V3FunctionTracingConfigArray{ V3FunctionTracingConfigArgs{...} }
+type V3FunctionTracingConfigArrayInput interface {
 	pulumi.Input
 
-	ToV3FunctionTracingConfigPtrOutput() V3FunctionTracingConfigPtrOutput
-	ToV3FunctionTracingConfigPtrOutputWithContext(context.Context) V3FunctionTracingConfigPtrOutput
+	ToV3FunctionTracingConfigArrayOutput() V3FunctionTracingConfigArrayOutput
+	ToV3FunctionTracingConfigArrayOutputWithContext(context.Context) V3FunctionTracingConfigArrayOutput
 }
 
-type v3functionTracingConfigPtrType V3FunctionTracingConfigArgs
+type V3FunctionTracingConfigArray []V3FunctionTracingConfigInput
 
-func V3FunctionTracingConfigPtr(v *V3FunctionTracingConfigArgs) V3FunctionTracingConfigPtrInput {
-	return (*v3functionTracingConfigPtrType)(v)
+func (V3FunctionTracingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]V3FunctionTracingConfig)(nil)).Elem()
 }
 
-func (*v3functionTracingConfigPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**V3FunctionTracingConfig)(nil)).Elem()
+func (i V3FunctionTracingConfigArray) ToV3FunctionTracingConfigArrayOutput() V3FunctionTracingConfigArrayOutput {
+	return i.ToV3FunctionTracingConfigArrayOutputWithContext(context.Background())
 }
 
-func (i *v3functionTracingConfigPtrType) ToV3FunctionTracingConfigPtrOutput() V3FunctionTracingConfigPtrOutput {
-	return i.ToV3FunctionTracingConfigPtrOutputWithContext(context.Background())
-}
-
-func (i *v3functionTracingConfigPtrType) ToV3FunctionTracingConfigPtrOutputWithContext(ctx context.Context) V3FunctionTracingConfigPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionTracingConfigPtrOutput)
+func (i V3FunctionTracingConfigArray) ToV3FunctionTracingConfigArrayOutputWithContext(ctx context.Context) V3FunctionTracingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(V3FunctionTracingConfigArrayOutput)
 }
 
 type V3FunctionTracingConfigOutput struct{ *pulumi.OutputState }
@@ -9397,68 +9351,34 @@ func (o V3FunctionTracingConfigOutput) ToV3FunctionTracingConfigOutputWithContex
 	return o
 }
 
-func (o V3FunctionTracingConfigOutput) ToV3FunctionTracingConfigPtrOutput() V3FunctionTracingConfigPtrOutput {
-	return o.ToV3FunctionTracingConfigPtrOutputWithContext(context.Background())
-}
-
-func (o V3FunctionTracingConfigOutput) ToV3FunctionTracingConfigPtrOutputWithContext(ctx context.Context) V3FunctionTracingConfigPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v V3FunctionTracingConfig) *V3FunctionTracingConfig {
-		return &v
-	}).(V3FunctionTracingConfigPtrOutput)
-}
-
-// Tracing parameters
+// (Map) Tracing parameters
 func (o V3FunctionTracingConfigOutput) Params() pulumi.StringMapOutput {
 	return o.ApplyT(func(v V3FunctionTracingConfig) map[string]string { return v.Params }).(pulumi.StringMapOutput)
 }
 
-// The tracing protocol type. Currently, only Jaeger is supported.
+// (String) The tracing protocol type. Currently, only Jaeger is supported.
 func (o V3FunctionTracingConfigOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3FunctionTracingConfig) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-type V3FunctionTracingConfigPtrOutput struct{ *pulumi.OutputState }
+type V3FunctionTracingConfigArrayOutput struct{ *pulumi.OutputState }
 
-func (V3FunctionTracingConfigPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**V3FunctionTracingConfig)(nil)).Elem()
+func (V3FunctionTracingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]V3FunctionTracingConfig)(nil)).Elem()
 }
 
-func (o V3FunctionTracingConfigPtrOutput) ToV3FunctionTracingConfigPtrOutput() V3FunctionTracingConfigPtrOutput {
+func (o V3FunctionTracingConfigArrayOutput) ToV3FunctionTracingConfigArrayOutput() V3FunctionTracingConfigArrayOutput {
 	return o
 }
 
-func (o V3FunctionTracingConfigPtrOutput) ToV3FunctionTracingConfigPtrOutputWithContext(ctx context.Context) V3FunctionTracingConfigPtrOutput {
+func (o V3FunctionTracingConfigArrayOutput) ToV3FunctionTracingConfigArrayOutputWithContext(ctx context.Context) V3FunctionTracingConfigArrayOutput {
 	return o
 }
 
-func (o V3FunctionTracingConfigPtrOutput) Elem() V3FunctionTracingConfigOutput {
-	return o.ApplyT(func(v *V3FunctionTracingConfig) V3FunctionTracingConfig {
-		if v != nil {
-			return *v
-		}
-		var ret V3FunctionTracingConfig
-		return ret
+func (o V3FunctionTracingConfigArrayOutput) Index(i pulumi.IntInput) V3FunctionTracingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) V3FunctionTracingConfig {
+		return vs[0].([]V3FunctionTracingConfig)[vs[1].(int)]
 	}).(V3FunctionTracingConfigOutput)
-}
-
-// Tracing parameters
-func (o V3FunctionTracingConfigPtrOutput) Params() pulumi.StringMapOutput {
-	return o.ApplyT(func(v *V3FunctionTracingConfig) map[string]string {
-		if v == nil {
-			return nil
-		}
-		return v.Params
-	}).(pulumi.StringMapOutput)
-}
-
-// The tracing protocol type. Currently, only Jaeger is supported.
-func (o V3FunctionTracingConfigPtrOutput) Type() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *V3FunctionTracingConfig) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Type
-	}).(pulumi.StringPtrOutput)
 }
 
 type V3FunctionVpcConfig struct {
@@ -10133,9 +10053,9 @@ func (o V3ProvisionConfigTargetTrackingPolicyArrayOutput) Index(i pulumi.IntInpu
 }
 
 type V3TriggerHttpTrigger struct {
-	// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+	// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
 	UrlInternet *string `pulumi:"urlInternet"`
-	// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+	// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
 	UrlIntranet *string `pulumi:"urlIntranet"`
 }
 
@@ -10151,9 +10071,9 @@ type V3TriggerHttpTriggerInput interface {
 }
 
 type V3TriggerHttpTriggerArgs struct {
-	// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+	// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
 	UrlInternet pulumi.StringPtrInput `pulumi:"urlInternet"`
-	// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+	// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
 	UrlIntranet pulumi.StringPtrInput `pulumi:"urlIntranet"`
 }
 
@@ -10169,45 +10089,29 @@ func (i V3TriggerHttpTriggerArgs) ToV3TriggerHttpTriggerOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, i).(V3TriggerHttpTriggerOutput)
 }
 
-func (i V3TriggerHttpTriggerArgs) ToV3TriggerHttpTriggerPtrOutput() V3TriggerHttpTriggerPtrOutput {
-	return i.ToV3TriggerHttpTriggerPtrOutputWithContext(context.Background())
-}
-
-func (i V3TriggerHttpTriggerArgs) ToV3TriggerHttpTriggerPtrOutputWithContext(ctx context.Context) V3TriggerHttpTriggerPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(V3TriggerHttpTriggerOutput).ToV3TriggerHttpTriggerPtrOutputWithContext(ctx)
-}
-
-// V3TriggerHttpTriggerPtrInput is an input type that accepts V3TriggerHttpTriggerArgs, V3TriggerHttpTriggerPtr and V3TriggerHttpTriggerPtrOutput values.
-// You can construct a concrete instance of `V3TriggerHttpTriggerPtrInput` via:
+// V3TriggerHttpTriggerArrayInput is an input type that accepts V3TriggerHttpTriggerArray and V3TriggerHttpTriggerArrayOutput values.
+// You can construct a concrete instance of `V3TriggerHttpTriggerArrayInput` via:
 //
-//	        V3TriggerHttpTriggerArgs{...}
-//
-//	or:
-//
-//	        nil
-type V3TriggerHttpTriggerPtrInput interface {
+//	V3TriggerHttpTriggerArray{ V3TriggerHttpTriggerArgs{...} }
+type V3TriggerHttpTriggerArrayInput interface {
 	pulumi.Input
 
-	ToV3TriggerHttpTriggerPtrOutput() V3TriggerHttpTriggerPtrOutput
-	ToV3TriggerHttpTriggerPtrOutputWithContext(context.Context) V3TriggerHttpTriggerPtrOutput
+	ToV3TriggerHttpTriggerArrayOutput() V3TriggerHttpTriggerArrayOutput
+	ToV3TriggerHttpTriggerArrayOutputWithContext(context.Context) V3TriggerHttpTriggerArrayOutput
 }
 
-type v3triggerHttpTriggerPtrType V3TriggerHttpTriggerArgs
+type V3TriggerHttpTriggerArray []V3TriggerHttpTriggerInput
 
-func V3TriggerHttpTriggerPtr(v *V3TriggerHttpTriggerArgs) V3TriggerHttpTriggerPtrInput {
-	return (*v3triggerHttpTriggerPtrType)(v)
+func (V3TriggerHttpTriggerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]V3TriggerHttpTrigger)(nil)).Elem()
 }
 
-func (*v3triggerHttpTriggerPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**V3TriggerHttpTrigger)(nil)).Elem()
+func (i V3TriggerHttpTriggerArray) ToV3TriggerHttpTriggerArrayOutput() V3TriggerHttpTriggerArrayOutput {
+	return i.ToV3TriggerHttpTriggerArrayOutputWithContext(context.Background())
 }
 
-func (i *v3triggerHttpTriggerPtrType) ToV3TriggerHttpTriggerPtrOutput() V3TriggerHttpTriggerPtrOutput {
-	return i.ToV3TriggerHttpTriggerPtrOutputWithContext(context.Background())
-}
-
-func (i *v3triggerHttpTriggerPtrType) ToV3TriggerHttpTriggerPtrOutputWithContext(ctx context.Context) V3TriggerHttpTriggerPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(V3TriggerHttpTriggerPtrOutput)
+func (i V3TriggerHttpTriggerArray) ToV3TriggerHttpTriggerArrayOutputWithContext(ctx context.Context) V3TriggerHttpTriggerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(V3TriggerHttpTriggerArrayOutput)
 }
 
 type V3TriggerHttpTriggerOutput struct{ *pulumi.OutputState }
@@ -10224,86 +10128,52 @@ func (o V3TriggerHttpTriggerOutput) ToV3TriggerHttpTriggerOutputWithContext(ctx 
 	return o
 }
 
-func (o V3TriggerHttpTriggerOutput) ToV3TriggerHttpTriggerPtrOutput() V3TriggerHttpTriggerPtrOutput {
-	return o.ToV3TriggerHttpTriggerPtrOutputWithContext(context.Background())
-}
-
-func (o V3TriggerHttpTriggerOutput) ToV3TriggerHttpTriggerPtrOutputWithContext(ctx context.Context) V3TriggerHttpTriggerPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v V3TriggerHttpTrigger) *V3TriggerHttpTrigger {
-		return &v
-	}).(V3TriggerHttpTriggerPtrOutput)
-}
-
-// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
 func (o V3TriggerHttpTriggerOutput) UrlInternet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3TriggerHttpTrigger) *string { return v.UrlInternet }).(pulumi.StringPtrOutput)
 }
 
-// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
 func (o V3TriggerHttpTriggerOutput) UrlIntranet() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v V3TriggerHttpTrigger) *string { return v.UrlIntranet }).(pulumi.StringPtrOutput)
 }
 
-type V3TriggerHttpTriggerPtrOutput struct{ *pulumi.OutputState }
+type V3TriggerHttpTriggerArrayOutput struct{ *pulumi.OutputState }
 
-func (V3TriggerHttpTriggerPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**V3TriggerHttpTrigger)(nil)).Elem()
+func (V3TriggerHttpTriggerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]V3TriggerHttpTrigger)(nil)).Elem()
 }
 
-func (o V3TriggerHttpTriggerPtrOutput) ToV3TriggerHttpTriggerPtrOutput() V3TriggerHttpTriggerPtrOutput {
+func (o V3TriggerHttpTriggerArrayOutput) ToV3TriggerHttpTriggerArrayOutput() V3TriggerHttpTriggerArrayOutput {
 	return o
 }
 
-func (o V3TriggerHttpTriggerPtrOutput) ToV3TriggerHttpTriggerPtrOutputWithContext(ctx context.Context) V3TriggerHttpTriggerPtrOutput {
+func (o V3TriggerHttpTriggerArrayOutput) ToV3TriggerHttpTriggerArrayOutputWithContext(ctx context.Context) V3TriggerHttpTriggerArrayOutput {
 	return o
 }
 
-func (o V3TriggerHttpTriggerPtrOutput) Elem() V3TriggerHttpTriggerOutput {
-	return o.ApplyT(func(v *V3TriggerHttpTrigger) V3TriggerHttpTrigger {
-		if v != nil {
-			return *v
-		}
-		var ret V3TriggerHttpTrigger
-		return ret
+func (o V3TriggerHttpTriggerArrayOutput) Index(i pulumi.IntInput) V3TriggerHttpTriggerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) V3TriggerHttpTrigger {
+		return vs[0].([]V3TriggerHttpTrigger)[vs[1].(int)]
 	}).(V3TriggerHttpTriggerOutput)
 }
 
-// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
-func (o V3TriggerHttpTriggerPtrOutput) UrlInternet() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *V3TriggerHttpTrigger) *string {
-		if v == nil {
-			return nil
-		}
-		return v.UrlInternet
-	}).(pulumi.StringPtrOutput)
-}
-
-// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
-func (o V3TriggerHttpTriggerPtrOutput) UrlIntranet() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *V3TriggerHttpTrigger) *string {
-		if v == nil {
-			return nil
-		}
-		return v.UrlIntranet
-	}).(pulumi.StringPtrOutput)
-}
-
 type GetCustomDomainsDomain struct {
-	// The account id.
+	// (String) The account id.
 	AccountId string `pulumi:"accountId"`
-	// The API version of the Function Compute service.
+	// (String) The API version of the Function Compute service.
 	ApiVersion string `pulumi:"apiVersion"`
 	// The configuration of HTTPS certificate.
-	CertConfig GetCustomDomainsDomainCertConfig `pulumi:"certConfig"`
-	// The created time of the custom domain.
+	CertConfigs []GetCustomDomainsDomainCertConfig `pulumi:"certConfigs"`
+	// (String) The created time of the custom domain.
 	CreatedTime string `pulumi:"createdTime"`
-	// The custom domain name.
+	// (String) The custom domain name.
 	DomainName string `pulumi:"domainName"`
-	// The custom domain id, same as domain name.
+	// (String) The custom domain id, same as domain name.
 	Id string `pulumi:"id"`
-	// The last modified time of the custom domain.
+	// (String) The last modified time of the custom domain.
 	LastModifiedTime string `pulumi:"lastModifiedTime"`
-	// The custom domain protocol.
+	// (String) The custom domain protocol.
 	Protocol string `pulumi:"protocol"`
 	// The configuration of domain route, mapping the path and Function Compute function.
 	RouteConfigs []GetCustomDomainsDomainRouteConfig `pulumi:"routeConfigs"`
@@ -10321,21 +10191,21 @@ type GetCustomDomainsDomainInput interface {
 }
 
 type GetCustomDomainsDomainArgs struct {
-	// The account id.
+	// (String) The account id.
 	AccountId pulumi.StringInput `pulumi:"accountId"`
-	// The API version of the Function Compute service.
+	// (String) The API version of the Function Compute service.
 	ApiVersion pulumi.StringInput `pulumi:"apiVersion"`
 	// The configuration of HTTPS certificate.
-	CertConfig GetCustomDomainsDomainCertConfigInput `pulumi:"certConfig"`
-	// The created time of the custom domain.
+	CertConfigs GetCustomDomainsDomainCertConfigArrayInput `pulumi:"certConfigs"`
+	// (String) The created time of the custom domain.
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// The custom domain name.
+	// (String) The custom domain name.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The custom domain id, same as domain name.
+	// (String) The custom domain id, same as domain name.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The last modified time of the custom domain.
+	// (String) The last modified time of the custom domain.
 	LastModifiedTime pulumi.StringInput `pulumi:"lastModifiedTime"`
-	// The custom domain protocol.
+	// (String) The custom domain protocol.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 	// The configuration of domain route, mapping the path and Function Compute function.
 	RouteConfigs GetCustomDomainsDomainRouteConfigArrayInput `pulumi:"routeConfigs"`
@@ -10392,42 +10262,42 @@ func (o GetCustomDomainsDomainOutput) ToGetCustomDomainsDomainOutputWithContext(
 	return o
 }
 
-// The account id.
+// (String) The account id.
 func (o GetCustomDomainsDomainOutput) AccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomain) string { return v.AccountId }).(pulumi.StringOutput)
 }
 
-// The API version of the Function Compute service.
+// (String) The API version of the Function Compute service.
 func (o GetCustomDomainsDomainOutput) ApiVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomain) string { return v.ApiVersion }).(pulumi.StringOutput)
 }
 
 // The configuration of HTTPS certificate.
-func (o GetCustomDomainsDomainOutput) CertConfig() GetCustomDomainsDomainCertConfigOutput {
-	return o.ApplyT(func(v GetCustomDomainsDomain) GetCustomDomainsDomainCertConfig { return v.CertConfig }).(GetCustomDomainsDomainCertConfigOutput)
+func (o GetCustomDomainsDomainOutput) CertConfigs() GetCustomDomainsDomainCertConfigArrayOutput {
+	return o.ApplyT(func(v GetCustomDomainsDomain) []GetCustomDomainsDomainCertConfig { return v.CertConfigs }).(GetCustomDomainsDomainCertConfigArrayOutput)
 }
 
-// The created time of the custom domain.
+// (String) The created time of the custom domain.
 func (o GetCustomDomainsDomainOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomain) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// The custom domain name.
+// (String) The custom domain name.
 func (o GetCustomDomainsDomainOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomain) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The custom domain id, same as domain name.
+// (String) The custom domain id, same as domain name.
 func (o GetCustomDomainsDomainOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomain) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The last modified time of the custom domain.
+// (String) The last modified time of the custom domain.
 func (o GetCustomDomainsDomainOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomain) string { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The custom domain protocol.
+// (String) The custom domain protocol.
 func (o GetCustomDomainsDomainOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomain) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -10458,9 +10328,9 @@ func (o GetCustomDomainsDomainArrayOutput) Index(i pulumi.IntInput) GetCustomDom
 }
 
 type GetCustomDomainsDomainCertConfig struct {
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertName string `pulumi:"certName"`
-	// Certificate data of the HTTPS certificates, follow the 'pem'.
+	// (String) Certificate data of the HTTPS certificates, follow the `pem`.
 	Certificate string `pulumi:"certificate"`
 }
 
@@ -10476,9 +10346,9 @@ type GetCustomDomainsDomainCertConfigInput interface {
 }
 
 type GetCustomDomainsDomainCertConfigArgs struct {
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertName pulumi.StringInput `pulumi:"certName"`
-	// Certificate data of the HTTPS certificates, follow the 'pem'.
+	// (String) Certificate data of the HTTPS certificates, follow the `pem`.
 	Certificate pulumi.StringInput `pulumi:"certificate"`
 }
 
@@ -10492,6 +10362,31 @@ func (i GetCustomDomainsDomainCertConfigArgs) ToGetCustomDomainsDomainCertConfig
 
 func (i GetCustomDomainsDomainCertConfigArgs) ToGetCustomDomainsDomainCertConfigOutputWithContext(ctx context.Context) GetCustomDomainsDomainCertConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetCustomDomainsDomainCertConfigOutput)
+}
+
+// GetCustomDomainsDomainCertConfigArrayInput is an input type that accepts GetCustomDomainsDomainCertConfigArray and GetCustomDomainsDomainCertConfigArrayOutput values.
+// You can construct a concrete instance of `GetCustomDomainsDomainCertConfigArrayInput` via:
+//
+//	GetCustomDomainsDomainCertConfigArray{ GetCustomDomainsDomainCertConfigArgs{...} }
+type GetCustomDomainsDomainCertConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomDomainsDomainCertConfigArrayOutput() GetCustomDomainsDomainCertConfigArrayOutput
+	ToGetCustomDomainsDomainCertConfigArrayOutputWithContext(context.Context) GetCustomDomainsDomainCertConfigArrayOutput
+}
+
+type GetCustomDomainsDomainCertConfigArray []GetCustomDomainsDomainCertConfigInput
+
+func (GetCustomDomainsDomainCertConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomDomainsDomainCertConfig)(nil)).Elem()
+}
+
+func (i GetCustomDomainsDomainCertConfigArray) ToGetCustomDomainsDomainCertConfigArrayOutput() GetCustomDomainsDomainCertConfigArrayOutput {
+	return i.ToGetCustomDomainsDomainCertConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomDomainsDomainCertConfigArray) ToGetCustomDomainsDomainCertConfigArrayOutputWithContext(ctx context.Context) GetCustomDomainsDomainCertConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomDomainsDomainCertConfigArrayOutput)
 }
 
 type GetCustomDomainsDomainCertConfigOutput struct{ *pulumi.OutputState }
@@ -10508,26 +10403,46 @@ func (o GetCustomDomainsDomainCertConfigOutput) ToGetCustomDomainsDomainCertConf
 	return o
 }
 
-// The name of the certificate.
+// (String) The name of the certificate.
 func (o GetCustomDomainsDomainCertConfigOutput) CertName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomainCertConfig) string { return v.CertName }).(pulumi.StringOutput)
 }
 
-// Certificate data of the HTTPS certificates, follow the 'pem'.
+// (String) Certificate data of the HTTPS certificates, follow the `pem`.
 func (o GetCustomDomainsDomainCertConfigOutput) Certificate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomainCertConfig) string { return v.Certificate }).(pulumi.StringOutput)
 }
 
+type GetCustomDomainsDomainCertConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomDomainsDomainCertConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomDomainsDomainCertConfig)(nil)).Elem()
+}
+
+func (o GetCustomDomainsDomainCertConfigArrayOutput) ToGetCustomDomainsDomainCertConfigArrayOutput() GetCustomDomainsDomainCertConfigArrayOutput {
+	return o
+}
+
+func (o GetCustomDomainsDomainCertConfigArrayOutput) ToGetCustomDomainsDomainCertConfigArrayOutputWithContext(ctx context.Context) GetCustomDomainsDomainCertConfigArrayOutput {
+	return o
+}
+
+func (o GetCustomDomainsDomainCertConfigArrayOutput) Index(i pulumi.IntInput) GetCustomDomainsDomainCertConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomDomainsDomainCertConfig {
+		return vs[0].([]GetCustomDomainsDomainCertConfig)[vs[1].(int)]
+	}).(GetCustomDomainsDomainCertConfigOutput)
+}
+
 type GetCustomDomainsDomainRouteConfig struct {
-	// The name of the Function Compute function that requests are routed to.
+	// (String) The name of the Function Compute function that requests are routed to.
 	FunctionName string `pulumi:"functionName"`
-	// The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
+	// (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
 	Methods []string `pulumi:"methods"`
-	// The path that requests are routed from.
+	// (String) The path that requests are routed from.
 	Path string `pulumi:"path"`
-	// The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+	// (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
 	Qualifier string `pulumi:"qualifier"`
-	// The name of the Function Compute service that requests are routed to.
+	// (String) The name of the Function Compute service that requests are routed to.
 	ServiceName string `pulumi:"serviceName"`
 }
 
@@ -10543,15 +10458,15 @@ type GetCustomDomainsDomainRouteConfigInput interface {
 }
 
 type GetCustomDomainsDomainRouteConfigArgs struct {
-	// The name of the Function Compute function that requests are routed to.
+	// (String) The name of the Function Compute function that requests are routed to.
 	FunctionName pulumi.StringInput `pulumi:"functionName"`
-	// The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
+	// (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
 	Methods pulumi.StringArrayInput `pulumi:"methods"`
-	// The path that requests are routed from.
+	// (String) The path that requests are routed from.
 	Path pulumi.StringInput `pulumi:"path"`
-	// The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+	// (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
 	Qualifier pulumi.StringInput `pulumi:"qualifier"`
-	// The name of the Function Compute service that requests are routed to.
+	// (String) The name of the Function Compute service that requests are routed to.
 	ServiceName pulumi.StringInput `pulumi:"serviceName"`
 }
 
@@ -10606,27 +10521,27 @@ func (o GetCustomDomainsDomainRouteConfigOutput) ToGetCustomDomainsDomainRouteCo
 	return o
 }
 
-// The name of the Function Compute function that requests are routed to.
+// (String) The name of the Function Compute function that requests are routed to.
 func (o GetCustomDomainsDomainRouteConfigOutput) FunctionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomainRouteConfig) string { return v.FunctionName }).(pulumi.StringOutput)
 }
 
-// The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
+// (List) The requests of the specified HTTP methos are routed from. Valid method: GET, POST, DELETE, HEAD, PUT and PATCH. For example, "GET, HEAD" methods indicate that only requests from GET and HEAD methods are routed.
 func (o GetCustomDomainsDomainRouteConfigOutput) Methods() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomainRouteConfig) []string { return v.Methods }).(pulumi.StringArrayOutput)
 }
 
-// The path that requests are routed from.
+// (String) The path that requests are routed from.
 func (o GetCustomDomainsDomainRouteConfigOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomainRouteConfig) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
+// (String) The version or alias of the Function Compute service that requests are routed to. For example, qualifier v1 indicates that the requests are routed to the version 1 Function Compute service.
 func (o GetCustomDomainsDomainRouteConfigOutput) Qualifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomainRouteConfig) string { return v.Qualifier }).(pulumi.StringOutput)
 }
 
-// The name of the Function Compute service that requests are routed to.
+// (String) The name of the Function Compute service that requests are routed to.
 func (o GetCustomDomainsDomainRouteConfigOutput) ServiceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCustomDomainsDomainRouteConfig) string { return v.ServiceName }).(pulumi.StringOutput)
 }
@@ -10652,41 +10567,41 @@ func (o GetCustomDomainsDomainRouteConfigArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetFunctionsFunction struct {
-	// The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+	// (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
 	CaPort int `pulumi:"caPort"`
-	// Checksum (crc64) of the function code.
+	// (String) Checksum (crc64) of the function code.
 	CodeChecksum string `pulumi:"codeChecksum"`
-	// Function code size in bytes.
+	// (Int) Function code size in bytes.
 	CodeSize int `pulumi:"codeSize"`
-	// Function creation time.
+	// (String) Function creation time.
 	CreationTime string `pulumi:"creationTime"`
-	// The configuration for custom container runtime. It contains following attributes:
+	// (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
 	CustomContainerConfig *GetFunctionsFunctionCustomContainerConfig `pulumi:"customContainerConfig"`
-	// Function description.
+	// (String) Function description.
 	Description string `pulumi:"description"`
-	// A map that defines environment variables for the function.
+	// (Map) A map that defines environment variables for the function.
 	EnvironmentVariables map[string]string `pulumi:"environmentVariables"`
-	// Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+	// (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
 	Handler string `pulumi:"handler"`
-	// Function ID.
+	// (String) Function ID.
 	Id string `pulumi:"id"`
-	// The maximum length of time, in seconds, that the function's initialization should be run for.
+	// (Int) The maximum length of time, in seconds, that the function's initialization should be run for.
 	InitializationTimeout int `pulumi:"initializationTimeout"`
-	// The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+	// (String) The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
 	Initializer string `pulumi:"initializer"`
-	// The maximum number of requests can be executed concurrently within the single function instance.
+	// (Int) The maximum number of requests can be executed concurrently within the single function instance.
 	InstanceConcurrency int `pulumi:"instanceConcurrency"`
-	// The instance type of the function.
+	// (String) The instance type of the function.
 	InstanceType string `pulumi:"instanceType"`
-	// Function last modification time.
+	// (String) Function last modification time.
 	LastModificationTime string `pulumi:"lastModificationTime"`
-	// Amount of memory in MB the function can use at runtime.
+	// (Int) Amount of memory in MB the function can use at runtime.
 	MemorySize int `pulumi:"memorySize"`
-	// Function name.
+	// (String) Function name.
 	Name string `pulumi:"name"`
-	// Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+	// (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
 	Runtime string `pulumi:"runtime"`
-	// Maximum amount of time the function can run in seconds.
+	// (Int) Maximum amount of time the function can run in seconds.
 	Timeout int `pulumi:"timeout"`
 }
 
@@ -10702,41 +10617,41 @@ type GetFunctionsFunctionInput interface {
 }
 
 type GetFunctionsFunctionArgs struct {
-	// The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+	// (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
 	CaPort pulumi.IntInput `pulumi:"caPort"`
-	// Checksum (crc64) of the function code.
+	// (String) Checksum (crc64) of the function code.
 	CodeChecksum pulumi.StringInput `pulumi:"codeChecksum"`
-	// Function code size in bytes.
+	// (Int) Function code size in bytes.
 	CodeSize pulumi.IntInput `pulumi:"codeSize"`
-	// Function creation time.
+	// (String) Function creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The configuration for custom container runtime. It contains following attributes:
+	// (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
 	CustomContainerConfig GetFunctionsFunctionCustomContainerConfigPtrInput `pulumi:"customContainerConfig"`
-	// Function description.
+	// (String) Function description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// A map that defines environment variables for the function.
+	// (Map) A map that defines environment variables for the function.
 	EnvironmentVariables pulumi.StringMapInput `pulumi:"environmentVariables"`
-	// Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+	// (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
 	Handler pulumi.StringInput `pulumi:"handler"`
-	// Function ID.
+	// (String) Function ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The maximum length of time, in seconds, that the function's initialization should be run for.
+	// (Int) The maximum length of time, in seconds, that the function's initialization should be run for.
 	InitializationTimeout pulumi.IntInput `pulumi:"initializationTimeout"`
-	// The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+	// (String) The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
 	Initializer pulumi.StringInput `pulumi:"initializer"`
-	// The maximum number of requests can be executed concurrently within the single function instance.
+	// (Int) The maximum number of requests can be executed concurrently within the single function instance.
 	InstanceConcurrency pulumi.IntInput `pulumi:"instanceConcurrency"`
-	// The instance type of the function.
+	// (String) The instance type of the function.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Function last modification time.
+	// (String) Function last modification time.
 	LastModificationTime pulumi.StringInput `pulumi:"lastModificationTime"`
-	// Amount of memory in MB the function can use at runtime.
+	// (Int) Amount of memory in MB the function can use at runtime.
 	MemorySize pulumi.IntInput `pulumi:"memorySize"`
-	// Function name.
+	// (String) Function name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+	// (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
 	Runtime pulumi.StringInput `pulumi:"runtime"`
-	// Maximum amount of time the function can run in seconds.
+	// (Int) Maximum amount of time the function can run in seconds.
 	Timeout pulumi.IntInput `pulumi:"timeout"`
 }
 
@@ -10791,94 +10706,94 @@ func (o GetFunctionsFunctionOutput) ToGetFunctionsFunctionOutputWithContext(ctx 
 	return o
 }
 
-// The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+// (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
 func (o GetFunctionsFunctionOutput) CaPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) int { return v.CaPort }).(pulumi.IntOutput)
 }
 
-// Checksum (crc64) of the function code.
+// (String) Checksum (crc64) of the function code.
 func (o GetFunctionsFunctionOutput) CodeChecksum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.CodeChecksum }).(pulumi.StringOutput)
 }
 
-// Function code size in bytes.
+// (Int) Function code size in bytes.
 func (o GetFunctionsFunctionOutput) CodeSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) int { return v.CodeSize }).(pulumi.IntOutput)
 }
 
-// Function creation time.
+// (String) Function creation time.
 func (o GetFunctionsFunctionOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The configuration for custom container runtime. It contains following attributes:
+// (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
 func (o GetFunctionsFunctionOutput) CustomContainerConfig() GetFunctionsFunctionCustomContainerConfigPtrOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) *GetFunctionsFunctionCustomContainerConfig {
 		return v.CustomContainerConfig
 	}).(GetFunctionsFunctionCustomContainerConfigPtrOutput)
 }
 
-// Function description.
+// (String) Function description.
 func (o GetFunctionsFunctionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// A map that defines environment variables for the function.
+// (Map) A map that defines environment variables for the function.
 func (o GetFunctionsFunctionOutput) EnvironmentVariables() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) map[string]string { return v.EnvironmentVariables }).(pulumi.StringMapOutput)
 }
 
-// Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+// (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
 func (o GetFunctionsFunctionOutput) Handler() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.Handler }).(pulumi.StringOutput)
 }
 
-// Function ID.
+// (String) Function ID.
 func (o GetFunctionsFunctionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The maximum length of time, in seconds, that the function's initialization should be run for.
+// (Int) The maximum length of time, in seconds, that the function's initialization should be run for.
 func (o GetFunctionsFunctionOutput) InitializationTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) int { return v.InitializationTimeout }).(pulumi.IntOutput)
 }
 
-// The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+// (String) The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
 func (o GetFunctionsFunctionOutput) Initializer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.Initializer }).(pulumi.StringOutput)
 }
 
-// The maximum number of requests can be executed concurrently within the single function instance.
+// (Int) The maximum number of requests can be executed concurrently within the single function instance.
 func (o GetFunctionsFunctionOutput) InstanceConcurrency() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) int { return v.InstanceConcurrency }).(pulumi.IntOutput)
 }
 
-// The instance type of the function.
+// (String) The instance type of the function.
 func (o GetFunctionsFunctionOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Function last modification time.
+// (String) Function last modification time.
 func (o GetFunctionsFunctionOutput) LastModificationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.LastModificationTime }).(pulumi.StringOutput)
 }
 
-// Amount of memory in MB the function can use at runtime.
+// (Int) Amount of memory in MB the function can use at runtime.
 func (o GetFunctionsFunctionOutput) MemorySize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) int { return v.MemorySize }).(pulumi.IntOutput)
 }
 
-// Function name.
+// (String) Function name.
 func (o GetFunctionsFunctionOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+// (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
 func (o GetFunctionsFunctionOutput) Runtime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) string { return v.Runtime }).(pulumi.StringOutput)
 }
 
-// Maximum amount of time the function can run in seconds.
+// (Int) Maximum amount of time the function can run in seconds.
 func (o GetFunctionsFunctionOutput) Timeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFunctionsFunction) int { return v.Timeout }).(pulumi.IntOutput)
 }
@@ -10904,11 +10819,11 @@ func (o GetFunctionsFunctionArrayOutput) Index(i pulumi.IntInput) GetFunctionsFu
 }
 
 type GetFunctionsFunctionCustomContainerConfig struct {
-	// The args field specifies the arguments passed to the command.
+	// (String) The args field specifies the arguments passed to the command.
 	Args string `pulumi:"args"`
-	// The entry point of the container, which specifies the actual command run by the container.
+	// (String) The entry point of the container, which specifies the actual command run by the container.
 	Command string `pulumi:"command"`
-	// The container image address.
+	// (String) The container image address.
 	Image string `pulumi:"image"`
 }
 
@@ -10924,11 +10839,11 @@ type GetFunctionsFunctionCustomContainerConfigInput interface {
 }
 
 type GetFunctionsFunctionCustomContainerConfigArgs struct {
-	// The args field specifies the arguments passed to the command.
+	// (String) The args field specifies the arguments passed to the command.
 	Args pulumi.StringInput `pulumi:"args"`
-	// The entry point of the container, which specifies the actual command run by the container.
+	// (String) The entry point of the container, which specifies the actual command run by the container.
 	Command pulumi.StringInput `pulumi:"command"`
-	// The container image address.
+	// (String) The container image address.
 	Image pulumi.StringInput `pulumi:"image"`
 }
 
@@ -11009,17 +10924,17 @@ func (o GetFunctionsFunctionCustomContainerConfigOutput) ToGetFunctionsFunctionC
 	}).(GetFunctionsFunctionCustomContainerConfigPtrOutput)
 }
 
-// The args field specifies the arguments passed to the command.
+// (String) The args field specifies the arguments passed to the command.
 func (o GetFunctionsFunctionCustomContainerConfigOutput) Args() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunctionCustomContainerConfig) string { return v.Args }).(pulumi.StringOutput)
 }
 
-// The entry point of the container, which specifies the actual command run by the container.
+// (String) The entry point of the container, which specifies the actual command run by the container.
 func (o GetFunctionsFunctionCustomContainerConfigOutput) Command() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunctionCustomContainerConfig) string { return v.Command }).(pulumi.StringOutput)
 }
 
-// The container image address.
+// (String) The container image address.
 func (o GetFunctionsFunctionCustomContainerConfigOutput) Image() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFunctionsFunctionCustomContainerConfig) string { return v.Image }).(pulumi.StringOutput)
 }
@@ -11048,7 +10963,7 @@ func (o GetFunctionsFunctionCustomContainerConfigPtrOutput) Elem() GetFunctionsF
 	}).(GetFunctionsFunctionCustomContainerConfigOutput)
 }
 
-// The args field specifies the arguments passed to the command.
+// (String) The args field specifies the arguments passed to the command.
 func (o GetFunctionsFunctionCustomContainerConfigPtrOutput) Args() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetFunctionsFunctionCustomContainerConfig) *string {
 		if v == nil {
@@ -11058,7 +10973,7 @@ func (o GetFunctionsFunctionCustomContainerConfigPtrOutput) Args() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// The entry point of the container, which specifies the actual command run by the container.
+// (String) The entry point of the container, which specifies the actual command run by the container.
 func (o GetFunctionsFunctionCustomContainerConfigPtrOutput) Command() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetFunctionsFunctionCustomContainerConfig) *string {
 		if v == nil {
@@ -11068,7 +10983,7 @@ func (o GetFunctionsFunctionCustomContainerConfigPtrOutput) Command() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
-// The container image address.
+// (String) The container image address.
 func (o GetFunctionsFunctionCustomContainerConfigPtrOutput) Image() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *GetFunctionsFunctionCustomContainerConfig) *string {
 		if v == nil {
@@ -11079,26 +10994,26 @@ func (o GetFunctionsFunctionCustomContainerConfigPtrOutput) Image() pulumi.Strin
 }
 
 type GetServicesService struct {
-	// FC service creation time.
+	// (String) FC service creation time.
 	CreationTime string `pulumi:"creationTime"`
-	// FC service description.
+	// (String) FC service description.
 	Description string `pulumi:"description"`
-	// FC service ID.
+	// (String) FC service ID.
 	Id string `pulumi:"id"`
-	// Indicate whether the service can access to internet or not.
+	// (Bool) Indicate whether the service can access to internet or not.
 	InternetAccess bool `pulumi:"internetAccess"`
-	// FC service last modification time.
+	// (String) FC service last modification time.
 	LastModificationTime string `pulumi:"lastModificationTime"`
-	// A list of one element containing information about the associated log store. It contains the following attributes:
-	LogConfig GetServicesServiceLogConfig `pulumi:"logConfig"`
-	// FC service name.
+	// A list of one element containing information about the associated log store.
+	LogConfigs []GetServicesServiceLogConfig `pulumi:"logConfigs"`
+	// (String) FC service name.
 	Name string `pulumi:"name"`
 	// A list of one element about the nas configuration.
-	NasConfig GetServicesServiceNasConfig `pulumi:"nasConfig"`
-	// FC service role ARN.
+	NasConfigs []GetServicesServiceNasConfig `pulumi:"nasConfigs"`
+	// (String) FC service role ARN.
 	Role string `pulumi:"role"`
-	// A list of one element containing information about accessible VPC resources. It contains the following attributes:
-	VpcConfig GetServicesServiceVpcConfig `pulumi:"vpcConfig"`
+	// A list of one element containing information about accessible VPC resources.
+	VpcConfigs []GetServicesServiceVpcConfig `pulumi:"vpcConfigs"`
 }
 
 // GetServicesServiceInput is an input type that accepts GetServicesServiceArgs and GetServicesServiceOutput values.
@@ -11113,26 +11028,26 @@ type GetServicesServiceInput interface {
 }
 
 type GetServicesServiceArgs struct {
-	// FC service creation time.
+	// (String) FC service creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// FC service description.
+	// (String) FC service description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// FC service ID.
+	// (String) FC service ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicate whether the service can access to internet or not.
+	// (Bool) Indicate whether the service can access to internet or not.
 	InternetAccess pulumi.BoolInput `pulumi:"internetAccess"`
-	// FC service last modification time.
+	// (String) FC service last modification time.
 	LastModificationTime pulumi.StringInput `pulumi:"lastModificationTime"`
-	// A list of one element containing information about the associated log store. It contains the following attributes:
-	LogConfig GetServicesServiceLogConfigInput `pulumi:"logConfig"`
-	// FC service name.
+	// A list of one element containing information about the associated log store.
+	LogConfigs GetServicesServiceLogConfigArrayInput `pulumi:"logConfigs"`
+	// (String) FC service name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// A list of one element about the nas configuration.
-	NasConfig GetServicesServiceNasConfigInput `pulumi:"nasConfig"`
-	// FC service role ARN.
+	NasConfigs GetServicesServiceNasConfigArrayInput `pulumi:"nasConfigs"`
+	// (String) FC service role ARN.
 	Role pulumi.StringInput `pulumi:"role"`
-	// A list of one element containing information about accessible VPC resources. It contains the following attributes:
-	VpcConfig GetServicesServiceVpcConfigInput `pulumi:"vpcConfig"`
+	// A list of one element containing information about accessible VPC resources.
+	VpcConfigs GetServicesServiceVpcConfigArrayInput `pulumi:"vpcConfigs"`
 }
 
 func (GetServicesServiceArgs) ElementType() reflect.Type {
@@ -11186,54 +11101,54 @@ func (o GetServicesServiceOutput) ToGetServicesServiceOutputWithContext(ctx cont
 	return o
 }
 
-// FC service creation time.
+// (String) FC service creation time.
 func (o GetServicesServiceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// FC service description.
+// (String) FC service description.
 func (o GetServicesServiceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// FC service ID.
+// (String) FC service ID.
 func (o GetServicesServiceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicate whether the service can access to internet or not.
+// (Bool) Indicate whether the service can access to internet or not.
 func (o GetServicesServiceOutput) InternetAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServicesService) bool { return v.InternetAccess }).(pulumi.BoolOutput)
 }
 
-// FC service last modification time.
+// (String) FC service last modification time.
 func (o GetServicesServiceOutput) LastModificationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.LastModificationTime }).(pulumi.StringOutput)
 }
 
-// A list of one element containing information about the associated log store. It contains the following attributes:
-func (o GetServicesServiceOutput) LogConfig() GetServicesServiceLogConfigOutput {
-	return o.ApplyT(func(v GetServicesService) GetServicesServiceLogConfig { return v.LogConfig }).(GetServicesServiceLogConfigOutput)
+// A list of one element containing information about the associated log store.
+func (o GetServicesServiceOutput) LogConfigs() GetServicesServiceLogConfigArrayOutput {
+	return o.ApplyT(func(v GetServicesService) []GetServicesServiceLogConfig { return v.LogConfigs }).(GetServicesServiceLogConfigArrayOutput)
 }
 
-// FC service name.
+// (String) FC service name.
 func (o GetServicesServiceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Name }).(pulumi.StringOutput)
 }
 
 // A list of one element about the nas configuration.
-func (o GetServicesServiceOutput) NasConfig() GetServicesServiceNasConfigOutput {
-	return o.ApplyT(func(v GetServicesService) GetServicesServiceNasConfig { return v.NasConfig }).(GetServicesServiceNasConfigOutput)
+func (o GetServicesServiceOutput) NasConfigs() GetServicesServiceNasConfigArrayOutput {
+	return o.ApplyT(func(v GetServicesService) []GetServicesServiceNasConfig { return v.NasConfigs }).(GetServicesServiceNasConfigArrayOutput)
 }
 
-// FC service role ARN.
+// (String) FC service role ARN.
 func (o GetServicesServiceOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesService) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// A list of one element containing information about accessible VPC resources. It contains the following attributes:
-func (o GetServicesServiceOutput) VpcConfig() GetServicesServiceVpcConfigOutput {
-	return o.ApplyT(func(v GetServicesService) GetServicesServiceVpcConfig { return v.VpcConfig }).(GetServicesServiceVpcConfigOutput)
+// A list of one element containing information about accessible VPC resources.
+func (o GetServicesServiceOutput) VpcConfigs() GetServicesServiceVpcConfigArrayOutput {
+	return o.ApplyT(func(v GetServicesService) []GetServicesServiceVpcConfig { return v.VpcConfigs }).(GetServicesServiceVpcConfigArrayOutput)
 }
 
 type GetServicesServiceArrayOutput struct{ *pulumi.OutputState }
@@ -11257,9 +11172,9 @@ func (o GetServicesServiceArrayOutput) Index(i pulumi.IntInput) GetServicesServi
 }
 
 type GetServicesServiceLogConfig struct {
-	// Log Service store name.
+	// (String) Log Service store name.
 	Logstore string `pulumi:"logstore"`
-	// Log Service project name.
+	// (String) Log Service project name.
 	Project string `pulumi:"project"`
 }
 
@@ -11275,9 +11190,9 @@ type GetServicesServiceLogConfigInput interface {
 }
 
 type GetServicesServiceLogConfigArgs struct {
-	// Log Service store name.
+	// (String) Log Service store name.
 	Logstore pulumi.StringInput `pulumi:"logstore"`
-	// Log Service project name.
+	// (String) Log Service project name.
 	Project pulumi.StringInput `pulumi:"project"`
 }
 
@@ -11291,6 +11206,31 @@ func (i GetServicesServiceLogConfigArgs) ToGetServicesServiceLogConfigOutput() G
 
 func (i GetServicesServiceLogConfigArgs) ToGetServicesServiceLogConfigOutputWithContext(ctx context.Context) GetServicesServiceLogConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetServicesServiceLogConfigOutput)
+}
+
+// GetServicesServiceLogConfigArrayInput is an input type that accepts GetServicesServiceLogConfigArray and GetServicesServiceLogConfigArrayOutput values.
+// You can construct a concrete instance of `GetServicesServiceLogConfigArrayInput` via:
+//
+//	GetServicesServiceLogConfigArray{ GetServicesServiceLogConfigArgs{...} }
+type GetServicesServiceLogConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetServicesServiceLogConfigArrayOutput() GetServicesServiceLogConfigArrayOutput
+	ToGetServicesServiceLogConfigArrayOutputWithContext(context.Context) GetServicesServiceLogConfigArrayOutput
+}
+
+type GetServicesServiceLogConfigArray []GetServicesServiceLogConfigInput
+
+func (GetServicesServiceLogConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServicesServiceLogConfig)(nil)).Elem()
+}
+
+func (i GetServicesServiceLogConfigArray) ToGetServicesServiceLogConfigArrayOutput() GetServicesServiceLogConfigArrayOutput {
+	return i.ToGetServicesServiceLogConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetServicesServiceLogConfigArray) ToGetServicesServiceLogConfigArrayOutputWithContext(ctx context.Context) GetServicesServiceLogConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServicesServiceLogConfigArrayOutput)
 }
 
 type GetServicesServiceLogConfigOutput struct{ *pulumi.OutputState }
@@ -11307,22 +11247,42 @@ func (o GetServicesServiceLogConfigOutput) ToGetServicesServiceLogConfigOutputWi
 	return o
 }
 
-// Log Service store name.
+// (String) Log Service store name.
 func (o GetServicesServiceLogConfigOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceLogConfig) string { return v.Logstore }).(pulumi.StringOutput)
 }
 
-// Log Service project name.
+// (String) Log Service project name.
 func (o GetServicesServiceLogConfigOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceLogConfig) string { return v.Project }).(pulumi.StringOutput)
 }
 
+type GetServicesServiceLogConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServicesServiceLogConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServicesServiceLogConfig)(nil)).Elem()
+}
+
+func (o GetServicesServiceLogConfigArrayOutput) ToGetServicesServiceLogConfigArrayOutput() GetServicesServiceLogConfigArrayOutput {
+	return o
+}
+
+func (o GetServicesServiceLogConfigArrayOutput) ToGetServicesServiceLogConfigArrayOutputWithContext(ctx context.Context) GetServicesServiceLogConfigArrayOutput {
+	return o
+}
+
+func (o GetServicesServiceLogConfigArrayOutput) Index(i pulumi.IntInput) GetServicesServiceLogConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServicesServiceLogConfig {
+		return vs[0].([]GetServicesServiceLogConfig)[vs[1].(int)]
+	}).(GetServicesServiceLogConfigOutput)
+}
+
 type GetServicesServiceNasConfig struct {
-	// The group id of the NAS file system.
+	// (Int) The group id of the NAS file system.
 	GroupId int `pulumi:"groupId"`
-	// The mount points configuration, including following attributes:
+	// The mount points configuration.
 	MountPoints []GetServicesServiceNasConfigMountPoint `pulumi:"mountPoints"`
-	// The user id of the NAS file system.
+	// (Int) The user id of the NAS file system.
 	UserId int `pulumi:"userId"`
 }
 
@@ -11338,11 +11298,11 @@ type GetServicesServiceNasConfigInput interface {
 }
 
 type GetServicesServiceNasConfigArgs struct {
-	// The group id of the NAS file system.
+	// (Int) The group id of the NAS file system.
 	GroupId pulumi.IntInput `pulumi:"groupId"`
-	// The mount points configuration, including following attributes:
+	// The mount points configuration.
 	MountPoints GetServicesServiceNasConfigMountPointArrayInput `pulumi:"mountPoints"`
-	// The user id of the NAS file system.
+	// (Int) The user id of the NAS file system.
 	UserId pulumi.IntInput `pulumi:"userId"`
 }
 
@@ -11356,6 +11316,31 @@ func (i GetServicesServiceNasConfigArgs) ToGetServicesServiceNasConfigOutput() G
 
 func (i GetServicesServiceNasConfigArgs) ToGetServicesServiceNasConfigOutputWithContext(ctx context.Context) GetServicesServiceNasConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetServicesServiceNasConfigOutput)
+}
+
+// GetServicesServiceNasConfigArrayInput is an input type that accepts GetServicesServiceNasConfigArray and GetServicesServiceNasConfigArrayOutput values.
+// You can construct a concrete instance of `GetServicesServiceNasConfigArrayInput` via:
+//
+//	GetServicesServiceNasConfigArray{ GetServicesServiceNasConfigArgs{...} }
+type GetServicesServiceNasConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetServicesServiceNasConfigArrayOutput() GetServicesServiceNasConfigArrayOutput
+	ToGetServicesServiceNasConfigArrayOutputWithContext(context.Context) GetServicesServiceNasConfigArrayOutput
+}
+
+type GetServicesServiceNasConfigArray []GetServicesServiceNasConfigInput
+
+func (GetServicesServiceNasConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServicesServiceNasConfig)(nil)).Elem()
+}
+
+func (i GetServicesServiceNasConfigArray) ToGetServicesServiceNasConfigArrayOutput() GetServicesServiceNasConfigArrayOutput {
+	return i.ToGetServicesServiceNasConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetServicesServiceNasConfigArray) ToGetServicesServiceNasConfigArrayOutputWithContext(ctx context.Context) GetServicesServiceNasConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServicesServiceNasConfigArrayOutput)
 }
 
 type GetServicesServiceNasConfigOutput struct{ *pulumi.OutputState }
@@ -11372,25 +11357,45 @@ func (o GetServicesServiceNasConfigOutput) ToGetServicesServiceNasConfigOutputWi
 	return o
 }
 
-// The group id of the NAS file system.
+// (Int) The group id of the NAS file system.
 func (o GetServicesServiceNasConfigOutput) GroupId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceNasConfig) int { return v.GroupId }).(pulumi.IntOutput)
 }
 
-// The mount points configuration, including following attributes:
+// The mount points configuration.
 func (o GetServicesServiceNasConfigOutput) MountPoints() GetServicesServiceNasConfigMountPointArrayOutput {
 	return o.ApplyT(func(v GetServicesServiceNasConfig) []GetServicesServiceNasConfigMountPoint { return v.MountPoints }).(GetServicesServiceNasConfigMountPointArrayOutput)
 }
 
-// The user id of the NAS file system.
+// (Int) The user id of the NAS file system.
 func (o GetServicesServiceNasConfigOutput) UserId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServicesServiceNasConfig) int { return v.UserId }).(pulumi.IntOutput)
 }
 
+type GetServicesServiceNasConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServicesServiceNasConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServicesServiceNasConfig)(nil)).Elem()
+}
+
+func (o GetServicesServiceNasConfigArrayOutput) ToGetServicesServiceNasConfigArrayOutput() GetServicesServiceNasConfigArrayOutput {
+	return o
+}
+
+func (o GetServicesServiceNasConfigArrayOutput) ToGetServicesServiceNasConfigArrayOutputWithContext(ctx context.Context) GetServicesServiceNasConfigArrayOutput {
+	return o
+}
+
+func (o GetServicesServiceNasConfigArrayOutput) Index(i pulumi.IntInput) GetServicesServiceNasConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServicesServiceNasConfig {
+		return vs[0].([]GetServicesServiceNasConfig)[vs[1].(int)]
+	}).(GetServicesServiceNasConfigOutput)
+}
+
 type GetServicesServiceNasConfigMountPoint struct {
-	// The local address where to mount your remote NAS directory.
+	// (String) The local address where to mount your remote NAS directory.
 	MountDir string `pulumi:"mountDir"`
-	// The address of the remote NAS directory.
+	// (String) The address of the remote NAS directory.
 	ServerAddr string `pulumi:"serverAddr"`
 }
 
@@ -11406,9 +11411,9 @@ type GetServicesServiceNasConfigMountPointInput interface {
 }
 
 type GetServicesServiceNasConfigMountPointArgs struct {
-	// The local address where to mount your remote NAS directory.
+	// (String) The local address where to mount your remote NAS directory.
 	MountDir pulumi.StringInput `pulumi:"mountDir"`
-	// The address of the remote NAS directory.
+	// (String) The address of the remote NAS directory.
 	ServerAddr pulumi.StringInput `pulumi:"serverAddr"`
 }
 
@@ -11463,12 +11468,12 @@ func (o GetServicesServiceNasConfigMountPointOutput) ToGetServicesServiceNasConf
 	return o
 }
 
-// The local address where to mount your remote NAS directory.
+// (String) The local address where to mount your remote NAS directory.
 func (o GetServicesServiceNasConfigMountPointOutput) MountDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceNasConfigMountPoint) string { return v.MountDir }).(pulumi.StringOutput)
 }
 
-// The address of the remote NAS directory.
+// (String) The address of the remote NAS directory.
 func (o GetServicesServiceNasConfigMountPointOutput) ServerAddr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceNasConfigMountPoint) string { return v.ServerAddr }).(pulumi.StringOutput)
 }
@@ -11494,11 +11499,11 @@ func (o GetServicesServiceNasConfigMountPointArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetServicesServiceVpcConfig struct {
-	// Associated security group ID.
+	// (String) Associated security group ID.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// Associated VPC ID.
+	// (String) Associated VPC ID.
 	VpcId string `pulumi:"vpcId"`
-	// Associated vSwitch IDs.
+	// (List) Associated vSwitch IDs.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -11514,11 +11519,11 @@ type GetServicesServiceVpcConfigInput interface {
 }
 
 type GetServicesServiceVpcConfigArgs struct {
-	// Associated security group ID.
+	// (String) Associated security group ID.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// Associated VPC ID.
+	// (String) Associated VPC ID.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// Associated vSwitch IDs.
+	// (List) Associated vSwitch IDs.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -11532,6 +11537,31 @@ func (i GetServicesServiceVpcConfigArgs) ToGetServicesServiceVpcConfigOutput() G
 
 func (i GetServicesServiceVpcConfigArgs) ToGetServicesServiceVpcConfigOutputWithContext(ctx context.Context) GetServicesServiceVpcConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetServicesServiceVpcConfigOutput)
+}
+
+// GetServicesServiceVpcConfigArrayInput is an input type that accepts GetServicesServiceVpcConfigArray and GetServicesServiceVpcConfigArrayOutput values.
+// You can construct a concrete instance of `GetServicesServiceVpcConfigArrayInput` via:
+//
+//	GetServicesServiceVpcConfigArray{ GetServicesServiceVpcConfigArgs{...} }
+type GetServicesServiceVpcConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetServicesServiceVpcConfigArrayOutput() GetServicesServiceVpcConfigArrayOutput
+	ToGetServicesServiceVpcConfigArrayOutputWithContext(context.Context) GetServicesServiceVpcConfigArrayOutput
+}
+
+type GetServicesServiceVpcConfigArray []GetServicesServiceVpcConfigInput
+
+func (GetServicesServiceVpcConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServicesServiceVpcConfig)(nil)).Elem()
+}
+
+func (i GetServicesServiceVpcConfigArray) ToGetServicesServiceVpcConfigArrayOutput() GetServicesServiceVpcConfigArrayOutput {
+	return i.ToGetServicesServiceVpcConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetServicesServiceVpcConfigArray) ToGetServicesServiceVpcConfigArrayOutputWithContext(ctx context.Context) GetServicesServiceVpcConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetServicesServiceVpcConfigArrayOutput)
 }
 
 type GetServicesServiceVpcConfigOutput struct{ *pulumi.OutputState }
@@ -11548,37 +11578,57 @@ func (o GetServicesServiceVpcConfigOutput) ToGetServicesServiceVpcConfigOutputWi
 	return o
 }
 
-// Associated security group ID.
+// (String) Associated security group ID.
 func (o GetServicesServiceVpcConfigOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceVpcConfig) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// Associated VPC ID.
+// (String) Associated VPC ID.
 func (o GetServicesServiceVpcConfigOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServicesServiceVpcConfig) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// Associated vSwitch IDs.
+// (List) Associated vSwitch IDs.
 func (o GetServicesServiceVpcConfigOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServicesServiceVpcConfig) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
 
+type GetServicesServiceVpcConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetServicesServiceVpcConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetServicesServiceVpcConfig)(nil)).Elem()
+}
+
+func (o GetServicesServiceVpcConfigArrayOutput) ToGetServicesServiceVpcConfigArrayOutput() GetServicesServiceVpcConfigArrayOutput {
+	return o
+}
+
+func (o GetServicesServiceVpcConfigArrayOutput) ToGetServicesServiceVpcConfigArrayOutputWithContext(ctx context.Context) GetServicesServiceVpcConfigArrayOutput {
+	return o
+}
+
+func (o GetServicesServiceVpcConfigArrayOutput) Index(i pulumi.IntInput) GetServicesServiceVpcConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetServicesServiceVpcConfig {
+		return vs[0].([]GetServicesServiceVpcConfig)[vs[1].(int)]
+	}).(GetServicesServiceVpcConfigOutput)
+}
+
 type GetTriggersTrigger struct {
-	// JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+	// (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 	Config string `pulumi:"config"`
-	// FC trigger creation time.
+	// (String) FC trigger creation time.
 	CreationTime string `pulumi:"creationTime"`
-	// FC trigger ID.
+	// (String) FC trigger ID.
 	Id string `pulumi:"id"`
-	// RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+	// (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	InvocationRole string `pulumi:"invocationRole"`
-	// FC trigger last modification time.
+	// (String) FC trigger last modification time.
 	LastModificationTime string `pulumi:"lastModificationTime"`
-	// FC trigger name.
+	// (String) FC trigger name.
 	Name string `pulumi:"name"`
-	// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+	// (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	SourceArn string `pulumi:"sourceArn"`
-	// Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
+	// (String) Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
 	Type string `pulumi:"type"`
 }
 
@@ -11594,21 +11644,21 @@ type GetTriggersTriggerInput interface {
 }
 
 type GetTriggersTriggerArgs struct {
-	// JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+	// (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 	Config pulumi.StringInput `pulumi:"config"`
-	// FC trigger creation time.
+	// (String) FC trigger creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// FC trigger ID.
+	// (String) FC trigger ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+	// (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	InvocationRole pulumi.StringInput `pulumi:"invocationRole"`
-	// FC trigger last modification time.
+	// (String) FC trigger last modification time.
 	LastModificationTime pulumi.StringInput `pulumi:"lastModificationTime"`
-	// FC trigger name.
+	// (String) FC trigger name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+	// (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 	SourceArn pulumi.StringInput `pulumi:"sourceArn"`
-	// Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
+	// (String) Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -11663,42 +11713,42 @@ func (o GetTriggersTriggerOutput) ToGetTriggersTriggerOutputWithContext(ctx cont
 	return o
 }
 
-// JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
+// (String) JSON-encoded trigger configuration. See [Configure triggers and events](https://www.alibabacloud.com/help/doc-detail/70140.htm) for more details.
 func (o GetTriggersTriggerOutput) Config() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.Config }).(pulumi.StringOutput)
 }
 
-// FC trigger creation time.
+// (String) FC trigger creation time.
 func (o GetTriggersTriggerOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// FC trigger ID.
+// (String) FC trigger ID.
 func (o GetTriggersTriggerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+// (String) RAM role arn attached to the Function Compute trigger. Role used by the event source to call the function. The value format is "acs:ram::$account-id:role/$role-name". See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 func (o GetTriggersTriggerOutput) InvocationRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.InvocationRole }).(pulumi.StringOutput)
 }
 
-// FC trigger last modification time.
+// (String) FC trigger last modification time.
 func (o GetTriggersTriggerOutput) LastModificationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.LastModificationTime }).(pulumi.StringOutput)
 }
 
-// FC trigger name.
+// (String) FC trigger name.
 func (o GetTriggersTriggerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
+// (String) Event source resource address. See [Create a trigger](https://www.alibabacloud.com/help/doc-detail/53102.htm) for more details.
 func (o GetTriggersTriggerOutput) SourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.SourceArn }).(pulumi.StringOutput)
 }
 
-// Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
+// (String) Type of the trigger. Valid values: `oss`, `log`, `timer`, `http`, `mnsTopic`, `cdnEvents` and `eventbridge`.
 func (o GetTriggersTriggerOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTriggersTrigger) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -11724,90 +11774,90 @@ func (o GetTriggersTriggerArrayOutput) Index(i pulumi.IntInput) GetTriggersTrigg
 }
 
 type GetV3FunctionsFunction struct {
-	// The code package size of the function returned by the system, in byte Example : 1024
+	// (Int) The code package size of the function returned by the system, in byte Example : 1024
 	CodeSize int `pulumi:"codeSize"`
-	// The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+	// (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
 	Cpu float64 `pulumi:"cpu"`
-	// The creation time of the function.
+	// (String) The creation time of the function.
 	CreateTime string `pulumi:"createTime"`
 	// The configuration of the custom container runtime. After the configuration is successful, the function can use the custom container image to execute the function. code and customContainerConfig.
-	CustomContainerConfig GetV3FunctionsFunctionCustomContainerConfig `pulumi:"customContainerConfig"`
+	CustomContainerConfigs []GetV3FunctionsFunctionCustomContainerConfig `pulumi:"customContainerConfigs"`
 	// Function custom DNS configuration
-	CustomDns GetV3FunctionsFunctionCustomDns `pulumi:"customDns"`
+	CustomDns []GetV3FunctionsFunctionCustomDn `pulumi:"customDns"`
 	// Customize the runtime configuration.
-	CustomRuntimeConfig GetV3FunctionsFunctionCustomRuntimeConfig `pulumi:"customRuntimeConfig"`
-	// The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+	CustomRuntimeConfigs []GetV3FunctionsFunctionCustomRuntimeConfig `pulumi:"customRuntimeConfigs"`
+	// (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
 	Description string `pulumi:"description"`
-	// The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+	// (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
 	DiskSize int `pulumi:"diskSize"`
-	// The environment variable set for the function, you can get the value of the environment variable in the function.
+	// (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
 	EnvironmentVariables map[string]string `pulumi:"environmentVariables"`
-	// ARN of function
+	// (String) ARN of function
 	FunctionArn string `pulumi:"functionArn"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	FunctionId string `pulumi:"functionId"`
-	// The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+	// (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
 	FunctionName string `pulumi:"functionName"`
 	// Function GPU configuration.
-	GpuConfig GetV3FunctionsFunctionGpuConfig `pulumi:"gpuConfig"`
-	// The execution entry of the callback method, which is similar to the request handler.
+	GpuConfigs []GetV3FunctionsFunctionGpuConfig `pulumi:"gpuConfigs"`
+	// (String) The execution entry of the callback method, which is similar to the request handler.
 	Handler string `pulumi:"handler"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+	// (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
 	IdleTimeout int `pulumi:"idleTimeout"`
-	// Maximum instance concurrency.
+	// (Int) Maximum instance concurrency.
 	InstanceConcurrency int `pulumi:"instanceConcurrency"`
-	// Instance isolation mode
+	// (String) Instance isolation mode
 	InstanceIsolationMode string `pulumi:"instanceIsolationMode"`
 	// Instance lifecycle callback method configuration.
-	InstanceLifecycleConfig GetV3FunctionsFunctionInstanceLifecycleConfig `pulumi:"instanceLifecycleConfig"`
-	// Allow function to access public network
+	InstanceLifecycleConfigs []GetV3FunctionsFunctionInstanceLifecycleConfig `pulumi:"instanceLifecycleConfigs"`
+	// (Bool) Allow function to access public network
 	InternetAccess bool `pulumi:"internetAccess"`
 	// Invocation Restriction Detail
-	InvocationRestriction GetV3FunctionsFunctionInvocationRestriction `pulumi:"invocationRestriction"`
-	// Last time the function was Updated
+	InvocationRestrictions []GetV3FunctionsFunctionInvocationRestriction `pulumi:"invocationRestrictions"`
+	// (String) Last modified time of invocation restriction.
 	LastModifiedTime string `pulumi:"lastModifiedTime"`
-	// The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+	// (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
 	LastUpdateStatus string `pulumi:"lastUpdateStatus"`
-	// The reason that caused the last function to update the Operation State to the current value
+	// (String) The reason that caused the last function to update the Operation State to the current value
 	LastUpdateStatusReason string `pulumi:"lastUpdateStatusReason"`
-	// Status code of the reason that caused the last function update operation status to the current value
+	// (String) Status code of the reason that caused the last function update operation status to the current value
 	LastUpdateStatusReasonCode string `pulumi:"lastUpdateStatusReasonCode"`
 	// The list of layers.
 	Layers []GetV3FunctionsFunctionLayer `pulumi:"layers"`
 	// The logs generated by the function are written to the configured Logstore.
-	LogConfig GetV3FunctionsFunctionLogConfig `pulumi:"logConfig"`
-	// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+	LogConfigs []GetV3FunctionsFunctionLogConfig `pulumi:"logConfigs"`
+	// (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
 	MemorySize int `pulumi:"memorySize"`
 	// NAS configuration. After this parameter is configured, the function can access the specified NAS resource.
-	NasConfig GetV3FunctionsFunctionNasConfig `pulumi:"nasConfig"`
+	NasConfigs []GetV3FunctionsFunctionNasConfig `pulumi:"nasConfigs"`
 	// OSS mount configuration
-	OssMountConfig GetV3FunctionsFunctionOssMountConfig `pulumi:"ossMountConfig"`
+	OssMountConfigs []GetV3FunctionsFunctionOssMountConfig `pulumi:"ossMountConfigs"`
 	// Resource Group ID
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+	// (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
 	Role string `pulumi:"role"`
-	// Function runtime type
+	// (String) Function runtime type
 	Runtime string `pulumi:"runtime"`
-	// The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+	// (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
 	SessionAffinity string `pulumi:"sessionAffinity"`
-	// When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+	// (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
 	SessionAffinityConfig string `pulumi:"sessionAffinityConfig"`
-	// Function Status
+	// (String) Function Status
 	State string `pulumi:"state"`
-	// The reason why the function is in the current state
+	// (String) The reason why the function is in the current state
 	StateReason string `pulumi:"stateReason"`
-	// The status code of the reason the function is in the current state.
+	// (String) The status code of the reason the function is in the current state.
 	StateReasonCode string `pulumi:"stateReasonCode"`
-	// The tag of the resource
+	// (Map) The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
-	// The maximum running time of the function, in seconds.
+	// (Int) The timeout time of the callback method, in seconds.
 	Timeout int `pulumi:"timeout"`
 	// Tracing configuration
-	TracingConfig GetV3FunctionsFunctionTracingConfig `pulumi:"tracingConfig"`
+	TracingConfigs []GetV3FunctionsFunctionTracingConfig `pulumi:"tracingConfigs"`
 	// VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
-	VpcConfig GetV3FunctionsFunctionVpcConfig `pulumi:"vpcConfig"`
+	VpcConfigs []GetV3FunctionsFunctionVpcConfig `pulumi:"vpcConfigs"`
 }
 
 // GetV3FunctionsFunctionInput is an input type that accepts GetV3FunctionsFunctionArgs and GetV3FunctionsFunctionOutput values.
@@ -11822,90 +11872,90 @@ type GetV3FunctionsFunctionInput interface {
 }
 
 type GetV3FunctionsFunctionArgs struct {
-	// The code package size of the function returned by the system, in byte Example : 1024
+	// (Int) The code package size of the function returned by the system, in byte Example : 1024
 	CodeSize pulumi.IntInput `pulumi:"codeSize"`
-	// The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+	// (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
 	Cpu pulumi.Float64Input `pulumi:"cpu"`
-	// The creation time of the function.
+	// (String) The creation time of the function.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The configuration of the custom container runtime. After the configuration is successful, the function can use the custom container image to execute the function. code and customContainerConfig.
-	CustomContainerConfig GetV3FunctionsFunctionCustomContainerConfigInput `pulumi:"customContainerConfig"`
+	CustomContainerConfigs GetV3FunctionsFunctionCustomContainerConfigArrayInput `pulumi:"customContainerConfigs"`
 	// Function custom DNS configuration
-	CustomDns GetV3FunctionsFunctionCustomDnsInput `pulumi:"customDns"`
+	CustomDns GetV3FunctionsFunctionCustomDnArrayInput `pulumi:"customDns"`
 	// Customize the runtime configuration.
-	CustomRuntimeConfig GetV3FunctionsFunctionCustomRuntimeConfigInput `pulumi:"customRuntimeConfig"`
-	// The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+	CustomRuntimeConfigs GetV3FunctionsFunctionCustomRuntimeConfigArrayInput `pulumi:"customRuntimeConfigs"`
+	// (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+	// (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
 	DiskSize pulumi.IntInput `pulumi:"diskSize"`
-	// The environment variable set for the function, you can get the value of the environment variable in the function.
+	// (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
 	EnvironmentVariables pulumi.StringMapInput `pulumi:"environmentVariables"`
-	// ARN of function
+	// (String) ARN of function
 	FunctionArn pulumi.StringInput `pulumi:"functionArn"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	FunctionId pulumi.StringInput `pulumi:"functionId"`
-	// The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+	// (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
 	FunctionName pulumi.StringInput `pulumi:"functionName"`
 	// Function GPU configuration.
-	GpuConfig GetV3FunctionsFunctionGpuConfigInput `pulumi:"gpuConfig"`
-	// The execution entry of the callback method, which is similar to the request handler.
+	GpuConfigs GetV3FunctionsFunctionGpuConfigArrayInput `pulumi:"gpuConfigs"`
+	// (String) The execution entry of the callback method, which is similar to the request handler.
 	Handler pulumi.StringInput `pulumi:"handler"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+	// (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
 	IdleTimeout pulumi.IntInput `pulumi:"idleTimeout"`
-	// Maximum instance concurrency.
+	// (Int) Maximum instance concurrency.
 	InstanceConcurrency pulumi.IntInput `pulumi:"instanceConcurrency"`
-	// Instance isolation mode
+	// (String) Instance isolation mode
 	InstanceIsolationMode pulumi.StringInput `pulumi:"instanceIsolationMode"`
 	// Instance lifecycle callback method configuration.
-	InstanceLifecycleConfig GetV3FunctionsFunctionInstanceLifecycleConfigInput `pulumi:"instanceLifecycleConfig"`
-	// Allow function to access public network
+	InstanceLifecycleConfigs GetV3FunctionsFunctionInstanceLifecycleConfigArrayInput `pulumi:"instanceLifecycleConfigs"`
+	// (Bool) Allow function to access public network
 	InternetAccess pulumi.BoolInput `pulumi:"internetAccess"`
 	// Invocation Restriction Detail
-	InvocationRestriction GetV3FunctionsFunctionInvocationRestrictionInput `pulumi:"invocationRestriction"`
-	// Last time the function was Updated
+	InvocationRestrictions GetV3FunctionsFunctionInvocationRestrictionArrayInput `pulumi:"invocationRestrictions"`
+	// (String) Last modified time of invocation restriction.
 	LastModifiedTime pulumi.StringInput `pulumi:"lastModifiedTime"`
-	// The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+	// (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
 	LastUpdateStatus pulumi.StringInput `pulumi:"lastUpdateStatus"`
-	// The reason that caused the last function to update the Operation State to the current value
+	// (String) The reason that caused the last function to update the Operation State to the current value
 	LastUpdateStatusReason pulumi.StringInput `pulumi:"lastUpdateStatusReason"`
-	// Status code of the reason that caused the last function update operation status to the current value
+	// (String) Status code of the reason that caused the last function update operation status to the current value
 	LastUpdateStatusReasonCode pulumi.StringInput `pulumi:"lastUpdateStatusReasonCode"`
 	// The list of layers.
 	Layers GetV3FunctionsFunctionLayerArrayInput `pulumi:"layers"`
 	// The logs generated by the function are written to the configured Logstore.
-	LogConfig GetV3FunctionsFunctionLogConfigInput `pulumi:"logConfig"`
-	// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+	LogConfigs GetV3FunctionsFunctionLogConfigArrayInput `pulumi:"logConfigs"`
+	// (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
 	MemorySize pulumi.IntInput `pulumi:"memorySize"`
 	// NAS configuration. After this parameter is configured, the function can access the specified NAS resource.
-	NasConfig GetV3FunctionsFunctionNasConfigInput `pulumi:"nasConfig"`
+	NasConfigs GetV3FunctionsFunctionNasConfigArrayInput `pulumi:"nasConfigs"`
 	// OSS mount configuration
-	OssMountConfig GetV3FunctionsFunctionOssMountConfigInput `pulumi:"ossMountConfig"`
+	OssMountConfigs GetV3FunctionsFunctionOssMountConfigArrayInput `pulumi:"ossMountConfigs"`
 	// Resource Group ID
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+	// (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
 	Role pulumi.StringInput `pulumi:"role"`
-	// Function runtime type
+	// (String) Function runtime type
 	Runtime pulumi.StringInput `pulumi:"runtime"`
-	// The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+	// (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
 	SessionAffinity pulumi.StringInput `pulumi:"sessionAffinity"`
-	// When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+	// (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
 	SessionAffinityConfig pulumi.StringInput `pulumi:"sessionAffinityConfig"`
-	// Function Status
+	// (String) Function Status
 	State pulumi.StringInput `pulumi:"state"`
-	// The reason why the function is in the current state
+	// (String) The reason why the function is in the current state
 	StateReason pulumi.StringInput `pulumi:"stateReason"`
-	// The status code of the reason the function is in the current state.
+	// (String) The status code of the reason the function is in the current state.
 	StateReasonCode pulumi.StringInput `pulumi:"stateReasonCode"`
-	// The tag of the resource
+	// (Map) The tag of the resource
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The maximum running time of the function, in seconds.
+	// (Int) The timeout time of the callback method, in seconds.
 	Timeout pulumi.IntInput `pulumi:"timeout"`
 	// Tracing configuration
-	TracingConfig GetV3FunctionsFunctionTracingConfigInput `pulumi:"tracingConfig"`
+	TracingConfigs GetV3FunctionsFunctionTracingConfigArrayInput `pulumi:"tracingConfigs"`
 	// VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
-	VpcConfig GetV3FunctionsFunctionVpcConfigInput `pulumi:"vpcConfig"`
+	VpcConfigs GetV3FunctionsFunctionVpcConfigArrayInput `pulumi:"vpcConfigs"`
 }
 
 func (GetV3FunctionsFunctionArgs) ElementType() reflect.Type {
@@ -11959,133 +12009,135 @@ func (o GetV3FunctionsFunctionOutput) ToGetV3FunctionsFunctionOutputWithContext(
 	return o
 }
 
-// The code package size of the function returned by the system, in byte Example : 1024
+// (Int) The code package size of the function returned by the system, in byte Example : 1024
 func (o GetV3FunctionsFunctionOutput) CodeSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) int { return v.CodeSize }).(pulumi.IntOutput)
 }
 
-// The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+// (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
 func (o GetV3FunctionsFunctionOutput) Cpu() pulumi.Float64Output {
 	return o.ApplyT(func(v GetV3FunctionsFunction) float64 { return v.Cpu }).(pulumi.Float64Output)
 }
 
-// The creation time of the function.
+// (String) The creation time of the function.
 func (o GetV3FunctionsFunctionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
 // The configuration of the custom container runtime. After the configuration is successful, the function can use the custom container image to execute the function. code and customContainerConfig.
-func (o GetV3FunctionsFunctionOutput) CustomContainerConfig() GetV3FunctionsFunctionCustomContainerConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionCustomContainerConfig {
-		return v.CustomContainerConfig
-	}).(GetV3FunctionsFunctionCustomContainerConfigOutput)
+func (o GetV3FunctionsFunctionOutput) CustomContainerConfigs() GetV3FunctionsFunctionCustomContainerConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionCustomContainerConfig {
+		return v.CustomContainerConfigs
+	}).(GetV3FunctionsFunctionCustomContainerConfigArrayOutput)
 }
 
 // Function custom DNS configuration
-func (o GetV3FunctionsFunctionOutput) CustomDns() GetV3FunctionsFunctionCustomDnsOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionCustomDns { return v.CustomDns }).(GetV3FunctionsFunctionCustomDnsOutput)
+func (o GetV3FunctionsFunctionOutput) CustomDns() GetV3FunctionsFunctionCustomDnArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionCustomDn { return v.CustomDns }).(GetV3FunctionsFunctionCustomDnArrayOutput)
 }
 
 // Customize the runtime configuration.
-func (o GetV3FunctionsFunctionOutput) CustomRuntimeConfig() GetV3FunctionsFunctionCustomRuntimeConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionCustomRuntimeConfig { return v.CustomRuntimeConfig }).(GetV3FunctionsFunctionCustomRuntimeConfigOutput)
+func (o GetV3FunctionsFunctionOutput) CustomRuntimeConfigs() GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionCustomRuntimeConfig {
+		return v.CustomRuntimeConfigs
+	}).(GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput)
 }
 
-// The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+// (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
 func (o GetV3FunctionsFunctionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+// (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
 func (o GetV3FunctionsFunctionOutput) DiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) int { return v.DiskSize }).(pulumi.IntOutput)
 }
 
-// The environment variable set for the function, you can get the value of the environment variable in the function.
+// (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
 func (o GetV3FunctionsFunctionOutput) EnvironmentVariables() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) map[string]string { return v.EnvironmentVariables }).(pulumi.StringMapOutput)
 }
 
-// ARN of function
+// (String) ARN of function
 func (o GetV3FunctionsFunctionOutput) FunctionArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.FunctionArn }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetV3FunctionsFunctionOutput) FunctionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.FunctionId }).(pulumi.StringOutput)
 }
 
-// The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+// (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
 func (o GetV3FunctionsFunctionOutput) FunctionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.FunctionName }).(pulumi.StringOutput)
 }
 
 // Function GPU configuration.
-func (o GetV3FunctionsFunctionOutput) GpuConfig() GetV3FunctionsFunctionGpuConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionGpuConfig { return v.GpuConfig }).(GetV3FunctionsFunctionGpuConfigOutput)
+func (o GetV3FunctionsFunctionOutput) GpuConfigs() GetV3FunctionsFunctionGpuConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionGpuConfig { return v.GpuConfigs }).(GetV3FunctionsFunctionGpuConfigArrayOutput)
 }
 
-// The execution entry of the callback method, which is similar to the request handler.
+// (String) The execution entry of the callback method, which is similar to the request handler.
 func (o GetV3FunctionsFunctionOutput) Handler() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.Handler }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetV3FunctionsFunctionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+// (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
 func (o GetV3FunctionsFunctionOutput) IdleTimeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) int { return v.IdleTimeout }).(pulumi.IntOutput)
 }
 
-// Maximum instance concurrency.
+// (Int) Maximum instance concurrency.
 func (o GetV3FunctionsFunctionOutput) InstanceConcurrency() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) int { return v.InstanceConcurrency }).(pulumi.IntOutput)
 }
 
-// Instance isolation mode
+// (String) Instance isolation mode
 func (o GetV3FunctionsFunctionOutput) InstanceIsolationMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.InstanceIsolationMode }).(pulumi.StringOutput)
 }
 
 // Instance lifecycle callback method configuration.
-func (o GetV3FunctionsFunctionOutput) InstanceLifecycleConfig() GetV3FunctionsFunctionInstanceLifecycleConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionInstanceLifecycleConfig {
-		return v.InstanceLifecycleConfig
-	}).(GetV3FunctionsFunctionInstanceLifecycleConfigOutput)
+func (o GetV3FunctionsFunctionOutput) InstanceLifecycleConfigs() GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionInstanceLifecycleConfig {
+		return v.InstanceLifecycleConfigs
+	}).(GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput)
 }
 
-// Allow function to access public network
+// (Bool) Allow function to access public network
 func (o GetV3FunctionsFunctionOutput) InternetAccess() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) bool { return v.InternetAccess }).(pulumi.BoolOutput)
 }
 
 // Invocation Restriction Detail
-func (o GetV3FunctionsFunctionOutput) InvocationRestriction() GetV3FunctionsFunctionInvocationRestrictionOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionInvocationRestriction {
-		return v.InvocationRestriction
-	}).(GetV3FunctionsFunctionInvocationRestrictionOutput)
+func (o GetV3FunctionsFunctionOutput) InvocationRestrictions() GetV3FunctionsFunctionInvocationRestrictionArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionInvocationRestriction {
+		return v.InvocationRestrictions
+	}).(GetV3FunctionsFunctionInvocationRestrictionArrayOutput)
 }
 
-// Last time the function was Updated
+// (String) Last modified time of invocation restriction.
 func (o GetV3FunctionsFunctionOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+// (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
 func (o GetV3FunctionsFunctionOutput) LastUpdateStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.LastUpdateStatus }).(pulumi.StringOutput)
 }
 
-// The reason that caused the last function to update the Operation State to the current value
+// (String) The reason that caused the last function to update the Operation State to the current value
 func (o GetV3FunctionsFunctionOutput) LastUpdateStatusReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.LastUpdateStatusReason }).(pulumi.StringOutput)
 }
 
-// Status code of the reason that caused the last function update operation status to the current value
+// (String) Status code of the reason that caused the last function update operation status to the current value
 func (o GetV3FunctionsFunctionOutput) LastUpdateStatusReasonCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.LastUpdateStatusReasonCode }).(pulumi.StringOutput)
 }
@@ -12096,23 +12148,23 @@ func (o GetV3FunctionsFunctionOutput) Layers() GetV3FunctionsFunctionLayerArrayO
 }
 
 // The logs generated by the function are written to the configured Logstore.
-func (o GetV3FunctionsFunctionOutput) LogConfig() GetV3FunctionsFunctionLogConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionLogConfig { return v.LogConfig }).(GetV3FunctionsFunctionLogConfigOutput)
+func (o GetV3FunctionsFunctionOutput) LogConfigs() GetV3FunctionsFunctionLogConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionLogConfig { return v.LogConfigs }).(GetV3FunctionsFunctionLogConfigArrayOutput)
 }
 
-// The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+// (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
 func (o GetV3FunctionsFunctionOutput) MemorySize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) int { return v.MemorySize }).(pulumi.IntOutput)
 }
 
 // NAS configuration. After this parameter is configured, the function can access the specified NAS resource.
-func (o GetV3FunctionsFunctionOutput) NasConfig() GetV3FunctionsFunctionNasConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionNasConfig { return v.NasConfig }).(GetV3FunctionsFunctionNasConfigOutput)
+func (o GetV3FunctionsFunctionOutput) NasConfigs() GetV3FunctionsFunctionNasConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionNasConfig { return v.NasConfigs }).(GetV3FunctionsFunctionNasConfigArrayOutput)
 }
 
 // OSS mount configuration
-func (o GetV3FunctionsFunctionOutput) OssMountConfig() GetV3FunctionsFunctionOssMountConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionOssMountConfig { return v.OssMountConfig }).(GetV3FunctionsFunctionOssMountConfigOutput)
+func (o GetV3FunctionsFunctionOutput) OssMountConfigs() GetV3FunctionsFunctionOssMountConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionOssMountConfig { return v.OssMountConfigs }).(GetV3FunctionsFunctionOssMountConfigArrayOutput)
 }
 
 // Resource Group ID
@@ -12120,59 +12172,59 @@ func (o GetV3FunctionsFunctionOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+// (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
 func (o GetV3FunctionsFunctionOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.Role }).(pulumi.StringOutput)
 }
 
-// Function runtime type
+// (String) Function runtime type
 func (o GetV3FunctionsFunctionOutput) Runtime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.Runtime }).(pulumi.StringOutput)
 }
 
-// The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+// (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
 func (o GetV3FunctionsFunctionOutput) SessionAffinity() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.SessionAffinity }).(pulumi.StringOutput)
 }
 
-// When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+// (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
 func (o GetV3FunctionsFunctionOutput) SessionAffinityConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.SessionAffinityConfig }).(pulumi.StringOutput)
 }
 
-// Function Status
+// (String) Function Status
 func (o GetV3FunctionsFunctionOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.State }).(pulumi.StringOutput)
 }
 
-// The reason why the function is in the current state
+// (String) The reason why the function is in the current state
 func (o GetV3FunctionsFunctionOutput) StateReason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.StateReason }).(pulumi.StringOutput)
 }
 
-// The status code of the reason the function is in the current state.
+// (String) The status code of the reason the function is in the current state.
 func (o GetV3FunctionsFunctionOutput) StateReasonCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) string { return v.StateReasonCode }).(pulumi.StringOutput)
 }
 
-// The tag of the resource
+// (Map) The tag of the resource
 func (o GetV3FunctionsFunctionOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The maximum running time of the function, in seconds.
+// (Int) The timeout time of the callback method, in seconds.
 func (o GetV3FunctionsFunctionOutput) Timeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunction) int { return v.Timeout }).(pulumi.IntOutput)
 }
 
 // Tracing configuration
-func (o GetV3FunctionsFunctionOutput) TracingConfig() GetV3FunctionsFunctionTracingConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionTracingConfig { return v.TracingConfig }).(GetV3FunctionsFunctionTracingConfigOutput)
+func (o GetV3FunctionsFunctionOutput) TracingConfigs() GetV3FunctionsFunctionTracingConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionTracingConfig { return v.TracingConfigs }).(GetV3FunctionsFunctionTracingConfigArrayOutput)
 }
 
 // VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
-func (o GetV3FunctionsFunctionOutput) VpcConfig() GetV3FunctionsFunctionVpcConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunction) GetV3FunctionsFunctionVpcConfig { return v.VpcConfig }).(GetV3FunctionsFunctionVpcConfigOutput)
+func (o GetV3FunctionsFunctionOutput) VpcConfigs() GetV3FunctionsFunctionVpcConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunction) []GetV3FunctionsFunctionVpcConfig { return v.VpcConfigs }).(GetV3FunctionsFunctionVpcConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionArrayOutput struct{ *pulumi.OutputState }
@@ -12197,24 +12249,24 @@ func (o GetV3FunctionsFunctionArrayOutput) Index(i pulumi.IntInput) GetV3Functio
 
 type GetV3FunctionsFunctionCustomContainerConfig struct {
 	// Image Acceleration Information (Obsolete).
-	AccelerationInfo GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo `pulumi:"accelerationInfo"`
-	// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+	AccelerationInfos []GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo `pulumi:"accelerationInfos"`
+	// (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
 	AccelerationType string `pulumi:"accelerationType"`
-	// ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+	// (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
 	AcrInstanceId string `pulumi:"acrInstanceId"`
-	// Lifecycle Initialization Phase Callback Instructions.
+	// (List) Lifecycle Initialization Phase Callback Instructions.
 	Commands []string `pulumi:"commands"`
-	// Container start command.
+	// (List) Container start command.
 	Entrypoints []string `pulumi:"entrypoints"`
 	// Function custom health check configuration.
-	HealthCheckConfig GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig `pulumi:"healthCheckConfig"`
-	// The container Image address.
+	HealthCheckConfigs []GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig `pulumi:"healthCheckConfigs"`
+	// (String) The container Image address.
 	Image string `pulumi:"image"`
-	// The listening port of the HTTP Server.
+	// (Int) The listening port of the HTTP Server.
 	Port int `pulumi:"port"`
 	// The configuration of the custom image registry. The data source exposes `certConfig` and `networkConfig`; `authConfig` (registry username/password) is not returned by the ListFunctions API and is not available in the data source.
 	RegistryConfigs []GetV3FunctionsFunctionCustomContainerConfigRegistryConfig `pulumi:"registryConfigs"`
-	// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+	// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
 	ResolvedImageUri string `pulumi:"resolvedImageUri"`
 }
 
@@ -12231,24 +12283,24 @@ type GetV3FunctionsFunctionCustomContainerConfigInput interface {
 
 type GetV3FunctionsFunctionCustomContainerConfigArgs struct {
 	// Image Acceleration Information (Obsolete).
-	AccelerationInfo GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoInput `pulumi:"accelerationInfo"`
-	// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+	AccelerationInfos GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayInput `pulumi:"accelerationInfos"`
+	// (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
 	AccelerationType pulumi.StringInput `pulumi:"accelerationType"`
-	// ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+	// (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
 	AcrInstanceId pulumi.StringInput `pulumi:"acrInstanceId"`
-	// Lifecycle Initialization Phase Callback Instructions.
+	// (List) Lifecycle Initialization Phase Callback Instructions.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
-	// Container start command.
+	// (List) Container start command.
 	Entrypoints pulumi.StringArrayInput `pulumi:"entrypoints"`
 	// Function custom health check configuration.
-	HealthCheckConfig GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigInput `pulumi:"healthCheckConfig"`
-	// The container Image address.
+	HealthCheckConfigs GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayInput `pulumi:"healthCheckConfigs"`
+	// (String) The container Image address.
 	Image pulumi.StringInput `pulumi:"image"`
-	// The listening port of the HTTP Server.
+	// (Int) The listening port of the HTTP Server.
 	Port pulumi.IntInput `pulumi:"port"`
 	// The configuration of the custom image registry. The data source exposes `certConfig` and `networkConfig`; `authConfig` (registry username/password) is not returned by the ListFunctions API and is not available in the data source.
 	RegistryConfigs GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArrayInput `pulumi:"registryConfigs"`
-	// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+	// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
 	ResolvedImageUri pulumi.StringInput `pulumi:"resolvedImageUri"`
 }
 
@@ -12262,6 +12314,31 @@ func (i GetV3FunctionsFunctionCustomContainerConfigArgs) ToGetV3FunctionsFunctio
 
 func (i GetV3FunctionsFunctionCustomContainerConfigArgs) ToGetV3FunctionsFunctionCustomContainerConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomContainerConfigOutput)
+}
+
+// GetV3FunctionsFunctionCustomContainerConfigArrayInput is an input type that accepts GetV3FunctionsFunctionCustomContainerConfigArray and GetV3FunctionsFunctionCustomContainerConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomContainerConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionCustomContainerConfigArray{ GetV3FunctionsFunctionCustomContainerConfigArgs{...} }
+type GetV3FunctionsFunctionCustomContainerConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionCustomContainerConfigArrayOutput() GetV3FunctionsFunctionCustomContainerConfigArrayOutput
+	ToGetV3FunctionsFunctionCustomContainerConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomContainerConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionCustomContainerConfigArray []GetV3FunctionsFunctionCustomContainerConfigInput
+
+func (GetV3FunctionsFunctionCustomContainerConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomContainerConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionCustomContainerConfigArray) ToGetV3FunctionsFunctionCustomContainerConfigArrayOutput() GetV3FunctionsFunctionCustomContainerConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionCustomContainerConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionCustomContainerConfigArray) ToGetV3FunctionsFunctionCustomContainerConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomContainerConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigOutput struct{ *pulumi.OutputState }
@@ -12279,45 +12356,45 @@ func (o GetV3FunctionsFunctionCustomContainerConfigOutput) ToGetV3FunctionsFunct
 }
 
 // Image Acceleration Information (Obsolete).
-func (o GetV3FunctionsFunctionCustomContainerConfigOutput) AccelerationInfo() GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo {
-		return v.AccelerationInfo
-	}).(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput)
+func (o GetV3FunctionsFunctionCustomContainerConfigOutput) AccelerationInfos() GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) []GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo {
+		return v.AccelerationInfos
+	}).(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput)
 }
 
-// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+// (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
 func (o GetV3FunctionsFunctionCustomContainerConfigOutput) AccelerationType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) string { return v.AccelerationType }).(pulumi.StringOutput)
 }
 
-// ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+// (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
 func (o GetV3FunctionsFunctionCustomContainerConfigOutput) AcrInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) string { return v.AcrInstanceId }).(pulumi.StringOutput)
 }
 
-// Lifecycle Initialization Phase Callback Instructions.
+// (List) Lifecycle Initialization Phase Callback Instructions.
 func (o GetV3FunctionsFunctionCustomContainerConfigOutput) Commands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) []string { return v.Commands }).(pulumi.StringArrayOutput)
 }
 
-// Container start command.
+// (List) Container start command.
 func (o GetV3FunctionsFunctionCustomContainerConfigOutput) Entrypoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) []string { return v.Entrypoints }).(pulumi.StringArrayOutput)
 }
 
 // Function custom health check configuration.
-func (o GetV3FunctionsFunctionCustomContainerConfigOutput) HealthCheckConfig() GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig {
-		return v.HealthCheckConfig
-	}).(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput)
+func (o GetV3FunctionsFunctionCustomContainerConfigOutput) HealthCheckConfigs() GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) []GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig {
+		return v.HealthCheckConfigs
+	}).(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput)
 }
 
-// The container Image address.
+// (String) The container Image address.
 func (o GetV3FunctionsFunctionCustomContainerConfigOutput) Image() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) string { return v.Image }).(pulumi.StringOutput)
 }
 
-// The listening port of the HTTP Server.
+// (Int) The listening port of the HTTP Server.
 func (o GetV3FunctionsFunctionCustomContainerConfigOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) int { return v.Port }).(pulumi.IntOutput)
 }
@@ -12329,13 +12406,33 @@ func (o GetV3FunctionsFunctionCustomContainerConfigOutput) RegistryConfigs() Get
 	}).(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArrayOutput)
 }
 
-// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
 func (o GetV3FunctionsFunctionCustomContainerConfigOutput) ResolvedImageUri() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfig) string { return v.ResolvedImageUri }).(pulumi.StringOutput)
 }
 
+type GetV3FunctionsFunctionCustomContainerConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionCustomContainerConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomContainerConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigArrayOutput) ToGetV3FunctionsFunctionCustomContainerConfigArrayOutput() GetV3FunctionsFunctionCustomContainerConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigArrayOutput) ToGetV3FunctionsFunctionCustomContainerConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomContainerConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomContainerConfig {
+		return vs[0].([]GetV3FunctionsFunctionCustomContainerConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionCustomContainerConfigOutput)
+}
+
 type GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo struct {
-	// Image Acceleration Status (Deprecated).
+	// (String) Image Acceleration Status.
 	Status string `pulumi:"status"`
 }
 
@@ -12351,7 +12448,7 @@ type GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoInput interface 
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArgs struct {
-	// Image Acceleration Status (Deprecated).
+	// (String) Image Acceleration Status.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -12365,6 +12462,31 @@ func (i GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArgs) ToGetV3
 
 func (i GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArgs) ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput)
+}
+
+// GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayInput is an input type that accepts GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArray and GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayInput` via:
+//
+//	GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArray{ GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArgs{...} }
+type GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput() GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput
+	ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput
+}
+
+type GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArray []GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoInput
+
+func (GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArray) ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput() GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return i.ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArray) ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput)
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput struct{ *pulumi.OutputState }
@@ -12381,23 +12503,43 @@ func (o GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput) ToGet
 	return o
 }
 
-// Image Acceleration Status (Deprecated).
+// (String) Image Acceleration Status.
 func (o GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo) string { return v.Status }).(pulumi.StringOutput)
 }
 
+type GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput) ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput() GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput) ToGetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo {
+		return vs[0].([]GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput)
+}
+
 type GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig struct {
-	// The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+	// (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
 	FailureThreshold int `pulumi:"failureThreshold"`
-	// The URL of the container's custom health check. No more than 2048 characters in length.
+	// (String) The URL of the container's custom health check. No more than 2048 characters in length.
 	HttpGetUrl string `pulumi:"httpGetUrl"`
-	// The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+	// (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
 	InitialDelaySeconds int `pulumi:"initialDelaySeconds"`
-	// Health check cycle. The value range is 1~120. The default value is 3.
+	// (Int) Health check cycle. The value range is 1~120. The default value is 3.
 	PeriodSeconds int `pulumi:"periodSeconds"`
-	// The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+	// (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
 	SuccessThreshold int `pulumi:"successThreshold"`
-	// Health check timeout. Value range 1~3. The default value is 1.
+	// (Int) Health check timeout. Value range 1~3. The default value is 1.
 	TimeoutSeconds int `pulumi:"timeoutSeconds"`
 }
 
@@ -12413,17 +12555,17 @@ type GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigInput interface
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArgs struct {
-	// The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+	// (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
 	FailureThreshold pulumi.IntInput `pulumi:"failureThreshold"`
-	// The URL of the container's custom health check. No more than 2048 characters in length.
+	// (String) The URL of the container's custom health check. No more than 2048 characters in length.
 	HttpGetUrl pulumi.StringInput `pulumi:"httpGetUrl"`
-	// The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+	// (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
 	InitialDelaySeconds pulumi.IntInput `pulumi:"initialDelaySeconds"`
-	// Health check cycle. The value range is 1~120. The default value is 3.
+	// (Int) Health check cycle. The value range is 1~120. The default value is 3.
 	PeriodSeconds pulumi.IntInput `pulumi:"periodSeconds"`
-	// The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+	// (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
 	SuccessThreshold pulumi.IntInput `pulumi:"successThreshold"`
-	// Health check timeout. Value range 1~3. The default value is 1.
+	// (Int) Health check timeout. Value range 1~3. The default value is 1.
 	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
 }
 
@@ -12437,6 +12579,31 @@ func (i GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArgs) ToGetV
 
 func (i GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArgs) ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput)
+}
+
+// GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayInput is an input type that accepts GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArray and GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArray{ GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArgs{...} }
+type GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput() GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput
+	ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArray []GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigInput
+
+func (GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArray) ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput() GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArray) ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput struct{ *pulumi.OutputState }
@@ -12453,34 +12620,54 @@ func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput) ToGe
 	return o
 }
 
-// The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+// (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
 func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput) FailureThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig) int { return v.FailureThreshold }).(pulumi.IntOutput)
 }
 
-// The URL of the container's custom health check. No more than 2048 characters in length.
+// (String) The URL of the container's custom health check. No more than 2048 characters in length.
 func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput) HttpGetUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig) string { return v.HttpGetUrl }).(pulumi.StringOutput)
 }
 
-// The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+// (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
 func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput) InitialDelaySeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig) int { return v.InitialDelaySeconds }).(pulumi.IntOutput)
 }
 
-// Health check cycle. The value range is 1~120. The default value is 3.
+// (Int) Health check cycle. The value range is 1~120. The default value is 3.
 func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput) PeriodSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig) int { return v.PeriodSeconds }).(pulumi.IntOutput)
 }
 
-// The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+// (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
 func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput) SuccessThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig) int { return v.SuccessThreshold }).(pulumi.IntOutput)
 }
 
-// Health check timeout. Value range 1~3. The default value is 1.
+// (Int) Health check timeout. Value range 1~3. The default value is 1.
 func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput) TimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
+}
+
+type GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput) ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput() GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput) ToGetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig {
+		return vs[0].([]GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput)
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigRegistryConfig struct {
@@ -12594,9 +12781,9 @@ func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArrayOutput) In
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfig struct {
-	// Specifies whether to skip certificate verification.
+	// (Bool) Specifies whether to skip certificate verification.
 	Insecure bool `pulumi:"insecure"`
-	// The Base64-encoded root CA certificate of the image registry.
+	// (String) The Base64-encoded root CA certificate of the image registry.
 	RootCaCertBase64 string `pulumi:"rootCaCertBase64"`
 }
 
@@ -12612,9 +12799,9 @@ type GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigInput in
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigArgs struct {
-	// Specifies whether to skip certificate verification.
+	// (Bool) Specifies whether to skip certificate verification.
 	Insecure pulumi.BoolInput `pulumi:"insecure"`
-	// The Base64-encoded root CA certificate of the image registry.
+	// (String) The Base64-encoded root CA certificate of the image registry.
 	RootCaCertBase64 pulumi.StringInput `pulumi:"rootCaCertBase64"`
 }
 
@@ -12669,12 +12856,12 @@ func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigOutpu
 	return o
 }
 
-// Specifies whether to skip certificate verification.
+// (Bool) Specifies whether to skip certificate verification.
 func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigOutput) Insecure() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfig) bool { return v.Insecure }).(pulumi.BoolOutput)
 }
 
-// The Base64-encoded root CA certificate of the image registry.
+// (String) The Base64-encoded root CA certificate of the image registry.
 func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigOutput) RootCaCertBase64() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfig) string {
 		return v.RootCaCertBase64
@@ -12702,11 +12889,11 @@ func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigArray
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfig struct {
-	// Security group ID.
+	// (String) Security group ID.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// VPC network ID.
+	// (String) VPC network ID.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the vSwitch that can connect to the image registry.
+	// (String) The ID of the vSwitch that can connect to the image registry.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -12722,11 +12909,11 @@ type GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigInput
 }
 
 type GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigArgs struct {
-	// Security group ID.
+	// (String) Security group ID.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// VPC network ID.
+	// (String) VPC network ID.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the vSwitch that can connect to the image registry.
+	// (String) The ID of the vSwitch that can connect to the image registry.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -12781,19 +12968,19 @@ func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigOu
 	return o
 }
 
-// Security group ID.
+// (String) Security group ID.
 func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfig) string {
 		return v.SecurityGroupId
 	}).(pulumi.StringOutput)
 }
 
-// VPC network ID.
+// (String) VPC network ID.
 func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfig) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch that can connect to the image registry.
+// (String) The ID of the vSwitch that can connect to the image registry.
 func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfig) string {
 		return v.VswitchId
@@ -12820,192 +13007,235 @@ func (o GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigAr
 	}).(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigOutput)
 }
 
-type GetV3FunctionsFunctionCustomDns struct {
+type GetV3FunctionsFunctionCustomDn struct {
 	// List of configuration items in the resolv.conf file. Each item corresponds to a key-value pair in the format of key:value, where the key is required.
-	DnsOptions []GetV3FunctionsFunctionCustomDnsDnsOption `pulumi:"dnsOptions"`
-	// IP Address List of DNS servers.
+	DnsOptions []GetV3FunctionsFunctionCustomDnDnsOption `pulumi:"dnsOptions"`
+	// (List) IP Address List of DNS servers.
 	NameServers []string `pulumi:"nameServers"`
-	// DNS search domain list.
+	// (List) DNS search domain list.
 	Searches []string `pulumi:"searches"`
 }
 
-// GetV3FunctionsFunctionCustomDnsInput is an input type that accepts GetV3FunctionsFunctionCustomDnsArgs and GetV3FunctionsFunctionCustomDnsOutput values.
-// You can construct a concrete instance of `GetV3FunctionsFunctionCustomDnsInput` via:
+// GetV3FunctionsFunctionCustomDnInput is an input type that accepts GetV3FunctionsFunctionCustomDnArgs and GetV3FunctionsFunctionCustomDnOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomDnInput` via:
 //
-//	GetV3FunctionsFunctionCustomDnsArgs{...}
-type GetV3FunctionsFunctionCustomDnsInput interface {
+//	GetV3FunctionsFunctionCustomDnArgs{...}
+type GetV3FunctionsFunctionCustomDnInput interface {
 	pulumi.Input
 
-	ToGetV3FunctionsFunctionCustomDnsOutput() GetV3FunctionsFunctionCustomDnsOutput
-	ToGetV3FunctionsFunctionCustomDnsOutputWithContext(context.Context) GetV3FunctionsFunctionCustomDnsOutput
+	ToGetV3FunctionsFunctionCustomDnOutput() GetV3FunctionsFunctionCustomDnOutput
+	ToGetV3FunctionsFunctionCustomDnOutputWithContext(context.Context) GetV3FunctionsFunctionCustomDnOutput
 }
 
-type GetV3FunctionsFunctionCustomDnsArgs struct {
+type GetV3FunctionsFunctionCustomDnArgs struct {
 	// List of configuration items in the resolv.conf file. Each item corresponds to a key-value pair in the format of key:value, where the key is required.
-	DnsOptions GetV3FunctionsFunctionCustomDnsDnsOptionArrayInput `pulumi:"dnsOptions"`
-	// IP Address List of DNS servers.
+	DnsOptions GetV3FunctionsFunctionCustomDnDnsOptionArrayInput `pulumi:"dnsOptions"`
+	// (List) IP Address List of DNS servers.
 	NameServers pulumi.StringArrayInput `pulumi:"nameServers"`
-	// DNS search domain list.
+	// (List) DNS search domain list.
 	Searches pulumi.StringArrayInput `pulumi:"searches"`
 }
 
-func (GetV3FunctionsFunctionCustomDnsArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDns)(nil)).Elem()
+func (GetV3FunctionsFunctionCustomDnArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDn)(nil)).Elem()
 }
 
-func (i GetV3FunctionsFunctionCustomDnsArgs) ToGetV3FunctionsFunctionCustomDnsOutput() GetV3FunctionsFunctionCustomDnsOutput {
-	return i.ToGetV3FunctionsFunctionCustomDnsOutputWithContext(context.Background())
+func (i GetV3FunctionsFunctionCustomDnArgs) ToGetV3FunctionsFunctionCustomDnOutput() GetV3FunctionsFunctionCustomDnOutput {
+	return i.ToGetV3FunctionsFunctionCustomDnOutputWithContext(context.Background())
 }
 
-func (i GetV3FunctionsFunctionCustomDnsArgs) ToGetV3FunctionsFunctionCustomDnsOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnsOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomDnsOutput)
+func (i GetV3FunctionsFunctionCustomDnArgs) ToGetV3FunctionsFunctionCustomDnOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomDnOutput)
 }
 
-type GetV3FunctionsFunctionCustomDnsOutput struct{ *pulumi.OutputState }
+// GetV3FunctionsFunctionCustomDnArrayInput is an input type that accepts GetV3FunctionsFunctionCustomDnArray and GetV3FunctionsFunctionCustomDnArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomDnArrayInput` via:
+//
+//	GetV3FunctionsFunctionCustomDnArray{ GetV3FunctionsFunctionCustomDnArgs{...} }
+type GetV3FunctionsFunctionCustomDnArrayInput interface {
+	pulumi.Input
 
-func (GetV3FunctionsFunctionCustomDnsOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDns)(nil)).Elem()
+	ToGetV3FunctionsFunctionCustomDnArrayOutput() GetV3FunctionsFunctionCustomDnArrayOutput
+	ToGetV3FunctionsFunctionCustomDnArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomDnArrayOutput
 }
 
-func (o GetV3FunctionsFunctionCustomDnsOutput) ToGetV3FunctionsFunctionCustomDnsOutput() GetV3FunctionsFunctionCustomDnsOutput {
+type GetV3FunctionsFunctionCustomDnArray []GetV3FunctionsFunctionCustomDnInput
+
+func (GetV3FunctionsFunctionCustomDnArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomDn)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionCustomDnArray) ToGetV3FunctionsFunctionCustomDnArrayOutput() GetV3FunctionsFunctionCustomDnArrayOutput {
+	return i.ToGetV3FunctionsFunctionCustomDnArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionCustomDnArray) ToGetV3FunctionsFunctionCustomDnArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomDnArrayOutput)
+}
+
+type GetV3FunctionsFunctionCustomDnOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionCustomDnOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDn)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionCustomDnOutput) ToGetV3FunctionsFunctionCustomDnOutput() GetV3FunctionsFunctionCustomDnOutput {
 	return o
 }
 
-func (o GetV3FunctionsFunctionCustomDnsOutput) ToGetV3FunctionsFunctionCustomDnsOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnsOutput {
+func (o GetV3FunctionsFunctionCustomDnOutput) ToGetV3FunctionsFunctionCustomDnOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnOutput {
 	return o
 }
 
 // List of configuration items in the resolv.conf file. Each item corresponds to a key-value pair in the format of key:value, where the key is required.
-func (o GetV3FunctionsFunctionCustomDnsOutput) DnsOptions() GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDns) []GetV3FunctionsFunctionCustomDnsDnsOption {
-		return v.DnsOptions
-	}).(GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput)
+func (o GetV3FunctionsFunctionCustomDnOutput) DnsOptions() GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDn) []GetV3FunctionsFunctionCustomDnDnsOption { return v.DnsOptions }).(GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput)
 }
 
-// IP Address List of DNS servers.
-func (o GetV3FunctionsFunctionCustomDnsOutput) NameServers() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDns) []string { return v.NameServers }).(pulumi.StringArrayOutput)
+// (List) IP Address List of DNS servers.
+func (o GetV3FunctionsFunctionCustomDnOutput) NameServers() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDn) []string { return v.NameServers }).(pulumi.StringArrayOutput)
 }
 
-// DNS search domain list.
-func (o GetV3FunctionsFunctionCustomDnsOutput) Searches() pulumi.StringArrayOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDns) []string { return v.Searches }).(pulumi.StringArrayOutput)
+// (List) DNS search domain list.
+func (o GetV3FunctionsFunctionCustomDnOutput) Searches() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDn) []string { return v.Searches }).(pulumi.StringArrayOutput)
 }
 
-type GetV3FunctionsFunctionCustomDnsDnsOption struct {
-	// Configuration Item Name.
+type GetV3FunctionsFunctionCustomDnArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionCustomDnArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomDn)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionCustomDnArrayOutput) ToGetV3FunctionsFunctionCustomDnArrayOutput() GetV3FunctionsFunctionCustomDnArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomDnArrayOutput) ToGetV3FunctionsFunctionCustomDnArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomDnArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomDnOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomDn {
+		return vs[0].([]GetV3FunctionsFunctionCustomDn)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionCustomDnOutput)
+}
+
+type GetV3FunctionsFunctionCustomDnDnsOption struct {
+	// (String) Configuration Item Name.
 	Name string `pulumi:"name"`
-	// Configuration Item Value.
+	// (String) Configuration Item Value.
 	Value string `pulumi:"value"`
 }
 
-// GetV3FunctionsFunctionCustomDnsDnsOptionInput is an input type that accepts GetV3FunctionsFunctionCustomDnsDnsOptionArgs and GetV3FunctionsFunctionCustomDnsDnsOptionOutput values.
-// You can construct a concrete instance of `GetV3FunctionsFunctionCustomDnsDnsOptionInput` via:
+// GetV3FunctionsFunctionCustomDnDnsOptionInput is an input type that accepts GetV3FunctionsFunctionCustomDnDnsOptionArgs and GetV3FunctionsFunctionCustomDnDnsOptionOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomDnDnsOptionInput` via:
 //
-//	GetV3FunctionsFunctionCustomDnsDnsOptionArgs{...}
-type GetV3FunctionsFunctionCustomDnsDnsOptionInput interface {
+//	GetV3FunctionsFunctionCustomDnDnsOptionArgs{...}
+type GetV3FunctionsFunctionCustomDnDnsOptionInput interface {
 	pulumi.Input
 
-	ToGetV3FunctionsFunctionCustomDnsDnsOptionOutput() GetV3FunctionsFunctionCustomDnsDnsOptionOutput
-	ToGetV3FunctionsFunctionCustomDnsDnsOptionOutputWithContext(context.Context) GetV3FunctionsFunctionCustomDnsDnsOptionOutput
+	ToGetV3FunctionsFunctionCustomDnDnsOptionOutput() GetV3FunctionsFunctionCustomDnDnsOptionOutput
+	ToGetV3FunctionsFunctionCustomDnDnsOptionOutputWithContext(context.Context) GetV3FunctionsFunctionCustomDnDnsOptionOutput
 }
 
-type GetV3FunctionsFunctionCustomDnsDnsOptionArgs struct {
-	// Configuration Item Name.
+type GetV3FunctionsFunctionCustomDnDnsOptionArgs struct {
+	// (String) Configuration Item Name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// Configuration Item Value.
+	// (String) Configuration Item Value.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
-func (GetV3FunctionsFunctionCustomDnsDnsOptionArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDnsDnsOption)(nil)).Elem()
+func (GetV3FunctionsFunctionCustomDnDnsOptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDnDnsOption)(nil)).Elem()
 }
 
-func (i GetV3FunctionsFunctionCustomDnsDnsOptionArgs) ToGetV3FunctionsFunctionCustomDnsDnsOptionOutput() GetV3FunctionsFunctionCustomDnsDnsOptionOutput {
-	return i.ToGetV3FunctionsFunctionCustomDnsDnsOptionOutputWithContext(context.Background())
+func (i GetV3FunctionsFunctionCustomDnDnsOptionArgs) ToGetV3FunctionsFunctionCustomDnDnsOptionOutput() GetV3FunctionsFunctionCustomDnDnsOptionOutput {
+	return i.ToGetV3FunctionsFunctionCustomDnDnsOptionOutputWithContext(context.Background())
 }
 
-func (i GetV3FunctionsFunctionCustomDnsDnsOptionArgs) ToGetV3FunctionsFunctionCustomDnsDnsOptionOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnsDnsOptionOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomDnsDnsOptionOutput)
+func (i GetV3FunctionsFunctionCustomDnDnsOptionArgs) ToGetV3FunctionsFunctionCustomDnDnsOptionOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnDnsOptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomDnDnsOptionOutput)
 }
 
-// GetV3FunctionsFunctionCustomDnsDnsOptionArrayInput is an input type that accepts GetV3FunctionsFunctionCustomDnsDnsOptionArray and GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput values.
-// You can construct a concrete instance of `GetV3FunctionsFunctionCustomDnsDnsOptionArrayInput` via:
+// GetV3FunctionsFunctionCustomDnDnsOptionArrayInput is an input type that accepts GetV3FunctionsFunctionCustomDnDnsOptionArray and GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomDnDnsOptionArrayInput` via:
 //
-//	GetV3FunctionsFunctionCustomDnsDnsOptionArray{ GetV3FunctionsFunctionCustomDnsDnsOptionArgs{...} }
-type GetV3FunctionsFunctionCustomDnsDnsOptionArrayInput interface {
+//	GetV3FunctionsFunctionCustomDnDnsOptionArray{ GetV3FunctionsFunctionCustomDnDnsOptionArgs{...} }
+type GetV3FunctionsFunctionCustomDnDnsOptionArrayInput interface {
 	pulumi.Input
 
-	ToGetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput() GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput
-	ToGetV3FunctionsFunctionCustomDnsDnsOptionArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput
+	ToGetV3FunctionsFunctionCustomDnDnsOptionArrayOutput() GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput
+	ToGetV3FunctionsFunctionCustomDnDnsOptionArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput
 }
 
-type GetV3FunctionsFunctionCustomDnsDnsOptionArray []GetV3FunctionsFunctionCustomDnsDnsOptionInput
+type GetV3FunctionsFunctionCustomDnDnsOptionArray []GetV3FunctionsFunctionCustomDnDnsOptionInput
 
-func (GetV3FunctionsFunctionCustomDnsDnsOptionArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomDnsDnsOption)(nil)).Elem()
+func (GetV3FunctionsFunctionCustomDnDnsOptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomDnDnsOption)(nil)).Elem()
 }
 
-func (i GetV3FunctionsFunctionCustomDnsDnsOptionArray) ToGetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput() GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput {
-	return i.ToGetV3FunctionsFunctionCustomDnsDnsOptionArrayOutputWithContext(context.Background())
+func (i GetV3FunctionsFunctionCustomDnDnsOptionArray) ToGetV3FunctionsFunctionCustomDnDnsOptionArrayOutput() GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput {
+	return i.ToGetV3FunctionsFunctionCustomDnDnsOptionArrayOutputWithContext(context.Background())
 }
 
-func (i GetV3FunctionsFunctionCustomDnsDnsOptionArray) ToGetV3FunctionsFunctionCustomDnsDnsOptionArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput)
+func (i GetV3FunctionsFunctionCustomDnDnsOptionArray) ToGetV3FunctionsFunctionCustomDnDnsOptionArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput)
 }
 
-type GetV3FunctionsFunctionCustomDnsDnsOptionOutput struct{ *pulumi.OutputState }
+type GetV3FunctionsFunctionCustomDnDnsOptionOutput struct{ *pulumi.OutputState }
 
-func (GetV3FunctionsFunctionCustomDnsDnsOptionOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDnsDnsOption)(nil)).Elem()
+func (GetV3FunctionsFunctionCustomDnDnsOptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetV3FunctionsFunctionCustomDnDnsOption)(nil)).Elem()
 }
 
-func (o GetV3FunctionsFunctionCustomDnsDnsOptionOutput) ToGetV3FunctionsFunctionCustomDnsDnsOptionOutput() GetV3FunctionsFunctionCustomDnsDnsOptionOutput {
+func (o GetV3FunctionsFunctionCustomDnDnsOptionOutput) ToGetV3FunctionsFunctionCustomDnDnsOptionOutput() GetV3FunctionsFunctionCustomDnDnsOptionOutput {
 	return o
 }
 
-func (o GetV3FunctionsFunctionCustomDnsDnsOptionOutput) ToGetV3FunctionsFunctionCustomDnsDnsOptionOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnsDnsOptionOutput {
+func (o GetV3FunctionsFunctionCustomDnDnsOptionOutput) ToGetV3FunctionsFunctionCustomDnDnsOptionOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnDnsOptionOutput {
 	return o
 }
 
-// Configuration Item Name.
-func (o GetV3FunctionsFunctionCustomDnsDnsOptionOutput) Name() pulumi.StringOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDnsDnsOption) string { return v.Name }).(pulumi.StringOutput)
+// (String) Configuration Item Name.
+func (o GetV3FunctionsFunctionCustomDnDnsOptionOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDnDnsOption) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// Configuration Item Value.
-func (o GetV3FunctionsFunctionCustomDnsDnsOptionOutput) Value() pulumi.StringOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDnsDnsOption) string { return v.Value }).(pulumi.StringOutput)
+// (String) Configuration Item Value.
+func (o GetV3FunctionsFunctionCustomDnDnsOptionOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomDnDnsOption) string { return v.Value }).(pulumi.StringOutput)
 }
 
-type GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput struct{ *pulumi.OutputState }
+type GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput struct{ *pulumi.OutputState }
 
-func (GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomDnsDnsOption)(nil)).Elem()
+func (GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomDnDnsOption)(nil)).Elem()
 }
 
-func (o GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput) ToGetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput() GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput {
+func (o GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput) ToGetV3FunctionsFunctionCustomDnDnsOptionArrayOutput() GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput {
 	return o
 }
 
-func (o GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput) ToGetV3FunctionsFunctionCustomDnsDnsOptionArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput {
+func (o GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput) ToGetV3FunctionsFunctionCustomDnDnsOptionArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput {
 	return o
 }
 
-func (o GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomDnsDnsOptionOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomDnsDnsOption {
-		return vs[0].([]GetV3FunctionsFunctionCustomDnsDnsOption)[vs[1].(int)]
-	}).(GetV3FunctionsFunctionCustomDnsDnsOptionOutput)
+func (o GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomDnDnsOptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomDnDnsOption {
+		return vs[0].([]GetV3FunctionsFunctionCustomDnDnsOption)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionCustomDnDnsOptionOutput)
 }
 
 type GetV3FunctionsFunctionCustomRuntimeConfig struct {
-	// Instance startup parameters.
+	// (List) Instance startup parameters.
 	Args []string `pulumi:"args"`
-	// Lifecycle Initialization Phase Callback Instructions.
+	// (List) Lifecycle Initialization Phase Callback Instructions.
 	Commands []string `pulumi:"commands"`
 	// Function custom health check configuration.
-	HealthCheckConfig GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig `pulumi:"healthCheckConfig"`
-	// The listening port of the HTTP Server.
+	HealthCheckConfigs []GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig `pulumi:"healthCheckConfigs"`
+	// (Int) The listening port of the HTTP Server.
 	Port int `pulumi:"port"`
 }
 
@@ -13021,13 +13251,13 @@ type GetV3FunctionsFunctionCustomRuntimeConfigInput interface {
 }
 
 type GetV3FunctionsFunctionCustomRuntimeConfigArgs struct {
-	// Instance startup parameters.
+	// (List) Instance startup parameters.
 	Args pulumi.StringArrayInput `pulumi:"args"`
-	// Lifecycle Initialization Phase Callback Instructions.
+	// (List) Lifecycle Initialization Phase Callback Instructions.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
 	// Function custom health check configuration.
-	HealthCheckConfig GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigInput `pulumi:"healthCheckConfig"`
-	// The listening port of the HTTP Server.
+	HealthCheckConfigs GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayInput `pulumi:"healthCheckConfigs"`
+	// (Int) The listening port of the HTTP Server.
 	Port pulumi.IntInput `pulumi:"port"`
 }
 
@@ -13041,6 +13271,31 @@ func (i GetV3FunctionsFunctionCustomRuntimeConfigArgs) ToGetV3FunctionsFunctionC
 
 func (i GetV3FunctionsFunctionCustomRuntimeConfigArgs) ToGetV3FunctionsFunctionCustomRuntimeConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomRuntimeConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomRuntimeConfigOutput)
+}
+
+// GetV3FunctionsFunctionCustomRuntimeConfigArrayInput is an input type that accepts GetV3FunctionsFunctionCustomRuntimeConfigArray and GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomRuntimeConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionCustomRuntimeConfigArray{ GetV3FunctionsFunctionCustomRuntimeConfigArgs{...} }
+type GetV3FunctionsFunctionCustomRuntimeConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionCustomRuntimeConfigArrayOutput() GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput
+	ToGetV3FunctionsFunctionCustomRuntimeConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionCustomRuntimeConfigArray []GetV3FunctionsFunctionCustomRuntimeConfigInput
+
+func (GetV3FunctionsFunctionCustomRuntimeConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomRuntimeConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionCustomRuntimeConfigArray) ToGetV3FunctionsFunctionCustomRuntimeConfigArrayOutput() GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionCustomRuntimeConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionCustomRuntimeConfigArray) ToGetV3FunctionsFunctionCustomRuntimeConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionCustomRuntimeConfigOutput struct{ *pulumi.OutputState }
@@ -13057,40 +13312,60 @@ func (o GetV3FunctionsFunctionCustomRuntimeConfigOutput) ToGetV3FunctionsFunctio
 	return o
 }
 
-// Instance startup parameters.
+// (List) Instance startup parameters.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigOutput) Args() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfig) []string { return v.Args }).(pulumi.StringArrayOutput)
 }
 
-// Lifecycle Initialization Phase Callback Instructions.
+// (List) Lifecycle Initialization Phase Callback Instructions.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigOutput) Commands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfig) []string { return v.Commands }).(pulumi.StringArrayOutput)
 }
 
 // Function custom health check configuration.
-func (o GetV3FunctionsFunctionCustomRuntimeConfigOutput) HealthCheckConfig() GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfig) GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig {
-		return v.HealthCheckConfig
-	}).(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput)
+func (o GetV3FunctionsFunctionCustomRuntimeConfigOutput) HealthCheckConfigs() GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfig) []GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig {
+		return v.HealthCheckConfigs
+	}).(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput)
 }
 
-// The listening port of the HTTP Server.
+// (Int) The listening port of the HTTP Server.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfig) int { return v.Port }).(pulumi.IntOutput)
 }
 
+type GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomRuntimeConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput) ToGetV3FunctionsFunctionCustomRuntimeConfigArrayOutput() GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput) ToGetV3FunctionsFunctionCustomRuntimeConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomRuntimeConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomRuntimeConfig {
+		return vs[0].([]GetV3FunctionsFunctionCustomRuntimeConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionCustomRuntimeConfigOutput)
+}
+
 type GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig struct {
-	// The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+	// (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
 	FailureThreshold int `pulumi:"failureThreshold"`
-	// The URL of the container's custom health check. No more than 2048 characters in length.
+	// (String) The URL of the container's custom health check. No more than 2048 characters in length.
 	HttpGetUrl string `pulumi:"httpGetUrl"`
-	// The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+	// (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
 	InitialDelaySeconds int `pulumi:"initialDelaySeconds"`
-	// Health check cycle. The value range is 1~120. The default value is 3.
+	// (Int) Health check cycle. The value range is 1~120. The default value is 3.
 	PeriodSeconds int `pulumi:"periodSeconds"`
-	// The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+	// (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
 	SuccessThreshold int `pulumi:"successThreshold"`
-	// Health check timeout. Value range 1~3. The default value is 1.
+	// (Int) Health check timeout. Value range 1~3. The default value is 1.
 	TimeoutSeconds int `pulumi:"timeoutSeconds"`
 }
 
@@ -13106,17 +13381,17 @@ type GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigInput interface {
 }
 
 type GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArgs struct {
-	// The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+	// (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
 	FailureThreshold pulumi.IntInput `pulumi:"failureThreshold"`
-	// The URL of the container's custom health check. No more than 2048 characters in length.
+	// (String) The URL of the container's custom health check. No more than 2048 characters in length.
 	HttpGetUrl pulumi.StringInput `pulumi:"httpGetUrl"`
-	// The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+	// (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
 	InitialDelaySeconds pulumi.IntInput `pulumi:"initialDelaySeconds"`
-	// Health check cycle. The value range is 1~120. The default value is 3.
+	// (Int) Health check cycle. The value range is 1~120. The default value is 3.
 	PeriodSeconds pulumi.IntInput `pulumi:"periodSeconds"`
-	// The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+	// (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
 	SuccessThreshold pulumi.IntInput `pulumi:"successThreshold"`
-	// Health check timeout. Value range 1~3. The default value is 1.
+	// (Int) Health check timeout. Value range 1~3. The default value is 1.
 	TimeoutSeconds pulumi.IntInput `pulumi:"timeoutSeconds"`
 }
 
@@ -13130,6 +13405,31 @@ func (i GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArgs) ToGetV3F
 
 func (i GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArgs) ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput)
+}
+
+// GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayInput is an input type that accepts GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArray and GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArray{ GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArgs{...} }
+type GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput() GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput
+	ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArray []GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigInput
+
+func (GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArray) ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput() GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArray) ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput struct{ *pulumi.OutputState }
@@ -13146,40 +13446,60 @@ func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput) ToGetV
 	return o
 }
 
-// The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
+// (Int) The health check failure threshold. The system considers the health check failure when the health check fails. The value range is 1~120. The default value is 3.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput) FailureThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig) int { return v.FailureThreshold }).(pulumi.IntOutput)
 }
 
-// The URL of the container's custom health check. No more than 2048 characters in length.
+// (String) The URL of the container's custom health check. No more than 2048 characters in length.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput) HttpGetUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig) string { return v.HttpGetUrl }).(pulumi.StringOutput)
 }
 
-// The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
+// (Int) The delay between the start of the container and the initiation of the health check. Value range 0~120. The default value is 0.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput) InitialDelaySeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig) int { return v.InitialDelaySeconds }).(pulumi.IntOutput)
 }
 
-// Health check cycle. The value range is 1~120. The default value is 3.
+// (Int) Health check cycle. The value range is 1~120. The default value is 3.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput) PeriodSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig) int { return v.PeriodSeconds }).(pulumi.IntOutput)
 }
 
-// The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
+// (Int) The threshold for the number of successful health checks. When the threshold is reached, the system considers that the health check is successful. The value range is 1~120. The default value is 1.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput) SuccessThreshold() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig) int { return v.SuccessThreshold }).(pulumi.IntOutput)
 }
 
-// Health check timeout. Value range 1~3. The default value is 1.
+// (Int) Health check timeout. Value range 1~3. The default value is 1.
 func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput) TimeoutSeconds() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig) int { return v.TimeoutSeconds }).(pulumi.IntOutput)
 }
 
+type GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput) ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput() GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput) ToGetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig {
+		return vs[0].([]GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput)
+}
+
 type GetV3FunctionsFunctionGpuConfig struct {
-	// GPU memory specification, unit: MB, multiple of 1024MB.
+	// (Int) GPU memory specification, unit: MB, multiple of 1024MB.
 	GpuMemorySize int `pulumi:"gpuMemorySize"`
-	// GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+	// (String) GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
 	GpuType string `pulumi:"gpuType"`
 }
 
@@ -13195,9 +13515,9 @@ type GetV3FunctionsFunctionGpuConfigInput interface {
 }
 
 type GetV3FunctionsFunctionGpuConfigArgs struct {
-	// GPU memory specification, unit: MB, multiple of 1024MB.
+	// (Int) GPU memory specification, unit: MB, multiple of 1024MB.
 	GpuMemorySize pulumi.IntInput `pulumi:"gpuMemorySize"`
-	// GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+	// (String) GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
 	GpuType pulumi.StringInput `pulumi:"gpuType"`
 }
 
@@ -13211,6 +13531,31 @@ func (i GetV3FunctionsFunctionGpuConfigArgs) ToGetV3FunctionsFunctionGpuConfigOu
 
 func (i GetV3FunctionsFunctionGpuConfigArgs) ToGetV3FunctionsFunctionGpuConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionGpuConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionGpuConfigOutput)
+}
+
+// GetV3FunctionsFunctionGpuConfigArrayInput is an input type that accepts GetV3FunctionsFunctionGpuConfigArray and GetV3FunctionsFunctionGpuConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionGpuConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionGpuConfigArray{ GetV3FunctionsFunctionGpuConfigArgs{...} }
+type GetV3FunctionsFunctionGpuConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionGpuConfigArrayOutput() GetV3FunctionsFunctionGpuConfigArrayOutput
+	ToGetV3FunctionsFunctionGpuConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionGpuConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionGpuConfigArray []GetV3FunctionsFunctionGpuConfigInput
+
+func (GetV3FunctionsFunctionGpuConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionGpuConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionGpuConfigArray) ToGetV3FunctionsFunctionGpuConfigArrayOutput() GetV3FunctionsFunctionGpuConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionGpuConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionGpuConfigArray) ToGetV3FunctionsFunctionGpuConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionGpuConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionGpuConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionGpuConfigOutput struct{ *pulumi.OutputState }
@@ -13227,21 +13572,41 @@ func (o GetV3FunctionsFunctionGpuConfigOutput) ToGetV3FunctionsFunctionGpuConfig
 	return o
 }
 
-// GPU memory specification, unit: MB, multiple of 1024MB.
+// (Int) GPU memory specification, unit: MB, multiple of 1024MB.
 func (o GetV3FunctionsFunctionGpuConfigOutput) GpuMemorySize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionGpuConfig) int { return v.GpuMemorySize }).(pulumi.IntOutput)
 }
 
-// GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+// (String) GPU card architecture.-fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).-fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).-fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
 func (o GetV3FunctionsFunctionGpuConfigOutput) GpuType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionGpuConfig) string { return v.GpuType }).(pulumi.StringOutput)
 }
 
+type GetV3FunctionsFunctionGpuConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionGpuConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionGpuConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionGpuConfigArrayOutput) ToGetV3FunctionsFunctionGpuConfigArrayOutput() GetV3FunctionsFunctionGpuConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionGpuConfigArrayOutput) ToGetV3FunctionsFunctionGpuConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionGpuConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionGpuConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionGpuConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionGpuConfig {
+		return vs[0].([]GetV3FunctionsFunctionGpuConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionGpuConfigOutput)
+}
+
 type GetV3FunctionsFunctionInstanceLifecycleConfig struct {
 	// Initializer handler method configuration.
-	Initializer GetV3FunctionsFunctionInstanceLifecycleConfigInitializer `pulumi:"initializer"`
+	Initializers []GetV3FunctionsFunctionInstanceLifecycleConfigInitializer `pulumi:"initializers"`
 	// PreStop handler method configuration.
-	PreStop GetV3FunctionsFunctionInstanceLifecycleConfigPreStop `pulumi:"preStop"`
+	PreStops []GetV3FunctionsFunctionInstanceLifecycleConfigPreStop `pulumi:"preStops"`
 }
 
 // GetV3FunctionsFunctionInstanceLifecycleConfigInput is an input type that accepts GetV3FunctionsFunctionInstanceLifecycleConfigArgs and GetV3FunctionsFunctionInstanceLifecycleConfigOutput values.
@@ -13257,9 +13622,9 @@ type GetV3FunctionsFunctionInstanceLifecycleConfigInput interface {
 
 type GetV3FunctionsFunctionInstanceLifecycleConfigArgs struct {
 	// Initializer handler method configuration.
-	Initializer GetV3FunctionsFunctionInstanceLifecycleConfigInitializerInput `pulumi:"initializer"`
+	Initializers GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayInput `pulumi:"initializers"`
 	// PreStop handler method configuration.
-	PreStop GetV3FunctionsFunctionInstanceLifecycleConfigPreStopInput `pulumi:"preStop"`
+	PreStops GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayInput `pulumi:"preStops"`
 }
 
 func (GetV3FunctionsFunctionInstanceLifecycleConfigArgs) ElementType() reflect.Type {
@@ -13272,6 +13637,31 @@ func (i GetV3FunctionsFunctionInstanceLifecycleConfigArgs) ToGetV3FunctionsFunct
 
 func (i GetV3FunctionsFunctionInstanceLifecycleConfigArgs) ToGetV3FunctionsFunctionInstanceLifecycleConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInstanceLifecycleConfigOutput)
+}
+
+// GetV3FunctionsFunctionInstanceLifecycleConfigArrayInput is an input type that accepts GetV3FunctionsFunctionInstanceLifecycleConfigArray and GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionInstanceLifecycleConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionInstanceLifecycleConfigArray{ GetV3FunctionsFunctionInstanceLifecycleConfigArgs{...} }
+type GetV3FunctionsFunctionInstanceLifecycleConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput
+	ToGetV3FunctionsFunctionInstanceLifecycleConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionInstanceLifecycleConfigArray []GetV3FunctionsFunctionInstanceLifecycleConfigInput
+
+func (GetV3FunctionsFunctionInstanceLifecycleConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInstanceLifecycleConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionInstanceLifecycleConfigArray) ToGetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionInstanceLifecycleConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionInstanceLifecycleConfigArray) ToGetV3FunctionsFunctionInstanceLifecycleConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionInstanceLifecycleConfigOutput struct{ *pulumi.OutputState }
@@ -13289,25 +13679,45 @@ func (o GetV3FunctionsFunctionInstanceLifecycleConfigOutput) ToGetV3FunctionsFun
 }
 
 // Initializer handler method configuration.
-func (o GetV3FunctionsFunctionInstanceLifecycleConfigOutput) Initializer() GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfig) GetV3FunctionsFunctionInstanceLifecycleConfigInitializer {
-		return v.Initializer
-	}).(GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput)
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigOutput) Initializers() GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfig) []GetV3FunctionsFunctionInstanceLifecycleConfigInitializer {
+		return v.Initializers
+	}).(GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput)
 }
 
 // PreStop handler method configuration.
-func (o GetV3FunctionsFunctionInstanceLifecycleConfigOutput) PreStop() GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput {
-	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfig) GetV3FunctionsFunctionInstanceLifecycleConfigPreStop {
-		return v.PreStop
-	}).(GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput)
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigOutput) PreStops() GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput {
+	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfig) []GetV3FunctionsFunctionInstanceLifecycleConfigPreStop {
+		return v.PreStops
+	}).(GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput)
+}
+
+type GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInstanceLifecycleConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput) ToGetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput) ToGetV3FunctionsFunctionInstanceLifecycleConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionInstanceLifecycleConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionInstanceLifecycleConfig {
+		return vs[0].([]GetV3FunctionsFunctionInstanceLifecycleConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionInstanceLifecycleConfigOutput)
 }
 
 type GetV3FunctionsFunctionInstanceLifecycleConfigInitializer struct {
-	// Lifecycle Initialization Phase Callback Instructions.
+	// (List) Lifecycle Initialization Phase Callback Instructions.
 	Commands []string `pulumi:"commands"`
-	// The execution entry of the callback method, which is similar to the request handler.
+	// (String) The execution entry of the callback method, which is similar to the request handler.
 	Handler string `pulumi:"handler"`
-	// The maximum running time of the function, in seconds.
+	// (Int) The timeout time of the callback method, in seconds.
 	Timeout int `pulumi:"timeout"`
 }
 
@@ -13323,11 +13733,11 @@ type GetV3FunctionsFunctionInstanceLifecycleConfigInitializerInput interface {
 }
 
 type GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArgs struct {
-	// Lifecycle Initialization Phase Callback Instructions.
+	// (List) Lifecycle Initialization Phase Callback Instructions.
 	Commands pulumi.StringArrayInput `pulumi:"commands"`
-	// The execution entry of the callback method, which is similar to the request handler.
+	// (String) The execution entry of the callback method, which is similar to the request handler.
 	Handler pulumi.StringInput `pulumi:"handler"`
-	// The maximum running time of the function, in seconds.
+	// (Int) The timeout time of the callback method, in seconds.
 	Timeout pulumi.IntInput `pulumi:"timeout"`
 }
 
@@ -13341,6 +13751,31 @@ func (i GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArgs) ToGetV3Fun
 
 func (i GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArgs) ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput)
+}
+
+// GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayInput is an input type that accepts GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArray and GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayInput` via:
+//
+//	GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArray{ GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArgs{...} }
+type GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput
+	ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutputWithContext(context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput
+}
+
+type GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArray []GetV3FunctionsFunctionInstanceLifecycleConfigInitializerInput
+
+func (GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInstanceLifecycleConfigInitializer)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArray) ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput {
+	return i.ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArray) ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput)
 }
 
 type GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput struct{ *pulumi.OutputState }
@@ -13357,25 +13792,45 @@ func (o GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput) ToGetV3F
 	return o
 }
 
-// Lifecycle Initialization Phase Callback Instructions.
+// (List) Lifecycle Initialization Phase Callback Instructions.
 func (o GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput) Commands() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfigInitializer) []string { return v.Commands }).(pulumi.StringArrayOutput)
 }
 
-// The execution entry of the callback method, which is similar to the request handler.
+// (String) The execution entry of the callback method, which is similar to the request handler.
 func (o GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput) Handler() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfigInitializer) string { return v.Handler }).(pulumi.StringOutput)
 }
 
-// The maximum running time of the function, in seconds.
+// (Int) The timeout time of the callback method, in seconds.
 func (o GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput) Timeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfigInitializer) int { return v.Timeout }).(pulumi.IntOutput)
 }
 
+type GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInstanceLifecycleConfigInitializer)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput) ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput) ToGetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionInstanceLifecycleConfigInitializer {
+		return vs[0].([]GetV3FunctionsFunctionInstanceLifecycleConfigInitializer)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput)
+}
+
 type GetV3FunctionsFunctionInstanceLifecycleConfigPreStop struct {
-	// The execution entry of the callback method, which is similar to the request handler.
+	// (String) The execution entry of the callback method, which is similar to the request handler.
 	Handler string `pulumi:"handler"`
-	// The maximum running time of the function, in seconds.
+	// (Int) The timeout time of the callback method, in seconds.
 	Timeout int `pulumi:"timeout"`
 }
 
@@ -13391,9 +13846,9 @@ type GetV3FunctionsFunctionInstanceLifecycleConfigPreStopInput interface {
 }
 
 type GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArgs struct {
-	// The execution entry of the callback method, which is similar to the request handler.
+	// (String) The execution entry of the callback method, which is similar to the request handler.
 	Handler pulumi.StringInput `pulumi:"handler"`
-	// The maximum running time of the function, in seconds.
+	// (Int) The timeout time of the callback method, in seconds.
 	Timeout pulumi.IntInput `pulumi:"timeout"`
 }
 
@@ -13407,6 +13862,31 @@ func (i GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArgs) ToGetV3Functio
 
 func (i GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArgs) ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput)
+}
+
+// GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayInput is an input type that accepts GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArray and GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayInput` via:
+//
+//	GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArray{ GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArgs{...} }
+type GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput
+	ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutputWithContext(context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput
+}
+
+type GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArray []GetV3FunctionsFunctionInstanceLifecycleConfigPreStopInput
+
+func (GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInstanceLifecycleConfigPreStop)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArray) ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput {
+	return i.ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArray) ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput)
 }
 
 type GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput struct{ *pulumi.OutputState }
@@ -13423,22 +13903,42 @@ func (o GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput) ToGetV3Funct
 	return o
 }
 
-// The execution entry of the callback method, which is similar to the request handler.
+// (String) The execution entry of the callback method, which is similar to the request handler.
 func (o GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput) Handler() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfigPreStop) string { return v.Handler }).(pulumi.StringOutput)
 }
 
-// The maximum running time of the function, in seconds.
+// (Int) The timeout time of the callback method, in seconds.
 func (o GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput) Timeout() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInstanceLifecycleConfigPreStop) int { return v.Timeout }).(pulumi.IntOutput)
 }
 
+type GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInstanceLifecycleConfigPreStop)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput) ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput() GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput) ToGetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionInstanceLifecycleConfigPreStop {
+		return vs[0].([]GetV3FunctionsFunctionInstanceLifecycleConfigPreStop)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput)
+}
+
 type GetV3FunctionsFunctionInvocationRestriction struct {
-	// Whether invocation is disabled.
+	// (Bool) Whether invocation is disabled.
 	Disable bool `pulumi:"disable"`
-	// Last time the function was Updated
+	// (String) Last modified time of invocation restriction.
 	LastModifiedTime string `pulumi:"lastModifiedTime"`
-	// Disable Reason.
+	// (String) Disable Reason.
 	Reason string `pulumi:"reason"`
 }
 
@@ -13454,11 +13954,11 @@ type GetV3FunctionsFunctionInvocationRestrictionInput interface {
 }
 
 type GetV3FunctionsFunctionInvocationRestrictionArgs struct {
-	// Whether invocation is disabled.
+	// (Bool) Whether invocation is disabled.
 	Disable pulumi.BoolInput `pulumi:"disable"`
-	// Last time the function was Updated
+	// (String) Last modified time of invocation restriction.
 	LastModifiedTime pulumi.StringInput `pulumi:"lastModifiedTime"`
-	// Disable Reason.
+	// (String) Disable Reason.
 	Reason pulumi.StringInput `pulumi:"reason"`
 }
 
@@ -13472,6 +13972,31 @@ func (i GetV3FunctionsFunctionInvocationRestrictionArgs) ToGetV3FunctionsFunctio
 
 func (i GetV3FunctionsFunctionInvocationRestrictionArgs) ToGetV3FunctionsFunctionInvocationRestrictionOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInvocationRestrictionOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInvocationRestrictionOutput)
+}
+
+// GetV3FunctionsFunctionInvocationRestrictionArrayInput is an input type that accepts GetV3FunctionsFunctionInvocationRestrictionArray and GetV3FunctionsFunctionInvocationRestrictionArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionInvocationRestrictionArrayInput` via:
+//
+//	GetV3FunctionsFunctionInvocationRestrictionArray{ GetV3FunctionsFunctionInvocationRestrictionArgs{...} }
+type GetV3FunctionsFunctionInvocationRestrictionArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionInvocationRestrictionArrayOutput() GetV3FunctionsFunctionInvocationRestrictionArrayOutput
+	ToGetV3FunctionsFunctionInvocationRestrictionArrayOutputWithContext(context.Context) GetV3FunctionsFunctionInvocationRestrictionArrayOutput
+}
+
+type GetV3FunctionsFunctionInvocationRestrictionArray []GetV3FunctionsFunctionInvocationRestrictionInput
+
+func (GetV3FunctionsFunctionInvocationRestrictionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInvocationRestriction)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionInvocationRestrictionArray) ToGetV3FunctionsFunctionInvocationRestrictionArrayOutput() GetV3FunctionsFunctionInvocationRestrictionArrayOutput {
+	return i.ToGetV3FunctionsFunctionInvocationRestrictionArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionInvocationRestrictionArray) ToGetV3FunctionsFunctionInvocationRestrictionArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInvocationRestrictionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionInvocationRestrictionArrayOutput)
 }
 
 type GetV3FunctionsFunctionInvocationRestrictionOutput struct{ *pulumi.OutputState }
@@ -13488,25 +14013,45 @@ func (o GetV3FunctionsFunctionInvocationRestrictionOutput) ToGetV3FunctionsFunct
 	return o
 }
 
-// Whether invocation is disabled.
+// (Bool) Whether invocation is disabled.
 func (o GetV3FunctionsFunctionInvocationRestrictionOutput) Disable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInvocationRestriction) bool { return v.Disable }).(pulumi.BoolOutput)
 }
 
-// Last time the function was Updated
+// (String) Last modified time of invocation restriction.
 func (o GetV3FunctionsFunctionInvocationRestrictionOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInvocationRestriction) string { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// Disable Reason.
+// (String) Disable Reason.
 func (o GetV3FunctionsFunctionInvocationRestrictionOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionInvocationRestriction) string { return v.Reason }).(pulumi.StringOutput)
 }
 
+type GetV3FunctionsFunctionInvocationRestrictionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionInvocationRestrictionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionInvocationRestriction)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionInvocationRestrictionArrayOutput) ToGetV3FunctionsFunctionInvocationRestrictionArrayOutput() GetV3FunctionsFunctionInvocationRestrictionArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInvocationRestrictionArrayOutput) ToGetV3FunctionsFunctionInvocationRestrictionArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionInvocationRestrictionArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionInvocationRestrictionArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionInvocationRestrictionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionInvocationRestriction {
+		return vs[0].([]GetV3FunctionsFunctionInvocationRestriction)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionInvocationRestrictionOutput)
+}
+
 type GetV3FunctionsFunctionLayer struct {
-	// The resource identifier of the layer version.
+	// (String) The resource identifier of the layer version.
 	Arn string `pulumi:"arn"`
-	// The size of the layer code package. Unit: bytes.
+	// (String) The size of the layer code package. Unit: bytes.
 	Size string `pulumi:"size"`
 }
 
@@ -13522,9 +14067,9 @@ type GetV3FunctionsFunctionLayerInput interface {
 }
 
 type GetV3FunctionsFunctionLayerArgs struct {
-	// The resource identifier of the layer version.
+	// (String) The resource identifier of the layer version.
 	Arn pulumi.StringInput `pulumi:"arn"`
-	// The size of the layer code package. Unit: bytes.
+	// (String) The size of the layer code package. Unit: bytes.
 	Size pulumi.StringInput `pulumi:"size"`
 }
 
@@ -13579,12 +14124,12 @@ func (o GetV3FunctionsFunctionLayerOutput) ToGetV3FunctionsFunctionLayerOutputWi
 	return o
 }
 
-// The resource identifier of the layer version.
+// (String) The resource identifier of the layer version.
 func (o GetV3FunctionsFunctionLayerOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionLayer) string { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The size of the layer code package. Unit: bytes.
+// (String) The size of the layer code package. Unit: bytes.
 func (o GetV3FunctionsFunctionLayerOutput) Size() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionLayer) string { return v.Size }).(pulumi.StringOutput)
 }
@@ -13610,15 +14155,15 @@ func (o GetV3FunctionsFunctionLayerArrayOutput) Index(i pulumi.IntInput) GetV3Fu
 }
 
 type GetV3FunctionsFunctionLogConfig struct {
-	// After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+	// (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
 	EnableInstanceMetrics bool `pulumi:"enableInstanceMetrics"`
-	// After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+	// (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
 	EnableRequestMetrics bool `pulumi:"enableRequestMetrics"`
-	// Log Line First Matching Rules.
+	// (String) Log Line First Matching Rules.
 	LogBeginRule string `pulumi:"logBeginRule"`
-	// The Logstore name of log service.
+	// (String) The Logstore name of log service.
 	Logstore string `pulumi:"logstore"`
-	// The name of the log service Project.
+	// (String) The name of the log service Project.
 	Project string `pulumi:"project"`
 }
 
@@ -13634,15 +14179,15 @@ type GetV3FunctionsFunctionLogConfigInput interface {
 }
 
 type GetV3FunctionsFunctionLogConfigArgs struct {
-	// After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+	// (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
 	EnableInstanceMetrics pulumi.BoolInput `pulumi:"enableInstanceMetrics"`
-	// After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+	// (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
 	EnableRequestMetrics pulumi.BoolInput `pulumi:"enableRequestMetrics"`
-	// Log Line First Matching Rules.
+	// (String) Log Line First Matching Rules.
 	LogBeginRule pulumi.StringInput `pulumi:"logBeginRule"`
-	// The Logstore name of log service.
+	// (String) The Logstore name of log service.
 	Logstore pulumi.StringInput `pulumi:"logstore"`
-	// The name of the log service Project.
+	// (String) The name of the log service Project.
 	Project pulumi.StringInput `pulumi:"project"`
 }
 
@@ -13656,6 +14201,31 @@ func (i GetV3FunctionsFunctionLogConfigArgs) ToGetV3FunctionsFunctionLogConfigOu
 
 func (i GetV3FunctionsFunctionLogConfigArgs) ToGetV3FunctionsFunctionLogConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionLogConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionLogConfigOutput)
+}
+
+// GetV3FunctionsFunctionLogConfigArrayInput is an input type that accepts GetV3FunctionsFunctionLogConfigArray and GetV3FunctionsFunctionLogConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionLogConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionLogConfigArray{ GetV3FunctionsFunctionLogConfigArgs{...} }
+type GetV3FunctionsFunctionLogConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionLogConfigArrayOutput() GetV3FunctionsFunctionLogConfigArrayOutput
+	ToGetV3FunctionsFunctionLogConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionLogConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionLogConfigArray []GetV3FunctionsFunctionLogConfigInput
+
+func (GetV3FunctionsFunctionLogConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionLogConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionLogConfigArray) ToGetV3FunctionsFunctionLogConfigArrayOutput() GetV3FunctionsFunctionLogConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionLogConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionLogConfigArray) ToGetV3FunctionsFunctionLogConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionLogConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionLogConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionLogConfigOutput struct{ *pulumi.OutputState }
@@ -13672,37 +14242,57 @@ func (o GetV3FunctionsFunctionLogConfigOutput) ToGetV3FunctionsFunctionLogConfig
 	return o
 }
 
-// After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+// (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
 func (o GetV3FunctionsFunctionLogConfigOutput) EnableInstanceMetrics() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionLogConfig) bool { return v.EnableInstanceMetrics }).(pulumi.BoolOutput)
 }
 
-// After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+// (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
 func (o GetV3FunctionsFunctionLogConfigOutput) EnableRequestMetrics() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionLogConfig) bool { return v.EnableRequestMetrics }).(pulumi.BoolOutput)
 }
 
-// Log Line First Matching Rules.
+// (String) Log Line First Matching Rules.
 func (o GetV3FunctionsFunctionLogConfigOutput) LogBeginRule() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionLogConfig) string { return v.LogBeginRule }).(pulumi.StringOutput)
 }
 
-// The Logstore name of log service.
+// (String) The Logstore name of log service.
 func (o GetV3FunctionsFunctionLogConfigOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionLogConfig) string { return v.Logstore }).(pulumi.StringOutput)
 }
 
-// The name of the log service Project.
+// (String) The name of the log service Project.
 func (o GetV3FunctionsFunctionLogConfigOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionLogConfig) string { return v.Project }).(pulumi.StringOutput)
 }
 
+type GetV3FunctionsFunctionLogConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionLogConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionLogConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionLogConfigArrayOutput) ToGetV3FunctionsFunctionLogConfigArrayOutput() GetV3FunctionsFunctionLogConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionLogConfigArrayOutput) ToGetV3FunctionsFunctionLogConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionLogConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionLogConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionLogConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionLogConfig {
+		return vs[0].([]GetV3FunctionsFunctionLogConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionLogConfigOutput)
+}
+
 type GetV3FunctionsFunctionNasConfig struct {
-	// Group ID.
+	// (Int) Group ID.
 	GroupId int `pulumi:"groupId"`
 	// OSS mount point list.
 	MountPoints []GetV3FunctionsFunctionNasConfigMountPoint `pulumi:"mountPoints"`
-	// Account ID.
+	// (Int) Account ID.
 	UserId int `pulumi:"userId"`
 }
 
@@ -13718,11 +14308,11 @@ type GetV3FunctionsFunctionNasConfigInput interface {
 }
 
 type GetV3FunctionsFunctionNasConfigArgs struct {
-	// Group ID.
+	// (Int) Group ID.
 	GroupId pulumi.IntInput `pulumi:"groupId"`
 	// OSS mount point list.
 	MountPoints GetV3FunctionsFunctionNasConfigMountPointArrayInput `pulumi:"mountPoints"`
-	// Account ID.
+	// (Int) Account ID.
 	UserId pulumi.IntInput `pulumi:"userId"`
 }
 
@@ -13736,6 +14326,31 @@ func (i GetV3FunctionsFunctionNasConfigArgs) ToGetV3FunctionsFunctionNasConfigOu
 
 func (i GetV3FunctionsFunctionNasConfigArgs) ToGetV3FunctionsFunctionNasConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionNasConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionNasConfigOutput)
+}
+
+// GetV3FunctionsFunctionNasConfigArrayInput is an input type that accepts GetV3FunctionsFunctionNasConfigArray and GetV3FunctionsFunctionNasConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionNasConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionNasConfigArray{ GetV3FunctionsFunctionNasConfigArgs{...} }
+type GetV3FunctionsFunctionNasConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionNasConfigArrayOutput() GetV3FunctionsFunctionNasConfigArrayOutput
+	ToGetV3FunctionsFunctionNasConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionNasConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionNasConfigArray []GetV3FunctionsFunctionNasConfigInput
+
+func (GetV3FunctionsFunctionNasConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionNasConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionNasConfigArray) ToGetV3FunctionsFunctionNasConfigArrayOutput() GetV3FunctionsFunctionNasConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionNasConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionNasConfigArray) ToGetV3FunctionsFunctionNasConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionNasConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionNasConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionNasConfigOutput struct{ *pulumi.OutputState }
@@ -13752,7 +14367,7 @@ func (o GetV3FunctionsFunctionNasConfigOutput) ToGetV3FunctionsFunctionNasConfig
 	return o
 }
 
-// Group ID.
+// (Int) Group ID.
 func (o GetV3FunctionsFunctionNasConfigOutput) GroupId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionNasConfig) int { return v.GroupId }).(pulumi.IntOutput)
 }
@@ -13764,17 +14379,37 @@ func (o GetV3FunctionsFunctionNasConfigOutput) MountPoints() GetV3FunctionsFunct
 	}).(GetV3FunctionsFunctionNasConfigMountPointArrayOutput)
 }
 
-// Account ID.
+// (Int) Account ID.
 func (o GetV3FunctionsFunctionNasConfigOutput) UserId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionNasConfig) int { return v.UserId }).(pulumi.IntOutput)
 }
 
+type GetV3FunctionsFunctionNasConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionNasConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionNasConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionNasConfigArrayOutput) ToGetV3FunctionsFunctionNasConfigArrayOutput() GetV3FunctionsFunctionNasConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionNasConfigArrayOutput) ToGetV3FunctionsFunctionNasConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionNasConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionNasConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionNasConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionNasConfig {
+		return vs[0].([]GetV3FunctionsFunctionNasConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionNasConfigOutput)
+}
+
 type GetV3FunctionsFunctionNasConfigMountPoint struct {
-	// Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+	// (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
 	EnableTls bool `pulumi:"enableTls"`
-	// Mount Directory.
+	// (String) Mount Directory.
 	MountDir string `pulumi:"mountDir"`
-	// NAS server address.
+	// (String) NAS server address.
 	ServerAddr string `pulumi:"serverAddr"`
 }
 
@@ -13790,11 +14425,11 @@ type GetV3FunctionsFunctionNasConfigMountPointInput interface {
 }
 
 type GetV3FunctionsFunctionNasConfigMountPointArgs struct {
-	// Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+	// (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
 	EnableTls pulumi.BoolInput `pulumi:"enableTls"`
-	// Mount Directory.
+	// (String) Mount Directory.
 	MountDir pulumi.StringInput `pulumi:"mountDir"`
-	// NAS server address.
+	// (String) NAS server address.
 	ServerAddr pulumi.StringInput `pulumi:"serverAddr"`
 }
 
@@ -13849,17 +14484,17 @@ func (o GetV3FunctionsFunctionNasConfigMountPointOutput) ToGetV3FunctionsFunctio
 	return o
 }
 
-// Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
+// (Bool) Use transport encryption to mount. Note: only general-purpose NAS supports transmission encryption.
 func (o GetV3FunctionsFunctionNasConfigMountPointOutput) EnableTls() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionNasConfigMountPoint) bool { return v.EnableTls }).(pulumi.BoolOutput)
 }
 
-// Mount Directory.
+// (String) Mount Directory.
 func (o GetV3FunctionsFunctionNasConfigMountPointOutput) MountDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionNasConfigMountPoint) string { return v.MountDir }).(pulumi.StringOutput)
 }
 
-// NAS server address.
+// (String) NAS server address.
 func (o GetV3FunctionsFunctionNasConfigMountPointOutput) ServerAddr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionNasConfigMountPoint) string { return v.ServerAddr }).(pulumi.StringOutput)
 }
@@ -13917,6 +14552,31 @@ func (i GetV3FunctionsFunctionOssMountConfigArgs) ToGetV3FunctionsFunctionOssMou
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionOssMountConfigOutput)
 }
 
+// GetV3FunctionsFunctionOssMountConfigArrayInput is an input type that accepts GetV3FunctionsFunctionOssMountConfigArray and GetV3FunctionsFunctionOssMountConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionOssMountConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionOssMountConfigArray{ GetV3FunctionsFunctionOssMountConfigArgs{...} }
+type GetV3FunctionsFunctionOssMountConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionOssMountConfigArrayOutput() GetV3FunctionsFunctionOssMountConfigArrayOutput
+	ToGetV3FunctionsFunctionOssMountConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionOssMountConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionOssMountConfigArray []GetV3FunctionsFunctionOssMountConfigInput
+
+func (GetV3FunctionsFunctionOssMountConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionOssMountConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionOssMountConfigArray) ToGetV3FunctionsFunctionOssMountConfigArrayOutput() GetV3FunctionsFunctionOssMountConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionOssMountConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionOssMountConfigArray) ToGetV3FunctionsFunctionOssMountConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionOssMountConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionOssMountConfigArrayOutput)
+}
+
 type GetV3FunctionsFunctionOssMountConfigOutput struct{ *pulumi.OutputState }
 
 func (GetV3FunctionsFunctionOssMountConfigOutput) ElementType() reflect.Type {
@@ -13938,16 +14598,36 @@ func (o GetV3FunctionsFunctionOssMountConfigOutput) MountPoints() GetV3Functions
 	}).(GetV3FunctionsFunctionOssMountConfigMountPointArrayOutput)
 }
 
+type GetV3FunctionsFunctionOssMountConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionOssMountConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionOssMountConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionOssMountConfigArrayOutput) ToGetV3FunctionsFunctionOssMountConfigArrayOutput() GetV3FunctionsFunctionOssMountConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionOssMountConfigArrayOutput) ToGetV3FunctionsFunctionOssMountConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionOssMountConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionOssMountConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionOssMountConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionOssMountConfig {
+		return vs[0].([]GetV3FunctionsFunctionOssMountConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionOssMountConfigOutput)
+}
+
 type GetV3FunctionsFunctionOssMountConfigMountPoint struct {
-	// OSS Bucket name.
+	// (String) OSS Bucket name.
 	BucketName string `pulumi:"bucketName"`
-	// Path of the mounted OSS Bucket.
+	// (String) Path of the mounted OSS Bucket.
 	BucketPath string `pulumi:"bucketPath"`
-	// OSS access endpoint.
+	// (String) OSS access endpoint.
 	Endpoint string `pulumi:"endpoint"`
-	// Mount Directory.
+	// (String) Mount Directory.
 	MountDir string `pulumi:"mountDir"`
-	// Read-only.
+	// (Bool) Read-only.
 	ReadOnly bool `pulumi:"readOnly"`
 }
 
@@ -13963,15 +14643,15 @@ type GetV3FunctionsFunctionOssMountConfigMountPointInput interface {
 }
 
 type GetV3FunctionsFunctionOssMountConfigMountPointArgs struct {
-	// OSS Bucket name.
+	// (String) OSS Bucket name.
 	BucketName pulumi.StringInput `pulumi:"bucketName"`
-	// Path of the mounted OSS Bucket.
+	// (String) Path of the mounted OSS Bucket.
 	BucketPath pulumi.StringInput `pulumi:"bucketPath"`
-	// OSS access endpoint.
+	// (String) OSS access endpoint.
 	Endpoint pulumi.StringInput `pulumi:"endpoint"`
-	// Mount Directory.
+	// (String) Mount Directory.
 	MountDir pulumi.StringInput `pulumi:"mountDir"`
-	// Read-only.
+	// (Bool) Read-only.
 	ReadOnly pulumi.BoolInput `pulumi:"readOnly"`
 }
 
@@ -14026,27 +14706,27 @@ func (o GetV3FunctionsFunctionOssMountConfigMountPointOutput) ToGetV3FunctionsFu
 	return o
 }
 
-// OSS Bucket name.
+// (String) OSS Bucket name.
 func (o GetV3FunctionsFunctionOssMountConfigMountPointOutput) BucketName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionOssMountConfigMountPoint) string { return v.BucketName }).(pulumi.StringOutput)
 }
 
-// Path of the mounted OSS Bucket.
+// (String) Path of the mounted OSS Bucket.
 func (o GetV3FunctionsFunctionOssMountConfigMountPointOutput) BucketPath() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionOssMountConfigMountPoint) string { return v.BucketPath }).(pulumi.StringOutput)
 }
 
-// OSS access endpoint.
+// (String) OSS access endpoint.
 func (o GetV3FunctionsFunctionOssMountConfigMountPointOutput) Endpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionOssMountConfigMountPoint) string { return v.Endpoint }).(pulumi.StringOutput)
 }
 
-// Mount Directory.
+// (String) Mount Directory.
 func (o GetV3FunctionsFunctionOssMountConfigMountPointOutput) MountDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionOssMountConfigMountPoint) string { return v.MountDir }).(pulumi.StringOutput)
 }
 
-// Read-only.
+// (Bool) Read-only.
 func (o GetV3FunctionsFunctionOssMountConfigMountPointOutput) ReadOnly() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionOssMountConfigMountPoint) bool { return v.ReadOnly }).(pulumi.BoolOutput)
 }
@@ -14072,9 +14752,9 @@ func (o GetV3FunctionsFunctionOssMountConfigMountPointArrayOutput) Index(i pulum
 }
 
 type GetV3FunctionsFunctionTracingConfig struct {
-	// Tracing parameters.
+	// (Map) Tracing parameters.
 	Params map[string]string `pulumi:"params"`
-	// The tracing protocol type. Currently, only Jaeger is supported.
+	// (String) The tracing protocol type. Currently, only Jaeger is supported.
 	Type string `pulumi:"type"`
 }
 
@@ -14090,9 +14770,9 @@ type GetV3FunctionsFunctionTracingConfigInput interface {
 }
 
 type GetV3FunctionsFunctionTracingConfigArgs struct {
-	// Tracing parameters.
+	// (Map) Tracing parameters.
 	Params pulumi.StringMapInput `pulumi:"params"`
-	// The tracing protocol type. Currently, only Jaeger is supported.
+	// (String) The tracing protocol type. Currently, only Jaeger is supported.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -14106,6 +14786,31 @@ func (i GetV3FunctionsFunctionTracingConfigArgs) ToGetV3FunctionsFunctionTracing
 
 func (i GetV3FunctionsFunctionTracingConfigArgs) ToGetV3FunctionsFunctionTracingConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionTracingConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionTracingConfigOutput)
+}
+
+// GetV3FunctionsFunctionTracingConfigArrayInput is an input type that accepts GetV3FunctionsFunctionTracingConfigArray and GetV3FunctionsFunctionTracingConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionTracingConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionTracingConfigArray{ GetV3FunctionsFunctionTracingConfigArgs{...} }
+type GetV3FunctionsFunctionTracingConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionTracingConfigArrayOutput() GetV3FunctionsFunctionTracingConfigArrayOutput
+	ToGetV3FunctionsFunctionTracingConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionTracingConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionTracingConfigArray []GetV3FunctionsFunctionTracingConfigInput
+
+func (GetV3FunctionsFunctionTracingConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionTracingConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionTracingConfigArray) ToGetV3FunctionsFunctionTracingConfigArrayOutput() GetV3FunctionsFunctionTracingConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionTracingConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionTracingConfigArray) ToGetV3FunctionsFunctionTracingConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionTracingConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionTracingConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionTracingConfigOutput struct{ *pulumi.OutputState }
@@ -14122,22 +14827,42 @@ func (o GetV3FunctionsFunctionTracingConfigOutput) ToGetV3FunctionsFunctionTraci
 	return o
 }
 
-// Tracing parameters.
+// (Map) Tracing parameters.
 func (o GetV3FunctionsFunctionTracingConfigOutput) Params() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionTracingConfig) map[string]string { return v.Params }).(pulumi.StringMapOutput)
 }
 
-// The tracing protocol type. Currently, only Jaeger is supported.
+// (String) The tracing protocol type. Currently, only Jaeger is supported.
 func (o GetV3FunctionsFunctionTracingConfigOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionTracingConfig) string { return v.Type }).(pulumi.StringOutput)
 }
 
+type GetV3FunctionsFunctionTracingConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionTracingConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionTracingConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionTracingConfigArrayOutput) ToGetV3FunctionsFunctionTracingConfigArrayOutput() GetV3FunctionsFunctionTracingConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionTracingConfigArrayOutput) ToGetV3FunctionsFunctionTracingConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionTracingConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionTracingConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionTracingConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionTracingConfig {
+		return vs[0].([]GetV3FunctionsFunctionTracingConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionTracingConfigOutput)
+}
+
 type GetV3FunctionsFunctionVpcConfig struct {
-	// Security group ID.
+	// (String) Security group ID.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// VPC network ID.
+	// (String) VPC network ID.
 	VpcId string `pulumi:"vpcId"`
-	// Switch List.
+	// (List) Switch List.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -14153,11 +14878,11 @@ type GetV3FunctionsFunctionVpcConfigInput interface {
 }
 
 type GetV3FunctionsFunctionVpcConfigArgs struct {
-	// Security group ID.
+	// (String) Security group ID.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// VPC network ID.
+	// (String) VPC network ID.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// Switch List.
+	// (List) Switch List.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -14171,6 +14896,31 @@ func (i GetV3FunctionsFunctionVpcConfigArgs) ToGetV3FunctionsFunctionVpcConfigOu
 
 func (i GetV3FunctionsFunctionVpcConfigArgs) ToGetV3FunctionsFunctionVpcConfigOutputWithContext(ctx context.Context) GetV3FunctionsFunctionVpcConfigOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionVpcConfigOutput)
+}
+
+// GetV3FunctionsFunctionVpcConfigArrayInput is an input type that accepts GetV3FunctionsFunctionVpcConfigArray and GetV3FunctionsFunctionVpcConfigArrayOutput values.
+// You can construct a concrete instance of `GetV3FunctionsFunctionVpcConfigArrayInput` via:
+//
+//	GetV3FunctionsFunctionVpcConfigArray{ GetV3FunctionsFunctionVpcConfigArgs{...} }
+type GetV3FunctionsFunctionVpcConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetV3FunctionsFunctionVpcConfigArrayOutput() GetV3FunctionsFunctionVpcConfigArrayOutput
+	ToGetV3FunctionsFunctionVpcConfigArrayOutputWithContext(context.Context) GetV3FunctionsFunctionVpcConfigArrayOutput
+}
+
+type GetV3FunctionsFunctionVpcConfigArray []GetV3FunctionsFunctionVpcConfigInput
+
+func (GetV3FunctionsFunctionVpcConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionVpcConfig)(nil)).Elem()
+}
+
+func (i GetV3FunctionsFunctionVpcConfigArray) ToGetV3FunctionsFunctionVpcConfigArrayOutput() GetV3FunctionsFunctionVpcConfigArrayOutput {
+	return i.ToGetV3FunctionsFunctionVpcConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3FunctionsFunctionVpcConfigArray) ToGetV3FunctionsFunctionVpcConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionVpcConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3FunctionsFunctionVpcConfigArrayOutput)
 }
 
 type GetV3FunctionsFunctionVpcConfigOutput struct{ *pulumi.OutputState }
@@ -14187,49 +14937,69 @@ func (o GetV3FunctionsFunctionVpcConfigOutput) ToGetV3FunctionsFunctionVpcConfig
 	return o
 }
 
-// Security group ID.
+// (String) Security group ID.
 func (o GetV3FunctionsFunctionVpcConfigOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionVpcConfig) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// VPC network ID.
+// (String) VPC network ID.
 func (o GetV3FunctionsFunctionVpcConfigOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionVpcConfig) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// Switch List.
+// (List) Switch List.
 func (o GetV3FunctionsFunctionVpcConfigOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetV3FunctionsFunctionVpcConfig) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
 
+type GetV3FunctionsFunctionVpcConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3FunctionsFunctionVpcConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3FunctionsFunctionVpcConfig)(nil)).Elem()
+}
+
+func (o GetV3FunctionsFunctionVpcConfigArrayOutput) ToGetV3FunctionsFunctionVpcConfigArrayOutput() GetV3FunctionsFunctionVpcConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionVpcConfigArrayOutput) ToGetV3FunctionsFunctionVpcConfigArrayOutputWithContext(ctx context.Context) GetV3FunctionsFunctionVpcConfigArrayOutput {
+	return o
+}
+
+func (o GetV3FunctionsFunctionVpcConfigArrayOutput) Index(i pulumi.IntInput) GetV3FunctionsFunctionVpcConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3FunctionsFunctionVpcConfig {
+		return vs[0].([]GetV3FunctionsFunctionVpcConfig)[vs[1].(int)]
+	}).(GetV3FunctionsFunctionVpcConfigOutput)
+}
+
 type GetV3TriggersTrigger struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime string `pulumi:"createTime"`
-	// Description of the trigger
+	// (String) Description of the trigger
 	Description string `pulumi:"description"`
 	// HTTP trigger information
-	HttpTrigger GetV3TriggersTriggerHttpTrigger `pulumi:"httpTrigger"`
-	// The ID of the resource supplied above.
+	HttpTriggers []GetV3TriggersTriggerHttpTrigger `pulumi:"httpTriggers"`
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The role required by the event source (such as OSS) to call the function.
+	// (String) The role required by the event source (such as OSS) to call the function.
 	InvocationRole string `pulumi:"invocationRole"`
-	// The last modified time of the trigger
+	// (String) The last modified time of the trigger
 	LastModifiedTime string `pulumi:"lastModifiedTime"`
-	// The version or alias of the function
+	// (String) The version or alias of the function
 	Qualifier string `pulumi:"qualifier"`
-	// Trigger Event source ARN
+	// (String) Trigger Event source ARN
 	SourceArn string `pulumi:"sourceArn"`
-	// The state of the trigger
+	// (String) The state of the trigger
 	Status string `pulumi:"status"`
-	// Resource identity of the function
+	// (String) Resource identity of the function
 	TargetArn string `pulumi:"targetArn"`
-	// Trigger configuration. The configuration varies for different types of triggers.
+	// (String) Trigger configuration. The configuration varies for different types of triggers.
 	TriggerConfig string `pulumi:"triggerConfig"`
-	// Trigger ID
+	// (String) Trigger ID
 	TriggerId string `pulumi:"triggerId"`
-	// Trigger Name
+	// (String) Trigger Name
 	TriggerName string `pulumi:"triggerName"`
-	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+	// (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 	TriggerType string `pulumi:"triggerType"`
 }
 
@@ -14245,33 +15015,33 @@ type GetV3TriggersTriggerInput interface {
 }
 
 type GetV3TriggersTriggerArgs struct {
-	// Creation time
+	// (String) Creation time
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Description of the trigger
+	// (String) Description of the trigger
 	Description pulumi.StringInput `pulumi:"description"`
 	// HTTP trigger information
-	HttpTrigger GetV3TriggersTriggerHttpTriggerInput `pulumi:"httpTrigger"`
-	// The ID of the resource supplied above.
+	HttpTriggers GetV3TriggersTriggerHttpTriggerArrayInput `pulumi:"httpTriggers"`
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The role required by the event source (such as OSS) to call the function.
+	// (String) The role required by the event source (such as OSS) to call the function.
 	InvocationRole pulumi.StringInput `pulumi:"invocationRole"`
-	// The last modified time of the trigger
+	// (String) The last modified time of the trigger
 	LastModifiedTime pulumi.StringInput `pulumi:"lastModifiedTime"`
-	// The version or alias of the function
+	// (String) The version or alias of the function
 	Qualifier pulumi.StringInput `pulumi:"qualifier"`
-	// Trigger Event source ARN
+	// (String) Trigger Event source ARN
 	SourceArn pulumi.StringInput `pulumi:"sourceArn"`
-	// The state of the trigger
+	// (String) The state of the trigger
 	Status pulumi.StringInput `pulumi:"status"`
-	// Resource identity of the function
+	// (String) Resource identity of the function
 	TargetArn pulumi.StringInput `pulumi:"targetArn"`
-	// Trigger configuration. The configuration varies for different types of triggers.
+	// (String) Trigger configuration. The configuration varies for different types of triggers.
 	TriggerConfig pulumi.StringInput `pulumi:"triggerConfig"`
-	// Trigger ID
+	// (String) Trigger ID
 	TriggerId pulumi.StringInput `pulumi:"triggerId"`
-	// Trigger Name
+	// (String) Trigger Name
 	TriggerName pulumi.StringInput `pulumi:"triggerName"`
-	// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+	// (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 	TriggerType pulumi.StringInput `pulumi:"triggerType"`
 }
 
@@ -14326,72 +15096,72 @@ func (o GetV3TriggersTriggerOutput) ToGetV3TriggersTriggerOutputWithContext(ctx 
 	return o
 }
 
-// Creation time
+// (String) Creation time
 func (o GetV3TriggersTriggerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Description of the trigger
+// (String) Description of the trigger
 func (o GetV3TriggersTriggerOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.Description }).(pulumi.StringOutput)
 }
 
 // HTTP trigger information
-func (o GetV3TriggersTriggerOutput) HttpTrigger() GetV3TriggersTriggerHttpTriggerOutput {
-	return o.ApplyT(func(v GetV3TriggersTrigger) GetV3TriggersTriggerHttpTrigger { return v.HttpTrigger }).(GetV3TriggersTriggerHttpTriggerOutput)
+func (o GetV3TriggersTriggerOutput) HttpTriggers() GetV3TriggersTriggerHttpTriggerArrayOutput {
+	return o.ApplyT(func(v GetV3TriggersTrigger) []GetV3TriggersTriggerHttpTrigger { return v.HttpTriggers }).(GetV3TriggersTriggerHttpTriggerArrayOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetV3TriggersTriggerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The role required by the event source (such as OSS) to call the function.
+// (String) The role required by the event source (such as OSS) to call the function.
 func (o GetV3TriggersTriggerOutput) InvocationRole() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.InvocationRole }).(pulumi.StringOutput)
 }
 
-// The last modified time of the trigger
+// (String) The last modified time of the trigger
 func (o GetV3TriggersTriggerOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
 
-// The version or alias of the function
+// (String) The version or alias of the function
 func (o GetV3TriggersTriggerOutput) Qualifier() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.Qualifier }).(pulumi.StringOutput)
 }
 
-// Trigger Event source ARN
+// (String) Trigger Event source ARN
 func (o GetV3TriggersTriggerOutput) SourceArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.SourceArn }).(pulumi.StringOutput)
 }
 
-// The state of the trigger
+// (String) The state of the trigger
 func (o GetV3TriggersTriggerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Resource identity of the function
+// (String) Resource identity of the function
 func (o GetV3TriggersTriggerOutput) TargetArn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.TargetArn }).(pulumi.StringOutput)
 }
 
-// Trigger configuration. The configuration varies for different types of triggers.
+// (String) Trigger configuration. The configuration varies for different types of triggers.
 func (o GetV3TriggersTriggerOutput) TriggerConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.TriggerConfig }).(pulumi.StringOutput)
 }
 
-// Trigger ID
+// (String) Trigger ID
 func (o GetV3TriggersTriggerOutput) TriggerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.TriggerId }).(pulumi.StringOutput)
 }
 
-// Trigger Name
+// (String) Trigger Name
 func (o GetV3TriggersTriggerOutput) TriggerName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.TriggerName }).(pulumi.StringOutput)
 }
 
-// The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+// (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
 func (o GetV3TriggersTriggerOutput) TriggerType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTrigger) string { return v.TriggerType }).(pulumi.StringOutput)
 }
@@ -14417,9 +15187,9 @@ func (o GetV3TriggersTriggerArrayOutput) Index(i pulumi.IntInput) GetV3TriggersT
 }
 
 type GetV3TriggersTriggerHttpTrigger struct {
-	// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+	// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
 	UrlInternet string `pulumi:"urlInternet"`
-	// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+	// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
 	UrlIntranet string `pulumi:"urlIntranet"`
 }
 
@@ -14435,9 +15205,9 @@ type GetV3TriggersTriggerHttpTriggerInput interface {
 }
 
 type GetV3TriggersTriggerHttpTriggerArgs struct {
-	// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+	// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
 	UrlInternet pulumi.StringInput `pulumi:"urlInternet"`
-	// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+	// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
 	UrlIntranet pulumi.StringInput `pulumi:"urlIntranet"`
 }
 
@@ -14451,6 +15221,31 @@ func (i GetV3TriggersTriggerHttpTriggerArgs) ToGetV3TriggersTriggerHttpTriggerOu
 
 func (i GetV3TriggersTriggerHttpTriggerArgs) ToGetV3TriggersTriggerHttpTriggerOutputWithContext(ctx context.Context) GetV3TriggersTriggerHttpTriggerOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetV3TriggersTriggerHttpTriggerOutput)
+}
+
+// GetV3TriggersTriggerHttpTriggerArrayInput is an input type that accepts GetV3TriggersTriggerHttpTriggerArray and GetV3TriggersTriggerHttpTriggerArrayOutput values.
+// You can construct a concrete instance of `GetV3TriggersTriggerHttpTriggerArrayInput` via:
+//
+//	GetV3TriggersTriggerHttpTriggerArray{ GetV3TriggersTriggerHttpTriggerArgs{...} }
+type GetV3TriggersTriggerHttpTriggerArrayInput interface {
+	pulumi.Input
+
+	ToGetV3TriggersTriggerHttpTriggerArrayOutput() GetV3TriggersTriggerHttpTriggerArrayOutput
+	ToGetV3TriggersTriggerHttpTriggerArrayOutputWithContext(context.Context) GetV3TriggersTriggerHttpTriggerArrayOutput
+}
+
+type GetV3TriggersTriggerHttpTriggerArray []GetV3TriggersTriggerHttpTriggerInput
+
+func (GetV3TriggersTriggerHttpTriggerArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3TriggersTriggerHttpTrigger)(nil)).Elem()
+}
+
+func (i GetV3TriggersTriggerHttpTriggerArray) ToGetV3TriggersTriggerHttpTriggerArrayOutput() GetV3TriggersTriggerHttpTriggerArrayOutput {
+	return i.ToGetV3TriggersTriggerHttpTriggerArrayOutputWithContext(context.Background())
+}
+
+func (i GetV3TriggersTriggerHttpTriggerArray) ToGetV3TriggersTriggerHttpTriggerArrayOutputWithContext(ctx context.Context) GetV3TriggersTriggerHttpTriggerArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetV3TriggersTriggerHttpTriggerArrayOutput)
 }
 
 type GetV3TriggersTriggerHttpTriggerOutput struct{ *pulumi.OutputState }
@@ -14467,18 +15262,38 @@ func (o GetV3TriggersTriggerHttpTriggerOutput) ToGetV3TriggersTriggerHttpTrigger
 	return o
 }
 
-// The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+// (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
 func (o GetV3TriggersTriggerHttpTriggerOutput) UrlInternet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTriggerHttpTrigger) string { return v.UrlInternet }).(pulumi.StringOutput)
 }
 
-// The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+// (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
 func (o GetV3TriggersTriggerHttpTriggerOutput) UrlIntranet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetV3TriggersTriggerHttpTrigger) string { return v.UrlIntranet }).(pulumi.StringOutput)
 }
 
+type GetV3TriggersTriggerHttpTriggerArrayOutput struct{ *pulumi.OutputState }
+
+func (GetV3TriggersTriggerHttpTriggerArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetV3TriggersTriggerHttpTrigger)(nil)).Elem()
+}
+
+func (o GetV3TriggersTriggerHttpTriggerArrayOutput) ToGetV3TriggersTriggerHttpTriggerArrayOutput() GetV3TriggersTriggerHttpTriggerArrayOutput {
+	return o
+}
+
+func (o GetV3TriggersTriggerHttpTriggerArrayOutput) ToGetV3TriggersTriggerHttpTriggerArrayOutputWithContext(ctx context.Context) GetV3TriggersTriggerHttpTriggerArrayOutput {
+	return o
+}
+
+func (o GetV3TriggersTriggerHttpTriggerArrayOutput) Index(i pulumi.IntInput) GetV3TriggersTriggerHttpTriggerOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetV3TriggersTriggerHttpTrigger {
+		return vs[0].([]GetV3TriggersTriggerHttpTrigger)[vs[1].(int)]
+	}).(GetV3TriggersTriggerHttpTriggerOutput)
+}
+
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
 }
 
@@ -14494,7 +15309,7 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -14549,7 +15364,7 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -14650,7 +15465,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigInput)(nil)).Elem(), V3FunctionCustomContainerConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigPtrInput)(nil)).Elem(), V3FunctionCustomContainerConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigAccelerationInfoInput)(nil)).Elem(), V3FunctionCustomContainerConfigAccelerationInfoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigAccelerationInfoPtrInput)(nil)).Elem(), V3FunctionCustomContainerConfigAccelerationInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigAccelerationInfoArrayInput)(nil)).Elem(), V3FunctionCustomContainerConfigAccelerationInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigHealthCheckConfigInput)(nil)).Elem(), V3FunctionCustomContainerConfigHealthCheckConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigHealthCheckConfigPtrInput)(nil)).Elem(), V3FunctionCustomContainerConfigHealthCheckConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionCustomContainerConfigRegistryConfigInput)(nil)).Elem(), V3FunctionCustomContainerConfigRegistryConfigArgs{})
@@ -14690,7 +15505,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionOssMountConfigMountPointInput)(nil)).Elem(), V3FunctionOssMountConfigMountPointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionOssMountConfigMountPointArrayInput)(nil)).Elem(), V3FunctionOssMountConfigMountPointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionTracingConfigInput)(nil)).Elem(), V3FunctionTracingConfigArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionTracingConfigPtrInput)(nil)).Elem(), V3FunctionTracingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionTracingConfigArrayInput)(nil)).Elem(), V3FunctionTracingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionVpcConfigInput)(nil)).Elem(), V3FunctionVpcConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3FunctionVpcConfigPtrInput)(nil)).Elem(), V3FunctionVpcConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3LayerVersionCodeInput)(nil)).Elem(), V3LayerVersionCodeArgs{})
@@ -14700,10 +15515,11 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*V3ProvisionConfigTargetTrackingPolicyInput)(nil)).Elem(), V3ProvisionConfigTargetTrackingPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3ProvisionConfigTargetTrackingPolicyArrayInput)(nil)).Elem(), V3ProvisionConfigTargetTrackingPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*V3TriggerHttpTriggerInput)(nil)).Elem(), V3TriggerHttpTriggerArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*V3TriggerHttpTriggerPtrInput)(nil)).Elem(), V3TriggerHttpTriggerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*V3TriggerHttpTriggerArrayInput)(nil)).Elem(), V3TriggerHttpTriggerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomDomainsDomainInput)(nil)).Elem(), GetCustomDomainsDomainArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomDomainsDomainArrayInput)(nil)).Elem(), GetCustomDomainsDomainArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomDomainsDomainCertConfigInput)(nil)).Elem(), GetCustomDomainsDomainCertConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomDomainsDomainCertConfigArrayInput)(nil)).Elem(), GetCustomDomainsDomainCertConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomDomainsDomainRouteConfigInput)(nil)).Elem(), GetCustomDomainsDomainRouteConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomDomainsDomainRouteConfigArrayInput)(nil)).Elem(), GetCustomDomainsDomainRouteConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetFunctionsFunctionInput)(nil)).Elem(), GetFunctionsFunctionArgs{})
@@ -14713,47 +15529,67 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceInput)(nil)).Elem(), GetServicesServiceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceArrayInput)(nil)).Elem(), GetServicesServiceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceLogConfigInput)(nil)).Elem(), GetServicesServiceLogConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceLogConfigArrayInput)(nil)).Elem(), GetServicesServiceLogConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceNasConfigInput)(nil)).Elem(), GetServicesServiceNasConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceNasConfigArrayInput)(nil)).Elem(), GetServicesServiceNasConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceNasConfigMountPointInput)(nil)).Elem(), GetServicesServiceNasConfigMountPointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceNasConfigMountPointArrayInput)(nil)).Elem(), GetServicesServiceNasConfigMountPointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceVpcConfigInput)(nil)).Elem(), GetServicesServiceVpcConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetServicesServiceVpcConfigArrayInput)(nil)).Elem(), GetServicesServiceVpcConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTriggersTriggerInput)(nil)).Elem(), GetTriggersTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetTriggersTriggerArrayInput)(nil)).Elem(), GetTriggersTriggerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInput)(nil)).Elem(), GetV3FunctionsFunctionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionArrayInput)(nil)).Elem(), GetV3FunctionsFunctionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigRegistryConfigInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomDnsInput)(nil)).Elem(), GetV3FunctionsFunctionCustomDnsArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomDnsDnsOptionInput)(nil)).Elem(), GetV3FunctionsFunctionCustomDnsDnsOptionArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomDnsDnsOptionArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomDnsDnsOptionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomDnInput)(nil)).Elem(), GetV3FunctionsFunctionCustomDnArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomDnArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomDnArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomDnDnsOptionInput)(nil)).Elem(), GetV3FunctionsFunctionCustomDnDnsOptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomDnDnsOptionArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomDnDnsOptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomRuntimeConfigInput)(nil)).Elem(), GetV3FunctionsFunctionCustomRuntimeConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomRuntimeConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomRuntimeConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigInput)(nil)).Elem(), GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionGpuConfigInput)(nil)).Elem(), GetV3FunctionsFunctionGpuConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionGpuConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionGpuConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInstanceLifecycleConfigInput)(nil)).Elem(), GetV3FunctionsFunctionInstanceLifecycleConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInstanceLifecycleConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionInstanceLifecycleConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInstanceLifecycleConfigInitializerInput)(nil)).Elem(), GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayInput)(nil)).Elem(), GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInstanceLifecycleConfigPreStopInput)(nil)).Elem(), GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayInput)(nil)).Elem(), GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInvocationRestrictionInput)(nil)).Elem(), GetV3FunctionsFunctionInvocationRestrictionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionInvocationRestrictionArrayInput)(nil)).Elem(), GetV3FunctionsFunctionInvocationRestrictionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionLayerInput)(nil)).Elem(), GetV3FunctionsFunctionLayerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionLayerArrayInput)(nil)).Elem(), GetV3FunctionsFunctionLayerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionLogConfigInput)(nil)).Elem(), GetV3FunctionsFunctionLogConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionLogConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionLogConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionNasConfigInput)(nil)).Elem(), GetV3FunctionsFunctionNasConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionNasConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionNasConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionNasConfigMountPointInput)(nil)).Elem(), GetV3FunctionsFunctionNasConfigMountPointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionNasConfigMountPointArrayInput)(nil)).Elem(), GetV3FunctionsFunctionNasConfigMountPointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionOssMountConfigInput)(nil)).Elem(), GetV3FunctionsFunctionOssMountConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionOssMountConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionOssMountConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionOssMountConfigMountPointInput)(nil)).Elem(), GetV3FunctionsFunctionOssMountConfigMountPointArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionOssMountConfigMountPointArrayInput)(nil)).Elem(), GetV3FunctionsFunctionOssMountConfigMountPointArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionTracingConfigInput)(nil)).Elem(), GetV3FunctionsFunctionTracingConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionTracingConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionTracingConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionVpcConfigInput)(nil)).Elem(), GetV3FunctionsFunctionVpcConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3FunctionsFunctionVpcConfigArrayInput)(nil)).Elem(), GetV3FunctionsFunctionVpcConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3TriggersTriggerInput)(nil)).Elem(), GetV3TriggersTriggerArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3TriggersTriggerArrayInput)(nil)).Elem(), GetV3TriggersTriggerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetV3TriggersTriggerHttpTriggerInput)(nil)).Elem(), GetV3TriggersTriggerHttpTriggerArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetV3TriggersTriggerHttpTriggerArrayInput)(nil)).Elem(), GetV3TriggersTriggerHttpTriggerArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneInput)(nil)).Elem(), GetZonesZoneArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneArrayInput)(nil)).Elem(), GetZonesZoneArray{})
 	pulumi.RegisterOutputType(AliasRoutingConfigOutput{})
@@ -14831,7 +15667,7 @@ func init() {
 	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigOutput{})
 	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigPtrOutput{})
 	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigAccelerationInfoOutput{})
-	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigAccelerationInfoPtrOutput{})
+	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigAccelerationInfoArrayOutput{})
 	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigHealthCheckConfigOutput{})
 	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigHealthCheckConfigPtrOutput{})
 	pulumi.RegisterOutputType(V3FunctionCustomContainerConfigRegistryConfigOutput{})
@@ -14871,7 +15707,7 @@ func init() {
 	pulumi.RegisterOutputType(V3FunctionOssMountConfigMountPointOutput{})
 	pulumi.RegisterOutputType(V3FunctionOssMountConfigMountPointArrayOutput{})
 	pulumi.RegisterOutputType(V3FunctionTracingConfigOutput{})
-	pulumi.RegisterOutputType(V3FunctionTracingConfigPtrOutput{})
+	pulumi.RegisterOutputType(V3FunctionTracingConfigArrayOutput{})
 	pulumi.RegisterOutputType(V3FunctionVpcConfigOutput{})
 	pulumi.RegisterOutputType(V3FunctionVpcConfigPtrOutput{})
 	pulumi.RegisterOutputType(V3LayerVersionCodeOutput{})
@@ -14881,10 +15717,11 @@ func init() {
 	pulumi.RegisterOutputType(V3ProvisionConfigTargetTrackingPolicyOutput{})
 	pulumi.RegisterOutputType(V3ProvisionConfigTargetTrackingPolicyArrayOutput{})
 	pulumi.RegisterOutputType(V3TriggerHttpTriggerOutput{})
-	pulumi.RegisterOutputType(V3TriggerHttpTriggerPtrOutput{})
+	pulumi.RegisterOutputType(V3TriggerHttpTriggerArrayOutput{})
 	pulumi.RegisterOutputType(GetCustomDomainsDomainOutput{})
 	pulumi.RegisterOutputType(GetCustomDomainsDomainArrayOutput{})
 	pulumi.RegisterOutputType(GetCustomDomainsDomainCertConfigOutput{})
+	pulumi.RegisterOutputType(GetCustomDomainsDomainCertConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetCustomDomainsDomainRouteConfigOutput{})
 	pulumi.RegisterOutputType(GetCustomDomainsDomainRouteConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetFunctionsFunctionOutput{})
@@ -14894,47 +15731,67 @@ func init() {
 	pulumi.RegisterOutputType(GetServicesServiceOutput{})
 	pulumi.RegisterOutputType(GetServicesServiceArrayOutput{})
 	pulumi.RegisterOutputType(GetServicesServiceLogConfigOutput{})
+	pulumi.RegisterOutputType(GetServicesServiceLogConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetServicesServiceNasConfigOutput{})
+	pulumi.RegisterOutputType(GetServicesServiceNasConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetServicesServiceNasConfigMountPointOutput{})
 	pulumi.RegisterOutputType(GetServicesServiceNasConfigMountPointArrayOutput{})
 	pulumi.RegisterOutputType(GetServicesServiceVpcConfigOutput{})
+	pulumi.RegisterOutputType(GetServicesServiceVpcConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetTriggersTriggerOutput{})
 	pulumi.RegisterOutputType(GetTriggersTriggerArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigCertConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomContainerConfigRegistryConfigNetworkConfigArrayOutput{})
-	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomDnsOutput{})
-	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomDnsDnsOptionOutput{})
-	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomDnsDnsOptionArrayOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomDnOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomDnArrayOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomDnDnsOptionOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomDnDnsOptionArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomRuntimeConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomRuntimeConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionGpuConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionGpuConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionInstanceLifecycleConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionInstanceLifecycleConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionInstanceLifecycleConfigInitializerOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionInstanceLifecycleConfigInitializerArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionInstanceLifecycleConfigPreStopOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionInstanceLifecycleConfigPreStopArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionInvocationRestrictionOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionInvocationRestrictionArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionLayerOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionLayerArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionLogConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionLogConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionNasConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionNasConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionNasConfigMountPointOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionNasConfigMountPointArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionOssMountConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionOssMountConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionOssMountConfigMountPointOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionOssMountConfigMountPointArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionTracingConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionTracingConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3FunctionsFunctionVpcConfigOutput{})
+	pulumi.RegisterOutputType(GetV3FunctionsFunctionVpcConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetV3TriggersTriggerOutput{})
 	pulumi.RegisterOutputType(GetV3TriggersTriggerArrayOutput{})
 	pulumi.RegisterOutputType(GetV3TriggersTriggerHttpTriggerOutput{})
+	pulumi.RegisterOutputType(GetV3TriggersTriggerHttpTriggerArrayOutput{})
 	pulumi.RegisterOutputType(GetZonesZoneOutput{})
 	pulumi.RegisterOutputType(GetZonesZoneArrayOutput{})
 }

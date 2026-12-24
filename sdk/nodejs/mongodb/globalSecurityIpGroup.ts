@@ -89,7 +89,7 @@ export class GlobalSecurityIpGroup extends pulumi.CustomResource {
      */
     declare public readonly globalSecurityIpList: pulumi.Output<string>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
 
@@ -141,7 +141,7 @@ export interface GlobalSecurityIpGroupState {
      */
     globalSecurityIpList?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
 }

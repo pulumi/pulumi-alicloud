@@ -13,170 +13,170 @@ import java.util.Objects;
 @CustomType
 public final class GetClusterInstancesInstance {
     /**
-     * @return The emr cluster node group whether auto renew when payment type is &#39;Subscription&#39;.
+     * @return (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
      * 
      */
     private Boolean autoRenew;
     /**
-     * @return The emr cluster node group auto renew duration when payment type is &#39;Subscription&#39;.
+     * @return (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
      * 
      */
     private Integer autoRenewDuration;
     /**
-     * @return The emr cluster node group auto renew duration unit when payment type is &#39;Subscription&#39;.
+     * @return (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
      * 
      */
     private String autoRenewDurationUnit;
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The expire time of the resource.
+     * @return (String) The expire time of the resource.
      * 
      */
     private String expireTime;
     /**
-     * @return The emr cluster ecs instance ID.
+     * @return (String) The emr cluster ecs instance ID.
      * 
      */
     private String instanceId;
     /**
-     * @return The emr cluster ecs instance name.
+     * @return (String) The emr cluster ecs instance name.
      * 
      */
     private String instanceName;
     /**
-     * @return The emr cluster ecs instance state.
+     * @return (String) The emr cluster ecs instance state.
      * 
      */
     private String instanceState;
     /**
-     * @return The emr cluster ecs instance type.
+     * @return (String) The emr cluster ecs instance type.
      * 
      */
     private String instanceType;
     /**
-     * @return The emr cluster node group ID.
+     * @return (String) The emr cluster node group ID.
      * 
      */
     private String nodeGroupId;
     /**
-     * @return The emr cluster node group type.
+     * @return (String) The emr cluster node group type.
      * 
      */
     private String nodeGroupType;
     /**
-     * @return The emr cluster ecs instance private ip.
+     * @return (String) The emr cluster ecs instance private ip.
      * 
      */
     private String privateIp;
     /**
-     * @return The emr cluster ecs instance public ip.
+     * @return (String) The emr cluster ecs instance public ip.
      * 
      */
     private String publicIp;
     /**
-     * @return The emr cluster node group zone ID.
+     * @return (String) The emr cluster node group zone ID.
      * 
      */
     private String zoneId;
 
     private GetClusterInstancesInstance() {}
     /**
-     * @return The emr cluster node group whether auto renew when payment type is &#39;Subscription&#39;.
+     * @return (Bool) The emr cluster node group whether auto renew when payment type is `Subscription`.
      * 
      */
     public Boolean autoRenew() {
         return this.autoRenew;
     }
     /**
-     * @return The emr cluster node group auto renew duration when payment type is &#39;Subscription&#39;.
+     * @return (Int) The emr cluster node group auto renew duration when payment type is `Subscription`.
      * 
      */
     public Integer autoRenewDuration() {
         return this.autoRenewDuration;
     }
     /**
-     * @return The emr cluster node group auto renew duration unit when payment type is &#39;Subscription&#39;.
+     * @return (String) The emr cluster node group auto renew duration unit when payment type is `Subscription`.
      * 
      */
     public String autoRenewDurationUnit() {
         return this.autoRenewDurationUnit;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The expire time of the resource.
+     * @return (String) The expire time of the resource.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The emr cluster ecs instance ID.
+     * @return (String) The emr cluster ecs instance ID.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The emr cluster ecs instance name.
+     * @return (String) The emr cluster ecs instance name.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The emr cluster ecs instance state.
+     * @return (String) The emr cluster ecs instance state.
      * 
      */
     public String instanceState() {
         return this.instanceState;
     }
     /**
-     * @return The emr cluster ecs instance type.
+     * @return (String) The emr cluster ecs instance type.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The emr cluster node group ID.
+     * @return (String) The emr cluster node group ID.
      * 
      */
     public String nodeGroupId() {
         return this.nodeGroupId;
     }
     /**
-     * @return The emr cluster node group type.
+     * @return (String) The emr cluster node group type.
      * 
      */
     public String nodeGroupType() {
         return this.nodeGroupType;
     }
     /**
-     * @return The emr cluster ecs instance private ip.
+     * @return (String) The emr cluster ecs instance private ip.
      * 
      */
     public String privateIp() {
         return this.privateIp;
     }
     /**
-     * @return The emr cluster ecs instance public ip.
+     * @return (String) The emr cluster ecs instance public ip.
      * 
      */
     public String publicIp() {
         return this.publicIp;
     }
     /**
-     * @return The emr cluster node group zone ID.
+     * @return (String) The emr cluster node group zone ID.
      * 
      */
     public String zoneId() {

@@ -111,7 +111,7 @@ import (
 // $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_table_id>:<snat_entry_id>
 // ```
 //
-// **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
+// > **NOTE:** Before provider version 1.37.0, NAT Gateway Snat Entry can be imported using the id, e.g.
 //
 // ```sh
 // $ pulumi import alicloud:vpc/snatEntry:SnatEntry example <snat_entry_id>
@@ -121,19 +121,21 @@ type SnatEntry struct {
 
 	// Specifies whether to enable EIP affinity. Default value: `0`. Valid values:
 	EipAffinity pulumi.IntPtrOutput `pulumi:"eipAffinity"`
-	// The id of the snat entry on the server.
+	// (String) The id of the snat entry on the server.
 	SnatEntryId pulumi.StringOutput `pulumi:"snatEntryId"`
 	// The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	SnatEntryName pulumi.StringPtrOutput `pulumi:"snatEntryName"`
-	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+	//
+	// > **NOTE:** From version 1.241.0, `snatIp` can be modified.
 	SnatIp pulumi.StringOutput `pulumi:"snatIp"`
 	// The ID of the SNAT table.
 	SnatTableId pulumi.StringOutput `pulumi:"snatTableId"`
-	// The source CIDR block specified in the SNAT entry.
+	// The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
 	SourceCidr pulumi.StringOutput `pulumi:"sourceCidr"`
-	// The ID of the vSwitch.
+	// The ID of the vSwitch. It conflicts with `sourceCidr`.
 	SourceVswitchId pulumi.StringOutput `pulumi:"sourceVswitchId"`
-	// (Available since v1.119.1) The ID of the SNAT entry.
+	// (String, Available since v1.119.1) The ID of the SNAT entry.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -175,38 +177,42 @@ func GetSnatEntry(ctx *pulumi.Context,
 type snatEntryState struct {
 	// Specifies whether to enable EIP affinity. Default value: `0`. Valid values:
 	EipAffinity *int `pulumi:"eipAffinity"`
-	// The id of the snat entry on the server.
+	// (String) The id of the snat entry on the server.
 	SnatEntryId *string `pulumi:"snatEntryId"`
 	// The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	SnatEntryName *string `pulumi:"snatEntryName"`
-	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+	//
+	// > **NOTE:** From version 1.241.0, `snatIp` can be modified.
 	SnatIp *string `pulumi:"snatIp"`
 	// The ID of the SNAT table.
 	SnatTableId *string `pulumi:"snatTableId"`
-	// The source CIDR block specified in the SNAT entry.
+	// The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
 	SourceCidr *string `pulumi:"sourceCidr"`
-	// The ID of the vSwitch.
+	// The ID of the vSwitch. It conflicts with `sourceCidr`.
 	SourceVswitchId *string `pulumi:"sourceVswitchId"`
-	// (Available since v1.119.1) The ID of the SNAT entry.
+	// (String, Available since v1.119.1) The ID of the SNAT entry.
 	Status *string `pulumi:"status"`
 }
 
 type SnatEntryState struct {
 	// Specifies whether to enable EIP affinity. Default value: `0`. Valid values:
 	EipAffinity pulumi.IntPtrInput
-	// The id of the snat entry on the server.
+	// (String) The id of the snat entry on the server.
 	SnatEntryId pulumi.StringPtrInput
 	// The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	SnatEntryName pulumi.StringPtrInput
-	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+	//
+	// > **NOTE:** From version 1.241.0, `snatIp` can be modified.
 	SnatIp pulumi.StringPtrInput
 	// The ID of the SNAT table.
 	SnatTableId pulumi.StringPtrInput
-	// The source CIDR block specified in the SNAT entry.
+	// The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
 	SourceCidr pulumi.StringPtrInput
-	// The ID of the vSwitch.
+	// The ID of the vSwitch. It conflicts with `sourceCidr`.
 	SourceVswitchId pulumi.StringPtrInput
-	// (Available since v1.119.1) The ID of the SNAT entry.
+	// (String, Available since v1.119.1) The ID of the SNAT entry.
 	Status pulumi.StringPtrInput
 }
 
@@ -225,13 +231,15 @@ type snatEntryArgs struct {
 	EipAffinity *int `pulumi:"eipAffinity"`
 	// The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	SnatEntryName *string `pulumi:"snatEntryName"`
-	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+	//
+	// > **NOTE:** From version 1.241.0, `snatIp` can be modified.
 	SnatIp string `pulumi:"snatIp"`
 	// The ID of the SNAT table.
 	SnatTableId string `pulumi:"snatTableId"`
-	// The source CIDR block specified in the SNAT entry.
+	// The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
 	SourceCidr *string `pulumi:"sourceCidr"`
-	// The ID of the vSwitch.
+	// The ID of the vSwitch. It conflicts with `sourceCidr`.
 	SourceVswitchId *string `pulumi:"sourceVswitchId"`
 }
 
@@ -241,13 +249,15 @@ type SnatEntryArgs struct {
 	EipAffinity pulumi.IntPtrInput
 	// The name of the SNAT entry. The name must be `2` to `128` characters in length. It must start with a letter but cannot start with `http://` or `https://`.
 	SnatEntryName pulumi.StringPtrInput
-	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+	// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+	//
+	// > **NOTE:** From version 1.241.0, `snatIp` can be modified.
 	SnatIp pulumi.StringInput
 	// The ID of the SNAT table.
 	SnatTableId pulumi.StringInput
-	// The source CIDR block specified in the SNAT entry.
+	// The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
 	SourceCidr pulumi.StringPtrInput
-	// The ID of the vSwitch.
+	// The ID of the vSwitch. It conflicts with `sourceCidr`.
 	SourceVswitchId pulumi.StringPtrInput
 }
 
@@ -343,7 +353,7 @@ func (o SnatEntryOutput) EipAffinity() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.IntPtrOutput { return v.EipAffinity }).(pulumi.IntPtrOutput)
 }
 
-// The id of the snat entry on the server.
+// (String) The id of the snat entry on the server.
 func (o SnatEntryOutput) SnatEntryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.StringOutput { return v.SnatEntryId }).(pulumi.StringOutput)
 }
@@ -353,7 +363,9 @@ func (o SnatEntryOutput) SnatEntryName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.StringPtrOutput { return v.SnatEntryName }).(pulumi.StringPtrOutput)
 }
 
-// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,). **NOTE:** From version 1.241.0, `snatIp` can be modified.
+// The IP of a SNAT entry. Separate multiple EIP or NAT IP addresses with commas (,).
+//
+// > **NOTE:** From version 1.241.0, `snatIp` can be modified.
 func (o SnatEntryOutput) SnatIp() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.StringOutput { return v.SnatIp }).(pulumi.StringOutput)
 }
@@ -363,17 +375,17 @@ func (o SnatEntryOutput) SnatTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.StringOutput { return v.SnatTableId }).(pulumi.StringOutput)
 }
 
-// The source CIDR block specified in the SNAT entry.
+// The source CIDR block specified in the SNAT entry. It conflicts with `sourceVswitchId`.
 func (o SnatEntryOutput) SourceCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.StringOutput { return v.SourceCidr }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// The ID of the vSwitch. It conflicts with `sourceCidr`.
 func (o SnatEntryOutput) SourceVswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.StringOutput { return v.SourceVswitchId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.119.1) The ID of the SNAT entry.
+// (String, Available since v1.119.1) The ID of the SNAT entry.
 func (o SnatEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SnatEntry) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

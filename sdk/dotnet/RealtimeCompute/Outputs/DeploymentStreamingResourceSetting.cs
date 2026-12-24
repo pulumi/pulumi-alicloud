@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// </summary>
         public readonly Outputs.DeploymentStreamingResourceSettingExpertResourceSetting? ExpertResourceSetting;
         /// <summary>
-        /// Resource mode used in streaming mode, valid values: BASIC or EXPERT
+        /// Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
         /// </summary>
         public readonly string? ResourceSettingMode;
 

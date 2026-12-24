@@ -12,98 +12,98 @@ import java.util.Objects;
 @CustomType
 public final class GetDbClustersClusterParam {
     /**
-     * @return The comments on the parameter.
+     * @return (String) The comments on the parameter.
      * 
      */
     private String comment;
     /**
-     * @return The default value of the parameter.
+     * @return (String) The default value of the parameter.
      * 
      */
     private String defaultValue;
     /**
-     * @return Indicates whether the parameter immediately takes effect without requiring a restart.
+     * @return (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
      * 
      */
     private Integer isDynamic;
     /**
-     * @return Indicates whether the parameter is modifiable.
+     * @return (Int) Indicates whether the parameter is modifiable.
      * 
      */
     private Integer isUserModifiable;
     /**
-     * @return Changed parameter name.
+     * @return (String) Changed parameter name.
      * 
      */
     private String name;
     /**
-     * @return The value range of the parameter.
+     * @return (String) The value range of the parameter.
      * 
      */
     private String optional;
     /**
-     * @return The category of the parameter.
+     * @return (String) The category of the parameter.
      * 
      */
     private String paramCategory;
     /**
-     * @return The new value of Parameter.
+     * @return (String) The new value of Parameter.
      * 
      */
     private String value;
 
     private GetDbClustersClusterParam() {}
     /**
-     * @return The comments on the parameter.
+     * @return (String) The comments on the parameter.
      * 
      */
     public String comment() {
         return this.comment;
     }
     /**
-     * @return The default value of the parameter.
+     * @return (String) The default value of the parameter.
      * 
      */
     public String defaultValue() {
         return this.defaultValue;
     }
     /**
-     * @return Indicates whether the parameter immediately takes effect without requiring a restart.
+     * @return (Int) Indicates whether the parameter immediately takes effect without requiring a restart.
      * 
      */
     public Integer isDynamic() {
         return this.isDynamic;
     }
     /**
-     * @return Indicates whether the parameter is modifiable.
+     * @return (Int) Indicates whether the parameter is modifiable.
      * 
      */
     public Integer isUserModifiable() {
         return this.isUserModifiable;
     }
     /**
-     * @return Changed parameter name.
+     * @return (String) Changed parameter name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The value range of the parameter.
+     * @return (String) The value range of the parameter.
      * 
      */
     public String optional() {
         return this.optional;
     }
     /**
-     * @return The category of the parameter.
+     * @return (String) The category of the parameter.
      * 
      */
     public String paramCategory() {
         return this.paramCategory;
     }
     /**
-     * @return The new value of Parameter.
+     * @return (String) The new value of Parameter.
      * 
      */
     public String value() {

@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.Cdn
     /// $ pulumi import alicloud:cdn/domainConfig:DomainConfig example &lt;domain_name&gt;:&lt;function_name&gt;:&lt;config_id&gt;
     /// ```
     /// 
-    /// **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
+    /// &gt; **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
     /// 
     /// ```sh
     /// $ pulumi import alicloud:cdn/domainConfig:DomainConfig example &lt;domain_name&gt;:&lt;function_name&gt;
@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.Cdn
     public partial class DomainConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.132.0) The ID of the domain config function.
+        /// (String, Available since v1.132.0) The ID of the domain config function.
         /// </summary>
         [Output("configId")]
         public Output<string> ConfigId { get; private set; } = null!;
@@ -121,7 +121,7 @@ namespace Pulumi.AliCloud.Cdn
         public Output<string> ParentId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.132.0) The Status of the function.
+        /// (String, Available since v1.132.0) The Status of the function.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.Cdn
     public sealed class DomainConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.132.0) The ID of the domain config function.
+        /// (String, Available since v1.132.0) The ID of the domain config function.
         /// </summary>
         [Input("configId")]
         public Input<string>? ConfigId { get; set; }
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Cdn
         public Input<string>? ParentId { get; set; }
 
         /// <summary>
-        /// (Available since v1.132.0) The Status of the function.
+        /// (String, Available since v1.132.0) The Status of the function.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

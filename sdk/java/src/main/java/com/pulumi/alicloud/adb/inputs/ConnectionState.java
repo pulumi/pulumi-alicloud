@@ -31,14 +31,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Connection cluster string.
+     * (String) Connection cluster string.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return Connection cluster string.
+     * @return (String) Connection cluster string.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -61,14 +61,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ip address of connection string.
+     * (String) The ip address of connection string.
      * 
      */
     @Import(name="ipAddress")
     private @Nullable Output<String> ipAddress;
 
     /**
-     * @return The ip address of connection string.
+     * @return (String) The ip address of connection string.
      * 
      */
     public Optional<Output<String>> ipAddress() {
@@ -76,14 +76,14 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Connection cluster port.
+     * (String) Connection cluster port.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Connection cluster port.
+     * @return (String) Connection cluster port.
      * 
      */
     public Optional<Output<String>> port() {
@@ -140,7 +140,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString Connection cluster string.
+         * @param connectionString (String) Connection cluster string.
          * 
          * @return builder
          * 
@@ -151,7 +151,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param connectionString Connection cluster string.
+         * @param connectionString (String) Connection cluster string.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddress The ip address of connection string.
+         * @param ipAddress (String) The ip address of connection string.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipAddress The ip address of connection string.
+         * @param ipAddress (String) The ip address of connection string.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Connection cluster port.
+         * @param port (String) Connection cluster port.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ConnectionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param port Connection cluster port.
+         * @param port (String) Connection cluster port.
          * 
          * @return builder
          * 

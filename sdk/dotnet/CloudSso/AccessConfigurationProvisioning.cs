@@ -16,83 +16,7 @@ namespace Pulumi.AliCloud.CloudSso
     /// 
     /// &gt; **NOTE:** Available since v1.148.0.
     /// 
-    /// ## Example Usage
-    /// 
-    /// Basic Usage
-    /// 
-    /// ```csharp
-    /// using System.Collections.Generic;
-    /// using System.Linq;
-    /// using Pulumi;
-    /// using AliCloud = Pulumi.AliCloud;
-    /// using Random = Pulumi.Random;
-    /// using Std = Pulumi.Std;
-    /// 
-    /// return await Deployment.RunAsync(() =&gt; 
-    /// {
-    ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "tf-example";
-    ///     var @default = AliCloud.CloudSso.GetDirectories.Invoke();
-    /// 
-    ///     var defaultGetResourceDirectories = AliCloud.ResourceManager.GetResourceDirectories.Invoke();
-    /// 
-    ///     var defaultDirectory = new List&lt;AliCloud.CloudSso.Directory&gt;();
-    ///     for (var rangeIndex = 0; rangeIndex &lt; @default.Apply(@default =&gt; @default.Apply(getDirectoriesResult =&gt; getDirectoriesResult.Ids).Length).Apply(length =&gt; length &gt; 0 ? 0 : 1); rangeIndex++)
-    ///     {
-    ///         var range = new { Value = rangeIndex };
-    ///         defaultDirectory.Add(new AliCloud.CloudSso.Directory($"default-{range.Value}", new()
-    ///         {
-    ///             DirectoryName = name,
-    ///         }));
-    ///     }
-    ///     var directoryId = Output.Tuple(@default.Apply(@default =&gt; @default.Apply(getDirectoriesResult =&gt; getDirectoriesResult.Ids).Length), @default, Std.Concat.Invoke(new()
-    ///     {
-    ///         Input = new[]
-    ///         {
-    ///             defaultDirectory.Select(__item =&gt; __item.Id).ToList(),
-    ///             new[]
-    ///             {
-    ///                 "",
-    ///             },
-    ///         },
-    ///     })).Apply(values =&gt;
-    ///     {
-    ///         var length = values.Item1;
-    ///         var @default = values.Item2;
-    ///         var invoke = values.Item3;
-    ///         return length &gt; 0 ? @default.Apply(getDirectoriesResult =&gt; getDirectoriesResult.Ids[0]) : invoke.Result[0];
-    ///     });
-    /// 
-    ///     var defaultInteger = new Random.Integer("default", new()
-    ///     {
-    ///         Min = 10000,
-    ///         Max = 99999,
-    ///     });
-    /// 
-    ///     var defaultUser = new AliCloud.CloudSso.User("default", new()
-    ///     {
-    ///         DirectoryId = directoryId.ToString(System.Globalization.CultureInfo.InvariantCulture),
-    ///         UserName = $"{name}-{defaultInteger.Result}",
-    ///     });
-    /// 
-    ///     var defaultAccessConfiguration = new AliCloud.CloudSso.AccessConfiguration("default", new()
-    ///     {
-    ///         AccessConfigurationName = $"{name}-{defaultInteger.Result}",
-    ///         DirectoryId = directoryId.ToString(System.Globalization.CultureInfo.InvariantCulture),
-    ///     });
-    /// 
-    ///     var defaultAccessConfigurationProvisioning = new AliCloud.CloudSso.AccessConfigurationProvisioning("default", new()
-    ///     {
-    ///         DirectoryId = directoryId.ToString(System.Globalization.CultureInfo.InvariantCulture),
-    ///         AccessConfigurationId = defaultAccessConfiguration.AccessConfigurationId,
-    ///         TargetType = "RD-Account",
-    ///         TargetId = defaultGetResourceDirectories.Apply(getResourceDirectoriesResult =&gt; getResourceDirectoriesResult.Directories[0]?.MasterAccountId),
-    ///     });
-    /// 
-    /// });
-    /// ```
-    /// 
-    /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// &gt; **NOTE:** A CloudSSO management account can have only one directory. If your account already has a directory, set the `DirectoryId` variable to that directory ID so the example reuses it instead of creating a new directory.
     /// 
     /// ## Import
     /// 
@@ -118,7 +42,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Output<string> DirectoryId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        /// The status of the resource. Valid values: `Provisioned`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -194,7 +118,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string> DirectoryId { get; set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        /// The status of the resource. Valid values: `Provisioned`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -232,7 +156,7 @@ namespace Pulumi.AliCloud.CloudSso
         public Input<string>? DirectoryId { get; set; }
 
         /// <summary>
-        /// The status of the resource. Valid values: `Provisioned`, `ReprovisionRequired` and `DeprovisionFailed`.
+        /// The status of the resource. Valid values: `Provisioned`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

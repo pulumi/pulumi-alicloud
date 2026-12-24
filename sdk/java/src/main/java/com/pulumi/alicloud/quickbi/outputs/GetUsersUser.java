@@ -12,122 +12,122 @@ import java.util.Objects;
 @CustomType
 public final class GetUsersUser {
     /**
-     * @return Alibaba Cloud account ID.
+     * @return (String) Alibaba Cloud account ID.
      * 
      */
     private String accountId;
     /**
-     * @return An Alibaba Cloud account, Alibaba Cloud name.
+     * @return (String) An Alibaba Cloud account, Alibaba Cloud name.
      * 
      */
     private String accountName;
     /**
-     * @return Whether it is the administrator. Valid values: `true` and `false`.
+     * @return (Bool) Whether it is the administrator. Valid values: `true` and `false`.
      * 
      */
     private Boolean adminUser;
     /**
-     * @return Whether this is a permissions administrator. Valid values: `true` and `false`.
+     * @return (Bool) Whether this is a permissions administrator. Valid values: `true` and `false`.
      * 
      */
     private Boolean authAdminUser;
     /**
-     * @return The email of the user.
+     * @return (String) The email of the user.
      * 
      */
     private String email;
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     private String id;
     /**
-     * @return The nickname of the user.
+     * @return (String) The nickname of the user.
      * 
      */
     private String nickName;
     /**
-     * @return The phone number of the user.
+     * @return (String) The phone number of the user.
      * 
      */
     private String phone;
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     private String userId;
     /**
-     * @return The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+     * @return (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
      * 
      */
     private String userType;
 
     private GetUsersUser() {}
     /**
-     * @return Alibaba Cloud account ID.
+     * @return (String) Alibaba Cloud account ID.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return An Alibaba Cloud account, Alibaba Cloud name.
+     * @return (String) An Alibaba Cloud account, Alibaba Cloud name.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return Whether it is the administrator. Valid values: `true` and `false`.
+     * @return (Bool) Whether it is the administrator. Valid values: `true` and `false`.
      * 
      */
     public Boolean adminUser() {
         return this.adminUser;
     }
     /**
-     * @return Whether this is a permissions administrator. Valid values: `true` and `false`.
+     * @return (Bool) Whether this is a permissions administrator. Valid values: `true` and `false`.
      * 
      */
     public Boolean authAdminUser() {
         return this.authAdminUser;
     }
     /**
-     * @return The email of the user.
+     * @return (String) The email of the user.
      * 
      */
     public String email() {
         return this.email;
     }
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The nickname of the user.
+     * @return (String) The nickname of the user.
      * 
      */
     public String nickName() {
         return this.nickName;
     }
     /**
-     * @return The phone number of the user.
+     * @return (String) The phone number of the user.
      * 
      */
     public String phone() {
         return this.phone;
     }
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     public String userId() {
         return this.userId;
     }
     /**
-     * @return The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+     * @return (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
      * 
      */
     public String userType() {

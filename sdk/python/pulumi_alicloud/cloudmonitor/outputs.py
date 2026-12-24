@@ -33,10 +33,10 @@ __all__ = [
     'GetServiceMetricAlarmRulesRuleResult',
     'GetServiceMetricAlarmRulesRuleCompositeExpressionResult',
     'GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult',
-    'GetServiceMetricAlarmRulesRuleEscalationsResult',
-    'GetServiceMetricAlarmRulesRuleEscalationsCriticalResult',
-    'GetServiceMetricAlarmRulesRuleEscalationsInfoResult',
-    'GetServiceMetricAlarmRulesRuleEscalationsWarnResult',
+    'GetServiceMetricAlarmRulesRuleEscalationResult',
+    'GetServiceMetricAlarmRulesRuleEscalationCriticalResult',
+    'GetServiceMetricAlarmRulesRuleEscalationInfoResult',
+    'GetServiceMetricAlarmRulesRuleEscalationWarnResult',
     'GetServiceMetricAlarmRulesRuleLabelResult',
     'GetServiceMetricAlarmRulesRulePrometheusResult',
     'GetServiceMetricAlarmRulesRulePrometheusAnnotationResult',
@@ -551,7 +551,7 @@ class ServiceMetricAlarmRuleEscalationsCritical(dict):
                  threshold: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str pre_condition: Precondition for triggering a Warn-level alert.
+        :param _builtins.str pre_condition: (String) Precondition for triggering a Warn-level alert.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -573,7 +573,7 @@ class ServiceMetricAlarmRuleEscalationsCritical(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> Optional[_builtins.str]:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -621,7 +621,7 @@ class ServiceMetricAlarmRuleEscalationsInfo(dict):
                  threshold: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str pre_condition: Precondition for triggering a Warn-level alert.
+        :param _builtins.str pre_condition: (String) Precondition for triggering a Warn-level alert.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -643,7 +643,7 @@ class ServiceMetricAlarmRuleEscalationsInfo(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> Optional[_builtins.str]:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -691,7 +691,7 @@ class ServiceMetricAlarmRuleEscalationsWarn(dict):
                  threshold: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str pre_condition: Precondition for triggering a Warn-level alert.
+        :param _builtins.str pre_condition: (String) Precondition for triggering a Warn-level alert.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -713,7 +713,7 @@ class ServiceMetricAlarmRuleEscalationsWarn(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> Optional[_builtins.str]:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -905,7 +905,7 @@ class ServiceMetricAlarmRuleTarget(dict):
                  target_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str arn: The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-               - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+               - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
                - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
                - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
                - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -927,7 +927,7 @@ class ServiceMetricAlarmRuleTarget(dict):
     def arn(self) -> Optional[_builtins.str]:
         """
         The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-        - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+        - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
         - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
         - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
         - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -968,7 +968,7 @@ class GetServiceHybridDoubleWritesHybridDoubleWriteResult(dict):
                  source_user_id: _builtins.str,
                  user_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
+        :param _builtins.str id: (String) The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
         :param _builtins.str namespace: Target Namespace.
         :param _builtins.str source_namespace: Source Namespace.
         :param _builtins.str source_user_id: Source UserId.
@@ -984,7 +984,7 @@ class GetServiceHybridDoubleWritesHybridDoubleWriteResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
+        (String) The ID of the Hybrid Double Write. It formats as `<source_namespace>:<source_user_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1024,12 +1024,12 @@ class GetServiceHybridDoubleWritesHybridDoubleWriteResult(dict):
 @pulumi.output_type
 class GetServiceMetricAlarmRulesRuleResult(dict):
     def __init__(__self__, *,
-                 composite_expression: 'outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult',
+                 composite_expressions: Sequence['outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult'],
                  contact_groups: _builtins.str,
                  dimensions: _builtins.str,
                  effective_interval: _builtins.str,
                  email_subject: _builtins.str,
-                 escalations: 'outputs.GetServiceMetricAlarmRulesRuleEscalationsResult',
+                 escalations: Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationResult'],
                  id: _builtins.str,
                  labels: Sequence['outputs.GetServiceMetricAlarmRulesRuleLabelResult'],
                  metric_alarm_rule_id: _builtins.str,
@@ -1038,7 +1038,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
                  no_data_policy: _builtins.str,
                  no_effective_interval: _builtins.str,
                  period: _builtins.str,
-                 prometheus: 'outputs.GetServiceMetricAlarmRulesRulePrometheusResult',
+                 prometheuses: Sequence['outputs.GetServiceMetricAlarmRulesRulePrometheusResult'],
                  resources: _builtins.str,
                  rule_name: _builtins.str,
                  send_ok: _builtins.bool,
@@ -1047,14 +1047,14 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
                  status: _builtins.bool,
                  webhook: _builtins.str):
         """
-        :param 'GetServiceMetricAlarmRulesRuleCompositeExpressionArgs' composite_expression: Alert condition for multiple metrics.
-        :param _builtins.str contact_groups: Alarm contact groups.
+        :param Sequence['GetServiceMetricAlarmRulesRuleCompositeExpressionArgs'] composite_expressions: Alert condition for multiple metrics.
+        :param _builtins.str contact_groups: (String) Alarm contact groups.
         :param _builtins.str dimensions: The monitoring dimensions for the specified resource.
                Format: a set of key:value pairs, for example: `{"userId":"120886317861****"}` and `{"instanceId":"i-2ze2d6j5uhg20x47****"}`.
-        :param _builtins.str effective_interval: The time range during which the alert rule is effective.
-        :param _builtins.str email_subject: Subject of alert emails.
-        :param 'GetServiceMetricAlarmRulesRuleEscalationsArgs' escalations: The trigger conditions for alert levels.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str effective_interval: (String) The time range during which the alert rule is effective.
+        :param _builtins.str email_subject: (String) Subject of alert emails.
+        :param Sequence['GetServiceMetricAlarmRulesRuleEscalationArgs'] escalations: The trigger conditions for alert levels.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param Sequence['GetServiceMetricAlarmRulesRuleLabelArgs'] labels: When a metric meets the alert condition and an alert is triggered, the labels are written to the metric and displayed in the alert notification.
         :param _builtins.str metric_alarm_rule_id: The ID of the alarm rule.
                
@@ -1067,25 +1067,25 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
         :param _builtins.str namespace: The namespace of the cloud service metric data. For information about how to query the namespace of a cloud service, see [Cloud Service Metrics](https://help.aliyun.com/document_detail/163515.html).
                
                > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter must be set to `acs_prometheus`.
-        :param _builtins.str no_data_policy: The policy to apply when no monitoring data is available.
-        :param _builtins.str no_effective_interval: The time range during which the alarm rule is inactive.
-        :param _builtins.str period: The statistical period of the metric.
-        :param 'GetServiceMetricAlarmRulesRulePrometheusArgs' prometheus: Prometheus alert.
-        :param _builtins.str resources: Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
+        :param _builtins.str no_data_policy: (String) The policy to apply when no monitoring data is available.
+        :param _builtins.str no_effective_interval: (String) The time range during which the alarm rule is inactive.
+        :param _builtins.str period: (Int) Aggregation period of the metric.
+        :param Sequence['GetServiceMetricAlarmRulesRulePrometheusArgs'] prometheuses: Prometheus alert.
+        :param _builtins.str resources: (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
         :param _builtins.str rule_name: Alert rule name.
                
                You can enter a new alert rule name or use an existing alert rule name in CloudMonitor. For information about how to query alert rule names, see [DescribeMetricRuleList](https://help.aliyun.com/document_detail/114941.html).
                
                > **NOTE:**  Entering a new alert rule name creates a threshold-based alert rule.
-        :param _builtins.bool send_ok: Specifies whether to send recovery notifications.
-        :param _builtins.str silence_time: Channel silence period.
-        :param _builtins.str source_type: The type of the alarm rule.
+        :param _builtins.bool send_ok: (Bool) Specifies whether to send recovery notifications.
+        :param _builtins.str silence_time: (String) Channel silence period.
+        :param _builtins.str source_type: (String) The type of the alarm rule.
         :param _builtins.bool status: The enabled status of the alarm rule. Valid values:
                - true: enabled.
                - false: disabled.
-        :param _builtins.str webhook: The URL address specified for callback when an alert is triggered.
+        :param _builtins.str webhook: (String) The URL address specified for callback when an alert is triggered.
         """
-        pulumi.set(__self__, "composite_expression", composite_expression)
+        pulumi.set(__self__, "composite_expressions", composite_expressions)
         pulumi.set(__self__, "contact_groups", contact_groups)
         pulumi.set(__self__, "dimensions", dimensions)
         pulumi.set(__self__, "effective_interval", effective_interval)
@@ -1099,7 +1099,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
         pulumi.set(__self__, "no_data_policy", no_data_policy)
         pulumi.set(__self__, "no_effective_interval", no_effective_interval)
         pulumi.set(__self__, "period", period)
-        pulumi.set(__self__, "prometheus", prometheus)
+        pulumi.set(__self__, "prometheuses", prometheuses)
         pulumi.set(__self__, "resources", resources)
         pulumi.set(__self__, "rule_name", rule_name)
         pulumi.set(__self__, "send_ok", send_ok)
@@ -1109,18 +1109,18 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
         pulumi.set(__self__, "webhook", webhook)
 
     @_builtins.property
-    @pulumi.getter(name="compositeExpression")
-    def composite_expression(self) -> 'outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult':
+    @pulumi.getter(name="compositeExpressions")
+    def composite_expressions(self) -> Sequence['outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult']:
         """
         Alert condition for multiple metrics.
         """
-        return pulumi.get(self, "composite_expression")
+        return pulumi.get(self, "composite_expressions")
 
     @_builtins.property
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> _builtins.str:
         """
-        Alarm contact groups.
+        (String) Alarm contact groups.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -1137,7 +1137,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> _builtins.str:
         """
-        The time range during which the alert rule is effective.
+        (String) The time range during which the alert rule is effective.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -1145,13 +1145,13 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter(name="emailSubject")
     def email_subject(self) -> _builtins.str:
         """
-        Subject of alert emails.
+        (String) Subject of alert emails.
         """
         return pulumi.get(self, "email_subject")
 
     @_builtins.property
     @pulumi.getter
-    def escalations(self) -> 'outputs.GetServiceMetricAlarmRulesRuleEscalationsResult':
+    def escalations(self) -> Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationResult']:
         """
         The trigger conditions for alert levels.
         """
@@ -1161,7 +1161,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -1209,7 +1209,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter(name="noDataPolicy")
     def no_data_policy(self) -> _builtins.str:
         """
-        The policy to apply when no monitoring data is available.
+        (String) The policy to apply when no monitoring data is available.
         """
         return pulumi.get(self, "no_data_policy")
 
@@ -1217,7 +1217,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter(name="noEffectiveInterval")
     def no_effective_interval(self) -> _builtins.str:
         """
-        The time range during which the alarm rule is inactive.
+        (String) The time range during which the alarm rule is inactive.
         """
         return pulumi.get(self, "no_effective_interval")
 
@@ -1225,23 +1225,23 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.str:
         """
-        The statistical period of the metric.
+        (Int) Aggregation period of the metric.
         """
         return pulumi.get(self, "period")
 
     @_builtins.property
     @pulumi.getter
-    def prometheus(self) -> 'outputs.GetServiceMetricAlarmRulesRulePrometheusResult':
+    def prometheuses(self) -> Sequence['outputs.GetServiceMetricAlarmRulesRulePrometheusResult']:
         """
         Prometheus alert.
         """
-        return pulumi.get(self, "prometheus")
+        return pulumi.get(self, "prometheuses")
 
     @_builtins.property
     @pulumi.getter
     def resources(self) -> _builtins.str:
         """
-        Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
+        (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
         """
         return pulumi.get(self, "resources")
 
@@ -1261,7 +1261,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter(name="sendOk")
     def send_ok(self) -> _builtins.bool:
         """
-        Specifies whether to send recovery notifications.
+        (Bool) Specifies whether to send recovery notifications.
         """
         return pulumi.get(self, "send_ok")
 
@@ -1269,7 +1269,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter(name="silenceTime")
     def silence_time(self) -> _builtins.str:
         """
-        Channel silence period.
+        (String) Channel silence period.
         """
         return pulumi.get(self, "silence_time")
 
@@ -1277,7 +1277,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of the alarm rule.
+        (String) The type of the alarm rule.
         """
         return pulumi.get(self, "source_type")
 
@@ -1295,7 +1295,7 @@ class GetServiceMetricAlarmRulesRuleResult(dict):
     @pulumi.getter
     def webhook(self) -> _builtins.str:
         """
-        The URL address specified for callback when an alert is triggered.
+        (String) The URL address specified for callback when an alert is triggered.
         """
         return pulumi.get(self, "webhook")
 
@@ -1309,11 +1309,11 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionResult(dict):
                  level: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str expression_list_join: The logical relationship between multiple metric-based alert conditions.
+        :param _builtins.str expression_list_join: (String) The logical relationship between multiple metric-based alert conditions.
         :param Sequence['GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListArgs'] expression_lists: A list of alert conditions created using standard expressions.
-        :param _builtins.str expression_raw: The alert condition created by an expression.
-        :param _builtins.str level: Alert severity level.
-        :param _builtins.int times: The number of times the alert condition must be met before an alert notification is sent.
+        :param _builtins.str expression_raw: (String) The alert condition created by an expression.
+        :param _builtins.str level: (String) Alert severity level.
+        :param _builtins.int times: (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         pulumi.set(__self__, "expression_list_join", expression_list_join)
         pulumi.set(__self__, "expression_lists", expression_lists)
@@ -1325,7 +1325,7 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionResult(dict):
     @pulumi.getter(name="expressionListJoin")
     def expression_list_join(self) -> _builtins.str:
         """
-        The logical relationship between multiple metric-based alert conditions.
+        (String) The logical relationship between multiple metric-based alert conditions.
         """
         return pulumi.get(self, "expression_list_join")
 
@@ -1341,7 +1341,7 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionResult(dict):
     @pulumi.getter(name="expressionRaw")
     def expression_raw(self) -> _builtins.str:
         """
-        The alert condition created by an expression.
+        (String) The alert condition created by an expression.
         """
         return pulumi.get(self, "expression_raw")
 
@@ -1349,7 +1349,7 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionResult(dict):
     @pulumi.getter
     def level(self) -> _builtins.str:
         """
-        Alert severity level.
+        (String) Alert severity level.
         """
         return pulumi.get(self, "level")
 
@@ -1357,7 +1357,7 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The number of times the alert condition must be met before an alert notification is sent.
+        (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         return pulumi.get(self, "times")
 
@@ -1371,13 +1371,13 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult(dict
                  statistics: _builtins.str,
                  threshold: _builtins.str):
         """
-        :param _builtins.str comparison_operator: Comparison operator for the Warn-level threshold.
+        :param _builtins.str comparison_operator: (String) Comparison operator for the Warn-level threshold.
         :param _builtins.str metric_name: The name of the metric. For information about how to query metric names, see [Cloud Service Metrics](https://help.aliyun.com/document_detail/163515.html).
                
                > **NOTE:**  When you create a Prometheus alert rule for Enterprise Cloud Monitoring, this parameter specifies the metric store name. For information about how to obtain the metric store name, see [DescribeHybridMonitorNamespaceList](https://help.aliyun.com/document_detail/428880.html).
-        :param _builtins.int period: The statistical period of the metric.
-        :param _builtins.str statistics: Statistical method for Warn-level alerts.
-        :param _builtins.str threshold: Threshold for Warn-level alerts.
+        :param _builtins.int period: (Int) Aggregation period of the metric.
+        :param _builtins.str statistics: (String) Statistical method for Warn-level alerts.
+        :param _builtins.str threshold: (String) Threshold for Warn-level alerts.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "metric_name", metric_name)
@@ -1389,7 +1389,7 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult(dict
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        Comparison operator for the Warn-level threshold.
+        (String) Comparison operator for the Warn-level threshold.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -1407,7 +1407,7 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult(dict
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        The statistical period of the metric.
+        (Int) Aggregation period of the metric.
         """
         return pulumi.get(self, "period")
 
@@ -1415,7 +1415,7 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult(dict
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        Statistical method for Warn-level alerts.
+        (String) Statistical method for Warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -1423,53 +1423,53 @@ class GetServiceMetricAlarmRulesRuleCompositeExpressionExpressionListResult(dict
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        Threshold for Warn-level alerts.
+        (String) Threshold for Warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
 
 @pulumi.output_type
-class GetServiceMetricAlarmRulesRuleEscalationsResult(dict):
+class GetServiceMetricAlarmRulesRuleEscalationResult(dict):
     def __init__(__self__, *,
-                 critical: 'outputs.GetServiceMetricAlarmRulesRuleEscalationsCriticalResult',
-                 info: 'outputs.GetServiceMetricAlarmRulesRuleEscalationsInfoResult',
-                 warn: 'outputs.GetServiceMetricAlarmRulesRuleEscalationsWarnResult'):
+                 criticals: Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationCriticalResult'],
+                 infos: Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationInfoResult'],
+                 warns: Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationWarnResult']):
         """
-        :param 'GetServiceMetricAlarmRulesRuleEscalationsCriticalArgs' critical: The trigger condition for Critical-level alerts.
-        :param 'GetServiceMetricAlarmRulesRuleEscalationsInfoArgs' info: Trigger conditions for Info-level alerts.
-        :param 'GetServiceMetricAlarmRulesRuleEscalationsWarnArgs' warn: Trigger condition for Warn-level alerts.
+        :param Sequence['GetServiceMetricAlarmRulesRuleEscalationCriticalArgs'] criticals: The trigger condition for Critical-level alerts.
+        :param Sequence['GetServiceMetricAlarmRulesRuleEscalationInfoArgs'] infos: Trigger conditions for Info-level alerts.
+        :param Sequence['GetServiceMetricAlarmRulesRuleEscalationWarnArgs'] warns: Trigger condition for Warn-level alerts.
         """
-        pulumi.set(__self__, "critical", critical)
-        pulumi.set(__self__, "info", info)
-        pulumi.set(__self__, "warn", warn)
+        pulumi.set(__self__, "criticals", criticals)
+        pulumi.set(__self__, "infos", infos)
+        pulumi.set(__self__, "warns", warns)
 
     @_builtins.property
     @pulumi.getter
-    def critical(self) -> 'outputs.GetServiceMetricAlarmRulesRuleEscalationsCriticalResult':
+    def criticals(self) -> Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationCriticalResult']:
         """
         The trigger condition for Critical-level alerts.
         """
-        return pulumi.get(self, "critical")
+        return pulumi.get(self, "criticals")
 
     @_builtins.property
     @pulumi.getter
-    def info(self) -> 'outputs.GetServiceMetricAlarmRulesRuleEscalationsInfoResult':
+    def infos(self) -> Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationInfoResult']:
         """
         Trigger conditions for Info-level alerts.
         """
-        return pulumi.get(self, "info")
+        return pulumi.get(self, "infos")
 
     @_builtins.property
     @pulumi.getter
-    def warn(self) -> 'outputs.GetServiceMetricAlarmRulesRuleEscalationsWarnResult':
+    def warns(self) -> Sequence['outputs.GetServiceMetricAlarmRulesRuleEscalationWarnResult']:
         """
         Trigger condition for Warn-level alerts.
         """
-        return pulumi.get(self, "warn")
+        return pulumi.get(self, "warns")
 
 
 @pulumi.output_type
-class GetServiceMetricAlarmRulesRuleEscalationsCriticalResult(dict):
+class GetServiceMetricAlarmRulesRuleEscalationCriticalResult(dict):
     def __init__(__self__, *,
                  comparison_operator: _builtins.str,
                  pre_condition: _builtins.str,
@@ -1477,11 +1477,11 @@ class GetServiceMetricAlarmRulesRuleEscalationsCriticalResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str comparison_operator: Comparison operator for the Warn-level threshold.
-        :param _builtins.str pre_condition: Precondition for triggering a Warn-level alert.
-        :param _builtins.str statistics: Statistical method for Warn-level alerts.
-        :param _builtins.str threshold: Threshold for Warn-level alerts.
-        :param _builtins.int times: The number of times the alert condition must be met before an alert notification is sent.
+        :param _builtins.str comparison_operator: (String) Comparison operator for the Warn-level threshold.
+        :param _builtins.str pre_condition: (String) Precondition for triggering a Warn-level alert.
+        :param _builtins.str statistics: (String) Statistical method for Warn-level alerts.
+        :param _builtins.str threshold: (String) Threshold for Warn-level alerts.
+        :param _builtins.int times: (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "pre_condition", pre_condition)
@@ -1493,7 +1493,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsCriticalResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        Comparison operator for the Warn-level threshold.
+        (String) Comparison operator for the Warn-level threshold.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -1501,7 +1501,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsCriticalResult(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> _builtins.str:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -1509,7 +1509,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsCriticalResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        Statistical method for Warn-level alerts.
+        (String) Statistical method for Warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -1517,7 +1517,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsCriticalResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        Threshold for Warn-level alerts.
+        (String) Threshold for Warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -1525,13 +1525,13 @@ class GetServiceMetricAlarmRulesRuleEscalationsCriticalResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The number of times the alert condition must be met before an alert notification is sent.
+        (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         return pulumi.get(self, "times")
 
 
 @pulumi.output_type
-class GetServiceMetricAlarmRulesRuleEscalationsInfoResult(dict):
+class GetServiceMetricAlarmRulesRuleEscalationInfoResult(dict):
     def __init__(__self__, *,
                  comparison_operator: _builtins.str,
                  pre_condition: _builtins.str,
@@ -1539,11 +1539,11 @@ class GetServiceMetricAlarmRulesRuleEscalationsInfoResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str comparison_operator: Comparison operator for the Warn-level threshold.
-        :param _builtins.str pre_condition: Precondition for triggering a Warn-level alert.
-        :param _builtins.str statistics: Statistical method for Warn-level alerts.
-        :param _builtins.str threshold: Threshold for Warn-level alerts.
-        :param _builtins.int times: The number of times the alert condition must be met before an alert notification is sent.
+        :param _builtins.str comparison_operator: (String) Comparison operator for the Warn-level threshold.
+        :param _builtins.str pre_condition: (String) Precondition for triggering a Warn-level alert.
+        :param _builtins.str statistics: (String) Statistical method for Warn-level alerts.
+        :param _builtins.str threshold: (String) Threshold for Warn-level alerts.
+        :param _builtins.int times: (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "pre_condition", pre_condition)
@@ -1555,7 +1555,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsInfoResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        Comparison operator for the Warn-level threshold.
+        (String) Comparison operator for the Warn-level threshold.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -1563,7 +1563,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsInfoResult(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> _builtins.str:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -1571,7 +1571,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsInfoResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        Statistical method for Warn-level alerts.
+        (String) Statistical method for Warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -1579,7 +1579,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsInfoResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        Threshold for Warn-level alerts.
+        (String) Threshold for Warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -1587,13 +1587,13 @@ class GetServiceMetricAlarmRulesRuleEscalationsInfoResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The number of times the alert condition must be met before an alert notification is sent.
+        (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         return pulumi.get(self, "times")
 
 
 @pulumi.output_type
-class GetServiceMetricAlarmRulesRuleEscalationsWarnResult(dict):
+class GetServiceMetricAlarmRulesRuleEscalationWarnResult(dict):
     def __init__(__self__, *,
                  comparison_operator: _builtins.str,
                  pre_condition: _builtins.str,
@@ -1601,11 +1601,11 @@ class GetServiceMetricAlarmRulesRuleEscalationsWarnResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str comparison_operator: Comparison operator for the Warn-level threshold.
-        :param _builtins.str pre_condition: Precondition for triggering a Warn-level alert.
-        :param _builtins.str statistics: Statistical method for Warn-level alerts.
-        :param _builtins.str threshold: Threshold for Warn-level alerts.
-        :param _builtins.int times: The number of times the alert condition must be met before an alert notification is sent.
+        :param _builtins.str comparison_operator: (String) Comparison operator for the Warn-level threshold.
+        :param _builtins.str pre_condition: (String) Precondition for triggering a Warn-level alert.
+        :param _builtins.str statistics: (String) Statistical method for Warn-level alerts.
+        :param _builtins.str threshold: (String) Threshold for Warn-level alerts.
+        :param _builtins.int times: (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "pre_condition", pre_condition)
@@ -1617,7 +1617,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsWarnResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        Comparison operator for the Warn-level threshold.
+        (String) Comparison operator for the Warn-level threshold.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -1625,7 +1625,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsWarnResult(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> _builtins.str:
         """
-        Precondition for triggering a Warn-level alert.
+        (String) Precondition for triggering a Warn-level alert.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -1633,7 +1633,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsWarnResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        Statistical method for Warn-level alerts.
+        (String) Statistical method for Warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -1641,7 +1641,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsWarnResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        Threshold for Warn-level alerts.
+        (String) Threshold for Warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -1649,7 +1649,7 @@ class GetServiceMetricAlarmRulesRuleEscalationsWarnResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The number of times the alert condition must be met before an alert notification is sent.
+        (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         return pulumi.get(self, "times")
 
@@ -1660,8 +1660,8 @@ class GetServiceMetricAlarmRulesRuleLabelResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The key of the annotation.
-        :param _builtins.str value: The value of the annotation.
+        :param _builtins.str key: (String) The key of the annotation.
+        :param _builtins.str value: (String) The value of the annotation.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -1670,7 +1670,7 @@ class GetServiceMetricAlarmRulesRuleLabelResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The key of the annotation.
+        (String) The key of the annotation.
         """
         return pulumi.get(self, "key")
 
@@ -1678,7 +1678,7 @@ class GetServiceMetricAlarmRulesRuleLabelResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the annotation.
+        (String) The value of the annotation.
         """
         return pulumi.get(self, "value")
 
@@ -1692,9 +1692,9 @@ class GetServiceMetricAlarmRulesRulePrometheusResult(dict):
                  times: _builtins.int):
         """
         :param Sequence['GetServiceMetricAlarmRulesRulePrometheusAnnotationArgs'] annotations: When a Prometheus alert is triggered, the key-value pairs of annotations are rendered to help you better understand the metric or alert rule.
-        :param _builtins.str level: Alert severity level.
-        :param _builtins.str prom_ql: The PromQL query statement.
-        :param _builtins.int times: The number of times the alert condition must be met before an alert notification is sent.
+        :param _builtins.str level: (String) Alert severity level.
+        :param _builtins.str prom_ql: (String) The PromQL query statement.
+        :param _builtins.int times: (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         pulumi.set(__self__, "annotations", annotations)
         pulumi.set(__self__, "level", level)
@@ -1713,7 +1713,7 @@ class GetServiceMetricAlarmRulesRulePrometheusResult(dict):
     @pulumi.getter
     def level(self) -> _builtins.str:
         """
-        Alert severity level.
+        (String) Alert severity level.
         """
         return pulumi.get(self, "level")
 
@@ -1721,7 +1721,7 @@ class GetServiceMetricAlarmRulesRulePrometheusResult(dict):
     @pulumi.getter(name="promQl")
     def prom_ql(self) -> _builtins.str:
         """
-        The PromQL query statement.
+        (String) The PromQL query statement.
         """
         return pulumi.get(self, "prom_ql")
 
@@ -1729,7 +1729,7 @@ class GetServiceMetricAlarmRulesRulePrometheusResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The number of times the alert condition must be met before an alert notification is sent.
+        (Int) The number of times the alert condition must be met before an alert notification is sent.
         """
         return pulumi.get(self, "times")
 
@@ -1740,8 +1740,8 @@ class GetServiceMetricAlarmRulesRulePrometheusAnnotationResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: The key of the annotation.
-        :param _builtins.str value: The value of the annotation.
+        :param _builtins.str key: (String) The key of the annotation.
+        :param _builtins.str value: (String) The value of the annotation.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -1750,7 +1750,7 @@ class GetServiceMetricAlarmRulesRulePrometheusAnnotationResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        The key of the annotation.
+        (String) The key of the annotation.
         """
         return pulumi.get(self, "key")
 
@@ -1758,7 +1758,7 @@ class GetServiceMetricAlarmRulesRulePrometheusAnnotationResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the annotation.
+        (String) The value of the annotation.
         """
         return pulumi.get(self, "value")
 

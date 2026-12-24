@@ -33,14 +33,24 @@ public final class AirflowArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Airflow instance specifications
+     * Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      * 
      */
     @Import(name="appSpec", required=true)
     private Output<String> appSpec;
 
     /**
-     * @return Airflow instance specifications
+     * @return Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      * 
      */
     public Output<String> appSpec() {
@@ -302,7 +312,12 @@ public final class AirflowArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appSpec Airflow instance specifications
+         * @param appSpec Airflow instance specifications. Supported values:
+         * - `SMALL`: Small specification.
+         * - `MEDIUM`: Medium specification.
+         * - `LARGE`: Large specification.
+         * - `XLARGE`: Extra large specification.
+         * - `X2LARGE`: Double extra large specification.
          * 
          * @return builder
          * 
@@ -313,7 +328,12 @@ public final class AirflowArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appSpec Airflow instance specifications
+         * @param appSpec Airflow instance specifications. Supported values:
+         * - `SMALL`: Small specification.
+         * - `MEDIUM`: Medium specification.
+         * - `LARGE`: Large specification.
+         * - `XLARGE`: Extra large specification.
+         * - `X2LARGE`: Double extra large specification.
          * 
          * @return builder
          * 

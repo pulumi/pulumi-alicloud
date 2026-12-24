@@ -153,12 +153,12 @@ namespace Pulumi.AliCloud.Mns
         public readonly string Id;
         public readonly string? NamePrefix;
         /// <summary>
-        /// A list of topic names.
+        /// (List) A list of topic names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of topics. Each element contains the following attributes:
+        /// A list of topics.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTopicsTopicResult> Topics;
 

@@ -16,27 +16,27 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetClustersResult {
     /**
-     * @return The cluster ID.
+     * @return (String) The cluster ID.
      * 
      */
     private @Nullable String clusterId;
     /**
-     * @return Custom cluster name.
+     * @return (String) Custom cluster name.
      * 
      */
     private @Nullable String clusterName;
     /**
-     * @return The cluster specification.
+     * @return (String) The cluster specification.
      * 
      */
     private @Nullable String clusterSpec;
     /**
-     * @return The cluster type.
+     * @return (String) The cluster type.
      * 
      */
     private @Nullable String clusterType;
     /**
-     * @return A list of Cluster Entries. Each element contains the following attributes:
+     * @return A list of Cluster Entries.
      * 
      */
     private List<GetClustersCluster> clusters;
@@ -47,54 +47,54 @@ public final class GetClustersResult {
      */
     private String id;
     /**
-     * @return A list of Cluster IDs.
+     * @return (List) A list of Cluster IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Clusters.
+     * @return (List) A list of name of Clusters.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return ACK managed cluster profile.
+     * @return (String) ACK managed cluster profile.
      * 
      */
     private @Nullable String profile;
 
     private GetClustersResult() {}
     /**
-     * @return The cluster ID.
+     * @return (String) The cluster ID.
      * 
      */
     public Optional<String> clusterId() {
         return Optional.ofNullable(this.clusterId);
     }
     /**
-     * @return Custom cluster name.
+     * @return (String) Custom cluster name.
      * 
      */
     public Optional<String> clusterName() {
         return Optional.ofNullable(this.clusterName);
     }
     /**
-     * @return The cluster specification.
+     * @return (String) The cluster specification.
      * 
      */
     public Optional<String> clusterSpec() {
         return Optional.ofNullable(this.clusterSpec);
     }
     /**
-     * @return The cluster type.
+     * @return (String) The cluster type.
      * 
      */
     public Optional<String> clusterType() {
         return Optional.ofNullable(this.clusterType);
     }
     /**
-     * @return A list of Cluster Entries. Each element contains the following attributes:
+     * @return A list of Cluster Entries.
      * 
      */
     public List<GetClustersCluster> clusters() {
@@ -111,7 +111,7 @@ public final class GetClustersResult {
         return this.id;
     }
     /**
-     * @return A list of Cluster IDs.
+     * @return (List) A list of Cluster IDs.
      * 
      */
     public List<String> ids() {
@@ -121,7 +121,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Clusters.
+     * @return (List) A list of name of Clusters.
      * 
      */
     public List<String> names() {
@@ -131,7 +131,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return ACK managed cluster profile.
+     * @return (String) ACK managed cluster profile.
      * 
      */
     public Optional<String> profile() {

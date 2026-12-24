@@ -5,11 +5,11 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 /**
- * > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+ * > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
  *
  * Provides a Database File System (DBFS) Snapshot resource.
  *
- * For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
+ * For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://www.alibabacloud.com/help/en/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
  *
  * > **NOTE:** Available since v1.156.0.
  *
@@ -82,7 +82,9 @@ export class Snapshot extends pulumi.CustomResource {
     }
 
     /**
-     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** From version 1.233.1, `description` can be modified.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -98,11 +100,13 @@ export class Snapshot extends pulumi.CustomResource {
      */
     declare public readonly retentionDays: pulumi.Output<number | undefined>;
     /**
-     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+     *
+     * > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
      */
     declare public readonly snapshotName: pulumi.Output<string | undefined>;
     /**
-     * The status of the Snapshot.
+     * (String) The status of the Snapshot.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -147,7 +151,9 @@ export class Snapshot extends pulumi.CustomResource {
  */
 export interface SnapshotState {
     /**
-     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** From version 1.233.1, `description` can be modified.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -163,11 +169,13 @@ export interface SnapshotState {
      */
     retentionDays?: pulumi.Input<number | undefined>;
     /**
-     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+     *
+     * > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
      */
     snapshotName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Snapshot.
+     * (String) The status of the Snapshot.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -177,7 +185,9 @@ export interface SnapshotState {
  */
 export interface SnapshotArgs {
     /**
-     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+     * The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+     *
+     * > **NOTE:** From version 1.233.1, `description` can be modified.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -193,7 +203,9 @@ export interface SnapshotArgs {
      */
     retentionDays?: pulumi.Input<number | undefined>;
     /**
-     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+     * The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+     *
+     * > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
      */
     snapshotName?: pulumi.Input<string | undefined>;
 }

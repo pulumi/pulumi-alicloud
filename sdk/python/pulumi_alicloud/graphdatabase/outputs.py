@@ -122,39 +122,39 @@ class GetDbInstancesInstanceResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str connection_string: Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
-        :param _builtins.str create_time: Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
-        :param _builtins.str current_minor_version: The current kernel image version.
-        :param _builtins.str db_instance_category: The category of the db instance.
-        :param _builtins.str db_instance_cpu: For example, instances can be grouped according to Cpu core count.
+        :param _builtins.str connection_string: (String) Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
+        :param _builtins.str create_time: (String) Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
+        :param _builtins.str current_minor_version: (String) The current kernel image version.
+        :param _builtins.str db_instance_category: (String) The category of the db instance.
+        :param _builtins.str db_instance_cpu: (String) For example, instances can be grouped according to Cpu core count.
         :param _builtins.str db_instance_description: According to the practical example or notes.
-        :param _builtins.str db_instance_id: The ID of the instance.
-        :param Sequence['GetDbInstancesInstanceDbInstanceIpArrayArgs'] db_instance_ip_arrays: IP ADDRESS whitelist for the instance group list.
-        :param _builtins.str db_instance_memory: Instance memory, which is measured in MB.
-        :param _builtins.str db_instance_network_type: The network type of the db instance.
-        :param _builtins.str db_instance_storage_type: Disk storage type. Valid values: `cloud_essd`, `cloud_ssd`.
-        :param _builtins.str db_instance_type: The type of the db instance.
-        :param _builtins.str db_node_class: The class of the db node.
-        :param _builtins.str db_node_count: The count of the db node.
-        :param _builtins.str db_node_storage: Instance storage space, which is measured in GB.
-        :param _builtins.str db_version: Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
-        :param _builtins.str expire_time: The instance after it expires time for subscription instance.
-        :param _builtins.str expired: The expire status of the db instance.
-        :param _builtins.str id: The ID of the Db Instance.
-        :param _builtins.str latest_minor_version: The latest kernel image version.
-        :param _builtins.str lock_mode: Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
-        :param _builtins.str lock_reason: An instance is locked the reason.
-        :param _builtins.str maintain_time: Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
-        :param _builtins.str master_db_instance_id: The master instance ID of the db instance.
-        :param _builtins.str payment_type: The paymen type of the resource.
-        :param _builtins.int port: Application Port.
-        :param _builtins.str public_connection_string: The public connection string ID of the resource.
-        :param _builtins.int public_port: The public port ID of the resource.
-        :param Sequence[_builtins.str] read_only_db_instance_ids: The array of the readonly db instances.
-        :param _builtins.str status: Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
-        :param _builtins.str vpc_id: The vpc id of the db instance.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone ID of the resource.
+        :param _builtins.str db_instance_id: (String) The ID of the instance.
+        :param Sequence['GetDbInstancesInstanceDbInstanceIpArrayArgs'] db_instance_ip_arrays: IP ADDRESS whitelist for the instance group list. See `db_instance_ip_array` below.
+        :param _builtins.str db_instance_memory: (String) Instance memory, which is measured in MB.
+        :param _builtins.str db_instance_network_type: (String) The network type of the db instance.
+        :param _builtins.str db_instance_storage_type: (String) Disk storage type. Valid values: `cloud_essd`, `cloud_ssd`.
+        :param _builtins.str db_instance_type: (String) The type of the db instance.
+        :param _builtins.str db_node_class: (String) The class of the db node.
+        :param _builtins.str db_node_count: (String) The count of the db node.
+        :param _builtins.str db_node_storage: (String) Instance storage space, which is measured in GB.
+        :param _builtins.str db_version: (String) Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
+        :param _builtins.str expire_time: (String) The instance after it expires time for subscription instance.
+        :param _builtins.str expired: (String) The expire status of the db instance.
+        :param _builtins.str id: (String) The ID of the Db Instance.
+        :param _builtins.str latest_minor_version: (String) The latest kernel image version.
+        :param _builtins.str lock_mode: (String) Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
+        :param _builtins.str lock_reason: (String) An instance is locked the reason.
+        :param _builtins.str maintain_time: (String) Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
+        :param _builtins.str master_db_instance_id: (String) The master instance ID of the db instance.
+        :param _builtins.str payment_type: (String) The paymen type of the resource.
+        :param _builtins.int port: (Int) Application Port.
+        :param _builtins.str public_connection_string: (String) The public connection string ID of the resource.
+        :param _builtins.int public_port: (Int) The public port ID of the resource.
+        :param Sequence[_builtins.str] read_only_db_instance_ids: (List) The array of the readonly db instances.
+        :param _builtins.str status: Instance status. Value range: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`. Valid values: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
+        :param _builtins.str vpc_id: (String) The vpc id of the db instance.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
+        :param _builtins.str zone_id: (String) The zone ID of the resource.
         """
         pulumi.set(__self__, "connection_string", connection_string)
         pulumi.set(__self__, "create_time", create_time)
@@ -194,7 +194,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
+        (String) Virtual Private Cloud (vpc connection such as a VPN connection or leased line domain name).
         """
         return pulumi.get(self, "connection_string")
 
@@ -202,7 +202,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
+        (String) Creation time, which follows the format of `YYYY-MM-DD 'T'hh:mm:ssZ`, such as `2011-05-30 T12:11:4Z`.
         """
         return pulumi.get(self, "create_time")
 
@@ -210,7 +210,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="currentMinorVersion")
     def current_minor_version(self) -> _builtins.str:
         """
-        The current kernel image version.
+        (String) The current kernel image version.
         """
         return pulumi.get(self, "current_minor_version")
 
@@ -218,7 +218,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceCategory")
     def db_instance_category(self) -> _builtins.str:
         """
-        The category of the db instance.
+        (String) The category of the db instance.
         """
         return pulumi.get(self, "db_instance_category")
 
@@ -226,7 +226,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceCpu")
     def db_instance_cpu(self) -> _builtins.str:
         """
-        For example, instances can be grouped according to Cpu core count.
+        (String) For example, instances can be grouped according to Cpu core count.
         """
         return pulumi.get(self, "db_instance_cpu")
 
@@ -242,7 +242,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -250,7 +250,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceIpArrays")
     def db_instance_ip_arrays(self) -> Sequence['outputs.GetDbInstancesInstanceDbInstanceIpArrayResult']:
         """
-        IP ADDRESS whitelist for the instance group list.
+        IP ADDRESS whitelist for the instance group list. See `db_instance_ip_array` below.
         """
         return pulumi.get(self, "db_instance_ip_arrays")
 
@@ -258,7 +258,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceMemory")
     def db_instance_memory(self) -> _builtins.str:
         """
-        Instance memory, which is measured in MB.
+        (String) Instance memory, which is measured in MB.
         """
         return pulumi.get(self, "db_instance_memory")
 
@@ -266,7 +266,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceNetworkType")
     def db_instance_network_type(self) -> _builtins.str:
         """
-        The network type of the db instance.
+        (String) The network type of the db instance.
         """
         return pulumi.get(self, "db_instance_network_type")
 
@@ -274,7 +274,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceStorageType")
     def db_instance_storage_type(self) -> _builtins.str:
         """
-        Disk storage type. Valid values: `cloud_essd`, `cloud_ssd`.
+        (String) Disk storage type. Valid values: `cloud_essd`, `cloud_ssd`.
         """
         return pulumi.get(self, "db_instance_storage_type")
 
@@ -282,7 +282,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceType")
     def db_instance_type(self) -> _builtins.str:
         """
-        The type of the db instance.
+        (String) The type of the db instance.
         """
         return pulumi.get(self, "db_instance_type")
 
@@ -290,7 +290,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> _builtins.str:
         """
-        The class of the db node.
+        (String) The class of the db node.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -298,7 +298,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbNodeCount")
     def db_node_count(self) -> _builtins.str:
         """
-        The count of the db node.
+        (String) The count of the db node.
         """
         return pulumi.get(self, "db_node_count")
 
@@ -306,7 +306,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbNodeStorage")
     def db_node_storage(self) -> _builtins.str:
         """
-        Instance storage space, which is measured in GB.
+        (String) Instance storage space, which is measured in GB.
         """
         return pulumi.get(self, "db_node_storage")
 
@@ -314,7 +314,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> _builtins.str:
         """
-        Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
+        (String) Kernel Version. Value range: `1.0` or `1.0-OpenCypher`. `1.0`: represented as gremlin, `1.0-OpenCypher`: said opencypher.
         """
         return pulumi.get(self, "db_version")
 
@@ -322,7 +322,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The instance after it expires time for subscription instance.
+        (String) The instance after it expires time for subscription instance.
         """
         return pulumi.get(self, "expire_time")
 
@@ -330,7 +330,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.str:
         """
-        The expire status of the db instance.
+        (String) The expire status of the db instance.
         """
         return pulumi.get(self, "expired")
 
@@ -338,7 +338,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Db Instance.
+        (String) The ID of the Db Instance.
         """
         return pulumi.get(self, "id")
 
@@ -346,7 +346,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="latestMinorVersion")
     def latest_minor_version(self) -> _builtins.str:
         """
-        The latest kernel image version.
+        (String) The latest kernel image version.
         """
         return pulumi.get(self, "latest_minor_version")
 
@@ -354,7 +354,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
+        (String) Instance lock state. Value range: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration` and `LockByDiskQuota`. `Unlock`: normal. `ManualLock`: the manual trigger lock. `LockByExpiration`: that represents the instance expires automatically lock. `LockByRestoration`: indicates that the instance rollback before auto-lock. `LockByDiskQuota`: that represents the instance space full automatic lock.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -362,7 +362,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="lockReason")
     def lock_reason(self) -> _builtins.str:
         """
-        An instance is locked the reason.
+        (String) An instance is locked the reason.
         """
         return pulumi.get(self, "lock_reason")
 
@@ -370,7 +370,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="maintainTime")
     def maintain_time(self) -> _builtins.str:
         """
-        Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
+        (String) Instance maintenance time such as `00:00Z-02:00Z`, 0 to 2 points to carry out routine maintenance.
         """
         return pulumi.get(self, "maintain_time")
 
@@ -378,7 +378,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="masterDbInstanceId")
     def master_db_instance_id(self) -> _builtins.str:
         """
-        The master instance ID of the db instance.
+        (String) The master instance ID of the db instance.
         """
         return pulumi.get(self, "master_db_instance_id")
 
@@ -386,7 +386,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The paymen type of the resource.
+        (String) The paymen type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -394,7 +394,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        Application Port.
+        (Int) Application Port.
         """
         return pulumi.get(self, "port")
 
@@ -402,7 +402,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="publicConnectionString")
     def public_connection_string(self) -> _builtins.str:
         """
-        The public connection string ID of the resource.
+        (String) The public connection string ID of the resource.
         """
         return pulumi.get(self, "public_connection_string")
 
@@ -410,7 +410,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="publicPort")
     def public_port(self) -> _builtins.int:
         """
-        The public port ID of the resource.
+        (Int) The public port ID of the resource.
         """
         return pulumi.get(self, "public_port")
 
@@ -418,7 +418,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="readOnlyDbInstanceIds")
     def read_only_db_instance_ids(self) -> Sequence[_builtins.str]:
         """
-        The array of the readonly db instances.
+        (List) The array of the readonly db instances.
         """
         return pulumi.get(self, "read_only_db_instance_ids")
 
@@ -426,7 +426,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+        Instance status. Value range: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`. Valid values: `Creating`, `Running`, `Deleting`, `DBInstanceClassChanging`, `NetAddressCreating`, `NetAddressDeleting`.
         """
         return pulumi.get(self, "status")
 
@@ -434,7 +434,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The vpc id of the db instance.
+        (String) The vpc id of the db instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -442,7 +442,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -450,7 +450,7 @@ class GetDbInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the resource.
+        (String) The zone ID of the resource.
         """
         return pulumi.get(self, "zone_id")
 

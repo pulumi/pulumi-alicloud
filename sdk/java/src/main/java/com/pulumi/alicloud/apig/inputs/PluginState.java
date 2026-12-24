@@ -35,14 +35,14 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The gateway name.
+     * (String) The gateway name.
      * 
      */
     @Import(name="gatewayName")
     private @Nullable Output<String> gatewayName;
 
     /**
-     * @return The gateway name.
+     * @return (String) The gateway name.
      * 
      */
     public Optional<Output<String>> gatewayName() {
@@ -69,14 +69,14 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The filter parameter for the plugin class name.
+     * (String) The filter parameter for the plugin class name.
      * 
      */
     @Import(name="pluginClassName")
     private @Nullable Output<String> pluginClassName;
 
     /**
-     * @return The filter parameter for the plugin class name.
+     * @return (String) The filter parameter for the plugin class name.
      * 
      */
     public Optional<Output<String>> pluginClassName() {
@@ -136,7 +136,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayName The gateway name.
+         * @param gatewayName (String) The gateway name.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param gatewayName The gateway name.
+         * @param gatewayName (String) The gateway name.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pluginClassName The filter parameter for the plugin class name.
+         * @param pluginClassName (String) The filter parameter for the plugin class name.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class PluginState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param pluginClassName The filter parameter for the plugin class name.
+         * @param pluginClassName (String) The filter parameter for the plugin class name.
          * 
          * @return builder
          * 

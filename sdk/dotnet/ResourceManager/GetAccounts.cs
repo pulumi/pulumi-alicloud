@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class GetAccountsResult
     {
         /// <summary>
-        /// A list of accounts. Each element contains the following attributes:
+        /// A list of accounts.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccountsAccountResult> Accounts;
         public readonly bool? EnableDetails;
@@ -210,11 +210,11 @@ namespace Pulumi.AliCloud.ResourceManager
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the member.
+        /// (String) The status of the member.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// (Available since v1.259.0) The tags that are added to the member.
+        /// (Map, Available since v1.259.0) The tags that are added to the member.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

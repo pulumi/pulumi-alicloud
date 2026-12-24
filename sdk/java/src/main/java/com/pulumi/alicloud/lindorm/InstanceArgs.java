@@ -66,14 +66,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     @Import(name="autoRenew")
     private @Nullable Output<String> autoRenew;
 
     /**
-     * @return Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+     * @return Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     public Optional<Output<String>> autoRenew() {
@@ -81,14 +81,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+     * The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     @Import(name="autoRenewPeriod")
     private @Nullable Output<String> autoRenewPeriod;
 
     /**
-     * @return The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+     * @return The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
      * 
      */
     public Optional<Output<String>> autoRenewPeriod() {
@@ -96,14 +96,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+     * The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
      * 
      */
     @Import(name="coldStorage")
     private @Nullable Output<Integer> coldStorage;
 
     /**
-     * @return The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+     * @return The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
      * 
      */
     public Optional<Output<Integer>> coldStorage() {
@@ -160,14 +160,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+     * The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
      * 
      */
     @Import(name="diskCategory", required=true)
     private Output<String> diskCategory;
 
     /**
-     * @return The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+     * @return The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
      * 
      */
     public Output<String> diskCategory() {
@@ -235,14 +239,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+     * The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
      * 
      */
     @Import(name="instanceStorage")
     private @Nullable Output<String> instanceStorage;
 
     /**
-     * @return The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+     * @return The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
      * 
      */
     public Optional<Output<String>> instanceStorage() {
@@ -595,14 +599,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+     * The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
      * 
      */
     @Import(name="timeSeriesEngineSpecification")
     private @Nullable Output<String> timeSeriesEngineSpecification;
 
     /**
-     * @return The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+     * @return The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
      * 
      */
     public Optional<Output<String>> timeSeriesEngineSpecification() {
@@ -610,7 +614,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+     * Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
      * 
      * @deprecated Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
      * 
@@ -620,7 +624,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> timeSeriresEngineSpecification;
 
     /**
-     * @return Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+     * @return Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
      * 
      * @deprecated Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
      * 
@@ -805,7 +809,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+         * @param autoRenew Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
          * 
          * @return builder
          * 
@@ -816,7 +820,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenew Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: false. Valid values: true(enables auto-renewal), false(disables auto-renewal).
+         * @param autoRenew Specifies whether to enable auto-renewal for the instance. Valid when the `paymentType` is `Subscription`. Default value: `false`. Valid values: `true`(enables auto-renewal), false(disables auto-renewal). The value is case-insensitive. Any other non-empty value is rejected when the renewal change is applied instead of being silently treated as `false`. Since v2.7.0, changes to this argument are applied in place.
          * 
          * @return builder
          * 
@@ -826,7 +830,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+         * @param autoRenewPeriod The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
          * 
          * @return builder
          * 
@@ -837,7 +841,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRenewPeriod The subscription duration that is supported by auto-renewal. Unit: months. Valid values: `1` to `12`. This parameter is required only if the AutoRenew parameter is set to true.
+         * @param autoRenewPeriod The subscription duration that is supported by auto-renewal. Unit: months. Values in the 1-12 range are accepted at plan time to keep legacy configurations working; when a renewal change is actually applied, only `1`, `2`, `3`, `6`, and `12` take effect, because these are the month counts the BSS renewal API accepts. This parameter is required only if the AutoRenew parameter is set to true. Since v2.7.0, changes to this argument are applied in place.
          * 
          * @return builder
          * 
@@ -847,7 +851,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coldStorage The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+         * @param coldStorage The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
          * 
          * @return builder
          * 
@@ -858,7 +862,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param coldStorage The cold storage capacity of the instance. Unit: GB. Valid values: [800, 1000000].
+         * @param coldStorage The cold storage capacity of the instance. Unit: GB. Valid values: `800`, `1000000`.
          * 
          * @return builder
          * 
@@ -935,7 +939,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskCategory The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+         * @param diskCategory The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+         * 
+         * &gt; **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
          * 
          * @return builder
          * 
@@ -946,7 +952,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskCategory The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`. **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
+         * @param diskCategory The disk type of instance. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloudEssdPl0`, `capacityCloudStorage`, `localSsdPro`, `localHddPro`.
+         * 
+         * &gt; **NOTE:** From version 1.207.0, `diskCategory` can be set to `cloudEssdPl0`.
          * 
          * @return builder
          * 
@@ -1040,7 +1048,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceStorage The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+         * @param instanceStorage The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
          * 
          * @return builder
          * 
@@ -1051,7 +1059,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceStorage The storage capacity of the instance. Unit: GB. Valid values: [80, 10485760], and the value must be divisible by 80.
+         * @param instanceStorage The storage capacity of the instance. Unit: GB. Valid values: `80`, `10485760`, and the value must be divisible by 80.
          * 
          * @return builder
          * 
@@ -1554,7 +1562,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeSeriesEngineSpecification The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+         * @param timeSeriesEngineSpecification The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
          * 
          * @return builder
          * 
@@ -1565,7 +1573,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeSeriesEngineSpecification The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`.
+         * @param timeSeriesEngineSpecification The specification of time series engine. Valid values: `lindorm.g.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.r.8xlarge`. This parameter conflicts with `timeSeriresEngineSpecification`.
          * 
          * @return builder
          * 
@@ -1575,7 +1583,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeSeriresEngineSpecification Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+         * @param timeSeriresEngineSpecification Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
          * 
          * @return builder
          * 
@@ -1589,7 +1597,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeSeriresEngineSpecification Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead.
+         * @param timeSeriresEngineSpecification Field `timeSeriresEngineSpecification` has been deprecated from provider version 1.182.0. New field `timeSeriesEngineSpecification` instead. This parameter conflicts with `timeSeriesEngineSpecification`.
          * 
          * @return builder
          * 

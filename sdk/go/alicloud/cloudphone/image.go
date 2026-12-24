@@ -100,7 +100,7 @@ type Image struct {
 	ImageName pulumi.StringOutput `pulumi:"imageName"`
 	// The instance ID.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The status of the mirror.
+	// (String) The status of the mirror.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -144,7 +144,7 @@ type imageState struct {
 	ImageName *string `pulumi:"imageName"`
 	// The instance ID.
 	InstanceId *string `pulumi:"instanceId"`
-	// The status of the mirror.
+	// (String) The status of the mirror.
 	Status *string `pulumi:"status"`
 }
 
@@ -153,7 +153,7 @@ type ImageState struct {
 	ImageName pulumi.StringPtrInput
 	// The instance ID.
 	InstanceId pulumi.StringPtrInput
-	// The status of the mirror.
+	// (String) The status of the mirror.
 	Status pulumi.StringPtrInput
 }
 
@@ -279,7 +279,7 @@ func (o ImageOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of the mirror.
+// (String) The status of the mirror.
 func (o ImageOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Image) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

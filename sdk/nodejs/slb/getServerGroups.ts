@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the VServer groups related to a server load balancer.
  *
+ * > **NOTE:** Available since v1.15.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -83,23 +85,25 @@ export interface GetServerGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of SLB VServer groups IDs.
+     * (List) A list of SLB VServer groups IDs.
      */
     readonly ids: string[];
     readonly loadBalancerId: string;
     readonly nameRegex?: string;
     /**
-     * A list of SLB VServer groups names.
+     * (List) A list of SLB VServer groups names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of SLB VServer groups. Each element contains the following attributes:
+     * A list of SLB VServer groups.
      */
     readonly slbServerGroups: outputs.slb.GetServerGroupsSlbServerGroup[];
 }
 /**
  * This data source provides the VServer groups related to a server load balancer.
+ *
+ * > **NOTE:** Available since v1.15.0.
  *
  * ## Example Usage
  *

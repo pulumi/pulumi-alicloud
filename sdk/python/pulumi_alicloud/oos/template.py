@@ -144,20 +144,20 @@ class _TemplateState:
 
         :param pulumi.Input[_builtins.bool] auto_delete_executions: When deleting a template, whether to delete its related executions. Default to `false`.
         :param pulumi.Input[_builtins.str] content: The content of the template. The template must be in the JSON or YAML format. Maximum size: 64 KB.
-        :param pulumi.Input[_builtins.str] created_by: The creator of the template.
-        :param pulumi.Input[_builtins.str] created_date: The time when the template is created.
-        :param pulumi.Input[_builtins.str] description: The description of the template.
-        :param pulumi.Input[_builtins.bool] has_trigger: Is it triggered successfully.
+        :param pulumi.Input[_builtins.str] created_by: (String) The creator of the template.
+        :param pulumi.Input[_builtins.str] created_date: (String) The time when the template is created.
+        :param pulumi.Input[_builtins.str] description: (String) The description of the template.
+        :param pulumi.Input[_builtins.bool] has_trigger: (Bool) Is it triggered successfully.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the template belongs.
-        :param pulumi.Input[_builtins.str] share_type: The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+        :param pulumi.Input[_builtins.str] share_type: (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] template_format: The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
-        :param pulumi.Input[_builtins.str] template_id: The id of OOS Template.
+        :param pulumi.Input[_builtins.str] template_format: (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+        :param pulumi.Input[_builtins.str] template_id: (String) The id of OOS Template.
         :param pulumi.Input[_builtins.str] template_name: The name of the template. The template name can be up to 200 characters in length. The name can contain letters, digits, hyphens (-), and underscores (_). It cannot start with `ALIYUN`, `ACS`, `ALIBABA`, or `ALICLOUD`.
-        :param pulumi.Input[_builtins.str] template_type: The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
-        :param pulumi.Input[_builtins.str] template_version: The version of OOS Template.
-        :param pulumi.Input[_builtins.str] updated_by: The user who updated the template.
-        :param pulumi.Input[_builtins.str] updated_date: The time when the template was updated.
+        :param pulumi.Input[_builtins.str] template_type: (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+        :param pulumi.Input[_builtins.str] template_version: (String) The version of OOS Template.
+        :param pulumi.Input[_builtins.str] updated_by: (String) The user who updated the template.
+        :param pulumi.Input[_builtins.str] updated_date: (String) The time when the template was updated.
         :param pulumi.Input[_builtins.str] version_name: The name of template version.
         """
         if auto_delete_executions is not None:
@@ -223,7 +223,7 @@ class _TemplateState:
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creator of the template.
+        (String) The creator of the template.
         """
         return pulumi.get(self, "created_by")
 
@@ -235,7 +235,7 @@ class _TemplateState:
     @pulumi.getter(name="createdDate")
     def created_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the template is created.
+        (String) The time when the template is created.
         """
         return pulumi.get(self, "created_date")
 
@@ -247,7 +247,7 @@ class _TemplateState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the template.
+        (String) The description of the template.
         """
         return pulumi.get(self, "description")
 
@@ -259,7 +259,7 @@ class _TemplateState:
     @pulumi.getter(name="hasTrigger")
     def has_trigger(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Is it triggered successfully.
+        (Bool) Is it triggered successfully.
         """
         return pulumi.get(self, "has_trigger")
 
@@ -283,7 +283,7 @@ class _TemplateState:
     @pulumi.getter(name="shareType")
     def share_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+        (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
         """
         return pulumi.get(self, "share_type")
 
@@ -307,7 +307,7 @@ class _TemplateState:
     @pulumi.getter(name="templateFormat")
     def template_format(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+        (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
         """
         return pulumi.get(self, "template_format")
 
@@ -319,7 +319,7 @@ class _TemplateState:
     @pulumi.getter(name="templateId")
     def template_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of OOS Template.
+        (String) The id of OOS Template.
         """
         return pulumi.get(self, "template_id")
 
@@ -343,7 +343,7 @@ class _TemplateState:
     @pulumi.getter(name="templateType")
     def template_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+        (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
         """
         return pulumi.get(self, "template_type")
 
@@ -355,7 +355,7 @@ class _TemplateState:
     @pulumi.getter(name="templateVersion")
     def template_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of OOS Template.
+        (String) The version of OOS Template.
         """
         return pulumi.get(self, "template_version")
 
@@ -367,7 +367,7 @@ class _TemplateState:
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The user who updated the template.
+        (String) The user who updated the template.
         """
         return pulumi.get(self, "updated_by")
 
@@ -379,7 +379,7 @@ class _TemplateState:
     @pulumi.getter(name="updatedDate")
     def updated_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the template was updated.
+        (String) The time when the template was updated.
         """
         return pulumi.get(self, "updated_date")
 
@@ -631,20 +631,20 @@ class Template(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_delete_executions: When deleting a template, whether to delete its related executions. Default to `false`.
         :param pulumi.Input[_builtins.str] content: The content of the template. The template must be in the JSON or YAML format. Maximum size: 64 KB.
-        :param pulumi.Input[_builtins.str] created_by: The creator of the template.
-        :param pulumi.Input[_builtins.str] created_date: The time when the template is created.
-        :param pulumi.Input[_builtins.str] description: The description of the template.
-        :param pulumi.Input[_builtins.bool] has_trigger: Is it triggered successfully.
+        :param pulumi.Input[_builtins.str] created_by: (String) The creator of the template.
+        :param pulumi.Input[_builtins.str] created_date: (String) The time when the template is created.
+        :param pulumi.Input[_builtins.str] description: (String) The description of the template.
+        :param pulumi.Input[_builtins.bool] has_trigger: (Bool) Is it triggered successfully.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of resource group which the template belongs.
-        :param pulumi.Input[_builtins.str] share_type: The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+        :param pulumi.Input[_builtins.str] share_type: (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] template_format: The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
-        :param pulumi.Input[_builtins.str] template_id: The id of OOS Template.
+        :param pulumi.Input[_builtins.str] template_format: (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+        :param pulumi.Input[_builtins.str] template_id: (String) The id of OOS Template.
         :param pulumi.Input[_builtins.str] template_name: The name of the template. The template name can be up to 200 characters in length. The name can contain letters, digits, hyphens (-), and underscores (_). It cannot start with `ALIYUN`, `ACS`, `ALIBABA`, or `ALICLOUD`.
-        :param pulumi.Input[_builtins.str] template_type: The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
-        :param pulumi.Input[_builtins.str] template_version: The version of OOS Template.
-        :param pulumi.Input[_builtins.str] updated_by: The user who updated the template.
-        :param pulumi.Input[_builtins.str] updated_date: The time when the template was updated.
+        :param pulumi.Input[_builtins.str] template_type: (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+        :param pulumi.Input[_builtins.str] template_version: (String) The version of OOS Template.
+        :param pulumi.Input[_builtins.str] updated_by: (String) The user who updated the template.
+        :param pulumi.Input[_builtins.str] updated_date: (String) The time when the template was updated.
         :param pulumi.Input[_builtins.str] version_name: The name of template version.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -730,7 +730,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="createdBy")
     def created_by(self) -> pulumi.Output[_builtins.str]:
         """
-        The creator of the template.
+        (String) The creator of the template.
         """
         return pulumi.get(self, "created_by")
 
@@ -738,7 +738,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="createdDate")
     def created_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the template is created.
+        (String) The time when the template is created.
         """
         return pulumi.get(self, "created_date")
 
@@ -746,7 +746,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
-        The description of the template.
+        (String) The description of the template.
         """
         return pulumi.get(self, "description")
 
@@ -754,7 +754,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="hasTrigger")
     def has_trigger(self) -> pulumi.Output[_builtins.bool]:
         """
-        Is it triggered successfully.
+        (Bool) Is it triggered successfully.
         """
         return pulumi.get(self, "has_trigger")
 
@@ -770,7 +770,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="shareType")
     def share_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+        (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
         """
         return pulumi.get(self, "share_type")
 
@@ -786,7 +786,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="templateFormat")
     def template_format(self) -> pulumi.Output[_builtins.str]:
         """
-        The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+        (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
         """
         return pulumi.get(self, "template_format")
 
@@ -794,7 +794,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="templateId")
     def template_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of OOS Template.
+        (String) The id of OOS Template.
         """
         return pulumi.get(self, "template_id")
 
@@ -810,7 +810,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="templateType")
     def template_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+        (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
         """
         return pulumi.get(self, "template_type")
 
@@ -818,7 +818,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="templateVersion")
     def template_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of OOS Template.
+        (String) The version of OOS Template.
         """
         return pulumi.get(self, "template_version")
 
@@ -826,7 +826,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="updatedBy")
     def updated_by(self) -> pulumi.Output[_builtins.str]:
         """
-        The user who updated the template.
+        (String) The user who updated the template.
         """
         return pulumi.get(self, "updated_by")
 
@@ -834,7 +834,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="updatedDate")
     def updated_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the template was updated.
+        (String) The time when the template was updated.
         """
         return pulumi.get(self, "updated_date")
 

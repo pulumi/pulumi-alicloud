@@ -19,14 +19,14 @@ public final class RouteEnvironmentInfoArgs extends com.pulumi.resources.Resourc
     public static final RouteEnvironmentInfoArgs Empty = new RouteEnvironmentInfoArgs();
 
     /**
-     * The alias of the environment name.
+     * (String) The alias of the environment name.
      * 
      */
     @Import(name="alias")
     private @Nullable Output<String> alias;
 
     /**
-     * @return The alias of the environment name.
+     * @return (String) The alias of the environment name.
      * 
      */
     public Optional<Output<String>> alias() {
@@ -64,14 +64,14 @@ public final class RouteEnvironmentInfoArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The name of the second-level domain name.
+     * (String) The name of the second-level domain name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the second-level domain name.
+     * @return (String) The name of the second-level domain name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -122,7 +122,7 @@ public final class RouteEnvironmentInfoArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param alias The alias of the environment name.
+         * @param alias (String) The alias of the environment name.
          * 
          * @return builder
          * 
@@ -133,7 +133,7 @@ public final class RouteEnvironmentInfoArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param alias The alias of the environment name.
+         * @param alias (String) The alias of the environment name.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class RouteEnvironmentInfoArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class RouteEnvironmentInfoArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param name The name of the second-level domain name.
+         * @param name (String) The name of the second-level domain name.
          * 
          * @return builder
          * 

@@ -4,7 +4,7 @@
 package com.pulumi.alicloud.fc.outputs;
 
 import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionCustomContainerConfig;
-import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionCustomDns;
+import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionCustomDn;
 import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionCustomRuntimeConfig;
 import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionGpuConfig;
 import com.pulumi.alicloud.fc.outputs.GetV3FunctionsFunctionInstanceLifecycleConfig;
@@ -28,17 +28,17 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunction {
     /**
-     * @return The code package size of the function returned by the system, in byte Example : 1024
+     * @return (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     private Integer codeSize;
     /**
-     * @return The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+     * @return (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
      * 
      */
     private Double cpu;
     /**
-     * @return The creation time of the function.
+     * @return (String) The creation time of the function.
      * 
      */
     private String createTime;
@@ -46,44 +46,44 @@ public final class GetV3FunctionsFunction {
      * @return The configuration of the custom container runtime. After the configuration is successful, the function can use the custom container image to execute the function. code and customContainerConfig.
      * 
      */
-    private GetV3FunctionsFunctionCustomContainerConfig customContainerConfig;
+    private List<GetV3FunctionsFunctionCustomContainerConfig> customContainerConfigs;
     /**
      * @return Function custom DNS configuration
      * 
      */
-    private GetV3FunctionsFunctionCustomDns customDns;
+    private List<GetV3FunctionsFunctionCustomDn> customDns;
     /**
      * @return Customize the runtime configuration.
      * 
      */
-    private GetV3FunctionsFunctionCustomRuntimeConfig customRuntimeConfig;
+    private List<GetV3FunctionsFunctionCustomRuntimeConfig> customRuntimeConfigs;
     /**
-     * @return The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+     * @return (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
      * 
      */
     private String description;
     /**
-     * @return The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+     * @return (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
      * 
      */
     private Integer diskSize;
     /**
-     * @return The environment variable set for the function, you can get the value of the environment variable in the function.
+     * @return (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
      * 
      */
     private Map<String,String> environmentVariables;
     /**
-     * @return ARN of function
+     * @return (String) ARN of function
      * 
      */
     private String functionArn;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String functionId;
     /**
-     * @return The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+     * @return (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
      * 
      */
     private String functionName;
@@ -91,29 +91,29 @@ public final class GetV3FunctionsFunction {
      * @return Function GPU configuration.
      * 
      */
-    private GetV3FunctionsFunctionGpuConfig gpuConfig;
+    private List<GetV3FunctionsFunctionGpuConfig> gpuConfigs;
     /**
-     * @return The execution entry of the callback method, which is similar to the request handler.
+     * @return (String) The execution entry of the callback method, which is similar to the request handler.
      * 
      */
     private String handler;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+     * @return (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
      * 
      */
     private Integer idleTimeout;
     /**
-     * @return Maximum instance concurrency.
+     * @return (Int) Maximum instance concurrency.
      * 
      */
     private Integer instanceConcurrency;
     /**
-     * @return Instance isolation mode
+     * @return (String) Instance isolation mode
      * 
      */
     private String instanceIsolationMode;
@@ -121,9 +121,9 @@ public final class GetV3FunctionsFunction {
      * @return Instance lifecycle callback method configuration.
      * 
      */
-    private GetV3FunctionsFunctionInstanceLifecycleConfig instanceLifecycleConfig;
+    private List<GetV3FunctionsFunctionInstanceLifecycleConfig> instanceLifecycleConfigs;
     /**
-     * @return Allow function to access public network
+     * @return (Bool) Allow function to access public network
      * 
      */
     private Boolean internetAccess;
@@ -131,24 +131,24 @@ public final class GetV3FunctionsFunction {
      * @return Invocation Restriction Detail
      * 
      */
-    private GetV3FunctionsFunctionInvocationRestriction invocationRestriction;
+    private List<GetV3FunctionsFunctionInvocationRestriction> invocationRestrictions;
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * @return (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     private String lastUpdateStatus;
     /**
-     * @return The reason that caused the last function to update the Operation State to the current value
+     * @return (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     private String lastUpdateStatusReason;
     /**
-     * @return Status code of the reason that caused the last function update operation status to the current value
+     * @return (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     private String lastUpdateStatusReasonCode;
@@ -161,9 +161,9 @@ public final class GetV3FunctionsFunction {
      * @return The logs generated by the function are written to the configured Logstore.
      * 
      */
-    private GetV3FunctionsFunctionLogConfig logConfig;
+    private List<GetV3FunctionsFunctionLogConfig> logConfigs;
     /**
-     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * @return (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
      * 
      */
     private Integer memorySize;
@@ -171,59 +171,59 @@ public final class GetV3FunctionsFunction {
      * @return NAS configuration. After this parameter is configured, the function can access the specified NAS resource.
      * 
      */
-    private GetV3FunctionsFunctionNasConfig nasConfig;
+    private List<GetV3FunctionsFunctionNasConfig> nasConfigs;
     /**
      * @return OSS mount configuration
      * 
      */
-    private GetV3FunctionsFunctionOssMountConfig ossMountConfig;
+    private List<GetV3FunctionsFunctionOssMountConfig> ossMountConfigs;
     /**
      * @return Resource Group ID
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+     * @return (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
      * 
      */
     private String role;
     /**
-     * @return Function runtime type
+     * @return (String) Function runtime type
      * 
      */
     private String runtime;
     /**
-     * @return The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+     * @return (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
      * 
      */
     private String sessionAffinity;
     /**
-     * @return When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+     * @return (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
      * 
      */
     private String sessionAffinityConfig;
     /**
-     * @return Function Status
+     * @return (String) Function Status
      * 
      */
     private String state;
     /**
-     * @return The reason why the function is in the current state
+     * @return (String) The reason why the function is in the current state
      * 
      */
     private String stateReason;
     /**
-     * @return The status code of the reason the function is in the current state.
+     * @return (String) The status code of the reason the function is in the current state.
      * 
      */
     private String stateReasonCode;
     /**
-     * @return The tag of the resource
+     * @return (Map) The tag of the resource
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The maximum running time of the function, in seconds.
+     * @return (Int) The timeout time of the callback method, in seconds.
      * 
      */
     private Integer timeout;
@@ -231,30 +231,30 @@ public final class GetV3FunctionsFunction {
      * @return Tracing configuration
      * 
      */
-    private GetV3FunctionsFunctionTracingConfig tracingConfig;
+    private List<GetV3FunctionsFunctionTracingConfig> tracingConfigs;
     /**
      * @return VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
      * 
      */
-    private GetV3FunctionsFunctionVpcConfig vpcConfig;
+    private List<GetV3FunctionsFunctionVpcConfig> vpcConfigs;
 
     private GetV3FunctionsFunction() {}
     /**
-     * @return The code package size of the function returned by the system, in byte Example : 1024
+     * @return (Int) The code package size of the function returned by the system, in byte Example : 1024
      * 
      */
     public Integer codeSize() {
         return this.codeSize;
     }
     /**
-     * @return The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
+     * @return (Float) The CPU specification of the function. The unit is vCPU, which is a multiple of the 0.05 vCPU.
      * 
      */
     public Double cpu() {
         return this.cpu;
     }
     /**
-     * @return The creation time of the function.
+     * @return (String) The creation time of the function.
      * 
      */
     public String createTime() {
@@ -264,60 +264,60 @@ public final class GetV3FunctionsFunction {
      * @return The configuration of the custom container runtime. After the configuration is successful, the function can use the custom container image to execute the function. code and customContainerConfig.
      * 
      */
-    public GetV3FunctionsFunctionCustomContainerConfig customContainerConfig() {
-        return this.customContainerConfig;
+    public List<GetV3FunctionsFunctionCustomContainerConfig> customContainerConfigs() {
+        return this.customContainerConfigs;
     }
     /**
      * @return Function custom DNS configuration
      * 
      */
-    public GetV3FunctionsFunctionCustomDns customDns() {
+    public List<GetV3FunctionsFunctionCustomDn> customDns() {
         return this.customDns;
     }
     /**
      * @return Customize the runtime configuration.
      * 
      */
-    public GetV3FunctionsFunctionCustomRuntimeConfig customRuntimeConfig() {
-        return this.customRuntimeConfig;
+    public List<GetV3FunctionsFunctionCustomRuntimeConfig> customRuntimeConfigs() {
+        return this.customRuntimeConfigs;
     }
     /**
-     * @return The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
+     * @return (String) The description of the function. The function compute system does not use this attribute value, but we recommend that you set a concise and clear description for the function.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
+     * @return (Int) The disk specification of the function, in MB. The optional value is 512 MB or 10240MB.
      * 
      */
     public Integer diskSize() {
         return this.diskSize;
     }
     /**
-     * @return The environment variable set for the function, you can get the value of the environment variable in the function.
+     * @return (Map) The environment variable set for the function, you can get the value of the environment variable in the function.
      * 
      */
     public Map<String,String> environmentVariables() {
         return this.environmentVariables;
     }
     /**
-     * @return ARN of function
+     * @return (String) ARN of function
      * 
      */
     public String functionArn() {
         return this.functionArn;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String functionId() {
         return this.functionId;
     }
     /**
-     * @return The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
+     * @return (String) The function name. Consists of uppercase and lowercase letters, digits (0 to 9), underscores (_), and dashes (-). It must begin with an English letter (a ~ z), (A ~ Z), or an underscore (_). Case sensitive. The length is 1~128 characters.
      * 
      */
     public String functionName() {
@@ -327,39 +327,39 @@ public final class GetV3FunctionsFunction {
      * @return Function GPU configuration.
      * 
      */
-    public GetV3FunctionsFunctionGpuConfig gpuConfig() {
-        return this.gpuConfig;
+    public List<GetV3FunctionsFunctionGpuConfig> gpuConfigs() {
+        return this.gpuConfigs;
     }
     /**
-     * @return The execution entry of the callback method, which is similar to the request handler.
+     * @return (String) The execution entry of the callback method, which is similar to the request handler.
      * 
      */
     public String handler() {
         return this.handler;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
+     * @return (Int) Destroy an instance when the instance no-request duration exceeds this attribute. -1 means that the threshold is cleared and the system default behavior is used.
      * 
      */
     public Integer idleTimeout() {
         return this.idleTimeout;
     }
     /**
-     * @return Maximum instance concurrency.
+     * @return (Int) Maximum instance concurrency.
      * 
      */
     public Integer instanceConcurrency() {
         return this.instanceConcurrency;
     }
     /**
-     * @return Instance isolation mode
+     * @return (String) Instance isolation mode
      * 
      */
     public String instanceIsolationMode() {
@@ -369,11 +369,11 @@ public final class GetV3FunctionsFunction {
      * @return Instance lifecycle callback method configuration.
      * 
      */
-    public GetV3FunctionsFunctionInstanceLifecycleConfig instanceLifecycleConfig() {
-        return this.instanceLifecycleConfig;
+    public List<GetV3FunctionsFunctionInstanceLifecycleConfig> instanceLifecycleConfigs() {
+        return this.instanceLifecycleConfigs;
     }
     /**
-     * @return Allow function to access public network
+     * @return (Bool) Allow function to access public network
      * 
      */
     public Boolean internetAccess() {
@@ -383,32 +383,32 @@ public final class GetV3FunctionsFunction {
      * @return Invocation Restriction Detail
      * 
      */
-    public GetV3FunctionsFunctionInvocationRestriction invocationRestriction() {
-        return this.invocationRestriction;
+    public List<GetV3FunctionsFunctionInvocationRestriction> invocationRestrictions() {
+        return this.invocationRestrictions;
     }
     /**
-     * @return Last time the function was Updated
+     * @return (String) Last modified time of invocation restriction.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * @return (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      * 
      */
     public String lastUpdateStatus() {
         return this.lastUpdateStatus;
     }
     /**
-     * @return The reason that caused the last function to update the Operation State to the current value
+     * @return (String) The reason that caused the last function to update the Operation State to the current value
      * 
      */
     public String lastUpdateStatusReason() {
         return this.lastUpdateStatusReason;
     }
     /**
-     * @return Status code of the reason that caused the last function update operation status to the current value
+     * @return (String) Status code of the reason that caused the last function update operation status to the current value
      * 
      */
     public String lastUpdateStatusReasonCode() {
@@ -425,11 +425,11 @@ public final class GetV3FunctionsFunction {
      * @return The logs generated by the function are written to the configured Logstore.
      * 
      */
-    public GetV3FunctionsFunctionLogConfig logConfig() {
-        return this.logConfig;
+    public List<GetV3FunctionsFunctionLogConfig> logConfigs() {
+        return this.logConfigs;
     }
     /**
-     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * @return (Int) The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
      * 
      */
     public Integer memorySize() {
@@ -439,15 +439,15 @@ public final class GetV3FunctionsFunction {
      * @return NAS configuration. After this parameter is configured, the function can access the specified NAS resource.
      * 
      */
-    public GetV3FunctionsFunctionNasConfig nasConfig() {
-        return this.nasConfig;
+    public List<GetV3FunctionsFunctionNasConfig> nasConfigs() {
+        return this.nasConfigs;
     }
     /**
      * @return OSS mount configuration
      * 
      */
-    public GetV3FunctionsFunctionOssMountConfig ossMountConfig() {
-        return this.ossMountConfig;
+    public List<GetV3FunctionsFunctionOssMountConfig> ossMountConfigs() {
+        return this.ossMountConfigs;
     }
     /**
      * @return Resource Group ID
@@ -457,63 +457,63 @@ public final class GetV3FunctionsFunction {
         return this.resourceGroupId;
     }
     /**
-     * @return The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
+     * @return (String) The user is authorized to the RAM role of function compute. After the configuration, function compute will assume this role to generate temporary access credentials. In the function, you can use the temporary access credentials of the role to access the specified Alibaba cloud service, such as OSS and OTS
      * 
      */
     public String role() {
         return this.role;
     }
     /**
-     * @return Function runtime type
+     * @return (String) Function runtime type
      * 
      */
     public String runtime() {
         return this.runtime;
     }
     /**
-     * @return The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
+     * @return (String) The affinity policy of the function compute call request. To implement the request affinity of the MCP SSE protocol, set it to MCP_SSE. If Cookie affinity is used, it can be set to GENERATED_COOKIE. If Header affinity is used, it can be set to HEADER_FIELD. If it is not set or set to NONE, the affinity effect is not set, and the request is routed according to the default scheduling policy of the function calculation system.
      * 
      */
     public String sessionAffinity() {
         return this.sessionAffinity;
     }
     /**
-     * @return When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
+     * @return (String) When you set the sessionAffinity affinity type, you need to set the relevant affinity configuration. For example, the MCP_SSE affinity needs to fill in the mcpssessionaffinityconfig configuration. The Cookie affinity needs to be filled with the CookieSessionAffinityConfig configuration, and the Header Field affinity needs to be filled with the HeaderFieldSessionAffinityConfig configuration.
      * 
      */
     public String sessionAffinityConfig() {
         return this.sessionAffinityConfig;
     }
     /**
-     * @return Function Status
+     * @return (String) Function Status
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return The reason why the function is in the current state
+     * @return (String) The reason why the function is in the current state
      * 
      */
     public String stateReason() {
         return this.stateReason;
     }
     /**
-     * @return The status code of the reason the function is in the current state.
+     * @return (String) The status code of the reason the function is in the current state.
      * 
      */
     public String stateReasonCode() {
         return this.stateReasonCode;
     }
     /**
-     * @return The tag of the resource
+     * @return (Map) The tag of the resource
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The maximum running time of the function, in seconds.
+     * @return (Int) The timeout time of the callback method, in seconds.
      * 
      */
     public Integer timeout() {
@@ -523,15 +523,15 @@ public final class GetV3FunctionsFunction {
      * @return Tracing configuration
      * 
      */
-    public GetV3FunctionsFunctionTracingConfig tracingConfig() {
-        return this.tracingConfig;
+    public List<GetV3FunctionsFunctionTracingConfig> tracingConfigs() {
+        return this.tracingConfigs;
     }
     /**
      * @return VPC configuration. After this parameter is configured, the function can access the specified VPC resources.
      * 
      */
-    public GetV3FunctionsFunctionVpcConfig vpcConfig() {
-        return this.vpcConfig;
+    public List<GetV3FunctionsFunctionVpcConfig> vpcConfigs() {
+        return this.vpcConfigs;
     }
 
     public static Builder builder() {
@@ -546,33 +546,33 @@ public final class GetV3FunctionsFunction {
         private Integer codeSize;
         private Double cpu;
         private String createTime;
-        private GetV3FunctionsFunctionCustomContainerConfig customContainerConfig;
-        private GetV3FunctionsFunctionCustomDns customDns;
-        private GetV3FunctionsFunctionCustomRuntimeConfig customRuntimeConfig;
+        private List<GetV3FunctionsFunctionCustomContainerConfig> customContainerConfigs;
+        private List<GetV3FunctionsFunctionCustomDn> customDns;
+        private List<GetV3FunctionsFunctionCustomRuntimeConfig> customRuntimeConfigs;
         private String description;
         private Integer diskSize;
         private Map<String,String> environmentVariables;
         private String functionArn;
         private String functionId;
         private String functionName;
-        private GetV3FunctionsFunctionGpuConfig gpuConfig;
+        private List<GetV3FunctionsFunctionGpuConfig> gpuConfigs;
         private String handler;
         private String id;
         private Integer idleTimeout;
         private Integer instanceConcurrency;
         private String instanceIsolationMode;
-        private GetV3FunctionsFunctionInstanceLifecycleConfig instanceLifecycleConfig;
+        private List<GetV3FunctionsFunctionInstanceLifecycleConfig> instanceLifecycleConfigs;
         private Boolean internetAccess;
-        private GetV3FunctionsFunctionInvocationRestriction invocationRestriction;
+        private List<GetV3FunctionsFunctionInvocationRestriction> invocationRestrictions;
         private String lastModifiedTime;
         private String lastUpdateStatus;
         private String lastUpdateStatusReason;
         private String lastUpdateStatusReasonCode;
         private List<GetV3FunctionsFunctionLayer> layers;
-        private GetV3FunctionsFunctionLogConfig logConfig;
+        private List<GetV3FunctionsFunctionLogConfig> logConfigs;
         private Integer memorySize;
-        private GetV3FunctionsFunctionNasConfig nasConfig;
-        private GetV3FunctionsFunctionOssMountConfig ossMountConfig;
+        private List<GetV3FunctionsFunctionNasConfig> nasConfigs;
+        private List<GetV3FunctionsFunctionOssMountConfig> ossMountConfigs;
         private String resourceGroupId;
         private String role;
         private String runtime;
@@ -583,41 +583,41 @@ public final class GetV3FunctionsFunction {
         private String stateReasonCode;
         private Map<String,String> tags;
         private Integer timeout;
-        private GetV3FunctionsFunctionTracingConfig tracingConfig;
-        private GetV3FunctionsFunctionVpcConfig vpcConfig;
+        private List<GetV3FunctionsFunctionTracingConfig> tracingConfigs;
+        private List<GetV3FunctionsFunctionVpcConfig> vpcConfigs;
         public Builder() {}
         public Builder(GetV3FunctionsFunction defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.codeSize = defaults.codeSize;
     	      this.cpu = defaults.cpu;
     	      this.createTime = defaults.createTime;
-    	      this.customContainerConfig = defaults.customContainerConfig;
+    	      this.customContainerConfigs = defaults.customContainerConfigs;
     	      this.customDns = defaults.customDns;
-    	      this.customRuntimeConfig = defaults.customRuntimeConfig;
+    	      this.customRuntimeConfigs = defaults.customRuntimeConfigs;
     	      this.description = defaults.description;
     	      this.diskSize = defaults.diskSize;
     	      this.environmentVariables = defaults.environmentVariables;
     	      this.functionArn = defaults.functionArn;
     	      this.functionId = defaults.functionId;
     	      this.functionName = defaults.functionName;
-    	      this.gpuConfig = defaults.gpuConfig;
+    	      this.gpuConfigs = defaults.gpuConfigs;
     	      this.handler = defaults.handler;
     	      this.id = defaults.id;
     	      this.idleTimeout = defaults.idleTimeout;
     	      this.instanceConcurrency = defaults.instanceConcurrency;
     	      this.instanceIsolationMode = defaults.instanceIsolationMode;
-    	      this.instanceLifecycleConfig = defaults.instanceLifecycleConfig;
+    	      this.instanceLifecycleConfigs = defaults.instanceLifecycleConfigs;
     	      this.internetAccess = defaults.internetAccess;
-    	      this.invocationRestriction = defaults.invocationRestriction;
+    	      this.invocationRestrictions = defaults.invocationRestrictions;
     	      this.lastModifiedTime = defaults.lastModifiedTime;
     	      this.lastUpdateStatus = defaults.lastUpdateStatus;
     	      this.lastUpdateStatusReason = defaults.lastUpdateStatusReason;
     	      this.lastUpdateStatusReasonCode = defaults.lastUpdateStatusReasonCode;
     	      this.layers = defaults.layers;
-    	      this.logConfig = defaults.logConfig;
+    	      this.logConfigs = defaults.logConfigs;
     	      this.memorySize = defaults.memorySize;
-    	      this.nasConfig = defaults.nasConfig;
-    	      this.ossMountConfig = defaults.ossMountConfig;
+    	      this.nasConfigs = defaults.nasConfigs;
+    	      this.ossMountConfigs = defaults.ossMountConfigs;
     	      this.resourceGroupId = defaults.resourceGroupId;
     	      this.role = defaults.role;
     	      this.runtime = defaults.runtime;
@@ -628,8 +628,8 @@ public final class GetV3FunctionsFunction {
     	      this.stateReasonCode = defaults.stateReasonCode;
     	      this.tags = defaults.tags;
     	      this.timeout = defaults.timeout;
-    	      this.tracingConfig = defaults.tracingConfig;
-    	      this.vpcConfig = defaults.vpcConfig;
+    	      this.tracingConfigs = defaults.tracingConfigs;
+    	      this.vpcConfigs = defaults.vpcConfigs;
         }
 
         @CustomType.Setter
@@ -657,28 +657,37 @@ public final class GetV3FunctionsFunction {
             return this;
         }
         @CustomType.Setter
-        public Builder customContainerConfig(GetV3FunctionsFunctionCustomContainerConfig customContainerConfig) {
-            if (customContainerConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "customContainerConfig");
+        public Builder customContainerConfigs(List<GetV3FunctionsFunctionCustomContainerConfig> customContainerConfigs) {
+            if (customContainerConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "customContainerConfigs");
             }
-            this.customContainerConfig = customContainerConfig;
+            this.customContainerConfigs = customContainerConfigs;
             return this;
         }
+        public Builder customContainerConfigs(GetV3FunctionsFunctionCustomContainerConfig... customContainerConfigs) {
+            return customContainerConfigs(List.of(customContainerConfigs));
+        }
         @CustomType.Setter
-        public Builder customDns(GetV3FunctionsFunctionCustomDns customDns) {
+        public Builder customDns(List<GetV3FunctionsFunctionCustomDn> customDns) {
             if (customDns == null) {
               throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "customDns");
             }
             this.customDns = customDns;
             return this;
         }
+        public Builder customDns(GetV3FunctionsFunctionCustomDn... customDns) {
+            return customDns(List.of(customDns));
+        }
         @CustomType.Setter
-        public Builder customRuntimeConfig(GetV3FunctionsFunctionCustomRuntimeConfig customRuntimeConfig) {
-            if (customRuntimeConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "customRuntimeConfig");
+        public Builder customRuntimeConfigs(List<GetV3FunctionsFunctionCustomRuntimeConfig> customRuntimeConfigs) {
+            if (customRuntimeConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "customRuntimeConfigs");
             }
-            this.customRuntimeConfig = customRuntimeConfig;
+            this.customRuntimeConfigs = customRuntimeConfigs;
             return this;
+        }
+        public Builder customRuntimeConfigs(GetV3FunctionsFunctionCustomRuntimeConfig... customRuntimeConfigs) {
+            return customRuntimeConfigs(List.of(customRuntimeConfigs));
         }
         @CustomType.Setter
         public Builder description(String description) {
@@ -729,12 +738,15 @@ public final class GetV3FunctionsFunction {
             return this;
         }
         @CustomType.Setter
-        public Builder gpuConfig(GetV3FunctionsFunctionGpuConfig gpuConfig) {
-            if (gpuConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "gpuConfig");
+        public Builder gpuConfigs(List<GetV3FunctionsFunctionGpuConfig> gpuConfigs) {
+            if (gpuConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "gpuConfigs");
             }
-            this.gpuConfig = gpuConfig;
+            this.gpuConfigs = gpuConfigs;
             return this;
+        }
+        public Builder gpuConfigs(GetV3FunctionsFunctionGpuConfig... gpuConfigs) {
+            return gpuConfigs(List.of(gpuConfigs));
         }
         @CustomType.Setter
         public Builder handler(String handler) {
@@ -777,12 +789,15 @@ public final class GetV3FunctionsFunction {
             return this;
         }
         @CustomType.Setter
-        public Builder instanceLifecycleConfig(GetV3FunctionsFunctionInstanceLifecycleConfig instanceLifecycleConfig) {
-            if (instanceLifecycleConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "instanceLifecycleConfig");
+        public Builder instanceLifecycleConfigs(List<GetV3FunctionsFunctionInstanceLifecycleConfig> instanceLifecycleConfigs) {
+            if (instanceLifecycleConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "instanceLifecycleConfigs");
             }
-            this.instanceLifecycleConfig = instanceLifecycleConfig;
+            this.instanceLifecycleConfigs = instanceLifecycleConfigs;
             return this;
+        }
+        public Builder instanceLifecycleConfigs(GetV3FunctionsFunctionInstanceLifecycleConfig... instanceLifecycleConfigs) {
+            return instanceLifecycleConfigs(List.of(instanceLifecycleConfigs));
         }
         @CustomType.Setter
         public Builder internetAccess(Boolean internetAccess) {
@@ -793,12 +808,15 @@ public final class GetV3FunctionsFunction {
             return this;
         }
         @CustomType.Setter
-        public Builder invocationRestriction(GetV3FunctionsFunctionInvocationRestriction invocationRestriction) {
-            if (invocationRestriction == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "invocationRestriction");
+        public Builder invocationRestrictions(List<GetV3FunctionsFunctionInvocationRestriction> invocationRestrictions) {
+            if (invocationRestrictions == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "invocationRestrictions");
             }
-            this.invocationRestriction = invocationRestriction;
+            this.invocationRestrictions = invocationRestrictions;
             return this;
+        }
+        public Builder invocationRestrictions(GetV3FunctionsFunctionInvocationRestriction... invocationRestrictions) {
+            return invocationRestrictions(List.of(invocationRestrictions));
         }
         @CustomType.Setter
         public Builder lastModifiedTime(String lastModifiedTime) {
@@ -844,12 +862,15 @@ public final class GetV3FunctionsFunction {
             return layers(List.of(layers));
         }
         @CustomType.Setter
-        public Builder logConfig(GetV3FunctionsFunctionLogConfig logConfig) {
-            if (logConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "logConfig");
+        public Builder logConfigs(List<GetV3FunctionsFunctionLogConfig> logConfigs) {
+            if (logConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "logConfigs");
             }
-            this.logConfig = logConfig;
+            this.logConfigs = logConfigs;
             return this;
+        }
+        public Builder logConfigs(GetV3FunctionsFunctionLogConfig... logConfigs) {
+            return logConfigs(List.of(logConfigs));
         }
         @CustomType.Setter
         public Builder memorySize(Integer memorySize) {
@@ -860,20 +881,26 @@ public final class GetV3FunctionsFunction {
             return this;
         }
         @CustomType.Setter
-        public Builder nasConfig(GetV3FunctionsFunctionNasConfig nasConfig) {
-            if (nasConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "nasConfig");
+        public Builder nasConfigs(List<GetV3FunctionsFunctionNasConfig> nasConfigs) {
+            if (nasConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "nasConfigs");
             }
-            this.nasConfig = nasConfig;
+            this.nasConfigs = nasConfigs;
             return this;
         }
+        public Builder nasConfigs(GetV3FunctionsFunctionNasConfig... nasConfigs) {
+            return nasConfigs(List.of(nasConfigs));
+        }
         @CustomType.Setter
-        public Builder ossMountConfig(GetV3FunctionsFunctionOssMountConfig ossMountConfig) {
-            if (ossMountConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "ossMountConfig");
+        public Builder ossMountConfigs(List<GetV3FunctionsFunctionOssMountConfig> ossMountConfigs) {
+            if (ossMountConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "ossMountConfigs");
             }
-            this.ossMountConfig = ossMountConfig;
+            this.ossMountConfigs = ossMountConfigs;
             return this;
+        }
+        public Builder ossMountConfigs(GetV3FunctionsFunctionOssMountConfig... ossMountConfigs) {
+            return ossMountConfigs(List.of(ossMountConfigs));
         }
         @CustomType.Setter
         public Builder resourceGroupId(String resourceGroupId) {
@@ -956,53 +983,59 @@ public final class GetV3FunctionsFunction {
             return this;
         }
         @CustomType.Setter
-        public Builder tracingConfig(GetV3FunctionsFunctionTracingConfig tracingConfig) {
-            if (tracingConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "tracingConfig");
+        public Builder tracingConfigs(List<GetV3FunctionsFunctionTracingConfig> tracingConfigs) {
+            if (tracingConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "tracingConfigs");
             }
-            this.tracingConfig = tracingConfig;
+            this.tracingConfigs = tracingConfigs;
             return this;
         }
+        public Builder tracingConfigs(GetV3FunctionsFunctionTracingConfig... tracingConfigs) {
+            return tracingConfigs(List.of(tracingConfigs));
+        }
         @CustomType.Setter
-        public Builder vpcConfig(GetV3FunctionsFunctionVpcConfig vpcConfig) {
-            if (vpcConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "vpcConfig");
+        public Builder vpcConfigs(List<GetV3FunctionsFunctionVpcConfig> vpcConfigs) {
+            if (vpcConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunction", "vpcConfigs");
             }
-            this.vpcConfig = vpcConfig;
+            this.vpcConfigs = vpcConfigs;
             return this;
+        }
+        public Builder vpcConfigs(GetV3FunctionsFunctionVpcConfig... vpcConfigs) {
+            return vpcConfigs(List.of(vpcConfigs));
         }
         public GetV3FunctionsFunction build() {
             final var _resultValue = new GetV3FunctionsFunction();
             _resultValue.codeSize = codeSize;
             _resultValue.cpu = cpu;
             _resultValue.createTime = createTime;
-            _resultValue.customContainerConfig = customContainerConfig;
+            _resultValue.customContainerConfigs = customContainerConfigs;
             _resultValue.customDns = customDns;
-            _resultValue.customRuntimeConfig = customRuntimeConfig;
+            _resultValue.customRuntimeConfigs = customRuntimeConfigs;
             _resultValue.description = description;
             _resultValue.diskSize = diskSize;
             _resultValue.environmentVariables = environmentVariables;
             _resultValue.functionArn = functionArn;
             _resultValue.functionId = functionId;
             _resultValue.functionName = functionName;
-            _resultValue.gpuConfig = gpuConfig;
+            _resultValue.gpuConfigs = gpuConfigs;
             _resultValue.handler = handler;
             _resultValue.id = id;
             _resultValue.idleTimeout = idleTimeout;
             _resultValue.instanceConcurrency = instanceConcurrency;
             _resultValue.instanceIsolationMode = instanceIsolationMode;
-            _resultValue.instanceLifecycleConfig = instanceLifecycleConfig;
+            _resultValue.instanceLifecycleConfigs = instanceLifecycleConfigs;
             _resultValue.internetAccess = internetAccess;
-            _resultValue.invocationRestriction = invocationRestriction;
+            _resultValue.invocationRestrictions = invocationRestrictions;
             _resultValue.lastModifiedTime = lastModifiedTime;
             _resultValue.lastUpdateStatus = lastUpdateStatus;
             _resultValue.lastUpdateStatusReason = lastUpdateStatusReason;
             _resultValue.lastUpdateStatusReasonCode = lastUpdateStatusReasonCode;
             _resultValue.layers = layers;
-            _resultValue.logConfig = logConfig;
+            _resultValue.logConfigs = logConfigs;
             _resultValue.memorySize = memorySize;
-            _resultValue.nasConfig = nasConfig;
-            _resultValue.ossMountConfig = ossMountConfig;
+            _resultValue.nasConfigs = nasConfigs;
+            _resultValue.ossMountConfigs = ossMountConfigs;
             _resultValue.resourceGroupId = resourceGroupId;
             _resultValue.role = role;
             _resultValue.runtime = runtime;
@@ -1013,8 +1046,8 @@ public final class GetV3FunctionsFunction {
             _resultValue.stateReasonCode = stateReasonCode;
             _resultValue.tags = tags;
             _resultValue.timeout = timeout;
-            _resultValue.tracingConfig = tracingConfig;
-            _resultValue.vpcConfig = vpcConfig;
+            _resultValue.tracingConfigs = tracingConfigs;
+            _resultValue.vpcConfigs = vpcConfigs;
             return _resultValue;
         }
     }

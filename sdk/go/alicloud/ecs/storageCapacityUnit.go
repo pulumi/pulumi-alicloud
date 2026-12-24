@@ -37,7 +37,7 @@ import (
 //			_, err := ecs.NewStorageCapacityUnit(ctx, "default", &ecs.StorageCapacityUnitArgs{
 //				Capacity:                pulumi.Int(20),
 //				Description:             pulumi.String("tftestdescription"),
-//				StorageCapacityUnitName: pulumi.String("tftestname"),
+//				StorageCapacityUnitName: pulumi.String("tf-example-name"),
 //			})
 //			if err != nil {
 //				return err
@@ -70,9 +70,11 @@ type StorageCapacityUnit struct {
 	Period pulumi.IntOutput `pulumi:"period"`
 	// The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit pulumi.StringOutput `pulumi:"periodUnit"`
-	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
 	StartTime pulumi.StringOutput `pulumi:"startTime"`
-	// The status of Storage Capacity Unit.
+	// (String) The status of Storage Capacity Unit.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The name of the Storage Capacity Unit.
 	StorageCapacityUnitName pulumi.StringOutput `pulumi:"storageCapacityUnitName"`
@@ -121,9 +123,11 @@ type storageCapacityUnitState struct {
 	Period *int `pulumi:"period"`
 	// The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
 	StartTime *string `pulumi:"startTime"`
-	// The status of Storage Capacity Unit.
+	// (String) The status of Storage Capacity Unit.
 	Status *string `pulumi:"status"`
 	// The name of the Storage Capacity Unit.
 	StorageCapacityUnitName *string `pulumi:"storageCapacityUnitName"`
@@ -140,9 +144,11 @@ type StorageCapacityUnitState struct {
 	Period pulumi.IntPtrInput
 	// The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit pulumi.StringPtrInput
-	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
 	StartTime pulumi.StringPtrInput
-	// The status of Storage Capacity Unit.
+	// (String) The status of Storage Capacity Unit.
 	Status pulumi.StringPtrInput
 	// The name of the Storage Capacity Unit.
 	StorageCapacityUnitName pulumi.StringPtrInput
@@ -169,7 +175,9 @@ type storageCapacityUnitArgs struct {
 	Period *int `pulumi:"period"`
 	// The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
 	StartTime *string `pulumi:"startTime"`
 	// The name of the Storage Capacity Unit.
 	StorageCapacityUnitName *string `pulumi:"storageCapacityUnitName"`
@@ -187,7 +195,9 @@ type StorageCapacityUnitArgs struct {
 	Period pulumi.IntPtrInput
 	// The unit of the validity period of the Storage Capacity Unit. Default value: `Month`. Valid values: `Month`, `Year`.
 	PeriodUnit pulumi.StringPtrInput
-	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+	// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
 	StartTime pulumi.StringPtrInput
 	// The name of the Storage Capacity Unit.
 	StorageCapacityUnitName pulumi.StringPtrInput
@@ -302,12 +312,14 @@ func (o StorageCapacityUnitOutput) PeriodUnit() pulumi.StringOutput {
 	return o.ApplyT(func(v *StorageCapacityUnit) pulumi.StringOutput { return v.PeriodUnit }).(pulumi.StringOutput)
 }
 
-// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC. **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
+// The time when the Storage Capacity Unit takes effect. It cannot be earlier than or more than six months later than the time when the Storage Capacity Unit is created. Specify the time in the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time must be in UTC.
+//
+// > **NOTE:** This parameter is empty by default. The Storage Capacity Unit immediately takes effect after it is created.
 func (o StorageCapacityUnitOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *StorageCapacityUnit) pulumi.StringOutput { return v.StartTime }).(pulumi.StringOutput)
 }
 
-// The status of Storage Capacity Unit.
+// (String) The status of Storage Capacity Unit.
 func (o StorageCapacityUnitOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *StorageCapacityUnit) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

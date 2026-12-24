@@ -90,7 +90,9 @@ export interface GetRolesArgs {
      */
     policyName?: string;
     /**
-     * The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+     * The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+     *
+     * > **NOTE:** `policyType` takes effect only when `policyName` is set.
      */
     policyType?: string;
     /**
@@ -110,18 +112,18 @@ export interface GetRolesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * (Available since v1.42.0) A list of Role names.
+     * (List, Available since v1.42.0) A list of Role names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly policyName?: string;
     readonly policyType?: string;
     /**
-     * A list of Role. Each element contains the following attributes:
+     * A list of Role.
      */
     readonly roles: outputs.ram.GetRolesRole[];
     /**
-     * (Available since v1.262.1) The tags of the RAM role.
+     * (Map, Available since v1.262.1) The tags of the RAM role.
      */
     readonly tags?: {[key: string]: string};
 }
@@ -209,7 +211,9 @@ export interface GetRolesOutputArgs {
      */
     policyName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+     * The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+     *
+     * > **NOTE:** `policyType` takes effect only when `policyName` is set.
      */
     policyType?: pulumi.Input<string | undefined>;
     /**

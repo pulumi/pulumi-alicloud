@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEcsKeyPairsResult {
     /**
-     * @return The fingerprint of the Key Pair.
+     * @return (String) The fingerprint of the Key Pair.
      * 
      */
     private @Nullable String fingerPrint;
@@ -28,7 +28,7 @@ public final class GetEcsKeyPairsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return (Deprecated since v1.121.0) A list of Ecs Key Pairs. Each element contains the following attributes:
+     * @return (Deprecated since v1.121.0) A list of Ecs Key Pairs.
      * 
      * @deprecated Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
      * 
@@ -37,30 +37,30 @@ public final class GetEcsKeyPairsResult {
     private List<GetEcsKeyPairsKeyPair> keyPairs;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Key Pair names.
+     * @return (List) A list of Key Pair names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Ecs Key Pairs. Each element contains the following attributes:
+     * @return A list of Ecs Key Pairs.
      * 
      */
     private List<GetEcsKeyPairsPair> pairs;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The tags of the Key Pair.
+     * @return (Map) The tags of the Key Pair.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetEcsKeyPairsResult() {}
     /**
-     * @return The fingerprint of the Key Pair.
+     * @return (String) The fingerprint of the Key Pair.
      * 
      */
     public Optional<String> fingerPrint() {
@@ -77,7 +77,7 @@ public final class GetEcsKeyPairsResult {
         return this.ids;
     }
     /**
-     * @return (Deprecated since v1.121.0) A list of Ecs Key Pairs. Each element contains the following attributes:
+     * @return (Deprecated since v1.121.0) A list of Ecs Key Pairs.
      * 
      * @deprecated Field `keyPairs` has been deprecated from provider version 1.121.0. New field `pairs` instead.
      * 
@@ -90,7 +90,7 @@ public final class GetEcsKeyPairsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Key Pair names.
+     * @return (List) A list of Key Pair names.
      * 
      */
     public List<String> names() {
@@ -100,21 +100,21 @@ public final class GetEcsKeyPairsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Ecs Key Pairs. Each element contains the following attributes:
+     * @return A list of Ecs Key Pairs.
      * 
      */
     public List<GetEcsKeyPairsPair> pairs() {
         return this.pairs;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The tags of the Key Pair.
+     * @return (Map) The tags of the Key Pair.
      * 
      */
     public Map<String,String> tags() {

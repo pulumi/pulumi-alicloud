@@ -6,6 +6,7 @@ package com.pulumi.alicloud.ecs;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.ecs.ElasticityAssuranceArgs;
 import com.pulumi.alicloud.ecs.inputs.ElasticityAssuranceState;
+import com.pulumi.alicloud.ecs.outputs.ElasticityAssuranceRecurrenceRule;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
@@ -24,6 +25,8 @@ import javax.annotation.Nullable;
  * For information about ECS Elasticity Assurance and how to use it, see [What is Elasticity Assurance](https://www.alibabacloud.com/help/en/elastic-compute-service/latest/createelasticityassurance).
  * 
  * &gt; **NOTE:** Available since v1.196.0.
+ * 
+ * &gt; **NOTE:** Read and Update API calls in this resource use the shared bounded retry policy: throttling errors are retried until the operation timeout, transient infrastructure errors up to `3` times, and generic server errors up to `2` times for reads or `1` time for writes before the service error is returned. Create and Delete retain their existing lifecycle retry behavior.
  * 
  * ## Example Usage
  * 
@@ -63,6 +66,8 @@ import javax.annotation.Nullable;
  * 
  *         final var defaultGetInstanceTypes = EcsFunctions.getInstanceTypes(GetInstanceTypesArgs.builder()
  *             .instanceTypeFamily("ecs.c6")
+ *             .cpuCoreCount(2)
+ *             .memorySize(4.0)
  *             .build());
  * 
  *         var defaultElasticityAssurance = new ElasticityAssurance("defaultElasticityAssurance", ElasticityAssuranceArgs.builder()
@@ -72,7 +77,7 @@ import javax.annotation.Nullable;
  *             .privatePoolOptionsName(name)
  *             .period(1)
  *             .privatePoolOptionsMatchCriteria("Open")
- *             .instanceType(defaultGetInstanceTypes.instanceTypes()[0].id())
+ *             .instanceTypes(defaultGetInstanceTypes.instanceTypes()[0].id())
  *             .periodUnit("Month")
  *             .assuranceTimes("Unlimited")
  *             .resourceGroupId(default_.ids()[0])
@@ -97,14 +102,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/elasticityAssurance:ElasticityAssurance")
 public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
     /**
-     * The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+     * The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
      * 
      */
     @Export(name="assuranceTimes", refs={String.class}, tree="[0]")
     private Output<String> assuranceTimes;
 
     /**
-     * @return The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+     * @return The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
      * 
      */
     public Output<String> assuranceTimes() {
@@ -133,7 +138,7 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+     * The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
      * - Default value when `PeriodUnit` is set to Month: 1.
      * - Default value when `PeriodUnit` is set to Year: 12.
      * 
@@ -144,7 +149,7 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> autoRenewPeriod;
 
     /**
-     * @return The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+     * @return The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
      * - Default value when `PeriodUnit` is set to Month: 1.
      * - Default value when `PeriodUnit` is set to Year: 12.
      * 
@@ -159,7 +164,7 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
      * - Month: Month
      * - Year: Year
      * 
-     * Default value: Year
+     * Default value: `Year`
      * 
      */
     @Export(name="autoRenewPeriodUnit", refs={String.class}, tree="[0]")
@@ -170,7 +175,7 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
      * - Month: Month
      * - Year: Year
      * 
-     * Default value: Year
+     * Default value: `Year`
      * 
      */
     public Output<String> autoRenewPeriodUnit() {
@@ -191,56 +196,60 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      * 
      */
     @Export(name="elasticityAssuranceId", refs={String.class}, tree="[0]")
     private Output<String> elasticityAssuranceId;
 
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public Output<String> elasticityAssuranceId() {
         return this.elasticityAssuranceId;
     }
     /**
-     * Flexible guarantee service failure time.
+     * (String) Flexible guarantee service failure time.
      * 
      */
     @Export(name="endTime", refs={String.class}, tree="[0]")
     private Output<String> endTime;
 
     /**
-     * @return Flexible guarantee service failure time.
+     * @return (String) Flexible guarantee service failure time.
      * 
      */
     public Output<String> endTime() {
         return this.endTime;
     }
     /**
-     * The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+     * The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+     * 
+     * &gt; **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
      * 
      */
     @Export(name="instanceAmount", refs={Integer.class}, tree="[0]")
     private Output<Integer> instanceAmount;
 
     /**
-     * @return The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+     * @return The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+     * 
+     * &gt; **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
      * 
      */
     public Output<Integer> instanceAmount() {
         return this.instanceAmount;
     }
     /**
-     * The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+     * (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
      * 
      */
     @Export(name="instanceChargeType", refs={String.class}, tree="[0]")
     private Output<String> instanceChargeType;
 
     /**
-     * @return The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
+     * @return (String) The billing method of the instance. Possible value: PostPaid. Currently, only pay-as-you-go is supported.
      * 
      */
     public Output<String> instanceChargeType() {
@@ -250,43 +259,65 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
      * Instance type. Currently, only one instance type is supported.
      * 
      */
-    @Export(name="instanceType", refs={String.class}, tree="[0]")
-    private Output<String> instanceType;
+    @Export(name="instanceTypes", refs={List.class,String.class}, tree="[0,1]")
+    private Output<List<String>> instanceTypes;
 
     /**
      * @return Instance type. Currently, only one instance type is supported.
      * 
      */
-    public Output<String> instanceType() {
-        return this.instanceType;
+    public Output<List<String>> instanceTypes() {
+        return this.instanceTypes;
     }
     /**
-     * Length of purchase. The unit of duration is determined by the &#39;period_unit&#39; parameter. Default value: 1.
+     * Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
      * - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+     * - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+     * - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+     * - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+     * - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> period;
 
     /**
-     * @return Length of purchase. The unit of duration is determined by the &#39;period_unit&#39; parameter. Default value: 1.
+     * @return Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
      * - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+     * - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+     * - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+     * - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+     * - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
      * 
      */
     public Output<Optional<Integer>> period() {
         return Codegen.optional(this.period);
     }
     /**
-     * Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+     * (Bool, Available since v2.8.0) Whether `period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `period` (even to the derived value) clears this flag and marks the period as configured.
+     * 
+     */
+    @Export(name="periodDerived", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> periodDerived;
+
+    /**
+     * @return (Bool, Available since v2.8.0) Whether `period` was derived from the remote start and end times during import or refresh instead of being configured. A derived value can be replaced once by a configured `period` in state without recreating the assurance; the replacement does not change the purchased duration on the service. Explicitly configuring `period` (even to the derived value) clears this flag and marks the period as configured.
+     * 
+     */
+    public Output<Boolean> periodDerived() {
+        return this.periodDerived;
+    }
+    /**
+     * Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodUnit;
 
     /**
-     * @return Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+     * @return Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
      * 
      */
     public Output<Optional<String>> periodUnit() {
@@ -321,14 +352,28 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
         return this.privatePoolOptionsName;
     }
     /**
-     * (Available since v1.261.0) The region ID of the elasticity assurance.
+     * The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+     * 
+     */
+    @Export(name="recurrenceRules", refs={List.class,ElasticityAssuranceRecurrenceRule.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<ElasticityAssuranceRecurrenceRule>> recurrenceRules;
+
+    /**
+     * @return The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+     * 
+     */
+    public Output<Optional<List<ElasticityAssuranceRecurrenceRule>>> recurrenceRules() {
+        return Codegen.optional(this.recurrenceRules);
+    }
+    /**
+     * (String, Available since v1.261.0) The region ID of the elasticity assurance.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.261.0) The region ID of the elasticity assurance.
+     * @return (String, Available since v1.261.0) The region ID of the elasticity assurance.
      * 
      */
     public Output<String> regionId() {
@@ -363,28 +408,28 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
         return this.startTime;
     }
     /**
-     * Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     @Export(name="startTimeType", refs={String.class}, tree="[0]")
     private Output<String> startTimeType;
 
     /**
-     * @return Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * @return (String) Flexible guarantee effective way. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     public Output<String> startTimeType() {
         return this.startTimeType;
     }
     /**
-     * The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+     * (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+     * @return (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
      * 
      */
     public Output<String> status() {
@@ -405,14 +450,14 @@ public class ElasticityAssurance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * This parameter is not yet available.
+     * (Int) This parameter is not yet available.
      * 
      */
     @Export(name="usedAssuranceTimes", refs={Integer.class}, tree="[0]")
     private Output<Integer> usedAssuranceTimes;
 
     /**
-     * @return This parameter is not yet available.
+     * @return (Int) This parameter is not yet available.
      * 
      */
     public Output<Integer> usedAssuranceTimes() {

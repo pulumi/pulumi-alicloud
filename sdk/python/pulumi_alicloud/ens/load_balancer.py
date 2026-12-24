@@ -34,7 +34,7 @@ class LoadBalancerArgs:
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the ENS node.
         :param pulumi.Input[_builtins.str] load_balancer_spec: Specifications of the Server Load Balancer instance. Optional values: elb.s1.small,elb.s3.medium,elb.s2.small,elb.s2.medium,elb.s3.small.
         :param pulumi.Input[_builtins.str] network_id: The network ID of the created edge load balancing (ELB) instance.
-        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the VPC instance belongs.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerBackendServerArgs']]] backend_servers: The list of backend servers. See `backend_servers` below.
         :param pulumi.Input[_builtins.str] load_balancer_name: Name of the Server Load Balancer instance. The length is 1~80 English or Chinese characters. When this parameter is not specified, the system randomly assigns an instance name. Cannot start with http:// and https.
@@ -89,7 +89,7 @@ class LoadBalancerArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -150,13 +150,13 @@ class _LoadBalancerState:
         Input properties used for looking up and filtering LoadBalancer resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerBackendServerArgs']]] backend_servers: The list of backend servers. See `backend_servers` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation Time (UTC) of the load balancing instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation Time (UTC) of the load balancing instance.
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the ENS node.
         :param pulumi.Input[_builtins.str] load_balancer_name: Name of the Server Load Balancer instance. The length is 1~80 English or Chinese characters. When this parameter is not specified, the system randomly assigns an instance name. Cannot start with http:// and https.
         :param pulumi.Input[_builtins.str] load_balancer_spec: Specifications of the Server Load Balancer instance. Optional values: elb.s1.small,elb.s3.medium,elb.s2.small,elb.s2.medium,elb.s3.small.
         :param pulumi.Input[_builtins.str] network_id: The network ID of the created edge load balancing (ELB) instance.
-        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo
-        :param pulumi.Input[_builtins.str] status: The status of the SLB instance.
+        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the SLB instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the VPC instance belongs.
         """
         if backend_servers is not None:
@@ -194,7 +194,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation Time (UTC) of the load balancing instance.
+        (String) The creation Time (UTC) of the load balancing instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -254,7 +254,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -266,7 +266,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the SLB instance.
+        (String) The status of the SLB instance.
         """
         return pulumi.get(self, "status")
 
@@ -360,7 +360,7 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] load_balancer_name: Name of the Server Load Balancer instance. The length is 1~80 English or Chinese characters. When this parameter is not specified, the system randomly assigns an instance name. Cannot start with http:// and https.
         :param pulumi.Input[_builtins.str] load_balancer_spec: Specifications of the Server Load Balancer instance. Optional values: elb.s1.small,elb.s3.medium,elb.s2.small,elb.s2.medium,elb.s3.small.
         :param pulumi.Input[_builtins.str] network_id: The network ID of the created edge load balancing (ELB) instance.
-        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the VPC instance belongs.
         """
         ...
@@ -498,13 +498,13 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerBackendServerArgs', 'LoadBalancerBackendServerArgsDict', 'outputs.LoadBalancerBackendServer']]]] backend_servers: The list of backend servers. See `backend_servers` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation Time (UTC) of the load balancing instance.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation Time (UTC) of the load balancing instance.
         :param pulumi.Input[_builtins.str] ens_region_id: The ID of the ENS node.
         :param pulumi.Input[_builtins.str] load_balancer_name: Name of the Server Load Balancer instance. The length is 1~80 English or Chinese characters. When this parameter is not specified, the system randomly assigns an instance name. Cannot start with http:// and https.
         :param pulumi.Input[_builtins.str] load_balancer_spec: Specifications of the Server Load Balancer instance. Optional values: elb.s1.small,elb.s3.medium,elb.s2.small,elb.s2.medium,elb.s3.small.
         :param pulumi.Input[_builtins.str] network_id: The network ID of the created edge load balancing (ELB) instance.
-        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo
-        :param pulumi.Input[_builtins.str] status: The status of the SLB instance.
+        :param pulumi.Input[_builtins.str] payment_type: Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the SLB instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch to which the VPC instance belongs.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -558,7 +558,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation Time (UTC) of the load balancing instance.
+        (String) The creation Time (UTC) of the load balancing instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -598,7 +598,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+        Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -606,7 +606,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the SLB instance.
+        (String) The status of the SLB instance.
         """
         return pulumi.get(self, "status")
 

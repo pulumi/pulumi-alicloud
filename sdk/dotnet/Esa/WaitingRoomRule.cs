@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> WaitingRoomId { get; private set; } = null!;
 
         /// <summary>
-        /// The rule ID, which can be used to query a specific rule.
+        /// (Int) The rule ID, which can be used to query a specific rule.
         /// </summary>
         [Output("waitingRoomRuleId")]
         public Output<int> WaitingRoomRuleId { get; private set; } = null!;
@@ -252,7 +252,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? WaitingRoomId { get; set; }
 
         /// <summary>
-        /// The rule ID, which can be used to query a specific rule.
+        /// (Int) The rule ID, which can be used to query a specific rule.
         /// </summary>
         [Input("waitingRoomRuleId")]
         public Input<int>? WaitingRoomRuleId { get; set; }

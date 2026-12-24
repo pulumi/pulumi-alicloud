@@ -16,7 +16,7 @@ public final class GetIpamIpamPoolCidrsCidr {
      */
     private String cidr;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -26,7 +26,7 @@ public final class GetIpamIpamPoolCidrsCidr {
      */
     private String ipamPoolId;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
@@ -40,7 +40,7 @@ public final class GetIpamIpamPoolCidrsCidr {
         return this.cidr;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -54,7 +54,7 @@ public final class GetIpamIpamPoolCidrsCidr {
         return this.ipamPoolId;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {

@@ -182,17 +182,17 @@ namespace Pulumi.AliCloud.Ram
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of System Policy IDs.
+        /// (List) A list of System Policy IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of System Policys.
+        /// (List) A list of name of System Policys.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of System Policy Entries. Each element contains the following attributes:
+        /// A list of System Policy Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSystemPolicysPolicyResult> Policys;
 

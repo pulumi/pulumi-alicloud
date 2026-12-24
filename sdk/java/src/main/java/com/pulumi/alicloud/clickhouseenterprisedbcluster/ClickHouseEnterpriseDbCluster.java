@@ -131,56 +131,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:clickhouseenterprisedbcluster/clickHouseEnterpriseDbCluster:ClickHouseEnterpriseDbCluster")
 public class ClickHouseEnterpriseDbCluster extends com.pulumi.resources.CustomResource {
     /**
-     * Instance type.
+     * (String) Instance type.
      * 
      */
     @Export(name="category", refs={String.class}, tree="[0]")
     private Output<String> category;
 
     /**
-     * @return Instance type.
+     * @return (String) Instance type.
      * 
      */
     public Output<String> category() {
         return this.category;
     }
     /**
-     * The billing method.
+     * (String) The billing method.
      * 
      */
     @Export(name="chargeType", refs={String.class}, tree="[0]")
     private Output<String> chargeType;
 
     /**
-     * @return The billing method.
+     * @return (String) The billing method.
      * 
      */
     public Output<String> chargeType() {
         return this.chargeType;
     }
     /**
-     * List of computing group IDs.
+     * (List) List of computing group IDs.
      * 
      */
     @Export(name="computingGroupIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> computingGroupIds;
 
     /**
-     * @return List of computing group IDs.
+     * @return (List) List of computing group IDs.
      * 
      */
     public Output<List<String>> computingGroupIds() {
         return this.computingGroupIds;
     }
     /**
-     * The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+     * (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The cluster creation time, in the format yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public Output<String> createTime() {
@@ -215,28 +215,28 @@ public class ClickHouseEnterpriseDbCluster extends com.pulumi.resources.CustomRe
         return this.endpoints;
     }
     /**
-     * The minor version number of the cluster engine.
+     * (String) The minor version number of the cluster engine.
      * 
      */
     @Export(name="engineMinorVersion", refs={String.class}, tree="[0]")
     private Output<String> engineMinorVersion;
 
     /**
-     * @return The minor version number of the cluster engine.
+     * @return (String) The minor version number of the cluster engine.
      * 
      */
     public Output<String> engineMinorVersion() {
         return this.engineMinorVersion;
     }
     /**
-     * Network type of the instance.
+     * (String) Network type of the instance.
      * 
      */
     @Export(name="instanceNetworkType", refs={String.class}, tree="[0]")
     private Output<String> instanceNetworkType;
 
     /**
-     * @return Network type of the instance.
+     * @return (String) Network type of the instance.
      * 
      */
     public Output<String> instanceNetworkType() {
@@ -257,14 +257,14 @@ public class ClickHouseEnterpriseDbCluster extends com.pulumi.resources.CustomRe
         return this.multiZones;
     }
     /**
-     * The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      * 
      */
     @Export(name="nodeCount", refs={Integer.class}, tree="[0]")
     private Output<Integer> nodeCount;
 
     /**
-     * @return The number of nodes. Valid values: 2 to 16. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
+     * @return The number of nodes. Valid values: `2` to `16`. This parameter is required when NodeScaleMin and NodeScaleMax are configured to define the auto-scaling range.
      * 
      */
     public Output<Integer> nodeCount() {
@@ -285,28 +285,28 @@ public class ClickHouseEnterpriseDbCluster extends com.pulumi.resources.CustomRe
         return this.nodeScaleMax;
     }
     /**
-     * The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      * 
      */
     @Export(name="nodeScaleMin", refs={Integer.class}, tree="[0]")
     private Output<Integer> nodeScaleMin;
 
     /**
-     * @return The minimum value for serverless node auto-scaling. Valid values: 4–32.
+     * @return The minimum value for serverless node auto-scaling. Valid values: `4` to `32`.
      * 
      */
     public Output<Integer> nodeScaleMin() {
         return this.nodeScaleMin;
     }
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Output<String> regionId() {
@@ -355,56 +355,56 @@ public class ClickHouseEnterpriseDbCluster extends com.pulumi.resources.CustomRe
         return this.scaleMin;
     }
     /**
-     * The instance status.
+     * (String) Status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance status.
+     * @return (String) Status.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Pre-purchased storage capacity (GB).
+     * (String) Pre-purchased storage capacity (GB).
      * 
      */
     @Export(name="storageQuota", refs={String.class}, tree="[0]")
     private Output<String> storageQuota;
 
     /**
-     * @return Pre-purchased storage capacity (GB).
+     * @return (String) Pre-purchased storage capacity (GB).
      * 
      */
     public Output<String> storageQuota() {
         return this.storageQuota;
     }
     /**
-     * The storage capacity.
+     * (Int) The storage capacity.
      * 
      */
     @Export(name="storageSize", refs={Integer.class}, tree="[0]")
     private Output<Integer> storageSize;
 
     /**
-     * @return The storage capacity.
+     * @return (Int) The storage capacity.
      * 
      */
     public Output<Integer> storageSize() {
         return this.storageSize;
     }
     /**
-     * The storage type.
+     * (String) The storage type.
      * 
      */
     @Export(name="storageType", refs={String.class}, tree="[0]")
     private Output<String> storageType;
 
     /**
-     * @return The storage type.
+     * @return (String) The storage type.
      * 
      */
     public Output<String> storageType() {

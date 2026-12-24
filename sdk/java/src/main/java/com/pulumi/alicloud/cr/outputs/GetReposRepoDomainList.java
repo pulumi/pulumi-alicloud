@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetReposRepoDomainList {
     /**
-     * @return Domain of internal endpoint, only in some regions.
+     * @return (String) Domain of internal endpoint, only in some regions.
      * 
      */
     private String internal;
     /**
-     * @return Domain of public endpoint.
+     * @return (String) Domain of public endpoint.
      * 
      */
     private String public_;
     /**
-     * @return Domain of vpc endpoint.
+     * @return (String) Domain of vpc endpoint.
      * 
      */
     private String vpc;
 
     private GetReposRepoDomainList() {}
     /**
-     * @return Domain of internal endpoint, only in some regions.
+     * @return (String) Domain of internal endpoint, only in some regions.
      * 
      */
     public String internal() {
         return this.internal;
     }
     /**
-     * @return Domain of public endpoint.
+     * @return (String) Domain of public endpoint.
      * 
      */
     public String public_() {
         return this.public_;
     }
     /**
-     * @return Domain of vpc endpoint.
+     * @return (String) Domain of vpc endpoint.
      * 
      */
     public String vpc() {

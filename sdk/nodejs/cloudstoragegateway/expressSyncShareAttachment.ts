@@ -168,7 +168,9 @@ export class ExpressSyncShareAttachment extends pulumi.CustomResource {
      */
     declare public readonly gatewayId: pulumi.Output<string>;
     /**
-     * The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+     * The name of the GatewayFileShare.
+     *
+     * > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      */
     declare public readonly shareName: pulumi.Output<string>;
 
@@ -221,7 +223,9 @@ export interface ExpressSyncShareAttachmentState {
      */
     gatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+     * The name of the GatewayFileShare.
+     *
+     * > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      */
     shareName?: pulumi.Input<string | undefined>;
 }
@@ -239,7 +243,9 @@ export interface ExpressSyncShareAttachmentArgs {
      */
     gatewayId: pulumi.Input<string>;
     /**
-     * The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+     * The name of the GatewayFileShare.
+     *
+     * > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
      */
     shareName: pulumi.Input<string>;
 }

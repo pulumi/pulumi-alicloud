@@ -168,7 +168,7 @@ type GatewayLogging struct {
 	SlsLogstore pulumi.StringOutput `pulumi:"slsLogstore"`
 	// The name of the Project.
 	SlsProject pulumi.StringOutput `pulumi:"slsProject"`
-	// The status of the resource. Valid values: `Enabled`, `Disable`.
+	// The status of the resource. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -217,7 +217,7 @@ type gatewayLoggingState struct {
 	SlsLogstore *string `pulumi:"slsLogstore"`
 	// The name of the Project.
 	SlsProject *string `pulumi:"slsProject"`
-	// The status of the resource. Valid values: `Enabled`, `Disable`.
+	// The status of the resource. Valid values: `Enabled`, `Disabled`.
 	Status *string `pulumi:"status"`
 }
 
@@ -228,7 +228,7 @@ type GatewayLoggingState struct {
 	SlsLogstore pulumi.StringPtrInput
 	// The name of the Project.
 	SlsProject pulumi.StringPtrInput
-	// The status of the resource. Valid values: `Enabled`, `Disable`.
+	// The status of the resource. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringPtrInput
 }
 
@@ -249,7 +249,7 @@ type gatewayLoggingArgs struct {
 	SlsLogstore string `pulumi:"slsLogstore"`
 	// The name of the Project.
 	SlsProject string `pulumi:"slsProject"`
-	// The status of the resource. Valid values: `Enabled`, `Disable`.
+	// The status of the resource. Valid values: `Enabled`, `Disabled`.
 	Status *string `pulumi:"status"`
 }
 
@@ -261,7 +261,7 @@ type GatewayLoggingArgs struct {
 	SlsLogstore pulumi.StringInput
 	// The name of the Project.
 	SlsProject pulumi.StringInput
-	// The status of the resource. Valid values: `Enabled`, `Disable`.
+	// The status of the resource. Valid values: `Enabled`, `Disabled`.
 	Status pulumi.StringPtrInput
 }
 
@@ -367,7 +367,7 @@ func (o GatewayLoggingOutput) SlsProject() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayLogging) pulumi.StringOutput { return v.SlsProject }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `Enabled`, `Disable`.
+// The status of the resource. Valid values: `Enabled`, `Disabled`.
 func (o GatewayLoggingOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayLogging) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

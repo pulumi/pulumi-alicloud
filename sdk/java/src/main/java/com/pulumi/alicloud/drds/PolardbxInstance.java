@@ -134,14 +134,14 @@ public class PolardbxInstance extends com.pulumi.resources.CustomResource {
         return this.cnNodeCount;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -204,14 +204,14 @@ public class PolardbxInstance extends com.pulumi.resources.CustomResource {
         return this.dnStorageSpace;
     }
     /**
-     * Engine version, default 5.7
+     * Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      * 
      */
     @Export(name="engineVersion", refs={String.class}, tree="[0]")
     private Output<String> engineVersion;
 
     /**
-     * @return Engine version, default 5.7
+     * @return Engine version, default 5.7. Valid values: `5.7`, `8.0`.
      * 
      */
     public Output<String> engineVersion() {
@@ -264,14 +264,14 @@ public class PolardbxInstance extends com.pulumi.resources.CustomResource {
         return this.primaryZone;
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
@@ -334,14 +334,14 @@ public class PolardbxInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.specifiedDnSpecMapJson);
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

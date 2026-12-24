@@ -174,17 +174,17 @@ type GetScalingConfigurationsArgs struct {
 
 // A collection of values returned by getScalingConfigurations.
 type GetScalingConfigurationsResult struct {
-	// A list of scaling rules. Each element contains the following attributes:
+	// A list of scaling rules.
 	Configurations []GetScalingConfigurationsConfiguration `pulumi:"configurations"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of scaling configuration ids.
+	// (List) A list of scaling configuration ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of scaling configuration names.
+	// (List) A list of scaling configuration names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ID of the scaling group.
+	// (String) ID of the scaling group.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
 }
 
@@ -224,7 +224,7 @@ func (o GetScalingConfigurationsResultOutput) ToGetScalingConfigurationsResultOu
 	return o
 }
 
-// A list of scaling rules. Each element contains the following attributes:
+// A list of scaling rules.
 func (o GetScalingConfigurationsResultOutput) Configurations() GetScalingConfigurationsConfigurationArrayOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsResult) []GetScalingConfigurationsConfiguration {
 		return v.Configurations
@@ -236,7 +236,7 @@ func (o GetScalingConfigurationsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of scaling configuration ids.
+// (List) A list of scaling configuration ids.
 func (o GetScalingConfigurationsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -245,7 +245,7 @@ func (o GetScalingConfigurationsResultOutput) NameRegex() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetScalingConfigurationsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of scaling configuration names.
+// (List) A list of scaling configuration names.
 func (o GetScalingConfigurationsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -254,7 +254,7 @@ func (o GetScalingConfigurationsResultOutput) OutputFile() pulumi.StringPtrOutpu
 	return o.ApplyT(func(v GetScalingConfigurationsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ID of the scaling group.
+// (String) ID of the scaling group.
 func (o GetScalingConfigurationsResultOutput) ScalingGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetScalingConfigurationsResult) *string { return v.ScalingGroupId }).(pulumi.StringPtrOutput)
 }

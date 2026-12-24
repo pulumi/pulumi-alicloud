@@ -70,29 +70,30 @@ import (
 type AccessGroup struct {
 	pulumi.CustomResourceState
 
-	// The name of the permission group.
+	// The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
 	AccessGroupName pulumi.StringOutput `pulumi:"accessGroupName"`
-	// Permission group types, including Vpc.
+	// Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
 	AccessGroupType pulumi.StringOutput `pulumi:"accessGroupType"`
-	// (Available since v1.218.0) Creation time.
+	// (String, Available since v1.218.0) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Permission group description information.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// File system type.
+	// File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 	//
 	// Value:
+	//
 	// - standard (default): Universal NAS
 	// - extreme: extreme NAS
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	FileSystemType pulumi.StringPtrOutput `pulumi:"fileSystemType"`
-	// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+	// Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// (Available since v1.256.0) The region ID.
+	// (String, Available since v1.256.0) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+	// Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
 	//
 	// Deprecated: Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
 	Type pulumi.StringOutput `pulumi:"type"`
@@ -128,58 +129,60 @@ func GetAccessGroup(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AccessGroup resources.
 type accessGroupState struct {
-	// The name of the permission group.
+	// The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
 	AccessGroupName *string `pulumi:"accessGroupName"`
-	// Permission group types, including Vpc.
+	// Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
 	AccessGroupType *string `pulumi:"accessGroupType"`
-	// (Available since v1.218.0) Creation time.
+	// (String, Available since v1.218.0) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Permission group description information.
 	Description *string `pulumi:"description"`
-	// File system type.
+	// File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 	//
 	// Value:
+	//
 	// - standard (default): Universal NAS
 	// - extreme: extreme NAS
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	FileSystemType *string `pulumi:"fileSystemType"`
-	// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+	// Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
 	Name *string `pulumi:"name"`
-	// (Available since v1.256.0) The region ID.
+	// (String, Available since v1.256.0) The region ID.
 	RegionId *string `pulumi:"regionId"`
-	// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+	// Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
 	//
 	// Deprecated: Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
 	Type *string `pulumi:"type"`
 }
 
 type AccessGroupState struct {
-	// The name of the permission group.
+	// The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
 	AccessGroupName pulumi.StringPtrInput
-	// Permission group types, including Vpc.
+	// Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
 	AccessGroupType pulumi.StringPtrInput
-	// (Available since v1.218.0) Creation time.
+	// (String, Available since v1.218.0) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Permission group description information.
 	Description pulumi.StringPtrInput
-	// File system type.
+	// File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 	//
 	// Value:
+	//
 	// - standard (default): Universal NAS
 	// - extreme: extreme NAS
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	FileSystemType pulumi.StringPtrInput
-	// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+	// Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
 	Name pulumi.StringPtrInput
-	// (Available since v1.256.0) The region ID.
+	// (String, Available since v1.256.0) The region ID.
 	RegionId pulumi.StringPtrInput
-	// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+	// Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
 	//
 	// Deprecated: Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
 	Type pulumi.StringPtrInput
@@ -196,25 +199,26 @@ func AccessGroupExists(ctx *pulumi.Context,
 }
 
 type accessGroupArgs struct {
-	// The name of the permission group.
+	// The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
 	AccessGroupName *string `pulumi:"accessGroupName"`
-	// Permission group types, including Vpc.
+	// Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
 	AccessGroupType *string `pulumi:"accessGroupType"`
 	// Permission group description information.
 	Description *string `pulumi:"description"`
-	// File system type.
+	// File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 	//
 	// Value:
+	//
 	// - standard (default): Universal NAS
 	// - extreme: extreme NAS
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	FileSystemType *string `pulumi:"fileSystemType"`
-	// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+	// Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
 	Name *string `pulumi:"name"`
-	// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+	// Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
 	//
 	// Deprecated: Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
 	Type *string `pulumi:"type"`
@@ -222,25 +226,26 @@ type accessGroupArgs struct {
 
 // The set of arguments for constructing a AccessGroup resource.
 type AccessGroupArgs struct {
-	// The name of the permission group.
+	// The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
 	AccessGroupName pulumi.StringPtrInput
-	// Permission group types, including Vpc.
+	// Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
 	AccessGroupType pulumi.StringPtrInput
 	// Permission group description information.
 	Description pulumi.StringPtrInput
-	// File system type.
+	// File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 	//
 	// Value:
+	//
 	// - standard (default): Universal NAS
 	// - extreme: extreme NAS
 	//
 	// The following arguments will be discarded. Please use new fields as soon as possible:
 	FileSystemType pulumi.StringPtrInput
-	// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+	// Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
 	Name pulumi.StringPtrInput
-	// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+	// Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
 	//
 	// Deprecated: Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
 	Type pulumi.StringPtrInput
@@ -333,17 +338,17 @@ func (o AccessGroupOutput) ToAccessGroupOutputWithContext(ctx context.Context) A
 	return o
 }
 
-// The name of the permission group.
+// The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
 func (o AccessGroupOutput) AccessGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.AccessGroupName }).(pulumi.StringOutput)
 }
 
-// Permission group types, including Vpc.
+// Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
 func (o AccessGroupOutput) AccessGroupType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.AccessGroupType }).(pulumi.StringOutput)
 }
 
-// (Available since v1.218.0) Creation time.
+// (String, Available since v1.218.0) Creation time.
 func (o AccessGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -353,9 +358,10 @@ func (o AccessGroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// File system type.
+// File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
 //
 // Value:
+//
 // - standard (default): Universal NAS
 // - extreme: extreme NAS
 //
@@ -364,19 +370,19 @@ func (o AccessGroupOutput) FileSystemType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringPtrOutput { return v.FileSystemType }).(pulumi.StringPtrOutput)
 }
 
-// Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+// Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
 func (o AccessGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// (Available since v1.256.0) The region ID.
+// (String, Available since v1.256.0) The region ID.
 func (o AccessGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+// Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
 //
 // Deprecated: Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
 func (o AccessGroupOutput) Type() pulumi.StringOutput {

@@ -138,12 +138,12 @@ type DiskReplicaPair struct {
 	// - 51200 Kbps: equal to 50 Mbps.
 	// - 102400 Kbps: equal to 100 Mbps.
 	//
-	// Default value: 10240.
+	// Default value: `10240`.
 	// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 	Bandwidth pulumi.IntPtrOutput `pulumi:"bandwidth"`
-	// The creation time of the resource
+	// (Int) The creation time of the resource
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
-	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The ID of the standby disk.
 	DestinationDiskId pulumi.StringOutput `pulumi:"destinationDiskId"`
@@ -153,19 +153,21 @@ type DiskReplicaPair struct {
 	DestinationZoneId pulumi.StringOutput `pulumi:"destinationZoneId"`
 	// The ID of the primary disk.
 	DiskId pulumi.StringOutput `pulumi:"diskId"`
-	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 	DiskReplicaPairName pulumi.StringOutput `pulumi:"diskReplicaPairName"`
 	// Whether to synchronize immediately. Value range:
 	// - true: Start data synchronization immediately.
 	// - false: Data Synchronization starts after the RPO time period.
 	//
-	// Default value: false.
+	// Default value: `false`.
 	OneShot pulumi.BoolPtrOutput `pulumi:"oneShot"`
-	// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+	// . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
 	//
 	// Deprecated: Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
 	PairName pulumi.StringOutput `pulumi:"pairName"`
-	// The payment type of the resource
+	// The payment type of the resource. Supported values:
+	// - `PREPAY`: Subscription.
+	// - `POSTPAY`: Pay-as-you-go (default).
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
 	// - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
@@ -175,19 +177,19 @@ type DiskReplicaPair struct {
 	// - Week: Week.
 	// - Month: Month.
 	//
-	// Default value: Month.
+	// Default value: `Month`.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
-	// The region ID  of the resource
+	// (String) The region ID  of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+	// Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
 	ReverseReplicate pulumi.BoolPtrOutput `pulumi:"reverseReplicate"`
 	// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 	Rpo pulumi.IntOutput `pulumi:"rpo"`
 	// The ID of the zone to which the production site belongs.
 	SourceZoneId pulumi.StringOutput `pulumi:"sourceZoneId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	//
@@ -246,12 +248,12 @@ type diskReplicaPairState struct {
 	// - 51200 Kbps: equal to 50 Mbps.
 	// - 102400 Kbps: equal to 100 Mbps.
 	//
-	// Default value: 10240.
+	// Default value: `10240`.
 	// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// The creation time of the resource
+	// (Int) The creation time of the resource
 	CreateTime *int `pulumi:"createTime"`
-	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 	Description *string `pulumi:"description"`
 	// The ID of the standby disk.
 	DestinationDiskId *string `pulumi:"destinationDiskId"`
@@ -261,19 +263,21 @@ type diskReplicaPairState struct {
 	DestinationZoneId *string `pulumi:"destinationZoneId"`
 	// The ID of the primary disk.
 	DiskId *string `pulumi:"diskId"`
-	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 	DiskReplicaPairName *string `pulumi:"diskReplicaPairName"`
 	// Whether to synchronize immediately. Value range:
 	// - true: Start data synchronization immediately.
 	// - false: Data Synchronization starts after the RPO time period.
 	//
-	// Default value: false.
+	// Default value: `false`.
 	OneShot *bool `pulumi:"oneShot"`
-	// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+	// . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
 	//
 	// Deprecated: Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
 	PairName *string `pulumi:"pairName"`
-	// The payment type of the resource
+	// The payment type of the resource. Supported values:
+	// - `PREPAY`: Subscription.
+	// - `POSTPAY`: Pay-as-you-go (default).
 	PaymentType *string `pulumi:"paymentType"`
 	// The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
 	// - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
@@ -283,19 +287,19 @@ type diskReplicaPairState struct {
 	// - Week: Week.
 	// - Month: Month.
 	//
-	// Default value: Month.
+	// Default value: `Month`.
 	PeriodUnit *string `pulumi:"periodUnit"`
-	// The region ID  of the resource
+	// (String) The region ID  of the resource
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+	// Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
 	ReverseReplicate *bool `pulumi:"reverseReplicate"`
 	// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 	Rpo *int `pulumi:"rpo"`
 	// The ID of the zone to which the production site belongs.
 	SourceZoneId *string `pulumi:"sourceZoneId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	//
@@ -310,12 +314,12 @@ type DiskReplicaPairState struct {
 	// - 51200 Kbps: equal to 50 Mbps.
 	// - 102400 Kbps: equal to 100 Mbps.
 	//
-	// Default value: 10240.
+	// Default value: `10240`.
 	// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 	Bandwidth pulumi.IntPtrInput
-	// The creation time of the resource
+	// (Int) The creation time of the resource
 	CreateTime pulumi.IntPtrInput
-	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 	Description pulumi.StringPtrInput
 	// The ID of the standby disk.
 	DestinationDiskId pulumi.StringPtrInput
@@ -325,19 +329,21 @@ type DiskReplicaPairState struct {
 	DestinationZoneId pulumi.StringPtrInput
 	// The ID of the primary disk.
 	DiskId pulumi.StringPtrInput
-	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 	DiskReplicaPairName pulumi.StringPtrInput
 	// Whether to synchronize immediately. Value range:
 	// - true: Start data synchronization immediately.
 	// - false: Data Synchronization starts after the RPO time period.
 	//
-	// Default value: false.
+	// Default value: `false`.
 	OneShot pulumi.BoolPtrInput
-	// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+	// . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
 	//
 	// Deprecated: Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
 	PairName pulumi.StringPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Supported values:
+	// - `PREPAY`: Subscription.
+	// - `POSTPAY`: Pay-as-you-go (default).
 	PaymentType pulumi.StringPtrInput
 	// The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
 	// - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
@@ -347,19 +353,19 @@ type DiskReplicaPairState struct {
 	// - Week: Week.
 	// - Month: Month.
 	//
-	// Default value: Month.
+	// Default value: `Month`.
 	PeriodUnit pulumi.StringPtrInput
-	// The region ID  of the resource
+	// (String) The region ID  of the resource
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+	// Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
 	ReverseReplicate pulumi.BoolPtrInput
 	// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 	Rpo pulumi.IntPtrInput
 	// The ID of the zone to which the production site belongs.
 	SourceZoneId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	//
@@ -384,10 +390,10 @@ type diskReplicaPairArgs struct {
 	// - 51200 Kbps: equal to 50 Mbps.
 	// - 102400 Kbps: equal to 100 Mbps.
 	//
-	// Default value: 10240.
+	// Default value: `10240`.
 	// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 	Bandwidth *int `pulumi:"bandwidth"`
-	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 	Description *string `pulumi:"description"`
 	// The ID of the standby disk.
 	DestinationDiskId string `pulumi:"destinationDiskId"`
@@ -397,19 +403,21 @@ type diskReplicaPairArgs struct {
 	DestinationZoneId string `pulumi:"destinationZoneId"`
 	// The ID of the primary disk.
 	DiskId string `pulumi:"diskId"`
-	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 	DiskReplicaPairName *string `pulumi:"diskReplicaPairName"`
 	// Whether to synchronize immediately. Value range:
 	// - true: Start data synchronization immediately.
 	// - false: Data Synchronization starts after the RPO time period.
 	//
-	// Default value: false.
+	// Default value: `false`.
 	OneShot *bool `pulumi:"oneShot"`
-	// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+	// . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
 	//
 	// Deprecated: Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
 	PairName *string `pulumi:"pairName"`
-	// The payment type of the resource
+	// The payment type of the resource. Supported values:
+	// - `PREPAY`: Subscription.
+	// - `POSTPAY`: Pay-as-you-go (default).
 	PaymentType *string `pulumi:"paymentType"`
 	// The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
 	// - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
@@ -419,11 +427,11 @@ type diskReplicaPairArgs struct {
 	// - Week: Week.
 	// - Month: Month.
 	//
-	// Default value: Month.
+	// Default value: `Month`.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+	// Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
 	ReverseReplicate *bool `pulumi:"reverseReplicate"`
 	// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 	Rpo *int `pulumi:"rpo"`
@@ -443,10 +451,10 @@ type DiskReplicaPairArgs struct {
 	// - 51200 Kbps: equal to 50 Mbps.
 	// - 102400 Kbps: equal to 100 Mbps.
 	//
-	// Default value: 10240.
+	// Default value: `10240`.
 	// This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 	Bandwidth pulumi.IntPtrInput
-	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+	// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 	Description pulumi.StringPtrInput
 	// The ID of the standby disk.
 	DestinationDiskId pulumi.StringInput
@@ -456,19 +464,21 @@ type DiskReplicaPairArgs struct {
 	DestinationZoneId pulumi.StringInput
 	// The ID of the primary disk.
 	DiskId pulumi.StringInput
-	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+	// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 	DiskReplicaPairName pulumi.StringPtrInput
 	// Whether to synchronize immediately. Value range:
 	// - true: Start data synchronization immediately.
 	// - false: Data Synchronization starts after the RPO time period.
 	//
-	// Default value: false.
+	// Default value: `false`.
 	OneShot pulumi.BoolPtrInput
-	// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+	// . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
 	//
 	// Deprecated: Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
 	PairName pulumi.StringPtrInput
-	// The payment type of the resource
+	// The payment type of the resource. Supported values:
+	// - `PREPAY`: Subscription.
+	// - `POSTPAY`: Pay-as-you-go (default).
 	PaymentType pulumi.StringPtrInput
 	// The purchase duration of the asynchronous replication relationship. This parameter is required when 'ChargeType = PrePay. The duration unit is specified by'periodunit', and the value range is:
 	// - When 'PeriodUnit = Week', the value range of this parameter is 1, 2, 3, and 4.
@@ -478,11 +488,11 @@ type DiskReplicaPairArgs struct {
 	// - Week: Week.
 	// - Month: Month.
 	//
-	// Default value: Month.
+	// Default value: `Month`.
 	PeriodUnit pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+	// Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
 	ReverseReplicate pulumi.BoolPtrInput
 	// The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
 	Rpo pulumi.IntPtrInput
@@ -587,18 +597,18 @@ func (o DiskReplicaPairOutput) ToDiskReplicaPairOutputWithContext(ctx context.Co
 // - 51200 Kbps: equal to 50 Mbps.
 // - 102400 Kbps: equal to 100 Mbps.
 //
-// Default value: 10240.
+// Default value: `10240`.
 // This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
 func (o DiskReplicaPairOutput) Bandwidth() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.IntPtrOutput { return v.Bandwidth }).(pulumi.IntPtrOutput)
 }
 
-// The creation time of the resource
+// (Int) The creation time of the resource
 func (o DiskReplicaPairOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with' http:// 'or' https.
+// The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
 func (o DiskReplicaPairOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -623,7 +633,7 @@ func (o DiskReplicaPairOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+// The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
 func (o DiskReplicaPairOutput) DiskReplicaPairName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.DiskReplicaPairName }).(pulumi.StringOutput)
 }
@@ -632,19 +642,21 @@ func (o DiskReplicaPairOutput) DiskReplicaPairName() pulumi.StringOutput {
 // - true: Start data synchronization immediately.
 // - false: Data Synchronization starts after the RPO time period.
 //
-// Default value: false.
+// Default value: `false`.
 func (o DiskReplicaPairOutput) OneShot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.BoolPtrOutput { return v.OneShot }).(pulumi.BoolPtrOutput)
 }
 
-// . Field 'pair_name' has been deprecated from provider version 1.245.0. New field 'disk_replica_pair_name' instead.
+// . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
 //
 // Deprecated: Field 'pair_name' has been deprecated since provider version 1.245.0. New field 'disk_replica_pair_name' instead.
 func (o DiskReplicaPairOutput) PairName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.PairName }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource
+// The payment type of the resource. Supported values:
+// - `PREPAY`: Subscription.
+// - `POSTPAY`: Pay-as-you-go (default).
 func (o DiskReplicaPairOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
@@ -660,12 +672,12 @@ func (o DiskReplicaPairOutput) Period() pulumi.IntPtrOutput {
 // - Week: Week.
 // - Month: Month.
 //
-// Default value: Month.
+// Default value: `Month`.
 func (o DiskReplicaPairOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
 
-// The region ID  of the resource
+// (String) The region ID  of the resource
 func (o DiskReplicaPairOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -675,7 +687,7 @@ func (o DiskReplicaPairOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+// Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
 func (o DiskReplicaPairOutput) ReverseReplicate() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.BoolPtrOutput { return v.ReverseReplicate }).(pulumi.BoolPtrOutput)
 }
@@ -690,7 +702,7 @@ func (o DiskReplicaPairOutput) SourceZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.SourceZoneId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o DiskReplicaPairOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DiskReplicaPair) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

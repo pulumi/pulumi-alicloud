@@ -32,14 +32,14 @@ public final class GetSaslAclsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Get results for the specified resource type.
+     * Get results for the specified resource type. Valid values: `Group`, `Topic`.
      * 
      */
     @Import(name="aclResourceType", required=true)
     private Output<String> aclResourceType;
 
     /**
-     * @return Get results for the specified resource type.
+     * @return Get results for the specified resource type. Valid values: `Group`, `Topic`.
      * 
      */
     public Output<String> aclResourceType() {
@@ -141,7 +141,7 @@ public final class GetSaslAclsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param aclResourceType Get results for the specified resource type.
+         * @param aclResourceType Get results for the specified resource type. Valid values: `Group`, `Topic`.
          * 
          * @return builder
          * 
@@ -152,7 +152,7 @@ public final class GetSaslAclsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param aclResourceType Get results for the specified resource type.
+         * @param aclResourceType Get results for the specified resource type. Valid values: `Group`, `Topic`.
          * 
          * @return builder
          * 

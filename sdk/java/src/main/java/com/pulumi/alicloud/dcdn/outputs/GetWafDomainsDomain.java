@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetWafDomainsDomain {
     /**
-     * @return The client ip tag.
+     * @return (String) The client ip tag.
      * 
      */
     private String clientIpTag;
@@ -23,19 +23,19 @@ public final class GetWafDomainsDomain {
      */
     private List<GetWafDomainsDomainDefenseScene> defenseScenes;
     /**
-     * @return The accelerated domain name.
+     * @return (String) The accelerated domain name.
      * 
      */
     private String domainName;
     /**
-     * @return The ID of the Waf Domain.
+     * @return (String) The ID of the Waf Domain.
      * 
      */
     private String id;
 
     private GetWafDomainsDomain() {}
     /**
-     * @return The client ip tag.
+     * @return (String) The client ip tag.
      * 
      */
     public String clientIpTag() {
@@ -49,14 +49,14 @@ public final class GetWafDomainsDomain {
         return this.defenseScenes;
     }
     /**
-     * @return The accelerated domain name.
+     * @return (String) The accelerated domain name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The ID of the Waf Domain.
+     * @return (String) The ID of the Waf Domain.
      * 
      */
     public String id() {

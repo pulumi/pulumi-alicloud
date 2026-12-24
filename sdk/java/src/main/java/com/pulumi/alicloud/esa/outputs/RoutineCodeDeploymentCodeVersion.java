@@ -17,7 +17,7 @@ public final class RoutineCodeDeploymentCodeVersion {
      */
     private String codeVersion;
     /**
-     * @return The traffic percentage of this code version. Valid values: 1 to 100.
+     * @return The traffic percentage of this code version. Valid values: `1` to `100`.
      * 
      */
     private Integer percentage;
@@ -31,7 +31,7 @@ public final class RoutineCodeDeploymentCodeVersion {
         return this.codeVersion;
     }
     /**
-     * @return The traffic percentage of this code version. Valid values: 1 to 100.
+     * @return The traffic percentage of this code version. Valid values: `1` to `100`.
      * 
      */
     public Integer percentage() {

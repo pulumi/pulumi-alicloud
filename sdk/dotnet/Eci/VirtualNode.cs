@@ -114,7 +114,9 @@ namespace Pulumi.AliCloud.Eci
         public Output<string> EipInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable public network. **NOTE:** If `EipInstanceId` is not configured and `EnablePublicNetwork` is true, the system will create an elastic public network IP.
+        /// Whether to enable public network.
+        /// 
+        /// &gt; **NOTE:** If `EipInstanceId` is not configured and `EnablePublicNetwork` is true, the system will create an elastic public network IP.
         /// </summary>
         [Output("enablePublicNetwork")]
         public Output<bool?> EnablePublicNetwork { get; private set; } = null!;
@@ -138,7 +140,7 @@ namespace Pulumi.AliCloud.Eci
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+        /// (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -226,7 +228,9 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? EipInstanceId { get; set; }
 
         /// <summary>
-        /// Whether to enable public network. **NOTE:** If `EipInstanceId` is not configured and `EnablePublicNetwork` is true, the system will create an elastic public network IP.
+        /// Whether to enable public network.
+        /// 
+        /// &gt; **NOTE:** If `EipInstanceId` is not configured and `EnablePublicNetwork` is true, the system will create an elastic public network IP.
         /// </summary>
         [Input("enablePublicNetwork")]
         public Input<bool>? EnablePublicNetwork { get; set; }
@@ -306,7 +310,9 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? EipInstanceId { get; set; }
 
         /// <summary>
-        /// Whether to enable public network. **NOTE:** If `EipInstanceId` is not configured and `EnablePublicNetwork` is true, the system will create an elastic public network IP.
+        /// Whether to enable public network.
+        /// 
+        /// &gt; **NOTE:** If `EipInstanceId` is not configured and `EnablePublicNetwork` is true, the system will create an elastic public network IP.
         /// </summary>
         [Input("enablePublicNetwork")]
         public Input<bool>? EnablePublicNetwork { get; set; }
@@ -330,7 +336,7 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+        /// (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

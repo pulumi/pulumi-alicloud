@@ -83,7 +83,7 @@ export class Config extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The language of the request and response. Valid values: `zh`,`en`.
+     * The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
      */
     declare public readonly lang: pulumi.Output<string | undefined>;
     /**
@@ -133,7 +133,7 @@ export interface ConfigState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The language of the request and response. Valid values: `zh`,`en`.
+     * The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
      */
     lang?: pulumi.Input<string | undefined>;
     /**
@@ -155,7 +155,7 @@ export interface ConfigArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The language of the request and response. Valid values: `zh`,`en`.
+     * The language of the request and response. Valid values: `zh`,`en`. Default Value: `zh`.
      */
     lang?: pulumi.Input<string | undefined>;
     /**

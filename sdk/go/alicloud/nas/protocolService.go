@@ -103,11 +103,12 @@ import (
 type ProtocolService struct {
 	pulumi.CustomResourceState
 
-	// The time when the protocol server service was created. The UTC time.
+	// (String) The time when the protocol server service was created. The UTC time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of the agreement service.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -117,6 +118,7 @@ type ProtocolService struct {
 	// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 	//
 	// Value:
+	//
 	// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
 	// - false (default): Send a normal request and directly create an instance after passing the check.
 	//
@@ -124,20 +126,21 @@ type ProtocolService struct {
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The ID of the file system.
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
-	// Protocol Service ID
+	// (String) Protocol Service ID
 	ProtocolServiceId pulumi.StringOutput `pulumi:"protocolServiceId"`
-	// The specification of the protocol machine cluster.
+	// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
 	// - Value range: General、CL1、CL2
-	// - Default value: General
+	// - Default value: `General`
 	ProtocolSpec pulumi.StringOutput `pulumi:"protocolSpec"`
 	// The throughput of the protocol service. Unit: MB/s.
 	ProtocolThroughput pulumi.IntOutput `pulumi:"protocolThroughput"`
-	// The protocol type supported by the protocol service.
+	// The protocol type supported by the protocol service. Valid values: `NFS`.
 	//
 	// Value range:
+	//
 	// - NFS: Protocol Service supports NFS protocol access.
 	ProtocolType pulumi.StringOutput `pulumi:"protocolType"`
-	// Agreement service status.
+	// (String) Agreement service status.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The VpcId of the protocol service, which must be consistent with the VPC of the file system.
 	VpcId pulumi.StringPtrOutput `pulumi:"vpcId"`
@@ -184,11 +187,12 @@ func GetProtocolService(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ProtocolService resources.
 type protocolServiceState struct {
-	// The time when the protocol server service was created. The UTC time.
+	// (String) The time when the protocol server service was created. The UTC time.
 	CreateTime *string `pulumi:"createTime"`
 	// Description of the agreement service.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -198,6 +202,7 @@ type protocolServiceState struct {
 	// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 	//
 	// Value:
+	//
 	// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
 	// - false (default): Send a normal request and directly create an instance after passing the check.
 	//
@@ -205,20 +210,21 @@ type protocolServiceState struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The ID of the file system.
 	FileSystemId *string `pulumi:"fileSystemId"`
-	// Protocol Service ID
+	// (String) Protocol Service ID
 	ProtocolServiceId *string `pulumi:"protocolServiceId"`
-	// The specification of the protocol machine cluster.
+	// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
 	// - Value range: General、CL1、CL2
-	// - Default value: General
+	// - Default value: `General`
 	ProtocolSpec *string `pulumi:"protocolSpec"`
 	// The throughput of the protocol service. Unit: MB/s.
 	ProtocolThroughput *int `pulumi:"protocolThroughput"`
-	// The protocol type supported by the protocol service.
+	// The protocol type supported by the protocol service. Valid values: `NFS`.
 	//
 	// Value range:
+	//
 	// - NFS: Protocol Service supports NFS protocol access.
 	ProtocolType *string `pulumi:"protocolType"`
-	// Agreement service status.
+	// (String) Agreement service status.
 	Status *string `pulumi:"status"`
 	// The VpcId of the protocol service, which must be consistent with the VPC of the file system.
 	VpcId *string `pulumi:"vpcId"`
@@ -227,11 +233,12 @@ type protocolServiceState struct {
 }
 
 type ProtocolServiceState struct {
-	// The time when the protocol server service was created. The UTC time.
+	// (String) The time when the protocol server service was created. The UTC time.
 	CreateTime pulumi.StringPtrInput
 	// Description of the agreement service.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -241,6 +248,7 @@ type ProtocolServiceState struct {
 	// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 	//
 	// Value:
+	//
 	// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
 	// - false (default): Send a normal request and directly create an instance after passing the check.
 	//
@@ -248,20 +256,21 @@ type ProtocolServiceState struct {
 	DryRun pulumi.BoolPtrInput
 	// The ID of the file system.
 	FileSystemId pulumi.StringPtrInput
-	// Protocol Service ID
+	// (String) Protocol Service ID
 	ProtocolServiceId pulumi.StringPtrInput
-	// The specification of the protocol machine cluster.
+	// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
 	// - Value range: General、CL1、CL2
-	// - Default value: General
+	// - Default value: `General`
 	ProtocolSpec pulumi.StringPtrInput
 	// The throughput of the protocol service. Unit: MB/s.
 	ProtocolThroughput pulumi.IntPtrInput
-	// The protocol type supported by the protocol service.
+	// The protocol type supported by the protocol service. Valid values: `NFS`.
 	//
 	// Value range:
+	//
 	// - NFS: Protocol Service supports NFS protocol access.
 	ProtocolType pulumi.StringPtrInput
-	// Agreement service status.
+	// (String) Agreement service status.
 	Status pulumi.StringPtrInput
 	// The VpcId of the protocol service, which must be consistent with the VPC of the file system.
 	VpcId pulumi.StringPtrInput
@@ -283,6 +292,7 @@ type protocolServiceArgs struct {
 	// Description of the agreement service.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -292,6 +302,7 @@ type protocolServiceArgs struct {
 	// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 	//
 	// Value:
+	//
 	// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
 	// - false (default): Send a normal request and directly create an instance after passing the check.
 	//
@@ -299,15 +310,16 @@ type protocolServiceArgs struct {
 	DryRun *bool `pulumi:"dryRun"`
 	// The ID of the file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The specification of the protocol machine cluster.
+	// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
 	// - Value range: General、CL1、CL2
-	// - Default value: General
+	// - Default value: `General`
 	ProtocolSpec string `pulumi:"protocolSpec"`
 	// The throughput of the protocol service. Unit: MB/s.
 	ProtocolThroughput *int `pulumi:"protocolThroughput"`
-	// The protocol type supported by the protocol service.
+	// The protocol type supported by the protocol service. Valid values: `NFS`.
 	//
 	// Value range:
+	//
 	// - NFS: Protocol Service supports NFS protocol access.
 	ProtocolType string `pulumi:"protocolType"`
 	// The VpcId of the protocol service, which must be consistent with the VPC of the file system.
@@ -321,6 +333,7 @@ type ProtocolServiceArgs struct {
 	// Description of the agreement service.
 	//
 	// Limitations:
+	//
 	// - Length is 2~128 English or Chinese characters.
 	// - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
 	// - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -330,6 +343,7 @@ type ProtocolServiceArgs struct {
 	// The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 	//
 	// Value:
+	//
 	// - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
 	// - false (default): Send a normal request and directly create an instance after passing the check.
 	//
@@ -337,15 +351,16 @@ type ProtocolServiceArgs struct {
 	DryRun pulumi.BoolPtrInput
 	// The ID of the file system.
 	FileSystemId pulumi.StringInput
-	// The specification of the protocol machine cluster.
+	// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
 	// - Value range: General、CL1、CL2
-	// - Default value: General
+	// - Default value: `General`
 	ProtocolSpec pulumi.StringInput
 	// The throughput of the protocol service. Unit: MB/s.
 	ProtocolThroughput pulumi.IntPtrInput
-	// The protocol type supported by the protocol service.
+	// The protocol type supported by the protocol service. Valid values: `NFS`.
 	//
 	// Value range:
+	//
 	// - NFS: Protocol Service supports NFS protocol access.
 	ProtocolType pulumi.StringInput
 	// The VpcId of the protocol service, which must be consistent with the VPC of the file system.
@@ -441,7 +456,7 @@ func (o ProtocolServiceOutput) ToProtocolServiceOutputWithContext(ctx context.Co
 	return o
 }
 
-// The time when the protocol server service was created. The UTC time.
+// (String) The time when the protocol server service was created. The UTC time.
 func (o ProtocolServiceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolService) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -449,6 +464,7 @@ func (o ProtocolServiceOutput) CreateTime() pulumi.StringOutput {
 // Description of the agreement service.
 //
 // Limitations:
+//
 // - Length is 2~128 English or Chinese characters.
 // - It must start with an uppercase or lowercase letter or Chinese, and cannot start with `http://` and `https://`.
 // - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -461,6 +477,7 @@ func (o ProtocolServiceOutput) Description() pulumi.StringPtrOutput {
 // The pre-check operation helps you check the validity of parameters and dependency conditions, and does not actually create an instance, nor does it incur costs.
 //
 // Value:
+//
 // - true: The check request is sent and the protocol service is not created. The check items include whether the required parameters, request format, and business restriction dependency conditions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the 200 HttpCode is returned, but the ProtocolServiceId is empty.
 // - false (default): Send a normal request and directly create an instance after passing the check.
 //
@@ -474,14 +491,14 @@ func (o ProtocolServiceOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolService) pulumi.StringOutput { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// Protocol Service ID
+// (String) Protocol Service ID
 func (o ProtocolServiceOutput) ProtocolServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolService) pulumi.StringOutput { return v.ProtocolServiceId }).(pulumi.StringOutput)
 }
 
-// The specification of the protocol machine cluster.
+// The specification of the protocol machine cluster. Valid values: `General`, `CL1`, `CL2`.
 // - Value range: General、CL1、CL2
-// - Default value: General
+// - Default value: `General`
 func (o ProtocolServiceOutput) ProtocolSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolService) pulumi.StringOutput { return v.ProtocolSpec }).(pulumi.StringOutput)
 }
@@ -491,15 +508,16 @@ func (o ProtocolServiceOutput) ProtocolThroughput() pulumi.IntOutput {
 	return o.ApplyT(func(v *ProtocolService) pulumi.IntOutput { return v.ProtocolThroughput }).(pulumi.IntOutput)
 }
 
-// The protocol type supported by the protocol service.
+// The protocol type supported by the protocol service. Valid values: `NFS`.
 //
 // Value range:
+//
 // - NFS: Protocol Service supports NFS protocol access.
 func (o ProtocolServiceOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolService) pulumi.StringOutput { return v.ProtocolType }).(pulumi.StringOutput)
 }
 
-// Agreement service status.
+// (String) Agreement service status.
 func (o ProtocolServiceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtocolService) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

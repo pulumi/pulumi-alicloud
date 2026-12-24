@@ -307,7 +307,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         /// </summary>
         [Input("interval")]
         public int? Interval { get; set; }
@@ -355,7 +355,7 @@ namespace Pulumi.AliCloud.Cen
         public string? RegionId { get; set; }
 
         /// <summary>
-        /// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+        /// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -417,7 +417,7 @@ namespace Pulumi.AliCloud.Cen
         }
 
         /// <summary>
-        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         /// </summary>
         [Input("interval")]
         public Input<int>? Interval { get; set; }
@@ -465,7 +465,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+        /// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -487,27 +487,27 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetFlowlogsResult
     {
         /// <summary>
-        /// The ID of Cen instance.
+        /// (String) The ID of Cen instance.
         /// </summary>
         public readonly string? CenId;
         /// <summary>
-        /// The description of the flowlog.
+        /// (String) The description of the flowlog.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The ID of FlowLog.
+        /// (String) The ID of FlowLog.
         /// </summary>
         public readonly string? FlowLogId;
         /// <summary>
-        /// The name of the flowlog.
+        /// (String) The name of the flowlog.
         /// </summary>
         public readonly string? FlowLogName;
         /// <summary>
-        /// (Available since v1.236.0) Flowlog Version.
+        /// (String, Available since v1.236.0) Flowlog Version.
         /// </summary>
         public readonly string? FlowLogVersion;
         /// <summary>
-        /// A list of Flow Log Entries. Each element contains the following attributes:
+        /// A list of Flow Log Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetFlowlogsFlowlogResult> Flowlogs;
         /// <summary>
@@ -515,39 +515,39 @@ namespace Pulumi.AliCloud.Cen
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Flow Log IDs.
+        /// (List) A list of Flow Log IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// (Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+        /// (Int, Available since v1.236.0) The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         /// </summary>
         public readonly int? Interval;
         /// <summary>
-        /// The LogStore that stores the flowlog.
+        /// (String) The LogStore that stores the flowlog.
         /// </summary>
         public readonly string? LogStoreName;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Flow Logs.
+        /// (List) A list of name of Flow Logs.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The Project that stores the flowlog.
+        /// (String) The Project that stores the flowlog.
         /// </summary>
         public readonly string? ProjectName;
         /// <summary>
-        /// (Available since v1.236.0) Region Id.
+        /// (String, Available since v1.236.0) Region Id.
         /// </summary>
         public readonly string? RegionId;
         /// <summary>
-        /// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+        /// (String) The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// (Available since v1.236.0) Transit Router ID.
+        /// (String, Available since v1.236.0) Transit Router ID.
         /// </summary>
         public readonly string? TransitRouterId;
 

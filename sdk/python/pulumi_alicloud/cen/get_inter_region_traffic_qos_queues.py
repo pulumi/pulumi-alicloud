@@ -62,7 +62,7 @@ class GetInterRegionTrafficQosQueuesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Inter Region Traffic Qos Queue IDs.
+        (List) A list of Inter Region Traffic Qos Queue IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetInterRegionTrafficQosQueuesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Inter Region Traffic Qos Queues.
+        (List) A list of name of Inter Region Traffic Qos Queues.
         """
         return pulumi.get(self, "names")
 
@@ -88,7 +88,7 @@ class GetInterRegionTrafficQosQueuesResult:
     @pulumi.getter
     def queues(self) -> Sequence['outputs.GetInterRegionTrafficQosQueuesQueueResult']:
         """
-        A list of Inter Region Traffic Qos Queue Entries. Each element contains the following attributes:
+        A list of Inter Region Traffic Qos Queue Entries.
         """
         return pulumi.get(self, "queues")
 
@@ -96,7 +96,7 @@ class GetInterRegionTrafficQosQueuesResult:
     @pulumi.getter(name="trafficQosPolicyId")
     def traffic_qos_policy_id(self) -> _builtins.str:
         """
-        The ID of the traffic scheduling policy.
+        (String) The ID of the traffic scheduling policy.
         """
         return pulumi.get(self, "traffic_qos_policy_id")
 
@@ -124,7 +124,7 @@ def get_inter_region_traffic_qos_queues(ids: Optional[Sequence[_builtins.str]] =
     """
     This data source provides Cen Inter Region Traffic Qos Queue available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0+
 
     ## Example Usage
 
@@ -168,7 +168,7 @@ def get_inter_region_traffic_qos_queues_output(ids: pulumi.Input[Optional[Sequen
     """
     This data source provides Cen Inter Region Traffic Qos Queue available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0+
 
     ## Example Usage
 

@@ -147,14 +147,18 @@ public class VirtualNode extends com.pulumi.resources.CustomResource {
         return this.eipInstanceId;
     }
     /**
-     * Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * Whether to enable public network.
+     * 
+     * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      * 
      */
     @Export(name="enablePublicNetwork", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enablePublicNetwork;
 
     /**
-     * @return Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * @return Whether to enable public network.
+     * 
+     * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      * 
      */
     public Output<Optional<Boolean>> enablePublicNetwork() {
@@ -203,14 +207,14 @@ public class VirtualNode extends com.pulumi.resources.CustomResource {
         return this.securityGroupId;
     }
     /**
-     * The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+     * (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+     * @return (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      * 
      */
     public Output<String> status() {

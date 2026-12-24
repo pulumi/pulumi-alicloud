@@ -152,7 +152,7 @@ export class V3AsyncInvokeConfig extends pulumi.CustomResource {
      */
     declare public readonly asyncTask: pulumi.Output<boolean | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -160,7 +160,7 @@ export class V3AsyncInvokeConfig extends pulumi.CustomResource {
      */
     declare public readonly destinationConfig: pulumi.Output<outputs.fc.V3AsyncInvokeConfigDestinationConfig | undefined>;
     /**
-     * (Available since v1.234.0) Function resource identification
+     * (String, Available since v1.234.0) Function resource identification
      */
     declare public /*out*/ readonly functionArn: pulumi.Output<string>;
     /**
@@ -168,7 +168,7 @@ export class V3AsyncInvokeConfig extends pulumi.CustomResource {
      */
     declare public readonly functionName: pulumi.Output<string>;
     /**
-     * (Available since v1.234.0) Last modification time
+     * (String, Available since v1.234.0) Last modification time
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
@@ -235,7 +235,7 @@ export interface V3AsyncInvokeConfigState {
      */
     asyncTask?: pulumi.Input<boolean | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -243,7 +243,7 @@ export interface V3AsyncInvokeConfigState {
      */
     destinationConfig?: pulumi.Input<inputs.fc.V3AsyncInvokeConfigDestinationConfig | undefined>;
     /**
-     * (Available since v1.234.0) Function resource identification
+     * (String, Available since v1.234.0) Function resource identification
      */
     functionArn?: pulumi.Input<string | undefined>;
     /**
@@ -251,7 +251,7 @@ export interface V3AsyncInvokeConfigState {
      */
     functionName?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) Last modification time
+     * (String, Available since v1.234.0) Last modification time
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**

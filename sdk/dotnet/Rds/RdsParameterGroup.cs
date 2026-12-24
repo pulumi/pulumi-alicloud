@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> Engine { get; private set; } = null!;
 
         /// <summary>
-        /// The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+        /// The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -150,7 +150,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string> Engine { get; set; } = null!;
 
         /// <summary>
-        /// The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+        /// The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
         /// </summary>
         [Input("engineVersion", required: true)]
         public Input<string> EngineVersion { get; set; } = null!;
@@ -194,7 +194,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? Engine { get; set; }
 
         /// <summary>
-        /// The version of the database engine. Valid values: mysql: `5.1`, `5.5`, `5.6`, `5.7`, `8.0`; mariadb: `10.3`; PostgreSQL: `10.0`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`.
+        /// The version of the database engine. Valid values: `10.0`, `10.3`, `11.0`, `12.0`, `13.0`, `14.0`, `15.0`, `5.1`, `5.5`, `5.6`, `5.7`, `8.0`, `8.4`.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }

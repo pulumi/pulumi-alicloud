@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class ResourceDirectorySharing : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Indicates whether sharing with the resource directory is enabled.
+        /// (Bool) Indicates whether sharing with the resource directory is enabled.
         /// </summary>
         [Output("enableSharingWithRd")]
         public Output<bool> EnableSharingWithRd { get; private set; } = null!;
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class ResourceDirectorySharingState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Indicates whether sharing with the resource directory is enabled.
+        /// (Bool) Indicates whether sharing with the resource directory is enabled.
         /// </summary>
         [Input("enableSharingWithRd")]
         public Input<bool>? EnableSharingWithRd { get; set; }

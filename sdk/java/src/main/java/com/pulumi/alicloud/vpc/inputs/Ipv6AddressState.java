@@ -36,14 +36,14 @@ public final class Ipv6AddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -111,14 +111,14 @@ public final class Ipv6AddressState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.  Available, Pending and Deleting.
+     * (String) The status of the resource.  Available, Pending and Deleting.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.  Available, Pending and Deleting.
+     * @return (String) The status of the resource.  Available, Pending and Deleting.
      * 
      */
     public Optional<Output<String>> status() {
@@ -213,7 +213,7 @@ public final class Ipv6AddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class Ipv6AddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class Ipv6AddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.  Available, Pending and Deleting.
+         * @param status (String) The status of the resource.  Available, Pending and Deleting.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class Ipv6AddressState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.  Available, Pending and Deleting.
+         * @param status (String) The status of the resource.  Available, Pending and Deleting.
          * 
          * @return builder
          * 

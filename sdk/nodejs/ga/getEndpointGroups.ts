@@ -138,7 +138,7 @@ export interface GetEndpointGroupsResult {
     readonly acceleratorId: string;
     readonly endpointGroupType?: string;
     /**
-     * A list of Ga Endpoint Groups. Each element contains the following attributes:
+     * A list of Ga Endpoint Groups.
      */
     readonly groups: outputs.ga.GetEndpointGroupsGroup[];
     /**
@@ -147,17 +147,17 @@ export interface GetEndpointGroupsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the listener that is associated with the endpoint group.
+     * (String) The ID of the listener that is associated with the endpoint group.
      */
     readonly listenerId?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Endpoint Group names.
+     * (List) A list of Endpoint Group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the endpoint group.
+     * (String) The status of the endpoint group.
      */
     readonly status?: string;
 }

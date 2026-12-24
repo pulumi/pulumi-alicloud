@@ -90,7 +90,8 @@ namespace Pulumi.AliCloud.Mse
     /// 
     /// Microservice Engine (MSE) Nacos Config can be imported using the id, e.g.
     /// 
-    /// **Note**: If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\:", available since v1.243.0
+    /// &gt; **NOTE:** If instance_id, namespace_id, data_id, and group contain ":", please replace it with "\\\\:", available since v1.243.0
+    /// 
     /// ```sh
     /// $ pulumi import alicloud:mse/nacosConfig:NacosConfig example &lt;instance_id&gt;:&lt;namespace_id&gt;:&lt;data_id&gt;:&lt;group&gt;
     /// ```
@@ -117,7 +118,7 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> BetaIps { get; private set; } = null!;
 
         /// <summary>
-        /// The content of the configuration.
+        /// The content of the configuration. Its format is specified by `Type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `DataId` and `Group` within the specified `NamespaceId` and `InstanceId`, so `Content` must match the format declared for that `Type`.
         /// </summary>
         [Output("content")]
         public Output<string> Content { get; private set; } = null!;
@@ -135,7 +136,7 @@ namespace Pulumi.AliCloud.Mse
         public Output<string?> Desc { get; private set; } = null!;
 
         /// <summary>
-        /// The encryption key.
+        /// (String) The encryption key.
         /// </summary>
         [Output("encryptedDataKey")]
         public Output<string> EncryptedDataKey { get; private set; } = null!;
@@ -153,7 +154,7 @@ namespace Pulumi.AliCloud.Mse
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The id of Namespace. If you want to create a config under the `Public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        /// The id of Namespace. If you want to create a config under the `Public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         /// </summary>
         [Output("namespaceId")]
         public Output<string?> NamespaceId { get; private set; } = null!;
@@ -235,7 +236,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? BetaIps { get; set; }
 
         /// <summary>
-        /// The content of the configuration.
+        /// The content of the configuration. Its format is specified by `Type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `DataId` and `Group` within the specified `NamespaceId` and `InstanceId`, so `Content` must match the format declared for that `Type`.
         /// </summary>
         [Input("content", required: true)]
         public Input<string> Content { get; set; } = null!;
@@ -265,7 +266,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The id of Namespace. If you want to create a config under the `Public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        /// The id of Namespace. If you want to create a config under the `Public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         /// </summary>
         [Input("namespaceId")]
         public Input<string>? NamespaceId { get; set; }
@@ -309,7 +310,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? BetaIps { get; set; }
 
         /// <summary>
-        /// The content of the configuration.
+        /// The content of the configuration. Its format is specified by `Type`, for example `TEXT`, `JSON`, or `XML`. A configuration is uniquely identified by `DataId` and `Group` within the specified `NamespaceId` and `InstanceId`, so `Content` must match the format declared for that `Type`.
         /// </summary>
         [Input("content")]
         public Input<string>? Content { get; set; }
@@ -327,7 +328,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? Desc { get; set; }
 
         /// <summary>
-        /// The encryption key.
+        /// (String) The encryption key.
         /// </summary>
         [Input("encryptedDataKey")]
         public Input<string>? EncryptedDataKey { get; set; }
@@ -345,7 +346,7 @@ namespace Pulumi.AliCloud.Mse
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The id of Namespace. If you want to create a config under the `Public` namespace, this parameter can be set to an empty string  *`""`* or just not set this parameter.
+        /// The id of Namespace. If you want to create a config under the `Public` namespace, this parameter can be set to an empty string `""` or just not set this parameter.
         /// </summary>
         [Input("namespaceId")]
         public Input<string>? NamespaceId { get; set; }

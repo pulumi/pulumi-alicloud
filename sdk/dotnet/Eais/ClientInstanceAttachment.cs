@@ -148,7 +148,7 @@ namespace Pulumi.AliCloud.Eais
         public Output<string> ClientInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -166,13 +166,24 @@ namespace Pulumi.AliCloud.Eais
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the EAIS instance. Supported values:
+        /// - `Attaching`: The instance is being attached.
+        /// - `Available`: The instance is available.
+        /// - `Bindable`: The instance is ready to be bound.
+        /// - `Bound`: The instance is bound.
+        /// - `Detaching`: The instance is being detached.
+        /// - `InUse`: The instance is in use.
+        /// - `Starting`: The instance is starting.
+        /// - `Stopped`: The instance is stopped.
+        /// - `Unavailable`: The instance is unavailable.
+        /// 
+        /// &gt; **NOTE:** Setting `Status` takes effect only when `Category` is `Ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `Category` is `Eais` (the default) or not set, changes to `Status` are ignored.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -248,7 +259,18 @@ namespace Pulumi.AliCloud.Eais
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the EAIS instance. Supported values:
+        /// - `Attaching`: The instance is being attached.
+        /// - `Available`: The instance is available.
+        /// - `Bindable`: The instance is ready to be bound.
+        /// - `Bound`: The instance is bound.
+        /// - `Detaching`: The instance is being detached.
+        /// - `InUse`: The instance is in use.
+        /// - `Starting`: The instance is starting.
+        /// - `Stopped`: The instance is stopped.
+        /// - `Unavailable`: The instance is unavailable.
+        /// 
+        /// &gt; **NOTE:** Setting `Status` takes effect only when `Category` is `Ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `Category` is `Eais` (the default) or not set, changes to `Status` are ignored.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -274,7 +296,7 @@ namespace Pulumi.AliCloud.Eais
         public Input<string>? ClientInstanceId { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -292,13 +314,24 @@ namespace Pulumi.AliCloud.Eais
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// The status of the EAIS instance. Supported values:
+        /// - `Attaching`: The instance is being attached.
+        /// - `Available`: The instance is available.
+        /// - `Bindable`: The instance is ready to be bound.
+        /// - `Bound`: The instance is bound.
+        /// - `Detaching`: The instance is being detached.
+        /// - `InUse`: The instance is in use.
+        /// - `Starting`: The instance is starting.
+        /// - `Stopped`: The instance is stopped.
+        /// - `Unavailable`: The instance is unavailable.
+        /// 
+        /// &gt; **NOTE:** Setting `Status` takes effect only when `Category` is `Ei` — set it to `InUse` to start the EI instance, or to `Bound` to stop it. When `Category` is `Eais` (the default) or not set, changes to `Status` are ignored.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

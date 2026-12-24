@@ -39,14 +39,14 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -54,14 +54,22 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * cloud disk performance level
+     * The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      * 
      */
     @Import(name="diskPerformanceLevel")
     private @Nullable Output<String> diskPerformanceLevel;
 
     /**
-     * @return cloud disk performance level
+     * @return The cloud disk performance level. Default value: `PL0`. Supported values:
+     * - `PL0`: PL0 performance level.
+     * - `PL1`: PL1 performance level.
+     * - `PL2`: PL2 performance level.
+     * - `PL3`: PL3 performance level.
      * 
      */
     public Optional<Output<String>> diskPerformanceLevel() {
@@ -90,14 +98,14 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The performance level of the Supabase instance.
+     * The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      * 
      */
     @Import(name="projectSpec")
     private @Nullable Output<String> projectSpec;
 
     /**
-     * @return The performance level of the Supabase instance.
+     * @return The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
      * 
      */
     public Optional<Output<String>> projectSpec() {
@@ -105,14 +113,14 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -135,14 +143,14 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of the Supabase instance.
+     * (String) The status of the Supabase instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Supabase instance.
+     * @return (String) The status of the Supabase instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -272,7 +280,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -283,7 +291,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -293,7 +301,11 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskPerformanceLevel cloud disk performance level
+         * @param diskPerformanceLevel The cloud disk performance level. Default value: `PL0`. Supported values:
+         * - `PL0`: PL0 performance level.
+         * - `PL1`: PL1 performance level.
+         * - `PL2`: PL2 performance level.
+         * - `PL3`: PL3 performance level.
          * 
          * @return builder
          * 
@@ -304,7 +316,11 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskPerformanceLevel cloud disk performance level
+         * @param diskPerformanceLevel The cloud disk performance level. Default value: `PL0`. Supported values:
+         * - `PL0`: PL0 performance level.
+         * - `PL1`: PL1 performance level.
+         * - `PL2`: PL2 performance level.
+         * - `PL3`: PL3 performance level.
          * 
          * @return builder
          * 
@@ -341,7 +357,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param projectSpec The performance level of the Supabase instance.
+         * @param projectSpec The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
          * 
          * @return builder
          * 
@@ -352,7 +368,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param projectSpec The performance level of the Supabase instance.
+         * @param projectSpec The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
          * 
          * @return builder
          * 
@@ -362,7 +378,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -373,7 +389,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -414,7 +430,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the Supabase instance.
+         * @param status (String) The status of the Supabase instance.
          * 
          * @return builder
          * 
@@ -425,7 +441,7 @@ public final class SupabaseProjectState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the Supabase instance.
+         * @param status (String) The status of the Supabase instance.
          * 
          * @return builder
          * 

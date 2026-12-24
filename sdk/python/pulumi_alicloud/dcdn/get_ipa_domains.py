@@ -57,7 +57,7 @@ class GetIpaDomainsResult:
     @pulumi.getter(name="domainName")
     def domain_name(self) -> Optional[_builtins.str]:
         """
-        The accelerated domain names.
+        (String) The accelerated domain names.
         """
         return pulumi.get(self, "domain_name")
 
@@ -65,7 +65,7 @@ class GetIpaDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetIpaDomainsDomainResult']:
         """
-        A list of Dcdn Ipa Domains. Each element contains the following attributes:
+        A list of Dcdn Ipa Domains.
         """
         return pulumi.get(self, "domains")
 
@@ -91,7 +91,7 @@ class GetIpaDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Dcdn Ipa Domain names.
+        (List) A list of Dcdn Ipa Domain names.
         """
         return pulumi.get(self, "names")
 
@@ -104,7 +104,7 @@ class GetIpaDomainsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the accelerated domain name.
+        (String) The status of the accelerated domain name.
         """
         return pulumi.get(self, "status")
 

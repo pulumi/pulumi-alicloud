@@ -100,11 +100,13 @@ export class PrometheusView extends pulumi.CustomResource {
     }
 
     /**
-     * Read password-free address whitelist policy.
+     * Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      */
     declare public readonly authFreeReadPolicy: pulumi.Output<string | undefined>;
     /**
-     * The time when the instance was created.
+     * (String) The time when the instance was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -120,7 +122,7 @@ export class PrometheusView extends pulumi.CustomResource {
      */
     declare public readonly prometheusViewName: pulumi.Output<string>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -186,11 +188,13 @@ export class PrometheusView extends pulumi.CustomResource {
  */
 export interface PrometheusViewState {
     /**
-     * Read password-free address whitelist policy.
+     * Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      */
     authFreeReadPolicy?: pulumi.Input<string | undefined>;
     /**
-     * The time when the instance was created.
+     * (String) The time when the instance was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -206,7 +210,7 @@ export interface PrometheusViewState {
      */
     prometheusViewName?: pulumi.Input<string | undefined>;
     /**
-     * The region ID.
+     * (String) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -224,7 +228,9 @@ export interface PrometheusViewState {
  */
 export interface PrometheusViewArgs {
     /**
-     * Read password-free address whitelist policy.
+     * Read password-free address whitelist policy, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`. The API currently marks this parameter as deprecated.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      */
     authFreeReadPolicy?: pulumi.Input<string | undefined>;
     /**

@@ -477,7 +477,7 @@ namespace Pulumi.AliCloud.Ga
         public readonly string AcceleratorId;
         public readonly string? EndpointGroupType;
         /// <summary>
-        /// A list of Ga Endpoint Groups. Each element contains the following attributes:
+        /// A list of Ga Endpoint Groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEndpointGroupsGroupResult> Groups;
         /// <summary>
@@ -486,17 +486,17 @@ namespace Pulumi.AliCloud.Ga
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the listener that is associated with the endpoint group.
+        /// (String) The ID of the listener that is associated with the endpoint group.
         /// </summary>
         public readonly string? ListenerId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Endpoint Group names.
+        /// (List) A list of Endpoint Group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the endpoint group.
+        /// (String) The status of the endpoint group.
         /// </summary>
         public readonly string? Status;
 

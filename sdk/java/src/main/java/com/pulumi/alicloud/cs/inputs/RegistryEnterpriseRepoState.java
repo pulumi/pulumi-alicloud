@@ -77,14 +77,14 @@ public final class RegistryEnterpriseRepoState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID of the repository.
+     * (String) The ID of the repository.
      * 
      */
     @Import(name="repoId")
     private @Nullable Output<String> repoId;
 
     /**
-     * @return The ID of the repository.
+     * @return (String) The ID of the repository.
      * 
      */
     public Optional<Output<String>> repoId() {
@@ -256,7 +256,7 @@ public final class RegistryEnterpriseRepoState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param repoId The ID of the repository.
+         * @param repoId (String) The ID of the repository.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class RegistryEnterpriseRepoState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param repoId The ID of the repository.
+         * @param repoId (String) The ID of the repository.
          * 
          * @return builder
          * 

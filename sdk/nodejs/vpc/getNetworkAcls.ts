@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Network Acls of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.122.0+.
+ * > **NOTE:** Available since v1.122.0+.
  *
  * ## Example Usage
  *
@@ -83,6 +83,9 @@ export interface GetNetworkAclsArgs {
  * A collection of values returned by getNetworkAcls.
  */
 export interface GetNetworkAclsResult {
+    /**
+     * A list of Network Acls.
+     */
     readonly acls: outputs.vpc.GetNetworkAclsAcl[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -90,18 +93,36 @@ export interface GetNetworkAclsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Network Acl names.
+     */
     readonly names: string[];
+    /**
+     * (String) The name of the network ACL.
+     */
     readonly networkAclName?: string;
     readonly outputFile?: string;
+    /**
+     * (String) The ID of the associated resource.
+     */
     readonly resourceId?: string;
+    /**
+     * (String) The type of the associated resource.
+     */
     readonly resourceType?: string;
+    /**
+     * (String) The state of the associated resource.
+     */
     readonly status?: string;
+    /**
+     * (String) The ID of the associated VPC.
+     */
     readonly vpcId?: string;
 }
 /**
  * This data source provides the Network Acls of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.122.0+.
+ * > **NOTE:** Available since v1.122.0+.
  *
  * ## Example Usage
  *

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
     public sealed class GetAccessConfigurationsConfigurationResult
     {
         /// <summary>
-        /// The AccessConfigurationId of the Access Configuration.
+        /// (String) The AccessConfigurationId of the Access Configuration.
         /// </summary>
         public readonly string AccessConfigurationId;
         /// <summary>
-        /// The AccessConfigurationName of the Access Configuration.
+        /// (String) The AccessConfigurationName of the Access Configuration.
         /// </summary>
         public readonly string AccessConfigurationName;
         /// <summary>
-        /// The Created Time of the Directory.
+        /// (String) The Created Time of the Directory.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The Description of the Directory.
+        /// (String) The Description of the Directory.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string DirectoryId;
         /// <summary>
-        /// The ID of the Access Configuration.
+        /// (String) The ID of the Access Configuration.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,15 +42,15 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAccessConfigurationsConfigurationPermissionPolicyResult> PermissionPolicies;
         /// <summary>
-        /// The RelayState of the Access Configuration.
+        /// (String) The RelayState of the Access Configuration.
         /// </summary>
         public readonly string RelayState;
         /// <summary>
-        /// The SessionDuration of the Access Configuration.
+        /// (Int) The SessionDuration of the Access Configuration.
         /// </summary>
         public readonly int SessionDuration;
         /// <summary>
-        /// The StatusNotifications of the Access Configuration.
+        /// (List) The StatusNotifications of the Access Configuration.
         /// </summary>
         public readonly ImmutableArray<string> StatusNotifications;
 

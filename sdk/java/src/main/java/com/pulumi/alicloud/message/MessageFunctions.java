@@ -24,7 +24,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -72,7 +72,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -120,7 +120,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -168,7 +168,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -216,7 +216,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -264,7 +264,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -312,7 +312,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -360,7 +360,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -409,7 +409,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -458,7 +458,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -507,7 +507,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -556,7 +556,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -605,7 +605,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -653,7 +653,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -701,7 +701,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -749,7 +749,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -797,7 +797,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -845,7 +845,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 
@@ -893,7 +893,7 @@ public final class MessageFunctions {
     /**
      * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.188.0+.
+     * &gt; **NOTE:** Available since v1.188.0+.
      * 
      * ## Example Usage
      * 

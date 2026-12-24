@@ -90,7 +90,7 @@ type Domain struct {
 	// - HTTP: Supports HTTP only.
 	// - HTTPS: Supports HTTPS only.
 	Protocol pulumi.StringOutput `pulumi:"protocol"`
-	// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+	// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// TLS cipher suites configuration. See `tlsCipherSuitesConfig` below.
 	TlsCipherSuitesConfig DomainTlsCipherSuitesConfigOutput `pulumi:"tlsCipherSuitesConfig"`
@@ -157,7 +157,7 @@ type domainState struct {
 	// - HTTP: Supports HTTP only.
 	// - HTTPS: Supports HTTPS only.
 	Protocol *string `pulumi:"protocol"`
-	// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+	// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// TLS cipher suites configuration. See `tlsCipherSuitesConfig` below.
 	TlsCipherSuitesConfig *DomainTlsCipherSuitesConfig `pulumi:"tlsCipherSuitesConfig"`
@@ -192,7 +192,7 @@ type DomainState struct {
 	// - HTTP: Supports HTTP only.
 	// - HTTPS: Supports HTTPS only.
 	Protocol pulumi.StringPtrInput
-	// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+	// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
 	ResourceGroupId pulumi.StringPtrInput
 	// TLS cipher suites configuration. See `tlsCipherSuitesConfig` below.
 	TlsCipherSuitesConfig DomainTlsCipherSuitesConfigPtrInput
@@ -237,7 +237,7 @@ type domainArgs struct {
 	// - HTTP: Supports HTTP only.
 	// - HTTPS: Supports HTTPS only.
 	Protocol *string `pulumi:"protocol"`
-	// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+	// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// TLS cipher suites configuration. See `tlsCipherSuitesConfig` below.
 	TlsCipherSuitesConfig *DomainTlsCipherSuitesConfig `pulumi:"tlsCipherSuitesConfig"`
@@ -273,7 +273,7 @@ type DomainArgs struct {
 	// - HTTP: Supports HTTP only.
 	// - HTTPS: Supports HTTPS only.
 	Protocol pulumi.StringPtrInput
-	// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+	// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
 	ResourceGroupId pulumi.StringPtrInput
 	// TLS cipher suites configuration. See `tlsCipherSuitesConfig` below.
 	TlsCipherSuitesConfig DomainTlsCipherSuitesConfigPtrInput
@@ -424,7 +424,7 @@ func (o DomainOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// Resource group ID (https://help.aliyun.com/document_detail/151181.html).
+// Resource group ID. See [the resource group documentation](https://help.aliyun.com/document_detail/151181.html).
 func (o DomainOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Domain) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }

@@ -61,10 +61,12 @@ import (
 type SasTrail struct {
 	pulumi.CustomResourceState
 
-	// The service trace creation timestamp, in milliseconds.
+	// (Int) The service trace creation timestamp, in milliseconds.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Service trace configuration information.
-	ServiceTrail SasTrailServiceTrailOutput `pulumi:"serviceTrail"`
+	// - **on:** Open
+	// - **off:** off.
+	ServiceTrails SasTrailServiceTrailArrayOutput `pulumi:"serviceTrails"`
 }
 
 // NewSasTrail registers a new resource with the given unique name, arguments, and options.
@@ -97,17 +99,21 @@ func GetSasTrail(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SasTrail resources.
 type sasTrailState struct {
-	// The service trace creation timestamp, in milliseconds.
+	// (Int) The service trace creation timestamp, in milliseconds.
 	CreateTime *int `pulumi:"createTime"`
 	// Service trace configuration information.
-	ServiceTrail *SasTrailServiceTrail `pulumi:"serviceTrail"`
+	// - **on:** Open
+	// - **off:** off.
+	ServiceTrails []SasTrailServiceTrail `pulumi:"serviceTrails"`
 }
 
 type SasTrailState struct {
-	// The service trace creation timestamp, in milliseconds.
+	// (Int) The service trace creation timestamp, in milliseconds.
 	CreateTime pulumi.IntPtrInput
 	// Service trace configuration information.
-	ServiceTrail SasTrailServiceTrailPtrInput
+	// - **on:** Open
+	// - **off:** off.
+	ServiceTrails SasTrailServiceTrailArrayInput
 }
 
 func (SasTrailState) ElementType() reflect.Type {
@@ -214,14 +220,16 @@ func (o SasTrailOutput) ToSasTrailOutputWithContext(ctx context.Context) SasTrai
 	return o
 }
 
-// The service trace creation timestamp, in milliseconds.
+// (Int) The service trace creation timestamp, in milliseconds.
 func (o SasTrailOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *SasTrail) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
 
 // Service trace configuration information.
-func (o SasTrailOutput) ServiceTrail() SasTrailServiceTrailOutput {
-	return o.ApplyT(func(v *SasTrail) SasTrailServiceTrailOutput { return v.ServiceTrail }).(SasTrailServiceTrailOutput)
+// - **on:** Open
+// - **off:** off.
+func (o SasTrailOutput) ServiceTrails() SasTrailServiceTrailArrayOutput {
+	return o.ApplyT(func(v *SasTrail) SasTrailServiceTrailArrayOutput { return v.ServiceTrails }).(SasTrailServiceTrailArrayOutput)
 }
 
 type SasTrailArrayOutput struct{ *pulumi.OutputState }

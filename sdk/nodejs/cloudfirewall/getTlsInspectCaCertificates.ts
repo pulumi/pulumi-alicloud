@@ -69,11 +69,11 @@ export interface GetTlsInspectCaCertificatesArgs {
  */
 export interface GetTlsInspectCaCertificatesResult {
     /**
-     * CA certificate ID
+     * (String) CA certificate ID
      */
     readonly caCertId?: string;
     /**
-     * A list of Tls Inspect Ca Certificate Entries. Each element contains the following attributes:
+     * A list of Tls Inspect Ca Certificate Entries.
      */
     readonly certificates: outputs.cloudfirewall.GetTlsInspectCaCertificatesCertificate[];
     /**
@@ -81,7 +81,7 @@ export interface GetTlsInspectCaCertificatesResult {
      */
     readonly id: string;
     /**
-     * A list of Tls Inspect Ca Certificate IDs.
+     * (List) A list of Tls Inspect Ca Certificate IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;

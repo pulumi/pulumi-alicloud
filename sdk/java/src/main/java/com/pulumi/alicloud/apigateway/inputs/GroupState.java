@@ -33,14 +33,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The description of the api gateway group. Defaults to null.
+     * The description of the api gateway group. Defaults to `null`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the api gateway group. Defaults to null.
+     * @return The description of the api gateway group. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -63,14 +63,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the api gateway group. Defaults to null.
+     * The name of the api gateway group. Defaults to `null`.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The name of the api gateway group. Defaults to null.
+     * @return The name of the api gateway group. Defaults to `null`.
      * 
      */
     public Optional<Output<String>> name() {
@@ -78,14 +78,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
      * 
      */
     @Import(name="subDomain")
     private @Nullable Output<String> subDomain;
 
     /**
-     * @return (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+     * @return (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
      * 
      */
     public Optional<Output<String>> subDomain() {
@@ -93,14 +93,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      * 
      */
     @Import(name="userLogConfig")
     private @Nullable Output<GroupUserLogConfigArgs> userLogConfig;
 
     /**
-     * @return user_log_config defines the config of user log of the group. See `userLogConfig` below.
+     * @return `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
      * 
      */
     public Optional<Output<GroupUserLogConfigArgs>> userLogConfig() {
@@ -108,14 +108,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+     * (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
      * 
      */
     @Import(name="vpcDomain")
     private @Nullable Output<String> vpcDomain;
 
     /**
-     * @return (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+     * @return (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
      * 
      */
     public Optional<Output<String>> vpcDomain() {
@@ -190,7 +190,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the api gateway group. Defaults to null.
+         * @param description The description of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description The description of the api gateway group. Defaults to null.
+         * @param description The description of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the api gateway group. Defaults to null.
+         * @param name The name of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name The name of the api gateway group. Defaults to null.
+         * @param name The name of the api gateway group. Defaults to `null`.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subDomain (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+         * @param subDomain (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subDomain (Available in 1.69.0+)	Second-level domain name automatically assigned to the API group.
+         * @param subDomain (String, Available in 1.69.0+) Second-level domain name automatically assigned to the API group.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userLogConfig user_log_config defines the config of user log of the group. See `userLogConfig` below.
+         * @param userLogConfig `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userLogConfig user_log_config defines the config of user log of the group. See `userLogConfig` below.
+         * @param userLogConfig `userLogConfig` defines the config of user log of the group. See `userLogConfig` below.
          * 
          * @return builder
          * 
@@ -295,7 +295,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcDomain (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+         * @param vpcDomain (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
          * 
          * @return builder
          * 
@@ -306,7 +306,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcDomain (Available in 1.69.0+)	Second-level VPC domain name automatically assigned to the API group.
+         * @param vpcDomain (String, Available in 1.69.0+) Second-level VPC domain name automatically assigned to the API group.
          * 
          * @return builder
          * 

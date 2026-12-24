@@ -41,6 +41,7 @@ namespace Pulumi.AliCloud.ResourceManager.Outputs
         /// The type of the delivery destination.
         /// 
         /// Valid values:
+        /// 
         /// - `OSS` for standard delivery
         /// - `OSS` or `SLS` for custom delivery
         /// </summary>

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPath {
     /**
-     * @return The content of the configuration file. Maximum size: 32 KB.
+     * @return (String) The content of the configuration file. Maximum size: 32 KB.
      * 
      */
     private String content;
     /**
-     * @return The relative file path.
+     * @return (String) The relative file path.
      * 
      */
     private String path;
 
     private GetContainerGroupsGroupVolumeConfigFileVolumeConfigFileToPath() {}
     /**
-     * @return The content of the configuration file. Maximum size: 32 KB.
+     * @return (String) The content of the configuration file. Maximum size: 32 KB.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The relative file path.
+     * @return (String) The relative file path.
      * 
      */
     public String path() {

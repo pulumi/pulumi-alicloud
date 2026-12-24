@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.ApiGateway
         /// <summary>
         /// This data source provides the api groups of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.19.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -42,6 +44,8 @@ namespace Pulumi.AliCloud.ApiGateway
         /// <summary>
         /// This data source provides the api groups of the current Alibaba Cloud user.
         /// 
+        /// &gt; **NOTE:** Available since v1.19.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -69,6 +73,8 @@ namespace Pulumi.AliCloud.ApiGateway
 
         /// <summary>
         /// This data source provides the api groups of the current Alibaba Cloud user.
+        /// 
+        /// &gt; **NOTE:** Available since v1.19.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -166,7 +172,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class GetGroupsResult
     {
         /// <summary>
-        /// A list of api groups. Each element contains the following attributes:
+        /// A list of api groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGroupsGroupResult> Groups;
         /// <summary>
@@ -174,12 +180,12 @@ namespace Pulumi.AliCloud.ApiGateway
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of api group IDs.
+        /// (List) A list of api group IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of api group names.
+        /// (List) A list of api group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

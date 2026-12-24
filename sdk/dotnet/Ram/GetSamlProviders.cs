@@ -209,12 +209,12 @@ namespace Pulumi.AliCloud.Ram
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SAML Provider names.
+        /// (List) A list of SAML Provider names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Ram Saml Providers. Each element contains the following attributes:
+        /// A list of Ram Saml Providers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSamlProvidersProviderResult> Providers;
 

@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.188.0+.
+// > **NOTE:** Available since v1.188.0+.
 //
 // ## Example Usage
 //
@@ -80,14 +80,14 @@ type GetServiceTopicsResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Topic names.
+	// (List) A list of Topic names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// The name of the topic.
+	// (String) The name of the topic.
 	TopicName *string `pulumi:"topicName"`
-	// A list of Topics. Each element contains the following attributes:
+	// A list of Topics.
 	Topics []GetServiceTopicsTopic `pulumi:"topics"`
 }
 
@@ -142,7 +142,7 @@ func (o GetServiceTopicsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceTopicsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Topic names.
+// (List) A list of Topic names.
 func (o GetServiceTopicsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceTopicsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -159,12 +159,12 @@ func (o GetServiceTopicsResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetServiceTopicsResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The name of the topic.
+// (String) The name of the topic.
 func (o GetServiceTopicsResultOutput) TopicName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceTopicsResult) *string { return v.TopicName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Topics. Each element contains the following attributes:
+// A list of Topics.
 func (o GetServiceTopicsResultOutput) Topics() GetServiceTopicsTopicArrayOutput {
 	return o.ApplyT(func(v GetServiceTopicsResult) []GetServiceTopicsTopic { return v.Topics }).(GetServiceTopicsTopicArrayOutput)
 }

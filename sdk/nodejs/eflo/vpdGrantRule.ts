@@ -89,7 +89,7 @@ export class VpdGrantRule extends pulumi.CustomResource {
     }
 
     /**
-     * The Creation time.
+     * (String) The Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class VpdGrantRule extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * The Region ID.
+     * (String) The Region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
 
@@ -154,7 +154,7 @@ export class VpdGrantRule extends pulumi.CustomResource {
  */
 export interface VpdGrantRuleState {
     /**
-     * The Creation time.
+     * (String) The Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -170,7 +170,7 @@ export interface VpdGrantRuleState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The Region ID.
+     * (String) The Region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
 }

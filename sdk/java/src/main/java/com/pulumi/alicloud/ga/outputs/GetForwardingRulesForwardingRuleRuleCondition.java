@@ -24,7 +24,7 @@ public final class GetForwardingRulesForwardingRuleRuleCondition {
      */
     private List<GetForwardingRulesForwardingRuleRuleConditionPathConfig> pathConfigs;
     /**
-     * @return Forwarding condition type.
+     * @return (String) Forwarding condition type.
      * 
      */
     private String ruleConditionType;
@@ -45,7 +45,7 @@ public final class GetForwardingRulesForwardingRuleRuleCondition {
         return this.pathConfigs;
     }
     /**
-     * @return Forwarding condition type.
+     * @return (String) Forwarding condition type.
      * 
      */
     public String ruleConditionType() {

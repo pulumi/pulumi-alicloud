@@ -14,67 +14,68 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+     * @return (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
      * 
      */
     private String clusterType;
     /**
-     * @return The create time of the instance.
+     * @return (String) The create time of the instance.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the instance.
+     * @return (String) The description of the instance.
      * 
      */
     private String description;
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     private String id;
     /**
-     * @return Instance name.
+     * @return (String) Instance name.
      * 
      */
     private String name;
     /**
-     * @return (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+     * @return (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
      * 
      */
     private List<String> networkSourceAcls;
     /**
-     * @return (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+     * @return (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
      * 
      */
     private List<String> networkTypeAcls;
     /**
-     * @return (Available since v1.221.0) instance policy, json string.
+     * @return (String, Available since v1.221.0) instance policy, json string.
      * 
      */
     private String policy;
     /**
-     * @return (Available since v1.221.0) instance policy version.
+     * @return (Int, Available since v1.221.0) instance policy version.
      * 
      */
     private Integer policyVersion;
     /**
-     * @return (Available since v1.221.0) The resource group the instance belongs to.
+     * @return (String, Available since v1.221.0) The resource group the instance belongs to.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+     * @return (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
      * 
      */
     private String status;
     /**
-     * @return (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+     * @return (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
      * 
      */
     private Integer tableQuota;
     /**
      * @return A map of tags assigned to the instance. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -112,91 +113,91 @@ public final class GetInstancesInstance {
      */
     private Map<String,String> tags;
     /**
-     * @return The user id of the instance.
+     * @return (String) The user id of the instance.
      * 
      */
     private String userId;
 
     private GetInstancesInstance() {}
     /**
-     * @return The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+     * @return (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
      * 
      */
     public String clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The create time of the instance.
+     * @return (String) The create time of the instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the instance.
+     * @return (String) The description of the instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return ID of the instance.
+     * @return (String) ID of the instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Instance name.
+     * @return (String) Instance name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+     * @return (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
      * 
      */
     public List<String> networkSourceAcls() {
         return this.networkSourceAcls;
     }
     /**
-     * @return (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+     * @return (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
      * 
      */
     public List<String> networkTypeAcls() {
         return this.networkTypeAcls;
     }
     /**
-     * @return (Available since v1.221.0) instance policy, json string.
+     * @return (String, Available since v1.221.0) instance policy, json string.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return (Available since v1.221.0) instance policy version.
+     * @return (Int, Available since v1.221.0) instance policy version.
      * 
      */
     public Integer policyVersion() {
         return this.policyVersion;
     }
     /**
-     * @return (Available since v1.221.0) The resource group the instance belongs to.
+     * @return (String, Available since v1.221.0) The resource group the instance belongs to.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+     * @return (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+     * @return (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
      * 
      */
     public Integer tableQuota() {
@@ -204,6 +205,7 @@ public final class GetInstancesInstance {
     }
     /**
      * @return A map of tags assigned to the instance. It must be in the format:
+     * 
      * <pre>
      * {@code
      * package generated_program;
@@ -243,7 +245,7 @@ public final class GetInstancesInstance {
         return this.tags;
     }
     /**
-     * @return The user id of the instance.
+     * @return (String) The user id of the instance.
      * 
      */
     public String userId() {

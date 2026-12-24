@@ -11,37 +11,37 @@ import java.util.Objects;
 @CustomType
 public final class GetRouterInterfacesInterface {
     /**
-     * @return ID of the access point used by the VBR.
+     * @return (String) ID of the access point used by the VBR.
      * 
      */
     private String accessPointId;
     /**
-     * @return Router interface creation time.
+     * @return (String) Router interface creation time.
      * 
      */
     private String creationTime;
     /**
-     * @return Router interface description.
+     * @return (String) Router interface description.
      * 
      */
     private String description;
     /**
-     * @return Source IP address used to perform health check on the physical connection.
+     * @return (String) Source IP address used to perform health check on the physical connection.
      * 
      */
     private String healthCheckSourceIp;
     /**
-     * @return Destination IP address used to perform health check on the physical connection.
+     * @return (String) Destination IP address used to perform health check on the physical connection.
      * 
      */
     private String healthCheckTargetIp;
     /**
-     * @return Router interface ID.
+     * @return (String) Router interface ID.
      * 
      */
     private String id;
     /**
-     * @return Router interface name.
+     * @return (String) Router interface name.
      * 
      */
     private String name;
@@ -56,17 +56,17 @@ public final class GetRouterInterfacesInterface {
      */
     private String oppositeInterfaceOwnerId;
     /**
-     * @return Peer router region ID.
+     * @return (String) Peer router region ID.
      * 
      */
     private String oppositeRegionId;
     /**
-     * @return Peer router ID.
+     * @return (String) Peer router ID.
      * 
      */
     private String oppositeRouterId;
     /**
-     * @return Router type in the peer region. Possible values: `VRouter` and `VBR`.
+     * @return (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
      * 
      */
     private String oppositeRouterType;
@@ -97,56 +97,56 @@ public final class GetRouterInterfacesInterface {
      */
     private String status;
     /**
-     * @return ID of the VPC that owns the router in the local region.
+     * @return (String) ID of the VPC that owns the router in the local region.
      * 
      */
     private String vpcId;
 
     private GetRouterInterfacesInterface() {}
     /**
-     * @return ID of the access point used by the VBR.
+     * @return (String) ID of the access point used by the VBR.
      * 
      */
     public String accessPointId() {
         return this.accessPointId;
     }
     /**
-     * @return Router interface creation time.
+     * @return (String) Router interface creation time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return Router interface description.
+     * @return (String) Router interface description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Source IP address used to perform health check on the physical connection.
+     * @return (String) Source IP address used to perform health check on the physical connection.
      * 
      */
     public String healthCheckSourceIp() {
         return this.healthCheckSourceIp;
     }
     /**
-     * @return Destination IP address used to perform health check on the physical connection.
+     * @return (String) Destination IP address used to perform health check on the physical connection.
      * 
      */
     public String healthCheckTargetIp() {
         return this.healthCheckTargetIp;
     }
     /**
-     * @return Router interface ID.
+     * @return (String) Router interface ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Router interface name.
+     * @return (String) Router interface name.
      * 
      */
     public String name() {
@@ -167,21 +167,21 @@ public final class GetRouterInterfacesInterface {
         return this.oppositeInterfaceOwnerId;
     }
     /**
-     * @return Peer router region ID.
+     * @return (String) Peer router region ID.
      * 
      */
     public String oppositeRegionId() {
         return this.oppositeRegionId;
     }
     /**
-     * @return Peer router ID.
+     * @return (String) Peer router ID.
      * 
      */
     public String oppositeRouterId() {
         return this.oppositeRouterId;
     }
     /**
-     * @return Router type in the peer region. Possible values: `VRouter` and `VBR`.
+     * @return (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
      * 
      */
     public String oppositeRouterType() {
@@ -224,7 +224,7 @@ public final class GetRouterInterfacesInterface {
         return this.status;
     }
     /**
-     * @return ID of the VPC that owns the router in the local region.
+     * @return (String) ID of the VPC that owns the router in the local region.
      * 
      */
     public String vpcId() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Kms.Outputs
     public sealed class GetSecretVersionsVersionResult
     {
         /// <summary>
-        /// The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `EnableDetails` is true).
+        /// (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `EnableDetails` is true).
         /// </summary>
         public readonly string SecretData;
         /// <summary>
-        /// The type of the secret value. (Returned when `EnableDetails` is true).
+        /// (String) The type of the secret value. (Returned when `EnableDetails` is true).
         /// </summary>
         public readonly string SecretDataType;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Kms.Outputs
         /// </summary>
         public readonly string SecretName;
         /// <summary>
-        /// The version number of the secret value.
+        /// (String) The version number of the secret value.
         /// </summary>
         public readonly string VersionId;
         /// <summary>
-        /// Stage labels that mark the secret version.
+        /// (List) Stage labels that mark the secret version.
         /// </summary>
         public readonly ImmutableArray<string> VersionStages;
 

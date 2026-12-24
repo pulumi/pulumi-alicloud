@@ -208,7 +208,9 @@ type ExpressSyncShareAttachment struct {
 	ExpressSyncId pulumi.StringOutput `pulumi:"expressSyncId"`
 	// The ID of the Gateway.
 	GatewayId pulumi.StringOutput `pulumi:"gatewayId"`
-	// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+	// The name of the GatewayFileShare.
+	//
+	// > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
 	ShareName pulumi.StringOutput `pulumi:"shareName"`
 }
 
@@ -255,7 +257,9 @@ type expressSyncShareAttachmentState struct {
 	ExpressSyncId *string `pulumi:"expressSyncId"`
 	// The ID of the Gateway.
 	GatewayId *string `pulumi:"gatewayId"`
-	// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+	// The name of the GatewayFileShare.
+	//
+	// > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
 	ShareName *string `pulumi:"shareName"`
 }
 
@@ -264,7 +268,9 @@ type ExpressSyncShareAttachmentState struct {
 	ExpressSyncId pulumi.StringPtrInput
 	// The ID of the Gateway.
 	GatewayId pulumi.StringPtrInput
-	// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+	// The name of the GatewayFileShare.
+	//
+	// > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
 	ShareName pulumi.StringPtrInput
 }
 
@@ -283,7 +289,9 @@ type expressSyncShareAttachmentArgs struct {
 	ExpressSyncId string `pulumi:"expressSyncId"`
 	// The ID of the Gateway.
 	GatewayId string `pulumi:"gatewayId"`
-	// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+	// The name of the GatewayFileShare.
+	//
+	// > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
 	ShareName string `pulumi:"shareName"`
 }
 
@@ -293,7 +301,9 @@ type ExpressSyncShareAttachmentArgs struct {
 	ExpressSyncId pulumi.StringInput
 	// The ID of the Gateway.
 	GatewayId pulumi.StringInput
-	// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+	// The name of the GatewayFileShare.
+	//
+	// > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
 	ShareName pulumi.StringInput
 }
 
@@ -394,7 +404,9 @@ func (o ExpressSyncShareAttachmentOutput) GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExpressSyncShareAttachment) pulumi.StringOutput { return v.GatewayId }).(pulumi.StringOutput)
 }
 
-// The name of the GatewayFileShare. **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
+// The name of the GatewayFileShare.
+//
+// > **NOTE:** When GatewayFileShare is associated with a speed sync group, its reverse synchronization function will be turned off by default.
 func (o ExpressSyncShareAttachmentOutput) ShareName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ExpressSyncShareAttachment) pulumi.StringOutput { return v.ShareName }).(pulumi.StringOutput)
 }

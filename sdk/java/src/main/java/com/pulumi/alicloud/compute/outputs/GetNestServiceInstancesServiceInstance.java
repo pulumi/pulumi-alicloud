@@ -15,47 +15,47 @@ import java.util.Objects;
 @CustomType
 public final class GetNestServiceInstancesServiceInstance {
     /**
-     * @return Whether the service instance has the O&amp;M function.
+     * @return (Bool) Whether the service instance has the O&amp;M function.
      * 
      */
     private Boolean enableInstanceOps;
     /**
-     * @return The ID of the Service Instance.
+     * @return (String) The ID of the Service Instance.
      * 
      */
     private String id;
     /**
-     * @return The ID of the imported service instance.
+     * @return (String) The ID of the imported service instance.
      * 
      */
     private String operatedServiceInstanceId;
     /**
-     * @return The end time of O&amp;M.
+     * @return (String) The end time of O&amp;M.
      * 
      */
     private String operationEndTime;
     /**
-     * @return The start time of O&amp;M.
+     * @return (String) The start time of O&amp;M.
      * 
      */
     private String operationStartTime;
     /**
-     * @return The parameters entered by the deployment service instance.
+     * @return (String) The parameters entered by the deployment service instance.
      * 
      */
     private String parameters;
     /**
-     * @return The list of imported resources.
+     * @return (String) The list of imported resources.
      * 
      */
     private String resources;
     /**
-     * @return The ID of the Service Instance.
+     * @return (String) The ID of the Service Instance.
      * 
      */
     private String serviceInstanceId;
     /**
-     * @return The name of the Service Instance.
+     * @return (String) The name of the Service Instance.
      * 
      */
     private String serviceInstanceName;
@@ -65,7 +65,7 @@ public final class GetNestServiceInstancesServiceInstance {
      */
     private List<GetNestServiceInstancesServiceInstanceService> services;
     /**
-     * @return The source of the Service Instance.
+     * @return (String) The source of the Service Instance.
      * 
      */
     private String source;
@@ -80,70 +80,70 @@ public final class GetNestServiceInstancesServiceInstance {
      */
     private Map<String,String> tags;
     /**
-     * @return The name of the template.
+     * @return (String) The name of the template.
      * 
      */
     private String templateName;
 
     private GetNestServiceInstancesServiceInstance() {}
     /**
-     * @return Whether the service instance has the O&amp;M function.
+     * @return (Bool) Whether the service instance has the O&amp;M function.
      * 
      */
     public Boolean enableInstanceOps() {
         return this.enableInstanceOps;
     }
     /**
-     * @return The ID of the Service Instance.
+     * @return (String) The ID of the Service Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the imported service instance.
+     * @return (String) The ID of the imported service instance.
      * 
      */
     public String operatedServiceInstanceId() {
         return this.operatedServiceInstanceId;
     }
     /**
-     * @return The end time of O&amp;M.
+     * @return (String) The end time of O&amp;M.
      * 
      */
     public String operationEndTime() {
         return this.operationEndTime;
     }
     /**
-     * @return The start time of O&amp;M.
+     * @return (String) The start time of O&amp;M.
      * 
      */
     public String operationStartTime() {
         return this.operationStartTime;
     }
     /**
-     * @return The parameters entered by the deployment service instance.
+     * @return (String) The parameters entered by the deployment service instance.
      * 
      */
     public String parameters() {
         return this.parameters;
     }
     /**
-     * @return The list of imported resources.
+     * @return (String) The list of imported resources.
      * 
      */
     public String resources() {
         return this.resources;
     }
     /**
-     * @return The ID of the Service Instance.
+     * @return (String) The ID of the Service Instance.
      * 
      */
     public String serviceInstanceId() {
         return this.serviceInstanceId;
     }
     /**
-     * @return The name of the Service Instance.
+     * @return (String) The name of the Service Instance.
      * 
      */
     public String serviceInstanceName() {
@@ -157,7 +157,7 @@ public final class GetNestServiceInstancesServiceInstance {
         return this.services;
     }
     /**
-     * @return The source of the Service Instance.
+     * @return (String) The source of the Service Instance.
      * 
      */
     public String source() {
@@ -178,7 +178,7 @@ public final class GetNestServiceInstancesServiceInstance {
         return this.tags;
     }
     /**
-     * @return The name of the template.
+     * @return (String) The name of the template.
      * 
      */
     public String templateName() {

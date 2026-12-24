@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.149.0+.
+ * > **NOTE:** Available since v1.149.0+.
  *
  * ## Example Usage
  *
@@ -44,7 +44,7 @@ export function getChartRepositories(args: GetChartRepositoriesArgs, opts?: pulu
  */
 export interface GetChartRepositoriesArgs {
     /**
-     * A list of matched Container Registry Enterprise Edition repositories.
+     * A list of Chart Repository IDs.
      */
     ids?: string[];
     /**
@@ -69,17 +69,29 @@ export interface GetChartRepositoriesResult {
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
+    /**
+     * (List) A list of matched Container Registry Enterprise Edition repositories.
+     */
     readonly ids: string[];
+    /**
+     * (String) The ID of the Container Registry instance.
+     */
     readonly instanceId: string;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of repository names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Cr Chart Repositories.
+     */
     readonly repositories: outputs.cr.GetChartRepositoriesRepository[];
 }
 /**
  * This data source provides the Cr Chart Repositories of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.149.0+.
+ * > **NOTE:** Available since v1.149.0+.
  *
  * ## Example Usage
  *
@@ -114,7 +126,7 @@ export function getChartRepositoriesOutput(args: GetChartRepositoriesOutputArgs,
  */
 export interface GetChartRepositoriesOutputArgs {
     /**
-     * A list of matched Container Registry Enterprise Edition repositories.
+     * A list of Chart Repository IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**

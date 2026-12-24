@@ -20,6 +20,7 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The member accounts of the account group. See `aggregatorAccounts` below.
+     * 
      * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      * 
      */
@@ -28,6 +29,7 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The member accounts of the account group. See `aggregatorAccounts` below.
+     * 
      * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
      * 
      */
@@ -87,14 +89,18 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     * 
+     * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      * 
      */
     @Import(name="folderId")
     private @Nullable Output<String> folderId;
 
     /**
-     * @return The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+     * @return The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+     * 
+     * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
      * 
      */
     public Optional<Output<String>> folderId() {
@@ -131,6 +137,7 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aggregatorAccounts The member accounts of the account group. See `aggregatorAccounts` below.
+         * 
          * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
          * 
          * @return builder
@@ -143,6 +150,7 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aggregatorAccounts The member accounts of the account group. See `aggregatorAccounts` below.
+         * 
          * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
          * 
          * @return builder
@@ -154,6 +162,7 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param aggregatorAccounts The member accounts of the account group. See `aggregatorAccounts` below.
+         * 
          * &gt; **NOTE:** If `aggregatorType` is set to `CUSTOM`, `aggregatorAccounts` is required.
          * 
          * @return builder
@@ -233,7 +242,9 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+         * 
+         * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
          * 
          * @return builder
          * 
@@ -244,7 +255,9 @@ public final class AggregatorArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
+         * @param folderId The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+         * 
+         * &gt; **NOTE:** If `aggregatorType` is set to `FOLDER`, `folderId` is required.
          * 
          * @return builder
          * 

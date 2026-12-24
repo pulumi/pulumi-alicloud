@@ -37,7 +37,7 @@ class DbInstanceIpArrayArgs:
                - 0.0.0.0/0
                - 10.23.12.24(IP)
                - 10.23.12.24/24(CIDR mode, Classless Inter-Domain Routing, '/24' indicates the length of the prefix in the address, and the range is '[1,32]')
-        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
         :param pulumi.Input[_builtins.str] modify_mode: The method of modification. Valid values:
                
                - `Cover`: overwrites the whitelist.
@@ -99,7 +99,7 @@ class DbInstanceIpArrayArgs:
     @pulumi.getter(name="dbInstanceIpArrayAttribute")
     def db_instance_ip_array_attribute(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
         """
         return pulumi.get(self, "db_instance_ip_array_attribute")
 
@@ -138,7 +138,7 @@ class _DbInstanceIpArrayState:
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
-        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
         :param pulumi.Input[_builtins.str] db_instance_ip_array_name: The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
                
                > **NOTE:**   Each instance supports up to 50 IP address whitelists.
@@ -181,7 +181,7 @@ class _DbInstanceIpArrayState:
     @pulumi.getter(name="dbInstanceIpArrayAttribute")
     def db_instance_ip_array_attribute(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
         """
         return pulumi.get(self, "db_instance_ip_array_attribute")
 
@@ -318,7 +318,7 @@ class DbInstanceIpArray(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
-        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
         :param pulumi.Input[_builtins.str] db_instance_ip_array_name: The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
                
                > **NOTE:**   Each instance supports up to 50 IP address whitelists.
@@ -469,7 +469,7 @@ class DbInstanceIpArray(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
                
                > **NOTE:**  You can call the [DescribeDBInstances](https://www.alibabacloud.com/help/en/doc-detail/86911.html) operation to query details about all AnalyticDB for PostgreSQL instances within a region, including instance IDs.
-        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        :param pulumi.Input[_builtins.str] db_instance_ip_array_attribute: The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
         :param pulumi.Input[_builtins.str] db_instance_ip_array_name: The name of the IP address whitelist. If you do not specify this parameter, the default whitelist is queried.
                
                > **NOTE:**   Each instance supports up to 50 IP address whitelists.
@@ -524,7 +524,7 @@ class DbInstanceIpArray(pulumi.CustomResource):
     @pulumi.getter(name="dbInstanceIpArrayAttribute")
     def db_instance_ip_array_attribute(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+        The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
         """
         return pulumi.get(self, "db_instance_ip_array_attribute")
 

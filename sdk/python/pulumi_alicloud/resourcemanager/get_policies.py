@@ -62,7 +62,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of policy IDs.
+        (List) A list of policy IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of policy names.
+        (List) A list of policy names.
         """
         return pulumi.get(self, "names")
 
@@ -88,7 +88,7 @@ class GetPoliciesResult:
     @pulumi.getter
     def policies(self) -> Sequence['outputs.GetPoliciesPolicyResult']:
         """
-        A list of policies. Each element contains the following attributes:
+        A list of policies.
         """
         return pulumi.get(self, "policies")
 
@@ -96,7 +96,7 @@ class GetPoliciesResult:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> Optional[_builtins.str]:
         """
-        The type of the policy.
+        (String) The type of the policy.
         """
         return pulumi.get(self, "policy_type")
 
@@ -124,7 +124,7 @@ def get_policies(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Resource Manager Policies of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0.
 
     ## Example Usage
 
@@ -133,7 +133,6 @@ def get_policies(ids: Optional[Sequence[_builtins.str]] = None,
     import pulumi_alicloud as alicloud
 
     example = alicloud.resourcemanager.get_policies(name_regex="tftest",
-        description_regex="tftest_policy",
         policy_type="Custom")
     pulumi.export("firstPolicyId", example.policies[0].id)
     ```
@@ -168,7 +167,7 @@ def get_policies_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builti
     """
     This data source provides the Resource Manager Policies of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0.
 
     ## Example Usage
 
@@ -177,7 +176,6 @@ def get_policies_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builti
     import pulumi_alicloud as alicloud
 
     example = alicloud.resourcemanager.get_policies(name_regex="tftest",
-        description_regex="tftest_policy",
         policy_type="Custom")
     pulumi.export("firstPolicyId", example.policies[0].id)
     ```

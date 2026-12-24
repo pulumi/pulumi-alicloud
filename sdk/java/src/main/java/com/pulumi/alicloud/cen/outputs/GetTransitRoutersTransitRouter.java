@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRoutersTransitRouter {
     /**
-     * @return The UID of the Aliyun.
+     * @return (String) The UID of the Aliyun.
      * 
      */
     private String aliUid;
@@ -21,17 +21,22 @@ public final class GetTransitRoutersTransitRouter {
      */
     private String cenId;
     /**
-     * @return The ID of the resource, It is formatted to `&lt;cen_id&gt;:&lt;transit_router_id&gt;`. **NOTE:** Before 1.151.0, It is formatted to `&lt;transit_router_id&gt;`.
+     * @return (String) The ID of the resource, It is formatted to `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
      * 
      */
     private String id;
+    /**
+     * @return (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
+     * 
+     */
+    private String regionId;
     /**
      * @return The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
      * 
      */
     private String status;
     /**
-     * @return The description of the transit router.
+     * @return (String) The description of the transit router.
      * 
      */
     private String transitRouterDescription;
@@ -41,24 +46,24 @@ public final class GetTransitRoutersTransitRouter {
      */
     private String transitRouterId;
     /**
-     * @return The name of the transit router.
+     * @return (String) The name of the transit router.
      * 
      */
     private String transitRouterName;
     /**
-     * @return The Type of the transit router.
+     * @return (String) The Type of the transit router.
      * 
      */
     private String type;
     /**
-     * @return The vip of the XGW.
+     * @return (String) The vip of the XGW.
      * 
      */
     private String xgwVip;
 
     private GetTransitRoutersTransitRouter() {}
     /**
-     * @return The UID of the Aliyun.
+     * @return (String) The UID of the Aliyun.
      * 
      */
     public String aliUid() {
@@ -72,11 +77,18 @@ public final class GetTransitRoutersTransitRouter {
         return this.cenId;
     }
     /**
-     * @return The ID of the resource, It is formatted to `&lt;cen_id&gt;:&lt;transit_router_id&gt;`. **NOTE:** Before 1.151.0, It is formatted to `&lt;transit_router_id&gt;`.
+     * @return (String) The ID of the resource, It is formatted to `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
+    }
+    /**
+     * @return (String, Available since v2.7.0) The ID of the region where the transit router is deployed.
+     * 
+     */
+    public String regionId() {
+        return this.regionId;
     }
     /**
      * @return The status of the resource. Valid values `Active`, `Creating`, `Deleting` and `Updating`.
@@ -86,7 +98,7 @@ public final class GetTransitRoutersTransitRouter {
         return this.status;
     }
     /**
-     * @return The description of the transit router.
+     * @return (String) The description of the transit router.
      * 
      */
     public String transitRouterDescription() {
@@ -100,21 +112,21 @@ public final class GetTransitRoutersTransitRouter {
         return this.transitRouterId;
     }
     /**
-     * @return The name of the transit router.
+     * @return (String) The name of the transit router.
      * 
      */
     public String transitRouterName() {
         return this.transitRouterName;
     }
     /**
-     * @return The Type of the transit router.
+     * @return (String) The Type of the transit router.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The vip of the XGW.
+     * @return (String) The vip of the XGW.
      * 
      */
     public String xgwVip() {
@@ -133,6 +145,7 @@ public final class GetTransitRoutersTransitRouter {
         private String aliUid;
         private String cenId;
         private String id;
+        private String regionId;
         private String status;
         private String transitRouterDescription;
         private String transitRouterId;
@@ -145,6 +158,7 @@ public final class GetTransitRoutersTransitRouter {
     	      this.aliUid = defaults.aliUid;
     	      this.cenId = defaults.cenId;
     	      this.id = defaults.id;
+    	      this.regionId = defaults.regionId;
     	      this.status = defaults.status;
     	      this.transitRouterDescription = defaults.transitRouterDescription;
     	      this.transitRouterId = defaults.transitRouterId;
@@ -175,6 +189,14 @@ public final class GetTransitRoutersTransitRouter {
               throw new MissingRequiredPropertyException("GetTransitRoutersTransitRouter", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder regionId(String regionId) {
+            if (regionId == null) {
+              throw new MissingRequiredPropertyException("GetTransitRoutersTransitRouter", "regionId");
+            }
+            this.regionId = regionId;
             return this;
         }
         @CustomType.Setter
@@ -230,6 +252,7 @@ public final class GetTransitRoutersTransitRouter {
             _resultValue.aliUid = aliUid;
             _resultValue.cenId = cenId;
             _resultValue.id = id;
+            _resultValue.regionId = regionId;
             _resultValue.status = status;
             _resultValue.transitRouterDescription = transitRouterDescription;
             _resultValue.transitRouterId = transitRouterId;

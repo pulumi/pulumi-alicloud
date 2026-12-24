@@ -16,33 +16,33 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// <summary>
         /// Image Acceleration Information (Obsolete).
         /// </summary>
-        public readonly Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult AccelerationInfo;
+        public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult> AccelerationInfos;
         /// <summary>
-        /// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+        /// (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
         /// </summary>
         public readonly string AccelerationType;
         /// <summary>
-        /// ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+        /// (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
         /// </summary>
         public readonly string AcrInstanceId;
         /// <summary>
-        /// Lifecycle Initialization Phase Callback Instructions.
+        /// (List) Lifecycle Initialization Phase Callback Instructions.
         /// </summary>
         public readonly ImmutableArray<string> Commands;
         /// <summary>
-        /// Container start command.
+        /// (List) Container start command.
         /// </summary>
         public readonly ImmutableArray<string> Entrypoints;
         /// <summary>
         /// Function custom health check configuration.
         /// </summary>
-        public readonly Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult HealthCheckConfig;
+        public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult> HealthCheckConfigs;
         /// <summary>
-        /// The container Image address.
+        /// (String) The container Image address.
         /// </summary>
         public readonly string Image;
         /// <summary>
-        /// The listening port of the HTTP Server.
+        /// (Int) The listening port of the HTTP Server.
         /// </summary>
         public readonly int Port;
         /// <summary>
@@ -50,13 +50,13 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigRegistryConfigResult> RegistryConfigs;
         /// <summary>
-        /// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        /// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         /// </summary>
         public readonly string ResolvedImageUri;
 
         [OutputConstructor]
         private GetV3FunctionsFunctionCustomContainerConfigResult(
-            Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult accelerationInfo,
+            ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigAccelerationInfoResult> accelerationInfos,
 
             string accelerationType,
 
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             ImmutableArray<string> entrypoints,
 
-            Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult healthCheckConfig,
+            ImmutableArray<Outputs.GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfigResult> healthCheckConfigs,
 
             string image,
 
@@ -76,12 +76,12 @@ namespace Pulumi.AliCloud.FC.Outputs
 
             string resolvedImageUri)
         {
-            AccelerationInfo = accelerationInfo;
+            AccelerationInfos = accelerationInfos;
             AccelerationType = accelerationType;
             AcrInstanceId = acrInstanceId;
             Commands = commands;
             Entrypoints = entrypoints;
-            HealthCheckConfig = healthCheckConfig;
+            HealthCheckConfigs = healthCheckConfigs;
             Image = image;
             Port = port;
             RegistryConfigs = registryConfigs;

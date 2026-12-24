@@ -18,47 +18,47 @@ namespace Pulumi.AliCloud.Dns.Outputs
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// ID of the resource.
+        /// (String) ID of the resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration)
+        /// ISP line. For checking all resolution lines enumeration please visit [Alibaba Cloud DNS doc](https://www.alibabacloud.com/help/en/dns/resolve-line-enumeration) Default Value: `Default`.
         /// </summary>
         public readonly string Line;
         /// <summary>
-        /// Indicates whether the record is locked.
+        /// (Bool) Indicates whether the record is locked.
         /// </summary>
         public readonly bool Locked;
         /// <summary>
-        /// Priority of the `MX` record.
+        /// (Int) Priority of the `MX` record.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// ID of the record.
+        /// (String) ID of the record.
         /// </summary>
         public readonly string RecordId;
         /// <summary>
-        /// The remark of the domain record.  **NOTE:** Available in 1.144.0+.
+        /// (String) The remark of the domain record.
         /// </summary>
         public readonly string Remark;
         /// <summary>
-        /// Host record of the domain.
+        /// (String) Host record of the domain.
         /// </summary>
         public readonly string Rr;
         /// <summary>
-        /// Record status. Valid values: `ENABLE` and `DISABLE`.
+        /// Record status. Valid values: `ENABLE` and `DISABLE`. Default Value: `ENABLE`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// TTL of the record.
+        /// (Int) TTL of the record.
         /// </summary>
         public readonly int Ttl;
         /// <summary>
-        /// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `REDIRECT_URL`, `FORWORD_URL` .
+        /// Record type. Valid values: `A`, `NS`, `MX`, `TXT`, `CNAME`, `SRV`, `AAAA`, `CAA`, `REDIRECT_URL`, `FORWORD_URL`.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// Host record value of the domain.
+        /// (String) Host record value of the domain.
         /// </summary>
         public readonly string Value;
 

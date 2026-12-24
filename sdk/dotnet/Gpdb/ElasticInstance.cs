@@ -10,10 +10,8 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.Gpdb
 {
     /// <summary>
-    /// Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.\
-    /// For more detail product introduction, see [here](https://www.alibabacloud.com/help/doc-detail/141368.htm).
-    /// 
-    /// &gt; **NOTE:** Deprecated since v1.147.0.
+    /// Provides a AnalyticDB for PostgreSQL instance resource which storage type is flexible. Compared to the reserved storage ADB PG instance, you can scale up each disk and smoothly scale out nodes online.
+    /// For more detail product introduction, see [AnalyticDB for PostgreSQL documentation](https://www.alibabacloud.com/help/doc-detail/141368.htm).
     /// 
     /// &gt; **DEPRECATED:**  This resource  has been deprecated from version `1.147.0`. Please use new resource alicloud_gpdb_instance.
     /// 
@@ -79,7 +77,7 @@ namespace Pulumi.AliCloud.Gpdb
     public partial class ElasticInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// ADB PG instance connection string.
+        /// (String) ADB PG instance connection string.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -97,31 +95,35 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> DbInstanceDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the encryption key. **Note:** If the `EncryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        /// The ID of the encryption key.
+        /// 
+        /// &gt; **NOTE:** If the `EncryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
         /// </summary>
         [Output("encryptionKey")]
         public Output<string?> EncryptionKey { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+        /// The type of the encryption. Valid values: `CloudDisk`.
+        /// 
+        /// &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
         /// </summary>
         [Output("encryptionType")]
         public Output<string?> EncryptionType { get; private set; } = null!;
 
         /// <summary>
-        /// Database engine: `Gpdb`.
+        /// Database engine: `Gpdb`. Valid values: `Gpdb`.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
 
         /// <summary>
-        /// Database version. Valid value is `6.0`.
+        /// Database version. Valid value is `6.0`. Valid values: `6.0`.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of ADB PG instance. Only `VPC` supported now.
+        /// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         /// </summary>
         [Output("instanceNetworkType")]
         public Output<string?> InstanceNetworkType { get; private set; } = null!;
@@ -135,15 +137,17 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> InstanceSpec { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription period. Valid values: [1~12]. It is valid when PaymentType is `Subscription`.\
-        /// **NOTE:** Will not take effect after modifying `PaymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        /// The subscription period. Valid values: `1~12`. It is valid when `PaymentType` is `Subscription`.
+        /// 
+        /// &gt; **NOTE:** Will not take effect after modifying `PaymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         /// </summary>
         [Output("paymentDuration")]
         public Output<int?> PaymentDuration { get; private set; } = null!;
 
         /// <summary>
-        /// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when PaymentType is `Subscription`.\
-        /// **NOTE:** Will not take effect after modifying `PaymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        /// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `PaymentType` is `Subscription`.
+        /// 
+        /// &gt; **NOTE:** Will not take effect after modifying `PaymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         /// </summary>
         [Output("paymentDurationUnit")]
         public Output<string?> PaymentDurationUnit { get; private set; } = null!;
@@ -155,7 +159,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string?> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the instance.
+        /// (String, Available since v1.196.0) The connection port of the instance.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
@@ -179,7 +183,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> SegStorageType { get; private set; } = null!;
 
         /// <summary>
-        /// Instance status.
+        /// (String) Instance status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -267,31 +271,35 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DbInstanceDescription { get; set; }
 
         /// <summary>
-        /// The ID of the encryption key. **Note:** If the `EncryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        /// The ID of the encryption key.
+        /// 
+        /// &gt; **NOTE:** If the `EncryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
         /// </summary>
         [Input("encryptionKey")]
         public Input<string>? EncryptionKey { get; set; }
 
         /// <summary>
-        /// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+        /// The type of the encryption. Valid values: `CloudDisk`.
+        /// 
+        /// &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
         /// </summary>
         [Input("encryptionType")]
         public Input<string>? EncryptionType { get; set; }
 
         /// <summary>
-        /// Database engine: `Gpdb`.
+        /// Database engine: `Gpdb`. Valid values: `Gpdb`.
         /// </summary>
         [Input("engine", required: true)]
         public Input<string> Engine { get; set; } = null!;
 
         /// <summary>
-        /// Database version. Valid value is `6.0`.
+        /// Database version. Valid value is `6.0`. Valid values: `6.0`.
         /// </summary>
         [Input("engineVersion", required: true)]
         public Input<string> EngineVersion { get; set; } = null!;
 
         /// <summary>
-        /// The network type of ADB PG instance. Only `VPC` supported now.
+        /// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         /// </summary>
         [Input("instanceNetworkType")]
         public Input<string>? InstanceNetworkType { get; set; }
@@ -305,15 +313,17 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string> InstanceSpec { get; set; } = null!;
 
         /// <summary>
-        /// The subscription period. Valid values: [1~12]. It is valid when PaymentType is `Subscription`.\
-        /// **NOTE:** Will not take effect after modifying `PaymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        /// The subscription period. Valid values: `1~12`. It is valid when `PaymentType` is `Subscription`.
+        /// 
+        /// &gt; **NOTE:** Will not take effect after modifying `PaymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         /// </summary>
         [Input("paymentDuration")]
         public Input<int>? PaymentDuration { get; set; }
 
         /// <summary>
-        /// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when PaymentType is `Subscription`.\
-        /// **NOTE:** Will not take effect after modifying `PaymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        /// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `PaymentType` is `Subscription`.
+        /// 
+        /// &gt; **NOTE:** Will not take effect after modifying `PaymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         /// </summary>
         [Input("paymentDurationUnit")]
         public Input<string>? PaymentDurationUnit { get; set; }
@@ -387,7 +397,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class ElasticInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// ADB PG instance connection string.
+        /// (String) ADB PG instance connection string.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -405,31 +415,35 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DbInstanceDescription { get; set; }
 
         /// <summary>
-        /// The ID of the encryption key. **Note:** If the `EncryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+        /// The ID of the encryption key.
+        /// 
+        /// &gt; **NOTE:** If the `EncryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
         /// </summary>
         [Input("encryptionKey")]
         public Input<string>? EncryptionKey { get; set; }
 
         /// <summary>
-        /// The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+        /// The type of the encryption. Valid values: `CloudDisk`.
+        /// 
+        /// &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
         /// </summary>
         [Input("encryptionType")]
         public Input<string>? EncryptionType { get; set; }
 
         /// <summary>
-        /// Database engine: `Gpdb`.
+        /// Database engine: `Gpdb`. Valid values: `Gpdb`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
 
         /// <summary>
-        /// Database version. Valid value is `6.0`.
+        /// Database version. Valid value is `6.0`. Valid values: `6.0`.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
 
         /// <summary>
-        /// The network type of ADB PG instance. Only `VPC` supported now.
+        /// The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
         /// </summary>
         [Input("instanceNetworkType")]
         public Input<string>? InstanceNetworkType { get; set; }
@@ -443,15 +457,17 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? InstanceSpec { get; set; }
 
         /// <summary>
-        /// The subscription period. Valid values: [1~12]. It is valid when PaymentType is `Subscription`.\
-        /// **NOTE:** Will not take effect after modifying `PaymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        /// The subscription period. Valid values: `1~12`. It is valid when `PaymentType` is `Subscription`.
+        /// 
+        /// &gt; **NOTE:** Will not take effect after modifying `PaymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         /// </summary>
         [Input("paymentDuration")]
         public Input<int>? PaymentDuration { get; set; }
 
         /// <summary>
-        /// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when PaymentType is `Subscription`.\
-        /// **NOTE:** Will not take effect after modifying `PaymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+        /// The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `PaymentType` is `Subscription`.
+        /// 
+        /// &gt; **NOTE:** Will not take effect after modifying `PaymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
         /// </summary>
         [Input("paymentDurationUnit")]
         public Input<string>? PaymentDurationUnit { get; set; }
@@ -463,7 +479,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// (Available since v1.196.0) The connection port of the instance.
+        /// (String, Available since v1.196.0) The connection port of the instance.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
@@ -493,7 +509,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? SegStorageType { get; set; }
 
         /// <summary>
-        /// Instance status.
+        /// (String) Instance status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

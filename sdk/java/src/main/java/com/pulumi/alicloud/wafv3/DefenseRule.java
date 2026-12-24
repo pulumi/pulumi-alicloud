@@ -151,7 +151,7 @@ public class DefenseRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.defenseOrigin);
     }
     /**
-     * The WAF protection scenario to be created.
+     * The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      * 
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      * 
@@ -160,7 +160,7 @@ public class DefenseRule extends com.pulumi.resources.CustomResource {
     private Output<String> defenseScene;
 
     /**
-     * @return The WAF protection scenario to be created.
+     * @return The WAF protection scenario to be created. Valid values: `ipBlacklist`, `customAcl`, `whitelist`, `regionBlock`, `cc`, `tamperproof`, `dlp`, `spikeThrottle`, `accountIdentifier`, `wafBase`, `wafCodec`.
      * 
      * When the protection rule type `DefenseType` is set to `template`, the value is as follows:
      * 
@@ -183,14 +183,14 @@ public class DefenseRule extends com.pulumi.resources.CustomResource {
         return this.defenseType;
     }
     /**
-     * The modification time of the protection rule.
+     * (String) The modification time of the protection rule.
      * 
      */
     @Export(name="gmtModified", refs={String.class}, tree="[0]")
     private Output<String> gmtModified;
 
     /**
-     * @return The modification time of the protection rule.
+     * @return (String) The modification time of the protection rule.
      * 
      */
     public Output<String> gmtModified() {
@@ -229,14 +229,14 @@ public class DefenseRule extends com.pulumi.resources.CustomResource {
         return this.resource;
     }
     /**
-     * The protection rule ID.
+     * (Int) The protection rule ID.
      * 
      */
     @Export(name="ruleId", refs={Integer.class}, tree="[0]")
     private Output<Integer> ruleId;
 
     /**
-     * @return The protection rule ID.
+     * @return (Int) The protection rule ID.
      * 
      */
     public Output<Integer> ruleId() {

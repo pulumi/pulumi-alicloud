@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEndpointGroupsGroupPortOverride {
     /**
-     * @return Forwarding port.
+     * @return (Int) Forwarding port.
      * 
      */
     private Integer endpointPort;
     /**
-     * @return Listener port.
+     * @return (Int) Listener port.
      * 
      */
     private Integer listenerPort;
 
     private GetEndpointGroupsGroupPortOverride() {}
     /**
-     * @return Forwarding port.
+     * @return (Int) Forwarding port.
      * 
      */
     public Integer endpointPort() {
         return this.endpointPort;
     }
     /**
-     * @return Listener port.
+     * @return (Int) Listener port.
      * 
      */
     public Integer listenerPort() {

@@ -12,74 +12,74 @@ import javax.annotation.Nullable;
 @CustomType
 public final class PublicNetworkAddressReplicaSet {
     /**
-     * @return The connection address of the node.
+     * @return (String) The connection address of the node.
      * 
      */
     private @Nullable String connectionDomain;
     /**
-     * @return The connection port of the node.
+     * @return (String) The connection port of the node.
      * 
      */
     private @Nullable String connectionPort;
     /**
-     * @return The connection type.
+     * @return (String) The connection type.
      * 
      */
     private @Nullable String connectionType;
     /**
-     * @return The network type, should be always &#34;Public&#34;.
+     * @return (String) The network type, should be always &#34;Public&#34;.
      * 
      */
     private @Nullable String networkType;
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     private @Nullable String replicaSetRole;
     /**
-     * @return The id of the role.
+     * @return (String) The id of the role.
      * 
      */
     private @Nullable String roleId;
 
     private PublicNetworkAddressReplicaSet() {}
     /**
-     * @return The connection address of the node.
+     * @return (String) The connection address of the node.
      * 
      */
     public Optional<String> connectionDomain() {
         return Optional.ofNullable(this.connectionDomain);
     }
     /**
-     * @return The connection port of the node.
+     * @return (String) The connection port of the node.
      * 
      */
     public Optional<String> connectionPort() {
         return Optional.ofNullable(this.connectionPort);
     }
     /**
-     * @return The connection type.
+     * @return (String) The connection type.
      * 
      */
     public Optional<String> connectionType() {
         return Optional.ofNullable(this.connectionType);
     }
     /**
-     * @return The network type, should be always &#34;Public&#34;.
+     * @return (String) The network type, should be always &#34;Public&#34;.
      * 
      */
     public Optional<String> networkType() {
         return Optional.ofNullable(this.networkType);
     }
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<String> replicaSetRole() {
         return Optional.ofNullable(this.replicaSetRole);
     }
     /**
-     * @return The id of the role.
+     * @return (String) The id of the role.
      * 
      */
     public Optional<String> roleId() {

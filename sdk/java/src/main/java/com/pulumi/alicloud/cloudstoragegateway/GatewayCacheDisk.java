@@ -132,14 +132,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudstoragegateway/gatewayCacheDisk:GatewayCacheDisk")
 public class GatewayCacheDisk extends com.pulumi.resources.CustomResource {
     /**
-     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      * 
      */
     @Export(name="cacheDiskCategory", refs={String.class}, tree="[0]")
     private Output<String> cacheDiskCategory;
 
     /**
-     * @return The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`. **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
+     * @return The type of the cache disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
+     * 
+     * &gt; **NOTE:** From version 1.227.0, `cacheDiskCategory` can be set to `cloudEssd`.
      * 
      */
     public Output<String> cacheDiskCategory() {
@@ -160,14 +164,14 @@ public class GatewayCacheDisk extends com.pulumi.resources.CustomResource {
         return this.cacheDiskSizeInGb;
     }
     /**
-     * The ID of the cache disk.
+     * (String) The ID of the cache disk.
      * 
      */
     @Export(name="cacheId", refs={String.class}, tree="[0]")
     private Output<String> cacheId;
 
     /**
-     * @return The ID of the cache disk.
+     * @return (String) The ID of the cache disk.
      * 
      */
     public Output<String> cacheId() {
@@ -188,42 +192,46 @@ public class GatewayCacheDisk extends com.pulumi.resources.CustomResource {
         return this.gatewayId;
     }
     /**
-     * The path of the cache disk.
+     * (String) The path of the cache disk.
      * 
      */
     @Export(name="localFilePath", refs={String.class}, tree="[0]")
     private Output<String> localFilePath;
 
     /**
-     * @return The path of the cache disk.
+     * @return (String) The path of the cache disk.
      * 
      */
     public Output<String> localFilePath() {
         return this.localFilePath;
     }
     /**
-     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     * 
+     * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      * 
      */
     @Export(name="performanceLevel", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> performanceLevel;
 
     /**
-     * @return The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
+     * @return The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+     * 
+     * &gt; **NOTE:** If `cacheDiskCategory` is set to `cloudEssd`, `performanceLevel` is required.
      * 
      */
     public Output<Optional<String>> performanceLevel() {
         return Codegen.optional(this.performanceLevel);
     }
     /**
-     * The status of the Gateway Cache Disk.
+     * (Int) The status of the Gateway Cache Disk.
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of the Gateway Cache Disk.
+     * @return (Int) The status of the Gateway Cache Disk.
      * 
      */
     public Output<Integer> status() {

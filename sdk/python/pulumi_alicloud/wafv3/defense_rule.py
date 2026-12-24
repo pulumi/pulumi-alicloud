@@ -37,7 +37,7 @@ class DefenseRuleArgs:
                
                > **NOTE:**  Depending on the specified **protection rule type**(`DefenseScene`), the specific parameters vary. For more information, see **Protection Rule Parameter Description**.
                See `config` below.
-        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created.
+        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created. Valid values: `ip_blacklist`, `custom_acl`, `whitelist`, `region_block`, `cc`, `tamperproof`, `dlp`, `spike_throttle`, `account_identifier`, `waf_base`, `waf_codec`.
                
                When the protection rule type `DefenseType` is set to `template`, the value is as follows:
         :param pulumi.Input[_builtins.str] defense_type: The protection rule type. Value:
@@ -84,7 +84,7 @@ class DefenseRuleArgs:
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> pulumi.Input[_builtins.str]:
         """
-        The WAF protection scenario to be created.
+        The WAF protection scenario to be created. Valid values: `ip_blacklist`, `custom_acl`, `whitelist`, `region_block`, `cc`, `tamperproof`, `dlp`, `spike_throttle`, `account_identifier`, `waf_base`, `waf_codec`.
 
         When the protection rule type `DefenseType` is set to `template`, the value is as follows:
         """
@@ -203,16 +203,16 @@ class _DefenseRuleState:
                > **NOTE:**  Depending on the specified **protection rule type**(`DefenseScene`), the specific parameters vary. For more information, see **Protection Rule Parameter Description**.
                See `config` below.
         :param pulumi.Input[_builtins.str] defense_origin: Sources of protection. Value:
-        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created.
+        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created. Valid values: `ip_blacklist`, `custom_acl`, `whitelist`, `region_block`, `cc`, `tamperproof`, `dlp`, `spike_throttle`, `account_identifier`, `waf_base`, `waf_codec`.
                
                When the protection rule type `DefenseType` is set to `template`, the value is as follows:
         :param pulumi.Input[_builtins.str] defense_type: The protection rule type. Value:
-        :param pulumi.Input[_builtins.str] gmt_modified: The modification time of the protection rule.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) The modification time of the protection rule.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Web Application Firewall (WAF) instance.
         :param pulumi.Input[_builtins.str] resource: The protection object corresponding to the rule to be queried.
                
                > **NOTE:**  This parameter is required only when `DefenseType` is set to `resource`.
-        :param pulumi.Input[_builtins.int] rule_id: The protection rule ID.
+        :param pulumi.Input[_builtins.int] rule_id: (Int) The protection rule ID.
         :param pulumi.Input[_builtins.str] rule_name: The rule name.
         :param pulumi.Input[_builtins.int] rule_status: Protection rule status.
         :param pulumi.Input[_builtins.int] template_id: The protection template ID of the protection rule to be created.
@@ -271,7 +271,7 @@ class _DefenseRuleState:
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The WAF protection scenario to be created.
+        The WAF protection scenario to be created. Valid values: `ip_blacklist`, `custom_acl`, `whitelist`, `region_block`, `cc`, `tamperproof`, `dlp`, `spike_throttle`, `account_identifier`, `waf_base`, `waf_codec`.
 
         When the protection rule type `DefenseType` is set to `template`, the value is as follows:
         """
@@ -297,7 +297,7 @@ class _DefenseRuleState:
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The modification time of the protection rule.
+        (String) The modification time of the protection rule.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -335,7 +335,7 @@ class _DefenseRuleState:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The protection rule ID.
+        (Int) The protection rule ID.
         """
         return pulumi.get(self, "rule_id")
 
@@ -472,7 +472,7 @@ class DefenseRule(pulumi.CustomResource):
                > **NOTE:**  Depending on the specified **protection rule type**(`DefenseScene`), the specific parameters vary. For more information, see **Protection Rule Parameter Description**.
                See `config` below.
         :param pulumi.Input[_builtins.str] defense_origin: Sources of protection. Value:
-        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created.
+        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created. Valid values: `ip_blacklist`, `custom_acl`, `whitelist`, `region_block`, `cc`, `tamperproof`, `dlp`, `spike_throttle`, `account_identifier`, `waf_base`, `waf_codec`.
                
                When the protection rule type `DefenseType` is set to `template`, the value is as follows:
         :param pulumi.Input[_builtins.str] defense_type: The protection rule type. Value:
@@ -644,16 +644,16 @@ class DefenseRule(pulumi.CustomResource):
                > **NOTE:**  Depending on the specified **protection rule type**(`DefenseScene`), the specific parameters vary. For more information, see **Protection Rule Parameter Description**.
                See `config` below.
         :param pulumi.Input[_builtins.str] defense_origin: Sources of protection. Value:
-        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created.
+        :param pulumi.Input[_builtins.str] defense_scene: The WAF protection scenario to be created. Valid values: `ip_blacklist`, `custom_acl`, `whitelist`, `region_block`, `cc`, `tamperproof`, `dlp`, `spike_throttle`, `account_identifier`, `waf_base`, `waf_codec`.
                
                When the protection rule type `DefenseType` is set to `template`, the value is as follows:
         :param pulumi.Input[_builtins.str] defense_type: The protection rule type. Value:
-        :param pulumi.Input[_builtins.str] gmt_modified: The modification time of the protection rule.
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) The modification time of the protection rule.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the Web Application Firewall (WAF) instance.
         :param pulumi.Input[_builtins.str] resource: The protection object corresponding to the rule to be queried.
                
                > **NOTE:**  This parameter is required only when `DefenseType` is set to `resource`.
-        :param pulumi.Input[_builtins.int] rule_id: The protection rule ID.
+        :param pulumi.Input[_builtins.int] rule_id: (Int) The protection rule ID.
         :param pulumi.Input[_builtins.str] rule_name: The rule name.
         :param pulumi.Input[_builtins.int] rule_status: Protection rule status.
         :param pulumi.Input[_builtins.int] template_id: The protection template ID of the protection rule to be created.
@@ -726,7 +726,7 @@ class DefenseRule(pulumi.CustomResource):
     @pulumi.getter(name="defenseScene")
     def defense_scene(self) -> pulumi.Output[_builtins.str]:
         """
-        The WAF protection scenario to be created.
+        The WAF protection scenario to be created. Valid values: `ip_blacklist`, `custom_acl`, `whitelist`, `region_block`, `cc`, `tamperproof`, `dlp`, `spike_throttle`, `account_identifier`, `waf_base`, `waf_codec`.
 
         When the protection rule type `DefenseType` is set to `template`, the value is as follows:
         """
@@ -744,7 +744,7 @@ class DefenseRule(pulumi.CustomResource):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        The modification time of the protection rule.
+        (String) The modification time of the protection rule.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -770,7 +770,7 @@ class DefenseRule(pulumi.CustomResource):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The protection rule ID.
+        (Int) The protection rule ID.
         """
         return pulumi.get(self, "rule_id")
 

@@ -18,14 +18,14 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
     public static final DbInstanceEndpointState Empty = new DbInstanceEndpointState();
 
     /**
-     * The internal endpoint.
+     * (String) The internal endpoint.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return The internal endpoint.
+     * @return (String) The internal endpoint.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -63,14 +63,14 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The Endpoint ID of the instance.
+     * (String) The Endpoint ID of the instance.
      * 
      */
     @Import(name="dbInstanceEndpointId")
     private @Nullable Output<String> dbInstanceEndpointId;
 
     /**
-     * @return The Endpoint ID of the instance.
+     * @return (String) The Endpoint ID of the instance.
      * 
      */
     public Optional<Output<String>> dbInstanceEndpointId() {
@@ -78,14 +78,14 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of the endpoint.
+     * (String) The type of the endpoint.
      * 
      */
     @Import(name="dbInstanceEndpointType")
     private @Nullable Output<String> dbInstanceEndpointType;
 
     /**
-     * @return The type of the endpoint.
+     * @return (String) The type of the endpoint.
      * 
      */
     public Optional<Output<String>> dbInstanceEndpointType() {
@@ -108,14 +108,14 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of the IP address.
+     * (String) The type of the IP address.
      * 
      */
     @Import(name="ipType")
     private @Nullable Output<String> ipType;
 
     /**
-     * @return The type of the IP address.
+     * @return (String) The type of the IP address.
      * 
      */
     public Optional<Output<String>> ipType() {
@@ -123,14 +123,14 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      * 
      */
     @Import(name="nodeItems")
     private @Nullable Output<List<DbInstanceEndpointNodeItemArgs>> nodeItems;
 
     /**
-     * @return The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+     * @return The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
      * 
      */
     public Optional<Output<List<DbInstanceEndpointNodeItemArgs>>> nodeItems() {
@@ -138,14 +138,14 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+     * @return The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
      * 
      */
     public Optional<Output<String>> port() {
@@ -153,14 +153,14 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The IP address of the internal endpoint.
+     * (String) The IP address of the internal endpoint.
      * 
      */
     @Import(name="privateIpAddress")
     private @Nullable Output<String> privateIpAddress;
 
     /**
-     * @return The IP address of the internal endpoint.
+     * @return (String) The IP address of the internal endpoint.
      * 
      */
     public Optional<Output<String>> privateIpAddress() {
@@ -233,7 +233,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectionString The internal endpoint.
+         * @param connectionString (String) The internal endpoint.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param connectionString The internal endpoint.
+         * @param connectionString (String) The internal endpoint.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbInstanceEndpointId The Endpoint ID of the instance.
+         * @param dbInstanceEndpointId (String) The Endpoint ID of the instance.
          * 
          * @return builder
          * 
@@ -307,7 +307,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbInstanceEndpointId The Endpoint ID of the instance.
+         * @param dbInstanceEndpointId (String) The Endpoint ID of the instance.
          * 
          * @return builder
          * 
@@ -317,7 +317,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbInstanceEndpointType The type of the endpoint.
+         * @param dbInstanceEndpointType (String) The type of the endpoint.
          * 
          * @return builder
          * 
@@ -328,7 +328,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param dbInstanceEndpointType The type of the endpoint.
+         * @param dbInstanceEndpointType (String) The type of the endpoint.
          * 
          * @return builder
          * 
@@ -359,7 +359,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipType The type of the IP address.
+         * @param ipType (String) The type of the IP address.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipType The type of the IP address.
+         * @param ipType (String) The type of the IP address.
          * 
          * @return builder
          * 
@@ -380,7 +380,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
          * 
          * @return builder
          * 
@@ -401,7 +401,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `nodeItems` below.
+         * @param nodeItems The information about the node that is configured for the endpoint.  It contains two sub-fields(`nodeId` and weight). See `nodeItems` below.
          * 
          * @return builder
          * 
@@ -411,7 +411,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -422,7 +422,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+         * @param port The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -432,7 +432,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param privateIpAddress The IP address of the internal endpoint.
+         * @param privateIpAddress (String) The IP address of the internal endpoint.
          * 
          * @return builder
          * 
@@ -443,7 +443,7 @@ public final class DbInstanceEndpointState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param privateIpAddress The IP address of the internal endpoint.
+         * @param privateIpAddress (String) The IP address of the internal endpoint.
          * 
          * @return builder
          * 

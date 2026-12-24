@@ -19,14 +19,14 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     public static final ElasticInstanceState Empty = new ElasticInstanceState();
 
     /**
-     * ADB PG instance connection string.
+     * (String) ADB PG instance connection string.
      * 
      */
     @Import(name="connectionString")
     private @Nullable Output<String> connectionString;
 
     /**
-     * @return ADB PG instance connection string.
+     * @return (String) ADB PG instance connection string.
      * 
      */
     public Optional<Output<String>> connectionString() {
@@ -64,14 +64,18 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+     * The ID of the encryption key.
+     * 
+     * &gt; **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
      * 
      */
     @Import(name="encryptionKey")
     private @Nullable Output<String> encryptionKey;
 
     /**
-     * @return The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+     * @return The ID of the encryption key.
+     * 
+     * &gt; **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
      * 
      */
     public Optional<Output<String>> encryptionKey() {
@@ -79,14 +83,18 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+     * The type of the encryption. Valid values: `CloudDisk`.
+     * 
+     * &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
      * 
      */
     @Import(name="encryptionType")
     private @Nullable Output<String> encryptionType;
 
     /**
-     * @return The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+     * @return The type of the encryption. Valid values: `CloudDisk`.
+     * 
+     * &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
      * 
      */
     public Optional<Output<String>> encryptionType() {
@@ -94,14 +102,14 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Database engine: `gpdb`.
+     * Database engine: `gpdb`. Valid values: `gpdb`.
      * 
      */
     @Import(name="engine")
     private @Nullable Output<String> engine;
 
     /**
-     * @return Database engine: `gpdb`.
+     * @return Database engine: `gpdb`. Valid values: `gpdb`.
      * 
      */
     public Optional<Output<String>> engine() {
@@ -109,14 +117,14 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Database version. Valid value is `6.0`.
+     * Database version. Valid value is `6.0`. Valid values: `6.0`.
      * 
      */
     @Import(name="engineVersion")
     private @Nullable Output<String> engineVersion;
 
     /**
-     * @return Database version. Valid value is `6.0`.
+     * @return Database version. Valid value is `6.0`. Valid values: `6.0`.
      * 
      */
     public Optional<Output<String>> engineVersion() {
@@ -124,14 +132,14 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The network type of ADB PG instance. Only `VPC` supported now.
+     * The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
      * 
      */
     @Import(name="instanceNetworkType")
     private @Nullable Output<String> instanceNetworkType;
 
     /**
-     * @return The network type of ADB PG instance. Only `VPC` supported now.
+     * @return The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
      * 
      */
     public Optional<Output<String>> instanceNetworkType() {
@@ -158,16 +166,18 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     @Import(name="paymentDuration")
     private @Nullable Output<Integer> paymentDuration;
 
     /**
-     * @return The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * @return The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     public Optional<Output<Integer>> paymentDuration() {
@@ -175,16 +185,18 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     @Import(name="paymentDurationUnit")
     private @Nullable Output<String> paymentDurationUnit;
 
     /**
-     * @return The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.&#92;
-     * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+     * @return The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+     * 
+     * &gt; **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
      * 
      */
     public Optional<Output<String>> paymentDurationUnit() {
@@ -207,14 +219,14 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.196.0) The connection port of the instance.
+     * (String, Available since v1.196.0) The connection port of the instance.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return (Available since v1.196.0) The connection port of the instance.
+     * @return (String, Available since v1.196.0) The connection port of the instance.
      * 
      */
     public Optional<Output<String>> port() {
@@ -267,14 +279,14 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Instance status.
+     * (String) Instance status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Instance status.
+     * @return (String) Instance status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -386,7 +398,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionString ADB PG instance connection string.
+         * @param connectionString (String) ADB PG instance connection string.
          * 
          * @return builder
          * 
@@ -397,7 +409,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param connectionString ADB PG instance connection string.
+         * @param connectionString (String) ADB PG instance connection string.
          * 
          * @return builder
          * 
@@ -449,7 +461,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptionKey The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+         * @param encryptionKey The ID of the encryption key.
+         * 
+         * &gt; **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
          * 
          * @return builder
          * 
@@ -460,7 +474,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptionKey The ID of the encryption key. **Note:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
+         * @param encryptionKey The ID of the encryption key.
+         * 
+         * &gt; **NOTE:** If the `encryptionType` parameter is set to `CloudDisk`, you must specify this parameter to the encryption key that is in the same region as the disk that is specified by the EncryptionType parameter. Otherwise, leave this parameter empty.
          * 
          * @return builder
          * 
@@ -470,7 +486,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptionType The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+         * @param encryptionType The type of the encryption. Valid values: `CloudDisk`.
+         * 
+         * &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
          * 
          * @return builder
          * 
@@ -481,7 +499,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptionType The type of the encryption. Valid values: `CloudDisk`. **Note:** Disk encryption cannot be disabled after it is enabled.
+         * @param encryptionType The type of the encryption. Valid values: `CloudDisk`.
+         * 
+         * &gt; **NOTE:** Disk encryption cannot be disabled after it is enabled.
          * 
          * @return builder
          * 
@@ -491,7 +511,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engine Database engine: `gpdb`.
+         * @param engine Database engine: `gpdb`. Valid values: `gpdb`.
          * 
          * @return builder
          * 
@@ -502,7 +522,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engine Database engine: `gpdb`.
+         * @param engine Database engine: `gpdb`. Valid values: `gpdb`.
          * 
          * @return builder
          * 
@@ -512,7 +532,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engineVersion Database version. Valid value is `6.0`.
+         * @param engineVersion Database version. Valid value is `6.0`. Valid values: `6.0`.
          * 
          * @return builder
          * 
@@ -523,7 +543,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engineVersion Database version. Valid value is `6.0`.
+         * @param engineVersion Database version. Valid value is `6.0`. Valid values: `6.0`.
          * 
          * @return builder
          * 
@@ -533,7 +553,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceNetworkType The network type of ADB PG instance. Only `VPC` supported now.
+         * @param instanceNetworkType The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
          * 
          * @return builder
          * 
@@ -544,7 +564,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceNetworkType The network type of ADB PG instance. Only `VPC` supported now.
+         * @param instanceNetworkType The network type of ADB PG instance. Only `VPC` supported now. Default Value: `VPC`. Valid values: `VPC`.
          * 
          * @return builder
          * 
@@ -579,8 +599,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param paymentDuration The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.&#92;
-         * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+         * @param paymentDuration The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+         * 
+         * &gt; **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
          * 
          * @return builder
          * 
@@ -591,8 +612,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param paymentDuration The subscription period. Valid values: [1~12]. It is valid when paymentType is `Subscription`.&#92;
-         * **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+         * @param paymentDuration The subscription period. Valid values: `1~12`. It is valid when `paymentType` is `Subscription`.
+         * 
+         * &gt; **NOTE:** Will not take effect after modifying `paymentDuration` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
          * 
          * @return builder
          * 
@@ -602,8 +624,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param paymentDurationUnit The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.&#92;
-         * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+         * @param paymentDurationUnit The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+         * 
+         * &gt; **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
          * 
          * @return builder
          * 
@@ -614,8 +637,9 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param paymentDurationUnit The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when paymentType is `Subscription`.&#92;
-         * **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
+         * @param paymentDurationUnit The unit of the subscription period. Valid values: `Month`, `Year`. It is valid when `paymentType` is `Subscription`.
+         * 
+         * &gt; **NOTE:** Will not take effect after modifying `paymentDurationUnit` for now, if you want to renew a PayAsYouGo instance, need to do in on aliyun console.
          * 
          * @return builder
          * 
@@ -646,7 +670,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the instance.
+         * @param port (String, Available since v1.196.0) The connection port of the instance.
          * 
          * @return builder
          * 
@@ -657,7 +681,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param port (Available since v1.196.0) The connection port of the instance.
+         * @param port (String, Available since v1.196.0) The connection port of the instance.
          * 
          * @return builder
          * 
@@ -740,7 +764,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Instance status.
+         * @param status (String) Instance status.
          * 
          * @return builder
          * 
@@ -751,7 +775,7 @@ public final class ElasticInstanceState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status Instance status.
+         * @param status (String) Instance status.
          * 
          * @return builder
          * 

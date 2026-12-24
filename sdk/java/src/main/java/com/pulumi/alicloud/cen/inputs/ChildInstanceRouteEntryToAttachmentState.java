@@ -77,14 +77,14 @@ public final class ChildInstanceRouteEntryToAttachmentState extends com.pulumi.r
     }
 
     /**
-     * ServiceType
+     * (String) ServiceType
      * 
      */
     @Import(name="serviceType")
     private @Nullable Output<String> serviceType;
 
     /**
-     * @return ServiceType
+     * @return (String) ServiceType
      * 
      */
     public Optional<Output<String>> serviceType() {
@@ -92,14 +92,14 @@ public final class ChildInstanceRouteEntryToAttachmentState extends com.pulumi.r
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -236,7 +236,7 @@ public final class ChildInstanceRouteEntryToAttachmentState extends com.pulumi.r
         }
 
         /**
-         * @param serviceType ServiceType
+         * @param serviceType (String) ServiceType
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class ChildInstanceRouteEntryToAttachmentState extends com.pulumi.r
         }
 
         /**
-         * @param serviceType ServiceType
+         * @param serviceType (String) ServiceType
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class ChildInstanceRouteEntryToAttachmentState extends com.pulumi.r
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class ChildInstanceRouteEntryToAttachmentState extends com.pulumi.r
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

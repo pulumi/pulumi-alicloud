@@ -112,11 +112,13 @@ export class AggregateCompliancePack extends pulumi.CustomResource {
     }
 
     /**
-     * The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+     * The name of compliance package name.
+     *
+     * > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
      */
     declare public readonly aggregateCompliancePackName: pulumi.Output<string>;
     /**
-     * The ID of the compliance package.
+     * (String) The ID of the compliance package.
      */
     declare public /*out*/ readonly aggregatorCompliancePackId: pulumi.Output<string>;
     /**
@@ -128,11 +130,11 @@ export class AggregateCompliancePack extends pulumi.CustomResource {
      */
     declare public readonly compliancePackTemplateId: pulumi.Output<string | undefined>;
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      */
     declare public readonly configRuleIds: pulumi.Output<outputs.cfg.AggregateCompliancePackConfigRuleId[] | undefined>;
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      *
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      */
@@ -146,7 +148,7 @@ export class AggregateCompliancePack extends pulumi.CustomResource {
      */
     declare public readonly riskLevel: pulumi.Output<number>;
     /**
-     * The status of the Aggregate Compliance Pack.
+     * (String) The status of the Aggregate Compliance Pack.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -206,11 +208,13 @@ export class AggregateCompliancePack extends pulumi.CustomResource {
  */
 export interface AggregateCompliancePackState {
     /**
-     * The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+     * The name of compliance package name.
+     *
+     * > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
      */
     aggregateCompliancePackName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the compliance package.
+     * (String) The ID of the compliance package.
      */
     aggregatorCompliancePackId?: pulumi.Input<string | undefined>;
     /**
@@ -222,11 +226,11 @@ export interface AggregateCompliancePackState {
      */
     compliancePackTemplateId?: pulumi.Input<string | undefined>;
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      */
     configRuleIds?: pulumi.Input<pulumi.Input<inputs.cfg.AggregateCompliancePackConfigRuleId>[] | undefined>;
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      *
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      */
@@ -240,7 +244,7 @@ export interface AggregateCompliancePackState {
      */
     riskLevel?: pulumi.Input<number | undefined>;
     /**
-     * The status of the Aggregate Compliance Pack.
+     * (String) The status of the Aggregate Compliance Pack.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -250,7 +254,9 @@ export interface AggregateCompliancePackState {
  */
 export interface AggregateCompliancePackArgs {
     /**
-     * The name of compliance package name. **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
+     * The name of compliance package name.
+     *
+     * > **NOTE:** From version 1.145.0, `aggregateCompliancePackName` can be modified.
      */
     aggregateCompliancePackName: pulumi.Input<string>;
     /**
@@ -262,11 +268,11 @@ export interface AggregateCompliancePackArgs {
      */
     compliancePackTemplateId?: pulumi.Input<string | undefined>;
     /**
-     * A list of Config Rule IDs. See `configRuleIds` below.
+     * A list of Config Rule IDs. See `configRuleIds` below. This parameter conflicts with `configRules`.
      */
     configRuleIds?: pulumi.Input<pulumi.Input<inputs.cfg.AggregateCompliancePackConfigRuleId>[] | undefined>;
     /**
-     * A list of Config Rules. See `configRules` below. **NOTE:** Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
+     * A list of Config Rules. See `configRules` below. Use `configRuleIds` instead. This parameter conflicts with `configRuleIds`.
      *
      * @deprecated Field `configRules` has been deprecated from provider version 1.141.0. New field `configRuleIds` instead.
      */

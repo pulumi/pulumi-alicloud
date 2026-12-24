@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.Ga
         public int? PageSize { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`.
+        /// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`. Valid values: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<int>? PageSize { get; set; }
 
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`.
+        /// The status of the Global Accelerator Basic Accelerator instance. Valid Value: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`. Valid values: `Init`, `Active`, `Configuring`, `Binding`, `Unbinding`, `Deleting`, `finacialLocked`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -233,11 +233,11 @@ namespace Pulumi.AliCloud.Ga
     {
         public readonly string? AcceleratorId;
         /// <summary>
-        /// A list of Global Accelerator Basic Accelerators. Each element contains the following attributes:
+        /// A list of Global Accelerator Basic Accelerators.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBasicAcceleratorsAcceleratorResult> Accelerators;
         /// <summary>
-        /// The bandwidth billing method.
+        /// (String) The bandwidth billing method.
         /// </summary>
         public readonly string? BandwidthBillingType;
         /// <summary>
@@ -247,14 +247,14 @@ namespace Pulumi.AliCloud.Ga
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Global Accelerator Basic Accelerator names.
+        /// (List) A list of Global Accelerator Basic Accelerator names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerator instance.
+        /// (String) The status of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string? Status;
 

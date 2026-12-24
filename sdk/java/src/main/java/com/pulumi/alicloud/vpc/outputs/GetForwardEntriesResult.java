@@ -15,22 +15,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetForwardEntriesResult {
     /**
-     * @return A list of Forward Entries. Each element contains the following attributes:
+     * @return A list of Forward Entries.
      * 
      */
     private List<GetForwardEntriesEntry> entries;
     /**
-     * @return The public IP address.
+     * @return (String) The public IP address.
      * 
      */
     private @Nullable String externalIp;
     /**
-     * @return The public port.
+     * @return (String) The public port.
      * 
      */
     private @Nullable String externalPort;
     /**
-     * @return The name of forward entry.
+     * @return (String) The name of forward entry.
      * 
      */
     private @Nullable String forwardEntryName;
@@ -41,62 +41,62 @@ public final class GetForwardEntriesResult {
      */
     private String id;
     /**
-     * @return A list of Forward Entries IDs.
+     * @return (List) A list of Forward Entries IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The private IP address.
+     * @return (String) The private IP address.
      * 
      */
     private @Nullable String internalIp;
     /**
-     * @return The private port.
+     * @return (String) The private port.
      * 
      */
     private @Nullable String internalPort;
     /**
-     * @return The protocol type.
+     * @return (String) The protocol type.
      * 
      */
     private @Nullable String ipProtocol;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Forward Entries names.
+     * @return (List) A list of Forward Entries names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Forward Entry.
+     * @return (String) The status of the Forward Entry.
      * 
      */
     private @Nullable String status;
 
     private GetForwardEntriesResult() {}
     /**
-     * @return A list of Forward Entries. Each element contains the following attributes:
+     * @return A list of Forward Entries.
      * 
      */
     public List<GetForwardEntriesEntry> entries() {
         return this.entries;
     }
     /**
-     * @return The public IP address.
+     * @return (String) The public IP address.
      * 
      */
     public Optional<String> externalIp() {
         return Optional.ofNullable(this.externalIp);
     }
     /**
-     * @return The public port.
+     * @return (String) The public port.
      * 
      */
     public Optional<String> externalPort() {
         return Optional.ofNullable(this.externalPort);
     }
     /**
-     * @return The name of forward entry.
+     * @return (String) The name of forward entry.
      * 
      */
     public Optional<String> forwardEntryName() {
@@ -113,28 +113,28 @@ public final class GetForwardEntriesResult {
         return this.id;
     }
     /**
-     * @return A list of Forward Entries IDs.
+     * @return (List) A list of Forward Entries IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The private IP address.
+     * @return (String) The private IP address.
      * 
      */
     public Optional<String> internalIp() {
         return Optional.ofNullable(this.internalIp);
     }
     /**
-     * @return The private port.
+     * @return (String) The private port.
      * 
      */
     public Optional<String> internalPort() {
         return Optional.ofNullable(this.internalPort);
     }
     /**
-     * @return The protocol type.
+     * @return (String) The protocol type.
      * 
      */
     public Optional<String> ipProtocol() {
@@ -144,7 +144,7 @@ public final class GetForwardEntriesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Forward Entries names.
+     * @return (List) A list of Forward Entries names.
      * 
      */
     public List<String> names() {
@@ -154,7 +154,7 @@ public final class GetForwardEntriesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Forward Entry.
+     * @return (String) The status of the Forward Entry.
      * 
      */
     public Optional<String> status() {

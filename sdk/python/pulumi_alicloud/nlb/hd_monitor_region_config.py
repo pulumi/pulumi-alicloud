@@ -66,7 +66,7 @@ class _HdMonitorRegionConfigState:
 
         :param pulumi.Input[_builtins.str] log_project: The name of the LogProject.
         :param pulumi.Input[_builtins.str] metric_store: The name of the MetricStore.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region in which the resource resides.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region in which the resource resides.
         """
         if log_project is not None:
             pulumi.set(__self__, "log_project", log_project)
@@ -103,7 +103,7 @@ class _HdMonitorRegionConfigState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region in which the resource resides.
+        (String) The ID of the region in which the resource resides.
         """
         return pulumi.get(self, "region_id")
 
@@ -261,7 +261,7 @@ class HdMonitorRegionConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] log_project: The name of the LogProject.
         :param pulumi.Input[_builtins.str] metric_store: The name of the MetricStore.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region in which the resource resides.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region in which the resource resides.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -304,7 +304,7 @@ class HdMonitorRegionConfig(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region in which the resource resides.
+        (String) The ID of the region in which the resource resides.
         """
         return pulumi.get(self, "region_id")
 

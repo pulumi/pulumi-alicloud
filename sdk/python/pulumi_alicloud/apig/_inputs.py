@@ -41,6 +41,16 @@ __all__ = [
     'GatewayZoneArgsDict',
     'GatewayZoneConfigArgs',
     'GatewayZoneConfigArgsDict',
+    'OperationMockArgs',
+    'OperationMockArgsDict',
+    'OperationTimeoutsArgs',
+    'OperationTimeoutsArgsDict',
+    'PluginAttachmentPluginClassInfoArgs',
+    'PluginAttachmentPluginClassInfoArgsDict',
+    'PluginAttachmentTimeoutsArgs',
+    'PluginAttachmentTimeoutsArgsDict',
+    'PolicyAttachmentTimeoutsArgs',
+    'PolicyAttachmentTimeoutsArgsDict',
     'RouteBackendArgs',
     'RouteBackendArgsDict',
     'RouteBackendServiceArgs',
@@ -69,6 +79,8 @@ __all__ = [
     'ServicePortArgsDict',
     'SourceK8sSourceInfoArgs',
     'SourceK8sSourceInfoArgsDict',
+    'SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs',
+    'SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgsDict',
     'SourceNacosSourceInfoArgs',
     'SourceNacosSourceInfoArgsDict',
     'GetRoutesEnvironmentInfoArgs',
@@ -180,15 +192,15 @@ class DomainTlsCipherSuitesConfigTlsCipherSuiteArgs:
 class GatewayEnvironmentArgsDict(TypedDict):
     alias: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The alias of the environment.
+    (String) The alias of the environment.
     """
     environment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the environment.
+    (String) The ID of the environment.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the availability zone for the gateway.
+    (String) The name of the availability zone for the gateway.
     """
 
 @pulumi.input_type
@@ -198,9 +210,9 @@ class GatewayEnvironmentArgs:
                  environment_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] alias: The alias of the environment.
-        :param pulumi.Input[_builtins.str] environment_id: The ID of the environment.
-        :param pulumi.Input[_builtins.str] name: The name of the availability zone for the gateway.
+        :param pulumi.Input[_builtins.str] alias: (String) The alias of the environment.
+        :param pulumi.Input[_builtins.str] environment_id: (String) The ID of the environment.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the availability zone for the gateway.
         """
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
@@ -213,7 +225,7 @@ class GatewayEnvironmentArgs:
     @pulumi.getter
     def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alias of the environment.
+        (String) The alias of the environment.
         """
         return pulumi.get(self, "alias")
 
@@ -225,7 +237,7 @@ class GatewayEnvironmentArgs:
     @pulumi.getter(name="environmentId")
     def environment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the environment.
+        (String) The ID of the environment.
         """
         return pulumi.get(self, "environment_id")
 
@@ -237,7 +249,7 @@ class GatewayEnvironmentArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -249,35 +261,35 @@ class GatewayEnvironmentArgs:
 class GatewayLoadBalancerArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The address of the load balancer for the gateway.
+    (String) The address of the load balancer for the gateway.
     """
     address_ip_version: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The IP version of the load balancer.
+    (String) The IP version of the load balancer.
     """
     address_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The load balancer address type.
+    (String) The load balancer address type.
     """
     gateway_default: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Indicates whether this is the default ingress address of the gateway.
+    (Bool) Indicates whether this is the default ingress address of the gateway.
     """
     ipv4_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The list of IPv4 addresses.
+    (List) The list of IPv4 addresses.
     """
     ipv6_addresses: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The list of IPv6 addresses.
+    (List) The list of IPv6 addresses.
     """
     load_balancer_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the load balancer associated with the gateway.
+    (String) The ID of the load balancer associated with the gateway.
     """
     mode: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The load balancing provisioning mode for the gateway.
+    (String) The load balancing provisioning mode for the gateway.
     """
     ports: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['GatewayLoadBalancerPortArgsDict']]]]]
     """
@@ -285,11 +297,11 @@ class GatewayLoadBalancerArgsDict(TypedDict):
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The status of the gateway.
+    (String) The status of the load balancer.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The type of the load balancer.
+    (String) The type of the load balancer.
     """
 
 @pulumi.input_type
@@ -307,17 +319,17 @@ class GatewayLoadBalancerArgs:
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The address of the load balancer for the gateway.
-        :param pulumi.Input[_builtins.str] address_ip_version: The IP version of the load balancer.
-        :param pulumi.Input[_builtins.str] address_type: The load balancer address type.
-        :param pulumi.Input[_builtins.bool] gateway_default: Indicates whether this is the default ingress address of the gateway.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_addresses: The list of IPv4 addresses.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: The list of IPv6 addresses.
-        :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancer associated with the gateway.
-        :param pulumi.Input[_builtins.str] mode: The load balancing provisioning mode for the gateway.
+        :param pulumi.Input[_builtins.str] address: (String) The address of the load balancer for the gateway.
+        :param pulumi.Input[_builtins.str] address_ip_version: (String) The IP version of the load balancer.
+        :param pulumi.Input[_builtins.str] address_type: (String) The load balancer address type.
+        :param pulumi.Input[_builtins.bool] gateway_default: (Bool) Indicates whether this is the default ingress address of the gateway.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv4_addresses: (List) The list of IPv4 addresses.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] ipv6_addresses: (List) The list of IPv6 addresses.
+        :param pulumi.Input[_builtins.str] load_balancer_id: (String) The ID of the load balancer associated with the gateway.
+        :param pulumi.Input[_builtins.str] mode: (String) The load balancing provisioning mode for the gateway.
         :param pulumi.Input[Sequence[pulumi.Input['GatewayLoadBalancerPortArgs']]] ports: The list of listening ports.
-        :param pulumi.Input[_builtins.str] status: The status of the gateway.
-        :param pulumi.Input[_builtins.str] type: The type of the load balancer.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the load balancer.
+        :param pulumi.Input[_builtins.str] type: (String) The type of the load balancer.
         """
         if address is not None:
             pulumi.set(__self__, "address", address)
@@ -346,7 +358,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The address of the load balancer for the gateway.
+        (String) The address of the load balancer for the gateway.
         """
         return pulumi.get(self, "address")
 
@@ -358,7 +370,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IP version of the load balancer.
+        (String) The IP version of the load balancer.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -370,7 +382,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter(name="addressType")
     def address_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The load balancer address type.
+        (String) The load balancer address type.
         """
         return pulumi.get(self, "address_type")
 
@@ -382,7 +394,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter(name="gatewayDefault")
     def gateway_default(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Indicates whether this is the default ingress address of the gateway.
+        (Bool) Indicates whether this is the default ingress address of the gateway.
         """
         return pulumi.get(self, "gateway_default")
 
@@ -394,7 +406,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter(name="ipv4Addresses")
     def ipv4_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of IPv4 addresses.
+        (List) The list of IPv4 addresses.
         """
         return pulumi.get(self, "ipv4_addresses")
 
@@ -406,7 +418,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter(name="ipv6Addresses")
     def ipv6_addresses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The list of IPv6 addresses.
+        (List) The list of IPv6 addresses.
         """
         return pulumi.get(self, "ipv6_addresses")
 
@@ -418,7 +430,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter(name="loadBalancerId")
     def load_balancer_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the load balancer associated with the gateway.
+        (String) The ID of the load balancer associated with the gateway.
         """
         return pulumi.get(self, "load_balancer_id")
 
@@ -430,7 +442,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The load balancing provisioning mode for the gateway.
+        (String) The load balancing provisioning mode for the gateway.
         """
         return pulumi.get(self, "mode")
 
@@ -454,7 +466,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the gateway.
+        (String) The status of the load balancer.
         """
         return pulumi.get(self, "status")
 
@@ -466,7 +478,7 @@ class GatewayLoadBalancerArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the load balancer.
+        (String) The type of the load balancer.
         """
         return pulumi.get(self, "type")
 
@@ -478,11 +490,11 @@ class GatewayLoadBalancerArgs:
 class GatewayLoadBalancerPortArgsDict(TypedDict):
     port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The port number of the load balancer listener.
+    (Int) The port number of the load balancer listener.
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The protocol of the load balancer listener.
+    (String) The protocol of the load balancer listener.
     """
 
 @pulumi.input_type
@@ -491,8 +503,8 @@ class GatewayLoadBalancerPortArgs:
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.int] port: The port number of the load balancer listener.
-        :param pulumi.Input[_builtins.str] protocol: The protocol of the load balancer listener.
+        :param pulumi.Input[_builtins.int] port: (Int) The port number of the load balancer listener.
+        :param pulumi.Input[_builtins.str] protocol: (String) The protocol of the load balancer listener.
         """
         if port is not None:
             pulumi.set(__self__, "port", port)
@@ -503,7 +515,7 @@ class GatewayLoadBalancerPortArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The port number of the load balancer listener.
+        (Int) The port number of the load balancer listener.
         """
         return pulumi.get(self, "port")
 
@@ -515,7 +527,7 @@ class GatewayLoadBalancerPortArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol of the load balancer listener.
+        (String) The protocol of the load balancer listener.
         """
         return pulumi.get(self, "protocol")
 
@@ -556,30 +568,50 @@ class GatewayLogConfigArgs:
 class GatewayLogConfigSlsArgsDict(TypedDict):
     enable: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    The Simple Log Service configuration for the gateway.
+    Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
+    """
+    project_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
     """
 
 @pulumi.input_type
 class GatewayLogConfigSlsArgs:
     def __init__(__self__, *,
-                 enable: pulumi.Input[Optional[_builtins.bool]] = None):
+                 enable: pulumi.Input[Optional[_builtins.bool]] = None,
+                 project_name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.bool] enable: The Simple Log Service configuration for the gateway.
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
+        :param pulumi.Input[_builtins.str] project_name: The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
         """
         if enable is not None:
             pulumi.set(__self__, "enable", enable)
+        if project_name is not None:
+            pulumi.set(__self__, "project_name", project_name)
 
     @_builtins.property
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        The Simple Log Service configuration for the gateway.
+        Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
         """
         return pulumi.get(self, "enable")
 
     @enable.setter
     def enable(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="projectName")
+    def project_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+        """
+        return pulumi.get(self, "project_name")
+
+    @project_name.setter
+    def project_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "project_name", value)
 
 
 class GatewayNetworkAccessConfigArgsDict(TypedDict):
@@ -614,11 +646,11 @@ class GatewayNetworkAccessConfigArgs:
 class GatewaySecurityGroupArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the availability zone for the gateway.
+    (String) The name of the availability zone for the gateway.
     """
     security_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the security group.
+    (String) The ID of the security group.
     """
 
 @pulumi.input_type
@@ -627,8 +659,8 @@ class GatewaySecurityGroupArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the availability zone for the gateway.
-        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the availability zone for the gateway.
+        :param pulumi.Input[_builtins.str] security_group_id: (String) The ID of the security group.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -639,7 +671,7 @@ class GatewaySecurityGroupArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -651,7 +683,7 @@ class GatewaySecurityGroupArgs:
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the security group.
+        (String) The ID of the security group.
         """
         return pulumi.get(self, "security_group_id")
 
@@ -667,7 +699,7 @@ class GatewayVpcArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the availability zone for the gateway.
+    (String) The name of the availability zone for the gateway.
     """
 
 @pulumi.input_type
@@ -677,7 +709,7 @@ class GatewayVpcArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC network associated with the gateway.
-        :param pulumi.Input[_builtins.str] name: The name of the availability zone for the gateway.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the availability zone for the gateway.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if name is not None:
@@ -699,7 +731,7 @@ class GatewayVpcArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -711,7 +743,7 @@ class GatewayVpcArgs:
 class GatewayVswitchArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the availability zone for the gateway.
+    (String) The name of the availability zone for the gateway.
     """
     vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -724,7 +756,7 @@ class GatewayVswitchArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the availability zone for the gateway.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the availability zone for the gateway.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the virtual switch.
         """
         if name is not None:
@@ -736,7 +768,7 @@ class GatewayVswitchArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -760,7 +792,7 @@ class GatewayVswitchArgs:
 class GatewayZoneArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the availability zone for the gateway.
+    (String) The name of the availability zone for the gateway.
     """
     vswitch_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -778,7 +810,7 @@ class GatewayZoneArgs:
                  vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  zone_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the availability zone for the gateway.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the availability zone for the gateway.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the virtual switch in the availability zone.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the availability zone for the gateway.
         """
@@ -793,7 +825,7 @@ class GatewayZoneArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the availability zone for the gateway.
+        (String) The name of the availability zone for the gateway.
         """
         return pulumi.get(self, "name")
 
@@ -829,7 +861,7 @@ class GatewayZoneArgs:
 class GatewayZoneConfigArgsDict(TypedDict):
     select_option: pulumi.Input[_builtins.str]
     """
-    Zone selection option.
+    Zone selection option. Valid values: `Auto`, `Manual`.
     """
 
 @pulumi.input_type
@@ -837,7 +869,7 @@ class GatewayZoneConfigArgs:
     def __init__(__self__, *,
                  select_option: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] select_option: Zone selection option.
+        :param pulumi.Input[_builtins.str] select_option: Zone selection option. Valid values: `Auto`, `Manual`.
         """
         pulumi.set(__self__, "select_option", select_option)
 
@@ -845,13 +877,391 @@ class GatewayZoneConfigArgs:
     @pulumi.getter(name="selectOption")
     def select_option(self) -> pulumi.Input[_builtins.str]:
         """
-        Zone selection option.
+        Zone selection option. Valid values: `Auto`, `Manual`.
         """
         return pulumi.get(self, "select_option")
 
     @select_option.setter
     def select_option(self, value: pulumi.Input[_builtins.str]):
         pulumi.set(self, "select_option", value)
+
+
+class OperationMockArgsDict(TypedDict):
+    enable: pulumi.Input[_builtins.bool]
+    """
+    Whether to enable mock.
+    """
+    response_code: pulumi.Input[_builtins.int]
+    """
+    The mock response status code.
+    """
+    response_content: pulumi.Input[_builtins.str]
+    """
+    The mock response content.
+    """
+
+@pulumi.input_type
+class OperationMockArgs:
+    def __init__(__self__, *,
+                 enable: pulumi.Input[_builtins.bool],
+                 response_code: pulumi.Input[_builtins.int],
+                 response_content: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.bool] enable: Whether to enable mock.
+        :param pulumi.Input[_builtins.int] response_code: The mock response status code.
+        :param pulumi.Input[_builtins.str] response_content: The mock response content.
+        """
+        pulumi.set(__self__, "enable", enable)
+        pulumi.set(__self__, "response_code", response_code)
+        pulumi.set(__self__, "response_content", response_content)
+
+    @_builtins.property
+    @pulumi.getter
+    def enable(self) -> pulumi.Input[_builtins.bool]:
+        """
+        Whether to enable mock.
+        """
+        return pulumi.get(self, "enable")
+
+    @enable.setter
+    def enable(self, value: pulumi.Input[_builtins.bool]):
+        pulumi.set(self, "enable", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseCode")
+    def response_code(self) -> pulumi.Input[_builtins.int]:
+        """
+        The mock response status code.
+        """
+        return pulumi.get(self, "response_code")
+
+    @response_code.setter
+    def response_code(self, value: pulumi.Input[_builtins.int]):
+        pulumi.set(self, "response_code", value)
+
+    @_builtins.property
+    @pulumi.getter(name="responseContent")
+    def response_content(self) -> pulumi.Input[_builtins.str]:
+        """
+        The mock response content.
+        """
+        return pulumi.get(self, "response_content")
+
+    @response_content.setter
+    def response_content(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "response_content", value)
+
+
+class OperationTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class OperationTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 read: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class PluginAttachmentPluginClassInfoArgsDict(TypedDict):
+    execute_priority: pulumi.Input[_builtins.str]
+    """
+    (Computed, String) The execution priority of the plugin.
+    """
+    execute_stage: pulumi.Input[_builtins.str]
+    """
+    (Computed, String) The execution stage of the plugin.
+    """
+    name: pulumi.Input[_builtins.str]
+    """
+    (Computed, String) The plugin class name.
+    """
+    type: pulumi.Input[_builtins.str]
+    """
+    (Computed, String) The plugin class type.
+    """
+
+@pulumi.input_type
+class PluginAttachmentPluginClassInfoArgs:
+    def __init__(__self__, *,
+                 execute_priority: pulumi.Input[_builtins.str],
+                 execute_stage: pulumi.Input[_builtins.str],
+                 name: pulumi.Input[_builtins.str],
+                 type: pulumi.Input[_builtins.str]):
+        """
+        :param pulumi.Input[_builtins.str] execute_priority: (Computed, String) The execution priority of the plugin.
+        :param pulumi.Input[_builtins.str] execute_stage: (Computed, String) The execution stage of the plugin.
+        :param pulumi.Input[_builtins.str] name: (Computed, String) The plugin class name.
+        :param pulumi.Input[_builtins.str] type: (Computed, String) The plugin class type.
+        """
+        pulumi.set(__self__, "execute_priority", execute_priority)
+        pulumi.set(__self__, "execute_stage", execute_stage)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter(name="executePriority")
+    def execute_priority(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Computed, String) The execution priority of the plugin.
+        """
+        return pulumi.get(self, "execute_priority")
+
+    @execute_priority.setter
+    def execute_priority(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "execute_priority", value)
+
+    @_builtins.property
+    @pulumi.getter(name="executeStage")
+    def execute_stage(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Computed, String) The execution stage of the plugin.
+        """
+        return pulumi.get(self, "execute_stage")
+
+    @execute_stage.setter
+    def execute_stage(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "execute_stage", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Computed, String) The plugin class name.
+        """
+        return pulumi.get(self, "name")
+
+    @name.setter
+    def name(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> pulumi.Input[_builtins.str]:
+        """
+        (Computed, String) The plugin class type.
+        """
+        return pulumi.get(self, "type")
+
+    @type.setter
+    def type(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "type", value)
+
+
+class PluginAttachmentTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+    read: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+    """
+    update: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+
+@pulumi.input_type
+class PluginAttachmentTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None,
+                 read: pulumi.Input[Optional[_builtins.str]] = None,
+                 update: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param pulumi.Input[_builtins.str] read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param pulumi.Input[_builtins.str] update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @read.setter
+    def read(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "read", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+    @update.setter
+    def update(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "update", value)
+
+
+class PolicyAttachmentTimeoutsArgsDict(TypedDict):
+    create: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+    """
+    delete: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+    """
+
+@pulumi.input_type
+class PolicyAttachmentTimeoutsArgs:
+    def __init__(__self__, *,
+                 create: pulumi.Input[Optional[_builtins.str]] = None,
+                 delete: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param pulumi.Input[_builtins.str] delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @create.setter
+    def create(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "create", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @delete.setter
+    def delete(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "delete", value)
 
 
 class RouteBackendArgsDict(TypedDict):
@@ -918,7 +1328,7 @@ class RouteBackendArgs:
 class RouteBackendServiceArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the second-level domain name.
+    (String) The name of the second-level domain name.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -926,7 +1336,7 @@ class RouteBackendServiceArgsDict(TypedDict):
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The domain protocol, such as HTTP or HTTPS.
+    (String) The domain protocol, such as HTTP or HTTPS.
     """
     service_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -951,9 +1361,9 @@ class RouteBackendServiceArgs:
                  version: pulumi.Input[Optional[_builtins.str]] = None,
                  weight: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the second-level domain name.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the second-level domain name.
         :param pulumi.Input[_builtins.int] port: Service port. Do not specify this parameter for dynamic ports.
-        :param pulumi.Input[_builtins.str] protocol: The domain protocol, such as HTTP or HTTPS.
+        :param pulumi.Input[_builtins.str] protocol: (String) The domain protocol, such as HTTP or HTTPS.
         :param pulumi.Input[_builtins.str] service_id: The unique identifier of the backend service to which this route forwards traffic.
         :param pulumi.Input[_builtins.str] version: The version label of the backend service used for routing and canary release scenarios.
         :param pulumi.Input[_builtins.int] weight: The percentage value of the traffic ratio. You can specify the weight of the service when the scenario is proportional (canary) routing. This parameter is not required in other scenarios.
@@ -975,7 +1385,7 @@ class RouteBackendServiceArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -999,7 +1409,7 @@ class RouteBackendServiceArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -1047,7 +1457,7 @@ class RouteBackendServiceArgs:
 class RouteEnvironmentInfoArgsDict(TypedDict):
     alias: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The alias of the environment name.
+    (String) The alias of the environment name.
     """
     environment_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1059,7 +1469,7 @@ class RouteEnvironmentInfoArgsDict(TypedDict):
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the second-level domain name.
+    (String) The name of the second-level domain name.
     """
     sub_domains: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['RouteEnvironmentInfoSubDomainArgsDict']]]]]
     """
@@ -1075,10 +1485,10 @@ class RouteEnvironmentInfoArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  sub_domains: pulumi.Input[Optional[Sequence[pulumi.Input['RouteEnvironmentInfoSubDomainArgs']]]] = None):
         """
-        :param pulumi.Input[_builtins.str] alias: The alias of the environment name.
+        :param pulumi.Input[_builtins.str] alias: (String) The alias of the environment name.
         :param pulumi.Input[_builtins.str] environment_id: The unique identifier of the APIG environment where this route is published and deployed.
         :param pulumi.Input[Sequence[pulumi.Input['RouteEnvironmentInfoGatewayInfoArgs']]] gateway_infos: The gateway instance information corresponding to the environment.
-        :param pulumi.Input[_builtins.str] name: The name of the second-level domain name.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the second-level domain name.
         :param pulumi.Input[Sequence[pulumi.Input['RouteEnvironmentInfoSubDomainArgs']]] sub_domains: The default second-level domain names of the environment.
         """
         if alias is not None:
@@ -1096,7 +1506,7 @@ class RouteEnvironmentInfoArgs:
     @pulumi.getter
     def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alias of the environment name.
+        (String) The alias of the environment name.
         """
         return pulumi.get(self, "alias")
 
@@ -1132,7 +1542,7 @@ class RouteEnvironmentInfoArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1156,15 +1566,15 @@ class RouteEnvironmentInfoArgs:
 class RouteEnvironmentInfoGatewayInfoArgsDict(TypedDict):
     gateway_edition: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The edition of the gateway instance.
+    (String) The edition of the gateway instance.
     """
     gateway_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Cloud-native API Gateway.
+    (String) The ID of the Cloud-native API Gateway.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the second-level domain name.
+    (String) The name of the second-level domain name.
     """
 
 @pulumi.input_type
@@ -1174,9 +1584,9 @@ class RouteEnvironmentInfoGatewayInfoArgs:
                  gateway_id: pulumi.Input[Optional[_builtins.str]] = None,
                  name: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] gateway_edition: The edition of the gateway instance.
-        :param pulumi.Input[_builtins.str] gateway_id: The ID of the Cloud-native API Gateway.
-        :param pulumi.Input[_builtins.str] name: The name of the second-level domain name.
+        :param pulumi.Input[_builtins.str] gateway_edition: (String) The edition of the gateway instance.
+        :param pulumi.Input[_builtins.str] gateway_id: (String) The ID of the Cloud-native API Gateway.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the second-level domain name.
         """
         if gateway_edition is not None:
             pulumi.set(__self__, "gateway_edition", gateway_edition)
@@ -1189,7 +1599,7 @@ class RouteEnvironmentInfoGatewayInfoArgs:
     @pulumi.getter(name="gatewayEdition")
     def gateway_edition(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The edition of the gateway instance.
+        (String) The edition of the gateway instance.
         """
         return pulumi.get(self, "gateway_edition")
 
@@ -1201,7 +1611,7 @@ class RouteEnvironmentInfoGatewayInfoArgs:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Cloud-native API Gateway.
+        (String) The ID of the Cloud-native API Gateway.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -1213,7 +1623,7 @@ class RouteEnvironmentInfoGatewayInfoArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1225,19 +1635,19 @@ class RouteEnvironmentInfoGatewayInfoArgs:
 class RouteEnvironmentInfoSubDomainArgsDict(TypedDict):
     domain_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the second-level domain name.
+    (String) The ID of the second-level domain name.
     """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the second-level domain name.
+    (String) The name of the second-level domain name.
     """
     network_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The domain access type, such as Intranet or Internet.
+    (String) The domain access type, such as Intranet or Internet.
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The domain protocol, such as HTTP or HTTPS.
+    (String) The domain protocol, such as HTTP or HTTPS.
     """
 
 @pulumi.input_type
@@ -1248,10 +1658,10 @@ class RouteEnvironmentInfoSubDomainArgs:
                  network_type: pulumi.Input[Optional[_builtins.str]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] domain_id: The ID of the second-level domain name.
-        :param pulumi.Input[_builtins.str] name: The name of the second-level domain name.
-        :param pulumi.Input[_builtins.str] network_type: The domain access type, such as Intranet or Internet.
-        :param pulumi.Input[_builtins.str] protocol: The domain protocol, such as HTTP or HTTPS.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The ID of the second-level domain name.
+        :param pulumi.Input[_builtins.str] name: (String) The name of the second-level domain name.
+        :param pulumi.Input[_builtins.str] network_type: (String) The domain access type, such as Intranet or Internet.
+        :param pulumi.Input[_builtins.str] protocol: (String) The domain protocol, such as HTTP or HTTPS.
         """
         if domain_id is not None:
             pulumi.set(__self__, "domain_id", domain_id)
@@ -1266,7 +1676,7 @@ class RouteEnvironmentInfoSubDomainArgs:
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the second-level domain name.
+        (String) The ID of the second-level domain name.
         """
         return pulumi.get(self, "domain_id")
 
@@ -1278,7 +1688,7 @@ class RouteEnvironmentInfoSubDomainArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1290,7 +1700,7 @@ class RouteEnvironmentInfoSubDomainArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain access type, such as Intranet or Internet.
+        (String) The domain access type, such as Intranet or Internet.
         """
         return pulumi.get(self, "network_type")
 
@@ -1302,7 +1712,7 @@ class RouteEnvironmentInfoSubDomainArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 
@@ -1322,7 +1732,7 @@ class RouteMatchArgsDict(TypedDict):
     """
     methods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+    The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
     """
     path: NotRequired[pulumi.Input[Optional['RouteMatchPathArgsDict']]]
     """
@@ -1344,7 +1754,7 @@ class RouteMatchArgs:
         """
         :param pulumi.Input[Sequence[pulumi.Input['RouteMatchHeaderArgs']]] headers: The list of HTTP request header matching rules. See `headers` below.
         :param pulumi.Input[_builtins.bool] ignore_uri_case: Specifies whether the path is case-sensitive.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] methods: The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] methods: The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
         :param pulumi.Input['RouteMatchPathArgs'] path: The path rule. See `path` below.
         :param pulumi.Input[Sequence[pulumi.Input['RouteMatchQueryParamArgs']]] query_params: The matching rules for query parameters. See `query_params` below.
         """
@@ -1387,7 +1797,7 @@ class RouteMatchArgs:
     @pulumi.getter
     def methods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+        The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
         """
         return pulumi.get(self, "methods")
 
@@ -1423,11 +1833,11 @@ class RouteMatchArgs:
 class RouteMatchHeaderArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the second-level domain name.
+    (String) The name of the second-level domain name.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+    The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1441,8 +1851,8 @@ class RouteMatchHeaderArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the second-level domain name.
-        :param pulumi.Input[_builtins.str] type: The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        :param pulumi.Input[_builtins.str] name: (String) The name of the second-level domain name.
+        :param pulumi.Input[_builtins.str] type: The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         :param pulumi.Input[_builtins.str] value: The query parameter value that incoming requests must supply to be routed by this route.
         """
         if name is not None:
@@ -1456,7 +1866,7 @@ class RouteMatchHeaderArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1468,7 +1878,7 @@ class RouteMatchHeaderArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         """
         return pulumi.get(self, "type")
 
@@ -1492,7 +1902,7 @@ class RouteMatchHeaderArgs:
 class RouteMatchPathArgsDict(TypedDict):
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+    The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1505,7 +1915,7 @@ class RouteMatchPathArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] type: The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        :param pulumi.Input[_builtins.str] type: The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         :param pulumi.Input[_builtins.str] value: The query parameter value that incoming requests must supply to be routed by this route.
         """
         if type is not None:
@@ -1517,7 +1927,7 @@ class RouteMatchPathArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         """
         return pulumi.get(self, "type")
 
@@ -1541,11 +1951,11 @@ class RouteMatchPathArgs:
 class RouteMatchQueryParamArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The name of the second-level domain name.
+    (String) The name of the second-level domain name.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+    The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1559,8 +1969,8 @@ class RouteMatchQueryParamArgs:
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: The name of the second-level domain name.
-        :param pulumi.Input[_builtins.str] type: The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        :param pulumi.Input[_builtins.str] name: (String) The name of the second-level domain name.
+        :param pulumi.Input[_builtins.str] type: The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         :param pulumi.Input[_builtins.str] value: The query parameter value that incoming requests must supply to be routed by this route.
         """
         if name is not None:
@@ -1574,7 +1984,7 @@ class RouteMatchQueryParamArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the second-level domain name.
+        (String) The name of the second-level domain name.
         """
         return pulumi.get(self, "name")
 
@@ -1586,7 +1996,7 @@ class RouteMatchQueryParamArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+        The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
         """
         return pulumi.get(self, "type")
 
@@ -1955,11 +2365,11 @@ class ServiceOutlierDetectionConfigArgs:
 class ServicePortArgsDict(TypedDict):
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Port name.
+    (String) Port name.
     """
     port: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Port number.
+    (Int) Port number.
     """
     protocol: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -1975,8 +2385,8 @@ class ServicePortArgs:
                  port: pulumi.Input[Optional[_builtins.int]] = None,
                  protocol: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] name: Port name.
-        :param pulumi.Input[_builtins.int] port: Port number.
+        :param pulumi.Input[_builtins.str] name: (String) Port name.
+        :param pulumi.Input[_builtins.int] port: (Int) Port number.
         :param pulumi.Input[_builtins.str] protocol: Service protocol.
                
                > **NOTE:** The parameter `protocol` is immutable after resource creation. Changing it after creation has no effect.
@@ -1992,7 +2402,7 @@ class ServicePortArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Port name.
+        (String) Port name.
         """
         return pulumi.get(self, "name")
 
@@ -2004,7 +2414,7 @@ class ServicePortArgs:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Port number.
+        (Int) Port number.
         """
         return pulumi.get(self, "port")
 
@@ -2028,6 +2438,10 @@ class ServicePortArgs:
 
 
 class SourceK8sSourceInfoArgsDict(TypedDict):
+    authorize_security_group_rules: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgsDict']]]]]
+    """
+    The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorize_security_group_rules` below.
+    """
     cluster_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     The ID of the ACK cluster.
@@ -2036,12 +2450,28 @@ class SourceK8sSourceInfoArgsDict(TypedDict):
 @pulumi.input_type
 class SourceK8sSourceInfoArgs:
     def __init__(__self__, *,
+                 authorize_security_group_rules: pulumi.Input[Optional[Sequence[pulumi.Input['SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs']]]] = None,
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
+        :param pulumi.Input[Sequence[pulumi.Input['SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs']]] authorize_security_group_rules: The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorize_security_group_rules` below.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the ACK cluster.
         """
+        if authorize_security_group_rules is not None:
+            pulumi.set(__self__, "authorize_security_group_rules", authorize_security_group_rules)
         if cluster_id is not None:
             pulumi.set(__self__, "cluster_id", cluster_id)
+
+    @_builtins.property
+    @pulumi.getter(name="authorizeSecurityGroupRules")
+    def authorize_security_group_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs']]]]:
+        """
+        The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorize_security_group_rules` below.
+        """
+        return pulumi.get(self, "authorize_security_group_rules")
+
+    @authorize_security_group_rules.setter
+    def authorize_security_group_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs']]]]):
+        pulumi.set(self, "authorize_security_group_rules", value)
 
     @_builtins.property
     @pulumi.getter(name="clusterId")
@@ -2056,14 +2486,83 @@ class SourceK8sSourceInfoArgs:
         pulumi.set(self, "cluster_id", value)
 
 
+class SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgsDict(TypedDict):
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The description of the security group authorization rule.
+    """
+    port_ranges: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
+    """
+    The port ranges to authorize, for example `8080/8082`.
+    """
+    security_group_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The ID of the security group to authorize.
+    """
+
+@pulumi.input_type
+class SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs:
+    def __init__(__self__, *,
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
+                 port_ranges: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
+                 security_group_id: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] description: The description of the security group authorization rule.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] port_ranges: The port ranges to authorize, for example `8080/8082`.
+        :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to authorize.
+        """
+        if description is not None:
+            pulumi.set(__self__, "description", description)
+        if port_ranges is not None:
+            pulumi.set(__self__, "port_ranges", port_ranges)
+        if security_group_id is not None:
+            pulumi.set(__self__, "security_group_id", security_group_id)
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The description of the security group authorization rule.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
+    @pulumi.getter(name="portRanges")
+    def port_ranges(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
+        """
+        The port ranges to authorize, for example `8080/8082`.
+        """
+        return pulumi.get(self, "port_ranges")
+
+    @port_ranges.setter
+    def port_ranges(self, value: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]):
+        pulumi.set(self, "port_ranges", value)
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupId")
+    def security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the security group to authorize.
+        """
+        return pulumi.get(self, "security_group_id")
+
+    @security_group_id.setter
+    def security_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "security_group_id", value)
+
+
 class SourceNacosSourceInfoArgsDict(TypedDict):
     address: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The access address of the Nacos instance.
+    (String) The access address of the Nacos instance.
     """
     cluster_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the Nacos cluster.
+    (String) The ID of the Nacos cluster.
     """
     instance_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
@@ -2077,8 +2576,8 @@ class SourceNacosSourceInfoArgs:
                  cluster_id: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] address: The access address of the Nacos instance.
-        :param pulumi.Input[_builtins.str] cluster_id: The ID of the Nacos cluster.
+        :param pulumi.Input[_builtins.str] address: (String) The access address of the Nacos instance.
+        :param pulumi.Input[_builtins.str] cluster_id: (String) The ID of the Nacos cluster.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the MSE Nacos instance.
         """
         if address is not None:
@@ -2092,7 +2591,7 @@ class SourceNacosSourceInfoArgs:
     @pulumi.getter
     def address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The access address of the Nacos instance.
+        (String) The access address of the Nacos instance.
         """
         return pulumi.get(self, "address")
 
@@ -2104,7 +2603,7 @@ class SourceNacosSourceInfoArgs:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Nacos cluster.
+        (String) The ID of the Nacos cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -2233,15 +2732,15 @@ class GetRoutesEnvironmentInfoArgs:
 class GetRoutesEnvironmentInfoGatewayInfoArgsDict(TypedDict):
     gateway_edition: pulumi.Input[_builtins.str]
     """
-    The edition of the gateway instance.
+    (String) The edition of the gateway instance.
     """
     gateway_id: pulumi.Input[_builtins.str]
     """
-    The ID of the Cloud-native API Gateway.
+    (String) The ID of the Cloud-native API Gateway.
     """
     name: pulumi.Input[_builtins.str]
     """
-    The parameter name.
+    (String) The parameter name.
     """
 
 @pulumi.input_type
@@ -2251,9 +2750,9 @@ class GetRoutesEnvironmentInfoGatewayInfoArgs:
                  gateway_id: pulumi.Input[_builtins.str],
                  name: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] gateway_edition: The edition of the gateway instance.
-        :param pulumi.Input[_builtins.str] gateway_id: The ID of the Cloud-native API Gateway.
-        :param pulumi.Input[_builtins.str] name: The parameter name.
+        :param pulumi.Input[_builtins.str] gateway_edition: (String) The edition of the gateway instance.
+        :param pulumi.Input[_builtins.str] gateway_id: (String) The ID of the Cloud-native API Gateway.
+        :param pulumi.Input[_builtins.str] name: (String) The parameter name.
         """
         pulumi.set(__self__, "gateway_edition", gateway_edition)
         pulumi.set(__self__, "gateway_id", gateway_id)
@@ -2263,7 +2762,7 @@ class GetRoutesEnvironmentInfoGatewayInfoArgs:
     @pulumi.getter(name="gatewayEdition")
     def gateway_edition(self) -> pulumi.Input[_builtins.str]:
         """
-        The edition of the gateway instance.
+        (String) The edition of the gateway instance.
         """
         return pulumi.get(self, "gateway_edition")
 
@@ -2275,7 +2774,7 @@ class GetRoutesEnvironmentInfoGatewayInfoArgs:
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the Cloud-native API Gateway.
+        (String) The ID of the Cloud-native API Gateway.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -2287,7 +2786,7 @@ class GetRoutesEnvironmentInfoGatewayInfoArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -2299,19 +2798,19 @@ class GetRoutesEnvironmentInfoGatewayInfoArgs:
 class GetRoutesEnvironmentInfoSubDomainArgsDict(TypedDict):
     domain_id: pulumi.Input[_builtins.str]
     """
-    The ID of the second-level domain name.
+    (String) The ID of the second-level domain name.
     """
     name: pulumi.Input[_builtins.str]
     """
-    The parameter name.
+    (String) The parameter name.
     """
     network_type: pulumi.Input[_builtins.str]
     """
-    The domain access type, such as Intranet or Internet.
+    (String) The domain access type, such as Intranet or Internet.
     """
     protocol: pulumi.Input[_builtins.str]
     """
-    The domain protocol, such as HTTP or HTTPS.
+    (String) The domain protocol, such as HTTP or HTTPS.
     """
 
 @pulumi.input_type
@@ -2322,10 +2821,10 @@ class GetRoutesEnvironmentInfoSubDomainArgs:
                  network_type: pulumi.Input[_builtins.str],
                  protocol: pulumi.Input[_builtins.str]):
         """
-        :param pulumi.Input[_builtins.str] domain_id: The ID of the second-level domain name.
-        :param pulumi.Input[_builtins.str] name: The parameter name.
-        :param pulumi.Input[_builtins.str] network_type: The domain access type, such as Intranet or Internet.
-        :param pulumi.Input[_builtins.str] protocol: The domain protocol, such as HTTP or HTTPS.
+        :param pulumi.Input[_builtins.str] domain_id: (String) The ID of the second-level domain name.
+        :param pulumi.Input[_builtins.str] name: (String) The parameter name.
+        :param pulumi.Input[_builtins.str] network_type: (String) The domain access type, such as Intranet or Internet.
+        :param pulumi.Input[_builtins.str] protocol: (String) The domain protocol, such as HTTP or HTTPS.
         """
         pulumi.set(__self__, "domain_id", domain_id)
         pulumi.set(__self__, "name", name)
@@ -2336,7 +2835,7 @@ class GetRoutesEnvironmentInfoSubDomainArgs:
     @pulumi.getter(name="domainId")
     def domain_id(self) -> pulumi.Input[_builtins.str]:
         """
-        The ID of the second-level domain name.
+        (String) The ID of the second-level domain name.
         """
         return pulumi.get(self, "domain_id")
 
@@ -2348,7 +2847,7 @@ class GetRoutesEnvironmentInfoSubDomainArgs:
     @pulumi.getter
     def name(self) -> pulumi.Input[_builtins.str]:
         """
-        The parameter name.
+        (String) The parameter name.
         """
         return pulumi.get(self, "name")
 
@@ -2360,7 +2859,7 @@ class GetRoutesEnvironmentInfoSubDomainArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The domain access type, such as Intranet or Internet.
+        (String) The domain access type, such as Intranet or Internet.
         """
         return pulumi.get(self, "network_type")
 
@@ -2372,7 +2871,7 @@ class GetRoutesEnvironmentInfoSubDomainArgs:
     @pulumi.getter
     def protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        The domain protocol, such as HTTP or HTTPS.
+        (String) The domain protocol, such as HTTP or HTTPS.
         """
         return pulumi.get(self, "protocol")
 

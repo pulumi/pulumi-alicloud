@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetEndpointsEndpointIpConfigResult
     {
         /// <summary>
-        /// The Subnet mask.
+        /// (String) The Subnet mask.
         /// </summary>
         public readonly string CidrBlock;
         /// <summary>
-        /// The IP address within the parameter range of the subnet mask. **NOTE:** It is recommended to use the IP address assigned by the system.
+        /// (String) The IP address within the parameter range of the subnet mask.
         /// </summary>
         public readonly string Ip;
         /// <summary>
-        /// The Vswitch id.
+        /// (String) The Vswitch id.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The Zone ID.
+        /// (String) The Zone ID.
         /// </summary>
         public readonly string ZoneId;
 

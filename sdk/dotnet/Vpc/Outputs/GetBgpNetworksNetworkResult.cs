@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetBgpNetworksNetworkResult
     {
         /// <summary>
-        /// Advertised BGP networks.
+        /// (String) Advertised BGP networks.
         /// </summary>
         public readonly string DstCidrBlock;
         /// <summary>
-        /// The ID of the Bgp Network. The value formats as `&lt;router_id&gt;:&lt;dst_cidr_block&gt;`.
+        /// (String) The ID of the Bgp Network. The value formats as `&lt;router_id&gt;:&lt;dst_cidr_block&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the vRouter.
+        /// The ID of the router to which the route table belongs.
         /// </summary>
         public readonly string RouterId;
         /// <summary>
-        /// The state of the advertised BGP network.
+        /// The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
         /// </summary>
         public readonly string Status;
 

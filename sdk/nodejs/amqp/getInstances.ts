@@ -88,17 +88,17 @@ export interface GetInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Amqp Instances. Each element contains the following attributes:
+     * A list of Amqp Instances.
      */
     readonly instances: outputs.amqp.GetInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of Instance names.
+     * (List) A list of Instance names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the instance.
+     * (String) The status of the instance.
      */
     readonly status?: string;
 }

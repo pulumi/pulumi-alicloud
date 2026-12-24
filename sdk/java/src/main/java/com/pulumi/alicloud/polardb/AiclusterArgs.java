@@ -78,14 +78,14 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The DB node class of the AI cluster.
+     * The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      * 
      */
     @Import(name="dbNodeClass", required=true)
     private Output<String> dbNodeClass;
 
     /**
-     * @return The DB node class of the AI cluster.
+     * @return The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      * 
      */
     public Output<String> dbNodeClass() {
@@ -168,14 +168,18 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subscription period.
+     * The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      * 
      */
     @Import(name="period")
     private @Nullable Output<String> period;
 
     /**
-     * @return The subscription period.
+     * @return The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      * 
      */
     public Optional<Output<String>> period() {
@@ -228,14 +232,14 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The subscription duration.
+     * The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      * 
      */
     @Import(name="usedTime")
     private @Nullable Output<String> usedTime;
 
     /**
-     * @return The subscription duration.
+     * @return The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      * 
      */
     public Optional<Output<String>> usedTime() {
@@ -413,7 +417,7 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbNodeClass The DB node class of the AI cluster.
+         * @param dbNodeClass The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
          * 
          * @return builder
          * 
@@ -424,7 +428,7 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbNodeClass The DB node class of the AI cluster.
+         * @param dbNodeClass The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
          * 
          * @return builder
          * 
@@ -539,7 +543,9 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The subscription period.
+         * @param period The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+         * - `Year`: Yearly subscription; `usedTime` is the number of years.
+         * - `Month`: Monthly subscription; `usedTime` is the number of months.
          * 
          * @return builder
          * 
@@ -550,7 +556,9 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The subscription period.
+         * @param period The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+         * - `Year`: Yearly subscription; `usedTime` is the number of years.
+         * - `Month`: Monthly subscription; `usedTime` is the number of months.
          * 
          * @return builder
          * 
@@ -623,7 +631,7 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usedTime The subscription duration.
+         * @param usedTime The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
          * 
          * @return builder
          * 
@@ -634,7 +642,7 @@ public final class AiclusterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param usedTime The subscription duration.
+         * @param usedTime The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
          * 
          * @return builder
          * 

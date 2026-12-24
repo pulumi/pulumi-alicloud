@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetHoneyPotsResult {
     /**
-     * @return Honeypot ID.
+     * @return (String) Honeypot ID.
      * 
      */
     private @Nullable String honeypotId;
     /**
-     * @return Honeypot custom name.
+     * @return (String) Honeypot custom name.
      * 
      */
     private @Nullable String honeypotName;
@@ -30,34 +30,34 @@ public final class GetHoneyPotsResult {
      */
     private String id;
     /**
-     * @return A list of Honey Pot IDs.
+     * @return (List) A list of Honey Pot IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return The ID of the honeypot management node.
+     * @return (String) The ID of the honeypot management node.
      * 
      */
     private @Nullable String nodeId;
     private @Nullable String nodeName;
     private @Nullable String outputFile;
     /**
-     * @return A list of Honey Pot Entries. Each element contains the following attributes:
+     * @return A list of Honey Pot Entries.
      * 
      */
     private List<GetHoneyPotsPot> pots;
 
     private GetHoneyPotsResult() {}
     /**
-     * @return Honeypot ID.
+     * @return (String) Honeypot ID.
      * 
      */
     public Optional<String> honeypotId() {
         return Optional.ofNullable(this.honeypotId);
     }
     /**
-     * @return Honeypot custom name.
+     * @return (String) Honeypot custom name.
      * 
      */
     public Optional<String> honeypotName() {
@@ -71,7 +71,7 @@ public final class GetHoneyPotsResult {
         return this.id;
     }
     /**
-     * @return A list of Honey Pot IDs.
+     * @return (List) A list of Honey Pot IDs.
      * 
      */
     public List<String> ids() {
@@ -81,7 +81,7 @@ public final class GetHoneyPotsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return The ID of the honeypot management node.
+     * @return (String) The ID of the honeypot management node.
      * 
      */
     public Optional<String> nodeId() {
@@ -94,7 +94,7 @@ public final class GetHoneyPotsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Honey Pot Entries. Each element contains the following attributes:
+     * @return A list of Honey Pot Entries.
      * 
      */
     public List<GetHoneyPotsPot> pots() {

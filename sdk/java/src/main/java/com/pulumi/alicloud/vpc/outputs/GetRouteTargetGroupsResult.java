@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouteTargetGroupsResult {
     /**
-     * @return A list of Route Target Group Entries. Each element contains the following attributes:
+     * @return A list of Route Target Group Entries.
      * 
      */
     private List<GetRouteTargetGroupsGroup> groups;
@@ -27,24 +27,24 @@ public final class GetRouteTargetGroupsResult {
      */
     private String id;
     /**
-     * @return A list of Route Target Group IDs.
+     * @return (List) A list of Route Target Group IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Route Target Groups.
+     * @return (List) A list of name of Route Target Groups.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource group to which the route target group belongs.
+     * @return (String) The ID of the resource group to which the route target group belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The ID of the route target group.
+     * @return (String) The ID of the route target group.
      * 
      */
     private @Nullable String routeTargetGroupId;
@@ -54,19 +54,19 @@ public final class GetRouteTargetGroupsResult {
      */
     private @Nullable List<GetRouteTargetGroupsRouteTargetMemberList> routeTargetMemberLists;
     /**
-     * @return The tags of the route target group.
+     * @return (Map) The tags of the route target group.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The ID of the VPC to which the route target group belongs.
+     * @return (String) The ID of the VPC to which the route target group belongs.
      * 
      */
     private @Nullable String vpcId;
 
     private GetRouteTargetGroupsResult() {}
     /**
-     * @return A list of Route Target Group Entries. Each element contains the following attributes:
+     * @return A list of Route Target Group Entries.
      * 
      */
     public List<GetRouteTargetGroupsGroup> groups() {
@@ -80,7 +80,7 @@ public final class GetRouteTargetGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of Route Target Group IDs.
+     * @return (List) A list of Route Target Group IDs.
      * 
      */
     public List<String> ids() {
@@ -90,7 +90,7 @@ public final class GetRouteTargetGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Route Target Groups.
+     * @return (List) A list of name of Route Target Groups.
      * 
      */
     public List<String> names() {
@@ -100,14 +100,14 @@ public final class GetRouteTargetGroupsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource group to which the route target group belongs.
+     * @return (String) The ID of the resource group to which the route target group belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The ID of the route target group.
+     * @return (String) The ID of the route target group.
      * 
      */
     public Optional<String> routeTargetGroupId() {
@@ -121,14 +121,14 @@ public final class GetRouteTargetGroupsResult {
         return this.routeTargetMemberLists == null ? List.of() : this.routeTargetMemberLists;
     }
     /**
-     * @return The tags of the route target group.
+     * @return (Map) The tags of the route target group.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The ID of the VPC to which the route target group belongs.
+     * @return (String) The ID of the VPC to which the route target group belongs.
      * 
      */
     public Optional<String> vpcId() {

@@ -81,9 +81,9 @@ class _NetworkState:
         """
         Input properties used for looking up and filtering Network resources.
 
-        :param pulumi.Input[_builtins.int] create_time: Time when the network resource was created
+        :param pulumi.Input[_builtins.int] create_time: (Int) Time when the network resource was created
         :param pulumi.Input[_builtins.str] dw_resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: Network Resource Status
+        :param pulumi.Input[_builtins.str] status: (String) Network Resource Status
         :param pulumi.Input[_builtins.str] vpc_id: Virtual Private Cloud ID of network resources
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the network resource.
         """
@@ -102,7 +102,7 @@ class _NetworkState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Time when the network resource was created
+        (Int) Time when the network resource was created
         """
         return pulumi.get(self, "create_time")
 
@@ -126,7 +126,7 @@ class _NetworkState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network Resource Status
+        (String) Network Resource Status
         """
         return pulumi.get(self, "status")
 
@@ -381,9 +381,9 @@ class Network(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: Time when the network resource was created
+        :param pulumi.Input[_builtins.int] create_time: (Int) Time when the network resource was created
         :param pulumi.Input[_builtins.str] dw_resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: Network Resource Status
+        :param pulumi.Input[_builtins.str] status: (String) Network Resource Status
         :param pulumi.Input[_builtins.str] vpc_id: Virtual Private Cloud ID of network resources
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID of the network resource.
         """
@@ -418,7 +418,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Time when the network resource was created
+        (Int) Time when the network resource was created
         """
         return pulumi.get(self, "create_time")
 
@@ -434,7 +434,7 @@ class Network(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Network Resource Status
+        (String) Network Resource Status
         """
         return pulumi.get(self, "status")
 

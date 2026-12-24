@@ -77,14 +77,24 @@ public final class GetRouteEntriesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The type of the route entry.
+     * The type of the route entry. Supported values:
+     * - `Custom`: Custom route.
+     * - `System`: System route.
+     * - `BGP`: BGP route.
+     * - `CEN`: Cloud Enterprise Network (CEN) route.
+     * - `ECR`: Express Connect Router route.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the route entry.
+     * @return The type of the route entry. Supported values:
+     * - `Custom`: Custom route.
+     * - `System`: System route.
+     * - `BGP`: BGP route.
+     * - `CEN`: Cloud Enterprise Network (CEN) route.
+     * - `ECR`: Express Connect Router route.
      * 
      */
     public Optional<Output<String>> type() {
@@ -204,7 +214,12 @@ public final class GetRouteEntriesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param type The type of the route entry.
+         * @param type The type of the route entry. Supported values:
+         * - `Custom`: Custom route.
+         * - `System`: System route.
+         * - `BGP`: BGP route.
+         * - `CEN`: Cloud Enterprise Network (CEN) route.
+         * - `ECR`: Express Connect Router route.
          * 
          * @return builder
          * 
@@ -215,7 +230,12 @@ public final class GetRouteEntriesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param type The type of the route entry.
+         * @param type The type of the route entry. Supported values:
+         * - `Custom`: Custom route.
+         * - `System`: System route.
+         * - `BGP`: BGP route.
+         * - `CEN`: Cloud Enterprise Network (CEN) route.
+         * - `ECR`: Express Connect Router route.
          * 
          * @return builder
          * 

@@ -105,7 +105,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ddos/domainResource:DomainResource")
 public class DomainResource extends com.pulumi.resources.CustomResource {
     /**
-     * the mode of the Intelligent Protection policy.
+     * the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
      * - watch: the Warning mode
      * - defense: the Defense mode
      * 
@@ -114,7 +114,7 @@ public class DomainResource extends com.pulumi.resources.CustomResource {
     private Output<String> aiMode;
 
     /**
-     * @return the mode of the Intelligent Protection policy.
+     * @return the mode of the Intelligent Protection policy. Valid values: `watch`, `defense`.
      * - watch: the Warning mode
      * - defense: the Defense mode
      * 
@@ -123,7 +123,7 @@ public class DomainResource extends com.pulumi.resources.CustomResource {
         return this.aiMode;
     }
     /**
-     * the level of the Intelligent Protection policy.
+     * the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
      * - level30: the Low level
      * - level60: the Normal level
      * - level90: the Strict level
@@ -133,7 +133,7 @@ public class DomainResource extends com.pulumi.resources.CustomResource {
     private Output<String> aiTemplate;
 
     /**
-     * @return the level of the Intelligent Protection policy.
+     * @return the level of the Intelligent Protection policy. Valid values: `level30`, `level60`, `level90`.
      * - level30: the Low level
      * - level60: the Normal level
      * - level90: the Strict level
@@ -175,18 +175,14 @@ public class DomainResource extends com.pulumi.resources.CustomResource {
         return this.bwListEnable;
     }
     /**
-     * CC safety protection switch.
-     * - 0: Disabled
-     * - 1: Enabled
+     * CC safety protection switch. Valid values: `close`, `open`.
      * 
      */
     @Export(name="ccGlobalSwitch", refs={String.class}, tree="[0]")
     private Output<String> ccGlobalSwitch;
 
     /**
-     * @return CC safety protection switch.
-     * - 0: Disabled
-     * - 1: Enabled
+     * @return CC safety protection switch. Valid values: `close`, `open`.
      * 
      */
     public Output<String> ccGlobalSwitch() {
@@ -261,14 +257,14 @@ public class DomainResource extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.certRegion);
     }
     /**
-     * The CNAME address to query.
+     * (String) The CNAME address to query.
      * 
      */
     @Export(name="cname", refs={String.class}, tree="[0]")
     private Output<String> cname;
 
     /**
-     * @return The CNAME address to query.
+     * @return (String) The CNAME address to query.
      * 
      */
     public Output<String> cname() {

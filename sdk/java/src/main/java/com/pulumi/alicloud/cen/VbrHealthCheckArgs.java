@@ -33,14 +33,14 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+     * Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
      * 
      */
     @Import(name="healthCheckInterval")
     private @Nullable Output<Integer> healthCheckInterval;
 
     /**
-     * @return Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+     * @return Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
      * 
      */
     public Optional<Output<Integer>> healthCheckInterval() {
@@ -78,14 +78,14 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+     * Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
      * 
      */
     @Import(name="healthyThreshold")
     private @Nullable Output<Integer> healthyThreshold;
 
     /**
-     * @return Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+     * @return Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
      * 
      */
     public Optional<Output<Integer>> healthyThreshold() {
@@ -125,16 +125,12 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
     /**
      * The ID of the region to which the VBR belongs.
      * 
-     * -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
-     * 
      */
     @Import(name="vbrInstanceRegionId", required=true)
     private Output<String> vbrInstanceRegionId;
 
     /**
      * @return The ID of the region to which the VBR belongs.
-     * 
-     * -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
      * 
      */
     public Output<String> vbrInstanceRegionId() {
@@ -194,7 +190,7 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param healthCheckInterval Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+         * @param healthCheckInterval Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
          * 
          * @return builder
          * 
@@ -205,7 +201,7 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param healthCheckInterval Specifies the interval at which the health check sends continuous detection packets. Default value: 2. Value range: 2 to 3.
+         * @param healthCheckInterval Specifies the interval at which the health check sends continuous detection packets. Default value: `2`. Value range: 2 to 3.
          * 
          * @return builder
          * 
@@ -257,7 +253,7 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param healthyThreshold Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+         * @param healthyThreshold Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
          * 
          * @return builder
          * 
@@ -268,7 +264,7 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param healthyThreshold Specifies the number of probe messages sent by the health check. Default value: 8. Value range: 3 to 8.
+         * @param healthyThreshold Specifies the number of probe messages sent by the health check. Default value: `8`. Value range: 3 to 8.
          * 
          * @return builder
          * 
@@ -322,8 +318,6 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
         /**
          * @param vbrInstanceRegionId The ID of the region to which the VBR belongs.
          * 
-         * -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
-         * 
          * @return builder
          * 
          */
@@ -334,8 +328,6 @@ public final class VbrHealthCheckArgs extends com.pulumi.resources.ResourceArgs 
 
         /**
          * @param vbrInstanceRegionId The ID of the region to which the VBR belongs.
-         * 
-         * -&gt;**NOTE:** The `alicloud.cen.VbrHealthCheck` resource depends on the related `alicloud.cen.InstanceAttachment` resource.
          * 
          * @return builder
          * 

@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleNotifyConfigChannel {
     /**
-     * @return List of channel identifiers.
+     * @return (List) List of channel identifiers.
      * 
      */
     private List<String> identifiers;
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     private String type;
 
     private GetAlertRulesV2RuleNotifyConfigChannel() {}
     /**
-     * @return List of channel identifiers.
+     * @return (List) List of channel identifiers.
      * 
      */
     public List<String> identifiers() {
         return this.identifiers;
     }
     /**
-     * @return The scheduling type.
+     * @return (String) The scheduling type.
      * 
      */
     public String type() {

@@ -88,7 +88,7 @@ export class BucketArchiveDirectRead extends pulumi.CustomResource {
      */
     declare public readonly bucket: pulumi.Output<string>;
     /**
-     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
      */
     declare public readonly enabled: pulumi.Output<boolean>;
 
@@ -132,7 +132,7 @@ export interface BucketArchiveDirectReadState {
      */
     bucket?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
      */
     enabled?: pulumi.Input<boolean | undefined>;
 }
@@ -146,7 +146,7 @@ export interface BucketArchiveDirectReadArgs {
      */
     bucket: pulumi.Input<string>;
     /**
-     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+     * Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
      */
     enabled: pulumi.Input<boolean>;
 }

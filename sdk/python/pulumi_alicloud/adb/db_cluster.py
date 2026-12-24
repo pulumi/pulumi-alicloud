@@ -56,7 +56,7 @@ class DBClusterArgs:
         :param pulumi.Input[_builtins.str] mode: The mode of the cluster. Valid values: `reserver`, `flexible`.
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `payment_type` is `Subscription`. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, `36`. Default Value: `1`.
         :param pulumi.Input[_builtins.str] compute_resource: The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources. For more information, see [ComputeResource](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-describecomputeresource)
-        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute db_node_class and is deprecated from 1.121.2.
+        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute `db_node_class` and is deprecated from 1.121.2.
         :param pulumi.Input[_builtins.str] db_cluster_version: The db cluster version. Valid values: `3.0`. Default Value: `3.0`.
         :param pulumi.Input[_builtins.str] db_node_class: The db node class. For more information, see [DBClusterClass](https://help.aliyun.com/document_detail/190519.html)
         :param pulumi.Input[_builtins.int] db_node_count: The db node count.
@@ -73,10 +73,15 @@ class DBClusterArgs:
         :param pulumi.Input[_builtins.str] kernel_version: The minor version to which you want to update.
         :param pulumi.Input[_builtins.str] kms_id: The Key Management Service (KMS) ID that is used for disk encryption. `kms_id` is valid only when `disk_encryption` is set to `true`.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of the cluster. Format: hh:mmZ-hh:mmZ.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type.
-        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `payment_type` supports updating from v1.166.0+.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.str] modify_type: The modification type. Supported values:
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
+        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `pay_type`.
+               
+               > **NOTE:** The `payment_type` supports updating from v1.166.0+.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -209,7 +214,7 @@ class DBClusterArgs:
     @_utilities.deprecated("""It duplicates with attribute db_node_class and is deprecated from 1.121.2.""")
     def db_cluster_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It duplicates with attribute db_node_class and is deprecated from 1.121.2.
+        It duplicates with attribute `db_node_class` and is deprecated from 1.121.2.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -380,7 +385,9 @@ class DBClusterArgs:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The modify type.
+        The modification type. Supported values:
+        - `Upgrade`: Upgrade.
+        - `Downgrade`: Downgrade.
         """
         return pulumi.get(self, "modify_type")
 
@@ -393,7 +400,7 @@ class DBClusterArgs:
     @_utilities.deprecated("""Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.""")
     def pay_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `pay_type` has been deprecated. New field `payment_type` instead.
+        Field `pay_type` has been deprecated. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "pay_type")
 
@@ -405,7 +412,9 @@ class DBClusterArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `payment_type` supports updating from v1.166.0+.
+        The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `pay_type`.
+
+        > **NOTE:** The `payment_type` supports updating from v1.166.0+.
         """
         return pulumi.get(self, "payment_type")
 
@@ -417,7 +426,8 @@ class DBClusterArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         """
         return pulumi.get(self, "period")
@@ -568,9 +578,9 @@ class _DBClusterState:
 
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `payment_type` is `Subscription`. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, `36`. Default Value: `1`.
         :param pulumi.Input[_builtins.str] compute_resource: The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources. For more information, see [ComputeResource](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-describecomputeresource)
-        :param pulumi.Input[_builtins.str] connection_string: The connection string of the cluster.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The connection string of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_category: The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
-        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute db_node_class and is deprecated from 1.121.2.
+        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute `db_node_class` and is deprecated from 1.121.2.
         :param pulumi.Input[_builtins.str] db_cluster_version: The db cluster version. Valid values: `3.0`. Default Value: `3.0`.
         :param pulumi.Input[_builtins.str] db_node_class: The db node class. For more information, see [DBClusterClass](https://help.aliyun.com/document_detail/190519.html)
         :param pulumi.Input[_builtins.int] db_node_count: The db node count.
@@ -588,16 +598,21 @@ class _DBClusterState:
         :param pulumi.Input[_builtins.str] kms_id: The Key Management Service (KMS) ID that is used for disk encryption. `kms_id` is valid only when `disk_encryption` is set to `true`.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of the cluster. Format: hh:mmZ-hh:mmZ.
         :param pulumi.Input[_builtins.str] mode: The mode of the cluster. Valid values: `reserver`, `flexible`.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type.
-        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `payment_type` supports updating from v1.166.0+.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.str] modify_type: The modification type. Supported values:
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
+        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `pay_type`.
+               
+               > **NOTE:** The `payment_type` supports updating from v1.166.0+.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the ADB cluster.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the ADB cluster.
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: List of IP addresses allowed to access all databases of an cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.int] switch_mode: The time when to perform the update. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -709,7 +724,7 @@ class _DBClusterState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The connection string of the cluster.
+        (String) The connection string of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -734,7 +749,7 @@ class _DBClusterState:
     @_utilities.deprecated("""It duplicates with attribute db_node_class and is deprecated from 1.121.2.""")
     def db_cluster_class(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        It duplicates with attribute db_node_class and is deprecated from 1.121.2.
+        It duplicates with attribute `db_node_class` and is deprecated from 1.121.2.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -917,7 +932,9 @@ class _DBClusterState:
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The modify type.
+        The modification type. Supported values:
+        - `Upgrade`: Upgrade.
+        - `Downgrade`: Downgrade.
         """
         return pulumi.get(self, "modify_type")
 
@@ -930,7 +947,7 @@ class _DBClusterState:
     @_utilities.deprecated("""Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.""")
     def pay_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `pay_type` has been deprecated. New field `payment_type` instead.
+        Field `pay_type` has been deprecated. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "pay_type")
 
@@ -942,7 +959,9 @@ class _DBClusterState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `payment_type` supports updating from v1.166.0+.
+        The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `pay_type`.
+
+        > **NOTE:** The `payment_type` supports updating from v1.166.0+.
         """
         return pulumi.get(self, "payment_type")
 
@@ -954,7 +973,8 @@ class _DBClusterState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         """
         return pulumi.get(self, "period")
@@ -967,7 +987,7 @@ class _DBClusterState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The connection port of the ADB cluster.
+        (String, Available since v1.196.0) The connection port of the ADB cluster.
         """
         return pulumi.get(self, "port")
 
@@ -1015,7 +1035,7 @@ class _DBClusterState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -1177,7 +1197,7 @@ class DBCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `payment_type` is `Subscription`. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, `36`. Default Value: `1`.
         :param pulumi.Input[_builtins.str] compute_resource: The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources. For more information, see [ComputeResource](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-describecomputeresource)
         :param pulumi.Input[_builtins.str] db_cluster_category: The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
-        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute db_node_class and is deprecated from 1.121.2.
+        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute `db_node_class` and is deprecated from 1.121.2.
         :param pulumi.Input[_builtins.str] db_cluster_version: The db cluster version. Valid values: `3.0`. Default Value: `3.0`.
         :param pulumi.Input[_builtins.str] db_node_class: The db node class. For more information, see [DBClusterClass](https://help.aliyun.com/document_detail/190519.html)
         :param pulumi.Input[_builtins.int] db_node_count: The db node count.
@@ -1195,10 +1215,15 @@ class DBCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] kms_id: The Key Management Service (KMS) ID that is used for disk encryption. `kms_id` is valid only when `disk_encryption` is set to `true`.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of the cluster. Format: hh:mmZ-hh:mmZ.
         :param pulumi.Input[_builtins.str] mode: The mode of the cluster. Valid values: `reserver`, `flexible`.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type.
-        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `payment_type` supports updating from v1.166.0+.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.str] modify_type: The modification type. Supported values:
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
+        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `pay_type`.
+               
+               > **NOTE:** The `payment_type` supports updating from v1.166.0+.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -1409,9 +1434,9 @@ class DBCluster(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] auto_renew_period: Auto-renewal period of an cluster, in the unit of the month. It is valid when `payment_type` is `Subscription`. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, `36`. Default Value: `1`.
         :param pulumi.Input[_builtins.str] compute_resource: The specifications of computing resources in elastic mode. The increase of resources can speed up queries. AnalyticDB for MySQL automatically scales computing resources. For more information, see [ComputeResource](https://www.alibabacloud.com/help/en/analyticdb-for-mysql/developer-reference/api-adb-2019-03-15-describecomputeresource)
-        :param pulumi.Input[_builtins.str] connection_string: The connection string of the cluster.
+        :param pulumi.Input[_builtins.str] connection_string: (String) The connection string of the cluster.
         :param pulumi.Input[_builtins.str] db_cluster_category: The db cluster category. Valid values: `Basic`, `Cluster`, `MixedStorage`.
-        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute db_node_class and is deprecated from 1.121.2.
+        :param pulumi.Input[_builtins.str] db_cluster_class: It duplicates with attribute `db_node_class` and is deprecated from 1.121.2.
         :param pulumi.Input[_builtins.str] db_cluster_version: The db cluster version. Valid values: `3.0`. Default Value: `3.0`.
         :param pulumi.Input[_builtins.str] db_node_class: The db node class. For more information, see [DBClusterClass](https://help.aliyun.com/document_detail/190519.html)
         :param pulumi.Input[_builtins.int] db_node_count: The db node count.
@@ -1429,16 +1454,21 @@ class DBCluster(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] kms_id: The Key Management Service (KMS) ID that is used for disk encryption. `kms_id` is valid only when `disk_encryption` is set to `true`.
         :param pulumi.Input[_builtins.str] maintain_time: The maintenance window of the cluster. Format: hh:mmZ-hh:mmZ.
         :param pulumi.Input[_builtins.str] mode: The mode of the cluster. Valid values: `reserver`, `flexible`.
-        :param pulumi.Input[_builtins.str] modify_type: The modify type.
-        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `payment_type` supports updating from v1.166.0+.
-        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        :param pulumi.Input[_builtins.str] modify_type: The modification type. Supported values:
+               - `Upgrade`: Upgrade.
+               - `Downgrade`: Downgrade.
+        :param pulumi.Input[_builtins.str] pay_type: Field `pay_type` has been deprecated. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `pay_type`.
+               
+               > **NOTE:** The `payment_type` supports updating from v1.166.0+.
+        :param pulumi.Input[_builtins.int] period: The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+               
                > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the ADB cluster.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the ADB cluster.
         :param pulumi.Input[_builtins.str] renewal_status: Valid values are `AutoRenewal`, `Normal`, `NotRenewal`, Default to `NotRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ips: List of IP addresses allowed to access all databases of an cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[_builtins.int] switch_mode: The time when to perform the update. Valid values:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
@@ -1580,7 +1610,7 @@ class DBCluster(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        The connection string of the cluster.
+        (String) The connection string of the cluster.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1597,7 +1627,7 @@ class DBCluster(pulumi.CustomResource):
     @_utilities.deprecated("""It duplicates with attribute db_node_class and is deprecated from 1.121.2.""")
     def db_cluster_class(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        It duplicates with attribute db_node_class and is deprecated from 1.121.2.
+        It duplicates with attribute `db_node_class` and is deprecated from 1.121.2.
         """
         return pulumi.get(self, "db_cluster_class")
 
@@ -1720,7 +1750,9 @@ class DBCluster(pulumi.CustomResource):
     @pulumi.getter(name="modifyType")
     def modify_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The modify type.
+        The modification type. Supported values:
+        - `Upgrade`: Upgrade.
+        - `Downgrade`: Downgrade.
         """
         return pulumi.get(self, "modify_type")
 
@@ -1729,7 +1761,7 @@ class DBCluster(pulumi.CustomResource):
     @_utilities.deprecated("""Attribute 'pay_type' has been deprecated from the provider version 1.166.0 and it will be remove in the future version. Please use the new attribute 'payment_type' instead.""")
     def pay_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `pay_type` has been deprecated. New field `payment_type` instead.
+        Field `pay_type` has been deprecated. New field `payment_type` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "pay_type")
 
@@ -1737,7 +1769,9 @@ class DBCluster(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. **Note:** The `payment_type` supports updating from v1.166.0+.
+        The payment type of the resource. Valid values: `PayAsYouGo` and `Subscription`. Default Value: `PayAsYouGo`. This parameter conflicts with `pay_type`.
+
+        > **NOTE:** The `payment_type` supports updating from v1.166.0+.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1745,7 +1779,8 @@ class DBCluster(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        The duration that you will buy DB cluster (in month). It is valid when `payment_type` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
+
         > **NOTE:** The attribute `period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         """
         return pulumi.get(self, "period")
@@ -1754,7 +1789,7 @@ class DBCluster(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The connection port of the ADB cluster.
+        (String, Available since v1.196.0) The connection port of the ADB cluster.
         """
         return pulumi.get(self, "port")
 
@@ -1786,7 +1821,7 @@ class DBCluster(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

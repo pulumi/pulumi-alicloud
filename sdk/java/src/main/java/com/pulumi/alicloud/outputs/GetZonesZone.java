@@ -12,12 +12,12 @@ import java.util.Objects;
 @CustomType
 public final class GetZonesZone {
     /**
-     * @return Set of supported disk categories.
+     * @return (List) Set of supported disk categories.
      * 
      */
     private List<String> availableDiskCategories;
     /**
-     * @return Allowed instance types.
+     * @return (List) Allowed instance types.
      * 
      */
     private List<String> availableInstanceTypes;
@@ -31,36 +31,36 @@ public final class GetZonesZone {
      */
     private List<String> availableResourceCreations;
     /**
-     * @return ID of the zone.
+     * @return (String) ID of the zone.
      * 
      */
     private String id;
     /**
-     * @return Name of the zone in the local language.
+     * @return (String) Name of the zone in the local language.
      * 
      */
     private String localName;
     /**
-     * @return A list of zone ids in which the multi zone.
+     * @return (List) A list of zone ids in which the multi zone.
      * 
      */
     private List<String> multiZoneIds;
     /**
-     * @return A list of slb slave zone ids in which the slb master zone.
+     * @return (List) A list of slb slave zone ids in which the slb master zone.
      * 
      */
     private List<String> slbSlaveZoneIds;
 
     private GetZonesZone() {}
     /**
-     * @return Set of supported disk categories.
+     * @return (List) Set of supported disk categories.
      * 
      */
     public List<String> availableDiskCategories() {
         return this.availableDiskCategories;
     }
     /**
-     * @return Allowed instance types.
+     * @return (List) Allowed instance types.
      * 
      */
     public List<String> availableInstanceTypes() {
@@ -78,28 +78,28 @@ public final class GetZonesZone {
         return this.availableResourceCreations;
     }
     /**
-     * @return ID of the zone.
+     * @return (String) ID of the zone.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Name of the zone in the local language.
+     * @return (String) Name of the zone in the local language.
      * 
      */
     public String localName() {
         return this.localName;
     }
     /**
-     * @return A list of zone ids in which the multi zone.
+     * @return (List) A list of zone ids in which the multi zone.
      * 
      */
     public List<String> multiZoneIds() {
         return this.multiZoneIds;
     }
     /**
-     * @return A list of slb slave zone ids in which the slb master zone.
+     * @return (List) A list of slb slave zone ids in which the slb master zone.
      * 
      */
     public List<String> slbSlaveZoneIds() {

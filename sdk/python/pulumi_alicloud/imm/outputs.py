@@ -31,15 +31,15 @@ class GetProjectsProjectResult(dict):
                  service_role: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str billing_type: The billing type. **Note:** This parameter is deprecated from 2021-04-01.
-        :param _builtins.int compute_unit: The maximum number of requests that can be processed per second. **Note:** This parameter is deprecated from 2021-04-01.
-        :param _builtins.str create_time: The creation time of project.
-        :param _builtins.str endpoint: The service address of project.
-        :param _builtins.str id: The ID of project.
-        :param _builtins.str modify_time: The modification time of project.
-        :param _builtins.str project: The name of project.
-        :param _builtins.str service_role: The service role authorized to the Intelligent Media Management service to access other cloud resources.
-        :param _builtins.str type: The type of project.
+        :param _builtins.str billing_type: (String) The billing type.
+        :param _builtins.int compute_unit: (Int) The maximum number of requests that can be processed per second.
+        :param _builtins.str create_time: (String) The creation time of project.
+        :param _builtins.str endpoint: (String) The service address of project.
+        :param _builtins.str id: (String) The ID of project.
+        :param _builtins.str modify_time: (String) The modification time of project.
+        :param _builtins.str project: (String) The name of project.
+        :param _builtins.str service_role: (String) The service role authorized to the Intelligent Media Management service to access other cloud resources.
+        :param _builtins.str type: (String) The type of project.
         """
         pulumi.set(__self__, "billing_type", billing_type)
         pulumi.set(__self__, "compute_unit", compute_unit)
@@ -55,7 +55,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="billingType")
     def billing_type(self) -> _builtins.str:
         """
-        The billing type. **Note:** This parameter is deprecated from 2021-04-01.
+        (String) The billing type.
         """
         return pulumi.get(self, "billing_type")
 
@@ -63,7 +63,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="computeUnit")
     def compute_unit(self) -> _builtins.int:
         """
-        The maximum number of requests that can be processed per second. **Note:** This parameter is deprecated from 2021-04-01.
+        (Int) The maximum number of requests that can be processed per second.
         """
         return pulumi.get(self, "compute_unit")
 
@@ -71,7 +71,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of project.
+        (String) The creation time of project.
         """
         return pulumi.get(self, "create_time")
 
@@ -79,7 +79,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The service address of project.
+        (String) The service address of project.
         """
         return pulumi.get(self, "endpoint")
 
@@ -87,7 +87,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of project.
+        (String) The ID of project.
         """
         return pulumi.get(self, "id")
 
@@ -95,7 +95,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The modification time of project.
+        (String) The modification time of project.
         """
         return pulumi.get(self, "modify_time")
 
@@ -103,7 +103,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The name of project.
+        (String) The name of project.
         """
         return pulumi.get(self, "project")
 
@@ -111,7 +111,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter(name="serviceRole")
     def service_role(self) -> _builtins.str:
         """
-        The service role authorized to the Intelligent Media Management service to access other cloud resources.
+        (String) The service role authorized to the Intelligent Media Management service to access other cloud resources.
         """
         return pulumi.get(self, "service_role")
 
@@ -119,7 +119,7 @@ class GetProjectsProjectResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of project.
+        (String) The type of project.
         """
         return pulumi.get(self, "type")
 

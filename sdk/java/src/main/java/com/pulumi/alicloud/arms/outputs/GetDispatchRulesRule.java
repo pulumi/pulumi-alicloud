@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetDispatchRulesRule {
     /**
-     * @return Dispatch rule ID.
+     * @return (String) Dispatch rule ID.
      * 
      */
     private String dispatchRuleId;
@@ -31,7 +31,7 @@ public final class GetDispatchRulesRule {
      */
     private List<GetDispatchRulesRuleGroupRule> groupRules;
     /**
-     * @return The ID of the Dispatch Rule.
+     * @return (String) The ID of the Dispatch Rule.
      * 
      */
     private String id;
@@ -51,14 +51,14 @@ public final class GetDispatchRulesRule {
      */
     private List<GetDispatchRulesRuleNotifyTemplate> notifyTemplates;
     /**
-     * @return The resource status of Alert Dispatch Rule.
+     * @return (String) The resource status of Alert Dispatch Rule.
      * 
      */
     private String status;
 
     private GetDispatchRulesRule() {}
     /**
-     * @return Dispatch rule ID.
+     * @return (String) Dispatch rule ID.
      * 
      */
     public String dispatchRuleId() {
@@ -79,7 +79,7 @@ public final class GetDispatchRulesRule {
         return this.groupRules;
     }
     /**
-     * @return The ID of the Dispatch Rule.
+     * @return (String) The ID of the Dispatch Rule.
      * 
      */
     public String id() {
@@ -107,7 +107,7 @@ public final class GetDispatchRulesRule {
         return this.notifyTemplates;
     }
     /**
-     * @return The resource status of Alert Dispatch Rule.
+     * @return (String) The resource status of Alert Dispatch Rule.
      * 
      */
     public String status() {

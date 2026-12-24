@@ -15,17 +15,17 @@ import java.util.Objects;
 @CustomType
 public final class GetAddressBooksBook {
     /**
-     * @return (Available since v1.286.0) The number of addresses in the Address Book.
+     * @return (Int, Available since v1.286.0) The number of addresses in the Address Book.
      * 
      */
     private Integer addressListCount;
     /**
-     * @return The addresses in the Address Book.
+     * @return (List) The addresses in the Address Book.
      * 
      */
     private List<String> addressLists;
     /**
-     * @return (Available since v1.286.0) The list of member account UIDs of the asset Address Book.
+     * @return (List, Available since v1.286.0) The list of member account UIDs of the asset Address Book.
      * 
      */
     private List<Integer> assetMemberUids;
@@ -35,12 +35,12 @@ public final class GetAddressBooksBook {
      */
     private List<GetAddressBooksBookAssetRegionResourceType> assetRegionResourceTypes;
     /**
-     * @return Whether you want to automatically add new matching tags of the ECS IP address to the Address Book.
+     * @return (Int) Whether you want to automatically add new matching tags of the ECS IP address to the Address Book.
      * 
      */
     private Integer autoAddTagEcs;
     /**
-     * @return The description of the Address Book.
+     * @return (String) The description of the Address Book.
      * 
      */
     private String description;
@@ -50,54 +50,55 @@ public final class GetAddressBooksBook {
      */
     private List<GetAddressBooksBookEcsTag> ecsTags;
     /**
-     * @return The name of the Address Book.
+     * @return (String) The name of the Address Book.
      * 
      */
     private String groupName;
     /**
      * @return The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     * 
+     * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      * 
      */
     private String groupType;
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     private String groupUuid;
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     private String id;
     /**
-     * @return (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * @return (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      * 
      */
     private Integer referenceCount;
     /**
-     * @return One or more tags for the relationship between.
+     * @return (String) One or more tags for the relationship between.
      * 
      */
     private String tagRelation;
 
     private GetAddressBooksBook() {}
     /**
-     * @return (Available since v1.286.0) The number of addresses in the Address Book.
+     * @return (Int, Available since v1.286.0) The number of addresses in the Address Book.
      * 
      */
     public Integer addressListCount() {
         return this.addressListCount;
     }
     /**
-     * @return The addresses in the Address Book.
+     * @return (List) The addresses in the Address Book.
      * 
      */
     public List<String> addressLists() {
         return this.addressLists;
     }
     /**
-     * @return (Available since v1.286.0) The list of member account UIDs of the asset Address Book.
+     * @return (List, Available since v1.286.0) The list of member account UIDs of the asset Address Book.
      * 
      */
     public List<Integer> assetMemberUids() {
@@ -111,14 +112,14 @@ public final class GetAddressBooksBook {
         return this.assetRegionResourceTypes;
     }
     /**
-     * @return Whether you want to automatically add new matching tags of the ECS IP address to the Address Book.
+     * @return (Int) Whether you want to automatically add new matching tags of the ECS IP address to the Address Book.
      * 
      */
     public Integer autoAddTagEcs() {
         return this.autoAddTagEcs;
     }
     /**
-     * @return The description of the Address Book.
+     * @return (String) The description of the Address Book.
      * 
      */
     public String description() {
@@ -132,7 +133,7 @@ public final class GetAddressBooksBook {
         return this.ecsTags;
     }
     /**
-     * @return The name of the Address Book.
+     * @return (String) The name of the Address Book.
      * 
      */
     public String groupName() {
@@ -140,35 +141,36 @@ public final class GetAddressBooksBook {
     }
     /**
      * @return The type of the Address Book. Valid values: `ip`, `ipv6`, `domain`, `port`, `tag`, `asset`, `assetIpv6`.
-     * **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
+     * 
+     * &gt; **NOTE:** From version 1.213.1, `groupType` can be set to `ipv6`, `domain`, `port`. From version 1.286.0, `groupType` can be set to `asset`, `assetIpv6`.
      * 
      */
     public String groupType() {
         return this.groupType;
     }
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     public String groupUuid() {
         return this.groupUuid;
     }
     /**
-     * @return The ID of the Address Book.
+     * @return (String) The ID of the Address Book.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return (Available since v1.286.0) The number of times that the Address Book is referenced.
+     * @return (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
      * 
      */
     public Integer referenceCount() {
         return this.referenceCount;
     }
     /**
-     * @return One or more tags for the relationship between.
+     * @return (String) One or more tags for the relationship between.
      * 
      */
     public String tagRelation() {

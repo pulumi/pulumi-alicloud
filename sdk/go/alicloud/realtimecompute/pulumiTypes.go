@@ -13,10 +13,406 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type CustomRoleDeniedPolicy struct {
+	// (String) The ID of the denied policy.
+	PolicyId string `pulumi:"policyId"`
+	// (String) The name of the denied policy.
+	PolicyName string `pulumi:"policyName"`
+}
+
+// CustomRoleDeniedPolicyInput is an input type that accepts CustomRoleDeniedPolicyArgs and CustomRoleDeniedPolicyOutput values.
+// You can construct a concrete instance of `CustomRoleDeniedPolicyInput` via:
+//
+//	CustomRoleDeniedPolicyArgs{...}
+type CustomRoleDeniedPolicyInput interface {
+	pulumi.Input
+
+	ToCustomRoleDeniedPolicyOutput() CustomRoleDeniedPolicyOutput
+	ToCustomRoleDeniedPolicyOutputWithContext(context.Context) CustomRoleDeniedPolicyOutput
+}
+
+type CustomRoleDeniedPolicyArgs struct {
+	// (String) The ID of the denied policy.
+	PolicyId pulumi.StringInput `pulumi:"policyId"`
+	// (String) The name of the denied policy.
+	PolicyName pulumi.StringInput `pulumi:"policyName"`
+}
+
+func (CustomRoleDeniedPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomRoleDeniedPolicy)(nil)).Elem()
+}
+
+func (i CustomRoleDeniedPolicyArgs) ToCustomRoleDeniedPolicyOutput() CustomRoleDeniedPolicyOutput {
+	return i.ToCustomRoleDeniedPolicyOutputWithContext(context.Background())
+}
+
+func (i CustomRoleDeniedPolicyArgs) ToCustomRoleDeniedPolicyOutputWithContext(ctx context.Context) CustomRoleDeniedPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomRoleDeniedPolicyOutput)
+}
+
+// CustomRoleDeniedPolicyArrayInput is an input type that accepts CustomRoleDeniedPolicyArray and CustomRoleDeniedPolicyArrayOutput values.
+// You can construct a concrete instance of `CustomRoleDeniedPolicyArrayInput` via:
+//
+//	CustomRoleDeniedPolicyArray{ CustomRoleDeniedPolicyArgs{...} }
+type CustomRoleDeniedPolicyArrayInput interface {
+	pulumi.Input
+
+	ToCustomRoleDeniedPolicyArrayOutput() CustomRoleDeniedPolicyArrayOutput
+	ToCustomRoleDeniedPolicyArrayOutputWithContext(context.Context) CustomRoleDeniedPolicyArrayOutput
+}
+
+type CustomRoleDeniedPolicyArray []CustomRoleDeniedPolicyInput
+
+func (CustomRoleDeniedPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CustomRoleDeniedPolicy)(nil)).Elem()
+}
+
+func (i CustomRoleDeniedPolicyArray) ToCustomRoleDeniedPolicyArrayOutput() CustomRoleDeniedPolicyArrayOutput {
+	return i.ToCustomRoleDeniedPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i CustomRoleDeniedPolicyArray) ToCustomRoleDeniedPolicyArrayOutputWithContext(ctx context.Context) CustomRoleDeniedPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomRoleDeniedPolicyArrayOutput)
+}
+
+type CustomRoleDeniedPolicyOutput struct{ *pulumi.OutputState }
+
+func (CustomRoleDeniedPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomRoleDeniedPolicy)(nil)).Elem()
+}
+
+func (o CustomRoleDeniedPolicyOutput) ToCustomRoleDeniedPolicyOutput() CustomRoleDeniedPolicyOutput {
+	return o
+}
+
+func (o CustomRoleDeniedPolicyOutput) ToCustomRoleDeniedPolicyOutputWithContext(ctx context.Context) CustomRoleDeniedPolicyOutput {
+	return o
+}
+
+// (String) The ID of the denied policy.
+func (o CustomRoleDeniedPolicyOutput) PolicyId() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomRoleDeniedPolicy) string { return v.PolicyId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the denied policy.
+func (o CustomRoleDeniedPolicyOutput) PolicyName() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomRoleDeniedPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
+}
+
+type CustomRoleDeniedPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (CustomRoleDeniedPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CustomRoleDeniedPolicy)(nil)).Elem()
+}
+
+func (o CustomRoleDeniedPolicyArrayOutput) ToCustomRoleDeniedPolicyArrayOutput() CustomRoleDeniedPolicyArrayOutput {
+	return o
+}
+
+func (o CustomRoleDeniedPolicyArrayOutput) ToCustomRoleDeniedPolicyArrayOutputWithContext(ctx context.Context) CustomRoleDeniedPolicyArrayOutput {
+	return o
+}
+
+func (o CustomRoleDeniedPolicyArrayOutput) Index(i pulumi.IntInput) CustomRoleDeniedPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CustomRoleDeniedPolicy {
+		return vs[0].([]CustomRoleDeniedPolicy)[vs[1].(int)]
+	}).(CustomRoleDeniedPolicyOutput)
+}
+
+type CustomRolePolicy struct {
+	// (String) The ID of the denied policy.
+	PolicyId string `pulumi:"policyId"`
+	// (String) The name of the denied policy.
+	PolicyName string `pulumi:"policyName"`
+	// (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+	Source string `pulumi:"source"`
+}
+
+// CustomRolePolicyInput is an input type that accepts CustomRolePolicyArgs and CustomRolePolicyOutput values.
+// You can construct a concrete instance of `CustomRolePolicyInput` via:
+//
+//	CustomRolePolicyArgs{...}
+type CustomRolePolicyInput interface {
+	pulumi.Input
+
+	ToCustomRolePolicyOutput() CustomRolePolicyOutput
+	ToCustomRolePolicyOutputWithContext(context.Context) CustomRolePolicyOutput
+}
+
+type CustomRolePolicyArgs struct {
+	// (String) The ID of the denied policy.
+	PolicyId pulumi.StringInput `pulumi:"policyId"`
+	// (String) The name of the denied policy.
+	PolicyName pulumi.StringInput `pulumi:"policyName"`
+	// (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+	Source pulumi.StringInput `pulumi:"source"`
+}
+
+func (CustomRolePolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomRolePolicy)(nil)).Elem()
+}
+
+func (i CustomRolePolicyArgs) ToCustomRolePolicyOutput() CustomRolePolicyOutput {
+	return i.ToCustomRolePolicyOutputWithContext(context.Background())
+}
+
+func (i CustomRolePolicyArgs) ToCustomRolePolicyOutputWithContext(ctx context.Context) CustomRolePolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomRolePolicyOutput)
+}
+
+// CustomRolePolicyArrayInput is an input type that accepts CustomRolePolicyArray and CustomRolePolicyArrayOutput values.
+// You can construct a concrete instance of `CustomRolePolicyArrayInput` via:
+//
+//	CustomRolePolicyArray{ CustomRolePolicyArgs{...} }
+type CustomRolePolicyArrayInput interface {
+	pulumi.Input
+
+	ToCustomRolePolicyArrayOutput() CustomRolePolicyArrayOutput
+	ToCustomRolePolicyArrayOutputWithContext(context.Context) CustomRolePolicyArrayOutput
+}
+
+type CustomRolePolicyArray []CustomRolePolicyInput
+
+func (CustomRolePolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CustomRolePolicy)(nil)).Elem()
+}
+
+func (i CustomRolePolicyArray) ToCustomRolePolicyArrayOutput() CustomRolePolicyArrayOutput {
+	return i.ToCustomRolePolicyArrayOutputWithContext(context.Background())
+}
+
+func (i CustomRolePolicyArray) ToCustomRolePolicyArrayOutputWithContext(ctx context.Context) CustomRolePolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomRolePolicyArrayOutput)
+}
+
+type CustomRolePolicyOutput struct{ *pulumi.OutputState }
+
+func (CustomRolePolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomRolePolicy)(nil)).Elem()
+}
+
+func (o CustomRolePolicyOutput) ToCustomRolePolicyOutput() CustomRolePolicyOutput {
+	return o
+}
+
+func (o CustomRolePolicyOutput) ToCustomRolePolicyOutputWithContext(ctx context.Context) CustomRolePolicyOutput {
+	return o
+}
+
+// (String) The ID of the denied policy.
+func (o CustomRolePolicyOutput) PolicyId() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomRolePolicy) string { return v.PolicyId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the denied policy.
+func (o CustomRolePolicyOutput) PolicyName() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomRolePolicy) string { return v.PolicyName }).(pulumi.StringOutput)
+}
+
+// (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+func (o CustomRolePolicyOutput) Source() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomRolePolicy) string { return v.Source }).(pulumi.StringOutput)
+}
+
+type CustomRolePolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (CustomRolePolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]CustomRolePolicy)(nil)).Elem()
+}
+
+func (o CustomRolePolicyArrayOutput) ToCustomRolePolicyArrayOutput() CustomRolePolicyArrayOutput {
+	return o
+}
+
+func (o CustomRolePolicyArrayOutput) ToCustomRolePolicyArrayOutputWithContext(ctx context.Context) CustomRolePolicyArrayOutput {
+	return o
+}
+
+func (o CustomRolePolicyArrayOutput) Index(i pulumi.IntInput) CustomRolePolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) CustomRolePolicy {
+		return vs[0].([]CustomRolePolicy)[vs[1].(int)]
+	}).(CustomRolePolicyOutput)
+}
+
+type CustomRoleTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// CustomRoleTimeoutsInput is an input type that accepts CustomRoleTimeoutsArgs and CustomRoleTimeoutsOutput values.
+// You can construct a concrete instance of `CustomRoleTimeoutsInput` via:
+//
+//	CustomRoleTimeoutsArgs{...}
+type CustomRoleTimeoutsInput interface {
+	pulumi.Input
+
+	ToCustomRoleTimeoutsOutput() CustomRoleTimeoutsOutput
+	ToCustomRoleTimeoutsOutputWithContext(context.Context) CustomRoleTimeoutsOutput
+}
+
+type CustomRoleTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (CustomRoleTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomRoleTimeouts)(nil)).Elem()
+}
+
+func (i CustomRoleTimeoutsArgs) ToCustomRoleTimeoutsOutput() CustomRoleTimeoutsOutput {
+	return i.ToCustomRoleTimeoutsOutputWithContext(context.Background())
+}
+
+func (i CustomRoleTimeoutsArgs) ToCustomRoleTimeoutsOutputWithContext(ctx context.Context) CustomRoleTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomRoleTimeoutsOutput)
+}
+
+func (i CustomRoleTimeoutsArgs) ToCustomRoleTimeoutsPtrOutput() CustomRoleTimeoutsPtrOutput {
+	return i.ToCustomRoleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i CustomRoleTimeoutsArgs) ToCustomRoleTimeoutsPtrOutputWithContext(ctx context.Context) CustomRoleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomRoleTimeoutsOutput).ToCustomRoleTimeoutsPtrOutputWithContext(ctx)
+}
+
+// CustomRoleTimeoutsPtrInput is an input type that accepts CustomRoleTimeoutsArgs, CustomRoleTimeoutsPtr and CustomRoleTimeoutsPtrOutput values.
+// You can construct a concrete instance of `CustomRoleTimeoutsPtrInput` via:
+//
+//	        CustomRoleTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CustomRoleTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToCustomRoleTimeoutsPtrOutput() CustomRoleTimeoutsPtrOutput
+	ToCustomRoleTimeoutsPtrOutputWithContext(context.Context) CustomRoleTimeoutsPtrOutput
+}
+
+type customRoleTimeoutsPtrType CustomRoleTimeoutsArgs
+
+func CustomRoleTimeoutsPtr(v *CustomRoleTimeoutsArgs) CustomRoleTimeoutsPtrInput {
+	return (*customRoleTimeoutsPtrType)(v)
+}
+
+func (*customRoleTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomRoleTimeouts)(nil)).Elem()
+}
+
+func (i *customRoleTimeoutsPtrType) ToCustomRoleTimeoutsPtrOutput() CustomRoleTimeoutsPtrOutput {
+	return i.ToCustomRoleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *customRoleTimeoutsPtrType) ToCustomRoleTimeoutsPtrOutputWithContext(ctx context.Context) CustomRoleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomRoleTimeoutsPtrOutput)
+}
+
+type CustomRoleTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (CustomRoleTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomRoleTimeouts)(nil)).Elem()
+}
+
+func (o CustomRoleTimeoutsOutput) ToCustomRoleTimeoutsOutput() CustomRoleTimeoutsOutput {
+	return o
+}
+
+func (o CustomRoleTimeoutsOutput) ToCustomRoleTimeoutsOutputWithContext(ctx context.Context) CustomRoleTimeoutsOutput {
+	return o
+}
+
+func (o CustomRoleTimeoutsOutput) ToCustomRoleTimeoutsPtrOutput() CustomRoleTimeoutsPtrOutput {
+	return o.ToCustomRoleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o CustomRoleTimeoutsOutput) ToCustomRoleTimeoutsPtrOutputWithContext(ctx context.Context) CustomRoleTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CustomRoleTimeouts) *CustomRoleTimeouts {
+		return &v
+	}).(CustomRoleTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomRoleTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomRoleTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CustomRoleTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomRoleTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomRoleTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomRoleTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type CustomRoleTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (CustomRoleTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomRoleTimeouts)(nil)).Elem()
+}
+
+func (o CustomRoleTimeoutsPtrOutput) ToCustomRoleTimeoutsPtrOutput() CustomRoleTimeoutsPtrOutput {
+	return o
+}
+
+func (o CustomRoleTimeoutsPtrOutput) ToCustomRoleTimeoutsPtrOutputWithContext(ctx context.Context) CustomRoleTimeoutsPtrOutput {
+	return o
+}
+
+func (o CustomRoleTimeoutsPtrOutput) Elem() CustomRoleTimeoutsOutput {
+	return o.ApplyT(func(v *CustomRoleTimeouts) CustomRoleTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret CustomRoleTimeouts
+		return ret
+	}).(CustomRoleTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomRoleTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomRoleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CustomRoleTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomRoleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomRoleTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomRoleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type DeploymentArtifact struct {
 	// JarArtifact See `jarArtifact` below.
 	JarArtifact *DeploymentArtifactJarArtifact `pulumi:"jarArtifact"`
-	// Artifact type
+	// Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
 	Kind string `pulumi:"kind"`
 	// PythonArtifact See `pythonArtifact` below.
 	PythonArtifact *DeploymentArtifactPythonArtifact `pulumi:"pythonArtifact"`
@@ -38,7 +434,7 @@ type DeploymentArtifactInput interface {
 type DeploymentArtifactArgs struct {
 	// JarArtifact See `jarArtifact` below.
 	JarArtifact DeploymentArtifactJarArtifactPtrInput `pulumi:"jarArtifact"`
-	// Artifact type
+	// Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
 	Kind pulumi.StringInput `pulumi:"kind"`
 	// PythonArtifact See `pythonArtifact` below.
 	PythonArtifact DeploymentArtifactPythonArtifactPtrInput `pulumi:"pythonArtifact"`
@@ -128,7 +524,7 @@ func (o DeploymentArtifactOutput) JarArtifact() DeploymentArtifactJarArtifactPtr
 	return o.ApplyT(func(v DeploymentArtifact) *DeploymentArtifactJarArtifact { return v.JarArtifact }).(DeploymentArtifactJarArtifactPtrOutput)
 }
 
-// Artifact type
+// Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
 func (o DeploymentArtifactOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v DeploymentArtifact) string { return v.Kind }).(pulumi.StringOutput)
 }
@@ -177,7 +573,7 @@ func (o DeploymentArtifactPtrOutput) JarArtifact() DeploymentArtifactJarArtifact
 	}).(DeploymentArtifactJarArtifactPtrOutput)
 }
 
-// Artifact type
+// Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
 func (o DeploymentArtifactPtrOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeploymentArtifact) *string {
 		if v == nil {
@@ -1419,7 +1815,7 @@ func (o DeploymentBatchResourceSettingBasicResourceSettingTaskmanagerResourceSet
 }
 
 type DeploymentDeploymentTarget struct {
-	// Deployment mode, valid values: PER_JOB or SESSION
+	// Deployment mode, valid values: `PER_JOB` or `SESSION`
 	Mode string `pulumi:"mode"`
 	// Deployment target name
 	Name string `pulumi:"name"`
@@ -1437,7 +1833,7 @@ type DeploymentDeploymentTargetInput interface {
 }
 
 type DeploymentDeploymentTargetArgs struct {
-	// Deployment mode, valid values: PER_JOB or SESSION
+	// Deployment mode, valid values: `PER_JOB` or `SESSION`
 	Mode pulumi.StringInput `pulumi:"mode"`
 	// Deployment target name
 	Name pulumi.StringInput `pulumi:"name"`
@@ -1520,7 +1916,7 @@ func (o DeploymentDeploymentTargetOutput) ToDeploymentDeploymentTargetPtrOutputW
 	}).(DeploymentDeploymentTargetPtrOutput)
 }
 
-// Deployment mode, valid values: PER_JOB or SESSION
+// Deployment mode, valid values: `PER_JOB` or `SESSION`
 func (o DeploymentDeploymentTargetOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v DeploymentDeploymentTarget) string { return v.Mode }).(pulumi.StringOutput)
 }
@@ -1554,7 +1950,7 @@ func (o DeploymentDeploymentTargetPtrOutput) Elem() DeploymentDeploymentTargetOu
 	}).(DeploymentDeploymentTargetOutput)
 }
 
-// Deployment mode, valid values: PER_JOB or SESSION
+// Deployment mode, valid values: `PER_JOB` or `SESSION`
 func (o DeploymentDeploymentTargetPtrOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeploymentDeploymentTarget) *string {
 		if v == nil {
@@ -2141,7 +2537,7 @@ type DeploymentStreamingResourceSetting struct {
 	BasicResourceSetting *DeploymentStreamingResourceSettingBasicResourceSetting `pulumi:"basicResourceSetting"`
 	// Expert mode resource settings See `expertResourceSetting` below.
 	ExpertResourceSetting *DeploymentStreamingResourceSettingExpertResourceSetting `pulumi:"expertResourceSetting"`
-	// Resource mode used in streaming mode, valid values: BASIC or EXPERT
+	// Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
 	ResourceSettingMode *string `pulumi:"resourceSettingMode"`
 }
 
@@ -2161,7 +2557,7 @@ type DeploymentStreamingResourceSettingArgs struct {
 	BasicResourceSetting DeploymentStreamingResourceSettingBasicResourceSettingPtrInput `pulumi:"basicResourceSetting"`
 	// Expert mode resource settings See `expertResourceSetting` below.
 	ExpertResourceSetting DeploymentStreamingResourceSettingExpertResourceSettingPtrInput `pulumi:"expertResourceSetting"`
-	// Resource mode used in streaming mode, valid values: BASIC or EXPERT
+	// Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
 	ResourceSettingMode pulumi.StringPtrInput `pulumi:"resourceSettingMode"`
 }
 
@@ -2256,7 +2652,7 @@ func (o DeploymentStreamingResourceSettingOutput) ExpertResourceSetting() Deploy
 	}).(DeploymentStreamingResourceSettingExpertResourceSettingPtrOutput)
 }
 
-// Resource mode used in streaming mode, valid values: BASIC or EXPERT
+// Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
 func (o DeploymentStreamingResourceSettingOutput) ResourceSettingMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DeploymentStreamingResourceSetting) *string { return v.ResourceSettingMode }).(pulumi.StringPtrOutput)
 }
@@ -2305,7 +2701,7 @@ func (o DeploymentStreamingResourceSettingPtrOutput) ExpertResourceSetting() Dep
 	}).(DeploymentStreamingResourceSettingExpertResourceSettingPtrOutput)
 }
 
-// Resource mode used in streaming mode, valid values: BASIC or EXPERT
+// Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
 func (o DeploymentStreamingResourceSettingPtrOutput) ResourceSettingMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DeploymentStreamingResourceSetting) *string {
 		if v == nil {
@@ -3203,7 +3599,7 @@ type JobRestoreStrategy struct {
 	AllowNonRestoredState *bool `pulumi:"allowNonRestoredState"`
 	// Stateless start time. When stateless start is selected, you can set this parameter to enable all source tables that support startTime to read data from this time.
 	JobStartTimeInMs *int `pulumi:"jobStartTimeInMs"`
-	// Restore type
+	// Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
 	Kind *string `pulumi:"kind"`
 	// SavepointId
 	SavepointId *string `pulumi:"savepointId"`
@@ -3225,7 +3621,7 @@ type JobRestoreStrategyArgs struct {
 	AllowNonRestoredState pulumi.BoolPtrInput `pulumi:"allowNonRestoredState"`
 	// Stateless start time. When stateless start is selected, you can set this parameter to enable all source tables that support startTime to read data from this time.
 	JobStartTimeInMs pulumi.IntPtrInput `pulumi:"jobStartTimeInMs"`
-	// Restore type
+	// Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
 	Kind pulumi.StringPtrInput `pulumi:"kind"`
 	// SavepointId
 	SavepointId pulumi.StringPtrInput `pulumi:"savepointId"`
@@ -3318,7 +3714,7 @@ func (o JobRestoreStrategyOutput) JobStartTimeInMs() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobRestoreStrategy) *int { return v.JobStartTimeInMs }).(pulumi.IntPtrOutput)
 }
 
-// Restore type
+// Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
 func (o JobRestoreStrategyOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobRestoreStrategy) *string { return v.Kind }).(pulumi.StringPtrOutput)
 }
@@ -3372,7 +3768,7 @@ func (o JobRestoreStrategyPtrOutput) JobStartTimeInMs() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Restore type
+// Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
 func (o JobRestoreStrategyPtrOutput) Kind() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JobRestoreStrategy) *string {
 		if v == nil {
@@ -3396,13 +3792,13 @@ type JobStatus struct {
 	// Job current status
 	CurrentJobStatus *string `pulumi:"currentJobStatus"`
 	// Job failure information
-	Failure *JobStatusFailure `pulumi:"failure"`
-	// Job Run Health Score
+	Failures []JobStatusFailure `pulumi:"failures"`
+	// (Int) Job Run Health Score
 	HealthScore *int `pulumi:"healthScore"`
-	// Risk level, which indicates the risk level of the operation status of the job.
+	// (String) Risk level, which indicates the risk level of the operation status of the job.
 	RiskLevel *string `pulumi:"riskLevel"`
 	// job running status, which has value when the job is Running.
-	Running *JobStatusRunning `pulumi:"running"`
+	Runnings []JobStatusRunning `pulumi:"runnings"`
 }
 
 // JobStatusInput is an input type that accepts JobStatusArgs and JobStatusOutput values.
@@ -3420,13 +3816,13 @@ type JobStatusArgs struct {
 	// Job current status
 	CurrentJobStatus pulumi.StringPtrInput `pulumi:"currentJobStatus"`
 	// Job failure information
-	Failure JobStatusFailurePtrInput `pulumi:"failure"`
-	// Job Run Health Score
+	Failures JobStatusFailureArrayInput `pulumi:"failures"`
+	// (Int) Job Run Health Score
 	HealthScore pulumi.IntPtrInput `pulumi:"healthScore"`
-	// Risk level, which indicates the risk level of the operation status of the job.
+	// (String) Risk level, which indicates the risk level of the operation status of the job.
 	RiskLevel pulumi.StringPtrInput `pulumi:"riskLevel"`
 	// job running status, which has value when the job is Running.
-	Running JobStatusRunningPtrInput `pulumi:"running"`
+	Runnings JobStatusRunningArrayInput `pulumi:"runnings"`
 }
 
 func (JobStatusArgs) ElementType() reflect.Type {
@@ -3512,23 +3908,23 @@ func (o JobStatusOutput) CurrentJobStatus() pulumi.StringPtrOutput {
 }
 
 // Job failure information
-func (o JobStatusOutput) Failure() JobStatusFailurePtrOutput {
-	return o.ApplyT(func(v JobStatus) *JobStatusFailure { return v.Failure }).(JobStatusFailurePtrOutput)
+func (o JobStatusOutput) Failures() JobStatusFailureArrayOutput {
+	return o.ApplyT(func(v JobStatus) []JobStatusFailure { return v.Failures }).(JobStatusFailureArrayOutput)
 }
 
-// Job Run Health Score
+// (Int) Job Run Health Score
 func (o JobStatusOutput) HealthScore() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobStatus) *int { return v.HealthScore }).(pulumi.IntPtrOutput)
 }
 
-// Risk level, which indicates the risk level of the operation status of the job.
+// (String) Risk level, which indicates the risk level of the operation status of the job.
 func (o JobStatusOutput) RiskLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobStatus) *string { return v.RiskLevel }).(pulumi.StringPtrOutput)
 }
 
 // job running status, which has value when the job is Running.
-func (o JobStatusOutput) Running() JobStatusRunningPtrOutput {
-	return o.ApplyT(func(v JobStatus) *JobStatusRunning { return v.Running }).(JobStatusRunningPtrOutput)
+func (o JobStatusOutput) Runnings() JobStatusRunningArrayOutput {
+	return o.ApplyT(func(v JobStatus) []JobStatusRunning { return v.Runnings }).(JobStatusRunningArrayOutput)
 }
 
 type JobStatusPtrOutput struct{ *pulumi.OutputState }
@@ -3566,16 +3962,16 @@ func (o JobStatusPtrOutput) CurrentJobStatus() pulumi.StringPtrOutput {
 }
 
 // Job failure information
-func (o JobStatusPtrOutput) Failure() JobStatusFailurePtrOutput {
-	return o.ApplyT(func(v *JobStatus) *JobStatusFailure {
+func (o JobStatusPtrOutput) Failures() JobStatusFailureArrayOutput {
+	return o.ApplyT(func(v *JobStatus) []JobStatusFailure {
 		if v == nil {
 			return nil
 		}
-		return v.Failure
-	}).(JobStatusFailurePtrOutput)
+		return v.Failures
+	}).(JobStatusFailureArrayOutput)
 }
 
-// Job Run Health Score
+// (Int) Job Run Health Score
 func (o JobStatusPtrOutput) HealthScore() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *JobStatus) *int {
 		if v == nil {
@@ -3585,7 +3981,7 @@ func (o JobStatusPtrOutput) HealthScore() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Risk level, which indicates the risk level of the operation status of the job.
+// (String) Risk level, which indicates the risk level of the operation status of the job.
 func (o JobStatusPtrOutput) RiskLevel() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *JobStatus) *string {
 		if v == nil {
@@ -3596,21 +3992,21 @@ func (o JobStatusPtrOutput) RiskLevel() pulumi.StringPtrOutput {
 }
 
 // job running status, which has value when the job is Running.
-func (o JobStatusPtrOutput) Running() JobStatusRunningPtrOutput {
-	return o.ApplyT(func(v *JobStatus) *JobStatusRunning {
+func (o JobStatusPtrOutput) Runnings() JobStatusRunningArrayOutput {
+	return o.ApplyT(func(v *JobStatus) []JobStatusRunning {
 		if v == nil {
 			return nil
 		}
-		return v.Running
-	}).(JobStatusRunningPtrOutput)
+		return v.Runnings
+	}).(JobStatusRunningArrayOutput)
 }
 
 type JobStatusFailure struct {
-	// Job failure time
+	// (Int) Job failure time
 	FailedAt *int `pulumi:"failedAt"`
-	// Failure Information Details
+	// (String) Failure Information Details
 	Message *string `pulumi:"message"`
-	// Failure Reason
+	// (String) Failure Reason
 	Reason *string `pulumi:"reason"`
 }
 
@@ -3626,11 +4022,11 @@ type JobStatusFailureInput interface {
 }
 
 type JobStatusFailureArgs struct {
-	// Job failure time
+	// (Int) Job failure time
 	FailedAt pulumi.IntPtrInput `pulumi:"failedAt"`
-	// Failure Information Details
+	// (String) Failure Information Details
 	Message pulumi.StringPtrInput `pulumi:"message"`
-	// Failure Reason
+	// (String) Failure Reason
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
 }
 
@@ -3646,45 +4042,29 @@ func (i JobStatusFailureArgs) ToJobStatusFailureOutputWithContext(ctx context.Co
 	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailureOutput)
 }
 
-func (i JobStatusFailureArgs) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
-	return i.ToJobStatusFailurePtrOutputWithContext(context.Background())
-}
-
-func (i JobStatusFailureArgs) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailureOutput).ToJobStatusFailurePtrOutputWithContext(ctx)
-}
-
-// JobStatusFailurePtrInput is an input type that accepts JobStatusFailureArgs, JobStatusFailurePtr and JobStatusFailurePtrOutput values.
-// You can construct a concrete instance of `JobStatusFailurePtrInput` via:
+// JobStatusFailureArrayInput is an input type that accepts JobStatusFailureArray and JobStatusFailureArrayOutput values.
+// You can construct a concrete instance of `JobStatusFailureArrayInput` via:
 //
-//	        JobStatusFailureArgs{...}
-//
-//	or:
-//
-//	        nil
-type JobStatusFailurePtrInput interface {
+//	JobStatusFailureArray{ JobStatusFailureArgs{...} }
+type JobStatusFailureArrayInput interface {
 	pulumi.Input
 
-	ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput
-	ToJobStatusFailurePtrOutputWithContext(context.Context) JobStatusFailurePtrOutput
+	ToJobStatusFailureArrayOutput() JobStatusFailureArrayOutput
+	ToJobStatusFailureArrayOutputWithContext(context.Context) JobStatusFailureArrayOutput
 }
 
-type jobStatusFailurePtrType JobStatusFailureArgs
+type JobStatusFailureArray []JobStatusFailureInput
 
-func JobStatusFailurePtr(v *JobStatusFailureArgs) JobStatusFailurePtrInput {
-	return (*jobStatusFailurePtrType)(v)
+func (JobStatusFailureArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JobStatusFailure)(nil)).Elem()
 }
 
-func (*jobStatusFailurePtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**JobStatusFailure)(nil)).Elem()
+func (i JobStatusFailureArray) ToJobStatusFailureArrayOutput() JobStatusFailureArrayOutput {
+	return i.ToJobStatusFailureArrayOutputWithContext(context.Background())
 }
 
-func (i *jobStatusFailurePtrType) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
-	return i.ToJobStatusFailurePtrOutputWithContext(context.Background())
-}
-
-func (i *jobStatusFailurePtrType) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailurePtrOutput)
+func (i JobStatusFailureArray) ToJobStatusFailureArrayOutputWithContext(ctx context.Context) JobStatusFailureArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JobStatusFailureArrayOutput)
 }
 
 type JobStatusFailureOutput struct{ *pulumi.OutputState }
@@ -3701,89 +4081,45 @@ func (o JobStatusFailureOutput) ToJobStatusFailureOutputWithContext(ctx context.
 	return o
 }
 
-func (o JobStatusFailureOutput) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
-	return o.ToJobStatusFailurePtrOutputWithContext(context.Background())
-}
-
-func (o JobStatusFailureOutput) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v JobStatusFailure) *JobStatusFailure {
-		return &v
-	}).(JobStatusFailurePtrOutput)
-}
-
-// Job failure time
+// (Int) Job failure time
 func (o JobStatusFailureOutput) FailedAt() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobStatusFailure) *int { return v.FailedAt }).(pulumi.IntPtrOutput)
 }
 
-// Failure Information Details
+// (String) Failure Information Details
 func (o JobStatusFailureOutput) Message() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobStatusFailure) *string { return v.Message }).(pulumi.StringPtrOutput)
 }
 
-// Failure Reason
+// (String) Failure Reason
 func (o JobStatusFailureOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobStatusFailure) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-type JobStatusFailurePtrOutput struct{ *pulumi.OutputState }
+type JobStatusFailureArrayOutput struct{ *pulumi.OutputState }
 
-func (JobStatusFailurePtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**JobStatusFailure)(nil)).Elem()
+func (JobStatusFailureArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JobStatusFailure)(nil)).Elem()
 }
 
-func (o JobStatusFailurePtrOutput) ToJobStatusFailurePtrOutput() JobStatusFailurePtrOutput {
+func (o JobStatusFailureArrayOutput) ToJobStatusFailureArrayOutput() JobStatusFailureArrayOutput {
 	return o
 }
 
-func (o JobStatusFailurePtrOutput) ToJobStatusFailurePtrOutputWithContext(ctx context.Context) JobStatusFailurePtrOutput {
+func (o JobStatusFailureArrayOutput) ToJobStatusFailureArrayOutputWithContext(ctx context.Context) JobStatusFailureArrayOutput {
 	return o
 }
 
-func (o JobStatusFailurePtrOutput) Elem() JobStatusFailureOutput {
-	return o.ApplyT(func(v *JobStatusFailure) JobStatusFailure {
-		if v != nil {
-			return *v
-		}
-		var ret JobStatusFailure
-		return ret
+func (o JobStatusFailureArrayOutput) Index(i pulumi.IntInput) JobStatusFailureOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) JobStatusFailure {
+		return vs[0].([]JobStatusFailure)[vs[1].(int)]
 	}).(JobStatusFailureOutput)
 }
 
-// Job failure time
-func (o JobStatusFailurePtrOutput) FailedAt() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *JobStatusFailure) *int {
-		if v == nil {
-			return nil
-		}
-		return v.FailedAt
-	}).(pulumi.IntPtrOutput)
-}
-
-// Failure Information Details
-func (o JobStatusFailurePtrOutput) Message() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *JobStatusFailure) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Message
-	}).(pulumi.StringPtrOutput)
-}
-
-// Failure Reason
-func (o JobStatusFailurePtrOutput) Reason() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *JobStatusFailure) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Reason
-	}).(pulumi.StringPtrOutput)
-}
-
 type JobStatusRunning struct {
-	// Number of job restarts
+	// (Int) Number of job restarts
 	ObservedFlinkJobRestarts *int `pulumi:"observedFlinkJobRestarts"`
-	// Flink job status
+	// (String) Flink job status
 	ObservedFlinkJobStatus *string `pulumi:"observedFlinkJobStatus"`
 }
 
@@ -3799,9 +4135,9 @@ type JobStatusRunningInput interface {
 }
 
 type JobStatusRunningArgs struct {
-	// Number of job restarts
+	// (Int) Number of job restarts
 	ObservedFlinkJobRestarts pulumi.IntPtrInput `pulumi:"observedFlinkJobRestarts"`
-	// Flink job status
+	// (String) Flink job status
 	ObservedFlinkJobStatus pulumi.StringPtrInput `pulumi:"observedFlinkJobStatus"`
 }
 
@@ -3817,45 +4153,29 @@ func (i JobStatusRunningArgs) ToJobStatusRunningOutputWithContext(ctx context.Co
 	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningOutput)
 }
 
-func (i JobStatusRunningArgs) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
-	return i.ToJobStatusRunningPtrOutputWithContext(context.Background())
-}
-
-func (i JobStatusRunningArgs) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningOutput).ToJobStatusRunningPtrOutputWithContext(ctx)
-}
-
-// JobStatusRunningPtrInput is an input type that accepts JobStatusRunningArgs, JobStatusRunningPtr and JobStatusRunningPtrOutput values.
-// You can construct a concrete instance of `JobStatusRunningPtrInput` via:
+// JobStatusRunningArrayInput is an input type that accepts JobStatusRunningArray and JobStatusRunningArrayOutput values.
+// You can construct a concrete instance of `JobStatusRunningArrayInput` via:
 //
-//	        JobStatusRunningArgs{...}
-//
-//	or:
-//
-//	        nil
-type JobStatusRunningPtrInput interface {
+//	JobStatusRunningArray{ JobStatusRunningArgs{...} }
+type JobStatusRunningArrayInput interface {
 	pulumi.Input
 
-	ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput
-	ToJobStatusRunningPtrOutputWithContext(context.Context) JobStatusRunningPtrOutput
+	ToJobStatusRunningArrayOutput() JobStatusRunningArrayOutput
+	ToJobStatusRunningArrayOutputWithContext(context.Context) JobStatusRunningArrayOutput
 }
 
-type jobStatusRunningPtrType JobStatusRunningArgs
+type JobStatusRunningArray []JobStatusRunningInput
 
-func JobStatusRunningPtr(v *JobStatusRunningArgs) JobStatusRunningPtrInput {
-	return (*jobStatusRunningPtrType)(v)
+func (JobStatusRunningArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JobStatusRunning)(nil)).Elem()
 }
 
-func (*jobStatusRunningPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**JobStatusRunning)(nil)).Elem()
+func (i JobStatusRunningArray) ToJobStatusRunningArrayOutput() JobStatusRunningArrayOutput {
+	return i.ToJobStatusRunningArrayOutputWithContext(context.Background())
 }
 
-func (i *jobStatusRunningPtrType) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
-	return i.ToJobStatusRunningPtrOutputWithContext(context.Background())
-}
-
-func (i *jobStatusRunningPtrType) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningPtrOutput)
+func (i JobStatusRunningArray) ToJobStatusRunningArrayOutputWithContext(ctx context.Context) JobStatusRunningArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(JobStatusRunningArrayOutput)
 }
 
 type JobStatusRunningOutput struct{ *pulumi.OutputState }
@@ -3872,68 +4192,190 @@ func (o JobStatusRunningOutput) ToJobStatusRunningOutputWithContext(ctx context.
 	return o
 }
 
-func (o JobStatusRunningOutput) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
-	return o.ToJobStatusRunningPtrOutputWithContext(context.Background())
-}
-
-func (o JobStatusRunningOutput) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v JobStatusRunning) *JobStatusRunning {
-		return &v
-	}).(JobStatusRunningPtrOutput)
-}
-
-// Number of job restarts
+// (Int) Number of job restarts
 func (o JobStatusRunningOutput) ObservedFlinkJobRestarts() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v JobStatusRunning) *int { return v.ObservedFlinkJobRestarts }).(pulumi.IntPtrOutput)
 }
 
-// Flink job status
+// (String) Flink job status
 func (o JobStatusRunningOutput) ObservedFlinkJobStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v JobStatusRunning) *string { return v.ObservedFlinkJobStatus }).(pulumi.StringPtrOutput)
 }
 
-type JobStatusRunningPtrOutput struct{ *pulumi.OutputState }
+type JobStatusRunningArrayOutput struct{ *pulumi.OutputState }
 
-func (JobStatusRunningPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**JobStatusRunning)(nil)).Elem()
+func (JobStatusRunningArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]JobStatusRunning)(nil)).Elem()
 }
 
-func (o JobStatusRunningPtrOutput) ToJobStatusRunningPtrOutput() JobStatusRunningPtrOutput {
+func (o JobStatusRunningArrayOutput) ToJobStatusRunningArrayOutput() JobStatusRunningArrayOutput {
 	return o
 }
 
-func (o JobStatusRunningPtrOutput) ToJobStatusRunningPtrOutputWithContext(ctx context.Context) JobStatusRunningPtrOutput {
+func (o JobStatusRunningArrayOutput) ToJobStatusRunningArrayOutputWithContext(ctx context.Context) JobStatusRunningArrayOutput {
 	return o
 }
 
-func (o JobStatusRunningPtrOutput) Elem() JobStatusRunningOutput {
-	return o.ApplyT(func(v *JobStatusRunning) JobStatusRunning {
-		if v != nil {
-			return *v
-		}
-		var ret JobStatusRunning
-		return ret
+func (o JobStatusRunningArrayOutput) Index(i pulumi.IntInput) JobStatusRunningOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) JobStatusRunning {
+		return vs[0].([]JobStatusRunning)[vs[1].(int)]
 	}).(JobStatusRunningOutput)
 }
 
-// Number of job restarts
-func (o JobStatusRunningPtrOutput) ObservedFlinkJobRestarts() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *JobStatusRunning) *int {
+type VvpInstanceDefaultNamespaceResourceSpec struct {
+	// The number of CPUs.
+	Cpu *int `pulumi:"cpu"`
+	// The memory size.
+	MemoryGb *int `pulumi:"memoryGb"`
+}
+
+// VvpInstanceDefaultNamespaceResourceSpecInput is an input type that accepts VvpInstanceDefaultNamespaceResourceSpecArgs and VvpInstanceDefaultNamespaceResourceSpecOutput values.
+// You can construct a concrete instance of `VvpInstanceDefaultNamespaceResourceSpecInput` via:
+//
+//	VvpInstanceDefaultNamespaceResourceSpecArgs{...}
+type VvpInstanceDefaultNamespaceResourceSpecInput interface {
+	pulumi.Input
+
+	ToVvpInstanceDefaultNamespaceResourceSpecOutput() VvpInstanceDefaultNamespaceResourceSpecOutput
+	ToVvpInstanceDefaultNamespaceResourceSpecOutputWithContext(context.Context) VvpInstanceDefaultNamespaceResourceSpecOutput
+}
+
+type VvpInstanceDefaultNamespaceResourceSpecArgs struct {
+	// The number of CPUs.
+	Cpu pulumi.IntPtrInput `pulumi:"cpu"`
+	// The memory size.
+	MemoryGb pulumi.IntPtrInput `pulumi:"memoryGb"`
+}
+
+func (VvpInstanceDefaultNamespaceResourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpInstanceDefaultNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (i VvpInstanceDefaultNamespaceResourceSpecArgs) ToVvpInstanceDefaultNamespaceResourceSpecOutput() VvpInstanceDefaultNamespaceResourceSpecOutput {
+	return i.ToVvpInstanceDefaultNamespaceResourceSpecOutputWithContext(context.Background())
+}
+
+func (i VvpInstanceDefaultNamespaceResourceSpecArgs) ToVvpInstanceDefaultNamespaceResourceSpecOutputWithContext(ctx context.Context) VvpInstanceDefaultNamespaceResourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpInstanceDefaultNamespaceResourceSpecOutput)
+}
+
+func (i VvpInstanceDefaultNamespaceResourceSpecArgs) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutput() VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return i.ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(context.Background())
+}
+
+func (i VvpInstanceDefaultNamespaceResourceSpecArgs) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(ctx context.Context) VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpInstanceDefaultNamespaceResourceSpecOutput).ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(ctx)
+}
+
+// VvpInstanceDefaultNamespaceResourceSpecPtrInput is an input type that accepts VvpInstanceDefaultNamespaceResourceSpecArgs, VvpInstanceDefaultNamespaceResourceSpecPtr and VvpInstanceDefaultNamespaceResourceSpecPtrOutput values.
+// You can construct a concrete instance of `VvpInstanceDefaultNamespaceResourceSpecPtrInput` via:
+//
+//	        VvpInstanceDefaultNamespaceResourceSpecArgs{...}
+//
+//	or:
+//
+//	        nil
+type VvpInstanceDefaultNamespaceResourceSpecPtrInput interface {
+	pulumi.Input
+
+	ToVvpInstanceDefaultNamespaceResourceSpecPtrOutput() VvpInstanceDefaultNamespaceResourceSpecPtrOutput
+	ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(context.Context) VvpInstanceDefaultNamespaceResourceSpecPtrOutput
+}
+
+type vvpInstanceDefaultNamespaceResourceSpecPtrType VvpInstanceDefaultNamespaceResourceSpecArgs
+
+func VvpInstanceDefaultNamespaceResourceSpecPtr(v *VvpInstanceDefaultNamespaceResourceSpecArgs) VvpInstanceDefaultNamespaceResourceSpecPtrInput {
+	return (*vvpInstanceDefaultNamespaceResourceSpecPtrType)(v)
+}
+
+func (*vvpInstanceDefaultNamespaceResourceSpecPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VvpInstanceDefaultNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (i *vvpInstanceDefaultNamespaceResourceSpecPtrType) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutput() VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return i.ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(context.Background())
+}
+
+func (i *vvpInstanceDefaultNamespaceResourceSpecPtrType) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(ctx context.Context) VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpInstanceDefaultNamespaceResourceSpecPtrOutput)
+}
+
+type VvpInstanceDefaultNamespaceResourceSpecOutput struct{ *pulumi.OutputState }
+
+func (VvpInstanceDefaultNamespaceResourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpInstanceDefaultNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (o VvpInstanceDefaultNamespaceResourceSpecOutput) ToVvpInstanceDefaultNamespaceResourceSpecOutput() VvpInstanceDefaultNamespaceResourceSpecOutput {
+	return o
+}
+
+func (o VvpInstanceDefaultNamespaceResourceSpecOutput) ToVvpInstanceDefaultNamespaceResourceSpecOutputWithContext(ctx context.Context) VvpInstanceDefaultNamespaceResourceSpecOutput {
+	return o
+}
+
+func (o VvpInstanceDefaultNamespaceResourceSpecOutput) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutput() VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return o.ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(context.Background())
+}
+
+func (o VvpInstanceDefaultNamespaceResourceSpecOutput) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(ctx context.Context) VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VvpInstanceDefaultNamespaceResourceSpec) *VvpInstanceDefaultNamespaceResourceSpec {
+		return &v
+	}).(VvpInstanceDefaultNamespaceResourceSpecPtrOutput)
+}
+
+// The number of CPUs.
+func (o VvpInstanceDefaultNamespaceResourceSpecOutput) Cpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v VvpInstanceDefaultNamespaceResourceSpec) *int { return v.Cpu }).(pulumi.IntPtrOutput)
+}
+
+// The memory size.
+func (o VvpInstanceDefaultNamespaceResourceSpecOutput) MemoryGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v VvpInstanceDefaultNamespaceResourceSpec) *int { return v.MemoryGb }).(pulumi.IntPtrOutput)
+}
+
+type VvpInstanceDefaultNamespaceResourceSpecPtrOutput struct{ *pulumi.OutputState }
+
+func (VvpInstanceDefaultNamespaceResourceSpecPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VvpInstanceDefaultNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (o VvpInstanceDefaultNamespaceResourceSpecPtrOutput) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutput() VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return o
+}
+
+func (o VvpInstanceDefaultNamespaceResourceSpecPtrOutput) ToVvpInstanceDefaultNamespaceResourceSpecPtrOutputWithContext(ctx context.Context) VvpInstanceDefaultNamespaceResourceSpecPtrOutput {
+	return o
+}
+
+func (o VvpInstanceDefaultNamespaceResourceSpecPtrOutput) Elem() VvpInstanceDefaultNamespaceResourceSpecOutput {
+	return o.ApplyT(func(v *VvpInstanceDefaultNamespaceResourceSpec) VvpInstanceDefaultNamespaceResourceSpec {
+		if v != nil {
+			return *v
+		}
+		var ret VvpInstanceDefaultNamespaceResourceSpec
+		return ret
+	}).(VvpInstanceDefaultNamespaceResourceSpecOutput)
+}
+
+// The number of CPUs.
+func (o VvpInstanceDefaultNamespaceResourceSpecPtrOutput) Cpu() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *VvpInstanceDefaultNamespaceResourceSpec) *int {
 		if v == nil {
 			return nil
 		}
-		return v.ObservedFlinkJobRestarts
+		return v.Cpu
 	}).(pulumi.IntPtrOutput)
 }
 
-// Flink job status
-func (o JobStatusRunningPtrOutput) ObservedFlinkJobStatus() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *JobStatusRunning) *string {
+// The memory size.
+func (o VvpInstanceDefaultNamespaceResourceSpecPtrOutput) MemoryGb() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *VvpInstanceDefaultNamespaceResourceSpec) *int {
 		if v == nil {
 			return nil
 		}
-		return v.ObservedFlinkJobStatus
-	}).(pulumi.StringPtrOutput)
+		return v.MemoryGb
+	}).(pulumi.IntPtrOutput)
 }
 
 type VvpInstanceResourceSpec struct {
@@ -4366,16 +4808,766 @@ func (o VvpInstanceStorageOssPtrOutput) Bucket() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
+type VvpNamespaceElasticResourceSpec struct {
+	// (Computed, Float) The used CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// (Computed, Float) The used memory size in GB.
+	MemoryGb int `pulumi:"memoryGb"`
+}
+
+// VvpNamespaceElasticResourceSpecInput is an input type that accepts VvpNamespaceElasticResourceSpecArgs and VvpNamespaceElasticResourceSpecOutput values.
+// You can construct a concrete instance of `VvpNamespaceElasticResourceSpecInput` via:
+//
+//	VvpNamespaceElasticResourceSpecArgs{...}
+type VvpNamespaceElasticResourceSpecInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceElasticResourceSpecOutput() VvpNamespaceElasticResourceSpecOutput
+	ToVvpNamespaceElasticResourceSpecOutputWithContext(context.Context) VvpNamespaceElasticResourceSpecOutput
+}
+
+type VvpNamespaceElasticResourceSpecArgs struct {
+	// (Computed, Float) The used CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// (Computed, Float) The used memory size in GB.
+	MemoryGb pulumi.IntInput `pulumi:"memoryGb"`
+}
+
+func (VvpNamespaceElasticResourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (i VvpNamespaceElasticResourceSpecArgs) ToVvpNamespaceElasticResourceSpecOutput() VvpNamespaceElasticResourceSpecOutput {
+	return i.ToVvpNamespaceElasticResourceSpecOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceElasticResourceSpecArgs) ToVvpNamespaceElasticResourceSpecOutputWithContext(ctx context.Context) VvpNamespaceElasticResourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceElasticResourceSpecOutput)
+}
+
+// VvpNamespaceElasticResourceSpecArrayInput is an input type that accepts VvpNamespaceElasticResourceSpecArray and VvpNamespaceElasticResourceSpecArrayOutput values.
+// You can construct a concrete instance of `VvpNamespaceElasticResourceSpecArrayInput` via:
+//
+//	VvpNamespaceElasticResourceSpecArray{ VvpNamespaceElasticResourceSpecArgs{...} }
+type VvpNamespaceElasticResourceSpecArrayInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceElasticResourceSpecArrayOutput() VvpNamespaceElasticResourceSpecArrayOutput
+	ToVvpNamespaceElasticResourceSpecArrayOutputWithContext(context.Context) VvpNamespaceElasticResourceSpecArrayOutput
+}
+
+type VvpNamespaceElasticResourceSpecArray []VvpNamespaceElasticResourceSpecInput
+
+func (VvpNamespaceElasticResourceSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (i VvpNamespaceElasticResourceSpecArray) ToVvpNamespaceElasticResourceSpecArrayOutput() VvpNamespaceElasticResourceSpecArrayOutput {
+	return i.ToVvpNamespaceElasticResourceSpecArrayOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceElasticResourceSpecArray) ToVvpNamespaceElasticResourceSpecArrayOutputWithContext(ctx context.Context) VvpNamespaceElasticResourceSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceElasticResourceSpecArrayOutput)
+}
+
+type VvpNamespaceElasticResourceSpecOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceElasticResourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (o VvpNamespaceElasticResourceSpecOutput) ToVvpNamespaceElasticResourceSpecOutput() VvpNamespaceElasticResourceSpecOutput {
+	return o
+}
+
+func (o VvpNamespaceElasticResourceSpecOutput) ToVvpNamespaceElasticResourceSpecOutputWithContext(ctx context.Context) VvpNamespaceElasticResourceSpecOutput {
+	return o
+}
+
+// (Computed, Float) The used CPU cores.
+func (o VvpNamespaceElasticResourceSpecOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v VvpNamespaceElasticResourceSpec) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// (Computed, Float) The used memory size in GB.
+func (o VvpNamespaceElasticResourceSpecOutput) MemoryGb() pulumi.IntOutput {
+	return o.ApplyT(func(v VvpNamespaceElasticResourceSpec) int { return v.MemoryGb }).(pulumi.IntOutput)
+}
+
+type VvpNamespaceElasticResourceSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceElasticResourceSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (o VvpNamespaceElasticResourceSpecArrayOutput) ToVvpNamespaceElasticResourceSpecArrayOutput() VvpNamespaceElasticResourceSpecArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceElasticResourceSpecArrayOutput) ToVvpNamespaceElasticResourceSpecArrayOutputWithContext(ctx context.Context) VvpNamespaceElasticResourceSpecArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceElasticResourceSpecArrayOutput) Index(i pulumi.IntInput) VvpNamespaceElasticResourceSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VvpNamespaceElasticResourceSpec {
+		return vs[0].([]VvpNamespaceElasticResourceSpec)[vs[1].(int)]
+	}).(VvpNamespaceElasticResourceSpecOutput)
+}
+
+type VvpNamespaceGuaranteedResourceSpec struct {
+	// (Computed, Float) The used CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// (Computed, Float) The used memory size in GB.
+	MemoryGb int `pulumi:"memoryGb"`
+}
+
+// VvpNamespaceGuaranteedResourceSpecInput is an input type that accepts VvpNamespaceGuaranteedResourceSpecArgs and VvpNamespaceGuaranteedResourceSpecOutput values.
+// You can construct a concrete instance of `VvpNamespaceGuaranteedResourceSpecInput` via:
+//
+//	VvpNamespaceGuaranteedResourceSpecArgs{...}
+type VvpNamespaceGuaranteedResourceSpecInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceGuaranteedResourceSpecOutput() VvpNamespaceGuaranteedResourceSpecOutput
+	ToVvpNamespaceGuaranteedResourceSpecOutputWithContext(context.Context) VvpNamespaceGuaranteedResourceSpecOutput
+}
+
+type VvpNamespaceGuaranteedResourceSpecArgs struct {
+	// (Computed, Float) The used CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// (Computed, Float) The used memory size in GB.
+	MemoryGb pulumi.IntInput `pulumi:"memoryGb"`
+}
+
+func (VvpNamespaceGuaranteedResourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (i VvpNamespaceGuaranteedResourceSpecArgs) ToVvpNamespaceGuaranteedResourceSpecOutput() VvpNamespaceGuaranteedResourceSpecOutput {
+	return i.ToVvpNamespaceGuaranteedResourceSpecOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceGuaranteedResourceSpecArgs) ToVvpNamespaceGuaranteedResourceSpecOutputWithContext(ctx context.Context) VvpNamespaceGuaranteedResourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceGuaranteedResourceSpecOutput)
+}
+
+// VvpNamespaceGuaranteedResourceSpecArrayInput is an input type that accepts VvpNamespaceGuaranteedResourceSpecArray and VvpNamespaceGuaranteedResourceSpecArrayOutput values.
+// You can construct a concrete instance of `VvpNamespaceGuaranteedResourceSpecArrayInput` via:
+//
+//	VvpNamespaceGuaranteedResourceSpecArray{ VvpNamespaceGuaranteedResourceSpecArgs{...} }
+type VvpNamespaceGuaranteedResourceSpecArrayInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceGuaranteedResourceSpecArrayOutput() VvpNamespaceGuaranteedResourceSpecArrayOutput
+	ToVvpNamespaceGuaranteedResourceSpecArrayOutputWithContext(context.Context) VvpNamespaceGuaranteedResourceSpecArrayOutput
+}
+
+type VvpNamespaceGuaranteedResourceSpecArray []VvpNamespaceGuaranteedResourceSpecInput
+
+func (VvpNamespaceGuaranteedResourceSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (i VvpNamespaceGuaranteedResourceSpecArray) ToVvpNamespaceGuaranteedResourceSpecArrayOutput() VvpNamespaceGuaranteedResourceSpecArrayOutput {
+	return i.ToVvpNamespaceGuaranteedResourceSpecArrayOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceGuaranteedResourceSpecArray) ToVvpNamespaceGuaranteedResourceSpecArrayOutputWithContext(ctx context.Context) VvpNamespaceGuaranteedResourceSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceGuaranteedResourceSpecArrayOutput)
+}
+
+type VvpNamespaceGuaranteedResourceSpecOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceGuaranteedResourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (o VvpNamespaceGuaranteedResourceSpecOutput) ToVvpNamespaceGuaranteedResourceSpecOutput() VvpNamespaceGuaranteedResourceSpecOutput {
+	return o
+}
+
+func (o VvpNamespaceGuaranteedResourceSpecOutput) ToVvpNamespaceGuaranteedResourceSpecOutputWithContext(ctx context.Context) VvpNamespaceGuaranteedResourceSpecOutput {
+	return o
+}
+
+// (Computed, Float) The used CPU cores.
+func (o VvpNamespaceGuaranteedResourceSpecOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v VvpNamespaceGuaranteedResourceSpec) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// (Computed, Float) The used memory size in GB.
+func (o VvpNamespaceGuaranteedResourceSpecOutput) MemoryGb() pulumi.IntOutput {
+	return o.ApplyT(func(v VvpNamespaceGuaranteedResourceSpec) int { return v.MemoryGb }).(pulumi.IntOutput)
+}
+
+type VvpNamespaceGuaranteedResourceSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceGuaranteedResourceSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (o VvpNamespaceGuaranteedResourceSpecArrayOutput) ToVvpNamespaceGuaranteedResourceSpecArrayOutput() VvpNamespaceGuaranteedResourceSpecArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceGuaranteedResourceSpecArrayOutput) ToVvpNamespaceGuaranteedResourceSpecArrayOutputWithContext(ctx context.Context) VvpNamespaceGuaranteedResourceSpecArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceGuaranteedResourceSpecArrayOutput) Index(i pulumi.IntInput) VvpNamespaceGuaranteedResourceSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VvpNamespaceGuaranteedResourceSpec {
+		return vs[0].([]VvpNamespaceGuaranteedResourceSpec)[vs[1].(int)]
+	}).(VvpNamespaceGuaranteedResourceSpecOutput)
+}
+
+type VvpNamespaceResourceSpec struct {
+	// The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+	Cpu int `pulumi:"cpu"`
+	// The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+	MemoryGb int `pulumi:"memoryGb"`
+}
+
+// VvpNamespaceResourceSpecInput is an input type that accepts VvpNamespaceResourceSpecArgs and VvpNamespaceResourceSpecOutput values.
+// You can construct a concrete instance of `VvpNamespaceResourceSpecInput` via:
+//
+//	VvpNamespaceResourceSpecArgs{...}
+type VvpNamespaceResourceSpecInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceResourceSpecOutput() VvpNamespaceResourceSpecOutput
+	ToVvpNamespaceResourceSpecOutputWithContext(context.Context) VvpNamespaceResourceSpecOutput
+}
+
+type VvpNamespaceResourceSpecArgs struct {
+	// The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+	MemoryGb pulumi.IntInput `pulumi:"memoryGb"`
+}
+
+func (VvpNamespaceResourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (i VvpNamespaceResourceSpecArgs) ToVvpNamespaceResourceSpecOutput() VvpNamespaceResourceSpecOutput {
+	return i.ToVvpNamespaceResourceSpecOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceResourceSpecArgs) ToVvpNamespaceResourceSpecOutputWithContext(ctx context.Context) VvpNamespaceResourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceResourceSpecOutput)
+}
+
+// VvpNamespaceResourceSpecArrayInput is an input type that accepts VvpNamespaceResourceSpecArray and VvpNamespaceResourceSpecArrayOutput values.
+// You can construct a concrete instance of `VvpNamespaceResourceSpecArrayInput` via:
+//
+//	VvpNamespaceResourceSpecArray{ VvpNamespaceResourceSpecArgs{...} }
+type VvpNamespaceResourceSpecArrayInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceResourceSpecArrayOutput() VvpNamespaceResourceSpecArrayOutput
+	ToVvpNamespaceResourceSpecArrayOutputWithContext(context.Context) VvpNamespaceResourceSpecArrayOutput
+}
+
+type VvpNamespaceResourceSpecArray []VvpNamespaceResourceSpecInput
+
+func (VvpNamespaceResourceSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (i VvpNamespaceResourceSpecArray) ToVvpNamespaceResourceSpecArrayOutput() VvpNamespaceResourceSpecArrayOutput {
+	return i.ToVvpNamespaceResourceSpecArrayOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceResourceSpecArray) ToVvpNamespaceResourceSpecArrayOutputWithContext(ctx context.Context) VvpNamespaceResourceSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceResourceSpecArrayOutput)
+}
+
+type VvpNamespaceResourceSpecOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceResourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (o VvpNamespaceResourceSpecOutput) ToVvpNamespaceResourceSpecOutput() VvpNamespaceResourceSpecOutput {
+	return o
+}
+
+func (o VvpNamespaceResourceSpecOutput) ToVvpNamespaceResourceSpecOutputWithContext(ctx context.Context) VvpNamespaceResourceSpecOutput {
+	return o
+}
+
+// The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+func (o VvpNamespaceResourceSpecOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v VvpNamespaceResourceSpec) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+func (o VvpNamespaceResourceSpecOutput) MemoryGb() pulumi.IntOutput {
+	return o.ApplyT(func(v VvpNamespaceResourceSpec) int { return v.MemoryGb }).(pulumi.IntOutput)
+}
+
+type VvpNamespaceResourceSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceResourceSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (o VvpNamespaceResourceSpecArrayOutput) ToVvpNamespaceResourceSpecArrayOutput() VvpNamespaceResourceSpecArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceResourceSpecArrayOutput) ToVvpNamespaceResourceSpecArrayOutputWithContext(ctx context.Context) VvpNamespaceResourceSpecArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceResourceSpecArrayOutput) Index(i pulumi.IntInput) VvpNamespaceResourceSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VvpNamespaceResourceSpec {
+		return vs[0].([]VvpNamespaceResourceSpec)[vs[1].(int)]
+	}).(VvpNamespaceResourceSpecOutput)
+}
+
+type VvpNamespaceResourceUsed struct {
+	// (Computed, Float) The used CPU cores.
+	Cpu float64 `pulumi:"cpu"`
+	// (Computed, Float) The used compute units.
+	Cu float64 `pulumi:"cu"`
+	// (Computed, Float) The used memory size in GB.
+	MemoryGb float64 `pulumi:"memoryGb"`
+}
+
+// VvpNamespaceResourceUsedInput is an input type that accepts VvpNamespaceResourceUsedArgs and VvpNamespaceResourceUsedOutput values.
+// You can construct a concrete instance of `VvpNamespaceResourceUsedInput` via:
+//
+//	VvpNamespaceResourceUsedArgs{...}
+type VvpNamespaceResourceUsedInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceResourceUsedOutput() VvpNamespaceResourceUsedOutput
+	ToVvpNamespaceResourceUsedOutputWithContext(context.Context) VvpNamespaceResourceUsedOutput
+}
+
+type VvpNamespaceResourceUsedArgs struct {
+	// (Computed, Float) The used CPU cores.
+	Cpu pulumi.Float64Input `pulumi:"cpu"`
+	// (Computed, Float) The used compute units.
+	Cu pulumi.Float64Input `pulumi:"cu"`
+	// (Computed, Float) The used memory size in GB.
+	MemoryGb pulumi.Float64Input `pulumi:"memoryGb"`
+}
+
+func (VvpNamespaceResourceUsedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (i VvpNamespaceResourceUsedArgs) ToVvpNamespaceResourceUsedOutput() VvpNamespaceResourceUsedOutput {
+	return i.ToVvpNamespaceResourceUsedOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceResourceUsedArgs) ToVvpNamespaceResourceUsedOutputWithContext(ctx context.Context) VvpNamespaceResourceUsedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceResourceUsedOutput)
+}
+
+// VvpNamespaceResourceUsedArrayInput is an input type that accepts VvpNamespaceResourceUsedArray and VvpNamespaceResourceUsedArrayOutput values.
+// You can construct a concrete instance of `VvpNamespaceResourceUsedArrayInput` via:
+//
+//	VvpNamespaceResourceUsedArray{ VvpNamespaceResourceUsedArgs{...} }
+type VvpNamespaceResourceUsedArrayInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceResourceUsedArrayOutput() VvpNamespaceResourceUsedArrayOutput
+	ToVvpNamespaceResourceUsedArrayOutputWithContext(context.Context) VvpNamespaceResourceUsedArrayOutput
+}
+
+type VvpNamespaceResourceUsedArray []VvpNamespaceResourceUsedInput
+
+func (VvpNamespaceResourceUsedArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (i VvpNamespaceResourceUsedArray) ToVvpNamespaceResourceUsedArrayOutput() VvpNamespaceResourceUsedArrayOutput {
+	return i.ToVvpNamespaceResourceUsedArrayOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceResourceUsedArray) ToVvpNamespaceResourceUsedArrayOutputWithContext(ctx context.Context) VvpNamespaceResourceUsedArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceResourceUsedArrayOutput)
+}
+
+type VvpNamespaceResourceUsedOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceResourceUsedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (o VvpNamespaceResourceUsedOutput) ToVvpNamespaceResourceUsedOutput() VvpNamespaceResourceUsedOutput {
+	return o
+}
+
+func (o VvpNamespaceResourceUsedOutput) ToVvpNamespaceResourceUsedOutputWithContext(ctx context.Context) VvpNamespaceResourceUsedOutput {
+	return o
+}
+
+// (Computed, Float) The used CPU cores.
+func (o VvpNamespaceResourceUsedOutput) Cpu() pulumi.Float64Output {
+	return o.ApplyT(func(v VvpNamespaceResourceUsed) float64 { return v.Cpu }).(pulumi.Float64Output)
+}
+
+// (Computed, Float) The used compute units.
+func (o VvpNamespaceResourceUsedOutput) Cu() pulumi.Float64Output {
+	return o.ApplyT(func(v VvpNamespaceResourceUsed) float64 { return v.Cu }).(pulumi.Float64Output)
+}
+
+// (Computed, Float) The used memory size in GB.
+func (o VvpNamespaceResourceUsedOutput) MemoryGb() pulumi.Float64Output {
+	return o.ApplyT(func(v VvpNamespaceResourceUsed) float64 { return v.MemoryGb }).(pulumi.Float64Output)
+}
+
+type VvpNamespaceResourceUsedArrayOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceResourceUsedArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VvpNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (o VvpNamespaceResourceUsedArrayOutput) ToVvpNamespaceResourceUsedArrayOutput() VvpNamespaceResourceUsedArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceResourceUsedArrayOutput) ToVvpNamespaceResourceUsedArrayOutputWithContext(ctx context.Context) VvpNamespaceResourceUsedArrayOutput {
+	return o
+}
+
+func (o VvpNamespaceResourceUsedArrayOutput) Index(i pulumi.IntInput) VvpNamespaceResourceUsedOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VvpNamespaceResourceUsed {
+		return vs[0].([]VvpNamespaceResourceUsed)[vs[1].(int)]
+	}).(VvpNamespaceResourceUsedOutput)
+}
+
+type VvpNamespaceTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// VvpNamespaceTimeoutsInput is an input type that accepts VvpNamespaceTimeoutsArgs and VvpNamespaceTimeoutsOutput values.
+// You can construct a concrete instance of `VvpNamespaceTimeoutsInput` via:
+//
+//	VvpNamespaceTimeoutsArgs{...}
+type VvpNamespaceTimeoutsInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceTimeoutsOutput() VvpNamespaceTimeoutsOutput
+	ToVvpNamespaceTimeoutsOutputWithContext(context.Context) VvpNamespaceTimeoutsOutput
+}
+
+type VvpNamespaceTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (VvpNamespaceTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceTimeouts)(nil)).Elem()
+}
+
+func (i VvpNamespaceTimeoutsArgs) ToVvpNamespaceTimeoutsOutput() VvpNamespaceTimeoutsOutput {
+	return i.ToVvpNamespaceTimeoutsOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceTimeoutsArgs) ToVvpNamespaceTimeoutsOutputWithContext(ctx context.Context) VvpNamespaceTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceTimeoutsOutput)
+}
+
+func (i VvpNamespaceTimeoutsArgs) ToVvpNamespaceTimeoutsPtrOutput() VvpNamespaceTimeoutsPtrOutput {
+	return i.ToVvpNamespaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i VvpNamespaceTimeoutsArgs) ToVvpNamespaceTimeoutsPtrOutputWithContext(ctx context.Context) VvpNamespaceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceTimeoutsOutput).ToVvpNamespaceTimeoutsPtrOutputWithContext(ctx)
+}
+
+// VvpNamespaceTimeoutsPtrInput is an input type that accepts VvpNamespaceTimeoutsArgs, VvpNamespaceTimeoutsPtr and VvpNamespaceTimeoutsPtrOutput values.
+// You can construct a concrete instance of `VvpNamespaceTimeoutsPtrInput` via:
+//
+//	        VvpNamespaceTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type VvpNamespaceTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToVvpNamespaceTimeoutsPtrOutput() VvpNamespaceTimeoutsPtrOutput
+	ToVvpNamespaceTimeoutsPtrOutputWithContext(context.Context) VvpNamespaceTimeoutsPtrOutput
+}
+
+type vvpNamespaceTimeoutsPtrType VvpNamespaceTimeoutsArgs
+
+func VvpNamespaceTimeoutsPtr(v *VvpNamespaceTimeoutsArgs) VvpNamespaceTimeoutsPtrInput {
+	return (*vvpNamespaceTimeoutsPtrType)(v)
+}
+
+func (*vvpNamespaceTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**VvpNamespaceTimeouts)(nil)).Elem()
+}
+
+func (i *vvpNamespaceTimeoutsPtrType) ToVvpNamespaceTimeoutsPtrOutput() VvpNamespaceTimeoutsPtrOutput {
+	return i.ToVvpNamespaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *vvpNamespaceTimeoutsPtrType) ToVvpNamespaceTimeoutsPtrOutputWithContext(ctx context.Context) VvpNamespaceTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VvpNamespaceTimeoutsPtrOutput)
+}
+
+type VvpNamespaceTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*VvpNamespaceTimeouts)(nil)).Elem()
+}
+
+func (o VvpNamespaceTimeoutsOutput) ToVvpNamespaceTimeoutsOutput() VvpNamespaceTimeoutsOutput {
+	return o
+}
+
+func (o VvpNamespaceTimeoutsOutput) ToVvpNamespaceTimeoutsOutputWithContext(ctx context.Context) VvpNamespaceTimeoutsOutput {
+	return o
+}
+
+func (o VvpNamespaceTimeoutsOutput) ToVvpNamespaceTimeoutsPtrOutput() VvpNamespaceTimeoutsPtrOutput {
+	return o.ToVvpNamespaceTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o VvpNamespaceTimeoutsOutput) ToVvpNamespaceTimeoutsPtrOutputWithContext(ctx context.Context) VvpNamespaceTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v VvpNamespaceTimeouts) *VvpNamespaceTimeouts {
+		return &v
+	}).(VvpNamespaceTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o VvpNamespaceTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VvpNamespaceTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o VvpNamespaceTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VvpNamespaceTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o VvpNamespaceTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v VvpNamespaceTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type VvpNamespaceTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (VvpNamespaceTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**VvpNamespaceTimeouts)(nil)).Elem()
+}
+
+func (o VvpNamespaceTimeoutsPtrOutput) ToVvpNamespaceTimeoutsPtrOutput() VvpNamespaceTimeoutsPtrOutput {
+	return o
+}
+
+func (o VvpNamespaceTimeoutsPtrOutput) ToVvpNamespaceTimeoutsPtrOutputWithContext(ctx context.Context) VvpNamespaceTimeoutsPtrOutput {
+	return o
+}
+
+func (o VvpNamespaceTimeoutsPtrOutput) Elem() VvpNamespaceTimeoutsOutput {
+	return o.ApplyT(func(v *VvpNamespaceTimeouts) VvpNamespaceTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret VvpNamespaceTimeouts
+		return ret
+	}).(VvpNamespaceTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o VvpNamespaceTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VvpNamespaceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o VvpNamespaceTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VvpNamespaceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o VvpNamespaceTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *VvpNamespaceTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type GetCustomRolesRole struct {
+	// (Int) The creation time of the custom role, as a Unix timestamp in seconds.
+	CreatedAt int `pulumi:"createdAt"`
+	// (String) The description of the custom role. It is the empty string when the role has no description.
+	Description string `pulumi:"description"`
+	// (Int) The last modification time of the custom role, as a Unix timestamp in seconds.
+	ModifiedAt int `pulumi:"modifiedAt"`
+	// (Bool) Whether the role is predefined by Realtime Compute.
+	PreDefined bool `pulumi:"preDefined"`
+	// (String) The ID of the custom role.
+	RoleId string `pulumi:"roleId"`
+	// (String) The name of the custom role.
+	RoleName string `pulumi:"roleName"`
+}
+
+// GetCustomRolesRoleInput is an input type that accepts GetCustomRolesRoleArgs and GetCustomRolesRoleOutput values.
+// You can construct a concrete instance of `GetCustomRolesRoleInput` via:
+//
+//	GetCustomRolesRoleArgs{...}
+type GetCustomRolesRoleInput interface {
+	pulumi.Input
+
+	ToGetCustomRolesRoleOutput() GetCustomRolesRoleOutput
+	ToGetCustomRolesRoleOutputWithContext(context.Context) GetCustomRolesRoleOutput
+}
+
+type GetCustomRolesRoleArgs struct {
+	// (Int) The creation time of the custom role, as a Unix timestamp in seconds.
+	CreatedAt pulumi.IntInput `pulumi:"createdAt"`
+	// (String) The description of the custom role. It is the empty string when the role has no description.
+	Description pulumi.StringInput `pulumi:"description"`
+	// (Int) The last modification time of the custom role, as a Unix timestamp in seconds.
+	ModifiedAt pulumi.IntInput `pulumi:"modifiedAt"`
+	// (Bool) Whether the role is predefined by Realtime Compute.
+	PreDefined pulumi.BoolInput `pulumi:"preDefined"`
+	// (String) The ID of the custom role.
+	RoleId pulumi.StringInput `pulumi:"roleId"`
+	// (String) The name of the custom role.
+	RoleName pulumi.StringInput `pulumi:"roleName"`
+}
+
+func (GetCustomRolesRoleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRolesRole)(nil)).Elem()
+}
+
+func (i GetCustomRolesRoleArgs) ToGetCustomRolesRoleOutput() GetCustomRolesRoleOutput {
+	return i.ToGetCustomRolesRoleOutputWithContext(context.Background())
+}
+
+func (i GetCustomRolesRoleArgs) ToGetCustomRolesRoleOutputWithContext(ctx context.Context) GetCustomRolesRoleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRolesRoleOutput)
+}
+
+// GetCustomRolesRoleArrayInput is an input type that accepts GetCustomRolesRoleArray and GetCustomRolesRoleArrayOutput values.
+// You can construct a concrete instance of `GetCustomRolesRoleArrayInput` via:
+//
+//	GetCustomRolesRoleArray{ GetCustomRolesRoleArgs{...} }
+type GetCustomRolesRoleArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomRolesRoleArrayOutput() GetCustomRolesRoleArrayOutput
+	ToGetCustomRolesRoleArrayOutputWithContext(context.Context) GetCustomRolesRoleArrayOutput
+}
+
+type GetCustomRolesRoleArray []GetCustomRolesRoleInput
+
+func (GetCustomRolesRoleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRolesRole)(nil)).Elem()
+}
+
+func (i GetCustomRolesRoleArray) ToGetCustomRolesRoleArrayOutput() GetCustomRolesRoleArrayOutput {
+	return i.ToGetCustomRolesRoleArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomRolesRoleArray) ToGetCustomRolesRoleArrayOutputWithContext(ctx context.Context) GetCustomRolesRoleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomRolesRoleArrayOutput)
+}
+
+type GetCustomRolesRoleOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRolesRoleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomRolesRole)(nil)).Elem()
+}
+
+func (o GetCustomRolesRoleOutput) ToGetCustomRolesRoleOutput() GetCustomRolesRoleOutput {
+	return o
+}
+
+func (o GetCustomRolesRoleOutput) ToGetCustomRolesRoleOutputWithContext(ctx context.Context) GetCustomRolesRoleOutput {
+	return o
+}
+
+// (Int) The creation time of the custom role, as a Unix timestamp in seconds.
+func (o GetCustomRolesRoleOutput) CreatedAt() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomRolesRole) int { return v.CreatedAt }).(pulumi.IntOutput)
+}
+
+// (String) The description of the custom role. It is the empty string when the role has no description.
+func (o GetCustomRolesRoleOutput) Description() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRolesRole) string { return v.Description }).(pulumi.StringOutput)
+}
+
+// (Int) The last modification time of the custom role, as a Unix timestamp in seconds.
+func (o GetCustomRolesRoleOutput) ModifiedAt() pulumi.IntOutput {
+	return o.ApplyT(func(v GetCustomRolesRole) int { return v.ModifiedAt }).(pulumi.IntOutput)
+}
+
+// (Bool) Whether the role is predefined by Realtime Compute.
+func (o GetCustomRolesRoleOutput) PreDefined() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetCustomRolesRole) bool { return v.PreDefined }).(pulumi.BoolOutput)
+}
+
+// (String) The ID of the custom role.
+func (o GetCustomRolesRoleOutput) RoleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRolesRole) string { return v.RoleId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the custom role.
+func (o GetCustomRolesRoleOutput) RoleName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomRolesRole) string { return v.RoleName }).(pulumi.StringOutput)
+}
+
+type GetCustomRolesRoleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomRolesRoleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomRolesRole)(nil)).Elem()
+}
+
+func (o GetCustomRolesRoleArrayOutput) ToGetCustomRolesRoleArrayOutput() GetCustomRolesRoleArrayOutput {
+	return o
+}
+
+func (o GetCustomRolesRoleArrayOutput) ToGetCustomRolesRoleArrayOutputWithContext(ctx context.Context) GetCustomRolesRoleArrayOutput {
+	return o
+}
+
+func (o GetCustomRolesRoleArrayOutput) Index(i pulumi.IntInput) GetCustomRolesRoleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomRolesRole {
+		return vs[0].([]GetCustomRolesRole)[vs[1].(int)]
+	}).(GetCustomRolesRoleOutput)
+}
+
 type GetMembersMember struct {
-	// The ID of the Member.
+	// (String) The ID of the Member.
 	Id string `pulumi:"id"`
-	// The member UID.
+	// (String) The member UID.
 	Member string `pulumi:"member"`
 	// The name of the namespace.
 	Namespace string `pulumi:"namespace"`
 	// The workspace ID.
 	ResourceId string `pulumi:"resourceId"`
-	// The member role.
+	// (String) The member role.
 	Role string `pulumi:"role"`
 }
 
@@ -4391,15 +5583,15 @@ type GetMembersMemberInput interface {
 }
 
 type GetMembersMemberArgs struct {
-	// The ID of the Member.
+	// (String) The ID of the Member.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The member UID.
+	// (String) The member UID.
 	Member pulumi.StringInput `pulumi:"member"`
 	// The name of the namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
 	// The workspace ID.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The member role.
+	// (String) The member role.
 	Role pulumi.StringInput `pulumi:"role"`
 }
 
@@ -4454,12 +5646,12 @@ func (o GetMembersMemberOutput) ToGetMembersMemberOutputWithContext(ctx context.
 	return o
 }
 
-// The ID of the Member.
+// (String) The ID of the Member.
 func (o GetMembersMemberOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMembersMember) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The member UID.
+// (String) The member UID.
 func (o GetMembersMemberOutput) Member() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMembersMember) string { return v.Member }).(pulumi.StringOutput)
 }
@@ -4474,7 +5666,7 @@ func (o GetMembersMemberOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMembersMember) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The member role.
+// (String) The member role.
 func (o GetMembersMemberOutput) Role() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMembersMember) string { return v.Role }).(pulumi.StringOutput)
 }
@@ -4499,24 +5691,166 @@ func (o GetMembersMemberArrayOutput) Index(i pulumi.IntInput) GetMembersMemberOu
 	}).(GetMembersMemberOutput)
 }
 
-type GetSqlFilesFile struct {
-	// Whether the SQL query script runs in batch mode.
-	BatchMode string `pulumi:"batchMode"`
-	// The description of the SQL file.
-	Description string `pulumi:"description"`
-	// The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
+type GetPoliciesPolicy struct {
+	// (String) The ID of the Policy.
 	Id string `pulumi:"id"`
-	// The name of the SQL file.
+	// (String) The ID of the Policy.
+	PolicyId string `pulumi:"policyId"`
+	// (String) The name of the Policy.
+	PolicyName string `pulumi:"policyName"`
+	// The status of the Policy. Valid values: `ENABLE`, `DISABLE`.
+	Status string `pulumi:"status"`
+	// (List) The list of sub-policy names contained in this Policy.
+	SubPolicies []string `pulumi:"subPolicies"`
+	// The ID of the workspace.
+	Workspace string `pulumi:"workspace"`
+}
+
+// GetPoliciesPolicyInput is an input type that accepts GetPoliciesPolicyArgs and GetPoliciesPolicyOutput values.
+// You can construct a concrete instance of `GetPoliciesPolicyInput` via:
+//
+//	GetPoliciesPolicyArgs{...}
+type GetPoliciesPolicyInput interface {
+	pulumi.Input
+
+	ToGetPoliciesPolicyOutput() GetPoliciesPolicyOutput
+	ToGetPoliciesPolicyOutputWithContext(context.Context) GetPoliciesPolicyOutput
+}
+
+type GetPoliciesPolicyArgs struct {
+	// (String) The ID of the Policy.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the Policy.
+	PolicyId pulumi.StringInput `pulumi:"policyId"`
+	// (String) The name of the Policy.
+	PolicyName pulumi.StringInput `pulumi:"policyName"`
+	// The status of the Policy. Valid values: `ENABLE`, `DISABLE`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (List) The list of sub-policy names contained in this Policy.
+	SubPolicies pulumi.StringArrayInput `pulumi:"subPolicies"`
+	// The ID of the workspace.
+	Workspace pulumi.StringInput `pulumi:"workspace"`
+}
+
+func (GetPoliciesPolicyArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPoliciesPolicy)(nil)).Elem()
+}
+
+func (i GetPoliciesPolicyArgs) ToGetPoliciesPolicyOutput() GetPoliciesPolicyOutput {
+	return i.ToGetPoliciesPolicyOutputWithContext(context.Background())
+}
+
+func (i GetPoliciesPolicyArgs) ToGetPoliciesPolicyOutputWithContext(ctx context.Context) GetPoliciesPolicyOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPoliciesPolicyOutput)
+}
+
+// GetPoliciesPolicyArrayInput is an input type that accepts GetPoliciesPolicyArray and GetPoliciesPolicyArrayOutput values.
+// You can construct a concrete instance of `GetPoliciesPolicyArrayInput` via:
+//
+//	GetPoliciesPolicyArray{ GetPoliciesPolicyArgs{...} }
+type GetPoliciesPolicyArrayInput interface {
+	pulumi.Input
+
+	ToGetPoliciesPolicyArrayOutput() GetPoliciesPolicyArrayOutput
+	ToGetPoliciesPolicyArrayOutputWithContext(context.Context) GetPoliciesPolicyArrayOutput
+}
+
+type GetPoliciesPolicyArray []GetPoliciesPolicyInput
+
+func (GetPoliciesPolicyArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPoliciesPolicy)(nil)).Elem()
+}
+
+func (i GetPoliciesPolicyArray) ToGetPoliciesPolicyArrayOutput() GetPoliciesPolicyArrayOutput {
+	return i.ToGetPoliciesPolicyArrayOutputWithContext(context.Background())
+}
+
+func (i GetPoliciesPolicyArray) ToGetPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetPoliciesPolicyArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPoliciesPolicyArrayOutput)
+}
+
+type GetPoliciesPolicyOutput struct{ *pulumi.OutputState }
+
+func (GetPoliciesPolicyOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPoliciesPolicy)(nil)).Elem()
+}
+
+func (o GetPoliciesPolicyOutput) ToGetPoliciesPolicyOutput() GetPoliciesPolicyOutput {
+	return o
+}
+
+func (o GetPoliciesPolicyOutput) ToGetPoliciesPolicyOutputWithContext(ctx context.Context) GetPoliciesPolicyOutput {
+	return o
+}
+
+// (String) The ID of the Policy.
+func (o GetPoliciesPolicyOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the Policy.
+func (o GetPoliciesPolicyOutput) PolicyId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the Policy.
+func (o GetPoliciesPolicyOutput) PolicyName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.PolicyName }).(pulumi.StringOutput)
+}
+
+// The status of the Policy. Valid values: `ENABLE`, `DISABLE`.
+func (o GetPoliciesPolicyOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (List) The list of sub-policy names contained in this Policy.
+func (o GetPoliciesPolicyOutput) SubPolicies() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v GetPoliciesPolicy) []string { return v.SubPolicies }).(pulumi.StringArrayOutput)
+}
+
+// The ID of the workspace.
+func (o GetPoliciesPolicyOutput) Workspace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPoliciesPolicy) string { return v.Workspace }).(pulumi.StringOutput)
+}
+
+type GetPoliciesPolicyArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPoliciesPolicyArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPoliciesPolicy)(nil)).Elem()
+}
+
+func (o GetPoliciesPolicyArrayOutput) ToGetPoliciesPolicyArrayOutput() GetPoliciesPolicyArrayOutput {
+	return o
+}
+
+func (o GetPoliciesPolicyArrayOutput) ToGetPoliciesPolicyArrayOutputWithContext(ctx context.Context) GetPoliciesPolicyArrayOutput {
+	return o
+}
+
+func (o GetPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetPoliciesPolicyOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPoliciesPolicy {
+		return vs[0].([]GetPoliciesPolicy)[vs[1].(int)]
+	}).(GetPoliciesPolicyOutput)
+}
+
+type GetSqlFilesFile struct {
+	// (String) Whether the SQL query script runs in batch mode.
+	BatchMode string `pulumi:"batchMode"`
+	// (String) The description of the SQL file.
+	Description string `pulumi:"description"`
+	// (String) The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
+	Id string `pulumi:"id"`
+	// (String) The name of the SQL file.
 	Name string `pulumi:"name"`
 	// The name of the namespace.
 	Namespace string `pulumi:"namespace"`
-	// The ID of the parent folder of the SQL file.
+	// (String) The ID of the parent folder of the SQL file.
 	ParentId string `pulumi:"parentId"`
-	// The name of the session cluster that runs the SQL query script.
+	// (String) The name of the session cluster that runs the SQL query script.
 	SessionClusterName string `pulumi:"sessionClusterName"`
-	// The ID of the SQL file.
+	// (String) The ID of the SQL file.
 	SqlFileId string `pulumi:"sqlFileId"`
-	// The SQL script content.
+	// (String) The SQL script content.
 	SqlScript string `pulumi:"sqlScript"`
 	// The ID of the workspace.
 	Workspace string `pulumi:"workspace"`
@@ -4534,23 +5868,23 @@ type GetSqlFilesFileInput interface {
 }
 
 type GetSqlFilesFileArgs struct {
-	// Whether the SQL query script runs in batch mode.
+	// (String) Whether the SQL query script runs in batch mode.
 	BatchMode pulumi.StringInput `pulumi:"batchMode"`
-	// The description of the SQL file.
+	// (String) The description of the SQL file.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
+	// (String) The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the SQL file.
+	// (String) The name of the SQL file.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The name of the namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The ID of the parent folder of the SQL file.
+	// (String) The ID of the parent folder of the SQL file.
 	ParentId pulumi.StringInput `pulumi:"parentId"`
-	// The name of the session cluster that runs the SQL query script.
+	// (String) The name of the session cluster that runs the SQL query script.
 	SessionClusterName pulumi.StringInput `pulumi:"sessionClusterName"`
-	// The ID of the SQL file.
+	// (String) The ID of the SQL file.
 	SqlFileId pulumi.StringInput `pulumi:"sqlFileId"`
-	// The SQL script content.
+	// (String) The SQL script content.
 	SqlScript pulumi.StringInput `pulumi:"sqlScript"`
 	// The ID of the workspace.
 	Workspace pulumi.StringInput `pulumi:"workspace"`
@@ -4607,22 +5941,22 @@ func (o GetSqlFilesFileOutput) ToGetSqlFilesFileOutputWithContext(ctx context.Co
 	return o
 }
 
-// Whether the SQL query script runs in batch mode.
+// (String) Whether the SQL query script runs in batch mode.
 func (o GetSqlFilesFileOutput) BatchMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.BatchMode }).(pulumi.StringOutput)
 }
 
-// The description of the SQL file.
+// (String) The description of the SQL file.
 func (o GetSqlFilesFileOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
+// (String) The ID of the SQL file. The value is formulated as `<workspace>:<namespace>:<sql_file_id>`.
 func (o GetSqlFilesFileOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the SQL file.
+// (String) The name of the SQL file.
 func (o GetSqlFilesFileOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -4632,22 +5966,22 @@ func (o GetSqlFilesFileOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The ID of the parent folder of the SQL file.
+// (String) The ID of the parent folder of the SQL file.
 func (o GetSqlFilesFileOutput) ParentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.ParentId }).(pulumi.StringOutput)
 }
 
-// The name of the session cluster that runs the SQL query script.
+// (String) The name of the session cluster that runs the SQL query script.
 func (o GetSqlFilesFileOutput) SessionClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.SessionClusterName }).(pulumi.StringOutput)
 }
 
-// The ID of the SQL file.
+// (String) The ID of the SQL file.
 func (o GetSqlFilesFileOutput) SqlFileId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.SqlFileId }).(pulumi.StringOutput)
 }
 
-// The SQL script content.
+// (String) The SQL script content.
 func (o GetSqlFilesFileOutput) SqlScript() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlFilesFile) string { return v.SqlScript }).(pulumi.StringOutput)
 }
@@ -4678,17 +6012,17 @@ func (o GetSqlFilesFileArrayOutput) Index(i pulumi.IntInput) GetSqlFilesFileOutp
 }
 
 type GetVariablesVariable struct {
-	// The description of the variable.
+	// (String) The description of the variable.
 	Description string `pulumi:"description"`
-	// The ID of the Variable.
+	// (String) The ID of the Variable.
 	Id string `pulumi:"id"`
-	// The kind of the variable, currently supports Plain.
+	// (String) The kind of the variable, currently supports Plain.
 	Kind string `pulumi:"kind"`
-	// The name of the variable.
+	// (String) The name of the variable.
 	Name string `pulumi:"name"`
 	// The name of the namespace.
 	Namespace string `pulumi:"namespace"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value string `pulumi:"value"`
 	// The ID of the workspace.
 	Workspace string `pulumi:"workspace"`
@@ -4706,17 +6040,17 @@ type GetVariablesVariableInput interface {
 }
 
 type GetVariablesVariableArgs struct {
-	// The description of the variable.
+	// (String) The description of the variable.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Variable.
+	// (String) The ID of the Variable.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The kind of the variable, currently supports Plain.
+	// (String) The kind of the variable, currently supports Plain.
 	Kind pulumi.StringInput `pulumi:"kind"`
-	// The name of the variable.
+	// (String) The name of the variable.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The name of the namespace.
 	Namespace pulumi.StringInput `pulumi:"namespace"`
-	// The value of the variable.
+	// (String) The value of the variable.
 	Value pulumi.StringInput `pulumi:"value"`
 	// The ID of the workspace.
 	Workspace pulumi.StringInput `pulumi:"workspace"`
@@ -4773,22 +6107,22 @@ func (o GetVariablesVariableOutput) ToGetVariablesVariableOutputWithContext(ctx 
 	return o
 }
 
-// The description of the variable.
+// (String) The description of the variable.
 func (o GetVariablesVariableOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesVariable) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Variable.
+// (String) The ID of the Variable.
 func (o GetVariablesVariableOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesVariable) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The kind of the variable, currently supports Plain.
+// (String) The kind of the variable, currently supports Plain.
 func (o GetVariablesVariableOutput) Kind() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesVariable) string { return v.Kind }).(pulumi.StringOutput)
 }
 
-// The name of the variable.
+// (String) The name of the variable.
 func (o GetVariablesVariableOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesVariable) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -4798,7 +6132,7 @@ func (o GetVariablesVariableOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesVariable) string { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// The value of the variable.
+// (String) The value of the variable.
 func (o GetVariablesVariableOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVariablesVariable) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -4828,7 +6162,637 @@ func (o GetVariablesVariableArrayOutput) Index(i pulumi.IntInput) GetVariablesVa
 	}).(GetVariablesVariableOutput)
 }
 
+type GetVvpNamespacesNamespace struct {
+	// (List) The pay-as-you-go capacity ceiling of the namespace; empty for a subscription namespace. See `elasticResourceSpec` below.
+	ElasticResourceSpecs []GetVvpNamespacesNamespaceElasticResourceSpec `pulumi:"elasticResourceSpecs"`
+	// (Int) The creation time reported by the service, as a Unix epoch timestamp in milliseconds.
+	GmtCreate int `pulumi:"gmtCreate"`
+	// (Int) The last modification time reported by the service, as a Unix epoch timestamp in milliseconds.
+	GmtModified int `pulumi:"gmtModified"`
+	// (List) The subscription (prepaid) capacity allocated to the namespace; empty for a pay-as-you-go namespace. See `guaranteedResourceSpec` below.
+	GuaranteedResourceSpecs []GetVvpNamespacesNamespaceGuaranteedResourceSpec `pulumi:"guaranteedResourceSpecs"`
+	// (Bool) Whether the namespace is highly available.
+	Ha bool `pulumi:"ha"`
+	// The ID of the Realtime Compute workspace (VVP instance) that owns the namespaces. Leading or trailing whitespace is rejected and is not silently trimmed.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of the namespace.
+	Namespace string `pulumi:"namespace"`
+	// (List) The resource specification (CU) the namespace currently reports. See `resourceSpec` below.
+	ResourceSpecs []GetVvpNamespacesNamespaceResourceSpec `pulumi:"resourceSpecs"`
+	// (List) The resource usage of the namespace. See `resourceUsed` below.
+	ResourceUseds []GetVvpNamespacesNamespaceResourceUsed `pulumi:"resourceUseds"`
+	// (String) The lifecycle state reported by the service, for example `CREATING`, `DELETING`, `MODIFYING`, `SUCCESS` or `FAILED`.
+	Status string `pulumi:"status"`
+	// (Map) The tags of the namespace.
+	Tags map[string]string `pulumi:"tags"`
+}
+
+// GetVvpNamespacesNamespaceInput is an input type that accepts GetVvpNamespacesNamespaceArgs and GetVvpNamespacesNamespaceOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceInput` via:
+//
+//	GetVvpNamespacesNamespaceArgs{...}
+type GetVvpNamespacesNamespaceInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceOutput() GetVvpNamespacesNamespaceOutput
+	ToGetVvpNamespacesNamespaceOutputWithContext(context.Context) GetVvpNamespacesNamespaceOutput
+}
+
+type GetVvpNamespacesNamespaceArgs struct {
+	// (List) The pay-as-you-go capacity ceiling of the namespace; empty for a subscription namespace. See `elasticResourceSpec` below.
+	ElasticResourceSpecs GetVvpNamespacesNamespaceElasticResourceSpecArrayInput `pulumi:"elasticResourceSpecs"`
+	// (Int) The creation time reported by the service, as a Unix epoch timestamp in milliseconds.
+	GmtCreate pulumi.IntInput `pulumi:"gmtCreate"`
+	// (Int) The last modification time reported by the service, as a Unix epoch timestamp in milliseconds.
+	GmtModified pulumi.IntInput `pulumi:"gmtModified"`
+	// (List) The subscription (prepaid) capacity allocated to the namespace; empty for a pay-as-you-go namespace. See `guaranteedResourceSpec` below.
+	GuaranteedResourceSpecs GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayInput `pulumi:"guaranteedResourceSpecs"`
+	// (Bool) Whether the namespace is highly available.
+	Ha pulumi.BoolInput `pulumi:"ha"`
+	// The ID of the Realtime Compute workspace (VVP instance) that owns the namespaces. Leading or trailing whitespace is rejected and is not silently trimmed.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of the namespace.
+	Namespace pulumi.StringInput `pulumi:"namespace"`
+	// (List) The resource specification (CU) the namespace currently reports. See `resourceSpec` below.
+	ResourceSpecs GetVvpNamespacesNamespaceResourceSpecArrayInput `pulumi:"resourceSpecs"`
+	// (List) The resource usage of the namespace. See `resourceUsed` below.
+	ResourceUseds GetVvpNamespacesNamespaceResourceUsedArrayInput `pulumi:"resourceUseds"`
+	// (String) The lifecycle state reported by the service, for example `CREATING`, `DELETING`, `MODIFYING`, `SUCCESS` or `FAILED`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (Map) The tags of the namespace.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+}
+
+func (GetVvpNamespacesNamespaceArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespace)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceArgs) ToGetVvpNamespacesNamespaceOutput() GetVvpNamespacesNamespaceOutput {
+	return i.ToGetVvpNamespacesNamespaceOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceArgs) ToGetVvpNamespacesNamespaceOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceOutput)
+}
+
+// GetVvpNamespacesNamespaceArrayInput is an input type that accepts GetVvpNamespacesNamespaceArray and GetVvpNamespacesNamespaceArrayOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceArrayInput` via:
+//
+//	GetVvpNamespacesNamespaceArray{ GetVvpNamespacesNamespaceArgs{...} }
+type GetVvpNamespacesNamespaceArrayInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceArrayOutput() GetVvpNamespacesNamespaceArrayOutput
+	ToGetVvpNamespacesNamespaceArrayOutputWithContext(context.Context) GetVvpNamespacesNamespaceArrayOutput
+}
+
+type GetVvpNamespacesNamespaceArray []GetVvpNamespacesNamespaceInput
+
+func (GetVvpNamespacesNamespaceArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespace)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceArray) ToGetVvpNamespacesNamespaceArrayOutput() GetVvpNamespacesNamespaceArrayOutput {
+	return i.ToGetVvpNamespacesNamespaceArrayOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceArray) ToGetVvpNamespacesNamespaceArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceArrayOutput)
+}
+
+type GetVvpNamespacesNamespaceOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespace)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceOutput) ToGetVvpNamespacesNamespaceOutput() GetVvpNamespacesNamespaceOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceOutput) ToGetVvpNamespacesNamespaceOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceOutput {
+	return o
+}
+
+// (List) The pay-as-you-go capacity ceiling of the namespace; empty for a subscription namespace. See `elasticResourceSpec` below.
+func (o GetVvpNamespacesNamespaceOutput) ElasticResourceSpecs() GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) []GetVvpNamespacesNamespaceElasticResourceSpec {
+		return v.ElasticResourceSpecs
+	}).(GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput)
+}
+
+// (Int) The creation time reported by the service, as a Unix epoch timestamp in milliseconds.
+func (o GetVvpNamespacesNamespaceOutput) GmtCreate() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) int { return v.GmtCreate }).(pulumi.IntOutput)
+}
+
+// (Int) The last modification time reported by the service, as a Unix epoch timestamp in milliseconds.
+func (o GetVvpNamespacesNamespaceOutput) GmtModified() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) int { return v.GmtModified }).(pulumi.IntOutput)
+}
+
+// (List) The subscription (prepaid) capacity allocated to the namespace; empty for a pay-as-you-go namespace. See `guaranteedResourceSpec` below.
+func (o GetVvpNamespacesNamespaceOutput) GuaranteedResourceSpecs() GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) []GetVvpNamespacesNamespaceGuaranteedResourceSpec {
+		return v.GuaranteedResourceSpecs
+	}).(GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput)
+}
+
+// (Bool) Whether the namespace is highly available.
+func (o GetVvpNamespacesNamespaceOutput) Ha() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) bool { return v.Ha }).(pulumi.BoolOutput)
+}
+
+// The ID of the Realtime Compute workspace (VVP instance) that owns the namespaces. Leading or trailing whitespace is rejected and is not silently trimmed.
+func (o GetVvpNamespacesNamespaceOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the namespace.
+func (o GetVvpNamespacesNamespaceOutput) Namespace() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) string { return v.Namespace }).(pulumi.StringOutput)
+}
+
+// (List) The resource specification (CU) the namespace currently reports. See `resourceSpec` below.
+func (o GetVvpNamespacesNamespaceOutput) ResourceSpecs() GetVvpNamespacesNamespaceResourceSpecArrayOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) []GetVvpNamespacesNamespaceResourceSpec { return v.ResourceSpecs }).(GetVvpNamespacesNamespaceResourceSpecArrayOutput)
+}
+
+// (List) The resource usage of the namespace. See `resourceUsed` below.
+func (o GetVvpNamespacesNamespaceOutput) ResourceUseds() GetVvpNamespacesNamespaceResourceUsedArrayOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) []GetVvpNamespacesNamespaceResourceUsed { return v.ResourceUseds }).(GetVvpNamespacesNamespaceResourceUsedArrayOutput)
+}
+
+// (String) The lifecycle state reported by the service, for example `CREATING`, `DELETING`, `MODIFYING`, `SUCCESS` or `FAILED`.
+func (o GetVvpNamespacesNamespaceOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (Map) The tags of the namespace.
+func (o GetVvpNamespacesNamespaceOutput) Tags() pulumi.StringMapOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespace) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
+}
+
+type GetVvpNamespacesNamespaceArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespace)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceArrayOutput) ToGetVvpNamespacesNamespaceArrayOutput() GetVvpNamespacesNamespaceArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceArrayOutput) ToGetVvpNamespacesNamespaceArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceArrayOutput) Index(i pulumi.IntInput) GetVvpNamespacesNamespaceOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVvpNamespacesNamespace {
+		return vs[0].([]GetVvpNamespacesNamespace)[vs[1].(int)]
+	}).(GetVvpNamespacesNamespaceOutput)
+}
+
+type GetVvpNamespacesNamespaceElasticResourceSpec struct {
+	// (Float) The used CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// (Float) The used memory size in GB.
+	MemoryGb int `pulumi:"memoryGb"`
+}
+
+// GetVvpNamespacesNamespaceElasticResourceSpecInput is an input type that accepts GetVvpNamespacesNamespaceElasticResourceSpecArgs and GetVvpNamespacesNamespaceElasticResourceSpecOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceElasticResourceSpecInput` via:
+//
+//	GetVvpNamespacesNamespaceElasticResourceSpecArgs{...}
+type GetVvpNamespacesNamespaceElasticResourceSpecInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceElasticResourceSpecOutput() GetVvpNamespacesNamespaceElasticResourceSpecOutput
+	ToGetVvpNamespacesNamespaceElasticResourceSpecOutputWithContext(context.Context) GetVvpNamespacesNamespaceElasticResourceSpecOutput
+}
+
+type GetVvpNamespacesNamespaceElasticResourceSpecArgs struct {
+	// (Float) The used CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// (Float) The used memory size in GB.
+	MemoryGb pulumi.IntInput `pulumi:"memoryGb"`
+}
+
+func (GetVvpNamespacesNamespaceElasticResourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceElasticResourceSpecArgs) ToGetVvpNamespacesNamespaceElasticResourceSpecOutput() GetVvpNamespacesNamespaceElasticResourceSpecOutput {
+	return i.ToGetVvpNamespacesNamespaceElasticResourceSpecOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceElasticResourceSpecArgs) ToGetVvpNamespacesNamespaceElasticResourceSpecOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceElasticResourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceElasticResourceSpecOutput)
+}
+
+// GetVvpNamespacesNamespaceElasticResourceSpecArrayInput is an input type that accepts GetVvpNamespacesNamespaceElasticResourceSpecArray and GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceElasticResourceSpecArrayInput` via:
+//
+//	GetVvpNamespacesNamespaceElasticResourceSpecArray{ GetVvpNamespacesNamespaceElasticResourceSpecArgs{...} }
+type GetVvpNamespacesNamespaceElasticResourceSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceElasticResourceSpecArrayOutput() GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput
+	ToGetVvpNamespacesNamespaceElasticResourceSpecArrayOutputWithContext(context.Context) GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput
+}
+
+type GetVvpNamespacesNamespaceElasticResourceSpecArray []GetVvpNamespacesNamespaceElasticResourceSpecInput
+
+func (GetVvpNamespacesNamespaceElasticResourceSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceElasticResourceSpecArray) ToGetVvpNamespacesNamespaceElasticResourceSpecArrayOutput() GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput {
+	return i.ToGetVvpNamespacesNamespaceElasticResourceSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceElasticResourceSpecArray) ToGetVvpNamespacesNamespaceElasticResourceSpecArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput)
+}
+
+type GetVvpNamespacesNamespaceElasticResourceSpecOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceElasticResourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceElasticResourceSpecOutput) ToGetVvpNamespacesNamespaceElasticResourceSpecOutput() GetVvpNamespacesNamespaceElasticResourceSpecOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceElasticResourceSpecOutput) ToGetVvpNamespacesNamespaceElasticResourceSpecOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceElasticResourceSpecOutput {
+	return o
+}
+
+// (Float) The used CPU cores.
+func (o GetVvpNamespacesNamespaceElasticResourceSpecOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceElasticResourceSpec) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// (Float) The used memory size in GB.
+func (o GetVvpNamespacesNamespaceElasticResourceSpecOutput) MemoryGb() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceElasticResourceSpec) int { return v.MemoryGb }).(pulumi.IntOutput)
+}
+
+type GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceElasticResourceSpec)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput) ToGetVvpNamespacesNamespaceElasticResourceSpecArrayOutput() GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput) ToGetVvpNamespacesNamespaceElasticResourceSpecArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput) Index(i pulumi.IntInput) GetVvpNamespacesNamespaceElasticResourceSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVvpNamespacesNamespaceElasticResourceSpec {
+		return vs[0].([]GetVvpNamespacesNamespaceElasticResourceSpec)[vs[1].(int)]
+	}).(GetVvpNamespacesNamespaceElasticResourceSpecOutput)
+}
+
+type GetVvpNamespacesNamespaceGuaranteedResourceSpec struct {
+	// (Float) The used CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// (Float) The used memory size in GB.
+	MemoryGb int `pulumi:"memoryGb"`
+}
+
+// GetVvpNamespacesNamespaceGuaranteedResourceSpecInput is an input type that accepts GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs and GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceGuaranteedResourceSpecInput` via:
+//
+//	GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs{...}
+type GetVvpNamespacesNamespaceGuaranteedResourceSpecInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceGuaranteedResourceSpecOutput() GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput
+	ToGetVvpNamespacesNamespaceGuaranteedResourceSpecOutputWithContext(context.Context) GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput
+}
+
+type GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs struct {
+	// (Float) The used CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// (Float) The used memory size in GB.
+	MemoryGb pulumi.IntInput `pulumi:"memoryGb"`
+}
+
+func (GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecOutput() GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput {
+	return i.ToGetVvpNamespacesNamespaceGuaranteedResourceSpecOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput)
+}
+
+// GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayInput is an input type that accepts GetVvpNamespacesNamespaceGuaranteedResourceSpecArray and GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayInput` via:
+//
+//	GetVvpNamespacesNamespaceGuaranteedResourceSpecArray{ GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs{...} }
+type GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput() GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput
+	ToGetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutputWithContext(context.Context) GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput
+}
+
+type GetVvpNamespacesNamespaceGuaranteedResourceSpecArray []GetVvpNamespacesNamespaceGuaranteedResourceSpecInput
+
+func (GetVvpNamespacesNamespaceGuaranteedResourceSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceGuaranteedResourceSpecArray) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput() GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput {
+	return i.ToGetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceGuaranteedResourceSpecArray) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput)
+}
+
+type GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecOutput() GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput {
+	return o
+}
+
+// (Float) The used CPU cores.
+func (o GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceGuaranteedResourceSpec) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// (Float) The used memory size in GB.
+func (o GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput) MemoryGb() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceGuaranteedResourceSpec) int { return v.MemoryGb }).(pulumi.IntOutput)
+}
+
+type GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceGuaranteedResourceSpec)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput() GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput) ToGetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput) Index(i pulumi.IntInput) GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVvpNamespacesNamespaceGuaranteedResourceSpec {
+		return vs[0].([]GetVvpNamespacesNamespaceGuaranteedResourceSpec)[vs[1].(int)]
+	}).(GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput)
+}
+
+type GetVvpNamespacesNamespaceResourceSpec struct {
+	// (Float) The used CPU cores.
+	Cpu int `pulumi:"cpu"`
+	// (Float) The used memory size in GB.
+	MemoryGb int `pulumi:"memoryGb"`
+}
+
+// GetVvpNamespacesNamespaceResourceSpecInput is an input type that accepts GetVvpNamespacesNamespaceResourceSpecArgs and GetVvpNamespacesNamespaceResourceSpecOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceResourceSpecInput` via:
+//
+//	GetVvpNamespacesNamespaceResourceSpecArgs{...}
+type GetVvpNamespacesNamespaceResourceSpecInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceResourceSpecOutput() GetVvpNamespacesNamespaceResourceSpecOutput
+	ToGetVvpNamespacesNamespaceResourceSpecOutputWithContext(context.Context) GetVvpNamespacesNamespaceResourceSpecOutput
+}
+
+type GetVvpNamespacesNamespaceResourceSpecArgs struct {
+	// (Float) The used CPU cores.
+	Cpu pulumi.IntInput `pulumi:"cpu"`
+	// (Float) The used memory size in GB.
+	MemoryGb pulumi.IntInput `pulumi:"memoryGb"`
+}
+
+func (GetVvpNamespacesNamespaceResourceSpecArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceResourceSpecArgs) ToGetVvpNamespacesNamespaceResourceSpecOutput() GetVvpNamespacesNamespaceResourceSpecOutput {
+	return i.ToGetVvpNamespacesNamespaceResourceSpecOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceResourceSpecArgs) ToGetVvpNamespacesNamespaceResourceSpecOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceSpecOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceResourceSpecOutput)
+}
+
+// GetVvpNamespacesNamespaceResourceSpecArrayInput is an input type that accepts GetVvpNamespacesNamespaceResourceSpecArray and GetVvpNamespacesNamespaceResourceSpecArrayOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceResourceSpecArrayInput` via:
+//
+//	GetVvpNamespacesNamespaceResourceSpecArray{ GetVvpNamespacesNamespaceResourceSpecArgs{...} }
+type GetVvpNamespacesNamespaceResourceSpecArrayInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceResourceSpecArrayOutput() GetVvpNamespacesNamespaceResourceSpecArrayOutput
+	ToGetVvpNamespacesNamespaceResourceSpecArrayOutputWithContext(context.Context) GetVvpNamespacesNamespaceResourceSpecArrayOutput
+}
+
+type GetVvpNamespacesNamespaceResourceSpecArray []GetVvpNamespacesNamespaceResourceSpecInput
+
+func (GetVvpNamespacesNamespaceResourceSpecArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceResourceSpecArray) ToGetVvpNamespacesNamespaceResourceSpecArrayOutput() GetVvpNamespacesNamespaceResourceSpecArrayOutput {
+	return i.ToGetVvpNamespacesNamespaceResourceSpecArrayOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceResourceSpecArray) ToGetVvpNamespacesNamespaceResourceSpecArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceSpecArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceResourceSpecArrayOutput)
+}
+
+type GetVvpNamespacesNamespaceResourceSpecOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceResourceSpecOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceResourceSpecOutput) ToGetVvpNamespacesNamespaceResourceSpecOutput() GetVvpNamespacesNamespaceResourceSpecOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceResourceSpecOutput) ToGetVvpNamespacesNamespaceResourceSpecOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceSpecOutput {
+	return o
+}
+
+// (Float) The used CPU cores.
+func (o GetVvpNamespacesNamespaceResourceSpecOutput) Cpu() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceResourceSpec) int { return v.Cpu }).(pulumi.IntOutput)
+}
+
+// (Float) The used memory size in GB.
+func (o GetVvpNamespacesNamespaceResourceSpecOutput) MemoryGb() pulumi.IntOutput {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceResourceSpec) int { return v.MemoryGb }).(pulumi.IntOutput)
+}
+
+type GetVvpNamespacesNamespaceResourceSpecArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceResourceSpecArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceResourceSpec)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceResourceSpecArrayOutput) ToGetVvpNamespacesNamespaceResourceSpecArrayOutput() GetVvpNamespacesNamespaceResourceSpecArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceResourceSpecArrayOutput) ToGetVvpNamespacesNamespaceResourceSpecArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceSpecArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceResourceSpecArrayOutput) Index(i pulumi.IntInput) GetVvpNamespacesNamespaceResourceSpecOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVvpNamespacesNamespaceResourceSpec {
+		return vs[0].([]GetVvpNamespacesNamespaceResourceSpec)[vs[1].(int)]
+	}).(GetVvpNamespacesNamespaceResourceSpecOutput)
+}
+
+type GetVvpNamespacesNamespaceResourceUsed struct {
+	// (Float) The used CPU cores.
+	Cpu float64 `pulumi:"cpu"`
+	// (Float) The used compute units.
+	Cu float64 `pulumi:"cu"`
+	// (Float) The used memory size in GB.
+	MemoryGb float64 `pulumi:"memoryGb"`
+}
+
+// GetVvpNamespacesNamespaceResourceUsedInput is an input type that accepts GetVvpNamespacesNamespaceResourceUsedArgs and GetVvpNamespacesNamespaceResourceUsedOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceResourceUsedInput` via:
+//
+//	GetVvpNamespacesNamespaceResourceUsedArgs{...}
+type GetVvpNamespacesNamespaceResourceUsedInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceResourceUsedOutput() GetVvpNamespacesNamespaceResourceUsedOutput
+	ToGetVvpNamespacesNamespaceResourceUsedOutputWithContext(context.Context) GetVvpNamespacesNamespaceResourceUsedOutput
+}
+
+type GetVvpNamespacesNamespaceResourceUsedArgs struct {
+	// (Float) The used CPU cores.
+	Cpu pulumi.Float64Input `pulumi:"cpu"`
+	// (Float) The used compute units.
+	Cu pulumi.Float64Input `pulumi:"cu"`
+	// (Float) The used memory size in GB.
+	MemoryGb pulumi.Float64Input `pulumi:"memoryGb"`
+}
+
+func (GetVvpNamespacesNamespaceResourceUsedArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceResourceUsedArgs) ToGetVvpNamespacesNamespaceResourceUsedOutput() GetVvpNamespacesNamespaceResourceUsedOutput {
+	return i.ToGetVvpNamespacesNamespaceResourceUsedOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceResourceUsedArgs) ToGetVvpNamespacesNamespaceResourceUsedOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceUsedOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceResourceUsedOutput)
+}
+
+// GetVvpNamespacesNamespaceResourceUsedArrayInput is an input type that accepts GetVvpNamespacesNamespaceResourceUsedArray and GetVvpNamespacesNamespaceResourceUsedArrayOutput values.
+// You can construct a concrete instance of `GetVvpNamespacesNamespaceResourceUsedArrayInput` via:
+//
+//	GetVvpNamespacesNamespaceResourceUsedArray{ GetVvpNamespacesNamespaceResourceUsedArgs{...} }
+type GetVvpNamespacesNamespaceResourceUsedArrayInput interface {
+	pulumi.Input
+
+	ToGetVvpNamespacesNamespaceResourceUsedArrayOutput() GetVvpNamespacesNamespaceResourceUsedArrayOutput
+	ToGetVvpNamespacesNamespaceResourceUsedArrayOutputWithContext(context.Context) GetVvpNamespacesNamespaceResourceUsedArrayOutput
+}
+
+type GetVvpNamespacesNamespaceResourceUsedArray []GetVvpNamespacesNamespaceResourceUsedInput
+
+func (GetVvpNamespacesNamespaceResourceUsedArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (i GetVvpNamespacesNamespaceResourceUsedArray) ToGetVvpNamespacesNamespaceResourceUsedArrayOutput() GetVvpNamespacesNamespaceResourceUsedArrayOutput {
+	return i.ToGetVvpNamespacesNamespaceResourceUsedArrayOutputWithContext(context.Background())
+}
+
+func (i GetVvpNamespacesNamespaceResourceUsedArray) ToGetVvpNamespacesNamespaceResourceUsedArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceUsedArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetVvpNamespacesNamespaceResourceUsedArrayOutput)
+}
+
+type GetVvpNamespacesNamespaceResourceUsedOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceResourceUsedOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetVvpNamespacesNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceResourceUsedOutput) ToGetVvpNamespacesNamespaceResourceUsedOutput() GetVvpNamespacesNamespaceResourceUsedOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceResourceUsedOutput) ToGetVvpNamespacesNamespaceResourceUsedOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceUsedOutput {
+	return o
+}
+
+// (Float) The used CPU cores.
+func (o GetVvpNamespacesNamespaceResourceUsedOutput) Cpu() pulumi.Float64Output {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceResourceUsed) float64 { return v.Cpu }).(pulumi.Float64Output)
+}
+
+// (Float) The used compute units.
+func (o GetVvpNamespacesNamespaceResourceUsedOutput) Cu() pulumi.Float64Output {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceResourceUsed) float64 { return v.Cu }).(pulumi.Float64Output)
+}
+
+// (Float) The used memory size in GB.
+func (o GetVvpNamespacesNamespaceResourceUsedOutput) MemoryGb() pulumi.Float64Output {
+	return o.ApplyT(func(v GetVvpNamespacesNamespaceResourceUsed) float64 { return v.MemoryGb }).(pulumi.Float64Output)
+}
+
+type GetVvpNamespacesNamespaceResourceUsedArrayOutput struct{ *pulumi.OutputState }
+
+func (GetVvpNamespacesNamespaceResourceUsedArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetVvpNamespacesNamespaceResourceUsed)(nil)).Elem()
+}
+
+func (o GetVvpNamespacesNamespaceResourceUsedArrayOutput) ToGetVvpNamespacesNamespaceResourceUsedArrayOutput() GetVvpNamespacesNamespaceResourceUsedArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceResourceUsedArrayOutput) ToGetVvpNamespacesNamespaceResourceUsedArrayOutputWithContext(ctx context.Context) GetVvpNamespacesNamespaceResourceUsedArrayOutput {
+	return o
+}
+
+func (o GetVvpNamespacesNamespaceResourceUsedArrayOutput) Index(i pulumi.IntInput) GetVvpNamespacesNamespaceResourceUsedOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetVvpNamespacesNamespaceResourceUsed {
+		return vs[0].([]GetVvpNamespacesNamespaceResourceUsed)[vs[1].(int)]
+	}).(GetVvpNamespacesNamespaceResourceUsedOutput)
+}
+
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomRoleDeniedPolicyInput)(nil)).Elem(), CustomRoleDeniedPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomRoleDeniedPolicyArrayInput)(nil)).Elem(), CustomRoleDeniedPolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomRolePolicyInput)(nil)).Elem(), CustomRolePolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomRolePolicyArrayInput)(nil)).Elem(), CustomRolePolicyArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomRoleTimeoutsInput)(nil)).Elem(), CustomRoleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomRoleTimeoutsPtrInput)(nil)).Elem(), CustomRoleTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentArtifactInput)(nil)).Elem(), DeploymentArtifactArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentArtifactPtrInput)(nil)).Elem(), DeploymentArtifactArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*DeploymentArtifactJarArtifactInput)(nil)).Elem(), DeploymentArtifactJarArtifactArgs{})
@@ -4874,21 +6838,53 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusInput)(nil)).Elem(), JobStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusPtrInput)(nil)).Elem(), JobStatusArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusFailureInput)(nil)).Elem(), JobStatusFailureArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusFailurePtrInput)(nil)).Elem(), JobStatusFailureArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusFailureArrayInput)(nil)).Elem(), JobStatusFailureArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusRunningInput)(nil)).Elem(), JobStatusRunningArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusRunningPtrInput)(nil)).Elem(), JobStatusRunningArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*JobStatusRunningArrayInput)(nil)).Elem(), JobStatusRunningArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceDefaultNamespaceResourceSpecInput)(nil)).Elem(), VvpInstanceDefaultNamespaceResourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceDefaultNamespaceResourceSpecPtrInput)(nil)).Elem(), VvpInstanceDefaultNamespaceResourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceResourceSpecInput)(nil)).Elem(), VvpInstanceResourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceResourceSpecPtrInput)(nil)).Elem(), VvpInstanceResourceSpecArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceStorageInput)(nil)).Elem(), VvpInstanceStorageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceStoragePtrInput)(nil)).Elem(), VvpInstanceStorageArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceStorageOssInput)(nil)).Elem(), VvpInstanceStorageOssArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VvpInstanceStorageOssPtrInput)(nil)).Elem(), VvpInstanceStorageOssArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceElasticResourceSpecInput)(nil)).Elem(), VvpNamespaceElasticResourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceElasticResourceSpecArrayInput)(nil)).Elem(), VvpNamespaceElasticResourceSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceGuaranteedResourceSpecInput)(nil)).Elem(), VvpNamespaceGuaranteedResourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceGuaranteedResourceSpecArrayInput)(nil)).Elem(), VvpNamespaceGuaranteedResourceSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceResourceSpecInput)(nil)).Elem(), VvpNamespaceResourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceResourceSpecArrayInput)(nil)).Elem(), VvpNamespaceResourceSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceResourceUsedInput)(nil)).Elem(), VvpNamespaceResourceUsedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceResourceUsedArrayInput)(nil)).Elem(), VvpNamespaceResourceUsedArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceTimeoutsInput)(nil)).Elem(), VvpNamespaceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VvpNamespaceTimeoutsPtrInput)(nil)).Elem(), VvpNamespaceTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRolesRoleInput)(nil)).Elem(), GetCustomRolesRoleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomRolesRoleArrayInput)(nil)).Elem(), GetCustomRolesRoleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMembersMemberInput)(nil)).Elem(), GetMembersMemberArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetMembersMemberArrayInput)(nil)).Elem(), GetMembersMemberArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesPolicyInput)(nil)).Elem(), GetPoliciesPolicyArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPoliciesPolicyArrayInput)(nil)).Elem(), GetPoliciesPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlFilesFileInput)(nil)).Elem(), GetSqlFilesFileArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetSqlFilesFileArrayInput)(nil)).Elem(), GetSqlFilesFileArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVariablesVariableInput)(nil)).Elem(), GetVariablesVariableArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVariablesVariableArrayInput)(nil)).Elem(), GetVariablesVariableArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceInput)(nil)).Elem(), GetVvpNamespacesNamespaceArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceArrayInput)(nil)).Elem(), GetVvpNamespacesNamespaceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceElasticResourceSpecInput)(nil)).Elem(), GetVvpNamespacesNamespaceElasticResourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceElasticResourceSpecArrayInput)(nil)).Elem(), GetVvpNamespacesNamespaceElasticResourceSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceGuaranteedResourceSpecInput)(nil)).Elem(), GetVvpNamespacesNamespaceGuaranteedResourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayInput)(nil)).Elem(), GetVvpNamespacesNamespaceGuaranteedResourceSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceResourceSpecInput)(nil)).Elem(), GetVvpNamespacesNamespaceResourceSpecArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceResourceSpecArrayInput)(nil)).Elem(), GetVvpNamespacesNamespaceResourceSpecArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceResourceUsedInput)(nil)).Elem(), GetVvpNamespacesNamespaceResourceUsedArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetVvpNamespacesNamespaceResourceUsedArrayInput)(nil)).Elem(), GetVvpNamespacesNamespaceResourceUsedArray{})
+	pulumi.RegisterOutputType(CustomRoleDeniedPolicyOutput{})
+	pulumi.RegisterOutputType(CustomRoleDeniedPolicyArrayOutput{})
+	pulumi.RegisterOutputType(CustomRolePolicyOutput{})
+	pulumi.RegisterOutputType(CustomRolePolicyArrayOutput{})
+	pulumi.RegisterOutputType(CustomRoleTimeoutsOutput{})
+	pulumi.RegisterOutputType(CustomRoleTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentArtifactOutput{})
 	pulumi.RegisterOutputType(DeploymentArtifactPtrOutput{})
 	pulumi.RegisterOutputType(DeploymentArtifactJarArtifactOutput{})
@@ -4934,19 +6930,45 @@ func init() {
 	pulumi.RegisterOutputType(JobStatusOutput{})
 	pulumi.RegisterOutputType(JobStatusPtrOutput{})
 	pulumi.RegisterOutputType(JobStatusFailureOutput{})
-	pulumi.RegisterOutputType(JobStatusFailurePtrOutput{})
+	pulumi.RegisterOutputType(JobStatusFailureArrayOutput{})
 	pulumi.RegisterOutputType(JobStatusRunningOutput{})
-	pulumi.RegisterOutputType(JobStatusRunningPtrOutput{})
+	pulumi.RegisterOutputType(JobStatusRunningArrayOutput{})
+	pulumi.RegisterOutputType(VvpInstanceDefaultNamespaceResourceSpecOutput{})
+	pulumi.RegisterOutputType(VvpInstanceDefaultNamespaceResourceSpecPtrOutput{})
 	pulumi.RegisterOutputType(VvpInstanceResourceSpecOutput{})
 	pulumi.RegisterOutputType(VvpInstanceResourceSpecPtrOutput{})
 	pulumi.RegisterOutputType(VvpInstanceStorageOutput{})
 	pulumi.RegisterOutputType(VvpInstanceStoragePtrOutput{})
 	pulumi.RegisterOutputType(VvpInstanceStorageOssOutput{})
 	pulumi.RegisterOutputType(VvpInstanceStorageOssPtrOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceElasticResourceSpecOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceElasticResourceSpecArrayOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceGuaranteedResourceSpecOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceGuaranteedResourceSpecArrayOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceResourceSpecOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceResourceSpecArrayOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceResourceUsedOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceResourceUsedArrayOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceTimeoutsOutput{})
+	pulumi.RegisterOutputType(VvpNamespaceTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(GetCustomRolesRoleOutput{})
+	pulumi.RegisterOutputType(GetCustomRolesRoleArrayOutput{})
 	pulumi.RegisterOutputType(GetMembersMemberOutput{})
 	pulumi.RegisterOutputType(GetMembersMemberArrayOutput{})
+	pulumi.RegisterOutputType(GetPoliciesPolicyOutput{})
+	pulumi.RegisterOutputType(GetPoliciesPolicyArrayOutput{})
 	pulumi.RegisterOutputType(GetSqlFilesFileOutput{})
 	pulumi.RegisterOutputType(GetSqlFilesFileArrayOutput{})
 	pulumi.RegisterOutputType(GetVariablesVariableOutput{})
 	pulumi.RegisterOutputType(GetVariablesVariableArrayOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceArrayOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceElasticResourceSpecOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceElasticResourceSpecArrayOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceGuaranteedResourceSpecOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceGuaranteedResourceSpecArrayOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceResourceSpecOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceResourceSpecArrayOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceResourceUsedOutput{})
+	pulumi.RegisterOutputType(GetVvpNamespacesNamespaceResourceUsedArrayOutput{})
 }

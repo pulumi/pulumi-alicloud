@@ -192,17 +192,17 @@ type Alarm struct {
 	AlarmActions pulumi.StringArrayOutput `pulumi:"alarmActions"`
 	// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 	CloudMonitorGroupId pulumi.IntPtrOutput `pulumi:"cloudMonitorGroupId"`
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 	ComparisonOperator pulumi.StringOutput `pulumi:"comparisonOperator"`
 	// The description for the alarm.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
 	Dimensions pulumi.StringMapOutput `pulumi:"dimensions"`
 	// The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
 	Effective pulumi.StringOutput `pulumi:"effective"`
-	// Whether to enable specific ess alarm. Default to true.
+	// Whether to enable specific ess alarm. Default to `true`.
 	Enable pulumi.BoolPtrOutput `pulumi:"enable"`
-	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
 	EvaluationCount pulumi.IntPtrOutput `pulumi:"evaluationCount"`
 	// Support multi alert rule. See `expressions` below for details.
 	Expressions AlarmExpressionArrayOutput `pulumi:"expressions"`
@@ -210,20 +210,17 @@ type Alarm struct {
 	ExpressionsLogicOperator pulumi.StringOutput `pulumi:"expressionsLogicOperator"`
 	// The name for the alarm's associated metric. See `dimensions` below for details.
 	MetricName pulumi.StringOutput `pulumi:"metricName"`
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType pulumi.StringPtrOutput `pulumi:"metricType"`
 	// The name for ess alarm.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 	Period pulumi.IntOutput `pulumi:"period"`
-	// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+	// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
 	ScalingGroupId pulumi.StringOutput `pulumi:"scalingGroupId"`
-	// The status of the event-triggered task. Valid values:
-	// - ALARM: The alert condition is met and an alert is triggered.
-	// - OK: The alert condition is not met.
-	// - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+	// (Computed, String) The status of the event-triggered task. Valid values:
 	State pulumi.StringOutput `pulumi:"state"`
-	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 	Statistics pulumi.StringOutput `pulumi:"statistics"`
 	// The value against which the specified statistics is compared.
 	Threshold pulumi.StringOutput `pulumi:"threshold"`
@@ -269,17 +266,17 @@ type alarmState struct {
 	AlarmActions []string `pulumi:"alarmActions"`
 	// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 	CloudMonitorGroupId *int `pulumi:"cloudMonitorGroupId"`
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
 	// The description for the alarm.
 	Description *string `pulumi:"description"`
-	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
 	Dimensions map[string]string `pulumi:"dimensions"`
 	// The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
 	Effective *string `pulumi:"effective"`
-	// Whether to enable specific ess alarm. Default to true.
+	// Whether to enable specific ess alarm. Default to `true`.
 	Enable *bool `pulumi:"enable"`
-	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
 	EvaluationCount *int `pulumi:"evaluationCount"`
 	// Support multi alert rule. See `expressions` below for details.
 	Expressions []AlarmExpression `pulumi:"expressions"`
@@ -287,20 +284,17 @@ type alarmState struct {
 	ExpressionsLogicOperator *string `pulumi:"expressionsLogicOperator"`
 	// The name for the alarm's associated metric. See `dimensions` below for details.
 	MetricName *string `pulumi:"metricName"`
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType *string `pulumi:"metricType"`
 	// The name for ess alarm.
 	Name *string `pulumi:"name"`
-	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 	Period *int `pulumi:"period"`
-	// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+	// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
-	// The status of the event-triggered task. Valid values:
-	// - ALARM: The alert condition is met and an alert is triggered.
-	// - OK: The alert condition is not met.
-	// - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+	// (Computed, String) The status of the event-triggered task. Valid values:
 	State *string `pulumi:"state"`
-	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 	Statistics *string `pulumi:"statistics"`
 	// The value against which the specified statistics is compared.
 	Threshold *string `pulumi:"threshold"`
@@ -311,17 +305,17 @@ type AlarmState struct {
 	AlarmActions pulumi.StringArrayInput
 	// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 	CloudMonitorGroupId pulumi.IntPtrInput
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 	ComparisonOperator pulumi.StringPtrInput
 	// The description for the alarm.
 	Description pulumi.StringPtrInput
-	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
 	Dimensions pulumi.StringMapInput
 	// The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
 	Effective pulumi.StringPtrInput
-	// Whether to enable specific ess alarm. Default to true.
+	// Whether to enable specific ess alarm. Default to `true`.
 	Enable pulumi.BoolPtrInput
-	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
 	EvaluationCount pulumi.IntPtrInput
 	// Support multi alert rule. See `expressions` below for details.
 	Expressions AlarmExpressionArrayInput
@@ -329,20 +323,17 @@ type AlarmState struct {
 	ExpressionsLogicOperator pulumi.StringPtrInput
 	// The name for the alarm's associated metric. See `dimensions` below for details.
 	MetricName pulumi.StringPtrInput
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType pulumi.StringPtrInput
 	// The name for ess alarm.
 	Name pulumi.StringPtrInput
-	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 	Period pulumi.IntPtrInput
-	// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+	// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
 	ScalingGroupId pulumi.StringPtrInput
-	// The status of the event-triggered task. Valid values:
-	// - ALARM: The alert condition is met and an alert is triggered.
-	// - OK: The alert condition is not met.
-	// - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+	// (Computed, String) The status of the event-triggered task. Valid values:
 	State pulumi.StringPtrInput
-	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 	Statistics pulumi.StringPtrInput
 	// The value against which the specified statistics is compared.
 	Threshold pulumi.StringPtrInput
@@ -363,17 +354,17 @@ type alarmArgs struct {
 	AlarmActions []string `pulumi:"alarmActions"`
 	// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 	CloudMonitorGroupId *int `pulumi:"cloudMonitorGroupId"`
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 	ComparisonOperator *string `pulumi:"comparisonOperator"`
 	// The description for the alarm.
 	Description *string `pulumi:"description"`
-	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
 	Dimensions map[string]string `pulumi:"dimensions"`
 	// The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
 	Effective *string `pulumi:"effective"`
-	// Whether to enable specific ess alarm. Default to true.
+	// Whether to enable specific ess alarm. Default to `true`.
 	Enable *bool `pulumi:"enable"`
-	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
 	EvaluationCount *int `pulumi:"evaluationCount"`
 	// Support multi alert rule. See `expressions` below for details.
 	Expressions []AlarmExpression `pulumi:"expressions"`
@@ -381,15 +372,15 @@ type alarmArgs struct {
 	ExpressionsLogicOperator *string `pulumi:"expressionsLogicOperator"`
 	// The name for the alarm's associated metric. See `dimensions` below for details.
 	MetricName *string `pulumi:"metricName"`
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType *string `pulumi:"metricType"`
 	// The name for ess alarm.
 	Name *string `pulumi:"name"`
-	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 	Period *int `pulumi:"period"`
-	// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+	// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
-	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 	Statistics *string `pulumi:"statistics"`
 	// The value against which the specified statistics is compared.
 	Threshold *string `pulumi:"threshold"`
@@ -401,17 +392,17 @@ type AlarmArgs struct {
 	AlarmActions pulumi.StringArrayInput
 	// Defines the application group id defined by CMS which is assigned when you upload custom metric to CMS, only available for custom metirc.
 	CloudMonitorGroupId pulumi.IntPtrInput
-	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+	// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 	ComparisonOperator pulumi.StringPtrInput
 	// The description for the alarm.
 	Description pulumi.StringPtrInput
-	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+	// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
 	Dimensions pulumi.StringMapInput
 	// The effective period of the event-triggered task. By default, the event-triggered task is in effect at all times.
 	Effective pulumi.StringPtrInput
-	// Whether to enable specific ess alarm. Default to true.
+	// Whether to enable specific ess alarm. Default to `true`.
 	Enable pulumi.BoolPtrInput
-	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+	// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
 	EvaluationCount pulumi.IntPtrInput
 	// Support multi alert rule. See `expressions` below for details.
 	Expressions AlarmExpressionArrayInput
@@ -419,15 +410,15 @@ type AlarmArgs struct {
 	ExpressionsLogicOperator pulumi.StringPtrInput
 	// The name for the alarm's associated metric. See `dimensions` below for details.
 	MetricName pulumi.StringPtrInput
-	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+	// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 	MetricType pulumi.StringPtrInput
 	// The name for ess alarm.
 	Name pulumi.StringPtrInput
-	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+	// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 	Period pulumi.IntPtrInput
-	// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+	// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
 	ScalingGroupId pulumi.StringInput
-	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+	// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 	Statistics pulumi.StringPtrInput
 	// The value against which the specified statistics is compared.
 	Threshold pulumi.StringPtrInput
@@ -530,7 +521,7 @@ func (o AlarmOutput) CloudMonitorGroupId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.IntPtrOutput { return v.CloudMonitorGroupId }).(pulumi.IntPtrOutput)
 }
 
-// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+// The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
 func (o AlarmOutput) ComparisonOperator() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.ComparisonOperator }).(pulumi.StringOutput)
 }
@@ -540,7 +531,7 @@ func (o AlarmOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "scalingGroup" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
+// The dimension map for the alarm's associated metric. For all metrics, you can not set the dimension key as "`scalingGroup`" or "userId", which is set by default, the second dimension for metric, such as "device" for "PackagesNetIn", need to be set by users. See `dimensions` below.
 func (o AlarmOutput) Dimensions() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringMapOutput { return v.Dimensions }).(pulumi.StringMapOutput)
 }
@@ -550,12 +541,12 @@ func (o AlarmOutput) Effective() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.Effective }).(pulumi.StringOutput)
 }
 
-// Whether to enable specific ess alarm. Default to true.
+// Whether to enable specific ess alarm. Default to `true`.
 func (o AlarmOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.BoolPtrOutput { return v.Enable }).(pulumi.BoolPtrOutput)
 }
 
-// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+// The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
 func (o AlarmOutput) EvaluationCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.IntPtrOutput { return v.EvaluationCount }).(pulumi.IntPtrOutput)
 }
@@ -575,7 +566,7 @@ func (o AlarmOutput) MetricName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.MetricName }).(pulumi.StringOutput)
 }
 
-// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to system.
+// The type for the alarm's associated metric. Supported value: system, custom. "system" means the metric data is collected by Aliyun Cloud Monitor Service(CMS), "custom" means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
 func (o AlarmOutput) MetricType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringPtrOutput { return v.MetricType }).(pulumi.StringPtrOutput)
 }
@@ -585,25 +576,22 @@ func (o AlarmOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+// The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
 func (o AlarmOutput) Period() pulumi.IntOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.IntOutput { return v.Period }).(pulumi.IntOutput)
 }
 
-// The scaling group associated with this alarm, the 'ForceNew' attribute is available in 1.56.0+.
+// The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
 func (o AlarmOutput) ScalingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.ScalingGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the event-triggered task. Valid values:
-// - ALARM: The alert condition is met and an alert is triggered.
-// - OK: The alert condition is not met.
-// - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+// (Computed, String) The status of the event-triggered task. Valid values:
 func (o AlarmOutput) State() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.State }).(pulumi.StringOutput)
 }
 
-// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+// The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
 func (o AlarmOutput) Statistics() pulumi.StringOutput {
 	return o.ApplyT(func(v *Alarm) pulumi.StringOutput { return v.Statistics }).(pulumi.StringOutput)
 }

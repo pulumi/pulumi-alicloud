@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public partial class PrivateDns : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The id of Private DNS instance
+        /// (String) The id of Private DNS instance
         /// </summary>
         [Output("accessInstanceId")]
         public Output<string> AccessInstanceId { get; private set; } = null!;
@@ -120,7 +120,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<ImmutableArray<string>> FirewallTypes { get; private set; } = null!;
 
         /// <summary>
-        /// IP protocol
+        /// The IP protocol. Supported values:
+        /// - `TCP`: TCP protocol.
+        /// - `UDP`: UDP protocol.
         /// </summary>
         [Output("ipProtocol")]
         public Output<string?> IpProtocol { get; private set; } = null!;
@@ -156,7 +158,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> PrimaryVswitchIp { get; private set; } = null!;
 
         /// <summary>
-        /// The type of Private DNS instance
+        /// The type of the private DNS instance. Supported values:
+        /// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+        /// - `Custom`: Uses a custom private DNS service. The `Port` and `IpProtocol` arguments are required.
         /// </summary>
         [Output("privateDnsType")]
         public Output<string> PrivateDnsType { get; private set; } = null!;
@@ -186,7 +190,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> StandbyVswitchIp { get; private set; } = null!;
 
         /// <summary>
-        /// status
+        /// (String) status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -274,7 +278,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         }
 
         /// <summary>
-        /// IP protocol
+        /// The IP protocol. Supported values:
+        /// - `TCP`: TCP protocol.
+        /// - `UDP`: UDP protocol.
         /// </summary>
         [Input("ipProtocol")]
         public Input<string>? IpProtocol { get; set; }
@@ -310,7 +316,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? PrimaryVswitchIp { get; set; }
 
         /// <summary>
-        /// The type of Private DNS instance
+        /// The type of the private DNS instance. Supported values:
+        /// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+        /// - `Custom`: Uses a custom private DNS service. The `Port` and `IpProtocol` arguments are required.
         /// </summary>
         [Input("privateDnsType", required: true)]
         public Input<string> PrivateDnsType { get; set; } = null!;
@@ -354,7 +362,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class PrivateDnsState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The id of Private DNS instance
+        /// (String) The id of Private DNS instance
         /// </summary>
         [Input("accessInstanceId")]
         public Input<string>? AccessInstanceId { get; set; }
@@ -390,7 +398,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         }
 
         /// <summary>
-        /// IP protocol
+        /// The IP protocol. Supported values:
+        /// - `TCP`: TCP protocol.
+        /// - `UDP`: UDP protocol.
         /// </summary>
         [Input("ipProtocol")]
         public Input<string>? IpProtocol { get; set; }
@@ -426,7 +436,9 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? PrimaryVswitchIp { get; set; }
 
         /// <summary>
-        /// The type of Private DNS instance
+        /// The type of the private DNS instance. Supported values:
+        /// - `PrivateZone`: Uses PrivateZone. The port is automatically set to `53` and the default protocol is used.
+        /// - `Custom`: Uses a custom private DNS service. The `Port` and `IpProtocol` arguments are required.
         /// </summary>
         [Input("privateDnsType")]
         public Input<string>? PrivateDnsType { get; set; }
@@ -456,7 +468,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? StandbyVswitchIp { get; set; }
 
         /// <summary>
-        /// status
+        /// (String) status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

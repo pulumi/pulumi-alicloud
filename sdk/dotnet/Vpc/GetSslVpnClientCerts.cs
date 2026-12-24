@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
         /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -44,6 +46,8 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
         /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -73,6 +77,8 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
+        /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -184,7 +190,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetSslVpnClientCertsResult
     {
         /// <summary>
-        /// A list of SSL-VPN client certificates. Each element contains the following attributes:
+        /// A list of SSL-VPN client certificates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSslVpnClientCertsCertResult> Certs;
         /// <summary>
@@ -192,17 +198,17 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of SSL-VPN client cert IDs.
+        /// (List) A list of SSL-VPN client cert IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SSL-VPN client cert names.
+        /// (List) A list of SSL-VPN client cert names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// ID of the SSL-VPN Server.
+        /// (String) ID of the SSL-VPN Server.
         /// </summary>
         public readonly string? SslVpnServerId;
 

@@ -16,7 +16,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAdConnectorOfficeSitesSite {
     /**
-     * @return The Name of the ad connector office site.
+     * @return (String) The Name of the ad connector office site.
      * 
      */
     private String adConnectorOfficeSiteName;
@@ -26,82 +26,82 @@ public final class GetAdConnectorOfficeSitesSite {
      */
     private List<GetAdConnectorOfficeSitesSiteAdConnector> adConnectors;
     /**
-     * @return The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
+     * @return (Int) The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return Cloud Enterprise Network Instance Id.
+     * @return (String) Cloud Enterprise Network Instance Id.
      * 
      */
     private String cenId;
     /**
-     * @return Workspace Corresponds to the Security Office Network of IPv4 Segment.
+     * @return (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
      * 
      */
     private String cidrBlock;
     /**
-     * @return Workspace Creation Time.
+     * @return (String) Workspace Creation Time.
      * 
      */
     private String createTime;
     /**
-     * @return Security Group ID.
+     * @return (String) Security Group ID.
      * 
      */
     private String customSecurityGroupId;
     /**
-     * @return The method that is used to connect the client to cloud desktops.
+     * @return (String) The method that is used to connect the client to cloud desktops.
      * 
      */
     private String desktopAccessType;
     /**
-     * @return The endpoint that is used to connect to cloud desktops over a VPC.
+     * @return (String) The endpoint that is used to connect to cloud desktops over a VPC.
      * 
      */
     private String desktopVpcEndpoint;
     /**
-     * @return Enterprise Ad Corresponding DNS Address.
+     * @return (List) Enterprise Ad Corresponding DNS Address.
      * 
      */
     private List<String> dnsAddresses;
     /**
-     * @return The Easy-to-Use DNS Name.
+     * @return (String) The Easy-to-Use DNS Name.
      * 
      */
     private String dnsUserName;
     /**
-     * @return Enterprise of Ad Domain Name.
+     * @return (String) Enterprise of Ad Domain Name.
      * 
      */
     private String domainName;
     /**
-     * @return The Domain Administrator&#39;s Username.
+     * @return (String) The Domain Administrator&#39;s Username.
      * 
      */
     private String domainUserName;
     /**
-     * @return Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+     * @return (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
      * 
      */
     private Boolean enableAdminAccess;
     /**
-     * @return Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
+     * @return (Bool) Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
      * 
      */
     private Boolean enableCrossDesktopAccess;
     /**
-     * @return Whether the Open Internet Access Function.
+     * @return (Bool) Whether the Open Internet Access Function.
      * 
      */
     private Boolean enableInternetAccess;
     /**
-     * @return NAS File System ID.
+     * @return (List) NAS File System ID.
      * 
      */
     private List<String> fileSystemIds;
     /**
-     * @return The ID of the Ad Connector Office Site.
+     * @return (String) The ID of the Ad Connector Office Site.
      * 
      */
     private String id;
@@ -111,64 +111,73 @@ public final class GetAdConnectorOfficeSitesSite {
      */
     private List<GetAdConnectorOfficeSitesSiteLog> logs;
     /**
-     * @return Whether to Enable Multi-Factor Authentication MFA.
+     * @return (Bool) Whether to Enable Multi-Factor Authentication MFA.
      * 
      */
     private Boolean mfaEnabled;
     /**
-     * @return The ID of the Internet Access.
+     * @return (String) The ID of the Internet Access.
      * 
      */
     private String networkPackageId;
     /**
-     * @return The ID of the Workspace.
+     * @return (String) The ID of the Workspace.
      * 
      */
     private String officeSiteId;
     /**
-     * @return Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+     * @return (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
      * 
      */
     private String officeSiteType;
     /**
-     * @return Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+     * @return (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
      * 
      */
     private Boolean ssoEnabled;
     /**
-     * @return The workspace status.
+     * @return The workspace status. Valid values:
+     * - `REGISTERING`: The workspace is being registered.
+     * - `REGISTERED`: The workspace is registered.
+     * - `DEREGISTERING`: The workspace is being deregistered.
+     * - `DEREGISTERED`: The workspace is deregistered.
+     * - `ERROR`: The configurations of the workspace are invalid.
+     * - `NEEDCONFIGTRUST`: The trust relationship needs to be configured.
+     * - `NEEDCONFIGUSER`: Users need to be configured.
+     * - `CONFIGTRUSTING`: The trust relationship is being configured.
+     * - `CONFIGTRUSTFAILED`: The trust relationship fails to be configured.
      * 
      */
     private String status;
     /**
-     * @return Sub-Domain DNS Address.
+     * @return (List) Sub-Domain DNS Address.
      * 
      */
     private List<String> subDomainDnsAddresses;
     /**
-     * @return The AD Domain DNS Name.
+     * @return (String) The AD Domain DNS Name.
      * 
      */
     private String subDomainName;
     /**
-     * @return The AD Trust Password.
+     * @return (String) The AD Trust Password.
      * 
      */
     private String trustPassword;
     /**
-     * @return Security Office VPC ID.
+     * @return (String) Security Office VPC ID.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch ids.
+     * @return (List) The vswitch ids.
      * 
      */
     private List<String> vswitchIds;
 
     private GetAdConnectorOfficeSitesSite() {}
     /**
-     * @return The Name of the ad connector office site.
+     * @return (String) The Name of the ad connector office site.
      * 
      */
     public String adConnectorOfficeSiteName() {
@@ -182,112 +191,112 @@ public final class GetAdConnectorOfficeSitesSite {
         return this.adConnectors;
     }
     /**
-     * @return The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
+     * @return (Int) The Internet Bandwidth Peak. Possible Values: 0~200. If This Field Is Set to 0, Indicates That There Is No Open Internet Access.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return Cloud Enterprise Network Instance Id.
+     * @return (String) Cloud Enterprise Network Instance Id.
      * 
      */
     public String cenId() {
         return this.cenId;
     }
     /**
-     * @return Workspace Corresponds to the Security Office Network of IPv4 Segment.
+     * @return (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
      * 
      */
     public String cidrBlock() {
         return this.cidrBlock;
     }
     /**
-     * @return Workspace Creation Time.
+     * @return (String) Workspace Creation Time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Security Group ID.
+     * @return (String) Security Group ID.
      * 
      */
     public String customSecurityGroupId() {
         return this.customSecurityGroupId;
     }
     /**
-     * @return The method that is used to connect the client to cloud desktops.
+     * @return (String) The method that is used to connect the client to cloud desktops.
      * 
      */
     public String desktopAccessType() {
         return this.desktopAccessType;
     }
     /**
-     * @return The endpoint that is used to connect to cloud desktops over a VPC.
+     * @return (String) The endpoint that is used to connect to cloud desktops over a VPC.
      * 
      */
     public String desktopVpcEndpoint() {
         return this.desktopVpcEndpoint;
     }
     /**
-     * @return Enterprise Ad Corresponding DNS Address.
+     * @return (List) Enterprise Ad Corresponding DNS Address.
      * 
      */
     public List<String> dnsAddresses() {
         return this.dnsAddresses;
     }
     /**
-     * @return The Easy-to-Use DNS Name.
+     * @return (String) The Easy-to-Use DNS Name.
      * 
      */
     public String dnsUserName() {
         return this.dnsUserName;
     }
     /**
-     * @return Enterprise of Ad Domain Name.
+     * @return (String) Enterprise of Ad Domain Name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The Domain Administrator&#39;s Username.
+     * @return (String) The Domain Administrator&#39;s Username.
      * 
      */
     public String domainUserName() {
         return this.domainUserName;
     }
     /**
-     * @return Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+     * @return (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
      * 
      */
     public Boolean enableAdminAccess() {
         return this.enableAdminAccess;
     }
     /**
-     * @return Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
+     * @return (Bool) Indicates whether the desktop communication feature is enabled for cloud desktops in the same workspace. After the feature is enabled, the cloud desktops in the same workspace can access each other.
      * 
      */
     public Boolean enableCrossDesktopAccess() {
         return this.enableCrossDesktopAccess;
     }
     /**
-     * @return Whether the Open Internet Access Function.
+     * @return (Bool) Whether the Open Internet Access Function.
      * 
      */
     public Boolean enableInternetAccess() {
         return this.enableInternetAccess;
     }
     /**
-     * @return NAS File System ID.
+     * @return (List) NAS File System ID.
      * 
      */
     public List<String> fileSystemIds() {
         return this.fileSystemIds;
     }
     /**
-     * @return The ID of the Ad Connector Office Site.
+     * @return (String) The ID of the Ad Connector Office Site.
      * 
      */
     public String id() {
@@ -301,77 +310,86 @@ public final class GetAdConnectorOfficeSitesSite {
         return this.logs;
     }
     /**
-     * @return Whether to Enable Multi-Factor Authentication MFA.
+     * @return (Bool) Whether to Enable Multi-Factor Authentication MFA.
      * 
      */
     public Boolean mfaEnabled() {
         return this.mfaEnabled;
     }
     /**
-     * @return The ID of the Internet Access.
+     * @return (String) The ID of the Internet Access.
      * 
      */
     public String networkPackageId() {
         return this.networkPackageId;
     }
     /**
-     * @return The ID of the Workspace.
+     * @return (String) The ID of the Workspace.
      * 
      */
     public String officeSiteId() {
         return this.officeSiteId;
     }
     /**
-     * @return Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+     * @return (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
      * 
      */
     public String officeSiteType() {
         return this.officeSiteType;
     }
     /**
-     * @return Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+     * @return (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
      * 
      */
     public Boolean ssoEnabled() {
         return this.ssoEnabled;
     }
     /**
-     * @return The workspace status.
+     * @return The workspace status. Valid values:
+     * - `REGISTERING`: The workspace is being registered.
+     * - `REGISTERED`: The workspace is registered.
+     * - `DEREGISTERING`: The workspace is being deregistered.
+     * - `DEREGISTERED`: The workspace is deregistered.
+     * - `ERROR`: The configurations of the workspace are invalid.
+     * - `NEEDCONFIGTRUST`: The trust relationship needs to be configured.
+     * - `NEEDCONFIGUSER`: Users need to be configured.
+     * - `CONFIGTRUSTING`: The trust relationship is being configured.
+     * - `CONFIGTRUSTFAILED`: The trust relationship fails to be configured.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Sub-Domain DNS Address.
+     * @return (List) Sub-Domain DNS Address.
      * 
      */
     public List<String> subDomainDnsAddresses() {
         return this.subDomainDnsAddresses;
     }
     /**
-     * @return The AD Domain DNS Name.
+     * @return (String) The AD Domain DNS Name.
      * 
      */
     public String subDomainName() {
         return this.subDomainName;
     }
     /**
-     * @return The AD Trust Password.
+     * @return (String) The AD Trust Password.
      * 
      */
     public String trustPassword() {
         return this.trustPassword;
     }
     /**
-     * @return Security Office VPC ID.
+     * @return (String) Security Office VPC ID.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch ids.
+     * @return (List) The vswitch ids.
      * 
      */
     public List<String> vswitchIds() {

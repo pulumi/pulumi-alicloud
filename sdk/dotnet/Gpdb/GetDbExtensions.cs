@@ -395,7 +395,7 @@ namespace Pulumi.AliCloud.Gpdb
         public readonly string DbInstanceId;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// A list of Db Extension Entries. Each element contains the following attributes:
+        /// A list of Db Extension Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDbExtensionsExtensionResult> Extensions;
         /// <summary>
@@ -403,7 +403,7 @@ namespace Pulumi.AliCloud.Gpdb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Db Extension IDs.
+        /// (List) A list of Db Extension IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

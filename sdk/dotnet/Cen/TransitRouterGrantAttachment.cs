@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        /// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         /// </summary>
         [Output("orderType")]
         public Output<string> OrderType { get; private set; } = null!;
@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string> InstanceType { get; set; } = null!;
 
         /// <summary>
-        /// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        /// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         /// </summary>
         [Input("orderType")]
         public Input<string>? OrderType { get; set; }
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay.
+        /// Cross-account authorization Payment type, you can select an instance account or a CEN account to pay. Valid values: `PayByResourceOwner`, `PayByCenOwner`.
         /// </summary>
         [Input("orderType")]
         public Input<string>? OrderType { get; set; }

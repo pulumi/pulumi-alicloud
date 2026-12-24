@@ -13,15 +13,13 @@ namespace Pulumi.AliCloud.ThreatDetection.Inputs
     public sealed class SasTrailServiceTrailArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Service tracking on status. The value is:
-        /// - **on:** Open
-        /// - **off:** off.
+        /// (String) Service tracking on status. The value is:
         /// </summary>
         [Input("config")]
         public Input<string>? Config { get; set; }
 
         /// <summary>
-        /// The timestamp of the last service update. Unit: milliseconds.
+        /// (Int) The timestamp of the last service update. Unit: milliseconds.
         /// </summary>
         [Input("updateTime")]
         public Input<int>? UpdateTime { get; set; }

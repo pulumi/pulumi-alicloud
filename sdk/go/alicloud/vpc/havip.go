@@ -90,19 +90,19 @@ import (
 type HAVip struct {
 	pulumi.CustomResourceState
 
-	// The elastic IP address (EIP) associated with the HAVIP.
+	// (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
 	AssociatedEipAddresses pulumi.StringArrayOutput `pulumi:"associatedEipAddresses"`
-	// The type of the instance with which the HAVIP is associated. Valid values:
+	// (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
 	// - `EcsInstance`: an ECS instance.
 	// - `NetworkInterface`: an ENI.
 	AssociatedInstanceType pulumi.StringOutput `pulumi:"associatedInstanceType"`
-	// The ID of the instance with which the HAVIP is associated.
+	// (Computed, List) The ID of the instance with which the HAVIP is associated.
 	AssociatedInstances pulumi.StringArrayOutput `pulumi:"associatedInstances"`
-	// The time when the HAVIP was created.
+	// (Computed, String) The time when the HAVIP was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The description of the HaVip instance.
+	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The ID of the HAVIP.
+	// (Computed, String) The ID of the HAVIP.
 	HaVipId pulumi.StringOutput `pulumi:"haVipId"`
 	// The name of the HAVIP.
 	HaVipName pulumi.StringOutput `pulumi:"haVipName"`
@@ -112,17 +112,17 @@ type HAVip struct {
 	HavipName pulumi.StringOutput `pulumi:"havipName"`
 	// The ip address of the HaVip. If not filled, the default will be assigned one from the vswitch.
 	IpAddress pulumi.StringOutput `pulumi:"ipAddress"`
-	// The ID of the active instance that is associated with the HAVIP.
+	// (Computed, String) The ID of the active instance that is associated with the HAVIP.
 	MasterInstanceId pulumi.StringOutput `pulumi:"masterInstanceId"`
 	// The ID of the resource group to which the HAVIP belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// (Available since v1.120.0) The status of the HaVip instance.
+	// (String, Available since v1.120.0) The status of the HaVip instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The list of tags.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The ID of the VPC to which the HAVIP belongs.
+	// (Computed, String) The ID of the VPC to which the HAVIP belongs.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
-	// The vswitchId of the HaVip, the field can't be changed.
+	// The `vswitchId` of the HaVip, the field can't be changed.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
 }
 
@@ -159,19 +159,19 @@ func GetHAVip(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering HAVip resources.
 type havipState struct {
-	// The elastic IP address (EIP) associated with the HAVIP.
+	// (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
 	AssociatedEipAddresses []string `pulumi:"associatedEipAddresses"`
-	// The type of the instance with which the HAVIP is associated. Valid values:
+	// (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
 	// - `EcsInstance`: an ECS instance.
 	// - `NetworkInterface`: an ENI.
 	AssociatedInstanceType *string `pulumi:"associatedInstanceType"`
-	// The ID of the instance with which the HAVIP is associated.
+	// (Computed, List) The ID of the instance with which the HAVIP is associated.
 	AssociatedInstances []string `pulumi:"associatedInstances"`
-	// The time when the HAVIP was created.
+	// (Computed, String) The time when the HAVIP was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The description of the HaVip instance.
+	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
-	// The ID of the HAVIP.
+	// (Computed, String) The ID of the HAVIP.
 	HaVipId *string `pulumi:"haVipId"`
 	// The name of the HAVIP.
 	HaVipName *string `pulumi:"haVipName"`
@@ -181,34 +181,34 @@ type havipState struct {
 	HavipName *string `pulumi:"havipName"`
 	// The ip address of the HaVip. If not filled, the default will be assigned one from the vswitch.
 	IpAddress *string `pulumi:"ipAddress"`
-	// The ID of the active instance that is associated with the HAVIP.
+	// (Computed, String) The ID of the active instance that is associated with the HAVIP.
 	MasterInstanceId *string `pulumi:"masterInstanceId"`
 	// The ID of the resource group to which the HAVIP belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Available since v1.120.0) The status of the HaVip instance.
+	// (String, Available since v1.120.0) The status of the HaVip instance.
 	Status *string `pulumi:"status"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC to which the HAVIP belongs.
+	// (Computed, String) The ID of the VPC to which the HAVIP belongs.
 	VpcId *string `pulumi:"vpcId"`
-	// The vswitchId of the HaVip, the field can't be changed.
+	// The `vswitchId` of the HaVip, the field can't be changed.
 	VswitchId *string `pulumi:"vswitchId"`
 }
 
 type HAVipState struct {
-	// The elastic IP address (EIP) associated with the HAVIP.
+	// (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
 	AssociatedEipAddresses pulumi.StringArrayInput
-	// The type of the instance with which the HAVIP is associated. Valid values:
+	// (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
 	// - `EcsInstance`: an ECS instance.
 	// - `NetworkInterface`: an ENI.
 	AssociatedInstanceType pulumi.StringPtrInput
-	// The ID of the instance with which the HAVIP is associated.
+	// (Computed, List) The ID of the instance with which the HAVIP is associated.
 	AssociatedInstances pulumi.StringArrayInput
-	// The time when the HAVIP was created.
+	// (Computed, String) The time when the HAVIP was created.
 	CreateTime pulumi.StringPtrInput
-	// The description of the HaVip instance.
+	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
-	// The ID of the HAVIP.
+	// (Computed, String) The ID of the HAVIP.
 	HaVipId pulumi.StringPtrInput
 	// The name of the HAVIP.
 	HaVipName pulumi.StringPtrInput
@@ -218,17 +218,17 @@ type HAVipState struct {
 	HavipName pulumi.StringPtrInput
 	// The ip address of the HaVip. If not filled, the default will be assigned one from the vswitch.
 	IpAddress pulumi.StringPtrInput
-	// The ID of the active instance that is associated with the HAVIP.
+	// (Computed, String) The ID of the active instance that is associated with the HAVIP.
 	MasterInstanceId pulumi.StringPtrInput
 	// The ID of the resource group to which the HAVIP belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// (Available since v1.120.0) The status of the HaVip instance.
+	// (String, Available since v1.120.0) The status of the HaVip instance.
 	Status pulumi.StringPtrInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
-	// The ID of the VPC to which the HAVIP belongs.
+	// (Computed, String) The ID of the VPC to which the HAVIP belongs.
 	VpcId pulumi.StringPtrInput
-	// The vswitchId of the HaVip, the field can't be changed.
+	// The `vswitchId` of the HaVip, the field can't be changed.
 	VswitchId pulumi.StringPtrInput
 }
 
@@ -243,7 +243,7 @@ func HAVipExists(ctx *pulumi.Context,
 }
 
 type havipArgs struct {
-	// The description of the HaVip instance.
+	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
 	// The name of the HAVIP.
 	HaVipName *string `pulumi:"haVipName"`
@@ -257,13 +257,13 @@ type havipArgs struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// The list of tags.
 	Tags map[string]string `pulumi:"tags"`
-	// The vswitchId of the HaVip, the field can't be changed.
+	// The `vswitchId` of the HaVip, the field can't be changed.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
 // The set of arguments for constructing a HAVip resource.
 type HAVipArgs struct {
-	// The description of the HaVip instance.
+	// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput
 	// The name of the HAVIP.
 	HaVipName pulumi.StringPtrInput
@@ -277,7 +277,7 @@ type HAVipArgs struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// The list of tags.
 	Tags pulumi.StringMapInput
-	// The vswitchId of the HaVip, the field can't be changed.
+	// The `vswitchId` of the HaVip, the field can't be changed.
 	VswitchId pulumi.StringInput
 }
 
@@ -368,34 +368,34 @@ func (o HAVipOutput) ToHAVipOutputWithContext(ctx context.Context) HAVipOutput {
 	return o
 }
 
-// The elastic IP address (EIP) associated with the HAVIP.
+// (Computed, List) The elastic IP address (EIP) associated with the HAVIP.
 func (o HAVipOutput) AssociatedEipAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringArrayOutput { return v.AssociatedEipAddresses }).(pulumi.StringArrayOutput)
 }
 
-// The type of the instance with which the HAVIP is associated. Valid values:
+// (Computed, String) The type of the instance with which the HAVIP is associated. Valid values:
 // - `EcsInstance`: an ECS instance.
 // - `NetworkInterface`: an ENI.
 func (o HAVipOutput) AssociatedInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.AssociatedInstanceType }).(pulumi.StringOutput)
 }
 
-// The ID of the instance with which the HAVIP is associated.
+// (Computed, List) The ID of the instance with which the HAVIP is associated.
 func (o HAVipOutput) AssociatedInstances() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringArrayOutput { return v.AssociatedInstances }).(pulumi.StringArrayOutput)
 }
 
-// The time when the HAVIP was created.
+// (Computed, String) The time when the HAVIP was created.
 func (o HAVipOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the HaVip instance.
+// The description of the HAVIP. The description must be 1 to 255 characters in length and cannot start with `http://` or `https://`.
 func (o HAVipOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the HAVIP.
+// (Computed, String) The ID of the HAVIP.
 func (o HAVipOutput) HaVipId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.HaVipId }).(pulumi.StringOutput)
 }
@@ -417,7 +417,7 @@ func (o HAVipOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The ID of the active instance that is associated with the HAVIP.
+// (Computed, String) The ID of the active instance that is associated with the HAVIP.
 func (o HAVipOutput) MasterInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.MasterInstanceId }).(pulumi.StringOutput)
 }
@@ -427,7 +427,7 @@ func (o HAVipOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.120.0) The status of the HaVip instance.
+// (String, Available since v1.120.0) The status of the HaVip instance.
 func (o HAVipOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -437,12 +437,12 @@ func (o HAVipOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC to which the HAVIP belongs.
+// (Computed, String) The ID of the VPC to which the HAVIP belongs.
 func (o HAVipOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitchId of the HaVip, the field can't be changed.
+// The `vswitchId` of the HaVip, the field can't be changed.
 func (o HAVipOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *HAVip) pulumi.StringOutput { return v.VswitchId }).(pulumi.StringOutput)
 }

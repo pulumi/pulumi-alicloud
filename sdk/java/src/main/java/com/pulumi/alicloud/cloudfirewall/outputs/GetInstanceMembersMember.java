@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceMembersMember {
     /**
-     * @return When the cloud firewall member account was added.&gt; use second-level timestamp format.
+     * @return (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
      * 
      */
     private Integer createTime;
     /**
-     * @return The instance id.
+     * @return (String) The instance id.
      * 
      */
     private String id;
     /**
-     * @return Remarks of cloud firewall member accounts.
+     * @return (String) Remarks of cloud firewall member accounts.
      * 
      */
     private String memberDesc;
     /**
-     * @return The name of the cloud firewall member account.
+     * @return (String) The name of the cloud firewall member account.
      * 
      */
     private String memberDisplayName;
     /**
-     * @return The UID of the cloud firewall member account.
+     * @return (String) The UID of the cloud firewall member account.
      * 
      */
     private String memberUid;
     /**
-     * @return The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+     * @return (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
      * 
      */
     private Integer modifyTime;
     /**
-     * @return The resource attribute field that represents the resource status.
+     * @return (String) The resource attribute field that represents the resource status.
      * 
      */
     private String status;
 
     private GetInstanceMembersMember() {}
     /**
-     * @return When the cloud firewall member account was added.&gt; use second-level timestamp format.
+     * @return (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The instance id.
+     * @return (String) The instance id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Remarks of cloud firewall member accounts.
+     * @return (String) Remarks of cloud firewall member accounts.
      * 
      */
     public String memberDesc() {
         return this.memberDesc;
     }
     /**
-     * @return The name of the cloud firewall member account.
+     * @return (String) The name of the cloud firewall member account.
      * 
      */
     public String memberDisplayName() {
         return this.memberDisplayName;
     }
     /**
-     * @return The UID of the cloud firewall member account.
+     * @return (String) The UID of the cloud firewall member account.
      * 
      */
     public String memberUid() {
         return this.memberUid;
     }
     /**
-     * @return The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+     * @return (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
      * 
      */
     public Integer modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return The resource attribute field that represents the resource status.
+     * @return (String) The resource attribute field that represents the resource status.
      * 
      */
     public String status() {

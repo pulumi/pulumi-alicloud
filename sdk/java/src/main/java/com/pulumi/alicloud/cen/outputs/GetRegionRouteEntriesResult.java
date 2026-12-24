@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRegionRouteEntriesResult {
     /**
-     * @return A list of CEN Route Entries. Each element contains the following attributes:
+     * @return A list of CEN Route Entries.
      * 
      */
     private List<GetRegionRouteEntriesEntry> entries;
@@ -30,7 +30,7 @@ public final class GetRegionRouteEntriesResult {
 
     private GetRegionRouteEntriesResult() {}
     /**
-     * @return A list of CEN Route Entries. Each element contains the following attributes:
+     * @return A list of CEN Route Entries.
      * 
      */
     public List<GetRegionRouteEntriesEntry> entries() {

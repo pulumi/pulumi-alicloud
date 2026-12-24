@@ -63,7 +63,7 @@ class GetRouteServicesResult:
     @pulumi.getter(name="accessRegionId")
     def access_region_id(self) -> Optional[_builtins.str]:
         """
-        The region of the network instances that access the cloud services.
+        (String) The region of the network instances that access the cloud services.
         """
         return pulumi.get(self, "access_region_id")
 
@@ -71,7 +71,7 @@ class GetRouteServicesResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -79,7 +79,7 @@ class GetRouteServicesResult:
     @pulumi.getter
     def host(self) -> Optional[_builtins.str]:
         """
-        The domain name or IP address of the cloud service.
+        (String) The domain name or IP address of the cloud service.
         """
         return pulumi.get(self, "host")
 
@@ -87,7 +87,7 @@ class GetRouteServicesResult:
     @pulumi.getter(name="hostRegionId")
     def host_region_id(self) -> Optional[_builtins.str]:
         """
-        The region of the cloud service.
+        (String) The region of the cloud service.
         """
         return pulumi.get(self, "host_region_id")
 
@@ -95,7 +95,7 @@ class GetRouteServicesResult:
     @pulumi.getter(name="hostVpcId")
     def host_vpc_id(self) -> Optional[_builtins.str]:
         """
-        The VPC associated with the cloud service.
+        (String) The VPC associated with the cloud service.
         """
         return pulumi.get(self, "host_vpc_id")
 
@@ -111,7 +111,7 @@ class GetRouteServicesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Route Service IDs.
+        (List) A list of CEN Route Service IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -124,7 +124,7 @@ class GetRouteServicesResult:
     @pulumi.getter
     def services(self) -> Sequence['outputs.GetRouteServicesServiceResult']:
         """
-        A list of CEN Route Services. Each element contains the following attributes:
+        A list of CEN Route Services.
         """
         return pulumi.get(self, "services")
 
@@ -132,7 +132,7 @@ class GetRouteServicesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the cloud service.
+        (String) The status of the cloud service.
         """
         return pulumi.get(self, "status")
 
@@ -166,7 +166,7 @@ def get_route_services(access_region_id: Optional[_builtins.str] = None,
     """
     This data source provides CEN Route Service available to the user.
 
-    > **NOTE:** Available in v1.102.0+
+    > **NOTE:** Available since v1.102.0+
 
     ## Example Usage
 
@@ -222,7 +222,7 @@ def get_route_services_output(access_region_id: pulumi.Input[Optional[_builtins.
     """
     This data source provides CEN Route Service available to the user.
 
-    > **NOTE:** Available in v1.102.0+
+    > **NOTE:** Available since v1.102.0+
 
     ## Example Usage
 

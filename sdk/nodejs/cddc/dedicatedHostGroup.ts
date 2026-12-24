@@ -93,7 +93,7 @@ export class DedicatedHostGroup extends pulumi.CustomResource {
      */
     declare public readonly allocationPolicy: pulumi.Output<string>;
     /**
-     * The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      */
     declare public readonly cpuAllocationRatio: pulumi.Output<number>;
     /**
@@ -101,11 +101,15 @@ export class DedicatedHostGroup extends pulumi.CustomResource {
      */
     declare public readonly dedicatedHostGroupDesc: pulumi.Output<string | undefined>;
     /**
-     * The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+     * The Disk Allocation Ratio of the Dedicated Host Group.
+     *
+     * > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
      */
     declare public readonly diskAllocationRatio: pulumi.Output<number>;
     /**
-     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+     *
+     * > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
      */
     declare public readonly engine: pulumi.Output<string>;
     /**
@@ -118,7 +122,8 @@ export class DedicatedHostGroup extends pulumi.CustomResource {
     declare public readonly memAllocationRatio: pulumi.Output<number>;
     /**
      * Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-     * **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+     *
+     * > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
      */
     declare public readonly openPermission: pulumi.Output<boolean>;
     /**
@@ -180,7 +185,7 @@ export interface DedicatedHostGroupState {
      */
     allocationPolicy?: pulumi.Input<string | undefined>;
     /**
-     * The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      */
     cpuAllocationRatio?: pulumi.Input<number | undefined>;
     /**
@@ -188,11 +193,15 @@ export interface DedicatedHostGroupState {
      */
     dedicatedHostGroupDesc?: pulumi.Input<string | undefined>;
     /**
-     * The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+     * The Disk Allocation Ratio of the Dedicated Host Group.
+     *
+     * > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
      */
     diskAllocationRatio?: pulumi.Input<number | undefined>;
     /**
-     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+     *
+     * > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
@@ -205,7 +214,8 @@ export interface DedicatedHostGroupState {
     memAllocationRatio?: pulumi.Input<number | undefined>;
     /**
      * Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-     * **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+     *
+     * > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
      */
     openPermission?: pulumi.Input<boolean | undefined>;
     /**
@@ -223,7 +233,7 @@ export interface DedicatedHostGroupArgs {
      */
     allocationPolicy?: pulumi.Input<string | undefined>;
     /**
-     * The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+     * The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
      */
     cpuAllocationRatio?: pulumi.Input<number | undefined>;
     /**
@@ -231,11 +241,15 @@ export interface DedicatedHostGroupArgs {
      */
     dedicatedHostGroupDesc?: pulumi.Input<string | undefined>;
     /**
-     * The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+     * The Disk Allocation Ratio of the Dedicated Host Group.
+     *
+     * > **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
      */
     diskAllocationRatio?: pulumi.Input<number | undefined>;
     /**
-     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+     * Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `alisql`, `tair`, `mssql`.
+     *
+     * > **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
      */
     engine: pulumi.Input<string>;
     /**
@@ -248,7 +262,8 @@ export interface DedicatedHostGroupArgs {
     memAllocationRatio?: pulumi.Input<number | undefined>;
     /**
      * Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `true` and `false`.
-     * **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
+     *
+     * > **NOTE:** The `openPermission` should be `true` when `engine = "SQLServer"`
      */
     openPermission?: pulumi.Input<boolean | undefined>;
     /**

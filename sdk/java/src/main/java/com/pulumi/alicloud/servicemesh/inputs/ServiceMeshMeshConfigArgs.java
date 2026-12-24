@@ -16,6 +16,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Boolean;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -146,14 +147,14 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Out to the traffic policy
+     * Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
      * 
      */
     @Import(name="outboundTrafficPolicy")
     private @Nullable Output<String> outboundTrafficPolicy;
 
     /**
-     * @return Out to the traffic policy
+     * @return Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
      * 
      */
     public Optional<Output<String>> outboundTrafficPolicy() {
@@ -179,15 +180,15 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
      * Prometheus configuration
      * 
      */
-    @Import(name="prometheus")
-    private @Nullable Output<ServiceMeshMeshConfigPrometheusArgs> prometheus;
+    @Import(name="prometheuses")
+    private @Nullable Output<List<ServiceMeshMeshConfigPrometheusArgs>> prometheuses;
 
     /**
      * @return Prometheus configuration
      * 
      */
-    public Optional<Output<ServiceMeshMeshConfigPrometheusArgs>> prometheus() {
-        return Optional.ofNullable(this.prometheus);
+    public Optional<Output<List<ServiceMeshMeshConfigPrometheusArgs>>> prometheuses() {
+        return Optional.ofNullable(this.prometheuses);
     }
 
     /**
@@ -263,7 +264,7 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         this.opa = $.opa;
         this.outboundTrafficPolicy = $.outboundTrafficPolicy;
         this.pilot = $.pilot;
-        this.prometheus = $.prometheus;
+        this.prometheuses = $.prometheuses;
         this.proxy = $.proxy;
         this.sidecarInjector = $.sidecarInjector;
         this.telemetry = $.telemetry;
@@ -457,7 +458,7 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param outboundTrafficPolicy Out to the traffic policy
+         * @param outboundTrafficPolicy Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
          * 
          * @return builder
          * 
@@ -468,7 +469,7 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param outboundTrafficPolicy Out to the traffic policy
+         * @param outboundTrafficPolicy Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
          * 
          * @return builder
          * 
@@ -499,24 +500,34 @@ public final class ServiceMeshMeshConfigArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param prometheus Prometheus configuration
+         * @param prometheuses Prometheus configuration
          * 
          * @return builder
          * 
          */
-        public Builder prometheus(@Nullable Output<ServiceMeshMeshConfigPrometheusArgs> prometheus) {
-            $.prometheus = prometheus;
+        public Builder prometheuses(@Nullable Output<List<ServiceMeshMeshConfigPrometheusArgs>> prometheuses) {
+            $.prometheuses = prometheuses;
             return this;
         }
 
         /**
-         * @param prometheus Prometheus configuration
+         * @param prometheuses Prometheus configuration
          * 
          * @return builder
          * 
          */
-        public Builder prometheus(ServiceMeshMeshConfigPrometheusArgs prometheus) {
-            return prometheus(Output.of(prometheus));
+        public Builder prometheuses(List<ServiceMeshMeshConfigPrometheusArgs> prometheuses) {
+            return prometheuses(Output.of(prometheuses));
+        }
+
+        /**
+         * @param prometheuses Prometheus configuration
+         * 
+         * @return builder
+         * 
+         */
+        public Builder prometheuses(ServiceMeshMeshConfigPrometheusArgs... prometheuses) {
+            return prometheuses(List.of(prometheuses));
         }
 
         /**

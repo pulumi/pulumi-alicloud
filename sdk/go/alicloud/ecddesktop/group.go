@@ -132,59 +132,59 @@ type Group struct {
 	BundleId pulumi.StringOutput `pulumi:"bundleId"`
 	// The remarks of the desktop group.
 	Comments pulumi.StringPtrOutput `pulumi:"comments"`
-	// The number of vCPUs.
+	// (Int) The number of vCPUs.
 	Cpu pulumi.IntOutput `pulumi:"cpu"`
-	// The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+	// (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The ID of the Alibaba Cloud account that created the desktop group.
+	// (String) The ID of the Alibaba Cloud account that created the desktop group.
 	Creator pulumi.StringOutput `pulumi:"creator"`
-	// The category of the data disk.
+	// (String) The category of the data disk.
 	DataDiskCategory pulumi.StringOutput `pulumi:"dataDiskCategory"`
-	// The size of the data disk. Unit: GiB.
+	// (String) The size of the data disk. Unit: GiB.
 	DataDiskSize pulumi.StringOutput `pulumi:"dataDiskSize"`
 	// The name of the desktop group. The name must be 1 to 30 characters in length, and can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter but cannot start with `http://` or `https://`.
 	DesktopGroupName pulumi.StringPtrOutput `pulumi:"desktopGroupName"`
 	// The ID of the directory. This parameter is not publicly available yet.
 	DirectoryId pulumi.StringOutput `pulumi:"directoryId"`
-	// The type of the directory.
+	// (String) The type of the directory.
 	DirectoryType pulumi.StringOutput `pulumi:"directoryType"`
 	// The list of IDs of the end users authorized to use the desktop group. Reordering the IDs does not change the authorized users, and the configured order is kept after apply.
 	EndUserIds pulumi.StringArrayOutput `pulumi:"endUserIds"`
-	// The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+	// (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
 	ExpiredTime pulumi.StringOutput `pulumi:"expiredTime"`
-	// The number of GPUs.
+	// (Float) The number of GPUs.
 	GpuCount pulumi.Float64Output `pulumi:"gpuCount"`
-	// The GPU specifications.
+	// (String) The GPU specifications.
 	GpuSpec pulumi.StringOutput `pulumi:"gpuSpec"`
 	// The retention duration of a session after it is disconnected. Unit: milliseconds. Valid values: `180000` to `345600000`. `0` indicates that the session is always retained. If the user does not reconnect within the retention duration, the session is logged off and unsaved data is destroyed.
 	KeepDuration pulumi.IntOutput `pulumi:"keepDuration"`
 	// The maximum number of cloud desktops that the pay-as-you-go desktop group can contain. Valid values: `0` to `500`.
 	MaxDesktopsCount pulumi.IntOutput `pulumi:"maxDesktopsCount"`
-	// The memory size. Unit: MiB.
+	// (Int) The memory size. Unit: MiB.
 	Memory pulumi.IntOutput `pulumi:"memory"`
 	// The minimum number of cloud desktops that the pay-as-you-go desktop group automatically creates. Valid values: `0` to the value of `maxDesktopsCount`.
 	MinDesktopsCount pulumi.IntOutput `pulumi:"minDesktopsCount"`
 	// The ID of the office network to which the desktop group belongs.
 	OfficeSiteId pulumi.StringOutput `pulumi:"officeSiteId"`
-	// The name of the office network.
+	// (String) The name of the office network.
 	OfficeSiteName pulumi.StringOutput `pulumi:"officeSiteName"`
-	// The type of the account system of the office network.
+	// (String) The type of the account system of the office network.
 	OfficeSiteType pulumi.StringOutput `pulumi:"officeSiteType"`
-	// The name of the desktop template.
+	// (String) The name of the desktop template.
 	OwnBundleName pulumi.StringOutput `pulumi:"ownBundleName"`
 	// The billing method of the desktop group. Valid values: `PostPaid`. If it is not set, the desktop group is created with the `PostPaid` billing method. **Note: The parameter is immutable after resource creation.**
 	PayType pulumi.StringOutput `pulumi:"payType"`
 	// The ID of the policy group associated with the desktop group.
 	PolicyGroupId pulumi.StringOutput `pulumi:"policyGroupId"`
-	// The name of the policy group.
+	// (String) The name of the policy group.
 	PolicyGroupName pulumi.StringOutput `pulumi:"policyGroupName"`
-	// The type of the resource.
+	// (Int) The type of the resource.
 	ResType pulumi.IntOutput `pulumi:"resType"`
 	// The ID of the scaling policy. This parameter is not publicly available yet.
 	ScaleStrategyId pulumi.StringPtrOutput `pulumi:"scaleStrategyId"`
-	// The category of the system disk.
+	// (String) The category of the system disk.
 	SystemDiskCategory pulumi.StringOutput `pulumi:"systemDiskCategory"`
-	// The size of the system disk. Unit: GiB.
+	// (Int) The size of the system disk. Unit: GiB.
 	SystemDiskSize pulumi.IntOutput `pulumi:"systemDiskSize"`
 }
 
@@ -235,59 +235,59 @@ type groupState struct {
 	BundleId *string `pulumi:"bundleId"`
 	// The remarks of the desktop group.
 	Comments *string `pulumi:"comments"`
-	// The number of vCPUs.
+	// (Int) The number of vCPUs.
 	Cpu *int `pulumi:"cpu"`
-	// The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+	// (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
 	CreateTime *string `pulumi:"createTime"`
-	// The ID of the Alibaba Cloud account that created the desktop group.
+	// (String) The ID of the Alibaba Cloud account that created the desktop group.
 	Creator *string `pulumi:"creator"`
-	// The category of the data disk.
+	// (String) The category of the data disk.
 	DataDiskCategory *string `pulumi:"dataDiskCategory"`
-	// The size of the data disk. Unit: GiB.
+	// (String) The size of the data disk. Unit: GiB.
 	DataDiskSize *string `pulumi:"dataDiskSize"`
 	// The name of the desktop group. The name must be 1 to 30 characters in length, and can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter but cannot start with `http://` or `https://`.
 	DesktopGroupName *string `pulumi:"desktopGroupName"`
 	// The ID of the directory. This parameter is not publicly available yet.
 	DirectoryId *string `pulumi:"directoryId"`
-	// The type of the directory.
+	// (String) The type of the directory.
 	DirectoryType *string `pulumi:"directoryType"`
 	// The list of IDs of the end users authorized to use the desktop group. Reordering the IDs does not change the authorized users, and the configured order is kept after apply.
 	EndUserIds []string `pulumi:"endUserIds"`
-	// The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+	// (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
 	ExpiredTime *string `pulumi:"expiredTime"`
-	// The number of GPUs.
+	// (Float) The number of GPUs.
 	GpuCount *float64 `pulumi:"gpuCount"`
-	// The GPU specifications.
+	// (String) The GPU specifications.
 	GpuSpec *string `pulumi:"gpuSpec"`
 	// The retention duration of a session after it is disconnected. Unit: milliseconds. Valid values: `180000` to `345600000`. `0` indicates that the session is always retained. If the user does not reconnect within the retention duration, the session is logged off and unsaved data is destroyed.
 	KeepDuration *int `pulumi:"keepDuration"`
 	// The maximum number of cloud desktops that the pay-as-you-go desktop group can contain. Valid values: `0` to `500`.
 	MaxDesktopsCount *int `pulumi:"maxDesktopsCount"`
-	// The memory size. Unit: MiB.
+	// (Int) The memory size. Unit: MiB.
 	Memory *int `pulumi:"memory"`
 	// The minimum number of cloud desktops that the pay-as-you-go desktop group automatically creates. Valid values: `0` to the value of `maxDesktopsCount`.
 	MinDesktopsCount *int `pulumi:"minDesktopsCount"`
 	// The ID of the office network to which the desktop group belongs.
 	OfficeSiteId *string `pulumi:"officeSiteId"`
-	// The name of the office network.
+	// (String) The name of the office network.
 	OfficeSiteName *string `pulumi:"officeSiteName"`
-	// The type of the account system of the office network.
+	// (String) The type of the account system of the office network.
 	OfficeSiteType *string `pulumi:"officeSiteType"`
-	// The name of the desktop template.
+	// (String) The name of the desktop template.
 	OwnBundleName *string `pulumi:"ownBundleName"`
 	// The billing method of the desktop group. Valid values: `PostPaid`. If it is not set, the desktop group is created with the `PostPaid` billing method. **Note: The parameter is immutable after resource creation.**
 	PayType *string `pulumi:"payType"`
 	// The ID of the policy group associated with the desktop group.
 	PolicyGroupId *string `pulumi:"policyGroupId"`
-	// The name of the policy group.
+	// (String) The name of the policy group.
 	PolicyGroupName *string `pulumi:"policyGroupName"`
-	// The type of the resource.
+	// (Int) The type of the resource.
 	ResType *int `pulumi:"resType"`
 	// The ID of the scaling policy. This parameter is not publicly available yet.
 	ScaleStrategyId *string `pulumi:"scaleStrategyId"`
-	// The category of the system disk.
+	// (String) The category of the system disk.
 	SystemDiskCategory *string `pulumi:"systemDiskCategory"`
-	// The size of the system disk. Unit: GiB.
+	// (Int) The size of the system disk. Unit: GiB.
 	SystemDiskSize *int `pulumi:"systemDiskSize"`
 }
 
@@ -300,59 +300,59 @@ type GroupState struct {
 	BundleId pulumi.StringPtrInput
 	// The remarks of the desktop group.
 	Comments pulumi.StringPtrInput
-	// The number of vCPUs.
+	// (Int) The number of vCPUs.
 	Cpu pulumi.IntPtrInput
-	// The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+	// (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
 	CreateTime pulumi.StringPtrInput
-	// The ID of the Alibaba Cloud account that created the desktop group.
+	// (String) The ID of the Alibaba Cloud account that created the desktop group.
 	Creator pulumi.StringPtrInput
-	// The category of the data disk.
+	// (String) The category of the data disk.
 	DataDiskCategory pulumi.StringPtrInput
-	// The size of the data disk. Unit: GiB.
+	// (String) The size of the data disk. Unit: GiB.
 	DataDiskSize pulumi.StringPtrInput
 	// The name of the desktop group. The name must be 1 to 30 characters in length, and can contain letters, digits, colons (:), underscores (_), periods (.), and hyphens (-). It must start with a letter but cannot start with `http://` or `https://`.
 	DesktopGroupName pulumi.StringPtrInput
 	// The ID of the directory. This parameter is not publicly available yet.
 	DirectoryId pulumi.StringPtrInput
-	// The type of the directory.
+	// (String) The type of the directory.
 	DirectoryType pulumi.StringPtrInput
 	// The list of IDs of the end users authorized to use the desktop group. Reordering the IDs does not change the authorized users, and the configured order is kept after apply.
 	EndUserIds pulumi.StringArrayInput
-	// The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+	// (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
 	ExpiredTime pulumi.StringPtrInput
-	// The number of GPUs.
+	// (Float) The number of GPUs.
 	GpuCount pulumi.Float64PtrInput
-	// The GPU specifications.
+	// (String) The GPU specifications.
 	GpuSpec pulumi.StringPtrInput
 	// The retention duration of a session after it is disconnected. Unit: milliseconds. Valid values: `180000` to `345600000`. `0` indicates that the session is always retained. If the user does not reconnect within the retention duration, the session is logged off and unsaved data is destroyed.
 	KeepDuration pulumi.IntPtrInput
 	// The maximum number of cloud desktops that the pay-as-you-go desktop group can contain. Valid values: `0` to `500`.
 	MaxDesktopsCount pulumi.IntPtrInput
-	// The memory size. Unit: MiB.
+	// (Int) The memory size. Unit: MiB.
 	Memory pulumi.IntPtrInput
 	// The minimum number of cloud desktops that the pay-as-you-go desktop group automatically creates. Valid values: `0` to the value of `maxDesktopsCount`.
 	MinDesktopsCount pulumi.IntPtrInput
 	// The ID of the office network to which the desktop group belongs.
 	OfficeSiteId pulumi.StringPtrInput
-	// The name of the office network.
+	// (String) The name of the office network.
 	OfficeSiteName pulumi.StringPtrInput
-	// The type of the account system of the office network.
+	// (String) The type of the account system of the office network.
 	OfficeSiteType pulumi.StringPtrInput
-	// The name of the desktop template.
+	// (String) The name of the desktop template.
 	OwnBundleName pulumi.StringPtrInput
 	// The billing method of the desktop group. Valid values: `PostPaid`. If it is not set, the desktop group is created with the `PostPaid` billing method. **Note: The parameter is immutable after resource creation.**
 	PayType pulumi.StringPtrInput
 	// The ID of the policy group associated with the desktop group.
 	PolicyGroupId pulumi.StringPtrInput
-	// The name of the policy group.
+	// (String) The name of the policy group.
 	PolicyGroupName pulumi.StringPtrInput
-	// The type of the resource.
+	// (Int) The type of the resource.
 	ResType pulumi.IntPtrInput
 	// The ID of the scaling policy. This parameter is not publicly available yet.
 	ScaleStrategyId pulumi.StringPtrInput
-	// The category of the system disk.
+	// (String) The category of the system disk.
 	SystemDiskCategory pulumi.StringPtrInput
-	// The size of the system disk. Unit: GiB.
+	// (Int) The size of the system disk. Unit: GiB.
 	SystemDiskSize pulumi.IntPtrInput
 }
 
@@ -536,27 +536,27 @@ func (o GroupOutput) Comments() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.Comments }).(pulumi.StringPtrOutput)
 }
 
-// The number of vCPUs.
+// (Int) The number of vCPUs.
 func (o GroupOutput) Cpu() pulumi.IntOutput {
 	return o.ApplyT(func(v *Group) pulumi.IntOutput { return v.Cpu }).(pulumi.IntOutput)
 }
 
-// The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+// (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
 func (o GroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account that created the desktop group.
+// (String) The ID of the Alibaba Cloud account that created the desktop group.
 func (o GroupOutput) Creator() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.Creator }).(pulumi.StringOutput)
 }
 
-// The category of the data disk.
+// (String) The category of the data disk.
 func (o GroupOutput) DataDiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.DataDiskCategory }).(pulumi.StringOutput)
 }
 
-// The size of the data disk. Unit: GiB.
+// (String) The size of the data disk. Unit: GiB.
 func (o GroupOutput) DataDiskSize() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.DataDiskSize }).(pulumi.StringOutput)
 }
@@ -571,7 +571,7 @@ func (o GroupOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// The type of the directory.
+// (String) The type of the directory.
 func (o GroupOutput) DirectoryType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.DirectoryType }).(pulumi.StringOutput)
 }
@@ -581,17 +581,17 @@ func (o GroupOutput) EndUserIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringArrayOutput { return v.EndUserIds }).(pulumi.StringArrayOutput)
 }
 
-// The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+// (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
 func (o GroupOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The number of GPUs.
+// (Float) The number of GPUs.
 func (o GroupOutput) GpuCount() pulumi.Float64Output {
 	return o.ApplyT(func(v *Group) pulumi.Float64Output { return v.GpuCount }).(pulumi.Float64Output)
 }
 
-// The GPU specifications.
+// (String) The GPU specifications.
 func (o GroupOutput) GpuSpec() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.GpuSpec }).(pulumi.StringOutput)
 }
@@ -606,7 +606,7 @@ func (o GroupOutput) MaxDesktopsCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Group) pulumi.IntOutput { return v.MaxDesktopsCount }).(pulumi.IntOutput)
 }
 
-// The memory size. Unit: MiB.
+// (Int) The memory size. Unit: MiB.
 func (o GroupOutput) Memory() pulumi.IntOutput {
 	return o.ApplyT(func(v *Group) pulumi.IntOutput { return v.Memory }).(pulumi.IntOutput)
 }
@@ -621,17 +621,17 @@ func (o GroupOutput) OfficeSiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.OfficeSiteId }).(pulumi.StringOutput)
 }
 
-// The name of the office network.
+// (String) The name of the office network.
 func (o GroupOutput) OfficeSiteName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.OfficeSiteName }).(pulumi.StringOutput)
 }
 
-// The type of the account system of the office network.
+// (String) The type of the account system of the office network.
 func (o GroupOutput) OfficeSiteType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.OfficeSiteType }).(pulumi.StringOutput)
 }
 
-// The name of the desktop template.
+// (String) The name of the desktop template.
 func (o GroupOutput) OwnBundleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.OwnBundleName }).(pulumi.StringOutput)
 }
@@ -646,12 +646,12 @@ func (o GroupOutput) PolicyGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.PolicyGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the policy group.
+// (String) The name of the policy group.
 func (o GroupOutput) PolicyGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.PolicyGroupName }).(pulumi.StringOutput)
 }
 
-// The type of the resource.
+// (Int) The type of the resource.
 func (o GroupOutput) ResType() pulumi.IntOutput {
 	return o.ApplyT(func(v *Group) pulumi.IntOutput { return v.ResType }).(pulumi.IntOutput)
 }
@@ -661,12 +661,12 @@ func (o GroupOutput) ScaleStrategyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringPtrOutput { return v.ScaleStrategyId }).(pulumi.StringPtrOutput)
 }
 
-// The category of the system disk.
+// (String) The category of the system disk.
 func (o GroupOutput) SystemDiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *Group) pulumi.StringOutput { return v.SystemDiskCategory }).(pulumi.StringOutput)
 }
 
-// The size of the system disk. Unit: GiB.
+// (Int) The size of the system disk. Unit: GiB.
 func (o GroupOutput) SystemDiskSize() pulumi.IntOutput {
 	return o.ApplyT(func(v *Group) pulumi.IntOutput { return v.SystemDiskSize }).(pulumi.IntOutput)
 }

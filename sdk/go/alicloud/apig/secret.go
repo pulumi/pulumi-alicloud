@@ -124,25 +124,27 @@ import (
 type Secret struct {
 	pulumi.CustomResourceState
 
-	// The creation timestamp of the secret.
+	// (Int) The creation timestamp of the secret.
 	CreateTimestamp pulumi.IntOutput `pulumi:"createTimestamp"`
 	// The secret description.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The gateway type.
+	// The gateway type. Supported values:
+	// - `API`: API gateway.
+	// - `AI`: AI gateway.
 	GatewayType pulumi.StringOutput `pulumi:"gatewayType"`
 	// The KMS config of the secret. See `kmsConfig` below.
 	KmsConfig SecretKmsConfigOutput `pulumi:"kmsConfig"`
 	// The secret name.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// The reference count of the secret.
+	// (Int) The reference count of the secret.
 	ReferenceCount pulumi.IntOutput `pulumi:"referenceCount"`
 	// The KMS credential value.
 	SecretData pulumi.StringOutput `pulumi:"secretData"`
 	// The source of the key.
 	SecretSource pulumi.StringOutput `pulumi:"secretSource"`
-	// The status of the secret.
+	// (String) The status of the secret.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The update timestamp of the secret.
+	// (Int) The update timestamp of the secret.
 	UpdateTimestamp pulumi.IntOutput `pulumi:"updateTimestamp"`
 }
 
@@ -195,48 +197,52 @@ func GetSecret(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Secret resources.
 type secretState struct {
-	// The creation timestamp of the secret.
+	// (Int) The creation timestamp of the secret.
 	CreateTimestamp *int `pulumi:"createTimestamp"`
 	// The secret description.
 	Description *string `pulumi:"description"`
-	// The gateway type.
+	// The gateway type. Supported values:
+	// - `API`: API gateway.
+	// - `AI`: AI gateway.
 	GatewayType *string `pulumi:"gatewayType"`
 	// The KMS config of the secret. See `kmsConfig` below.
 	KmsConfig *SecretKmsConfig `pulumi:"kmsConfig"`
 	// The secret name.
 	Name *string `pulumi:"name"`
-	// The reference count of the secret.
+	// (Int) The reference count of the secret.
 	ReferenceCount *int `pulumi:"referenceCount"`
 	// The KMS credential value.
 	SecretData *string `pulumi:"secretData"`
 	// The source of the key.
 	SecretSource *string `pulumi:"secretSource"`
-	// The status of the secret.
+	// (String) The status of the secret.
 	Status *string `pulumi:"status"`
-	// The update timestamp of the secret.
+	// (Int) The update timestamp of the secret.
 	UpdateTimestamp *int `pulumi:"updateTimestamp"`
 }
 
 type SecretState struct {
-	// The creation timestamp of the secret.
+	// (Int) The creation timestamp of the secret.
 	CreateTimestamp pulumi.IntPtrInput
 	// The secret description.
 	Description pulumi.StringPtrInput
-	// The gateway type.
+	// The gateway type. Supported values:
+	// - `API`: API gateway.
+	// - `AI`: AI gateway.
 	GatewayType pulumi.StringPtrInput
 	// The KMS config of the secret. See `kmsConfig` below.
 	KmsConfig SecretKmsConfigPtrInput
 	// The secret name.
 	Name pulumi.StringPtrInput
-	// The reference count of the secret.
+	// (Int) The reference count of the secret.
 	ReferenceCount pulumi.IntPtrInput
 	// The KMS credential value.
 	SecretData pulumi.StringPtrInput
 	// The source of the key.
 	SecretSource pulumi.StringPtrInput
-	// The status of the secret.
+	// (String) The status of the secret.
 	Status pulumi.StringPtrInput
-	// The update timestamp of the secret.
+	// (Int) The update timestamp of the secret.
 	UpdateTimestamp pulumi.IntPtrInput
 }
 
@@ -253,7 +259,9 @@ func SecretExists(ctx *pulumi.Context,
 type secretArgs struct {
 	// The secret description.
 	Description *string `pulumi:"description"`
-	// The gateway type.
+	// The gateway type. Supported values:
+	// - `API`: API gateway.
+	// - `AI`: AI gateway.
 	GatewayType string `pulumi:"gatewayType"`
 	// The KMS config of the secret. See `kmsConfig` below.
 	KmsConfig SecretKmsConfig `pulumi:"kmsConfig"`
@@ -269,7 +277,9 @@ type secretArgs struct {
 type SecretArgs struct {
 	// The secret description.
 	Description pulumi.StringPtrInput
-	// The gateway type.
+	// The gateway type. Supported values:
+	// - `API`: API gateway.
+	// - `AI`: AI gateway.
 	GatewayType pulumi.StringInput
 	// The KMS config of the secret. See `kmsConfig` below.
 	KmsConfig SecretKmsConfigInput
@@ -368,7 +378,7 @@ func (o SecretOutput) ToSecretOutputWithContext(ctx context.Context) SecretOutpu
 	return o
 }
 
-// The creation timestamp of the secret.
+// (Int) The creation timestamp of the secret.
 func (o SecretOutput) CreateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v *Secret) pulumi.IntOutput { return v.CreateTimestamp }).(pulumi.IntOutput)
 }
@@ -378,7 +388,9 @@ func (o SecretOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The gateway type.
+// The gateway type. Supported values:
+// - `API`: API gateway.
+// - `AI`: AI gateway.
 func (o SecretOutput) GatewayType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.GatewayType }).(pulumi.StringOutput)
 }
@@ -393,7 +405,7 @@ func (o SecretOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// The reference count of the secret.
+// (Int) The reference count of the secret.
 func (o SecretOutput) ReferenceCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Secret) pulumi.IntOutput { return v.ReferenceCount }).(pulumi.IntOutput)
 }
@@ -408,12 +420,12 @@ func (o SecretOutput) SecretSource() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.SecretSource }).(pulumi.StringOutput)
 }
 
-// The status of the secret.
+// (String) The status of the secret.
 func (o SecretOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Secret) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The update timestamp of the secret.
+// (Int) The update timestamp of the secret.
 func (o SecretOutput) UpdateTimestamp() pulumi.IntOutput {
 	return o.ApplyT(func(v *Secret) pulumi.IntOutput { return v.UpdateTimestamp }).(pulumi.IntOutput)
 }

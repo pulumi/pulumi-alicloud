@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathResult
     {
         /// <summary>
-        /// File content.
+        /// (String) File content.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// File mode.
+        /// (Int) File mode.
         /// </summary>
         public readonly int Mode;
         /// <summary>
-        /// Destination path.
+        /// (String) Destination path.
         /// </summary>
         public readonly string Path;
 

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetElasticityAssurancesResult {
     /**
-     * @return A list of Elasticity Assurance Entries. Each element contains the following attributes:
+     * @return A list of Elasticity Assurance Entries.
      * 
      */
     private List<GetElasticityAssurancesAssurance> assurances;
@@ -26,31 +26,31 @@ public final class GetElasticityAssurancesResult {
      */
     private String id;
     /**
-     * @return A list of Elasticity Assurance IDs.
+     * @return (List) A list of Elasticity Assurance IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     private @Nullable List<String> privatePoolOptionsIds;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+     * @return (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A mapping of tags to assign to the Capacity Reservation.
+     * @return (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetElasticityAssurancesResult() {}
     /**
-     * @return A list of Elasticity Assurance Entries. Each element contains the following attributes:
+     * @return A list of Elasticity Assurance Entries.
      * 
      */
     public List<GetElasticityAssurancesAssurance> assurances() {
@@ -64,7 +64,7 @@ public final class GetElasticityAssurancesResult {
         return this.id;
     }
     /**
-     * @return A list of Elasticity Assurance IDs.
+     * @return (List) A list of Elasticity Assurance IDs.
      * 
      */
     public List<String> ids() {
@@ -77,21 +77,21 @@ public final class GetElasticityAssurancesResult {
         return this.privatePoolOptionsIds == null ? List.of() : this.privatePoolOptionsIds;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+     * @return (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A mapping of tags to assign to the Capacity Reservation.
+     * @return (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
      * 
      */
     public Map<String,String> tags() {

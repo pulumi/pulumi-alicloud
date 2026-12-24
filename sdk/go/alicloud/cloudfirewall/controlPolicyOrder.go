@@ -84,8 +84,11 @@ type ControlPolicyOrder struct {
 	AclUuid pulumi.StringOutput `pulumi:"aclUuid"`
 	// The direction of the traffic to which the access control policy applies. Valid values: `in`, `out`.
 	Direction pulumi.StringOutput `pulumi:"direction"`
-	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+	//
 	// > **NOTE:** From version 1.227.1, `order` must be set.
+	//
+	// > **NOTE:** The value of `-1` indicates the lowest priority.
 	Order pulumi.IntOutput `pulumi:"order"`
 }
 
@@ -132,8 +135,11 @@ type controlPolicyOrderState struct {
 	AclUuid *string `pulumi:"aclUuid"`
 	// The direction of the traffic to which the access control policy applies. Valid values: `in`, `out`.
 	Direction *string `pulumi:"direction"`
-	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+	//
 	// > **NOTE:** From version 1.227.1, `order` must be set.
+	//
+	// > **NOTE:** The value of `-1` indicates the lowest priority.
 	Order *int `pulumi:"order"`
 }
 
@@ -142,8 +148,11 @@ type ControlPolicyOrderState struct {
 	AclUuid pulumi.StringPtrInput
 	// The direction of the traffic to which the access control policy applies. Valid values: `in`, `out`.
 	Direction pulumi.StringPtrInput
-	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+	//
 	// > **NOTE:** From version 1.227.1, `order` must be set.
+	//
+	// > **NOTE:** The value of `-1` indicates the lowest priority.
 	Order pulumi.IntPtrInput
 }
 
@@ -162,8 +171,11 @@ type controlPolicyOrderArgs struct {
 	AclUuid string `pulumi:"aclUuid"`
 	// The direction of the traffic to which the access control policy applies. Valid values: `in`, `out`.
 	Direction string `pulumi:"direction"`
-	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+	//
 	// > **NOTE:** From version 1.227.1, `order` must be set.
+	//
+	// > **NOTE:** The value of `-1` indicates the lowest priority.
 	Order int `pulumi:"order"`
 }
 
@@ -173,8 +185,11 @@ type ControlPolicyOrderArgs struct {
 	AclUuid pulumi.StringInput
 	// The direction of the traffic to which the access control policy applies. Valid values: `in`, `out`.
 	Direction pulumi.StringInput
-	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+	// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+	//
 	// > **NOTE:** From version 1.227.1, `order` must be set.
+	//
+	// > **NOTE:** The value of `-1` indicates the lowest priority.
 	Order pulumi.IntInput
 }
 
@@ -275,8 +290,11 @@ func (o ControlPolicyOrderOutput) Direction() pulumi.StringOutput {
 	return o.ApplyT(func(v *ControlPolicyOrder) pulumi.StringOutput { return v.Direction }).(pulumi.StringOutput)
 }
 
-// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+// The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+//
 // > **NOTE:** From version 1.227.1, `order` must be set.
+//
+// > **NOTE:** The value of `-1` indicates the lowest priority.
 func (o ControlPolicyOrderOutput) Order() pulumi.IntOutput {
 	return o.ApplyT(func(v *ControlPolicyOrder) pulumi.IntOutput { return v.Order }).(pulumi.IntOutput)
 }

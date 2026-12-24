@@ -120,17 +120,18 @@ export class ProtocolMountTarget extends pulumi.CustomResource {
 
     /**
      * The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      */
     declare public readonly accessGroupName: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
      * Description of the protocol service mount target. Display as the export directory name in the console.
      *
      * Limitations:
+     *
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -143,7 +144,7 @@ export class ProtocolMountTarget extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * Protocol Service Mount Target ID
+     * (String) Protocol Service Mount Target ID
      */
     declare public /*out*/ readonly exportId: pulumi.Output<string>;
     /**
@@ -154,6 +155,7 @@ export class ProtocolMountTarget extends pulumi.CustomResource {
      * The ID of the Fileset to be mounted.
      *
      * Limitations:
+     *
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -163,11 +165,13 @@ export class ProtocolMountTarget extends pulumi.CustomResource {
      * The path of the CPFS directory to be mounted.
      *
      * Limitations:
+     *
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      *
      * Format:
+     *
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -178,7 +182,7 @@ export class ProtocolMountTarget extends pulumi.CustomResource {
      */
     declare public readonly protocolServiceId: pulumi.Output<string>;
     /**
-     * Status
+     * (String) Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -254,17 +258,18 @@ export class ProtocolMountTarget extends pulumi.CustomResource {
 export interface ProtocolMountTargetState {
     /**
      * The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      */
     accessGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
      * Description of the protocol service mount target. Display as the export directory name in the console.
      *
      * Limitations:
+     *
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -277,7 +282,7 @@ export interface ProtocolMountTargetState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * Protocol Service Mount Target ID
+     * (String) Protocol Service Mount Target ID
      */
     exportId?: pulumi.Input<string | undefined>;
     /**
@@ -288,6 +293,7 @@ export interface ProtocolMountTargetState {
      * The ID of the Fileset to be mounted.
      *
      * Limitations:
+     *
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -297,11 +303,13 @@ export interface ProtocolMountTargetState {
      * The path of the CPFS directory to be mounted.
      *
      * Limitations:
+     *
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      *
      * Format:
+     *
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.
@@ -312,7 +320,7 @@ export interface ProtocolMountTargetState {
      */
     protocolServiceId?: pulumi.Input<string | undefined>;
     /**
-     * Status
+     * (String) Status
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -336,13 +344,14 @@ export interface ProtocolMountTargetState {
 export interface ProtocolMountTargetArgs {
     /**
      * The permission group name.
-     * Default value: DEFAULT_VPC_GROUP_NAME
+     * Default value: `DEFAULT_VPC_GROUP_NAME`
      */
     accessGroupName?: pulumi.Input<string | undefined>;
     /**
      * Description of the protocol service mount target. Display as the export directory name in the console.
      *
      * Limitations:
+     *
      * - Length is 2~128 English or Chinese characters.
      * - It must start with an uppercase or lowercase letter or a Chinese character. It cannot start with http:// or https.
      * - Can contain numbers, colons (:), underscores (_), or dashes (-).
@@ -362,6 +371,7 @@ export interface ProtocolMountTargetArgs {
      * The ID of the Fileset to be mounted.
      *
      * Limitations:
+     *
      * - The Fileset must already exist.
      * - A Fileset allows only one export directory to be created.
      * - Fileset and Path can and must specify only one.
@@ -371,11 +381,13 @@ export interface ProtocolMountTargetArgs {
      * The path of the CPFS directory to be mounted.
      *
      * Limitations:
+     *
      * - The directory must be an existing directory on the CPFS.
      * - Only one export is allowed for the same directory.
      * - Fileset and Path can and must specify only one.
      *
      * Format:
+     *
      * - 1~1024 characters in length.
      * - Use UTF-8 encoding.
      * - Must start and end with a forward slash (/) and root directory is/.

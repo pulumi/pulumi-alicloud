@@ -174,12 +174,12 @@ namespace Pulumi.AliCloud.Gwlb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Zone IDs.
+        /// (List) A list of Zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Zone Entries. Each element contains the following attributes:
+        /// A list of Zone Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

@@ -18,31 +18,57 @@ from . import outputs
 __all__ = [
     'ApplicationComponent',
     'ApplicationParameter',
+    'BackupPolicyAdvancedDataPolicy',
+    'BackupPolicyAutoCreatedAdvancedDataPolicy',
     'BatchTaskTaskParam',
     'ClusterDbClusterIpArray',
     'ClusterDbRevisionVersionList',
     'ClusterParameter',
+    'CrossCloudTimeouts',
     'DynamoTableAttribute',
     'DynamoTableGlobalSecondaryIndex',
     'DynamoTableLocalSecondaryIndex',
     'DynamoTableTtl',
     'GatewayEndpoint',
     'GatewaySecurityIpArray',
+    'KnowledgeBaseTimeouts',
+    'NetworkChannelTimeouts',
     'ParameterGroupParameter',
+    'PolarFsEndpointAddressItem',
+    'SearchTimeouts',
     'GetAccountsAccountResult',
     'GetAccountsAccountDatabasePrivilegeResult',
     'GetClustersClusterResult',
     'GetClustersClusterDbNodeResult',
+    'GetCrossCloudLevelsLevelResult',
+    'GetCrossCloudRegionMappingsMappingResult',
+    'GetCrossCloudRegionsRegionResult',
+    'GetCrossCloudRegionsRegionCrossCloudZoneListResult',
     'GetDatabasesDatabaseResult',
     'GetDatabasesDatabaseAccountResult',
     'GetEndpointsEndpointResult',
     'GetEndpointsEndpointAddressItemResult',
+    'GetGatewayBudgetPoliciesPolicyResult',
+    'GetGatewayConsumerGroupsGroupResult',
+    'GetGatewayConsumersConsumerResult',
+    'GetGatewayCostRulesRuleResult',
+    'GetGatewayModelApisApiResult',
+    'GetGatewayModelServicesServiceResult',
+    'GetGatewayRateLimitPoliciesPolicyResult',
     'GetGlobalDatabaseNetworksNetworkResult',
     'GetGlobalDatabaseNetworksNetworkDbClusterResult',
+    'GetKnowledgeBasesBasisResult',
+    'GetNetworkChannelsChannelResult',
     'GetNodeClassesClassResult',
     'GetNodeClassesClassSupportedEngineResult',
     'GetNodeClassesClassSupportedEngineAvailableResourceResult',
     'GetParameterGroupsGroupResult',
+    'GetPolarFsInstancesPolarFsInstanceResult',
+    'GetSearchAutoEtlLinkResult',
+    'GetSearchDictionaryFileResult',
+    'GetSearchGlobalSecurityIpGroupRelationResult',
+    'GetSearchGroupItemResult',
+    'GetSearchPluginResult',
     'GetZonesZoneResult',
 ]
 
@@ -161,6 +187,494 @@ class ApplicationParameter(dict):
 
 
 @pulumi.output_type
+class BackupPolicyAdvancedDataPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "destType":
+            suggest = "dest_type"
+        elif key == "filterType":
+            suggest = "filter_type"
+        elif key == "retentionType":
+            suggest = "retention_type"
+        elif key == "srcType":
+            suggest = "src_type"
+        elif key == "autoCreated":
+            suggest = "auto_created"
+        elif key == "bakType":
+            suggest = "bak_type"
+        elif key == "destRegion":
+            suggest = "dest_region"
+        elif key == "dumpAction":
+            suggest = "dump_action"
+        elif key == "filterKey":
+            suggest = "filter_key"
+        elif key == "filterValue":
+            suggest = "filter_value"
+        elif key == "onlyPreserveOneEachDay":
+            suggest = "only_preserve_one_each_day"
+        elif key == "onlyPreserveOneEachHour":
+            suggest = "only_preserve_one_each_hour"
+        elif key == "policyId":
+            suggest = "policy_id"
+        elif key == "retentionValue":
+            suggest = "retention_value"
+        elif key == "srcRegion":
+            suggest = "src_region"
+        elif key == "storageClass":
+            suggest = "storage_class"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BackupPolicyAdvancedDataPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BackupPolicyAdvancedDataPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BackupPolicyAdvancedDataPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 dest_type: _builtins.str,
+                 filter_type: _builtins.str,
+                 retention_type: _builtins.str,
+                 src_type: _builtins.str,
+                 auto_created: Optional[_builtins.bool] = None,
+                 bak_type: Optional[_builtins.str] = None,
+                 dest_region: Optional[_builtins.str] = None,
+                 dump_action: Optional[_builtins.str] = None,
+                 filter_key: Optional[_builtins.str] = None,
+                 filter_value: Optional[_builtins.str] = None,
+                 only_preserve_one_each_day: Optional[_builtins.bool] = None,
+                 only_preserve_one_each_hour: Optional[_builtins.bool] = None,
+                 policy_id: Optional[_builtins.str] = None,
+                 retention_value: Optional[_builtins.str] = None,
+                 src_region: Optional[_builtins.str] = None,
+                 storage_class: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str dest_type: `level1`, `level2`, or `level2Cross`.
+        :param _builtins.str filter_type: `crontab` or `event`.
+        :param _builtins.str retention_type: `never` or `delay`.
+        :param _builtins.str src_type: `db`, `level1`, `level2`, or `level2Cross`.
+        :param _builtins.bool auto_created: Whether the service generated the rule.
+        :param _builtins.str bak_type: Backup type supplied by the service.
+        :param _builtins.str dest_region: Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        :param _builtins.str dump_action: `copy`.
+        :param _builtins.str filter_key: `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+        :param _builtins.str filter_value: Filter expression corresponding to `filter_key`.
+        :param _builtins.bool only_preserve_one_each_day: Whether to retain only one backup per day. If omitted, the service default is used.
+        :param _builtins.bool only_preserve_one_each_hour: Hourly preservation setting supplied by the service.
+        :param _builtins.str policy_id: Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+        :param _builtins.str retention_value: Retention duration in days; required when `retention_type` is `delay`.
+        :param _builtins.str src_region: Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        :param _builtins.str storage_class: Destination storage class.
+        """
+        pulumi.set(__self__, "dest_type", dest_type)
+        pulumi.set(__self__, "filter_type", filter_type)
+        pulumi.set(__self__, "retention_type", retention_type)
+        pulumi.set(__self__, "src_type", src_type)
+        if auto_created is not None:
+            pulumi.set(__self__, "auto_created", auto_created)
+        if bak_type is not None:
+            pulumi.set(__self__, "bak_type", bak_type)
+        if dest_region is not None:
+            pulumi.set(__self__, "dest_region", dest_region)
+        if dump_action is not None:
+            pulumi.set(__self__, "dump_action", dump_action)
+        if filter_key is not None:
+            pulumi.set(__self__, "filter_key", filter_key)
+        if filter_value is not None:
+            pulumi.set(__self__, "filter_value", filter_value)
+        if only_preserve_one_each_day is not None:
+            pulumi.set(__self__, "only_preserve_one_each_day", only_preserve_one_each_day)
+        if only_preserve_one_each_hour is not None:
+            pulumi.set(__self__, "only_preserve_one_each_hour", only_preserve_one_each_hour)
+        if policy_id is not None:
+            pulumi.set(__self__, "policy_id", policy_id)
+        if retention_value is not None:
+            pulumi.set(__self__, "retention_value", retention_value)
+        if src_region is not None:
+            pulumi.set(__self__, "src_region", src_region)
+        if storage_class is not None:
+            pulumi.set(__self__, "storage_class", storage_class)
+
+    @_builtins.property
+    @pulumi.getter(name="destType")
+    def dest_type(self) -> _builtins.str:
+        """
+        `level1`, `level2`, or `level2Cross`.
+        """
+        return pulumi.get(self, "dest_type")
+
+    @_builtins.property
+    @pulumi.getter(name="filterType")
+    def filter_type(self) -> _builtins.str:
+        """
+        `crontab` or `event`.
+        """
+        return pulumi.get(self, "filter_type")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionType")
+    def retention_type(self) -> _builtins.str:
+        """
+        `never` or `delay`.
+        """
+        return pulumi.get(self, "retention_type")
+
+    @_builtins.property
+    @pulumi.getter(name="srcType")
+    def src_type(self) -> _builtins.str:
+        """
+        `db`, `level1`, `level2`, or `level2Cross`.
+        """
+        return pulumi.get(self, "src_type")
+
+    @_builtins.property
+    @pulumi.getter(name="autoCreated")
+    def auto_created(self) -> Optional[_builtins.bool]:
+        """
+        Whether the service generated the rule.
+        """
+        return pulumi.get(self, "auto_created")
+
+    @_builtins.property
+    @pulumi.getter(name="bakType")
+    def bak_type(self) -> Optional[_builtins.str]:
+        """
+        Backup type supplied by the service.
+        """
+        return pulumi.get(self, "bak_type")
+
+    @_builtins.property
+    @pulumi.getter(name="destRegion")
+    def dest_region(self) -> Optional[_builtins.str]:
+        """
+        Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        """
+        return pulumi.get(self, "dest_region")
+
+    @_builtins.property
+    @pulumi.getter(name="dumpAction")
+    def dump_action(self) -> Optional[_builtins.str]:
+        """
+        `copy`.
+        """
+        return pulumi.get(self, "dump_action")
+
+    @_builtins.property
+    @pulumi.getter(name="filterKey")
+    def filter_key(self) -> Optional[_builtins.str]:
+        """
+        `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+        """
+        return pulumi.get(self, "filter_key")
+
+    @_builtins.property
+    @pulumi.getter(name="filterValue")
+    def filter_value(self) -> Optional[_builtins.str]:
+        """
+        Filter expression corresponding to `filter_key`.
+        """
+        return pulumi.get(self, "filter_value")
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachDay")
+    def only_preserve_one_each_day(self) -> Optional[_builtins.bool]:
+        """
+        Whether to retain only one backup per day. If omitted, the service default is used.
+        """
+        return pulumi.get(self, "only_preserve_one_each_day")
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachHour")
+    def only_preserve_one_each_hour(self) -> Optional[_builtins.bool]:
+        """
+        Hourly preservation setting supplied by the service.
+        """
+        return pulumi.get(self, "only_preserve_one_each_hour")
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> Optional[_builtins.str]:
+        """
+        Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionValue")
+    def retention_value(self) -> Optional[_builtins.str]:
+        """
+        Retention duration in days; required when `retention_type` is `delay`.
+        """
+        return pulumi.get(self, "retention_value")
+
+    @_builtins.property
+    @pulumi.getter(name="srcRegion")
+    def src_region(self) -> Optional[_builtins.str]:
+        """
+        Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+        """
+        return pulumi.get(self, "src_region")
+
+    @_builtins.property
+    @pulumi.getter(name="storageClass")
+    def storage_class(self) -> Optional[_builtins.str]:
+        """
+        Destination storage class.
+        """
+        return pulumi.get(self, "storage_class")
+
+
+@pulumi.output_type
+class BackupPolicyAutoCreatedAdvancedDataPolicy(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "autoCreated":
+            suggest = "auto_created"
+        elif key == "bakType":
+            suggest = "bak_type"
+        elif key == "destRegion":
+            suggest = "dest_region"
+        elif key == "destType":
+            suggest = "dest_type"
+        elif key == "dumpAction":
+            suggest = "dump_action"
+        elif key == "filterKey":
+            suggest = "filter_key"
+        elif key == "filterType":
+            suggest = "filter_type"
+        elif key == "filterValue":
+            suggest = "filter_value"
+        elif key == "onlyPreserveOneEachDay":
+            suggest = "only_preserve_one_each_day"
+        elif key == "onlyPreserveOneEachHour":
+            suggest = "only_preserve_one_each_hour"
+        elif key == "policyId":
+            suggest = "policy_id"
+        elif key == "retentionType":
+            suggest = "retention_type"
+        elif key == "retentionValue":
+            suggest = "retention_value"
+        elif key == "srcRegion":
+            suggest = "src_region"
+        elif key == "srcType":
+            suggest = "src_type"
+        elif key == "storageClass":
+            suggest = "storage_class"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in BackupPolicyAutoCreatedAdvancedDataPolicy. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        BackupPolicyAutoCreatedAdvancedDataPolicy.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        BackupPolicyAutoCreatedAdvancedDataPolicy.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 auto_created: Optional[_builtins.bool] = None,
+                 bak_type: Optional[_builtins.str] = None,
+                 dest_region: Optional[_builtins.str] = None,
+                 dest_type: Optional[_builtins.str] = None,
+                 dump_action: Optional[_builtins.str] = None,
+                 filter_key: Optional[_builtins.str] = None,
+                 filter_type: Optional[_builtins.str] = None,
+                 filter_value: Optional[_builtins.str] = None,
+                 only_preserve_one_each_day: Optional[_builtins.bool] = None,
+                 only_preserve_one_each_hour: Optional[_builtins.bool] = None,
+                 policy_id: Optional[_builtins.str] = None,
+                 retention_type: Optional[_builtins.str] = None,
+                 retention_value: Optional[_builtins.str] = None,
+                 src_region: Optional[_builtins.str] = None,
+                 src_type: Optional[_builtins.str] = None,
+                 storage_class: Optional[_builtins.str] = None):
+        """
+        :param _builtins.bool auto_created: (Bool) Whether the service generated the rule.
+        :param _builtins.str bak_type: (String) Backup type.
+        :param _builtins.str dest_region: (String) Destination region.
+        :param _builtins.str dest_type: (String) Destination type.
+        :param _builtins.str dump_action: (String) Method for converting level-1 backups to level-2 backups.
+        :param _builtins.str filter_key: (String) Scheduling key.
+        :param _builtins.str filter_type: (String) Scheduling type.
+        :param _builtins.str filter_value: (String) Scheduling expression.
+        :param _builtins.bool only_preserve_one_each_day: (Bool) Whether only one backup is retained per day.
+        :param _builtins.bool only_preserve_one_each_hour: (Bool) Hourly preservation setting.
+        :param _builtins.str policy_id: (String) Service-assigned rule ID.
+        :param _builtins.str retention_type: (String) Retention period type.
+        :param _builtins.str retention_value: (String) Retention duration in days.
+        :param _builtins.str src_region: (String) Source region.
+        :param _builtins.str src_type: (String) Source type.
+        :param _builtins.str storage_class: (String) Destination storage class.
+        """
+        if auto_created is not None:
+            pulumi.set(__self__, "auto_created", auto_created)
+        if bak_type is not None:
+            pulumi.set(__self__, "bak_type", bak_type)
+        if dest_region is not None:
+            pulumi.set(__self__, "dest_region", dest_region)
+        if dest_type is not None:
+            pulumi.set(__self__, "dest_type", dest_type)
+        if dump_action is not None:
+            pulumi.set(__self__, "dump_action", dump_action)
+        if filter_key is not None:
+            pulumi.set(__self__, "filter_key", filter_key)
+        if filter_type is not None:
+            pulumi.set(__self__, "filter_type", filter_type)
+        if filter_value is not None:
+            pulumi.set(__self__, "filter_value", filter_value)
+        if only_preserve_one_each_day is not None:
+            pulumi.set(__self__, "only_preserve_one_each_day", only_preserve_one_each_day)
+        if only_preserve_one_each_hour is not None:
+            pulumi.set(__self__, "only_preserve_one_each_hour", only_preserve_one_each_hour)
+        if policy_id is not None:
+            pulumi.set(__self__, "policy_id", policy_id)
+        if retention_type is not None:
+            pulumi.set(__self__, "retention_type", retention_type)
+        if retention_value is not None:
+            pulumi.set(__self__, "retention_value", retention_value)
+        if src_region is not None:
+            pulumi.set(__self__, "src_region", src_region)
+        if src_type is not None:
+            pulumi.set(__self__, "src_type", src_type)
+        if storage_class is not None:
+            pulumi.set(__self__, "storage_class", storage_class)
+
+    @_builtins.property
+    @pulumi.getter(name="autoCreated")
+    def auto_created(self) -> Optional[_builtins.bool]:
+        """
+        (Bool) Whether the service generated the rule.
+        """
+        return pulumi.get(self, "auto_created")
+
+    @_builtins.property
+    @pulumi.getter(name="bakType")
+    def bak_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Backup type.
+        """
+        return pulumi.get(self, "bak_type")
+
+    @_builtins.property
+    @pulumi.getter(name="destRegion")
+    def dest_region(self) -> Optional[_builtins.str]:
+        """
+        (String) Destination region.
+        """
+        return pulumi.get(self, "dest_region")
+
+    @_builtins.property
+    @pulumi.getter(name="destType")
+    def dest_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Destination type.
+        """
+        return pulumi.get(self, "dest_type")
+
+    @_builtins.property
+    @pulumi.getter(name="dumpAction")
+    def dump_action(self) -> Optional[_builtins.str]:
+        """
+        (String) Method for converting level-1 backups to level-2 backups.
+        """
+        return pulumi.get(self, "dump_action")
+
+    @_builtins.property
+    @pulumi.getter(name="filterKey")
+    def filter_key(self) -> Optional[_builtins.str]:
+        """
+        (String) Scheduling key.
+        """
+        return pulumi.get(self, "filter_key")
+
+    @_builtins.property
+    @pulumi.getter(name="filterType")
+    def filter_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Scheduling type.
+        """
+        return pulumi.get(self, "filter_type")
+
+    @_builtins.property
+    @pulumi.getter(name="filterValue")
+    def filter_value(self) -> Optional[_builtins.str]:
+        """
+        (String) Scheduling expression.
+        """
+        return pulumi.get(self, "filter_value")
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachDay")
+    def only_preserve_one_each_day(self) -> Optional[_builtins.bool]:
+        """
+        (Bool) Whether only one backup is retained per day.
+        """
+        return pulumi.get(self, "only_preserve_one_each_day")
+
+    @_builtins.property
+    @pulumi.getter(name="onlyPreserveOneEachHour")
+    def only_preserve_one_each_hour(self) -> Optional[_builtins.bool]:
+        """
+        (Bool) Hourly preservation setting.
+        """
+        return pulumi.get(self, "only_preserve_one_each_hour")
+
+    @_builtins.property
+    @pulumi.getter(name="policyId")
+    def policy_id(self) -> Optional[_builtins.str]:
+        """
+        (String) Service-assigned rule ID.
+        """
+        return pulumi.get(self, "policy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionType")
+    def retention_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Retention period type.
+        """
+        return pulumi.get(self, "retention_type")
+
+    @_builtins.property
+    @pulumi.getter(name="retentionValue")
+    def retention_value(self) -> Optional[_builtins.str]:
+        """
+        (String) Retention duration in days.
+        """
+        return pulumi.get(self, "retention_value")
+
+    @_builtins.property
+    @pulumi.getter(name="srcRegion")
+    def src_region(self) -> Optional[_builtins.str]:
+        """
+        (String) Source region.
+        """
+        return pulumi.get(self, "src_region")
+
+    @_builtins.property
+    @pulumi.getter(name="srcType")
+    def src_type(self) -> Optional[_builtins.str]:
+        """
+        (String) Source type.
+        """
+        return pulumi.get(self, "src_type")
+
+    @_builtins.property
+    @pulumi.getter(name="storageClass")
+    def storage_class(self) -> Optional[_builtins.str]:
+        """
+        (String) Destination storage class.
+        """
+        return pulumi.get(self, "storage_class")
+
+
+@pulumi.output_type
 class BatchTaskTaskParam(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -236,9 +750,14 @@ class ClusterDbClusterIpArray(dict):
                  security_ips: Optional[Sequence[_builtins.str]] = None):
         """
         :param _builtins.str db_cluster_ip_array_name: The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-               **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
-        :param _builtins.str modify_mode: The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-               **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
+               
+               > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+        :param _builtins.str modify_mode: The method for modifying the IP whitelist. Supported values:
+               - `Cover`: Overwrites the original IP whitelist (default).
+               - `Append`: Appends IP addresses.
+               - `Delete`: Deletes IP addresses.
+               
+               > **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
         :param Sequence[_builtins.str] security_ips: List of IP addresses allowed to access all databases of a cluster. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]).
         """
         if db_cluster_ip_array_name is not None:
@@ -253,7 +772,8 @@ class ClusterDbClusterIpArray(dict):
     def db_cluster_ip_array_name(self) -> Optional[_builtins.str]:
         """
         The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-        **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+
+        > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
         """
         return pulumi.get(self, "db_cluster_ip_array_name")
 
@@ -261,8 +781,12 @@ class ClusterDbClusterIpArray(dict):
     @pulumi.getter(name="modifyMode")
     def modify_mode(self) -> Optional[_builtins.str]:
         """
-        The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-        **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
+        The method for modifying the IP whitelist. Supported values:
+        - `Cover`: Overwrites the original IP whitelist (default).
+        - `Append`: Appends IP addresses.
+        - `Delete`: Deletes IP addresses.
+
+        > **NOTE:** There does not recommend setting modify_mode to `Append` or `Delete` and it will bring a potential diff error.
         """
         return pulumi.get(self, "modify_mode")
 
@@ -306,10 +830,10 @@ class ClusterDbRevisionVersionList(dict):
                  revision_version_code: Optional[_builtins.str] = None,
                  revision_version_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str release_note: (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
-        :param _builtins.str release_type: (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
-        :param _builtins.str revision_version_code: (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
-        :param _builtins.str revision_version_name: (Available since v1.216.0) The revision version number of the database engine.
+        :param _builtins.str release_note: (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        :param _builtins.str release_type: (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+        :param _builtins.str revision_version_code: (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        :param _builtins.str revision_version_name: (String, Available since v1.216.0) The revision version number of the database engine.
         """
         if release_note is not None:
             pulumi.set(__self__, "release_note", release_note)
@@ -324,7 +848,7 @@ class ClusterDbRevisionVersionList(dict):
     @pulumi.getter(name="releaseNote")
     def release_note(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         """
         return pulumi.get(self, "release_note")
 
@@ -332,7 +856,7 @@ class ClusterDbRevisionVersionList(dict):
     @pulumi.getter(name="releaseType")
     def release_type(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+        (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
         """
         return pulumi.get(self, "release_type")
 
@@ -340,7 +864,7 @@ class ClusterDbRevisionVersionList(dict):
     @pulumi.getter(name="revisionVersionCode")
     def revision_version_code(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+        (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
         """
         return pulumi.get(self, "revision_version_code")
 
@@ -348,7 +872,7 @@ class ClusterDbRevisionVersionList(dict):
     @pulumi.getter(name="revisionVersionName")
     def revision_version_name(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.216.0) The revision version number of the database engine.
+        (String, Available since v1.216.0) The revision version number of the database engine.
         """
         return pulumi.get(self, "revision_version_name")
 
@@ -380,6 +904,25 @@ class ClusterParameter(dict):
         Kernel parameter value.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class CrossCloudTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
 
 
 @pulumi.output_type
@@ -684,12 +1227,12 @@ class GatewayEndpoint(dict):
                  tunnel_id: Optional[_builtins.str] = None,
                  vpc_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str address: The endpoint address.
-        :param _builtins.str endpoint_id: The endpoint ID.
-        :param _builtins.str gateway_id: The gateway ID.
-        :param _builtins.str network_type: The network type. Valid values: `Private`, `Public`.
-        :param _builtins.int port: The endpoint port.
-        :param _builtins.str tunnel_id: The tunnel ID.
+        :param _builtins.str address: (String) The endpoint address.
+        :param _builtins.str endpoint_id: (String) The endpoint ID.
+        :param _builtins.str gateway_id: (String) The gateway ID.
+        :param _builtins.str network_type: (String) The network type. Valid values: `Private`, `Public`.
+        :param _builtins.int port: (Int) The endpoint port.
+        :param _builtins.str tunnel_id: (String) The tunnel ID.
         :param _builtins.str vpc_id: The ID of the VPC.
         """
         if address is not None:
@@ -711,7 +1254,7 @@ class GatewayEndpoint(dict):
     @pulumi.getter
     def address(self) -> Optional[_builtins.str]:
         """
-        The endpoint address.
+        (String) The endpoint address.
         """
         return pulumi.get(self, "address")
 
@@ -719,7 +1262,7 @@ class GatewayEndpoint(dict):
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> Optional[_builtins.str]:
         """
-        The endpoint ID.
+        (String) The endpoint ID.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -727,7 +1270,7 @@ class GatewayEndpoint(dict):
     @pulumi.getter(name="gatewayId")
     def gateway_id(self) -> Optional[_builtins.str]:
         """
-        The gateway ID.
+        (String) The gateway ID.
         """
         return pulumi.get(self, "gateway_id")
 
@@ -735,7 +1278,7 @@ class GatewayEndpoint(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        The network type. Valid values: `Private`, `Public`.
+        (String) The network type. Valid values: `Private`, `Public`.
         """
         return pulumi.get(self, "network_type")
 
@@ -743,7 +1286,7 @@ class GatewayEndpoint(dict):
     @pulumi.getter
     def port(self) -> Optional[_builtins.int]:
         """
-        The endpoint port.
+        (Int) The endpoint port.
         """
         return pulumi.get(self, "port")
 
@@ -751,7 +1294,7 @@ class GatewayEndpoint(dict):
     @pulumi.getter(name="tunnelId")
     def tunnel_id(self) -> Optional[_builtins.str]:
         """
-        The tunnel ID.
+        (String) The tunnel ID.
         """
         return pulumi.get(self, "tunnel_id")
 
@@ -787,8 +1330,8 @@ class GatewaySecurityIpArray(dict):
                  ip_list: Optional[_builtins.str] = None,
                  name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str ip_list: The IP addresses in the whitelist group.
-        :param _builtins.str name: The whitelist group name.
+        :param _builtins.str ip_list: (String) The IP addresses in the whitelist group.
+        :param _builtins.str name: (String) The whitelist group name.
         """
         if ip_list is not None:
             pulumi.set(__self__, "ip_list", ip_list)
@@ -799,7 +1342,7 @@ class GatewaySecurityIpArray(dict):
     @pulumi.getter(name="ipList")
     def ip_list(self) -> Optional[_builtins.str]:
         """
-        The IP addresses in the whitelist group.
+        (String) The IP addresses in the whitelist group.
         """
         return pulumi.get(self, "ip_list")
 
@@ -807,9 +1350,95 @@ class GatewaySecurityIpArray(dict):
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The whitelist group name.
+        (String) The whitelist group name.
         """
         return pulumi.get(self, "name")
+
+
+@pulumi.output_type
+class KnowledgeBaseTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class NetworkChannelTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
 
 
 @pulumi.output_type
@@ -863,6 +1492,167 @@ class ParameterGroupParameter(dict):
 
 
 @pulumi.output_type
+class PolarFsEndpointAddressItem(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "connectionString":
+            suggest = "connection_string"
+        elif key == "ipAddress":
+            suggest = "ip_address"
+        elif key == "netType":
+            suggest = "net_type"
+        elif key == "privateZoneConnectionString":
+            suggest = "private_zone_connection_string"
+        elif key == "vpcId":
+            suggest = "vpc_id"
+        elif key == "vswitchId":
+            suggest = "vswitch_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PolarFsEndpointAddressItem. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PolarFsEndpointAddressItem.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PolarFsEndpointAddressItem.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 connection_string: Optional[_builtins.str] = None,
+                 ip_address: Optional[_builtins.str] = None,
+                 net_type: Optional[_builtins.str] = None,
+                 port: Optional[_builtins.str] = None,
+                 private_zone_connection_string: Optional[_builtins.str] = None,
+                 vpc_id: Optional[_builtins.str] = None,
+                 vswitch_id: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str connection_string: (String, Available since v2.1.0) The connection string.
+        :param _builtins.str ip_address: (String, Available since v2.1.0) The IP address.
+        :param _builtins.str net_type: (String, Available since v2.1.0) The network type.
+        :param _builtins.str port: (String, Available since v2.1.0) The port.
+        :param _builtins.str private_zone_connection_string: (String, Available since v2.1.0) The PrivateZone connection string.
+        :param _builtins.str vpc_id: The VPC ID.
+        :param _builtins.str vswitch_id: The vSwitch ID.
+        """
+        if connection_string is not None:
+            pulumi.set(__self__, "connection_string", connection_string)
+        if ip_address is not None:
+            pulumi.set(__self__, "ip_address", ip_address)
+        if net_type is not None:
+            pulumi.set(__self__, "net_type", net_type)
+        if port is not None:
+            pulumi.set(__self__, "port", port)
+        if private_zone_connection_string is not None:
+            pulumi.set(__self__, "private_zone_connection_string", private_zone_connection_string)
+        if vpc_id is not None:
+            pulumi.set(__self__, "vpc_id", vpc_id)
+        if vswitch_id is not None:
+            pulumi.set(__self__, "vswitch_id", vswitch_id)
+
+    @_builtins.property
+    @pulumi.getter(name="connectionString")
+    def connection_string(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.1.0) The connection string.
+        """
+        return pulumi.get(self, "connection_string")
+
+    @_builtins.property
+    @pulumi.getter(name="ipAddress")
+    def ip_address(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.1.0) The IP address.
+        """
+        return pulumi.get(self, "ip_address")
+
+    @_builtins.property
+    @pulumi.getter(name="netType")
+    def net_type(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.1.0) The network type.
+        """
+        return pulumi.get(self, "net_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.1.0) The port.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter(name="privateZoneConnectionString")
+    def private_zone_connection_string(self) -> Optional[_builtins.str]:
+        """
+        (String, Available since v2.1.0) The PrivateZone connection string.
+        """
+        return pulumi.get(self, "private_zone_connection_string")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> Optional[_builtins.str]:
+        """
+        The VPC ID.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> Optional[_builtins.str]:
+        """
+        The vSwitch ID.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+
+@pulumi.output_type
+class SearchTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class GetAccountsAccountResult(dict):
     def __init__(__self__, *,
                  account_description: _builtins.str,
@@ -872,11 +1662,11 @@ class GetAccountsAccountResult(dict):
                  account_type: _builtins.str,
                  database_privileges: Sequence['outputs.GetAccountsAccountDatabasePrivilegeResult']):
         """
-        :param _builtins.str account_description: Account description.
-        :param _builtins.str account_lock_state: Account lock state, Valid values are `Lock`, `UnLock`.
-        :param _builtins.str account_name: Account name.
-        :param _builtins.str account_status: Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
-        :param _builtins.str account_type: Account type, Valid values are `Normal`, `Super`.
+        :param _builtins.str account_description: (String) Account description.
+        :param _builtins.str account_lock_state: (String) Account lock state, Valid values are `Lock`, `UnLock`.
+        :param _builtins.str account_name: (String) Account name.
+        :param _builtins.str account_status: (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
+        :param _builtins.str account_type: (String) Account type, Valid values are `Normal`, `Super`.
         :param Sequence['GetAccountsAccountDatabasePrivilegeArgs'] database_privileges: A list of database privilege. Each element contains the following attributes.
         """
         pulumi.set(__self__, "account_description", account_description)
@@ -890,7 +1680,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> _builtins.str:
         """
-        Account description.
+        (String) Account description.
         """
         return pulumi.get(self, "account_description")
 
@@ -898,7 +1688,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountLockState")
     def account_lock_state(self) -> _builtins.str:
         """
-        Account lock state, Valid values are `Lock`, `UnLock`.
+        (String) Account lock state, Valid values are `Lock`, `UnLock`.
         """
         return pulumi.get(self, "account_lock_state")
 
@@ -906,7 +1696,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        Account name.
+        (String) Account name.
         """
         return pulumi.get(self, "account_name")
 
@@ -914,7 +1704,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountStatus")
     def account_status(self) -> _builtins.str:
         """
-        Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+        (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
         """
         return pulumi.get(self, "account_status")
 
@@ -922,7 +1712,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountType")
     def account_type(self) -> _builtins.str:
         """
-        Account type, Valid values are `Normal`, `Super`.
+        (String) Account type, Valid values are `Normal`, `Super`.
         """
         return pulumi.get(self, "account_type")
 
@@ -941,8 +1731,8 @@ class GetAccountsAccountDatabasePrivilegeResult(dict):
                  account_privilege: _builtins.str,
                  db_name: _builtins.str):
         """
-        :param _builtins.str account_privilege: Account privilege of database
-        :param _builtins.str db_name: The account owned database name
+        :param _builtins.str account_privilege: (String) Account privilege of database
+        :param _builtins.str db_name: (String) The account owned database name
         """
         pulumi.set(__self__, "account_privilege", account_privilege)
         pulumi.set(__self__, "db_name", db_name)
@@ -951,7 +1741,7 @@ class GetAccountsAccountDatabasePrivilegeResult(dict):
     @pulumi.getter(name="accountPrivilege")
     def account_privilege(self) -> _builtins.str:
         """
-        Account privilege of database
+        (String) Account privilege of database
         """
         return pulumi.get(self, "account_privilege")
 
@@ -959,7 +1749,7 @@ class GetAccountsAccountDatabasePrivilegeResult(dict):
     @pulumi.getter(name="dbName")
     def db_name(self) -> _builtins.str:
         """
-        The account owned database name
+        (String) The account owned database name
         """
         return pulumi.get(self, "db_name")
 
@@ -990,28 +1780,31 @@ class GetClustersClusterResult(dict):
                  vpc_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str charge_type: Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
-        :param _builtins.str connection_string: PolarDB cluster connection string.
-        :param _builtins.str create_time: The create_time of the db_nodes.
-        :param _builtins.str db_node_class: The db_node_class of the db_nodes.
-        :param _builtins.int db_node_number: The DBNodeNumber of the PolarDB cluster.
+        :param _builtins.str charge_type: (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+        :param _builtins.str connection_string: (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
+        :param _builtins.str create_time: (String) The `create_time` of the `db_nodes`.
+        :param _builtins.str db_node_class: (String) The `db_node_class` of the `db_nodes`.
+        :param _builtins.int db_node_number: (Int) The DBNodeNumber of the PolarDB cluster.
         :param Sequence['GetClustersClusterDbNodeArgs'] db_nodes: The DBNodes of the PolarDB cluster.
-        :param _builtins.str db_type: Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
-        :param _builtins.str db_version: The DBVersion of the PolarDB cluster.
-        :param _builtins.int delete_lock: The DeleteLock of the PolarDB cluster.
-        :param _builtins.str description: The description of the PolarDB cluster.
-        :param _builtins.str engine: The database engine of the cluster, example: POLARDB.
-        :param _builtins.str expire_time: Expiration time. Pay-As-You-Go clusters never expire.
-        :param _builtins.str expired: The expired of the PolarDB cluster.
-        :param _builtins.str id: The ID of the PolarDB cluster.
-        :param _builtins.str lock_mode: The LockMode of the PolarDB cluster.
-        :param _builtins.str network_type: The DBClusterNetworkType of the PolarDB cluster.
-        :param _builtins.str port: PolarDB cluster connection port.
-        :param _builtins.str region_id: The region_id of the db_nodes.
+        :param _builtins.str db_type: Database type. If no value is specified, all types are returned. Supported values:
+               - `MySQL`: PolarDB for MySQL.
+               - `PostgreSQL`: PolarDB for PostgreSQL.
+               - `Oracle`: PolarDB for Oracle.
+        :param _builtins.str db_version: (String) The DBVersion of the PolarDB cluster.
+        :param _builtins.int delete_lock: (Int) The DeleteLock of the PolarDB cluster.
+        :param _builtins.str description: (String) The description of the PolarDB cluster.
+        :param _builtins.str engine: (String) The database engine of the cluster, example: POLARDB.
+        :param _builtins.str expire_time: (String) Expiration time. Pay-As-You-Go clusters never expire.
+        :param _builtins.str expired: (String) The expired of the PolarDB cluster.
+        :param _builtins.str id: (String) The ID of the PolarDB cluster.
+        :param _builtins.str lock_mode: (String) The LockMode of the PolarDB cluster.
+        :param _builtins.str network_type: (String) The DBClusterNetworkType of the PolarDB cluster.
+        :param _builtins.str port: (String) The port of the private connection string returned in `connection_string`.
+        :param _builtins.str region_id: (String) The `region_id` of the `db_nodes`.
         :param _builtins.str status: status of the cluster.
-        :param _builtins.int storage_used: The StorageUsed of the PolarDB cluster.
-        :param _builtins.str vpc_id: ID of the VPC the cluster belongs to.
-        :param _builtins.str zone_id: The zone_id of the db_nodes.
+        :param _builtins.int storage_used: (Int) The StorageUsed of the PolarDB cluster.
+        :param _builtins.str vpc_id: (String) ID of the VPC the cluster belongs to.
+        :param _builtins.str zone_id: (String) The `zone_id` of the `db_nodes`.
         """
         pulumi.set(__self__, "charge_type", charge_type)
         pulumi.set(__self__, "connection_string", connection_string)
@@ -1040,7 +1833,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
         """
-        Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
+        (String) Billing method. Value options: `PostPaid` for Pay-As-You-Go and `PrePaid` for subscription.
         """
         return pulumi.get(self, "charge_type")
 
@@ -1048,7 +1841,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        PolarDB cluster connection string.
+        (String) The private connection string of the cluster endpoint. When the cluster endpoint has no private address, the private address of the primary endpoint is returned. It is empty when the cluster has no private address.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1056,7 +1849,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create_time of the db_nodes.
+        (String) The `create_time` of the `db_nodes`.
         """
         return pulumi.get(self, "create_time")
 
@@ -1064,7 +1857,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> _builtins.str:
         """
-        The db_node_class of the db_nodes.
+        (String) The `db_node_class` of the `db_nodes`.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -1072,7 +1865,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="dbNodeNumber")
     def db_node_number(self) -> _builtins.int:
         """
-        The DBNodeNumber of the PolarDB cluster.
+        (Int) The DBNodeNumber of the PolarDB cluster.
         """
         return pulumi.get(self, "db_node_number")
 
@@ -1088,7 +1881,10 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="dbType")
     def db_type(self) -> _builtins.str:
         """
-        Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+        Database type. If no value is specified, all types are returned. Supported values:
+        - `MySQL`: PolarDB for MySQL.
+        - `PostgreSQL`: PolarDB for PostgreSQL.
+        - `Oracle`: PolarDB for Oracle.
         """
         return pulumi.get(self, "db_type")
 
@@ -1096,7 +1892,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> _builtins.str:
         """
-        The DBVersion of the PolarDB cluster.
+        (String) The DBVersion of the PolarDB cluster.
         """
         return pulumi.get(self, "db_version")
 
@@ -1104,7 +1900,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="deleteLock")
     def delete_lock(self) -> _builtins.int:
         """
-        The DeleteLock of the PolarDB cluster.
+        (Int) The DeleteLock of the PolarDB cluster.
         """
         return pulumi.get(self, "delete_lock")
 
@@ -1112,7 +1908,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the PolarDB cluster.
+        (String) The description of the PolarDB cluster.
         """
         return pulumi.get(self, "description")
 
@@ -1120,7 +1916,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The database engine of the cluster, example: POLARDB.
+        (String) The database engine of the cluster, example: POLARDB.
         """
         return pulumi.get(self, "engine")
 
@@ -1128,7 +1924,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        Expiration time. Pay-As-You-Go clusters never expire.
+        (String) Expiration time. Pay-As-You-Go clusters never expire.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1136,7 +1932,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def expired(self) -> _builtins.str:
         """
-        The expired of the PolarDB cluster.
+        (String) The expired of the PolarDB cluster.
         """
         return pulumi.get(self, "expired")
 
@@ -1144,7 +1940,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the PolarDB cluster.
+        (String) The ID of the PolarDB cluster.
         """
         return pulumi.get(self, "id")
 
@@ -1152,7 +1948,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="lockMode")
     def lock_mode(self) -> _builtins.str:
         """
-        The LockMode of the PolarDB cluster.
+        (String) The LockMode of the PolarDB cluster.
         """
         return pulumi.get(self, "lock_mode")
 
@@ -1160,7 +1956,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The DBClusterNetworkType of the PolarDB cluster.
+        (String) The DBClusterNetworkType of the PolarDB cluster.
         """
         return pulumi.get(self, "network_type")
 
@@ -1168,7 +1964,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        PolarDB cluster connection port.
+        (String) The port of the private connection string returned in `connection_string`.
         """
         return pulumi.get(self, "port")
 
@@ -1176,7 +1972,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region_id of the db_nodes.
+        (String) The `region_id` of the `db_nodes`.
         """
         return pulumi.get(self, "region_id")
 
@@ -1192,7 +1988,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="storageUsed")
     def storage_used(self) -> _builtins.int:
         """
-        The StorageUsed of the PolarDB cluster.
+        (Int) The StorageUsed of the PolarDB cluster.
         """
         return pulumi.get(self, "storage_used")
 
@@ -1200,7 +1996,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        ID of the VPC the cluster belongs to.
+        (String) ID of the VPC the cluster belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1208,7 +2004,7 @@ class GetClustersClusterResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone_id of the db_nodes.
+        (String) The `zone_id` of the `db_nodes`.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1226,15 +2022,15 @@ class GetClustersClusterDbNodeResult(dict):
                  region_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str create_time: The create_time of the db_nodes.
-        :param _builtins.str db_node_class: The db_node_class of the db_nodes.
-        :param _builtins.str db_node_id: The db_node_id of the db_nodes.
-        :param _builtins.str db_node_role: The db_node_role of the db_nodes.
-        :param _builtins.str db_node_status: The db_node_status of the db_nodes.
-        :param _builtins.int max_connections: The max_connections of the db_nodes.
-        :param _builtins.int max_iops: The max_iops of the db_nodes.
-        :param _builtins.str region_id: The region_id of the db_nodes.
-        :param _builtins.str zone_id: The zone_id of the db_nodes.
+        :param _builtins.str create_time: (String) The `create_time` of the `db_nodes`.
+        :param _builtins.str db_node_class: (String) The `db_node_class` of the `db_nodes`.
+        :param _builtins.str db_node_id: (String) The `db_node_id` of the `db_nodes`.
+        :param _builtins.str db_node_role: (String) The `db_node_role` of the `db_nodes`.
+        :param _builtins.str db_node_status: (String) The `db_node_status` of the `db_nodes`.
+        :param _builtins.int max_connections: (Int) The `max_connections` of the `db_nodes`.
+        :param _builtins.int max_iops: (Int) The `max_iops` of the `db_nodes`.
+        :param _builtins.str region_id: (String) The `region_id` of the `db_nodes`.
+        :param _builtins.str zone_id: (String) The `zone_id` of the `db_nodes`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "db_node_class", db_node_class)
@@ -1250,7 +2046,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create_time of the db_nodes.
+        (String) The `create_time` of the `db_nodes`.
         """
         return pulumi.get(self, "create_time")
 
@@ -1258,7 +2054,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> _builtins.str:
         """
-        The db_node_class of the db_nodes.
+        (String) The `db_node_class` of the `db_nodes`.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -1266,7 +2062,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="dbNodeId")
     def db_node_id(self) -> _builtins.str:
         """
-        The db_node_id of the db_nodes.
+        (String) The `db_node_id` of the `db_nodes`.
         """
         return pulumi.get(self, "db_node_id")
 
@@ -1274,7 +2070,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="dbNodeRole")
     def db_node_role(self) -> _builtins.str:
         """
-        The db_node_role of the db_nodes.
+        (String) The `db_node_role` of the `db_nodes`.
         """
         return pulumi.get(self, "db_node_role")
 
@@ -1282,7 +2078,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="dbNodeStatus")
     def db_node_status(self) -> _builtins.str:
         """
-        The db_node_status of the db_nodes.
+        (String) The `db_node_status` of the `db_nodes`.
         """
         return pulumi.get(self, "db_node_status")
 
@@ -1290,7 +2086,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> _builtins.int:
         """
-        The max_connections of the db_nodes.
+        (Int) The `max_connections` of the `db_nodes`.
         """
         return pulumi.get(self, "max_connections")
 
@@ -1298,7 +2094,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="maxIops")
     def max_iops(self) -> _builtins.int:
         """
-        The max_iops of the db_nodes.
+        (Int) The `max_iops` of the `db_nodes`.
         """
         return pulumi.get(self, "max_iops")
 
@@ -1306,7 +2102,7 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region_id of the db_nodes.
+        (String) The `region_id` of the `db_nodes`.
         """
         return pulumi.get(self, "region_id")
 
@@ -1314,9 +2110,169 @@ class GetClustersClusterDbNodeResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone_id of the db_nodes.
+        (String) The `zone_id` of the `db_nodes`.
         """
         return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetCrossCloudLevelsLevelResult(dict):
+    def __init__(__self__, *,
+                 db_type: _builtins.str,
+                 level_code: _builtins.str,
+                 level_name: _builtins.str):
+        """
+        :param _builtins.str db_type: The database engine type. Valid values: `MySQL`, `PostgreSQL`, `Oracle`.
+        :param _builtins.str level_code: (String) The code of the specification.
+        :param _builtins.str level_name: (String) The name of the specification.
+        """
+        pulumi.set(__self__, "db_type", db_type)
+        pulumi.set(__self__, "level_code", level_code)
+        pulumi.set(__self__, "level_name", level_name)
+
+    @_builtins.property
+    @pulumi.getter(name="dbType")
+    def db_type(self) -> _builtins.str:
+        """
+        The database engine type. Valid values: `MySQL`, `PostgreSQL`, `Oracle`.
+        """
+        return pulumi.get(self, "db_type")
+
+    @_builtins.property
+    @pulumi.getter(name="levelCode")
+    def level_code(self) -> _builtins.str:
+        """
+        (String) The code of the specification.
+        """
+        return pulumi.get(self, "level_code")
+
+    @_builtins.property
+    @pulumi.getter(name="levelName")
+    def level_name(self) -> _builtins.str:
+        """
+        (String) The name of the specification.
+        """
+        return pulumi.get(self, "level_name")
+
+
+@pulumi.output_type
+class GetCrossCloudRegionMappingsMappingResult(dict):
+    def __init__(__self__, *,
+                 aliyun_region_id: _builtins.str,
+                 cloud_provider: _builtins.str,
+                 cross_cloud_region_id: _builtins.str):
+        """
+        :param _builtins.str aliyun_region_id: The Alibaba Cloud region ID used to filter the results. It must not be an empty string.
+        :param _builtins.str cloud_provider: The cloud provider. Valid values: `HuaweiCloud`, `Azure`. If omitted, mappings of all cloud providers are returned.
+        :param _builtins.str cross_cloud_region_id: The third-party cloud region ID used to filter the results. It must not be an empty string.
+        """
+        pulumi.set(__self__, "aliyun_region_id", aliyun_region_id)
+        pulumi.set(__self__, "cloud_provider", cloud_provider)
+        pulumi.set(__self__, "cross_cloud_region_id", cross_cloud_region_id)
+
+    @_builtins.property
+    @pulumi.getter(name="aliyunRegionId")
+    def aliyun_region_id(self) -> _builtins.str:
+        """
+        The Alibaba Cloud region ID used to filter the results. It must not be an empty string.
+        """
+        return pulumi.get(self, "aliyun_region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="cloudProvider")
+    def cloud_provider(self) -> _builtins.str:
+        """
+        The cloud provider. Valid values: `HuaweiCloud`, `Azure`. If omitted, mappings of all cloud providers are returned.
+        """
+        return pulumi.get(self, "cloud_provider")
+
+    @_builtins.property
+    @pulumi.getter(name="crossCloudRegionId")
+    def cross_cloud_region_id(self) -> _builtins.str:
+        """
+        The third-party cloud region ID used to filter the results. It must not be an empty string.
+        """
+        return pulumi.get(self, "cross_cloud_region_id")
+
+
+@pulumi.output_type
+class GetCrossCloudRegionsRegionResult(dict):
+    def __init__(__self__, *,
+                 cross_cloud_region_id: _builtins.str,
+                 cross_cloud_region_name: _builtins.str,
+                 cross_cloud_zone_lists: Sequence['outputs.GetCrossCloudRegionsRegionCrossCloudZoneListResult'],
+                 project_id: _builtins.str):
+        """
+        :param _builtins.str cross_cloud_region_id: The region ID of the third-party cloud used to filter the results. It must not be an empty string.
+        :param _builtins.str cross_cloud_region_name: (String) The region name of the third-party cloud.
+        :param Sequence['GetCrossCloudRegionsRegionCrossCloudZoneListArgs'] cross_cloud_zone_lists: (List) A list of zones in the region. See `cross_cloud_zone_list` below.
+        :param _builtins.str project_id: (String) The ID of the cross-cloud resource pool the region belongs to.
+        """
+        pulumi.set(__self__, "cross_cloud_region_id", cross_cloud_region_id)
+        pulumi.set(__self__, "cross_cloud_region_name", cross_cloud_region_name)
+        pulumi.set(__self__, "cross_cloud_zone_lists", cross_cloud_zone_lists)
+        pulumi.set(__self__, "project_id", project_id)
+
+    @_builtins.property
+    @pulumi.getter(name="crossCloudRegionId")
+    def cross_cloud_region_id(self) -> _builtins.str:
+        """
+        The region ID of the third-party cloud used to filter the results. It must not be an empty string.
+        """
+        return pulumi.get(self, "cross_cloud_region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="crossCloudRegionName")
+    def cross_cloud_region_name(self) -> _builtins.str:
+        """
+        (String) The region name of the third-party cloud.
+        """
+        return pulumi.get(self, "cross_cloud_region_name")
+
+    @_builtins.property
+    @pulumi.getter(name="crossCloudZoneLists")
+    def cross_cloud_zone_lists(self) -> Sequence['outputs.GetCrossCloudRegionsRegionCrossCloudZoneListResult']:
+        """
+        (List) A list of zones in the region. See `cross_cloud_zone_list` below.
+        """
+        return pulumi.get(self, "cross_cloud_zone_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="projectId")
+    def project_id(self) -> _builtins.str:
+        """
+        (String) The ID of the cross-cloud resource pool the region belongs to.
+        """
+        return pulumi.get(self, "project_id")
+
+
+@pulumi.output_type
+class GetCrossCloudRegionsRegionCrossCloudZoneListResult(dict):
+    def __init__(__self__, *,
+                 cross_cloud_zone_id: _builtins.str,
+                 cross_cloud_zone_name: _builtins.str):
+        """
+        :param _builtins.str cross_cloud_zone_id: (String) The zone ID of the third-party cloud.
+        :param _builtins.str cross_cloud_zone_name: (String) The zone name of the third-party cloud.
+        """
+        pulumi.set(__self__, "cross_cloud_zone_id", cross_cloud_zone_id)
+        pulumi.set(__self__, "cross_cloud_zone_name", cross_cloud_zone_name)
+
+    @_builtins.property
+    @pulumi.getter(name="crossCloudZoneId")
+    def cross_cloud_zone_id(self) -> _builtins.str:
+        """
+        (String) The zone ID of the third-party cloud.
+        """
+        return pulumi.get(self, "cross_cloud_zone_id")
+
+    @_builtins.property
+    @pulumi.getter(name="crossCloudZoneName")
+    def cross_cloud_zone_name(self) -> _builtins.str:
+        """
+        (String) The zone name of the third-party cloud.
+        """
+        return pulumi.get(self, "cross_cloud_zone_name")
 
 
 @pulumi.output_type
@@ -1330,11 +2286,11 @@ class GetDatabasesDatabaseResult(dict):
                  engine: _builtins.str):
         """
         :param Sequence['GetDatabasesDatabaseAccountArgs'] accounts: A list of accounts of database. Each element contains the following attributes.
-        :param _builtins.str character_set_name: The character set name of database.
-        :param _builtins.str db_description: Database description.
-        :param _builtins.str db_name: Database name.
-        :param _builtins.str db_status: The status of database.
-        :param _builtins.str engine: The engine of database.
+        :param _builtins.str character_set_name: (String) The character set name of database.
+        :param _builtins.str db_description: (String) Database description.
+        :param _builtins.str db_name: (String) Database name.
+        :param _builtins.str db_status: (String) The status of database.
+        :param _builtins.str engine: (String) The engine of database.
         """
         pulumi.set(__self__, "accounts", accounts)
         pulumi.set(__self__, "character_set_name", character_set_name)
@@ -1355,7 +2311,7 @@ class GetDatabasesDatabaseResult(dict):
     @pulumi.getter(name="characterSetName")
     def character_set_name(self) -> _builtins.str:
         """
-        The character set name of database.
+        (String) The character set name of database.
         """
         return pulumi.get(self, "character_set_name")
 
@@ -1363,7 +2319,7 @@ class GetDatabasesDatabaseResult(dict):
     @pulumi.getter(name="dbDescription")
     def db_description(self) -> _builtins.str:
         """
-        Database description.
+        (String) Database description.
         """
         return pulumi.get(self, "db_description")
 
@@ -1371,7 +2327,7 @@ class GetDatabasesDatabaseResult(dict):
     @pulumi.getter(name="dbName")
     def db_name(self) -> _builtins.str:
         """
-        Database name.
+        (String) Database name.
         """
         return pulumi.get(self, "db_name")
 
@@ -1379,7 +2335,7 @@ class GetDatabasesDatabaseResult(dict):
     @pulumi.getter(name="dbStatus")
     def db_status(self) -> _builtins.str:
         """
-        The status of database.
+        (String) The status of database.
         """
         return pulumi.get(self, "db_status")
 
@@ -1387,7 +2343,7 @@ class GetDatabasesDatabaseResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The engine of database.
+        (String) The engine of database.
         """
         return pulumi.get(self, "engine")
 
@@ -1399,9 +2355,9 @@ class GetDatabasesDatabaseAccountResult(dict):
                  account_status: _builtins.str,
                  privilege_status: _builtins.str):
         """
-        :param _builtins.str account_name: Account name.
-        :param _builtins.str account_status: Account status.
-        :param _builtins.str privilege_status: The privilege status of account.
+        :param _builtins.str account_name: (String) Account name.
+        :param _builtins.str account_status: (String) Account status.
+        :param _builtins.str privilege_status: (String) The privilege status of account.
         """
         pulumi.set(__self__, "account_name", account_name)
         pulumi.set(__self__, "account_status", account_status)
@@ -1411,7 +2367,7 @@ class GetDatabasesDatabaseAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        Account name.
+        (String) Account name.
         """
         return pulumi.get(self, "account_name")
 
@@ -1419,7 +2375,7 @@ class GetDatabasesDatabaseAccountResult(dict):
     @pulumi.getter(name="accountStatus")
     def account_status(self) -> _builtins.str:
         """
-        Account status.
+        (String) Account status.
         """
         return pulumi.get(self, "account_status")
 
@@ -1427,7 +2383,7 @@ class GetDatabasesDatabaseAccountResult(dict):
     @pulumi.getter(name="privilegeStatus")
     def privilege_status(self) -> _builtins.str:
         """
-        The privilege status of account.
+        (String) The privilege status of account.
         """
         return pulumi.get(self, "privilege_status")
 
@@ -1444,12 +2400,12 @@ class GetEndpointsEndpointResult(dict):
                  read_write_mode: _builtins.str):
         """
         :param Sequence['GetEndpointsEndpointAddressItemArgs'] address_items: A list of endpoint addresses. Each element contains the following attributes.
-        :param _builtins.str auto_add_new_nodes: Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+        :param _builtins.str auto_add_new_nodes: (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
         :param _builtins.str db_endpoint_id: endpoint of the cluster.
-        :param _builtins.str endpoint_config: The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
-        :param _builtins.str endpoint_type: Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
-        :param _builtins.str nodes: A list of nodes that connect to the address configuration.
-        :param _builtins.str read_write_mode: Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+        :param _builtins.str endpoint_config: (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
+        :param _builtins.str endpoint_type: (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
+        :param _builtins.str nodes: (String) A list of nodes that connect to the address configuration.
+        :param _builtins.str read_write_mode: (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
         """
         pulumi.set(__self__, "address_items", address_items)
         pulumi.set(__self__, "auto_add_new_nodes", auto_add_new_nodes)
@@ -1471,7 +2427,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="autoAddNewNodes")
     def auto_add_new_nodes(self) -> _builtins.str:
         """
-        Whether the new node is automatically added to the default cluster address.Options are `Enable` and `Disable`.
+        (String) Whether the new node is automatically added to the default cluster address. Options are `Enable` and `Disable`.
         """
         return pulumi.get(self, "auto_add_new_nodes")
 
@@ -1487,7 +2443,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointConfig")
     def endpoint_config(self) -> _builtins.str:
         """
-        The Endpoint configuration. `ConsistLevel`: session consistency level, value:`0`: final consistency,`1`: session consistency;`LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
+        (String) The Endpoint configuration. `ConsistLevel`: session consistency level, value: `0`: final consistency, `1`: session consistency; `LoadBalanceStrategy`: load balancing strategy. Based on the automatic scheduling of load, the value is: `load`.
         """
         return pulumi.get(self, "endpoint_config")
 
@@ -1495,7 +2451,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> _builtins.str:
         """
-        Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+        (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -1503,7 +2459,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter
     def nodes(self) -> _builtins.str:
         """
-        A list of nodes that connect to the address configuration.
+        (String) A list of nodes that connect to the address configuration.
         """
         return pulumi.get(self, "nodes")
 
@@ -1511,7 +2467,7 @@ class GetEndpointsEndpointResult(dict):
     @pulumi.getter(name="readWriteMode")
     def read_write_mode(self) -> _builtins.str:
         """
-        Read-write mode:`ReadWrite`: readable and writable (automatic read-write separation).`ReadOnly`: ReadOnly.
+        (String) Read-write mode: `ReadWrite`: readable and writable (automatic read-write separation). `ReadOnly`: ReadOnly.
         """
         return pulumi.get(self, "read_write_mode")
 
@@ -1526,12 +2482,12 @@ class GetEndpointsEndpointAddressItemResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str connection_string: Connection instance string.
-        :param _builtins.str ip_address: The ip address of connection string.
-        :param _builtins.str net_type: IP network type:`Public` or `Private`.
-        :param _builtins.str port: Intranet connection port.
-        :param _builtins.str vpc_id: ID of the VPC the instance belongs to.
-        :param _builtins.str vswitch_id: ID of the vSwitch the cluster belongs to.
+        :param _builtins.str connection_string: (String) Connection instance string.
+        :param _builtins.str ip_address: (String) The ip address of connection string.
+        :param _builtins.str net_type: (String) IP network type:`Public` or `Private`.
+        :param _builtins.str port: (String) Intranet connection port.
+        :param _builtins.str vpc_id: (String) ID of the VPC the instance belongs to.
+        :param _builtins.str vswitch_id: (String) ID of the vSwitch the cluster belongs to.
         """
         pulumi.set(__self__, "connection_string", connection_string)
         pulumi.set(__self__, "ip_address", ip_address)
@@ -1544,7 +2500,7 @@ class GetEndpointsEndpointAddressItemResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        Connection instance string.
+        (String) Connection instance string.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1552,7 +2508,7 @@ class GetEndpointsEndpointAddressItemResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The ip address of connection string.
+        (String) The ip address of connection string.
         """
         return pulumi.get(self, "ip_address")
 
@@ -1560,7 +2516,7 @@ class GetEndpointsEndpointAddressItemResult(dict):
     @pulumi.getter(name="netType")
     def net_type(self) -> _builtins.str:
         """
-        IP network type:`Public` or `Private`.
+        (String) IP network type:`Public` or `Private`.
         """
         return pulumi.get(self, "net_type")
 
@@ -1568,7 +2524,7 @@ class GetEndpointsEndpointAddressItemResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        Intranet connection port.
+        (String) Intranet connection port.
         """
         return pulumi.get(self, "port")
 
@@ -1576,7 +2532,7 @@ class GetEndpointsEndpointAddressItemResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        ID of the VPC the instance belongs to.
+        (String) ID of the VPC the instance belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1584,9 +2540,850 @@ class GetEndpointsEndpointAddressItemResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        ID of the vSwitch the cluster belongs to.
+        (String) ID of the vSwitch the cluster belongs to.
         """
         return pulumi.get(self, "vswitch_id")
+
+
+@pulumi.output_type
+class GetGatewayBudgetPoliciesPolicyResult(dict):
+    def __init__(__self__, *,
+                 alert_threshold_pct: _builtins.int,
+                 alert_triggered: _builtins.bool,
+                 budget_dimension_ref_id: _builtins.str,
+                 budget_dimension_type: _builtins.str,
+                 budget_points: _builtins.str,
+                 budget_type: _builtins.str,
+                 create_time: _builtins.str,
+                 exceeded: _builtins.str,
+                 id: _builtins.str,
+                 modify_time: _builtins.str,
+                 reset_day_of_month: _builtins.int,
+                 status: _builtins.str,
+                 used_points: _builtins.int):
+        """
+        :param _builtins.int alert_threshold_pct: (Int) The alert threshold percentage.
+        :param _builtins.bool alert_triggered: (Bool) Whether the alert was triggered.
+        :param _builtins.str budget_dimension_ref_id: The consumer group or consumer ID.
+        :param _builtins.str budget_dimension_type: The policy dimension. Valid values: `ConsumerGroup`, `Consumer`.
+        :param _builtins.str budget_points: (String) The budget amount in points.
+        :param _builtins.str budget_type: (String) The budget type.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str exceeded: (String) Whether the budget was exceeded.
+        :param _builtins.str id: (String) The budget policy ID.
+        :param _builtins.str modify_time: (String) The last modification time.
+        :param _builtins.int reset_day_of_month: (Int) The monthly reset day.
+        :param _builtins.str status: The policy status. Valid values: `Enabled`, `Disabled`, `Disenabled`.
+        :param _builtins.int used_points: (Int) The used points.
+        """
+        pulumi.set(__self__, "alert_threshold_pct", alert_threshold_pct)
+        pulumi.set(__self__, "alert_triggered", alert_triggered)
+        pulumi.set(__self__, "budget_dimension_ref_id", budget_dimension_ref_id)
+        pulumi.set(__self__, "budget_dimension_type", budget_dimension_type)
+        pulumi.set(__self__, "budget_points", budget_points)
+        pulumi.set(__self__, "budget_type", budget_type)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "exceeded", exceeded)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "modify_time", modify_time)
+        pulumi.set(__self__, "reset_day_of_month", reset_day_of_month)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "used_points", used_points)
+
+    @_builtins.property
+    @pulumi.getter(name="alertThresholdPct")
+    def alert_threshold_pct(self) -> _builtins.int:
+        """
+        (Int) The alert threshold percentage.
+        """
+        return pulumi.get(self, "alert_threshold_pct")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTriggered")
+    def alert_triggered(self) -> _builtins.bool:
+        """
+        (Bool) Whether the alert was triggered.
+        """
+        return pulumi.get(self, "alert_triggered")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetDimensionRefId")
+    def budget_dimension_ref_id(self) -> _builtins.str:
+        """
+        The consumer group or consumer ID.
+        """
+        return pulumi.get(self, "budget_dimension_ref_id")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetDimensionType")
+    def budget_dimension_type(self) -> _builtins.str:
+        """
+        The policy dimension. Valid values: `ConsumerGroup`, `Consumer`.
+        """
+        return pulumi.get(self, "budget_dimension_type")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetPoints")
+    def budget_points(self) -> _builtins.str:
+        """
+        (String) The budget amount in points.
+        """
+        return pulumi.get(self, "budget_points")
+
+    @_builtins.property
+    @pulumi.getter(name="budgetType")
+    def budget_type(self) -> _builtins.str:
+        """
+        (String) The budget type.
+        """
+        return pulumi.get(self, "budget_type")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def exceeded(self) -> _builtins.str:
+        """
+        (String) Whether the budget was exceeded.
+        """
+        return pulumi.get(self, "exceeded")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The budget policy ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="modifyTime")
+    def modify_time(self) -> _builtins.str:
+        """
+        (String) The last modification time.
+        """
+        return pulumi.get(self, "modify_time")
+
+    @_builtins.property
+    @pulumi.getter(name="resetDayOfMonth")
+    def reset_day_of_month(self) -> _builtins.int:
+        """
+        (Int) The monthly reset day.
+        """
+        return pulumi.get(self, "reset_day_of_month")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The policy status. Valid values: `Enabled`, `Disabled`, `Disenabled`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="usedPoints")
+    def used_points(self) -> _builtins.int:
+        """
+        (Int) The used points.
+        """
+        return pulumi.get(self, "used_points")
+
+
+@pulumi.output_type
+class GetGatewayConsumerGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 allowed_models: _builtins.str,
+                 create_time: _builtins.str,
+                 id: _builtins.str,
+                 is_default: _builtins.str,
+                 modify_time: _builtins.str,
+                 name: _builtins.str,
+                 nickname: _builtins.str):
+        """
+        :param _builtins.str allowed_models: (String) The models the group is allowed to access.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str id: (String) The consumer group ID.
+        :param _builtins.str is_default: (String) Whether the group is the default group.
+        :param _builtins.str modify_time: (String) The last modification time.
+        :param _builtins.str name: (String) The consumer group name.
+        :param _builtins.str nickname: (String) The consumer group nickname.
+        """
+        pulumi.set(__self__, "allowed_models", allowed_models)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "is_default", is_default)
+        pulumi.set(__self__, "modify_time", modify_time)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "nickname", nickname)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedModels")
+    def allowed_models(self) -> _builtins.str:
+        """
+        (String) The models the group is allowed to access.
+        """
+        return pulumi.get(self, "allowed_models")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The consumer group ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="isDefault")
+    def is_default(self) -> _builtins.str:
+        """
+        (String) Whether the group is the default group.
+        """
+        return pulumi.get(self, "is_default")
+
+    @_builtins.property
+    @pulumi.getter(name="modifyTime")
+    def modify_time(self) -> _builtins.str:
+        """
+        (String) The last modification time.
+        """
+        return pulumi.get(self, "modify_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The consumer group name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def nickname(self) -> _builtins.str:
+        """
+        (String) The consumer group nickname.
+        """
+        return pulumi.get(self, "nickname")
+
+
+@pulumi.output_type
+class GetGatewayConsumersConsumerResult(dict):
+    def __init__(__self__, *,
+                 allowed_models: _builtins.str,
+                 consumer_group_id: _builtins.str,
+                 consumer_group_name: _builtins.str,
+                 create_time: _builtins.str,
+                 id: _builtins.str,
+                 lifetime_cost_count: _builtins.int,
+                 lifetime_token_count: _builtins.int,
+                 modify_time: _builtins.str,
+                 month_to_date_cost_count: _builtins.int,
+                 month_to_date_token_count: _builtins.int,
+                 name: _builtins.str,
+                 nickname: _builtins.str):
+        """
+        :param _builtins.str allowed_models: (String) The models the consumer is allowed to access.
+        :param _builtins.str consumer_group_id: The consumer group ID used to filter results.
+        :param _builtins.str consumer_group_name: (String) The consumer group name.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str id: (String) The consumer ID.
+        :param _builtins.int lifetime_cost_count: (Int) The lifetime cost count.
+        :param _builtins.int lifetime_token_count: (Int) The lifetime token count.
+        :param _builtins.str modify_time: (String) The last modification time.
+        :param _builtins.int month_to_date_cost_count: (Int) The month-to-date cost count.
+        :param _builtins.int month_to_date_token_count: (Int) The month-to-date token count.
+        :param _builtins.str name: (String) The consumer name.
+        :param _builtins.str nickname: (String) The consumer nickname.
+        """
+        pulumi.set(__self__, "allowed_models", allowed_models)
+        pulumi.set(__self__, "consumer_group_id", consumer_group_id)
+        pulumi.set(__self__, "consumer_group_name", consumer_group_name)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "lifetime_cost_count", lifetime_cost_count)
+        pulumi.set(__self__, "lifetime_token_count", lifetime_token_count)
+        pulumi.set(__self__, "modify_time", modify_time)
+        pulumi.set(__self__, "month_to_date_cost_count", month_to_date_cost_count)
+        pulumi.set(__self__, "month_to_date_token_count", month_to_date_token_count)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "nickname", nickname)
+
+    @_builtins.property
+    @pulumi.getter(name="allowedModels")
+    def allowed_models(self) -> _builtins.str:
+        """
+        (String) The models the consumer is allowed to access.
+        """
+        return pulumi.get(self, "allowed_models")
+
+    @_builtins.property
+    @pulumi.getter(name="consumerGroupId")
+    def consumer_group_id(self) -> _builtins.str:
+        """
+        The consumer group ID used to filter results.
+        """
+        return pulumi.get(self, "consumer_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="consumerGroupName")
+    def consumer_group_name(self) -> _builtins.str:
+        """
+        (String) The consumer group name.
+        """
+        return pulumi.get(self, "consumer_group_name")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The consumer ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="lifetimeCostCount")
+    def lifetime_cost_count(self) -> _builtins.int:
+        """
+        (Int) The lifetime cost count.
+        """
+        return pulumi.get(self, "lifetime_cost_count")
+
+    @_builtins.property
+    @pulumi.getter(name="lifetimeTokenCount")
+    def lifetime_token_count(self) -> _builtins.int:
+        """
+        (Int) The lifetime token count.
+        """
+        return pulumi.get(self, "lifetime_token_count")
+
+    @_builtins.property
+    @pulumi.getter(name="modifyTime")
+    def modify_time(self) -> _builtins.str:
+        """
+        (String) The last modification time.
+        """
+        return pulumi.get(self, "modify_time")
+
+    @_builtins.property
+    @pulumi.getter(name="monthToDateCostCount")
+    def month_to_date_cost_count(self) -> _builtins.int:
+        """
+        (Int) The month-to-date cost count.
+        """
+        return pulumi.get(self, "month_to_date_cost_count")
+
+    @_builtins.property
+    @pulumi.getter(name="monthToDateTokenCount")
+    def month_to_date_token_count(self) -> _builtins.int:
+        """
+        (Int) The month-to-date token count.
+        """
+        return pulumi.get(self, "month_to_date_token_count")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The consumer name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def nickname(self) -> _builtins.str:
+        """
+        (String) The consumer nickname.
+        """
+        return pulumi.get(self, "nickname")
+
+
+@pulumi.output_type
+class GetGatewayCostRulesRuleResult(dict):
+    def __init__(__self__, *,
+                 cache_cost_points_per_million: _builtins.str,
+                 create_time: _builtins.str,
+                 id: _builtins.str,
+                 input_cost_points_per_million: _builtins.str,
+                 model_name: _builtins.str,
+                 model_service_id: _builtins.str,
+                 modify_time: _builtins.str,
+                 output_cost_points_per_million: _builtins.str):
+        """
+        :param _builtins.str cache_cost_points_per_million: (String) The cached-token cost points.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str id: (String) The cost rule ID.
+        :param _builtins.str input_cost_points_per_million: (String) The input cost points.
+        :param _builtins.str model_name: The model name.
+        :param _builtins.str model_service_id: The model service ID.
+        :param _builtins.str modify_time: (String) The last modification time.
+        :param _builtins.str output_cost_points_per_million: (String) The output cost points.
+        """
+        pulumi.set(__self__, "cache_cost_points_per_million", cache_cost_points_per_million)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "input_cost_points_per_million", input_cost_points_per_million)
+        pulumi.set(__self__, "model_name", model_name)
+        pulumi.set(__self__, "model_service_id", model_service_id)
+        pulumi.set(__self__, "modify_time", modify_time)
+        pulumi.set(__self__, "output_cost_points_per_million", output_cost_points_per_million)
+
+    @_builtins.property
+    @pulumi.getter(name="cacheCostPointsPerMillion")
+    def cache_cost_points_per_million(self) -> _builtins.str:
+        """
+        (String) The cached-token cost points.
+        """
+        return pulumi.get(self, "cache_cost_points_per_million")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The cost rule ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="inputCostPointsPerMillion")
+    def input_cost_points_per_million(self) -> _builtins.str:
+        """
+        (String) The input cost points.
+        """
+        return pulumi.get(self, "input_cost_points_per_million")
+
+    @_builtins.property
+    @pulumi.getter(name="modelName")
+    def model_name(self) -> _builtins.str:
+        """
+        The model name.
+        """
+        return pulumi.get(self, "model_name")
+
+    @_builtins.property
+    @pulumi.getter(name="modelServiceId")
+    def model_service_id(self) -> _builtins.str:
+        """
+        The model service ID.
+        """
+        return pulumi.get(self, "model_service_id")
+
+    @_builtins.property
+    @pulumi.getter(name="modifyTime")
+    def modify_time(self) -> _builtins.str:
+        """
+        (String) The last modification time.
+        """
+        return pulumi.get(self, "modify_time")
+
+    @_builtins.property
+    @pulumi.getter(name="outputCostPointsPerMillion")
+    def output_cost_points_per_million(self) -> _builtins.str:
+        """
+        (String) The output cost points.
+        """
+        return pulumi.get(self, "output_cost_points_per_million")
+
+
+@pulumi.output_type
+class GetGatewayModelApisApiResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 force_model: _builtins.str,
+                 id: _builtins.str,
+                 invoke_endpoint: _builtins.str,
+                 model_category: _builtins.str,
+                 name: _builtins.str,
+                 path_prefix: _builtins.str,
+                 protocol: _builtins.str,
+                 record_input: _builtins.str,
+                 record_output: _builtins.str,
+                 route_rules: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str force_model: (String) The forced model.
+        :param _builtins.str id: (String) The model API ID.
+        :param _builtins.str invoke_endpoint: (String) The invocation endpoint.
+        :param _builtins.str model_category: The model category. Valid values: `text`, `embedding`, `rerank`.
+        :param _builtins.str name: The model API name.
+        :param _builtins.str path_prefix: The path prefix.
+        :param _builtins.str protocol: The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+        :param _builtins.str record_input: (String) The input recording configuration.
+        :param _builtins.str record_output: (String) The output recording configuration.
+        :param _builtins.str route_rules: (String) The routing rules as JSON.
+        :param _builtins.str status: The status.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "force_model", force_model)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "invoke_endpoint", invoke_endpoint)
+        pulumi.set(__self__, "model_category", model_category)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "path_prefix", path_prefix)
+        pulumi.set(__self__, "protocol", protocol)
+        pulumi.set(__self__, "record_input", record_input)
+        pulumi.set(__self__, "record_output", record_output)
+        pulumi.set(__self__, "route_rules", route_rules)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="forceModel")
+    def force_model(self) -> _builtins.str:
+        """
+        (String) The forced model.
+        """
+        return pulumi.get(self, "force_model")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The model API ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="invokeEndpoint")
+    def invoke_endpoint(self) -> _builtins.str:
+        """
+        (String) The invocation endpoint.
+        """
+        return pulumi.get(self, "invoke_endpoint")
+
+    @_builtins.property
+    @pulumi.getter(name="modelCategory")
+    def model_category(self) -> _builtins.str:
+        """
+        The model category. Valid values: `text`, `embedding`, `rerank`.
+        """
+        return pulumi.get(self, "model_category")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The model API name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="pathPrefix")
+    def path_prefix(self) -> _builtins.str:
+        """
+        The path prefix.
+        """
+        return pulumi.get(self, "path_prefix")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> _builtins.str:
+        """
+        The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="recordInput")
+    def record_input(self) -> _builtins.str:
+        """
+        (String) The input recording configuration.
+        """
+        return pulumi.get(self, "record_input")
+
+    @_builtins.property
+    @pulumi.getter(name="recordOutput")
+    def record_output(self) -> _builtins.str:
+        """
+        (String) The output recording configuration.
+        """
+        return pulumi.get(self, "record_output")
+
+    @_builtins.property
+    @pulumi.getter(name="routeRules")
+    def route_rules(self) -> _builtins.str:
+        """
+        (String) The routing rules as JSON.
+        """
+        return pulumi.get(self, "route_rules")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetGatewayModelServicesServiceResult(dict):
+    def __init__(__self__, *,
+                 base_url: _builtins.str,
+                 create_time: _builtins.str,
+                 id: _builtins.str,
+                 input_cost_points_per_million: _builtins.str,
+                 model_category: _builtins.str,
+                 name: _builtins.str,
+                 output_cost_points_per_million: _builtins.str,
+                 protocol: _builtins.str,
+                 request_cost_points: _builtins.str,
+                 status: _builtins.str,
+                 vendor: _builtins.str):
+        """
+        :param _builtins.str base_url: (String) The upstream service URL.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str id: (String) The model service ID.
+        :param _builtins.str input_cost_points_per_million: (String) The input cost points.
+        :param _builtins.str model_category: The model category. Valid values: `text`, `embedding`, `rerank`.
+        :param _builtins.str name: The model service name.
+        :param _builtins.str output_cost_points_per_million: (String) The output cost points.
+        :param _builtins.str protocol: The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+        :param _builtins.str request_cost_points: (String) The per-request cost points.
+        :param _builtins.str status: The status.
+        :param _builtins.str vendor: (String) The model service vendor.
+        """
+        pulumi.set(__self__, "base_url", base_url)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "input_cost_points_per_million", input_cost_points_per_million)
+        pulumi.set(__self__, "model_category", model_category)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "output_cost_points_per_million", output_cost_points_per_million)
+        pulumi.set(__self__, "protocol", protocol)
+        pulumi.set(__self__, "request_cost_points", request_cost_points)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "vendor", vendor)
+
+    @_builtins.property
+    @pulumi.getter(name="baseUrl")
+    def base_url(self) -> _builtins.str:
+        """
+        (String) The upstream service URL.
+        """
+        return pulumi.get(self, "base_url")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The model service ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="inputCostPointsPerMillion")
+    def input_cost_points_per_million(self) -> _builtins.str:
+        """
+        (String) The input cost points.
+        """
+        return pulumi.get(self, "input_cost_points_per_million")
+
+    @_builtins.property
+    @pulumi.getter(name="modelCategory")
+    def model_category(self) -> _builtins.str:
+        """
+        The model category. Valid values: `text`, `embedding`, `rerank`.
+        """
+        return pulumi.get(self, "model_category")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The model service name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="outputCostPointsPerMillion")
+    def output_cost_points_per_million(self) -> _builtins.str:
+        """
+        (String) The output cost points.
+        """
+        return pulumi.get(self, "output_cost_points_per_million")
+
+    @_builtins.property
+    @pulumi.getter
+    def protocol(self) -> _builtins.str:
+        """
+        The protocol. Valid values: `openai`, `anthropic`, `bailian`, `vllm`.
+        """
+        return pulumi.get(self, "protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="requestCostPoints")
+    def request_cost_points(self) -> _builtins.str:
+        """
+        (String) The per-request cost points.
+        """
+        return pulumi.get(self, "request_cost_points")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def vendor(self) -> _builtins.str:
+        """
+        (String) The model service vendor.
+        """
+        return pulumi.get(self, "vendor")
+
+
+@pulumi.output_type
+class GetGatewayRateLimitPoliciesPolicyResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 id: _builtins.str,
+                 modify_time: _builtins.str,
+                 policy_type: _builtins.str,
+                 rate_limit_rpm: _builtins.str,
+                 rate_limit_tpm: _builtins.str,
+                 scope_ref_id: _builtins.str,
+                 scope_type: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str id: (String) The policy ID.
+        :param _builtins.str modify_time: (String) The last modification time.
+        :param _builtins.str policy_type: (String) The policy type.
+        :param _builtins.str rate_limit_rpm: (String) The maximum requests per minute.
+        :param _builtins.str rate_limit_tpm: (String) The maximum tokens per minute.
+        :param _builtins.str scope_ref_id: The consumer group or consumer ID.
+        :param _builtins.str scope_type: The rate limit dimension. Valid values: `ConsumerGroup`, `Consumer`.
+        :param _builtins.str status: (String) The policy status.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "modify_time", modify_time)
+        pulumi.set(__self__, "policy_type", policy_type)
+        pulumi.set(__self__, "rate_limit_rpm", rate_limit_rpm)
+        pulumi.set(__self__, "rate_limit_tpm", rate_limit_tpm)
+        pulumi.set(__self__, "scope_ref_id", scope_ref_id)
+        pulumi.set(__self__, "scope_type", scope_type)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The policy ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="modifyTime")
+    def modify_time(self) -> _builtins.str:
+        """
+        (String) The last modification time.
+        """
+        return pulumi.get(self, "modify_time")
+
+    @_builtins.property
+    @pulumi.getter(name="policyType")
+    def policy_type(self) -> _builtins.str:
+        """
+        (String) The policy type.
+        """
+        return pulumi.get(self, "policy_type")
+
+    @_builtins.property
+    @pulumi.getter(name="rateLimitRpm")
+    def rate_limit_rpm(self) -> _builtins.str:
+        """
+        (String) The maximum requests per minute.
+        """
+        return pulumi.get(self, "rate_limit_rpm")
+
+    @_builtins.property
+    @pulumi.getter(name="rateLimitTpm")
+    def rate_limit_tpm(self) -> _builtins.str:
+        """
+        (String) The maximum tokens per minute.
+        """
+        return pulumi.get(self, "rate_limit_tpm")
+
+    @_builtins.property
+    @pulumi.getter(name="scopeRefId")
+    def scope_ref_id(self) -> _builtins.str:
+        """
+        The consumer group or consumer ID.
+        """
+        return pulumi.get(self, "scope_ref_id")
+
+    @_builtins.property
+    @pulumi.getter(name="scopeType")
+    def scope_type(self) -> _builtins.str:
+        """
+        The rate limit dimension. Valid values: `ConsumerGroup`, `Consumer`.
+        """
+        return pulumi.get(self, "scope_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The policy status.
+        """
+        return pulumi.get(self, "status")
 
 
 @pulumi.output_type
@@ -1598,16 +3395,18 @@ class GetGlobalDatabaseNetworksNetworkResult(dict):
                  db_version: _builtins.str,
                  description: _builtins.str,
                  gdn_id: _builtins.str,
+                 gdn_version: _builtins.str,
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str create_time: (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
         :param Sequence['GetGlobalDatabaseNetworksNetworkDbClusterArgs'] db_clusters: The details of each cluster in the Global Database Network.
-        :param _builtins.str db_type: The type of the database engine. Only MySQL is supported.
-        :param _builtins.str db_version: The version number of the database engine. Only the 8.0 version is supported.
+        :param _builtins.str db_type: (String) The type of the database engine. Only MySQL is supported.
+        :param _builtins.str db_version: (String) The version number of the database engine. Only the 8.0 version is supported.
         :param _builtins.str description: The description of the Global Database Network.
         :param _builtins.str gdn_id: The ID of the Global Database Network.
-        :param _builtins.str id: The ID of the Global Database Network.
+        :param _builtins.str gdn_version: (String, Available since v2.8.0) The version of the Global Database Network.
+        :param _builtins.str id: (String) The ID of the Global Database Network.
         :param _builtins.str status: The status of the Global Database Network. Valid values:
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -1616,6 +3415,7 @@ class GetGlobalDatabaseNetworksNetworkResult(dict):
         pulumi.set(__self__, "db_version", db_version)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "gdn_id", gdn_id)
+        pulumi.set(__self__, "gdn_version", gdn_version)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "status", status)
 
@@ -1623,7 +3423,7 @@ class GetGlobalDatabaseNetworksNetworkResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the Global Database Network was created. The time is in the YYYY-MM-DDThh:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -1639,7 +3439,7 @@ class GetGlobalDatabaseNetworksNetworkResult(dict):
     @pulumi.getter(name="dbType")
     def db_type(self) -> _builtins.str:
         """
-        The type of the database engine. Only MySQL is supported.
+        (String) The type of the database engine. Only MySQL is supported.
         """
         return pulumi.get(self, "db_type")
 
@@ -1647,7 +3447,7 @@ class GetGlobalDatabaseNetworksNetworkResult(dict):
     @pulumi.getter(name="dbVersion")
     def db_version(self) -> _builtins.str:
         """
-        The version number of the database engine. Only the 8.0 version is supported.
+        (String) The version number of the database engine. Only the 8.0 version is supported.
         """
         return pulumi.get(self, "db_version")
 
@@ -1668,10 +3468,18 @@ class GetGlobalDatabaseNetworksNetworkResult(dict):
         return pulumi.get(self, "gdn_id")
 
     @_builtins.property
+    @pulumi.getter(name="gdnVersion")
+    def gdn_version(self) -> _builtins.str:
+        """
+        (String, Available since v2.8.0) The version of the Global Database Network.
+        """
+        return pulumi.get(self, "gdn_version")
+
+    @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Global Database Network.
+        (String) The ID of the Global Database Network.
         """
         return pulumi.get(self, "id")
 
@@ -1692,8 +3500,8 @@ class GetGlobalDatabaseNetworksNetworkDbClusterResult(dict):
                  role: _builtins.str):
         """
         :param _builtins.str db_cluster_id: The ID of the cluster.
-        :param _builtins.str region_id: The region ID of the cluster.
-        :param _builtins.str role: The role of the cluster.
+        :param _builtins.str region_id: (String) The region ID of the cluster.
+        :param _builtins.str role: (String) The role of the cluster.
         """
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
         pulumi.set(__self__, "region_id", region_id)
@@ -1711,7 +3519,7 @@ class GetGlobalDatabaseNetworksNetworkDbClusterResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the cluster.
+        (String) The region ID of the cluster.
         """
         return pulumi.get(self, "region_id")
 
@@ -1719,9 +3527,245 @@ class GetGlobalDatabaseNetworksNetworkDbClusterResult(dict):
     @pulumi.getter
     def role(self) -> _builtins.str:
         """
-        The role of the cluster.
+        (String) The role of the cluster.
         """
         return pulumi.get(self, "role")
+
+
+@pulumi.output_type
+class GetKnowledgeBasesBasisResult(dict):
+    def __init__(__self__, *,
+                 binding_app_count: _builtins.int,
+                 creation_time: _builtins.str,
+                 description: _builtins.str,
+                 knowledge_base_id: _builtins.str,
+                 knowledge_base_type: _builtins.str,
+                 knowledge_space_id: _builtins.str,
+                 name: _builtins.str,
+                 status: _builtins.str,
+                 total_docs: _builtins.int,
+                 total_size_bytes: _builtins.int):
+        """
+        :param _builtins.int binding_app_count: (Int) The number of AI applications bound to the knowledge base.
+        :param _builtins.str creation_time: (String) The creation time of the knowledge base.
+        :param _builtins.str description: (String) The description of the knowledge base.
+        :param _builtins.str knowledge_base_id: (String) The ID of the knowledge base.
+        :param _builtins.str knowledge_base_type: (String) The type of the knowledge base.
+        :param _builtins.str knowledge_space_id: The ID of the knowledge space whose knowledge bases are queried.
+        :param _builtins.str name: (String) The name of the knowledge base.
+        :param _builtins.str status: The status of the knowledge bases to query. Valid values:
+               - `Activation`
+        :param _builtins.int total_docs: (Int) The total number of documents in the knowledge base.
+        :param _builtins.int total_size_bytes: (Int) The total size of the knowledge base documents, in bytes.
+        """
+        pulumi.set(__self__, "binding_app_count", binding_app_count)
+        pulumi.set(__self__, "creation_time", creation_time)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "knowledge_base_id", knowledge_base_id)
+        pulumi.set(__self__, "knowledge_base_type", knowledge_base_type)
+        pulumi.set(__self__, "knowledge_space_id", knowledge_space_id)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "total_docs", total_docs)
+        pulumi.set(__self__, "total_size_bytes", total_size_bytes)
+
+    @_builtins.property
+    @pulumi.getter(name="bindingAppCount")
+    def binding_app_count(self) -> _builtins.int:
+        """
+        (Int) The number of AI applications bound to the knowledge base.
+        """
+        return pulumi.get(self, "binding_app_count")
+
+    @_builtins.property
+    @pulumi.getter(name="creationTime")
+    def creation_time(self) -> _builtins.str:
+        """
+        (String) The creation time of the knowledge base.
+        """
+        return pulumi.get(self, "creation_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        (String) The description of the knowledge base.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="knowledgeBaseId")
+    def knowledge_base_id(self) -> _builtins.str:
+        """
+        (String) The ID of the knowledge base.
+        """
+        return pulumi.get(self, "knowledge_base_id")
+
+    @_builtins.property
+    @pulumi.getter(name="knowledgeBaseType")
+    def knowledge_base_type(self) -> _builtins.str:
+        """
+        (String) The type of the knowledge base.
+        """
+        return pulumi.get(self, "knowledge_base_type")
+
+    @_builtins.property
+    @pulumi.getter(name="knowledgeSpaceId")
+    def knowledge_space_id(self) -> _builtins.str:
+        """
+        The ID of the knowledge space whose knowledge bases are queried.
+        """
+        return pulumi.get(self, "knowledge_space_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The name of the knowledge base.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The status of the knowledge bases to query. Valid values:
+        - `Activation`
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="totalDocs")
+    def total_docs(self) -> _builtins.int:
+        """
+        (Int) The total number of documents in the knowledge base.
+        """
+        return pulumi.get(self, "total_docs")
+
+    @_builtins.property
+    @pulumi.getter(name="totalSizeBytes")
+    def total_size_bytes(self) -> _builtins.int:
+        """
+        (Int) The total size of the knowledge base documents, in bytes.
+        """
+        return pulumi.get(self, "total_size_bytes")
+
+
+@pulumi.output_type
+class GetNetworkChannelsChannelResult(dict):
+    def __init__(__self__, *,
+                 channel_name: _builtins.str,
+                 db_cluster_id: _builtins.str,
+                 eni_id: _builtins.str,
+                 notes: _builtins.str,
+                 region_id: _builtins.str,
+                 target_db_cluster_id: _builtins.str,
+                 target_ip: _builtins.str,
+                 target_port: _builtins.str,
+                 target_type: _builtins.str,
+                 vpc_id: _builtins.str):
+        """
+        :param _builtins.str channel_name: Exact channel name. Sent to the API and also applied to returned channel names.
+        :param _builtins.str db_cluster_id: ID of the source PolarDB cluster.
+        :param _builtins.str eni_id: (String, Available since v2.4.0) ID of the elastic network interface used by the channel's reverse-access link, if returned. This is read-only metadata; this data source does not manage the network interface. Empty if the API does not return it.
+        :param _builtins.str notes: (String, Available since v2.4.0) Channel notes.
+        :param _builtins.str region_id: (String, Available since v2.4.0) Region ID. When omitted in the response, the provider region is used.
+        :param _builtins.str target_db_cluster_id: (String, Available since v2.4.0) Target cluster ID, if returned.
+        :param _builtins.str target_ip: (String, Available since v2.4.0) Target IP address, if returned.
+        :param _builtins.str target_port: (String, Available since v2.4.0) Target port as a string, if returned.
+        :param _builtins.str target_type: (String, Available since v2.4.0) Target database type, if returned.
+        :param _builtins.str vpc_id: VPC ID sent to the API. This is a server-side filter; the provider does not discard channels based on an absent VPC field in the response.
+        """
+        pulumi.set(__self__, "channel_name", channel_name)
+        pulumi.set(__self__, "db_cluster_id", db_cluster_id)
+        pulumi.set(__self__, "eni_id", eni_id)
+        pulumi.set(__self__, "notes", notes)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "target_db_cluster_id", target_db_cluster_id)
+        pulumi.set(__self__, "target_ip", target_ip)
+        pulumi.set(__self__, "target_port", target_port)
+        pulumi.set(__self__, "target_type", target_type)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+
+    @_builtins.property
+    @pulumi.getter(name="channelName")
+    def channel_name(self) -> _builtins.str:
+        """
+        Exact channel name. Sent to the API and also applied to returned channel names.
+        """
+        return pulumi.get(self, "channel_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dbClusterId")
+    def db_cluster_id(self) -> _builtins.str:
+        """
+        ID of the source PolarDB cluster.
+        """
+        return pulumi.get(self, "db_cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="eniId")
+    def eni_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) ID of the elastic network interface used by the channel's reverse-access link, if returned. This is read-only metadata; this data source does not manage the network interface. Empty if the API does not return it.
+        """
+        return pulumi.get(self, "eni_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def notes(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) Channel notes.
+        """
+        return pulumi.get(self, "notes")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) Region ID. When omitted in the response, the provider region is used.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetDbClusterId")
+    def target_db_cluster_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) Target cluster ID, if returned.
+        """
+        return pulumi.get(self, "target_db_cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="targetIp")
+    def target_ip(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) Target IP address, if returned.
+        """
+        return pulumi.get(self, "target_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="targetPort")
+    def target_port(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) Target port as a string, if returned.
+        """
+        return pulumi.get(self, "target_port")
+
+    @_builtins.property
+    @pulumi.getter(name="targetType")
+    def target_type(self) -> _builtins.str:
+        """
+        (String, Available since v2.4.0) Target database type, if returned.
+        """
+        return pulumi.get(self, "target_type")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        """
+        VPC ID sent to the API. This is a server-side filter; the provider does not discard channels based on an absent VPC field in the response.
+        """
+        return pulumi.get(self, "vpc_id")
 
 
 @pulumi.output_type
@@ -1760,7 +3804,7 @@ class GetNodeClassesClassSupportedEngineResult(dict):
                  engine: _builtins.str):
         """
         :param Sequence['GetNodeClassesClassSupportedEngineAvailableResourceArgs'] available_resources: A list of PolarDB node available classes.
-        :param _builtins.str engine: In the zone, the database type supports classes in the following available_resources.
+        :param _builtins.str engine: (String) In the zone, the database type supports classes in the following `available_resources`.
         """
         pulumi.set(__self__, "available_resources", available_resources)
         pulumi.set(__self__, "engine", engine)
@@ -1777,7 +3821,7 @@ class GetNodeClassesClassSupportedEngineResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        In the zone, the database type supports classes in the following available_resources.
+        (String) In the zone, the database type supports classes in the following `available_resources`.
         """
         return pulumi.get(self, "engine")
 
@@ -1787,7 +3831,7 @@ class GetNodeClassesClassSupportedEngineAvailableResourceResult(dict):
     def __init__(__self__, *,
                  db_node_class: _builtins.str):
         """
-        :param _builtins.str db_node_class: The PolarDB node class type by the user.
+        :param _builtins.str db_node_class: The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
         """
         pulumi.set(__self__, "db_node_class", db_node_class)
 
@@ -1795,7 +3839,7 @@ class GetNodeClassesClassSupportedEngineAvailableResourceResult(dict):
     @pulumi.getter(name="dbNodeClass")
     def db_node_class(self) -> _builtins.str:
         """
-        The PolarDB node class type by the user.
+        The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
         """
         return pulumi.get(self, "db_node_class")
 
@@ -1814,16 +3858,16 @@ class GetParameterGroupsGroupResult(dict):
                  parameter_group_name: _builtins.str,
                  parameter_group_type: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.str db_type: The type of the database engine. Only `MySQL` is supported.
+        :param _builtins.str create_time: (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str db_type: The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
         :param _builtins.str db_version: The version number of the database engine. Valid values: `5.6`, `5.7`, `8.0`.
-        :param _builtins.str force_restart: Indicates whether to restart the cluster when this parameter template is applied.
-        :param _builtins.str id: The ID of the Parameter Group.
-        :param _builtins.int parameter_counts: The number of parameters in the parameter template.
-        :param _builtins.str parameter_group_desc: The description of the parameter template.
-        :param _builtins.str parameter_group_id: The ID of the Parameter Group.
-        :param _builtins.str parameter_group_name: The name of the parameter template.
-        :param _builtins.str parameter_group_type: The type of the parameter template.
+        :param _builtins.str force_restart: (String) Indicates whether to restart the cluster when this parameter template is applied.
+        :param _builtins.str id: (String) The ID of the Parameter Group.
+        :param _builtins.int parameter_counts: (Int) The number of parameters in the parameter template.
+        :param _builtins.str parameter_group_desc: (String) The description of the parameter template.
+        :param _builtins.str parameter_group_id: (String) The ID of the Parameter Group.
+        :param _builtins.str parameter_group_name: (String) The name of the parameter template.
+        :param _builtins.str parameter_group_type: (String) The type of the parameter template.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "db_type", db_type)
@@ -1840,7 +3884,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -1848,7 +3892,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="dbType")
     def db_type(self) -> _builtins.str:
         """
-        The type of the database engine. Only `MySQL` is supported.
+        The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
         """
         return pulumi.get(self, "db_type")
 
@@ -1864,7 +3908,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="forceRestart")
     def force_restart(self) -> _builtins.str:
         """
-        Indicates whether to restart the cluster when this parameter template is applied.
+        (String) Indicates whether to restart the cluster when this parameter template is applied.
         """
         return pulumi.get(self, "force_restart")
 
@@ -1872,7 +3916,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Parameter Group.
+        (String) The ID of the Parameter Group.
         """
         return pulumi.get(self, "id")
 
@@ -1880,7 +3924,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="parameterCounts")
     def parameter_counts(self) -> _builtins.int:
         """
-        The number of parameters in the parameter template.
+        (Int) The number of parameters in the parameter template.
         """
         return pulumi.get(self, "parameter_counts")
 
@@ -1888,7 +3932,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="parameterGroupDesc")
     def parameter_group_desc(self) -> _builtins.str:
         """
-        The description of the parameter template.
+        (String) The description of the parameter template.
         """
         return pulumi.get(self, "parameter_group_desc")
 
@@ -1896,7 +3940,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="parameterGroupId")
     def parameter_group_id(self) -> _builtins.str:
         """
-        The ID of the Parameter Group.
+        (String) The ID of the Parameter Group.
         """
         return pulumi.get(self, "parameter_group_id")
 
@@ -1904,7 +3948,7 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="parameterGroupName")
     def parameter_group_name(self) -> _builtins.str:
         """
-        The name of the parameter template.
+        (String) The name of the parameter template.
         """
         return pulumi.get(self, "parameter_group_name")
 
@@ -1912,9 +3956,704 @@ class GetParameterGroupsGroupResult(dict):
     @pulumi.getter(name="parameterGroupType")
     def parameter_group_type(self) -> _builtins.str:
         """
-        The type of the parameter template.
+        (String) The type of the parameter template.
         """
         return pulumi.get(self, "parameter_group_type")
+
+
+@pulumi.output_type
+class GetPolarFsInstancesPolarFsInstanceResult(dict):
+    def __init__(__self__, *,
+                 accelerate_type: _builtins.str,
+                 accelerated_storage_space: _builtins.str,
+                 accelerating_enable: _builtins.str,
+                 bandwidth: _builtins.int,
+                 category: _builtins.str,
+                 create_time: _builtins.str,
+                 description: _builtins.str,
+                 expire_time: _builtins.str,
+                 expired: _builtins.str,
+                 id: _builtins.str,
+                 path: _builtins.str,
+                 pay_type: _builtins.str,
+                 polar_fs_type: _builtins.str,
+                 region_id: _builtins.str,
+                 relative_db_cluster_id: _builtins.str,
+                 security_group_id: _builtins.str,
+                 status: _builtins.str,
+                 storage_space: _builtins.int,
+                 storage_type: _builtins.str,
+                 tags: Mapping[str, _builtins.str],
+                 vpc_id: _builtins.str,
+                 vswitch_id: _builtins.str,
+                 zone_id: _builtins.str):
+        """
+        :param _builtins.str accelerate_type: (String, Available since v2.1.0) The acceleration type.
+        :param _builtins.str accelerated_storage_space: (String, Available since v2.1.0) The accelerated storage capacity.
+        :param _builtins.str accelerating_enable: (String, Available since v2.1.0) Whether acceleration is enabled.
+        :param _builtins.int bandwidth: (Int, Available since v2.1.0) The bandwidth.
+        :param _builtins.str category: (String, Available since v2.1.0) The product category.
+        :param _builtins.str create_time: (String, Available since v2.1.0) The creation time.
+        :param _builtins.str description: The instance description.
+        :param _builtins.str expire_time: (String, Available since v2.1.0) The expiration time.
+        :param _builtins.str expired: (String, Available since v2.1.0) Whether the instance has expired.
+        :param _builtins.str id: (String, Available since v2.1.0) The PolarFS instance ID.
+        :param _builtins.str path: (String, Available since v2.1.0) The PolarFS path.
+        :param _builtins.str pay_type: (String, Available since v2.1.0) The billing method.
+        :param _builtins.str polar_fs_type: The PolarFS type filter. Supported values:
+               - `PolarFS 2.0`: Matches PolarFS 2.0 instances.
+               - `PolarFS 1.0`: Matches PolarFS 1.0 instances.
+        :param _builtins.str region_id: (String, Available since v2.1.0) The region ID.
+        :param _builtins.str relative_db_cluster_id: The associated PolarDB cluster ID.
+        :param _builtins.str security_group_id: (String, Available since v2.1.0) The security group ID.
+        :param _builtins.str status: (String, Available since v2.1.0) The instance status.
+        :param _builtins.int storage_space: (Int, Available since v2.1.0) The storage capacity.
+        :param _builtins.str storage_type: (String, Available since v2.1.0) The storage type.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the query.
+        :param _builtins.str vpc_id: (String, Available since v2.1.0) The VPC ID.
+        :param _builtins.str vswitch_id: (String, Available since v2.1.0) The vSwitch ID.
+        :param _builtins.str zone_id: (String, Available since v2.1.0) The zone ID.
+        """
+        pulumi.set(__self__, "accelerate_type", accelerate_type)
+        pulumi.set(__self__, "accelerated_storage_space", accelerated_storage_space)
+        pulumi.set(__self__, "accelerating_enable", accelerating_enable)
+        pulumi.set(__self__, "bandwidth", bandwidth)
+        pulumi.set(__self__, "category", category)
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "expire_time", expire_time)
+        pulumi.set(__self__, "expired", expired)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "path", path)
+        pulumi.set(__self__, "pay_type", pay_type)
+        pulumi.set(__self__, "polar_fs_type", polar_fs_type)
+        pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "relative_db_cluster_id", relative_db_cluster_id)
+        pulumi.set(__self__, "security_group_id", security_group_id)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "storage_space", storage_space)
+        pulumi.set(__self__, "storage_type", storage_type)
+        pulumi.set(__self__, "tags", tags)
+        pulumi.set(__self__, "vpc_id", vpc_id)
+        pulumi.set(__self__, "vswitch_id", vswitch_id)
+        pulumi.set(__self__, "zone_id", zone_id)
+
+    @_builtins.property
+    @pulumi.getter(name="accelerateType")
+    def accelerate_type(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The acceleration type.
+        """
+        return pulumi.get(self, "accelerate_type")
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratedStorageSpace")
+    def accelerated_storage_space(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The accelerated storage capacity.
+        """
+        return pulumi.get(self, "accelerated_storage_space")
+
+    @_builtins.property
+    @pulumi.getter(name="acceleratingEnable")
+    def accelerating_enable(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) Whether acceleration is enabled.
+        """
+        return pulumi.get(self, "accelerating_enable")
+
+    @_builtins.property
+    @pulumi.getter
+    def bandwidth(self) -> _builtins.int:
+        """
+        (Int, Available since v2.1.0) The bandwidth.
+        """
+        return pulumi.get(self, "bandwidth")
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The product category.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The creation time.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        The instance description.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="expireTime")
+    def expire_time(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The expiration time.
+        """
+        return pulumi.get(self, "expire_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def expired(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) Whether the instance has expired.
+        """
+        return pulumi.get(self, "expired")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The PolarFS instance ID.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The PolarFS path.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter(name="payType")
+    def pay_type(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The billing method.
+        """
+        return pulumi.get(self, "pay_type")
+
+    @_builtins.property
+    @pulumi.getter(name="polarFsType")
+    def polar_fs_type(self) -> _builtins.str:
+        """
+        The PolarFS type filter. Supported values:
+        - `PolarFS 2.0`: Matches PolarFS 2.0 instances.
+        - `PolarFS 1.0`: Matches PolarFS 1.0 instances.
+        """
+        return pulumi.get(self, "polar_fs_type")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The region ID.
+        """
+        return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="relativeDbClusterId")
+    def relative_db_cluster_id(self) -> _builtins.str:
+        """
+        The associated PolarDB cluster ID.
+        """
+        return pulumi.get(self, "relative_db_cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="securityGroupId")
+    def security_group_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The security group ID.
+        """
+        return pulumi.get(self, "security_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The instance status.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="storageSpace")
+    def storage_space(self) -> _builtins.int:
+        """
+        (Int, Available since v2.1.0) The storage capacity.
+        """
+        return pulumi.get(self, "storage_space")
+
+    @_builtins.property
+    @pulumi.getter(name="storageType")
+    def storage_type(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The storage type.
+        """
+        return pulumi.get(self, "storage_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Mapping[str, _builtins.str]:
+        """
+        A mapping of tags to assign to the query.
+        """
+        return pulumi.get(self, "tags")
+
+    @_builtins.property
+    @pulumi.getter(name="vpcId")
+    def vpc_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The VPC ID.
+        """
+        return pulumi.get(self, "vpc_id")
+
+    @_builtins.property
+    @pulumi.getter(name="vswitchId")
+    def vswitch_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The vSwitch ID.
+        """
+        return pulumi.get(self, "vswitch_id")
+
+    @_builtins.property
+    @pulumi.getter(name="zoneId")
+    def zone_id(self) -> _builtins.str:
+        """
+        (String, Available since v2.1.0) The zone ID.
+        """
+        return pulumi.get(self, "zone_id")
+
+
+@pulumi.output_type
+class GetSearchAutoEtlLinkResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 external_instances: _builtins.str,
+                 flink_sql: _builtins.str,
+                 gdn_cluster: _builtins.str,
+                 message: _builtins.str,
+                 multi_instance: _builtins.str,
+                 name: _builtins.str,
+                 sink_tables: _builtins.str,
+                 source_tables: _builtins.str,
+                 status: _builtins.str,
+                 sync_definition: _builtins.str,
+                 sync_id: _builtins.str,
+                 type: _builtins.str,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str create_time: The creation time of the AutoETL link.
+        :param _builtins.str external_instances: The external instances of the AutoETL link, as returned.
+        :param _builtins.str flink_sql: The Flink SQL of the AutoETL link.
+        :param _builtins.str gdn_cluster: The GDN cluster of the AutoETL link.
+        :param _builtins.str message: The message of the AutoETL link.
+        :param _builtins.str multi_instance: Whether the AutoETL link spans multiple instances.
+        :param _builtins.str name: The name of the AutoETL link.
+        :param _builtins.str sink_tables: The sink tables of the AutoETL link, as returned.
+        :param _builtins.str source_tables: The source tables of the AutoETL link, as returned.
+        :param _builtins.str status: The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+        :param _builtins.str sync_definition: The sync definition of the AutoETL link, as returned.
+        :param _builtins.str sync_id: The ID of the AutoETL link.
+        :param _builtins.str type: The AutoETL link type filter sent to the status and link queries. Valid values: `view`, `sql`.
+        :param _builtins.str update_time: The last update time of the AutoETL link.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "external_instances", external_instances)
+        pulumi.set(__self__, "flink_sql", flink_sql)
+        pulumi.set(__self__, "gdn_cluster", gdn_cluster)
+        pulumi.set(__self__, "message", message)
+        pulumi.set(__self__, "multi_instance", multi_instance)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "sink_tables", sink_tables)
+        pulumi.set(__self__, "source_tables", source_tables)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "sync_definition", sync_definition)
+        pulumi.set(__self__, "sync_id", sync_id)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        The creation time of the AutoETL link.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="externalInstances")
+    def external_instances(self) -> _builtins.str:
+        """
+        The external instances of the AutoETL link, as returned.
+        """
+        return pulumi.get(self, "external_instances")
+
+    @_builtins.property
+    @pulumi.getter(name="flinkSql")
+    def flink_sql(self) -> _builtins.str:
+        """
+        The Flink SQL of the AutoETL link.
+        """
+        return pulumi.get(self, "flink_sql")
+
+    @_builtins.property
+    @pulumi.getter(name="gdnCluster")
+    def gdn_cluster(self) -> _builtins.str:
+        """
+        The GDN cluster of the AutoETL link.
+        """
+        return pulumi.get(self, "gdn_cluster")
+
+    @_builtins.property
+    @pulumi.getter
+    def message(self) -> _builtins.str:
+        """
+        The message of the AutoETL link.
+        """
+        return pulumi.get(self, "message")
+
+    @_builtins.property
+    @pulumi.getter(name="multiInstance")
+    def multi_instance(self) -> _builtins.str:
+        """
+        Whether the AutoETL link spans multiple instances.
+        """
+        return pulumi.get(self, "multi_instance")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the AutoETL link.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="sinkTables")
+    def sink_tables(self) -> _builtins.str:
+        """
+        The sink tables of the AutoETL link, as returned.
+        """
+        return pulumi.get(self, "sink_tables")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceTables")
+    def source_tables(self) -> _builtins.str:
+        """
+        The source tables of the AutoETL link, as returned.
+        """
+        return pulumi.get(self, "source_tables")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="syncDefinition")
+    def sync_definition(self) -> _builtins.str:
+        """
+        The sync definition of the AutoETL link, as returned.
+        """
+        return pulumi.get(self, "sync_definition")
+
+    @_builtins.property
+    @pulumi.getter(name="syncId")
+    def sync_id(self) -> _builtins.str:
+        """
+        The ID of the AutoETL link.
+        """
+        return pulumi.get(self, "sync_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        The AutoETL link type filter sent to the status and link queries. Valid values: `view`, `sql`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        The last update time of the AutoETL link.
+        """
+        return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetSearchDictionaryFileResult(dict):
+    def __init__(__self__, *,
+                 category: _builtins.str,
+                 file_id: _builtins.str,
+                 file_name: _builtins.str,
+                 gmt_created: _builtins.str,
+                 gmt_modified: _builtins.str,
+                 object_key: _builtins.str,
+                 size: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str category: The category of the dictionary file.
+        :param _builtins.str file_id: The ID of the dictionary file.
+        :param _builtins.str file_name: The name of the dictionary file.
+        :param _builtins.str gmt_created: The creation time of the dictionary file.
+        :param _builtins.str gmt_modified: The last modification time of the dictionary file.
+        :param _builtins.str object_key: The object key of the dictionary file.
+        :param _builtins.str size: The size of the dictionary file.
+        :param _builtins.str status: The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+        """
+        pulumi.set(__self__, "category", category)
+        pulumi.set(__self__, "file_id", file_id)
+        pulumi.set(__self__, "file_name", file_name)
+        pulumi.set(__self__, "gmt_created", gmt_created)
+        pulumi.set(__self__, "gmt_modified", gmt_modified)
+        pulumi.set(__self__, "object_key", object_key)
+        pulumi.set(__self__, "size", size)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def category(self) -> _builtins.str:
+        """
+        The category of the dictionary file.
+        """
+        return pulumi.get(self, "category")
+
+    @_builtins.property
+    @pulumi.getter(name="fileId")
+    def file_id(self) -> _builtins.str:
+        """
+        The ID of the dictionary file.
+        """
+        return pulumi.get(self, "file_id")
+
+    @_builtins.property
+    @pulumi.getter(name="fileName")
+    def file_name(self) -> _builtins.str:
+        """
+        The name of the dictionary file.
+        """
+        return pulumi.get(self, "file_name")
+
+    @_builtins.property
+    @pulumi.getter(name="gmtCreated")
+    def gmt_created(self) -> _builtins.str:
+        """
+        The creation time of the dictionary file.
+        """
+        return pulumi.get(self, "gmt_created")
+
+    @_builtins.property
+    @pulumi.getter(name="gmtModified")
+    def gmt_modified(self) -> _builtins.str:
+        """
+        The last modification time of the dictionary file.
+        """
+        return pulumi.get(self, "gmt_modified")
+
+    @_builtins.property
+    @pulumi.getter(name="objectKey")
+    def object_key(self) -> _builtins.str:
+        """
+        The object key of the dictionary file.
+        """
+        return pulumi.get(self, "object_key")
+
+    @_builtins.property
+    @pulumi.getter
+    def size(self) -> _builtins.str:
+        """
+        The size of the dictionary file.
+        """
+        return pulumi.get(self, "size")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetSearchGlobalSecurityIpGroupRelationResult(dict):
+    def __init__(__self__, *,
+                 g_ip_list: _builtins.str,
+                 global_ig_name: _builtins.str,
+                 global_security_group_id: _builtins.str,
+                 net_type: _builtins.str,
+                 region_id: _builtins.str):
+        """
+        :param _builtins.str g_ip_list: The IP list of the global security IP group.
+        :param _builtins.str global_ig_name: The name of the global security IP group.
+        :param _builtins.str global_security_group_id: The ID of the global security IP group.
+        :param _builtins.str net_type: The network type of the relation.
+        :param _builtins.str region_id: The region of the global security IP group.
+        """
+        pulumi.set(__self__, "g_ip_list", g_ip_list)
+        pulumi.set(__self__, "global_ig_name", global_ig_name)
+        pulumi.set(__self__, "global_security_group_id", global_security_group_id)
+        pulumi.set(__self__, "net_type", net_type)
+        pulumi.set(__self__, "region_id", region_id)
+
+    @_builtins.property
+    @pulumi.getter(name="gIpList")
+    def g_ip_list(self) -> _builtins.str:
+        """
+        The IP list of the global security IP group.
+        """
+        return pulumi.get(self, "g_ip_list")
+
+    @_builtins.property
+    @pulumi.getter(name="globalIgName")
+    def global_ig_name(self) -> _builtins.str:
+        """
+        The name of the global security IP group.
+        """
+        return pulumi.get(self, "global_ig_name")
+
+    @_builtins.property
+    @pulumi.getter(name="globalSecurityGroupId")
+    def global_security_group_id(self) -> _builtins.str:
+        """
+        The ID of the global security IP group.
+        """
+        return pulumi.get(self, "global_security_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="netType")
+    def net_type(self) -> _builtins.str:
+        """
+        The network type of the relation.
+        """
+        return pulumi.get(self, "net_type")
+
+    @_builtins.property
+    @pulumi.getter(name="regionId")
+    def region_id(self) -> _builtins.str:
+        """
+        The region of the global security IP group.
+        """
+        return pulumi.get(self, "region_id")
+
+
+@pulumi.output_type
+class GetSearchGroupItemResult(dict):
+    def __init__(__self__, *,
+                 group_name: _builtins.str,
+                 group_tag: _builtins.str,
+                 security_ip_list: _builtins.str):
+        """
+        :param _builtins.str group_name: The name of the whitelist group.
+        :param _builtins.str group_tag: The tag of the whitelist group.
+        :param _builtins.str security_ip_list: The IP list of the whitelist group.
+        """
+        pulumi.set(__self__, "group_name", group_name)
+        pulumi.set(__self__, "group_tag", group_tag)
+        pulumi.set(__self__, "security_ip_list", security_ip_list)
+
+    @_builtins.property
+    @pulumi.getter(name="groupName")
+    def group_name(self) -> _builtins.str:
+        """
+        The name of the whitelist group.
+        """
+        return pulumi.get(self, "group_name")
+
+    @_builtins.property
+    @pulumi.getter(name="groupTag")
+    def group_tag(self) -> _builtins.str:
+        """
+        The tag of the whitelist group.
+        """
+        return pulumi.get(self, "group_tag")
+
+    @_builtins.property
+    @pulumi.getter(name="securityIpList")
+    def security_ip_list(self) -> _builtins.str:
+        """
+        The IP list of the whitelist group.
+        """
+        return pulumi.get(self, "security_ip_list")
+
+
+@pulumi.output_type
+class GetSearchPluginResult(dict):
+    def __init__(__self__, *,
+                 can_upload_package: _builtins.str,
+                 description: _builtins.str,
+                 display_name: _builtins.str,
+                 plugin_name: _builtins.str,
+                 source_type: _builtins.str,
+                 status: _builtins.str):
+        """
+        :param _builtins.str can_upload_package: Whether the Search plugin accepts uploaded packages.
+        :param _builtins.str description: The description of the Search plugin.
+        :param _builtins.str display_name: The display name of the Search plugin.
+        :param _builtins.str plugin_name: The plugin filter of the dictionary file list.
+        :param _builtins.str source_type: The source type of the Search plugin.
+        :param _builtins.str status: The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+        """
+        pulumi.set(__self__, "can_upload_package", can_upload_package)
+        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "display_name", display_name)
+        pulumi.set(__self__, "plugin_name", plugin_name)
+        pulumi.set(__self__, "source_type", source_type)
+        pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter(name="canUploadPackage")
+    def can_upload_package(self) -> _builtins.str:
+        """
+        Whether the Search plugin accepts uploaded packages.
+        """
+        return pulumi.get(self, "can_upload_package")
+
+    @_builtins.property
+    @pulumi.getter
+    def description(self) -> _builtins.str:
+        """
+        The description of the Search plugin.
+        """
+        return pulumi.get(self, "description")
+
+    @_builtins.property
+    @pulumi.getter(name="displayName")
+    def display_name(self) -> _builtins.str:
+        """
+        The display name of the Search plugin.
+        """
+        return pulumi.get(self, "display_name")
+
+    @_builtins.property
+    @pulumi.getter(name="pluginName")
+    def plugin_name(self) -> _builtins.str:
+        """
+        The plugin filter of the dictionary file list.
+        """
+        return pulumi.get(self, "plugin_name")
+
+    @_builtins.property
+    @pulumi.getter(name="sourceType")
+    def source_type(self) -> _builtins.str:
+        """
+        The source type of the Search plugin.
+        """
+        return pulumi.get(self, "source_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        The AutoETL link status filter. Valid values: `creating`, `building`, `active`, `failed`, `dropping`, `dropped`.
+        """
+        return pulumi.get(self, "status")
 
 
 @pulumi.output_type
@@ -1923,8 +4662,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -1933,7 +4672,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -1941,7 +4680,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

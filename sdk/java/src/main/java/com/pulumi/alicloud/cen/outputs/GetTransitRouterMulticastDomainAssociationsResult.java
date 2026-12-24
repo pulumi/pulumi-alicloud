@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRouterMulticastDomainAssociationsResult {
     /**
-     * @return A list of Cen Transit Router Multicast Domain Associations. Each element contains the following attributes:
+     * @return A list of Cen Transit Router Multicast Domain Associations.
      * 
      */
     private List<GetTransitRouterMulticastDomainAssociationsAssociation> associations;
@@ -27,39 +27,39 @@ public final class GetTransitRouterMulticastDomainAssociationsResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the resource associated with the multicast domain.
+     * @return (String) The ID of the resource associated with the multicast domain.
      * 
      */
     private @Nullable String resourceId;
     /**
-     * @return The type of resource associated with the multicast domain.
+     * @return (String) The type of resource associated with the multicast domain.
      * 
      */
     private @Nullable String resourceType;
     /**
-     * @return The status of the associated resource.
+     * @return (String) The status of the associated resource.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the network instance connection.
+     * @return (String) The ID of the network instance connection.
      * 
      */
     private @Nullable String transitRouterAttachmentId;
     /**
-     * @return The ID of the multicast domain.
+     * @return (String) The ID of the multicast domain.
      * 
      */
     private String transitRouterMulticastDomainId;
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     private @Nullable String vswitchId;
 
     private GetTransitRouterMulticastDomainAssociationsResult() {}
     /**
-     * @return A list of Cen Transit Router Multicast Domain Associations. Each element contains the following attributes:
+     * @return A list of Cen Transit Router Multicast Domain Associations.
      * 
      */
     public List<GetTransitRouterMulticastDomainAssociationsAssociation> associations() {
@@ -79,42 +79,42 @@ public final class GetTransitRouterMulticastDomainAssociationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the resource associated with the multicast domain.
+     * @return (String) The ID of the resource associated with the multicast domain.
      * 
      */
     public Optional<String> resourceId() {
         return Optional.ofNullable(this.resourceId);
     }
     /**
-     * @return The type of resource associated with the multicast domain.
+     * @return (String) The type of resource associated with the multicast domain.
      * 
      */
     public Optional<String> resourceType() {
         return Optional.ofNullable(this.resourceType);
     }
     /**
-     * @return The status of the associated resource.
+     * @return (String) The status of the associated resource.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the network instance connection.
+     * @return (String) The ID of the network instance connection.
      * 
      */
     public Optional<String> transitRouterAttachmentId() {
         return Optional.ofNullable(this.transitRouterAttachmentId);
     }
     /**
-     * @return The ID of the multicast domain.
+     * @return (String) The ID of the multicast domain.
      * 
      */
     public String transitRouterMulticastDomainId() {
         return this.transitRouterMulticastDomainId;
     }
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     public Optional<String> vswitchId() {

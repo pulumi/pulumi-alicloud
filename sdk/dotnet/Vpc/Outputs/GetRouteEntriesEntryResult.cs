@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The type of the next hop.
+        /// (String) The type of the next hop.
         /// </summary>
         public readonly string NextHopType;
         /// <summary>
@@ -30,11 +30,16 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string RouteTableId;
         /// <summary>
-        /// The status of the route entry.
+        /// (String) The status of the route entry.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The type of the route entry.
+        /// The type of the route entry. Supported values:
+        /// - `Custom`: Custom route.
+        /// - `System`: System route.
+        /// - `BGP`: BGP route.
+        /// - `CEN`: Cloud Enterprise Network (CEN) route.
+        /// - `ECR`: Express Connect Router route.
         /// </summary>
         public readonly string Type;
 

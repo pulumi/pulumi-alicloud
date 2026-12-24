@@ -11,9 +11,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+// This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
 //
-// > **NOTE:** Available in 1.126.0+
+// > **NOTE:** Available since v1.126.0+
 //
 // ## Example Usage
 //
@@ -67,15 +67,15 @@ type GetTransitRouterVbrAttachmentsArgs struct {
 
 // A collection of values returned by getTransitRouterVbrAttachments.
 type GetTransitRouterVbrAttachmentsResult struct {
-	// A list of CEN Transit Router VBR Attachments. Each element contains the following attributes:
+	// A list of CEN Transit Router VBR Attachments.
 	Attachments []GetTransitRouterVbrAttachmentsAttachment `pulumi:"attachments"`
 	CenId       string                                     `pulumi:"cenId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN Transit Router VBR attachment IDs.
+	// (List) A list of CEN Transit Router VBR attachment IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the transit router attachment.
+	// (String) The status of the transit router attachment.
 	Status          *string `pulumi:"status"`
 	TransitRouterId *string `pulumi:"transitRouterId"`
 }
@@ -118,7 +118,7 @@ func (o GetTransitRouterVbrAttachmentsResultOutput) ToGetTransitRouterVbrAttachm
 	return o
 }
 
-// A list of CEN Transit Router VBR Attachments. Each element contains the following attributes:
+// A list of CEN Transit Router VBR Attachments.
 func (o GetTransitRouterVbrAttachmentsResultOutput) Attachments() GetTransitRouterVbrAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsResult) []GetTransitRouterVbrAttachmentsAttachment {
 		return v.Attachments
@@ -134,7 +134,7 @@ func (o GetTransitRouterVbrAttachmentsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN Transit Router VBR attachment IDs.
+// (List) A list of CEN Transit Router VBR attachment IDs.
 func (o GetTransitRouterVbrAttachmentsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -143,7 +143,7 @@ func (o GetTransitRouterVbrAttachmentsResultOutput) OutputFile() pulumi.StringPt
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the transit router attachment.
+// (String) The status of the transit router attachment.
 func (o GetTransitRouterVbrAttachmentsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVbrAttachmentsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

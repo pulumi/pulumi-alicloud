@@ -19,12 +19,12 @@ public final class GetVpcEndpointServicesService {
      */
     private Boolean autoAcceptConnection;
     /**
-     * @return The default maximum bandwidth of the endpoint connection.
+     * @return (Int) The default maximum bandwidth of the endpoint connection.
      * 
      */
     private Integer connectBandwidth;
     /**
-     * @return The ID of the Vpc Endpoint Service.
+     * @return (String) The ID of the Vpc Endpoint Service.
      * 
      */
     private String id;
@@ -34,17 +34,17 @@ public final class GetVpcEndpointServicesService {
      */
     private String serviceBusinessStatus;
     /**
-     * @return The description of the endpoint service.
+     * @return (String) The description of the endpoint service.
      * 
      */
     private String serviceDescription;
     /**
-     * @return The domain name of the endpoint service.
+     * @return (String) The domain name of the endpoint service.
      * 
      */
     private String serviceDomain;
     /**
-     * @return The ID of the endpoint service.
+     * @return (String) The ID of the endpoint service.
      * 
      */
     private String serviceId;
@@ -73,14 +73,14 @@ public final class GetVpcEndpointServicesService {
         return this.autoAcceptConnection;
     }
     /**
-     * @return The default maximum bandwidth of the endpoint connection.
+     * @return (Int) The default maximum bandwidth of the endpoint connection.
      * 
      */
     public Integer connectBandwidth() {
         return this.connectBandwidth;
     }
     /**
-     * @return The ID of the Vpc Endpoint Service.
+     * @return (String) The ID of the Vpc Endpoint Service.
      * 
      */
     public String id() {
@@ -94,21 +94,21 @@ public final class GetVpcEndpointServicesService {
         return this.serviceBusinessStatus;
     }
     /**
-     * @return The description of the endpoint service.
+     * @return (String) The description of the endpoint service.
      * 
      */
     public String serviceDescription() {
         return this.serviceDescription;
     }
     /**
-     * @return The domain name of the endpoint service.
+     * @return (String) The domain name of the endpoint service.
      * 
      */
     public String serviceDomain() {
         return this.serviceDomain;
     }
     /**
-     * @return The ID of the endpoint service.
+     * @return (String) The ID of the endpoint service.
      * 
      */
     public String serviceId() {

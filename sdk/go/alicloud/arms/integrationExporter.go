@@ -125,9 +125,9 @@ type IntegrationExporter struct {
 
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// The ID of the Integration Exporter instance.
+	// (Int) The ID of the Integration Exporter instance.
 	InstanceId pulumi.IntOutput `pulumi:"instanceId"`
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType pulumi.StringOutput `pulumi:"integrationType"`
 	// Exporter configuration parameter json string.
 	Param pulumi.StringOutput `pulumi:"param"`
@@ -174,9 +174,9 @@ func GetIntegrationExporter(ctx *pulumi.Context,
 type integrationExporterState struct {
 	// The ID of the Prometheus instance.
 	ClusterId *string `pulumi:"clusterId"`
-	// The ID of the Integration Exporter instance.
+	// (Int) The ID of the Integration Exporter instance.
 	InstanceId *int `pulumi:"instanceId"`
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType *string `pulumi:"integrationType"`
 	// Exporter configuration parameter json string.
 	Param *string `pulumi:"param"`
@@ -185,9 +185,9 @@ type integrationExporterState struct {
 type IntegrationExporterState struct {
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringPtrInput
-	// The ID of the Integration Exporter instance.
+	// (Int) The ID of the Integration Exporter instance.
 	InstanceId pulumi.IntPtrInput
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType pulumi.StringPtrInput
 	// Exporter configuration parameter json string.
 	Param pulumi.StringPtrInput
@@ -206,7 +206,7 @@ func IntegrationExporterExists(ctx *pulumi.Context,
 type integrationExporterArgs struct {
 	// The ID of the Prometheus instance.
 	ClusterId string `pulumi:"clusterId"`
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType string `pulumi:"integrationType"`
 	// Exporter configuration parameter json string.
 	Param string `pulumi:"param"`
@@ -216,7 +216,7 @@ type integrationExporterArgs struct {
 type IntegrationExporterArgs struct {
 	// The ID of the Prometheus instance.
 	ClusterId pulumi.StringInput
-	// The type of prometheus integration.
+	// The type of prometheus integration. Supported values:
 	IntegrationType pulumi.StringInput
 	// Exporter configuration parameter json string.
 	Param pulumi.StringInput
@@ -314,12 +314,12 @@ func (o IntegrationExporterOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntegrationExporter) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Integration Exporter instance.
+// (Int) The ID of the Integration Exporter instance.
 func (o IntegrationExporterOutput) InstanceId() pulumi.IntOutput {
 	return o.ApplyT(func(v *IntegrationExporter) pulumi.IntOutput { return v.InstanceId }).(pulumi.IntOutput)
 }
 
-// The type of prometheus integration.
+// The type of prometheus integration. Supported values:
 func (o IntegrationExporterOutput) IntegrationType() pulumi.StringOutput {
 	return o.ApplyT(func(v *IntegrationExporter) pulumi.StringOutput { return v.IntegrationType }).(pulumi.StringOutput)
 }

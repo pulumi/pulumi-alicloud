@@ -84,7 +84,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly comments: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.245.0) The create time of the group.
+     * (String, Available since v1.245.0) The create time of the group.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -99,7 +99,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly groupName: pulumi.Output<string>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
      */
@@ -145,7 +145,7 @@ export interface GroupState {
      */
     comments?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.245.0) The create time of the group.
+     * (String, Available since v1.245.0) The create time of the group.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -160,7 +160,7 @@ export interface GroupState {
      */
     groupName?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
      */
@@ -187,7 +187,7 @@ export interface GroupArgs {
      */
     groupName?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.120.0. New field 'group_name' instead.
+     * . Field `name` has been deprecated from provider version 1.120.0. New field `groupName` instead.
      *
      * @deprecated Field `name` has been deprecated from provider version 1.245.0. New field `groupName` instead.
      */

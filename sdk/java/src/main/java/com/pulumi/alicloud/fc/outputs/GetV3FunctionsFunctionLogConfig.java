@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionLogConfig {
     /**
-     * @return After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+     * @return (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
      * 
      */
     private Boolean enableInstanceMetrics;
     /**
-     * @return After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+     * @return (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
      * 
      */
     private Boolean enableRequestMetrics;
     /**
-     * @return Log Line First Matching Rules.
+     * @return (String) Log Line First Matching Rules.
      * 
      */
     private String logBeginRule;
     /**
-     * @return The Logstore name of log service.
+     * @return (String) The Logstore name of log service.
      * 
      */
     private String logstore;
     /**
-     * @return The name of the log service Project.
+     * @return (String) The name of the log service Project.
      * 
      */
     private String project;
 
     private GetV3FunctionsFunctionLogConfig() {}
     /**
-     * @return After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
+     * @return (Bool) After this feature is enabled, you can view core metrics such as instance-level CPU usage, memory usage, instance network status, and the number of requests within an instance. false: The default value, which means that instance-level metrics are turned off. true: indicates that instance-level metrics are enabled.
      * 
      */
     public Boolean enableInstanceMetrics() {
         return this.enableInstanceMetrics;
     }
     /**
-     * @return After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
+     * @return (Bool) After this function is enabled, you can view the time and memory consumed by a call to all functions under this service. false: indicates that request-level metrics are turned off. true: The default value, indicating that request-level metrics are enabled.
      * 
      */
     public Boolean enableRequestMetrics() {
         return this.enableRequestMetrics;
     }
     /**
-     * @return Log Line First Matching Rules.
+     * @return (String) Log Line First Matching Rules.
      * 
      */
     public String logBeginRule() {
         return this.logBeginRule;
     }
     /**
-     * @return The Logstore name of log service.
+     * @return (String) The Logstore name of log service.
      * 
      */
     public String logstore() {
         return this.logstore;
     }
     /**
-     * @return The name of the log service Project.
+     * @return (String) The name of the log service Project.
      * 
      */
     public String project() {

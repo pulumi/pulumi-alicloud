@@ -25,23 +25,23 @@ public final class GetVirtualBorderRoutersResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Virtual Border Router names.
+     * @return (List) A list of Virtual Border Router names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Express Connect Virtual Border Routers. Each element contains the following attributes:
+     * @return A list of Express Connect Virtual Border Routers.
      * 
      */
     private List<GetVirtualBorderRoutersRouter> routers;
     /**
-     * @return The VBR state.
+     * @return (String) The VBR state.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The tags of the Virtual Border Router.
+     * @return (Map) The tags of the Virtual Border Router.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -64,7 +64,7 @@ public final class GetVirtualBorderRoutersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Virtual Border Router names.
+     * @return (List) A list of Virtual Border Router names.
      * 
      */
     public List<String> names() {
@@ -74,21 +74,21 @@ public final class GetVirtualBorderRoutersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Express Connect Virtual Border Routers. Each element contains the following attributes:
+     * @return A list of Express Connect Virtual Border Routers.
      * 
      */
     public List<GetVirtualBorderRoutersRouter> routers() {
         return this.routers;
     }
     /**
-     * @return The VBR state.
+     * @return (String) The VBR state.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The tags of the Virtual Border Router.
+     * @return (Map) The tags of the Virtual Border Router.
      * 
      */
     public Map<String,String> tags() {

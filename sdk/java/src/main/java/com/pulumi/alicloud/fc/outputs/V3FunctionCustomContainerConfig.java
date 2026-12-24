@@ -23,9 +23,9 @@ public final class V3FunctionCustomContainerConfig {
      * 
      */
     @Deprecated
-    private @Nullable V3FunctionCustomContainerConfigAccelerationInfo accelerationInfo;
+    private @Nullable List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -71,7 +71,7 @@ public final class V3FunctionCustomContainerConfig {
      */
     private @Nullable V3FunctionCustomContainerConfigRegistryConfig registryConfig;
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     private @Nullable String resolvedImageUri;
@@ -84,11 +84,11 @@ public final class V3FunctionCustomContainerConfig {
      * 
      */
     @Deprecated
-    public Optional<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfo() {
-        return Optional.ofNullable(this.accelerationInfo);
+    public List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos() {
+        return this.accelerationInfos == null ? List.of() : this.accelerationInfos;
     }
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -150,7 +150,7 @@ public final class V3FunctionCustomContainerConfig {
         return Optional.ofNullable(this.registryConfig);
     }
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     public Optional<String> resolvedImageUri() {
@@ -166,7 +166,7 @@ public final class V3FunctionCustomContainerConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private @Nullable V3FunctionCustomContainerConfigAccelerationInfo accelerationInfo;
+        private @Nullable List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
         private @Nullable String accelerationType;
         private @Nullable String acrInstanceId;
         private @Nullable List<String> commands;
@@ -179,7 +179,7 @@ public final class V3FunctionCustomContainerConfig {
         public Builder() {}
         public Builder(V3FunctionCustomContainerConfig defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.accelerationInfo = defaults.accelerationInfo;
+    	      this.accelerationInfos = defaults.accelerationInfos;
     	      this.accelerationType = defaults.accelerationType;
     	      this.acrInstanceId = defaults.acrInstanceId;
     	      this.commands = defaults.commands;
@@ -192,10 +192,13 @@ public final class V3FunctionCustomContainerConfig {
         }
 
         @CustomType.Setter
-        public Builder accelerationInfo(@Nullable V3FunctionCustomContainerConfigAccelerationInfo accelerationInfo) {
+        public Builder accelerationInfos(@Nullable List<V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos) {
 
-            this.accelerationInfo = accelerationInfo;
+            this.accelerationInfos = accelerationInfos;
             return this;
+        }
+        public Builder accelerationInfos(V3FunctionCustomContainerConfigAccelerationInfo... accelerationInfos) {
+            return accelerationInfos(List.of(accelerationInfos));
         }
         @CustomType.Setter
         public Builder accelerationType(@Nullable String accelerationType) {
@@ -259,7 +262,7 @@ public final class V3FunctionCustomContainerConfig {
         }
         public V3FunctionCustomContainerConfig build() {
             final var _resultValue = new V3FunctionCustomContainerConfig();
-            _resultValue.accelerationInfo = accelerationInfo;
+            _resultValue.accelerationInfos = accelerationInfos;
             _resultValue.accelerationType = accelerationType;
             _resultValue.acrInstanceId = acrInstanceId;
             _resultValue.commands = commands;

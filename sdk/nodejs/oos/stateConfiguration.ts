@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about OOS State Configuration and how to use it, see [What is State Configuration](https://www.alibabacloud.com/help/en/doc-detail/208728.html).
  *
- * > **NOTE:** Available in v1.147.0+.
+ * > **NOTE:** Available since v1.147.0+.
  *
  * ## Example Usage
  *
@@ -118,7 +118,7 @@ export class StateConfiguration extends pulumi.CustomResource {
      */
     declare public readonly targets: pulumi.Output<string>;
     /**
-     * The name of the template.
+     * The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
      */
     declare public readonly templateName: pulumi.Output<string>;
     /**
@@ -216,7 +216,7 @@ export interface StateConfigurationState {
      */
     targets?: pulumi.Input<string | undefined>;
     /**
-     * The name of the template.
+     * The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
      */
     templateName?: pulumi.Input<string | undefined>;
     /**
@@ -262,7 +262,7 @@ export interface StateConfigurationArgs {
      */
     targets: pulumi.Input<string>;
     /**
-     * The name of the template.
+     * The name of the template. Valid values: `ACS-ECS-InventoryDataCollection`.
      */
     templateName: pulumi.Input<string>;
     /**

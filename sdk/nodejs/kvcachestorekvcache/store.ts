@@ -84,7 +84,7 @@ export class Store extends pulumi.CustomResource {
      */
     declare public readonly capacity: pulumi.Output<number>;
     /**
-     * The creation time of the instance (ISO 8601).
+     * (String) The creation time of the instance (ISO 8601).
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -104,7 +104,7 @@ export class Store extends pulumi.CustomResource {
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+     * (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -167,7 +167,7 @@ export interface StoreState {
      */
     capacity?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the instance (ISO 8601).
+     * (String) The creation time of the instance (ISO 8601).
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -187,7 +187,7 @@ export interface StoreState {
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+     * (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

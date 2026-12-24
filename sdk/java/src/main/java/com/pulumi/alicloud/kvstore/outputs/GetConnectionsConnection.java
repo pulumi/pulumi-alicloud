@@ -11,118 +11,134 @@ import java.util.Objects;
 @CustomType
 public final class GetConnectionsConnection {
     /**
-     * @return The connection string of the instance.
+     * @return (String) The connection string of the instance.
      * 
      */
     private String connectionString;
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     private String dbInstanceNetType;
     /**
-     * @return The expiration time of the classic network address.
+     * @return (String) The expiration time of the classic network address.
      * 
      */
     private String expiredTime;
+    /**
+     * @return (String) The ID of the instance.
+     * 
+     */
     private String id;
+    /**
+     * @return (String) The ID of the instance.
+     * 
+     */
     private String instanceId;
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     private String ipAddress;
     /**
-     * @return The port number of the instance.
+     * @return (String) The port number of the instance.
      * 
      */
     private String port;
     /**
-     * @return The remaining validity period of the endpoint of the classic network.
+     * @return (String) The remaining validity period of the endpoint of the classic network.
      * 
      */
     private String upgradeable;
     /**
-     * @return The ID of the VPC where the instance is deployed.
+     * @return (String) The ID of the VPC where the instance is deployed.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+     * @return (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
      * 
      */
     private String vpcInstanceId;
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     private String vswitchId;
 
     private GetConnectionsConnection() {}
     /**
-     * @return The connection string of the instance.
+     * @return (String) The connection string of the instance.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     public String dbInstanceNetType() {
         return this.dbInstanceNetType;
     }
     /**
-     * @return The expiration time of the classic network address.
+     * @return (String) The expiration time of the classic network address.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
+    /**
+     * @return (String) The ID of the instance.
+     * 
+     */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) The ID of the instance.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The IP address of the instance.
+     * @return (String) The IP address of the instance.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return The port number of the instance.
+     * @return (String) The port number of the instance.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return The remaining validity period of the endpoint of the classic network.
+     * @return (String) The remaining validity period of the endpoint of the classic network.
      * 
      */
     public String upgradeable() {
         return this.upgradeable;
     }
     /**
-     * @return The ID of the VPC where the instance is deployed.
+     * @return (String) The ID of the VPC where the instance is deployed.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+     * @return (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
      * 
      */
     public String vpcInstanceId() {
         return this.vpcInstanceId;
     }
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     public String vswitchId() {

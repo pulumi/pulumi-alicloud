@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Brain.Outputs
     public sealed class GetIndustrialPidProjectsProjectResult
     {
         /// <summary>
-        /// The ID of the Pid Project.
+        /// (String) The ID of the Pid Project.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Brain.Outputs
         /// </summary>
         public readonly string PidOrganizationId;
         /// <summary>
-        /// The description of Pid Project.
+        /// (String) The description of Pid Project.
         /// </summary>
         public readonly string PidProjectDesc;
         /// <summary>
-        /// The ID of Pid Project.
+        /// (String) The ID of Pid Project.
         /// </summary>
         public readonly string PidProjectId;
         /// <summary>

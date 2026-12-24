@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetTransitRouterVpcAttachmentsResult {
     /**
-     * @return A list of Transit Router VPC Attachments. Each element contains the following attributes:
+     * @return A list of Transit Router VPC Attachments.
      * 
      */
     private List<GetTransitRouterVpcAttachmentsAttachment> attachments;
     /**
-     * @return (Available since v1.224.0) The ID of the CEN instance.
+     * @return (String, Available since v1.224.0) The ID of the CEN instance.
      * 
      */
     private String cenId;
@@ -32,42 +32,47 @@ public final class GetTransitRouterVpcAttachmentsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Transit Router VPC Attachment names.
+     * @return (List) A list of Transit Router VPC Attachment names.
      * 
      */
     private List<String> names;
+    /**
+     * @return (String, Available since v2.7.0) The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     * 
+     */
+    private @Nullable String orderType;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Transit Router VPC Attachment.
+     * @return (String) The status of the Transit Router VPC Attachment.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the Transit Router VPC Attachment.
+     * @return (String) The ID of the Transit Router VPC Attachment.
      * 
      */
     private @Nullable String transitRouterAttachmentId;
     /**
-     * @return (Available since v1.224.0) The ID of the transit router.
+     * @return (String, Available since v1.224.0) The ID of the transit router.
      * 
      */
     private @Nullable String transitRouterId;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private @Nullable String vpcId;
 
     private GetTransitRouterVpcAttachmentsResult() {}
     /**
-     * @return A list of Transit Router VPC Attachments. Each element contains the following attributes:
+     * @return A list of Transit Router VPC Attachments.
      * 
      */
     public List<GetTransitRouterVpcAttachmentsAttachment> attachments() {
         return this.attachments;
     }
     /**
-     * @return (Available since v1.224.0) The ID of the CEN instance.
+     * @return (String, Available since v1.224.0) The ID of the CEN instance.
      * 
      */
     public String cenId() {
@@ -87,38 +92,45 @@ public final class GetTransitRouterVpcAttachmentsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Transit Router VPC Attachment names.
+     * @return (List) A list of Transit Router VPC Attachment names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
+    /**
+     * @return (String, Available since v2.7.0) The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+     * 
+     */
+    public Optional<String> orderType() {
+        return Optional.ofNullable(this.orderType);
+    }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Transit Router VPC Attachment.
+     * @return (String) The status of the Transit Router VPC Attachment.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the Transit Router VPC Attachment.
+     * @return (String) The ID of the Transit Router VPC Attachment.
      * 
      */
     public Optional<String> transitRouterAttachmentId() {
         return Optional.ofNullable(this.transitRouterAttachmentId);
     }
     /**
-     * @return (Available since v1.224.0) The ID of the transit router.
+     * @return (String, Available since v1.224.0) The ID of the transit router.
      * 
      */
     public Optional<String> transitRouterId() {
         return Optional.ofNullable(this.transitRouterId);
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public Optional<String> vpcId() {
@@ -140,6 +152,7 @@ public final class GetTransitRouterVpcAttachmentsResult {
         private List<String> ids;
         private @Nullable String nameRegex;
         private List<String> names;
+        private @Nullable String orderType;
         private @Nullable String outputFile;
         private @Nullable String status;
         private @Nullable String transitRouterAttachmentId;
@@ -154,6 +167,7 @@ public final class GetTransitRouterVpcAttachmentsResult {
     	      this.ids = defaults.ids;
     	      this.nameRegex = defaults.nameRegex;
     	      this.names = defaults.names;
+    	      this.orderType = defaults.orderType;
     	      this.outputFile = defaults.outputFile;
     	      this.status = defaults.status;
     	      this.transitRouterAttachmentId = defaults.transitRouterAttachmentId;
@@ -217,6 +231,12 @@ public final class GetTransitRouterVpcAttachmentsResult {
             return names(List.of(names));
         }
         @CustomType.Setter
+        public Builder orderType(@Nullable String orderType) {
+
+            this.orderType = orderType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder outputFile(@Nullable String outputFile) {
 
             this.outputFile = outputFile;
@@ -254,6 +274,7 @@ public final class GetTransitRouterVpcAttachmentsResult {
             _resultValue.ids = ids;
             _resultValue.nameRegex = nameRegex;
             _resultValue.names = names;
+            _resultValue.orderType = orderType;
             _resultValue.outputFile = outputFile;
             _resultValue.status = status;
             _resultValue.transitRouterAttachmentId = transitRouterAttachmentId;

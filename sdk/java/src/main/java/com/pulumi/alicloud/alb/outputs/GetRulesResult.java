@@ -15,6 +15,11 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRulesResult {
     /**
+     * @return (String, Available since v2.7.0) The direction of the forwarding rule.
+     * 
+     */
+    private @Nullable String direction;
+    /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
@@ -24,24 +29,31 @@ public final class GetRulesResult {
     private @Nullable List<String> loadBalancerIds;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Rule names.
+     * @return (List) A list of Rule names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     private @Nullable List<String> ruleIds;
     /**
-     * @return A list of Alb Rules. Each element contains the following attributes:
+     * @return A list of Alb Rules.
      * 
      */
     private List<GetRulesRule> rules;
     /**
-     * @return The status of the forwarding rule.
+     * @return (String) The status of the forwarding rule.
      * 
      */
     private @Nullable String status;
 
     private GetRulesResult() {}
+    /**
+     * @return (String, Available since v2.7.0) The direction of the forwarding rule.
+     * 
+     */
+    public Optional<String> direction() {
+        return Optional.ofNullable(this.direction);
+    }
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
@@ -62,7 +74,7 @@ public final class GetRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Rule names.
+     * @return (List) A list of Rule names.
      * 
      */
     public List<String> names() {
@@ -75,14 +87,14 @@ public final class GetRulesResult {
         return this.ruleIds == null ? List.of() : this.ruleIds;
     }
     /**
-     * @return A list of Alb Rules. Each element contains the following attributes:
+     * @return A list of Alb Rules.
      * 
      */
     public List<GetRulesRule> rules() {
         return this.rules;
     }
     /**
-     * @return The status of the forwarding rule.
+     * @return (String) The status of the forwarding rule.
      * 
      */
     public Optional<String> status() {
@@ -98,6 +110,7 @@ public final class GetRulesResult {
     }
     @CustomType.Builder
     public static final class Builder {
+        private @Nullable String direction;
         private String id;
         private List<String> ids;
         private @Nullable List<String> listenerIds;
@@ -111,6 +124,7 @@ public final class GetRulesResult {
         public Builder() {}
         public Builder(GetRulesResult defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.direction = defaults.direction;
     	      this.id = defaults.id;
     	      this.ids = defaults.ids;
     	      this.listenerIds = defaults.listenerIds;
@@ -123,6 +137,12 @@ public final class GetRulesResult {
     	      this.status = defaults.status;
         }
 
+        @CustomType.Setter
+        public Builder direction(@Nullable String direction) {
+
+            this.direction = direction;
+            return this;
+        }
         @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
@@ -211,6 +231,7 @@ public final class GetRulesResult {
         }
         public GetRulesResult build() {
             final var _resultValue = new GetRulesResult();
+            _resultValue.direction = direction;
             _resultValue.id = id;
             _resultValue.ids = ids;
             _resultValue.listenerIds = listenerIds;

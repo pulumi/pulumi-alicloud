@@ -16,7 +16,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
  *
- * > **NOTE:** Please remember to add a `dependsOn` clause in the router interface connection from the InitiatingSide to the AcceptingSide, because the connection from the AcceptingSide to the InitiatingSide must be done first.
+ * > **NOTE:** The router interface connection from the InitiatingSide to the AcceptingSide must reference the AcceptingSide connection, because the connection from the AcceptingSide to the InitiatingSide must be established first.
  *
  * ## Example Usage
  *
@@ -60,10 +60,8 @@ import * as utilities from "../utilities";
  * });
  * // A integrated router interface connection tunnel requires both InitiatingSide and AcceptingSide configuring opposite router interface.
  * const fooRouterInterfaceConnection = new alicloud.vpc.RouterInterfaceConnection("foo", {
- *     interfaceId: initiate.id,
+ *     interfaceId: barRouterInterfaceConnection.oppositeInterfaceId,
  *     oppositeInterfaceId: opposite.id,
- * }, {
- *     dependsOn: [barRouterInterfaceConnection],
  * });
  * ```
  *
@@ -121,19 +119,19 @@ export class RouterInterfaceConnection extends pulumi.CustomResource {
      */
     declare public readonly interfaceId: pulumi.Output<string>;
     /**
-     * Another side router interface ID. It must belong the specified "oppositeInterfaceOwnerId" account.
+     * Another side router interface ID. It must belong the specified "`oppositeInterfaceOwnerId`" account.
      */
     declare public readonly oppositeInterfaceId: pulumi.Output<string>;
     /**
-     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
+     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `accountId` is used.
      */
     declare public readonly oppositeInterfaceOwnerId: pulumi.Output<string>;
     /**
-     * Another side router ID. It must belong the specified "oppositeInterfaceOwnerId" account. It is valid when field "oppositeInterfaceOwnerId" is specified.
+     * Another side router ID. It must belong the specified "`oppositeInterfaceOwnerId`" account. It is valid when field "`oppositeInterfaceOwnerId`" is specified.
      */
     declare public readonly oppositeRouterId: pulumi.Output<string>;
     /**
-     * Another side router Type. Optional value: VRouter, VBR. It is valid when field "oppositeInterfaceOwnerId" is specified.
+     * Another side router Type. Optional value: VRouter, VBR. It is valid when field "`oppositeInterfaceOwnerId`" is specified. Default Value: `VRouter`.
      *
      * > **NOTE:** The value of "oppositeInterfaceOwnerId" or "accountId" must be main account and not be sub account.
      */
@@ -185,19 +183,19 @@ export interface RouterInterfaceConnectionState {
      */
     interfaceId?: pulumi.Input<string | undefined>;
     /**
-     * Another side router interface ID. It must belong the specified "oppositeInterfaceOwnerId" account.
+     * Another side router interface ID. It must belong the specified "`oppositeInterfaceOwnerId`" account.
      */
     oppositeInterfaceId?: pulumi.Input<string | undefined>;
     /**
-     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
+     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `accountId` is used.
      */
     oppositeInterfaceOwnerId?: pulumi.Input<string | undefined>;
     /**
-     * Another side router ID. It must belong the specified "oppositeInterfaceOwnerId" account. It is valid when field "oppositeInterfaceOwnerId" is specified.
+     * Another side router ID. It must belong the specified "`oppositeInterfaceOwnerId`" account. It is valid when field "`oppositeInterfaceOwnerId`" is specified.
      */
     oppositeRouterId?: pulumi.Input<string | undefined>;
     /**
-     * Another side router Type. Optional value: VRouter, VBR. It is valid when field "oppositeInterfaceOwnerId" is specified.
+     * Another side router Type. Optional value: VRouter, VBR. It is valid when field "`oppositeInterfaceOwnerId`" is specified. Default Value: `VRouter`.
      *
      * > **NOTE:** The value of "oppositeInterfaceOwnerId" or "accountId" must be main account and not be sub account.
      */
@@ -213,19 +211,19 @@ export interface RouterInterfaceConnectionArgs {
      */
     interfaceId: pulumi.Input<string>;
     /**
-     * Another side router interface ID. It must belong the specified "oppositeInterfaceOwnerId" account.
+     * Another side router interface ID. It must belong the specified "`oppositeInterfaceOwnerId`" account.
      */
     oppositeInterfaceId: pulumi.Input<string>;
     /**
-     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. Default to Provider account_id.
+     * Another side router interface account ID. Log on to the Alibaba Cloud console, select User Info > Account Management to check the account ID. When omitted, the Provider `accountId` is used.
      */
     oppositeInterfaceOwnerId?: pulumi.Input<string | undefined>;
     /**
-     * Another side router ID. It must belong the specified "oppositeInterfaceOwnerId" account. It is valid when field "oppositeInterfaceOwnerId" is specified.
+     * Another side router ID. It must belong the specified "`oppositeInterfaceOwnerId`" account. It is valid when field "`oppositeInterfaceOwnerId`" is specified.
      */
     oppositeRouterId?: pulumi.Input<string | undefined>;
     /**
-     * Another side router Type. Optional value: VRouter, VBR. It is valid when field "oppositeInterfaceOwnerId" is specified.
+     * Another side router Type. Optional value: VRouter, VBR. It is valid when field "`oppositeInterfaceOwnerId`" is specified. Default Value: `VRouter`.
      *
      * > **NOTE:** The value of "oppositeInterfaceOwnerId" or "accountId" must be main account and not be sub account.
      */

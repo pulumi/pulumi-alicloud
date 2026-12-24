@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationContainerVolumeMount {
     /**
-     * @return Path where the volume is mounted.
+     * @return (String) Path where the volume is mounted.
      * 
      */
     private String mountPath;
     /**
-     * @return Mount propagation mode.
+     * @return (String) Mount propagation mode.
      * 
      */
     private String mountPropagation;
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     private String name;
     /**
-     * @return Whether the mount is read-only.
+     * @return (Bool) Whether the mount is read-only.
      * 
      */
     private Boolean readOnly;
     /**
-     * @return Subpath within the volume.
+     * @return (String) Subpath within the volume.
      * 
      */
     private String subPath;
 
     private GetEciScalingConfigurationsConfigurationContainerVolumeMount() {}
     /**
-     * @return Path where the volume is mounted.
+     * @return (String) Path where the volume is mounted.
      * 
      */
     public String mountPath() {
         return this.mountPath;
     }
     /**
-     * @return Mount propagation mode.
+     * @return (String) Mount propagation mode.
      * 
      */
     public String mountPropagation() {
         return this.mountPropagation;
     }
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Whether the mount is read-only.
+     * @return (Bool) Whether the mount is read-only.
      * 
      */
     public Boolean readOnly() {
         return this.readOnly;
     }
     /**
-     * @return Subpath within the volume.
+     * @return (String) Subpath within the volume.
      * 
      */
     public String subPath() {

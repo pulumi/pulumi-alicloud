@@ -42,11 +42,11 @@ class FlowLogArgs:
                - `NetworkInterface`: ENI.
                - `VSwitch`: All ENIs in the VSwitch.
                - `VPC`: All ENIs in the VPC.
-        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values:
+        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
                - *All**: All traffic.
                - *Allow**: Access control allowedtraffic.
                - *Drop**: Access control denied traffic.
-        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         :param pulumi.Input[_builtins.str] description: The Description of the VPC Flow Log.
         :param pulumi.Input[_builtins.str] flow_log_name: The Name of the VPC Flow Log.
         :param pulumi.Input[_builtins.str] ip_version: The IP address type of the collected traffic.
@@ -134,7 +134,7 @@ class FlowLogArgs:
     @pulumi.getter(name="trafficType")
     def traffic_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of traffic collected. Valid values:
+        The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
         - *All**: All traffic.
         - *Allow**: Access control allowedtraffic.
         - *Drop**: Access control denied traffic.
@@ -149,7 +149,7 @@ class FlowLogArgs:
     @pulumi.getter(name="aggregationInterval")
     def aggregation_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         """
         return pulumi.get(self, "aggregation_interval")
 
@@ -267,16 +267,16 @@ class _FlowLogState:
         """
         Input properties used for looking up and filtering FlowLog resources.
 
-        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
-        :param pulumi.Input[_builtins.str] business_status: Business status
-        :param pulumi.Input[_builtins.str] create_time: Creation time
+        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
+        :param pulumi.Input[_builtins.str] business_status: (String) Business status
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
         :param pulumi.Input[_builtins.str] description: The Description of the VPC Flow Log.
-        :param pulumi.Input[_builtins.str] flow_log_id: The flow log ID.
+        :param pulumi.Input[_builtins.str] flow_log_id: (String) The flow log ID.
         :param pulumi.Input[_builtins.str] flow_log_name: The Name of the VPC Flow Log.
         :param pulumi.Input[_builtins.str] ip_version: The IP address type of the collected traffic.
         :param pulumi.Input[_builtins.str] log_store_name: The Logstore that stores the captured traffic data.
         :param pulumi.Input[_builtins.str] project_name: The project that manages the captured traffic data.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the resource.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the traffic captured by the flow log:
@@ -288,7 +288,7 @@ class _FlowLogState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traffic_paths: The collected flow path. Value:
                - *all**: indicates full acquisition.
                - *internetGateway**: indicates public network traffic collection.
-        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values:
+        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
                - *All**: All traffic.
                - *Allow**: Access control allowedtraffic.
                - *Drop**: Access control denied traffic.
@@ -332,7 +332,7 @@ class _FlowLogState:
     @pulumi.getter(name="aggregationInterval")
     def aggregation_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         """
         return pulumi.get(self, "aggregation_interval")
 
@@ -344,7 +344,7 @@ class _FlowLogState:
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Business status
+        (String) Business status
         """
         return pulumi.get(self, "business_status")
 
@@ -356,7 +356,7 @@ class _FlowLogState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -380,7 +380,7 @@ class _FlowLogState:
     @pulumi.getter(name="flowLogId")
     def flow_log_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The flow log ID.
+        (String) The flow log ID.
         """
         return pulumi.get(self, "flow_log_id")
 
@@ -440,7 +440,7 @@ class _FlowLogState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -529,7 +529,7 @@ class _FlowLogState:
     @pulumi.getter(name="trafficType")
     def traffic_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of traffic collected. Valid values:
+        The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
         - *All**: All traffic.
         - *Allow**: Access control allowedtraffic.
         - *Drop**: Access control denied traffic.
@@ -629,7 +629,7 @@ class FlowLog(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         :param pulumi.Input[_builtins.str] description: The Description of the VPC Flow Log.
         :param pulumi.Input[_builtins.str] flow_log_name: The Name of the VPC Flow Log.
         :param pulumi.Input[_builtins.str] ip_version: The IP address type of the collected traffic.
@@ -646,7 +646,7 @@ class FlowLog(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traffic_paths: The collected flow path. Value:
                - *all**: indicates full acquisition.
                - *internetGateway**: indicates public network traffic collection.
-        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values:
+        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
                - *All**: All traffic.
                - *Allow**: Access control allowedtraffic.
                - *Drop**: Access control denied traffic.
@@ -821,16 +821,16 @@ class FlowLog(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
-        :param pulumi.Input[_builtins.str] business_status: Business status
-        :param pulumi.Input[_builtins.str] create_time: Creation time
+        :param pulumi.Input[_builtins.str] aggregation_interval: The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
+        :param pulumi.Input[_builtins.str] business_status: (String) Business status
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
         :param pulumi.Input[_builtins.str] description: The Description of the VPC Flow Log.
-        :param pulumi.Input[_builtins.str] flow_log_id: The flow log ID.
+        :param pulumi.Input[_builtins.str] flow_log_id: (String) The flow log ID.
         :param pulumi.Input[_builtins.str] flow_log_name: The Name of the VPC Flow Log.
         :param pulumi.Input[_builtins.str] ip_version: The IP address type of the collected traffic.
         :param pulumi.Input[_builtins.str] log_store_name: The Logstore that stores the captured traffic data.
         :param pulumi.Input[_builtins.str] project_name: The project that manages the captured traffic data.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the resource.
         :param pulumi.Input[_builtins.str] resource_type: The resource type of the traffic captured by the flow log:
@@ -842,7 +842,7 @@ class FlowLog(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] traffic_paths: The collected flow path. Value:
                - *all**: indicates full acquisition.
                - *internetGateway**: indicates public network traffic collection.
-        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values:
+        :param pulumi.Input[_builtins.str] traffic_type: The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
                - *All**: All traffic.
                - *Allow**: Access control allowedtraffic.
                - *Drop**: Access control denied traffic.
@@ -914,7 +914,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="aggregationInterval")
     def aggregation_interval(self) -> pulumi.Output[_builtins.str]:
         """
-        The sampling interval of the flow log. Unit: seconds. Valid values: 1, 5, and 10 (default).
+        The sampling interval of the flow log. Unit: seconds. Valid values: `1`, `5`, and `10` (default).
         """
         return pulumi.get(self, "aggregation_interval")
 
@@ -922,7 +922,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Business status
+        (String) Business status
         """
         return pulumi.get(self, "business_status")
 
@@ -930,7 +930,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -946,7 +946,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="flowLogId")
     def flow_log_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The flow log ID.
+        (String) The flow log ID.
         """
         return pulumi.get(self, "flow_log_id")
 
@@ -986,7 +986,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -1047,7 +1047,7 @@ class FlowLog(pulumi.CustomResource):
     @pulumi.getter(name="trafficType")
     def traffic_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of traffic collected. Valid values:
+        The type of traffic collected. Valid values: `All`, `Allow`, `Drop`.
         - *All**: All traffic.
         - *Allow**: Access control allowedtraffic.
         - *Drop**: Access control denied traffic.

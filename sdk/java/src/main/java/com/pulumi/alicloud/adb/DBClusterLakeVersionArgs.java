@@ -94,14 +94,14 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Whether to enable default allocation of resources to userDefault resource groups.
+     * Whether to enable default allocation of resources to `userDefault` resource groups.
      * 
      */
     @Import(name="enableDefaultResourceGroup")
     private @Nullable Output<Boolean> enableDefaultResourceGroup;
 
     /**
-     * @return Whether to enable default allocation of resources to userDefault resource groups.
+     * @return Whether to enable default allocation of resources to `userDefault` resource groups.
      * 
      */
     public Optional<Output<Boolean>> enableDefaultResourceGroup() {
@@ -139,14 +139,18 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+     * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+     * 
+     * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
      * 
      */
     public Output<String> paymentType() {
@@ -191,6 +195,7 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
      * The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     * 
      * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      * 
      */
@@ -201,6 +206,7 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
      * @return The edition of the cluster. Valid values:
      * - `BasicVersion`: Basic Edition.
      * - `EnterpriseVersion`: Enterprise Edition.
+     * 
      * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
      * 
      */
@@ -561,7 +567,7 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to userDefault resource groups.
+         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to `userDefault` resource groups.
          * 
          * @return builder
          * 
@@ -572,7 +578,7 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to userDefault resource groups.
+         * @param enableDefaultResourceGroup Whether to enable default allocation of resources to `userDefault` resource groups.
          * 
          * @return builder
          * 
@@ -624,7 +630,9 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
          * 
          * @return builder
          * 
@@ -635,7 +643,9 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`. **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
+         * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** From version 1.245.0, `paymentType` can be set to `Subscription`. From version 1.272.0, `paymentType` can be modified.
          * 
          * @return builder
          * 
@@ -694,6 +704,7 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
          * @param productVersion The edition of the cluster. Valid values:
          * - `BasicVersion`: Basic Edition.
          * - `EnterpriseVersion`: Enterprise Edition.
+         * 
          * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
          * 
          * @return builder
@@ -708,6 +719,7 @@ public final class DBClusterLakeVersionArgs extends com.pulumi.resources.Resourc
          * @param productVersion The edition of the cluster. Valid values:
          * - `BasicVersion`: Basic Edition.
          * - `EnterpriseVersion`: Enterprise Edition.
+         * 
          * &gt; **NOTE:** `productVersion` must be specified only when `productForm` is set to `IntegrationForm`.
          * 
          * @return builder

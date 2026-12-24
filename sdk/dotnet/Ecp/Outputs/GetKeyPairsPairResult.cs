@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecp.Outputs
     public sealed class GetKeyPairsPairResult
     {
         /// <summary>
-        /// The ID of the Key Pair. Its value is same as Queue Name.
+        /// (String) The ID of the Key Pair. Its value is same as Queue Name.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Ecp.Outputs
         /// </summary>
         public readonly string KeyPairFingerPrint;
         /// <summary>
-        /// The Key Name.
+        /// (String) The Key Name.
         /// </summary>
         public readonly string KeyPairName;
 

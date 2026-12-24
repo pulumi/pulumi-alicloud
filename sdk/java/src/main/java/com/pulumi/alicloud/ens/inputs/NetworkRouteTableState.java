@@ -17,14 +17,14 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
     public static final NetworkRouteTableState Empty = new NetworkRouteTableState();
 
     /**
-     * The binding type of the created routing table. Value: `Gateway`.
+     * The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      * 
      */
     @Import(name="associateType")
     private @Nullable Output<String> associateType;
 
     /**
-     * @return The binding type of the created routing table. Value: `Gateway`.
+     * @return The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      * 
      */
     public Optional<Output<String>> associateType() {
@@ -32,14 +32,14 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The creation time of the routing table.
+     * (String) The creation time of the routing table.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the routing table.
+     * @return (String) The creation time of the routing table.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -62,14 +62,14 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Whether it is the default gateway route table.
+     * (Computed, Bool) Whether it is the default gateway route table.
      * 
      */
     @Import(name="isDefaultGatewayRouteTable")
     private @Nullable Output<Boolean> isDefaultGatewayRouteTable;
 
     /**
-     * @return Whether it is the default gateway route table.
+     * @return (Computed, Bool) Whether it is the default gateway route table.
      * 
      */
     public Optional<Output<Boolean>> isDefaultGatewayRouteTable() {
@@ -92,14 +92,14 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the routing table.
+     * (String) The ID of the routing table.
      * 
      */
     @Import(name="routeTableId")
     private @Nullable Output<String> routeTableId;
 
     /**
-     * @return The ID of the routing table.
+     * @return (String) The ID of the routing table.
      * 
      */
     public Optional<Output<String>> routeTableId() {
@@ -122,14 +122,14 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * (String) The type of the routing table. Value: `Custom`, `System`.
      * 
      */
     @Import(name="routeTableType")
     private @Nullable Output<String> routeTableType;
 
     /**
-     * @return The type of the routing table. Value: `Custom`, `System`.
+     * @return (String) The type of the routing table. Value: `Custom`, `System`.
      * 
      */
     public Optional<Output<String>> routeTableType() {
@@ -137,14 +137,14 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the routing table.
+     * (String) The status of the routing table.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the routing table.
+     * @return (String) The status of the routing table.
      * 
      */
     public Optional<Output<String>> status() {
@@ -184,7 +184,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param associateType The binding type of the created routing table. Value: `Gateway`.
+         * @param associateType The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param associateType The binding type of the created routing table. Value: `Gateway`.
+         * @param associateType The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the routing table.
+         * @param createTime (String) The creation time of the routing table.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param createTime The creation time of the routing table.
+         * @param createTime (String) The creation time of the routing table.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param isDefaultGatewayRouteTable Whether it is the default gateway route table.
+         * @param isDefaultGatewayRouteTable (Computed, Bool) Whether it is the default gateway route table.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param isDefaultGatewayRouteTable Whether it is the default gateway route table.
+         * @param isDefaultGatewayRouteTable (Computed, Bool) Whether it is the default gateway route table.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param routeTableId The ID of the routing table.
+         * @param routeTableId (String) The ID of the routing table.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param routeTableId The ID of the routing table.
+         * @param routeTableId (String) The ID of the routing table.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param routeTableType The type of the routing table. Value: `Custom`, `System`.
+         * @param routeTableType (String) The type of the routing table. Value: `Custom`, `System`.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param routeTableType The type of the routing table. Value: `Custom`, `System`.
+         * @param routeTableType (String) The type of the routing table. Value: `Custom`, `System`.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the routing table.
+         * @param status (String) The status of the routing table.
          * 
          * @return builder
          * 
@@ -363,7 +363,7 @@ public final class NetworkRouteTableState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the routing table.
+         * @param status (String) The status of the routing table.
          * 
          * @return builder
          * 

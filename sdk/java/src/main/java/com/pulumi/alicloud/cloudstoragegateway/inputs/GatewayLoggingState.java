@@ -61,14 +61,14 @@ public final class GatewayLoggingState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The status of the resource. Valid values: `Enabled`, `Disable`.
+     * The status of the resource. Valid values: `Enabled`, `Disabled`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Enabled`, `Disable`.
+     * @return The status of the resource. Valid values: `Enabled`, `Disabled`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -166,7 +166,7 @@ public final class GatewayLoggingState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Enabled`, `Disable`.
+         * @param status The status of the resource. Valid values: `Enabled`, `Disabled`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class GatewayLoggingState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Enabled`, `Disable`.
+         * @param status The status of the resource. Valid values: `Enabled`, `Disabled`.
          * 
          * @return builder
          * 

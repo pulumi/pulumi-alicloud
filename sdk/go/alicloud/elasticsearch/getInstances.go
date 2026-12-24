@@ -11,6 +11,37 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
+// The `elasticsearch.getInstances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+// Filters support description regex, searches by tags, and other filters which are listed below.
+//
+// > **NOTE:** Available since v1.30.0.
+//
+// ## Example Usage
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/elasticsearch"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			_, err := elasticsearch.GetInstances(ctx, &elasticsearch.GetInstancesArgs{
+//				DescriptionRegex: pulumi.StringRef("myes"),
+//				Version:          pulumi.StringRef("5.5.3_with_X-Pack"),
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			return nil
+//		})
+//	}
+//
+// ```
 func GetInstances(ctx *pulumi.Context, args *GetInstancesArgs, opts ...pulumi.InvokeOption) (*GetInstancesResult, error) {
 	opts = internal.PkgInvokeDefaultOpts(opts)
 	var rv GetInstancesResult
@@ -23,24 +54,34 @@ func GetInstances(ctx *pulumi.Context, args *GetInstancesArgs, opts ...pulumi.In
 
 // A collection of arguments for invoking getInstances.
 type GetInstancesArgs struct {
-	DescriptionRegex *string           `pulumi:"descriptionRegex"`
-	Ids              []string          `pulumi:"ids"`
-	OutputFile       *string           `pulumi:"outputFile"`
-	Tags             map[string]string `pulumi:"tags"`
-	Version          *string           `pulumi:"version"`
+	// A regex string to apply to the instance description.
+	DescriptionRegex *string `pulumi:"descriptionRegex"`
+	// A list of Elasticsearch instance IDs.
+	Ids []string `pulumi:"ids"`
+	// File name where to save data source results (after running `pulumi preview`).
+	OutputFile *string `pulumi:"outputFile"`
+	// A map of tags assigned to instances.
+	Tags map[string]string `pulumi:"tags"`
+	// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+	Version *string `pulumi:"version"`
 }
 
 // A collection of values returned by getInstances.
 type GetInstancesResult struct {
-	DescriptionRegex *string  `pulumi:"descriptionRegex"`
-	Descriptions     []string `pulumi:"descriptions"`
+	DescriptionRegex *string `pulumi:"descriptionRegex"`
+	// (List) A list of Elasticsearch instance descriptions.
+	Descriptions []string `pulumi:"descriptions"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string                 `pulumi:"id"`
-	Ids        []string               `pulumi:"ids"`
+	Id string `pulumi:"id"`
+	// (List) A list of Elasticsearch instance IDs.
+	Ids []string `pulumi:"ids"`
+	// A list of Elasticsearch instances.
 	Instances  []GetInstancesInstance `pulumi:"instances"`
 	OutputFile *string                `pulumi:"outputFile"`
-	Tags       map[string]string      `pulumi:"tags"`
-	Version    *string                `pulumi:"version"`
+	// (Map) A map of tags assigned to the instance.
+	Tags map[string]string `pulumi:"tags"`
+	// (String) Elasticsearch version includes `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`.
+	Version *string `pulumi:"version"`
 }
 
 func GetInstancesOutput(ctx *pulumi.Context, args GetInstancesOutputArgs, opts ...pulumi.InvokeOption) GetInstancesResultOutput {
@@ -50,11 +91,16 @@ func GetInstancesOutput(ctx *pulumi.Context, args GetInstancesOutputArgs, opts .
 
 // A collection of arguments for invoking getInstances.
 type GetInstancesOutputArgs struct {
-	DescriptionRegex pulumi.StringPtrInput   `pulumi:"descriptionRegex"`
-	Ids              pulumi.StringArrayInput `pulumi:"ids"`
-	OutputFile       pulumi.StringPtrInput   `pulumi:"outputFile"`
-	Tags             pulumi.StringMapInput   `pulumi:"tags"`
-	Version          pulumi.StringPtrInput   `pulumi:"version"`
+	// A regex string to apply to the instance description.
+	DescriptionRegex pulumi.StringPtrInput `pulumi:"descriptionRegex"`
+	// A list of Elasticsearch instance IDs.
+	Ids pulumi.StringArrayInput `pulumi:"ids"`
+	// File name where to save data source results (after running `pulumi preview`).
+	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
+	// A map of tags assigned to instances.
+	Tags pulumi.StringMapInput `pulumi:"tags"`
+	// Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
+	Version pulumi.StringPtrInput `pulumi:"version"`
 }
 
 func (GetInstancesOutputArgs) ElementType() reflect.Type {
@@ -80,6 +126,7 @@ func (o GetInstancesResultOutput) DescriptionRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.DescriptionRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Elasticsearch instance descriptions.
 func (o GetInstancesResultOutput) Descriptions() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Descriptions }).(pulumi.StringArrayOutput)
 }
@@ -89,10 +136,12 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (List) A list of Elasticsearch instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// A list of Elasticsearch instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -101,10 +150,12 @@ func (o GetInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (Map) A map of tags assigned to the instance.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
+// (String) Elasticsearch version includes `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`.
 func (o GetInstancesResultOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.Version }).(pulumi.StringPtrOutput)
 }

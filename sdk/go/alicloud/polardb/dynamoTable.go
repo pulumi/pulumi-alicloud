@@ -164,7 +164,7 @@ type DynamoTable struct {
 	AccountAuth pulumi.StringOutput `pulumi:"accountAuth"`
 	// The account name for PolarDB DynamoDB authentication. If not set, it is resolved from the cluster's DynamoDB-type account automatically.
 	AccountName pulumi.StringOutput `pulumi:"accountName"`
-	// The ARN of the table, if returned by the endpoint.
+	// (String) The ARN of the table, if returned by the endpoint.
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// List of attribute definitions for the table key schema and indexes. See `attribute` below.
 	Attributes DynamoTableAttributeArrayOutput `pulumi:"attributes"`
@@ -246,7 +246,7 @@ type dynamoTableState struct {
 	AccountAuth *string `pulumi:"accountAuth"`
 	// The account name for PolarDB DynamoDB authentication. If not set, it is resolved from the cluster's DynamoDB-type account automatically.
 	AccountName *string `pulumi:"accountName"`
-	// The ARN of the table, if returned by the endpoint.
+	// (String) The ARN of the table, if returned by the endpoint.
 	Arn *string `pulumi:"arn"`
 	// List of attribute definitions for the table key schema and indexes. See `attribute` below.
 	Attributes []DynamoTableAttribute `pulumi:"attributes"`
@@ -279,7 +279,7 @@ type DynamoTableState struct {
 	AccountAuth pulumi.StringPtrInput
 	// The account name for PolarDB DynamoDB authentication. If not set, it is resolved from the cluster's DynamoDB-type account automatically.
 	AccountName pulumi.StringPtrInput
-	// The ARN of the table, if returned by the endpoint.
+	// (String) The ARN of the table, if returned by the endpoint.
 	Arn pulumi.StringPtrInput
 	// List of attribute definitions for the table key schema and indexes. See `attribute` below.
 	Attributes DynamoTableAttributeArrayInput
@@ -477,7 +477,7 @@ func (o DynamoTableOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *DynamoTable) pulumi.StringOutput { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// The ARN of the table, if returned by the endpoint.
+// (String) The ARN of the table, if returned by the endpoint.
 func (o DynamoTableOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *DynamoTable) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }

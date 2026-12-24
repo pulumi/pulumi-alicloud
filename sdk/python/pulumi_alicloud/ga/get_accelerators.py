@@ -57,13 +57,16 @@ class GetAcceleratorsResult:
     @pulumi.getter
     def accelerators(self) -> Sequence['outputs.GetAcceleratorsAcceleratorResult']:
         """
-        A list of Ga Accelerators. Each element contains the following attributes:
+        A list of Ga Accelerators.
         """
         return pulumi.get(self, "accelerators")
 
     @_builtins.property
     @pulumi.getter(name="bandwidthBillingType")
     def bandwidth_billing_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The bandwidth billing type of the GA instance.
+        """
         return pulumi.get(self, "bandwidth_billing_type")
 
     @_builtins.property
@@ -88,7 +91,7 @@ class GetAcceleratorsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Accelerator names.
+        (List) A list of Accelerator names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +104,7 @@ class GetAcceleratorsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the GA instance.
+        (String) The status of the GA instance.
         """
         return pulumi.get(self, "status")
 

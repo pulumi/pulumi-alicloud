@@ -47,14 +47,14 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
     }
 
     /**
-     * The creation time.
+     * (Int) The creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation time.
+     * @return (Int) The creation time.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -92,14 +92,14 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
     }
 
     /**
-     * The modification time.
+     * (Int) The modification time.
      * 
      */
     @Import(name="modifiedTime")
     private @Nullable Output<Integer> modifiedTime;
 
     /**
-     * @return The modification time.
+     * @return (Int) The modification time.
      * 
      */
     public Optional<Output<Integer>> modifiedTime() {
@@ -122,14 +122,14 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
     }
 
     /**
-     * The region ID.
+     * (String) The region ID.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -210,7 +210,7 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (Int) The creation time.
          * 
          * @return builder
          * 
@@ -221,7 +221,7 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (Int) The creation time.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param modifiedTime The modification time.
+         * @param modifiedTime (Int) The modification time.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param modifiedTime The modification time.
+         * @param modifiedTime (Int) The modification time.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class InstanceCustomizedDomainState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param regionId The region ID.
+         * @param regionId (String) The region ID.
          * 
          * @return builder
          * 

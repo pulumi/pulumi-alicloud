@@ -79,7 +79,7 @@ type WafRuleset struct {
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The WAF phase
 	Phase pulumi.StringOutput `pulumi:"phase"`
-	// waf rule set id
+	// (Int) waf rule set id
 	RulesetId pulumi.IntOutput `pulumi:"rulesetId"`
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
@@ -87,7 +87,7 @@ type WafRuleset struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
-	// Rule Set Status
+	// Rule Set Status. Valid values: `On`, `Off`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -131,7 +131,7 @@ type wafRulesetState struct {
 	Name *string `pulumi:"name"`
 	// The WAF phase
 	Phase *string `pulumi:"phase"`
-	// waf rule set id
+	// (Int) waf rule set id
 	RulesetId *int `pulumi:"rulesetId"`
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId *string `pulumi:"siteId"`
@@ -139,7 +139,7 @@ type wafRulesetState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion *int `pulumi:"siteVersion"`
-	// Rule Set Status
+	// Rule Set Status. Valid values: `On`, `Off`.
 	Status *string `pulumi:"status"`
 }
 
@@ -148,7 +148,7 @@ type WafRulesetState struct {
 	Name pulumi.StringPtrInput
 	// The WAF phase
 	Phase pulumi.StringPtrInput
-	// waf rule set id
+	// (Int) waf rule set id
 	RulesetId pulumi.IntPtrInput
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId pulumi.StringPtrInput
@@ -156,7 +156,7 @@ type WafRulesetState struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion pulumi.IntPtrInput
-	// Rule Set Status
+	// Rule Set Status. Valid values: `On`, `Off`.
 	Status pulumi.StringPtrInput
 }
 
@@ -181,7 +181,7 @@ type wafRulesetArgs struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion *int `pulumi:"siteVersion"`
-	// Rule Set Status
+	// Rule Set Status. Valid values: `On`, `Off`.
 	Status *string `pulumi:"status"`
 }
 
@@ -197,7 +197,7 @@ type WafRulesetArgs struct {
 	//
 	// > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
 	SiteVersion pulumi.IntPtrInput
-	// Rule Set Status
+	// Rule Set Status. Valid values: `On`, `Off`.
 	Status pulumi.StringPtrInput
 }
 
@@ -298,7 +298,7 @@ func (o WafRulesetOutput) Phase() pulumi.StringOutput {
 	return o.ApplyT(func(v *WafRuleset) pulumi.StringOutput { return v.Phase }).(pulumi.StringOutput)
 }
 
-// waf rule set id
+// (Int) waf rule set id
 func (o WafRulesetOutput) RulesetId() pulumi.IntOutput {
 	return o.ApplyT(func(v *WafRuleset) pulumi.IntOutput { return v.RulesetId }).(pulumi.IntOutput)
 }
@@ -315,7 +315,7 @@ func (o WafRulesetOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *WafRuleset) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }
 
-// Rule Set Status
+// Rule Set Status. Valid values: `On`, `Off`.
 func (o WafRulesetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *WafRuleset) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -69,7 +69,7 @@ class GetCustomRoutingEndpointGroupsResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -77,7 +77,7 @@ class GetCustomRoutingEndpointGroupsResult:
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Custom Routing Endpoint Group.
+        (String) The ID of the Custom Routing Endpoint Group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -85,7 +85,7 @@ class GetCustomRoutingEndpointGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetCustomRoutingEndpointGroupsGroupResult']:
         """
-        A list of Custom Routing Endpoint Groups. Each element contains the following attributes:
+        A list of Custom Routing Endpoint Groups.
         """
         return pulumi.get(self, "groups")
 
@@ -106,7 +106,7 @@ class GetCustomRoutingEndpointGroupsResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the custom routing listener.
+        (String) The ID of the custom routing listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -119,7 +119,7 @@ class GetCustomRoutingEndpointGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Custom Routing Endpoint Group names.
+        (List) A list of Custom Routing Endpoint Group names.
         """
         return pulumi.get(self, "names")
 
@@ -142,7 +142,7 @@ class GetCustomRoutingEndpointGroupsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the endpoint group.
+        (String) The status of the endpoint group.
         """
         return pulumi.get(self, "status")
 

@@ -53,7 +53,7 @@ class GetEndpointGroupIpAddressCidrBlocksResult:
     @pulumi.getter(name="endpointGroupIpAddressCidrBlocks")
     def endpoint_group_ip_address_cidr_blocks(self) -> Sequence['outputs.GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockResult']:
         """
-        A list of Endpoint Group Ip Address Cidr Blocks. Each element contains the following attributes:
+        A list of Endpoint Group Ip Address Cidr Blocks.
         """
         return pulumi.get(self, "endpoint_group_ip_address_cidr_blocks")
 
@@ -61,7 +61,7 @@ class GetEndpointGroupIpAddressCidrBlocksResult:
     @pulumi.getter(name="endpointGroupRegion")
     def endpoint_group_region(self) -> _builtins.str:
         """
-        The region ID of the endpoint group.
+        (String) The region ID of the endpoint group.
         """
         return pulumi.get(self, "endpoint_group_region")
 

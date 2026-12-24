@@ -138,7 +138,7 @@ export class LoadBalancerIntranet extends pulumi.CustomResource {
      */
     declare public readonly appId: pulumi.Output<string>;
     /**
-     * Use designated private network SLBs that have been purchased to support non-shared instances.
+     * (String) Use designated private network SLBs that have been purchased to support non-shared instances.
      */
     declare public /*out*/ readonly intranetIp: pulumi.Output<string>;
     /**
@@ -194,7 +194,7 @@ export interface LoadBalancerIntranetState {
      */
     appId?: pulumi.Input<string | undefined>;
     /**
-     * Use designated private network SLBs that have been purchased to support non-shared instances.
+     * (String) Use designated private network SLBs that have been purchased to support non-shared instances.
      */
     intranetIp?: pulumi.Input<string | undefined>;
     /**

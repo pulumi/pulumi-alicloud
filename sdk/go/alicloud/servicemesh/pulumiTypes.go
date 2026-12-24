@@ -151,15 +151,17 @@ func (o ServiceMeshExtraConfigurationPtrOutput) CrAggregationEnabled() pulumi.Bo
 }
 
 type ServiceMeshLoadBalancer struct {
-	// The Instance ID of APIServer Load Balancer
+	// (String) The Instance ID of APIServer Load Balancer
 	ApiServerLoadbalancerId *string `pulumi:"apiServerLoadbalancerId"`
 	// Indicates whether to use the IP address of a public network exposed API Server
 	ApiServerPublicEip *bool `pulumi:"apiServerPublicEip"`
-	// Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+	// Indicates whether to use the IP address of a public network exposure Istio Pilot.
+	//
+	// > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
 	PilotPublicEip *bool `pulumi:"pilotPublicEip"`
 	// the EIP instance id of Pilot load balancer.
 	PilotPublicEipId *string `pulumi:"pilotPublicEipId"`
-	// The Instance ID of Pilot Load Balancer
+	// (String) The Instance ID of Pilot Load Balancer
 	PilotPublicLoadbalancerId *string `pulumi:"pilotPublicLoadbalancerId"`
 }
 
@@ -175,15 +177,17 @@ type ServiceMeshLoadBalancerInput interface {
 }
 
 type ServiceMeshLoadBalancerArgs struct {
-	// The Instance ID of APIServer Load Balancer
+	// (String) The Instance ID of APIServer Load Balancer
 	ApiServerLoadbalancerId pulumi.StringPtrInput `pulumi:"apiServerLoadbalancerId"`
 	// Indicates whether to use the IP address of a public network exposed API Server
 	ApiServerPublicEip pulumi.BoolPtrInput `pulumi:"apiServerPublicEip"`
-	// Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+	// Indicates whether to use the IP address of a public network exposure Istio Pilot.
+	//
+	// > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
 	PilotPublicEip pulumi.BoolPtrInput `pulumi:"pilotPublicEip"`
 	// the EIP instance id of Pilot load balancer.
 	PilotPublicEipId pulumi.StringPtrInput `pulumi:"pilotPublicEipId"`
-	// The Instance ID of Pilot Load Balancer
+	// (String) The Instance ID of Pilot Load Balancer
 	PilotPublicLoadbalancerId pulumi.StringPtrInput `pulumi:"pilotPublicLoadbalancerId"`
 }
 
@@ -264,7 +268,7 @@ func (o ServiceMeshLoadBalancerOutput) ToServiceMeshLoadBalancerPtrOutputWithCon
 	}).(ServiceMeshLoadBalancerPtrOutput)
 }
 
-// The Instance ID of APIServer Load Balancer
+// (String) The Instance ID of APIServer Load Balancer
 func (o ServiceMeshLoadBalancerOutput) ApiServerLoadbalancerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshLoadBalancer) *string { return v.ApiServerLoadbalancerId }).(pulumi.StringPtrOutput)
 }
@@ -274,7 +278,9 @@ func (o ServiceMeshLoadBalancerOutput) ApiServerPublicEip() pulumi.BoolPtrOutput
 	return o.ApplyT(func(v ServiceMeshLoadBalancer) *bool { return v.ApiServerPublicEip }).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+// Indicates whether to use the IP address of a public network exposure Istio Pilot.
+//
+// > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
 func (o ServiceMeshLoadBalancerOutput) PilotPublicEip() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceMeshLoadBalancer) *bool { return v.PilotPublicEip }).(pulumi.BoolPtrOutput)
 }
@@ -284,7 +290,7 @@ func (o ServiceMeshLoadBalancerOutput) PilotPublicEipId() pulumi.StringPtrOutput
 	return o.ApplyT(func(v ServiceMeshLoadBalancer) *string { return v.PilotPublicEipId }).(pulumi.StringPtrOutput)
 }
 
-// The Instance ID of Pilot Load Balancer
+// (String) The Instance ID of Pilot Load Balancer
 func (o ServiceMeshLoadBalancerOutput) PilotPublicLoadbalancerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshLoadBalancer) *string { return v.PilotPublicLoadbalancerId }).(pulumi.StringPtrOutput)
 }
@@ -313,7 +319,7 @@ func (o ServiceMeshLoadBalancerPtrOutput) Elem() ServiceMeshLoadBalancerOutput {
 	}).(ServiceMeshLoadBalancerOutput)
 }
 
-// The Instance ID of APIServer Load Balancer
+// (String) The Instance ID of APIServer Load Balancer
 func (o ServiceMeshLoadBalancerPtrOutput) ApiServerLoadbalancerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshLoadBalancer) *string {
 		if v == nil {
@@ -333,7 +339,9 @@ func (o ServiceMeshLoadBalancerPtrOutput) ApiServerPublicEip() pulumi.BoolPtrOut
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+// Indicates whether to use the IP address of a public network exposure Istio Pilot.
+//
+// > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
 func (o ServiceMeshLoadBalancerPtrOutput) PilotPublicEip() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshLoadBalancer) *bool {
 		if v == nil {
@@ -353,7 +361,7 @@ func (o ServiceMeshLoadBalancerPtrOutput) PilotPublicEipId() pulumi.StringPtrOut
 	}).(pulumi.StringPtrOutput)
 }
 
-// The Instance ID of Pilot Load Balancer
+// (String) The Instance ID of Pilot Load Balancer
 func (o ServiceMeshLoadBalancerPtrOutput) PilotPublicLoadbalancerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshLoadBalancer) *string {
 		if v == nil {
@@ -380,12 +388,12 @@ type ServiceMeshMeshConfig struct {
 	Kiali *ServiceMeshMeshConfigKiali `pulumi:"kiali"`
 	// The open-door policy of agent (OPA) plug-in information See `opa` below.
 	Opa *ServiceMeshMeshConfigOpa `pulumi:"opa"`
-	// Out to the traffic policy
+	// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
 	OutboundTrafficPolicy *string `pulumi:"outboundTrafficPolicy"`
 	// Link trace sampling information See `pilot` below.
 	Pilot *ServiceMeshMeshConfigPilot `pulumi:"pilot"`
 	// Prometheus configuration
-	Prometheus *ServiceMeshMeshConfigPrometheus `pulumi:"prometheus"`
+	Prometheuses []ServiceMeshMeshConfigPrometheus `pulumi:"prometheuses"`
 	// Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
 	Proxy *ServiceMeshMeshConfigProxy `pulumi:"proxy"`
 	// Sidecar injector configuration See `sidecarInjector` below.
@@ -424,12 +432,12 @@ type ServiceMeshMeshConfigArgs struct {
 	Kiali ServiceMeshMeshConfigKialiPtrInput `pulumi:"kiali"`
 	// The open-door policy of agent (OPA) plug-in information See `opa` below.
 	Opa ServiceMeshMeshConfigOpaPtrInput `pulumi:"opa"`
-	// Out to the traffic policy
+	// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
 	OutboundTrafficPolicy pulumi.StringPtrInput `pulumi:"outboundTrafficPolicy"`
 	// Link trace sampling information See `pilot` below.
 	Pilot ServiceMeshMeshConfigPilotPtrInput `pulumi:"pilot"`
 	// Prometheus configuration
-	Prometheus ServiceMeshMeshConfigPrometheusPtrInput `pulumi:"prometheus"`
+	Prometheuses ServiceMeshMeshConfigPrometheusArrayInput `pulumi:"prometheuses"`
 	// Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
 	Proxy ServiceMeshMeshConfigProxyPtrInput `pulumi:"proxy"`
 	// Sidecar injector configuration See `sidecarInjector` below.
@@ -557,7 +565,7 @@ func (o ServiceMeshMeshConfigOutput) Opa() ServiceMeshMeshConfigOpaPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfig) *ServiceMeshMeshConfigOpa { return v.Opa }).(ServiceMeshMeshConfigOpaPtrOutput)
 }
 
-// Out to the traffic policy
+// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
 func (o ServiceMeshMeshConfigOutput) OutboundTrafficPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfig) *string { return v.OutboundTrafficPolicy }).(pulumi.StringPtrOutput)
 }
@@ -568,8 +576,8 @@ func (o ServiceMeshMeshConfigOutput) Pilot() ServiceMeshMeshConfigPilotPtrOutput
 }
 
 // Prometheus configuration
-func (o ServiceMeshMeshConfigOutput) Prometheus() ServiceMeshMeshConfigPrometheusPtrOutput {
-	return o.ApplyT(func(v ServiceMeshMeshConfig) *ServiceMeshMeshConfigPrometheus { return v.Prometheus }).(ServiceMeshMeshConfigPrometheusPtrOutput)
+func (o ServiceMeshMeshConfigOutput) Prometheuses() ServiceMeshMeshConfigPrometheusArrayOutput {
+	return o.ApplyT(func(v ServiceMeshMeshConfig) []ServiceMeshMeshConfigPrometheus { return v.Prometheuses }).(ServiceMeshMeshConfigPrometheusArrayOutput)
 }
 
 // Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
@@ -696,7 +704,7 @@ func (o ServiceMeshMeshConfigPtrOutput) Opa() ServiceMeshMeshConfigOpaPtrOutput 
 	}).(ServiceMeshMeshConfigOpaPtrOutput)
 }
 
-// Out to the traffic policy
+// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
 func (o ServiceMeshMeshConfigPtrOutput) OutboundTrafficPolicy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfig) *string {
 		if v == nil {
@@ -717,13 +725,13 @@ func (o ServiceMeshMeshConfigPtrOutput) Pilot() ServiceMeshMeshConfigPilotPtrOut
 }
 
 // Prometheus configuration
-func (o ServiceMeshMeshConfigPtrOutput) Prometheus() ServiceMeshMeshConfigPrometheusPtrOutput {
-	return o.ApplyT(func(v *ServiceMeshMeshConfig) *ServiceMeshMeshConfigPrometheus {
+func (o ServiceMeshMeshConfigPtrOutput) Prometheuses() ServiceMeshMeshConfigPrometheusArrayOutput {
+	return o.ApplyT(func(v *ServiceMeshMeshConfig) []ServiceMeshMeshConfigPrometheus {
 		if v == nil {
 			return nil
 		}
-		return v.Prometheus
-	}).(ServiceMeshMeshConfigPrometheusPtrOutput)
+		return v.Prometheuses
+	}).(ServiceMeshMeshConfigPrometheusArrayOutput)
 }
 
 // Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
@@ -1330,15 +1338,15 @@ func (o ServiceMeshMeshConfigControlPlaneLogPtrOutput) Project() pulumi.StringPt
 }
 
 type ServiceMeshMeshConfigKiali struct {
-	// When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+	// (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
 	AggregatedKialiAddress *string `pulumi:"aggregatedKialiAddress"`
-	// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+	// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
 	AuthStrategy *string `pulumi:"authStrategy"`
 	// When the mesh topology cannot automatically use the integrated ARMS Prometheus, you need to use this property to specify a custom Prometheus HTTP API Url. The corresponding Prometheus instance needs to have been configured to collect Istio metrics in the cluster within the service mesh.
 	CustomPrometheusUrl *string `pulumi:"customPrometheusUrl"`
-	// The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+	// (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
 	DistributedKialiAccessTokens *string `pulumi:"distributedKialiAccessTokens"`
-	// When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+	// (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
 	DistributedKialiAddresses *string `pulumi:"distributedKialiAddresses"`
 	// Enable CNI
 	Enabled *bool `pulumi:"enabled"`
@@ -1354,9 +1362,9 @@ type ServiceMeshMeshConfigKiali struct {
 	RamOauthConfig *ServiceMeshMeshConfigKialiRamOauthConfig `pulumi:"ramOauthConfig"`
 	// When you need to configure external access to the mesh topology through ASM gateway or other means, and access the mesh topology through a custom domain name or address, you need to specify this property. (The service mesh instance version must be 1.16.4.5 or above) See `serverConfig` below.
 	ServerConfig *ServiceMeshMeshConfigKialiServerConfig `pulumi:"serverConfig"`
-	// Kiali service address
+	// (String) Kiali service address
 	Url *string `pulumi:"url"`
-	// Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+	// (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
 	UsePopulatedArmsPrometheus *bool `pulumi:"usePopulatedArmsPrometheus"`
 }
 
@@ -1372,15 +1380,15 @@ type ServiceMeshMeshConfigKialiInput interface {
 }
 
 type ServiceMeshMeshConfigKialiArgs struct {
-	// When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+	// (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
 	AggregatedKialiAddress pulumi.StringPtrInput `pulumi:"aggregatedKialiAddress"`
-	// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+	// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
 	AuthStrategy pulumi.StringPtrInput `pulumi:"authStrategy"`
 	// When the mesh topology cannot automatically use the integrated ARMS Prometheus, you need to use this property to specify a custom Prometheus HTTP API Url. The corresponding Prometheus instance needs to have been configured to collect Istio metrics in the cluster within the service mesh.
 	CustomPrometheusUrl pulumi.StringPtrInput `pulumi:"customPrometheusUrl"`
-	// The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+	// (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
 	DistributedKialiAccessTokens pulumi.StringPtrInput `pulumi:"distributedKialiAccessTokens"`
-	// When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+	// (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
 	DistributedKialiAddresses pulumi.StringPtrInput `pulumi:"distributedKialiAddresses"`
 	// Enable CNI
 	Enabled pulumi.BoolPtrInput `pulumi:"enabled"`
@@ -1396,9 +1404,9 @@ type ServiceMeshMeshConfigKialiArgs struct {
 	RamOauthConfig ServiceMeshMeshConfigKialiRamOauthConfigPtrInput `pulumi:"ramOauthConfig"`
 	// When you need to configure external access to the mesh topology through ASM gateway or other means, and access the mesh topology through a custom domain name or address, you need to specify this property. (The service mesh instance version must be 1.16.4.5 or above) See `serverConfig` below.
 	ServerConfig ServiceMeshMeshConfigKialiServerConfigPtrInput `pulumi:"serverConfig"`
-	// Kiali service address
+	// (String) Kiali service address
 	Url pulumi.StringPtrInput `pulumi:"url"`
-	// Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+	// (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
 	UsePopulatedArmsPrometheus pulumi.BoolPtrInput `pulumi:"usePopulatedArmsPrometheus"`
 }
 
@@ -1479,12 +1487,12 @@ func (o ServiceMeshMeshConfigKialiOutput) ToServiceMeshMeshConfigKialiPtrOutputW
 	}).(ServiceMeshMeshConfigKialiPtrOutput)
 }
 
-// When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+// (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
 func (o ServiceMeshMeshConfigKialiOutput) AggregatedKialiAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *string { return v.AggregatedKialiAddress }).(pulumi.StringPtrOutput)
 }
 
-// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
 func (o ServiceMeshMeshConfigKialiOutput) AuthStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *string { return v.AuthStrategy }).(pulumi.StringPtrOutput)
 }
@@ -1494,12 +1502,12 @@ func (o ServiceMeshMeshConfigKialiOutput) CustomPrometheusUrl() pulumi.StringPtr
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *string { return v.CustomPrometheusUrl }).(pulumi.StringPtrOutput)
 }
 
-// The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+// (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
 func (o ServiceMeshMeshConfigKialiOutput) DistributedKialiAccessTokens() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *string { return v.DistributedKialiAccessTokens }).(pulumi.StringPtrOutput)
 }
 
-// When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+// (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
 func (o ServiceMeshMeshConfigKialiOutput) DistributedKialiAddresses() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *string { return v.DistributedKialiAddresses }).(pulumi.StringPtrOutput)
 }
@@ -1539,12 +1547,12 @@ func (o ServiceMeshMeshConfigKialiOutput) ServerConfig() ServiceMeshMeshConfigKi
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *ServiceMeshMeshConfigKialiServerConfig { return v.ServerConfig }).(ServiceMeshMeshConfigKialiServerConfigPtrOutput)
 }
 
-// Kiali service address
+// (String) Kiali service address
 func (o ServiceMeshMeshConfigKialiOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *string { return v.Url }).(pulumi.StringPtrOutput)
 }
 
-// Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+// (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
 func (o ServiceMeshMeshConfigKialiOutput) UsePopulatedArmsPrometheus() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigKiali) *bool { return v.UsePopulatedArmsPrometheus }).(pulumi.BoolPtrOutput)
 }
@@ -1573,7 +1581,7 @@ func (o ServiceMeshMeshConfigKialiPtrOutput) Elem() ServiceMeshMeshConfigKialiOu
 	}).(ServiceMeshMeshConfigKialiOutput)
 }
 
-// When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+// (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
 func (o ServiceMeshMeshConfigKialiPtrOutput) AggregatedKialiAddress() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigKiali) *string {
 		if v == nil {
@@ -1583,7 +1591,7 @@ func (o ServiceMeshMeshConfigKialiPtrOutput) AggregatedKialiAddress() pulumi.Str
 	}).(pulumi.StringPtrOutput)
 }
 
-// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
 func (o ServiceMeshMeshConfigKialiPtrOutput) AuthStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigKiali) *string {
 		if v == nil {
@@ -1603,7 +1611,7 @@ func (o ServiceMeshMeshConfigKialiPtrOutput) CustomPrometheusUrl() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+// (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
 func (o ServiceMeshMeshConfigKialiPtrOutput) DistributedKialiAccessTokens() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigKiali) *string {
 		if v == nil {
@@ -1613,7 +1621,7 @@ func (o ServiceMeshMeshConfigKialiPtrOutput) DistributedKialiAccessTokens() pulu
 	}).(pulumi.StringPtrOutput)
 }
 
-// When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+// (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
 func (o ServiceMeshMeshConfigKialiPtrOutput) DistributedKialiAddresses() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigKiali) *string {
 		if v == nil {
@@ -1693,7 +1701,7 @@ func (o ServiceMeshMeshConfigKialiPtrOutput) ServerConfig() ServiceMeshMeshConfi
 	}).(ServiceMeshMeshConfigKialiServerConfigPtrOutput)
 }
 
-// Kiali service address
+// (String) Kiali service address
 func (o ServiceMeshMeshConfigKialiPtrOutput) Url() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigKiali) *string {
 		if v == nil {
@@ -1703,7 +1711,7 @@ func (o ServiceMeshMeshConfigKialiPtrOutput) Url() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+// (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
 func (o ServiceMeshMeshConfigKialiPtrOutput) UsePopulatedArmsPrometheus() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigKiali) *bool {
 		if v == nil {
@@ -2051,7 +2059,7 @@ type ServiceMeshMeshConfigKialiServerConfig struct {
 	WebPort *int `pulumi:"webPort"`
 	// The root path of the service when accessing the mesh topology in a custom way
 	WebRoot *string `pulumi:"webRoot"`
-	// The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+	// The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
 	WebSchema *string `pulumi:"webSchema"`
 }
 
@@ -2073,7 +2081,7 @@ type ServiceMeshMeshConfigKialiServerConfigArgs struct {
 	WebPort pulumi.IntPtrInput `pulumi:"webPort"`
 	// The root path of the service when accessing the mesh topology in a custom way
 	WebRoot pulumi.StringPtrInput `pulumi:"webRoot"`
-	// The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+	// The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
 	WebSchema pulumi.StringPtrInput `pulumi:"webSchema"`
 }
 
@@ -2169,7 +2177,7 @@ func (o ServiceMeshMeshConfigKialiServerConfigOutput) WebRoot() pulumi.StringPtr
 	return o.ApplyT(func(v ServiceMeshMeshConfigKialiServerConfig) *string { return v.WebRoot }).(pulumi.StringPtrOutput)
 }
 
-// The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+// The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
 func (o ServiceMeshMeshConfigKialiServerConfigOutput) WebSchema() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigKialiServerConfig) *string { return v.WebSchema }).(pulumi.StringPtrOutput)
 }
@@ -2228,7 +2236,7 @@ func (o ServiceMeshMeshConfigKialiServerConfigPtrOutput) WebRoot() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+// The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
 func (o ServiceMeshMeshConfigKialiServerConfigPtrOutput) WebSchema() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigKialiServerConfig) *string {
 		if v == nil {
@@ -2627,9 +2635,9 @@ func (o ServiceMeshMeshConfigPilotPtrOutput) TraceSampling() pulumi.Float64PtrOu
 }
 
 type ServiceMeshMeshConfigPrometheus struct {
-	// Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+	// (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
 	ExternalUrl *string `pulumi:"externalUrl"`
-	// Whether to enable external Prometheus
+	// (Bool) Whether to enable external Prometheus
 	UseExternal *bool `pulumi:"useExternal"`
 }
 
@@ -2645,9 +2653,9 @@ type ServiceMeshMeshConfigPrometheusInput interface {
 }
 
 type ServiceMeshMeshConfigPrometheusArgs struct {
-	// Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+	// (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
 	ExternalUrl pulumi.StringPtrInput `pulumi:"externalUrl"`
-	// Whether to enable external Prometheus
+	// (Bool) Whether to enable external Prometheus
 	UseExternal pulumi.BoolPtrInput `pulumi:"useExternal"`
 }
 
@@ -2663,45 +2671,29 @@ func (i ServiceMeshMeshConfigPrometheusArgs) ToServiceMeshMeshConfigPrometheusOu
 	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusOutput)
 }
 
-func (i ServiceMeshMeshConfigPrometheusArgs) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
-	return i.ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Background())
-}
-
-func (i ServiceMeshMeshConfigPrometheusArgs) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusOutput).ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx)
-}
-
-// ServiceMeshMeshConfigPrometheusPtrInput is an input type that accepts ServiceMeshMeshConfigPrometheusArgs, ServiceMeshMeshConfigPrometheusPtr and ServiceMeshMeshConfigPrometheusPtrOutput values.
-// You can construct a concrete instance of `ServiceMeshMeshConfigPrometheusPtrInput` via:
+// ServiceMeshMeshConfigPrometheusArrayInput is an input type that accepts ServiceMeshMeshConfigPrometheusArray and ServiceMeshMeshConfigPrometheusArrayOutput values.
+// You can construct a concrete instance of `ServiceMeshMeshConfigPrometheusArrayInput` via:
 //
-//	        ServiceMeshMeshConfigPrometheusArgs{...}
-//
-//	or:
-//
-//	        nil
-type ServiceMeshMeshConfigPrometheusPtrInput interface {
+//	ServiceMeshMeshConfigPrometheusArray{ ServiceMeshMeshConfigPrometheusArgs{...} }
+type ServiceMeshMeshConfigPrometheusArrayInput interface {
 	pulumi.Input
 
-	ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput
-	ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Context) ServiceMeshMeshConfigPrometheusPtrOutput
+	ToServiceMeshMeshConfigPrometheusArrayOutput() ServiceMeshMeshConfigPrometheusArrayOutput
+	ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(context.Context) ServiceMeshMeshConfigPrometheusArrayOutput
 }
 
-type serviceMeshMeshConfigPrometheusPtrType ServiceMeshMeshConfigPrometheusArgs
+type ServiceMeshMeshConfigPrometheusArray []ServiceMeshMeshConfigPrometheusInput
 
-func ServiceMeshMeshConfigPrometheusPtr(v *ServiceMeshMeshConfigPrometheusArgs) ServiceMeshMeshConfigPrometheusPtrInput {
-	return (*serviceMeshMeshConfigPrometheusPtrType)(v)
+func (ServiceMeshMeshConfigPrometheusArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServiceMeshMeshConfigPrometheus)(nil)).Elem()
 }
 
-func (*serviceMeshMeshConfigPrometheusPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**ServiceMeshMeshConfigPrometheus)(nil)).Elem()
+func (i ServiceMeshMeshConfigPrometheusArray) ToServiceMeshMeshConfigPrometheusArrayOutput() ServiceMeshMeshConfigPrometheusArrayOutput {
+	return i.ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(context.Background())
 }
 
-func (i *serviceMeshMeshConfigPrometheusPtrType) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
-	return i.ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Background())
-}
-
-func (i *serviceMeshMeshConfigPrometheusPtrType) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusPtrOutput)
+func (i ServiceMeshMeshConfigPrometheusArray) ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ServiceMeshMeshConfigPrometheusArrayOutput)
 }
 
 type ServiceMeshMeshConfigPrometheusOutput struct{ *pulumi.OutputState }
@@ -2718,68 +2710,34 @@ func (o ServiceMeshMeshConfigPrometheusOutput) ToServiceMeshMeshConfigPrometheus
 	return o
 }
 
-func (o ServiceMeshMeshConfigPrometheusOutput) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
-	return o.ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(context.Background())
-}
-
-func (o ServiceMeshMeshConfigPrometheusOutput) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v ServiceMeshMeshConfigPrometheus) *ServiceMeshMeshConfigPrometheus {
-		return &v
-	}).(ServiceMeshMeshConfigPrometheusPtrOutput)
-}
-
-// Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+// (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
 func (o ServiceMeshMeshConfigPrometheusOutput) ExternalUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigPrometheus) *string { return v.ExternalUrl }).(pulumi.StringPtrOutput)
 }
 
-// Whether to enable external Prometheus
+// (Bool) Whether to enable external Prometheus
 func (o ServiceMeshMeshConfigPrometheusOutput) UseExternal() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigPrometheus) *bool { return v.UseExternal }).(pulumi.BoolPtrOutput)
 }
 
-type ServiceMeshMeshConfigPrometheusPtrOutput struct{ *pulumi.OutputState }
+type ServiceMeshMeshConfigPrometheusArrayOutput struct{ *pulumi.OutputState }
 
-func (ServiceMeshMeshConfigPrometheusPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**ServiceMeshMeshConfigPrometheus)(nil)).Elem()
+func (ServiceMeshMeshConfigPrometheusArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ServiceMeshMeshConfigPrometheus)(nil)).Elem()
 }
 
-func (o ServiceMeshMeshConfigPrometheusPtrOutput) ToServiceMeshMeshConfigPrometheusPtrOutput() ServiceMeshMeshConfigPrometheusPtrOutput {
+func (o ServiceMeshMeshConfigPrometheusArrayOutput) ToServiceMeshMeshConfigPrometheusArrayOutput() ServiceMeshMeshConfigPrometheusArrayOutput {
 	return o
 }
 
-func (o ServiceMeshMeshConfigPrometheusPtrOutput) ToServiceMeshMeshConfigPrometheusPtrOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusPtrOutput {
+func (o ServiceMeshMeshConfigPrometheusArrayOutput) ToServiceMeshMeshConfigPrometheusArrayOutputWithContext(ctx context.Context) ServiceMeshMeshConfigPrometheusArrayOutput {
 	return o
 }
 
-func (o ServiceMeshMeshConfigPrometheusPtrOutput) Elem() ServiceMeshMeshConfigPrometheusOutput {
-	return o.ApplyT(func(v *ServiceMeshMeshConfigPrometheus) ServiceMeshMeshConfigPrometheus {
-		if v != nil {
-			return *v
-		}
-		var ret ServiceMeshMeshConfigPrometheus
-		return ret
+func (o ServiceMeshMeshConfigPrometheusArrayOutput) Index(i pulumi.IntInput) ServiceMeshMeshConfigPrometheusOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ServiceMeshMeshConfigPrometheus {
+		return vs[0].([]ServiceMeshMeshConfigPrometheus)[vs[1].(int)]
 	}).(ServiceMeshMeshConfigPrometheusOutput)
-}
-
-// Prometheus service addresses (enabled external Prometheus when the system automatically populates)
-func (o ServiceMeshMeshConfigPrometheusPtrOutput) ExternalUrl() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ServiceMeshMeshConfigPrometheus) *string {
-		if v == nil {
-			return nil
-		}
-		return v.ExternalUrl
-	}).(pulumi.StringPtrOutput)
-}
-
-// Whether to enable external Prometheus
-func (o ServiceMeshMeshConfigPrometheusPtrOutput) UseExternal() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *ServiceMeshMeshConfigPrometheus) *bool {
-		if v == nil {
-			return nil
-		}
-		return v.UseExternal
-	}).(pulumi.BoolPtrOutput)
 }
 
 type ServiceMeshMeshConfigProxy struct {
@@ -3010,7 +2968,7 @@ type ServiceMeshMeshConfigSidecarInjector struct {
 	RequestCpu *string `pulumi:"requestCpu"`
 	// Sidecar injector Pods on the requested resource
 	RequestMemory *string `pulumi:"requestMemory"`
-	// Other automatic injection Sidecar configuration (in YAML format)
+	// (String) Other automatic injection Sidecar configuration (in YAML format)
 	SidecarInjectorWebhookAsYaml *string `pulumi:"sidecarInjectorWebhookAsYaml"`
 }
 
@@ -3040,7 +2998,7 @@ type ServiceMeshMeshConfigSidecarInjectorArgs struct {
 	RequestCpu pulumi.StringPtrInput `pulumi:"requestCpu"`
 	// Sidecar injector Pods on the requested resource
 	RequestMemory pulumi.StringPtrInput `pulumi:"requestMemory"`
-	// Other automatic injection Sidecar configuration (in YAML format)
+	// (String) Other automatic injection Sidecar configuration (in YAML format)
 	SidecarInjectorWebhookAsYaml pulumi.StringPtrInput `pulumi:"sidecarInjectorWebhookAsYaml"`
 }
 
@@ -3158,7 +3116,7 @@ func (o ServiceMeshMeshConfigSidecarInjectorOutput) RequestMemory() pulumi.Strin
 	return o.ApplyT(func(v ServiceMeshMeshConfigSidecarInjector) *string { return v.RequestMemory }).(pulumi.StringPtrOutput)
 }
 
-// Other automatic injection Sidecar configuration (in YAML format)
+// (String) Other automatic injection Sidecar configuration (in YAML format)
 func (o ServiceMeshMeshConfigSidecarInjectorOutput) SidecarInjectorWebhookAsYaml() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshMeshConfigSidecarInjector) *string { return v.SidecarInjectorWebhookAsYaml }).(pulumi.StringPtrOutput)
 }
@@ -3257,7 +3215,7 @@ func (o ServiceMeshMeshConfigSidecarInjectorPtrOutput) RequestMemory() pulumi.St
 	}).(pulumi.StringPtrOutput)
 }
 
-// Other automatic injection Sidecar configuration (in YAML format)
+// (String) Other automatic injection Sidecar configuration (in YAML format)
 func (o ServiceMeshMeshConfigSidecarInjectorPtrOutput) SidecarInjectorWebhookAsYaml() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshMeshConfigSidecarInjector) *string {
 		if v == nil {
@@ -3424,12 +3382,12 @@ func (o ServiceMeshMeshConfigSidecarInjectorInitCniConfigurationPtrOutput) Exclu
 }
 
 type ServiceMeshNetwork struct {
-	// Security group ID
+	// (String) Security group ID
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// VPC ID
 	VpcId string `pulumi:"vpcId"`
 	// Virtual Switch ID
-	VswitcheList string `pulumi:"vswitcheList"`
+	VswitcheLists []string `pulumi:"vswitcheLists"`
 }
 
 // ServiceMeshNetworkInput is an input type that accepts ServiceMeshNetworkArgs and ServiceMeshNetworkOutput values.
@@ -3444,12 +3402,12 @@ type ServiceMeshNetworkInput interface {
 }
 
 type ServiceMeshNetworkArgs struct {
-	// Security group ID
+	// (String) Security group ID
 	SecurityGroupId pulumi.StringPtrInput `pulumi:"securityGroupId"`
 	// VPC ID
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 	// Virtual Switch ID
-	VswitcheList pulumi.StringInput `pulumi:"vswitcheList"`
+	VswitcheLists pulumi.StringArrayInput `pulumi:"vswitcheLists"`
 }
 
 func (ServiceMeshNetworkArgs) ElementType() reflect.Type {
@@ -3529,7 +3487,7 @@ func (o ServiceMeshNetworkOutput) ToServiceMeshNetworkPtrOutputWithContext(ctx c
 	}).(ServiceMeshNetworkPtrOutput)
 }
 
-// Security group ID
+// (String) Security group ID
 func (o ServiceMeshNetworkOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ServiceMeshNetwork) *string { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
@@ -3540,8 +3498,8 @@ func (o ServiceMeshNetworkOutput) VpcId() pulumi.StringOutput {
 }
 
 // Virtual Switch ID
-func (o ServiceMeshNetworkOutput) VswitcheList() pulumi.StringOutput {
-	return o.ApplyT(func(v ServiceMeshNetwork) string { return v.VswitcheList }).(pulumi.StringOutput)
+func (o ServiceMeshNetworkOutput) VswitcheLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v ServiceMeshNetwork) []string { return v.VswitcheLists }).(pulumi.StringArrayOutput)
 }
 
 type ServiceMeshNetworkPtrOutput struct{ *pulumi.OutputState }
@@ -3568,7 +3526,7 @@ func (o ServiceMeshNetworkPtrOutput) Elem() ServiceMeshNetworkOutput {
 	}).(ServiceMeshNetworkOutput)
 }
 
-// Security group ID
+// (String) Security group ID
 func (o ServiceMeshNetworkPtrOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ServiceMeshNetwork) *string {
 		if v == nil {
@@ -3589,13 +3547,13 @@ func (o ServiceMeshNetworkPtrOutput) VpcId() pulumi.StringPtrOutput {
 }
 
 // Virtual Switch ID
-func (o ServiceMeshNetworkPtrOutput) VswitcheList() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ServiceMeshNetwork) *string {
+func (o ServiceMeshNetworkPtrOutput) VswitcheLists() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *ServiceMeshNetwork) []string {
 		if v == nil {
 			return nil
 		}
-		return &v.VswitcheList
-	}).(pulumi.StringPtrOutput)
+		return v.VswitcheLists
+	}).(pulumi.StringArrayOutput)
 }
 
 type UserPermissionPermission struct {
@@ -3608,7 +3566,7 @@ type UserPermissionPermission struct {
 	// - `istio-ops`: The administrator of the service mesh resource.
 	// - `istio-readonly`: The read only permission.
 	RoleName *string `pulumi:"roleName"`
-	// The role type. Valid Value: `custom`.
+	// The role type. Valid Value: `custom`. Valid values: `custom`.
 	RoleType *string `pulumi:"roleType"`
 	// The service mesh id.
 	ServiceMeshId *string `pulumi:"serviceMeshId"`
@@ -3635,7 +3593,7 @@ type UserPermissionPermissionArgs struct {
 	// - `istio-ops`: The administrator of the service mesh resource.
 	// - `istio-readonly`: The read only permission.
 	RoleName pulumi.StringPtrInput `pulumi:"roleName"`
-	// The role type. Valid Value: `custom`.
+	// The role type. Valid Value: `custom`. Valid values: `custom`.
 	RoleType pulumi.StringPtrInput `pulumi:"roleType"`
 	// The service mesh id.
 	ServiceMeshId pulumi.StringPtrInput `pulumi:"serviceMeshId"`
@@ -3710,7 +3668,7 @@ func (o UserPermissionPermissionOutput) RoleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v UserPermissionPermission) *string { return v.RoleName }).(pulumi.StringPtrOutput)
 }
 
-// The role type. Valid Value: `custom`.
+// The role type. Valid Value: `custom`. Valid values: `custom`.
 func (o UserPermissionPermissionOutput) RoleType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v UserPermissionPermission) *string { return v.RoleType }).(pulumi.StringPtrOutput)
 }
@@ -3741,11 +3699,11 @@ func (o UserPermissionPermissionArrayOutput) Index(i pulumi.IntInput) UserPermis
 }
 
 type GetExtensionProvidersProvider struct {
-	// The config of the Service Mesh Extension Provider.
+	// (String) The config of the Service Mesh Extension Provider.
 	Config string `pulumi:"config"`
-	// The name of the Service Mesh Extension Provider.
+	// (String) The name of the Service Mesh Extension Provider.
 	ExtensionProviderName string `pulumi:"extensionProviderName"`
-	// The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
+	// (String) The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
 	Id string `pulumi:"id"`
 	// The ID of the Service Mesh.
 	ServiceMeshId string `pulumi:"serviceMeshId"`
@@ -3765,11 +3723,11 @@ type GetExtensionProvidersProviderInput interface {
 }
 
 type GetExtensionProvidersProviderArgs struct {
-	// The config of the Service Mesh Extension Provider.
+	// (String) The config of the Service Mesh Extension Provider.
 	Config pulumi.StringInput `pulumi:"config"`
-	// The name of the Service Mesh Extension Provider.
+	// (String) The name of the Service Mesh Extension Provider.
 	ExtensionProviderName pulumi.StringInput `pulumi:"extensionProviderName"`
-	// The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
+	// (String) The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the Service Mesh.
 	ServiceMeshId pulumi.StringInput `pulumi:"serviceMeshId"`
@@ -3828,17 +3786,17 @@ func (o GetExtensionProvidersProviderOutput) ToGetExtensionProvidersProviderOutp
 	return o
 }
 
-// The config of the Service Mesh Extension Provider.
+// (String) The config of the Service Mesh Extension Provider.
 func (o GetExtensionProvidersProviderOutput) Config() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExtensionProvidersProvider) string { return v.Config }).(pulumi.StringOutput)
 }
 
-// The name of the Service Mesh Extension Provider.
+// (String) The name of the Service Mesh Extension Provider.
 func (o GetExtensionProvidersProviderOutput) ExtensionProviderName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExtensionProvidersProvider) string { return v.ExtensionProviderName }).(pulumi.StringOutput)
 }
 
-// The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
+// (String) The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
 func (o GetExtensionProvidersProviderOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetExtensionProvidersProvider) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3874,37 +3832,37 @@ func (o GetExtensionProvidersProviderArrayOutput) Index(i pulumi.IntInput) GetEx
 }
 
 type GetServiceMeshesMesh struct {
-	// The Cluster List.
+	// (List) The Cluster List.
 	Clusters []string `pulumi:"clusters"`
-	// The created time of the Service Mesh instance.
+	// (String) The created time of the Service Mesh instance.
 	CreateTime string `pulumi:"createTime"`
-	// Grid instance version type. **Note:** `edition` takes effect only if `enableDetails` is set to `true`.
+	// (String) Grid instance version type.
 	Edition string `pulumi:"edition"`
-	// The endpoint details. **Note:** `endpoints` takes effect only if `enableDetails` is set to `true`.
+	// The endpoint details.
 	Endpoints []GetServiceMeshesMeshEndpoint `pulumi:"endpoints"`
-	// The returned error message.
+	// (String) The returned error message.
 	ErrorMessage string `pulumi:"errorMessage"`
-	// The ID of the Service Mesh instance.
+	// (String) The ID of the Service Mesh instance.
 	Id string `pulumi:"id"`
-	// (Available since v1.170.0) The Istio Operator Version. **Note:** `istioOperatorVersion` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.170.0) The Istio Operator Version.
 	IstioOperatorVersion string `pulumi:"istioOperatorVersion"`
-	// The content of Kube config. **Note:** `kubeConfig` takes effect only if `enableDetails` is set to `true`.
+	// (String) The content of Kube config.
 	KubeConfig string `pulumi:"kubeConfig"`
-	// The configuration of the Load Balancer. **Note:** `loadBalancer` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the Load Balancer.
 	LoadBalancers []GetServiceMeshesMeshLoadBalancer `pulumi:"loadBalancers"`
-	// The configuration of the Service grid. **Note:** `meshConfig` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the Service grid.
 	MeshConfigs []GetServiceMeshesMeshMeshConfig `pulumi:"meshConfigs"`
-	// The configuration of the Service grid network. **Note:** `network` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the Service grid network.
 	Networks []GetServiceMeshesMeshNetwork `pulumi:"networks"`
-	// The ID of the Service Mesh instance.
+	// (String) The ID of the Service Mesh instance.
 	ServiceMeshId string `pulumi:"serviceMeshId"`
-	// The name of the Service Mesh instance.
+	// (String) The name of the Service Mesh instance.
 	ServiceMeshName string `pulumi:"serviceMeshName"`
-	// (Available since v1.170.0) The SideCar Version. **Note:** `sidecarVersion` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.170.0) The SideCar Version.
 	SidecarVersion string `pulumi:"sidecarVersion"`
 	// The status of the Service Mesh. Valid values: `running`, `initial`.
 	Status string `pulumi:"status"`
-	// The version of the Service Mesh instance.
+	// (String) The version of the Service Mesh instance.
 	Version string `pulumi:"version"`
 }
 
@@ -3920,37 +3878,37 @@ type GetServiceMeshesMeshInput interface {
 }
 
 type GetServiceMeshesMeshArgs struct {
-	// The Cluster List.
+	// (List) The Cluster List.
 	Clusters pulumi.StringArrayInput `pulumi:"clusters"`
-	// The created time of the Service Mesh instance.
+	// (String) The created time of the Service Mesh instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Grid instance version type. **Note:** `edition` takes effect only if `enableDetails` is set to `true`.
+	// (String) Grid instance version type.
 	Edition pulumi.StringInput `pulumi:"edition"`
-	// The endpoint details. **Note:** `endpoints` takes effect only if `enableDetails` is set to `true`.
+	// The endpoint details.
 	Endpoints GetServiceMeshesMeshEndpointArrayInput `pulumi:"endpoints"`
-	// The returned error message.
+	// (String) The returned error message.
 	ErrorMessage pulumi.StringInput `pulumi:"errorMessage"`
-	// The ID of the Service Mesh instance.
+	// (String) The ID of the Service Mesh instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// (Available since v1.170.0) The Istio Operator Version. **Note:** `istioOperatorVersion` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.170.0) The Istio Operator Version.
 	IstioOperatorVersion pulumi.StringInput `pulumi:"istioOperatorVersion"`
-	// The content of Kube config. **Note:** `kubeConfig` takes effect only if `enableDetails` is set to `true`.
+	// (String) The content of Kube config.
 	KubeConfig pulumi.StringInput `pulumi:"kubeConfig"`
-	// The configuration of the Load Balancer. **Note:** `loadBalancer` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the Load Balancer.
 	LoadBalancers GetServiceMeshesMeshLoadBalancerArrayInput `pulumi:"loadBalancers"`
-	// The configuration of the Service grid. **Note:** `meshConfig` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the Service grid.
 	MeshConfigs GetServiceMeshesMeshMeshConfigArrayInput `pulumi:"meshConfigs"`
-	// The configuration of the Service grid network. **Note:** `network` takes effect only if `enableDetails` is set to `true`.
+	// The configuration of the Service grid network.
 	Networks GetServiceMeshesMeshNetworkArrayInput `pulumi:"networks"`
-	// The ID of the Service Mesh instance.
+	// (String) The ID of the Service Mesh instance.
 	ServiceMeshId pulumi.StringInput `pulumi:"serviceMeshId"`
-	// The name of the Service Mesh instance.
+	// (String) The name of the Service Mesh instance.
 	ServiceMeshName pulumi.StringInput `pulumi:"serviceMeshName"`
-	// (Available since v1.170.0) The SideCar Version. **Note:** `sidecarVersion` takes effect only if `enableDetails` is set to `true`.
+	// (String, Available since v1.170.0) The SideCar Version.
 	SidecarVersion pulumi.StringInput `pulumi:"sidecarVersion"`
 	// The status of the Service Mesh. Valid values: `running`, `initial`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The version of the Service Mesh instance.
+	// (String) The version of the Service Mesh instance.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -4005,72 +3963,72 @@ func (o GetServiceMeshesMeshOutput) ToGetServiceMeshesMeshOutputWithContext(ctx 
 	return o
 }
 
-// The Cluster List.
+// (List) The Cluster List.
 func (o GetServiceMeshesMeshOutput) Clusters() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) []string { return v.Clusters }).(pulumi.StringArrayOutput)
 }
 
-// The created time of the Service Mesh instance.
+// (String) The created time of the Service Mesh instance.
 func (o GetServiceMeshesMeshOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Grid instance version type. **Note:** `edition` takes effect only if `enableDetails` is set to `true`.
+// (String) Grid instance version type.
 func (o GetServiceMeshesMeshOutput) Edition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.Edition }).(pulumi.StringOutput)
 }
 
-// The endpoint details. **Note:** `endpoints` takes effect only if `enableDetails` is set to `true`.
+// The endpoint details.
 func (o GetServiceMeshesMeshOutput) Endpoints() GetServiceMeshesMeshEndpointArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) []GetServiceMeshesMeshEndpoint { return v.Endpoints }).(GetServiceMeshesMeshEndpointArrayOutput)
 }
 
-// The returned error message.
+// (String) The returned error message.
 func (o GetServiceMeshesMeshOutput) ErrorMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.ErrorMessage }).(pulumi.StringOutput)
 }
 
-// The ID of the Service Mesh instance.
+// (String) The ID of the Service Mesh instance.
 func (o GetServiceMeshesMeshOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Available since v1.170.0) The Istio Operator Version. **Note:** `istioOperatorVersion` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.170.0) The Istio Operator Version.
 func (o GetServiceMeshesMeshOutput) IstioOperatorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.IstioOperatorVersion }).(pulumi.StringOutput)
 }
 
-// The content of Kube config. **Note:** `kubeConfig` takes effect only if `enableDetails` is set to `true`.
+// (String) The content of Kube config.
 func (o GetServiceMeshesMeshOutput) KubeConfig() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.KubeConfig }).(pulumi.StringOutput)
 }
 
-// The configuration of the Load Balancer. **Note:** `loadBalancer` takes effect only if `enableDetails` is set to `true`.
+// The configuration of the Load Balancer.
 func (o GetServiceMeshesMeshOutput) LoadBalancers() GetServiceMeshesMeshLoadBalancerArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) []GetServiceMeshesMeshLoadBalancer { return v.LoadBalancers }).(GetServiceMeshesMeshLoadBalancerArrayOutput)
 }
 
-// The configuration of the Service grid. **Note:** `meshConfig` takes effect only if `enableDetails` is set to `true`.
+// The configuration of the Service grid.
 func (o GetServiceMeshesMeshOutput) MeshConfigs() GetServiceMeshesMeshMeshConfigArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) []GetServiceMeshesMeshMeshConfig { return v.MeshConfigs }).(GetServiceMeshesMeshMeshConfigArrayOutput)
 }
 
-// The configuration of the Service grid network. **Note:** `network` takes effect only if `enableDetails` is set to `true`.
+// The configuration of the Service grid network.
 func (o GetServiceMeshesMeshOutput) Networks() GetServiceMeshesMeshNetworkArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) []GetServiceMeshesMeshNetwork { return v.Networks }).(GetServiceMeshesMeshNetworkArrayOutput)
 }
 
-// The ID of the Service Mesh instance.
+// (String) The ID of the Service Mesh instance.
 func (o GetServiceMeshesMeshOutput) ServiceMeshId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.ServiceMeshId }).(pulumi.StringOutput)
 }
 
-// The name of the Service Mesh instance.
+// (String) The name of the Service Mesh instance.
 func (o GetServiceMeshesMeshOutput) ServiceMeshName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.ServiceMeshName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.170.0) The SideCar Version. **Note:** `sidecarVersion` takes effect only if `enableDetails` is set to `true`.
+// (String, Available since v1.170.0) The SideCar Version.
 func (o GetServiceMeshesMeshOutput) SidecarVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.SidecarVersion }).(pulumi.StringOutput)
 }
@@ -4080,7 +4038,7 @@ func (o GetServiceMeshesMeshOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The version of the Service Mesh instance.
+// (String) The version of the Service Mesh instance.
 func (o GetServiceMeshesMeshOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMesh) string { return v.Version }).(pulumi.StringOutput)
 }
@@ -4106,13 +4064,13 @@ func (o GetServiceMeshesMeshArrayOutput) Index(i pulumi.IntInput) GetServiceMesh
 }
 
 type GetServiceMeshesMeshEndpoint struct {
-	// The internal address of the API Server.
+	// (String) The internal address of the API Server.
 	IntranetApiServerEndpoint string `pulumi:"intranetApiServerEndpoint"`
-	// The internal address of the Istio Pilot.
+	// (String) The internal address of the Istio Pilot.
 	IntranetPilotEndpoint string `pulumi:"intranetPilotEndpoint"`
-	// The public address of the API Server.
+	// (String) The public address of the API Server.
 	PublicApiServerEndpoint string `pulumi:"publicApiServerEndpoint"`
-	// The public address of the Istio Pilot.
+	// (String) The public address of the Istio Pilot.
 	PublicPilotEndpoint string `pulumi:"publicPilotEndpoint"`
 }
 
@@ -4128,13 +4086,13 @@ type GetServiceMeshesMeshEndpointInput interface {
 }
 
 type GetServiceMeshesMeshEndpointArgs struct {
-	// The internal address of the API Server.
+	// (String) The internal address of the API Server.
 	IntranetApiServerEndpoint pulumi.StringInput `pulumi:"intranetApiServerEndpoint"`
-	// The internal address of the Istio Pilot.
+	// (String) The internal address of the Istio Pilot.
 	IntranetPilotEndpoint pulumi.StringInput `pulumi:"intranetPilotEndpoint"`
-	// The public address of the API Server.
+	// (String) The public address of the API Server.
 	PublicApiServerEndpoint pulumi.StringInput `pulumi:"publicApiServerEndpoint"`
-	// The public address of the Istio Pilot.
+	// (String) The public address of the Istio Pilot.
 	PublicPilotEndpoint pulumi.StringInput `pulumi:"publicPilotEndpoint"`
 }
 
@@ -4189,22 +4147,22 @@ func (o GetServiceMeshesMeshEndpointOutput) ToGetServiceMeshesMeshEndpointOutput
 	return o
 }
 
-// The internal address of the API Server.
+// (String) The internal address of the API Server.
 func (o GetServiceMeshesMeshEndpointOutput) IntranetApiServerEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshEndpoint) string { return v.IntranetApiServerEndpoint }).(pulumi.StringOutput)
 }
 
-// The internal address of the Istio Pilot.
+// (String) The internal address of the Istio Pilot.
 func (o GetServiceMeshesMeshEndpointOutput) IntranetPilotEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshEndpoint) string { return v.IntranetPilotEndpoint }).(pulumi.StringOutput)
 }
 
-// The public address of the API Server.
+// (String) The public address of the API Server.
 func (o GetServiceMeshesMeshEndpointOutput) PublicApiServerEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshEndpoint) string { return v.PublicApiServerEndpoint }).(pulumi.StringOutput)
 }
 
-// The public address of the Istio Pilot.
+// (String) The public address of the Istio Pilot.
 func (o GetServiceMeshesMeshEndpointOutput) PublicPilotEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshEndpoint) string { return v.PublicPilotEndpoint }).(pulumi.StringOutput)
 }
@@ -4230,13 +4188,13 @@ func (o GetServiceMeshesMeshEndpointArrayOutput) Index(i pulumi.IntInput) GetSer
 }
 
 type GetServiceMeshesMeshLoadBalancer struct {
-	// The IP address of a public network exposed API Server corresponding to the Load Balance.
+	// (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
 	ApiServerLoadbalancerId string `pulumi:"apiServerLoadbalancerId"`
-	// Whether to use the IP address of a public network exposed the API Server.
+	// (Bool) Whether to use the IP address of a public network exposed the API Server.
 	ApiServerPublicEip bool `pulumi:"apiServerPublicEip"`
-	// Whether to use the IP address of a public network exposure the Istio Pilot.
+	// (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
 	PilotPublicEip bool `pulumi:"pilotPublicEip"`
-	// The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+	// (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
 	PilotPublicLoadbalancerId string `pulumi:"pilotPublicLoadbalancerId"`
 }
 
@@ -4252,13 +4210,13 @@ type GetServiceMeshesMeshLoadBalancerInput interface {
 }
 
 type GetServiceMeshesMeshLoadBalancerArgs struct {
-	// The IP address of a public network exposed API Server corresponding to the Load Balance.
+	// (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
 	ApiServerLoadbalancerId pulumi.StringInput `pulumi:"apiServerLoadbalancerId"`
-	// Whether to use the IP address of a public network exposed the API Server.
+	// (Bool) Whether to use the IP address of a public network exposed the API Server.
 	ApiServerPublicEip pulumi.BoolInput `pulumi:"apiServerPublicEip"`
-	// Whether to use the IP address of a public network exposure the Istio Pilot.
+	// (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
 	PilotPublicEip pulumi.BoolInput `pulumi:"pilotPublicEip"`
-	// The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+	// (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
 	PilotPublicLoadbalancerId pulumi.StringInput `pulumi:"pilotPublicLoadbalancerId"`
 }
 
@@ -4313,22 +4271,22 @@ func (o GetServiceMeshesMeshLoadBalancerOutput) ToGetServiceMeshesMeshLoadBalanc
 	return o
 }
 
-// The IP address of a public network exposed API Server corresponding to the Load Balance.
+// (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
 func (o GetServiceMeshesMeshLoadBalancerOutput) ApiServerLoadbalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshLoadBalancer) string { return v.ApiServerLoadbalancerId }).(pulumi.StringOutput)
 }
 
-// Whether to use the IP address of a public network exposed the API Server.
+// (Bool) Whether to use the IP address of a public network exposed the API Server.
 func (o GetServiceMeshesMeshLoadBalancerOutput) ApiServerPublicEip() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshLoadBalancer) bool { return v.ApiServerPublicEip }).(pulumi.BoolOutput)
 }
 
-// Whether to use the IP address of a public network exposure the Istio Pilot.
+// (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
 func (o GetServiceMeshesMeshLoadBalancerOutput) PilotPublicEip() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshLoadBalancer) bool { return v.PilotPublicEip }).(pulumi.BoolOutput)
 }
 
-// The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+// (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
 func (o GetServiceMeshesMeshLoadBalancerOutput) PilotPublicLoadbalancerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshLoadBalancer) string { return v.PilotPublicLoadbalancerId }).(pulumi.StringOutput)
 }
@@ -4360,17 +4318,17 @@ type GetServiceMeshesMeshMeshConfig struct {
 	Audits []GetServiceMeshesMeshMeshConfigAudit `pulumi:"audits"`
 	// (Available since v1.174.0) The configuration of the control plane logging.
 	ControlPlaneLogs []GetServiceMeshesMeshMeshConfigControlPlaneLog `pulumi:"controlPlaneLogs"`
-	// Whether or not to enable the use of a custom zipkin.
+	// (Bool) Whether or not to enable the use of a custom zipkin.
 	CustomizedZipkin bool `pulumi:"customizedZipkin"`
-	// Whether to enable service can access the service through the nearest node access.
+	// (Bool) Whether to enable service can access the service through the nearest node access.
 	EnableLocalityLb bool `pulumi:"enableLocalityLb"`
-	// The IP ADDRESS range.
+	// (String) The IP ADDRESS range.
 	IncludeIpRanges string `pulumi:"includeIpRanges"`
 	// The configuration of the Kiali.
 	Kialis []GetServiceMeshesMeshMeshConfigKiali `pulumi:"kialis"`
 	// The open-door policy of agent (OPA) plug-in information.
 	Opas []GetServiceMeshesMeshMeshConfigOpa `pulumi:"opas"`
-	// The policy of the Out to the traffic.
+	// (String) The policy of the Out to the traffic.
 	OutboundTrafficPolicy string `pulumi:"outboundTrafficPolicy"`
 	// The configuration of the Link trace sampling.
 	Pilots []GetServiceMeshesMeshMeshConfigPilot `pulumi:"pilots"`
@@ -4380,9 +4338,9 @@ type GetServiceMeshesMeshMeshConfig struct {
 	Proxies []GetServiceMeshesMeshMeshConfigProxy `pulumi:"proxies"`
 	// The configuration of the Sidecar injector.
 	SidecarInjectors []GetServiceMeshesMeshMeshConfigSidecarInjector `pulumi:"sidecarInjectors"`
-	// Whether to enable acquisition Prometheus metrics.
+	// (Bool) Whether to enable acquisition Prometheus metrics.
 	Telemetry bool `pulumi:"telemetry"`
-	// Whether to enable link trace.
+	// (Bool) Whether to enable link trace.
 	Tracing bool `pulumi:"tracing"`
 }
 
@@ -4404,17 +4362,17 @@ type GetServiceMeshesMeshMeshConfigArgs struct {
 	Audits GetServiceMeshesMeshMeshConfigAuditArrayInput `pulumi:"audits"`
 	// (Available since v1.174.0) The configuration of the control plane logging.
 	ControlPlaneLogs GetServiceMeshesMeshMeshConfigControlPlaneLogArrayInput `pulumi:"controlPlaneLogs"`
-	// Whether or not to enable the use of a custom zipkin.
+	// (Bool) Whether or not to enable the use of a custom zipkin.
 	CustomizedZipkin pulumi.BoolInput `pulumi:"customizedZipkin"`
-	// Whether to enable service can access the service through the nearest node access.
+	// (Bool) Whether to enable service can access the service through the nearest node access.
 	EnableLocalityLb pulumi.BoolInput `pulumi:"enableLocalityLb"`
-	// The IP ADDRESS range.
+	// (String) The IP ADDRESS range.
 	IncludeIpRanges pulumi.StringInput `pulumi:"includeIpRanges"`
 	// The configuration of the Kiali.
 	Kialis GetServiceMeshesMeshMeshConfigKialiArrayInput `pulumi:"kialis"`
 	// The open-door policy of agent (OPA) plug-in information.
 	Opas GetServiceMeshesMeshMeshConfigOpaArrayInput `pulumi:"opas"`
-	// The policy of the Out to the traffic.
+	// (String) The policy of the Out to the traffic.
 	OutboundTrafficPolicy pulumi.StringInput `pulumi:"outboundTrafficPolicy"`
 	// The configuration of the Link trace sampling.
 	Pilots GetServiceMeshesMeshMeshConfigPilotArrayInput `pulumi:"pilots"`
@@ -4424,9 +4382,9 @@ type GetServiceMeshesMeshMeshConfigArgs struct {
 	Proxies GetServiceMeshesMeshMeshConfigProxyArrayInput `pulumi:"proxies"`
 	// The configuration of the Sidecar injector.
 	SidecarInjectors GetServiceMeshesMeshMeshConfigSidecarInjectorArrayInput `pulumi:"sidecarInjectors"`
-	// Whether to enable acquisition Prometheus metrics.
+	// (Bool) Whether to enable acquisition Prometheus metrics.
 	Telemetry pulumi.BoolInput `pulumi:"telemetry"`
-	// Whether to enable link trace.
+	// (Bool) Whether to enable link trace.
 	Tracing pulumi.BoolInput `pulumi:"tracing"`
 }
 
@@ -4498,17 +4456,17 @@ func (o GetServiceMeshesMeshMeshConfigOutput) ControlPlaneLogs() GetServiceMeshe
 	}).(GetServiceMeshesMeshMeshConfigControlPlaneLogArrayOutput)
 }
 
-// Whether or not to enable the use of a custom zipkin.
+// (Bool) Whether or not to enable the use of a custom zipkin.
 func (o GetServiceMeshesMeshMeshConfigOutput) CustomizedZipkin() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfig) bool { return v.CustomizedZipkin }).(pulumi.BoolOutput)
 }
 
-// Whether to enable service can access the service through the nearest node access.
+// (Bool) Whether to enable service can access the service through the nearest node access.
 func (o GetServiceMeshesMeshMeshConfigOutput) EnableLocalityLb() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfig) bool { return v.EnableLocalityLb }).(pulumi.BoolOutput)
 }
 
-// The IP ADDRESS range.
+// (String) The IP ADDRESS range.
 func (o GetServiceMeshesMeshMeshConfigOutput) IncludeIpRanges() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfig) string { return v.IncludeIpRanges }).(pulumi.StringOutput)
 }
@@ -4523,7 +4481,7 @@ func (o GetServiceMeshesMeshMeshConfigOutput) Opas() GetServiceMeshesMeshMeshCon
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfig) []GetServiceMeshesMeshMeshConfigOpa { return v.Opas }).(GetServiceMeshesMeshMeshConfigOpaArrayOutput)
 }
 
-// The policy of the Out to the traffic.
+// (String) The policy of the Out to the traffic.
 func (o GetServiceMeshesMeshMeshConfigOutput) OutboundTrafficPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfig) string { return v.OutboundTrafficPolicy }).(pulumi.StringOutput)
 }
@@ -4552,12 +4510,12 @@ func (o GetServiceMeshesMeshMeshConfigOutput) SidecarInjectors() GetServiceMeshe
 	}).(GetServiceMeshesMeshMeshConfigSidecarInjectorArrayOutput)
 }
 
-// Whether to enable acquisition Prometheus metrics.
+// (Bool) Whether to enable acquisition Prometheus metrics.
 func (o GetServiceMeshesMeshMeshConfigOutput) Telemetry() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfig) bool { return v.Telemetry }).(pulumi.BoolOutput)
 }
 
-// Whether to enable link trace.
+// (Bool) Whether to enable link trace.
 func (o GetServiceMeshesMeshMeshConfigOutput) Tracing() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfig) bool { return v.Tracing }).(pulumi.BoolOutput)
 }
@@ -4583,9 +4541,9 @@ func (o GetServiceMeshesMeshMeshConfigArrayOutput) Index(i pulumi.IntInput) GetS
 }
 
 type GetServiceMeshesMeshMeshConfigAccessLog struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled bool `pulumi:"enabled"`
-	// The Service grid audit that to the project.
+	// (String) The Service grid audit that to the project.
 	Project string `pulumi:"project"`
 }
 
@@ -4601,9 +4559,9 @@ type GetServiceMeshesMeshMeshConfigAccessLogInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigAccessLogArgs struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The Service grid audit that to the project.
+	// (String) The Service grid audit that to the project.
 	Project pulumi.StringInput `pulumi:"project"`
 }
 
@@ -4658,12 +4616,12 @@ func (o GetServiceMeshesMeshMeshConfigAccessLogOutput) ToGetServiceMeshesMeshMes
 	return o
 }
 
-// Whether to enable CNI.
+// (Bool) Whether to enable CNI.
 func (o GetServiceMeshesMeshMeshConfigAccessLogOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigAccessLog) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The Service grid audit that to the project.
+// (String) The Service grid audit that to the project.
 func (o GetServiceMeshesMeshMeshConfigAccessLogOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigAccessLog) string { return v.Project }).(pulumi.StringOutput)
 }
@@ -4689,9 +4647,9 @@ func (o GetServiceMeshesMeshMeshConfigAccessLogArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetServiceMeshesMeshMeshConfigAudit struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled bool `pulumi:"enabled"`
-	// The Service grid audit that to the project.
+	// (String) The Service grid audit that to the project.
 	Project string `pulumi:"project"`
 }
 
@@ -4707,9 +4665,9 @@ type GetServiceMeshesMeshMeshConfigAuditInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigAuditArgs struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The Service grid audit that to the project.
+	// (String) The Service grid audit that to the project.
 	Project pulumi.StringInput `pulumi:"project"`
 }
 
@@ -4764,12 +4722,12 @@ func (o GetServiceMeshesMeshMeshConfigAuditOutput) ToGetServiceMeshesMeshMeshCon
 	return o
 }
 
-// Whether to enable CNI.
+// (Bool) Whether to enable CNI.
 func (o GetServiceMeshesMeshMeshConfigAuditOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigAudit) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The Service grid audit that to the project.
+// (String) The Service grid audit that to the project.
 func (o GetServiceMeshesMeshMeshConfigAuditOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigAudit) string { return v.Project }).(pulumi.StringOutput)
 }
@@ -4795,9 +4753,9 @@ func (o GetServiceMeshesMeshMeshConfigAuditArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetServiceMeshesMeshMeshConfigControlPlaneLog struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled bool `pulumi:"enabled"`
-	// The Service grid audit that to the project.
+	// (String) The Service grid audit that to the project.
 	Project string `pulumi:"project"`
 }
 
@@ -4813,9 +4771,9 @@ type GetServiceMeshesMeshMeshConfigControlPlaneLogInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigControlPlaneLogArgs struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The Service grid audit that to the project.
+	// (String) The Service grid audit that to the project.
 	Project pulumi.StringInput `pulumi:"project"`
 }
 
@@ -4870,12 +4828,12 @@ func (o GetServiceMeshesMeshMeshConfigControlPlaneLogOutput) ToGetServiceMeshesM
 	return o
 }
 
-// Whether to enable CNI.
+// (Bool) Whether to enable CNI.
 func (o GetServiceMeshesMeshMeshConfigControlPlaneLogOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigControlPlaneLog) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The Service grid audit that to the project.
+// (String) The Service grid audit that to the project.
 func (o GetServiceMeshesMeshMeshConfigControlPlaneLogOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigControlPlaneLog) string { return v.Project }).(pulumi.StringOutput)
 }
@@ -4901,9 +4859,9 @@ func (o GetServiceMeshesMeshMeshConfigControlPlaneLogArrayOutput) Index(i pulumi
 }
 
 type GetServiceMeshesMeshMeshConfigKiali struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled bool `pulumi:"enabled"`
-	// The service address of the Kiali.
+	// (String) The service address of the Kiali.
 	Url string `pulumi:"url"`
 }
 
@@ -4919,9 +4877,9 @@ type GetServiceMeshesMeshMeshConfigKialiInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigKialiArgs struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The service address of the Kiali.
+	// (String) The service address of the Kiali.
 	Url pulumi.StringInput `pulumi:"url"`
 }
 
@@ -4976,12 +4934,12 @@ func (o GetServiceMeshesMeshMeshConfigKialiOutput) ToGetServiceMeshesMeshMeshCon
 	return o
 }
 
-// Whether to enable CNI.
+// (Bool) Whether to enable CNI.
 func (o GetServiceMeshesMeshMeshConfigKialiOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigKiali) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The service address of the Kiali.
+// (String) The service address of the Kiali.
 func (o GetServiceMeshesMeshMeshConfigKialiOutput) Url() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigKiali) string { return v.Url }).(pulumi.StringOutput)
 }
@@ -5007,17 +4965,17 @@ func (o GetServiceMeshesMeshMeshConfigKialiArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetServiceMeshesMeshMeshConfigOpa struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled bool `pulumi:"enabled"`
-	// Sidecar injector Pods on the throttle.
+	// (String) Sidecar injector Pods on the throttle.
 	LimitCpu string `pulumi:"limitCpu"`
-	// The memory limit  of the Sidecar injector Pods.
+	// (String) The memory limit  of the Sidecar injector Pods.
 	LimitMemory string `pulumi:"limitMemory"`
-	// The log level of the OPA proxy container .
+	// (String) The log level of the OPA proxy container .
 	LogLevel string `pulumi:"logLevel"`
-	// The requested cpu the Sidecar injector Pods.
+	// (String) The requested cpu the Sidecar injector Pods.
 	RequestCpu string `pulumi:"requestCpu"`
-	// The requested memory the Sidecar injector Pods.
+	// (String) The requested memory the Sidecar injector Pods.
 	RequestMemory string `pulumi:"requestMemory"`
 }
 
@@ -5033,17 +4991,17 @@ type GetServiceMeshesMeshMeshConfigOpaInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigOpaArgs struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// Sidecar injector Pods on the throttle.
+	// (String) Sidecar injector Pods on the throttle.
 	LimitCpu pulumi.StringInput `pulumi:"limitCpu"`
-	// The memory limit  of the Sidecar injector Pods.
+	// (String) The memory limit  of the Sidecar injector Pods.
 	LimitMemory pulumi.StringInput `pulumi:"limitMemory"`
-	// The log level of the OPA proxy container .
+	// (String) The log level of the OPA proxy container .
 	LogLevel pulumi.StringInput `pulumi:"logLevel"`
-	// The requested cpu the Sidecar injector Pods.
+	// (String) The requested cpu the Sidecar injector Pods.
 	RequestCpu pulumi.StringInput `pulumi:"requestCpu"`
-	// The requested memory the Sidecar injector Pods.
+	// (String) The requested memory the Sidecar injector Pods.
 	RequestMemory pulumi.StringInput `pulumi:"requestMemory"`
 }
 
@@ -5098,32 +5056,32 @@ func (o GetServiceMeshesMeshMeshConfigOpaOutput) ToGetServiceMeshesMeshMeshConfi
 	return o
 }
 
-// Whether to enable CNI.
+// (Bool) Whether to enable CNI.
 func (o GetServiceMeshesMeshMeshConfigOpaOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigOpa) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// Sidecar injector Pods on the throttle.
+// (String) Sidecar injector Pods on the throttle.
 func (o GetServiceMeshesMeshMeshConfigOpaOutput) LimitCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigOpa) string { return v.LimitCpu }).(pulumi.StringOutput)
 }
 
-// The memory limit  of the Sidecar injector Pods.
+// (String) The memory limit  of the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigOpaOutput) LimitMemory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigOpa) string { return v.LimitMemory }).(pulumi.StringOutput)
 }
 
-// The log level of the OPA proxy container .
+// (String) The log level of the OPA proxy container .
 func (o GetServiceMeshesMeshMeshConfigOpaOutput) LogLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigOpa) string { return v.LogLevel }).(pulumi.StringOutput)
 }
 
-// The requested cpu the Sidecar injector Pods.
+// (String) The requested cpu the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigOpaOutput) RequestCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigOpa) string { return v.RequestCpu }).(pulumi.StringOutput)
 }
 
-// The requested memory the Sidecar injector Pods.
+// (String) The requested memory the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigOpaOutput) RequestMemory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigOpa) string { return v.RequestMemory }).(pulumi.StringOutput)
 }
@@ -5149,9 +5107,9 @@ func (o GetServiceMeshesMeshMeshConfigOpaArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetServiceMeshesMeshMeshConfigPilot struct {
-	// Whether to support the HTTP1.0.
+	// (Bool) Whether to support the HTTP1.0.
 	Http10Enabled bool `pulumi:"http10Enabled"`
-	// The  percentage of the Link trace sampling.
+	// (Float) The  percentage of the Link trace sampling.
 	TraceSampling float64 `pulumi:"traceSampling"`
 }
 
@@ -5167,9 +5125,9 @@ type GetServiceMeshesMeshMeshConfigPilotInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigPilotArgs struct {
-	// Whether to support the HTTP1.0.
+	// (Bool) Whether to support the HTTP1.0.
 	Http10Enabled pulumi.BoolInput `pulumi:"http10Enabled"`
-	// The  percentage of the Link trace sampling.
+	// (Float) The  percentage of the Link trace sampling.
 	TraceSampling pulumi.Float64Input `pulumi:"traceSampling"`
 }
 
@@ -5224,12 +5182,12 @@ func (o GetServiceMeshesMeshMeshConfigPilotOutput) ToGetServiceMeshesMeshMeshCon
 	return o
 }
 
-// Whether to support the HTTP1.0.
+// (Bool) Whether to support the HTTP1.0.
 func (o GetServiceMeshesMeshMeshConfigPilotOutput) Http10Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigPilot) bool { return v.Http10Enabled }).(pulumi.BoolOutput)
 }
 
-// The  percentage of the Link trace sampling.
+// (Float) The  percentage of the Link trace sampling.
 func (o GetServiceMeshesMeshMeshConfigPilotOutput) TraceSampling() pulumi.Float64Output {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigPilot) float64 { return v.TraceSampling }).(pulumi.Float64Output)
 }
@@ -5255,9 +5213,9 @@ func (o GetServiceMeshesMeshMeshConfigPilotArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetServiceMeshesMeshMeshConfigPrometheus struct {
-	// The  service addresses of the Prometheus.
+	// (String) The  service addresses of the Prometheus.
 	ExternalUrl string `pulumi:"externalUrl"`
-	// Whether to enable external Prometheus.
+	// (Bool) Whether to enable external Prometheus.
 	UseExternal bool `pulumi:"useExternal"`
 }
 
@@ -5273,9 +5231,9 @@ type GetServiceMeshesMeshMeshConfigPrometheusInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigPrometheusArgs struct {
-	// The  service addresses of the Prometheus.
+	// (String) The  service addresses of the Prometheus.
 	ExternalUrl pulumi.StringInput `pulumi:"externalUrl"`
-	// Whether to enable external Prometheus.
+	// (Bool) Whether to enable external Prometheus.
 	UseExternal pulumi.BoolInput `pulumi:"useExternal"`
 }
 
@@ -5330,12 +5288,12 @@ func (o GetServiceMeshesMeshMeshConfigPrometheusOutput) ToGetServiceMeshesMeshMe
 	return o
 }
 
-// The  service addresses of the Prometheus.
+// (String) The  service addresses of the Prometheus.
 func (o GetServiceMeshesMeshMeshConfigPrometheusOutput) ExternalUrl() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigPrometheus) string { return v.ExternalUrl }).(pulumi.StringOutput)
 }
 
-// Whether to enable external Prometheus.
+// (Bool) Whether to enable external Prometheus.
 func (o GetServiceMeshesMeshMeshConfigPrometheusOutput) UseExternal() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigPrometheus) bool { return v.UseExternal }).(pulumi.BoolOutput)
 }
@@ -5361,15 +5319,15 @@ func (o GetServiceMeshesMeshMeshConfigPrometheusArrayOutput) Index(i pulumi.IntI
 }
 
 type GetServiceMeshesMeshMeshConfigProxy struct {
-	// The domain name of the Cluster.
+	// (String) The domain name of the Cluster.
 	ClusterDomain string `pulumi:"clusterDomain"`
-	// Sidecar injector Pods on the throttle.
+	// (String) Sidecar injector Pods on the throttle.
 	LimitCpu string `pulumi:"limitCpu"`
-	// The memory limit  of the Sidecar injector Pods.
+	// (String) The memory limit  of the Sidecar injector Pods.
 	LimitMemory string `pulumi:"limitMemory"`
-	// The requested cpu the Sidecar injector Pods.
+	// (String) The requested cpu the Sidecar injector Pods.
 	RequestCpu string `pulumi:"requestCpu"`
-	// The requested memory the Sidecar injector Pods.
+	// (String) The requested memory the Sidecar injector Pods.
 	RequestMemory string `pulumi:"requestMemory"`
 }
 
@@ -5385,15 +5343,15 @@ type GetServiceMeshesMeshMeshConfigProxyInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigProxyArgs struct {
-	// The domain name of the Cluster.
+	// (String) The domain name of the Cluster.
 	ClusterDomain pulumi.StringInput `pulumi:"clusterDomain"`
-	// Sidecar injector Pods on the throttle.
+	// (String) Sidecar injector Pods on the throttle.
 	LimitCpu pulumi.StringInput `pulumi:"limitCpu"`
-	// The memory limit  of the Sidecar injector Pods.
+	// (String) The memory limit  of the Sidecar injector Pods.
 	LimitMemory pulumi.StringInput `pulumi:"limitMemory"`
-	// The requested cpu the Sidecar injector Pods.
+	// (String) The requested cpu the Sidecar injector Pods.
 	RequestCpu pulumi.StringInput `pulumi:"requestCpu"`
-	// The requested memory the Sidecar injector Pods.
+	// (String) The requested memory the Sidecar injector Pods.
 	RequestMemory pulumi.StringInput `pulumi:"requestMemory"`
 }
 
@@ -5448,27 +5406,27 @@ func (o GetServiceMeshesMeshMeshConfigProxyOutput) ToGetServiceMeshesMeshMeshCon
 	return o
 }
 
-// The domain name of the Cluster.
+// (String) The domain name of the Cluster.
 func (o GetServiceMeshesMeshMeshConfigProxyOutput) ClusterDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigProxy) string { return v.ClusterDomain }).(pulumi.StringOutput)
 }
 
-// Sidecar injector Pods on the throttle.
+// (String) Sidecar injector Pods on the throttle.
 func (o GetServiceMeshesMeshMeshConfigProxyOutput) LimitCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigProxy) string { return v.LimitCpu }).(pulumi.StringOutput)
 }
 
-// The memory limit  of the Sidecar injector Pods.
+// (String) The memory limit  of the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigProxyOutput) LimitMemory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigProxy) string { return v.LimitMemory }).(pulumi.StringOutput)
 }
 
-// The requested cpu the Sidecar injector Pods.
+// (String) The requested cpu the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigProxyOutput) RequestCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigProxy) string { return v.RequestCpu }).(pulumi.StringOutput)
 }
 
-// The requested memory the Sidecar injector Pods.
+// (String) The requested memory the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigProxyOutput) RequestMemory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigProxy) string { return v.RequestMemory }).(pulumi.StringOutput)
 }
@@ -5494,21 +5452,21 @@ func (o GetServiceMeshesMeshMeshConfigProxyArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetServiceMeshesMeshMeshConfigSidecarInjector struct {
-	// Whether to enable by Pod Annotations automatic injection Sidecar.
+	// (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
 	AutoInjectionPolicyEnabled bool `pulumi:"autoInjectionPolicyEnabled"`
-	// Whether it is the all namespaces you turn on the auto injection capabilities.
+	// (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
 	EnableNamespacesByDefault bool `pulumi:"enableNamespacesByDefault"`
 	// The configuration of the CNI
 	InitCniConfigurations []GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfiguration `pulumi:"initCniConfigurations"`
-	// Sidecar injector Pods on the throttle.
+	// (String) Sidecar injector Pods on the throttle.
 	LimitCpu string `pulumi:"limitCpu"`
-	// The memory limit  of the Sidecar injector Pods.
+	// (String) The memory limit  of the Sidecar injector Pods.
 	LimitMemory string `pulumi:"limitMemory"`
-	// The requested cpu the Sidecar injector Pods.
+	// (String) The requested cpu the Sidecar injector Pods.
 	RequestCpu string `pulumi:"requestCpu"`
-	// The requested memory the Sidecar injector Pods.
+	// (String) The requested memory the Sidecar injector Pods.
 	RequestMemory string `pulumi:"requestMemory"`
-	// Other automatic injection Sidecar configuration (in YAML format).
+	// (String) Other automatic injection Sidecar configuration (in YAML format).
 	SidecarInjectorWebhookAsYaml string `pulumi:"sidecarInjectorWebhookAsYaml"`
 }
 
@@ -5524,21 +5482,21 @@ type GetServiceMeshesMeshMeshConfigSidecarInjectorInput interface {
 }
 
 type GetServiceMeshesMeshMeshConfigSidecarInjectorArgs struct {
-	// Whether to enable by Pod Annotations automatic injection Sidecar.
+	// (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
 	AutoInjectionPolicyEnabled pulumi.BoolInput `pulumi:"autoInjectionPolicyEnabled"`
-	// Whether it is the all namespaces you turn on the auto injection capabilities.
+	// (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
 	EnableNamespacesByDefault pulumi.BoolInput `pulumi:"enableNamespacesByDefault"`
 	// The configuration of the CNI
 	InitCniConfigurations GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationArrayInput `pulumi:"initCniConfigurations"`
-	// Sidecar injector Pods on the throttle.
+	// (String) Sidecar injector Pods on the throttle.
 	LimitCpu pulumi.StringInput `pulumi:"limitCpu"`
-	// The memory limit  of the Sidecar injector Pods.
+	// (String) The memory limit  of the Sidecar injector Pods.
 	LimitMemory pulumi.StringInput `pulumi:"limitMemory"`
-	// The requested cpu the Sidecar injector Pods.
+	// (String) The requested cpu the Sidecar injector Pods.
 	RequestCpu pulumi.StringInput `pulumi:"requestCpu"`
-	// The requested memory the Sidecar injector Pods.
+	// (String) The requested memory the Sidecar injector Pods.
 	RequestMemory pulumi.StringInput `pulumi:"requestMemory"`
-	// Other automatic injection Sidecar configuration (in YAML format).
+	// (String) Other automatic injection Sidecar configuration (in YAML format).
 	SidecarInjectorWebhookAsYaml pulumi.StringInput `pulumi:"sidecarInjectorWebhookAsYaml"`
 }
 
@@ -5593,12 +5551,12 @@ func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) ToGetServiceMeshesM
 	return o
 }
 
-// Whether to enable by Pod Annotations automatic injection Sidecar.
+// (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) AutoInjectionPolicyEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjector) bool { return v.AutoInjectionPolicyEnabled }).(pulumi.BoolOutput)
 }
 
-// Whether it is the all namespaces you turn on the auto injection capabilities.
+// (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) EnableNamespacesByDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjector) bool { return v.EnableNamespacesByDefault }).(pulumi.BoolOutput)
 }
@@ -5610,27 +5568,27 @@ func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) InitCniConfiguratio
 	}).(GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationArrayOutput)
 }
 
-// Sidecar injector Pods on the throttle.
+// (String) Sidecar injector Pods on the throttle.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) LimitCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjector) string { return v.LimitCpu }).(pulumi.StringOutput)
 }
 
-// The memory limit  of the Sidecar injector Pods.
+// (String) The memory limit  of the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) LimitMemory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjector) string { return v.LimitMemory }).(pulumi.StringOutput)
 }
 
-// The requested cpu the Sidecar injector Pods.
+// (String) The requested cpu the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) RequestCpu() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjector) string { return v.RequestCpu }).(pulumi.StringOutput)
 }
 
-// The requested memory the Sidecar injector Pods.
+// (String) The requested memory the Sidecar injector Pods.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) RequestMemory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjector) string { return v.RequestMemory }).(pulumi.StringOutput)
 }
 
-// Other automatic injection Sidecar configuration (in YAML format).
+// (String) Other automatic injection Sidecar configuration (in YAML format).
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorOutput) SidecarInjectorWebhookAsYaml() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjector) string { return v.SidecarInjectorWebhookAsYaml }).(pulumi.StringOutput)
 }
@@ -5656,9 +5614,9 @@ func (o GetServiceMeshesMeshMeshConfigSidecarInjectorArrayOutput) Index(i pulumi
 }
 
 type GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfiguration struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled bool `pulumi:"enabled"`
-	// The excluded namespace of the CNI.
+	// (String) The excluded namespace of the CNI.
 	ExcludeNamespaces string `pulumi:"excludeNamespaces"`
 }
 
@@ -5674,9 +5632,9 @@ type GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationInput inte
 }
 
 type GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationArgs struct {
-	// Whether to enable CNI.
+	// (Bool) Whether to enable CNI.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The excluded namespace of the CNI.
+	// (String) The excluded namespace of the CNI.
 	ExcludeNamespaces pulumi.StringInput `pulumi:"excludeNamespaces"`
 }
 
@@ -5731,12 +5689,12 @@ func (o GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationOutput)
 	return o
 }
 
-// Whether to enable CNI.
+// (Bool) Whether to enable CNI.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfiguration) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The excluded namespace of the CNI.
+// (String) The excluded namespace of the CNI.
 func (o GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationOutput) ExcludeNamespaces() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfiguration) string {
 		return v.ExcludeNamespaces
@@ -5764,11 +5722,11 @@ func (o GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationArrayOu
 }
 
 type GetServiceMeshesMeshNetwork struct {
-	// The ID of the Security group
+	// (String) The ID of the Security group
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The list of Virtual Switch.
+	// (List) The list of Virtual Switch.
 	VswitcheLists []string `pulumi:"vswitcheLists"`
 }
 
@@ -5784,11 +5742,11 @@ type GetServiceMeshesMeshNetworkInput interface {
 }
 
 type GetServiceMeshesMeshNetworkArgs struct {
-	// The ID of the Security group
+	// (String) The ID of the Security group
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The list of Virtual Switch.
+	// (List) The list of Virtual Switch.
 	VswitcheLists pulumi.StringArrayInput `pulumi:"vswitcheLists"`
 }
 
@@ -5843,17 +5801,17 @@ func (o GetServiceMeshesMeshNetworkOutput) ToGetServiceMeshesMeshNetworkOutputWi
 	return o
 }
 
-// The ID of the Security group
+// (String) The ID of the Security group
 func (o GetServiceMeshesMeshNetworkOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshNetwork) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetServiceMeshesMeshNetworkOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshNetwork) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The list of Virtual Switch.
+// (List) The list of Virtual Switch.
 func (o GetServiceMeshesMeshNetworkOutput) VswitcheLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceMeshesMeshNetwork) []string { return v.VswitcheLists }).(pulumi.StringArrayOutput)
 }
@@ -5880,12 +5838,12 @@ func (o GetServiceMeshesMeshNetworkArrayOutput) Index(i pulumi.IntInput) GetServ
 
 type GetVersionsVersion struct {
 	// The edition of the ASM instance. Valid values:
-	// - Default: Standard Edition
-	// - Pro: Professional Edition
+	// - `Default`: `Standard` Edition
+	// - `Pro`: Professional Edition
 	Edition string `pulumi:"edition"`
-	// The ASM version id. It formats as `<edition>:<version>`.
+	// (String) The ASM version id. It formats as `<edition>:<version>`.
 	Id string `pulumi:"id"`
-	// A list of Service Mesh Service Meshes. Each element contains the following attributes:
+	// (String) The AMS version.
 	Version string `pulumi:"version"`
 }
 
@@ -5902,12 +5860,12 @@ type GetVersionsVersionInput interface {
 
 type GetVersionsVersionArgs struct {
 	// The edition of the ASM instance. Valid values:
-	// - Default: Standard Edition
-	// - Pro: Professional Edition
+	// - `Default`: `Standard` Edition
+	// - `Pro`: Professional Edition
 	Edition pulumi.StringInput `pulumi:"edition"`
-	// The ASM version id. It formats as `<edition>:<version>`.
+	// (String) The ASM version id. It formats as `<edition>:<version>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of Service Mesh Service Meshes. Each element contains the following attributes:
+	// (String) The AMS version.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -5963,18 +5921,18 @@ func (o GetVersionsVersionOutput) ToGetVersionsVersionOutputWithContext(ctx cont
 }
 
 // The edition of the ASM instance. Valid values:
-// - Default: Standard Edition
-// - Pro: Professional Edition
+// - `Default`: `Standard` Edition
+// - `Pro`: Professional Edition
 func (o GetVersionsVersionOutput) Edition() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVersionsVersion) string { return v.Edition }).(pulumi.StringOutput)
 }
 
-// The ASM version id. It formats as `<edition>:<version>`.
+// (String) The ASM version id. It formats as `<edition>:<version>`.
 func (o GetVersionsVersionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVersionsVersion) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Service Mesh Service Meshes. Each element contains the following attributes:
+// (String) The AMS version.
 func (o GetVersionsVersionOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVersionsVersion) string { return v.Version }).(pulumi.StringOutput)
 }
@@ -6025,7 +5983,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPilotInput)(nil)).Elem(), ServiceMeshMeshConfigPilotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPilotPtrInput)(nil)).Elem(), ServiceMeshMeshConfigPilotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPrometheusInput)(nil)).Elem(), ServiceMeshMeshConfigPrometheusArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPrometheusPtrInput)(nil)).Elem(), ServiceMeshMeshConfigPrometheusArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigPrometheusArrayInput)(nil)).Elem(), ServiceMeshMeshConfigPrometheusArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigProxyInput)(nil)).Elem(), ServiceMeshMeshConfigProxyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigProxyPtrInput)(nil)).Elem(), ServiceMeshMeshConfigProxyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ServiceMeshMeshConfigSidecarInjectorInput)(nil)).Elem(), ServiceMeshMeshConfigSidecarInjectorArgs{})
@@ -6095,7 +6053,7 @@ func init() {
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigPilotOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigPilotPtrOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigPrometheusOutput{})
-	pulumi.RegisterOutputType(ServiceMeshMeshConfigPrometheusPtrOutput{})
+	pulumi.RegisterOutputType(ServiceMeshMeshConfigPrometheusArrayOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigProxyOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigProxyPtrOutput{})
 	pulumi.RegisterOutputType(ServiceMeshMeshConfigSidecarInjectorOutput{})

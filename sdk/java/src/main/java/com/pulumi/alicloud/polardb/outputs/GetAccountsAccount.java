@@ -13,27 +13,27 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccount {
     /**
-     * @return Account description.
+     * @return (String) Account description.
      * 
      */
     private String accountDescription;
     /**
-     * @return Account lock state, Valid values are `Lock`, `UnLock`.
+     * @return (String) Account lock state, Valid values are `Lock`, `UnLock`.
      * 
      */
     private String accountLockState;
     /**
-     * @return Account name.
+     * @return (String) Account name.
      * 
      */
     private String accountName;
     /**
-     * @return Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+     * @return (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
      * 
      */
     private String accountStatus;
     /**
-     * @return Account type, Valid values are `Normal`, `Super`.
+     * @return (String) Account type, Valid values are `Normal`, `Super`.
      * 
      */
     private String accountType;
@@ -45,35 +45,35 @@ public final class GetAccountsAccount {
 
     private GetAccountsAccount() {}
     /**
-     * @return Account description.
+     * @return (String) Account description.
      * 
      */
     public String accountDescription() {
         return this.accountDescription;
     }
     /**
-     * @return Account lock state, Valid values are `Lock`, `UnLock`.
+     * @return (String) Account lock state, Valid values are `Lock`, `UnLock`.
      * 
      */
     public String accountLockState() {
         return this.accountLockState;
     }
     /**
-     * @return Account name.
+     * @return (String) Account name.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return Cluster address type.`Cluster`: the default address of the Cluster.`Primary`: Primary address.`Custom`: Custom cluster addresses.
+     * @return (String) Cluster address type. `Cluster`: the default address of the Cluster. `Primary`: Primary address. `Custom`: Custom cluster addresses.
      * 
      */
     public String accountStatus() {
         return this.accountStatus;
     }
     /**
-     * @return Account type, Valid values are `Normal`, `Super`.
+     * @return (String) Account type, Valid values are `Normal`, `Super`.
      * 
      */
     public String accountType() {

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDbClustersClusterDbClusterAccessWhiteList {
     /**
-     * @return Whitelist group name.
+     * @return (String) Whitelist group name.
      * 
      */
     private String dbClusterIpArrayName;
     /**
-     * @return The IP address list under the whitelist group.
+     * @return (String) The IP address list under the whitelist group.
      * 
      */
     private String securityIpList;
 
     private GetDbClustersClusterDbClusterAccessWhiteList() {}
     /**
-     * @return Whitelist group name.
+     * @return (String) Whitelist group name.
      * 
      */
     public String dbClusterIpArrayName() {
         return this.dbClusterIpArrayName;
     }
     /**
-     * @return The IP address list under the whitelist group.
+     * @return (String) The IP address list under the whitelist group.
      * 
      */
     public String securityIpList() {

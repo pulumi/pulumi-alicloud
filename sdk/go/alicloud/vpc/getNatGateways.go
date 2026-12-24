@@ -115,34 +115,34 @@ type GetNatGatewaysArgs struct {
 type GetNatGatewaysResult struct {
 	DryRun        *bool `pulumi:"dryRun"`
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of Nat gateways. Each element contains the following attributes:
+	// A list of Nat gateways.
 	Gateways []GetNatGatewaysGateway `pulumi:"gateways"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// (Optional) A list of Nat gateways IDs.
+	// (Optional, List) A list of Nat gateways IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Nat gateways names.
+	// (List) A list of Nat gateways names.
 	Names []string `pulumi:"names"`
-	// The name of the NAT gateway.
+	// (String) The name of the NAT gateway.
 	NatGatewayName *string `pulumi:"natGatewayName"`
-	// The type of the NAT gateway.
+	// (String) The type of the NAT gateway.
 	NatType    *string `pulumi:"natType"`
 	OutputFile *string `pulumi:"outputFile"`
 	PageNumber *int    `pulumi:"pageNumber"`
 	PageSize   *int    `pulumi:"pageSize"`
-	// The billing method of the NAT gateway.
+	// (String) The billing method of the NAT gateway.
 	PaymentType *string `pulumi:"paymentType"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The specification of the NAT gateway.
+	// (String) The specification of the NAT gateway.
 	Specification *string `pulumi:"specification"`
-	// The status of the NAT gateway.
+	// (String) The status of the NAT gateway.
 	Status *string `pulumi:"status"`
-	// The tags of NAT gateway.
+	// (Map) The tags of NAT gateway.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -210,7 +210,7 @@ func (o GetNatGatewaysResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// A list of Nat gateways. Each element contains the following attributes:
+// A list of Nat gateways.
 func (o GetNatGatewaysResultOutput) Gateways() GetNatGatewaysGatewayArrayOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) []GetNatGatewaysGateway { return v.Gateways }).(GetNatGatewaysGatewayArrayOutput)
 }
@@ -220,7 +220,7 @@ func (o GetNatGatewaysResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// (Optional) A list of Nat gateways IDs.
+// (Optional, List) A list of Nat gateways IDs.
 func (o GetNatGatewaysResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -229,17 +229,17 @@ func (o GetNatGatewaysResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Nat gateways names.
+// (List) A list of Nat gateways names.
 func (o GetNatGatewaysResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The name of the NAT gateway.
+// (String) The name of the NAT gateway.
 func (o GetNatGatewaysResultOutput) NatGatewayName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.NatGatewayName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the NAT gateway.
+// (String) The type of the NAT gateway.
 func (o GetNatGatewaysResultOutput) NatType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.NatType }).(pulumi.StringPtrOutput)
 }
@@ -256,27 +256,27 @@ func (o GetNatGatewaysResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// The billing method of the NAT gateway.
+// (String) The billing method of the NAT gateway.
 func (o GetNatGatewaysResultOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetNatGatewaysResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The specification of the NAT gateway.
+// (String) The specification of the NAT gateway.
 func (o GetNatGatewaysResultOutput) Specification() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.Specification }).(pulumi.StringPtrOutput)
 }
 
-// The status of the NAT gateway.
+// (String) The status of the NAT gateway.
 func (o GetNatGatewaysResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags of NAT gateway.
+// (Map) The tags of NAT gateway.
 func (o GetNatGatewaysResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -285,7 +285,7 @@ func (o GetNatGatewaysResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetNatGatewaysResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNatGatewaysResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

@@ -94,7 +94,9 @@ export class ImageEventOperation extends pulumi.CustomResource {
     }
 
     /**
-     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+     *
+     * > **NOTE:** From version 1.255.0, `conditions` can be modified.
      */
     declare public readonly conditions: pulumi.Output<string>;
     /**
@@ -106,7 +108,7 @@ export class ImageEventOperation extends pulumi.CustomResource {
      */
     declare public readonly eventName: pulumi.Output<string | undefined>;
     /**
-     * The alert type.
+     * The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
      */
     declare public readonly eventType: pulumi.Output<string>;
     /**
@@ -114,7 +116,7 @@ export class ImageEventOperation extends pulumi.CustomResource {
      */
     declare public readonly note: pulumi.Output<string | undefined>;
     /**
-     * The operation code.
+     * The operation code. Valid values: `whitelist`.
      */
     declare public readonly operationCode: pulumi.Output<string>;
     /**
@@ -177,7 +179,9 @@ export class ImageEventOperation extends pulumi.CustomResource {
  */
 export interface ImageEventOperationState {
     /**
-     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+     *
+     * > **NOTE:** From version 1.255.0, `conditions` can be modified.
      */
     conditions?: pulumi.Input<string | undefined>;
     /**
@@ -189,7 +193,7 @@ export interface ImageEventOperationState {
      */
     eventName?: pulumi.Input<string | undefined>;
     /**
-     * The alert type.
+     * The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
      */
     eventType?: pulumi.Input<string | undefined>;
     /**
@@ -197,7 +201,7 @@ export interface ImageEventOperationState {
      */
     note?: pulumi.Input<string | undefined>;
     /**
-     * The operation code.
+     * The operation code. Valid values: `whitelist`.
      */
     operationCode?: pulumi.Input<string | undefined>;
     /**
@@ -215,7 +219,9 @@ export interface ImageEventOperationState {
  */
 export interface ImageEventOperationArgs {
     /**
-     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation). **NOTE:** From version 1.255.0, `conditions` can be modified.
+     * The rule conditions. The value is in the JSON format. For more information, see [How to use it](https://www.alibabacloud.com/help/en/security-center/developer-reference/api-sas-2018-12-03-addimageeventoperation).
+     *
+     * > **NOTE:** From version 1.255.0, `conditions` can be modified.
      */
     conditions: pulumi.Input<string>;
     /**
@@ -227,7 +233,7 @@ export interface ImageEventOperationArgs {
      */
     eventName?: pulumi.Input<string | undefined>;
     /**
-     * The alert type.
+     * The alert type. Valid values: `sensitiveFile`, `maliciousFile`, `buildRisk`.
      */
     eventType: pulumi.Input<string>;
     /**
@@ -235,7 +241,7 @@ export interface ImageEventOperationArgs {
      */
     note?: pulumi.Input<string | undefined>;
     /**
-     * The operation code.
+     * The operation code. Valid values: `whitelist`.
      */
     operationCode: pulumi.Input<string>;
     /**

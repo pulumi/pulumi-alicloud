@@ -74,23 +74,27 @@ import (
 type ResourceDirectory struct {
 	pulumi.CustomResourceState
 
-	// The time when the resource directory was created
+	// (String) The time when the resource directory was created
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The ID of the master account
+	// (String) The ID of the master account
 	MasterAccountId pulumi.StringOutput `pulumi:"masterAccountId"`
-	// The name of the master account
+	// (String) The name of the master account
 	MasterAccountName pulumi.StringOutput `pulumi:"masterAccountName"`
 	// The status of the Member Display Name Synchronization feature. Valid values:
-	// - Enabled
-	// - Disabled
+	// - `Enabled`
+	// - `Disabled`
 	MemberAccountDisplayNameSyncStatus pulumi.StringOutput `pulumi:"memberAccountDisplayNameSyncStatus"`
 	// The status of the member deletion feature. Valid values:
-	// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-	// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+	// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+	// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
 	MemberDeletionStatus pulumi.StringOutput `pulumi:"memberDeletionStatus"`
-	// The ID of the root folder
+	// (String) The ID of the root folder
 	RootFolderId pulumi.StringOutput `pulumi:"rootFolderId"`
-	// ScpStatus
+	// The control policy status. Supported values:
+	// - `Enabled`: Enabled.
+	// - `PendingEnable`: Enabling.
+	// - `Disabled`: Disabled.
+	// - `PendingDisable`: Disabling.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -124,44 +128,52 @@ func GetResourceDirectory(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ResourceDirectory resources.
 type resourceDirectoryState struct {
-	// The time when the resource directory was created
+	// (String) The time when the resource directory was created
 	CreateTime *string `pulumi:"createTime"`
-	// The ID of the master account
+	// (String) The ID of the master account
 	MasterAccountId *string `pulumi:"masterAccountId"`
-	// The name of the master account
+	// (String) The name of the master account
 	MasterAccountName *string `pulumi:"masterAccountName"`
 	// The status of the Member Display Name Synchronization feature. Valid values:
-	// - Enabled
-	// - Disabled
+	// - `Enabled`
+	// - `Disabled`
 	MemberAccountDisplayNameSyncStatus *string `pulumi:"memberAccountDisplayNameSyncStatus"`
 	// The status of the member deletion feature. Valid values:
-	// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-	// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+	// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+	// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
 	MemberDeletionStatus *string `pulumi:"memberDeletionStatus"`
-	// The ID of the root folder
+	// (String) The ID of the root folder
 	RootFolderId *string `pulumi:"rootFolderId"`
-	// ScpStatus
+	// The control policy status. Supported values:
+	// - `Enabled`: Enabled.
+	// - `PendingEnable`: Enabling.
+	// - `Disabled`: Disabled.
+	// - `PendingDisable`: Disabling.
 	Status *string `pulumi:"status"`
 }
 
 type ResourceDirectoryState struct {
-	// The time when the resource directory was created
+	// (String) The time when the resource directory was created
 	CreateTime pulumi.StringPtrInput
-	// The ID of the master account
+	// (String) The ID of the master account
 	MasterAccountId pulumi.StringPtrInput
-	// The name of the master account
+	// (String) The name of the master account
 	MasterAccountName pulumi.StringPtrInput
 	// The status of the Member Display Name Synchronization feature. Valid values:
-	// - Enabled
-	// - Disabled
+	// - `Enabled`
+	// - `Disabled`
 	MemberAccountDisplayNameSyncStatus pulumi.StringPtrInput
 	// The status of the member deletion feature. Valid values:
-	// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-	// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+	// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+	// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
 	MemberDeletionStatus pulumi.StringPtrInput
-	// The ID of the root folder
+	// (String) The ID of the root folder
 	RootFolderId pulumi.StringPtrInput
-	// ScpStatus
+	// The control policy status. Supported values:
+	// - `Enabled`: Enabled.
+	// - `PendingEnable`: Enabling.
+	// - `Disabled`: Disabled.
+	// - `PendingDisable`: Disabling.
 	Status pulumi.StringPtrInput
 }
 
@@ -177,28 +189,36 @@ func ResourceDirectoryExists(ctx *pulumi.Context,
 
 type resourceDirectoryArgs struct {
 	// The status of the Member Display Name Synchronization feature. Valid values:
-	// - Enabled
-	// - Disabled
+	// - `Enabled`
+	// - `Disabled`
 	MemberAccountDisplayNameSyncStatus *string `pulumi:"memberAccountDisplayNameSyncStatus"`
 	// The status of the member deletion feature. Valid values:
-	// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-	// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+	// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+	// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
 	MemberDeletionStatus *string `pulumi:"memberDeletionStatus"`
-	// ScpStatus
+	// The control policy status. Supported values:
+	// - `Enabled`: Enabled.
+	// - `PendingEnable`: Enabling.
+	// - `Disabled`: Disabled.
+	// - `PendingDisable`: Disabling.
 	Status *string `pulumi:"status"`
 }
 
 // The set of arguments for constructing a ResourceDirectory resource.
 type ResourceDirectoryArgs struct {
 	// The status of the Member Display Name Synchronization feature. Valid values:
-	// - Enabled
-	// - Disabled
+	// - `Enabled`
+	// - `Disabled`
 	MemberAccountDisplayNameSyncStatus pulumi.StringPtrInput
 	// The status of the member deletion feature. Valid values:
-	// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-	// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+	// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+	// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
 	MemberDeletionStatus pulumi.StringPtrInput
-	// ScpStatus
+	// The control policy status. Supported values:
+	// - `Enabled`: Enabled.
+	// - `PendingEnable`: Enabling.
+	// - `Disabled`: Disabled.
+	// - `PendingDisable`: Disabling.
 	Status pulumi.StringPtrInput
 }
 
@@ -289,41 +309,45 @@ func (o ResourceDirectoryOutput) ToResourceDirectoryOutputWithContext(ctx contex
 	return o
 }
 
-// The time when the resource directory was created
+// (String) The time when the resource directory was created
 func (o ResourceDirectoryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceDirectory) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the master account
+// (String) The ID of the master account
 func (o ResourceDirectoryOutput) MasterAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceDirectory) pulumi.StringOutput { return v.MasterAccountId }).(pulumi.StringOutput)
 }
 
-// The name of the master account
+// (String) The name of the master account
 func (o ResourceDirectoryOutput) MasterAccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceDirectory) pulumi.StringOutput { return v.MasterAccountName }).(pulumi.StringOutput)
 }
 
 // The status of the Member Display Name Synchronization feature. Valid values:
-// - Enabled
-// - Disabled
+// - `Enabled`
+// - `Disabled`
 func (o ResourceDirectoryOutput) MemberAccountDisplayNameSyncStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceDirectory) pulumi.StringOutput { return v.MemberAccountDisplayNameSyncStatus }).(pulumi.StringOutput)
 }
 
 // The status of the member deletion feature. Valid values:
-// - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-// - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+// - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+// - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
 func (o ResourceDirectoryOutput) MemberDeletionStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceDirectory) pulumi.StringOutput { return v.MemberDeletionStatus }).(pulumi.StringOutput)
 }
 
-// The ID of the root folder
+// (String) The ID of the root folder
 func (o ResourceDirectoryOutput) RootFolderId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceDirectory) pulumi.StringOutput { return v.RootFolderId }).(pulumi.StringOutput)
 }
 
-// ScpStatus
+// The control policy status. Supported values:
+// - `Enabled`: Enabled.
+// - `PendingEnable`: Enabling.
+// - `Disabled`: Disabled.
+// - `PendingDisable`: Disabling.
 func (o ResourceDirectoryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ResourceDirectory) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

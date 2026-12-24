@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SearchIndexSchema {
     /**
-     * @return A list of field schemas. See `fieldSchema` below.
+     * @return A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
      * 
      */
     private List<SearchIndexSchemaFieldSchema> fieldSchemas;
@@ -32,7 +32,7 @@ public final class SearchIndexSchema {
 
     private SearchIndexSchema() {}
     /**
-     * @return A list of field schemas. See `fieldSchema` below.
+     * @return A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
      * 
      */
     public List<SearchIndexSchemaFieldSchema> fieldSchemas() {

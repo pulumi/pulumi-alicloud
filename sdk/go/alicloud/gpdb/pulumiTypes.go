@@ -160,7 +160,7 @@ type DbInstancePlanPlanConfigPause struct {
 	ExecuteTime *string `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime *string `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus *string `pulumi:"planTaskStatus"`
 }
 
@@ -180,7 +180,7 @@ type DbInstancePlanPlanConfigPauseArgs struct {
 	ExecuteTime pulumi.StringPtrInput `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime pulumi.StringPtrInput `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus pulumi.StringPtrInput `pulumi:"planTaskStatus"`
 }
 
@@ -271,7 +271,7 @@ func (o DbInstancePlanPlanConfigPauseOutput) PlanCronTime() pulumi.StringPtrOutp
 	return o.ApplyT(func(v DbInstancePlanPlanConfigPause) *string { return v.PlanCronTime }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigPauseOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstancePlanPlanConfigPause) *string { return v.PlanTaskStatus }).(pulumi.StringPtrOutput)
 }
@@ -320,7 +320,7 @@ func (o DbInstancePlanPlanConfigPausePtrOutput) PlanCronTime() pulumi.StringPtrO
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigPausePtrOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstancePlanPlanConfigPause) *string {
 		if v == nil {
@@ -335,7 +335,7 @@ type DbInstancePlanPlanConfigResume struct {
 	ExecuteTime *string `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime *string `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus *string `pulumi:"planTaskStatus"`
 }
 
@@ -355,7 +355,7 @@ type DbInstancePlanPlanConfigResumeArgs struct {
 	ExecuteTime pulumi.StringPtrInput `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime pulumi.StringPtrInput `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus pulumi.StringPtrInput `pulumi:"planTaskStatus"`
 }
 
@@ -446,7 +446,7 @@ func (o DbInstancePlanPlanConfigResumeOutput) PlanCronTime() pulumi.StringPtrOut
 	return o.ApplyT(func(v DbInstancePlanPlanConfigResume) *string { return v.PlanCronTime }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigResumeOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstancePlanPlanConfigResume) *string { return v.PlanTaskStatus }).(pulumi.StringPtrOutput)
 }
@@ -495,7 +495,7 @@ func (o DbInstancePlanPlanConfigResumePtrOutput) PlanCronTime() pulumi.StringPtr
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigResumePtrOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstancePlanPlanConfigResume) *string {
 		if v == nil {
@@ -512,7 +512,7 @@ type DbInstancePlanPlanConfigScaleDown struct {
 	InstanceSpec *string `pulumi:"instanceSpec"`
 	// The Cron Time of the plan.
 	PlanCronTime *string `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus *string `pulumi:"planTaskStatus"`
 }
 
@@ -534,7 +534,7 @@ type DbInstancePlanPlanConfigScaleDownArgs struct {
 	InstanceSpec pulumi.StringPtrInput `pulumi:"instanceSpec"`
 	// The Cron Time of the plan.
 	PlanCronTime pulumi.StringPtrInput `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus pulumi.StringPtrInput `pulumi:"planTaskStatus"`
 }
 
@@ -630,7 +630,7 @@ func (o DbInstancePlanPlanConfigScaleDownOutput) PlanCronTime() pulumi.StringPtr
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleDown) *string { return v.PlanCronTime }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleDownOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleDown) *string { return v.PlanTaskStatus }).(pulumi.StringPtrOutput)
 }
@@ -689,7 +689,7 @@ func (o DbInstancePlanPlanConfigScaleDownPtrOutput) PlanCronTime() pulumi.String
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleDownPtrOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstancePlanPlanConfigScaleDown) *string {
 		if v == nil {
@@ -704,7 +704,7 @@ type DbInstancePlanPlanConfigScaleIn struct {
 	ExecuteTime *string `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime *string `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus *string `pulumi:"planTaskStatus"`
 	// The segment Node Num of the Plan.
 	SegmentNodeNum *string `pulumi:"segmentNodeNum"`
@@ -726,7 +726,7 @@ type DbInstancePlanPlanConfigScaleInArgs struct {
 	ExecuteTime pulumi.StringPtrInput `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime pulumi.StringPtrInput `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus pulumi.StringPtrInput `pulumi:"planTaskStatus"`
 	// The segment Node Num of the Plan.
 	SegmentNodeNum pulumi.StringPtrInput `pulumi:"segmentNodeNum"`
@@ -819,7 +819,7 @@ func (o DbInstancePlanPlanConfigScaleInOutput) PlanCronTime() pulumi.StringPtrOu
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleIn) *string { return v.PlanCronTime }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleInOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleIn) *string { return v.PlanTaskStatus }).(pulumi.StringPtrOutput)
 }
@@ -873,7 +873,7 @@ func (o DbInstancePlanPlanConfigScaleInPtrOutput) PlanCronTime() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleInPtrOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstancePlanPlanConfigScaleIn) *string {
 		if v == nil {
@@ -898,7 +898,7 @@ type DbInstancePlanPlanConfigScaleOut struct {
 	ExecuteTime *string `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime *string `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus *string `pulumi:"planTaskStatus"`
 	// The segment Node Num of the Plan.
 	SegmentNodeNum *string `pulumi:"segmentNodeNum"`
@@ -920,7 +920,7 @@ type DbInstancePlanPlanConfigScaleOutArgs struct {
 	ExecuteTime pulumi.StringPtrInput `pulumi:"executeTime"`
 	// The Cron Time of the plan.
 	PlanCronTime pulumi.StringPtrInput `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus pulumi.StringPtrInput `pulumi:"planTaskStatus"`
 	// The segment Node Num of the Plan.
 	SegmentNodeNum pulumi.StringPtrInput `pulumi:"segmentNodeNum"`
@@ -1013,7 +1013,7 @@ func (o DbInstancePlanPlanConfigScaleOutOutput) PlanCronTime() pulumi.StringPtrO
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleOut) *string { return v.PlanCronTime }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleOutOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleOut) *string { return v.PlanTaskStatus }).(pulumi.StringPtrOutput)
 }
@@ -1067,7 +1067,7 @@ func (o DbInstancePlanPlanConfigScaleOutPtrOutput) PlanCronTime() pulumi.StringP
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleOutPtrOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstancePlanPlanConfigScaleOut) *string {
 		if v == nil {
@@ -1094,7 +1094,7 @@ type DbInstancePlanPlanConfigScaleUp struct {
 	InstanceSpec *string `pulumi:"instanceSpec"`
 	// The Cron Time of the plan.
 	PlanCronTime *string `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus *string `pulumi:"planTaskStatus"`
 }
 
@@ -1116,7 +1116,7 @@ type DbInstancePlanPlanConfigScaleUpArgs struct {
 	InstanceSpec pulumi.StringPtrInput `pulumi:"instanceSpec"`
 	// The Cron Time of the plan.
 	PlanCronTime pulumi.StringPtrInput `pulumi:"planCronTime"`
-	// (Available since v1.231.0) The status of the plan task.
+	// (String, Available since v1.231.0) The status of the plan task.
 	PlanTaskStatus pulumi.StringPtrInput `pulumi:"planTaskStatus"`
 }
 
@@ -1212,7 +1212,7 @@ func (o DbInstancePlanPlanConfigScaleUpOutput) PlanCronTime() pulumi.StringPtrOu
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleUp) *string { return v.PlanCronTime }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleUpOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DbInstancePlanPlanConfigScaleUp) *string { return v.PlanTaskStatus }).(pulumi.StringPtrOutput)
 }
@@ -1271,7 +1271,7 @@ func (o DbInstancePlanPlanConfigScaleUpPtrOutput) PlanCronTime() pulumi.StringPt
 	}).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.231.0) The status of the plan task.
+// (String, Available since v1.231.0) The status of the plan task.
 func (o DbInstancePlanPlanConfigScaleUpPtrOutput) PlanTaskStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DbInstancePlanPlanConfigScaleUp) *string {
 		if v == nil {
@@ -1285,7 +1285,7 @@ type InstanceIpWhitelist struct {
 	// The value of this parameter is empty by default. The attribute of the whitelist group.
 	// If the value contains `hidden`, this white list item will not output.
 	IpGroupAttribute *string `pulumi:"ipGroupAttribute"`
-	// IP whitelist group name.
+	// IP whitelist group name. Defaults to `default`, the built-in whitelist group; a group without a name is applied to the `default` group instead of creating a new one.
 	IpGroupName *string `pulumi:"ipGroupName"`
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
 	SecurityIpList *string `pulumi:"securityIpList"`
@@ -1306,7 +1306,7 @@ type InstanceIpWhitelistArgs struct {
 	// The value of this parameter is empty by default. The attribute of the whitelist group.
 	// If the value contains `hidden`, this white list item will not output.
 	IpGroupAttribute pulumi.StringPtrInput `pulumi:"ipGroupAttribute"`
-	// IP whitelist group name.
+	// IP whitelist group name. Defaults to `default`, the built-in whitelist group; a group without a name is applied to the `default` group instead of creating a new one.
 	IpGroupName pulumi.StringPtrInput `pulumi:"ipGroupName"`
 	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
 	SecurityIpList pulumi.StringPtrInput `pulumi:"securityIpList"`
@@ -1369,7 +1369,7 @@ func (o InstanceIpWhitelistOutput) IpGroupAttribute() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceIpWhitelist) *string { return v.IpGroupAttribute }).(pulumi.StringPtrOutput)
 }
 
-// IP whitelist group name.
+// IP whitelist group name. Defaults to `default`, the built-in whitelist group; a group without a name is applied to the `default` group instead of creating a new one.
 func (o InstanceIpWhitelistOutput) IpGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceIpWhitelist) *string { return v.IpGroupName }).(pulumi.StringPtrOutput)
 }
@@ -1551,13 +1551,13 @@ func (o InstanceParameterArrayOutput) Index(i pulumi.IntInput) InstanceParameter
 }
 
 type GetAccountsAccount struct {
-	// The description of the account.
+	// (String) The description of the account.
 	AccountDescription string `pulumi:"accountDescription"`
-	// The name of the account.
+	// (String) The name of the account.
 	AccountName string `pulumi:"accountName"`
 	// The ID of the instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The ID of the Account. Its value is same as Queue Name.
+	// (String) The ID of the Account. Its value is same as Queue Name.
 	Id string `pulumi:"id"`
 	// The status of the account. Valid values: `Active`, `Creating` and `Deleting`.
 	Status string `pulumi:"status"`
@@ -1575,13 +1575,13 @@ type GetAccountsAccountInput interface {
 }
 
 type GetAccountsAccountArgs struct {
-	// The description of the account.
+	// (String) The description of the account.
 	AccountDescription pulumi.StringInput `pulumi:"accountDescription"`
-	// The name of the account.
+	// (String) The name of the account.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
 	// The ID of the instance.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The ID of the Account. Its value is same as Queue Name.
+	// (String) The ID of the Account. Its value is same as Queue Name.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The status of the account. Valid values: `Active`, `Creating` and `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -1638,12 +1638,12 @@ func (o GetAccountsAccountOutput) ToGetAccountsAccountOutputWithContext(ctx cont
 	return o
 }
 
-// The description of the account.
+// (String) The description of the account.
 func (o GetAccountsAccountOutput) AccountDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountDescription }).(pulumi.StringOutput)
 }
 
-// The name of the account.
+// (String) The name of the account.
 func (o GetAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
@@ -1653,7 +1653,7 @@ func (o GetAccountsAccountOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the Account. Its value is same as Queue Name.
+// (String) The ID of the Account. Its value is same as Queue Name.
 func (o GetAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1684,17 +1684,17 @@ func (o GetAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetAccountsAccou
 }
 
 type GetApiKeysKey struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the API key.
+	// (String) The description of the API key.
 	Description string `pulumi:"description"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The ID of the API key.
+	// (String) The ID of the API key.
 	KeyId string `pulumi:"keyId"`
-	// The name of the API key.
+	// (String) The name of the API key.
 	KeyName string `pulumi:"keyName"`
-	// The prefix of the API key.
+	// (String) The prefix of the API key.
 	KeyPrefix string `pulumi:"keyPrefix"`
 }
 
@@ -1710,17 +1710,17 @@ type GetApiKeysKeyInput interface {
 }
 
 type GetApiKeysKeyArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the API key.
+	// (String) The description of the API key.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the API key.
+	// (String) The ID of the API key.
 	KeyId pulumi.StringInput `pulumi:"keyId"`
-	// The name of the API key.
+	// (String) The name of the API key.
 	KeyName pulumi.StringInput `pulumi:"keyName"`
-	// The prefix of the API key.
+	// (String) The prefix of the API key.
 	KeyPrefix pulumi.StringInput `pulumi:"keyPrefix"`
 }
 
@@ -1775,32 +1775,32 @@ func (o GetApiKeysKeyOutput) ToGetApiKeysKeyOutputWithContext(ctx context.Contex
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetApiKeysKeyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysKey) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the API key.
+// (String) The description of the API key.
 func (o GetApiKeysKeyOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysKey) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetApiKeysKeyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysKey) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the API key.
+// (String) The ID of the API key.
 func (o GetApiKeysKeyOutput) KeyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysKey) string { return v.KeyId }).(pulumi.StringOutput)
 }
 
-// The name of the API key.
+// (String) The name of the API key.
 func (o GetApiKeysKeyOutput) KeyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysKey) string { return v.KeyName }).(pulumi.StringOutput)
 }
 
-// The prefix of the API key.
+// (String) The prefix of the API key.
 func (o GetApiKeysKeyOutput) KeyPrefix() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApiKeysKey) string { return v.KeyPrefix }).(pulumi.StringOutput)
 }
@@ -1826,25 +1826,25 @@ func (o GetApiKeysKeyArrayOutput) Index(i pulumi.IntInput) GetApiKeysKeyOutput {
 }
 
 type GetDataBackupsBackup struct {
-	// The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+	// (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	BackupEndTime string `pulumi:"backupEndTime"`
-	// The end time of the backup (local time).
+	// (String) The end time of the backup (local time).
 	BackupEndTimeLocal string `pulumi:"backupEndTimeLocal"`
-	// Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+	// (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
 	BackupMethod string `pulumi:"backupMethod"`
 	// Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
 	BackupMode string `pulumi:"backupMode"`
-	// The ID of the backup set.
+	// (String) The ID of the backup set.
 	BackupSetId string `pulumi:"backupSetId"`
-	// The size of the backup file. Unit: Byte.
+	// (Int) The size of the backup file. Unit: Byte.
 	BackupSize int `pulumi:"backupSize"`
-	// The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+	// (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	BackupStartTime string `pulumi:"backupStartTime"`
-	// The start time of the backup (local time).
+	// (String) The start time of the backup (local time).
 	BackupStartTimeLocal string `pulumi:"backupStartTimeLocal"`
-	// The name of the recovery point or full backup set.
+	// (String) The name of the recovery point or full backup set.
 	BaksetName string `pulumi:"baksetName"`
-	// -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+	// (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
 	ConsistentTime int `pulumi:"consistentTime"`
 	// The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
 	DataType string `pulumi:"dataType"`
@@ -1866,25 +1866,25 @@ type GetDataBackupsBackupInput interface {
 }
 
 type GetDataBackupsBackupArgs struct {
-	// The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+	// (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	BackupEndTime pulumi.StringInput `pulumi:"backupEndTime"`
-	// The end time of the backup (local time).
+	// (String) The end time of the backup (local time).
 	BackupEndTimeLocal pulumi.StringInput `pulumi:"backupEndTimeLocal"`
-	// Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+	// (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
 	BackupMethod pulumi.StringInput `pulumi:"backupMethod"`
 	// Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
 	BackupMode pulumi.StringInput `pulumi:"backupMode"`
-	// The ID of the backup set.
+	// (String) The ID of the backup set.
 	BackupSetId pulumi.StringInput `pulumi:"backupSetId"`
-	// The size of the backup file. Unit: Byte.
+	// (Int) The size of the backup file. Unit: Byte.
 	BackupSize pulumi.IntInput `pulumi:"backupSize"`
-	// The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+	// (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
 	BackupStartTime pulumi.StringInput `pulumi:"backupStartTime"`
-	// The start time of the backup (local time).
+	// (String) The start time of the backup (local time).
 	BackupStartTimeLocal pulumi.StringInput `pulumi:"backupStartTimeLocal"`
-	// The name of the recovery point or full backup set.
+	// (String) The name of the recovery point or full backup set.
 	BaksetName pulumi.StringInput `pulumi:"baksetName"`
-	// -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+	// (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
 	ConsistentTime pulumi.IntInput `pulumi:"consistentTime"`
 	// The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
 	DataType pulumi.StringInput `pulumi:"dataType"`
@@ -1945,17 +1945,17 @@ func (o GetDataBackupsBackupOutput) ToGetDataBackupsBackupOutputWithContext(ctx 
 	return o
 }
 
-// The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+// (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
 func (o GetDataBackupsBackupOutput) BackupEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BackupEndTime }).(pulumi.StringOutput)
 }
 
-// The end time of the backup (local time).
+// (String) The end time of the backup (local time).
 func (o GetDataBackupsBackupOutput) BackupEndTimeLocal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BackupEndTimeLocal }).(pulumi.StringOutput)
 }
 
-// Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+// (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
 func (o GetDataBackupsBackupOutput) BackupMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BackupMethod }).(pulumi.StringOutput)
 }
@@ -1965,32 +1965,32 @@ func (o GetDataBackupsBackupOutput) BackupMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BackupMode }).(pulumi.StringOutput)
 }
 
-// The ID of the backup set.
+// (String) The ID of the backup set.
 func (o GetDataBackupsBackupOutput) BackupSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BackupSetId }).(pulumi.StringOutput)
 }
 
-// The size of the backup file. Unit: Byte.
+// (Int) The size of the backup file. Unit: Byte.
 func (o GetDataBackupsBackupOutput) BackupSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) int { return v.BackupSize }).(pulumi.IntOutput)
 }
 
-// The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+// (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
 func (o GetDataBackupsBackupOutput) BackupStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BackupStartTime }).(pulumi.StringOutput)
 }
 
-// The start time of the backup (local time).
+// (String) The start time of the backup (local time).
 func (o GetDataBackupsBackupOutput) BackupStartTimeLocal() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BackupStartTimeLocal }).(pulumi.StringOutput)
 }
 
-// The name of the recovery point or full backup set.
+// (String) The name of the recovery point or full backup set.
 func (o GetDataBackupsBackupOutput) BaksetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) string { return v.BaksetName }).(pulumi.StringOutput)
 }
 
-// -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+// (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
 func (o GetDataBackupsBackupOutput) ConsistentTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDataBackupsBackup) int { return v.ConsistentTime }).(pulumi.IntOutput)
 }
@@ -2031,23 +2031,23 @@ func (o GetDataBackupsBackupArrayOutput) Index(i pulumi.IntInput) GetDataBackups
 }
 
 type GetDbExtensionsExtension struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in current version.
+	// (String) Plug-in current version.
 	CurrentVersion string `pulumi:"currentVersion"`
-	// Plug-in description.
+	// (String) Plug-in description.
 	Description string `pulumi:"description"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in id.
+	// (String) Plug-in id.
 	ExtensionId string `pulumi:"extensionId"`
-	// The name of the extension to install.
+	// (String) The name of the extension to install.
 	ExtensionName string `pulumi:"extensionName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether the instance needs to be restarted for installation.
+	// (Bool) Whether the instance needs to be restarted for installation.
 	IsInstallNeedRestart bool `pulumi:"isInstallNeedRestart"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether the extension is at its latest version.
+	// (Bool) Whether the extension is at its latest version.
 	IsLatestVersion bool `pulumi:"isLatestVersion"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in latest version.
+	// (String) Plug-in latest version.
 	LatestVersion string `pulumi:"latestVersion"`
-	// The status of the extension.
+	// (String) The status of the extension.
 	Status string `pulumi:"status"`
 }
 
@@ -2063,23 +2063,23 @@ type GetDbExtensionsExtensionInput interface {
 }
 
 type GetDbExtensionsExtensionArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in current version.
+	// (String) Plug-in current version.
 	CurrentVersion pulumi.StringInput `pulumi:"currentVersion"`
-	// Plug-in description.
+	// (String) Plug-in description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in id.
+	// (String) Plug-in id.
 	ExtensionId pulumi.StringInput `pulumi:"extensionId"`
-	// The name of the extension to install.
+	// (String) The name of the extension to install.
 	ExtensionName pulumi.StringInput `pulumi:"extensionName"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether the instance needs to be restarted for installation.
+	// (Bool) Whether the instance needs to be restarted for installation.
 	IsInstallNeedRestart pulumi.BoolInput `pulumi:"isInstallNeedRestart"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Whether the extension is at its latest version.
+	// (Bool) Whether the extension is at its latest version.
 	IsLatestVersion pulumi.BoolInput `pulumi:"isLatestVersion"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in latest version.
+	// (String) Plug-in latest version.
 	LatestVersion pulumi.StringInput `pulumi:"latestVersion"`
-	// The status of the extension.
+	// (String) The status of the extension.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2134,47 +2134,47 @@ func (o GetDbExtensionsExtensionOutput) ToGetDbExtensionsExtensionOutputWithCont
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in current version.
+// (String) Plug-in current version.
 func (o GetDbExtensionsExtensionOutput) CurrentVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) string { return v.CurrentVersion }).(pulumi.StringOutput)
 }
 
-// Plug-in description.
+// (String) Plug-in description.
 func (o GetDbExtensionsExtensionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in id.
+// (String) Plug-in id.
 func (o GetDbExtensionsExtensionOutput) ExtensionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) string { return v.ExtensionId }).(pulumi.StringOutput)
 }
 
-// The name of the extension to install.
+// (String) The name of the extension to install.
 func (o GetDbExtensionsExtensionOutput) ExtensionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) string { return v.ExtensionName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetDbExtensionsExtensionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Whether the instance needs to be restarted for installation.
+// (Bool) Whether the instance needs to be restarted for installation.
 func (o GetDbExtensionsExtensionOutput) IsInstallNeedRestart() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) bool { return v.IsInstallNeedRestart }).(pulumi.BoolOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Whether the extension is at its latest version.
+// (Bool) Whether the extension is at its latest version.
 func (o GetDbExtensionsExtensionOutput) IsLatestVersion() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) bool { return v.IsLatestVersion }).(pulumi.BoolOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. Plug-in latest version.
+// (String) Plug-in latest version.
 func (o GetDbExtensionsExtensionOutput) LatestVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) string { return v.LatestVersion }).(pulumi.StringOutput)
 }
 
-// The status of the extension.
+// (String) The status of the extension.
 func (o GetDbExtensionsExtensionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbExtensionsExtension) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2200,24 +2200,25 @@ func (o GetDbExtensionsExtensionArrayOutput) Index(i pulumi.IntInput) GetDbExten
 }
 
 type GetDbInstancePlansPlan struct {
-	// The name of the Plan.
+	// (String) The name of the Plan.
 	DbInstancePlanName string `pulumi:"dbInstancePlanName"`
-	// The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
+	// (String) The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
 	Id string `pulumi:"id"`
 	// Plan configuration information.
 	PlanConfigs []GetDbInstancePlansPlanPlanConfig `pulumi:"planConfigs"`
-	PlanDesc    string                             `pulumi:"planDesc"`
-	// The end time of the Plan.
+	// (String) The description of the Plan.
+	PlanDesc string `pulumi:"planDesc"`
+	// (String) The end time of the Plan.
 	PlanEndDate string `pulumi:"planEndDate"`
-	// The ID of DB Instance Plan.
+	// (String) The ID of DB Instance Plan.
 	PlanId string `pulumi:"planId"`
 	// Plan scheduling type. Valid values: `Postpone`, `Regular`.
 	PlanScheduleType string `pulumi:"planScheduleType"`
-	// The start time of the Plan.
+	// (String) The start time of the Plan.
 	PlanStartDate string `pulumi:"planStartDate"`
 	// The type of the Plan. Valid values: `PauseResume`, `Resize`.
 	PlanType string `pulumi:"planType"`
-	// The Status of the Plan.
+	// Planning Status. Valid values: `active`, `cancel`, `deleted`, `finished`.
 	Status string `pulumi:"status"`
 }
 
@@ -2233,24 +2234,25 @@ type GetDbInstancePlansPlanInput interface {
 }
 
 type GetDbInstancePlansPlanArgs struct {
-	// The name of the Plan.
+	// (String) The name of the Plan.
 	DbInstancePlanName pulumi.StringInput `pulumi:"dbInstancePlanName"`
-	// The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
+	// (String) The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Plan configuration information.
 	PlanConfigs GetDbInstancePlansPlanPlanConfigArrayInput `pulumi:"planConfigs"`
-	PlanDesc    pulumi.StringInput                         `pulumi:"planDesc"`
-	// The end time of the Plan.
+	// (String) The description of the Plan.
+	PlanDesc pulumi.StringInput `pulumi:"planDesc"`
+	// (String) The end time of the Plan.
 	PlanEndDate pulumi.StringInput `pulumi:"planEndDate"`
-	// The ID of DB Instance Plan.
+	// (String) The ID of DB Instance Plan.
 	PlanId pulumi.StringInput `pulumi:"planId"`
 	// Plan scheduling type. Valid values: `Postpone`, `Regular`.
 	PlanScheduleType pulumi.StringInput `pulumi:"planScheduleType"`
-	// The start time of the Plan.
+	// (String) The start time of the Plan.
 	PlanStartDate pulumi.StringInput `pulumi:"planStartDate"`
 	// The type of the Plan. Valid values: `PauseResume`, `Resize`.
 	PlanType pulumi.StringInput `pulumi:"planType"`
-	// The Status of the Plan.
+	// Planning Status. Valid values: `active`, `cancel`, `deleted`, `finished`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2305,12 +2307,12 @@ func (o GetDbInstancePlansPlanOutput) ToGetDbInstancePlansPlanOutputWithContext(
 	return o
 }
 
-// The name of the Plan.
+// (String) The name of the Plan.
 func (o GetDbInstancePlansPlanOutput) DbInstancePlanName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.DbInstancePlanName }).(pulumi.StringOutput)
 }
 
-// The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
+// (String) The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
 func (o GetDbInstancePlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -2320,16 +2322,17 @@ func (o GetDbInstancePlansPlanOutput) PlanConfigs() GetDbInstancePlansPlanPlanCo
 	return o.ApplyT(func(v GetDbInstancePlansPlan) []GetDbInstancePlansPlanPlanConfig { return v.PlanConfigs }).(GetDbInstancePlansPlanPlanConfigArrayOutput)
 }
 
+// (String) The description of the Plan.
 func (o GetDbInstancePlansPlanOutput) PlanDesc() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.PlanDesc }).(pulumi.StringOutput)
 }
 
-// The end time of the Plan.
+// (String) The end time of the Plan.
 func (o GetDbInstancePlansPlanOutput) PlanEndDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.PlanEndDate }).(pulumi.StringOutput)
 }
 
-// The ID of DB Instance Plan.
+// (String) The ID of DB Instance Plan.
 func (o GetDbInstancePlansPlanOutput) PlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.PlanId }).(pulumi.StringOutput)
 }
@@ -2339,7 +2342,7 @@ func (o GetDbInstancePlansPlanOutput) PlanScheduleType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.PlanScheduleType }).(pulumi.StringOutput)
 }
 
-// The start time of the Plan.
+// (String) The start time of the Plan.
 func (o GetDbInstancePlansPlanOutput) PlanStartDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.PlanStartDate }).(pulumi.StringOutput)
 }
@@ -2349,7 +2352,7 @@ func (o GetDbInstancePlansPlanOutput) PlanType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.PlanType }).(pulumi.StringOutput)
 }
 
-// The Status of the Plan.
+// Planning Status. Valid values: `active`, `cancel`, `deleted`, `finished`.
 func (o GetDbInstancePlansPlanOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlan) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2501,11 +2504,11 @@ func (o GetDbInstancePlansPlanPlanConfigArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetDbInstancePlansPlanPlanConfigPause struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime string `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime string `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus string `pulumi:"planTaskStatus"`
 }
 
@@ -2521,11 +2524,11 @@ type GetDbInstancePlansPlanPlanConfigPauseInput interface {
 }
 
 type GetDbInstancePlansPlanPlanConfigPauseArgs struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime pulumi.StringInput `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime pulumi.StringInput `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus pulumi.StringInput `pulumi:"planTaskStatus"`
 }
 
@@ -2580,17 +2583,17 @@ func (o GetDbInstancePlansPlanPlanConfigPauseOutput) ToGetDbInstancePlansPlanPla
 	return o
 }
 
-// The executed time of the Plan.
+// (String) The executed time of the Plan.
 func (o GetDbInstancePlansPlanPlanConfigPauseOutput) ExecuteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigPause) string { return v.ExecuteTime }).(pulumi.StringOutput)
 }
 
-// The Cron Time of the plan.
+// (String) The Cron Time of the plan.
 func (o GetDbInstancePlansPlanPlanConfigPauseOutput) PlanCronTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigPause) string { return v.PlanCronTime }).(pulumi.StringOutput)
 }
 
-// The Status of the plan Task.
+// (String) The Status of the plan Task.
 func (o GetDbInstancePlansPlanPlanConfigPauseOutput) PlanTaskStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigPause) string { return v.PlanTaskStatus }).(pulumi.StringOutput)
 }
@@ -2616,11 +2619,11 @@ func (o GetDbInstancePlansPlanPlanConfigPauseArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetDbInstancePlansPlanPlanConfigResume struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime string `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime string `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus string `pulumi:"planTaskStatus"`
 }
 
@@ -2636,11 +2639,11 @@ type GetDbInstancePlansPlanPlanConfigResumeInput interface {
 }
 
 type GetDbInstancePlansPlanPlanConfigResumeArgs struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime pulumi.StringInput `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime pulumi.StringInput `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus pulumi.StringInput `pulumi:"planTaskStatus"`
 }
 
@@ -2695,17 +2698,17 @@ func (o GetDbInstancePlansPlanPlanConfigResumeOutput) ToGetDbInstancePlansPlanPl
 	return o
 }
 
-// The executed time of the Plan.
+// (String) The executed time of the Plan.
 func (o GetDbInstancePlansPlanPlanConfigResumeOutput) ExecuteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigResume) string { return v.ExecuteTime }).(pulumi.StringOutput)
 }
 
-// The Cron Time of the plan.
+// (String) The Cron Time of the plan.
 func (o GetDbInstancePlansPlanPlanConfigResumeOutput) PlanCronTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigResume) string { return v.PlanCronTime }).(pulumi.StringOutput)
 }
 
-// The Status of the plan Task.
+// (String) The Status of the plan Task.
 func (o GetDbInstancePlansPlanPlanConfigResumeOutput) PlanTaskStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigResume) string { return v.PlanTaskStatus }).(pulumi.StringOutput)
 }
@@ -2731,13 +2734,13 @@ func (o GetDbInstancePlansPlanPlanConfigResumeArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetDbInstancePlansPlanPlanConfigScaleIn struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime string `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime string `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus string `pulumi:"planTaskStatus"`
-	// The segment Node Num of the Plan.
+	// (String) The segment Node Num of the Plan.
 	SegmentNodeNum string `pulumi:"segmentNodeNum"`
 }
 
@@ -2753,13 +2756,13 @@ type GetDbInstancePlansPlanPlanConfigScaleInInput interface {
 }
 
 type GetDbInstancePlansPlanPlanConfigScaleInArgs struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime pulumi.StringInput `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime pulumi.StringInput `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus pulumi.StringInput `pulumi:"planTaskStatus"`
-	// The segment Node Num of the Plan.
+	// (String) The segment Node Num of the Plan.
 	SegmentNodeNum pulumi.StringInput `pulumi:"segmentNodeNum"`
 }
 
@@ -2814,22 +2817,22 @@ func (o GetDbInstancePlansPlanPlanConfigScaleInOutput) ToGetDbInstancePlansPlanP
 	return o
 }
 
-// The executed time of the Plan.
+// (String) The executed time of the Plan.
 func (o GetDbInstancePlansPlanPlanConfigScaleInOutput) ExecuteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleIn) string { return v.ExecuteTime }).(pulumi.StringOutput)
 }
 
-// The Cron Time of the plan.
+// (String) The Cron Time of the plan.
 func (o GetDbInstancePlansPlanPlanConfigScaleInOutput) PlanCronTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleIn) string { return v.PlanCronTime }).(pulumi.StringOutput)
 }
 
-// The Status of the plan Task.
+// (String) The Status of the plan Task.
 func (o GetDbInstancePlansPlanPlanConfigScaleInOutput) PlanTaskStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleIn) string { return v.PlanTaskStatus }).(pulumi.StringOutput)
 }
 
-// The segment Node Num of the Plan.
+// (String) The segment Node Num of the Plan.
 func (o GetDbInstancePlansPlanPlanConfigScaleInOutput) SegmentNodeNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleIn) string { return v.SegmentNodeNum }).(pulumi.StringOutput)
 }
@@ -2855,13 +2858,13 @@ func (o GetDbInstancePlansPlanPlanConfigScaleInArrayOutput) Index(i pulumi.IntIn
 }
 
 type GetDbInstancePlansPlanPlanConfigScaleOut struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime string `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime string `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus string `pulumi:"planTaskStatus"`
-	// The segment Node Num of the Plan.
+	// (String) The segment Node Num of the Plan.
 	SegmentNodeNum string `pulumi:"segmentNodeNum"`
 }
 
@@ -2877,13 +2880,13 @@ type GetDbInstancePlansPlanPlanConfigScaleOutInput interface {
 }
 
 type GetDbInstancePlansPlanPlanConfigScaleOutArgs struct {
-	// The executed time of the Plan.
+	// (String) The executed time of the Plan.
 	ExecuteTime pulumi.StringInput `pulumi:"executeTime"`
-	// The Cron Time of the plan.
+	// (String) The Cron Time of the plan.
 	PlanCronTime pulumi.StringInput `pulumi:"planCronTime"`
-	// The Status of the plan Task.
+	// (String) The Status of the plan Task.
 	PlanTaskStatus pulumi.StringInput `pulumi:"planTaskStatus"`
-	// The segment Node Num of the Plan.
+	// (String) The segment Node Num of the Plan.
 	SegmentNodeNum pulumi.StringInput `pulumi:"segmentNodeNum"`
 }
 
@@ -2938,22 +2941,22 @@ func (o GetDbInstancePlansPlanPlanConfigScaleOutOutput) ToGetDbInstancePlansPlan
 	return o
 }
 
-// The executed time of the Plan.
+// (String) The executed time of the Plan.
 func (o GetDbInstancePlansPlanPlanConfigScaleOutOutput) ExecuteTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleOut) string { return v.ExecuteTime }).(pulumi.StringOutput)
 }
 
-// The Cron Time of the plan.
+// (String) The Cron Time of the plan.
 func (o GetDbInstancePlansPlanPlanConfigScaleOutOutput) PlanCronTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleOut) string { return v.PlanCronTime }).(pulumi.StringOutput)
 }
 
-// The Status of the plan Task.
+// (String) The Status of the plan Task.
 func (o GetDbInstancePlansPlanPlanConfigScaleOutOutput) PlanTaskStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleOut) string { return v.PlanTaskStatus }).(pulumi.StringOutput)
 }
 
-// The segment Node Num of the Plan.
+// (String) The segment Node Num of the Plan.
 func (o GetDbInstancePlansPlanPlanConfigScaleOutOutput) SegmentNodeNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDbInstancePlansPlanPlanConfigScaleOut) string { return v.SegmentNodeNum }).(pulumi.StringOutput)
 }
@@ -2981,61 +2984,75 @@ func (o GetDbInstancePlansPlanPlanConfigScaleOutArrayOutput) Index(i pulumi.IntI
 type GetInstancesInstance struct {
 	// Instance availability zone.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	ChargeType       string `pulumi:"chargeType"`
-	// The connection string of the instance.
+	// (String) The billing method of the instance.
+	ChargeType string `pulumi:"chargeType"`
+	// (String) The endpoint of the instance.
 	ConnectionString string `pulumi:"connectionString"`
-	// The number of CPU cores of the computing node. Unit: Core.
+	// (String) The number of CPU cores of the computing node. Unit: Core.
 	CpuCores string `pulumi:"cpuCores"`
-	// The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
-	CreateTime   string `pulumi:"createTime"`
+	// (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The time when the instance was created.
 	CreationTime string `pulumi:"creationTime"`
-	// The db instance category. Valid values: `HighAvailability`, `Basic`.
+	// (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
 	DbInstanceCategory string `pulumi:"dbInstanceCategory"`
-	// The db instance class.
+	// (String) The db instance class.
 	DbInstanceClass string `pulumi:"dbInstanceClass"`
-	// The db instance id.
+	// (String) The db instance id.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+	// (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
 	DbInstanceMode string `pulumi:"dbInstanceMode"`
+	// (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
+	DbInstanceNetType string `pulumi:"dbInstanceNetType"`
 	// The description of the instance.
 	Description string `pulumi:"description"`
-	// The database engine used by the instance.
+	// (String) The database engine used by the instance.
 	Engine string `pulumi:"engine"`
-	// The version of the database engine used by the instance.
+	// (String) The version of the database engine used by the instance.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The ID of the db Instance.
+	// (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+	ExpireTime string `pulumi:"expireTime"`
+	// (String) The ID of the db Instance.
 	Id string `pulumi:"id"`
-	// The network type of the instance.
+	// (String) The deployment type of the instance.
+	InstanceDeployType string `pulumi:"instanceDeployType"`
+	// The network type of the instance. Supported values:
+	// - `VPC`: Virtual Private Cloud.
+	// - `Classic`: Classic network.
 	InstanceNetworkType string `pulumi:"instanceNetworkType"`
 	// The ip whitelist.
 	IpWhitelists []GetInstancesInstanceIpWhitelist `pulumi:"ipWhitelists"`
-	// The end time of the maintenance window for the instance.
+	// (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+	LockMode string `pulumi:"lockMode"`
+	// (String) The reason why the instance is locked.
+	LockReason string `pulumi:"lockReason"`
+	// (String) The end time of the maintenance window for the instance.
 	MaintainEndTime string `pulumi:"maintainEndTime"`
-	// The start time of the maintenance window for the instance.
+	// (String) The start time of the maintenance window for the instance.
 	MaintainStartTime string `pulumi:"maintainStartTime"`
-	// The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
+	// (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
 	MasterNodeNum string `pulumi:"masterNodeNum"`
-	// The memory size of the compute node.
+	// (String) The memory size of the compute node.
 	MemorySize string `pulumi:"memorySize"`
-	// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+	// (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId string `pulumi:"regionId"`
-	// Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+	// (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
 	SegNodeNum string `pulumi:"segNodeNum"`
 	// The status of the instance. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardDBInstanceCreating`, `GuardSwitching`, `Importing`, `ImportingFromOtherInstance`, `Rebooting`, `Restoring`, `Running`, `Transfering`, `TransferingToOtherInstance`.
 	Status string `pulumi:"status"`
-	// The storage capacity. Unit: GB. Value: `50` to `4000`.
+	// (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
 	StorageSize int `pulumi:"storageSize"`
-	// The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
+	// (String) The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
 	StorageType string `pulumi:"storageType"`
-	// The tags of the instance.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The ID of the VPC。.
+	// (String) The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// Used to retrieve instances belong to specified `vswitch` resources.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -3053,61 +3070,75 @@ type GetInstancesInstanceInput interface {
 type GetInstancesInstanceArgs struct {
 	// Instance availability zone.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	ChargeType       pulumi.StringInput `pulumi:"chargeType"`
-	// The connection string of the instance.
+	// (String) The billing method of the instance.
+	ChargeType pulumi.StringInput `pulumi:"chargeType"`
+	// (String) The endpoint of the instance.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The number of CPU cores of the computing node. Unit: Core.
+	// (String) The number of CPU cores of the computing node. Unit: Core.
 	CpuCores pulumi.StringInput `pulumi:"cpuCores"`
-	// The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
-	CreateTime   pulumi.StringInput `pulumi:"createTime"`
+	// (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The time when the instance was created.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// The db instance category. Valid values: `HighAvailability`, `Basic`.
+	// (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
 	DbInstanceCategory pulumi.StringInput `pulumi:"dbInstanceCategory"`
-	// The db instance class.
+	// (String) The db instance class.
 	DbInstanceClass pulumi.StringInput `pulumi:"dbInstanceClass"`
-	// The db instance id.
+	// (String) The db instance id.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+	// (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
 	DbInstanceMode pulumi.StringInput `pulumi:"dbInstanceMode"`
+	// (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
+	DbInstanceNetType pulumi.StringInput `pulumi:"dbInstanceNetType"`
 	// The description of the instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The database engine used by the instance.
+	// (String) The database engine used by the instance.
 	Engine pulumi.StringInput `pulumi:"engine"`
-	// The version of the database engine used by the instance.
+	// (String) The version of the database engine used by the instance.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// The ID of the db Instance.
+	// (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
+	// (String) The ID of the db Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The network type of the instance.
+	// (String) The deployment type of the instance.
+	InstanceDeployType pulumi.StringInput `pulumi:"instanceDeployType"`
+	// The network type of the instance. Supported values:
+	// - `VPC`: Virtual Private Cloud.
+	// - `Classic`: Classic network.
 	InstanceNetworkType pulumi.StringInput `pulumi:"instanceNetworkType"`
 	// The ip whitelist.
 	IpWhitelists GetInstancesInstanceIpWhitelistArrayInput `pulumi:"ipWhitelists"`
-	// The end time of the maintenance window for the instance.
+	// (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+	LockMode pulumi.StringInput `pulumi:"lockMode"`
+	// (String) The reason why the instance is locked.
+	LockReason pulumi.StringInput `pulumi:"lockReason"`
+	// (String) The end time of the maintenance window for the instance.
 	MaintainEndTime pulumi.StringInput `pulumi:"maintainEndTime"`
-	// The start time of the maintenance window for the instance.
+	// (String) The start time of the maintenance window for the instance.
 	MaintainStartTime pulumi.StringInput `pulumi:"maintainStartTime"`
-	// The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
+	// (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
 	MasterNodeNum pulumi.StringInput `pulumi:"masterNodeNum"`
-	// The memory size of the compute node.
+	// (String) The memory size of the compute node.
 	MemorySize pulumi.StringInput `pulumi:"memorySize"`
-	// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+	// (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+	// (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
 	SegNodeNum pulumi.StringInput `pulumi:"segNodeNum"`
 	// The status of the instance. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardDBInstanceCreating`, `GuardSwitching`, `Importing`, `ImportingFromOtherInstance`, `Rebooting`, `Restoring`, `Running`, `Transfering`, `TransferingToOtherInstance`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The storage capacity. Unit: GB. Value: `50` to `4000`.
+	// (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
 	StorageSize pulumi.IntInput `pulumi:"storageSize"`
-	// The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
+	// (String) The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
-	// The tags of the instance.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The ID of the VPC。.
+	// (String) The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// Used to retrieve instances belong to specified `vswitch` resources.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -3167,47 +3198,54 @@ func (o GetInstancesInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
+// (String) The billing method of the instance.
 func (o GetInstancesInstanceOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// The connection string of the instance.
+// (String) The endpoint of the instance.
 func (o GetInstancesInstanceOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The number of CPU cores of the computing node. Unit: Core.
+// (String) The number of CPU cores of the computing node. Unit: Core.
 func (o GetInstancesInstanceOutput) CpuCores() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CpuCores }).(pulumi.StringOutput)
 }
 
-// The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+// (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
+// (String) The time when the instance was created.
 func (o GetInstancesInstanceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// The db instance category. Valid values: `HighAvailability`, `Basic`.
+// (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
 func (o GetInstancesInstanceOutput) DbInstanceCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceCategory }).(pulumi.StringOutput)
 }
 
-// The db instance class.
+// (String) The db instance class.
 func (o GetInstancesInstanceOutput) DbInstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceClass }).(pulumi.StringOutput)
 }
 
-// The db instance id.
+// (String) The db instance id.
 func (o GetInstancesInstanceOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+// (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
 func (o GetInstancesInstanceOutput) DbInstanceMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceMode }).(pulumi.StringOutput)
+}
+
+// (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
+func (o GetInstancesInstanceOutput) DbInstanceNetType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceNetType }).(pulumi.StringOutput)
 }
 
 // The description of the instance.
@@ -3215,22 +3253,34 @@ func (o GetInstancesInstanceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The database engine used by the instance.
+// (String) The database engine used by the instance.
 func (o GetInstancesInstanceOutput) Engine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Engine }).(pulumi.StringOutput)
 }
 
-// The version of the database engine used by the instance.
+// (String) The version of the database engine used by the instance.
 func (o GetInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The ID of the db Instance.
+// (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+func (o GetInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the db Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The network type of the instance.
+// (String) The deployment type of the instance.
+func (o GetInstancesInstanceOutput) InstanceDeployType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceDeployType }).(pulumi.StringOutput)
+}
+
+// The network type of the instance. Supported values:
+// - `VPC`: Virtual Private Cloud.
+// - `Classic`: Classic network.
 func (o GetInstancesInstanceOutput) InstanceNetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceNetworkType }).(pulumi.StringOutput)
 }
@@ -3240,37 +3290,47 @@ func (o GetInstancesInstanceOutput) IpWhitelists() GetInstancesInstanceIpWhiteli
 	return o.ApplyT(func(v GetInstancesInstance) []GetInstancesInstanceIpWhitelist { return v.IpWhitelists }).(GetInstancesInstanceIpWhitelistArrayOutput)
 }
 
-// The end time of the maintenance window for the instance.
+// (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+func (o GetInstancesInstanceOutput) LockMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.LockMode }).(pulumi.StringOutput)
+}
+
+// (String) The reason why the instance is locked.
+func (o GetInstancesInstanceOutput) LockReason() pulumi.StringOutput {
+	return o.ApplyT(func(v GetInstancesInstance) string { return v.LockReason }).(pulumi.StringOutput)
+}
+
+// (String) The end time of the maintenance window for the instance.
 func (o GetInstancesInstanceOutput) MaintainEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MaintainEndTime }).(pulumi.StringOutput)
 }
 
-// The start time of the maintenance window for the instance.
+// (String) The start time of the maintenance window for the instance.
 func (o GetInstancesInstanceOutput) MaintainStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MaintainStartTime }).(pulumi.StringOutput)
 }
 
-// The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
+// (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
 func (o GetInstancesInstanceOutput) MasterNodeNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MasterNodeNum }).(pulumi.StringOutput)
 }
 
-// The memory size of the compute node.
+// (String) The memory size of the compute node.
 func (o GetInstancesInstanceOutput) MemorySize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MemorySize }).(pulumi.StringOutput)
 }
 
-// The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+// (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Region ID the instance belongs to.
+// (String) Region ID the instance belongs to.
 func (o GetInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+// (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
 func (o GetInstancesInstanceOutput) SegNodeNum() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SegNodeNum }).(pulumi.StringOutput)
 }
@@ -3280,32 +3340,32 @@ func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The storage capacity. Unit: GB. Value: `50` to `4000`.
+// (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
 func (o GetInstancesInstanceOutput) StorageSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.StorageSize }).(pulumi.IntOutput)
 }
 
-// The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
+// (String) The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
 func (o GetInstancesInstanceOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// The tags of the instance.
+// A mapping of tags to assign to the resource.
 func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The ID of the VPC。.
+// (String) The ID of the VPC.
 func (o GetInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// Used to retrieve instances belong to specified `vswitch` resources.
 func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID of the instance.
+// (String) The zone ID of the instance.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -3331,11 +3391,11 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetInstancesInstanceIpWhitelist struct {
-	// The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
+	// (String) The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
 	IpGroupAttribute string `pulumi:"ipGroupAttribute"`
-	// IP whitelist group name
+	// (String) IP whitelist group name.
 	IpGroupName string `pulumi:"ipGroupName"`
-	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
+	// (String) List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
 	SecurityIpList string `pulumi:"securityIpList"`
 }
 
@@ -3351,11 +3411,11 @@ type GetInstancesInstanceIpWhitelistInput interface {
 }
 
 type GetInstancesInstanceIpWhitelistArgs struct {
-	// The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
+	// (String) The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
 	IpGroupAttribute pulumi.StringInput `pulumi:"ipGroupAttribute"`
-	// IP whitelist group name
+	// (String) IP whitelist group name.
 	IpGroupName pulumi.StringInput `pulumi:"ipGroupName"`
-	// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
+	// (String) List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
 	SecurityIpList pulumi.StringInput `pulumi:"securityIpList"`
 }
 
@@ -3410,17 +3470,17 @@ func (o GetInstancesInstanceIpWhitelistOutput) ToGetInstancesInstanceIpWhitelist
 	return o
 }
 
-// The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
+// (String) The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
 func (o GetInstancesInstanceIpWhitelistOutput) IpGroupAttribute() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceIpWhitelist) string { return v.IpGroupAttribute }).(pulumi.StringOutput)
 }
 
-// IP whitelist group name
+// (String) IP whitelist group name.
 func (o GetInstancesInstanceIpWhitelistOutput) IpGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceIpWhitelist) string { return v.IpGroupName }).(pulumi.StringOutput)
 }
 
-// List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
+// (String) List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
 func (o GetInstancesInstanceIpWhitelistOutput) SecurityIpList() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstanceIpWhitelist) string { return v.SecurityIpList }).(pulumi.StringOutput)
 }
@@ -3448,17 +3508,17 @@ func (o GetInstancesInstanceIpWhitelistArrayOutput) Index(i pulumi.IntInput) Get
 type GetLogBackupsLogbackup struct {
 	// The ID of the Master node of the instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	LogBackupId string `pulumi:"logBackupId"`
-	// Log file name (OSS path).
+	// (String) Log file name (OSS path).
 	LogFileName string `pulumi:"logFileName"`
-	// Size of the backup log file. Unit: Byte.
+	// (Int) Size of the backup log file. Unit: Byte.
 	LogFileSize int `pulumi:"logFileSize"`
-	// The log timestamp.
+	// (String) The log timestamp.
 	LogTime string `pulumi:"logTime"`
-	// Total number of records.
+	// (Int) Total number of records.
 	RecordTotal int `pulumi:"recordTotal"`
-	// The node name.
+	// (String) The node name.
 	SegmentName string `pulumi:"segmentName"`
 }
 
@@ -3476,17 +3536,17 @@ type GetLogBackupsLogbackupInput interface {
 type GetLogBackupsLogbackupArgs struct {
 	// The ID of the Master node of the instance.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	LogBackupId pulumi.StringInput `pulumi:"logBackupId"`
-	// Log file name (OSS path).
+	// (String) Log file name (OSS path).
 	LogFileName pulumi.StringInput `pulumi:"logFileName"`
-	// Size of the backup log file. Unit: Byte.
+	// (Int) Size of the backup log file. Unit: Byte.
 	LogFileSize pulumi.IntInput `pulumi:"logFileSize"`
-	// The log timestamp.
+	// (String) The log timestamp.
 	LogTime pulumi.StringInput `pulumi:"logTime"`
-	// Total number of records.
+	// (Int) Total number of records.
 	RecordTotal pulumi.IntInput `pulumi:"recordTotal"`
-	// The node name.
+	// (String) The node name.
 	SegmentName pulumi.StringInput `pulumi:"segmentName"`
 }
 
@@ -3546,32 +3606,32 @@ func (o GetLogBackupsLogbackupOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogBackupsLogbackup) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetLogBackupsLogbackupOutput) LogBackupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogBackupsLogbackup) string { return v.LogBackupId }).(pulumi.StringOutput)
 }
 
-// Log file name (OSS path).
+// (String) Log file name (OSS path).
 func (o GetLogBackupsLogbackupOutput) LogFileName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogBackupsLogbackup) string { return v.LogFileName }).(pulumi.StringOutput)
 }
 
-// Size of the backup log file. Unit: Byte.
+// (Int) Size of the backup log file. Unit: Byte.
 func (o GetLogBackupsLogbackupOutput) LogFileSize() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLogBackupsLogbackup) int { return v.LogFileSize }).(pulumi.IntOutput)
 }
 
-// The log timestamp.
+// (String) The log timestamp.
 func (o GetLogBackupsLogbackupOutput) LogTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogBackupsLogbackup) string { return v.LogTime }).(pulumi.StringOutput)
 }
 
-// Total number of records.
+// (Int) Total number of records.
 func (o GetLogBackupsLogbackupOutput) RecordTotal() pulumi.IntOutput {
 	return o.ApplyT(func(v GetLogBackupsLogbackup) int { return v.RecordTotal }).(pulumi.IntOutput)
 }
 
-// The node name.
+// (String) The node name.
 func (o GetLogBackupsLogbackupOutput) SegmentName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogBackupsLogbackup) string { return v.SegmentName }).(pulumi.StringOutput)
 }
@@ -3597,9 +3657,9 @@ func (o GetLogBackupsLogbackupArrayOutput) Index(i pulumi.IntInput) GetLogBackup
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -3615,9 +3675,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -3672,12 +3732,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }

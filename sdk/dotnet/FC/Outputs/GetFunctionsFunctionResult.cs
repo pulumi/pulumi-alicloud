@@ -14,75 +14,75 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetFunctionsFunctionResult
     {
         /// <summary>
-        /// The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+        /// (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
         /// </summary>
         public readonly int CaPort;
         /// <summary>
-        /// Checksum (crc64) of the function code.
+        /// (String) Checksum (crc64) of the function code.
         /// </summary>
         public readonly string CodeChecksum;
         /// <summary>
-        /// Function code size in bytes.
+        /// (Int) Function code size in bytes.
         /// </summary>
         public readonly int CodeSize;
         /// <summary>
-        /// Function creation time.
+        /// (String) Function creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// The configuration for custom container runtime. It contains following attributes:
+        /// (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
         /// </summary>
         public readonly Outputs.GetFunctionsFunctionCustomContainerConfigResult? CustomContainerConfig;
         /// <summary>
-        /// Function description.
+        /// (String) Function description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// A map that defines environment variables for the function.
+        /// (Map) A map that defines environment variables for the function.
         /// </summary>
         public readonly ImmutableDictionary<string, string> EnvironmentVariables;
         /// <summary>
-        /// Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+        /// (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
         /// </summary>
         public readonly string Handler;
         /// <summary>
-        /// Function ID.
+        /// (String) Function ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The maximum length of time, in seconds, that the function's initialization should be run for.
+        /// (Int) The maximum length of time, in seconds, that the function's initialization should be run for.
         /// </summary>
         public readonly int InitializationTimeout;
         /// <summary>
-        /// The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+        /// (String) The entry point of the function's [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
         /// </summary>
         public readonly string Initializer;
         /// <summary>
-        /// The maximum number of requests can be executed concurrently within the single function instance.
+        /// (Int) The maximum number of requests can be executed concurrently within the single function instance.
         /// </summary>
         public readonly int InstanceConcurrency;
         /// <summary>
-        /// The instance type of the function.
+        /// (String) The instance type of the function.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Function last modification time.
+        /// (String) Function last modification time.
         /// </summary>
         public readonly string LastModificationTime;
         /// <summary>
-        /// Amount of memory in MB the function can use at runtime.
+        /// (Int) Amount of memory in MB the function can use at runtime.
         /// </summary>
         public readonly int MemorySize;
         /// <summary>
-        /// Function name.
+        /// (String) Function name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+        /// (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
         /// </summary>
         public readonly string Runtime;
         /// <summary>
-        /// Maximum amount of time the function can run in seconds.
+        /// (Int) Maximum amount of time the function can run in seconds.
         /// </summary>
         public readonly int Timeout;
 

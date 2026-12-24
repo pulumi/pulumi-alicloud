@@ -46,14 +46,14 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+     * (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+     * @return (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -129,7 +129,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+         * @param status (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class SnapshotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
+         * @param status (String) The status of the snapshot. Valid values: `Progressing`, `Accomplished` and `Failed`.
          * 
          * @return builder
          * 

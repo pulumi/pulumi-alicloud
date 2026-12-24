@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// 
     /// &gt; **NOTE:** Available since v1.194.0.
     /// 
-    /// &gt; **NOTE** Since v1.276.0. Set `NewOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
+    /// &gt; **NOTE:** Since v1.276.0. Set `NewOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
     ///   If you want manged the policy order in parallel **do not** set the `NewOrder`, instead use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` manage the policy order.
     /// 
     /// ## Example Usage
@@ -90,13 +90,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> AclAction { get; private set; } = null!;
 
         /// <summary>
-        /// Access control over VPC firewalls strategy unique identifier.
+        /// (String) Access control over VPC firewalls strategy unique identifier.
         /// </summary>
         [Output("aclUuid")]
         public Output<string> AclUuid { get; private set; } = null!;
 
         /// <summary>
-        /// Policy specifies the application ID.
+        /// (String) Policy specifies the application ID.
         /// </summary>
         [Output("applicationId")]
         public Output<string> ApplicationId { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<ImmutableArray<string>> ApplicationNameLists { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.267.0) The time when the policy was created.
+        /// (Int, Available since v1.267.0) The time when the policy was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// <summary>
         /// The destination port in the access control policy.
         /// 
-        /// -&gt;**Note:** If `DestPortType` is set to `Port`, `DestPort` is mandatory.
+        /// &gt; **NOTE:** If `DestPortType` is set to `Port`, `DestPort` is mandatory.
         /// </summary>
         [Output("destPort")]
         public Output<string> DestPort { get; private set; } = null!;
@@ -138,13 +138,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// <summary>
         /// Access control policy in the access traffic of the destination port address book name.
         /// 
-        /// -&gt;**Note:** If `DestPortType` is set to `Group`, `DestPortGroup` is mandatory.
+        /// &gt; **NOTE:** If `DestPortType` is set to `Group`, `DestPortGroup` is mandatory.
         /// </summary>
         [Output("destPortGroup")]
         public Output<string?> DestPortGroup { get; private set; } = null!;
 
         /// <summary>
-        /// Port Address Book port list.
+        /// (List) Port Address Book port list.
         /// </summary>
         [Output("destPortGroupPorts")]
         public Output<ImmutableArray<string>> DestPortGroupPorts { get; private set; } = null!;
@@ -165,13 +165,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> Destination { get; private set; } = null!;
 
         /// <summary>
-        /// Destination address book defined in the address list.
+        /// (List) Destination address book defined in the address list.
         /// </summary>
         [Output("destinationGroupCidrs")]
         public Output<ImmutableArray<string>> DestinationGroupCidrs { get; private set; } = null!;
 
         /// <summary>
-        /// The destination address book type in the access control policy.
+        /// (String) The destination address book type in the access control policy.
         /// </summary>
         [Output("destinationGroupType")]
         public Output<string> DestinationGroupType { get; private set; } = null!;
@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<int?> EndTime { get; private set; } = null!;
 
         /// <summary>
-        /// Control strategy of hits per second.
+        /// (Int) Control strategy of hits per second.
         /// </summary>
         [Output("hitTimes")]
         public Output<int> HitTimes { get; private set; } = null!;
@@ -263,13 +263,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> Source { get; private set; } = null!;
 
         /// <summary>
-        /// SOURCE address of the address list.
+        /// (List) SOURCE address of the address list.
         /// </summary>
         [Output("sourceGroupCidrs")]
         public Output<ImmutableArray<string>> SourceGroupCidrs { get; private set; } = null!;
 
         /// <summary>
-        /// The source address type in the access control policy.
+        /// (String) The source address type in the access control policy.
         /// </summary>
         [Output("sourceGroupType")]
         public Output<string> SourceGroupType { get; private set; } = null!;
@@ -375,7 +375,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// <summary>
         /// The destination port in the access control policy.
         /// 
-        /// -&gt;**Note:** If `DestPortType` is set to `Port`, `DestPort` is mandatory.
+        /// &gt; **NOTE:** If `DestPortType` is set to `Port`, `DestPort` is mandatory.
         /// </summary>
         [Input("destPort")]
         public Input<string>? DestPort { get; set; }
@@ -383,7 +383,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// <summary>
         /// Access control policy in the access traffic of the destination port address book name.
         /// 
-        /// -&gt;**Note:** If `DestPortType` is set to `Group`, `DestPortGroup` is mandatory.
+        /// &gt; **NOTE:** If `DestPortType` is set to `Group`, `DestPortGroup` is mandatory.
         /// </summary>
         [Input("destPortGroup")]
         public Input<string>? DestPortGroup { get; set; }
@@ -524,13 +524,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? AclAction { get; set; }
 
         /// <summary>
-        /// Access control over VPC firewalls strategy unique identifier.
+        /// (String) Access control over VPC firewalls strategy unique identifier.
         /// </summary>
         [Input("aclUuid")]
         public Input<string>? AclUuid { get; set; }
 
         /// <summary>
-        /// Policy specifies the application ID.
+        /// (String) Policy specifies the application ID.
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }
@@ -556,7 +556,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         }
 
         /// <summary>
-        /// (Available since v1.267.0) The time when the policy was created.
+        /// (Int, Available since v1.267.0) The time when the policy was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -570,7 +570,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// <summary>
         /// The destination port in the access control policy.
         /// 
-        /// -&gt;**Note:** If `DestPortType` is set to `Port`, `DestPort` is mandatory.
+        /// &gt; **NOTE:** If `DestPortType` is set to `Port`, `DestPort` is mandatory.
         /// </summary>
         [Input("destPort")]
         public Input<string>? DestPort { get; set; }
@@ -578,7 +578,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// <summary>
         /// Access control policy in the access traffic of the destination port address book name.
         /// 
-        /// -&gt;**Note:** If `DestPortType` is set to `Group`, `DestPortGroup` is mandatory.
+        /// &gt; **NOTE:** If `DestPortType` is set to `Group`, `DestPortGroup` is mandatory.
         /// </summary>
         [Input("destPortGroup")]
         public Input<string>? DestPortGroup { get; set; }
@@ -587,7 +587,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         private InputList<string>? _destPortGroupPorts;
 
         /// <summary>
-        /// Port Address Book port list.
+        /// (List) Port Address Book port list.
         /// </summary>
         public InputList<string> DestPortGroupPorts
         {
@@ -614,7 +614,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         private InputList<string>? _destinationGroupCidrs;
 
         /// <summary>
-        /// Destination address book defined in the address list.
+        /// (List) Destination address book defined in the address list.
         /// </summary>
         public InputList<string> DestinationGroupCidrs
         {
@@ -623,7 +623,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         }
 
         /// <summary>
-        /// The destination address book type in the access control policy.
+        /// (String) The destination address book type in the access control policy.
         /// </summary>
         [Input("destinationGroupType")]
         public Input<string>? DestinationGroupType { get; set; }
@@ -647,7 +647,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<int>? EndTime { get; set; }
 
         /// <summary>
-        /// Control strategy of hits per second.
+        /// (Int) Control strategy of hits per second.
         /// </summary>
         [Input("hitTimes")]
         public Input<int>? HitTimes { get; set; }
@@ -724,7 +724,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         private InputList<string>? _sourceGroupCidrs;
 
         /// <summary>
-        /// SOURCE address of the address list.
+        /// (List) SOURCE address of the address list.
         /// </summary>
         public InputList<string> SourceGroupCidrs
         {
@@ -733,7 +733,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         }
 
         /// <summary>
-        /// The source address type in the access control policy.
+        /// (String) The source address type in the access control policy.
         /// </summary>
         [Input("sourceGroupType")]
         public Input<string>? SourceGroupType { get; set; }

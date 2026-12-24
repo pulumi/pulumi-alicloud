@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class LoadBalancerLoadBalancerBillingConfig
     {
         /// <summary>
-        /// Pay Type
+        /// Pay Type. Valid values: `PayAsYouGo`.
         /// </summary>
         public readonly string PayType;
 

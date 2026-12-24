@@ -119,13 +119,13 @@ class _TransitRouterRouteTableState:
         Input properties used for looking up and filtering TransitRouterRouteTable resources.
 
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
-        :param pulumi.Input[_builtins.str] status: The associating status of the Transit Router.
+        :param pulumi.Input[_builtins.str] status: (String) The associating status of the Transit Router.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_route_table_description: The description of the transit router route table.
-        :param pulumi.Input[_builtins.str] transit_router_route_table_id: The id of the transit router route table.
+        :param pulumi.Input[_builtins.str] transit_router_route_table_id: (String) The id of the transit router route table.
         :param pulumi.Input[_builtins.str] transit_router_route_table_name: The name of the transit router route table.
-        :param pulumi.Input[_builtins.str] transit_router_route_table_type: The type of the transit router route table. Valid values: `Custom`, `System`.
+        :param pulumi.Input[_builtins.str] transit_router_route_table_type: (String) The type of the transit router route table. Valid values: `Custom`, `System`.
         """
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
@@ -160,7 +160,7 @@ class _TransitRouterRouteTableState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The associating status of the Transit Router.
+        (String) The associating status of the Transit Router.
         """
         return pulumi.get(self, "status")
 
@@ -208,7 +208,7 @@ class _TransitRouterRouteTableState:
     @pulumi.getter(name="transitRouterRouteTableId")
     def transit_router_route_table_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of the transit router route table.
+        (String) The id of the transit router route table.
         """
         return pulumi.get(self, "transit_router_route_table_id")
 
@@ -232,7 +232,7 @@ class _TransitRouterRouteTableState:
     @pulumi.getter(name="transitRouterRouteTableType")
     def transit_router_route_table_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the transit router route table. Valid values: `Custom`, `System`.
+        (String) The type of the transit router route table. Valid values: `Custom`, `System`.
         """
         return pulumi.get(self, "transit_router_route_table_type")
 
@@ -398,13 +398,13 @@ class TransitRouterRouteTable(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: The dry run.
-        :param pulumi.Input[_builtins.str] status: The associating status of the Transit Router.
+        :param pulumi.Input[_builtins.str] status: (String) The associating status of the Transit Router.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the transit router.
         :param pulumi.Input[_builtins.str] transit_router_route_table_description: The description of the transit router route table.
-        :param pulumi.Input[_builtins.str] transit_router_route_table_id: The id of the transit router route table.
+        :param pulumi.Input[_builtins.str] transit_router_route_table_id: (String) The id of the transit router route table.
         :param pulumi.Input[_builtins.str] transit_router_route_table_name: The name of the transit router route table.
-        :param pulumi.Input[_builtins.str] transit_router_route_table_type: The type of the transit router route table. Valid values: `Custom`, `System`.
+        :param pulumi.Input[_builtins.str] transit_router_route_table_type: (String) The type of the transit router route table. Valid values: `Custom`, `System`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -454,7 +454,7 @@ class TransitRouterRouteTable(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The associating status of the Transit Router.
+        (String) The associating status of the Transit Router.
         """
         return pulumi.get(self, "status")
 
@@ -486,7 +486,7 @@ class TransitRouterRouteTable(pulumi.CustomResource):
     @pulumi.getter(name="transitRouterRouteTableId")
     def transit_router_route_table_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of the transit router route table.
+        (String) The id of the transit router route table.
         """
         return pulumi.get(self, "transit_router_route_table_id")
 
@@ -502,7 +502,7 @@ class TransitRouterRouteTable(pulumi.CustomResource):
     @pulumi.getter(name="transitRouterRouteTableType")
     def transit_router_route_table_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the transit router route table. Valid values: `Custom`, `System`.
+        (String) The type of the transit router route table. Valid values: `Custom`, `System`.
         """
         return pulumi.get(self, "transit_router_route_table_type")
 

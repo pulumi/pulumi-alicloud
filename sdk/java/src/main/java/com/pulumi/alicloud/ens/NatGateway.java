@@ -97,14 +97,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ens/natGateway:NatGateway")
 public class NatGateway extends com.pulumi.resources.CustomResource {
     /**
-     * Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+     * (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     public Output<String> createTime() {
@@ -125,28 +125,42 @@ public class NatGateway extends com.pulumi.resources.CustomResource {
         return this.ensRegionId;
     }
     /**
-     * NAT specifications. Value: `enat.default`.
+     * NAT specifications. Supported values:
+     * - `enat.default`: Default NAT specification.
+     * - `enat.s1.small`: NAT s1.small specification.
+     * - `enat.s1.medium`: NAT s1.medium specification.
+     * - `enat.s2.small`: NAT s2.small specification.
+     * - `enat.s2.medium`: NAT s2.medium specification.
+     * 
+     * Default value: `enat.default`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return NAT specifications. Value: `enat.default`.
+     * @return NAT specifications. Supported values:
+     * - `enat.default`: Default NAT specification.
+     * - `enat.s1.small`: NAT s1.small specification.
+     * - `enat.s1.medium`: NAT s1.medium specification.
+     * - `enat.s2.small`: NAT s2.small specification.
+     * - `enat.s2.medium`: NAT s2.medium specification.
+     * 
+     * Default value: `enat.default`.
      * 
      */
     public Output<String> instanceType() {
         return this.instanceType;
     }
     /**
-     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with &#39;http:// &#39;or &#39;https.
+     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
      * 
      */
     @Export(name="natName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> natName;
 
     /**
-     * @return The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with &#39;http:// &#39;or &#39;https.
+     * @return The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> natName() {

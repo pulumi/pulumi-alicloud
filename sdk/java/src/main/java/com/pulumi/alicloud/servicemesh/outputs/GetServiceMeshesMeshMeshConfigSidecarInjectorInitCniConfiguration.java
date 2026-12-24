@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfiguration {
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The excluded namespace of the CNI.
+     * @return (String) The excluded namespace of the CNI.
      * 
      */
     private String excludeNamespaces;
 
     private GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfiguration() {}
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The excluded namespace of the CNI.
+     * @return (String) The excluded namespace of the CNI.
      * 
      */
     public String excludeNamespaces() {

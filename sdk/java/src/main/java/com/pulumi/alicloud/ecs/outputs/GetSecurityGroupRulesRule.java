@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetSecurityGroupRulesRule {
     /**
-     * @return The description of the rule.
+     * @return (String) The description of the rule.
      * 
      */
     private String description;
     /**
-     * @return Target IP address segment for egress authorization.
+     * @return (String) Target IP address segment for egress authorization.
      * 
      */
     private String destCidrIp;
     /**
-     * @return Target security group id for ingress authorization.
+     * @return (String) Target security group id for ingress authorization.
      * 
      */
     private String destGroupId;
     /**
-     * @return Alibaba Cloud account of the target security group.
+     * @return (String) Alibaba Cloud account of the target security group.
      * 
      */
     private String destGroupOwnerAccount;
@@ -37,70 +37,70 @@ public final class GetSecurityGroupRulesRule {
      */
     private String direction;
     /**
-     * @return The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+     * @return The IP protocol. Supported values:
      * 
      */
     private String ipProtocol;
     /**
-     * @return Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+     * @return Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
      * 
      */
     private String nicType;
     /**
-     * @return Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+     * @return Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
      * 
      */
     private String policy;
     /**
-     * @return The range of port numbers.
+     * @return (String) The range of port numbers.
      * 
      */
     private String portRange;
     /**
-     * @return Rule priority.
+     * @return (Int) Rule priority.
      * 
      */
     private Integer priority;
     /**
-     * @return Source IP address segment for ingress authorization.
+     * @return (String) Source IP address segment for ingress authorization.
      * 
      */
     private String sourceCidrIp;
     /**
-     * @return Source security group ID for ingress authorization.
+     * @return (String) Source security group ID for ingress authorization.
      * 
      */
     private String sourceGroupId;
     /**
-     * @return Alibaba Cloud account of the source security group.
+     * @return (String) Alibaba Cloud account of the source security group.
      * 
      */
     private String sourceGroupOwnerAccount;
 
     private GetSecurityGroupRulesRule() {}
     /**
-     * @return The description of the rule.
+     * @return (String) The description of the rule.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Target IP address segment for egress authorization.
+     * @return (String) Target IP address segment for egress authorization.
      * 
      */
     public String destCidrIp() {
         return this.destCidrIp;
     }
     /**
-     * @return Target security group id for ingress authorization.
+     * @return (String) Target security group id for ingress authorization.
      * 
      */
     public String destGroupId() {
         return this.destGroupId;
     }
     /**
-     * @return Alibaba Cloud account of the target security group.
+     * @return (String) Alibaba Cloud account of the target security group.
      * 
      */
     public String destGroupOwnerAccount() {
@@ -114,56 +114,56 @@ public final class GetSecurityGroupRulesRule {
         return this.direction;
     }
     /**
-     * @return The IP protocol. Valid values are: `tcp`, `udp`, `icmp`, `gre` and `all`.
+     * @return The IP protocol. Supported values:
      * 
      */
     public String ipProtocol() {
         return this.ipProtocol;
     }
     /**
-     * @return Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`.
+     * @return Refers to the network type. Can be either `internet` or `intranet`. The default value is `internet`. Valid values: `internet`, `intranet`.
      * 
      */
     public String nicType() {
         return this.nicType;
     }
     /**
-     * @return Authorization policy. Can be either `accept` or `drop`. The default value is `accept`.
+     * @return Authorization policy. Can be either `accept` or `drop`. The default value is `accept`. Valid values: `accept`, `drop`.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return The range of port numbers.
+     * @return (String) The range of port numbers.
      * 
      */
     public String portRange() {
         return this.portRange;
     }
     /**
-     * @return Rule priority.
+     * @return (Int) Rule priority.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return Source IP address segment for ingress authorization.
+     * @return (String) Source IP address segment for ingress authorization.
      * 
      */
     public String sourceCidrIp() {
         return this.sourceCidrIp;
     }
     /**
-     * @return Source security group ID for ingress authorization.
+     * @return (String) Source security group ID for ingress authorization.
      * 
      */
     public String sourceGroupId() {
         return this.sourceGroupId;
     }
     /**
-     * @return Alibaba Cloud account of the source security group.
+     * @return (String) Alibaba Cloud account of the source security group.
      * 
      */
     public String sourceGroupOwnerAccount() {

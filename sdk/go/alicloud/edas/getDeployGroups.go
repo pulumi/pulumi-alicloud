@@ -13,7 +13,7 @@ import (
 
 // This data source provides a list of EDAS deploy groups in an Alibaba Cloud account according to the specified filters.
 //
-// > **NOTE:** Available in 1.82.0+
+// > **NOTE:** Available since v1.82.0.
 //
 // ## Example Usage
 //
@@ -30,10 +30,7 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			groups, err := edas.GetDeployGroups(ctx, &edas.GetDeployGroupsArgs{
-//				AppId: "xxx",
-//				Ids: []string{
-//					"xxx",
-//				},
+//				AppId:      "xxx",
 //				OutputFile: pulumi.StringRef("groups.txt"),
 //			}, nil)
 //			if err != nil {
@@ -67,14 +64,14 @@ type GetDeployGroupsArgs struct {
 
 // A collection of values returned by getDeployGroups.
 type GetDeployGroupsResult struct {
-	// The ID of the application that you want to deploy.
+	// (String) The ID of the application that you want to deploy.
 	AppId string `pulumi:"appId"`
 	// A list of consumer group ids.
 	Groups []GetDeployGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string  `pulumi:"id"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of deploy group names.
+	// (List) A list of deploy group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -113,7 +110,7 @@ func (o GetDeployGroupsResultOutput) ToGetDeployGroupsResultOutputWithContext(ct
 	return o
 }
 
-// The ID of the application that you want to deploy.
+// (String) The ID of the application that you want to deploy.
 func (o GetDeployGroupsResultOutput) AppId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDeployGroupsResult) string { return v.AppId }).(pulumi.StringOutput)
 }
@@ -132,7 +129,7 @@ func (o GetDeployGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDeployGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of deploy group names.
+// (List) A list of deploy group names.
 func (o GetDeployGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetDeployGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

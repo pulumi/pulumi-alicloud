@@ -34,9 +34,10 @@ class CommonBandwithPackageAttachmentArgs:
                
                > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
         :param pulumi.Input[_builtins.str] bandwidth_package_bandwidth: The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+               
                > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidth_package_bandwidth` to `Cancelled`.
         :param pulumi.Input[_builtins.bool] cancel_common_bandwidth_package_ip_bandwidth: . Field `cancel_common_bandwidth_package_ip_bandwidth` has been deprecated from provider version 1.261.0. Replace with `bandwidth_package_bandwidth` = `"Cancelled"`.
-        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         """
         pulumi.set(__self__, "bandwidth_package_id", bandwidth_package_id)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -83,6 +84,7 @@ class CommonBandwithPackageAttachmentArgs:
     def bandwidth_package_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+
         > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidth_package_bandwidth` to `Cancelled`.
         """
         return pulumi.get(self, "bandwidth_package_bandwidth")
@@ -108,7 +110,7 @@ class CommonBandwithPackageAttachmentArgs:
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         """
         return pulumi.get(self, "ip_type")
 
@@ -130,6 +132,7 @@ class _CommonBandwithPackageAttachmentState:
         Input properties used for looking up and filtering CommonBandwithPackageAttachment resources.
 
         :param pulumi.Input[_builtins.str] bandwidth_package_bandwidth: The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+               
                > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidth_package_bandwidth` to `Cancelled`.
         :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Internet Shared Bandwidth instance.
         :param pulumi.Input[_builtins.bool] cancel_common_bandwidth_package_ip_bandwidth: . Field `cancel_common_bandwidth_package_ip_bandwidth` has been deprecated from provider version 1.261.0. Replace with `bandwidth_package_bandwidth` = `"Cancelled"`.
@@ -138,8 +141,8 @@ class _CommonBandwithPackageAttachmentState:
                You can specify up to 50 EIP IDs. Separate multiple IDs with commas (,).
                
                > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
-        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
-        :param pulumi.Input[_builtins.str] status: The status of the Internet Shared Bandwidth instance.
+        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Internet Shared Bandwidth instance.
         """
         if bandwidth_package_bandwidth is not None:
             pulumi.set(__self__, "bandwidth_package_bandwidth", bandwidth_package_bandwidth)
@@ -162,6 +165,7 @@ class _CommonBandwithPackageAttachmentState:
     def bandwidth_package_bandwidth(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+
         > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidth_package_bandwidth` to `Cancelled`.
         """
         return pulumi.get(self, "bandwidth_package_bandwidth")
@@ -215,7 +219,7 @@ class _CommonBandwithPackageAttachmentState:
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         """
         return pulumi.get(self, "ip_type")
 
@@ -227,7 +231,7 @@ class _CommonBandwithPackageAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Internet Shared Bandwidth instance.
+        (String) The status of the Internet Shared Bandwidth instance.
         """
         return pulumi.get(self, "status")
 
@@ -300,6 +304,7 @@ class CommonBandwithPackageAttachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bandwidth_package_bandwidth: The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+               
                > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidth_package_bandwidth` to `Cancelled`.
         :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Internet Shared Bandwidth instance.
         :param pulumi.Input[_builtins.bool] cancel_common_bandwidth_package_ip_bandwidth: . Field `cancel_common_bandwidth_package_ip_bandwidth` has been deprecated from provider version 1.261.0. Replace with `bandwidth_package_bandwidth` = `"Cancelled"`.
@@ -308,7 +313,7 @@ class CommonBandwithPackageAttachment(pulumi.CustomResource):
                You can specify up to 50 EIP IDs. Separate multiple IDs with commas (,).
                
                > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
-        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         """
         ...
     @overload
@@ -428,6 +433,7 @@ class CommonBandwithPackageAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bandwidth_package_bandwidth: The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+               
                > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidth_package_bandwidth` to `Cancelled`.
         :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the Internet Shared Bandwidth instance.
         :param pulumi.Input[_builtins.bool] cancel_common_bandwidth_package_ip_bandwidth: . Field `cancel_common_bandwidth_package_ip_bandwidth` has been deprecated from provider version 1.261.0. Replace with `bandwidth_package_bandwidth` = `"Cancelled"`.
@@ -436,8 +442,8 @@ class CommonBandwithPackageAttachment(pulumi.CustomResource):
                You can specify up to 50 EIP IDs. Separate multiple IDs with commas (,).
                
                > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
-        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
-        :param pulumi.Input[_builtins.str] status: The status of the Internet Shared Bandwidth instance.
+        :param pulumi.Input[_builtins.str] ip_type: The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Internet Shared Bandwidth instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -474,6 +480,7 @@ class CommonBandwithPackageAttachment(pulumi.CustomResource):
     def bandwidth_package_bandwidth(self) -> pulumi.Output[_builtins.str]:
         """
         The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+
         > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidth_package_bandwidth` to `Cancelled`.
         """
         return pulumi.get(self, "bandwidth_package_bandwidth")
@@ -511,7 +518,7 @@ class CommonBandwithPackageAttachment(pulumi.CustomResource):
     @pulumi.getter(name="ipType")
     def ip_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+        The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
         """
         return pulumi.get(self, "ip_type")
 
@@ -519,7 +526,7 @@ class CommonBandwithPackageAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Internet Shared Bandwidth instance.
+        (String) The status of the Internet Shared Bandwidth instance.
         """
         return pulumi.get(self, "status")
 

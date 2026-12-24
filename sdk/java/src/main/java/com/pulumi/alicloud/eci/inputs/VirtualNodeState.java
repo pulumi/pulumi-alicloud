@@ -35,14 +35,18 @@ public final class VirtualNodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * Whether to enable public network.
+     * 
+     * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      * 
      */
     @Import(name="enablePublicNetwork")
     private @Nullable Output<Boolean> enablePublicNetwork;
 
     /**
-     * @return Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+     * @return Whether to enable public network.
+     * 
+     * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
      * 
      */
     public Optional<Output<Boolean>> enablePublicNetwork() {
@@ -95,14 +99,14 @@ public final class VirtualNodeState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+     * (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+     * @return (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -240,7 +244,9 @@ public final class VirtualNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enablePublicNetwork Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+         * @param enablePublicNetwork Whether to enable public network.
+         * 
+         * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
          * 
          * @return builder
          * 
@@ -251,7 +257,9 @@ public final class VirtualNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param enablePublicNetwork Whether to enable public network. **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
+         * @param enablePublicNetwork Whether to enable public network.
+         * 
+         * &gt; **NOTE:** If `eipInstanceId` is not configured and `enablePublicNetwork` is true, the system will create an elastic public network IP.
          * 
          * @return builder
          * 
@@ -324,7 +332,7 @@ public final class VirtualNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+         * @param status (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
          * 
          * @return builder
          * 
@@ -335,7 +343,7 @@ public final class VirtualNodeState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
+         * @param status (String) The Status of the virtual node. Valid values: `Cleaned`, `Failed`, `Pending`, `Ready`.
          * 
          * @return builder
          * 

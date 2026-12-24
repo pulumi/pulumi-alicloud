@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesServiceOutlierDetectionConfig {
     /**
-     * @return Base ejection time.
+     * @return (Int) Base ejection time.
      * 
      */
     private Integer baseEjectionTime;
     /**
-     * @return Whether to enable outlier detection.
+     * @return (Bool) Whether to enable outlier detection.
      * 
      */
     private Boolean enable;
     /**
-     * @return Failure percentage minimum hosts.
+     * @return (Int) Failure percentage minimum hosts.
      * 
      */
     private Integer failurePercentageMinimumHosts;
     /**
-     * @return Failure percentage threshold.
+     * @return (Int) Failure percentage threshold.
      * 
      */
     private Integer failurePercentageThreshold;
     /**
-     * @return Detection interval.
+     * @return (Int) Detection interval.
      * 
      */
     private Integer interval;
 
     private GetServicesServiceOutlierDetectionConfig() {}
     /**
-     * @return Base ejection time.
+     * @return (Int) Base ejection time.
      * 
      */
     public Integer baseEjectionTime() {
         return this.baseEjectionTime;
     }
     /**
-     * @return Whether to enable outlier detection.
+     * @return (Bool) Whether to enable outlier detection.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return Failure percentage minimum hosts.
+     * @return (Int) Failure percentage minimum hosts.
      * 
      */
     public Integer failurePercentageMinimumHosts() {
         return this.failurePercentageMinimumHosts;
     }
     /**
-     * @return Failure percentage threshold.
+     * @return (Int) Failure percentage threshold.
      * 
      */
     public Integer failurePercentageThreshold() {
         return this.failurePercentageThreshold;
     }
     /**
-     * @return Detection interval.
+     * @return (Int) Detection interval.
      * 
      */
     public Integer interval() {

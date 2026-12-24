@@ -21,24 +21,24 @@ public final class GetIpsecServersResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The name of the IPsec server.
+     * @return (String) The name of the IPsec server.
      * 
      */
     private @Nullable String ipsecServerName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Ipsec Server names.
+     * @return (List) A list of Ipsec Server names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Vpn Ipsec Servers. Each element contains the following attributes:
+     * @return A list of Vpn Ipsec Servers.
      * 
      */
     private List<GetIpsecServersServer> servers;
     /**
-     * @return The ID of the VPN gateway.
+     * @return (String) The ID of the VPN gateway.
      * 
      */
     private @Nullable String vpnGatewayId;
@@ -55,7 +55,7 @@ public final class GetIpsecServersResult {
         return this.ids;
     }
     /**
-     * @return The name of the IPsec server.
+     * @return (String) The name of the IPsec server.
      * 
      */
     public Optional<String> ipsecServerName() {
@@ -65,7 +65,7 @@ public final class GetIpsecServersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Ipsec Server names.
+     * @return (List) A list of Ipsec Server names.
      * 
      */
     public List<String> names() {
@@ -75,14 +75,14 @@ public final class GetIpsecServersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Vpn Ipsec Servers. Each element contains the following attributes:
+     * @return A list of Vpn Ipsec Servers.
      * 
      */
     public List<GetIpsecServersServer> servers() {
         return this.servers;
     }
     /**
-     * @return The ID of the VPN gateway.
+     * @return (String) The ID of the VPN gateway.
      * 
      */
     public Optional<String> vpnGatewayId() {

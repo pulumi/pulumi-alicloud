@@ -72,7 +72,7 @@ import (
 type BatchTask struct {
 	pulumi.CustomResourceState
 
-	// The ID of the batch operation returned by the API.
+	// (String) The ID of the batch operation returned by the API.
 	BatchId pulumi.StringOutput `pulumi:"batchId"`
 	// A list of PolarDB application IDs to which the task will be applied.
 	InstanceIds pulumi.StringArrayOutput `pulumi:"instanceIds"`
@@ -82,7 +82,7 @@ type BatchTask struct {
 	TaskName pulumi.StringPtrOutput `pulumi:"taskName"`
 	// The parameters for the task. See `taskParams` below.
 	TaskParams BatchTaskTaskParamArrayOutput `pulumi:"taskParams"`
-	// The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+	// (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
 	TaskStatus pulumi.StringOutput `pulumi:"taskStatus"`
 	// The type of the batch task. Valid values: `polarclawInstallSkills`, `polarclawUninstallSkills`.
 	TaskType pulumi.StringOutput `pulumi:"taskType"`
@@ -127,7 +127,7 @@ func GetBatchTask(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BatchTask resources.
 type batchTaskState struct {
-	// The ID of the batch operation returned by the API.
+	// (String) The ID of the batch operation returned by the API.
 	BatchId *string `pulumi:"batchId"`
 	// A list of PolarDB application IDs to which the task will be applied.
 	InstanceIds []string `pulumi:"instanceIds"`
@@ -137,14 +137,14 @@ type batchTaskState struct {
 	TaskName *string `pulumi:"taskName"`
 	// The parameters for the task. See `taskParams` below.
 	TaskParams []BatchTaskTaskParam `pulumi:"taskParams"`
-	// The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+	// (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
 	TaskStatus *string `pulumi:"taskStatus"`
 	// The type of the batch task. Valid values: `polarclawInstallSkills`, `polarclawUninstallSkills`.
 	TaskType *string `pulumi:"taskType"`
 }
 
 type BatchTaskState struct {
-	// The ID of the batch operation returned by the API.
+	// (String) The ID of the batch operation returned by the API.
 	BatchId pulumi.StringPtrInput
 	// A list of PolarDB application IDs to which the task will be applied.
 	InstanceIds pulumi.StringArrayInput
@@ -154,7 +154,7 @@ type BatchTaskState struct {
 	TaskName pulumi.StringPtrInput
 	// The parameters for the task. See `taskParams` below.
 	TaskParams BatchTaskTaskParamArrayInput
-	// The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+	// (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
 	TaskStatus pulumi.StringPtrInput
 	// The type of the batch task. Valid values: `polarclawInstallSkills`, `polarclawUninstallSkills`.
 	TaskType pulumi.StringPtrInput
@@ -284,7 +284,7 @@ func (o BatchTaskOutput) ToBatchTaskOutputWithContext(ctx context.Context) Batch
 	return o
 }
 
-// The ID of the batch operation returned by the API.
+// (String) The ID of the batch operation returned by the API.
 func (o BatchTaskOutput) BatchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BatchTask) pulumi.StringOutput { return v.BatchId }).(pulumi.StringOutput)
 }
@@ -309,7 +309,7 @@ func (o BatchTaskOutput) TaskParams() BatchTaskTaskParamArrayOutput {
 	return o.ApplyT(func(v *BatchTask) BatchTaskTaskParamArrayOutput { return v.TaskParams }).(BatchTaskTaskParamArrayOutput)
 }
 
-// The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+// (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
 func (o BatchTaskOutput) TaskStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *BatchTask) pulumi.StringOutput { return v.TaskStatus }).(pulumi.StringOutput)
 }

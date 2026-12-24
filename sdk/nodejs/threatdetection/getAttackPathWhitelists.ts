@@ -100,22 +100,22 @@ export interface GetAttackPathWhitelistsResult {
      */
     readonly id: string;
     /**
-     * A list of Attack Path Whitelist IDs.
+     * (List) A list of Attack Path Whitelist IDs.
      */
     readonly ids: string[];
     readonly lang?: string;
     readonly outputFile?: string;
     readonly pathNameDesc?: string;
     /**
-     * The path type of the whitelist.
+     * (String) The path type of the whitelist.
      */
     readonly pathType?: string;
     /**
-     * The name of the whitelist.
+     * (String) The name of the whitelist.
      */
     readonly whitelistName?: string;
     /**
-     * A list of Attack Path Whitelist Entries. Each element contains the following attributes:
+     * A list of Attack Path Whitelist Entries.
      */
     readonly whitelists: outputs.threatdetection.GetAttackPathWhitelistsWhitelist[];
 }

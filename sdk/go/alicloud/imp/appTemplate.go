@@ -14,9 +14,9 @@ import (
 
 // Provides a Apsara Agile Live (IMP) App Template resource.
 //
-// For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://help.aliyun.com/document_detail/270121.html).
+// For information about Apsara Agile Live (IMP) App Template and how to use it, see [What is App Template](https://www.alibabacloud.com/help/doc-detail/270121.html).
 //
-// > **NOTE:** Available in v1.137.0+.
+// > **NOTE:** Available since v1.137.0.
 //
 // ## Example Usage
 //
@@ -66,17 +66,17 @@ type AppTemplate struct {
 
 	// The name of the resource.
 	AppTemplateName pulumi.StringOutput `pulumi:"appTemplateName"`
-	// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+	// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
 	ComponentLists pulumi.StringArrayOutput `pulumi:"componentLists"`
-	// Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+	// Configuration list. It have several default configs after the resource is created. See `configList` below.
 	ConfigLists AppTemplateConfigListArrayOutput `pulumi:"configLists"`
 	// Integration mode. Valid values:
-	// * paasSDK: Integrated SDK.
-	// * standardRoom: Model Room.
+	// * `paasSDK`: Integrated SDK.
+	// * `standardRoom`: Model Room.
 	IntegrationMode pulumi.StringPtrOutput `pulumi:"integrationMode"`
-	// Application Template scenario. Valid values: ["business", "classroom"].
+	// Application Template scenario. Valid values: `business`, `classroom`.
 	Scene pulumi.StringPtrOutput `pulumi:"scene"`
-	// Application template usage status.
+	// (String) Application template usage status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -118,34 +118,34 @@ func GetAppTemplate(ctx *pulumi.Context,
 type appTemplateState struct {
 	// The name of the resource.
 	AppTemplateName *string `pulumi:"appTemplateName"`
-	// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+	// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
 	ComponentLists []string `pulumi:"componentLists"`
-	// Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+	// Configuration list. It have several default configs after the resource is created. See `configList` below.
 	ConfigLists []AppTemplateConfigList `pulumi:"configLists"`
 	// Integration mode. Valid values:
-	// * paasSDK: Integrated SDK.
-	// * standardRoom: Model Room.
+	// * `paasSDK`: Integrated SDK.
+	// * `standardRoom`: Model Room.
 	IntegrationMode *string `pulumi:"integrationMode"`
-	// Application Template scenario. Valid values: ["business", "classroom"].
+	// Application Template scenario. Valid values: `business`, `classroom`.
 	Scene *string `pulumi:"scene"`
-	// Application template usage status.
+	// (String) Application template usage status.
 	Status *string `pulumi:"status"`
 }
 
 type AppTemplateState struct {
 	// The name of the resource.
 	AppTemplateName pulumi.StringPtrInput
-	// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+	// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
 	ComponentLists pulumi.StringArrayInput
-	// Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+	// Configuration list. It have several default configs after the resource is created. See `configList` below.
 	ConfigLists AppTemplateConfigListArrayInput
 	// Integration mode. Valid values:
-	// * paasSDK: Integrated SDK.
-	// * standardRoom: Model Room.
+	// * `paasSDK`: Integrated SDK.
+	// * `standardRoom`: Model Room.
 	IntegrationMode pulumi.StringPtrInput
-	// Application Template scenario. Valid values: ["business", "classroom"].
+	// Application Template scenario. Valid values: `business`, `classroom`.
 	Scene pulumi.StringPtrInput
-	// Application template usage status.
+	// (String) Application template usage status.
 	Status pulumi.StringPtrInput
 }
 
@@ -162,15 +162,15 @@ func AppTemplateExists(ctx *pulumi.Context,
 type appTemplateArgs struct {
 	// The name of the resource.
 	AppTemplateName string `pulumi:"appTemplateName"`
-	// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+	// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
 	ComponentLists []string `pulumi:"componentLists"`
-	// Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+	// Configuration list. It have several default configs after the resource is created. See `configList` below.
 	ConfigLists []AppTemplateConfigList `pulumi:"configLists"`
 	// Integration mode. Valid values:
-	// * paasSDK: Integrated SDK.
-	// * standardRoom: Model Room.
+	// * `paasSDK`: Integrated SDK.
+	// * `standardRoom`: Model Room.
 	IntegrationMode *string `pulumi:"integrationMode"`
-	// Application Template scenario. Valid values: ["business", "classroom"].
+	// Application Template scenario. Valid values: `business`, `classroom`.
 	Scene *string `pulumi:"scene"`
 }
 
@@ -178,15 +178,15 @@ type appTemplateArgs struct {
 type AppTemplateArgs struct {
 	// The name of the resource.
 	AppTemplateName pulumi.StringInput
-	// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+	// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
 	ComponentLists pulumi.StringArrayInput
-	// Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+	// Configuration list. It have several default configs after the resource is created. See `configList` below.
 	ConfigLists AppTemplateConfigListArrayInput
 	// Integration mode. Valid values:
-	// * paasSDK: Integrated SDK.
-	// * standardRoom: Model Room.
+	// * `paasSDK`: Integrated SDK.
+	// * `standardRoom`: Model Room.
 	IntegrationMode pulumi.StringPtrInput
-	// Application Template scenario. Valid values: ["business", "classroom"].
+	// Application Template scenario. Valid values: `business`, `classroom`.
 	Scene pulumi.StringPtrInput
 }
 
@@ -282,29 +282,29 @@ func (o AppTemplateOutput) AppTemplateName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AppTemplate) pulumi.StringOutput { return v.AppTemplateName }).(pulumi.StringOutput)
 }
 
-// List of components. Its element valid values: ["component.live","component.liveRecord","component.liveBeauty","component.rtc","component.rtcRecord","component.im","component.whiteboard","component.liveSecurity","component.chatSecurity"].
+// List of components. Its element valid values: `component.live`, `component.liveRecord`, `component.liveBeauty`, `component.rtc`, `component.rtcRecord`, `component.im`, `component.whiteboard`, `component.liveSecurity`, `component.chatSecurity`.
 func (o AppTemplateOutput) ComponentLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *AppTemplate) pulumi.StringArrayOutput { return v.ComponentLists }).(pulumi.StringArrayOutput)
 }
 
-// Configuration list. It have several default configs after the resource is created. See the following `Block configList`.
+// Configuration list. It have several default configs after the resource is created. See `configList` below.
 func (o AppTemplateOutput) ConfigLists() AppTemplateConfigListArrayOutput {
 	return o.ApplyT(func(v *AppTemplate) AppTemplateConfigListArrayOutput { return v.ConfigLists }).(AppTemplateConfigListArrayOutput)
 }
 
 // Integration mode. Valid values:
-// * paasSDK: Integrated SDK.
-// * standardRoom: Model Room.
+// * `paasSDK`: Integrated SDK.
+// * `standardRoom`: Model Room.
 func (o AppTemplateOutput) IntegrationMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppTemplate) pulumi.StringPtrOutput { return v.IntegrationMode }).(pulumi.StringPtrOutput)
 }
 
-// Application Template scenario. Valid values: ["business", "classroom"].
+// Application Template scenario. Valid values: `business`, `classroom`.
 func (o AppTemplateOutput) Scene() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppTemplate) pulumi.StringPtrOutput { return v.Scene }).(pulumi.StringPtrOutput)
 }
 
-// Application template usage status.
+// (String) Application template usage status.
 func (o AppTemplateOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AppTemplate) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

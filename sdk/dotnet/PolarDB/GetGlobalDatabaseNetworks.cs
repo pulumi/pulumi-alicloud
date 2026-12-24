@@ -25,6 +25,7 @@ namespace Pulumi.AliCloud.PolarDB
         /// using System.Linq;
         /// using Pulumi;
         /// using AliCloud = Pulumi.AliCloud;
+        /// using Std = Pulumi.Std;
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
@@ -34,6 +35,30 @@ namespace Pulumi.AliCloud.PolarDB
         ///         DbVersion = "8.0",
         ///         PayType = "PostPaid",
         ///         Category = "Normal",
+        ///     });
+        /// 
+        ///     var gdnNodeClass = "polar.mysql.x4.medium";
+        /// 
+        ///     var gdnNodeClassZones = Output.Tuple(@this, Std.Flatten.Invoke(new()
+        ///     {
+        ///         Input = .Select(engine =&gt; {
+        ///             return .Select(node =&gt; {
+        ///                 return node.DbNodeClass;
+        ///             }).ToList();
+        ///         }).ToList(),
+        ///     }).Apply(invoke =&gt; Std.Contains.Invoke(new()
+        ///     {
+        ///         Input = invoke.Result,
+        ///         Element = gdnNodeClass,
+        ///     }))).Apply(values =&gt;
+        ///     {
+        ///         var @this = values.Item1;
+        ///         var invoke = values.Item2;
+        ///         return .Where(class =&gt; {
+        ///             return invoke.Result;
+        ///         }).Select(class =&gt; {
+        ///             return @class.ZoneId;
+        ///         }).ToList();
         ///     });
         /// 
         ///     var @default = new AliCloud.Vpc.Network("default", new()
@@ -46,7 +71,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///     {
         ///         VpcId = @default.Id,
         ///         CidrBlock = "172.16.0.0/24",
-        ///         ZoneId = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.ZoneId)),
+        ///         ZoneId = gdnNodeClassZones[0],
         ///         VswitchName = "terraform-example",
         ///     });
         /// 
@@ -56,7 +81,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///         DbVersion = "8.0",
         ///         PayType = "PostPaid",
         ///         DbNodeCount = 2,
-        ///         DbNodeClass = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.SupportedEngines[0]?.AvailableResources[0]?.DbNodeClass)),
+        ///         DbNodeClass = gdnNodeClass,
         ///         VswitchId = defaultSwitch.Id,
         ///     });
         /// 
@@ -64,6 +89,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///     {
         ///         DbClusterId = cluster.Id,
         ///         Description = cluster.Id,
+        ///         GdnVersion = "1.0",
         ///     });
         /// 
         ///     var ids = AliCloud.PolarDB.GetGlobalDatabaseNetworks.Invoke(new()
@@ -104,6 +130,7 @@ namespace Pulumi.AliCloud.PolarDB
         /// using System.Linq;
         /// using Pulumi;
         /// using AliCloud = Pulumi.AliCloud;
+        /// using Std = Pulumi.Std;
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
@@ -113,6 +140,30 @@ namespace Pulumi.AliCloud.PolarDB
         ///         DbVersion = "8.0",
         ///         PayType = "PostPaid",
         ///         Category = "Normal",
+        ///     });
+        /// 
+        ///     var gdnNodeClass = "polar.mysql.x4.medium";
+        /// 
+        ///     var gdnNodeClassZones = Output.Tuple(@this, Std.Flatten.Invoke(new()
+        ///     {
+        ///         Input = .Select(engine =&gt; {
+        ///             return .Select(node =&gt; {
+        ///                 return node.DbNodeClass;
+        ///             }).ToList();
+        ///         }).ToList(),
+        ///     }).Apply(invoke =&gt; Std.Contains.Invoke(new()
+        ///     {
+        ///         Input = invoke.Result,
+        ///         Element = gdnNodeClass,
+        ///     }))).Apply(values =&gt;
+        ///     {
+        ///         var @this = values.Item1;
+        ///         var invoke = values.Item2;
+        ///         return .Where(class =&gt; {
+        ///             return invoke.Result;
+        ///         }).Select(class =&gt; {
+        ///             return @class.ZoneId;
+        ///         }).ToList();
         ///     });
         /// 
         ///     var @default = new AliCloud.Vpc.Network("default", new()
@@ -125,7 +176,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///     {
         ///         VpcId = @default.Id,
         ///         CidrBlock = "172.16.0.0/24",
-        ///         ZoneId = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.ZoneId)),
+        ///         ZoneId = gdnNodeClassZones[0],
         ///         VswitchName = "terraform-example",
         ///     });
         /// 
@@ -135,7 +186,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///         DbVersion = "8.0",
         ///         PayType = "PostPaid",
         ///         DbNodeCount = 2,
-        ///         DbNodeClass = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.SupportedEngines[0]?.AvailableResources[0]?.DbNodeClass)),
+        ///         DbNodeClass = gdnNodeClass,
         ///         VswitchId = defaultSwitch.Id,
         ///     });
         /// 
@@ -143,6 +194,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///     {
         ///         DbClusterId = cluster.Id,
         ///         Description = cluster.Id,
+        ///         GdnVersion = "1.0",
         ///     });
         /// 
         ///     var ids = AliCloud.PolarDB.GetGlobalDatabaseNetworks.Invoke(new()
@@ -183,6 +235,7 @@ namespace Pulumi.AliCloud.PolarDB
         /// using System.Linq;
         /// using Pulumi;
         /// using AliCloud = Pulumi.AliCloud;
+        /// using Std = Pulumi.Std;
         /// 
         /// return await Deployment.RunAsync(() =&gt; 
         /// {
@@ -192,6 +245,30 @@ namespace Pulumi.AliCloud.PolarDB
         ///         DbVersion = "8.0",
         ///         PayType = "PostPaid",
         ///         Category = "Normal",
+        ///     });
+        /// 
+        ///     var gdnNodeClass = "polar.mysql.x4.medium";
+        /// 
+        ///     var gdnNodeClassZones = Output.Tuple(@this, Std.Flatten.Invoke(new()
+        ///     {
+        ///         Input = .Select(engine =&gt; {
+        ///             return .Select(node =&gt; {
+        ///                 return node.DbNodeClass;
+        ///             }).ToList();
+        ///         }).ToList(),
+        ///     }).Apply(invoke =&gt; Std.Contains.Invoke(new()
+        ///     {
+        ///         Input = invoke.Result,
+        ///         Element = gdnNodeClass,
+        ///     }))).Apply(values =&gt;
+        ///     {
+        ///         var @this = values.Item1;
+        ///         var invoke = values.Item2;
+        ///         return .Where(class =&gt; {
+        ///             return invoke.Result;
+        ///         }).Select(class =&gt; {
+        ///             return @class.ZoneId;
+        ///         }).ToList();
         ///     });
         /// 
         ///     var @default = new AliCloud.Vpc.Network("default", new()
@@ -204,7 +281,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///     {
         ///         VpcId = @default.Id,
         ///         CidrBlock = "172.16.0.0/24",
-        ///         ZoneId = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.ZoneId)),
+        ///         ZoneId = gdnNodeClassZones[0],
         ///         VswitchName = "terraform-example",
         ///     });
         /// 
@@ -214,7 +291,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///         DbVersion = "8.0",
         ///         PayType = "PostPaid",
         ///         DbNodeCount = 2,
-        ///         DbNodeClass = @this.Apply(@this =&gt; @this.Apply(getNodeClassesResult =&gt; getNodeClassesResult.Classes[0]?.SupportedEngines[0]?.AvailableResources[0]?.DbNodeClass)),
+        ///         DbNodeClass = gdnNodeClass,
         ///         VswitchId = defaultSwitch.Id,
         ///     });
         /// 
@@ -222,6 +299,7 @@ namespace Pulumi.AliCloud.PolarDB
         ///     {
         ///         DbClusterId = cluster.Id,
         ///         Description = cluster.Id,
+        ///         GdnVersion = "1.0",
         ///     });
         /// 
         ///     var ids = AliCloud.PolarDB.GetGlobalDatabaseNetworks.Invoke(new()
@@ -367,15 +445,15 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetGlobalDatabaseNetworksResult
     {
         /// <summary>
-        /// The ID of the PolarDB cluster.
+        /// (String) The ID of the PolarDB cluster.
         /// </summary>
         public readonly string? DbClusterId;
         /// <summary>
-        /// The description of the Global Database Network.
+        /// (String) The description of the Global Database Network.
         /// </summary>
         public readonly string? Description;
         /// <summary>
-        /// The ID of the Global Database Network.
+        /// (String) The ID of the Global Database Network.
         /// </summary>
         public readonly string? GdnId;
         /// <summary>
@@ -384,14 +462,14 @@ namespace Pulumi.AliCloud.PolarDB
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of PolarDB Global Database Networks. Each element contains the following attributes:
+        /// A list of PolarDB Global Database Networks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGlobalDatabaseNetworksNetworkResult> Networks;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// The status of the Global Database Network.
+        /// (String) The status of the Global Database Network.
         /// </summary>
         public readonly string? Status;
 

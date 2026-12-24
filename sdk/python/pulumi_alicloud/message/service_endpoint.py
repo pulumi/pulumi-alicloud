@@ -26,7 +26,6 @@ class ServiceEndpointArgs:
 
         :param pulumi.Input[_builtins.bool] endpoint_enabled: Specifies whether the endpoint is enabled. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         pulumi.set(__self__, "endpoint_enabled", endpoint_enabled)
         pulumi.set(__self__, "endpoint_type", endpoint_type)
@@ -48,7 +47,6 @@ class ServiceEndpointArgs:
     def endpoint_type(self) -> pulumi.Input[_builtins.str]:
         """
         Access point type. Value:
-        - public: indicates a public access point. (Currently only public is supported)
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -67,7 +65,6 @@ class _ServiceEndpointState:
 
         :param pulumi.Input[_builtins.bool] endpoint_enabled: Specifies whether the endpoint is enabled. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         if endpoint_enabled is not None:
             pulumi.set(__self__, "endpoint_enabled", endpoint_enabled)
@@ -91,7 +88,6 @@ class _ServiceEndpointState:
     def endpoint_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Access point type. Value:
-        - public: indicates a public access point. (Currently only public is supported)
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -148,7 +144,6 @@ class ServiceEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] endpoint_enabled: Specifies whether the endpoint is enabled. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         ...
     @overload
@@ -244,7 +239,6 @@ class ServiceEndpoint(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] endpoint_enabled: Specifies whether the endpoint is enabled. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_type: Access point type. Value:
-               - public: indicates a public access point. (Currently only public is supported)
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -277,7 +271,6 @@ class ServiceEndpoint(pulumi.CustomResource):
     def endpoint_type(self) -> pulumi.Output[_builtins.str]:
         """
         Access point type. Value:
-        - public: indicates a public access point. (Currently only public is supported)
         """
         return pulumi.get(self, "endpoint_type")
 

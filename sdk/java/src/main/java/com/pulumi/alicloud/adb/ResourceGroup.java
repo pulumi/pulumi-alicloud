@@ -159,28 +159,28 @@ public class ResourceGroup extends com.pulumi.resources.CustomResource {
         return this.clusterSizeResource;
     }
     /**
-     * (Available since v1.261.0) The endpoint of the resource group.
+     * (String, Available since v1.261.0) The endpoint of the resource group.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return (Available since v1.261.0) The endpoint of the resource group.
+     * @return (String, Available since v1.261.0) The endpoint of the resource group.
      * 
      */
     public Output<String> connectionString() {
         return this.connectionString;
     }
     /**
-     * The time when the resource group was created.
+     * (String) The time when the resource group was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the resource group was created.
+     * @return (String) The time when the resource group was created.
      * 
      */
     public Output<String> createTime() {
@@ -243,14 +243,14 @@ public class ResourceGroup extends com.pulumi.resources.CustomResource {
         return this.groupName;
     }
     /**
-     * The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      * 
      */
     @Export(name="groupType", refs={String.class}, tree="[0]")
     private Output<String> groupType;
 
     /**
-     * @return The query execution mode. Default value: `interactive`. Valid values: `interactive`, `batch`.
+     * @return The query execution mode. Default value: `interactive`. Valid values: `batch`, `defaultType`, `interactive`, `job`.
      * 
      */
     public Output<String> groupType() {
@@ -327,56 +327,56 @@ public class ResourceGroup extends com.pulumi.resources.CustomResource {
         return this.nodeNum;
     }
     /**
-     * (Available since v1.261.0) The port number of the resource group.
+     * (String, Available since v1.261.0) The port number of the resource group.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return (Available since v1.261.0) The port number of the resource group.
+     * @return (String, Available since v1.261.0) The port number of the resource group.
      * 
      */
     public Output<String> port() {
         return this.port;
     }
     /**
-     * (Available since v1.261.0) The status of the resource group.
+     * (String, Available since v1.261.0) The status of the resource group.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.261.0) The status of the resource group.
+     * @return (String, Available since v1.261.0) The status of the resource group.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The time when the resource group was updated.
+     * (String) The time when the resource group was updated.
      * 
      */
     @Export(name="updateTime", refs={String.class}, tree="[0]")
     private Output<String> updateTime;
 
     /**
-     * @return The time when the resource group was updated.
+     * @return (String) The time when the resource group was updated.
      * 
      */
     public Output<String> updateTime() {
         return this.updateTime;
     }
     /**
-     * The database accounts that are associated with the resource group.
+     * (String) The database accounts that are associated with the resource group.
      * 
      */
     @Export(name="user", refs={String.class}, tree="[0]")
     private Output<String> user;
 
     /**
-     * @return The database accounts that are associated with the resource group.
+     * @return (String) The database accounts that are associated with the resource group.
      * 
      */
     public Output<String> user() {

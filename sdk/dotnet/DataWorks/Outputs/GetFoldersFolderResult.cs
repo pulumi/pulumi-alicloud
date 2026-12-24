@@ -13,13 +13,16 @@ namespace Pulumi.AliCloud.DataWorks.Outputs
     [OutputType]
     public sealed class GetFoldersFolderResult
     {
+        /// <summary>
+        /// (String) The ID of the Folder.
+        /// </summary>
         public readonly string FolderId;
         /// <summary>
-        /// Folder Path.
+        /// (String) Folder Path.
         /// </summary>
         public readonly string FolderPath;
         /// <summary>
-        /// The Folder ID.
+        /// (String) The Folder ID.
         /// </summary>
         public readonly string Id;
         /// <summary>

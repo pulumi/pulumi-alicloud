@@ -104,20 +104,20 @@ export interface GetRouterTrAssociationsArgs {
  */
 export interface GetRouterTrAssociationsResult {
     /**
-     * The ID of the association between the Express Connect Router and the TR.
+     * (String) The ID of the association between the Express Connect Router and the TR.
      */
     readonly associationId?: string;
     readonly associationRegionId?: string;
     /**
-     * A list of Tr Associations. Each element contains the following attributes:
+     * A list of Tr Associations.
      */
     readonly associations: outputs.expressconnect.GetRouterTrAssociationsAssociation[];
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId?: string;
     /**
-     * The ID of the Express Connect Router instance.
+     * (String) The ID of the Express Connect Router instance.
      */
     readonly ecrId: string;
     /**
@@ -127,11 +127,11 @@ export interface GetRouterTrAssociationsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the association.
+     * (String) The status of the association.
      */
     readonly status?: string;
     /**
-     * The ID of the TR instance.
+     * (String) The ID of the TR instance.
      */
     readonly transitRouterId?: string;
 }

@@ -17,14 +17,14 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     public static final ConnectionIkeConfigArgs Empty = new ConnectionIkeConfigArgs();
 
     /**
-     * the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+     * the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
      * 
      */
     @Import(name="ikeAuthAlg")
     private @Nullable Output<String> ikeAuthAlg;
 
     /**
-     * @return the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+     * @return the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
      * 
      */
     public Optional<Output<String>> ikeAuthAlg() {
@@ -32,14 +32,14 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+     * the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
      * 
      */
     @Import(name="ikeEncAlg")
     private @Nullable Output<String> ikeEncAlg;
 
     /**
-     * @return the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+     * @return the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
      * 
      */
     public Optional<Output<String>> ikeEncAlg() {
@@ -47,14 +47,14 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+     * the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
      * 
      */
     @Import(name="ikeLifetime")
     private @Nullable Output<Integer> ikeLifetime;
 
     /**
-     * @return the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+     * @return the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
      * 
      */
     public Optional<Output<Integer>> ikeLifetime() {
@@ -77,7 +77,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+     * the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
      * - main: This mode offers higher security during negotiations.
      * - aggressive: This mode supports faster negotiations and a higher success rate.
      * 
@@ -86,7 +86,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     private @Nullable Output<String> ikeMode;
 
     /**
-     * @return the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+     * @return the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
      * - main: This mode offers higher security during negotiations.
      * - aggressive: This mode supports faster negotiations and a higher success rate.
      * 
@@ -96,14 +96,14 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+     * the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
      * 
      */
     @Import(name="ikePfs")
     private @Nullable Output<String> ikePfs;
 
     /**
-     * @return the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+     * @return the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
      * 
      */
     public Optional<Output<String>> ikePfs() {
@@ -126,7 +126,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+     * the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
      * Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
      * 
      */
@@ -134,7 +134,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     private @Nullable Output<String> ikeVersion;
 
     /**
-     * @return the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+     * @return the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
      * Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
      * 
      */
@@ -143,14 +143,14 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!&#92;`{@literal @}#$%^&amp;*()_-+={}[]|;:&#39;,.&lt;&gt;/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+     * the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! {@literal @} # $ % ^ &amp; * ( ) _ - + = { } [ ] | ; : &#39; , . &lt; &gt; / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
      * 
      */
     @Import(name="psk")
     private @Nullable Output<String> psk;
 
     /**
-     * @return the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!&#92;`{@literal @}#$%^&amp;*()_-+={}[]|;:&#39;,.&lt;&gt;/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+     * @return the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! {@literal @} # $ % ^ &amp; * ( ) _ - + = { } [ ] | ; : &#39; , . &lt; &gt; / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
      * 
      */
     public Optional<Output<String>> psk() {
@@ -190,7 +190,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeAuthAlg the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+         * @param ikeAuthAlg the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeAuthAlg the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+         * @param ikeAuthAlg the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
          * 
          * @return builder
          * 
@@ -211,7 +211,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeEncAlg the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+         * @param ikeEncAlg the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
          * 
          * @return builder
          * 
@@ -222,7 +222,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeEncAlg the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+         * @param ikeEncAlg the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeLifetime the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+         * @param ikeLifetime the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeLifetime the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+         * @param ikeLifetime the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
          * 
          * @return builder
          * 
@@ -274,7 +274,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeMode the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+         * @param ikeMode the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
          * - main: This mode offers higher security during negotiations.
          * - aggressive: This mode supports faster negotiations and a higher success rate.
          * 
@@ -287,7 +287,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeMode the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+         * @param ikeMode the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
          * - main: This mode offers higher security during negotiations.
          * - aggressive: This mode supports faster negotiations and a higher success rate.
          * 
@@ -299,7 +299,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikePfs the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+         * @param ikePfs the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikePfs the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+         * @param ikePfs the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeVersion the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+         * @param ikeVersion the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
          * Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
          * 
          * @return builder
@@ -353,7 +353,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ikeVersion the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+         * @param ikeVersion the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
          * Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
          * 
          * @return builder
@@ -364,7 +364,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param psk the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!&#92;`{@literal @}#$%^&amp;*()_-+={}[]|;:&#39;,.&lt;&gt;/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+         * @param psk the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! {@literal @} # $ % ^ &amp; * ( ) _ - + = { } [ ] | ; : &#39; , . &lt; &gt; / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class ConnectionIkeConfigArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param psk the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!&#92;`{@literal @}#$%^&amp;*()_-+={}[]|;:&#39;,.&lt;&gt;/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+         * @param psk the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! {@literal @} # $ % ^ &amp; * ( ) _ - + = { } [ ] | ; : &#39; , . &lt; &gt; / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
          * 
          * @return builder
          * 

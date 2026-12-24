@@ -16,7 +16,7 @@ import (
 //
 // Orchestration policies for cloud product log collection.
 //
-// For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/zh/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
+// For information about Log Service (SLS) Collection Policy and how to use it, see [What is Collection Policy](https://www.alibabacloud.com/help/en/sls/developer-reference/api-sls-2020-12-30-upsertcollectionpolicy).
 //
 // > **NOTE:** Available since v1.232.0.
 //
@@ -89,38 +89,11 @@ import (
 //				return err
 //			}
 //			invokeFormat2, err := std.Format(ctx, &std.FormatArgs{
-//				Input: "%s2%s",
+//				Input: "xc-example-oss-%s",
 //				Args: []interface{}{
-//					name,
 //					_default.Result,
 //				},
 //			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			update01, err := log.NewProject(ctx, "update_01", &log.ProjectArgs{
-//				Description: pulumi.String(name),
-//				ProjectName: pulumi.String(invokeFormat2.Result),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			invokeFormat3, err := std.Format(ctx, &std.FormatArgs{
-//				Input: "%s2%s",
-//				Args: []interface{}{
-//					name,
-//					_default.Result,
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = log.NewStore(ctx, "logstore002", &log.StoreArgs{
-//				RetentionPeriod: pulumi.Int(30),
-//				ShardCount:      pulumi.Int(2),
-//				ProjectName:     update01.ProjectName,
-//				LogstoreName:    pulumi.String(invokeFormat3.Result),
-//			})
 //			if err != nil {
 //				return err
 //			}
@@ -134,7 +107,7 @@ import (
 //				DataCode:          pulumi.String("metering_log"),
 //				CentralizeEnabled: pulumi.Bool(true),
 //				ProductCode:       pulumi.String("oss"),
-//				PolicyName:        pulumi.String("xc-example-oss-01"),
+//				PolicyName:        pulumi.String(invokeFormat2.Result),
 //				Enabled:           pulumi.Bool(true),
 //				DataConfig: &sls.CollectionPolicyDataConfigArgs{
 //					DataRegion: pulumi.String("cn-hangzhou"),
@@ -146,10 +119,7 @@ import (
 //					DestLogstore: logstoreCreate01.LogstoreName,
 //				},
 //				ResourceDirectory: &sls.CollectionPolicyResourceDirectoryArgs{
-//					AccountGroupType: pulumi.String("custom"),
-//					Members: pulumi.StringArray{
-//						pulumi.String("1936728897040477"),
-//					},
+//					AccountGroupType: pulumi.String("all"),
 //				},
 //			})
 //			if err != nil {
@@ -168,7 +138,6 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/log"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/oss"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/sls"
 //	"github.com/pulumi/pulumi-random/sdk/v4/go/random"
@@ -202,81 +171,18 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			projectCreate01, err := log.NewProject(ctx, "project_create_01", &log.ProjectArgs{
-//				Description: pulumi.String(name),
-//				ProjectName: pulumi.String(invokeFormat.Result),
+//			bucket, err := oss.NewBucket(ctx, "bucket", &oss.BucketArgs{
+//				Bucket: pulumi.String(invokeFormat.Result),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			invokeFormat1, err := std.Format(ctx, &std.FormatArgs{
-//				Input: "%s1%s",
+//				Input: "xc-example-oss-%s",
 //				Args: []interface{}{
-//					name,
 //					_default.Result,
 //				},
 //			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = log.NewStore(ctx, "logstore_create_01", &log.StoreArgs{
-//				RetentionPeriod: pulumi.Int(30),
-//				ShardCount:      pulumi.Int(2),
-//				ProjectName:     projectCreate01.ProjectName,
-//				LogstoreName:    pulumi.String(invokeFormat1.Result),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			invokeFormat2, err := std.Format(ctx, &std.FormatArgs{
-//				Input: "%s2%s",
-//				Args: []interface{}{
-//					name,
-//					_default.Result,
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			update01, err := log.NewProject(ctx, "update_01", &log.ProjectArgs{
-//				Description: pulumi.String(name),
-//				ProjectName: pulumi.String(invokeFormat2.Result),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			invokeFormat3, err := std.Format(ctx, &std.FormatArgs{
-//				Input: "%s2%s",
-//				Args: []interface{}{
-//					name,
-//					_default.Result,
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = log.NewStore(ctx, "logstore002", &log.StoreArgs{
-//				RetentionPeriod: pulumi.Int(30),
-//				ShardCount:      pulumi.Int(2),
-//				ProjectName:     update01.ProjectName,
-//				LogstoreName:    pulumi.String(invokeFormat3.Result),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			invokeFormat4, err := std.Format(ctx, &std.FormatArgs{
-//				Input: "%s1%s",
-//				Args: []interface{}{
-//					name,
-//					_default.Result,
-//				},
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			bucket, err := oss.NewBucket(ctx, "bucket", &oss.BucketArgs{
-//				Bucket: pulumi.String(invokeFormat4.Result),
-//			})
 //			if err != nil {
 //				return err
 //			}
@@ -290,7 +196,7 @@ import (
 //				DataCode:          pulumi.String("access_log"),
 //				CentralizeEnabled: pulumi.Bool(false),
 //				ProductCode:       pulumi.String("oss"),
-//				PolicyName:        pulumi.String("xc-example-oss-01"),
+//				PolicyName:        pulumi.String(invokeFormat1.Result),
 //				Enabled:           pulumi.Bool(true),
 //			})
 //			if err != nil {
@@ -316,8 +222,8 @@ type CollectionPolicy struct {
 
 	// Centralized forwarding configuration. See `centralizeConfig` below.
 	CentralizeConfig CollectionPolicyCentralizeConfigOutput `pulumi:"centralizeConfig"`
-	// Specifies whether to enable centralized forwarding. Default value: false.
-	CentralizeEnabled pulumi.BoolPtrOutput `pulumi:"centralizeEnabled"`
+	// Specifies whether to enable centralized forwarding. Default value: `false`.
+	CentralizeEnabled pulumi.BoolOutput `pulumi:"centralizeEnabled"`
 	// Log type code.
 	DataCode pulumi.StringOutput `pulumi:"dataCode"`
 	// This parameter can be configured only when the log type is a global log type—for example, when productCode is sls. It indicates that global logs will be collected to the specified region upon initial configuration. See `dataConfig` below.
@@ -334,7 +240,9 @@ type CollectionPolicy struct {
 	// Product code.
 	ProductCode pulumi.StringOutput `pulumi:"productCode"`
 	// Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
-	ResourceDirectory CollectionPolicyResourceDirectoryOutput `pulumi:"resourceDirectory"`
+	//
+	// > **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
+	ResourceDirectory CollectionPolicyResourceDirectoryPtrOutput `pulumi:"resourceDirectory"`
 }
 
 // NewCollectionPolicy registers a new resource with the given unique name, arguments, and options.
@@ -384,7 +292,7 @@ func GetCollectionPolicy(ctx *pulumi.Context,
 type collectionPolicyState struct {
 	// Centralized forwarding configuration. See `centralizeConfig` below.
 	CentralizeConfig *CollectionPolicyCentralizeConfig `pulumi:"centralizeConfig"`
-	// Specifies whether to enable centralized forwarding. Default value: false.
+	// Specifies whether to enable centralized forwarding. Default value: `false`.
 	CentralizeEnabled *bool `pulumi:"centralizeEnabled"`
 	// Log type code.
 	DataCode *string `pulumi:"dataCode"`
@@ -402,13 +310,15 @@ type collectionPolicyState struct {
 	// Product code.
 	ProductCode *string `pulumi:"productCode"`
 	// Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
+	//
+	// > **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
 	ResourceDirectory *CollectionPolicyResourceDirectory `pulumi:"resourceDirectory"`
 }
 
 type CollectionPolicyState struct {
 	// Centralized forwarding configuration. See `centralizeConfig` below.
 	CentralizeConfig CollectionPolicyCentralizeConfigPtrInput
-	// Specifies whether to enable centralized forwarding. Default value: false.
+	// Specifies whether to enable centralized forwarding. Default value: `false`.
 	CentralizeEnabled pulumi.BoolPtrInput
 	// Log type code.
 	DataCode pulumi.StringPtrInput
@@ -426,6 +336,8 @@ type CollectionPolicyState struct {
 	// Product code.
 	ProductCode pulumi.StringPtrInput
 	// Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
+	//
+	// > **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
 	ResourceDirectory CollectionPolicyResourceDirectoryPtrInput
 }
 
@@ -442,7 +354,7 @@ func CollectionPolicyExists(ctx *pulumi.Context,
 type collectionPolicyArgs struct {
 	// Centralized forwarding configuration. See `centralizeConfig` below.
 	CentralizeConfig *CollectionPolicyCentralizeConfig `pulumi:"centralizeConfig"`
-	// Specifies whether to enable centralized forwarding. Default value: false.
+	// Specifies whether to enable centralized forwarding. Default value: `false`.
 	CentralizeEnabled *bool `pulumi:"centralizeEnabled"`
 	// Log type code.
 	DataCode string `pulumi:"dataCode"`
@@ -460,6 +372,8 @@ type collectionPolicyArgs struct {
 	// Product code.
 	ProductCode string `pulumi:"productCode"`
 	// Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
+	//
+	// > **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
 	ResourceDirectory *CollectionPolicyResourceDirectory `pulumi:"resourceDirectory"`
 }
 
@@ -467,7 +381,7 @@ type collectionPolicyArgs struct {
 type CollectionPolicyArgs struct {
 	// Centralized forwarding configuration. See `centralizeConfig` below.
 	CentralizeConfig CollectionPolicyCentralizeConfigPtrInput
-	// Specifies whether to enable centralized forwarding. Default value: false.
+	// Specifies whether to enable centralized forwarding. Default value: `false`.
 	CentralizeEnabled pulumi.BoolPtrInput
 	// Log type code.
 	DataCode pulumi.StringInput
@@ -485,6 +399,8 @@ type CollectionPolicyArgs struct {
 	// Product code.
 	ProductCode pulumi.StringInput
 	// Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
+	//
+	// > **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
 	ResourceDirectory CollectionPolicyResourceDirectoryPtrInput
 }
 
@@ -580,9 +496,9 @@ func (o CollectionPolicyOutput) CentralizeConfig() CollectionPolicyCentralizeCon
 	return o.ApplyT(func(v *CollectionPolicy) CollectionPolicyCentralizeConfigOutput { return v.CentralizeConfig }).(CollectionPolicyCentralizeConfigOutput)
 }
 
-// Specifies whether to enable centralized forwarding. Default value: false.
-func (o CollectionPolicyOutput) CentralizeEnabled() pulumi.BoolPtrOutput {
-	return o.ApplyT(func(v *CollectionPolicy) pulumi.BoolPtrOutput { return v.CentralizeEnabled }).(pulumi.BoolPtrOutput)
+// Specifies whether to enable centralized forwarding. Default value: `false`.
+func (o CollectionPolicyOutput) CentralizeEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *CollectionPolicy) pulumi.BoolOutput { return v.CentralizeEnabled }).(pulumi.BoolOutput)
 }
 
 // Log type code.
@@ -619,8 +535,10 @@ func (o CollectionPolicyOutput) ProductCode() pulumi.StringOutput {
 }
 
 // Resource Directory configuration. The account must have Resource Directory enabled and be either a management account or a delegated administrator. See `resourceDirectory` below.
-func (o CollectionPolicyOutput) ResourceDirectory() CollectionPolicyResourceDirectoryOutput {
-	return o.ApplyT(func(v *CollectionPolicy) CollectionPolicyResourceDirectoryOutput { return v.ResourceDirectory }).(CollectionPolicyResourceDirectoryOutput)
+//
+// > **NOTE:** The SLS API does not support removing `resourceDirectory` from an existing policy. Removing the block from the configuration fails with an error, and subsequent plans keep showing the difference between the remote policy and the configuration until the block is added back or the policy is deleted and recreated.
+func (o CollectionPolicyOutput) ResourceDirectory() CollectionPolicyResourceDirectoryPtrOutput {
+	return o.ApplyT(func(v *CollectionPolicy) CollectionPolicyResourceDirectoryPtrOutput { return v.ResourceDirectory }).(CollectionPolicyResourceDirectoryPtrOutput)
 }
 
 type CollectionPolicyArrayOutput struct{ *pulumi.OutputState }

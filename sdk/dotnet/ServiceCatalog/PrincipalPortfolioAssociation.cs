@@ -98,7 +98,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Output<string> PrincipalId { get; private set; } = null!;
 
         /// <summary>
-        /// RAM entity type
+        /// The RAM entity type. Supported values:
+        /// - `RamUser`: RAM user.
+        /// - `RamRole`: RAM role.
         /// </summary>
         [Output("principalType")]
         public Output<string> PrincipalType { get; private set; } = null!;
@@ -162,7 +164,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string> PrincipalId { get; set; } = null!;
 
         /// <summary>
-        /// RAM entity type
+        /// The RAM entity type. Supported values:
+        /// - `RamUser`: RAM user.
+        /// - `RamRole`: RAM role.
         /// </summary>
         [Input("principalType", required: true)]
         public Input<string> PrincipalType { get; set; } = null!;
@@ -188,7 +192,9 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? PrincipalId { get; set; }
 
         /// <summary>
-        /// RAM entity type
+        /// The RAM entity type. Supported values:
+        /// - `RamUser`: RAM user.
+        /// - `RamRole`: RAM role.
         /// </summary>
         [Input("principalType")]
         public Input<string>? PrincipalType { get; set; }

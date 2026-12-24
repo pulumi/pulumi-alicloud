@@ -14,37 +14,37 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCapacityReservationsReservation {
     /**
-     * @return Capacity Reservation id
+     * @return (String) Capacity Reservation id
      * 
      */
     private String capacityReservationId;
     /**
-     * @return Capacity reservation service name.
+     * @return (String) Capacity reservation service name.
      * 
      */
     private String capacityReservationName;
     /**
-     * @return description of the capacity reservation instance
+     * @return (String) description of the capacity reservation instance
      * 
      */
     private String description;
     /**
-     * @return end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * @return (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
      * 
      */
     private String endTime;
     /**
-     * @return Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * @return (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
      * 
      */
     private String endTimeType;
     /**
-     * @return The ID of the Capacity Reservation.
+     * @return (String) The ID of the Capacity Reservation.
      * 
      */
     private String id;
     /**
-     * @return The total number of instances that need to be reserved within the capacity reservation
+     * @return (String) The total number of instances that need to be reserved within the capacity reservation
      * 
      */
     private String instanceAmount;
@@ -54,17 +54,17 @@ public final class GetCapacityReservationsReservation {
      */
     private String instanceType;
     /**
-     * @return The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * @return (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
      * 
      */
     private String matchCriteria;
     /**
-     * @return The payment type of the resource. value range `PostPaid`, `PrePaid`.
+     * @return The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     private String paymentType;
     /**
-     * @return platform of the capacity reservation , value range `windows`, `linux`, `all`.
+     * @return platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
      * 
      */
     private String platform;
@@ -74,17 +74,17 @@ public final class GetCapacityReservationsReservation {
      */
     private String resourceGroupId;
     /**
-     * @return time of the capacity reservation which become active
+     * @return (String) time of the capacity reservation which become active
      * 
      */
     private String startTime;
     /**
-     * @return The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * @return (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     private String startTimeType;
     /**
-     * @return The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+     * @return The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
      * 
      */
     private String status;
@@ -94,61 +94,61 @@ public final class GetCapacityReservationsReservation {
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return This parameter is under test and is not yet open for use.
+     * @return (String) This parameter is under test and is not yet open for use.
      * 
      */
     private String timeSlot;
     /**
-     * @return The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+     * @return (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
      * 
      */
     private List<String> zoneIds;
 
     private GetCapacityReservationsReservation() {}
     /**
-     * @return Capacity Reservation id
+     * @return (String) Capacity Reservation id
      * 
      */
     public String capacityReservationId() {
         return this.capacityReservationId;
     }
     /**
-     * @return Capacity reservation service name.
+     * @return (String) Capacity reservation service name.
      * 
      */
     public String capacityReservationName() {
         return this.capacityReservationName;
     }
     /**
-     * @return description of the capacity reservation instance
+     * @return (String) description of the capacity reservation instance
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
+     * @return (String) end time of the capacity reservation. the capacity reservation will be  released at the end time automatically if set. otherwise it will last until manually released
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
+     * @return (String) Release mode of capacity reservation service. Value range:Limited: release at specified time. The EndTime parameter must be specified at the same time.Unlimited: manual release. No time limit.
      * 
      */
     public String endTimeType() {
         return this.endTimeType;
     }
     /**
-     * @return The ID of the Capacity Reservation.
+     * @return (String) The ID of the Capacity Reservation.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The total number of instances that need to be reserved within the capacity reservation
+     * @return (String) The total number of instances that need to be reserved within the capacity reservation
      * 
      */
     public String instanceAmount() {
@@ -162,21 +162,21 @@ public final class GetCapacityReservationsReservation {
         return this.instanceType;
     }
     /**
-     * @return The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: Open
+     * @return (String) The type of private resource pool generated after the capacity reservation service takes effect. Value range:Open: Open mode.Target: dedicated mode.Default value: `Open`
      * 
      */
     public String matchCriteria() {
         return this.matchCriteria;
     }
     /**
-     * @return The payment type of the resource. value range `PostPaid`, `PrePaid`.
+     * @return The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return platform of the capacity reservation , value range `windows`, `linux`, `all`.
+     * @return platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
      * 
      */
     public String platform() {
@@ -190,21 +190,21 @@ public final class GetCapacityReservationsReservation {
         return this.resourceGroupId;
     }
     /**
-     * @return time of the capacity reservation which become active
+     * @return (String) time of the capacity reservation which become active
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
+     * @return (String) The capacity is scheduled to take effect. Possible values:-Now: Effective immediately.-Later: the specified time takes effect.
      * 
      */
     public String startTimeType() {
         return this.startTimeType;
     }
     /**
-     * @return The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+     * @return The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
      * 
      */
     public String status() {
@@ -218,14 +218,14 @@ public final class GetCapacityReservationsReservation {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return This parameter is under test and is not yet open for use.
+     * @return (String) This parameter is under test and is not yet open for use.
      * 
      */
     public String timeSlot() {
         return this.timeSlot;
     }
     /**
-     * @return The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
+     * @return (List) The ID of the zone in the region to which the capacity reservation service belongs. Currently, it is only supported to create a capacity reservation service in one zone.
      * 
      */
     public List<String> zoneIds() {

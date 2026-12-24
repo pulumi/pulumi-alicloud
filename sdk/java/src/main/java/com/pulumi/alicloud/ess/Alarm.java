@@ -217,14 +217,14 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.cloudMonitorGroupId);
     }
     /**
-     * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     @Export(name="comparisonOperator", refs={String.class}, tree="[0]")
     private Output<String> comparisonOperator;
 
     /**
-     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: &gt;=, &lt;=, &gt;, &lt;. Defaults to &gt;=.
+     * @return The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `&gt;=`, `&lt;=`, `&gt;`, `&lt;`. Defaults to `&gt;=`.
      * 
      */
     public Output<String> comparisonOperator() {
@@ -245,14 +245,14 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;scalingGroup&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
+     * The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;`scalingGroup`&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
      * 
      */
     @Export(name="dimensions", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output<Map<String,String>> dimensions;
 
     /**
-     * @return The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;scalingGroup&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
+     * @return The dimension map for the alarm&#39;s associated metric. For all metrics, you can not set the dimension key as &#34;`scalingGroup`&#34; or &#34;userId&#34;, which is set by default, the second dimension for metric, such as &#34;device&#34; for &#34;PackagesNetIn&#34;, need to be set by users. See `dimensions` below.
      * 
      */
     public Output<Map<String,String>> dimensions() {
@@ -273,28 +273,28 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return this.effective;
     }
     /**
-     * Whether to enable specific ess alarm. Default to true.
+     * Whether to enable specific ess alarm. Default to `true`.
      * 
      */
     @Export(name="enable", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> enable;
 
     /**
-     * @return Whether to enable specific ess alarm. Default to true.
+     * @return Whether to enable specific ess alarm. Default to `true`.
      * 
      */
     public Output<Optional<Boolean>> enable() {
         return Codegen.optional(this.enable);
     }
     /**
-     * The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+     * The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
      * 
      */
     @Export(name="evaluationCount", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> evaluationCount;
 
     /**
-     * @return The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to 3.
+     * @return The number of times that needs to satisfies comparison condition before transition into ALARM state. Defaults to `3`.
      * 
      */
     public Output<Optional<Integer>> evaluationCount() {
@@ -343,14 +343,14 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return this.metricName;
     }
     /**
-     * The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     @Export(name="metricType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> metricType;
 
     /**
-     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     public Output<Optional<String>> metricType() {
@@ -371,62 +371,56 @@ public class Alarm extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
     private Output<Integer> period;
 
     /**
-     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+     * @return The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
      * 
      */
     public Output<Integer> period() {
         return this.period;
     }
     /**
-     * The scaling group associated with this alarm, the &#39;ForceNew&#39; attribute is available in 1.56.0+.
+     * The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
      * 
      */
     @Export(name="scalingGroupId", refs={String.class}, tree="[0]")
     private Output<String> scalingGroupId;
 
     /**
-     * @return The scaling group associated with this alarm, the &#39;ForceNew&#39; attribute is available in 1.56.0+.
+     * @return The scaling group associated with this alarm, the `ForceNew` attribute is available in 1.56.0+.
      * 
      */
     public Output<String> scalingGroupId() {
         return this.scalingGroupId;
     }
     /**
-     * The status of the event-triggered task. Valid values:
-     * - ALARM: The alert condition is met and an alert is triggered.
-     * - OK: The alert condition is not met.
-     * - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+     * (Computed, String) The status of the event-triggered task. Valid values:
      * 
      */
     @Export(name="state", refs={String.class}, tree="[0]")
     private Output<String> state;
 
     /**
-     * @return The status of the event-triggered task. Valid values:
-     * - ALARM: The alert condition is met and an alert is triggered.
-     * - OK: The alert condition is not met.
-     * - INSUFFICIENT_DATA: Auto Scaling cannot determine whether the alert condition is met due to insufficient data.
+     * @return (Computed, String) The status of the event-triggered task. Valid values:
      * 
      */
     public Output<String> state() {
         return this.state;
     }
     /**
-     * The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     @Export(name="statistics", refs={String.class}, tree="[0]")
     private Output<String> statistics;
 
     /**
-     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+     * @return The statistic to apply to the alarm&#39;s associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
      * 
      */
     public Output<String> statistics() {

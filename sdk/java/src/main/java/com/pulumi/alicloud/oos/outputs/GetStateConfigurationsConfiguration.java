@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetStateConfigurationsConfiguration {
     /**
-     * @return The configuration mode.
+     * @return (String) The configuration mode.
      * 
      */
     private String configureMode;
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     private String createTime;
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the State Configuration.
+     * @return (String) The ID of the State Configuration.
      * 
      */
     private String id;
     /**
-     * @return The parameters.
+     * @return (String) The parameters.
      * 
      */
     private String parameters;
@@ -42,17 +42,17 @@ public final class GetStateConfigurationsConfiguration {
      */
     private String resourceGroupId;
     /**
-     * @return The schedule expression.
+     * @return (String) The schedule expression.
      * 
      */
     private String scheduleExpression;
     /**
-     * @return The schedule type.
+     * @return (String) The schedule type.
      * 
      */
     private String scheduleType;
     /**
-     * @return The ID of the final state configuration.
+     * @return (String) The ID of the final state configuration.
      * 
      */
     private String stateConfigurationId;
@@ -62,62 +62,62 @@ public final class GetStateConfigurationsConfiguration {
      */
     private Map<String,String> tags;
     /**
-     * @return The target resource.
+     * @return (String) The target resource.
      * 
      */
     private String targets;
     /**
-     * @return The ID of the template.
+     * @return (String) The ID of the template.
      * 
      */
     private String templateId;
     /**
-     * @return The name of the template.
+     * @return (String) The name of the template.
      * 
      */
     private String templateName;
     /**
-     * @return The version of the template.
+     * @return (String) The version of the template.
      * 
      */
     private String templateVersion;
     /**
-     * @return The time when the configuration is updated.
+     * @return (String) The time when the configuration is updated.
      * 
      */
     private String updateTime;
 
     private GetStateConfigurationsConfiguration() {}
     /**
-     * @return The configuration mode.
+     * @return (String) The configuration mode.
      * 
      */
     public String configureMode() {
         return this.configureMode;
     }
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the State Configuration.
+     * @return (String) The ID of the State Configuration.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The parameters.
+     * @return (String) The parameters.
      * 
      */
     public String parameters() {
@@ -131,21 +131,21 @@ public final class GetStateConfigurationsConfiguration {
         return this.resourceGroupId;
     }
     /**
-     * @return The schedule expression.
+     * @return (String) The schedule expression.
      * 
      */
     public String scheduleExpression() {
         return this.scheduleExpression;
     }
     /**
-     * @return The schedule type.
+     * @return (String) The schedule type.
      * 
      */
     public String scheduleType() {
         return this.scheduleType;
     }
     /**
-     * @return The ID of the final state configuration.
+     * @return (String) The ID of the final state configuration.
      * 
      */
     public String stateConfigurationId() {
@@ -159,35 +159,35 @@ public final class GetStateConfigurationsConfiguration {
         return this.tags;
     }
     /**
-     * @return The target resource.
+     * @return (String) The target resource.
      * 
      */
     public String targets() {
         return this.targets;
     }
     /**
-     * @return The ID of the template.
+     * @return (String) The ID of the template.
      * 
      */
     public String templateId() {
         return this.templateId;
     }
     /**
-     * @return The name of the template.
+     * @return (String) The name of the template.
      * 
      */
     public String templateName() {
         return this.templateName;
     }
     /**
-     * @return The version of the template.
+     * @return (String) The version of the template.
      * 
      */
     public String templateVersion() {
         return this.templateVersion;
     }
     /**
-     * @return The time when the configuration is updated.
+     * @return (String) The time when the configuration is updated.
      * 
      */
     public String updateTime() {

@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate.Inputs
     public sealed class ApplyDomainValidationListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The record value used when the domain is validated through a CNAME record.
+        /// (String) The record value used when the domain is validated through a CNAME record.
         /// </summary>
         [Input("cname")]
         public Input<string>? Cname { get; set; }
 
         /// <summary>
-        /// The host record used when the domain is validated through a CNAME record.
+        /// (String) The host record used when the domain is validated through a CNAME record.
         /// </summary>
         [Input("cnameKey")]
         public Input<string>? CnameKey { get; set; }
@@ -31,25 +31,25 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate.Inputs
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+        /// (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
         /// </summary>
         [Input("rootDomain")]
         public Input<string>? RootDomain { get; set; }
 
         /// <summary>
-        /// The host record of the validation record.
+        /// (String) The host record of the validation record.
         /// </summary>
         [Input("validationKey")]
         public Input<string>? ValidationKey { get; set; }
 
         /// <summary>
-        /// The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+        /// (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
         /// </summary>
         [Input("validationType")]
         public Input<string>? ValidationType { get; set; }
 
         /// <summary>
-        /// The value of the validation record.
+        /// (String) The value of the validation record.
         /// </summary>
         [Input("validationValue")]
         public Input<string>? ValidationValue { get; set; }

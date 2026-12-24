@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about EDAS and how to use it, see [What is EDAS](https://www.alibabacloud.com/help/product/29500.htm).
  *
- * > **NOTE:** Available in v1.98.0+
+ * > **NOTE:** Available since v1.98.0+
  *
  * > **NOTE:** The EDAS service is not support to be open automatically in the international site.
  *
@@ -37,7 +37,7 @@ export function getService(args?: GetServiceArgs, opts?: pulumi.InvokeOptions): 
  */
 export interface GetServiceArgs {
     /**
-     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      *
      * > **NOTE:** Setting `enable = "On"` to open the EDAS service that means you have read and agreed the [EDAS Terms of Service](https://help.aliyun.com/document_detail/44633.html). The service can not closed once it is opened.
      */
@@ -54,7 +54,7 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -63,7 +63,7 @@ export interface GetServiceResult {
  *
  * For information about EDAS and how to use it, see [What is EDAS](https://www.alibabacloud.com/help/product/29500.htm).
  *
- * > **NOTE:** Available in v1.98.0+
+ * > **NOTE:** Available since v1.98.0+
  *
  * > **NOTE:** The EDAS service is not support to be open automatically in the international site.
  *
@@ -91,7 +91,7 @@ export function getServiceOutput(args?: GetServiceOutputArgs, opts?: pulumi.Invo
  */
 export interface GetServiceOutputArgs {
     /**
-     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      *
      * > **NOTE:** Setting `enable = "On"` to open the EDAS service that means you have read and agreed the [EDAS Terms of Service](https://help.aliyun.com/document_detail/44633.html). The service can not closed once it is opened.
      */

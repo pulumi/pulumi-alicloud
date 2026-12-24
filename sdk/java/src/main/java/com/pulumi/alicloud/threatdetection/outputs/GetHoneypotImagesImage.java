@@ -11,122 +11,122 @@ import java.util.Objects;
 @CustomType
 public final class GetHoneypotImagesImage {
     /**
-     * @return The name of the honeypot image display.
+     * @return (String) The name of the honeypot image display.
      * 
      */
     private String honeypotImageDisplayName;
     /**
-     * @return The image ID of the honeypot.
+     * @return (String) The image ID of the honeypot.
      * 
      */
     private String honeypotImageId;
     /**
-     * @return Honeypot mirror name.
+     * @return (String) Honeypot mirror name.
      * 
      */
     private String honeypotImageName;
     /**
-     * @return Honeypot mirror type.
+     * @return (String) Honeypot mirror type.
      * 
      */
     private String honeypotImageType;
     /**
-     * @return Honeypot Mirror version.
+     * @return (String) Honeypot Mirror version.
      * 
      */
     private String honeypotImageVersion;
     /**
-     * @return The image ID of the honeypot.The value is the same as `honeypotImageId`.
+     * @return (String) The image ID of the honeypot.The value is the same as `honeypotImageId`.
      * 
      */
     private String id;
     /**
-     * @return Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
+     * @return (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`logType`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`portStr`: supports port strings-**type**: type
      * 
      */
     private String multiports;
     /**
-     * @return Honeypot-supported protocols.
+     * @return (String) Honeypot-supported protocols.
      * 
      */
     private String proto;
     /**
-     * @return Honeypot service port.
+     * @return (String) Honeypot service port.
      * 
      */
     private String servicePort;
     /**
-     * @return Honeypot configuration parameter template.
+     * @return (String) Honeypot configuration parameter template.
      * 
      */
     private String template;
 
     private GetHoneypotImagesImage() {}
     /**
-     * @return The name of the honeypot image display.
+     * @return (String) The name of the honeypot image display.
      * 
      */
     public String honeypotImageDisplayName() {
         return this.honeypotImageDisplayName;
     }
     /**
-     * @return The image ID of the honeypot.
+     * @return (String) The image ID of the honeypot.
      * 
      */
     public String honeypotImageId() {
         return this.honeypotImageId;
     }
     /**
-     * @return Honeypot mirror name.
+     * @return (String) Honeypot mirror name.
      * 
      */
     public String honeypotImageName() {
         return this.honeypotImageName;
     }
     /**
-     * @return Honeypot mirror type.
+     * @return (String) Honeypot mirror type.
      * 
      */
     public String honeypotImageType() {
         return this.honeypotImageType;
     }
     /**
-     * @return Honeypot Mirror version.
+     * @return (String) Honeypot Mirror version.
      * 
      */
     public String honeypotImageVersion() {
         return this.honeypotImageVersion;
     }
     /**
-     * @return The image ID of the honeypot.The value is the same as `honeypotImageId`.
+     * @return (String) The image ID of the honeypot.The value is the same as `honeypotImageId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
+     * @return (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`logType`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`portStr`: supports port strings-**type**: type
      * 
      */
     public String multiports() {
         return this.multiports;
     }
     /**
-     * @return Honeypot-supported protocols.
+     * @return (String) Honeypot-supported protocols.
      * 
      */
     public String proto() {
         return this.proto;
     }
     /**
-     * @return Honeypot service port.
+     * @return (String) Honeypot service port.
      * 
      */
     public String servicePort() {
         return this.servicePort;
     }
     /**
-     * @return Honeypot configuration parameter template.
+     * @return (String) Honeypot configuration parameter template.
      * 
      */
     public String template() {

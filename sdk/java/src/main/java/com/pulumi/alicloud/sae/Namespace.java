@@ -117,14 +117,14 @@ public class Namespace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.namespaceDescription);
     }
     /**
-     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+     * The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
      * 
      */
     @Export(name="namespaceId", refs={String.class}, tree="[0]")
     private Output<String> namespaceId;
 
     /**
-     * @return The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+     * @return The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
      * 
      */
     public Output<String> namespaceId() {

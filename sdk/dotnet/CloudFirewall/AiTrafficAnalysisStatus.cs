@@ -51,14 +51,14 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// Cloud Firewall Ai Traffic Analysis Status can be imported using the id, e.g.
     /// 
     /// ```sh
-    /// $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example 
+    /// $ terraform import alicloud_cloud_firewall_ai_traffic_analysis_status.example
     /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:cloudfirewall/aiTrafficAnalysisStatus:AiTrafficAnalysisStatus")]
     public partial class AiTrafficAnalysisStatus : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Status
+        /// Status. Valid values: `Open`, `Close`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class AiTrafficAnalysisStatusArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Status
+        /// Status. Valid values: `Open`, `Close`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class AiTrafficAnalysisStatusState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Status
+        /// Status. Valid values: `Open`, `Close`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -16,12 +16,12 @@ public final class GetAcceleratorSpareIpAttachmentsAttachment {
      */
     private String acceleratorId;
     /**
-     * @return The ID of the Accelerator Spare Ip Attachment.
+     * @return (String) The ID of the Accelerator Spare Ip Attachment.
      * 
      */
     private String id;
     /**
-     * @return The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+     * @return (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
      * 
      */
     private String spareIp;
@@ -40,14 +40,14 @@ public final class GetAcceleratorSpareIpAttachmentsAttachment {
         return this.acceleratorId;
     }
     /**
-     * @return The ID of the Accelerator Spare Ip Attachment.
+     * @return (String) The ID of the Accelerator Spare Ip Attachment.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+     * @return (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
      * 
      */
     public String spareIp() {

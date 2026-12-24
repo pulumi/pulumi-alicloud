@@ -16,24 +16,60 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetDesktopTypesResult {
+    /**
+     * @return (String) The CPU cores.
+     * 
+     */
     private @Nullable Integer cpuCount;
+    /**
+     * @return (Float) The GPU cores.
+     * 
+     */
     private @Nullable Double gpuCount;
     /**
      * @return The provider-assigned unique ID for this managed resource.
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of Desktop Type IDs.
+     * 
+     */
     private List<String> ids;
+    /**
+     * @return (String) The Specification family.
+     * 
+     */
     private @Nullable String instanceTypeFamily;
+    /**
+     * @return (String) The Memory size. Unit: MiB.
+     * 
+     */
     private @Nullable Integer memorySize;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return A list of Ecd Desktop Types.
+     * 
+     */
     private List<GetDesktopTypesType> types;
 
     private GetDesktopTypesResult() {}
+    /**
+     * @return (String) The CPU cores.
+     * 
+     */
     public Optional<Integer> cpuCount() {
         return Optional.ofNullable(this.cpuCount);
     }
+    /**
+     * @return (Float) The GPU cores.
+     * 
+     */
     public Optional<Double> gpuCount() {
         return Optional.ofNullable(this.gpuCount);
     }
@@ -44,21 +80,41 @@ public final class GetDesktopTypesResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of Desktop Type IDs.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The Specification family.
+     * 
+     */
     public Optional<String> instanceTypeFamily() {
         return Optional.ofNullable(this.instanceTypeFamily);
     }
+    /**
+     * @return (String) The Memory size. Unit: MiB.
+     * 
+     */
     public Optional<Integer> memorySize() {
         return Optional.ofNullable(this.memorySize);
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The status of the resource.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return A list of Ecd Desktop Types.
+     * 
+     */
     public List<GetDesktopTypesType> types() {
         return this.types;
     }

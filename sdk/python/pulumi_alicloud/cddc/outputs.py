@@ -180,9 +180,9 @@ class GetDedicatedHostAccountsAccountResult(dict):
                  dedicated_host_id: _builtins.str,
                  id: _builtins.str):
         """
-        :param _builtins.str account_name: The name of the Dedicated host account.
-        :param _builtins.str dedicated_host_id: The ID of the Dedicated host.
-        :param _builtins.str id: The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
+        :param _builtins.str account_name: (String) The name of the Dedicated host account.
+        :param _builtins.str dedicated_host_id: The ID of the host.
+        :param _builtins.str id: (String) The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
         """
         pulumi.set(__self__, "account_name", account_name)
         pulumi.set(__self__, "dedicated_host_id", dedicated_host_id)
@@ -192,7 +192,7 @@ class GetDedicatedHostAccountsAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        The name of the Dedicated host account.
+        (String) The name of the Dedicated host account.
         """
         return pulumi.get(self, "account_name")
 
@@ -200,7 +200,7 @@ class GetDedicatedHostAccountsAccountResult(dict):
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> _builtins.str:
         """
-        The ID of the Dedicated host.
+        The ID of the host.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -208,7 +208,7 @@ class GetDedicatedHostAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
+        (String) The ID of the Dedicated Host Account. The value formats as `<dedicated_host_id>:<account_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -245,34 +245,34 @@ class GetDedicatedHostGroupsGroupResult(dict):
                  vpc_id: _builtins.str,
                  zone_id_lists: Sequence['outputs.GetDedicatedHostGroupsGroupZoneIdListResult']):
         """
-        :param _builtins.str allocation_policy: The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
-        :param _builtins.str bastion_instance_id: The Bastion Instance id of the Dedicated Host Group.
-        :param _builtins.float cpu_allocate_ration: The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: 100 to 300. Default value: 200.
-        :param _builtins.float cpu_allocated_amount: The CPU Allocated Amount of the Dedicated Host Group.
-        :param _builtins.int cpu_allocation_ratio: The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
-        :param _builtins.str create_time: The Created Time of the Dedicated Host Group.
+        :param _builtins.str allocation_policy: (String) The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
+        :param _builtins.str bastion_instance_id: (String) The Bastion Instance id of the Dedicated Host Group.
+        :param _builtins.float cpu_allocate_ration: (Float) The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: `100` to `300`. Default value: `200`.
+        :param _builtins.float cpu_allocated_amount: (Float) The CPU Allocated Amount of the Dedicated Host Group.
+        :param _builtins.int cpu_allocation_ratio: (Int) The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
+        :param _builtins.str create_time: (String) The Created Time of the Dedicated Host Group.
         :param Sequence['GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeArgs'] dedicated_host_count_group_by_host_types: The Dedicated Host Count Group by Host Type of the Dedicated Host Group.
-        :param _builtins.str dedicated_host_group_desc: The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
-        :param _builtins.str dedicated_host_group_id: Dedicated Host Group ID.
-        :param _builtins.str deploy_type: The Deployment Type of the Dedicated Host Group.
-        :param _builtins.float disk_allocate_ration: The storage overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
-        :param _builtins.float disk_allocated_amount: The Disk Allocated Amount of the Dedicated Host Group.
-        :param _builtins.int disk_allocation_ratio: The Disk Allocation Ratio of the Dedicated Host Group.
-        :param _builtins.float disk_used_amount: The DiskUsedAmount of the Dedicated Host Group.
-        :param _builtins.float disk_utility: The DiskUtility of the Dedicated Host Group.
-        :param _builtins.str engine: Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
-        :param _builtins.int host_number: The Total Host Number  of the Dedicated Host Group.
-        :param _builtins.str host_replace_policy: The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
-        :param _builtins.str id: The ID of the Dedicated Host Group.
-        :param _builtins.int instance_number: The Total Instance Number of the Dedicated Host Group.
-        :param _builtins.float mem_allocate_ration: The maximum memory usage of each host in the dedicated cluster.Valid values: 0 to 90. Default value: 90.
-        :param _builtins.float mem_allocated_amount: The MemAllocatedAmount of the Dedicated Host Group.
-        :param _builtins.int mem_allocation_ratio: The Memory Allocation Ratio of the Dedicated Host Group.
-        :param _builtins.float mem_used_amount: The MemUsedAmount of the Dedicated Host Group.
-        :param _builtins.float mem_utility: The Mem Utility of the Dedicated Host Group.
-        :param _builtins.str text: The Text of the Dedicated Host Group.
-        :param _builtins.str vpc_id: The virtual private cloud (VPC) ID of the dedicated cluster.
-        :param Sequence['GetDedicatedHostGroupsGroupZoneIdListArgs'] zone_id_lists: The ZoneIDList of the Dedicated Host Group.
+        :param _builtins.str dedicated_host_group_desc: (String) The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
+        :param _builtins.str dedicated_host_group_id: (String) Dedicated Host Group ID.
+        :param _builtins.str deploy_type: (String) The Deployment Type of the Dedicated Host Group.
+        :param _builtins.float disk_allocate_ration: (Float) The storage overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
+        :param _builtins.float disk_allocated_amount: (Float) The Disk Allocated Amount of the Dedicated Host Group.
+        :param _builtins.int disk_allocation_ratio: (Int) The Disk Allocation Ratio of the Dedicated Host Group.
+        :param _builtins.float disk_used_amount: (Float) The DiskUsedAmount of the Dedicated Host Group.
+        :param _builtins.float disk_utility: (Float) The DiskUtility of the Dedicated Host Group.
+        :param _builtins.str engine: Database Engine Type. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
+        :param _builtins.int host_number: (Int) The Total Host Number  of the Dedicated Host Group.
+        :param _builtins.str host_replace_policy: (String) The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
+        :param _builtins.str id: (String) The ID of the Dedicated Host Group.
+        :param _builtins.int instance_number: (Int) The Total Instance Number of the Dedicated Host Group.
+        :param _builtins.float mem_allocate_ration: (Float) The maximum memory usage of each host in the dedicated cluster.Valid values: `0` to `90`. Default value: `90`.
+        :param _builtins.float mem_allocated_amount: (Float) The MemAllocatedAmount of the Dedicated Host Group.
+        :param _builtins.int mem_allocation_ratio: (Int) The Memory Allocation Ratio of the Dedicated Host Group.
+        :param _builtins.float mem_used_amount: (Float) The MemUsedAmount of the Dedicated Host Group.
+        :param _builtins.float mem_utility: (Float) The Mem Utility of the Dedicated Host Group.
+        :param _builtins.str text: (String) The Text of the Dedicated Host Group.
+        :param _builtins.str vpc_id: (String) The virtual private cloud (VPC) ID of the dedicated cluster.
+        :param Sequence['GetDedicatedHostGroupsGroupZoneIdListArgs'] zone_id_lists: (List) The list of zone IDs of the Dedicated Host Group.
         """
         pulumi.set(__self__, "allocation_policy", allocation_policy)
         pulumi.set(__self__, "bastion_instance_id", bastion_instance_id)
@@ -307,7 +307,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="allocationPolicy")
     def allocation_policy(self) -> _builtins.str:
         """
-        The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
+        (String) The policy that is used to allocate resources in the dedicated cluster. Valid values:`Evenly`,`Intensively`
         """
         return pulumi.get(self, "allocation_policy")
 
@@ -315,7 +315,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="bastionInstanceId")
     def bastion_instance_id(self) -> _builtins.str:
         """
-        The Bastion Instance id of the Dedicated Host Group.
+        (String) The Bastion Instance id of the Dedicated Host Group.
         """
         return pulumi.get(self, "bastion_instance_id")
 
@@ -323,7 +323,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="cpuAllocateRation")
     def cpu_allocate_ration(self) -> _builtins.float:
         """
-        The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: 100 to 300. Default value: 200.
+        (Float) The CPU overcommitment ratio of the dedicated cluster. If you set this parameter to 200, the CPU resources that can be allocated are twice as many as the CPU resources that are provided. This maximizes the CPU utilization. Valid values: `100` to `300`. Default value: `200`.
         """
         return pulumi.get(self, "cpu_allocate_ration")
 
@@ -331,7 +331,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="cpuAllocatedAmount")
     def cpu_allocated_amount(self) -> _builtins.float:
         """
-        The CPU Allocated Amount of the Dedicated Host Group.
+        (Float) The CPU Allocated Amount of the Dedicated Host Group.
         """
         return pulumi.get(self, "cpu_allocated_amount")
 
@@ -339,7 +339,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="cpuAllocationRatio")
     def cpu_allocation_ratio(self) -> _builtins.int:
         """
-        The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+        (Int) The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
         """
         return pulumi.get(self, "cpu_allocation_ratio")
 
@@ -347,7 +347,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The Created Time of the Dedicated Host Group.
+        (String) The Created Time of the Dedicated Host Group.
         """
         return pulumi.get(self, "create_time")
 
@@ -363,7 +363,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="dedicatedHostGroupDesc")
     def dedicated_host_group_desc(self) -> _builtins.str:
         """
-        The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
+        (String) The name of the dedicated cluster. The name must be 1 to 64 characters in length and can contain letters, digits, underscores (_), and hyphens (-). It must start with a letter.
         """
         return pulumi.get(self, "dedicated_host_group_desc")
 
@@ -371,7 +371,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="dedicatedHostGroupId")
     def dedicated_host_group_id(self) -> _builtins.str:
         """
-        Dedicated Host Group ID.
+        (String) Dedicated Host Group ID.
         """
         return pulumi.get(self, "dedicated_host_group_id")
 
@@ -379,7 +379,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="deployType")
     def deploy_type(self) -> _builtins.str:
         """
-        The Deployment Type of the Dedicated Host Group.
+        (String) The Deployment Type of the Dedicated Host Group.
         """
         return pulumi.get(self, "deploy_type")
 
@@ -387,7 +387,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="diskAllocateRation")
     def disk_allocate_ration(self) -> _builtins.float:
         """
-        The storage overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+        (Float) The storage overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
         """
         return pulumi.get(self, "disk_allocate_ration")
 
@@ -395,7 +395,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="diskAllocatedAmount")
     def disk_allocated_amount(self) -> _builtins.float:
         """
-        The Disk Allocated Amount of the Dedicated Host Group.
+        (Float) The Disk Allocated Amount of the Dedicated Host Group.
         """
         return pulumi.get(self, "disk_allocated_amount")
 
@@ -403,7 +403,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="diskAllocationRatio")
     def disk_allocation_ratio(self) -> _builtins.int:
         """
-        The Disk Allocation Ratio of the Dedicated Host Group.
+        (Int) The Disk Allocation Ratio of the Dedicated Host Group.
         """
         return pulumi.get(self, "disk_allocation_ratio")
 
@@ -411,7 +411,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="diskUsedAmount")
     def disk_used_amount(self) -> _builtins.float:
         """
-        The DiskUsedAmount of the Dedicated Host Group.
+        (Float) The DiskUsedAmount of the Dedicated Host Group.
         """
         return pulumi.get(self, "disk_used_amount")
 
@@ -419,7 +419,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="diskUtility")
     def disk_utility(self) -> _builtins.float:
         """
-        The DiskUtility of the Dedicated Host Group.
+        (Float) The DiskUtility of the Dedicated Host Group.
         """
         return pulumi.get(self, "disk_utility")
 
@@ -427,7 +427,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
+        Database Engine Type. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`
         """
         return pulumi.get(self, "engine")
 
@@ -435,7 +435,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="hostNumber")
     def host_number(self) -> _builtins.int:
         """
-        The Total Host Number  of the Dedicated Host Group.
+        (Int) The Total Host Number  of the Dedicated Host Group.
         """
         return pulumi.get(self, "host_number")
 
@@ -443,7 +443,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="hostReplacePolicy")
     def host_replace_policy(self) -> _builtins.str:
         """
-        The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
+        (String) The policy based on which the system handles host failures. Valid values:`Auto`,`Manual`
         """
         return pulumi.get(self, "host_replace_policy")
 
@@ -451,7 +451,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Dedicated Host Group.
+        (String) The ID of the Dedicated Host Group.
         """
         return pulumi.get(self, "id")
 
@@ -459,7 +459,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="instanceNumber")
     def instance_number(self) -> _builtins.int:
         """
-        The Total Instance Number of the Dedicated Host Group.
+        (Int) The Total Instance Number of the Dedicated Host Group.
         """
         return pulumi.get(self, "instance_number")
 
@@ -467,7 +467,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="memAllocateRation")
     def mem_allocate_ration(self) -> _builtins.float:
         """
-        The maximum memory usage of each host in the dedicated cluster.Valid values: 0 to 90. Default value: 90.
+        (Float) The maximum memory usage of each host in the dedicated cluster.Valid values: `0` to `90`. Default value: `90`.
         """
         return pulumi.get(self, "mem_allocate_ration")
 
@@ -475,7 +475,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="memAllocatedAmount")
     def mem_allocated_amount(self) -> _builtins.float:
         """
-        The MemAllocatedAmount of the Dedicated Host Group.
+        (Float) The MemAllocatedAmount of the Dedicated Host Group.
         """
         return pulumi.get(self, "mem_allocated_amount")
 
@@ -483,7 +483,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="memAllocationRatio")
     def mem_allocation_ratio(self) -> _builtins.int:
         """
-        The Memory Allocation Ratio of the Dedicated Host Group.
+        (Int) The Memory Allocation Ratio of the Dedicated Host Group.
         """
         return pulumi.get(self, "mem_allocation_ratio")
 
@@ -491,7 +491,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="memUsedAmount")
     def mem_used_amount(self) -> _builtins.float:
         """
-        The MemUsedAmount of the Dedicated Host Group.
+        (Float) The MemUsedAmount of the Dedicated Host Group.
         """
         return pulumi.get(self, "mem_used_amount")
 
@@ -499,7 +499,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="memUtility")
     def mem_utility(self) -> _builtins.float:
         """
-        The Mem Utility of the Dedicated Host Group.
+        (Float) The Mem Utility of the Dedicated Host Group.
         """
         return pulumi.get(self, "mem_utility")
 
@@ -507,7 +507,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter
     def text(self) -> _builtins.str:
         """
-        The Text of the Dedicated Host Group.
+        (String) The Text of the Dedicated Host Group.
         """
         return pulumi.get(self, "text")
 
@@ -515,7 +515,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The virtual private cloud (VPC) ID of the dedicated cluster.
+        (String) The virtual private cloud (VPC) ID of the dedicated cluster.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -523,7 +523,7 @@ class GetDedicatedHostGroupsGroupResult(dict):
     @pulumi.getter(name="zoneIdLists")
     def zone_id_lists(self) -> Sequence['outputs.GetDedicatedHostGroupsGroupZoneIdListResult']:
         """
-        The ZoneIDList of the Dedicated Host Group.
+        (List) The list of zone IDs of the Dedicated Host Group.
         """
         return pulumi.get(self, "zone_id_lists")
 
@@ -532,11 +532,17 @@ class GetDedicatedHostGroupsGroupResult(dict):
 class GetDedicatedHostGroupsGroupDedicatedHostCountGroupByHostTypeResult(dict):
     def __init__(__self__, *,
                  place_holder: _builtins.str):
+        """
+        :param _builtins.str place_holder: (String) Internal placeholder attribute for the Dedicated Host Count Group by Host Type.
+        """
         pulumi.set(__self__, "place_holder", place_holder)
 
     @_builtins.property
     @pulumi.getter(name="placeHolder")
     def place_holder(self) -> _builtins.str:
+        """
+        (String) Internal placeholder attribute for the Dedicated Host Count Group by Host Type.
+        """
         return pulumi.get(self, "place_holder")
 
 
@@ -545,7 +551,7 @@ class GetDedicatedHostGroupsGroupZoneIdListResult(dict):
     def __init__(__self__, *,
                  zone_id_lists: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] zone_id_lists: The ZoneIDList of the Dedicated Host Group.
+        :param Sequence[_builtins.str] zone_id_lists: (List) The list of zone IDs of the Dedicated Host Group.
         """
         pulumi.set(__self__, "zone_id_lists", zone_id_lists)
 
@@ -553,7 +559,7 @@ class GetDedicatedHostGroupsGroupZoneIdListResult(dict):
     @pulumi.getter(name="zoneIdLists")
     def zone_id_lists(self) -> Sequence[_builtins.str]:
         """
-        The ZoneIDList of the Dedicated Host Group.
+        (List) The list of zone IDs of the Dedicated Host Group.
         """
         return pulumi.get(self, "zone_id_lists")
 
@@ -592,36 +598,36 @@ class GetDedicatedHostsHostResult(dict):
                  vswitch_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str allocation_status: Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
-        :param _builtins.str bastion_instance_id: The ID of the bastion host with which the host is associated.
-        :param _builtins.str cpu_allocation_ratio: The numeric value of the CPU over commit ratio of the dedicated cluster.
-        :param _builtins.str cpu_used: The number of CPU cores used by the host.
-        :param _builtins.str create_time: The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
-        :param _builtins.str dedicated_host_group_id: The ID of the dedicated cluster in which the host is created.
-        :param _builtins.str dedicated_host_id: The ID of the host.
-        :param _builtins.str disk_allocation_ratio: The disk usage in percentage.
-        :param _builtins.str ecs_class_code: The Elastic Compute Service (ECS) instance type.
-        :param _builtins.str end_time: The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
-        :param _builtins.str engine: The type of the database engine that is used by the host.
-        :param _builtins.str expired_time: The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
-        :param _builtins.str host_class: The instance type of the host.
-        :param _builtins.str host_cpu: The number of CPU cores specified for the host. Unit: `core`.
-        :param _builtins.str host_mem: The memory of the host. Unit: `GB`.
-        :param _builtins.str host_name: The name of the host.
-        :param _builtins.str host_storage: The total storage capacity of the host. Unit: `GB`.
-        :param _builtins.str host_type: The storage type of the host.
-        :param _builtins.str id: The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
-        :param _builtins.str image_category: The image type of the host.
-        :param _builtins.str ip_address: The IP address of the host.
-        :param _builtins.str mem_allocation_ratio: The memory usage in percentage.
-        :param _builtins.str memory_used: The amount of memory used by the host. Unit: `GB`.
-        :param _builtins.str open_permission: Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
-        :param _builtins.str status: The state of the host.
-        :param _builtins.str storage_used: The storage usage of the host. Unit: `GB`.
-        :param Mapping[str, _builtins.str] tags: The tag of the resource.
-        :param _builtins.str vpc_id: The ID of the virtual private cloud (VPC) to which the host is connected.
-        :param _builtins.str vswitch_id: The ID of the vSwitch.
-        :param _builtins.str zone_id: The zone ID of the host.
+        :param _builtins.str allocation_status: Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
+        :param _builtins.str bastion_instance_id: (String) The ID of the bastion host with which the host is associated.
+        :param _builtins.str cpu_allocation_ratio: (String) The numeric value of the CPU over commit ratio of the dedicated cluster.
+        :param _builtins.str cpu_used: (String) The number of CPU cores used by the host.
+        :param _builtins.str create_time: (String) The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        :param _builtins.str dedicated_host_group_id: The ID of the dedicated cluster.
+        :param _builtins.str dedicated_host_id: (String) The ID of the host.
+        :param _builtins.str disk_allocation_ratio: (String) The disk usage in percentage.
+        :param _builtins.str ecs_class_code: (String) The Elastic Compute Service (ECS) instance type.
+        :param _builtins.str end_time: (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        :param _builtins.str engine: (String) The type of the database engine that is used by the host.
+        :param _builtins.str expired_time: (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        :param _builtins.str host_class: (String) The instance type of the host.
+        :param _builtins.str host_cpu: (String) The number of CPU cores specified for the host. Unit: `core`.
+        :param _builtins.str host_mem: (String) The memory of the host. Unit: `GB`.
+        :param _builtins.str host_name: (String) The name of the host.
+        :param _builtins.str host_storage: (String) The total storage capacity of the host. Unit: `GB`.
+        :param _builtins.str host_type: The storage type of the host. Valid values: `dhg_local_ssd` or `dhg_cloud_ssd`. `dhg_local_ssd`: specifies that the host uses local SSDs. `dhg_cloud_ssd`: specifies that the host uses enhanced SSDs (ESSDs).
+        :param _builtins.str id: (String) The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
+        :param _builtins.str image_category: (String) The image type of the host.
+        :param _builtins.str ip_address: (String) The IP address of the host.
+        :param _builtins.str mem_allocation_ratio: (String) The memory usage in percentage.
+        :param _builtins.str memory_used: (String) The amount of memory used by the host. Unit: `GB`.
+        :param _builtins.str open_permission: (String) Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
+        :param _builtins.str status: The state of the host. Supported values:
+        :param _builtins.str storage_used: (String) The storage usage of the host. Unit: `GB`.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
+        :param _builtins.str vpc_id: (String) The ID of the virtual private cloud (VPC) to which the host is connected.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch.
+        :param _builtins.str zone_id: The ID of the zone.
         """
         pulumi.set(__self__, "allocation_status", allocation_status)
         pulumi.set(__self__, "bastion_instance_id", bastion_instance_id)
@@ -658,7 +664,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="allocationStatus")
     def allocation_status(self) -> _builtins.str:
         """
-        Specifies whether instances can be created on the host. Valid values: `1` or `0`. `1`: Instances can be created on the host. `0`: Instances cannot be created on the host.
+        Specifies whether instances can be created on the host. Valid values: `Allocatable` or `Suspended`. `Allocatable`: Instances can be created on the host. `Suspended`: Instances cannot be created on the host.
         """
         return pulumi.get(self, "allocation_status")
 
@@ -666,7 +672,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="bastionInstanceId")
     def bastion_instance_id(self) -> _builtins.str:
         """
-        The ID of the bastion host with which the host is associated.
+        (String) The ID of the bastion host with which the host is associated.
         """
         return pulumi.get(self, "bastion_instance_id")
 
@@ -674,7 +680,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="cpuAllocationRatio")
     def cpu_allocation_ratio(self) -> _builtins.str:
         """
-        The numeric value of the CPU over commit ratio of the dedicated cluster.
+        (String) The numeric value of the CPU over commit ratio of the dedicated cluster.
         """
         return pulumi.get(self, "cpu_allocation_ratio")
 
@@ -682,7 +688,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="cpuUsed")
     def cpu_used(self) -> _builtins.str:
         """
-        The number of CPU cores used by the host.
+        (String) The number of CPU cores used by the host.
         """
         return pulumi.get(self, "cpu_used")
 
@@ -690,7 +696,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        (String) The time when the host was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -698,7 +704,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="dedicatedHostGroupId")
     def dedicated_host_group_id(self) -> _builtins.str:
         """
-        The ID of the dedicated cluster in which the host is created.
+        The ID of the dedicated cluster.
         """
         return pulumi.get(self, "dedicated_host_group_id")
 
@@ -706,7 +712,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="dedicatedHostId")
     def dedicated_host_id(self) -> _builtins.str:
         """
-        The ID of the host.
+        (String) The ID of the host.
         """
         return pulumi.get(self, "dedicated_host_id")
 
@@ -714,7 +720,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="diskAllocationRatio")
     def disk_allocation_ratio(self) -> _builtins.str:
         """
-        The disk usage in percentage.
+        (String) The disk usage in percentage.
         """
         return pulumi.get(self, "disk_allocation_ratio")
 
@@ -722,7 +728,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="ecsClassCode")
     def ecs_class_code(self) -> _builtins.str:
         """
-        The Elastic Compute Service (ECS) instance type.
+        (String) The Elastic Compute Service (ECS) instance type.
         """
         return pulumi.get(self, "ecs_class_code")
 
@@ -730,7 +736,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "end_time")
 
@@ -738,7 +744,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The type of the database engine that is used by the host.
+        (String) The type of the database engine that is used by the host.
         """
         return pulumi.get(self, "engine")
 
@@ -746,7 +752,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+        (String) The time when the host expires. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
         """
         return pulumi.get(self, "expired_time")
 
@@ -754,7 +760,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="hostClass")
     def host_class(self) -> _builtins.str:
         """
-        The instance type of the host.
+        (String) The instance type of the host.
         """
         return pulumi.get(self, "host_class")
 
@@ -762,7 +768,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="hostCpu")
     def host_cpu(self) -> _builtins.str:
         """
-        The number of CPU cores specified for the host. Unit: `core`.
+        (String) The number of CPU cores specified for the host. Unit: `core`.
         """
         return pulumi.get(self, "host_cpu")
 
@@ -770,7 +776,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="hostMem")
     def host_mem(self) -> _builtins.str:
         """
-        The memory of the host. Unit: `GB`.
+        (String) The memory of the host. Unit: `GB`.
         """
         return pulumi.get(self, "host_mem")
 
@@ -778,7 +784,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="hostName")
     def host_name(self) -> _builtins.str:
         """
-        The name of the host.
+        (String) The name of the host.
         """
         return pulumi.get(self, "host_name")
 
@@ -786,7 +792,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="hostStorage")
     def host_storage(self) -> _builtins.str:
         """
-        The total storage capacity of the host. Unit: `GB`.
+        (String) The total storage capacity of the host. Unit: `GB`.
         """
         return pulumi.get(self, "host_storage")
 
@@ -794,7 +800,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="hostType")
     def host_type(self) -> _builtins.str:
         """
-        The storage type of the host.
+        The storage type of the host. Valid values: `dhg_local_ssd` or `dhg_cloud_ssd`. `dhg_local_ssd`: specifies that the host uses local SSDs. `dhg_cloud_ssd`: specifies that the host uses enhanced SSDs (ESSDs).
         """
         return pulumi.get(self, "host_type")
 
@@ -802,7 +808,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
+        (String) The ID of the Dedicated Host. The value formats as `<dedicated_host_group_id>:<dedicated_host_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -810,7 +816,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="imageCategory")
     def image_category(self) -> _builtins.str:
         """
-        The image type of the host.
+        (String) The image type of the host.
         """
         return pulumi.get(self, "image_category")
 
@@ -818,7 +824,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The IP address of the host.
+        (String) The IP address of the host.
         """
         return pulumi.get(self, "ip_address")
 
@@ -826,7 +832,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="memAllocationRatio")
     def mem_allocation_ratio(self) -> _builtins.str:
         """
-        The memory usage in percentage.
+        (String) The memory usage in percentage.
         """
         return pulumi.get(self, "mem_allocation_ratio")
 
@@ -834,7 +840,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="memoryUsed")
     def memory_used(self) -> _builtins.str:
         """
-        The amount of memory used by the host. Unit: `GB`.
+        (String) The amount of memory used by the host. Unit: `GB`.
         """
         return pulumi.get(self, "memory_used")
 
@@ -842,7 +848,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="openPermission")
     def open_permission(self) -> _builtins.str:
         """
-        Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
+        (String) Indicates whether you have the OS permissions on the host. Valid values: `0`: You do not have the OS permissions on the host. `1`: You have the OS permissions on the host.
         """
         return pulumi.get(self, "open_permission")
 
@@ -850,7 +856,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The state of the host.
+        The state of the host. Supported values:
         """
         return pulumi.get(self, "status")
 
@@ -858,7 +864,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="storageUsed")
     def storage_used(self) -> _builtins.str:
         """
-        The storage usage of the host. Unit: `GB`.
+        (String) The storage usage of the host. Unit: `GB`.
         """
         return pulumi.get(self, "storage_used")
 
@@ -866,7 +872,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tag of the resource.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -874,7 +880,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the virtual private cloud (VPC) to which the host is connected.
+        (String) The ID of the virtual private cloud (VPC) to which the host is connected.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -882,7 +888,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch.
+        (String) The ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -890,7 +896,7 @@ class GetDedicatedHostsHostResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the host.
+        The ID of the zone.
         """
         return pulumi.get(self, "zone_id")
 
@@ -903,10 +909,10 @@ class GetHostEcsLevelInfosInfoResult(dict):
                  ecs_class_code: _builtins.str,
                  res_class_code: _builtins.str):
         """
-        :param _builtins.str description: The description of the host ecs level info.
-        :param _builtins.str ecs_class: The instance family of the host ecs level info.
-        :param _builtins.str ecs_class_code: The Elastic Compute Service (ECS) instance type.
-        :param _builtins.str res_class_code: The ApsaraDB RDS instance type of the host ecs level info.
+        :param _builtins.str description: (String) The description of the host ecs level info.
+        :param _builtins.str ecs_class: (String) The instance family of the host ecs level info.
+        :param _builtins.str ecs_class_code: (String) The Elastic Compute Service (ECS) instance type.
+        :param _builtins.str res_class_code: (String) The ApsaraDB RDS instance type of the host ecs level info.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "ecs_class", ecs_class)
@@ -917,7 +923,7 @@ class GetHostEcsLevelInfosInfoResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the host ecs level info.
+        (String) The description of the host ecs level info.
         """
         return pulumi.get(self, "description")
 
@@ -925,7 +931,7 @@ class GetHostEcsLevelInfosInfoResult(dict):
     @pulumi.getter(name="ecsClass")
     def ecs_class(self) -> _builtins.str:
         """
-        The instance family of the host ecs level info.
+        (String) The instance family of the host ecs level info.
         """
         return pulumi.get(self, "ecs_class")
 
@@ -933,7 +939,7 @@ class GetHostEcsLevelInfosInfoResult(dict):
     @pulumi.getter(name="ecsClassCode")
     def ecs_class_code(self) -> _builtins.str:
         """
-        The Elastic Compute Service (ECS) instance type.
+        (String) The Elastic Compute Service (ECS) instance type.
         """
         return pulumi.get(self, "ecs_class_code")
 
@@ -941,7 +947,7 @@ class GetHostEcsLevelInfosInfoResult(dict):
     @pulumi.getter(name="resClassCode")
     def res_class_code(self) -> _builtins.str:
         """
-        The ApsaraDB RDS instance type of the host ecs level info.
+        (String) The ApsaraDB RDS instance type of the host ecs level info.
         """
         return pulumi.get(self, "res_class_code")
 
@@ -953,9 +959,9 @@ class GetZonesZoneResult(dict):
                  region_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the zone.
-        :param _builtins.str region_id: The ID of the region.
-        :param _builtins.str zone_id: The ID of the zone.
+        :param _builtins.str id: (String) The ID of the zone.
+        :param _builtins.str region_id: (String) The ID of the region.
+        :param _builtins.str zone_id: (String) The ID of the zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "region_id", region_id)
@@ -965,7 +971,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the zone.
+        (String) The ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -973,7 +979,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The ID of the region.
+        (String) The ID of the region.
         """
         return pulumi.get(self, "region_id")
 
@@ -981,7 +987,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the zone.
+        (String) The ID of the zone.
         """
         return pulumi.get(self, "zone_id")
 

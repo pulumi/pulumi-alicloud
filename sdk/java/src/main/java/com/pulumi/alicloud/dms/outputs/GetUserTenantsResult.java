@@ -20,23 +20,23 @@ public final class GetUserTenantsResult {
      */
     private String id;
     /**
-     * @return A list of DMS User Tenant IDs (UID).
+     * @return (List) A list of DMS User Tenant IDs (UID).
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of DMS User Tenant names.
+     * @return (List) A list of DMS User Tenant names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the user tenant.
+     * @return (String) The status of the user tenant.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of DMS User Tenants. Each element contains the following attributes:
+     * @return A list of DMS User Tenants.
      * 
      */
     private List<GetUserTenantsTenant> tenants;
@@ -50,14 +50,14 @@ public final class GetUserTenantsResult {
         return this.id;
     }
     /**
-     * @return A list of DMS User Tenant IDs (UID).
+     * @return (List) A list of DMS User Tenant IDs (UID).
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of DMS User Tenant names.
+     * @return (List) A list of DMS User Tenant names.
      * 
      */
     public List<String> names() {
@@ -67,14 +67,14 @@ public final class GetUserTenantsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the user tenant.
+     * @return (String) The status of the user tenant.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of DMS User Tenants. Each element contains the following attributes:
+     * @return A list of DMS User Tenants.
      * 
      */
     public List<GetUserTenantsTenant> tenants() {

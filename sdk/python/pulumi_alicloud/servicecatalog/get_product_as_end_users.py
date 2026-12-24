@@ -62,7 +62,7 @@ class GetProductAsEndUsersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Product As End User IDs.
+        (List) A list of Product As End User IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -90,7 +90,7 @@ class GetProductAsEndUsersResult:
     @pulumi.getter
     def users(self) -> Sequence['outputs.GetProductAsEndUsersUserResult']:
         """
-        A list of Product As End User Entries. Each element contains the following attributes:
+        A list of Product As End User Entries.
         """
         return pulumi.get(self, "users")
 
@@ -138,6 +138,8 @@ def get_product_as_end_users(ids: Optional[Sequence[_builtins.str]] = None,
     :param Sequence[_builtins.str] ids: A list of Product As End User IDs.
     :param _builtins.str name_regex: A regex string to filter results by product name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str sort_by: The field that is used to sort the queried data.
+    :param _builtins.str sort_order: The sorting method. Valid values: `Asc`, `Desc`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -184,6 +186,8 @@ def get_product_as_end_users_output(ids: pulumi.Input[Optional[Sequence[pulumi.I
     :param Sequence[_builtins.str] ids: A list of Product As End User IDs.
     :param _builtins.str name_regex: A regex string to filter results by product name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param _builtins.str sort_by: The field that is used to sort the queried data.
+    :param _builtins.str sort_order: The sorting method. Valid values: `Asc`, `Desc`.
     """
     __args__ = dict()
     __args__['ids'] = ids

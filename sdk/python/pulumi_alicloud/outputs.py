@@ -25,10 +25,8 @@ __all__ = [
     'OpenApiExplorerApiMcpServerPrompt',
     'OpenApiExplorerApiMcpServerPromptArgument',
     'OpenApiExplorerApiMcpServerTerraformTool',
-    'StarRocksInstanceBackendNodeGroup',
-    'StarRocksInstanceFrontendNodeGroup',
-    'StarRocksInstanceObserverNodeGroup',
-    'StarRocksInstanceVswitch',
+    'GetAppStreamingAppsAppResult',
+    'GetAppStreamingAppsTimeoutsResult',
     'GetMscSubContactsContactResult',
     'GetMscSubSubscriptionsSubscriptionResult',
     'GetMscSubWebhooksWebhookResult',
@@ -83,7 +81,7 @@ class MilvusInstanceComponent(dict):
                - general: Generic
                - ram: Capacity
         :param Sequence['MilvusInstanceComponentDataDiskArgs'] data_disks: The QueryNode data disk configuration. Only Type=query is supported. See `data_disk` below.
-        :param _builtins.str disk_size_type: Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+        :param _builtins.str disk_size_type: Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
         :param _builtins.str pay_type: The default is consistent with the cluster.
         """
         pulumi.set(__self__, "cu_num", cu_num)
@@ -148,7 +146,7 @@ class MilvusInstanceComponent(dict):
     @pulumi.getter(name="diskSizeType")
     def disk_size_type(self) -> Optional[_builtins.str]:
         """
-        Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+        Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
         """
         return pulumi.get(self, "disk_size_type")
 
@@ -324,11 +322,11 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescription(dict):
                  product: Optional[_builtins.str] = None):
         """
         :param _builtins.str api_name: The API name, such as ListApiMcpServers.
-        :param _builtins.str api_override_json: API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+        :param _builtins.str api_override_json: API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
                
                > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
         :param _builtins.str api_version: API version information, typically in date format, such as 2014-05-26.
-        :param Sequence['OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs'] const_parameters: Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\\
+        :param Sequence['OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs'] const_parameters: Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
                Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `const_parameters` below.
         :param _builtins.bool enable_output_schema: By default, this feature is disabled, and the MCP Server returns only the structure definition of input parameters. When enabled, the MCP Server returns the output parameter structure definition via the MCP protocol.
                
@@ -369,7 +367,7 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescription(dict):
     @pulumi.getter(name="apiOverrideJson")
     def api_override_json(self) -> Optional[_builtins.str]:
         """
-        API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+        API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
 
         > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
         """
@@ -387,7 +385,7 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescription(dict):
     @pulumi.getter(name="constParameters")
     def const_parameters(self) -> Optional[Sequence['outputs.OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameter']]:
         """
-        Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\\
+        Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
         Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `const_parameters` below.
         """
         return pulumi.get(self, "const_parameters")
@@ -434,9 +432,11 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameter(dict):
         :param _builtins.str key: Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
                
                For RPC-style APIs, examples include:
+               
                - Name: sets the Name parameter to a fixed value.
                
                For ROA-style APIs, examples include:
+               
                - Name: sets a query or path parameter named Name to a fixed value;
                - body.Name: sets the Name field within the request body to a fixed value.
                
@@ -457,9 +457,11 @@ class OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameter(dict):
         Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
 
         For RPC-style APIs, examples include:
+
         - Name: sets the Name parameter to a fixed value.
 
         For ROA-style APIs, examples include:
+
         - Name: sets a query or path parameter named Name to a fixed value;
         - body.Name: sets the Name field within the request body to a fixed value.
 
@@ -726,488 +728,117 @@ class OpenApiExplorerApiMcpServerTerraformTool(dict):
 
 
 @pulumi.output_type
-class StarRocksInstanceBackendNodeGroup(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "diskNumber":
-            suggest = "disk_number"
-        elif key == "localStorageInstanceType":
-            suggest = "local_storage_instance_type"
-        elif key == "residentNodeNumber":
-            suggest = "resident_node_number"
-        elif key == "specType":
-            suggest = "spec_type"
-        elif key == "storagePerformanceLevel":
-            suggest = "storage_performance_level"
-        elif key == "storageSize":
-            suggest = "storage_size"
-        elif key == "zoneId":
-            suggest = "zone_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in StarRocksInstanceBackendNodeGroup. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        StarRocksInstanceBackendNodeGroup.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        StarRocksInstanceBackendNodeGroup.__key_warning(key)
-        return super().get(key, default)
-
+class GetAppStreamingAppsAppResult(dict):
     def __init__(__self__, *,
-                 cu: Optional[_builtins.int] = None,
-                 disk_number: Optional[_builtins.int] = None,
-                 local_storage_instance_type: Optional[_builtins.str] = None,
-                 resident_node_number: Optional[_builtins.int] = None,
-                 spec_type: Optional[_builtins.str] = None,
-                 storage_performance_level: Optional[_builtins.str] = None,
-                 storage_size: Optional[_builtins.int] = None,
-                 zone_id: Optional[_builtins.str] = None):
+                 app_icon: _builtins.str,
+                 app_id: _builtins.str,
+                 app_instance_group_id: _builtins.str,
+                 app_instance_group_name: _builtins.str,
+                 app_name: _builtins.str,
+                 app_version: _builtins.str,
+                 app_version_name: _builtins.str,
+                 authorized_user_count: _builtins.int):
         """
-        :param _builtins.int cu: Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
-        :param _builtins.int disk_number: The number of disks.
-        :param _builtins.str local_storage_instance_type: Local SSD instance specifications.
-        :param _builtins.int resident_node_number: Resident node number of node group.
-        :param _builtins.str spec_type: Compute group specification types include the following:
-               - standard
-               - localSSD
-               - bigData
-               - ramEnhanced
-               - networkEnhanced
-        :param _builtins.str storage_performance_level: Performance levels of cloud disks include the following values:
-               - pl0: Maximum random read/write IOPS per disk is 10,000.
-               - pl1: Maximum random read/write IOPS per disk is 50,000.
-               - pl2: Maximum random read/write IOPS per disk is 100,000.
-               - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-        :param _builtins.int storage_size: Storage size, measured in GiB.
-        :param _builtins.str zone_id: Zone ID.
+        :param _builtins.str app_icon: (String) The URL of the application icon.
+        :param _builtins.str app_id: The application ID used to filter results, for example the `app_id` returned in `ids`. Substring matching is supported. If not set or set to an empty string, results are not filtered by application ID.
+        :param _builtins.str app_instance_group_id: The ID of the delivery group used to filter results, for example the `app_instance_group_id` returned in `apps`. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group ID.
+        :param _builtins.str app_instance_group_name: The name of the delivery group used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group name.
+        :param _builtins.str app_name: The application name used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by application name.
+        :param _builtins.str app_version: (String) The version number of the application.
+        :param _builtins.str app_version_name: (String) The version name that was set when the application version was published.
+        :param _builtins.int authorized_user_count: (Int) The number of users authorized for the application in its delivery group through the per-application authorization. The value is `0` when no user is authorized per application.
         """
-        if cu is not None:
-            pulumi.set(__self__, "cu", cu)
-        if disk_number is not None:
-            pulumi.set(__self__, "disk_number", disk_number)
-        if local_storage_instance_type is not None:
-            pulumi.set(__self__, "local_storage_instance_type", local_storage_instance_type)
-        if resident_node_number is not None:
-            pulumi.set(__self__, "resident_node_number", resident_node_number)
-        if spec_type is not None:
-            pulumi.set(__self__, "spec_type", spec_type)
-        if storage_performance_level is not None:
-            pulumi.set(__self__, "storage_performance_level", storage_performance_level)
-        if storage_size is not None:
-            pulumi.set(__self__, "storage_size", storage_size)
-        if zone_id is not None:
-            pulumi.set(__self__, "zone_id", zone_id)
+        pulumi.set(__self__, "app_icon", app_icon)
+        pulumi.set(__self__, "app_id", app_id)
+        pulumi.set(__self__, "app_instance_group_id", app_instance_group_id)
+        pulumi.set(__self__, "app_instance_group_name", app_instance_group_name)
+        pulumi.set(__self__, "app_name", app_name)
+        pulumi.set(__self__, "app_version", app_version)
+        pulumi.set(__self__, "app_version_name", app_version_name)
+        pulumi.set(__self__, "authorized_user_count", authorized_user_count)
 
     @_builtins.property
-    @pulumi.getter
-    def cu(self) -> Optional[_builtins.int]:
+    @pulumi.getter(name="appIcon")
+    def app_icon(self) -> _builtins.str:
         """
-        Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+        (String) The URL of the application icon.
         """
-        return pulumi.get(self, "cu")
+        return pulumi.get(self, "app_icon")
 
     @_builtins.property
-    @pulumi.getter(name="diskNumber")
-    def disk_number(self) -> Optional[_builtins.int]:
+    @pulumi.getter(name="appId")
+    def app_id(self) -> _builtins.str:
         """
-        The number of disks.
+        The application ID used to filter results, for example the `app_id` returned in `ids`. Substring matching is supported. If not set or set to an empty string, results are not filtered by application ID.
         """
-        return pulumi.get(self, "disk_number")
+        return pulumi.get(self, "app_id")
 
     @_builtins.property
-    @pulumi.getter(name="localStorageInstanceType")
-    def local_storage_instance_type(self) -> Optional[_builtins.str]:
+    @pulumi.getter(name="appInstanceGroupId")
+    def app_instance_group_id(self) -> _builtins.str:
         """
-        Local SSD instance specifications.
+        The ID of the delivery group used to filter results, for example the `app_instance_group_id` returned in `apps`. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group ID.
         """
-        return pulumi.get(self, "local_storage_instance_type")
+        return pulumi.get(self, "app_instance_group_id")
 
     @_builtins.property
-    @pulumi.getter(name="residentNodeNumber")
-    def resident_node_number(self) -> Optional[_builtins.int]:
+    @pulumi.getter(name="appInstanceGroupName")
+    def app_instance_group_name(self) -> _builtins.str:
         """
-        Resident node number of node group.
+        The name of the delivery group used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by delivery group name.
         """
-        return pulumi.get(self, "resident_node_number")
+        return pulumi.get(self, "app_instance_group_name")
 
     @_builtins.property
-    @pulumi.getter(name="specType")
-    def spec_type(self) -> Optional[_builtins.str]:
+    @pulumi.getter(name="appName")
+    def app_name(self) -> _builtins.str:
         """
-        Compute group specification types include the following:
-        - standard
-        - localSSD
-        - bigData
-        - ramEnhanced
-        - networkEnhanced
+        The application name used to filter results. Substring matching is supported. If not set or set to an empty string, results are not filtered by application name.
         """
-        return pulumi.get(self, "spec_type")
+        return pulumi.get(self, "app_name")
 
     @_builtins.property
-    @pulumi.getter(name="storagePerformanceLevel")
-    def storage_performance_level(self) -> Optional[_builtins.str]:
+    @pulumi.getter(name="appVersion")
+    def app_version(self) -> _builtins.str:
         """
-        Performance levels of cloud disks include the following values:
-        - pl0: Maximum random read/write IOPS per disk is 10,000.
-        - pl1: Maximum random read/write IOPS per disk is 50,000.
-        - pl2: Maximum random read/write IOPS per disk is 100,000.
-        - pl3: Maximum random read/write IOPS per disk is 1,000,000.
+        (String) The version number of the application.
         """
-        return pulumi.get(self, "storage_performance_level")
+        return pulumi.get(self, "app_version")
 
     @_builtins.property
-    @pulumi.getter(name="storageSize")
-    def storage_size(self) -> Optional[_builtins.int]:
+    @pulumi.getter(name="appVersionName")
+    def app_version_name(self) -> _builtins.str:
         """
-        Storage size, measured in GiB.
+        (String) The version name that was set when the application version was published.
         """
-        return pulumi.get(self, "storage_size")
+        return pulumi.get(self, "app_version_name")
 
     @_builtins.property
-    @pulumi.getter(name="zoneId")
-    def zone_id(self) -> Optional[_builtins.str]:
+    @pulumi.getter(name="authorizedUserCount")
+    def authorized_user_count(self) -> _builtins.int:
         """
-        Zone ID.
+        (Int) The number of users authorized for the application in its delivery group through the per-application authorization. The value is `0` when no user is authorized per application.
         """
-        return pulumi.get(self, "zone_id")
+        return pulumi.get(self, "authorized_user_count")
 
 
 @pulumi.output_type
-class StarRocksInstanceFrontendNodeGroup(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "diskNumber":
-            suggest = "disk_number"
-        elif key == "localStorageInstanceType":
-            suggest = "local_storage_instance_type"
-        elif key == "residentNodeNumber":
-            suggest = "resident_node_number"
-        elif key == "specType":
-            suggest = "spec_type"
-        elif key == "storagePerformanceLevel":
-            suggest = "storage_performance_level"
-        elif key == "storageSize":
-            suggest = "storage_size"
-        elif key == "zoneId":
-            suggest = "zone_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in StarRocksInstanceFrontendNodeGroup. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        StarRocksInstanceFrontendNodeGroup.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        StarRocksInstanceFrontendNodeGroup.__key_warning(key)
-        return super().get(key, default)
-
+class GetAppStreamingAppsTimeoutsResult(dict):
     def __init__(__self__, *,
-                 cu: Optional[_builtins.int] = None,
-                 disk_number: Optional[_builtins.int] = None,
-                 local_storage_instance_type: Optional[_builtins.str] = None,
-                 resident_node_number: Optional[_builtins.int] = None,
-                 spec_type: Optional[_builtins.str] = None,
-                 storage_performance_level: Optional[_builtins.str] = None,
-                 storage_size: Optional[_builtins.int] = None,
-                 zone_id: Optional[_builtins.str] = None):
+                 read: Optional[_builtins.str] = None):
         """
-        :param _builtins.int cu: Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
-        :param _builtins.int disk_number: DiskNumber
-        :param _builtins.str local_storage_instance_type: Local SSD instance specifications.
-        :param _builtins.int resident_node_number: Resident node number of node group.
-        :param _builtins.str spec_type: Compute group specification types include the following:
-               - standard
-               - ramEnhanced
-        :param _builtins.str storage_performance_level: Performance levels of cloud disks include the following values:
-               - pl0: Maximum random read/write IOPS per disk is 10,000.
-               - pl1: Maximum random read/write IOPS per disk is 50,000.
-               - pl2: Maximum random read/write IOPS per disk is 100,000.
-               - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-        :param _builtins.int storage_size: Storage size, measured in GiB.
-        :param _builtins.str zone_id: Zone ID.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
-        if cu is not None:
-            pulumi.set(__self__, "cu", cu)
-        if disk_number is not None:
-            pulumi.set(__self__, "disk_number", disk_number)
-        if local_storage_instance_type is not None:
-            pulumi.set(__self__, "local_storage_instance_type", local_storage_instance_type)
-        if resident_node_number is not None:
-            pulumi.set(__self__, "resident_node_number", resident_node_number)
-        if spec_type is not None:
-            pulumi.set(__self__, "spec_type", spec_type)
-        if storage_performance_level is not None:
-            pulumi.set(__self__, "storage_performance_level", storage_performance_level)
-        if storage_size is not None:
-            pulumi.set(__self__, "storage_size", storage_size)
-        if zone_id is not None:
-            pulumi.set(__self__, "zone_id", zone_id)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
 
     @_builtins.property
     @pulumi.getter
-    def cu(self) -> Optional[_builtins.int]:
+    def read(self) -> Optional[_builtins.str]:
         """
-        Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
         """
-        return pulumi.get(self, "cu")
-
-    @_builtins.property
-    @pulumi.getter(name="diskNumber")
-    def disk_number(self) -> Optional[_builtins.int]:
-        """
-        DiskNumber
-        """
-        return pulumi.get(self, "disk_number")
-
-    @_builtins.property
-    @pulumi.getter(name="localStorageInstanceType")
-    def local_storage_instance_type(self) -> Optional[_builtins.str]:
-        """
-        Local SSD instance specifications.
-        """
-        return pulumi.get(self, "local_storage_instance_type")
-
-    @_builtins.property
-    @pulumi.getter(name="residentNodeNumber")
-    def resident_node_number(self) -> Optional[_builtins.int]:
-        """
-        Resident node number of node group.
-        """
-        return pulumi.get(self, "resident_node_number")
-
-    @_builtins.property
-    @pulumi.getter(name="specType")
-    def spec_type(self) -> Optional[_builtins.str]:
-        """
-        Compute group specification types include the following:
-        - standard
-        - ramEnhanced
-        """
-        return pulumi.get(self, "spec_type")
-
-    @_builtins.property
-    @pulumi.getter(name="storagePerformanceLevel")
-    def storage_performance_level(self) -> Optional[_builtins.str]:
-        """
-        Performance levels of cloud disks include the following values:
-        - pl0: Maximum random read/write IOPS per disk is 10,000.
-        - pl1: Maximum random read/write IOPS per disk is 50,000.
-        - pl2: Maximum random read/write IOPS per disk is 100,000.
-        - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-        """
-        return pulumi.get(self, "storage_performance_level")
-
-    @_builtins.property
-    @pulumi.getter(name="storageSize")
-    def storage_size(self) -> Optional[_builtins.int]:
-        """
-        Storage size, measured in GiB.
-        """
-        return pulumi.get(self, "storage_size")
-
-    @_builtins.property
-    @pulumi.getter(name="zoneId")
-    def zone_id(self) -> Optional[_builtins.str]:
-        """
-        Zone ID.
-        """
-        return pulumi.get(self, "zone_id")
-
-
-@pulumi.output_type
-class StarRocksInstanceObserverNodeGroup(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "diskNumber":
-            suggest = "disk_number"
-        elif key == "localStorageInstanceType":
-            suggest = "local_storage_instance_type"
-        elif key == "residentNodeNumber":
-            suggest = "resident_node_number"
-        elif key == "specType":
-            suggest = "spec_type"
-        elif key == "storagePerformanceLevel":
-            suggest = "storage_performance_level"
-        elif key == "storageSize":
-            suggest = "storage_size"
-        elif key == "zoneId":
-            suggest = "zone_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in StarRocksInstanceObserverNodeGroup. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        StarRocksInstanceObserverNodeGroup.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        StarRocksInstanceObserverNodeGroup.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 cu: Optional[_builtins.int] = None,
-                 disk_number: Optional[_builtins.int] = None,
-                 local_storage_instance_type: Optional[_builtins.str] = None,
-                 resident_node_number: Optional[_builtins.int] = None,
-                 spec_type: Optional[_builtins.str] = None,
-                 storage_performance_level: Optional[_builtins.str] = None,
-                 storage_size: Optional[_builtins.int] = None,
-                 zone_id: Optional[_builtins.str] = None):
-        """
-        :param _builtins.int cu: Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
-        :param _builtins.int disk_number: DiskNumber
-        :param _builtins.str local_storage_instance_type: Local SSD instance specifications.
-        :param _builtins.int resident_node_number: Resident node number of node group.
-        :param _builtins.str spec_type: Compute group specification types include the following:
-               - standard
-        :param _builtins.str storage_performance_level: Performance levels of cloud disks include the following values:
-               - pl0: Maximum random read/write IOPS per disk is 10,000.
-               - pl1: Maximum random read/write IOPS per disk is 50,000.
-               - pl2: Maximum random read/write IOPS per disk is 100,000.
-               - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-        :param _builtins.int storage_size: Storage size, measured in GiB.
-        :param _builtins.str zone_id: Zone ID.
-        """
-        if cu is not None:
-            pulumi.set(__self__, "cu", cu)
-        if disk_number is not None:
-            pulumi.set(__self__, "disk_number", disk_number)
-        if local_storage_instance_type is not None:
-            pulumi.set(__self__, "local_storage_instance_type", local_storage_instance_type)
-        if resident_node_number is not None:
-            pulumi.set(__self__, "resident_node_number", resident_node_number)
-        if spec_type is not None:
-            pulumi.set(__self__, "spec_type", spec_type)
-        if storage_performance_level is not None:
-            pulumi.set(__self__, "storage_performance_level", storage_performance_level)
-        if storage_size is not None:
-            pulumi.set(__self__, "storage_size", storage_size)
-        if zone_id is not None:
-            pulumi.set(__self__, "zone_id", zone_id)
-
-    @_builtins.property
-    @pulumi.getter
-    def cu(self) -> Optional[_builtins.int]:
-        """
-        Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
-        """
-        return pulumi.get(self, "cu")
-
-    @_builtins.property
-    @pulumi.getter(name="diskNumber")
-    def disk_number(self) -> Optional[_builtins.int]:
-        """
-        DiskNumber
-        """
-        return pulumi.get(self, "disk_number")
-
-    @_builtins.property
-    @pulumi.getter(name="localStorageInstanceType")
-    def local_storage_instance_type(self) -> Optional[_builtins.str]:
-        """
-        Local SSD instance specifications.
-        """
-        return pulumi.get(self, "local_storage_instance_type")
-
-    @_builtins.property
-    @pulumi.getter(name="residentNodeNumber")
-    def resident_node_number(self) -> Optional[_builtins.int]:
-        """
-        Resident node number of node group.
-        """
-        return pulumi.get(self, "resident_node_number")
-
-    @_builtins.property
-    @pulumi.getter(name="specType")
-    def spec_type(self) -> Optional[_builtins.str]:
-        """
-        Compute group specification types include the following:
-        - standard
-        """
-        return pulumi.get(self, "spec_type")
-
-    @_builtins.property
-    @pulumi.getter(name="storagePerformanceLevel")
-    def storage_performance_level(self) -> Optional[_builtins.str]:
-        """
-        Performance levels of cloud disks include the following values:
-        - pl0: Maximum random read/write IOPS per disk is 10,000.
-        - pl1: Maximum random read/write IOPS per disk is 50,000.
-        - pl2: Maximum random read/write IOPS per disk is 100,000.
-        - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-        """
-        return pulumi.get(self, "storage_performance_level")
-
-    @_builtins.property
-    @pulumi.getter(name="storageSize")
-    def storage_size(self) -> Optional[_builtins.int]:
-        """
-        Storage size, measured in GiB.
-        """
-        return pulumi.get(self, "storage_size")
-
-    @_builtins.property
-    @pulumi.getter(name="zoneId")
-    def zone_id(self) -> Optional[_builtins.str]:
-        """
-        Zone ID.
-        """
-        return pulumi.get(self, "zone_id")
-
-
-@pulumi.output_type
-class StarRocksInstanceVswitch(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "vswitchId":
-            suggest = "vswitch_id"
-        elif key == "zoneId":
-            suggest = "zone_id"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in StarRocksInstanceVswitch. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        StarRocksInstanceVswitch.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        StarRocksInstanceVswitch.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 vswitch_id: _builtins.str,
-                 zone_id: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str vswitch_id: ID of VSwitch.
-        :param _builtins.str zone_id: Zone ID of VSwitch.
-        """
-        pulumi.set(__self__, "vswitch_id", vswitch_id)
-        if zone_id is not None:
-            pulumi.set(__self__, "zone_id", zone_id)
-
-    @_builtins.property
-    @pulumi.getter(name="vswitchId")
-    def vswitch_id(self) -> _builtins.str:
-        """
-        ID of VSwitch.
-        """
-        return pulumi.get(self, "vswitch_id")
-
-    @_builtins.property
-    @pulumi.getter(name="zoneId")
-    def zone_id(self) -> Optional[_builtins.str]:
-        """
-        Zone ID of VSwitch.
-        """
-        return pulumi.get(self, "zone_id")
+        return pulumi.get(self, "read")
 
 
 @pulumi.output_type
@@ -1227,19 +858,19 @@ class GetMscSubContactsContactResult(dict):
                  mobile: _builtins.str,
                  position: _builtins.str):
         """
-        :param _builtins.str account_uid: UID.
-        :param _builtins.str contact_id: The first ID of the resource.
-        :param _builtins.str contact_name: The User's Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
-        :param _builtins.str email: The User's Contact Email Address.
-        :param _builtins.str id: The ID of the Contact.
-        :param _builtins.bool is_account: Indicates Whether the BGP Group Is the Account Itself.
-        :param _builtins.bool is_obsolete: Whether They Have Expired Or Not.
-        :param _builtins.bool is_verified_email: Email Validation for.
-        :param _builtins.bool is_verified_mobile: If the Phone Verification.
-        :param _builtins.str last_email_verification_time_stamp: Last Verification Email Transmission Time.
-        :param _builtins.str last_mobile_verification_time_stamp: The Pieces of Authentication SMS Sending Time.
-        :param _builtins.str mobile: The User's Telephone.
-        :param _builtins.str position: The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+        :param _builtins.str account_uid: (String) UID.
+        :param _builtins.str contact_id: (String) The first ID of the resource.
+        :param _builtins.str contact_name: (String) The User's Contact Name.
+        :param _builtins.str email: (String) The User's Contact Email Address.
+        :param _builtins.str id: (String) The ID of the Contact.
+        :param _builtins.bool is_account: (Bool) Indicates Whether the BGP Group Is the Account Itself.
+        :param _builtins.bool is_obsolete: (Bool) Whether They Have Expired Or Not.
+        :param _builtins.bool is_verified_email: (Bool) Email Validation for.
+        :param _builtins.bool is_verified_mobile: (Bool) If the Phone Verification.
+        :param _builtins.str last_email_verification_time_stamp: (String) Last Verification Email Transmission Time.
+        :param _builtins.str last_mobile_verification_time_stamp: (String) The Pieces of Authentication SMS Sending Time.
+        :param _builtins.str mobile: (String) The User's Telephone.
+        :param _builtins.str position: (String) The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
         """
         pulumi.set(__self__, "account_uid", account_uid)
         pulumi.set(__self__, "contact_id", contact_id)
@@ -1259,7 +890,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="accountUid")
     def account_uid(self) -> _builtins.str:
         """
-        UID.
+        (String) UID.
         """
         return pulumi.get(self, "account_uid")
 
@@ -1267,7 +898,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="contactId")
     def contact_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "contact_id")
 
@@ -1275,7 +906,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="contactName")
     def contact_name(self) -> _builtins.str:
         """
-        The User's Contact Name. **Note:** The name must be 2 to 12 characters in length, and can contain uppercase and lowercase letters.
+        (String) The User's Contact Name.
         """
         return pulumi.get(self, "contact_name")
 
@@ -1283,7 +914,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The User's Contact Email Address.
+        (String) The User's Contact Email Address.
         """
         return pulumi.get(self, "email")
 
@@ -1291,7 +922,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Contact.
+        (String) The ID of the Contact.
         """
         return pulumi.get(self, "id")
 
@@ -1299,7 +930,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="isAccount")
     def is_account(self) -> _builtins.bool:
         """
-        Indicates Whether the BGP Group Is the Account Itself.
+        (Bool) Indicates Whether the BGP Group Is the Account Itself.
         """
         return pulumi.get(self, "is_account")
 
@@ -1307,7 +938,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="isObsolete")
     def is_obsolete(self) -> _builtins.bool:
         """
-        Whether They Have Expired Or Not.
+        (Bool) Whether They Have Expired Or Not.
         """
         return pulumi.get(self, "is_obsolete")
 
@@ -1315,7 +946,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="isVerifiedEmail")
     def is_verified_email(self) -> _builtins.bool:
         """
-        Email Validation for.
+        (Bool) Email Validation for.
         """
         return pulumi.get(self, "is_verified_email")
 
@@ -1323,7 +954,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="isVerifiedMobile")
     def is_verified_mobile(self) -> _builtins.bool:
         """
-        If the Phone Verification.
+        (Bool) If the Phone Verification.
         """
         return pulumi.get(self, "is_verified_mobile")
 
@@ -1331,7 +962,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="lastEmailVerificationTimeStamp")
     def last_email_verification_time_stamp(self) -> _builtins.str:
         """
-        Last Verification Email Transmission Time.
+        (String) Last Verification Email Transmission Time.
         """
         return pulumi.get(self, "last_email_verification_time_stamp")
 
@@ -1339,7 +970,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter(name="lastMobileVerificationTimeStamp")
     def last_mobile_verification_time_stamp(self) -> _builtins.str:
         """
-        The Pieces of Authentication SMS Sending Time.
+        (String) The Pieces of Authentication SMS Sending Time.
         """
         return pulumi.get(self, "last_mobile_verification_time_stamp")
 
@@ -1347,7 +978,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter
     def mobile(self) -> _builtins.str:
         """
-        The User's Telephone.
+        (String) The User's Telephone.
         """
         return pulumi.get(self, "mobile")
 
@@ -1355,7 +986,7 @@ class GetMscSubContactsContactResult(dict):
     @pulumi.getter
     def position(self) -> _builtins.str:
         """
-        The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
+        (String) The User's Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
         """
         return pulumi.get(self, "position")
 
@@ -1376,18 +1007,18 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
                  webhook_ids: Sequence[_builtins.int],
                  webhook_status: _builtins.int):
         """
-        :param _builtins.str channel: The channel the Subscription.
-        :param Sequence[_builtins.int] contact_ids: The ids of subscribed contacts.
-        :param _builtins.str description: The description of the Subscription.
-        :param _builtins.int email_status: The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
-        :param _builtins.str id: The ID of the Subscription.
-        :param _builtins.str item_id: The ID of the Subscription.
-        :param _builtins.str item_name: The name of the Subscription.
-        :param _builtins.int pmsg_status: The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
-        :param _builtins.int sms_status: The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
-        :param _builtins.int tts_status: The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
-        :param Sequence[_builtins.int] webhook_ids: The ids of subscribed webhooks.
-        :param _builtins.int webhook_status: The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        :param _builtins.str channel: (String) The channel the Subscription.
+        :param Sequence[_builtins.int] contact_ids: (List) The ids of subscribed contacts.
+        :param _builtins.str description: (String) The description of the Subscription.
+        :param _builtins.int email_status: (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        :param _builtins.str id: (String) The ID of the Subscription.
+        :param _builtins.str item_id: (String) The ID of the Subscription.
+        :param _builtins.str item_name: (String) The name of the Subscription.
+        :param _builtins.int pmsg_status: (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        :param _builtins.int sms_status: (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        :param _builtins.int tts_status: (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        :param Sequence[_builtins.int] webhook_ids: (List) The ids of subscribed webhooks.
+        :param _builtins.int webhook_status: (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         """
         pulumi.set(__self__, "channel", channel)
         pulumi.set(__self__, "contact_ids", contact_ids)
@@ -1406,7 +1037,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def channel(self) -> _builtins.str:
         """
-        The channel the Subscription.
+        (String) The channel the Subscription.
         """
         return pulumi.get(self, "channel")
 
@@ -1414,7 +1045,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="contactIds")
     def contact_ids(self) -> Sequence[_builtins.int]:
         """
-        The ids of subscribed contacts.
+        (List) The ids of subscribed contacts.
         """
         return pulumi.get(self, "contact_ids")
 
@@ -1422,7 +1053,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Subscription.
+        (String) The description of the Subscription.
         """
         return pulumi.get(self, "description")
 
@@ -1430,7 +1061,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="emailStatus")
     def email_status(self) -> _builtins.int:
         """
-        The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         """
         return pulumi.get(self, "email_status")
 
@@ -1438,7 +1069,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Subscription.
+        (String) The ID of the Subscription.
         """
         return pulumi.get(self, "id")
 
@@ -1446,7 +1077,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="itemId")
     def item_id(self) -> _builtins.str:
         """
-        The ID of the Subscription.
+        (String) The ID of the Subscription.
         """
         return pulumi.get(self, "item_id")
 
@@ -1454,7 +1085,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="itemName")
     def item_name(self) -> _builtins.str:
         """
-        The name of the Subscription.
+        (String) The name of the Subscription.
         """
         return pulumi.get(self, "item_name")
 
@@ -1462,7 +1093,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="pmsgStatus")
     def pmsg_status(self) -> _builtins.int:
         """
-        The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         """
         return pulumi.get(self, "pmsg_status")
 
@@ -1470,7 +1101,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="smsStatus")
     def sms_status(self) -> _builtins.int:
         """
-        The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         """
         return pulumi.get(self, "sms_status")
 
@@ -1478,7 +1109,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="ttsStatus")
     def tts_status(self) -> _builtins.int:
         """
-        The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         """
         return pulumi.get(self, "tts_status")
 
@@ -1486,7 +1117,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="webhookIds")
     def webhook_ids(self) -> Sequence[_builtins.int]:
         """
-        The ids of subscribed webhooks.
+        (List) The ids of subscribed webhooks.
         """
         return pulumi.get(self, "webhook_ids")
 
@@ -1494,7 +1125,7 @@ class GetMscSubSubscriptionsSubscriptionResult(dict):
     @pulumi.getter(name="webhookStatus")
     def webhook_status(self) -> _builtins.int:
         """
-        The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+        (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         """
         return pulumi.get(self, "webhook_status")
 
@@ -1507,10 +1138,10 @@ class GetMscSubWebhooksWebhookResult(dict):
                  webhook_id: _builtins.str,
                  webhook_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Webhook.
-        :param _builtins.str server_url: The serverUrl of the Subscription.
-        :param _builtins.str webhook_id: The first ID of the resource.
-        :param _builtins.str webhook_name: The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        :param _builtins.str id: (String) The ID of the Webhook.
+        :param _builtins.str server_url: (String) The serverUrl of the Subscription.
+        :param _builtins.str webhook_id: (String) The first ID of the resource.
+        :param _builtins.str webhook_name: (String) The name of the Webhook.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "server_url", server_url)
@@ -1521,7 +1152,7 @@ class GetMscSubWebhooksWebhookResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Webhook.
+        (String) The ID of the Webhook.
         """
         return pulumi.get(self, "id")
 
@@ -1529,7 +1160,7 @@ class GetMscSubWebhooksWebhookResult(dict):
     @pulumi.getter(name="serverUrl")
     def server_url(self) -> _builtins.str:
         """
-        The serverUrl of the Subscription.
+        (String) The serverUrl of the Subscription.
         """
         return pulumi.get(self, "server_url")
 
@@ -1537,7 +1168,7 @@ class GetMscSubWebhooksWebhookResult(dict):
     @pulumi.getter(name="webhookId")
     def webhook_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "webhook_id")
 
@@ -1545,7 +1176,7 @@ class GetMscSubWebhooksWebhookResult(dict):
     @pulumi.getter(name="webhookName")
     def webhook_name(self) -> _builtins.str:
         """
-        The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+        (String) The name of the Webhook.
         """
         return pulumi.get(self, "webhook_name")
 
@@ -1557,8 +1188,9 @@ class GetRegionsRegionResult(dict):
                  local_name: _builtins.str,
                  region_id: _builtins.str):
         """
-        :param _builtins.str id: ID of the region.
-        :param _builtins.str local_name: Name of the region in the local language.
+        :param _builtins.str id: (String) ID of the region.
+        :param _builtins.str local_name: (String) Name of the region in the local language.
+        :param _builtins.str region_id: (String) ID of the region.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "local_name", local_name)
@@ -1568,7 +1200,7 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the region.
+        (String) ID of the region.
         """
         return pulumi.get(self, "id")
 
@@ -1576,13 +1208,16 @@ class GetRegionsRegionResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        Name of the region in the local language.
+        (String) Name of the region in the local language.
         """
         return pulumi.get(self, "local_name")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
+        """
+        (String) ID of the region.
+        """
         return pulumi.get(self, "region_id")
 
 
@@ -1597,17 +1232,17 @@ class GetZonesZoneResult(dict):
                  multi_zone_ids: Sequence[_builtins.str],
                  slb_slave_zone_ids: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] available_disk_categories: Set of supported disk categories.
-        :param Sequence[_builtins.str] available_instance_types: Allowed instance types.
+        :param Sequence[_builtins.str] available_disk_categories: (List) Set of supported disk categories.
+        :param Sequence[_builtins.str] available_instance_types: (List) Allowed instance types.
         :param Sequence[_builtins.str] available_resource_creations: Filter the results by a specific resource type.
                Valid values: `Instance`, `Disk`, `VSwitch`, `Rds`, `KVStore`, `FunctionCompute`, `Elasticsearch`, `Slb`.
                
                > **NOTE:** From version 1.134.0, the `available_resource_creation` value "Rds" has been deprecated.
                If you want to fetch the available zones for RDS instance, you can use datasource alicloud_db_zones
-        :param _builtins.str id: ID of the zone.
-        :param _builtins.str local_name: Name of the zone in the local language.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
-        :param Sequence[_builtins.str] slb_slave_zone_ids: A list of slb slave zone ids in which the slb master zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param _builtins.str local_name: (String) Name of the zone in the local language.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
+        :param Sequence[_builtins.str] slb_slave_zone_ids: (List) A list of slb slave zone ids in which the slb master zone.
         """
         pulumi.set(__self__, "available_disk_categories", available_disk_categories)
         pulumi.set(__self__, "available_instance_types", available_instance_types)
@@ -1621,7 +1256,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="availableDiskCategories")
     def available_disk_categories(self) -> Sequence[_builtins.str]:
         """
-        Set of supported disk categories.
+        (List) Set of supported disk categories.
         """
         return pulumi.get(self, "available_disk_categories")
 
@@ -1629,7 +1264,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="availableInstanceTypes")
     def available_instance_types(self) -> Sequence[_builtins.str]:
         """
-        Allowed instance types.
+        (List) Allowed instance types.
         """
         return pulumi.get(self, "available_instance_types")
 
@@ -1649,7 +1284,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -1657,7 +1292,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        Name of the zone in the local language.
+        (String) Name of the zone in the local language.
         """
         return pulumi.get(self, "local_name")
 
@@ -1665,7 +1300,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 
@@ -1673,7 +1308,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="slbSlaveZoneIds")
     def slb_slave_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of slb slave zone ids in which the slb master zone.
+        (List) A list of slb slave zone ids in which the slb master zone.
         """
         return pulumi.get(self, "slb_slave_zone_ids")
 

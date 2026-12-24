@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetGroupsGroup {
     /**
-     * @return The name of the group.
+     * @return (String) The name of the group.
      * 
      */
     private String groupName;
@@ -23,12 +23,12 @@ public final class GetGroupsGroup {
      */
     private String groupType;
     /**
-     * @return The name of the group.
+     * @return (String) The name of the group.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+     * @return (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
      * 
      */
     private Boolean independentNaming;
@@ -38,12 +38,12 @@ public final class GetGroupsGroup {
      */
     private String instanceId;
     /**
-     * @return The ID of the group owner, which is the Alibaba Cloud UID.
+     * @return (String) The ID of the group owner, which is the Alibaba Cloud UID.
      * 
      */
     private String owner;
     /**
-     * @return Remark of the group.
+     * @return (String) Remark of the group.
      * 
      */
     private String remark;
@@ -55,7 +55,7 @@ public final class GetGroupsGroup {
 
     private GetGroupsGroup() {}
     /**
-     * @return The name of the group.
+     * @return (String) The name of the group.
      * 
      */
     public String groupName() {
@@ -69,14 +69,14 @@ public final class GetGroupsGroup {
         return this.groupType;
     }
     /**
-     * @return The name of the group.
+     * @return (String) The name of the group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
+     * @return (Bool) Indicates whether namespaces are available. Read [Fields in SubscribeInfoDo](https://www.alibabacloud.com/help/doc-detail/29619.html) for further details.
      * 
      */
     public Boolean independentNaming() {
@@ -90,14 +90,14 @@ public final class GetGroupsGroup {
         return this.instanceId;
     }
     /**
-     * @return The ID of the group owner, which is the Alibaba Cloud UID.
+     * @return (String) The ID of the group owner, which is the Alibaba Cloud UID.
      * 
      */
     public String owner() {
         return this.owner;
     }
     /**
-     * @return Remark of the group.
+     * @return (String) Remark of the group.
      * 
      */
     public String remark() {

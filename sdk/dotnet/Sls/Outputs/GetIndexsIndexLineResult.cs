@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetIndexsIndexLineResult
     {
         /// <summary>
-        /// Is case sensitive.
+        /// (Bool) Is case sensitive.
         /// </summary>
         public readonly bool CaseSensitive;
         /// <summary>
-        /// Does it include Chinese.
+        /// (Bool) Does it include Chinese.
         /// </summary>
         public readonly bool Chn;
         /// <summary>
-        /// List of excluded fields.
+        /// (List) List of excluded fields.
         /// </summary>
         public readonly ImmutableArray<string> ExcludeKeys;
         /// <summary>
-        /// Include field list.
+        /// (List) Include field list.
         /// </summary>
         public readonly ImmutableArray<string> IncludeKeys;
         /// <summary>
-        /// Delimiter.
+        /// (List) Delimiter.
         /// </summary>
         public readonly ImmutableArray<string> Tokens;
 

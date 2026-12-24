@@ -97,17 +97,17 @@ import (
 type Dataset struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The name of the resource.
 	DatasetName pulumi.StringOutput `pulumi:"datasetName"`
 	// The description of the dataset.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// The schema definition of the dataset, in JSON format.
+	// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
 	Schema pulumi.StringOutput `pulumi:"schema"`
-	// The last modified time of the resource.
+	// (String) The last modified time of the resource.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
 	// The name of the workspace to which the dataset belongs.
 	Workspace pulumi.StringOutput `pulumi:"workspace"`
@@ -152,34 +152,34 @@ func GetDataset(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Dataset resources.
 type datasetState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The name of the resource.
 	DatasetName *string `pulumi:"datasetName"`
 	// The description of the dataset.
 	Description *string `pulumi:"description"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId *string `pulumi:"regionId"`
-	// The schema definition of the dataset, in JSON format.
+	// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
 	Schema *string `pulumi:"schema"`
-	// The last modified time of the resource.
+	// (String) The last modified time of the resource.
 	UpdateTime *string `pulumi:"updateTime"`
 	// The name of the workspace to which the dataset belongs.
 	Workspace *string `pulumi:"workspace"`
 }
 
 type DatasetState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// The name of the resource.
 	DatasetName pulumi.StringPtrInput
 	// The description of the dataset.
 	Description pulumi.StringPtrInput
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringPtrInput
-	// The schema definition of the dataset, in JSON format.
+	// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
 	Schema pulumi.StringPtrInput
-	// The last modified time of the resource.
+	// (String) The last modified time of the resource.
 	UpdateTime pulumi.StringPtrInput
 	// The name of the workspace to which the dataset belongs.
 	Workspace pulumi.StringPtrInput
@@ -200,7 +200,7 @@ type datasetArgs struct {
 	DatasetName string `pulumi:"datasetName"`
 	// The description of the dataset.
 	Description *string `pulumi:"description"`
-	// The schema definition of the dataset, in JSON format.
+	// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
 	Schema string `pulumi:"schema"`
 	// The name of the workspace to which the dataset belongs.
 	Workspace string `pulumi:"workspace"`
@@ -212,7 +212,7 @@ type DatasetArgs struct {
 	DatasetName pulumi.StringInput
 	// The description of the dataset.
 	Description pulumi.StringPtrInput
-	// The schema definition of the dataset, in JSON format.
+	// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
 	Schema pulumi.StringInput
 	// The name of the workspace to which the dataset belongs.
 	Workspace pulumi.StringInput
@@ -305,7 +305,7 @@ func (o DatasetOutput) ToDatasetOutputWithContext(ctx context.Context) DatasetOu
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o DatasetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dataset) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -320,17 +320,17 @@ func (o DatasetOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Dataset) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o DatasetOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dataset) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The schema definition of the dataset, in JSON format.
+// The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{"metric":{"type":"text"}}`.
 func (o DatasetOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dataset) pulumi.StringOutput { return v.Schema }).(pulumi.StringOutput)
 }
 
-// The last modified time of the resource.
+// (String) The last modified time of the resource.
 func (o DatasetOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Dataset) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
 }

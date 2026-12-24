@@ -118,7 +118,7 @@ export class WorkspaceDatasetversion extends pulumi.CustomResource {
     }
 
     /**
-     * Update time.
+     * (String) Update time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -130,9 +130,9 @@ export class WorkspaceDatasetversion extends pulumi.CustomResource {
      */
     declare public readonly dataSize: pulumi.Output<number | undefined>;
     /**
-     * The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * The data source type. Supported values:
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba Cloud File Storage (NAS).
      */
     declare public readonly dataSourceType: pulumi.Output<string>;
     /**
@@ -148,15 +148,13 @@ export class WorkspaceDatasetversion extends pulumi.CustomResource {
      */
     declare public readonly labels: pulumi.Output<outputs.pai.WorkspaceDatasetversionLabel[] | undefined>;
     /**
-     * The extended field, which is of the JsonString type.
-     *
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
      */
     declare public readonly options: pulumi.Output<string | undefined>;
     /**
      * The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      */
     declare public readonly property: pulumi.Output<string>;
     /**
@@ -164,7 +162,12 @@ export class WorkspaceDatasetversion extends pulumi.CustomResource {
      */
     declare public readonly sourceId: pulumi.Output<string | undefined>;
     /**
-     * The data source type. The default value is USER.
+     * The data source type. Supported values:
+     * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+     * - `ITAG`: A dataset generated from iTAG annotation results.
+     * - `USER`: A user-registered dataset.
+     *
+     * Default value: `USER`.
      */
     declare public readonly sourceType: pulumi.Output<string | undefined>;
     /**
@@ -182,7 +185,7 @@ export class WorkspaceDatasetversion extends pulumi.CustomResource {
      */
     declare public readonly uri: pulumi.Output<string>;
     /**
-     * The name of the resource
+     * (String) The name of the resource
      */
     declare public /*out*/ readonly versionName: pulumi.Output<string>;
 
@@ -250,7 +253,7 @@ export class WorkspaceDatasetversion extends pulumi.CustomResource {
  */
 export interface WorkspaceDatasetversionState {
     /**
-     * Update time.
+     * (String) Update time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -262,9 +265,9 @@ export interface WorkspaceDatasetversionState {
      */
     dataSize?: pulumi.Input<number | undefined>;
     /**
-     * The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * The data source type. Supported values:
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba Cloud File Storage (NAS).
      */
     dataSourceType?: pulumi.Input<string | undefined>;
     /**
@@ -280,15 +283,13 @@ export interface WorkspaceDatasetversionState {
      */
     labels?: pulumi.Input<pulumi.Input<inputs.pai.WorkspaceDatasetversionLabel>[] | undefined>;
     /**
-     * The extended field, which is of the JsonString type.
-     *
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
      */
     options?: pulumi.Input<string | undefined>;
     /**
      * The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      */
     property?: pulumi.Input<string | undefined>;
     /**
@@ -296,7 +297,12 @@ export interface WorkspaceDatasetversionState {
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
-     * The data source type. The default value is USER.
+     * The data source type. Supported values:
+     * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+     * - `ITAG`: A dataset generated from iTAG annotation results.
+     * - `USER`: A user-registered dataset.
+     *
+     * Default value: `USER`.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
@@ -314,7 +320,7 @@ export interface WorkspaceDatasetversionState {
      */
     uri?: pulumi.Input<string | undefined>;
     /**
-     * The name of the resource
+     * (String) The name of the resource
      */
     versionName?: pulumi.Input<string | undefined>;
 }
@@ -332,9 +338,9 @@ export interface WorkspaceDatasetversionArgs {
      */
     dataSize?: pulumi.Input<number | undefined>;
     /**
-     * The data source type. The following values are supported:
-     * - OSS: Alibaba Cloud Object Storage (OSS).
-     * - NAS: Alibaba cloud file storage (NAS).
+     * The data source type. Supported values:
+     * - `OSS`: Alibaba Cloud Object Storage (OSS).
+     * - `NAS`: Alibaba Cloud File Storage (NAS).
      */
     dataSourceType: pulumi.Input<string>;
     /**
@@ -350,15 +356,13 @@ export interface WorkspaceDatasetversionArgs {
      */
     labels?: pulumi.Input<pulumi.Input<inputs.pai.WorkspaceDatasetversionLabel>[] | undefined>;
     /**
-     * The extended field, which is of the JsonString type.
-     *
-     * When DLC uses a dataset, you can specify the default Mount path for the dataset by configuring the mountPath field.
+     * The extended fields, as a JSON string. To set the default mount path used when DLC mounts the dataset version, set the `mountPath` key, for example `{"mountPath":"/mnt/data/version/"}`.
      */
     options?: pulumi.Input<string | undefined>;
     /**
      * The properties of the dataset. The following values are supported:
-     * - FILE: FILE.
-     * - DIRECTORY: folder.
+     * - `FILE`: FILE.
+     * - `DIRECTORY`: folder.
      */
     property: pulumi.Input<string>;
     /**
@@ -366,7 +370,12 @@ export interface WorkspaceDatasetversionArgs {
      */
     sourceId?: pulumi.Input<string | undefined>;
     /**
-     * The data source type. The default value is USER.
+     * The data source type. Supported values:
+     * - `PAI_PUBLIC_DATASET`: PAI public dataset.
+     * - `ITAG`: A dataset generated from iTAG annotation results.
+     * - `USER`: A user-registered dataset.
+     *
+     * Default value: `USER`.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**

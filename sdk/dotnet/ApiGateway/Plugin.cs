@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.ApiGateway
     /// 
     /// &gt; **NOTE:** Available since v1.187.0.
     /// 
+    /// &gt; **NOTE:** If you call an API through the public second-level domain name of API Gateway, the `Cors` plugin is supported only in the online environment. If the API is published to the test environment, bind a test domain name to support cross-origin requests.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -87,7 +89,52 @@ namespace Pulumi.AliCloud.ApiGateway
     /// });
     /// ```
     /// 
+    /// ### CORS Plugin
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using System.Text.Json;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var cors = new AliCloud.ApiGateway.Plugin("cors", new()
+    ///     {
+    ///         Description = "tf_example_cors",
+    ///         PluginName = "tf_example_cors",
+    ///         PluginType = "cors",
+    ///         PluginData = JsonSerializer.Serialize(new Dictionary&lt;string, object?&gt;
+    ///         {
+    ///             ["allowOrigins"] = "api.foo.com,api2.foo.com",
+    ///             ["allowMethods"] = "GET,POST,OPTIONS",
+    ///             ["allowHeaders"] = "X-Ca-RequestId",
+    ///             ["exposeHeaders"] = "X-RC1,X-RC2",
+    ///             ["allowCredentials"] = true,
+    ///             ["maxAge"] = 172800,
+    ///         }),
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## CORS Plugin Configuration
+    /// 
+    /// When `PluginType` is `Cors`, `PluginData` is a JSON or YAML object with the following fields. The configuration is passed as a string, so use `Jsonencode` in HCL to encode strings, booleans, and numbers with the correct JSON types.
+    /// 
+    /// | Field | Type | Description |
+    /// | --- | --- | --- |
+    /// | `allowOrigins` | String | The allowed origins, separated by commas (`,`). Defaults to `*`. Example: `api.foo.com,api2.foo.com,*.foo.com`. |
+    /// | `allowMethods` | String | The allowed HTTP methods, separated by commas (`,`). Example: `GET,POST,PUT`. |
+    /// | `allowHeaders` | String | The allowed request headers, separated by commas (`,`). Example: `X-Ca-RequestId`. |
+    /// | `exposeHeaders` | String | The response headers exposed to the `XMLHttpRequest` object, separated by commas (`,`). Example: `X-RC1,X-RC2`. |
+    /// | `allowCredentials` | Boolean | Controls whether cookies are allowed. Example: `True`. |
+    /// | `maxAge` | Number | The cache duration of the preflight response in seconds, corresponding to `Access-Control-Max-Age`. Example: `172800`. |
+    /// 
+    /// The `allowOrigins`, `allowMethods`, `allowHeaders`, and `exposeHeaders` fields must be comma-separated strings, not JSON arrays. For a minimal cross-origin whitelist configuration, see the CORS plugin example in Example Usage.
     /// 
     /// ## Import
     /// 
@@ -101,7 +148,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public partial class Plugin : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Create time.
+        /// (String) Create time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -113,7 +160,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        /// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `Cors` plugin type, see CORS Plugin Configuration.
         /// </summary>
         [Output("pluginData")]
         public Output<string> PluginData { get; private set; } = null!;
@@ -203,7 +250,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        /// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `Cors` plugin type, see CORS Plugin Configuration.
         /// </summary>
         [Input("pluginData", required: true)]
         public Input<string> PluginData { get; set; } = null!;
@@ -255,7 +302,7 @@ namespace Pulumi.AliCloud.ApiGateway
     public sealed class PluginState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Create time.
+        /// (String) Create time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -267,7 +314,7 @@ namespace Pulumi.AliCloud.ApiGateway
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+        /// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported. For the `Cors` plugin type, see CORS Plugin Configuration.
         /// </summary>
         [Input("pluginData")]
         public Input<string>? PluginData { get; set; }

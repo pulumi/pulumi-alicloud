@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventRulesRuleEventPatternKeywordFilterResult
     {
         /// <summary>
-        /// The keywords that are used to match events.
+        /// (List) The keywords that are used to match events.
         /// </summary>
         public readonly ImmutableArray<string> KeyWords;
         /// <summary>
-        /// The relationship between multiple keywords in a condition.
+        /// (String) The relationship between multiple keywords in a condition.
         /// </summary>
         public readonly string Relation;
 

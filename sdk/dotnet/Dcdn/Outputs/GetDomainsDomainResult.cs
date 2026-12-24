@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
     public sealed class GetDomainsDomainResult
     {
         /// <summary>
-        /// Indicates the name of the certificate.
+        /// (String) Indicates the name of the certificate.
         /// </summary>
         public readonly string CertName;
         /// <summary>
-        /// The canonical name (CNAME) of the accelerated domain.
+        /// (String) The canonical name (CNAME) of the accelerated domain.
         /// </summary>
         public readonly string Cname;
         /// <summary>
-        /// The reason that causes the review failure.
+        /// (String) The reason that causes the review failure.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The name of the DCDN Domain.
+        /// (String) The name of the DCDN Domain.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// The time when the accelerated domain was last modified.
+        /// (String) The time when the accelerated domain was last modified.
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the DCDN Domain.
+        /// (String) The ID of the DCDN Domain.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The acceleration region.
+        /// (String) The acceleration region.
         /// </summary>
         public readonly string Scope;
         /// <summary>
@@ -50,15 +50,15 @@ namespace Pulumi.AliCloud.Dcdn.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDomainsDomainSourceResult> Sources;
         /// <summary>
-        /// Indicates whether the SSL certificate is enabled.
+        /// (String) Indicates whether the SSL certificate is enabled.
         /// </summary>
         public readonly string SslProtocol;
         /// <summary>
-        /// Indicates the public key of the certificate.
+        /// (String) Indicates the public key of the certificate.
         /// </summary>
         public readonly string SslPub;
         /// <summary>
-        /// The status of DCDN Domain.
+        /// The status of DCDN Domain. Valid values: `CheckFailed`, `Checking`, `ConfigureFailed`, `Configuring`, `Offline`, `Online`.
         /// </summary>
         public readonly string Status;
 

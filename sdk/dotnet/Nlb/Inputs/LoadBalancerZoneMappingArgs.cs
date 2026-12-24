@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Nlb.Inputs
         public Input<string>? AllocationId { get; set; }
 
         /// <summary>
-        /// The ID of the elastic network interface (ENI).
+        /// (String) The ID of the elastic network interface (ENI).
         /// </summary>
         [Input("eniId")]
         public Input<string>? EniId { get; set; }
@@ -61,13 +61,13 @@ namespace Pulumi.AliCloud.Nlb.Inputs
         public Input<string>? PrivateIpv4Address { get; set; }
 
         /// <summary>
-        /// The public IPv4 address of the NLB instance.
+        /// (String) The public IPv4 address of the NLB instance.
         /// </summary>
         [Input("publicIpv4Address")]
         public Input<string>? PublicIpv4Address { get; set; }
 
         /// <summary>
-        /// Zone Status
+        /// (String) Zone Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

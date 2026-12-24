@@ -274,11 +274,11 @@ namespace Pulumi.AliCloud.Sls
     public sealed class GetMachineGroupsResult
     {
         /// <summary>
-        /// Machine Group name
+        /// (String) Machine Group name
         /// </summary>
         public readonly string? GroupName;
         /// <summary>
-        /// A list of Machine Group Entries. Each element contains the following attributes:
+        /// A list of Machine Group Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMachineGroupsGroupResult> Groups;
         /// <summary>
@@ -286,7 +286,7 @@ namespace Pulumi.AliCloud.Sls
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Machine Group IDs.
+        /// (List) A list of Machine Group IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;

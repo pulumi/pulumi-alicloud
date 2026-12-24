@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
     public sealed class GetPricesPriceResult
     {
         /// <summary>
-        /// Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
+        /// (String) Currency. Value range: CNY: RMB. USD: USD. JPY: Japanese yen.
         /// </summary>
         public readonly string Currency;
         /// <summary>
-        /// Discount
+        /// (Float) Discount
         /// </summary>
         public readonly double DiscountPrice;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPricesPriceModuleDetailResult> ModuleDetails;
         /// <summary>
-        /// Original Price
+        /// (Float) Original Price
         /// </summary>
         public readonly double OriginalPrice;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPricesPricePromotionDetailResult> PromotionDetails;
         /// <summary>
-        /// Preferential price
+        /// (Float) Preferential price
         /// </summary>
         public readonly double TradePrice;
 

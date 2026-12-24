@@ -21,17 +21,17 @@ public final class GetKubernetesNodePoolsResult {
      */
     private String id;
     /**
-     * @return A list of Nodepool IDs.
+     * @return (List) A list of Nodepool IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The name of node pool.
+     * @return (String) The name of node pool.
      * 
      */
     private @Nullable String nodePoolName;
     /**
-     * @return A list of Nodepool Entries. Each element contains the following attributes:
+     * @return A list of Nodepool Entries.
      * 
      */
     private List<GetKubernetesNodePoolsNodepool> nodepools;
@@ -49,21 +49,21 @@ public final class GetKubernetesNodePoolsResult {
         return this.id;
     }
     /**
-     * @return A list of Nodepool IDs.
+     * @return (List) A list of Nodepool IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The name of node pool.
+     * @return (String) The name of node pool.
      * 
      */
     public Optional<String> nodePoolName() {
         return Optional.ofNullable(this.nodePoolName);
     }
     /**
-     * @return A list of Nodepool Entries. Each element contains the following attributes:
+     * @return A list of Nodepool Entries.
      * 
      */
     public List<GetKubernetesNodePoolsNodepool> nodepools() {

@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.0.0.
  *
- * > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+ * > **NOTE:** To have Terraform detach policies before deleting this role, set `force = true` and run `pulumi up` while the role is still in the configuration. The delete operation uses the value saved in state.
  *
  * ## Example Usage
  *
@@ -98,15 +98,19 @@ export class Role extends pulumi.CustomResource {
     }
 
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+     */
+    declare public readonly allowConsoleLogin: pulumi.Output<boolean>;
+    /**
+     * (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
-     * The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+     * The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
      */
     declare public readonly assumeRolePolicyDocument: pulumi.Output<string>;
     /**
-     * (Available since v1.252.0) The time when the RAM role was created.
+     * (String, Available since v1.252.0) The time when the RAM role was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -114,13 +118,13 @@ export class Role extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
      *
      * @deprecated Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
      */
     declare public readonly document: pulumi.Output<string>;
     /**
-     * Specifies whether to force delete the Role. Default value: `false`. Valid values:
+     * Set to `true` to detach policies from the role before deletion. Defaults to `false`.
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
@@ -134,21 +138,21 @@ export class Role extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
     declare public readonly ramUsers: pulumi.Output<string[]>;
     /**
-     * The ID of the RAM role.
+     * (String) The ID of the RAM role.
      */
     declare public /*out*/ readonly roleId: pulumi.Output<string>;
     /**
-     * The name of the RAM role.
+     * The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
      */
     declare public readonly roleName: pulumi.Output<string>;
     /**
-     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
@@ -158,7 +162,7 @@ export class Role extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
@@ -177,6 +181,7 @@ export class Role extends pulumi.CustomResource {
         opts = opts || {};
         if (opts.id) {
             const state = argsOrState as RoleState | undefined;
+            resourceInputs["allowConsoleLogin"] = state?.allowConsoleLogin;
             resourceInputs["arn"] = state?.arn;
             resourceInputs["assumeRolePolicyDocument"] = state?.assumeRolePolicyDocument;
             resourceInputs["createTime"] = state?.createTime;
@@ -193,6 +198,7 @@ export class Role extends pulumi.CustomResource {
             resourceInputs["version"] = state?.version;
         } else {
             const args = argsOrState as RoleArgs | undefined;
+            resourceInputs["allowConsoleLogin"] = args?.allowConsoleLogin;
             resourceInputs["assumeRolePolicyDocument"] = args?.assumeRolePolicyDocument;
             resourceInputs["description"] = args?.description;
             resourceInputs["document"] = args?.document;
@@ -218,15 +224,19 @@ export class Role extends pulumi.CustomResource {
  */
 export interface RoleState {
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+     */
+    allowConsoleLogin?: pulumi.Input<boolean | undefined>;
+    /**
+     * (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
-     * The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+     * The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
      */
     assumeRolePolicyDocument?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.252.0) The time when the RAM role was created.
+     * (String, Available since v1.252.0) The time when the RAM role was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -234,13 +244,13 @@ export interface RoleState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
      *
      * @deprecated Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
      */
     document?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to force delete the Role. Default value: `false`. Valid values:
+     * Set to `true` to detach policies from the role before deletion. Defaults to `false`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -254,21 +264,21 @@ export interface RoleState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
     ramUsers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The ID of the RAM role.
+     * (String) The ID of the RAM role.
      */
     roleId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the RAM role.
+     * The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
      */
     roleName?: pulumi.Input<string | undefined>;
     /**
-     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
@@ -278,7 +288,7 @@ export interface RoleState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
@@ -290,7 +300,11 @@ export interface RoleState {
  */
 export interface RoleArgs {
     /**
-     * The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+     * Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+     */
+    allowConsoleLogin?: pulumi.Input<boolean | undefined>;
+    /**
+     * The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
      */
     assumeRolePolicyDocument?: pulumi.Input<string | undefined>;
     /**
@@ -298,13 +312,13 @@ export interface RoleArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
      *
      * @deprecated Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
      */
     document?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to force delete the Role. Default value: `false`. Valid values:
+     * Set to `true` to detach policies from the role before deletion. Defaults to `false`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -318,17 +332,17 @@ export interface RoleArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
     ramUsers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The name of the RAM role.
+     * The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
      */
     roleName?: pulumi.Input<string | undefined>;
     /**
-     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */
@@ -338,7 +352,7 @@ export interface RoleArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      *
      * @deprecated Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
      */

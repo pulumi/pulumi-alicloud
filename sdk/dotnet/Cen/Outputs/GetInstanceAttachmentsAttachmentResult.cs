@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetInstanceAttachmentsAttachmentResult
     {
         /// <summary>
-        /// The time when the network is associated with the CEN instance.
+        /// (String) The time when the network is associated with the CEN instance.
         /// </summary>
         public readonly string ChildInstanceAttachTime;
         /// <summary>
-        /// The ID of the network.
+        /// (String) The ID of the network.
         /// </summary>
         public readonly string ChildInstanceId;
         /// <summary>
-        /// The ID of the account to which the network belongs.
+        /// (Int) The ID of the account to which the network belongs.
         /// </summary>
         public readonly int ChildInstanceOwnerId;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string ChildInstanceType;
         /// <summary>
-        /// The ID of the CEN Instance Attachment.
+        /// (String) The ID of the CEN Instance Attachment.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+        /// The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
         /// </summary>
         public readonly string Status;
 

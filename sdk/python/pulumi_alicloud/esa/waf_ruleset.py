@@ -33,7 +33,7 @@ class WafRulesetArgs:
         :param pulumi.Input[_builtins.int] site_version: The site version.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] status: Rule Set Status
+        :param pulumi.Input[_builtins.str] status: Rule Set Status. Valid values: `On`, `Off`.
         """
         pulumi.set(__self__, "phase", phase)
         pulumi.set(__self__, "site_id", site_id)
@@ -98,7 +98,7 @@ class WafRulesetArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule Set Status
+        Rule Set Status. Valid values: `On`, `Off`.
         """
         return pulumi.get(self, "status")
 
@@ -121,12 +121,12 @@ class _WafRulesetState:
 
         :param pulumi.Input[_builtins.str] name: The ruleset name.
         :param pulumi.Input[_builtins.str] phase: The WAF phase
-        :param pulumi.Input[_builtins.int] ruleset_id: waf rule set id
+        :param pulumi.Input[_builtins.int] ruleset_id: (Int) waf rule set id
         :param pulumi.Input[_builtins.str] site_id: The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
         :param pulumi.Input[_builtins.int] site_version: The site version.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] status: Rule Set Status
+        :param pulumi.Input[_builtins.str] status: Rule Set Status. Valid values: `On`, `Off`.
         """
         if name is not None:
             pulumi.set(__self__, "name", name)
@@ -169,7 +169,7 @@ class _WafRulesetState:
     @pulumi.getter(name="rulesetId")
     def ruleset_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        waf rule set id
+        (Int) waf rule set id
         """
         return pulumi.get(self, "ruleset_id")
 
@@ -207,7 +207,7 @@ class _WafRulesetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Rule Set Status
+        Rule Set Status. Valid values: `On`, `Off`.
         """
         return pulumi.get(self, "status")
 
@@ -276,7 +276,7 @@ class WafRuleset(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] site_version: The site version.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] status: Rule Set Status
+        :param pulumi.Input[_builtins.str] status: Rule Set Status. Valid values: `On`, `Off`.
         """
         ...
     @overload
@@ -388,12 +388,12 @@ class WafRuleset(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] name: The ruleset name.
         :param pulumi.Input[_builtins.str] phase: The WAF phase
-        :param pulumi.Input[_builtins.int] ruleset_id: waf rule set id
+        :param pulumi.Input[_builtins.int] ruleset_id: (Int) waf rule set id
         :param pulumi.Input[_builtins.str] site_id: The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
         :param pulumi.Input[_builtins.int] site_version: The site version.
                
                > **NOTE:** This parameter only applies during resource creation, update or deletion. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] status: Rule Set Status
+        :param pulumi.Input[_builtins.str] status: Rule Set Status. Valid values: `On`, `Off`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -445,7 +445,7 @@ class WafRuleset(pulumi.CustomResource):
     @pulumi.getter(name="rulesetId")
     def ruleset_id(self) -> pulumi.Output[_builtins.int]:
         """
-        waf rule set id
+        (Int) waf rule set id
         """
         return pulumi.get(self, "ruleset_id")
 
@@ -471,7 +471,7 @@ class WafRuleset(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Rule Set Status
+        Rule Set Status. Valid values: `On`, `Off`.
         """
         return pulumi.get(self, "status")
 

@@ -22,21 +22,21 @@ import * as utilities from "../utilities";
  * const name = config.get("name") || "terraform-example";
  * const role = new alicloud.ram.Role("role", {
  *     name: "roleName",
- *     document: `    {
- *       \\"Statement\\": [
- *         {
- *           \\"Action\\": \\"sts:AssumeRole\\",
- *           \\"Effect\\": \\"Allow\\",
- *           \\"Principal\\": {
- *             \\"Service\\": [
- *               \\"apigateway.aliyuncs.com\\", 
- *               \\"ecs.aliyuncs.com\\"
- *             ]
- *           }
- *         }
- *       ],
- *       \\"Version\\": \\"1\\"
+ *     document: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": \\"sts:AssumeRole\\",
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Principal\\": {
+ *         \\"Service\\": [
+ *           \\"apigateway.aliyuncs.com\\",
+ *           \\"ecs.aliyuncs.com\\"
+ *         ]
+ *       }
  *     }
+ *   ],
+ *   \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a role test.",
  * });
@@ -46,22 +46,22 @@ import * as utilities from "../utilities";
  * });
  * const policy = new alicloud.ram.Policy("policy", {
  *     policyName: `tf-example-${defaultInteger.result}`,
- *     policyDocument: `  {
- *     \\"Statement\\": [
- *       {
- *         \\"Action\\": [
- *           \\"oss:ListObjects\\",
- *           \\"oss:GetObject\\"
- *         ],
- *         \\"Effect\\": \\"Allow\\",
- *         \\"Resource\\": [
- *           \\"acs:oss:*:*:mybucket\\",
- *           \\"acs:oss:*:*:mybucket/*\\"
- *         ]
- *       }
- *     ],
- *       \\"Version\\": \\"1\\"
- *   }
+ *     policyDocument: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": [
+ *         \\"oss:ListObjects\\",
+ *         \\"oss:GetObject\\"
+ *       ],
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Resource\\": [
+ *         \\"acs:oss:*:*:mybucket\\",
+ *         \\"acs:oss:*:*:mybucket/*\\"
+ *       ]
+ *     }
+ *   ],
+ *     \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a policy test",
  * });
@@ -109,7 +109,7 @@ export interface GetRolePolicyAttachmentsArgs {
  */
 export interface GetRolePolicyAttachmentsResult {
     /**
-     * A list of Role Policy Attachment Entries. Each element contains the following attributes:
+     * A list of Role Policy Attachment Entries.
      */
     readonly attachments: outputs.ram.GetRolePolicyAttachmentsAttachment[];
     /**
@@ -117,7 +117,7 @@ export interface GetRolePolicyAttachmentsResult {
      */
     readonly id: string;
     /**
-     * A list of Role Policy Attachment IDs.
+     * (List) A list of Role Policy Attachment IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
@@ -139,21 +139,21 @@ export interface GetRolePolicyAttachmentsResult {
  * const name = config.get("name") || "terraform-example";
  * const role = new alicloud.ram.Role("role", {
  *     name: "roleName",
- *     document: `    {
- *       \\"Statement\\": [
- *         {
- *           \\"Action\\": \\"sts:AssumeRole\\",
- *           \\"Effect\\": \\"Allow\\",
- *           \\"Principal\\": {
- *             \\"Service\\": [
- *               \\"apigateway.aliyuncs.com\\", 
- *               \\"ecs.aliyuncs.com\\"
- *             ]
- *           }
- *         }
- *       ],
- *       \\"Version\\": \\"1\\"
+ *     document: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": \\"sts:AssumeRole\\",
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Principal\\": {
+ *         \\"Service\\": [
+ *           \\"apigateway.aliyuncs.com\\",
+ *           \\"ecs.aliyuncs.com\\"
+ *         ]
+ *       }
  *     }
+ *   ],
+ *   \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a role test.",
  * });
@@ -163,22 +163,22 @@ export interface GetRolePolicyAttachmentsResult {
  * });
  * const policy = new alicloud.ram.Policy("policy", {
  *     policyName: `tf-example-${defaultInteger.result}`,
- *     policyDocument: `  {
- *     \\"Statement\\": [
- *       {
- *         \\"Action\\": [
- *           \\"oss:ListObjects\\",
- *           \\"oss:GetObject\\"
- *         ],
- *         \\"Effect\\": \\"Allow\\",
- *         \\"Resource\\": [
- *           \\"acs:oss:*:*:mybucket\\",
- *           \\"acs:oss:*:*:mybucket/*\\"
- *         ]
- *       }
- *     ],
- *       \\"Version\\": \\"1\\"
- *   }
+ *     policyDocument: `{
+ *   \\"Statement\\": [
+ *     {
+ *       \\"Action\\": [
+ *         \\"oss:ListObjects\\",
+ *         \\"oss:GetObject\\"
+ *       ],
+ *       \\"Effect\\": \\"Allow\\",
+ *       \\"Resource\\": [
+ *         \\"acs:oss:*:*:mybucket\\",
+ *         \\"acs:oss:*:*:mybucket/*\\"
+ *       ]
+ *     }
+ *   ],
+ *     \\"Version\\": \\"1\\"
+ * }
  * `,
  *     description: "this is a policy test",
  * });

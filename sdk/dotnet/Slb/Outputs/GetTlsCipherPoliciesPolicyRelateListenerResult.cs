@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetTlsCipherPoliciesPolicyRelateListenerResult
     {
         /// <summary>
-        /// The ID of SLB instance.
+        /// (String) The ID of SLB instance.
         /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// Listening port. Valid value: 1 to 65535.
+        /// (Int) Listening port. Valid value: `1` to `65535`.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Snooping protocols. Valid values: `TCP`, `UDP`, `HTTP`, or `HTTPS`.
+        /// (String) Snooping protocols. Valid values: `TCP`, `UDP`, `HTTP`, or `HTTPS`.
         /// </summary>
         public readonly string Protocol;
 

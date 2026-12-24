@@ -34,14 +34,14 @@ public final class ControlPolicyState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The time when the access control policy was created.
+     * (String) The time when the access control policy was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the access control policy was created.
+     * @return (String) The time when the access control policy was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -177,7 +177,7 @@ public final class ControlPolicyState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The time when the access control policy was created.
+         * @param createTime (String) The time when the access control policy was created.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class ControlPolicyState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param createTime The time when the access control policy was created.
+         * @param createTime (String) The time when the access control policy was created.
          * 
          * @return builder
          * 

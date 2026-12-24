@@ -61,7 +61,7 @@ class GetTopicsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of topic names.
+        (List) A list of topic names.
         """
         return pulumi.get(self, "names")
 
@@ -74,7 +74,7 @@ class GetTopicsResult:
     @pulumi.getter
     def topics(self) -> Sequence['outputs.GetTopicsTopicResult']:
         """
-        A list of topics. Each element contains the following attributes:
+        A list of topics.
         """
         return pulumi.get(self, "topics")
 

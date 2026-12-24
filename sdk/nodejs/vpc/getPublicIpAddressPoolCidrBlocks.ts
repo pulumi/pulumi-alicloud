@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.189.0+.
+ * > **NOTE:** Available since v1.189.0+.
  *
  * > **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
  *
@@ -75,11 +75,11 @@ export interface GetPublicIpAddressPoolCidrBlocksArgs {
  */
 export interface GetPublicIpAddressPoolCidrBlocksResult {
     /**
-     * A list of Vpc Public Ip Address Pool Cidr Blocks. Each element contains the following attributes:
+     * A list of Vpc Public Ip Address Pool Cidr Blocks.
      */
     readonly blocks: outputs.vpc.GetPublicIpAddressPoolCidrBlocksBlock[];
     /**
-     * The CIDR block.
+     * (String) The CIDR block.
      */
     readonly cidrBlock?: string;
     /**
@@ -89,18 +89,18 @@ export interface GetPublicIpAddressPoolCidrBlocksResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the Vpc Public IP address pool.
+     * (String) The ID of the Vpc Public IP address pool.
      */
     readonly publicIpAddressPoolId: string;
     /**
-     * The status of the CIDR block in the Vpc Public IP address pool.
+     * (String) The status of the CIDR block in the Vpc Public IP address pool.
      */
     readonly status?: string;
 }
 /**
  * This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.189.0+.
+ * > **NOTE:** Available since v1.189.0+.
  *
  * > **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
  *

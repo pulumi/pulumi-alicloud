@@ -21,6 +21,10 @@ public final class GetEnterpriseProxiesResult {
     private String id;
     private List<String> ids;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Dms Enterprise Proxies.
+     * 
+     */
     private List<GetEnterpriseProxiesProxy> proxies;
     private @Nullable String tid;
 
@@ -38,6 +42,10 @@ public final class GetEnterpriseProxiesResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Dms Enterprise Proxies.
+     * 
+     */
     public List<GetEnterpriseProxiesProxy> proxies() {
         return this.proxies;
     }

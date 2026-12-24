@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a PolarDB account privilege resource and used to grant several database some access privilege. A database can be granted by multiple account.
  *
- * > **NOTE:** Available in v1.67.0+.
+ * > **NOTE:** Available since v1.67.0+.
  *
  * ## Example Usage
  *
@@ -111,7 +111,7 @@ export class AccountPrivilege extends pulumi.CustomResource {
      */
     declare public readonly accountName: pulumi.Output<string>;
     /**
-     * The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+     * The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
      */
     declare public readonly accountPrivilege: pulumi.Output<string | undefined>;
     /**
@@ -170,7 +170,7 @@ export interface AccountPrivilegeState {
      */
     accountName?: pulumi.Input<string | undefined>;
     /**
-     * The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+     * The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
      */
     accountPrivilege?: pulumi.Input<string | undefined>;
     /**
@@ -192,7 +192,7 @@ export interface AccountPrivilegeArgs {
      */
     accountName: pulumi.Input<string>;
     /**
-     * The privilege of one account access database. Valid values: ["ReadOnly", "ReadWrite"], ["DMLOnly", "DDLOnly"] added since version v1.101.0. Default to "ReadOnly".
+     * The privilege of one account access database. Valid values: `DDLOnly`, `DMLOnly`, `ReadOnly`, `ReadWrite`. Default to `ReadOnly`.
      */
     accountPrivilege?: pulumi.Input<string | undefined>;
     /**

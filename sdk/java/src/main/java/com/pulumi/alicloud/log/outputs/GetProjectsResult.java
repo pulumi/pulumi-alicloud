@@ -21,9 +21,21 @@ public final class GetProjectsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of project names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Log Project.
+     * 
+     */
     private List<GetProjectsProject> projects;
+    /**
+     * @return (String) The status of project.
+     * 
+     */
     private @Nullable String status;
 
     private GetProjectsResult() {}
@@ -40,15 +52,27 @@ public final class GetProjectsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of project names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Log Project.
+     * 
+     */
     public List<GetProjectsProject> projects() {
         return this.projects;
     }
+    /**
+     * @return (String) The status of project.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }

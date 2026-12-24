@@ -16,14 +16,14 @@ public final class GetAliasesPlainArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetAliasesPlainArgs Empty = new GetAliasesPlainArgs();
 
     /**
-     * A list of KMS aliases IDs. The value is same as KMS alias_name.
+     * A list of KMS aliases IDs. The value is same as KMS `aliasName`.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of KMS aliases IDs. The value is same as KMS alias_name.
+     * @return A list of KMS aliases IDs. The value is same as KMS `aliasName`.
      * 
      */
     public Optional<List<String>> ids() {
@@ -87,7 +87,7 @@ public final class GetAliasesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of KMS aliases IDs. The value is same as KMS alias_name.
+         * @param ids A list of KMS aliases IDs. The value is same as KMS `aliasName`.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class GetAliasesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ids A list of KMS aliases IDs. The value is same as KMS alias_name.
+         * @param ids A list of KMS aliases IDs. The value is same as KMS `aliasName`.
          * 
          * @return builder
          * 

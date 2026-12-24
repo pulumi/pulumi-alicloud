@@ -13,7 +13,7 @@ import (
 
 // Operation to query the reserved keywords of an ApsaraDB RDS instance. The reserved keywords cannot be used for the usernames of accounts or the names of databases.
 //
-// > **NOTE:** Available in v1.196.0+
+// > **NOTE:** Available since v1.196.0+
 //
 // ## Example Usage
 //
@@ -64,10 +64,10 @@ type GetInstanceKeywordsArgs struct {
 type GetInstanceKeywordsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of keywords.
+	// (List) A list of keywords.
 	Ids []string `pulumi:"ids"`
 	Key string   `pulumi:"key"`
-	// An array that consists of reserved keywords.
+	// (List) An array that consists of reserved keywords.
 	Keywords   []string `pulumi:"keywords"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -109,7 +109,7 @@ func (o GetInstanceKeywordsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceKeywordsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of keywords.
+// (List) A list of keywords.
 func (o GetInstanceKeywordsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceKeywordsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -118,7 +118,7 @@ func (o GetInstanceKeywordsResultOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceKeywordsResult) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// An array that consists of reserved keywords.
+// (List) An array that consists of reserved keywords.
 func (o GetInstanceKeywordsResultOutput) Keywords() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceKeywordsResult) []string { return v.Keywords }).(pulumi.StringArrayOutput)
 }

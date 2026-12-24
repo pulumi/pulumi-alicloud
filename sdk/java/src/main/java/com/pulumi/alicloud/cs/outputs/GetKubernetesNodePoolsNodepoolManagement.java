@@ -10,12 +10,13 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Boolean;
 import java.lang.Integer;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolManagement {
     /**
-     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
+     * @return (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
      * 
      */
     private Boolean autoRepair;
@@ -23,9 +24,9 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      * @return Automatic repair node policy.
      * 
      */
-    private GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy autoRepairPolicy;
+    private List<GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy> autoRepairPolicies;
     /**
-     * @return Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
+     * @return (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
      * 
      */
     private Boolean autoUpgrade;
@@ -33,9 +34,9 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      * @return The auto update policy.
      * 
      */
-    private GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy autoUpgradePolicy;
+    private List<GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy> autoUpgradePolicies;
     /**
-     * @return Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     private Boolean autoVulFix;
@@ -43,31 +44,31 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      * @return The auto CVE patching policy.
      * 
      */
-    private GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy autoVulFixPolicy;
+    private List<GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy> autoVulFixPolicies;
     /**
-     * @return Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
+     * @return (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
      * 
      */
     private Boolean enable;
     /**
-     * @return Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * @return (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     private Integer maxUnavailable;
     /**
-     * @return Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     private Integer surge;
     /**
-     * @return Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     private Integer surgePercentage;
 
     private GetKubernetesNodePoolsNodepoolManagement() {}
     /**
-     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
+     * @return (Bool) Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired.
      * 
      */
     public Boolean autoRepair() {
@@ -77,11 +78,11 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      * @return Automatic repair node policy.
      * 
      */
-    public GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy autoRepairPolicy() {
-        return this.autoRepairPolicy;
+    public List<GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy> autoRepairPolicies() {
+        return this.autoRepairPolicies;
     }
     /**
-     * @return Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
+     * @return (Bool) Specifies whether to enable auto update. Valid values: `true`: enables auto update. `false`: disables auto update.
      * 
      */
     public Boolean autoUpgrade() {
@@ -91,11 +92,11 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      * @return The auto update policy.
      * 
      */
-    public GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy autoUpgradePolicy() {
-        return this.autoUpgradePolicy;
+    public List<GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy> autoUpgradePolicies() {
+        return this.autoUpgradePolicies;
     }
     /**
-     * @return Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
+     * @return (Bool) Specifies whether to automatically patch CVE vulnerabilities. Valid values: `true`, `false`.
      * 
      */
     public Boolean autoVulFix() {
@@ -105,32 +106,32 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
      * @return The auto CVE patching policy.
      * 
      */
-    public GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy autoVulFixPolicy() {
-        return this.autoVulFixPolicy;
+    public List<GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy> autoVulFixPolicies() {
+        return this.autoVulFixPolicies;
     }
     /**
-     * @return Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
+     * @return (Bool) Whether to enable automatic scaling. Value:- `true`: enables the node pool auto-scaling function.- `false`: Auto scaling is not enabled. When the value is false, other `autoScaling` configuration parameters do not take effect.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * @return (Int) Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     public Integer maxUnavailable() {
         return this.maxUnavailable;
     }
     /**
-     * @return Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     public Integer surge() {
         return this.surge;
     }
     /**
-     * @return Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return (Int) Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      */
     public Integer surgePercentage() {
@@ -147,11 +148,11 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
     @CustomType.Builder
     public static final class Builder {
         private Boolean autoRepair;
-        private GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy autoRepairPolicy;
+        private List<GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy> autoRepairPolicies;
         private Boolean autoUpgrade;
-        private GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy autoUpgradePolicy;
+        private List<GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy> autoUpgradePolicies;
         private Boolean autoVulFix;
-        private GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy autoVulFixPolicy;
+        private List<GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy> autoVulFixPolicies;
         private Boolean enable;
         private Integer maxUnavailable;
         private Integer surge;
@@ -160,11 +161,11 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
         public Builder(GetKubernetesNodePoolsNodepoolManagement defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.autoRepair = defaults.autoRepair;
-    	      this.autoRepairPolicy = defaults.autoRepairPolicy;
+    	      this.autoRepairPolicies = defaults.autoRepairPolicies;
     	      this.autoUpgrade = defaults.autoUpgrade;
-    	      this.autoUpgradePolicy = defaults.autoUpgradePolicy;
+    	      this.autoUpgradePolicies = defaults.autoUpgradePolicies;
     	      this.autoVulFix = defaults.autoVulFix;
-    	      this.autoVulFixPolicy = defaults.autoVulFixPolicy;
+    	      this.autoVulFixPolicies = defaults.autoVulFixPolicies;
     	      this.enable = defaults.enable;
     	      this.maxUnavailable = defaults.maxUnavailable;
     	      this.surge = defaults.surge;
@@ -180,12 +181,15 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
             return this;
         }
         @CustomType.Setter
-        public Builder autoRepairPolicy(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy autoRepairPolicy) {
-            if (autoRepairPolicy == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolManagement", "autoRepairPolicy");
+        public Builder autoRepairPolicies(List<GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy> autoRepairPolicies) {
+            if (autoRepairPolicies == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolManagement", "autoRepairPolicies");
             }
-            this.autoRepairPolicy = autoRepairPolicy;
+            this.autoRepairPolicies = autoRepairPolicies;
             return this;
+        }
+        public Builder autoRepairPolicies(GetKubernetesNodePoolsNodepoolManagementAutoRepairPolicy... autoRepairPolicies) {
+            return autoRepairPolicies(List.of(autoRepairPolicies));
         }
         @CustomType.Setter
         public Builder autoUpgrade(Boolean autoUpgrade) {
@@ -196,12 +200,15 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
             return this;
         }
         @CustomType.Setter
-        public Builder autoUpgradePolicy(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy autoUpgradePolicy) {
-            if (autoUpgradePolicy == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolManagement", "autoUpgradePolicy");
+        public Builder autoUpgradePolicies(List<GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy> autoUpgradePolicies) {
+            if (autoUpgradePolicies == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolManagement", "autoUpgradePolicies");
             }
-            this.autoUpgradePolicy = autoUpgradePolicy;
+            this.autoUpgradePolicies = autoUpgradePolicies;
             return this;
+        }
+        public Builder autoUpgradePolicies(GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy... autoUpgradePolicies) {
+            return autoUpgradePolicies(List.of(autoUpgradePolicies));
         }
         @CustomType.Setter
         public Builder autoVulFix(Boolean autoVulFix) {
@@ -212,12 +219,15 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
             return this;
         }
         @CustomType.Setter
-        public Builder autoVulFixPolicy(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy autoVulFixPolicy) {
-            if (autoVulFixPolicy == null) {
-              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolManagement", "autoVulFixPolicy");
+        public Builder autoVulFixPolicies(List<GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy> autoVulFixPolicies) {
+            if (autoVulFixPolicies == null) {
+              throw new MissingRequiredPropertyException("GetKubernetesNodePoolsNodepoolManagement", "autoVulFixPolicies");
             }
-            this.autoVulFixPolicy = autoVulFixPolicy;
+            this.autoVulFixPolicies = autoVulFixPolicies;
             return this;
+        }
+        public Builder autoVulFixPolicies(GetKubernetesNodePoolsNodepoolManagementAutoVulFixPolicy... autoVulFixPolicies) {
+            return autoVulFixPolicies(List.of(autoVulFixPolicies));
         }
         @CustomType.Setter
         public Builder enable(Boolean enable) {
@@ -254,11 +264,11 @@ public final class GetKubernetesNodePoolsNodepoolManagement {
         public GetKubernetesNodePoolsNodepoolManagement build() {
             final var _resultValue = new GetKubernetesNodePoolsNodepoolManagement();
             _resultValue.autoRepair = autoRepair;
-            _resultValue.autoRepairPolicy = autoRepairPolicy;
+            _resultValue.autoRepairPolicies = autoRepairPolicies;
             _resultValue.autoUpgrade = autoUpgrade;
-            _resultValue.autoUpgradePolicy = autoUpgradePolicy;
+            _resultValue.autoUpgradePolicies = autoUpgradePolicies;
             _resultValue.autoVulFix = autoVulFix;
-            _resultValue.autoVulFixPolicy = autoVulFixPolicy;
+            _resultValue.autoVulFixPolicies = autoVulFixPolicies;
             _resultValue.enable = enable;
             _resultValue.maxUnavailable = maxUnavailable;
             _resultValue.surge = surge;

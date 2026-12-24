@@ -67,7 +67,7 @@ class GetOpenSourcePermissionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Open Source Permission IDs.
+        (List) A list of Open Source Permission IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetOpenSourcePermissionsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Instance ID.
+        (String) Instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -88,7 +88,7 @@ class GetOpenSourcePermissionsResult:
     @pulumi.getter
     def permissions(self) -> Sequence['outputs.GetOpenSourcePermissionsPermissionResult']:
         """
-        A list of Open Source Permission Entries. Each element contains the following attributes:
+        A list of Open Source Permission Entries.
         """
         return pulumi.get(self, "permissions")
 
@@ -96,7 +96,7 @@ class GetOpenSourcePermissionsResult:
     @pulumi.getter(name="userName")
     def user_name(self) -> _builtins.str:
         """
-        Username.
+        (String) Username.
         """
         return pulumi.get(self, "user_name")
 

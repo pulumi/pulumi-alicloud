@@ -21,7 +21,7 @@ public final class GetBandwidthLimitsResult {
     private String id;
     private @Nullable List<String> instanceIds;
     /**
-     * @return A list of CEN Bandwidth Limits. Each element contains the following attributes:
+     * @return A list of CEN Bandwidth Limits.
      * 
      */
     private List<GetBandwidthLimitsLimit> limits;
@@ -39,7 +39,7 @@ public final class GetBandwidthLimitsResult {
         return this.instanceIds == null ? List.of() : this.instanceIds;
     }
     /**
-     * @return A list of CEN Bandwidth Limits. Each element contains the following attributes:
+     * @return A list of CEN Bandwidth Limits.
      * 
      */
     public List<GetBandwidthLimitsLimit> limits() {

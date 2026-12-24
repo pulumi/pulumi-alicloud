@@ -36,23 +36,31 @@ class SecurityGroupRuleArgs:
         """
         The set of arguments for constructing a SecurityGroupRule resource.
 
-        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
+        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+               
+               > **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
         :param pulumi.Input[_builtins.str] type: The type of the Security Group Rule. Valid values:
-        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
-        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidr_ip`, `ipv6_cidr_ip`, `source_security_group_id` and `prefix_list_id` must be specified.
+               
+               > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
+        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
                
                > **NOTE:**  You must specify one of the following field: `cidr_ip`,`source_security_group_id`,`prefix_list_id`,`ipv6_cidr_ip`.
-        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
-        :param pulumi.Input[_builtins.str] nic_type: Network type, can be either `internet` or `intranet`, the default value is `internet`.
+        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidr_ip`.
+               
+               > **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
+        :param pulumi.Input[_builtins.str] nic_type: The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
         :param pulumi.Input[_builtins.str] policy: The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
-        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
-        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
+        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `port_range` can only be "-1/-1", and other values will be invalid.
+        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access.
+               
+               > **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
         :param pulumi.Input[_builtins.int] priority: The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] source_group_owner_account: The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `source_group_owner_id` instead. This parameter is invalid if `cidr_ip` has already been set.
         :param pulumi.Input[_builtins.str] source_group_owner_id: The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
-        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`.
+        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`. It conflicts with `cidr_ip`.
         """
         pulumi.set(__self__, "ip_protocol", ip_protocol)
         pulumi.set(__self__, "security_group_id", security_group_id)
@@ -87,7 +95,9 @@ class SecurityGroupRuleArgs:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Input[_builtins.str]:
         """
-        The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
+        The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+
+        > **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -123,7 +133,9 @@ class SecurityGroupRuleArgs:
     @pulumi.getter(name="cidrIp")
     def cidr_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
+        The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidr_ip`, `ipv6_cidr_ip`, `source_security_group_id` and `prefix_list_id` must be specified.
+
+        > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
         """
         return pulumi.get(self, "cidr_ip")
 
@@ -135,7 +147,7 @@ class SecurityGroupRuleArgs:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 
         > **NOTE:**  You must specify one of the following field: `cidr_ip`,`source_security_group_id`,`prefix_list_id`,`ipv6_cidr_ip`.
         """
@@ -149,7 +161,9 @@ class SecurityGroupRuleArgs:
     @pulumi.getter(name="ipv6CidrIp")
     def ipv6_cidr_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
+        Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidr_ip`.
+
+        > **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
         """
         return pulumi.get(self, "ipv6_cidr_ip")
 
@@ -161,7 +175,7 @@ class SecurityGroupRuleArgs:
     @pulumi.getter(name="nicType")
     def nic_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network type, can be either `internet` or `intranet`, the default value is `internet`.
+        The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
         """
         return pulumi.get(self, "nic_type")
 
@@ -185,8 +199,8 @@ class SecurityGroupRuleArgs:
     @pulumi.getter(name="portRange")
     def port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-        For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+        The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+        For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `port_range` can only be "-1/-1", and other values will be invalid.
         """
         return pulumi.get(self, "port_range")
 
@@ -198,7 +212,9 @@ class SecurityGroupRuleArgs:
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
+        The ID of the source/destination prefix list to which you want to control access.
+
+        > **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -247,7 +263,7 @@ class SecurityGroupRuleArgs:
     @pulumi.getter(name="sourceSecurityGroupId")
     def source_security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`.
+        The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`. It conflicts with `cidr_ip`.
         """
         return pulumi.get(self, "source_security_group_id")
 
@@ -277,23 +293,31 @@ class _SecurityGroupRuleState:
         """
         Input properties used for looking up and filtering SecurityGroupRule resources.
 
-        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
-        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidr_ip`, `ipv6_cidr_ip`, `source_security_group_id` and `prefix_list_id` must be specified.
+               
+               > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
+        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
                
                > **NOTE:**  You must specify one of the following field: `cidr_ip`,`source_security_group_id`,`prefix_list_id`,`ipv6_cidr_ip`.
-        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
-        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
-        :param pulumi.Input[_builtins.str] nic_type: Network type, can be either `internet` or `intranet`, the default value is `internet`.
+        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+               
+               > **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
+        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidr_ip`.
+               
+               > **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
+        :param pulumi.Input[_builtins.str] nic_type: The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
         :param pulumi.Input[_builtins.str] policy: The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
-        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
-        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
+        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `port_range` can only be "-1/-1", and other values will be invalid.
+        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access.
+               
+               > **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
         :param pulumi.Input[_builtins.int] priority: The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
-        :param pulumi.Input[_builtins.str] security_group_rule_id: The ID of the Security Group Rule.
+        :param pulumi.Input[_builtins.str] security_group_rule_id: (String) The ID of the Security Group Rule.
         :param pulumi.Input[_builtins.str] source_group_owner_account: The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `source_group_owner_id` instead. This parameter is invalid if `cidr_ip` has already been set.
         :param pulumi.Input[_builtins.str] source_group_owner_id: The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
-        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`.
+        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`. It conflicts with `cidr_ip`.
         :param pulumi.Input[_builtins.str] type: The type of the Security Group Rule. Valid values:
         """
         if cidr_ip is not None:
@@ -334,7 +358,9 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="cidrIp")
     def cidr_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
+        The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidr_ip`, `ipv6_cidr_ip`, `source_security_group_id` and `prefix_list_id` must be specified.
+
+        > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
         """
         return pulumi.get(self, "cidr_ip")
 
@@ -346,7 +372,7 @@ class _SecurityGroupRuleState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 
         > **NOTE:**  You must specify one of the following field: `cidr_ip`,`source_security_group_id`,`prefix_list_id`,`ipv6_cidr_ip`.
         """
@@ -360,7 +386,9 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
+        The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+
+        > **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -372,7 +400,9 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="ipv6CidrIp")
     def ipv6_cidr_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
+        Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidr_ip`.
+
+        > **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
         """
         return pulumi.get(self, "ipv6_cidr_ip")
 
@@ -384,7 +414,7 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="nicType")
     def nic_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Network type, can be either `internet` or `intranet`, the default value is `internet`.
+        The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
         """
         return pulumi.get(self, "nic_type")
 
@@ -408,8 +438,8 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="portRange")
     def port_range(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-        For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+        The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+        For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `port_range` can only be "-1/-1", and other values will be invalid.
         """
         return pulumi.get(self, "port_range")
 
@@ -421,7 +451,9 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
+        The ID of the source/destination prefix list to which you want to control access.
+
+        > **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -457,7 +489,7 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="securityGroupRuleId")
     def security_group_rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Security Group Rule.
+        (String) The ID of the Security Group Rule.
         """
         return pulumi.get(self, "security_group_rule_id")
 
@@ -494,7 +526,7 @@ class _SecurityGroupRuleState:
     @pulumi.getter(name="sourceSecurityGroupId")
     def source_security_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`.
+        The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`. It conflicts with `cidr_ip`.
         """
         return pulumi.get(self, "source_security_group_id")
 
@@ -551,20 +583,27 @@ class SecurityGroupRule(pulumi.CustomResource):
 
         Basic Usage
 
+        This example creates a VPC and allows inbound HTTPS from its private CIDR. To use an existing VPC, supply its ID and the source CIDR that should have access.
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
 
-        default = alicloud.ecs.SecurityGroup("default", security_group_name="default")
-        allow_all_tcp = alicloud.ecs.SecurityGroupRule("allow_all_tcp",
+        example = alicloud.vpc.Network("example",
+            vpc_name="example-https",
+            cidr_block="192.168.0.0/16")
+        default = alicloud.ecs.SecurityGroup("default",
+            security_group_name="example-https",
+            vpc_id=example.id)
+        https = alicloud.ecs.SecurityGroupRule("https",
             type="ingress",
             ip_protocol="tcp",
             nic_type="intranet",
             policy="accept",
-            port_range="1/65535",
+            port_range="443/443",
             priority=1,
             security_group_id=default.id,
-            cidr_ip="0.0.0.0/0")
+            cidr_ip=example.cidr_block)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -578,31 +617,41 @@ class SecurityGroupRule(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.224.0.
 
-        Security Group Rule can be imported using the id, e.g.
+        Security Group Rule can be imported using the ID in the format `<security_group_id>:<type>:<ip_protocol>:<port_range>:<nic_type>:<cidr_ip>:<policy>:<priority>`, e.g.
 
         ```sh
-        $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example <id>
+        $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example sg-12345678:ingress:tcp:80/80:internet:10.0.0.0/8:accept:1
         ```
+
+        > **NOTE:** The `<cidr_ip>` part is the source or destination of the rule: use `cidr_ip` for IPv4 rules, `source_security_group_id` when the rule references another security group, `prefix_list_id` for prefix list rules, or `ipv6_cidr_ip` for IPv6 rules — with every `:` in the IPv6 address replaced by `_`, e.g. `2408:4004:cc:400::/56` becomes `2408_4004_cc_400__/56`. Every part must match the rule exactly as shown in the console, including `nic_type` (`intranet` for security groups in a VPC). Otherwise the rule cannot be found and the import fails.
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
-        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidr_ip`, `ipv6_cidr_ip`, `source_security_group_id` and `prefix_list_id` must be specified.
+               
+               > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
+        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
                
                > **NOTE:**  You must specify one of the following field: `cidr_ip`,`source_security_group_id`,`prefix_list_id`,`ipv6_cidr_ip`.
-        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
-        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
-        :param pulumi.Input[_builtins.str] nic_type: Network type, can be either `internet` or `intranet`, the default value is `internet`.
+        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+               
+               > **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
+        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidr_ip`.
+               
+               > **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
+        :param pulumi.Input[_builtins.str] nic_type: The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
         :param pulumi.Input[_builtins.str] policy: The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
-        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
-        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
+        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `port_range` can only be "-1/-1", and other values will be invalid.
+        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access.
+               
+               > **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
         :param pulumi.Input[_builtins.int] priority: The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
         :param pulumi.Input[_builtins.str] source_group_owner_account: The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `source_group_owner_id` instead. This parameter is invalid if `cidr_ip` has already been set.
         :param pulumi.Input[_builtins.str] source_group_owner_id: The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
-        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`.
+        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`. It conflicts with `cidr_ip`.
         :param pulumi.Input[_builtins.str] type: The type of the Security Group Rule. Valid values:
         """
         ...
@@ -626,20 +675,27 @@ class SecurityGroupRule(pulumi.CustomResource):
 
         Basic Usage
 
+        This example creates a VPC and allows inbound HTTPS from its private CIDR. To use an existing VPC, supply its ID and the source CIDR that should have access.
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
 
-        default = alicloud.ecs.SecurityGroup("default", security_group_name="default")
-        allow_all_tcp = alicloud.ecs.SecurityGroupRule("allow_all_tcp",
+        example = alicloud.vpc.Network("example",
+            vpc_name="example-https",
+            cidr_block="192.168.0.0/16")
+        default = alicloud.ecs.SecurityGroup("default",
+            security_group_name="example-https",
+            vpc_id=example.id)
+        https = alicloud.ecs.SecurityGroupRule("https",
             type="ingress",
             ip_protocol="tcp",
             nic_type="intranet",
             policy="accept",
-            port_range="1/65535",
+            port_range="443/443",
             priority=1,
             security_group_id=default.id,
-            cidr_ip="0.0.0.0/0")
+            cidr_ip=example.cidr_block)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -653,11 +709,13 @@ class SecurityGroupRule(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.224.0.
 
-        Security Group Rule can be imported using the id, e.g.
+        Security Group Rule can be imported using the ID in the format `<security_group_id>:<type>:<ip_protocol>:<port_range>:<nic_type>:<cidr_ip>:<policy>:<priority>`, e.g.
 
         ```sh
-        $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example <id>
+        $ pulumi import alicloud:ecs/securityGroupRule:SecurityGroupRule example sg-12345678:ingress:tcp:80/80:internet:10.0.0.0/8:accept:1
         ```
+
+        > **NOTE:** The `<cidr_ip>` part is the source or destination of the rule: use `cidr_ip` for IPv4 rules, `source_security_group_id` when the rule references another security group, `prefix_list_id` for prefix list rules, or `ipv6_cidr_ip` for IPv6 rules — with every `:` in the IPv6 address replaced by `_`, e.g. `2408:4004:cc:400::/56` becomes `2408_4004_cc_400__/56`. Every part must match the rule exactly as shown in the console, including `nic_type` (`intranet` for security groups in a VPC). Otherwise the rule cannot be found and the import fails.
 
 
         :param str resource_name: The name of the resource.
@@ -751,23 +809,31 @@ class SecurityGroupRule(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
-        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        :param pulumi.Input[_builtins.str] cidr_ip: The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidr_ip`, `ipv6_cidr_ip`, `source_security_group_id` and `prefix_list_id` must be specified.
+               
+               > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
+        :param pulumi.Input[_builtins.str] description: The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
                
                > **NOTE:**  You must specify one of the following field: `cidr_ip`,`source_security_group_id`,`prefix_list_id`,`ipv6_cidr_ip`.
-        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
-        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
-        :param pulumi.Input[_builtins.str] nic_type: Network type, can be either `internet` or `intranet`, the default value is `internet`.
+        :param pulumi.Input[_builtins.str] ip_protocol: The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+               
+               > **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
+        :param pulumi.Input[_builtins.str] ipv6_cidr_ip: Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidr_ip`.
+               
+               > **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
+        :param pulumi.Input[_builtins.str] nic_type: The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
         :param pulumi.Input[_builtins.str] policy: The action of the Security Group Rule that determines whether to allow inbound access. Default value: `accept`. Valid values: `accept`, `drop`.
-        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
-        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
+        :param pulumi.Input[_builtins.str] port_range: The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+               For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `port_range` can only be "-1/-1", and other values will be invalid.
+        :param pulumi.Input[_builtins.str] prefix_list_id: The ID of the source/destination prefix list to which you want to control access.
+               
+               > **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
         :param pulumi.Input[_builtins.int] priority: The priority of the Security Group Rule. Default value: `1`. Valid values: `1` to `100`.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the Security Group.
-        :param pulumi.Input[_builtins.str] security_group_rule_id: The ID of the Security Group Rule.
+        :param pulumi.Input[_builtins.str] security_group_rule_id: (String) The ID of the Security Group Rule.
         :param pulumi.Input[_builtins.str] source_group_owner_account: The Alibaba Cloud account of the target security group owner when security groups are authorized across accounts. This field may not take effect. Use `source_group_owner_id` instead. This parameter is invalid if `cidr_ip` has already been set.
         :param pulumi.Input[_builtins.str] source_group_owner_id: The Alibaba Cloud account ID of the target security group owner when security groups are authorized across accounts.
-        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`.
+        :param pulumi.Input[_builtins.str] source_security_group_id: The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`. It conflicts with `cidr_ip`.
         :param pulumi.Input[_builtins.str] type: The type of the Security Group Rule. Valid values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -831,7 +897,9 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="cidrIp")
     def cidr_ip(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
+        The target IPv4 CIDR address range. Other supported formats include 10.159.6.18/12. Only IPv4 is supported. The value must be a single IPv4 address or CIDR block, without leading or trailing whitespace or a trailing comma; a comma or whitespace separated list of CIDRs is rejected by the provider during plan because one rule carries exactly one CIDR — define one `ecs.SecurityGroupRule` resource per CIDR instead. At least one of `cidr_ip`, `ipv6_cidr_ip`, `source_security_group_id` and `prefix_list_id` must be specified.
+
+        > **NOTE:** This field has no default value; leaving it empty does not open traffic to all sources but instead fails with `MissingParameter.Source` (ingress) or `MissingParameter.Dest` (egress). To allow all IPv4 traffic, set `cidr_ip = "0.0.0.0/0"` explicitly.
         """
         return pulumi.get(self, "cidr_ip")
 
@@ -839,7 +907,7 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to null.
+        The description of the security group rule. The description can be up to 1 to 512 characters in length. Defaults to `null`.
 
         > **NOTE:**  You must specify one of the following field: `cidr_ip`,`source_security_group_id`,`prefix_list_id`,`ipv6_cidr_ip`.
         """
@@ -849,7 +917,9 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> pulumi.Output[_builtins.str]:
         """
-        The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`. **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
+        The transport layer protocol of the Security Group Rule. Valid values: `tcp`, `udp`, `icmp`, `icmpv6`, `gre`, `all`.
+
+        > **NOTE:** From version 1.262.0, `ip_protocol` can be set to `icmpv6`.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -857,7 +927,9 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="ipv6CidrIp")
     def ipv6_cidr_ip(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
+        Source IPv6 CIDR address block that requires access. Supports IP address ranges in CIDR format and IPv6 format. It conflicts with `cidr_ip`.
+
+        > **NOTE:** This parameter cannot be set at the same time as the `cidr_ip` parameter.
         """
         return pulumi.get(self, "ipv6_cidr_ip")
 
@@ -865,7 +937,7 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="nicType")
     def nic_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Network type, can be either `internet` or `intranet`, the default value is `internet`.
+        The network interface type. Valid values: `internet`, `intranet`. For a VPC security group, only `intranet` is supported and the service uses it when this argument is omitted. For a classic network security group, the service default is `internet`. Specify `intranet` when authorizing access from another security group.
         """
         return pulumi.get(self, "nic_type")
 
@@ -881,8 +953,8 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="portRange")
     def port_range(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The range of port numbers relevant to the IP protocol. Default to "-1/-1". When the protocol is tcp or udp, each side port number range from 1 to 65535 and '-1/-1' will be invalid.
-        For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' 'port_range' can only be "-1/-1", and other values will be invalid.
+        The range of port numbers relevant to the IP protocol. Defaults to `-1/-1`. When the protocol is tcp or udp, each side port number range from 1 to 65535 and `-1/-1` will be invalid.
+        For example, `1/200` means that the range of the port numbers is 1-200. Other protocols' `port_range` can only be "-1/-1", and other values will be invalid.
         """
         return pulumi.get(self, "port_range")
 
@@ -890,7 +962,9 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the source/destination prefix list to which you want to control access. **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
+        The ID of the source/destination prefix list to which you want to control access.
+
+        > **NOTE:** If you specify `cidr_ip`,`source_security_group_id`,`ipv6_cidr_ip` parameter, this parameter is ignored.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -914,7 +988,7 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="securityGroupRuleId")
     def security_group_rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Security Group Rule.
+        (String) The ID of the Security Group Rule.
         """
         return pulumi.get(self, "security_group_rule_id")
 
@@ -939,7 +1013,7 @@ class SecurityGroupRule(pulumi.CustomResource):
     @pulumi.getter(name="sourceSecurityGroupId")
     def source_security_group_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`.
+        The target security group ID within the same region. If this field is specified, the `nic_type` can only select `intranet`. It conflicts with `cidr_ip`.
         """
         return pulumi.get(self, "source_security_group_id")
 

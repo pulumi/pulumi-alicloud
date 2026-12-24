@@ -18,12 +18,12 @@ public final class GetHoneypotPresetsPreset {
      */
     private String honeypotImageName;
     /**
-     * @return Unique ID of honeypot Template.
+     * @return (String) Unique ID of honeypot Template.
      * 
      */
     private String honeypotPresetId;
     /**
-     * @return The id of the Honeypot template.
+     * @return (String) The id of the Honeypot template.
      * 
      */
     private String id;
@@ -52,14 +52,14 @@ public final class GetHoneypotPresetsPreset {
         return this.honeypotImageName;
     }
     /**
-     * @return Unique ID of honeypot Template.
+     * @return (String) Unique ID of honeypot Template.
      * 
      */
     public String honeypotPresetId() {
         return this.honeypotPresetId;
     }
     /**
-     * @return The id of the Honeypot template.
+     * @return (String) The id of the Honeypot template.
      * 
      */
     public String id() {

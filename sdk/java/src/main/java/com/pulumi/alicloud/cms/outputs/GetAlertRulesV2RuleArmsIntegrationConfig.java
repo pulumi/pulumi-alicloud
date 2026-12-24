@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleArmsIntegrationConfig {
     /**
-     * @return Specifies whether the alert rule is enabled.
+     * @return (Bool) Specifies whether to enable ARMS integration.
      * 
      */
     private Boolean enabled;
 
     private GetAlertRulesV2RuleArmsIntegrationConfig() {}
     /**
-     * @return Specifies whether the alert rule is enabled.
+     * @return (Bool) Specifies whether to enable ARMS integration.
      * 
      */
     public Boolean enabled() {

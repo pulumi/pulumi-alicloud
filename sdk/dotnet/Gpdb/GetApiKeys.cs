@@ -182,11 +182,11 @@ namespace Pulumi.AliCloud.Gpdb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Api Key IDs.
+        /// (List) A list of Api Key IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Api Key Entries. Each element contains the following attributes:
+        /// A list of Api Key Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApiKeysKeyResult> Keys;
         public readonly string? OutputFile;

@@ -97,7 +97,7 @@ import (
 type WorkspaceRun struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Resource attribute field of the experiment ID to which Run belongs
 	ExperimentId pulumi.StringOutput `pulumi:"experimentId"`
@@ -105,7 +105,11 @@ type WorkspaceRun struct {
 	RunName pulumi.StringPtrOutput `pulumi:"runName"`
 	// Attribute Resource field representing the source task ID
 	SourceId pulumi.StringPtrOutput `pulumi:"sourceId"`
-	// Resource attribute fields representing the source type
+	// The source type of the PAI workload associated with the run. Supported values:
+	// - `TrainingService`: PAI TrainingService.
+	// - `DLC`: Data Lake Compute (DLC).
+	//
+	// > **NOTE:** The default is empty (not set).
 	SourceType pulumi.StringPtrOutput `pulumi:"sourceType"`
 }
 
@@ -142,7 +146,7 @@ func GetWorkspaceRun(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering WorkspaceRun resources.
 type workspaceRunState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Resource attribute field of the experiment ID to which Run belongs
 	ExperimentId *string `pulumi:"experimentId"`
@@ -150,12 +154,16 @@ type workspaceRunState struct {
 	RunName *string `pulumi:"runName"`
 	// Attribute Resource field representing the source task ID
 	SourceId *string `pulumi:"sourceId"`
-	// Resource attribute fields representing the source type
+	// The source type of the PAI workload associated with the run. Supported values:
+	// - `TrainingService`: PAI TrainingService.
+	// - `DLC`: Data Lake Compute (DLC).
+	//
+	// > **NOTE:** The default is empty (not set).
 	SourceType *string `pulumi:"sourceType"`
 }
 
 type WorkspaceRunState struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Resource attribute field of the experiment ID to which Run belongs
 	ExperimentId pulumi.StringPtrInput
@@ -163,7 +171,11 @@ type WorkspaceRunState struct {
 	RunName pulumi.StringPtrInput
 	// Attribute Resource field representing the source task ID
 	SourceId pulumi.StringPtrInput
-	// Resource attribute fields representing the source type
+	// The source type of the PAI workload associated with the run. Supported values:
+	// - `TrainingService`: PAI TrainingService.
+	// - `DLC`: Data Lake Compute (DLC).
+	//
+	// > **NOTE:** The default is empty (not set).
 	SourceType pulumi.StringPtrInput
 }
 
@@ -184,7 +196,11 @@ type workspaceRunArgs struct {
 	RunName *string `pulumi:"runName"`
 	// Attribute Resource field representing the source task ID
 	SourceId *string `pulumi:"sourceId"`
-	// Resource attribute fields representing the source type
+	// The source type of the PAI workload associated with the run. Supported values:
+	// - `TrainingService`: PAI TrainingService.
+	// - `DLC`: Data Lake Compute (DLC).
+	//
+	// > **NOTE:** The default is empty (not set).
 	SourceType *string `pulumi:"sourceType"`
 }
 
@@ -196,7 +212,11 @@ type WorkspaceRunArgs struct {
 	RunName pulumi.StringPtrInput
 	// Attribute Resource field representing the source task ID
 	SourceId pulumi.StringPtrInput
-	// Resource attribute fields representing the source type
+	// The source type of the PAI workload associated with the run. Supported values:
+	// - `TrainingService`: PAI TrainingService.
+	// - `DLC`: Data Lake Compute (DLC).
+	//
+	// > **NOTE:** The default is empty (not set).
 	SourceType pulumi.StringPtrInput
 }
 
@@ -287,7 +307,7 @@ func (o WorkspaceRunOutput) ToWorkspaceRunOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o WorkspaceRunOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *WorkspaceRun) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -307,7 +327,11 @@ func (o WorkspaceRunOutput) SourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceRun) pulumi.StringPtrOutput { return v.SourceId }).(pulumi.StringPtrOutput)
 }
 
-// Resource attribute fields representing the source type
+// The source type of the PAI workload associated with the run. Supported values:
+// - `TrainingService`: PAI TrainingService.
+// - `DLC`: Data Lake Compute (DLC).
+//
+// > **NOTE:** The default is empty (not set).
 func (o WorkspaceRunOutput) SourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *WorkspaceRun) pulumi.StringPtrOutput { return v.SourceType }).(pulumi.StringPtrOutput)
 }

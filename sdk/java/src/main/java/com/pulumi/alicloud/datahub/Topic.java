@@ -100,7 +100,7 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:datahub/topic:Topic")
 public class Topic extends com.pulumi.resources.CustomResource {
     /**
-     * Comment of the datahub topic. It cannot be longer than 255 characters.
+     * Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      * 
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      * 
@@ -109,7 +109,7 @@ public class Topic extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> comment;
 
     /**
-     * @return Comment of the datahub topic. It cannot be longer than 255 characters.
+     * @return Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      * 
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      * 
@@ -118,28 +118,28 @@ public class Topic extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
+     * @return (String) Create time of the datahub topic. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     @Export(name="lastModifyTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifyTime;
 
     /**
-     * @return Last modify time of the datahub topic. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * @return (String) Last modify time of the datahub topic. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     public Output<String> lastModifyTime() {
@@ -212,14 +212,14 @@ public class Topic extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.recordSchema);
     }
     /**
-     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      * 
      */
     @Export(name="recordType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> recordType;
 
     /**
-     * @return The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+     * @return The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      * 
      */
     public Output<Optional<String>> recordType() {

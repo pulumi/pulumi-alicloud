@@ -115,13 +115,13 @@ namespace Pulumi.AliCloud.PolarDB
     public partial class ZonalDbCluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when PayType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
 
         /// <summary>
-        /// PolarDB zonal cluster latest version.
+        /// (String) PolarDB zonal cluster latest version.
         /// </summary>
         [Output("clusterLatestVersion")]
         public Output<string> ClusterLatestVersion { get; private set; } = null!;
@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> ClusterVersion { get; private set; } = null!;
 
         /// <summary>
-        /// PolarDB zonal cluster creation time.
+        /// (String) PolarDB zonal cluster creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> CreationCategory { get; private set; } = null!;
 
         /// <summary>
-        /// Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+        /// (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
         /// </summary>
         [Output("dbClusterNodesAttributes")]
         public Output<ImmutableDictionary<string, string>> DbClusterNodesAttributes { get; private set; } = null!;
@@ -157,31 +157,31 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<ImmutableDictionary<string, string>> DbClusterNodesConfigs { get; private set; } = null!;
 
         /// <summary>
-        /// Cache of node ID for PolarDB zonal Cluster
+        /// (Map) Cache of node ID for PolarDB zonal Cluster
         /// </summary>
         [Output("dbClusterNodesIds")]
         public Output<ImmutableDictionary<string, string>> DbClusterNodesIds { get; private set; } = null!;
 
         /// <summary>
-        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
         /// </summary>
         [Output("dbMinorVersion")]
         public Output<string?> DbMinorVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The DbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        /// The `DbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
         /// </summary>
         [Output("dbNodeClass")]
         public Output<string> DbNodeClass { get; private set; } = null!;
 
         /// <summary>
-        /// Database type. Value options: MySQL, Oracle, PostgreSQL.
+        /// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
         /// </summary>
         [Output("dbType")]
         public Output<string?> DbType { get; private set; } = null!;
 
         /// <summary>
-        /// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        /// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         /// </summary>
         [Output("dbVersion")]
         public Output<string?> DbVersion { get; private set; } = null!;
@@ -199,13 +199,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> EnsRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        /// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         /// </summary>
         [Output("payType")]
         public Output<string?> PayType { get; private set; } = null!;
 
         /// <summary>
-        /// PolarDB zonal cluster region
+        /// (String) PolarDB zonal cluster region
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -217,20 +217,21 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> RenewalStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the storage. Valid values `Prepaid`.
+        /// (String) The billing method of the storage. Valid values `Prepaid`.
         /// </summary>
         [Output("storagePayType")]
         public Output<string> StoragePayType { get; private set; } = null!;
 
         /// <summary>
-        /// Storage space charged by space (monthly package). Unit: GB.
+        /// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+        /// 
         /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when PayType are `PrePaid` ,`PostPaid`.
         /// </summary>
         [Output("storageSpace")]
         public Output<int?> StorageSpace { get; private set; } = null!;
 
         /// <summary>
-        /// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        /// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         /// </summary>
         [Output("storageType")]
         public Output<string?> StorageType { get; private set; } = null!;
@@ -242,7 +243,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string?> TargetMinorVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when PayType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PayType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         /// </summary>
         [Output("usedTime")]
@@ -307,7 +309,7 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class ZonalDbClusterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when PayType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -337,25 +339,25 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
         /// </summary>
         [Input("dbMinorVersion")]
         public Input<string>? DbMinorVersion { get; set; }
 
         /// <summary>
-        /// The DbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        /// The `DbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
         /// </summary>
         [Input("dbNodeClass", required: true)]
         public Input<string> DbNodeClass { get; set; } = null!;
 
         /// <summary>
-        /// Database type. Value options: MySQL, Oracle, PostgreSQL.
+        /// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
 
         /// <summary>
-        /// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        /// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         /// </summary>
         [Input("dbVersion")]
         public Input<string>? DbVersion { get; set; }
@@ -373,7 +375,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> EnsRegionId { get; set; } = null!;
 
         /// <summary>
-        /// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        /// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         /// </summary>
         [Input("payType")]
         public Input<string>? PayType { get; set; }
@@ -385,14 +387,15 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// Storage space charged by space (monthly package). Unit: GB.
+        /// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+        /// 
         /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when PayType are `PrePaid` ,`PostPaid`.
         /// </summary>
         [Input("storageSpace")]
         public Input<int>? StorageSpace { get; set; }
 
         /// <summary>
-        /// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        /// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         /// </summary>
         [Input("storageType")]
         public Input<string>? StorageType { get; set; }
@@ -404,7 +407,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? TargetMinorVersion { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when PayType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PayType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         /// </summary>
         [Input("usedTime")]
@@ -431,13 +435,13 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class ZonalDbClusterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when PayType is `PrePaid`. Valid value:1, 2, 3, 6, 12, 24, 36, Default to 1.
+        /// Auto-renewal period of an cluster, in the unit of the month. It is valid when `PayType` is `PrePaid`. Valid values: `1`, `2`, `3`, `6`, `12`, `24` and `36`. The default value is `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
 
         /// <summary>
-        /// PolarDB zonal cluster latest version.
+        /// (String) PolarDB zonal cluster latest version.
         /// </summary>
         [Input("clusterLatestVersion")]
         public Input<string>? ClusterLatestVersion { get; set; }
@@ -449,7 +453,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? ClusterVersion { get; set; }
 
         /// <summary>
-        /// PolarDB zonal cluster creation time.
+        /// (String) PolarDB zonal cluster creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -464,7 +468,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputMap<string>? _dbClusterNodesAttributes;
 
         /// <summary>
-        /// Cache of the relationship between node key and node ID for PolarDB zonal Cluster
+        /// (Map) Cache of the relationship between node key and node ID for PolarDB zonal Cluster
         /// </summary>
         public InputMap<string> DbClusterNodesAttributes
         {
@@ -488,7 +492,7 @@ namespace Pulumi.AliCloud.PolarDB
         private InputMap<string>? _dbClusterNodesIds;
 
         /// <summary>
-        /// Cache of node ID for PolarDB zonal Cluster
+        /// (Map) Cache of node ID for PolarDB zonal Cluster
         /// </summary>
         public InputMap<string> DbClusterNodesIds
         {
@@ -497,25 +501,25 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0.
+        /// Database minor version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBMinorVersion`. This parameter takes effect only when `DbType` is MySQL and `DbVersion` is 8.0. Default Value: `8.0.2`. Valid values: `8.0.1`, `8.0.2`.
         /// </summary>
         [Input("dbMinorVersion")]
         public Input<string>? DbMinorVersion { get; set; }
 
         /// <summary>
-        /// The DbNodeClass of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
+        /// The `DbNodeClass` of cluster node.Only effective when the cluster is created for the first time. After the cluster is started, the cluster specification is maintained through the node class.
         /// </summary>
         [Input("dbNodeClass")]
         public Input<string>? DbNodeClass { get; set; }
 
         /// <summary>
-        /// Database type. Value options: MySQL, Oracle, PostgreSQL.
+        /// Database type. Default Value: `MySQL`. Valid values: `MySQL`.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
 
         /// <summary>
-        /// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`.
+        /// Database version. Value options can refer to the latest docs [CreateDBCluster](https://www.alibabacloud.com/help/en/polardb/latest/createdbcluster-1) `DBVersion`. Default Value: `8.0`. Valid values: `8.0`.
         /// </summary>
         [Input("dbVersion")]
         public Input<string>? DbVersion { get; set; }
@@ -533,13 +537,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? EnsRegionId { get; set; }
 
         /// <summary>
-        /// Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
+        /// Valid values are `PrePaid`, `PostPaid`, Default to `PrePaid`.
         /// </summary>
         [Input("payType")]
         public Input<string>? PayType { get; set; }
 
         /// <summary>
-        /// PolarDB zonal cluster region
+        /// (String) PolarDB zonal cluster region
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -551,20 +555,21 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? RenewalStatus { get; set; }
 
         /// <summary>
-        /// The billing method of the storage. Valid values `Prepaid`.
+        /// (String) The billing method of the storage. Valid values `Prepaid`.
         /// </summary>
         [Input("storagePayType")]
         public Input<string>? StoragePayType { get; set; }
 
         /// <summary>
-        /// Storage space charged by space (monthly package). Unit: GB.
+        /// Storage space charged by space (monthly package). Unit: GB. Default Value: `20`.
+        /// 
         /// &gt; **NOTE:**  Valid values for PolarDB for MySQL Standard Edition: 20 to 32000. It is valid when PayType are `PrePaid` ,`PostPaid`.
         /// </summary>
         [Input("storageSpace")]
         public Input<int>? StorageSpace { get; set; }
 
         /// <summary>
-        /// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`.
+        /// The storage type of the cluster. Valid values are `ESSDPL1`, `ESSDPL0`. Default Value: `ESSDPL0`.
         /// </summary>
         [Input("storageType")]
         public Input<string>? StorageType { get; set; }
@@ -576,7 +581,8 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? TargetMinorVersion { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DB cluster (in month). It is valid when PayType is `PrePaid`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DB cluster (in month). It is valid when `PayType` is `PrePaid`. Valid values: `1~9`, 12, 24, 36. Default Value: `1`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to `PostPaid`. Once effect, it will not be modified that means running `pulumi up` will not affect the resource.
         /// </summary>
         [Input("usedTime")]

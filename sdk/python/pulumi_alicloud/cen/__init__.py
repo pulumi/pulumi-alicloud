@@ -71,6 +71,7 @@ from .transit_router_route_entry import *
 from .transit_router_route_table import *
 from .transit_router_route_table_association import *
 from .transit_router_route_table_propagation import *
+from .transit_router_service import *
 from .transit_router_vbr_attachment import *
 from .transit_router_vpc_attachment import *
 from .transit_router_vpn_attachment import *

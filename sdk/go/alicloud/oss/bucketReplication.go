@@ -46,58 +46,64 @@ import (
 //			}
 //			bucketSrc, err := oss.NewBucket(ctx, "bucket_src", &oss.BucketArgs{
 //				Bucket: pulumi.Sprintf("example-src-%v", _default.Result),
+//				Versioning: &oss.BucketVersioningTypeArgs{
+//					Status: pulumi.String("Enabled"),
+//				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			bucketDest, err := oss.NewBucket(ctx, "bucket_dest", &oss.BucketArgs{
 //				Bucket: pulumi.Sprintf("example-dest-%v", _default.Result),
+//				Versioning: &oss.BucketVersioningTypeArgs{
+//					Status: pulumi.String("Enabled"),
+//				},
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			role, err := ram.NewRole(ctx, "role", &ram.RoleArgs{
 //				RoleName: pulumi.Sprintf("example-role-%v", _default.Result),
-//				AssumeRolePolicyDocument: pulumi.String(`\t\t{
+//				AssumeRolePolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	 {
+//	   \"Action\": \"sts:AssumeRole\",
+//	   \"Effect\": \"Allow\",
+//	   \"Principal\": {
+//	  \"Service\": [
+//	    \"oss.aliyuncs.com\"
+//	  ]
+//	   }
+//	 }
+//	  ],
+//	  \"Version\": \"1\"
+//	}
 //
-// \t\t  \"Statement\": [
-// \t\t\t{
-// \t\t\t  \"Action\": \"sts:AssumeRole\",
-// \t\t\t  \"Effect\": \"Allow\",
-// \t\t\t  \"Principal\": {
-// \t\t\t\t\"Service\": [
-// \t\t\t\t  \"oss.aliyuncs.com\"
-// \t\t\t\t]
-// \t\t\t  }
-// \t\t\t}
-// \t\t  ],
-// \t\t  \"Version\": \"1\"
-// \t\t}
 // `),
 //
-//		Description: pulumi.String("this is a test"),
-//		Force:       pulumi.Bool(true),
-//	})
-//	if err != nil {
-//		return err
+//				Description: pulumi.String("this is a test"),
+//				Force:       pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			policy, err := ram.NewPolicy(ctx, "policy", &ram.PolicyArgs{
+//				PolicyName: pulumi.Sprintf("example-policy-%v", _default.Result),
+//				PolicyDocument: pulumi.String(`{
+//	  \"Statement\": [
+//	 {
+//	   \"Action\": [
+//	  \"*\"
+//	   ],
+//	   \"Effect\": \"Allow\",
+//	   \"Resource\": [
+//	  \"*\"
+//	   ]
+//	 }
+//	  ],
+//	 \"Version\": \"1\"
 //	}
-//	policy, err := ram.NewPolicy(ctx, "policy", &ram.PolicyArgs{
-//		PolicyName: pulumi.Sprintf("example-policy-%v", _default.Result),
-//		PolicyDocument: pulumi.String(`\t\t{
 //
-// \t\t  \"Statement\": [
-// \t\t\t{
-// \t\t\t  \"Action\": [
-// \t\t\t\t\"*\"
-// \t\t\t  ],
-// \t\t\t  \"Effect\": \"Allow\",
-// \t\t\t  \"Resource\": [
-// \t\t\t\t\"*\"
-// \t\t\t  ]
-// \t\t\t}
-// \t\t  ],
-// \t\t\t\"Version\": \"1\"
-// \t\t}
 // `),
 //
 //				Description: pulumi.String("this is a policy test"),
@@ -144,6 +150,9 @@ import (
 //					SseKmsEncryptedObjects: &oss.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs{
 //						Status: pulumi.String("Enabled"),
 //					},
+//					IncrementalDeleteMarker: &oss.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs{
+//						Status: pulumi.String("Enabled"),
+//					},
 //				},
 //			})
 //			if err != nil {
@@ -175,7 +184,7 @@ type BucketReplication struct {
 	Destination BucketReplicationDestinationOutput `pulumi:"destination"`
 	// Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryptionConfiguration` below.
 	EncryptionConfiguration BucketReplicationEncryptionConfigurationPtrOutput `pulumi:"encryptionConfiguration"`
-	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
 	HistoricalObjectReplication pulumi.StringPtrOutput `pulumi:"historicalObjectReplication"`
 	// The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefixSet` below.
 	PrefixSet BucketReplicationPrefixSetPtrOutput `pulumi:"prefixSet"`
@@ -183,11 +192,11 @@ type BucketReplication struct {
 	Progress BucketReplicationProgressOutput `pulumi:"progress"`
 	// Configures the Replication Time Control (RTC) feature for a data replication task of a bucket. See `rtc` below.
 	Rtc BucketReplicationRtcOutput `pulumi:"rtc"`
-	// The ID of the data replication rule.
+	// (String) The ID of the data replication rule.
 	RuleId pulumi.StringOutput `pulumi:"ruleId"`
 	// Specifies other conditions used to filter the source objects to replicate. See `sourceSelectionCriteria` below.
 	SourceSelectionCriteria BucketReplicationSourceSelectionCriteriaPtrOutput `pulumi:"sourceSelectionCriteria"`
-	// The status of the data replication task. Can be starting, doing and closing.
+	// (String) The status of the data replication task. Can be starting, doing and closing.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Specifies the role that you authorize OSS to use to replicate data. If SSE-KMS is specified to encrypt the objects replicated to the destination bucket, it must be specified.
 	SyncRole pulumi.StringPtrOutput `pulumi:"syncRole"`
@@ -237,7 +246,7 @@ type bucketReplicationState struct {
 	Destination *BucketReplicationDestination `pulumi:"destination"`
 	// Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryptionConfiguration` below.
 	EncryptionConfiguration *BucketReplicationEncryptionConfiguration `pulumi:"encryptionConfiguration"`
-	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
 	HistoricalObjectReplication *string `pulumi:"historicalObjectReplication"`
 	// The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefixSet` below.
 	PrefixSet *BucketReplicationPrefixSet `pulumi:"prefixSet"`
@@ -245,11 +254,11 @@ type bucketReplicationState struct {
 	Progress *BucketReplicationProgress `pulumi:"progress"`
 	// Configures the Replication Time Control (RTC) feature for a data replication task of a bucket. See `rtc` below.
 	Rtc *BucketReplicationRtc `pulumi:"rtc"`
-	// The ID of the data replication rule.
+	// (String) The ID of the data replication rule.
 	RuleId *string `pulumi:"ruleId"`
 	// Specifies other conditions used to filter the source objects to replicate. See `sourceSelectionCriteria` below.
 	SourceSelectionCriteria *BucketReplicationSourceSelectionCriteria `pulumi:"sourceSelectionCriteria"`
-	// The status of the data replication task. Can be starting, doing and closing.
+	// (String) The status of the data replication task. Can be starting, doing and closing.
 	Status *string `pulumi:"status"`
 	// Specifies the role that you authorize OSS to use to replicate data. If SSE-KMS is specified to encrypt the objects replicated to the destination bucket, it must be specified.
 	SyncRole *string `pulumi:"syncRole"`
@@ -264,7 +273,7 @@ type BucketReplicationState struct {
 	Destination BucketReplicationDestinationPtrInput
 	// Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryptionConfiguration` below.
 	EncryptionConfiguration BucketReplicationEncryptionConfigurationPtrInput
-	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
 	HistoricalObjectReplication pulumi.StringPtrInput
 	// The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefixSet` below.
 	PrefixSet BucketReplicationPrefixSetPtrInput
@@ -272,11 +281,11 @@ type BucketReplicationState struct {
 	Progress BucketReplicationProgressPtrInput
 	// Configures the Replication Time Control (RTC) feature for a data replication task of a bucket. See `rtc` below.
 	Rtc BucketReplicationRtcPtrInput
-	// The ID of the data replication rule.
+	// (String) The ID of the data replication rule.
 	RuleId pulumi.StringPtrInput
 	// Specifies other conditions used to filter the source objects to replicate. See `sourceSelectionCriteria` below.
 	SourceSelectionCriteria BucketReplicationSourceSelectionCriteriaPtrInput
-	// The status of the data replication task. Can be starting, doing and closing.
+	// (String) The status of the data replication task. Can be starting, doing and closing.
 	Status pulumi.StringPtrInput
 	// Specifies the role that you authorize OSS to use to replicate data. If SSE-KMS is specified to encrypt the objects replicated to the destination bucket, it must be specified.
 	SyncRole pulumi.StringPtrInput
@@ -301,7 +310,7 @@ type bucketReplicationArgs struct {
 	Destination BucketReplicationDestination `pulumi:"destination"`
 	// Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryptionConfiguration` below.
 	EncryptionConfiguration *BucketReplicationEncryptionConfiguration `pulumi:"encryptionConfiguration"`
-	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
 	HistoricalObjectReplication *string `pulumi:"historicalObjectReplication"`
 	// The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefixSet` below.
 	PrefixSet *BucketReplicationPrefixSet `pulumi:"prefixSet"`
@@ -325,7 +334,7 @@ type BucketReplicationArgs struct {
 	Destination BucketReplicationDestinationInput
 	// Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryptionConfiguration` below.
 	EncryptionConfiguration BucketReplicationEncryptionConfigurationPtrInput
-	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+	// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
 	HistoricalObjectReplication pulumi.StringPtrInput
 	// The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefixSet` below.
 	PrefixSet BucketReplicationPrefixSetPtrInput
@@ -448,7 +457,7 @@ func (o BucketReplicationOutput) EncryptionConfiguration() BucketReplicationEncr
 	}).(BucketReplicationEncryptionConfigurationPtrOutput)
 }
 
-// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+// Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
 func (o BucketReplicationOutput) HistoricalObjectReplication() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BucketReplication) pulumi.StringPtrOutput { return v.HistoricalObjectReplication }).(pulumi.StringPtrOutput)
 }
@@ -468,7 +477,7 @@ func (o BucketReplicationOutput) Rtc() BucketReplicationRtcOutput {
 	return o.ApplyT(func(v *BucketReplication) BucketReplicationRtcOutput { return v.Rtc }).(BucketReplicationRtcOutput)
 }
 
-// The ID of the data replication rule.
+// (String) The ID of the data replication rule.
 func (o BucketReplicationOutput) RuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketReplication) pulumi.StringOutput { return v.RuleId }).(pulumi.StringOutput)
 }
@@ -480,7 +489,7 @@ func (o BucketReplicationOutput) SourceSelectionCriteria() BucketReplicationSour
 	}).(BucketReplicationSourceSelectionCriteriaPtrOutput)
 }
 
-// The status of the data replication task. Can be starting, doing and closing.
+// (String) The status of the data replication task. Can be starting, doing and closing.
 func (o BucketReplicationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketReplication) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

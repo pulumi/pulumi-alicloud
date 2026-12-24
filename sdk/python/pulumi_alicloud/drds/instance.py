@@ -31,7 +31,10 @@ class InstanceArgs:
         The set of arguments for constructing a Instance resource.
 
         :param pulumi.Input[_builtins.str] description: Description of the DRDS instance, This description can have a string of 2 to 256 characters.
-        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series.
+               
+               > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+               
                - `drds.sn2.4c16g` Starter Edition.
                - `drds.sn2.8c32g` Standard Edition.
                - `drds.sn2.16c64g` Enterprise Edition.
@@ -78,7 +81,10 @@ class InstanceArgs:
     @pulumi.getter(name="instanceSeries")
     def instance_series(self) -> pulumi.Input[_builtins.str]:
         """
-        The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        The parameter of the instance series.
+
+        > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+
         - `drds.sn2.4c16g` Starter Edition.
         - `drds.sn2.8c32g` Standard Edition.
         - `drds.sn2.16c64g` Enterprise Edition.
@@ -186,15 +192,18 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.196.0) The connection string of the DRDS instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.196.0) The connection string of the DRDS instance.
         :param pulumi.Input[_builtins.str] description: Description of the DRDS instance, This description can have a string of 2 to 256 characters.
         :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
-        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series.
+               
+               > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+               
                - `drds.sn2.4c16g` Starter Edition.
                - `drds.sn2.8c32g` Standard Edition.
                - `drds.sn2.16c64g` Enterprise Edition.
         :param pulumi.Input[_builtins.int] mysql_version: The MySQL version supported by the instance, with the following range of values. `5`: Fully compatible with MySQL 5.x (default) `8`: Fully compatible with MySQL 8.0. This parameter takes effect when the primary instance is created, and the read-only instance has the same MySQL version as the primary instance by default.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the DRDS instance.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the DRDS instance.
         :param pulumi.Input[_builtins.str] specification: User-defined DRDS instance specification. Value range:
                - `drds.sn1.4c8g` for DRDS instance Starter version;
                - value range : `drds.sn1.4c8g.8c16g`, `drds.sn1.4c8g.16c32g`, `drds.sn1.4c8g.32c64g`, `drds.sn1.4c8g.64c128g`
@@ -233,7 +242,7 @@ class _InstanceState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The connection string of the DRDS instance.
+        (String, Available since v1.196.0) The connection string of the DRDS instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -269,7 +278,10 @@ class _InstanceState:
     @pulumi.getter(name="instanceSeries")
     def instance_series(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        The parameter of the instance series.
+
+        > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+
         - `drds.sn2.4c16g` Starter Edition.
         - `drds.sn2.8c32g` Standard Edition.
         - `drds.sn2.16c64g` Enterprise Edition.
@@ -296,7 +308,7 @@ class _InstanceState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The connection port of the DRDS instance.
+        (String, Available since v1.196.0) The connection port of the DRDS instance.
         """
         return pulumi.get(self, "port")
 
@@ -426,7 +438,10 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: Description of the DRDS instance, This description can have a string of 2 to 256 characters.
         :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
-        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series.
+               
+               > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+               
                - `drds.sn2.4c16g` Starter Edition.
                - `drds.sn2.8c32g` Standard Edition.
                - `drds.sn2.16c64g` Enterprise Edition.
@@ -575,15 +590,18 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.196.0) The connection string of the DRDS instance.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.196.0) The connection string of the DRDS instance.
         :param pulumi.Input[_builtins.str] description: Description of the DRDS instance, This description can have a string of 2 to 256 characters.
         :param pulumi.Input[_builtins.str] instance_charge_type: Valid values are `PrePaid`, `PostPaid`, Default to `PostPaid`.
-        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        :param pulumi.Input[_builtins.str] instance_series: The parameter of the instance series.
+               
+               > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+               
                - `drds.sn2.4c16g` Starter Edition.
                - `drds.sn2.8c32g` Standard Edition.
                - `drds.sn2.16c64g` Enterprise Edition.
         :param pulumi.Input[_builtins.int] mysql_version: The MySQL version supported by the instance, with the following range of values. `5`: Fully compatible with MySQL 5.x (default) `8`: Fully compatible with MySQL 8.0. This parameter takes effect when the primary instance is created, and the read-only instance has the same MySQL version as the primary instance by default.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the DRDS instance.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the DRDS instance.
         :param pulumi.Input[_builtins.str] specification: User-defined DRDS instance specification. Value range:
                - `drds.sn1.4c8g` for DRDS instance Starter version;
                - value range : `drds.sn1.4c8g.8c16g`, `drds.sn1.4c8g.16c32g`, `drds.sn1.4c8g.32c64g`, `drds.sn1.4c8g.64c128g`
@@ -643,7 +661,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The connection string of the DRDS instance.
+        (String, Available since v1.196.0) The connection string of the DRDS instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -667,7 +685,10 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="instanceSeries")
     def instance_series(self) -> pulumi.Output[_builtins.str]:
         """
-        The parameter of the instance series. **NOTE:**  `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+        The parameter of the instance series.
+
+        > **NOTE:** `drds.sn1.4c8g`,`drds.sn1.8c16g`,`drds.sn1.16c32g`,`drds.sn1.32c64g` are no longer supported. Valid values:
+
         - `drds.sn2.4c16g` Starter Edition.
         - `drds.sn2.8c32g` Standard Edition.
         - `drds.sn2.16c64g` Enterprise Edition.
@@ -686,7 +707,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The connection port of the DRDS instance.
+        (String, Available since v1.196.0) The connection port of the DRDS instance.
         """
         return pulumi.get(self, "port")
 

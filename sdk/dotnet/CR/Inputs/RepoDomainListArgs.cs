@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.CR.Inputs
     public sealed class RepoDomainListArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Domain of internal endpoint, only in some regions.
+        /// (String) Domain of internal endpoint, only in some regions.
         /// </summary>
         [Input("internal")]
         public Input<string>? Internal { get; set; }
 
         /// <summary>
-        /// Domain of public endpoint.
+        /// (String) Domain of public endpoint.
         /// </summary>
         [Input("public")]
         public Input<string>? Public { get; set; }
 
         /// <summary>
-        /// Domain of vpc endpoint.
+        /// (String) Domain of vpc endpoint.
         /// </summary>
         [Input("vpc")]
         public Input<string>? Vpc { get; set; }

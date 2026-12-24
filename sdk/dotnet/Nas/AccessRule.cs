@@ -78,13 +78,13 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> AccessGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("accessRuleId")]
         public Output<string> AccessRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// filesystem type. include standard, extreme.
+        /// filesystem type. include standard, extreme. Valid values: `Standard`, `Extreme`.
         /// </summary>
         [Output("fileSystemType")]
         public Output<string> FileSystemType { get; private set; } = null!;
@@ -96,19 +96,19 @@ namespace Pulumi.AliCloud.Nas
         public Output<string?> Ipv6SourceCidrIp { get; private set; } = null!;
 
         /// <summary>
-        /// Priority.
+        /// Priority. Default Value: `1`.
         /// </summary>
         [Output("priority")]
         public Output<int?> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.256.0) The region ID.
+        /// (String, Available since v1.256.0) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// RWAccess.
+        /// RWAccess. Valid values: `RDWR`, `RDONLY`.
         /// </summary>
         [Output("rwAccessType")]
         public Output<string> RwAccessType { get; private set; } = null!;
@@ -120,7 +120,7 @@ namespace Pulumi.AliCloud.Nas
         public Output<string?> SourceCidrIp { get; private set; } = null!;
 
         /// <summary>
-        /// UserAccess.
+        /// UserAccess. Valid values: `NoSquash`, `RootSquash`, `AllSquash`.
         /// </summary>
         [Output("userAccessType")]
         public Output<string> UserAccessType { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string> AccessGroupName { get; set; } = null!;
 
         /// <summary>
-        /// filesystem type. include standard, extreme.
+        /// filesystem type. include standard, extreme. Valid values: `Standard`, `Extreme`.
         /// </summary>
         [Input("fileSystemType")]
         public Input<string>? FileSystemType { get; set; }
@@ -190,13 +190,13 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? Ipv6SourceCidrIp { get; set; }
 
         /// <summary>
-        /// Priority.
+        /// Priority. Default Value: `1`.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// RWAccess.
+        /// RWAccess. Valid values: `RDWR`, `RDONLY`.
         /// </summary>
         [Input("rwAccessType")]
         public Input<string>? RwAccessType { get; set; }
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? SourceCidrIp { get; set; }
 
         /// <summary>
-        /// UserAccess.
+        /// UserAccess. Valid values: `NoSquash`, `RootSquash`, `AllSquash`.
         /// </summary>
         [Input("userAccessType")]
         public Input<string>? UserAccessType { get; set; }
@@ -228,13 +228,13 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? AccessGroupName { get; set; }
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("accessRuleId")]
         public Input<string>? AccessRuleId { get; set; }
 
         /// <summary>
-        /// filesystem type. include standard, extreme.
+        /// filesystem type. include standard, extreme. Valid values: `Standard`, `Extreme`.
         /// </summary>
         [Input("fileSystemType")]
         public Input<string>? FileSystemType { get; set; }
@@ -246,19 +246,19 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? Ipv6SourceCidrIp { get; set; }
 
         /// <summary>
-        /// Priority.
+        /// Priority. Default Value: `1`.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// (Available since v1.256.0) The region ID.
+        /// (String, Available since v1.256.0) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// RWAccess.
+        /// RWAccess. Valid values: `RDWR`, `RDONLY`.
         /// </summary>
         [Input("rwAccessType")]
         public Input<string>? RwAccessType { get; set; }
@@ -270,7 +270,7 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? SourceCidrIp { get; set; }
 
         /// <summary>
-        /// UserAccess.
+        /// UserAccess. Valid values: `NoSquash`, `RootSquash`, `AllSquash`.
         /// </summary>
         [Input("userAccessType")]
         public Input<string>? UserAccessType { get; set; }

@@ -166,31 +166,28 @@ import (
 type BackupPolicy struct {
 	pulumi.CustomResourceState
 
-	// Data backup retention days.
+	// Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
 	BackupRetentionPeriod pulumi.IntOutput `pulumi:"backupRetentionPeriod"`
 	// The instance ID.
+	//
 	// > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
 	DbInstanceId pulumi.StringOutput `pulumi:"dbInstanceId"`
 	// Whether to enable automatic recovery points. Value Description:
 	// - **true**: enabled.
 	// - **false**: Closed.
 	EnableRecoveryPoint pulumi.BoolOutput `pulumi:"enableRecoveryPoint"`
-	// Data backup cycle. Separate multiple values with commas (,). Value Description:
-	// - **Monday**: Monday.
-	// - **Tuesday**: Tuesday.
-	// - **Wednesday**: Wednesday.
-	// - **Thursday**: Thursday.
-	// - **Friday**: Friday.
-	// - **Saturday**: Saturday.
-	// - **Sunday**: Sunday.
+	// Data backup cycle. Separate multiple values with commas (,). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod pulumi.StringOutput `pulumi:"preferredBackupPeriod"`
 	// Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
 	PreferredBackupTime pulumi.StringOutput `pulumi:"preferredBackupTime"`
-	// Recovery point frequency. Value Description:
-	// - **1**: Hourly.
-	// - **2**: Every two hours.
-	// - **4**: Every four hours.
-	// - **8**: Every eight hours.
+	// Recovery point frequency. Supported values:
 	RecoveryPointPeriod pulumi.StringOutput `pulumi:"recoveryPointPeriod"`
 }
 
@@ -233,60 +230,54 @@ func GetBackupPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering BackupPolicy resources.
 type backupPolicyState struct {
-	// Data backup retention days.
+	// Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// The instance ID.
+	//
 	// > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
 	DbInstanceId *string `pulumi:"dbInstanceId"`
 	// Whether to enable automatic recovery points. Value Description:
 	// - **true**: enabled.
 	// - **false**: Closed.
 	EnableRecoveryPoint *bool `pulumi:"enableRecoveryPoint"`
-	// Data backup cycle. Separate multiple values with commas (,). Value Description:
-	// - **Monday**: Monday.
-	// - **Tuesday**: Tuesday.
-	// - **Wednesday**: Wednesday.
-	// - **Thursday**: Thursday.
-	// - **Friday**: Friday.
-	// - **Saturday**: Saturday.
-	// - **Sunday**: Sunday.
+	// Data backup cycle. Separate multiple values with commas (,). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod *string `pulumi:"preferredBackupPeriod"`
 	// Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
 	PreferredBackupTime *string `pulumi:"preferredBackupTime"`
-	// Recovery point frequency. Value Description:
-	// - **1**: Hourly.
-	// - **2**: Every two hours.
-	// - **4**: Every four hours.
-	// - **8**: Every eight hours.
+	// Recovery point frequency. Supported values:
 	RecoveryPointPeriod *string `pulumi:"recoveryPointPeriod"`
 }
 
 type BackupPolicyState struct {
-	// Data backup retention days.
+	// Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// The instance ID.
+	//
 	// > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
 	DbInstanceId pulumi.StringPtrInput
 	// Whether to enable automatic recovery points. Value Description:
 	// - **true**: enabled.
 	// - **false**: Closed.
 	EnableRecoveryPoint pulumi.BoolPtrInput
-	// Data backup cycle. Separate multiple values with commas (,). Value Description:
-	// - **Monday**: Monday.
-	// - **Tuesday**: Tuesday.
-	// - **Wednesday**: Wednesday.
-	// - **Thursday**: Thursday.
-	// - **Friday**: Friday.
-	// - **Saturday**: Saturday.
-	// - **Sunday**: Sunday.
+	// Data backup cycle. Separate multiple values with commas (,). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod pulumi.StringPtrInput
 	// Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
 	PreferredBackupTime pulumi.StringPtrInput
-	// Recovery point frequency. Value Description:
-	// - **1**: Hourly.
-	// - **2**: Every two hours.
-	// - **4**: Every four hours.
-	// - **8**: Every eight hours.
+	// Recovery point frequency. Supported values:
 	RecoveryPointPeriod pulumi.StringPtrInput
 }
 
@@ -301,61 +292,55 @@ func BackupPolicyExists(ctx *pulumi.Context,
 }
 
 type backupPolicyArgs struct {
-	// Data backup retention days.
+	// Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
 	BackupRetentionPeriod *int `pulumi:"backupRetentionPeriod"`
 	// The instance ID.
+	//
 	// > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
 	DbInstanceId string `pulumi:"dbInstanceId"`
 	// Whether to enable automatic recovery points. Value Description:
 	// - **true**: enabled.
 	// - **false**: Closed.
 	EnableRecoveryPoint *bool `pulumi:"enableRecoveryPoint"`
-	// Data backup cycle. Separate multiple values with commas (,). Value Description:
-	// - **Monday**: Monday.
-	// - **Tuesday**: Tuesday.
-	// - **Wednesday**: Wednesday.
-	// - **Thursday**: Thursday.
-	// - **Friday**: Friday.
-	// - **Saturday**: Saturday.
-	// - **Sunday**: Sunday.
+	// Data backup cycle. Separate multiple values with commas (,). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod string `pulumi:"preferredBackupPeriod"`
 	// Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
 	PreferredBackupTime string `pulumi:"preferredBackupTime"`
-	// Recovery point frequency. Value Description:
-	// - **1**: Hourly.
-	// - **2**: Every two hours.
-	// - **4**: Every four hours.
-	// - **8**: Every eight hours.
+	// Recovery point frequency. Supported values:
 	RecoveryPointPeriod *string `pulumi:"recoveryPointPeriod"`
 }
 
 // The set of arguments for constructing a BackupPolicy resource.
 type BackupPolicyArgs struct {
-	// Data backup retention days.
+	// Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
 	BackupRetentionPeriod pulumi.IntPtrInput
 	// The instance ID.
+	//
 	// > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
 	DbInstanceId pulumi.StringInput
 	// Whether to enable automatic recovery points. Value Description:
 	// - **true**: enabled.
 	// - **false**: Closed.
 	EnableRecoveryPoint pulumi.BoolPtrInput
-	// Data backup cycle. Separate multiple values with commas (,). Value Description:
-	// - **Monday**: Monday.
-	// - **Tuesday**: Tuesday.
-	// - **Wednesday**: Wednesday.
-	// - **Thursday**: Thursday.
-	// - **Friday**: Friday.
-	// - **Saturday**: Saturday.
-	// - **Sunday**: Sunday.
+	// Data backup cycle. Separate multiple values with commas (,). Supported values:
+	// - `Monday`: Monday.
+	// - `Tuesday`: Tuesday.
+	// - `Wednesday`: Wednesday.
+	// - `Thursday`: Thursday.
+	// - `Friday`: Friday.
+	// - `Saturday`: Saturday.
+	// - `Sunday`: Sunday.
 	PreferredBackupPeriod pulumi.StringInput
 	// Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
 	PreferredBackupTime pulumi.StringInput
-	// Recovery point frequency. Value Description:
-	// - **1**: Hourly.
-	// - **2**: Every two hours.
-	// - **4**: Every four hours.
-	// - **8**: Every eight hours.
+	// Recovery point frequency. Supported values:
 	RecoveryPointPeriod pulumi.StringPtrInput
 }
 
@@ -446,12 +431,13 @@ func (o BackupPolicyOutput) ToBackupPolicyOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Data backup retention days.
+// Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
 func (o BackupPolicyOutput) BackupRetentionPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.IntOutput { return v.BackupRetentionPeriod }).(pulumi.IntOutput)
 }
 
 // The instance ID.
+//
 // > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
 func (o BackupPolicyOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.DbInstanceId }).(pulumi.StringOutput)
@@ -464,14 +450,14 @@ func (o BackupPolicyOutput) EnableRecoveryPoint() pulumi.BoolOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.BoolOutput { return v.EnableRecoveryPoint }).(pulumi.BoolOutput)
 }
 
-// Data backup cycle. Separate multiple values with commas (,). Value Description:
-// - **Monday**: Monday.
-// - **Tuesday**: Tuesday.
-// - **Wednesday**: Wednesday.
-// - **Thursday**: Thursday.
-// - **Friday**: Friday.
-// - **Saturday**: Saturday.
-// - **Sunday**: Sunday.
+// Data backup cycle. Separate multiple values with commas (,). Supported values:
+// - `Monday`: Monday.
+// - `Tuesday`: Tuesday.
+// - `Wednesday`: Wednesday.
+// - `Thursday`: Thursday.
+// - `Friday`: Friday.
+// - `Saturday`: Saturday.
+// - `Sunday`: Sunday.
 func (o BackupPolicyOutput) PreferredBackupPeriod() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.PreferredBackupPeriod }).(pulumi.StringOutput)
 }
@@ -481,11 +467,7 @@ func (o BackupPolicyOutput) PreferredBackupTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.PreferredBackupTime }).(pulumi.StringOutput)
 }
 
-// Recovery point frequency. Value Description:
-// - **1**: Hourly.
-// - **2**: Every two hours.
-// - **4**: Every four hours.
-// - **8**: Every eight hours.
+// Recovery point frequency. Supported values:
 func (o BackupPolicyOutput) RecoveryPointPeriod() pulumi.StringOutput {
 	return o.ApplyT(func(v *BackupPolicy) pulumi.StringOutput { return v.RecoveryPointPeriod }).(pulumi.StringOutput)
 }

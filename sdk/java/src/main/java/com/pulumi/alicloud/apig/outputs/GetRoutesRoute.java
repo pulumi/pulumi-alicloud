@@ -22,17 +22,17 @@ public final class GetRoutesRoute {
      */
     private List<GetRoutesRouteBackend> backends;
     /**
-     * @return Indicates whether the route is a built-in route.
+     * @return (String) Indicates whether the route is a built-in route.
      * 
      */
     private String builtin;
     /**
-     * @return The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the route.
+     * @return (String) The description of the route.
      * 
      */
     private String description;
@@ -47,12 +47,12 @@ public final class GetRoutesRoute {
      */
     private List<GetRoutesRouteEnvironmentInfo> environmentInfos;
     /**
-     * @return The publishing status of the route on each gateway.
+     * @return (Map) The publishing status of the route on each gateway.
      * 
      */
     private Map<String,String> gatewayStatus;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -62,7 +62,7 @@ public final class GetRoutesRoute {
      */
     private List<GetRoutesRouteMatch> matches;
     /**
-     * @return The route ID.
+     * @return (String) The route ID.
      * 
      */
     private String routeId;
@@ -72,12 +72,21 @@ public final class GetRoutesRoute {
      */
     private String routeName;
     /**
-     * @return The deployment status of the route.
+     * @return The deployment status of the route. Supported values:
+     * - `Deploying`: Deploying.
+     * - `DeployedWithChanges`: Deployed with changes.
+     * - `Undeploying`: Undeploying.
+     * - `NotDeployed`: Not deployed.
+     * - `Deployed`: Deployed.
+     * - `UndeployFailed`: Undeploy failed.
+     * - `DeployFailed`: Deploy failed.
+     * 
+     * &gt; **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
      * 
      */
     private String status;
     /**
-     * @return The update time in Greenwich Mean Time (GMT).
+     * @return (String) The update time in Greenwich Mean Time (GMT).
      * 
      */
     private String updateTime;
@@ -91,21 +100,21 @@ public final class GetRoutesRoute {
         return this.backends;
     }
     /**
-     * @return Indicates whether the route is a built-in route.
+     * @return (String) Indicates whether the route is a built-in route.
      * 
      */
     public String builtin() {
         return this.builtin;
     }
     /**
-     * @return The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
+     * @return (String) The creation time in UTC format: yyyy-MM-ddTHH:mm:ssZ.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the route.
+     * @return (String) The description of the route.
      * 
      */
     public String description() {
@@ -126,14 +135,14 @@ public final class GetRoutesRoute {
         return this.environmentInfos;
     }
     /**
-     * @return The publishing status of the route on each gateway.
+     * @return (Map) The publishing status of the route on each gateway.
      * 
      */
     public Map<String,String> gatewayStatus() {
         return this.gatewayStatus;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -147,7 +156,7 @@ public final class GetRoutesRoute {
         return this.matches;
     }
     /**
-     * @return The route ID.
+     * @return (String) The route ID.
      * 
      */
     public String routeId() {
@@ -161,14 +170,23 @@ public final class GetRoutesRoute {
         return this.routeName;
     }
     /**
-     * @return The deployment status of the route.
+     * @return The deployment status of the route. Supported values:
+     * - `Deploying`: Deploying.
+     * - `DeployedWithChanges`: Deployed with changes.
+     * - `Undeploying`: Undeploying.
+     * - `NotDeployed`: Not deployed.
+     * - `Deployed`: Deployed.
+     * - `UndeployFailed`: Undeploy failed.
+     * - `DeployFailed`: Deploy failed.
+     * 
+     * &gt; **NOTE:** When `status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The update time in Greenwich Mean Time (GMT).
+     * @return (String) The update time in Greenwich Mean Time (GMT).
      * 
      */
     public String updateTime() {

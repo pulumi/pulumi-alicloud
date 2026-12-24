@@ -69,13 +69,13 @@ type LogAnalysis struct {
 
 	// The ID of the file system for which log delivery is enabled.
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
-	// The name of the Logstore that receives NAS logs.
+	// (String) The name of the Logstore that receives NAS logs.
 	Logstore pulumi.StringOutput `pulumi:"logstore"`
-	// The name of the project that receives NAS logs.
+	// (String) The name of the project that receives NAS logs.
 	Project pulumi.StringOutput `pulumi:"project"`
-	// The Simple Log Service region of the log project.
+	// (String) The Simple Log Service region of the log project.
 	Region pulumi.StringOutput `pulumi:"region"`
-	// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+	// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
 	RoleArn pulumi.StringOutput `pulumi:"roleArn"`
 }
 
@@ -114,26 +114,26 @@ func GetLogAnalysis(ctx *pulumi.Context,
 type logAnalysisState struct {
 	// The ID of the file system for which log delivery is enabled.
 	FileSystemId *string `pulumi:"fileSystemId"`
-	// The name of the Logstore that receives NAS logs.
+	// (String) The name of the Logstore that receives NAS logs.
 	Logstore *string `pulumi:"logstore"`
-	// The name of the project that receives NAS logs.
+	// (String) The name of the project that receives NAS logs.
 	Project *string `pulumi:"project"`
-	// The Simple Log Service region of the log project.
+	// (String) The Simple Log Service region of the log project.
 	Region *string `pulumi:"region"`
-	// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+	// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
 	RoleArn *string `pulumi:"roleArn"`
 }
 
 type LogAnalysisState struct {
 	// The ID of the file system for which log delivery is enabled.
 	FileSystemId pulumi.StringPtrInput
-	// The name of the Logstore that receives NAS logs.
+	// (String) The name of the Logstore that receives NAS logs.
 	Logstore pulumi.StringPtrInput
-	// The name of the project that receives NAS logs.
+	// (String) The name of the project that receives NAS logs.
 	Project pulumi.StringPtrInput
-	// The Simple Log Service region of the log project.
+	// (String) The Simple Log Service region of the log project.
 	Region pulumi.StringPtrInput
-	// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+	// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
 	RoleArn pulumi.StringPtrInput
 }
 
@@ -250,22 +250,22 @@ func (o LogAnalysisOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v *LogAnalysis) pulumi.StringOutput { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The name of the Logstore that receives NAS logs.
+// (String) The name of the Logstore that receives NAS logs.
 func (o LogAnalysisOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v *LogAnalysis) pulumi.StringOutput { return v.Logstore }).(pulumi.StringOutput)
 }
 
-// The name of the project that receives NAS logs.
+// (String) The name of the project that receives NAS logs.
 func (o LogAnalysisOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v *LogAnalysis) pulumi.StringOutput { return v.Project }).(pulumi.StringOutput)
 }
 
-// The Simple Log Service region of the log project.
+// (String) The Simple Log Service region of the log project.
 func (o LogAnalysisOutput) Region() pulumi.StringOutput {
 	return o.ApplyT(func(v *LogAnalysis) pulumi.StringOutput { return v.Region }).(pulumi.StringOutput)
 }
 
-// The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+// (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
 func (o LogAnalysisOutput) RoleArn() pulumi.StringOutput {
 	return o.ApplyT(func(v *LogAnalysis) pulumi.StringOutput { return v.RoleArn }).(pulumi.StringOutput)
 }

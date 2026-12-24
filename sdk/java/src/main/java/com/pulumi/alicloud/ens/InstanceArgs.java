@@ -23,14 +23,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     public static final InstanceArgs Empty = new InstanceArgs();
 
     /**
-     * The number of instances created, with a minimum of 1 and a maximum of 100
+     * The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
      * 
      */
     @Import(name="amount")
     private @Nullable Output<Integer> amount;
 
     /**
-     * @return The number of instances created, with a minimum of 1 and a maximum of 100
+     * @return The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> amount() {
@@ -39,7 +39,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: &#39;yyyy-MM-ddTHH:mm:ssZ &#39;.
-     * - If the second (&#39;ss&#39;) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (&#39;mm&#39;).
+     * - If the second (`ss`) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (`mm`).
      * - The minimum release time is one hour after the current time.
      * 
      */
@@ -48,7 +48,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: &#39;yyyy-MM-ddTHH:mm:ssZ &#39;.
-     * - If the second (&#39;ss&#39;) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (&#39;mm&#39;).
+     * - If the second (`ss`) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (`mm`).
      * - The minimum release time is one hour after the current time.
      * 
      */
@@ -197,14 +197,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
      * 
      */
     @Import(name="imageId")
     private @Nullable Output<String> imageId;
 
     /**
-     * @return The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+     * @return The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
      * 
      */
     public Optional<Output<String>> imageId() {
@@ -314,20 +314,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IP type. Value:
-     * - ipv4 (default):IPv4
-     * - ipv6:IPv6
-     * - ipv4Andipv6:IPv4 and IPv6
+     * The IP type. Supported values:
      * 
      */
     @Import(name="ipType")
     private @Nullable Output<String> ipType;
 
     /**
-     * @return The IP type. Value:
-     * - ipv4 (default):IPv4
-     * - ipv6:IPv6
-     * - ipv4Andipv6:IPv4 and IPv6
+     * @return The IP type. Supported values:
      * 
      */
     public Optional<Output<String>> ipType() {
@@ -414,18 +408,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-     * - Subscription: prepaid, annual and monthly
-     * - PayAsYouGo: Pay by volume
+     * Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+     * - `Subscription`: prepaid, annual and monthly
+     * - `PayAsYouGo`: Pay by volume
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-     * - Subscription: prepaid, annual and monthly
-     * - PayAsYouGo: Pay by volume
+     * @return Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+     * - `Subscription`: prepaid, annual and monthly
+     * - `PayAsYouGo`: Pay by volume
      * 
      */
     public Output<String> paymentType() {
@@ -543,18 +537,18 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Scheduling policy. Optional values:
-     * - Concentrate for node-level scheduling
-     * - For regional scheduling, Concentrate, Disperse
+     * Scheduling policy. Supported values:
+     * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+     * - `Disperse`: Disperse scheduling; supported for regional scheduling.
      * 
      */
     @Import(name="schedulingStrategy")
     private @Nullable Output<String> schedulingStrategy;
 
     /**
-     * @return Scheduling policy. Optional values:
-     * - Concentrate for node-level scheduling
-     * - For regional scheduling, Concentrate, Disperse
+     * @return Scheduling policy. Supported values:
+     * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+     * - `Disperse`: Disperse scheduling; supported for regional scheduling.
      * 
      */
     public Optional<Output<String>> schedulingStrategy() {
@@ -577,7 +571,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the &#39;InstanceChargeType&#39; parameter is set to &#39;PostPaid. Value range:
+     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
      * - NoSpot: normal pay-as-you-go instance (default)
      * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
      * 
@@ -586,7 +580,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> spotStrategy;
 
     /**
-     * @return The bidding strategy for pay-as-you-go instances. It takes effect when the value of the &#39;InstanceChargeType&#39; parameter is set to &#39;PostPaid. Value range:
+     * @return The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
      * - NoSpot: normal pay-as-you-go instance (default)
      * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
      * 
@@ -596,14 +590,20 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Status of the instance
+     * The status of the instance. Supported values:
+     * - `Running`: Running.
+     * - `Stopped`: Stopped.
+     * - `Expired`: Expired.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of the instance
+     * @return The status of the instance. Supported values:
+     * - `Running`: Running.
+     * - `Stopped`: Stopped.
+     * - `Expired`: Expired.
      * 
      */
     public Optional<Output<String>> status() {
@@ -611,14 +611,14 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
      * 
      */
     @Import(name="systemDisk")
     private @Nullable Output<InstanceSystemDiskArgs> systemDisk;
 
     /**
-     * @return System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+     * @return System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
      * 
      */
     public Optional<Output<InstanceSystemDiskArgs>> systemDisk() {
@@ -748,7 +748,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param amount The number of instances created, with a minimum of 1 and a maximum of 100
+         * @param amount The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -759,7 +759,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param amount The number of instances created, with a minimum of 1 and a maximum of 100
+         * @param amount The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -770,7 +770,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param autoReleaseTime The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: &#39;yyyy-MM-ddTHH:mm:ssZ &#39;.
-         * - If the second (&#39;ss&#39;) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (&#39;mm&#39;).
+         * - If the second (`ss`) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (`mm`).
          * - The minimum release time is one hour after the current time.
          * 
          * @return builder
@@ -783,7 +783,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param autoReleaseTime The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: &#39;yyyy-MM-ddTHH:mm:ssZ &#39;.
-         * - If the second (&#39;ss&#39;) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (&#39;mm&#39;).
+         * - If the second (`ss`) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (`mm`).
          * - The minimum release time is one hour after the current time.
          * 
          * @return builder
@@ -992,7 +992,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageId The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+         * @param imageId The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
          * 
          * @return builder
          * 
@@ -1003,7 +1003,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param imageId The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+         * @param imageId The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
          * 
          * @return builder
          * 
@@ -1151,10 +1151,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipType The IP type. Value:
-         * - ipv4 (default):IPv4
-         * - ipv6:IPv6
-         * - ipv4Andipv6:IPv4 and IPv6
+         * @param ipType The IP type. Supported values:
          * 
          * @return builder
          * 
@@ -1165,10 +1162,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipType The IP type. Value:
-         * - ipv4 (default):IPv4
-         * - ipv6:IPv6
-         * - ipv4Andipv6:IPv4 and IPv6
+         * @param ipType The IP type. Supported values:
          * 
          * @return builder
          * 
@@ -1287,9 +1281,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-         * - Subscription: prepaid, annual and monthly
-         * - PayAsYouGo: Pay by volume
+         * @param paymentType Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+         * - `Subscription`: prepaid, annual and monthly
+         * - `PayAsYouGo`: Pay by volume
          * 
          * @return builder
          * 
@@ -1300,9 +1294,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param paymentType Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-         * - Subscription: prepaid, annual and monthly
-         * - PayAsYouGo: Pay by volume
+         * @param paymentType Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+         * - `Subscription`: prepaid, annual and monthly
+         * - `PayAsYouGo`: Pay by volume
          * 
          * @return builder
          * 
@@ -1458,9 +1452,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulingStrategy Scheduling policy. Optional values:
-         * - Concentrate for node-level scheduling
-         * - For regional scheduling, Concentrate, Disperse
+         * @param schedulingStrategy Scheduling policy. Supported values:
+         * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+         * - `Disperse`: Disperse scheduling; supported for regional scheduling.
          * 
          * @return builder
          * 
@@ -1471,9 +1465,9 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schedulingStrategy Scheduling policy. Optional values:
-         * - Concentrate for node-level scheduling
-         * - For regional scheduling, Concentrate, Disperse
+         * @param schedulingStrategy Scheduling policy. Supported values:
+         * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+         * - `Disperse`: Disperse scheduling; supported for regional scheduling.
          * 
          * @return builder
          * 
@@ -1504,7 +1498,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotStrategy The bidding strategy for pay-as-you-go instances. It takes effect when the value of the &#39;InstanceChargeType&#39; parameter is set to &#39;PostPaid. Value range:
+         * @param spotStrategy The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
          * - NoSpot: normal pay-as-you-go instance (default)
          * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
          * 
@@ -1517,7 +1511,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotStrategy The bidding strategy for pay-as-you-go instances. It takes effect when the value of the &#39;InstanceChargeType&#39; parameter is set to &#39;PostPaid. Value range:
+         * @param spotStrategy The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
          * - NoSpot: normal pay-as-you-go instance (default)
          * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
          * 
@@ -1529,7 +1523,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status of the instance
+         * @param status The status of the instance. Supported values:
+         * - `Running`: Running.
+         * - `Stopped`: Stopped.
+         * - `Expired`: Expired.
          * 
          * @return builder
          * 
@@ -1540,7 +1537,10 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Status of the instance
+         * @param status The status of the instance. Supported values:
+         * - `Running`: Running.
+         * - `Stopped`: Stopped.
+         * - `Expired`: Expired.
          * 
          * @return builder
          * 
@@ -1550,7 +1550,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDisk System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+         * @param systemDisk System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
          * 
          * @return builder
          * 
@@ -1561,7 +1561,7 @@ public final class InstanceArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param systemDisk System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+         * @param systemDisk System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
          * 
          * @return builder
          * 

@@ -27,7 +27,7 @@ class BackupPolicyArgs:
         The set of arguments for constructing a BackupPolicy resource.
 
         :param pulumi.Input[_builtins.str] db_cluster_id: The id of the DBCluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
         :param pulumi.Input[_builtins.int] backup_retention_period: Data backup days. Valid values: `7` to `730`.
         """
@@ -53,7 +53,7 @@ class BackupPolicyArgs:
     @pulumi.getter(name="preferredBackupPeriods")
     def preferred_backup_periods(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         """
         return pulumi.get(self, "preferred_backup_periods")
 
@@ -99,9 +99,9 @@ class _BackupPolicyState:
 
         :param pulumi.Input[_builtins.int] backup_retention_period: Data backup days. Valid values: `7` to `730`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The id of the DBCluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if backup_retention_period is not None:
             pulumi.set(__self__, "backup_retention_period", backup_retention_period)
@@ -142,7 +142,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="preferredBackupPeriods")
     def preferred_backup_periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         """
         return pulumi.get(self, "preferred_backup_periods")
 
@@ -166,7 +166,7 @@ class _BackupPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -253,7 +253,7 @@ class BackupPolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] backup_retention_period: Data backup days. Valid values: `7` to `730`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The id of the DBCluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
         """
         ...
@@ -388,9 +388,9 @@ class BackupPolicy(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] backup_retention_period: Data backup days. Valid values: `7` to `730`.
         :param pulumi.Input[_builtins.str] db_cluster_id: The id of the DBCluster.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: DBCluster backup time, in the format of `HH:mmZ-HH:mmZ`. Time setting interval is one hour. China time is 8 hours behind it.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -439,7 +439,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="preferredBackupPeriods")
     def preferred_backup_periods(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        DBCluster Backup period. A list of DBCluster Backup period. Valid values: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].
+        DBCluster Backup period. A list of DBCluster Backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         """
         return pulumi.get(self, "preferred_backup_periods")
 
@@ -455,7 +455,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

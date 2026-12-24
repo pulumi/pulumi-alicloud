@@ -20,14 +20,14 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     public static final RegistryEnterpriseInstanceState Empty = new RegistryEnterpriseInstanceState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -35,7 +35,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     }
 
     /**
-     * . Field &#39;created_time&#39; has been deprecated from provider version 1.235.0. New field &#39;create_time&#39; instead.
+     * . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
      * 
      * @deprecated Field &#39;created_time&#39; has been deprecated since provider version 1.235.0. New field &#39;create_time&#39; instead.
      * 
@@ -45,7 +45,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     private @Nullable Output<String> createdTime;
 
     /**
-     * @return . Field &#39;created_time&#39; has been deprecated from provider version 1.235.0. New field &#39;create_time&#39; instead.
+     * @return . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
      * 
      * @deprecated Field &#39;created_time&#39; has been deprecated since provider version 1.235.0. New field &#39;create_time&#39; instead.
      * 
@@ -90,14 +90,14 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     }
 
     /**
-     * Expiration Time
+     * (String) Expiration Time
      * 
      */
     @Import(name="endTime")
     private @Nullable Output<String> endTime;
 
     /**
-     * @return Expiration Time
+     * @return (String) Expiration Time
      * 
      */
     public Optional<Output<String>> endTime() {
@@ -252,7 +252,8 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
 
     /**
      * Payment type, value:
-     * - Subscription: Prepaid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`
      * 
      */
     @Import(name="paymentType")
@@ -260,7 +261,8 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
 
     /**
      * @return Payment type, value:
-     * - Subscription: Prepaid.
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -291,14 +293,14 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     }
 
     /**
-     * RegionId
+     * (String) RegionId
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return RegionId
+     * @return (String) RegionId
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -306,18 +308,22 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     }
 
     /**
-     * Automatic renewal cycle, in months.
+     * Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
      * 
      * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+     * 
+     * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
      * 
      */
     @Import(name="renewPeriod")
     private @Nullable Output<Integer> renewPeriod;
 
     /**
-     * @return Automatic renewal cycle, in months.
+     * @return Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
      * 
      * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+     * 
+     * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
      * 
      */
     public Optional<Output<Integer>> renewPeriod() {
@@ -325,9 +331,9 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     }
 
     /**
-     * Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * Automatic renewal status, updated in place via SetRenewal. Valid values:
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -336,9 +342,9 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     private @Nullable Output<String> renewalStatus;
 
     /**
-     * @return Automatic renewal status, value:
-     * - AutoRenewal: automatic renewal.
-     * - ManualRenewal: manual renewal.
+     * @return Automatic renewal status, updated in place via SetRenewal. Valid values:
+     * - `AutoRenewal`: automatic renewal.
+     * - `ManualRenewal`: manual renewal.
      * 
      * Default ManualRenewal.
      * 
@@ -382,14 +388,14 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
     }
 
     /**
-     * Instance Status
+     * (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Instance Status
+     * @return (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
      * 
      */
     public Optional<Output<String>> status() {
@@ -481,7 +487,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -492,7 +498,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -502,7 +508,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param createdTime . Field &#39;created_time&#39; has been deprecated from provider version 1.235.0. New field &#39;create_time&#39; instead.
+         * @param createdTime . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
          * 
          * @return builder
          * 
@@ -516,7 +522,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param createdTime . Field &#39;created_time&#39; has been deprecated from provider version 1.235.0. New field &#39;create_time&#39; instead.
+         * @param createdTime . Field `createdTime` has been deprecated from provider version 1.235.0. New field `createTime` instead.
          * 
          * @return builder
          * 
@@ -575,7 +581,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param endTime Expiration Time
+         * @param endTime (String) Expiration Time
          * 
          * @return builder
          * 
@@ -586,7 +592,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param endTime Expiration Time
+         * @param endTime (String) Expiration Time
          * 
          * @return builder
          * 
@@ -801,7 +807,8 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
 
         /**
          * @param paymentType Payment type, value:
-         * - Subscription: Prepaid.
+         * - `Subscription`: Prepaid.
+         * - `PayAsYouGo`
          * 
          * @return builder
          * 
@@ -813,7 +820,8 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
 
         /**
          * @param paymentType Payment type, value:
-         * - Subscription: Prepaid.
+         * - `Subscription`: Prepaid.
+         * - `PayAsYouGo`
          * 
          * @return builder
          * 
@@ -852,7 +860,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId RegionId
+         * @param regionId (String) RegionId
          * 
          * @return builder
          * 
@@ -863,7 +871,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId RegionId
+         * @param regionId (String) RegionId
          * 
          * @return builder
          * 
@@ -873,9 +881,11 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param renewPeriod Automatic renewal cycle, in months.
+         * @param renewPeriod Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
          * 
          * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+         * 
+         * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
          * 
          * @return builder
          * 
@@ -886,9 +896,11 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param renewPeriod Automatic renewal cycle, in months.
+         * @param renewPeriod Automatic renewal cycle, in months. Updating it in place calls SetRenewal when `renewalStatus` is `AutoRenewal`; it is ignored for `ManualRenewal`.
          * 
          * &gt; **NOTE:**  When `RenewalStatus` is set to `AutoRenewal`, it must be set.
+         * 
+         * &gt; **NOTE:**  The value is also Computed: when omitted from the configuration, the observed renewal cycle is kept as-is (no renewal change is planned), instead of being treated as zero.
          * 
          * @return builder
          * 
@@ -898,9 +910,9 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * @param renewalStatus Automatic renewal status, updated in place via SetRenewal. Valid values:
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * Default ManualRenewal.
          * 
@@ -913,9 +925,9 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param renewalStatus Automatic renewal status, value:
-         * - AutoRenewal: automatic renewal.
-         * - ManualRenewal: manual renewal.
+         * @param renewalStatus Automatic renewal status, updated in place via SetRenewal. Valid values:
+         * - `AutoRenewal`: automatic renewal.
+         * - `ManualRenewal`: manual renewal.
          * 
          * Default ManualRenewal.
          * 
@@ -973,7 +985,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param status Instance Status
+         * @param status (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
          * 
          * @return builder
          * 
@@ -984,7 +996,7 @@ public final class RegistryEnterpriseInstanceState extends com.pulumi.resources.
         }
 
         /**
-         * @param status Instance Status
+         * @param status (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
          * 
          * @return builder
          * 

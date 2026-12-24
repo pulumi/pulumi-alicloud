@@ -109,9 +109,9 @@ class GetAliasesAliasResult(dict):
                  id: _builtins.str,
                  key_id: _builtins.str):
         """
-        :param _builtins.str alias_name: The unique identifier of the alias.
-        :param _builtins.str id: ID of the alias. The value is same as KMS alias_name.
-        :param _builtins.str key_id: ID of the key.
+        :param _builtins.str alias_name: (String) The unique identifier of the alias.
+        :param _builtins.str id: (String) ID of the alias. The value is same as KMS `alias_name`.
+        :param _builtins.str key_id: (String) ID of the key.
         """
         pulumi.set(__self__, "alias_name", alias_name)
         pulumi.set(__self__, "id", id)
@@ -121,7 +121,7 @@ class GetAliasesAliasResult(dict):
     @pulumi.getter(name="aliasName")
     def alias_name(self) -> _builtins.str:
         """
-        The unique identifier of the alias.
+        (String) The unique identifier of the alias.
         """
         return pulumi.get(self, "alias_name")
 
@@ -129,7 +129,7 @@ class GetAliasesAliasResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the alias. The value is same as KMS alias_name.
+        (String) ID of the alias. The value is same as KMS `alias_name`.
         """
         return pulumi.get(self, "id")
 
@@ -137,7 +137,7 @@ class GetAliasesAliasResult(dict):
     @pulumi.getter(name="keyId")
     def key_id(self) -> _builtins.str:
         """
-        ID of the key.
+        (String) ID of the key.
         """
         return pulumi.get(self, "key_id")
 
@@ -147,7 +147,7 @@ class GetInstancesInstanceResult(dict):
     def __init__(__self__, *,
                  instance_id: _builtins.str):
         """
-        :param _builtins.str instance_id: The first ID of the resource
+        :param _builtins.str instance_id: (String) The first ID of the resource
         """
         pulumi.set(__self__, "instance_id", instance_id)
 
@@ -155,7 +155,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "instance_id")
 
@@ -168,10 +168,10 @@ class GetKeyVersionsVersionResult(dict):
                  key_id: _builtins.str,
                  key_version_id: _builtins.str):
         """
-        :param _builtins.str create_time: Date and time when the key version was created (UTC time).
-        :param _builtins.str id: ID of the KMS KeyVersion resource.
+        :param _builtins.str create_time: (String) Date and time when the key version was created (UTC time).
+        :param _builtins.str id: (String) ID of the KMS KeyVersion resource.
         :param _builtins.str key_id: The id of kms key.
-        :param _builtins.str key_version_id: ID of the key version.
+        :param _builtins.str key_version_id: (String) ID of the key version.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -182,7 +182,7 @@ class GetKeyVersionsVersionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Date and time when the key version was created (UTC time).
+        (String) Date and time when the key version was created (UTC time).
         """
         return pulumi.get(self, "create_time")
 
@@ -190,7 +190,7 @@ class GetKeyVersionsVersionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the KMS KeyVersion resource.
+        (String) ID of the KMS KeyVersion resource.
         """
         return pulumi.get(self, "id")
 
@@ -206,7 +206,7 @@ class GetKeyVersionsVersionResult(dict):
     @pulumi.getter(name="keyVersionId")
     def key_version_id(self) -> _builtins.str:
         """
-        ID of the key version.
+        (String) ID of the key version.
         """
         return pulumi.get(self, "key_version_id")
 
@@ -233,23 +233,23 @@ class GetKeysKeyResult(dict):
                  rotation_interval: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str arn: The Alibaba Cloud Resource Name (ARN) of the key.
-        :param _builtins.str automatic_rotation: (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
-        :param _builtins.str creation_date: Creation date of key.
-        :param _builtins.str creator: The owner of the key.
-        :param _builtins.str delete_date: Deletion date of key.
-        :param _builtins.str description: Description of the key.
-        :param _builtins.str id: ID of the key.
-        :param _builtins.str key_id: (Available in 1.123.1+)  ID of the key.
-        :param _builtins.str key_spec: (Available in 1.123.1+)  The type of the CMK.
-        :param _builtins.str key_usage: (Available in 1.123.1+)  The usage of CMK.
-        :param _builtins.str last_rotation_date: (Available in 1.123.1+)  The date and time the last rotation was performed.
-        :param _builtins.str material_expire_time: (Available in 1.123.1+)  The time and date the key material for the CMK expires.
-        :param _builtins.str next_rotation_date: (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
-        :param _builtins.str origin: (Available in 1.123.1+)  The source of the key material for the CMK.
-        :param _builtins.str primary_key_version: (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
-        :param _builtins.str protection_level: (Available in 1.123.1+)  The protection level of the CMK.
-        :param _builtins.str rotation_interval: (Available in 1.123.1+)  The period of automatic key rotation.
+        :param _builtins.str arn: (String) The Alibaba Cloud Resource Name (ARN) of the key.
+        :param _builtins.str automatic_rotation: (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+        :param _builtins.str creation_date: (String) Creation date of key.
+        :param _builtins.str creator: (String) The owner of the key.
+        :param _builtins.str delete_date: (String) Deletion date of key.
+        :param _builtins.str description: (String) Description of the key.
+        :param _builtins.str id: (String) ID of the key.
+        :param _builtins.str key_id: (String, Available in 1.123.1+)  ID of the key.
+        :param _builtins.str key_spec: (String, Available in 1.123.1+)  The type of the CMK.
+        :param _builtins.str key_usage: (String, Available in 1.123.1+)  The usage of CMK.
+        :param _builtins.str last_rotation_date: (String, Available in 1.123.1+)  The date and time the last rotation was performed.
+        :param _builtins.str material_expire_time: (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
+        :param _builtins.str next_rotation_date: (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+        :param _builtins.str origin: (String, Available in 1.123.1+)  The source of the key material for the CMK.
+        :param _builtins.str primary_key_version: (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+        :param _builtins.str protection_level: (String, Available in 1.123.1+)  The protection level of the CMK.
+        :param _builtins.str rotation_interval: (String, Available in 1.123.1+)  The period of automatic key rotation.
         :param _builtins.str status: Filter the results by status of the KMS keys. Valid values: `Enabled`, `Disabled`, `PendingDeletion`.
         """
         pulumi.set(__self__, "arn", arn)
@@ -275,7 +275,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the key.
+        (String) The Alibaba Cloud Resource Name (ARN) of the key.
         """
         return pulumi.get(self, "arn")
 
@@ -283,7 +283,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="automaticRotation")
     def automatic_rotation(self) -> _builtins.str:
         """
-        (Available in 1.123.1+) Specifies whether to enable automatic key rotation.
+        (String, Available in 1.123.1+) Specifies whether to enable automatic key rotation.
         """
         return pulumi.get(self, "automatic_rotation")
 
@@ -291,7 +291,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="creationDate")
     def creation_date(self) -> _builtins.str:
         """
-        Creation date of key.
+        (String) Creation date of key.
         """
         return pulumi.get(self, "creation_date")
 
@@ -299,7 +299,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter
     def creator(self) -> _builtins.str:
         """
-        The owner of the key.
+        (String) The owner of the key.
         """
         return pulumi.get(self, "creator")
 
@@ -307,7 +307,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="deleteDate")
     def delete_date(self) -> _builtins.str:
         """
-        Deletion date of key.
+        (String) Deletion date of key.
         """
         return pulumi.get(self, "delete_date")
 
@@ -315,7 +315,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the key.
+        (String) Description of the key.
         """
         return pulumi.get(self, "description")
 
@@ -323,7 +323,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the key.
+        (String) ID of the key.
         """
         return pulumi.get(self, "id")
 
@@ -331,7 +331,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="keyId")
     def key_id(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  ID of the key.
+        (String, Available in 1.123.1+)  ID of the key.
         """
         return pulumi.get(self, "key_id")
 
@@ -339,7 +339,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="keySpec")
     def key_spec(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The type of the CMK.
+        (String, Available in 1.123.1+)  The type of the CMK.
         """
         return pulumi.get(self, "key_spec")
 
@@ -347,7 +347,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="keyUsage")
     def key_usage(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The usage of CMK.
+        (String, Available in 1.123.1+)  The usage of CMK.
         """
         return pulumi.get(self, "key_usage")
 
@@ -355,7 +355,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="lastRotationDate")
     def last_rotation_date(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The date and time the last rotation was performed.
+        (String, Available in 1.123.1+)  The date and time the last rotation was performed.
         """
         return pulumi.get(self, "last_rotation_date")
 
@@ -363,7 +363,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="materialExpireTime")
     def material_expire_time(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The time and date the key material for the CMK expires.
+        (String, Available in 1.123.1+)  The time and date the key material for the CMK expires.
         """
         return pulumi.get(self, "material_expire_time")
 
@@ -371,7 +371,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="nextRotationDate")
     def next_rotation_date(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The time the next rotation is scheduled for execution.
+        (String, Available in 1.123.1+)  The time the next rotation is scheduled for execution.
         """
         return pulumi.get(self, "next_rotation_date")
 
@@ -379,7 +379,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter
     def origin(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The source of the key material for the CMK.
+        (String, Available in 1.123.1+)  The source of the key material for the CMK.
         """
         return pulumi.get(self, "origin")
 
@@ -387,7 +387,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="primaryKeyVersion")
     def primary_key_version(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
+        (String, Available in 1.123.1+)  The ID of the current primary key version of the symmetric CMK.
         """
         return pulumi.get(self, "primary_key_version")
 
@@ -395,7 +395,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="protectionLevel")
     def protection_level(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The protection level of the CMK.
+        (String, Available in 1.123.1+)  The protection level of the CMK.
         """
         return pulumi.get(self, "protection_level")
 
@@ -403,7 +403,7 @@ class GetKeysKeyResult(dict):
     @pulumi.getter(name="rotationInterval")
     def rotation_interval(self) -> _builtins.str:
         """
-        (Available in 1.123.1+)  The period of automatic key rotation.
+        (String, Available in 1.123.1+)  The period of automatic key rotation.
         """
         return pulumi.get(self, "rotation_interval")
 
@@ -425,11 +425,11 @@ class GetSecretVersionsVersionResult(dict):
                  version_id: _builtins.str,
                  version_stages: Sequence[_builtins.str]):
         """
-        :param _builtins.str secret_data: The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enable_details` is true).
-        :param _builtins.str secret_data_type: The type of the secret value. (Returned when `enable_details` is true).
+        :param _builtins.str secret_data: (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enable_details` is true).
+        :param _builtins.str secret_data_type: (String) The type of the secret value. (Returned when `enable_details` is true).
         :param _builtins.str secret_name: The name of the secret.
-        :param _builtins.str version_id: The version number of the secret value.
-        :param Sequence[_builtins.str] version_stages: Stage labels that mark the secret version.
+        :param _builtins.str version_id: (String) The version number of the secret value.
+        :param Sequence[_builtins.str] version_stages: (List) Stage labels that mark the secret version.
         """
         pulumi.set(__self__, "secret_data", secret_data)
         pulumi.set(__self__, "secret_data_type", secret_data_type)
@@ -441,7 +441,7 @@ class GetSecretVersionsVersionResult(dict):
     @pulumi.getter(name="secretData")
     def secret_data(self) -> _builtins.str:
         """
-        The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enable_details` is true).
+        (String) The secret value. Secrets Manager decrypts the stored secret value in ciphertext and returns it. (Returned when `enable_details` is true).
         """
         return pulumi.get(self, "secret_data")
 
@@ -449,7 +449,7 @@ class GetSecretVersionsVersionResult(dict):
     @pulumi.getter(name="secretDataType")
     def secret_data_type(self) -> _builtins.str:
         """
-        The type of the secret value. (Returned when `enable_details` is true).
+        (String) The type of the secret value. (Returned when `enable_details` is true).
         """
         return pulumi.get(self, "secret_data_type")
 
@@ -465,7 +465,7 @@ class GetSecretVersionsVersionResult(dict):
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
         """
-        The version number of the secret value.
+        (String) The version number of the secret value.
         """
         return pulumi.get(self, "version_id")
 
@@ -473,7 +473,7 @@ class GetSecretVersionsVersionResult(dict):
     @pulumi.getter(name="versionStages")
     def version_stages(self) -> Sequence[_builtins.str]:
         """
-        Stage labels that mark the secret version.
+        (List) Stage labels that mark the secret version.
         """
         return pulumi.get(self, "version_stages")
 
@@ -494,18 +494,18 @@ class GetSecretsSecretResult(dict):
                  version_id: _builtins.str,
                  version_stages: Sequence[_builtins.str]):
         """
-        :param _builtins.str arn: (Available since v1.124.0) A mapping of tags to assign to the resource.
-        :param _builtins.str description: (Available since v1.124.0)  The description of the secret.
-        :param _builtins.str encryption_key_id: (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
-        :param _builtins.str id: ID of the Kms Secret. The value is same as KMS secret_name.
-        :param _builtins.str planned_delete_time: Schedule deletion time.
-        :param _builtins.str secret_data: (Available since v1.124.0)  The value of the secret that you want to create.
-        :param _builtins.str secret_data_type: (Available since v1.124.0)  The type of the secret data value.
-        :param _builtins.str secret_name: Name of the KMS Secret.
-        :param _builtins.str secret_type: (Available since v1.124.0)  The type of the secret.
+        :param _builtins.str arn: (String, Available since v1.124.0) A mapping of tags to assign to the resource.
+        :param _builtins.str description: (String, Available since v1.124.0)  The description of the secret.
+        :param _builtins.str encryption_key_id: (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+        :param _builtins.str id: (String) ID of the Kms Secret. The value is same as KMS `secret_name`.
+        :param _builtins.str planned_delete_time: (String) Schedule deletion time.
+        :param _builtins.str secret_data: (String, Available since v1.124.0)  The value of the secret that you want to create.
+        :param _builtins.str secret_data_type: (String, Available since v1.124.0)  The type of the secret data value.
+        :param _builtins.str secret_name: (String) Name of the KMS Secret.
+        :param _builtins.str secret_type: Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource, and can be used to filter secrets.
-        :param _builtins.str version_id: (Available since v1.124.0)  The version number of the initial version.
-        :param Sequence[_builtins.str] version_stages: (Available since v1.124.0)  The stage labels that mark the new secret version.
+        :param _builtins.str version_id: (String, Available since v1.124.0)  The version number of the initial version.
+        :param Sequence[_builtins.str] version_stages: (List, Available since v1.124.0)  The stage labels that mark the new secret version.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "description", description)
@@ -524,7 +524,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        (Available since v1.124.0) A mapping of tags to assign to the resource.
+        (String, Available since v1.124.0) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "arn")
 
@@ -532,7 +532,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        (Available since v1.124.0)  The description of the secret.
+        (String, Available since v1.124.0)  The description of the secret.
         """
         return pulumi.get(self, "description")
 
@@ -540,7 +540,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="encryptionKeyId")
     def encryption_key_id(self) -> _builtins.str:
         """
-        (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+        (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
         """
         return pulumi.get(self, "encryption_key_id")
 
@@ -548,7 +548,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the Kms Secret. The value is same as KMS secret_name.
+        (String) ID of the Kms Secret. The value is same as KMS `secret_name`.
         """
         return pulumi.get(self, "id")
 
@@ -556,7 +556,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="plannedDeleteTime")
     def planned_delete_time(self) -> _builtins.str:
         """
-        Schedule deletion time.
+        (String) Schedule deletion time.
         """
         return pulumi.get(self, "planned_delete_time")
 
@@ -564,7 +564,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="secretData")
     def secret_data(self) -> _builtins.str:
         """
-        (Available since v1.124.0)  The value of the secret that you want to create.
+        (String, Available since v1.124.0)  The value of the secret that you want to create.
         """
         return pulumi.get(self, "secret_data")
 
@@ -572,7 +572,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="secretDataType")
     def secret_data_type(self) -> _builtins.str:
         """
-        (Available since v1.124.0)  The type of the secret data value.
+        (String, Available since v1.124.0)  The type of the secret data value.
         """
         return pulumi.get(self, "secret_data_type")
 
@@ -580,7 +580,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="secretName")
     def secret_name(self) -> _builtins.str:
         """
-        Name of the KMS Secret.
+        (String) Name of the KMS Secret.
         """
         return pulumi.get(self, "secret_name")
 
@@ -588,7 +588,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="secretType")
     def secret_type(self) -> _builtins.str:
         """
-        (Available since v1.124.0)  The type of the secret.
+        Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
         """
         return pulumi.get(self, "secret_type")
 
@@ -604,7 +604,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
         """
-        (Available since v1.124.0)  The version number of the initial version.
+        (String, Available since v1.124.0)  The version number of the initial version.
         """
         return pulumi.get(self, "version_id")
 
@@ -612,7 +612,7 @@ class GetSecretsSecretResult(dict):
     @pulumi.getter(name="versionStages")
     def version_stages(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.124.0)  The stage labels that mark the new secret version.
+        (List, Available since v1.124.0)  The stage labels that mark the new secret version.
         """
         return pulumi.get(self, "version_stages")
 

@@ -12,26 +12,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewaySecurityIpArray {
     /**
-     * @return The IP addresses in the whitelist group.
+     * @return (String) The IP addresses in the whitelist group.
      * 
      */
     private @Nullable String ipList;
     /**
-     * @return The whitelist group name.
+     * @return (String) The whitelist group name.
      * 
      */
     private @Nullable String name;
 
     private GatewaySecurityIpArray() {}
     /**
-     * @return The IP addresses in the whitelist group.
+     * @return (String) The IP addresses in the whitelist group.
      * 
      */
     public Optional<String> ipList() {
         return Optional.ofNullable(this.ipList);
     }
     /**
-     * @return The whitelist group name.
+     * @return (String) The whitelist group name.
      * 
      */
     public Optional<String> name() {

@@ -30,9 +30,12 @@ class MscSubSubscriptionArgs:
         """
         The set of arguments for constructing a MscSubSubscription resource.
 
-        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription. **NOTE:**  You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
+        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription.
+               
+               > **NOTE:** You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_ids: The ids of subscribed contacts.
-               **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
                So, from version 1.161.0, `contact_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
         :param pulumi.Input[_builtins.int] email_status: The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
@@ -62,7 +65,9 @@ class MscSubSubscriptionArgs:
     @pulumi.getter(name="itemName")
     def item_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the Subscription. **NOTE:**  You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
+        The name of the Subscription.
+
+        > **NOTE:** You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
         """
         return pulumi.get(self, "item_name")
 
@@ -75,7 +80,8 @@ class MscSubSubscriptionArgs:
     def contact_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The ids of subscribed contacts.
-        **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
+
+        > **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
         So, from version 1.161.0, `contact_ids` type has been updated as `set` from `list`,
         and you can use tolist to convert it to a list.
         """
@@ -174,14 +180,17 @@ class _MscSubSubscriptionState:
         """
         Input properties used for looking up and filtering MscSubSubscription resources.
 
-        :param pulumi.Input[_builtins.str] channel: The channel the Subscription.
+        :param pulumi.Input[_builtins.str] channel: (String) The channel the Subscription.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_ids: The ids of subscribed contacts.
-               **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
                So, from version 1.161.0, `contact_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
-        :param pulumi.Input[_builtins.str] description: The description of the Subscription.
+        :param pulumi.Input[_builtins.str] description: (String) The description of the Subscription.
         :param pulumi.Input[_builtins.int] email_status: The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
-        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription. **NOTE:**  You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
+        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription.
+               
+               > **NOTE:** You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
         :param pulumi.Input[_builtins.int] pmsg_status: The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         :param pulumi.Input[_builtins.int] sms_status: The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         :param pulumi.Input[_builtins.int] tts_status: The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
@@ -213,7 +222,7 @@ class _MscSubSubscriptionState:
     @pulumi.getter
     def channel(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The channel the Subscription.
+        (String) The channel the Subscription.
         """
         return pulumi.get(self, "channel")
 
@@ -226,7 +235,8 @@ class _MscSubSubscriptionState:
     def contact_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
         The ids of subscribed contacts.
-        **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
+
+        > **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
         So, from version 1.161.0, `contact_ids` type has been updated as `set` from `list`,
         and you can use tolist to convert it to a list.
         """
@@ -240,7 +250,7 @@ class _MscSubSubscriptionState:
     @pulumi.getter
     def description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The description of the Subscription.
+        (String) The description of the Subscription.
         """
         return pulumi.get(self, "description")
 
@@ -264,7 +274,9 @@ class _MscSubSubscriptionState:
     @pulumi.getter(name="itemName")
     def item_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the Subscription. **NOTE:**  You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
+        The name of the Subscription.
+
+        > **NOTE:** You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
         """
         return pulumi.get(self, "item_name")
 
@@ -384,11 +396,14 @@ class MscSubSubscription(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_ids: The ids of subscribed contacts.
-               **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
                So, from version 1.161.0, `contact_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
         :param pulumi.Input[_builtins.int] email_status: The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
-        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription. **NOTE:**  You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
+        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription.
+               
+               > **NOTE:** You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
         :param pulumi.Input[_builtins.int] pmsg_status: The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         :param pulumi.Input[_builtins.int] sms_status: The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         :param pulumi.Input[_builtins.int] tts_status: The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
@@ -505,14 +520,17 @@ class MscSubSubscription(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] channel: The channel the Subscription.
+        :param pulumi.Input[_builtins.str] channel: (String) The channel the Subscription.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_ids: The ids of subscribed contacts.
-               **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
+               
+               > **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
                So, from version 1.161.0, `contact_ids` type has been updated as `set` from `list`,
                and you can use tolist to convert it to a list.
-        :param pulumi.Input[_builtins.str] description: The description of the Subscription.
+        :param pulumi.Input[_builtins.str] description: (String) The description of the Subscription.
         :param pulumi.Input[_builtins.int] email_status: The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
-        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription. **NOTE:**  You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
+        :param pulumi.Input[_builtins.str] item_name: The name of the Subscription.
+               
+               > **NOTE:** You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
         :param pulumi.Input[_builtins.int] pmsg_status: The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         :param pulumi.Input[_builtins.int] sms_status: The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
         :param pulumi.Input[_builtins.int] tts_status: The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
@@ -565,7 +583,7 @@ class MscSubSubscription(pulumi.CustomResource):
     @pulumi.getter
     def channel(self) -> pulumi.Output[_builtins.str]:
         """
-        The channel the Subscription.
+        (String) The channel the Subscription.
         """
         return pulumi.get(self, "channel")
 
@@ -574,7 +592,8 @@ class MscSubSubscription(pulumi.CustomResource):
     def contact_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
         The ids of subscribed contacts.
-        **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
+
+        > **NOTE:** There is a potential diff error because of the order of `contact_ids` values indefinite.
         So, from version 1.161.0, `contact_ids` type has been updated as `set` from `list`,
         and you can use tolist to convert it to a list.
         """
@@ -584,7 +603,7 @@ class MscSubSubscription(pulumi.CustomResource):
     @pulumi.getter
     def description(self) -> pulumi.Output[_builtins.str]:
         """
-        The description of the Subscription.
+        (String) The description of the Subscription.
         """
         return pulumi.get(self, "description")
 
@@ -600,7 +619,9 @@ class MscSubSubscription(pulumi.CustomResource):
     @pulumi.getter(name="itemName")
     def item_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the Subscription. **NOTE:**  You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
+        The name of the Subscription.
+
+        > **NOTE:** You should use the `get_msc_sub_subscriptions` to query the available subscription item name.
         """
         return pulumi.get(self, "item_name")
 

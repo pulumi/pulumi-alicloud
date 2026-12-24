@@ -18,14 +18,14 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
     public static final DomainConfigState Empty = new DomainConfigState();
 
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      * 
      */
     @Import(name="configId")
     private @Nullable Output<String> configId;
 
     /**
-     * @return The ID of the configuration.
+     * @return (String) The ID of the configuration.
      * 
      */
     public Optional<Output<String>> configId() {
@@ -93,14 +93,14 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the Config.
+     * (String) The status of the Config.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Config.
+     * @return (String) The status of the Config.
      * 
      */
     public Optional<Output<String>> status() {
@@ -137,7 +137,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId The ID of the configuration.
+         * @param configId (String) The ID of the configuration.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configId The ID of the configuration.
+         * @param configId (String) The ID of the configuration.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Config.
+         * @param status (String) The status of the Config.
          * 
          * @return builder
          * 
@@ -263,7 +263,7 @@ public final class DomainConfigState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Config.
+         * @param status (String) The status of the Config.
          * 
          * @return builder
          * 

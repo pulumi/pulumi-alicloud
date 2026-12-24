@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetAggregatorsAggregator {
     /**
-     * @return Aggregator account uid.
+     * @return (String) Aggregator account uid.
      * 
      */
     private String accountId;
@@ -23,39 +23,39 @@ public final class GetAggregatorsAggregator {
      */
     private List<GetAggregatorsAggregatorAggregatorAccount> aggregatorAccounts;
     /**
-     * @return The id of aggregator.
+     * @return (String) The id of aggregator.
      * 
      */
     private String aggregatorId;
     /**
-     * @return The name of aggregator.
+     * @return (String) The name of aggregator.
      * 
      */
     private String aggregatorName;
     /**
-     * @return The type of aggregator.
+     * @return (String) The type of aggregator.
      * 
      */
     private String aggregatorType;
     /**
-     * @return The description of aggregator.
+     * @return (String) The description of aggregator.
      * 
      */
     private String description;
     /**
-     * @return The id of the aggregator.
+     * @return (String) The id of the aggregator.
      * 
      */
     private String id;
     /**
-     * @return The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+     * @return The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
      * 
      */
     private String status;
 
     private GetAggregatorsAggregator() {}
     /**
-     * @return Aggregator account uid.
+     * @return (String) Aggregator account uid.
      * 
      */
     public String accountId() {
@@ -69,42 +69,42 @@ public final class GetAggregatorsAggregator {
         return this.aggregatorAccounts;
     }
     /**
-     * @return The id of aggregator.
+     * @return (String) The id of aggregator.
      * 
      */
     public String aggregatorId() {
         return this.aggregatorId;
     }
     /**
-     * @return The name of aggregator.
+     * @return (String) The name of aggregator.
      * 
      */
     public String aggregatorName() {
         return this.aggregatorName;
     }
     /**
-     * @return The type of aggregator.
+     * @return (String) The type of aggregator.
      * 
      */
     public String aggregatorType() {
         return this.aggregatorType;
     }
     /**
-     * @return The description of aggregator.
+     * @return (String) The description of aggregator.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The id of the aggregator.
+     * @return (String) The id of the aggregator.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+     * @return The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
      * 
      */
     public String status() {

@@ -71,7 +71,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
      * 
      * @deprecated Field `createTime` has been deprecated from provider version 1.262.0.
      * 
@@ -81,7 +81,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+     * @return (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
      * 
      * @deprecated Field `createTime` has been deprecated from provider version 1.262.0.
      * 
@@ -107,14 +107,18 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      * 
      */
     @Import(name="interval")
     private @Nullable Output<String> interval;
 
     /**
-     * @return The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+     * @return The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+     * 
+     * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
      * 
      */
     public Optional<Output<String>> interval() {
@@ -203,7 +207,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+     * (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      * 
      * @deprecated Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      * 
@@ -213,7 +217,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> taskState;
 
     /**
-     * @return (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+     * @return (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      * 
      * @deprecated Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
      * 
@@ -239,7 +243,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+     * (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
      * 
      * @deprecated Field `updateTime` has been deprecated from provider version 1.262.0.
      * 
@@ -249,7 +253,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+     * @return (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
      * 
      * @deprecated Field `updateTime` has been deprecated from provider version 1.262.0.
      * 
@@ -379,7 +383,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+         * @param createTime (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
          * 
          * @return builder
          * 
@@ -393,7 +397,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Deprecated since v1.262.0) Field `createTime` has been deprecated from provider version 1.262.0.
+         * @param createTime (Deprecated since v1.262.0, String) Field `createTime` has been deprecated from provider version 1.262.0.
          * 
          * @return builder
          * 
@@ -427,7 +431,9 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+         * 
+         * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
          * 
          * @return builder
          * 
@@ -438,7 +444,9 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`. **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
+         * @param interval The monitoring interval of the site monitoring task. Unit: minutes. Valid values: `1`, `5`, `15`, `30` and `60`. Default value: `1`.
+         * 
+         * &gt; **NOTE:** From version 1.207.0, `interval` can be set to `30`, `60`.
          * 
          * @return builder
          * 
@@ -569,7 +577,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskState (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+         * @param taskState (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
          * 
          * @return builder
          * 
@@ -583,7 +591,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskState (Deprecated since v1.262.0) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
+         * @param taskState (Deprecated since v1.262.0, String) Field `taskState` has been deprecated from provider version 1.262.0. New field `status` instead.
          * 
          * @return builder
          * 
@@ -617,7 +625,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+         * @param updateTime (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
          * 
          * @return builder
          * 
@@ -631,7 +639,7 @@ public final class SiteMonitorState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param updateTime (Deprecated since v1.262.0) Field `updateTime` has been deprecated from provider version 1.262.0.
+         * @param updateTime (Deprecated since v1.262.0, String) Field `updateTime` has been deprecated from provider version 1.262.0.
          * 
          * @return builder
          * 

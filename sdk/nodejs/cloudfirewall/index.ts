@@ -15,6 +15,11 @@ export type AiTrafficAnalysisStatus = import("./aiTrafficAnalysisStatus").AiTraf
 export const AiTrafficAnalysisStatus: typeof import("./aiTrafficAnalysisStatus").AiTrafficAnalysisStatus = null as any;
 utilities.lazyLoad(exports, ["AiTrafficAnalysisStatus"], () => require("./aiTrafficAnalysisStatus"));
 
+export { AssetArgs, AssetState } from "./asset";
+export type Asset = import("./asset").Asset;
+export const Asset: typeof import("./asset").Asset = null as any;
+utilities.lazyLoad(exports, ["Asset"], () => require("./asset"));
+
 export { ControlPolicyArgs, ControlPolicyState } from "./controlPolicy";
 export type ControlPolicy = import("./controlPolicy").ControlPolicy;
 export const ControlPolicy: typeof import("./controlPolicy").ControlPolicy = null as any;
@@ -24,6 +29,11 @@ export { ControlPolicyOrderArgs, ControlPolicyOrderState } from "./controlPolicy
 export type ControlPolicyOrder = import("./controlPolicyOrder").ControlPolicyOrder;
 export const ControlPolicyOrder: typeof import("./controlPolicyOrder").ControlPolicyOrder = null as any;
 utilities.lazyLoad(exports, ["ControlPolicyOrder"], () => require("./controlPolicyOrder"));
+
+export { ExplicitProxyConfigArgs, ExplicitProxyConfigState } from "./explicitProxyConfig";
+export type ExplicitProxyConfig = import("./explicitProxyConfig").ExplicitProxyConfig;
+export const ExplicitProxyConfig: typeof import("./explicitProxyConfig").ExplicitProxyConfig = null as any;
+utilities.lazyLoad(exports, ["ExplicitProxyConfig"], () => require("./explicitProxyConfig"));
 
 export { FirewallVpcFirewallArgs, FirewallVpcFirewallState } from "./firewallVpcFirewall";
 export type FirewallVpcFirewall = import("./firewallVpcFirewall").FirewallVpcFirewall;
@@ -54,6 +64,11 @@ export { GetControlPoliciesArgs, GetControlPoliciesResult, GetControlPoliciesOut
 export const getControlPolicies: typeof import("./getControlPolicies").getControlPolicies = null as any;
 export const getControlPoliciesOutput: typeof import("./getControlPolicies").getControlPoliciesOutput = null as any;
 utilities.lazyLoad(exports, ["getControlPolicies","getControlPoliciesOutput"], () => require("./getControlPolicies"));
+
+export { GetExplicitProxyConfigsArgs, GetExplicitProxyConfigsResult, GetExplicitProxyConfigsOutputArgs } from "./getExplicitProxyConfigs";
+export const getExplicitProxyConfigs: typeof import("./getExplicitProxyConfigs").getExplicitProxyConfigs = null as any;
+export const getExplicitProxyConfigsOutput: typeof import("./getExplicitProxyConfigs").getExplicitProxyConfigsOutput = null as any;
+utilities.lazyLoad(exports, ["getExplicitProxyConfigs","getExplicitProxyConfigsOutput"], () => require("./getExplicitProxyConfigs"));
 
 export { GetInstanceMembersArgs, GetInstanceMembersResult, GetInstanceMembersOutputArgs } from "./getInstanceMembers";
 export const getInstanceMembers: typeof import("./getInstanceMembers").getInstanceMembers = null as any;
@@ -179,10 +194,14 @@ const _module = {
                 return new AddressBook(name, <any>undefined, { urn })
             case "alicloud:cloudfirewall/aiTrafficAnalysisStatus:AiTrafficAnalysisStatus":
                 return new AiTrafficAnalysisStatus(name, <any>undefined, { urn })
+            case "alicloud:cloudfirewall/asset:Asset":
+                return new Asset(name, <any>undefined, { urn })
             case "alicloud:cloudfirewall/controlPolicy:ControlPolicy":
                 return new ControlPolicy(name, <any>undefined, { urn })
             case "alicloud:cloudfirewall/controlPolicyOrder:ControlPolicyOrder":
                 return new ControlPolicyOrder(name, <any>undefined, { urn })
+            case "alicloud:cloudfirewall/explicitProxyConfig:ExplicitProxyConfig":
+                return new ExplicitProxyConfig(name, <any>undefined, { urn })
             case "alicloud:cloudfirewall/firewallVpcFirewall:FirewallVpcFirewall":
                 return new FirewallVpcFirewall(name, <any>undefined, { urn })
             case "alicloud:cloudfirewall/firewallVpcFirewallCen:FirewallVpcFirewallCen":
@@ -228,8 +247,10 @@ const _module = {
 };
 pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/addressBook", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/aiTrafficAnalysisStatus", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/asset", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/controlPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/controlPolicyOrder", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/explicitProxyConfig", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/firewallVpcFirewall", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/firewallVpcFirewallCen", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cloudfirewall/firewallVpcFirewallControlPolicy", _module)

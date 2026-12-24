@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Eci.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// The endpoint of the region.
+        /// (String) The endpoint of the region.
         /// </summary>
         public readonly string RegionEndpoint;
         /// <summary>
-        /// The list of available zone ids.
+        /// (List) The list of available zone ids.
         /// </summary>
         public readonly ImmutableArray<string> ZoneIds;
 

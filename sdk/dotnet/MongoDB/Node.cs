@@ -58,13 +58,10 @@ namespace Pulumi.AliCloud.MongoDB
     ///         Name = name,
     ///         StorageType = "cloud_auto",
     ///         ProvisionedIops = 60,
-    ///         ConfigServerLists = new[]
+    ///         ConfigServerList = new AliCloud.MongoDB.Inputs.ShardingInstanceConfigServerListArgs
     ///         {
-    ///             new AliCloud.MongoDB.Inputs.ShardingInstanceConfigServerListArgs
-    ///             {
-    ///                 NodeClass = "mdb.shard.2x.xlarge.d",
-    ///                 NodeStorage = 40,
-    ///             },
+    ///             NodeClass = "mdb.shard.2x.xlarge.d",
+    ///             NodeStorage = 40,
     ///         },
     ///         MongoLists = new[]
     ///         {
@@ -194,7 +191,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<string> NodeClass { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Output("nodeId")]
         public Output<string> NodeId { get; private set; } = null!;
@@ -228,7 +225,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// <summary>
         /// The number of read-only nodes in the Shard.
         /// 
-        /// Value range: `0` to `5` (integer). Default value: **0 * *.
+        /// Value range: `0` to `5` (integer). Default value: `0`.
         /// 
         /// &gt; **NOTE:**  This parameter is currently only supported by China Station.
         /// </summary>
@@ -242,7 +239,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Output<bool?> ShardDirect { get; private set; } = null!;
 
         /// <summary>
-        /// Running status of node in sharded cluster
+        /// (String) Running status of node in sharded cluster
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -401,7 +398,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// <summary>
         /// The number of read-only nodes in the Shard.
         /// 
-        /// Value range: `0` to `5` (integer). Default value: **0 * *.
+        /// Value range: `0` to `5` (integer). Default value: `0`.
         /// 
         /// &gt; **NOTE:**  This parameter is currently only supported by China Station.
         /// </summary>
@@ -502,7 +499,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<string>? NodeClass { get; set; }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         [Input("nodeId")]
         public Input<string>? NodeId { get; set; }
@@ -536,7 +533,7 @@ namespace Pulumi.AliCloud.MongoDB
         /// <summary>
         /// The number of read-only nodes in the Shard.
         /// 
-        /// Value range: `0` to `5` (integer). Default value: **0 * *.
+        /// Value range: `0` to `5` (integer). Default value: `0`.
         /// 
         /// &gt; **NOTE:**  This parameter is currently only supported by China Station.
         /// </summary>
@@ -550,7 +547,7 @@ namespace Pulumi.AliCloud.MongoDB
         public Input<bool>? ShardDirect { get; set; }
 
         /// <summary>
-        /// Running status of node in sharded cluster
+        /// (String) Running status of node in sharded cluster
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

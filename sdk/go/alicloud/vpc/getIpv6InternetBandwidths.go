@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.143.0+.
+// > **NOTE:** Available since v1.143.0+.
 //
 // ## Example Usage
 //
@@ -86,20 +86,24 @@ type GetIpv6InternetBandwidthsArgs struct {
 	Ipv6InternetBandwidthId *string `pulumi:"ipv6InternetBandwidthId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+	// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getIpv6InternetBandwidths.
 type GetIpv6InternetBandwidthsResult struct {
+	// A list of Vpc Ipv6 Internet Bandwidths.
 	Bandwidths []GetIpv6InternetBandwidthsBandwidth `pulumi:"bandwidths"`
 	// The provider-assigned unique ID for this managed resource.
-	Id                      string   `pulumi:"id"`
-	Ids                     []string `pulumi:"ids"`
-	Ipv6AddressId           *string  `pulumi:"ipv6AddressId"`
-	Ipv6InternetBandwidthId *string  `pulumi:"ipv6InternetBandwidthId"`
-	OutputFile              *string  `pulumi:"outputFile"`
-	Status                  *string  `pulumi:"status"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// (String) The ID of the IPv6 address.
+	Ipv6AddressId *string `pulumi:"ipv6AddressId"`
+	// (String) The ID of the Ipv6 Internet Bandwidth.
+	Ipv6InternetBandwidthId *string `pulumi:"ipv6InternetBandwidthId"`
+	OutputFile              *string `pulumi:"outputFile"`
+	// (String) The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+	Status *string `pulumi:"status"`
 }
 
 func GetIpv6InternetBandwidthsOutput(ctx *pulumi.Context, args GetIpv6InternetBandwidthsOutputArgs, opts ...pulumi.InvokeOption) GetIpv6InternetBandwidthsResultOutput {
@@ -117,7 +121,7 @@ type GetIpv6InternetBandwidthsOutputArgs struct {
 	Ipv6InternetBandwidthId pulumi.StringPtrInput `pulumi:"ipv6InternetBandwidthId"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+	// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -140,6 +144,7 @@ func (o GetIpv6InternetBandwidthsResultOutput) ToGetIpv6InternetBandwidthsResult
 	return o
 }
 
+// A list of Vpc Ipv6 Internet Bandwidths.
 func (o GetIpv6InternetBandwidthsResultOutput) Bandwidths() GetIpv6InternetBandwidthsBandwidthArrayOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsResult) []GetIpv6InternetBandwidthsBandwidth { return v.Bandwidths }).(GetIpv6InternetBandwidthsBandwidthArrayOutput)
 }
@@ -153,10 +158,12 @@ func (o GetIpv6InternetBandwidthsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of the IPv6 address.
 func (o GetIpv6InternetBandwidthsResultOutput) Ipv6AddressId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsResult) *string { return v.Ipv6AddressId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The ID of the Ipv6 Internet Bandwidth.
 func (o GetIpv6InternetBandwidthsResultOutput) Ipv6InternetBandwidthId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsResult) *string { return v.Ipv6InternetBandwidthId }).(pulumi.StringPtrOutput)
 }
@@ -165,6 +172,7 @@ func (o GetIpv6InternetBandwidthsResultOutput) OutputFile() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
 func (o GetIpv6InternetBandwidthsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

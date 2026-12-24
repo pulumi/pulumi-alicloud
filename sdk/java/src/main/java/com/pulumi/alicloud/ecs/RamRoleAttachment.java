@@ -91,20 +91,20 @@ import javax.annotation.Nullable;
  *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
  *             .name(String.format("%s-%s", name,defaultInteger.get("result")))
  *             .document("""
- * }&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Principal}&#92;{@code ": }{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Service}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t]
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
- * }&#92;{@code t}&#92;{@code t  }&#92;{@code t],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}}{@code
+ *   }{{@code
+ *    }&#92;{@code "Statement}&#92;{@code ": [
+ *     }{{@code
+ *      }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+ *      }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *      }&#92;{@code "Principal}&#92;{@code ": }{{@code
+ *       }&#92;{@code "Service}&#92;{@code ": [
+ *        }&#92;{@code "ecs.aliyuncs.com}&#92;{@code "
+ *       ]
+ *      }}{@code
+ *     }}{@code
+ *      ],
+ *    }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ *   }}{@code
  *             """)
  *             .force(true)
  *             .build());

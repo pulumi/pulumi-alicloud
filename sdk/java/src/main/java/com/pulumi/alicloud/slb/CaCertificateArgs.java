@@ -69,14 +69,14 @@ public final class CaCertificateArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The Id of resource group which the slbCa certificate belongs.
+     * The Id of resource group which the `slbCa` certificate belongs.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The Id of resource group which the slbCa certificate belongs.
+     * @return The Id of resource group which the `slbCa` certificate belongs.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -196,7 +196,7 @@ public final class CaCertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The Id of resource group which the slbCa certificate belongs.
+         * @param resourceGroupId The Id of resource group which the `slbCa` certificate belongs.
          * 
          * @return builder
          * 
@@ -207,7 +207,7 @@ public final class CaCertificateArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The Id of resource group which the slbCa certificate belongs.
+         * @param resourceGroupId The Id of resource group which the `slbCa` certificate belongs.
          * 
          * @return builder
          * 

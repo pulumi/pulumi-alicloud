@@ -12,110 +12,110 @@ import java.util.Objects;
 @CustomType
 public final class GetPluginsPlugin {
     /**
-     * @return The CreateTime of the resource.
+     * @return (String) The CreateTime of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The description of the plug-in, which cannot exceed 200 characters.
+     * @return (String) The description of the plug-in, which cannot exceed 200 characters.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Plugin.
+     * @return (String) The ID of the Plugin.
      * 
      */
     private String id;
     /**
-     * @return The ModifiedTime of the resource.
+     * @return (String) The ModifiedTime of the resource.
      * 
      */
     private String modifiedTime;
     /**
-     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * @return (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
      * 
      */
     private String pluginData;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String pluginId;
     /**
-     * @return The name of the plug-in that you want to create.
+     * @return The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
      * 
      */
     private String pluginName;
     /**
-     * @return The type of the plug-in.
+     * @return The type of the plug-in. Valid values: `backendSignature`, `caching`, `cors`, `ipControl`, `jwtAuth`, `trafficControl`.
      * 
      */
     private String pluginType;
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
 
     private GetPluginsPlugin() {}
     /**
-     * @return The CreateTime of the resource.
+     * @return (String) The CreateTime of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the plug-in, which cannot exceed 200 characters.
+     * @return (String) The description of the plug-in, which cannot exceed 200 characters.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Plugin.
+     * @return (String) The ID of the Plugin.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ModifiedTime of the resource.
+     * @return (String) The ModifiedTime of the resource.
      * 
      */
     public String modifiedTime() {
         return this.modifiedTime;
     }
     /**
-     * @return The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+     * @return (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
      * 
      */
     public String pluginData() {
         return this.pluginData;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String pluginId() {
         return this.pluginId;
     }
     /**
-     * @return The name of the plug-in that you want to create.
+     * @return The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
      * 
      */
     public String pluginName() {
         return this.pluginName;
     }
     /**
-     * @return The type of the plug-in.
+     * @return The type of the plug-in. Valid values: `backendSignature`, `caching`, `cors`, `ipControl`, `jwtAuth`, `trafficControl`.
      * 
      */
     public String pluginType() {
         return this.pluginType;
     }
     /**
-     * @return The tag of the resource.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

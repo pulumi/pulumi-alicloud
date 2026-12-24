@@ -81,7 +81,7 @@ class _LoadBalancerZoneShiftedAttachmentState:
         Input properties used for looking up and filtering LoadBalancerZoneShiftedAttachment resources.
 
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancing instance.
-        :param pulumi.Input[_builtins.str] status: Availability zone status. Value:
+        :param pulumi.Input[_builtins.str] status: (String) Availability zone status. Value:
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitch corresponding to the zone. By default, each zone uses one VSwitch and one subnet.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone.
         """
@@ -110,7 +110,7 @@ class _LoadBalancerZoneShiftedAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Availability zone status. Value:
+        (String) Availability zone status. Value:
         """
         return pulumi.get(self, "status")
 
@@ -388,7 +388,7 @@ class LoadBalancerZoneShiftedAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] load_balancer_id: The ID of the load balancing instance.
-        :param pulumi.Input[_builtins.str] status: Availability zone status. Value:
+        :param pulumi.Input[_builtins.str] status: (String) Availability zone status. Value:
         :param pulumi.Input[_builtins.str] vswitch_id: The VSwitch corresponding to the zone. By default, each zone uses one VSwitch and one subnet.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone.
         """
@@ -428,7 +428,7 @@ class LoadBalancerZoneShiftedAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Availability zone status. Value:
+        (String) Availability zone status. Value:
         """
         return pulumi.get(self, "status")
 

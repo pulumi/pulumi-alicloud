@@ -116,15 +116,15 @@ export interface GetGatewaysArgs {
 export interface GetGatewaysResult {
     readonly enableDetails?: boolean;
     /**
-     * Cloud-native API gateway ID.
+     * (String) Cloud-native API gateway ID.
      */
     readonly gatewayId?: string;
     /**
-     * Query by exact match of the gateway name.
+     * (String) Query by exact match of the gateway name.
      */
     readonly gatewayName?: string;
     /**
-     * A list of Gateway Entries. Each element contains the following attributes:
+     * A list of Gateway Entries.
      */
     readonly gateways: outputs.apig.GetGatewaysGateway[];
     /**
@@ -132,21 +132,21 @@ export interface GetGatewaysResult {
      */
     readonly id: string;
     /**
-     * A list of Gateway IDs.
+     * (List) A list of Gateway IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Gateways.
+     * (List) A list of name of Gateways.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the destination resource group.
+     * (String) The ID of the destination resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The tag of the resource.
+     * (Map) The tag of the resource.
      */
     readonly tags?: {[key: string]: string};
 }

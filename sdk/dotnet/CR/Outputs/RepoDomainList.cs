@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CR.Outputs
     public sealed class RepoDomainList
     {
         /// <summary>
-        /// Domain of internal endpoint, only in some regions.
+        /// (String) Domain of internal endpoint, only in some regions.
         /// </summary>
         public readonly string? Internal;
         /// <summary>
-        /// Domain of public endpoint.
+        /// (String) Domain of public endpoint.
         /// </summary>
         public readonly string? Public;
         /// <summary>
-        /// Domain of vpc endpoint.
+        /// (String) Domain of vpc endpoint.
         /// </summary>
         public readonly string? Vpc;
 

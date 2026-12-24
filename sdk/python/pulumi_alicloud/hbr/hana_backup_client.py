@@ -27,7 +27,7 @@ class HanaBackupClientArgs:
         The set of arguments for constructing a HanaBackupClient resource.
 
         :param pulumi.Input[_builtins.str] vault_id: The ID of the backup vault.
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         :param pulumi.Input[_builtins.str] client_info: The installation information of the HBR clients.
         :param pulumi.Input[_builtins.bool] use_https: Specifies whether to transmit data over HTTPS. Valid values: `true`, `false`.
         """
@@ -55,7 +55,7 @@ class HanaBackupClientArgs:
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert settings. Valid value: `INHERITED`.
+        The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -102,12 +102,12 @@ class _HanaBackupClientState:
         """
         Input properties used for looking up and filtering HanaBackupClient resources.
 
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`.
-        :param pulumi.Input[_builtins.str] client_id: The ID of the backup client.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
+        :param pulumi.Input[_builtins.str] client_id: (String) The ID of the backup client.
         :param pulumi.Input[_builtins.str] client_info: The installation information of the HBR clients.
-        :param pulumi.Input[_builtins.str] cluster_id: The ID of the SAP HANA instance.
-        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] status: The status of the Hana Backup Client.
+        :param pulumi.Input[_builtins.str] cluster_id: (String) The ID of the SAP HANA instance.
+        :param pulumi.Input[_builtins.str] instance_id: (String) The ID of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Hana Backup Client.
         :param pulumi.Input[_builtins.bool] use_https: Specifies whether to transmit data over HTTPS. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] vault_id: The ID of the backup vault.
         """
@@ -132,7 +132,7 @@ class _HanaBackupClientState:
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert settings. Valid value: `INHERITED`.
+        The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -144,7 +144,7 @@ class _HanaBackupClientState:
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the backup client.
+        (String) The ID of the backup client.
         """
         return pulumi.get(self, "client_id")
 
@@ -168,7 +168,7 @@ class _HanaBackupClientState:
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the SAP HANA instance.
+        (String) The ID of the SAP HANA instance.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -180,7 +180,7 @@ class _HanaBackupClientState:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -192,7 +192,7 @@ class _HanaBackupClientState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Hana Backup Client.
+        (String) The status of the Hana Backup Client.
         """
         return pulumi.get(self, "status")
 
@@ -314,7 +314,7 @@ class HanaBackupClient(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         :param pulumi.Input[_builtins.str] client_info: The installation information of the HBR clients.
         :param pulumi.Input[_builtins.bool] use_https: Specifies whether to transmit data over HTTPS. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] vault_id: The ID of the backup vault.
@@ -464,12 +464,12 @@ class HanaBackupClient(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`.
-        :param pulumi.Input[_builtins.str] client_id: The ID of the backup client.
+        :param pulumi.Input[_builtins.str] alert_setting: The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
+        :param pulumi.Input[_builtins.str] client_id: (String) The ID of the backup client.
         :param pulumi.Input[_builtins.str] client_info: The installation information of the HBR clients.
-        :param pulumi.Input[_builtins.str] cluster_id: The ID of the SAP HANA instance.
-        :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] status: The status of the Hana Backup Client.
+        :param pulumi.Input[_builtins.str] cluster_id: (String) The ID of the SAP HANA instance.
+        :param pulumi.Input[_builtins.str] instance_id: (String) The ID of the instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Hana Backup Client.
         :param pulumi.Input[_builtins.bool] use_https: Specifies whether to transmit data over HTTPS. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] vault_id: The ID of the backup vault.
         """
@@ -513,7 +513,7 @@ class HanaBackupClient(pulumi.CustomResource):
     @pulumi.getter(name="alertSetting")
     def alert_setting(self) -> pulumi.Output[_builtins.str]:
         """
-        The alert settings. Valid value: `INHERITED`.
+        The alert settings. Valid value: `INHERITED`. Valid values: `INHERITED`.
         """
         return pulumi.get(self, "alert_setting")
 
@@ -521,7 +521,7 @@ class HanaBackupClient(pulumi.CustomResource):
     @pulumi.getter(name="clientId")
     def client_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the backup client.
+        (String) The ID of the backup client.
         """
         return pulumi.get(self, "client_id")
 
@@ -537,7 +537,7 @@ class HanaBackupClient(pulumi.CustomResource):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the SAP HANA instance.
+        (String) The ID of the SAP HANA instance.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -545,7 +545,7 @@ class HanaBackupClient(pulumi.CustomResource):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the instance.
+        (String) The ID of the instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -553,7 +553,7 @@ class HanaBackupClient(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Hana Backup Client.
+        (String) The status of the Hana Backup Client.
         """
         return pulumi.get(self, "status")
 

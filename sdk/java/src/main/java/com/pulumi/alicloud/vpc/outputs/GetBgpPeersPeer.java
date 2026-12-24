@@ -13,230 +13,230 @@ import java.util.Objects;
 @CustomType
 public final class GetBgpPeersPeer {
     /**
-     * @return The authentication key of the BGP group.
+     * @return (String) The authentication key of the BGP group.
      * 
      */
     private String authKey;
     /**
-     * @return The BFD hop count.
+     * @return (Int) The BFD hop count.
      * 
      */
     private Integer bfdMultiHop;
     /**
-     * @return The ID of the BGP group.
+     * @return The ID of the BGP group to which the BGP peer that you want to query belongs.
      * 
      */
     private String bgpGroupId;
     /**
-     * @return The ID of the BGP neighbor.
+     * @return (String) The ID of the BGP neighbor.
      * 
      */
     private String bgpPeerId;
     /**
-     * @return The name of the BGP neighbor.
+     * @return (String) The name of the BGP neighbor.
      * 
      */
     private String bgpPeerName;
     /**
-     * @return The status of the BGP connection.
+     * @return (String) The status of the BGP connection.
      * 
      */
     private String bgpStatus;
     /**
-     * @return The description of the BGP group.
+     * @return (String) The description of the BGP group.
      * 
      */
     private String description;
     /**
-     * @return Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+     * @return (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
      * 
      */
     private Boolean enableBfd;
     /**
-     * @return The hold time.
+     * @return (String) The hold time.
      * 
      */
     private String hold;
     /**
-     * @return The ID of the Bgp Peer.
+     * @return (String) The ID of the Bgp Peer.
      * 
      */
     private String id;
     /**
-     * @return The IP version.
+     * @return (String) The IP version.
      * 
      */
     private String ipVersion;
     /**
-     * @return Indicates whether a fake AS number is used.
+     * @return (Bool) Indicates whether a fake AS number is used.
      * 
      */
     private Boolean isFake;
     /**
-     * @return The keepalive time.
+     * @return (String) The keepalive time.
      * 
      */
     private String keepalive;
     /**
-     * @return The AS number of the device on the Alibaba Cloud side.
+     * @return (String) The AS number of the device on the Alibaba Cloud side.
      * 
      */
     private String localAsn;
     /**
-     * @return The autonomous system (AS) number of the BGP peer.
+     * @return (String) The autonomous system (AS) number of the BGP peer.
      * 
      */
     private String peerAsn;
     /**
-     * @return The IP address of the BGP neighbor.
+     * @return (String) The IP address of the BGP neighbor.
      * 
      */
     private String peerIpAddress;
     /**
-     * @return The limit on routes.
+     * @return (String) The limit on routes.
      * 
      */
     private String routeLimit;
     /**
-     * @return The ID of the router.
+     * @return The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
      * 
      */
     private String routerId;
     /**
-     * @return The status of the BGP peer.
+     * @return The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
      * 
      */
     private String status;
 
     private GetBgpPeersPeer() {}
     /**
-     * @return The authentication key of the BGP group.
+     * @return (String) The authentication key of the BGP group.
      * 
      */
     public String authKey() {
         return this.authKey;
     }
     /**
-     * @return The BFD hop count.
+     * @return (Int) The BFD hop count.
      * 
      */
     public Integer bfdMultiHop() {
         return this.bfdMultiHop;
     }
     /**
-     * @return The ID of the BGP group.
+     * @return The ID of the BGP group to which the BGP peer that you want to query belongs.
      * 
      */
     public String bgpGroupId() {
         return this.bgpGroupId;
     }
     /**
-     * @return The ID of the BGP neighbor.
+     * @return (String) The ID of the BGP neighbor.
      * 
      */
     public String bgpPeerId() {
         return this.bgpPeerId;
     }
     /**
-     * @return The name of the BGP neighbor.
+     * @return (String) The name of the BGP neighbor.
      * 
      */
     public String bgpPeerName() {
         return this.bgpPeerName;
     }
     /**
-     * @return The status of the BGP connection.
+     * @return (String) The status of the BGP connection.
      * 
      */
     public String bgpStatus() {
         return this.bgpStatus;
     }
     /**
-     * @return The description of the BGP group.
+     * @return (String) The description of the BGP group.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+     * @return (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
      * 
      */
     public Boolean enableBfd() {
         return this.enableBfd;
     }
     /**
-     * @return The hold time.
+     * @return (String) The hold time.
      * 
      */
     public String hold() {
         return this.hold;
     }
     /**
-     * @return The ID of the Bgp Peer.
+     * @return (String) The ID of the Bgp Peer.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The IP version.
+     * @return (String) The IP version.
      * 
      */
     public String ipVersion() {
         return this.ipVersion;
     }
     /**
-     * @return Indicates whether a fake AS number is used.
+     * @return (Bool) Indicates whether a fake AS number is used.
      * 
      */
     public Boolean isFake() {
         return this.isFake;
     }
     /**
-     * @return The keepalive time.
+     * @return (String) The keepalive time.
      * 
      */
     public String keepalive() {
         return this.keepalive;
     }
     /**
-     * @return The AS number of the device on the Alibaba Cloud side.
+     * @return (String) The AS number of the device on the Alibaba Cloud side.
      * 
      */
     public String localAsn() {
         return this.localAsn;
     }
     /**
-     * @return The autonomous system (AS) number of the BGP peer.
+     * @return (String) The autonomous system (AS) number of the BGP peer.
      * 
      */
     public String peerAsn() {
         return this.peerAsn;
     }
     /**
-     * @return The IP address of the BGP neighbor.
+     * @return (String) The IP address of the BGP neighbor.
      * 
      */
     public String peerIpAddress() {
         return this.peerIpAddress;
     }
     /**
-     * @return The limit on routes.
+     * @return (String) The limit on routes.
      * 
      */
     public String routeLimit() {
         return this.routeLimit;
     }
     /**
-     * @return The ID of the router.
+     * @return The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
      * 
      */
     public String routerId() {
         return this.routerId;
     }
     /**
-     * @return The status of the BGP peer.
+     * @return The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
      * 
      */
     public String status() {

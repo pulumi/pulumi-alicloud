@@ -149,19 +149,19 @@ export interface GetApplicationLoadBalancersArgs {
  */
 export interface GetApplicationLoadBalancersResult {
     /**
-     * The IP address that the SLB instance uses to provide services.
+     * (String) The IP address that the SLB instance uses to provide services.
      */
     readonly address?: string;
     /**
-     * The address ip version.
+     * (String) The address ip version.
      */
     readonly addressIpVersion?: string;
     /**
-     * The address type.
+     * (String) The address type.
      */
     readonly addressType?: string;
     /**
-     * A list of SLBs. Each element contains the following attributes:
+     * A list of SLBs.
      */
     readonly balancers: outputs.slb.GetApplicationLoadBalancersBalancer[];
     readonly enableDetails?: boolean;
@@ -170,71 +170,71 @@ export interface GetApplicationLoadBalancersResult {
      */
     readonly id: string;
     /**
-     * A list of slb IDs.
+     * (List) A list of slb IDs.
      */
     readonly ids: string[];
     /**
-     * The billing method of the Internet-facing SLB instance.
+     * (String) The billing method of the Internet-facing SLB instance.
      */
     readonly internetChargeType?: string;
     /**
-     * The name of the SLB.
+     * (String) The name of the SLB.
      */
     readonly loadBalancerName?: string;
     /**
-     * Master availability zone of the SLBs.
+     * (String) Master availability zone of the SLBs.
      */
     readonly masterZoneId?: string;
     readonly nameRegex?: string;
     /**
-     * A list of slb names.
+     * (List) A list of slb names.
      */
     readonly names: string[];
     /**
-     * Network type of the SLB. Possible values: `vpc` and `classic`.
+     * (String) Network type of the SLB. Possible values: `vpc` and `classic`.
      */
     readonly networkType?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The payment type of the SLB.
+     * (String) The payment type of the SLB.
      */
     readonly paymentType?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
+     * (String) The ID of the Elastic Compute Service (ECS) instance that is specified as a backend server of the CLB instance.
      */
     readonly serverId?: string;
     readonly serverIntranetAddress?: string;
     /**
-     * Slave availability zone of the SLBs.
+     * (String) Slave availability zone of the SLBs.
      */
     readonly slaveZoneId?: string;
     /**
-     * **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`. Each element contains the following attributes:
+     * (Deprecated) **Deprecated** It has been deprecated from v1.123.1 and replaced by `balancers`.
      *
      * @deprecated Field 'slbs' has deprecated from v1.123.1 and replace by 'balancers'.
      */
     readonly slbs: outputs.slb.GetApplicationLoadBalancersSlb[];
     /**
-     * SLB current status. Possible values: `inactive`, `active` and `locked`.
+     * (String) SLB current status. Possible values: `inactive`, `active` and `locked`.
      */
     readonly status?: string;
     /**
-     * The tags of the SLB.
+     * (Map) The tags of the SLB.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * ID of the VPC the SLB belongs to.
+     * (String) ID of the VPC the SLB belongs to.
      */
     readonly vpcId?: string;
     /**
-     * ID of the vSwitch the SLB belongs to.
+     * (String) ID of the vSwitch the SLB belongs to.
      */
     readonly vswitchId?: string;
 }

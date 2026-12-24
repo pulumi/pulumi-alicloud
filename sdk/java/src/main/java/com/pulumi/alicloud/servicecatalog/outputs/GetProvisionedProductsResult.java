@@ -25,13 +25,13 @@ public final class GetProvisionedProductsResult {
      */
     private String id;
     /**
-     * @return A list of Provisioned Product IDs.
+     * @return (List) A list of Provisioned Product IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Provisioned Products.
+     * @return (List) A list of name of Provisioned Products.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetProvisionedProductsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return (Deprecated since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+     * @return (Deprecated since v1.197.0) A list of Provisioned Product Entries.
      * 
      * @deprecated Field &#39;products&#39; has been deprecated from provider version 1.197.0.
      * 
@@ -47,7 +47,7 @@ public final class GetProvisionedProductsResult {
     @Deprecated
     private List<GetProvisionedProductsProduct> products;
     /**
-     * @return (Available since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+     * @return (Available since v1.197.0) A list of Provisioned Product Entries.
      * 
      */
     private List<GetProvisionedProductsProvisionedProduct> provisionedProducts;
@@ -69,7 +69,7 @@ public final class GetProvisionedProductsResult {
         return this.id;
     }
     /**
-     * @return A list of Provisioned Product IDs.
+     * @return (List) A list of Provisioned Product IDs.
      * 
      */
     public List<String> ids() {
@@ -79,7 +79,7 @@ public final class GetProvisionedProductsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Provisioned Products.
+     * @return (List) A list of name of Provisioned Products.
      * 
      */
     public List<String> names() {
@@ -95,7 +95,7 @@ public final class GetProvisionedProductsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return (Deprecated since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+     * @return (Deprecated since v1.197.0) A list of Provisioned Product Entries.
      * 
      * @deprecated Field &#39;products&#39; has been deprecated from provider version 1.197.0.
      * 
@@ -105,7 +105,7 @@ public final class GetProvisionedProductsResult {
         return this.products;
     }
     /**
-     * @return (Available since v1.197.0) A list of Provisioned Product Entries. Each element contains the following attributes:
+     * @return (Available since v1.197.0) A list of Provisioned Product Entries.
      * 
      */
     public List<GetProvisionedProductsProvisionedProduct> provisionedProducts() {

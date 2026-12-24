@@ -22,6 +22,10 @@ namespace Pulumi.AliCloud.CS
     /// 
     /// &gt; **NOTE:** From version 1.256.0, support for setting the priority of scaling groups by parameter `Priorities`.
     /// 
+    /// &gt; **NOTE:** Import reads the `cluster-autoscaler` configuration of the cluster. After importing, also declare `ClusterId` in your configuration: it is `ForceNew`, and an omitted `ClusterId` would plan a replacement. If you use a different `ScalerType` or configure `Priorities`, declare them again as well.
+    /// 
+    /// &gt; **NOTE:** Removing `SkipNodesWithSystemPods`, `SkipNodesWithLocalStorage`, `DaemonsetEvictionForNodes`, `RecycleNodeDeletionEnabled` or `ScaleUpFromZero` from the configuration makes the provider stop sending that argument; the provider does not send the server default instead. Removing an argument whose cluster value is `True` is not supported: the plan uses the zero value and the configuration does not converge. Set the argument to `False` explicitly instead of removing it.
+    /// 
     /// ## Example Usage
     /// 
     /// If you do not have an existing cluster, you need to create an ACK cluster through alicloud.cs.ManagedKubernetes first, and then configure automatic scaling.
@@ -163,6 +167,14 @@ namespace Pulumi.AliCloud.CS
     /// ```
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
+    /// 
+    /// ## Import
+    /// 
+    /// The auto scaling configuration of an ACK cluster can be imported using the cluster ID, e.g.
+    /// 
+    /// ```sh
+    /// $ pulumi import alicloud:cs/autoscalingConfig:AutoscalingConfig example &lt;cluster_id&gt;
+    /// ```
     /// </summary>
     [AliCloudResourceType("alicloud:cs/autoscalingConfig:AutoscalingConfig")]
     public partial class AutoscalingConfig : global::Pulumi.CustomResource
@@ -186,7 +198,7 @@ namespace Pulumi.AliCloud.CS
         public Output<bool?> DaemonsetEvictionForNodes { get; private set; } = null!;
 
         /// <summary>
-        /// The policy for selecting which node pool to scale. Valid values: `least-waste`, `Random`, `Priority`. For scaler type `Goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+        /// The policy for selecting which node pool to scale. Valid values: `least-waste`, `Random`, `Priority`. For scaler type `Goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
         /// </summary>
         [Output("expander")]
         public Output<string?> Expander { get; private set; } = null!;
@@ -334,7 +346,7 @@ namespace Pulumi.AliCloud.CS
         public Input<bool>? DaemonsetEvictionForNodes { get; set; }
 
         /// <summary>
-        /// The policy for selecting which node pool to scale. Valid values: `least-waste`, `Random`, `Priority`. For scaler type `Goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+        /// The policy for selecting which node pool to scale. Valid values: `least-waste`, `Random`, `Priority`. For scaler type `Goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
         /// </summary>
         [Input("expander")]
         public Input<string>? Expander { get; set; }
@@ -450,7 +462,7 @@ namespace Pulumi.AliCloud.CS
         public Input<bool>? DaemonsetEvictionForNodes { get; set; }
 
         /// <summary>
-        /// The policy for selecting which node pool to scale. Valid values: `least-waste`, `Random`, `Priority`. For scaler type `Goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+        /// The policy for selecting which node pool to scale. Valid values: `least-waste`, `Random`, `Priority`. For scaler type `Goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
         /// </summary>
         [Input("expander")]
         public Input<string>? Expander { get; set; }

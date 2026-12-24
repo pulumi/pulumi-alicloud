@@ -16,14 +16,14 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
     public static final JdbcDataSourceState Empty = new JdbcDataSourceState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +46,14 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The data source ID.
+     * (String) The data source ID.
      * 
      */
     @Import(name="dataSourceId")
     private @Nullable Output<String> dataSourceId;
 
     /**
-     * @return The data source ID.
+     * @return (String) The data source ID.
      * 
      */
     public Optional<Output<String>> dataSourceId() {
@@ -76,14 +76,14 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Data Source Type
+     * The data source type. Supported values:
      * 
      */
     @Import(name="dataSourceType")
     private @Nullable Output<String> dataSourceType;
 
     /**
-     * @return Data Source Type
+     * @return The data source type. Supported values:
      * 
      */
     public Optional<Output<String>> dataSourceType() {
@@ -151,14 +151,14 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Data Source Status
+     * (String) Data Source Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Data Source Status
+     * @return (String) Data Source Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -199,7 +199,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId (String) The data source ID.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dataSourceId The data source ID.
+         * @param dataSourceId (String) The data source ID.
          * 
          * @return builder
          * 
@@ -283,7 +283,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param dataSourceType Data Source Type
+         * @param dataSourceType The data source type. Supported values:
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status Data Source Status
+         * @param status (String) Data Source Status
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class JdbcDataSourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status Data Source Status
+         * @param status (String) Data Source Status
          * 
          * @return builder
          * 

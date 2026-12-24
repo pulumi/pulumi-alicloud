@@ -114,7 +114,7 @@ export class AppAttachment extends pulumi.CustomResource {
     }
 
     /**
-     * The apiId that app apply to access.
+     * The `apiId` that app apply to access.
      */
     declare public readonly apiId: pulumi.Output<string>;
     /**
@@ -126,7 +126,7 @@ export class AppAttachment extends pulumi.CustomResource {
      */
     declare public readonly groupId: pulumi.Output<string>;
     /**
-     * Stage that the app apply to access.
+     * Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
      */
     declare public readonly stageName: pulumi.Output<string>;
 
@@ -176,7 +176,7 @@ export class AppAttachment extends pulumi.CustomResource {
  */
 export interface AppAttachmentState {
     /**
-     * The apiId that app apply to access.
+     * The `apiId` that app apply to access.
      */
     apiId?: pulumi.Input<string | undefined>;
     /**
@@ -188,7 +188,7 @@ export interface AppAttachmentState {
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
-     * Stage that the app apply to access.
+     * Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
      */
     stageName?: pulumi.Input<string | undefined>;
 }
@@ -198,7 +198,7 @@ export interface AppAttachmentState {
  */
 export interface AppAttachmentArgs {
     /**
-     * The apiId that app apply to access.
+     * The `apiId` that app apply to access.
      */
     apiId: pulumi.Input<string>;
     /**
@@ -210,7 +210,7 @@ export interface AppAttachmentArgs {
      */
     groupId: pulumi.Input<string>;
     /**
-     * Stage that the app apply to access.
+     * Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
      */
     stageName: pulumi.Input<string>;
 }

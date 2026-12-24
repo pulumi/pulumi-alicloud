@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetGroupsGroup {
     /**
-     * @return The Created Time of the Directory.
+     * @return (String) The Created Time of the Directory.
      * 
      */
     private String createTime;
     /**
-     * @return The Description of the Directory.
+     * @return (String) The Description of the Directory.
      * 
      */
     private String description;
@@ -26,36 +26,36 @@ public final class GetGroupsGroup {
      */
     private String directoryId;
     /**
-     * @return The Group ID of the group.
+     * @return (String) The Group ID of the group.
      * 
      */
     private String groupId;
     /**
-     * @return The Name of the group.
+     * @return (String) The Name of the group.
      * 
      */
     private String groupName;
     /**
-     * @return The ID of the Group.
+     * @return (String) The ID of the Group.
      * 
      */
     private String id;
     /**
-     * @return The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+     * @return The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
      * 
      */
     private String provisionType;
 
     private GetGroupsGroup() {}
     /**
-     * @return The Created Time of the Directory.
+     * @return (String) The Created Time of the Directory.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The Description of the Directory.
+     * @return (String) The Description of the Directory.
      * 
      */
     public String description() {
@@ -69,28 +69,28 @@ public final class GetGroupsGroup {
         return this.directoryId;
     }
     /**
-     * @return The Group ID of the group.
+     * @return (String) The Group ID of the group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The Name of the group.
+     * @return (String) The Name of the group.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The ID of the Group.
+     * @return (String) The ID of the Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Provision Type of the Group. Valid values: `Manual`, `Synchronized`.
+     * @return The ProvisionType of the Group. Valid values: `Manual`, `Synchronized`.
      * 
      */
     public String provisionType() {

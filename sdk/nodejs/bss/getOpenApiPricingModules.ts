@@ -42,6 +42,9 @@ export function getOpenApiPricingModules(args: GetOpenApiPricingModulesArgs, opt
  * A collection of arguments for invoking getOpenApiPricingModules.
  */
 export interface GetOpenApiPricingModulesArgs {
+    /**
+     * A list of Price Module IDs.
+     */
     ids?: string[];
     /**
      * A regex string to filter results by Property name.
@@ -60,9 +63,9 @@ export interface GetOpenApiPricingModulesArgs {
      */
     productType?: string;
     /**
-     * Subscription type. Value:
-     * * Subscription: Prepaid.
-     * * PayAsYouGo: postpaid.
+     * Subscription type. Supported values:
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Postpaid.
      */
     subscriptionType: string;
 }
@@ -77,17 +80,26 @@ export interface GetOpenApiPricingModulesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Pricing Module Entries. Each element contains the following attributes:
+     * A list of Pricing Module Entries.
      */
     readonly modules: outputs.bss.GetOpenApiPricingModulesModule[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Pricing Modules.
+     * (List) A list of name of Pricing Modules.
      */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The product code.
+     */
     readonly productCode: string;
+    /**
+     * (String) The product type.
+     */
     readonly productType?: string;
+    /**
+     * (String) The subscription type.
+     */
     readonly subscriptionType: string;
 }
 /**
@@ -126,6 +138,9 @@ export function getOpenApiPricingModulesOutput(args: GetOpenApiPricingModulesOut
  * A collection of arguments for invoking getOpenApiPricingModules.
  */
 export interface GetOpenApiPricingModulesOutputArgs {
+    /**
+     * A list of Price Module IDs.
+     */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
      * A regex string to filter results by Property name.
@@ -144,9 +159,9 @@ export interface GetOpenApiPricingModulesOutputArgs {
      */
     productType?: pulumi.Input<string | undefined>;
     /**
-     * Subscription type. Value:
-     * * Subscription: Prepaid.
-     * * PayAsYouGo: postpaid.
+     * Subscription type. Supported values:
+     * - `Subscription`: Prepaid.
+     * - `PayAsYouGo`: Postpaid.
      */
     subscriptionType: pulumi.Input<string>;
 }

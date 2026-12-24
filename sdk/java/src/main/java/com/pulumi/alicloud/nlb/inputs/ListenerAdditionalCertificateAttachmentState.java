@@ -62,14 +62,14 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -167,7 +167,7 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ListenerAdditionalCertificateAttachmentState extends com.pulu
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

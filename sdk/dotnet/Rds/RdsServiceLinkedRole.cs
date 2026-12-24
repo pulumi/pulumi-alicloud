@@ -50,19 +50,19 @@ namespace Pulumi.AliCloud.Rds
     public partial class RdsServiceLinkedRole : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the role.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the role.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the role.
+        /// (String) The ID of the role.
         /// </summary>
         [Output("roleId")]
         public Output<string> RoleId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the role.
+        /// (String) The name of the role.
         /// </summary>
         [Output("roleName")]
         public Output<string> RoleName { get; private set; } = null!;
@@ -134,19 +134,19 @@ namespace Pulumi.AliCloud.Rds
     public sealed class RdsServiceLinkedRoleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the role.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the role.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The ID of the role.
+        /// (String) The ID of the role.
         /// </summary>
         [Input("roleId")]
         public Input<string>? RoleId { get; set; }
 
         /// <summary>
-        /// The name of the role.
+        /// (String) The name of the role.
         /// </summary>
         [Input("roleName")]
         public Input<string>? RoleName { get; set; }

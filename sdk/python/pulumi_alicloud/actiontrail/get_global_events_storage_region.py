@@ -45,6 +45,9 @@ class GetGlobalEventsStorageRegionResult:
     @_builtins.property
     @pulumi.getter(name="storageRegion")
     def storage_region(self) -> _builtins.str:
+        """
+        (String) Global Events Storage Region.
+        """
         return pulumi.get(self, "storage_region")
 
 
@@ -62,7 +65,7 @@ def get_global_events_storage_region(opts: Optional[pulumi.InvokeOptions] = None
     """
     This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.201.0+.
+    > **NOTE:** Available since v1.201.0+.
 
     ## Example Usage
 
@@ -87,7 +90,7 @@ def get_global_events_storage_region_output(opts: Optional[Union[pulumi.InvokeOp
     """
     This data source provides the Actiontrail Global Events Storage Region of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.201.0+.
+    > **NOTE:** Available since v1.201.0+.
 
     ## Example Usage
 

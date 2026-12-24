@@ -19,14 +19,14 @@ public final class ClusterBootstrapScriptArgs extends com.pulumi.resources.Resou
     public static final ClusterBootstrapScriptArgs Empty = new ClusterBootstrapScriptArgs();
 
     /**
-     * The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+     * The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
      * 
      */
     @Import(name="executionFailStrategy", required=true)
     private Output<String> executionFailStrategy;
 
     /**
-     * @return The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+     * @return The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
      * 
      */
     public Output<String> executionFailStrategy() {
@@ -34,14 +34,14 @@ public final class ClusterBootstrapScriptArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+     * The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
      * 
      */
     @Import(name="executionMoment", required=true)
     private Output<String> executionMoment;
 
     /**
-     * @return The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+     * @return The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
      * 
      */
     public Output<String> executionMoment() {
@@ -160,7 +160,7 @@ public final class ClusterBootstrapScriptArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionFailStrategy The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+         * @param executionFailStrategy The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class ClusterBootstrapScriptArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionFailStrategy The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+         * @param executionFailStrategy The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class ClusterBootstrapScriptArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionMoment The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+         * @param executionMoment The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
          * 
          * @return builder
          * 
@@ -192,7 +192,7 @@ public final class ClusterBootstrapScriptArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param executionMoment The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+         * @param executionMoment The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
          * 
          * @return builder
          * 

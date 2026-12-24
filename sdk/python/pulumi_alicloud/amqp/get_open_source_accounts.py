@@ -48,7 +48,7 @@ class GetOpenSourceAccountsResult:
     @pulumi.getter
     def accounts(self) -> Sequence['outputs.GetOpenSourceAccountsAccountResult']:
         """
-        A list of Open Source Account Entries. Each element contains the following attributes:
+        A list of Open Source Account Entries.
         """
         return pulumi.get(self, "accounts")
 
@@ -64,7 +64,7 @@ class GetOpenSourceAccountsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Open Source Account IDs.
+        (List) A list of Open Source Account IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetOpenSourceAccountsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Instance ID.
+        (String) Instance ID.
         """
         return pulumi.get(self, "instance_id")
 

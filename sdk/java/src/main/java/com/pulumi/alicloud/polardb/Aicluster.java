@@ -82,14 +82,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:polardb/aicluster:Aicluster")
 public class Aicluster extends com.pulumi.resources.CustomResource {
     /**
-     * (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+     * (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
      * 
      */
     @Export(name="apiKey", refs={String.class}, tree="[0]")
     private Output<String> apiKey;
 
     /**
-     * @return (Sensitive, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
+     * @return (Sensitive, String, Available since 1.284.0) The API key for accessing the AI cluster. This field is marked as sensitive and will be hidden in pulumi preview/apply output. To retrieve its value, use `terraform output` with `-json` flag or read from state file directly.
      * 
      */
     public Output<String> apiKey() {
@@ -124,14 +124,14 @@ public class Aicluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoUseCoupon);
     }
     /**
-     * (Available since 1.284.0) The connection string of the AI cluster endpoint.
+     * (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return (Available since 1.284.0) The connection string of the AI cluster endpoint.
+     * @return (String, Available since 1.284.0) The connection string of the AI cluster endpoint.
      * 
      */
     public Output<String> connectionString() {
@@ -166,14 +166,14 @@ public class Aicluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbClusterId);
     }
     /**
-     * The DB node class of the AI cluster.
+     * The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      * 
      */
     @Export(name="dbNodeClass", refs={String.class}, tree="[0]")
     private Output<String> dbNodeClass;
 
     /**
-     * @return The DB node class of the AI cluster.
+     * @return The DB node class of the AI cluster. The specification must be available in the target region and compatible with `modelName` and the GPU card type; otherwise, the request fails with `P_ILLEGAL_CUSTOM_SPEC`. For custom models, refer to `DescribeAvailableModels` and its `Items[].DBInstanceClass` field for the deployment specifications registered for the model.
      * 
      */
     public Output<String> dbNodeClass() {
@@ -236,14 +236,14 @@ public class Aicluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.modelName);
     }
     /**
-     * The model type. Example: `public`.
+     * (String) The model type. Example: `public`.
      * 
      */
     @Export(name="modelType", refs={String.class}, tree="[0]")
     private Output<String> modelType;
 
     /**
-     * @return The model type. Example: `public`.
+     * @return (String) The model type. Example: `public`.
      * 
      */
     public Output<String> modelType() {
@@ -264,14 +264,18 @@ public class Aicluster extends com.pulumi.resources.CustomResource {
         return this.payType;
     }
     /**
-     * The subscription period.
+     * The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      * 
      */
     @Export(name="period", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> period;
 
     /**
-     * @return The subscription period.
+     * @return The subscription period type. It is required when `payType` is `Prepaid`. Supported values:
+     * - `Year`: Yearly subscription; `usedTime` is the number of years.
+     * - `Month`: Monthly subscription; `usedTime` is the number of months.
      * 
      */
     public Output<Optional<String>> period() {
@@ -320,28 +324,28 @@ public class Aicluster extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityGroupId);
     }
     /**
-     * The status of the AI cluster.
+     * (String) The status of the AI cluster.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the AI cluster.
+     * @return (String) The status of the AI cluster.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * The subscription duration.
+     * The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      * 
      */
     @Export(name="usedTime", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> usedTime;
 
     /**
-     * @return The subscription duration.
+     * @return The subscription duration, in units of `period`. It is required when `payType` is `Prepaid`. The value must be an integer from `1` to `9` when `period` is `Month`, or from `1` to `3` when `period` is `Year`.
      * 
      */
     public Output<Optional<String>> usedTime() {

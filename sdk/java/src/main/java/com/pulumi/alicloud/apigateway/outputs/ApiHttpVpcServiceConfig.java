@@ -19,7 +19,7 @@ public final class ApiHttpVpcServiceConfig {
      */
     private @Nullable String aoneName;
     /**
-     * @return The content type category of backend service which supports values of &#39;DEFAULT&#39;,&#39;CUSTOM&#39; and &#39;CLIENT&#39;.
+     * @return The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
      * 
      */
     private @Nullable String contentTypeCategory;
@@ -63,7 +63,7 @@ public final class ApiHttpVpcServiceConfig {
         return Optional.ofNullable(this.aoneName);
     }
     /**
-     * @return The content type category of backend service which supports values of &#39;DEFAULT&#39;,&#39;CUSTOM&#39; and &#39;CLIENT&#39;.
+     * @return The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
      * 
      */
     public Optional<String> contentTypeCategory() {

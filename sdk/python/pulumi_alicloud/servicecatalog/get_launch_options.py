@@ -67,7 +67,7 @@ class GetLaunchOptionsResult:
     @pulumi.getter(name="launchOptions")
     def launch_options(self) -> Sequence['outputs.GetLaunchOptionsLaunchOptionResult']:
         """
-        (Available since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+        (Available since v1.197.0) A list of Launch Option Entries.
         """
         return pulumi.get(self, "launch_options")
 
@@ -81,7 +81,7 @@ class GetLaunchOptionsResult:
     @_utilities.deprecated("""Field 'options' has been deprecated from provider version 1.197.0.""")
     def options(self) -> Sequence['outputs.GetLaunchOptionsOptionResult']:
         """
-        (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+        (Deprecated since v1.197.0) A list of Launch Option Entries.
         """
         return pulumi.get(self, "options")
 

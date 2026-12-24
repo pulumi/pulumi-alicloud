@@ -41,14 +41,14 @@ public final class InstanceDataDiskArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Cloud Disk ID.
+     * (String) Cloud Disk ID.
      * 
      */
     @Import(name="diskId")
     private @Nullable Output<String> diskId;
 
     /**
-     * @return Cloud Disk ID.
+     * @return (String) Cloud Disk ID.
      * 
      */
     public Optional<Output<String>> diskId() {
@@ -158,7 +158,7 @@ public final class InstanceDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskId Cloud Disk ID.
+         * @param diskId (String) Cloud Disk ID.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class InstanceDataDiskArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskId Cloud Disk ID.
+         * @param diskId (String) Cloud Disk ID.
          * 
          * @return builder
          * 

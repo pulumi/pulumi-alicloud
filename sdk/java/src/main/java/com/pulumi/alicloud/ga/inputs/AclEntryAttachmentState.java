@@ -46,14 +46,14 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+     * The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     @Import(name="entryDescription")
     private @Nullable Output<String> entryDescription;
 
     /**
-     * @return The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+     * @return The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
      * 
      */
     public Optional<Output<String>> entryDescription() {
@@ -61,14 +61,14 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status of the Acl Entry Attachment.
+     * (String) The status of the Acl Entry Attachment.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Acl Entry Attachment.
+     * @return (String) The status of the Acl Entry Attachment.
      * 
      */
     public Optional<Output<String>> status() {
@@ -145,7 +145,7 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param entryDescription The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+         * @param entryDescription The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param entryDescription The description of the entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+         * @param entryDescription The description of the entry. The description must be 1 to 256 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
          * 
          * @return builder
          * 
@@ -166,7 +166,7 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the Acl Entry Attachment.
+         * @param status (String) The status of the Acl Entry Attachment.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class AclEntryAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the Acl Entry Attachment.
+         * @param status (String) The status of the Acl Entry Attachment.
          * 
          * @return builder
          * 

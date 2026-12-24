@@ -25,7 +25,11 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** The primary endpoint and the default cluster endpoint can not be created or deleted manually.
  * 
+ * &gt; **NOTE:** A PolarDB cluster has only one default cluster endpoint, and it can be managed either by this resource (after importing it) or by `alicloud.polardb.ClusterEndpoint`. Manage one endpoint address from only one Terraform resource. If the same default cluster endpoint is controlled by both resources, a change to an attribute they share (such as `sccMode`) is sent to that endpoint by both resources: when the two configurations specify different values, the later apply overwrites the earlier one and the other configuration keeps reporting a diff. Different endpoint addresses have different identities and can be managed by different resources: for example, a custom endpoint created by this resource and the default cluster endpoint managed by `alicloud.polardb.ClusterEndpoint` can coexist. `sccMode` (global consistency, high-performance mode) is available only on PolarDB for MySQL Enterprise Edition clusters whose engine minor version is `8.0.2.2.19` or later (MySQL `8.0.2`), `8.0.1.1.29` or later (MySQL `8.0.1`), or `5.7.1.0.26` or later (MySQL `5.7`); on other clusters the setting is not supported. On a cluster that meets these prerequisites, endpoint identity alone does not determine the scope: `sccMode` can be enabled or disabled independently for each endpoint only when PolarProxy is version `2.9.12` or later and the engine minor version is `8.0.2.2.29` or later (MySQL `8.0.2`), `8.0.1.1.48` or later (MySQL `8.0.1`), or `5.7.1.0.38` or later (MySQL `5.7`); in that case different endpoint addresses can control `sccMode` separately. If the additional conditions are not met, `sccMode` is a cluster-level setting: enabling or disabling it on one endpoint also applies it to all other endpoints of the same cluster, so the Terraform resources that manage endpoints of the same cluster must use the same value and cannot expect each endpoint address to control it independently.
+ * 
  * &gt; **NOTE:** The DynamoDB type endpoint does not support deletion. When destroying the Terraform resource, the DynamoDB endpoint will be removed from state but not deleted from the cloud.
+ * 
+ * &gt; **NOTE:** The endpoint&#39;s advanced configuration must stay compatible with global consistency (high-performance mode) and the endpoint&#39;s read/write mode. `ConsistLevel` and `CausalConsistRead` are separate settings. An incompatible combination can be rejected with an `EndpointConfig.Conflict` error; an error requiring `CausalConsistRead=session` does not imply that `ConsistLevel` must be `0`.
  * 
  * ## Example Usage
  * 
@@ -64,6 +68,7 @@ import javax.annotation.Nullable;
  *             .dbVersion("8.0")
  *             .payType("PostPaid")
  *             .category("Normal")
+ *             .dbNodeClass("polar.mysql.x4.medium")
  *             .build());
  * 
  *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
@@ -167,14 +172,14 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dbEndpointDescription);
     }
     /**
-     * (Available since v1.161.0) The ID of the cluster endpoint.
+     * (String, Available since v1.161.0) The ID of the cluster endpoint.
      * 
      */
     @Export(name="dbEndpointId", refs={String.class}, tree="[0]")
     private Output<String> dbEndpointId;
 
     /**
-     * @return (Available since v1.161.0) The ID of the cluster endpoint.
+     * @return (String, Available since v1.161.0) The ID of the cluster endpoint.
      * 
      */
     public Output<String> dbEndpointId() {
@@ -195,28 +200,28 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return this.endpointConfig;
     }
     /**
-     * Type of the endpoint. Before v1.121.0, it only can be `Custom`. since v1.121.0, `Custom`, `Cluster`, `Primary` are valid, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
+     * Type of the endpoint. Before v1.121.0, it only can be `Custom`. since v1.121.0, `Custom`, `Cluster`, `Primary` are valid, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`. Valid values: `Custom`, `Primary`, `Cluster`, `DynamoDB`.
      * 
      */
     @Export(name="endpointType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> endpointType;
 
     /**
-     * @return Type of the endpoint. Before v1.121.0, it only can be `Custom`. since v1.121.0, `Custom`, `Cluster`, `Primary` are valid, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`.
+     * @return Type of the endpoint. Before v1.121.0, it only can be `Custom`. since v1.121.0, `Custom`, `Cluster`, `Primary` are valid, default to `Custom`. However when creating a new endpoint, it also only can be `Custom`. Valid values: `Custom`, `Primary`, `Cluster`, `DynamoDB`.
      * 
      */
     public Output<Optional<String>> endpointType() {
         return Codegen.optional(this.endpointType);
     }
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     @Export(name="netType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> netType;
 
     /**
-     * @return The network type of the endpoint address.
+     * @return The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     public Output<Optional<String>> netType() {
@@ -237,14 +242,14 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return this.nodes;
     }
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Export(name="port", refs={String.class}, tree="[0]")
     private Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Output<String> port() {
@@ -265,7 +270,24 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return this.readWriteMode;
     }
     /**
+     * Specifies whether to enable global consistency (high-performance mode) for the endpoint. Valid values: `on`, `off`. Global consistency (high-performance mode) is supported only on PolarDB for MySQL Enterprise Edition clusters whose engine minor version is `8.0.2.2.19` or later (MySQL `8.0.2`), `8.0.1.1.29` or later (MySQL `8.0.1`), or `5.7.1.0.26` or later (MySQL `5.7`); whether the setting applies to a single endpoint or to the whole cluster depends on the PolarProxy and engine versions described in the resource-level note above. For `endpoint_config.ConsistLevel`, `0` means eventual consistency, `1` means session consistency (the API default), and `2` means global consistency; a `ReadOnly` endpoint supports only `0`. Select the value for the endpoint&#39;s read/write mode and required proxy consistency behavior; `0` is not a universal prerequisite for setting `sccMode` to `on`. If this argument is omitted, the provider does not send `SccMode` when the endpoint is created, and the value reported by the service is read back into the state. Removing this argument from the configuration after it has been set does not send an update request; the value last read from the service is kept in the state.
+     * 
+     */
+    @Export(name="sccMode", refs={String.class}, tree="[0]")
+    private Output<String> sccMode;
+
+    /**
+     * @return Specifies whether to enable global consistency (high-performance mode) for the endpoint. Valid values: `on`, `off`. Global consistency (high-performance mode) is supported only on PolarDB for MySQL Enterprise Edition clusters whose engine minor version is `8.0.2.2.19` or later (MySQL `8.0.2`), `8.0.1.1.29` or later (MySQL `8.0.1`), or `5.7.1.0.26` or later (MySQL `5.7`); whether the setting applies to a single endpoint or to the whole cluster depends on the PolarProxy and engine versions described in the resource-level note above. For `endpoint_config.ConsistLevel`, `0` means eventual consistency, `1` means session consistency (the API default), and `2` means global consistency; a `ReadOnly` endpoint supports only `0`. Select the value for the endpoint&#39;s read/write mode and required proxy consistency behavior; `0` is not a universal prerequisite for setting `sccMode` to `on`. If this argument is omitted, the provider does not send `SccMode` when the endpoint is created, and the value reported by the service is read back into the state. Removing this argument from the configuration after it has been set does not send an update request; the value last read from the service is kept in the state.
+     * 
+     */
+    public Output<String> sccMode() {
+        return this.sccMode;
+    }
+    /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
+     * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      * 
      */
     @Export(name="sslAutoRotate", refs={String.class}, tree="[0]")
@@ -274,37 +296,36 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
     /**
      * @return Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
      * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
+     * 
      */
     public Output<Optional<String>> sslAutoRotate() {
         return Codegen.optional(this.sslAutoRotate);
     }
     /**
-     * Specifies SSL certificate download link.&#92;
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
-     * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
+     * (String, Available since v1.132.0) Specifies SSL certificate download link.
      * 
      */
     @Export(name="sslCertificateUrl", refs={String.class}, tree="[0]")
     private Output<String> sslCertificateUrl;
 
     /**
-     * @return Specifies SSL certificate download link.&#92;
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
-     * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
+     * @return (String, Available since v1.132.0) Specifies SSL certificate download link.
      * 
      */
     public Output<String> sslCertificateUrl() {
         return this.sslCertificateUrl;
     }
     /**
-     * (Available since v1.121.0) The SSL connection string.
+     * (String, Available since v1.121.0) The SSL connection string.
      * 
      */
     @Export(name="sslConnectionString", refs={String.class}, tree="[0]")
     private Output<String> sslConnectionString;
 
     /**
-     * @return (Available since v1.121.0) The SSL connection string.
+     * @return (String, Available since v1.121.0) The SSL connection string.
      * 
      */
     public Output<String> sslConnectionString() {
@@ -325,14 +346,14 @@ public class Endpoint extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sslEnabled);
     }
     /**
-     * (Available since v1.121.0) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String, Available since v1.121.0) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Export(name="sslExpireTime", refs={String.class}, tree="[0]")
     private Output<String> sslExpireTime;
 
     /**
-     * @return (Available since v1.121.0) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String, Available since v1.121.0) The time when the SSL certificate expires. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Output<String> sslExpireTime() {

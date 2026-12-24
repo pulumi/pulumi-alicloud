@@ -66,7 +66,7 @@ class GetRouterExpressConnectRoutersResult:
     @pulumi.getter(name="ecrId")
     def ecr_id(self) -> Optional[_builtins.str]:
         """
-        The ID of ECR.
+        (String) The ID of ECR.
         """
         return pulumi.get(self, "ecr_id")
 
@@ -74,7 +74,7 @@ class GetRouterExpressConnectRoutersResult:
     @pulumi.getter(name="ecrName")
     def ecr_name(self) -> Optional[_builtins.str]:
         """
-        The name of ECR.
+        (String) The name of ECR.
         """
         return pulumi.get(self, "ecr_name")
 
@@ -100,7 +100,7 @@ class GetRouterExpressConnectRoutersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Express Connect Router names.
+        (List) A list of Express Connect Router names.
         """
         return pulumi.get(self, "names")
 
@@ -113,7 +113,7 @@ class GetRouterExpressConnectRoutersResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the ECR instance belongs.
+        (String) The ID of the resource group to which the ECR instance belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -121,7 +121,7 @@ class GetRouterExpressConnectRoutersResult:
     @pulumi.getter
     def routers(self) -> Sequence['outputs.GetRouterExpressConnectRoutersRouterResult']:
         """
-        A list of Express Connect Routers. Each element contains the following attributes:
+        A list of Express Connect Routers.
         """
         return pulumi.get(self, "routers")
 
@@ -129,7 +129,7 @@ class GetRouterExpressConnectRoutersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The deployment status of the service instance.
+        (String) The deployment status of the service instance.
         """
         return pulumi.get(self, "status")
 
@@ -137,7 +137,7 @@ class GetRouterExpressConnectRoutersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 

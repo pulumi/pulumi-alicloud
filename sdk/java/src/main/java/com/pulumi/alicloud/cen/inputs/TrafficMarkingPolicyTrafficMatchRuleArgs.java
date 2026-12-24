@@ -50,13 +50,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
     }
 
     /**
-     * The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+     * The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
      * 
      * The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
      * 
      * The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-     * - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-     * - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+     * 
+     * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+     * - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
      * - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
      * 
      */
@@ -64,13 +65,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
     private @Nullable Output<List<Integer>> dstPortRanges;
 
     /**
-     * @return The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+     * @return The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
      * 
      * The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
      * 
      * The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-     * - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-     * - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+     * 
+     * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+     * - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
      * - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
      * 
      */
@@ -79,7 +81,7 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
     }
 
     /**
-     * The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+     * The DSCP value of the traffic message. Valid values: `0` to **63**.
      * 
      * The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
      * 
@@ -90,7 +92,7 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
     private @Nullable Output<Integer> matchDscp;
 
     /**
-     * @return The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+     * @return The DSCP value of the traffic message. Valid values: `0` to **63**.
      * 
      * The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
      * 
@@ -136,13 +138,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
     }
 
     /**
-     * The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+     * The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
      * 
      * The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
      * 
      * The current parameter supports entering up to two port numbers. The input format is described as follows:
-     * - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-     * - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+     * 
+     * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+     * - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
      * - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
      * 
      */
@@ -150,13 +153,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
     private @Nullable Output<List<Integer>> srcPortRanges;
 
     /**
-     * @return The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+     * @return The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
      * 
      * The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
      * 
      * The current parameter supports entering up to two port numbers. The input format is described as follows:
-     * - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-     * - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+     * 
+     * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+     * - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
      * - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
      * 
      */
@@ -275,13 +279,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param dstPortRanges The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * @param dstPortRanges The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
          * 
          * The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
          * 
          * The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+         * 
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
          * - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
          * 
          * @return builder
@@ -293,13 +298,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param dstPortRanges The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * @param dstPortRanges The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
          * 
          * The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
          * 
          * The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+         * 
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
          * - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
          * 
          * @return builder
@@ -310,13 +316,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param dstPortRanges The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * @param dstPortRanges The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
          * 
          * The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
          * 
          * The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+         * 
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
          * - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
          * 
          * @return builder
@@ -327,7 +334,7 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param matchDscp The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+         * @param matchDscp The DSCP value of the traffic message. Valid values: `0` to **63**.
          * 
          * The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
          * 
@@ -342,7 +349,7 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param matchDscp The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+         * @param matchDscp The DSCP value of the traffic message. Valid values: `0` to **63**.
          * 
          * The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
          * 
@@ -402,13 +409,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param srcPortRanges The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * @param srcPortRanges The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
          * 
          * The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
          * 
          * The current parameter supports entering up to two port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-         * - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+         * 
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+         * - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
          * - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
          * 
          * @return builder
@@ -420,13 +428,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param srcPortRanges The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * @param srcPortRanges The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
          * 
          * The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
          * 
          * The current parameter supports entering up to two port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-         * - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+         * 
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+         * - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
          * - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
          * 
          * @return builder
@@ -437,13 +446,14 @@ public final class TrafficMarkingPolicyTrafficMatchRuleArgs extends com.pulumi.r
         }
 
         /**
-         * @param srcPortRanges The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * @param srcPortRanges The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
          * 
          * The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
          * 
          * The current parameter supports entering up to two port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-         * - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+         * 
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+         * - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
          * - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
          * 
          * @return builder

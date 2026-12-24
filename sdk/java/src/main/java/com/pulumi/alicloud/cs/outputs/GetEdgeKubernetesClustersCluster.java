@@ -14,98 +14,98 @@ import java.util.Objects;
 @CustomType
 public final class GetEdgeKubernetesClustersCluster {
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     private String availabilityZone;
     /**
-     * @return A list of kubernetes cluster connection information. It contains several attributes to `Block Connections`.
+     * @return A list of kubernetes cluster connection information.
      * 
      */
     private List<GetEdgeKubernetesClustersClusterConnection> connections;
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     private String id;
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     private String name;
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     private String natGatewayId;
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     private String vpcId;
     /**
-     * @return List of cluster worker nodes. It contains several attributes to `Block Nodes`.
+     * @return List of cluster worker nodes.
      * 
      */
     private List<GetEdgeKubernetesClustersClusterWorkerNode> workerNodes;
 
     private GetEdgeKubernetesClustersCluster() {}
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     public String availabilityZone() {
         return this.availabilityZone;
     }
     /**
-     * @return A list of kubernetes cluster connection information. It contains several attributes to `Block Connections`.
+     * @return A list of kubernetes cluster connection information.
      * 
      */
     public List<GetEdgeKubernetesClustersClusterConnection> connections() {
         return this.connections;
     }
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     public String natGatewayId() {
         return this.natGatewayId;
     }
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return List of cluster worker nodes. It contains several attributes to `Block Nodes`.
+     * @return List of cluster worker nodes.
      * 
      */
     public List<GetEdgeKubernetesClustersClusterWorkerNode> workerNodes() {

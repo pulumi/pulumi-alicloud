@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
         /// Value range: 0~32.
-        /// Default value: 0, which means that the password retry constraint is not enabled.
+        /// Default value: `0`, which means that the password retry constraint is not enabled.
         /// </summary>
         [Output("maxLoginAttemps")]
         public Output<int?> MaxLoginAttemps { get; private set; } = null!;
@@ -86,14 +86,14 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Password validity period.
         /// Value range: 0~1095. Unit: days.
-        /// Default value: 0, which means never expires.
+        /// Default value: `0`, which means never expires.
         /// </summary>
         [Output("maxPasswordAge")]
         public Output<int?> MaxPasswordAge { get; private set; } = null!;
 
         /// <summary>
         /// The minimum number of unique characters in the password.
-        /// Valid values: 0 to 8.
+        /// Valid values: `0` to `8`.
         /// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         /// </summary>
         [Output("minimumPasswordDifferentCharacter")]
@@ -101,7 +101,7 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The minimum number of characters in the password.
-        /// Valid values: 8 to 32. Default value: 8.
+        /// Valid values: `8` to `32`. Default value: `8`.
         /// </summary>
         [Output("minimumPasswordLength")]
         public Output<int> MinimumPasswordLength { get; private set; } = null!;
@@ -117,7 +117,7 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Historical password check policy.
         /// Do not use the previous N Passwords. The value range of N is 0 to 24.
-        /// Default value: 0, indicating that the historical password check policy is not enabled.
+        /// Default value: `0`, indicating that the historical password check policy is not enabled.
         /// </summary>
         [Output("passwordReusePrevention")]
         public Output<int?> PasswordReusePrevention { get; private set; } = null!;
@@ -211,7 +211,7 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
         /// Value range: 0~32.
-        /// Default value: 0, which means that the password retry constraint is not enabled.
+        /// Default value: `0`, which means that the password retry constraint is not enabled.
         /// </summary>
         [Input("maxLoginAttemps")]
         public Input<int>? MaxLoginAttemps { get; set; }
@@ -219,14 +219,14 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Password validity period.
         /// Value range: 0~1095. Unit: days.
-        /// Default value: 0, which means never expires.
+        /// Default value: `0`, which means never expires.
         /// </summary>
         [Input("maxPasswordAge")]
         public Input<int>? MaxPasswordAge { get; set; }
 
         /// <summary>
         /// The minimum number of unique characters in the password.
-        /// Valid values: 0 to 8.
+        /// Valid values: `0` to `8`.
         /// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         /// </summary>
         [Input("minimumPasswordDifferentCharacter")]
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The minimum number of characters in the password.
-        /// Valid values: 8 to 32. Default value: 8.
+        /// Valid values: `8` to `32`. Default value: `8`.
         /// </summary>
         [Input("minimumPasswordLength")]
         public Input<int>? MinimumPasswordLength { get; set; }
@@ -250,7 +250,7 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Historical password check policy.
         /// Do not use the previous N Passwords. The value range of N is 0 to 24.
-        /// Default value: 0, indicating that the historical password check policy is not enabled.
+        /// Default value: `0`, indicating that the historical password check policy is not enabled.
         /// </summary>
         [Input("passwordReusePrevention")]
         public Input<int>? PasswordReusePrevention { get; set; }
@@ -306,7 +306,7 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
         /// Value range: 0~32.
-        /// Default value: 0, which means that the password retry constraint is not enabled.
+        /// Default value: `0`, which means that the password retry constraint is not enabled.
         /// </summary>
         [Input("maxLoginAttemps")]
         public Input<int>? MaxLoginAttemps { get; set; }
@@ -314,14 +314,14 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Password validity period.
         /// Value range: 0~1095. Unit: days.
-        /// Default value: 0, which means never expires.
+        /// Default value: `0`, which means never expires.
         /// </summary>
         [Input("maxPasswordAge")]
         public Input<int>? MaxPasswordAge { get; set; }
 
         /// <summary>
         /// The minimum number of unique characters in the password.
-        /// Valid values: 0 to 8.
+        /// Valid values: `0` to `8`.
         /// The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
         /// </summary>
         [Input("minimumPasswordDifferentCharacter")]
@@ -329,7 +329,7 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The minimum number of characters in the password.
-        /// Valid values: 8 to 32. Default value: 8.
+        /// Valid values: `8` to `32`. Default value: `8`.
         /// </summary>
         [Input("minimumPasswordLength")]
         public Input<int>? MinimumPasswordLength { get; set; }
@@ -345,7 +345,7 @@ namespace Pulumi.AliCloud.Ram
         /// <summary>
         /// Historical password check policy.
         /// Do not use the previous N Passwords. The value range of N is 0 to 24.
-        /// Default value: 0, indicating that the historical password check policy is not enabled.
+        /// Default value: `0`, indicating that the historical password check policy is not enabled.
         /// </summary>
         [Input("passwordReusePrevention")]
         public Input<int>? PasswordReusePrevention { get; set; }

@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Vpc
     /// 
     /// &gt; **NOTE:** Available since v1.182.0.
     /// 
+    /// &gt; NOTE: The `Entrys` field of this resource cannot be used together with `alicloud.vpc.PrefixListEntry` resources on the same prefix list. This resource reconciles `Entrys` as a full set: its read records every cloud entry of the list, so even without `Entrys` in the configuration its plans will propose removing entries added by `alicloud.vpc.PrefixListEntry` or out-of-band, and applying them will remove those entries. When the entries of this prefix list are managed by `alicloud.vpc.PrefixListEntry` resources in other modules or states, declare `lifecycle { IgnoreChanges = [entrys] }` on this resource.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -29,16 +31,16 @@ namespace Pulumi.AliCloud.Vpc
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "tf-testacc-example";
+    ///     var name = config.Get("name") ?? "tf-prefixlist-example";
     ///     var defaultRg = new AliCloud.ResourceManager.ResourceGroup("defaultRg", new()
     ///     {
-    ///         DisplayName = "tf-testacc-chenyi",
+    ///         DisplayName = "tf-prefixlist-default-rg",
     ///         ResourceGroupName = name,
     ///     });
     /// 
     ///     var changeRg = new AliCloud.ResourceManager.ResourceGroup("changeRg", new()
     ///     {
-    ///         DisplayName = "tf-testacc-chenyi-change",
+    ///         DisplayName = "tf-prefixlist-change-rg",
     ///         ResourceGroupName = $"{name}1",
     ///     });
     /// 
@@ -76,19 +78,19 @@ namespace Pulumi.AliCloud.Vpc
     public partial class PrefixList : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when the prefix list was created.
+        /// (String) The time when the prefix list was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The CIDR address block list of the prefix list.See the following `Block Entrys`.
+        /// The CIDR address block list of the prefix list. See `Entrys` below.
         /// </summary>
         [Output("entrys")]
         public Output<ImmutableArray<Outputs.PrefixListEntry>> Entrys { get; private set; } = null!;
 
         /// <summary>
-        /// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        /// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         /// </summary>
         [Output("ipVersion")]
         public Output<string> IpVersion { get; private set; } = null!;
@@ -112,7 +114,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> PrefixListDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the query Prefix List.
+        /// (String) The instance ID of the prefix list.
         /// </summary>
         [Output("prefixListId")]
         public Output<string> PrefixListId { get; private set; } = null!;
@@ -130,13 +132,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+        /// (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
         /// </summary>
         [Output("shareType")]
         public Output<string> ShareType { get; private set; } = null!;
 
         /// <summary>
-        /// Resource attribute fields that represent the status of the resource.
+        /// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -197,7 +199,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<Inputs.PrefixListEntryArgs>? _entrys;
 
         /// <summary>
-        /// The CIDR address block list of the prefix list.See the following `Block Entrys`.
+        /// The CIDR address block list of the prefix list. See `Entrys` below.
         /// </summary>
         public InputList<Inputs.PrefixListEntryArgs> Entrys
         {
@@ -206,7 +208,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        /// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         /// </summary>
         [Input("ipVersion")]
         public Input<string>? IpVersion { get; set; }
@@ -256,7 +258,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class PrefixListState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when the prefix list was created.
+        /// (String) The time when the prefix list was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -265,7 +267,7 @@ namespace Pulumi.AliCloud.Vpc
         private InputList<Inputs.PrefixListEntryGetArgs>? _entrys;
 
         /// <summary>
-        /// The CIDR address block list of the prefix list.See the following `Block Entrys`.
+        /// The CIDR address block list of the prefix list. See `Entrys` below.
         /// </summary>
         public InputList<Inputs.PrefixListEntryGetArgs> Entrys
         {
@@ -274,7 +276,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version.
+        /// The IP version of the prefix list. Value:-**IPV4**:IPv4 version.-**IPV6**:IPv6 version. Valid values: `IPV4`, `IPV6`.
         /// </summary>
         [Input("ipVersion")]
         public Input<string>? IpVersion { get; set; }
@@ -304,7 +306,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? PrefixListDescription { get; set; }
 
         /// <summary>
-        /// The ID of the query Prefix List.
+        /// (String) The instance ID of the prefix list.
         /// </summary>
         [Input("prefixListId")]
         public Input<string>? PrefixListId { get; set; }
@@ -322,13 +324,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
+        /// (String) The share type of the prefix list. Value:-**Shared**: indicates that the prefix list is a Shared prefix list.-Null: indicates that the prefix list is not a shared prefix list.
         /// </summary>
         [Input("shareType")]
         public Input<string>? ShareType { get; set; }
 
         /// <summary>
-        /// Resource attribute fields that represent the status of the resource.
+        /// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

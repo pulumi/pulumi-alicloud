@@ -139,14 +139,14 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * Filter the results based on their family name. For example: &#39;ecs.n4&#39;.
+     * Filter the results based on their family name. For example: `ecs.n4`.
      * 
      */
     @Import(name="instanceTypeFamily")
     private @Nullable Output<String> instanceTypeFamily;
 
     /**
-     * @return Filter the results based on their family name. For example: &#39;ecs.n4&#39;.
+     * @return Filter the results based on their family name. For example: `ecs.n4`.
      * 
      */
     public Optional<Output<String>> instanceTypeFamily() {
@@ -154,14 +154,14 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * If true, outdated instance types are included in the results. Default to false.
+     * If true, outdated instance types are included in the results. Default to `false`.
      * 
      */
     @Import(name="isOutdated")
     private @Nullable Output<Boolean> isOutdated;
 
     /**
-     * @return If true, outdated instance types are included in the results. Default to false.
+     * @return If true, outdated instance types are included in the results. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> isOutdated() {
@@ -201,14 +201,18 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+     * The minimum number of IPv6 addresses per ENI.
+     * 
+     * &gt; **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
      * 
      */
     @Import(name="minimumEniIpv6AddressQuantity")
     private @Nullable Output<Integer> minimumEniIpv6AddressQuantity;
 
     /**
-     * @return The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+     * @return The minimum number of IPv6 addresses per ENI.
+     * 
+     * &gt; **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
      * 
      */
     public Optional<Output<Integer>> minimumEniIpv6AddressQuantity() {
@@ -216,14 +220,18 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
     }
 
     /**
-     * The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+     * The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+     * 
+     * &gt; **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
      * 
      */
     @Import(name="minimumEniPrivateIpAddressQuantity")
     private @Nullable Output<Integer> minimumEniPrivateIpAddressQuantity;
 
     /**
-     * @return The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+     * @return The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+     * 
+     * &gt; **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
      * 
      */
     public Optional<Output<Integer>> minimumEniPrivateIpAddressQuantity() {
@@ -292,7 +300,8 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
 
     /**
      * Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-     * **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+     * 
+     * &gt; **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
      * 
      */
     @Import(name="systemDiskCategory")
@@ -300,7 +309,8 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
 
     /**
      * @return Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-     * **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+     * 
+     * &gt; **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
      * 
      */
     public Optional<Output<String>> systemDiskCategory() {
@@ -518,7 +528,7 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param instanceTypeFamily Filter the results based on their family name. For example: &#39;ecs.n4&#39;.
+         * @param instanceTypeFamily Filter the results based on their family name. For example: `ecs.n4`.
          * 
          * @return builder
          * 
@@ -529,7 +539,7 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param instanceTypeFamily Filter the results based on their family name. For example: &#39;ecs.n4&#39;.
+         * @param instanceTypeFamily Filter the results based on their family name. For example: `ecs.n4`.
          * 
          * @return builder
          * 
@@ -539,7 +549,7 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param isOutdated If true, outdated instance types are included in the results. Default to false.
+         * @param isOutdated If true, outdated instance types are included in the results. Default to `false`.
          * 
          * @return builder
          * 
@@ -550,7 +560,7 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param isOutdated If true, outdated instance types are included in the results. Default to false.
+         * @param isOutdated If true, outdated instance types are included in the results. Default to `false`.
          * 
          * @return builder
          * 
@@ -604,7 +614,9 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param minimumEniIpv6AddressQuantity The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+         * @param minimumEniIpv6AddressQuantity The minimum number of IPv6 addresses per ENI.
+         * 
+         * &gt; **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
          * 
          * @return builder
          * 
@@ -615,7 +627,9 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param minimumEniIpv6AddressQuantity The minimum number of IPv6 addresses per ENI. **Note:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
+         * @param minimumEniIpv6AddressQuantity The minimum number of IPv6 addresses per ENI.
+         * 
+         * &gt; **NOTE:** If an instance type supports fewer IPv6 addresses per ENI than the specified value, information about the instance type is not queried.
          * 
          * @return builder
          * 
@@ -625,7 +639,9 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param minimumEniPrivateIpAddressQuantity The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+         * @param minimumEniPrivateIpAddressQuantity The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+         * 
+         * &gt; **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
          * 
          * @return builder
          * 
@@ -636,7 +652,9 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param minimumEniPrivateIpAddressQuantity The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications. **Note:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
+         * @param minimumEniPrivateIpAddressQuantity The minimum expected IPv4 address upper limit of a single ENI when querying instance specifications.
+         * 
+         * &gt; **NOTE:** If an instance type supports fewer IPv4 addresses per ENI than the specified value, information about the instance type is not queried.
          * 
          * @return builder
          * 
@@ -731,7 +749,8 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
 
         /**
          * @param systemDiskCategory Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-         * **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+         * 
+         * &gt; **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
          * 
          * @return builder
          * 
@@ -743,7 +762,8 @@ public final class GetInstanceTypesArgs extends com.pulumi.resources.InvokeArgs 
 
         /**
          * @param systemDiskCategory Filter the results by system disk category. Valid values: `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `cloudEssdEntry`, `cloudAuto`.
-         * **NOTE**: Its default value `cloudEfficiency` has been removed from the version v1.150.0.
+         * 
+         * &gt; **NOTE:** Its default value `cloudEfficiency` has been removed from the version v1.150.0.
          * 
          * @return builder
          * 

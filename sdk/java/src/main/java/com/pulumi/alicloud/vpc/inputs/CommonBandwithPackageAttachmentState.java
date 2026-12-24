@@ -18,6 +18,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
 
     /**
      * The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+     * 
      * &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
      * 
      */
@@ -26,6 +27,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
 
     /**
      * @return The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+     * 
      * &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
      * 
      */
@@ -93,14 +95,14 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
     }
 
     /**
-     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+     * The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
      * 
      */
     @Import(name="ipType")
     private @Nullable Output<String> ipType;
 
     /**
-     * @return The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+     * @return The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
      * 
      */
     public Optional<Output<String>> ipType() {
@@ -108,14 +110,14 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
     }
 
     /**
-     * The status of the Internet Shared Bandwidth instance.
+     * (String) The status of the Internet Shared Bandwidth instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Internet Shared Bandwidth instance.
+     * @return (String) The status of the Internet Shared Bandwidth instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -153,6 +155,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
 
         /**
          * @param bandwidthPackageBandwidth The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+         * 
          * &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
          * 
          * @return builder
@@ -165,6 +168,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
 
         /**
          * @param bandwidthPackageBandwidth The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+         * 
          * &gt; **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
          * 
          * @return builder
@@ -252,7 +256,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
         }
 
         /**
-         * @param ipType The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+         * @param ipType The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
          * 
          * @return builder
          * 
@@ -263,7 +267,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
         }
 
         /**
-         * @param ipType The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+         * @param ipType The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
          * 
          * @return builder
          * 
@@ -273,7 +277,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
         }
 
         /**
-         * @param status The status of the Internet Shared Bandwidth instance.
+         * @param status (String) The status of the Internet Shared Bandwidth instance.
          * 
          * @return builder
          * 
@@ -284,7 +288,7 @@ public final class CommonBandwithPackageAttachmentState extends com.pulumi.resou
         }
 
         /**
-         * @param status The status of the Internet Shared Bandwidth instance.
+         * @param status (String) The status of the Internet Shared Bandwidth instance.
          * 
          * @return builder
          * 

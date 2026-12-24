@@ -154,25 +154,25 @@ type GetServiceMetricAlarmRulesArgs struct {
 
 // A collection of values returned by getServiceMetricAlarmRules.
 type GetServiceMetricAlarmRulesResult struct {
-	// The monitoring dimensions for the specified resource.
+	// (String) The monitoring dimensions for the specified resource.
 	Dimensions    *string `pulumi:"dimensions"`
 	EnableDetails *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Metric Alarm Rule IDs.
+	// (List) A list of Metric Alarm Rule IDs.
 	Ids []string `pulumi:"ids"`
-	// The ID of the alarm rule.
+	// (String) The ID of the alarm rule.
 	MetricAlarmRuleId *string `pulumi:"metricAlarmRuleId"`
-	// The name of the metric.
+	// (String) The name of the cloud service metric.
 	MetricName *string `pulumi:"metricName"`
-	// The namespace of the cloud service metric data.
+	// (String) The namespace of the cloud service metric data.
 	Namespace  *string `pulumi:"namespace"`
 	OutputFile *string `pulumi:"outputFile"`
-	// Alert rule name.
+	// (String) Alert rule name.
 	RuleName *string `pulumi:"ruleName"`
-	// A list of Metric Alarm Rule Entries. Each element contains the following attributes:
+	// A list of Metric Alarm Rule Entries.
 	Rules []GetServiceMetricAlarmRulesRule `pulumi:"rules"`
-	// The enabled status of the alarm rule.
+	// (Bool) The enabled status of the alarm rule.
 	Status *bool `pulumi:"status"`
 }
 
@@ -237,7 +237,7 @@ func (o GetServiceMetricAlarmRulesResultOutput) ToGetServiceMetricAlarmRulesResu
 	return o
 }
 
-// The monitoring dimensions for the specified resource.
+// (String) The monitoring dimensions for the specified resource.
 func (o GetServiceMetricAlarmRulesResultOutput) Dimensions() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) *string { return v.Dimensions }).(pulumi.StringPtrOutput)
 }
@@ -251,22 +251,22 @@ func (o GetServiceMetricAlarmRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Metric Alarm Rule IDs.
+// (List) A list of Metric Alarm Rule IDs.
 func (o GetServiceMetricAlarmRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the alarm rule.
+// (String) The ID of the alarm rule.
 func (o GetServiceMetricAlarmRulesResultOutput) MetricAlarmRuleId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) *string { return v.MetricAlarmRuleId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the metric.
+// (String) The name of the cloud service metric.
 func (o GetServiceMetricAlarmRulesResultOutput) MetricName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) *string { return v.MetricName }).(pulumi.StringPtrOutput)
 }
 
-// The namespace of the cloud service metric data.
+// (String) The namespace of the cloud service metric data.
 func (o GetServiceMetricAlarmRulesResultOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) *string { return v.Namespace }).(pulumi.StringPtrOutput)
 }
@@ -275,17 +275,17 @@ func (o GetServiceMetricAlarmRulesResultOutput) OutputFile() pulumi.StringPtrOut
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Alert rule name.
+// (String) Alert rule name.
 func (o GetServiceMetricAlarmRulesResultOutput) RuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) *string { return v.RuleName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Metric Alarm Rule Entries. Each element contains the following attributes:
+// A list of Metric Alarm Rule Entries.
 func (o GetServiceMetricAlarmRulesResultOutput) Rules() GetServiceMetricAlarmRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) []GetServiceMetricAlarmRulesRule { return v.Rules }).(GetServiceMetricAlarmRulesRuleArrayOutput)
 }
 
-// The enabled status of the alarm rule.
+// (Bool) The enabled status of the alarm rule.
 func (o GetServiceMetricAlarmRulesResultOutput) Status() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetServiceMetricAlarmRulesResult) *bool { return v.Status }).(pulumi.BoolPtrOutput)
 }

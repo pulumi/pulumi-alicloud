@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:**  Available in 1.85.0+.
+ * > **NOTE:** Available since v1.85.0.
  *
  * ## Example Usage
  *
@@ -56,7 +56,7 @@ export interface GetAlidnsDomainGroupsArgs {
  */
 export interface GetAlidnsDomainGroupsResult {
     /**
-     * A list of instances. Each element contains the following attributes:
+     * A list of instances.
      */
     readonly groups: outputs.dns.GetAlidnsDomainGroupsGroup[];
     /**
@@ -64,12 +64,12 @@ export interface GetAlidnsDomainGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of instance IDs.
+     * (List) A list of instance IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of domain group names.
+     * (List) A list of domain group names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -77,7 +77,7 @@ export interface GetAlidnsDomainGroupsResult {
 /**
  * This data source provides a list of Alidns Domain Groups in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:**  Available in 1.85.0+.
+ * > **NOTE:** Available since v1.85.0.
  *
  * ## Example Usage
  *

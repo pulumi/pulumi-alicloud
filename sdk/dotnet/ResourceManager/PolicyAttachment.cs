@@ -38,14 +38,14 @@ namespace Pulumi.AliCloud.ResourceManager
     ///     var examplePolicy = new AliCloud.ResourceManager.Policy("example", new()
     ///     {
     ///         PolicyName = name,
-    ///         PolicyDocument = @"\t\t{
-    /// \t\t\t\""Statement\"": [{
-    /// \t\t\t\t\""Action\"": [\""oss:*\""],
-    /// \t\t\t\t\""Effect\"": \""Allow\"",
-    /// \t\t\t\t\""Resource\"": [\""acs:oss:*:*:*\""]
-    /// \t\t\t}],
-    /// \t\t\t\""Version\"": \""1\""
-    /// \t\t}
+    ///         PolicyDocument = @"  {
+    ///    \""Statement\"": [{
+    ///     \""Action\"": [\""oss:*\""],
+    ///     \""Effect\"": \""Allow\"",
+    ///     \""Resource\"": [\""acs:oss:*:*:*\""]
+    ///    }],
+    ///    \""Version\"": \""1\""
+    ///   }
     /// ",
     ///     });
     /// 

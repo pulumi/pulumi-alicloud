@@ -17,14 +17,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesResult {
     /**
-     * @return The architecture type of the instance.
+     * @return (String) The architecture type of the instance.
      * 
      */
     private @Nullable String architectureType;
     private @Nullable String editionType;
     private @Nullable Boolean enableDetails;
     /**
-     * @return The engine version of the instance.
+     * @return (String) The engine version of the instance.
      * 
      */
     private @Nullable String engineVersion;
@@ -36,81 +36,81 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of KVStore Instance IDs.
+     * @return (List) A list of KVStore Instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
+     * @return (String) Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
      * 
      */
     private @Nullable String instanceClass;
     /**
-     * @return Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
+     * @return (String) Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
      * 
      */
     private @Nullable String instanceType;
     /**
-     * @return A list of KVStore Instances. Its every element contains the following attributes:
+     * @return A list of KVStore Instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of KVStore Instance names.
+     * @return (List) A list of KVStore Instance names.
      * 
      */
     private List<String> names;
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     private @Nullable String networkType;
     private @Nullable String outputFile;
     /**
-     * @return Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+     * @return (String) Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
      * 
      */
     private @Nullable String paymentType;
     /**
-     * @return The ID of the resource group to which the instance belongs.
+     * @return (String) The ID of the resource group to which the instance belongs.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
+     * @return (String) The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
      * 
      */
     private @Nullable String searchKey;
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return VPC ID the instance belongs to.
+     * @return (String) VPC ID the instance belongs to.
      * 
      */
     private @Nullable String vpcId;
     /**
-     * @return VSwitch ID the instance belongs to.
+     * @return (String) VSwitch ID the instance belongs to.
      * 
      */
     private @Nullable String vswitchId;
     /**
-     * @return The ID of zone.
+     * @return (String) The ID of zone.
      * 
      */
     private @Nullable String zoneId;
 
     private GetInstancesResult() {}
     /**
-     * @return The architecture type of the instance.
+     * @return (String) The architecture type of the instance.
      * 
      */
     public Optional<String> architectureType() {
@@ -123,7 +123,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return The engine version of the instance.
+     * @return (String) The engine version of the instance.
      * 
      */
     public Optional<String> engineVersion() {
@@ -143,28 +143,28 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of KVStore Instance IDs.
+     * @return (List) A list of KVStore Instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
+     * @return (String) Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
      * 
      */
     public Optional<String> instanceClass() {
         return Optional.ofNullable(this.instanceClass);
     }
     /**
-     * @return Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
+     * @return (String) Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
      * 
      */
     public Optional<String> instanceType() {
         return Optional.ofNullable(this.instanceType);
     }
     /**
-     * @return A list of KVStore Instances. Its every element contains the following attributes:
+     * @return A list of KVStore Instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -174,14 +174,14 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of KVStore Instance names.
+     * @return (List) A list of KVStore Instance names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return The network type of the instance.
+     * @return (String) The network type of the instance.
      * 
      */
     public Optional<String> networkType() {
@@ -191,56 +191,56 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+     * @return (String) Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
      * 
      */
     public Optional<String> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
     /**
-     * @return The ID of the resource group to which the instance belongs.
+     * @return (String) The ID of the resource group to which the instance belongs.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
+     * @return (String) The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
      * 
      */
     public Optional<String> searchKey() {
         return Optional.ofNullable(this.searchKey);
     }
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return VPC ID the instance belongs to.
+     * @return (String) VPC ID the instance belongs to.
      * 
      */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }
     /**
-     * @return VSwitch ID the instance belongs to.
+     * @return (String) VSwitch ID the instance belongs to.
      * 
      */
     public Optional<String> vswitchId() {
         return Optional.ofNullable(this.vswitchId);
     }
     /**
-     * @return The ID of zone.
+     * @return (String) The ID of zone.
      * 
      */
     public Optional<String> zoneId() {

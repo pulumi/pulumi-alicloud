@@ -21,8 +21,12 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "alicloud:dts/checkJob:CheckJob":
+		r = &CheckJob{}
 	case "alicloud:dts/consumerChannel:ConsumerChannel":
 		r = &ConsumerChannel{}
+	case "alicloud:dts/gadInstance:GadInstance":
+		r = &GadInstance{}
 	case "alicloud:dts/instance:Instance":
 		r = &Instance{}
 	case "alicloud:dts/jobMonitorRule:JobMonitorRule":
@@ -52,7 +56,17 @@ func init() {
 	}
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"dts/checkJob",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"dts/consumerChannel",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"dts/gadInstance",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

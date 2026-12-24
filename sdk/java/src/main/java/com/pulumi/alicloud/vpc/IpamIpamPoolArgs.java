@@ -117,7 +117,7 @@ public final class IpamIpamPoolArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     @Import(name="ipamPoolDescription")
@@ -125,7 +125,7 @@ public final class IpamIpamPoolArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The description of the IPAM address pool.
-     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+     * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
      * 
      */
     public Optional<Output<String>> ipamPoolDescription() {
@@ -412,7 +412,7 @@ public final class IpamIpamPoolArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamPoolDescription The description of the IPAM address pool.
-         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class IpamIpamPoolArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param ipamPoolDescription The description of the IPAM address pool.
-         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with &#39;http:// &#39;or &#39;https. If it is not filled in, it is empty. The default value is empty.
+         * It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
          * 
          * @return builder
          * 

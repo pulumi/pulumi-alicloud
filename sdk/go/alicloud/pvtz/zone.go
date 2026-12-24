@@ -59,26 +59,28 @@ type Zone struct {
 
 	// The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
 	DnsGroup pulumi.StringOutput `pulumi:"dnsGroup"`
-	// Whether the Private Zone is ptr.
+	// (Bool) Whether the Private Zone is ptr.
 	IsPtr pulumi.BoolOutput `pulumi:"isPtr"`
-	// The language. Valid values: "zh", "en", "jp".
+	// The language. Valid values: `zh`, `en`, `jp`.
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
-	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
 	// The recursive DNS proxy. Valid values:
 	// - ZONE: indicates that the recursive DNS proxy is disabled.
-	// - RECORD: indicates that the recursive DNS proxy is enabled.
-	//   Default to "ZONE".
+	// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+	//   Default to `ZONE`.
 	ProxyPattern pulumi.StringPtrOutput `pulumi:"proxyPattern"`
-	// The count of the Private Zone Record.
+	// (Int) The count of the Private Zone Record.
 	RecordCount pulumi.IntOutput `pulumi:"recordCount"`
 	// The remark of the Private Zone.
 	Remark pulumi.StringPtrOutput `pulumi:"remark"`
 	// The Id of resource group which the Private Zone belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+	// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+	//
+	// > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
 	SyncStatus pulumi.StringPtrOutput `pulumi:"syncStatus"`
 	// The tags of the Private Zone.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -86,7 +88,7 @@ type Zone struct {
 	UserClientIp pulumi.StringPtrOutput `pulumi:"userClientIp"`
 	// The user information of the host synchronization task. See `userInfo` below.
 	UserInfos ZoneUserInfoArrayOutput `pulumi:"userInfos"`
-	// The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+	// The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
 	ZoneName pulumi.StringOutput `pulumi:"zoneName"`
 }
 
@@ -122,26 +124,28 @@ func GetZone(ctx *pulumi.Context,
 type zoneState struct {
 	// The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
 	DnsGroup *string `pulumi:"dnsGroup"`
-	// Whether the Private Zone is ptr.
+	// (Bool) Whether the Private Zone is ptr.
 	IsPtr *bool `pulumi:"isPtr"`
-	// The language. Valid values: "zh", "en", "jp".
+	// The language. Valid values: `zh`, `en`, `jp`.
 	Lang *string `pulumi:"lang"`
-	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
 	Name *string `pulumi:"name"`
 	// The recursive DNS proxy. Valid values:
 	// - ZONE: indicates that the recursive DNS proxy is disabled.
-	// - RECORD: indicates that the recursive DNS proxy is enabled.
-	//   Default to "ZONE".
+	// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+	//   Default to `ZONE`.
 	ProxyPattern *string `pulumi:"proxyPattern"`
-	// The count of the Private Zone Record.
+	// (Int) The count of the Private Zone Record.
 	RecordCount *int `pulumi:"recordCount"`
 	// The remark of the Private Zone.
 	Remark *string `pulumi:"remark"`
 	// The Id of resource group which the Private Zone belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+	// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+	//
+	// > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
 	SyncStatus *string `pulumi:"syncStatus"`
 	// The tags of the Private Zone.
 	Tags map[string]string `pulumi:"tags"`
@@ -149,33 +153,35 @@ type zoneState struct {
 	UserClientIp *string `pulumi:"userClientIp"`
 	// The user information of the host synchronization task. See `userInfo` below.
 	UserInfos []ZoneUserInfo `pulumi:"userInfos"`
-	// The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+	// The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
 	ZoneName *string `pulumi:"zoneName"`
 }
 
 type ZoneState struct {
 	// The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
 	DnsGroup pulumi.StringPtrInput
-	// Whether the Private Zone is ptr.
+	// (Bool) Whether the Private Zone is ptr.
 	IsPtr pulumi.BoolPtrInput
-	// The language. Valid values: "zh", "en", "jp".
+	// The language. Valid values: `zh`, `en`, `jp`.
 	Lang pulumi.StringPtrInput
-	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
 	Name pulumi.StringPtrInput
 	// The recursive DNS proxy. Valid values:
 	// - ZONE: indicates that the recursive DNS proxy is disabled.
-	// - RECORD: indicates that the recursive DNS proxy is enabled.
-	//   Default to "ZONE".
+	// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+	//   Default to `ZONE`.
 	ProxyPattern pulumi.StringPtrInput
-	// The count of the Private Zone Record.
+	// (Int) The count of the Private Zone Record.
 	RecordCount pulumi.IntPtrInput
 	// The remark of the Private Zone.
 	Remark pulumi.StringPtrInput
 	// The Id of resource group which the Private Zone belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+	// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+	//
+	// > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
 	SyncStatus pulumi.StringPtrInput
 	// The tags of the Private Zone.
 	Tags pulumi.StringMapInput
@@ -183,7 +189,7 @@ type ZoneState struct {
 	UserClientIp pulumi.StringPtrInput
 	// The user information of the host synchronization task. See `userInfo` below.
 	UserInfos ZoneUserInfoArrayInput
-	// The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+	// The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
 	ZoneName pulumi.StringPtrInput
 }
 
@@ -200,22 +206,24 @@ func ZoneExists(ctx *pulumi.Context,
 type zoneArgs struct {
 	// The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
 	DnsGroup *string `pulumi:"dnsGroup"`
-	// The language. Valid values: "zh", "en", "jp".
+	// The language. Valid values: `zh`, `en`, `jp`.
 	Lang *string `pulumi:"lang"`
-	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
 	Name *string `pulumi:"name"`
 	// The recursive DNS proxy. Valid values:
 	// - ZONE: indicates that the recursive DNS proxy is disabled.
-	// - RECORD: indicates that the recursive DNS proxy is enabled.
-	//   Default to "ZONE".
+	// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+	//   Default to `ZONE`.
 	ProxyPattern *string `pulumi:"proxyPattern"`
 	// The remark of the Private Zone.
 	Remark *string `pulumi:"remark"`
 	// The Id of resource group which the Private Zone belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+	// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+	//
+	// > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
 	SyncStatus *string `pulumi:"syncStatus"`
 	// The tags of the Private Zone.
 	Tags map[string]string `pulumi:"tags"`
@@ -223,7 +231,7 @@ type zoneArgs struct {
 	UserClientIp *string `pulumi:"userClientIp"`
 	// The user information of the host synchronization task. See `userInfo` below.
 	UserInfos []ZoneUserInfo `pulumi:"userInfos"`
-	// The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+	// The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
 	ZoneName *string `pulumi:"zoneName"`
 }
 
@@ -231,22 +239,24 @@ type zoneArgs struct {
 type ZoneArgs struct {
 	// The built-in authoritative location zone of the Private Zone. Valid values: `NORMAL_ZONE` (normal zone) and `FAST_ZONE` (fast zone). If not specified, the system uses the account default (accounts opened after April 30, 2025 default to `FAST_ZONE`). Updating this field switches the zone from `NORMAL_ZONE` to `FAST_ZONE`; the reverse direction (`FAST_ZONE` > `NORMAL_ZONE`) is not supported by the API.
 	DnsGroup pulumi.StringPtrInput
-	// The language. Valid values: "zh", "en", "jp".
+	// The language. Valid values: `zh`, `en`, `jp`.
 	Lang pulumi.StringPtrInput
-	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+	// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
 	Name pulumi.StringPtrInput
 	// The recursive DNS proxy. Valid values:
 	// - ZONE: indicates that the recursive DNS proxy is disabled.
-	// - RECORD: indicates that the recursive DNS proxy is enabled.
-	//   Default to "ZONE".
+	// - `RECORD`: indicates that the recursive DNS proxy is enabled.
+	//   Default to `ZONE`.
 	ProxyPattern pulumi.StringPtrInput
 	// The remark of the Private Zone.
 	Remark pulumi.StringPtrInput
 	// The Id of resource group which the Private Zone belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+	// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+	//
+	// > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
 	SyncStatus pulumi.StringPtrInput
 	// The tags of the Private Zone.
 	Tags pulumi.StringMapInput
@@ -254,7 +264,7 @@ type ZoneArgs struct {
 	UserClientIp pulumi.StringPtrInput
 	// The user information of the host synchronization task. See `userInfo` below.
 	UserInfos ZoneUserInfoArrayInput
-	// The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+	// The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
 	ZoneName pulumi.StringPtrInput
 }
 
@@ -350,17 +360,17 @@ func (o ZoneOutput) DnsGroup() pulumi.StringOutput {
 	return o.ApplyT(func(v *Zone) pulumi.StringOutput { return v.DnsGroup }).(pulumi.StringOutput)
 }
 
-// Whether the Private Zone is ptr.
+// (Bool) Whether the Private Zone is ptr.
 func (o ZoneOutput) IsPtr() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Zone) pulumi.BoolOutput { return v.IsPtr }).(pulumi.BoolOutput)
 }
 
-// The language. Valid values: "zh", "en", "jp".
+// The language. Valid values: `zh`, `en`, `jp`.
 func (o ZoneOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Zone) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use 'zone_name' instead.
+// The name of the Private Zone. The `name` has been deprecated from provider version 1.107.0. Please use `zoneName` instead.
 //
 // Deprecated: Field 'name' has been deprecated from version 1.107.0. Use 'zone_name' instead.
 func (o ZoneOutput) Name() pulumi.StringOutput {
@@ -369,13 +379,13 @@ func (o ZoneOutput) Name() pulumi.StringOutput {
 
 // The recursive DNS proxy. Valid values:
 //   - ZONE: indicates that the recursive DNS proxy is disabled.
-//   - RECORD: indicates that the recursive DNS proxy is enabled.
-//     Default to "ZONE".
+//   - `RECORD`: indicates that the recursive DNS proxy is enabled.
+//     Default to `ZONE`.
 func (o ZoneOutput) ProxyPattern() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Zone) pulumi.StringPtrOutput { return v.ProxyPattern }).(pulumi.StringPtrOutput)
 }
 
-// The count of the Private Zone Record.
+// (Int) The count of the Private Zone Record.
 func (o ZoneOutput) RecordCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Zone) pulumi.IntOutput { return v.RecordCount }).(pulumi.IntOutput)
 }
@@ -390,7 +400,9 @@ func (o ZoneOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Zone) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the host synchronization task. Valid values:  `ON`,`OFF`. **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
+// The status of the host synchronization task. Valid values:  `ON`,`OFF`.
+//
+// > **NOTE:** You can update the `syncStatus` to enable/disable the host synchronization task.
 func (o ZoneOutput) SyncStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Zone) pulumi.StringPtrOutput { return v.SyncStatus }).(pulumi.StringPtrOutput)
 }
@@ -410,7 +422,7 @@ func (o ZoneOutput) UserInfos() ZoneUserInfoArrayOutput {
 	return o.ApplyT(func(v *Zone) ZoneUserInfoArrayOutput { return v.UserInfos }).(ZoneUserInfoArrayOutput)
 }
 
-// The zoneName of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
+// The `zoneName` of the Private Zone. The `zoneName` is required when the value of the `name`  is Empty.
 func (o ZoneOutput) ZoneName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Zone) pulumi.StringOutput { return v.ZoneName }).(pulumi.StringOutput)
 }

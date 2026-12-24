@@ -14,71 +14,71 @@ namespace Pulumi.AliCloud.Ebs.Outputs
     public sealed class GetDiskReplicaGroupsGroupResult
     {
         /// <summary>
-        /// The description of the consistent replication group.
+        /// (String) The description of the consistent replication group.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the region to which the disaster recovery site belongs.
+        /// (String) The ID of the region to which the disaster recovery site belongs.
         /// </summary>
         public readonly string DestinationRegionId;
         /// <summary>
-        /// The ID of the zone to which the disaster recovery site belongs.
+        /// (String) The ID of the zone to which the disaster recovery site belongs.
         /// </summary>
         public readonly string DestinationZoneId;
         /// <summary>
-        /// Whether to enable replication time control.
+        /// (Bool) Whether to enable replication time control.
         /// </summary>
         public readonly bool EnableRtc;
         /// <summary>
-        /// Consistent replication group name.
+        /// (String) Consistent replication group name.
         /// </summary>
         public readonly string GroupName;
         /// <summary>
-        /// The ID of the Disk Replica Group.
+        /// (String) The ID of the Disk Replica Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The most recent recovery point time of the replication pair-consistent group.
+        /// (String) The most recent recovery point time of the replication pair-consistent group.
         /// </summary>
         public readonly string LastRecoverPoint;
         /// <summary>
-        /// The initial source region of the replication group.
+        /// (String) The initial source region of the replication group.
         /// </summary>
         public readonly string PrimaryRegion;
         /// <summary>
-        /// The initial source available area of the replication group.
+        /// (String) The initial source available area of the replication group.
         /// </summary>
         public readonly string PrimaryZone;
         /// <summary>
-        /// The ID of the consistent replication group.
+        /// (String) The ID of the consistent replication group.
         /// </summary>
         public readonly string ReplicaGroupId;
         /// <summary>
-        /// The recovery point objective (RPO) of the replication pair-consistent group.
+        /// (Int) The recovery point objective (RPO) of the replication pair-consistent group.
         /// </summary>
         public readonly int Rpo;
         /// <summary>
-        /// Site information sources for replication pairs and consistent replication groups.
+        /// (String) Site information sources for replication pairs and consistent replication groups.
         /// </summary>
         public readonly string Site;
         /// <summary>
-        /// The ID of the region to which the production site belongs.
+        /// (String) The ID of the region to which the production site belongs.
         /// </summary>
         public readonly string SourceRegionId;
         /// <summary>
-        /// The ID of the zone to which the production site belongs.
+        /// (String) The ID of the zone to which the production site belongs.
         /// </summary>
         public readonly string SourceZoneId;
         /// <summary>
-        /// The initial destination region of the replication group.
+        /// (String) The initial destination region of the replication group.
         /// </summary>
         public readonly string StandbyRegion;
         /// <summary>
-        /// The initial destination zone of the replication group.
+        /// (String) The initial destination zone of the replication group.
         /// </summary>
         public readonly string StandbyZone;
         /// <summary>
-        /// The status of the consistent replication group. Possible values:
+        /// (String) The status of the consistent replication group. Possible values:
         /// </summary>
         public readonly string Status;
 

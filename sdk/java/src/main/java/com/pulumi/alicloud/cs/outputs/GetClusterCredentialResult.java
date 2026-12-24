@@ -21,17 +21,17 @@ public final class GetClusterCredentialResult {
      */
     private List<GetClusterCredentialCertificateAuthority> certificateAuthorities;
     /**
-     * @return The id of target cluster.
+     * @return (String) The id of target cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return The name of target cluster.
+     * @return (String) The name of target cluster.
      * 
      */
     private String clusterName;
     /**
-     * @return Expiration time of kube config. Format: UTC time in rfc3339.
+     * @return (String) Expiration time of kube config. Format: UTC time in rfc3339.
      * 
      */
     private String expiration;
@@ -41,7 +41,7 @@ public final class GetClusterCredentialResult {
      */
     private String id;
     /**
-     * @return (Sensitive) The kube config to use to authenticate with the cluster.
+     * @return (Sensitive, String) The kube config to use to authenticate with the cluster.
      * 
      */
     private String kubeConfig;
@@ -57,21 +57,21 @@ public final class GetClusterCredentialResult {
         return this.certificateAuthorities;
     }
     /**
-     * @return The id of target cluster.
+     * @return (String) The id of target cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The name of target cluster.
+     * @return (String) The name of target cluster.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
     /**
-     * @return Expiration time of kube config. Format: UTC time in rfc3339.
+     * @return (String) Expiration time of kube config. Format: UTC time in rfc3339.
      * 
      */
     public String expiration() {
@@ -85,7 +85,7 @@ public final class GetClusterCredentialResult {
         return this.id;
     }
     /**
-     * @return (Sensitive) The kube config to use to authenticate with the cluster.
+     * @return (Sensitive, String) The kube config to use to authenticate with the cluster.
      * 
      */
     public String kubeConfig() {

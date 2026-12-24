@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<bool> BurstingEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<bool> DeleteWithInstance { get; private set; } = null!;
 
         /// <summary>
-        /// The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        /// The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `Https`.
         /// 
         /// &gt; **NOTE:** From version 1.281.0, `Description` can be modified.
         /// </summary>
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string?> PeriodUnit { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID. You can view the region ID through the DescribeRegions interface.
+        /// (String) The region ID. You can view the region ID through the DescribeRegions interface.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -183,16 +183,16 @@ namespace Pulumi.AliCloud.Rds
         public Output<int> Size { get; private set; } = null!;
 
         /// <summary>
-        /// The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-        /// - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-        /// - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        /// The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+        /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+        /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
         /// - Snapshots are not supported for creating elastic temporary disks.
         /// </summary>
         [Output("snapshotId")]
         public Output<string?> SnapshotId { get; private set; } = null!;
 
         /// <summary>
-        /// Disk status.
+        /// (String) Disk status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -204,9 +204,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The method of expanding the disk. Value range:
-        /// offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-        /// online: online expansion, which can be completed without restarting the instance.
+        /// The method of expanding the disk. Supported values:
         /// </summary>
         [Output("type")]
         public Output<string?> Type { get; private set; } = null!;
@@ -288,7 +286,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<bool>? DeleteWithInstance { get; set; }
 
         /// <summary>
-        /// The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        /// The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `Https`.
         /// 
         /// &gt; **NOTE:** From version 1.281.0, `Description` can be modified.
         /// </summary>
@@ -370,9 +368,9 @@ namespace Pulumi.AliCloud.Rds
         public Input<int> Size { get; set; } = null!;
 
         /// <summary>
-        /// The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-        /// - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-        /// - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        /// The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+        /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+        /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
         /// - Snapshots are not supported for creating elastic temporary disks.
         /// </summary>
         [Input("snapshotId")]
@@ -391,9 +389,7 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The method of expanding the disk. Value range:
-        /// offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-        /// online: online expansion, which can be completed without restarting the instance.
+        /// The method of expanding the disk. Supported values:
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -431,7 +427,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<bool>? BurstingEnabled { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -443,7 +439,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<bool>? DeleteWithInstance { get; set; }
 
         /// <summary>
-        /// The disk description. It must be 2 to 256 characters in length and cannot start with 'http:// 'or 'https.
+        /// The disk description. It must be 2 to 256 characters in length and cannot start with `http://` or `Https`.
         /// 
         /// &gt; **NOTE:** From version 1.281.0, `Description` can be modified.
         /// </summary>
@@ -513,7 +509,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// The region ID. You can view the region ID through the DescribeRegions interface.
+        /// (String) The region ID. You can view the region ID through the DescribeRegions interface.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -531,16 +527,16 @@ namespace Pulumi.AliCloud.Rds
         public Input<int>? Size { get; set; }
 
         /// <summary>
-        /// The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The 'SnapshotId' parameter and the 'Size' parameter have the following limitations:
-        /// - If the snapshot capacity corresponding to the 'SnapshotId' parameter is greater than the set 'Size' parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
-        /// - If the snapshot capacity corresponding to the 'SnapshotId' parameter is less than the set 'Size' parameter value, the size of the cloud disk created is the specified 'Size' parameter value.
+        /// The snapshot used to create the cloud disk. Snapshots made on or before July 15, 2013 cannot be used to create cloud disks. The `SnapshotId` parameter and the `Size` parameter have the following limitations:
+        /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is greater than the set `Size` parameter value, the actual size of the cloud disk created is the size of the specified snapshot.
+        /// - If the snapshot capacity corresponding to the `SnapshotId` parameter is less than the set `Size` parameter value, the size of the cloud disk created is the specified `Size` parameter value.
         /// - Snapshots are not supported for creating elastic temporary disks.
         /// </summary>
         [Input("snapshotId")]
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// Disk status.
+        /// (String) Disk status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -558,9 +554,7 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The method of expanding the disk. Value range:
-        /// offline (default): offline expansion. After the expansion, the instance must be restarted to take effect.
-        /// online: online expansion, which can be completed without restarting the instance.
+        /// The method of expanding the disk. Supported values:
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

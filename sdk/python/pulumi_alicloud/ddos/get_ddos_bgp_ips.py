@@ -72,11 +72,17 @@ class GetDdosBgpIpsResult:
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the native protection enterprise instance to be operated.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter
     def ips(self) -> Sequence['outputs.GetDdosBgpIpsIpResult']:
+        """
+        A list of Ddos Bgp Ips.
+        """
         return pulumi.get(self, "ips")
 
     @_builtins.property
@@ -102,6 +108,9 @@ class GetDdosBgpIpsResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The current state of the IP address.
+        """
         return pulumi.get(self, "status")
 
 
@@ -133,7 +142,7 @@ def get_ddos_bgp_ips(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Ddos Bgp Ips of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.180.0+.
+    > **NOTE:** Available since v1.180.0.
 
     ## Example Usage
 
@@ -157,8 +166,6 @@ def get_ddos_bgp_ips(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_name: The product name. Valid Value:`ECS`, `SLB`, `EIP`, `WAF`.
     :param _builtins.str status: The current state of the IP address. Valid Value:
-           - normal: indicates normal (not attacked).
-           - hole_begin: indicates that you are in a black hole state.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -192,7 +199,7 @@ def get_ddos_bgp_ips_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     """
     This data source provides the Ddos Bgp Ips of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.180.0+.
+    > **NOTE:** Available since v1.180.0.
 
     ## Example Usage
 
@@ -216,8 +223,6 @@ def get_ddos_bgp_ips_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_bu
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str product_name: The product name. Valid Value:`ECS`, `SLB`, `EIP`, `WAF`.
     :param _builtins.str status: The current state of the IP address. Valid Value:
-           - normal: indicates normal (not attacked).
-           - hole_begin: indicates that you are in a black hole state.
     """
     __args__ = dict()
     __args__['ids'] = ids

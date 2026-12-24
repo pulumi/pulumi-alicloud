@@ -186,16 +186,16 @@ namespace Pulumi.AliCloud.Sddp
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Sddp Data Limits. Each element contains the following attributes:
+        /// A list of Sddp Data Limits.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDataLimitsLimitResult> Limits;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the data asset.
+        /// (String) The ID of the data asset.
         /// </summary>
         public readonly string? ParentId;
         /// <summary>
-        /// The type of the service to which the data asset belongs.
+        /// (String) The type of the service to which the data asset belongs.
         /// </summary>
         public readonly string? ResourceType;
 

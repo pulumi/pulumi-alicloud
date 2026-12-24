@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetServicesServiceLogConfig {
     /**
-     * @return Log Service store name.
+     * @return (String) Log Service store name.
      * 
      */
     private String logstore;
     /**
-     * @return Log Service project name.
+     * @return (String) Log Service project name.
      * 
      */
     private String project;
 
     private GetServicesServiceLogConfig() {}
     /**
-     * @return Log Service store name.
+     * @return (String) Log Service store name.
      * 
      */
     public String logstore() {
         return this.logstore;
     }
     /**
-     * @return Log Service project name.
+     * @return (String) Log Service project name.
      * 
      */
     public String project() {

@@ -15,7 +15,7 @@ import java.util.Objects;
 @CustomType
 public final class GetManagedKubernetesClustersCluster {
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     private String availabilityZone;
@@ -25,17 +25,17 @@ public final class GetManagedKubernetesClustersCluster {
      */
     private List<GetManagedKubernetesClustersClusterConnection> connections;
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     private String id;
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     private String name;
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     private String natGatewayId;
@@ -43,19 +43,19 @@ public final class GetManagedKubernetesClustersCluster {
      * @return (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    private GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig;
+    private List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs;
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     private String securityGroupId;
     /**
-     * @return (Available since v1.245.0) The state of cluster.
+     * @return (String, Available since v1.245.0) The state of cluster.
      * 
      */
     private String state;
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     private String vpcId;
@@ -67,7 +67,7 @@ public final class GetManagedKubernetesClustersCluster {
 
     private GetManagedKubernetesClustersCluster() {}
     /**
-     * @return The ID of availability zone.
+     * @return (String) The ID of availability zone.
      * 
      */
     public String availabilityZone() {
@@ -81,21 +81,21 @@ public final class GetManagedKubernetesClustersCluster {
         return this.connections;
     }
     /**
-     * @return ID of the node.
+     * @return (String) ID of the node.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Node name.
+     * @return (String) Node name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The ID of nat gateway used to launch kubernetes cluster.
+     * @return (String) The ID of nat gateway used to launch kubernetes cluster.
      * 
      */
     public String natGatewayId() {
@@ -105,25 +105,25 @@ public final class GetManagedKubernetesClustersCluster {
      * @return (Available since v1.245.0) Nested attribute containing RRSA related data for your cluster.
      * 
      */
-    public GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig() {
-        return this.rrsaConfig;
+    public List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs() {
+        return this.rrsaConfigs;
     }
     /**
-     * @return The ID of security group where the current cluster worker node is located.
+     * @return (String) The ID of security group where the current cluster worker node is located.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return (Available since v1.245.0) The state of cluster.
+     * @return (String, Available since v1.245.0) The state of cluster.
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return The ID of VPC where the current cluster is located.
+     * @return (String) The ID of VPC where the current cluster is located.
      * 
      */
     public String vpcId() {
@@ -151,7 +151,7 @@ public final class GetManagedKubernetesClustersCluster {
         private String id;
         private String name;
         private String natGatewayId;
-        private GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig;
+        private List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs;
         private String securityGroupId;
         private String state;
         private String vpcId;
@@ -164,7 +164,7 @@ public final class GetManagedKubernetesClustersCluster {
     	      this.id = defaults.id;
     	      this.name = defaults.name;
     	      this.natGatewayId = defaults.natGatewayId;
-    	      this.rrsaConfig = defaults.rrsaConfig;
+    	      this.rrsaConfigs = defaults.rrsaConfigs;
     	      this.securityGroupId = defaults.securityGroupId;
     	      this.state = defaults.state;
     	      this.vpcId = defaults.vpcId;
@@ -215,12 +215,15 @@ public final class GetManagedKubernetesClustersCluster {
             return this;
         }
         @CustomType.Setter
-        public Builder rrsaConfig(GetManagedKubernetesClustersClusterRrsaConfig rrsaConfig) {
-            if (rrsaConfig == null) {
-              throw new MissingRequiredPropertyException("GetManagedKubernetesClustersCluster", "rrsaConfig");
+        public Builder rrsaConfigs(List<GetManagedKubernetesClustersClusterRrsaConfig> rrsaConfigs) {
+            if (rrsaConfigs == null) {
+              throw new MissingRequiredPropertyException("GetManagedKubernetesClustersCluster", "rrsaConfigs");
             }
-            this.rrsaConfig = rrsaConfig;
+            this.rrsaConfigs = rrsaConfigs;
             return this;
+        }
+        public Builder rrsaConfigs(GetManagedKubernetesClustersClusterRrsaConfig... rrsaConfigs) {
+            return rrsaConfigs(List.of(rrsaConfigs));
         }
         @CustomType.Setter
         public Builder securityGroupId(String securityGroupId) {
@@ -264,7 +267,7 @@ public final class GetManagedKubernetesClustersCluster {
             _resultValue.id = id;
             _resultValue.name = name;
             _resultValue.natGatewayId = natGatewayId;
-            _resultValue.rrsaConfig = rrsaConfig;
+            _resultValue.rrsaConfigs = rrsaConfigs;
             _resultValue.securityGroupId = securityGroupId;
             _resultValue.state = state;
             _resultValue.vpcId = vpcId;

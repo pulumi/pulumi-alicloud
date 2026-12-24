@@ -373,7 +373,7 @@ namespace Pulumi.AliCloud.MongoDB
     public sealed class GetInstancesResult
     {
         /// <summary>
-        /// The zone ID of the instance.
+        /// (String) The zone ID of the instance.
         /// </summary>
         public readonly string? AvailabilityZone;
         public readonly bool? EnableDetails;
@@ -383,29 +383,29 @@ namespace Pulumi.AliCloud.MongoDB
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The instance type.
+        /// (String) The instance type.
         /// </summary>
         public readonly string? InstanceClass;
         /// <summary>
-        /// The instance architecture.
+        /// (String) The instance architecture.
         /// </summary>
         public readonly string? InstanceType;
         /// <summary>
-        /// A list of Instances. Each element contains the following attributes:
+        /// A list of Instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// (Available since v1.42.0) A list of Instance names.
+        /// (List, Available since v1.42.0) A list of Instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The instance status.
+        /// (String) The instance status.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// (Available since v1.66.0) The details of the resource tags.
+        /// (Map, Available since v1.66.0) The details of the resource tags.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

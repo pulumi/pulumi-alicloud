@@ -101,7 +101,7 @@ export class MetricStore extends pulumi.CustomResource {
      */
     declare public readonly autoSplit: pulumi.Output<boolean | undefined>;
     /**
-     * The time when the MetricStore was created.
+     * (Int) The time when the MetricStore was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -117,7 +117,7 @@ export class MetricStore extends pulumi.CustomResource {
      */
     declare public readonly infrequentAccessTtl: pulumi.Output<number | undefined>;
     /**
-     * The time when the MetricStore was last modified.
+     * (Int) The time when the MetricStore was last modified.
      */
     declare public /*out*/ readonly lastModifyTime: pulumi.Output<number>;
     /**
@@ -217,7 +217,7 @@ export interface MetricStoreState {
      */
     autoSplit?: pulumi.Input<boolean | undefined>;
     /**
-     * The time when the MetricStore was created.
+     * (Int) The time when the MetricStore was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface MetricStoreState {
      */
     infrequentAccessTtl?: pulumi.Input<number | undefined>;
     /**
-     * The time when the MetricStore was last modified.
+     * (Int) The time when the MetricStore was last modified.
      */
     lastModifyTime?: pulumi.Input<number | undefined>;
     /**

@@ -287,12 +287,12 @@ namespace Pulumi.AliCloud.ExpressConnect
     public sealed class GetRouterGrantAssociationsResult
     {
         /// <summary>
-        /// A list of Grant Associations. Each element contains the following attributes:
+        /// A list of Grant Associations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouterGrantAssociationsAssociationResult> Associations;
         public readonly string? CallerType;
         /// <summary>
-        /// The ID of the Express Connect Router instance.
+        /// (String) The ID of the Express Connect Router instance.
         /// </summary>
         public readonly string EcrId;
         /// <summary>
@@ -301,15 +301,15 @@ namespace Pulumi.AliCloud.ExpressConnect
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the authorized instance.
+        /// (String) The ID of the authorized instance.
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
-        /// The ID of the region to which the authorized instance belongs.
+        /// (String) The ID of the region to which the authorized instance belongs.
         /// </summary>
         public readonly string? InstanceRegionId;
         /// <summary>
-        /// The type of the network instance.
+        /// (String) The type of the network instance.
         /// </summary>
         public readonly string? InstanceType;
         public readonly string? OutputFile;

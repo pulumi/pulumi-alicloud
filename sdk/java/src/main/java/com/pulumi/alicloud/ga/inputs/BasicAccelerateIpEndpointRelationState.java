@@ -61,14 +61,14 @@ public final class BasicAccelerateIpEndpointRelationState extends com.pulumi.res
     }
 
     /**
-     * The status of the Basic Accelerate Ip Endpoint Relation.
+     * (String) The status of the Basic Accelerate Ip Endpoint Relation.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Basic Accelerate Ip Endpoint Relation.
+     * @return (String) The status of the Basic Accelerate Ip Endpoint Relation.
      * 
      */
     public Optional<Output<String>> status() {
@@ -166,7 +166,7 @@ public final class BasicAccelerateIpEndpointRelationState extends com.pulumi.res
         }
 
         /**
-         * @param status The status of the Basic Accelerate Ip Endpoint Relation.
+         * @param status (String) The status of the Basic Accelerate Ip Endpoint Relation.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class BasicAccelerateIpEndpointRelationState extends com.pulumi.res
         }
 
         /**
-         * @param status The status of the Basic Accelerate Ip Endpoint Relation.
+         * @param status (String) The status of the Basic Accelerate Ip Endpoint Relation.
          * 
          * @return builder
          * 

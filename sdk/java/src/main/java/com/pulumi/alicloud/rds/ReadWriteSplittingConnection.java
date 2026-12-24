@@ -146,28 +146,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:rds/readWriteSplittingConnection:ReadWriteSplittingConnection")
 public class ReadWriteSplittingConnection extends com.pulumi.resources.CustomResource {
     /**
-     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;rw&#39;.
+     * Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `rw`.
      * 
      */
     @Export(name="connectionPrefix", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> connectionPrefix;
 
     /**
-     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to &lt;instance_id&gt; + &#39;rw&#39;.
+     * @return Prefix of an Internet connection string. It must be checked for uniqueness. It may consist of lowercase letters, numbers, and underlines, and must start with a letter and have no more than 30 characters. Default to `&lt;instance_id&gt;` + `rw`.
      * 
      */
     public Output<Optional<String>> connectionPrefix() {
         return Codegen.optional(this.connectionPrefix);
     }
     /**
-     * Connection instance string.
+     * (String) Connection instance string.
      * 
      */
     @Export(name="connectionString", refs={String.class}, tree="[0]")
     private Output<String> connectionString;
 
     /**
-     * @return Connection instance string.
+     * @return (String) Connection instance string.
      * 
      */
     public Output<String> connectionString() {
@@ -202,42 +202,42 @@ public class ReadWriteSplittingConnection extends com.pulumi.resources.CustomRes
         return this.instanceId;
     }
     /**
-     * Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+     * Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
      * 
      */
     @Export(name="maxDelayTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxDelayTime;
 
     /**
-     * @return Delay threshold, in seconds. The value range is 0 to 7200. Default to 30. Read requests are not routed to the read-only instances with a delay greater than the threshold.
+     * @return Delay threshold, in seconds. The value range is 0 to 7200. Default to `30`. Read requests are not routed to the read-only instances with a delay greater than the threshold.
      * 
      */
     public Output<Integer> maxDelayTime() {
         return this.maxDelayTime;
     }
     /**
-     * Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+     * Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
      * 
      */
     @Export(name="port", refs={Integer.class}, tree="[0]")
     private Output<Integer> port;
 
     /**
-     * @return Intranet connection port. Valid value: [3001-3999]. Default to 3306.
+     * @return Intranet connection port. Valid value: `3001-3999`. Default to `3306`.
      * 
      */
     public Output<Integer> port() {
         return this.port;
     }
     /**
-     * Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when distributionType is set to Custom.
+     * Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when `distributionType` is set to Custom.
      * 
      */
     @Export(name="weight", refs={Map.class,String.class}, tree="[0,1,1]")
     private Output</* @Nullable */ Map<String,String>> weight;
 
     /**
-     * @return Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when distributionType is set to Custom.
+     * @return Read weight distribution. Read weights increase at a step of 100 up to 10,000. Enter weights in the following format: {&#34;Instanceid&#34;:&#34;Weight&#34;,&#34;Instanceid&#34;:&#34;Weight&#34;}. This parameter must be set when `distributionType` is set to Custom.
      * 
      */
     public Output<Optional<Map<String,String>>> weight() {

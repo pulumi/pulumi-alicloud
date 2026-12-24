@@ -36,7 +36,7 @@ class RouteTableArgs:
                - `VSwitch`: switch.
                - `Gateway`:IPv4 Gateway.
         :param pulumi.Input[_builtins.str] description: Description of the routing table.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.1. New field `route_table_name` instead.
         :param pulumi.Input[_builtins.bool] route_propagation_enable: Route Table Receive Propagate Route State
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag
@@ -103,7 +103,7 @@ class RouteTableArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        . Field `name` has been deprecated from provider version 1.119.1. New field `route_table_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -167,13 +167,13 @@ class _RouteTableState:
         :param pulumi.Input[_builtins.str] associate_type: The type of cloud resource that is bound to the routing table. Value:
                - `VSwitch`: switch.
                - `Gateway`:IPv4 Gateway.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the routing table
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the routing table
         :param pulumi.Input[_builtins.str] description: Description of the routing table.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.1. New field `route_table_name` instead.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) Resource group ID.
         :param pulumi.Input[_builtins.bool] route_propagation_enable: Route Table Receive Propagate Route State
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table.
-        :param pulumi.Input[_builtins.str] status: Routing table state
+        :param pulumi.Input[_builtins.str] status: (String) Routing table state
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag
         :param pulumi.Input[_builtins.str] vpc_id: The ID of VPC.
                
@@ -221,7 +221,7 @@ class _RouteTableState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the routing table
+        (String) The creation time of the routing table
         """
         return pulumi.get(self, "create_time")
 
@@ -246,7 +246,7 @@ class _RouteTableState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        . Field `name` has been deprecated from provider version 1.119.1. New field `route_table_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -258,7 +258,7 @@ class _RouteTableState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource group ID.
+        (String) Resource group ID.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -294,7 +294,7 @@ class _RouteTableState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Routing table state
+        (String) Routing table state
         """
         return pulumi.get(self, "status")
 
@@ -389,7 +389,7 @@ class RouteTable(pulumi.CustomResource):
                - `VSwitch`: switch.
                - `Gateway`:IPv4 Gateway.
         :param pulumi.Input[_builtins.str] description: Description of the routing table.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.1. New field `route_table_name` instead.
         :param pulumi.Input[_builtins.bool] route_propagation_enable: Route Table Receive Propagate Route State
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag
@@ -516,13 +516,13 @@ class RouteTable(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] associate_type: The type of cloud resource that is bound to the routing table. Value:
                - `VSwitch`: switch.
                - `Gateway`:IPv4 Gateway.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the routing table
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the routing table
         :param pulumi.Input[_builtins.str] description: Description of the routing table.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
-        :param pulumi.Input[_builtins.str] resource_group_id: Resource group ID.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.119.1. New field `route_table_name` instead.
+        :param pulumi.Input[_builtins.str] resource_group_id: (String) Resource group ID.
         :param pulumi.Input[_builtins.bool] route_propagation_enable: Route Table Receive Propagate Route State
         :param pulumi.Input[_builtins.str] route_table_name: The name of the routing table.
-        :param pulumi.Input[_builtins.str] status: Routing table state
+        :param pulumi.Input[_builtins.str] status: (String) Routing table state
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag
         :param pulumi.Input[_builtins.str] vpc_id: The ID of VPC.
                
@@ -584,7 +584,7 @@ class RouteTable(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the routing table
+        (String) The creation time of the routing table
         """
         return pulumi.get(self, "create_time")
 
@@ -601,7 +601,7 @@ class RouteTable(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+        . Field `name` has been deprecated from provider version 1.119.1. New field `route_table_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -609,7 +609,7 @@ class RouteTable(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource group ID.
+        (String) Resource group ID.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -633,7 +633,7 @@ class RouteTable(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Routing table state
+        (String) Routing table state
         """
         return pulumi.get(self, "status")
 

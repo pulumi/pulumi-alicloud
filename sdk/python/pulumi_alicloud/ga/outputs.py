@@ -30,6 +30,7 @@ __all__ = [
     'ListenerCertificate',
     'ListenerForwardedForConfig',
     'ListenerPortRange',
+    'ResourceAttachmentTimeouts',
     'GetAcceleratorSpareIpAttachmentsAttachmentResult',
     'GetAcceleratorsAcceleratorResult',
     'GetAcceleratorsAcceleratorBasicBandwidthPackageResult',
@@ -132,7 +133,7 @@ class AclAclEntry(dict):
                  entry_description: Optional[_builtins.str] = None):
         """
         :param _builtins.str entry: The IP address(192.168.XX.XX) or CIDR(10.0.XX.XX/24) block that you want to add to the network ACL.
-        :param _builtins.str entry_description: The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+        :param _builtins.str entry_description: The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         if entry is not None:
             pulumi.set(__self__, "entry", entry)
@@ -151,7 +152,7 @@ class AclAclEntry(dict):
     @pulumi.getter(name="entryDescription")
     def entry_description(self) -> Optional[_builtins.str]:
         """
-        The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+        The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
         """
         return pulumi.get(self, "entry_description")
 
@@ -256,10 +257,12 @@ class EndpointGroupEndpointConfiguration(dict):
                - `ENI`: (Available since v1.232.0) An Elastic Network Interface (ENI).
                - `OSS`: (Available since v1.232.0) An Object Storage Service (OSS) bucket.
         :param _builtins.int weight: The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+               
                > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
         :param _builtins.bool enable_clientip_preservation: Indicates whether client IP addresses are reserved. Default Value: `false`. Valid values:
         :param _builtins.bool enable_proxy_protocol: Specifies whether to preserve client IP addresses by using the ProxyProtocol module. Default Value: `false`. Valid values:
         :param _builtins.str sub_address: The private IP address of the ENI.
+               
                > **NOTE:** `sub_address` is valid only when `type` is set to `ENI`.
         :param _builtins.str vpc_id: The ID of the Virtual Private Cloud (VPC). This parameter is required only when the endpoint type is set to IpTarget.
         :param Sequence[_builtins.str] vswitch_ids: A list of vSwitches in the VPC. You can specify a maximum of two vSwitch IDs for an endpoint group of an intelligent routing listener. This parameter is required when the endpoint type is IpTarget. The vSwitch must belong to the VPC specified by the VpcId parameter.
@@ -309,6 +312,7 @@ class EndpointGroupEndpointConfiguration(dict):
     def weight(self) -> _builtins.int:
         """
         The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+
         > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
         """
         return pulumi.get(self, "weight")
@@ -334,6 +338,7 @@ class EndpointGroupEndpointConfiguration(dict):
     def sub_address(self) -> Optional[_builtins.str]:
         """
         The private IP address of the ENI.
+
         > **NOTE:** `sub_address` is valid only when `type` is set to `ENI`.
         """
         return pulumi.get(self, "sub_address")
@@ -437,6 +442,7 @@ class ForwardingRuleRuleAction(dict):
         :param _builtins.int order: Forwarding priority.
         :param _builtins.str rule_action_type: The type of the forwarding action. Valid values: `ForwardGroup`, `Redirect`, `FixResponse`, `Rewrite`, `AddHeader`, `RemoveHeader`, `Drop`.
         :param 'ForwardingRuleRuleActionForwardGroupConfigArgs' forward_group_config: Forwarding configuration. See `forward_group_config` below.
+               
                > **NOTE:** From version 1.207.0, We recommend that you do not use `forward_group_config`, and we recommend that you use the `rule_action_type` and `rule_action_value` to configure forwarding actions.
         :param _builtins.str rule_action_value: The value of the forwarding action type. For more information, see [How to use it](https://www.alibabacloud.com/help/en/global-accelerator/latest/api-ga-2019-11-20-createforwardingrules).
         """
@@ -468,6 +474,7 @@ class ForwardingRuleRuleAction(dict):
     def forward_group_config(self) -> Optional['outputs.ForwardingRuleRuleActionForwardGroupConfig']:
         """
         Forwarding configuration. See `forward_group_config` below.
+
         > **NOTE:** From version 1.207.0, We recommend that you do not use `forward_group_config`, and we recommend that you use the `rule_action_type` and `rule_action_value` to configure forwarding actions.
         """
         return pulumi.get(self, "forward_group_config")
@@ -582,8 +589,11 @@ class ForwardingRuleRuleCondition(dict):
                  path_config: Optional['outputs.ForwardingRuleRuleConditionPathConfig'] = None,
                  rule_condition_value: Optional[_builtins.str] = None):
         """
-        :param _builtins.str rule_condition_type: The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+        :param _builtins.str rule_condition_type: The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+               
+               > **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
         :param Sequence['ForwardingRuleRuleConditionHostConfigArgs'] host_configs: The configuration of the domain name. See `host_config` below.
+               
                > **NOTE:** From version 1.231.0, We recommend that you do not use `path_config` or `host_config`, and we recommend that you use the `rule_condition_type` and `rule_condition_value` to configure forwarding conditions.
         :param 'ForwardingRuleRuleConditionPathConfigArgs' path_config: The configuration of the path. See `path_config` below.
         :param _builtins.str rule_condition_value: The value of the forwarding condition type. For more information, see [How to use it](https://www.alibabacloud.com/help/en/global-accelerator/latest/api-ga-2019-11-20-createforwardingrules).
@@ -600,7 +610,9 @@ class ForwardingRuleRuleCondition(dict):
     @pulumi.getter(name="ruleConditionType")
     def rule_condition_type(self) -> _builtins.str:
         """
-        The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+        The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+
+        > **NOTE:** From version 1.231.0, `rule_condition_type` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
         """
         return pulumi.get(self, "rule_condition_type")
 
@@ -609,6 +621,7 @@ class ForwardingRuleRuleCondition(dict):
     def host_configs(self) -> Optional[Sequence['outputs.ForwardingRuleRuleConditionHostConfig']]:
         """
         The configuration of the domain name. See `host_config` below.
+
         > **NOTE:** From version 1.231.0, We recommend that you do not use `path_config` or `host_config`, and we recommend that you use the `rule_condition_type` and `rule_condition_value` to configure forwarding conditions.
         """
         return pulumi.get(self, "host_configs")
@@ -828,6 +841,49 @@ class ListenerPortRange(dict):
 
 
 @pulumi.output_type
+class ResourceAttachmentTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+
+@pulumi.output_type
 class GetAcceleratorSpareIpAttachmentsAttachmentResult(dict):
     def __init__(__self__, *,
                  accelerator_id: _builtins.str,
@@ -836,8 +892,8 @@ class GetAcceleratorSpareIpAttachmentsAttachmentResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str accelerator_id: The ID of the global acceleration instance.
-        :param _builtins.str id: The ID of the Accelerator Spare Ip Attachment.
-        :param _builtins.str spare_ip: The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+        :param _builtins.str id: (String) The ID of the Accelerator Spare Ip Attachment.
+        :param _builtins.str spare_ip: (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
         :param _builtins.str status: The status of the standby CNAME IP address. Valid values: `active`, `inuse`.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -857,7 +913,7 @@ class GetAcceleratorSpareIpAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Accelerator Spare Ip Attachment.
+        (String) The ID of the Accelerator Spare Ip Attachment.
         """
         return pulumi.get(self, "id")
 
@@ -865,7 +921,7 @@ class GetAcceleratorSpareIpAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="spareIp")
     def spare_ip(self) -> _builtins.str:
         """
-        The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
+        (String) The standby IP address of CNAME. When the acceleration area is abnormal, the traffic is switched to the standby IP address.
         """
         return pulumi.get(self, "spare_ip")
 
@@ -899,23 +955,24 @@ class GetAcceleratorsAcceleratorResult(dict):
                  spec: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str accelerator_id: The ID of the GA instance to query.
-        :param _builtins.str accelerator_name: The Name of the GA instance.
-        :param _builtins.int bandwidth: Bandwidth value of cross-domain acceleration package.
+        :param _builtins.str accelerator_id: (String) The ID of the GA instance to query.
+        :param _builtins.str accelerator_name: (String) The Name of the GA instance.
+        :param _builtins.int bandwidth: (Int) Bandwidth value of cross-domain acceleration package.
         :param _builtins.str bandwidth_billing_type: The bandwidth billing method. Default value: `BandwidthPackage`. Valid values:
                - `BandwidthPackage`: billed based on bandwidth plans.
                - `CDT`: billed based on data transfer.
         :param Sequence['GetAcceleratorsAcceleratorBasicBandwidthPackageArgs'] basic_bandwidth_packages: Details of the basic bandwidth package bound to the global acceleration instance.
-        :param _builtins.str cen_id: The cloud enterprise network instance ID bound to the global acceleration instance.
+        :param _builtins.str cen_id: (String) The cloud enterprise network instance ID bound to the global acceleration instance.
         :param Sequence['GetAcceleratorsAcceleratorCrossDomainBandwidthPackageArgs'] cross_domain_bandwidth_packages: Details of the cross-domain acceleration package bound to the global acceleration instance.
-        :param _builtins.str ddos_id: DDoS high-defense instance ID that is unbound from the global acceleration instance.
-        :param _builtins.str description: Descriptive information of the global acceleration instance.
-        :param _builtins.str dns_name: CNAME address assigned by Global Acceleration instance.
-        :param _builtins.int expired_time: Time when the global acceleration instance expires.
-        :param _builtins.str id: The ID of the Accelerator.
-        :param _builtins.str payment_type: The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
-        :param _builtins.str second_dns_name: CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
-        :param _builtins.str spec: The instance type of the GA instance.
+        :param _builtins.str ddos_id: (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
+        :param _builtins.str description: (String) Descriptive information of the global acceleration instance.
+        :param _builtins.str dns_name: (String) CNAME address assigned by Global Acceleration instance.
+        :param _builtins.int expired_time: (Int) Time when the global acceleration instance expires.
+        :param _builtins.str id: (String) The ID of the Accelerator.
+        :param Sequence['GetAcceleratorsAcceleratorIpSetConfigArgs'] ip_set_configs: The IP set configuration of the GA instance.
+        :param _builtins.str payment_type: (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `payment_type` values on the `ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
+        :param _builtins.str second_dns_name: (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+        :param _builtins.str spec: (String) The instance type of the GA instance.
         :param _builtins.str status: The status of the GA instance. Valid values: `active`, `binding`, `configuring`, `deleting`, `finacialLocked`, `init`, `unbinding`.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -940,7 +997,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the GA instance to query.
+        (String) The ID of the GA instance to query.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -948,7 +1005,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="acceleratorName")
     def accelerator_name(self) -> _builtins.str:
         """
-        The Name of the GA instance.
+        (String) The Name of the GA instance.
         """
         return pulumi.get(self, "accelerator_name")
 
@@ -956,7 +1013,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        Bandwidth value of cross-domain acceleration package.
+        (Int) Bandwidth value of cross-domain acceleration package.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -982,7 +1039,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="cenId")
     def cen_id(self) -> _builtins.str:
         """
-        The cloud enterprise network instance ID bound to the global acceleration instance.
+        (String) The cloud enterprise network instance ID bound to the global acceleration instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -998,7 +1055,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="ddosId")
     def ddos_id(self) -> _builtins.str:
         """
-        DDoS high-defense instance ID that is unbound from the global acceleration instance.
+        (String) DDoS high-defense instance ID that is unbound from the global acceleration instance.
         """
         return pulumi.get(self, "ddos_id")
 
@@ -1006,7 +1063,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Descriptive information of the global acceleration instance.
+        (String) Descriptive information of the global acceleration instance.
         """
         return pulumi.get(self, "description")
 
@@ -1014,7 +1071,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="dnsName")
     def dns_name(self) -> _builtins.str:
         """
-        CNAME address assigned by Global Acceleration instance.
+        (String) CNAME address assigned by Global Acceleration instance.
         """
         return pulumi.get(self, "dns_name")
 
@@ -1022,7 +1079,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.int:
         """
-        Time when the global acceleration instance expires.
+        (Int) Time when the global acceleration instance expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1030,20 +1087,23 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Accelerator.
+        (String) The ID of the Accelerator.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="ipSetConfigs")
     def ip_set_configs(self) -> Sequence['outputs.GetAcceleratorsAcceleratorIpSetConfigResult']:
+        """
+        The IP set configuration of the GA instance.
+        """
         return pulumi.get(self, "ip_set_configs")
 
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`.
+        (String) The billing method of the GA instance. Valid values: `POSTPAY`, `PREPAY`. This data source returns the API values `POSTPAY` (pay-as-you-go) and `PREPAY` (subscription). The corresponding `payment_type` values on the `ga.Accelerator` resource are `PayAsYouGo` and `Subscription`, respectively.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1051,7 +1111,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="secondDnsName")
     def second_dns_name(self) -> _builtins.str:
         """
-        CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
+        (String) CNAME of the Global Acceleration Linkage DDoS High Defense Instance.
         """
         return pulumi.get(self, "second_dns_name")
 
@@ -1059,7 +1119,7 @@ class GetAcceleratorsAcceleratorResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        The instance type of the GA instance.
+        (String) The instance type of the GA instance.
         """
         return pulumi.get(self, "spec")
 
@@ -1079,9 +1139,9 @@ class GetAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
                  bandwidth_type: _builtins.str,
                  instance_id: _builtins.str):
         """
-        :param _builtins.int bandwidth: Bandwidth value of cross-domain acceleration package.
-        :param _builtins.str bandwidth_type: The bandwidth type of the basic bandwidth package.
-        :param _builtins.str instance_id: Instance ID of the cross-domain acceleration package.
+        :param _builtins.int bandwidth: (Int) Bandwidth value of cross-domain acceleration package.
+        :param _builtins.str bandwidth_type: (String) The bandwidth type of the basic bandwidth package.
+        :param _builtins.str instance_id: (String) Instance ID of the cross-domain acceleration package.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "bandwidth_type", bandwidth_type)
@@ -1091,7 +1151,7 @@ class GetAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        Bandwidth value of cross-domain acceleration package.
+        (Int) Bandwidth value of cross-domain acceleration package.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1099,7 +1159,7 @@ class GetAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
     @pulumi.getter(name="bandwidthType")
     def bandwidth_type(self) -> _builtins.str:
         """
-        The bandwidth type of the basic bandwidth package.
+        (String) The bandwidth type of the basic bandwidth package.
         """
         return pulumi.get(self, "bandwidth_type")
 
@@ -1107,7 +1167,7 @@ class GetAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Instance ID of the cross-domain acceleration package.
+        (String) Instance ID of the cross-domain acceleration package.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1118,8 +1178,8 @@ class GetAcceleratorsAcceleratorCrossDomainBandwidthPackageResult(dict):
                  bandwidth: _builtins.int,
                  instance_id: _builtins.str):
         """
-        :param _builtins.int bandwidth: Bandwidth value of cross-domain acceleration package.
-        :param _builtins.str instance_id: Instance ID of the cross-domain acceleration package.
+        :param _builtins.int bandwidth: (Int) Bandwidth value of cross-domain acceleration package.
+        :param _builtins.str instance_id: (String) Instance ID of the cross-domain acceleration package.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -1128,7 +1188,7 @@ class GetAcceleratorsAcceleratorCrossDomainBandwidthPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        Bandwidth value of cross-domain acceleration package.
+        (Int) Bandwidth value of cross-domain acceleration package.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1136,7 +1196,7 @@ class GetAcceleratorsAcceleratorCrossDomainBandwidthPackageResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        Instance ID of the cross-domain acceleration package.
+        (String) Instance ID of the cross-domain acceleration package.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1145,11 +1205,17 @@ class GetAcceleratorsAcceleratorCrossDomainBandwidthPackageResult(dict):
 class GetAcceleratorsAcceleratorIpSetConfigResult(dict):
     def __init__(__self__, *,
                  access_mode: _builtins.str):
+        """
+        :param _builtins.str access_mode: (String) The access mode of the IP set.
+        """
         pulumi.set(__self__, "access_mode", access_mode)
 
     @_builtins.property
     @pulumi.getter(name="accessMode")
     def access_mode(self) -> _builtins.str:
+        """
+        (String) The access mode of the IP set.
+        """
         return pulumi.get(self, "access_mode")
 
 
@@ -1164,10 +1230,10 @@ class GetAclsAclResult(dict):
                  status: _builtins.str):
         """
         :param Sequence['GetAclsAclAclEntryArgs'] acl_entries: The entries of the Acl.
-        :param _builtins.str acl_id: The  ID of the Acl.
+        :param _builtins.str acl_id: (String) The  ID of the Acl.
         :param _builtins.str acl_name: The name of the acl.
-        :param _builtins.str address_ip_version: The address ip version.
-        :param _builtins.str id: The ID of the Acl. Its value is same as `acl_id`.
+        :param _builtins.str address_ip_version: (String) The address ip version.
+        :param _builtins.str id: (String) The ID of the Acl. Its value is same as `acl_id`.
         :param _builtins.str status: The status of the resource. Valid values: `active`, `configuring`, `deleting`, `init`.
         """
         pulumi.set(__self__, "acl_entries", acl_entries)
@@ -1189,7 +1255,7 @@ class GetAclsAclResult(dict):
     @pulumi.getter(name="aclId")
     def acl_id(self) -> _builtins.str:
         """
-        The  ID of the Acl.
+        (String) The  ID of the Acl.
         """
         return pulumi.get(self, "acl_id")
 
@@ -1205,7 +1271,7 @@ class GetAclsAclResult(dict):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> _builtins.str:
         """
-        The address ip version.
+        (String) The address ip version.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -1213,7 +1279,7 @@ class GetAclsAclResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Acl. Its value is same as `acl_id`.
+        (String) The ID of the Acl. Its value is same as `acl_id`.
         """
         return pulumi.get(self, "id")
 
@@ -1232,8 +1298,8 @@ class GetAclsAclAclEntryResult(dict):
                  entry: _builtins.str,
                  entry_description: _builtins.str):
         """
-        :param _builtins.str entry: The IP entry that you want to add to the ACL.
-        :param _builtins.str entry_description: The description of the IP entry.
+        :param _builtins.str entry: (String) The IP entry that you want to add to the ACL.
+        :param _builtins.str entry_description: (String) The description of the IP entry.
         """
         pulumi.set(__self__, "entry", entry)
         pulumi.set(__self__, "entry_description", entry_description)
@@ -1242,7 +1308,7 @@ class GetAclsAclAclEntryResult(dict):
     @pulumi.getter
     def entry(self) -> _builtins.str:
         """
-        The IP entry that you want to add to the ACL.
+        (String) The IP entry that you want to add to the ACL.
         """
         return pulumi.get(self, "entry")
 
@@ -1250,7 +1316,7 @@ class GetAclsAclAclEntryResult(dict):
     @pulumi.getter(name="entryDescription")
     def entry_description(self) -> _builtins.str:
         """
-        The description of the IP entry.
+        (String) The description of the IP entry.
         """
         return pulumi.get(self, "entry_description")
 
@@ -1265,9 +1331,9 @@ class GetAdditionalCertificatesCertificateResult(dict):
                  listener_id: _builtins.str):
         """
         :param _builtins.str accelerator_id: The ID of the GA instance.
-        :param _builtins.str certificate_id: The Certificate ID.
-        :param _builtins.str domain: The domain name specified by the certificate.
-        :param _builtins.str id: The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
+        :param _builtins.str certificate_id: (String) The Certificate ID.
+        :param _builtins.str domain: (String) The domain name specified by the certificate.
+        :param _builtins.str id: (String) The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
         :param _builtins.str listener_id: The ID of the listener. Only HTTPS listeners support this parameter.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -1288,7 +1354,7 @@ class GetAdditionalCertificatesCertificateResult(dict):
     @pulumi.getter(name="certificateId")
     def certificate_id(self) -> _builtins.str:
         """
-        The Certificate ID.
+        (String) The Certificate ID.
         """
         return pulumi.get(self, "certificate_id")
 
@@ -1296,7 +1362,7 @@ class GetAdditionalCertificatesCertificateResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        The domain name specified by the certificate.
+        (String) The domain name specified by the certificate.
         """
         return pulumi.get(self, "domain")
 
@@ -1304,7 +1370,7 @@ class GetAdditionalCertificatesCertificateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
+        (String) The ID of the Additional Certificate. The value formats as `<accelerator_id>:<listener_id>:<domain>`.
         """
         return pulumi.get(self, "id")
 
@@ -1333,16 +1399,16 @@ class GetBandwidthPackagesPackageResult(dict):
                  status: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.int bandwidth: The bandwidth value of bandwidth packet.
-        :param _builtins.str bandwidth_package_id: The Resource ID of the bandwidth.
-        :param _builtins.str bandwidth_package_name: The name of the bandwidth packet.
-        :param _builtins.str bandwidth_type: The bandwidth type of the bandwidth.
-        :param _builtins.str cbn_geographic_region_ida: Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
-        :param _builtins.str cbn_geographic_region_idb: Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
-        :param _builtins.str description: The description of bandwidth package.
-        :param _builtins.str expired_time: Bandwidth package expiration time.
-        :param _builtins.str id: The ID of the Bandwidth Package.
-        :param _builtins.str payment_type: The payment type of the bandwidth.
+        :param _builtins.int bandwidth: (Int) The bandwidth value of bandwidth packet.
+        :param _builtins.str bandwidth_package_id: (String) The Resource ID of the bandwidth.
+        :param _builtins.str bandwidth_package_name: (String) The name of the bandwidth packet.
+        :param _builtins.str bandwidth_type: (String) The bandwidth type of the bandwidth.
+        :param _builtins.str cbn_geographic_region_ida: (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+        :param _builtins.str cbn_geographic_region_idb: (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+        :param _builtins.str description: (String) The description of bandwidth package.
+        :param _builtins.str expired_time: (String) Bandwidth package expiration time.
+        :param _builtins.str id: (String) The ID of the Bandwidth Package.
+        :param _builtins.str payment_type: (String) The payment type of the bandwidth.
         :param _builtins.str status: The status of the bandwidth plan. Valid values: `active`, `binded`, `binding`, `finacialLocked`, `init`, `unbinding`, `updating`.
         :param _builtins.str type: The type of the bandwidth plan. Valid values: `Basic`, `CrossDomain`.
         """
@@ -1363,7 +1429,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth value of bandwidth packet.
+        (Int) The bandwidth value of bandwidth packet.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1371,7 +1437,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> _builtins.str:
         """
-        The Resource ID of the bandwidth.
+        (String) The Resource ID of the bandwidth.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -1379,7 +1445,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="bandwidthPackageName")
     def bandwidth_package_name(self) -> _builtins.str:
         """
-        The name of the bandwidth packet.
+        (String) The name of the bandwidth packet.
         """
         return pulumi.get(self, "bandwidth_package_name")
 
@@ -1387,7 +1453,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="bandwidthType")
     def bandwidth_type(self) -> _builtins.str:
         """
-        The bandwidth type of the bandwidth.
+        (String) The bandwidth type of the bandwidth.
         """
         return pulumi.get(self, "bandwidth_type")
 
@@ -1395,7 +1461,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="cbnGeographicRegionIda")
     def cbn_geographic_region_ida(self) -> _builtins.str:
         """
-        Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+        (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
         """
         return pulumi.get(self, "cbn_geographic_region_ida")
 
@@ -1403,7 +1469,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="cbnGeographicRegionIdb")
     def cbn_geographic_region_idb(self) -> _builtins.str:
         """
-        Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+        (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
         """
         return pulumi.get(self, "cbn_geographic_region_idb")
 
@@ -1411,7 +1477,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of bandwidth package.
+        (String) The description of bandwidth package.
         """
         return pulumi.get(self, "description")
 
@@ -1419,7 +1485,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        Bandwidth package expiration time.
+        (String) Bandwidth package expiration time.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1427,7 +1493,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Bandwidth Package.
+        (String) The ID of the Bandwidth Package.
         """
         return pulumi.get(self, "id")
 
@@ -1435,7 +1501,7 @@ class GetBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the bandwidth.
+        (String) The payment type of the bandwidth.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1474,16 +1540,16 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
         """
         :param _builtins.str accelerate_ip_id: The ID of the Basic Accelerate IP.
         :param _builtins.str accelerator_id: The ID of the Global Accelerator Basic Accelerator instance.
-        :param _builtins.str basic_endpoint_name: The name of the Basic Endpoint.
-        :param _builtins.str endpoint_address: The address of the Basic Endpoint.
+        :param _builtins.str basic_endpoint_name: (String) The name of the Basic Endpoint.
+        :param _builtins.str endpoint_address: (String) The address of the Basic Endpoint.
         :param _builtins.str endpoint_id: The ID of the Basic Endpoint.
-        :param _builtins.str endpoint_sub_address: The sub address of the Basic Endpoint.
-        :param _builtins.str endpoint_sub_address_type: The sub address type of the Basic Endpoint.
-        :param _builtins.str endpoint_type: The type of the Basic Endpoint.
-        :param _builtins.str endpoint_zone_id: The zone id of the Basic Endpoint.
-        :param _builtins.str id: The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
-        :param _builtins.str ip_address: The address of the Basic Accelerate IP.
-        :param _builtins.str status: The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+        :param _builtins.str endpoint_sub_address: (String) The sub address of the Basic Endpoint.
+        :param _builtins.str endpoint_sub_address_type: (String) The sub address type of the Basic Endpoint.
+        :param _builtins.str endpoint_type: (String) The type of the Basic Endpoint.
+        :param _builtins.str endpoint_zone_id: (String) The zone id of the Basic Endpoint.
+        :param _builtins.str id: (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
+        :param _builtins.str ip_address: (String) The address of the Basic Accelerate IP.
+        :param _builtins.str status: The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
         """
         pulumi.set(__self__, "accelerate_ip_id", accelerate_ip_id)
         pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -1518,7 +1584,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter(name="basicEndpointName")
     def basic_endpoint_name(self) -> _builtins.str:
         """
-        The name of the Basic Endpoint.
+        (String) The name of the Basic Endpoint.
         """
         return pulumi.get(self, "basic_endpoint_name")
 
@@ -1526,7 +1592,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter(name="endpointAddress")
     def endpoint_address(self) -> _builtins.str:
         """
-        The address of the Basic Endpoint.
+        (String) The address of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_address")
 
@@ -1542,7 +1608,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter(name="endpointSubAddress")
     def endpoint_sub_address(self) -> _builtins.str:
         """
-        The sub address of the Basic Endpoint.
+        (String) The sub address of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_sub_address")
 
@@ -1550,7 +1616,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter(name="endpointSubAddressType")
     def endpoint_sub_address_type(self) -> _builtins.str:
         """
-        The sub address type of the Basic Endpoint.
+        (String) The sub address type of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_sub_address_type")
 
@@ -1558,7 +1624,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter(name="endpointType")
     def endpoint_type(self) -> _builtins.str:
         """
-        The type of the Basic Endpoint.
+        (String) The type of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_type")
 
@@ -1566,7 +1632,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter(name="endpointZoneId")
     def endpoint_zone_id(self) -> _builtins.str:
         """
-        The zone id of the Basic Endpoint.
+        (String) The zone id of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_zone_id")
 
@@ -1574,7 +1640,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
+        (String) The id of the Global Accelerator Basic Accelerate Ip Endpoint Relation. It formats as `<accelerator_id>:<accelerate_ip_id>:<endpoint_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1582,7 +1648,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The address of the Basic Accelerate IP.
+        (String) The address of the Basic Accelerate IP.
         """
         return pulumi.get(self, "ip_address")
 
@@ -1590,7 +1656,7 @@ class GetBasicAccelerateIpEndpointRelationsRelationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`.
+        The status of the Global Accelerator Basic Accelerate Ip Endpoint Relation. Valid Value: `active`. Valid values: `active`.
         """
         return pulumi.get(self, "status")
 
@@ -1607,10 +1673,10 @@ class GetBasicAccelerateIpsIpResult(dict):
         """
         :param _builtins.str accelerate_ip_address: The address of the Basic Accelerate IP.
         :param _builtins.str accelerate_ip_id: The id of the Basic Accelerate IP.
-        :param _builtins.str accelerator_id: The id of the Global Accelerator Basic Accelerator instance.
-        :param _builtins.str id: The id of the Basic Accelerate IP.
+        :param _builtins.str accelerator_id: (String) The id of the Global Accelerator Basic Accelerator instance.
+        :param _builtins.str id: (String) The id of the Basic Accelerate IP.
         :param _builtins.str ip_set_id: The ID of the Basic Ip Set.
-        :param _builtins.str status: The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+        :param _builtins.str status: The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
         """
         pulumi.set(__self__, "accelerate_ip_address", accelerate_ip_address)
         pulumi.set(__self__, "accelerate_ip_id", accelerate_ip_id)
@@ -1639,7 +1705,7 @@ class GetBasicAccelerateIpsIpResult(dict):
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Basic Accelerator instance.
+        (String) The id of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -1647,7 +1713,7 @@ class GetBasicAccelerateIpsIpResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Basic Accelerate IP.
+        (String) The id of the Basic Accelerate IP.
         """
         return pulumi.get(self, "id")
 
@@ -1663,7 +1729,7 @@ class GetBasicAccelerateIpsIpResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`.
+        The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `active`, `binding`, `bound`, `unbinding`, `deleting`. Valid values: `active`, `binding`, `bound`, `unbinding`, `deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1690,19 +1756,19 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
                - `BandwidthPackage`: billed based on bandwidth plans.
                - `CDT`: billed through Cloud Data Transfer (CDT) and based on data transfer.
                - `CDT95`: billed through CDT and based on the 95th percentile bandwidth. This bandwidth billing method is available only for users that are included in the whitelist.
-        :param _builtins.str basic_accelerator_id: The id of the Global Accelerator Basic Accelerator instance.
-        :param _builtins.str basic_accelerator_name: The name of the Global Accelerator Basic Accelerator instance.
+        :param _builtins.str basic_accelerator_id: (String) The id of the Global Accelerator Basic Accelerator instance.
+        :param _builtins.str basic_accelerator_name: (String) The name of the Global Accelerator Basic Accelerator instance.
         :param Sequence['GetBasicAcceleratorsAcceleratorBasicBandwidthPackageArgs'] basic_bandwidth_packages: The details about the basic bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
-        :param _builtins.str basic_endpoint_group_id: The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
-        :param _builtins.str basic_ip_set_id: The ID of the acceleration region.
-        :param _builtins.int create_time: The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
-        :param Sequence['GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageArgs'] cross_domain_bandwidth_packages: The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
-        :param _builtins.str description: The description of the Global Accelerator Basic Accelerator instance.
-        :param _builtins.int expired_time: The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
-        :param _builtins.str id: The id of the Global Accelerator Basic Accelerator.
-        :param _builtins.str instance_charge_type: The billing method of the Global Accelerator Basic Accelerator instance.
-        :param _builtins.str region_id: The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
-        :param _builtins.str status: The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+        :param _builtins.str basic_endpoint_group_id: (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+        :param _builtins.str basic_ip_set_id: (String) The ID of the acceleration region.
+        :param _builtins.int create_time: (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+        :param Sequence['GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageArgs'] cross_domain_bandwidth_packages: The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
+        :param _builtins.str description: (String) The description of the Global Accelerator Basic Accelerator instance.
+        :param _builtins.int expired_time: (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+        :param _builtins.str id: (String) The id of the Global Accelerator Basic Accelerator.
+        :param _builtins.str instance_charge_type: (String) The billing method of the Global Accelerator Basic Accelerator instance.
+        :param _builtins.str region_id: (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+        :param _builtins.str status: The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
         """
         pulumi.set(__self__, "bandwidth_billing_type", bandwidth_billing_type)
         pulumi.set(__self__, "basic_accelerator_id", basic_accelerator_id)
@@ -1734,7 +1800,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="basicAcceleratorId")
     def basic_accelerator_id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Basic Accelerator instance.
+        (String) The id of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "basic_accelerator_id")
 
@@ -1742,7 +1808,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="basicAcceleratorName")
     def basic_accelerator_name(self) -> _builtins.str:
         """
-        The name of the Global Accelerator Basic Accelerator instance.
+        (String) The name of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "basic_accelerator_name")
 
@@ -1758,7 +1824,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="basicEndpointGroupId")
     def basic_endpoint_group_id(self) -> _builtins.str:
         """
-        The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
+        (String) The ID of the endpoint group that is associated with the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "basic_endpoint_group_id")
 
@@ -1766,7 +1832,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="basicIpSetId")
     def basic_ip_set_id(self) -> _builtins.str:
         """
-        The ID of the acceleration region.
+        (String) The ID of the acceleration region.
         """
         return pulumi.get(self, "basic_ip_set_id")
 
@@ -1774,7 +1840,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
+        (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1782,7 +1848,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="crossDomainBandwidthPackages")
     def cross_domain_bandwidth_packages(self) -> Sequence['outputs.GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageResult']:
         """
-        The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance. **NOTE:** This array is returned only for Global Accelerator Basic Accelerator instances that are created on the International site.
+        The details about the cross-region acceleration bandwidth plan that is associated with the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "cross_domain_bandwidth_packages")
 
@@ -1790,7 +1856,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Global Accelerator Basic Accelerator instance.
+        (String) The description of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "description")
 
@@ -1798,7 +1864,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.int:
         """
-        The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
+        (Int) The timestamp that indicates when the Global Accelerator Basic Accelerator instance was expired.
         """
         return pulumi.get(self, "expired_time")
 
@@ -1806,7 +1872,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Basic Accelerator.
+        (String) The id of the Global Accelerator Basic Accelerator.
         """
         return pulumi.get(self, "id")
 
@@ -1814,7 +1880,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
         """
-        The billing method of the Global Accelerator Basic Accelerator instance.
+        (String) The billing method of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -1822,7 +1888,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
+        (String) The ID of the region where the Global Accelerator Basic Accelerator instance is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -1830,7 +1896,7 @@ class GetBasicAcceleratorsAcceleratorResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
+        The status of the Global Accelerator Basic Accelerator instance. Valid Value: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`. Valid values: `init`, `active`, `configuring`, `binding`, `unbinding`, `deleting`, `finacialLocked`.
         """
         return pulumi.get(self, "status")
 
@@ -1842,9 +1908,9 @@ class GetBasicAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
                  bandwidth_type: _builtins.str,
                  instance_id: _builtins.str):
         """
-        :param _builtins.int bandwidth: The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
-        :param _builtins.str bandwidth_type: The type of the bandwidth that is provided by the basic bandwidth plan.
-        :param _builtins.str instance_id: The ID of the cross-region acceleration bandwidth plan.
+        :param _builtins.int bandwidth: (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+        :param _builtins.str bandwidth_type: (String) The type of the bandwidth that is provided by the basic bandwidth plan.
+        :param _builtins.str instance_id: (String) The ID of the cross-region acceleration bandwidth plan.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "bandwidth_type", bandwidth_type)
@@ -1854,7 +1920,7 @@ class GetBasicAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+        (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1862,7 +1928,7 @@ class GetBasicAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
     @pulumi.getter(name="bandwidthType")
     def bandwidth_type(self) -> _builtins.str:
         """
-        The type of the bandwidth that is provided by the basic bandwidth plan.
+        (String) The type of the bandwidth that is provided by the basic bandwidth plan.
         """
         return pulumi.get(self, "bandwidth_type")
 
@@ -1870,7 +1936,7 @@ class GetBasicAcceleratorsAcceleratorBasicBandwidthPackageResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the cross-region acceleration bandwidth plan.
+        (String) The ID of the cross-region acceleration bandwidth plan.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1881,8 +1947,8 @@ class GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageResult(dict):
                  bandwidth: _builtins.int,
                  instance_id: _builtins.str):
         """
-        :param _builtins.int bandwidth: The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
-        :param _builtins.str instance_id: The ID of the cross-region acceleration bandwidth plan.
+        :param _builtins.int bandwidth: (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+        :param _builtins.str instance_id: (String) The ID of the cross-region acceleration bandwidth plan.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -1891,7 +1957,7 @@ class GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
+        (Int) The bandwidth value of the cross-region acceleration bandwidth plan. Unit: Mbit/s.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -1899,7 +1965,7 @@ class GetBasicAcceleratorsAcceleratorCrossDomainBandwidthPackageResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the cross-region acceleration bandwidth plan.
+        (String) The ID of the cross-region acceleration bandwidth plan.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1919,17 +1985,17 @@ class GetBasicEndpointsEndpointResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str accelerator_id: The ID of the Global Accelerator Basic Accelerator instance.
-        :param _builtins.str basic_endpoint_name: The name of the Basic Endpoint.
-        :param _builtins.str endpoint_address: The address of the Basic Endpoint.
+        :param _builtins.str accelerator_id: (String) The ID of the Global Accelerator Basic Accelerator instance.
+        :param _builtins.str basic_endpoint_name: (String) The name of the Basic Endpoint.
+        :param _builtins.str endpoint_address: (String) The address of the Basic Endpoint.
         :param _builtins.str endpoint_group_id: The ID of the Basic Endpoint Group.
         :param _builtins.str endpoint_id: The ID of the Basic Endpoint.
-        :param _builtins.str endpoint_sub_address: The sub address of the Basic Endpoint.
-        :param _builtins.str endpoint_sub_address_type: The sub address type of the Basic Endpoint.
+        :param _builtins.str endpoint_sub_address: (String) The sub address of the Basic Endpoint.
+        :param _builtins.str endpoint_sub_address_type: (String) The sub address type of the Basic Endpoint.
         :param _builtins.str endpoint_type: The type of the Basic Endpoint. Valid values: `ENI`, `SLB`, `ECS` and `NLB`.
-        :param _builtins.str endpoint_zone_id: The zone id of the Basic Endpoint.
-        :param _builtins.str id: The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
-        :param _builtins.str status: The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+        :param _builtins.str endpoint_zone_id: (String) The zone id of the Basic Endpoint.
+        :param _builtins.str id: (String) The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
+        :param _builtins.str status: The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
         pulumi.set(__self__, "basic_endpoint_name", basic_endpoint_name)
@@ -1947,7 +2013,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the Global Accelerator Basic Accelerator instance.
+        (String) The ID of the Global Accelerator Basic Accelerator instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -1955,7 +2021,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter(name="basicEndpointName")
     def basic_endpoint_name(self) -> _builtins.str:
         """
-        The name of the Basic Endpoint.
+        (String) The name of the Basic Endpoint.
         """
         return pulumi.get(self, "basic_endpoint_name")
 
@@ -1963,7 +2029,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointAddress")
     def endpoint_address(self) -> _builtins.str:
         """
-        The address of the Basic Endpoint.
+        (String) The address of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_address")
 
@@ -1987,7 +2053,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointSubAddress")
     def endpoint_sub_address(self) -> _builtins.str:
         """
-        The sub address of the Basic Endpoint.
+        (String) The sub address of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_sub_address")
 
@@ -1995,7 +2061,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointSubAddressType")
     def endpoint_sub_address_type(self) -> _builtins.str:
         """
-        The sub address type of the Basic Endpoint.
+        (String) The sub address type of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_sub_address_type")
 
@@ -2011,7 +2077,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter(name="endpointZoneId")
     def endpoint_zone_id(self) -> _builtins.str:
         """
-        The zone id of the Basic Endpoint.
+        (String) The zone id of the Basic Endpoint.
         """
         return pulumi.get(self, "endpoint_zone_id")
 
@@ -2019,7 +2085,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
+        (String) The id of the Global Accelerator Basic Endpoint. It formats as `<endpoint_group_id>:<endpoint_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2027,7 +2093,7 @@ class GetBasicEndpointsEndpointResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+        The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
         """
         return pulumi.get(self, "status")
 
@@ -2045,10 +2111,10 @@ class GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestina
                  to_port: _builtins.int):
         """
         :param _builtins.str accelerator_id: The ID of the GA instance.
-        :param _builtins.str custom_routing_endpoint_group_destination_id: The ID of the Custom Routing Endpoint Group Destination.
+        :param _builtins.str custom_routing_endpoint_group_destination_id: (String) The ID of the Custom Routing Endpoint Group Destination.
         :param _builtins.str endpoint_group_id: The ID of the endpoint group.
         :param _builtins.int from_port: The start port of the backend service port range of the endpoint group. The `from_port` value must be smaller than or equal to the `to_port` value. Valid values: `1` to `65499`.
-        :param _builtins.str id: The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
+        :param _builtins.str id: (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
         :param _builtins.str listener_id: The ID of the listener.
         :param Sequence[_builtins.str] protocols: The backend service protocol of the endpoint group. Valid values: `TCP`, `UDP`, `TCP, UDP`.
         :param _builtins.int to_port: The end port of the backend service port range of the endpoint group. The `from_port` value must be smaller than or equal to the `to_port` value. Valid values: `1` to `65499`.
@@ -2074,7 +2140,7 @@ class GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestina
     @pulumi.getter(name="customRoutingEndpointGroupDestinationId")
     def custom_routing_endpoint_group_destination_id(self) -> _builtins.str:
         """
-        The ID of the Custom Routing Endpoint Group Destination.
+        (String) The ID of the Custom Routing Endpoint Group Destination.
         """
         return pulumi.get(self, "custom_routing_endpoint_group_destination_id")
 
@@ -2098,7 +2164,7 @@ class GetCustomRoutingEndpointGroupDestinationsCustomRoutingEndpointGroupDestina
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
+        (String) The id of the Global Accelerator Custom Routing Endpoint Group Destination. It formats as `<endpoint_group_id>:<custom_routing_endpoint_group_destination_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2142,13 +2208,13 @@ class GetCustomRoutingEndpointGroupsGroupResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str accelerator_id: The ID of the GA instance.
-        :param _builtins.str custom_routing_endpoint_group_name: The name of the endpoint group.
-        :param _builtins.str description: The description of the endpoint group.
+        :param _builtins.str custom_routing_endpoint_group_name: (String) The name of the endpoint group.
+        :param _builtins.str description: (String) The description of the endpoint group.
         :param _builtins.str endpoint_group_id: The ID of the endpoint group.
-        :param Sequence[_builtins.str] endpoint_group_ip_lists: The list of endpoint group IP addresses.
-        :param _builtins.str endpoint_group_region: The ID of the region where the endpoint group is created.
-        :param Sequence[_builtins.str] endpoint_group_unconfirmed_ip_lists: The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
-        :param _builtins.str id: The id of the Custom Routing Endpoint Group.
+        :param Sequence[_builtins.str] endpoint_group_ip_lists: (List) The list of endpoint group IP addresses.
+        :param _builtins.str endpoint_group_region: (String) The ID of the region where the endpoint group is created.
+        :param Sequence[_builtins.str] endpoint_group_unconfirmed_ip_lists: (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+        :param _builtins.str id: (String) The id of the Custom Routing Endpoint Group.
         :param _builtins.str listener_id: The ID of the custom routing listener.
         :param _builtins.str status: The status of the endpoint group. Valid Values: `init`, `active`, `updating`, `deleting`.
         """
@@ -2175,7 +2241,7 @@ class GetCustomRoutingEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="customRoutingEndpointGroupName")
     def custom_routing_endpoint_group_name(self) -> _builtins.str:
         """
-        The name of the endpoint group.
+        (String) The name of the endpoint group.
         """
         return pulumi.get(self, "custom_routing_endpoint_group_name")
 
@@ -2183,7 +2249,7 @@ class GetCustomRoutingEndpointGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the endpoint group.
+        (String) The description of the endpoint group.
         """
         return pulumi.get(self, "description")
 
@@ -2199,7 +2265,7 @@ class GetCustomRoutingEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="endpointGroupIpLists")
     def endpoint_group_ip_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of endpoint group IP addresses.
+        (List) The list of endpoint group IP addresses.
         """
         return pulumi.get(self, "endpoint_group_ip_lists")
 
@@ -2207,7 +2273,7 @@ class GetCustomRoutingEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="endpointGroupRegion")
     def endpoint_group_region(self) -> _builtins.str:
         """
-        The ID of the region where the endpoint group is created.
+        (String) The ID of the region where the endpoint group is created.
         """
         return pulumi.get(self, "endpoint_group_region")
 
@@ -2215,7 +2281,7 @@ class GetCustomRoutingEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="endpointGroupUnconfirmedIpLists")
     def endpoint_group_unconfirmed_ip_lists(self) -> Sequence[_builtins.str]:
         """
-        The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
+        (List) The endpoint group IP addresses to be confirmed after the GA instance is upgraded.
         """
         return pulumi.get(self, "endpoint_group_unconfirmed_ip_lists")
 
@@ -2223,7 +2289,7 @@ class GetCustomRoutingEndpointGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Custom Routing Endpoint Group.
+        (String) The id of the Custom Routing Endpoint Group.
         """
         return pulumi.get(self, "id")
 
@@ -2258,10 +2324,10 @@ class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyR
         """
         :param _builtins.str accelerator_id: The ID of the GA instance to which the traffic policies belong.
         :param _builtins.str address: The IP addresses of the traffic policies.
-        :param _builtins.str custom_routing_endpoint_traffic_policy_id: The ID of the Custom Routing Endpoint Traffic Policy.
+        :param _builtins.str custom_routing_endpoint_traffic_policy_id: (String) The ID of the Custom Routing Endpoint Traffic Policy.
         :param _builtins.str endpoint_group_id: The ID of the endpoint group to which the traffic policies belong.
         :param _builtins.str endpoint_id: The ID of the endpoint to which the traffic policies belong.
-        :param _builtins.str id: The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
+        :param _builtins.str id: (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
         :param _builtins.str listener_id: The ID of the listener to which the traffic policies belong.
         :param Sequence['GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyPortRangeArgs'] port_ranges: The port range of the traffic policy.
         """
@@ -2294,7 +2360,7 @@ class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyR
     @pulumi.getter(name="customRoutingEndpointTrafficPolicyId")
     def custom_routing_endpoint_traffic_policy_id(self) -> _builtins.str:
         """
-        The ID of the Custom Routing Endpoint Traffic Policy.
+        (String) The ID of the Custom Routing Endpoint Traffic Policy.
         """
         return pulumi.get(self, "custom_routing_endpoint_traffic_policy_id")
 
@@ -2318,7 +2384,7 @@ class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyR
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
+        (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `<endpoint_id>:<custom_routing_endpoint_traffic_policy_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2345,8 +2411,8 @@ class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyP
                  from_port: _builtins.int,
                  to_port: _builtins.int):
         """
-        :param _builtins.int from_port: The first port of the port range.
-        :param _builtins.int to_port: The last port of the port range.
+        :param _builtins.int from_port: (Int) The first port of the port range.
+        :param _builtins.int to_port: (Int) The last port of the port range.
         """
         pulumi.set(__self__, "from_port", from_port)
         pulumi.set(__self__, "to_port", to_port)
@@ -2355,7 +2421,7 @@ class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyP
     @pulumi.getter(name="fromPort")
     def from_port(self) -> _builtins.int:
         """
-        The first port of the port range.
+        (Int) The first port of the port range.
         """
         return pulumi.get(self, "from_port")
 
@@ -2363,7 +2429,7 @@ class GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicyP
     @pulumi.getter(name="toPort")
     def to_port(self) -> _builtins.int:
         """
-        The last port of the port range.
+        (Int) The last port of the port range.
         """
         return pulumi.get(self, "to_port")
 
@@ -2381,13 +2447,13 @@ class GetCustomRoutingEndpointsCustomRoutingEndpointResult(dict):
                  type: _builtins.str):
         """
         :param _builtins.str accelerator_id: The ID of the GA instance.
-        :param _builtins.str custom_routing_endpoint_id: The ID of the Custom Routing Endpoint.
-        :param _builtins.str endpoint: The ID of the endpoint (vSwitch).
+        :param _builtins.str custom_routing_endpoint_id: (String) The ID of the Custom Routing Endpoint.
+        :param _builtins.str endpoint: (String) The ID of the endpoint (vSwitch).
         :param _builtins.str endpoint_group_id: The ID of the endpoint group.
-        :param _builtins.str id: The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
+        :param _builtins.str id: (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
         :param _builtins.str listener_id: The ID of the custom routing listener.
-        :param _builtins.str traffic_to_endpoint_policy: The access policy of traffic for the specified endpoint.
-        :param _builtins.str type: The backend service type of the endpoint.
+        :param _builtins.str traffic_to_endpoint_policy: (String) The access policy of traffic for the specified endpoint.
+        :param _builtins.str type: (String) The backend service type of the endpoint.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
         pulumi.set(__self__, "custom_routing_endpoint_id", custom_routing_endpoint_id)
@@ -2410,7 +2476,7 @@ class GetCustomRoutingEndpointsCustomRoutingEndpointResult(dict):
     @pulumi.getter(name="customRoutingEndpointId")
     def custom_routing_endpoint_id(self) -> _builtins.str:
         """
-        The ID of the Custom Routing Endpoint.
+        (String) The ID of the Custom Routing Endpoint.
         """
         return pulumi.get(self, "custom_routing_endpoint_id")
 
@@ -2418,7 +2484,7 @@ class GetCustomRoutingEndpointsCustomRoutingEndpointResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The ID of the endpoint (vSwitch).
+        (String) The ID of the endpoint (vSwitch).
         """
         return pulumi.get(self, "endpoint")
 
@@ -2434,7 +2500,7 @@ class GetCustomRoutingEndpointsCustomRoutingEndpointResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
+        (String) The id of the Global Accelerator Custom Routing Endpoint. It formats as `<endpoint_group_id>:<custom_routing_endpoint_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -2450,7 +2516,7 @@ class GetCustomRoutingEndpointsCustomRoutingEndpointResult(dict):
     @pulumi.getter(name="trafficToEndpointPolicy")
     def traffic_to_endpoint_policy(self) -> _builtins.str:
         """
-        The access policy of traffic for the specified endpoint.
+        (String) The access policy of traffic for the specified endpoint.
         """
         return pulumi.get(self, "traffic_to_endpoint_policy")
 
@@ -2458,7 +2524,7 @@ class GetCustomRoutingEndpointsCustomRoutingEndpointResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The backend service type of the endpoint.
+        (String) The backend service type of the endpoint.
         """
         return pulumi.get(self, "type")
 
@@ -2478,15 +2544,15 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingResult(dict):
                  vswitch: _builtins.str):
         """
         :param _builtins.str accelerator_id: The ID of the GA instance.
-        :param _builtins.int accelerator_port: The acceleration port.
+        :param _builtins.int accelerator_port: (Int) The acceleration port.
         :param Sequence['GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddressArgs'] destination_socket_addresses: The service IP address and port of the backend instance.
         :param _builtins.str endpoint_group_id: The ID of the endpoint group.
-        :param _builtins.str endpoint_group_region: The ID of the region in which the endpoint group resides.
-        :param _builtins.str endpoint_id: The ID of the endpoint.
+        :param _builtins.str endpoint_group_region: (String) The ID of the region in which the endpoint group resides.
+        :param _builtins.str endpoint_id: (String) The ID of the endpoint.
         :param _builtins.str listener_id: The ID of the listener.
-        :param Sequence[_builtins.str] protocols: The protocol of the backend service.
+        :param Sequence[_builtins.str] protocols: (List) The protocol of the backend service.
         :param _builtins.str status: The access policy of traffic for the backend instance. Valid Values: `allow`, `deny`.
-        :param _builtins.str vswitch: The ID of the endpoint (vSwitch).
+        :param _builtins.str vswitch: (String) The ID of the endpoint (vSwitch).
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
         pulumi.set(__self__, "accelerator_port", accelerator_port)
@@ -2511,7 +2577,7 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingResult(dict):
     @pulumi.getter(name="acceleratorPort")
     def accelerator_port(self) -> _builtins.int:
         """
-        The acceleration port.
+        (Int) The acceleration port.
         """
         return pulumi.get(self, "accelerator_port")
 
@@ -2535,7 +2601,7 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingResult(dict):
     @pulumi.getter(name="endpointGroupRegion")
     def endpoint_group_region(self) -> _builtins.str:
         """
-        The ID of the region in which the endpoint group resides.
+        (String) The ID of the region in which the endpoint group resides.
         """
         return pulumi.get(self, "endpoint_group_region")
 
@@ -2543,7 +2609,7 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingResult(dict):
     @pulumi.getter(name="endpointId")
     def endpoint_id(self) -> _builtins.str:
         """
-        The ID of the endpoint.
+        (String) The ID of the endpoint.
         """
         return pulumi.get(self, "endpoint_id")
 
@@ -2559,7 +2625,7 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingResult(dict):
     @pulumi.getter
     def protocols(self) -> Sequence[_builtins.str]:
         """
-        The protocol of the backend service.
+        (List) The protocol of the backend service.
         """
         return pulumi.get(self, "protocols")
 
@@ -2575,7 +2641,7 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingResult(dict):
     @pulumi.getter
     def vswitch(self) -> _builtins.str:
         """
-        The ID of the endpoint (vSwitch).
+        (String) The ID of the endpoint (vSwitch).
         """
         return pulumi.get(self, "vswitch")
 
@@ -2586,8 +2652,8 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddre
                  ip_address: _builtins.str,
                  port: _builtins.int):
         """
-        :param _builtins.str ip_address: The service IP address of the backend instance.
-        :param _builtins.int port: The service port of the backend instance.
+        :param _builtins.str ip_address: (String) The service IP address of the backend instance.
+        :param _builtins.int port: (Int) The service port of the backend instance.
         """
         pulumi.set(__self__, "ip_address", ip_address)
         pulumi.set(__self__, "port", port)
@@ -2596,7 +2662,7 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddre
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        The service IP address of the backend instance.
+        (String) The service IP address of the backend instance.
         """
         return pulumi.get(self, "ip_address")
 
@@ -2604,7 +2670,7 @@ class GetCustomRoutingPortMappingsCustomRoutingPortMappingDestinationSocketAddre
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The service port of the backend instance.
+        (Int) The service port of the backend instance.
         """
         return pulumi.get(self, "port")
 
@@ -2618,8 +2684,8 @@ class GetDomainsDomainResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str accelerator_id: The ID of the global acceleration instance.
-        :param _builtins.str domain: The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
-        :param _builtins.str id: The ID of the Ga Domain.
+        :param _builtins.str domain: The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
+        :param _builtins.str id: (String) The ID of the Ga Domain.
         :param _builtins.str status: The status of the resource. Valid values: `illegal`, `inactive`, `active`, `unknown`.
         """
         pulumi.set(__self__, "accelerator_id", accelerator_id)
@@ -2639,7 +2705,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        The accelerated domain name to be added. only top-level domain names are supported, such as 'example.com'.
+        The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
         """
         return pulumi.get(self, "domain")
 
@@ -2647,7 +2713,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ga Domain.
+        (String) The ID of the Ga Domain.
         """
         return pulumi.get(self, "id")
 
@@ -2668,8 +2734,8 @@ class GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockResult(d
                  status: _builtins.str):
         """
         :param _builtins.str endpoint_group_region: The region ID of the endpoint group.
-        :param Sequence[_builtins.str] ip_address_cidr_blocks: The CIDR blocks.
-        :param _builtins.str status: The status of the list of endpoint group ip address cidr blocks.
+        :param Sequence[_builtins.str] ip_address_cidr_blocks: (List) The CIDR blocks.
+        :param _builtins.str status: (String) The status of the list of endpoint group ip address cidr blocks.
         """
         pulumi.set(__self__, "endpoint_group_region", endpoint_group_region)
         pulumi.set(__self__, "ip_address_cidr_blocks", ip_address_cidr_blocks)
@@ -2687,7 +2753,7 @@ class GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockResult(d
     @pulumi.getter(name="ipAddressCidrBlocks")
     def ip_address_cidr_blocks(self) -> Sequence[_builtins.str]:
         """
-        The CIDR blocks.
+        (List) The CIDR blocks.
         """
         return pulumi.get(self, "ip_address_cidr_blocks")
 
@@ -2695,7 +2761,7 @@ class GetEndpointGroupIpAddressCidrBlocksEndpointGroupIpAddressCidrBlockResult(d
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the list of endpoint group ip address cidr blocks.
+        (String) The status of the list of endpoint group ip address cidr blocks.
         """
         return pulumi.get(self, "status")
 
@@ -2720,22 +2786,22 @@ class GetEndpointGroupsGroupResult(dict):
                  threshold_count: _builtins.int,
                  traffic_percentage: _builtins.int):
         """
-        :param _builtins.str description: The description of the endpoint group.
+        :param _builtins.str description: (String) The description of the endpoint group.
         :param Sequence['GetEndpointGroupsGroupEndpointConfigurationArgs'] endpoint_configurations: The endpointConfigurations of the endpoint group.
-        :param _builtins.str endpoint_group_id: The endpoint_group_id of the Endpoint Group.
-        :param Sequence[_builtins.str] endpoint_group_ip_lists: (Available since v1.213.1) The list of endpoint group IP addresses.
-        :param _builtins.str endpoint_group_region: The ID of the region where the endpoint group is deployed.
-        :param _builtins.int health_check_interval_seconds: The interval between two consecutive health checks. Unit: seconds.
-        :param _builtins.str health_check_path: The path specified as the destination of the targets for health checks.
-        :param _builtins.int health_check_port: The port that is used for health checks.
-        :param _builtins.str health_check_protocol: The protocol that is used to connect to the targets for health checks.
-        :param _builtins.str id: The ID of the Endpoint Group.
+        :param _builtins.str endpoint_group_id: (String) The `endpoint_group_id` of the Endpoint Group.
+        :param Sequence[_builtins.str] endpoint_group_ip_lists: (List, Available since v1.213.1) The list of endpoint group IP addresses.
+        :param _builtins.str endpoint_group_region: (String) The ID of the region where the endpoint group is deployed.
+        :param _builtins.int health_check_interval_seconds: (Int) The interval between two consecutive health checks. Unit: seconds.
+        :param _builtins.str health_check_path: (String) The path specified as the destination of the targets for health checks.
+        :param _builtins.int health_check_port: (Int) The port that is used for health checks.
+        :param _builtins.str health_check_protocol: (String) The protocol that is used to connect to the targets for health checks.
+        :param _builtins.str id: (String) The ID of the Endpoint Group.
         :param _builtins.str listener_id: The ID of the listener that is associated with the endpoint group.
-        :param _builtins.str name: The name of the endpoint group.
+        :param _builtins.str name: (String) The name of the endpoint group.
         :param Sequence['GetEndpointGroupsGroupPortOverrideArgs'] port_overrides: Mapping between listening port and forwarding port of boarding point.
         :param _builtins.str status: The status of the endpoint group. Valid values: `active`, `configuring`, `creating`, `init`.
-        :param _builtins.int threshold_count: The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
-        :param _builtins.int traffic_percentage: The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+        :param _builtins.int threshold_count: (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+        :param _builtins.int traffic_percentage: (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "endpoint_configurations", endpoint_configurations)
@@ -2758,7 +2824,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the endpoint group.
+        (String) The description of the endpoint group.
         """
         return pulumi.get(self, "description")
 
@@ -2774,7 +2840,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> _builtins.str:
         """
-        The endpoint_group_id of the Endpoint Group.
+        (String) The `endpoint_group_id` of the Endpoint Group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -2782,7 +2848,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="endpointGroupIpLists")
     def endpoint_group_ip_lists(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.213.1) The list of endpoint group IP addresses.
+        (List, Available since v1.213.1) The list of endpoint group IP addresses.
         """
         return pulumi.get(self, "endpoint_group_ip_lists")
 
@@ -2790,7 +2856,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="endpointGroupRegion")
     def endpoint_group_region(self) -> _builtins.str:
         """
-        The ID of the region where the endpoint group is deployed.
+        (String) The ID of the region where the endpoint group is deployed.
         """
         return pulumi.get(self, "endpoint_group_region")
 
@@ -2798,7 +2864,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="healthCheckIntervalSeconds")
     def health_check_interval_seconds(self) -> _builtins.int:
         """
-        The interval between two consecutive health checks. Unit: seconds.
+        (Int) The interval between two consecutive health checks. Unit: seconds.
         """
         return pulumi.get(self, "health_check_interval_seconds")
 
@@ -2806,7 +2872,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="healthCheckPath")
     def health_check_path(self) -> _builtins.str:
         """
-        The path specified as the destination of the targets for health checks.
+        (String) The path specified as the destination of the targets for health checks.
         """
         return pulumi.get(self, "health_check_path")
 
@@ -2814,7 +2880,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="healthCheckPort")
     def health_check_port(self) -> _builtins.int:
         """
-        The port that is used for health checks.
+        (Int) The port that is used for health checks.
         """
         return pulumi.get(self, "health_check_port")
 
@@ -2822,7 +2888,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="healthCheckProtocol")
     def health_check_protocol(self) -> _builtins.str:
         """
-        The protocol that is used to connect to the targets for health checks.
+        (String) The protocol that is used to connect to the targets for health checks.
         """
         return pulumi.get(self, "health_check_protocol")
 
@@ -2830,7 +2896,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Endpoint Group.
+        (String) The ID of the Endpoint Group.
         """
         return pulumi.get(self, "id")
 
@@ -2846,7 +2912,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the endpoint group.
+        (String) The name of the endpoint group.
         """
         return pulumi.get(self, "name")
 
@@ -2870,7 +2936,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="thresholdCount")
     def threshold_count(self) -> _builtins.int:
         """
-        The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
+        (Int) The number of consecutive failed heath checks that must occur before the endpoint is deemed unhealthy.
         """
         return pulumi.get(self, "threshold_count")
 
@@ -2878,7 +2944,7 @@ class GetEndpointGroupsGroupResult(dict):
     @pulumi.getter(name="trafficPercentage")
     def traffic_percentage(self) -> _builtins.int:
         """
-        The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
+        (Int) The weight of the endpoint group when the corresponding listener is associated with multiple endpoint groups.
         """
         return pulumi.get(self, "traffic_percentage")
 
@@ -2897,12 +2963,16 @@ class GetEndpointGroupsGroupEndpointConfigurationResult(dict):
                  vswitch_ids: Sequence[_builtins.str],
                  weight: _builtins.int):
         """
-        :param _builtins.bool enable_clientip_preservation: Indicates whether client IP addresses are reserved.
-        :param _builtins.str endpoint: The IP address or domain name of Endpoint N in the endpoint group.
-        :param _builtins.int probe_port: Probe Port.
-        :param _builtins.str probe_protocol: Probe Protocol.
-        :param _builtins.str type: The type of Endpoint N in the endpoint group.
-        :param _builtins.int weight: The weight of Endpoint N in the endpoint group.
+        :param _builtins.bool enable_clientip_preservation: (Bool) Indicates whether client IP addresses are reserved.
+        :param _builtins.bool enable_proxy_protocol: (Bool) Indicates whether the proxy protocol is enabled.
+        :param _builtins.str endpoint: (String) The IP address or domain name of Endpoint N in the endpoint group.
+        :param _builtins.int probe_port: (Int) Probe Port.
+        :param _builtins.str probe_protocol: (String) Probe Protocol.
+        :param _builtins.str sub_address: (String) The sub address of the endpoint.
+        :param _builtins.str type: (String) The type of Endpoint N in the endpoint group.
+        :param _builtins.str vpc_id: (String) The ID of the VPC to which the endpoint belongs.
+        :param Sequence[_builtins.str] vswitch_ids: (List) The IDs of the vSwitches to which the endpoint belongs.
+        :param _builtins.int weight: (Int) The weight of Endpoint N in the endpoint group.
         """
         pulumi.set(__self__, "enable_clientip_preservation", enable_clientip_preservation)
         pulumi.set(__self__, "enable_proxy_protocol", enable_proxy_protocol)
@@ -2919,20 +2989,23 @@ class GetEndpointGroupsGroupEndpointConfigurationResult(dict):
     @pulumi.getter(name="enableClientipPreservation")
     def enable_clientip_preservation(self) -> _builtins.bool:
         """
-        Indicates whether client IP addresses are reserved.
+        (Bool) Indicates whether client IP addresses are reserved.
         """
         return pulumi.get(self, "enable_clientip_preservation")
 
     @_builtins.property
     @pulumi.getter(name="enableProxyProtocol")
     def enable_proxy_protocol(self) -> _builtins.bool:
+        """
+        (Bool) Indicates whether the proxy protocol is enabled.
+        """
         return pulumi.get(self, "enable_proxy_protocol")
 
     @_builtins.property
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The IP address or domain name of Endpoint N in the endpoint group.
+        (String) The IP address or domain name of Endpoint N in the endpoint group.
         """
         return pulumi.get(self, "endpoint")
 
@@ -2940,7 +3013,7 @@ class GetEndpointGroupsGroupEndpointConfigurationResult(dict):
     @pulumi.getter(name="probePort")
     def probe_port(self) -> _builtins.int:
         """
-        Probe Port.
+        (Int) Probe Port.
         """
         return pulumi.get(self, "probe_port")
 
@@ -2948,38 +3021,47 @@ class GetEndpointGroupsGroupEndpointConfigurationResult(dict):
     @pulumi.getter(name="probeProtocol")
     def probe_protocol(self) -> _builtins.str:
         """
-        Probe Protocol.
+        (String) Probe Protocol.
         """
         return pulumi.get(self, "probe_protocol")
 
     @_builtins.property
     @pulumi.getter(name="subAddress")
     def sub_address(self) -> _builtins.str:
+        """
+        (String) The sub address of the endpoint.
+        """
         return pulumi.get(self, "sub_address")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of Endpoint N in the endpoint group.
+        (String) The type of Endpoint N in the endpoint group.
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
+        """
+        (String) The ID of the VPC to which the endpoint belongs.
+        """
         return pulumi.get(self, "vpc_id")
 
     @_builtins.property
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) The IDs of the vSwitches to which the endpoint belongs.
+        """
         return pulumi.get(self, "vswitch_ids")
 
     @_builtins.property
     @pulumi.getter
     def weight(self) -> _builtins.int:
         """
-        The weight of Endpoint N in the endpoint group.
+        (Int) The weight of Endpoint N in the endpoint group.
         """
         return pulumi.get(self, "weight")
 
@@ -2990,8 +3072,8 @@ class GetEndpointGroupsGroupPortOverrideResult(dict):
                  endpoint_port: _builtins.int,
                  listener_port: _builtins.int):
         """
-        :param _builtins.int endpoint_port: Forwarding port.
-        :param _builtins.int listener_port: Listener port.
+        :param _builtins.int endpoint_port: (Int) Forwarding port.
+        :param _builtins.int listener_port: (Int) Listener port.
         """
         pulumi.set(__self__, "endpoint_port", endpoint_port)
         pulumi.set(__self__, "listener_port", listener_port)
@@ -3000,7 +3082,7 @@ class GetEndpointGroupsGroupPortOverrideResult(dict):
     @pulumi.getter(name="endpointPort")
     def endpoint_port(self) -> _builtins.int:
         """
-        Forwarding port.
+        (Int) Forwarding port.
         """
         return pulumi.get(self, "endpoint_port")
 
@@ -3008,7 +3090,7 @@ class GetEndpointGroupsGroupPortOverrideResult(dict):
     @pulumi.getter(name="listenerPort")
     def listener_port(self) -> _builtins.int:
         """
-        Listener port.
+        (Int) Listener port.
         """
         return pulumi.get(self, "listener_port")
 
@@ -3025,12 +3107,12 @@ class GetForwardingRulesForwardingRuleResult(dict):
                  rule_actions: Sequence['outputs.GetForwardingRulesForwardingRuleRuleActionResult'],
                  rule_conditions: Sequence['outputs.GetForwardingRulesForwardingRuleRuleConditionResult']):
         """
-        :param _builtins.str forwarding_rule_id: Forwarding Policy ID.
-        :param _builtins.str forwarding_rule_name: Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
-        :param _builtins.str forwarding_rule_status: Forwarding Policy Status.
-        :param _builtins.str id: The resource ID in terraform of Forwarding Rule.
+        :param _builtins.str forwarding_rule_id: (String) Forwarding Policy ID.
+        :param _builtins.str forwarding_rule_name: (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+        :param _builtins.str forwarding_rule_status: (String) Forwarding Policy Status.
+        :param _builtins.str id: (String) The resource ID in terraform of Forwarding Rule.
         :param _builtins.str listener_id: The ID of the listener.
-        :param _builtins.int priority: Forwarding policy priority.
+        :param _builtins.int priority: (Int) Forwarding policy priority.
         :param Sequence['GetForwardingRulesForwardingRuleRuleActionArgs'] rule_actions: The IP protocol used by the GA instance.
         :param Sequence['GetForwardingRulesForwardingRuleRuleConditionArgs'] rule_conditions: Forward action.
         """
@@ -3047,7 +3129,7 @@ class GetForwardingRulesForwardingRuleResult(dict):
     @pulumi.getter(name="forwardingRuleId")
     def forwarding_rule_id(self) -> _builtins.str:
         """
-        Forwarding Policy ID.
+        (String) Forwarding Policy ID.
         """
         return pulumi.get(self, "forwarding_rule_id")
 
@@ -3055,7 +3137,7 @@ class GetForwardingRulesForwardingRuleResult(dict):
     @pulumi.getter(name="forwardingRuleName")
     def forwarding_rule_name(self) -> _builtins.str:
         """
-        Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
+        (String) Forwarding policy name. The length of the name is 2-128 English or Chinese characters.
         """
         return pulumi.get(self, "forwarding_rule_name")
 
@@ -3063,7 +3145,7 @@ class GetForwardingRulesForwardingRuleResult(dict):
     @pulumi.getter(name="forwardingRuleStatus")
     def forwarding_rule_status(self) -> _builtins.str:
         """
-        Forwarding Policy Status.
+        (String) Forwarding Policy Status.
         """
         return pulumi.get(self, "forwarding_rule_status")
 
@@ -3071,7 +3153,7 @@ class GetForwardingRulesForwardingRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of Forwarding Rule.
+        (String) The resource ID in terraform of Forwarding Rule.
         """
         return pulumi.get(self, "id")
 
@@ -3087,7 +3169,7 @@ class GetForwardingRulesForwardingRuleResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Forwarding policy priority.
+        (Int) Forwarding policy priority.
         """
         return pulumi.get(self, "priority")
 
@@ -3116,8 +3198,8 @@ class GetForwardingRulesForwardingRuleRuleActionResult(dict):
                  rule_action_type: _builtins.str):
         """
         :param Sequence['GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigArgs'] forward_group_configs: Forwarding configuration.
-        :param _builtins.int order: Forwarding priority.
-        :param _builtins.str rule_action_type: Forward action type.
+        :param _builtins.int order: (Int) Forwarding priority.
+        :param _builtins.str rule_action_type: (String) Forward action type.
         """
         pulumi.set(__self__, "forward_group_configs", forward_group_configs)
         pulumi.set(__self__, "order", order)
@@ -3135,7 +3217,7 @@ class GetForwardingRulesForwardingRuleRuleActionResult(dict):
     @pulumi.getter
     def order(self) -> _builtins.int:
         """
-        Forwarding priority.
+        (Int) Forwarding priority.
         """
         return pulumi.get(self, "order")
 
@@ -3143,7 +3225,7 @@ class GetForwardingRulesForwardingRuleRuleActionResult(dict):
     @pulumi.getter(name="ruleActionType")
     def rule_action_type(self) -> _builtins.str:
         """
-        Forward action type.
+        (String) Forward action type.
         """
         return pulumi.get(self, "rule_action_type")
 
@@ -3171,7 +3253,7 @@ class GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTup
     def __init__(__self__, *,
                  endpoint_group_id: _builtins.str):
         """
-        :param _builtins.str endpoint_group_id: Terminal node group ID.
+        :param _builtins.str endpoint_group_id: (String) Terminal node group ID.
         """
         pulumi.set(__self__, "endpoint_group_id", endpoint_group_id)
 
@@ -3179,7 +3261,7 @@ class GetForwardingRulesForwardingRuleRuleActionForwardGroupConfigServerGroupTup
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> _builtins.str:
         """
-        Terminal node group ID.
+        (String) Terminal node group ID.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -3193,7 +3275,7 @@ class GetForwardingRulesForwardingRuleRuleConditionResult(dict):
         """
         :param Sequence['GetForwardingRulesForwardingRuleRuleConditionHostConfigArgs'] host_configs: Domain name configuration information.
         :param Sequence['GetForwardingRulesForwardingRuleRuleConditionPathConfigArgs'] path_configs: Path configuration information.
-        :param _builtins.str rule_condition_type: Forwarding condition type.
+        :param _builtins.str rule_condition_type: (String) Forwarding condition type.
         """
         pulumi.set(__self__, "host_configs", host_configs)
         pulumi.set(__self__, "path_configs", path_configs)
@@ -3219,7 +3301,7 @@ class GetForwardingRulesForwardingRuleRuleConditionResult(dict):
     @pulumi.getter(name="ruleConditionType")
     def rule_condition_type(self) -> _builtins.str:
         """
-        Forwarding condition type.
+        (String) Forwarding condition type.
         """
         return pulumi.get(self, "rule_condition_type")
 
@@ -3229,7 +3311,7 @@ class GetForwardingRulesForwardingRuleRuleConditionHostConfigResult(dict):
     def __init__(__self__, *,
                  values: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] values: The domain name is 3-128 characters long.
+        :param Sequence[_builtins.str] values: (List) The domain name is 3-128 characters long.
         """
         pulumi.set(__self__, "values", values)
 
@@ -3237,7 +3319,7 @@ class GetForwardingRulesForwardingRuleRuleConditionHostConfigResult(dict):
     @pulumi.getter
     def values(self) -> Sequence[_builtins.str]:
         """
-        The domain name is 3-128 characters long.
+        (List) The domain name is 3-128 characters long.
         """
         return pulumi.get(self, "values")
 
@@ -3247,7 +3329,7 @@ class GetForwardingRulesForwardingRuleRuleConditionPathConfigResult(dict):
     def __init__(__self__, *,
                  values: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] values: The domain name is 3-128 characters long.
+        :param Sequence[_builtins.str] values: (List) The domain name is 3-128 characters long.
         """
         pulumi.set(__self__, "values", values)
 
@@ -3255,7 +3337,7 @@ class GetForwardingRulesForwardingRuleRuleConditionPathConfigResult(dict):
     @pulumi.getter
     def values(self) -> Sequence[_builtins.str]:
         """
-        The domain name is 3-128 characters long.
+        (List) The domain name is 3-128 characters long.
         """
         return pulumi.get(self, "values")
 
@@ -3271,12 +3353,12 @@ class GetIpSetsSetResult(dict):
                  ip_version: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str accelerate_region_id: The ID of an acceleration region.
-        :param _builtins.int bandwidth: The bandwidth allocated to the acceleration region.
-        :param _builtins.str id: The ID of the Ip Set.
-        :param Sequence[_builtins.str] ip_address_lists: The list of accelerated IP addresses in the acceleration region.
-        :param _builtins.str ip_set_id: Accelerated area ID.
-        :param _builtins.str ip_version: The IP protocol used by the GA instance.
+        :param _builtins.str accelerate_region_id: (String) The ID of an acceleration region.
+        :param _builtins.int bandwidth: (Int) The bandwidth allocated to the acceleration region.
+        :param _builtins.str id: (String) The ID of the Ip Set.
+        :param Sequence[_builtins.str] ip_address_lists: (List) The list of accelerated IP addresses in the acceleration region.
+        :param _builtins.str ip_set_id: (String) Accelerated area ID.
+        :param _builtins.str ip_version: (String) The IP protocol used by the GA instance.
         :param _builtins.str status: The status of the acceleration region. Valid values: `active`, `deleting`, `init`, `updating`.
         """
         pulumi.set(__self__, "accelerate_region_id", accelerate_region_id)
@@ -3291,7 +3373,7 @@ class GetIpSetsSetResult(dict):
     @pulumi.getter(name="accelerateRegionId")
     def accelerate_region_id(self) -> _builtins.str:
         """
-        The ID of an acceleration region.
+        (String) The ID of an acceleration region.
         """
         return pulumi.get(self, "accelerate_region_id")
 
@@ -3299,7 +3381,7 @@ class GetIpSetsSetResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth allocated to the acceleration region.
+        (Int) The bandwidth allocated to the acceleration region.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -3307,7 +3389,7 @@ class GetIpSetsSetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ip Set.
+        (String) The ID of the Ip Set.
         """
         return pulumi.get(self, "id")
 
@@ -3315,7 +3397,7 @@ class GetIpSetsSetResult(dict):
     @pulumi.getter(name="ipAddressLists")
     def ip_address_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of accelerated IP addresses in the acceleration region.
+        (List) The list of accelerated IP addresses in the acceleration region.
         """
         return pulumi.get(self, "ip_address_lists")
 
@@ -3323,7 +3405,7 @@ class GetIpSetsSetResult(dict):
     @pulumi.getter(name="ipSetId")
     def ip_set_id(self) -> _builtins.str:
         """
-        Accelerated area ID.
+        (String) Accelerated area ID.
         """
         return pulumi.get(self, "ip_set_id")
 
@@ -3331,7 +3413,7 @@ class GetIpSetsSetResult(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> _builtins.str:
         """
-        The IP protocol used by the GA instance.
+        (String) The IP protocol used by the GA instance.
         """
         return pulumi.get(self, "ip_version")
 
@@ -3358,13 +3440,13 @@ class GetListenersListenerResult(dict):
                  status: _builtins.str):
         """
         :param Sequence['GetListenersListenerCertificateArgs'] certificates: The certificates of the listener.
-        :param _builtins.str client_affinity: The clientAffinity of the listener.
-        :param _builtins.str description: The description of the listener.
-        :param _builtins.str id: The ID of the Listener.
-        :param _builtins.str listener_id: The listenerId of the listener.
-        :param _builtins.str name: The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+        :param _builtins.str client_affinity: (String) The clientAffinity of the listener.
+        :param _builtins.str description: (String) The description of the listener.
+        :param _builtins.str id: (String) The id of the certificate.
+        :param _builtins.str listener_id: (String) The listenerId of the listener.
+        :param _builtins.str name: (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
         :param Sequence['GetListenersListenerPortRangeArgs'] port_ranges: The portRanges of the listener.
-        :param _builtins.str protocol: Type of network transport protocol monitored.
+        :param _builtins.str protocol: (String) Type of network transport protocol monitored.
         :param _builtins.str status: The status of the listener. Valid values: `active`, `configuring`, `creating`.
         """
         pulumi.set(__self__, "certificates", certificates)
@@ -3389,7 +3471,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="clientAffinity")
     def client_affinity(self) -> _builtins.str:
         """
-        The clientAffinity of the listener.
+        (String) The clientAffinity of the listener.
         """
         return pulumi.get(self, "client_affinity")
 
@@ -3397,7 +3479,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the listener.
+        (String) The description of the listener.
         """
         return pulumi.get(self, "description")
 
@@ -3405,7 +3487,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Listener.
+        (String) The id of the certificate.
         """
         return pulumi.get(self, "id")
 
@@ -3413,7 +3495,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> _builtins.str:
         """
-        The listenerId of the listener.
+        (String) The listenerId of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -3421,7 +3503,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
+        (String) The name of the listener. The length of the name is 2-128 characters. It starts with uppercase and lowercase letters or Chinese characters. It can contain numbers and underscores and dashes.
         """
         return pulumi.get(self, "name")
 
@@ -3437,7 +3519,7 @@ class GetListenersListenerResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Type of network transport protocol monitored.
+        (String) Type of network transport protocol monitored.
         """
         return pulumi.get(self, "protocol")
 
@@ -3456,8 +3538,8 @@ class GetListenersListenerCertificateResult(dict):
                  id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Listener.
-        :param _builtins.str type: The type of the certificate.
+        :param _builtins.str id: (String) The id of the certificate.
+        :param _builtins.str type: (String) The type of the certificate.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "type", type)
@@ -3466,7 +3548,7 @@ class GetListenersListenerCertificateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Listener.
+        (String) The id of the certificate.
         """
         return pulumi.get(self, "id")
 
@@ -3474,7 +3556,7 @@ class GetListenersListenerCertificateResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the certificate.
+        (String) The type of the certificate.
         """
         return pulumi.get(self, "type")
 
@@ -3485,8 +3567,8 @@ class GetListenersListenerPortRangeResult(dict):
                  from_port: _builtins.int,
                  to_port: _builtins.int):
         """
-        :param _builtins.int from_port: The initial listening port used to receive requests and forward them to terminal nodes.
-        :param _builtins.int to_port: The end listening port used to receive requests and forward them to terminal nodes.
+        :param _builtins.int from_port: (Int) The initial listening port used to receive requests and forward them to terminal nodes.
+        :param _builtins.int to_port: (Int) The end listening port used to receive requests and forward them to terminal nodes.
         """
         pulumi.set(__self__, "from_port", from_port)
         pulumi.set(__self__, "to_port", to_port)
@@ -3495,7 +3577,7 @@ class GetListenersListenerPortRangeResult(dict):
     @pulumi.getter(name="fromPort")
     def from_port(self) -> _builtins.int:
         """
-        The initial listening port used to receive requests and forward them to terminal nodes.
+        (Int) The initial listening port used to receive requests and forward them to terminal nodes.
         """
         return pulumi.get(self, "from_port")
 
@@ -3503,7 +3585,7 @@ class GetListenersListenerPortRangeResult(dict):
     @pulumi.getter(name="toPort")
     def to_port(self) -> _builtins.int:
         """
-        The end listening port used to receive requests and forward them to terminal nodes.
+        (Int) The end listening port used to receive requests and forward them to terminal nodes.
         """
         return pulumi.get(self, "to_port")
 

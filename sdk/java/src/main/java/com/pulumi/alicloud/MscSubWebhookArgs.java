@@ -30,14 +30,18 @@ public final class MscSubWebhookArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * The name of the Webhook.
+     * 
+     * &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
      * 
      */
     @Import(name="webhookName", required=true)
     private Output<String> webhookName;
 
     /**
-     * @return The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+     * @return The name of the Webhook.
+     * 
+     * &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
      * 
      */
     public Output<String> webhookName() {
@@ -91,7 +95,9 @@ public final class MscSubWebhookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookName The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+         * @param webhookName The name of the Webhook.
+         * 
+         * &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
          * 
          * @return builder
          * 
@@ -102,7 +108,9 @@ public final class MscSubWebhookArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param webhookName The name of the Webhook. **Note:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
+         * @param webhookName The name of the Webhook.
+         * 
+         * &gt; **NOTE:** The name must be `2` to `12` characters in length, and can contain uppercase and lowercase letters.
          * 
          * @return builder
          * 

@@ -88,7 +88,7 @@ export class BatchTask extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the batch operation returned by the API.
+     * (String) The ID of the batch operation returned by the API.
      */
     declare public /*out*/ readonly batchId: pulumi.Output<string>;
     /**
@@ -108,7 +108,7 @@ export class BatchTask extends pulumi.CustomResource {
      */
     declare public readonly taskParams: pulumi.Output<outputs.polardb.BatchTaskTaskParam[]>;
     /**
-     * The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+     * (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
      */
     declare public /*out*/ readonly taskStatus: pulumi.Output<string>;
     /**
@@ -165,7 +165,7 @@ export class BatchTask extends pulumi.CustomResource {
  */
 export interface BatchTaskState {
     /**
-     * The ID of the batch operation returned by the API.
+     * (String) The ID of the batch operation returned by the API.
      */
     batchId?: pulumi.Input<string | undefined>;
     /**
@@ -185,7 +185,7 @@ export interface BatchTaskState {
      */
     taskParams?: pulumi.Input<pulumi.Input<inputs.polardb.BatchTaskTaskParam>[] | undefined>;
     /**
-     * The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+     * (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
      */
     taskStatus?: pulumi.Input<string | undefined>;
     /**

@@ -115,14 +115,14 @@ public class BucketServerSideEncryption extends com.pulumi.resources.CustomResou
         return this.bucket;
     }
     /**
-     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+     * The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
      * 
      */
     @Export(name="kmsDataEncryption", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> kmsDataEncryption;
 
     /**
-     * @return The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS.
+     * @return The algorithm used to encrypt objects. If this element is not specified, objects are encrypted by using AES256. This element is valid only when the value of SSEAlgorithm is set to KMS. Valid values: `SM4`.
      * 
      */
     public Output<Optional<String>> kmsDataEncryption() {
@@ -143,14 +143,14 @@ public class BucketServerSideEncryption extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.kmsMasterKeyId);
     }
     /**
-     * The server-side encryption method. Valid Values: KMS, AES256.
+     * The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
      * 
      */
     @Export(name="sseAlgorithm", refs={String.class}, tree="[0]")
     private Output<String> sseAlgorithm;
 
     /**
-     * @return The server-side encryption method. Valid Values: KMS, AES256.
+     * @return The server-side encryption method. Valid Values: `AES256`, `KMS`, `SM4`.
      * 
      */
     public Output<String> sseAlgorithm() {

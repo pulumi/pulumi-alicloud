@@ -12,19 +12,19 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfig {
     /**
-     * @return Whether BGP function is turned on.
+     * @return (String) Whether BGP function is turned on.
      * 
      */
     private @Nullable String bgpStatus;
     private @Nullable String localAsn;
     private @Nullable String localBgpIp;
     /**
-     * @return Peer asn.
+     * @return (String) Peer asn.
      * 
      */
     private @Nullable String peerAsn;
     /**
-     * @return Peer bgp ip.
+     * @return (String) Peer bgp ip.
      * 
      */
     private @Nullable String peerBgpIp;
@@ -32,7 +32,7 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfig {
 
     private ConnectionTunnelOptionsSpecificationTunnelBgpConfig() {}
     /**
-     * @return Whether BGP function is turned on.
+     * @return (String) Whether BGP function is turned on.
      * 
      */
     public Optional<String> bgpStatus() {
@@ -45,14 +45,14 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfig {
         return Optional.ofNullable(this.localBgpIp);
     }
     /**
-     * @return Peer asn.
+     * @return (String) Peer asn.
      * 
      */
     public Optional<String> peerAsn() {
         return Optional.ofNullable(this.peerAsn);
     }
     /**
-     * @return Peer bgp ip.
+     * @return (String) Peer bgp ip.
      * 
      */
     public Optional<String> peerBgpIp() {

@@ -120,7 +120,7 @@ export class VpcEndpointLinkedVpc extends pulumi.CustomResource {
      */
     declare public readonly moduleName: pulumi.Output<string>;
     /**
-     * The status of the Vpc Endpoint Linked Vpc.
+     * (String) The status of the Vpc Endpoint Linked Vpc.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -196,7 +196,7 @@ export interface VpcEndpointLinkedVpcState {
      */
     moduleName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Vpc Endpoint Linked Vpc.
+     * (String) The status of the Vpc Endpoint Linked Vpc.
      */
     status?: pulumi.Input<string | undefined>;
     /**

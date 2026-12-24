@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Arms.Inputs
         private InputList<string>? _notifyChannels;
 
         /// <summary>
-        /// The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+        /// The notification method. Valid values: `dingTalk`, `Sms`, `Webhook`, `Email`, and `Wechat`.
         /// </summary>
         public InputList<string> NotifyChannels
         {

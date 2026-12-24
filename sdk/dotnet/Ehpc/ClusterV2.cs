@@ -253,7 +253,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> ClusterName { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.288.0) The status of the cluster.
+        /// (String, Available since v1.288.0) The status of the cluster.
         /// </summary>
         [Output("clusterStatus")]
         public Output<string> ClusterStatus { get; private set; } = null!;
@@ -272,7 +272,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> ClusterVswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the cluster was created.
+        /// (String) The time when the cluster was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -287,7 +287,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<bool?> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.288.0) The version of the E-HPC cluster.
+        /// (String, Available since v1.288.0) The version of the E-HPC cluster.
         /// </summary>
         [Output("ehpcVersion")]
         public Output<string> EhpcVersion { get; private set; } = null!;
@@ -338,19 +338,19 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<Outputs.ClusterV2Manager?> Manager { get; private set; } = null!;
 
         /// <summary>
-        /// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+        /// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
         /// </summary>
         [Output("maxCoreCount")]
         public Output<int> MaxCoreCount { get; private set; } = null!;
 
         /// <summary>
-        /// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        /// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         /// </summary>
         [Output("maxCount")]
         public Output<int> MaxCount { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.288.0) The time when the cluster was modified.
+        /// (String, Available since v1.288.0) The time when the cluster was modified.
         /// </summary>
         [Output("modifyTime")]
         public Output<string> ModifyTime { get; private set; } = null!;
@@ -604,13 +604,13 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<Inputs.ClusterV2ManagerArgs>? Manager { get; set; }
 
         /// <summary>
-        /// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+        /// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
         /// </summary>
         [Input("maxCoreCount")]
         public Input<int>? MaxCoreCount { get; set; }
 
         /// <summary>
-        /// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        /// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         /// </summary>
         [Input("maxCount")]
         public Input<int>? MaxCount { get; set; }
@@ -772,7 +772,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? ClusterName { get; set; }
 
         /// <summary>
-        /// (Available since v1.288.0) The status of the cluster.
+        /// (String, Available since v1.288.0) The status of the cluster.
         /// </summary>
         [Input("clusterStatus")]
         public Input<string>? ClusterStatus { get; set; }
@@ -791,7 +791,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? ClusterVswitchId { get; set; }
 
         /// <summary>
-        /// The time when the cluster was created.
+        /// (String) The time when the cluster was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -806,7 +806,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// (Available since v1.288.0) The version of the E-HPC cluster.
+        /// (String, Available since v1.288.0) The version of the E-HPC cluster.
         /// </summary>
         [Input("ehpcVersion")]
         public Input<string>? EhpcVersion { get; set; }
@@ -857,19 +857,19 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<Inputs.ClusterV2ManagerGetArgs>? Manager { get; set; }
 
         /// <summary>
-        /// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: 0 to 100000.
+        /// The total number of CPU cores of the compute nodes that the cluster can manage. Valid values: `0` to `100000`.
         /// </summary>
         [Input("maxCoreCount")]
         public Input<int>? MaxCoreCount { get; set; }
 
         /// <summary>
-        /// The number of compute nodes that the cluster can manage. Valid values: 0 to 5000.
+        /// The number of compute nodes that the cluster can manage. Valid values: `0` to `5000`.
         /// </summary>
         [Input("maxCount")]
         public Input<int>? MaxCount { get; set; }
 
         /// <summary>
-        /// (Available since v1.288.0) The time when the cluster was modified.
+        /// (String, Available since v1.288.0) The time when the cluster was modified.
         /// </summary>
         [Input("modifyTime")]
         public Input<string>? ModifyTime { get; set; }

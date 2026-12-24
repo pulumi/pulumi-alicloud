@@ -16,14 +16,14 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
     public static final GetNodeClassesPlainArgs Empty = new GetNodeClassesPlainArgs();
 
     /**
-     * The PolarDB node cluster series.
+     * The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
      * 
      */
     @Import(name="category")
     private @Nullable String category;
 
     /**
-     * @return The PolarDB node cluster series.
+     * @return The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
      * 
      */
     public Optional<String> category() {
@@ -31,14 +31,14 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * The PolarDB node class type by the user.
+     * The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
      * 
      */
     @Import(name="dbNodeClass")
     private @Nullable String dbNodeClass;
 
     /**
-     * @return The PolarDB node class type by the user.
+     * @return The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
      * 
      */
     public Optional<String> dbNodeClass() {
@@ -46,14 +46,20 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If dbType is set, dbVersion also needs to be set.
+     * Database type. If `dbType` is set, `dbVersion` also needs to be set. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     @Import(name="dbType")
     private @Nullable String dbType;
 
     /**
-     * @return Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If dbType is set, dbVersion also needs to be set.
+     * @return Database type. If `dbType` is set, `dbVersion` also needs to be set. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     public Optional<String> dbType() {
@@ -61,14 +67,14 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If dbVersion is set, dbType also needs to be set.
+     * Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `dbVersion` is set, `dbType` also needs to be set.
      * 
      */
     @Import(name="dbVersion")
     private @Nullable String dbVersion;
 
     /**
-     * @return Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If dbVersion is set, dbType also needs to be set.
+     * @return Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `dbVersion` is set, `dbType` also needs to be set.
      * 
      */
     public Optional<String> dbVersion() {
@@ -167,7 +173,7 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param category The PolarDB node cluster series.
+         * @param category The PolarDB node cluster series. Valid values: `Normal`, `Basic`, `ArchiveNormal`, `NormalMultimaster`, `SENormal`.
          * 
          * @return builder
          * 
@@ -178,7 +184,7 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param dbNodeClass The PolarDB node class type by the user.
+         * @param dbNodeClass The PolarDB node class. The available specifications vary by region, zone, engine, and engine version. Refer to `DescribeDBClusterAvailableResources` and its `AvailableZones[].SupportedEngines[].AvailableResources[].DBNodeClass` field for the supported values; this data source returns them in `classes`.
          * 
          * @return builder
          * 
@@ -189,7 +195,10 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param dbType Database type. Options are `MySQL`, `PostgreSQL`, `Oracle`. If dbType is set, dbVersion also needs to be set.
+         * @param dbType Database type. If `dbType` is set, `dbVersion` also needs to be set. Supported values:
+         * - `MySQL`: PolarDB for MySQL.
+         * - `PostgreSQL`: PolarDB for PostgreSQL.
+         * - `Oracle`: PolarDB for Oracle.
          * 
          * @return builder
          * 
@@ -200,7 +209,7 @@ public final class GetNodeClassesPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param dbVersion Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If dbVersion is set, dbType also needs to be set.
+         * @param dbVersion Database version required by the user. Value options can refer to the latest docs [detail info](https://www.alibabacloud.com/help/doc-detail/98169.htm) `DBVersion`. If `dbVersion` is set, `dbType` also needs to be set.
          * 
          * @return builder
          * 

@@ -89,7 +89,7 @@ export class NasFileSystem extends pulumi.CustomResource {
     }
 
     /**
-     * The description of nas file system.
+     * Description of the NAS file system.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
@@ -101,11 +101,14 @@ export class NasFileSystem extends pulumi.CustomResource {
      */
     declare public readonly mountTargetDomain: pulumi.Output<string>;
     /**
-     * The name of nas file system.
+     * Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      */
     declare public readonly nasFileSystemName: pulumi.Output<string | undefined>;
     /**
-     * The ID of office site.
+     * Workspace ID.
      */
     declare public readonly officeSiteId: pulumi.Output<string>;
     /**
@@ -113,9 +116,13 @@ export class NasFileSystem extends pulumi.CustomResource {
      */
     declare public readonly reset: pulumi.Output<boolean | undefined>;
     /**
-     * The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+     * (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
+    /**
+     * (String, Available since v2.8.0) The zone ID of the NAS file system.
+     */
+    declare public /*out*/ readonly zoneId: pulumi.Output<string>;
 
     /**
      * Create a NasFileSystem resource with the given unique name, arguments, and options.
@@ -137,6 +144,7 @@ export class NasFileSystem extends pulumi.CustomResource {
             resourceInputs["officeSiteId"] = state?.officeSiteId;
             resourceInputs["reset"] = state?.reset;
             resourceInputs["status"] = state?.status;
+            resourceInputs["zoneId"] = state?.zoneId;
         } else {
             const args = argsOrState as NasFileSystemArgs | undefined;
             if (args?.officeSiteId === undefined && !opts.urn) {
@@ -149,6 +157,7 @@ export class NasFileSystem extends pulumi.CustomResource {
             resourceInputs["officeSiteId"] = args?.officeSiteId;
             resourceInputs["reset"] = args?.reset;
             resourceInputs["status"] = undefined /*out*/;
+            resourceInputs["zoneId"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(NasFileSystem.__pulumiType, name, resourceInputs, opts);
@@ -160,7 +169,7 @@ export class NasFileSystem extends pulumi.CustomResource {
  */
 export interface NasFileSystemState {
     /**
-     * The description of nas file system.
+     * Description of the NAS file system.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -172,11 +181,14 @@ export interface NasFileSystemState {
      */
     mountTargetDomain?: pulumi.Input<string | undefined>;
     /**
-     * The name of nas file system.
+     * Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      */
     nasFileSystemName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of office site.
+     * Workspace ID.
      */
     officeSiteId?: pulumi.Input<string | undefined>;
     /**
@@ -184,9 +196,13 @@ export interface NasFileSystemState {
      */
     reset?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+     * (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
      */
     status?: pulumi.Input<string | undefined>;
+    /**
+     * (String, Available since v2.8.0) The zone ID of the NAS file system.
+     */
+    zoneId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -194,7 +210,7 @@ export interface NasFileSystemState {
  */
 export interface NasFileSystemArgs {
     /**
-     * The description of nas file system.
+     * Description of the NAS file system.
      */
     description?: pulumi.Input<string | undefined>;
     /**
@@ -206,11 +222,14 @@ export interface NasFileSystemArgs {
      */
     mountTargetDomain?: pulumi.Input<string | undefined>;
     /**
-     * The name of nas file system.
+     * Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      */
     nasFileSystemName?: pulumi.Input<string | undefined>;
     /**
-     * The ID of office site.
+     * Workspace ID.
      */
     officeSiteId: pulumi.Input<string>;
     /**

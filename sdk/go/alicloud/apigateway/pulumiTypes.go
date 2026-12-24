@@ -122,7 +122,7 @@ func (o AccessControlListAclEntryArrayOutput) Index(i pulumi.IntInput) AccessCon
 type ApiConstantParameter struct {
 	// The description of Constant parameter.
 	Description *string `pulumi:"description"`
-	// Constant parameter location; values: 'HEAD' and 'QUERY'.
+	// Constant parameter location; values: `HEAD` and `QUERY`.
 	In string `pulumi:"in"`
 	// Constant parameter name.
 	Name string `pulumi:"name"`
@@ -144,7 +144,7 @@ type ApiConstantParameterInput interface {
 type ApiConstantParameterArgs struct {
 	// The description of Constant parameter.
 	Description pulumi.StringPtrInput `pulumi:"description"`
-	// Constant parameter location; values: 'HEAD' and 'QUERY'.
+	// Constant parameter location; values: `HEAD` and `QUERY`.
 	In pulumi.StringInput `pulumi:"in"`
 	// Constant parameter name.
 	Name pulumi.StringInput `pulumi:"name"`
@@ -208,7 +208,7 @@ func (o ApiConstantParameterOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiConstantParameter) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Constant parameter location; values: 'HEAD' and 'QUERY'.
+// Constant parameter location; values: `HEAD` and `QUERY`.
 func (o ApiConstantParameterOutput) In() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiConstantParameter) string { return v.In }).(pulumi.StringOutput)
 }
@@ -257,7 +257,7 @@ type ApiFcServiceConfig struct {
 	FunctionBaseUrl *string `pulumi:"functionBaseUrl"`
 	// The function name of function compute service. Required if `functionType` is `FCEvent`.
 	FunctionName *string `pulumi:"functionName"`
-	// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+	// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
 	FunctionType *string `pulumi:"functionType"`
 	// The function compute version of function compute service. Supports values of `2.0`, `3.0`. Default value: `2.0`.
 	FunctionVersion *string `pulumi:"functionVersion"`
@@ -302,7 +302,7 @@ type ApiFcServiceConfigArgs struct {
 	FunctionBaseUrl pulumi.StringPtrInput `pulumi:"functionBaseUrl"`
 	// The function name of function compute service. Required if `functionType` is `FCEvent`.
 	FunctionName pulumi.StringPtrInput `pulumi:"functionName"`
-	// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+	// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
 	FunctionType pulumi.StringPtrInput `pulumi:"functionType"`
 	// The function compute version of function compute service. Supports values of `2.0`, `3.0`. Default value: `2.0`.
 	FunctionVersion pulumi.StringPtrInput `pulumi:"functionVersion"`
@@ -427,7 +427,7 @@ func (o ApiFcServiceConfigOutput) FunctionName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiFcServiceConfig) *string { return v.FunctionName }).(pulumi.StringPtrOutput)
 }
 
-// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
 func (o ApiFcServiceConfigOutput) FunctionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiFcServiceConfig) *string { return v.FunctionType }).(pulumi.StringPtrOutput)
 }
@@ -549,7 +549,7 @@ func (o ApiFcServiceConfigPtrOutput) FunctionName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
 func (o ApiFcServiceConfigPtrOutput) FunctionType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiFcServiceConfig) *string {
 		if v == nil {
@@ -644,7 +644,7 @@ type ApiHttpServiceConfig struct {
 	Address string `pulumi:"address"`
 	// The name of aone.
 	AoneName *string `pulumi:"aoneName"`
-	// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+	// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 	ContentTypeCategory *string `pulumi:"contentTypeCategory"`
 	// The content type value of backend service.
 	ContentTypeValue *string `pulumi:"contentTypeValue"`
@@ -672,7 +672,7 @@ type ApiHttpServiceConfigArgs struct {
 	Address pulumi.StringInput `pulumi:"address"`
 	// The name of aone.
 	AoneName pulumi.StringPtrInput `pulumi:"aoneName"`
-	// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+	// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 	ContentTypeCategory pulumi.StringPtrInput `pulumi:"contentTypeCategory"`
 	// The content type value of backend service.
 	ContentTypeValue pulumi.StringPtrInput `pulumi:"contentTypeValue"`
@@ -771,7 +771,7 @@ func (o ApiHttpServiceConfigOutput) AoneName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiHttpServiceConfig) *string { return v.AoneName }).(pulumi.StringPtrOutput)
 }
 
-// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 func (o ApiHttpServiceConfigOutput) ContentTypeCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiHttpServiceConfig) *string { return v.ContentTypeCategory }).(pulumi.StringPtrOutput)
 }
@@ -840,7 +840,7 @@ func (o ApiHttpServiceConfigPtrOutput) AoneName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 func (o ApiHttpServiceConfigPtrOutput) ContentTypeCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiHttpServiceConfig) *string {
 		if v == nil {
@@ -893,7 +893,7 @@ func (o ApiHttpServiceConfigPtrOutput) Timeout() pulumi.IntPtrOutput {
 type ApiHttpVpcServiceConfig struct {
 	// The name of aone.
 	AoneName *string `pulumi:"aoneName"`
-	// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+	// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 	ContentTypeCategory *string `pulumi:"contentTypeCategory"`
 	// The content type value of backend service.
 	ContentTypeValue *string `pulumi:"contentTypeValue"`
@@ -923,7 +923,7 @@ type ApiHttpVpcServiceConfigInput interface {
 type ApiHttpVpcServiceConfigArgs struct {
 	// The name of aone.
 	AoneName pulumi.StringPtrInput `pulumi:"aoneName"`
-	// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+	// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 	ContentTypeCategory pulumi.StringPtrInput `pulumi:"contentTypeCategory"`
 	// The content type value of backend service.
 	ContentTypeValue pulumi.StringPtrInput `pulumi:"contentTypeValue"`
@@ -1021,7 +1021,7 @@ func (o ApiHttpVpcServiceConfigOutput) AoneName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiHttpVpcServiceConfig) *string { return v.AoneName }).(pulumi.StringPtrOutput)
 }
 
-// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 func (o ApiHttpVpcServiceConfigOutput) ContentTypeCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiHttpVpcServiceConfig) *string { return v.ContentTypeCategory }).(pulumi.StringPtrOutput)
 }
@@ -1090,7 +1090,7 @@ func (o ApiHttpVpcServiceConfigPtrOutput) AoneName() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
 func (o ApiHttpVpcServiceConfigPtrOutput) ContentTypeCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiHttpVpcServiceConfig) *string {
 		if v == nil {
@@ -1317,15 +1317,15 @@ func (o ApiMockServiceConfigPtrOutput) Result() pulumi.StringPtrOutput {
 }
 
 type ApiRequestConfig struct {
-	// The body format of the api, which support the values of 'STREAM' and 'FORM'.
+	// The body format of the api, which support the values of `STREAM` and `FORM`.
 	BodyFormat *string `pulumi:"bodyFormat"`
-	// The method of the api, including 'GET','POST','PUT' etc.
+	// The method of the api, including `GET`,`POST`,`PUT` etc.
 	Method string `pulumi:"method"`
-	// The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+	// The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
 	Mode string `pulumi:"mode"`
 	// The request path of the api.
 	Path string `pulumi:"path"`
-	// The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+	// The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -1341,15 +1341,15 @@ type ApiRequestConfigInput interface {
 }
 
 type ApiRequestConfigArgs struct {
-	// The body format of the api, which support the values of 'STREAM' and 'FORM'.
+	// The body format of the api, which support the values of `STREAM` and `FORM`.
 	BodyFormat pulumi.StringPtrInput `pulumi:"bodyFormat"`
-	// The method of the api, including 'GET','POST','PUT' etc.
+	// The method of the api, including `GET`,`POST`,`PUT` etc.
 	Method pulumi.StringInput `pulumi:"method"`
-	// The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+	// The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
 	Mode pulumi.StringInput `pulumi:"mode"`
 	// The request path of the api.
 	Path pulumi.StringInput `pulumi:"path"`
-	// The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+	// The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -1430,17 +1430,17 @@ func (o ApiRequestConfigOutput) ToApiRequestConfigPtrOutputWithContext(ctx conte
 	}).(ApiRequestConfigPtrOutput)
 }
 
-// The body format of the api, which support the values of 'STREAM' and 'FORM'.
+// The body format of the api, which support the values of `STREAM` and `FORM`.
 func (o ApiRequestConfigOutput) BodyFormat() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ApiRequestConfig) *string { return v.BodyFormat }).(pulumi.StringPtrOutput)
 }
 
-// The method of the api, including 'GET','POST','PUT' etc.
+// The method of the api, including `GET`,`POST`,`PUT` etc.
 func (o ApiRequestConfigOutput) Method() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiRequestConfig) string { return v.Method }).(pulumi.StringOutput)
 }
 
-// The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+// The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
 func (o ApiRequestConfigOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiRequestConfig) string { return v.Mode }).(pulumi.StringOutput)
 }
@@ -1450,7 +1450,7 @@ func (o ApiRequestConfigOutput) Path() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiRequestConfig) string { return v.Path }).(pulumi.StringOutput)
 }
 
-// The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+// The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
 func (o ApiRequestConfigOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiRequestConfig) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -1479,7 +1479,7 @@ func (o ApiRequestConfigPtrOutput) Elem() ApiRequestConfigOutput {
 	}).(ApiRequestConfigOutput)
 }
 
-// The body format of the api, which support the values of 'STREAM' and 'FORM'.
+// The body format of the api, which support the values of `STREAM` and `FORM`.
 func (o ApiRequestConfigPtrOutput) BodyFormat() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiRequestConfig) *string {
 		if v == nil {
@@ -1489,7 +1489,7 @@ func (o ApiRequestConfigPtrOutput) BodyFormat() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The method of the api, including 'GET','POST','PUT' etc.
+// The method of the api, including `GET`,`POST`,`PUT` etc.
 func (o ApiRequestConfigPtrOutput) Method() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiRequestConfig) *string {
 		if v == nil {
@@ -1499,7 +1499,7 @@ func (o ApiRequestConfigPtrOutput) Method() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+// The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
 func (o ApiRequestConfigPtrOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiRequestConfig) *string {
 		if v == nil {
@@ -1519,7 +1519,7 @@ func (o ApiRequestConfigPtrOutput) Path() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+// The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
 func (o ApiRequestConfigPtrOutput) Protocol() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ApiRequestConfig) *string {
 		if v == nil {
@@ -1544,7 +1544,7 @@ type ApiRequestParameter struct {
 	NameService string `pulumi:"nameService"`
 	// Parameter required or not; values: REQUIRED and OPTIONAL.
 	Required string `pulumi:"required"`
-	// Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+	// Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
 	Type string `pulumi:"type"`
 }
 
@@ -1574,7 +1574,7 @@ type ApiRequestParameterArgs struct {
 	NameService pulumi.StringInput `pulumi:"nameService"`
 	// Parameter required or not; values: REQUIRED and OPTIONAL.
 	Required pulumi.StringInput `pulumi:"required"`
-	// Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+	// Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -1664,7 +1664,7 @@ func (o ApiRequestParameterOutput) Required() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiRequestParameter) string { return v.Required }).(pulumi.StringOutput)
 }
 
-// Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+// Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
 func (o ApiRequestParameterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiRequestParameter) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -1690,7 +1690,7 @@ func (o ApiRequestParameterArrayOutput) Index(i pulumi.IntInput) ApiRequestParam
 }
 
 type ApiSystemParameter struct {
-	// System parameter location; values: 'HEAD' and 'QUERY'.
+	// System parameter location; values: `HEAD` and `QUERY`.
 	In string `pulumi:"in"`
 	// System parameter name which supports values including in [system parameter list](https://www.alibabacloud.com/help/doc-detail/43677.html).
 	Name string `pulumi:"name"`
@@ -1710,7 +1710,7 @@ type ApiSystemParameterInput interface {
 }
 
 type ApiSystemParameterArgs struct {
-	// System parameter location; values: 'HEAD' and 'QUERY'.
+	// System parameter location; values: `HEAD` and `QUERY`.
 	In pulumi.StringInput `pulumi:"in"`
 	// System parameter name which supports values including in [system parameter list](https://www.alibabacloud.com/help/doc-detail/43677.html).
 	Name pulumi.StringInput `pulumi:"name"`
@@ -1769,7 +1769,7 @@ func (o ApiSystemParameterOutput) ToApiSystemParameterOutputWithContext(ctx cont
 	return o
 }
 
-// System parameter location; values: 'HEAD' and 'QUERY'.
+// System parameter location; values: `HEAD` and `QUERY`.
 func (o ApiSystemParameterOutput) In() pulumi.StringOutput {
 	return o.ApplyT(func(v ApiSystemParameter) string { return v.In }).(pulumi.StringOutput)
 }
@@ -2287,17 +2287,17 @@ func (o InstanceZoneVswitchSecurityGroupArrayOutput) Index(i pulumi.IntInput) In
 type GetApisApi struct {
 	// The ID of the API.
 	ApiId string `pulumi:"apiId"`
-	// The description of the API.
+	// (String) The description of the API.
 	Description string `pulumi:"description"`
 	// The ID of the API group.
 	GroupId string `pulumi:"groupId"`
-	// The name of the API group.
+	// (String) The name of the API group.
 	GroupName string `pulumi:"groupName"`
-	// The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
+	// (String) The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
 	Id string `pulumi:"id"`
-	// The name of the API.
+	// (String) The name of the API.
 	Name string `pulumi:"name"`
-	// The region ID of the API.
+	// (String) The region ID of the API.
 	RegionId string `pulumi:"regionId"`
 }
 
@@ -2315,17 +2315,17 @@ type GetApisApiInput interface {
 type GetApisApiArgs struct {
 	// The ID of the API.
 	ApiId pulumi.StringInput `pulumi:"apiId"`
-	// The description of the API.
+	// (String) The description of the API.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the API group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The name of the API group.
+	// (String) The name of the API group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
+	// (String) The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the API.
+	// (String) The name of the API.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The region ID of the API.
+	// (String) The region ID of the API.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 }
 
@@ -2385,7 +2385,7 @@ func (o GetApisApiOutput) ApiId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApisApi) string { return v.ApiId }).(pulumi.StringOutput)
 }
 
-// The description of the API.
+// (String) The description of the API.
 func (o GetApisApiOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApisApi) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -2395,22 +2395,22 @@ func (o GetApisApiOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApisApi) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The name of the API group.
+// (String) The name of the API group.
 func (o GetApisApiOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApisApi) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
+// (String) The resource ID in terraform of API. It formats as `<group_id>:<api_id>`.
 func (o GetApisApiOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApisApi) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the API.
+// (String) The name of the API.
 func (o GetApisApiOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApisApi) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The region ID of the API.
+// (String) The region ID of the API.
 func (o GetApisApiOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetApisApi) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -2436,17 +2436,17 @@ func (o GetApisApiArrayOutput) Index(i pulumi.IntInput) GetApisApiOutput {
 }
 
 type GetAppsApp struct {
-	// App code.
+	// (String) App code.
 	AppCode string `pulumi:"appCode"`
-	// Creation time (Greenwich mean time).
+	// (String) Creation time (Greenwich mean time).
 	CreatedTime string `pulumi:"createdTime"`
-	// App description.
+	// (String) App description.
 	Description string `pulumi:"description"`
-	// App ID, which is generated by the system and globally unique.
+	// (Int) App ID, which is generated by the system and globally unique.
 	Id int `pulumi:"id"`
-	// Last modification time (Greenwich mean time).
+	// (String) Last modification time (Greenwich mean time).
 	ModifiedTime string `pulumi:"modifiedTime"`
-	// App name.
+	// (String) App name.
 	Name string `pulumi:"name"`
 }
 
@@ -2462,17 +2462,17 @@ type GetAppsAppInput interface {
 }
 
 type GetAppsAppArgs struct {
-	// App code.
+	// (String) App code.
 	AppCode pulumi.StringInput `pulumi:"appCode"`
-	// Creation time (Greenwich mean time).
+	// (String) Creation time (Greenwich mean time).
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// App description.
+	// (String) App description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// App ID, which is generated by the system and globally unique.
+	// (Int) App ID, which is generated by the system and globally unique.
 	Id pulumi.IntInput `pulumi:"id"`
-	// Last modification time (Greenwich mean time).
+	// (String) Last modification time (Greenwich mean time).
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
-	// App name.
+	// (String) App name.
 	Name pulumi.StringInput `pulumi:"name"`
 }
 
@@ -2527,32 +2527,32 @@ func (o GetAppsAppOutput) ToGetAppsAppOutputWithContext(ctx context.Context) Get
 	return o
 }
 
-// App code.
+// (String) App code.
 func (o GetAppsAppOutput) AppCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.AppCode }).(pulumi.StringOutput)
 }
 
-// Creation time (Greenwich mean time).
+// (String) Creation time (Greenwich mean time).
 func (o GetAppsAppOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// App description.
+// (String) App description.
 func (o GetAppsAppOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// App ID, which is generated by the system and globally unique.
+// (Int) App ID, which is generated by the system and globally unique.
 func (o GetAppsAppOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppsApp) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// Last modification time (Greenwich mean time).
+// (String) Last modification time (Greenwich mean time).
 func (o GetAppsAppOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
 
-// App name.
+// (String) App name.
 func (o GetAppsAppOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppsApp) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -2578,19 +2578,19 @@ func (o GetAppsAppArrayOutput) Index(i pulumi.IntInput) GetAppsAppOutput {
 }
 
 type GetBackendsBackend struct {
-	// The id of the Backend.
+	// (String) The id of the Backend.
 	BackendId string `pulumi:"backendId"`
-	// The name of the Backend.
+	// (String) The name of the Backend.
 	BackendName string `pulumi:"backendName"`
-	// The type of the Backend.
+	// (String) The type of the Backend.
 	BackendType string `pulumi:"backendType"`
-	// The created time of the Backend.
+	// (String) The created time of the Backend.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the Backend.
+	// (String) The description of the Backend.
 	Description string `pulumi:"description"`
-	// The resource ID in terraform of Backend.
+	// (String) The resource ID in terraform of Backend.
 	Id string `pulumi:"id"`
-	// The modified time of the Backend.
+	// (String) The modified time of the Backend.
 	ModifiedTime string `pulumi:"modifiedTime"`
 }
 
@@ -2606,19 +2606,19 @@ type GetBackendsBackendInput interface {
 }
 
 type GetBackendsBackendArgs struct {
-	// The id of the Backend.
+	// (String) The id of the Backend.
 	BackendId pulumi.StringInput `pulumi:"backendId"`
-	// The name of the Backend.
+	// (String) The name of the Backend.
 	BackendName pulumi.StringInput `pulumi:"backendName"`
-	// The type of the Backend.
+	// (String) The type of the Backend.
 	BackendType pulumi.StringInput `pulumi:"backendType"`
-	// The created time of the Backend.
+	// (String) The created time of the Backend.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the Backend.
+	// (String) The description of the Backend.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The resource ID in terraform of Backend.
+	// (String) The resource ID in terraform of Backend.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The modified time of the Backend.
+	// (String) The modified time of the Backend.
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
 }
 
@@ -2673,37 +2673,37 @@ func (o GetBackendsBackendOutput) ToGetBackendsBackendOutputWithContext(ctx cont
 	return o
 }
 
-// The id of the Backend.
+// (String) The id of the Backend.
 func (o GetBackendsBackendOutput) BackendId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackendsBackend) string { return v.BackendId }).(pulumi.StringOutput)
 }
 
-// The name of the Backend.
+// (String) The name of the Backend.
 func (o GetBackendsBackendOutput) BackendName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackendsBackend) string { return v.BackendName }).(pulumi.StringOutput)
 }
 
-// The type of the Backend.
+// (String) The type of the Backend.
 func (o GetBackendsBackendOutput) BackendType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackendsBackend) string { return v.BackendType }).(pulumi.StringOutput)
 }
 
-// The created time of the Backend.
+// (String) The created time of the Backend.
 func (o GetBackendsBackendOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackendsBackend) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the Backend.
+// (String) The description of the Backend.
 func (o GetBackendsBackendOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackendsBackend) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of Backend.
+// (String) The resource ID in terraform of Backend.
 func (o GetBackendsBackendOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackendsBackend) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The modified time of the Backend.
+// (String) The modified time of the Backend.
 func (o GetBackendsBackendOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackendsBackend) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
@@ -2729,29 +2729,29 @@ func (o GetBackendsBackendArrayOutput) Index(i pulumi.IntInput) GetBackendsBacke
 }
 
 type GetGroupsGroup struct {
-	// Billing status.
+	// (String) Billing status.
 	// - NORMAL: The API group is normal.
 	// - LOCKED: Locked due to outstanding payment.
 	BillingStatus string `pulumi:"billingStatus"`
-	// Creation time (Greenwich mean time).
+	// (String) Creation time (Greenwich mean time).
 	CreatedTime string `pulumi:"createdTime"`
-	// API group description.
+	// (String) API group description.
 	Description string `pulumi:"description"`
-	// API group ID, which is generated by the system and globally unique.
+	// (String) API group ID, which is generated by the system and globally unique.
 	Id string `pulumi:"id"`
-	// Locking in invalid state.
+	// (String) Locking in invalid state.
 	// - NORMAL: The API group is normal.
 	// - LOCKED: Locked due to illegality.
 	IllegalStatus string `pulumi:"illegalStatus"`
-	// Last modification time (Greenwich mean time).
+	// (String) Last modification time (Greenwich mean time).
 	ModifiedTime string `pulumi:"modifiedTime"`
-	// API group name.
+	// (String) API group name.
 	Name string `pulumi:"name"`
-	// The ID of the region where the API group is located.
+	// (String) The ID of the region where the API group is located.
 	RegionId string `pulumi:"regionId"`
-	// Second-level domain name automatically assigned to the API group.
+	// (String) Second-level domain name automatically assigned to the API group.
 	SubDomain string `pulumi:"subDomain"`
-	// Upper QPS limit of the API group; default value: 500, which can be increased by submitting an application.
+	// (Int) Upper QPS limit of the API group; default value: `500`, which can be increased by submitting an application.
 	TrafficLimit int `pulumi:"trafficLimit"`
 }
 
@@ -2767,29 +2767,29 @@ type GetGroupsGroupInput interface {
 }
 
 type GetGroupsGroupArgs struct {
-	// Billing status.
+	// (String) Billing status.
 	// - NORMAL: The API group is normal.
 	// - LOCKED: Locked due to outstanding payment.
 	BillingStatus pulumi.StringInput `pulumi:"billingStatus"`
-	// Creation time (Greenwich mean time).
+	// (String) Creation time (Greenwich mean time).
 	CreatedTime pulumi.StringInput `pulumi:"createdTime"`
-	// API group description.
+	// (String) API group description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// API group ID, which is generated by the system and globally unique.
+	// (String) API group ID, which is generated by the system and globally unique.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Locking in invalid state.
+	// (String) Locking in invalid state.
 	// - NORMAL: The API group is normal.
 	// - LOCKED: Locked due to illegality.
 	IllegalStatus pulumi.StringInput `pulumi:"illegalStatus"`
-	// Last modification time (Greenwich mean time).
+	// (String) Last modification time (Greenwich mean time).
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
-	// API group name.
+	// (String) API group name.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ID of the region where the API group is located.
+	// (String) The ID of the region where the API group is located.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// Second-level domain name automatically assigned to the API group.
+	// (String) Second-level domain name automatically assigned to the API group.
 	SubDomain pulumi.StringInput `pulumi:"subDomain"`
-	// Upper QPS limit of the API group; default value: 500, which can be increased by submitting an application.
+	// (Int) Upper QPS limit of the API group; default value: `500`, which can be increased by submitting an application.
 	TrafficLimit pulumi.IntInput `pulumi:"trafficLimit"`
 }
 
@@ -2844,56 +2844,56 @@ func (o GetGroupsGroupOutput) ToGetGroupsGroupOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Billing status.
+// (String) Billing status.
 // - NORMAL: The API group is normal.
 // - LOCKED: Locked due to outstanding payment.
 func (o GetGroupsGroupOutput) BillingStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.BillingStatus }).(pulumi.StringOutput)
 }
 
-// Creation time (Greenwich mean time).
+// (String) Creation time (Greenwich mean time).
 func (o GetGroupsGroupOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.CreatedTime }).(pulumi.StringOutput)
 }
 
-// API group description.
+// (String) API group description.
 func (o GetGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// API group ID, which is generated by the system and globally unique.
+// (String) API group ID, which is generated by the system and globally unique.
 func (o GetGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Locking in invalid state.
+// (String) Locking in invalid state.
 // - NORMAL: The API group is normal.
 // - LOCKED: Locked due to illegality.
 func (o GetGroupsGroupOutput) IllegalStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.IllegalStatus }).(pulumi.StringOutput)
 }
 
-// Last modification time (Greenwich mean time).
+// (String) Last modification time (Greenwich mean time).
 func (o GetGroupsGroupOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
 
-// API group name.
+// (String) API group name.
 func (o GetGroupsGroupOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the region where the API group is located.
+// (String) The ID of the region where the API group is located.
 func (o GetGroupsGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Second-level domain name automatically assigned to the API group.
+// (String) Second-level domain name automatically assigned to the API group.
 func (o GetGroupsGroupOutput) SubDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.SubDomain }).(pulumi.StringOutput)
 }
 
-// Upper QPS limit of the API group; default value: 500, which can be increased by submitting an application.
+// (Int) Upper QPS limit of the API group; default value: `500`, which can be increased by submitting an application.
 func (o GetGroupsGroupOutput) TrafficLimit() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGroupsGroup) int { return v.TrafficLimit }).(pulumi.IntOutput)
 }
@@ -2919,15 +2919,15 @@ func (o GetGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetGroupsGroupOutput
 }
 
 type GetLogConfigsConfig struct {
-	// The ID of the Log Config.
+	// (String) The ID of the Log Config.
 	Id string `pulumi:"id"`
-	// The type the of log.
+	// The type the of log. Valid values: `PROVIDER`.
 	LogType string `pulumi:"logType"`
-	// The region ID of the Log Config.
+	// (String) The region ID of the Log Config.
 	RegionId string `pulumi:"regionId"`
-	// The name of the Log Store.
+	// (String) The name of the Log Store.
 	SlsLogStore string `pulumi:"slsLogStore"`
-	// The name of the Project.
+	// (String) The name of the Project.
 	SlsProject string `pulumi:"slsProject"`
 }
 
@@ -2943,15 +2943,15 @@ type GetLogConfigsConfigInput interface {
 }
 
 type GetLogConfigsConfigArgs struct {
-	// The ID of the Log Config.
+	// (String) The ID of the Log Config.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type the of log.
+	// The type the of log. Valid values: `PROVIDER`.
 	LogType pulumi.StringInput `pulumi:"logType"`
-	// The region ID of the Log Config.
+	// (String) The region ID of the Log Config.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The name of the Log Store.
+	// (String) The name of the Log Store.
 	SlsLogStore pulumi.StringInput `pulumi:"slsLogStore"`
-	// The name of the Project.
+	// (String) The name of the Project.
 	SlsProject pulumi.StringInput `pulumi:"slsProject"`
 }
 
@@ -3006,27 +3006,27 @@ func (o GetLogConfigsConfigOutput) ToGetLogConfigsConfigOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the Log Config.
+// (String) The ID of the Log Config.
 func (o GetLogConfigsConfigOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogConfigsConfig) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type the of log.
+// The type the of log. Valid values: `PROVIDER`.
 func (o GetLogConfigsConfigOutput) LogType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogConfigsConfig) string { return v.LogType }).(pulumi.StringOutput)
 }
 
-// The region ID of the Log Config.
+// (String) The region ID of the Log Config.
 func (o GetLogConfigsConfigOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogConfigsConfig) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The name of the Log Store.
+// (String) The name of the Log Store.
 func (o GetLogConfigsConfigOutput) SlsLogStore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogConfigsConfig) string { return v.SlsLogStore }).(pulumi.StringOutput)
 }
 
-// The name of the Project.
+// (String) The name of the Project.
 func (o GetLogConfigsConfigOutput) SlsProject() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLogConfigsConfig) string { return v.SlsProject }).(pulumi.StringOutput)
 }
@@ -3052,23 +3052,23 @@ func (o GetLogConfigsConfigArrayOutput) Index(i pulumi.IntInput) GetLogConfigsCo
 }
 
 type GetModelsModel struct {
-	// The creation time of the model.
+	// (String) The creation time of the model.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the model.
+	// (String) The description of the model.
 	Description string `pulumi:"description"`
 	// The ID of the api group.
 	GroupId string `pulumi:"groupId"`
-	// The ID of the Api Gateway Model.
+	// (String) The ID of the Api Gateway Model.
 	Id string `pulumi:"id"`
-	// The id of the model.
+	// (String) The id of the model.
 	ModelId string `pulumi:"modelId"`
 	// The name of the Model.
 	ModelName string `pulumi:"modelName"`
-	// The reference of the model.
+	// (String) The reference of the model.
 	ModelRef string `pulumi:"modelRef"`
-	// The modified time of the model.
+	// (String) The modified time of the model.
 	ModifiedTime string `pulumi:"modifiedTime"`
-	// The schema of the model.
+	// (String) The schema of the model.
 	Schema string `pulumi:"schema"`
 }
 
@@ -3084,23 +3084,23 @@ type GetModelsModelInput interface {
 }
 
 type GetModelsModelArgs struct {
-	// The creation time of the model.
+	// (String) The creation time of the model.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the model.
+	// (String) The description of the model.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the api group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The ID of the Api Gateway Model.
+	// (String) The ID of the Api Gateway Model.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The id of the model.
+	// (String) The id of the model.
 	ModelId pulumi.StringInput `pulumi:"modelId"`
 	// The name of the Model.
 	ModelName pulumi.StringInput `pulumi:"modelName"`
-	// The reference of the model.
+	// (String) The reference of the model.
 	ModelRef pulumi.StringInput `pulumi:"modelRef"`
-	// The modified time of the model.
+	// (String) The modified time of the model.
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
-	// The schema of the model.
+	// (String) The schema of the model.
 	Schema pulumi.StringInput `pulumi:"schema"`
 }
 
@@ -3155,12 +3155,12 @@ func (o GetModelsModelOutput) ToGetModelsModelOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The creation time of the model.
+// (String) The creation time of the model.
 func (o GetModelsModelOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the model.
+// (String) The description of the model.
 func (o GetModelsModelOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -3170,12 +3170,12 @@ func (o GetModelsModelOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Api Gateway Model.
+// (String) The ID of the Api Gateway Model.
 func (o GetModelsModelOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The id of the model.
+// (String) The id of the model.
 func (o GetModelsModelOutput) ModelId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.ModelId }).(pulumi.StringOutput)
 }
@@ -3185,17 +3185,17 @@ func (o GetModelsModelOutput) ModelName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.ModelName }).(pulumi.StringOutput)
 }
 
-// The reference of the model.
+// (String) The reference of the model.
 func (o GetModelsModelOutput) ModelRef() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.ModelRef }).(pulumi.StringOutput)
 }
 
-// The modified time of the model.
+// (String) The modified time of the model.
 func (o GetModelsModelOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
 
-// The schema of the model.
+// (String) The schema of the model.
 func (o GetModelsModelOutput) Schema() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsModel) string { return v.Schema }).(pulumi.StringOutput)
 }
@@ -3221,23 +3221,23 @@ func (o GetModelsModelArrayOutput) Index(i pulumi.IntInput) GetModelsModelOutput
 }
 
 type GetPluginsPlugin struct {
-	// The CreateTime of the resource.
+	// (String) The CreateTime of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the plug-in, which cannot exceed 200 characters.
+	// (String) The description of the plug-in, which cannot exceed 200 characters.
 	Description string `pulumi:"description"`
-	// The ID of the Plugin.
+	// (String) The ID of the Plugin.
 	Id string `pulumi:"id"`
-	// The ModifiedTime of the resource.
+	// (String) The ModifiedTime of the resource.
 	ModifiedTime string `pulumi:"modifiedTime"`
-	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+	// (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
 	PluginData string `pulumi:"pluginData"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PluginId string `pulumi:"pluginId"`
-	// The name of the plug-in that you want to create.
+	// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 	PluginName string `pulumi:"pluginName"`
-	// The type of the plug-in.
+	// The type of the plug-in. Valid values: `backendSignature`, `caching`, `cors`, `ipControl`, `jwtAuth`, `trafficControl`.
 	PluginType string `pulumi:"pluginType"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -3253,23 +3253,23 @@ type GetPluginsPluginInput interface {
 }
 
 type GetPluginsPluginArgs struct {
-	// The CreateTime of the resource.
+	// (String) The CreateTime of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the plug-in, which cannot exceed 200 characters.
+	// (String) The description of the plug-in, which cannot exceed 200 characters.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Plugin.
+	// (String) The ID of the Plugin.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ModifiedTime of the resource.
+	// (String) The ModifiedTime of the resource.
 	ModifiedTime pulumi.StringInput `pulumi:"modifiedTime"`
-	// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+	// (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
 	PluginData pulumi.StringInput `pulumi:"pluginData"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PluginId pulumi.StringInput `pulumi:"pluginId"`
-	// The name of the plug-in that you want to create.
+	// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 	PluginName pulumi.StringInput `pulumi:"pluginName"`
-	// The type of the plug-in.
+	// The type of the plug-in. Valid values: `backendSignature`, `caching`, `cors`, `ipControl`, `jwtAuth`, `trafficControl`.
 	PluginType pulumi.StringInput `pulumi:"pluginType"`
-	// The tag of the resource.
+	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 }
 
@@ -3324,47 +3324,47 @@ func (o GetPluginsPluginOutput) ToGetPluginsPluginOutputWithContext(ctx context.
 	return o
 }
 
-// The CreateTime of the resource.
+// (String) The CreateTime of the resource.
 func (o GetPluginsPluginOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the plug-in, which cannot exceed 200 characters.
+// (String) The description of the plug-in, which cannot exceed 200 characters.
 func (o GetPluginsPluginOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Plugin.
+// (String) The ID of the Plugin.
 func (o GetPluginsPluginOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ModifiedTime of the resource.
+// (String) The ModifiedTime of the resource.
 func (o GetPluginsPluginOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.ModifiedTime }).(pulumi.StringOutput)
 }
 
-// The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
+// (String) The definition statement of the plug-in. Plug-in definition statements in the JSON and YAML formats are supported.
 func (o GetPluginsPluginOutput) PluginData() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.PluginData }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetPluginsPluginOutput) PluginId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.PluginId }).(pulumi.StringOutput)
 }
 
-// The name of the plug-in that you want to create.
+// The name of the plug-in that you want to create. It can contain uppercase English letters, lowercase English letters, Chinese characters, numbers, and underscores (_). It must be 4 to 50 characters in length and cannot start with an underscore (_).
 func (o GetPluginsPluginOutput) PluginName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.PluginName }).(pulumi.StringOutput)
 }
 
-// The type of the plug-in.
+// The type of the plug-in. Valid values: `backendSignature`, `caching`, `cors`, `ipControl`, `jwtAuth`, `trafficControl`.
 func (o GetPluginsPluginOutput) PluginType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) string { return v.PluginType }).(pulumi.StringOutput)
 }
 
-// The tag of the resource.
+// A mapping of tags to assign to the resource.
 func (o GetPluginsPluginOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetPluginsPlugin) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

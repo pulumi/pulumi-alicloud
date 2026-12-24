@@ -17,14 +17,14 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
     public static final ServiceMeshLoadBalancerArgs Empty = new ServiceMeshLoadBalancerArgs();
 
     /**
-     * The Instance ID of APIServer Load Balancer
+     * (String) The Instance ID of APIServer Load Balancer
      * 
      */
     @Import(name="apiServerLoadbalancerId")
     private @Nullable Output<String> apiServerLoadbalancerId;
 
     /**
-     * @return The Instance ID of APIServer Load Balancer
+     * @return (String) The Instance ID of APIServer Load Balancer
      * 
      */
     public Optional<Output<String>> apiServerLoadbalancerId() {
@@ -47,14 +47,18 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+     * Indicates whether to use the IP address of a public network exposure Istio Pilot.
+     * 
+     * &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
      * 
      */
     @Import(name="pilotPublicEip")
     private @Nullable Output<Boolean> pilotPublicEip;
 
     /**
-     * @return Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+     * @return Indicates whether to use the IP address of a public network exposure Istio Pilot.
+     * 
+     * &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
      * 
      */
     public Optional<Output<Boolean>> pilotPublicEip() {
@@ -77,14 +81,14 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The Instance ID of Pilot Load Balancer
+     * (String) The Instance ID of Pilot Load Balancer
      * 
      */
     @Import(name="pilotPublicLoadbalancerId")
     private @Nullable Output<String> pilotPublicLoadbalancerId;
 
     /**
-     * @return The Instance ID of Pilot Load Balancer
+     * @return (String) The Instance ID of Pilot Load Balancer
      * 
      */
     public Optional<Output<String>> pilotPublicLoadbalancerId() {
@@ -120,7 +124,7 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param apiServerLoadbalancerId The Instance ID of APIServer Load Balancer
+         * @param apiServerLoadbalancerId (String) The Instance ID of APIServer Load Balancer
          * 
          * @return builder
          * 
@@ -131,7 +135,7 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param apiServerLoadbalancerId The Instance ID of APIServer Load Balancer
+         * @param apiServerLoadbalancerId (String) The Instance ID of APIServer Load Balancer
          * 
          * @return builder
          * 
@@ -162,7 +166,9 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param pilotPublicEip Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+         * @param pilotPublicEip Indicates whether to use the IP address of a public network exposure Istio Pilot.
+         * 
+         * &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
          * 
          * @return builder
          * 
@@ -173,7 +179,9 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param pilotPublicEip Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+         * @param pilotPublicEip Indicates whether to use the IP address of a public network exposure Istio Pilot.
+         * 
+         * &gt; **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
          * 
          * @return builder
          * 
@@ -204,7 +212,7 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param pilotPublicLoadbalancerId The Instance ID of Pilot Load Balancer
+         * @param pilotPublicLoadbalancerId (String) The Instance ID of Pilot Load Balancer
          * 
          * @return builder
          * 
@@ -215,7 +223,7 @@ public final class ServiceMeshLoadBalancerArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param pilotPublicLoadbalancerId The Instance ID of Pilot Load Balancer
+         * @param pilotPublicLoadbalancerId (String) The Instance ID of Pilot Load Balancer
          * 
          * @return builder
          * 

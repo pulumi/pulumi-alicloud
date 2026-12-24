@@ -16,14 +16,14 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
     public static final RegistryEnterpriseSyncRuleState Empty = new RegistryEnterpriseSyncRuleState();
 
     /**
-     * (Available since v1.240.0) The time when the synchronization rule was created.
+     * (String, Available since v1.240.0) The time when the synchronization rule was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.240.0) The time when the synchronization rule was created.
+     * @return (String, Available since v1.240.0) The time when the synchronization rule was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -82,14 +82,14 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
     }
 
     /**
-     * (Available since v1.240.0) The region ID of the source instance.
+     * (String, Available since v1.240.0) The region ID of the source instance.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.240.0) The region ID of the source instance.
+     * @return (String, Available since v1.240.0) The region ID of the source instance.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -112,14 +112,14 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
     }
 
     /**
-     * (Available since v1.240.0) The ID of the synchronization rule.
+     * (String, Available since v1.240.0) The ID of the synchronization rule.
      * 
      */
     @Import(name="repoSyncRuleId")
     private @Nullable Output<String> repoSyncRuleId;
 
     /**
-     * @return (Available since v1.240.0) The ID of the synchronization rule.
+     * @return (String, Available since v1.240.0) The ID of the synchronization rule.
      * 
      */
     public Optional<Output<String>> repoSyncRuleId() {
@@ -127,7 +127,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
     }
 
     /**
-     * (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+     * (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      * 
      * @deprecated Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      * 
@@ -137,7 +137,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
     private @Nullable Output<String> ruleId;
 
     /**
-     * @return (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+     * @return (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      * 
      * @deprecated Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
      * 
@@ -148,14 +148,14 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
     }
 
     /**
-     * The synchronization direction.
+     * (String) The synchronization direction.
      * 
      */
     @Import(name="syncDirection")
     private @Nullable Output<String> syncDirection;
 
     /**
-     * @return The synchronization direction.
+     * @return (String) The synchronization direction.
      * 
      */
     public Optional<Output<String>> syncDirection() {
@@ -181,6 +181,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
      * The synchronization scope. Valid values:
      * - `REPO`: Encrypts or decrypts data.
      * - `NAMESPACE`: Generates or verifies a digital signature.
+     * 
      * &gt; **NOTE:** From version 1.240.0, `syncScope` can be set.
      * 
      */
@@ -191,6 +192,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
      * @return The synchronization scope. Valid values:
      * - `REPO`: Encrypts or decrypts data.
      * - `NAMESPACE`: Generates or verifies a digital signature.
+     * 
      * &gt; **NOTE:** From version 1.240.0, `syncScope` can be set.
      * 
      */
@@ -349,7 +351,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param createTime (Available since v1.240.0) The time when the synchronization rule was created.
+         * @param createTime (String, Available since v1.240.0) The time when the synchronization rule was created.
          * 
          * @return builder
          * 
@@ -360,7 +362,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param createTime (Available since v1.240.0) The time when the synchronization rule was created.
+         * @param createTime (String, Available since v1.240.0) The time when the synchronization rule was created.
          * 
          * @return builder
          * 
@@ -439,7 +441,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId (Available since v1.240.0) The region ID of the source instance.
+         * @param regionId (String, Available since v1.240.0) The region ID of the source instance.
          * 
          * @return builder
          * 
@@ -450,7 +452,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param regionId (Available since v1.240.0) The region ID of the source instance.
+         * @param regionId (String, Available since v1.240.0) The region ID of the source instance.
          * 
          * @return builder
          * 
@@ -481,7 +483,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param repoSyncRuleId (Available since v1.240.0) The ID of the synchronization rule.
+         * @param repoSyncRuleId (String, Available since v1.240.0) The ID of the synchronization rule.
          * 
          * @return builder
          * 
@@ -492,7 +494,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param repoSyncRuleId (Available since v1.240.0) The ID of the synchronization rule.
+         * @param repoSyncRuleId (String, Available since v1.240.0) The ID of the synchronization rule.
          * 
          * @return builder
          * 
@@ -502,7 +504,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param ruleId (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+         * @param ruleId (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
          * 
          * @return builder
          * 
@@ -516,7 +518,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param ruleId (Deprecated since v1.240.0) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
+         * @param ruleId (Deprecated since v1.240.0, String) Field `ruleId` has been deprecated from provider version 1.240.0. New field `repoSyncRuleId` instead.
          * 
          * @return builder
          * 
@@ -529,7 +531,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param syncDirection The synchronization direction.
+         * @param syncDirection (String) The synchronization direction.
          * 
          * @return builder
          * 
@@ -540,7 +542,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
         }
 
         /**
-         * @param syncDirection The synchronization direction.
+         * @param syncDirection (String) The synchronization direction.
          * 
          * @return builder
          * 
@@ -574,6 +576,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
          * @param syncScope The synchronization scope. Valid values:
          * - `REPO`: Encrypts or decrypts data.
          * - `NAMESPACE`: Generates or verifies a digital signature.
+         * 
          * &gt; **NOTE:** From version 1.240.0, `syncScope` can be set.
          * 
          * @return builder
@@ -588,6 +591,7 @@ public final class RegistryEnterpriseSyncRuleState extends com.pulumi.resources.
          * @param syncScope The synchronization scope. Valid values:
          * - `REPO`: Encrypts or decrypts data.
          * - `NAMESPACE`: Generates or verifies a digital signature.
+         * 
          * &gt; **NOTE:** From version 1.240.0, `syncScope` can be set.
          * 
          * @return builder

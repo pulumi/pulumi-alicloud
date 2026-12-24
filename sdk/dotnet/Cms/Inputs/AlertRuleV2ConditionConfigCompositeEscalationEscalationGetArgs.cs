@@ -13,37 +13,37 @@ namespace Pulumi.AliCloud.Cms.Inputs
     public sealed class AlertRuleV2ConditionConfigCompositeEscalationEscalationGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comparison operator
+        /// Comparison operator.
         /// </summary>
         [Input("comparisonOperator")]
         public Input<string>? ComparisonOperator { get; set; }
 
         /// <summary>
-        /// Metric name
+        /// Metric name.
         /// </summary>
         [Input("metricName")]
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// Collection period (s)
+        /// Collection period in seconds.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Precondition
+        /// Precondition.
         /// </summary>
         [Input("preCondition")]
         public Input<string>? PreCondition { get; set; }
 
         /// <summary>
-        /// Statistical Method
+        /// Statistical method.
         /// </summary>
         [Input("statistics")]
         public Input<string>? Statistics { get; set; }
 
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         [Input("threshold")]
         public Input<string>? Threshold { get; set; }

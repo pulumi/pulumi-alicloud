@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Slb Tls Cipher Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0.
  *
  * ## Example Usage
  *
@@ -54,7 +54,7 @@ export interface GetTlsCipherPoliciesArgs {
      */
     ids?: string[];
     /**
-     * The include listener.
+     * Whether to return the listeners associated with the TLS cipher policies. Valid values: `true`, `false`.
      */
     includeListener?: boolean;
     /**
@@ -86,16 +86,28 @@ export interface GetTlsCipherPoliciesResult {
     readonly ids: string[];
     readonly includeListener?: boolean;
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Tls Cipher Policy names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Slb Tls Cipher Policies. Each element contains the following attributes:
+     */
     readonly policies: outputs.slb.GetTlsCipherPoliciesPolicy[];
+    /**
+     * (String) TLS policy instance state.
+     */
     readonly status?: string;
+    /**
+     * (String) TLS policy name. Length is from 2 to 128, or in both the English and Chinese characters must be with an uppercase/lowercase letter or a Chinese character and the beginning, may contain numbers, in dot `.`, underscore `_` or dash `-`.
+     */
     readonly tlsCipherPolicyName?: string;
 }
 /**
  * This data source provides the Slb Tls Cipher Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0.
  *
  * ## Example Usage
  *
@@ -140,7 +152,7 @@ export interface GetTlsCipherPoliciesOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The include listener.
+     * Whether to return the listeners associated with the TLS cipher policies. Valid values: `true`, `false`.
      */
     includeListener?: pulumi.Input<boolean | undefined>;
     /**

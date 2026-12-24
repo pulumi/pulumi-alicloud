@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
         }
 
         /// <summary>
-        /// The ID of the route table of the VPC.
+        /// (String) The ID of the route table of the VPC.
         /// </summary>
         [Input("routeTableId")]
         public Input<string>? RouteTableId { get; set; }

@@ -84,7 +84,7 @@ class _ListenerAdditionalCertificateAttachmentState:
         :param pulumi.Input[_builtins.str] certificate_id: The ID of additional certificates.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] listener_id: The listener ID. You must specify the ID of a listener that uses SSL over TCP.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if certificate_id is not None:
             pulumi.set(__self__, "certificate_id", certificate_id)
@@ -135,7 +135,7 @@ class _ListenerAdditionalCertificateAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -589,7 +589,7 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] certificate_id: The ID of additional certificates.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] listener_id: The listener ID. You must specify the ID of a listener that uses SSL over TCP.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -643,7 +643,7 @@ class ListenerAdditionalCertificateAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

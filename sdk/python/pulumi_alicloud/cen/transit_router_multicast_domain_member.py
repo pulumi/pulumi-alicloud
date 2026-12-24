@@ -117,7 +117,7 @@ class _TransitRouterMulticastDomainMemberState:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether only to precheck the request.
         :param pulumi.Input[_builtins.str] group_ip_address: The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the ENI.
-        :param pulumi.Input[_builtins.str] status: The status of the Transit Router Multicast Domain Member.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Transit Router Multicast Domain Member.
         :param pulumi.Input[_builtins.str] transit_router_multicast_domain_id: The ID of the multicast domain to which the multicast member belongs.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
         """
@@ -174,7 +174,7 @@ class _TransitRouterMulticastDomainMemberState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Transit Router Multicast Domain Member.
+        (String) The status of the Transit Router Multicast Domain Member.
         """
         return pulumi.get(self, "status")
 
@@ -225,6 +225,23 @@ class TransitRouterMulticastDomainMember(pulumi.CustomResource):
         For information about Cen Transit Router Multicast Domain Member and how to use it, see [What is Transit Router Multicast Domain Member](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-registertransitroutermulticastgroupmembers).
 
         > **NOTE:** Available since v1.195.0.
+
+        ## Prerequisites and Creation Order
+
+        A transit router multicast domain member adds an ENI to a multicast group in a multicast domain. Create the prerequisites in the following order so that they already exist and are ready when the member is created:
+
+        1. `cen.TransitRouterMulticastDomain` and `cen.TransitRouterVpcAttachment` — create the multicast domain on the transit router, and connect the VPC that hosts the ENI to the transit router. The vSwitch that hosts the ENI must be in this VPC.
+        2. `cen.TransitRouterMulticastDomainAssociation` — associate the vSwitch with the multicast domain. Set `transit_router_attachment_id` to the VPC connection's `transit_router_attachment_id` and `vswitch_id` to the vSwitch that hosts the ENI. The association is asynchronous (`Associating` to `Associated`).
+        3. `cen.TransitRouterMulticastDomainMember` — create the member only after the multicast domain association exists. The `network_interface_id` is the ENI in the associated vSwitch.
+
+        The example below creates these resources in this order and links them through attribute references such as `alicloud_cen_transit_router_vpc_attachment.example.transit_router_attachment_id` and `alicloud_cen_transit_router_multicast_domain_association.example.transit_router_multicast_domain_id`, so Terraform infers the dependencies automatically. If the association is declared in the same Terraform module (the same state) as the member and you reference an existing multicast domain ID directly, you can set `depends_on = [alicloud_cen_transit_router_multicast_domain_association.example]` on the member resource; that address must exist as a resource declared in that module. If the multicast domain or the association already exists outside this module or state, `depends_on` cannot reference it: create or provision them first and pass their IDs in from the module that manages them (for example through module outputs), so the association is complete before this member is created.
+
+        ## Supported Modes and Billing
+
+        - Only Enterprise Edition transit routers support multicast, and multicast must be enabled when the transit router is created (`support_multicast = true`); it cannot be disabled afterwards. Confirm that the selected region supports multicast.
+        - Both `static mode` and `IGMP mode` are supported: multicast members are joined either statically by this resource or dynamically through IGMP. `IGMP mode` is a public preview feature that requires account access approval; without it, creating an IGMP-mode multicast domain is rejected (for example with `OperationUnsupported.Igmpv2Support`). Enable it with `options.igmpv2_support = "enable"` on `cen.TransitRouterMulticastDomain`; once enabled it cannot be disabled. This resource manages static members; IGMP members are learned dynamically and are not added or removed by it.
+        - Multicast traffic incurs connection fees, data processing fees and, for cross-region members, inter-region connection fees. The inter-region connection can take bandwidth from a bandwidth plan or be billed by data transfer; a bandwidth plan is not the only option.
+        - Error codes such as `InvalidOperation.BandwidthLimitNotExist` or `InvalidVpcId.NotFound` each describe one specific failure. Check the prerequisites above and the resource states instead of assuming that the only cause is a missing dependency or that a bandwidth plan must be purchased.
 
         ## Example Usage
 
@@ -316,6 +333,23 @@ class TransitRouterMulticastDomainMember(pulumi.CustomResource):
         For information about Cen Transit Router Multicast Domain Member and how to use it, see [What is Transit Router Multicast Domain Member](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-registertransitroutermulticastgroupmembers).
 
         > **NOTE:** Available since v1.195.0.
+
+        ## Prerequisites and Creation Order
+
+        A transit router multicast domain member adds an ENI to a multicast group in a multicast domain. Create the prerequisites in the following order so that they already exist and are ready when the member is created:
+
+        1. `cen.TransitRouterMulticastDomain` and `cen.TransitRouterVpcAttachment` — create the multicast domain on the transit router, and connect the VPC that hosts the ENI to the transit router. The vSwitch that hosts the ENI must be in this VPC.
+        2. `cen.TransitRouterMulticastDomainAssociation` — associate the vSwitch with the multicast domain. Set `transit_router_attachment_id` to the VPC connection's `transit_router_attachment_id` and `vswitch_id` to the vSwitch that hosts the ENI. The association is asynchronous (`Associating` to `Associated`).
+        3. `cen.TransitRouterMulticastDomainMember` — create the member only after the multicast domain association exists. The `network_interface_id` is the ENI in the associated vSwitch.
+
+        The example below creates these resources in this order and links them through attribute references such as `alicloud_cen_transit_router_vpc_attachment.example.transit_router_attachment_id` and `alicloud_cen_transit_router_multicast_domain_association.example.transit_router_multicast_domain_id`, so Terraform infers the dependencies automatically. If the association is declared in the same Terraform module (the same state) as the member and you reference an existing multicast domain ID directly, you can set `depends_on = [alicloud_cen_transit_router_multicast_domain_association.example]` on the member resource; that address must exist as a resource declared in that module. If the multicast domain or the association already exists outside this module or state, `depends_on` cannot reference it: create or provision them first and pass their IDs in from the module that manages them (for example through module outputs), so the association is complete before this member is created.
+
+        ## Supported Modes and Billing
+
+        - Only Enterprise Edition transit routers support multicast, and multicast must be enabled when the transit router is created (`support_multicast = true`); it cannot be disabled afterwards. Confirm that the selected region supports multicast.
+        - Both `static mode` and `IGMP mode` are supported: multicast members are joined either statically by this resource or dynamically through IGMP. `IGMP mode` is a public preview feature that requires account access approval; without it, creating an IGMP-mode multicast domain is rejected (for example with `OperationUnsupported.Igmpv2Support`). Enable it with `options.igmpv2_support = "enable"` on `cen.TransitRouterMulticastDomain`; once enabled it cannot be disabled. This resource manages static members; IGMP members are learned dynamically and are not added or removed by it.
+        - Multicast traffic incurs connection fees, data processing fees and, for cross-region members, inter-region connection fees. The inter-region connection can take bandwidth from a bandwidth plan or be billed by data transfer; a bandwidth plan is not the only option.
+        - Error codes such as `InvalidOperation.BandwidthLimitNotExist` or `InvalidVpcId.NotFound` each describe one specific failure. Check the prerequisites above and the resource states instead of assuming that the only cause is a missing dependency or that a bandwidth plan must be purchased.
 
         ## Example Usage
 
@@ -454,7 +488,7 @@ class TransitRouterMulticastDomainMember(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether only to precheck the request.
         :param pulumi.Input[_builtins.str] group_ip_address: The IP address of the multicast group to which the multicast member belongs. If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
         :param pulumi.Input[_builtins.str] network_interface_id: The ID of the ENI.
-        :param pulumi.Input[_builtins.str] status: The status of the Transit Router Multicast Domain Member.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Transit Router Multicast Domain Member.
         :param pulumi.Input[_builtins.str] transit_router_multicast_domain_id: The ID of the multicast domain to which the multicast member belongs.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC to which the ENI of the multicast member belongs. This field is mandatory for VPCs owned by another accounts.
         """
@@ -516,7 +550,7 @@ class TransitRouterMulticastDomainMember(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Transit Router Multicast Domain Member.
+        (String) The status of the Transit Router Multicast Domain Member.
         """
         return pulumi.get(self, "status")
 

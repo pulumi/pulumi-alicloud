@@ -48,14 +48,14 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The number of model cards currently associated with the model supplier.
+     * (Int) The number of model cards currently associated with the model supplier.
      * 
      */
     @Import(name="modelCount")
     private @Nullable Output<Integer> modelCount;
 
     /**
-     * @return The number of model cards currently associated with the model supplier.
+     * @return (Int) The number of model cards currently associated with the model supplier.
      * 
      */
     public Optional<Output<Integer>> modelCount() {
@@ -93,14 +93,14 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Model supplier source.
+     * (String) Model supplier source.
      * 
      */
     @Import(name="source")
     private @Nullable Output<String> source;
 
     /**
-     * @return Model supplier source.
+     * @return (String) Model supplier source.
      * 
      */
     public Optional<Output<String>> source() {
@@ -108,14 +108,14 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+     * (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
      * 
      */
     @Import(name="updateTime")
     private @Nullable Output<String> updateTime;
 
     /**
-     * @return The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+     * @return (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
      * 
      */
     public Optional<Output<String>> updateTime() {
@@ -195,7 +195,7 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param modelCount The number of model cards currently associated with the model supplier.
+         * @param modelCount (Int) The number of model cards currently associated with the model supplier.
          * 
          * @return builder
          * 
@@ -206,7 +206,7 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param modelCount The number of model cards currently associated with the model supplier.
+         * @param modelCount (Int) The number of model cards currently associated with the model supplier.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param source Model supplier source.
+         * @param source (String) Model supplier source.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param source Model supplier source.
+         * @param source (String) Model supplier source.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param updateTime The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+         * @param updateTime (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class AiModelProviderState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param updateTime The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
+         * @param updateTime (String) The last update time of the model vendor, in the format of yyyy-MM-dd HH:mm:ss.
          * 
          * @return builder
          * 

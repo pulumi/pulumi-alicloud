@@ -42,7 +42,7 @@ import (
 type ScalingGroupVServerGroups struct {
 	pulumi.CustomResourceState
 
-	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// ID of the scaling group.
 	ScalingGroupId pulumi.StringOutput `pulumi:"scalingGroupId"`
@@ -86,7 +86,7 @@ func GetScalingGroupVServerGroups(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering ScalingGroupVServerGroups resources.
 type scalingGroupVServerGroupsState struct {
-	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
 	Force *bool `pulumi:"force"`
 	// ID of the scaling group.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
@@ -95,7 +95,7 @@ type scalingGroupVServerGroupsState struct {
 }
 
 type ScalingGroupVServerGroupsState struct {
-	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
 	Force pulumi.BoolPtrInput
 	// ID of the scaling group.
 	ScalingGroupId pulumi.StringPtrInput
@@ -114,7 +114,7 @@ func ScalingGroupVServerGroupsExists(ctx *pulumi.Context,
 }
 
 type scalingGroupVServerGroupsArgs struct {
-	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
 	Force *bool `pulumi:"force"`
 	// ID of the scaling group.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
@@ -124,7 +124,7 @@ type scalingGroupVServerGroupsArgs struct {
 
 // The set of arguments for constructing a ScalingGroupVServerGroups resource.
 type ScalingGroupVServerGroupsArgs struct {
-	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+	// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
 	Force pulumi.BoolPtrInput
 	// ID of the scaling group.
 	ScalingGroupId pulumi.StringInput
@@ -219,7 +219,7 @@ func (o ScalingGroupVServerGroupsOutput) ToScalingGroupVServerGroupsOutputWithCo
 	return o
 }
 
-// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+// If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
 func (o ScalingGroupVServerGroupsOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingGroupVServerGroups) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }

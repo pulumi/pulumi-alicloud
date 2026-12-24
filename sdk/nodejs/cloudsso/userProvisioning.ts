@@ -116,7 +116,7 @@ export class UserProvisioning extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the synchronization
+     * (String) The creation time of the synchronization
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -132,7 +132,9 @@ export class UserProvisioning extends pulumi.CustomResource {
      */
     declare public readonly directoryId: pulumi.Output<string>;
     /**
-     * Processing Policy for Synchronization Conflicts
+     * The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      */
     declare public readonly duplicationStrategy: pulumi.Output<string>;
     /**
@@ -144,7 +146,7 @@ export class UserProvisioning extends pulumi.CustomResource {
      */
     declare public readonly principalType: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -152,11 +154,11 @@ export class UserProvisioning extends pulumi.CustomResource {
      */
     declare public readonly targetId: pulumi.Output<string>;
     /**
-     * The target type associated with the synchronization
+     * The target type associated with the synchronization. Valid values: `RD-Account`.
      */
     declare public readonly targetType: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly userProvisioningId: pulumi.Output<string>;
     /**
@@ -235,7 +237,7 @@ export class UserProvisioning extends pulumi.CustomResource {
  */
 export interface UserProvisioningState {
     /**
-     * The creation time of the synchronization
+     * (String) The creation time of the synchronization
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -251,7 +253,9 @@ export interface UserProvisioningState {
      */
     directoryId?: pulumi.Input<string | undefined>;
     /**
-     * Processing Policy for Synchronization Conflicts
+     * The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      */
     duplicationStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -263,7 +267,7 @@ export interface UserProvisioningState {
      */
     principalType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -271,11 +275,11 @@ export interface UserProvisioningState {
      */
     targetId?: pulumi.Input<string | undefined>;
     /**
-     * The target type associated with the synchronization
+     * The target type associated with the synchronization. Valid values: `RD-Account`.
      */
     targetType?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     userProvisioningId?: pulumi.Input<string | undefined>;
     /**
@@ -301,7 +305,9 @@ export interface UserProvisioningArgs {
      */
     directoryId: pulumi.Input<string>;
     /**
-     * Processing Policy for Synchronization Conflicts
+     * The conflict handling policy when a RAM user with the same name already exists. Supported values:
+     * - `KeepBoth`: Retains both users. Adds the `_sso` suffix to the CloudSSO user name before creating the RAM user.
+     * - `TakeOver`: Replaces the existing RAM user with the synchronized CloudSSO user.
      */
     duplicationStrategy: pulumi.Input<string>;
     /**
@@ -317,7 +323,7 @@ export interface UserProvisioningArgs {
      */
     targetId: pulumi.Input<string>;
     /**
-     * The target type associated with the synchronization
+     * The target type associated with the synchronization. Valid values: `RD-Account`.
      */
     targetType: pulumi.Input<string>;
 }

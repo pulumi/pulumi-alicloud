@@ -73,7 +73,7 @@ namespace Pulumi.AliCloud.Cddc
         public Output<string> AllocationPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+        /// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
         /// </summary>
         [Output("cpuAllocationRatio")]
         public Output<int> CpuAllocationRatio { get; private set; } = null!;
@@ -85,13 +85,17 @@ namespace Pulumi.AliCloud.Cddc
         public Output<string?> DedicatedHostGroupDesc { get; private set; } = null!;
 
         /// <summary>
-        /// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+        /// The Disk Allocation Ratio of the Dedicated Host Group.
+        /// 
+        /// &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
         /// </summary>
         [Output("diskAllocationRatio")]
         public Output<int> DiskAllocationRatio { get; private set; } = null!;
 
         /// <summary>
-        /// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `Alisql`, `Tair`, `Mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+        /// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `Alisql`, `Tair`, `Mssql`.
+        /// 
+        /// &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
@@ -110,7 +114,8 @@ namespace Pulumi.AliCloud.Cddc
 
         /// <summary>
         /// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `True` and `False`.
-        /// **NOTE:** The `OpenPermission` should be `True` when `engine = "SQLServer"`
+        /// 
+        /// &gt; **NOTE:** The `OpenPermission` should be `True` when `engine = "SQLServer"`
         /// </summary>
         [Output("openPermission")]
         public Output<bool> OpenPermission { get; private set; } = null!;
@@ -174,7 +179,7 @@ namespace Pulumi.AliCloud.Cddc
         public Input<string>? AllocationPolicy { get; set; }
 
         /// <summary>
-        /// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+        /// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
         /// </summary>
         [Input("cpuAllocationRatio")]
         public Input<int>? CpuAllocationRatio { get; set; }
@@ -186,13 +191,17 @@ namespace Pulumi.AliCloud.Cddc
         public Input<string>? DedicatedHostGroupDesc { get; set; }
 
         /// <summary>
-        /// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+        /// The Disk Allocation Ratio of the Dedicated Host Group.
+        /// 
+        /// &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
         /// </summary>
         [Input("diskAllocationRatio")]
         public Input<int>? DiskAllocationRatio { get; set; }
 
         /// <summary>
-        /// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `Alisql`, `Tair`, `Mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+        /// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `Alisql`, `Tair`, `Mssql`.
+        /// 
+        /// &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
         /// </summary>
         [Input("engine", required: true)]
         public Input<string> Engine { get; set; } = null!;
@@ -211,7 +220,8 @@ namespace Pulumi.AliCloud.Cddc
 
         /// <summary>
         /// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `True` and `False`.
-        /// **NOTE:** The `OpenPermission` should be `True` when `engine = "SQLServer"`
+        /// 
+        /// &gt; **NOTE:** The `OpenPermission` should be `True` when `engine = "SQLServer"`
         /// </summary>
         [Input("openPermission")]
         public Input<bool>? OpenPermission { get; set; }
@@ -237,7 +247,7 @@ namespace Pulumi.AliCloud.Cddc
         public Input<string>? AllocationPolicy { get; set; }
 
         /// <summary>
-        /// The CPU overcommitment ratio of the dedicated cluster.Valid values: 100 to 300. Default value: 200.
+        /// The CPU overcommitment ratio of the dedicated cluster.Valid values: `100` to `300`. Default value: `200`.
         /// </summary>
         [Input("cpuAllocationRatio")]
         public Input<int>? CpuAllocationRatio { get; set; }
@@ -249,13 +259,17 @@ namespace Pulumi.AliCloud.Cddc
         public Input<string>? DedicatedHostGroupDesc { get; set; }
 
         /// <summary>
-        /// The Disk Allocation Ratio of the Dedicated Host Group. **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
+        /// The Disk Allocation Ratio of the Dedicated Host Group.
+        /// 
+        /// &gt; **NOTE:** When `engine = SQLServer`, this attribute does not support to set.
         /// </summary>
         [Input("diskAllocationRatio")]
         public Input<int>? DiskAllocationRatio { get; set; }
 
         /// <summary>
-        /// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `Alisql`, `Tair`, `Mssql`. **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
+        /// Database Engine Type.The database engine of the dedicated cluster. Valid values:`Redis`, `SQLServer`, `MySQL`, `PostgreSQL`, `MongoDB`, `Alisql`, `Tair`, `Mssql`.
+        /// 
+        /// &gt; **NOTE:** Since v1.210.0., the `engine = SQLServer` was deprecated.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
@@ -274,7 +288,8 @@ namespace Pulumi.AliCloud.Cddc
 
         /// <summary>
         /// Whether to enable the feature that allows you to have OS permissions on the hosts in the dedicated cluster. Valid values: `True` and `False`.
-        /// **NOTE:** The `OpenPermission` should be `True` when `engine = "SQLServer"`
+        /// 
+        /// &gt; **NOTE:** The `OpenPermission` should be `True` when `engine = "SQLServer"`
         /// </summary>
         [Input("openPermission")]
         public Input<bool>? OpenPermission { get; set; }

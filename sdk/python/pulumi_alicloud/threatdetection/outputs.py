@@ -20,10 +20,28 @@ __all__ = [
     'AttackPathSensitiveAssetConfigAttackPathAssetList',
     'AttackPathWhitelistAttackPathAssetList',
     'CheckConfigSelectedCheck',
+    'CustomCheckItemAssistInfo',
+    'CustomCheckItemDescription',
+    'CustomCheckItemSolution',
+    'CustomCheckItemTimeouts',
+    'DataSetRecordTimeouts',
+    'DataSetTimeouts',
+    'DataStorageTimeouts',
+    'DetectionRuleTimeouts',
     'HoneypotPresetMeta',
     'HoneypotProbeHoneypotBindList',
     'HoneypotProbeHoneypotBindListBindPortList',
     'InstancePostPayModuleSwitchObj',
+    'NormalizationRuleTimeouts',
+    'PlaybookPlaybookInputConfig',
+    'PlaybookPlaybookOutputConfig',
+    'PlaybookTimeouts',
+    'ResponseRuleResponseActionConfig',
+    'ResponseRuleResponseActionConfigDisposeParam',
+    'ResponseRuleResponseExecutionCondition',
+    'ResponseRuleResponseExecutionConditionGroup',
+    'ResponseRuleResponseExecutionConditionGroupCondition',
+    'ResponseRuleTimeouts',
     'SasTrailServiceTrail',
     'GetAntiBruteForceRulesRuleResult',
     'GetAssetsAssetResult',
@@ -38,6 +56,11 @@ __all__ = [
     'GetCheckStructuresStructureStandardResult',
     'GetCheckStructuresStructureStandardRequirementResult',
     'GetCheckStructuresStructureStandardRequirementSectionResult',
+    'GetCustomCheckItemsItemResult',
+    'GetDataSetRecordsRecordResult',
+    'GetDataSetsSetResult',
+    'GetDataStoragesDataStorageResult',
+    'GetDetectionRulesRuleResult',
     'GetHoneyPotsPotResult',
     'GetHoneypotImagesImageResult',
     'GetHoneypotNodesNodeResult',
@@ -47,6 +70,12 @@ __all__ = [
     'GetHoneypotProbesProbeHoneypotBindListResult',
     'GetHoneypotProbesProbeHoneypotBindListBindPortListResult',
     'GetInstancesInstanceResult',
+    'GetNormalizationRulesRuleResult',
+    'GetPlaybooksPlaybookResult',
+    'GetPlaybooksPlaybookPlaybookInputConfigResult',
+    'GetPlaybooksPlaybookPlaybookOutputConfigResult',
+    'GetResponseRulesRuleResult',
+    'GetScaDetailsDetailResult',
     'GetVulWhitelistsWhitelistResult',
     'GetWebLockConfigsConfigResult',
 ]
@@ -350,6 +379,287 @@ class CheckConfigSelectedCheck(dict):
 
 
 @pulumi.output_type
+class CustomCheckItemAssistInfo(dict):
+    def __init__(__self__, *,
+                 value: _builtins.str,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str value: The help information content.
+        :param _builtins.str type: The text type. Only `text` is supported. Defaults to `text`.
+        """
+        pulumi.set(__self__, "value", value)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The help information content.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The text type. Only `text` is supported. Defaults to `text`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class CustomCheckItemDescription(dict):
+    def __init__(__self__, *,
+                 value: _builtins.str,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str value: The description content.
+        :param _builtins.str type: The text type. Only `text` is supported. Defaults to `text`.
+        """
+        pulumi.set(__self__, "value", value)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The description content.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The text type. Only `text` is supported. Defaults to `text`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class CustomCheckItemSolution(dict):
+    def __init__(__self__, *,
+                 value: _builtins.str,
+                 type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str value: The solution content.
+        :param _builtins.str type: The text type. Only `text` is supported. Defaults to `text`.
+        """
+        pulumi.set(__self__, "value", value)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The solution content.
+        """
+        return pulumi.get(self, "value")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        """
+        The text type. Only `text` is supported. Defaults to `text`.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class CustomCheckItemTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class DataSetRecordTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+
+@pulumi.output_type
+class DataSetTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: Used when creating the data set.
+        :param _builtins.str delete: Used when deleting the data set.
+        :param _builtins.str update: Used when updating the data set.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        Used when creating the data set.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        Used when deleting the data set.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        Used when updating the data set.
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class DataStorageTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class DetectionRuleTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class HoneypotPresetMeta(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -375,9 +685,9 @@ class HoneypotPresetMeta(dict):
                  portrait_option: Optional[_builtins.bool] = None,
                  trojan_git: Optional[_builtins.str] = None):
         """
-        :param _builtins.str burp: Burp counter.
+        :param _builtins.str burp: Burp counter. Valid values: `close`, `open`.
         :param _builtins.bool portrait_option: Social traceability.
-        :param _builtins.str trojan_git: Git countered.
+        :param _builtins.str trojan_git: Git countered. Valid values: `close`, `open`.
         """
         pulumi.set(__self__, "burp", burp)
         if portrait_option is not None:
@@ -389,7 +699,7 @@ class HoneypotPresetMeta(dict):
     @pulumi.getter
     def burp(self) -> _builtins.str:
         """
-        Burp counter.
+        Burp counter. Valid values: `close`, `open`.
         """
         return pulumi.get(self, "burp")
 
@@ -405,7 +715,7 @@ class HoneypotPresetMeta(dict):
     @pulumi.getter(name="trojanGit")
     def trojan_git(self) -> Optional[_builtins.str]:
         """
-        Git countered.
+        Git countered. Valid values: `close`, `open`.
         """
         return pulumi.get(self, "trojan_git")
 
@@ -435,7 +745,7 @@ class HoneypotProbeHoneypotBindList(dict):
                  bind_port_lists: Optional[Sequence['outputs.HoneypotProbeHoneypotBindListBindPortList']] = None,
                  honeypot_id: Optional[_builtins.str] = None):
         """
-        :param Sequence['HoneypotProbeHoneypotBindListBindPortListArgs'] bind_port_lists: List of listening ports.See the following `Block BindPortList`.
+        :param Sequence['HoneypotProbeHoneypotBindListBindPortListArgs'] bind_port_lists: List of listening ports.See the following `bind_port_list` below.
         :param _builtins.str honeypot_id: Honeypot ID.
         """
         if bind_port_lists is not None:
@@ -447,7 +757,7 @@ class HoneypotProbeHoneypotBindList(dict):
     @pulumi.getter(name="bindPortLists")
     def bind_port_lists(self) -> Optional[Sequence['outputs.HoneypotProbeHoneypotBindListBindPortList']]:
         """
-        List of listening ports.See the following `Block BindPortList`.
+        List of listening ports.See the following `bind_port_list` below.
         """
         return pulumi.get(self, "bind_port_lists")
 
@@ -555,12 +865,18 @@ class InstancePostPayModuleSwitchObj(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "antiRansomware":
+        if key == "aiDigital":
+            suggest = "ai_digital"
+        elif key == "antiRansomware":
             suggest = "anti_ransomware"
         elif key == "basicService":
             suggest = "basic_service"
+        elif key == "cspmInstance":
+            suggest = "cspm_instance"
         elif key == "ctdrStorage":
             suggest = "ctdr_storage"
+        elif key == "imageScan":
+            suggest = "image_scan"
         elif key == "postHost":
             suggest = "post_host"
         elif key == "webLock":
@@ -579,11 +895,14 @@ class InstancePostPayModuleSwitchObj(dict):
 
     def __init__(__self__, *,
                  agentless: Optional[_builtins.int] = None,
+                 ai_digital: Optional[_builtins.int] = None,
                  anti_ransomware: Optional[_builtins.int] = None,
                  basic_service: Optional[_builtins.int] = None,
                  cspm: Optional[_builtins.int] = None,
+                 cspm_instance: Optional[_builtins.int] = None,
                  ctdr: Optional[_builtins.int] = None,
                  ctdr_storage: Optional[_builtins.int] = None,
+                 image_scan: Optional[_builtins.int] = None,
                  post_host: Optional[_builtins.int] = None,
                  rasp: Optional[_builtins.int] = None,
                  sdk: Optional[_builtins.int] = None,
@@ -592,11 +911,14 @@ class InstancePostPayModuleSwitchObj(dict):
                  web_lock: Optional[_builtins.int] = None):
         """
         :param _builtins.int agentless: Agentless Detection Module. Valid values:
+        :param _builtins.int ai_digital: The AI digital human module. Valid values:
         :param _builtins.int anti_ransomware: Anti-Ransomware Module. Valid values:
         :param _builtins.int basic_service: Basic service module. Valid values:
         :param _builtins.int cspm: Cloud Security Configuration Check Module. Valid values:
+        :param _builtins.int cspm_instance: The Agentic cloud security configuration check module. Valid values:
         :param _builtins.int ctdr: Threat Analysis and Response Module. Valid values:
         :param _builtins.int ctdr_storage: Log Management Module. Valid values:
+        :param _builtins.int image_scan: The image scan module. Valid values:
         :param _builtins.int post_host: Host and Container Security Module. Valid values:
         :param _builtins.int rasp: Application Protection Module. Valid values:
         :param _builtins.int sdk: Malicious File Detection SDK Module. Valid values:
@@ -606,16 +928,22 @@ class InstancePostPayModuleSwitchObj(dict):
         """
         if agentless is not None:
             pulumi.set(__self__, "agentless", agentless)
+        if ai_digital is not None:
+            pulumi.set(__self__, "ai_digital", ai_digital)
         if anti_ransomware is not None:
             pulumi.set(__self__, "anti_ransomware", anti_ransomware)
         if basic_service is not None:
             pulumi.set(__self__, "basic_service", basic_service)
         if cspm is not None:
             pulumi.set(__self__, "cspm", cspm)
+        if cspm_instance is not None:
+            pulumi.set(__self__, "cspm_instance", cspm_instance)
         if ctdr is not None:
             pulumi.set(__self__, "ctdr", ctdr)
         if ctdr_storage is not None:
             pulumi.set(__self__, "ctdr_storage", ctdr_storage)
+        if image_scan is not None:
+            pulumi.set(__self__, "image_scan", image_scan)
         if post_host is not None:
             pulumi.set(__self__, "post_host", post_host)
         if rasp is not None:
@@ -636,6 +964,14 @@ class InstancePostPayModuleSwitchObj(dict):
         Agentless Detection Module. Valid values:
         """
         return pulumi.get(self, "agentless")
+
+    @_builtins.property
+    @pulumi.getter(name="aiDigital")
+    def ai_digital(self) -> Optional[_builtins.int]:
+        """
+        The AI digital human module. Valid values:
+        """
+        return pulumi.get(self, "ai_digital")
 
     @_builtins.property
     @pulumi.getter(name="antiRansomware")
@@ -662,6 +998,14 @@ class InstancePostPayModuleSwitchObj(dict):
         return pulumi.get(self, "cspm")
 
     @_builtins.property
+    @pulumi.getter(name="cspmInstance")
+    def cspm_instance(self) -> Optional[_builtins.int]:
+        """
+        The Agentic cloud security configuration check module. Valid values:
+        """
+        return pulumi.get(self, "cspm_instance")
+
+    @_builtins.property
     @pulumi.getter
     def ctdr(self) -> Optional[_builtins.int]:
         """
@@ -676,6 +1020,14 @@ class InstancePostPayModuleSwitchObj(dict):
         Log Management Module. Valid values:
         """
         return pulumi.get(self, "ctdr_storage")
+
+    @_builtins.property
+    @pulumi.getter(name="imageScan")
+    def image_scan(self) -> Optional[_builtins.int]:
+        """
+        The image scan module. Valid values:
+        """
+        return pulumi.get(self, "image_scan")
 
     @_builtins.property
     @pulumi.getter(name="postHost")
@@ -727,6 +1079,694 @@ class InstancePostPayModuleSwitchObj(dict):
 
 
 @pulumi.output_type
+class NormalizationRuleTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class PlaybookPlaybookInputConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultValue":
+            suggest = "default_value"
+        elif key == "fieldCheckRegex":
+            suggest = "field_check_regex"
+        elif key == "fieldClass":
+            suggest = "field_class"
+        elif key == "fieldDescription":
+            suggest = "field_description"
+        elif key == "fieldExample":
+            suggest = "field_example"
+        elif key == "fieldName":
+            suggest = "field_name"
+        elif key == "fieldPath":
+            suggest = "field_path"
+        elif key == "fieldType":
+            suggest = "field_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PlaybookPlaybookInputConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PlaybookPlaybookInputConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PlaybookPlaybookInputConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 arrayed: Optional[_builtins.bool] = None,
+                 default_value: Optional[_builtins.str] = None,
+                 field_check_regex: Optional[_builtins.str] = None,
+                 field_class: Optional[_builtins.str] = None,
+                 field_description: Optional[_builtins.str] = None,
+                 field_example: Optional[_builtins.str] = None,
+                 field_name: Optional[_builtins.str] = None,
+                 field_path: Optional[_builtins.str] = None,
+                 field_type: Optional[_builtins.str] = None,
+                 required: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.bool arrayed: Whether the input field is an array. Defaults to `false`.
+        :param _builtins.str default_value: The default value of the input field.
+        :param _builtins.str field_check_regex: The regular expression used to validate the input field.
+        :param _builtins.str field_class: The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `field_configs`, which are not managed by this resource.
+        :param _builtins.str field_description: The description of the input field.
+        :param _builtins.str field_example: The example value of the input field.
+        :param _builtins.str field_name: The name of the input field.
+        :param _builtins.str field_path: The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+        :param _builtins.str field_type: The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+        :param _builtins.bool required: Whether the input field is required. Defaults to `false`.
+        """
+        if arrayed is not None:
+            pulumi.set(__self__, "arrayed", arrayed)
+        if default_value is not None:
+            pulumi.set(__self__, "default_value", default_value)
+        if field_check_regex is not None:
+            pulumi.set(__self__, "field_check_regex", field_check_regex)
+        if field_class is not None:
+            pulumi.set(__self__, "field_class", field_class)
+        if field_description is not None:
+            pulumi.set(__self__, "field_description", field_description)
+        if field_example is not None:
+            pulumi.set(__self__, "field_example", field_example)
+        if field_name is not None:
+            pulumi.set(__self__, "field_name", field_name)
+        if field_path is not None:
+            pulumi.set(__self__, "field_path", field_path)
+        if field_type is not None:
+            pulumi.set(__self__, "field_type", field_type)
+        if required is not None:
+            pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def arrayed(self) -> Optional[_builtins.bool]:
+        """
+        Whether the input field is an array. Defaults to `false`.
+        """
+        return pulumi.get(self, "arrayed")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> Optional[_builtins.str]:
+        """
+        The default value of the input field.
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldCheckRegex")
+    def field_check_regex(self) -> Optional[_builtins.str]:
+        """
+        The regular expression used to validate the input field.
+        """
+        return pulumi.get(self, "field_check_regex")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldClass")
+    def field_class(self) -> Optional[_builtins.str]:
+        """
+        The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `field_configs`, which are not managed by this resource.
+        """
+        return pulumi.get(self, "field_class")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldDescription")
+    def field_description(self) -> Optional[_builtins.str]:
+        """
+        The description of the input field.
+        """
+        return pulumi.get(self, "field_description")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldExample")
+    def field_example(self) -> Optional[_builtins.str]:
+        """
+        The example value of the input field.
+        """
+        return pulumi.get(self, "field_example")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the input field.
+        """
+        return pulumi.get(self, "field_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldPath")
+    def field_path(self) -> Optional[_builtins.str]:
+        """
+        The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+        """
+        return pulumi.get(self, "field_path")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> Optional[_builtins.str]:
+        """
+        The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+        """
+        return pulumi.get(self, "field_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> Optional[_builtins.bool]:
+        """
+        Whether the input field is required. Defaults to `false`.
+        """
+        return pulumi.get(self, "required")
+
+
+@pulumi.output_type
+class PlaybookPlaybookOutputConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "defaultValue":
+            suggest = "default_value"
+        elif key == "fieldDescription":
+            suggest = "field_description"
+        elif key == "fieldExample":
+            suggest = "field_example"
+        elif key == "fieldName":
+            suggest = "field_name"
+        elif key == "fieldType":
+            suggest = "field_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in PlaybookPlaybookOutputConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        PlaybookPlaybookOutputConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        PlaybookPlaybookOutputConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 default_value: Optional[_builtins.str] = None,
+                 field_description: Optional[_builtins.str] = None,
+                 field_example: Optional[_builtins.str] = None,
+                 field_name: Optional[_builtins.str] = None,
+                 field_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str default_value: The default value of the output field.
+        :param _builtins.str field_description: The description of the output field.
+        :param _builtins.str field_example: The example value of the output field.
+        :param _builtins.str field_name: The name of the output field.
+        :param _builtins.str field_type: The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+        """
+        if default_value is not None:
+            pulumi.set(__self__, "default_value", default_value)
+        if field_description is not None:
+            pulumi.set(__self__, "field_description", field_description)
+        if field_example is not None:
+            pulumi.set(__self__, "field_example", field_example)
+        if field_name is not None:
+            pulumi.set(__self__, "field_name", field_name)
+        if field_type is not None:
+            pulumi.set(__self__, "field_type", field_type)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> Optional[_builtins.str]:
+        """
+        The default value of the output field.
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldDescription")
+    def field_description(self) -> Optional[_builtins.str]:
+        """
+        The description of the output field.
+        """
+        return pulumi.get(self, "field_description")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldExample")
+    def field_example(self) -> Optional[_builtins.str]:
+        """
+        The example value of the output field.
+        """
+        return pulumi.get(self, "field_example")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> Optional[_builtins.str]:
+        """
+        The name of the output field.
+        """
+        return pulumi.get(self, "field_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> Optional[_builtins.str]:
+        """
+        The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+        """
+        return pulumi.get(self, "field_type")
+
+
+@pulumi.output_type
+class PlaybookTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class ResponseRuleResponseActionConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "actionType":
+            suggest = "action_type"
+        elif key == "disposeParam":
+            suggest = "dispose_param"
+        elif key == "entityType":
+            suggest = "entity_type"
+        elif key == "eventStatus":
+            suggest = "event_status"
+        elif key == "playbookName":
+            suggest = "playbook_name"
+        elif key == "playbookUuid":
+            suggest = "playbook_uuid"
+        elif key == "threatLevel":
+            suggest = "threat_level"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResponseRuleResponseActionConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResponseRuleResponseActionConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResponseRuleResponseActionConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 action_type: _builtins.str,
+                 dispose_param: Optional['outputs.ResponseRuleResponseActionConfigDisposeParam'] = None,
+                 entity_type: Optional[_builtins.str] = None,
+                 event_status: Optional[_builtins.int] = None,
+                 playbook_name: Optional[_builtins.str] = None,
+                 playbook_uuid: Optional[_builtins.str] = None,
+                 priority: Optional[_builtins.int] = None,
+                 threat_level: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action_type: The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+        :param 'ResponseRuleResponseActionConfigDisposeParamArgs' dispose_param: The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `dispose_param` below.
+        :param _builtins.str entity_type: The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+        :param _builtins.int event_status: The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+        :param _builtins.str playbook_name: The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+        :param _builtins.str playbook_uuid: The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+        :param _builtins.int priority: The execution order of the action, stored as `priority`.
+        :param _builtins.str threat_level: The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+               
+               The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `response_trigger_type = "alert"`, and `alertWhitelist` is supported with `response_trigger_type = "event"` or `"event_update"`.
+               
+               The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `response_action_config` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+        """
+        pulumi.set(__self__, "action_type", action_type)
+        if dispose_param is not None:
+            pulumi.set(__self__, "dispose_param", dispose_param)
+        if entity_type is not None:
+            pulumi.set(__self__, "entity_type", entity_type)
+        if event_status is not None:
+            pulumi.set(__self__, "event_status", event_status)
+        if playbook_name is not None:
+            pulumi.set(__self__, "playbook_name", playbook_name)
+        if playbook_uuid is not None:
+            pulumi.set(__self__, "playbook_uuid", playbook_uuid)
+        if priority is not None:
+            pulumi.set(__self__, "priority", priority)
+        if threat_level is not None:
+            pulumi.set(__self__, "threat_level", threat_level)
+
+    @_builtins.property
+    @pulumi.getter(name="actionType")
+    def action_type(self) -> _builtins.str:
+        """
+        The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+        """
+        return pulumi.get(self, "action_type")
+
+    @_builtins.property
+    @pulumi.getter(name="disposeParam")
+    def dispose_param(self) -> Optional['outputs.ResponseRuleResponseActionConfigDisposeParam']:
+        """
+        The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `dispose_param` below.
+        """
+        return pulumi.get(self, "dispose_param")
+
+    @_builtins.property
+    @pulumi.getter(name="entityType")
+    def entity_type(self) -> Optional[_builtins.str]:
+        """
+        The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+        """
+        return pulumi.get(self, "entity_type")
+
+    @_builtins.property
+    @pulumi.getter(name="eventStatus")
+    def event_status(self) -> Optional[_builtins.int]:
+        """
+        The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+        """
+        return pulumi.get(self, "event_status")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookName")
+    def playbook_name(self) -> Optional[_builtins.str]:
+        """
+        The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+        """
+        return pulumi.get(self, "playbook_name")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookUuid")
+    def playbook_uuid(self) -> Optional[_builtins.str]:
+        """
+        The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+        """
+        return pulumi.get(self, "playbook_uuid")
+
+    @_builtins.property
+    @pulumi.getter
+    def priority(self) -> Optional[_builtins.int]:
+        """
+        The execution order of the action, stored as `priority`.
+        """
+        return pulumi.get(self, "priority")
+
+    @_builtins.property
+    @pulumi.getter(name="threatLevel")
+    def threat_level(self) -> Optional[_builtins.str]:
+        """
+        The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+
+        The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `response_trigger_type = "alert"`, and `alertWhitelist` is supported with `response_trigger_type = "event"` or `"event_update"`.
+
+        The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `response_action_config` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+        """
+        return pulumi.get(self, "threat_level")
+
+
+@pulumi.output_type
+class ResponseRuleResponseActionConfigDisposeParam(dict):
+    def __init__(__self__, *,
+                 period: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str period: The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+        """
+        if period is not None:
+            pulumi.set(__self__, "period", period)
+
+    @_builtins.property
+    @pulumi.getter
+    def period(self) -> Optional[_builtins.str]:
+        """
+        The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+        """
+        return pulumi.get(self, "period")
+
+
+@pulumi.output_type
+class ResponseRuleResponseExecutionCondition(dict):
+    def __init__(__self__, *,
+                 groups: Optional[Sequence['outputs.ResponseRuleResponseExecutionConditionGroup']] = None,
+                 logic: Optional[_builtins.str] = None):
+        """
+        :param Sequence['ResponseRuleResponseExecutionConditionGroupArgs'] groups: The condition groups. At least one block is required. See `groups` below.
+        :param _builtins.str logic: The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        """
+        if groups is not None:
+            pulumi.set(__self__, "groups", groups)
+        if logic is not None:
+            pulumi.set(__self__, "logic", logic)
+
+    @_builtins.property
+    @pulumi.getter
+    def groups(self) -> Optional[Sequence['outputs.ResponseRuleResponseExecutionConditionGroup']]:
+        """
+        The condition groups. At least one block is required. See `groups` below.
+        """
+        return pulumi.get(self, "groups")
+
+    @_builtins.property
+    @pulumi.getter
+    def logic(self) -> Optional[_builtins.str]:
+        """
+        The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        """
+        return pulumi.get(self, "logic")
+
+
+@pulumi.output_type
+class ResponseRuleResponseExecutionConditionGroup(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "nestedGroups":
+            suggest = "nested_groups"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResponseRuleResponseExecutionConditionGroup. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResponseRuleResponseExecutionConditionGroup.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResponseRuleResponseExecutionConditionGroup.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 conditions: Optional[Sequence['outputs.ResponseRuleResponseExecutionConditionGroupCondition']] = None,
+                 logic: Optional[_builtins.str] = None,
+                 nested_groups: Optional[_builtins.str] = None):
+        """
+        :param Sequence['ResponseRuleResponseExecutionConditionGroupConditionArgs'] conditions: The conditions of the group. Configure at least one block, a non-empty `nested_groups` value, or both.
+        :param _builtins.str logic: The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        :param _builtins.str nested_groups: Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+        """
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if logic is not None:
+            pulumi.set(__self__, "logic", logic)
+        if nested_groups is not None:
+            pulumi.set(__self__, "nested_groups", nested_groups)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Optional[Sequence['outputs.ResponseRuleResponseExecutionConditionGroupCondition']]:
+        """
+        The conditions of the group. Configure at least one block, a non-empty `nested_groups` value, or both.
+        """
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def logic(self) -> Optional[_builtins.str]:
+        """
+        The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+        """
+        return pulumi.get(self, "logic")
+
+    @_builtins.property
+    @pulumi.getter(name="nestedGroups")
+    def nested_groups(self) -> Optional[_builtins.str]:
+        """
+        Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+        """
+        return pulumi.get(self, "nested_groups")
+
+
+@pulumi.output_type
+class ResponseRuleResponseExecutionConditionGroupCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "leftValue":
+            suggest = "left_value"
+        elif key == "rightValue":
+            suggest = "right_value"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResponseRuleResponseExecutionConditionGroupCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResponseRuleResponseExecutionConditionGroupCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResponseRuleResponseExecutionConditionGroupCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 left_value: _builtins.str,
+                 operator: _builtins.str,
+                 right_value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str left_value: The field name checked by the condition, stored as `left.value`.
+        :param _builtins.str operator: The comparison operator, stored as `operator`.
+        :param _builtins.str right_value: The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+        """
+        pulumi.set(__self__, "left_value", left_value)
+        pulumi.set(__self__, "operator", operator)
+        if right_value is not None:
+            pulumi.set(__self__, "right_value", right_value)
+
+    @_builtins.property
+    @pulumi.getter(name="leftValue")
+    def left_value(self) -> _builtins.str:
+        """
+        The field name checked by the condition, stored as `left.value`.
+        """
+        return pulumi.get(self, "left_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        The comparison operator, stored as `operator`.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter(name="rightValue")
+    def right_value(self) -> Optional[_builtins.str]:
+        """
+        The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+        """
+        return pulumi.get(self, "right_value")
+
+
+@pulumi.output_type
+class ResponseRuleTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class SasTrailServiceTrail(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -749,10 +1789,8 @@ class SasTrailServiceTrail(dict):
                  config: Optional[_builtins.str] = None,
                  update_time: Optional[_builtins.int] = None):
         """
-        :param _builtins.str config: Service tracking on status. The value is:
-               - **on:** Open
-               - **off:** off.
-        :param _builtins.int update_time: The timestamp of the last service update. Unit: milliseconds.
+        :param _builtins.str config: (String) Service tracking on status. The value is:
+        :param _builtins.int update_time: (Int) The timestamp of the last service update. Unit: milliseconds.
         """
         if config is not None:
             pulumi.set(__self__, "config", config)
@@ -763,9 +1801,7 @@ class SasTrailServiceTrail(dict):
     @pulumi.getter
     def config(self) -> Optional[_builtins.str]:
         """
-        Service tracking on status. The value is:
-        - **on:** Open
-        - **off:** off.
+        (String) Service tracking on status. The value is:
         """
         return pulumi.get(self, "config")
 
@@ -773,7 +1809,7 @@ class SasTrailServiceTrail(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> Optional[_builtins.int]:
         """
-        The timestamp of the last service update. Unit: milliseconds.
+        (Int) The timestamp of the last service update. Unit: milliseconds.
         """
         return pulumi.get(self, "update_time")
 
@@ -790,14 +1826,14 @@ class GetAntiBruteForceRulesRuleResult(dict):
                  span: _builtins.int,
                  uuid_lists: Sequence[_builtins.str]):
         """
-        :param _builtins.str anti_brute_force_rule_id: The ID of the defense rule.
-        :param _builtins.str anti_brute_force_rule_name: The name of the defense rule.
-        :param _builtins.bool default_rule: Specifies whether to set the defense rule as the default rule.
-        :param _builtins.int fail_count: The threshold for the number of failed user logins when the brute-force defense rule takes effect.
-        :param _builtins.int forbidden_time: The period of time during which logons from an account are not allowed. Unit: minutes.
-        :param _builtins.str id: The ID of the defense rule.
-        :param _builtins.int span: The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
-        :param Sequence[_builtins.str] uuid_lists: An array consisting of the UUIDs of servers to which the defense rule is applied.
+        :param _builtins.str anti_brute_force_rule_id: (String) The ID of the defense rule.
+        :param _builtins.str anti_brute_force_rule_name: (String) The name of the defense rule.
+        :param _builtins.bool default_rule: (Bool) Specifies whether to set the defense rule as the default rule.
+        :param _builtins.int fail_count: (Int) The threshold for the number of failed user logins when the brute-force defense rule takes effect.
+        :param _builtins.int forbidden_time: (Int) The period of time during which logons from an account are not allowed. Unit: minutes.
+        :param _builtins.str id: (String) The ID of the defense rule.
+        :param _builtins.int span: (Int) The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
+        :param Sequence[_builtins.str] uuid_lists: (List) An array consisting of the UUIDs of servers to which the defense rule is applied.
         """
         pulumi.set(__self__, "anti_brute_force_rule_id", anti_brute_force_rule_id)
         pulumi.set(__self__, "anti_brute_force_rule_name", anti_brute_force_rule_name)
@@ -812,7 +1848,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter(name="antiBruteForceRuleId")
     def anti_brute_force_rule_id(self) -> _builtins.str:
         """
-        The ID of the defense rule.
+        (String) The ID of the defense rule.
         """
         return pulumi.get(self, "anti_brute_force_rule_id")
 
@@ -820,7 +1856,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter(name="antiBruteForceRuleName")
     def anti_brute_force_rule_name(self) -> _builtins.str:
         """
-        The name of the defense rule.
+        (String) The name of the defense rule.
         """
         return pulumi.get(self, "anti_brute_force_rule_name")
 
@@ -828,7 +1864,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter(name="defaultRule")
     def default_rule(self) -> _builtins.bool:
         """
-        Specifies whether to set the defense rule as the default rule.
+        (Bool) Specifies whether to set the defense rule as the default rule.
         """
         return pulumi.get(self, "default_rule")
 
@@ -836,7 +1872,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter(name="failCount")
     def fail_count(self) -> _builtins.int:
         """
-        The threshold for the number of failed user logins when the brute-force defense rule takes effect.
+        (Int) The threshold for the number of failed user logins when the brute-force defense rule takes effect.
         """
         return pulumi.get(self, "fail_count")
 
@@ -844,7 +1880,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter(name="forbiddenTime")
     def forbidden_time(self) -> _builtins.int:
         """
-        The period of time during which logons from an account are not allowed. Unit: minutes.
+        (Int) The period of time during which logons from an account are not allowed. Unit: minutes.
         """
         return pulumi.get(self, "forbidden_time")
 
@@ -852,7 +1888,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the defense rule.
+        (String) The ID of the defense rule.
         """
         return pulumi.get(self, "id")
 
@@ -860,7 +1896,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter
     def span(self) -> _builtins.int:
         """
-        The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
+        (Int) The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
         """
         return pulumi.get(self, "span")
 
@@ -868,7 +1904,7 @@ class GetAntiBruteForceRulesRuleResult(dict):
     @pulumi.getter(name="uuidLists")
     def uuid_lists(self) -> Sequence[_builtins.str]:
         """
-        An array consisting of the UUIDs of servers to which the defense rule is applied.
+        (List) An array consisting of the UUIDs of servers to which the defense rule is applied.
         """
         return pulumi.get(self, "uuid_lists")
 
@@ -888,19 +1924,19 @@ class GetAssetsAssetResult(dict):
                  uuid: _builtins.str,
                  vpc_instance_id: _builtins.str):
         """
-        :param _builtins.str cluster_id: The ID of the cluster.
-        :param _builtins.str cluster_name: The name of the cluster.
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str id: The UUID of the asset.
-        :param _builtins.str instance_id: The ID of the asset.
-        :param _builtins.str instance_name: The name of the asset.
-        :param _builtins.str internet_ip: The public IP address of the asset.
-        :param _builtins.str intranet_ip: The private IP address of the asset.
-        :param _builtins.str status: The status of the asset. Valid values:
+        :param _builtins.str cluster_id: (String) The ID of the cluster.
+        :param _builtins.str cluster_name: (String) The name of the cluster.
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str id: (String) The UUID of the asset.
+        :param _builtins.str instance_id: (String) The ID of the asset.
+        :param _builtins.str instance_name: (String) The name of the asset.
+        :param _builtins.str internet_ip: (String) The public IP address of the asset.
+        :param _builtins.str intranet_ip: (String) The private IP address of the asset.
+        :param _builtins.str status: (String) The status of the asset. Valid values:
                - **Running**: running
                - **notRunning**: stopped
-        :param _builtins.str uuid: The UUID of the asset. Same as `id`.
-        :param _builtins.str vpc_instance_id: The ID of the VPC to which the asset belongs.
+        :param _builtins.str uuid: (String) The UUID of the asset. Same as `id`.
+        :param _builtins.str vpc_instance_id: (String) The ID of the VPC to which the asset belongs.
         """
         pulumi.set(__self__, "cluster_id", cluster_id)
         pulumi.set(__self__, "cluster_name", cluster_name)
@@ -918,7 +1954,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> _builtins.str:
         """
-        The ID of the cluster.
+        (String) The ID of the cluster.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -926,7 +1962,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> _builtins.str:
         """
-        The name of the cluster.
+        (String) The name of the cluster.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -934,7 +1970,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -942,7 +1978,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The UUID of the asset.
+        (String) The UUID of the asset.
         """
         return pulumi.get(self, "id")
 
@@ -950,7 +1986,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the asset.
+        (String) The ID of the asset.
         """
         return pulumi.get(self, "instance_id")
 
@@ -958,7 +1994,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
         """
-        The name of the asset.
+        (String) The name of the asset.
         """
         return pulumi.get(self, "instance_name")
 
@@ -966,7 +2002,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The public IP address of the asset.
+        (String) The public IP address of the asset.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -974,7 +2010,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="intranetIp")
     def intranet_ip(self) -> _builtins.str:
         """
-        The private IP address of the asset.
+        (String) The private IP address of the asset.
         """
         return pulumi.get(self, "intranet_ip")
 
@@ -982,7 +2018,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the asset. Valid values:
+        (String) The status of the asset. Valid values:
         - **Running**: running
         - **notRunning**: stopped
         """
@@ -992,7 +2028,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter
     def uuid(self) -> _builtins.str:
         """
-        The UUID of the asset. Same as `id`.
+        (String) The UUID of the asset. Same as `id`.
         """
         return pulumi.get(self, "uuid")
 
@@ -1000,7 +2036,7 @@ class GetAssetsAssetResult(dict):
     @pulumi.getter(name="vpcInstanceId")
     def vpc_instance_id(self) -> _builtins.str:
         """
-        The ID of the VPC to which the asset belongs.
+        (String) The ID of the VPC to which the asset belongs.
         """
         return pulumi.get(self, "vpc_instance_id")
 
@@ -1017,14 +2053,14 @@ class GetAttackPathWhitelistsWhitelistResult(dict):
                  whitelist_name: _builtins.str,
                  whitelist_type: _builtins.str):
         """
-        :param Sequence['GetAttackPathWhitelistsWhitelistAttackPathAssetListArgs'] attack_path_asset_lists: **NOTE:** This field is only available when `enable_details` is `true`. The list of attack path cloud product assets.
-        :param _builtins.str attack_path_whitelist_id: The ID of the attack path whitelist.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str path_name: The path name of the whitelist.
+        :param Sequence['GetAttackPathWhitelistsWhitelistAttackPathAssetListArgs'] attack_path_asset_lists: The list of attack path cloud product assets.
+        :param _builtins.str attack_path_whitelist_id: (String) The ID of the attack path whitelist.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str path_name: (String) The path name of the whitelist.
         :param _builtins.str path_type: The path type of the whitelist. You can call [ListAvailableAttackPath](https://next.api.alibabacloud.com/document/Sas/2018-12-03/ListAvailableAttackPath) to query the available path types.
-        :param _builtins.str remark: The remarks of the whitelist.
+        :param _builtins.str remark: (String) The remarks of the whitelist.
         :param _builtins.str whitelist_name: The name of the whitelist.
-        :param _builtins.str whitelist_type: The type of the whitelist.
+        :param _builtins.str whitelist_type: (String) The type of the whitelist.
         """
         pulumi.set(__self__, "attack_path_asset_lists", attack_path_asset_lists)
         pulumi.set(__self__, "attack_path_whitelist_id", attack_path_whitelist_id)
@@ -1039,7 +2075,7 @@ class GetAttackPathWhitelistsWhitelistResult(dict):
     @pulumi.getter(name="attackPathAssetLists")
     def attack_path_asset_lists(self) -> Sequence['outputs.GetAttackPathWhitelistsWhitelistAttackPathAssetListResult']:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The list of attack path cloud product assets.
+        The list of attack path cloud product assets.
         """
         return pulumi.get(self, "attack_path_asset_lists")
 
@@ -1047,7 +2083,7 @@ class GetAttackPathWhitelistsWhitelistResult(dict):
     @pulumi.getter(name="attackPathWhitelistId")
     def attack_path_whitelist_id(self) -> _builtins.str:
         """
-        The ID of the attack path whitelist.
+        (String) The ID of the attack path whitelist.
         """
         return pulumi.get(self, "attack_path_whitelist_id")
 
@@ -1055,7 +2091,7 @@ class GetAttackPathWhitelistsWhitelistResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -1063,7 +2099,7 @@ class GetAttackPathWhitelistsWhitelistResult(dict):
     @pulumi.getter(name="pathName")
     def path_name(self) -> _builtins.str:
         """
-        The path name of the whitelist.
+        (String) The path name of the whitelist.
         """
         return pulumi.get(self, "path_name")
 
@@ -1079,7 +2115,7 @@ class GetAttackPathWhitelistsWhitelistResult(dict):
     @pulumi.getter
     def remark(self) -> _builtins.str:
         """
-        The remarks of the whitelist.
+        (String) The remarks of the whitelist.
         """
         return pulumi.get(self, "remark")
 
@@ -1095,7 +2131,7 @@ class GetAttackPathWhitelistsWhitelistResult(dict):
     @pulumi.getter(name="whitelistType")
     def whitelist_type(self) -> _builtins.str:
         """
-        The type of the whitelist.
+        (String) The type of the whitelist.
         """
         return pulumi.get(self, "whitelist_type")
 
@@ -1110,12 +2146,12 @@ class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult(dict):
                  region_id: _builtins.str,
                  vendor: _builtins.int):
         """
-        :param _builtins.int asset_sub_type: The subtype of the cloud product asset.
-        :param _builtins.int asset_type: The type of the cloud product asset.
-        :param _builtins.str instance_id: The instance ID of the cloud product asset.
-        :param _builtins.str node_type: The type of the whitelist node.
-        :param _builtins.str region_id: The region ID of the cloud product asset instance.
-        :param _builtins.int vendor: The vendor of the cloud product asset.
+        :param _builtins.int asset_sub_type: (Int) The subtype of the cloud product asset.
+        :param _builtins.int asset_type: (Int) The type of the cloud product asset.
+        :param _builtins.str instance_id: (String) The instance ID of the cloud product asset.
+        :param _builtins.str node_type: (String) The type of the whitelist node.
+        :param _builtins.str region_id: (String) The region ID of the cloud product asset instance.
+        :param _builtins.int vendor: (Int) The vendor of the cloud product asset.
         """
         pulumi.set(__self__, "asset_sub_type", asset_sub_type)
         pulumi.set(__self__, "asset_type", asset_type)
@@ -1128,7 +2164,7 @@ class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult(dict):
     @pulumi.getter(name="assetSubType")
     def asset_sub_type(self) -> _builtins.int:
         """
-        The subtype of the cloud product asset.
+        (Int) The subtype of the cloud product asset.
         """
         return pulumi.get(self, "asset_sub_type")
 
@@ -1136,7 +2172,7 @@ class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult(dict):
     @pulumi.getter(name="assetType")
     def asset_type(self) -> _builtins.int:
         """
-        The type of the cloud product asset.
+        (Int) The type of the cloud product asset.
         """
         return pulumi.get(self, "asset_type")
 
@@ -1144,7 +2180,7 @@ class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The instance ID of the cloud product asset.
+        (String) The instance ID of the cloud product asset.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1152,7 +2188,7 @@ class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult(dict):
     @pulumi.getter(name="nodeType")
     def node_type(self) -> _builtins.str:
         """
-        The type of the whitelist node.
+        (String) The type of the whitelist node.
         """
         return pulumi.get(self, "node_type")
 
@@ -1160,7 +2196,7 @@ class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the cloud product asset instance.
+        (String) The region ID of the cloud product asset instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -1168,7 +2204,7 @@ class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult(dict):
     @pulumi.getter
     def vendor(self) -> _builtins.int:
         """
-        The vendor of the cloud product asset.
+        (Int) The vendor of the cloud product asset.
         """
         return pulumi.get(self, "vendor")
 
@@ -1185,14 +2221,14 @@ class GetBackupPoliciesPolicyResult(dict):
                  status: _builtins.str,
                  uuid_lists: Sequence[_builtins.str]):
         """
-        :param _builtins.int backup_policy_id: The ID of the anti-ransomware policy.
-        :param _builtins.str backup_policy_name: The name of the anti-ransomware policy.
-        :param _builtins.int id: The ID of the anti-ransomware policy.
-        :param _builtins.str policy: The configurations of the anti-ransomware policy.
-        :param _builtins.str policy_region_id: The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
-        :param _builtins.str policy_version: The version of the anti-ransomware policy.
-        :param _builtins.str status: The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
-        :param Sequence[_builtins.str] uuid_lists: The UUIDs of the servers to which the anti-ransomware policy is applied.
+        :param _builtins.int backup_policy_id: (Int) The ID of the anti-ransomware policy.
+        :param _builtins.str backup_policy_name: (String) The name of the anti-ransomware policy.
+        :param _builtins.int id: (Int) The ID of the anti-ransomware policy.
+        :param _builtins.str policy: (String) The configurations of the anti-ransomware policy.
+        :param _builtins.str policy_region_id: (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+        :param _builtins.str policy_version: (String) The version of the anti-ransomware policy.
+        :param _builtins.str status: The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
+        :param Sequence[_builtins.str] uuid_lists: (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
         """
         pulumi.set(__self__, "backup_policy_id", backup_policy_id)
         pulumi.set(__self__, "backup_policy_name", backup_policy_name)
@@ -1207,7 +2243,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="backupPolicyId")
     def backup_policy_id(self) -> _builtins.int:
         """
-        The ID of the anti-ransomware policy.
+        (Int) The ID of the anti-ransomware policy.
         """
         return pulumi.get(self, "backup_policy_id")
 
@@ -1215,7 +2251,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="backupPolicyName")
     def backup_policy_name(self) -> _builtins.str:
         """
-        The name of the anti-ransomware policy.
+        (String) The name of the anti-ransomware policy.
         """
         return pulumi.get(self, "backup_policy_name")
 
@@ -1223,7 +2259,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.int:
         """
-        The ID of the anti-ransomware policy.
+        (Int) The ID of the anti-ransomware policy.
         """
         return pulumi.get(self, "id")
 
@@ -1231,7 +2267,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The configurations of the anti-ransomware policy.
+        (String) The configurations of the anti-ransomware policy.
         """
         return pulumi.get(self, "policy")
 
@@ -1239,7 +2275,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyRegionId")
     def policy_region_id(self) -> _builtins.str:
         """
-        The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+        (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
         """
         return pulumi.get(self, "policy_region_id")
 
@@ -1247,7 +2283,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyVersion")
     def policy_version(self) -> _builtins.str:
         """
-        The version of the anti-ransomware policy.
+        (String) The version of the anti-ransomware policy.
         """
         return pulumi.get(self, "policy_version")
 
@@ -1255,7 +2291,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+        The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
         """
         return pulumi.get(self, "status")
 
@@ -1263,7 +2299,7 @@ class GetBackupPoliciesPolicyResult(dict):
     @pulumi.getter(name="uuidLists")
     def uuid_lists(self) -> Sequence[_builtins.str]:
         """
-        The UUIDs of the servers to which the anti-ransomware policy is applied.
+        (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
         """
         return pulumi.get(self, "uuid_lists")
 
@@ -1282,18 +2318,20 @@ class GetBaselineStrategiesStrategyResult(dict):
                  start_time: _builtins.str,
                  target_type: _builtins.str):
         """
-        :param _builtins.str baseline_strategy_id: The ID of the baseline check policy.
-        :param _builtins.str baseline_strategy_name: Policy name.
+        :param _builtins.str baseline_strategy_id: (String) The ID of the baseline check policy.
+        :param _builtins.str baseline_strategy_name: (String) Policy name.
         :param _builtins.str custom_type: The type of policy. Value:-**common**: standard policy-**custom**: custom policy
-        :param _builtins.int cycle_days: The detection period of the policy.
-        :param _builtins.int cycle_start_time: The detection period of the policy. Value:
+        :param _builtins.int cycle_days: (Int) The detection period of the policy.
+        :param _builtins.int cycle_start_time: (Int) The detection period of the policy. Value:
                * **0**: 0:00~06:00
                * **6**: 6:00~12:00
                * *12**: 12:00~18:00
                * **18**: 18:00~24:00
-        :param _builtins.str end_time: The baseline check policy execution end time.
-        :param _builtins.str id: The ID of the baseline check policy.
-        :param _builtins.str start_time: The baseline check policy start time.
+        :param _builtins.str end_time: (String) The baseline check policy execution end time.
+        :param _builtins.str id: (String) The ID of the baseline check policy.
+        :param _builtins.str risk_sub_type_name: (String) The risk sub type name of the baseline check policy.
+        :param _builtins.str start_time: (String) The baseline check policy start time.
+        :param _builtins.str target_type: (String) The target type of the baseline check policy.
         """
         pulumi.set(__self__, "baseline_strategy_id", baseline_strategy_id)
         pulumi.set(__self__, "baseline_strategy_name", baseline_strategy_name)
@@ -1310,7 +2348,7 @@ class GetBaselineStrategiesStrategyResult(dict):
     @pulumi.getter(name="baselineStrategyId")
     def baseline_strategy_id(self) -> _builtins.str:
         """
-        The ID of the baseline check policy.
+        (String) The ID of the baseline check policy.
         """
         return pulumi.get(self, "baseline_strategy_id")
 
@@ -1318,7 +2356,7 @@ class GetBaselineStrategiesStrategyResult(dict):
     @pulumi.getter(name="baselineStrategyName")
     def baseline_strategy_name(self) -> _builtins.str:
         """
-        Policy name.
+        (String) Policy name.
         """
         return pulumi.get(self, "baseline_strategy_name")
 
@@ -1334,7 +2372,7 @@ class GetBaselineStrategiesStrategyResult(dict):
     @pulumi.getter(name="cycleDays")
     def cycle_days(self) -> _builtins.int:
         """
-        The detection period of the policy.
+        (Int) The detection period of the policy.
         """
         return pulumi.get(self, "cycle_days")
 
@@ -1342,7 +2380,7 @@ class GetBaselineStrategiesStrategyResult(dict):
     @pulumi.getter(name="cycleStartTime")
     def cycle_start_time(self) -> _builtins.int:
         """
-        The detection period of the policy. Value:
+        (Int) The detection period of the policy. Value:
         * **0**: 0:00~06:00
         * **6**: 6:00~12:00
         * *12**: 12:00~18:00
@@ -1354,7 +2392,7 @@ class GetBaselineStrategiesStrategyResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.str:
         """
-        The baseline check policy execution end time.
+        (String) The baseline check policy execution end time.
         """
         return pulumi.get(self, "end_time")
 
@@ -1362,26 +2400,32 @@ class GetBaselineStrategiesStrategyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the baseline check policy.
+        (String) The ID of the baseline check policy.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter(name="riskSubTypeName")
     def risk_sub_type_name(self) -> _builtins.str:
+        """
+        (String) The risk sub type name of the baseline check policy.
+        """
         return pulumi.get(self, "risk_sub_type_name")
 
     @_builtins.property
     @pulumi.getter(name="startTime")
     def start_time(self) -> _builtins.str:
         """
-        The baseline check policy start time.
+        (String) The baseline check policy start time.
         """
         return pulumi.get(self, "start_time")
 
     @_builtins.property
     @pulumi.getter(name="targetType")
     def target_type(self) -> _builtins.str:
+        """
+        (String) The target type of the baseline check policy.
+        """
         return pulumi.get(self, "target_type")
 
 
@@ -1392,7 +2436,7 @@ class GetCheckItemConfigsConfigResult(dict):
                  check_show_name: _builtins.str,
                  check_type: _builtins.str,
                  custom_configs: Sequence['outputs.GetCheckItemConfigsConfigCustomConfigResult'],
-                 description: 'outputs.GetCheckItemConfigsConfigDescriptionResult',
+                 descriptions: Sequence['outputs.GetCheckItemConfigsConfigDescriptionResult'],
                  estimated_count: _builtins.int,
                  instance_sub_type: _builtins.str,
                  instance_type: _builtins.str,
@@ -1400,50 +2444,50 @@ class GetCheckItemConfigsConfigResult(dict):
                  section_ids: Sequence[_builtins.int],
                  vendor: _builtins.str):
         """
-        :param _builtins.int check_id: The ID of the check item.
-        :param _builtins.str check_show_name: The name of the check item.
-        :param _builtins.str check_type: The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+        :param _builtins.int check_id: (Int) The ID of the check item.
+        :param _builtins.str check_show_name: (String) The name of the check item.
+        :param _builtins.str check_type: (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
         :param Sequence['GetCheckItemConfigsConfigCustomConfigArgs'] custom_configs: The custom configuration items of the check item.
-        :param 'GetCheckItemConfigsConfigDescriptionArgs' description: The description of the check item.
-        :param _builtins.int estimated_count: The estimated quota that will be consumed by this check item.
-        :param _builtins.str instance_sub_type: The asset subtype of the cloud service. Valid values depend on `instance_type`:
-               * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-               * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-               * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-               * `WAF`: `DOMAIN`.
-               * Other values: `INSTANCE`.
-        :param _builtins.str instance_type: The asset type of the cloud service. Valid values:
-               * `ECS`: Elastic Compute Service.
-               * `SLB`: Server Load Balancer.
-               * `RDS`: ApsaraDB RDS.
-               * `MONGODB`: ApsaraDB for MongoDB.
-               * `KVSTORE`: ApsaraDB for Redis.
-               * `ACR`: Container Registry.
-               * `CSK`: Container Service for Kubernetes.
-               * `VPC`: Virtual Private Cloud.
-               * `ACTIONTRAIL`: ActionTrail.
-               * `CDN`: Alibaba Cloud CDN.
-               * `CAS`: Certificate Management Service.
-               * `RDC`: Apsara DevOps.
-               * `RAM`: Resource Access Management.
-               * `DDOS`: Anti-DDoS.
-               * `WAF`: Web Application Firewall.
-               * `OSS`: Object Storage Service.
-               * `POLARDB`: PolarDB.
-               * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-               * `MSE`: Microservices Engine.
-               * `NAS`: File Storage NAS.
-               * `SDDP`: Sensitive Data Discovery and Protection.
-               * `EIP`: Elastic IP Address.
-        :param _builtins.str risk_level: The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
-        :param Sequence[_builtins.int] section_ids: The IDs of the sections associated with the check items.
-        :param _builtins.str vendor: The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+        :param Sequence['GetCheckItemConfigsConfigDescriptionArgs'] descriptions: The description of the check item.
+        :param _builtins.int estimated_count: (Int) The estimated quota that will be consumed by this check item.
+        :param _builtins.str instance_sub_type: (String) The asset subtype of the cloud service. Valid values depend on `instance_type`:
+               - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+               - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+               - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+               - `WAF`: `DOMAIN`.
+               - Other values: `INSTANCE`.
+        :param _builtins.str instance_type: (String) The asset type of the cloud service. Valid values:
+               - `ECS`: Elastic Compute Service.
+               - `SLB`: Server Load Balancer.
+               - `RDS`: ApsaraDB RDS.
+               - `MONGODB`: ApsaraDB for MongoDB.
+               - `KVSTORE`: ApsaraDB for Redis.
+               - `ACR`: Container Registry.
+               - `CSK`: Container Service for Kubernetes.
+               - `VPC`: Virtual Private Cloud.
+               - `ACTIONTRAIL`: ActionTrail.
+               - `CDN`: Alibaba Cloud CDN.
+               - `CAS`: Certificate Management Service.
+               - `RDC`: Apsara DevOps.
+               - `RAM`: Resource Access Management.
+               - `DDOS`: Anti-DDoS.
+               - `WAF`: Web Application Firewall.
+               - `OSS`: Object Storage Service.
+               - `POLARDB`: PolarDB.
+               - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+               - `MSE`: Microservices Engine.
+               - `NAS`: File Storage NAS.
+               - `SDDP`: Sensitive Data Discovery and Protection.
+               - `EIP`: Elastic IP Address.
+        :param _builtins.str risk_level: (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+        :param Sequence[_builtins.int] section_ids: (List) The IDs of the sections associated with the check items.
+        :param _builtins.str vendor: (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
         """
         pulumi.set(__self__, "check_id", check_id)
         pulumi.set(__self__, "check_show_name", check_show_name)
         pulumi.set(__self__, "check_type", check_type)
         pulumi.set(__self__, "custom_configs", custom_configs)
-        pulumi.set(__self__, "description", description)
+        pulumi.set(__self__, "descriptions", descriptions)
         pulumi.set(__self__, "estimated_count", estimated_count)
         pulumi.set(__self__, "instance_sub_type", instance_sub_type)
         pulumi.set(__self__, "instance_type", instance_type)
@@ -1455,7 +2499,7 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter(name="checkId")
     def check_id(self) -> _builtins.int:
         """
-        The ID of the check item.
+        (Int) The ID of the check item.
         """
         return pulumi.get(self, "check_id")
 
@@ -1463,7 +2507,7 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter(name="checkShowName")
     def check_show_name(self) -> _builtins.str:
         """
-        The name of the check item.
+        (String) The name of the check item.
         """
         return pulumi.get(self, "check_show_name")
 
@@ -1471,7 +2515,7 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter(name="checkType")
     def check_type(self) -> _builtins.str:
         """
-        The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+        (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
         """
         return pulumi.get(self, "check_type")
 
@@ -1485,17 +2529,17 @@ class GetCheckItemConfigsConfigResult(dict):
 
     @_builtins.property
     @pulumi.getter
-    def description(self) -> 'outputs.GetCheckItemConfigsConfigDescriptionResult':
+    def descriptions(self) -> Sequence['outputs.GetCheckItemConfigsConfigDescriptionResult']:
         """
         The description of the check item.
         """
-        return pulumi.get(self, "description")
+        return pulumi.get(self, "descriptions")
 
     @_builtins.property
     @pulumi.getter(name="estimatedCount")
     def estimated_count(self) -> _builtins.int:
         """
-        The estimated quota that will be consumed by this check item.
+        (Int) The estimated quota that will be consumed by this check item.
         """
         return pulumi.get(self, "estimated_count")
 
@@ -1503,12 +2547,12 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter(name="instanceSubType")
     def instance_sub_type(self) -> _builtins.str:
         """
-        The asset subtype of the cloud service. Valid values depend on `instance_type`:
-        * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-        * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-        * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-        * `WAF`: `DOMAIN`.
-        * Other values: `INSTANCE`.
+        (String) The asset subtype of the cloud service. Valid values depend on `instance_type`:
+        - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+        - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+        - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+        - `WAF`: `DOMAIN`.
+        - Other values: `INSTANCE`.
         """
         return pulumi.get(self, "instance_sub_type")
 
@@ -1516,29 +2560,29 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The asset type of the cloud service. Valid values:
-        * `ECS`: Elastic Compute Service.
-        * `SLB`: Server Load Balancer.
-        * `RDS`: ApsaraDB RDS.
-        * `MONGODB`: ApsaraDB for MongoDB.
-        * `KVSTORE`: ApsaraDB for Redis.
-        * `ACR`: Container Registry.
-        * `CSK`: Container Service for Kubernetes.
-        * `VPC`: Virtual Private Cloud.
-        * `ACTIONTRAIL`: ActionTrail.
-        * `CDN`: Alibaba Cloud CDN.
-        * `CAS`: Certificate Management Service.
-        * `RDC`: Apsara DevOps.
-        * `RAM`: Resource Access Management.
-        * `DDOS`: Anti-DDoS.
-        * `WAF`: Web Application Firewall.
-        * `OSS`: Object Storage Service.
-        * `POLARDB`: PolarDB.
-        * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-        * `MSE`: Microservices Engine.
-        * `NAS`: File Storage NAS.
-        * `SDDP`: Sensitive Data Discovery and Protection.
-        * `EIP`: Elastic IP Address.
+        (String) The asset type of the cloud service. Valid values:
+        - `ECS`: Elastic Compute Service.
+        - `SLB`: Server Load Balancer.
+        - `RDS`: ApsaraDB RDS.
+        - `MONGODB`: ApsaraDB for MongoDB.
+        - `KVSTORE`: ApsaraDB for Redis.
+        - `ACR`: Container Registry.
+        - `CSK`: Container Service for Kubernetes.
+        - `VPC`: Virtual Private Cloud.
+        - `ACTIONTRAIL`: ActionTrail.
+        - `CDN`: Alibaba Cloud CDN.
+        - `CAS`: Certificate Management Service.
+        - `RDC`: Apsara DevOps.
+        - `RAM`: Resource Access Management.
+        - `DDOS`: Anti-DDoS.
+        - `WAF`: Web Application Firewall.
+        - `OSS`: Object Storage Service.
+        - `POLARDB`: PolarDB.
+        - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+        - `MSE`: Microservices Engine.
+        - `NAS`: File Storage NAS.
+        - `SDDP`: Sensitive Data Discovery and Protection.
+        - `EIP`: Elastic IP Address.
         """
         return pulumi.get(self, "instance_type")
 
@@ -1546,7 +2590,7 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter(name="riskLevel")
     def risk_level(self) -> _builtins.str:
         """
-        The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+        (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
         """
         return pulumi.get(self, "risk_level")
 
@@ -1554,7 +2598,7 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter(name="sectionIds")
     def section_ids(self) -> Sequence[_builtins.int]:
         """
-        The IDs of the sections associated with the check items.
+        (List) The IDs of the sections associated with the check items.
         """
         return pulumi.get(self, "section_ids")
 
@@ -1562,7 +2606,7 @@ class GetCheckItemConfigsConfigResult(dict):
     @pulumi.getter
     def vendor(self) -> _builtins.str:
         """
-        The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+        (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
         """
         return pulumi.get(self, "vendor")
 
@@ -1576,11 +2620,11 @@ class GetCheckItemConfigsConfigCustomConfigResult(dict):
                  type_define: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str default_value: The default value of the custom configuration item. The value is a string.
-        :param _builtins.str name: The name of the custom configuration item, which is unique in a check item.
-        :param _builtins.str show_name: The display name of the custom configuration item for internationalization.
-        :param _builtins.str type_define: The type of the custom configuration item. The value is a JSON string.
-        :param _builtins.str value: The content of the description for the check item when the Type parameter is text.
+        :param _builtins.str default_value: (String) The default value of the custom configuration item. The value is a string.
+        :param _builtins.str name: (String) The name of the custom configuration item, which is unique in a check item.
+        :param _builtins.str show_name: (String) The display name of the custom configuration item for internationalization.
+        :param _builtins.str type_define: (String) The type of the custom configuration item. The value is a JSON string.
+        :param _builtins.str value: (String) The content of the description for the check item when the Type parameter is text.
         """
         pulumi.set(__self__, "default_value", default_value)
         pulumi.set(__self__, "name", name)
@@ -1592,7 +2636,7 @@ class GetCheckItemConfigsConfigCustomConfigResult(dict):
     @pulumi.getter(name="defaultValue")
     def default_value(self) -> _builtins.str:
         """
-        The default value of the custom configuration item. The value is a string.
+        (String) The default value of the custom configuration item. The value is a string.
         """
         return pulumi.get(self, "default_value")
 
@@ -1600,7 +2644,7 @@ class GetCheckItemConfigsConfigCustomConfigResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the custom configuration item, which is unique in a check item.
+        (String) The name of the custom configuration item, which is unique in a check item.
         """
         return pulumi.get(self, "name")
 
@@ -1608,7 +2652,7 @@ class GetCheckItemConfigsConfigCustomConfigResult(dict):
     @pulumi.getter(name="showName")
     def show_name(self) -> _builtins.str:
         """
-        The display name of the custom configuration item for internationalization.
+        (String) The display name of the custom configuration item for internationalization.
         """
         return pulumi.get(self, "show_name")
 
@@ -1616,7 +2660,7 @@ class GetCheckItemConfigsConfigCustomConfigResult(dict):
     @pulumi.getter(name="typeDefine")
     def type_define(self) -> _builtins.str:
         """
-        The type of the custom configuration item. The value is a JSON string.
+        (String) The type of the custom configuration item. The value is a JSON string.
         """
         return pulumi.get(self, "type_define")
 
@@ -1624,7 +2668,7 @@ class GetCheckItemConfigsConfigCustomConfigResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The content of the description for the check item when the Type parameter is text.
+        (String) The content of the description for the check item when the Type parameter is text.
         """
         return pulumi.get(self, "value")
 
@@ -1635,8 +2679,8 @@ class GetCheckItemConfigsConfigDescriptionResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str type: The type of the description of the check item. Valid value: `text`.
-        :param _builtins.str value: The content of the description for the check item when the Type parameter is text.
+        :param _builtins.str type: (String) The type of the description of the check item. Valid value: `text`.
+        :param _builtins.str value: (String) The content of the description for the check item when the Type parameter is text.
         """
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "value", value)
@@ -1645,7 +2689,7 @@ class GetCheckItemConfigsConfigDescriptionResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the description of the check item. Valid value: `text`.
+        (String) The type of the description of the check item. Valid value: `text`.
         """
         return pulumi.get(self, "type")
 
@@ -1653,7 +2697,7 @@ class GetCheckItemConfigsConfigDescriptionResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The content of the description for the check item when the Type parameter is text.
+        (String) The content of the description for the check item when the Type parameter is text.
         """
         return pulumi.get(self, "value")
 
@@ -1664,7 +2708,7 @@ class GetCheckStructuresStructureResult(dict):
                  standard_type: _builtins.str,
                  standards: Sequence['outputs.GetCheckStructuresStructureStandardResult']):
         """
-        :param _builtins.str standard_type: The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
+        :param _builtins.str standard_type: (String) The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
         :param Sequence['GetCheckStructuresStructureStandardArgs'] standards: The structure information about the check items of the business type.
         """
         pulumi.set(__self__, "standard_type", standard_type)
@@ -1674,7 +2718,7 @@ class GetCheckStructuresStructureResult(dict):
     @pulumi.getter(name="standardType")
     def standard_type(self) -> _builtins.str:
         """
-        The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
+        (String) The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
         """
         return pulumi.get(self, "standard_type")
 
@@ -1695,10 +2739,10 @@ class GetCheckStructuresStructureStandardResult(dict):
                  show_name: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.int id: The ID of the section for the check item.
+        :param _builtins.int id: (Int) The ID of the section for the check item.
         :param Sequence['GetCheckStructuresStructureStandardRequirementArgs'] requirements: The standards of the check items.
-        :param _builtins.str show_name: The display name of the section for the check item.
-        :param _builtins.str type: The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
+        :param _builtins.str show_name: (String) The display name of the section for the check item.
+        :param _builtins.str type: (String) The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "requirements", requirements)
@@ -1709,7 +2753,7 @@ class GetCheckStructuresStructureStandardResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.int:
         """
-        The ID of the section for the check item.
+        (Int) The ID of the section for the check item.
         """
         return pulumi.get(self, "id")
 
@@ -1725,7 +2769,7 @@ class GetCheckStructuresStructureStandardResult(dict):
     @pulumi.getter(name="showName")
     def show_name(self) -> _builtins.str:
         """
-        The display name of the section for the check item.
+        (String) The display name of the section for the check item.
         """
         return pulumi.get(self, "show_name")
 
@@ -1733,7 +2777,7 @@ class GetCheckStructuresStructureStandardResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
+        (String) The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
         """
         return pulumi.get(self, "type")
 
@@ -1746,10 +2790,10 @@ class GetCheckStructuresStructureStandardRequirementResult(dict):
                  show_name: _builtins.str,
                  total_check_count: _builtins.int):
         """
-        :param _builtins.int id: The ID of the section for the check item.
+        :param _builtins.int id: (Int) The ID of the section for the check item.
         :param Sequence['GetCheckStructuresStructureStandardRequirementSectionArgs'] sections: The information about the sections of check items.
-        :param _builtins.str show_name: The display name of the section for the check item.
-        :param _builtins.int total_check_count: The total number of check items for the requirement.
+        :param _builtins.str show_name: (String) The display name of the section for the check item.
+        :param _builtins.int total_check_count: (Int) The total number of check items for the requirement.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "sections", sections)
@@ -1760,7 +2804,7 @@ class GetCheckStructuresStructureStandardRequirementResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.int:
         """
-        The ID of the section for the check item.
+        (Int) The ID of the section for the check item.
         """
         return pulumi.get(self, "id")
 
@@ -1776,7 +2820,7 @@ class GetCheckStructuresStructureStandardRequirementResult(dict):
     @pulumi.getter(name="showName")
     def show_name(self) -> _builtins.str:
         """
-        The display name of the section for the check item.
+        (String) The display name of the section for the check item.
         """
         return pulumi.get(self, "show_name")
 
@@ -1784,7 +2828,7 @@ class GetCheckStructuresStructureStandardRequirementResult(dict):
     @pulumi.getter(name="totalCheckCount")
     def total_check_count(self) -> _builtins.int:
         """
-        The total number of check items for the requirement.
+        (Int) The total number of check items for the requirement.
         """
         return pulumi.get(self, "total_check_count")
 
@@ -1795,8 +2839,8 @@ class GetCheckStructuresStructureStandardRequirementSectionResult(dict):
                  id: _builtins.int,
                  show_name: _builtins.str):
         """
-        :param _builtins.int id: The ID of the section for the check item.
-        :param _builtins.str show_name: The display name of the section for the check item.
+        :param _builtins.int id: (Int) The ID of the section for the check item.
+        :param _builtins.str show_name: (String) The display name of the section for the check item.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "show_name", show_name)
@@ -1805,7 +2849,7 @@ class GetCheckStructuresStructureStandardRequirementSectionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.int:
         """
-        The ID of the section for the check item.
+        (Int) The ID of the section for the check item.
         """
         return pulumi.get(self, "id")
 
@@ -1813,9 +2857,649 @@ class GetCheckStructuresStructureStandardRequirementSectionResult(dict):
     @pulumi.getter(name="showName")
     def show_name(self) -> _builtins.str:
         """
-        The display name of the section for the check item.
+        (String) The display name of the section for the check item.
         """
         return pulumi.get(self, "show_name")
+
+
+@pulumi.output_type
+class GetCustomCheckItemsItemResult(dict):
+    def __init__(__self__, *,
+                 assist_info_type: _builtins.str,
+                 assist_info_value: _builtins.str,
+                 check_rule: _builtins.str,
+                 check_show_name: _builtins.str,
+                 check_type: _builtins.str,
+                 description_type: _builtins.str,
+                 description_value: _builtins.str,
+                 id: _builtins.str,
+                 instance_sub_type: _builtins.str,
+                 instance_type: _builtins.str,
+                 remark: _builtins.str,
+                 risk_level: _builtins.str,
+                 solution_type: _builtins.str,
+                 solution_value: _builtins.str,
+                 status: _builtins.str,
+                 vendor: _builtins.str):
+        """
+        :param _builtins.str assist_info_type: (String) The text type of the help information, for example `text`.
+        :param _builtins.str assist_info_value: (String) The help information content.
+        :param _builtins.str check_rule: (String) The rule definition of the custom check item as a JSON string, for example `{"MatchProperty":{"Operator":"AND","MatchProperties":[]}}`.
+        :param _builtins.str check_show_name: The display name of the custom check item to filter. The provider also applies an exact match locally.
+        :param _builtins.str check_type: (String) The source type of the custom check item. Valid values: `CUSTOM`, `SYSTEM`.
+        :param _builtins.str description_type: (String) The text type of the description, for example `text`.
+        :param _builtins.str description_value: (String) The description content.
+        :param _builtins.str id: (String) The ID of the custom check item.
+        :param _builtins.str instance_sub_type: (String) The asset subtype of the cloud product.
+        :param _builtins.str instance_type: (String) The asset type of the cloud product.
+        :param _builtins.str remark: (String) The remark of the custom check item.
+        :param _builtins.str risk_level: (String) The risk level of the custom check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+        :param _builtins.str solution_type: (String) The text type of the solution, for example `text`.
+        :param _builtins.str solution_value: (String) The solution content.
+        :param _builtins.str status: (String) The status of the custom check item. Valid values: `EDIT`, `RELEASE`.
+        :param _builtins.str vendor: (String) The cloud asset vendor.
+        """
+        pulumi.set(__self__, "assist_info_type", assist_info_type)
+        pulumi.set(__self__, "assist_info_value", assist_info_value)
+        pulumi.set(__self__, "check_rule", check_rule)
+        pulumi.set(__self__, "check_show_name", check_show_name)
+        pulumi.set(__self__, "check_type", check_type)
+        pulumi.set(__self__, "description_type", description_type)
+        pulumi.set(__self__, "description_value", description_value)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "instance_sub_type", instance_sub_type)
+        pulumi.set(__self__, "instance_type", instance_type)
+        pulumi.set(__self__, "remark", remark)
+        pulumi.set(__self__, "risk_level", risk_level)
+        pulumi.set(__self__, "solution_type", solution_type)
+        pulumi.set(__self__, "solution_value", solution_value)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "vendor", vendor)
+
+    @_builtins.property
+    @pulumi.getter(name="assistInfoType")
+    def assist_info_type(self) -> _builtins.str:
+        """
+        (String) The text type of the help information, for example `text`.
+        """
+        return pulumi.get(self, "assist_info_type")
+
+    @_builtins.property
+    @pulumi.getter(name="assistInfoValue")
+    def assist_info_value(self) -> _builtins.str:
+        """
+        (String) The help information content.
+        """
+        return pulumi.get(self, "assist_info_value")
+
+    @_builtins.property
+    @pulumi.getter(name="checkRule")
+    def check_rule(self) -> _builtins.str:
+        """
+        (String) The rule definition of the custom check item as a JSON string, for example `{"MatchProperty":{"Operator":"AND","MatchProperties":[]}}`.
+        """
+        return pulumi.get(self, "check_rule")
+
+    @_builtins.property
+    @pulumi.getter(name="checkShowName")
+    def check_show_name(self) -> _builtins.str:
+        """
+        The display name of the custom check item to filter. The provider also applies an exact match locally.
+        """
+        return pulumi.get(self, "check_show_name")
+
+    @_builtins.property
+    @pulumi.getter(name="checkType")
+    def check_type(self) -> _builtins.str:
+        """
+        (String) The source type of the custom check item. Valid values: `CUSTOM`, `SYSTEM`.
+        """
+        return pulumi.get(self, "check_type")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionType")
+    def description_type(self) -> _builtins.str:
+        """
+        (String) The text type of the description, for example `text`.
+        """
+        return pulumi.get(self, "description_type")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionValue")
+    def description_value(self) -> _builtins.str:
+        """
+        (String) The description content.
+        """
+        return pulumi.get(self, "description_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the custom check item.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceSubType")
+    def instance_sub_type(self) -> _builtins.str:
+        """
+        (String) The asset subtype of the cloud product.
+        """
+        return pulumi.get(self, "instance_sub_type")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceType")
+    def instance_type(self) -> _builtins.str:
+        """
+        (String) The asset type of the cloud product.
+        """
+        return pulumi.get(self, "instance_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def remark(self) -> _builtins.str:
+        """
+        (String) The remark of the custom check item.
+        """
+        return pulumi.get(self, "remark")
+
+    @_builtins.property
+    @pulumi.getter(name="riskLevel")
+    def risk_level(self) -> _builtins.str:
+        """
+        (String) The risk level of the custom check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+        """
+        return pulumi.get(self, "risk_level")
+
+    @_builtins.property
+    @pulumi.getter(name="solutionType")
+    def solution_type(self) -> _builtins.str:
+        """
+        (String) The text type of the solution, for example `text`.
+        """
+        return pulumi.get(self, "solution_type")
+
+    @_builtins.property
+    @pulumi.getter(name="solutionValue")
+    def solution_value(self) -> _builtins.str:
+        """
+        (String) The solution content.
+        """
+        return pulumi.get(self, "solution_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the custom check item. Valid values: `EDIT`, `RELEASE`.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter
+    def vendor(self) -> _builtins.str:
+        """
+        (String) The cloud asset vendor.
+        """
+        return pulumi.get(self, "vendor")
+
+
+@pulumi.output_type
+class GetDataSetRecordsRecordResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.int,
+                 data_set_id: _builtins.str,
+                 data_set_name: _builtins.str,
+                 data_set_record_id: _builtins.str,
+                 data_set_record_values: _builtins.str,
+                 id: _builtins.str,
+                 update_time: _builtins.int):
+        """
+        :param _builtins.int create_time: (Int) The creation time of the record, in milliseconds.
+        :param _builtins.str data_set_id: The ID of the dataset whose records are queried.
+        :param _builtins.str data_set_name: (String) The name of the dataset that contains the record.
+        :param _builtins.str data_set_record_id: The primary-key value of a record. When set, only the record with this exact ID in `data_set_id` is returned.
+        :param _builtins.str data_set_record_values: (String) The record values, as a JSON object string.
+        :param _builtins.str id: (String) The ID of the record, which is the primary-key value of the record.
+        :param _builtins.int update_time: (Int) The update time of the record, in milliseconds.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "data_set_id", data_set_id)
+        pulumi.set(__self__, "data_set_name", data_set_name)
+        pulumi.set(__self__, "data_set_record_id", data_set_record_id)
+        pulumi.set(__self__, "data_set_record_values", data_set_record_values)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.int:
+        """
+        (Int) The creation time of the record, in milliseconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetId")
+    def data_set_id(self) -> _builtins.str:
+        """
+        The ID of the dataset whose records are queried.
+        """
+        return pulumi.get(self, "data_set_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetName")
+    def data_set_name(self) -> _builtins.str:
+        """
+        (String) The name of the dataset that contains the record.
+        """
+        return pulumi.get(self, "data_set_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetRecordId")
+    def data_set_record_id(self) -> _builtins.str:
+        """
+        The primary-key value of a record. When set, only the record with this exact ID in `data_set_id` is returned.
+        """
+        return pulumi.get(self, "data_set_record_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetRecordValues")
+    def data_set_record_values(self) -> _builtins.str:
+        """
+        (String) The record values, as a JSON object string.
+        """
+        return pulumi.get(self, "data_set_record_values")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the record, which is the primary-key value of the record.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.int:
+        """
+        (Int) The update time of the record, in milliseconds.
+        """
+        return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetDataSetsSetResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.int,
+                 data_set_description: _builtins.str,
+                 data_set_field_key_name: _builtins.str,
+                 data_set_field_names: _builtins.str,
+                 data_set_id: _builtins.str,
+                 data_set_name: _builtins.str,
+                 data_set_type: _builtins.str,
+                 id: _builtins.str,
+                 update_time: _builtins.int):
+        """
+        :param _builtins.int create_time: (Int) The creation time of the dataset, in milliseconds.
+        :param _builtins.str data_set_description: (String) The description of the dataset.
+        :param _builtins.str data_set_field_key_name: (String) The primary-key field name of the dataset.
+        :param _builtins.str data_set_field_names: (String) The dataset field names, as a JSON string.
+        :param _builtins.str data_set_id: The exact dataset ID. The returned entries are also matched locally.
+        :param _builtins.str data_set_name: The exact dataset name. The returned entries are also matched locally.
+        :param _builtins.str data_set_type: The dataset type passed to the list API. Valid values: `custom` and `preset`.
+        :param _builtins.str id: (String) The ID of the dataset.
+        :param _builtins.int update_time: (Int) The update time of the dataset, in milliseconds.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "data_set_description", data_set_description)
+        pulumi.set(__self__, "data_set_field_key_name", data_set_field_key_name)
+        pulumi.set(__self__, "data_set_field_names", data_set_field_names)
+        pulumi.set(__self__, "data_set_id", data_set_id)
+        pulumi.set(__self__, "data_set_name", data_set_name)
+        pulumi.set(__self__, "data_set_type", data_set_type)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.int:
+        """
+        (Int) The creation time of the dataset, in milliseconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetDescription")
+    def data_set_description(self) -> _builtins.str:
+        """
+        (String) The description of the dataset.
+        """
+        return pulumi.get(self, "data_set_description")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetFieldKeyName")
+    def data_set_field_key_name(self) -> _builtins.str:
+        """
+        (String) The primary-key field name of the dataset.
+        """
+        return pulumi.get(self, "data_set_field_key_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetFieldNames")
+    def data_set_field_names(self) -> _builtins.str:
+        """
+        (String) The dataset field names, as a JSON string.
+        """
+        return pulumi.get(self, "data_set_field_names")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetId")
+    def data_set_id(self) -> _builtins.str:
+        """
+        The exact dataset ID. The returned entries are also matched locally.
+        """
+        return pulumi.get(self, "data_set_id")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetName")
+    def data_set_name(self) -> _builtins.str:
+        """
+        The exact dataset name. The returned entries are also matched locally.
+        """
+        return pulumi.get(self, "data_set_name")
+
+    @_builtins.property
+    @pulumi.getter(name="dataSetType")
+    def data_set_type(self) -> _builtins.str:
+        """
+        The dataset type passed to the list API. Valid values: `custom` and `preset`.
+        """
+        return pulumi.get(self, "data_set_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the dataset.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.int:
+        """
+        (Int) The update time of the dataset, in milliseconds.
+        """
+        return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetDataStoragesDataStorageResult(dict):
+    def __init__(__self__, *,
+                 configuration_version: _builtins.int,
+                 data_storage_region_id: _builtins.str,
+                 log_project: _builtins.str,
+                 multi_account_delivery_enabled: _builtins.bool,
+                 target_project: _builtins.str):
+        """
+        :param _builtins.int configuration_version: (Int) The configuration version of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+        :param _builtins.str data_storage_region_id: (String) The region where logs are stored, returned by `GetDataStorage`.
+        :param _builtins.str log_project: (String) The Log Service project that stores the logs, returned by `GetDataStorage`.
+        :param _builtins.bool multi_account_delivery_enabled: (Bool) Whether centralized delivery from member accounts to the current account is enabled, returned from the `Enabled` field of `GetDataStorage` `DeliverySettings`. It is null when the settings are not returned.
+        :param _builtins.str target_project: (String) The target Log Service project of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+        """
+        pulumi.set(__self__, "configuration_version", configuration_version)
+        pulumi.set(__self__, "data_storage_region_id", data_storage_region_id)
+        pulumi.set(__self__, "log_project", log_project)
+        pulumi.set(__self__, "multi_account_delivery_enabled", multi_account_delivery_enabled)
+        pulumi.set(__self__, "target_project", target_project)
+
+    @_builtins.property
+    @pulumi.getter(name="configurationVersion")
+    def configuration_version(self) -> _builtins.int:
+        """
+        (Int) The configuration version of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+        """
+        return pulumi.get(self, "configuration_version")
+
+    @_builtins.property
+    @pulumi.getter(name="dataStorageRegionId")
+    def data_storage_region_id(self) -> _builtins.str:
+        """
+        (String) The region where logs are stored, returned by `GetDataStorage`.
+        """
+        return pulumi.get(self, "data_storage_region_id")
+
+    @_builtins.property
+    @pulumi.getter(name="logProject")
+    def log_project(self) -> _builtins.str:
+        """
+        (String) The Log Service project that stores the logs, returned by `GetDataStorage`.
+        """
+        return pulumi.get(self, "log_project")
+
+    @_builtins.property
+    @pulumi.getter(name="multiAccountDeliveryEnabled")
+    def multi_account_delivery_enabled(self) -> _builtins.bool:
+        """
+        (Bool) Whether centralized delivery from member accounts to the current account is enabled, returned from the `Enabled` field of `GetDataStorage` `DeliverySettings`. It is null when the settings are not returned.
+        """
+        return pulumi.get(self, "multi_account_delivery_enabled")
+
+    @_builtins.property
+    @pulumi.getter(name="targetProject")
+    def target_project(self) -> _builtins.str:
+        """
+        (String) The target Log Service project of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+        """
+        return pulumi.get(self, "target_project")
+
+
+@pulumi.output_type
+class GetDetectionRulesRuleResult(dict):
+    def __init__(__self__, *,
+                 alert_att_ck_mapping: _builtins.str,
+                 alert_level: _builtins.str,
+                 alert_level_mapping: _builtins.str,
+                 alert_threshold_count: _builtins.int,
+                 alert_threshold_group: _builtins.str,
+                 alert_threshold_period: _builtins.str,
+                 alert_type: _builtins.str,
+                 alert_type_mapping: _builtins.str,
+                 detection_expression_type: _builtins.str,
+                 detection_rule_description: _builtins.str,
+                 detection_rule_name: _builtins.str,
+                 detection_rule_status: _builtins.str,
+                 detection_rule_template_id: _builtins.str,
+                 detection_rule_template_version: _builtins.str,
+                 detection_rule_type: _builtins.str,
+                 id: _builtins.str,
+                 schedule_max_retries: _builtins.int,
+                 schedule_max_timeout: _builtins.int):
+        """
+        :param _builtins.str alert_att_ck_mapping: (String) The MITRE ATT&CK technique mapping of the detection rule.
+        :param _builtins.str alert_level: The alert severity level of the detection rules to filter. Valid values: `1`, `2`, `3`, `4`, `5`.
+        :param _builtins.str alert_level_mapping: (String) The alert level mapping of the detection rule.
+        :param _builtins.int alert_threshold_count: (Int) The alert threshold count.
+        :param _builtins.str alert_threshold_group: (String) The alert threshold fields as a JSON string array, for example `["alert_type","ip"]`.
+        :param _builtins.str alert_threshold_period: (String) The alert threshold period.
+        :param _builtins.str alert_type: The alert type of the detection rules to filter, for example `WebShell`.
+        :param _builtins.str alert_type_mapping: (String) The alert type mapping of the detection rule.
+        :param _builtins.str detection_expression_type: The expression type of the detection rules to filter. Valid values: `sql`, `playbook`, `graphical`.
+        :param _builtins.str detection_rule_description: (String) The description of the detection rule.
+        :param _builtins.str detection_rule_name: The name of the detection rule to filter.
+        :param _builtins.str detection_rule_status: The status of the detection rules to filter. Valid values: `enabled`, `disabled`, `testing`.
+        :param _builtins.str detection_rule_template_id: (String) The ID of the detection rule template the rule was created from.
+        :param _builtins.str detection_rule_template_version: (String) The version of the detection rule template the rule was created from.
+        :param _builtins.str detection_rule_type: The type of the detection rules to filter. Valid values: `preset`, `custom`, `custom_template`. Defaults to `custom`.
+        :param _builtins.str id: (String) The ID of the detection rule.
+        :param _builtins.int schedule_max_retries: (Int) The maximum number of retries of the scheduling task.
+        :param _builtins.int schedule_max_timeout: (Int) The timeout of the scheduling task, in seconds.
+        """
+        pulumi.set(__self__, "alert_att_ck_mapping", alert_att_ck_mapping)
+        pulumi.set(__self__, "alert_level", alert_level)
+        pulumi.set(__self__, "alert_level_mapping", alert_level_mapping)
+        pulumi.set(__self__, "alert_threshold_count", alert_threshold_count)
+        pulumi.set(__self__, "alert_threshold_group", alert_threshold_group)
+        pulumi.set(__self__, "alert_threshold_period", alert_threshold_period)
+        pulumi.set(__self__, "alert_type", alert_type)
+        pulumi.set(__self__, "alert_type_mapping", alert_type_mapping)
+        pulumi.set(__self__, "detection_expression_type", detection_expression_type)
+        pulumi.set(__self__, "detection_rule_description", detection_rule_description)
+        pulumi.set(__self__, "detection_rule_name", detection_rule_name)
+        pulumi.set(__self__, "detection_rule_status", detection_rule_status)
+        pulumi.set(__self__, "detection_rule_template_id", detection_rule_template_id)
+        pulumi.set(__self__, "detection_rule_template_version", detection_rule_template_version)
+        pulumi.set(__self__, "detection_rule_type", detection_rule_type)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "schedule_max_retries", schedule_max_retries)
+        pulumi.set(__self__, "schedule_max_timeout", schedule_max_timeout)
+
+    @_builtins.property
+    @pulumi.getter(name="alertAttCkMapping")
+    def alert_att_ck_mapping(self) -> _builtins.str:
+        """
+        (String) The MITRE ATT&CK technique mapping of the detection rule.
+        """
+        return pulumi.get(self, "alert_att_ck_mapping")
+
+    @_builtins.property
+    @pulumi.getter(name="alertLevel")
+    def alert_level(self) -> _builtins.str:
+        """
+        The alert severity level of the detection rules to filter. Valid values: `1`, `2`, `3`, `4`, `5`.
+        """
+        return pulumi.get(self, "alert_level")
+
+    @_builtins.property
+    @pulumi.getter(name="alertLevelMapping")
+    def alert_level_mapping(self) -> _builtins.str:
+        """
+        (String) The alert level mapping of the detection rule.
+        """
+        return pulumi.get(self, "alert_level_mapping")
+
+    @_builtins.property
+    @pulumi.getter(name="alertThresholdCount")
+    def alert_threshold_count(self) -> _builtins.int:
+        """
+        (Int) The alert threshold count.
+        """
+        return pulumi.get(self, "alert_threshold_count")
+
+    @_builtins.property
+    @pulumi.getter(name="alertThresholdGroup")
+    def alert_threshold_group(self) -> _builtins.str:
+        """
+        (String) The alert threshold fields as a JSON string array, for example `["alert_type","ip"]`.
+        """
+        return pulumi.get(self, "alert_threshold_group")
+
+    @_builtins.property
+    @pulumi.getter(name="alertThresholdPeriod")
+    def alert_threshold_period(self) -> _builtins.str:
+        """
+        (String) The alert threshold period.
+        """
+        return pulumi.get(self, "alert_threshold_period")
+
+    @_builtins.property
+    @pulumi.getter(name="alertType")
+    def alert_type(self) -> _builtins.str:
+        """
+        The alert type of the detection rules to filter, for example `WebShell`.
+        """
+        return pulumi.get(self, "alert_type")
+
+    @_builtins.property
+    @pulumi.getter(name="alertTypeMapping")
+    def alert_type_mapping(self) -> _builtins.str:
+        """
+        (String) The alert type mapping of the detection rule.
+        """
+        return pulumi.get(self, "alert_type_mapping")
+
+    @_builtins.property
+    @pulumi.getter(name="detectionExpressionType")
+    def detection_expression_type(self) -> _builtins.str:
+        """
+        The expression type of the detection rules to filter. Valid values: `sql`, `playbook`, `graphical`.
+        """
+        return pulumi.get(self, "detection_expression_type")
+
+    @_builtins.property
+    @pulumi.getter(name="detectionRuleDescription")
+    def detection_rule_description(self) -> _builtins.str:
+        """
+        (String) The description of the detection rule.
+        """
+        return pulumi.get(self, "detection_rule_description")
+
+    @_builtins.property
+    @pulumi.getter(name="detectionRuleName")
+    def detection_rule_name(self) -> _builtins.str:
+        """
+        The name of the detection rule to filter.
+        """
+        return pulumi.get(self, "detection_rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="detectionRuleStatus")
+    def detection_rule_status(self) -> _builtins.str:
+        """
+        The status of the detection rules to filter. Valid values: `enabled`, `disabled`, `testing`.
+        """
+        return pulumi.get(self, "detection_rule_status")
+
+    @_builtins.property
+    @pulumi.getter(name="detectionRuleTemplateId")
+    def detection_rule_template_id(self) -> _builtins.str:
+        """
+        (String) The ID of the detection rule template the rule was created from.
+        """
+        return pulumi.get(self, "detection_rule_template_id")
+
+    @_builtins.property
+    @pulumi.getter(name="detectionRuleTemplateVersion")
+    def detection_rule_template_version(self) -> _builtins.str:
+        """
+        (String) The version of the detection rule template the rule was created from.
+        """
+        return pulumi.get(self, "detection_rule_template_version")
+
+    @_builtins.property
+    @pulumi.getter(name="detectionRuleType")
+    def detection_rule_type(self) -> _builtins.str:
+        """
+        The type of the detection rules to filter. Valid values: `preset`, `custom`, `custom_template`. Defaults to `custom`.
+        """
+        return pulumi.get(self, "detection_rule_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the detection rule.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="scheduleMaxRetries")
+    def schedule_max_retries(self) -> _builtins.int:
+        """
+        (Int) The maximum number of retries of the scheduling task.
+        """
+        return pulumi.get(self, "schedule_max_retries")
+
+    @_builtins.property
+    @pulumi.getter(name="scheduleMaxTimeout")
+    def schedule_max_timeout(self) -> _builtins.int:
+        """
+        (Int) The timeout of the scheduling task, in seconds.
+        """
+        return pulumi.get(self, "schedule_max_timeout")
 
 
 @pulumi.output_type
@@ -1832,14 +3516,14 @@ class GetHoneyPotsPotResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str honeypot_id: Honeypot ID.
-        :param _builtins.str honeypot_image_id: The image ID of the honeypot.
-        :param _builtins.str honeypot_image_name: Honeypot mirror name.
+        :param _builtins.str honeypot_image_id: (String) The image ID of the honeypot.
+        :param _builtins.str honeypot_image_name: (String) Honeypot mirror name.
         :param _builtins.str honeypot_name: Honeypot custom name.
-        :param _builtins.str id: Honeypot ID. The value is the same as `honeypot_id`.
+        :param _builtins.str id: (String) Honeypot ID. The value is the same as `honeypot_id`.
         :param _builtins.str node_id: The ID of the honeypot management node.
-        :param _builtins.str preset_id: The custom parameter ID of honeypot.
-        :param Sequence[_builtins.str] states: Honeypot status.
-        :param _builtins.str status: The status of the resource
+        :param _builtins.str preset_id: (String) The custom parameter ID of honeypot.
+        :param Sequence[_builtins.str] states: (List) Honeypot status.
+        :param _builtins.str status: (String) The status of the resource
         """
         pulumi.set(__self__, "honeypot_id", honeypot_id)
         pulumi.set(__self__, "honeypot_image_id", honeypot_image_id)
@@ -1863,7 +3547,7 @@ class GetHoneyPotsPotResult(dict):
     @pulumi.getter(name="honeypotImageId")
     def honeypot_image_id(self) -> _builtins.str:
         """
-        The image ID of the honeypot.
+        (String) The image ID of the honeypot.
         """
         return pulumi.get(self, "honeypot_image_id")
 
@@ -1871,7 +3555,7 @@ class GetHoneyPotsPotResult(dict):
     @pulumi.getter(name="honeypotImageName")
     def honeypot_image_name(self) -> _builtins.str:
         """
-        Honeypot mirror name.
+        (String) Honeypot mirror name.
         """
         return pulumi.get(self, "honeypot_image_name")
 
@@ -1887,7 +3571,7 @@ class GetHoneyPotsPotResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Honeypot ID. The value is the same as `honeypot_id`.
+        (String) Honeypot ID. The value is the same as `honeypot_id`.
         """
         return pulumi.get(self, "id")
 
@@ -1903,7 +3587,7 @@ class GetHoneyPotsPotResult(dict):
     @pulumi.getter(name="presetId")
     def preset_id(self) -> _builtins.str:
         """
-        The custom parameter ID of honeypot.
+        (String) The custom parameter ID of honeypot.
         """
         return pulumi.get(self, "preset_id")
 
@@ -1911,7 +3595,7 @@ class GetHoneyPotsPotResult(dict):
     @pulumi.getter
     def states(self) -> Sequence[_builtins.str]:
         """
-        Honeypot status.
+        (List) Honeypot status.
         """
         return pulumi.get(self, "states")
 
@@ -1919,7 +3603,7 @@ class GetHoneyPotsPotResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -1938,16 +3622,16 @@ class GetHoneypotImagesImageResult(dict):
                  service_port: _builtins.str,
                  template: _builtins.str):
         """
-        :param _builtins.str honeypot_image_display_name: The name of the honeypot image display.
-        :param _builtins.str honeypot_image_id: The image ID of the honeypot.
-        :param _builtins.str honeypot_image_name: Honeypot mirror name.
-        :param _builtins.str honeypot_image_type: Honeypot mirror type.
-        :param _builtins.str honeypot_image_version: Honeypot Mirror version.
-        :param _builtins.str id: The image ID of the honeypot.The value is the same as `honeypot_image_id`.
-        :param _builtins.str multiports: Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
-        :param _builtins.str proto: Honeypot-supported protocols.
-        :param _builtins.str service_port: Honeypot service port.
-        :param _builtins.str template: Honeypot configuration parameter template.
+        :param _builtins.str honeypot_image_display_name: (String) The name of the honeypot image display.
+        :param _builtins.str honeypot_image_id: (String) The image ID of the honeypot.
+        :param _builtins.str honeypot_image_name: (String) Honeypot mirror name.
+        :param _builtins.str honeypot_image_type: (String) Honeypot mirror type.
+        :param _builtins.str honeypot_image_version: (String) Honeypot Mirror version.
+        :param _builtins.str id: (String) The image ID of the honeypot.The value is the same as `honeypot_image_id`.
+        :param _builtins.str multiports: (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`log_type`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`port_str`: supports port strings-**type**: type
+        :param _builtins.str proto: (String) Honeypot-supported protocols.
+        :param _builtins.str service_port: (String) Honeypot service port.
+        :param _builtins.str template: (String) Honeypot configuration parameter template.
         """
         pulumi.set(__self__, "honeypot_image_display_name", honeypot_image_display_name)
         pulumi.set(__self__, "honeypot_image_id", honeypot_image_id)
@@ -1964,7 +3648,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter(name="honeypotImageDisplayName")
     def honeypot_image_display_name(self) -> _builtins.str:
         """
-        The name of the honeypot image display.
+        (String) The name of the honeypot image display.
         """
         return pulumi.get(self, "honeypot_image_display_name")
 
@@ -1972,7 +3656,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter(name="honeypotImageId")
     def honeypot_image_id(self) -> _builtins.str:
         """
-        The image ID of the honeypot.
+        (String) The image ID of the honeypot.
         """
         return pulumi.get(self, "honeypot_image_id")
 
@@ -1980,7 +3664,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter(name="honeypotImageName")
     def honeypot_image_name(self) -> _builtins.str:
         """
-        Honeypot mirror name.
+        (String) Honeypot mirror name.
         """
         return pulumi.get(self, "honeypot_image_name")
 
@@ -1988,7 +3672,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter(name="honeypotImageType")
     def honeypot_image_type(self) -> _builtins.str:
         """
-        Honeypot mirror type.
+        (String) Honeypot mirror type.
         """
         return pulumi.get(self, "honeypot_image_type")
 
@@ -1996,7 +3680,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter(name="honeypotImageVersion")
     def honeypot_image_version(self) -> _builtins.str:
         """
-        Honeypot Mirror version.
+        (String) Honeypot Mirror version.
         """
         return pulumi.get(self, "honeypot_image_version")
 
@@ -2004,7 +3688,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The image ID of the honeypot.The value is the same as `honeypot_image_id`.
+        (String) The image ID of the honeypot.The value is the same as `honeypot_image_id`.
         """
         return pulumi.get(self, "id")
 
@@ -2012,7 +3696,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter
     def multiports(self) -> _builtins.str:
         """
-        Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
+        (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`log_type`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`port_str`: supports port strings-**type**: type
         """
         return pulumi.get(self, "multiports")
 
@@ -2020,7 +3704,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter
     def proto(self) -> _builtins.str:
         """
-        Honeypot-supported protocols.
+        (String) Honeypot-supported protocols.
         """
         return pulumi.get(self, "proto")
 
@@ -2028,7 +3712,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter(name="servicePort")
     def service_port(self) -> _builtins.str:
         """
-        Honeypot service port.
+        (String) Honeypot service port.
         """
         return pulumi.get(self, "service_port")
 
@@ -2036,7 +3720,7 @@ class GetHoneypotImagesImageResult(dict):
     @pulumi.getter
     def template(self) -> _builtins.str:
         """
-        Honeypot configuration parameter template.
+        (String) Honeypot configuration parameter template.
         """
         return pulumi.get(self, "template")
 
@@ -2053,12 +3737,14 @@ class GetHoneypotNodesNodeResult(dict):
                  security_group_probe_ip_lists: Sequence[_builtins.str],
                  status: _builtins.int):
         """
-        :param _builtins.bool allow_honeypot_access_internet: Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
-        :param _builtins.int available_probe_num: Number of probes available.
-        :param _builtins.str id: The ID of the Honeypot management node.
+        :param _builtins.bool allow_honeypot_access_internet: (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+        :param _builtins.int available_probe_num: (Int) Number of probes available.
+        :param _builtins.str create_time: (String) The creation time of the honeypot management node.
+        :param _builtins.str id: (String) The ID of the Honeypot management node.
         :param _builtins.str node_id: Honeypot management node id.
         :param _builtins.str node_name: The name of the management node.
-        :param Sequence[_builtins.str] security_group_probe_ip_lists: Release the collection of network segments.
+        :param Sequence[_builtins.str] security_group_probe_ip_lists: (List) Release the collection of network segments.
+        :param _builtins.int status: (Int) The status of the honeypot management node.
         """
         pulumi.set(__self__, "allow_honeypot_access_internet", allow_honeypot_access_internet)
         pulumi.set(__self__, "available_probe_num", available_probe_num)
@@ -2073,7 +3759,7 @@ class GetHoneypotNodesNodeResult(dict):
     @pulumi.getter(name="allowHoneypotAccessInternet")
     def allow_honeypot_access_internet(self) -> _builtins.bool:
         """
-        Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+        (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
         """
         return pulumi.get(self, "allow_honeypot_access_internet")
 
@@ -2081,20 +3767,23 @@ class GetHoneypotNodesNodeResult(dict):
     @pulumi.getter(name="availableProbeNum")
     def available_probe_num(self) -> _builtins.int:
         """
-        Number of probes available.
+        (Int) Number of probes available.
         """
         return pulumi.get(self, "available_probe_num")
 
     @_builtins.property
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time of the honeypot management node.
+        """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Honeypot management node.
+        (String) The ID of the Honeypot management node.
         """
         return pulumi.get(self, "id")
 
@@ -2118,13 +3807,16 @@ class GetHoneypotNodesNodeResult(dict):
     @pulumi.getter(name="securityGroupProbeIpLists")
     def security_group_probe_ip_lists(self) -> Sequence[_builtins.str]:
         """
-        Release the collection of network segments.
+        (List) Release the collection of network segments.
         """
         return pulumi.get(self, "security_group_probe_ip_lists")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> _builtins.int:
+        """
+        (Int) The status of the honeypot management node.
+        """
         return pulumi.get(self, "status")
 
 
@@ -2139,8 +3831,8 @@ class GetHoneypotPresetsPresetResult(dict):
                  preset_name: _builtins.str):
         """
         :param _builtins.str honeypot_image_name: Honeypot mirror name
-        :param _builtins.str honeypot_preset_id: Unique ID of honeypot Template.
-        :param _builtins.str id: The id of the Honeypot template.
+        :param _builtins.str honeypot_preset_id: (String) Unique ID of honeypot Template.
+        :param _builtins.str id: (String) The id of the Honeypot template.
         :param Sequence['GetHoneypotPresetsPresetMetaArgs'] metas: Honeypot template custom parameters.
         :param _builtins.str node_id: Unique id of management node
         :param _builtins.str preset_name: Honeypot template custom name
@@ -2164,7 +3856,7 @@ class GetHoneypotPresetsPresetResult(dict):
     @pulumi.getter(name="honeypotPresetId")
     def honeypot_preset_id(self) -> _builtins.str:
         """
-        Unique ID of honeypot Template.
+        (String) Unique ID of honeypot Template.
         """
         return pulumi.get(self, "honeypot_preset_id")
 
@@ -2172,7 +3864,7 @@ class GetHoneypotPresetsPresetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the Honeypot template.
+        (String) The id of the Honeypot template.
         """
         return pulumi.get(self, "id")
 
@@ -2208,9 +3900,9 @@ class GetHoneypotPresetsPresetMetaResult(dict):
                  portrait_option: _builtins.bool,
                  trojan_git: _builtins.str):
         """
-        :param _builtins.str burp: Burp counter.
-        :param _builtins.bool portrait_option: Social traceability.
-        :param _builtins.str trojan_git: Git countered.
+        :param _builtins.str burp: (String) Burp counter.
+        :param _builtins.bool portrait_option: (Bool) Social traceability.
+        :param _builtins.str trojan_git: (String) Git countered.
         """
         pulumi.set(__self__, "burp", burp)
         pulumi.set(__self__, "portrait_option", portrait_option)
@@ -2220,7 +3912,7 @@ class GetHoneypotPresetsPresetMetaResult(dict):
     @pulumi.getter
     def burp(self) -> _builtins.str:
         """
-        Burp counter.
+        (String) Burp counter.
         """
         return pulumi.get(self, "burp")
 
@@ -2228,7 +3920,7 @@ class GetHoneypotPresetsPresetMetaResult(dict):
     @pulumi.getter(name="portraitOption")
     def portrait_option(self) -> _builtins.bool:
         """
-        Social traceability.
+        (Bool) Social traceability.
         """
         return pulumi.get(self, "portrait_option")
 
@@ -2236,7 +3928,7 @@ class GetHoneypotPresetsPresetMetaResult(dict):
     @pulumi.getter(name="trojanGit")
     def trojan_git(self) -> _builtins.str:
         """
-        Git countered.
+        (String) Git countered.
         """
         return pulumi.get(self, "trojan_git")
 
@@ -2257,17 +3949,18 @@ class GetHoneypotProbesProbeResult(dict):
                  uuid: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.bool arp: ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enable_details` is on.
-        :param _builtins.str control_node_id: The ID of the management node.
+        :param _builtins.bool arp: (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enable_details` is on.
+        :param _builtins.str control_node_id: (String) The ID of the management node.
         :param _builtins.str display_name: Probe name
-        :param _builtins.str honeypot_probe_id: The first ID of the resource
-        :param _builtins.str id: The ID of the honeypot probe. Its value is the same as `honeypot_probe_id`.
-        :param _builtins.bool ping: Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enable_details` is on.
-        :param _builtins.str probe_type: Probe type
-        :param Sequence[_builtins.str] service_ip_lists: Listen to the IP address list. Available when `enable_details` is on.
-        :param _builtins.str status: The status of the resource.
-        :param _builtins.str uuid: Machine uuid. Has a value when the type is `host_probe`.
-        :param _builtins.str vpc_id: The ID of the VPC. Has a value when the type is `vpc_black_hole_probe`.
+        :param Sequence['GetHoneypotProbesProbeHoneypotBindListArgs'] honeypot_bind_lists: A list of honeypot bind. Available when `enable_details` is on.
+        :param _builtins.str honeypot_probe_id: (String) The first ID of the resource
+        :param _builtins.str id: (String) The ID of the honeypot probe. Its value is the same as `honeypot_probe_id`.
+        :param _builtins.bool ping: (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enable_details` is on.
+        :param _builtins.str probe_type: The probe type. Supported values:
+        :param Sequence[_builtins.str] service_ip_lists: (List) Listen to the IP address list. Available when `enable_details` is on.
+        :param _builtins.str status: (String) The status of the resource.
+        :param _builtins.str uuid: (String) Machine uuid. Has a value when the type is `host_probe`.
+        :param _builtins.str vpc_id: (String) The ID of the VPC. Has a value when the type is `vpc_black_hole_probe`.
         """
         pulumi.set(__self__, "arp", arp)
         pulumi.set(__self__, "control_node_id", control_node_id)
@@ -2286,7 +3979,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter
     def arp(self) -> _builtins.bool:
         """
-        ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enable_details` is on.
+        (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enable_details` is on.
         """
         return pulumi.get(self, "arp")
 
@@ -2294,7 +3987,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter(name="controlNodeId")
     def control_node_id(self) -> _builtins.str:
         """
-        The ID of the management node.
+        (String) The ID of the management node.
         """
         return pulumi.get(self, "control_node_id")
 
@@ -2309,13 +4002,16 @@ class GetHoneypotProbesProbeResult(dict):
     @_builtins.property
     @pulumi.getter(name="honeypotBindLists")
     def honeypot_bind_lists(self) -> Sequence['outputs.GetHoneypotProbesProbeHoneypotBindListResult']:
+        """
+        A list of honeypot bind. Available when `enable_details` is on.
+        """
         return pulumi.get(self, "honeypot_bind_lists")
 
     @_builtins.property
     @pulumi.getter(name="honeypotProbeId")
     def honeypot_probe_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "honeypot_probe_id")
 
@@ -2323,7 +4019,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the honeypot probe. Its value is the same as `honeypot_probe_id`.
+        (String) The ID of the honeypot probe. Its value is the same as `honeypot_probe_id`.
         """
         return pulumi.get(self, "id")
 
@@ -2331,7 +4027,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter
     def ping(self) -> _builtins.bool:
         """
-        Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enable_details` is on.
+        (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enable_details` is on.
         """
         return pulumi.get(self, "ping")
 
@@ -2339,7 +4035,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter(name="probeType")
     def probe_type(self) -> _builtins.str:
         """
-        Probe type
+        The probe type. Supported values:
         """
         return pulumi.get(self, "probe_type")
 
@@ -2347,7 +4043,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter(name="serviceIpLists")
     def service_ip_lists(self) -> Sequence[_builtins.str]:
         """
-        Listen to the IP address list. Available when `enable_details` is on.
+        (List) Listen to the IP address list. Available when `enable_details` is on.
         """
         return pulumi.get(self, "service_ip_lists")
 
@@ -2355,7 +4051,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -2363,7 +4059,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter
     def uuid(self) -> _builtins.str:
         """
-        Machine uuid. Has a value when the type is `host_probe`.
+        (String) Machine uuid. Has a value when the type is `host_probe`.
         """
         return pulumi.get(self, "uuid")
 
@@ -2371,7 +4067,7 @@ class GetHoneypotProbesProbeResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC. Has a value when the type is `vpc_black_hole_probe`.
+        (String) The ID of the VPC. Has a value when the type is `vpc_black_hole_probe`.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2383,6 +4079,7 @@ class GetHoneypotProbesProbeHoneypotBindListResult(dict):
                  honeypot_id: _builtins.str):
         """
         :param Sequence['GetHoneypotProbesProbeHoneypotBindListBindPortListArgs'] bind_port_lists: List of listening ports. Available when `enable_details` is on.
+        :param _builtins.str honeypot_id: (String) Honeypot ID.
         """
         pulumi.set(__self__, "bind_port_lists", bind_port_lists)
         pulumi.set(__self__, "honeypot_id", honeypot_id)
@@ -2398,6 +4095,9 @@ class GetHoneypotProbesProbeHoneypotBindListResult(dict):
     @_builtins.property
     @pulumi.getter(name="honeypotId")
     def honeypot_id(self) -> _builtins.str:
+        """
+        (String) Honeypot ID.
+        """
         return pulumi.get(self, "honeypot_id")
 
 
@@ -2410,11 +4110,11 @@ class GetHoneypotProbesProbeHoneypotBindListBindPortListResult(dict):
                  start_port: _builtins.int,
                  target_port: _builtins.int):
         """
-        :param _builtins.bool bind_port: Whether to bind the port.
-        :param _builtins.int end_port: End port.
-        :param _builtins.bool fixed: Whether the port is fixed.
-        :param _builtins.int start_port: Start port.
-        :param _builtins.int target_port: Destination port.
+        :param _builtins.bool bind_port: (Bool) Whether to bind the port.
+        :param _builtins.int end_port: (Int) End port.
+        :param _builtins.bool fixed: (Bool) Whether the port is fixed.
+        :param _builtins.int start_port: (Int) Start port.
+        :param _builtins.int target_port: (Int) Destination port.
         """
         pulumi.set(__self__, "bind_port", bind_port)
         pulumi.set(__self__, "end_port", end_port)
@@ -2426,7 +4126,7 @@ class GetHoneypotProbesProbeHoneypotBindListBindPortListResult(dict):
     @pulumi.getter(name="bindPort")
     def bind_port(self) -> _builtins.bool:
         """
-        Whether to bind the port.
+        (Bool) Whether to bind the port.
         """
         return pulumi.get(self, "bind_port")
 
@@ -2434,7 +4134,7 @@ class GetHoneypotProbesProbeHoneypotBindListBindPortListResult(dict):
     @pulumi.getter(name="endPort")
     def end_port(self) -> _builtins.int:
         """
-        End port.
+        (Int) End port.
         """
         return pulumi.get(self, "end_port")
 
@@ -2442,7 +4142,7 @@ class GetHoneypotProbesProbeHoneypotBindListBindPortListResult(dict):
     @pulumi.getter
     def fixed(self) -> _builtins.bool:
         """
-        Whether the port is fixed.
+        (Bool) Whether the port is fixed.
         """
         return pulumi.get(self, "fixed")
 
@@ -2450,7 +4150,7 @@ class GetHoneypotProbesProbeHoneypotBindListBindPortListResult(dict):
     @pulumi.getter(name="startPort")
     def start_port(self) -> _builtins.int:
         """
-        Start port.
+        (Int) Start port.
         """
         return pulumi.get(self, "start_port")
 
@@ -2458,7 +4158,7 @@ class GetHoneypotProbesProbeHoneypotBindListBindPortListResult(dict):
     @pulumi.getter(name="targetPort")
     def target_port(self) -> _builtins.int:
         """
-        Destination port.
+        (Int) Destination port.
         """
         return pulumi.get(self, "target_port")
 
@@ -2472,11 +4172,11 @@ class GetInstancesInstanceResult(dict):
                  payment_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource
-        :param _builtins.str id: ID of the instance.
+        :param _builtins.str create_time: (String) The creation time of the resource
+        :param _builtins.str id: (String) ID of the instance.
         :param _builtins.str instance_id: The first ID of the resource
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.str status: (String) The status of the resource.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -2488,7 +4188,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -2496,7 +4196,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance.
+        (String) ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -2512,7 +4212,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2520,9 +4220,986 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class GetNormalizationRulesRuleResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 extend_content_packed: _builtins.str,
+                 extend_field_store_mode: _builtins.str,
+                 id: _builtins.str,
+                 normalization_category_id: _builtins.str,
+                 normalization_field_source: _builtins.str,
+                 normalization_rule_description: _builtins.str,
+                 normalization_rule_expression: _builtins.str,
+                 normalization_rule_format: _builtins.str,
+                 normalization_rule_mode: _builtins.str,
+                 normalization_rule_name: _builtins.str,
+                 normalization_rule_status: _builtins.str,
+                 normalization_rule_type: _builtins.str,
+                 normalization_rule_version: _builtins.str,
+                 normalization_schema_id: _builtins.str,
+                 normalization_security_domain_id: _builtins.str,
+                 product_id: _builtins.str,
+                 update_time: _builtins.str,
+                 vendor_id: _builtins.str):
+        """
+        :param _builtins.str create_time: (String) The creation time of the normalization rule, in epoch milliseconds.
+        :param _builtins.str extend_content_packed: (String) Whether non-standard fields are packed into `extend_content`. Valid values: `enabled`, `disabled`.
+        :param _builtins.str extend_field_store_mode: (String) The storage mode of extended fields. Valid values: `flat`, `pack`, `reject`.
+        :param _builtins.str id: (String) The ID of the normalization rule.
+        :param _builtins.str normalization_category_id: The ID of the normalization category to filter, for example `NETWORK_CATEGORY`.
+        :param _builtins.str normalization_field_source: (String) The field source of the normalization rule. Valid values: `native` (raw log) and `normalized` (normalized log).
+        :param _builtins.str normalization_rule_description: (String) The description of the normalization rule.
+        :param _builtins.str normalization_rule_expression: (String) The expression of the normalization rule.
+        :param _builtins.str normalization_rule_format: (String) The format of the normalization rule expression.
+        :param _builtins.str normalization_rule_mode: (String) The mode of the normalization rule. Valid values: `both`, `scan`, `realtime`.
+        :param _builtins.str normalization_rule_name: The name of the normalization rule to filter.
+        :param _builtins.str normalization_rule_status: (String) The status of the normalization rule.
+        :param _builtins.str normalization_rule_type: The type of the normalization rules to filter. Valid values: `custom`, `preset`.
+        :param _builtins.str normalization_rule_version: (String) The current version of the normalization rule, as returned by the list API.
+        :param _builtins.str normalization_schema_id: The ID of the normalization schema to filter, for example `HTTP_ACTIVITY`.
+        :param _builtins.str normalization_security_domain_id: The ID of the normalization security domain to filter, for example `NETWORK_AND_WEB_SECURITY`.
+        :param _builtins.str product_id: The ID of the product to filter, for example `general`.
+        :param _builtins.str update_time: (String) The update time of the normalization rule, in epoch milliseconds.
+        :param _builtins.str vendor_id: The ID of the vendor to filter, for example `general`.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "extend_content_packed", extend_content_packed)
+        pulumi.set(__self__, "extend_field_store_mode", extend_field_store_mode)
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "normalization_category_id", normalization_category_id)
+        pulumi.set(__self__, "normalization_field_source", normalization_field_source)
+        pulumi.set(__self__, "normalization_rule_description", normalization_rule_description)
+        pulumi.set(__self__, "normalization_rule_expression", normalization_rule_expression)
+        pulumi.set(__self__, "normalization_rule_format", normalization_rule_format)
+        pulumi.set(__self__, "normalization_rule_mode", normalization_rule_mode)
+        pulumi.set(__self__, "normalization_rule_name", normalization_rule_name)
+        pulumi.set(__self__, "normalization_rule_status", normalization_rule_status)
+        pulumi.set(__self__, "normalization_rule_type", normalization_rule_type)
+        pulumi.set(__self__, "normalization_rule_version", normalization_rule_version)
+        pulumi.set(__self__, "normalization_schema_id", normalization_schema_id)
+        pulumi.set(__self__, "normalization_security_domain_id", normalization_security_domain_id)
+        pulumi.set(__self__, "product_id", product_id)
+        pulumi.set(__self__, "update_time", update_time)
+        pulumi.set(__self__, "vendor_id", vendor_id)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (String) The creation time of the normalization rule, in epoch milliseconds.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="extendContentPacked")
+    def extend_content_packed(self) -> _builtins.str:
+        """
+        (String) Whether non-standard fields are packed into `extend_content`. Valid values: `enabled`, `disabled`.
+        """
+        return pulumi.get(self, "extend_content_packed")
+
+    @_builtins.property
+    @pulumi.getter(name="extendFieldStoreMode")
+    def extend_field_store_mode(self) -> _builtins.str:
+        """
+        (String) The storage mode of extended fields. Valid values: `flat`, `pack`, `reject`.
+        """
+        return pulumi.get(self, "extend_field_store_mode")
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the normalization rule.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationCategoryId")
+    def normalization_category_id(self) -> _builtins.str:
+        """
+        The ID of the normalization category to filter, for example `NETWORK_CATEGORY`.
+        """
+        return pulumi.get(self, "normalization_category_id")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationFieldSource")
+    def normalization_field_source(self) -> _builtins.str:
+        """
+        (String) The field source of the normalization rule. Valid values: `native` (raw log) and `normalized` (normalized log).
+        """
+        return pulumi.get(self, "normalization_field_source")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleDescription")
+    def normalization_rule_description(self) -> _builtins.str:
+        """
+        (String) The description of the normalization rule.
+        """
+        return pulumi.get(self, "normalization_rule_description")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleExpression")
+    def normalization_rule_expression(self) -> _builtins.str:
+        """
+        (String) The expression of the normalization rule.
+        """
+        return pulumi.get(self, "normalization_rule_expression")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleFormat")
+    def normalization_rule_format(self) -> _builtins.str:
+        """
+        (String) The format of the normalization rule expression.
+        """
+        return pulumi.get(self, "normalization_rule_format")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleMode")
+    def normalization_rule_mode(self) -> _builtins.str:
+        """
+        (String) The mode of the normalization rule. Valid values: `both`, `scan`, `realtime`.
+        """
+        return pulumi.get(self, "normalization_rule_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleName")
+    def normalization_rule_name(self) -> _builtins.str:
+        """
+        The name of the normalization rule to filter.
+        """
+        return pulumi.get(self, "normalization_rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleStatus")
+    def normalization_rule_status(self) -> _builtins.str:
+        """
+        (String) The status of the normalization rule.
+        """
+        return pulumi.get(self, "normalization_rule_status")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleType")
+    def normalization_rule_type(self) -> _builtins.str:
+        """
+        The type of the normalization rules to filter. Valid values: `custom`, `preset`.
+        """
+        return pulumi.get(self, "normalization_rule_type")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationRuleVersion")
+    def normalization_rule_version(self) -> _builtins.str:
+        """
+        (String) The current version of the normalization rule, as returned by the list API.
+        """
+        return pulumi.get(self, "normalization_rule_version")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationSchemaId")
+    def normalization_schema_id(self) -> _builtins.str:
+        """
+        The ID of the normalization schema to filter, for example `HTTP_ACTIVITY`.
+        """
+        return pulumi.get(self, "normalization_schema_id")
+
+    @_builtins.property
+    @pulumi.getter(name="normalizationSecurityDomainId")
+    def normalization_security_domain_id(self) -> _builtins.str:
+        """
+        The ID of the normalization security domain to filter, for example `NETWORK_AND_WEB_SECURITY`.
+        """
+        return pulumi.get(self, "normalization_security_domain_id")
+
+    @_builtins.property
+    @pulumi.getter(name="productId")
+    def product_id(self) -> _builtins.str:
+        """
+        The ID of the product to filter, for example `general`.
+        """
+        return pulumi.get(self, "product_id")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        (String) The update time of the normalization rule, in epoch milliseconds.
+        """
+        return pulumi.get(self, "update_time")
+
+    @_builtins.property
+    @pulumi.getter(name="vendorId")
+    def vendor_id(self) -> _builtins.str:
+        """
+        The ID of the vendor to filter, for example `general`.
+        """
+        return pulumi.get(self, "vendor_id")
+
+
+@pulumi.output_type
+class GetPlaybooksPlaybookResult(dict):
+    def __init__(__self__, *,
+                 create_time: _builtins.str,
+                 playbook_description: _builtins.str,
+                 playbook_extension: _builtins.str,
+                 playbook_input_configs: Sequence['outputs.GetPlaybooksPlaybookPlaybookInputConfigResult'],
+                 playbook_name: _builtins.str,
+                 playbook_output_configs: Sequence['outputs.GetPlaybooksPlaybookPlaybookOutputConfigResult'],
+                 playbook_param_type: _builtins.str,
+                 playbook_status: _builtins.int,
+                 playbook_type: _builtins.str,
+                 playbook_uuid: _builtins.str,
+                 update_time: _builtins.str):
+        """
+        :param _builtins.str create_time: (Computed, String) The time when the playbook was created, as a millisecond timestamp.
+        :param _builtins.str playbook_description: (Computed, String) The description of the playbook.
+        :param _builtins.str playbook_extension: (Computed, String) The extension information of the playbook.
+        :param Sequence['GetPlaybooksPlaybookPlaybookInputConfigArgs'] playbook_input_configs: (Computed, List) The input parameter configuration list of the playbook. See `playbook_input_configs` below.
+        :param _builtins.str playbook_name: (Computed, String) The name of the playbook.
+        :param Sequence['GetPlaybooksPlaybookPlaybookOutputConfigArgs'] playbook_output_configs: (Computed, List) The output parameter configuration list of the playbook. See `playbook_output_configs` below.
+        :param _builtins.str playbook_param_type: (Computed, String) The parameter type of the playbook.
+        :param _builtins.int playbook_status: (Computed, Int) The publishing status of the playbook. Valid values: `0` (not published) and `1` (published).
+        :param _builtins.str playbook_type: The type of the playbooks used to filter the results. Valid values: `preset`, `user` and `component`.
+        :param _builtins.str playbook_uuid: (Computed, String) The UUID of the playbook.
+        :param _builtins.str update_time: (Computed, String) The time when the playbook was last updated, as a millisecond timestamp.
+        """
+        pulumi.set(__self__, "create_time", create_time)
+        pulumi.set(__self__, "playbook_description", playbook_description)
+        pulumi.set(__self__, "playbook_extension", playbook_extension)
+        pulumi.set(__self__, "playbook_input_configs", playbook_input_configs)
+        pulumi.set(__self__, "playbook_name", playbook_name)
+        pulumi.set(__self__, "playbook_output_configs", playbook_output_configs)
+        pulumi.set(__self__, "playbook_param_type", playbook_param_type)
+        pulumi.set(__self__, "playbook_status", playbook_status)
+        pulumi.set(__self__, "playbook_type", playbook_type)
+        pulumi.set(__self__, "playbook_uuid", playbook_uuid)
+        pulumi.set(__self__, "update_time", update_time)
+
+    @_builtins.property
+    @pulumi.getter(name="createTime")
+    def create_time(self) -> _builtins.str:
+        """
+        (Computed, String) The time when the playbook was created, as a millisecond timestamp.
+        """
+        return pulumi.get(self, "create_time")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookDescription")
+    def playbook_description(self) -> _builtins.str:
+        """
+        (Computed, String) The description of the playbook.
+        """
+        return pulumi.get(self, "playbook_description")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookExtension")
+    def playbook_extension(self) -> _builtins.str:
+        """
+        (Computed, String) The extension information of the playbook.
+        """
+        return pulumi.get(self, "playbook_extension")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookInputConfigs")
+    def playbook_input_configs(self) -> Sequence['outputs.GetPlaybooksPlaybookPlaybookInputConfigResult']:
+        """
+        (Computed, List) The input parameter configuration list of the playbook. See `playbook_input_configs` below.
+        """
+        return pulumi.get(self, "playbook_input_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookName")
+    def playbook_name(self) -> _builtins.str:
+        """
+        (Computed, String) The name of the playbook.
+        """
+        return pulumi.get(self, "playbook_name")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookOutputConfigs")
+    def playbook_output_configs(self) -> Sequence['outputs.GetPlaybooksPlaybookPlaybookOutputConfigResult']:
+        """
+        (Computed, List) The output parameter configuration list of the playbook. See `playbook_output_configs` below.
+        """
+        return pulumi.get(self, "playbook_output_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookParamType")
+    def playbook_param_type(self) -> _builtins.str:
+        """
+        (Computed, String) The parameter type of the playbook.
+        """
+        return pulumi.get(self, "playbook_param_type")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookStatus")
+    def playbook_status(self) -> _builtins.int:
+        """
+        (Computed, Int) The publishing status of the playbook. Valid values: `0` (not published) and `1` (published).
+        """
+        return pulumi.get(self, "playbook_status")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookType")
+    def playbook_type(self) -> _builtins.str:
+        """
+        The type of the playbooks used to filter the results. Valid values: `preset`, `user` and `component`.
+        """
+        return pulumi.get(self, "playbook_type")
+
+    @_builtins.property
+    @pulumi.getter(name="playbookUuid")
+    def playbook_uuid(self) -> _builtins.str:
+        """
+        (Computed, String) The UUID of the playbook.
+        """
+        return pulumi.get(self, "playbook_uuid")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        (Computed, String) The time when the playbook was last updated, as a millisecond timestamp.
+        """
+        return pulumi.get(self, "update_time")
+
+
+@pulumi.output_type
+class GetPlaybooksPlaybookPlaybookInputConfigResult(dict):
+    def __init__(__self__, *,
+                 arrayed: _builtins.bool,
+                 default_value: _builtins.str,
+                 field_check_regex: _builtins.str,
+                 field_class: _builtins.str,
+                 field_description: _builtins.str,
+                 field_example: _builtins.str,
+                 field_name: _builtins.str,
+                 field_path: _builtins.str,
+                 field_type: _builtins.str,
+                 required: _builtins.bool):
+        """
+        :param _builtins.bool arrayed: (Computed, Bool) Whether the input field is an array.
+        :param _builtins.str default_value: (Computed, String) The default value of the output field.
+        :param _builtins.str field_check_regex: (Computed, String) The regular expression used to validate the input field.
+        :param _builtins.str field_class: (Computed, String) The class of the input field. Valid values: `normal` and `custom`.
+        :param _builtins.str field_description: (Computed, String) The description of the output field.
+        :param _builtins.str field_example: (Computed, String) The example value of the output field.
+        :param _builtins.str field_name: (Computed, String) The name of the output field.
+        :param _builtins.str field_path: (Computed, String) The path of the input field. The API can return an empty value for top-level input fields; this data source exposes the returned value without substituting a configured value.
+        :param _builtins.str field_type: (Computed, String) The type of the output field.
+        :param _builtins.bool required: (Computed, Bool) Whether the input field is required.
+        """
+        pulumi.set(__self__, "arrayed", arrayed)
+        pulumi.set(__self__, "default_value", default_value)
+        pulumi.set(__self__, "field_check_regex", field_check_regex)
+        pulumi.set(__self__, "field_class", field_class)
+        pulumi.set(__self__, "field_description", field_description)
+        pulumi.set(__self__, "field_example", field_example)
+        pulumi.set(__self__, "field_name", field_name)
+        pulumi.set(__self__, "field_path", field_path)
+        pulumi.set(__self__, "field_type", field_type)
+        pulumi.set(__self__, "required", required)
+
+    @_builtins.property
+    @pulumi.getter
+    def arrayed(self) -> _builtins.bool:
+        """
+        (Computed, Bool) Whether the input field is an array.
+        """
+        return pulumi.get(self, "arrayed")
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> _builtins.str:
+        """
+        (Computed, String) The default value of the output field.
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldCheckRegex")
+    def field_check_regex(self) -> _builtins.str:
+        """
+        (Computed, String) The regular expression used to validate the input field.
+        """
+        return pulumi.get(self, "field_check_regex")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldClass")
+    def field_class(self) -> _builtins.str:
+        """
+        (Computed, String) The class of the input field. Valid values: `normal` and `custom`.
+        """
+        return pulumi.get(self, "field_class")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldDescription")
+    def field_description(self) -> _builtins.str:
+        """
+        (Computed, String) The description of the output field.
+        """
+        return pulumi.get(self, "field_description")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldExample")
+    def field_example(self) -> _builtins.str:
+        """
+        (Computed, String) The example value of the output field.
+        """
+        return pulumi.get(self, "field_example")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> _builtins.str:
+        """
+        (Computed, String) The name of the output field.
+        """
+        return pulumi.get(self, "field_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldPath")
+    def field_path(self) -> _builtins.str:
+        """
+        (Computed, String) The path of the input field. The API can return an empty value for top-level input fields; this data source exposes the returned value without substituting a configured value.
+        """
+        return pulumi.get(self, "field_path")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> _builtins.str:
+        """
+        (Computed, String) The type of the output field.
+        """
+        return pulumi.get(self, "field_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def required(self) -> _builtins.bool:
+        """
+        (Computed, Bool) Whether the input field is required.
+        """
+        return pulumi.get(self, "required")
+
+
+@pulumi.output_type
+class GetPlaybooksPlaybookPlaybookOutputConfigResult(dict):
+    def __init__(__self__, *,
+                 default_value: _builtins.str,
+                 field_description: _builtins.str,
+                 field_example: _builtins.str,
+                 field_name: _builtins.str,
+                 field_type: _builtins.str):
+        """
+        :param _builtins.str default_value: (Computed, String) The default value of the output field.
+        :param _builtins.str field_description: (Computed, String) The description of the output field.
+        :param _builtins.str field_example: (Computed, String) The example value of the output field.
+        :param _builtins.str field_name: (Computed, String) The name of the output field.
+        :param _builtins.str field_type: (Computed, String) The type of the output field.
+        """
+        pulumi.set(__self__, "default_value", default_value)
+        pulumi.set(__self__, "field_description", field_description)
+        pulumi.set(__self__, "field_example", field_example)
+        pulumi.set(__self__, "field_name", field_name)
+        pulumi.set(__self__, "field_type", field_type)
+
+    @_builtins.property
+    @pulumi.getter(name="defaultValue")
+    def default_value(self) -> _builtins.str:
+        """
+        (Computed, String) The default value of the output field.
+        """
+        return pulumi.get(self, "default_value")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldDescription")
+    def field_description(self) -> _builtins.str:
+        """
+        (Computed, String) The description of the output field.
+        """
+        return pulumi.get(self, "field_description")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldExample")
+    def field_example(self) -> _builtins.str:
+        """
+        (Computed, String) The example value of the output field.
+        """
+        return pulumi.get(self, "field_example")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldName")
+    def field_name(self) -> _builtins.str:
+        """
+        (Computed, String) The name of the output field.
+        """
+        return pulumi.get(self, "field_name")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldType")
+    def field_type(self) -> _builtins.str:
+        """
+        (Computed, String) The type of the output field.
+        """
+        return pulumi.get(self, "field_type")
+
+
+@pulumi.output_type
+class GetResponseRulesRuleResult(dict):
+    def __init__(__self__, *,
+                 id: _builtins.str,
+                 response_action_config: _builtins.str,
+                 response_action_type: _builtins.str,
+                 response_execution_condition: _builtins.str,
+                 response_rule_id: _builtins.str,
+                 response_rule_name: _builtins.str,
+                 response_rule_priority: _builtins.int,
+                 response_rule_remark: _builtins.str,
+                 response_rule_status: _builtins.int,
+                 response_rule_type: _builtins.str,
+                 response_trigger_type: _builtins.str):
+        """
+        :param _builtins.str id: (String) The ID of the response rule.
+        :param _builtins.str response_action_config: (String) The action configuration of the response rule as the JSON string returned by the list API.
+        :param _builtins.str response_action_type: The action type passed to the list API. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+        :param _builtins.str response_execution_condition: (String) The trigger condition of the response rule as the JSON string returned by the list API. The document has the same structure as the `response_execution_condition` argument of `threatdetection.ResponseRule`: a root object with `logic` and `conditions`, whose groups and conditions are serialized as JSON objects, or a flat condition array for preset rules.
+        :param _builtins.str response_rule_id: (String) The ID of the response rule.
+        :param _builtins.str response_rule_name: The exact rule name passed to the list API.
+        :param _builtins.int response_rule_priority: (Int) The execution priority of the response rule.
+        :param _builtins.str response_rule_remark: (String) The remark of the response rule.
+        :param _builtins.int response_rule_status: The rule status passed to the list API. Valid values: `0` and `100`.
+        :param _builtins.str response_rule_type: The rule type passed to the list API. Valid values: `preset` and `custom`.
+        :param _builtins.str response_trigger_type: The trigger type passed to the list API. Valid values: `event`, `event_update` and `alert`.
+        """
+        pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "response_action_config", response_action_config)
+        pulumi.set(__self__, "response_action_type", response_action_type)
+        pulumi.set(__self__, "response_execution_condition", response_execution_condition)
+        pulumi.set(__self__, "response_rule_id", response_rule_id)
+        pulumi.set(__self__, "response_rule_name", response_rule_name)
+        pulumi.set(__self__, "response_rule_priority", response_rule_priority)
+        pulumi.set(__self__, "response_rule_remark", response_rule_remark)
+        pulumi.set(__self__, "response_rule_status", response_rule_status)
+        pulumi.set(__self__, "response_rule_type", response_rule_type)
+        pulumi.set(__self__, "response_trigger_type", response_trigger_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def id(self) -> _builtins.str:
+        """
+        (String) The ID of the response rule.
+        """
+        return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="responseActionConfig")
+    def response_action_config(self) -> _builtins.str:
+        """
+        (String) The action configuration of the response rule as the JSON string returned by the list API.
+        """
+        return pulumi.get(self, "response_action_config")
+
+    @_builtins.property
+    @pulumi.getter(name="responseActionType")
+    def response_action_type(self) -> _builtins.str:
+        """
+        The action type passed to the list API. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+        """
+        return pulumi.get(self, "response_action_type")
+
+    @_builtins.property
+    @pulumi.getter(name="responseExecutionCondition")
+    def response_execution_condition(self) -> _builtins.str:
+        """
+        (String) The trigger condition of the response rule as the JSON string returned by the list API. The document has the same structure as the `response_execution_condition` argument of `threatdetection.ResponseRule`: a root object with `logic` and `conditions`, whose groups and conditions are serialized as JSON objects, or a flat condition array for preset rules.
+        """
+        return pulumi.get(self, "response_execution_condition")
+
+    @_builtins.property
+    @pulumi.getter(name="responseRuleId")
+    def response_rule_id(self) -> _builtins.str:
+        """
+        (String) The ID of the response rule.
+        """
+        return pulumi.get(self, "response_rule_id")
+
+    @_builtins.property
+    @pulumi.getter(name="responseRuleName")
+    def response_rule_name(self) -> _builtins.str:
+        """
+        The exact rule name passed to the list API.
+        """
+        return pulumi.get(self, "response_rule_name")
+
+    @_builtins.property
+    @pulumi.getter(name="responseRulePriority")
+    def response_rule_priority(self) -> _builtins.int:
+        """
+        (Int) The execution priority of the response rule.
+        """
+        return pulumi.get(self, "response_rule_priority")
+
+    @_builtins.property
+    @pulumi.getter(name="responseRuleRemark")
+    def response_rule_remark(self) -> _builtins.str:
+        """
+        (String) The remark of the response rule.
+        """
+        return pulumi.get(self, "response_rule_remark")
+
+    @_builtins.property
+    @pulumi.getter(name="responseRuleStatus")
+    def response_rule_status(self) -> _builtins.int:
+        """
+        The rule status passed to the list API. Valid values: `0` and `100`.
+        """
+        return pulumi.get(self, "response_rule_status")
+
+    @_builtins.property
+    @pulumi.getter(name="responseRuleType")
+    def response_rule_type(self) -> _builtins.str:
+        """
+        The rule type passed to the list API. Valid values: `preset` and `custom`.
+        """
+        return pulumi.get(self, "response_rule_type")
+
+    @_builtins.property
+    @pulumi.getter(name="responseTriggerType")
+    def response_trigger_type(self) -> _builtins.str:
+        """
+        The trigger type passed to the list API. Valid values: `event`, `event_update` and `alert`.
+        """
+        return pulumi.get(self, "response_trigger_type")
+
+
+@pulumi.output_type
+class GetScaDetailsDetailResult(dict):
+    def __init__(__self__, *,
+                 biz_type: _builtins.str,
+                 biz_type_dispaly: _builtins.str,
+                 cmdline: _builtins.str,
+                 config_path: _builtins.str,
+                 container_name: _builtins.str,
+                 create_timestamp: _builtins.int,
+                 image_name: _builtins.str,
+                 instance_id: _builtins.str,
+                 instance_name: _builtins.str,
+                 internet_ip: _builtins.str,
+                 intranet_ip: _builtins.str,
+                 ip: _builtins.str,
+                 listen_ip: _builtins.str,
+                 listen_protocol: _builtins.str,
+                 listen_status: _builtins.str,
+                 name: _builtins.str,
+                 path: _builtins.str,
+                 pid: _builtins.str,
+                 pod_name: _builtins.str,
+                 port: _builtins.str,
+                 ppid: _builtins.str,
+                 process_started: _builtins.int,
+                 process_user: _builtins.str,
+                 proof: _builtins.str,
+                 runtime_env_version: _builtins.str,
+                 type: _builtins.str,
+                 uuid: _builtins.str,
+                 version: _builtins.str,
+                 web_path: _builtins.str):
+        """
+        :param _builtins.str biz_type: (String) The type of the asset fingerprint.
+        :param _builtins.str biz_type_dispaly: (String) The display name of the type. The attribute name keeps the original spelling of the API.
+        :param _builtins.str cmdline: (String) The command line of the process.
+        :param _builtins.str config_path: (String) The path of the configuration file.
+        :param _builtins.str container_name: (String) The name of the container.
+        :param _builtins.int create_timestamp: (Int) The timestamp when the asset fingerprint was last scanned, in milliseconds.
+        :param _builtins.str image_name: (String) The name of the image.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.str instance_name: (String) The name of the instance.
+        :param _builtins.str internet_ip: (String) The public IP address of the server.
+        :param _builtins.str intranet_ip: (String) The private IP address of the server.
+        :param _builtins.str ip: (String) The IP address of the server.
+        :param _builtins.str listen_ip: (String) The IP address that the process listens on.
+        :param _builtins.str listen_protocol: (String) The protocol that the process listens on.
+        :param _builtins.str listen_status: (String) The listening status of the process.
+        :param _builtins.str name: (String) The name of the middleware, database or web service.
+        :param _builtins.str path: (String) The path of the process.
+        :param _builtins.str pid: (String) The ID of the process.
+        :param _builtins.str pod_name: (String) The name of the pod.
+        :param _builtins.str port: (String) The listening port of the process.
+        :param _builtins.str ppid: (String) The ID of the parent process.
+        :param _builtins.int process_started: (Int) The timestamp when the process started, in seconds.
+        :param _builtins.str process_user: (String) The user that runs the process.
+        :param _builtins.str proof: (String) The evidence of the asset fingerprint.
+        :param _builtins.str runtime_env_version: (String) The version of the runtime environment.
+        :param _builtins.str type: (String) The type of the middleware, database or web service.
+        :param _builtins.str uuid: (String) The UUID of the server.
+        :param _builtins.str version: (String) The version of the middleware, database or web service.
+        :param _builtins.str web_path: (String) The path of the web service.
+        """
+        pulumi.set(__self__, "biz_type", biz_type)
+        pulumi.set(__self__, "biz_type_dispaly", biz_type_dispaly)
+        pulumi.set(__self__, "cmdline", cmdline)
+        pulumi.set(__self__, "config_path", config_path)
+        pulumi.set(__self__, "container_name", container_name)
+        pulumi.set(__self__, "create_timestamp", create_timestamp)
+        pulumi.set(__self__, "image_name", image_name)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "instance_name", instance_name)
+        pulumi.set(__self__, "internet_ip", internet_ip)
+        pulumi.set(__self__, "intranet_ip", intranet_ip)
+        pulumi.set(__self__, "ip", ip)
+        pulumi.set(__self__, "listen_ip", listen_ip)
+        pulumi.set(__self__, "listen_protocol", listen_protocol)
+        pulumi.set(__self__, "listen_status", listen_status)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "path", path)
+        pulumi.set(__self__, "pid", pid)
+        pulumi.set(__self__, "pod_name", pod_name)
+        pulumi.set(__self__, "port", port)
+        pulumi.set(__self__, "ppid", ppid)
+        pulumi.set(__self__, "process_started", process_started)
+        pulumi.set(__self__, "process_user", process_user)
+        pulumi.set(__self__, "proof", proof)
+        pulumi.set(__self__, "runtime_env_version", runtime_env_version)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "uuid", uuid)
+        pulumi.set(__self__, "version", version)
+        pulumi.set(__self__, "web_path", web_path)
+
+    @_builtins.property
+    @pulumi.getter(name="bizType")
+    def biz_type(self) -> _builtins.str:
+        """
+        (String) The type of the asset fingerprint.
+        """
+        return pulumi.get(self, "biz_type")
+
+    @_builtins.property
+    @pulumi.getter(name="bizTypeDispaly")
+    def biz_type_dispaly(self) -> _builtins.str:
+        """
+        (String) The display name of the type. The attribute name keeps the original spelling of the API.
+        """
+        return pulumi.get(self, "biz_type_dispaly")
+
+    @_builtins.property
+    @pulumi.getter
+    def cmdline(self) -> _builtins.str:
+        """
+        (String) The command line of the process.
+        """
+        return pulumi.get(self, "cmdline")
+
+    @_builtins.property
+    @pulumi.getter(name="configPath")
+    def config_path(self) -> _builtins.str:
+        """
+        (String) The path of the configuration file.
+        """
+        return pulumi.get(self, "config_path")
+
+    @_builtins.property
+    @pulumi.getter(name="containerName")
+    def container_name(self) -> _builtins.str:
+        """
+        (String) The name of the container.
+        """
+        return pulumi.get(self, "container_name")
+
+    @_builtins.property
+    @pulumi.getter(name="createTimestamp")
+    def create_timestamp(self) -> _builtins.int:
+        """
+        (Int) The timestamp when the asset fingerprint was last scanned, in milliseconds.
+        """
+        return pulumi.get(self, "create_timestamp")
+
+    @_builtins.property
+    @pulumi.getter(name="imageName")
+    def image_name(self) -> _builtins.str:
+        """
+        (String) The name of the image.
+        """
+        return pulumi.get(self, "image_name")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceName")
+    def instance_name(self) -> _builtins.str:
+        """
+        (String) The name of the instance.
+        """
+        return pulumi.get(self, "instance_name")
+
+    @_builtins.property
+    @pulumi.getter(name="internetIp")
+    def internet_ip(self) -> _builtins.str:
+        """
+        (String) The public IP address of the server.
+        """
+        return pulumi.get(self, "internet_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="intranetIp")
+    def intranet_ip(self) -> _builtins.str:
+        """
+        (String) The private IP address of the server.
+        """
+        return pulumi.get(self, "intranet_ip")
+
+    @_builtins.property
+    @pulumi.getter
+    def ip(self) -> _builtins.str:
+        """
+        (String) The IP address of the server.
+        """
+        return pulumi.get(self, "ip")
+
+    @_builtins.property
+    @pulumi.getter(name="listenIp")
+    def listen_ip(self) -> _builtins.str:
+        """
+        (String) The IP address that the process listens on.
+        """
+        return pulumi.get(self, "listen_ip")
+
+    @_builtins.property
+    @pulumi.getter(name="listenProtocol")
+    def listen_protocol(self) -> _builtins.str:
+        """
+        (String) The protocol that the process listens on.
+        """
+        return pulumi.get(self, "listen_protocol")
+
+    @_builtins.property
+    @pulumi.getter(name="listenStatus")
+    def listen_status(self) -> _builtins.str:
+        """
+        (String) The listening status of the process.
+        """
+        return pulumi.get(self, "listen_status")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The name of the middleware, database or web service.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def path(self) -> _builtins.str:
+        """
+        (String) The path of the process.
+        """
+        return pulumi.get(self, "path")
+
+    @_builtins.property
+    @pulumi.getter
+    def pid(self) -> _builtins.str:
+        """
+        (String) The ID of the process.
+        """
+        return pulumi.get(self, "pid")
+
+    @_builtins.property
+    @pulumi.getter(name="podName")
+    def pod_name(self) -> _builtins.str:
+        """
+        (String) The name of the pod.
+        """
+        return pulumi.get(self, "pod_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def port(self) -> _builtins.str:
+        """
+        (String) The listening port of the process.
+        """
+        return pulumi.get(self, "port")
+
+    @_builtins.property
+    @pulumi.getter
+    def ppid(self) -> _builtins.str:
+        """
+        (String) The ID of the parent process.
+        """
+        return pulumi.get(self, "ppid")
+
+    @_builtins.property
+    @pulumi.getter(name="processStarted")
+    def process_started(self) -> _builtins.int:
+        """
+        (Int) The timestamp when the process started, in seconds.
+        """
+        return pulumi.get(self, "process_started")
+
+    @_builtins.property
+    @pulumi.getter(name="processUser")
+    def process_user(self) -> _builtins.str:
+        """
+        (String) The user that runs the process.
+        """
+        return pulumi.get(self, "process_user")
+
+    @_builtins.property
+    @pulumi.getter
+    def proof(self) -> _builtins.str:
+        """
+        (String) The evidence of the asset fingerprint.
+        """
+        return pulumi.get(self, "proof")
+
+    @_builtins.property
+    @pulumi.getter(name="runtimeEnvVersion")
+    def runtime_env_version(self) -> _builtins.str:
+        """
+        (String) The version of the runtime environment.
+        """
+        return pulumi.get(self, "runtime_env_version")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (String) The type of the middleware, database or web service.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> _builtins.str:
+        """
+        (String) The UUID of the server.
+        """
+        return pulumi.get(self, "uuid")
+
+    @_builtins.property
+    @pulumi.getter
+    def version(self) -> _builtins.str:
+        """
+        (String) The version of the middleware, database or web service.
+        """
+        return pulumi.get(self, "version")
+
+    @_builtins.property
+    @pulumi.getter(name="webPath")
+    def web_path(self) -> _builtins.str:
+        """
+        (String) The path of the web service.
+        """
+        return pulumi.get(self, "web_path")
 
 
 @pulumi.output_type
@@ -2534,11 +5211,11 @@ class GetVulWhitelistsWhitelistResult(dict):
                  vul_whitelist_id: _builtins.str,
                  whitelist: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Vul Whitelist.
-        :param _builtins.str reason: Reason for adding whitelist.
-        :param _builtins.str target_info: Set the effective range of the whitelist.
-        :param _builtins.str vul_whitelist_id: The ID of the Vul Whitelist.
-        :param _builtins.str whitelist: Information about the vulnerability to be added to the whitelist.
+        :param _builtins.str id: (String) The ID of the Vul Whitelist.
+        :param _builtins.str reason: (String) Reason for adding whitelist.
+        :param _builtins.str target_info: (String) Set the effective range of the whitelist.
+        :param _builtins.str vul_whitelist_id: (String) The ID of the Vul Whitelist.
+        :param _builtins.str whitelist: (String) Information about the vulnerability to be added to the whitelist.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "reason", reason)
@@ -2550,7 +5227,7 @@ class GetVulWhitelistsWhitelistResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vul Whitelist.
+        (String) The ID of the Vul Whitelist.
         """
         return pulumi.get(self, "id")
 
@@ -2558,7 +5235,7 @@ class GetVulWhitelistsWhitelistResult(dict):
     @pulumi.getter
     def reason(self) -> _builtins.str:
         """
-        Reason for adding whitelist.
+        (String) Reason for adding whitelist.
         """
         return pulumi.get(self, "reason")
 
@@ -2566,7 +5243,7 @@ class GetVulWhitelistsWhitelistResult(dict):
     @pulumi.getter(name="targetInfo")
     def target_info(self) -> _builtins.str:
         """
-        Set the effective range of the whitelist.
+        (String) Set the effective range of the whitelist.
         """
         return pulumi.get(self, "target_info")
 
@@ -2574,7 +5251,7 @@ class GetVulWhitelistsWhitelistResult(dict):
     @pulumi.getter(name="vulWhitelistId")
     def vul_whitelist_id(self) -> _builtins.str:
         """
-        The ID of the Vul Whitelist.
+        (String) The ID of the Vul Whitelist.
         """
         return pulumi.get(self, "vul_whitelist_id")
 
@@ -2582,7 +5259,7 @@ class GetVulWhitelistsWhitelistResult(dict):
     @pulumi.getter
     def whitelist(self) -> _builtins.str:
         """
-        Information about the vulnerability to be added to the whitelist.
+        (String) Information about the vulnerability to be added to the whitelist.
         """
         return pulumi.get(self, "whitelist")
 
@@ -2601,16 +5278,16 @@ class GetWebLockConfigsConfigResult(dict):
                  mode: _builtins.str,
                  uuid: _builtins.str):
         """
-        :param _builtins.str defence_mode: The prevention mode.
-        :param _builtins.str dir: The directory that has web tamper proofing enabled.
-        :param _builtins.str exclusive_dir: The directory that has web tamper proofing disabled.
-        :param _builtins.str exclusive_file: The file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
-        :param _builtins.str exclusive_file_type: The type of the file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
-        :param _builtins.str id: The ID of the resource.
-        :param _builtins.str inclusive_file_type: The type of the file that has web tamper proofing enabled. **Note:** If the value of `mode` is `whitelist`, this parameter is returned.
-        :param _builtins.str local_backup_dir: The local path to the backup files of the protected directory.
-        :param _builtins.str mode: The protection mode of web tamper proofing.
-        :param _builtins.str uuid: The UUID of the server that has web tamper proofing enabled.
+        :param _builtins.str defence_mode: (String) The prevention mode.
+        :param _builtins.str dir: (String) The directory that has web tamper proofing enabled.
+        :param _builtins.str exclusive_dir: (String) The directory that has web tamper proofing disabled.
+        :param _builtins.str exclusive_file: (String) The file that has web tamper proofing disabled.
+        :param _builtins.str exclusive_file_type: (String) The type of the file that has web tamper proofing disabled.
+        :param _builtins.str id: (String) The ID of the resource.
+        :param _builtins.str inclusive_file_type: (String) The type of the file that has web tamper proofing enabled.
+        :param _builtins.str local_backup_dir: (String) The local path to the backup files of the protected directory.
+        :param _builtins.str mode: (String) The protection mode of web tamper proofing.
+        :param _builtins.str uuid: (String) The UUID of the server that has web tamper proofing enabled.
         """
         pulumi.set(__self__, "defence_mode", defence_mode)
         pulumi.set(__self__, "dir", dir)
@@ -2627,7 +5304,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter(name="defenceMode")
     def defence_mode(self) -> _builtins.str:
         """
-        The prevention mode.
+        (String) The prevention mode.
         """
         return pulumi.get(self, "defence_mode")
 
@@ -2635,7 +5312,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter
     def dir(self) -> _builtins.str:
         """
-        The directory that has web tamper proofing enabled.
+        (String) The directory that has web tamper proofing enabled.
         """
         return pulumi.get(self, "dir")
 
@@ -2643,7 +5320,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter(name="exclusiveDir")
     def exclusive_dir(self) -> _builtins.str:
         """
-        The directory that has web tamper proofing disabled.
+        (String) The directory that has web tamper proofing disabled.
         """
         return pulumi.get(self, "exclusive_dir")
 
@@ -2651,7 +5328,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter(name="exclusiveFile")
     def exclusive_file(self) -> _builtins.str:
         """
-        The file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+        (String) The file that has web tamper proofing disabled.
         """
         return pulumi.get(self, "exclusive_file")
 
@@ -2659,7 +5336,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter(name="exclusiveFileType")
     def exclusive_file_type(self) -> _builtins.str:
         """
-        The type of the file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+        (String) The type of the file that has web tamper proofing disabled.
         """
         return pulumi.get(self, "exclusive_file_type")
 
@@ -2667,7 +5344,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "id")
 
@@ -2675,7 +5352,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter(name="inclusiveFileType")
     def inclusive_file_type(self) -> _builtins.str:
         """
-        The type of the file that has web tamper proofing enabled. **Note:** If the value of `mode` is `whitelist`, this parameter is returned.
+        (String) The type of the file that has web tamper proofing enabled.
         """
         return pulumi.get(self, "inclusive_file_type")
 
@@ -2683,7 +5360,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter(name="localBackupDir")
     def local_backup_dir(self) -> _builtins.str:
         """
-        The local path to the backup files of the protected directory.
+        (String) The local path to the backup files of the protected directory.
         """
         return pulumi.get(self, "local_backup_dir")
 
@@ -2691,7 +5368,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter
     def mode(self) -> _builtins.str:
         """
-        The protection mode of web tamper proofing.
+        (String) The protection mode of web tamper proofing.
         """
         return pulumi.get(self, "mode")
 
@@ -2699,7 +5376,7 @@ class GetWebLockConfigsConfigResult(dict):
     @pulumi.getter
     def uuid(self) -> _builtins.str:
         """
-        The UUID of the server that has web tamper proofing enabled.
+        (String) The UUID of the server that has web tamper proofing enabled.
         """
         return pulumi.get(self, "uuid")
 

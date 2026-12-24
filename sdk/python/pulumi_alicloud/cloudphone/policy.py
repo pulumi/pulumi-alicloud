@@ -31,9 +31,9 @@ class PolicyArgs:
         """
         The set of arguments for constructing a Policy resource.
 
-        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection.
-        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions.
-        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution.
+        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
+        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution. Valid values: `on`, `off`.
         :param pulumi.Input['PolicyNetRedirectPolicyArgs'] net_redirect_policy: Network redirection. See `net_redirect_policy` below.
         :param pulumi.Input[_builtins.str] policy_group_name: The policy name.
         :param pulumi.Input[_builtins.int] resolution_height: The height of the resolution. Unit: Pixels.
@@ -58,7 +58,7 @@ class PolicyArgs:
     @pulumi.getter(name="cameraRedirect")
     def camera_redirect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to turn on local camera redirection.
+        Whether to turn on local camera redirection. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "camera_redirect")
 
@@ -70,7 +70,7 @@ class PolicyArgs:
     @pulumi.getter
     def clipboard(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Clipboard permissions.
+        Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
         """
         return pulumi.get(self, "clipboard")
 
@@ -82,7 +82,7 @@ class PolicyArgs:
     @pulumi.getter(name="lockResolution")
     def lock_resolution(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to lock the resolution.
+        Whether to lock the resolution. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "lock_resolution")
 
@@ -152,9 +152,9 @@ class _PolicyState:
         """
         Input properties used for looking up and filtering Policy resources.
 
-        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection.
-        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions.
-        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution.
+        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
+        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution. Valid values: `on`, `off`.
         :param pulumi.Input['PolicyNetRedirectPolicyArgs'] net_redirect_policy: Network redirection. See `net_redirect_policy` below.
         :param pulumi.Input[_builtins.str] policy_group_name: The policy name.
         :param pulumi.Input[_builtins.int] resolution_height: The height of the resolution. Unit: Pixels.
@@ -179,7 +179,7 @@ class _PolicyState:
     @pulumi.getter(name="cameraRedirect")
     def camera_redirect(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to turn on local camera redirection.
+        Whether to turn on local camera redirection. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "camera_redirect")
 
@@ -191,7 +191,7 @@ class _PolicyState:
     @pulumi.getter
     def clipboard(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Clipboard permissions.
+        Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
         """
         return pulumi.get(self, "clipboard")
 
@@ -203,7 +203,7 @@ class _PolicyState:
     @pulumi.getter(name="lockResolution")
     def lock_resolution(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to lock the resolution.
+        Whether to lock the resolution. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "lock_resolution")
 
@@ -326,9 +326,9 @@ class Policy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection.
-        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions.
-        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution.
+        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
+        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution. Valid values: `on`, `off`.
         :param pulumi.Input[Union['PolicyNetRedirectPolicyArgs', 'PolicyNetRedirectPolicyArgsDict', 'outputs.PolicyNetRedirectPolicy']] net_redirect_policy: Network redirection. See `net_redirect_policy` below.
         :param pulumi.Input[_builtins.str] policy_group_name: The policy name.
         :param pulumi.Input[_builtins.int] resolution_height: The height of the resolution. Unit: Pixels.
@@ -452,9 +452,9 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection.
-        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions.
-        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution.
+        :param pulumi.Input[_builtins.str] camera_redirect: Whether to turn on local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[_builtins.str] clipboard: Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
+        :param pulumi.Input[_builtins.str] lock_resolution: Whether to lock the resolution. Valid values: `on`, `off`.
         :param pulumi.Input[Union['PolicyNetRedirectPolicyArgs', 'PolicyNetRedirectPolicyArgsDict', 'outputs.PolicyNetRedirectPolicy']] net_redirect_policy: Network redirection. See `net_redirect_policy` below.
         :param pulumi.Input[_builtins.str] policy_group_name: The policy name.
         :param pulumi.Input[_builtins.int] resolution_height: The height of the resolution. Unit: Pixels.
@@ -497,7 +497,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="cameraRedirect")
     def camera_redirect(self) -> pulumi.Output[_builtins.str]:
         """
-        Whether to turn on local camera redirection.
+        Whether to turn on local camera redirection. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "camera_redirect")
 
@@ -505,7 +505,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter
     def clipboard(self) -> pulumi.Output[_builtins.str]:
         """
-        Clipboard permissions.
+        Clipboard permissions. Valid values: `read`, `write`, `readwrite`, `off`.
         """
         return pulumi.get(self, "clipboard")
 
@@ -513,7 +513,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="lockResolution")
     def lock_resolution(self) -> pulumi.Output[_builtins.str]:
         """
-        Whether to lock the resolution.
+        Whether to lock the resolution. Valid values: `on`, `off`.
         """
         return pulumi.get(self, "lock_resolution")
 

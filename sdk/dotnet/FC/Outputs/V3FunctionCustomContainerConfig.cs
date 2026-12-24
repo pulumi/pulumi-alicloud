@@ -17,9 +17,9 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         /// </summary>
         [Obsolete(@"Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)")]
-        public readonly Outputs.V3FunctionCustomContainerConfigAccelerationInfo? AccelerationInfo;
+        public readonly ImmutableArray<Outputs.V3FunctionCustomContainerConfigAccelerationInfo> AccelerationInfos;
         /// <summary>
-        /// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        /// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         /// </summary>
         [Obsolete(@"Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)")]
         public readonly string? AccelerationType;
@@ -53,13 +53,13 @@ namespace Pulumi.AliCloud.FC.Outputs
         /// </summary>
         public readonly Outputs.V3FunctionCustomContainerConfigRegistryConfig? RegistryConfig;
         /// <summary>
-        /// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        /// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         /// </summary>
         public readonly string? ResolvedImageUri;
 
         [OutputConstructor]
         private V3FunctionCustomContainerConfig(
-            Outputs.V3FunctionCustomContainerConfigAccelerationInfo? accelerationInfo,
+            ImmutableArray<Outputs.V3FunctionCustomContainerConfigAccelerationInfo> accelerationInfos,
 
             string? accelerationType,
 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.FC.Outputs
             string? resolvedImageUri)
         {
 #pragma warning disable CS0618
-            AccelerationInfo = accelerationInfo;
+            AccelerationInfos = accelerationInfos;
 #pragma warning restore CS0618
 #pragma warning disable CS0618
             AccelerationType = accelerationType;

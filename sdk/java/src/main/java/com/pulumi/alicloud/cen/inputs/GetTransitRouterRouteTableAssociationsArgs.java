@@ -17,14 +17,14 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
     public static final GetTransitRouterRouteTableAssociationsArgs Empty = new GetTransitRouterRouteTableAssociationsArgs();
 
     /**
-     * A list of CEN Transit Router Route Table Association IDs.
+     * A list of transit router attachment IDs.
      * 
      */
     @Import(name="ids")
     private @Nullable Output<List<String>> ids;
 
     /**
-     * @return A list of CEN Transit Router Route Table Association IDs.
+     * @return A list of transit router attachment IDs.
      * 
      */
     public Optional<Output<List<String>>> ids() {
@@ -47,14 +47,14 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
     }
 
     /**
-     * The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * @return The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      * 
      */
     public Optional<Output<String>> status() {
@@ -96,7 +96,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
      * * `VPC`: virtual private cloud (VPC)
      * * `VBR`: virtual border router (VBR)
      * * `TR`: transit router
-     * * `VPN`: VPN attachment
+     * * `VPN`: VPN connection
      * 
      */
     @Import(name="transitRouterAttachmentResourceType")
@@ -107,7 +107,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
      * * `VPC`: virtual private cloud (VPC)
      * * `VBR`: virtual border router (VBR)
      * * `TR`: transit router
-     * * `VPN`: VPN attachment
+     * * `VPN`: VPN connection
      * 
      */
     public Optional<Output<String>> transitRouterAttachmentResourceType() {
@@ -160,7 +160,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
         }
 
         /**
-         * @param ids A list of CEN Transit Router Route Table Association IDs.
+         * @param ids A list of transit router attachment IDs.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
         }
 
         /**
-         * @param ids A list of CEN Transit Router Route Table Association IDs.
+         * @param ids A list of transit router attachment IDs.
          * 
          * @return builder
          * 
@@ -181,7 +181,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
         }
 
         /**
-         * @param ids A list of CEN Transit Router Route Table Association IDs.
+         * @param ids A list of transit router attachment IDs.
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
         }
 
         /**
-         * @param status The status of the route table, including `Active`, `Associating`, `Dissociating`.
+         * @param status The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
         }
 
         /**
-         * @param status The status of the route table, including `Active`, `Associating`, `Dissociating`.
+         * @param status The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
          * * `VPC`: virtual private cloud (VPC)
          * * `VBR`: virtual border router (VBR)
          * * `TR`: transit router
-         * * `VPN`: VPN attachment
+         * * `VPN`: VPN connection
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class GetTransitRouterRouteTableAssociationsArgs extends com.pulumi
          * * `VPC`: virtual private cloud (VPC)
          * * `VBR`: virtual border router (VBR)
          * * `TR`: transit router
-         * * `VPN`: VPN attachment
+         * * `VPN`: VPN connection
          * 
          * @return builder
          * 

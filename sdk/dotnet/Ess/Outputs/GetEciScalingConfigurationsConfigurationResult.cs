@@ -18,19 +18,19 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationAcrRegistryInfoResult> AcrRegistryInfos;
         /// <summary>
-        /// Maximum running time of the container group.
+        /// (Int) Maximum running time of the container group.
         /// </summary>
         public readonly int ActiveDeadlineSeconds;
         /// <summary>
-        /// Whether to automatically create an EIP.
+        /// (Bool) Whether to automatically create an EIP.
         /// </summary>
         public readonly bool AutoCreateEip;
         /// <summary>
-        /// Whether to automatically match image caches.
+        /// (Bool) Whether to automatically match image caches.
         /// </summary>
         public readonly bool AutoMatchImageCache;
         /// <summary>
-        /// Name of the container group.
+        /// (String) Name of the container group.
         /// </summary>
         public readonly string ContainerGroupName;
         /// <summary>
@@ -38,27 +38,27 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationContainerResult> Containers;
         /// <summary>
-        /// Whether cost optimization is enabled.
+        /// (Bool) Whether cost optimization is enabled.
         /// </summary>
         public readonly bool CostOptimization;
         /// <summary>
-        /// CPU size.
+        /// (Float) CPU size.
         /// </summary>
         public readonly double Cpu;
         /// <summary>
-        /// Number of CPU cores.
+        /// (Int) Number of CPU cores.
         /// </summary>
         public readonly int CpuOptionsCore;
         /// <summary>
-        /// Number of threads per CPU core.
+        /// (Int) Number of threads per CPU core.
         /// </summary>
         public readonly int CpuOptionsThreadsPerCore;
         /// <summary>
-        /// Creation time of the scaling configuration.
+        /// (String) Creation time of the scaling configuration.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Description of the scaling configuration.
+        /// (String) Description of the scaling configuration.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -66,23 +66,23 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationDnsConfigOptionResult> DnsConfigOptions;
         /// <summary>
-        /// DNS policy of the container group.
+        /// (String) DNS policy of the container group.
         /// </summary>
         public readonly string DnsPolicy;
         /// <summary>
-        /// Egress bandwidth.
+        /// (Int) Egress bandwidth.
         /// </summary>
         public readonly int EgressBandwidth;
         /// <summary>
-        /// EIP bandwidth.
+        /// (Int) EIP bandwidth.
         /// </summary>
         public readonly int EipBandwidth;
         /// <summary>
-        /// Whether Simple Log Service is enabled.
+        /// (Bool) Whether Simple Log Service is enabled.
         /// </summary>
         public readonly bool EnableSls;
         /// <summary>
-        /// Ephemeral storage size.
+        /// (Int) Ephemeral storage size.
         /// </summary>
         public readonly int EphemeralStorage;
         /// <summary>
@@ -90,11 +90,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationHostAliasResult> HostAliases;
         /// <summary>
-        /// Hostname of the container group.
+        /// (String) Hostname of the container group.
         /// </summary>
         public readonly string HostName;
         /// <summary>
-        /// ID of the scaling configuration.
+        /// (String) ID of the scaling configuration.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -102,11 +102,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationImageRegistryCredentialResult> ImageRegistryCredentials;
         /// <summary>
-        /// ID of the image cache.
+        /// (String) ID of the image cache.
         /// </summary>
         public readonly string ImageSnapshotId;
         /// <summary>
-        /// Ingress bandwidth.
+        /// (Int) Ingress bandwidth.
         /// </summary>
         public readonly int IngressBandwidth;
         /// <summary>
@@ -114,43 +114,43 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationInitContainerResult> InitContainers;
         /// <summary>
-        /// Instance family level.
+        /// (String) Instance family level.
         /// </summary>
         public readonly string InstanceFamilyLevel;
         /// <summary>
-        /// Instance types.
+        /// (List) Instance types.
         /// </summary>
         public readonly ImmutableArray<string> InstanceTypes;
         /// <summary>
-        /// Number of IPv6 addresses.
+        /// (Int) Number of IPv6 addresses.
         /// </summary>
         public readonly int Ipv6AddressCount;
         /// <summary>
-        /// Lifecycle state of the scaling configuration.
+        /// (String) Lifecycle state of the scaling configuration.
         /// </summary>
         public readonly string LifecycleState;
         /// <summary>
-        /// Weight of the container group in a load balancer.
+        /// (Int) Weight of the container group in a load balancer.
         /// </summary>
         public readonly int LoadBalancerWeight;
         /// <summary>
-        /// Memory size.
+        /// (Float) Memory size.
         /// </summary>
         public readonly double Memory;
         /// <summary>
-        /// Name of the RAM role.
+        /// (String) Name of the RAM role.
         /// </summary>
         public readonly string RamRoleName;
         /// <summary>
-        /// ID of the resource group.
+        /// (String) ID of the resource group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Restart policy for containers.
+        /// (String) Restart policy for containers.
         /// </summary>
         public readonly string RestartPolicy;
         /// <summary>
-        /// Name of the scaling configuration.
+        /// (String) Name of the scaling configuration.
         /// </summary>
         public readonly string ScalingConfigurationName;
         /// <summary>
@@ -162,23 +162,23 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationSecurityContextSysctlResult> SecurityContextSysctls;
         /// <summary>
-        /// ID of the security group.
+        /// (String) ID of the security group.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// Maximum hourly spot price.
+        /// (Float) Maximum hourly spot price.
         /// </summary>
         public readonly double SpotPriceLimit;
         /// <summary>
-        /// Spot strategy.
+        /// (String) Spot strategy.
         /// </summary>
         public readonly string SpotStrategy;
         /// <summary>
-        /// Tags of the scaling configuration.
+        /// (Optional, Map) Tags of the scaling configuration.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Grace period before container termination.
+        /// (Int) Grace period before container termination.
         /// </summary>
         public readonly int TerminationGracePeriodSeconds;
         /// <summary>

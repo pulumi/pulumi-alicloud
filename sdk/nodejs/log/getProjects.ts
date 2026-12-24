@@ -9,21 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Log Projects of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.126.0+.
- *
- * ## Example Usage
- *
- * Basic Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const example = alicloud.log.getProjects({
- *     ids: ["the_project_name"],
- * });
- * export const firstLogProjectId = example.then(example => example.project[0].id);
- * ```
+ * > **NOTE:** Available since v1.126.0.
  */
 export function getProjects(args?: GetProjectsArgs, opts?: pulumi.InvokeOptions): Promise<GetProjectsResult> {
     args = args || {};
@@ -68,29 +54,24 @@ export interface GetProjectsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of project names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Log Project.
+     */
     readonly projects: outputs.log.GetProjectsProject[];
+    /**
+     * (String) The status of project.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Log Projects of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.126.0+.
- *
- * ## Example Usage
- *
- * Basic Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const example = alicloud.log.getProjects({
- *     ids: ["the_project_name"],
- * });
- * export const firstLogProjectId = example.then(example => example.project[0].id);
- * ```
+ * > **NOTE:** Available since v1.126.0.
  */
 export function getProjectsOutput(args?: GetProjectsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetProjectsResult> {
     args = args || {};

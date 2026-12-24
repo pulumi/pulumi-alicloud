@@ -36,14 +36,14 @@ public final class TransitRouterRouteTablePropagationState extends com.pulumi.re
     }
 
     /**
-     * The associating status of the network.
+     * (String) The associating status of the network.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The associating status of the network.
+     * @return (String) The associating status of the network.
      * 
      */
     public Optional<Output<String>> status() {
@@ -133,7 +133,7 @@ public final class TransitRouterRouteTablePropagationState extends com.pulumi.re
         }
 
         /**
-         * @param status The associating status of the network.
+         * @param status (String) The associating status of the network.
          * 
          * @return builder
          * 
@@ -144,7 +144,7 @@ public final class TransitRouterRouteTablePropagationState extends com.pulumi.re
         }
 
         /**
-         * @param status The associating status of the network.
+         * @param status (String) The associating status of the network.
          * 
          * @return builder
          * 

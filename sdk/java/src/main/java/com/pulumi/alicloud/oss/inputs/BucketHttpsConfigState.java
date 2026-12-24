@@ -49,14 +49,14 @@ public final class BucketHttpsConfigState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+     * @return Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -148,7 +148,7 @@ public final class BucketHttpsConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -159,7 +159,7 @@ public final class BucketHttpsConfigState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+         * @param enable Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
          * 
          * @return builder
          * 

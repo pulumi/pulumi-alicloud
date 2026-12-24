@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.AlertConfigurationAnnotation> Annotations;
         /// <summary>
-        /// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+        /// Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
         /// </summary>
         public readonly bool? AutoAnnotation;
         /// <summary>

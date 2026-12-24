@@ -34,14 +34,18 @@ public final class PrometheusInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The policy for password-free read access.
+     * The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     @Import(name="authFreeReadPolicy")
     private @Nullable Output<String> authFreeReadPolicy;
 
     /**
-     * @return The policy for password-free read access.
+     * @return The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     public Optional<Output<String>> authFreeReadPolicy() {
@@ -49,14 +53,18 @@ public final class PrometheusInstanceArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The policy for password-free write access.
+     * The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      * 
      */
     @Import(name="authFreeWritePolicy")
     private @Nullable Output<String> authFreeWritePolicy;
 
     /**
-     * @return The policy for password-free write access.
+     * @return The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      * 
      */
     public Optional<Output<String>> authFreeWritePolicy() {
@@ -191,7 +199,9 @@ public final class PrometheusInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param authFreeReadPolicy The policy for password-free read access.
+         * @param authFreeReadPolicy The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 
@@ -202,7 +212,9 @@ public final class PrometheusInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param authFreeReadPolicy The policy for password-free read access.
+         * @param authFreeReadPolicy The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
          * 
          * @return builder
          * 
@@ -212,7 +224,9 @@ public final class PrometheusInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param authFreeWritePolicy The policy for password-free write access.
+         * @param authFreeWritePolicy The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
          * 
          * @return builder
          * 
@@ -223,7 +237,9 @@ public final class PrometheusInstanceArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param authFreeWritePolicy The policy for password-free write access.
+         * @param authFreeWritePolicy The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+         * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+         * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
          * 
          * @return builder
          * 

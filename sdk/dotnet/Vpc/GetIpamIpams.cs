@@ -293,33 +293,33 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Ipam IDs.
+        /// (List) A list of Ipam IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string? IpamId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string? IpamName;
         /// <summary>
-        /// A list of Ipam Entries. Each element contains the following attributes:
+        /// A list of Ipam Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpamIpamsIpamResult> Ipams;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Ipams.
+        /// (List) A list of name of Ipams.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The tag of the resource.
+        /// (Map) The tag of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

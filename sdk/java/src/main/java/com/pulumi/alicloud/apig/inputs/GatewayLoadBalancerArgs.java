@@ -19,14 +19,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     public static final GatewayLoadBalancerArgs Empty = new GatewayLoadBalancerArgs();
 
     /**
-     * The address of the load balancer for the gateway.
+     * (String) The address of the load balancer for the gateway.
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return The address of the load balancer for the gateway.
+     * @return (String) The address of the load balancer for the gateway.
      * 
      */
     public Optional<Output<String>> address() {
@@ -34,14 +34,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The IP version of the load balancer.
+     * (String) The IP version of the load balancer.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable Output<String> addressIpVersion;
 
     /**
-     * @return The IP version of the load balancer.
+     * @return (String) The IP version of the load balancer.
      * 
      */
     public Optional<Output<String>> addressIpVersion() {
@@ -49,14 +49,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The load balancer address type.
+     * (String) The load balancer address type.
      * 
      */
     @Import(name="addressType")
     private @Nullable Output<String> addressType;
 
     /**
-     * @return The load balancer address type.
+     * @return (String) The load balancer address type.
      * 
      */
     public Optional<Output<String>> addressType() {
@@ -64,14 +64,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Indicates whether this is the default ingress address of the gateway.
+     * (Bool) Indicates whether this is the default ingress address of the gateway.
      * 
      */
     @Import(name="gatewayDefault")
     private @Nullable Output<Boolean> gatewayDefault;
 
     /**
-     * @return Indicates whether this is the default ingress address of the gateway.
+     * @return (Bool) Indicates whether this is the default ingress address of the gateway.
      * 
      */
     public Optional<Output<Boolean>> gatewayDefault() {
@@ -79,14 +79,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The list of IPv4 addresses.
+     * (List) The list of IPv4 addresses.
      * 
      */
     @Import(name="ipv4Addresses")
     private @Nullable Output<List<String>> ipv4Addresses;
 
     /**
-     * @return The list of IPv4 addresses.
+     * @return (List) The list of IPv4 addresses.
      * 
      */
     public Optional<Output<List<String>>> ipv4Addresses() {
@@ -94,14 +94,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The list of IPv6 addresses.
+     * (List) The list of IPv6 addresses.
      * 
      */
     @Import(name="ipv6Addresses")
     private @Nullable Output<List<String>> ipv6Addresses;
 
     /**
-     * @return The list of IPv6 addresses.
+     * @return (List) The list of IPv6 addresses.
      * 
      */
     public Optional<Output<List<String>>> ipv6Addresses() {
@@ -109,14 +109,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of the load balancer associated with the gateway.
+     * (String) The ID of the load balancer associated with the gateway.
      * 
      */
     @Import(name="loadBalancerId")
     private @Nullable Output<String> loadBalancerId;
 
     /**
-     * @return The ID of the load balancer associated with the gateway.
+     * @return (String) The ID of the load balancer associated with the gateway.
      * 
      */
     public Optional<Output<String>> loadBalancerId() {
@@ -124,14 +124,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The load balancing provisioning mode for the gateway.
+     * (String) The load balancing provisioning mode for the gateway.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return The load balancing provisioning mode for the gateway.
+     * @return (String) The load balancing provisioning mode for the gateway.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -154,14 +154,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status of the gateway.
+     * (String) The status of the load balancer.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the gateway.
+     * @return (String) The status of the load balancer.
      * 
      */
     public Optional<Output<String>> status() {
@@ -169,14 +169,14 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of the load balancer.
+     * (String) The type of the load balancer.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the load balancer.
+     * @return (String) The type of the load balancer.
      * 
      */
     public Optional<Output<String>> type() {
@@ -218,7 +218,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param address The address of the load balancer for the gateway.
+         * @param address (String) The address of the load balancer for the gateway.
          * 
          * @return builder
          * 
@@ -229,7 +229,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param address The address of the load balancer for the gateway.
+         * @param address (String) The address of the load balancer for the gateway.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param addressIpVersion The IP version of the load balancer.
+         * @param addressIpVersion (String) The IP version of the load balancer.
          * 
          * @return builder
          * 
@@ -250,7 +250,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param addressIpVersion The IP version of the load balancer.
+         * @param addressIpVersion (String) The IP version of the load balancer.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param addressType The load balancer address type.
+         * @param addressType (String) The load balancer address type.
          * 
          * @return builder
          * 
@@ -271,7 +271,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param addressType The load balancer address type.
+         * @param addressType (String) The load balancer address type.
          * 
          * @return builder
          * 
@@ -281,7 +281,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param gatewayDefault Indicates whether this is the default ingress address of the gateway.
+         * @param gatewayDefault (Bool) Indicates whether this is the default ingress address of the gateway.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param gatewayDefault Indicates whether this is the default ingress address of the gateway.
+         * @param gatewayDefault (Bool) Indicates whether this is the default ingress address of the gateway.
          * 
          * @return builder
          * 
@@ -302,7 +302,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipv4Addresses The list of IPv4 addresses.
+         * @param ipv4Addresses (List) The list of IPv4 addresses.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipv4Addresses The list of IPv4 addresses.
+         * @param ipv4Addresses (List) The list of IPv4 addresses.
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipv4Addresses The list of IPv4 addresses.
+         * @param ipv4Addresses (List) The list of IPv4 addresses.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipv6Addresses The list of IPv6 addresses.
+         * @param ipv6Addresses (List) The list of IPv6 addresses.
          * 
          * @return builder
          * 
@@ -344,7 +344,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipv6Addresses The list of IPv6 addresses.
+         * @param ipv6Addresses (List) The list of IPv6 addresses.
          * 
          * @return builder
          * 
@@ -354,7 +354,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param ipv6Addresses The list of IPv6 addresses.
+         * @param ipv6Addresses (List) The list of IPv6 addresses.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param loadBalancerId The ID of the load balancer associated with the gateway.
+         * @param loadBalancerId (String) The ID of the load balancer associated with the gateway.
          * 
          * @return builder
          * 
@@ -375,7 +375,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param loadBalancerId The ID of the load balancer associated with the gateway.
+         * @param loadBalancerId (String) The ID of the load balancer associated with the gateway.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param mode The load balancing provisioning mode for the gateway.
+         * @param mode (String) The load balancing provisioning mode for the gateway.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param mode The load balancing provisioning mode for the gateway.
+         * @param mode (String) The load balancing provisioning mode for the gateway.
          * 
          * @return builder
          * 
@@ -437,7 +437,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the gateway.
+         * @param status (String) The status of the load balancer.
          * 
          * @return builder
          * 
@@ -448,7 +448,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the gateway.
+         * @param status (String) The status of the load balancer.
          * 
          * @return builder
          * 
@@ -458,7 +458,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type The type of the load balancer.
+         * @param type (String) The type of the load balancer.
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class GatewayLoadBalancerArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type The type of the load balancer.
+         * @param type (String) The type of the load balancer.
          * 
          * @return builder
          * 

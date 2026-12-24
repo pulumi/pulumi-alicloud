@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.ExpressConnect.Inputs
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// Represents the forwarding mode of the current region.
+        /// Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
         /// </summary>
         [Input("transitMode")]
         public Input<string>? TransitMode { get; set; }

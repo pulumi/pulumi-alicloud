@@ -83,7 +83,7 @@ class _GroupState:
 
         :param pulumi.Input[_builtins.str] description: The Description of the group. The description can be up to `1024` characters long.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
-        :param pulumi.Input[_builtins.str] group_id: The GroupId of the group.
+        :param pulumi.Input[_builtins.str] group_id: (String) The GroupId of the group.
         :param pulumi.Input[_builtins.str] group_name: The Name of the group. The name must be `1` to `128` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
         """
         if description is not None:
@@ -123,7 +123,7 @@ class _GroupState:
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The GroupId of the group.
+        (String) The GroupId of the group.
         """
         return pulumi.get(self, "group_id")
 
@@ -322,7 +322,7 @@ class Group(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The Description of the group. The description can be up to `1024` characters long.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
-        :param pulumi.Input[_builtins.str] group_id: The GroupId of the group.
+        :param pulumi.Input[_builtins.str] group_id: (String) The GroupId of the group.
         :param pulumi.Input[_builtins.str] group_name: The Name of the group. The name must be `1` to `128` characters in length and can contain letters, digits, periods (.), underscores (_), and hyphens (-).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -369,7 +369,7 @@ class Group(pulumi.CustomResource):
     @pulumi.getter(name="groupId")
     def group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The GroupId of the group.
+        (String) The GroupId of the group.
         """
         return pulumi.get(self, "group_id")
 

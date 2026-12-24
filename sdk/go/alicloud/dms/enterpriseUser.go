@@ -88,7 +88,7 @@ type EnterpriseUser struct {
 	NickName pulumi.StringOutput `pulumi:"nickName"`
 	// The roles that the user plays.
 	RoleNames pulumi.StringArrayOutput `pulumi:"roleNames"`
-	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
 	Status pulumi.StringPtrOutput `pulumi:"status"`
 	// The tenant ID.
 	Tid pulumi.IntPtrOutput `pulumi:"tid"`
@@ -143,7 +143,7 @@ type enterpriseUserState struct {
 	NickName *string `pulumi:"nickName"`
 	// The roles that the user plays.
 	RoleNames []string `pulumi:"roleNames"`
-	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
 	Status *string `pulumi:"status"`
 	// The tenant ID.
 	Tid *int `pulumi:"tid"`
@@ -166,7 +166,7 @@ type EnterpriseUserState struct {
 	NickName pulumi.StringPtrInput
 	// The roles that the user plays.
 	RoleNames pulumi.StringArrayInput
-	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
 	Status pulumi.StringPtrInput
 	// The tenant ID.
 	Tid pulumi.IntPtrInput
@@ -199,7 +199,7 @@ type enterpriseUserArgs struct {
 	NickName *string `pulumi:"nickName"`
 	// The roles that the user plays.
 	RoleNames []string `pulumi:"roleNames"`
-	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
 	Status *string `pulumi:"status"`
 	// The tenant ID.
 	Tid *int `pulumi:"tid"`
@@ -223,7 +223,7 @@ type EnterpriseUserArgs struct {
 	NickName pulumi.StringPtrInput
 	// The roles that the user plays.
 	RoleNames pulumi.StringArrayInput
-	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+	// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
 	Status pulumi.StringPtrInput
 	// The tenant ID.
 	Tid pulumi.IntPtrInput
@@ -347,7 +347,7 @@ func (o EnterpriseUserOutput) RoleNames() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EnterpriseUser) pulumi.StringArrayOutput { return v.RoleNames }).(pulumi.StringArrayOutput)
 }
 
-// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`.
+// The state of DMS Enterprise User. Valid values: `NORMAL`, `DISABLE`. Default Value: `NORMAL`.
 func (o EnterpriseUserOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EnterpriseUser) pulumi.StringPtrOutput { return v.Status }).(pulumi.StringPtrOutput)
 }

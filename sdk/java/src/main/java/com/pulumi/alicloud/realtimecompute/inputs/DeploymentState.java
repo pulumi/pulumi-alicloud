@@ -54,14 +54,14 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource property field representing the primary resource ID
+     * (String) Resource property field representing the primary resource ID
      * 
      */
     @Import(name="deploymentId")
     private @Nullable Output<String> deploymentId;
 
     /**
-     * @return Resource property field representing the primary resource ID
+     * @return (String) Resource property field representing the primary resource ID
      * 
      */
     public Optional<Output<String>> deploymentId() {
@@ -129,14 +129,14 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Execution mode. Valid values: STREAMING or BATCH.
+     * Execution mode. Valid values: `STREAMING` or `BATCH`.
      * 
      */
     @Import(name="executionMode")
     private @Nullable Output<String> executionMode;
 
     /**
-     * @return Execution mode. Valid values: STREAMING or BATCH.
+     * @return Execution mode. Valid values: `STREAMING` or `BATCH`.
      * 
      */
     public Optional<Output<String>> executionMode() {
@@ -329,7 +329,7 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deploymentId Resource property field representing the primary resource ID
+         * @param deploymentId (String) Resource property field representing the primary resource ID
          * 
          * @return builder
          * 
@@ -340,7 +340,7 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deploymentId Resource property field representing the primary resource ID
+         * @param deploymentId (String) Resource property field representing the primary resource ID
          * 
          * @return builder
          * 
@@ -434,7 +434,7 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param executionMode Execution mode. Valid values: STREAMING or BATCH.
+         * @param executionMode Execution mode. Valid values: `STREAMING` or `BATCH`.
          * 
          * @return builder
          * 
@@ -445,7 +445,7 @@ public final class DeploymentState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param executionMode Execution mode. Valid values: STREAMING or BATCH.
+         * @param executionMode Execution mode. Valid values: `STREAMING` or `BATCH`.
          * 
          * @return builder
          * 

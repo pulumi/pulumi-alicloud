@@ -89,7 +89,7 @@ export class Role extends pulumi.CustomResource {
     }
 
     /**
-     * The resource descriptor of the role.
+     * (String) The resource descriptor of the role.
      */
     declare public /*out*/ readonly arn: pulumi.Output<string>;
     /**
@@ -101,23 +101,19 @@ export class Role extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      */
     declare public readonly maxSessionDuration: pulumi.Output<number | undefined>;
     /**
-     * This ID of Resource Manager role. The value is set to `roleName`.
+     * (String) This ID of Resource Manager role. The value is set to `roleName`.
      */
     declare public /*out*/ readonly roleId: pulumi.Output<string>;
     /**
      * Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-     * _
-     * _## Attributes Reference
-     *
-     * The following attributes are exported:
      */
     declare public readonly roleName: pulumi.Output<string>;
     /**
-     * Role update time.
+     * (String) Role update time.
      */
     declare public /*out*/ readonly updateDate: pulumi.Output<string>;
 
@@ -167,7 +163,7 @@ export class Role extends pulumi.CustomResource {
  */
 export interface RoleState {
     /**
-     * The resource descriptor of the role.
+     * (String) The resource descriptor of the role.
      */
     arn?: pulumi.Input<string | undefined>;
     /**
@@ -179,23 +175,19 @@ export interface RoleState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      */
     maxSessionDuration?: pulumi.Input<number | undefined>;
     /**
-     * This ID of Resource Manager role. The value is set to `roleName`.
+     * (String) This ID of Resource Manager role. The value is set to `roleName`.
      */
     roleId?: pulumi.Input<string | undefined>;
     /**
      * Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-     * _
-     * _## Attributes Reference
-     *
-     * The following attributes are exported:
      */
     roleName?: pulumi.Input<string | undefined>;
     /**
-     * Role update time.
+     * (String) Role update time.
      */
     updateDate?: pulumi.Input<string | undefined>;
 }
@@ -213,15 +205,11 @@ export interface RoleArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+     * Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
      */
     maxSessionDuration?: pulumi.Input<number | undefined>;
     /**
      * Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-     * _
-     * _## Attributes Reference
-     *
-     * The following attributes are exported:
      */
     roleName: pulumi.Input<string>;
 }

@@ -171,21 +171,21 @@ import (
 type CustomRoutingEndpointTrafficPolicy struct {
 	pulumi.CustomResourceState
 
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId pulumi.StringOutput `pulumi:"acceleratorId"`
 	// The IP address of the destination to which traffic is allowed.
 	Address pulumi.StringOutput `pulumi:"address"`
-	// The ID of the Custom Routing Endpoint Traffic Policy.
+	// (String) The ID of the Custom Routing Endpoint Traffic Policy.
 	CustomRoutingEndpointTrafficPolicyId pulumi.StringOutput `pulumi:"customRoutingEndpointTrafficPolicyId"`
-	// The ID of the endpoint group.
+	// (String) The ID of the endpoint group.
 	EndpointGroupId pulumi.StringOutput `pulumi:"endpointGroupId"`
 	// The ID of the Custom Routing Endpoint.
 	EndpointId pulumi.StringOutput `pulumi:"endpointId"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId pulumi.StringOutput `pulumi:"listenerId"`
 	// Port rangeSee the following. See `portRanges` below.
 	PortRanges CustomRoutingEndpointTrafficPolicyPortRangeArrayOutput `pulumi:"portRanges"`
-	// The status of the Custom Routing Endpoint Traffic Policy.
+	// (String) The status of the Custom Routing Endpoint Traffic Policy.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -225,40 +225,40 @@ func GetCustomRoutingEndpointTrafficPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering CustomRoutingEndpointTrafficPolicy resources.
 type customRoutingEndpointTrafficPolicyState struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId *string `pulumi:"acceleratorId"`
 	// The IP address of the destination to which traffic is allowed.
 	Address *string `pulumi:"address"`
-	// The ID of the Custom Routing Endpoint Traffic Policy.
+	// (String) The ID of the Custom Routing Endpoint Traffic Policy.
 	CustomRoutingEndpointTrafficPolicyId *string `pulumi:"customRoutingEndpointTrafficPolicyId"`
-	// The ID of the endpoint group.
+	// (String) The ID of the endpoint group.
 	EndpointGroupId *string `pulumi:"endpointGroupId"`
 	// The ID of the Custom Routing Endpoint.
 	EndpointId *string `pulumi:"endpointId"`
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId *string `pulumi:"listenerId"`
 	// Port rangeSee the following. See `portRanges` below.
 	PortRanges []CustomRoutingEndpointTrafficPolicyPortRange `pulumi:"portRanges"`
-	// The status of the Custom Routing Endpoint Traffic Policy.
+	// (String) The status of the Custom Routing Endpoint Traffic Policy.
 	Status *string `pulumi:"status"`
 }
 
 type CustomRoutingEndpointTrafficPolicyState struct {
-	// The ID of the GA instance.
+	// (String) The ID of the GA instance.
 	AcceleratorId pulumi.StringPtrInput
 	// The IP address of the destination to which traffic is allowed.
 	Address pulumi.StringPtrInput
-	// The ID of the Custom Routing Endpoint Traffic Policy.
+	// (String) The ID of the Custom Routing Endpoint Traffic Policy.
 	CustomRoutingEndpointTrafficPolicyId pulumi.StringPtrInput
-	// The ID of the endpoint group.
+	// (String) The ID of the endpoint group.
 	EndpointGroupId pulumi.StringPtrInput
 	// The ID of the Custom Routing Endpoint.
 	EndpointId pulumi.StringPtrInput
-	// The ID of the listener.
+	// (String) The ID of the listener.
 	ListenerId pulumi.StringPtrInput
 	// Port rangeSee the following. See `portRanges` below.
 	PortRanges CustomRoutingEndpointTrafficPolicyPortRangeArrayInput
-	// The status of the Custom Routing Endpoint Traffic Policy.
+	// (String) The status of the Custom Routing Endpoint Traffic Policy.
 	Status pulumi.StringPtrInput
 }
 
@@ -378,7 +378,7 @@ func (o CustomRoutingEndpointTrafficPolicyOutput) ToCustomRoutingEndpointTraffic
 	return o
 }
 
-// The ID of the GA instance.
+// (String) The ID of the GA instance.
 func (o CustomRoutingEndpointTrafficPolicyOutput) AcceleratorId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointTrafficPolicy) pulumi.StringOutput { return v.AcceleratorId }).(pulumi.StringOutput)
 }
@@ -388,14 +388,14 @@ func (o CustomRoutingEndpointTrafficPolicyOutput) Address() pulumi.StringOutput 
 	return o.ApplyT(func(v *CustomRoutingEndpointTrafficPolicy) pulumi.StringOutput { return v.Address }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Routing Endpoint Traffic Policy.
+// (String) The ID of the Custom Routing Endpoint Traffic Policy.
 func (o CustomRoutingEndpointTrafficPolicyOutput) CustomRoutingEndpointTrafficPolicyId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointTrafficPolicy) pulumi.StringOutput {
 		return v.CustomRoutingEndpointTrafficPolicyId
 	}).(pulumi.StringOutput)
 }
 
-// The ID of the endpoint group.
+// (String) The ID of the endpoint group.
 func (o CustomRoutingEndpointTrafficPolicyOutput) EndpointGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointTrafficPolicy) pulumi.StringOutput { return v.EndpointGroupId }).(pulumi.StringOutput)
 }
@@ -405,7 +405,7 @@ func (o CustomRoutingEndpointTrafficPolicyOutput) EndpointId() pulumi.StringOutp
 	return o.ApplyT(func(v *CustomRoutingEndpointTrafficPolicy) pulumi.StringOutput { return v.EndpointId }).(pulumi.StringOutput)
 }
 
-// The ID of the listener.
+// (String) The ID of the listener.
 func (o CustomRoutingEndpointTrafficPolicyOutput) ListenerId() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointTrafficPolicy) pulumi.StringOutput { return v.ListenerId }).(pulumi.StringOutput)
 }
@@ -417,7 +417,7 @@ func (o CustomRoutingEndpointTrafficPolicyOutput) PortRanges() CustomRoutingEndp
 	}).(CustomRoutingEndpointTrafficPolicyPortRangeArrayOutput)
 }
 
-// The status of the Custom Routing Endpoint Traffic Policy.
+// (String) The status of the Custom Routing Endpoint Traffic Policy.
 func (o CustomRoutingEndpointTrafficPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CustomRoutingEndpointTrafficPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -141,7 +141,7 @@ export class CustomRoutingEndpointTrafficPolicy extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      */
     declare public /*out*/ readonly acceleratorId: pulumi.Output<string>;
     /**
@@ -149,11 +149,11 @@ export class CustomRoutingEndpointTrafficPolicy extends pulumi.CustomResource {
      */
     declare public readonly address: pulumi.Output<string>;
     /**
-     * The ID of the Custom Routing Endpoint Traffic Policy.
+     * (String) The ID of the Custom Routing Endpoint Traffic Policy.
      */
     declare public /*out*/ readonly customRoutingEndpointTrafficPolicyId: pulumi.Output<string>;
     /**
-     * The ID of the endpoint group.
+     * (String) The ID of the endpoint group.
      */
     declare public /*out*/ readonly endpointGroupId: pulumi.Output<string>;
     /**
@@ -161,7 +161,7 @@ export class CustomRoutingEndpointTrafficPolicy extends pulumi.CustomResource {
      */
     declare public readonly endpointId: pulumi.Output<string>;
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      */
     declare public /*out*/ readonly listenerId: pulumi.Output<string>;
     /**
@@ -169,7 +169,7 @@ export class CustomRoutingEndpointTrafficPolicy extends pulumi.CustomResource {
      */
     declare public readonly portRanges: pulumi.Output<outputs.ga.CustomRoutingEndpointTrafficPolicyPortRange[] | undefined>;
     /**
-     * The status of the Custom Routing Endpoint Traffic Policy.
+     * (String) The status of the Custom Routing Endpoint Traffic Policy.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -221,7 +221,7 @@ export class CustomRoutingEndpointTrafficPolicy extends pulumi.CustomResource {
  */
 export interface CustomRoutingEndpointTrafficPolicyState {
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      */
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
@@ -229,11 +229,11 @@ export interface CustomRoutingEndpointTrafficPolicyState {
      */
     address?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Custom Routing Endpoint Traffic Policy.
+     * (String) The ID of the Custom Routing Endpoint Traffic Policy.
      */
     customRoutingEndpointTrafficPolicyId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the endpoint group.
+     * (String) The ID of the endpoint group.
      */
     endpointGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -241,7 +241,7 @@ export interface CustomRoutingEndpointTrafficPolicyState {
      */
     endpointId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      */
     listenerId?: pulumi.Input<string | undefined>;
     /**
@@ -249,7 +249,7 @@ export interface CustomRoutingEndpointTrafficPolicyState {
      */
     portRanges?: pulumi.Input<pulumi.Input<inputs.ga.CustomRoutingEndpointTrafficPolicyPortRange>[] | undefined>;
     /**
-     * The status of the Custom Routing Endpoint Traffic Policy.
+     * (String) The status of the Custom Routing Endpoint Traffic Policy.
      */
     status?: pulumi.Input<string | undefined>;
 }

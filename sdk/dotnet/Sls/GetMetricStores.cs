@@ -204,12 +204,12 @@ namespace Pulumi.AliCloud.Sls
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of MetricStores. Each element contains the following attributes:
+        /// A list of MetricStores.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetMetricStoresMetricStoreResult> MetricStores;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of MetricStore names.
+        /// (List) A list of MetricStore names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

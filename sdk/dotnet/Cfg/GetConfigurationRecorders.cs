@@ -132,7 +132,7 @@ namespace Pulumi.AliCloud.Cfg
         public readonly string Id;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Config Configuration Recorders. Each element contains the following attributes:
+        /// A list of Config Configuration Recorders.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetConfigurationRecordersRecorderResult> Recorders;
 

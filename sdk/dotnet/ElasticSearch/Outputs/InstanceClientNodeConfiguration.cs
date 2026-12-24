@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.ElasticSearch.Outputs
         /// </summary>
         public readonly int? Disk;
         /// <summary>
-        /// Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+        /// Storage type of the node. Only ultra disk (`CloudEfficiency`) is supported. Valid values: `CloudEfficiency`.
         /// </summary>
         public readonly string? DiskType;
         /// <summary>

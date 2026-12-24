@@ -123,14 +123,14 @@ public final class ServiceMeshMeshConfigSidecarInjectorArgs extends com.pulumi.r
     }
 
     /**
-     * Other automatic injection Sidecar configuration (in YAML format)
+     * (String) Other automatic injection Sidecar configuration (in YAML format)
      * 
      */
     @Import(name="sidecarInjectorWebhookAsYaml")
     private @Nullable Output<String> sidecarInjectorWebhookAsYaml;
 
     /**
-     * @return Other automatic injection Sidecar configuration (in YAML format)
+     * @return (String) Other automatic injection Sidecar configuration (in YAML format)
      * 
      */
     public Optional<Output<String>> sidecarInjectorWebhookAsYaml() {
@@ -316,7 +316,7 @@ public final class ServiceMeshMeshConfigSidecarInjectorArgs extends com.pulumi.r
         }
 
         /**
-         * @param sidecarInjectorWebhookAsYaml Other automatic injection Sidecar configuration (in YAML format)
+         * @param sidecarInjectorWebhookAsYaml (String) Other automatic injection Sidecar configuration (in YAML format)
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class ServiceMeshMeshConfigSidecarInjectorArgs extends com.pulumi.r
         }
 
         /**
-         * @param sidecarInjectorWebhookAsYaml Other automatic injection Sidecar configuration (in YAML format)
+         * @param sidecarInjectorWebhookAsYaml (String) Other automatic injection Sidecar configuration (in YAML format)
          * 
          * @return builder
          * 

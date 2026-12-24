@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the VServer groups related to a server load balancer.
         /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -75,6 +77,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the VServer groups related to a server load balancer.
         /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -135,6 +139,8 @@ namespace Pulumi.AliCloud.Slb
 
         /// <summary>
         /// This data source provides the VServer groups related to a server load balancer.
+        /// 
+        /// &gt; **NOTE:** Available since v1.15.0.
         /// 
         /// ## Example Usage
         /// 
@@ -281,18 +287,18 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of SLB VServer groups IDs.
+        /// (List) A list of SLB VServer groups IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string LoadBalancerId;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SLB VServer groups names.
+        /// (List) A list of SLB VServer groups names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of SLB VServer groups. Each element contains the following attributes:
+        /// A list of SLB VServer groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerGroupsSlbServerGroupResult> SlbServerGroups;
 

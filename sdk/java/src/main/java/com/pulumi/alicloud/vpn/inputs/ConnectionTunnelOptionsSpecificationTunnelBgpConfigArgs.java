@@ -16,14 +16,14 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
     public static final ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs Empty = new ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs();
 
     /**
-     * Whether BGP function is turned on.
+     * (String) Whether BGP function is turned on.
      * 
      */
     @Import(name="bgpStatus")
     private @Nullable Output<String> bgpStatus;
 
     /**
-     * @return Whether BGP function is turned on.
+     * @return (String) Whether BGP function is turned on.
      * 
      */
     public Optional<Output<String>> bgpStatus() {
@@ -45,14 +45,14 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
     }
 
     /**
-     * Peer asn.
+     * (String) Peer asn.
      * 
      */
     @Import(name="peerAsn")
     private @Nullable Output<String> peerAsn;
 
     /**
-     * @return Peer asn.
+     * @return (String) Peer asn.
      * 
      */
     public Optional<Output<String>> peerAsn() {
@@ -60,14 +60,14 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
     }
 
     /**
-     * Peer bgp ip.
+     * (String) Peer bgp ip.
      * 
      */
     @Import(name="peerBgpIp")
     private @Nullable Output<String> peerBgpIp;
 
     /**
-     * @return Peer bgp ip.
+     * @return (String) Peer bgp ip.
      * 
      */
     public Optional<Output<String>> peerBgpIp() {
@@ -111,7 +111,7 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
         }
 
         /**
-         * @param bgpStatus Whether BGP function is turned on.
+         * @param bgpStatus (String) Whether BGP function is turned on.
          * 
          * @return builder
          * 
@@ -122,7 +122,7 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
         }
 
         /**
-         * @param bgpStatus Whether BGP function is turned on.
+         * @param bgpStatus (String) Whether BGP function is turned on.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
         }
 
         /**
-         * @param peerAsn Peer asn.
+         * @param peerAsn (String) Peer asn.
          * 
          * @return builder
          * 
@@ -161,7 +161,7 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
         }
 
         /**
-         * @param peerAsn Peer asn.
+         * @param peerAsn (String) Peer asn.
          * 
          * @return builder
          * 
@@ -171,7 +171,7 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
         }
 
         /**
-         * @param peerBgpIp Peer bgp ip.
+         * @param peerBgpIp (String) Peer bgp ip.
          * 
          * @return builder
          * 
@@ -182,7 +182,7 @@ public final class ConnectionTunnelOptionsSpecificationTunnelBgpConfigArgs exten
         }
 
         /**
-         * @param peerBgpIp Peer bgp ip.
+         * @param peerBgpIp (String) Peer bgp ip.
          * 
          * @return builder
          * 

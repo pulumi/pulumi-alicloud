@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.188.0+.
+        /// &gt; **NOTE:** Available since v1.188.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -174,6 +174,9 @@ namespace Pulumi.AliCloud.Dms
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
+        /// <summary>
+        /// A list of Dms Enterprise Proxies.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetEnterpriseProxiesProxyResult> Proxies;
         public readonly string? Tid;
 

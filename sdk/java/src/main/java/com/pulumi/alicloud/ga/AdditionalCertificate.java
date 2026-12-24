@@ -217,42 +217,54 @@ public class AdditionalCertificate extends com.pulumi.resources.CustomResource {
         return this.acceleratorId;
     }
     /**
-     * The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+     * The Certificate ID.
+     * 
+     * &gt; **NOTE:** From version 1.209.1, `certificateId` can be modified.
      * 
      */
     @Export(name="certificateId", refs={String.class}, tree="[0]")
     private Output<String> certificateId;
 
     /**
-     * @return The Certificate ID. **NOTE:** From version 1.209.1, `certificateId` can be modified.
+     * @return The Certificate ID.
+     * 
+     * &gt; **NOTE:** From version 1.209.1, `certificateId` can be modified.
      * 
      */
     public Output<String> certificateId() {
         return this.certificateId;
     }
     /**
-     * The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+     * The domain name specified by the certificate.
+     * 
+     * &gt; **NOTE:** You can associate each domain name with only one additional certificate.
      * 
      */
     @Export(name="domain", refs={String.class}, tree="[0]")
     private Output<String> domain;
 
     /**
-     * @return The domain name specified by the certificate. **NOTE:** You can associate each domain name with only one additional certificate.
+     * @return The domain name specified by the certificate.
+     * 
+     * &gt; **NOTE:** You can associate each domain name with only one additional certificate.
      * 
      */
     public Output<String> domain() {
         return this.domain;
     }
     /**
-     * The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+     * The ID of the listener.
+     * 
+     * &gt; **NOTE:** Only HTTPS listeners support this parameter.
      * 
      */
     @Export(name="listenerId", refs={String.class}, tree="[0]")
     private Output<String> listenerId;
 
     /**
-     * @return The ID of the listener. **NOTE:** Only HTTPS listeners support this parameter.
+     * @return The ID of the listener.
+     * 
+     * &gt; **NOTE:** Only HTTPS listeners support this parameter.
      * 
      */
     public Output<String> listenerId() {

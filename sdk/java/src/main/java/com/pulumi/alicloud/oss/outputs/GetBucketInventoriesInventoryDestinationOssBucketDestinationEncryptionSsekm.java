@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekm {
     /**
-     * @return KMS key ID.
+     * @return (String) KMS key ID.
      * 
      */
     private String keyId;
 
     private GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekm() {}
     /**
-     * @return KMS key ID.
+     * @return (String) KMS key ID.
      * 
      */
     public String keyId() {

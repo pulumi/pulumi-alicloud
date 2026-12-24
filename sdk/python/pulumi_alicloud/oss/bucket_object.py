@@ -39,21 +39,19 @@ class BucketObjectArgs:
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to put the file in.
         :param pulumi.Input[_builtins.str] key: The name of the object once it is in the bucket.
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] cache_control: Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket.
+        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket. It conflicts with `source`.
         :param pulumi.Input[_builtins.str] content_disposition: Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] content_encoding: Specifies what content encodings have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] content_md5: The MD5 digest of the content for OSS data-integrity verification. Accepts a 32-character **hex** MD5 digest (as produced by Terraform's `md5()` and `filemd5()` functions; the provider converts it to base64), or a **base64**-encoded MD5 digest (RFC 1864, 16 bytes). Values that are neither a valid hex MD5 digest nor valid base64 are rejected by the provider. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for the computing method.
         :param pulumi.Input[_builtins.str] content_type: A standard MIME type describing the format of the object data, e.g. application/octet-stream. All Valid MIME Types are valid for this input.
         :param pulumi.Input[_builtins.str] expires: Specifies expire date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] kms_key_id: Specifies the primary key managed by KMS. This parameter is valid when the value of `server_side_encryption` is set to KMS.
-        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object.
-        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`.
-               
-               > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `object_worm_retain_until_date`.
+        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`. This parameter must be specified together with `object_worm_mode`.
         :param pulumi.Input[_builtins.str] server_side_encryption: Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
-        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket.
+        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket. It conflicts with `content`.
         """
         pulumi.set(__self__, "bucket", bucket)
         pulumi.set(__self__, "key", key)
@@ -112,7 +110,7 @@ class BucketObjectArgs:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -136,7 +134,7 @@ class BucketObjectArgs:
     @pulumi.getter
     def content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The literal content being uploaded to the bucket.
+        The literal content being uploaded to the bucket. It conflicts with `source`.
         """
         return pulumi.get(self, "content")
 
@@ -220,7 +218,7 @@ class BucketObjectArgs:
     @pulumi.getter(name="objectWormMode")
     def object_worm_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object.
+        The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `object_worm_retain_until_date`.
         """
         return pulumi.get(self, "object_worm_mode")
 
@@ -232,9 +230,7 @@ class BucketObjectArgs:
     @pulumi.getter(name="objectWormRetainUntilDate")
     def object_worm_retain_until_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`.
-
-        > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`. This parameter must be specified together with `object_worm_mode`.
         """
         return pulumi.get(self, "object_worm_retain_until_date")
 
@@ -258,7 +254,7 @@ class BucketObjectArgs:
     @pulumi.getter
     def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The path to the source file being uploaded to the bucket.
+        The path to the source file being uploaded to the bucket. It conflicts with `content`.
         """
         return pulumi.get(self, "source")
 
@@ -291,26 +287,24 @@ class _BucketObjectState:
         """
         Input properties used for looking up and filtering BucketObject resources.
 
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to put the file in.
         :param pulumi.Input[_builtins.str] cache_control: Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket.
+        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket. It conflicts with `source`.
         :param pulumi.Input[_builtins.str] content_disposition: Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] content_encoding: Specifies what content encodings have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param pulumi.Input[_builtins.str] content_length: the content length of request.
+        :param pulumi.Input[_builtins.str] content_length: (String) the content length of request.
         :param pulumi.Input[_builtins.str] content_md5: The MD5 digest of the content for OSS data-integrity verification. Accepts a 32-character **hex** MD5 digest (as produced by Terraform's `md5()` and `filemd5()` functions; the provider converts it to base64), or a **base64**-encoded MD5 digest (RFC 1864, 16 bytes). Values that are neither a valid hex MD5 digest nor valid base64 are rejected by the provider. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for the computing method.
         :param pulumi.Input[_builtins.str] content_type: A standard MIME type describing the format of the object data, e.g. application/octet-stream. All Valid MIME Types are valid for this input.
-        :param pulumi.Input[_builtins.str] etag: the ETag generated for the object (an MD5 sum of the object content).
+        :param pulumi.Input[_builtins.str] etag: (String) the ETag generated for the object (an MD5 sum of the object content).
         :param pulumi.Input[_builtins.str] expires: Specifies expire date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] key: The name of the object once it is in the bucket.
         :param pulumi.Input[_builtins.str] kms_key_id: Specifies the primary key managed by KMS. This parameter is valid when the value of `server_side_encryption` is set to KMS.
-        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object.
-        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`.
-               
-               > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `object_worm_retain_until_date`.
+        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`. This parameter must be specified together with `object_worm_mode`.
         :param pulumi.Input[_builtins.str] server_side_encryption: Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
-        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket.
-        :param pulumi.Input[_builtins.str] version_id: A unique version ID value for the object, if bucket versioning is enabled.
+        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket. It conflicts with `content`.
+        :param pulumi.Input[_builtins.str] version_id: (String) A unique version ID value for the object, if bucket versioning is enabled.
         """
         if acl is not None:
             pulumi.set(__self__, "acl", acl)
@@ -353,7 +347,7 @@ class _BucketObjectState:
     @pulumi.getter
     def acl(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -389,7 +383,7 @@ class _BucketObjectState:
     @pulumi.getter
     def content(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The literal content being uploaded to the bucket.
+        The literal content being uploaded to the bucket. It conflicts with `source`.
         """
         return pulumi.get(self, "content")
 
@@ -425,7 +419,7 @@ class _BucketObjectState:
     @pulumi.getter(name="contentLength")
     def content_length(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the content length of request.
+        (String) the content length of request.
         """
         return pulumi.get(self, "content_length")
 
@@ -461,7 +455,7 @@ class _BucketObjectState:
     @pulumi.getter
     def etag(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        the ETag generated for the object (an MD5 sum of the object content).
+        (String) the ETag generated for the object (an MD5 sum of the object content).
         """
         return pulumi.get(self, "etag")
 
@@ -509,7 +503,7 @@ class _BucketObjectState:
     @pulumi.getter(name="objectWormMode")
     def object_worm_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object.
+        The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `object_worm_retain_until_date`.
         """
         return pulumi.get(self, "object_worm_mode")
 
@@ -521,9 +515,7 @@ class _BucketObjectState:
     @pulumi.getter(name="objectWormRetainUntilDate")
     def object_worm_retain_until_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`.
-
-        > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`. This parameter must be specified together with `object_worm_mode`.
         """
         return pulumi.get(self, "object_worm_retain_until_date")
 
@@ -547,7 +539,7 @@ class _BucketObjectState:
     @pulumi.getter
     def source(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The path to the source file being uploaded to the bucket.
+        The path to the source file being uploaded to the bucket. It conflicts with `content`.
         """
         return pulumi.get(self, "source")
 
@@ -559,7 +551,7 @@ class _BucketObjectState:
     @pulumi.getter(name="versionId")
     def version_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        A unique version ID value for the object, if bucket versioning is enabled.
+        (String) A unique version ID value for the object, if bucket versioning is enabled.
         """
         return pulumi.get(self, "version_id")
 
@@ -642,10 +634,10 @@ class BucketObject(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to put the file in.
         :param pulumi.Input[_builtins.str] cache_control: Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket.
+        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket. It conflicts with `source`.
         :param pulumi.Input[_builtins.str] content_disposition: Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] content_encoding: Specifies what content encodings have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] content_md5: The MD5 digest of the content for OSS data-integrity verification. Accepts a 32-character **hex** MD5 digest (as produced by Terraform's `md5()` and `filemd5()` functions; the provider converts it to base64), or a **base64**-encoded MD5 digest (RFC 1864, 16 bytes). Values that are neither a valid hex MD5 digest nor valid base64 are rejected by the provider. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for the computing method.
@@ -653,12 +645,10 @@ class BucketObject(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] expires: Specifies expire date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] key: The name of the object once it is in the bucket.
         :param pulumi.Input[_builtins.str] kms_key_id: Specifies the primary key managed by KMS. This parameter is valid when the value of `server_side_encryption` is set to KMS.
-        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object.
-        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`.
-               
-               > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `object_worm_retain_until_date`.
+        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`. This parameter must be specified together with `object_worm_mode`.
         :param pulumi.Input[_builtins.str] server_side_encryption: Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
-        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket.
+        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket. It conflicts with `content`.
         """
         ...
     @overload
@@ -812,26 +802,24 @@ class BucketObject(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+        :param pulumi.Input[_builtins.str] acl: The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket to put the file in.
         :param pulumi.Input[_builtins.str] cache_control: Specifies caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket.
+        :param pulumi.Input[_builtins.str] content: The literal content being uploaded to the bucket. It conflicts with `source`.
         :param pulumi.Input[_builtins.str] content_disposition: Specifies presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] content_encoding: Specifies what content encodings have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param pulumi.Input[_builtins.str] content_length: the content length of request.
+        :param pulumi.Input[_builtins.str] content_length: (String) the content length of request.
         :param pulumi.Input[_builtins.str] content_md5: The MD5 digest of the content for OSS data-integrity verification. Accepts a 32-character **hex** MD5 digest (as produced by Terraform's `md5()` and `filemd5()` functions; the provider converts it to base64), or a **base64**-encoded MD5 digest (RFC 1864, 16 bytes). Values that are neither a valid hex MD5 digest nor valid base64 are rejected by the provider. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for the computing method.
         :param pulumi.Input[_builtins.str] content_type: A standard MIME type describing the format of the object data, e.g. application/octet-stream. All Valid MIME Types are valid for this input.
-        :param pulumi.Input[_builtins.str] etag: the ETag generated for the object (an MD5 sum of the object content).
+        :param pulumi.Input[_builtins.str] etag: (String) the ETag generated for the object (an MD5 sum of the object content).
         :param pulumi.Input[_builtins.str] expires: Specifies expire date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         :param pulumi.Input[_builtins.str] key: The name of the object once it is in the bucket.
         :param pulumi.Input[_builtins.str] kms_key_id: Specifies the primary key managed by KMS. This parameter is valid when the value of `server_side_encryption` is set to KMS.
-        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object.
-        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`.
-               
-               > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        :param pulumi.Input[_builtins.str] object_worm_mode: The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `object_worm_retain_until_date`.
+        :param pulumi.Input[_builtins.str] object_worm_retain_until_date: The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`. This parameter must be specified together with `object_worm_mode`.
         :param pulumi.Input[_builtins.str] server_side_encryption: Specifies server-side encryption of the object in OSS. Valid values are `AES256`, `KMS`. Default value is `AES256`.
-        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket.
-        :param pulumi.Input[_builtins.str] version_id: A unique version ID value for the object, if bucket versioning is enabled.
+        :param pulumi.Input[_builtins.str] source: The path to the source file being uploaded to the bucket. It conflicts with `content`.
+        :param pulumi.Input[_builtins.str] version_id: (String) A unique version ID value for the object, if bucket versioning is enabled.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -903,7 +891,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter
     def acl(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`.
+        The [canned ACL](https://www.alibabacloud.com/help/doc-detail/52284.htm) to apply. Defaults to `private`. Valid values: `private`, `public-read`, `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -927,7 +915,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter
     def content(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The literal content being uploaded to the bucket.
+        The literal content being uploaded to the bucket. It conflicts with `source`.
         """
         return pulumi.get(self, "content")
 
@@ -951,7 +939,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter(name="contentLength")
     def content_length(self) -> pulumi.Output[_builtins.str]:
         """
-        the content length of request.
+        (String) the content length of request.
         """
         return pulumi.get(self, "content_length")
 
@@ -975,7 +963,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter
     def etag(self) -> pulumi.Output[_builtins.str]:
         """
-        the ETag generated for the object (an MD5 sum of the object content).
+        (String) the ETag generated for the object (an MD5 sum of the object content).
         """
         return pulumi.get(self, "etag")
 
@@ -1007,7 +995,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter(name="objectWormMode")
     def object_worm_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object.
+        The retention mode of the object worm policy. Valid value: `COMPLIANCE`. Must be set together with `object_worm_retain_until_date`. The bucket must have object worm enabled. **Note: The parameter is immutable after resource creation.** Updating `object_worm_retain_until_date` calls `PutObjectRetention` and does not re-upload the object. Valid values: `COMPLIANCE`. This parameter must be specified together with `object_worm_retain_until_date`.
         """
         return pulumi.get(self, "object_worm_mode")
 
@@ -1015,9 +1003,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter(name="objectWormRetainUntilDate")
     def object_worm_retain_until_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`.
-
-        > **Note:** Either `source` or `content` must be provided to specify the bucket content. These two arguments are mutually-exclusive.
+        The UTC time at which the object retention expires, in ISO8601 format with millisecond precision (for example `2026-09-30T00:00:00.000Z`). Must be set together with `object_worm_mode`. This parameter must be specified together with `object_worm_mode`.
         """
         return pulumi.get(self, "object_worm_retain_until_date")
 
@@ -1033,7 +1019,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter
     def source(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The path to the source file being uploaded to the bucket.
+        The path to the source file being uploaded to the bucket. It conflicts with `content`.
         """
         return pulumi.get(self, "source")
 
@@ -1041,7 +1027,7 @@ class BucketObject(pulumi.CustomResource):
     @pulumi.getter(name="versionId")
     def version_id(self) -> pulumi.Output[_builtins.str]:
         """
-        A unique version ID value for the object, if bucket versioning is enabled.
+        (String) A unique version ID value for the object, if bucket versioning is enabled.
         """
         return pulumi.get(self, "version_id")
 

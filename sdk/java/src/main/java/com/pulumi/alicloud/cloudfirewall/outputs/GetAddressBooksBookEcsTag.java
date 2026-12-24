@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAddressBooksBookEcsTag {
     /**
-     * @return The key of ECS tag that to be matched.
+     * @return (String) The key of ECS tag that to be matched.
      * 
      */
     private String tagKey;
     /**
-     * @return The value of ECS tag that to be matched.
+     * @return (String) The value of ECS tag that to be matched.
      * 
      */
     private String tagValue;
 
     private GetAddressBooksBookEcsTag() {}
     /**
-     * @return The key of ECS tag that to be matched.
+     * @return (String) The key of ECS tag that to be matched.
      * 
      */
     public String tagKey() {
         return this.tagKey;
     }
     /**
-     * @return The value of ECS tag that to be matched.
+     * @return (String) The value of ECS tag that to be matched.
      * 
      */
     public String tagValue() {

@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> Phase { get; private set; } = null!;
 
         /// <summary>
-        /// waf rule set id
+        /// (Int) waf rule set id
         /// </summary>
         [Output("rulesetId")]
         public Output<int> RulesetId { get; private set; } = null!;
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<int?> SiteVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Rule Set Status
+        /// Rule Set Status. Valid values: `On`, `Off`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? SiteVersion { get; set; }
 
         /// <summary>
-        /// Rule Set Status
+        /// Rule Set Status. Valid values: `On`, `Off`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Phase { get; set; }
 
         /// <summary>
-        /// waf rule set id
+        /// (Int) waf rule set id
         /// </summary>
         [Input("rulesetId")]
         public Input<int>? RulesetId { get; set; }
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<int>? SiteVersion { get; set; }
 
         /// <summary>
-        /// Rule Set Status
+        /// Rule Set Status. Valid values: `On`, `Off`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -335,41 +335,41 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Ipam Scope IDs.
+        /// (List) A list of Ipam Scope IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The id of the Ipam instance.
+        /// (String) The id of the Ipam instance.
         /// </summary>
         public readonly string? IpamId;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string? IpamScopeId;
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         public readonly string? IpamScopeName;
         /// <summary>
-        /// IPAM scope of action type:**private**.&gt; Currently, only the role scope of the private network is supported.
+        /// (String) IPAM scope of action type:**private**.&gt; Currently, only the role scope of the private network is supported.
         /// </summary>
         public readonly string? IpamScopeType;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Ipam Scopes.
+        /// (List) A list of name of Ipam Scopes.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// A list of Ipam Scope Entries. Each element contains the following attributes:
+        /// A list of Ipam Scope Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetIpamIpamScopesScopeResult> Scopes;
         /// <summary>
-        /// The tag of the resource.
+        /// (Map) The tag of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

@@ -35,7 +35,9 @@ class SwitchArgs:
         The set of arguments for constructing a Switch resource.
 
         :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.119.0. New field `zone_id` instead.
-        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
+        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
         :param pulumi.Input[_builtins.str] description: The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether the IPv6 function is enabled in the switch. Value:
         :param pulumi.Input[_builtins.int] ipv6_cidr_block_mask: The last 4, 8, or 12 bits of the IPv6 CIDR block of the VSwitch, corresponding to a VPC IPv6 address mask of `60`, `56`, or `52` respectively. It only takes effect and is required when `enable_ipv6` is `true`, and is used only for create and update operations. The valid values are determined by the IPv6 address mask of the VPC:
@@ -45,12 +47,16 @@ class SwitchArgs:
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VSwitch. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.119.0. New field `vswitch_name` instead.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of VSwitch.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
         :param pulumi.Input[_builtins.str] vpc_ipv6_cidr_block: The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] vswitch_name: The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch.
+               
+               > **NOTE:** Required for a VPC VSwitch.
         """
         if availability_zone is not None:
             warnings.warn("""Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.""", DeprecationWarning)
@@ -100,7 +106,9 @@ class SwitchArgs:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
+        The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+
+        > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -188,7 +196,9 @@ class SwitchArgs:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPC ID. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
+        The VPC ID.
+
+        > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -226,7 +236,9 @@ class SwitchArgs:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        The AZ for the VSwitch.
+
+        > **NOTE:** Required for a VPC VSwitch.
         """
         return pulumi.get(self, "zone_id")
 
@@ -257,25 +269,31 @@ class _SwitchState:
         Input properties used for looking up and filtering Switch resources.
 
         :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.119.0. New field `zone_id` instead.
-        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VSwitch.
+        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VSwitch.
         :param pulumi.Input[_builtins.str] description: The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether the IPv6 function is enabled in the switch. Value:
-        :param pulumi.Input[_builtins.str] ipv6_cidr_block: The IPv6 CIDR block of the VSwitch.
+        :param pulumi.Input[_builtins.str] ipv6_cidr_block: (String) The IPv6 CIDR block of the VSwitch.
         :param pulumi.Input[_builtins.int] ipv6_cidr_block_mask: The last 4, 8, or 12 bits of the IPv6 CIDR block of the VSwitch, corresponding to a VPC IPv6 address mask of `60`, `56`, or `52` respectively. It only takes effect and is required when `enable_ipv6` is `true`, and is used only for create and update operations. The valid values are determined by the IPv6 address mask of the VPC:
                - When the VPC IPv6 address mask is `52`: `0` to `4095`.
                - When the VPC IPv6 address mask is `56`: `0` to `255`.
                - When the VPC IPv6 address mask is `60`: `0` to `15`.
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VSwitch. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.119.0. New field `vswitch_name` instead.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of VSwitch.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
         :param pulumi.Input[_builtins.str] vpc_ipv6_cidr_block: The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] vswitch_name: The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch.
+               
+               > **NOTE:** Required for a VPC VSwitch.
         """
         if availability_zone is not None:
             warnings.warn("""Field 'availability_zone' has been deprecated from provider version 1.119.0. New field 'zone_id' instead.""", DeprecationWarning)
@@ -331,7 +349,9 @@ class _SwitchState:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
+        The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+
+        > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -343,7 +363,7 @@ class _SwitchState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the VSwitch.
+        (String) The creation time of the VSwitch.
         """
         return pulumi.get(self, "create_time")
 
@@ -379,7 +399,7 @@ class _SwitchState:
     @pulumi.getter(name="ipv6CidrBlock")
     def ipv6_cidr_block(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The IPv6 CIDR block of the VSwitch.
+        (String) The IPv6 CIDR block of the VSwitch.
         """
         return pulumi.get(self, "ipv6_cidr_block")
 
@@ -431,7 +451,7 @@ class _SwitchState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -455,7 +475,9 @@ class _SwitchState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The VPC ID. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
+        The VPC ID.
+
+        > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -493,7 +515,9 @@ class _SwitchState:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        The AZ for the VSwitch.
+
+        > **NOTE:** Required for a VPC VSwitch.
         """
         return pulumi.get(self, "zone_id")
 
@@ -606,7 +630,9 @@ class Switch(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.119.0. New field `zone_id` instead.
-        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
+        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
         :param pulumi.Input[_builtins.str] description: The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether the IPv6 function is enabled in the switch. Value:
         :param pulumi.Input[_builtins.int] ipv6_cidr_block_mask: The last 4, 8, or 12 bits of the IPv6 CIDR block of the VSwitch, corresponding to a VPC IPv6 address mask of `60`, `56`, or `52` respectively. It only takes effect and is required when `enable_ipv6` is `true`, and is used only for create and update operations. The valid values are determined by the IPv6 address mask of the VPC:
@@ -616,12 +642,16 @@ class Switch(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VSwitch. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.119.0. New field `vswitch_name` instead.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of VSwitch.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
         :param pulumi.Input[_builtins.str] vpc_ipv6_cidr_block: The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] vswitch_name: The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch.
+               
+               > **NOTE:** Required for a VPC VSwitch.
         """
         ...
     @overload
@@ -795,25 +825,31 @@ class Switch(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.119.0. New field `zone_id` instead.
-        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the VSwitch.
+        :param pulumi.Input[_builtins.str] cidr_block: The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the VSwitch.
         :param pulumi.Input[_builtins.str] description: The description of VSwitch. The description must be `1` to `256` characters in length, and cannot start with `http://` or `https://`.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether the IPv6 function is enabled in the switch. Value:
-        :param pulumi.Input[_builtins.str] ipv6_cidr_block: The IPv6 CIDR block of the VSwitch.
+        :param pulumi.Input[_builtins.str] ipv6_cidr_block: (String) The IPv6 CIDR block of the VSwitch.
         :param pulumi.Input[_builtins.int] ipv6_cidr_block_mask: The last 4, 8, or 12 bits of the IPv6 CIDR block of the VSwitch, corresponding to a VPC IPv6 address mask of `60`, `56`, or `52` respectively. It only takes effect and is required when `enable_ipv6` is `true`, and is used only for create and update operations. The valid values are determined by the IPv6 address mask of the VPC:
                - When the VPC IPv6 address mask is `52`: `0` to `4095`.
                - When the VPC IPv6 address mask is `56`: `0` to `255`.
                - When the VPC IPv6 address mask is `60`: `0` to `15`.
         :param pulumi.Input[_builtins.bool] is_default: Specifies whether to create the default VSwitch. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.119.0. New field `vswitch_name` instead.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of VSwitch.
-        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
+        :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
+               
+               > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
         :param pulumi.Input[_builtins.str] vpc_ipv6_cidr_block: The IPv6 CIDR block of the VPC. If the VPC has multiple IPv6 CIDR blocks, you can use this parameter to specify the IPv6 CIDR block range to which the VSwitch belongs. This parameter is used only for create and update operations.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.str] vswitch_name: The name of the VSwitch. The name must be `1` to `128` characters in length, and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        :param pulumi.Input[_builtins.str] zone_id: The AZ for the VSwitch.
+               
+               > **NOTE:** Required for a VPC VSwitch.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -885,7 +921,9 @@ class Switch(pulumi.CustomResource):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> pulumi.Output[_builtins.str]:
         """
-        The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
+        The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+
+        > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `cidr_block` is required.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -893,7 +931,7 @@ class Switch(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the VSwitch.
+        (String) The creation time of the VSwitch.
         """
         return pulumi.get(self, "create_time")
 
@@ -917,7 +955,7 @@ class Switch(pulumi.CustomResource):
     @pulumi.getter(name="ipv6CidrBlock")
     def ipv6_cidr_block(self) -> pulumi.Output[_builtins.str]:
         """
-        The IPv6 CIDR block of the VSwitch.
+        (String) The IPv6 CIDR block of the VSwitch.
         """
         return pulumi.get(self, "ipv6_cidr_block")
 
@@ -953,7 +991,7 @@ class Switch(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -969,7 +1007,9 @@ class Switch(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The VPC ID. **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
+        The VPC ID.
+
+        > **NOTE:** From version 1.233.0, if you do not set `is_default`, or set `is_default` to `false`, `vpc_id` is required.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -995,7 +1035,9 @@ class Switch(pulumi.CustomResource):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+        The AZ for the VSwitch.
+
+        > **NOTE:** Required for a VPC VSwitch.
         """
         return pulumi.get(self, "zone_id")
 

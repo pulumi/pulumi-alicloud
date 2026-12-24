@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
 //
-// > **NOTE:**  Available in 1.86.0+.
+// > **NOTE:** Available since v1.86.0.
 //
 // ## Example Usage
 //
@@ -68,13 +68,13 @@ type GetRolesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of role IDs.
+	// (List) A list of role IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of role names.
+	// (List) A list of role names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of roles. Each element contains the following attributes:
+	// A list of roles.
 	Roles []GetRolesRole `pulumi:"roles"`
 }
 
@@ -123,7 +123,7 @@ func (o GetRolesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRolesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of role IDs.
+// (List) A list of role IDs.
 func (o GetRolesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRolesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -132,7 +132,7 @@ func (o GetRolesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRolesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of role names.
+// (List) A list of role names.
 func (o GetRolesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRolesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetRolesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRolesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of roles. Each element contains the following attributes:
+// A list of roles.
 func (o GetRolesResultOutput) Roles() GetRolesRoleArrayOutput {
 	return o.ApplyT(func(v GetRolesResult) []GetRolesRole { return v.Roles }).(GetRolesRoleArrayOutput)
 }

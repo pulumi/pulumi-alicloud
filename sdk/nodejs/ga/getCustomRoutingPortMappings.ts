@@ -71,15 +71,15 @@ export interface GetCustomRoutingPortMappingsArgs {
  */
 export interface GetCustomRoutingPortMappingsResult {
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      */
     readonly acceleratorId: string;
     /**
-     * A list of Custom Routing Port Mappings. Each element contains the following attributes:
+     * A list of Custom Routing Port Mappings.
      */
     readonly customRoutingPortMappings: outputs.ga.GetCustomRoutingPortMappingsCustomRoutingPortMapping[];
     /**
-     * The ID of the endpoint group.
+     * (String) The ID of the endpoint group.
      */
     readonly endpointGroupId?: string;
     /**
@@ -87,14 +87,14 @@ export interface GetCustomRoutingPortMappingsResult {
      */
     readonly id: string;
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      */
     readonly listenerId?: string;
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The access policy of traffic for the backend instance.
+     * (String) The access policy of traffic for the backend instance.
      */
     readonly status?: string;
 }

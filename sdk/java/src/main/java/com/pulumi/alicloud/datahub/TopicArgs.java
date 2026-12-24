@@ -19,7 +19,7 @@ public final class TopicArgs extends com.pulumi.resources.ResourceArgs {
     public static final TopicArgs Empty = new TopicArgs();
 
     /**
-     * Comment of the datahub topic. It cannot be longer than 255 characters.
+     * Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      * 
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      * 
@@ -28,7 +28,7 @@ public final class TopicArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> comment;
 
     /**
-     * @return Comment of the datahub topic. It cannot be longer than 255 characters.
+     * @return Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
      * 
      * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
      * 
@@ -108,14 +108,14 @@ public final class TopicArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+     * The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      * 
      */
     @Import(name="recordType")
     private @Nullable Output<String> recordType;
 
     /**
-     * @return The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+     * @return The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
      * 
      */
     public Optional<Output<String>> recordType() {
@@ -168,7 +168,7 @@ public final class TopicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
          * 
          * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
          * 
@@ -181,7 +181,7 @@ public final class TopicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub topic. It cannot be longer than 255 characters. Default Value: `topic added by terraform`.
          * 
          * **Notes:** Currently `lifeCycle` can not be modified and it will be supported in the next future.
          * 
@@ -287,7 +287,7 @@ public final class TopicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class TopicArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}.
+         * @param recordType The type of this topic. Its value must be one of {BLOB, TUPLE}. For BLOB topic, data will be organized as binary and encoded by BASE64. For TUPLE topic, data has fixed schema. The default value is &#34;TUPLE&#34; with a schema {STRING}. Valid values: `TUPLE`, `BLOB`.
          * 
          * @return builder
          * 

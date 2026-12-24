@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.simpleApplicationServer
     /// 
     /// &gt; **NOTE:** Available since v1.135.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -79,7 +81,9 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `AutoRenew` is valid when the attribute is `True`.
+        /// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** The attribute `AutoRenew` is valid when the attribute is `True`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
@@ -128,6 +132,8 @@ namespace Pulumi.AliCloud.simpleApplicationServer
 
         /// <summary>
         /// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+        /// 
+        /// &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `Status` does not initiate an upgrade; change `PlanId` to upgrade the instance plan.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -185,7 +191,9 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `AutoRenew` is valid when the attribute is `True`.
+        /// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** The attribute `AutoRenew` is valid when the attribute is `True`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -234,6 +242,8 @@ namespace Pulumi.AliCloud.simpleApplicationServer
 
         /// <summary>
         /// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+        /// 
+        /// &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `Status` does not initiate an upgrade; change `PlanId` to upgrade the instance plan.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -253,7 +263,9 @@ namespace Pulumi.AliCloud.simpleApplicationServer
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`. **NOTE:** The attribute `AutoRenew` is valid when the attribute is `True`.
+        /// The auto renew period. Valid values: `1`,`3`, `6`, `12`, `24`, `36`.
+        /// 
+        /// &gt; **NOTE:** The attribute `AutoRenew` is valid when the attribute is `True`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -302,6 +314,8 @@ namespace Pulumi.AliCloud.simpleApplicationServer
 
         /// <summary>
         /// The status of the simple application server. Valid values: `Resetting`, `Running`, `Stopped`.
+        /// 
+        /// &gt; **NOTE:** `Upgrading` is an intermediate state during a plan upgrade, not a configurable target value. Changing only `Status` does not initiate an upgrade; change `PlanId` to upgrade the instance plan.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

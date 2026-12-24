@@ -30,7 +30,7 @@ class ClusterNetworkArgsDict(TypedDict):
     """
     security_group_ids: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]]
     """
-    Security group to which the cluster belongs.
+    (List) Security group to which the cluster belongs.
     """
 
 @pulumi.input_type
@@ -42,7 +42,7 @@ class ClusterNetworkArgs:
         """
         :param pulumi.Input[_builtins.str] vpc_id: VpcId to which the cluster belongs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitches: Switch to which the cluster belongs.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: Security group to which the cluster belongs.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: (List) Security group to which the cluster belongs.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         pulumi.set(__self__, "vswitches", vswitches)
@@ -77,7 +77,7 @@ class ClusterNetworkArgs:
     @pulumi.getter(name="securityGroupIds")
     def security_group_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Security group to which the cluster belongs.
+        (List) Security group to which the cluster belongs.
         """
         return pulumi.get(self, "security_group_ids")
 

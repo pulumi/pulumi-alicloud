@@ -17,14 +17,14 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
     public static final NasFileSystemState Empty = new NasFileSystemState();
 
     /**
-     * The description of nas file system.
+     * Description of the NAS file system.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of nas file system.
+     * @return Description of the NAS file system.
      * 
      */
     public Optional<Output<String>> description() {
@@ -62,14 +62,20 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The name of nas file system.
+     * Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      * 
      */
     @Import(name="nasFileSystemName")
     private @Nullable Output<String> nasFileSystemName;
 
     /**
-     * @return The name of nas file system.
+     * @return Name of the NAS file system. The file name must follow these rules:
+     * - Length: 2 to 128 English or Chinese characters.
+     * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+     * - Can include numbers, underscores (_), or hyphens (-).
      * 
      */
     public Optional<Output<String>> nasFileSystemName() {
@@ -77,14 +83,14 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of office site.
+     * Workspace ID.
      * 
      */
     @Import(name="officeSiteId")
     private @Nullable Output<String> officeSiteId;
 
     /**
-     * @return The ID of office site.
+     * @return Workspace ID.
      * 
      */
     public Optional<Output<String>> officeSiteId() {
@@ -107,18 +113,33 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+     * (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+     * @return (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
      * 
      */
     public Optional<Output<String>> status() {
         return Optional.ofNullable(this.status);
+    }
+
+    /**
+     * (String, Available since v2.8.0) The zone ID of the NAS file system.
+     * 
+     */
+    @Import(name="zoneId")
+    private @Nullable Output<String> zoneId;
+
+    /**
+     * @return (String, Available since v2.8.0) The zone ID of the NAS file system.
+     * 
+     */
+    public Optional<Output<String>> zoneId() {
+        return Optional.ofNullable(this.zoneId);
     }
 
     private NasFileSystemState() {}
@@ -131,6 +152,7 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         this.officeSiteId = $.officeSiteId;
         this.reset = $.reset;
         this.status = $.status;
+        this.zoneId = $.zoneId;
     }
 
     public static Builder builder() {
@@ -152,7 +174,7 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param description The description of nas file system.
+         * @param description Description of the NAS file system.
          * 
          * @return builder
          * 
@@ -163,7 +185,7 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param description The description of nas file system.
+         * @param description Description of the NAS file system.
          * 
          * @return builder
          * 
@@ -215,7 +237,10 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nasFileSystemName The name of nas file system.
+         * @param nasFileSystemName Name of the NAS file system. The file name must follow these rules:
+         * - Length: 2 to 128 English or Chinese characters.
+         * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+         * - Can include numbers, underscores (_), or hyphens (-).
          * 
          * @return builder
          * 
@@ -226,7 +251,10 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param nasFileSystemName The name of nas file system.
+         * @param nasFileSystemName Name of the NAS file system. The file name must follow these rules:
+         * - Length: 2 to 128 English or Chinese characters.
+         * - Must start with an uppercase or lowercase letter or a Chinese character, cannot start with http:// or https://.
+         * - Can include numbers, underscores (_), or hyphens (-).
          * 
          * @return builder
          * 
@@ -236,7 +264,7 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param officeSiteId The ID of office site.
+         * @param officeSiteId Workspace ID.
          * 
          * @return builder
          * 
@@ -247,7 +275,7 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param officeSiteId The ID of office site.
+         * @param officeSiteId Workspace ID.
          * 
          * @return builder
          * 
@@ -278,7 +306,7 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+         * @param status (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
          * 
          * @return builder
          * 
@@ -289,13 +317,34 @@ public final class NasFileSystemState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
+         * @param status (String) The status of nas file system. Valid values: `Pending`, `Running`, `Stopped`,`Deleting`, `Deleted`, `Invalid`.
          * 
          * @return builder
          * 
          */
         public Builder status(String status) {
             return status(Output.of(status));
+        }
+
+        /**
+         * @param zoneId (String, Available since v2.8.0) The zone ID of the NAS file system.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder zoneId(@Nullable Output<String> zoneId) {
+            $.zoneId = zoneId;
+            return this;
+        }
+
+        /**
+         * @param zoneId (String, Available since v2.8.0) The zone ID of the NAS file system.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder zoneId(String zoneId) {
+            return zoneId(Output.of(zoneId));
         }
 
         public NasFileSystemState build() {

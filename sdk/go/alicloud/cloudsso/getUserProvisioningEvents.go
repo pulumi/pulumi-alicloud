@@ -88,16 +88,16 @@ type GetUserProvisioningEventsArgs struct {
 
 // A collection of values returned by getUserProvisioningEvents.
 type GetUserProvisioningEventsResult struct {
-	// Directory ID
+	// (String) Directory ID
 	DirectoryId string `pulumi:"directoryId"`
-	// A list of User Provisioning Event Entries. Each element contains the following attributes:
+	// A list of User Provisioning Event Entries.
 	Events []GetUserProvisioningEventsEvent `pulumi:"events"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of User Provisioning Event IDs.
+	// (List) A list of User Provisioning Event IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the User Provisioning.
+	// (String) The ID of the User Provisioning.
 	UserProvisioningId *string `pulumi:"userProvisioningId"`
 }
 
@@ -137,12 +137,12 @@ func (o GetUserProvisioningEventsResultOutput) ToGetUserProvisioningEventsResult
 	return o
 }
 
-// Directory ID
+// (String) Directory ID
 func (o GetUserProvisioningEventsResultOutput) DirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsResult) string { return v.DirectoryId }).(pulumi.StringOutput)
 }
 
-// A list of User Provisioning Event Entries. Each element contains the following attributes:
+// A list of User Provisioning Event Entries.
 func (o GetUserProvisioningEventsResultOutput) Events() GetUserProvisioningEventsEventArrayOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsResult) []GetUserProvisioningEventsEvent { return v.Events }).(GetUserProvisioningEventsEventArrayOutput)
 }
@@ -152,7 +152,7 @@ func (o GetUserProvisioningEventsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of User Provisioning Event IDs.
+// (List) A list of User Provisioning Event IDs.
 func (o GetUserProvisioningEventsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -161,7 +161,7 @@ func (o GetUserProvisioningEventsResultOutput) OutputFile() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetUserProvisioningEventsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the User Provisioning.
+// (String) The ID of the User Provisioning.
 func (o GetUserProvisioningEventsResultOutput) UserProvisioningId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetUserProvisioningEventsResult) *string { return v.UserProvisioningId }).(pulumi.StringPtrOutput)
 }

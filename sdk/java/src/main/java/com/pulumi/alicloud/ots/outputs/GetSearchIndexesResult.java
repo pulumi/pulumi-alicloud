@@ -20,29 +20,29 @@ public final class GetSearchIndexesResult {
      */
     private String id;
     /**
-     * @return A list of search index IDs.
+     * @return (List) A list of search index IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of indexes. Each element contains the following attributes:
+     * @return A list of indexes.
      * 
      */
     private List<GetSearchIndexesIndex> indexes;
     /**
-     * @return The OTS instance name.
+     * @return (String) The OTS instance name.
      * 
      */
     private String instanceName;
     private @Nullable String nameRegex;
     /**
-     * @return A list of search index  names.
+     * @return (List) A list of search index  names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The table name of the OTS which could not be changed.
+     * @return (String) The table name of the OTS which could not be changed.
      * 
      */
     private String tableName;
@@ -56,21 +56,21 @@ public final class GetSearchIndexesResult {
         return this.id;
     }
     /**
-     * @return A list of search index IDs.
+     * @return (List) A list of search index IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of indexes. Each element contains the following attributes:
+     * @return A list of indexes.
      * 
      */
     public List<GetSearchIndexesIndex> indexes() {
         return this.indexes;
     }
     /**
-     * @return The OTS instance name.
+     * @return (String) The OTS instance name.
      * 
      */
     public String instanceName() {
@@ -80,7 +80,7 @@ public final class GetSearchIndexesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of search index  names.
+     * @return (List) A list of search index  names.
      * 
      */
     public List<String> names() {
@@ -90,7 +90,7 @@ public final class GetSearchIndexesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The table name of the OTS which could not be changed.
+     * @return (String) The table name of the OTS which could not be changed.
      * 
      */
     public String tableName() {

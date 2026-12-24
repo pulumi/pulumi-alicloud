@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.Ecs.Inputs
     public sealed class ReservedInstanceOperationLockGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The reason why the reserved instance was locked.
+        /// (String) The reason why the reserved instance was locked.
         /// </summary>
         [Input("lockReason")]
         public Input<string>? LockReason { get; set; }

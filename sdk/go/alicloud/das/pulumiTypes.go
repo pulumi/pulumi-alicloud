@@ -14,23 +14,23 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetSqlLogConfigsConfig struct {
-	// The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+	// (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
 	ColdRetention int `pulumi:"coldRetention"`
-	// Specifies whether SQL Explorer is enabled.
+	// (Bool) Specifies whether SQL Explorer is enabled.
 	Enable bool `pulumi:"enable"`
-	// The retention period of hot SQL audit logs. Unit: days.
+	// (Int) The retention period of hot SQL audit logs. Unit: days.
 	HotRetention int `pulumi:"hotRetention"`
 	// The ID of the database instance to query the SQL log configuration for.
 	InstanceId string `pulumi:"instanceId"`
-	// The configuration of log filters.
+	// (String) The configuration of log filters.
 	LogFilter string `pulumi:"logFilter"`
-	// The requested state of SQL Explorer.
+	// (Bool) The requested state of SQL Explorer.
 	RequestEnable bool `pulumi:"requestEnable"`
-	// The retention period of SQL audit logs. Unit: days.
+	// (Int) The retention period of SQL audit logs. Unit: days.
 	Retention int `pulumi:"retention"`
-	// The visible start time of SQL audit logs.
+	// (Int) The visible start time of SQL audit logs.
 	SqlLogVisibleTime int `pulumi:"sqlLogVisibleTime"`
-	// The current version of SQL audit logs.
+	// (String) The current version of SQL audit logs.
 	Version string `pulumi:"version"`
 }
 
@@ -46,23 +46,23 @@ type GetSqlLogConfigsConfigInput interface {
 }
 
 type GetSqlLogConfigsConfigArgs struct {
-	// The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+	// (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
 	ColdRetention pulumi.IntInput `pulumi:"coldRetention"`
-	// Specifies whether SQL Explorer is enabled.
+	// (Bool) Specifies whether SQL Explorer is enabled.
 	Enable pulumi.BoolInput `pulumi:"enable"`
-	// The retention period of hot SQL audit logs. Unit: days.
+	// (Int) The retention period of hot SQL audit logs. Unit: days.
 	HotRetention pulumi.IntInput `pulumi:"hotRetention"`
 	// The ID of the database instance to query the SQL log configuration for.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The configuration of log filters.
+	// (String) The configuration of log filters.
 	LogFilter pulumi.StringInput `pulumi:"logFilter"`
-	// The requested state of SQL Explorer.
+	// (Bool) The requested state of SQL Explorer.
 	RequestEnable pulumi.BoolInput `pulumi:"requestEnable"`
-	// The retention period of SQL audit logs. Unit: days.
+	// (Int) The retention period of SQL audit logs. Unit: days.
 	Retention pulumi.IntInput `pulumi:"retention"`
-	// The visible start time of SQL audit logs.
+	// (Int) The visible start time of SQL audit logs.
 	SqlLogVisibleTime pulumi.IntInput `pulumi:"sqlLogVisibleTime"`
-	// The current version of SQL audit logs.
+	// (String) The current version of SQL audit logs.
 	Version pulumi.StringInput `pulumi:"version"`
 }
 
@@ -117,17 +117,17 @@ func (o GetSqlLogConfigsConfigOutput) ToGetSqlLogConfigsConfigOutputWithContext(
 	return o
 }
 
-// The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
+// (Int) The retention period of cold SQL audit logs. Calculated as `retention - hotRetention`.
 func (o GetSqlLogConfigsConfigOutput) ColdRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) int { return v.ColdRetention }).(pulumi.IntOutput)
 }
 
-// Specifies whether SQL Explorer is enabled.
+// (Bool) Specifies whether SQL Explorer is enabled.
 func (o GetSqlLogConfigsConfigOutput) Enable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) bool { return v.Enable }).(pulumi.BoolOutput)
 }
 
-// The retention period of hot SQL audit logs. Unit: days.
+// (Int) The retention period of hot SQL audit logs. Unit: days.
 func (o GetSqlLogConfigsConfigOutput) HotRetention() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) int { return v.HotRetention }).(pulumi.IntOutput)
 }
@@ -137,27 +137,27 @@ func (o GetSqlLogConfigsConfigOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The configuration of log filters.
+// (String) The configuration of log filters.
 func (o GetSqlLogConfigsConfigOutput) LogFilter() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) string { return v.LogFilter }).(pulumi.StringOutput)
 }
 
-// The requested state of SQL Explorer.
+// (Bool) The requested state of SQL Explorer.
 func (o GetSqlLogConfigsConfigOutput) RequestEnable() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) bool { return v.RequestEnable }).(pulumi.BoolOutput)
 }
 
-// The retention period of SQL audit logs. Unit: days.
+// (Int) The retention period of SQL audit logs. Unit: days.
 func (o GetSqlLogConfigsConfigOutput) Retention() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) int { return v.Retention }).(pulumi.IntOutput)
 }
 
-// The visible start time of SQL audit logs.
+// (Int) The visible start time of SQL audit logs.
 func (o GetSqlLogConfigsConfigOutput) SqlLogVisibleTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) int { return v.SqlLogVisibleTime }).(pulumi.IntOutput)
 }
 
-// The current version of SQL audit logs.
+// (String) The current version of SQL audit logs.
 func (o GetSqlLogConfigsConfigOutput) Version() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsConfig) string { return v.Version }).(pulumi.StringOutput)
 }

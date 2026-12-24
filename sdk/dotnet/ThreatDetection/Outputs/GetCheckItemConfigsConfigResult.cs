@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetCheckItemConfigsConfigResult
     {
         /// <summary>
-        /// The ID of the check item.
+        /// (Int) The ID of the check item.
         /// </summary>
         public readonly int CheckId;
         /// <summary>
-        /// The name of the check item.
+        /// (String) The name of the check item.
         /// </summary>
         public readonly string CheckShowName;
         /// <summary>
-        /// The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+        /// (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
         /// </summary>
         public readonly string CheckType;
         /// <summary>
@@ -32,56 +32,56 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
         /// <summary>
         /// The description of the check item.
         /// </summary>
-        public readonly Outputs.GetCheckItemConfigsConfigDescriptionResult Description;
+        public readonly ImmutableArray<Outputs.GetCheckItemConfigsConfigDescriptionResult> Descriptions;
         /// <summary>
-        /// The estimated quota that will be consumed by this check item.
+        /// (Int) The estimated quota that will be consumed by this check item.
         /// </summary>
         public readonly int EstimatedCount;
         /// <summary>
-        /// The asset subtype of the cloud service. Valid values depend on `InstanceType`:
-        /// * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-        /// * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-        /// * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-        /// * `WAF`: `DOMAIN`.
-        /// * Other values: `INSTANCE`.
+        /// (String) The asset subtype of the cloud service. Valid values depend on `InstanceType`:
+        /// - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+        /// - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+        /// - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+        /// - `WAF`: `DOMAIN`.
+        /// - Other values: `INSTANCE`.
         /// </summary>
         public readonly string InstanceSubType;
         /// <summary>
-        /// The asset type of the cloud service. Valid values:
-        /// * `ECS`: Elastic Compute Service.
-        /// * `SLB`: Server Load Balancer.
-        /// * `RDS`: ApsaraDB RDS.
-        /// * `MONGODB`: ApsaraDB for MongoDB.
-        /// * `KVSTORE`: ApsaraDB for Redis.
-        /// * `ACR`: Container Registry.
-        /// * `CSK`: Container Service for Kubernetes.
-        /// * `VPC`: Virtual Private Cloud.
-        /// * `ACTIONTRAIL`: ActionTrail.
-        /// * `CDN`: Alibaba Cloud CDN.
-        /// * `CAS`: Certificate Management Service.
-        /// * `RDC`: Apsara DevOps.
-        /// * `RAM`: Resource Access Management.
-        /// * `DDOS`: Anti-DDoS.
-        /// * `WAF`: Web Application Firewall.
-        /// * `OSS`: Object Storage Service.
-        /// * `POLARDB`: PolarDB.
-        /// * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-        /// * `MSE`: Microservices Engine.
-        /// * `NAS`: File Storage NAS.
-        /// * `SDDP`: Sensitive Data Discovery and Protection.
-        /// * `EIP`: Elastic IP Address.
+        /// (String) The asset type of the cloud service. Valid values:
+        /// - `ECS`: Elastic Compute Service.
+        /// - `SLB`: Server Load Balancer.
+        /// - `RDS`: ApsaraDB RDS.
+        /// - `MONGODB`: ApsaraDB for MongoDB.
+        /// - `KVSTORE`: ApsaraDB for Redis.
+        /// - `ACR`: Container Registry.
+        /// - `CSK`: Container Service for Kubernetes.
+        /// - `VPC`: Virtual Private Cloud.
+        /// - `ACTIONTRAIL`: ActionTrail.
+        /// - `CDN`: Alibaba Cloud CDN.
+        /// - `CAS`: Certificate Management Service.
+        /// - `RDC`: Apsara DevOps.
+        /// - `RAM`: Resource Access Management.
+        /// - `DDOS`: Anti-DDoS.
+        /// - `WAF`: Web Application Firewall.
+        /// - `OSS`: Object Storage Service.
+        /// - `POLARDB`: PolarDB.
+        /// - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+        /// - `MSE`: Microservices Engine.
+        /// - `NAS`: File Storage NAS.
+        /// - `SDDP`: Sensitive Data Discovery and Protection.
+        /// - `EIP`: Elastic IP Address.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+        /// (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
         /// </summary>
         public readonly string RiskLevel;
         /// <summary>
-        /// The IDs of the sections associated with the check items.
+        /// (List) The IDs of the sections associated with the check items.
         /// </summary>
         public readonly ImmutableArray<int> SectionIds;
         /// <summary>
-        /// The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+        /// (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
         /// </summary>
         public readonly string Vendor;
 
@@ -95,7 +95,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
 
             ImmutableArray<Outputs.GetCheckItemConfigsConfigCustomConfigResult> customConfigs,
 
-            Outputs.GetCheckItemConfigsConfigDescriptionResult description,
+            ImmutableArray<Outputs.GetCheckItemConfigsConfigDescriptionResult> descriptions,
 
             int estimatedCount,
 
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
             CheckShowName = checkShowName;
             CheckType = checkType;
             CustomConfigs = customConfigs;
-            Description = description;
+            Descriptions = descriptions;
             EstimatedCount = estimatedCount;
             InstanceSubType = instanceSubType;
             InstanceType = instanceType;

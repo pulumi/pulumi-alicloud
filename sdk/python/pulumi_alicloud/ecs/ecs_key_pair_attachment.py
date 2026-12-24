@@ -30,7 +30,7 @@ class EcsKeyPairAttachmentArgs:
         :param pulumi.Input[_builtins.bool] force: Specifies whether to make the key pair effective immediately. Valid values:
         :param pulumi.Input[_builtins.str] key_name: Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
                
-               > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+               > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the SSH key pair.
         """
         pulumi.set(__self__, "instance_ids", instance_ids)
@@ -75,7 +75,7 @@ class EcsKeyPairAttachmentArgs:
         """
         Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
 
-        > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+        > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         """
         return pulumi.get(self, "key_name")
 
@@ -110,7 +110,7 @@ class _EcsKeyPairAttachmentState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The IDs of instances to which you want to bind the SSH key pair.
         :param pulumi.Input[_builtins.str] key_name: Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
                
-               > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+               > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the SSH key pair.
         """
         if force is not None:
@@ -156,7 +156,7 @@ class _EcsKeyPairAttachmentState:
         """
         Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
 
-        > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+        > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         """
         return pulumi.get(self, "key_name")
 
@@ -263,7 +263,7 @@ class EcsKeyPairAttachment(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The IDs of instances to which you want to bind the SSH key pair.
         :param pulumi.Input[_builtins.str] key_name: Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
                
-               > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+               > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the SSH key pair.
         """
         ...
@@ -400,7 +400,7 @@ class EcsKeyPairAttachment(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The IDs of instances to which you want to bind the SSH key pair.
         :param pulumi.Input[_builtins.str] key_name: Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
                
-               > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+               > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         :param pulumi.Input[_builtins.str] key_pair_name: The name of the SSH key pair.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -450,7 +450,7 @@ class EcsKeyPairAttachment(pulumi.CustomResource):
         """
         Field `key_name` has been deprecated from provider version 1.121.0. New field `key_pair_name` instead.
 
-        > **WARNING:**  If `force` set to `true`, it it will reboot instances which attached with the key pair to make key pair effective immediately.
+        > **WARNING:** If `force` is set to `true`, it will reboot instances attached with the key pair to make the key pair effective immediately.
         """
         return pulumi.get(self, "key_name")
 

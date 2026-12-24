@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult> Escalations;
         /// <summary>
-        /// The logical relationship between conditions (type=APM_COMPOSITE).
+        /// (String) The logical relationship between multiple metrics.
         /// </summary>
         public readonly string Relation;
         /// <summary>
-        /// Severity Level.
+        /// (String, Available since 待发布) Trigger severity level.
         /// </summary>
         public readonly string Severity;
         /// <summary>
-        /// Consecutive Trigger Count.
+        /// (Int) Consecutive Trigger Count.
         /// </summary>
         public readonly int Times;
 

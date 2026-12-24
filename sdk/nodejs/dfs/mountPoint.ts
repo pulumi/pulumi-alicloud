@@ -114,7 +114,7 @@ export class MountPoint extends pulumi.CustomResource {
      */
     declare public readonly aliasPrefix: pulumi.Output<string | undefined>;
     /**
-     * The creation time of the Mount point resource.
+     * (String) The creation time of the Mount point resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -126,7 +126,7 @@ export class MountPoint extends pulumi.CustomResource {
      */
     declare public readonly fileSystemId: pulumi.Output<string>;
     /**
-     * The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+     * (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
      */
     declare public /*out*/ readonly mountPointId: pulumi.Output<string>;
     /**
@@ -134,7 +134,7 @@ export class MountPoint extends pulumi.CustomResource {
      */
     declare public readonly networkType: pulumi.Output<string>;
     /**
-     * (Available since v1.242.0) The region ID of the Mount Point.
+     * (String, Available since v1.242.0) The region ID of the Mount Point.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -221,7 +221,7 @@ export interface MountPointState {
      */
     aliasPrefix?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the Mount point resource.
+     * (String) The creation time of the Mount point resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface MountPointState {
      */
     fileSystemId?: pulumi.Input<string | undefined>;
     /**
-     * The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+     * (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
      */
     mountPointId?: pulumi.Input<string | undefined>;
     /**
@@ -241,7 +241,7 @@ export interface MountPointState {
      */
     networkType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.242.0) The region ID of the Mount Point.
+     * (String, Available since v1.242.0) The region ID of the Mount Point.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**

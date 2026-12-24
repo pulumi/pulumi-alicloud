@@ -43,7 +43,7 @@ import (
 //			}
 //			exampleNetwork, err := vpc.NewNetwork(ctx, "example", &vpc.NetworkArgs{
 //				CidrBlock: pulumi.String("192.168.0.0/16"),
-//				Name:      pulumi.String("tf-testaccTsdbInstance"),
+//				Name:      pulumi.String("tf-exampleaccTsdbInstance"),
 //			})
 //			if err != nil {
 //				return err
@@ -62,7 +62,7 @@ import (
 //				InstanceStorage: pulumi.String("50"),
 //				InstanceClass:   pulumi.String("tsdb.1x.basic"),
 //				EngineType:      pulumi.String("tsdb_tsdb"),
-//				InstanceAlias:   pulumi.String("tf-testaccTsdbInstance"),
+//				InstanceAlias:   pulumi.String("tf-exampleaccTsdbInstance"),
 //			})
 //			if err != nil {
 //				return err
@@ -91,11 +91,11 @@ type Instance struct {
 	DiskCategory pulumi.StringPtrOutput `pulumi:"diskCategory"`
 	// The duration.
 	Duration pulumi.StringPtrOutput `pulumi:"duration"`
-	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 	EngineType pulumi.StringPtrOutput `pulumi:"engineType"`
 	// The alias of the instance.
 	InstanceAlias pulumi.StringPtrOutput `pulumi:"instanceAlias"`
-	// The specification of the instance.
+	// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
 	// - Following enumerative value for TSDB for InfluxDB️ standart edition:
 	// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
 	// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -123,7 +123,7 @@ type Instance struct {
 	InstanceStorage pulumi.StringOutput `pulumi:"instanceStorage"`
 	// The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
-	// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+	// (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The vswitch id.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
@@ -179,11 +179,11 @@ type instanceState struct {
 	DiskCategory *string `pulumi:"diskCategory"`
 	// The duration.
 	Duration *string `pulumi:"duration"`
-	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 	EngineType *string `pulumi:"engineType"`
 	// The alias of the instance.
 	InstanceAlias *string `pulumi:"instanceAlias"`
-	// The specification of the instance.
+	// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
 	// - Following enumerative value for TSDB for InfluxDB️ standart edition:
 	// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
 	// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -211,7 +211,7 @@ type instanceState struct {
 	InstanceStorage *string `pulumi:"instanceStorage"`
 	// The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
 	PaymentType *string `pulumi:"paymentType"`
-	// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+	// (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
 	Status *string `pulumi:"status"`
 	// The vswitch id.
 	VswitchId *string `pulumi:"vswitchId"`
@@ -226,11 +226,11 @@ type InstanceState struct {
 	DiskCategory pulumi.StringPtrInput
 	// The duration.
 	Duration pulumi.StringPtrInput
-	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 	EngineType pulumi.StringPtrInput
 	// The alias of the instance.
 	InstanceAlias pulumi.StringPtrInput
-	// The specification of the instance.
+	// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
 	// - Following enumerative value for TSDB for InfluxDB️ standart edition:
 	// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
 	// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -258,7 +258,7 @@ type InstanceState struct {
 	InstanceStorage pulumi.StringPtrInput
 	// The billing method. Valid values: `PayAsYouGo` and `Subscription`. The `PayAsYouGo` value indicates the pay-as-you-go method, and the `Subscription` value indicates the subscription method.
 	PaymentType pulumi.StringPtrInput
-	// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+	// (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
 	Status pulumi.StringPtrInput
 	// The vswitch id.
 	VswitchId pulumi.StringPtrInput
@@ -283,11 +283,11 @@ type instanceArgs struct {
 	DiskCategory *string `pulumi:"diskCategory"`
 	// The duration.
 	Duration *string `pulumi:"duration"`
-	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 	EngineType *string `pulumi:"engineType"`
 	// The alias of the instance.
 	InstanceAlias *string `pulumi:"instanceAlias"`
-	// The specification of the instance.
+	// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
 	// - Following enumerative value for TSDB for InfluxDB️ standart edition:
 	// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
 	// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -329,11 +329,11 @@ type InstanceArgs struct {
 	DiskCategory pulumi.StringPtrInput
 	// The duration.
 	Duration pulumi.StringPtrInput
-	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+	// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 	EngineType pulumi.StringPtrInput
 	// The alias of the instance.
 	InstanceAlias pulumi.StringPtrInput
-	// The specification of the instance.
+	// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
 	// - Following enumerative value for TSDB for InfluxDB️ standart edition:
 	// - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
 	// - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -469,7 +469,7 @@ func (o InstanceOutput) Duration() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.Duration }).(pulumi.StringPtrOutput)
 }
 
-// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️.
+// The engine type of instance Enumerative: `tsdbTsdb` refers to TSDB, `tsdbInfluxdb` refers to TSDB for InfluxDB️. Valid values: `tsdbInfluxdb`, `tsdbTsdb`.
 func (o InstanceOutput) EngineType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.EngineType }).(pulumi.StringPtrOutput)
 }
@@ -479,7 +479,7 @@ func (o InstanceOutput) InstanceAlias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringPtrOutput { return v.InstanceAlias }).(pulumi.StringPtrOutput)
 }
 
-// The specification of the instance.
+// The specification of the instance. Valid values: `influxdata.n1.16xlarge`, `influxdata.n1.16xlarge_ha`, `influxdata.n1.2xlarge`, `influxdata.n1.2xlarge_ha`, `influxdata.n1.4xlarge`, `influxdata.n1.4xlarge_ha`, `influxdata.n1.8xlarge`, `influxdata.n1.8xlarge_ha`, `influxdata.n1.mxlarge`, `influxdata.n1.mxlarge_ha`, `influxdata.n1.xlarge`, `influxdata.n1.xlarge_ha`, `tsdb.12x.standard`, `tsdb.1x.basic`, `tsdb.24x.standard`, `tsdb.3x.basic`, `tsdb.48x.large`, `tsdb.4x.basic`, `tsdb.96x.large`, `tsdb.iot.1x.small`.
 // - Following enumerative value for TSDB for InfluxDB️ standart edition:
 // - `influxdata.n1.mxlarge` refers to 2 CPU 8GB memory;
 // - `influxdata.n1.xlarge` refers to 4 CPU 16GB memory;
@@ -516,7 +516,7 @@ func (o InstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
+// (String) Instance status, enumerative: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`.
 func (o InstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Instance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

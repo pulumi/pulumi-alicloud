@@ -15,14 +15,14 @@ public final class FlowPipelineArgs extends com.pulumi.resources.ResourceArgs {
     public static final FlowPipelineArgs Empty = new FlowPipelineArgs();
 
     /**
-     * The pipeline definition. For more information, see the sample pipeline definition).
+     * The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      * 
      */
     @Import(name="manifest", required=true)
     private Output<String> manifest;
 
     /**
-     * @return The pipeline definition. For more information, see the sample pipeline definition).
+     * @return The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
      * 
      */
     public Output<String> manifest() {
@@ -70,7 +70,7 @@ public final class FlowPipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param manifest The pipeline definition. For more information, see the sample pipeline definition).
+         * @param manifest The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class FlowPipelineArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param manifest The pipeline definition. For more information, see the sample pipeline definition).
+         * @param manifest The pipeline definition. For more information, see the [sample pipeline definition](https://www.alibabacloud.com/help/en/pai/developer-reference/api-paiflow-2021-02-02-createpipeline).
          * 
          * @return builder
          * 

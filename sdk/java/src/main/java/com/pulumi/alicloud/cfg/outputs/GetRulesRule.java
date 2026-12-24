@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRule {
     /**
-     * @return The ID of the Alibaba Cloud account.
+     * @return (String) The ID of the Alibaba Cloud account.
      * 
      */
     private String accountId;
     /**
-     * @return The compliance package ID.
+     * @return (String) The compliance package ID.
      * 
      */
     private String compliancePackId;
@@ -30,72 +30,72 @@ public final class GetRulesRule {
      */
     private List<GetRulesRuleCompliance> compliances;
     /**
-     * @return The ARN of the Config Rule.
+     * @return (String) The ARN of the Config Rule.
      * 
      */
     private String configRuleArn;
     /**
-     * @return The ID of the Config Rule.
+     * @return (String) The ID of the Config Rule.
      * 
      */
     private String configRuleId;
     /**
-     * @return Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+     * @return Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
      * 
      */
     private String configRuleState;
     /**
-     * @return (Available since v1.124.1) A list of trigger types of config rule.
+     * @return (String, Available since v1.124.1) A list of trigger types of config rule.
      * 
      */
     private String configRuleTriggerTypes;
     /**
-     * @return The description of the Config Rule.
+     * @return (String) The description of the Config Rule.
      * 
      */
     private String description;
     /**
-     * @return Event source of the Config Rule.
+     * @return (String) Event source of the Config Rule.
      * 
      */
     private String eventSource;
     /**
-     * @return (Available since v1.124.1) The scope of exclude of resource ids.
+     * @return (String, Available since v1.124.1) The scope of exclude of resource ids.
      * 
      */
     private String excludeResourceIdsScope;
     /**
-     * @return The ID of the Config Rule.
+     * @return (String) The ID of the Config Rule.
      * 
      */
     private String id;
     /**
-     * @return The input parameters of the Config Rule.
+     * @return (Map) The input parameters of the Config Rule.
      * 
      */
     private Map<String,String> inputParameters;
     /**
-     * @return (Available since v1.124.1) The frequency of maximum execution.
+     * @return (String, Available since v1.124.1) The frequency of maximum execution.
      * 
      */
     private String maximumExecutionFrequency;
     /**
-     * @return the timestamp of the Config Rule modified.
+     * @return (String) the timestamp of the Config Rule modified.
      * 
      */
     private String modifiedTimestamp;
     /**
-     * @return (Available since v1.124.1) The scope of region ids.
+     * @return (String, Available since v1.124.1) The scope of region ids.
      * 
      */
     private String regionIdsScope;
     /**
-     * @return (Available since v1.124.1) The scope of resource group ids.
+     * @return (String, Available since v1.124.1) The scope of resource group ids.
      * 
      */
     private String resourceGroupIdsScope;
     /**
-     * @return (Available since v1.124.1) The scope of resource types.
+     * @return (List, Available since v1.124.1) The scope of resource types.
      * 
      */
     private List<String> resourceTypesScopes;
@@ -110,27 +110,27 @@ public final class GetRulesRule {
      */
     private String ruleName;
     /**
-     * @return The types of the resources to be evaluated against the rule.
+     * @return (List) The types of the resources to be evaluated against the rule.
      * 
      */
     private List<String> scopeComplianceResourceTypes;
     /**
-     * @return Rule trigger mechanism.
+     * @return (String) Rule trigger mechanism.
      * 
      */
     private String sourceDetailMessageType;
     /**
-     * @return The identifier of the managed rule or the arn of the custom function.
+     * @return (String) The identifier of the managed rule or the arn of the custom function.
      * 
      */
     private String sourceIdentifier;
     /**
-     * @return Rule execution cycle.
+     * @return (String) Rule execution cycle.
      * 
      */
     private String sourceMaximumExecutionFrequency;
     /**
-     * @return The source owner of the Config Rule.
+     * @return (String) The source owner of the Config Rule.
      * 
      */
     private String sourceOwner;
@@ -140,26 +140,26 @@ public final class GetRulesRule {
      */
     private String status;
     /**
-     * @return (Available since v1.124.1) The scope of tag key.
+     * @return (String, Available since v1.124.1) The scope of tag key.
      * 
      */
     private String tagKeyScope;
     /**
-     * @return (Available since v1.124.1) The scope of tag value.
+     * @return (String, Available since v1.124.1) The scope of tag value.
      * 
      */
     private String tagValueScope;
 
     private GetRulesRule() {}
     /**
-     * @return The ID of the Alibaba Cloud account.
+     * @return (String) The ID of the Alibaba Cloud account.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The compliance package ID.
+     * @return (String) The compliance package ID.
      * 
      */
     public String compliancePackId() {
@@ -173,98 +173,98 @@ public final class GetRulesRule {
         return this.compliances;
     }
     /**
-     * @return The ARN of the Config Rule.
+     * @return (String) The ARN of the Config Rule.
      * 
      */
     public String configRuleArn() {
         return this.configRuleArn;
     }
     /**
-     * @return The ID of the Config Rule.
+     * @return (String) The ID of the Config Rule.
      * 
      */
     public String configRuleId() {
         return this.configRuleId;
     }
     /**
-     * @return Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead.
+     * @return Field `configRuleState` has been deprecated from provider version 1.124.1. New field `status` instead. Valid values: `ACTIVE`, `DELETING`, `DELETING_RESULTS`, `EVALUATING`, `INACTIVE`.
      * 
      */
     public String configRuleState() {
         return this.configRuleState;
     }
     /**
-     * @return (Available since v1.124.1) A list of trigger types of config rule.
+     * @return (String, Available since v1.124.1) A list of trigger types of config rule.
      * 
      */
     public String configRuleTriggerTypes() {
         return this.configRuleTriggerTypes;
     }
     /**
-     * @return The description of the Config Rule.
+     * @return (String) The description of the Config Rule.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Event source of the Config Rule.
+     * @return (String) Event source of the Config Rule.
      * 
      */
     public String eventSource() {
         return this.eventSource;
     }
     /**
-     * @return (Available since v1.124.1) The scope of exclude of resource ids.
+     * @return (String, Available since v1.124.1) The scope of exclude of resource ids.
      * 
      */
     public String excludeResourceIdsScope() {
         return this.excludeResourceIdsScope;
     }
     /**
-     * @return The ID of the Config Rule.
+     * @return (String) The ID of the Config Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The input parameters of the Config Rule.
+     * @return (Map) The input parameters of the Config Rule.
      * 
      */
     public Map<String,String> inputParameters() {
         return this.inputParameters;
     }
     /**
-     * @return (Available since v1.124.1) The frequency of maximum execution.
+     * @return (String, Available since v1.124.1) The frequency of maximum execution.
      * 
      */
     public String maximumExecutionFrequency() {
         return this.maximumExecutionFrequency;
     }
     /**
-     * @return the timestamp of the Config Rule modified.
+     * @return (String) the timestamp of the Config Rule modified.
      * 
      */
     public String modifiedTimestamp() {
         return this.modifiedTimestamp;
     }
     /**
-     * @return (Available since v1.124.1) The scope of region ids.
+     * @return (String, Available since v1.124.1) The scope of region ids.
      * 
      */
     public String regionIdsScope() {
         return this.regionIdsScope;
     }
     /**
-     * @return (Available since v1.124.1) The scope of resource group ids.
+     * @return (String, Available since v1.124.1) The scope of resource group ids.
      * 
      */
     public String resourceGroupIdsScope() {
         return this.resourceGroupIdsScope;
     }
     /**
-     * @return (Available since v1.124.1) The scope of resource types.
+     * @return (List, Available since v1.124.1) The scope of resource types.
      * 
      */
     public List<String> resourceTypesScopes() {
@@ -285,35 +285,35 @@ public final class GetRulesRule {
         return this.ruleName;
     }
     /**
-     * @return The types of the resources to be evaluated against the rule.
+     * @return (List) The types of the resources to be evaluated against the rule.
      * 
      */
     public List<String> scopeComplianceResourceTypes() {
         return this.scopeComplianceResourceTypes;
     }
     /**
-     * @return Rule trigger mechanism.
+     * @return (String) Rule trigger mechanism.
      * 
      */
     public String sourceDetailMessageType() {
         return this.sourceDetailMessageType;
     }
     /**
-     * @return The identifier of the managed rule or the arn of the custom function.
+     * @return (String) The identifier of the managed rule or the arn of the custom function.
      * 
      */
     public String sourceIdentifier() {
         return this.sourceIdentifier;
     }
     /**
-     * @return Rule execution cycle.
+     * @return (String) Rule execution cycle.
      * 
      */
     public String sourceMaximumExecutionFrequency() {
         return this.sourceMaximumExecutionFrequency;
     }
     /**
-     * @return The source owner of the Config Rule.
+     * @return (String) The source owner of the Config Rule.
      * 
      */
     public String sourceOwner() {
@@ -327,14 +327,14 @@ public final class GetRulesRule {
         return this.status;
     }
     /**
-     * @return (Available since v1.124.1) The scope of tag key.
+     * @return (String, Available since v1.124.1) The scope of tag key.
      * 
      */
     public String tagKeyScope() {
         return this.tagKeyScope;
     }
     /**
-     * @return (Available since v1.124.1) The scope of tag value.
+     * @return (String, Available since v1.124.1) The scope of tag value.
      * 
      */
     public String tagValueScope() {

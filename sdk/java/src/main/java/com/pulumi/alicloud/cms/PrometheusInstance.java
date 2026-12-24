@@ -109,42 +109,50 @@ public class PrometheusInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.archiveDuration);
     }
     /**
-     * The policy for password-free read access.
+     * The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     @Export(name="authFreeReadPolicy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> authFreeReadPolicy;
 
     /**
-     * @return The policy for password-free read access.
+     * @return The policy for password-free read access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
      * 
      */
     public Output<Optional<String>> authFreeReadPolicy() {
         return Codegen.optional(this.authFreeReadPolicy);
     }
     /**
-     * The policy for password-free write access.
+     * The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      * 
      */
     @Export(name="authFreeWritePolicy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> authFreeWritePolicy;
 
     /**
-     * @return The policy for password-free write access.
+     * @return The policy for password-free write access, as a JSON string. For example: `{&#34;SourceIp&#34;:[&#34;192.168.1.0/24&#34;,&#34;172.168.2.22&#34;],&#34;SourceVpc&#34;:[&#34;vpc-xx1&#34;,&#34;vpc-xx2&#34;]}`.
+     * - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+     * - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
      * 
      */
     public Output<Optional<String>> authFreeWritePolicy() {
         return Codegen.optional(this.authFreeWritePolicy);
     }
     /**
-     * Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+     * (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+     * @return (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
      * 
      */
     public Output<String> createTime() {
@@ -179,14 +187,14 @@ public class PrometheusInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enableAuthFreeWrite);
     }
     /**
-     * Payment Type.
+     * (String) Payment Type.
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Payment Type.
+     * @return (String) Payment Type.
      * 
      */
     public Output<String> paymentType() {
@@ -207,14 +215,14 @@ public class PrometheusInstance extends com.pulumi.resources.CustomResource {
         return this.prometheusInstanceName;
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {

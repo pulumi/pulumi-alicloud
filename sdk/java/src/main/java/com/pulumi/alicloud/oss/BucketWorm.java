@@ -103,14 +103,14 @@ public class BucketWorm extends com.pulumi.resources.CustomResource {
         return this.bucket;
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -149,14 +149,14 @@ public class BucketWorm extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * The ID of the retention policy.
+     * (String) The ID of the retention policy.
      * 
      */
     @Export(name="wormId", refs={String.class}, tree="[0]")
     private Output<String> wormId;
 
     /**
-     * @return The ID of the retention policy.
+     * @return (String) The ID of the retention policy.
      * 
      */
     public Output<String> wormId() {

@@ -220,11 +220,11 @@ class _MetricStoreState:
 
         :param pulumi.Input[_builtins.bool] append_meta: Specifies whether to record the IP address of the requester. Default value: `false`.
         :param pulumi.Input[_builtins.bool] auto_split: Specifies whether to automatically split shards. Default value: `true`.
-        :param pulumi.Input[_builtins.int] create_time: The time when the MetricStore was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the MetricStore was created.
         :param pulumi.Input['MetricStoreEncryptConfArgs'] encrypt_conf: The encryption configuration. See `encrypt_conf` below.
         :param pulumi.Input[_builtins.int] hot_ttl: The data retention period in the hot storage tier, in days. Minimum value is `7`. Set to `-1` to retain data in the hot storage tier for the entire TTL.
         :param pulumi.Input[_builtins.int] infrequent_access_ttl: The data retention period in the Infrequent Access (IA) storage tier, in days. It must be greater than `60`, and `hot_ttl + infrequent_access_ttl` must not be greater than `ttl`.
-        :param pulumi.Input[_builtins.int] last_modify_time: The time when the MetricStore was last modified.
+        :param pulumi.Input[_builtins.int] last_modify_time: (Int) The time when the MetricStore was last modified.
         :param pulumi.Input[_builtins.int] max_split_shard_count: The maximum number of shards to split when auto-split is enabled. Valid values: `0` to `256`. Default value: `64`.
         :param pulumi.Input[_builtins.str] metric_store_name: The name of the MetricStore.
         :param pulumi.Input[_builtins.str] mode: The type of the MetricStore. Valid values: `standard`. Default value: `standard`.
@@ -287,7 +287,7 @@ class _MetricStoreState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the MetricStore was created.
+        (Int) The time when the MetricStore was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -335,7 +335,7 @@ class _MetricStoreState:
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the MetricStore was last modified.
+        (Int) The time when the MetricStore was last modified.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -636,11 +636,11 @@ class MetricStore(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] append_meta: Specifies whether to record the IP address of the requester. Default value: `false`.
         :param pulumi.Input[_builtins.bool] auto_split: Specifies whether to automatically split shards. Default value: `true`.
-        :param pulumi.Input[_builtins.int] create_time: The time when the MetricStore was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the MetricStore was created.
         :param pulumi.Input[Union['MetricStoreEncryptConfArgs', 'MetricStoreEncryptConfArgsDict', 'outputs.MetricStoreEncryptConf']] encrypt_conf: The encryption configuration. See `encrypt_conf` below.
         :param pulumi.Input[_builtins.int] hot_ttl: The data retention period in the hot storage tier, in days. Minimum value is `7`. Set to `-1` to retain data in the hot storage tier for the entire TTL.
         :param pulumi.Input[_builtins.int] infrequent_access_ttl: The data retention period in the Infrequent Access (IA) storage tier, in days. It must be greater than `60`, and `hot_ttl + infrequent_access_ttl` must not be greater than `ttl`.
-        :param pulumi.Input[_builtins.int] last_modify_time: The time when the MetricStore was last modified.
+        :param pulumi.Input[_builtins.int] last_modify_time: (Int) The time when the MetricStore was last modified.
         :param pulumi.Input[_builtins.int] max_split_shard_count: The maximum number of shards to split when auto-split is enabled. Valid values: `0` to `256`. Default value: `64`.
         :param pulumi.Input[_builtins.str] metric_store_name: The name of the MetricStore.
         :param pulumi.Input[_builtins.str] mode: The type of the MetricStore. Valid values: `standard`. Default value: `standard`.
@@ -719,7 +719,7 @@ class MetricStore(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the MetricStore was created.
+        (Int) The time when the MetricStore was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -751,7 +751,7 @@ class MetricStore(pulumi.CustomResource):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the MetricStore was last modified.
+        (Int) The time when the MetricStore was last modified.
         """
         return pulumi.get(self, "last_modify_time")
 

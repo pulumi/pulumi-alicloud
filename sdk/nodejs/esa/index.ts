@@ -55,6 +55,11 @@ export type EdgeContainerAppRecord = import("./edgeContainerAppRecord").EdgeCont
 export const EdgeContainerAppRecord: typeof import("./edgeContainerAppRecord").EdgeContainerAppRecord = null as any;
 utilities.lazyLoad(exports, ["EdgeContainerAppRecord"], () => require("./edgeContainerAppRecord"));
 
+export { ErrorPagesRedirectRuleArgs, ErrorPagesRedirectRuleState } from "./errorPagesRedirectRule";
+export type ErrorPagesRedirectRule = import("./errorPagesRedirectRule").ErrorPagesRedirectRule;
+export const ErrorPagesRedirectRule: typeof import("./errorPagesRedirectRule").ErrorPagesRedirectRule = null as any;
+utilities.lazyLoad(exports, ["ErrorPagesRedirectRule"], () => require("./errorPagesRedirectRule"));
+
 export { GetCacheReserveInstancesArgs, GetCacheReserveInstancesResult, GetCacheReserveInstancesOutputArgs } from "./getCacheReserveInstances";
 export const getCacheReserveInstances: typeof import("./getCacheReserveInstances").getCacheReserveInstances = null as any;
 export const getCacheReserveInstancesOutput: typeof import("./getCacheReserveInstances").getCacheReserveInstancesOutput = null as any;
@@ -84,6 +89,11 @@ export { GetRoutineCodeVersionsArgs, GetRoutineCodeVersionsResult, GetRoutineCod
 export const getRoutineCodeVersions: typeof import("./getRoutineCodeVersions").getRoutineCodeVersions = null as any;
 export const getRoutineCodeVersionsOutput: typeof import("./getRoutineCodeVersions").getRoutineCodeVersionsOutput = null as any;
 utilities.lazyLoad(exports, ["getRoutineCodeVersions","getRoutineCodeVersionsOutput"], () => require("./getRoutineCodeVersions"));
+
+export { GetSiteEnvironmentsArgs, GetSiteEnvironmentsResult, GetSiteEnvironmentsOutputArgs } from "./getSiteEnvironments";
+export const getSiteEnvironments: typeof import("./getSiteEnvironments").getSiteEnvironments = null as any;
+export const getSiteEnvironmentsOutput: typeof import("./getSiteEnvironments").getSiteEnvironmentsOutput = null as any;
+utilities.lazyLoad(exports, ["getSiteEnvironments","getSiteEnvironmentsOutput"], () => require("./getSiteEnvironments"));
 
 export { GetSitesArgs, GetSitesResult, GetSitesOutputArgs } from "./getSites";
 export const getSites: typeof import("./getSites").getSites = null as any;
@@ -250,6 +260,11 @@ export type SiteDeliveryTask = import("./siteDeliveryTask").SiteDeliveryTask;
 export const SiteDeliveryTask: typeof import("./siteDeliveryTask").SiteDeliveryTask = null as any;
 utilities.lazyLoad(exports, ["SiteDeliveryTask"], () => require("./siteDeliveryTask"));
 
+export { SiteEnvironmentArgs, SiteEnvironmentState } from "./siteEnvironment";
+export type SiteEnvironment = import("./siteEnvironment").SiteEnvironment;
+export const SiteEnvironment: typeof import("./siteEnvironment").SiteEnvironment = null as any;
+utilities.lazyLoad(exports, ["SiteEnvironment"], () => require("./siteEnvironment"));
+
 export { SiteOriginClientCertificateArgs, SiteOriginClientCertificateState } from "./siteOriginClientCertificate";
 export type SiteOriginClientCertificate = import("./siteOriginClientCertificate").SiteOriginClientCertificate;
 export const SiteOriginClientCertificate: typeof import("./siteOriginClientCertificate").SiteOriginClientCertificate = null as any;
@@ -325,6 +340,8 @@ const _module = {
                 return new EdgeContainerApp(name, <any>undefined, { urn })
             case "alicloud:esa/edgeContainerAppRecord:EdgeContainerAppRecord":
                 return new EdgeContainerAppRecord(name, <any>undefined, { urn })
+            case "alicloud:esa/errorPagesRedirectRule:ErrorPagesRedirectRule":
+                return new ErrorPagesRedirectRule(name, <any>undefined, { urn })
             case "alicloud:esa/httpIncomingRequestHeaderModificationRule:HttpIncomingRequestHeaderModificationRule":
                 return new HttpIncomingRequestHeaderModificationRule(name, <any>undefined, { urn })
             case "alicloud:esa/httpIncomingResponseHeaderModificationRule:HttpIncomingResponseHeaderModificationRule":
@@ -387,6 +404,8 @@ const _module = {
                 return new Site(name, <any>undefined, { urn })
             case "alicloud:esa/siteDeliveryTask:SiteDeliveryTask":
                 return new SiteDeliveryTask(name, <any>undefined, { urn })
+            case "alicloud:esa/siteEnvironment:SiteEnvironment":
+                return new SiteEnvironment(name, <any>undefined, { urn })
             case "alicloud:esa/siteOriginClientCertificate:SiteOriginClientCertificate":
                 return new SiteOriginClientCertificate(name, <any>undefined, { urn })
             case "alicloud:esa/transportLayerApplication:TransportLayerApplication":
@@ -422,6 +441,7 @@ pulumi.runtime.registerResourceModule("alicloud", "esa/customResponseCodeRule", 
 pulumi.runtime.registerResourceModule("alicloud", "esa/customScenePolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/edgeContainerApp", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/edgeContainerAppRecord", _module)
+pulumi.runtime.registerResourceModule("alicloud", "esa/errorPagesRedirectRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/httpIncomingRequestHeaderModificationRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/httpIncomingResponseHeaderModificationRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/httpRequestHeaderModificationRule", _module)
@@ -453,6 +473,7 @@ pulumi.runtime.registerResourceModule("alicloud", "esa/scheduledPreloadExecution
 pulumi.runtime.registerResourceModule("alicloud", "esa/scheduledPreloadJob", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/site", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/siteDeliveryTask", _module)
+pulumi.runtime.registerResourceModule("alicloud", "esa/siteEnvironment", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/siteOriginClientCertificate", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/transportLayerApplication", _module)
 pulumi.runtime.registerResourceModule("alicloud", "esa/urlObservation", _module)

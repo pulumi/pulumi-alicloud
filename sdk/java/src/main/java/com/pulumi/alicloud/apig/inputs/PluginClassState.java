@@ -47,14 +47,14 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The document of the plugin class, which describes the functions and usage of the plugin in detail.
+     * (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
      * 
      */
     @Import(name="document")
     private @Nullable Output<String> document;
 
     /**
-     * @return The document of the plugin class, which describes the functions and usage of the plugin in detail.
+     * @return (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
      * 
      */
     public Optional<Output<String>> document() {
@@ -115,7 +115,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+     * (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
      * - `Success`: The plugin class is published successfully.
      * - `Failed`: The plugin class fails to be published.
      * - `Publishing`: The plugin class is being published.
@@ -125,7 +125,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> status;
 
     /**
-     * @return The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+     * @return (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
      * - `Success`: The plugin class is published successfully.
      * - `Failed`: The plugin class fails to be published.
      * - `Publishing`: The plugin class is being published.
@@ -151,7 +151,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the plugin class. Valid values:
+     * (String) The type of the plugin class. Valid values:
      * - `Auth`: The authentication and authorization plugin.
      * - `FlowControl`: The traffic control plugin.
      * - `FlowObservation`: The traffic observation plugin.
@@ -164,7 +164,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the plugin class. Valid values:
+     * @return (String) The type of the plugin class. Valid values:
      * - `Auth`: The authentication and authorization plugin.
      * - `FlowControl`: The traffic control plugin.
      * - `FlowObservation`: The traffic observation plugin.
@@ -316,7 +316,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param document The document of the plugin class, which describes the functions and usage of the plugin in detail.
+         * @param document (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param document The document of the plugin class, which describes the functions and usage of the plugin in detail.
+         * @param document (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+         * @param status (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
          * - `Success`: The plugin class is published successfully.
          * - `Failed`: The plugin class fails to be published.
          * - `Publishing`: The plugin class is being published.
@@ -422,7 +422,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+         * @param status (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
          * - `Success`: The plugin class is published successfully.
          * - `Failed`: The plugin class fails to be published.
          * - `Publishing`: The plugin class is being published.
@@ -456,7 +456,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the plugin class. Valid values:
+         * @param type (String) The type of the plugin class. Valid values:
          * - `Auth`: The authentication and authorization plugin.
          * - `FlowControl`: The traffic control plugin.
          * - `FlowObservation`: The traffic observation plugin.
@@ -473,7 +473,7 @@ public final class PluginClassState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param type The type of the plugin class. Valid values:
+         * @param type (String) The type of the plugin class. Valid values:
          * - `Auth`: The authentication and authorization plugin.
          * - `FlowControl`: The traffic control plugin.
          * - `FlowObservation`: The traffic observation plugin.

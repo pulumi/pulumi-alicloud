@@ -16,9 +16,17 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
 
     public static final LaunchTemplateNetworkInterfacesArgs Empty = new LaunchTemplateNetworkInterfacesArgs();
 
+    /**
+     * Whether to release the ENI when the instance is released.
+     * 
+     */
     @Import(name="deleteOnRelease")
     private @Nullable Output<Boolean> deleteOnRelease;
 
+    /**
+     * @return Whether to release the ENI when the instance is released.
+     * 
+     */
     public Optional<Output<Boolean>> deleteOnRelease() {
         return Optional.ofNullable(this.deleteOnRelease);
     }
@@ -39,6 +47,21 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
     }
 
     /**
+     * The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+     * 
+     */
+    @Import(name="instanceType")
+    private @Nullable Output<String> instanceType;
+
+    /**
+     * @return The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+     * 
+     */
+    public Optional<Output<String>> instanceType() {
+        return Optional.ofNullable(this.instanceType);
+    }
+
+    /**
      * ENI name.
      * 
      */
@@ -54,14 +77,29 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
     }
 
     /**
-     * The primary private IP address of the ENI.
+     * The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+     * 
+     */
+    @Import(name="networkInterfaceTrafficMode")
+    private @Nullable Output<String> networkInterfaceTrafficMode;
+
+    /**
+     * @return The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+     * 
+     */
+    public Optional<Output<String>> networkInterfaceTrafficMode() {
+        return Optional.ofNullable(this.networkInterfaceTrafficMode);
+    }
+
+    /**
+     * The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
      * 
      */
     @Import(name="primaryIp")
     private @Nullable Output<String> primaryIp;
 
     /**
-     * @return The primary private IP address of the ENI.
+     * @return The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
      * 
      */
     public Optional<Output<String>> primaryIp() {
@@ -103,7 +141,9 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
     private LaunchTemplateNetworkInterfacesArgs(LaunchTemplateNetworkInterfacesArgs $) {
         this.deleteOnRelease = $.deleteOnRelease;
         this.description = $.description;
+        this.instanceType = $.instanceType;
         this.name = $.name;
+        this.networkInterfaceTrafficMode = $.networkInterfaceTrafficMode;
         this.primaryIp = $.primaryIp;
         this.securityGroupId = $.securityGroupId;
         this.vswitchId = $.vswitchId;
@@ -127,11 +167,23 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
             $ = new LaunchTemplateNetworkInterfacesArgs(Objects.requireNonNull(defaults));
         }
 
+        /**
+         * @param deleteOnRelease Whether to release the ENI when the instance is released.
+         * 
+         * @return builder
+         * 
+         */
         public Builder deleteOnRelease(@Nullable Output<Boolean> deleteOnRelease) {
             $.deleteOnRelease = deleteOnRelease;
             return this;
         }
 
+        /**
+         * @param deleteOnRelease Whether to release the ENI when the instance is released.
+         * 
+         * @return builder
+         * 
+         */
         public Builder deleteOnRelease(Boolean deleteOnRelease) {
             return deleteOnRelease(Output.of(deleteOnRelease));
         }
@@ -158,6 +210,27 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
         }
 
         /**
+         * @param instanceType The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder instanceType(@Nullable Output<String> instanceType) {
+            $.instanceType = instanceType;
+            return this;
+        }
+
+        /**
+         * @param instanceType The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder instanceType(String instanceType) {
+            return instanceType(Output.of(instanceType));
+        }
+
+        /**
          * @param name ENI name.
          * 
          * @return builder
@@ -179,7 +252,28 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param primaryIp The primary private IP address of the ENI.
+         * @param networkInterfaceTrafficMode The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkInterfaceTrafficMode(@Nullable Output<String> networkInterfaceTrafficMode) {
+            $.networkInterfaceTrafficMode = networkInterfaceTrafficMode;
+            return this;
+        }
+
+        /**
+         * @param networkInterfaceTrafficMode The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder networkInterfaceTrafficMode(String networkInterfaceTrafficMode) {
+            return networkInterfaceTrafficMode(Output.of(networkInterfaceTrafficMode));
+        }
+
+        /**
+         * @param primaryIp The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
          * 
          * @return builder
          * 
@@ -190,7 +284,7 @@ public final class LaunchTemplateNetworkInterfacesArgs extends com.pulumi.resour
         }
 
         /**
-         * @param primaryIp The primary private IP address of the ENI.
+         * @param primaryIp The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
          * 
          * @return builder
          * 

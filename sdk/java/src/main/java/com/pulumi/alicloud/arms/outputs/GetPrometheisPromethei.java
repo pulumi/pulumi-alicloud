@@ -12,72 +12,72 @@ import java.util.Objects;
 @CustomType
 public final class GetPrometheisPromethei {
     /**
-     * @return The token used to access the data source.
+     * @return (String) The token used to access the data source.
      * 
      */
     private String authToken;
     /**
-     * @return The ID of the cluster.
+     * @return (String) The ID of the cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     private String clusterName;
     /**
-     * @return The type of the cluster.
+     * @return (String) The type of the cluster.
      * 
      */
     private String clusterType;
     /**
-     * @return The ID of the Grafana workspace.
+     * @return (String) The ID of the Grafana workspace.
      * 
      */
     private String grafanaInstanceId;
     /**
-     * @return Http api public network address.
+     * @return (String) Http api public network address.
      * 
      */
     private String httpApiInterUrl;
     /**
-     * @return Http api intranet address.
+     * @return (String) Http api intranet address.
      * 
      */
     private String httpApiIntraUrl;
     /**
-     * @return The ID of the Prometheus.
+     * @return (String) The ID of the Prometheus.
      * 
      */
     private String id;
     /**
-     * @return PushGateway public network Url.
+     * @return (String) PushGateway public network Url.
      * 
      */
     private String pushGateWayInterUrl;
     /**
-     * @return PushGateway intranet Url.
+     * @return (String) PushGateway intranet Url.
      * 
      */
     private String pushGateWayIntraUrl;
     /**
-     * @return Public Url of remoteRead.
+     * @return (String) Public Url of remoteRead.
      * 
      */
     private String remoteReadInterUrl;
     /**
-     * @return RemoteRead intranet Url.
+     * @return (String) RemoteRead intranet Url.
      * 
      */
     private String remoteReadIntraUrl;
     /**
-     * @return RemoteWrite public Url.
+     * @return (String) RemoteWrite public Url.
      * 
      */
     private String remoteWriteInterUrl;
     /**
-     * @return RemoteWrite Intranet Url.
+     * @return (String) RemoteWrite Intranet Url.
      * 
      */
     private String remoteWriteIntraUrl;
@@ -87,12 +87,12 @@ public final class GetPrometheisPromethei {
      */
     private String resourceGroupId;
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The child instance json string of the globalView instance.
+     * @return (String) The child instance json string of the globalView instance.
      * 
      */
     private String subClustersJson;
@@ -102,110 +102,110 @@ public final class GetPrometheisPromethei {
      */
     private Map<String,String> tags;
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     private String vswitchId;
 
     private GetPrometheisPromethei() {}
     /**
-     * @return The token used to access the data source.
+     * @return (String) The token used to access the data source.
      * 
      */
     public String authToken() {
         return this.authToken;
     }
     /**
-     * @return The ID of the cluster.
+     * @return (String) The ID of the cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The name of the cluster.
+     * @return (String) The name of the cluster.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
     /**
-     * @return The type of the cluster.
+     * @return (String) The type of the cluster.
      * 
      */
     public String clusterType() {
         return this.clusterType;
     }
     /**
-     * @return The ID of the Grafana workspace.
+     * @return (String) The ID of the Grafana workspace.
      * 
      */
     public String grafanaInstanceId() {
         return this.grafanaInstanceId;
     }
     /**
-     * @return Http api public network address.
+     * @return (String) Http api public network address.
      * 
      */
     public String httpApiInterUrl() {
         return this.httpApiInterUrl;
     }
     /**
-     * @return Http api intranet address.
+     * @return (String) Http api intranet address.
      * 
      */
     public String httpApiIntraUrl() {
         return this.httpApiIntraUrl;
     }
     /**
-     * @return The ID of the Prometheus.
+     * @return (String) The ID of the Prometheus.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return PushGateway public network Url.
+     * @return (String) PushGateway public network Url.
      * 
      */
     public String pushGateWayInterUrl() {
         return this.pushGateWayInterUrl;
     }
     /**
-     * @return PushGateway intranet Url.
+     * @return (String) PushGateway intranet Url.
      * 
      */
     public String pushGateWayIntraUrl() {
         return this.pushGateWayIntraUrl;
     }
     /**
-     * @return Public Url of remoteRead.
+     * @return (String) Public Url of remoteRead.
      * 
      */
     public String remoteReadInterUrl() {
         return this.remoteReadInterUrl;
     }
     /**
-     * @return RemoteRead intranet Url.
+     * @return (String) RemoteRead intranet Url.
      * 
      */
     public String remoteReadIntraUrl() {
         return this.remoteReadIntraUrl;
     }
     /**
-     * @return RemoteWrite public Url.
+     * @return (String) RemoteWrite public Url.
      * 
      */
     public String remoteWriteInterUrl() {
         return this.remoteWriteInterUrl;
     }
     /**
-     * @return RemoteWrite Intranet Url.
+     * @return (String) RemoteWrite Intranet Url.
      * 
      */
     public String remoteWriteIntraUrl() {
@@ -219,14 +219,14 @@ public final class GetPrometheisPromethei {
         return this.resourceGroupId;
     }
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The child instance json string of the globalView instance.
+     * @return (String) The child instance json string of the globalView instance.
      * 
      */
     public String subClustersJson() {
@@ -240,14 +240,14 @@ public final class GetPrometheisPromethei {
         return this.tags;
     }
     /**
-     * @return The ID of the VPC.
+     * @return (String) The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The ID of the vSwitch.
+     * @return (String) The ID of the vSwitch.
      * 
      */
     public String vswitchId() {

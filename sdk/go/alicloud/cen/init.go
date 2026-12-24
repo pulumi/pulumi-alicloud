@@ -83,6 +83,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &TransitRouterRouteTableAssociation{}
 	case "alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation":
 		r = &TransitRouterRouteTablePropagation{}
+	case "alicloud:cen/transitRouterService:TransitRouterService":
+		r = &TransitRouterService{}
 	case "alicloud:cen/transitRouterVbrAttachment:TransitRouterVbrAttachment":
 		r = &TransitRouterVbrAttachment{}
 	case "alicloud:cen/transitRouterVpcAttachment:TransitRouterVpcAttachment":
@@ -257,6 +259,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"cen/transitRouterRouteTablePropagation",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"cen/transitRouterService",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

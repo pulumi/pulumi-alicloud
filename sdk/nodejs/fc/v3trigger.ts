@@ -154,7 +154,7 @@ export class V3Trigger extends pulumi.CustomResource {
     }
 
     /**
-     * Creation time
+     * (String) Creation time
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -168,13 +168,13 @@ export class V3Trigger extends pulumi.CustomResource {
     /**
      * (Available since v1.234.0) HTTP trigger information
      */
-    declare public /*out*/ readonly httpTrigger: pulumi.Output<outputs.fc.V3TriggerHttpTrigger>;
+    declare public /*out*/ readonly httpTriggers: pulumi.Output<outputs.fc.V3TriggerHttpTrigger[]>;
     /**
      * The role required by the event source (such as OSS) to call the function.
      */
     declare public readonly invocationRole: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.234.0) The last modified time of the trigger
+     * (String, Available since v1.234.0) The last modified time of the trigger
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
@@ -186,19 +186,19 @@ export class V3Trigger extends pulumi.CustomResource {
      */
     declare public readonly sourceArn: pulumi.Output<string>;
     /**
-     * The state of the trigger
+     * (String) The state of the trigger
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * (Available since v1.234.0) Resource identity of the function
+     * (String, Available since v1.234.0) Resource identity of the function
      */
     declare public /*out*/ readonly targetArn: pulumi.Output<string>;
     /**
-     * Trigger configuration. The configuration varies for different types of triggers.
+     * The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
      */
     declare public readonly triggerConfig: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.234.0) Trigger ID
+     * (String, Available since v1.234.0) Trigger ID
      */
     declare public /*out*/ readonly triggerId: pulumi.Output<string>;
     /**
@@ -206,7 +206,7 @@ export class V3Trigger extends pulumi.CustomResource {
      */
     declare public readonly triggerName: pulumi.Output<string>;
     /**
-     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      */
     declare public readonly triggerType: pulumi.Output<string>;
 
@@ -226,7 +226,7 @@ export class V3Trigger extends pulumi.CustomResource {
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["description"] = state?.description;
             resourceInputs["functionName"] = state?.functionName;
-            resourceInputs["httpTrigger"] = state?.httpTrigger;
+            resourceInputs["httpTriggers"] = state?.httpTriggers;
             resourceInputs["invocationRole"] = state?.invocationRole;
             resourceInputs["lastModifiedTime"] = state?.lastModifiedTime;
             resourceInputs["qualifier"] = state?.qualifier;
@@ -257,7 +257,7 @@ export class V3Trigger extends pulumi.CustomResource {
             resourceInputs["triggerName"] = args?.triggerName;
             resourceInputs["triggerType"] = args?.triggerType;
             resourceInputs["createTime"] = undefined /*out*/;
-            resourceInputs["httpTrigger"] = undefined /*out*/;
+            resourceInputs["httpTriggers"] = undefined /*out*/;
             resourceInputs["lastModifiedTime"] = undefined /*out*/;
             resourceInputs["status"] = undefined /*out*/;
             resourceInputs["targetArn"] = undefined /*out*/;
@@ -273,7 +273,7 @@ export class V3Trigger extends pulumi.CustomResource {
  */
 export interface V3TriggerState {
     /**
-     * Creation time
+     * (String) Creation time
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -287,13 +287,13 @@ export interface V3TriggerState {
     /**
      * (Available since v1.234.0) HTTP trigger information
      */
-    httpTrigger?: pulumi.Input<inputs.fc.V3TriggerHttpTrigger | undefined>;
+    httpTriggers?: pulumi.Input<pulumi.Input<inputs.fc.V3TriggerHttpTrigger>[] | undefined>;
     /**
      * The role required by the event source (such as OSS) to call the function.
      */
     invocationRole?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) The last modified time of the trigger
+     * (String, Available since v1.234.0) The last modified time of the trigger
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**
@@ -305,19 +305,19 @@ export interface V3TriggerState {
      */
     sourceArn?: pulumi.Input<string | undefined>;
     /**
-     * The state of the trigger
+     * (String) The state of the trigger
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) Resource identity of the function
+     * (String, Available since v1.234.0) Resource identity of the function
      */
     targetArn?: pulumi.Input<string | undefined>;
     /**
-     * Trigger configuration. The configuration varies for different types of triggers.
+     * The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
      */
     triggerConfig?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.234.0) Trigger ID
+     * (String, Available since v1.234.0) Trigger ID
      */
     triggerId?: pulumi.Input<string | undefined>;
     /**
@@ -325,7 +325,7 @@ export interface V3TriggerState {
      */
     triggerName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      */
     triggerType?: pulumi.Input<string | undefined>;
 }
@@ -355,7 +355,7 @@ export interface V3TriggerArgs {
      */
     sourceArn?: pulumi.Input<string | undefined>;
     /**
-     * Trigger configuration. The configuration varies for different types of triggers.
+     * The configuration of the trigger, in JSON format. The keys depend on `triggerType`:
      */
     triggerConfig?: pulumi.Input<string | undefined>;
     /**
@@ -363,7 +363,7 @@ export interface V3TriggerArgs {
      */
     triggerName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      */
     triggerType: pulumi.Input<string>;
 }

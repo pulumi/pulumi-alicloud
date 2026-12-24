@@ -72,21 +72,21 @@ type GetSourcesArgs struct {
 // A collection of values returned by getSources.
 type GetSourcesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the gateway instance.
+	// (String) The ID of the gateway instance.
 	GatewayId *string `pulumi:"gatewayId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Source IDs.
+	// (List) A list of Source IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Sources.
+	// (List) A list of name of Sources.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group.
+	// (String) The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// A list of Source Entries. Each element contains the following attributes:
+	// A list of Source Entries.
 	Sources []GetSourcesSource `pulumi:"sources"`
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The type of the source.
+	// (String) The type of the source.
 	Type *string `pulumi:"type"`
 }
 
@@ -136,7 +136,7 @@ func (o GetSourcesResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetSourcesResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the gateway instance.
+// (String) The ID of the gateway instance.
 func (o GetSourcesResultOutput) GatewayId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSourcesResult) *string { return v.GatewayId }).(pulumi.StringPtrOutput)
 }
@@ -146,7 +146,7 @@ func (o GetSourcesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSourcesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Source IDs.
+// (List) A list of Source IDs.
 func (o GetSourcesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSourcesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -155,7 +155,7 @@ func (o GetSourcesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSourcesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Sources.
+// (List) A list of name of Sources.
 func (o GetSourcesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSourcesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -164,17 +164,17 @@ func (o GetSourcesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSourcesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group.
+// (String) The ID of the resource group.
 func (o GetSourcesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSourcesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Source Entries. Each element contains the following attributes:
+// A list of Source Entries.
 func (o GetSourcesResultOutput) Sources() GetSourcesSourceArrayOutput {
 	return o.ApplyT(func(v GetSourcesResult) []GetSourcesSource { return v.Sources }).(GetSourcesSourceArrayOutput)
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The type of the source.
+// (String) The type of the source.
 func (o GetSourcesResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSourcesResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }

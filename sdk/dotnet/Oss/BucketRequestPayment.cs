@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string> Bucket { get; private set; } = null!;
 
         /// <summary>
-        /// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        /// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         /// </summary>
         [Output("payer")]
         public Output<string> Payer { get; private set; } = null!;
@@ -134,7 +134,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string> Bucket { get; set; } = null!;
 
         /// <summary>
-        /// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        /// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         /// </summary>
         [Input("payer")]
         public Input<string>? Payer { get; set; }
@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? Bucket { get; set; }
 
         /// <summary>
-        /// The payer of the request and traffic fees.Valid values: BucketOwner: request and traffic fees are paid by the bucket owner. Requester: request and traffic fees are paid by the requester.
+        /// The payer of the request and traffic fees.Valid values: `BucketOwner`, `Requester`. Requester: request and traffic fees are paid by the requester.
         /// </summary>
         [Input("payer")]
         public Input<string>? Payer { get; set; }

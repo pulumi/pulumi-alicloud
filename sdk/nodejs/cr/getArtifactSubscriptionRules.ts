@@ -75,24 +75,24 @@ export interface GetArtifactSubscriptionRulesResult {
      */
     readonly id: string;
     /**
-     * A list of Artifact Subscription Rule IDs.
+     * (List) A list of Artifact Subscription Rule IDs.
      */
     readonly ids: string[];
     /**
-     * Instance ID.
+     * (String) Instance ID.
      */
     readonly instanceId: string;
     /**
-     * Namespace name.
+     * (String) Namespace name.
      */
     readonly namespaceName?: string;
     readonly outputFile?: string;
     /**
-     * Repository name.
+     * (String) Repository name.
      */
     readonly repoName?: string;
     /**
-     * A list of Artifact Subscription Rule Entries. Each element contains the following attributes:
+     * A list of Artifact Subscription Rule Entries.
      */
     readonly rules: outputs.cr.GetArtifactSubscriptionRulesRule[];
 }

@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetBackupsResult {
     /**
-     * @return Backup Id.
+     * @return (String) Backup Id.
      * 
      */
     private @Nullable String backupId;
     /**
-     * @return A list of Backup Entries. Each element contains the following attributes:
+     * @return A list of Backup Entries.
      * 
      */
     private List<GetBackupsBackup> backups;
@@ -34,7 +34,7 @@ public final class GetBackupsResult {
      */
     private String id;
     /**
-     * @return A list of Backup IDs.
+     * @return (List) A list of Backup IDs.
      * 
      */
     private List<String> ids;
@@ -43,14 +43,14 @@ public final class GetBackupsResult {
 
     private GetBackupsResult() {}
     /**
-     * @return Backup Id.
+     * @return (String) Backup Id.
      * 
      */
     public Optional<String> backupId() {
         return Optional.ofNullable(this.backupId);
     }
     /**
-     * @return A list of Backup Entries. Each element contains the following attributes:
+     * @return A list of Backup Entries.
      * 
      */
     public List<GetBackupsBackup> backups() {
@@ -73,7 +73,7 @@ public final class GetBackupsResult {
         return this.id;
     }
     /**
-     * @return A list of Backup IDs.
+     * @return (List) A list of Backup IDs.
      * 
      */
     public List<String> ids() {

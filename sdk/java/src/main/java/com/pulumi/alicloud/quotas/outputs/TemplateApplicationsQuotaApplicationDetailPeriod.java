@@ -13,26 +13,26 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TemplateApplicationsQuotaApplicationDetailPeriod {
     /**
-     * @return Quota calculation cycle unit.
+     * @return (String) Quota calculation cycle unit.
      * 
      */
     private @Nullable String periodUnit;
     /**
-     * @return The quota calculation period value.
+     * @return (Int) The quota calculation period value.
      * 
      */
     private @Nullable Integer periodValue;
 
     private TemplateApplicationsQuotaApplicationDetailPeriod() {}
     /**
-     * @return Quota calculation cycle unit.
+     * @return (String) Quota calculation cycle unit.
      * 
      */
     public Optional<String> periodUnit() {
         return Optional.ofNullable(this.periodUnit);
     }
     /**
-     * @return The quota calculation period value.
+     * @return (Int) The quota calculation period value.
      * 
      */
     public Optional<Integer> periodValue() {

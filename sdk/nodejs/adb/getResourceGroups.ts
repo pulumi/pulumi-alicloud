@@ -61,15 +61,15 @@ export interface GetResourceGroupsArgs {
  */
 export interface GetResourceGroupsResult {
     /**
-     * DB cluster id.
+     * (String) DB cluster id.
      */
     readonly dbClusterId: string;
     /**
-     * The name of the resource pool.
+     * (String) The name of the resource pool.
      */
     readonly groupName?: string;
     /**
-     * A list of Resource Group Entries. Each element contains the following attributes:
+     * A list of Resource Group Entries.
      */
     readonly groups: outputs.adb.GetResourceGroupsGroup[];
     /**

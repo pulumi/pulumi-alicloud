@@ -7,7 +7,7 @@ import * as utilities from "../utilities";
 /**
  * Provides a Chatbot Publish Task resource.
  *
- * For information about Chatbot Publish Task and how to use it, see [What is Publish Task](https://help.aliyun.com/document_detail/433996.html).
+ * For information about Chatbot Publish Task and how to use it, see [CreateInstancePublishTask API](https://next.api.alibabacloud.com/document/Chatbot/2022-04-08/CreateInstancePublishTask).
  *
  * > **NOTE:** Available since v1.203.0.
  *
@@ -84,7 +84,7 @@ export class PublishTask extends pulumi.CustomResource {
      */
     declare public readonly bizType: pulumi.Output<string>;
     /**
-     * UTC time of task creation
+     * (String) UTC time of task creation
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -92,11 +92,11 @@ export class PublishTask extends pulumi.CustomResource {
      */
     declare public readonly dataIdLists: pulumi.Output<string[] | undefined>;
     /**
-     * UTC time for task modification
+     * (String) UTC time for task modification
      */
     declare public /*out*/ readonly modifyTime: pulumi.Output<string>;
     /**
-     * The status of the task.
+     * (String) The status of the task.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -149,7 +149,7 @@ export interface PublishTaskState {
      */
     bizType?: pulumi.Input<string | undefined>;
     /**
-     * UTC time of task creation
+     * (String) UTC time of task creation
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -157,11 +157,11 @@ export interface PublishTaskState {
      */
     dataIdLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * UTC time for task modification
+     * (String) UTC time for task modification
      */
     modifyTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the task.
+     * (String) The status of the task.
      */
     status?: pulumi.Input<string | undefined>;
 }

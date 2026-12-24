@@ -13,50 +13,50 @@ import java.util.Objects;
 @CustomType
 public final class GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange {
     /**
-     * @return The effective days of the week.
+     * @return (List) The effective days of the week.
      * 
      */
     private List<Integer> dayInWeeks;
     /**
-     * @return The end time in minutes.
+     * @return (Int) The end time in minutes.
      * 
      */
     private Integer endTimeInMinute;
     /**
-     * @return The start time in minutes.
+     * @return (Int) The start time in minutes.
      * 
      */
     private Integer startTimeInMinute;
     /**
-     * @return The time zone, such as Asia/Shanghai.
+     * @return (String) The time zone, such as Asia/Shanghai.
      * 
      */
     private String timeZone;
 
     private GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRange() {}
     /**
-     * @return The effective days of the week.
+     * @return (List) The effective days of the week.
      * 
      */
     public List<Integer> dayInWeeks() {
         return this.dayInWeeks;
     }
     /**
-     * @return The end time in minutes.
+     * @return (Int) The end time in minutes.
      * 
      */
     public Integer endTimeInMinute() {
         return this.endTimeInMinute;
     }
     /**
-     * @return The start time in minutes.
+     * @return (Int) The start time in minutes.
      * 
      */
     public Integer startTimeInMinute() {
         return this.startTimeInMinute;
     }
     /**
-     * @return The time zone, such as Asia/Shanghai.
+     * @return (String) The time zone, such as Asia/Shanghai.
      * 
      */
     public String timeZone() {

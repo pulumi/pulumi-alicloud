@@ -49,14 +49,26 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The associated instance type.
+     * The type of the associated cloud resource. Supported values:
+     * - `EcsInstance`: VPC-type ECS instance (default).
+     * - `SlbInstance`: VPC-type CLB instance.
+     * - `Nat`: NAT gateway.
+     * - `HaVip`: High-availability virtual IP address.
+     * - `NetworkInterface`: Secondary elastic network interface.
+     * - `IpAddress`: IP address.
      * 
      */
     @Import(name="associatedInstanceType")
     private @Nullable Output<String> associatedInstanceType;
 
     /**
-     * @return The associated instance type.
+     * @return The type of the associated cloud resource. Supported values:
+     * - `EcsInstance`: VPC-type ECS instance (default).
+     * - `SlbInstance`: VPC-type CLB instance.
+     * - `Nat`: NAT gateway.
+     * - `HaVip`: High-availability virtual IP address.
+     * - `NetworkInterface`: Secondary elastic network interface.
+     * - `IpAddress`: IP address.
      * 
      */
     public Optional<Output<String>> associatedInstanceType() {
@@ -109,14 +121,14 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+     * The include reservation data.
      * 
      */
     @Import(name="includeReservationData")
     private @Nullable Output<Boolean> includeReservationData;
 
     /**
-     * @return The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+     * @return The include reservation data.
      * 
      */
     public Optional<Output<Boolean>> includeReservationData() {
@@ -139,6 +151,8 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * Field `ipAddresses` has been deprecated. Please use `ipAddress` instead.
+     * 
      * @deprecated Field &#39;ip_addresses&#39; has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute &#39;ip_address&#39; instead.
      * 
      */
@@ -147,6 +161,8 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
     private @Nullable Output<List<String>> ipAddresses;
 
     /**
+     * @return Field `ipAddresses` has been deprecated. Please use `ipAddress` instead.
+     * 
      * @deprecated Field &#39;ip_addresses&#39; has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute &#39;ip_address&#39; instead.
      * 
      */
@@ -261,14 +277,14 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+     * The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+     * @return The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
      * 
      */
     public Optional<Output<String>> status() {
@@ -278,12 +294,16 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * A mapping of tags to assign to the resource.
      * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
+     * 
      */
     @Import(name="tags")
     private @Nullable Output<Map<String,String>> tags;
 
     /**
      * @return A mapping of tags to assign to the resource.
+     * 
+     * The following arguments will be discarded. Please use new fields as soon as possible:
      * 
      */
     public Optional<Output<Map<String,String>>> tags() {
@@ -374,7 +394,13 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param associatedInstanceType The associated instance type.
+         * @param associatedInstanceType The type of the associated cloud resource. Supported values:
+         * - `EcsInstance`: VPC-type ECS instance (default).
+         * - `SlbInstance`: VPC-type CLB instance.
+         * - `Nat`: NAT gateway.
+         * - `HaVip`: High-availability virtual IP address.
+         * - `NetworkInterface`: Secondary elastic network interface.
+         * - `IpAddress`: IP address.
          * 
          * @return builder
          * 
@@ -385,7 +411,13 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param associatedInstanceType The associated instance type.
+         * @param associatedInstanceType The type of the associated cloud resource. Supported values:
+         * - `EcsInstance`: VPC-type ECS instance (default).
+         * - `SlbInstance`: VPC-type CLB instance.
+         * - `Nat`: NAT gateway.
+         * - `HaVip`: High-availability virtual IP address.
+         * - `NetworkInterface`: Secondary elastic network interface.
+         * - `IpAddress`: IP address.
          * 
          * @return builder
          * 
@@ -468,7 +500,7 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param includeReservationData The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+         * @param includeReservationData The include reservation data.
          * 
          * @return builder
          * 
@@ -479,7 +511,7 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param includeReservationData The include reservation data. Valid values: `BGP` and `BGP_PRO`.
+         * @param includeReservationData The include reservation data.
          * 
          * @return builder
          * 
@@ -510,6 +542,8 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
+         * @param ipAddresses Field `ipAddresses` has been deprecated. Please use `ipAddress` instead.
+         * 
          * @return builder
          * 
          * @deprecated Field &#39;ip_addresses&#39; has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute &#39;ip_address&#39; instead.
@@ -522,6 +556,8 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
+         * @param ipAddresses Field `ipAddresses` has been deprecated. Please use `ipAddress` instead.
+         * 
          * @return builder
          * 
          * @deprecated Field &#39;ip_addresses&#39; has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute &#39;ip_address&#39; instead.
@@ -533,6 +569,8 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
+         * @param ipAddresses Field `ipAddresses` has been deprecated. Please use `ipAddress` instead.
+         * 
          * @return builder
          * 
          * @deprecated Field &#39;ip_addresses&#39; has been deprecated from provider version 1.126.0 and it will be removed in the future version. Please use the new attribute &#39;ip_address&#39; instead.
@@ -691,7 +729,7 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+         * @param status The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
          * 
          * @return builder
          * 
@@ -702,7 +740,7 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the EIP. Valid values:  `Associating`: The EIP is being associated. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
+         * @param status The status of the EIP. Valid values:  `Associating`, `Available`, `InUse`, `Unassociating`. `Unassociating`: The EIP is being disassociated. `InUse`: The EIP is allocated. `Available`:The EIP is available.
          * 
          * @return builder
          * 
@@ -714,6 +752,8 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param tags A mapping of tags to assign to the resource.
          * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
+         * 
          * @return builder
          * 
          */
@@ -724,6 +764,8 @@ public final class GetEipAddressesArgs extends com.pulumi.resources.InvokeArgs {
 
         /**
          * @param tags A mapping of tags to assign to the resource.
+         * 
+         * The following arguments will be discarded. Please use new fields as soon as possible:
          * 
          * @return builder
          * 

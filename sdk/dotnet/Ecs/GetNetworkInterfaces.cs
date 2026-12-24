@@ -117,23 +117,6 @@ namespace Pulumi.AliCloud.Ecs
         ///     };
         /// });
         /// ```
-        /// 
-        /// ## Argument Reference
-        /// 
-        /// The following arguments are supported:
-        /// 
-        /// * `Ids` - (Optional)  A list of ENI IDs.
-        /// * `NameRegex` - (Optional) A regex string to filter results by ENI name.
-        /// * `VpcId` - (Optional) The VPC ID linked to ENIs.
-        /// * `VswitchId` - (Optional) The vSwitch ID linked to ENIs.
-        /// * `PrivateIp` - (Optional) The primary private IP address of the ENI.
-        /// * `SecurityGroupId` - (Optional) The security group ID linked to ENIs.
-        /// * `Name` - (Optional) The name of the ENIs.
-        /// * `Type` - (Optional) The type of ENIs, Only support for "Primary" or "Secondary".
-        /// * `InstanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-        /// * `Tags` - (Optional) A map of tags assigned to ENIs.
-        /// * `OutputFile` - (Optional) The name of output file that saves the filter results.
-        /// * `ResourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
         /// </summary>
         public static Task<GetNetworkInterfacesResult> InvokeAsync(GetNetworkInterfacesArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetNetworkInterfacesResult>("alicloud:ecs/getNetworkInterfaces:getNetworkInterfaces", args ?? new GetNetworkInterfacesArgs(), options.WithDefaults());
@@ -244,23 +227,6 @@ namespace Pulumi.AliCloud.Ecs
         ///     };
         /// });
         /// ```
-        /// 
-        /// ## Argument Reference
-        /// 
-        /// The following arguments are supported:
-        /// 
-        /// * `Ids` - (Optional)  A list of ENI IDs.
-        /// * `NameRegex` - (Optional) A regex string to filter results by ENI name.
-        /// * `VpcId` - (Optional) The VPC ID linked to ENIs.
-        /// * `VswitchId` - (Optional) The vSwitch ID linked to ENIs.
-        /// * `PrivateIp` - (Optional) The primary private IP address of the ENI.
-        /// * `SecurityGroupId` - (Optional) The security group ID linked to ENIs.
-        /// * `Name` - (Optional) The name of the ENIs.
-        /// * `Type` - (Optional) The type of ENIs, Only support for "Primary" or "Secondary".
-        /// * `InstanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-        /// * `Tags` - (Optional) A map of tags assigned to ENIs.
-        /// * `OutputFile` - (Optional) The name of output file that saves the filter results.
-        /// * `ResourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
         /// </summary>
         public static Output<GetNetworkInterfacesResult> Invoke(GetNetworkInterfacesInvokeArgs? args = null, InvokeOptions? options = null)
             => global::Pulumi.Deployment.Instance.Invoke<GetNetworkInterfacesResult>("alicloud:ecs/getNetworkInterfaces:getNetworkInterfaces", args ?? new GetNetworkInterfacesInvokeArgs(), options.WithDefaults());
@@ -371,23 +337,6 @@ namespace Pulumi.AliCloud.Ecs
         ///     };
         /// });
         /// ```
-        /// 
-        /// ## Argument Reference
-        /// 
-        /// The following arguments are supported:
-        /// 
-        /// * `Ids` - (Optional)  A list of ENI IDs.
-        /// * `NameRegex` - (Optional) A regex string to filter results by ENI name.
-        /// * `VpcId` - (Optional) The VPC ID linked to ENIs.
-        /// * `VswitchId` - (Optional) The vSwitch ID linked to ENIs.
-        /// * `PrivateIp` - (Optional) The primary private IP address of the ENI.
-        /// * `SecurityGroupId` - (Optional) The security group ID linked to ENIs.
-        /// * `Name` - (Optional) The name of the ENIs.
-        /// * `Type` - (Optional) The type of ENIs, Only support for "Primary" or "Secondary".
-        /// * `InstanceId` - (Optional) The ECS instance ID that the ENI is attached to.
-        /// * `Tags` - (Optional) A map of tags assigned to ENIs.
-        /// * `OutputFile` - (Optional) The name of output file that saves the filter results.
-        /// * `ResourceGroupId` - (Optional, ForceNew, Available in 1.57.0+) The Id of resource group which the network interface belongs.
         /// </summary>
         public static Output<GetNetworkInterfacesResult> Invoke(GetNetworkInterfacesInvokeArgs args, InvokeOutputOptions options)
             => global::Pulumi.Deployment.Instance.Invoke<GetNetworkInterfacesResult>("alicloud:ecs/getNetworkInterfaces:getNetworkInterfaces", args ?? new GetNetworkInterfacesInvokeArgs(), options.WithDefaults());
@@ -398,6 +347,10 @@ namespace Pulumi.AliCloud.Ecs
     {
         [Input("ids")]
         private List<string>? _ids;
+
+        /// <summary>
+        /// A list of ENI IDs.
+        /// </summary>
         public List<string> Ids
         {
             get => _ids ?? (_ids = new List<string>());
@@ -405,51 +358,69 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// ID of the instance that the ENI is attached to.
+        /// The ECS instance ID that the ENI is attached to.
         /// </summary>
         [Input("instanceId")]
         public string? InstanceId { get; set; }
 
         /// <summary>
-        /// Name of the ENI.
+        /// The name of the ENIs. Deprecated; use `NetworkInterfaceName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public string? Name { get; set; }
 
+        /// <summary>
+        /// A regex string to filter results by ENI name.
+        /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
 
+        /// <summary>
+        /// The name of the ENI.
+        /// </summary>
         [Input("networkInterfaceName")]
         public string? NetworkInterfaceName { get; set; }
 
+        /// <summary>
+        /// The name of output file that saves the filter results.
+        /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
+        /// <summary>
+        /// The primary private IP address of the ENI.
+        /// </summary>
         [Input("primaryIpAddress")]
         public string? PrimaryIpAddress { get; set; }
 
         /// <summary>
-        /// Primary private IP of the ENI.
+        /// The primary private IP address of the ENI. Deprecated; use `PrimaryIpAddress` instead.
         /// </summary>
         [Input("privateIp")]
         [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public string? PrivateIp { get; set; }
 
         /// <summary>
-        /// The Id of resource group.
+        /// The Id of resource group which the network interface belongs.
         /// </summary>
         [Input("resourceGroupId")]
         public string? ResourceGroupId { get; set; }
 
+        /// <summary>
+        /// The security group ID linked to ENIs.
+        /// </summary>
         [Input("securityGroupId")]
         public string? SecurityGroupId { get; set; }
 
+        /// <summary>
+        /// Whether the ENI is service managed.
+        /// </summary>
         [Input("serviceManaged")]
         public bool? ServiceManaged { get; set; }
 
         /// <summary>
-        /// Current status of the ENI.
+        /// The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -458,7 +429,7 @@ namespace Pulumi.AliCloud.Ecs
         private Dictionary<string, string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the ENI.
+        /// A map of tags assigned to ENIs.
         /// </summary>
         public Dictionary<string, string> Tags
         {
@@ -466,17 +437,20 @@ namespace Pulumi.AliCloud.Ecs
             set => _tags = value;
         }
 
+        /// <summary>
+        /// The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
+        /// </summary>
         [Input("type")]
         public string? Type { get; set; }
 
         /// <summary>
-        /// ID of the VPC that the ENI belongs to.
+        /// The VPC ID linked to ENIs.
         /// </summary>
         [Input("vpcId")]
         public string? VpcId { get; set; }
 
         /// <summary>
-        /// ID of the vSwitch that the ENI is linked to.
+        /// The vSwitch ID linked to ENIs.
         /// </summary>
         [Input("vswitchId")]
         public string? VswitchId { get; set; }
@@ -491,6 +465,10 @@ namespace Pulumi.AliCloud.Ecs
     {
         [Input("ids")]
         private InputList<string>? _ids;
+
+        /// <summary>
+        /// A list of ENI IDs.
+        /// </summary>
         public InputList<string> Ids
         {
             get => _ids ?? (_ids = new InputList<string>());
@@ -498,51 +476,69 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// ID of the instance that the ENI is attached to.
+        /// The ECS instance ID that the ENI is attached to.
         /// </summary>
         [Input("instanceId")]
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// Name of the ENI.
+        /// The name of the ENIs. Deprecated; use `NetworkInterfaceName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public Input<string>? Name { get; set; }
 
+        /// <summary>
+        /// A regex string to filter results by ENI name.
+        /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
 
+        /// <summary>
+        /// The name of the ENI.
+        /// </summary>
         [Input("networkInterfaceName")]
         public Input<string>? NetworkInterfaceName { get; set; }
 
+        /// <summary>
+        /// The name of output file that saves the filter results.
+        /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
+        /// <summary>
+        /// The primary private IP address of the ENI.
+        /// </summary>
         [Input("primaryIpAddress")]
         public Input<string>? PrimaryIpAddress { get; set; }
 
         /// <summary>
-        /// Primary private IP of the ENI.
+        /// The primary private IP address of the ENI. Deprecated; use `PrimaryIpAddress` instead.
         /// </summary>
         [Input("privateIp")]
         [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public Input<string>? PrivateIp { get; set; }
 
         /// <summary>
-        /// The Id of resource group.
+        /// The Id of resource group which the network interface belongs.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
+        /// <summary>
+        /// The security group ID linked to ENIs.
+        /// </summary>
         [Input("securityGroupId")]
         public Input<string>? SecurityGroupId { get; set; }
 
+        /// <summary>
+        /// Whether the ENI is service managed.
+        /// </summary>
         [Input("serviceManaged")]
         public Input<bool>? ServiceManaged { get; set; }
 
         /// <summary>
-        /// Current status of the ENI.
+        /// The status of the ENI. Valid values: `Attaching`, `Available`, `CreateFailed`, `Creating`, `Deleting`, `Detaching`, `InUse`, `Linked`, `Linking`, `Unlinking`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -551,7 +547,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputMap<string>? _tags;
 
         /// <summary>
-        /// A map of tags assigned to the ENI.
+        /// A map of tags assigned to ENIs.
         /// </summary>
         public InputMap<string> Tags
         {
@@ -559,17 +555,20 @@ namespace Pulumi.AliCloud.Ecs
             set => _tags = value;
         }
 
+        /// <summary>
+        /// The type of ENIs, Only support for "Primary" or "Secondary". Valid values: `Primary`, `Secondary`.
+        /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// ID of the VPC that the ENI belongs to.
+        /// The VPC ID linked to ENIs.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// ID of the vSwitch that the ENI is linked to.
+        /// The vSwitch ID linked to ENIs.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }
@@ -590,49 +589,64 @@ namespace Pulumi.AliCloud.Ecs
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// ID of the instance that the ENI is attached to.
+        /// (String) ID of the instance that the ENI is attached to.
         /// </summary>
         public readonly string? InstanceId;
         /// <summary>
-        /// A list of ENIs. Each element contains the following attributes:
+        /// A list of ENIs.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkInterfacesInterfaceResult> Interfaces;
         /// <summary>
-        /// Name of the ENI.
+        /// (String) Name of the ENI.
         /// </summary>
         [Obsolete(@"Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead")]
         public readonly string? Name;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of ENI names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
+        /// <summary>
+        /// (String) The name of the ENI.
+        /// </summary>
         public readonly string? NetworkInterfaceName;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The primary private IP address.
+        /// </summary>
         public readonly string? PrimaryIpAddress;
         /// <summary>
-        /// Primary private IP of the ENI.
+        /// (String) Primary private IP of the ENI.
         /// </summary>
         [Obsolete(@"Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead")]
         public readonly string? PrivateIp;
         /// <summary>
-        /// The Id of resource group.
+        /// (String) The Id of resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         public readonly string? SecurityGroupId;
+        /// <summary>
+        /// (Bool) Whether the ENI is service managed.
+        /// </summary>
         public readonly bool? ServiceManaged;
         /// <summary>
-        /// Current status of the ENI.
+        /// (String) Current status of the ENI.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A map of tags assigned to the ENI.
+        /// (Map) A map of tags assigned to the ENI.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (String) The type of the ENI.
+        /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// ID of the VPC that the ENI belongs to.
+        /// (String) ID of the VPC that the ENI belongs to.
         /// </summary>
         public readonly string? VpcId;
         /// <summary>
-        /// ID of the vSwitch that the ENI is linked to.
+        /// (String) ID of the vSwitch that the ENI is linked to.
         /// </summary>
         public readonly string? VswitchId;
 

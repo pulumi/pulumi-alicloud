@@ -14,108 +14,115 @@ namespace Pulumi.AliCloud.Hbr.Outputs
     public sealed class GetSnapshotsSnapshotResult
     {
         /// <summary>
-        /// The actual data volume of the snapshot. Unit byte.
+        /// (String) The actual data volume of the snapshot. Unit byte.
         /// </summary>
         public readonly string ActualBytes;
         /// <summary>
-        /// The actual number of items in the snapshot. (Currently only file backup is available).
+        /// (String) The actual number of items in the snapshot. (Currently only file backup is available).
         /// </summary>
         public readonly string ActualItems;
         /// <summary>
-        /// Backup type. Possible values: `COMPLETE` (full backup).
+        /// (String) Backup type. Possible values: `COMPLETE` (full backup).
         /// </summary>
         public readonly string BackupType;
         /// <summary>
-        /// The name of OSS bucket.
+        /// The bucket name of OSS. While `SourceType` equals `OSS`, this parameter must be set.
         /// </summary>
         public readonly string Bucket;
         /// <summary>
-        /// The incremental amount of backup data. Unit byte.
+        /// (String) The incremental amount of backup data. Unit byte.
         /// </summary>
         public readonly string BytesDone;
         /// <summary>
-        /// The total amount of data sources. Unit byte.
+        /// (String) The total amount of data sources. Unit byte.
         /// </summary>
         public readonly string BytesTotal;
         /// <summary>
-        /// The ID of ECS backup client.
+        /// (String) (ECS_FILE) The ID of ECS backup client.
         /// </summary>
         public readonly string ClientId;
         /// <summary>
-        /// The time when the snapshot completed. UNIX time in seconds.
+        /// Timestamp of Snapshot completion. Note The time format of the API adopts the ISO 8601 format, such as 2021-07-09T15:45:30CST or 2021-07-09T07:45:30Z.
+        /// 
+        /// &gt; **NOTE:** : While `CompleteTimeChecker` equals `BETWEEN`, this field should be formatted such as `"2021-08-20T14:17:15CST,2021-08-26T14:17:15CST"`, The first part of this string is the start time, the second part is the end time, and the two parts should be separated by commas.
         /// </summary>
         public readonly string CompleteTime;
         /// <summary>
-        /// File System Creation Time of Nas. Unix Time Seconds.
+        /// File system creation timestamp of Nas. While `SourceType` equals `NAS`, this parameter must be set.
+        /// 
+        /// &gt; **NOTE:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Snapshot creation time. UNIX time in seconds.
+        /// (String) Snapshot creation time. UNIX time in seconds.
         /// </summary>
         public readonly string CreatedTime;
+        /// <summary>
+        /// (String) The error file of the snapshot.
+        /// </summary>
         public readonly string ErrorFile;
         /// <summary>
-        /// The ID of NAS File system.
+        /// The File System ID of Nas. While `SourceType` equals `NAS`, this parameter must be set.
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The ID of the Snapshot.
+        /// (String) The ID of the Snapshot.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of ECS instance.
+        /// The ID of ECS instance. The ecs backup client must have been installed on the host. While `SourceType` equals `ECS_FILE`, this parameter must be set.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The number of backup items. (Currently only file backup is available).
+        /// (String) The number of backup items. (Currently only file backup is available).
         /// </summary>
         public readonly string ItemsDone;
         /// <summary>
-        /// The total number of data source items. (Currently only file backup is available).
+        /// (String) The total number of data source items. (Currently only file backup is available).
         /// </summary>
         public readonly string ItemsTotal;
         /// <summary>
-        /// The job ID of backup task.
+        /// (String) The job ID of backup task.
         /// </summary>
         public readonly string JobId;
         /// <summary>
-        /// The hashcode of parent backup snapshot.
+        /// (String) The hashcode of parent backup snapshot.
         /// </summary>
         public readonly string ParentSnapshotHash;
         /// <summary>
-        /// Backup Path.
+        /// (String) (ECS_FILE, NAS) Backup Path.
         /// </summary>
         public readonly string Path;
         /// <summary>
-        /// Backup file prefix.
+        /// (String) (OSS) Backup file prefix.
         /// </summary>
         public readonly string Prefix;
         /// <summary>
-        /// The number of days to keep.
+        /// (String) The number of days to keep.
         /// </summary>
         public readonly string Retention;
         /// <summary>
-        /// The hashcode of Snapshot.
+        /// (String) The hashcode of Snapshot.
         /// </summary>
         public readonly string SnapshotHash;
         /// <summary>
-        /// The ID of the Snapshot.
+        /// (String) The ID of the Snapshot.
         /// </summary>
         public readonly string SnapshotId;
         /// <summary>
-        /// Data source type, optional values: `ECS_FILE`, `OSS`, `NAS`.
+        /// Data source type, valid values: `ECS_FILE`, `OSS`, `NAS`.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// The start time of the snapshot. UNIX time in seconds.
+        /// (String) The start time of the snapshot. UNIX time in seconds.
         /// </summary>
         public readonly string StartTime;
         /// <summary>
-        /// The status of snapshot execution. Possible values: `COMPLETE`, `PARTIAL_COMPLETE`, `FAILED`.
+        /// The status of snapshot, valid values: `COMPLETE`, `PARTIAL_COMPLETE`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The update time of snapshot. UNIX time in seconds.
+        /// (String) The update time of snapshot. UNIX time in seconds.
         /// </summary>
         public readonly string UpdatedTime;
 

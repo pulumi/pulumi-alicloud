@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
+ * > **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
  *
  * This data source provides a list Container Service Kubernetes Clusters on Alibaba Cloud.
  *
@@ -55,7 +55,7 @@ export interface GetKubernetesClustersArgs {
      */
     ids?: string[];
     /**
-     * The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/k8s`, then it will be named with `~/.kube/k8s-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/k8s`, then it will be named with `~/.kube/k8s-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
@@ -75,7 +75,7 @@ export interface GetKubernetesClustersArgs {
  */
 export interface GetKubernetesClustersResult {
     /**
-     * A list of matched Kubernetes clusters. Each element contains the following attributes:
+     * A list of matched Kubernetes clusters.
      */
     readonly clusters: outputs.cs.GetKubernetesClustersCluster[];
     readonly enableDetails?: boolean;
@@ -84,7 +84,7 @@ export interface GetKubernetesClustersResult {
      */
     readonly id: string;
     /**
-     * A list of matched Kubernetes clusters' ids.
+     * (List) A list of matched Kubernetes clusters' ids.
      */
     readonly ids: string[];
     /**
@@ -93,13 +93,13 @@ export interface GetKubernetesClustersResult {
     readonly kubeConfigFilePrefix?: string;
     readonly nameRegex?: string;
     /**
-     * A list of matched Kubernetes clusters' names.
+     * (List) A list of matched Kubernetes clusters' names.
      */
     readonly names: string[];
     readonly outputFile?: string;
 }
 /**
- * > **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
+ * > **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
  *
  * This data source provides a list Container Service Kubernetes Clusters on Alibaba Cloud.
  *
@@ -147,7 +147,7 @@ export interface GetKubernetesClustersOutputArgs {
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/k8s`, then it will be named with `~/.kube/k8s-clusterID-kubeconfig`. From version 1.243.0, kubeConfig will not export kubeConfig if this field is not set. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/k8s`, then it will be named with `~/.kube/k8s-clusterID-kubeconfig`. From version 1.243.0, `kubeConfig` will not export `kubeConfig` if this field is not set. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */

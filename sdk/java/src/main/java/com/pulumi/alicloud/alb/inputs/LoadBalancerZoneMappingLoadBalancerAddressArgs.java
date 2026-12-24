@@ -17,14 +17,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     public static final LoadBalancerZoneMappingLoadBalancerAddressArgs Empty = new LoadBalancerZoneMappingLoadBalancerAddressArgs();
 
     /**
-     * An IP address of the IPv4 type.
+     * (String) An IP address of the IPv4 type.
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return An IP address of the IPv4 type.
+     * @return (String) An IP address of the IPv4 type.
      * 
      */
     public Optional<Output<String>> address() {
@@ -32,14 +32,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * The elastic IP identifier.
+     * (String) The elastic IP identifier.
      * 
      */
     @Import(name="allocationId")
     private @Nullable Output<String> allocationId;
 
     /**
-     * @return The elastic IP identifier.
+     * @return (String) The elastic IP identifier.
      * 
      */
     public Optional<Output<String>> allocationId() {
@@ -47,14 +47,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * The type of the public EIP. Value:
+     * (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
      * 
      */
     @Import(name="eipType")
     private @Nullable Output<String> eipType;
 
     /**
-     * @return The type of the public EIP. Value:
+     * @return (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
      * 
      */
     public Optional<Output<String>> eipType() {
@@ -62,14 +62,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * IPv4 private network address.
+     * (String) IPv4 private network address.
      * 
      */
     @Import(name="intranetAddress")
     private @Nullable Output<String> intranetAddress;
 
     /**
-     * @return IPv4 private network address.
+     * @return (String) IPv4 private network address.
      * 
      */
     public Optional<Output<String>> intranetAddress() {
@@ -77,14 +77,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * The private network IPv4 address detection status of the application-oriented load balancing instance.
+     * (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
      * 
      */
     @Import(name="intranetAddressHcStatus")
     private @Nullable Output<String> intranetAddressHcStatus;
 
     /**
-     * @return The private network IPv4 address detection status of the application-oriented load balancing instance.
+     * @return (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
      * 
      */
     public Optional<Output<String>> intranetAddressHcStatus() {
@@ -92,14 +92,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     @Import(name="ipv4LocalAddresses")
     private @Nullable Output<List<String>> ipv4LocalAddresses;
 
     /**
-     * @return IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * @return (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     public Optional<Output<List<String>>> ipv4LocalAddresses() {
@@ -107,14 +107,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * An IP address of the IPv6 type.
+     * (String) An IP address of the IPv6 type.
      * 
      */
     @Import(name="ipv6Address")
     private @Nullable Output<String> ipv6Address;
 
     /**
-     * @return An IP address of the IPv6 type.
+     * @return (String) An IP address of the IPv6 type.
      * 
      */
     public Optional<Output<String>> ipv6Address() {
@@ -122,14 +122,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * The IPv6 address detection status of the application-based load balancing instance.
+     * (String) The IPv6 address detection status of the application-based load balancing instance.
      * 
      */
     @Import(name="ipv6AddressHcStatus")
     private @Nullable Output<String> ipv6AddressHcStatus;
 
     /**
-     * @return The IPv6 address detection status of the application-based load balancing instance.
+     * @return (String) The IPv6 address detection status of the application-based load balancing instance.
      * 
      */
     public Optional<Output<String>> ipv6AddressHcStatus() {
@@ -137,14 +137,14 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
     }
 
     /**
-     * IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     @Import(name="ipv6LocalAddresses")
     private @Nullable Output<List<String>> ipv6LocalAddresses;
 
     /**
-     * @return IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+     * @return (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
      * 
      */
     public Optional<Output<List<String>>> ipv6LocalAddresses() {
@@ -184,7 +184,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param address An IP address of the IPv4 type.
+         * @param address (String) An IP address of the IPv4 type.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param address An IP address of the IPv4 type.
+         * @param address (String) An IP address of the IPv4 type.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param allocationId The elastic IP identifier.
+         * @param allocationId (String) The elastic IP identifier.
          * 
          * @return builder
          * 
@@ -216,7 +216,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param allocationId The elastic IP identifier.
+         * @param allocationId (String) The elastic IP identifier.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param eipType The type of the public EIP. Value:
+         * @param eipType (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
          * 
          * @return builder
          * 
@@ -237,7 +237,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param eipType The type of the public EIP. Value:
+         * @param eipType (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param intranetAddress IPv4 private network address.
+         * @param intranetAddress (String) IPv4 private network address.
          * 
          * @return builder
          * 
@@ -258,7 +258,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param intranetAddress IPv4 private network address.
+         * @param intranetAddress (String) IPv4 private network address.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param intranetAddressHcStatus The private network IPv4 address detection status of the application-oriented load balancing instance.
+         * @param intranetAddressHcStatus (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param intranetAddressHcStatus The private network IPv4 address detection status of the application-oriented load balancing instance.
+         * @param intranetAddressHcStatus (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv4LocalAddresses IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * @param ipv4LocalAddresses (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv4LocalAddresses IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * @param ipv4LocalAddresses (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv4LocalAddresses IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * @param ipv4LocalAddresses (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv6Address An IP address of the IPv6 type.
+         * @param ipv6Address (String) An IP address of the IPv6 type.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv6Address An IP address of the IPv6 type.
+         * @param ipv6Address (String) An IP address of the IPv6 type.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv6AddressHcStatus The IPv6 address detection status of the application-based load balancing instance.
+         * @param ipv6AddressHcStatus (String) The IPv6 address detection status of the application-based load balancing instance.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv6AddressHcStatus The IPv6 address detection status of the application-based load balancing instance.
+         * @param ipv6AddressHcStatus (String) The IPv6 address detection status of the application-based load balancing instance.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv6LocalAddresses IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * @param ipv6LocalAddresses (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv6LocalAddresses IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * @param ipv6LocalAddresses (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class LoadBalancerZoneMappingLoadBalancerAddressArgs extends com.pu
         }
 
         /**
-         * @param ipv6LocalAddresses IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * @param ipv6LocalAddresses (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
          * 
          * @return builder
          * 

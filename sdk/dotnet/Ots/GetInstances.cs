@@ -134,6 +134,7 @@ namespace Pulumi.AliCloud.Ots
 
         /// <summary>
         /// A map of tags assigned to the instance. It must be in the format:
+        /// 
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -197,6 +198,7 @@ namespace Pulumi.AliCloud.Ots
 
         /// <summary>
         /// A map of tags assigned to the instance. It must be in the format:
+        /// 
         /// ```csharp
         /// using System.Collections.Generic;
         /// using System.Linq;
@@ -238,21 +240,21 @@ namespace Pulumi.AliCloud.Ots
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance IDs.
+        /// (List) A list of instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of instances. Each element contains the following attributes:
+        /// A list of instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of instance names.
+        /// (List) A list of instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The tags of the instance.
+        /// (Map) The tags of the instance.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Cms.Inputs
         private InputList<int>? _dayInWeeks;
 
         /// <summary>
-        /// The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+        /// The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
         /// </summary>
         public InputList<int> DayInWeeks
         {
@@ -25,13 +25,13 @@ namespace Pulumi.AliCloud.Cms.Inputs
         }
 
         /// <summary>
-        /// The end time in minutes. Valid values: 0 to 1439.
+        /// The end time in minutes. Valid values: `0` to `1439`.
         /// </summary>
         [Input("endTimeInMinute")]
         public Input<int>? EndTimeInMinute { get; set; }
 
         /// <summary>
-        /// The start time in minutes. Valid values: 0 to 1438.
+        /// The start time in minutes. Valid values: `0` to `1438`.
         /// </summary>
         [Input("startTimeInMinute")]
         public Input<int>? StartTimeInMinute { get; set; }

@@ -94,19 +94,19 @@ import (
 type Cluster struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+	// (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
 	ArgocdEnabled pulumi.BoolOutput `pulumi:"argocdEnabled"`
 	// Cluster name.
 	ClusterName pulumi.StringOutput `pulumi:"clusterName"`
-	// Cluster creation time.
+	// (String) Cluster creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Cluster network information. See `network` below.
 	Network ClusterNetworkOutput `pulumi:"network"`
-	// Cluster attributes. Valid values: 'Default', 'XFlow'.
+	// Cluster attributes. Valid values: `Default`, `XFlow`.
 	//
-	// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+	// > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
 	Profile pulumi.StringOutput `pulumi:"profile"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -143,36 +143,36 @@ func GetCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Cluster resources.
 type clusterState struct {
-	// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+	// (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
 	ArgocdEnabled *bool `pulumi:"argocdEnabled"`
 	// Cluster name.
 	ClusterName *string `pulumi:"clusterName"`
-	// Cluster creation time.
+	// (String) Cluster creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Cluster network information. See `network` below.
 	Network *ClusterNetwork `pulumi:"network"`
-	// Cluster attributes. Valid values: 'Default', 'XFlow'.
+	// Cluster attributes. Valid values: `Default`, `XFlow`.
 	//
-	// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+	// > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
 	Profile *string `pulumi:"profile"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
 type ClusterState struct {
-	// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+	// (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
 	ArgocdEnabled pulumi.BoolPtrInput
 	// Cluster name.
 	ClusterName pulumi.StringPtrInput
-	// Cluster creation time.
+	// (String) Cluster creation time.
 	CreateTime pulumi.StringPtrInput
 	// Cluster network information. See `network` below.
 	Network ClusterNetworkPtrInput
-	// Cluster attributes. Valid values: 'Default', 'XFlow'.
+	// Cluster attributes. Valid values: `Default`, `XFlow`.
 	//
-	// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+	// > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
 	Profile pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 }
 
@@ -187,29 +187,29 @@ func ClusterExists(ctx *pulumi.Context,
 }
 
 type clusterArgs struct {
-	// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+	// (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
 	ArgocdEnabled *bool `pulumi:"argocdEnabled"`
 	// Cluster name.
 	ClusterName *string `pulumi:"clusterName"`
 	// Cluster network information. See `network` below.
 	Network ClusterNetwork `pulumi:"network"`
-	// Cluster attributes. Valid values: 'Default', 'XFlow'.
+	// Cluster attributes. Valid values: `Default`, `XFlow`.
 	//
-	// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+	// > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
 	Profile *string `pulumi:"profile"`
 }
 
 // The set of arguments for constructing a Cluster resource.
 type ClusterArgs struct {
-	// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+	// (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
 	ArgocdEnabled pulumi.BoolPtrInput
 	// Cluster name.
 	ClusterName pulumi.StringPtrInput
 	// Cluster network information. See `network` below.
 	Network ClusterNetworkInput
-	// Cluster attributes. Valid values: 'Default', 'XFlow'.
+	// Cluster attributes. Valid values: `Default`, `XFlow`.
 	//
-	// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+	// > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
 	Profile pulumi.StringPtrInput
 }
 
@@ -300,7 +300,7 @@ func (o ClusterOutput) ToClusterOutputWithContext(ctx context.Context) ClusterOu
 	return o
 }
 
-// (Available since v1.243.0) Whether to enable ArgoCD. Default to true. Only valid when `profile` is 'Default'. It has to be false when cluster is deleted.
+// (Available since v1.243.0) Whether to enable ArgoCD. Default to `true`. Only valid when `profile` is `Default`. It has to be false when cluster is deleted.
 func (o ClusterOutput) ArgocdEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.BoolOutput { return v.ArgocdEnabled }).(pulumi.BoolOutput)
 }
@@ -310,7 +310,7 @@ func (o ClusterOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// Cluster creation time.
+// (String) Cluster creation time.
 func (o ClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -320,14 +320,14 @@ func (o ClusterOutput) Network() ClusterNetworkOutput {
 	return o.ApplyT(func(v *Cluster) ClusterNetworkOutput { return v.Network }).(ClusterNetworkOutput)
 }
 
-// Cluster attributes. Valid values: 'Default', 'XFlow'.
+// Cluster attributes. Valid values: `Default`, `XFlow`.
 //
-// **Note**: When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
+// > **NOTE:** When profile is Default, vswitches might not be deleted when cluster is deleted because there are some remaining resources in the vswitches. We are still fixing this problem.
 func (o ClusterOutput) Profile() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Profile }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o ClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

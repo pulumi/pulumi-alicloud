@@ -154,7 +154,7 @@ namespace Pulumi.AliCloud.MongoDB
     public sealed class GetAuditPoliciesResult
     {
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.MongoDB
         public readonly string Id;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Mongodb Audit Policies. Each element contains the following attributes:
+        /// A list of Mongodb Audit Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAuditPoliciesPolicyResult> Policies;
 

@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetRouterInterfacesInterfaceResult
     {
         /// <summary>
-        /// ID of the access point used by the VBR.
+        /// (String) ID of the access point used by the VBR.
         /// </summary>
         public readonly string AccessPointId;
         /// <summary>
-        /// Router interface creation time.
+        /// (String) Router interface creation time.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Router interface description.
+        /// (String) Router interface description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Source IP address used to perform health check on the physical connection.
+        /// (String) Source IP address used to perform health check on the physical connection.
         /// </summary>
         public readonly string HealthCheckSourceIp;
         /// <summary>
-        /// Destination IP address used to perform health check on the physical connection.
+        /// (String) Destination IP address used to perform health check on the physical connection.
         /// </summary>
         public readonly string HealthCheckTargetIp;
         /// <summary>
-        /// Router interface ID.
+        /// (String) Router interface ID.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Router interface name.
+        /// (String) Router interface name.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -50,15 +50,15 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string OppositeInterfaceOwnerId;
         /// <summary>
-        /// Peer router region ID.
+        /// (String) Peer router region ID.
         /// </summary>
         public readonly string OppositeRegionId;
         /// <summary>
-        /// Peer router ID.
+        /// (String) Peer router ID.
         /// </summary>
         public readonly string OppositeRouterId;
         /// <summary>
-        /// Router type in the peer region. Possible values: `VRouter` and `VBR`.
+        /// (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
         /// </summary>
         public readonly string OppositeRouterType;
         /// <summary>
@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// ID of the VPC that owns the router in the local region.
+        /// (String) ID of the VPC that owns the router in the local region.
         /// </summary>
         public readonly string VpcId;
 

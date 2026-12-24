@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in 1.198.0+
+ * > **NOTE:** Available since v1.198.0.
  *
  * ## Example Usage
  *
@@ -77,15 +77,15 @@ export interface GetHanaBackupClientsArgs {
  */
 export interface GetHanaBackupClientsResult {
     /**
-     * The ID of the backup client.
+     * (String) The ID of the backup client.
      */
     readonly clientId?: string;
     /**
-     * The ID of the SAP HANA instance.
+     * (String) The ID of the SAP HANA instance.
      */
     readonly clusterId?: string;
     /**
-     * A list of Hana Backup Clients. Each element contains the following attributes:
+     * A list of Hana Backup Clients.
      */
     readonly hanaBackupClients: outputs.hbr.GetHanaBackupClientsHanaBackupClient[];
     /**
@@ -97,18 +97,18 @@ export interface GetHanaBackupClientsResult {
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The status of the backup client.
+     * (String) The status of the backup client.
      */
     readonly status?: string;
     /**
-     * The ID of the backup vault.
+     * (String) The ID of the backup vault.
      */
     readonly vaultId: string;
 }
 /**
  * This data source provides the Hybrid Backup Recovery (HBR) Hana Backup Clients of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in 1.198.0+
+ * > **NOTE:** Available since v1.198.0.
  *
  * ## Example Usage
  *

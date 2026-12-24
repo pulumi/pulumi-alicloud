@@ -94,15 +94,15 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly clusterType: pulumi.Output<string | undefined>;
     /**
-     * The CNAME record assigned by the WAF instance to the specified domain.
+     * (String) The CNAME record assigned by the WAF instance to the specified domain.
      */
     declare public /*out*/ readonly cname: pulumi.Output<string>;
     /**
-     * The connection timeout for WAF exclusive clusters. Unit: seconds.
+     * The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
      */
     declare public readonly connectionTime: pulumi.Output<number | undefined>;
     /**
-     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
      *
      * @deprecated Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
      */
@@ -120,7 +120,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly httpPorts: pulumi.Output<string[] | undefined>;
     /**
-     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
      * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
      */
     declare public readonly httpToUserIp: pulumi.Output<string | undefined>;
@@ -129,7 +129,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly httpsPorts: pulumi.Output<string[] | undefined>;
     /**
-     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      */
     declare public readonly httpsRedirect: pulumi.Output<string | undefined>;
     /**
@@ -145,13 +145,11 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly loadBalancing: pulumi.Output<string | undefined>;
     /**
-     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-     * * key: The key of label
-     * * value: The value of label
+     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
      */
     declare public readonly logHeaders: pulumi.Output<outputs.waf.DomainLogHeader[] | undefined>;
     /**
-     * The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
      */
     declare public readonly readTime: pulumi.Output<number | undefined>;
     /**
@@ -163,7 +161,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly sourceIps: pulumi.Output<string[] | undefined>;
     /**
-     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
      */
     declare public readonly writeTime: pulumi.Output<number | undefined>;
 
@@ -239,15 +237,15 @@ export interface DomainState {
      */
     clusterType?: pulumi.Input<string | undefined>;
     /**
-     * The CNAME record assigned by the WAF instance to the specified domain.
+     * (String) The CNAME record assigned by the WAF instance to the specified domain.
      */
     cname?: pulumi.Input<string | undefined>;
     /**
-     * The connection timeout for WAF exclusive clusters. Unit: seconds.
+     * The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
      */
     connectionTime?: pulumi.Input<number | undefined>;
     /**
-     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
      *
      * @deprecated Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
      */
@@ -265,7 +263,7 @@ export interface DomainState {
      */
     httpPorts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
      * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
      */
     httpToUserIp?: pulumi.Input<string | undefined>;
@@ -274,7 +272,7 @@ export interface DomainState {
      */
     httpsPorts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      */
     httpsRedirect?: pulumi.Input<string | undefined>;
     /**
@@ -290,13 +288,11 @@ export interface DomainState {
      */
     loadBalancing?: pulumi.Input<string | undefined>;
     /**
-     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-     * * key: The key of label
-     * * value: The value of label
+     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
      */
     logHeaders?: pulumi.Input<pulumi.Input<inputs.waf.DomainLogHeader>[] | undefined>;
     /**
-     * The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
      */
     readTime?: pulumi.Input<number | undefined>;
     /**
@@ -308,7 +304,7 @@ export interface DomainState {
      */
     sourceIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
      */
     writeTime?: pulumi.Input<number | undefined>;
 }
@@ -322,11 +318,11 @@ export interface DomainArgs {
      */
     clusterType?: pulumi.Input<string | undefined>;
     /**
-     * The connection timeout for WAF exclusive clusters. Unit: seconds.
+     * The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
      */
     connectionTime?: pulumi.Input<number | undefined>;
     /**
-     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
      *
      * @deprecated Field 'domain' has been deprecated from version 1.94.0. Use 'domain_name' instead.
      */
@@ -344,7 +340,7 @@ export interface DomainArgs {
      */
     httpPorts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
      * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
      */
     httpToUserIp?: pulumi.Input<string | undefined>;
@@ -353,7 +349,7 @@ export interface DomainArgs {
      */
     httpsPorts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: "On" and `Off`. Default to `Off`.
+     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      */
     httpsRedirect?: pulumi.Input<string | undefined>;
     /**
@@ -369,13 +365,11 @@ export interface DomainArgs {
      */
     loadBalancing?: pulumi.Input<string | undefined>;
     /**
-     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-     * * key: The key of label
-     * * value: The value of label
+     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
      */
     logHeaders?: pulumi.Input<pulumi.Input<inputs.waf.DomainLogHeader>[] | undefined>;
     /**
-     * The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
      */
     readTime?: pulumi.Input<number | undefined>;
     /**
@@ -387,7 +381,7 @@ export interface DomainArgs {
      */
     sourceIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
      */
     writeTime?: pulumi.Input<number | undefined>;
 }

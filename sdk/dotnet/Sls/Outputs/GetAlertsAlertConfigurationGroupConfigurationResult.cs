@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetAlertsAlertConfigurationGroupConfigurationResult
     {
         /// <summary>
-        /// The field used for grouping evaluation.When type is set to custom, fields must be set.
+        /// (List) The field used for grouping evaluation.When type is set to custom, fields must be set.
         /// </summary>
         public readonly ImmutableArray<string> Fields;
         /// <summary>
-        /// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        /// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         /// </summary>
         public readonly string Type;
 

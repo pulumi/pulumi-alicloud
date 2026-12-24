@@ -14,12 +14,12 @@ import (
 
 // Provides a Cassandra cluster resource supports replica set clusters only. The Cassandra provides stable, reliable, and automatic scalable database services.
 // It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
-// You can see detail product introduction [here](https://www.alibabacloud.com/help/product/49055.htm).
+// You can see detail product introduction in the [Cassandra product documentation](https://www.alibabacloud.com/help/product/49055.htm).
 //
 // > **NOTE:** Available since v1.88.0.
 //
 // > **NOTE:**  The following regions support create Vpc network Cassandra cluster.
-// The official website mark more regions. Or you can call [DescribeRegions](https://help.aliyun.com/document_detail/157540.html).
+// The official website mark more regions. Or you can call [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/157540.html).
 //
 // > **NOTE:**  Create Cassandra cluster or change cluster type and storage would cost 30 minutes. Please make full preparation.
 //
@@ -79,9 +79,9 @@ import (
 type Cluster struct {
 	pulumi.CustomResourceState
 
-	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
-	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
 	AutoRenewPeriod pulumi.IntPtrOutput `pulumi:"autoRenewPeriod"`
 	// Cassandra cluster name. Length must be 2~128 characters long. Only Chinese characters, English letters, numbers, period `.`, underline `_`, or dash `-` are permitted.
 	ClusterName pulumi.StringPtrOutput `pulumi:"clusterName"`
@@ -91,9 +91,10 @@ type Cluster struct {
 	// - Custom storage space; value range: [160, 2000].
 	// - 80-GB increments.
 	DiskSize pulumi.IntPtrOutput `pulumi:"diskSize"`
-	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
-	DiskType     pulumi.StringPtrOutput `pulumi:"diskType"`
-	EnablePublic pulumi.BoolPtrOutput   `pulumi:"enablePublic"`
+	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
+	DiskType pulumi.StringPtrOutput `pulumi:"diskType"`
+	// Whether to enable public access. System default to `false`.
+	EnablePublic pulumi.BoolPtrOutput `pulumi:"enablePublic"`
 	// Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/157445.html). Or you can call describeInstanceType api.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// Set the instance's IP whitelist in VPC network.
@@ -104,24 +105,29 @@ type Cluster struct {
 	MaintainStartTime pulumi.StringPtrOutput `pulumi:"maintainStartTime"`
 	// Cassandra major version. Now only support version `3.11`.
 	MajorVersion pulumi.StringOutput `pulumi:"majorVersion"`
-	// The node count of Cassandra dataCenter-1 default to 2.
-	NodeCount pulumi.IntOutput       `pulumi:"nodeCount"`
-	Password  pulumi.StringPtrOutput `pulumi:"password"`
+	// The node count of Cassandra dataCenter-1 default to `2`.
+	NodeCount pulumi.IntOutput `pulumi:"nodeCount"`
+	// The password of the cluster account.
+	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// The pay type of Cassandra dataCenter-1. Valid values are `Subscription`, `PayAsYouGo`,System default to `PayAsYouGo`.
-	PayType      pulumi.StringOutput      `pulumi:"payType"`
-	Period       pulumi.IntPtrOutput      `pulumi:"period"`
-	PeriodUnit   pulumi.StringPtrOutput   `pulumi:"periodUnit"`
+	PayType pulumi.StringOutput `pulumi:"payType"`
+	// The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	Period pulumi.IntPtrOutput `pulumi:"period"`
+	// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
+	// (List) The public access points of the Cassandra cluster.
 	PublicPoints pulumi.StringArrayOutput `pulumi:"publicPoints"`
 	// A list of security group ids to associate with.
 	//
 	// > **NOTE:** Now cluster_name,data_center_name,instance_type,node_count,disk_type,disk_size,maintain_start_time,maintain_end_time,tags,ip_white,security_groups can be change. The others(auto_renew, autoRenewPeriod and so on) will be supported in the furture.
 	SecurityGroups pulumi.StringArrayOutput `pulumi:"securityGroups"`
-	Status         pulumi.StringOutput      `pulumi:"status"`
+	// (String) The status of the Cassandra cluster.
+	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// The vswitchId of dataCenter-1, can not empty.
+	// The `vswitchId` of dataCenter-1, can not empty.
 	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
-	// The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be "" or consistent.
+	// The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
 
@@ -177,9 +183,9 @@ func GetCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Cluster resources.
 type clusterState struct {
-	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// Cassandra cluster name. Length must be 2~128 characters long. Only Chinese characters, English letters, numbers, period `.`, underline `_`, or dash `-` are permitted.
 	ClusterName *string `pulumi:"clusterName"`
@@ -189,9 +195,10 @@ type clusterState struct {
 	// - Custom storage space; value range: [160, 2000].
 	// - 80-GB increments.
 	DiskSize *int `pulumi:"diskSize"`
-	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
-	DiskType     *string `pulumi:"diskType"`
-	EnablePublic *bool   `pulumi:"enablePublic"`
+	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
+	DiskType *string `pulumi:"diskType"`
+	// Whether to enable public access. System default to `false`.
+	EnablePublic *bool `pulumi:"enablePublic"`
 	// Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/157445.html). Or you can call describeInstanceType api.
 	InstanceType *string `pulumi:"instanceType"`
 	// Set the instance's IP whitelist in VPC network.
@@ -202,31 +209,36 @@ type clusterState struct {
 	MaintainStartTime *string `pulumi:"maintainStartTime"`
 	// Cassandra major version. Now only support version `3.11`.
 	MajorVersion *string `pulumi:"majorVersion"`
-	// The node count of Cassandra dataCenter-1 default to 2.
-	NodeCount *int    `pulumi:"nodeCount"`
-	Password  *string `pulumi:"password"`
+	// The node count of Cassandra dataCenter-1 default to `2`.
+	NodeCount *int `pulumi:"nodeCount"`
+	// The password of the cluster account.
+	Password *string `pulumi:"password"`
 	// The pay type of Cassandra dataCenter-1. Valid values are `Subscription`, `PayAsYouGo`,System default to `PayAsYouGo`.
-	PayType      *string  `pulumi:"payType"`
-	Period       *int     `pulumi:"period"`
-	PeriodUnit   *string  `pulumi:"periodUnit"`
+	PayType *string `pulumi:"payType"`
+	// The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	Period *int `pulumi:"period"`
+	// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+	PeriodUnit *string `pulumi:"periodUnit"`
+	// (List) The public access points of the Cassandra cluster.
 	PublicPoints []string `pulumi:"publicPoints"`
 	// A list of security group ids to associate with.
 	//
 	// > **NOTE:** Now cluster_name,data_center_name,instance_type,node_count,disk_type,disk_size,maintain_start_time,maintain_end_time,tags,ip_white,security_groups can be change. The others(auto_renew, autoRenewPeriod and so on) will be supported in the furture.
 	SecurityGroups []string `pulumi:"securityGroups"`
-	Status         *string  `pulumi:"status"`
+	// (String) The status of the Cassandra cluster.
+	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The vswitchId of dataCenter-1, can not empty.
+	// The `vswitchId` of dataCenter-1, can not empty.
 	VswitchId *string `pulumi:"vswitchId"`
-	// The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be "" or consistent.
+	// The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 type ClusterState struct {
-	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
 	AutoRenew pulumi.BoolPtrInput
-	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// Cassandra cluster name. Length must be 2~128 characters long. Only Chinese characters, English letters, numbers, period `.`, underline `_`, or dash `-` are permitted.
 	ClusterName pulumi.StringPtrInput
@@ -236,8 +248,9 @@ type ClusterState struct {
 	// - Custom storage space; value range: [160, 2000].
 	// - 80-GB increments.
 	DiskSize pulumi.IntPtrInput
-	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
-	DiskType     pulumi.StringPtrInput
+	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
+	DiskType pulumi.StringPtrInput
+	// Whether to enable public access. System default to `false`.
 	EnablePublic pulumi.BoolPtrInput
 	// Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/157445.html). Or you can call describeInstanceType api.
 	InstanceType pulumi.StringPtrInput
@@ -249,24 +262,29 @@ type ClusterState struct {
 	MaintainStartTime pulumi.StringPtrInput
 	// Cassandra major version. Now only support version `3.11`.
 	MajorVersion pulumi.StringPtrInput
-	// The node count of Cassandra dataCenter-1 default to 2.
+	// The node count of Cassandra dataCenter-1 default to `2`.
 	NodeCount pulumi.IntPtrInput
-	Password  pulumi.StringPtrInput
+	// The password of the cluster account.
+	Password pulumi.StringPtrInput
 	// The pay type of Cassandra dataCenter-1. Valid values are `Subscription`, `PayAsYouGo`,System default to `PayAsYouGo`.
-	PayType      pulumi.StringPtrInput
-	Period       pulumi.IntPtrInput
-	PeriodUnit   pulumi.StringPtrInput
+	PayType pulumi.StringPtrInput
+	// The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	Period pulumi.IntPtrInput
+	// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
+	PeriodUnit pulumi.StringPtrInput
+	// (List) The public access points of the Cassandra cluster.
 	PublicPoints pulumi.StringArrayInput
 	// A list of security group ids to associate with.
 	//
 	// > **NOTE:** Now cluster_name,data_center_name,instance_type,node_count,disk_type,disk_size,maintain_start_time,maintain_end_time,tags,ip_white,security_groups can be change. The others(auto_renew, autoRenewPeriod and so on) will be supported in the furture.
 	SecurityGroups pulumi.StringArrayInput
-	Status         pulumi.StringPtrInput
+	// (String) The status of the Cassandra cluster.
+	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// The vswitchId of dataCenter-1, can not empty.
+	// The `vswitchId` of dataCenter-1, can not empty.
 	VswitchId pulumi.StringPtrInput
-	// The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be "" or consistent.
+	// The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -281,9 +299,9 @@ func ClusterExists(ctx *pulumi.Context,
 }
 
 type clusterArgs struct {
-	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// Cassandra cluster name. Length must be 2~128 characters long. Only Chinese characters, English letters, numbers, period `.`, underline `_`, or dash `-` are permitted.
 	ClusterName *string `pulumi:"clusterName"`
@@ -293,9 +311,10 @@ type clusterArgs struct {
 	// - Custom storage space; value range: [160, 2000].
 	// - 80-GB increments.
 	DiskSize *int `pulumi:"diskSize"`
-	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
-	DiskType     *string `pulumi:"diskType"`
-	EnablePublic *bool   `pulumi:"enablePublic"`
+	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
+	DiskType *string `pulumi:"diskType"`
+	// Whether to enable public access. System default to `false`.
+	EnablePublic *bool `pulumi:"enablePublic"`
 	// Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/157445.html). Or you can call describeInstanceType api.
 	InstanceType string `pulumi:"instanceType"`
 	// Set the instance's IP whitelist in VPC network.
@@ -306,12 +325,15 @@ type clusterArgs struct {
 	MaintainStartTime *string `pulumi:"maintainStartTime"`
 	// Cassandra major version. Now only support version `3.11`.
 	MajorVersion string `pulumi:"majorVersion"`
-	// The node count of Cassandra dataCenter-1 default to 2.
-	NodeCount int     `pulumi:"nodeCount"`
-	Password  *string `pulumi:"password"`
+	// The node count of Cassandra dataCenter-1 default to `2`.
+	NodeCount int `pulumi:"nodeCount"`
+	// The password of the cluster account.
+	Password *string `pulumi:"password"`
 	// The pay type of Cassandra dataCenter-1. Valid values are `Subscription`, `PayAsYouGo`,System default to `PayAsYouGo`.
-	PayType    string  `pulumi:"payType"`
-	Period     *int    `pulumi:"period"`
+	PayType string `pulumi:"payType"`
+	// The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	Period *int `pulumi:"period"`
+	// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// A list of security group ids to associate with.
 	//
@@ -319,17 +341,17 @@ type clusterArgs struct {
 	SecurityGroups []string `pulumi:"securityGroups"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// The vswitchId of dataCenter-1, can not empty.
+	// The `vswitchId` of dataCenter-1, can not empty.
 	VswitchId string `pulumi:"vswitchId"`
-	// The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be "" or consistent.
+	// The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 // The set of arguments for constructing a Cluster resource.
 type ClusterArgs struct {
-	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+	// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
 	AutoRenew pulumi.BoolPtrInput
-	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+	// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// Cassandra cluster name. Length must be 2~128 characters long. Only Chinese characters, English letters, numbers, period `.`, underline `_`, or dash `-` are permitted.
 	ClusterName pulumi.StringPtrInput
@@ -339,8 +361,9 @@ type ClusterArgs struct {
 	// - Custom storage space; value range: [160, 2000].
 	// - 80-GB increments.
 	DiskSize pulumi.IntPtrInput
-	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
-	DiskType     pulumi.StringPtrInput
+	// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
+	DiskType pulumi.StringPtrInput
+	// Whether to enable public access. System default to `false`.
 	EnablePublic pulumi.BoolPtrInput
 	// Instance specification. See [Instance specifications](https://help.aliyun.com/document_detail/157445.html). Or you can call describeInstanceType api.
 	InstanceType pulumi.StringInput
@@ -352,12 +375,15 @@ type ClusterArgs struct {
 	MaintainStartTime pulumi.StringPtrInput
 	// Cassandra major version. Now only support version `3.11`.
 	MajorVersion pulumi.StringInput
-	// The node count of Cassandra dataCenter-1 default to 2.
+	// The node count of Cassandra dataCenter-1 default to `2`.
 	NodeCount pulumi.IntInput
-	Password  pulumi.StringPtrInput
+	// The password of the cluster account.
+	Password pulumi.StringPtrInput
 	// The pay type of Cassandra dataCenter-1. Valid values are `Subscription`, `PayAsYouGo`,System default to `PayAsYouGo`.
-	PayType    pulumi.StringInput
-	Period     pulumi.IntPtrInput
+	PayType pulumi.StringInput
+	// The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+	Period pulumi.IntPtrInput
+	// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
 	PeriodUnit pulumi.StringPtrInput
 	// A list of security group ids to associate with.
 	//
@@ -365,9 +391,9 @@ type ClusterArgs struct {
 	SecurityGroups pulumi.StringArrayInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
-	// The vswitchId of dataCenter-1, can not empty.
+	// The `vswitchId` of dataCenter-1, can not empty.
 	VswitchId pulumi.StringInput
-	// The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be "" or consistent.
+	// The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
 	ZoneId pulumi.StringPtrInput
 }
 
@@ -458,12 +484,12 @@ func (o ClusterOutput) ToClusterOutputWithContext(ctx context.Context) ClusterOu
 	return o
 }
 
-// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when payType = PrePaid.
+// Auto renew of dataCenter-1,`true` or `false`. System default to `false`, valid when `payType` = PrePaid.
 func (o ClusterOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
-// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when payType = Subscription. Unit: month.
+// Period of dataCenter-1 auto renew, if auto renew is `true`, one of `1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, 60`, valid when `payType` = Subscription. Unit: month.
 func (o ClusterOutput) AutoRenewPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntPtrOutput { return v.AutoRenewPeriod }).(pulumi.IntPtrOutput)
 }
@@ -485,11 +511,12 @@ func (o ClusterOutput) DiskSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntPtrOutput { return v.DiskSize }).(pulumi.IntPtrOutput)
 }
 
-// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, localDisk size is fixed.
+// The disk type of Cassandra dataCenter-1. Valid values are `cloudSsd`, `cloudEfficiency`, `localHddPro`, `localSsdPro`, `localDisk` size is fixed.
 func (o ClusterOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.DiskType }).(pulumi.StringPtrOutput)
 }
 
+// Whether to enable public access. System default to `false`.
 func (o ClusterOutput) EnablePublic() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.BoolPtrOutput { return v.EnablePublic }).(pulumi.BoolPtrOutput)
 }
@@ -519,11 +546,12 @@ func (o ClusterOutput) MajorVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.MajorVersion }).(pulumi.StringOutput)
 }
 
-// The node count of Cassandra dataCenter-1 default to 2.
+// The node count of Cassandra dataCenter-1 default to `2`.
 func (o ClusterOutput) NodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntOutput { return v.NodeCount }).(pulumi.IntOutput)
 }
 
+// The password of the cluster account.
 func (o ClusterOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
@@ -533,14 +561,17 @@ func (o ClusterOutput) PayType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.PayType }).(pulumi.StringOutput)
 }
 
+// The purchase period of the cluster, in months. Valid when `payType` is `Subscription`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
 func (o ClusterOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
+// The unit of the purchase period. Valid values are `Month`, `Year`. Valid when `payType` = Subscription.
 func (o ClusterOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
 
+// (List) The public access points of the Cassandra cluster.
 func (o ClusterOutput) PublicPoints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringArrayOutput { return v.PublicPoints }).(pulumi.StringArrayOutput)
 }
@@ -552,6 +583,7 @@ func (o ClusterOutput) SecurityGroups() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringArrayOutput { return v.SecurityGroups }).(pulumi.StringArrayOutput)
 }
 
+// (String) The status of the Cassandra cluster.
 func (o ClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -561,12 +593,12 @@ func (o ClusterOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The vswitchId of dataCenter-1, can not empty.
+// The `vswitchId` of dataCenter-1, can not empty.
 func (o ClusterOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The Zone to launch the Cassandra cluster. If vswitchId is not empty, this zoneId can be "" or consistent.
+// The Zone to launch the Cassandra cluster. If `vswitchId` is not empty, this `zoneId` can be "" or consistent.
 func (o ClusterOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Cluster) pulumi.StringOutput { return v.ZoneId }).(pulumi.StringOutput)
 }

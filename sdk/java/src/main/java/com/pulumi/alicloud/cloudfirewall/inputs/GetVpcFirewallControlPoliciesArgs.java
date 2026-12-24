@@ -154,14 +154,14 @@ public final class GetVpcFirewallControlPoliciesArgs extends com.pulumi.resource
     }
 
     /**
-     * Access control over VPC firewalls strategy access traffic of the protocol type.
+     * Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      * 
      */
     @Import(name="proto")
     private @Nullable Output<String> proto;
 
     /**
-     * @return Access control over VPC firewalls strategy access traffic of the protocol type.
+     * @return Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      * 
      */
     public Optional<Output<String>> proto() {
@@ -455,7 +455,7 @@ public final class GetVpcFirewallControlPoliciesArgs extends com.pulumi.resource
         }
 
         /**
-         * @param proto Access control over VPC firewalls strategy access traffic of the protocol type.
+         * @param proto Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
          * 
          * @return builder
          * 
@@ -466,7 +466,7 @@ public final class GetVpcFirewallControlPoliciesArgs extends com.pulumi.resource
         }
 
         /**
-         * @param proto Access control over VPC firewalls strategy access traffic of the protocol type.
+         * @param proto Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
          * 
          * @return builder
          * 

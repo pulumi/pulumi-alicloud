@@ -16,14 +16,14 @@ public final class InstanceServerlessConfigArgs extends com.pulumi.resources.Res
     public static final InstanceServerlessConfigArgs Empty = new InstanceServerlessConfigArgs();
 
     /**
-     * The reserved capacity for publishing messages. The minimum value is `60`.
+     * The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
      * 
      */
     @Import(name="reservedPublishCapacity")
     private @Nullable Output<Integer> reservedPublishCapacity;
 
     /**
-     * @return The reserved capacity for publishing messages. The minimum value is `60`.
+     * @return The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
      * 
      */
     public Optional<Output<Integer>> reservedPublishCapacity() {
@@ -31,14 +31,18 @@ public final class InstanceServerlessConfigArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The reserved capacity for subscribing to message. The minimum value is `20`.
+     * The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+     * 
+     * &gt; **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` (&#34;Failed to create order&#34;), which does not say that the capacity is the cause.
      * 
      */
     @Import(name="reservedSubscribeCapacity")
     private @Nullable Output<Integer> reservedSubscribeCapacity;
 
     /**
-     * @return The reserved capacity for subscribing to message. The minimum value is `20`.
+     * @return The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+     * 
+     * &gt; **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` (&#34;Failed to create order&#34;), which does not say that the capacity is the cause.
      * 
      */
     public Optional<Output<Integer>> reservedSubscribeCapacity() {
@@ -71,7 +75,7 @@ public final class InstanceServerlessConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param reservedPublishCapacity The reserved capacity for publishing messages. The minimum value is `60`.
+         * @param reservedPublishCapacity The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
          * 
          * @return builder
          * 
@@ -82,7 +86,7 @@ public final class InstanceServerlessConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param reservedPublishCapacity The reserved capacity for publishing messages. The minimum value is `60`.
+         * @param reservedPublishCapacity The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
          * 
          * @return builder
          * 
@@ -92,7 +96,9 @@ public final class InstanceServerlessConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param reservedSubscribeCapacity The reserved capacity for subscribing to message. The minimum value is `20`.
+         * @param reservedSubscribeCapacity The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+         * 
+         * &gt; **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` (&#34;Failed to create order&#34;), which does not say that the capacity is the cause.
          * 
          * @return builder
          * 
@@ -103,7 +109,9 @@ public final class InstanceServerlessConfigArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param reservedSubscribeCapacity The reserved capacity for subscribing to message. The minimum value is `20`.
+         * @param reservedSubscribeCapacity The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+         * 
+         * &gt; **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` (&#34;Failed to create order&#34;), which does not say that the capacity is the cause.
          * 
          * @return builder
          * 

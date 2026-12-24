@@ -87,7 +87,7 @@ export class HoneyPot extends pulumi.CustomResource {
     }
 
     /**
-     * Honeypot ID.
+     * (String) Honeypot ID.
      */
     declare public /*out*/ readonly honeypotId: pulumi.Output<string>;
     /**
@@ -107,15 +107,15 @@ export class HoneyPot extends pulumi.CustomResource {
      */
     declare public readonly nodeId: pulumi.Output<string>;
     /**
-     * The custom parameter ID of honeypot.
+     * (String) The custom parameter ID of honeypot.
      */
     declare public /*out*/ readonly presetId: pulumi.Output<string>;
     /**
-     * Honeypot status.
+     * (List) Honeypot status.
      */
     declare public /*out*/ readonly states: pulumi.Output<string[]>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -173,7 +173,7 @@ export class HoneyPot extends pulumi.CustomResource {
  */
 export interface HoneyPotState {
     /**
-     * Honeypot ID.
+     * (String) Honeypot ID.
      */
     honeypotId?: pulumi.Input<string | undefined>;
     /**
@@ -193,15 +193,15 @@ export interface HoneyPotState {
      */
     nodeId?: pulumi.Input<string | undefined>;
     /**
-     * The custom parameter ID of honeypot.
+     * (String) The custom parameter ID of honeypot.
      */
     presetId?: pulumi.Input<string | undefined>;
     /**
-     * Honeypot status.
+     * (List) Honeypot status.
      */
     states?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
 }

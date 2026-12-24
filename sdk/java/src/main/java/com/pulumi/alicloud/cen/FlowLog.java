@@ -36,6 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.cen.Instance;
  * import com.pulumi.alicloud.cen.InstanceArgs;
+ * import com.pulumi.alicloud.cen.TransitRouter;
+ * import com.pulumi.alicloud.cen.TransitRouterArgs;
  * import com.pulumi.alicloud.log.Project;
  * import com.pulumi.alicloud.log.ProjectArgs;
  * import com.pulumi.alicloud.log.Store;
@@ -55,19 +57,23 @@ import javax.annotation.Nullable;
  *     }
  * 
  *     public static void stack(Context ctx) {
- *         // Create a cen flowlog resource and use it to publish a route entry pointing to an ECS.
+ *         // Create a flow log for a CEN Enterprise Edition transit router and store its logs in an SLS project and Logstore.
  *         var default_ = new Instance("default", InstanceArgs.builder()
- *             .name("my-cen")
+ *             .cenInstanceName("my-cen")
+ *             .build());
+ * 
+ *         var defaultTransitRouter = new TransitRouter("defaultTransitRouter", TransitRouterArgs.builder()
+ *             .cenId(default_.id())
  *             .build());
  * 
  *         var defaultProject = new Project("defaultProject", ProjectArgs.builder()
- *             .name("sls-for-flowlog")
+ *             .projectName("sls-for-flowlog")
  *             .description("create by terraform")
  *             .build());
  * 
  *         var defaultStore = new Store("defaultStore", StoreArgs.builder()
- *             .project(defaultProject.name())
- *             .name("sls-for-flowlog")
+ *             .projectName(defaultProject.projectName())
+ *             .logstoreName("sls-for-flowlog")
  *             .retentionPeriod(3650)
  *             .shardCount(3)
  *             .autoSplit(true)
@@ -78,14 +84,19 @@ import javax.annotation.Nullable;
  *         var defaultFlowLog = new FlowLog("defaultFlowLog", FlowLogArgs.builder()
  *             .flowLogName("my-flowlog")
  *             .cenId(default_.id())
- *             .projectName(defaultProject.name())
- *             .logStoreName(defaultStore.name())
+ *             .transitRouterId(defaultTransitRouter.transitRouterId())
+ *             .projectName(defaultProject.projectName())
+ *             .logStoreName(defaultStore.logstoreName())
+ *             .interval(600)
+ *             .logFormatString("${srcaddr}${dstaddr}${bytes}")
  *             .build());
  * 
  *     }
  * }
  * }
  * </pre>
+ * 
+ * The example sets `logFormatString` to record only the `srcaddr`, `dstaddr` and `bytes` fields. If you set this argument, the value must start with `${srcaddr}${dstaddr}${bytes}`, and you can append more fields after this prefix. If you omit the argument, the flow log records all default fields, but the provider reads the server-side value back into state; because the argument is ForceNew, the resulting difference on a later plan would replace the flow log. Set the argument explicitly, as the example does, to avoid that. Each placeholder in this value must be written as `$${...}`.
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
@@ -115,14 +126,14 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
         return this.cenId;
     }
     /**
-     * CreateTime
+     * (String) CreateTime
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return CreateTime
+     * @return (String) CreateTime
      * 
      */
     public Output<String> createTime() {
@@ -157,14 +168,14 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.flowLogName);
     }
     /**
-     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+     * The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     @Export(name="interval", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> interval;
 
     /**
-     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or **600 * *. Default value: **600 * *.
+     * @return The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
      * 
      */
     public Output<Optional<Integer>> interval() {
@@ -213,14 +224,14 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
         return this.projectName;
     }
     /**
-     * region id
+     * (String) region id
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return region id
+     * @return (String) region id
      * 
      */
     public Output<String> regionId() {
@@ -229,7 +240,7 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
     /**
      * The status of the flow log. Valid values:
      * - `Active`: started.
-     * - `InActive`: not started.
+     * - `Inactive`: not started.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
@@ -238,7 +249,7 @@ public class FlowLog extends com.pulumi.resources.CustomResource {
     /**
      * @return The status of the flow log. Valid values:
      * - `Active`: started.
-     * - `InActive`: not started.
+     * - `Inactive`: not started.
      * 
      */
     public Output<String> status() {

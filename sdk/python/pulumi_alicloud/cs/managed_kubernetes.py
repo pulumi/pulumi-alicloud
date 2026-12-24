@@ -60,6 +60,7 @@ class ManagedKubernetesArgs:
                  service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
                  skip_set_certificate_authority: pulumi.Input[Optional[_builtins.bool]] = None,
                  slb_internet_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 support_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
                  upgrade_policy: pulumi.Input[Optional['ManagedKubernetesUpgradePolicyArgs']] = None,
@@ -71,22 +72,20 @@ class ManagedKubernetesArgs:
         """
         The set of arguments for constructing a ManagedKubernetes resource.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature (requires specifying `service_account_issuer` as well. From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input['ManagedKubernetesAuditLogConfigArgs'] audit_log_config: Audit log configuration. See `audit_log_config` below.
         :param pulumi.Input['ManagedKubernetesAutoModeArgs'] auto_mode: Auto mode cluster configuration. See `auto_mode` below.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-               
-               *Removed params*
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[_builtins.str] cluster_spec: The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-               * ack.standard : Basic managed clusters.
-               * ack.pro.small : Professional managed clusters.
-               * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-               * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-               * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+               * `ack.standard` : Basic managed clusters.
+               * `ack.pro.small` : Professional managed clusters.
+               * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+               * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+               * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
                
                ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         :param pulumi.Input['ManagedKubernetesControlPlaneEndpointsConfigArgs'] control_plane_endpoints_config: The cluster access configuration. See `control_plane_endpoints_config` below.
@@ -100,19 +99,19 @@ class ManagedKubernetesArgs:
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
         :param pulumi.Input[_builtins.bool] disable_encryption: Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
                
-               > **Note:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
+               > **NOTE:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.bool] enable_rrsa: Whether to enable cluster to support RRSA for kubernetes version 1.22.3+. Default to `false`. Once the RRSA function is turned on, it is not allowed to turn off. If your cluster has enabled this function, please manually modify your tf file and add the rrsa configuration to the file, learn more [RAM Roles for Service Accounts](https://www.alibabacloud.com/help/zh/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control).
         :param pulumi.Input[_builtins.str] encryption_provider_key: The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
                
-               > **Note:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
+               > **NOTE:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.str] ip_stack: The IP address family that the cluster network uses. Valid values:
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         :param pulumi.Input['ManagedKubernetesMaintenanceWindowArgs'] maintenance_window: The cluster maintenance window. Managed node pool will use it. See `maintenance_window` below.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input['ManagedKubernetesOperationPolicyArgs'] operation_policy: The cluster automatic operation policy, only works when `maintenance_window` is enabled. See `operation_policy` below.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -132,8 +131,9 @@ class ManagedKubernetesArgs:
                * After updating the control plane security group, the Elastic Network Interfaces (ENIs) used by the control plane and managed components will automatically join the new security group.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.str] support_policy: Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes. See `tags` below.
         :param pulumi.Input[_builtins.str] timezone: Cluster timezone, works for control plane and Worker nodes.
                
@@ -145,10 +145,10 @@ class ManagedKubernetesArgs:
                
                > **NOTE:** This parameter only applies during resource update.
                
-               *Network params*
+               Network params
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
-        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see cluster_auto_upgrade for more information.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane.
+        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `cluster_auto_upgrade` for more information.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane. Exactly one of `vswitch_ids`, `worker_vswitch_ids`, `zone_ids` must be specified.
                
                > **NOTE:** Please take of note before updating the `vswitch_ids`:
                * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -248,6 +248,8 @@ class ManagedKubernetesArgs:
             pulumi.set(__self__, "skip_set_certificate_authority", skip_set_certificate_authority)
         if slb_internet_enabled is not None:
             pulumi.set(__self__, "slb_internet_enabled", slb_internet_enabled)
+        if support_policy is not None:
+            pulumi.set(__self__, "support_policy", support_policy)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if timezone is not None:
@@ -272,7 +274,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter
     def addons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesAddonArgs']]]]:
         """
-        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         """
         return pulumi.get(self, "addons")
 
@@ -321,7 +323,7 @@ class ManagedKubernetesArgs:
     @_utilities.deprecated("""Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.""")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -334,7 +336,7 @@ class ManagedKubernetesArgs:
     @_utilities.deprecated("""Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.""")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -347,9 +349,7 @@ class ManagedKubernetesArgs:
     @_utilities.deprecated("""Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.""")
     def cluster_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-
-        *Removed params*
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         """
         return pulumi.get(self, "cluster_ca_cert")
 
@@ -374,11 +374,11 @@ class ManagedKubernetesArgs:
     def cluster_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-        * ack.standard : Basic managed clusters.
-        * ack.pro.small : Professional managed clusters.
-        * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-        * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-        * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+        * `ack.standard` : Basic managed clusters.
+        * `ack.pro.small` : Professional managed clusters.
+        * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+        * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+        * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
 
         ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         """
@@ -480,7 +480,7 @@ class ManagedKubernetesArgs:
         """
         Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
 
-        > **Note:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
+        > **NOTE:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
         """
         return pulumi.get(self, "disable_encryption")
 
@@ -506,7 +506,7 @@ class ManagedKubernetesArgs:
         """
         The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
 
-        > **Note:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
+        > **NOTE:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
         """
         return pulumi.get(self, "encryption_provider_key")
 
@@ -530,7 +530,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter(name="isEnterpriseSecurityGroup")
     def is_enterprise_security_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+        Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `security_group_id`.
         """
         return pulumi.get(self, "is_enterprise_security_group")
 
@@ -543,7 +543,7 @@ class ManagedKubernetesArgs:
     @_utilities.deprecated("""Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU""")
     def load_balancer_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         """
         return pulumi.get(self, "load_balancer_spec")
 
@@ -579,7 +579,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter(name="namePrefix")
     def name_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
+        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
         """
         return pulumi.get(self, "name_prefix")
 
@@ -591,7 +591,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter(name="newNatGateway")
     def new_nat_gateway(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
         """
         return pulumi.get(self, "new_nat_gateway")
 
@@ -603,7 +603,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -744,7 +744,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter(name="skipSetCertificateAuthority")
     def skip_set_certificate_authority(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
         """
         return pulumi.get(self, "skip_set_certificate_authority")
 
@@ -756,13 +756,25 @@ class ManagedKubernetesArgs:
     @pulumi.getter(name="slbInternetEnabled")
     def slb_internet_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
         """
         return pulumi.get(self, "slb_internet_enabled")
 
     @slb_internet_enabled.setter
     def slb_internet_enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "slb_internet_enabled", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supportPolicy")
+    def support_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+        """
+        return pulumi.get(self, "support_policy")
+
+    @support_policy.setter
+    def support_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "support_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -801,7 +813,7 @@ class ManagedKubernetesArgs:
 
         > **NOTE:** This parameter only applies during resource update.
 
-        *Network params*
+        Network params
         """
         return pulumi.get(self, "upgrade_policy")
 
@@ -825,7 +837,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see cluster_auto_upgrade for more information.
+        Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `cluster_auto_upgrade` for more information.
         """
         return pulumi.get(self, "version")
 
@@ -837,7 +849,7 @@ class ManagedKubernetesArgs:
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The vSwitches of the control plane.
+        The vSwitches of the control plane. Exactly one of `vswitch_ids`, `worker_vswitch_ids`, `zone_ids` must be specified.
 
         > **NOTE:** Please take of note before updating the `vswitch_ids`:
         * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -917,7 +929,7 @@ class _ManagedKubernetesState:
                  proxy_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-                 rrsa_metadata: pulumi.Input[Optional['ManagedKubernetesRrsaMetadataArgs']] = None,
+                 rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]]] = None,
                  security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_account_issuer: pulumi.Input[Optional[_builtins.str]] = None,
                  service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -926,6 +938,7 @@ class _ManagedKubernetesState:
                  slb_internet: pulumi.Input[Optional[_builtins.str]] = None,
                  slb_internet_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
                  slb_intranet: pulumi.Input[Optional[_builtins.str]] = None,
+                 support_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
                  upgrade_policy: pulumi.Input[Optional['ManagedKubernetesUpgradePolicyArgs']] = None,
@@ -939,23 +952,21 @@ class _ManagedKubernetesState:
         """
         Input properties used for looking up and filtering ManagedKubernetes resources.
 
-        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesAddonArgs']]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature (requires specifying `service_account_issuer` as well. From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input['ManagedKubernetesAuditLogConfigArgs'] audit_log_config: Audit log configuration. See `audit_log_config` below.
         :param pulumi.Input['ManagedKubernetesAutoModeArgs'] auto_mode: Auto mode cluster configuration. See `auto_mode` below.
-        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesCertificateAuthorityArgs']]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-               
-               *Removed params*
+        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesCertificateAuthorityArgs']]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[_builtins.str] cluster_spec: The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-               * ack.standard : Basic managed clusters.
-               * ack.pro.small : Professional managed clusters.
-               * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-               * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-               * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+               * `ack.standard` : Basic managed clusters.
+               * `ack.pro.small` : Professional managed clusters.
+               * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+               * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+               * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
                
                ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesConnectionArgs']]] connections: A list of kubernetes cluster connection information.
@@ -970,20 +981,20 @@ class _ManagedKubernetesState:
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
         :param pulumi.Input[_builtins.bool] disable_encryption: Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
                
-               > **Note:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
+               > **NOTE:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.bool] enable_rrsa: Whether to enable cluster to support RRSA for kubernetes version 1.22.3+. Default to `false`. Once the RRSA function is turned on, it is not allowed to turn off. If your cluster has enabled this function, please manually modify your tf file and add the rrsa configuration to the file, learn more [RAM Roles for Service Accounts](https://www.alibabacloud.com/help/zh/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control).
         :param pulumi.Input[_builtins.str] encryption_provider_key: The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
                
-               > **Note:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
+               > **NOTE:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.str] ip_stack: The IP address family that the cluster network uses. Valid values:
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         :param pulumi.Input['ManagedKubernetesMaintenanceWindowArgs'] maintenance_window: The cluster maintenance window. Managed node pool will use it. See `maintenance_window` below.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input['ManagedKubernetesOperationPolicyArgs'] operation_policy: The cluster automatic operation policy, only works when `maintenance_window` is enabled. See `operation_policy` below.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -995,7 +1006,7 @@ class _ManagedKubernetesState:
         :param pulumi.Input[_builtins.str] proxy_mode: kube-proxy proxy mode. Default: `ipvs`. Options: `iptables`, `ipvs`, `nftables`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group,by default these cloud resources are automatically assigned to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retain_resources`. There are several aspects to pay attention to when using `retain_resources` to retain resources. After configuring `retain_resources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
-        :param pulumi.Input['ManagedKubernetesRrsaMetadataArgs'] rrsa_metadata: (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        :param pulumi.Input[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]] rrsa_metadatas: (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
                
                > **NOTE:** Please take of note before updating the `security_group_id`:
@@ -1004,11 +1015,12 @@ class _ManagedKubernetesState:
                * After updating the control plane security group, the Elastic Network Interfaces (ENIs) used by the control plane and managed components will automatically join the new security group.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
-        :param pulumi.Input[_builtins.str] slb_id: The ID of APIServer load balancer.
-        :param pulumi.Input[_builtins.str] slb_internet: The public ip of load balancer.
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.str] slb_intranet: The ID of private load balancer where the current cluster master node is located.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
+        :param pulumi.Input[_builtins.str] slb_id: (String) The ID of APIServer load balancer.
+        :param pulumi.Input[_builtins.str] slb_internet: (String) The public ip of load balancer.
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.str] slb_intranet: (String) The ID of private load balancer where the current cluster master node is located.
+        :param pulumi.Input[_builtins.str] support_policy: Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes. See `tags` below.
         :param pulumi.Input[_builtins.str] timezone: Cluster timezone, works for control plane and Worker nodes.
                
@@ -1020,18 +1032,18 @@ class _ManagedKubernetesState:
                
                > **NOTE:** This parameter only applies during resource update.
                
-               *Network params*
+               Network params
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
-        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see cluster_auto_upgrade for more information.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of VPC where the current cluster is located.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane.
+        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `cluster_auto_upgrade` for more information.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of VPC where the current cluster is located.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane. Exactly one of `vswitch_ids`, `worker_vswitch_ids`, `zone_ids` must be specified.
                
                > **NOTE:** Please take of note before updating the `vswitch_ids`:
                * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
                * The control plane restarts during the change process. Exercise caution when you perform this operation.
                * Ensure that all security groups of the cluster, including the security groups of the control plane, all node pools, and container network, are allowed to access the CIDR blocks of the new vSwitches. This ensures that the nodes and containers can connect to the API server.
                * If the new vSwitches of the control plane are configured with an ACL, ensure that the ACL allows communication between the new vSwitches and CIDR blocks such as those of the cluster nodes and the container network.
-        :param pulumi.Input[_builtins.str] worker_ram_role_name: The RamRole Name attached to worker node.
+        :param pulumi.Input[_builtins.str] worker_ram_role_name: (String) The RamRole Name attached to worker node.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] worker_vswitch_ids: The vSwitches used by control plane. Modification after creation will not take effect. Please use `vswitch_ids` to managed control plane vSwitches, which supports modifying control plane vSwitches.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zone_ids: The IDs of the zone in which the cluster control plane is deployed. ACK automatically creates a VPC in the region and vSwitches in the specified zones. Only works for **Create** Operation. Do not specify this with `vswitch_ids` together.
         """
@@ -1124,8 +1136,8 @@ class _ManagedKubernetesState:
             pulumi.set(__self__, "resource_group_id", resource_group_id)
         if retain_resources is not None:
             pulumi.set(__self__, "retain_resources", retain_resources)
-        if rrsa_metadata is not None:
-            pulumi.set(__self__, "rrsa_metadata", rrsa_metadata)
+        if rrsa_metadatas is not None:
+            pulumi.set(__self__, "rrsa_metadatas", rrsa_metadatas)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
         if service_account_issuer is not None:
@@ -1142,6 +1154,8 @@ class _ManagedKubernetesState:
             pulumi.set(__self__, "slb_internet_enabled", slb_internet_enabled)
         if slb_intranet is not None:
             pulumi.set(__self__, "slb_intranet", slb_intranet)
+        if support_policy is not None:
+            pulumi.set(__self__, "support_policy", support_policy)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if timezone is not None:
@@ -1170,7 +1184,7 @@ class _ManagedKubernetesState:
     @pulumi.getter
     def addons(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesAddonArgs']]]]:
         """
-        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         """
         return pulumi.get(self, "addons")
 
@@ -1219,7 +1233,7 @@ class _ManagedKubernetesState:
     @_utilities.deprecated("""Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.""")
     def certificate_authorities(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesCertificateAuthorityArgs']]]]:
         """
-        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
+        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
         """
         return pulumi.get(self, "certificate_authorities")
 
@@ -1232,7 +1246,7 @@ class _ManagedKubernetesState:
     @_utilities.deprecated("""Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.""")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -1245,7 +1259,7 @@ class _ManagedKubernetesState:
     @_utilities.deprecated("""Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.""")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -1258,9 +1272,7 @@ class _ManagedKubernetesState:
     @_utilities.deprecated("""Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.""")
     def cluster_ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-
-        *Removed params*
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         """
         return pulumi.get(self, "cluster_ca_cert")
 
@@ -1285,11 +1297,11 @@ class _ManagedKubernetesState:
     def cluster_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-        * ack.standard : Basic managed clusters.
-        * ack.pro.small : Professional managed clusters.
-        * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-        * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-        * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+        * `ack.standard` : Basic managed clusters.
+        * `ack.pro.small` : Professional managed clusters.
+        * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+        * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+        * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
 
         ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         """
@@ -1403,7 +1415,7 @@ class _ManagedKubernetesState:
         """
         Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
 
-        > **Note:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
+        > **NOTE:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
         """
         return pulumi.get(self, "disable_encryption")
 
@@ -1429,7 +1441,7 @@ class _ManagedKubernetesState:
         """
         The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
 
-        > **Note:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
+        > **NOTE:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
         """
         return pulumi.get(self, "encryption_provider_key")
 
@@ -1453,7 +1465,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="isEnterpriseSecurityGroup")
     def is_enterprise_security_group(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+        Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `security_group_id`.
         """
         return pulumi.get(self, "is_enterprise_security_group")
 
@@ -1466,7 +1478,7 @@ class _ManagedKubernetesState:
     @_utilities.deprecated("""Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU""")
     def load_balancer_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         """
         return pulumi.get(self, "load_balancer_spec")
 
@@ -1502,7 +1514,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="namePrefix")
     def name_prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
+        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
         """
         return pulumi.get(self, "name_prefix")
 
@@ -1514,7 +1526,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -1526,7 +1538,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="newNatGateway")
     def new_nat_gateway(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
         """
         return pulumi.get(self, "new_nat_gateway")
 
@@ -1538,7 +1550,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -1635,16 +1647,16 @@ class _ManagedKubernetesState:
         pulumi.set(self, "retain_resources", value)
 
     @_builtins.property
-    @pulumi.getter(name="rrsaMetadata")
-    def rrsa_metadata(self) -> pulumi.Input[Optional['ManagedKubernetesRrsaMetadataArgs']]:
+    @pulumi.getter(name="rrsaMetadatas")
+    def rrsa_metadatas(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]]]:
         """
-        (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         """
-        return pulumi.get(self, "rrsa_metadata")
+        return pulumi.get(self, "rrsa_metadatas")
 
-    @rrsa_metadata.setter
-    def rrsa_metadata(self, value: pulumi.Input[Optional['ManagedKubernetesRrsaMetadataArgs']]):
-        pulumi.set(self, "rrsa_metadata", value)
+    @rrsa_metadatas.setter
+    def rrsa_metadatas(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['ManagedKubernetesRrsaMetadataArgs']]]]):
+        pulumi.set(self, "rrsa_metadatas", value)
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")
@@ -1691,7 +1703,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="skipSetCertificateAuthority")
     def skip_set_certificate_authority(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
         """
         return pulumi.get(self, "skip_set_certificate_authority")
 
@@ -1703,7 +1715,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="slbId")
     def slb_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of APIServer load balancer.
+        (String) The ID of APIServer load balancer.
         """
         return pulumi.get(self, "slb_id")
 
@@ -1715,7 +1727,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="slbInternet")
     def slb_internet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The public ip of load balancer.
+        (String) The public ip of load balancer.
         """
         return pulumi.get(self, "slb_internet")
 
@@ -1727,7 +1739,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="slbInternetEnabled")
     def slb_internet_enabled(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
         """
         return pulumi.get(self, "slb_internet_enabled")
 
@@ -1739,13 +1751,25 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="slbIntranet")
     def slb_intranet(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of private load balancer where the current cluster master node is located.
+        (String) The ID of private load balancer where the current cluster master node is located.
         """
         return pulumi.get(self, "slb_intranet")
 
     @slb_intranet.setter
     def slb_intranet(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "slb_intranet", value)
+
+    @_builtins.property
+    @pulumi.getter(name="supportPolicy")
+    def support_policy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+        """
+        return pulumi.get(self, "support_policy")
+
+    @support_policy.setter
+    def support_policy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "support_policy", value)
 
     @_builtins.property
     @pulumi.getter
@@ -1784,7 +1808,7 @@ class _ManagedKubernetesState:
 
         > **NOTE:** This parameter only applies during resource update.
 
-        *Network params*
+        Network params
         """
         return pulumi.get(self, "upgrade_policy")
 
@@ -1808,7 +1832,7 @@ class _ManagedKubernetesState:
     @pulumi.getter
     def version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see cluster_auto_upgrade for more information.
+        Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `cluster_auto_upgrade` for more information.
         """
         return pulumi.get(self, "version")
 
@@ -1820,7 +1844,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1832,7 +1856,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The vSwitches of the control plane.
+        The vSwitches of the control plane. Exactly one of `vswitch_ids`, `worker_vswitch_ids`, `zone_ids` must be specified.
 
         > **NOTE:** Please take of note before updating the `vswitch_ids`:
         * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -1850,7 +1874,7 @@ class _ManagedKubernetesState:
     @pulumi.getter(name="workerRamRoleName")
     def worker_ram_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The RamRole Name attached to worker node.
+        (String) The RamRole Name attached to worker node.
         """
         return pulumi.get(self, "worker_ram_role_name")
 
@@ -1929,6 +1953,7 @@ class ManagedKubernetes(pulumi.CustomResource):
                  service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
                  skip_set_certificate_authority: pulumi.Input[Optional[_builtins.bool]] = None,
                  slb_internet_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 support_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
                  upgrade_policy: pulumi.Input[Optional[Union['ManagedKubernetesUpgradePolicyArgs', 'ManagedKubernetesUpgradePolicyArgsDict', 'outputs.ManagedKubernetesUpgradePolicy']]] = None,
@@ -1966,10 +1991,10 @@ class ManagedKubernetes(pulumi.CustomResource):
         > **NOTE:** From version 1.120.0, Support for cluster migration from Standard cluster to professional.
 
         > **NOTE:** From version 1.177.0, `runtime`,`enable_ssh`,`rds_instances`,`exclude_autoscaler_nodes`,`worker_number`,`worker_instance_types`,`password`,`key_name`,`kms_encrypted_password`,`kms_encryption_context`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_name_mode`,`node_port_range`,`os_type`,`platform`,`image_id`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id`,`install_cloud_monitor` are deprecated.
-        We Suggest you using resource **`cs.NodePool`** to manage your cluster worker nodes.
+        We Suggest you using resource `cs.NodePool` to manage your cluster worker nodes.
 
         > **NOTE:** From version 1.212.0, `runtime`,`enable_ssh`,`rds_instances`,`exclude_autoscaler_nodes`,`worker_number`,`worker_instance_types`,`password`,`key_name`,`kms_encrypted_password`,`kms_encryption_context`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_name_mode`,`node_port_range`,`os_type`,`platform`,`image_id`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id`,`install_cloud_monitor`,`kube_config`,`availability_zone` are removed.
-        Please use resource **`cs.NodePool`** to manage your cluster worker nodes.
+        Please use resource `cs.NodePool` to manage your cluster worker nodes.
 
         ## Example Usage
 
@@ -2293,6 +2318,22 @@ class ManagedKubernetes(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ### Extended version support
+
+        Set `support_policy = "Extended"` on an ACK Pro cluster to enable extended version support. The same argument can be added to an existing cluster to update its policy without recreating it.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        extended = alicloud.cs.get_kubernetes_version(cluster_type="ManagedKubernetes",
+            profile="Default",
+            support_policy="Extended",
+            kubernetes_version=kubernetes_version)
+        ```
+
+        Query results depend on ACK's current version lifecycle and regional availability. Use the exact version you intend to deploy rather than a fixed index into the metadata list.
+
         ## Import
 
         Kubernetes managed cluster can be imported using the id, e.g. Then complete the main.tf accords to the result of `pulumi preview`.
@@ -2304,22 +2345,20 @@ class ManagedKubernetes(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesAddonArgs', 'ManagedKubernetesAddonArgsDict', 'outputs.ManagedKubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesAddonArgs', 'ManagedKubernetesAddonArgsDict', 'outputs.ManagedKubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature (requires specifying `service_account_issuer` as well. From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[Union['ManagedKubernetesAuditLogConfigArgs', 'ManagedKubernetesAuditLogConfigArgsDict', 'outputs.ManagedKubernetesAuditLogConfig']] audit_log_config: Audit log configuration. See `audit_log_config` below.
         :param pulumi.Input[Union['ManagedKubernetesAutoModeArgs', 'ManagedKubernetesAutoModeArgsDict', 'outputs.ManagedKubernetesAutoMode']] auto_mode: Auto mode cluster configuration. See `auto_mode` below.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-               
-               *Removed params*
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[_builtins.str] cluster_spec: The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-               * ack.standard : Basic managed clusters.
-               * ack.pro.small : Professional managed clusters.
-               * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-               * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-               * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+               * `ack.standard` : Basic managed clusters.
+               * `ack.pro.small` : Professional managed clusters.
+               * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+               * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+               * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
                
                ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         :param pulumi.Input[Union['ManagedKubernetesControlPlaneEndpointsConfigArgs', 'ManagedKubernetesControlPlaneEndpointsConfigArgsDict', 'outputs.ManagedKubernetesControlPlaneEndpointsConfig']] control_plane_endpoints_config: The cluster access configuration. See `control_plane_endpoints_config` below.
@@ -2333,19 +2372,19 @@ class ManagedKubernetes(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
         :param pulumi.Input[_builtins.bool] disable_encryption: Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
                
-               > **Note:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
+               > **NOTE:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.bool] enable_rrsa: Whether to enable cluster to support RRSA for kubernetes version 1.22.3+. Default to `false`. Once the RRSA function is turned on, it is not allowed to turn off. If your cluster has enabled this function, please manually modify your tf file and add the rrsa configuration to the file, learn more [RAM Roles for Service Accounts](https://www.alibabacloud.com/help/zh/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control).
         :param pulumi.Input[_builtins.str] encryption_provider_key: The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
                
-               > **Note:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
+               > **NOTE:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.str] ip_stack: The IP address family that the cluster network uses. Valid values:
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         :param pulumi.Input[Union['ManagedKubernetesMaintenanceWindowArgs', 'ManagedKubernetesMaintenanceWindowArgsDict', 'outputs.ManagedKubernetesMaintenanceWindow']] maintenance_window: The cluster maintenance window. Managed node pool will use it. See `maintenance_window` below.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input[Union['ManagedKubernetesOperationPolicyArgs', 'ManagedKubernetesOperationPolicyArgsDict', 'outputs.ManagedKubernetesOperationPolicy']] operation_policy: The cluster automatic operation policy, only works when `maintenance_window` is enabled. See `operation_policy` below.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -2365,8 +2404,9 @@ class ManagedKubernetes(pulumi.CustomResource):
                * After updating the control plane security group, the Elastic Network Interfaces (ENIs) used by the control plane and managed components will automatically join the new security group.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.str] support_policy: Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes. See `tags` below.
         :param pulumi.Input[_builtins.str] timezone: Cluster timezone, works for control plane and Worker nodes.
                
@@ -2378,10 +2418,10 @@ class ManagedKubernetes(pulumi.CustomResource):
                
                > **NOTE:** This parameter only applies during resource update.
                
-               *Network params*
+               Network params
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
-        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see cluster_auto_upgrade for more information.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane.
+        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `cluster_auto_upgrade` for more information.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane. Exactly one of `vswitch_ids`, `worker_vswitch_ids`, `zone_ids` must be specified.
                
                > **NOTE:** Please take of note before updating the `vswitch_ids`:
                * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -2425,10 +2465,10 @@ class ManagedKubernetes(pulumi.CustomResource):
         > **NOTE:** From version 1.120.0, Support for cluster migration from Standard cluster to professional.
 
         > **NOTE:** From version 1.177.0, `runtime`,`enable_ssh`,`rds_instances`,`exclude_autoscaler_nodes`,`worker_number`,`worker_instance_types`,`password`,`key_name`,`kms_encrypted_password`,`kms_encryption_context`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_name_mode`,`node_port_range`,`os_type`,`platform`,`image_id`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id`,`install_cloud_monitor` are deprecated.
-        We Suggest you using resource **`cs.NodePool`** to manage your cluster worker nodes.
+        We Suggest you using resource `cs.NodePool` to manage your cluster worker nodes.
 
         > **NOTE:** From version 1.212.0, `runtime`,`enable_ssh`,`rds_instances`,`exclude_autoscaler_nodes`,`worker_number`,`worker_instance_types`,`password`,`key_name`,`kms_encrypted_password`,`kms_encryption_context`,`worker_instance_charge_type`,`worker_period`,`worker_period_unit`,`worker_auto_renew`,`worker_auto_renew_period`,`worker_disk_category`,`worker_disk_size`,`worker_data_disks`,`node_name_mode`,`node_port_range`,`os_type`,`platform`,`image_id`,`cpu_policy`,`user_data`,`taints`,`worker_disk_performance_level`,`worker_disk_snapshot_policy_id`,`install_cloud_monitor`,`kube_config`,`availability_zone` are removed.
-        Please use resource **`cs.NodePool`** to manage your cluster worker nodes.
+        Please use resource `cs.NodePool` to manage your cluster worker nodes.
 
         ## Example Usage
 
@@ -2751,6 +2791,22 @@ class ManagedKubernetes(pulumi.CustomResource):
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        ### Extended version support
+
+        Set `support_policy = "Extended"` on an ACK Pro cluster to enable extended version support. The same argument can be added to an existing cluster to update its policy without recreating it.
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        extended = alicloud.cs.get_kubernetes_version(cluster_type="ManagedKubernetes",
+            profile="Default",
+            support_policy="Extended",
+            kubernetes_version=kubernetes_version)
+        ```
+
+        Query results depend on ACK's current version lifecycle and regional availability. Use the exact version you intend to deploy rather than a fixed index into the metadata list.
 
         ## Import
 
@@ -2815,6 +2871,7 @@ class ManagedKubernetes(pulumi.CustomResource):
                  service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
                  skip_set_certificate_authority: pulumi.Input[Optional[_builtins.bool]] = None,
                  slb_internet_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
+                 support_policy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  timezone: pulumi.Input[Optional[_builtins.str]] = None,
                  upgrade_policy: pulumi.Input[Optional[Union['ManagedKubernetesUpgradePolicyArgs', 'ManagedKubernetesUpgradePolicyArgsDict', 'outputs.ManagedKubernetesUpgradePolicy']]] = None,
@@ -2871,6 +2928,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             __props__.__dict__["service_cidr"] = service_cidr
             __props__.__dict__["skip_set_certificate_authority"] = skip_set_certificate_authority
             __props__.__dict__["slb_internet_enabled"] = slb_internet_enabled
+            __props__.__dict__["support_policy"] = support_policy
             __props__.__dict__["tags"] = tags
             __props__.__dict__["timezone"] = timezone
             __props__.__dict__["upgrade_policy"] = upgrade_policy
@@ -2882,7 +2940,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             __props__.__dict__["certificate_authorities"] = None
             __props__.__dict__["connections"] = None
             __props__.__dict__["nat_gateway_id"] = None
-            __props__.__dict__["rrsa_metadata"] = None
+            __props__.__dict__["rrsa_metadatas"] = None
             __props__.__dict__["slb_id"] = None
             __props__.__dict__["slb_internet"] = None
             __props__.__dict__["slb_intranet"] = None
@@ -2935,7 +2993,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             proxy_mode: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            rrsa_metadata: pulumi.Input[Optional[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]] = None,
+            rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]]]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_account_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2944,6 +3002,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             slb_internet: pulumi.Input[Optional[_builtins.str]] = None,
             slb_internet_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             slb_intranet: pulumi.Input[Optional[_builtins.str]] = None,
+            support_policy: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timezone: pulumi.Input[Optional[_builtins.str]] = None,
             upgrade_policy: pulumi.Input[Optional[Union['ManagedKubernetesUpgradePolicyArgs', 'ManagedKubernetesUpgradePolicyArgsDict', 'outputs.ManagedKubernetesUpgradePolicy']]] = None,
@@ -2961,23 +3020,21 @@ class ManagedKubernetes(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesAddonArgs', 'ManagedKubernetesAddonArgsDict', 'outputs.ManagedKubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesAddonArgs', 'ManagedKubernetesAddonArgsDict', 'outputs.ManagedKubernetesAddon']]]] addons: The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] api_audiences: A list of API audiences for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm). Set this to `["https://kubernetes.default.svc"]` if you want to enable the Token Volume Projection feature (requires specifying `service_account_issuer` as well. From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[Union['ManagedKubernetesAuditLogConfigArgs', 'ManagedKubernetesAuditLogConfigArgsDict', 'outputs.ManagedKubernetesAuditLogConfig']] audit_log_config: Audit log configuration. See `audit_log_config` below.
         :param pulumi.Input[Union['ManagedKubernetesAutoModeArgs', 'ManagedKubernetesAutoModeArgsDict', 'outputs.ManagedKubernetesAutoMode']] auto_mode: Auto mode cluster configuration. See `auto_mode` below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesCertificateAuthorityArgs', 'ManagedKubernetesCertificateAuthorityArgsDict', 'outputs.ManagedKubernetesCertificateAuthority']]]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
-        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
-        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
-        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-               
-               *Removed params*
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesCertificateAuthorityArgs', 'ManagedKubernetesCertificateAuthorityArgsDict', 'outputs.ManagedKubernetesCertificateAuthority']]]] certificate_authorities: (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
+        :param pulumi.Input[_builtins.str] client_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        :param pulumi.Input[_builtins.str] client_key: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        :param pulumi.Input[_builtins.str] cluster_ca_cert: From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         :param pulumi.Input[_builtins.str] cluster_domain: Cluster local domain name, Default to `cluster.local`. A domain name consists of one or more sections separated by a decimal point (.), each of which is up to 63 characters long, and can be lowercase, numerals, and underscores (-), and must be lowercase or numerals at the beginning and end.
         :param pulumi.Input[_builtins.str] cluster_spec: The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-               * ack.standard : Basic managed clusters.
-               * ack.pro.small : Professional managed clusters.
-               * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-               * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-               * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+               * `ack.standard` : Basic managed clusters.
+               * `ack.pro.small` : Professional managed clusters.
+               * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+               * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+               * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
                
                ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesConnectionArgs', 'ManagedKubernetesConnectionArgsDict', 'outputs.ManagedKubernetesConnection']]]] connections: A list of kubernetes cluster connection information.
@@ -2992,20 +3049,20 @@ class ManagedKubernetes(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] deletion_protection: Whether to enable cluster deletion protection.
         :param pulumi.Input[_builtins.bool] disable_encryption: Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
                
-               > **Note:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
+               > **NOTE:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.bool] enable_rrsa: Whether to enable cluster to support RRSA for kubernetes version 1.22.3+. Default to `false`. Once the RRSA function is turned on, it is not allowed to turn off. If your cluster has enabled this function, please manually modify your tf file and add the rrsa configuration to the file, learn more [RAM Roles for Service Accounts](https://www.alibabacloud.com/help/zh/container-service-for-kubernetes/latest/use-rrsa-to-enforce-access-control).
         :param pulumi.Input[_builtins.str] encryption_provider_key: The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
                
-               > **Note:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
+               > **NOTE:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
         :param pulumi.Input[_builtins.str] ip_stack: The IP address family that the cluster network uses. Valid values:
-        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
-        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        :param pulumi.Input[_builtins.bool] is_enterprise_security_group: Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `security_group_id`.
+        :param pulumi.Input[_builtins.str] load_balancer_spec: The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         :param pulumi.Input[Union['ManagedKubernetesMaintenanceWindowArgs', 'ManagedKubernetesMaintenanceWindowArgsDict', 'outputs.ManagedKubernetesMaintenanceWindow']] maintenance_window: The cluster maintenance window. Managed node pool will use it. See `maintenance_window` below.
         :param pulumi.Input[_builtins.str] name: The kubernetes cluster's name. It is unique in one Alicloud account.
-        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
-        :param pulumi.Input[_builtins.str] nat_gateway_id: The ID of nat gateway used to launch kubernetes cluster.
-        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        :param pulumi.Input[_builtins.str] name_prefix: The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
+        :param pulumi.Input[_builtins.str] nat_gateway_id: (String) The ID of nat gateway used to launch kubernetes cluster.
+        :param pulumi.Input[_builtins.bool] new_nat_gateway: Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.int] node_cidr_mask: The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         :param pulumi.Input[Union['ManagedKubernetesOperationPolicyArgs', 'ManagedKubernetesOperationPolicyArgsDict', 'outputs.ManagedKubernetesOperationPolicy']] operation_policy: The cluster automatic operation policy, only works when `maintenance_window` is enabled. See `operation_policy` below.
         :param pulumi.Input[_builtins.str] pod_cidr: [Flannel Specific] The CIDR block for the pod network when using Flannel.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] pod_vswitch_ids: [Terway Specific] The vswitches for the pod network when using Terway. It is recommended that `pod_vswitch_ids` is not belong to `vswitch_ids` but must be in same availability zones. Only works for **Create** Operation.
@@ -3017,7 +3074,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] proxy_mode: kube-proxy proxy mode. Default: `ipvs`. Options: `iptables`, `ipvs`, `nftables`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group,by default these cloud resources are automatically assigned to the default resource group.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] retain_resources: Resources that are automatically created during cluster creation, including NAT gateways, SNAT rules, SLB instances, and RAM Role, will be deleted. Resources that are manually created after you create the cluster, such as SLB instances for Services, will also be deleted. If you need to retain resources, please configure with `retain_resources`. There are several aspects to pay attention to when using `retain_resources` to retain resources. After configuring `retain_resources` into the terraform configuration manifest file, you first need to run `pulumi up`.Then execute `terraform destroy`.
-        :param pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']] rrsa_metadata: (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]]] rrsa_metadatas: (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
                
                > **NOTE:** Please take of note before updating the `security_group_id`:
@@ -3026,11 +3083,12 @@ class ManagedKubernetes(pulumi.CustomResource):
                * After updating the control plane security group, the Elastic Network Interfaces (ENIs) used by the control plane and managed components will automatically join the new security group.
         :param pulumi.Input[_builtins.str] service_account_issuer: The issuer of the Service Account token for [Service Account Token Volume Projection](https://www.alibabacloud.com/help/doc-detail/160384.htm), corresponds to the `iss` field in the token payload. Set this to `"https://kubernetes.default.svc"` to enable the Token Volume Projection feature (requires specifying `api_audiences` as well). From cluster version 1.22, Service Account Token Volume Projection will be enabled by default.
         :param pulumi.Input[_builtins.str] service_cidr: The CIDR block for the service network. It cannot be duplicated with the VPC CIDR and CIDR used by Kubernetes cluster in VPC, cannot be modified after creation.
-        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
-        :param pulumi.Input[_builtins.str] slb_id: The ID of APIServer load balancer.
-        :param pulumi.Input[_builtins.str] slb_internet: The public ip of load balancer.
-        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
-        :param pulumi.Input[_builtins.str] slb_intranet: The ID of private load balancer where the current cluster master node is located.
+        :param pulumi.Input[_builtins.bool] skip_set_certificate_authority: Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
+        :param pulumi.Input[_builtins.str] slb_id: (String) The ID of APIServer load balancer.
+        :param pulumi.Input[_builtins.str] slb_internet: (String) The public ip of load balancer.
+        :param pulumi.Input[_builtins.bool] slb_internet_enabled: Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
+        :param pulumi.Input[_builtins.str] slb_intranet: (String) The ID of private load balancer where the current cluster master node is located.
+        :param pulumi.Input[_builtins.str] support_policy: Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: Default nil, A map of tags assigned to the kubernetes cluster and work nodes. See `tags` below.
         :param pulumi.Input[_builtins.str] timezone: Cluster timezone, works for control plane and Worker nodes.
                
@@ -3042,18 +3100,18 @@ class ManagedKubernetes(pulumi.CustomResource):
                
                > **NOTE:** This parameter only applies during resource update.
                
-               *Network params*
+               Network params
         :param pulumi.Input[_builtins.str] user_ca: The path of customized CA cert, you can use this CA to sign client certs to connect your cluster.
-        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see cluster_auto_upgrade for more information.
-        :param pulumi.Input[_builtins.str] vpc_id: The ID of VPC where the current cluster is located.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane.
+        :param pulumi.Input[_builtins.str] version: Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `cluster_auto_upgrade` for more information.
+        :param pulumi.Input[_builtins.str] vpc_id: (String) The ID of VPC where the current cluster is located.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] vswitch_ids: The vSwitches of the control plane. Exactly one of `vswitch_ids`, `worker_vswitch_ids`, `zone_ids` must be specified.
                
                > **NOTE:** Please take of note before updating the `vswitch_ids`:
                * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
                * The control plane restarts during the change process. Exercise caution when you perform this operation.
                * Ensure that all security groups of the cluster, including the security groups of the control plane, all node pools, and container network, are allowed to access the CIDR blocks of the new vSwitches. This ensures that the nodes and containers can connect to the API server.
                * If the new vSwitches of the control plane are configured with an ACL, ensure that the ACL allows communication between the new vSwitches and CIDR blocks such as those of the cluster nodes and the container network.
-        :param pulumi.Input[_builtins.str] worker_ram_role_name: The RamRole Name attached to worker node.
+        :param pulumi.Input[_builtins.str] worker_ram_role_name: (String) The RamRole Name attached to worker node.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] worker_vswitch_ids: The vSwitches used by control plane. Modification after creation will not take effect. Please use `vswitch_ids` to managed control plane vSwitches, which supports modifying control plane vSwitches.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] zone_ids: The IDs of the zone in which the cluster control plane is deployed. ACK automatically creates a VPC in the region and vSwitches in the specified zones. Only works for **Create** Operation. Do not specify this with `vswitch_ids` together.
         """
@@ -3098,7 +3156,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         __props__.__dict__["proxy_mode"] = proxy_mode
         __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["retain_resources"] = retain_resources
-        __props__.__dict__["rrsa_metadata"] = rrsa_metadata
+        __props__.__dict__["rrsa_metadatas"] = rrsa_metadatas
         __props__.__dict__["security_group_id"] = security_group_id
         __props__.__dict__["service_account_issuer"] = service_account_issuer
         __props__.__dict__["service_cidr"] = service_cidr
@@ -3107,6 +3165,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         __props__.__dict__["slb_internet"] = slb_internet
         __props__.__dict__["slb_internet_enabled"] = slb_internet_enabled
         __props__.__dict__["slb_intranet"] = slb_intranet
+        __props__.__dict__["support_policy"] = support_policy
         __props__.__dict__["tags"] = tags
         __props__.__dict__["timezone"] = timezone
         __props__.__dict__["upgrade_policy"] = upgrade_policy
@@ -3159,7 +3218,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             proxy_mode: pulumi.Input[Optional[_builtins.str]] = None,
             resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             retain_resources: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]] = None,
-            rrsa_metadata: pulumi.Input[Optional[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]] = None,
+            rrsa_metadatas: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ManagedKubernetesRrsaMetadataArgs', 'ManagedKubernetesRrsaMetadataArgsDict', 'outputs.ManagedKubernetesRrsaMetadata']]]]] = None,
             security_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_account_issuer: pulumi.Input[Optional[_builtins.str]] = None,
             service_cidr: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3168,6 +3227,7 @@ class ManagedKubernetes(pulumi.CustomResource):
             slb_internet: pulumi.Input[Optional[_builtins.str]] = None,
             slb_internet_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
             slb_intranet: pulumi.Input[Optional[_builtins.str]] = None,
+            support_policy: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             timezone: pulumi.Input[Optional[_builtins.str]] = None,
             upgrade_policy: pulumi.Input[Optional[Union['ManagedKubernetesUpgradePolicyArgs', 'ManagedKubernetesUpgradePolicyArgsDict', 'outputs.ManagedKubernetesUpgradePolicy']]] = None,
@@ -3216,7 +3276,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         __props__["proxyMode"] = proxy_mode
         __props__["resourceGroupId"] = resource_group_id
         __props__["retainResources"] = retain_resources
-        __props__["rrsaMetadata"] = rrsa_metadata
+        __props__["rrsaMetadatas"] = rrsa_metadatas
         __props__["securityGroupId"] = security_group_id
         __props__["serviceAccountIssuer"] = service_account_issuer
         __props__["serviceCidr"] = service_cidr
@@ -3225,6 +3285,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         __props__["slbInternet"] = slb_internet
         __props__["slbInternetEnabled"] = slb_internet_enabled
         __props__["slbIntranet"] = slb_intranet
+        __props__["supportPolicy"] = support_policy
         __props__["tags"] = tags
         __props__["timezone"] = timezone
         __props__["upgradePolicy"] = upgrade_policy
@@ -3241,7 +3302,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter
     def addons(self) -> pulumi.Output[Optional[Sequence['outputs.ManagedKubernetesAddon']]]:
         """
-        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource cs_kubernetes_addon to manage addons if cluster is created.
+        The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `cs_kubernetes_addon` to manage addons if cluster is created.
         """
         return pulumi.get(self, "addons")
 
@@ -3274,7 +3335,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.""")
     def certificate_authorities(self) -> pulumi.Output[Sequence['outputs.ManagedKubernetesCertificateAuthority']]:
         """
-        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificate_authority of new DataSource `cs_get_cluster_credential` to replace it.
+        (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificate_authority` of new DataSource `cs_get_cluster_credential` to replace it.
         """
         return pulumi.get(self, "certificate_authorities")
 
@@ -3283,7 +3344,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.""")
     def client_cert(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         """
         return pulumi.get(self, "client_cert")
 
@@ -3292,7 +3353,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.""")
     def client_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         """
         return pulumi.get(self, "client_key")
 
@@ -3301,9 +3362,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.""")
     def cluster_ca_cert(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-
-        *Removed params*
+        From version 1.248.0, new DataSource `cs_get_cluster_credential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `cs_get_cluster_credential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         """
         return pulumi.get(self, "cluster_ca_cert")
 
@@ -3320,11 +3379,11 @@ class ManagedKubernetes(pulumi.CustomResource):
     def cluster_spec(self) -> pulumi.Output[_builtins.str]:
         """
         The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-        * ack.standard : Basic managed clusters.
-        * ack.pro.small : Professional managed clusters.
-        * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-        * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-        * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+        * `ack.standard` : Basic managed clusters.
+        * `ack.pro.small` : Professional managed clusters.
+        * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+        * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+        * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
 
         ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         """
@@ -3402,7 +3461,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         """
         Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
 
-        > **Note:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
+        > **NOTE:** When enabling encryption, you must explicitly set `disable_encryption = false` along with `encryption_provider_key`. When disabling encryption, you only need to set `disable_encryption = true`, and the `encryption_provider_key` will be ignored.
         """
         return pulumi.get(self, "disable_encryption")
 
@@ -3420,7 +3479,7 @@ class ManagedKubernetes(pulumi.CustomResource):
         """
         The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
 
-        > **Note:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
+        > **NOTE:** To enable encryption, you must specify both `encryption_provider_key` and `disable_encryption = false`. When `disable_encryption` is set to `true`, changes to `encryption_provider_key` will be ignored.
         """
         return pulumi.get(self, "encryption_provider_key")
 
@@ -3436,7 +3495,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="isEnterpriseSecurityGroup")
     def is_enterprise_security_group(self) -> pulumi.Output[_builtins.bool]:
         """
-        Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+        Enable to create advanced security group. default: `false`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `security_group_id`.
         """
         return pulumi.get(self, "is_enterprise_security_group")
 
@@ -3445,7 +3504,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU""")
     def load_balancer_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         """
         return pulumi.get(self, "load_balancer_spec")
 
@@ -3469,7 +3528,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="namePrefix")
     def name_prefix(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
+        The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
         """
         return pulumi.get(self, "name_prefix")
 
@@ -3477,7 +3536,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of nat gateway used to launch kubernetes cluster.
+        (String) The ID of nat gateway used to launch kubernetes cluster.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -3485,7 +3544,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="newNatGateway")
     def new_nat_gateway(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
         """
         return pulumi.get(self, "new_nat_gateway")
 
@@ -3493,7 +3552,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="nodeCidrMask")
     def node_cidr_mask(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         """
         return pulumi.get(self, "node_cidr_mask")
 
@@ -3558,12 +3617,12 @@ class ManagedKubernetes(pulumi.CustomResource):
         return pulumi.get(self, "retain_resources")
 
     @_builtins.property
-    @pulumi.getter(name="rrsaMetadata")
-    def rrsa_metadata(self) -> pulumi.Output['outputs.ManagedKubernetesRrsaMetadata']:
+    @pulumi.getter(name="rrsaMetadatas")
+    def rrsa_metadatas(self) -> pulumi.Output[Sequence['outputs.ManagedKubernetesRrsaMetadata']]:
         """
-        (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         """
-        return pulumi.get(self, "rrsa_metadata")
+        return pulumi.get(self, "rrsa_metadatas")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")
@@ -3598,7 +3657,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="skipSetCertificateAuthority")
     def skip_set_certificate_authority(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificate_authority removed.
+        Configure whether to save certificate authority data for your cluster to attribute `certificate_authority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificate_authority` removed.
         """
         return pulumi.get(self, "skip_set_certificate_authority")
 
@@ -3606,7 +3665,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbId")
     def slb_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of APIServer load balancer.
+        (String) The ID of APIServer load balancer.
         """
         return pulumi.get(self, "slb_id")
 
@@ -3614,7 +3673,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbInternet")
     def slb_internet(self) -> pulumi.Output[_builtins.str]:
         """
-        The public ip of load balancer.
+        (String) The public ip of load balancer.
         """
         return pulumi.get(self, "slb_internet")
 
@@ -3622,7 +3681,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbInternetEnabled")
     def slb_internet_enabled(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
         """
         return pulumi.get(self, "slb_internet_enabled")
 
@@ -3630,9 +3689,17 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="slbIntranet")
     def slb_intranet(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of private load balancer where the current cluster master node is located.
+        (String) The ID of private load balancer where the current cluster master node is located.
         """
         return pulumi.get(self, "slb_intranet")
+
+    @_builtins.property
+    @pulumi.getter(name="supportPolicy")
+    def support_policy(self) -> pulumi.Output[_builtins.str]:
+        """
+        Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+        """
+        return pulumi.get(self, "support_policy")
 
     @_builtins.property
     @pulumi.getter
@@ -3663,7 +3730,7 @@ class ManagedKubernetes(pulumi.CustomResource):
 
         > **NOTE:** This parameter only applies during resource update.
 
-        *Network params*
+        Network params
         """
         return pulumi.get(self, "upgrade_policy")
 
@@ -3679,7 +3746,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter
     def version(self) -> pulumi.Output[_builtins.str]:
         """
-        Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see cluster_auto_upgrade for more information.
+        Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `cluster_auto_upgrade` for more information.
         """
         return pulumi.get(self, "version")
 
@@ -3687,7 +3754,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of VPC where the current cluster is located.
+        (String) The ID of VPC where the current cluster is located.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -3695,7 +3762,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The vSwitches of the control plane.
+        The vSwitches of the control plane. Exactly one of `vswitch_ids`, `worker_vswitch_ids`, `zone_ids` must be specified.
 
         > **NOTE:** Please take of note before updating the `vswitch_ids`:
         * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -3709,7 +3776,7 @@ class ManagedKubernetes(pulumi.CustomResource):
     @pulumi.getter(name="workerRamRoleName")
     def worker_ram_role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The RamRole Name attached to worker node.
+        (String) The RamRole Name attached to worker node.
         """
         return pulumi.get(self, "worker_ram_role_name")
 

@@ -59,7 +59,7 @@ class GetAntiBruteForceRulesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Anti Brute Force Rule IDs.
+        (List) A list of Anti Brute Force Rule IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetAntiBruteForceRulesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Anti Brute Force Rules.
+        (List) A list of name of Anti Brute Force Rules.
         """
         return pulumi.get(self, "names")
 
@@ -85,7 +85,7 @@ class GetAntiBruteForceRulesResult:
     @pulumi.getter
     def rules(self) -> Sequence['outputs.GetAntiBruteForceRulesRuleResult']:
         """
-        A list of Anti Brute Force Rule Entries. Each element contains the following attributes:
+        A list of Anti Brute Force Rule Entries.
         """
         return pulumi.get(self, "rules")
 

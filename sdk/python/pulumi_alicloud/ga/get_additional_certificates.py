@@ -51,7 +51,7 @@ class GetAdditionalCertificatesResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -59,7 +59,7 @@ class GetAdditionalCertificatesResult:
     @pulumi.getter
     def certificates(self) -> Sequence['outputs.GetAdditionalCertificatesCertificateResult']:
         """
-        A list of Ga Additional Certificates. Each element contains the following attributes:
+        A list of Ga Additional Certificates.
         """
         return pulumi.get(self, "certificates")
 
@@ -80,7 +80,7 @@ class GetAdditionalCertificatesResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> _builtins.str:
         """
-        The ID of the listener. Only HTTPS listeners support this parameter.
+        (String) The ID of the listener. Only HTTPS listeners support this parameter.
         """
         return pulumi.get(self, "listener_id")
 

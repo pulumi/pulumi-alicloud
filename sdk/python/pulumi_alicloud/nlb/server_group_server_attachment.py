@@ -182,9 +182,9 @@ class _ServerGroupServerAttachmentState:
                - `Eni`: ENI
                - `Eci`: an elastic container instance
                - `Ip`: an IP address
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.int] weight: The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the weight of a backend server is set to `0`, no requests are forwarded to the backend server.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the server.
+        :param pulumi.Input[_builtins.str] zone_id: (String) The zone ID of the server.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -290,7 +290,7 @@ class _ServerGroupServerAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -314,7 +314,7 @@ class _ServerGroupServerAttachmentState:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The zone ID of the server.
+        (String) The zone ID of the server.
         """
         return pulumi.get(self, "zone_id")
 
@@ -567,9 +567,9 @@ class ServerGroupServerAttachment(pulumi.CustomResource):
                - `Eni`: ENI
                - `Eci`: an elastic container instance
                - `Ip`: an IP address
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.int] weight: The weight of the backend server. Valid values: `0` to `100`. Default value: `100`. If the weight of a backend server is set to `0`, no requests are forwarded to the backend server.
-        :param pulumi.Input[_builtins.str] zone_id: The zone ID of the server.
+        :param pulumi.Input[_builtins.str] zone_id: (String) The zone ID of the server.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -671,7 +671,7 @@ class ServerGroupServerAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -687,7 +687,7 @@ class ServerGroupServerAttachment(pulumi.CustomResource):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The zone ID of the server.
+        (String) The zone ID of the server.
         """
         return pulumi.get(self, "zone_id")
 

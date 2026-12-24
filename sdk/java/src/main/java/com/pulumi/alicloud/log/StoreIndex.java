@@ -123,16 +123,12 @@ public class StoreIndex extends com.pulumi.resources.CustomResource {
     /**
      * List configurations of field search index. See `fieldSearch` below.
      * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
-     * 
      */
     @Export(name="fieldSearches", refs={List.class,StoreIndexFieldSearch.class}, tree="[0,1]")
     private Output</* @Nullable */ List<StoreIndexFieldSearch>> fieldSearches;
 
     /**
      * @return List configurations of field search index. See `fieldSearch` below.
-     * 
-     * &gt; **Note:** At least one of the &#34;fullText&#34; and &#34;fieldSearch&#34; should be specified.
      * 
      */
     public Output<Optional<List<StoreIndexFieldSearch>>> fieldSearches() {
@@ -153,14 +149,14 @@ public class StoreIndex extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.fullText);
     }
     /**
-     * Whether to enable log reduce. Default to false.
+     * Whether to enable log reduce. Default to `false`.
      * 
      */
     @Export(name="logReduce", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> logReduce;
 
     /**
-     * @return Whether to enable log reduce. Default to false.
+     * @return Whether to enable log reduce. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> logReduce() {

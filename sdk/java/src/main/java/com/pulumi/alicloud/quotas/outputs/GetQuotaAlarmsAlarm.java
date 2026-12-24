@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetQuotaAlarmsAlarm {
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String alarmId;
     /**
-     * @return The ID of the Quota Alarm.
+     * @return (String) The ID of the Quota Alarm.
      * 
      */
     private String id;
@@ -39,36 +39,36 @@ public final class GetQuotaAlarmsAlarm {
      */
     private String quotaAlarmName;
     /**
-     * @return The Quota Dimensions.
+     * @return The Quota Dimensions. See `quotaDimensions` below.
      * 
      */
     private List<GetQuotaAlarmsAlarmQuotaDimension> quotaDimensions;
     /**
-     * @return The threshold of Quota Alarm.
+     * @return (Float) The threshold of Quota Alarm.
      * 
      */
     private Double threshold;
     /**
-     * @return The threshold percent of Quota Alarm.
+     * @return (Float) The threshold percent of Quota Alarm.
      * 
      */
     private Double thresholdPercent;
     /**
-     * @return The WebHook of Quota Alarm.
+     * @return (String) The WebHook of Quota Alarm.
      * 
      */
     private String webHook;
 
     private GetQuotaAlarmsAlarm() {}
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String alarmId() {
         return this.alarmId;
     }
     /**
-     * @return The ID of the Quota Alarm.
+     * @return (String) The ID of the Quota Alarm.
      * 
      */
     public String id() {
@@ -96,28 +96,28 @@ public final class GetQuotaAlarmsAlarm {
         return this.quotaAlarmName;
     }
     /**
-     * @return The Quota Dimensions.
+     * @return The Quota Dimensions. See `quotaDimensions` below.
      * 
      */
     public List<GetQuotaAlarmsAlarmQuotaDimension> quotaDimensions() {
         return this.quotaDimensions;
     }
     /**
-     * @return The threshold of Quota Alarm.
+     * @return (Float) The threshold of Quota Alarm.
      * 
      */
     public Double threshold() {
         return this.threshold;
     }
     /**
-     * @return The threshold percent of Quota Alarm.
+     * @return (Float) The threshold percent of Quota Alarm.
      * 
      */
     public Double thresholdPercent() {
         return this.thresholdPercent;
     }
     /**
-     * @return The WebHook of Quota Alarm.
+     * @return (String) The WebHook of Quota Alarm.
      * 
      */
     public String webHook() {

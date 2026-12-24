@@ -48,7 +48,7 @@ export function getVpcEndpoints(args?: GetVpcEndpointsArgs, opts?: pulumi.Invoke
  */
 export interface GetVpcEndpointsArgs {
     /**
-     * The status of Connection.
+     * The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      */
     connectionStatus?: string;
     /**
@@ -72,7 +72,7 @@ export interface GetVpcEndpointsArgs {
      */
     serviceName?: string;
     /**
-     * The status of Vpc Endpoint.
+     * The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      */
     status?: string;
     /**
@@ -94,12 +94,12 @@ export interface GetVpcEndpointsArgs {
  */
 export interface GetVpcEndpointsResult {
     /**
-     * The status of Connection.
+     * (String) The status of Connection.
      */
     readonly connectionStatus?: string;
     readonly enableDetails?: boolean;
     /**
-     * A list of Privatelink Vpc Endpoints. Each element contains the following attributes:
+     * A list of Privatelink Vpc Endpoints.
      */
     readonly endpoints: outputs.privatelink.GetVpcEndpointsEndpoint[];
     /**
@@ -109,28 +109,28 @@ export interface GetVpcEndpointsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Vpc Endpoint names.
+     * (List) A list of Vpc Endpoint names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The name of the terminal node service associated with the terminal node.
+     * (String) The name of the terminal node service associated with the terminal node.
      */
     readonly serviceName?: string;
     /**
-     * The status of Vpc Endpoint.
+     * (String) The status of Vpc Endpoint.
      */
     readonly status?: string;
     /**
-     * Tag tags of Vpc Endpoint.
+     * (Map) Tag tags of Vpc Endpoint.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The name of Vpc Endpoint.
+     * (String) The name of Vpc Endpoint.
      */
     readonly vpcEndpointName?: string;
     /**
-     * The private network to which the terminal node belongs.
+     * (String) The private network to which the terminal node belongs.
      */
     readonly vpcId?: string;
 }
@@ -176,7 +176,7 @@ export function getVpcEndpointsOutput(args?: GetVpcEndpointsOutputArgs, opts?: p
  */
 export interface GetVpcEndpointsOutputArgs {
     /**
-     * The status of Connection.
+     * The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
      */
     connectionStatus?: pulumi.Input<string | undefined>;
     /**
@@ -200,7 +200,7 @@ export interface GetVpcEndpointsOutputArgs {
      */
     serviceName?: pulumi.Input<string | undefined>;
     /**
-     * The status of Vpc Endpoint.
+     * The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

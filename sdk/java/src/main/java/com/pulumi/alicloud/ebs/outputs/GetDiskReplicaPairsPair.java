@@ -11,162 +11,170 @@ import java.util.Objects;
 @CustomType
 public final class GetDiskReplicaPairsPair {
     /**
-     * @return The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: 10240.This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
+     * @return (String) The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: `10240`. This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      * 
      */
     private String bandwidth;
     /**
-     * @return The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+     * @return (String) The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      * 
      */
     private String description;
     /**
-     * @return The ID of the standby disk.
+     * @return (String) The ID of the standby disk.
      * 
      */
     private String destinationDiskId;
     /**
-     * @return The ID of the region to which the disaster recovery site belongs.
+     * @return (String) The ID of the region to which the disaster recovery site belongs.
      * 
      */
     private String destinationRegionId;
     /**
-     * @return The ID of the zone to which the disaster recovery site belongs.
+     * @return (String) The ID of the zone to which the disaster recovery site belongs.
      * 
      */
     private String destinationZoneId;
     /**
-     * @return The ID of the primary disk.
+     * @return (String) The ID of the primary disk.
      * 
      */
     private String diskId;
+    /**
+     * @return (String) The first ID of the Disk Replica Pair.
+     * 
+     */
     private String id;
     /**
-     * @return The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * @return (String) The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      * 
      */
     private String pairName;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String replicaPairId;
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
+     * @return (String) The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
      * 
      */
     private String rpo;
     /**
-     * @return The ID of the zone to which the production site belongs.
+     * @return (String) The ID of the zone to which the production site belongs.
      * 
      */
     private String sourceZoneId;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
 
     private GetDiskReplicaPairsPair() {}
     /**
-     * @return The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: 10240.This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
+     * @return (String) The bandwidth for asynchronous data replication between cloud disks. The unit is Kbps. Value range:-10240 Kbps: equal to 10 Mbps.-20480 Kbps: equal to 20 Mbps.-51200 Kbps: equal to 50 Mbps.-102400 Kbps: equal to 100 Mbps.Default value: `10240`. This parameter cannot be specified when the ChargeType value is POSTPAY. The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      * 
      */
     public String bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+     * @return (String) The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the standby disk.
+     * @return (String) The ID of the standby disk.
      * 
      */
     public String destinationDiskId() {
         return this.destinationDiskId;
     }
     /**
-     * @return The ID of the region to which the disaster recovery site belongs.
+     * @return (String) The ID of the region to which the disaster recovery site belongs.
      * 
      */
     public String destinationRegionId() {
         return this.destinationRegionId;
     }
     /**
-     * @return The ID of the zone to which the disaster recovery site belongs.
+     * @return (String) The ID of the zone to which the disaster recovery site belongs.
      * 
      */
     public String destinationZoneId() {
         return this.destinationZoneId;
     }
     /**
-     * @return The ID of the primary disk.
+     * @return (String) The ID of the primary disk.
      * 
      */
     public String diskId() {
         return this.diskId;
     }
+    /**
+     * @return (String) The first ID of the Disk Replica Pair.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * @return (String) The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      * 
      */
     public String pairName() {
         return this.pairName;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String replicaPairId() {
         return this.replicaPairId;
     }
     /**
-     * @return The ID of the resource group
+     * @return (String) The ID of the resource group
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
+     * @return (String) The RPO value set by the consistency group in seconds. Currently only 900 seconds are supported.
      * 
      */
     public String rpo() {
         return this.rpo;
     }
     /**
-     * @return The ID of the zone to which the production site belongs.
+     * @return (String) The ID of the zone to which the production site belongs.
      * 
      */
     public String sourceZoneId() {
         return this.sourceZoneId;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

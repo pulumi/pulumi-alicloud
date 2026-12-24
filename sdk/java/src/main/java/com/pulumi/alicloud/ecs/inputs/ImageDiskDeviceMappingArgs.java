@@ -55,14 +55,14 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Image format.
+     * (String) Image format.
      * 
      */
     @Import(name="format")
     private @Nullable Output<String> format;
 
     /**
-     * @return Image format.
+     * @return (String) Image format.
      * 
      */
     public Optional<Output<String>> format() {
@@ -70,14 +70,14 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Import the bucket of the OSS to which the image belongs.
+     * (String) Import the bucket of the OSS to which the image belongs.
      * 
      */
     @Import(name="importOssBucket")
     private @Nullable Output<String> importOssBucket;
 
     /**
-     * @return Import the bucket of the OSS to which the image belongs.
+     * @return (String) Import the bucket of the OSS to which the image belongs.
      * 
      */
     public Optional<Output<String>> importOssBucket() {
@@ -85,14 +85,14 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Import the object of the OSS to which the image file belongs.
+     * (String) Import the object of the OSS to which the image file belongs.
      * 
      */
     @Import(name="importOssObject")
     private @Nullable Output<String> importOssObject;
 
     /**
-     * @return Import the object of the OSS to which the image file belongs.
+     * @return (String) Import the object of the OSS to which the image file belongs.
      * 
      */
     public Optional<Output<String>> importOssObject() {
@@ -100,14 +100,14 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * Copy the progress of the task.
+     * (String) Copy the progress of the task.
      * 
      */
     @Import(name="progress")
     private @Nullable Output<String> progress;
 
     /**
-     * @return Copy the progress of the task.
+     * @return (String) Copy the progress of the task.
      * 
      */
     public Optional<Output<String>> progress() {
@@ -115,14 +115,14 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * For an image being replicated, return the remaining time of the replication task, in seconds.
+     * (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
      * 
      */
     @Import(name="remainTime")
     private @Nullable Output<Integer> remainTime;
 
     /**
-     * @return For an image being replicated, return the remaining time of the replication task, in seconds.
+     * @return (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
      * 
      */
     public Optional<Output<Integer>> remainTime() {
@@ -132,8 +132,8 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
     /**
      * The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
      * - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-     * *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-     * *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+     * * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+     * * For other disks, the valid values range from 20 to 32768, and the default value is 20.
      * - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
      * 
      */
@@ -143,8 +143,8 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
     /**
      * @return The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
      * - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-     * *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-     * *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+     * * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+     * * For other disks, the valid values range from 20 to 32768, and the default value is 20.
      * - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
      * 
      */
@@ -250,7 +250,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param format Image format.
+         * @param format (String) Image format.
          * 
          * @return builder
          * 
@@ -261,7 +261,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param format Image format.
+         * @param format (String) Image format.
          * 
          * @return builder
          * 
@@ -271,7 +271,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param importOssBucket Import the bucket of the OSS to which the image belongs.
+         * @param importOssBucket (String) Import the bucket of the OSS to which the image belongs.
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param importOssBucket Import the bucket of the OSS to which the image belongs.
+         * @param importOssBucket (String) Import the bucket of the OSS to which the image belongs.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param importOssObject Import the object of the OSS to which the image file belongs.
+         * @param importOssObject (String) Import the object of the OSS to which the image file belongs.
          * 
          * @return builder
          * 
@@ -303,7 +303,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param importOssObject Import the object of the OSS to which the image file belongs.
+         * @param importOssObject (String) Import the object of the OSS to which the image file belongs.
          * 
          * @return builder
          * 
@@ -313,7 +313,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param progress Copy the progress of the task.
+         * @param progress (String) Copy the progress of the task.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param progress Copy the progress of the task.
+         * @param progress (String) Copy the progress of the task.
          * 
          * @return builder
          * 
@@ -334,7 +334,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param remainTime For an image being replicated, return the remaining time of the replication task, in seconds.
+         * @param remainTime (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param remainTime For an image being replicated, return the remaining time of the replication task, in seconds.
+         * @param remainTime (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
          * 
          * @return builder
          * 
@@ -357,8 +357,8 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         /**
          * @param size The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
          * - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-         * *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-         * *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+         * * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+         * * For other disks, the valid values range from 20 to 32768, and the default value is 20.
          * - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
          * 
          * @return builder
@@ -372,8 +372,8 @@ public final class ImageDiskDeviceMappingArgs extends com.pulumi.resources.Resou
         /**
          * @param size The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
          * - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-         * *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-         * *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+         * * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+         * * For other disks, the valid values range from 20 to 32768, and the default value is 20.
          * - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
          * 
          * @return builder

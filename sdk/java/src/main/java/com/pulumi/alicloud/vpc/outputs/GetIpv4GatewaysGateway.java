@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetIpv4GatewaysGateway {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return Indicates whether the IPv4 gateway is activated.
+     * @return (Bool) Indicates whether the IPv4 gateway is activated.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The ID of the Ipv4 Gateway.
+     * @return (String) The ID of the Ipv4 Gateway.
      * 
      */
     private String id;
     /**
-     * @return The description of the IPv4 gateway.
+     * @return (String) The description of the IPv4 gateway.
      * 
      */
     private String ipv4GatewayDescription;
     /**
-     * @return The resource attribute field that represents the resource level 1 ID.
+     * @return (String) The resource attribute field that represents the resource level 1 ID.
      * 
      */
     private String ipv4GatewayId;
@@ -42,12 +42,12 @@ public final class GetIpv4GatewaysGateway {
      */
     private String ipv4GatewayName;
     /**
-     * @return ID of the route table associated with IPv4 Gateway.
+     * @return (String) ID of the route table associated with IPv4 Gateway.
      * 
      */
     private String ipv4GatewayRouteTableId;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
      * 
      */
     private String status;
@@ -59,35 +59,35 @@ public final class GetIpv4GatewaysGateway {
 
     private GetIpv4GatewaysGateway() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Indicates whether the IPv4 gateway is activated.
+     * @return (Bool) Indicates whether the IPv4 gateway is activated.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The ID of the Ipv4 Gateway.
+     * @return (String) The ID of the Ipv4 Gateway.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The description of the IPv4 gateway.
+     * @return (String) The description of the IPv4 gateway.
      * 
      */
     public String ipv4GatewayDescription() {
         return this.ipv4GatewayDescription;
     }
     /**
-     * @return The resource attribute field that represents the resource level 1 ID.
+     * @return (String) The resource attribute field that represents the resource level 1 ID.
      * 
      */
     public String ipv4GatewayId() {
@@ -101,14 +101,14 @@ public final class GetIpv4GatewaysGateway {
         return this.ipv4GatewayName;
     }
     /**
-     * @return ID of the route table associated with IPv4 Gateway.
+     * @return (String) ID of the route table associated with IPv4 Gateway.
      * 
      */
     public String ipv4GatewayRouteTableId() {
         return this.ipv4GatewayRouteTableId;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
      * 
      */
     public String status() {

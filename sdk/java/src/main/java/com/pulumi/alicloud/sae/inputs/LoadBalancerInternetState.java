@@ -33,14 +33,14 @@ public final class LoadBalancerInternetState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Use designated public network SLBs that have been purchased to support non-shared instances.
+     * (String) Use designated public network SLBs that have been purchased to support non-shared instances.
      * 
      */
     @Import(name="internetIp")
     private @Nullable Output<String> internetIp;
 
     /**
-     * @return Use designated public network SLBs that have been purchased to support non-shared instances.
+     * @return (String) Use designated public network SLBs that have been purchased to support non-shared instances.
      * 
      */
     public Optional<Output<String>> internetIp() {
@@ -126,7 +126,7 @@ public final class LoadBalancerInternetState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param internetIp Use designated public network SLBs that have been purchased to support non-shared instances.
+         * @param internetIp (String) Use designated public network SLBs that have been purchased to support non-shared instances.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class LoadBalancerInternetState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param internetIp Use designated public network SLBs that have been purchased to support non-shared instances.
+         * @param internetIp (String) Use designated public network SLBs that have been purchased to support non-shared instances.
          * 
          * @return builder
          * 

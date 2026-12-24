@@ -17,14 +17,14 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetClustersResult {
     /**
-     * @return The name of the emr cluster.
+     * @return (String) The name of the emr cluster.
      * 
      */
     private @Nullable String clusterName;
     private @Nullable List<String> clusterStates;
     private @Nullable List<String> clusterTypes;
     /**
-     * @return A list of Emr Clusters. Each element contains the following attributes:
+     * @return A list of Emr Clusters.
      * 
      */
     private List<GetClustersCluster> clusters;
@@ -34,14 +34,14 @@ public final class GetClustersResult {
      */
     private String id;
     /**
-     * @return A list of Cluster IDS.
+     * @return (List) A list of Cluster IDS.
      * 
      */
     private List<String> ids;
     private @Nullable Integer maxResults;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Cluster names.
+     * @return (List) A list of Cluster names.
      * 
      */
     private List<String> names;
@@ -49,7 +49,7 @@ public final class GetClustersResult {
     private @Nullable String outputFile;
     private @Nullable List<String> paymentTypes;
     /**
-     * @return The resource group id of the resource.
+     * @return (String) The resource group id of the resource.
      * 
      */
     private @Nullable String resourceGroupId;
@@ -66,7 +66,7 @@ public final class GetClustersResult {
 
     private GetClustersResult() {}
     /**
-     * @return The name of the emr cluster.
+     * @return (String) The name of the emr cluster.
      * 
      */
     public Optional<String> clusterName() {
@@ -79,7 +79,7 @@ public final class GetClustersResult {
         return this.clusterTypes == null ? List.of() : this.clusterTypes;
     }
     /**
-     * @return A list of Emr Clusters. Each element contains the following attributes:
+     * @return A list of Emr Clusters.
      * 
      */
     public List<GetClustersCluster> clusters() {
@@ -93,7 +93,7 @@ public final class GetClustersResult {
         return this.id;
     }
     /**
-     * @return A list of Cluster IDS.
+     * @return (List) A list of Cluster IDS.
      * 
      */
     public List<String> ids() {
@@ -106,7 +106,7 @@ public final class GetClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Cluster names.
+     * @return (List) A list of Cluster names.
      * 
      */
     public List<String> names() {
@@ -122,7 +122,7 @@ public final class GetClustersResult {
         return this.paymentTypes == null ? List.of() : this.paymentTypes;
     }
     /**
-     * @return The resource group id of the resource.
+     * @return (String) The resource group id of the resource.
      * 
      */
     public Optional<String> resourceGroupId() {

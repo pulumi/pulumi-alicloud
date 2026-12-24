@@ -15,6 +15,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetPatchBaselinesResult {
+    /**
+     * @return A list of Oos Patch Baselines.
+     * 
+     */
     private List<GetPatchBaselinesBaseline> baselines;
     private @Nullable Boolean enableDetails;
     /**
@@ -24,12 +28,28 @@ public final class GetPatchBaselinesResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Patch Baseline names.
+     * 
+     */
     private List<String> names;
+    /**
+     * @return (String) Operating system type.
+     * 
+     */
     private @Nullable String operationSystem;
     private @Nullable String outputFile;
+    /**
+     * @return (String) Patch baseline sharing type.
+     * 
+     */
     private @Nullable String shareType;
 
     private GetPatchBaselinesResult() {}
+    /**
+     * @return A list of Oos Patch Baselines.
+     * 
+     */
     public List<GetPatchBaselinesBaseline> baselines() {
         return this.baselines;
     }
@@ -49,15 +69,27 @@ public final class GetPatchBaselinesResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Patch Baseline names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
+    /**
+     * @return (String) Operating system type.
+     * 
+     */
     public Optional<String> operationSystem() {
         return Optional.ofNullable(this.operationSystem);
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) Patch baseline sharing type.
+     * 
+     */
     public Optional<String> shareType() {
         return Optional.ofNullable(this.shareType);
     }

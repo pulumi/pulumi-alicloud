@@ -24,13 +24,20 @@ class EcdPolicyGroupArgs:
                  authorize_access_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs']]]] = None,
                  authorize_security_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs']]]] = None,
                  camera_redirect: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_types: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]]] = None,
                  clipboard: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_list: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rule_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rules: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]]] = None,
+                 end_user_apply_admin_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
+                 end_user_group_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
                  html_access: pulumi.Input[Optional[_builtins.str]] = None,
                  html_file_transfer: pulumi.Input[Optional[_builtins.str]] = None,
+                 internet_communication_protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  local_drive: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  recording: pulumi.Input[Optional[_builtins.str]] = None,
+                 recording_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  recording_expires: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_fps: pulumi.Input[Optional[_builtins.int]] = None,
@@ -46,15 +53,24 @@ class EcdPolicyGroupArgs:
         :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs']]] authorize_access_policy_rules: The rule of authorize access rule. See `authorize_access_policy_rules` below.
         :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs']]] authorize_security_policy_rules: The policy rule. See `authorize_security_policy_rules` below.
         :param pulumi.Input[_builtins.str] camera_redirect: Whether to enable local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]] client_types: The list of client type access rules used to control which clients can access cloud desktops. See `client_types` below.
         :param pulumi.Input[_builtins.str] clipboard: The clipboard policy. Valid values: `off`, `read`, `readwrite`.
-        :param pulumi.Input[_builtins.str] domain_list: The list of domain.
+        :param pulumi.Input[_builtins.str] domain_list: The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domain_resolve_rule` and `domain_resolve_rule_type`.
+               
+               > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domain_list` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domain_resolve_rule_type` together with `domain_resolve_rule` for new configurations. Switching between `domain_list` and `domain_resolve_rule` in a single apply is rejected: disable domain access control first (`domain_resolve_rule_type = "off"` and drop the configured form), apply, then configure the other form.
+        :param pulumi.Input[_builtins.str] domain_resolve_rule_type: The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domain_list`/`domain_resolve_rule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]] domain_resolve_rules: The list of domain resolve rules. See `domain_resolve_rule` below. It conflicts with `domain_list`.
+        :param pulumi.Input[_builtins.str] end_user_apply_admin_coordinate: Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+        :param pulumi.Input[_builtins.str] end_user_group_coordinate: Whether to allow end users to join user groups. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_access: The access of html5. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_file_transfer: The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
-        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
-        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group.
-        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+        :param pulumi.Input[_builtins.str] internet_communication_protocol: The network communication protocol. Valid values: `BOTH`, `TCP`.
+        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
+        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
+        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+        :param pulumi.Input[_builtins.int] recording_duration: The recording duration. Valid values: `10`, `20`, `30`, `60`.
         :param pulumi.Input[_builtins.str] recording_end_time: The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
-        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
         :param pulumi.Input[_builtins.int] recording_fps: The fps of recording. Valid values: `2`, `5`, `10`, `15`.
         :param pulumi.Input[_builtins.str] recording_start_time: The start time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
         :param pulumi.Input[_builtins.str] usb_redirect: The usb redirect policy. Valid values: `off`, `on`.
@@ -69,20 +85,34 @@ class EcdPolicyGroupArgs:
             pulumi.set(__self__, "authorize_security_policy_rules", authorize_security_policy_rules)
         if camera_redirect is not None:
             pulumi.set(__self__, "camera_redirect", camera_redirect)
+        if client_types is not None:
+            pulumi.set(__self__, "client_types", client_types)
         if clipboard is not None:
             pulumi.set(__self__, "clipboard", clipboard)
         if domain_list is not None:
             pulumi.set(__self__, "domain_list", domain_list)
+        if domain_resolve_rule_type is not None:
+            pulumi.set(__self__, "domain_resolve_rule_type", domain_resolve_rule_type)
+        if domain_resolve_rules is not None:
+            pulumi.set(__self__, "domain_resolve_rules", domain_resolve_rules)
+        if end_user_apply_admin_coordinate is not None:
+            pulumi.set(__self__, "end_user_apply_admin_coordinate", end_user_apply_admin_coordinate)
+        if end_user_group_coordinate is not None:
+            pulumi.set(__self__, "end_user_group_coordinate", end_user_group_coordinate)
         if html_access is not None:
             pulumi.set(__self__, "html_access", html_access)
         if html_file_transfer is not None:
             pulumi.set(__self__, "html_file_transfer", html_file_transfer)
+        if internet_communication_protocol is not None:
+            pulumi.set(__self__, "internet_communication_protocol", internet_communication_protocol)
         if local_drive is not None:
             pulumi.set(__self__, "local_drive", local_drive)
         if policy_group_name is not None:
             pulumi.set(__self__, "policy_group_name", policy_group_name)
         if recording is not None:
             pulumi.set(__self__, "recording", recording)
+        if recording_duration is not None:
+            pulumi.set(__self__, "recording_duration", recording_duration)
         if recording_end_time is not None:
             pulumi.set(__self__, "recording_end_time", recording_end_time)
         if recording_expires is not None:
@@ -139,6 +169,18 @@ class EcdPolicyGroupArgs:
         pulumi.set(self, "camera_redirect", value)
 
     @_builtins.property
+    @pulumi.getter(name="clientTypes")
+    def client_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]]]:
+        """
+        The list of client type access rules used to control which clients can access cloud desktops. See `client_types` below.
+        """
+        return pulumi.get(self, "client_types")
+
+    @client_types.setter
+    def client_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]]]):
+        pulumi.set(self, "client_types", value)
+
+    @_builtins.property
     @pulumi.getter
     def clipboard(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -154,13 +196,63 @@ class EcdPolicyGroupArgs:
     @pulumi.getter(name="domainList")
     def domain_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The list of domain.
+        The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domain_resolve_rule` and `domain_resolve_rule_type`.
+
+        > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domain_list` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domain_resolve_rule_type` together with `domain_resolve_rule` for new configurations. Switching between `domain_list` and `domain_resolve_rule` in a single apply is rejected: disable domain access control first (`domain_resolve_rule_type = "off"` and drop the configured form), apply, then configure the other form.
         """
         return pulumi.get(self, "domain_list")
 
     @domain_list.setter
     def domain_list(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "domain_list", value)
+
+    @_builtins.property
+    @pulumi.getter(name="domainResolveRuleType")
+    def domain_resolve_rule_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domain_list`/`domain_resolve_rule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        """
+        return pulumi.get(self, "domain_resolve_rule_type")
+
+    @domain_resolve_rule_type.setter
+    def domain_resolve_rule_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain_resolve_rule_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="domainResolveRules")
+    def domain_resolve_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]]]:
+        """
+        The list of domain resolve rules. See `domain_resolve_rule` below. It conflicts with `domain_list`.
+        """
+        return pulumi.get(self, "domain_resolve_rules")
+
+    @domain_resolve_rules.setter
+    def domain_resolve_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]]]):
+        pulumi.set(self, "domain_resolve_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endUserApplyAdminCoordinate")
+    def end_user_apply_admin_coordinate(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+        """
+        return pulumi.get(self, "end_user_apply_admin_coordinate")
+
+    @end_user_apply_admin_coordinate.setter
+    def end_user_apply_admin_coordinate(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "end_user_apply_admin_coordinate", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endUserGroupCoordinate")
+    def end_user_group_coordinate(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to allow end users to join user groups. Valid values: `off`, `on`.
+        """
+        return pulumi.get(self, "end_user_group_coordinate")
+
+    @end_user_group_coordinate.setter
+    def end_user_group_coordinate(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "end_user_group_coordinate", value)
 
     @_builtins.property
     @pulumi.getter(name="htmlAccess")
@@ -187,10 +279,22 @@ class EcdPolicyGroupArgs:
         pulumi.set(self, "html_file_transfer", value)
 
     @_builtins.property
+    @pulumi.getter(name="internetCommunicationProtocol")
+    def internet_communication_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The network communication protocol. Valid values: `BOTH`, `TCP`.
+        """
+        return pulumi.get(self, "internet_communication_protocol")
+
+    @internet_communication_protocol.setter
+    def internet_communication_protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "internet_communication_protocol", value)
+
+    @_builtins.property
     @pulumi.getter(name="localDrive")
     def local_drive(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+        Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
         """
         return pulumi.get(self, "local_drive")
 
@@ -202,7 +306,7 @@ class EcdPolicyGroupArgs:
     @pulumi.getter(name="policyGroupName")
     def policy_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of policy group.
+        The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
         """
         return pulumi.get(self, "policy_group_name")
 
@@ -214,13 +318,25 @@ class EcdPolicyGroupArgs:
     @pulumi.getter
     def recording(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+        Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
         """
         return pulumi.get(self, "recording")
 
     @recording.setter
     def recording(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "recording", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recordingDuration")
+    def recording_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The recording duration. Valid values: `10`, `20`, `30`, `60`.
+        """
+        return pulumi.get(self, "recording_duration")
+
+    @recording_duration.setter
+    def recording_duration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "recording_duration", value)
 
     @_builtins.property
     @pulumi.getter(name="recordingEndTime")
@@ -238,7 +354,7 @@ class EcdPolicyGroupArgs:
     @pulumi.getter(name="recordingExpires")
     def recording_expires(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+        The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
         """
         return pulumi.get(self, "recording_expires")
 
@@ -337,13 +453,20 @@ class _EcdPolicyGroupState:
                  authorize_access_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs']]]] = None,
                  authorize_security_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs']]]] = None,
                  camera_redirect: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_types: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]]] = None,
                  clipboard: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_list: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rule_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rules: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]]] = None,
+                 end_user_apply_admin_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
+                 end_user_group_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
                  html_access: pulumi.Input[Optional[_builtins.str]] = None,
                  html_file_transfer: pulumi.Input[Optional[_builtins.str]] = None,
+                 internet_communication_protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  local_drive: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  recording: pulumi.Input[Optional[_builtins.str]] = None,
+                 recording_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  recording_expires: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_fps: pulumi.Input[Optional[_builtins.int]] = None,
@@ -360,18 +483,27 @@ class _EcdPolicyGroupState:
         :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs']]] authorize_access_policy_rules: The rule of authorize access rule. See `authorize_access_policy_rules` below.
         :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs']]] authorize_security_policy_rules: The policy rule. See `authorize_security_policy_rules` below.
         :param pulumi.Input[_builtins.str] camera_redirect: Whether to enable local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]] client_types: The list of client type access rules used to control which clients can access cloud desktops. See `client_types` below.
         :param pulumi.Input[_builtins.str] clipboard: The clipboard policy. Valid values: `off`, `read`, `readwrite`.
-        :param pulumi.Input[_builtins.str] domain_list: The list of domain.
+        :param pulumi.Input[_builtins.str] domain_list: The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domain_resolve_rule` and `domain_resolve_rule_type`.
+               
+               > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domain_list` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domain_resolve_rule_type` together with `domain_resolve_rule` for new configurations. Switching between `domain_list` and `domain_resolve_rule` in a single apply is rejected: disable domain access control first (`domain_resolve_rule_type = "off"` and drop the configured form), apply, then configure the other form.
+        :param pulumi.Input[_builtins.str] domain_resolve_rule_type: The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domain_list`/`domain_resolve_rule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        :param pulumi.Input[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]] domain_resolve_rules: The list of domain resolve rules. See `domain_resolve_rule` below. It conflicts with `domain_list`.
+        :param pulumi.Input[_builtins.str] end_user_apply_admin_coordinate: Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+        :param pulumi.Input[_builtins.str] end_user_group_coordinate: Whether to allow end users to join user groups. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_access: The access of html5. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_file_transfer: The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
-        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
-        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group.
-        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+        :param pulumi.Input[_builtins.str] internet_communication_protocol: The network communication protocol. Valid values: `BOTH`, `TCP`.
+        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
+        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
+        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+        :param pulumi.Input[_builtins.int] recording_duration: The recording duration. Valid values: `10`, `20`, `30`, `60`.
         :param pulumi.Input[_builtins.str] recording_end_time: The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
-        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
         :param pulumi.Input[_builtins.int] recording_fps: The fps of recording. Valid values: `2`, `5`, `10`, `15`.
         :param pulumi.Input[_builtins.str] recording_start_time: The start time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
-        :param pulumi.Input[_builtins.str] status: The status of policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of policy.
         :param pulumi.Input[_builtins.str] usb_redirect: The usb redirect policy. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] visual_quality: The quality of visual. Valid values: `high`, `lossless`, `low`, `medium`.
         :param pulumi.Input[_builtins.str] watermark: The watermark policy. Valid values: `off`, `on`.
@@ -384,20 +516,34 @@ class _EcdPolicyGroupState:
             pulumi.set(__self__, "authorize_security_policy_rules", authorize_security_policy_rules)
         if camera_redirect is not None:
             pulumi.set(__self__, "camera_redirect", camera_redirect)
+        if client_types is not None:
+            pulumi.set(__self__, "client_types", client_types)
         if clipboard is not None:
             pulumi.set(__self__, "clipboard", clipboard)
         if domain_list is not None:
             pulumi.set(__self__, "domain_list", domain_list)
+        if domain_resolve_rule_type is not None:
+            pulumi.set(__self__, "domain_resolve_rule_type", domain_resolve_rule_type)
+        if domain_resolve_rules is not None:
+            pulumi.set(__self__, "domain_resolve_rules", domain_resolve_rules)
+        if end_user_apply_admin_coordinate is not None:
+            pulumi.set(__self__, "end_user_apply_admin_coordinate", end_user_apply_admin_coordinate)
+        if end_user_group_coordinate is not None:
+            pulumi.set(__self__, "end_user_group_coordinate", end_user_group_coordinate)
         if html_access is not None:
             pulumi.set(__self__, "html_access", html_access)
         if html_file_transfer is not None:
             pulumi.set(__self__, "html_file_transfer", html_file_transfer)
+        if internet_communication_protocol is not None:
+            pulumi.set(__self__, "internet_communication_protocol", internet_communication_protocol)
         if local_drive is not None:
             pulumi.set(__self__, "local_drive", local_drive)
         if policy_group_name is not None:
             pulumi.set(__self__, "policy_group_name", policy_group_name)
         if recording is not None:
             pulumi.set(__self__, "recording", recording)
+        if recording_duration is not None:
+            pulumi.set(__self__, "recording_duration", recording_duration)
         if recording_end_time is not None:
             pulumi.set(__self__, "recording_end_time", recording_end_time)
         if recording_expires is not None:
@@ -456,6 +602,18 @@ class _EcdPolicyGroupState:
         pulumi.set(self, "camera_redirect", value)
 
     @_builtins.property
+    @pulumi.getter(name="clientTypes")
+    def client_types(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]]]:
+        """
+        The list of client type access rules used to control which clients can access cloud desktops. See `client_types` below.
+        """
+        return pulumi.get(self, "client_types")
+
+    @client_types.setter
+    def client_types(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupClientTypeArgs']]]]):
+        pulumi.set(self, "client_types", value)
+
+    @_builtins.property
     @pulumi.getter
     def clipboard(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -471,13 +629,63 @@ class _EcdPolicyGroupState:
     @pulumi.getter(name="domainList")
     def domain_list(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The list of domain.
+        The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domain_resolve_rule` and `domain_resolve_rule_type`.
+
+        > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domain_list` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domain_resolve_rule_type` together with `domain_resolve_rule` for new configurations. Switching between `domain_list` and `domain_resolve_rule` in a single apply is rejected: disable domain access control first (`domain_resolve_rule_type = "off"` and drop the configured form), apply, then configure the other form.
         """
         return pulumi.get(self, "domain_list")
 
     @domain_list.setter
     def domain_list(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "domain_list", value)
+
+    @_builtins.property
+    @pulumi.getter(name="domainResolveRuleType")
+    def domain_resolve_rule_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domain_list`/`domain_resolve_rule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        """
+        return pulumi.get(self, "domain_resolve_rule_type")
+
+    @domain_resolve_rule_type.setter
+    def domain_resolve_rule_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "domain_resolve_rule_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="domainResolveRules")
+    def domain_resolve_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]]]:
+        """
+        The list of domain resolve rules. See `domain_resolve_rule` below. It conflicts with `domain_list`.
+        """
+        return pulumi.get(self, "domain_resolve_rules")
+
+    @domain_resolve_rules.setter
+    def domain_resolve_rules(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['EcdPolicyGroupDomainResolveRuleArgs']]]]):
+        pulumi.set(self, "domain_resolve_rules", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endUserApplyAdminCoordinate")
+    def end_user_apply_admin_coordinate(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+        """
+        return pulumi.get(self, "end_user_apply_admin_coordinate")
+
+    @end_user_apply_admin_coordinate.setter
+    def end_user_apply_admin_coordinate(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "end_user_apply_admin_coordinate", value)
+
+    @_builtins.property
+    @pulumi.getter(name="endUserGroupCoordinate")
+    def end_user_group_coordinate(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Whether to allow end users to join user groups. Valid values: `off`, `on`.
+        """
+        return pulumi.get(self, "end_user_group_coordinate")
+
+    @end_user_group_coordinate.setter
+    def end_user_group_coordinate(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "end_user_group_coordinate", value)
 
     @_builtins.property
     @pulumi.getter(name="htmlAccess")
@@ -504,10 +712,22 @@ class _EcdPolicyGroupState:
         pulumi.set(self, "html_file_transfer", value)
 
     @_builtins.property
+    @pulumi.getter(name="internetCommunicationProtocol")
+    def internet_communication_protocol(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The network communication protocol. Valid values: `BOTH`, `TCP`.
+        """
+        return pulumi.get(self, "internet_communication_protocol")
+
+    @internet_communication_protocol.setter
+    def internet_communication_protocol(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "internet_communication_protocol", value)
+
+    @_builtins.property
     @pulumi.getter(name="localDrive")
     def local_drive(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+        Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
         """
         return pulumi.get(self, "local_drive")
 
@@ -519,7 +739,7 @@ class _EcdPolicyGroupState:
     @pulumi.getter(name="policyGroupName")
     def policy_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of policy group.
+        The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
         """
         return pulumi.get(self, "policy_group_name")
 
@@ -531,13 +751,25 @@ class _EcdPolicyGroupState:
     @pulumi.getter
     def recording(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+        Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
         """
         return pulumi.get(self, "recording")
 
     @recording.setter
     def recording(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "recording", value)
+
+    @_builtins.property
+    @pulumi.getter(name="recordingDuration")
+    def recording_duration(self) -> pulumi.Input[Optional[_builtins.int]]:
+        """
+        The recording duration. Valid values: `10`, `20`, `30`, `60`.
+        """
+        return pulumi.get(self, "recording_duration")
+
+    @recording_duration.setter
+    def recording_duration(self, value: pulumi.Input[Optional[_builtins.int]]):
+        pulumi.set(self, "recording_duration", value)
 
     @_builtins.property
     @pulumi.getter(name="recordingEndTime")
@@ -555,7 +787,7 @@ class _EcdPolicyGroupState:
     @pulumi.getter(name="recordingExpires")
     def recording_expires(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+        The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
         """
         return pulumi.get(self, "recording_expires")
 
@@ -591,7 +823,7 @@ class _EcdPolicyGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of policy.
+        (String) The status of policy.
         """
         return pulumi.get(self, "status")
 
@@ -669,13 +901,20 @@ class EcdPolicyGroup(pulumi.CustomResource):
                  authorize_access_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs', 'EcdPolicyGroupAuthorizeAccessPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeAccessPolicyRule']]]]] = None,
                  authorize_security_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs', 'EcdPolicyGroupAuthorizeSecurityPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeSecurityPolicyRule']]]]] = None,
                  camera_redirect: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_types: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupClientTypeArgs', 'EcdPolicyGroupClientTypeArgsDict', 'outputs.EcdPolicyGroupClientType']]]]] = None,
                  clipboard: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_list: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rule_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupDomainResolveRuleArgs', 'EcdPolicyGroupDomainResolveRuleArgsDict', 'outputs.EcdPolicyGroupDomainResolveRule']]]]] = None,
+                 end_user_apply_admin_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
+                 end_user_group_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
                  html_access: pulumi.Input[Optional[_builtins.str]] = None,
                  html_file_transfer: pulumi.Input[Optional[_builtins.str]] = None,
+                 internet_communication_protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  local_drive: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  recording: pulumi.Input[Optional[_builtins.str]] = None,
+                 recording_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  recording_expires: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_fps: pulumi.Input[Optional[_builtins.int]] = None,
@@ -692,6 +931,8 @@ class EcdPolicyGroup(pulumi.CustomResource):
         For information about Elastic Desktop Service (ECD) Policy Group and how to use it, see [What is Policy Group](https://www.alibabacloud.com/help/en/wuying-workspace/developer-reference/api-ecd-2020-09-30-createpolicygroup).
 
         > **NOTE:** Available since v1.130.0.
+
+        > **NOTE:** Importing a policy group records the domain access control the server returns: `domain_resolve_rule_type` comes from the service, and the rules are recorded as `domain_list` when they carry no descriptions or as `domain_resolve_rule` blocks when they do. Dropping the recorded fields without managing them is a visible removal diff, and applying it disables the control. To take over an imported configuration, manage the same form with matching values; to clear it, set `domain_resolve_rule_type = "off"`. Refresh records the switch the server reports, so a close that failed or was reverted out of band reappears as a plan diff against the configured value and the next apply re-sends it.
 
         ## Example Usage
 
@@ -724,6 +965,33 @@ class EcdPolicyGroup(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        Domain Access Control Usage
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.eds.EcdPolicyGroup("default",
+            policy_group_name="terraform-example",
+            domain_resolve_rule_type="on",
+            domain_resolve_rules=[{
+                "domain": "*.trycloudflare.com",
+                "policy": "block",
+                "description": "block wildcard domain",
+            }])
+        ```
+
+        To remove the domain access control configuration, set `domain_resolve_rule_type` to `off` (and drop the `domain_resolve_rule` blocks):
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.eds.EcdPolicyGroup("default",
+            policy_group_name="terraform-example",
+            domain_resolve_rule_type="off")
+        ```
+
         ## Import
 
         Elastic Desktop Service (ECD) Policy Group can be imported using the id, e.g.
@@ -738,15 +1006,24 @@ class EcdPolicyGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs', 'EcdPolicyGroupAuthorizeAccessPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeAccessPolicyRule']]]] authorize_access_policy_rules: The rule of authorize access rule. See `authorize_access_policy_rules` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs', 'EcdPolicyGroupAuthorizeSecurityPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeSecurityPolicyRule']]]] authorize_security_policy_rules: The policy rule. See `authorize_security_policy_rules` below.
         :param pulumi.Input[_builtins.str] camera_redirect: Whether to enable local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupClientTypeArgs', 'EcdPolicyGroupClientTypeArgsDict', 'outputs.EcdPolicyGroupClientType']]]] client_types: The list of client type access rules used to control which clients can access cloud desktops. See `client_types` below.
         :param pulumi.Input[_builtins.str] clipboard: The clipboard policy. Valid values: `off`, `read`, `readwrite`.
-        :param pulumi.Input[_builtins.str] domain_list: The list of domain.
+        :param pulumi.Input[_builtins.str] domain_list: The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domain_resolve_rule` and `domain_resolve_rule_type`.
+               
+               > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domain_list` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domain_resolve_rule_type` together with `domain_resolve_rule` for new configurations. Switching between `domain_list` and `domain_resolve_rule` in a single apply is rejected: disable domain access control first (`domain_resolve_rule_type = "off"` and drop the configured form), apply, then configure the other form.
+        :param pulumi.Input[_builtins.str] domain_resolve_rule_type: The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domain_list`/`domain_resolve_rule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupDomainResolveRuleArgs', 'EcdPolicyGroupDomainResolveRuleArgsDict', 'outputs.EcdPolicyGroupDomainResolveRule']]]] domain_resolve_rules: The list of domain resolve rules. See `domain_resolve_rule` below. It conflicts with `domain_list`.
+        :param pulumi.Input[_builtins.str] end_user_apply_admin_coordinate: Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+        :param pulumi.Input[_builtins.str] end_user_group_coordinate: Whether to allow end users to join user groups. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_access: The access of html5. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_file_transfer: The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
-        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
-        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group.
-        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+        :param pulumi.Input[_builtins.str] internet_communication_protocol: The network communication protocol. Valid values: `BOTH`, `TCP`.
+        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
+        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
+        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+        :param pulumi.Input[_builtins.int] recording_duration: The recording duration. Valid values: `10`, `20`, `30`, `60`.
         :param pulumi.Input[_builtins.str] recording_end_time: The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
-        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
         :param pulumi.Input[_builtins.int] recording_fps: The fps of recording. Valid values: `2`, `5`, `10`, `15`.
         :param pulumi.Input[_builtins.str] recording_start_time: The start time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
         :param pulumi.Input[_builtins.str] usb_redirect: The usb redirect policy. Valid values: `off`, `on`.
@@ -768,6 +1045,8 @@ class EcdPolicyGroup(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.130.0.
 
+        > **NOTE:** Importing a policy group records the domain access control the server returns: `domain_resolve_rule_type` comes from the service, and the rules are recorded as `domain_list` when they carry no descriptions or as `domain_resolve_rule` blocks when they do. Dropping the recorded fields without managing them is a visible removal diff, and applying it disables the control. To take over an imported configuration, manage the same form with matching values; to clear it, set `domain_resolve_rule_type = "off"`. Refresh records the switch the server reports, so a close that failed or was reverted out of band reappears as a plan diff against the configured value and the next apply re-sends it.
+
         ## Example Usage
 
         Basic Usage
@@ -798,6 +1077,33 @@ class EcdPolicyGroup(pulumi.CustomResource):
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
+
+        Domain Access Control Usage
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.eds.EcdPolicyGroup("default",
+            policy_group_name="terraform-example",
+            domain_resolve_rule_type="on",
+            domain_resolve_rules=[{
+                "domain": "*.trycloudflare.com",
+                "policy": "block",
+                "description": "block wildcard domain",
+            }])
+        ```
+
+        To remove the domain access control configuration, set `domain_resolve_rule_type` to `off` (and drop the `domain_resolve_rule` blocks):
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        default = alicloud.eds.EcdPolicyGroup("default",
+            policy_group_name="terraform-example",
+            domain_resolve_rule_type="off")
+        ```
 
         ## Import
 
@@ -826,13 +1132,20 @@ class EcdPolicyGroup(pulumi.CustomResource):
                  authorize_access_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs', 'EcdPolicyGroupAuthorizeAccessPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeAccessPolicyRule']]]]] = None,
                  authorize_security_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs', 'EcdPolicyGroupAuthorizeSecurityPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeSecurityPolicyRule']]]]] = None,
                  camera_redirect: pulumi.Input[Optional[_builtins.str]] = None,
+                 client_types: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupClientTypeArgs', 'EcdPolicyGroupClientTypeArgsDict', 'outputs.EcdPolicyGroupClientType']]]]] = None,
                  clipboard: pulumi.Input[Optional[_builtins.str]] = None,
                  domain_list: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rule_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 domain_resolve_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupDomainResolveRuleArgs', 'EcdPolicyGroupDomainResolveRuleArgsDict', 'outputs.EcdPolicyGroupDomainResolveRule']]]]] = None,
+                 end_user_apply_admin_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
+                 end_user_group_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
                  html_access: pulumi.Input[Optional[_builtins.str]] = None,
                  html_file_transfer: pulumi.Input[Optional[_builtins.str]] = None,
+                 internet_communication_protocol: pulumi.Input[Optional[_builtins.str]] = None,
                  local_drive: pulumi.Input[Optional[_builtins.str]] = None,
                  policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
                  recording: pulumi.Input[Optional[_builtins.str]] = None,
+                 recording_duration: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_end_time: pulumi.Input[Optional[_builtins.str]] = None,
                  recording_expires: pulumi.Input[Optional[_builtins.int]] = None,
                  recording_fps: pulumi.Input[Optional[_builtins.int]] = None,
@@ -854,13 +1167,20 @@ class EcdPolicyGroup(pulumi.CustomResource):
             __props__.__dict__["authorize_access_policy_rules"] = authorize_access_policy_rules
             __props__.__dict__["authorize_security_policy_rules"] = authorize_security_policy_rules
             __props__.__dict__["camera_redirect"] = camera_redirect
+            __props__.__dict__["client_types"] = client_types
             __props__.__dict__["clipboard"] = clipboard
             __props__.__dict__["domain_list"] = domain_list
+            __props__.__dict__["domain_resolve_rule_type"] = domain_resolve_rule_type
+            __props__.__dict__["domain_resolve_rules"] = domain_resolve_rules
+            __props__.__dict__["end_user_apply_admin_coordinate"] = end_user_apply_admin_coordinate
+            __props__.__dict__["end_user_group_coordinate"] = end_user_group_coordinate
             __props__.__dict__["html_access"] = html_access
             __props__.__dict__["html_file_transfer"] = html_file_transfer
+            __props__.__dict__["internet_communication_protocol"] = internet_communication_protocol
             __props__.__dict__["local_drive"] = local_drive
             __props__.__dict__["policy_group_name"] = policy_group_name
             __props__.__dict__["recording"] = recording
+            __props__.__dict__["recording_duration"] = recording_duration
             __props__.__dict__["recording_end_time"] = recording_end_time
             __props__.__dict__["recording_expires"] = recording_expires
             __props__.__dict__["recording_fps"] = recording_fps
@@ -884,13 +1204,20 @@ class EcdPolicyGroup(pulumi.CustomResource):
             authorize_access_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs', 'EcdPolicyGroupAuthorizeAccessPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeAccessPolicyRule']]]]] = None,
             authorize_security_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs', 'EcdPolicyGroupAuthorizeSecurityPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeSecurityPolicyRule']]]]] = None,
             camera_redirect: pulumi.Input[Optional[_builtins.str]] = None,
+            client_types: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupClientTypeArgs', 'EcdPolicyGroupClientTypeArgsDict', 'outputs.EcdPolicyGroupClientType']]]]] = None,
             clipboard: pulumi.Input[Optional[_builtins.str]] = None,
             domain_list: pulumi.Input[Optional[_builtins.str]] = None,
+            domain_resolve_rule_type: pulumi.Input[Optional[_builtins.str]] = None,
+            domain_resolve_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupDomainResolveRuleArgs', 'EcdPolicyGroupDomainResolveRuleArgsDict', 'outputs.EcdPolicyGroupDomainResolveRule']]]]] = None,
+            end_user_apply_admin_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
+            end_user_group_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
             html_access: pulumi.Input[Optional[_builtins.str]] = None,
             html_file_transfer: pulumi.Input[Optional[_builtins.str]] = None,
+            internet_communication_protocol: pulumi.Input[Optional[_builtins.str]] = None,
             local_drive: pulumi.Input[Optional[_builtins.str]] = None,
             policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             recording: pulumi.Input[Optional[_builtins.str]] = None,
+            recording_duration: pulumi.Input[Optional[_builtins.int]] = None,
             recording_end_time: pulumi.Input[Optional[_builtins.str]] = None,
             recording_expires: pulumi.Input[Optional[_builtins.int]] = None,
             recording_fps: pulumi.Input[Optional[_builtins.int]] = None,
@@ -911,18 +1238,27 @@ class EcdPolicyGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs', 'EcdPolicyGroupAuthorizeAccessPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeAccessPolicyRule']]]] authorize_access_policy_rules: The rule of authorize access rule. See `authorize_access_policy_rules` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs', 'EcdPolicyGroupAuthorizeSecurityPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeSecurityPolicyRule']]]] authorize_security_policy_rules: The policy rule. See `authorize_security_policy_rules` below.
         :param pulumi.Input[_builtins.str] camera_redirect: Whether to enable local camera redirection. Valid values: `on`, `off`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupClientTypeArgs', 'EcdPolicyGroupClientTypeArgsDict', 'outputs.EcdPolicyGroupClientType']]]] client_types: The list of client type access rules used to control which clients can access cloud desktops. See `client_types` below.
         :param pulumi.Input[_builtins.str] clipboard: The clipboard policy. Valid values: `off`, `read`, `readwrite`.
-        :param pulumi.Input[_builtins.str] domain_list: The list of domain.
+        :param pulumi.Input[_builtins.str] domain_list: The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domain_resolve_rule` and `domain_resolve_rule_type`.
+               
+               > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domain_list` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domain_resolve_rule_type` together with `domain_resolve_rule` for new configurations. Switching between `domain_list` and `domain_resolve_rule` in a single apply is rejected: disable domain access control first (`domain_resolve_rule_type = "off"` and drop the configured form), apply, then configure the other form.
+        :param pulumi.Input[_builtins.str] domain_resolve_rule_type: The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domain_list`/`domain_resolve_rule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['EcdPolicyGroupDomainResolveRuleArgs', 'EcdPolicyGroupDomainResolveRuleArgsDict', 'outputs.EcdPolicyGroupDomainResolveRule']]]] domain_resolve_rules: The list of domain resolve rules. See `domain_resolve_rule` below. It conflicts with `domain_list`.
+        :param pulumi.Input[_builtins.str] end_user_apply_admin_coordinate: Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+        :param pulumi.Input[_builtins.str] end_user_group_coordinate: Whether to allow end users to join user groups. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_access: The access of html5. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] html_file_transfer: The html5 file transfer. Valid values: `all`, `download`, `off`, `upload`.
-        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
-        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group.
-        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+        :param pulumi.Input[_builtins.str] internet_communication_protocol: The network communication protocol. Valid values: `BOTH`, `TCP`.
+        :param pulumi.Input[_builtins.str] local_drive: Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
+        :param pulumi.Input[_builtins.str] policy_group_name: The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
+        :param pulumi.Input[_builtins.str] recording: Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
+        :param pulumi.Input[_builtins.int] recording_duration: The recording duration. Valid values: `10`, `20`, `30`, `60`.
         :param pulumi.Input[_builtins.str] recording_end_time: The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
-        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+        :param pulumi.Input[_builtins.int] recording_expires: The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
         :param pulumi.Input[_builtins.int] recording_fps: The fps of recording. Valid values: `2`, `5`, `10`, `15`.
         :param pulumi.Input[_builtins.str] recording_start_time: The start time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `recording` is `period`.
-        :param pulumi.Input[_builtins.str] status: The status of policy.
+        :param pulumi.Input[_builtins.str] status: (String) The status of policy.
         :param pulumi.Input[_builtins.str] usb_redirect: The usb redirect policy. Valid values: `off`, `on`.
         :param pulumi.Input[_builtins.str] visual_quality: The quality of visual. Valid values: `high`, `lossless`, `low`, `medium`.
         :param pulumi.Input[_builtins.str] watermark: The watermark policy. Valid values: `off`, `on`.
@@ -936,13 +1272,20 @@ class EcdPolicyGroup(pulumi.CustomResource):
         __props__.__dict__["authorize_access_policy_rules"] = authorize_access_policy_rules
         __props__.__dict__["authorize_security_policy_rules"] = authorize_security_policy_rules
         __props__.__dict__["camera_redirect"] = camera_redirect
+        __props__.__dict__["client_types"] = client_types
         __props__.__dict__["clipboard"] = clipboard
         __props__.__dict__["domain_list"] = domain_list
+        __props__.__dict__["domain_resolve_rule_type"] = domain_resolve_rule_type
+        __props__.__dict__["domain_resolve_rules"] = domain_resolve_rules
+        __props__.__dict__["end_user_apply_admin_coordinate"] = end_user_apply_admin_coordinate
+        __props__.__dict__["end_user_group_coordinate"] = end_user_group_coordinate
         __props__.__dict__["html_access"] = html_access
         __props__.__dict__["html_file_transfer"] = html_file_transfer
+        __props__.__dict__["internet_communication_protocol"] = internet_communication_protocol
         __props__.__dict__["local_drive"] = local_drive
         __props__.__dict__["policy_group_name"] = policy_group_name
         __props__.__dict__["recording"] = recording
+        __props__.__dict__["recording_duration"] = recording_duration
         __props__.__dict__["recording_end_time"] = recording_end_time
         __props__.__dict__["recording_expires"] = recording_expires
         __props__.__dict__["recording_fps"] = recording_fps
@@ -961,13 +1304,20 @@ class EcdPolicyGroup(pulumi.CustomResource):
             authorize_access_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeAccessPolicyRuleArgs', 'EcdPolicyGroupAuthorizeAccessPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeAccessPolicyRule']]]]] = None,
             authorize_security_policy_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupAuthorizeSecurityPolicyRuleArgs', 'EcdPolicyGroupAuthorizeSecurityPolicyRuleArgsDict', 'outputs.EcdPolicyGroupAuthorizeSecurityPolicyRule']]]]] = None,
             camera_redirect: pulumi.Input[Optional[_builtins.str]] = None,
+            client_types: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupClientTypeArgs', 'EcdPolicyGroupClientTypeArgsDict', 'outputs.EcdPolicyGroupClientType']]]]] = None,
             clipboard: pulumi.Input[Optional[_builtins.str]] = None,
             domain_list: pulumi.Input[Optional[_builtins.str]] = None,
+            domain_resolve_rule_type: pulumi.Input[Optional[_builtins.str]] = None,
+            domain_resolve_rules: pulumi.Input[Optional[Sequence[pulumi.Input[Union['EcdPolicyGroupDomainResolveRuleArgs', 'EcdPolicyGroupDomainResolveRuleArgsDict', 'outputs.EcdPolicyGroupDomainResolveRule']]]]] = None,
+            end_user_apply_admin_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
+            end_user_group_coordinate: pulumi.Input[Optional[_builtins.str]] = None,
             html_access: pulumi.Input[Optional[_builtins.str]] = None,
             html_file_transfer: pulumi.Input[Optional[_builtins.str]] = None,
+            internet_communication_protocol: pulumi.Input[Optional[_builtins.str]] = None,
             local_drive: pulumi.Input[Optional[_builtins.str]] = None,
             policy_group_name: pulumi.Input[Optional[_builtins.str]] = None,
             recording: pulumi.Input[Optional[_builtins.str]] = None,
+            recording_duration: pulumi.Input[Optional[_builtins.int]] = None,
             recording_end_time: pulumi.Input[Optional[_builtins.str]] = None,
             recording_expires: pulumi.Input[Optional[_builtins.int]] = None,
             recording_fps: pulumi.Input[Optional[_builtins.int]] = None,
@@ -982,13 +1332,20 @@ class EcdPolicyGroup(pulumi.CustomResource):
         __props__["authorizeAccessPolicyRules"] = authorize_access_policy_rules
         __props__["authorizeSecurityPolicyRules"] = authorize_security_policy_rules
         __props__["cameraRedirect"] = camera_redirect
+        __props__["clientTypes"] = client_types
         __props__["clipboard"] = clipboard
         __props__["domainList"] = domain_list
+        __props__["domainResolveRuleType"] = domain_resolve_rule_type
+        __props__["domainResolveRules"] = domain_resolve_rules
+        __props__["endUserApplyAdminCoordinate"] = end_user_apply_admin_coordinate
+        __props__["endUserGroupCoordinate"] = end_user_group_coordinate
         __props__["htmlAccess"] = html_access
         __props__["htmlFileTransfer"] = html_file_transfer
+        __props__["internetCommunicationProtocol"] = internet_communication_protocol
         __props__["localDrive"] = local_drive
         __props__["policyGroupName"] = policy_group_name
         __props__["recording"] = recording
+        __props__["recordingDuration"] = recording_duration
         __props__["recordingEndTime"] = recording_end_time
         __props__["recordingExpires"] = recording_expires
         __props__["recordingFps"] = recording_fps
@@ -1026,6 +1383,14 @@ class EcdPolicyGroup(pulumi.CustomResource):
         return pulumi.get(self, "camera_redirect")
 
     @_builtins.property
+    @pulumi.getter(name="clientTypes")
+    def client_types(self) -> pulumi.Output[Optional[Sequence['outputs.EcdPolicyGroupClientType']]]:
+        """
+        The list of client type access rules used to control which clients can access cloud desktops. See `client_types` below.
+        """
+        return pulumi.get(self, "client_types")
+
+    @_builtins.property
     @pulumi.getter
     def clipboard(self) -> pulumi.Output[_builtins.str]:
         """
@@ -1037,9 +1402,43 @@ class EcdPolicyGroup(pulumi.CustomResource):
     @pulumi.getter(name="domainList")
     def domain_list(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The list of domain.
+        The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `domain_resolve_rule` and `domain_resolve_rule_type`.
+
+        > **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `domain_list` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `domain_resolve_rule_type` together with `domain_resolve_rule` for new configurations. Switching between `domain_list` and `domain_resolve_rule` in a single apply is rejected: disable domain access control first (`domain_resolve_rule_type = "off"` and drop the configured form), apply, then configure the other form.
         """
         return pulumi.get(self, "domain_list")
+
+    @_builtins.property
+    @pulumi.getter(name="domainResolveRuleType")
+    def domain_resolve_rule_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The switch of the domain resolve policy. Valid values: `on`, `off`. Setting it to `off` disables and clears the domain access control configuration; drop the configured `domain_list`/`domain_resolve_rule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        """
+        return pulumi.get(self, "domain_resolve_rule_type")
+
+    @_builtins.property
+    @pulumi.getter(name="domainResolveRules")
+    def domain_resolve_rules(self) -> pulumi.Output[Optional[Sequence['outputs.EcdPolicyGroupDomainResolveRule']]]:
+        """
+        The list of domain resolve rules. See `domain_resolve_rule` below. It conflicts with `domain_list`.
+        """
+        return pulumi.get(self, "domain_resolve_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="endUserApplyAdminCoordinate")
+    def end_user_apply_admin_coordinate(self) -> pulumi.Output[_builtins.str]:
+        """
+        Whether to allow end users to apply for administrator assistance. Valid values: `off`, `on`.
+        """
+        return pulumi.get(self, "end_user_apply_admin_coordinate")
+
+    @_builtins.property
+    @pulumi.getter(name="endUserGroupCoordinate")
+    def end_user_group_coordinate(self) -> pulumi.Output[_builtins.str]:
+        """
+        Whether to allow end users to join user groups. Valid values: `off`, `on`.
+        """
+        return pulumi.get(self, "end_user_group_coordinate")
 
     @_builtins.property
     @pulumi.getter(name="htmlAccess")
@@ -1058,18 +1457,26 @@ class EcdPolicyGroup(pulumi.CustomResource):
         return pulumi.get(self, "html_file_transfer")
 
     @_builtins.property
+    @pulumi.getter(name="internetCommunicationProtocol")
+    def internet_communication_protocol(self) -> pulumi.Output[_builtins.str]:
+        """
+        The network communication protocol. Valid values: `BOTH`, `TCP`.
+        """
+        return pulumi.get(self, "internet_communication_protocol")
+
+    @_builtins.property
     @pulumi.getter(name="localDrive")
     def local_drive(self) -> pulumi.Output[_builtins.str]:
         """
-        Local drive redirect policy. Valid values: `  readwrite `, `off`, `read`.
+        Local drive redirect policy. Valid values: `readwrite`, `off`, `read`.
         """
         return pulumi.get(self, "local_drive")
 
     @_builtins.property
     @pulumi.getter(name="policyGroupName")
-    def policy_group_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def policy_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of policy group.
+        The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
         """
         return pulumi.get(self, "policy_group_name")
 
@@ -1077,9 +1484,17 @@ class EcdPolicyGroup(pulumi.CustomResource):
     @pulumi.getter
     def recording(self) -> pulumi.Output[_builtins.str]:
         """
-        Whether to enable screen recording. Valid values: `off`, `all-time`, `period`.
+        Whether to enable screen recording. Valid values: `off`, `alltime`, `period`.
         """
         return pulumi.get(self, "recording")
+
+    @_builtins.property
+    @pulumi.getter(name="recordingDuration")
+    def recording_duration(self) -> pulumi.Output[_builtins.int]:
+        """
+        The recording duration. Valid values: `10`, `20`, `30`, `60`.
+        """
+        return pulumi.get(self, "recording_duration")
 
     @_builtins.property
     @pulumi.getter(name="recordingEndTime")
@@ -1093,7 +1508,7 @@ class EcdPolicyGroup(pulumi.CustomResource):
     @pulumi.getter(name="recordingExpires")
     def recording_expires(self) -> pulumi.Output[_builtins.int]:
         """
-        The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `all-time`.
+        The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `recording` is `period` or `alltime`.
         """
         return pulumi.get(self, "recording_expires")
 
@@ -1117,7 +1532,7 @@ class EcdPolicyGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of policy.
+        (String) The status of policy.
         """
         return pulumi.get(self, "status")
 

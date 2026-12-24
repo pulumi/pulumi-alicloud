@@ -17,37 +17,37 @@ public final class GetCacheReserveInstancesInstance {
      */
     private String cacheReserveInstanceId;
     /**
-     * @return The region where the cache reserve instance is used.
+     * @return (String) The region where the cache reserve instance is used.
      * 
      */
     private String crRegion;
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     private String createTime;
     /**
-     * @return The expiration time of the instance.
+     * @return (String) The expiration time of the instance.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the Cache Reserve Instance.
+     * @return (String) The ID of the Cache Reserve Instance.
      * 
      */
     private String id;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The purchase duration of the instance, in months.
+     * @return (Int) The purchase duration of the instance, in months.
      * 
      */
     private Integer period;
     /**
-     * @return The cache reserve capacity, in GB.
+     * @return (Int) The cache reserve capacity, in GB.
      * 
      */
     private Integer quotaGb;
@@ -66,49 +66,49 @@ public final class GetCacheReserveInstancesInstance {
         return this.cacheReserveInstanceId;
     }
     /**
-     * @return The region where the cache reserve instance is used.
+     * @return (String) The region where the cache reserve instance is used.
      * 
      */
     public String crRegion() {
         return this.crRegion;
     }
     /**
-     * @return The time when the instance was created.
+     * @return (String) The time when the instance was created.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The expiration time of the instance.
+     * @return (String) The expiration time of the instance.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the Cache Reserve Instance.
+     * @return (String) The ID of the Cache Reserve Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The purchase duration of the instance, in months.
+     * @return (Int) The purchase duration of the instance, in months.
      * 
      */
     public Integer period() {
         return this.period;
     }
     /**
-     * @return The cache reserve capacity, in GB.
+     * @return (Int) The cache reserve capacity, in GB.
      * 
      */
     public Integer quotaGb() {

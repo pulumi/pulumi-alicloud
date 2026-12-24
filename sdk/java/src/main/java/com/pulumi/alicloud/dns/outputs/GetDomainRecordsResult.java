@@ -15,6 +15,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetDomainRecordsResult {
+    /**
+     * @return (String) The domain name associated with the record.
+     * 
+     */
     private String domainName;
     private @Nullable String hostRecordRegex;
     /**
@@ -24,15 +28,39 @@ public final class GetDomainRecordsResult {
     private String id;
     private List<String> ids;
     private @Nullable Boolean isLocked;
+    /**
+     * @return (String) The ISP line of the record.
+     * 
+     */
     private @Nullable String line;
     private @Nullable String outputFile;
+    /**
+     * @return A list of records.
+     * 
+     */
     private List<GetDomainRecordsRecord> records;
+    /**
+     * @return (String) The status of the record.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The type of the record.
+     * 
+     */
     private @Nullable String type;
+    /**
+     * @return (List) A list of record URLs.
+     * 
+     */
     private List<String> urls;
     private @Nullable String valueRegex;
 
     private GetDomainRecordsResult() {}
+    /**
+     * @return (String) The domain name associated with the record.
+     * 
+     */
     public String domainName() {
         return this.domainName;
     }
@@ -52,21 +80,41 @@ public final class GetDomainRecordsResult {
     public Optional<Boolean> isLocked() {
         return Optional.ofNullable(this.isLocked);
     }
+    /**
+     * @return (String) The ISP line of the record.
+     * 
+     */
     public Optional<String> line() {
         return Optional.ofNullable(this.line);
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of records.
+     * 
+     */
     public List<GetDomainRecordsRecord> records() {
         return this.records;
     }
+    /**
+     * @return (String) The status of the record.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The type of the record.
+     * 
+     */
     public Optional<String> type() {
         return Optional.ofNullable(this.type);
     }
+    /**
+     * @return (List) A list of record URLs.
+     * 
+     */
     public List<String> urls() {
         return this.urls;
     }

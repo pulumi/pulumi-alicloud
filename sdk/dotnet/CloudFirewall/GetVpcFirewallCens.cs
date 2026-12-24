@@ -35,7 +35,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         ///         CenId = "cen-cjok7uyb5w2b27573v",
         ///         MemberUid = "1415189284827022",
         ///         Status = "closed",
-        ///         VpcFirewallName = "tf-test",
+        ///         VpcFirewallName = "tf-example",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         ///         CenId = "cen-cjok7uyb5w2b27573v",
         ///         MemberUid = "1415189284827022",
         ///         Status = "closed",
-        ///         VpcFirewallName = "tf-test",
+        ///         VpcFirewallName = "tf-example",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -109,7 +109,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         ///         CenId = "cen-cjok7uyb5w2b27573v",
         ///         MemberUid = "1415189284827022",
         ///         Status = "closed",
-        ///         VpcFirewallName = "tf-test",
+        ///         VpcFirewallName = "tf-example",
         ///     });
         /// 
         ///     return new Dictionary&lt;string, object?&gt;
@@ -277,11 +277,11 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class GetVpcFirewallCensResult
     {
         /// <summary>
-        /// The ID of the CEN instance.
+        /// (String) The ID of the CEN instance.
         /// </summary>
         public readonly string? CenId;
         /// <summary>
-        /// A list of Vpc Firewall Cen Entries. Each element contains the following attributes:
+        /// A list of Vpc Firewall Cen Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcFirewallCensCenResult> Cens;
         /// <summary>
@@ -289,31 +289,28 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpc Firewall Cen IDs.
+        /// (List) A list of Vpc Firewall Cen IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;
-        /// <summary>
-        /// The UID of the member account (other Alibaba Cloud account) of the current Alibaba cloud account.
-        /// </summary>
         public readonly string? MemberUid;
         /// <summary>
-        /// The ID of the VPC instance that created the VPC firewall.
+        /// (String) The ID of the VPC instance that created the VPC firewall.
         /// </summary>
         public readonly string? NetworkInstanceId;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// Firewall switch status
+        /// (String) Firewall switch status
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// VPC firewall ID
+        /// (String) VPC firewall ID
         /// </summary>
         public readonly string? VpcFirewallId;
         /// <summary>
-        /// The name of the VPC firewall instance.
+        /// (String) The name of the VPC firewall instance.
         /// </summary>
         public readonly string? VpcFirewallName;
 

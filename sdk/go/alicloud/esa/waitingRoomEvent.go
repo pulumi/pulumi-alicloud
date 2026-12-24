@@ -154,7 +154,7 @@ type WaitingRoomEvent struct {
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Total number of active users.
 	TotalActiveUsers pulumi.StringOutput `pulumi:"totalActiveUsers"`
-	// The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+	// (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
 	WaitingRoomEventId pulumi.IntOutput `pulumi:"waitingRoomEventId"`
 	// Event name, custom event description.
 	WaitingRoomEventName pulumi.StringOutput `pulumi:"waitingRoomEventName"`
@@ -261,7 +261,7 @@ type waitingRoomEventState struct {
 	Status *string `pulumi:"status"`
 	// Total number of active users.
 	TotalActiveUsers *string `pulumi:"totalActiveUsers"`
-	// The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+	// (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
 	WaitingRoomEventId *int `pulumi:"waitingRoomEventId"`
 	// Event name, custom event description.
 	WaitingRoomEventName *string `pulumi:"waitingRoomEventName"`
@@ -306,7 +306,7 @@ type WaitingRoomEventState struct {
 	Status pulumi.StringPtrInput
 	// Total number of active users.
 	TotalActiveUsers pulumi.StringPtrInput
-	// The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+	// (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
 	WaitingRoomEventId pulumi.IntPtrInput
 	// Event name, custom event description.
 	WaitingRoomEventName pulumi.StringPtrInput
@@ -585,7 +585,7 @@ func (o WaitingRoomEventOutput) TotalActiveUsers() pulumi.StringOutput {
 	return o.ApplyT(func(v *WaitingRoomEvent) pulumi.StringOutput { return v.TotalActiveUsers }).(pulumi.StringOutput)
 }
 
-// The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
+// (Int) The waiting room event ID, which can be obtained by calling the [ListWaitingRoomEvents](https://help.aliyun.com/document_detail/2850279.html) operation.
 func (o WaitingRoomEventOutput) WaitingRoomEventId() pulumi.IntOutput {
 	return o.ApplyT(func(v *WaitingRoomEvent) pulumi.IntOutput { return v.WaitingRoomEventId }).(pulumi.IntOutput)
 }

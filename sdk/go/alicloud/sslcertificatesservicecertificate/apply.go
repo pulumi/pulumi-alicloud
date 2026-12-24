@@ -95,17 +95,17 @@ import (
 type Apply struct {
 	pulumi.CustomResourceState
 
-	// The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+	// (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
 	CertIdentifier pulumi.StringOutput `pulumi:"certIdentifier"`
-	// The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+	// (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
 	CertificateId pulumi.IntOutput `pulumi:"certificateId"`
-	// The status of the certificate this application produces.
+	// (String) The status of the certificate this application produces.
 	CertificateStatus pulumi.StringOutput `pulumi:"certificateStatus"`
 	// The content of the certificate signing request.
 	Csr pulumi.StringOutput `pulumi:"csr"`
 	// The domain names the certificate is requested for, separated by commas.
 	Domain pulumi.StringOutput `pulumi:"domain"`
-	// The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+	// The domain ownership validation records that have to be published before the certificate authority can validate the domains.
 	DomainValidationLists ApplyDomainValidationListArrayOutput `pulumi:"domainValidationLists"`
 	// How the certificate signing request is produced. Valid values: `online` and `upload`.
 	//
@@ -115,7 +115,7 @@ type Apply struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The key algorithm the certificate is issued with, such as `RSA_2048`, `RSA_4096`, `ECC_256` or `SM2`.
 	KeyAlgorithm pulumi.StringOutput `pulumi:"keyAlgorithm"`
-	// The reason the application is pending, if the review has not passed.
+	// (String) The reason the application is pending, if the review has not passed.
 	PendingResult pulumi.StringOutput `pulumi:"pendingResult"`
 	// The domain ownership validation method. Valid values: `DNS` and `HTTP`.
 	ValidationMethod pulumi.StringOutput `pulumi:"validationMethod"`
@@ -154,17 +154,17 @@ func GetApply(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Apply resources.
 type applyState struct {
-	// The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+	// (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
 	CertIdentifier *string `pulumi:"certIdentifier"`
-	// The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+	// (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
 	CertificateId *int `pulumi:"certificateId"`
-	// The status of the certificate this application produces.
+	// (String) The status of the certificate this application produces.
 	CertificateStatus *string `pulumi:"certificateStatus"`
 	// The content of the certificate signing request.
 	Csr *string `pulumi:"csr"`
 	// The domain names the certificate is requested for, separated by commas.
 	Domain *string `pulumi:"domain"`
-	// The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+	// The domain ownership validation records that have to be published before the certificate authority can validate the domains.
 	DomainValidationLists []ApplyDomainValidationList `pulumi:"domainValidationLists"`
 	// How the certificate signing request is produced. Valid values: `online` and `upload`.
 	//
@@ -174,24 +174,24 @@ type applyState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The key algorithm the certificate is issued with, such as `RSA_2048`, `RSA_4096`, `ECC_256` or `SM2`.
 	KeyAlgorithm *string `pulumi:"keyAlgorithm"`
-	// The reason the application is pending, if the review has not passed.
+	// (String) The reason the application is pending, if the review has not passed.
 	PendingResult *string `pulumi:"pendingResult"`
 	// The domain ownership validation method. Valid values: `DNS` and `HTTP`.
 	ValidationMethod *string `pulumi:"validationMethod"`
 }
 
 type ApplyState struct {
-	// The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+	// (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
 	CertIdentifier pulumi.StringPtrInput
-	// The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+	// (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
 	CertificateId pulumi.IntPtrInput
-	// The status of the certificate this application produces.
+	// (String) The status of the certificate this application produces.
 	CertificateStatus pulumi.StringPtrInput
 	// The content of the certificate signing request.
 	Csr pulumi.StringPtrInput
 	// The domain names the certificate is requested for, separated by commas.
 	Domain pulumi.StringPtrInput
-	// The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+	// The domain ownership validation records that have to be published before the certificate authority can validate the domains.
 	DomainValidationLists ApplyDomainValidationListArrayInput
 	// How the certificate signing request is produced. Valid values: `online` and `upload`.
 	//
@@ -201,7 +201,7 @@ type ApplyState struct {
 	InstanceId pulumi.StringPtrInput
 	// The key algorithm the certificate is issued with, such as `RSA_2048`, `RSA_4096`, `ECC_256` or `SM2`.
 	KeyAlgorithm pulumi.StringPtrInput
-	// The reason the application is pending, if the review has not passed.
+	// (String) The reason the application is pending, if the review has not passed.
 	PendingResult pulumi.StringPtrInput
 	// The domain ownership validation method. Valid values: `DNS` and `HTTP`.
 	ValidationMethod pulumi.StringPtrInput
@@ -339,17 +339,17 @@ func (o ApplyOutput) ToApplyOutputWithContext(ctx context.Context) ApplyOutput {
 	return o
 }
 
-// The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
+// (String) The global certificate identifier of the certificate produced by this application. Populated only after the certificate has been issued.
 func (o ApplyOutput) CertIdentifier() pulumi.StringOutput {
 	return o.ApplyT(func(v *Apply) pulumi.StringOutput { return v.CertIdentifier }).(pulumi.StringOutput)
 }
 
-// The ID of the certificate produced by this application. Populated only after the certificate has been issued.
+// (Int) The ID of the certificate produced by this application. Populated only after the certificate has been issued.
 func (o ApplyOutput) CertificateId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Apply) pulumi.IntOutput { return v.CertificateId }).(pulumi.IntOutput)
 }
 
-// The status of the certificate this application produces.
+// (String) The status of the certificate this application produces.
 func (o ApplyOutput) CertificateStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v *Apply) pulumi.StringOutput { return v.CertificateStatus }).(pulumi.StringOutput)
 }
@@ -364,7 +364,7 @@ func (o ApplyOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v *Apply) pulumi.StringOutput { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The domain ownership validation records that have to be published before the certificate authority can validate the domains. It contains the following attributes:
+// The domain ownership validation records that have to be published before the certificate authority can validate the domains.
 func (o ApplyOutput) DomainValidationLists() ApplyDomainValidationListArrayOutput {
 	return o.ApplyT(func(v *Apply) ApplyDomainValidationListArrayOutput { return v.DomainValidationLists }).(ApplyDomainValidationListArrayOutput)
 }
@@ -386,7 +386,7 @@ func (o ApplyOutput) KeyAlgorithm() pulumi.StringOutput {
 	return o.ApplyT(func(v *Apply) pulumi.StringOutput { return v.KeyAlgorithm }).(pulumi.StringOutput)
 }
 
-// The reason the application is pending, if the review has not passed.
+// (String) The reason the application is pending, if the review has not passed.
 func (o ApplyOutput) PendingResult() pulumi.StringOutput {
 	return o.ApplyT(func(v *Apply) pulumi.StringOutput { return v.PendingResult }).(pulumi.StringOutput)
 }

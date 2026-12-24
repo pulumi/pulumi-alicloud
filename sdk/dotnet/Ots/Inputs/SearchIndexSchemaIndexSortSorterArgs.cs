@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.Ots.Inputs
     public sealed class SearchIndexSchemaIndexSortSorterArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the field that is used to sort data. only required if SorterType is FieldSort.
+        /// The name of the field that is used to sort data. only required if `SorterType` is FieldSort.
         /// </summary>
         [Input("fieldName")]
         public Input<string>? FieldName { get; set; }
 
         /// <summary>
-        /// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if SorterType is FieldSort.
+        /// The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `SorterType` is FieldSort.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Ots.Inputs
         public Input<string>? Order { get; set; }
 
         /// <summary>
-        /// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+        /// Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
         /// </summary>
         [Input("sorterType")]
         public Input<string>? SorterType { get; set; }

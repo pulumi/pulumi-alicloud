@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Ecs.Inputs
         public Input<string>? AutoSnapshotPolicyId { get; set; }
 
         /// <summary>
-        /// The category of the disk. Valid values: `CloudEfficiency`, `CloudSsd`, `CloudEssd`, `Cloud`.
+        /// The category of the disk. Valid values: `Cloud`, `CloudAuto`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`.
         /// </summary>
         [Input("diskCategory")]
         public Input<string>? DiskCategory { get; set; }

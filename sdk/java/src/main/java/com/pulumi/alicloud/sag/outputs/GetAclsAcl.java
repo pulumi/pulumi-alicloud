@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAclsAcl {
     /**
-     * @return The ID of the ACL. For example &#34;acl-xxx&#34;.
+     * @return (String) The ID of the ACL. For example &#34;acl-xxx&#34;.
      * 
      */
     private String id;
     /**
-     * @return The name of the Acl.
+     * @return (String) The name of the Acl.
      * 
      */
     private String name;
 
     private GetAclsAcl() {}
     /**
-     * @return The ID of the ACL. For example &#34;acl-xxx&#34;.
+     * @return (String) The ID of the ACL. For example &#34;acl-xxx&#34;.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the Acl.
+     * @return (String) The name of the Acl.
      * 
      */
     public String name() {

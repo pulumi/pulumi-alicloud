@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ClickHouse
         /// <summary>
         /// This data source provides the Click House Regions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.138.0+.
+        /// &gt; **NOTE:** Available since v1.138.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.ClickHouse
         /// <summary>
         /// This data source provides the Click House Regions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.138.0+.
+        /// &gt; **NOTE:** Available since v1.138.0.
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.ClickHouse
         /// <summary>
         /// This data source provides the Click House Regions of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.138.0+.
+        /// &gt; **NOTE:** Available since v1.138.0.
         /// 
         /// ## Example Usage
         /// 
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.ClickHouse
     public sealed class GetRegionsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Set to true to match only the region configured in the provider. Default value: `True`.
+        /// Set to true to match only the region configured in the provider. Default value: `True`. It conflicts with `RegionId`.
         /// </summary>
         [Input("current")]
         public bool? Current { get; set; }
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.ClickHouse
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// You can use specified RegionId to find the region and available zones information that supports ClickHouse.
+        /// You can use specified `RegionId` to find the region and available zones information that supports ClickHouse. It conflicts with `Current`.
         /// </summary>
         [Input("regionId")]
         public string? RegionId { get; set; }
@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.ClickHouse
     public sealed class GetRegionsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Set to true to match only the region configured in the provider. Default value: `True`.
+        /// Set to true to match only the region configured in the provider. Default value: `True`. It conflicts with `RegionId`.
         /// </summary>
         [Input("current")]
         public Input<bool>? Current { get; set; }
@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.ClickHouse
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// You can use specified RegionId to find the region and available zones information that supports ClickHouse.
+        /// You can use specified `RegionId` to find the region and available zones information that supports ClickHouse. It conflicts with `Current`.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -174,7 +174,13 @@ namespace Pulumi.AliCloud.ClickHouse
         /// </summary>
         public readonly string Id;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The Region ID.
+        /// </summary>
         public readonly string? RegionId;
+        /// <summary>
+        /// A list of Click House Regions.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetRegionsRegionResult> Regions;
 
         [OutputConstructor]

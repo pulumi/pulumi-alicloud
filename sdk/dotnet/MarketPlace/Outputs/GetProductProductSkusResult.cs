@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.MarketPlace.Outputs
     public sealed class GetProductProductSkusResult
     {
         /// <summary>
-        /// The list of custom ECS images, Each element contains the following attributes:
+        /// The list of custom ECS images,
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductProductSkusImageResult> Images;
         /// <summary>
-        /// The list of package version details of this product sku, Each element contains the following attributes:
+        /// The list of package version details of this product sku,
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductProductSkusPackageVersionResult> PackageVersions;
         /// <summary>
-        /// The sku code of this product sku.
+        /// (String) The sku code of this product sku.
         /// </summary>
         public readonly string SkuCode;
         /// <summary>
-        /// The sku name of this product sku.
+        /// (String) The sku name of this product sku.
         /// </summary>
         public readonly string SkuName;
 

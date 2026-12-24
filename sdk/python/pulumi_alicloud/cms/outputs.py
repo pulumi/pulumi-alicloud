@@ -16,6 +16,10 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
+    'AddonReleaseEntityRules',
+    'AddonReleaseEntityRulesFieldRule',
+    'AddonReleaseEntityRulesIpMatchRule',
+    'AddonReleaseEntityRulesTag',
     'AlarmCompositeExpression',
     'AlarmCompositeExpressionExpressionList',
     'AlarmEscalationsCritical',
@@ -34,17 +38,29 @@ __all__ = [
     'AlertRuleV2ConditionConfigSimpleEscalation',
     'AlertRuleV2ConditionConfigSimpleEscalationEscalation',
     'AlertRuleV2ConditionConfigThresholdList',
+    'AlertRuleV2ConditionConfigTrigger',
+    'AlertRuleV2ConditionConfigTriggerCondition',
     'AlertRuleV2DatasourceConfig',
+    'AlertRuleV2DatasourceConfigStore',
     'AlertRuleV2NotifyConfig',
     'AlertRuleV2NotifyConfigChannel',
+    'AlertRuleV2ObserveResourceConfig',
     'AlertRuleV2QueryConfig',
     'AlertRuleV2QueryConfigEntityField',
     'AlertRuleV2QueryConfigEntityFilter',
     'AlertRuleV2QueryConfigFilterList',
+    'AlertRuleV2QueryConfigJoining',
+    'AlertRuleV2QueryConfigJoiningCondition',
     'AlertRuleV2QueryConfigLabelFilter',
     'AlertRuleV2QueryConfigMeasureList',
+    'AlertRuleV2QueryConfigQuery',
+    'AlertRuleV2QueryConfigQueryLabelFilter',
+    'AlertRuleV2RcaConfig',
     'AlertRuleV2ScheduleConfig',
+    'AlertWebhookTimeouts',
+    'CloudResourceTimeouts',
     'DynamicTagGroupMatchExpress',
+    'EntityStoreTimeouts',
     'EventNotifyPolicyNotifyStrategy',
     'EventNotifyPolicyNotifyStrategyCustomTemplateEntry',
     'EventNotifyPolicyNotifyStrategyGroupingSetting',
@@ -82,6 +98,10 @@ __all__ = [
     'HybridMonitorSlsTaskSlsProcessConfigGroupBy',
     'HybridMonitorSlsTaskSlsProcessConfigStatistic',
     'IntegrationPolicyEntityGroup',
+    'MaintainWindowEffectTimeRange',
+    'MaintainWindowFilterSetting',
+    'MaintainWindowFilterSettingCondition',
+    'MaintainWindowTimeouts',
     'MetricRuleBlackListMetric',
     'MetricRuleTemplateAlertTemplate',
     'MetricRuleTemplateAlertTemplateEscalations',
@@ -95,8 +115,20 @@ __all__ = [
     'SiteMonitorOptionJson',
     'SiteMonitorOptionJsonAssertion',
     'SlsGroupSlsGroupConfig',
+    'SubscriptionAgentConfig',
+    'SubscriptionAgentConfigRoute',
+    'SubscriptionAgentConfigRouteChannel',
+    'SubscriptionAgentConfigRouteEffectTimeRange',
+    'SubscriptionFilterSetting',
+    'SubscriptionFilterSettingCondition',
+    'SubscriptionPushingSetting',
+    'SubscriptionTimeouts',
+    'SubscriptionWorkspaceFilterSetting',
     'GetAlarmContactGroupsGroupResult',
     'GetAlarmContactsContactResult',
+    'GetAlertMetricGroupsGroupResult',
+    'GetAlertMetricGroupsGroupFilterResult',
+    'GetAlertMetricGroupsGroupParamResult',
     'GetAlertRulesV2RuleResult',
     'GetAlertRulesV2RuleActionIntegrationConfigResult',
     'GetAlertRulesV2RuleArmsIntegrationConfigResult',
@@ -109,16 +141,27 @@ __all__ = [
     'GetAlertRulesV2RuleConditionConfigSimpleEscalationResult',
     'GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult',
     'GetAlertRulesV2RuleConditionConfigThresholdListResult',
+    'GetAlertRulesV2RuleConditionConfigTriggerResult',
+    'GetAlertRulesV2RuleConditionConfigTriggerConditionResult',
     'GetAlertRulesV2RuleDatasourceConfigResult',
+    'GetAlertRulesV2RuleDatasourceConfigStoreResult',
     'GetAlertRulesV2RuleNotifyConfigResult',
     'GetAlertRulesV2RuleNotifyConfigChannelResult',
+    'GetAlertRulesV2RuleObserveResourceConfigResult',
     'GetAlertRulesV2RuleQueryConfigResult',
     'GetAlertRulesV2RuleQueryConfigEntityFieldResult',
     'GetAlertRulesV2RuleQueryConfigEntityFilterResult',
     'GetAlertRulesV2RuleQueryConfigFilterListResult',
+    'GetAlertRulesV2RuleQueryConfigJoiningResult',
+    'GetAlertRulesV2RuleQueryConfigJoiningConditionResult',
     'GetAlertRulesV2RuleQueryConfigLabelFilterResult',
     'GetAlertRulesV2RuleQueryConfigMeasureListResult',
+    'GetAlertRulesV2RuleQueryConfigQueryResult',
+    'GetAlertRulesV2RuleQueryConfigQueryLabelFilterResult',
+    'GetAlertRulesV2RuleRcaConfigResult',
     'GetAlertRulesV2RuleScheduleConfigResult',
+    'GetContactGroupsGroupResult',
+    'GetContactsContactResult',
     'GetDatasetsDatasetResult',
     'GetDynamicTagGroupsGroupResult',
     'GetDynamicTagGroupsGroupMatchExpressResult',
@@ -161,6 +204,7 @@ __all__ = [
     'GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterResult',
     'GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByResult',
     'GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticResult',
+    'GetMetricListDatapointResult',
     'GetMetricRuleBlackListsListResult',
     'GetMetricRuleBlackListsListMetricResult',
     'GetMetricRuleTemplatesTemplateResult',
@@ -177,6 +221,298 @@ __all__ = [
     'GetSlsGroupsGroupResult',
     'GetSlsGroupsGroupSlsGroupConfigResult',
 ]
+
+@pulumi.output_type
+class AddonReleaseEntityRules(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "entityTypes":
+            suggest = "entity_types"
+        elif key == "fieldRules":
+            suggest = "field_rules"
+        elif key == "instanceIds":
+            suggest = "instance_ids"
+        elif key == "ipMatchRule":
+            suggest = "ip_match_rule"
+        elif key == "regionIds":
+            suggest = "region_ids"
+        elif key == "resourceGroupId":
+            suggest = "resource_group_id"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AddonReleaseEntityRules. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AddonReleaseEntityRules.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AddonReleaseEntityRules.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 entity_types: Optional[Sequence[_builtins.str]] = None,
+                 field_rules: Optional[Sequence['outputs.AddonReleaseEntityRulesFieldRule']] = None,
+                 instance_ids: Optional[Sequence[_builtins.str]] = None,
+                 ip_match_rule: Optional['outputs.AddonReleaseEntityRulesIpMatchRule'] = None,
+                 region_ids: Optional[Sequence[_builtins.str]] = None,
+                 resource_group_id: Optional[_builtins.str] = None,
+                 tags: Optional[Sequence['outputs.AddonReleaseEntityRulesTag']] = None):
+        """
+        :param Sequence[_builtins.str] entity_types: A collection of entity types.
+        :param Sequence['AddonReleaseEntityRulesFieldRuleArgs'] field_rules: The property matching rules. See `field_rules` below.
+        :param Sequence[_builtins.str] instance_ids: A collection of instance IDs.
+        :param 'AddonReleaseEntityRulesIpMatchRuleArgs' ip_match_rule: A collection of IP address matching rules. See `ip_match_rule` below.
+        :param Sequence[_builtins.str] region_ids: A collection of region IDs. To match entities in all regions, leave the argument empty (`[]`) or omit it. Do not pass an empty string element such as `[""]`: it is rejected at plan time, because the server would otherwise return an HTTP 500 error.
+        :param _builtins.str resource_group_id: The resource group ID.
+        :param Sequence['AddonReleaseEntityRulesTagArgs'] tags: The tag-based service discovery rules. See `tags` below.
+        """
+        if entity_types is not None:
+            pulumi.set(__self__, "entity_types", entity_types)
+        if field_rules is not None:
+            pulumi.set(__self__, "field_rules", field_rules)
+        if instance_ids is not None:
+            pulumi.set(__self__, "instance_ids", instance_ids)
+        if ip_match_rule is not None:
+            pulumi.set(__self__, "ip_match_rule", ip_match_rule)
+        if region_ids is not None:
+            pulumi.set(__self__, "region_ids", region_ids)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
+        if tags is not None:
+            pulumi.set(__self__, "tags", tags)
+
+    @_builtins.property
+    @pulumi.getter(name="entityTypes")
+    def entity_types(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A collection of entity types.
+        """
+        return pulumi.get(self, "entity_types")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldRules")
+    def field_rules(self) -> Optional[Sequence['outputs.AddonReleaseEntityRulesFieldRule']]:
+        """
+        The property matching rules. See `field_rules` below.
+        """
+        return pulumi.get(self, "field_rules")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceIds")
+    def instance_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A collection of instance IDs.
+        """
+        return pulumi.get(self, "instance_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="ipMatchRule")
+    def ip_match_rule(self) -> Optional['outputs.AddonReleaseEntityRulesIpMatchRule']:
+        """
+        A collection of IP address matching rules. See `ip_match_rule` below.
+        """
+        return pulumi.get(self, "ip_match_rule")
+
+    @_builtins.property
+    @pulumi.getter(name="regionIds")
+    def region_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A collection of region IDs. To match entities in all regions, leave the argument empty (`[]`) or omit it. Do not pass an empty string element such as `[""]`: it is rejected at plan time, because the server would otherwise return an HTTP 500 error.
+        """
+        return pulumi.get(self, "region_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> Optional[_builtins.str]:
+        """
+        The resource group ID.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def tags(self) -> Optional[Sequence['outputs.AddonReleaseEntityRulesTag']]:
+        """
+        The tag-based service discovery rules. See `tags` below.
+        """
+        return pulumi.get(self, "tags")
+
+
+@pulumi.output_type
+class AddonReleaseEntityRulesFieldRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "fieldKey":
+            suggest = "field_key"
+        elif key == "fieldValues":
+            suggest = "field_values"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AddonReleaseEntityRulesFieldRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AddonReleaseEntityRulesFieldRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AddonReleaseEntityRulesFieldRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 field_key: Optional[_builtins.str] = None,
+                 field_values: Optional[Sequence[_builtins.str]] = None,
+                 op: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str field_key: The key of the property.
+        :param Sequence[_builtins.str] field_values: A collection of property values.
+        :param _builtins.str op: The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+        """
+        if field_key is not None:
+            pulumi.set(__self__, "field_key", field_key)
+        if field_values is not None:
+            pulumi.set(__self__, "field_values", field_values)
+        if op is not None:
+            pulumi.set(__self__, "op", op)
+
+    @_builtins.property
+    @pulumi.getter(name="fieldKey")
+    def field_key(self) -> Optional[_builtins.str]:
+        """
+        The key of the property.
+        """
+        return pulumi.get(self, "field_key")
+
+    @_builtins.property
+    @pulumi.getter(name="fieldValues")
+    def field_values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A collection of property values.
+        """
+        return pulumi.get(self, "field_values")
+
+    @_builtins.property
+    @pulumi.getter
+    def op(self) -> Optional[_builtins.str]:
+        """
+        The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+        """
+        return pulumi.get(self, "op")
+
+
+@pulumi.output_type
+class AddonReleaseEntityRulesIpMatchRule(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "ipCidr":
+            suggest = "ip_cidr"
+        elif key == "ipFieldKey":
+            suggest = "ip_field_key"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AddonReleaseEntityRulesIpMatchRule. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AddonReleaseEntityRulesIpMatchRule.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AddonReleaseEntityRulesIpMatchRule.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 ip_cidr: Optional[_builtins.str] = None,
+                 ip_field_key: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str ip_cidr: The CIDR block to match against.
+        :param _builtins.str ip_field_key: The key of the IP address field.
+        """
+        if ip_cidr is not None:
+            pulumi.set(__self__, "ip_cidr", ip_cidr)
+        if ip_field_key is not None:
+            pulumi.set(__self__, "ip_field_key", ip_field_key)
+
+    @_builtins.property
+    @pulumi.getter(name="ipCidr")
+    def ip_cidr(self) -> Optional[_builtins.str]:
+        """
+        The CIDR block to match against.
+        """
+        return pulumi.get(self, "ip_cidr")
+
+    @_builtins.property
+    @pulumi.getter(name="ipFieldKey")
+    def ip_field_key(self) -> Optional[_builtins.str]:
+        """
+        The key of the IP address field.
+        """
+        return pulumi.get(self, "ip_field_key")
+
+
+@pulumi.output_type
+class AddonReleaseEntityRulesTag(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "tagKey":
+            suggest = "tag_key"
+        elif key == "tagValues":
+            suggest = "tag_values"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AddonReleaseEntityRulesTag. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AddonReleaseEntityRulesTag.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AddonReleaseEntityRulesTag.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 op: Optional[_builtins.str] = None,
+                 tag_key: Optional[_builtins.str] = None,
+                 tag_values: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str op: The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+        :param _builtins.str tag_key: The key of the tag.
+        :param Sequence[_builtins.str] tag_values: A collection of tag values.
+        """
+        if op is not None:
+            pulumi.set(__self__, "op", op)
+        if tag_key is not None:
+            pulumi.set(__self__, "tag_key", tag_key)
+        if tag_values is not None:
+            pulumi.set(__self__, "tag_values", tag_values)
+
+    @_builtins.property
+    @pulumi.getter
+    def op(self) -> Optional[_builtins.str]:
+        """
+        The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+        """
+        return pulumi.get(self, "op")
+
+    @_builtins.property
+    @pulumi.getter(name="tagKey")
+    def tag_key(self) -> Optional[_builtins.str]:
+        """
+        The key of the tag.
+        """
+        return pulumi.get(self, "tag_key")
+
+    @_builtins.property
+    @pulumi.getter(name="tagValues")
+    def tag_values(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        A collection of tag values.
+        """
+        return pulumi.get(self, "tag_values")
+
 
 @pulumi.output_type
 class AlarmCompositeExpression(dict):
@@ -208,7 +544,7 @@ class AlarmCompositeExpression(dict):
                  level: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str expression_list_join: The relationship between the trigger conditions for multiple metrics. Valid values: `&&`, `||`.
+        :param _builtins.str expression_list_join: The relationship between the trigger conditions for multiple metrics. Valid values: `&&`.
         :param Sequence['AlarmCompositeExpressionExpressionListArgs'] expression_lists: The trigger conditions that are created in standard mode. See `expression_list` below.
         :param _builtins.str expression_raw: The trigger conditions that are created by using expressions.
         :param _builtins.str level: The level of the alert. Valid values: `CRITICAL`, `WARN`, `INFO`.
@@ -229,7 +565,7 @@ class AlarmCompositeExpression(dict):
     @pulumi.getter(name="expressionListJoin")
     def expression_list_join(self) -> Optional[_builtins.str]:
         """
-        The relationship between the trigger conditions for multiple metrics. Valid values: `&&`, `||`.
+        The relationship between the trigger conditions for multiple metrics. Valid values: `&&`.
         """
         return pulumi.get(self, "expression_list_join")
 
@@ -365,8 +701,10 @@ class AlarmEscalationsCritical(dict):
                  threshold: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str comparison_operator: Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
-        :param _builtins.str statistics: Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+        :param _builtins.str comparison_operator: Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+               
+               > **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
+        :param _builtins.str statistics: Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
         :param _builtins.str threshold: Critical level alarm threshold value, which must be a numeric value currently.
         :param _builtins.int times: Critical level alarm retry times. Default value: `3`.
         """
@@ -383,7 +721,9 @@ class AlarmEscalationsCritical(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> Optional[_builtins.str]:
         """
-        Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
+        Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+
+        > **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -391,7 +731,7 @@ class AlarmEscalationsCritical(dict):
     @pulumi.getter
     def statistics(self) -> Optional[_builtins.str]:
         """
-        Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+        Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
         """
         return pulumi.get(self, "statistics")
 
@@ -437,7 +777,9 @@ class AlarmEscalationsInfo(dict):
                  threshold: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str comparison_operator: Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
+        :param _builtins.str comparison_operator: Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+               
+               > **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
         :param _builtins.str statistics: Info level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
         :param _builtins.str threshold: Info level alarm threshold value, which must be a numeric value currently.
         :param _builtins.int times: Info level alarm retry times. Default value: `3`.
@@ -455,7 +797,9 @@ class AlarmEscalationsInfo(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> Optional[_builtins.str]:
         """
-        Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
+        Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+
+        > **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -509,7 +853,9 @@ class AlarmEscalationsWarn(dict):
                  threshold: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str comparison_operator: Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
+        :param _builtins.str comparison_operator: Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+               
+               > **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
         :param _builtins.str statistics: Warn level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
         :param _builtins.str threshold: Warn level alarm threshold value, which must be a numeric value currently.
         :param _builtins.int times: Warn level alarm retry times. Default value: `3`.
@@ -527,7 +873,9 @@ class AlarmEscalationsWarn(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> Optional[_builtins.str]:
         """
-        Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
+        Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+
+        > **NOTE:** From version 1.231.0, `comparison_operator` can be set to `==`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -583,7 +931,9 @@ class AlarmPrometheus(dict):
         """
         :param Mapping[str, _builtins.str] annotations: The annotations of the Prometheus alert rule. When a Prometheus alert is triggered, the system renders the annotated keys and values to help you understand the metrics and alert rule.
         :param _builtins.str level: The level of the alert. Valid values: `Critical`, `Warn`, `Info`.
-        :param _builtins.str prom_ql: The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+        :param _builtins.str prom_ql: The PromQL query statement.
+               
+               > **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
         :param _builtins.int times: The number of consecutive triggers. If the number of times that the metric values meet the trigger conditions reaches the value of this parameter, CloudMonitor sends alert notifications.
         """
         if annotations is not None:
@@ -615,7 +965,9 @@ class AlarmPrometheus(dict):
     @pulumi.getter(name="promQl")
     def prom_ql(self) -> Optional[_builtins.str]:
         """
-        The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+        The PromQL query statement.
+
+        > **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
         """
         return pulumi.get(self, "prom_ql")
 
@@ -656,7 +1008,7 @@ class AlarmTarget(dict):
                  target_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str arn: The Alibaba Cloud Resource Name (ARN) of the resource. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service, and Function Compute are supported:
-               - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values:queues, topics. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
+               - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values: `queues` and `topics`. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
                - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
                - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
                - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -678,7 +1030,7 @@ class AlarmTarget(dict):
     def arn(self) -> Optional[_builtins.str]:
         """
         The Alibaba Cloud Resource Name (ARN) of the resource. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service, and Function Compute are supported:
-        - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values:queues, topics. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
+        - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values: `queues` and `topics`. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
         - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
         - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
         - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -765,12 +1117,24 @@ class AlertRuleV2ConditionConfig(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "compareLists":
+        if key == "absDeviation":
+            suggest = "abs_deviation"
+        elif key == "alertCount":
+            suggest = "alert_count"
+        elif key == "baselinePeriod":
+            suggest = "baseline_period"
+        elif key == "compareLists":
             suggest = "compare_lists"
-        elif key == "compositeEscalations":
-            suggest = "composite_escalations"
+        elif key == "compositeEscalation":
+            suggest = "composite_escalation"
+        elif key == "countOperator":
+            suggest = "count_operator"
+        elif key == "countThreshold":
+            suggest = "count_threshold"
         elif key == "durationSecs":
             suggest = "duration_secs"
+        elif key == "enableSeveritySuppression":
+            suggest = "enable_severity_suppression"
         elif key == "escalationType":
             suggest = "escalation_type"
         elif key == "expressEscalations":
@@ -779,10 +1143,24 @@ class AlertRuleV2ConditionConfig(dict):
             suggest = "legacy_raw"
         elif key == "legacyType":
             suggest = "legacy_type"
+        elif key == "matchField":
+            suggest = "match_field"
+        elif key == "matchOperator":
+            suggest = "match_operator"
+        elif key == "matchValue":
+            suggest = "match_value"
+        elif key == "noDataAlertLevel":
+            suggest = "no_data_alert_level"
+        elif key == "noDataAlertSeverity":
+            suggest = "no_data_alert_severity"
+        elif key == "noDataAppendValue":
+            suggest = "no_data_append_value"
+        elif key == "noDataDurationSecs":
+            suggest = "no_data_duration_secs"
         elif key == "noDataPolicy":
             suggest = "no_data_policy"
-        elif key == "simpleEscalations":
-            suggest = "simple_escalations"
+        elif key == "simpleEscalation":
+            suggest = "simple_escalation"
         elif key == "thresholdLists":
             suggest = "threshold_lists"
         elif key == "yoyTimeUnit":
@@ -803,54 +1181,100 @@ class AlertRuleV2ConditionConfig(dict):
 
     def __init__(__self__, *,
                  type: _builtins.str,
+                 abs_deviation: Optional[_builtins.float] = None,
                  aggregate: Optional[_builtins.str] = None,
+                 alert_count: Optional[_builtins.int] = None,
+                 baseline_period: Optional[_builtins.str] = None,
                  compare_lists: Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompareList']] = None,
-                 composite_escalations: Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompositeEscalation']] = None,
+                 composite_escalation: Optional['outputs.AlertRuleV2ConditionConfigCompositeEscalation'] = None,
+                 count_operator: Optional[_builtins.str] = None,
+                 count_threshold: Optional[_builtins.int] = None,
                  duration_secs: Optional[_builtins.int] = None,
+                 enable_severity_suppression: Optional[_builtins.bool] = None,
                  escalation_type: Optional[_builtins.str] = None,
                  express_escalations: Optional[Sequence['outputs.AlertRuleV2ConditionConfigExpressEscalation']] = None,
                  legacy_raw: Optional[_builtins.str] = None,
                  legacy_type: Optional[_builtins.str] = None,
+                 match_field: Optional[_builtins.str] = None,
+                 match_operator: Optional[_builtins.str] = None,
+                 match_value: Optional[_builtins.str] = None,
+                 max: Optional[_builtins.float] = None,
+                 min: Optional[_builtins.float] = None,
+                 no_data_alert_level: Optional[_builtins.str] = None,
+                 no_data_alert_severity: Optional[_builtins.str] = None,
+                 no_data_append_value: Optional[_builtins.float] = None,
+                 no_data_duration_secs: Optional[_builtins.int] = None,
                  no_data_policy: Optional[_builtins.str] = None,
                  operator: Optional[_builtins.str] = None,
                  prometheuses: Optional[Sequence['outputs.AlertRuleV2ConditionConfigPrometheus']] = None,
                  relation: Optional[_builtins.str] = None,
+                 sensitivity: Optional[_builtins.str] = None,
                  severity: Optional[_builtins.str] = None,
-                 simple_escalations: Optional[Sequence['outputs.AlertRuleV2ConditionConfigSimpleEscalation']] = None,
+                 simple_escalation: Optional['outputs.AlertRuleV2ConditionConfigSimpleEscalation'] = None,
                  threshold: Optional[_builtins.float] = None,
                  threshold_lists: Optional[Sequence['outputs.AlertRuleV2ConditionConfigThresholdList']] = None,
+                 triggers: Optional[Sequence['outputs.AlertRuleV2ConditionConfigTrigger']] = None,
                  yoy_time_unit: Optional[_builtins.str] = None,
                  yoy_time_value: Optional[_builtins.int] = None):
         """
-        :param _builtins.str type: The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+        :param _builtins.str type: The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
+        :param _builtins.float abs_deviation: Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
         :param _builtins.str aggregate: Aggregation Function
-        :param Sequence['AlertRuleV2ConditionConfigCompareListArgs'] compare_lists: Multiple comparison list (used when type=APM_COMPOSITE) See `compare_list` below.
-        :param Sequence['AlertRuleV2ConditionConfigCompositeEscalationArgs'] composite_escalations: The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `composite_escalation` below.
-        :param _builtins.int duration_secs: Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
-        :param _builtins.str escalation_type: The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
-        :param Sequence['AlertRuleV2ConditionConfigExpressEscalationArgs'] express_escalations: Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `express_escalation` below.
-        :param _builtins.str legacy_raw: The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
-        :param _builtins.str legacy_type: Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
-        :param _builtins.str no_data_policy: No-data processing policy (type=CLOUD_MONITORING)
-        :param _builtins.str operator: Comparison Operator
-        :param Sequence['AlertRuleV2ConditionConfigPrometheusArgs'] prometheuses: The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
-        :param _builtins.str relation: The logical relationship between multiple metrics
-        :param _builtins.str severity: Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
-        :param Sequence['AlertRuleV2ConditionConfigSimpleEscalationArgs'] simple_escalations: Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simple_escalation` below.
-        :param _builtins.float threshold: Threshold
-        :param Sequence['AlertRuleV2ConditionConfigThresholdListArgs'] threshold_lists: Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `threshold_list` below.
+        :param _builtins.int alert_count: Consecutive trigger count for `SLS_MULTI_CONDITION`.
+        :param _builtins.str baseline_period: Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+        :param Sequence['AlertRuleV2ConditionConfigCompareListArgs'] compare_lists: Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compare_list` below.
+        :param 'AlertRuleV2ConditionConfigCompositeEscalationArgs' composite_escalation: The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
+        :param _builtins.str count_operator: Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `count_condition` instead.
+        :param _builtins.int count_threshold: Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `count_condition` instead. This field is retained only for Read and Import of existing remote objects.
+        :param _builtins.int duration_secs: Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
+        :param _builtins.bool enable_severity_suppression: Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+        :param _builtins.str escalation_type: The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simple_escalation` or `composite_escalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
+        :param Sequence['AlertRuleV2ConditionConfigExpressEscalationArgs'] express_escalations: Expression trigger configuration returned for a Cloud Monitoring expression condition. See `express_escalation` below.
+        :param _builtins.str legacy_raw: The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
+        :param _builtins.str legacy_type: Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
+        :param _builtins.str match_field: Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+        :param _builtins.str match_operator: Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+        :param _builtins.str match_value: Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+        :param _builtins.float max: Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        :param _builtins.float min: Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        :param _builtins.str no_data_alert_level: No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+        :param _builtins.str no_data_alert_severity: No-data alert severity for Prometheus simple and multi conditions. It requires `no_data_policy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+        :param _builtins.float no_data_append_value: Value appended when an APM simple or composite condition uses `no_data_policy = "APPEND_VALUE"`. Explicit zero is supported.
+        :param _builtins.int no_data_duration_secs: Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+        :param _builtins.str no_data_policy: No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
+        :param _builtins.str operator: Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
+        :param Sequence['AlertRuleV2ConditionConfigPrometheusArgs'] prometheuses: The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
+        :param _builtins.str relation: The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
+        :param _builtins.str sensitivity: Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+        :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        :param 'AlertRuleV2ConditionConfigSimpleEscalationArgs' simple_escalation: Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
+        :param _builtins.float threshold: Threshold.
+        :param Sequence['AlertRuleV2ConditionConfigThresholdListArgs'] threshold_lists: Multi-threshold list for APM simple conditions. See `threshold_list` below.
+        :param Sequence['AlertRuleV2ConditionConfigTriggerArgs'] triggers: Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `count_condition`; multi entries use `expression_type = "SIMPLE"` with `query_name`, or `COMPOSITE` with `logic_operator` and `conditions`. See `triggers` below.
         :param _builtins.str yoy_time_unit: Year-over-year time unit. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
         :param _builtins.int yoy_time_value: Year-over-year time value. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
         """
         pulumi.set(__self__, "type", type)
+        if abs_deviation is not None:
+            pulumi.set(__self__, "abs_deviation", abs_deviation)
         if aggregate is not None:
             pulumi.set(__self__, "aggregate", aggregate)
+        if alert_count is not None:
+            pulumi.set(__self__, "alert_count", alert_count)
+        if baseline_period is not None:
+            pulumi.set(__self__, "baseline_period", baseline_period)
         if compare_lists is not None:
             pulumi.set(__self__, "compare_lists", compare_lists)
-        if composite_escalations is not None:
-            pulumi.set(__self__, "composite_escalations", composite_escalations)
+        if composite_escalation is not None:
+            pulumi.set(__self__, "composite_escalation", composite_escalation)
+        if count_operator is not None:
+            pulumi.set(__self__, "count_operator", count_operator)
+        if count_threshold is not None:
+            pulumi.set(__self__, "count_threshold", count_threshold)
         if duration_secs is not None:
             pulumi.set(__self__, "duration_secs", duration_secs)
+        if enable_severity_suppression is not None:
+            pulumi.set(__self__, "enable_severity_suppression", enable_severity_suppression)
         if escalation_type is not None:
             pulumi.set(__self__, "escalation_type", escalation_type)
         if express_escalations is not None:
@@ -859,6 +1283,24 @@ class AlertRuleV2ConditionConfig(dict):
             pulumi.set(__self__, "legacy_raw", legacy_raw)
         if legacy_type is not None:
             pulumi.set(__self__, "legacy_type", legacy_type)
+        if match_field is not None:
+            pulumi.set(__self__, "match_field", match_field)
+        if match_operator is not None:
+            pulumi.set(__self__, "match_operator", match_operator)
+        if match_value is not None:
+            pulumi.set(__self__, "match_value", match_value)
+        if max is not None:
+            pulumi.set(__self__, "max", max)
+        if min is not None:
+            pulumi.set(__self__, "min", min)
+        if no_data_alert_level is not None:
+            pulumi.set(__self__, "no_data_alert_level", no_data_alert_level)
+        if no_data_alert_severity is not None:
+            pulumi.set(__self__, "no_data_alert_severity", no_data_alert_severity)
+        if no_data_append_value is not None:
+            pulumi.set(__self__, "no_data_append_value", no_data_append_value)
+        if no_data_duration_secs is not None:
+            pulumi.set(__self__, "no_data_duration_secs", no_data_duration_secs)
         if no_data_policy is not None:
             pulumi.set(__self__, "no_data_policy", no_data_policy)
         if operator is not None:
@@ -867,14 +1309,18 @@ class AlertRuleV2ConditionConfig(dict):
             pulumi.set(__self__, "prometheuses", prometheuses)
         if relation is not None:
             pulumi.set(__self__, "relation", relation)
+        if sensitivity is not None:
+            pulumi.set(__self__, "sensitivity", sensitivity)
         if severity is not None:
             pulumi.set(__self__, "severity", severity)
-        if simple_escalations is not None:
-            pulumi.set(__self__, "simple_escalations", simple_escalations)
+        if simple_escalation is not None:
+            pulumi.set(__self__, "simple_escalation", simple_escalation)
         if threshold is not None:
             pulumi.set(__self__, "threshold", threshold)
         if threshold_lists is not None:
             pulumi.set(__self__, "threshold_lists", threshold_lists)
+        if triggers is not None:
+            pulumi.set(__self__, "triggers", triggers)
         if yoy_time_unit is not None:
             pulumi.set(__self__, "yoy_time_unit", yoy_time_unit)
         if yoy_time_value is not None:
@@ -884,9 +1330,17 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+        The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
         """
         return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="absDeviation")
+    def abs_deviation(self) -> Optional[_builtins.float]:
+        """
+        Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+        """
+        return pulumi.get(self, "abs_deviation")
 
     @_builtins.property
     @pulumi.getter
@@ -897,34 +1351,74 @@ class AlertRuleV2ConditionConfig(dict):
         return pulumi.get(self, "aggregate")
 
     @_builtins.property
+    @pulumi.getter(name="alertCount")
+    def alert_count(self) -> Optional[_builtins.int]:
+        """
+        Consecutive trigger count for `SLS_MULTI_CONDITION`.
+        """
+        return pulumi.get(self, "alert_count")
+
+    @_builtins.property
+    @pulumi.getter(name="baselinePeriod")
+    def baseline_period(self) -> Optional[_builtins.str]:
+        """
+        Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+        """
+        return pulumi.get(self, "baseline_period")
+
+    @_builtins.property
     @pulumi.getter(name="compareLists")
     def compare_lists(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompareList']]:
         """
-        Multiple comparison list (used when type=APM_COMPOSITE) See `compare_list` below.
+        Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compare_list` below.
         """
         return pulumi.get(self, "compare_lists")
 
     @_builtins.property
-    @pulumi.getter(name="compositeEscalations")
-    def composite_escalations(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompositeEscalation']]:
+    @pulumi.getter(name="compositeEscalation")
+    def composite_escalation(self) -> Optional['outputs.AlertRuleV2ConditionConfigCompositeEscalation']:
         """
-        The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `composite_escalation` below.
+        The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "COMPOSITE"`. If this is the only configured escalation block and `escalation_type` is omitted, `COMPOSITE` is inferred. See `composite_escalation` below.
         """
-        return pulumi.get(self, "composite_escalations")
+        return pulumi.get(self, "composite_escalation")
+
+    @_builtins.property
+    @pulumi.getter(name="countOperator")
+    def count_operator(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `count_condition` instead.
+        """
+        return pulumi.get(self, "count_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="countThreshold")
+    def count_threshold(self) -> Optional[_builtins.int]:
+        """
+        Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `count_condition` instead. This field is retained only for Read and Import of existing remote objects.
+        """
+        return pulumi.get(self, "count_threshold")
 
     @_builtins.property
     @pulumi.getter(name="durationSecs")
     def duration_secs(self) -> Optional[_builtins.int]:
         """
-        Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+        Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
         """
         return pulumi.get(self, "duration_secs")
+
+    @_builtins.property
+    @pulumi.getter(name="enableSeveritySuppression")
+    def enable_severity_suppression(self) -> Optional[_builtins.bool]:
+        """
+        Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+        """
+        return pulumi.get(self, "enable_severity_suppression")
 
     @_builtins.property
     @pulumi.getter(name="escalationType")
     def escalation_type(self) -> Optional[_builtins.str]:
         """
-        The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+        The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simple_escalation` or `composite_escalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
         """
         return pulumi.get(self, "escalation_type")
 
@@ -932,7 +1426,7 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter(name="expressEscalations")
     def express_escalations(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigExpressEscalation']]:
         """
-        Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `express_escalation` below.
+        Expression trigger configuration returned for a Cloud Monitoring expression condition. See `express_escalation` below.
         """
         return pulumi.get(self, "express_escalations")
 
@@ -940,7 +1434,7 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter(name="legacyRaw")
     def legacy_raw(self) -> Optional[_builtins.str]:
         """
-        The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+        The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
         """
         return pulumi.get(self, "legacy_raw")
 
@@ -948,15 +1442,87 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter(name="legacyType")
     def legacy_type(self) -> Optional[_builtins.str]:
         """
-        Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+        Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
         """
         return pulumi.get(self, "legacy_type")
+
+    @_builtins.property
+    @pulumi.getter(name="matchField")
+    def match_field(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+        """
+        return pulumi.get(self, "match_field")
+
+    @_builtins.property
+    @pulumi.getter(name="matchOperator")
+    def match_operator(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+        """
+        return pulumi.get(self, "match_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="matchValue")
+    def match_value(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+        """
+        return pulumi.get(self, "match_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> Optional[_builtins.float]:
+        """
+        Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> Optional[_builtins.float]:
+        """
+        Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataAlertLevel")
+    def no_data_alert_level(self) -> Optional[_builtins.str]:
+        """
+        No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+        """
+        return pulumi.get(self, "no_data_alert_level")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataAlertSeverity")
+    def no_data_alert_severity(self) -> Optional[_builtins.str]:
+        """
+        No-data alert severity for Prometheus simple and multi conditions. It requires `no_data_policy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+        """
+        return pulumi.get(self, "no_data_alert_severity")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataAppendValue")
+    def no_data_append_value(self) -> Optional[_builtins.float]:
+        """
+        Value appended when an APM simple or composite condition uses `no_data_policy = "APPEND_VALUE"`. Explicit zero is supported.
+        """
+        return pulumi.get(self, "no_data_append_value")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataDurationSecs")
+    def no_data_duration_secs(self) -> Optional[_builtins.int]:
+        """
+        Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+        """
+        return pulumi.get(self, "no_data_duration_secs")
 
     @_builtins.property
     @pulumi.getter(name="noDataPolicy")
     def no_data_policy(self) -> Optional[_builtins.str]:
         """
-        No-data processing policy (type=CLOUD_MONITORING)
+        No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
         """
         return pulumi.get(self, "no_data_policy")
 
@@ -964,7 +1530,7 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter
     def operator(self) -> Optional[_builtins.str]:
         """
-        Comparison Operator
+        Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
         """
         return pulumi.get(self, "operator")
 
@@ -972,7 +1538,7 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter
     def prometheuses(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigPrometheus']]:
         """
-        The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+        The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
         """
         return pulumi.get(self, "prometheuses")
 
@@ -980,31 +1546,39 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter
     def relation(self) -> Optional[_builtins.str]:
         """
-        The logical relationship between multiple metrics
+        The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
         """
         return pulumi.get(self, "relation")
 
     @_builtins.property
     @pulumi.getter
+    def sensitivity(self) -> Optional[_builtins.str]:
+        """
+        Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+        """
+        return pulumi.get(self, "sensitivity")
+
+    @_builtins.property
+    @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         """
         return pulumi.get(self, "severity")
 
     @_builtins.property
-    @pulumi.getter(name="simpleEscalations")
-    def simple_escalations(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigSimpleEscalation']]:
+    @pulumi.getter(name="simpleEscalation")
+    def simple_escalation(self) -> Optional['outputs.AlertRuleV2ConditionConfigSimpleEscalation']:
         """
-        Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simple_escalation` below.
+        Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalation_type = "SIMPLE"`. If this is the only configured escalation block and `escalation_type` is omitted, `SIMPLE` is inferred. See `simple_escalation` below.
         """
-        return pulumi.get(self, "simple_escalations")
+        return pulumi.get(self, "simple_escalation")
 
     @_builtins.property
     @pulumi.getter
     def threshold(self) -> Optional[_builtins.float]:
         """
-        Threshold
+        Threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -1012,9 +1586,17 @@ class AlertRuleV2ConditionConfig(dict):
     @pulumi.getter(name="thresholdLists")
     def threshold_lists(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigThresholdList']]:
         """
-        Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `threshold_list` below.
+        Multi-threshold list for APM simple conditions. See `threshold_list` below.
         """
         return pulumi.get(self, "threshold_lists")
+
+    @_builtins.property
+    @pulumi.getter
+    def triggers(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigTrigger']]:
+        """
+        Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `count_condition`; multi entries use `expression_type = "SIMPLE"` with `query_name`, or `COMPOSITE` with `logic_operator` and `conditions`. See `triggers` below.
+        """
+        return pulumi.get(self, "triggers")
 
     @_builtins.property
     @pulumi.getter(name="yoyTimeUnit")
@@ -1061,8 +1643,7 @@ class AlertRuleV2ConditionConfigCompareList(dict):
                  yoy_time_unit: Optional[_builtins.str] = None,
                  yoy_time_value: Optional[_builtins.int] = None):
         """
-        :param _builtins.str aggregate: Aggregation Function
-        :param _builtins.float threshold: Threshold
+        :param _builtins.float threshold: Threshold.
         :param _builtins.str yoy_time_unit: Year-over-year time unit. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
         :param _builtins.int yoy_time_value: Year-over-year time value. This parameter takes effect only when operator=YOY_UP or YOY_DOWN.
         """
@@ -1080,9 +1661,6 @@ class AlertRuleV2ConditionConfigCompareList(dict):
     @_builtins.property
     @pulumi.getter
     def aggregate(self) -> Optional[_builtins.str]:
-        """
-        Aggregation Function
-        """
         return pulumi.get(self, "aggregate")
 
     @_builtins.property
@@ -1094,7 +1672,7 @@ class AlertRuleV2ConditionConfigCompareList(dict):
     @pulumi.getter
     def threshold(self) -> Optional[_builtins.float]:
         """
-        Threshold
+        Threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -1123,10 +1701,10 @@ class AlertRuleV2ConditionConfigCompositeEscalation(dict):
                  severity: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param Sequence['AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs'] escalations: Trigger Condition List See `escalations` below.
-        :param _builtins.str relation: The logical relationship between multiple metrics
-        :param _builtins.str severity: Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
-        :param _builtins.int times: Consecutive Trigger Count
+        :param Sequence['AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs'] escalations: Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
+        :param _builtins.str relation: The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
+        :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        :param _builtins.int times: Consecutive trigger count.
         """
         if escalations is not None:
             pulumi.set(__self__, "escalations", escalations)
@@ -1141,7 +1719,7 @@ class AlertRuleV2ConditionConfigCompositeEscalation(dict):
     @pulumi.getter
     def escalations(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigCompositeEscalationEscalation']]:
         """
-        Trigger Condition List See `escalations` below.
+        Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
         """
         return pulumi.get(self, "escalations")
 
@@ -1149,7 +1727,7 @@ class AlertRuleV2ConditionConfigCompositeEscalation(dict):
     @pulumi.getter
     def relation(self) -> Optional[_builtins.str]:
         """
-        The logical relationship between multiple metrics
+        The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
         """
         return pulumi.get(self, "relation")
 
@@ -1157,7 +1735,7 @@ class AlertRuleV2ConditionConfigCompositeEscalation(dict):
     @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         """
         return pulumi.get(self, "severity")
 
@@ -1165,7 +1743,7 @@ class AlertRuleV2ConditionConfigCompositeEscalation(dict):
     @pulumi.getter
     def times(self) -> Optional[_builtins.int]:
         """
-        Consecutive Trigger Count
+        Consecutive trigger count.
         """
         return pulumi.get(self, "times")
 
@@ -1201,12 +1779,12 @@ class AlertRuleV2ConditionConfigCompositeEscalationEscalation(dict):
                  statistics: Optional[_builtins.str] = None,
                  threshold: Optional[_builtins.str] = None):
         """
-        :param _builtins.str comparison_operator: Comparison operator
-        :param _builtins.str metric_name: Metric name
-        :param _builtins.int period: Collection period (s)
-        :param _builtins.str pre_condition: Precondition
-        :param _builtins.str statistics: Statistical Method
-        :param _builtins.str threshold: Threshold
+        :param _builtins.str comparison_operator: Comparison operator.
+        :param _builtins.str metric_name: Metric name.
+        :param _builtins.int period: Collection period in seconds.
+        :param _builtins.str pre_condition: Precondition.
+        :param _builtins.str statistics: Statistical method.
+        :param _builtins.str threshold: Threshold.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -1225,7 +1803,7 @@ class AlertRuleV2ConditionConfigCompositeEscalationEscalation(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> Optional[_builtins.str]:
         """
-        Comparison operator
+        Comparison operator.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -1233,7 +1811,7 @@ class AlertRuleV2ConditionConfigCompositeEscalationEscalation(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> Optional[_builtins.str]:
         """
-        Metric name
+        Metric name.
         """
         return pulumi.get(self, "metric_name")
 
@@ -1241,7 +1819,7 @@ class AlertRuleV2ConditionConfigCompositeEscalationEscalation(dict):
     @pulumi.getter
     def period(self) -> Optional[_builtins.int]:
         """
-        Collection period (s)
+        Collection period in seconds.
         """
         return pulumi.get(self, "period")
 
@@ -1249,7 +1827,7 @@ class AlertRuleV2ConditionConfigCompositeEscalationEscalation(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> Optional[_builtins.str]:
         """
-        Precondition
+        Precondition.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -1257,7 +1835,7 @@ class AlertRuleV2ConditionConfigCompositeEscalationEscalation(dict):
     @pulumi.getter
     def statistics(self) -> Optional[_builtins.str]:
         """
-        Statistical Method
+        Statistical method.
         """
         return pulumi.get(self, "statistics")
 
@@ -1265,7 +1843,7 @@ class AlertRuleV2ConditionConfigCompositeEscalationEscalation(dict):
     @pulumi.getter
     def threshold(self) -> Optional[_builtins.str]:
         """
-        Threshold
+        Threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -1294,9 +1872,9 @@ class AlertRuleV2ConditionConfigExpressEscalation(dict):
                  severity: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str raw_expression: Raw Expression
-        :param _builtins.str severity: Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
-        :param _builtins.int times: Consecutive Trigger Count
+        :param _builtins.str raw_expression: Raw expression.
+        :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        :param _builtins.int times: Consecutive trigger count.
         """
         if raw_expression is not None:
             pulumi.set(__self__, "raw_expression", raw_expression)
@@ -1309,7 +1887,7 @@ class AlertRuleV2ConditionConfigExpressEscalation(dict):
     @pulumi.getter(name="rawExpression")
     def raw_expression(self) -> Optional[_builtins.str]:
         """
-        Raw Expression
+        Raw expression.
         """
         return pulumi.get(self, "raw_expression")
 
@@ -1317,7 +1895,7 @@ class AlertRuleV2ConditionConfigExpressEscalation(dict):
     @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         """
         return pulumi.get(self, "severity")
 
@@ -1325,7 +1903,7 @@ class AlertRuleV2ConditionConfigExpressEscalation(dict):
     @pulumi.getter
     def times(self) -> Optional[_builtins.int]:
         """
-        Consecutive Trigger Count
+        Consecutive trigger count.
         """
         return pulumi.get(self, "times")
 
@@ -1354,8 +1932,8 @@ class AlertRuleV2ConditionConfigPrometheus(dict):
                  severity: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str severity: Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
-        :param _builtins.int times: Consecutive Trigger Count
+        :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        :param _builtins.int times: Consecutive trigger count.
         """
         if prom_ql is not None:
             pulumi.set(__self__, "prom_ql", prom_ql)
@@ -1373,7 +1951,7 @@ class AlertRuleV2ConditionConfigPrometheus(dict):
     @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         """
         return pulumi.get(self, "severity")
 
@@ -1381,7 +1959,7 @@ class AlertRuleV2ConditionConfigPrometheus(dict):
     @pulumi.getter
     def times(self) -> Optional[_builtins.int]:
         """
-        Consecutive Trigger Count
+        Consecutive trigger count.
         """
         return pulumi.get(self, "times")
 
@@ -1410,9 +1988,9 @@ class AlertRuleV2ConditionConfigSimpleEscalation(dict):
                  metric_name: Optional[_builtins.str] = None,
                  period: Optional[_builtins.int] = None):
         """
-        :param Sequence['AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs'] escalations: Trigger Condition List See `escalations` below.
-        :param _builtins.str metric_name: Metric name
-        :param _builtins.int period: Collection period (s)
+        :param Sequence['AlertRuleV2ConditionConfigSimpleEscalationEscalationArgs'] escalations: Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
+        :param _builtins.str metric_name: Metric name.
+        :param _builtins.int period: Collection period in seconds.
         """
         if escalations is not None:
             pulumi.set(__self__, "escalations", escalations)
@@ -1425,7 +2003,7 @@ class AlertRuleV2ConditionConfigSimpleEscalation(dict):
     @pulumi.getter
     def escalations(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigSimpleEscalationEscalation']]:
         """
-        Trigger Condition List See `escalations` below.
+        Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
         """
         return pulumi.get(self, "escalations")
 
@@ -1433,7 +2011,7 @@ class AlertRuleV2ConditionConfigSimpleEscalation(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> Optional[_builtins.str]:
         """
-        Metric name
+        Metric name.
         """
         return pulumi.get(self, "metric_name")
 
@@ -1441,7 +2019,7 @@ class AlertRuleV2ConditionConfigSimpleEscalation(dict):
     @pulumi.getter
     def period(self) -> Optional[_builtins.int]:
         """
-        Collection period (s)
+        Collection period in seconds.
         """
         return pulumi.get(self, "period")
 
@@ -1475,12 +2053,12 @@ class AlertRuleV2ConditionConfigSimpleEscalationEscalation(dict):
                  threshold: Optional[_builtins.str] = None,
                  times: Optional[_builtins.int] = None):
         """
-        :param _builtins.str comparison_operator: Comparison operator
-        :param _builtins.str pre_condition: Precondition
-        :param _builtins.str severity: Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
-        :param _builtins.str statistics: Statistical Method
-        :param _builtins.str threshold: Threshold
-        :param _builtins.int times: Consecutive Trigger Count
+        :param _builtins.str comparison_operator: Comparison operator.
+        :param _builtins.str pre_condition: Precondition.
+        :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        :param _builtins.str statistics: Statistical method.
+        :param _builtins.str threshold: Threshold.
+        :param _builtins.int times: Consecutive trigger count.
         """
         if comparison_operator is not None:
             pulumi.set(__self__, "comparison_operator", comparison_operator)
@@ -1499,7 +2077,7 @@ class AlertRuleV2ConditionConfigSimpleEscalationEscalation(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> Optional[_builtins.str]:
         """
-        Comparison operator
+        Comparison operator.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -1507,7 +2085,7 @@ class AlertRuleV2ConditionConfigSimpleEscalationEscalation(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> Optional[_builtins.str]:
         """
-        Precondition
+        Precondition.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -1515,7 +2093,7 @@ class AlertRuleV2ConditionConfigSimpleEscalationEscalation(dict):
     @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         """
         return pulumi.get(self, "severity")
 
@@ -1523,7 +2101,7 @@ class AlertRuleV2ConditionConfigSimpleEscalationEscalation(dict):
     @pulumi.getter
     def statistics(self) -> Optional[_builtins.str]:
         """
-        Statistical Method
+        Statistical method.
         """
         return pulumi.get(self, "statistics")
 
@@ -1531,7 +2109,7 @@ class AlertRuleV2ConditionConfigSimpleEscalationEscalation(dict):
     @pulumi.getter
     def threshold(self) -> Optional[_builtins.str]:
         """
-        Threshold
+        Threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -1539,7 +2117,7 @@ class AlertRuleV2ConditionConfigSimpleEscalationEscalation(dict):
     @pulumi.getter
     def times(self) -> Optional[_builtins.int]:
         """
-        Consecutive Trigger Count
+        Consecutive trigger count.
         """
         return pulumi.get(self, "times")
 
@@ -1550,8 +2128,8 @@ class AlertRuleV2ConditionConfigThresholdList(dict):
                  severity: Optional[_builtins.str] = None,
                  threshold: Optional[_builtins.float] = None):
         """
-        :param _builtins.str severity: Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
-        :param _builtins.float threshold: Threshold
+        :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        :param _builtins.float threshold: Threshold.
         """
         if severity is not None:
             pulumi.set(__self__, "severity", severity)
@@ -1562,7 +2140,7 @@ class AlertRuleV2ConditionConfigThresholdList(dict):
     @pulumi.getter
     def severity(self) -> Optional[_builtins.str]:
         """
-        Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+        Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
         """
         return pulumi.get(self, "severity")
 
@@ -1570,7 +2148,379 @@ class AlertRuleV2ConditionConfigThresholdList(dict):
     @pulumi.getter
     def threshold(self) -> Optional[_builtins.float]:
         """
-        Threshold
+        Threshold.
+        """
+        return pulumi.get(self, "threshold")
+
+
+@pulumi.output_type
+class AlertRuleV2ConditionConfigTrigger(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "countCondition":
+            suggest = "count_condition"
+        elif key == "countOperator":
+            suggest = "count_operator"
+        elif key == "countThreshold":
+            suggest = "count_threshold"
+        elif key == "durationSecs":
+            suggest = "duration_secs"
+        elif key == "expressionType":
+            suggest = "expression_type"
+        elif key == "logicOperator":
+            suggest = "logic_operator"
+        elif key == "matchField":
+            suggest = "match_field"
+        elif key == "matchOperator":
+            suggest = "match_operator"
+        elif key == "matchValue":
+            suggest = "match_value"
+        elif key == "queryName":
+            suggest = "query_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2ConditionConfigTrigger. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleV2ConditionConfigTrigger.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleV2ConditionConfigTrigger.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 condition: Optional[_builtins.str] = None,
+                 conditions: Optional[Sequence['outputs.AlertRuleV2ConditionConfigTriggerCondition']] = None,
+                 count_condition: Optional[_builtins.str] = None,
+                 count_operator: Optional[_builtins.str] = None,
+                 count_threshold: Optional[_builtins.int] = None,
+                 duration_secs: Optional[_builtins.int] = None,
+                 expression_type: Optional[_builtins.str] = None,
+                 logic_operator: Optional[_builtins.str] = None,
+                 match_field: Optional[_builtins.str] = None,
+                 match_operator: Optional[_builtins.str] = None,
+                 match_value: Optional[_builtins.str] = None,
+                 max: Optional[_builtins.float] = None,
+                 min: Optional[_builtins.float] = None,
+                 operator: Optional[_builtins.str] = None,
+                 query_name: Optional[_builtins.str] = None,
+                 severity: Optional[_builtins.str] = None,
+                 threshold: Optional[_builtins.float] = None):
+        """
+        :param _builtins.str condition: SLS match expression, preserved verbatim. Required for SLS and not valid for UModel metric-set multi or Prometheus multi trigger cases.
+        :param _builtins.str count_condition: Count match expression, preserved verbatim. Required for SLS trigger cases.
+        :param _builtins.str count_operator: Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `count_condition` instead.
+        :param _builtins.int count_threshold: Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `count_condition` instead. This field is retained only for Read and Import of existing remote objects.
+        :param _builtins.int duration_secs: Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
+        :param _builtins.str expression_type: Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+        :param _builtins.str logic_operator: Logical operator for a multi `COMPOSITE` trigger. Required for `COMPOSITE`. Valid values: `AND`, `OR`, and `UNLESS`.
+        :param _builtins.str match_field: Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+        :param _builtins.str match_operator: Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+        :param _builtins.str match_value: Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+        :param _builtins.float max: Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        :param _builtins.float min: Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        :param _builtins.str query_name: Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+        :param _builtins.str severity: Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        :param _builtins.float threshold: Threshold.
+        """
+        if condition is not None:
+            pulumi.set(__self__, "condition", condition)
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if count_condition is not None:
+            pulumi.set(__self__, "count_condition", count_condition)
+        if count_operator is not None:
+            pulumi.set(__self__, "count_operator", count_operator)
+        if count_threshold is not None:
+            pulumi.set(__self__, "count_threshold", count_threshold)
+        if duration_secs is not None:
+            pulumi.set(__self__, "duration_secs", duration_secs)
+        if expression_type is not None:
+            pulumi.set(__self__, "expression_type", expression_type)
+        if logic_operator is not None:
+            pulumi.set(__self__, "logic_operator", logic_operator)
+        if match_field is not None:
+            pulumi.set(__self__, "match_field", match_field)
+        if match_operator is not None:
+            pulumi.set(__self__, "match_operator", match_operator)
+        if match_value is not None:
+            pulumi.set(__self__, "match_value", match_value)
+        if max is not None:
+            pulumi.set(__self__, "max", max)
+        if min is not None:
+            pulumi.set(__self__, "min", min)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if query_name is not None:
+            pulumi.set(__self__, "query_name", query_name)
+        if severity is not None:
+            pulumi.set(__self__, "severity", severity)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> Optional[_builtins.str]:
+        """
+        SLS match expression, preserved verbatim. Required for SLS and not valid for UModel metric-set multi or Prometheus multi trigger cases.
+        """
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Optional[Sequence['outputs.AlertRuleV2ConditionConfigTriggerCondition']]:
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter(name="countCondition")
+    def count_condition(self) -> Optional[_builtins.str]:
+        """
+        Count match expression, preserved verbatim. Required for SLS trigger cases.
+        """
+        return pulumi.get(self, "count_condition")
+
+    @_builtins.property
+    @pulumi.getter(name="countOperator")
+    def count_operator(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `count_condition` instead.
+        """
+        return pulumi.get(self, "count_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="countThreshold")
+    def count_threshold(self) -> Optional[_builtins.int]:
+        """
+        Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `count_condition` instead. This field is retained only for Read and Import of existing remote objects.
+        """
+        return pulumi.get(self, "count_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="durationSecs")
+    def duration_secs(self) -> Optional[_builtins.int]:
+        """
+        Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
+        """
+        return pulumi.get(self, "duration_secs")
+
+    @_builtins.property
+    @pulumi.getter(name="expressionType")
+    def expression_type(self) -> Optional[_builtins.str]:
+        """
+        Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+        """
+        return pulumi.get(self, "expression_type")
+
+    @_builtins.property
+    @pulumi.getter(name="logicOperator")
+    def logic_operator(self) -> Optional[_builtins.str]:
+        """
+        Logical operator for a multi `COMPOSITE` trigger. Required for `COMPOSITE`. Valid values: `AND`, `OR`, and `UNLESS`.
+        """
+        return pulumi.get(self, "logic_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="matchField")
+    def match_field(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+        """
+        return pulumi.get(self, "match_field")
+
+    @_builtins.property
+    @pulumi.getter(name="matchOperator")
+    def match_operator(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+        """
+        return pulumi.get(self, "match_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="matchValue")
+    def match_value(self) -> Optional[_builtins.str]:
+        """
+        Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+        """
+        return pulumi.get(self, "match_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> Optional[_builtins.float]:
+        """
+        Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> Optional[_builtins.float]:
+        """
+        Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter(name="queryName")
+    def query_name(self) -> Optional[_builtins.str]:
+        """
+        Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+        """
+        return pulumi.get(self, "query_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def severity(self) -> Optional[_builtins.str]:
+        """
+        Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+        """
+        return pulumi.get(self, "severity")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> Optional[_builtins.float]:
+        """
+        Threshold.
+        """
+        return pulumi.get(self, "threshold")
+
+
+@pulumi.output_type
+class AlertRuleV2ConditionConfigTriggerCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "absDeviation":
+            suggest = "abs_deviation"
+        elif key == "baselinePeriod":
+            suggest = "baseline_period"
+        elif key == "expressionType":
+            suggest = "expression_type"
+        elif key == "queryName":
+            suggest = "query_name"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2ConditionConfigTriggerCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleV2ConditionConfigTriggerCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleV2ConditionConfigTriggerCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 abs_deviation: Optional[_builtins.float] = None,
+                 baseline_period: Optional[_builtins.str] = None,
+                 expression_type: Optional[_builtins.str] = None,
+                 max: Optional[_builtins.float] = None,
+                 min: Optional[_builtins.float] = None,
+                 operator: Optional[_builtins.str] = None,
+                 query_name: Optional[_builtins.str] = None,
+                 sensitivity: Optional[_builtins.str] = None,
+                 threshold: Optional[_builtins.float] = None):
+        """
+        :param _builtins.float abs_deviation: Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+        :param _builtins.str baseline_period: Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+        :param _builtins.str expression_type: Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+        :param _builtins.float max: Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        :param _builtins.float min: Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        :param _builtins.str query_name: Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+        :param _builtins.str sensitivity: Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+        :param _builtins.float threshold: Threshold.
+        """
+        if abs_deviation is not None:
+            pulumi.set(__self__, "abs_deviation", abs_deviation)
+        if baseline_period is not None:
+            pulumi.set(__self__, "baseline_period", baseline_period)
+        if expression_type is not None:
+            pulumi.set(__self__, "expression_type", expression_type)
+        if max is not None:
+            pulumi.set(__self__, "max", max)
+        if min is not None:
+            pulumi.set(__self__, "min", min)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if query_name is not None:
+            pulumi.set(__self__, "query_name", query_name)
+        if sensitivity is not None:
+            pulumi.set(__self__, "sensitivity", sensitivity)
+        if threshold is not None:
+            pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="absDeviation")
+    def abs_deviation(self) -> Optional[_builtins.float]:
+        """
+        Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+        """
+        return pulumi.get(self, "abs_deviation")
+
+    @_builtins.property
+    @pulumi.getter(name="baselinePeriod")
+    def baseline_period(self) -> Optional[_builtins.str]:
+        """
+        Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+        """
+        return pulumi.get(self, "baseline_period")
+
+    @_builtins.property
+    @pulumi.getter(name="expressionType")
+    def expression_type(self) -> Optional[_builtins.str]:
+        """
+        Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+        """
+        return pulumi.get(self, "expression_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> Optional[_builtins.float]:
+        """
+        Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> Optional[_builtins.float]:
+        """
+        Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter(name="queryName")
+    def query_name(self) -> Optional[_builtins.str]:
+        """
+        Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+        """
+        return pulumi.get(self, "query_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def sensitivity(self) -> Optional[_builtins.str]:
+        """
+        Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+        """
+        return pulumi.get(self, "sensitivity")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> Optional[_builtins.float]:
+        """
+        Threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -1608,14 +2558,18 @@ class AlertRuleV2DatasourceConfig(dict):
                  legacy_raw: Optional[_builtins.str] = None,
                  legacy_type: Optional[_builtins.str] = None,
                  product_category: Optional[_builtins.str] = None,
-                 region_id: Optional[_builtins.str] = None):
+                 project: Optional[_builtins.str] = None,
+                 region_id: Optional[_builtins.str] = None,
+                 stores: Optional[Sequence['outputs.AlertRuleV2DatasourceConfigStore']] = None):
         """
-        :param _builtins.str type: The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
-        :param _builtins.str instance_id: The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+        :param _builtins.str type: The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
+        :param _builtins.str instance_id: The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
         :param _builtins.str legacy_raw: The original V1 datasource JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this string in read-only mode.
         :param _builtins.str legacy_type: Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
-        :param _builtins.str product_category: The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
-        :param _builtins.str region_id: The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+        :param _builtins.str product_category: The cloud service category. Used by Cloud Monitoring data sources.
+        :param _builtins.str project: SLS project name. Required when `type = "SLS"`; all stores share this project.
+        :param _builtins.str region_id: The region ID. By default, the value is the same as the region where the rule resides.
+        :param Sequence['AlertRuleV2DatasourceConfigStoreArgs'] stores: Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `store_type`. See `stores` below.
         """
         pulumi.set(__self__, "type", type)
         if instance_id is not None:
@@ -1626,14 +2580,18 @@ class AlertRuleV2DatasourceConfig(dict):
             pulumi.set(__self__, "legacy_type", legacy_type)
         if product_category is not None:
             pulumi.set(__self__, "product_category", product_category)
+        if project is not None:
+            pulumi.set(__self__, "project", project)
         if region_id is not None:
             pulumi.set(__self__, "region_id", region_id)
+        if stores is not None:
+            pulumi.set(__self__, "stores", stores)
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+        The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
         """
         return pulumi.get(self, "type")
 
@@ -1641,7 +2599,7 @@ class AlertRuleV2DatasourceConfig(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+        The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
         """
         return pulumi.get(self, "instance_id")
 
@@ -1665,17 +2623,81 @@ class AlertRuleV2DatasourceConfig(dict):
     @pulumi.getter(name="productCategory")
     def product_category(self) -> Optional[_builtins.str]:
         """
-        The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+        The cloud service category. Used by Cloud Monitoring data sources.
         """
         return pulumi.get(self, "product_category")
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> Optional[_builtins.str]:
+        """
+        SLS project name. Required when `type = "SLS"`; all stores share this project.
+        """
+        return pulumi.get(self, "project")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
         """
-        The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+        The region ID. By default, the value is the same as the region where the rule resides.
         """
         return pulumi.get(self, "region_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def stores(self) -> Optional[Sequence['outputs.AlertRuleV2DatasourceConfigStore']]:
+        """
+        Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `store_type`. See `stores` below.
+        """
+        return pulumi.get(self, "stores")
+
+
+@pulumi.output_type
+class AlertRuleV2DatasourceConfigStore(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "storeType":
+            suggest = "store_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2DatasourceConfigStore. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleV2DatasourceConfigStore.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleV2DatasourceConfigStore.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 store: Optional[_builtins.str] = None,
+                 store_type: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str store: SLS store name. Required for each SLS store entry.
+        :param _builtins.str store_type: SLS store type. Required for each SLS store entry. Valid values: `LOG` and `METRIC`.
+        """
+        if store is not None:
+            pulumi.set(__self__, "store", store)
+        if store_type is not None:
+            pulumi.set(__self__, "store_type", store_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def store(self) -> Optional[_builtins.str]:
+        """
+        SLS store name. Required for each SLS store entry.
+        """
+        return pulumi.get(self, "store")
+
+    @_builtins.property
+    @pulumi.getter(name="storeType")
+    def store_type(self) -> Optional[_builtins.str]:
+        """
+        SLS store type. Required for each SLS store entry. Valid values: `LOG` and `METRIC`.
+        """
+        return pulumi.get(self, "store_type")
 
 
 @pulumi.output_type
@@ -1718,13 +2740,13 @@ class AlertRuleV2NotifyConfig(dict):
                  utc_offset: Optional[_builtins.str] = None):
         """
         :param _builtins.str type: Notification Channel Type
-        :param Sequence[_builtins.int] active_days: The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
-        :param _builtins.str active_end_time: The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
-        :param _builtins.str active_start_time: The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+        :param Sequence[_builtins.int] active_days: The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
+        :param _builtins.str active_end_time: The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
+        :param _builtins.str active_start_time: The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
         :param Sequence['AlertRuleV2NotifyConfigChannelArgs'] channels: The list of notification channels (type=DIRECT_NOTIFY) See `channels` below.
         :param Sequence[_builtins.str] notify_strategies: List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business)
-        :param _builtins.int silence_time_secs: The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
-        :param _builtins.str utc_offset: UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+        :param _builtins.int silence_time_secs: The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
+        :param _builtins.str utc_offset: UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
         """
         pulumi.set(__self__, "type", type)
         if active_days is not None:
@@ -1754,7 +2776,7 @@ class AlertRuleV2NotifyConfig(dict):
     @pulumi.getter(name="activeDays")
     def active_days(self) -> Optional[Sequence[_builtins.int]]:
         """
-        The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+        The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
         """
         return pulumi.get(self, "active_days")
 
@@ -1762,7 +2784,7 @@ class AlertRuleV2NotifyConfig(dict):
     @pulumi.getter(name="activeEndTime")
     def active_end_time(self) -> Optional[_builtins.str]:
         """
-        The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+        The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
         """
         return pulumi.get(self, "active_end_time")
 
@@ -1770,7 +2792,7 @@ class AlertRuleV2NotifyConfig(dict):
     @pulumi.getter(name="activeStartTime")
     def active_start_time(self) -> Optional[_builtins.str]:
         """
-        The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+        The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
         """
         return pulumi.get(self, "active_start_time")
 
@@ -1794,7 +2816,7 @@ class AlertRuleV2NotifyConfig(dict):
     @pulumi.getter(name="silenceTimeSecs")
     def silence_time_secs(self) -> Optional[_builtins.int]:
         """
-        The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+        The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
         """
         return pulumi.get(self, "silence_time_secs")
 
@@ -1802,7 +2824,7 @@ class AlertRuleV2NotifyConfig(dict):
     @pulumi.getter(name="utcOffset")
     def utc_offset(self) -> Optional[_builtins.str]:
         """
-        UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+        UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
         """
         return pulumi.get(self, "utc_offset")
 
@@ -1835,6 +2857,108 @@ class AlertRuleV2NotifyConfigChannel(dict):
 
 
 @pulumi.output_type
+class AlertRuleV2ObserveResourceConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "entityDomain":
+            suggest = "entity_domain"
+        elif key == "entityType":
+            suggest = "entity_type"
+        elif key == "productCategory":
+            suggest = "product_category"
+        elif key == "relationType":
+            suggest = "relation_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2ObserveResourceConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleV2ObserveResourceConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleV2ObserveResourceConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 entity_domain: Optional[_builtins.str] = None,
+                 entity_type: Optional[_builtins.str] = None,
+                 namespace: Optional[_builtins.str] = None,
+                 product_category: Optional[_builtins.str] = None,
+                 relation_type: Optional[_builtins.str] = None,
+                 resources: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str entity_domain: Observed entity domain, such as `apm`.
+        :param _builtins.str entity_type: Observed entity type, such as `apm.service`.
+        :param _builtins.str namespace: Observed resource namespace.
+        :param _builtins.str product_category: Observed resource product category. Changes require replacement. For `CLOUD_MONITORING` data sources, configure this value consistently with `query_config.namespace`, `datasource_config.product_category`, and `observe_resource_config.namespace`. Cloud Monitoring can derive a conflicting value from the query namespace instead of independently writing this field.
+        :param _builtins.str relation_type: Resource relation type. Valid values: `ALL`, `UMODEL_ENTITY`, `CLOUD_INSTANCE`, `GROUP_V1`, `GROUP_V2`, and `TAG`. `UMODEL_ENTITY` is read-only and cannot be configured for Create or Update. `TAG` requires `datasource_config.type = "APM"` and `query_config.type = "APM_MULTI_QUERY"`.
+        :param Sequence[_builtins.str] resources: Ordered observed resource IDs.
+        """
+        if entity_domain is not None:
+            pulumi.set(__self__, "entity_domain", entity_domain)
+        if entity_type is not None:
+            pulumi.set(__self__, "entity_type", entity_type)
+        if namespace is not None:
+            pulumi.set(__self__, "namespace", namespace)
+        if product_category is not None:
+            pulumi.set(__self__, "product_category", product_category)
+        if relation_type is not None:
+            pulumi.set(__self__, "relation_type", relation_type)
+        if resources is not None:
+            pulumi.set(__self__, "resources", resources)
+
+    @_builtins.property
+    @pulumi.getter(name="entityDomain")
+    def entity_domain(self) -> Optional[_builtins.str]:
+        """
+        Observed entity domain, such as `apm`.
+        """
+        return pulumi.get(self, "entity_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="entityType")
+    def entity_type(self) -> Optional[_builtins.str]:
+        """
+        Observed entity type, such as `apm.service`.
+        """
+        return pulumi.get(self, "entity_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> Optional[_builtins.str]:
+        """
+        Observed resource namespace.
+        """
+        return pulumi.get(self, "namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="productCategory")
+    def product_category(self) -> Optional[_builtins.str]:
+        """
+        Observed resource product category. Changes require replacement. For `CLOUD_MONITORING` data sources, configure this value consistently with `query_config.namespace`, `datasource_config.product_category`, and `observe_resource_config.namespace`. Cloud Monitoring can derive a conflicting value from the query namespace instead of independently writing this field.
+        """
+        return pulumi.get(self, "product_category")
+
+    @_builtins.property
+    @pulumi.getter(name="relationType")
+    def relation_type(self) -> Optional[_builtins.str]:
+        """
+        Resource relation type. Valid values: `ALL`, `UMODEL_ENTITY`, `CLOUD_INSTANCE`, `GROUP_V1`, `GROUP_V2`, and `TAG`. `UMODEL_ENTITY` is read-only and cannot be configured for Create or Update. `TAG` requires `datasource_config.type = "APM"` and `query_config.type = "APM_MULTI_QUERY"`.
+        """
+        return pulumi.get(self, "relation_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Ordered observed resource IDs.
+        """
+        return pulumi.get(self, "resources")
+
+
+@pulumi.output_type
 class AlertRuleV2QueryConfig(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -1851,24 +2975,34 @@ class AlertRuleV2QueryConfig(dict):
             suggest = "entity_type"
         elif key == "filterLists":
             suggest = "filter_lists"
+        elif key == "groupFieldLists":
+            suggest = "group_field_lists"
         elif key == "groupId":
             suggest = "group_id"
+        elif key == "groupType":
+            suggest = "group_type"
         elif key == "labelFilters":
             suggest = "label_filters"
         elif key == "legacyRaw":
             suggest = "legacy_raw"
         elif key == "legacyType":
             suggest = "legacy_type"
+        elif key == "logSet":
+            suggest = "log_set"
         elif key == "measureLists":
             suggest = "measure_lists"
         elif key == "metricSet":
             suggest = "metric_set"
+        elif key == "offsetSecs":
+            suggest = "offset_secs"
         elif key == "promQl":
             suggest = "prom_ql"
         elif key == "relationType":
             suggest = "relation_type"
         elif key == "serviceIdLists":
             suggest = "service_id_lists"
+        elif key == "windowSecs":
+            suggest = "window_secs"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2QueryConfig. Access the value via the '{suggest}' property getter instead.")
@@ -1883,6 +3017,7 @@ class AlertRuleV2QueryConfig(dict):
 
     def __init__(__self__, *,
                  type: _builtins.str,
+                 aggregate: Optional[_builtins.str] = None,
                  dimensions: Optional[Sequence[Mapping[str, _builtins.str]]] = None,
                  enable_data_complete_check: Optional[_builtins.bool] = None,
                  entity_domain: Optional[_builtins.str] = None,
@@ -1891,40 +3026,57 @@ class AlertRuleV2QueryConfig(dict):
                  entity_type: Optional[_builtins.str] = None,
                  expr: Optional[_builtins.str] = None,
                  filter_lists: Optional[Sequence['outputs.AlertRuleV2QueryConfigFilterList']] = None,
+                 group_field_lists: Optional[Sequence[_builtins.str]] = None,
                  group_id: Optional[_builtins.str] = None,
+                 group_type: Optional[_builtins.str] = None,
+                 joinings: Optional[Sequence['outputs.AlertRuleV2QueryConfigJoining']] = None,
                  label_filters: Optional[Sequence['outputs.AlertRuleV2QueryConfigLabelFilter']] = None,
                  legacy_raw: Optional[_builtins.str] = None,
                  legacy_type: Optional[_builtins.str] = None,
+                 log_set: Optional[_builtins.str] = None,
                  measure_lists: Optional[Sequence['outputs.AlertRuleV2QueryConfigMeasureList']] = None,
                  metric: Optional[_builtins.str] = None,
                  metric_set: Optional[_builtins.str] = None,
                  namespace: Optional[_builtins.str] = None,
+                 offset_secs: Optional[_builtins.int] = None,
                  prom_ql: Optional[_builtins.str] = None,
+                 queries: Optional[Sequence['outputs.AlertRuleV2QueryConfigQuery']] = None,
                  relation_type: Optional[_builtins.str] = None,
-                 service_id_lists: Optional[Sequence[_builtins.str]] = None):
+                 service_id_lists: Optional[Sequence[_builtins.str]] = None,
+                 window_secs: Optional[_builtins.int] = None):
         """
-        :param _builtins.str type: The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
-        :param Sequence[Mapping[str, _builtins.str]] dimensions: The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
-        :param _builtins.bool enable_data_complete_check: Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
-        :param _builtins.str entity_domain: Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
-        :param Sequence['AlertRuleV2QueryConfigEntityFieldArgs'] entity_fields: List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entity_fields` below.
-        :param Sequence['AlertRuleV2QueryConfigEntityFilterArgs'] entity_filters: The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entity_filters` below.
-        :param _builtins.str entity_type: Entity type (type=UMODEL_METRICSET_QUERY)
-        :param _builtins.str expr: Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+        :param _builtins.str type: The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
+        :param _builtins.str aggregate: Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+        :param Sequence[Mapping[str, _builtins.str]] dimensions: Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
+        :param _builtins.bool enable_data_complete_check: Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
+        :param _builtins.str entity_domain: Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
+        :param Sequence['AlertRuleV2QueryConfigEntityFieldArgs'] entity_fields: List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entity_fields` below.
+        :param Sequence['AlertRuleV2QueryConfigEntityFilterArgs'] entity_filters: The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entity_filters` below.
+        :param _builtins.str entity_type: Entity type for UModel metric-set, metric-set multi, and log-set queries.
+        :param _builtins.str expr: SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
         :param Sequence['AlertRuleV2QueryConfigFilterListArgs'] filter_lists: The APM filter condition list (type=APM_MULTI_QUERY). See `filter_list` below.
-        :param _builtins.str group_id: Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
-        :param Sequence['AlertRuleV2QueryConfigLabelFilterArgs'] label_filters: List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `label_filters` below.
+        :param Sequence[_builtins.str] group_field_lists: Ordered SLS custom grouping field names. Use only with `group_type = "custom"`; for example, `["hostName"]`.
+        :param _builtins.str group_id: Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `relation_type = "GROUP"`.
+        :param _builtins.str group_type: SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+        :param Sequence['AlertRuleV2QueryConfigJoiningArgs'] joinings: Ordered SLS query joins. See `joinings` below.
+        :param Sequence['AlertRuleV2QueryConfigLabelFilterArgs'] label_filters: Label filters for a UModel metric-set multi query. See `label_filters` below.
         :param _builtins.str legacy_raw: The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails. The frontend displays this field as read-only only.
         :param _builtins.str legacy_type: Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        :param _builtins.str log_set: UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
         :param Sequence['AlertRuleV2QueryConfigMeasureListArgs'] measure_lists: APM measure configuration list (type=APM_MULTI_QUERY) See `measure_list` below.
-        :param _builtins.str metric: Metric name (type=UMODEL_METRICSET_QUERY)
-        :param _builtins.str metric_set: Metric set name (type=UMODEL_METRICSET_QUERY)
-        :param _builtins.str namespace: CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+        :param _builtins.str metric: UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+        :param _builtins.str metric_set: UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+        :param _builtins.str namespace: Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+        :param _builtins.int offset_secs: Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
         :param _builtins.str prom_ql: [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
-        :param _builtins.str relation_type: Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+        :param Sequence['AlertRuleV2QueryConfigQueryArgs'] queries: Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `query_name` references must match a query `name`. See `queries` below.
+        :param _builtins.str relation_type: Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
         :param Sequence[_builtins.str] service_id_lists: Application Service ID List (type=APM_MULTI_QUERY)
+        :param _builtins.int window_secs: Query Time Window (Seconds)
         """
         pulumi.set(__self__, "type", type)
+        if aggregate is not None:
+            pulumi.set(__self__, "aggregate", aggregate)
         if dimensions is not None:
             pulumi.set(__self__, "dimensions", dimensions)
         if enable_data_complete_check is not None:
@@ -1941,14 +3093,22 @@ class AlertRuleV2QueryConfig(dict):
             pulumi.set(__self__, "expr", expr)
         if filter_lists is not None:
             pulumi.set(__self__, "filter_lists", filter_lists)
+        if group_field_lists is not None:
+            pulumi.set(__self__, "group_field_lists", group_field_lists)
         if group_id is not None:
             pulumi.set(__self__, "group_id", group_id)
+        if group_type is not None:
+            pulumi.set(__self__, "group_type", group_type)
+        if joinings is not None:
+            pulumi.set(__self__, "joinings", joinings)
         if label_filters is not None:
             pulumi.set(__self__, "label_filters", label_filters)
         if legacy_raw is not None:
             pulumi.set(__self__, "legacy_raw", legacy_raw)
         if legacy_type is not None:
             pulumi.set(__self__, "legacy_type", legacy_type)
+        if log_set is not None:
+            pulumi.set(__self__, "log_set", log_set)
         if measure_lists is not None:
             pulumi.set(__self__, "measure_lists", measure_lists)
         if metric is not None:
@@ -1957,26 +3117,40 @@ class AlertRuleV2QueryConfig(dict):
             pulumi.set(__self__, "metric_set", metric_set)
         if namespace is not None:
             pulumi.set(__self__, "namespace", namespace)
+        if offset_secs is not None:
+            pulumi.set(__self__, "offset_secs", offset_secs)
         if prom_ql is not None:
             pulumi.set(__self__, "prom_ql", prom_ql)
+        if queries is not None:
+            pulumi.set(__self__, "queries", queries)
         if relation_type is not None:
             pulumi.set(__self__, "relation_type", relation_type)
         if service_id_lists is not None:
             pulumi.set(__self__, "service_id_lists", service_id_lists)
+        if window_secs is not None:
+            pulumi.set(__self__, "window_secs", window_secs)
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+        The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
         """
         return pulumi.get(self, "type")
 
     @_builtins.property
     @pulumi.getter
+    def aggregate(self) -> Optional[_builtins.str]:
+        """
+        Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+        """
+        return pulumi.get(self, "aggregate")
+
+    @_builtins.property
+    @pulumi.getter
     def dimensions(self) -> Optional[Sequence[Mapping[str, _builtins.str]]]:
         """
-        The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
+        Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
         """
         return pulumi.get(self, "dimensions")
 
@@ -1984,7 +3158,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter(name="enableDataCompleteCheck")
     def enable_data_complete_check(self) -> Optional[_builtins.bool]:
         """
-        Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
+        Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
         """
         return pulumi.get(self, "enable_data_complete_check")
 
@@ -1992,7 +3166,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter(name="entityDomain")
     def entity_domain(self) -> Optional[_builtins.str]:
         """
-        Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+        Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
         """
         return pulumi.get(self, "entity_domain")
 
@@ -2000,7 +3174,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter(name="entityFields")
     def entity_fields(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigEntityField']]:
         """
-        List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entity_fields` below.
+        List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entity_fields` below.
         """
         return pulumi.get(self, "entity_fields")
 
@@ -2008,7 +3182,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter(name="entityFilters")
     def entity_filters(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigEntityFilter']]:
         """
-        The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entity_filters` below.
+        The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entity_filters` below.
         """
         return pulumi.get(self, "entity_filters")
 
@@ -2016,7 +3190,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter(name="entityType")
     def entity_type(self) -> Optional[_builtins.str]:
         """
-        Entity type (type=UMODEL_METRICSET_QUERY)
+        Entity type for UModel metric-set, metric-set multi, and log-set queries.
         """
         return pulumi.get(self, "entity_type")
 
@@ -2024,7 +3198,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter
     def expr(self) -> Optional[_builtins.str]:
         """
-        Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+        SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
         """
         return pulumi.get(self, "expr")
 
@@ -2037,18 +3211,42 @@ class AlertRuleV2QueryConfig(dict):
         return pulumi.get(self, "filter_lists")
 
     @_builtins.property
+    @pulumi.getter(name="groupFieldLists")
+    def group_field_lists(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        Ordered SLS custom grouping field names. Use only with `group_type = "custom"`; for example, `["hostName"]`.
+        """
+        return pulumi.get(self, "group_field_lists")
+
+    @_builtins.property
     @pulumi.getter(name="groupId")
     def group_id(self) -> Optional[_builtins.str]:
         """
-        Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+        Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `relation_type = "GROUP"`.
         """
         return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="groupType")
+    def group_type(self) -> Optional[_builtins.str]:
+        """
+        SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+        """
+        return pulumi.get(self, "group_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def joinings(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigJoining']]:
+        """
+        Ordered SLS query joins. See `joinings` below.
+        """
+        return pulumi.get(self, "joinings")
 
     @_builtins.property
     @pulumi.getter(name="labelFilters")
     def label_filters(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigLabelFilter']]:
         """
-        List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `label_filters` below.
+        Label filters for a UModel metric-set multi query. See `label_filters` below.
         """
         return pulumi.get(self, "label_filters")
 
@@ -2069,6 +3267,14 @@ class AlertRuleV2QueryConfig(dict):
         return pulumi.get(self, "legacy_type")
 
     @_builtins.property
+    @pulumi.getter(name="logSet")
+    def log_set(self) -> Optional[_builtins.str]:
+        """
+        UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+        """
+        return pulumi.get(self, "log_set")
+
+    @_builtins.property
     @pulumi.getter(name="measureLists")
     def measure_lists(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigMeasureList']]:
         """
@@ -2080,7 +3286,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter
     def metric(self) -> Optional[_builtins.str]:
         """
-        Metric name (type=UMODEL_METRICSET_QUERY)
+        UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
         """
         return pulumi.get(self, "metric")
 
@@ -2088,7 +3294,7 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter(name="metricSet")
     def metric_set(self) -> Optional[_builtins.str]:
         """
-        Metric set name (type=UMODEL_METRICSET_QUERY)
+        UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
         """
         return pulumi.get(self, "metric_set")
 
@@ -2096,9 +3302,17 @@ class AlertRuleV2QueryConfig(dict):
     @pulumi.getter
     def namespace(self) -> Optional[_builtins.str]:
         """
-        CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+        Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
         """
         return pulumi.get(self, "namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="offsetSecs")
+    def offset_secs(self) -> Optional[_builtins.int]:
+        """
+        Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+        """
+        return pulumi.get(self, "offset_secs")
 
     @_builtins.property
     @pulumi.getter(name="promQl")
@@ -2109,10 +3323,18 @@ class AlertRuleV2QueryConfig(dict):
         return pulumi.get(self, "prom_ql")
 
     @_builtins.property
+    @pulumi.getter
+    def queries(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigQuery']]:
+        """
+        Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `query_name` references must match a query `name`. See `queries` below.
+        """
+        return pulumi.get(self, "queries")
+
+    @_builtins.property
     @pulumi.getter(name="relationType")
     def relation_type(self) -> Optional[_builtins.str]:
         """
-        Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+        Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
         """
         return pulumi.get(self, "relation_type")
 
@@ -2123,6 +3345,14 @@ class AlertRuleV2QueryConfig(dict):
         Application Service ID List (type=APM_MULTI_QUERY)
         """
         return pulumi.get(self, "service_id_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="windowSecs")
+    def window_secs(self) -> Optional[_builtins.int]:
+        """
+        Query Time Window (Seconds)
+        """
+        return pulumi.get(self, "window_secs")
 
 
 @pulumi.output_type
@@ -2235,6 +3465,85 @@ class AlertRuleV2QueryConfigFilterList(dict):
 
 
 @pulumi.output_type
+class AlertRuleV2QueryConfigJoining(dict):
+    def __init__(__self__, *,
+                 conditions: Optional[Sequence['outputs.AlertRuleV2QueryConfigJoiningCondition']] = None,
+                 type: Optional[_builtins.str] = None):
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if type is not None:
+            pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigJoiningCondition']]:
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class AlertRuleV2QueryConfigJoiningCondition(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "lhsField":
+            suggest = "lhs_field"
+        elif key == "rhsField":
+            suggest = "rhs_field"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2QueryConfigJoiningCondition. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleV2QueryConfigJoiningCondition.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleV2QueryConfigJoiningCondition.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 lhs_field: Optional[_builtins.str] = None,
+                 operator: Optional[_builtins.str] = None,
+                 rhs_field: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str lhs_field: Left-hand field in `$<query_index>.<field>` format. It must reference the left query joined at this position.
+        :param _builtins.str rhs_field: Right-hand field in `$<query_index>.<field>` format. It must reference the right query joined at this position.
+        """
+        if lhs_field is not None:
+            pulumi.set(__self__, "lhs_field", lhs_field)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if rhs_field is not None:
+            pulumi.set(__self__, "rhs_field", rhs_field)
+
+    @_builtins.property
+    @pulumi.getter(name="lhsField")
+    def lhs_field(self) -> Optional[_builtins.str]:
+        """
+        Left-hand field in `$<query_index>.<field>` format. It must reference the left query joined at this position.
+        """
+        return pulumi.get(self, "lhs_field")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter(name="rhsField")
+    def rhs_field(self) -> Optional[_builtins.str]:
+        """
+        Right-hand field in `$<query_index>.<field>` format. It must reference the right query joined at this position.
+        """
+        return pulumi.get(self, "rhs_field")
+
+
+@pulumi.output_type
 class AlertRuleV2QueryConfigLabelFilter(dict):
     def __init__(__self__, *,
                  name: Optional[_builtins.str] = None,
@@ -2338,6 +3647,231 @@ class AlertRuleV2QueryConfigMeasureList(dict):
 
 
 @pulumi.output_type
+class AlertRuleV2QueryConfigQuery(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "labelFilters":
+            suggest = "label_filters"
+        elif key == "metricSet":
+            suggest = "metric_set"
+        elif key == "timeUnit":
+            suggest = "time_unit"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2QueryConfigQuery. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleV2QueryConfigQuery.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleV2QueryConfigQuery.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 end: Optional[_builtins.int] = None,
+                 expr: Optional[_builtins.str] = None,
+                 label_filters: Optional[Sequence['outputs.AlertRuleV2QueryConfigQueryLabelFilter']] = None,
+                 metric: Optional[_builtins.str] = None,
+                 metric_set: Optional[_builtins.str] = None,
+                 name: Optional[_builtins.str] = None,
+                 start: Optional[_builtins.int] = None,
+                 time_unit: Optional[_builtins.str] = None,
+                 window: Optional[_builtins.int] = None):
+        """
+        :param _builtins.int end: Exclusive SLS end offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. It is mutually exclusive with `window`.
+        :param _builtins.str expr: SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
+        :param Sequence['AlertRuleV2QueryConfigQueryLabelFilterArgs'] label_filters: Label filters for a UModel metric-set multi query. See `label_filters` below.
+        :param _builtins.str metric: UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+        :param _builtins.str metric_set: UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+        :param _builtins.str name: Label name
+        :param _builtins.int start: Inclusive SLS start offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. `start` and `end` may be configured independently or together. Explicit zero is supported.
+        :param _builtins.str time_unit: SLS subquery time unit. Valid values: `day`, `hour`, `minute`, and `second`.
+        :param _builtins.int window: Relative SLS query window in the selected time unit. It is mutually exclusive with `start` and `end`. At least one of `window`, `start`, or `end` is required.
+        """
+        if end is not None:
+            pulumi.set(__self__, "end", end)
+        if expr is not None:
+            pulumi.set(__self__, "expr", expr)
+        if label_filters is not None:
+            pulumi.set(__self__, "label_filters", label_filters)
+        if metric is not None:
+            pulumi.set(__self__, "metric", metric)
+        if metric_set is not None:
+            pulumi.set(__self__, "metric_set", metric_set)
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if start is not None:
+            pulumi.set(__self__, "start", start)
+        if time_unit is not None:
+            pulumi.set(__self__, "time_unit", time_unit)
+        if window is not None:
+            pulumi.set(__self__, "window", window)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> Optional[_builtins.int]:
+        """
+        Exclusive SLS end offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. It is mutually exclusive with `window`.
+        """
+        return pulumi.get(self, "end")
+
+    @_builtins.property
+    @pulumi.getter
+    def expr(self) -> Optional[_builtins.str]:
+        """
+        SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
+        """
+        return pulumi.get(self, "expr")
+
+    @_builtins.property
+    @pulumi.getter(name="labelFilters")
+    def label_filters(self) -> Optional[Sequence['outputs.AlertRuleV2QueryConfigQueryLabelFilter']]:
+        """
+        Label filters for a UModel metric-set multi query. See `label_filters` below.
+        """
+        return pulumi.get(self, "label_filters")
+
+    @_builtins.property
+    @pulumi.getter
+    def metric(self) -> Optional[_builtins.str]:
+        """
+        UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+        """
+        return pulumi.get(self, "metric")
+
+    @_builtins.property
+    @pulumi.getter(name="metricSet")
+    def metric_set(self) -> Optional[_builtins.str]:
+        """
+        UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+        """
+        return pulumi.get(self, "metric_set")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Label name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> Optional[_builtins.int]:
+        """
+        Inclusive SLS start offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. `start` and `end` may be configured independently or together. Explicit zero is supported.
+        """
+        return pulumi.get(self, "start")
+
+    @_builtins.property
+    @pulumi.getter(name="timeUnit")
+    def time_unit(self) -> Optional[_builtins.str]:
+        """
+        SLS subquery time unit. Valid values: `day`, `hour`, `minute`, and `second`.
+        """
+        return pulumi.get(self, "time_unit")
+
+    @_builtins.property
+    @pulumi.getter
+    def window(self) -> Optional[_builtins.int]:
+        """
+        Relative SLS query window in the selected time unit. It is mutually exclusive with `start` and `end`. At least one of `window`, `start`, or `end` is required.
+        """
+        return pulumi.get(self, "window")
+
+
+@pulumi.output_type
+class AlertRuleV2QueryConfigQueryLabelFilter(dict):
+    def __init__(__self__, *,
+                 name: Optional[_builtins.str] = None,
+                 operator: Optional[_builtins.str] = None,
+                 value: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str name: Label name
+        :param _builtins.str value: Label value
+        """
+        if name is not None:
+            pulumi.set(__self__, "name", name)
+        if operator is not None:
+            pulumi.set(__self__, "operator", operator)
+        if value is not None:
+            pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> Optional[_builtins.str]:
+        """
+        Label name
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> Optional[_builtins.str]:
+        """
+        Label value
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class AlertRuleV2RcaConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "digitalEmployeeName":
+            suggest = "digital_employee_name"
+        elif key == "enableRca":
+            suggest = "enable_rca"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in AlertRuleV2RcaConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        AlertRuleV2RcaConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        AlertRuleV2RcaConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 digital_employee_name: Optional[_builtins.str] = None,
+                 enable_rca: Optional[_builtins.bool] = None):
+        """
+        :param _builtins.str digital_employee_name: Digital employee name. This field can be updated and must be non-empty when `enable_rca = true`. When `enable_rca = false`, set it to an empty string to clear the current name. If omitted, the current or API-provided value is retained.
+        :param _builtins.bool enable_rca: Whether root-cause analysis is enabled. Changing this field recreates the alert rule.
+        """
+        if digital_employee_name is not None:
+            pulumi.set(__self__, "digital_employee_name", digital_employee_name)
+        if enable_rca is not None:
+            pulumi.set(__self__, "enable_rca", enable_rca)
+
+    @_builtins.property
+    @pulumi.getter(name="digitalEmployeeName")
+    def digital_employee_name(self) -> Optional[_builtins.str]:
+        """
+        Digital employee name. This field can be updated and must be non-empty when `enable_rca = true`. When `enable_rca = false`, set it to an empty string to clear the current name. If omitted, the current or API-provided value is retained.
+        """
+        return pulumi.get(self, "digital_employee_name")
+
+    @_builtins.property
+    @pulumi.getter(name="enableRca")
+    def enable_rca(self) -> Optional[_builtins.bool]:
+        """
+        Whether root-cause analysis is enabled. Changing this field recreates the alert rule.
+        """
+        return pulumi.get(self, "enable_rca")
+
+
+@pulumi.output_type
 class AlertRuleV2ScheduleConfig(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -2360,7 +3894,7 @@ class AlertRuleV2ScheduleConfig(dict):
                  type: _builtins.str,
                  interval_secs: Optional[_builtins.int] = None):
         """
-        :param _builtins.str type: The scheduling type. Valid values: FIXED and CRON.
+        :param _builtins.str type: The scheduling type. Valid values: `FIXED`.
         :param _builtins.int interval_secs: The scheduling interval in seconds. This parameter is used when the type is set to FIXED.
         """
         pulumi.set(__self__, "type", type)
@@ -2371,7 +3905,7 @@ class AlertRuleV2ScheduleConfig(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type. Valid values: FIXED and CRON.
+        The scheduling type. Valid values: `FIXED`.
         """
         return pulumi.get(self, "type")
 
@@ -2382,6 +3916,92 @@ class AlertRuleV2ScheduleConfig(dict):
         The scheduling interval in seconds. This parameter is used when the type is set to FIXED.
         """
         return pulumi.get(self, "interval_secs")
+
+
+@pulumi.output_type
+class AlertWebhookTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class CloudResourceTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
 
 
 @pulumi.output_type
@@ -2430,6 +4050,37 @@ class DynamicTagGroupMatchExpress(dict):
         The method that is used to match the tag values of the cloud resources. Valid values: `all`, `startWith`, `endWith`, `contains`, `notContains`, `equals`.
         """
         return pulumi.get(self, "tag_value_match_function")
+
+
+@pulumi.output_type
+class EntityStoreTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: The timeout for creating the entity store, including the post-create read-back. Defaults to `5m`.
+        :param _builtins.str delete: The timeout for deleting the entity store. Defaults to `5m`.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        The timeout for creating the entity store, including the post-create read-back. Defaults to `5m`.
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        The timeout for deleting the entity store. Defaults to `5m`.
+        """
+        return pulumi.get(self, "delete")
 
 
 @pulumi.output_type
@@ -2744,9 +4395,9 @@ class EventNotifyPolicyNotifyStrategyRouteChannel(dict):
                  enabled_sub_channels: Optional[Sequence[_builtins.str]] = None,
                  receivers: Optional[Sequence[_builtins.str]] = None):
         """
-        :param _builtins.str channel_type: The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+        :param _builtins.str channel_type: The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
         :param Sequence[_builtins.str] enabled_sub_channels: The enabled notification methods. It is required only when `channel_type` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
-        :param Sequence[_builtins.str] receivers: The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+        :param Sequence[_builtins.str] receivers: The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
         """
         if channel_type is not None:
             pulumi.set(__self__, "channel_type", channel_type)
@@ -2759,7 +4410,7 @@ class EventNotifyPolicyNotifyStrategyRouteChannel(dict):
     @pulumi.getter(name="channelType")
     def channel_type(self) -> Optional[_builtins.str]:
         """
-        The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+        The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
         """
         return pulumi.get(self, "channel_type")
 
@@ -2775,7 +4426,7 @@ class EventNotifyPolicyNotifyStrategyRouteChannel(dict):
     @pulumi.getter
     def receivers(self) -> Optional[Sequence[_builtins.str]]:
         """
-        The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+        The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
         """
         return pulumi.get(self, "receivers")
 
@@ -2811,9 +4462,9 @@ class EventNotifyPolicyNotifyStrategyRouteEffectTimeRange(dict):
                  start_time_in_minute: Optional[_builtins.int] = None,
                  time_zone: Optional[_builtins.str] = None):
         """
-        :param Sequence[_builtins.int] day_in_weeks: The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
-        :param _builtins.int end_time_in_minute: The end time in minutes. Valid values: 0 to 1439.
-        :param _builtins.int start_time_in_minute: The start time in minutes. Valid values: 0 to 1438.
+        :param Sequence[_builtins.int] day_in_weeks: The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
+        :param _builtins.int end_time_in_minute: The end time in minutes. Valid values: `0` to `1439`.
+        :param _builtins.int start_time_in_minute: The start time in minutes. Valid values: `0` to `1438`.
         :param _builtins.str time_zone: The time zone, such as Asia/Shanghai.
         """
         if day_in_weeks is not None:
@@ -2829,7 +4480,7 @@ class EventNotifyPolicyNotifyStrategyRouteEffectTimeRange(dict):
     @pulumi.getter(name="dayInWeeks")
     def day_in_weeks(self) -> Optional[Sequence[_builtins.int]]:
         """
-        The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+        The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
         """
         return pulumi.get(self, "day_in_weeks")
 
@@ -2837,7 +4488,7 @@ class EventNotifyPolicyNotifyStrategyRouteEffectTimeRange(dict):
     @pulumi.getter(name="endTimeInMinute")
     def end_time_in_minute(self) -> Optional[_builtins.int]:
         """
-        The end time in minutes. Valid values: 0 to 1439.
+        The end time in minutes. Valid values: `0` to `1439`.
         """
         return pulumi.get(self, "end_time_in_minute")
 
@@ -2845,7 +4496,7 @@ class EventNotifyPolicyNotifyStrategyRouteEffectTimeRange(dict):
     @pulumi.getter(name="startTimeInMinute")
     def start_time_in_minute(self) -> Optional[_builtins.int]:
         """
-        The start time in minutes. Valid values: 0 to 1438.
+        The start time in minutes. Valid values: `0` to `1438`.
         """
         return pulumi.get(self, "start_time_in_minute")
 
@@ -3521,7 +5172,7 @@ class EventRuleFcParameter(dict):
                  region: Optional[_builtins.str] = None,
                  service_name: Optional[_builtins.str] = None):
         """
-        :param _builtins.str arn: (Available since v1.211.1) The ARN of the API operation.
+        :param _builtins.str arn: (String, Available since v1.211.1) The ARN of the API operation.
         :param _builtins.str fc_parameters_id: The ID of the recipient that receives alert notifications.
         :param _builtins.str function_name: The name of the function.
         :param _builtins.str region: The region where Function Compute is deployed.
@@ -3542,7 +5193,7 @@ class EventRuleFcParameter(dict):
     @pulumi.getter
     def arn(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.211.1) The ARN of the API operation.
+        (String, Available since v1.211.1) The ARN of the API operation.
         """
         return pulumi.get(self, "arn")
 
@@ -3605,7 +5256,7 @@ class EventRuleMnsParameter(dict):
                  region: Optional[_builtins.str] = None,
                  topic: Optional[_builtins.str] = None):
         """
-        :param _builtins.str arn: (Available since v1.211.1) The ARN of the API operation.
+        :param _builtins.str arn: (String, Available since v1.211.1) The ARN of the API operation.
         :param _builtins.str mns_parameters_id: The ID of the recipient that receives alert notifications.
         :param _builtins.str queue: The name of the MNS queue.
         :param _builtins.str region: The region where Message Service (MNS) is deployed.
@@ -3626,7 +5277,7 @@ class EventRuleMnsParameter(dict):
     @pulumi.getter
     def arn(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.211.1) The ARN of the API operation.
+        (String, Available since v1.211.1) The ARN of the API operation.
         """
         return pulumi.get(self, "arn")
 
@@ -3692,7 +5343,7 @@ class EventRuleOpenApiParameter(dict):
                  version: Optional[_builtins.str] = None):
         """
         :param _builtins.str action: The API name.
-        :param _builtins.str arn: (Available since v1.211.1) The ARN of the API operation.
+        :param _builtins.str arn: (String, Available since v1.211.1) The ARN of the API operation.
         :param _builtins.str open_api_parameters_id: The ID of the recipient that receives alert notifications sent by an API callback.
         :param _builtins.str product: The ID of the cloud service to which the API operation belongs.
         :param _builtins.str region: The region where the resource resides.
@@ -3726,7 +5377,7 @@ class EventRuleOpenApiParameter(dict):
     @pulumi.getter
     def arn(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.211.1) The ARN of the API operation.
+        (String, Available since v1.211.1) The ARN of the API operation.
         """
         return pulumi.get(self, "arn")
 
@@ -3799,7 +5450,7 @@ class EventRuleSlsParameter(dict):
                  region: Optional[_builtins.str] = None,
                  sls_parameters_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str arn: (Available since v1.211.1) The ARN of the API operation.
+        :param _builtins.str arn: (String, Available since v1.211.1) The ARN of the API operation.
         :param _builtins.str log_store: The name of the Simple Log Service Logstore.
         :param _builtins.str project: The name of the Simple Log Service project.
         :param _builtins.str region: The region where Simple Log Service is deployed.
@@ -3820,7 +5471,7 @@ class EventRuleSlsParameter(dict):
     @pulumi.getter
     def arn(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.211.1) The ARN of the API operation.
+        (String, Available since v1.211.1) The ARN of the API operation.
         """
         return pulumi.get(self, "arn")
 
@@ -4214,6 +5865,7 @@ class GroupMetricRuleTarget(dict):
                  level: Optional[_builtins.str] = None):
         """
         :param _builtins.str arn: The Alibaba Cloud Resource Name (ARN) of the resource.
+               
                > **NOTE:** Currently, the Alibaba Cloud Resource Name (ARN) of the resource. To use, please [submit an application](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruletargets).
         :param _builtins.str id: The ID of the resource for which alerts are triggered.
         :param _builtins.str json_params: The parameters of the alert callback. The parameters are in the JSON format.
@@ -4233,6 +5885,7 @@ class GroupMetricRuleTarget(dict):
     def arn(self) -> Optional[_builtins.str]:
         """
         The Alibaba Cloud Resource Name (ARN) of the resource.
+
         > **NOTE:** Currently, the Alibaba Cloud Resource Name (ARN) of the resource. To use, please [submit an application](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruletargets).
         """
         return pulumi.get(self, "arn")
@@ -4566,7 +6219,9 @@ class HybridMonitorSlsTaskSlsProcessConfigStatistic(dict):
         :param _builtins.str parameter_one: The value of the function that is used to aggregate logs imported from Log Service.
                - If you set the `function` parameter to `distribution`, this parameter specifies the lower limit of the statistical interval. For example, if you want to calculate the number of HTTP requests whose status code is 2XX, set this parameter to 200.
                - If you set the `function` parameter to `percentile`, this parameter specifies the percentile at which the expected value is. For example, 0.5 specifies P50.
-        :param _builtins.str parameter_two: The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+        :param _builtins.str parameter_two: The value of the function that is used to aggregate logs imported from Log Service.
+               
+               > **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
         :param _builtins.str sls_key_name: The name of the key that is used to filter logs imported from Log Service.
         """
         if alias is not None:
@@ -4610,7 +6265,9 @@ class HybridMonitorSlsTaskSlsProcessConfigStatistic(dict):
     @pulumi.getter(name="parameterTwo")
     def parameter_two(self) -> Optional[_builtins.str]:
         """
-        The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+        The value of the function that is used to aggregate logs imported from Log Service.
+
+        > **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
         """
         return pulumi.get(self, "parameter_two")
 
@@ -4632,6 +6289,12 @@ class IntegrationPolicyEntityGroup(dict):
             suggest = "cluster_entity_type"
         elif key == "clusterId":
             suggest = "cluster_id"
+        elif key == "clusterNamespace":
+            suggest = "cluster_namespace"
+        elif key == "disablePolicyShare":
+            suggest = "disable_policy_share"
+        elif key == "entityUserId":
+            suggest = "entity_user_id"
 
         if suggest:
             pulumi.log.warn(f"Key '{key}' not found in IntegrationPolicyEntityGroup. Access the value via the '{suggest}' property getter instead.")
@@ -4646,21 +6309,41 @@ class IntegrationPolicyEntityGroup(dict):
 
     def __init__(__self__, *,
                  cluster_entity_type: Optional[_builtins.str] = None,
-                 cluster_id: Optional[_builtins.str] = None):
+                 cluster_id: Optional[_builtins.str] = None,
+                 cluster_namespace: Optional[_builtins.str] = None,
+                 disable_policy_share: Optional[_builtins.bool] = None,
+                 entity_user_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str cluster_entity_type: The cluster entity type.
-        :param _builtins.str cluster_id: The cluster ID.
+        :param _builtins.str cluster_entity_type: The entity type of the cluster. If you do not specify it, the value is computed from `cluster_id`. Valid values:
+               - `acs.ack.cluster`: ACK cluster.
+               - `acs.one.cluster`: ACK One cluster.
+               - `acs.asi.cluster`: ACS cluster.
+        :param _builtins.str cluster_id: The ID of the cluster to integrate.
+        :param _builtins.str cluster_namespace: The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+               
+               > **NOTE:** If `disable_policy_share` is set to `true`, you can create multiple policies for a container cluster, and `cluster_namespace` is required.
+        :param _builtins.bool disable_policy_share: Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+        :param _builtins.str entity_user_id: The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
         """
         if cluster_entity_type is not None:
             pulumi.set(__self__, "cluster_entity_type", cluster_entity_type)
         if cluster_id is not None:
             pulumi.set(__self__, "cluster_id", cluster_id)
+        if cluster_namespace is not None:
+            pulumi.set(__self__, "cluster_namespace", cluster_namespace)
+        if disable_policy_share is not None:
+            pulumi.set(__self__, "disable_policy_share", disable_policy_share)
+        if entity_user_id is not None:
+            pulumi.set(__self__, "entity_user_id", entity_user_id)
 
     @_builtins.property
     @pulumi.getter(name="clusterEntityType")
     def cluster_entity_type(self) -> Optional[_builtins.str]:
         """
-        The cluster entity type.
+        The entity type of the cluster. If you do not specify it, the value is computed from `cluster_id`. Valid values:
+        - `acs.ack.cluster`: ACK cluster.
+        - `acs.one.cluster`: ACK One cluster.
+        - `acs.asi.cluster`: ACS cluster.
         """
         return pulumi.get(self, "cluster_entity_type")
 
@@ -4668,9 +6351,244 @@ class IntegrationPolicyEntityGroup(dict):
     @pulumi.getter(name="clusterId")
     def cluster_id(self) -> Optional[_builtins.str]:
         """
-        The cluster ID.
+        The ID of the cluster to integrate.
         """
         return pulumi.get(self, "cluster_id")
+
+    @_builtins.property
+    @pulumi.getter(name="clusterNamespace")
+    def cluster_namespace(self) -> Optional[_builtins.str]:
+        """
+        The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+
+        > **NOTE:** If `disable_policy_share` is set to `true`, you can create multiple policies for a container cluster, and `cluster_namespace` is required.
+        """
+        return pulumi.get(self, "cluster_namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="disablePolicyShare")
+    def disable_policy_share(self) -> Optional[_builtins.bool]:
+        """
+        Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+        """
+        return pulumi.get(self, "disable_policy_share")
+
+    @_builtins.property
+    @pulumi.getter(name="entityUserId")
+    def entity_user_id(self) -> Optional[_builtins.str]:
+        """
+        The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+        """
+        return pulumi.get(self, "entity_user_id")
+
+
+@pulumi.output_type
+class MaintainWindowEffectTimeRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dayInWeeks":
+            suggest = "day_in_weeks"
+        elif key == "endTimeInMinute":
+            suggest = "end_time_in_minute"
+        elif key == "startTimeInMinute":
+            suggest = "start_time_in_minute"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in MaintainWindowEffectTimeRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        MaintainWindowEffectTimeRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        MaintainWindowEffectTimeRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 day_in_weeks: Sequence[_builtins.int],
+                 end_time_in_minute: _builtins.int,
+                 start_time_in_minute: _builtins.int):
+        """
+        :param Sequence[_builtins.int] day_in_weeks: The days of the week the window takes effect, where `0` is Sunday and `6` is Saturday. Valid values: `0` to `6`. The list must be in ascending order without duplicates.
+        :param _builtins.int end_time_in_minute: The minute of the day the effective range ends. Valid values: `0` to `1439`. The range cannot cross days.
+        :param _builtins.int start_time_in_minute: The minute of the day the effective range starts. Valid values: `0` to `1438`. The range cannot cross days.
+        """
+        pulumi.set(__self__, "day_in_weeks", day_in_weeks)
+        pulumi.set(__self__, "end_time_in_minute", end_time_in_minute)
+        pulumi.set(__self__, "start_time_in_minute", start_time_in_minute)
+
+    @_builtins.property
+    @pulumi.getter(name="dayInWeeks")
+    def day_in_weeks(self) -> Sequence[_builtins.int]:
+        """
+        The days of the week the window takes effect, where `0` is Sunday and `6` is Saturday. Valid values: `0` to `6`. The list must be in ascending order without duplicates.
+        """
+        return pulumi.get(self, "day_in_weeks")
+
+    @_builtins.property
+    @pulumi.getter(name="endTimeInMinute")
+    def end_time_in_minute(self) -> _builtins.int:
+        """
+        The minute of the day the effective range ends. Valid values: `0` to `1439`. The range cannot cross days.
+        """
+        return pulumi.get(self, "end_time_in_minute")
+
+    @_builtins.property
+    @pulumi.getter(name="startTimeInMinute")
+    def start_time_in_minute(self) -> _builtins.int:
+        """
+        The minute of the day the effective range starts. Valid values: `0` to `1438`. The range cannot cross days.
+        """
+        return pulumi.get(self, "start_time_in_minute")
+
+
+@pulumi.output_type
+class MaintainWindowFilterSetting(dict):
+    def __init__(__self__, *,
+                 conditions: Optional[Sequence['outputs.MaintainWindowFilterSettingCondition']] = None,
+                 expression: Optional[_builtins.str] = None,
+                 relation: Optional[_builtins.str] = None):
+        """
+        :param Sequence['MaintainWindowFilterSettingConditionArgs'] conditions: The conditions that decide whether an event matches the maintain window. At least `1` and at most `100` conditions are allowed. See `conditions` below.
+        :param _builtins.str expression: The filter expression that combines the conditions, for example `1 and 2 or 3`. It takes precedence over `relation` when it is not empty. Removing the argument clears the stored expression on update, so the filter falls back to `relation`.
+        :param _builtins.str relation: The logical relationship between the conditions. Defaults to `AND`. It is used only when `expression` is empty; removing the argument restores the default `AND` on update. Valid values:
+               - `AND`
+               - `OR`
+        """
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if relation is not None:
+            pulumi.set(__self__, "relation", relation)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Optional[Sequence['outputs.MaintainWindowFilterSettingCondition']]:
+        """
+        The conditions that decide whether an event matches the maintain window. At least `1` and at most `100` conditions are allowed. See `conditions` below.
+        """
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> Optional[_builtins.str]:
+        """
+        The filter expression that combines the conditions, for example `1 and 2 or 3`. It takes precedence over `relation` when it is not empty. Removing the argument clears the stored expression on update, so the filter falls back to `relation`.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def relation(self) -> Optional[_builtins.str]:
+        """
+        The logical relationship between the conditions. Defaults to `AND`. It is used only when `expression` is empty; removing the argument restores the default `AND` on update. Valid values:
+        - `AND`
+        - `OR`
+        """
+        return pulumi.get(self, "relation")
+
+
+@pulumi.output_type
+class MaintainWindowFilterSettingCondition(dict):
+    def __init__(__self__, *,
+                 field: _builtins.str,
+                 op: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str field: The event field to match, expressed as a JSON path such as `labels.alertname`.
+        :param _builtins.str op: The comparison operator. Valid values:
+               - `EQ`
+               - `IN`
+               - `CONTAIN`
+        :param _builtins.str value: The value to compare the event field against. Several `IN` values are separated by commas.
+        """
+        pulumi.set(__self__, "field", field)
+        pulumi.set(__self__, "op", op)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def field(self) -> _builtins.str:
+        """
+        The event field to match, expressed as a JSON path such as `labels.alertname`.
+        """
+        return pulumi.get(self, "field")
+
+    @_builtins.property
+    @pulumi.getter
+    def op(self) -> _builtins.str:
+        """
+        The comparison operator. Valid values:
+        - `EQ`
+        - `IN`
+        - `CONTAIN`
+        """
+        return pulumi.get(self, "op")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value to compare the event field against. Several `IN` values are separated by commas.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class MaintainWindowTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
 
 
 @pulumi.output_type
@@ -4750,10 +6668,13 @@ class MetricRuleTemplateAlertTemplate(dict):
                  webhook: Optional[_builtins.str] = None):
         """
         :param _builtins.str category: The abbreviation of the Alibaba Cloud service name.
+               
                > **NOTE:** To obtain the abbreviation of an Alibaba Cloud service name, call the [DescribeProjectMeta](https://www.alibabacloud.com/help/en/cms/developer-reference/api-cms-2019-01-01-describeprojectmeta) operation. The metricCategory tag in the Labels response parameter indicates the abbreviation of the Alibaba Cloud service name.
         :param _builtins.str metric_name: The name of the metric.
+               
                > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
         :param _builtins.str namespace: The namespace of the cloud service.
+               
                > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
         :param _builtins.str rule_name: The name of the alert rule.
         :param 'MetricRuleTemplateAlertTemplateEscalationsArgs' escalations: The information about the trigger condition based on the alert level. See `escalations` below.
@@ -4773,6 +6694,7 @@ class MetricRuleTemplateAlertTemplate(dict):
     def category(self) -> _builtins.str:
         """
         The abbreviation of the Alibaba Cloud service name.
+
         > **NOTE:** To obtain the abbreviation of an Alibaba Cloud service name, call the [DescribeProjectMeta](https://www.alibabacloud.com/help/en/cms/developer-reference/api-cms-2019-01-01-describeprojectmeta) operation. The metricCategory tag in the Labels response parameter indicates the abbreviation of the Alibaba Cloud service name.
         """
         return pulumi.get(self, "category")
@@ -4782,6 +6704,7 @@ class MetricRuleTemplateAlertTemplate(dict):
     def metric_name(self) -> _builtins.str:
         """
         The name of the metric.
+
         > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
         """
         return pulumi.get(self, "metric_name")
@@ -4791,6 +6714,7 @@ class MetricRuleTemplateAlertTemplate(dict):
     def namespace(self) -> _builtins.str:
         """
         The namespace of the cloud service.
+
         > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
         """
         return pulumi.get(self, "namespace")
@@ -5914,6 +7838,502 @@ class SlsGroupSlsGroupConfig(dict):
 
 
 @pulumi.output_type
+class SubscriptionAgentConfig(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "agentUuid":
+            suggest = "agent_uuid"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SubscriptionAgentConfig. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SubscriptionAgentConfig.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SubscriptionAgentConfig.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 agent_uuid: Optional[_builtins.str] = None,
+                 routes: Optional[Sequence['outputs.SubscriptionAgentConfigRoute']] = None):
+        """
+        :param _builtins.str agent_uuid: The identifier of the agent that handles the subscription events. Cms does not expose an OpenAPI action or a Terraform resource that creates or lists agents, so the value cannot be looked up. The Cms 2.0 console currently offers two preset agents: `agent-nis`, the Network Intelligence Service (NIS) agent, and `polardbx-agent`, the PolarDB-X intelligent diagnostics agent. More agents may be added, so these values are not an exhaustive list and the provider does not validate the value locally. Whether an agent is available to your account, region and workspace, and whether it requires an instance of the product it belongs to, depends on that agent. Configure `agent_uuid`, at least one `routes` block, or both; a subscription configured with `agent_uuid` reads back with `subscription_type` set to `AI_AGENT`.
+        :param Sequence['SubscriptionAgentConfigRouteArgs'] routes: The routing configuration of the agent. At most 64 routes are supported. See `routes` below. The order of the routes is not significant.
+        """
+        if agent_uuid is not None:
+            pulumi.set(__self__, "agent_uuid", agent_uuid)
+        if routes is not None:
+            pulumi.set(__self__, "routes", routes)
+
+    @_builtins.property
+    @pulumi.getter(name="agentUuid")
+    def agent_uuid(self) -> Optional[_builtins.str]:
+        """
+        The identifier of the agent that handles the subscription events. Cms does not expose an OpenAPI action or a Terraform resource that creates or lists agents, so the value cannot be looked up. The Cms 2.0 console currently offers two preset agents: `agent-nis`, the Network Intelligence Service (NIS) agent, and `polardbx-agent`, the PolarDB-X intelligent diagnostics agent. More agents may be added, so these values are not an exhaustive list and the provider does not validate the value locally. Whether an agent is available to your account, region and workspace, and whether it requires an instance of the product it belongs to, depends on that agent. Configure `agent_uuid`, at least one `routes` block, or both; a subscription configured with `agent_uuid` reads back with `subscription_type` set to `AI_AGENT`.
+        """
+        return pulumi.get(self, "agent_uuid")
+
+    @_builtins.property
+    @pulumi.getter
+    def routes(self) -> Optional[Sequence['outputs.SubscriptionAgentConfigRoute']]:
+        """
+        The routing configuration of the agent. At most 64 routes are supported. See `routes` below. The order of the routes is not significant.
+        """
+        return pulumi.get(self, "routes")
+
+
+@pulumi.output_type
+class SubscriptionAgentConfigRoute(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "effectTimeRange":
+            suggest = "effect_time_range"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SubscriptionAgentConfigRoute. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SubscriptionAgentConfigRoute.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SubscriptionAgentConfigRoute.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 channels: Optional[Sequence['outputs.SubscriptionAgentConfigRouteChannel']] = None,
+                 effect_time_range: Optional['outputs.SubscriptionAgentConfigRouteEffectTimeRange'] = None):
+        """
+        :param Sequence['SubscriptionAgentConfigRouteChannelArgs'] channels: The notification channels. At most 32 channels are supported per route. See `channels` below. The order of the channels is not significant.
+        :param 'SubscriptionAgentConfigRouteEffectTimeRangeArgs' effect_time_range: The time window in which the route is effective. At most one block is supported. See `effect_time_range` below.
+        """
+        if channels is not None:
+            pulumi.set(__self__, "channels", channels)
+        if effect_time_range is not None:
+            pulumi.set(__self__, "effect_time_range", effect_time_range)
+
+    @_builtins.property
+    @pulumi.getter
+    def channels(self) -> Optional[Sequence['outputs.SubscriptionAgentConfigRouteChannel']]:
+        """
+        The notification channels. At most 32 channels are supported per route. See `channels` below. The order of the channels is not significant.
+        """
+        return pulumi.get(self, "channels")
+
+    @_builtins.property
+    @pulumi.getter(name="effectTimeRange")
+    def effect_time_range(self) -> Optional['outputs.SubscriptionAgentConfigRouteEffectTimeRange']:
+        """
+        The time window in which the route is effective. At most one block is supported. See `effect_time_range` below.
+        """
+        return pulumi.get(self, "effect_time_range")
+
+
+@pulumi.output_type
+class SubscriptionAgentConfigRouteChannel(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "channelType":
+            suggest = "channel_type"
+        elif key == "enabledSubChannels":
+            suggest = "enabled_sub_channels"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SubscriptionAgentConfigRouteChannel. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SubscriptionAgentConfigRouteChannel.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SubscriptionAgentConfigRouteChannel.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 channel_type: Optional[_builtins.str] = None,
+                 enabled_sub_channels: Optional[Sequence[_builtins.str]] = None,
+                 receivers: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param _builtins.str channel_type: The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `DING_COOL_APP`, `CONTACT`, `GROUP` and `DUTY`.
+        :param Sequence[_builtins.str] enabled_sub_channels: The enabled sub channels of a `CONTACT`, `GROUP` or `DUTY` channel, for example `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU` or `WEBHOOK`. Required when `channel_type` is `CONTACT`, `GROUP` or `DUTY`; the configuration is rejected locally when it is omitted. The order of the sub channels is not significant.
+        :param Sequence[_builtins.str] receivers: The receiver identifiers of the channel. It may be omitted for agent routes that do not require explicit receiver identifiers; an agent `WEBHOOK` route is valid without this list. When set, provide at least one item and at most 100 receivers; the order is not significant. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. For channels that require explicit receiver identifiers, obtain the value from the Cms 2.0 OpenAPI or console:
+               * `WEBHOOK`: the `id` of an `cms.AlertWebhook` resource. Create the webhook in the same configuration and reference its ID directly, or use the `webhookId` of an existing webhook listed by `ListAlertWebhooks`.
+               * `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `DING_COOL_APP`: the `robotId` of a robot listed by `ListAlertRobots`. The `types` filter of that action accepts exactly these channel types.
+               * `TEAMS`: create a Teams robot with `CreateAlertRobot` using `type=TEAMS` and use the returned `alertRobotId` as the receiver. The `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID.
+               * `CONTACT`: the contact ID listed by `ListContacts`. `GROUP`: the contact group ID listed by `ListContactGroups`. `DUTY`: the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
+        """
+        if channel_type is not None:
+            pulumi.set(__self__, "channel_type", channel_type)
+        if enabled_sub_channels is not None:
+            pulumi.set(__self__, "enabled_sub_channels", enabled_sub_channels)
+        if receivers is not None:
+            pulumi.set(__self__, "receivers", receivers)
+
+    @_builtins.property
+    @pulumi.getter(name="channelType")
+    def channel_type(self) -> Optional[_builtins.str]:
+        """
+        The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `DING_COOL_APP`, `CONTACT`, `GROUP` and `DUTY`.
+        """
+        return pulumi.get(self, "channel_type")
+
+    @_builtins.property
+    @pulumi.getter(name="enabledSubChannels")
+    def enabled_sub_channels(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The enabled sub channels of a `CONTACT`, `GROUP` or `DUTY` channel, for example `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU` or `WEBHOOK`. Required when `channel_type` is `CONTACT`, `GROUP` or `DUTY`; the configuration is rejected locally when it is omitted. The order of the sub channels is not significant.
+        """
+        return pulumi.get(self, "enabled_sub_channels")
+
+    @_builtins.property
+    @pulumi.getter
+    def receivers(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The receiver identifiers of the channel. It may be omitted for agent routes that do not require explicit receiver identifiers; an agent `WEBHOOK` route is valid without this list. When set, provide at least one item and at most 100 receivers; the order is not significant. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `cms.AlarmContact` and `cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. For channels that require explicit receiver identifiers, obtain the value from the Cms 2.0 OpenAPI or console:
+        * `WEBHOOK`: the `id` of an `cms.AlertWebhook` resource. Create the webhook in the same configuration and reference its ID directly, or use the `webhookId` of an existing webhook listed by `ListAlertWebhooks`.
+        * `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `DING_COOL_APP`: the `robotId` of a robot listed by `ListAlertRobots`. The `types` filter of that action accepts exactly these channel types.
+        * `TEAMS`: create a Teams robot with `CreateAlertRobot` using `type=TEAMS` and use the returned `alertRobotId` as the receiver. The `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID.
+        * `CONTACT`: the contact ID listed by `ListContacts`. `GROUP`: the contact group ID listed by `ListContactGroups`. `DUTY`: the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
+        """
+        return pulumi.get(self, "receivers")
+
+
+@pulumi.output_type
+class SubscriptionAgentConfigRouteEffectTimeRange(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "dayInWeeks":
+            suggest = "day_in_weeks"
+        elif key == "endTimeInMinute":
+            suggest = "end_time_in_minute"
+        elif key == "startTimeInMinute":
+            suggest = "start_time_in_minute"
+        elif key == "timeZone":
+            suggest = "time_zone"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SubscriptionAgentConfigRouteEffectTimeRange. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SubscriptionAgentConfigRouteEffectTimeRange.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SubscriptionAgentConfigRouteEffectTimeRange.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 day_in_weeks: Optional[Sequence[_builtins.int]] = None,
+                 end_time_in_minute: Optional[_builtins.int] = None,
+                 start_time_in_minute: Optional[_builtins.int] = None,
+                 time_zone: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.int] day_in_weeks: The effective days of a week. Valid values: `0-6`, where `0` is Sunday. The order of the days is not significant.
+        :param _builtins.int end_time_in_minute: The end time of the window in minutes from 00:00. Valid values: `0` to `1439`.
+        :param _builtins.int start_time_in_minute: The start time of the window in minutes from 00:00. Valid values: `0` to `1438`.
+        :param _builtins.str time_zone: The IANA time zone of the time window, for example `Asia/Shanghai`.
+        """
+        if day_in_weeks is not None:
+            pulumi.set(__self__, "day_in_weeks", day_in_weeks)
+        if end_time_in_minute is not None:
+            pulumi.set(__self__, "end_time_in_minute", end_time_in_minute)
+        if start_time_in_minute is not None:
+            pulumi.set(__self__, "start_time_in_minute", start_time_in_minute)
+        if time_zone is not None:
+            pulumi.set(__self__, "time_zone", time_zone)
+
+    @_builtins.property
+    @pulumi.getter(name="dayInWeeks")
+    def day_in_weeks(self) -> Optional[Sequence[_builtins.int]]:
+        """
+        The effective days of a week. Valid values: `0-6`, where `0` is Sunday. The order of the days is not significant.
+        """
+        return pulumi.get(self, "day_in_weeks")
+
+    @_builtins.property
+    @pulumi.getter(name="endTimeInMinute")
+    def end_time_in_minute(self) -> Optional[_builtins.int]:
+        """
+        The end time of the window in minutes from 00:00. Valid values: `0` to `1439`.
+        """
+        return pulumi.get(self, "end_time_in_minute")
+
+    @_builtins.property
+    @pulumi.getter(name="startTimeInMinute")
+    def start_time_in_minute(self) -> Optional[_builtins.int]:
+        """
+        The start time of the window in minutes from 00:00. Valid values: `0` to `1438`.
+        """
+        return pulumi.get(self, "start_time_in_minute")
+
+    @_builtins.property
+    @pulumi.getter(name="timeZone")
+    def time_zone(self) -> Optional[_builtins.str]:
+        """
+        The IANA time zone of the time window, for example `Asia/Shanghai`.
+        """
+        return pulumi.get(self, "time_zone")
+
+
+@pulumi.output_type
+class SubscriptionFilterSetting(dict):
+    def __init__(__self__, *,
+                 conditions: Optional[Sequence['outputs.SubscriptionFilterSettingCondition']] = None,
+                 expression: Optional[_builtins.str] = None,
+                 relation: Optional[_builtins.str] = None):
+        """
+        :param Sequence['SubscriptionFilterSettingConditionArgs'] conditions: The event conditions. At most 100 conditions are supported. The order is significant: `expression` refers to a condition by its one-based position in this list. See `conditions` below.
+        :param _builtins.str expression: The boolean expression over the conditions, for example `1 and 2 or 3`. Must not be set together with `relation`: the service ignores `relation` when `expression` is set, and the combination is rejected during `pulumi preview` when both values are known there.
+        :param _builtins.str relation: The logical relation applied to all conditions when `expression` is empty. Valid values: `AND`, `OR`. The service echoes the relation it stores, so a configuration that omits this argument keeps the value read back from the service. A request that omits it still carries `AND`, the service default, so the filter is stored.
+        """
+        if conditions is not None:
+            pulumi.set(__self__, "conditions", conditions)
+        if expression is not None:
+            pulumi.set(__self__, "expression", expression)
+        if relation is not None:
+            pulumi.set(__self__, "relation", relation)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Optional[Sequence['outputs.SubscriptionFilterSettingCondition']]:
+        """
+        The event conditions. At most 100 conditions are supported. The order is significant: `expression` refers to a condition by its one-based position in this list. See `conditions` below.
+        """
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def expression(self) -> Optional[_builtins.str]:
+        """
+        The boolean expression over the conditions, for example `1 and 2 or 3`. Must not be set together with `relation`: the service ignores `relation` when `expression` is set, and the combination is rejected during `pulumi preview` when both values are known there.
+        """
+        return pulumi.get(self, "expression")
+
+    @_builtins.property
+    @pulumi.getter
+    def relation(self) -> Optional[_builtins.str]:
+        """
+        The logical relation applied to all conditions when `expression` is empty. Valid values: `AND`, `OR`. The service echoes the relation it stores, so a configuration that omits this argument keeps the value read back from the service. A request that omits it still carries `AND`, the service default, so the filter is stored.
+        """
+        return pulumi.get(self, "relation")
+
+
+@pulumi.output_type
+class SubscriptionFilterSettingCondition(dict):
+    def __init__(__self__, *,
+                 field: _builtins.str,
+                 op: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str field: The JSON path of the event field, dot-notation is supported, for example `labels.alertname`.
+        :param _builtins.str op: The comparison operator. The published Cms enum for this member is `IN`, `CONTAIN` and `EQ`; the parameter description also mentions `NOT_IN`, which the published enum does not list.
+        :param _builtins.str value: The value to match. Multiple values are separated by commas when `op` is `IN`.
+        """
+        pulumi.set(__self__, "field", field)
+        pulumi.set(__self__, "op", op)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def field(self) -> _builtins.str:
+        """
+        The JSON path of the event field, dot-notation is supported, for example `labels.alertname`.
+        """
+        return pulumi.get(self, "field")
+
+    @_builtins.property
+    @pulumi.getter
+    def op(self) -> _builtins.str:
+        """
+        The comparison operator. The published Cms enum for this member is `IN`, `CONTAIN` and `EQ`; the parameter description also mentions `NOT_IN`, which the published enum does not list.
+        """
+        return pulumi.get(self, "op")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        The value to match. Multiple values are separated by commas when `op` is `IN`.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class SubscriptionPushingSetting(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "alertActionIds":
+            suggest = "alert_action_ids"
+        elif key == "responsePlanId":
+            suggest = "response_plan_id"
+        elif key == "restoreActionIds":
+            suggest = "restore_action_ids"
+        elif key == "templateUuid":
+            suggest = "template_uuid"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SubscriptionPushingSetting. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SubscriptionPushingSetting.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SubscriptionPushingSetting.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 alert_action_ids: Optional[Sequence[_builtins.str]] = None,
+                 response_plan_id: Optional[_builtins.str] = None,
+                 restore_action_ids: Optional[Sequence[_builtins.str]] = None,
+                 template_uuid: Optional[_builtins.str] = None):
+        """
+        :param Sequence[_builtins.str] alert_action_ids: The IDs of the action integrations triggered when an alert fires. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+        :param _builtins.str response_plan_id: The ID of the response plan to trigger for the subscription. The response plan belongs to the workspace notification policy, and the policy must belong to the same workspace as the subscription. Reference the exported `alicloud_cms_event_notify_policy.<name>.response_plan_id` attribute instead of copying an ID by hand, so the policy and its response plan are created and destroyed together with the subscription dependency.
+        :param Sequence[_builtins.str] restore_action_ids: The IDs of the action integrations triggered when an alert recovers. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+        :param _builtins.str template_uuid: The UUID of the message template configured in the Cms 2.0 console for the same workspace. Cms does not expose a Terraform resource for message templates, so obtain the UUID from the console or the OpenAPI.
+        """
+        if alert_action_ids is not None:
+            pulumi.set(__self__, "alert_action_ids", alert_action_ids)
+        if response_plan_id is not None:
+            pulumi.set(__self__, "response_plan_id", response_plan_id)
+        if restore_action_ids is not None:
+            pulumi.set(__self__, "restore_action_ids", restore_action_ids)
+        if template_uuid is not None:
+            pulumi.set(__self__, "template_uuid", template_uuid)
+
+    @_builtins.property
+    @pulumi.getter(name="alertActionIds")
+    def alert_action_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The IDs of the action integrations triggered when an alert fires. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+        """
+        return pulumi.get(self, "alert_action_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="responsePlanId")
+    def response_plan_id(self) -> Optional[_builtins.str]:
+        """
+        The ID of the response plan to trigger for the subscription. The response plan belongs to the workspace notification policy, and the policy must belong to the same workspace as the subscription. Reference the exported `alicloud_cms_event_notify_policy.<name>.response_plan_id` attribute instead of copying an ID by hand, so the policy and its response plan are created and destroyed together with the subscription dependency.
+        """
+        return pulumi.get(self, "response_plan_id")
+
+    @_builtins.property
+    @pulumi.getter(name="restoreActionIds")
+    def restore_action_ids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The IDs of the action integrations triggered when an alert recovers. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+        """
+        return pulumi.get(self, "restore_action_ids")
+
+    @_builtins.property
+    @pulumi.getter(name="templateUuid")
+    def template_uuid(self) -> Optional[_builtins.str]:
+        """
+        The UUID of the message template configured in the Cms 2.0 console for the same workspace. Cms does not expose a Terraform resource for message templates, so obtain the UUID from the console or the OpenAPI.
+        """
+        return pulumi.get(self, "template_uuid")
+
+
+@pulumi.output_type
+class SubscriptionTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 read: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str read: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if read is not None:
+            pulumi.set(__self__, "read", read)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def read(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+        """
+        return pulumi.get(self, "read")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
+class SubscriptionWorkspaceFilterSetting(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "workspaceUuids":
+            suggest = "workspace_uuids"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in SubscriptionWorkspaceFilterSetting. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        SubscriptionWorkspaceFilterSetting.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        SubscriptionWorkspaceFilterSetting.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 workspace_uuids: Optional[Sequence[_builtins.str]] = None):
+        """
+        :param Sequence[_builtins.str] workspace_uuids: The other workspaces whose events this global subscription also receives. Although the API member is named `workspaceUuids`, the Subscription API accepts and returns workspace names in this list. Pass `alicloud_cms_workspace.<name>.workspace_name`, not a notification-policy UUID. The top-level `workspace` argument also uses the workspace name. Leave it unset to receive only the events of the subscription's own workspace. When set, configure at least one non-empty value; the order of the values is not significant.
+        """
+        if workspace_uuids is not None:
+            pulumi.set(__self__, "workspace_uuids", workspace_uuids)
+
+    @_builtins.property
+    @pulumi.getter(name="workspaceUuids")
+    def workspace_uuids(self) -> Optional[Sequence[_builtins.str]]:
+        """
+        The other workspaces whose events this global subscription also receives. Although the API member is named `workspaceUuids`, the Subscription API accepts and returns workspace names in this list. Pass `alicloud_cms_workspace.<name>.workspace_name`, not a notification-policy UUID. The top-level `workspace` argument also uses the workspace name. Leave it unset to receive only the events of the subscription's own workspace. When set, configure at least one non-empty value; the order of the values is not significant.
+        """
+        return pulumi.get(self, "workspace_uuids")
+
+
+@pulumi.output_type
 class GetAlarmContactGroupsGroupResult(dict):
     def __init__(__self__, *,
                  alarm_contact_group_name: _builtins.str,
@@ -5922,11 +8342,11 @@ class GetAlarmContactGroupsGroupResult(dict):
                  enable_subscribed: _builtins.bool,
                  id: _builtins.str):
         """
-        :param _builtins.str alarm_contact_group_name: The name of Alarm Contact Group.
-        :param Sequence[_builtins.str] contacts: The alarm contacts in the alarm group.
-        :param _builtins.str describe: The description of the Alarm Group.
-        :param _builtins.bool enable_subscribed: Indicates whether the alarm group subscribes to weekly reports.
-        :param _builtins.str id: The ID of the CMS.
+        :param _builtins.str alarm_contact_group_name: (String) The name of Alarm Contact Group.
+        :param Sequence[_builtins.str] contacts: (List) The alarm contacts in the alarm group.
+        :param _builtins.str describe: (String) The description of the Alarm Group.
+        :param _builtins.bool enable_subscribed: (Bool) Indicates whether the alarm group subscribes to weekly reports.
+        :param _builtins.str id: (String) The ID of the CMS.
         """
         pulumi.set(__self__, "alarm_contact_group_name", alarm_contact_group_name)
         pulumi.set(__self__, "contacts", contacts)
@@ -5938,7 +8358,7 @@ class GetAlarmContactGroupsGroupResult(dict):
     @pulumi.getter(name="alarmContactGroupName")
     def alarm_contact_group_name(self) -> _builtins.str:
         """
-        The name of Alarm Contact Group.
+        (String) The name of Alarm Contact Group.
         """
         return pulumi.get(self, "alarm_contact_group_name")
 
@@ -5946,7 +8366,7 @@ class GetAlarmContactGroupsGroupResult(dict):
     @pulumi.getter
     def contacts(self) -> Sequence[_builtins.str]:
         """
-        The alarm contacts in the alarm group.
+        (List) The alarm contacts in the alarm group.
         """
         return pulumi.get(self, "contacts")
 
@@ -5954,7 +8374,7 @@ class GetAlarmContactGroupsGroupResult(dict):
     @pulumi.getter
     def describe(self) -> _builtins.str:
         """
-        The description of the Alarm Group.
+        (String) The description of the Alarm Group.
         """
         return pulumi.get(self, "describe")
 
@@ -5962,7 +8382,7 @@ class GetAlarmContactGroupsGroupResult(dict):
     @pulumi.getter(name="enableSubscribed")
     def enable_subscribed(self) -> _builtins.bool:
         """
-        Indicates whether the alarm group subscribes to weekly reports.
+        (Bool) Indicates whether the alarm group subscribes to weekly reports.
         """
         return pulumi.get(self, "enable_subscribed")
 
@@ -5970,7 +8390,7 @@ class GetAlarmContactGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the CMS.
+        (String) The ID of the CMS.
         """
         return pulumi.get(self, "id")
 
@@ -5992,19 +8412,19 @@ class GetAlarmContactsContactResult(dict):
                  id: _builtins.str,
                  lang: _builtins.str):
         """
-        :param _builtins.str alarm_contact_name: The name of the alarm contact.
-        :param _builtins.str channels_aliim: The TradeManager ID of the alarm contact.
-        :param _builtins.str channels_ding_web_hook: The webhook URL of the DingTalk chatbot.
-        :param _builtins.str channels_mail: The email address of the alarm contact.
-        :param _builtins.str channels_sms: The phone number of the alarm contact.
-        :param _builtins.str channels_state_aliim: Indicates whether the TradeManager ID is valid.
-        :param _builtins.str channels_state_ding_web_hook: Indicates whether the DingTalk chatbot is normal.
-        :param _builtins.str channels_state_mail: The status of the email address.
-        :param _builtins.str channels_status_sms: The status of the phone number.
-               * `Lang` - The language type of the alarm.
-        :param Sequence[_builtins.str] contact_groups: The alert groups to which the alarm contact is added.
-        :param _builtins.str describe: The description of the alarm contact.
-        :param _builtins.str id: The ID of the alarm contact.
+        :param _builtins.str alarm_contact_name: (String) The name of the alarm contact.
+        :param _builtins.str channels_aliim: (String) The TradeManager ID of the alarm contact.
+        :param _builtins.str channels_ding_web_hook: (String) The webhook URL of the DingTalk chatbot.
+        :param _builtins.str channels_mail: (String) The email address of the alarm contact.
+        :param _builtins.str channels_sms: (String) The phone number of the alarm contact.
+        :param _builtins.str channels_state_aliim: (String) Indicates whether the TradeManager ID is valid.
+        :param _builtins.str channels_state_ding_web_hook: (String) Indicates whether the DingTalk chatbot is normal.
+        :param _builtins.str channels_state_mail: (String) The status of the email address.
+        :param _builtins.str channels_status_sms: (String) The status of the phone number.
+        :param Sequence[_builtins.str] contact_groups: (List) The alert groups to which the alarm contact is added.
+        :param _builtins.str describe: (String) The description of the alarm contact.
+        :param _builtins.str id: (String) The ID of the alarm contact.
+        :param _builtins.str lang: (String) The language type of the alarm.
         """
         pulumi.set(__self__, "alarm_contact_name", alarm_contact_name)
         pulumi.set(__self__, "channels_aliim", channels_aliim)
@@ -6024,7 +8444,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="alarmContactName")
     def alarm_contact_name(self) -> _builtins.str:
         """
-        The name of the alarm contact.
+        (String) The name of the alarm contact.
         """
         return pulumi.get(self, "alarm_contact_name")
 
@@ -6032,7 +8452,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsAliim")
     def channels_aliim(self) -> _builtins.str:
         """
-        The TradeManager ID of the alarm contact.
+        (String) The TradeManager ID of the alarm contact.
         """
         return pulumi.get(self, "channels_aliim")
 
@@ -6040,7 +8460,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsDingWebHook")
     def channels_ding_web_hook(self) -> _builtins.str:
         """
-        The webhook URL of the DingTalk chatbot.
+        (String) The webhook URL of the DingTalk chatbot.
         """
         return pulumi.get(self, "channels_ding_web_hook")
 
@@ -6048,7 +8468,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsMail")
     def channels_mail(self) -> _builtins.str:
         """
-        The email address of the alarm contact.
+        (String) The email address of the alarm contact.
         """
         return pulumi.get(self, "channels_mail")
 
@@ -6056,7 +8476,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsSms")
     def channels_sms(self) -> _builtins.str:
         """
-        The phone number of the alarm contact.
+        (String) The phone number of the alarm contact.
         """
         return pulumi.get(self, "channels_sms")
 
@@ -6064,7 +8484,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsStateAliim")
     def channels_state_aliim(self) -> _builtins.str:
         """
-        Indicates whether the TradeManager ID is valid.
+        (String) Indicates whether the TradeManager ID is valid.
         """
         return pulumi.get(self, "channels_state_aliim")
 
@@ -6072,7 +8492,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsStateDingWebHook")
     def channels_state_ding_web_hook(self) -> _builtins.str:
         """
-        Indicates whether the DingTalk chatbot is normal.
+        (String) Indicates whether the DingTalk chatbot is normal.
         """
         return pulumi.get(self, "channels_state_ding_web_hook")
 
@@ -6080,7 +8500,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsStateMail")
     def channels_state_mail(self) -> _builtins.str:
         """
-        The status of the email address.
+        (String) The status of the email address.
         """
         return pulumi.get(self, "channels_state_mail")
 
@@ -6088,8 +8508,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="channelsStatusSms")
     def channels_status_sms(self) -> _builtins.str:
         """
-        The status of the phone number.
-        * `Lang` - The language type of the alarm.
+        (String) The status of the phone number.
         """
         return pulumi.get(self, "channels_status_sms")
 
@@ -6097,7 +8516,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> Sequence[_builtins.str]:
         """
-        The alert groups to which the alarm contact is added.
+        (List) The alert groups to which the alarm contact is added.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -6105,7 +8524,7 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter
     def describe(self) -> _builtins.str:
         """
-        The description of the alarm contact.
+        (String) The description of the alarm contact.
         """
         return pulumi.get(self, "describe")
 
@@ -6113,14 +8532,291 @@ class GetAlarmContactsContactResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the alarm contact.
+        (String) The ID of the alarm contact.
         """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def lang(self) -> _builtins.str:
+        """
+        (String) The language type of the alarm.
+        """
         return pulumi.get(self, "lang")
+
+
+@pulumi.output_type
+class GetAlertMetricGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 alert_metric_group_id: _builtins.str,
+                 datasource_types: _builtins.str,
+                 description_cn: _builtins.str,
+                 description_en: _builtins.str,
+                 display_name_cn: _builtins.str,
+                 display_name_en: _builtins.str,
+                 filters: Sequence['outputs.GetAlertMetricGroupsGroupFilterResult'],
+                 order_index: _builtins.int,
+                 params: Sequence['outputs.GetAlertMetricGroupsGroupParamResult']):
+        """
+        :param _builtins.str alert_metric_group_id: (String) The ID of the alert metric group. A hierarchical ID uses `.` as the separator.
+        :param _builtins.str datasource_types: (String) The data source types supported by the alert metric group, as returned by the service. The API declares a string and commonly returns a separated list such as `ecs,rds,k8s`; a JSON array string is accepted as well. The `datasource_type` filter matches one of its members.
+        :param _builtins.str description_cn: (String) The description of the alert metric group in Chinese.
+        :param _builtins.str description_en: (String) The description of the alert metric group in English.
+        :param _builtins.str display_name_cn: (String) The display name of the filter in Chinese.
+        :param _builtins.str display_name_en: (String) The display name of the filter in English.
+        :param Sequence['GetAlertMetricGroupsGroupFilterArgs'] filters: (List) The filter conditions shared by every metric of the group. This list is empty unless `include_details` is `true` and the group defines filters. The supported operators of a filter are not part of this attribute; records written to `output_file` are the raw API entries, so they still contain the supported operators when the service returns them. See `groups-filters` below.
+        :param _builtins.int order_index: (Int) The ordering index of the alert metric group. A larger value takes priority at the same level.
+        :param Sequence['GetAlertMetricGroupsGroupParamArgs'] params: (List) The shared parameters inherited by every metric of the group. This list is empty unless `include_details` is `true` and the group defines parameters. The selectable option lists of a parameter are not part of this attribute; records written to `output_file` are the raw API entries, so they still contain the option lists when the service returns them. See `groups-params` below.
+        """
+        pulumi.set(__self__, "alert_metric_group_id", alert_metric_group_id)
+        pulumi.set(__self__, "datasource_types", datasource_types)
+        pulumi.set(__self__, "description_cn", description_cn)
+        pulumi.set(__self__, "description_en", description_en)
+        pulumi.set(__self__, "display_name_cn", display_name_cn)
+        pulumi.set(__self__, "display_name_en", display_name_en)
+        pulumi.set(__self__, "filters", filters)
+        pulumi.set(__self__, "order_index", order_index)
+        pulumi.set(__self__, "params", params)
+
+    @_builtins.property
+    @pulumi.getter(name="alertMetricGroupId")
+    def alert_metric_group_id(self) -> _builtins.str:
+        """
+        (String) The ID of the alert metric group. A hierarchical ID uses `.` as the separator.
+        """
+        return pulumi.get(self, "alert_metric_group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="datasourceTypes")
+    def datasource_types(self) -> _builtins.str:
+        """
+        (String) The data source types supported by the alert metric group, as returned by the service. The API declares a string and commonly returns a separated list such as `ecs,rds,k8s`; a JSON array string is accepted as well. The `datasource_type` filter matches one of its members.
+        """
+        return pulumi.get(self, "datasource_types")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionCn")
+    def description_cn(self) -> _builtins.str:
+        """
+        (String) The description of the alert metric group in Chinese.
+        """
+        return pulumi.get(self, "description_cn")
+
+    @_builtins.property
+    @pulumi.getter(name="descriptionEn")
+    def description_en(self) -> _builtins.str:
+        """
+        (String) The description of the alert metric group in English.
+        """
+        return pulumi.get(self, "description_en")
+
+    @_builtins.property
+    @pulumi.getter(name="displayNameCn")
+    def display_name_cn(self) -> _builtins.str:
+        """
+        (String) The display name of the filter in Chinese.
+        """
+        return pulumi.get(self, "display_name_cn")
+
+    @_builtins.property
+    @pulumi.getter(name="displayNameEn")
+    def display_name_en(self) -> _builtins.str:
+        """
+        (String) The display name of the filter in English.
+        """
+        return pulumi.get(self, "display_name_en")
+
+    @_builtins.property
+    @pulumi.getter
+    def filters(self) -> Sequence['outputs.GetAlertMetricGroupsGroupFilterResult']:
+        """
+        (List) The filter conditions shared by every metric of the group. This list is empty unless `include_details` is `true` and the group defines filters. The supported operators of a filter are not part of this attribute; records written to `output_file` are the raw API entries, so they still contain the supported operators when the service returns them. See `groups-filters` below.
+        """
+        return pulumi.get(self, "filters")
+
+    @_builtins.property
+    @pulumi.getter(name="orderIndex")
+    def order_index(self) -> _builtins.int:
+        """
+        (Int) The ordering index of the alert metric group. A larger value takes priority at the same level.
+        """
+        return pulumi.get(self, "order_index")
+
+    @_builtins.property
+    @pulumi.getter
+    def params(self) -> Sequence['outputs.GetAlertMetricGroupsGroupParamResult']:
+        """
+        (List) The shared parameters inherited by every metric of the group. This list is empty unless `include_details` is `true` and the group defines parameters. The selectable option lists of a parameter are not part of this attribute; records written to `output_file` are the raw API entries, so they still contain the option lists when the service returns them. See `groups-params` below.
+        """
+        return pulumi.get(self, "params")
+
+
+@pulumi.output_type
+class GetAlertMetricGroupsGroupFilterResult(dict):
+    def __init__(__self__, *,
+                 dim: _builtins.str,
+                 dim_disabled: _builtins.bool,
+                 display_name_cn: _builtins.str,
+                 display_name_en: _builtins.str,
+                 hidden: _builtins.bool,
+                 label_disabled: _builtins.bool,
+                 opt: _builtins.str):
+        """
+        :param _builtins.str dim: (String) The dimension name used by the filter.
+        :param _builtins.bool dim_disabled: (Bool) Whether the filter is excluded from the `group by` clause of the generated PromQL.
+        :param _builtins.str display_name_cn: (String) The display name of the filter in Chinese.
+        :param _builtins.str display_name_en: (String) The display name of the filter in English.
+        :param _builtins.bool hidden: (Bool) Whether the filter is hidden from the frontend. A hidden filter can still be used when its value is supplied by the frontend.
+        :param _builtins.bool label_disabled: (Bool) Whether the filter is excluded from the label filters of the generated PromQL.
+        :param _builtins.str opt: (String) The operator used by the filter.
+        """
+        pulumi.set(__self__, "dim", dim)
+        pulumi.set(__self__, "dim_disabled", dim_disabled)
+        pulumi.set(__self__, "display_name_cn", display_name_cn)
+        pulumi.set(__self__, "display_name_en", display_name_en)
+        pulumi.set(__self__, "hidden", hidden)
+        pulumi.set(__self__, "label_disabled", label_disabled)
+        pulumi.set(__self__, "opt", opt)
+
+    @_builtins.property
+    @pulumi.getter
+    def dim(self) -> _builtins.str:
+        """
+        (String) The dimension name used by the filter.
+        """
+        return pulumi.get(self, "dim")
+
+    @_builtins.property
+    @pulumi.getter(name="dimDisabled")
+    def dim_disabled(self) -> _builtins.bool:
+        """
+        (Bool) Whether the filter is excluded from the `group by` clause of the generated PromQL.
+        """
+        return pulumi.get(self, "dim_disabled")
+
+    @_builtins.property
+    @pulumi.getter(name="displayNameCn")
+    def display_name_cn(self) -> _builtins.str:
+        """
+        (String) The display name of the filter in Chinese.
+        """
+        return pulumi.get(self, "display_name_cn")
+
+    @_builtins.property
+    @pulumi.getter(name="displayNameEn")
+    def display_name_en(self) -> _builtins.str:
+        """
+        (String) The display name of the filter in English.
+        """
+        return pulumi.get(self, "display_name_en")
+
+    @_builtins.property
+    @pulumi.getter
+    def hidden(self) -> _builtins.bool:
+        """
+        (Bool) Whether the filter is hidden from the frontend. A hidden filter can still be used when its value is supplied by the frontend.
+        """
+        return pulumi.get(self, "hidden")
+
+    @_builtins.property
+    @pulumi.getter(name="labelDisabled")
+    def label_disabled(self) -> _builtins.bool:
+        """
+        (Bool) Whether the filter is excluded from the label filters of the generated PromQL.
+        """
+        return pulumi.get(self, "label_disabled")
+
+    @_builtins.property
+    @pulumi.getter
+    def opt(self) -> _builtins.str:
+        """
+        (String) The operator used by the filter.
+        """
+        return pulumi.get(self, "opt")
+
+
+@pulumi.output_type
+class GetAlertMetricGroupsGroupParamResult(dict):
+    def __init__(__self__, *,
+                 max_width: _builtins.int,
+                 min_width: _builtins.int,
+                 name: _builtins.str,
+                 placeholder_cn: _builtins.str,
+                 placeholder_en: _builtins.str,
+                 type: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.int max_width: (Int) The maximum width of the parameter input.
+        :param _builtins.int min_width: (Int) The minimum width of the parameter input.
+        :param _builtins.str name: (String) The name of the parameter.
+        :param _builtins.str placeholder_cn: (String) The Chinese placeholder used to render the parameter input.
+        :param _builtins.str placeholder_en: (String) The English placeholder used to render the parameter input.
+        :param _builtins.str type: (String) The parameter type, such as `TEXT_PARAM`, `INPUT_PARAM` or `SELECT_PARAM`.
+        :param _builtins.str value: (String) The value of the parameter.
+        """
+        pulumi.set(__self__, "max_width", max_width)
+        pulumi.set(__self__, "min_width", min_width)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "placeholder_cn", placeholder_cn)
+        pulumi.set(__self__, "placeholder_en", placeholder_en)
+        pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter(name="maxWidth")
+    def max_width(self) -> _builtins.int:
+        """
+        (Int) The maximum width of the parameter input.
+        """
+        return pulumi.get(self, "max_width")
+
+    @_builtins.property
+    @pulumi.getter(name="minWidth")
+    def min_width(self) -> _builtins.int:
+        """
+        (Int) The minimum width of the parameter input.
+        """
+        return pulumi.get(self, "min_width")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String) The name of the parameter.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter(name="placeholderCn")
+    def placeholder_cn(self) -> _builtins.str:
+        """
+        (String) The Chinese placeholder used to render the parameter input.
+        """
+        return pulumi.get(self, "placeholder_cn")
+
+    @_builtins.property
+    @pulumi.getter(name="placeholderEn")
+    def placeholder_en(self) -> _builtins.str:
+        """
+        (String) The English placeholder used to render the parameter input.
+        """
+        return pulumi.get(self, "placeholder_en")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (String) The parameter type, such as `TEXT_PARAM`, `INPUT_PARAM` or `SELECT_PARAM`.
+        """
+        return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (String) The value of the parameter.
+        """
+        return pulumi.get(self, "value")
 
 
 @pulumi.output_type
@@ -6141,10 +8837,12 @@ class GetAlertRulesV2RuleResult(dict):
                  labels: Mapping[str, _builtins.str],
                  notify_configs: Sequence['outputs.GetAlertRulesV2RuleNotifyConfigResult'],
                  notify_strategy_id: _builtins.str,
+                 observe_resource_configs: Sequence['outputs.GetAlertRulesV2RuleObserveResourceConfigResult'],
                  observe_resource_global_scope: _builtins.bool,
                  observe_resource_type: _builtins.str,
                  partition_key: _builtins.str,
                  query_configs: Sequence['outputs.GetAlertRulesV2RuleQueryConfigResult'],
+                 rca_configs: Sequence['outputs.GetAlertRulesV2RuleRcaConfigResult'],
                  schedule_configs: Sequence['outputs.GetAlertRulesV2RuleScheduleConfigResult'],
                  severity_levels: _builtins.str,
                  status: _builtins.str,
@@ -6152,29 +8850,31 @@ class GetAlertRulesV2RuleResult(dict):
                  workspace: _builtins.str):
         """
         :param Sequence['GetAlertRulesV2RuleActionIntegrationConfigArgs'] action_integration_configs: Action integration configuration.
-        :param _builtins.str alert_rule_v2_id: The unique identifier of the alert rule, mapped to a UUID (system-generated).
-        :param Mapping[str, _builtins.str] annotations: Annotations.
+        :param _builtins.str alert_rule_v2_id: (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        :param Mapping[str, _builtins.str] annotations: (Map) Annotations.
         :param Sequence['GetAlertRulesV2RuleArmsIntegrationConfigArgs'] arms_integration_configs: ARMS integration configuration.
-        :param Sequence['GetAlertRulesV2RuleConditionConfigArgs'] condition_configs: Unified alert condition configuration.
-        :param _builtins.str content_template: The alert content template.
-        :param _builtins.str created_at: Creation time (read-only), in ISO 8601 format.
-        :param Sequence['GetAlertRulesV2RuleDatasourceConfigArgs'] datasource_configs: Unified data source configuration.
-        :param _builtins.str datasource_type: Data source type (read-only, derived).
-        :param _builtins.str display_name: The display name of the alert rule.
-        :param _builtins.bool enabled: Specifies whether the alert rule is enabled.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param Mapping[str, _builtins.str] labels: Labels.
+        :param Sequence['GetAlertRulesV2RuleConditionConfigArgs'] condition_configs: (List) Unified alert condition configuration. See `condition_config` below.
+        :param _builtins.str content_template: (String) The alert content template.
+        :param _builtins.str created_at: (String) Creation time (read-only), in ISO 8601 format.
+        :param Sequence['GetAlertRulesV2RuleDatasourceConfigArgs'] datasource_configs: (List) Unified data source configuration. See `datasource_config` below.
+        :param _builtins.str datasource_type: (String) Data source type (read-only, derived).
+        :param _builtins.str display_name: (String) The display name of the alert rule.
+        :param _builtins.bool enabled: (Bool) Specifies whether to enable ARMS integration.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param Mapping[str, _builtins.str] labels: (Map) Labels.
         :param Sequence['GetAlertRulesV2RuleNotifyConfigArgs'] notify_configs: Unified notification configuration.
-        :param _builtins.str notify_strategy_id: Notification policy ID (read-only, derived).
-        :param _builtins.bool observe_resource_global_scope: Indicates whether the rule applies to all resources of this resource type (read-only, derived).
-        :param _builtins.str observe_resource_type: Observable resource type (read-only, derived).
-        :param _builtins.str partition_key: The partition key.
-        :param Sequence['GetAlertRulesV2RuleQueryConfigArgs'] query_configs: Unified query configuration.
+        :param _builtins.str notify_strategy_id: (String) Notification policy ID (read-only, derived).
+        :param Sequence['GetAlertRulesV2RuleObserveResourceConfigArgs'] observe_resource_configs: (List, Available since 待发布) Observed resource configuration. See `observe_resource_config` below.
+        :param _builtins.bool observe_resource_global_scope: (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        :param _builtins.str observe_resource_type: (String) Observable resource type (read-only, derived).
+        :param _builtins.str partition_key: (String) The partition key.
+        :param Sequence['GetAlertRulesV2RuleQueryConfigArgs'] query_configs: (List) Unified query configuration. See `query_config` below.
+        :param Sequence['GetAlertRulesV2RuleRcaConfigArgs'] rca_configs: (List, Available since 待发布) Root-cause analysis configuration. See `rca_config` below.
         :param Sequence['GetAlertRulesV2RuleScheduleConfigArgs'] schedule_configs: Unified scheduling configuration.
-        :param _builtins.str severity_levels: The severity levels covered by this rule, separated by commas (read-only derived).
-        :param _builtins.str status: Alert status (read-only).
-        :param _builtins.str updated_at: The update time (read-only), in ISO 8601 format.
-        :param _builtins.str workspace: Workspace.
+        :param _builtins.str severity_levels: (String) The severity levels covered by this rule, separated by commas (read-only derived).
+        :param _builtins.str status: (String) Alert status (read-only).
+        :param _builtins.str updated_at: (String) The update time (read-only), in ISO 8601 format.
+        :param _builtins.str workspace: Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
         """
         pulumi.set(__self__, "action_integration_configs", action_integration_configs)
         pulumi.set(__self__, "alert_rule_v2_id", alert_rule_v2_id)
@@ -6191,10 +8891,12 @@ class GetAlertRulesV2RuleResult(dict):
         pulumi.set(__self__, "labels", labels)
         pulumi.set(__self__, "notify_configs", notify_configs)
         pulumi.set(__self__, "notify_strategy_id", notify_strategy_id)
+        pulumi.set(__self__, "observe_resource_configs", observe_resource_configs)
         pulumi.set(__self__, "observe_resource_global_scope", observe_resource_global_scope)
         pulumi.set(__self__, "observe_resource_type", observe_resource_type)
         pulumi.set(__self__, "partition_key", partition_key)
         pulumi.set(__self__, "query_configs", query_configs)
+        pulumi.set(__self__, "rca_configs", rca_configs)
         pulumi.set(__self__, "schedule_configs", schedule_configs)
         pulumi.set(__self__, "severity_levels", severity_levels)
         pulumi.set(__self__, "status", status)
@@ -6213,7 +8915,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="alertRuleV2Id")
     def alert_rule_v2_id(self) -> _builtins.str:
         """
-        The unique identifier of the alert rule, mapped to a UUID (system-generated).
+        (String) The unique identifier of the alert rule, mapped to a UUID (system-generated).
         """
         return pulumi.get(self, "alert_rule_v2_id")
 
@@ -6221,7 +8923,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter
     def annotations(self) -> Mapping[str, _builtins.str]:
         """
-        Annotations.
+        (Map) Annotations.
         """
         return pulumi.get(self, "annotations")
 
@@ -6237,7 +8939,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="conditionConfigs")
     def condition_configs(self) -> Sequence['outputs.GetAlertRulesV2RuleConditionConfigResult']:
         """
-        Unified alert condition configuration.
+        (List) Unified alert condition configuration. See `condition_config` below.
         """
         return pulumi.get(self, "condition_configs")
 
@@ -6245,7 +8947,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="contentTemplate")
     def content_template(self) -> _builtins.str:
         """
-        The alert content template.
+        (String) The alert content template.
         """
         return pulumi.get(self, "content_template")
 
@@ -6253,7 +8955,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="createdAt")
     def created_at(self) -> _builtins.str:
         """
-        Creation time (read-only), in ISO 8601 format.
+        (String) Creation time (read-only), in ISO 8601 format.
         """
         return pulumi.get(self, "created_at")
 
@@ -6261,7 +8963,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="datasourceConfigs")
     def datasource_configs(self) -> Sequence['outputs.GetAlertRulesV2RuleDatasourceConfigResult']:
         """
-        Unified data source configuration.
+        (List) Unified data source configuration. See `datasource_config` below.
         """
         return pulumi.get(self, "datasource_configs")
 
@@ -6269,7 +8971,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="datasourceType")
     def datasource_type(self) -> _builtins.str:
         """
-        Data source type (read-only, derived).
+        (String) Data source type (read-only, derived).
         """
         return pulumi.get(self, "datasource_type")
 
@@ -6277,7 +8979,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        The display name of the alert rule.
+        (String) The display name of the alert rule.
         """
         return pulumi.get(self, "display_name")
 
@@ -6285,7 +8987,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Specifies whether the alert rule is enabled.
+        (Bool) Specifies whether to enable ARMS integration.
         """
         return pulumi.get(self, "enabled")
 
@@ -6293,7 +8995,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -6301,7 +9003,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter
     def labels(self) -> Mapping[str, _builtins.str]:
         """
-        Labels.
+        (Map) Labels.
         """
         return pulumi.get(self, "labels")
 
@@ -6317,15 +9019,23 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="notifyStrategyId")
     def notify_strategy_id(self) -> _builtins.str:
         """
-        Notification policy ID (read-only, derived).
+        (String) Notification policy ID (read-only, derived).
         """
         return pulumi.get(self, "notify_strategy_id")
+
+    @_builtins.property
+    @pulumi.getter(name="observeResourceConfigs")
+    def observe_resource_configs(self) -> Sequence['outputs.GetAlertRulesV2RuleObserveResourceConfigResult']:
+        """
+        (List, Available since 待发布) Observed resource configuration. See `observe_resource_config` below.
+        """
+        return pulumi.get(self, "observe_resource_configs")
 
     @_builtins.property
     @pulumi.getter(name="observeResourceGlobalScope")
     def observe_resource_global_scope(self) -> _builtins.bool:
         """
-        Indicates whether the rule applies to all resources of this resource type (read-only, derived).
+        (Bool) Indicates whether the rule applies to all resources of this resource type (read-only, derived).
         """
         return pulumi.get(self, "observe_resource_global_scope")
 
@@ -6333,7 +9043,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="observeResourceType")
     def observe_resource_type(self) -> _builtins.str:
         """
-        Observable resource type (read-only, derived).
+        (String) Observable resource type (read-only, derived).
         """
         return pulumi.get(self, "observe_resource_type")
 
@@ -6341,7 +9051,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="partitionKey")
     def partition_key(self) -> _builtins.str:
         """
-        The partition key.
+        (String) The partition key.
         """
         return pulumi.get(self, "partition_key")
 
@@ -6349,9 +9059,17 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="queryConfigs")
     def query_configs(self) -> Sequence['outputs.GetAlertRulesV2RuleQueryConfigResult']:
         """
-        Unified query configuration.
+        (List) Unified query configuration. See `query_config` below.
         """
         return pulumi.get(self, "query_configs")
+
+    @_builtins.property
+    @pulumi.getter(name="rcaConfigs")
+    def rca_configs(self) -> Sequence['outputs.GetAlertRulesV2RuleRcaConfigResult']:
+        """
+        (List, Available since 待发布) Root-cause analysis configuration. See `rca_config` below.
+        """
+        return pulumi.get(self, "rca_configs")
 
     @_builtins.property
     @pulumi.getter(name="scheduleConfigs")
@@ -6365,7 +9083,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="severityLevels")
     def severity_levels(self) -> _builtins.str:
         """
-        The severity levels covered by this rule, separated by commas (read-only derived).
+        (String) The severity levels covered by this rule, separated by commas (read-only derived).
         """
         return pulumi.get(self, "severity_levels")
 
@@ -6373,7 +9091,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Alert status (read-only).
+        (String) Alert status (read-only).
         """
         return pulumi.get(self, "status")
 
@@ -6381,7 +9099,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter(name="updatedAt")
     def updated_at(self) -> _builtins.str:
         """
-        The update time (read-only), in ISO 8601 format.
+        (String) The update time (read-only), in ISO 8601 format.
         """
         return pulumi.get(self, "updated_at")
 
@@ -6389,7 +9107,7 @@ class GetAlertRulesV2RuleResult(dict):
     @pulumi.getter
     def workspace(self) -> _builtins.str:
         """
-        Workspace.
+        Workspace. The example creates a rule in the referenced CloudMonitor workspace and queries it by ID.
         """
         return pulumi.get(self, "workspace")
 
@@ -6400,8 +9118,8 @@ class GetAlertRulesV2RuleActionIntegrationConfigResult(dict):
                  actions: Sequence[_builtins.str],
                  enabled: _builtins.bool):
         """
-        :param Sequence[_builtins.str] actions: List of actions.
-        :param _builtins.bool enabled: Specifies whether the alert rule is enabled.
+        :param Sequence[_builtins.str] actions: (List) List of actions.
+        :param _builtins.bool enabled: (Bool) Specifies whether to enable ARMS integration.
         """
         pulumi.set(__self__, "actions", actions)
         pulumi.set(__self__, "enabled", enabled)
@@ -6410,7 +9128,7 @@ class GetAlertRulesV2RuleActionIntegrationConfigResult(dict):
     @pulumi.getter
     def actions(self) -> Sequence[_builtins.str]:
         """
-        List of actions.
+        (List) List of actions.
         """
         return pulumi.get(self, "actions")
 
@@ -6418,7 +9136,7 @@ class GetAlertRulesV2RuleActionIntegrationConfigResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Specifies whether the alert rule is enabled.
+        (Bool) Specifies whether to enable ARMS integration.
         """
         return pulumi.get(self, "enabled")
 
@@ -6428,7 +9146,7 @@ class GetAlertRulesV2RuleArmsIntegrationConfigResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool):
         """
-        :param _builtins.bool enabled: Specifies whether the alert rule is enabled.
+        :param _builtins.bool enabled: (Bool) Specifies whether to enable ARMS integration.
         """
         pulumi.set(__self__, "enabled", enabled)
 
@@ -6436,7 +9154,7 @@ class GetAlertRulesV2RuleArmsIntegrationConfigResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Specifies whether the alert rule is enabled.
+        (Bool) Specifies whether to enable ARMS integration.
         """
         return pulumi.get(self, "enabled")
 
@@ -6444,73 +9162,148 @@ class GetAlertRulesV2RuleArmsIntegrationConfigResult(dict):
 @pulumi.output_type
 class GetAlertRulesV2RuleConditionConfigResult(dict):
     def __init__(__self__, *,
+                 abs_deviation: _builtins.float,
                  aggregate: _builtins.str,
+                 alert_count: _builtins.int,
+                 baseline_period: _builtins.str,
                  compare_lists: Sequence['outputs.GetAlertRulesV2RuleConditionConfigCompareListResult'],
                  composite_escalations: Sequence['outputs.GetAlertRulesV2RuleConditionConfigCompositeEscalationResult'],
+                 count_operator: _builtins.str,
+                 count_threshold: _builtins.int,
                  duration_secs: _builtins.int,
+                 enable_severity_suppression: _builtins.bool,
                  escalation_type: _builtins.str,
                  express_escalations: Sequence['outputs.GetAlertRulesV2RuleConditionConfigExpressEscalationResult'],
                  legacy_raw: _builtins.str,
                  legacy_type: _builtins.str,
+                 match_field: _builtins.str,
+                 match_operator: _builtins.str,
+                 match_value: _builtins.str,
+                 max: _builtins.float,
+                 min: _builtins.float,
+                 no_data_alert_level: _builtins.str,
+                 no_data_alert_severity: _builtins.str,
+                 no_data_append_value: _builtins.float,
+                 no_data_duration_secs: _builtins.int,
                  no_data_policy: _builtins.str,
                  operator: _builtins.str,
                  prometheuses: Sequence['outputs.GetAlertRulesV2RuleConditionConfigPrometheusResult'],
                  relation: _builtins.str,
+                 sensitivity: _builtins.str,
                  severity: _builtins.str,
                  simple_escalations: Sequence['outputs.GetAlertRulesV2RuleConditionConfigSimpleEscalationResult'],
                  threshold: _builtins.float,
                  threshold_lists: Sequence['outputs.GetAlertRulesV2RuleConditionConfigThresholdListResult'],
+                 triggers: Sequence['outputs.GetAlertRulesV2RuleConditionConfigTriggerResult'],
                  type: _builtins.str,
                  yoy_time_unit: _builtins.str,
                  yoy_time_value: _builtins.int):
         """
-        :param _builtins.str aggregate: Aggregation Function.
+        :param _builtins.float abs_deviation: (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+        :param _builtins.str aggregate: (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+        :param _builtins.int alert_count: (Int, Available since 待发布) Consecutive SLS trigger count.
+        :param _builtins.str baseline_period: (String, Available since 待发布) Child dynamic-baseline period.
         :param Sequence['GetAlertRulesV2RuleConditionConfigCompareListArgs'] compare_lists: Comparison condition list (type=APM_COMPOSITE).
         :param Sequence['GetAlertRulesV2RuleConditionConfigCompositeEscalationArgs'] composite_escalations: The multi-metric composite trigger configuration.
-        :param _builtins.int duration_secs: Duration (seconds).
-        :param _builtins.str escalation_type: The escalation policy type (type=CLOUD_MONITORING).
+        :param _builtins.str count_operator: (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+        :param _builtins.int count_threshold: (Int, Available since 待发布) Optional SLS match-count threshold.
+        :param _builtins.int duration_secs: (Int, Available since 待发布) Trigger duration in seconds.
+        :param _builtins.bool enable_severity_suppression: (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+        :param _builtins.str escalation_type: (String) The escalation policy type for a Cloud Monitoring condition.
         :param Sequence['GetAlertRulesV2RuleConditionConfigExpressEscalationArgs'] express_escalations: Expression trigger configuration.
-        :param _builtins.str legacy_raw: The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
-        :param _builtins.str legacy_type: Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
-        :param _builtins.str no_data_policy: No-data processing policy (type=CLOUD_MONITORING).
-        :param _builtins.str operator: Label filter operator.
+        :param _builtins.str legacy_raw: (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        :param _builtins.str legacy_type: (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        :param _builtins.str match_field: (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+        :param _builtins.str match_operator: (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+        :param _builtins.str match_value: (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+        :param _builtins.float max: (Float, Available since 待发布) Child upper range bound.
+        :param _builtins.float min: (Float, Available since 待发布) Child lower range bound.
+        :param _builtins.str no_data_alert_level: (String, Available since 待发布) SLS no-data alert level.
+        :param _builtins.str no_data_alert_severity: (String, Available since 待发布) Prometheus no-data alert severity.
+        :param _builtins.float no_data_append_value: (Float, Available since 待发布) APM no-data append value.
+        :param _builtins.int no_data_duration_secs: (Int, Available since 待发布) Reserved no-data duration.
+        :param _builtins.str no_data_policy: (String) No-data processing policy.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
         :param Sequence['GetAlertRulesV2RuleConditionConfigPrometheusArgs'] prometheuses: The PromQL trigger configuration.
-        :param _builtins.str relation: The logical relationship between conditions (type=APM_COMPOSITE).
-        :param _builtins.str severity: Severity Level.
+        :param _builtins.str relation: (String) The logical relationship between multiple metrics.
+        :param _builtins.str sensitivity: (String, Available since 待发布) Child dynamic-baseline sensitivity.
+        :param _builtins.str severity: (String, Available since 待发布) Trigger severity level.
         :param Sequence['GetAlertRulesV2RuleConditionConfigSimpleEscalationArgs'] simple_escalations: Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple).
-        :param _builtins.float threshold: Threshold.
-        :param Sequence['GetAlertRulesV2RuleConditionConfigThresholdListArgs'] threshold_lists: Multi-severity threshold list (used when UMODEL_METRICSET is specified).
-        :param _builtins.str type: The scheduling type.
-        :param _builtins.str yoy_time_unit: Year-over-year time unit.
-        :param _builtins.int yoy_time_value: Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+        :param _builtins.float threshold: (Float, Available since 待发布) Child numeric threshold.
+        :param Sequence['GetAlertRulesV2RuleConditionConfigThresholdListArgs'] threshold_lists: (List) Multi-severity threshold list for an APM simple condition.
+        :param Sequence['GetAlertRulesV2RuleConditionConfigTriggerArgs'] triggers: (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `triggers` below.
+        :param _builtins.str type: (String) The scheduling type.
+        :param _builtins.str yoy_time_unit: (String) Year-over-year time unit.
+        :param _builtins.int yoy_time_value: (Int) Year-over-year time value.
         """
+        pulumi.set(__self__, "abs_deviation", abs_deviation)
         pulumi.set(__self__, "aggregate", aggregate)
+        pulumi.set(__self__, "alert_count", alert_count)
+        pulumi.set(__self__, "baseline_period", baseline_period)
         pulumi.set(__self__, "compare_lists", compare_lists)
         pulumi.set(__self__, "composite_escalations", composite_escalations)
+        pulumi.set(__self__, "count_operator", count_operator)
+        pulumi.set(__self__, "count_threshold", count_threshold)
         pulumi.set(__self__, "duration_secs", duration_secs)
+        pulumi.set(__self__, "enable_severity_suppression", enable_severity_suppression)
         pulumi.set(__self__, "escalation_type", escalation_type)
         pulumi.set(__self__, "express_escalations", express_escalations)
         pulumi.set(__self__, "legacy_raw", legacy_raw)
         pulumi.set(__self__, "legacy_type", legacy_type)
+        pulumi.set(__self__, "match_field", match_field)
+        pulumi.set(__self__, "match_operator", match_operator)
+        pulumi.set(__self__, "match_value", match_value)
+        pulumi.set(__self__, "max", max)
+        pulumi.set(__self__, "min", min)
+        pulumi.set(__self__, "no_data_alert_level", no_data_alert_level)
+        pulumi.set(__self__, "no_data_alert_severity", no_data_alert_severity)
+        pulumi.set(__self__, "no_data_append_value", no_data_append_value)
+        pulumi.set(__self__, "no_data_duration_secs", no_data_duration_secs)
         pulumi.set(__self__, "no_data_policy", no_data_policy)
         pulumi.set(__self__, "operator", operator)
         pulumi.set(__self__, "prometheuses", prometheuses)
         pulumi.set(__self__, "relation", relation)
+        pulumi.set(__self__, "sensitivity", sensitivity)
         pulumi.set(__self__, "severity", severity)
         pulumi.set(__self__, "simple_escalations", simple_escalations)
         pulumi.set(__self__, "threshold", threshold)
         pulumi.set(__self__, "threshold_lists", threshold_lists)
+        pulumi.set(__self__, "triggers", triggers)
         pulumi.set(__self__, "type", type)
         pulumi.set(__self__, "yoy_time_unit", yoy_time_unit)
         pulumi.set(__self__, "yoy_time_value", yoy_time_value)
 
     @_builtins.property
+    @pulumi.getter(name="absDeviation")
+    def abs_deviation(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+        """
+        return pulumi.get(self, "abs_deviation")
+
+    @_builtins.property
     @pulumi.getter
     def aggregate(self) -> _builtins.str:
         """
-        Aggregation Function.
+        (String, Available since 待发布) UModel metric-set or log-set aggregation function.
         """
         return pulumi.get(self, "aggregate")
+
+    @_builtins.property
+    @pulumi.getter(name="alertCount")
+    def alert_count(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Consecutive SLS trigger count.
+        """
+        return pulumi.get(self, "alert_count")
+
+    @_builtins.property
+    @pulumi.getter(name="baselinePeriod")
+    def baseline_period(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Child dynamic-baseline period.
+        """
+        return pulumi.get(self, "baseline_period")
 
     @_builtins.property
     @pulumi.getter(name="compareLists")
@@ -6529,18 +9322,42 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
         return pulumi.get(self, "composite_escalations")
 
     @_builtins.property
+    @pulumi.getter(name="countOperator")
+    def count_operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+        """
+        return pulumi.get(self, "count_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="countThreshold")
+    def count_threshold(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Optional SLS match-count threshold.
+        """
+        return pulumi.get(self, "count_threshold")
+
+    @_builtins.property
     @pulumi.getter(name="durationSecs")
     def duration_secs(self) -> _builtins.int:
         """
-        Duration (seconds).
+        (Int, Available since 待发布) Trigger duration in seconds.
         """
         return pulumi.get(self, "duration_secs")
+
+    @_builtins.property
+    @pulumi.getter(name="enableSeveritySuppression")
+    def enable_severity_suppression(self) -> _builtins.bool:
+        """
+        (Bool, Available since 待发布) Whether highest-severity suppression is enabled for a UModel metric-set multi or Prometheus multi condition.
+        """
+        return pulumi.get(self, "enable_severity_suppression")
 
     @_builtins.property
     @pulumi.getter(name="escalationType")
     def escalation_type(self) -> _builtins.str:
         """
-        The escalation policy type (type=CLOUD_MONITORING).
+        (String) The escalation policy type for a Cloud Monitoring condition.
         """
         return pulumi.get(self, "escalation_type")
 
@@ -6556,7 +9373,7 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter(name="legacyRaw")
     def legacy_raw(self) -> _builtins.str:
         """
-        The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
         """
         return pulumi.get(self, "legacy_raw")
 
@@ -6564,15 +9381,87 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter(name="legacyType")
     def legacy_type(self) -> _builtins.str:
         """
-        Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
         """
         return pulumi.get(self, "legacy_type")
+
+    @_builtins.property
+    @pulumi.getter(name="matchField")
+    def match_field(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+        """
+        return pulumi.get(self, "match_field")
+
+    @_builtins.property
+    @pulumi.getter(name="matchOperator")
+    def match_operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+        """
+        return pulumi.get(self, "match_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="matchValue")
+    def match_value(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+        """
+        return pulumi.get(self, "match_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child upper range bound.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child lower range bound.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataAlertLevel")
+    def no_data_alert_level(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS no-data alert level.
+        """
+        return pulumi.get(self, "no_data_alert_level")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataAlertSeverity")
+    def no_data_alert_severity(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Prometheus no-data alert severity.
+        """
+        return pulumi.get(self, "no_data_alert_severity")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataAppendValue")
+    def no_data_append_value(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) APM no-data append value.
+        """
+        return pulumi.get(self, "no_data_append_value")
+
+    @_builtins.property
+    @pulumi.getter(name="noDataDurationSecs")
+    def no_data_duration_secs(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Reserved no-data duration.
+        """
+        return pulumi.get(self, "no_data_duration_secs")
 
     @_builtins.property
     @pulumi.getter(name="noDataPolicy")
     def no_data_policy(self) -> _builtins.str:
         """
-        No-data processing policy (type=CLOUD_MONITORING).
+        (String) No-data processing policy.
         """
         return pulumi.get(self, "no_data_policy")
 
@@ -6580,7 +9469,7 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        Label filter operator.
+        (String, Available since 待发布) Label comparison operator.
         """
         return pulumi.get(self, "operator")
 
@@ -6596,15 +9485,23 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter
     def relation(self) -> _builtins.str:
         """
-        The logical relationship between conditions (type=APM_COMPOSITE).
+        (String) The logical relationship between multiple metrics.
         """
         return pulumi.get(self, "relation")
 
     @_builtins.property
     @pulumi.getter
+    def sensitivity(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Child dynamic-baseline sensitivity.
+        """
+        return pulumi.get(self, "sensitivity")
+
+    @_builtins.property
+    @pulumi.getter
     def severity(self) -> _builtins.str:
         """
-        Severity Level.
+        (String, Available since 待发布) Trigger severity level.
         """
         return pulumi.get(self, "severity")
 
@@ -6620,7 +9517,7 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.float:
         """
-        Threshold.
+        (Float, Available since 待发布) Child numeric threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -6628,15 +9525,23 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter(name="thresholdLists")
     def threshold_lists(self) -> Sequence['outputs.GetAlertRulesV2RuleConditionConfigThresholdListResult']:
         """
-        Multi-severity threshold list (used when UMODEL_METRICSET is specified).
+        (List) Multi-severity threshold list for an APM simple condition.
         """
         return pulumi.get(self, "threshold_lists")
 
     @_builtins.property
     @pulumi.getter
+    def triggers(self) -> Sequence['outputs.GetAlertRulesV2RuleConditionConfigTriggerResult']:
+        """
+        (List, Available since 待发布) Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. See `triggers` below.
+        """
+        return pulumi.get(self, "triggers")
+
+    @_builtins.property
+    @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type.
+        (String) The scheduling type.
         """
         return pulumi.get(self, "type")
 
@@ -6644,7 +9549,7 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter(name="yoyTimeUnit")
     def yoy_time_unit(self) -> _builtins.str:
         """
-        Year-over-year time unit.
+        (String) Year-over-year time unit.
         """
         return pulumi.get(self, "yoy_time_unit")
 
@@ -6652,7 +9557,7 @@ class GetAlertRulesV2RuleConditionConfigResult(dict):
     @pulumi.getter(name="yoyTimeValue")
     def yoy_time_value(self) -> _builtins.int:
         """
-        Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+        (Int) Year-over-year time value.
         """
         return pulumi.get(self, "yoy_time_value")
 
@@ -6666,11 +9571,11 @@ class GetAlertRulesV2RuleConditionConfigCompareListResult(dict):
                  yoy_time_unit: _builtins.str,
                  yoy_time_value: _builtins.int):
         """
-        :param _builtins.str aggregate: Aggregation Function.
-        :param _builtins.str operator: Label filter operator.
-        :param _builtins.float threshold: Threshold.
-        :param _builtins.str yoy_time_unit: Year-over-year time unit.
-        :param _builtins.int yoy_time_value: Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+        :param _builtins.str aggregate: (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
+        :param _builtins.float threshold: (Float, Available since 待发布) Child numeric threshold.
+        :param _builtins.str yoy_time_unit: (String) Year-over-year time unit.
+        :param _builtins.int yoy_time_value: (Int) Year-over-year time value.
         """
         pulumi.set(__self__, "aggregate", aggregate)
         pulumi.set(__self__, "operator", operator)
@@ -6682,7 +9587,7 @@ class GetAlertRulesV2RuleConditionConfigCompareListResult(dict):
     @pulumi.getter
     def aggregate(self) -> _builtins.str:
         """
-        Aggregation Function.
+        (String, Available since 待发布) UModel metric-set or log-set aggregation function.
         """
         return pulumi.get(self, "aggregate")
 
@@ -6690,7 +9595,7 @@ class GetAlertRulesV2RuleConditionConfigCompareListResult(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        Label filter operator.
+        (String, Available since 待发布) Label comparison operator.
         """
         return pulumi.get(self, "operator")
 
@@ -6698,7 +9603,7 @@ class GetAlertRulesV2RuleConditionConfigCompareListResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.float:
         """
-        Threshold.
+        (Float, Available since 待发布) Child numeric threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -6706,7 +9611,7 @@ class GetAlertRulesV2RuleConditionConfigCompareListResult(dict):
     @pulumi.getter(name="yoyTimeUnit")
     def yoy_time_unit(self) -> _builtins.str:
         """
-        Year-over-year time unit.
+        (String) Year-over-year time unit.
         """
         return pulumi.get(self, "yoy_time_unit")
 
@@ -6714,7 +9619,7 @@ class GetAlertRulesV2RuleConditionConfigCompareListResult(dict):
     @pulumi.getter(name="yoyTimeValue")
     def yoy_time_value(self) -> _builtins.int:
         """
-        Year-over-Year Time Value (Effective only when type=APM_SIMPLE and operator=YOY_UP or YOY_DOWN).
+        (Int) Year-over-year time value.
         """
         return pulumi.get(self, "yoy_time_value")
 
@@ -6728,9 +9633,9 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationResult(dict):
                  times: _builtins.int):
         """
         :param Sequence['GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationArgs'] escalations: Trigger Condition List.
-        :param _builtins.str relation: The logical relationship between conditions (type=APM_COMPOSITE).
-        :param _builtins.str severity: Severity Level.
-        :param _builtins.int times: Consecutive Trigger Count.
+        :param _builtins.str relation: (String) The logical relationship between multiple metrics.
+        :param _builtins.str severity: (String, Available since 待发布) Trigger severity level.
+        :param _builtins.int times: (Int) Consecutive Trigger Count.
         """
         pulumi.set(__self__, "escalations", escalations)
         pulumi.set(__self__, "relation", relation)
@@ -6749,7 +9654,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationResult(dict):
     @pulumi.getter
     def relation(self) -> _builtins.str:
         """
-        The logical relationship between conditions (type=APM_COMPOSITE).
+        (String) The logical relationship between multiple metrics.
         """
         return pulumi.get(self, "relation")
 
@@ -6757,7 +9662,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationResult(dict):
     @pulumi.getter
     def severity(self) -> _builtins.str:
         """
-        Severity Level.
+        (String, Available since 待发布) Trigger severity level.
         """
         return pulumi.get(self, "severity")
 
@@ -6765,7 +9670,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        Consecutive Trigger Count.
+        (Int) Consecutive Trigger Count.
         """
         return pulumi.get(self, "times")
 
@@ -6780,12 +9685,12 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult(dict
                  statistics: _builtins.str,
                  threshold: _builtins.str):
         """
-        :param _builtins.str comparison_operator: Comparison Operator.
-        :param _builtins.str metric_name: Metric Name.
-        :param _builtins.int period: Collection Period (Seconds).
-        :param _builtins.str pre_condition: Precondition.
-        :param _builtins.str statistics: Statistical Method.
-        :param _builtins.str threshold: Threshold.
+        :param _builtins.str comparison_operator: (String) Comparison Operator.
+        :param _builtins.str metric_name: (String) Metric Name.
+        :param _builtins.int period: (Int) Collection Period (Seconds).
+        :param _builtins.str pre_condition: (String) Precondition.
+        :param _builtins.str statistics: (String) Statistical Method.
+        :param _builtins.str threshold: (Float, Available since 待发布) Child numeric threshold.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "metric_name", metric_name)
@@ -6798,7 +9703,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult(dict
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        Comparison Operator.
+        (String) Comparison Operator.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -6806,7 +9711,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult(dict
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        Metric Name.
+        (String) Metric Name.
         """
         return pulumi.get(self, "metric_name")
 
@@ -6814,7 +9719,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult(dict
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        Collection Period (Seconds).
+        (Int) Collection Period (Seconds).
         """
         return pulumi.get(self, "period")
 
@@ -6822,7 +9727,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult(dict
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> _builtins.str:
         """
-        Precondition.
+        (String) Precondition.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -6830,7 +9735,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult(dict
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        Statistical Method.
+        (String) Statistical Method.
         """
         return pulumi.get(self, "statistics")
 
@@ -6838,7 +9743,7 @@ class GetAlertRulesV2RuleConditionConfigCompositeEscalationEscalationResult(dict
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        Threshold.
+        (Float, Available since 待发布) Child numeric threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -6850,9 +9755,9 @@ class GetAlertRulesV2RuleConditionConfigExpressEscalationResult(dict):
                  severity: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str raw_expression: Raw Expression.
-        :param _builtins.str severity: Severity Level.
-        :param _builtins.int times: Consecutive Trigger Count.
+        :param _builtins.str raw_expression: (String) Raw Expression.
+        :param _builtins.str severity: (String, Available since 待发布) Trigger severity level.
+        :param _builtins.int times: (Int) Consecutive Trigger Count.
         """
         pulumi.set(__self__, "raw_expression", raw_expression)
         pulumi.set(__self__, "severity", severity)
@@ -6862,7 +9767,7 @@ class GetAlertRulesV2RuleConditionConfigExpressEscalationResult(dict):
     @pulumi.getter(name="rawExpression")
     def raw_expression(self) -> _builtins.str:
         """
-        Raw Expression.
+        (String) Raw Expression.
         """
         return pulumi.get(self, "raw_expression")
 
@@ -6870,7 +9775,7 @@ class GetAlertRulesV2RuleConditionConfigExpressEscalationResult(dict):
     @pulumi.getter
     def severity(self) -> _builtins.str:
         """
-        Severity Level.
+        (String, Available since 待发布) Trigger severity level.
         """
         return pulumi.get(self, "severity")
 
@@ -6878,7 +9783,7 @@ class GetAlertRulesV2RuleConditionConfigExpressEscalationResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        Consecutive Trigger Count.
+        (Int) Consecutive Trigger Count.
         """
         return pulumi.get(self, "times")
 
@@ -6890,9 +9795,9 @@ class GetAlertRulesV2RuleConditionConfigPrometheusResult(dict):
                  severity: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str prom_ql: [Deprecated] Legacy PromQL field.
-        :param _builtins.str severity: Severity Level.
-        :param _builtins.int times: Consecutive Trigger Count.
+        :param _builtins.str prom_ql: (String) [Deprecated] Legacy PromQL field.
+        :param _builtins.str severity: (String, Available since 待发布) Trigger severity level.
+        :param _builtins.int times: (Int) Consecutive Trigger Count.
         """
         pulumi.set(__self__, "prom_ql", prom_ql)
         pulumi.set(__self__, "severity", severity)
@@ -6902,7 +9807,7 @@ class GetAlertRulesV2RuleConditionConfigPrometheusResult(dict):
     @pulumi.getter(name="promQl")
     def prom_ql(self) -> _builtins.str:
         """
-        [Deprecated] Legacy PromQL field.
+        (String) [Deprecated] Legacy PromQL field.
         """
         return pulumi.get(self, "prom_ql")
 
@@ -6910,7 +9815,7 @@ class GetAlertRulesV2RuleConditionConfigPrometheusResult(dict):
     @pulumi.getter
     def severity(self) -> _builtins.str:
         """
-        Severity Level.
+        (String, Available since 待发布) Trigger severity level.
         """
         return pulumi.get(self, "severity")
 
@@ -6918,7 +9823,7 @@ class GetAlertRulesV2RuleConditionConfigPrometheusResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        Consecutive Trigger Count.
+        (Int) Consecutive Trigger Count.
         """
         return pulumi.get(self, "times")
 
@@ -6931,8 +9836,8 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationResult(dict):
                  period: _builtins.int):
         """
         :param Sequence['GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationArgs'] escalations: Trigger Condition List.
-        :param _builtins.str metric_name: Metric Name.
-        :param _builtins.int period: Collection Period (Seconds).
+        :param _builtins.str metric_name: (String) Metric Name.
+        :param _builtins.int period: (Int) Collection Period (Seconds).
         """
         pulumi.set(__self__, "escalations", escalations)
         pulumi.set(__self__, "metric_name", metric_name)
@@ -6950,7 +9855,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationResult(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        Metric Name.
+        (String) Metric Name.
         """
         return pulumi.get(self, "metric_name")
 
@@ -6958,7 +9863,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        Collection Period (Seconds).
+        (Int) Collection Period (Seconds).
         """
         return pulumi.get(self, "period")
 
@@ -6973,12 +9878,12 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str comparison_operator: Comparison Operator.
-        :param _builtins.str pre_condition: Precondition.
-        :param _builtins.str severity: Severity Level.
-        :param _builtins.str statistics: Statistical Method.
-        :param _builtins.str threshold: Threshold.
-        :param _builtins.int times: Consecutive Trigger Count.
+        :param _builtins.str comparison_operator: (String) Comparison Operator.
+        :param _builtins.str pre_condition: (String) Precondition.
+        :param _builtins.str severity: (String, Available since 待发布) Trigger severity level.
+        :param _builtins.str statistics: (String) Statistical Method.
+        :param _builtins.str threshold: (Float, Available since 待发布) Child numeric threshold.
+        :param _builtins.int times: (Int) Consecutive Trigger Count.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "pre_condition", pre_condition)
@@ -6991,7 +9896,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        Comparison Operator.
+        (String) Comparison Operator.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -6999,7 +9904,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult(dict):
     @pulumi.getter(name="preCondition")
     def pre_condition(self) -> _builtins.str:
         """
-        Precondition.
+        (String) Precondition.
         """
         return pulumi.get(self, "pre_condition")
 
@@ -7007,7 +9912,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult(dict):
     @pulumi.getter
     def severity(self) -> _builtins.str:
         """
-        Severity Level.
+        (String, Available since 待发布) Trigger severity level.
         """
         return pulumi.get(self, "severity")
 
@@ -7015,7 +9920,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        Statistical Method.
+        (String) Statistical Method.
         """
         return pulumi.get(self, "statistics")
 
@@ -7023,7 +9928,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        Threshold.
+        (Float, Available since 待发布) Child numeric threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -7031,7 +9936,7 @@ class GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalationResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        Consecutive Trigger Count.
+        (Int) Consecutive Trigger Count.
         """
         return pulumi.get(self, "times")
 
@@ -7042,8 +9947,8 @@ class GetAlertRulesV2RuleConditionConfigThresholdListResult(dict):
                  severity: _builtins.str,
                  threshold: _builtins.float):
         """
-        :param _builtins.str severity: Severity Level.
-        :param _builtins.float threshold: Threshold.
+        :param _builtins.str severity: (String, Available since 待发布) Trigger severity level.
+        :param _builtins.float threshold: (Float, Available since 待发布) Child numeric threshold.
         """
         pulumi.set(__self__, "severity", severity)
         pulumi.set(__self__, "threshold", threshold)
@@ -7052,7 +9957,7 @@ class GetAlertRulesV2RuleConditionConfigThresholdListResult(dict):
     @pulumi.getter
     def severity(self) -> _builtins.str:
         """
-        Severity Level.
+        (String, Available since 待发布) Trigger severity level.
         """
         return pulumi.get(self, "severity")
 
@@ -7060,7 +9965,307 @@ class GetAlertRulesV2RuleConditionConfigThresholdListResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.float:
         """
-        Threshold.
+        (Float, Available since 待发布) Child numeric threshold.
+        """
+        return pulumi.get(self, "threshold")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleConditionConfigTriggerResult(dict):
+    def __init__(__self__, *,
+                 condition: _builtins.str,
+                 conditions: Sequence['outputs.GetAlertRulesV2RuleConditionConfigTriggerConditionResult'],
+                 count_condition: _builtins.str,
+                 count_operator: _builtins.str,
+                 count_threshold: _builtins.int,
+                 duration_secs: _builtins.int,
+                 expression_type: _builtins.str,
+                 logic_operator: _builtins.str,
+                 match_field: _builtins.str,
+                 match_operator: _builtins.str,
+                 match_value: _builtins.str,
+                 max: _builtins.float,
+                 min: _builtins.float,
+                 operator: _builtins.str,
+                 query_name: _builtins.str,
+                 severity: _builtins.str,
+                 threshold: _builtins.float):
+        """
+        :param _builtins.str condition: (String, Available since 待发布) SLS match expression.
+        :param Sequence['GetAlertRulesV2RuleConditionConfigTriggerConditionArgs'] conditions: (List, Available since 待发布) Join conditions. See `conditions` below.
+        :param _builtins.str count_condition: (String, Available since 待发布) Count match expression used by SLS trigger cases.
+        :param _builtins.str count_operator: (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+        :param _builtins.int count_threshold: (Int, Available since 待发布) Optional SLS match-count threshold.
+        :param _builtins.int duration_secs: (Int, Available since 待发布) Trigger duration in seconds.
+        :param _builtins.str expression_type: (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+        :param _builtins.str logic_operator: (String, Available since 待发布) Logical operator for a multi `COMPOSITE` trigger.
+        :param _builtins.str match_field: (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+        :param _builtins.str match_operator: (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+        :param _builtins.str match_value: (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+        :param _builtins.float max: (Float, Available since 待发布) Child upper range bound.
+        :param _builtins.float min: (Float, Available since 待发布) Child lower range bound.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
+        :param _builtins.str query_name: (String, Available since 待发布) Query name referenced by the child condition.
+        :param _builtins.str severity: (String, Available since 待发布) Trigger severity level.
+        :param _builtins.float threshold: (Float, Available since 待发布) Child numeric threshold.
+        """
+        pulumi.set(__self__, "condition", condition)
+        pulumi.set(__self__, "conditions", conditions)
+        pulumi.set(__self__, "count_condition", count_condition)
+        pulumi.set(__self__, "count_operator", count_operator)
+        pulumi.set(__self__, "count_threshold", count_threshold)
+        pulumi.set(__self__, "duration_secs", duration_secs)
+        pulumi.set(__self__, "expression_type", expression_type)
+        pulumi.set(__self__, "logic_operator", logic_operator)
+        pulumi.set(__self__, "match_field", match_field)
+        pulumi.set(__self__, "match_operator", match_operator)
+        pulumi.set(__self__, "match_value", match_value)
+        pulumi.set(__self__, "max", max)
+        pulumi.set(__self__, "min", min)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "query_name", query_name)
+        pulumi.set(__self__, "severity", severity)
+        pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter
+    def condition(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS match expression.
+        """
+        return pulumi.get(self, "condition")
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Sequence['outputs.GetAlertRulesV2RuleConditionConfigTriggerConditionResult']:
+        """
+        (List, Available since 待发布) Join conditions. See `conditions` below.
+        """
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter(name="countCondition")
+    def count_condition(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Count match expression used by SLS trigger cases.
+        """
+        return pulumi.get(self, "count_condition")
+
+    @_builtins.property
+    @pulumi.getter(name="countOperator")
+    def count_operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS count comparison operator returned for compatibility.
+        """
+        return pulumi.get(self, "count_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="countThreshold")
+    def count_threshold(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Optional SLS match-count threshold.
+        """
+        return pulumi.get(self, "count_threshold")
+
+    @_builtins.property
+    @pulumi.getter(name="durationSecs")
+    def duration_secs(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Trigger duration in seconds.
+        """
+        return pulumi.get(self, "duration_secs")
+
+    @_builtins.property
+    @pulumi.getter(name="expressionType")
+    def expression_type(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+        """
+        return pulumi.get(self, "expression_type")
+
+    @_builtins.property
+    @pulumi.getter(name="logicOperator")
+    def logic_operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Logical operator for a multi `COMPOSITE` trigger.
+        """
+        return pulumi.get(self, "logic_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="matchField")
+    def match_field(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS match field returned for compatibility.
+        """
+        return pulumi.get(self, "match_field")
+
+    @_builtins.property
+    @pulumi.getter(name="matchOperator")
+    def match_operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS match operator returned for compatibility.
+        """
+        return pulumi.get(self, "match_operator")
+
+    @_builtins.property
+    @pulumi.getter(name="matchValue")
+    def match_value(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Deprecated SLS match value returned for compatibility.
+        """
+        return pulumi.get(self, "match_value")
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child upper range bound.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child lower range bound.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Label comparison operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter(name="queryName")
+    def query_name(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Query name referenced by the child condition.
+        """
+        return pulumi.get(self, "query_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def severity(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Trigger severity level.
+        """
+        return pulumi.get(self, "severity")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child numeric threshold.
+        """
+        return pulumi.get(self, "threshold")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleConditionConfigTriggerConditionResult(dict):
+    def __init__(__self__, *,
+                 abs_deviation: _builtins.float,
+                 baseline_period: _builtins.str,
+                 expression_type: _builtins.str,
+                 max: _builtins.float,
+                 min: _builtins.float,
+                 operator: _builtins.str,
+                 query_name: _builtins.str,
+                 sensitivity: _builtins.str,
+                 threshold: _builtins.float):
+        """
+        :param _builtins.float abs_deviation: (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+        :param _builtins.str baseline_period: (String, Available since 待发布) Child dynamic-baseline period.
+        :param _builtins.str expression_type: (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+        :param _builtins.float max: (Float, Available since 待发布) Child upper range bound.
+        :param _builtins.float min: (Float, Available since 待发布) Child lower range bound.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
+        :param _builtins.str query_name: (String, Available since 待发布) Query name referenced by the child condition.
+        :param _builtins.str sensitivity: (String, Available since 待发布) Child dynamic-baseline sensitivity.
+        :param _builtins.float threshold: (Float, Available since 待发布) Child numeric threshold.
+        """
+        pulumi.set(__self__, "abs_deviation", abs_deviation)
+        pulumi.set(__self__, "baseline_period", baseline_period)
+        pulumi.set(__self__, "expression_type", expression_type)
+        pulumi.set(__self__, "max", max)
+        pulumi.set(__self__, "min", min)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "query_name", query_name)
+        pulumi.set(__self__, "sensitivity", sensitivity)
+        pulumi.set(__self__, "threshold", threshold)
+
+    @_builtins.property
+    @pulumi.getter(name="absDeviation")
+    def abs_deviation(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child dynamic-baseline absolute deviation dead zone.
+        """
+        return pulumi.get(self, "abs_deviation")
+
+    @_builtins.property
+    @pulumi.getter(name="baselinePeriod")
+    def baseline_period(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Child dynamic-baseline period.
+        """
+        return pulumi.get(self, "baseline_period")
+
+    @_builtins.property
+    @pulumi.getter(name="expressionType")
+    def expression_type(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Child expression model, normally `SIMPLE`.
+        """
+        return pulumi.get(self, "expression_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def max(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child upper range bound.
+        """
+        return pulumi.get(self, "max")
+
+    @_builtins.property
+    @pulumi.getter
+    def min(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child lower range bound.
+        """
+        return pulumi.get(self, "min")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Label comparison operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter(name="queryName")
+    def query_name(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Query name referenced by the child condition.
+        """
+        return pulumi.get(self, "query_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def sensitivity(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Child dynamic-baseline sensitivity.
+        """
+        return pulumi.get(self, "sensitivity")
+
+    @_builtins.property
+    @pulumi.getter
+    def threshold(self) -> _builtins.float:
+        """
+        (Float, Available since 待发布) Child numeric threshold.
         """
         return pulumi.get(self, "threshold")
 
@@ -7072,28 +10277,34 @@ class GetAlertRulesV2RuleDatasourceConfigResult(dict):
                  legacy_raw: _builtins.str,
                  legacy_type: _builtins.str,
                  product_category: _builtins.str,
+                 project: _builtins.str,
                  region_id: _builtins.str,
+                 stores: Sequence['outputs.GetAlertRulesV2RuleDatasourceConfigStoreResult'],
                  type: _builtins.str):
         """
-        :param _builtins.str instance_id: The Prometheus instance ID.
-        :param _builtins.str legacy_raw: The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
-        :param _builtins.str legacy_type: Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
-        :param _builtins.str product_category: The cloud service category.
-        :param _builtins.str region_id: The region ID.
-        :param _builtins.str type: The scheduling type.
+        :param _builtins.str instance_id: (String) The Prometheus instance ID.
+        :param _builtins.str legacy_raw: (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        :param _builtins.str legacy_type: (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        :param _builtins.str product_category: (String, Available since 待发布) Observed resource product category.
+        :param _builtins.str project: (String, Available since 待发布) SLS project name.
+        :param _builtins.str region_id: (String) The region ID.
+        :param Sequence['GetAlertRulesV2RuleDatasourceConfigStoreArgs'] stores: (List, Available since 待发布) Ordered SLS stores. See `stores` below.
+        :param _builtins.str type: (String) The scheduling type.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "legacy_raw", legacy_raw)
         pulumi.set(__self__, "legacy_type", legacy_type)
         pulumi.set(__self__, "product_category", product_category)
+        pulumi.set(__self__, "project", project)
         pulumi.set(__self__, "region_id", region_id)
+        pulumi.set(__self__, "stores", stores)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The Prometheus instance ID.
+        (String) The Prometheus instance ID.
         """
         return pulumi.get(self, "instance_id")
 
@@ -7101,7 +10312,7 @@ class GetAlertRulesV2RuleDatasourceConfigResult(dict):
     @pulumi.getter(name="legacyRaw")
     def legacy_raw(self) -> _builtins.str:
         """
-        The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
         """
         return pulumi.get(self, "legacy_raw")
 
@@ -7109,7 +10320,7 @@ class GetAlertRulesV2RuleDatasourceConfigResult(dict):
     @pulumi.getter(name="legacyType")
     def legacy_type(self) -> _builtins.str:
         """
-        Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
         """
         return pulumi.get(self, "legacy_type")
 
@@ -7117,25 +10328,70 @@ class GetAlertRulesV2RuleDatasourceConfigResult(dict):
     @pulumi.getter(name="productCategory")
     def product_category(self) -> _builtins.str:
         """
-        The cloud service category.
+        (String, Available since 待发布) Observed resource product category.
         """
         return pulumi.get(self, "product_category")
+
+    @_builtins.property
+    @pulumi.getter
+    def project(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS project name.
+        """
+        return pulumi.get(self, "project")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
     @_builtins.property
     @pulumi.getter
+    def stores(self) -> Sequence['outputs.GetAlertRulesV2RuleDatasourceConfigStoreResult']:
+        """
+        (List, Available since 待发布) Ordered SLS stores. See `stores` below.
+        """
+        return pulumi.get(self, "stores")
+
+    @_builtins.property
+    @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type.
+        (String) The scheduling type.
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleDatasourceConfigStoreResult(dict):
+    def __init__(__self__, *,
+                 store: _builtins.str,
+                 store_type: _builtins.str):
+        """
+        :param _builtins.str store: (String, Available since 待发布) SLS store name.
+        :param _builtins.str store_type: (String, Available since 待发布) SLS store type. Valid values: `LOG` and `METRIC`.
+        """
+        pulumi.set(__self__, "store", store)
+        pulumi.set(__self__, "store_type", store_type)
+
+    @_builtins.property
+    @pulumi.getter
+    def store(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS store name.
+        """
+        return pulumi.get(self, "store")
+
+    @_builtins.property
+    @pulumi.getter(name="storeType")
+    def store_type(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS store type. Valid values: `LOG` and `METRIC`.
+        """
+        return pulumi.get(self, "store_type")
 
 
 @pulumi.output_type
@@ -7150,14 +10406,14 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
                  type: _builtins.str,
                  utc_offset: _builtins.str):
         """
-        :param Sequence[_builtins.int] active_days: The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
-        :param _builtins.str active_end_time: The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
-        :param _builtins.str active_start_time: The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+        :param Sequence[_builtins.int] active_days: (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+        :param _builtins.str active_end_time: (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+        :param _builtins.str active_start_time: (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
         :param Sequence['GetAlertRulesV2RuleNotifyConfigChannelArgs'] channels: List of notification channels (type=DIRECT_NOTIFY).
-        :param Sequence[_builtins.str] notify_strategies: List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
-        :param _builtins.int silence_time_secs: The channel silence period in seconds (type=DIRECT_NOTIFY).
-        :param _builtins.str type: The scheduling type.
-        :param _builtins.str utc_offset: UTC time zone offset (type=DIRECT_NOTIFY).
+        :param Sequence[_builtins.str] notify_strategies: (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+        :param _builtins.int silence_time_secs: (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
+        :param _builtins.str type: (String) The scheduling type.
+        :param _builtins.str utc_offset: (String) UTC time zone offset (type=DIRECT_NOTIFY).
         """
         pulumi.set(__self__, "active_days", active_days)
         pulumi.set(__self__, "active_end_time", active_end_time)
@@ -7172,7 +10428,7 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
     @pulumi.getter(name="activeDays")
     def active_days(self) -> Sequence[_builtins.int]:
         """
-        The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
+        (List) The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY).
         """
         return pulumi.get(self, "active_days")
 
@@ -7180,7 +10436,7 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
     @pulumi.getter(name="activeEndTime")
     def active_end_time(self) -> _builtins.str:
         """
-        The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+        (String) The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
         """
         return pulumi.get(self, "active_end_time")
 
@@ -7188,7 +10444,7 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
     @pulumi.getter(name="activeStartTime")
     def active_start_time(self) -> _builtins.str:
         """
-        The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
+        (String) The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY).
         """
         return pulumi.get(self, "active_start_time")
 
@@ -7204,7 +10460,7 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
     @pulumi.getter(name="notifyStrategies")
     def notify_strategies(self) -> Sequence[_builtins.str]:
         """
-        List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
+        (List) List of notification policy IDs (type=NOTIFY_POLICY, up to 1 for the current business).
         """
         return pulumi.get(self, "notify_strategies")
 
@@ -7212,7 +10468,7 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
     @pulumi.getter(name="silenceTimeSecs")
     def silence_time_secs(self) -> _builtins.int:
         """
-        The channel silence period in seconds (type=DIRECT_NOTIFY).
+        (Int) The channel silence period in seconds (type=DIRECT_NOTIFY).
         """
         return pulumi.get(self, "silence_time_secs")
 
@@ -7220,7 +10476,7 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type.
+        (String) The scheduling type.
         """
         return pulumi.get(self, "type")
 
@@ -7228,7 +10484,7 @@ class GetAlertRulesV2RuleNotifyConfigResult(dict):
     @pulumi.getter(name="utcOffset")
     def utc_offset(self) -> _builtins.str:
         """
-        UTC time zone offset (type=DIRECT_NOTIFY).
+        (String) UTC time zone offset (type=DIRECT_NOTIFY).
         """
         return pulumi.get(self, "utc_offset")
 
@@ -7239,8 +10495,8 @@ class GetAlertRulesV2RuleNotifyConfigChannelResult(dict):
                  identifiers: Sequence[_builtins.str],
                  type: _builtins.str):
         """
-        :param Sequence[_builtins.str] identifiers: List of channel identifiers.
-        :param _builtins.str type: The scheduling type.
+        :param Sequence[_builtins.str] identifiers: (List) List of channel identifiers.
+        :param _builtins.str type: (String) The scheduling type.
         """
         pulumi.set(__self__, "identifiers", identifiers)
         pulumi.set(__self__, "type", type)
@@ -7249,7 +10505,7 @@ class GetAlertRulesV2RuleNotifyConfigChannelResult(dict):
     @pulumi.getter
     def identifiers(self) -> Sequence[_builtins.str]:
         """
-        List of channel identifiers.
+        (List) List of channel identifiers.
         """
         return pulumi.get(self, "identifiers")
 
@@ -7257,14 +10513,88 @@ class GetAlertRulesV2RuleNotifyConfigChannelResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type.
+        (String) The scheduling type.
         """
         return pulumi.get(self, "type")
 
 
 @pulumi.output_type
+class GetAlertRulesV2RuleObserveResourceConfigResult(dict):
+    def __init__(__self__, *,
+                 entity_domain: _builtins.str,
+                 entity_type: _builtins.str,
+                 namespace: _builtins.str,
+                 product_category: _builtins.str,
+                 relation_type: _builtins.str,
+                 resources: Sequence[_builtins.str]):
+        """
+        :param _builtins.str entity_domain: (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+        :param _builtins.str entity_type: (String) Entity type (type=UMODEL_METRICSET_QUERY).
+        :param _builtins.str namespace: (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+        :param _builtins.str product_category: (String, Available since 待发布) Observed resource product category.
+        :param _builtins.str relation_type: (String) Resource association type (type=CLOUD_MONITORING_QUERY).
+        :param Sequence[_builtins.str] resources: (List, Available since 待发布) Ordered observed resource IDs.
+        """
+        pulumi.set(__self__, "entity_domain", entity_domain)
+        pulumi.set(__self__, "entity_type", entity_type)
+        pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "product_category", product_category)
+        pulumi.set(__self__, "relation_type", relation_type)
+        pulumi.set(__self__, "resources", resources)
+
+    @_builtins.property
+    @pulumi.getter(name="entityDomain")
+    def entity_domain(self) -> _builtins.str:
+        """
+        (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+        """
+        return pulumi.get(self, "entity_domain")
+
+    @_builtins.property
+    @pulumi.getter(name="entityType")
+    def entity_type(self) -> _builtins.str:
+        """
+        (String) Entity type (type=UMODEL_METRICSET_QUERY).
+        """
+        return pulumi.get(self, "entity_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def namespace(self) -> _builtins.str:
+        """
+        (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+        """
+        return pulumi.get(self, "namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="productCategory")
+    def product_category(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Observed resource product category.
+        """
+        return pulumi.get(self, "product_category")
+
+    @_builtins.property
+    @pulumi.getter(name="relationType")
+    def relation_type(self) -> _builtins.str:
+        """
+        (String) Resource association type (type=CLOUD_MONITORING_QUERY).
+        """
+        return pulumi.get(self, "relation_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def resources(self) -> Sequence[_builtins.str]:
+        """
+        (List, Available since 待发布) Ordered observed resource IDs.
+        """
+        return pulumi.get(self, "resources")
+
+
+@pulumi.output_type
 class GetAlertRulesV2RuleQueryConfigResult(dict):
     def __init__(__self__, *,
+                 aggregate: _builtins.str,
                  dimensions: Sequence[Mapping[str, _builtins.str]],
                  enable_data_complete_check: _builtins.bool,
                  entity_domain: _builtins.str,
@@ -7273,40 +10603,56 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
                  entity_type: _builtins.str,
                  expr: _builtins.str,
                  filter_lists: Sequence['outputs.GetAlertRulesV2RuleQueryConfigFilterListResult'],
+                 group_field_lists: Sequence[_builtins.str],
                  group_id: _builtins.str,
+                 group_type: _builtins.str,
+                 joinings: Sequence['outputs.GetAlertRulesV2RuleQueryConfigJoiningResult'],
                  label_filters: Sequence['outputs.GetAlertRulesV2RuleQueryConfigLabelFilterResult'],
                  legacy_raw: _builtins.str,
                  legacy_type: _builtins.str,
+                 log_set: _builtins.str,
                  measure_lists: Sequence['outputs.GetAlertRulesV2RuleQueryConfigMeasureListResult'],
                  metric: _builtins.str,
                  metric_set: _builtins.str,
                  namespace: _builtins.str,
+                 offset_secs: _builtins.int,
                  prom_ql: _builtins.str,
+                 queries: Sequence['outputs.GetAlertRulesV2RuleQueryConfigQueryResult'],
                  relation_type: _builtins.str,
                  service_id_lists: Sequence[_builtins.str],
-                 type: _builtins.str):
+                 type: _builtins.str,
+                 window_secs: _builtins.int):
         """
-        :param Sequence[Mapping[str, _builtins.str]] dimensions: The dimension list (type=CLOUD_MONITORING_QUERY).
-        :param _builtins.bool enable_data_complete_check: Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
-        :param _builtins.str entity_domain: Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+        :param _builtins.str aggregate: (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+        :param Sequence[Mapping[str, _builtins.str]] dimensions: (List) The dimension list (type=CLOUD_MONITORING_QUERY).
+        :param _builtins.bool enable_data_complete_check: (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
+        :param _builtins.str entity_domain: (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
         :param Sequence['GetAlertRulesV2RuleQueryConfigEntityFieldArgs'] entity_fields: List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY).
         :param Sequence['GetAlertRulesV2RuleQueryConfigEntityFilterArgs'] entity_filters: The list of entity filter conditions (type=UMODEL_METRICSET_QUERY).
-        :param _builtins.str entity_type: Entity type (type=UMODEL_METRICSET_QUERY).
-        :param _builtins.str expr: Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+        :param _builtins.str entity_type: (String) Entity type (type=UMODEL_METRICSET_QUERY).
+        :param _builtins.str expr: (String, Available since 待发布) SLS or Prometheus multi-query expression.
         :param Sequence['GetAlertRulesV2RuleQueryConfigFilterListArgs'] filter_lists: The APM filter condition list (type=APM_MULTI_QUERY).
-        :param _builtins.str group_id: Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
-        :param Sequence['GetAlertRulesV2RuleQueryConfigLabelFilterArgs'] label_filters: List of label filter conditions (type=UMODEL_METRICSET_QUERY).
-        :param _builtins.str legacy_raw: The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
-        :param _builtins.str legacy_type: Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        :param Sequence[_builtins.str] group_field_lists: (List, Available since 待发布) Ordered SLS custom grouping field names returned when `group_type = "custom"`.
+        :param _builtins.str group_id: (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+        :param _builtins.str group_type: (String, Available since 待发布) SLS query grouping type.
+        :param Sequence['GetAlertRulesV2RuleQueryConfigJoiningArgs'] joinings: (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `joinings` below.
+        :param Sequence['GetAlertRulesV2RuleQueryConfigLabelFilterArgs'] label_filters: (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `label_filters` below.
+        :param _builtins.str legacy_raw: (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        :param _builtins.str legacy_type: (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        :param _builtins.str log_set: (String, Available since 待发布) UModel log-set name.
         :param Sequence['GetAlertRulesV2RuleQueryConfigMeasureListArgs'] measure_lists: APM measure configuration list (type=APM_MULTI_QUERY).
-        :param _builtins.str metric: Metric name (type=UMODEL_METRICSET_QUERY).
-        :param _builtins.str metric_set: Metric set name (type=UMODEL_METRICSET_QUERY).
-        :param _builtins.str namespace: CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
-        :param _builtins.str prom_ql: [Deprecated] Legacy PromQL field.
-        :param _builtins.str relation_type: Resource association type (type=CLOUD_MONITORING_QUERY).
-        :param Sequence[_builtins.str] service_id_lists: Application Service ID List (type=APM_MULTI_QUERY).
-        :param _builtins.str type: The scheduling type.
+        :param _builtins.str metric: (String, Available since 待发布) UModel metric name for a multi query.
+        :param _builtins.str metric_set: (String, Available since 待发布) UModel metric-set name for a multi query.
+        :param _builtins.str namespace: (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+        :param _builtins.int offset_secs: (Int, Available since 待发布) UModel query window offset in seconds.
+        :param _builtins.str prom_ql: (String) [Deprecated] Legacy PromQL field.
+        :param Sequence['GetAlertRulesV2RuleQueryConfigQueryArgs'] queries: (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `queries` below.
+        :param _builtins.str relation_type: (String) Resource association type (type=CLOUD_MONITORING_QUERY).
+        :param Sequence[_builtins.str] service_id_lists: (List) Application Service ID List (type=APM_MULTI_QUERY).
+        :param _builtins.str type: (String) The scheduling type.
+        :param _builtins.int window_secs: (Int) Query Time Window (Seconds).
         """
+        pulumi.set(__self__, "aggregate", aggregate)
         pulumi.set(__self__, "dimensions", dimensions)
         pulumi.set(__self__, "enable_data_complete_check", enable_data_complete_check)
         pulumi.set(__self__, "entity_domain", entity_domain)
@@ -7315,24 +10661,39 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
         pulumi.set(__self__, "entity_type", entity_type)
         pulumi.set(__self__, "expr", expr)
         pulumi.set(__self__, "filter_lists", filter_lists)
+        pulumi.set(__self__, "group_field_lists", group_field_lists)
         pulumi.set(__self__, "group_id", group_id)
+        pulumi.set(__self__, "group_type", group_type)
+        pulumi.set(__self__, "joinings", joinings)
         pulumi.set(__self__, "label_filters", label_filters)
         pulumi.set(__self__, "legacy_raw", legacy_raw)
         pulumi.set(__self__, "legacy_type", legacy_type)
+        pulumi.set(__self__, "log_set", log_set)
         pulumi.set(__self__, "measure_lists", measure_lists)
         pulumi.set(__self__, "metric", metric)
         pulumi.set(__self__, "metric_set", metric_set)
         pulumi.set(__self__, "namespace", namespace)
+        pulumi.set(__self__, "offset_secs", offset_secs)
         pulumi.set(__self__, "prom_ql", prom_ql)
+        pulumi.set(__self__, "queries", queries)
         pulumi.set(__self__, "relation_type", relation_type)
         pulumi.set(__self__, "service_id_lists", service_id_lists)
         pulumi.set(__self__, "type", type)
+        pulumi.set(__self__, "window_secs", window_secs)
+
+    @_builtins.property
+    @pulumi.getter
+    def aggregate(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) UModel metric-set or log-set aggregation function.
+        """
+        return pulumi.get(self, "aggregate")
 
     @_builtins.property
     @pulumi.getter
     def dimensions(self) -> Sequence[Mapping[str, _builtins.str]]:
         """
-        The dimension list (type=CLOUD_MONITORING_QUERY).
+        (List) The dimension list (type=CLOUD_MONITORING_QUERY).
         """
         return pulumi.get(self, "dimensions")
 
@@ -7340,7 +10701,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter(name="enableDataCompleteCheck")
     def enable_data_complete_check(self) -> _builtins.bool:
         """
-        Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY).
+        (Bool) Whether the data completeness check is enabled for `PROMETHEUS_SINGLE_QUERY` or `PROMETHEUS_MULTI_QUERY`.
         """
         return pulumi.get(self, "enable_data_complete_check")
 
@@ -7348,7 +10709,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter(name="entityDomain")
     def entity_domain(self) -> _builtins.str:
         """
-        Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
+        (String) Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY).
         """
         return pulumi.get(self, "entity_domain")
 
@@ -7372,7 +10733,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter(name="entityType")
     def entity_type(self) -> _builtins.str:
         """
-        Entity type (type=UMODEL_METRICSET_QUERY).
+        (String) Entity type (type=UMODEL_METRICSET_QUERY).
         """
         return pulumi.get(self, "entity_type")
 
@@ -7380,7 +10741,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter
     def expr(self) -> _builtins.str:
         """
-        Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field).
+        (String, Available since 待发布) SLS or Prometheus multi-query expression.
         """
         return pulumi.get(self, "expr")
 
@@ -7393,18 +10754,42 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
         return pulumi.get(self, "filter_lists")
 
     @_builtins.property
+    @pulumi.getter(name="groupFieldLists")
+    def group_field_lists(self) -> Sequence[_builtins.str]:
+        """
+        (List, Available since 待发布) Ordered SLS custom grouping field names returned when `group_type = "custom"`.
+        """
+        return pulumi.get(self, "group_field_lists")
+
+    @_builtins.property
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
+        (String) Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP).
         """
         return pulumi.get(self, "group_id")
+
+    @_builtins.property
+    @pulumi.getter(name="groupType")
+    def group_type(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS query grouping type.
+        """
+        return pulumi.get(self, "group_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def joinings(self) -> Sequence['outputs.GetAlertRulesV2RuleQueryConfigJoiningResult']:
+        """
+        (List, Available since 待发布) Positional SLS query joins. Index `0` joins queries `0` and `1`; index `1` joins queries `1` and `2`. See `joinings` below.
+        """
+        return pulumi.get(self, "joinings")
 
     @_builtins.property
     @pulumi.getter(name="labelFilters")
     def label_filters(self) -> Sequence['outputs.GetAlertRulesV2RuleQueryConfigLabelFilterResult']:
         """
-        List of label filter conditions (type=UMODEL_METRICSET_QUERY).
+        (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `label_filters` below.
         """
         return pulumi.get(self, "label_filters")
 
@@ -7412,7 +10797,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter(name="legacyRaw")
     def legacy_raw(self) -> _builtins.str:
         """
-        The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
+        (String) The raw V1 query JSON string returned when type=UNKNOWN_QUERY and parsing fails.
         """
         return pulumi.get(self, "legacy_raw")
 
@@ -7420,9 +10805,17 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter(name="legacyType")
     def legacy_type(self) -> _builtins.str:
         """
-        Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
+        (String) Returned when type=UNKNOWN_QUERY, indicating that this rule cannot be edited through the new API.
         """
         return pulumi.get(self, "legacy_type")
+
+    @_builtins.property
+    @pulumi.getter(name="logSet")
+    def log_set(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) UModel log-set name.
+        """
+        return pulumi.get(self, "log_set")
 
     @_builtins.property
     @pulumi.getter(name="measureLists")
@@ -7436,7 +10829,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter
     def metric(self) -> _builtins.str:
         """
-        Metric name (type=UMODEL_METRICSET_QUERY).
+        (String, Available since 待发布) UModel metric name for a multi query.
         """
         return pulumi.get(self, "metric")
 
@@ -7444,7 +10837,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter(name="metricSet")
     def metric_set(self) -> _builtins.str:
         """
-        Metric set name (type=UMODEL_METRICSET_QUERY).
+        (String, Available since 待发布) UModel metric-set name for a multi query.
         """
         return pulumi.get(self, "metric_set")
 
@@ -7452,23 +10845,39 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
+        (String) CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY).
         """
         return pulumi.get(self, "namespace")
+
+    @_builtins.property
+    @pulumi.getter(name="offsetSecs")
+    def offset_secs(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) UModel query window offset in seconds.
+        """
+        return pulumi.get(self, "offset_secs")
 
     @_builtins.property
     @pulumi.getter(name="promQl")
     def prom_ql(self) -> _builtins.str:
         """
-        [Deprecated] Legacy PromQL field.
+        (String) [Deprecated] Legacy PromQL field.
         """
         return pulumi.get(self, "prom_ql")
+
+    @_builtins.property
+    @pulumi.getter
+    def queries(self) -> Sequence['outputs.GetAlertRulesV2RuleQueryConfigQueryResult']:
+        """
+        (List, Available since 待发布) SLS positional subqueries or named Prometheus/UModel metric-set multi queries. See `queries` below.
+        """
+        return pulumi.get(self, "queries")
 
     @_builtins.property
     @pulumi.getter(name="relationType")
     def relation_type(self) -> _builtins.str:
         """
-        Resource association type (type=CLOUD_MONITORING_QUERY).
+        (String) Resource association type (type=CLOUD_MONITORING_QUERY).
         """
         return pulumi.get(self, "relation_type")
 
@@ -7476,7 +10885,7 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter(name="serviceIdLists")
     def service_id_lists(self) -> Sequence[_builtins.str]:
         """
-        Application Service ID List (type=APM_MULTI_QUERY).
+        (List) Application Service ID List (type=APM_MULTI_QUERY).
         """
         return pulumi.get(self, "service_id_lists")
 
@@ -7484,9 +10893,17 @@ class GetAlertRulesV2RuleQueryConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type.
+        (String) The scheduling type.
         """
         return pulumi.get(self, "type")
+
+    @_builtins.property
+    @pulumi.getter(name="windowSecs")
+    def window_secs(self) -> _builtins.int:
+        """
+        (Int) Query Time Window (Seconds).
+        """
+        return pulumi.get(self, "window_secs")
 
 
 @pulumi.output_type
@@ -7495,8 +10912,8 @@ class GetAlertRulesV2RuleQueryConfigEntityFieldResult(dict):
                  field: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field: The entity filter field name.
-        :param _builtins.str value: Label value.
+        :param _builtins.str field: (String) The entity filter field name.
+        :param _builtins.str value: (String, Available since 待发布) Label value.
         """
         pulumi.set(__self__, "field", field)
         pulumi.set(__self__, "value", value)
@@ -7505,7 +10922,7 @@ class GetAlertRulesV2RuleQueryConfigEntityFieldResult(dict):
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        The entity filter field name.
+        (String) The entity filter field name.
         """
         return pulumi.get(self, "field")
 
@@ -7513,7 +10930,7 @@ class GetAlertRulesV2RuleQueryConfigEntityFieldResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Label value.
+        (String, Available since 待发布) Label value.
         """
         return pulumi.get(self, "value")
 
@@ -7525,9 +10942,9 @@ class GetAlertRulesV2RuleQueryConfigEntityFilterResult(dict):
                  operator: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field: The entity filter field name.
-        :param _builtins.str operator: Label filter operator.
-        :param _builtins.str value: Label value.
+        :param _builtins.str field: (String) The entity filter field name.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
+        :param _builtins.str value: (String, Available since 待发布) Label value.
         """
         pulumi.set(__self__, "field", field)
         pulumi.set(__self__, "operator", operator)
@@ -7537,7 +10954,7 @@ class GetAlertRulesV2RuleQueryConfigEntityFilterResult(dict):
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        The entity filter field name.
+        (String) The entity filter field name.
         """
         return pulumi.get(self, "field")
 
@@ -7545,7 +10962,7 @@ class GetAlertRulesV2RuleQueryConfigEntityFilterResult(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        Label filter operator.
+        (String, Available since 待发布) Label comparison operator.
         """
         return pulumi.get(self, "operator")
 
@@ -7553,7 +10970,7 @@ class GetAlertRulesV2RuleQueryConfigEntityFilterResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Label value.
+        (String, Available since 待发布) Label value.
         """
         return pulumi.get(self, "value")
 
@@ -7565,9 +10982,9 @@ class GetAlertRulesV2RuleQueryConfigFilterListResult(dict):
                  type: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: APM filter dimension key.
-        :param _builtins.str type: The scheduling type.
-        :param _builtins.str value: Label value.
+        :param _builtins.str key: (String) APM filter dimension key.
+        :param _builtins.str type: (String) The scheduling type.
+        :param _builtins.str value: (String, Available since 待发布) Label value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "type", type)
@@ -7577,7 +10994,7 @@ class GetAlertRulesV2RuleQueryConfigFilterListResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        APM filter dimension key.
+        (String) APM filter dimension key.
         """
         return pulumi.get(self, "key")
 
@@ -7585,7 +11002,7 @@ class GetAlertRulesV2RuleQueryConfigFilterListResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type.
+        (String) The scheduling type.
         """
         return pulumi.get(self, "type")
 
@@ -7593,9 +11010,78 @@ class GetAlertRulesV2RuleQueryConfigFilterListResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Label value.
+        (String, Available since 待发布) Label value.
         """
         return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleQueryConfigJoiningResult(dict):
+    def __init__(__self__, *,
+                 conditions: Sequence['outputs.GetAlertRulesV2RuleQueryConfigJoiningConditionResult'],
+                 type: _builtins.str):
+        """
+        :param Sequence['GetAlertRulesV2RuleQueryConfigJoiningConditionArgs'] conditions: (List, Available since 待发布) Join conditions. See `conditions` below.
+        :param _builtins.str type: (String) The scheduling type.
+        """
+        pulumi.set(__self__, "conditions", conditions)
+        pulumi.set(__self__, "type", type)
+
+    @_builtins.property
+    @pulumi.getter
+    def conditions(self) -> Sequence['outputs.GetAlertRulesV2RuleQueryConfigJoiningConditionResult']:
+        """
+        (List, Available since 待发布) Join conditions. See `conditions` below.
+        """
+        return pulumi.get(self, "conditions")
+
+    @_builtins.property
+    @pulumi.getter
+    def type(self) -> _builtins.str:
+        """
+        (String) The scheduling type.
+        """
+        return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleQueryConfigJoiningConditionResult(dict):
+    def __init__(__self__, *,
+                 lhs_field: _builtins.str,
+                 operator: _builtins.str,
+                 rhs_field: _builtins.str):
+        """
+        :param _builtins.str lhs_field: (String, Available since 待发布) Left-hand field in `$<query_index>.<field>` format.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
+        :param _builtins.str rhs_field: (String, Available since 待发布) Right-hand field in `$<query_index>.<field>` format.
+        """
+        pulumi.set(__self__, "lhs_field", lhs_field)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "rhs_field", rhs_field)
+
+    @_builtins.property
+    @pulumi.getter(name="lhsField")
+    def lhs_field(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Left-hand field in `$<query_index>.<field>` format.
+        """
+        return pulumi.get(self, "lhs_field")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Label comparison operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter(name="rhsField")
+    def rhs_field(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Right-hand field in `$<query_index>.<field>` format.
+        """
+        return pulumi.get(self, "rhs_field")
 
 
 @pulumi.output_type
@@ -7605,9 +11091,9 @@ class GetAlertRulesV2RuleQueryConfigLabelFilterResult(dict):
                  operator: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: Label name.
-        :param _builtins.str operator: Label filter operator.
-        :param _builtins.str value: Label value.
+        :param _builtins.str name: (String, Available since 待发布) Label name.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
+        :param _builtins.str value: (String, Available since 待发布) Label value.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "operator", operator)
@@ -7617,7 +11103,7 @@ class GetAlertRulesV2RuleQueryConfigLabelFilterResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Label name.
+        (String, Available since 待发布) Label name.
         """
         return pulumi.get(self, "name")
 
@@ -7625,7 +11111,7 @@ class GetAlertRulesV2RuleQueryConfigLabelFilterResult(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        Label filter operator.
+        (String, Available since 待发布) Label comparison operator.
         """
         return pulumi.get(self, "operator")
 
@@ -7633,7 +11119,7 @@ class GetAlertRulesV2RuleQueryConfigLabelFilterResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Label value.
+        (String, Available since 待发布) Label value.
         """
         return pulumi.get(self, "value")
 
@@ -7645,9 +11131,9 @@ class GetAlertRulesV2RuleQueryConfigMeasureListResult(dict):
                  measure_code: _builtins.str,
                  window_secs: _builtins.int):
         """
-        :param Sequence[_builtins.str] group_bies: Grouping dimension list.
-        :param _builtins.str measure_code: APM metric code.
-        :param _builtins.int window_secs: Query Time Window (Seconds).
+        :param Sequence[_builtins.str] group_bies: (List) Grouping dimension list.
+        :param _builtins.str measure_code: (String) APM metric code.
+        :param _builtins.int window_secs: (Int) Query Time Window (Seconds).
         """
         pulumi.set(__self__, "group_bies", group_bies)
         pulumi.set(__self__, "measure_code", measure_code)
@@ -7657,7 +11143,7 @@ class GetAlertRulesV2RuleQueryConfigMeasureListResult(dict):
     @pulumi.getter(name="groupBies")
     def group_bies(self) -> Sequence[_builtins.str]:
         """
-        Grouping dimension list.
+        (List) Grouping dimension list.
         """
         return pulumi.get(self, "group_bies")
 
@@ -7665,7 +11151,7 @@ class GetAlertRulesV2RuleQueryConfigMeasureListResult(dict):
     @pulumi.getter(name="measureCode")
     def measure_code(self) -> _builtins.str:
         """
-        APM metric code.
+        (String) APM metric code.
         """
         return pulumi.get(self, "measure_code")
 
@@ -7673,9 +11159,184 @@ class GetAlertRulesV2RuleQueryConfigMeasureListResult(dict):
     @pulumi.getter(name="windowSecs")
     def window_secs(self) -> _builtins.int:
         """
-        Query Time Window (Seconds).
+        (Int) Query Time Window (Seconds).
         """
         return pulumi.get(self, "window_secs")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleQueryConfigQueryResult(dict):
+    def __init__(__self__, *,
+                 end: _builtins.int,
+                 expr: _builtins.str,
+                 label_filters: Sequence['outputs.GetAlertRulesV2RuleQueryConfigQueryLabelFilterResult'],
+                 metric: _builtins.str,
+                 metric_set: _builtins.str,
+                 name: _builtins.str,
+                 start: _builtins.int,
+                 time_unit: _builtins.str,
+                 window: _builtins.int):
+        """
+        :param _builtins.int end: (Int, Available since 待发布) Integer SLS end offset in the selected time unit.
+        :param _builtins.str expr: (String, Available since 待发布) SLS or Prometheus multi-query expression.
+        :param Sequence['GetAlertRulesV2RuleQueryConfigQueryLabelFilterArgs'] label_filters: (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `label_filters` below.
+        :param _builtins.str metric: (String, Available since 待发布) UModel metric name for a multi query.
+        :param _builtins.str metric_set: (String, Available since 待发布) UModel metric-set name for a multi query.
+        :param _builtins.str name: (String, Available since 待发布) Label name.
+        :param _builtins.int start: (Int, Available since 待发布) Integer SLS start offset in the selected time unit.
+        :param _builtins.str time_unit: (String, Available since 待发布) SLS subquery time unit: `day`, `hour`, `minute`, or `second`.
+        :param _builtins.int window: (Int, Available since 待发布) Integer relative SLS query window, mutually exclusive with `start` and `end`.
+        """
+        pulumi.set(__self__, "end", end)
+        pulumi.set(__self__, "expr", expr)
+        pulumi.set(__self__, "label_filters", label_filters)
+        pulumi.set(__self__, "metric", metric)
+        pulumi.set(__self__, "metric_set", metric_set)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "start", start)
+        pulumi.set(__self__, "time_unit", time_unit)
+        pulumi.set(__self__, "window", window)
+
+    @_builtins.property
+    @pulumi.getter
+    def end(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Integer SLS end offset in the selected time unit.
+        """
+        return pulumi.get(self, "end")
+
+    @_builtins.property
+    @pulumi.getter
+    def expr(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS or Prometheus multi-query expression.
+        """
+        return pulumi.get(self, "expr")
+
+    @_builtins.property
+    @pulumi.getter(name="labelFilters")
+    def label_filters(self) -> Sequence['outputs.GetAlertRulesV2RuleQueryConfigQueryLabelFilterResult']:
+        """
+        (List, Available since 待发布) Label filters for a UModel metric-set multi query. See `label_filters` below.
+        """
+        return pulumi.get(self, "label_filters")
+
+    @_builtins.property
+    @pulumi.getter
+    def metric(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) UModel metric name for a multi query.
+        """
+        return pulumi.get(self, "metric")
+
+    @_builtins.property
+    @pulumi.getter(name="metricSet")
+    def metric_set(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) UModel metric-set name for a multi query.
+        """
+        return pulumi.get(self, "metric_set")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Label name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def start(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Integer SLS start offset in the selected time unit.
+        """
+        return pulumi.get(self, "start")
+
+    @_builtins.property
+    @pulumi.getter(name="timeUnit")
+    def time_unit(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) SLS subquery time unit: `day`, `hour`, `minute`, or `second`.
+        """
+        return pulumi.get(self, "time_unit")
+
+    @_builtins.property
+    @pulumi.getter
+    def window(self) -> _builtins.int:
+        """
+        (Int, Available since 待发布) Integer relative SLS query window, mutually exclusive with `start` and `end`.
+        """
+        return pulumi.get(self, "window")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleQueryConfigQueryLabelFilterResult(dict):
+    def __init__(__self__, *,
+                 name: _builtins.str,
+                 operator: _builtins.str,
+                 value: _builtins.str):
+        """
+        :param _builtins.str name: (String, Available since 待发布) Label name.
+        :param _builtins.str operator: (String, Available since 待发布) Label comparison operator.
+        :param _builtins.str value: (String, Available since 待发布) Label value.
+        """
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "operator", operator)
+        pulumi.set(__self__, "value", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Label name.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def operator(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Label comparison operator.
+        """
+        return pulumi.get(self, "operator")
+
+    @_builtins.property
+    @pulumi.getter
+    def value(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Label value.
+        """
+        return pulumi.get(self, "value")
+
+
+@pulumi.output_type
+class GetAlertRulesV2RuleRcaConfigResult(dict):
+    def __init__(__self__, *,
+                 digital_employee_name: _builtins.str,
+                 enable_rca: _builtins.bool):
+        """
+        :param _builtins.str digital_employee_name: (String, Available since 待发布) Digital employee name.
+        :param _builtins.bool enable_rca: (Bool, Available since 待发布) Whether root-cause analysis is enabled.
+        """
+        pulumi.set(__self__, "digital_employee_name", digital_employee_name)
+        pulumi.set(__self__, "enable_rca", enable_rca)
+
+    @_builtins.property
+    @pulumi.getter(name="digitalEmployeeName")
+    def digital_employee_name(self) -> _builtins.str:
+        """
+        (String, Available since 待发布) Digital employee name.
+        """
+        return pulumi.get(self, "digital_employee_name")
+
+    @_builtins.property
+    @pulumi.getter(name="enableRca")
+    def enable_rca(self) -> _builtins.bool:
+        """
+        (Bool, Available since 待发布) Whether root-cause analysis is enabled.
+        """
+        return pulumi.get(self, "enable_rca")
 
 
 @pulumi.output_type
@@ -7684,8 +11345,8 @@ class GetAlertRulesV2RuleScheduleConfigResult(dict):
                  interval_secs: _builtins.int,
                  type: _builtins.str):
         """
-        :param _builtins.int interval_secs: The scheduling interval in seconds.
-        :param _builtins.str type: The scheduling type.
+        :param _builtins.int interval_secs: (Int) The scheduling interval in seconds.
+        :param _builtins.str type: (String) The scheduling type.
         """
         pulumi.set(__self__, "interval_secs", interval_secs)
         pulumi.set(__self__, "type", type)
@@ -7694,7 +11355,7 @@ class GetAlertRulesV2RuleScheduleConfigResult(dict):
     @pulumi.getter(name="intervalSecs")
     def interval_secs(self) -> _builtins.int:
         """
-        The scheduling interval in seconds.
+        (Int) The scheduling interval in seconds.
         """
         return pulumi.get(self, "interval_secs")
 
@@ -7702,9 +11363,192 @@ class GetAlertRulesV2RuleScheduleConfigResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The scheduling type.
+        (String) The scheduling type.
         """
         return pulumi.get(self, "type")
+
+
+@pulumi.output_type
+class GetContactGroupsGroupResult(dict):
+    def __init__(__self__, *,
+                 contact_group_id: _builtins.str,
+                 contacts: Sequence[_builtins.str],
+                 name: _builtins.str,
+                 workspace: _builtins.str):
+        """
+        :param _builtins.str contact_group_id: The ID of the contact group.
+        :param Sequence[_builtins.str] contacts: The IDs of the contacts that belong to the contact group.
+        :param _builtins.str name: The name of the contact group.
+        :param _builtins.str workspace: The name of the CMS workspace.
+        """
+        pulumi.set(__self__, "contact_group_id", contact_group_id)
+        pulumi.set(__self__, "contacts", contacts)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "workspace", workspace)
+
+    @_builtins.property
+    @pulumi.getter(name="contactGroupId")
+    def contact_group_id(self) -> _builtins.str:
+        """
+        The ID of the contact group.
+        """
+        return pulumi.get(self, "contact_group_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def contacts(self) -> Sequence[_builtins.str]:
+        """
+        The IDs of the contacts that belong to the contact group.
+        """
+        return pulumi.get(self, "contacts")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the contact group.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspace(self) -> _builtins.str:
+        """
+        The name of the CMS workspace.
+        """
+        return pulumi.get(self, "workspace")
+
+
+@pulumi.output_type
+class GetContactsContactResult(dict):
+    def __init__(__self__, *,
+                 contact_id: _builtins.str,
+                 email: _builtins.str,
+                 email_verify: _builtins.bool,
+                 group_lists: Sequence[_builtins.str],
+                 im_user_ids: Mapping[str, _builtins.str],
+                 lang: _builtins.str,
+                 name: _builtins.str,
+                 phone: _builtins.str,
+                 phone_verify: _builtins.bool,
+                 update_time: _builtins.str,
+                 workspace: _builtins.str):
+        """
+        :param _builtins.str contact_id: (String) The ID of the contact.
+        :param _builtins.str email: The email address of the contact.
+        :param _builtins.bool email_verify: (Bool) Whether the email address of the contact has been verified.
+        :param Sequence[_builtins.str] group_lists: (List) The names of the contact groups the contact belongs to.
+        :param Mapping[str, _builtins.str] im_user_ids: (Map) The IM user IDs of the contact. The map key is the IM type, such as `DING` or `WEIXIN`.
+        :param _builtins.str lang: (String) The language of the notification messages sent to the contact.
+        :param _builtins.str name: The name of the contact.
+        :param _builtins.str phone: The phone number of the contact.
+        :param _builtins.bool phone_verify: (Bool) Whether the phone number of the contact has been verified.
+        :param _builtins.str update_time: (String) The last update time of the contact, in `yyyy-MM-dd HH:mm:ss` format.
+        :param _builtins.str workspace: The name of the CMS workspace.
+               
+               > **NOTE:** When `query_ungrouped_contacts` is set, ListContacts ignores the `name`, `email`, and `phone` filters on the server side; the provider re-applies them locally, so the result is still the intersection of all configured filters.
+        """
+        pulumi.set(__self__, "contact_id", contact_id)
+        pulumi.set(__self__, "email", email)
+        pulumi.set(__self__, "email_verify", email_verify)
+        pulumi.set(__self__, "group_lists", group_lists)
+        pulumi.set(__self__, "im_user_ids", im_user_ids)
+        pulumi.set(__self__, "lang", lang)
+        pulumi.set(__self__, "name", name)
+        pulumi.set(__self__, "phone", phone)
+        pulumi.set(__self__, "phone_verify", phone_verify)
+        pulumi.set(__self__, "update_time", update_time)
+        pulumi.set(__self__, "workspace", workspace)
+
+    @_builtins.property
+    @pulumi.getter(name="contactId")
+    def contact_id(self) -> _builtins.str:
+        """
+        (String) The ID of the contact.
+        """
+        return pulumi.get(self, "contact_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def email(self) -> _builtins.str:
+        """
+        The email address of the contact.
+        """
+        return pulumi.get(self, "email")
+
+    @_builtins.property
+    @pulumi.getter(name="emailVerify")
+    def email_verify(self) -> _builtins.bool:
+        """
+        (Bool) Whether the email address of the contact has been verified.
+        """
+        return pulumi.get(self, "email_verify")
+
+    @_builtins.property
+    @pulumi.getter(name="groupLists")
+    def group_lists(self) -> Sequence[_builtins.str]:
+        """
+        (List) The names of the contact groups the contact belongs to.
+        """
+        return pulumi.get(self, "group_lists")
+
+    @_builtins.property
+    @pulumi.getter(name="imUserIds")
+    def im_user_ids(self) -> Mapping[str, _builtins.str]:
+        """
+        (Map) The IM user IDs of the contact. The map key is the IM type, such as `DING` or `WEIXIN`.
+        """
+        return pulumi.get(self, "im_user_ids")
+
+    @_builtins.property
+    @pulumi.getter
+    def lang(self) -> _builtins.str:
+        """
+        (String) The language of the notification messages sent to the contact.
+        """
+        return pulumi.get(self, "lang")
+
+    @_builtins.property
+    @pulumi.getter
+    def name(self) -> _builtins.str:
+        """
+        The name of the contact.
+        """
+        return pulumi.get(self, "name")
+
+    @_builtins.property
+    @pulumi.getter
+    def phone(self) -> _builtins.str:
+        """
+        The phone number of the contact.
+        """
+        return pulumi.get(self, "phone")
+
+    @_builtins.property
+    @pulumi.getter(name="phoneVerify")
+    def phone_verify(self) -> _builtins.bool:
+        """
+        (Bool) Whether the phone number of the contact has been verified.
+        """
+        return pulumi.get(self, "phone_verify")
+
+    @_builtins.property
+    @pulumi.getter(name="updateTime")
+    def update_time(self) -> _builtins.str:
+        """
+        (String) The last update time of the contact, in `yyyy-MM-dd HH:mm:ss` format.
+        """
+        return pulumi.get(self, "update_time")
+
+    @_builtins.property
+    @pulumi.getter
+    def workspace(self) -> _builtins.str:
+        """
+        The name of the CMS workspace.
+
+        > **NOTE:** When `query_ungrouped_contacts` is set, ListContacts ignores the `name`, `email`, and `phone` filters on the server side; the provider re-applies them locally, so the result is still the intersection of all configured filters.
+        """
+        return pulumi.get(self, "workspace")
 
 
 @pulumi.output_type
@@ -7718,12 +11562,12 @@ class GetDatasetsDatasetResult(dict):
                  update_time: _builtins.str,
                  workspace: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str dataset_name: The name of the resource.
-        :param _builtins.str description: The description of the dataset.
-        :param _builtins.str id: The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
-        :param _builtins.str region_id: The region ID of the resource.
-        :param _builtins.str update_time: The last modified time of the resource.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str dataset_name: (String) The name of the resource.
+        :param _builtins.str description: (String) The description of the dataset.
+        :param _builtins.str id: (String) The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
+        :param _builtins.str region_id: (String) The region ID of the resource.
+        :param _builtins.str update_time: (String) The last modified time of the resource.
         :param _builtins.str workspace: The name of the workspace to which the datasets belong.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -7738,7 +11582,7 @@ class GetDatasetsDatasetResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -7746,7 +11590,7 @@ class GetDatasetsDatasetResult(dict):
     @pulumi.getter(name="datasetName")
     def dataset_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "dataset_name")
 
@@ -7754,7 +11598,7 @@ class GetDatasetsDatasetResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the dataset.
+        (String) The description of the dataset.
         """
         return pulumi.get(self, "description")
 
@@ -7762,7 +11606,7 @@ class GetDatasetsDatasetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
+        (String) The ID of the resource. It is formatted as `<workspace>:<dataset_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -7770,7 +11614,7 @@ class GetDatasetsDatasetResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -7778,7 +11622,7 @@ class GetDatasetsDatasetResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The last modified time of the resource.
+        (String) The last modified time of the resource.
         """
         return pulumi.get(self, "update_time")
 
@@ -7801,9 +11645,9 @@ class GetDynamicTagGroupsGroupResult(dict):
                  status: _builtins.str,
                  tag_key: _builtins.str):
         """
-        :param _builtins.str dynamic_tag_rule_id: The ID of the tag rule.
-        :param _builtins.str id: The ID of the Dynamic Tag Group.
-        :param _builtins.str match_express_filter_relation: The relationship between conditional expressions. Valid values: `and`, `or`.
+        :param _builtins.str dynamic_tag_rule_id: (String) The ID of the tag rule.
+        :param _builtins.str id: (String) The ID of the Dynamic Tag Group.
+        :param _builtins.str match_express_filter_relation: (String) The relationship between conditional expressions. Valid values: `and`, `or`.
         :param Sequence['GetDynamicTagGroupsGroupMatchExpressArgs'] match_expresses: The label generates a matching expression that applies the grouping. See the following `Block match_express`.
         :param _builtins.str status: The status of the resource. Valid values: `RUNNING`, `FINISH`.
         :param _builtins.str tag_key: The tag key of the tag.
@@ -7819,7 +11663,7 @@ class GetDynamicTagGroupsGroupResult(dict):
     @pulumi.getter(name="dynamicTagRuleId")
     def dynamic_tag_rule_id(self) -> _builtins.str:
         """
-        The ID of the tag rule.
+        (String) The ID of the tag rule.
         """
         return pulumi.get(self, "dynamic_tag_rule_id")
 
@@ -7827,7 +11671,7 @@ class GetDynamicTagGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Dynamic Tag Group.
+        (String) The ID of the Dynamic Tag Group.
         """
         return pulumi.get(self, "id")
 
@@ -7835,7 +11679,7 @@ class GetDynamicTagGroupsGroupResult(dict):
     @pulumi.getter(name="matchExpressFilterRelation")
     def match_express_filter_relation(self) -> _builtins.str:
         """
-        The relationship between conditional expressions. Valid values: `and`, `or`.
+        (String) The relationship between conditional expressions. Valid values: `and`, `or`.
         """
         return pulumi.get(self, "match_express_filter_relation")
 
@@ -7870,8 +11714,8 @@ class GetDynamicTagGroupsGroupMatchExpressResult(dict):
                  tag_value: _builtins.str,
                  tag_value_match_function: _builtins.str):
         """
-        :param _builtins.str tag_value: The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
-        :param _builtins.str tag_value_match_function: Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
+        :param _builtins.str tag_value: (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+        :param _builtins.str tag_value_match_function: (String) Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
         """
         pulumi.set(__self__, "tag_value", tag_value)
         pulumi.set(__self__, "tag_value_match_function", tag_value_match_function)
@@ -7880,7 +11724,7 @@ class GetDynamicTagGroupsGroupMatchExpressResult(dict):
     @pulumi.getter(name="tagValue")
     def tag_value(self) -> _builtins.str:
         """
-        The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
+        (String) The tag value. The Tag value must be used in conjunction with the tag value matching method TagValueMatchFunction.
         """
         return pulumi.get(self, "tag_value")
 
@@ -7888,7 +11732,7 @@ class GetDynamicTagGroupsGroupMatchExpressResult(dict):
     @pulumi.getter(name="tagValueMatchFunction")
     def tag_value_match_function(self) -> _builtins.str:
         """
-        Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
+        (String) Matching method of tag value. Valid values: `all`, `startWith`,`endWith`,`contains`,`notContains`,`equals`.
         """
         return pulumi.get(self, "tag_value_match_function")
 
@@ -7910,18 +11754,18 @@ class GetEventNotifyPoliciesPolicyResult(dict):
                  version: _builtins.int,
                  workspace: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time.
-        :param _builtins.str description: The description.
-        :param _builtins.bool enabled: Indicates whether the policy is enabled.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str create_time: (String) The creation time.
+        :param _builtins.str description: (String) The description.
+        :param _builtins.bool enabled: (Bool) Indicates whether the policy is enabled.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str name: Filters results by fuzzy matching on the policy name.
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyArgs'] notify_strategies: The notification strategy sub-entity, which includes grouping and merging settings, notification routing, channels, and custom templates.
-        :param Sequence['GetEventNotifyPoliciesPolicyResponsePlanArgs'] response_plans: **NOTE:** This field is only available when `enable_details` is `true`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
-        :param Sequence['GetEventNotifyPoliciesPolicySubscriptionArgs'] subscriptions: **NOTE:** This field is only available when `enable_details` is `true`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
-        :param _builtins.str update_time: The update time.
-        :param _builtins.str user_id: The user ID.
-        :param _builtins.str uuid: The unique identifier of the notification policy, which is returned by the creation API.
-        :param _builtins.int version: Private parameter for update operation.
+        :param Sequence['GetEventNotifyPoliciesPolicyResponsePlanArgs'] response_plans: Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+        :param Sequence['GetEventNotifyPoliciesPolicySubscriptionArgs'] subscriptions: Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+        :param _builtins.str update_time: (String) The update time.
+        :param _builtins.str user_id: (String) The user ID.
+        :param _builtins.str uuid: (String) The unique identifier of the notification policy, which is returned by the creation API.
+        :param _builtins.int version: (Int) Private parameter for update operation.
         :param _builtins.str workspace: The workspace ID, which is used to isolate notification policy resources for different business workspaces. Example: `default-cms-xxxx-cn-hangzhou`.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -7942,7 +11786,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time.
+        (String) The creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -7950,7 +11794,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description.
+        (String) The description.
         """
         return pulumi.get(self, "description")
 
@@ -7958,7 +11802,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Indicates whether the policy is enabled.
+        (Bool) Indicates whether the policy is enabled.
         """
         return pulumi.get(self, "enabled")
 
@@ -7966,7 +11810,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -7990,7 +11834,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter(name="responsePlans")
     def response_plans(self) -> Sequence['outputs.GetEventNotifyPoliciesPolicyResponsePlanResult']:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
+        Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration.
         """
         return pulumi.get(self, "response_plans")
 
@@ -7998,7 +11842,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter
     def subscriptions(self) -> Sequence['outputs.GetEventNotifyPoliciesPolicySubscriptionResult']:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
+        Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription.
         """
         return pulumi.get(self, "subscriptions")
 
@@ -8006,7 +11850,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> _builtins.str:
         """
-        The update time.
+        (String) The update time.
         """
         return pulumi.get(self, "update_time")
 
@@ -8014,7 +11858,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user ID.
+        (String) The user ID.
         """
         return pulumi.get(self, "user_id")
 
@@ -8022,7 +11866,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter
     def uuid(self) -> _builtins.str:
         """
-        The unique identifier of the notification policy, which is returned by the creation API.
+        (String) The unique identifier of the notification policy, which is returned by the creation API.
         """
         return pulumi.get(self, "uuid")
 
@@ -8030,7 +11874,7 @@ class GetEventNotifyPoliciesPolicyResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.int:
         """
-        Private parameter for update operation.
+        (Int) Private parameter for update operation.
         """
         return pulumi.get(self, "version")
 
@@ -8053,9 +11897,9 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyResult(dict):
                  routes: Sequence['outputs.GetEventNotifyPoliciesPolicyNotifyStrategyRouteResult']):
         """
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryArgs'] custom_template_entries: The list of custom notification templates.
-        :param _builtins.str description: The description.
+        :param _builtins.str description: (String) The description.
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingArgs'] grouping_settings: The grouping and merging settings.
-        :param _builtins.bool ignore_restored_notification: Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
+        :param _builtins.bool ignore_restored_notification: (Bool) Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyRouteArgs'] routes: The notification channel routing settings.
         """
         pulumi.set(__self__, "custom_template_entries", custom_template_entries)
@@ -8076,7 +11920,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description.
+        (String) The description.
         """
         return pulumi.get(self, "description")
 
@@ -8092,7 +11936,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyResult(dict):
     @pulumi.getter(name="ignoreRestoredNotification")
     def ignore_restored_notification(self) -> _builtins.bool:
         """
-        Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
+        (Bool) Indicates whether to ignore notifications for recovered events. `true` means no recovery notification is sent.
         """
         return pulumi.get(self, "ignore_restored_notification")
 
@@ -8110,7 +11954,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryResult(dict):
     def __init__(__self__, *,
                  template_uuid: _builtins.str):
         """
-        :param _builtins.str template_uuid: The UUID of the template.
+        :param _builtins.str template_uuid: (String) The UUID of the template.
         """
         pulumi.set(__self__, "template_uuid", template_uuid)
 
@@ -8118,7 +11962,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryResult(dict):
     @pulumi.getter(name="templateUuid")
     def template_uuid(self) -> _builtins.str:
         """
-        The UUID of the template.
+        (String) The UUID of the template.
         """
         return pulumi.get(self, "template_uuid")
 
@@ -8131,10 +11975,10 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingResult(dict):
                  silence_sec: _builtins.int,
                  times: _builtins.int):
         """
-        :param Sequence[_builtins.str] grouping_keys: The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
-        :param _builtins.int period_min: The check period in minutes. This parameter does not take effect on this API.
-        :param _builtins.int silence_sec: The silence duration in seconds. This parameter does not take effect on this API.
-        :param _builtins.int times: The number of triggers. This parameter does not take effect on this API.
+        :param Sequence[_builtins.str] grouping_keys: (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+        :param _builtins.int period_min: (Int) The check period in minutes. This parameter does not take effect on this API.
+        :param _builtins.int silence_sec: (Int) The silence duration in seconds. This parameter does not take effect on this API.
+        :param _builtins.int times: (Int) The number of triggers. This parameter does not take effect on this API.
         """
         pulumi.set(__self__, "grouping_keys", grouping_keys)
         pulumi.set(__self__, "period_min", period_min)
@@ -8145,7 +11989,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingResult(dict):
     @pulumi.getter(name="groupingKeys")
     def grouping_keys(self) -> Sequence[_builtins.str]:
         """
-        The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
+        (List) The event fields used to group and merge notifications. Events sharing the same values are merged into a single notification.
         """
         return pulumi.get(self, "grouping_keys")
 
@@ -8153,7 +11997,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingResult(dict):
     @pulumi.getter(name="periodMin")
     def period_min(self) -> _builtins.int:
         """
-        The check period in minutes. This parameter does not take effect on this API.
+        (Int) The check period in minutes. This parameter does not take effect on this API.
         """
         return pulumi.get(self, "period_min")
 
@@ -8161,7 +12005,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingResult(dict):
     @pulumi.getter(name="silenceSec")
     def silence_sec(self) -> _builtins.int:
         """
-        The silence duration in seconds. This parameter does not take effect on this API.
+        (Int) The silence duration in seconds. This parameter does not take effect on this API.
         """
         return pulumi.get(self, "silence_sec")
 
@@ -8169,7 +12013,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyGroupingSettingResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The number of triggers. This parameter does not take effect on this API.
+        (Int) The number of triggers. This parameter does not take effect on this API.
         """
         return pulumi.get(self, "times")
 
@@ -8184,9 +12028,9 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteResult(dict):
                  filter_settings: Sequence['outputs.GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingResult']):
         """
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelArgs'] channels: The notification channels.
-        :param _builtins.str digital_employee_name: The name of the digital employee.
+        :param _builtins.str digital_employee_name: (String) The name of the digital employee.
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeArgs'] effect_time_ranges: The effective time range.
-        :param _builtins.bool enable_rca: Specifies whether to enable Root Cause Analysis (RCA).
+        :param _builtins.bool enable_rca: (Bool) Specifies whether to enable Root Cause Analysis (RCA).
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingArgs'] filter_settings: Event content filtering.
         """
         pulumi.set(__self__, "channels", channels)
@@ -8207,7 +12051,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteResult(dict):
     @pulumi.getter(name="digitalEmployeeName")
     def digital_employee_name(self) -> _builtins.str:
         """
-        The name of the digital employee.
+        (String) The name of the digital employee.
         """
         return pulumi.get(self, "digital_employee_name")
 
@@ -8223,7 +12067,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteResult(dict):
     @pulumi.getter(name="enableRca")
     def enable_rca(self) -> _builtins.bool:
         """
-        Specifies whether to enable Root Cause Analysis (RCA).
+        (Bool) Specifies whether to enable Root Cause Analysis (RCA).
         """
         return pulumi.get(self, "enable_rca")
 
@@ -8243,9 +12087,9 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelResult(dict):
                  enabled_sub_channels: Sequence[_builtins.str],
                  receivers: Sequence[_builtins.str]):
         """
-        :param _builtins.str channel_type: The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
-        :param Sequence[_builtins.str] enabled_sub_channels: The enabled notification methods. Applies only when `channel_type` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
-        :param Sequence[_builtins.str] receivers: The list of recipients for the channel.
+        :param _builtins.str channel_type: (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+        :param Sequence[_builtins.str] enabled_sub_channels: (List) The enabled notification methods. Applies only when `channel_type` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+        :param Sequence[_builtins.str] receivers: (List) The list of recipients for the channel.
         """
         pulumi.set(__self__, "channel_type", channel_type)
         pulumi.set(__self__, "enabled_sub_channels", enabled_sub_channels)
@@ -8255,7 +12099,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelResult(dict):
     @pulumi.getter(name="channelType")
     def channel_type(self) -> _builtins.str:
         """
-        The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+        (String) The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
         """
         return pulumi.get(self, "channel_type")
 
@@ -8263,7 +12107,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelResult(dict):
     @pulumi.getter(name="enabledSubChannels")
     def enabled_sub_channels(self) -> Sequence[_builtins.str]:
         """
-        The enabled notification methods. Applies only when `channel_type` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
+        (List) The enabled notification methods. Applies only when `channel_type` is `CONTACT`, `GROUP` or `DUTY`. Valid values: `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU`, `WEBHOOK`.
         """
         return pulumi.get(self, "enabled_sub_channels")
 
@@ -8271,7 +12115,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteChannelResult(dict):
     @pulumi.getter
     def receivers(self) -> Sequence[_builtins.str]:
         """
-        The list of recipients for the channel.
+        (List) The list of recipients for the channel.
         """
         return pulumi.get(self, "receivers")
 
@@ -8284,10 +12128,10 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeResult(dict)
                  start_time_in_minute: _builtins.int,
                  time_zone: _builtins.str):
         """
-        :param Sequence[_builtins.int] day_in_weeks: The effective days of the week.
-        :param _builtins.int end_time_in_minute: The end time in minutes.
-        :param _builtins.int start_time_in_minute: The start time in minutes.
-        :param _builtins.str time_zone: The time zone, such as Asia/Shanghai.
+        :param Sequence[_builtins.int] day_in_weeks: (List) The effective days of the week.
+        :param _builtins.int end_time_in_minute: (Int) The end time in minutes.
+        :param _builtins.int start_time_in_minute: (Int) The start time in minutes.
+        :param _builtins.str time_zone: (String) The time zone, such as Asia/Shanghai.
         """
         pulumi.set(__self__, "day_in_weeks", day_in_weeks)
         pulumi.set(__self__, "end_time_in_minute", end_time_in_minute)
@@ -8298,7 +12142,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeResult(dict)
     @pulumi.getter(name="dayInWeeks")
     def day_in_weeks(self) -> Sequence[_builtins.int]:
         """
-        The effective days of the week.
+        (List) The effective days of the week.
         """
         return pulumi.get(self, "day_in_weeks")
 
@@ -8306,7 +12150,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeResult(dict)
     @pulumi.getter(name="endTimeInMinute")
     def end_time_in_minute(self) -> _builtins.int:
         """
-        The end time in minutes.
+        (Int) The end time in minutes.
         """
         return pulumi.get(self, "end_time_in_minute")
 
@@ -8314,7 +12158,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeResult(dict)
     @pulumi.getter(name="startTimeInMinute")
     def start_time_in_minute(self) -> _builtins.int:
         """
-        The start time in minutes.
+        (Int) The start time in minutes.
         """
         return pulumi.get(self, "start_time_in_minute")
 
@@ -8322,7 +12166,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteEffectTimeRangeResult(dict)
     @pulumi.getter(name="timeZone")
     def time_zone(self) -> _builtins.str:
         """
-        The time zone, such as Asia/Shanghai.
+        (String) The time zone, such as Asia/Shanghai.
         """
         return pulumi.get(self, "time_zone")
 
@@ -8335,8 +12179,8 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingResult(dict):
                  relation: _builtins.str):
         """
         :param Sequence['GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionArgs'] conditions: The filter conditions.
-        :param _builtins.str expression: The relational expression.
-        :param _builtins.str relation: The condition relation.
+        :param _builtins.str expression: (String) The relational expression.
+        :param _builtins.str relation: (String) The condition relation.
         """
         pulumi.set(__self__, "conditions", conditions)
         pulumi.set(__self__, "expression", expression)
@@ -8354,7 +12198,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingResult(dict):
     @pulumi.getter
     def expression(self) -> _builtins.str:
         """
-        The relational expression.
+        (String) The relational expression.
         """
         return pulumi.get(self, "expression")
 
@@ -8362,7 +12206,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingResult(dict):
     @pulumi.getter
     def relation(self) -> _builtins.str:
         """
-        The condition relation.
+        (String) The condition relation.
         """
         return pulumi.get(self, "relation")
 
@@ -8374,9 +12218,9 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionResul
                  op: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field: The filter field.
-        :param _builtins.str op: The filter operator.
-        :param _builtins.str value: The filter value.
+        :param _builtins.str field: (String) The filter field.
+        :param _builtins.str op: (String) The filter operator.
+        :param _builtins.str value: (String) The filter value.
         """
         pulumi.set(__self__, "field", field)
         pulumi.set(__self__, "op", op)
@@ -8386,7 +12230,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionResul
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        The filter field.
+        (String) The filter field.
         """
         return pulumi.get(self, "field")
 
@@ -8394,7 +12238,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionResul
     @pulumi.getter
     def op(self) -> _builtins.str:
         """
-        The filter operator.
+        (String) The filter operator.
         """
         return pulumi.get(self, "op")
 
@@ -8402,7 +12246,7 @@ class GetEventNotifyPoliciesPolicyNotifyStrategyRouteFilterSettingConditionResul
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The filter value.
+        (String) The filter value.
         """
         return pulumi.get(self, "value")
 
@@ -8415,8 +12259,8 @@ class GetEventNotifyPoliciesPolicyResponsePlanResult(dict):
                  pushing_settings: Sequence['outputs.GetEventNotifyPoliciesPolicyResponsePlanPushingSettingResult'],
                  repeat_notify_settings: Sequence['outputs.GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingResult']):
         """
-        :param _builtins.int auto_recover_seconds: The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
-        :param Sequence[_builtins.str] escalation_ids: The list of escalation plan IDs.
+        :param _builtins.int auto_recover_seconds: (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+        :param Sequence[_builtins.str] escalation_ids: (List) The list of escalation plan IDs.
         :param Sequence['GetEventNotifyPoliciesPolicyResponsePlanPushingSettingArgs'] pushing_settings: Action integration push settings.
         :param Sequence['GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingArgs'] repeat_notify_settings: Repeated notification configuration.
         """
@@ -8429,7 +12273,7 @@ class GetEventNotifyPoliciesPolicyResponsePlanResult(dict):
     @pulumi.getter(name="autoRecoverSeconds")
     def auto_recover_seconds(self) -> _builtins.int:
         """
-        The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
+        (Int) The auto-recovery duration in seconds. An event is recovered automatically when it is not triggered again within this duration.
         """
         return pulumi.get(self, "auto_recover_seconds")
 
@@ -8437,7 +12281,7 @@ class GetEventNotifyPoliciesPolicyResponsePlanResult(dict):
     @pulumi.getter(name="escalationIds")
     def escalation_ids(self) -> Sequence[_builtins.str]:
         """
-        The list of escalation plan IDs.
+        (List) The list of escalation plan IDs.
         """
         return pulumi.get(self, "escalation_ids")
 
@@ -8464,8 +12308,8 @@ class GetEventNotifyPoliciesPolicyResponsePlanPushingSettingResult(dict):
                  alert_action_ids: Sequence[_builtins.str],
                  restore_action_ids: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] alert_action_ids: The list of alert action integration IDs triggered by alerts.
-        :param Sequence[_builtins.str] restore_action_ids: The list of action integration IDs triggered upon recovery.
+        :param Sequence[_builtins.str] alert_action_ids: (List) The list of alert action integration IDs triggered by alerts.
+        :param Sequence[_builtins.str] restore_action_ids: (List) The list of action integration IDs triggered upon recovery.
         """
         pulumi.set(__self__, "alert_action_ids", alert_action_ids)
         pulumi.set(__self__, "restore_action_ids", restore_action_ids)
@@ -8474,7 +12318,7 @@ class GetEventNotifyPoliciesPolicyResponsePlanPushingSettingResult(dict):
     @pulumi.getter(name="alertActionIds")
     def alert_action_ids(self) -> Sequence[_builtins.str]:
         """
-        The list of alert action integration IDs triggered by alerts.
+        (List) The list of alert action integration IDs triggered by alerts.
         """
         return pulumi.get(self, "alert_action_ids")
 
@@ -8482,7 +12326,7 @@ class GetEventNotifyPoliciesPolicyResponsePlanPushingSettingResult(dict):
     @pulumi.getter(name="restoreActionIds")
     def restore_action_ids(self) -> Sequence[_builtins.str]:
         """
-        The list of action integration IDs triggered upon recovery.
+        (List) The list of action integration IDs triggered upon recovery.
         """
         return pulumi.get(self, "restore_action_ids")
 
@@ -8493,8 +12337,8 @@ class GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingResult(dict):
                  end_incident_state: _builtins.str,
                  repeat_interval: _builtins.int):
         """
-        :param _builtins.str end_incident_state: The incident state at which repeated notifications stop. For example: `RECOVERED`.
-        :param _builtins.int repeat_interval: The interval between repeated notifications, in seconds.
+        :param _builtins.str end_incident_state: (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
+        :param _builtins.int repeat_interval: (Int) The interval between repeated notifications, in seconds.
         """
         pulumi.set(__self__, "end_incident_state", end_incident_state)
         pulumi.set(__self__, "repeat_interval", repeat_interval)
@@ -8503,7 +12347,7 @@ class GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingResult(dict):
     @pulumi.getter(name="endIncidentState")
     def end_incident_state(self) -> _builtins.str:
         """
-        The incident state at which repeated notifications stop. For example: `RECOVERED`.
+        (String) The incident state at which repeated notifications stop. For example: `RECOVERED`.
         """
         return pulumi.get(self, "end_incident_state")
 
@@ -8511,7 +12355,7 @@ class GetEventNotifyPoliciesPolicyResponsePlanRepeatNotifySettingResult(dict):
     @pulumi.getter(name="repeatInterval")
     def repeat_interval(self) -> _builtins.int:
         """
-        The interval between repeated notifications, in seconds.
+        (Int) The interval between repeated notifications, in seconds.
         """
         return pulumi.get(self, "repeat_interval")
 
@@ -8524,7 +12368,7 @@ class GetEventNotifyPoliciesPolicySubscriptionResult(dict):
                  workspace_filter_settings: Sequence['outputs.GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingResult']):
         """
         :param Sequence['GetEventNotifyPoliciesPolicySubscriptionFilterSettingArgs'] filter_settings: Event content filtering.
-        :param _builtins.bool subscribe_legacy_event: Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+        :param _builtins.bool subscribe_legacy_event: (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
         :param Sequence['GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingArgs'] workspace_filter_settings: Cross-workspace event routing (global subscription).
         """
         pulumi.set(__self__, "filter_settings", filter_settings)
@@ -8543,7 +12387,7 @@ class GetEventNotifyPoliciesPolicySubscriptionResult(dict):
     @pulumi.getter(name="subscribeLegacyEvent")
     def subscribe_legacy_event(self) -> _builtins.bool:
         """
-        Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
+        (Bool) Specifies whether to subscribe to legacy product events (events with an empty workspace, such as CMS 1.
         """
         return pulumi.get(self, "subscribe_legacy_event")
 
@@ -8564,8 +12408,8 @@ class GetEventNotifyPoliciesPolicySubscriptionFilterSettingResult(dict):
                  relation: _builtins.str):
         """
         :param Sequence['GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionArgs'] conditions: The filter conditions.
-        :param _builtins.str expression: The relational expression.
-        :param _builtins.str relation: The condition relation.
+        :param _builtins.str expression: (String) The relational expression.
+        :param _builtins.str relation: (String) The condition relation.
         """
         pulumi.set(__self__, "conditions", conditions)
         pulumi.set(__self__, "expression", expression)
@@ -8583,7 +12427,7 @@ class GetEventNotifyPoliciesPolicySubscriptionFilterSettingResult(dict):
     @pulumi.getter
     def expression(self) -> _builtins.str:
         """
-        The relational expression.
+        (String) The relational expression.
         """
         return pulumi.get(self, "expression")
 
@@ -8591,7 +12435,7 @@ class GetEventNotifyPoliciesPolicySubscriptionFilterSettingResult(dict):
     @pulumi.getter
     def relation(self) -> _builtins.str:
         """
-        The condition relation.
+        (String) The condition relation.
         """
         return pulumi.get(self, "relation")
 
@@ -8603,9 +12447,9 @@ class GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionResult(dict)
                  op: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field: The filter field.
-        :param _builtins.str op: The filter operator.
-        :param _builtins.str value: The filter value.
+        :param _builtins.str field: (String) The filter field.
+        :param _builtins.str op: (String) The filter operator.
+        :param _builtins.str value: (String) The filter value.
         """
         pulumi.set(__self__, "field", field)
         pulumi.set(__self__, "op", op)
@@ -8615,7 +12459,7 @@ class GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionResult(dict)
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        The filter field.
+        (String) The filter field.
         """
         return pulumi.get(self, "field")
 
@@ -8623,7 +12467,7 @@ class GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionResult(dict)
     @pulumi.getter
     def op(self) -> _builtins.str:
         """
-        The filter operator.
+        (String) The filter operator.
         """
         return pulumi.get(self, "op")
 
@@ -8631,7 +12475,7 @@ class GetEventNotifyPoliciesPolicySubscriptionFilterSettingConditionResult(dict)
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The filter value.
+        (String) The filter value.
         """
         return pulumi.get(self, "value")
 
@@ -8643,7 +12487,7 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingResult(dict)
                  workspace_uuids: Sequence[_builtins.str]):
         """
         :param Sequence['GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorArgs'] tag_selectors: The tag selector.
-        :param Sequence[_builtins.str] workspace_uuids: The list of workspace UUIDs.
+        :param Sequence[_builtins.str] workspace_uuids: (List) The list of workspace UUIDs.
         """
         pulumi.set(__self__, "tag_selectors", tag_selectors)
         pulumi.set(__self__, "workspace_uuids", workspace_uuids)
@@ -8660,7 +12504,7 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingResult(dict)
     @pulumi.getter(name="workspaceUuids")
     def workspace_uuids(self) -> Sequence[_builtins.str]:
         """
-        The list of workspace UUIDs.
+        (List) The list of workspace UUIDs.
         """
         return pulumi.get(self, "workspace_uuids")
 
@@ -8673,8 +12517,8 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorR
                  relation: _builtins.str):
         """
         :param Sequence['GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorConditionArgs'] conditions: The filter conditions.
-        :param _builtins.str expression: The relational expression.
-        :param _builtins.str relation: The condition relation.
+        :param _builtins.str expression: (String) The relational expression.
+        :param _builtins.str relation: (String) The condition relation.
         """
         pulumi.set(__self__, "conditions", conditions)
         pulumi.set(__self__, "expression", expression)
@@ -8692,7 +12536,7 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorR
     @pulumi.getter
     def expression(self) -> _builtins.str:
         """
-        The relational expression.
+        (String) The relational expression.
         """
         return pulumi.get(self, "expression")
 
@@ -8700,7 +12544,7 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorR
     @pulumi.getter
     def relation(self) -> _builtins.str:
         """
-        The condition relation.
+        (String) The condition relation.
         """
         return pulumi.get(self, "relation")
 
@@ -8712,9 +12556,9 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorC
                  op: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str field: The filter field.
-        :param _builtins.str op: The filter operator.
-        :param _builtins.str value: The filter value.
+        :param _builtins.str field: (String) The filter field.
+        :param _builtins.str op: (String) The filter operator.
+        :param _builtins.str value: (String) The filter value.
         """
         pulumi.set(__self__, "field", field)
         pulumi.set(__self__, "op", op)
@@ -8724,7 +12568,7 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorC
     @pulumi.getter
     def field(self) -> _builtins.str:
         """
-        The filter field.
+        (String) The filter field.
         """
         return pulumi.get(self, "field")
 
@@ -8732,7 +12576,7 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorC
     @pulumi.getter
     def op(self) -> _builtins.str:
         """
-        The filter operator.
+        (String) The filter operator.
         """
         return pulumi.get(self, "op")
 
@@ -8740,7 +12584,7 @@ class GetEventNotifyPoliciesPolicySubscriptionWorkspaceFilterSettingTagSelectorC
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The filter value.
+        (String) The filter value.
         """
         return pulumi.get(self, "value")
 
@@ -8757,14 +12601,14 @@ class GetEventRulesRuleResult(dict):
                  silence_time: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.str description: The description of the rule.
+        :param _builtins.str description: (String) The description of the rule.
         :param Sequence['GetEventRulesRuleEventPatternArgs'] event_patterns: Event mode, used to describe the trigger conditions for this event.
-        :param _builtins.str event_rule_name: The name of the event rule.
-        :param _builtins.str event_type: The type of event.
-        :param _builtins.str group_id: The ID of the application Group.
-        :param _builtins.str id: The ID of the Event Rule. Its value is same as Event Rule Name.
-        :param _builtins.int silence_time: The mute period during which new alerts are not sent even if the trigger conditions are met.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str event_rule_name: (String) The name of the event rule.
+        :param _builtins.str event_type: (String) The type of event.
+        :param _builtins.str group_id: (String) The ID of the application Group.
+        :param _builtins.str id: (String) The ID of the Event Rule. Its value is same as Event Rule Name.
+        :param _builtins.int silence_time: (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
+        :param _builtins.str status: The status of the resource. Valid values: `DISABLED`, `ENABLED`.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "event_patterns", event_patterns)
@@ -8779,7 +12623,7 @@ class GetEventRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the rule.
+        (String) The description of the rule.
         """
         return pulumi.get(self, "description")
 
@@ -8795,7 +12639,7 @@ class GetEventRulesRuleResult(dict):
     @pulumi.getter(name="eventRuleName")
     def event_rule_name(self) -> _builtins.str:
         """
-        The name of the event rule.
+        (String) The name of the event rule.
         """
         return pulumi.get(self, "event_rule_name")
 
@@ -8803,7 +12647,7 @@ class GetEventRulesRuleResult(dict):
     @pulumi.getter(name="eventType")
     def event_type(self) -> _builtins.str:
         """
-        The type of event.
+        (String) The type of event.
         """
         return pulumi.get(self, "event_type")
 
@@ -8811,7 +12655,7 @@ class GetEventRulesRuleResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The ID of the application Group.
+        (String) The ID of the application Group.
         """
         return pulumi.get(self, "group_id")
 
@@ -8819,7 +12663,7 @@ class GetEventRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Event Rule. Its value is same as Event Rule Name.
+        (String) The ID of the Event Rule. Its value is same as Event Rule Name.
         """
         return pulumi.get(self, "id")
 
@@ -8827,7 +12671,7 @@ class GetEventRulesRuleResult(dict):
     @pulumi.getter(name="silenceTime")
     def silence_time(self) -> _builtins.int:
         """
-        The mute period during which new alerts are not sent even if the trigger conditions are met.
+        (Int) The mute period during which new alerts are not sent even if the trigger conditions are met.
         """
         return pulumi.get(self, "silence_time")
 
@@ -8835,7 +12679,7 @@ class GetEventRulesRuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `DISABLED`, `ENABLED`.
         """
         return pulumi.get(self, "status")
 
@@ -8850,12 +12694,12 @@ class GetEventRulesRuleEventPatternResult(dict):
                  product: _builtins.str,
                  sql_filter: _builtins.str):
         """
-        :param Sequence[_builtins.str] event_type_lists: The list of event types.
+        :param Sequence[_builtins.str] event_type_lists: (List) The list of event types.
         :param Sequence['GetEventRulesRuleEventPatternKeywordFilterArgs'] keyword_filters: The filter keyword.
-        :param Sequence[_builtins.str] level_lists: The list of event levels.
-        :param Sequence[_builtins.str] name_lists: The list of event names.
-        :param _builtins.str product: The type of the cloud service.
-        :param _builtins.str sql_filter: The SQL condition that is used to filter events.
+        :param Sequence[_builtins.str] level_lists: (List) The list of event levels.
+        :param Sequence[_builtins.str] name_lists: (List) The list of event names.
+        :param _builtins.str product: (String) The type of the cloud service.
+        :param _builtins.str sql_filter: (String) The SQL condition that is used to filter events.
         """
         pulumi.set(__self__, "event_type_lists", event_type_lists)
         pulumi.set(__self__, "keyword_filters", keyword_filters)
@@ -8868,7 +12712,7 @@ class GetEventRulesRuleEventPatternResult(dict):
     @pulumi.getter(name="eventTypeLists")
     def event_type_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of event types.
+        (List) The list of event types.
         """
         return pulumi.get(self, "event_type_lists")
 
@@ -8884,7 +12728,7 @@ class GetEventRulesRuleEventPatternResult(dict):
     @pulumi.getter(name="levelLists")
     def level_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of event levels.
+        (List) The list of event levels.
         """
         return pulumi.get(self, "level_lists")
 
@@ -8892,7 +12736,7 @@ class GetEventRulesRuleEventPatternResult(dict):
     @pulumi.getter(name="nameLists")
     def name_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of event names.
+        (List) The list of event names.
         """
         return pulumi.get(self, "name_lists")
 
@@ -8900,7 +12744,7 @@ class GetEventRulesRuleEventPatternResult(dict):
     @pulumi.getter
     def product(self) -> _builtins.str:
         """
-        The type of the cloud service.
+        (String) The type of the cloud service.
         """
         return pulumi.get(self, "product")
 
@@ -8908,7 +12752,7 @@ class GetEventRulesRuleEventPatternResult(dict):
     @pulumi.getter(name="sqlFilter")
     def sql_filter(self) -> _builtins.str:
         """
-        The SQL condition that is used to filter events.
+        (String) The SQL condition that is used to filter events.
         """
         return pulumi.get(self, "sql_filter")
 
@@ -8919,8 +12763,8 @@ class GetEventRulesRuleEventPatternKeywordFilterResult(dict):
                  key_words: Sequence[_builtins.str],
                  relation: _builtins.str):
         """
-        :param Sequence[_builtins.str] key_words: The keywords that are used to match events.
-        :param _builtins.str relation: The relationship between multiple keywords in a condition.
+        :param Sequence[_builtins.str] key_words: (List) The keywords that are used to match events.
+        :param _builtins.str relation: (String) The relationship between multiple keywords in a condition.
         """
         pulumi.set(__self__, "key_words", key_words)
         pulumi.set(__self__, "relation", relation)
@@ -8929,7 +12773,7 @@ class GetEventRulesRuleEventPatternKeywordFilterResult(dict):
     @pulumi.getter(name="keyWords")
     def key_words(self) -> Sequence[_builtins.str]:
         """
-        The keywords that are used to match events.
+        (List) The keywords that are used to match events.
         """
         return pulumi.get(self, "key_words")
 
@@ -8937,7 +12781,7 @@ class GetEventRulesRuleEventPatternKeywordFilterResult(dict):
     @pulumi.getter
     def relation(self) -> _builtins.str:
         """
-        The relationship between multiple keywords in a condition.
+        (String) The relationship between multiple keywords in a condition.
         """
         return pulumi.get(self, "relation")
 
@@ -8965,25 +12809,25 @@ class GetGroupMetricRulesRuleResult(dict):
                  status: _builtins.str,
                  webhook: _builtins.str):
         """
-        :param _builtins.str contact_groups: Alarm contact group.
+        :param _builtins.str contact_groups: (String) Alarm contact group.
         :param _builtins.str dimensions: The dimensions that specify the resources to be associated with the alert rule.
-        :param _builtins.str effective_interval: The time period during which the alert rule is effective.
-        :param _builtins.str email_subject: The subject of the alert notification email.
-        :param _builtins.bool enable_state: Indicates whether the alert rule is enabled.
+        :param _builtins.str effective_interval: (String) The time period during which the alert rule is effective.
+        :param _builtins.str email_subject: (String) The subject of the alert notification email.
+        :param _builtins.bool enable_state: EnableState.
         :param Sequence['GetGroupMetricRulesRuleEscalationArgs'] escalations: Alarm level.
         :param _builtins.str group_id: The ID of the application group.
         :param _builtins.str group_metric_rule_name: The name of the alert rule.
-        :param _builtins.str id: The ID of the Group Metric Rule.
+        :param _builtins.str id: (String) The ID of the Group Metric Rule.
         :param _builtins.str metric_name: The name of the metric.
         :param _builtins.str namespace: The namespace of the service.
-        :param _builtins.str no_effective_interval: The time period during which the alert rule is ineffective.
-        :param _builtins.int period: The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
-        :param _builtins.str resources: The resources that are associated with the alert rule.
-        :param _builtins.str rule_id: The ID of the alert rule.
-        :param _builtins.int silence_time: The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
-        :param _builtins.str source_type: The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
-        :param _builtins.str status: The status of Group Metric Rule..
-        :param _builtins.str webhook: The callback URL.
+        :param _builtins.str no_effective_interval: (String) The time period during which the alert rule is ineffective.
+        :param _builtins.int period: (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        :param _builtins.str resources: (String) The resources that are associated with the alert rule.
+        :param _builtins.str rule_id: (String) The ID of the alert rule.
+        :param _builtins.int silence_time: (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+        :param _builtins.str source_type: (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+        :param _builtins.str status: The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
+        :param _builtins.str webhook: (String) The callback URL.
         """
         pulumi.set(__self__, "contact_groups", contact_groups)
         pulumi.set(__self__, "dimensions", dimensions)
@@ -9009,7 +12853,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> _builtins.str:
         """
-        Alarm contact group.
+        (String) Alarm contact group.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -9025,7 +12869,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> _builtins.str:
         """
-        The time period during which the alert rule is effective.
+        (String) The time period during which the alert rule is effective.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -9033,7 +12877,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="emailSubject")
     def email_subject(self) -> _builtins.str:
         """
-        The subject of the alert notification email.
+        (String) The subject of the alert notification email.
         """
         return pulumi.get(self, "email_subject")
 
@@ -9041,7 +12885,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="enableState")
     def enable_state(self) -> _builtins.bool:
         """
-        Indicates whether the alert rule is enabled.
+        EnableState.
         """
         return pulumi.get(self, "enable_state")
 
@@ -9073,7 +12917,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Group Metric Rule.
+        (String) The ID of the Group Metric Rule.
         """
         return pulumi.get(self, "id")
 
@@ -9097,7 +12941,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="noEffectiveInterval")
     def no_effective_interval(self) -> _builtins.str:
         """
-        The time period during which the alert rule is ineffective.
+        (String) The time period during which the alert rule is ineffective.
         """
         return pulumi.get(self, "no_effective_interval")
 
@@ -9105,7 +12949,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter
     def period(self) -> _builtins.int:
         """
-        The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        (Int) The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
         """
         return pulumi.get(self, "period")
 
@@ -9113,7 +12957,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter
     def resources(self) -> _builtins.str:
         """
-        The resources that are associated with the alert rule.
+        (String) The resources that are associated with the alert rule.
         """
         return pulumi.get(self, "resources")
 
@@ -9121,7 +12965,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> _builtins.str:
         """
-        The ID of the alert rule.
+        (String) The ID of the alert rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -9129,7 +12973,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="silenceTime")
     def silence_time(self) -> _builtins.int:
         """
-        The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
+        (Int) The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
         """
         return pulumi.get(self, "silence_time")
 
@@ -9137,7 +12981,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
+        (String) The type of the alert rule. The value is fixed to METRIC, indicating an alert rule for time series metrics.
         """
         return pulumi.get(self, "source_type")
 
@@ -9145,7 +12989,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of Group Metric Rule..
+        The status of Group Metric Rule. Valid values: `ALARM`, `INSUFFICIENT_DATA`, `OK`.
         """
         return pulumi.get(self, "status")
 
@@ -9153,7 +12997,7 @@ class GetGroupMetricRulesRuleResult(dict):
     @pulumi.getter
     def webhook(self) -> _builtins.str:
         """
-        The callback URL.
+        (String) The callback URL.
         """
         return pulumi.get(self, "webhook")
 
@@ -9206,10 +13050,10 @@ class GetGroupMetricRulesRuleEscalationCriticalResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str comparison_operator: The comparison operator of the threshold for critical-level alerts.
-        :param _builtins.str statistics: The statistical aggregation method for critical-level alerts.
-        :param _builtins.str threshold: The threshold for critical-level alerts.
-        :param _builtins.int times: The consecutive number of times for which the metric value is measured before a critical-level alert is triggered.
+        :param _builtins.str comparison_operator: (String) The comparison operator of the threshold for warn-level alerts.
+        :param _builtins.str statistics: (String) The statistical aggregation method for warn-level alerts.
+        :param _builtins.str threshold: (String) The threshold for warn-level alerts.
+        :param _builtins.int times: (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "statistics", statistics)
@@ -9220,7 +13064,7 @@ class GetGroupMetricRulesRuleEscalationCriticalResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The comparison operator of the threshold for critical-level alerts.
+        (String) The comparison operator of the threshold for warn-level alerts.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -9228,7 +13072,7 @@ class GetGroupMetricRulesRuleEscalationCriticalResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistical aggregation method for critical-level alerts.
+        (String) The statistical aggregation method for warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -9236,7 +13080,7 @@ class GetGroupMetricRulesRuleEscalationCriticalResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        The threshold for critical-level alerts.
+        (String) The threshold for warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -9244,7 +13088,7 @@ class GetGroupMetricRulesRuleEscalationCriticalResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The consecutive number of times for which the metric value is measured before a critical-level alert is triggered.
+        (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         return pulumi.get(self, "times")
 
@@ -9257,10 +13101,10 @@ class GetGroupMetricRulesRuleEscalationInfoResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str comparison_operator: The comparison operator of the threshold for info-level alerts.
-        :param _builtins.str statistics: The statistical aggregation method for info-level alerts.
-        :param _builtins.str threshold: The threshold for info-level alerts.
-        :param _builtins.int times: The consecutive number of times for which the metric value is measured before a info-level alert is triggered.
+        :param _builtins.str comparison_operator: (String) The comparison operator of the threshold for warn-level alerts.
+        :param _builtins.str statistics: (String) The statistical aggregation method for warn-level alerts.
+        :param _builtins.str threshold: (String) The threshold for warn-level alerts.
+        :param _builtins.int times: (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "statistics", statistics)
@@ -9271,7 +13115,7 @@ class GetGroupMetricRulesRuleEscalationInfoResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The comparison operator of the threshold for info-level alerts.
+        (String) The comparison operator of the threshold for warn-level alerts.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -9279,7 +13123,7 @@ class GetGroupMetricRulesRuleEscalationInfoResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistical aggregation method for info-level alerts.
+        (String) The statistical aggregation method for warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -9287,7 +13131,7 @@ class GetGroupMetricRulesRuleEscalationInfoResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        The threshold for info-level alerts.
+        (String) The threshold for warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -9295,7 +13139,7 @@ class GetGroupMetricRulesRuleEscalationInfoResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The consecutive number of times for which the metric value is measured before a info-level alert is triggered.
+        (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         return pulumi.get(self, "times")
 
@@ -9308,10 +13152,10 @@ class GetGroupMetricRulesRuleEscalationWarnResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.int):
         """
-        :param _builtins.str comparison_operator: The comparison operator of the threshold for warn-level alerts.
-        :param _builtins.str statistics: The statistical aggregation method for warn-level alerts.
-        :param _builtins.str threshold: The threshold for warn-level alerts.
-        :param _builtins.int times: The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
+        :param _builtins.str comparison_operator: (String) The comparison operator of the threshold for warn-level alerts.
+        :param _builtins.str statistics: (String) The statistical aggregation method for warn-level alerts.
+        :param _builtins.str threshold: (String) The threshold for warn-level alerts.
+        :param _builtins.int times: (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "statistics", statistics)
@@ -9322,7 +13166,7 @@ class GetGroupMetricRulesRuleEscalationWarnResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The comparison operator of the threshold for warn-level alerts.
+        (String) The comparison operator of the threshold for warn-level alerts.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -9330,7 +13174,7 @@ class GetGroupMetricRulesRuleEscalationWarnResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistical aggregation method for warn-level alerts.
+        (String) The statistical aggregation method for warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -9338,7 +13182,7 @@ class GetGroupMetricRulesRuleEscalationWarnResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        The threshold for warn-level alerts.
+        (String) The threshold for warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -9346,7 +13190,7 @@ class GetGroupMetricRulesRuleEscalationWarnResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.int:
         """
-        The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
+        (Int) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         return pulumi.get(self, "times")
 
@@ -9359,7 +13203,7 @@ class GetHybridMonitorDatasDataResult(dict):
                  values: Sequence['outputs.GetHybridMonitorDatasDataValueResult']):
         """
         :param Sequence['GetHybridMonitorDatasDataLabelArgs'] labels: The label of the time dimension.
-        :param _builtins.str metric_name: The name of the monitoring indicator.
+        :param _builtins.str metric_name: (String) The name of the monitoring indicator.
         :param Sequence['GetHybridMonitorDatasDataValueArgs'] values: The metric values that are collected at different timestamps.
         """
         pulumi.set(__self__, "labels", labels)
@@ -9378,7 +13222,7 @@ class GetHybridMonitorDatasDataResult(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        The name of the monitoring indicator.
+        (String) The name of the monitoring indicator.
         """
         return pulumi.get(self, "metric_name")
 
@@ -9397,8 +13241,8 @@ class GetHybridMonitorDatasDataLabelResult(dict):
                  key: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str key: Label key.
-        :param _builtins.str value: Label value.
+        :param _builtins.str key: (String) Label key.
+        :param _builtins.str value: (String) Label value.
         """
         pulumi.set(__self__, "key", key)
         pulumi.set(__self__, "value", value)
@@ -9407,7 +13251,7 @@ class GetHybridMonitorDatasDataLabelResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Label key.
+        (String) Label key.
         """
         return pulumi.get(self, "key")
 
@@ -9415,7 +13259,7 @@ class GetHybridMonitorDatasDataLabelResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        Label value.
+        (String) Label value.
         """
         return pulumi.get(self, "value")
 
@@ -9426,8 +13270,8 @@ class GetHybridMonitorDatasDataValueResult(dict):
                  ts: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str ts: The timestamp that indicates the time when the metric value is collected. Unit: seconds.
-        :param _builtins.str value: The value of the monitoring indicator.
+        :param _builtins.str ts: (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+        :param _builtins.str value: (String) Label value.
         """
         pulumi.set(__self__, "ts", ts)
         pulumi.set(__self__, "value", value)
@@ -9436,7 +13280,7 @@ class GetHybridMonitorDatasDataValueResult(dict):
     @pulumi.getter
     def ts(self) -> _builtins.str:
         """
-        The timestamp that indicates the time when the metric value is collected. Unit: seconds.
+        (String) The timestamp that indicates the time when the metric value is collected. Unit: seconds.
         """
         return pulumi.get(self, "ts")
 
@@ -9444,7 +13288,7 @@ class GetHybridMonitorDatasDataValueResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the monitoring indicator.
+        (String) Label value.
         """
         return pulumi.get(self, "value")
 
@@ -9459,12 +13303,12 @@ class GetHybridMonitorFcTasksTaskResult(dict):
                  target_user_id: _builtins.str,
                  yarm_config: _builtins.str):
         """
-        :param _builtins.str create_time: Create the timestamp of the monitoring task. Unit: milliseconds.
-        :param _builtins.str hybrid_monitor_fc_task_id: The ID of the monitoring task.
-        :param _builtins.str id: The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
-        :param _builtins.str namespace: The index warehouse where the host belongs.
-        :param _builtins.str target_user_id: The ID of the member account.
-        :param _builtins.str yarm_config: The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+        :param _builtins.str create_time: (String) Create the timestamp of the monitoring task. Unit: milliseconds.
+        :param _builtins.str hybrid_monitor_fc_task_id: (String) The ID of the monitoring task.
+        :param _builtins.str id: (String) The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
+        :param _builtins.str namespace: The name of the namespace.
+        :param _builtins.str target_user_id: (String) The ID of the member account.
+        :param _builtins.str yarm_config: (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "hybrid_monitor_fc_task_id", hybrid_monitor_fc_task_id)
@@ -9477,7 +13321,7 @@ class GetHybridMonitorFcTasksTaskResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Create the timestamp of the monitoring task. Unit: milliseconds.
+        (String) Create the timestamp of the monitoring task. Unit: milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -9485,7 +13329,7 @@ class GetHybridMonitorFcTasksTaskResult(dict):
     @pulumi.getter(name="hybridMonitorFcTaskId")
     def hybrid_monitor_fc_task_id(self) -> _builtins.str:
         """
-        The ID of the monitoring task.
+        (String) The ID of the monitoring task.
         """
         return pulumi.get(self, "hybrid_monitor_fc_task_id")
 
@@ -9493,7 +13337,7 @@ class GetHybridMonitorFcTasksTaskResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
+        (String) The ID of the Hybrid Monitor Fc Task. The value formats as `<hybrid_monitor_fc_task_id>:<namespace>`.
         """
         return pulumi.get(self, "id")
 
@@ -9501,7 +13345,7 @@ class GetHybridMonitorFcTasksTaskResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The index warehouse where the host belongs.
+        The name of the namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -9509,7 +13353,7 @@ class GetHybridMonitorFcTasksTaskResult(dict):
     @pulumi.getter(name="targetUserId")
     def target_user_id(self) -> _builtins.str:
         """
-        The ID of the member account.
+        (String) The ID of the member account.
         """
         return pulumi.get(self, "target_user_id")
 
@@ -9517,7 +13361,7 @@ class GetHybridMonitorFcTasksTaskResult(dict):
     @pulumi.getter(name="yarmConfig")
     def yarm_config(self) -> _builtins.str:
         """
-        The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+        (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
         """
         return pulumi.get(self, "yarm_config")
 
@@ -9554,31 +13398,32 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
                  yarm_config: _builtins.str):
         """
         :param Sequence['GetHybridMonitorSlsTasksTaskAttachLabelArgs'] attach_labels: The tags of the metric import task.
-        :param _builtins.int collect_interval: The interval between the cloud monitoring plug-in collecting host monitoring data.
-        :param _builtins.str collect_target_endpoint: The address where the cloudmonitor Plug-In collects the monitoring data of the host.
-        :param _builtins.str collect_target_path: When the cloud monitor Agent collects, the relative path of the collection.
-        :param _builtins.str collect_target_type: The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
-        :param _builtins.int collect_timout: The timeout period for the cloudmonitor plug-in to collect host monitoring data.
-        :param _builtins.str create_time: Create the timestamp of the monitoring task. Unit: milliseconds.
-        :param _builtins.str description: Monitoring task description.
-        :param _builtins.str extra_info: Additional information for the instance.
-        :param _builtins.str group_id: The ID of the application Group.
-        :param _builtins.str hybrid_monitor_sls_task_id: The ID of the monitoring task.
-        :param _builtins.str id: The ID of the Hybrid Monitor Sls Task.
-        :param Sequence[_builtins.str] instances: A list of instances where monitoring data is collected in batches.
-        :param _builtins.str log_file_path: The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
-        :param _builtins.str log_process: Local Log Monitoring and calculation method.
-        :param _builtins.str log_sample: The sample on-premises log.
-        :param _builtins.str log_split: The local log data is divided according to different matching patterns.
-        :param _builtins.str match_express_relation: The filter condition of the instance of the monitoring task.
+        :param _builtins.int collect_interval: (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
+        :param _builtins.str collect_target_endpoint: (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+        :param _builtins.str collect_target_path: (String) When the cloud monitor Agent collects, the relative path of the collection.
+        :param _builtins.str collect_target_type: (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
+        :param _builtins.int collect_timout: (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+        :param _builtins.str create_time: (String) Create the timestamp of the monitoring task. Unit: milliseconds.
+        :param _builtins.str description: (String) Monitoring task description.
+        :param _builtins.str extra_info: (String) Additional information for the instance.
+        :param _builtins.str group_id: (String) The ID of the application Group.
+        :param _builtins.str hybrid_monitor_sls_task_id: (String) The ID of the monitoring task.
+        :param _builtins.str id: (String) The ID of the Hybrid Monitor Sls Task.
+        :param Sequence[_builtins.str] instances: (List) A list of instances where monitoring data is collected in batches.
+        :param _builtins.str log_file_path: (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+        :param _builtins.str log_process: (String) Local Log Monitoring and calculation method.
+        :param _builtins.str log_sample: (String) The sample on-premises log.
+        :param _builtins.str log_split: (String) The local log data is divided according to different matching patterns.
+        :param _builtins.str match_express_relation: (String) The filter condition of the instance of the monitoring task.
         :param Sequence['GetHybridMonitorSlsTasksTaskMatchExpressArgs'] match_expresses: The matching condition of the instance in the application Group.
-        :param _builtins.str namespace: The namespace to which the host belongs.
-        :param _builtins.str network_type: The network type of the host.
-        :param _builtins.str sls_process: The configurations of the logs that are imported from Log Service.
+        :param _builtins.str namespace: The name of the namespace.
+        :param _builtins.str network_type: (String) The network type of the host.
+        :param _builtins.str sls_process: (String) The configurations of the logs that are imported from Log Service.
         :param Sequence['GetHybridMonitorSlsTasksTaskSlsProcessConfigArgs'] sls_process_configs: The configurations of the logs that are imported from Log Service.
-        :param _builtins.str task_name: The name of the metric import task.
-        :param _builtins.str task_type: Monitoring Task type.
-        :param _builtins.str upload_region: The region where the host resides.
+        :param _builtins.str task_name: (String) The name of the metric import task.
+        :param _builtins.str task_type: (String) Monitoring Task type.
+        :param _builtins.str upload_region: (String) The region where the host resides.
+        :param _builtins.str yarm_config: (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
         """
         pulumi.set(__self__, "attach_labels", attach_labels)
         pulumi.set(__self__, "collect_interval", collect_interval)
@@ -9620,7 +13465,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="collectInterval")
     def collect_interval(self) -> _builtins.int:
         """
-        The interval between the cloud monitoring plug-in collecting host monitoring data.
+        (Int) The interval between the cloud monitoring plug-in collecting host monitoring data.
         """
         return pulumi.get(self, "collect_interval")
 
@@ -9628,7 +13473,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="collectTargetEndpoint")
     def collect_target_endpoint(self) -> _builtins.str:
         """
-        The address where the cloudmonitor Plug-In collects the monitoring data of the host.
+        (String) The address where the cloudmonitor Plug-In collects the monitoring data of the host.
         """
         return pulumi.get(self, "collect_target_endpoint")
 
@@ -9636,7 +13481,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="collectTargetPath")
     def collect_target_path(self) -> _builtins.str:
         """
-        When the cloud monitor Agent collects, the relative path of the collection.
+        (String) When the cloud monitor Agent collects, the relative path of the collection.
         """
         return pulumi.get(self, "collect_target_path")
 
@@ -9644,7 +13489,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="collectTargetType")
     def collect_target_type(self) -> _builtins.str:
         """
-        The type of the monitoring data. Valid values: Spring, Tomcat, Nginx, Tengine, JVM, Redis, MySQL, and AWS.
+        (String) The type of the monitoring data. Valid values: `Spring`, `Tomcat`, `Nginx`, `Tengine`, `JVM`, `Redis`, `MySQL`, and `AWS`.
         """
         return pulumi.get(self, "collect_target_type")
 
@@ -9652,7 +13497,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="collectTimout")
     def collect_timout(self) -> _builtins.int:
         """
-        The timeout period for the cloudmonitor plug-in to collect host monitoring data.
+        (Int) The timeout period for the cloudmonitor plug-in to collect host monitoring data.
         """
         return pulumi.get(self, "collect_timout")
 
@@ -9660,7 +13505,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Create the timestamp of the monitoring task. Unit: milliseconds.
+        (String) Create the timestamp of the monitoring task. Unit: milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -9668,7 +13513,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Monitoring task description.
+        (String) Monitoring task description.
         """
         return pulumi.get(self, "description")
 
@@ -9676,7 +13521,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="extraInfo")
     def extra_info(self) -> _builtins.str:
         """
-        Additional information for the instance.
+        (String) Additional information for the instance.
         """
         return pulumi.get(self, "extra_info")
 
@@ -9684,7 +13529,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The ID of the application Group.
+        (String) The ID of the application Group.
         """
         return pulumi.get(self, "group_id")
 
@@ -9692,7 +13537,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="hybridMonitorSlsTaskId")
     def hybrid_monitor_sls_task_id(self) -> _builtins.str:
         """
-        The ID of the monitoring task.
+        (String) The ID of the monitoring task.
         """
         return pulumi.get(self, "hybrid_monitor_sls_task_id")
 
@@ -9700,7 +13545,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Hybrid Monitor Sls Task.
+        (String) The ID of the Hybrid Monitor Sls Task.
         """
         return pulumi.get(self, "id")
 
@@ -9708,7 +13553,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter
     def instances(self) -> Sequence[_builtins.str]:
         """
-        A list of instances where monitoring data is collected in batches.
+        (List) A list of instances where monitoring data is collected in batches.
         """
         return pulumi.get(self, "instances")
 
@@ -9716,7 +13561,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="logFilePath")
     def log_file_path(self) -> _builtins.str:
         """
-        The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
+        (String) The path where on-premises log data is stored. On-premises log data is stored in the specified path of the host where CloudMonitor is deployed.
         """
         return pulumi.get(self, "log_file_path")
 
@@ -9724,7 +13569,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="logProcess")
     def log_process(self) -> _builtins.str:
         """
-        Local Log Monitoring and calculation method.
+        (String) Local Log Monitoring and calculation method.
         """
         return pulumi.get(self, "log_process")
 
@@ -9732,7 +13577,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="logSample")
     def log_sample(self) -> _builtins.str:
         """
-        The sample on-premises log.
+        (String) The sample on-premises log.
         """
         return pulumi.get(self, "log_sample")
 
@@ -9740,7 +13585,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="logSplit")
     def log_split(self) -> _builtins.str:
         """
-        The local log data is divided according to different matching patterns.
+        (String) The local log data is divided according to different matching patterns.
         """
         return pulumi.get(self, "log_split")
 
@@ -9748,7 +13593,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="matchExpressRelation")
     def match_express_relation(self) -> _builtins.str:
         """
-        The filter condition of the instance of the monitoring task.
+        (String) The filter condition of the instance of the monitoring task.
         """
         return pulumi.get(self, "match_express_relation")
 
@@ -9764,7 +13609,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The namespace to which the host belongs.
+        The name of the namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -9772,7 +13617,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type of the host.
+        (String) The network type of the host.
         """
         return pulumi.get(self, "network_type")
 
@@ -9780,7 +13625,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="slsProcess")
     def sls_process(self) -> _builtins.str:
         """
-        The configurations of the logs that are imported from Log Service.
+        (String) The configurations of the logs that are imported from Log Service.
         """
         return pulumi.get(self, "sls_process")
 
@@ -9796,7 +13641,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="taskName")
     def task_name(self) -> _builtins.str:
         """
-        The name of the metric import task.
+        (String) The name of the metric import task.
         """
         return pulumi.get(self, "task_name")
 
@@ -9804,7 +13649,7 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="taskType")
     def task_type(self) -> _builtins.str:
         """
-        Monitoring Task type.
+        (String) Monitoring Task type.
         """
         return pulumi.get(self, "task_type")
 
@@ -9812,13 +13657,16 @@ class GetHybridMonitorSlsTasksTaskResult(dict):
     @pulumi.getter(name="uploadRegion")
     def upload_region(self) -> _builtins.str:
         """
-        The region where the host resides.
+        (String) The region where the host resides.
         """
         return pulumi.get(self, "upload_region")
 
     @_builtins.property
     @pulumi.getter(name="yarmConfig")
     def yarm_config(self) -> _builtins.str:
+        """
+        (String) The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
+        """
         return pulumi.get(self, "yarm_config")
 
 
@@ -9828,8 +13676,8 @@ class GetHybridMonitorSlsTasksTaskAttachLabelResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str name: The key of the tag.
-        :param _builtins.str value: The value of the tag.
+        :param _builtins.str name: (String) The name of the instance.
+        :param _builtins.str value: (String) The value of the key that is used to filter logs imported from Log Service.
         """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "value", value)
@@ -9838,7 +13686,7 @@ class GetHybridMonitorSlsTasksTaskAttachLabelResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The key of the tag.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "name")
 
@@ -9846,7 +13694,7 @@ class GetHybridMonitorSlsTasksTaskAttachLabelResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The value of the tag.
+        (String) The value of the key that is used to filter logs imported from Log Service.
         """
         return pulumi.get(self, "value")
 
@@ -9858,9 +13706,9 @@ class GetHybridMonitorSlsTasksTaskMatchExpressResult(dict):
                  name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str function: The method that is used to match the instance name.
-        :param _builtins.str name: The name of the instance.
-        :param _builtins.str value: The keyword that corresponds to the instance name.
+        :param _builtins.str function: (String) The function that is used to aggregate log data within a statistical period.
+        :param _builtins.str name: (String) The name of the instance.
+        :param _builtins.str value: (String) The value of the key that is used to filter logs imported from Log Service.
         """
         pulumi.set(__self__, "function", function)
         pulumi.set(__self__, "name", name)
@@ -9870,7 +13718,7 @@ class GetHybridMonitorSlsTasksTaskMatchExpressResult(dict):
     @pulumi.getter
     def function(self) -> _builtins.str:
         """
-        The method that is used to match the instance name.
+        (String) The function that is used to aggregate log data within a statistical period.
         """
         return pulumi.get(self, "function")
 
@@ -9878,7 +13726,7 @@ class GetHybridMonitorSlsTasksTaskMatchExpressResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the instance.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "name")
 
@@ -9886,7 +13734,7 @@ class GetHybridMonitorSlsTasksTaskMatchExpressResult(dict):
     @pulumi.getter
     def value(self) -> _builtins.str:
         """
-        The keyword that corresponds to the instance name.
+        (String) The value of the key that is used to filter logs imported from Log Service.
         """
         return pulumi.get(self, "value")
 
@@ -9899,6 +13747,7 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigResult(dict):
                  group_bies: Sequence['outputs.GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByResult'],
                  statistics: Sequence['outputs.GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticResult']):
         """
+        :param Sequence['GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressArgs'] expresses: (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
         :param Sequence['GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterArgs'] filters: The conditions that are used to filter logs imported from Log Service.
         :param Sequence['GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByArgs'] group_bies: The dimension based on which data is aggregated. This parameter is equivalent to the GROUP BY clause in SQL.
         :param Sequence['GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticArgs'] statistics: The method that is used to aggregate logs imported from Log Service.
@@ -9911,6 +13760,9 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigResult(dict):
     @_builtins.property
     @pulumi.getter
     def expresses(self) -> Sequence['outputs.GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressResult']:
+        """
+        (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
+        """
         return pulumi.get(self, "expresses")
 
     @_builtins.property
@@ -9943,17 +13795,27 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigExpressResult(dict):
     def __init__(__self__, *,
                  alias: _builtins.str,
                  express: _builtins.str):
+        """
+        :param _builtins.str alias: (String) The alias of the aggregation result.
+        :param _builtins.str express: (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
+        """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "express", express)
 
     @_builtins.property
     @pulumi.getter
     def alias(self) -> _builtins.str:
+        """
+        (String) The alias of the aggregation result.
+        """
         return pulumi.get(self, "alias")
 
     @_builtins.property
     @pulumi.getter
     def express(self) -> _builtins.str:
+        """
+        (String) The extended field that specifies the result of basic operations that are performed on aggregation results.
+        """
         return pulumi.get(self, "express")
 
 
@@ -9964,7 +13826,7 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterResult(dict):
                  relation: _builtins.str):
         """
         :param Sequence['GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterArgs'] filters: The conditions that are used to filter logs imported from Log Service.
-        :param _builtins.str relation: The relationship between multiple filter conditions.
+        :param _builtins.str relation: (String) The relationship between multiple filter conditions.
         """
         pulumi.set(__self__, "filters", filters)
         pulumi.set(__self__, "relation", relation)
@@ -9981,7 +13843,7 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterResult(dict):
     @pulumi.getter
     def relation(self) -> _builtins.str:
         """
-        The relationship between multiple filter conditions.
+        (String) The relationship between multiple filter conditions.
         """
         return pulumi.get(self, "relation")
 
@@ -9993,7 +13855,9 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterResult(dict):
                  sls_key_name: _builtins.str,
                  value: _builtins.str):
         """
-        :param _builtins.str operator: The method that is used to filter logs imported from Log Service.
+        :param _builtins.str operator: (String) The method that is used to filter logs imported from Log Service.
+        :param _builtins.str sls_key_name: (String) The name of the key that is used to aggregate logs imported from Log Service.
+        :param _builtins.str value: (String) The value of the key that is used to filter logs imported from Log Service.
         """
         pulumi.set(__self__, "operator", operator)
         pulumi.set(__self__, "sls_key_name", sls_key_name)
@@ -10003,18 +13867,24 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilterResult(dict):
     @pulumi.getter
     def operator(self) -> _builtins.str:
         """
-        The method that is used to filter logs imported from Log Service.
+        (String) The method that is used to filter logs imported from Log Service.
         """
         return pulumi.get(self, "operator")
 
     @_builtins.property
     @pulumi.getter(name="slsKeyName")
     def sls_key_name(self) -> _builtins.str:
+        """
+        (String) The name of the key that is used to aggregate logs imported from Log Service.
+        """
         return pulumi.get(self, "sls_key_name")
 
     @_builtins.property
     @pulumi.getter
     def value(self) -> _builtins.str:
+        """
+        (String) The value of the key that is used to filter logs imported from Log Service.
+        """
         return pulumi.get(self, "value")
 
 
@@ -10023,17 +13893,27 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigGroupByResult(dict):
     def __init__(__self__, *,
                  alias: _builtins.str,
                  sls_key_name: _builtins.str):
+        """
+        :param _builtins.str alias: (String) The alias of the aggregation result.
+        :param _builtins.str sls_key_name: (String) The name of the key that is used to aggregate logs imported from Log Service.
+        """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "sls_key_name", sls_key_name)
 
     @_builtins.property
     @pulumi.getter
     def alias(self) -> _builtins.str:
+        """
+        (String) The alias of the aggregation result.
+        """
         return pulumi.get(self, "alias")
 
     @_builtins.property
     @pulumi.getter(name="slsKeyName")
     def sls_key_name(self) -> _builtins.str:
+        """
+        (String) The name of the key that is used to aggregate logs imported from Log Service.
+        """
         return pulumi.get(self, "sls_key_name")
 
 
@@ -10046,8 +13926,11 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticResult(dict):
                  parameter_two: _builtins.str,
                  sls_key_name: _builtins.str):
         """
-        :param _builtins.str parameter_one: The value of the function that is used to aggregate logs imported from Log Service.
-        :param _builtins.str parameter_two: The value of the function that is used to aggregate logs imported from Log Service.
+        :param _builtins.str alias: (String) The alias of the aggregation result.
+        :param _builtins.str function: (String) The function that is used to aggregate log data within a statistical period.
+        :param _builtins.str parameter_one: (String) The value of the function that is used to aggregate logs imported from Log Service.
+        :param _builtins.str parameter_two: (String) The value of the function that is used to aggregate logs imported from Log Service.
+        :param _builtins.str sls_key_name: (String) The name of the key that is used to aggregate logs imported from Log Service.
         """
         pulumi.set(__self__, "alias", alias)
         pulumi.set(__self__, "function", function)
@@ -10058,18 +13941,24 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticResult(dict):
     @_builtins.property
     @pulumi.getter
     def alias(self) -> _builtins.str:
+        """
+        (String) The alias of the aggregation result.
+        """
         return pulumi.get(self, "alias")
 
     @_builtins.property
     @pulumi.getter
     def function(self) -> _builtins.str:
+        """
+        (String) The function that is used to aggregate log data within a statistical period.
+        """
         return pulumi.get(self, "function")
 
     @_builtins.property
     @pulumi.getter(name="parameterOne")
     def parameter_one(self) -> _builtins.str:
         """
-        The value of the function that is used to aggregate logs imported from Log Service.
+        (String) The value of the function that is used to aggregate logs imported from Log Service.
         """
         return pulumi.get(self, "parameter_one")
 
@@ -10077,14 +13966,134 @@ class GetHybridMonitorSlsTasksTaskSlsProcessConfigStatisticResult(dict):
     @pulumi.getter(name="parameterTwo")
     def parameter_two(self) -> _builtins.str:
         """
-        The value of the function that is used to aggregate logs imported from Log Service.
+        (String) The value of the function that is used to aggregate logs imported from Log Service.
         """
         return pulumi.get(self, "parameter_two")
 
     @_builtins.property
     @pulumi.getter(name="slsKeyName")
     def sls_key_name(self) -> _builtins.str:
+        """
+        (String) The name of the key that is used to aggregate logs imported from Log Service.
+        """
         return pulumi.get(self, "sls_key_name")
+
+
+@pulumi.output_type
+class GetMetricListDatapointResult(dict):
+    def __init__(__self__, *,
+                 average: _builtins.float,
+                 count: _builtins.float,
+                 instance_id: _builtins.str,
+                 maximum: _builtins.float,
+                 metric_name: _builtins.str,
+                 minimum: _builtins.float,
+                 sum: _builtins.float,
+                 timestamp: _builtins.str,
+                 user_id: _builtins.str,
+                 uuid: _builtins.str):
+        """
+        :param _builtins.float average: (Float) The average of the metric values within the statistical period.
+        :param _builtins.float count: (Float) The number of times that the metric value is collected within the statistical period.
+        :param _builtins.str instance_id: (String) The ID of the instance.
+        :param _builtins.float maximum: (Float) The maximum metric value within the statistical period.
+        :param _builtins.str metric_name: The name of the monitoring metric.
+        :param _builtins.float minimum: (Float) The minimum metric value within the statistical period.
+        :param _builtins.float sum: (Float) The sum of the metric values within the statistical period.
+        :param _builtins.str timestamp: (String) The timestamp that indicates when the metric value was collected.
+        :param _builtins.str user_id: (String) The ID of the Alibaba Cloud user.
+        :param _builtins.str uuid: (String) The unique identifier of the datapoint.
+        """
+        pulumi.set(__self__, "average", average)
+        pulumi.set(__self__, "count", count)
+        pulumi.set(__self__, "instance_id", instance_id)
+        pulumi.set(__self__, "maximum", maximum)
+        pulumi.set(__self__, "metric_name", metric_name)
+        pulumi.set(__self__, "minimum", minimum)
+        pulumi.set(__self__, "sum", sum)
+        pulumi.set(__self__, "timestamp", timestamp)
+        pulumi.set(__self__, "user_id", user_id)
+        pulumi.set(__self__, "uuid", uuid)
+
+    @_builtins.property
+    @pulumi.getter
+    def average(self) -> _builtins.float:
+        """
+        (Float) The average of the metric values within the statistical period.
+        """
+        return pulumi.get(self, "average")
+
+    @_builtins.property
+    @pulumi.getter
+    def count(self) -> _builtins.float:
+        """
+        (Float) The number of times that the metric value is collected within the statistical period.
+        """
+        return pulumi.get(self, "count")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceId")
+    def instance_id(self) -> _builtins.str:
+        """
+        (String) The ID of the instance.
+        """
+        return pulumi.get(self, "instance_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def maximum(self) -> _builtins.float:
+        """
+        (Float) The maximum metric value within the statistical period.
+        """
+        return pulumi.get(self, "maximum")
+
+    @_builtins.property
+    @pulumi.getter(name="metricName")
+    def metric_name(self) -> _builtins.str:
+        """
+        The name of the monitoring metric.
+        """
+        return pulumi.get(self, "metric_name")
+
+    @_builtins.property
+    @pulumi.getter
+    def minimum(self) -> _builtins.float:
+        """
+        (Float) The minimum metric value within the statistical period.
+        """
+        return pulumi.get(self, "minimum")
+
+    @_builtins.property
+    @pulumi.getter
+    def sum(self) -> _builtins.float:
+        """
+        (Float) The sum of the metric values within the statistical period.
+        """
+        return pulumi.get(self, "sum")
+
+    @_builtins.property
+    @pulumi.getter
+    def timestamp(self) -> _builtins.str:
+        """
+        (String) The timestamp that indicates when the metric value was collected.
+        """
+        return pulumi.get(self, "timestamp")
+
+    @_builtins.property
+    @pulumi.getter(name="userId")
+    def user_id(self) -> _builtins.str:
+        """
+        (String) The ID of the Alibaba Cloud user.
+        """
+        return pulumi.get(self, "user_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def uuid(self) -> _builtins.str:
+        """
+        (String) The unique identifier of the datapoint.
+        """
+        return pulumi.get(self, "uuid")
 
 
 @pulumi.output_type
@@ -10105,19 +14114,20 @@ class GetMetricRuleBlackListsListResult(dict):
                  scope_type: _builtins.str,
                  scope_values: Sequence[_builtins.str]):
         """
-        :param _builtins.str category: Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
-        :param _builtins.str create_time: The timestamp for creating an alert blacklist policy.Unit: milliseconds.
-        :param _builtins.str effective_time: The effective time range of the alert blacklist policy.
-        :param _builtins.str enable_end_time: The start timestamp of the alert blacklist policy.Unit: milliseconds.
-        :param _builtins.str enable_start_time: The end timestamp of the alert blacklist policy.Unit: milliseconds.
-        :param Sequence[_builtins.str] instances: The list of instances of cloud services specified in the alert blacklist policy.
-        :param _builtins.bool is_enable: The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+        :param _builtins.str category: Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
+        :param _builtins.str create_time: (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        :param _builtins.str effective_time: (String) The effective time range of the alert blacklist policy.
+        :param _builtins.str enable_end_time: (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
+        :param _builtins.str enable_start_time: (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
+        :param _builtins.str id: (String) The ID of the Metric Rule Black List.
+        :param Sequence[_builtins.str] instances: (List) The list of instances of cloud services specified in the alert blacklist policy.
+        :param _builtins.bool is_enable: (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
         :param _builtins.str metric_rule_black_list_id: The first ID of the resource
-        :param _builtins.str metric_rule_black_list_name: The name of the alert blacklist policy.
+        :param _builtins.str metric_rule_black_list_name: (String) The name of the alert blacklist policy.
         :param Sequence['GetMetricRuleBlackListsListMetricArgs'] metrics: Monitoring metrics in the instance.
         :param _builtins.str namespace: The data namespace of the cloud service.
-        :param _builtins.str scope_type: The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
-        :param Sequence[_builtins.str] scope_values: Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+        :param _builtins.str scope_type: (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+        :param Sequence[_builtins.str] scope_values: (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "create_time", create_time)
@@ -10138,7 +14148,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        Cloud service classification. For example, Redis includes kvstore_standard, kvstore_sharding, and kvstore_splitrw.
+        Cloud service classification. For example, Redis includes `kvstore_standard`, `kvstore_sharding`, and `kvstore_splitrw`.
         """
         return pulumi.get(self, "category")
 
@@ -10146,7 +14156,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The timestamp for creating an alert blacklist policy.Unit: milliseconds.
+        (String) The timestamp for creating an alert blacklist policy.Unit: milliseconds.
         """
         return pulumi.get(self, "create_time")
 
@@ -10154,7 +14164,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="effectiveTime")
     def effective_time(self) -> _builtins.str:
         """
-        The effective time range of the alert blacklist policy.
+        (String) The effective time range of the alert blacklist policy.
         """
         return pulumi.get(self, "effective_time")
 
@@ -10162,7 +14172,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="enableEndTime")
     def enable_end_time(self) -> _builtins.str:
         """
-        The start timestamp of the alert blacklist policy.Unit: milliseconds.
+        (String) The start timestamp of the alert blacklist policy.Unit: milliseconds.
         """
         return pulumi.get(self, "enable_end_time")
 
@@ -10170,20 +14180,23 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="enableStartTime")
     def enable_start_time(self) -> _builtins.str:
         """
-        The end timestamp of the alert blacklist policy.Unit: milliseconds.
+        (String) The end timestamp of the alert blacklist policy.Unit: milliseconds.
         """
         return pulumi.get(self, "enable_start_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
+        """
+        (String) The ID of the Metric Rule Black List.
+        """
         return pulumi.get(self, "id")
 
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence[_builtins.str]:
         """
-        The list of instances of cloud services specified in the alert blacklist policy.
+        (List) The list of instances of cloud services specified in the alert blacklist policy.
         """
         return pulumi.get(self, "instances")
 
@@ -10191,7 +14204,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="isEnable")
     def is_enable(self) -> _builtins.bool:
         """
-        The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
+        (Bool) The status of the alert blacklist policy. Value:-true: enabled.-false: disabled.
         """
         return pulumi.get(self, "is_enable")
 
@@ -10207,7 +14220,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="metricRuleBlackListName")
     def metric_rule_black_list_name(self) -> _builtins.str:
         """
-        The name of the alert blacklist policy.
+        (String) The name of the alert blacklist policy.
         """
         return pulumi.get(self, "metric_rule_black_list_name")
 
@@ -10231,7 +14244,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="scopeType")
     def scope_type(self) -> _builtins.str:
         """
-        The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
+        (String) The effective range of the alert blacklist policy. Value:-USER: The alert blacklist policy only takes effect in the current Alibaba cloud account.-GROUP: The alert blacklist policy takes effect in the specified application GROUP.
         """
         return pulumi.get(self, "scope_type")
 
@@ -10239,7 +14252,7 @@ class GetMetricRuleBlackListsListResult(dict):
     @pulumi.getter(name="scopeValues")
     def scope_values(self) -> Sequence[_builtins.str]:
         """
-        Application Group ID list. The format is JSON Array.> This parameter is displayed only when 'ScopeType' is 'GROUP.
+        (List) Application Group ID list. The format is JSON Array. This parameter is displayed only when `ScopeType` is `GROUP`.
         """
         return pulumi.get(self, "scope_values")
 
@@ -10250,8 +14263,8 @@ class GetMetricRuleBlackListsListMetricResult(dict):
                  metric_name: _builtins.str,
                  resource: _builtins.str):
         """
-        :param _builtins.str metric_name: The name of the monitoring indicator.
-        :param _builtins.str resource: The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
+        :param _builtins.str metric_name: (String) The name of the monitoring indicator.
+        :param _builtins.str resource: (String) The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
         """
         pulumi.set(__self__, "metric_name", metric_name)
         pulumi.set(__self__, "resource", resource)
@@ -10260,7 +14273,7 @@ class GetMetricRuleBlackListsListMetricResult(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        The name of the monitoring indicator.
+        (String) The name of the monitoring indicator.
         """
         return pulumi.get(self, "metric_name")
 
@@ -10268,7 +14281,7 @@ class GetMetricRuleBlackListsListMetricResult(dict):
     @pulumi.getter
     def resource(self) -> _builtins.str:
         """
-        The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
+        (String) The extended dimension information of the instance. For example, '{"device":"C:"}' indicates that the blacklist policy is applied to all C disks under the ECS instance.
         """
         return pulumi.get(self, "resource")
 
@@ -10285,13 +14298,11 @@ class GetMetricRuleTemplatesTemplateResult(dict):
                  template_id: _builtins.str):
         """
         :param Sequence['GetMetricRuleTemplatesTemplateAlertTemplateArgs'] alert_templates: The details of alert rules that are generated based on the alert template.
-        :param _builtins.str description: The description of the alert template.
-        :param _builtins.str group_id: GroupId.
-        :param _builtins.str id: The ID of the Metric Rule Template.
+        :param _builtins.str description: (String) The description of the alert template.
+        :param _builtins.str group_id: (String) GroupId.
+        :param _builtins.str id: (String) The ID of the Metric Rule Template.
         :param _builtins.str metric_rule_template_name: The name of the alert template.
-        :param _builtins.str rest_version: The version of the alert template.
-               
-               > **NOTE:** The version changes with the number of times that the alert template is modified.
+        :param _builtins.str rest_version: (String) The version of the alert template.
         :param _builtins.str template_id: The ID of the alert template.
         """
         pulumi.set(__self__, "alert_templates", alert_templates)
@@ -10314,7 +14325,7 @@ class GetMetricRuleTemplatesTemplateResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the alert template.
+        (String) The description of the alert template.
         """
         return pulumi.get(self, "description")
 
@@ -10322,7 +14333,7 @@ class GetMetricRuleTemplatesTemplateResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        GroupId.
+        (String) GroupId.
         """
         return pulumi.get(self, "group_id")
 
@@ -10330,7 +14341,7 @@ class GetMetricRuleTemplatesTemplateResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Metric Rule Template.
+        (String) The ID of the Metric Rule Template.
         """
         return pulumi.get(self, "id")
 
@@ -10346,9 +14357,7 @@ class GetMetricRuleTemplatesTemplateResult(dict):
     @pulumi.getter(name="restVersion")
     def rest_version(self) -> _builtins.str:
         """
-        The version of the alert template.
-
-        > **NOTE:** The version changes with the number of times that the alert template is modified.
+        (String) The version of the alert template.
         """
         return pulumi.get(self, "rest_version")
 
@@ -10372,12 +14381,13 @@ class GetMetricRuleTemplatesTemplateAlertTemplateResult(dict):
                  selector: _builtins.str,
                  webhook: _builtins.str):
         """
-        :param _builtins.str category: The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iot_edge`, `kvstore_sharding`, `kvstore_splitrw`, `kvstore_standard`, `memcache`, `mns`, `mongodb`, `mongodb_cluster`, `mongodb_sharding`, `mq_topic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
+        :param _builtins.str category: (String) The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iot_edge`, `kvstore_sharding`, `kvstore_splitrw`, `kvstore_standard`, `memcache`, `mns`, `mongodb`, `mongodb_cluster`, `mongodb_sharding`, `mq_topic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
         :param Sequence['GetMetricRuleTemplatesTemplateAlertTemplateEscalationArgs'] escalations: The information about the trigger condition based on the alert level.
-        :param _builtins.str metric_name: The name of the metric.
-        :param _builtins.str namespace: The namespace of the service.
-        :param _builtins.str rule_name: The name of the alert rule.
-        :param _builtins.str webhook: The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+        :param _builtins.str metric_name: (String) The name of the metric.
+        :param _builtins.str namespace: (String) The namespace of the service.
+        :param _builtins.str rule_name: (String) The name of the alert rule.
+        :param _builtins.str selector: (String) The extended dimension options of the alert.
+        :param _builtins.str webhook: (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
         """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "escalations", escalations)
@@ -10391,7 +14401,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateResult(dict):
     @pulumi.getter
     def category(self) -> _builtins.str:
         """
-        The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iot_edge`, `kvstore_sharding`, `kvstore_splitrw`, `kvstore_standard`, `memcache`, `mns`, `mongodb`, `mongodb_cluster`, `mongodb_sharding`, `mq_topic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
+        (String) The abbreviation of the service name. Valid values: `ecs`, `rds`, `ads`, `slb`, `vpc`, `apigateway`, `cdn`, `cs`, `dcdn`, `ddos`, `eip`, `elasticsearch`, `emr`, `ess`, `hbase`, `iot_edge`, `kvstore_sharding`, `kvstore_splitrw`, `kvstore_standard`, `memcache`, `mns`, `mongodb`, `mongodb_cluster`, `mongodb_sharding`, `mq_topic`, `ocs`, `opensearch`, `oss`, `polardb`, `petadata`, `scdn`, `sharebandwidthpackages`, `sls`, `vpn`.
         """
         return pulumi.get(self, "category")
 
@@ -10407,7 +14417,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateResult(dict):
     @pulumi.getter(name="metricName")
     def metric_name(self) -> _builtins.str:
         """
-        The name of the metric.
+        (String) The name of the metric.
         """
         return pulumi.get(self, "metric_name")
 
@@ -10415,7 +14425,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        The namespace of the service.
+        (String) The namespace of the service.
         """
         return pulumi.get(self, "namespace")
 
@@ -10423,20 +14433,23 @@ class GetMetricRuleTemplatesTemplateAlertTemplateResult(dict):
     @pulumi.getter(name="ruleName")
     def rule_name(self) -> _builtins.str:
         """
-        The name of the alert rule.
+        (String) The name of the alert rule.
         """
         return pulumi.get(self, "rule_name")
 
     @_builtins.property
     @pulumi.getter
     def selector(self) -> _builtins.str:
+        """
+        (String) The extended dimension options of the alert.
+        """
         return pulumi.get(self, "selector")
 
     @_builtins.property
     @pulumi.getter
     def webhook(self) -> _builtins.str:
         """
-        The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
+        (String) The callback URL to which a POST request is sent when an alert is triggered based on the alert rule.
         """
         return pulumi.get(self, "webhook")
 
@@ -10489,11 +14502,10 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.str):
         """
-        :param _builtins.str comparison_operator: The comparison operator of the threshold for critical-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
-        :param _builtins.str statistics: The statistical aggregation method for critical-level alerts.
-        :param _builtins.str threshold: The threshold for critical-level alerts.
-        :param _builtins.str times: The consecutive number of times for which the metric value is measured before a
-               critical-level alert is triggered.
+        :param _builtins.str comparison_operator: (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+        :param _builtins.str statistics: (String) The statistical aggregation method for warn-level alerts.
+        :param _builtins.str threshold: (String) The threshold for warn-level alerts.
+        :param _builtins.str times: (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "statistics", statistics)
@@ -10504,7 +14516,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The comparison operator of the threshold for critical-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+        (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -10512,7 +14524,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistical aggregation method for critical-level alerts.
+        (String) The statistical aggregation method for warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -10520,7 +14532,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        The threshold for critical-level alerts.
+        (String) The threshold for warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -10528,8 +14540,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationCriticalResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.str:
         """
-        The consecutive number of times for which the metric value is measured before a
-        critical-level alert is triggered.
+        (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         return pulumi.get(self, "times")
 
@@ -10542,11 +14553,10 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.str):
         """
-        :param _builtins.str comparison_operator: The comparison operator of the threshold for info-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
-        :param _builtins.str statistics: The statistical aggregation method for info-level alerts.
-        :param _builtins.str threshold: The threshold for info-level alerts.
-        :param _builtins.str times: The consecutive number of times for which the metric value is measured before an info-level
-               alert is triggered.
+        :param _builtins.str comparison_operator: (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+        :param _builtins.str statistics: (String) The statistical aggregation method for warn-level alerts.
+        :param _builtins.str threshold: (String) The threshold for warn-level alerts.
+        :param _builtins.str times: (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "statistics", statistics)
@@ -10557,7 +14567,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The comparison operator of the threshold for info-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+        (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -10565,7 +14575,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistical aggregation method for info-level alerts.
+        (String) The statistical aggregation method for warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -10573,7 +14583,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        The threshold for info-level alerts.
+        (String) The threshold for warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -10581,8 +14591,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationInfoResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.str:
         """
-        The consecutive number of times for which the metric value is measured before an info-level
-        alert is triggered.
+        (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         return pulumi.get(self, "times")
 
@@ -10595,11 +14604,10 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnResult(dict):
                  threshold: _builtins.str,
                  times: _builtins.str):
         """
-        :param _builtins.str comparison_operator: The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
-        :param _builtins.str statistics: The statistical aggregation method for warn-level alerts.
-        :param _builtins.str threshold: The threshold for warn-level alerts.
-        :param _builtins.str times: The consecutive number of times for which the metric value is measured before a warn-level
-               alert is triggered.
+        :param _builtins.str comparison_operator: (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+        :param _builtins.str statistics: (String) The statistical aggregation method for warn-level alerts.
+        :param _builtins.str threshold: (String) The threshold for warn-level alerts.
+        :param _builtins.str times: (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         pulumi.set(__self__, "comparison_operator", comparison_operator)
         pulumi.set(__self__, "statistics", statistics)
@@ -10610,7 +14618,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnResult(dict):
     @pulumi.getter(name="comparisonOperator")
     def comparison_operator(self) -> _builtins.str:
         """
-        The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+        (String) The comparison operator of the threshold for warn-level alerts.Valid values: `GreaterThanOrEqualToThreshold`, `GreaterThanThreshold`, `LessThanOrEqualToThreshold`, `LessThanThreshold`, `NotEqualToThreshold`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
         """
         return pulumi.get(self, "comparison_operator")
 
@@ -10618,7 +14626,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnResult(dict):
     @pulumi.getter
     def statistics(self) -> _builtins.str:
         """
-        The statistical aggregation method for warn-level alerts.
+        (String) The statistical aggregation method for warn-level alerts.
         """
         return pulumi.get(self, "statistics")
 
@@ -10626,7 +14634,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnResult(dict):
     @pulumi.getter
     def threshold(self) -> _builtins.str:
         """
-        The threshold for warn-level alerts.
+        (String) The threshold for warn-level alerts.
         """
         return pulumi.get(self, "threshold")
 
@@ -10634,8 +14642,7 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnResult(dict):
     @pulumi.getter
     def times(self) -> _builtins.str:
         """
-        The consecutive number of times for which the metric value is measured before a warn-level
-        alert is triggered.
+        (String) The consecutive number of times for which the metric value is measured before a warn-level alert is triggered.
         """
         return pulumi.get(self, "times")
 
@@ -10644,11 +14651,17 @@ class GetMetricRuleTemplatesTemplateAlertTemplateEscalationWarnResult(dict):
 class GetMonitorGroupInstancesInstanceResult(dict):
     def __init__(__self__, *,
                  instances: Sequence['outputs.GetMonitorGroupInstancesInstanceInstanceResult']):
+        """
+        :param Sequence['GetMonitorGroupInstancesInstanceInstanceArgs'] instances: Instance information added to the Cms Group.
+        """
         pulumi.set(__self__, "instances", instances)
 
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetMonitorGroupInstancesInstanceInstanceResult']:
+        """
+        Instance information added to the Cms Group.
+        """
         return pulumi.get(self, "instances")
 
 
@@ -10659,6 +14672,12 @@ class GetMonitorGroupInstancesInstanceInstanceResult(dict):
                  instance_id: _builtins.str,
                  instance_name: _builtins.str,
                  region_id: _builtins.str):
+        """
+        :param _builtins.str category: (String) The category of instance.
+        :param _builtins.str instance_id: (String) The id of instance.
+        :param _builtins.str instance_name: (String) The name of instance.
+        :param _builtins.str region_id: (String) The region id of instance.
+        """
         pulumi.set(__self__, "category", category)
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "instance_name", instance_name)
@@ -10667,21 +14686,33 @@ class GetMonitorGroupInstancesInstanceInstanceResult(dict):
     @_builtins.property
     @pulumi.getter
     def category(self) -> _builtins.str:
+        """
+        (String) The category of instance.
+        """
         return pulumi.get(self, "category")
 
     @_builtins.property
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
+        """
+        (String) The id of instance.
+        """
         return pulumi.get(self, "instance_id")
 
     @_builtins.property
     @pulumi.getter(name="instanceName")
     def instance_name(self) -> _builtins.str:
+        """
+        (String) The name of instance.
+        """
         return pulumi.get(self, "instance_name")
 
     @_builtins.property
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
+        """
+        (String) The region id of instance.
+        """
         return pulumi.get(self, "region_id")
 
 
@@ -10701,18 +14732,18 @@ class GetMonitorGroupsGroupResult(dict):
                  template_ids: Sequence[_builtins.str],
                  type: _builtins.str):
         """
-        :param _builtins.str bind_url: The URL of the Kubernetes cluster from which the application group is synchronized.
-        :param Sequence[_builtins.str] contact_groups: The list of  alert groups that receive alert notifications for the application group.
+        :param _builtins.str bind_url: (String) The URL of the Kubernetes cluster from which the application group is synchronized.
+        :param Sequence[_builtins.str] contact_groups: (List) The list of  alert groups that receive alert notifications for the application group.
         :param _builtins.str dynamic_tag_rule_id: The ID of the tag rule.
-        :param _builtins.int gmt_create: The time when the application group was created.
-        :param _builtins.int gmt_modified: The time when the application group was modified.
-        :param _builtins.str group_id: The ID of the application group.
-        :param _builtins.str id: The ID of the Monitor Group.
+        :param _builtins.int gmt_create: (Int) The time when the application group was created.
+        :param _builtins.int gmt_modified: (Int) The time when the application group was modified.
+        :param _builtins.str group_id: (String) The ID of the application group.
+        :param _builtins.str id: (String) The ID of the Monitor Group.
         :param _builtins.str monitor_group_name: The name of the application group.
-        :param _builtins.str service_id: The ID of the Alibaba Cloud service.
-        :param Mapping[str, _builtins.str] tags: A map of tags assigned to the Cms Monitor Group.
-        :param Sequence[_builtins.str] template_ids: The alert templates applied to the application group.
-        :param _builtins.str type: The type of the application group.
+        :param _builtins.str service_id: (String) The ID of the Alibaba Cloud service.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to filter the Cms Monitor Group.
+        :param Sequence[_builtins.str] template_ids: (List) The alert templates applied to the application group.
+        :param _builtins.str type: The type of the application group. Valid values: `custom`, `ehpc_cluster`, `kubernetes`.
         """
         pulumi.set(__self__, "bind_url", bind_url)
         pulumi.set(__self__, "contact_groups", contact_groups)
@@ -10731,7 +14762,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter(name="bindUrl")
     def bind_url(self) -> _builtins.str:
         """
-        The URL of the Kubernetes cluster from which the application group is synchronized.
+        (String) The URL of the Kubernetes cluster from which the application group is synchronized.
         """
         return pulumi.get(self, "bind_url")
 
@@ -10739,7 +14770,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> Sequence[_builtins.str]:
         """
-        The list of  alert groups that receive alert notifications for the application group.
+        (List) The list of  alert groups that receive alert notifications for the application group.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -10755,7 +14786,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter(name="gmtCreate")
     def gmt_create(self) -> _builtins.int:
         """
-        The time when the application group was created.
+        (Int) The time when the application group was created.
         """
         return pulumi.get(self, "gmt_create")
 
@@ -10763,7 +14794,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.int:
         """
-        The time when the application group was modified.
+        (Int) The time when the application group was modified.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -10771,7 +14802,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter(name="groupId")
     def group_id(self) -> _builtins.str:
         """
-        The ID of the application group.
+        (String) The ID of the application group.
         """
         return pulumi.get(self, "group_id")
 
@@ -10779,7 +14810,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Monitor Group.
+        (String) The ID of the Monitor Group.
         """
         return pulumi.get(self, "id")
 
@@ -10795,7 +14826,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter(name="serviceId")
     def service_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud service.
+        (String) The ID of the Alibaba Cloud service.
         """
         return pulumi.get(self, "service_id")
 
@@ -10803,7 +14834,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A map of tags assigned to the Cms Monitor Group.
+        A mapping of tags to filter the Cms Monitor Group.
         """
         return pulumi.get(self, "tags")
 
@@ -10811,7 +14842,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter(name="templateIds")
     def template_ids(self) -> Sequence[_builtins.str]:
         """
-        The alert templates applied to the application group.
+        (List) The alert templates applied to the application group.
         """
         return pulumi.get(self, "template_ids")
 
@@ -10819,7 +14850,7 @@ class GetMonitorGroupsGroupResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the application group.
+        The type of the application group. Valid values: `custom`, `ehpc_cluster`, `kubernetes`.
         """
         return pulumi.get(self, "type")
 
@@ -10835,13 +14866,13 @@ class GetNamespacesNamespaceResult(dict):
                  namespace_id: _builtins.str,
                  specification: _builtins.str):
         """
-        :param _builtins.str create_time: Create the timestamp of the indicator warehouse.
-        :param _builtins.str description: Description of indicator warehouse.
-        :param _builtins.str id: The ID of the Namespace.
-        :param _builtins.str modify_time: The timestamp of the last modification indicator warehouse.
-        :param _builtins.str namespace: Indicator warehouse name.
-        :param _builtins.str namespace_id: The ID of the Namespace.
-        :param _builtins.str specification: Data storage duration.
+        :param _builtins.str create_time: (String) Create the timestamp of the indicator warehouse.
+        :param _builtins.str description: (String) Description of indicator warehouse.
+        :param _builtins.str id: (String) The ID of the Namespace.
+        :param _builtins.str modify_time: (String) The timestamp of the last modification indicator warehouse.
+        :param _builtins.str namespace: (String) Indicator warehouse name.
+        :param _builtins.str namespace_id: (String) The ID of the Namespace.
+        :param _builtins.str specification: (String) Data storage duration.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -10855,7 +14886,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Create the timestamp of the indicator warehouse.
+        (String) Create the timestamp of the indicator warehouse.
         """
         return pulumi.get(self, "create_time")
 
@@ -10863,7 +14894,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of indicator warehouse.
+        (String) Description of indicator warehouse.
         """
         return pulumi.get(self, "description")
 
@@ -10871,7 +14902,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Namespace.
+        (String) The ID of the Namespace.
         """
         return pulumi.get(self, "id")
 
@@ -10879,7 +14910,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The timestamp of the last modification indicator warehouse.
+        (String) The timestamp of the last modification indicator warehouse.
         """
         return pulumi.get(self, "modify_time")
 
@@ -10887,7 +14918,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def namespace(self) -> _builtins.str:
         """
-        Indicator warehouse name.
+        (String) Indicator warehouse name.
         """
         return pulumi.get(self, "namespace")
 
@@ -10895,7 +14926,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter(name="namespaceId")
     def namespace_id(self) -> _builtins.str:
         """
-        The ID of the Namespace.
+        (String) The ID of the Namespace.
         """
         return pulumi.get(self, "namespace_id")
 
@@ -10903,7 +14934,7 @@ class GetNamespacesNamespaceResult(dict):
     @pulumi.getter
     def specification(self) -> _builtins.str:
         """
-        Data storage duration.
+        (String) Data storage duration.
         """
         return pulumi.get(self, "specification")
 
@@ -10918,12 +14949,20 @@ class GetSiteMonitorsMonitorResult(dict):
                  task_name: _builtins.str,
                  task_type: _builtins.str):
         """
-        :param _builtins.str address: Address.
-        :param _builtins.str create_time: CreateTime.
-        :param _builtins.str interval: Monitoring frequency.
+        :param _builtins.str address: (String) Address.
+        :param _builtins.str create_time: (String) CreateTime.
+        :param _builtins.str interval: (String) Monitoring frequency.
         :param _builtins.str task_id: Task ID.
-        :param _builtins.str task_name: Task Name.
-        :param _builtins.str task_type: Task Type.
+        :param _builtins.str task_name: (String) Task Name.
+        :param _builtins.str task_type: The site monitoring task probe type. Supported values:
+               - `HTTP`: HTTP probe.
+               - `PING`: PING probe.
+               - `TCP`: TCP probe.
+               - `UDP`: UDP probe.
+               - `DNS`: DNS probe.
+               - `SMTP`: SMTP probe.
+               - `POP3`: POP3 probe.
+               - `FTP`: FTP probe.
         """
         pulumi.set(__self__, "address", address)
         pulumi.set(__self__, "create_time", create_time)
@@ -10936,7 +14975,7 @@ class GetSiteMonitorsMonitorResult(dict):
     @pulumi.getter
     def address(self) -> _builtins.str:
         """
-        Address.
+        (String) Address.
         """
         return pulumi.get(self, "address")
 
@@ -10944,7 +14983,7 @@ class GetSiteMonitorsMonitorResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        CreateTime.
+        (String) CreateTime.
         """
         return pulumi.get(self, "create_time")
 
@@ -10952,7 +14991,7 @@ class GetSiteMonitorsMonitorResult(dict):
     @pulumi.getter
     def interval(self) -> _builtins.str:
         """
-        Monitoring frequency.
+        (String) Monitoring frequency.
         """
         return pulumi.get(self, "interval")
 
@@ -10968,7 +15007,7 @@ class GetSiteMonitorsMonitorResult(dict):
     @pulumi.getter(name="taskName")
     def task_name(self) -> _builtins.str:
         """
-        Task Name.
+        (String) Task Name.
         """
         return pulumi.get(self, "task_name")
 
@@ -10976,7 +15015,15 @@ class GetSiteMonitorsMonitorResult(dict):
     @pulumi.getter(name="taskType")
     def task_type(self) -> _builtins.str:
         """
-        Task Type.
+        The site monitoring task probe type. Supported values:
+        - `HTTP`: HTTP probe.
+        - `PING`: PING probe.
+        - `TCP`: TCP probe.
+        - `UDP`: UDP probe.
+        - `DNS`: DNS probe.
+        - `SMTP`: SMTP probe.
+        - `POP3`: POP3 probe.
+        - `FTP`: FTP probe.
         """
         return pulumi.get(self, "task_type")
 
@@ -10990,11 +15037,11 @@ class GetSlsGroupsGroupResult(dict):
                  sls_group_description: _builtins.str,
                  sls_group_name: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str id: The ID of the Sls Group. Its value is same as Queue Name.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str id: (String) The ID of the Sls Group. Its value is same as Queue Name.
         :param Sequence['GetSlsGroupsGroupSlsGroupConfigArgs'] sls_group_configs: The Config of the Sls Group.
-        :param _builtins.str sls_group_description: The Description of the Sls Group.
-        :param _builtins.str sls_group_name: The name of the resource.
+        :param _builtins.str sls_group_description: (String) The Description of the Sls Group.
+        :param _builtins.str sls_group_name: (String) The name of the resource.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -11006,7 +15053,7 @@ class GetSlsGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -11014,7 +15061,7 @@ class GetSlsGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Sls Group. Its value is same as Queue Name.
+        (String) The ID of the Sls Group. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -11030,7 +15077,7 @@ class GetSlsGroupsGroupResult(dict):
     @pulumi.getter(name="slsGroupDescription")
     def sls_group_description(self) -> _builtins.str:
         """
-        The Description of the Sls Group.
+        (String) The Description of the Sls Group.
         """
         return pulumi.get(self, "sls_group_description")
 
@@ -11038,7 +15085,7 @@ class GetSlsGroupsGroupResult(dict):
     @pulumi.getter(name="slsGroupName")
     def sls_group_name(self) -> _builtins.str:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "sls_group_name")
 
@@ -11051,10 +15098,10 @@ class GetSlsGroupsGroupSlsGroupConfigResult(dict):
                  sls_region: _builtins.str,
                  sls_user_id: _builtins.str):
         """
-        :param _builtins.str sls_logstore: The name of the Log Store.
-        :param _builtins.str sls_project: The name of the Project.
-        :param _builtins.str sls_region: The Sls Region.
-        :param _builtins.str sls_user_id: The ID of the Sls User.
+        :param _builtins.str sls_logstore: (String) The name of the Log Store.
+        :param _builtins.str sls_project: (String) The name of the Project.
+        :param _builtins.str sls_region: (String) The Sls Region.
+        :param _builtins.str sls_user_id: (String) The ID of the Sls User.
         """
         pulumi.set(__self__, "sls_logstore", sls_logstore)
         pulumi.set(__self__, "sls_project", sls_project)
@@ -11065,7 +15112,7 @@ class GetSlsGroupsGroupSlsGroupConfigResult(dict):
     @pulumi.getter(name="slsLogstore")
     def sls_logstore(self) -> _builtins.str:
         """
-        The name of the Log Store.
+        (String) The name of the Log Store.
         """
         return pulumi.get(self, "sls_logstore")
 
@@ -11073,7 +15120,7 @@ class GetSlsGroupsGroupSlsGroupConfigResult(dict):
     @pulumi.getter(name="slsProject")
     def sls_project(self) -> _builtins.str:
         """
-        The name of the Project.
+        (String) The name of the Project.
         """
         return pulumi.get(self, "sls_project")
 
@@ -11081,7 +15128,7 @@ class GetSlsGroupsGroupSlsGroupConfigResult(dict):
     @pulumi.getter(name="slsRegion")
     def sls_region(self) -> _builtins.str:
         """
-        The Sls Region.
+        (String) The Sls Region.
         """
         return pulumi.get(self, "sls_region")
 
@@ -11089,7 +15136,7 @@ class GetSlsGroupsGroupSlsGroupConfigResult(dict):
     @pulumi.getter(name="slsUserId")
     def sls_user_id(self) -> _builtins.str:
         """
-        The ID of the Sls User.
+        (String) The ID of the Sls User.
         """
         return pulumi.get(self, "sls_user_id")
 

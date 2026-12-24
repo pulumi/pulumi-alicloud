@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
  *
+ * > **NOTE:** Available since v1.39.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -61,7 +63,7 @@ export interface GetSslVpnClientCertsArgs {
  */
 export interface GetSslVpnClientCertsResult {
     /**
-     * A list of SSL-VPN client certificates. Each element contains the following attributes:
+     * A list of SSL-VPN client certificates.
      */
     readonly certs: outputs.vpc.GetSslVpnClientCertsCert[];
     /**
@@ -69,22 +71,24 @@ export interface GetSslVpnClientCertsResult {
      */
     readonly id: string;
     /**
-     * A list of SSL-VPN client cert IDs.
+     * (List) A list of SSL-VPN client cert IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of SSL-VPN client cert names.
+     * (List) A list of SSL-VPN client cert names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * ID of the SSL-VPN Server.
+     * (String) ID of the SSL-VPN Server.
      */
     readonly sslVpnServerId?: string;
 }
 /**
  * The SSL-VPN client certificates data source lists lots of SSL-VPN client certificates resource information owned by an Alicloud account.
+ *
+ * > **NOTE:** Available since v1.39.0+.
  *
  * ## Example Usage
  *

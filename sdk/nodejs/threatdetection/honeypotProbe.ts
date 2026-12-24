@@ -100,11 +100,11 @@ export class HoneypotProbe extends pulumi.CustomResource {
      */
     declare public readonly displayName: pulumi.Output<string>;
     /**
-     * Configure the service.See the following `Block HoneypotBindList`.
+     * Configure the service.See the following `honeypotBindList` below.
      */
     declare public readonly honeypotBindLists: pulumi.Output<outputs.threatdetection.HoneypotProbeHoneypotBindList[] | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly honeypotProbeId: pulumi.Output<string>;
     /**
@@ -128,15 +128,15 @@ export class HoneypotProbe extends pulumi.CustomResource {
      */
     declare public readonly serviceIpLists: pulumi.Output<string[]>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+     * Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
      */
     declare public readonly uuid: pulumi.Output<string | undefined>;
     /**
-     * The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+     * The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
      */
     declare public readonly vpcId: pulumi.Output<string | undefined>;
 
@@ -213,11 +213,11 @@ export interface HoneypotProbeState {
      */
     displayName?: pulumi.Input<string | undefined>;
     /**
-     * Configure the service.See the following `Block HoneypotBindList`.
+     * Configure the service.See the following `honeypotBindList` below.
      */
     honeypotBindLists?: pulumi.Input<pulumi.Input<inputs.threatdetection.HoneypotProbeHoneypotBindList>[] | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     honeypotProbeId?: pulumi.Input<string | undefined>;
     /**
@@ -241,15 +241,15 @@ export interface HoneypotProbeState {
      */
     serviceIpLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+     * Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
      */
     uuid?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+     * The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
      */
     vpcId?: pulumi.Input<string | undefined>;
 }
@@ -271,7 +271,7 @@ export interface HoneypotProbeArgs {
      */
     displayName: pulumi.Input<string>;
     /**
-     * Configure the service.See the following `Block HoneypotBindList`.
+     * Configure the service.See the following `honeypotBindList` below.
      */
     honeypotBindLists?: pulumi.Input<pulumi.Input<inputs.threatdetection.HoneypotProbeHoneypotBindList>[] | undefined>;
     /**
@@ -295,11 +295,11 @@ export interface HoneypotProbeArgs {
      */
     serviceIpLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Machine uuid, **probe_type** is `hostProbe`. This value cannot be empty.
+     * Machine uuid, `probeType` is `hostProbe`. This value cannot be empty. It conflicts with `vpcId`.
      */
     uuid?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC. **probe_type** is `vpcBlackHoleProbe`. This value cannot be empty.
+     * The ID of the VPC. `probeType` is `vpcBlackHoleProbe`. This value cannot be empty. It conflicts with `uuid`.
      */
     vpcId?: pulumi.Input<string | undefined>;
 }

@@ -78,7 +78,7 @@ class GetRolesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.42.0) A list of Role names.
+        (List, Available since v1.42.0) A list of Role names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetRolesResult:
     @pulumi.getter
     def roles(self) -> Sequence['outputs.GetRolesRoleResult']:
         """
-        A list of Role. Each element contains the following attributes:
+        A list of Role.
         """
         return pulumi.get(self, "roles")
 
@@ -109,7 +109,7 @@ class GetRolesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        (Available since v1.262.1) The tags of the RAM role.
+        (Map, Available since v1.262.1) The tags of the RAM role.
         """
         return pulumi.get(self, "tags")
 
@@ -191,7 +191,9 @@ def get_roles(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str name_regex: A regex string to filter results by Role name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str policy_name: The name of the policy.
-    :param _builtins.str policy_type: The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policy_type` takes effect only when `policy_name` is set.
+    :param _builtins.str policy_type: The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+           
+           > **NOTE:** `policy_type` takes effect only when `policy_name` is set.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     """
     __args__ = dict()
@@ -274,7 +276,9 @@ def get_roles_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.
     :param _builtins.str name_regex: A regex string to filter results by Role name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str policy_name: The name of the policy.
-    :param _builtins.str policy_type: The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policy_type` takes effect only when `policy_name` is set.
+    :param _builtins.str policy_type: The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+           
+           > **NOTE:** `policy_type` takes effect only when `policy_name` is set.
     :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
     """
     __args__ = dict()

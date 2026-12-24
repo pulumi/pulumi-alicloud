@@ -36,7 +36,7 @@ class SharedResourceArgs:
         :param pulumi.Input[_builtins.str] properties_resource_arn: The ARN of the resource.
         :param pulumi.Input[_builtins.str] resource_arn: Associated resource ARN.
                
-               > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+               > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the shared resource.
         :param pulumi.Input[_builtins.str] resource_property: The property of the resource.
         :param pulumi.Input[_builtins.str] resource_type: The type of the shared resource.
@@ -99,7 +99,7 @@ class SharedResourceArgs:
         """
         Associated resource ARN.
 
-        > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+        > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         """
         return pulumi.get(self, "resource_arn")
 
@@ -159,19 +159,19 @@ class _SharedResourceState:
         """
         Input properties used for looking up and filtering SharedResource resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the shared resource was associated with the resource share.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the shared resource was associated with the resource share.
         :param pulumi.Input[_builtins.str] permission_name: The name of a permission. If you do not configure this parameter, the system automatically associates the default permission for the specified resource type with the resource share.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] properties_resource_arn: The ARN of the resource.
         :param pulumi.Input[_builtins.str] resource_arn: Associated resource ARN.
                
-               > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+               > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the shared resource.
         :param pulumi.Input[_builtins.str] resource_property: The property of the resource.
         :param pulumi.Input[_builtins.str] resource_share_id: The ID of the resource share.
         :param pulumi.Input[_builtins.str] resource_type: The type of the shared resource.
-        :param pulumi.Input[_builtins.str] status: The association status.
+        :param pulumi.Input[_builtins.str] status: (String) The association status.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -196,7 +196,7 @@ class _SharedResourceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the shared resource was associated with the resource share.
+        (String) The time when the shared resource was associated with the resource share.
         """
         return pulumi.get(self, "create_time")
 
@@ -236,7 +236,7 @@ class _SharedResourceState:
         """
         Associated resource ARN.
 
-        > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+        > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         """
         return pulumi.get(self, "resource_arn")
 
@@ -296,7 +296,7 @@ class _SharedResourceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The association status.
+        (String) The association status.
         """
         return pulumi.get(self, "status")
 
@@ -377,7 +377,7 @@ class SharedResource(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] properties_resource_arn: The ARN of the resource.
         :param pulumi.Input[_builtins.str] resource_arn: Associated resource ARN.
                
-               > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+               > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the shared resource.
         :param pulumi.Input[_builtins.str] resource_property: The property of the resource.
         :param pulumi.Input[_builtins.str] resource_share_id: The ID of the resource share.
@@ -507,19 +507,19 @@ class SharedResource(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the shared resource was associated with the resource share.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the shared resource was associated with the resource share.
         :param pulumi.Input[_builtins.str] permission_name: The name of a permission. If you do not configure this parameter, the system automatically associates the default permission for the specified resource type with the resource share.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.str] properties_resource_arn: The ARN of the resource.
         :param pulumi.Input[_builtins.str] resource_arn: Associated resource ARN.
                
-               > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+               > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         :param pulumi.Input[_builtins.str] resource_id: The ID of the shared resource.
         :param pulumi.Input[_builtins.str] resource_property: The property of the resource.
         :param pulumi.Input[_builtins.str] resource_share_id: The ID of the resource share.
         :param pulumi.Input[_builtins.str] resource_type: The type of the shared resource.
-        :param pulumi.Input[_builtins.str] status: The association status.
+        :param pulumi.Input[_builtins.str] status: (String) The association status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -564,7 +564,7 @@ class SharedResource(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the shared resource was associated with the resource share.
+        (String) The time when the shared resource was associated with the resource share.
         """
         return pulumi.get(self, "create_time")
 
@@ -592,7 +592,7 @@ class SharedResource(pulumi.CustomResource):
         """
         Associated resource ARN.
 
-        > **NOTE:**  This parameter is not available when the association type 'AssociationType' is the resource consumer 'Target'.
+        > **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
         """
         return pulumi.get(self, "resource_arn")
 
@@ -632,7 +632,7 @@ class SharedResource(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The association status.
+        (String) The association status.
         """
         return pulumi.get(self, "status")
 

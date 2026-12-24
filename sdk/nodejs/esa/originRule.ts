@@ -88,7 +88,7 @@ export class OriginRule extends pulumi.CustomResource {
     }
 
     /**
-     * Back-to-source rule configuration ID
+     * (Int) Back-to-source rule configuration ID
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -178,7 +178,7 @@ export class OriginRule extends pulumi.CustomResource {
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
 
@@ -257,7 +257,7 @@ export class OriginRule extends pulumi.CustomResource {
  */
 export interface OriginRuleState {
     /**
-     * Back-to-source rule configuration ID
+     * (Int) Back-to-source rule configuration ID
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -347,7 +347,7 @@ export interface OriginRuleState {
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
 }
@@ -443,7 +443,7 @@ export interface OriginRuleArgs {
      */
     siteId: pulumi.Input<string>;
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      */
     siteVersion?: pulumi.Input<number | undefined>;
 }

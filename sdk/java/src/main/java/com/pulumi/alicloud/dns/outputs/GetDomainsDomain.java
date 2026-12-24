@@ -20,19 +20,23 @@ public final class GetDomainsDomain {
      * 
      */
     private Boolean aliDomain;
+    /**
+     * @return (List) The list of available TTLs.
+     * 
+     */
     private List<Integer> availableTtls;
     /**
-     * @return DNS list of domain names in the resolution system.
+     * @return (List) DNS list of domain names in the resolution system.
      * 
      */
     private List<String> dnsServers;
     /**
-     * @return ID of the domain.
+     * @return (String) ID of the domain.
      * 
      */
     private String domainId;
     /**
-     * @return Name of the domain.
+     * @return (String) Name of the domain.
      * 
      */
     private String domainName;
@@ -42,22 +46,22 @@ public final class GetDomainsDomain {
      */
     private String groupId;
     /**
-     * @return Name of group that contains the domain.
+     * @return (String) Name of group that contains the domain.
      * 
      */
     private String groupName;
     /**
-     * @return The Id of resource.
+     * @return (String) The Id of resource.
      * 
      */
     private String id;
     /**
-     * @return Whether it is in black hole.
+     * @return (Bool) Whether it is in black hole.
      * 
      */
     private Boolean inBlackHole;
     /**
-     * @return Whether it is cleaning.
+     * @return (Bool) Whether it is cleaning.
      * 
      */
     private Boolean inClean;
@@ -66,30 +70,38 @@ public final class GetDomainsDomain {
      * 
      */
     private String instanceId;
+    /**
+     * @return (String) The type of the DNS line.
+     * 
+     */
     private String lineType;
     /**
-     * @return Minimum TTL.
+     * @return (Int) Minimum TTL.
      * 
      */
     private Integer minTtl;
     /**
-     * @return Punycode of the Chinese domain.
+     * @return (String) Punycode of the Chinese domain.
      * 
      */
     private String punyCode;
     /**
-     * @return Tree-like analytical line list.
+     * @return (String) Tree-like analytical line list.
      * 
      */
     private String recordLineTreeJson;
+    /**
+     * @return The list of record lines.
+     * 
+     */
     private List<GetDomainsDomainRecordLine> recordLines;
     /**
-     * @return Whether it is a regional route.
+     * @return (Bool) Whether it is a regional route.
      * 
      */
     private Boolean regionLines;
     /**
-     * @return The Id of resource group which the dns belongs.
+     * @return (String) The Id of resource group which the dns belongs.
      * 
      */
     private String remark;
@@ -99,7 +111,7 @@ public final class GetDomainsDomain {
      */
     private String resourceGroupId;
     /**
-     * @return Whether to allow auxiliary dns.
+     * @return (Bool) Whether to allow auxiliary dns.
      * 
      */
     private Boolean slaveDns;
@@ -113,6 +125,10 @@ public final class GetDomainsDomain {
      * 
      */
     private String versionCode;
+    /**
+     * @return (String) The version name of the domain.
+     * 
+     */
     private String versionName;
 
     private GetDomainsDomain() {}
@@ -123,25 +139,29 @@ public final class GetDomainsDomain {
     public Boolean aliDomain() {
         return this.aliDomain;
     }
+    /**
+     * @return (List) The list of available TTLs.
+     * 
+     */
     public List<Integer> availableTtls() {
         return this.availableTtls;
     }
     /**
-     * @return DNS list of domain names in the resolution system.
+     * @return (List) DNS list of domain names in the resolution system.
      * 
      */
     public List<String> dnsServers() {
         return this.dnsServers;
     }
     /**
-     * @return ID of the domain.
+     * @return (String) ID of the domain.
      * 
      */
     public String domainId() {
         return this.domainId;
     }
     /**
-     * @return Name of the domain.
+     * @return (String) Name of the domain.
      * 
      */
     public String domainName() {
@@ -155,28 +175,28 @@ public final class GetDomainsDomain {
         return this.groupId;
     }
     /**
-     * @return Name of group that contains the domain.
+     * @return (String) Name of group that contains the domain.
      * 
      */
     public String groupName() {
         return this.groupName;
     }
     /**
-     * @return The Id of resource.
+     * @return (String) The Id of resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether it is in black hole.
+     * @return (Bool) Whether it is in black hole.
      * 
      */
     public Boolean inBlackHole() {
         return this.inBlackHole;
     }
     /**
-     * @return Whether it is cleaning.
+     * @return (Bool) Whether it is cleaning.
      * 
      */
     public Boolean inClean() {
@@ -189,42 +209,50 @@ public final class GetDomainsDomain {
     public String instanceId() {
         return this.instanceId;
     }
+    /**
+     * @return (String) The type of the DNS line.
+     * 
+     */
     public String lineType() {
         return this.lineType;
     }
     /**
-     * @return Minimum TTL.
+     * @return (Int) Minimum TTL.
      * 
      */
     public Integer minTtl() {
         return this.minTtl;
     }
     /**
-     * @return Punycode of the Chinese domain.
+     * @return (String) Punycode of the Chinese domain.
      * 
      */
     public String punyCode() {
         return this.punyCode;
     }
     /**
-     * @return Tree-like analytical line list.
+     * @return (String) Tree-like analytical line list.
      * 
      */
     public String recordLineTreeJson() {
         return this.recordLineTreeJson;
     }
+    /**
+     * @return The list of record lines.
+     * 
+     */
     public List<GetDomainsDomainRecordLine> recordLines() {
         return this.recordLines;
     }
     /**
-     * @return Whether it is a regional route.
+     * @return (Bool) Whether it is a regional route.
      * 
      */
     public Boolean regionLines() {
         return this.regionLines;
     }
     /**
-     * @return The Id of resource group which the dns belongs.
+     * @return (String) The Id of resource group which the dns belongs.
      * 
      */
     public String remark() {
@@ -238,7 +266,7 @@ public final class GetDomainsDomain {
         return this.resourceGroupId;
     }
     /**
-     * @return Whether to allow auxiliary dns.
+     * @return (Bool) Whether to allow auxiliary dns.
      * 
      */
     public Boolean slaveDns() {
@@ -258,6 +286,10 @@ public final class GetDomainsDomain {
     public String versionCode() {
         return this.versionCode;
     }
+    /**
+     * @return (String) The version name of the domain.
+     * 
+     */
     public String versionName() {
         return this.versionName;
     }

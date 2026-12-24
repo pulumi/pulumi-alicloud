@@ -178,7 +178,7 @@ type AlbServerGroupAttachment struct {
 	// ID of Alb Server Group.
 	AlbServerGroupId pulumi.StringOutput `pulumi:"albServerGroupId"`
 	// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach pulumi.BoolPtrOutput `pulumi:"forceAttach"`
 	// The port will be used for Alb Server Group backend server.
 	Port pulumi.IntOutput `pulumi:"port"`
@@ -233,7 +233,7 @@ type albServerGroupAttachmentState struct {
 	// ID of Alb Server Group.
 	AlbServerGroupId *string `pulumi:"albServerGroupId"`
 	// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach *bool `pulumi:"forceAttach"`
 	// The port will be used for Alb Server Group backend server.
 	Port *int `pulumi:"port"`
@@ -247,7 +247,7 @@ type AlbServerGroupAttachmentState struct {
 	// ID of Alb Server Group.
 	AlbServerGroupId pulumi.StringPtrInput
 	// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach pulumi.BoolPtrInput
 	// The port will be used for Alb Server Group backend server.
 	Port pulumi.IntPtrInput
@@ -271,7 +271,7 @@ type albServerGroupAttachmentArgs struct {
 	// ID of Alb Server Group.
 	AlbServerGroupId string `pulumi:"albServerGroupId"`
 	// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach *bool `pulumi:"forceAttach"`
 	// The port will be used for Alb Server Group backend server.
 	Port int `pulumi:"port"`
@@ -286,7 +286,7 @@ type AlbServerGroupAttachmentArgs struct {
 	// ID of Alb Server Group.
 	AlbServerGroupId pulumi.StringInput
 	// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-	// server group from scaling group. Default to false.
+	// server group from scaling group. Default to `false`.
 	ForceAttach pulumi.BoolPtrInput
 	// The port will be used for Alb Server Group backend server.
 	Port pulumi.IntInput
@@ -389,7 +389,7 @@ func (o AlbServerGroupAttachmentOutput) AlbServerGroupId() pulumi.StringOutput {
 }
 
 // If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-// server group from scaling group. Default to false.
+// server group from scaling group. Default to `false`.
 func (o AlbServerGroupAttachmentOutput) ForceAttach() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *AlbServerGroupAttachment) pulumi.BoolPtrOutput { return v.ForceAttach }).(pulumi.BoolPtrOutput)
 }

@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
     public sealed class GetVpcEndpointServiceResourcesResourceResult
     {
         /// <summary>
-        /// The ID of the Vpc Endpoint Service Resource.
+        /// (String) The ID of the Vpc Endpoint Service Resource.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of Resource.
+        /// (String) The ID of Resource.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The type of Resource.
+        /// (String) The type of Resource.
         /// </summary>
         public readonly string ResourceType;
 

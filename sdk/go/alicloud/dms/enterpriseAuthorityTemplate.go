@@ -72,11 +72,11 @@ import (
 type EnterpriseAuthorityTemplate struct {
 	pulumi.CustomResourceState
 
-	// Permission template ID.
+	// (Int) Permission template ID.
 	AuthorityTemplateId pulumi.IntOutput `pulumi:"authorityTemplateId"`
 	// Permission Template name.
 	AuthorityTemplateName pulumi.StringOutput `pulumi:"authorityTemplateName"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Permission template description information.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -120,11 +120,11 @@ func GetEnterpriseAuthorityTemplate(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EnterpriseAuthorityTemplate resources.
 type enterpriseAuthorityTemplateState struct {
-	// Permission template ID.
+	// (Int) Permission template ID.
 	AuthorityTemplateId *int `pulumi:"authorityTemplateId"`
 	// Permission Template name.
 	AuthorityTemplateName *string `pulumi:"authorityTemplateName"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Permission template description information.
 	Description *string `pulumi:"description"`
@@ -133,11 +133,11 @@ type enterpriseAuthorityTemplateState struct {
 }
 
 type EnterpriseAuthorityTemplateState struct {
-	// Permission template ID.
+	// (Int) Permission template ID.
 	AuthorityTemplateId pulumi.IntPtrInput
 	// Permission Template name.
 	AuthorityTemplateName pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Permission template description information.
 	Description pulumi.StringPtrInput
@@ -261,7 +261,7 @@ func (o EnterpriseAuthorityTemplateOutput) ToEnterpriseAuthorityTemplateOutputWi
 	return o
 }
 
-// Permission template ID.
+// (Int) Permission template ID.
 func (o EnterpriseAuthorityTemplateOutput) AuthorityTemplateId() pulumi.IntOutput {
 	return o.ApplyT(func(v *EnterpriseAuthorityTemplate) pulumi.IntOutput { return v.AuthorityTemplateId }).(pulumi.IntOutput)
 }
@@ -271,7 +271,7 @@ func (o EnterpriseAuthorityTemplateOutput) AuthorityTemplateName() pulumi.String
 	return o.ApplyT(func(v *EnterpriseAuthorityTemplate) pulumi.StringOutput { return v.AuthorityTemplateName }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o EnterpriseAuthorityTemplateOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseAuthorityTemplate) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

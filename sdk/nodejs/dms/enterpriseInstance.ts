@@ -164,7 +164,7 @@ export class EnterpriseInstance extends pulumi.CustomResource {
      */
     declare public readonly dbaId: pulumi.Output<string>;
     /**
-     * The instance dba nickname.
+     * (String) The instance dba nickname.
      */
     declare public /*out*/ readonly dbaNickName: pulumi.Output<string>;
     /**
@@ -240,7 +240,7 @@ export class EnterpriseInstance extends pulumi.CustomResource {
     /**
      * Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      *
-     * ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      */
     declare public readonly sellTrust: pulumi.Output<boolean>;
     /**
@@ -252,13 +252,13 @@ export class EnterpriseInstance extends pulumi.CustomResource {
      */
     declare public readonly skipTest: pulumi.Output<boolean | undefined>;
     /**
-     * It has been deprecated from provider version 1.100.0 and 'status' instead.
+     * It has been deprecated from provider version 1.100.0 and `status` instead.
      *
      * @deprecated Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.
      */
     declare public /*out*/ readonly state: pulumi.Output<string>;
     /**
-     * The instance status.
+     * (String) The instance status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -417,7 +417,7 @@ export interface EnterpriseInstanceState {
      */
     dbaId?: pulumi.Input<string | undefined>;
     /**
-     * The instance dba nickname.
+     * (String) The instance dba nickname.
      */
     dbaNickName?: pulumi.Input<string | undefined>;
     /**
@@ -493,7 +493,7 @@ export interface EnterpriseInstanceState {
     /**
      * Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      *
-     * ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      */
     sellTrust?: pulumi.Input<boolean | undefined>;
     /**
@@ -505,13 +505,13 @@ export interface EnterpriseInstanceState {
      */
     skipTest?: pulumi.Input<boolean | undefined>;
     /**
-     * It has been deprecated from provider version 1.100.0 and 'status' instead.
+     * It has been deprecated from provider version 1.100.0 and `status` instead.
      *
      * @deprecated Field 'state' has been deprecated from version 1.100.0. Use 'status' instead.
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * The instance status.
+     * (String) The instance status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -621,7 +621,7 @@ export interface EnterpriseInstanceArgs {
     /**
      * Whether to enable the security hosting feature for the database instance. Possible values: `true`, `false`.
      *
-     * ~>**NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
+     * > **NOTE:** The `databaseUser` will be encrypted if `sellTrust` set to `false`.
      */
     sellTrust: pulumi.Input<boolean>;
     /**

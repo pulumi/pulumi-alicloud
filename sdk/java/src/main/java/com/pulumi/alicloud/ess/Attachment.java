@@ -187,28 +187,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ess/attachment:Attachment")
 public class Attachment extends com.pulumi.resources.CustomResource {
     /**
-     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
      * 
      */
     @Export(name="entrusted", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> entrusted;
 
     /**
-     * @return Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+     * @return Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
      * 
      */
     public Output<Optional<Boolean>> entrusted() {
         return Codegen.optional(this.entrusted);
     }
     /**
-     * Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to false.
+     * Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to `false`.
      * 
      */
     @Export(name="force", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> force;
 
     /**
-     * @return Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to false.
+     * @return Whether to remove forcibly &#34;AutoCreated&#34; ECS instances in order to release scaling group capacity &#34;MaxSize&#34; for attaching ECS instances. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> force() {

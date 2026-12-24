@@ -21,24 +21,24 @@ public final class GetAlertRobotsResult {
      */
     private String id;
     /**
-     * @return A list of Alert Robot IDs.
+     * @return (List) A list of Alert Robot IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Alert Robot names.
+     * @return (List) A list of Alert Robot names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The type of the robot.
+     * @return (String) The type of the robot.
      * 
      */
     private @Nullable String robotType;
     /**
-     * @return A list of Arms Alert Robots. Each element contains the following attributes:
+     * @return A list of Arms Alert Robots.
      * 
      */
     private List<GetAlertRobotsRobot> robots;
@@ -55,7 +55,7 @@ public final class GetAlertRobotsResult {
         return this.id;
     }
     /**
-     * @return A list of Alert Robot IDs.
+     * @return (List) A list of Alert Robot IDs.
      * 
      */
     public List<String> ids() {
@@ -65,7 +65,7 @@ public final class GetAlertRobotsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Alert Robot names.
+     * @return (List) A list of Alert Robot names.
      * 
      */
     public List<String> names() {
@@ -75,14 +75,14 @@ public final class GetAlertRobotsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The type of the robot.
+     * @return (String) The type of the robot.
      * 
      */
     public Optional<String> robotType() {
         return Optional.ofNullable(this.robotType);
     }
     /**
-     * @return A list of Arms Alert Robots. Each element contains the following attributes:
+     * @return A list of Arms Alert Robots.
      * 
      */
     public List<GetAlertRobotsRobot> robots() {

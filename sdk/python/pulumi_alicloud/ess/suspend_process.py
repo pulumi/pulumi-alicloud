@@ -24,7 +24,7 @@ class SuspendProcessArgs:
         """
         The set of arguments for constructing a SuspendProcess resource.
 
-        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         """
         pulumi.set(__self__, "process", process)
@@ -34,7 +34,7 @@ class SuspendProcessArgs:
     @pulumi.getter
     def process(self) -> pulumi.Input[_builtins.str]:
         """
-        Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         """
         return pulumi.get(self, "process")
 
@@ -63,7 +63,7 @@ class _SuspendProcessState:
         """
         Input properties used for looking up and filtering SuspendProcess resources.
 
-        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         """
         if process is not None:
@@ -75,7 +75,7 @@ class _SuspendProcessState:
     @pulumi.getter
     def process(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         """
         return pulumi.get(self, "process")
 
@@ -179,7 +179,7 @@ class SuspendProcess(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         """
         ...
@@ -311,7 +311,7 @@ class SuspendProcess(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        :param pulumi.Input[_builtins.str] process: Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         :param pulumi.Input[_builtins.str] scaling_group_id: ID of the scaling group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -336,7 +336,7 @@ class SuspendProcess(pulumi.CustomResource):
     @pulumi.getter
     def process(self) -> pulumi.Output[_builtins.str]:
         """
-        Activity type N that you want to suspend. Valid values are: `SCALE_OUT`,`SCALE_IN`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
+        Activity type N that you want to suspend. Valid values are: `ScaleOut`,`ScaleIn`,`HealthCheck`,`AlarmNotification` and `ScheduledAction`.
         """
         return pulumi.get(self, "process")
 

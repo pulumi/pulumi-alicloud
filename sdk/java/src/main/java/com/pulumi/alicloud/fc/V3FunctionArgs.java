@@ -232,14 +232,20 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance isolation mode
+     * The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      * 
      */
     @Import(name="instanceIsolationMode")
     private @Nullable Output<String> instanceIsolationMode;
 
     /**
-     * @return Instance isolation mode
+     * @return The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      * 
      */
     public Optional<Output<String>> instanceIsolationMode() {
@@ -322,14 +328,14 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      * 
      */
     @Import(name="memorySize")
     private @Nullable Output<Integer> memorySize;
 
     /**
-     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * @return The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      * 
      */
     public Optional<Output<Integer>> memorySize() {
@@ -397,14 +403,14 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Function runtime type
+     * Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      * 
      */
     @Import(name="runtime", required=true)
     private Output<String> runtime;
 
     /**
-     * @return Function runtime type
+     * @return Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      * 
      */
     public Output<String> runtime() {
@@ -817,7 +823,10 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceIsolationMode Instance isolation mode
+         * @param instanceIsolationMode The instance isolation mode. Supported values:
+         * - `SHARE`: Shared isolation mode.
+         * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+         * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
          * 
          * @return builder
          * 
@@ -828,7 +837,10 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceIsolationMode Instance isolation mode
+         * @param instanceIsolationMode The instance isolation mode. Supported values:
+         * - `SHARE`: Shared isolation mode.
+         * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+         * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
          * 
          * @return builder
          * 
@@ -953,7 +965,7 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
          * 
          * @return builder
          * 
@@ -964,7 +976,7 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+         * @param memorySize The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
          * 
          * @return builder
          * 
@@ -1058,7 +1070,7 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtime Function runtime type
+         * @param runtime Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
          * 
          * @return builder
          * 
@@ -1069,7 +1081,7 @@ public final class V3FunctionArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runtime Function runtime type
+         * @param runtime Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
          * 
          * @return builder
          * 

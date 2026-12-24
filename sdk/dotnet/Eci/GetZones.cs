@@ -138,7 +138,7 @@ namespace Pulumi.AliCloud.Eci
         public readonly string Id;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of eci Instance zones. Each element contains the following attributes:
+        /// A list of eci Instance zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

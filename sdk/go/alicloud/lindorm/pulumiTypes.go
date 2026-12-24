@@ -19,6 +19,7 @@ type InstanceV2EngineList struct {
 	// Engine
 	//
 	// Enumeration value:
+	//
 	// - `TABLE`: Wide table engine
 	// - `TSDB`: Time series Engine
 	// - `LSEARCH`: Search engine
@@ -31,13 +32,13 @@ type InstanceV2EngineList struct {
 	// - `LROW`: Wide table Engine 3.0
 	// - `LSTREAM`: Stream engine
 	EngineType string `pulumi:"engineType"`
-	// Whether it is the latest version
+	// (Bool) Whether it is the latest version
 	IsLastVersion *bool `pulumi:"isLastVersion"`
-	// Latest Version
+	// (String) Latest Version
 	LatestVersion *string `pulumi:"latestVersion"`
 	// Node Group List See `nodeGroup` below.
 	NodeGroups []InstanceV2EngineListNodeGroup `pulumi:"nodeGroups"`
-	// Engine Version
+	// (String) Engine Version
 	Version *string `pulumi:"version"`
 }
 
@@ -58,6 +59,7 @@ type InstanceV2EngineListArgs struct {
 	// Engine
 	//
 	// Enumeration value:
+	//
 	// - `TABLE`: Wide table engine
 	// - `TSDB`: Time series Engine
 	// - `LSEARCH`: Search engine
@@ -70,13 +72,13 @@ type InstanceV2EngineListArgs struct {
 	// - `LROW`: Wide table Engine 3.0
 	// - `LSTREAM`: Stream engine
 	EngineType pulumi.StringInput `pulumi:"engineType"`
-	// Whether it is the latest version
+	// (Bool) Whether it is the latest version
 	IsLastVersion pulumi.BoolPtrInput `pulumi:"isLastVersion"`
-	// Latest Version
+	// (String) Latest Version
 	LatestVersion pulumi.StringPtrInput `pulumi:"latestVersion"`
 	// Node Group List See `nodeGroup` below.
 	NodeGroups InstanceV2EngineListNodeGroupArrayInput `pulumi:"nodeGroups"`
-	// Engine Version
+	// (String) Engine Version
 	Version pulumi.StringPtrInput `pulumi:"version"`
 }
 
@@ -139,6 +141,7 @@ func (o InstanceV2EngineListOutput) ConnectAddressLists() InstanceV2EngineListCo
 // Engine
 //
 // Enumeration value:
+//
 // - `TABLE`: Wide table engine
 // - `TSDB`: Time series Engine
 // - `LSEARCH`: Search engine
@@ -154,12 +157,12 @@ func (o InstanceV2EngineListOutput) EngineType() pulumi.StringOutput {
 	return o.ApplyT(func(v InstanceV2EngineList) string { return v.EngineType }).(pulumi.StringOutput)
 }
 
-// Whether it is the latest version
+// (Bool) Whether it is the latest version
 func (o InstanceV2EngineListOutput) IsLastVersion() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineList) *bool { return v.IsLastVersion }).(pulumi.BoolPtrOutput)
 }
 
-// Latest Version
+// (String) Latest Version
 func (o InstanceV2EngineListOutput) LatestVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineList) *string { return v.LatestVersion }).(pulumi.StringPtrOutput)
 }
@@ -169,7 +172,7 @@ func (o InstanceV2EngineListOutput) NodeGroups() InstanceV2EngineListNodeGroupAr
 	return o.ApplyT(func(v InstanceV2EngineList) []InstanceV2EngineListNodeGroup { return v.NodeGroups }).(InstanceV2EngineListNodeGroupArrayOutput)
 }
 
-// Engine Version
+// (String) Engine Version
 func (o InstanceV2EngineListOutput) Version() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineList) *string { return v.Version }).(pulumi.StringPtrOutput)
 }
@@ -195,11 +198,11 @@ func (o InstanceV2EngineListArrayOutput) Index(i pulumi.IntInput) InstanceV2Engi
 }
 
 type InstanceV2EngineListConnectAddressList struct {
-	// Connect Address
+	// (String) Connect Address
 	Address *string `pulumi:"address"`
-	// Connect Port
+	// (String) Connect Port
 	Port *string `pulumi:"port"`
-	// Connect Type:
+	// (String) Connect Type:
 	Type *string `pulumi:"type"`
 }
 
@@ -215,11 +218,11 @@ type InstanceV2EngineListConnectAddressListInput interface {
 }
 
 type InstanceV2EngineListConnectAddressListArgs struct {
-	// Connect Address
+	// (String) Connect Address
 	Address pulumi.StringPtrInput `pulumi:"address"`
-	// Connect Port
+	// (String) Connect Port
 	Port pulumi.StringPtrInput `pulumi:"port"`
-	// Connect Type:
+	// (String) Connect Type:
 	Type pulumi.StringPtrInput `pulumi:"type"`
 }
 
@@ -274,17 +277,17 @@ func (o InstanceV2EngineListConnectAddressListOutput) ToInstanceV2EngineListConn
 	return o
 }
 
-// Connect Address
+// (String) Connect Address
 func (o InstanceV2EngineListConnectAddressListOutput) Address() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListConnectAddressList) *string { return v.Address }).(pulumi.StringPtrOutput)
 }
 
-// Connect Port
+// (String) Connect Port
 func (o InstanceV2EngineListConnectAddressListOutput) Port() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListConnectAddressList) *string { return v.Port }).(pulumi.StringPtrOutput)
 }
 
-// Connect Type:
+// (String) Connect Type:
 func (o InstanceV2EngineListConnectAddressListOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListConnectAddressList) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -310,13 +313,13 @@ func (o InstanceV2EngineListConnectAddressListArrayOutput) Index(i pulumi.IntInp
 }
 
 type InstanceV2EngineListNodeGroup struct {
-	// Node Type
+	// (String) Node Type
 	Category *string `pulumi:"category"`
-	// Number of CPU cores
+	// (Int) Number of CPU cores
 	CpuCoreCount *int `pulumi:"cpuCoreCount"`
-	// Whether to mount  local cloud disks
+	// (Bool) Whether to mount  local cloud disks
 	EnableAttachLocalDisk *bool `pulumi:"enableAttachLocalDisk"`
-	// Node memory size
+	// (Int) Node memory size
 	MemorySizeGiB *int `pulumi:"memorySizeGiB"`
 	// Number of nodes
 	NodeCount int `pulumi:"nodeCount"`
@@ -363,9 +366,9 @@ type InstanceV2EngineListNodeGroup struct {
 	NodeSpec string `pulumi:"nodeSpec"`
 	// Resource group name
 	ResourceGroupName string `pulumi:"resourceGroupName"`
-	// Spec Id
+	// (String) Spec Id
 	SpecId *string `pulumi:"specId"`
-	// Node Status
+	// (String) Node Status
 	Status *string `pulumi:"status"`
 }
 
@@ -381,13 +384,13 @@ type InstanceV2EngineListNodeGroupInput interface {
 }
 
 type InstanceV2EngineListNodeGroupArgs struct {
-	// Node Type
+	// (String) Node Type
 	Category pulumi.StringPtrInput `pulumi:"category"`
-	// Number of CPU cores
+	// (Int) Number of CPU cores
 	CpuCoreCount pulumi.IntPtrInput `pulumi:"cpuCoreCount"`
-	// Whether to mount  local cloud disks
+	// (Bool) Whether to mount  local cloud disks
 	EnableAttachLocalDisk pulumi.BoolPtrInput `pulumi:"enableAttachLocalDisk"`
-	// Node memory size
+	// (Int) Node memory size
 	MemorySizeGiB pulumi.IntPtrInput `pulumi:"memorySizeGiB"`
 	// Number of nodes
 	NodeCount pulumi.IntInput `pulumi:"nodeCount"`
@@ -434,9 +437,9 @@ type InstanceV2EngineListNodeGroupArgs struct {
 	NodeSpec pulumi.StringInput `pulumi:"nodeSpec"`
 	// Resource group name
 	ResourceGroupName pulumi.StringInput `pulumi:"resourceGroupName"`
-	// Spec Id
+	// (String) Spec Id
 	SpecId pulumi.StringPtrInput `pulumi:"specId"`
-	// Node Status
+	// (String) Node Status
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -491,22 +494,22 @@ func (o InstanceV2EngineListNodeGroupOutput) ToInstanceV2EngineListNodeGroupOutp
 	return o
 }
 
-// Node Type
+// (String) Node Type
 func (o InstanceV2EngineListNodeGroupOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListNodeGroup) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// Number of CPU cores
+// (Int) Number of CPU cores
 func (o InstanceV2EngineListNodeGroupOutput) CpuCoreCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListNodeGroup) *int { return v.CpuCoreCount }).(pulumi.IntPtrOutput)
 }
 
-// Whether to mount  local cloud disks
+// (Bool) Whether to mount  local cloud disks
 func (o InstanceV2EngineListNodeGroupOutput) EnableAttachLocalDisk() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListNodeGroup) *bool { return v.EnableAttachLocalDisk }).(pulumi.BoolPtrOutput)
 }
 
-// Node memory size
+// (Int) Node memory size
 func (o InstanceV2EngineListNodeGroupOutput) MemorySizeGiB() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListNodeGroup) *int { return v.MemorySizeGiB }).(pulumi.IntPtrOutput)
 }
@@ -571,12 +574,12 @@ func (o InstanceV2EngineListNodeGroupOutput) ResourceGroupName() pulumi.StringOu
 	return o.ApplyT(func(v InstanceV2EngineListNodeGroup) string { return v.ResourceGroupName }).(pulumi.StringOutput)
 }
 
-// Spec Id
+// (String) Spec Id
 func (o InstanceV2EngineListNodeGroupOutput) SpecId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListNodeGroup) *string { return v.SpecId }).(pulumi.StringPtrOutput)
 }
 
-// Node Status
+// (String) Node Status
 func (o InstanceV2EngineListNodeGroupOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v InstanceV2EngineListNodeGroup) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -708,73 +711,73 @@ func (o InstanceV2WhiteIpListArrayOutput) Index(i pulumi.IntInput) InstanceV2Whi
 }
 
 type GetInstancesInstance struct {
-	// AutoRenew.
+	// (String) AutoRenew.
 	AutoRenew string `pulumi:"autoRenew"`
-	// The cold storage capacity of the instance. Unit: GB.
+	// (Int) The cold storage capacity of the instance. Unit: GB.
 	ColdStorage int `pulumi:"coldStorage"`
-	// The creation date of Instance.
+	// (String) The creation date of Instance.
 	CreateTime string `pulumi:"createTime"`
-	// The deletion protection of instance.
+	// (Bool) The deletion protection of instance.
 	DeletionProection bool `pulumi:"deletionProection"`
-	// The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
+	// (String) The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
 	DiskCategory string `pulumi:"diskCategory"`
-	// The usage of disk.
+	// (String) The usage of disk.
 	DiskUsage string `pulumi:"diskUsage"`
-	// The threshold of disk.
+	// (String) The threshold of disk.
 	DiskWarningThreshold string `pulumi:"diskWarningThreshold"`
-	// The type of Instance engine .
+	// (Int) The type of Instance engine .
 	EngineType int `pulumi:"engineType"`
-	// The expiration time of Instance.
+	// (String) The expiration time of Instance.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The count of file engine.
+	// (Int) The count of file engine.
 	FileEngineNodeCount int `pulumi:"fileEngineNodeCount"`
-	// The specification of file engine. Valid values: `lindorm.c.xlarge`.
+	// (String) The specification of file engine. Valid values: `lindorm.c.xlarge`.
 	FileEngineSpecification string `pulumi:"fileEngineSpecification"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	InstanceName string `pulumi:"instanceName"`
-	// The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+	// (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
 	InstanceStorage string `pulumi:"instanceStorage"`
-	// The ip white list of instance.
+	// (List) The ip white list of instance.
 	IpWhiteLists []string `pulumi:"ipWhiteLists"`
-	// The count of lindorm tunnel service.
+	// (Int) The count of lindorm tunnel service.
 	LtsNodeCount int `pulumi:"ltsNodeCount"`
-	// The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
 	LtsNodeSpecification string `pulumi:"ltsNodeSpecification"`
-	// Instance network type, enumerative.VPC.
+	// (String) Instance network type, enumerative.VPC.
 	NetworkType string `pulumi:"networkType"`
-	// The billing method. Valid values: `PayAsYouGo` and `Subscription`.
+	// (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// The count of phoenix.
+	// (Int) The count of phoenix.
 	PhoenixNodeCount int `pulumi:"phoenixNodeCount"`
-	// The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	PhoenixNodeSpecification string `pulumi:"phoenixNodeSpecification"`
-	// The owner id of resource.
+	// (String) The owner id of resource.
 	ResourceOwnerId string `pulumi:"resourceOwnerId"`
-	// The count of search engine.
+	// (Int) The count of search engine.
 	SearchEngineNodeCount int `pulumi:"searchEngineNodeCount"`
-	// The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	SearchEngineSpecification string `pulumi:"searchEngineSpecification"`
-	// The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
+	// (String) The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
 	ServiceType string `pulumi:"serviceType"`
-	// The status of Instance, enumerative: Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
+	// Instance status, Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
 	Status string `pulumi:"status"`
-	// The count of table engine.
+	// (Int) The count of table engine.
 	TableEngineNodeCount int `pulumi:"tableEngineNodeCount"`
-	// The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	TableEngineSpecification string `pulumi:"tableEngineSpecification"`
-	// The count of time series engine.
+	// (Int) The count of time series engine.
 	TimeSeriesEngineNodeCount int `pulumi:"timeSeriesEngineNodeCount"`
-	// The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	TimeSeriresEngineSpecification string `pulumi:"timeSeriresEngineSpecification"`
-	// The ID of the virtual private cloud (VPC) that is connected to the instance.
+	// (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -790,73 +793,73 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// AutoRenew.
+	// (String) AutoRenew.
 	AutoRenew pulumi.StringInput `pulumi:"autoRenew"`
-	// The cold storage capacity of the instance. Unit: GB.
+	// (Int) The cold storage capacity of the instance. Unit: GB.
 	ColdStorage pulumi.IntInput `pulumi:"coldStorage"`
-	// The creation date of Instance.
+	// (String) The creation date of Instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The deletion protection of instance.
+	// (Bool) The deletion protection of instance.
 	DeletionProection pulumi.BoolInput `pulumi:"deletionProection"`
-	// The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
+	// (String) The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
 	DiskCategory pulumi.StringInput `pulumi:"diskCategory"`
-	// The usage of disk.
+	// (String) The usage of disk.
 	DiskUsage pulumi.StringInput `pulumi:"diskUsage"`
-	// The threshold of disk.
+	// (String) The threshold of disk.
 	DiskWarningThreshold pulumi.StringInput `pulumi:"diskWarningThreshold"`
-	// The type of Instance engine .
+	// (Int) The type of Instance engine .
 	EngineType pulumi.IntInput `pulumi:"engineType"`
-	// The expiration time of Instance.
+	// (String) The expiration time of Instance.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The count of file engine.
+	// (Int) The count of file engine.
 	FileEngineNodeCount pulumi.IntInput `pulumi:"fileEngineNodeCount"`
-	// The specification of file engine. Valid values: `lindorm.c.xlarge`.
+	// (String) The specification of file engine. Valid values: `lindorm.c.xlarge`.
 	FileEngineSpecification pulumi.StringInput `pulumi:"fileEngineSpecification"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+	// (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
 	InstanceStorage pulumi.StringInput `pulumi:"instanceStorage"`
-	// The ip white list of instance.
+	// (List) The ip white list of instance.
 	IpWhiteLists pulumi.StringArrayInput `pulumi:"ipWhiteLists"`
-	// The count of lindorm tunnel service.
+	// (Int) The count of lindorm tunnel service.
 	LtsNodeCount pulumi.IntInput `pulumi:"ltsNodeCount"`
-	// The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
 	LtsNodeSpecification pulumi.StringInput `pulumi:"ltsNodeSpecification"`
-	// Instance network type, enumerative.VPC.
+	// (String) Instance network type, enumerative.VPC.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The billing method. Valid values: `PayAsYouGo` and `Subscription`.
+	// (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The count of phoenix.
+	// (Int) The count of phoenix.
 	PhoenixNodeCount pulumi.IntInput `pulumi:"phoenixNodeCount"`
-	// The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	PhoenixNodeSpecification pulumi.StringInput `pulumi:"phoenixNodeSpecification"`
-	// The owner id of resource.
+	// (String) The owner id of resource.
 	ResourceOwnerId pulumi.StringInput `pulumi:"resourceOwnerId"`
-	// The count of search engine.
+	// (Int) The count of search engine.
 	SearchEngineNodeCount pulumi.IntInput `pulumi:"searchEngineNodeCount"`
-	// The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	SearchEngineSpecification pulumi.StringInput `pulumi:"searchEngineSpecification"`
-	// The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
+	// (String) The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
 	ServiceType pulumi.StringInput `pulumi:"serviceType"`
-	// The status of Instance, enumerative: Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
+	// Instance status, Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The count of table engine.
+	// (Int) The count of table engine.
 	TableEngineNodeCount pulumi.IntInput `pulumi:"tableEngineNodeCount"`
-	// The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	TableEngineSpecification pulumi.StringInput `pulumi:"tableEngineSpecification"`
-	// The count of time series engine.
+	// (Int) The count of time series engine.
 	TimeSeriesEngineNodeCount pulumi.IntInput `pulumi:"timeSeriesEngineNodeCount"`
-	// The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+	// (String) The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 	TimeSeriresEngineSpecification pulumi.StringInput `pulumi:"timeSeriresEngineSpecification"`
-	// The ID of the virtual private cloud (VPC) that is connected to the instance.
+	// (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -911,172 +914,172 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// AutoRenew.
+// (String) AutoRenew.
 func (o GetInstancesInstanceOutput) AutoRenew() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AutoRenew }).(pulumi.StringOutput)
 }
 
-// The cold storage capacity of the instance. Unit: GB.
+// (Int) The cold storage capacity of the instance. Unit: GB.
 func (o GetInstancesInstanceOutput) ColdStorage() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.ColdStorage }).(pulumi.IntOutput)
 }
 
-// The creation date of Instance.
+// (String) The creation date of Instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The deletion protection of instance.
+// (Bool) The deletion protection of instance.
 func (o GetInstancesInstanceOutput) DeletionProection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.DeletionProection }).(pulumi.BoolOutput)
 }
 
-// The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
+// (String) The disk type of instance. Valid values: `capacityCloudStorage`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
 func (o GetInstancesInstanceOutput) DiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DiskCategory }).(pulumi.StringOutput)
 }
 
-// The usage of disk.
+// (String) The usage of disk.
 func (o GetInstancesInstanceOutput) DiskUsage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DiskUsage }).(pulumi.StringOutput)
 }
 
-// The threshold of disk.
+// (String) The threshold of disk.
 func (o GetInstancesInstanceOutput) DiskWarningThreshold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DiskWarningThreshold }).(pulumi.StringOutput)
 }
 
-// The type of Instance engine .
+// (Int) The type of Instance engine .
 func (o GetInstancesInstanceOutput) EngineType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.EngineType }).(pulumi.IntOutput)
 }
 
-// The expiration time of Instance.
+// (String) The expiration time of Instance.
 func (o GetInstancesInstanceOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The count of file engine.
+// (Int) The count of file engine.
 func (o GetInstancesInstanceOutput) FileEngineNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.FileEngineNodeCount }).(pulumi.IntOutput)
 }
 
-// The specification of file engine. Valid values: `lindorm.c.xlarge`.
+// (String) The specification of file engine. Valid values: `lindorm.c.xlarge`.
 func (o GetInstancesInstanceOutput) FileEngineSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.FileEngineSpecification }).(pulumi.StringOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the instance.
+// (String) The name of the instance.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
+// (String) The storage capacity of the instance. Unit: GB. For example, the value 50 indicates 50 GB.
 func (o GetInstancesInstanceOutput) InstanceStorage() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceStorage }).(pulumi.StringOutput)
 }
 
-// The ip white list of instance.
+// (List) The ip white list of instance.
 func (o GetInstancesInstanceOutput) IpWhiteLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.IpWhiteLists }).(pulumi.StringArrayOutput)
 }
 
-// The count of lindorm tunnel service.
+// (Int) The count of lindorm tunnel service.
 func (o GetInstancesInstanceOutput) LtsNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.LtsNodeCount }).(pulumi.IntOutput)
 }
 
-// The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
+// (String) The specification of lindorm tunnel service. Valid values: `lindorm.g.2xlarge`, `lindorm.g.xlarge`.
 func (o GetInstancesInstanceOutput) LtsNodeSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.LtsNodeSpecification }).(pulumi.StringOutput)
 }
 
-// Instance network type, enumerative.VPC.
+// (String) Instance network type, enumerative.VPC.
 func (o GetInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The billing method. Valid values: `PayAsYouGo` and `Subscription`.
+// (String) The billing method. Valid values: `PayAsYouGo` and `Subscription`.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The count of phoenix.
+// (Int) The count of phoenix.
 func (o GetInstancesInstanceOutput) PhoenixNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.PhoenixNodeCount }).(pulumi.IntOutput)
 }
 
-// The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+// (String) The specification of phoenix. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 func (o GetInstancesInstanceOutput) PhoenixNodeSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PhoenixNodeSpecification }).(pulumi.StringOutput)
 }
 
-// The owner id of resource.
+// (String) The owner id of resource.
 func (o GetInstancesInstanceOutput) ResourceOwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ResourceOwnerId }).(pulumi.StringOutput)
 }
 
-// The count of search engine.
+// (Int) The count of search engine.
 func (o GetInstancesInstanceOutput) SearchEngineNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.SearchEngineNodeCount }).(pulumi.IntOutput)
 }
 
-// The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+// (String) The specification of search engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 func (o GetInstancesInstanceOutput) SearchEngineSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SearchEngineSpecification }).(pulumi.StringOutput)
 }
 
-// The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
+// (String) The service type of Instance, Valid values:  `lindorm`, `serverlessLindorm`, `lindormStandalone`.
 func (o GetInstancesInstanceOutput) ServiceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ServiceType }).(pulumi.StringOutput)
 }
 
-// The status of Instance, enumerative: Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
+// Instance status, Valid values: `ACTIVATION`, `DELETED`, `CREATING`, `CLASS_CHANGING`, `LOCKED`, `INSTANCE_LEVEL_MODIFY`, `NET_MODIFYING`, `RESIZING`, `RESTARTING`, `MINOR_VERSION_TRANSING`.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The count of table engine.
+// (Int) The count of table engine.
 func (o GetInstancesInstanceOutput) TableEngineNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.TableEngineNodeCount }).(pulumi.IntOutput)
 }
 
-// The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+// (String) The specification of  table engine. Valid values: `lindorm.c.2xlarge`, `lindorm.c.4xlarge`, `lindorm.c.8xlarge`, `lindorm.c.xlarge`, `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 func (o GetInstancesInstanceOutput) TableEngineSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.TableEngineSpecification }).(pulumi.StringOutput)
 }
 
-// The count of time series engine.
+// (Int) The count of time series engine.
 func (o GetInstancesInstanceOutput) TimeSeriesEngineNodeCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.TimeSeriesEngineNodeCount }).(pulumi.IntOutput)
 }
 
-// The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
+// (String) The specification of time series engine. Valid values: `lindorm.g.2xlarge`, `lindorm.g.4xlarge`, `lindorm.g.8xlarge`, `lindorm.g.xlarge`.
 func (o GetInstancesInstanceOutput) TimeSeriresEngineSpecification() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.TimeSeriresEngineSpecification }).(pulumi.StringOutput)
 }
 
-// The ID of the virtual private cloud (VPC) that is connected to the instance.
+// (String) The ID of the virtual private cloud (VPC) that is connected to the instance.
 func (o GetInstancesInstanceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetInstancesInstanceOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VswitchId }).(pulumi.StringOutput)
 }
 
-// The zone ID of the instance.
+// (String) The zone ID of the instance.
 func (o GetInstancesInstanceOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ZoneId }).(pulumi.StringOutput)
 }

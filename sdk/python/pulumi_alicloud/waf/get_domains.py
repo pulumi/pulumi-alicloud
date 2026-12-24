@@ -60,7 +60,7 @@ class GetDomainsResult:
     @pulumi.getter
     def domains(self) -> Sequence['outputs.GetDomainsDomainResult']:
         """
-        A list of Domains. Each element contains the following attributes:
+        A list of Domains.
         """
         return pulumi.get(self, "domains")
 
@@ -81,7 +81,7 @@ class GetDomainsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of WAF domain self ID, value as `domain_name`.
+        (List) A list of WAF domain self ID, value as `domain_name`.
         """
         return pulumi.get(self, "ids")
 
@@ -99,7 +99,7 @@ class GetDomainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of WAF domain names.
+        (List) A list of WAF domain names.
         """
         return pulumi.get(self, "names")
 
@@ -112,7 +112,7 @@ class GetDomainsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the queried domain belongs in Resource Management.
+        (String) The ID of the resource group to which the queried domain belongs in Resource Management.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -159,7 +159,7 @@ def get_domains(enable_details: Optional[_builtins.bool] = None,
     ```
 
 
-    :param _builtins.bool enable_details: Default to false and only output `id`, `domain_name`. Set it to true can output more details.
+    :param _builtins.bool enable_details: Default to `false` and only output `id`, `domain_name`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list of WAF domain names. Each item is domain name.
     :param _builtins.str instance_id: The Id of waf instance to which waf domain belongs.
     :param _builtins.str name_regex: A regex string to filter results by domain name.
@@ -211,7 +211,7 @@ def get_domains_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = 
     ```
 
 
-    :param _builtins.bool enable_details: Default to false and only output `id`, `domain_name`. Set it to true can output more details.
+    :param _builtins.bool enable_details: Default to `false` and only output `id`, `domain_name`. Set it to true can output more details.
     :param Sequence[_builtins.str] ids: A list of WAF domain names. Each item is domain name.
     :param _builtins.str instance_id: The Id of waf instance to which waf domain belongs.
     :param _builtins.str name_regex: A regex string to filter results by domain name.

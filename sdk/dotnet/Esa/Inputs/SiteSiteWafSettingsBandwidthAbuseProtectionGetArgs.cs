@@ -19,13 +19,13 @@ namespace Pulumi.AliCloud.Esa.Inputs
         public Input<string>? Action { get; set; }
 
         /// <summary>
-        /// Rule ID.
+        /// (Int) Rule ID.
         /// </summary>
         [Input("id")]
         public Input<int>? Id { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

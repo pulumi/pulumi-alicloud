@@ -16,14 +16,14 @@ public final class GetParameterGroupsPlainArgs extends com.pulumi.resources.Invo
     public static final GetParameterGroupsPlainArgs Empty = new GetParameterGroupsPlainArgs();
 
     /**
-     * The type of the database engine. Only `MySQL` is supported.
+     * The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      * 
      */
     @Import(name="dbType")
     private @Nullable String dbType;
 
     /**
-     * @return The type of the database engine. Only `MySQL` is supported.
+     * @return The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
      * 
      */
     public Optional<String> dbType() {
@@ -119,7 +119,7 @@ public final class GetParameterGroupsPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param dbType The type of the database engine. Only `MySQL` is supported.
+         * @param dbType The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
          * 
          * @return builder
          * 

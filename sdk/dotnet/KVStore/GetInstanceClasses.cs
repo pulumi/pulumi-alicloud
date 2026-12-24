@@ -175,23 +175,26 @@ namespace Pulumi.AliCloud.KVStore
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// It has been deprecated from 1.68.0.
+        /// It has been deprecated from 1.68.0. Valid values: `Standard`, `Customized`.
         /// </summary>
         [Input("packageType")]
         [Obsolete(@"The parameter 'package_type' has been deprecated from 1.68.0.")]
         public string? PackageType { get; set; }
 
         /// <summary>
-        /// It has been deprecated from 1.68.0.
+        /// It has been deprecated from 1.68.0. Valid values: `StandardPerformanceType`, `EnhancePerformanceType`.
         /// </summary>
         [Input("performanceType")]
         [Obsolete(@"The parameter 'performance_type' has been deprecated from 1.68.0.")]
         public string? PerformanceType { get; set; }
 
         /// <summary>
-        /// The type of the service. Valid values:
-        /// * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-        /// * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+        /// The type of the service. Supported values:
+        /// * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+        /// * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+        /// * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+        /// * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+        /// * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
         /// </summary>
         [Input("productType")]
         public string? ProductType { get; set; }
@@ -208,11 +211,14 @@ namespace Pulumi.AliCloud.KVStore
         [Input("shardNumber")]
         public int? ShardNumber { get; set; }
 
+        /// <summary>
+        /// The field used to sort the returned instance classes. Valid values: `Price`.
+        /// </summary>
         [Input("sortedBy")]
         public string? SortedBy { get; set; }
 
         /// <summary>
-        /// It has been deprecated from 1.68.0.
+        /// It has been deprecated from 1.68.0. Valid values: `Inmemory`, `Hybrid`.
         /// </summary>
         [Input("storageType")]
         [Obsolete(@"The parameter 'storage_type' has been deprecated from 1.68.0.")]
@@ -275,23 +281,26 @@ namespace Pulumi.AliCloud.KVStore
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// It has been deprecated from 1.68.0.
+        /// It has been deprecated from 1.68.0. Valid values: `Standard`, `Customized`.
         /// </summary>
         [Input("packageType")]
         [Obsolete(@"The parameter 'package_type' has been deprecated from 1.68.0.")]
         public Input<string>? PackageType { get; set; }
 
         /// <summary>
-        /// It has been deprecated from 1.68.0.
+        /// It has been deprecated from 1.68.0. Valid values: `StandardPerformanceType`, `EnhancePerformanceType`.
         /// </summary>
         [Input("performanceType")]
         [Obsolete(@"The parameter 'performance_type' has been deprecated from 1.68.0.")]
         public Input<string>? PerformanceType { get; set; }
 
         /// <summary>
-        /// The type of the service. Valid values:
-        /// * Local: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
-        /// * OnECS: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
+        /// The type of the service. Supported values:
+        /// * `Local`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a local disk.
+        /// * `Tair_rdb`: an in-memory Tair (Redis OSS-Compatible) instance of the cloud-native edition.
+        /// * `Tair_scm`: a Tair (Redis OSS-Compatible) instance with persistent memory.
+        /// * `Tair_essd`: a disk-based Tair (Redis OSS-Compatible) instance.
+        /// * `OnECS`: a Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance with a standard disk. This type is available only on the Alibaba Cloud China site.
         /// </summary>
         [Input("productType")]
         public Input<string>? ProductType { get; set; }
@@ -308,11 +317,14 @@ namespace Pulumi.AliCloud.KVStore
         [Input("shardNumber")]
         public Input<int>? ShardNumber { get; set; }
 
+        /// <summary>
+        /// The field used to sort the returned instance classes. Valid values: `Price`.
+        /// </summary>
         [Input("sortedBy")]
         public Input<string>? SortedBy { get; set; }
 
         /// <summary>
-        /// It has been deprecated from 1.68.0.
+        /// It has been deprecated from 1.68.0. Valid values: `Inmemory`, `Hybrid`.
         /// </summary>
         [Input("storageType")]
         [Obsolete(@"The parameter 'storage_type' has been deprecated from 1.68.0.")]
@@ -336,7 +348,7 @@ namespace Pulumi.AliCloud.KVStore
     {
         public readonly string? Architecture;
         /// <summary>
-        /// A list of KVStore available instance classes when the `SortedBy` is "Price". include:
+        /// A list of KVStore available instance classes when the `SortedBy` is "Price".
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstanceClassesClassResult> Classes;
         public readonly string? EditionType;
@@ -348,7 +360,7 @@ namespace Pulumi.AliCloud.KVStore
         public readonly string Id;
         public readonly string? InstanceChargeType;
         /// <summary>
-        /// A list of KVStore available instance classes.
+        /// (List) A list of KVStore available instance classes.
         /// </summary>
         public readonly ImmutableArray<string> InstanceClasses;
         public readonly string? NodeType;

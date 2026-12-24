@@ -38,8 +38,8 @@ class EdgeContainerAppArgs:
 
         :param pulumi.Input[_builtins.str] edge_container_app_name: The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
         :param pulumi.Input[_builtins.int] service_port: The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
-        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: 1 to 65535.
-        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: `1` to `65535`.
+        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         :param pulumi.Input[_builtins.str] health_check_host: The health check type. By default, this parameter is left empty.
                
                Valid values:
@@ -51,15 +51,15 @@ class EdgeContainerAppArgs:
                
                - **http\\_2xx** (default)
                - **http\\_3xx**
-        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         :param pulumi.Input[_builtins.int] health_check_succ_times: The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: 1 to 65535. Default value: 80.
-        :param pulumi.Input[_builtins.str] health_check_type: The remarks. This parameter is empty by default.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
+        :param pulumi.Input[_builtins.str] health_check_type: The health check type. Supported values:
         :param pulumi.Input[_builtins.str] health_check_uri: The HTTP request method for health checks. Valid values:
                
                - `HEAD` (default): requests the headers of the resource.
                - `GET`: requests the specified resource and returns both the headers and entity body.
-        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         """
         pulumi.set(__self__, "edge_container_app_name", edge_container_app_name)
         pulumi.set(__self__, "service_port", service_port)
@@ -115,7 +115,7 @@ class EdgeContainerAppArgs:
     @pulumi.getter(name="targetPort")
     def target_port(self) -> pulumi.Input[_builtins.int]:
         """
-        The server port. Valid values: 1 to 65535.
+        The server port. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "target_port")
 
@@ -127,7 +127,7 @@ class EdgeContainerAppArgs:
     @pulumi.getter(name="healthCheckFailTimes")
     def health_check_fail_times(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         """
         return pulumi.get(self, "health_check_fail_times")
 
@@ -194,7 +194,7 @@ class EdgeContainerAppArgs:
     @pulumi.getter(name="healthCheckPort")
     def health_check_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         """
         return pulumi.get(self, "health_check_port")
 
@@ -218,7 +218,7 @@ class EdgeContainerAppArgs:
     @pulumi.getter(name="healthCheckTimeout")
     def health_check_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+        The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
         """
         return pulumi.get(self, "health_check_timeout")
 
@@ -230,7 +230,7 @@ class EdgeContainerAppArgs:
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The remarks. This parameter is empty by default.
+        The health check type. Supported values:
         """
         return pulumi.get(self, "health_check_type")
 
@@ -257,7 +257,7 @@ class EdgeContainerAppArgs:
     @pulumi.getter
     def remarks(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "remarks")
 
@@ -288,9 +288,9 @@ class _EdgeContainerAppState:
         """
         Input properties used for looking up and filtering EdgeContainerApp resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The time when the application was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the application was created.
         :param pulumi.Input[_builtins.str] edge_container_app_name: The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
-        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         :param pulumi.Input[_builtins.str] health_check_host: The health check type. By default, this parameter is left empty.
                
                Valid values:
@@ -302,18 +302,18 @@ class _EdgeContainerAppState:
                
                - **http\\_2xx** (default)
                - **http\\_3xx**
-        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         :param pulumi.Input[_builtins.int] health_check_succ_times: The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: 1 to 65535. Default value: 80.
-        :param pulumi.Input[_builtins.str] health_check_type: The remarks. This parameter is empty by default.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
+        :param pulumi.Input[_builtins.str] health_check_type: The health check type. Supported values:
         :param pulumi.Input[_builtins.str] health_check_uri: The HTTP request method for health checks. Valid values:
                
                - `HEAD` (default): requests the headers of the resource.
                - `GET`: requests the specified resource and returns both the headers and entity body.
-        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.int] service_port: The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
-        :param pulumi.Input[_builtins.str] status: The status of the application.
-        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: 1 to 65535.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the application.
+        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: `1` to `65535`.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -352,7 +352,7 @@ class _EdgeContainerAppState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the application was created.
+        (String) The time when the application was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -376,7 +376,7 @@ class _EdgeContainerAppState:
     @pulumi.getter(name="healthCheckFailTimes")
     def health_check_fail_times(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         """
         return pulumi.get(self, "health_check_fail_times")
 
@@ -443,7 +443,7 @@ class _EdgeContainerAppState:
     @pulumi.getter(name="healthCheckPort")
     def health_check_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         """
         return pulumi.get(self, "health_check_port")
 
@@ -467,7 +467,7 @@ class _EdgeContainerAppState:
     @pulumi.getter(name="healthCheckTimeout")
     def health_check_timeout(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+        The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
         """
         return pulumi.get(self, "health_check_timeout")
 
@@ -479,7 +479,7 @@ class _EdgeContainerAppState:
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The remarks. This parameter is empty by default.
+        The health check type. Supported values:
         """
         return pulumi.get(self, "health_check_type")
 
@@ -506,7 +506,7 @@ class _EdgeContainerAppState:
     @pulumi.getter
     def remarks(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "remarks")
 
@@ -530,7 +530,7 @@ class _EdgeContainerAppState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the application.
+        (String) The status of the application.
         """
         return pulumi.get(self, "status")
 
@@ -542,7 +542,7 @@ class _EdgeContainerAppState:
     @pulumi.getter(name="targetPort")
     def target_port(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The server port. Valid values: 1 to 65535.
+        The server port. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "target_port")
 
@@ -622,7 +622,7 @@ class EdgeContainerApp(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] edge_container_app_name: The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
-        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         :param pulumi.Input[_builtins.str] health_check_host: The health check type. By default, this parameter is left empty.
                
                Valid values:
@@ -634,17 +634,17 @@ class EdgeContainerApp(pulumi.CustomResource):
                
                - **http\\_2xx** (default)
                - **http\\_3xx**
-        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         :param pulumi.Input[_builtins.int] health_check_succ_times: The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: 1 to 65535. Default value: 80.
-        :param pulumi.Input[_builtins.str] health_check_type: The remarks. This parameter is empty by default.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
+        :param pulumi.Input[_builtins.str] health_check_type: The health check type. Supported values:
         :param pulumi.Input[_builtins.str] health_check_uri: The HTTP request method for health checks. Valid values:
                
                - `HEAD` (default): requests the headers of the resource.
                - `GET`: requests the specified resource and returns both the headers and entity body.
-        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.int] service_port: The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
-        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: 1 to 65535.
+        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: `1` to `65535`.
         """
         ...
     @overload
@@ -792,9 +792,9 @@ class EdgeContainerApp(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The time when the application was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the application was created.
         :param pulumi.Input[_builtins.str] edge_container_app_name: The application name must start with a lowercase letter. Lowercase letters, numbers, and bars are supported. The length is limited to 6 to 128 characters.
-        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        :param pulumi.Input[_builtins.int] health_check_fail_times: The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         :param pulumi.Input[_builtins.str] health_check_host: The health check type. By default, this parameter is left empty.
                
                Valid values:
@@ -806,18 +806,18 @@ class EdgeContainerApp(pulumi.CustomResource):
                
                - **http\\_2xx** (default)
                - **http\\_3xx**
-        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        :param pulumi.Input[_builtins.int] health_check_port: The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         :param pulumi.Input[_builtins.int] health_check_succ_times: The interval between two consecutive health checks. Unit: seconds. Valid values: `1` to `50`. Default value: `5`.
-        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: 1 to 65535. Default value: 80.
-        :param pulumi.Input[_builtins.str] health_check_type: The remarks. This parameter is empty by default.
+        :param pulumi.Input[_builtins.int] health_check_timeout: The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
+        :param pulumi.Input[_builtins.str] health_check_type: The health check type. Supported values:
         :param pulumi.Input[_builtins.str] health_check_uri: The HTTP request method for health checks. Valid values:
                
                - `HEAD` (default): requests the headers of the resource.
                - `GET`: requests the specified resource and returns both the headers and entity body.
-        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        :param pulumi.Input[_builtins.str] remarks: The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.int] service_port: The name of the application. The name must start with a lowercase letter and can contain lowercase letters, digits, and hyphens (-). The name must be 6 to 128 characters in length.
-        :param pulumi.Input[_builtins.str] status: The status of the application.
-        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: 1 to 65535.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the application.
+        :param pulumi.Input[_builtins.int] target_port: The server port. Valid values: `1` to `65535`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -883,7 +883,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the application was created.
+        (String) The time when the application was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -899,7 +899,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckFailTimes")
     def health_check_fail_times(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: 1 to 10. Default value: 2.
+        The number of consecutive successful health checks required for an application to be considered as healthy. Valid values: `1` to `10`. Default value: `2`.
         """
         return pulumi.get(self, "health_check_fail_times")
 
@@ -946,7 +946,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckPort")
     def health_check_port(self) -> pulumi.Output[_builtins.int]:
         """
-        The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: "/".
+        The URI used for health checks. The URI must be `1` to `80` characters in length. Default value: `/`.
         """
         return pulumi.get(self, "health_check_port")
 
@@ -962,7 +962,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckTimeout")
     def health_check_timeout(self) -> pulumi.Output[_builtins.int]:
         """
-        The port used for health checks. Valid values: 1 to 65535. Default value: 80.
+        The port used for health checks. Valid values: `1` to `65535`. Default value: `80`.
         """
         return pulumi.get(self, "health_check_timeout")
 
@@ -970,7 +970,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter(name="healthCheckType")
     def health_check_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The remarks. This parameter is empty by default.
+        The health check type. Supported values:
         """
         return pulumi.get(self, "health_check_type")
 
@@ -989,7 +989,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter
     def remarks(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The backend port, which is also the service port of the application. Valid values: 1 to 65535.
+        The backend port, which is also the service port of the application. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "remarks")
 
@@ -1005,7 +1005,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the application.
+        (String) The status of the application.
         """
         return pulumi.get(self, "status")
 
@@ -1013,7 +1013,7 @@ class EdgeContainerApp(pulumi.CustomResource):
     @pulumi.getter(name="targetPort")
     def target_port(self) -> pulumi.Output[_builtins.int]:
         """
-        The server port. Valid values: 1 to 65535.
+        The server port. Valid values: `1` to `65535`.
         """
         return pulumi.get(self, "target_port")
 

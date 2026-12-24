@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.ActionTrail
     /// 
     /// &gt; **NOTE:** Available since v1.95.0.
     /// 
+    /// &gt; **NOTE:** At least one of `OssBucketName`, `SlsProjectArn`, and `MaxComputeProjectArn` must be specified to define the delivery target of the trail. Omitting all three is rejected by the ActionTrail `CreateTrail`/`UpdateTrail` API at apply time, so set one of them to avoid an apply-time error.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -87,13 +89,13 @@ namespace Pulumi.AliCloud.ActionTrail
     public partial class Trail : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.256.0) The time when the trail was created.
+        /// (String, Available since v1.256.0) The time when the trail was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        /// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `EventSelectors`. Configure both arguments together.
         /// </summary>
         [Output("dataEventTrailRegion")]
         public Output<string?> DataEventTrailRegion { get; private set; } = null!;
@@ -105,7 +107,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Output<string> EventRw { get; private set; } = null!;
 
         /// <summary>
-        /// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        /// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `Jsonencode` and configure `DataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         /// </summary>
         [Output("eventSelectors")]
         public Output<string?> EventSelectors { get; private set; } = null!;
@@ -161,7 +163,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Output<string?> OssWriteRoleArn { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.256.0) The home region of the trail.
+        /// (String, Available since v1.256.0) The home region of the trail.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -192,7 +194,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the trail to be created.
+        /// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `TrailName` and the deprecated `Name` argument. Changing the name replaces the trail.
         /// </summary>
         [Output("trailName")]
         public Output<string> TrailName { get; private set; } = null!;
@@ -250,7 +252,7 @@ namespace Pulumi.AliCloud.ActionTrail
     public sealed class TrailArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        /// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `EventSelectors`. Configure both arguments together.
         /// </summary>
         [Input("dataEventTrailRegion")]
         public Input<string>? DataEventTrailRegion { get; set; }
@@ -262,7 +264,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string>? EventRw { get; set; }
 
         /// <summary>
-        /// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        /// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `Jsonencode` and configure `DataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         /// </summary>
         [Input("eventSelectors")]
         public Input<string>? EventSelectors { get; set; }
@@ -343,7 +345,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The name of the trail to be created.
+        /// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `TrailName` and the deprecated `Name` argument. Changing the name replaces the trail.
         /// </summary>
         [Input("trailName")]
         public Input<string>? TrailName { get; set; }
@@ -363,13 +365,13 @@ namespace Pulumi.AliCloud.ActionTrail
     public sealed class TrailState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.256.0) The time when the trail was created.
+        /// (String, Available since v1.256.0) The time when the trail was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        /// The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `EventSelectors`. Configure both arguments together.
         /// </summary>
         [Input("dataEventTrailRegion")]
         public Input<string>? DataEventTrailRegion { get; set; }
@@ -381,7 +383,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string>? EventRw { get; set; }
 
         /// <summary>
-        /// The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        /// The data event selectors as a JSON string encoding an array of up to 20 objects. Use `Jsonencode` and configure `DataEventTrailRegion` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         /// </summary>
         [Input("eventSelectors")]
         public Input<string>? EventSelectors { get; set; }
@@ -437,7 +439,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string>? OssWriteRoleArn { get; set; }
 
         /// <summary>
-        /// (Available since v1.256.0) The home region of the trail.
+        /// (String, Available since v1.256.0) The home region of the trail.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -468,7 +470,7 @@ namespace Pulumi.AliCloud.ActionTrail
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The name of the trail to be created.
+        /// The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `TrailName` and the deprecated `Name` argument. Changing the name replaces the trail.
         /// </summary>
         [Input("trailName")]
         public Input<string>? TrailName { get; set; }

@@ -106,19 +106,13 @@ namespace Pulumi.AliCloud.AckOne
     ///     {
     ///         Network = new AliCloud.AckOne.Inputs.ClusterNetworkArgs
     ///         {
-    ///             VpcId = @default.Id,
+    ///             VpcId = defaultManagedKubernetes.VpcId,
     ///             Vswitches = new[]
     ///             {
     ///                 defaultSwitch.Id,
     ///             },
     ///         },
     ///         ArgocdEnabled = false,
-    ///     }, new CustomResourceOptions
-    ///     {
-    ///         DependsOn =
-    ///         {
-    ///             defaultManagedKubernetes,
-    ///         },
     ///     });
     /// 
     ///     var defaultMembershipAttachment = new AliCloud.AckOne.MembershipAttachment("default", new()

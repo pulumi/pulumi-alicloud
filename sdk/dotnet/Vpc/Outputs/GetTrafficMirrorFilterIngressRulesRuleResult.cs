@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetTrafficMirrorFilterIngressRulesRuleResult
     {
         /// <summary>
-        /// The destination CIDR block of the inbound traffic.
+        /// (String) The destination CIDR block of the inbound traffic.
         /// </summary>
         public readonly string DestinationCidrBlock;
         /// <summary>
-        /// The destination port range of the inbound traffic.
+        /// (String) The destination port range of the inbound traffic.
         /// </summary>
         public readonly string DestinationPortRange;
         /// <summary>
-        /// The ID of the Traffic Mirror Filter Egress Rule.
+        /// (String) The ID of the Traffic Mirror Filter Egress Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+        /// (Int) The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+        /// (String) The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic.
+        /// (String) The collection policy of the inbound rule. Valid values: `Accept` or `Drop`. `Accept`: collects network traffic. `Drop`: does not collect network traffic.
         /// </summary>
         public readonly string RuleAction;
         /// <summary>
-        /// The source CIDR block of the inbound traffic.
+        /// (String) The source CIDR block of the inbound traffic.
         /// </summary>
         public readonly string SourceCidrBlock;
         /// <summary>
-        /// The source port range of the inbound traffic.
+        /// (String) The source port range of the inbound traffic.
         /// </summary>
         public readonly string SourcePortRange;
         /// <summary>
@@ -50,11 +50,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the filter associated with the inbound rule.
+        /// The ID of the Traffic Mirror Filter.
         /// </summary>
         public readonly string TrafficMirrorFilterId;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string TrafficMirrorFilterRuleId;
 

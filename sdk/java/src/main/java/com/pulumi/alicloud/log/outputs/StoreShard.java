@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StoreShard {
     /**
-     * @return The begin value of the shard range(MD5), included in the shard range.
+     * @return (String) The begin value of the shard range(MD5), included in the shard range.
      * 
      */
     private @Nullable String beginKey;
     /**
-     * @return The end value of the shard range(MD5), not included in shard range.
+     * @return (String) The end value of the shard range(MD5), not included in shard range.
      * 
      */
     private @Nullable String endKey;
     /**
-     * @return The ID of the shard.
+     * @return (Int) The ID of the shard.
      * 
      */
     private @Nullable Integer id;
     /**
-     * @return Shard status, only two status of `readwrite` and `readonly`.
+     * @return (String) Shard status, only two status of `readwrite` and `readonly`.
      * 
      */
     private @Nullable String status;
 
     private StoreShard() {}
     /**
-     * @return The begin value of the shard range(MD5), included in the shard range.
+     * @return (String) The begin value of the shard range(MD5), included in the shard range.
      * 
      */
     public Optional<String> beginKey() {
         return Optional.ofNullable(this.beginKey);
     }
     /**
-     * @return The end value of the shard range(MD5), not included in shard range.
+     * @return (String) The end value of the shard range(MD5), not included in shard range.
      * 
      */
     public Optional<String> endKey() {
         return Optional.ofNullable(this.endKey);
     }
     /**
-     * @return The ID of the shard.
+     * @return (Int) The ID of the shard.
      * 
      */
     public Optional<Integer> id() {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return Shard status, only two status of `readwrite` and `readonly`.
+     * @return (String) Shard status, only two status of `readwrite` and `readonly`.
      * 
      */
     public Optional<String> status() {

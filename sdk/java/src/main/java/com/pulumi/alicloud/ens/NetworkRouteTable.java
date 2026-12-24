@@ -88,28 +88,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ens/networkRouteTable:NetworkRouteTable")
 public class NetworkRouteTable extends com.pulumi.resources.CustomResource {
     /**
-     * The binding type of the created routing table. Value: `Gateway`.
+     * The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      * 
      */
     @Export(name="associateType", refs={String.class}, tree="[0]")
     private Output<String> associateType;
 
     /**
-     * @return The binding type of the created routing table. Value: `Gateway`.
+     * @return The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      * 
      */
     public Output<String> associateType() {
         return this.associateType;
     }
     /**
-     * The creation time of the routing table.
+     * (String) The creation time of the routing table.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the routing table.
+     * @return (String) The creation time of the routing table.
      * 
      */
     public Output<String> createTime() {
@@ -130,14 +130,14 @@ public class NetworkRouteTable extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Whether it is the default gateway route table.
+     * (Computed, Bool) Whether it is the default gateway route table.
      * 
      */
     @Export(name="isDefaultGatewayRouteTable", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> isDefaultGatewayRouteTable;
 
     /**
-     * @return Whether it is the default gateway route table.
+     * @return (Computed, Bool) Whether it is the default gateway route table.
      * 
      */
     public Output<Boolean> isDefaultGatewayRouteTable() {
@@ -158,14 +158,14 @@ public class NetworkRouteTable extends com.pulumi.resources.CustomResource {
         return this.networkId;
     }
     /**
-     * The ID of the routing table.
+     * (String) The ID of the routing table.
      * 
      */
     @Export(name="routeTableId", refs={String.class}, tree="[0]")
     private Output<String> routeTableId;
 
     /**
-     * @return The ID of the routing table.
+     * @return (String) The ID of the routing table.
      * 
      */
     public Output<String> routeTableId() {
@@ -186,28 +186,28 @@ public class NetworkRouteTable extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.routeTableName);
     }
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * (String) The type of the routing table. Value: `Custom`, `System`.
      * 
      */
     @Export(name="routeTableType", refs={String.class}, tree="[0]")
     private Output<String> routeTableType;
 
     /**
-     * @return The type of the routing table. Value: `Custom`, `System`.
+     * @return (String) The type of the routing table. Value: `Custom`, `System`.
      * 
      */
     public Output<String> routeTableType() {
         return this.routeTableType;
     }
     /**
-     * The status of the routing table.
+     * (String) The status of the routing table.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the routing table.
+     * @return (String) The status of the routing table.
      * 
      */
     public Output<String> status() {

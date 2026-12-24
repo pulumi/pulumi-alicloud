@@ -32,14 +32,14 @@ public final class BucketWormState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -81,14 +81,14 @@ public final class BucketWormState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the retention policy.
+     * (String) The ID of the retention policy.
      * 
      */
     @Import(name="wormId")
     private @Nullable Output<String> wormId;
 
     /**
-     * @return The ID of the retention policy.
+     * @return (String) The ID of the retention policy.
      * 
      */
     public Optional<Output<String>> wormId() {
@@ -145,7 +145,7 @@ public final class BucketWormState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class BucketWormState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -212,7 +212,7 @@ public final class BucketWormState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wormId The ID of the retention policy.
+         * @param wormId (String) The ID of the retention policy.
          * 
          * @return builder
          * 
@@ -223,7 +223,7 @@ public final class BucketWormState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param wormId The ID of the retention policy.
+         * @param wormId (String) The ID of the retention policy.
          * 
          * @return builder
          * 

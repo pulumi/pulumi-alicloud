@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 public final class WafRuleSharedActionsResponse {
     private @Nullable Integer code;
     /**
-     * @return The internal unique ID of the WAF rule.
+     * @return (Int) The internal unique ID of the WAF rule.
      * 
      */
     private @Nullable Integer id;
@@ -23,7 +23,7 @@ public final class WafRuleSharedActionsResponse {
         return Optional.ofNullable(this.code);
     }
     /**
-     * @return The internal unique ID of the WAF rule.
+     * @return (Int) The internal unique ID of the WAF rule.
      * 
      */
     public Optional<Integer> id() {

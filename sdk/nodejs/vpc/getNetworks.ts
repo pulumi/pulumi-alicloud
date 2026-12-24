@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides VPCs available to the user.
  *
+ * > **NOTE:** Available since v1.2.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -89,7 +91,7 @@ export interface GetNetworksArgs {
      */
     resourceGroupId?: string;
     /**
-     * Filter results by a specific status. Valid value are `Pending` and `Available`.
+     * Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
      */
     status?: string;
     /**
@@ -115,11 +117,11 @@ export interface GetNetworksArgs {
  */
 export interface GetNetworksResult {
     /**
-     * CIDR block of the VPC.
+     * (String) CIDR block of the VPC.
      */
     readonly cidrBlock?: string;
     /**
-     * The ID of the DHCP options set.
+     * (String) The ID of the DHCP options set.
      */
     readonly dhcpOptionsSetId?: string;
     readonly dryRun?: boolean;
@@ -129,44 +131,49 @@ export interface GetNetworksResult {
      */
     readonly id: string;
     /**
-     * A list of VPC IDs.
+     * (List) A list of VPC IDs.
      */
     readonly ids: string[];
     /**
-     * Whether the VPC is the default VPC in the region.
+     * (Bool) Whether the VPC is the default VPC in the region.
      */
     readonly isDefault?: boolean;
     readonly nameRegex?: string;
     /**
-     * A list of VPC names.
+     * (List) A list of VPC names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
+    /**
+     * (String) The ID of the resource group to which the VPC belongs.
+     */
     readonly resourceGroupId?: string;
     /**
-     * Status of the VPC.
+     * (String) Status of the VPC.
      */
     readonly status?: string;
     /**
-     * A map of tags assigned to the VPC.
+     * (Map) A map of tags assigned to the VPC.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
     /**
-     * Name of the VPC.
+     * (String) Name of the VPC.
      */
     readonly vpcName?: string;
     readonly vpcOwnerId?: number;
     /**
-     * A list of VPCs. Each element contains the following attributes:
+     * A list of VPCs.
      */
     readonly vpcs: outputs.vpc.GetNetworksVpc[];
     readonly vswitchId?: string;
 }
 /**
  * This data source provides VPCs available to the user.
+ *
+ * > **NOTE:** Available since v1.2.0.
  *
  * ## Example Usage
  *
@@ -248,7 +255,7 @@ export interface GetNetworksOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Filter results by a specific status. Valid value are `Pending` and `Available`.
+     * Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

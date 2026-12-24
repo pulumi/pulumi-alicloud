@@ -97,9 +97,9 @@ type Flow struct {
 	Definition pulumi.StringOutput `pulumi:"definition"`
 	// The description of the flow.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The unique ID of the flow.
+	// (String) The unique ID of the flow.
 	FlowId pulumi.StringOutput `pulumi:"flowId"`
-	// The time when the flow was last modified.
+	// (String) The time when the flow was last modified.
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
 	// The name of the flow. The name must be unique in an Alibaba Cloud account.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -152,9 +152,9 @@ type flowState struct {
 	Definition *string `pulumi:"definition"`
 	// The description of the flow.
 	Description *string `pulumi:"description"`
-	// The unique ID of the flow.
+	// (String) The unique ID of the flow.
 	FlowId *string `pulumi:"flowId"`
-	// The time when the flow was last modified.
+	// (String) The time when the flow was last modified.
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// The name of the flow. The name must be unique in an Alibaba Cloud account.
 	Name *string `pulumi:"name"`
@@ -169,9 +169,9 @@ type FlowState struct {
 	Definition pulumi.StringPtrInput
 	// The description of the flow.
 	Description pulumi.StringPtrInput
-	// The unique ID of the flow.
+	// (String) The unique ID of the flow.
 	FlowId pulumi.StringPtrInput
-	// The time when the flow was last modified.
+	// (String) The time when the flow was last modified.
 	LastModifiedTime pulumi.StringPtrInput
 	// The name of the flow. The name must be unique in an Alibaba Cloud account.
 	Name pulumi.StringPtrInput
@@ -315,12 +315,12 @@ func (o FlowOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *Flow) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The unique ID of the flow.
+// (String) The unique ID of the flow.
 func (o FlowOutput) FlowId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Flow) pulumi.StringOutput { return v.FlowId }).(pulumi.StringOutput)
 }
 
-// The time when the flow was last modified.
+// (String) The time when the flow was last modified.
 func (o FlowOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Flow) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }

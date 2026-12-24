@@ -74,14 +74,14 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Available since v1.263.0) The creation time of the VBR.
+     * (String, Available since v1.263.0) The creation time of the VBR.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.263.0) The creation time of the VBR.
+     * @return (String, Available since v1.263.0) The creation time of the VBR.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -106,7 +106,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
     /**
      * Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      * 
      */
     @Import(name="detectMultiplier")
@@ -115,7 +115,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
     /**
      * @return Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      * 
      */
     public Optional<Output<Integer>> detectMultiplier() {
@@ -303,14 +303,14 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * (Available since v1.263.0) The ID of the route table of the VBR.
+     * (String, Available since v1.263.0) The ID of the route table of the VBR.
      * 
      */
     @Import(name="routeTableId")
     private @Nullable Output<String> routeTableId;
 
     /**
-     * @return (Available since v1.263.0) The ID of the route table of the VBR.
+     * @return (String, Available since v1.263.0) The ID of the route table of the VBR.
      * 
      */
     public Optional<Output<String>> routeTableId() {
@@ -333,14 +333,14 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Status of the VBR
+     * The status of the VBR. Supported values:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of the VBR
+     * @return The status of the VBR. Supported values:
      * 
      */
     public Optional<Output<String>> status() {
@@ -535,7 +535,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime (Available since v1.263.0) The creation time of the VBR.
+         * @param createTime (String, Available since v1.263.0) The creation time of the VBR.
          * 
          * @return builder
          * 
@@ -546,7 +546,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime (Available since v1.263.0) The creation time of the VBR.
+         * @param createTime (String, Available since v1.263.0) The creation time of the VBR.
          * 
          * @return builder
          * 
@@ -579,7 +579,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         /**
          * @param detectMultiplier Multiple of detection time.
          * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-         * Valid values: **3 to 10 * *.
+         * Valid values: `3` to `10`.
          * 
          * @return builder
          * 
@@ -592,7 +592,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         /**
          * @param detectMultiplier Multiple of detection time.
          * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-         * Valid values: **3 to 10 * *.
+         * Valid values: `3` to `10`.
          * 
          * @return builder
          * 
@@ -854,7 +854,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param routeTableId (Available since v1.263.0) The ID of the route table of the VBR.
+         * @param routeTableId (String, Available since v1.263.0) The ID of the route table of the VBR.
          * 
          * @return builder
          * 
@@ -865,7 +865,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param routeTableId (Available since v1.263.0) The ID of the route table of the VBR.
+         * @param routeTableId (String, Available since v1.263.0) The ID of the route table of the VBR.
          * 
          * @return builder
          * 
@@ -896,7 +896,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Status of the VBR
+         * @param status The status of the VBR. Supported values:
          * 
          * @return builder
          * 
@@ -907,7 +907,7 @@ public final class VirtualBorderRouterState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param status Status of the VBR
+         * @param status The status of the VBR. Supported values:
          * 
          * @return builder
          * 

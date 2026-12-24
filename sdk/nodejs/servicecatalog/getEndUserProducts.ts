@@ -70,7 +70,7 @@ export interface GetEndUserProductsArgs {
  */
 export interface GetEndUserProductsResult {
     /**
-     * A list of End User Product Entries. Each element contains the following attributes:
+     * A list of End User Product Entries.
      */
     readonly endUserProducts: outputs.servicecatalog.GetEndUserProductsEndUserProduct[];
     /**
@@ -78,7 +78,7 @@ export interface GetEndUserProductsResult {
      */
     readonly id: string;
     /**
-     * A list of End User Product IDs.
+     * (List) A list of End User Product IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;

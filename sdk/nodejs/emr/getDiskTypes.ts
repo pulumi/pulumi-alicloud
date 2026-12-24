@@ -10,7 +10,7 @@ import * as utilities from "../utilities";
  * The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
  * system disk types available in Alibaba Cloud account when create a emr cluster.
  *
- * > **NOTE:** Available in 1.60.0+
+ * > **NOTE:** Available since v1.60.0+.
  *
  * ## Example Usage
  *
@@ -45,11 +45,15 @@ export function getDiskTypes(args: GetDiskTypesArgs, opts?: pulumi.InvokeOptions
  */
 export interface GetDiskTypesArgs {
     /**
-     * The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      */
     clusterType: string;
     /**
-     * The destination resource of emr cluster instance
+     * The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      */
     destinationResource: string;
     /**
@@ -81,14 +85,14 @@ export interface GetDiskTypesResult {
      */
     readonly id: string;
     /**
-     * A list of data disk and system disk type IDs.
+     * (List) A list of data disk and system disk type IDs.
      */
     readonly ids: string[];
     readonly instanceChargeType: string;
     readonly instanceType: string;
     readonly outputFile?: string;
     /**
-     * A list of emr instance types. Each element contains the following attributes:
+     * A list of emr instance types.
      */
     readonly types: outputs.emr.GetDiskTypesType[];
     readonly zoneId?: string;
@@ -97,7 +101,7 @@ export interface GetDiskTypesResult {
  * The `alicloud.emr.getDiskTypes` data source provides a collection of data disk and
  * system disk types available in Alibaba Cloud account when create a emr cluster.
  *
- * > **NOTE:** Available in 1.60.0+
+ * > **NOTE:** Available since v1.60.0+.
  *
  * ## Example Usage
  *
@@ -132,11 +136,15 @@ export function getDiskTypesOutput(args: GetDiskTypesOutputArgs, opts?: pulumi.I
  */
 export interface GetDiskTypesOutputArgs {
     /**
-     * The cluster type of the emr cluster instance. Possible values: `HADOOP`, `KAFKA`, `ZOOKEEPER`, `DRUID`.
+     * The cluster type of the EMR cluster instance. Supported values:
+     * - `HADOOP`: Hadoop.
+     * - `KAFKA`: Kafka.
+     * - `ZOOKEEPER`: ZooKeeper.
+     * - `DRUID`: Druid.
      */
     clusterType: pulumi.Input<string>;
     /**
-     * The destination resource of emr cluster instance
+     * The destination resource of emr cluster instance. Valid values: `Zone`, `Network`, `InstanceType`, `SystemDisk`, `DataDisk`.
      */
     destinationResource: pulumi.Input<string>;
     /**

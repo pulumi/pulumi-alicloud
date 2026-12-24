@@ -78,7 +78,7 @@ class GetClustersResult:
     @pulumi.getter(name="clusterName")
     def cluster_name(self) -> Optional[_builtins.str]:
         """
-        The name of the emr cluster.
+        (String) The name of the emr cluster.
         """
         return pulumi.get(self, "cluster_name")
 
@@ -96,7 +96,7 @@ class GetClustersResult:
     @pulumi.getter
     def clusters(self) -> Sequence['outputs.GetClustersClusterResult']:
         """
-        A list of Emr Clusters. Each element contains the following attributes:
+        A list of Emr Clusters.
         """
         return pulumi.get(self, "clusters")
 
@@ -112,7 +112,7 @@ class GetClustersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Cluster IDS.
+        (List) A list of Cluster IDS.
         """
         return pulumi.get(self, "ids")
 
@@ -130,7 +130,7 @@ class GetClustersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Cluster names.
+        (List) A list of Cluster names.
         """
         return pulumi.get(self, "names")
 
@@ -153,7 +153,7 @@ class GetClustersResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The resource group id of the resource.
+        (String) The resource group id of the resource.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -349,7 +349,7 @@ def get_clusters(cluster_name: Optional[_builtins.str] = None,
     :param Sequence[_builtins.str] cluster_states: The cluster states.
     :param Sequence[_builtins.str] cluster_types: The cluster types.
     :param Sequence[_builtins.str] ids: A list of Cluster IDs.
-    :param _builtins.int max_results: The max results is used to list clusters for next page.
+    :param _builtins.int max_results: The max results is used to list clusters for next page. Default Value: `50`.
     :param _builtins.str name_regex: A regex string to filter results by Cluster name.
     :param _builtins.str next_token: The next token is used to list clusters for next page.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -540,7 +540,7 @@ def get_clusters_output(cluster_name: pulumi.Input[Optional[_builtins.str]] = No
     :param Sequence[_builtins.str] cluster_states: The cluster states.
     :param Sequence[_builtins.str] cluster_types: The cluster types.
     :param Sequence[_builtins.str] ids: A list of Cluster IDs.
-    :param _builtins.int max_results: The max results is used to list clusters for next page.
+    :param _builtins.int max_results: The max results is used to list clusters for next page. Default Value: `50`.
     :param _builtins.str name_regex: A regex string to filter results by Cluster name.
     :param _builtins.str next_token: The next token is used to list clusters for next page.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAlidnsDomainsDomainRecordLine {
     /**
-     * @return The code of the parent line, or empty if there is none.
+     * @return (String) The code of the parent line, or empty if there is none.
      * 
      */
     private String fatherCode;
     /**
-     * @return Sub-line Code.
+     * @return (String) Sub-line Code.
      * 
      */
     private String lineCode;
     /**
-     * @return Parent line display name.
+     * @return (String) Parent line display name.
      * 
      */
     private String lineDisplayName;
     /**
-     * @return Sub-line display name.
+     * @return (String) Sub-line display name.
      * 
      */
     private String lineName;
 
     private GetAlidnsDomainsDomainRecordLine() {}
     /**
-     * @return The code of the parent line, or empty if there is none.
+     * @return (String) The code of the parent line, or empty if there is none.
      * 
      */
     public String fatherCode() {
         return this.fatherCode;
     }
     /**
-     * @return Sub-line Code.
+     * @return (String) Sub-line Code.
      * 
      */
     public String lineCode() {
         return this.lineCode;
     }
     /**
-     * @return Parent line display name.
+     * @return (String) Parent line display name.
      * 
      */
     public String lineDisplayName() {
         return this.lineDisplayName;
     }
     /**
-     * @return Sub-line display name.
+     * @return (String) Sub-line display name.
      * 
      */
     public String lineName() {

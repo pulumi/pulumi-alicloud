@@ -157,14 +157,14 @@ public class LoadBalancerZoneShiftedAttachment extends com.pulumi.resources.Cust
         return this.loadBalancerId;
     }
     /**
-     * Availability zone status. Value:
+     * (String) Availability zone status. Value:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Availability zone status. Value:
+     * @return (String) Availability zone status. Value:
      * 
      */
     public Output<String> status() {

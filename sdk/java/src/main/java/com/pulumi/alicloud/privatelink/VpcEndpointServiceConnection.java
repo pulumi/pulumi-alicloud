@@ -36,18 +36,19 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.AlicloudFunctions;
- * import com.pulumi.alicloud.inputs.GetZonesArgs;
- * import com.pulumi.alicloud.privatelink.VpcEndpointService;
- * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+ * import com.pulumi.alicloud.nlb.NlbFunctions;
+ * import com.pulumi.alicloud.nlb.inputs.GetZonesArgs;
  * import com.pulumi.alicloud.vpc.Network;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
  * import com.pulumi.alicloud.vpc.Switch;
  * import com.pulumi.alicloud.vpc.SwitchArgs;
  * import com.pulumi.alicloud.ecs.SecurityGroup;
  * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
- * import com.pulumi.alicloud.slb.ApplicationLoadBalancer;
- * import com.pulumi.alicloud.slb.ApplicationLoadBalancerArgs;
+ * import com.pulumi.alicloud.privatelink.VpcEndpointService;
+ * import com.pulumi.alicloud.privatelink.VpcEndpointServiceArgs;
+ * import com.pulumi.alicloud.nlb.LoadBalancer;
+ * import com.pulumi.alicloud.nlb.LoadBalancerArgs;
+ * import com.pulumi.alicloud.nlb.inputs.LoadBalancerZoneMappingArgs;
  * import com.pulumi.alicloud.privatelink.VpcEndpointServiceResource;
  * import com.pulumi.alicloud.privatelink.VpcEndpointServiceResourceArgs;
  * import com.pulumi.alicloud.privatelink.VpcEndpoint;
@@ -69,14 +70,7 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf_example");
- *         final var example = AlicloudFunctions.getZones(GetZonesArgs.builder()
- *             .availableResourceCreation("VSwitch")
- *             .build());
- * 
- *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
- *             .serviceDescription(name)
- *             .connectBandwidth(103)
- *             .autoAcceptConnection(false)
+ *         final var example = NlbFunctions.getZones(GetZonesArgs.builder()
  *             .build());
  * 
  *         var exampleNetwork = new Network("exampleNetwork", NetworkArgs.builder()
@@ -92,21 +86,56 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var exampleSecurityGroup = new SecurityGroup("exampleSecurityGroup", SecurityGroupArgs.builder()
- *             .name(name)
+ *             .securityGroupName(name)
  *             .vpcId(exampleNetwork.id())
  *             .build());
  * 
- *         var exampleApplicationLoadBalancer = new ApplicationLoadBalancer("exampleApplicationLoadBalancer", ApplicationLoadBalancerArgs.builder()
+ *         var exampleVpcEndpointService = new VpcEndpointService("exampleVpcEndpointService", VpcEndpointServiceArgs.builder()
+ *             .serviceDescription(name)
+ *             .connectBandwidth(3072)
+ *             .autoAcceptConnection(false)
+ *             .serviceResourceType("nlb")
+ *             .build());
+ * 
+ *         var service = new Network("service", NetworkArgs.builder()
+ *             .vpcName(name)
+ *             .cidrBlock("172.16.0.0/12")
+ *             .build());
+ * 
+ *         var serviceA = new Switch("serviceA", SwitchArgs.builder()
+ *             .vswitchName(name)
+ *             .cidrBlock("172.16.1.0/24")
+ *             .vpcId(service.id())
+ *             .zoneId(example.zones()[0].id())
+ *             .build());
+ * 
+ *         var serviceB = new Switch("serviceB", SwitchArgs.builder()
+ *             .vswitchName(name)
+ *             .cidrBlock("172.16.2.0/24")
+ *             .vpcId(service.id())
+ *             .zoneId(example.zones()[1].id())
+ *             .build());
+ * 
+ *         var exampleLoadBalancer = new LoadBalancer("exampleLoadBalancer", LoadBalancerArgs.builder()
  *             .loadBalancerName(name)
- *             .vswitchId(exampleSwitch.id())
- *             .loadBalancerSpec("slb.s2.small")
- *             .addressType("intranet")
+ *             .vpcId(service.id())
+ *             .addressType("Intranet")
+ *             .zoneMappings(            
+ *                 LoadBalancerZoneMappingArgs.builder()
+ *                     .vswitchId(serviceA.id())
+ *                     .zoneId(example.zones()[0].id())
+ *                     .build(),
+ *                 LoadBalancerZoneMappingArgs.builder()
+ *                     .vswitchId(serviceB.id())
+ *                     .zoneId(example.zones()[1].id())
+ *                     .build())
  *             .build());
  * 
  *         var exampleVpcEndpointServiceResource = new VpcEndpointServiceResource("exampleVpcEndpointServiceResource", VpcEndpointServiceResourceArgs.builder()
  *             .serviceId(exampleVpcEndpointService.id())
- *             .resourceId(exampleApplicationLoadBalancer.id())
- *             .resourceType("slb")
+ *             .resourceId(exampleLoadBalancer.id())
+ *             .resourceType("nlb")
+ *             .zoneId(example.zones()[0].id())
  *             .build());
  * 
  *         var exampleVpcEndpoint = new VpcEndpoint("exampleVpcEndpoint", VpcEndpointArgs.builder()
@@ -120,6 +149,7 @@ import javax.annotation.Nullable;
  *             .endpointId(exampleVpcEndpoint.id())
  *             .serviceId(exampleVpcEndpoint.serviceId())
  *             .bandwidth(1024)
+ *             .trafficControlMode("BandwidthLimit")
  *             .build());
  * 
  *     }
@@ -141,18 +171,22 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:privatelink/vpcEndpointServiceConnection:VpcEndpointServiceConnection")
 public class VpcEndpointServiceConnection extends com.pulumi.resources.CustomResource {
     /**
-     * The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-     * 
-     * Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+     * The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+     * - NLB: `100` to `50000`.
+     * - ALB: `100` to `25000`.
+     * - CLB: `100` to `10240`; default `3072`.
+     * - GWLB: `100` to `25000`.
      * 
      */
     @Export(name="bandwidth", refs={Integer.class}, tree="[0]")
     private Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of the endpoint connection. Valid values: 1024 to 10240. Unit: Mbit/s.
-     * 
-     * Note: The bandwidth of an endpoint connection is in the range of 100 to 10,240 Mbit/s. The default bandwidth is 1,024 Mbit/s. When the endpoint is connected to the endpoint service, the default bandwidth is the minimum bandwidth. In this case, the connection bandwidth range is 1,024 to 10,240 Mbit/s.
+     * @return The bandwidth of the endpoint connection. Unit: Mbit/s. Valid values vary based on the service resource type:
+     * - NLB: `100` to `50000`.
+     * - ALB: `100` to `25000`.
+     * - CLB: `100` to `10240`; default `3072`.
+     * - GWLB: `100` to `25000`.
      * 
      */
     public Output<Integer> bandwidth() {
@@ -187,6 +221,20 @@ public class VpcEndpointServiceConnection extends com.pulumi.resources.CustomRes
         return this.endpointId;
     }
     /**
+     * (Int) The owner ID of the endpoint.
+     * 
+     */
+    @Export(name="endpointOwnerId", refs={Integer.class}, tree="[0]")
+    private Output<Integer> endpointOwnerId;
+
+    /**
+     * @return (Int) The owner ID of the endpoint.
+     * 
+     */
+    public Output<Integer> endpointOwnerId() {
+        return this.endpointOwnerId;
+    }
+    /**
      * The endpoint service ID.
      * 
      */
@@ -201,18 +249,38 @@ public class VpcEndpointServiceConnection extends com.pulumi.resources.CustomRes
         return this.serviceId;
     }
     /**
-     * The state of the endpoint connection.
+     * (String) The state of the endpoint connection.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the endpoint connection.
+     * @return (String) The state of the endpoint connection.
      * 
      */
     public Output<String> status() {
         return this.status;
+    }
+    /**
+     * The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+     * - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+     * - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+     * - When the service resource is GWLB, only `Scalability` is supported.
+     * 
+     */
+    @Export(name="trafficControlMode", refs={String.class}, tree="[0]")
+    private Output<String> trafficControlMode;
+
+    /**
+     * @return The traffic control mode of the endpoint connection. Valid values: `Scalability` and `BandwidthLimit`. When the value is `BandwidthLimit`, the `bandwidth` parameter takes effect and specifies the bandwidth upper limit. When the value is `Scalability`, the bandwidth is auto-elastic and the `bandwidth` parameter is ignored.
+     * - When the service resource is NLB, `trafficControlMode` defaults to `Scalability`. You can set it to `BandwidthLimit` and modify `bandwidth` to provide a bandwidth limit.
+     * - When the service resource is CLB, only `BandwidthLimit` is supported, which provides a default rate limit for each endpoint.
+     * - When the service resource is GWLB, only `Scalability` is supported.
+     * 
+     */
+    public Output<String> trafficControlMode() {
+        return this.trafficControlMode;
     }
 
     /**

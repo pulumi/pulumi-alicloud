@@ -151,14 +151,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/image:Image")
 public class Image extends com.pulumi.resources.CustomResource {
     /**
-     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86&#92;_64`, `arm64`. Default value: `x86&#92;_64`.
+     * The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86&#92;_64`.
      * 
      */
     @Export(name="architecture", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> architecture;
 
     /**
-     * @return The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `i386`, `x86&#92;_64`, `arm64`. Default value: `x86&#92;_64`.
+     * @return The system architecture of the system disk. If you specify a data disk snapshot to create the system disk of the custom image, you must use Architecture to specify the system architecture of the system disk. Valid values: `arm64`, `i386`, `x8664`. Default value: `x86&#92;_64`.
      * 
      */
     public Output<Optional<String>> architecture() {
@@ -167,11 +167,11 @@ public class Image extends com.pulumi.resources.CustomResource {
     /**
      * The new boot mode of the image. Valid values:
      * 
-     * *   BIOS: Basic Input/Output System (BIOS)
+     * * BIOS: Basic Input/Output System (BIOS)
      * 
-     * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+     * * UEFI: Unified Extensible Firmware Interface (UEFI)
      * 
-     * *   UEFI-Preferred: BIOS and UEFI
+     * * UEFI-Preferred: BIOS and UEFI
      * 
      * &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
      * 
@@ -184,11 +184,11 @@ public class Image extends com.pulumi.resources.CustomResource {
     /**
      * @return The new boot mode of the image. Valid values:
      * 
-     * *   BIOS: Basic Input/Output System (BIOS)
+     * * BIOS: Basic Input/Output System (BIOS)
      * 
-     * *   UEFI: Unified Extensible Firmware Interface (UEFI)
+     * * UEFI: Unified Extensible Firmware Interface (UEFI)
      * 
-     * *   UEFI-Preferred: BIOS and UEFI
+     * * UEFI-Preferred: BIOS and UEFI
      * 
      * &gt; **NOTE:**   Before you change the boot mode, we recommend that you obtain the boot modes supported by the image. If you specify an unsupported boot mode for the image, ECS instances that use the image cannot start as expected. If you do not know which boot modes are supported by the image, we recommend that you use the image check feature to perform a check. For information about the image check feature, see [Overview](https://www.alibabacloud.com/help/en/doc-detail/439819.html).
      * 
@@ -199,14 +199,14 @@ public class Image extends com.pulumi.resources.CustomResource {
         return this.bootMode;
     }
     /**
-     * The create time
+     * (String) The create time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The create time
+     * @return (String) The create time
      * 
      */
     public Output<String> createTime() {
@@ -291,7 +291,7 @@ public class Image extends com.pulumi.resources.CustomResource {
      * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
      * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
      * 
-     * Default value: false
+     * Default value: `false`
      * 
      */
     @Export(name="force", refs={Boolean.class}, tree="[0]")
@@ -302,7 +302,7 @@ public class Image extends com.pulumi.resources.CustomResource {
      * - true: forcibly deletes the custom image, ignoring whether the current image is used by other instances.
      * - false: The custom image is deleted normally. Before deleting the custom image, check whether the current image is used by other instances.
      * 
-     * Default value: false
+     * Default value: `false`
      * 
      */
     public Output<Optional<Boolean>> force() {
@@ -383,7 +383,7 @@ public class Image extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.licenseType);
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.227.0. New field &#39;image_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.227.0. New field &#39;image_name&#39; instead.
      * 
@@ -393,7 +393,7 @@ public class Image extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.227.0. New field &#39;image_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.227.0. New field `imageName` instead.
      * 
      */
     public Output<String> name() {
@@ -446,14 +446,14 @@ public class Image extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.snapshotId);
     }
     /**
-     * The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+     * (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
+     * @return (String) The status of the image. By default, if you do not specify this parameter, only images in the Available state are returned.
      * 
      */
     public Output<String> status() {
@@ -478,14 +478,18 @@ public class Image extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * Indicates whether the image is available. Valid values:
+     * (Bool) Indicates whether the image is available. Valid values:
+     * * true: The image is available and can be used to create ECS instances.
+     * * false: The image is unavailable and cannot be used to create ECS instances.
      * 
      */
     @Export(name="usable", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> usable;
 
     /**
-     * @return Indicates whether the image is available. Valid values:
+     * @return (Bool) Indicates whether the image is available. Valid values:
+     * * true: The image is available and can be used to create ECS instances.
+     * * false: The image is unavailable and cannot be used to create ECS instances.
      * 
      */
     public Output<Boolean> usable() {

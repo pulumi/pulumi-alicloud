@@ -102,7 +102,7 @@ type EcsAutoSnapshotPolicyAttachment struct {
 	AutoSnapshotPolicyId pulumi.StringOutput `pulumi:"autoSnapshotPolicyId"`
 	// The ID of the disk.
 	DiskId pulumi.StringOutput `pulumi:"diskId"`
-	// (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+	// (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 }
 
@@ -146,7 +146,7 @@ type ecsAutoSnapshotPolicyAttachmentState struct {
 	AutoSnapshotPolicyId *string `pulumi:"autoSnapshotPolicyId"`
 	// The ID of the disk.
 	DiskId *string `pulumi:"diskId"`
-	// (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+	// (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
 	RegionId *string `pulumi:"regionId"`
 }
 
@@ -155,7 +155,7 @@ type EcsAutoSnapshotPolicyAttachmentState struct {
 	AutoSnapshotPolicyId pulumi.StringPtrInput
 	// The ID of the disk.
 	DiskId pulumi.StringPtrInput
-	// (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+	// (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
 	RegionId pulumi.StringPtrInput
 }
 
@@ -281,7 +281,7 @@ func (o EcsAutoSnapshotPolicyAttachmentOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsAutoSnapshotPolicyAttachment) pulumi.StringOutput { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+// (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
 func (o EcsAutoSnapshotPolicyAttachmentOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsAutoSnapshotPolicyAttachment) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

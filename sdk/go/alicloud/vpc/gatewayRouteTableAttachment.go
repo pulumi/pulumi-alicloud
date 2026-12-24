@@ -83,7 +83,7 @@ import (
 type GatewayRouteTableAttachment struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
@@ -91,7 +91,7 @@ type GatewayRouteTableAttachment struct {
 	Ipv4GatewayId pulumi.StringOutput `pulumi:"ipv4GatewayId"`
 	// The ID of the Gateway route table to be bound.
 	RouteTableId pulumi.StringOutput `pulumi:"routeTableId"`
-	// The status of the IPv4 Gateway instance. Value:
+	// (String) The status of the IPv4 Gateway instance. Value:
 	// - **Creating**: The function is being created.
 	// - **Created**: Created and available.
 	// - **Modifying**: is being modified.
@@ -137,7 +137,7 @@ func GetGatewayRouteTableAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GatewayRouteTableAttachment resources.
 type gatewayRouteTableAttachmentState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun *bool `pulumi:"dryRun"`
@@ -145,7 +145,7 @@ type gatewayRouteTableAttachmentState struct {
 	Ipv4GatewayId *string `pulumi:"ipv4GatewayId"`
 	// The ID of the Gateway route table to be bound.
 	RouteTableId *string `pulumi:"routeTableId"`
-	// The status of the IPv4 Gateway instance. Value:
+	// (String) The status of the IPv4 Gateway instance. Value:
 	// - **Creating**: The function is being created.
 	// - **Created**: Created and available.
 	// - **Modifying**: is being modified.
@@ -156,7 +156,7 @@ type gatewayRouteTableAttachmentState struct {
 }
 
 type GatewayRouteTableAttachmentState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to only precheck this request. Default value: `false`.
 	DryRun pulumi.BoolPtrInput
@@ -164,7 +164,7 @@ type GatewayRouteTableAttachmentState struct {
 	Ipv4GatewayId pulumi.StringPtrInput
 	// The ID of the Gateway route table to be bound.
 	RouteTableId pulumi.StringPtrInput
-	// The status of the IPv4 Gateway instance. Value:
+	// (String) The status of the IPv4 Gateway instance. Value:
 	// - **Creating**: The function is being created.
 	// - **Created**: Created and available.
 	// - **Modifying**: is being modified.
@@ -290,7 +290,7 @@ func (o GatewayRouteTableAttachmentOutput) ToGatewayRouteTableAttachmentOutputWi
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GatewayRouteTableAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayRouteTableAttachment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -310,7 +310,7 @@ func (o GatewayRouteTableAttachmentOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GatewayRouteTableAttachment) pulumi.StringOutput { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// The status of the IPv4 Gateway instance. Value:
+// (String) The status of the IPv4 Gateway instance. Value:
 // - **Creating**: The function is being created.
 // - **Created**: Created and available.
 // - **Modifying**: is being modified.

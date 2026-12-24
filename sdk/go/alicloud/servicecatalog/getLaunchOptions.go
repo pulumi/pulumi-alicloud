@@ -76,10 +76,10 @@ type GetLaunchOptionsResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// (Available since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+	// (Available since v1.197.0) A list of Launch Option Entries.
 	LaunchOptions []GetLaunchOptionsLaunchOption `pulumi:"launchOptions"`
 	NameRegex     *string                        `pulumi:"nameRegex"`
-	// (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+	// (Deprecated since v1.197.0) A list of Launch Option Entries.
 	//
 	// Deprecated: Field 'options' has been deprecated from provider version 1.197.0.
 	Options    []GetLaunchOptionsOption `pulumi:"options"`
@@ -132,7 +132,7 @@ func (o GetLaunchOptionsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLaunchOptionsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// (Available since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+// (Available since v1.197.0) A list of Launch Option Entries.
 func (o GetLaunchOptionsResultOutput) LaunchOptions() GetLaunchOptionsLaunchOptionArrayOutput {
 	return o.ApplyT(func(v GetLaunchOptionsResult) []GetLaunchOptionsLaunchOption { return v.LaunchOptions }).(GetLaunchOptionsLaunchOptionArrayOutput)
 }
@@ -141,7 +141,7 @@ func (o GetLaunchOptionsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLaunchOptionsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// (Deprecated since v1.197.0) A list of Launch Option Entries. Each element contains the following attributes:
+// (Deprecated since v1.197.0) A list of Launch Option Entries.
 //
 // Deprecated: Field 'options' has been deprecated from provider version 1.197.0.
 func (o GetLaunchOptionsResultOutput) Options() GetLaunchOptionsOptionArrayOutput {

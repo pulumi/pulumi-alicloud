@@ -34,14 +34,14 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The Content Classification.
+     * The content category. Supported values:
      * 
      */
     @Import(name="contentCategory")
     private @Nullable Output<String> contentCategory;
 
     /**
-     * @return The Content Classification.
+     * @return The content category. Supported values:
      * 
      */
     public Optional<Output<String>> contentCategory() {
@@ -63,9 +63,17 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         return Optional.ofNullable(this.customType);
     }
 
+    /**
+     * Default to `false`. Set it to `true` can output more details about resource attributes.
+     * 
+     */
     @Import(name="enableDetails")
     private @Nullable Output<Boolean> enableDetails;
 
+    /**
+     * @return Default to `false`. Set it to `true` can output more details about resource attributes.
+     * 
+     */
     public Optional<Output<Boolean>> enableDetails() {
         return Optional.ofNullable(this.enableDetails);
     }
@@ -161,14 +169,14 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Rule Type.
+     * The rule type. Valid values: `1`, `2`, `3`.
      * 
      */
     @Import(name="ruleType")
     private @Nullable Output<Integer> ruleType;
 
     /**
-     * @return Rule Type.
+     * @return The rule type. Valid values: `1`, `2`, `3`.
      * 
      */
     public Optional<Output<Integer>> ruleType() {
@@ -176,14 +184,14 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Sensitive Data Identification Rules Detection State of.
+     * Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Sensitive Data Identification Rules Detection State of.
+     * @return Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -263,7 +271,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param contentCategory The Content Classification.
+         * @param contentCategory The content category. Supported values:
          * 
          * @return builder
          * 
@@ -274,7 +282,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param contentCategory The Content Classification.
+         * @param contentCategory The content category. Supported values:
          * 
          * @return builder
          * 
@@ -304,11 +312,23 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
             return customType(Output.of(customType));
         }
 
+        /**
+         * @param enableDetails Default to `false`. Set it to `true` can output more details about resource attributes.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enableDetails(@Nullable Output<Boolean> enableDetails) {
             $.enableDetails = enableDetails;
             return this;
         }
 
+        /**
+         * @param enableDetails Default to `false`. Set it to `true` can output more details about resource attributes.
+         * 
+         * @return builder
+         * 
+         */
         public Builder enableDetails(Boolean enableDetails) {
             return enableDetails(Output.of(enableDetails));
         }
@@ -450,7 +470,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ruleType Rule Type.
+         * @param ruleType The rule type. Valid values: `1`, `2`, `3`.
          * 
          * @return builder
          * 
@@ -461,7 +481,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param ruleType Rule Type.
+         * @param ruleType The rule type. Valid values: `1`, `2`, `3`.
          * 
          * @return builder
          * 
@@ -471,7 +491,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Sensitive Data Identification Rules Detection State of.
+         * @param status Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
          * 
          * @return builder
          * 
@@ -482,7 +502,7 @@ public final class GetRulesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status Sensitive Data Identification Rules Detection State of.
+         * @param status Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
          * 
          * @return builder
          * 

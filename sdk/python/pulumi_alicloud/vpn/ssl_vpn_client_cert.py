@@ -69,13 +69,13 @@ class _SslVpnClientCertState:
         """
         Input properties used for looking up and filtering SslVpnClientCert resources.
 
-        :param pulumi.Input[_builtins.str] ca_cert: The client ca cert.
-        :param pulumi.Input[_builtins.str] client_cert: The client cert.
-        :param pulumi.Input[_builtins.str] client_config: The vpn client config.
-        :param pulumi.Input[_builtins.str] client_key: The client key.
+        :param pulumi.Input[_builtins.str] ca_cert: (Computed, Sensitive, String) The client ca cert.
+        :param pulumi.Input[_builtins.str] client_cert: (Computed, Sensitive, String) The client cert.
+        :param pulumi.Input[_builtins.str] client_config: (Computed, Sensitive, String) The vpn client config.
+        :param pulumi.Input[_builtins.str] client_key: (Computed, Sensitive, String) The client key.
         :param pulumi.Input[_builtins.str] name: The name of the client certificate.
         :param pulumi.Input[_builtins.str] ssl_vpn_server_id: The ID of the SSL-VPN server.
-        :param pulumi.Input[_builtins.str] status: The status of the client certificate.
+        :param pulumi.Input[_builtins.str] status: (Computed, String) The status of the client certificate.
         """
         if ca_cert is not None:
             pulumi.set(__self__, "ca_cert", ca_cert)
@@ -96,7 +96,7 @@ class _SslVpnClientCertState:
     @pulumi.getter(name="caCert")
     def ca_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The client ca cert.
+        (Computed, Sensitive, String) The client ca cert.
         """
         return pulumi.get(self, "ca_cert")
 
@@ -108,7 +108,7 @@ class _SslVpnClientCertState:
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The client cert.
+        (Computed, Sensitive, String) The client cert.
         """
         return pulumi.get(self, "client_cert")
 
@@ -120,7 +120,7 @@ class _SslVpnClientCertState:
     @pulumi.getter(name="clientConfig")
     def client_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The vpn client config.
+        (Computed, Sensitive, String) The vpn client config.
         """
         return pulumi.get(self, "client_config")
 
@@ -132,7 +132,7 @@ class _SslVpnClientCertState:
     @pulumi.getter(name="clientKey")
     def client_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The client key.
+        (Computed, Sensitive, String) The client key.
         """
         return pulumi.get(self, "client_key")
 
@@ -168,7 +168,7 @@ class _SslVpnClientCertState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the client certificate.
+        (Computed, String) The status of the client certificate.
         """
         return pulumi.get(self, "status")
 
@@ -386,13 +386,13 @@ class SslVpnClientCert(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] ca_cert: The client ca cert.
-        :param pulumi.Input[_builtins.str] client_cert: The client cert.
-        :param pulumi.Input[_builtins.str] client_config: The vpn client config.
-        :param pulumi.Input[_builtins.str] client_key: The client key.
+        :param pulumi.Input[_builtins.str] ca_cert: (Computed, Sensitive, String) The client ca cert.
+        :param pulumi.Input[_builtins.str] client_cert: (Computed, Sensitive, String) The client cert.
+        :param pulumi.Input[_builtins.str] client_config: (Computed, Sensitive, String) The vpn client config.
+        :param pulumi.Input[_builtins.str] client_key: (Computed, Sensitive, String) The client key.
         :param pulumi.Input[_builtins.str] name: The name of the client certificate.
         :param pulumi.Input[_builtins.str] ssl_vpn_server_id: The ID of the SSL-VPN server.
-        :param pulumi.Input[_builtins.str] status: The status of the client certificate.
+        :param pulumi.Input[_builtins.str] status: (Computed, String) The status of the client certificate.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -431,7 +431,7 @@ class SslVpnClientCert(pulumi.CustomResource):
     @pulumi.getter(name="caCert")
     def ca_cert(self) -> pulumi.Output[_builtins.str]:
         """
-        The client ca cert.
+        (Computed, Sensitive, String) The client ca cert.
         """
         return pulumi.get(self, "ca_cert")
 
@@ -439,7 +439,7 @@ class SslVpnClientCert(pulumi.CustomResource):
     @pulumi.getter(name="clientCert")
     def client_cert(self) -> pulumi.Output[_builtins.str]:
         """
-        The client cert.
+        (Computed, Sensitive, String) The client cert.
         """
         return pulumi.get(self, "client_cert")
 
@@ -447,7 +447,7 @@ class SslVpnClientCert(pulumi.CustomResource):
     @pulumi.getter(name="clientConfig")
     def client_config(self) -> pulumi.Output[_builtins.str]:
         """
-        The vpn client config.
+        (Computed, Sensitive, String) The vpn client config.
         """
         return pulumi.get(self, "client_config")
 
@@ -455,7 +455,7 @@ class SslVpnClientCert(pulumi.CustomResource):
     @pulumi.getter(name="clientKey")
     def client_key(self) -> pulumi.Output[_builtins.str]:
         """
-        The client key.
+        (Computed, Sensitive, String) The client key.
         """
         return pulumi.get(self, "client_key")
 
@@ -479,7 +479,7 @@ class SslVpnClientCert(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the client certificate.
+        (Computed, String) The status of the client certificate.
         """
         return pulumi.get(self, "status")
 

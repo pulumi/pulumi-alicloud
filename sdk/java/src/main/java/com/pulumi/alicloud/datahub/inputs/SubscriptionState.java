@@ -16,14 +16,14 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
     public static final SubscriptionState Empty = new SubscriptionState();
 
     /**
-     * Comment of the datahub subscription. It cannot be longer than 255 characters.
+     * Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
      * 
      */
     @Import(name="comment")
     private @Nullable Output<String> comment;
 
     /**
-     * @return Comment of the datahub subscription. It cannot be longer than 255 characters.
+     * @return Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
      * 
      */
     public Optional<Output<String>> comment() {
@@ -31,14 +31,14 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+     * @return (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +46,14 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub subscription. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     @Import(name="lastModifyTime")
     private @Nullable Output<String> lastModifyTime;
 
     /**
-     * @return Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * @return (String) Last modify time of the datahub subscription. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     public Optional<Output<String>> lastModifyTime() {
@@ -76,14 +76,14 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The identidy of the subscription, generate from server side.
+     * (String) The identidy of the subscription, generate from server side.
      * 
      */
     @Import(name="subId")
     private @Nullable Output<String> subId;
 
     /**
-     * @return The identidy of the subscription, generate from server side.
+     * @return (String) The identidy of the subscription, generate from server side.
      * 
      */
     public Optional<Output<String>> subId() {
@@ -135,7 +135,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+         * @param createTime (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+         * @param createTime (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+         * @param lastModifyTime (String) Last modify time of the datahub subscription. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+         * @param lastModifyTime (String) Last modify time of the datahub subscription. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subId The identidy of the subscription, generate from server side.
+         * @param subId (String) The identidy of the subscription, generate from server side.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class SubscriptionState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param subId The identidy of the subscription, generate from server side.
+         * @param subId (String) The identidy of the subscription, generate from server side.
          * 
          * @return builder
          * 

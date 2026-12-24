@@ -5,10 +5,20 @@ import * as pulumi from "@pulumi/pulumi";
 import * as utilities from "../utilities";
 
 // Export members:
+export { CheckJobArgs, CheckJobState } from "./checkJob";
+export type CheckJob = import("./checkJob").CheckJob;
+export const CheckJob: typeof import("./checkJob").CheckJob = null as any;
+utilities.lazyLoad(exports, ["CheckJob"], () => require("./checkJob"));
+
 export { ConsumerChannelArgs, ConsumerChannelState } from "./consumerChannel";
 export type ConsumerChannel = import("./consumerChannel").ConsumerChannel;
 export const ConsumerChannel: typeof import("./consumerChannel").ConsumerChannel = null as any;
 utilities.lazyLoad(exports, ["ConsumerChannel"], () => require("./consumerChannel"));
+
+export { GadInstanceArgs, GadInstanceState } from "./gadInstance";
+export type GadInstance = import("./gadInstance").GadInstance;
+export const GadInstance: typeof import("./gadInstance").GadInstance = null as any;
+utilities.lazyLoad(exports, ["GadInstance"], () => require("./gadInstance"));
 
 export { GetConsumerChannelsArgs, GetConsumerChannelsResult, GetConsumerChannelsOutputArgs } from "./getConsumerChannels";
 export const getConsumerChannels: typeof import("./getConsumerChannels").getConsumerChannels = null as any;
@@ -75,8 +85,12 @@ const _module = {
     version: utilities.getVersion(),
     construct: (name: string, type: string, urn: string): pulumi.Resource => {
         switch (type) {
+            case "alicloud:dts/checkJob:CheckJob":
+                return new CheckJob(name, <any>undefined, { urn })
             case "alicloud:dts/consumerChannel:ConsumerChannel":
                 return new ConsumerChannel(name, <any>undefined, { urn })
+            case "alicloud:dts/gadInstance:GadInstance":
+                return new GadInstance(name, <any>undefined, { urn })
             case "alicloud:dts/instance:Instance":
                 return new Instance(name, <any>undefined, { urn })
             case "alicloud:dts/jobMonitorRule:JobMonitorRule":
@@ -96,7 +110,9 @@ const _module = {
         }
     },
 };
+pulumi.runtime.registerResourceModule("alicloud", "dts/checkJob", _module)
 pulumi.runtime.registerResourceModule("alicloud", "dts/consumerChannel", _module)
+pulumi.runtime.registerResourceModule("alicloud", "dts/gadInstance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "dts/instance", _module)
 pulumi.runtime.registerResourceModule("alicloud", "dts/jobMonitorRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "dts/migrationInstance", _module)

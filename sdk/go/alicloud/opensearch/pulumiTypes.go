@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type AppGroupOrder struct {
-	// Whether to renew automatically. It only takes effect when the parameter paymentType takes the value `Subscription`.
+	// Whether to renew automatically. It only takes effect when the parameter `paymentType` takes the value `Subscription`.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// Order cycle. The minimum value is not less than 0.
 	Duration *int `pulumi:"duration"`
@@ -34,7 +34,7 @@ type AppGroupOrderInput interface {
 }
 
 type AppGroupOrderArgs struct {
-	// Whether to renew automatically. It only takes effect when the parameter paymentType takes the value `Subscription`.
+	// Whether to renew automatically. It only takes effect when the parameter `paymentType` takes the value `Subscription`.
 	AutoRenew pulumi.BoolPtrInput `pulumi:"autoRenew"`
 	// Order cycle. The minimum value is not less than 0.
 	Duration pulumi.IntPtrInput `pulumi:"duration"`
@@ -93,7 +93,7 @@ func (o AppGroupOrderOutput) ToAppGroupOrderOutputWithContext(ctx context.Contex
 	return o
 }
 
-// Whether to renew automatically. It only takes effect when the parameter paymentType takes the value `Subscription`.
+// Whether to renew automatically. It only takes effect when the parameter `paymentType` takes the value `Subscription`.
 func (o AppGroupOrderOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v AppGroupOrder) *bool { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
@@ -135,14 +135,7 @@ type AppGroupQuota struct {
 	DocSize int `pulumi:"docSize"`
 	// Search request. Unit: times/second.
 	Qps *int `pulumi:"qps"`
-	// Specification. Valid values:
-	// * `opensearch.share.junior`: Entry-level.
-	// * `opensearch.share.common`: Shared universal.
-	// * `opensearch.share.compute`: Shared computing.
-	// * `opensearch.share.storage`: Shared storage type.
-	// * `opensearch.private.common`: Exclusive universal type.
-	// * `opensearch.private.compute`: Exclusive computing type.
-	// * `opensearch.private.storage`: Exclusive storage type
+	// Specification. Valid values: `opensearch.share.junior` (Entry-level), `opensearch.share.common` (Shared universal), `opensearch.share.compute` (Shared computing), `opensearch.share.storage` (Shared storage type), `opensearch.private.common` (Exclusive universal type), `opensearch.private.compute` (Exclusive computing type), `opensearch.private.storage` (Exclusive storage type).
 	Spec string `pulumi:"spec"`
 }
 
@@ -164,14 +157,7 @@ type AppGroupQuotaArgs struct {
 	DocSize pulumi.IntInput `pulumi:"docSize"`
 	// Search request. Unit: times/second.
 	Qps pulumi.IntPtrInput `pulumi:"qps"`
-	// Specification. Valid values:
-	// * `opensearch.share.junior`: Entry-level.
-	// * `opensearch.share.common`: Shared universal.
-	// * `opensearch.share.compute`: Shared computing.
-	// * `opensearch.share.storage`: Shared storage type.
-	// * `opensearch.private.common`: Exclusive universal type.
-	// * `opensearch.private.compute`: Exclusive computing type.
-	// * `opensearch.private.storage`: Exclusive storage type
+	// Specification. Valid values: `opensearch.share.junior` (Entry-level), `opensearch.share.common` (Shared universal), `opensearch.share.compute` (Shared computing), `opensearch.share.storage` (Shared storage type), `opensearch.private.common` (Exclusive universal type), `opensearch.private.compute` (Exclusive computing type), `opensearch.private.storage` (Exclusive storage type).
 	Spec pulumi.StringInput `pulumi:"spec"`
 }
 
@@ -267,14 +253,7 @@ func (o AppGroupQuotaOutput) Qps() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v AppGroupQuota) *int { return v.Qps }).(pulumi.IntPtrOutput)
 }
 
-// Specification. Valid values:
-// * `opensearch.share.junior`: Entry-level.
-// * `opensearch.share.common`: Shared universal.
-// * `opensearch.share.compute`: Shared computing.
-// * `opensearch.share.storage`: Shared storage type.
-// * `opensearch.private.common`: Exclusive universal type.
-// * `opensearch.private.compute`: Exclusive computing type.
-// * `opensearch.private.storage`: Exclusive storage type
+// Specification. Valid values: `opensearch.share.junior` (Entry-level), `opensearch.share.common` (Shared universal), `opensearch.share.compute` (Shared computing), `opensearch.share.storage` (Shared storage type), `opensearch.private.common` (Exclusive universal type), `opensearch.private.compute` (Exclusive computing type), `opensearch.private.storage` (Exclusive storage type).
 func (o AppGroupQuotaOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v AppGroupQuota) string { return v.Spec }).(pulumi.StringOutput)
 }
@@ -333,14 +312,7 @@ func (o AppGroupQuotaPtrOutput) Qps() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
-// Specification. Valid values:
-// * `opensearch.share.junior`: Entry-level.
-// * `opensearch.share.common`: Shared universal.
-// * `opensearch.share.compute`: Shared computing.
-// * `opensearch.share.storage`: Shared storage type.
-// * `opensearch.private.common`: Exclusive universal type.
-// * `opensearch.private.compute`: Exclusive computing type.
-// * `opensearch.private.storage`: Exclusive storage type
+// Specification. Valid values: `opensearch.share.junior` (Entry-level), `opensearch.share.common` (Shared universal), `opensearch.share.compute` (Shared computing), `opensearch.share.storage` (Shared storage type), `opensearch.private.common` (Exclusive universal type), `opensearch.private.compute` (Exclusive computing type), `opensearch.private.storage` (Exclusive storage type).
 func (o AppGroupQuotaPtrOutput) Spec() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AppGroupQuota) *string {
 		if v == nil {
@@ -351,57 +323,57 @@ func (o AppGroupQuotaPtrOutput) Spec() pulumi.StringPtrOutput {
 }
 
 type GetAppGroupsGroup struct {
-	// The ID of the App Group.
+	// (String) The ID of the App Group.
 	AppGroupId string `pulumi:"appGroupId"`
-	// Application Group Name.
+	// (String) Application Group Name.
 	AppGroupName string `pulumi:"appGroupName"`
-	// Billing model. Valid values:`computeResource` and `qps`.
+	// (Int) Billing model. Valid values:`computeResource` and `qps`.
 	ChargeWay int `pulumi:"chargeWay"`
-	// The commodity code.
+	// (String) The commodity code.
 	CommodityCode string `pulumi:"commodityCode"`
-	// The time of creation.
+	// (Int) The time of creation.
 	CreateTime int `pulumi:"createTime"`
-	// The version of Application Group Name.
+	// (String) The version of Application Group Name.
 	CurrentVersion string `pulumi:"currentVersion"`
-	// The description of the resource.
+	// (String) The description of the resource.
 	Description string `pulumi:"description"`
-	// Domain name.
+	// (String) Domain name.
 	Domain string `pulumi:"domain"`
-	// Expiration Time.
+	// (String) Expiration Time.
 	ExpireOn string `pulumi:"expireOn"`
-	// Coarse deployment ID.
+	// (Int) Coarse deployment ID.
 	FirstRankAlgoDeploymentId int `pulumi:"firstRankAlgoDeploymentId"`
-	// Whether the quota status is under approval. Valid status:
+	// (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
 	HasPendingQuotaReviewTask int `pulumi:"hasPendingQuotaReviewTask"`
-	// The resource ID in terraform of App Group. It is the same as `appGroupName`.
+	// (String) The resource ID in terraform of App Group. It is the same as `appGroupName`.
 	Id string `pulumi:"id"`
-	// The Instance ID.
+	// Instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+	// (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
 	LockMode string `pulumi:"lockMode"`
-	// Instance is automatically locked after expiration.
+	// (Int) Instance is automatically locked after expiration.
 	LockedByExpiration int `pulumi:"lockedByExpiration"`
-	// The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+	// (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
 	PaymentType string `pulumi:"paymentType"`
-	// Refine deployment ID in deployment.
+	// (Int) Refine deployment ID in deployment.
 	PendingSecondRankAlgoDeploymentId int `pulumi:"pendingSecondRankAlgoDeploymentId"`
-	// Unfinished order number.
+	// (String) Unfinished order number.
 	ProcessingOrderId string `pulumi:"processingOrderId"`
-	// Whether the production is completed. Valid values:
+	// (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
 	Produced int `pulumi:"produced"`
-	// The Project ID.
+	// (String) The Project ID.
 	ProjectId string `pulumi:"projectId"`
 	// Quota information.
 	Quotas []GetAppGroupsGroupQuota `pulumi:"quotas"`
-	// The Resource Group ID.
+	// Resource Group Id.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Refine deployment ID.
+	// (Int) Refine deployment ID.
 	SecondRankAlgoDeploymentId int `pulumi:"secondRankAlgoDeploymentId"`
-	// The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
+	// (String) The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
 	Status string `pulumi:"status"`
-	// The Switched time.
+	// (Int) The Switched time.
 	SwitchedTime int `pulumi:"switchedTime"`
-	// Application type. Valid Values: `standard`, `enhanced`.
+	// The Type of AppGroup. Valid values: `standard`,`enhanced`.
 	Type string `pulumi:"type"`
 }
 
@@ -417,57 +389,57 @@ type GetAppGroupsGroupInput interface {
 }
 
 type GetAppGroupsGroupArgs struct {
-	// The ID of the App Group.
+	// (String) The ID of the App Group.
 	AppGroupId pulumi.StringInput `pulumi:"appGroupId"`
-	// Application Group Name.
+	// (String) Application Group Name.
 	AppGroupName pulumi.StringInput `pulumi:"appGroupName"`
-	// Billing model. Valid values:`computeResource` and `qps`.
+	// (Int) Billing model. Valid values:`computeResource` and `qps`.
 	ChargeWay pulumi.IntInput `pulumi:"chargeWay"`
-	// The commodity code.
+	// (String) The commodity code.
 	CommodityCode pulumi.StringInput `pulumi:"commodityCode"`
-	// The time of creation.
+	// (Int) The time of creation.
 	CreateTime pulumi.IntInput `pulumi:"createTime"`
-	// The version of Application Group Name.
+	// (String) The version of Application Group Name.
 	CurrentVersion pulumi.StringInput `pulumi:"currentVersion"`
-	// The description of the resource.
+	// (String) The description of the resource.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Domain name.
+	// (String) Domain name.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// Expiration Time.
+	// (String) Expiration Time.
 	ExpireOn pulumi.StringInput `pulumi:"expireOn"`
-	// Coarse deployment ID.
+	// (Int) Coarse deployment ID.
 	FirstRankAlgoDeploymentId pulumi.IntInput `pulumi:"firstRankAlgoDeploymentId"`
-	// Whether the quota status is under approval. Valid status:
+	// (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
 	HasPendingQuotaReviewTask pulumi.IntInput `pulumi:"hasPendingQuotaReviewTask"`
-	// The resource ID in terraform of App Group. It is the same as `appGroupName`.
+	// (String) The resource ID in terraform of App Group. It is the same as `appGroupName`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Instance ID.
+	// Instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+	// (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
 	LockMode pulumi.StringInput `pulumi:"lockMode"`
-	// Instance is automatically locked after expiration.
+	// (Int) Instance is automatically locked after expiration.
 	LockedByExpiration pulumi.IntInput `pulumi:"lockedByExpiration"`
-	// The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+	// (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Refine deployment ID in deployment.
+	// (Int) Refine deployment ID in deployment.
 	PendingSecondRankAlgoDeploymentId pulumi.IntInput `pulumi:"pendingSecondRankAlgoDeploymentId"`
-	// Unfinished order number.
+	// (String) Unfinished order number.
 	ProcessingOrderId pulumi.StringInput `pulumi:"processingOrderId"`
-	// Whether the production is completed. Valid values:
+	// (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
 	Produced pulumi.IntInput `pulumi:"produced"`
-	// The Project ID.
+	// (String) The Project ID.
 	ProjectId pulumi.StringInput `pulumi:"projectId"`
 	// Quota information.
 	Quotas GetAppGroupsGroupQuotaArrayInput `pulumi:"quotas"`
-	// The Resource Group ID.
+	// Resource Group Id.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Refine deployment ID.
+	// (Int) Refine deployment ID.
 	SecondRankAlgoDeploymentId pulumi.IntInput `pulumi:"secondRankAlgoDeploymentId"`
-	// The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
+	// (String) The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The Switched time.
+	// (Int) The Switched time.
 	SwitchedTime pulumi.IntInput `pulumi:"switchedTime"`
-	// Application type. Valid Values: `standard`, `enhanced`.
+	// The Type of AppGroup. Valid values: `standard`,`enhanced`.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -522,102 +494,102 @@ func (o GetAppGroupsGroupOutput) ToGetAppGroupsGroupOutputWithContext(ctx contex
 	return o
 }
 
-// The ID of the App Group.
+// (String) The ID of the App Group.
 func (o GetAppGroupsGroupOutput) AppGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.AppGroupId }).(pulumi.StringOutput)
 }
 
-// Application Group Name.
+// (String) Application Group Name.
 func (o GetAppGroupsGroupOutput) AppGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.AppGroupName }).(pulumi.StringOutput)
 }
 
-// Billing model. Valid values:`computeResource` and `qps`.
+// (Int) Billing model. Valid values:`computeResource` and `qps`.
 func (o GetAppGroupsGroupOutput) ChargeWay() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.ChargeWay }).(pulumi.IntOutput)
 }
 
-// The commodity code.
+// (String) The commodity code.
 func (o GetAppGroupsGroupOutput) CommodityCode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.CommodityCode }).(pulumi.StringOutput)
 }
 
-// The time of creation.
+// (Int) The time of creation.
 func (o GetAppGroupsGroupOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.CreateTime }).(pulumi.IntOutput)
 }
 
-// The version of Application Group Name.
+// (String) The version of Application Group Name.
 func (o GetAppGroupsGroupOutput) CurrentVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.CurrentVersion }).(pulumi.StringOutput)
 }
 
-// The description of the resource.
+// (String) The description of the resource.
 func (o GetAppGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Domain name.
+// (String) Domain name.
 func (o GetAppGroupsGroupOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// Expiration Time.
+// (String) Expiration Time.
 func (o GetAppGroupsGroupOutput) ExpireOn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.ExpireOn }).(pulumi.StringOutput)
 }
 
-// Coarse deployment ID.
+// (Int) Coarse deployment ID.
 func (o GetAppGroupsGroupOutput) FirstRankAlgoDeploymentId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.FirstRankAlgoDeploymentId }).(pulumi.IntOutput)
 }
 
-// Whether the quota status is under approval. Valid status:
+// (Int) Whether the quota status is under approval. Valid values: `0` (normal), `1` (Approving).
 func (o GetAppGroupsGroupOutput) HasPendingQuotaReviewTask() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.HasPendingQuotaReviewTask }).(pulumi.IntOutput)
 }
 
-// The resource ID in terraform of App Group. It is the same as `appGroupName`.
+// (String) The resource ID in terraform of App Group. It is the same as `appGroupName`.
 func (o GetAppGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Instance ID.
+// Instance ID.
 func (o GetAppGroupsGroupOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
+// (String) Locked state. Valid status: `Unlock`,`LockByExpiration`,`ManualLock`.
 func (o GetAppGroupsGroupOutput) LockMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.LockMode }).(pulumi.StringOutput)
 }
 
-// Instance is automatically locked after expiration.
+// (Int) Instance is automatically locked after expiration.
 func (o GetAppGroupsGroupOutput) LockedByExpiration() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.LockedByExpiration }).(pulumi.IntOutput)
 }
 
-// The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
+// (String) The billing method of the resource. Valid values: `Subscription` and `PayAsYouGo`.
 func (o GetAppGroupsGroupOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Refine deployment ID in deployment.
+// (Int) Refine deployment ID in deployment.
 func (o GetAppGroupsGroupOutput) PendingSecondRankAlgoDeploymentId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.PendingSecondRankAlgoDeploymentId }).(pulumi.IntOutput)
 }
 
-// Unfinished order number.
+// (String) Unfinished order number.
 func (o GetAppGroupsGroupOutput) ProcessingOrderId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.ProcessingOrderId }).(pulumi.StringOutput)
 }
 
-// Whether the production is completed. Valid values:
+// (Int) Whether the production is completed. Valid values: `0` (producing), `1` (completed).
 func (o GetAppGroupsGroupOutput) Produced() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.Produced }).(pulumi.IntOutput)
 }
 
-// The Project ID.
+// (String) The Project ID.
 func (o GetAppGroupsGroupOutput) ProjectId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.ProjectId }).(pulumi.StringOutput)
 }
@@ -627,27 +599,27 @@ func (o GetAppGroupsGroupOutput) Quotas() GetAppGroupsGroupQuotaArrayOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) []GetAppGroupsGroupQuota { return v.Quotas }).(GetAppGroupsGroupQuotaArrayOutput)
 }
 
-// The Resource Group ID.
+// Resource Group Id.
 func (o GetAppGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Refine deployment ID.
+// (Int) Refine deployment ID.
 func (o GetAppGroupsGroupOutput) SecondRankAlgoDeploymentId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.SecondRankAlgoDeploymentId }).(pulumi.IntOutput)
 }
 
-// The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
+// (String) The status of the resource. Valid values: `producing`,`reviewPending`,`configPending`,`normal`,`frozen`.
 func (o GetAppGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The Switched time.
+// (Int) The Switched time.
 func (o GetAppGroupsGroupOutput) SwitchedTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) int { return v.SwitchedTime }).(pulumi.IntOutput)
 }
 
-// Application type. Valid Values: `standard`, `enhanced`.
+// The Type of AppGroup. Valid values: `standard`,`enhanced`.
 func (o GetAppGroupsGroupOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroup) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -673,18 +645,11 @@ func (o GetAppGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAppGroupsGroup
 }
 
 type GetAppGroupsGroupQuota struct {
-	// Computing resources. Unit: LCU.
+	// (String) Computing resources. Unit: LCU.
 	ComputeResource string `pulumi:"computeResource"`
-	// Storage Size. Unit: GB.
+	// (String) Storage Size. Unit: GB.
 	DocSize string `pulumi:"docSize"`
-	// Specification. Valid values:
-	// * `opensearch.share.junior`: Entry-level.
-	// * `opensearch.share.common`: Shared universal.
-	// * `opensearch.share.compute`: Shared computing.
-	// * `opensearch.share.storage`: Shared storage type.
-	// * `opensearch.private.common`: Exclusive universal type.
-	// * `opensearch.private.compute`: Exclusive computing type.
-	// * `opensearch.private.storage`: Exclusive storage type
+	// (String) Specification.
 	Spec string `pulumi:"spec"`
 }
 
@@ -700,18 +665,11 @@ type GetAppGroupsGroupQuotaInput interface {
 }
 
 type GetAppGroupsGroupQuotaArgs struct {
-	// Computing resources. Unit: LCU.
+	// (String) Computing resources. Unit: LCU.
 	ComputeResource pulumi.StringInput `pulumi:"computeResource"`
-	// Storage Size. Unit: GB.
+	// (String) Storage Size. Unit: GB.
 	DocSize pulumi.StringInput `pulumi:"docSize"`
-	// Specification. Valid values:
-	// * `opensearch.share.junior`: Entry-level.
-	// * `opensearch.share.common`: Shared universal.
-	// * `opensearch.share.compute`: Shared computing.
-	// * `opensearch.share.storage`: Shared storage type.
-	// * `opensearch.private.common`: Exclusive universal type.
-	// * `opensearch.private.compute`: Exclusive computing type.
-	// * `opensearch.private.storage`: Exclusive storage type
+	// (String) Specification.
 	Spec pulumi.StringInput `pulumi:"spec"`
 }
 
@@ -766,24 +724,17 @@ func (o GetAppGroupsGroupQuotaOutput) ToGetAppGroupsGroupQuotaOutputWithContext(
 	return o
 }
 
-// Computing resources. Unit: LCU.
+// (String) Computing resources. Unit: LCU.
 func (o GetAppGroupsGroupQuotaOutput) ComputeResource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroupQuota) string { return v.ComputeResource }).(pulumi.StringOutput)
 }
 
-// Storage Size. Unit: GB.
+// (String) Storage Size. Unit: GB.
 func (o GetAppGroupsGroupQuotaOutput) DocSize() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroupQuota) string { return v.DocSize }).(pulumi.StringOutput)
 }
 
-// Specification. Valid values:
-// * `opensearch.share.junior`: Entry-level.
-// * `opensearch.share.common`: Shared universal.
-// * `opensearch.share.compute`: Shared computing.
-// * `opensearch.share.storage`: Shared storage type.
-// * `opensearch.private.common`: Exclusive universal type.
-// * `opensearch.private.compute`: Exclusive computing type.
-// * `opensearch.private.storage`: Exclusive storage type
+// (String) Specification.
 func (o GetAppGroupsGroupQuotaOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAppGroupsGroupQuota) string { return v.Spec }).(pulumi.StringOutput)
 }

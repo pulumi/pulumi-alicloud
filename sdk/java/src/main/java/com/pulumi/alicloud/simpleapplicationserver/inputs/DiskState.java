@@ -17,14 +17,14 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
     public static final DiskState Empty = new DiskState();
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,14 +32,14 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Import(name="diskName")
     private @Nullable Output<String> diskName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<Output<String>> diskName() {
@@ -77,14 +77,14 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -136,7 +136,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskName The name of the resource.
+         * @param diskName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -168,7 +168,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param diskName The name of the resource.
+         * @param diskName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class DiskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource.
+         * @param regionId (String) The region ID of the resource.
          * 
          * @return builder
          * 

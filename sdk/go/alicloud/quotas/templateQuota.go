@@ -96,9 +96,9 @@ type TemplateQuota struct {
 	// The quota ID.
 	QuotaActionCode pulumi.StringOutput `pulumi:"quotaActionCode"`
 	// Type of quota. Value:
-	// - CommonQuota : Generic quota.
-	// - WhiteListLabel: Equity quota.
-	// - FlowControl:API rate quota.
+	// - `CommonQuota` : Generic quota.
+	// - `WhiteListLabel`: Equity quota.
+	// - `FlowControl`:API rate quota.
 	QuotaCategory pulumi.StringPtrOutput `pulumi:"quotaCategory"`
 }
 
@@ -162,9 +162,9 @@ type templateQuotaState struct {
 	// The quota ID.
 	QuotaActionCode *string `pulumi:"quotaActionCode"`
 	// Type of quota. Value:
-	// - CommonQuota : Generic quota.
-	// - WhiteListLabel: Equity quota.
-	// - FlowControl:API rate quota.
+	// - `CommonQuota` : Generic quota.
+	// - `WhiteListLabel`: Equity quota.
+	// - `FlowControl`:API rate quota.
 	QuotaCategory *string `pulumi:"quotaCategory"`
 }
 
@@ -190,9 +190,9 @@ type TemplateQuotaState struct {
 	// The quota ID.
 	QuotaActionCode pulumi.StringPtrInput
 	// Type of quota. Value:
-	// - CommonQuota : Generic quota.
-	// - WhiteListLabel: Equity quota.
-	// - FlowControl:API rate quota.
+	// - `CommonQuota` : Generic quota.
+	// - `WhiteListLabel`: Equity quota.
+	// - `FlowControl`:API rate quota.
 	QuotaCategory pulumi.StringPtrInput
 }
 
@@ -228,9 +228,9 @@ type templateQuotaArgs struct {
 	// The quota ID.
 	QuotaActionCode string `pulumi:"quotaActionCode"`
 	// Type of quota. Value:
-	// - CommonQuota : Generic quota.
-	// - WhiteListLabel: Equity quota.
-	// - FlowControl:API rate quota.
+	// - `CommonQuota` : Generic quota.
+	// - `WhiteListLabel`: Equity quota.
+	// - `FlowControl`:API rate quota.
 	QuotaCategory *string `pulumi:"quotaCategory"`
 }
 
@@ -257,9 +257,9 @@ type TemplateQuotaArgs struct {
 	// The quota ID.
 	QuotaActionCode pulumi.StringInput
 	// Type of quota. Value:
-	// - CommonQuota : Generic quota.
-	// - WhiteListLabel: Equity quota.
-	// - FlowControl:API rate quota.
+	// - `CommonQuota` : Generic quota.
+	// - `WhiteListLabel`: Equity quota.
+	// - `FlowControl`:API rate quota.
 	QuotaCategory pulumi.StringPtrInput
 }
 
@@ -395,9 +395,9 @@ func (o TemplateQuotaOutput) QuotaActionCode() pulumi.StringOutput {
 }
 
 // Type of quota. Value:
-// - CommonQuota : Generic quota.
-// - WhiteListLabel: Equity quota.
-// - FlowControl:API rate quota.
+// - `CommonQuota` : Generic quota.
+// - `WhiteListLabel`: Equity quota.
+// - `FlowControl`:API rate quota.
 func (o TemplateQuotaOutput) QuotaCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TemplateQuota) pulumi.StringPtrOutput { return v.QuotaCategory }).(pulumi.StringPtrOutput)
 }

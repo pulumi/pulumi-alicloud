@@ -110,14 +110,14 @@ public class ReplicationVault extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The encryption type of the backup vault.
+     * The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      * 
      */
     @Export(name="encryptType", refs={String.class}, tree="[0]")
     private Output<String> encryptType;
 
     /**
-     * @return The encryption type of the backup vault.
+     * @return The encryption type of the backup vault. Valid values: `HBR_PRIVATE`, `KMS`.
      * 
      */
     public Output<String> encryptType() {
@@ -138,14 +138,14 @@ public class ReplicationVault extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsKeyId);
     }
     /**
-     * RegionId
+     * (String) RegionId
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return RegionId
+     * @return (String) RegionId
      * 
      */
     public Output<String> regionId() {
@@ -180,14 +180,14 @@ public class ReplicationVault extends com.pulumi.resources.CustomResource {
         return this.replicationSourceVaultId;
     }
     /**
-     * The status of the mirror backup vault.
+     * (String) The status of the mirror backup vault.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the mirror backup vault.
+     * @return (String) The status of the mirror backup vault.
      * 
      */
     public Output<String> status() {
@@ -208,14 +208,20 @@ public class ReplicationVault extends com.pulumi.resources.CustomResource {
         return this.vaultName;
     }
     /**
-     * Backup Vault Storage Class
+     * The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     * 
+     * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      * 
      */
     @Export(name="vaultStorageClass", refs={String.class}, tree="[0]")
     private Output<String> vaultStorageClass;
 
     /**
-     * @return Backup Vault Storage Class
+     * @return The storage class of the backup vault. Supported values:
+     * - `STANDARD`: Standard storage.
+     * 
+     * &gt; **NOTE:** The API description states that `STANDARD` is the only supported storage class.
      * 
      */
     public Output<String> vaultStorageClass() {

@@ -60,7 +60,7 @@ type GetConfigurationRecordersResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id         string  `pulumi:"id"`
 	OutputFile *string `pulumi:"outputFile"`
-	// A list of Config Configuration Recorders. Each element contains the following attributes:
+	// A list of Config Configuration Recorders.
 	Recorders []GetConfigurationRecordersRecorder `pulumi:"recorders"`
 }
 
@@ -103,7 +103,7 @@ func (o GetConfigurationRecordersResultOutput) OutputFile() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetConfigurationRecordersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Configuration Recorders. Each element contains the following attributes:
+// A list of Config Configuration Recorders.
 func (o GetConfigurationRecordersResultOutput) Recorders() GetConfigurationRecordersRecorderArrayOutput {
 	return o.ApplyT(func(v GetConfigurationRecordersResult) []GetConfigurationRecordersRecorder { return v.Recorders }).(GetConfigurationRecordersRecorderArrayOutput)
 }

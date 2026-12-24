@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Hbase.Outputs
     public sealed class GetInstanceTypesMasterInstanceTypeResult
     {
         /// <summary>
-        /// Cpu size of the instance type.
+        /// (Int) Cpu size of the instance type.
         /// </summary>
         public readonly int CpuSize;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Hbase.Outputs
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// Mem size of the instance type.
+        /// (Int) Mem size of the instance type.
         /// </summary>
         public readonly int MemSize;
 

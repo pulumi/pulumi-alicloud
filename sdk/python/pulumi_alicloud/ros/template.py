@@ -21,21 +21,31 @@ class TemplateArgs:
     def __init__(__self__, *,
                  template_name: pulumi.Input[_builtins.str],
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 rotate_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  template_body: pulumi.Input[Optional[_builtins.str]] = None,
                  template_url: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a Template resource.
 
-        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         :param pulumi.Input[_builtins.str] description: The description of the template. The description can be up to 256 characters in length.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
+        :param pulumi.Input[_builtins.str] rotate_strategy: The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+               - `None`: reports an error when the number of template versions reaches the upper limit.
+               - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+               
+               > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+               
+               > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
-        :param pulumi.Input[_builtins.str] template_url: The template url.
+        :param pulumi.Input[_builtins.str] template_url: The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `template_body` and `template_url` parameters, but you cannot specify both of them.
         """
         pulumi.set(__self__, "template_name", template_name)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if rotate_strategy is not None:
+            pulumi.set(__self__, "rotate_strategy", rotate_strategy)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if template_body is not None:
@@ -47,7 +57,7 @@ class TemplateArgs:
     @pulumi.getter(name="templateName")
     def template_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         """
         return pulumi.get(self, "template_name")
 
@@ -68,10 +78,28 @@ class TemplateArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="rotateStrategy")
+    def rotate_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+        - `None`: reports an error when the number of template versions reaches the upper limit.
+        - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+
+        > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        """
+        return pulumi.get(self, "rotate_strategy")
+
+    @rotate_strategy.setter
+    def rotate_strategy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rotate_strategy", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A mapping of tags to assign to the resource.
+        The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+
+        > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         """
         return pulumi.get(self, "tags")
 
@@ -95,7 +123,7 @@ class TemplateArgs:
     @pulumi.getter(name="templateUrl")
     def template_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The template url.
+        The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `template_body` and `template_url` parameters, but you cannot specify both of them.
         """
         return pulumi.get(self, "template_url")
 
@@ -108,6 +136,7 @@ class TemplateArgs:
 class _TemplateState:
     def __init__(__self__, *,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 rotate_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  template_body: pulumi.Input[Optional[_builtins.str]] = None,
                  template_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -116,13 +145,22 @@ class _TemplateState:
         Input properties used for looking up and filtering Template resources.
 
         :param pulumi.Input[_builtins.str] description: The description of the template. The description can be up to 256 characters in length.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
+        :param pulumi.Input[_builtins.str] rotate_strategy: The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+               - `None`: reports an error when the number of template versions reaches the upper limit.
+               - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+               
+               > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+               
+               > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
-        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] template_url: The template url.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+        :param pulumi.Input[_builtins.str] template_url: The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `template_body` and `template_url` parameters, but you cannot specify both of them.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if rotate_strategy is not None:
+            pulumi.set(__self__, "rotate_strategy", rotate_strategy)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if template_body is not None:
@@ -145,10 +183,28 @@ class _TemplateState:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="rotateStrategy")
+    def rotate_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+        - `None`: reports an error when the number of template versions reaches the upper limit.
+        - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+
+        > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        """
+        return pulumi.get(self, "rotate_strategy")
+
+    @rotate_strategy.setter
+    def rotate_strategy(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "rotate_strategy", value)
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        A mapping of tags to assign to the resource.
+        The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+
+        > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         """
         return pulumi.get(self, "tags")
 
@@ -172,7 +228,7 @@ class _TemplateState:
     @pulumi.getter(name="templateName")
     def template_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         """
         return pulumi.get(self, "template_name")
 
@@ -184,7 +240,7 @@ class _TemplateState:
     @pulumi.getter(name="templateUrl")
     def template_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The template url.
+        The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `template_body` and `template_url` parameters, but you cannot specify both of them.
         """
         return pulumi.get(self, "template_url")
 
@@ -200,6 +256,7 @@ class Template(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 rotate_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  template_body: pulumi.Input[Optional[_builtins.str]] = None,
                  template_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -210,7 +267,7 @@ class Template(pulumi.CustomResource):
 
         For information about ROS Template and how to use it, see [What is Template](https://www.alibabacloud.com/help/en/doc-detail/141851.htm).
 
-        > **NOTE:** Available in v1.108.0+.
+        > **NOTE:** Available since v1.108.0+.
 
         ## Example Usage
 
@@ -222,10 +279,25 @@ class Template(pulumi.CustomResource):
 
         example = alicloud.ros.Template("example",
             template_name="example_value",
-            template_body=\"\"\"    {
-            \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
-            }
+            template_body=\"\"\"{
+         \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+        }
         \"\"\")
+        ```
+
+        Rotate old template versions when the version limit is reached
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        rotate = alicloud.ros.Template("rotate",
+            template_name="tf-example-rotate",
+            template_body=\"\"\"{
+         \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+        }
+        \"\"\",
+            rotate_strategy="DeleteOldestNonSharedVersionWhenLimitExceeded")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -242,10 +314,17 @@ class Template(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the template. The description can be up to 256 characters in length.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
+        :param pulumi.Input[_builtins.str] rotate_strategy: The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+               - `None`: reports an error when the number of template versions reaches the upper limit.
+               - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+               
+               > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+               
+               > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
-        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] template_url: The template url.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+        :param pulumi.Input[_builtins.str] template_url: The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `template_body` and `template_url` parameters, but you cannot specify both of them.
         """
         ...
     @overload
@@ -258,7 +337,7 @@ class Template(pulumi.CustomResource):
 
         For information about ROS Template and how to use it, see [What is Template](https://www.alibabacloud.com/help/en/doc-detail/141851.htm).
 
-        > **NOTE:** Available in v1.108.0+.
+        > **NOTE:** Available since v1.108.0+.
 
         ## Example Usage
 
@@ -270,10 +349,25 @@ class Template(pulumi.CustomResource):
 
         example = alicloud.ros.Template("example",
             template_name="example_value",
-            template_body=\"\"\"    {
-            \\t\\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
-            }
+            template_body=\"\"\"{
+         \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+        }
         \"\"\")
+        ```
+
+        Rotate old template versions when the version limit is reached
+
+        ```python
+        import pulumi
+        import pulumi_alicloud as alicloud
+
+        rotate = alicloud.ros.Template("rotate",
+            template_name="tf-example-rotate",
+            template_body=\"\"\"{
+         \\"ROSTemplateFormatVersion\\": \\"2015-09-01\\"
+        }
+        \"\"\",
+            rotate_strategy="DeleteOldestNonSharedVersionWhenLimitExceeded")
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -303,6 +397,7 @@ class Template(pulumi.CustomResource):
                  resource_name: str,
                  opts: Optional[pulumi.ResourceOptions] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 rotate_strategy: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  template_body: pulumi.Input[Optional[_builtins.str]] = None,
                  template_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -317,6 +412,7 @@ class Template(pulumi.CustomResource):
             __props__ = TemplateArgs.__new__(TemplateArgs)
 
             __props__.__dict__["description"] = description
+            __props__.__dict__["rotate_strategy"] = rotate_strategy
             __props__.__dict__["tags"] = tags
             __props__.__dict__["template_body"] = template_body
             if template_name is None and not opts.urn:
@@ -334,6 +430,7 @@ class Template(pulumi.CustomResource):
             id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            rotate_strategy: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             template_body: pulumi.Input[Optional[_builtins.str]] = None,
             template_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -346,16 +443,24 @@ class Template(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the template. The description can be up to 256 characters in length.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
+        :param pulumi.Input[_builtins.str] rotate_strategy: The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+               - `None`: reports an error when the number of template versions reaches the upper limit.
+               - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+               
+               > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+               
+               > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         :param pulumi.Input[_builtins.str] template_body: The structure that contains the template body. The template body must be 1 to 524,288 bytes in length.  If the length of the template body is longer than required, we recommend that you add parameters to the HTTP POST request body to avoid request failures due to excessive length of URLs.  You must specify one of the TemplateBody and TemplateURL parameters, but you cannot specify both of them.
-        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
-        :param pulumi.Input[_builtins.str] template_url: The template url.
+        :param pulumi.Input[_builtins.str] template_name: The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+        :param pulumi.Input[_builtins.str] template_url: The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `template_body` and `template_url` parameters, but you cannot specify both of them.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
         __props__ = _TemplateState.__new__(_TemplateState)
 
         __props__.__dict__["description"] = description
+        __props__.__dict__["rotate_strategy"] = rotate_strategy
         __props__.__dict__["tags"] = tags
         __props__.__dict__["template_body"] = template_body
         __props__.__dict__["template_name"] = template_name
@@ -366,12 +471,14 @@ class Template(pulumi.CustomResource):
     def exists(id: pulumi.Input[str],
             opts: Optional[pulumi.ResourceOptions] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            rotate_strategy: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             template_body: pulumi.Input[Optional[_builtins.str]] = None,
             template_name: pulumi.Input[Optional[_builtins.str]] = None,
             template_url: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["description"] = description
+        __props__["rotateStrategy"] = rotate_strategy
         __props__["tags"] = tags
         __props__["templateBody"] = template_body
         __props__["templateName"] = template_name
@@ -387,10 +494,24 @@ class Template(pulumi.CustomResource):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="rotateStrategy")
+    def rotate_strategy(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The rotation strategy of template versions. It takes effect only when the template is updated and the number of template versions reaches the upper limit. Defaults to `None`. Valid values:
+        - `None`: reports an error when the number of template versions reaches the upper limit.
+        - `DeleteOldestNonSharedVersionWhenLimitExceeded`: rotates and deletes the oldest unshared template versions when the number of template versions reaches the upper limit.
+
+        > **NOTE:** If all template versions are shared, the rotation fails. The latest version is never rotated and deleted. This parameter is only sent in the UpdateTemplate request when you update the template and is not returned by the API and must be manually configured after import.
+        """
+        return pulumi.get(self, "rotate_strategy")
+
+    @_builtins.property
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        A mapping of tags to assign to the resource.
+        The tags of the template. You can specify at most 20 tags. Each tag key or value can be up to 128 characters in length, cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+
+        > **NOTE:** The tags are assigned in a separate request after the template is created. If the tags are invalid or exceed the limit, the apply fails after the template has been created and the resource is marked as tainted. These limits are not validated during plan.
         """
         return pulumi.get(self, "tags")
 
@@ -406,7 +527,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="templateName")
     def template_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the template. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        The name of the template. The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         """
         return pulumi.get(self, "template_name")
 
@@ -414,7 +535,7 @@ class Template(pulumi.CustomResource):
     @pulumi.getter(name="templateUrl")
     def template_url(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The template url.
+        The URL of the file that contains the template body. The URL must point to a template hosted on a web server (HTTP or HTTPS) or in an Object Storage Service (OSS) bucket, such as `oss://ros/template/demo` or `oss://ros/template/demo?RegionId=cn-hangzhou`. The URL must be 1 to 1024 bytes in length. If the OSS region is not specified in the URL, the region of the resource is used. You must specify one of the `template_body` and `template_url` parameters, but you cannot specify both of them.
         """
         return pulumi.get(self, "template_url")
 

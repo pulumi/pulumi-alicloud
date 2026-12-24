@@ -198,7 +198,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> ComputeSpotStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        /// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
         /// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
         /// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
         /// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -219,7 +219,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the nodes.
+        /// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         /// </summary>
         [Output("ecsChargeType")]
         public Output<string> EcsChargeType { get; private set; } = null!;
@@ -231,7 +231,9 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string> EhpcVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the high availability feature. Default value: `False`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        /// Specifies whether to enable the high availability feature. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         /// </summary>
         [Output("haEnable")]
         public Output<bool> HaEnable { get; private set; } = null!;
@@ -267,7 +269,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> JobQueue { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the AccessKey pair.
+        /// The name of the AccessKey pair. At least one of `KeyPairName` and `Password` must be specified.
         /// </summary>
         [Output("keyPairName")]
         public Output<string?> KeyPairName { get; private set; } = null!;
@@ -285,7 +287,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string> LoginInstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The number of the management nodes. Valid values: 1 and 2.
+        /// The number of the management nodes. Valid values: `1` and `2`.
         /// </summary>
         [Output("managerCount")]
         public Output<int> ManagerCount { get; private set; } = null!;
@@ -318,7 +320,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        /// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
@@ -401,7 +403,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string?> SecurityGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -449,7 +451,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Output<string> VolumeMountpoint { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        /// The type of the protocol that is used by the file system. Valid values: `Nfs`, `Smb`.
         /// </summary>
         [Output("volumeProtocol")]
         public Output<string> VolumeProtocol { get; private set; } = null!;
@@ -634,7 +636,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? ComputeSpotStrategy { get; set; }
 
         /// <summary>
-        /// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        /// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
         /// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
         /// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
         /// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -655,7 +657,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The billing method of the nodes.
+        /// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         /// </summary>
         [Input("ecsChargeType")]
         public Input<string>? EcsChargeType { get; set; }
@@ -667,7 +669,9 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? EhpcVersion { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the high availability feature. Default value: `False`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        /// Specifies whether to enable the high availability feature. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         /// </summary>
         [Input("haEnable")]
         public Input<bool>? HaEnable { get; set; }
@@ -703,7 +707,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? JobQueue { get; set; }
 
         /// <summary>
-        /// The name of the AccessKey pair.
+        /// The name of the AccessKey pair. At least one of `KeyPairName` and `Password` must be specified.
         /// </summary>
         [Input("keyPairName")]
         public Input<string>? KeyPairName { get; set; }
@@ -721,7 +725,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string> LoginInstanceType { get; set; } = null!;
 
         /// <summary>
-        /// The number of the management nodes. Valid values: 1 and 2.
+        /// The number of the management nodes. Valid values: `1` and `2`.
         /// </summary>
         [Input("managerCount")]
         public Input<int>? ManagerCount { get; set; }
@@ -764,7 +768,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        /// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -901,7 +905,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? VolumeMountpoint { get; set; }
 
         /// <summary>
-        /// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        /// The type of the protocol that is used by the file system. Valid values: `Nfs`, `Smb`.
         /// </summary>
         [Input("volumeProtocol")]
         public Input<string>? VolumeProtocol { get; set; }
@@ -1044,7 +1048,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? ComputeSpotStrategy { get; set; }
 
         /// <summary>
-        /// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: Standard.
+        /// The mode in which the cluster is deployed. Valid values: `Standard`, `Simple`, `Tiny`. Default value: `Standard`.
         /// - `Standard`: An account node, a scheduling node, a logon node, and multiple compute nodes are separately deployed.
         /// - `Simple`: A management node, a logon node, and multiple compute nodes are deployed. The management node consists of an account node and a scheduling node. The logon node and compute nodes are separately deployed.
         /// - `Tiny`: A management node and multiple compute nodes are deployed. The management node consists of an account node, a scheduling node, and a logon node. The compute nodes are separately deployed.
@@ -1065,7 +1069,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The billing method of the nodes.
+        /// The billing method of the nodes. Valid values: `PostPaid`, `PrePaid`.
         /// </summary>
         [Input("ecsChargeType")]
         public Input<string>? EcsChargeType { get; set; }
@@ -1077,7 +1081,9 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? EhpcVersion { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the high availability feature. Default value: `False`.  **Note:** If high availability is enabled, a primary management node and a secondary management node are used.
+        /// Specifies whether to enable the high availability feature. Default value: `False`.
+        /// 
+        /// &gt; **NOTE:** If high availability is enabled, a primary management node and a secondary management node are used.
         /// </summary>
         [Input("haEnable")]
         public Input<bool>? HaEnable { get; set; }
@@ -1113,7 +1119,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? JobQueue { get; set; }
 
         /// <summary>
-        /// The name of the AccessKey pair.
+        /// The name of the AccessKey pair. At least one of `KeyPairName` and `Password` must be specified.
         /// </summary>
         [Input("keyPairName")]
         public Input<string>? KeyPairName { get; set; }
@@ -1131,7 +1137,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? LoginInstanceType { get; set; }
 
         /// <summary>
-        /// The number of the management nodes. Valid values: 1 and 2.
+        /// The number of the management nodes. Valid values: `1` and `2`.
         /// </summary>
         [Input("managerCount")]
         public Input<int>? ManagerCount { get; set; }
@@ -1174,7 +1180,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The unit of the subscription duration. Valid values: `Year`, `Month`, `Hour`. Default value: `Month`.
+        /// The unit of the subscription duration. Valid values: `Hour`, `Month`, `Week`, `Year`. Default value: `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -1269,7 +1275,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? SecurityGroupName { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -1317,7 +1323,7 @@ namespace Pulumi.AliCloud.Ehpc
         public Input<string>? VolumeMountpoint { get; set; }
 
         /// <summary>
-        /// The type of the protocol that is used by the file system. Valid values: `NFS`, `SMB`. Default value: `NFS`.
+        /// The type of the protocol that is used by the file system. Valid values: `Nfs`, `Smb`.
         /// </summary>
         [Input("volumeProtocol")]
         public Input<string>? VolumeProtocol { get; set; }

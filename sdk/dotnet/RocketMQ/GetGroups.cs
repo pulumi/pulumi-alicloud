@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// <summary>
         /// This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.53.0+
+        /// &gt; **NOTE:** Available since v1.53.0.
         /// 
         /// ## Example Usage
         /// 
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// <summary>
         /// This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.53.0+
+        /// &gt; **NOTE:** Available since v1.53.0.
         /// 
         /// ## Example Usage
         /// 
@@ -110,7 +110,7 @@ namespace Pulumi.AliCloud.RocketMQ
         /// <summary>
         /// This data source provides a list of ONS Groups in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.53.0+
+        /// &gt; **NOTE:** Available since v1.53.0.
         /// 
         /// ## Example Usage
         /// 
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.RocketMQ
         private List<string>? _ids;
 
         /// <summary>
-        /// A list of group names.
+        /// A list of group IDs to filter results.
         /// </summary>
         public List<string> Ids
         {
@@ -189,6 +189,9 @@ namespace Pulumi.AliCloud.RocketMQ
         [Input("instanceId", required: true)]
         public string InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// A regex string to filter results by the group name.
+        /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
 
@@ -234,7 +237,7 @@ namespace Pulumi.AliCloud.RocketMQ
         private InputList<string>? _ids;
 
         /// <summary>
-        /// A list of group names.
+        /// A list of group IDs to filter results.
         /// </summary>
         public InputList<string> Ids
         {
@@ -248,6 +251,9 @@ namespace Pulumi.AliCloud.RocketMQ
         [Input("instanceId", required: true)]
         public Input<string> InstanceId { get; set; } = null!;
 
+        /// <summary>
+        /// A regex string to filter results by the group name.
+        /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
 
@@ -281,11 +287,11 @@ namespace Pulumi.AliCloud.RocketMQ
     {
         public readonly string? GroupIdRegex;
         /// <summary>
-        /// Specify the protocol applicable to the created Group ID.
+        /// (String) Specify the protocol applicable to the created Group ID.
         /// </summary>
         public readonly string? GroupType;
         /// <summary>
-        /// A list of groups. Each element contains the following attributes:
+        /// A list of groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGroupsGroupResult> Groups;
         /// <summary>
@@ -293,15 +299,21 @@ namespace Pulumi.AliCloud.RocketMQ
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of group names.
+        /// (List) A list of group names.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) ID of the ONS Instance that owns the group.
+        /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of group names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A map of tags assigned to the Ons group.
+        /// (Map) A map of tags assigned to the Ons group.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

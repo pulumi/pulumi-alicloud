@@ -73,7 +73,7 @@ type GetJobTemplatesResult struct {
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Ehpc Job Templates. Each element contains the following attributes:
+	// A list of Ehpc Job Templates.
 	Templates []GetJobTemplatesTemplate `pulumi:"templates"`
 }
 
@@ -122,7 +122,7 @@ func (o GetJobTemplatesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetJobTemplatesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ehpc Job Templates. Each element contains the following attributes:
+// A list of Ehpc Job Templates.
 func (o GetJobTemplatesResultOutput) Templates() GetJobTemplatesTemplateArrayOutput {
 	return o.ApplyT(func(v GetJobTemplatesResult) []GetJobTemplatesTemplate { return v.Templates }).(GetJobTemplatesTemplateArrayOutput)
 }

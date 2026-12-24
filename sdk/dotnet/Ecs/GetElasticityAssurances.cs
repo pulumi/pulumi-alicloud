@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides Ecs Elasticity Assurance available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -47,7 +47,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides Ecs Elasticity Assurance available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.Ecs
         /// <summary>
         /// This data source provides Ecs Elasticity Assurance available to the user.
         /// 
-        /// &gt; **NOTE:** Available in 1.196.0+
+        /// &gt; **NOTE:** Available since v1.196.0
         /// 
         /// ## Example Usage
         /// 
@@ -241,7 +241,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class GetElasticityAssurancesResult
     {
         /// <summary>
-        /// A list of Elasticity Assurance Entries. Each element contains the following attributes:
+        /// A list of Elasticity Assurance Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetElasticityAssurancesAssuranceResult> Assurances;
         /// <summary>
@@ -249,21 +249,21 @@ namespace Pulumi.AliCloud.Ecs
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Elasticity Assurance IDs.
+        /// (List) A list of Elasticity Assurance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         public readonly ImmutableArray<string> PrivatePoolOptionsIds;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
+        /// (String) The status of flexible guarantee services. Possible values:-Preparing: in preparation.-Prepared: to take effect.-Active: in effect.-Released: Released.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A mapping of tags to assign to the Capacity Reservation.
+        /// (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

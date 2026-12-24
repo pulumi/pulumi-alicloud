@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available in 1.36.0+.
+ * > **NOTE:** Available since v1.36.0+.
  *
  * ## Example Usage
  *
@@ -19,22 +19,14 @@ import * as utilities from "../utilities";
  *
  * const fooCommonBandwithPackage = new alicloud.vpc.CommonBandwithPackage("foo", {
  *     bandwidth: "2",
- *     name: "tf-testAccCommonBandwidthPackage",
- *     description: "tf-testAcc-CommonBandwidthPackage",
+ *     name: "tf-exampleCommonBandwidthPackage",
+ *     description: "tf-exampleCommonBandwidthPackage",
  * });
  * const foo = alicloud.vpc.getCommonBandwidthPackagesOutput({
- *     nameRegex: "^tf-testAcc.*",
+ *     nameRegex: "^tf-example.*",
  *     ids: [fooCommonBandwithPackage.id],
  * });
  * ```
- *
- * ## Public ip addresses Block
- *
- *   The public ip addresses mapping supports the following:
- *
- *   * `ipAddress`   - The address of the EIP.
- *   * `allocationId` - The ID of the EIP instance.
- *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
  */
 export function getCommonBandwidthPackages(args?: GetCommonBandwidthPackagesArgs, opts?: pulumi.InvokeOptions): Promise<GetCommonBandwidthPackagesResult> {
     args = args || {};
@@ -94,7 +86,7 @@ export interface GetCommonBandwidthPackagesArgs {
  */
 export interface GetCommonBandwidthPackagesResult {
     /**
-     * The name of bandwidth package.
+     * (String) The name of bandwidth package.
      */
     readonly bandwidthPackageName?: string;
     readonly dryRun?: boolean;
@@ -103,33 +95,33 @@ export interface GetCommonBandwidthPackagesResult {
      */
     readonly id: string;
     /**
-     * (Optional) A list of Common Bandwidth Packages IDs.
+     * (Optional, List) A list of Common Bandwidth Packages IDs.
      */
     readonly ids: string[];
     readonly includeReservationData?: boolean;
     readonly nameRegex?: string;
     /**
-     * A list of Common Bandwidth Packages names.
+     * (List) A list of Common Bandwidth Packages names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of Common Bandwidth Packages. Each element contains the following attributes:
+     * A list of Common Bandwidth Packages.
      */
     readonly packages: outputs.vpc.GetCommonBandwidthPackagesPackage[];
     /**
-     * The Id of resource group which the common bandwidth package belongs.
+     * (String) The Id of resource group which the common bandwidth package belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * Status of the Common Bandwidth Package.
+     * (String) Status of the Common Bandwidth Package.
      */
     readonly status?: string;
 }
 /**
  * This data source provides a list of Common Bandwidth Packages owned by an Alibaba Cloud account.
  *
- * > **NOTE:** Available in 1.36.0+.
+ * > **NOTE:** Available since v1.36.0+.
  *
  * ## Example Usage
  *
@@ -139,22 +131,14 @@ export interface GetCommonBandwidthPackagesResult {
  *
  * const fooCommonBandwithPackage = new alicloud.vpc.CommonBandwithPackage("foo", {
  *     bandwidth: "2",
- *     name: "tf-testAccCommonBandwidthPackage",
- *     description: "tf-testAcc-CommonBandwidthPackage",
+ *     name: "tf-exampleCommonBandwidthPackage",
+ *     description: "tf-exampleCommonBandwidthPackage",
  * });
  * const foo = alicloud.vpc.getCommonBandwidthPackagesOutput({
- *     nameRegex: "^tf-testAcc.*",
+ *     nameRegex: "^tf-example.*",
  *     ids: [fooCommonBandwithPackage.id],
  * });
  * ```
- *
- * ## Public ip addresses Block
- *
- *   The public ip addresses mapping supports the following:
- *
- *   * `ipAddress`   - The address of the EIP.
- *   * `allocationId` - The ID of the EIP instance.
- *   * `bandwidthPackageIpRelationStatus` - The IP relation status of bandwidth package.
  */
 export function getCommonBandwidthPackagesOutput(args?: GetCommonBandwidthPackagesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetCommonBandwidthPackagesResult> {
     args = args || {};

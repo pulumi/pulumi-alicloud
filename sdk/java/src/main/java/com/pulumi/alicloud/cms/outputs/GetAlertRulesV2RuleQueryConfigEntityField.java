@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetAlertRulesV2RuleQueryConfigEntityField {
     /**
-     * @return The entity filter field name.
+     * @return (String) The entity filter field name.
      * 
      */
     private String field;
     /**
-     * @return Label value.
+     * @return (String, Available since 待发布) Label value.
      * 
      */
     private String value;
 
     private GetAlertRulesV2RuleQueryConfigEntityField() {}
     /**
-     * @return The entity filter field name.
+     * @return (String) The entity filter field name.
      * 
      */
     public String field() {
         return this.field;
     }
     /**
-     * @return Label value.
+     * @return (String, Available since 待发布) Label value.
      * 
      */
     public String value() {

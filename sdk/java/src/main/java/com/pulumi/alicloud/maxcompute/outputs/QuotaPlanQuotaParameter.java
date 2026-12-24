@@ -20,12 +20,12 @@ public final class QuotaPlanQuotaParameter {
      */
     private Integer elasticReservedCu;
     /**
-     * @return The value of maxCU in Reserved CUs.
+     * @return (Int) The value of maxCU in Reserved CUs.
      * 
      */
     private @Nullable Integer maxCu;
     /**
-     * @return The value of minCU in Reserved CUs.
+     * @return (Int) The value of minCU in Reserved CUs.
      * 
      */
     private @Nullable Integer minCu;
@@ -41,14 +41,14 @@ public final class QuotaPlanQuotaParameter {
         return this.elasticReservedCu;
     }
     /**
-     * @return The value of maxCU in Reserved CUs.
+     * @return (Int) The value of maxCU in Reserved CUs.
      * 
      */
     public Optional<Integer> maxCu() {
         return Optional.ofNullable(this.maxCu);
     }
     /**
-     * @return The value of minCU in Reserved CUs.
+     * @return (Int) The value of minCU in Reserved CUs.
      * 
      */
     public Optional<Integer> minCu() {

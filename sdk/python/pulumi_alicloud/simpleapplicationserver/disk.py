@@ -83,11 +83,11 @@ class _DiskState:
         """
         Input properties used for looking up and filtering Disk resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] disk_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] disk_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.int] disk_size: disk size
         :param pulumi.Input[_builtins.str] instance_id: instance id
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] remark: Note information.
         """
         if create_time is not None:
@@ -107,7 +107,7 @@ class _DiskState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -119,7 +119,7 @@ class _DiskState:
     @pulumi.getter(name="diskName")
     def disk_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "disk_name")
 
@@ -155,7 +155,7 @@ class _DiskState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -360,11 +360,11 @@ class Disk(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource.
-        :param pulumi.Input[_builtins.str] disk_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource.
+        :param pulumi.Input[_builtins.str] disk_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.int] disk_size: disk size
         :param pulumi.Input[_builtins.str] instance_id: instance id
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource.
         :param pulumi.Input[_builtins.str] remark: Note information.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -401,7 +401,7 @@ class Disk(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -409,7 +409,7 @@ class Disk(pulumi.CustomResource):
     @pulumi.getter(name="diskName")
     def disk_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "disk_name")
 
@@ -433,7 +433,7 @@ class Disk(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 

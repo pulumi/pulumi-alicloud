@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetCallerIdentityResult {
     /**
-     * @return Account ID.
+     * @return (String) Account ID.
      * 
      */
     private String accountId;
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the user making the call.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the user making the call.
      * 
      */
     private String arn;
@@ -26,21 +26,21 @@ public final class GetCallerIdentityResult {
      */
     private String id;
     /**
-     * @return The type of the princiapal. RAMUser for users.
+     * @return (String) The type of the princiapal. RAMUser for users.
      * 
      */
     private String identityType;
 
     private GetCallerIdentityResult() {}
     /**
-     * @return Account ID.
+     * @return (String) Account ID.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the user making the call.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the user making the call.
      * 
      */
     public String arn() {
@@ -54,7 +54,7 @@ public final class GetCallerIdentityResult {
         return this.id;
     }
     /**
-     * @return The type of the princiapal. RAMUser for users.
+     * @return (String) The type of the princiapal. RAMUser for users.
      * 
      */
     public String identityType() {

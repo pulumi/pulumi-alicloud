@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides metadata of kubernetes cluster addons.
         /// 
-        /// &gt; **NOTE:** Available in 1.166.0+.
+        /// &gt; **NOTE:** Available since v1.166.0.
         /// 
         /// ## Example Usage
         /// 
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides metadata of kubernetes cluster addons.
         /// 
-        /// &gt; **NOTE:** Available in 1.166.0+.
+        /// &gt; **NOTE:** Available since v1.166.0.
         /// 
         /// ## Example Usage
         /// 
@@ -174,7 +174,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// This data source provides metadata of kubernetes cluster addons.
         /// 
-        /// &gt; **NOTE:** Available in 1.166.0+.
+        /// &gt; **NOTE:** Available since v1.166.0.
         /// 
         /// ## Example Usage
         /// 
@@ -311,7 +311,7 @@ namespace Pulumi.AliCloud.CS
     {
         public readonly string ClusterId;
         /// <summary>
-        /// The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
+        /// (String) The addon configuration that can be customized. The returned format is the standard json schema. If return empty, it means that the addon does not support custom configuration yet.
         /// </summary>
         public readonly string ConfigSchema;
         /// <summary>

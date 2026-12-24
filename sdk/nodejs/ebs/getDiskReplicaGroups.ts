@@ -53,7 +53,7 @@ export interface GetDiskReplicaGroupsArgs {
  */
 export interface GetDiskReplicaGroupsResult {
     /**
-     * A list of Ebs Disk Replica Groups. Each element contains the following attributes:
+     * A list of Ebs Disk Replica Groups.
      */
     readonly groups: outputs.ebs.GetDiskReplicaGroupsGroup[];
     /**

@@ -64,14 +64,14 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the host.
+     * (String) The ID of the host.
      * 
      */
     @Import(name="dedicatedHostId")
     private @Nullable Output<String> dedicatedHostId;
 
     /**
-     * @return The ID of the host.
+     * @return (String) The ID of the host.
      * 
      */
     public Optional<Output<String>> dedicatedHostId() {
@@ -124,14 +124,18 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * Host password.
+     * 
+     * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      * 
      */
     @Import(name="osPassword")
     private @Nullable Output<String> osPassword;
 
     /**
-     * @return Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * @return Host password.
+     * 
+     * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      * 
      */
     public Optional<Output<String>> osPassword() {
@@ -169,14 +173,14 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+     * (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+     * @return (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
      * 
      */
     public Optional<Output<String>> status() {
@@ -351,7 +355,7 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dedicatedHostId The ID of the host.
+         * @param dedicatedHostId (String) The ID of the host.
          * 
          * @return builder
          * 
@@ -362,7 +366,7 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param dedicatedHostId The ID of the host.
+         * @param dedicatedHostId (String) The ID of the host.
          * 
          * @return builder
          * 
@@ -435,7 +439,9 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param osPassword Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+         * @param osPassword Host password.
+         * 
+         * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
          * 
          * @return builder
          * 
@@ -446,7 +452,9 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param osPassword Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+         * @param osPassword Host password.
+         * 
+         * &gt; **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
          * 
          * @return builder
          * 
@@ -498,7 +506,7 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+         * @param status (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
          * 
          * @return builder
          * 
@@ -509,7 +517,7 @@ public final class DedicatedHostState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+         * @param status (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
          * 
          * @return builder
          * 

@@ -33,14 +33,14 @@ public final class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfig
     }
 
     /**
-     * Whether the RRSA feature has been enabled.
+     * (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -104,7 +104,7 @@ public final class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfig
         }
 
         /**
-         * @param enabled Whether the RRSA feature has been enabled.
+         * @param enabled (Bool) Whether the RRSA feature has been enabled.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class ManagedKubernetesControlPlaneEndpointsConfigInternalDnsConfig
         }
 
         /**
-         * @param enabled Whether the RRSA feature has been enabled.
+         * @param enabled (Bool) Whether the RRSA feature has been enabled.
          * 
          * @return builder
          * 

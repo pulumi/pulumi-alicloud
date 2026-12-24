@@ -39,18 +39,18 @@ public final class GetAlertRulesV2Result {
      */
     private String id;
     /**
-     * @return A list of Alert Rule V2 IDs.
+     * @return (List) A list of Alert Rule V2 IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Alert Rule V2 Entries. Each element contains the following attributes:
+     * @return A list of Alert Rule V2 Entries.
      * 
      */
     private List<GetAlertRulesV2Rule> rules;
     /**
-     * @return Workspace.
+     * @return (String) Workspace.
      * 
      */
     private @Nullable String workspace;
@@ -118,7 +118,7 @@ public final class GetAlertRulesV2Result {
         return this.id;
     }
     /**
-     * @return A list of Alert Rule V2 IDs.
+     * @return (List) A list of Alert Rule V2 IDs.
      * 
      */
     public List<String> ids() {
@@ -128,14 +128,14 @@ public final class GetAlertRulesV2Result {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Alert Rule V2 Entries. Each element contains the following attributes:
+     * @return A list of Alert Rule V2 Entries.
      * 
      */
     public List<GetAlertRulesV2Rule> rules() {
         return this.rules;
     }
     /**
-     * @return Workspace.
+     * @return (String) Workspace.
      * 
      */
     public Optional<String> workspace() {

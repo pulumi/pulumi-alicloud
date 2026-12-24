@@ -16,14 +16,14 @@ public final class CommandState extends com.pulumi.resources.ResourceArgs {
     public static final CommandState Empty = new CommandState();
 
     /**
-     * The Contents of the Script to Base64 Encoded Transmission.
+     * The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      * 
      */
     @Import(name="commandContent")
     private @Nullable Output<String> commandContent;
 
     /**
-     * @return The Contents of the Script to Base64 Encoded Transmission.
+     * @return The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
      * 
      */
     public Optional<Output<String>> commandContent() {
@@ -76,14 +76,14 @@ public final class CommandState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+     * (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+     * @return (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -135,7 +135,7 @@ public final class CommandState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandContent The Contents of the Script to Base64 Encoded Transmission.
+         * @param commandContent The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class CommandState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param commandContent The Contents of the Script to Base64 Encoded Transmission.
+         * @param commandContent The content of the script to run on the cloud desktop. The script type is specified by `commandType`. The content can be plain text or Base64-encoded content, and the Base64-encoded content cannot exceed 16 KB. When the content is Base64-encoded, set `contentEncoding` to `Base64`; when `contentEncoding` is omitted or set to `PlainText`, the content is passed as plain text. For example, `ipconfig` with `commandType` set to `RunBatScript` and `contentEncoding` set to `PlainText`.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class CommandState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+         * @param status (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class CommandState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
+         * @param status (String) Script Is Executed in the Overall Implementation of the State. Valid values: `Pending`, `Failed`, `PartialFailed`, `Running`, `Stopped`, `Stopping`, `Finished`, `Success`.
          * 
          * @return builder
          * 

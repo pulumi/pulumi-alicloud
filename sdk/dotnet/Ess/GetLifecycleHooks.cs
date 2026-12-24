@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available lifecycle hook resources.
         /// 
-        /// &gt; **NOTE:** Available in 1.72.0+
+        /// &gt; **NOTE:** Available since v1.72.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available lifecycle hook resources.
         /// 
-        /// &gt; **NOTE:** Available in 1.72.0+
+        /// &gt; **NOTE:** Available since v1.72.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Ess
         /// <summary>
         /// This data source provides available lifecycle hook resources.
         /// 
-        /// &gt; **NOTE:** Available in 1.72.0+
+        /// &gt; **NOTE:** Available since v1.72.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -187,7 +187,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class GetLifecycleHooksResult
     {
         /// <summary>
-        /// A list of lifecycle hooks. Each element contains the following attributes:
+        /// A list of lifecycle hooks.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetLifecycleHooksHookResult> Hooks;
         /// <summary>
@@ -195,17 +195,17 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of lifecycle hook ids.
+        /// (List) A list of lifecycle hook ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of lifecycle hook names.
+        /// (List) A list of lifecycle hook names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// ID of the scaling group.
+        /// (String) ID of the scaling group.
         /// </summary>
         public readonly string? ScalingGroupId;
 

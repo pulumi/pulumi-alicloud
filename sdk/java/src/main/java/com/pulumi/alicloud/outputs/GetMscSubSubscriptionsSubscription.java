@@ -13,146 +13,146 @@ import java.util.Objects;
 @CustomType
 public final class GetMscSubSubscriptionsSubscription {
     /**
-     * @return The channel the Subscription.
+     * @return (String) The channel the Subscription.
      * 
      */
     private String channel;
     /**
-     * @return The ids of subscribed contacts.
+     * @return (List) The ids of subscribed contacts.
      * 
      */
     private List<Integer> contactIds;
     /**
-     * @return The description of the Subscription.
+     * @return (String) The description of the Subscription.
      * 
      */
     private String description;
     /**
-     * @return The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     private Integer emailStatus;
     /**
-     * @return The ID of the Subscription.
+     * @return (String) The ID of the Subscription.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Subscription.
+     * @return (String) The ID of the Subscription.
      * 
      */
     private String itemId;
     /**
-     * @return The name of the Subscription.
+     * @return (String) The name of the Subscription.
      * 
      */
     private String itemName;
     /**
-     * @return The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     private Integer pmsgStatus;
     /**
-     * @return The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     private Integer smsStatus;
     /**
-     * @return The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     private Integer ttsStatus;
     /**
-     * @return The ids of subscribed webhooks.
+     * @return (List) The ids of subscribed webhooks.
      * 
      */
     private List<Integer> webhookIds;
     /**
-     * @return The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     private Integer webhookStatus;
 
     private GetMscSubSubscriptionsSubscription() {}
     /**
-     * @return The channel the Subscription.
+     * @return (String) The channel the Subscription.
      * 
      */
     public String channel() {
         return this.channel;
     }
     /**
-     * @return The ids of subscribed contacts.
+     * @return (List) The ids of subscribed contacts.
      * 
      */
     public List<Integer> contactIds() {
         return this.contactIds;
     }
     /**
-     * @return The description of the Subscription.
+     * @return (String) The description of the Subscription.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of email subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     public Integer emailStatus() {
         return this.emailStatus;
     }
     /**
-     * @return The ID of the Subscription.
+     * @return (String) The ID of the Subscription.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Subscription.
+     * @return (String) The ID of the Subscription.
      * 
      */
     public String itemId() {
         return this.itemId;
     }
     /**
-     * @return The name of the Subscription.
+     * @return (String) The name of the Subscription.
      * 
      */
     public String itemName() {
         return this.itemName;
     }
     /**
-     * @return The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of pmsg subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     public Integer pmsgStatus() {
         return this.pmsgStatus;
     }
     /**
-     * @return The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of sms subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     public Integer smsStatus() {
         return this.smsStatus;
     }
     /**
-     * @return The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of tts subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     public Integer ttsStatus() {
         return this.ttsStatus;
     }
     /**
-     * @return The ids of subscribed webhooks.
+     * @return (List) The ids of subscribed webhooks.
      * 
      */
     public List<Integer> webhookIds() {
         return this.webhookIds;
     }
     /**
-     * @return The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
+     * @return (Int) The status of webhook subscription. Valid values: `-1`, `-2`, `0`, `1`. `-1` means required, `-2` means banned; `1` means subscribed; `0` means not subscribed.
      * 
      */
     public Integer webhookStatus() {

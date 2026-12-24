@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class IpamIpamScope : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The description of the IPAM's scope of action.
-        /// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Output("ipamScopeDescription")]
         public Output<string?> IpamScopeDescription { get; private set; } = null!;
@@ -91,16 +91,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> IpamScopeName { get; private set; } = null!;
 
         /// <summary>
-        /// IPAM scope of action type:
-        /// `Private`.
-        /// 
-        /// &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+        /// The IPAM scope type. Supported values:
         /// </summary>
         [Output("ipamScopeType")]
         public Output<string?> IpamScopeType { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -112,7 +109,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -177,7 +174,7 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The description of the IPAM's scope of action.
-        /// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Input("ipamScopeDescription")]
         public Input<string>? IpamScopeDescription { get; set; }
@@ -189,10 +186,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? IpamScopeName { get; set; }
 
         /// <summary>
-        /// IPAM scope of action type:
-        /// `Private`.
-        /// 
-        /// &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+        /// The IPAM scope type. Supported values:
         /// </summary>
         [Input("ipamScopeType")]
         public Input<string>? IpamScopeType { get; set; }
@@ -224,7 +218,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class IpamIpamScopeState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -237,7 +231,7 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The description of the IPAM's scope of action.
-        /// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        /// It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `Https`. If it is not filled in, it is empty. The default value is empty.
         /// </summary>
         [Input("ipamScopeDescription")]
         public Input<string>? IpamScopeDescription { get; set; }
@@ -249,16 +243,13 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? IpamScopeName { get; set; }
 
         /// <summary>
-        /// IPAM scope of action type:
-        /// `Private`.
-        /// 
-        /// &gt; **NOTE:**  Currently, only the role scope of the private network is supported.
+        /// The IPAM scope type. Supported values:
         /// </summary>
         [Input("ipamScopeType")]
         public Input<string>? IpamScopeType { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -270,7 +261,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

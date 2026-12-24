@@ -27,7 +27,7 @@ public final class ListenerAccessLogTracingConfig {
      */
     private @Nullable Integer tracingSample;
     /**
-     * @return Xtrace Type Value Is `Zipkin`.
+     * @return Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
      * 
      * &gt; **NOTE:**  `tracingenabled` valued True When Effective.
      * 
@@ -52,7 +52,7 @@ public final class ListenerAccessLogTracingConfig {
         return Optional.ofNullable(this.tracingSample);
     }
     /**
-     * @return Xtrace Type Value Is `Zipkin`.
+     * @return Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
      * 
      * &gt; **NOTE:**  `tracingenabled` valued True When Effective.
      * 

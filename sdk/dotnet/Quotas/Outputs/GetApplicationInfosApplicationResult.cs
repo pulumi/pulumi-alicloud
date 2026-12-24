@@ -13,21 +13,69 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     [OutputType]
     public sealed class GetApplicationInfosApplicationResult
     {
+        /// <summary>
+        /// (String) The first ID of the resource.
+        /// </summary>
         public readonly string ApplicationId;
+        /// <summary>
+        /// (String) The approve value.
+        /// </summary>
         public readonly string ApproveValue;
+        /// <summary>
+        /// (String) The audit reason.
+        /// </summary>
         public readonly string AuditReason;
+        /// <summary>
+        /// (Float) The desire value of the quota application.
+        /// </summary>
         public readonly double DesireValue;
+        /// <summary>
+        /// The quota dimensions. See `Dimensions` below.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationInfosApplicationDimensionResult> Dimensions;
+        /// <summary>
+        /// (String) The effective time.
+        /// </summary>
         public readonly string EffectiveTime;
+        /// <summary>
+        /// (String) The expire time.
+        /// </summary>
         public readonly string ExpireTime;
+        /// <summary>
+        /// (String) The ID of the Application Info.
+        /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (Int) The notice type.
+        /// </summary>
         public readonly int NoticeType;
+        /// <summary>
+        /// The product code.
+        /// </summary>
         public readonly string ProductCode;
+        /// <summary>
+        /// The ID of quota action.
+        /// </summary>
         public readonly string QuotaActionCode;
+        /// <summary>
+        /// (String) The description of the quota.
+        /// </summary>
         public readonly string QuotaDescription;
+        /// <summary>
+        /// (String) The name of the quota.
+        /// </summary>
         public readonly string QuotaName;
+        /// <summary>
+        /// (String) The quota unit.
+        /// </summary>
         public readonly string QuotaUnit;
+        /// <summary>
+        /// (String) The reason of the quota application.
+        /// </summary>
         public readonly string Reason;
+        /// <summary>
+        /// The status of the quota application. Valid Values: `Agree`, `Disagree` and `Process`.
+        /// </summary>
         public readonly string Status;
 
         [OutputConstructor]

@@ -141,20 +141,20 @@ export interface GetNacosConfigsArgs {
 export interface GetNacosConfigsResult {
     readonly acceptLanguage?: string;
     /**
-     * The name of the application.
+     * (String) The name of the application.
      */
     readonly appName?: string;
     /**
-     * A list of Mse Nacos Configs. Each element contains the following attributes:
+     * A list of Mse Nacos Configs.
      */
     readonly configs: outputs.mse.GetNacosConfigsConfig[];
     /**
-     * The ID of the data.
+     * (String) The ID of the data.
      */
     readonly dataId?: string;
     readonly enableDetails?: boolean;
     /**
-     * The ID of the group.
+     * (String) The ID of the group.
      */
     readonly group?: string;
     /**
@@ -167,7 +167,7 @@ export interface GetNacosConfigsResult {
     readonly outputFile?: string;
     readonly requestPars?: string;
     /**
-     * The tags of the configuration.
+     * (String) The tags of the configuration.
      */
     readonly tags?: string;
 }

@@ -180,7 +180,7 @@ type AlidnsCloudGtmAddress struct {
 	Address pulumi.StringOutput `pulumi:"address"`
 	// How the availability of the address is determined. Valid values:
 	AvailableMode pulumi.StringOutput `pulumi:"availableMode"`
-	// The creation time of the address.
+	// (String) The creation time of the address.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Whether the address participates in DNS resolution. Valid values:
 	EnableStatus pulumi.StringOutput `pulumi:"enableStatus"`
@@ -247,7 +247,7 @@ type alidnsCloudGtmAddressState struct {
 	Address *string `pulumi:"address"`
 	// How the availability of the address is determined. Valid values:
 	AvailableMode *string `pulumi:"availableMode"`
-	// The creation time of the address.
+	// (String) The creation time of the address.
 	CreateTime *string `pulumi:"createTime"`
 	// Whether the address participates in DNS resolution. Valid values:
 	EnableStatus *string `pulumi:"enableStatus"`
@@ -270,7 +270,7 @@ type AlidnsCloudGtmAddressState struct {
 	Address pulumi.StringPtrInput
 	// How the availability of the address is determined. Valid values:
 	AvailableMode pulumi.StringPtrInput
-	// The creation time of the address.
+	// (String) The creation time of the address.
 	CreateTime pulumi.StringPtrInput
 	// Whether the address participates in DNS resolution. Valid values:
 	EnableStatus pulumi.StringPtrInput
@@ -438,7 +438,7 @@ func (o AlidnsCloudGtmAddressOutput) AvailableMode() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsCloudGtmAddress) pulumi.StringOutput { return v.AvailableMode }).(pulumi.StringOutput)
 }
 
-// The creation time of the address.
+// (String) The creation time of the address.
 func (o AlidnsCloudGtmAddressOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AlidnsCloudGtmAddress) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

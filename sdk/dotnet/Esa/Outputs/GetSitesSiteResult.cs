@@ -22,23 +22,23 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string Coverage;
         /// <summary>
-        /// Creation time
+        /// (String) Creation time
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (Int) The ID of the resource supplied above.
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// The ID of the associated package instance.
+        /// (String) The ID of the associated package instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Modification time
+        /// (String) Modification time
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
-        /// Site Resolution Name Server List
+        /// (String) Site Resolution Name Server List
         /// </summary>
         public readonly string NameServerList;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Site ID
+        /// (Int) Site ID
         /// </summary>
         public readonly int SiteId;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string SiteName;
         /// <summary>
-        /// The status of the resource
+        /// The status of the site. Supported values:
         /// </summary>
         public readonly string Status;
 

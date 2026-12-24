@@ -14,146 +14,146 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupsGroupHealthCheck {
     /**
-     * @return The backend port that is used for health checks.
+     * @return (Int) The backend port that is used for health checks.
      * 
      */
     private Integer healthCheckConnectPort;
     /**
-     * @return The maximum timeout period of a health check response.
+     * @return (Int) The maximum timeout period of a health check response.
      * 
      */
     private Integer healthCheckConnectTimeout;
     /**
-     * @return The domain name that is used for health checks.
+     * @return (String) The domain name that is used for health checks.
      * 
      */
     private String healthCheckDomain;
     /**
-     * @return Specifies whether to enable health checks.
+     * @return (Bool) Specifies whether to enable health checks.
      * 
      */
     private Boolean healthCheckEnabled;
     /**
-     * @return The HTTP status codes returned for health checks.
+     * @return (List) The HTTP status codes returned for health checks.
      * 
      */
     private List<String> healthCheckHttpCodes;
     /**
-     * @return (Available since v1.274.0) The HTTP protocol version for health checks.
+     * @return (String, Available since v1.274.0) The HTTP protocol version for health checks.
      * 
      */
     private String healthCheckHttpVersion;
     /**
-     * @return The interval between two consecutive health checks.
+     * @return (Int) The interval between two consecutive health checks.
      * 
      */
     private Integer healthCheckInterval;
     /**
-     * @return The protocol that is used for health checks.
+     * @return (String) The protocol that is used for health checks.
      * 
      */
     private String healthCheckType;
     /**
-     * @return The path to which health check requests are sent.
+     * @return (String) The path to which health check requests are sent.
      * 
      */
     private String healthCheckUrl;
     /**
-     * @return The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
+     * @return (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
      * 
      */
     private Integer healthyThreshold;
     /**
-     * @return The HTTP method that is used for health checks.
+     * @return (String) The HTTP method that is used for health checks.
      * 
      */
     private String httpCheckMethod;
     /**
-     * @return The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
+     * @return (Int) The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
      * 
      */
     private Integer unhealthyThreshold;
 
     private GetServerGroupsGroupHealthCheck() {}
     /**
-     * @return The backend port that is used for health checks.
+     * @return (Int) The backend port that is used for health checks.
      * 
      */
     public Integer healthCheckConnectPort() {
         return this.healthCheckConnectPort;
     }
     /**
-     * @return The maximum timeout period of a health check response.
+     * @return (Int) The maximum timeout period of a health check response.
      * 
      */
     public Integer healthCheckConnectTimeout() {
         return this.healthCheckConnectTimeout;
     }
     /**
-     * @return The domain name that is used for health checks.
+     * @return (String) The domain name that is used for health checks.
      * 
      */
     public String healthCheckDomain() {
         return this.healthCheckDomain;
     }
     /**
-     * @return Specifies whether to enable health checks.
+     * @return (Bool) Specifies whether to enable health checks.
      * 
      */
     public Boolean healthCheckEnabled() {
         return this.healthCheckEnabled;
     }
     /**
-     * @return The HTTP status codes returned for health checks.
+     * @return (List) The HTTP status codes returned for health checks.
      * 
      */
     public List<String> healthCheckHttpCodes() {
         return this.healthCheckHttpCodes;
     }
     /**
-     * @return (Available since v1.274.0) The HTTP protocol version for health checks.
+     * @return (String, Available since v1.274.0) The HTTP protocol version for health checks.
      * 
      */
     public String healthCheckHttpVersion() {
         return this.healthCheckHttpVersion;
     }
     /**
-     * @return The interval between two consecutive health checks.
+     * @return (Int) The interval between two consecutive health checks.
      * 
      */
     public Integer healthCheckInterval() {
         return this.healthCheckInterval;
     }
     /**
-     * @return The protocol that is used for health checks.
+     * @return (String) The protocol that is used for health checks.
      * 
      */
     public String healthCheckType() {
         return this.healthCheckType;
     }
     /**
-     * @return The path to which health check requests are sent.
+     * @return (String) The path to which health check requests are sent.
      * 
      */
     public String healthCheckUrl() {
         return this.healthCheckUrl;
     }
     /**
-     * @return The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
+     * @return (Int) The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy.
      * 
      */
     public Integer healthyThreshold() {
         return this.healthyThreshold;
     }
     /**
-     * @return The HTTP method that is used for health checks.
+     * @return (String) The HTTP method that is used for health checks.
      * 
      */
     public String httpCheckMethod() {
         return this.httpCheckMethod;
     }
     /**
-     * @return The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
+     * @return (Int) The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy.
      * 
      */
     public Integer unhealthyThreshold() {

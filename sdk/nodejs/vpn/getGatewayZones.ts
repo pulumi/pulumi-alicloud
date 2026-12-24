@@ -66,13 +66,13 @@ export interface GetGatewayZonesResult {
      */
     readonly id: string;
     /**
-     * A list of Zone IDs.
+     * (List) A list of Zone IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     readonly spec: string;
     /**
-     * A list of Zone Entries. Each element contains the following attributes:
+     * A list of Zone Entries.
      */
     readonly zones: outputs.vpn.GetGatewayZonesZone[];
 }

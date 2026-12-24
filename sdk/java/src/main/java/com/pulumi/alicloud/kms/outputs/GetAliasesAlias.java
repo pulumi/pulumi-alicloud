@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAliasesAlias {
     /**
-     * @return The unique identifier of the alias.
+     * @return (String) The unique identifier of the alias.
      * 
      */
     private String aliasName;
     /**
-     * @return ID of the alias. The value is same as KMS alias_name.
+     * @return (String) ID of the alias. The value is same as KMS `aliasName`.
      * 
      */
     private String id;
     /**
-     * @return ID of the key.
+     * @return (String) ID of the key.
      * 
      */
     private String keyId;
 
     private GetAliasesAlias() {}
     /**
-     * @return The unique identifier of the alias.
+     * @return (String) The unique identifier of the alias.
      * 
      */
     public String aliasName() {
         return this.aliasName;
     }
     /**
-     * @return ID of the alias. The value is same as KMS alias_name.
+     * @return (String) ID of the alias. The value is same as KMS `aliasName`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return ID of the key.
+     * @return (String) ID of the key.
      * 
      */
     public String keyId() {

@@ -31,14 +31,14 @@ public final class RemoteWriteState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the Remote Write configuration item.
+     * (String) The name of the Remote Write configuration item.
      * 
      */
     @Import(name="remoteWriteName")
     private @Nullable Output<String> remoteWriteName;
 
     /**
-     * @return The name of the Remote Write configuration item.
+     * @return (String) The name of the Remote Write configuration item.
      * 
      */
     public Optional<Output<String>> remoteWriteName() {
@@ -108,7 +108,7 @@ public final class RemoteWriteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remoteWriteName The name of the Remote Write configuration item.
+         * @param remoteWriteName (String) The name of the Remote Write configuration item.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class RemoteWriteState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param remoteWriteName The name of the Remote Write configuration item.
+         * @param remoteWriteName (String) The name of the Remote Write configuration item.
          * 
          * @return builder
          * 

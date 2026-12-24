@@ -89,14 +89,14 @@ public class Network extends com.pulumi.resources.CustomResource {
         return this.cidrBlock;
     }
     /**
-     * Creation time, timestamp (MS).
+     * (String) Creation time, timestamp (MS).
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Creation time, timestamp (MS).
+     * @return (String) Creation time, timestamp (MS).
      * 
      */
     public Output<String> createTime() {
@@ -145,14 +145,14 @@ public class Network extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.networkName);
     }
     /**
-     * The status of the network instance. Pending: Configuring, Available: Available.
+     * (String) The status of the network instance. Pending: Configuring, Available: Available.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the network instance. Pending: Configuring, Available: Available.
+     * @return (String) The status of the network instance. Pending: Configuring, Available: Available.
      * 
      */
     public Output<String> status() {

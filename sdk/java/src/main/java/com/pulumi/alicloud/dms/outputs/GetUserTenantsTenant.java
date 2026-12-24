@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetUserTenantsTenant {
     /**
-     * @return The user tenant id.
+     * @return (String) The user tenant id.
      * 
      */
     private String id;
     /**
-     * @return The status of the user tenant.
+     * @return The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
      * 
      */
     private String status;
     /**
-     * @return The name of the user tenant.
+     * @return (String) The name of the user tenant.
      * 
      */
     private String tenantName;
     /**
-     * @return The user tenant id. Same as id.
+     * @return (String) The user tenant id. Same as id.
      * 
      */
     private String tid;
 
     private GetUserTenantsTenant() {}
     /**
-     * @return The user tenant id.
+     * @return (String) The user tenant id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the user tenant.
+     * @return The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The name of the user tenant.
+     * @return (String) The name of the user tenant.
      * 
      */
     public String tenantName() {
         return this.tenantName;
     }
     /**
-     * @return The user tenant id. Same as id.
+     * @return (String) The user tenant id. Same as id.
      * 
      */
     public String tid() {

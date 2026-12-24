@@ -7,6 +7,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -17,14 +18,14 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
     public static final ServiceMeshNetworkArgs Empty = new ServiceMeshNetworkArgs();
 
     /**
-     * Security group ID
+     * (String) Security group ID
      * 
      */
     @Import(name="securityGroupId")
     private @Nullable Output<String> securityGroupId;
 
     /**
-     * @return Security group ID
+     * @return (String) Security group ID
      * 
      */
     public Optional<Output<String>> securityGroupId() {
@@ -50,15 +51,15 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
      * Virtual Switch ID
      * 
      */
-    @Import(name="vswitcheList", required=true)
-    private Output<String> vswitcheList;
+    @Import(name="vswitcheLists", required=true)
+    private Output<List<String>> vswitcheLists;
 
     /**
      * @return Virtual Switch ID
      * 
      */
-    public Output<String> vswitcheList() {
-        return this.vswitcheList;
+    public Output<List<String>> vswitcheLists() {
+        return this.vswitcheLists;
     }
 
     private ServiceMeshNetworkArgs() {}
@@ -66,7 +67,7 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
     private ServiceMeshNetworkArgs(ServiceMeshNetworkArgs $) {
         this.securityGroupId = $.securityGroupId;
         this.vpcId = $.vpcId;
-        this.vswitcheList = $.vswitcheList;
+        this.vswitcheLists = $.vswitcheLists;
     }
 
     public static Builder builder() {
@@ -88,7 +89,7 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupId Security group ID
+         * @param securityGroupId (String) Security group ID
          * 
          * @return builder
          * 
@@ -99,7 +100,7 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param securityGroupId Security group ID
+         * @param securityGroupId (String) Security group ID
          * 
          * @return builder
          * 
@@ -130,32 +131,42 @@ public final class ServiceMeshNetworkArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param vswitcheList Virtual Switch ID
+         * @param vswitcheLists Virtual Switch ID
          * 
          * @return builder
          * 
          */
-        public Builder vswitcheList(Output<String> vswitcheList) {
-            $.vswitcheList = vswitcheList;
+        public Builder vswitcheLists(Output<List<String>> vswitcheLists) {
+            $.vswitcheLists = vswitcheLists;
             return this;
         }
 
         /**
-         * @param vswitcheList Virtual Switch ID
+         * @param vswitcheLists Virtual Switch ID
          * 
          * @return builder
          * 
          */
-        public Builder vswitcheList(String vswitcheList) {
-            return vswitcheList(Output.of(vswitcheList));
+        public Builder vswitcheLists(List<String> vswitcheLists) {
+            return vswitcheLists(Output.of(vswitcheLists));
+        }
+
+        /**
+         * @param vswitcheLists Virtual Switch ID
+         * 
+         * @return builder
+         * 
+         */
+        public Builder vswitcheLists(String... vswitcheLists) {
+            return vswitcheLists(List.of(vswitcheLists));
         }
 
         public ServiceMeshNetworkArgs build() {
             if ($.vpcId == null) {
                 throw new MissingRequiredPropertyException("ServiceMeshNetworkArgs", "vpcId");
             }
-            if ($.vswitcheList == null) {
-                throw new MissingRequiredPropertyException("ServiceMeshNetworkArgs", "vswitcheList");
+            if ($.vswitcheLists == null) {
+                throw new MissingRequiredPropertyException("ServiceMeshNetworkArgs", "vswitcheLists");
             }
             return $;
         }

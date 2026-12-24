@@ -100,14 +100,14 @@ public class RoutineRelatedRecord extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * The record ID.
+     * (Int) The record ID.
      * 
      */
     @Export(name="recordId", refs={Integer.class}, tree="[0]")
     private Output<Integer> recordId;
 
     /**
-     * @return The record ID.
+     * @return (Int) The record ID.
      * 
      */
     public Output<Integer> recordId() {
@@ -142,14 +142,14 @@ public class RoutineRelatedRecord extends com.pulumi.resources.CustomResource {
         return this.siteId;
     }
     /**
-     * (Available since v1.282.0) site name.
+     * (String, Available since v1.282.0) site name.
      * 
      */
     @Export(name="siteName", refs={String.class}, tree="[0]")
     private Output<String> siteName;
 
     /**
-     * @return (Available since v1.282.0) site name.
+     * @return (String, Available since v1.282.0) site name.
      * 
      */
     public Output<String> siteName() {

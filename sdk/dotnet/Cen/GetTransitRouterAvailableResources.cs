@@ -153,11 +153,11 @@ namespace Pulumi.AliCloud.Cen
         public readonly string Id;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Cen Transit Router Available Resources. Each element contains the following attributes:
+        /// A list of Cen Transit Router Available Resources.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterAvailableResourcesResourceResult> Resources;
         /// <summary>
-        /// (Available since v1.225.0) Indicates whether the zone supports the multicast feature.
+        /// (Bool, Available since v1.225.0) Indicates whether the zone supports the multicast feature.
         /// </summary>
         public readonly bool? SupportMulticast;
 

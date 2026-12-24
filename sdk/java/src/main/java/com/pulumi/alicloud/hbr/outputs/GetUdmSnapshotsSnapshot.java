@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetUdmSnapshotsSnapshot {
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
@@ -22,7 +22,7 @@ public final class GetUdmSnapshotsSnapshot {
      */
     private String diskId;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -47,14 +47,14 @@ public final class GetUdmSnapshotsSnapshot {
      */
     private Integer startTime;
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     private String udmSnapshotId;
 
     private GetUdmSnapshotsSnapshot() {}
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
@@ -68,7 +68,7 @@ public final class GetUdmSnapshotsSnapshot {
         return this.diskId;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -103,7 +103,7 @@ public final class GetUdmSnapshotsSnapshot {
         return this.startTime;
     }
     /**
-     * @return The first ID of the resource
+     * @return (String) The first ID of the resource
      * 
      */
     public String udmSnapshotId() {

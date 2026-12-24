@@ -32,11 +32,11 @@ class V3ProvisionConfigArgs:
         The set of arguments for constructing a V3ProvisionConfig resource.
 
         :param pulumi.Input[_builtins.str] function_name: The name of the function. If this parameter is not specified, the provisioned configurations of all functions are listed.
-        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. The default value is true.
-        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance
-        :param pulumi.Input[_builtins.str] qualifier: The function alias or LATEST.
+        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
+        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `always_allocate_cpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
+        :param pulumi.Input[_builtins.str] qualifier: The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `function_name` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         :param pulumi.Input[Sequence[pulumi.Input['V3ProvisionConfigScheduledActionArgs']]] scheduled_actions: Timing policy configuration See `scheduled_actions` below.
-        :param pulumi.Input[_builtins.int] target: Number of reserved target resources. The value range is [0,10000].
+        :param pulumi.Input[_builtins.int] target: Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
         :param pulumi.Input[Sequence[pulumi.Input['V3ProvisionConfigTargetTrackingPolicyArgs']]] target_tracking_policies: Metric tracking scaling policy configuration See `target_tracking_policies` below.
         """
         pulumi.set(__self__, "function_name", function_name)
@@ -69,7 +69,7 @@ class V3ProvisionConfigArgs:
     @pulumi.getter(name="alwaysAllocateCpu")
     def always_allocate_cpu(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the CPU is always allocated. The default value is true.
+        Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         """
         return pulumi.get(self, "always_allocate_cpu")
 
@@ -81,7 +81,7 @@ class V3ProvisionConfigArgs:
     @pulumi.getter(name="alwaysAllocateGpu")
     def always_allocate_gpu(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to always assign GPU to function instance
+        Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `always_allocate_cpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         """
         return pulumi.get(self, "always_allocate_gpu")
 
@@ -93,7 +93,7 @@ class V3ProvisionConfigArgs:
     @pulumi.getter
     def qualifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The function alias or LATEST.
+        The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `function_name` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         """
         return pulumi.get(self, "qualifier")
 
@@ -117,7 +117,7 @@ class V3ProvisionConfigArgs:
     @pulumi.getter
     def target(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of reserved target resources. The value range is [0,10000].
+        Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
         """
         return pulumi.get(self, "target")
 
@@ -154,15 +154,15 @@ class _V3ProvisionConfigState:
         """
         Input properties used for looking up and filtering V3ProvisionConfig resources.
 
-        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. The default value is true.
-        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance
-        :param pulumi.Input[_builtins.int] current: (Available since v1.234.0) Number of actual resources
-        :param pulumi.Input[_builtins.str] current_error: (Available since v1.234.0) Error message when a Reserved Instance creation fails
-        :param pulumi.Input[_builtins.str] function_arn: (Available since v1.234.0) Resource Description of the function
+        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
+        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `always_allocate_cpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
+        :param pulumi.Input[_builtins.int] current: (Int, Available since v1.234.0) Number of actual resources
+        :param pulumi.Input[_builtins.str] current_error: (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
+        :param pulumi.Input[_builtins.str] function_arn: (String, Available since v1.234.0) Resource Description of the function
         :param pulumi.Input[_builtins.str] function_name: The name of the function. If this parameter is not specified, the provisioned configurations of all functions are listed.
-        :param pulumi.Input[_builtins.str] qualifier: The function alias or LATEST.
+        :param pulumi.Input[_builtins.str] qualifier: The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `function_name` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         :param pulumi.Input[Sequence[pulumi.Input['V3ProvisionConfigScheduledActionArgs']]] scheduled_actions: Timing policy configuration See `scheduled_actions` below.
-        :param pulumi.Input[_builtins.int] target: Number of reserved target resources. The value range is [0,10000].
+        :param pulumi.Input[_builtins.int] target: Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
         :param pulumi.Input[Sequence[pulumi.Input['V3ProvisionConfigTargetTrackingPolicyArgs']]] target_tracking_policies: Metric tracking scaling policy configuration See `target_tracking_policies` below.
         """
         if always_allocate_cpu is not None:
@@ -190,7 +190,7 @@ class _V3ProvisionConfigState:
     @pulumi.getter(name="alwaysAllocateCpu")
     def always_allocate_cpu(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the CPU is always allocated. The default value is true.
+        Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         """
         return pulumi.get(self, "always_allocate_cpu")
 
@@ -202,7 +202,7 @@ class _V3ProvisionConfigState:
     @pulumi.getter(name="alwaysAllocateGpu")
     def always_allocate_gpu(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to always assign GPU to function instance
+        Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `always_allocate_cpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         """
         return pulumi.get(self, "always_allocate_gpu")
 
@@ -214,7 +214,7 @@ class _V3ProvisionConfigState:
     @pulumi.getter
     def current(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.234.0) Number of actual resources
+        (Int, Available since v1.234.0) Number of actual resources
         """
         return pulumi.get(self, "current")
 
@@ -226,7 +226,7 @@ class _V3ProvisionConfigState:
     @pulumi.getter(name="currentError")
     def current_error(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Error message when a Reserved Instance creation fails
+        (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
         """
         return pulumi.get(self, "current_error")
 
@@ -238,7 +238,7 @@ class _V3ProvisionConfigState:
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Resource Description of the function
+        (String, Available since v1.234.0) Resource Description of the function
         """
         return pulumi.get(self, "function_arn")
 
@@ -262,7 +262,7 @@ class _V3ProvisionConfigState:
     @pulumi.getter
     def qualifier(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The function alias or LATEST.
+        The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `function_name` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         """
         return pulumi.get(self, "qualifier")
 
@@ -286,7 +286,7 @@ class _V3ProvisionConfigState:
     @pulumi.getter
     def target(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Number of reserved target resources. The value range is [0,10000].
+        Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
         """
         return pulumi.get(self, "target")
 
@@ -337,33 +337,29 @@ class V3ProvisionConfig(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
-        import pulumi_random as random
-        import pulumi_time as time
 
         config = pulumi.Config()
+        # Use a distinct lowercase prefix for each deployment in the same account.
         name = config.get("name")
         if name is None:
-            name = "terraform-example"
-        default = random.Integer("default",
-            min=10000,
-            max=99999)
-        default_project = alicloud.log.Project("default",
-            project_name=f"{name}-{default['result']}",
+            name = "tf-fcv3-provision"
+        current = alicloud.get_account()
+        example_name = f"{name}-{current.id}"
+        default = alicloud.log.Project("default",
+            project_name=example_name,
             description=name)
         default_store = alicloud.log.Store("default",
-            project_name=default_project.name,
-            logstore_name=f"{name}-{default['result']}",
+            project_name=default.project_name,
+            logstore_name=example_name,
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,
             append_meta=True)
-        wait10_minutes = time.Sleep("wait_10_minutes", create_duration=10m,
-        opts = pulumi.ResourceOptions(depends_on=[default_store]))
         function = alicloud.fc.V3Function("function",
             memory_size=512,
             cpu=0.5,
             handler="index.handler",
-            function_name=f"{name}-{default['result']}",
+            function_name=example_name,
             runtime="python3.10",
             disk_size=512,
             code={
@@ -372,11 +368,10 @@ class V3ProvisionConfig(pulumi.CustomResource):
             log_config={
                 "enable_instance_metrics": True,
                 "enable_request_metrics": True,
-                "project": default_project.project_name,
+                "project": default.project_name,
                 "logstore": default_store.logstore_name,
                 "log_begin_rule": "None",
-            },
-            opts = pulumi.ResourceOptions(depends_on=[wait10_minutes]))
+            })
         default_v3_provision_config = alicloud.fc.V3ProvisionConfig("default",
             target=1,
             target_tracking_policies=[
@@ -443,21 +438,23 @@ class V3ProvisionConfig(pulumi.CustomResource):
 
         ## Import
 
-        FCV3 Provision Config can be imported using the id, e.g.
+        FCV3 Provision Config can be imported using the function name, e.g.
 
         ```sh
-        $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example <id>
+        $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example <function_name>
         ```
+
+        A function-name import reads the `LATEST` provision configuration and stores `qualifier = "LATEST"`. Existing state with an omitted qualifier remains compatible and is not replaced. A function name alone does not identify or import a named alias's configuration.
 
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. The default value is true.
-        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance
+        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
+        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `always_allocate_cpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         :param pulumi.Input[_builtins.str] function_name: The name of the function. If this parameter is not specified, the provisioned configurations of all functions are listed.
-        :param pulumi.Input[_builtins.str] qualifier: The function alias or LATEST.
+        :param pulumi.Input[_builtins.str] qualifier: The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `function_name` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         :param pulumi.Input[Sequence[pulumi.Input[Union['V3ProvisionConfigScheduledActionArgs', 'V3ProvisionConfigScheduledActionArgsDict', 'outputs.V3ProvisionConfigScheduledAction']]]] scheduled_actions: Timing policy configuration See `scheduled_actions` below.
-        :param pulumi.Input[_builtins.int] target: Number of reserved target resources. The value range is [0,10000].
+        :param pulumi.Input[_builtins.int] target: Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
         :param pulumi.Input[Sequence[pulumi.Input[Union['V3ProvisionConfigTargetTrackingPolicyArgs', 'V3ProvisionConfigTargetTrackingPolicyArgsDict', 'outputs.V3ProvisionConfigTargetTrackingPolicy']]]] target_tracking_policies: Metric tracking scaling policy configuration See `target_tracking_policies` below.
         """
         ...
@@ -482,33 +479,29 @@ class V3ProvisionConfig(pulumi.CustomResource):
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
-        import pulumi_random as random
-        import pulumi_time as time
 
         config = pulumi.Config()
+        # Use a distinct lowercase prefix for each deployment in the same account.
         name = config.get("name")
         if name is None:
-            name = "terraform-example"
-        default = random.Integer("default",
-            min=10000,
-            max=99999)
-        default_project = alicloud.log.Project("default",
-            project_name=f"{name}-{default['result']}",
+            name = "tf-fcv3-provision"
+        current = alicloud.get_account()
+        example_name = f"{name}-{current.id}"
+        default = alicloud.log.Project("default",
+            project_name=example_name,
             description=name)
         default_store = alicloud.log.Store("default",
-            project_name=default_project.name,
-            logstore_name=f"{name}-{default['result']}",
+            project_name=default.project_name,
+            logstore_name=example_name,
             shard_count=3,
             auto_split=True,
             max_split_shard_count=60,
             append_meta=True)
-        wait10_minutes = time.Sleep("wait_10_minutes", create_duration=10m,
-        opts = pulumi.ResourceOptions(depends_on=[default_store]))
         function = alicloud.fc.V3Function("function",
             memory_size=512,
             cpu=0.5,
             handler="index.handler",
-            function_name=f"{name}-{default['result']}",
+            function_name=example_name,
             runtime="python3.10",
             disk_size=512,
             code={
@@ -517,11 +510,10 @@ class V3ProvisionConfig(pulumi.CustomResource):
             log_config={
                 "enable_instance_metrics": True,
                 "enable_request_metrics": True,
-                "project": default_project.project_name,
+                "project": default.project_name,
                 "logstore": default_store.logstore_name,
                 "log_begin_rule": "None",
-            },
-            opts = pulumi.ResourceOptions(depends_on=[wait10_minutes]))
+            })
         default_v3_provision_config = alicloud.fc.V3ProvisionConfig("default",
             target=1,
             target_tracking_policies=[
@@ -588,11 +580,13 @@ class V3ProvisionConfig(pulumi.CustomResource):
 
         ## Import
 
-        FCV3 Provision Config can be imported using the id, e.g.
+        FCV3 Provision Config can be imported using the function name, e.g.
 
         ```sh
-        $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example <id>
+        $ pulumi import alicloud:fc/v3ProvisionConfig:V3ProvisionConfig example <function_name>
         ```
+
+        A function-name import reads the `LATEST` provision configuration and stores `qualifier = "LATEST"`. Existing state with an omitted qualifier remains compatible and is not replaced. A function name alone does not identify or import a named alias's configuration.
 
 
         :param str resource_name: The name of the resource.
@@ -665,15 +659,15 @@ class V3ProvisionConfig(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. The default value is true.
-        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance
-        :param pulumi.Input[_builtins.int] current: (Available since v1.234.0) Number of actual resources
-        :param pulumi.Input[_builtins.str] current_error: (Available since v1.234.0) Error message when a Reserved Instance creation fails
-        :param pulumi.Input[_builtins.str] function_arn: (Available since v1.234.0) Resource Description of the function
+        :param pulumi.Input[_builtins.bool] always_allocate_cpu: Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
+        :param pulumi.Input[_builtins.bool] always_allocate_gpu: Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `always_allocate_cpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
+        :param pulumi.Input[_builtins.int] current: (Int, Available since v1.234.0) Number of actual resources
+        :param pulumi.Input[_builtins.str] current_error: (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
+        :param pulumi.Input[_builtins.str] function_arn: (String, Available since v1.234.0) Resource Description of the function
         :param pulumi.Input[_builtins.str] function_name: The name of the function. If this parameter is not specified, the provisioned configurations of all functions are listed.
-        :param pulumi.Input[_builtins.str] qualifier: The function alias or LATEST.
+        :param pulumi.Input[_builtins.str] qualifier: The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `function_name` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         :param pulumi.Input[Sequence[pulumi.Input[Union['V3ProvisionConfigScheduledActionArgs', 'V3ProvisionConfigScheduledActionArgsDict', 'outputs.V3ProvisionConfigScheduledAction']]]] scheduled_actions: Timing policy configuration See `scheduled_actions` below.
-        :param pulumi.Input[_builtins.int] target: Number of reserved target resources. The value range is [0,10000].
+        :param pulumi.Input[_builtins.int] target: Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
         :param pulumi.Input[Sequence[pulumi.Input[Union['V3ProvisionConfigTargetTrackingPolicyArgs', 'V3ProvisionConfigTargetTrackingPolicyArgsDict', 'outputs.V3ProvisionConfigTargetTrackingPolicy']]]] target_tracking_policies: Metric tracking scaling policy configuration See `target_tracking_policies` below.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -720,17 +714,17 @@ class V3ProvisionConfig(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter(name="alwaysAllocateCpu")
-    def always_allocate_cpu(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def always_allocate_cpu(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the CPU is always allocated. The default value is true.
+        Whether the CPU is always allocated. Defaults to `true`. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         """
         return pulumi.get(self, "always_allocate_cpu")
 
     @_builtins.property
     @pulumi.getter(name="alwaysAllocateGpu")
-    def always_allocate_gpu(self) -> pulumi.Output[Optional[_builtins.bool]]:
+    def always_allocate_gpu(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to always assign GPU to function instance
+        Whether to always assign GPU to function instance. Defaults to `true`. For a function without GPU, the service keeps this value consistent with `always_allocate_cpu`, so configure both arguments with the same value in that case; different values produce a persistent diff. If you omit the argument, the value returned by the service is stored and no diff is generated; removing the argument does not trigger an update.
         """
         return pulumi.get(self, "always_allocate_gpu")
 
@@ -738,7 +732,7 @@ class V3ProvisionConfig(pulumi.CustomResource):
     @pulumi.getter
     def current(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.234.0) Number of actual resources
+        (Int, Available since v1.234.0) Number of actual resources
         """
         return pulumi.get(self, "current")
 
@@ -746,7 +740,7 @@ class V3ProvisionConfig(pulumi.CustomResource):
     @pulumi.getter(name="currentError")
     def current_error(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Error message when a Reserved Instance creation fails
+        (String, Available since v1.234.0) Error message when a Reserved Instance creation fails
         """
         return pulumi.get(self, "current_error")
 
@@ -754,7 +748,7 @@ class V3ProvisionConfig(pulumi.CustomResource):
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Resource Description of the function
+        (String, Available since v1.234.0) Resource Description of the function
         """
         return pulumi.get(self, "function_arn")
 
@@ -770,7 +764,7 @@ class V3ProvisionConfig(pulumi.CustomResource):
     @pulumi.getter
     def qualifier(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The function alias or LATEST.
+        The function alias or `LATEST`. Defaults to `LATEST`. Omitting it is equivalent to setting it explicitly, and switching between those forms does not replace the resource. Changing between different qualifiers plans a replacement: Terraform deletes the old qualifier's configuration and creates the new one. Replacement requires `function_name` and `qualifier` to be known during planning. Planning rejects the switch if the target qualifier already has an independent provision configuration. Replacement checks again before deleting the old configuration, including for tainted state, and creation checks once more before calling the upsert API so an existing target is not overwritten. Changing `target` or other mutable arguments within the same qualifier remains an in-place update. The resource ID remains the function name for state and import compatibility, so do not manage multiple qualifiers of the same function as separate resources.
         """
         return pulumi.get(self, "qualifier")
 
@@ -784,9 +778,9 @@ class V3ProvisionConfig(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def target(self) -> pulumi.Output[Optional[_builtins.int]]:
+    def target(self) -> pulumi.Output[_builtins.int]:
         """
-        Number of reserved target resources. The value range is [0,10000].
+        Default number of reserved instances. Valid values: `0-10000`. The API requires `target` on every write, so set it when you create the resource; creating the resource without `target` fails. This argument maps to the API `defaultTarget` and is written through both the required `target` field and `defaultTarget`. While a target tracking policy or a scheduled action is active, the service reports the policy-computed runtime target separately and Read does not map that runtime value into `target`, so an update triggered by another argument keeps the configured default instead of turning the temporary policy target into the new default. If an older Provider version already stored a runtime value in state, that legacy value can remain until an authoritative default is available; the next update recovers the default from the same qualifier instead of trusting the legacy value. Omitting the argument is supported only for an existing resource (for example after an import, or after you remove the argument from the configuration), where the next update reads the current default from the same qualifier instead of `0`. If the service response omits `defaultTarget` and no safe fallback is available, the update fails instead of writing `0` as the new default; set `target` explicitly in that case.
         """
         return pulumi.get(self, "target")
 

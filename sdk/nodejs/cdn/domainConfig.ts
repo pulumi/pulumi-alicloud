@@ -59,7 +59,7 @@ import * as utilities from "../utilities";
  * $ pulumi import alicloud:cdn/domainConfig:DomainConfig example <domain_name>:<function_name>:<config_id>
  * ```
  *
- * **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
+ * > **NOTE:** Before provider version 1.132.0, CDN domain config can be imported using the id, e.g.
  *
  * ```sh
  * $ pulumi import alicloud:cdn/domainConfig:DomainConfig example <domain_name>:<function_name>
@@ -105,7 +105,7 @@ export class DomainConfig extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.132.0) The ID of the domain config function.
+     * (String, Available since v1.132.0) The ID of the domain config function.
      */
     declare public /*out*/ readonly configId: pulumi.Output<string>;
     /**
@@ -125,7 +125,7 @@ export class DomainConfig extends pulumi.CustomResource {
      */
     declare public readonly parentId: pulumi.Output<string>;
     /**
-     * (Available since v1.132.0) The Status of the function.
+     * (String, Available since v1.132.0) The Status of the function.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -176,7 +176,7 @@ export class DomainConfig extends pulumi.CustomResource {
  */
 export interface DomainConfigState {
     /**
-     * (Available since v1.132.0) The ID of the domain config function.
+     * (String, Available since v1.132.0) The ID of the domain config function.
      */
     configId?: pulumi.Input<string | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface DomainConfigState {
      */
     parentId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.132.0) The Status of the function.
+     * (String, Available since v1.132.0) The Status of the function.
      */
     status?: pulumi.Input<string | undefined>;
 }

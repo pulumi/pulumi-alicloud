@@ -4,8 +4,10 @@
 package com.pulumi.alicloud.eflo.inputs;
 
 import com.pulumi.alicloud.eflo.inputs.ClusterNodeGroupNodeArgs;
+import com.pulumi.alicloud.eflo.inputs.ClusterNodeGroupSystemDiskArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.List;
 import java.util.Objects;
@@ -16,6 +18,21 @@ import javax.annotation.Nullable;
 public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final ClusterNodeGroupArgs Empty = new ClusterNodeGroupArgs();
+
+    /**
+     * Whether to enable file system mounting.
+     * 
+     */
+    @Import(name="fileSystemMountEnabled")
+    private @Nullable Output<Boolean> fileSystemMountEnabled;
+
+    /**
+     * @return Whether to enable file system mounting.
+     * 
+     */
+    public Optional<Output<Boolean>> fileSystemMountEnabled() {
+        return Optional.ofNullable(this.fileSystemMountEnabled);
+    }
 
     /**
      * System Image ID
@@ -30,6 +47,36 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
      */
     public Optional<Output<String>> imageId() {
         return Optional.ofNullable(this.imageId);
+    }
+
+    /**
+     * The name of the key pair.
+     * 
+     */
+    @Import(name="keyPairName")
+    private @Nullable Output<String> keyPairName;
+
+    /**
+     * @return The name of the key pair.
+     * 
+     */
+    public Optional<Output<String>> keyPairName() {
+        return Optional.ofNullable(this.keyPairName);
+    }
+
+    /**
+     * Login Password
+     * 
+     */
+    @Import(name="loginPassword")
+    private @Nullable Output<String> loginPassword;
+
+    /**
+     * @return Login Password
+     * 
+     */
+    public Optional<Output<String>> loginPassword() {
+        return Optional.ofNullable(this.loginPassword);
     }
 
     /**
@@ -93,6 +140,36 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * The RAM role name of the node.
+     * 
+     */
+    @Import(name="ramRoleName")
+    private @Nullable Output<String> ramRoleName;
+
+    /**
+     * @return The RAM role name of the node.
+     * 
+     */
+    public Optional<Output<String>> ramRoleName() {
+        return Optional.ofNullable(this.ramRoleName);
+    }
+
+    /**
+     * System disk configuration. See `systemDisk` below.
+     * 
+     */
+    @Import(name="systemDisk")
+    private @Nullable Output<ClusterNodeGroupSystemDiskArgs> systemDisk;
+
+    /**
+     * @return System disk configuration. See `systemDisk` below.
+     * 
+     */
+    public Optional<Output<ClusterNodeGroupSystemDiskArgs>> systemDisk() {
+        return Optional.ofNullable(this.systemDisk);
+    }
+
+    /**
      * Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
      * 
      */
@@ -105,6 +182,21 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
      */
     public Optional<Output<String>> userData() {
         return Optional.ofNullable(this.userData);
+    }
+
+    /**
+     * Whether to enable GPU splitting.
+     * 
+     */
+    @Import(name="virtualGpuEnabled")
+    private @Nullable Output<Boolean> virtualGpuEnabled;
+
+    /**
+     * @return Whether to enable GPU splitting.
+     * 
+     */
+    public Optional<Output<Boolean>> virtualGpuEnabled() {
+        return Optional.ofNullable(this.virtualGpuEnabled);
     }
 
     /**
@@ -125,12 +217,18 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
     private ClusterNodeGroupArgs() {}
 
     private ClusterNodeGroupArgs(ClusterNodeGroupArgs $) {
+        this.fileSystemMountEnabled = $.fileSystemMountEnabled;
         this.imageId = $.imageId;
+        this.keyPairName = $.keyPairName;
+        this.loginPassword = $.loginPassword;
         this.machineType = $.machineType;
         this.nodeGroupDescription = $.nodeGroupDescription;
         this.nodeGroupName = $.nodeGroupName;
         this.nodes = $.nodes;
+        this.ramRoleName = $.ramRoleName;
+        this.systemDisk = $.systemDisk;
         this.userData = $.userData;
+        this.virtualGpuEnabled = $.virtualGpuEnabled;
         this.zoneId = $.zoneId;
     }
 
@@ -153,6 +251,27 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
+         * @param fileSystemMountEnabled Whether to enable file system mounting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fileSystemMountEnabled(@Nullable Output<Boolean> fileSystemMountEnabled) {
+            $.fileSystemMountEnabled = fileSystemMountEnabled;
+            return this;
+        }
+
+        /**
+         * @param fileSystemMountEnabled Whether to enable file system mounting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder fileSystemMountEnabled(Boolean fileSystemMountEnabled) {
+            return fileSystemMountEnabled(Output.of(fileSystemMountEnabled));
+        }
+
+        /**
          * @param imageId System Image ID
          * 
          * @return builder
@@ -171,6 +290,48 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
          */
         public Builder imageId(String imageId) {
             return imageId(Output.of(imageId));
+        }
+
+        /**
+         * @param keyPairName The name of the key pair.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyPairName(@Nullable Output<String> keyPairName) {
+            $.keyPairName = keyPairName;
+            return this;
+        }
+
+        /**
+         * @param keyPairName The name of the key pair.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder keyPairName(String keyPairName) {
+            return keyPairName(Output.of(keyPairName));
+        }
+
+        /**
+         * @param loginPassword Login Password
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loginPassword(@Nullable Output<String> loginPassword) {
+            $.loginPassword = loginPassword;
+            return this;
+        }
+
+        /**
+         * @param loginPassword Login Password
+         * 
+         * @return builder
+         * 
+         */
+        public Builder loginPassword(String loginPassword) {
+            return loginPassword(Output.of(loginPassword));
         }
 
         /**
@@ -268,6 +429,48 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
+         * @param ramRoleName The RAM role name of the node.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ramRoleName(@Nullable Output<String> ramRoleName) {
+            $.ramRoleName = ramRoleName;
+            return this;
+        }
+
+        /**
+         * @param ramRoleName The RAM role name of the node.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder ramRoleName(String ramRoleName) {
+            return ramRoleName(Output.of(ramRoleName));
+        }
+
+        /**
+         * @param systemDisk System disk configuration. See `systemDisk` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder systemDisk(@Nullable Output<ClusterNodeGroupSystemDiskArgs> systemDisk) {
+            $.systemDisk = systemDisk;
+            return this;
+        }
+
+        /**
+         * @param systemDisk System disk configuration. See `systemDisk` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder systemDisk(ClusterNodeGroupSystemDiskArgs systemDisk) {
+            return systemDisk(Output.of(systemDisk));
+        }
+
+        /**
          * @param userData Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
          * 
          * @return builder
@@ -286,6 +489,27 @@ public final class ClusterNodeGroupArgs extends com.pulumi.resources.ResourceArg
          */
         public Builder userData(String userData) {
             return userData(Output.of(userData));
+        }
+
+        /**
+         * @param virtualGpuEnabled Whether to enable GPU splitting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder virtualGpuEnabled(@Nullable Output<Boolean> virtualGpuEnabled) {
+            $.virtualGpuEnabled = virtualGpuEnabled;
+            return this;
+        }
+
+        /**
+         * @param virtualGpuEnabled Whether to enable GPU splitting.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder virtualGpuEnabled(Boolean virtualGpuEnabled) {
+            return virtualGpuEnabled(Output.of(virtualGpuEnabled));
         }
 
         /**

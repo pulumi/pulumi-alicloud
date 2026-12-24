@@ -33,16 +33,16 @@ class GetInstancesInstanceResult(dict):
                  version: _builtins.int,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str connection_string: (Available in 1.196.0+) The connection string of the DRDS instance.
-        :param _builtins.int create_time: Creation time of the instance.
-        :param _builtins.str description: The DRDS instance description.
-        :param _builtins.str id: The ID of the DRDS instance.
-        :param _builtins.str network_type: `Classic` for public classic network or `VPC` for private network.
-        :param _builtins.str port: (Available in 1.196.0+) The connection port of the DRDS instance.
-        :param _builtins.str status: Status of the instance.
-        :param _builtins.str type: The DRDS Instance type.
-        :param _builtins.int version: The DRDS Instance version.
-        :param _builtins.str zone_id: Zone ID the instance belongs to.
+        :param _builtins.str connection_string: (String, Available in 1.196.0+) The connection string of the DRDS instance.
+        :param _builtins.int create_time: (Int) Creation time of the instance.
+        :param _builtins.str description: (String) The DRDS instance description.
+        :param _builtins.str id: (String) The ID of the DRDS instance.
+        :param _builtins.str network_type: (String) `Classic` for public classic network or `VPC` for private network.
+        :param _builtins.str port: (String, Available in 1.196.0+) The connection port of the DRDS instance.
+        :param _builtins.str status: (String) Status of the instance.
+        :param _builtins.str type: (String) The DRDS Instance type.
+        :param _builtins.int version: (Int) The DRDS Instance version.
+        :param _builtins.str zone_id: (String) Zone ID the instance belongs to.
         """
         pulumi.set(__self__, "connection_string", connection_string)
         pulumi.set(__self__, "create_time", create_time)
@@ -59,7 +59,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        (Available in 1.196.0+) The connection string of the DRDS instance.
+        (String, Available in 1.196.0+) The connection string of the DRDS instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -67,7 +67,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.int:
         """
-        Creation time of the instance.
+        (Int) Creation time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -75,7 +75,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The DRDS instance description.
+        (String) The DRDS instance description.
         """
         return pulumi.get(self, "description")
 
@@ -83,7 +83,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the DRDS instance.
+        (String) The ID of the DRDS instance.
         """
         return pulumi.get(self, "id")
 
@@ -91,7 +91,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        `Classic` for public classic network or `VPC` for private network.
+        (String) `Classic` for public classic network or `VPC` for private network.
         """
         return pulumi.get(self, "network_type")
 
@@ -99,7 +99,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        (Available in 1.196.0+) The connection port of the DRDS instance.
+        (String, Available in 1.196.0+) The connection port of the DRDS instance.
         """
         return pulumi.get(self, "port")
 
@@ -107,7 +107,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Status of the instance.
+        (String) Status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -115,7 +115,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The DRDS Instance type.
+        (String) The DRDS Instance type.
         """
         return pulumi.get(self, "type")
 
@@ -123,7 +123,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.int:
         """
-        The DRDS Instance version.
+        (Int) The DRDS Instance version.
         """
         return pulumi.get(self, "version")
 
@@ -131,7 +131,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        Zone ID the instance belongs to.
+        (String) Zone ID the instance belongs to.
         """
         return pulumi.get(self, "zone_id")
 
@@ -161,27 +161,27 @@ class GetPolardbxInstancesInstanceResult(dict):
                  vpc_id: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str cn_class: Compute node specifications of the instance.
-        :param _builtins.int cn_node_count: The number of compute nodes.
-        :param _builtins.str create_time: The creation time of the instance.
-        :param _builtins.str description: Instance remarks.
-        :param _builtins.str dn_class: Storage node specifications of the instance.
-        :param _builtins.int dn_node_count: The number of storage nodes.
-        :param _builtins.str engine_version: Engine version of the instance.
-        :param _builtins.str id: The ID of the PolarDB-X instance.
-        :param _builtins.str network_type: The network type of the instance.
-        :param _builtins.str payment_type: The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
-        :param _builtins.str polardbx_instance_id: The ID of the PolarDB-X instance. Same as `id`.
-        :param _builtins.str primary_zone: Primary availability zone.
-        :param _builtins.str region_id: Region ID of the instance.
+        :param _builtins.str cn_class: (String) Compute node specifications of the instance.
+        :param _builtins.int cn_node_count: (Int) The number of compute nodes.
+        :param _builtins.str create_time: (String) The creation time of the instance.
+        :param _builtins.str description: (String) Instance remarks.
+        :param _builtins.str dn_class: (String) Storage node specifications of the instance.
+        :param _builtins.int dn_node_count: (Int) The number of storage nodes.
+        :param _builtins.str engine_version: (String) Engine version of the instance.
+        :param _builtins.str id: (String) The ID of the PolarDB-X instance.
+        :param _builtins.str network_type: (String) The network type of the instance.
+        :param _builtins.str payment_type: (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+        :param _builtins.str polardbx_instance_id: (String) The ID of the PolarDB-X instance. Same as `id`.
+        :param _builtins.str primary_zone: (String) Primary availability zone.
+        :param _builtins.str region_id: (String) Region ID of the instance.
         :param _builtins.str resource_group_id: The ID of the resource group used to filter instances.
-        :param _builtins.str secondary_zone: Secondary availability zone.
+        :param _builtins.str secondary_zone: (String) Secondary availability zone.
         :param _builtins.str status: Filter results by instance status. Valid values: `Creating`, `Running`, `MinorVersionUpgrading`, `ClassChanging`, `NodeCreating`, `NodeDeleting`, `Deleting`.
-        :param _builtins.str storage_type: Storage type of the instance. Valid values: `custom_local_ssd`, `cloud_auto`.
-        :param _builtins.str tertiary_zone: Third availability zone.
-        :param _builtins.str topology_type: Topology type of the instance. Valid values: `1azone`, `3azones`.
-        :param _builtins.str vpc_id: VPC ID of the instance.
-        :param _builtins.str zone_id: Availability zone of the instance.
+        :param _builtins.str storage_type: (String) Storage type of the instance. Valid values: `custom_local_ssd`, `cloud_auto`.
+        :param _builtins.str tertiary_zone: (String) Third availability zone.
+        :param _builtins.str topology_type: (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
+        :param _builtins.str vpc_id: (String) VPC ID of the instance.
+        :param _builtins.str zone_id: (String) Availability zone of the instance.
         """
         pulumi.set(__self__, "cn_class", cn_class)
         pulumi.set(__self__, "cn_node_count", cn_node_count)
@@ -209,7 +209,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="cnClass")
     def cn_class(self) -> _builtins.str:
         """
-        Compute node specifications of the instance.
+        (String) Compute node specifications of the instance.
         """
         return pulumi.get(self, "cn_class")
 
@@ -217,7 +217,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="cnNodeCount")
     def cn_node_count(self) -> _builtins.int:
         """
-        The number of compute nodes.
+        (Int) The number of compute nodes.
         """
         return pulumi.get(self, "cn_node_count")
 
@@ -225,7 +225,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the instance.
+        (String) The creation time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -233,7 +233,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Instance remarks.
+        (String) Instance remarks.
         """
         return pulumi.get(self, "description")
 
@@ -241,7 +241,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="dnClass")
     def dn_class(self) -> _builtins.str:
         """
-        Storage node specifications of the instance.
+        (String) Storage node specifications of the instance.
         """
         return pulumi.get(self, "dn_class")
 
@@ -249,7 +249,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="dnNodeCount")
     def dn_node_count(self) -> _builtins.int:
         """
-        The number of storage nodes.
+        (Int) The number of storage nodes.
         """
         return pulumi.get(self, "dn_node_count")
 
@@ -257,7 +257,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        Engine version of the instance.
+        (String) Engine version of the instance.
         """
         return pulumi.get(self, "engine_version")
 
@@ -265,7 +265,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the PolarDB-X instance.
+        (String) The ID of the PolarDB-X instance.
         """
         return pulumi.get(self, "id")
 
@@ -273,7 +273,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "network_type")
 
@@ -281,7 +281,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
+        (String) The billing method of the instance. Valid values: `Postpaid`, `Prepaid`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -289,7 +289,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="polardbxInstanceId")
     def polardbx_instance_id(self) -> _builtins.str:
         """
-        The ID of the PolarDB-X instance. Same as `id`.
+        (String) The ID of the PolarDB-X instance. Same as `id`.
         """
         return pulumi.get(self, "polardbx_instance_id")
 
@@ -297,7 +297,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="primaryZone")
     def primary_zone(self) -> _builtins.str:
         """
-        Primary availability zone.
+        (String) Primary availability zone.
         """
         return pulumi.get(self, "primary_zone")
 
@@ -305,7 +305,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID of the instance.
+        (String) Region ID of the instance.
         """
         return pulumi.get(self, "region_id")
 
@@ -321,7 +321,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="secondaryZone")
     def secondary_zone(self) -> _builtins.str:
         """
-        Secondary availability zone.
+        (String) Secondary availability zone.
         """
         return pulumi.get(self, "secondary_zone")
 
@@ -337,7 +337,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        Storage type of the instance. Valid values: `custom_local_ssd`, `cloud_auto`.
+        (String) Storage type of the instance. Valid values: `custom_local_ssd`, `cloud_auto`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -345,7 +345,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="tertiaryZone")
     def tertiary_zone(self) -> _builtins.str:
         """
-        Third availability zone.
+        (String) Third availability zone.
         """
         return pulumi.get(self, "tertiary_zone")
 
@@ -353,7 +353,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="topologyType")
     def topology_type(self) -> _builtins.str:
         """
-        Topology type of the instance. Valid values: `1azone`, `3azones`.
+        (String) Topology type of the instance. Valid values: `1azone`, `3azones`.
         """
         return pulumi.get(self, "topology_type")
 
@@ -361,7 +361,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        VPC ID of the instance.
+        (String) VPC ID of the instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -369,7 +369,7 @@ class GetPolardbxInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        Availability zone of the instance.
+        (String) Availability zone of the instance.
         """
         return pulumi.get(self, "zone_id")
 

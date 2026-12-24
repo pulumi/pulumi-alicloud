@@ -71,7 +71,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the associated instance. Value: **physical connection** physical connection.
+        /// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         /// </summary>
         [Output("instanceType")]
         public Output<string> InstanceType { get; private set; } = null!;
@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> QosId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the associated instance. Value:
+        /// (String) The status of the associated instance. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -141,7 +141,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The type of the associated instance. Value: **physical connection** physical connection.
+        /// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -167,7 +167,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The type of the associated instance. Value: **physical connection** physical connection.
+        /// The type of the associated instance. Value: **physical connection** physical connection. Valid values: `PHYSICALCONNECTION`.
         /// </summary>
         [Input("instanceType")]
         public Input<string>? InstanceType { get; set; }
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? QosId { get; set; }
 
         /// <summary>
-        /// The status of the associated instance. Value:
+        /// (String) The status of the associated instance. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

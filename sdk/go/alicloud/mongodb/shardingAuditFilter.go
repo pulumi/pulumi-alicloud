@@ -126,7 +126,7 @@ type ShardingAuditFilter struct {
 	Filter pulumi.StringOutput `pulumi:"filter"`
 	// The hot storage duration of the audit log, in days. The value range is 0 to 7. Only takes effect when `serviceType` is `V2_Standard`.
 	HotStoragePeriod pulumi.IntOutput `pulumi:"hotStoragePeriod"`
-	// The region ID of the sharding cluster instance.
+	// (String) The region ID of the sharding cluster instance.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The role of the node in the sharding cluster instance that the audit log filter applies to. Valid values:
 	RoleType pulumi.StringOutput `pulumi:"roleType"`
@@ -185,7 +185,7 @@ type shardingAuditFilterState struct {
 	Filter *string `pulumi:"filter"`
 	// The hot storage duration of the audit log, in days. The value range is 0 to 7. Only takes effect when `serviceType` is `V2_Standard`.
 	HotStoragePeriod *int `pulumi:"hotStoragePeriod"`
-	// The region ID of the sharding cluster instance.
+	// (String) The region ID of the sharding cluster instance.
 	RegionId *string `pulumi:"regionId"`
 	// The role of the node in the sharding cluster instance that the audit log filter applies to. Valid values:
 	RoleType *string `pulumi:"roleType"`
@@ -206,7 +206,7 @@ type ShardingAuditFilterState struct {
 	Filter pulumi.StringPtrInput
 	// The hot storage duration of the audit log, in days. The value range is 0 to 7. Only takes effect when `serviceType` is `V2_Standard`.
 	HotStoragePeriod pulumi.IntPtrInput
-	// The region ID of the sharding cluster instance.
+	// (String) The region ID of the sharding cluster instance.
 	RegionId pulumi.StringPtrInput
 	// The role of the node in the sharding cluster instance that the audit log filter applies to. Valid values:
 	RoleType pulumi.StringPtrInput
@@ -374,7 +374,7 @@ func (o ShardingAuditFilterOutput) HotStoragePeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *ShardingAuditFilter) pulumi.IntOutput { return v.HotStoragePeriod }).(pulumi.IntOutput)
 }
 
-// The region ID of the sharding cluster instance.
+// (String) The region ID of the sharding cluster instance.
 func (o ShardingAuditFilterOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ShardingAuditFilter) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

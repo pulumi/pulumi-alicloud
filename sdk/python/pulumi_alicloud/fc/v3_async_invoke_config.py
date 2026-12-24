@@ -138,11 +138,11 @@ class _V3AsyncInvokeConfigState:
         Input properties used for looking up and filtering V3AsyncInvokeConfig resources.
 
         :param pulumi.Input[_builtins.bool] async_task: Whether to enable an asynchronous task
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input['V3AsyncInvokeConfigDestinationConfigArgs'] destination_config: Target Configuration See `destination_config` below.
-        :param pulumi.Input[_builtins.str] function_arn: (Available since v1.234.0) Function resource identification
+        :param pulumi.Input[_builtins.str] function_arn: (String, Available since v1.234.0) Function resource identification
         :param pulumi.Input[_builtins.str] function_name: Function Name
-        :param pulumi.Input[_builtins.str] last_modified_time: (Available since v1.234.0) Last modification time
+        :param pulumi.Input[_builtins.str] last_modified_time: (String, Available since v1.234.0) Last modification time
         :param pulumi.Input[_builtins.int] max_async_event_age_in_seconds: Event maximum survival time
         :param pulumi.Input[_builtins.int] max_async_retry_attempts: Number of Asynchronous call retries
         :param pulumi.Input[_builtins.str] qualifier: Function version or alias
@@ -182,7 +182,7 @@ class _V3AsyncInvokeConfigState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -206,7 +206,7 @@ class _V3AsyncInvokeConfigState:
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Function resource identification
+        (String, Available since v1.234.0) Function resource identification
         """
         return pulumi.get(self, "function_arn")
 
@@ -230,7 +230,7 @@ class _V3AsyncInvokeConfigState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Last modification time
+        (String, Available since v1.234.0) Last modification time
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -565,11 +565,11 @@ class V3AsyncInvokeConfig(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] async_task: Whether to enable an asynchronous task
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[Union['V3AsyncInvokeConfigDestinationConfigArgs', 'V3AsyncInvokeConfigDestinationConfigArgsDict', 'outputs.V3AsyncInvokeConfigDestinationConfig']] destination_config: Target Configuration See `destination_config` below.
-        :param pulumi.Input[_builtins.str] function_arn: (Available since v1.234.0) Function resource identification
+        :param pulumi.Input[_builtins.str] function_arn: (String, Available since v1.234.0) Function resource identification
         :param pulumi.Input[_builtins.str] function_name: Function Name
-        :param pulumi.Input[_builtins.str] last_modified_time: (Available since v1.234.0) Last modification time
+        :param pulumi.Input[_builtins.str] last_modified_time: (String, Available since v1.234.0) Last modification time
         :param pulumi.Input[_builtins.int] max_async_event_age_in_seconds: Event maximum survival time
         :param pulumi.Input[_builtins.int] max_async_retry_attempts: Number of Asynchronous call retries
         :param pulumi.Input[_builtins.str] qualifier: Function version or alias
@@ -625,7 +625,7 @@ class V3AsyncInvokeConfig(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -641,7 +641,7 @@ class V3AsyncInvokeConfig(pulumi.CustomResource):
     @pulumi.getter(name="functionArn")
     def function_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Function resource identification
+        (String, Available since v1.234.0) Function resource identification
         """
         return pulumi.get(self, "function_arn")
 
@@ -657,7 +657,7 @@ class V3AsyncInvokeConfig(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Last modification time
+        (String, Available since v1.234.0) Last modification time
         """
         return pulumi.get(self, "last_modified_time")
 

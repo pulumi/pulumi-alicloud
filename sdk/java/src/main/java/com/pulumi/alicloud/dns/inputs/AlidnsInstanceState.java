@@ -122,14 +122,14 @@ public final class AlidnsInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      * 
      */
     @Import(name="versionName")
     private @Nullable Output<String> versionName;
 
     /**
-     * @return Paid package version name.
+     * @return (String) Paid package version name.
      * 
      */
     public Optional<Output<String>> versionName() {
@@ -315,7 +315,7 @@ public final class AlidnsInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param versionName Paid package version name.
+         * @param versionName (String) Paid package version name.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class AlidnsInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param versionName Paid package version name.
+         * @param versionName (String) Paid package version name.
          * 
          * @return builder
          * 

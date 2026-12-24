@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.63.0.
  *
- * > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+ * > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
  *
  * ## Example Usage
  *
@@ -61,7 +61,7 @@ export interface GetCiphertextArgs {
  */
 export interface GetCiphertextResult {
     /**
-     * The ciphertext of the data key encrypted with the primary CMK version.
+     * (String) The ciphertext of the data key encrypted with the primary CMK version.
      */
     readonly ciphertextBlob: string;
     readonly encryptionContext?: {[key: string]: string};
@@ -77,7 +77,7 @@ export interface GetCiphertextResult {
  *
  * > **NOTE:** Available since v1.63.0.
  *
- * > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+ * > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
  *
  * ## Example Usage
  *

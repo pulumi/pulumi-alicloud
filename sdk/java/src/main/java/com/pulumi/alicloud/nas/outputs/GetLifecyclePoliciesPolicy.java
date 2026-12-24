@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetLifecyclePoliciesPolicy {
     /**
-     * @return The time when the lifecycle management policy was created.
+     * @return (String) The time when the lifecycle management policy was created.
      * 
      */
     private String createTime;
@@ -22,34 +22,34 @@ public final class GetLifecyclePoliciesPolicy {
      */
     private String fileSystemId;
     /**
-     * @return The ID of the Lifecycle Policy. Its value is same as Queue Name.
+     * @return (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
      * 
      */
     private String id;
     /**
-     * @return The name of the lifecycle management policy.
+     * @return (String) The name of the lifecycle management policy.
      * 
      */
     private String lifecyclePolicyName;
     /**
-     * @return The rules in the lifecycle management policy.
+     * @return (String) The rules in the lifecycle management policy.
      * 
      */
     private String lifecycleRuleName;
     /**
-     * @return The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+     * @return (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
      * 
      */
     private List<String> paths;
     /**
-     * @return The storage type of the data that is dumped to the IA storage medium.
+     * @return (String) The storage type of the data that is dumped to the IA storage medium.
      * 
      */
     private String storageType;
 
     private GetLifecyclePoliciesPolicy() {}
     /**
-     * @return The time when the lifecycle management policy was created.
+     * @return (String) The time when the lifecycle management policy was created.
      * 
      */
     public String createTime() {
@@ -63,35 +63,35 @@ public final class GetLifecyclePoliciesPolicy {
         return this.fileSystemId;
     }
     /**
-     * @return The ID of the Lifecycle Policy. Its value is same as Queue Name.
+     * @return (String) The ID of the Lifecycle Policy. Its value is same as Queue Name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the lifecycle management policy.
+     * @return (String) The name of the lifecycle management policy.
      * 
      */
     public String lifecyclePolicyName() {
         return this.lifecyclePolicyName;
     }
     /**
-     * @return The rules in the lifecycle management policy.
+     * @return (String) The rules in the lifecycle management policy.
      * 
      */
     public String lifecycleRuleName() {
         return this.lifecycleRuleName;
     }
     /**
-     * @return The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
+     * @return (List) The list of absolute paths for multiple directories. In this case, you can associate a lifecycle management policy with each directory.
      * 
      */
     public List<String> paths() {
         return this.paths;
     }
     /**
-     * @return The storage type of the data that is dumped to the IA storage medium.
+     * @return (String) The storage type of the data that is dumped to the IA storage medium.
      * 
      */
     public String storageType() {

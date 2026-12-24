@@ -94,14 +94,17 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * User-defined configuration
+     * The user-defined configuration of the instance, in YAML format. For example:
      * 
      */
     @Import(name="configuration")
     private @Nullable Output<String> configuration;
 
     /**
-     * @return User-defined configuration
+     * @return {{% examples %}}
+     * The user-defined configuration of the instance, in YAML format. For example:
+     * 
+     * {{% /examples %}}
      * 
      */
     public Optional<Output<String>> configuration() {
@@ -109,14 +112,14 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Instance creation time.
+     * (String) Instance creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Instance creation time.
+     * @return (String) Instance creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -169,14 +172,14 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+     * (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
      * 
      */
     @Import(name="expireTime")
     private @Nullable Output<String> expireTime;
 
     /**
-     * @return (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+     * @return (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
      * 
      */
     public Optional<Output<String>> expireTime() {
@@ -259,18 +262,18 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      * 
      */
     @Import(name="multiZoneMode")
     private @Nullable Output<String> multiZoneMode;
 
     /**
-     * @return Availability Zone mode. The default Single.
-     * - Single: Single zone.
-     * - Two: Dual Availability Zones.
+     * @return Availability zone mode. Supported values:
+     * - `Single`: Single zone (default).
+     * - `Two`: Dual availability zones.
      * 
      */
     public Optional<Output<String>> multiZoneMode() {
@@ -278,14 +281,14 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Available since v1.294.0) Alibaba Cloud Order Number.
+     * (String, Available since v1.294.0) Alibaba Cloud Order Number.
      * 
      */
     @Import(name="orderId")
     private @Nullable Output<String> orderId;
 
     /**
-     * @return (Available since v1.294.0) Alibaba Cloud Order Number.
+     * @return (String, Available since v1.294.0) Alibaba Cloud Order Number.
      * 
      */
     public Optional<Output<String>> orderId() {
@@ -313,10 +316,6 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
 
     /**
      * Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
      */
     @Import(name="paymentDurationUnit")
@@ -324,10 +323,6 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return Paid unit , Enumeration value:
-     * - Month: Month
-     * - Year: Year
-     * 
-     * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
      * 
      */
     public Optional<Output<String>> paymentDurationUnit() {
@@ -335,18 +330,18 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return Payment Type ,Enumeration value:
-     * - PayAsYouGo: Pay by volume
-     * - Subscription: Package year package month
+     * @return Payment type. Supported values:
+     * - `PayAsYouGo`: Pay-as-you-go.
+     * - `Subscription`: Subscription (monthly or yearly).
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -369,14 +364,14 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The regionId.
+     * (String) The regionId.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The regionId.
+     * @return (String) The regionId.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -399,14 +394,14 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Available since v1.294.0) Instance running time.
+     * (Int, Available since v1.294.0) Instance running time.
      * 
      */
     @Import(name="runningTime")
     private @Nullable Output<Integer> runningTime;
 
     /**
-     * @return (Available since v1.294.0) Instance running time.
+     * @return (Int, Available since v1.294.0) Instance running time.
      * 
      */
     public Optional<Output<Integer>> runningTime() {
@@ -414,14 +409,14 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Available since v1.294.0) Configured Security Group id.
+     * (List, Available since v1.294.0) Configured Security Group id.
      * 
      */
     @Import(name="securityGroupIds")
     private @Nullable Output<List<String>> securityGroupIds;
 
     /**
-     * @return (Available since v1.294.0) Configured Security Group id.
+     * @return (List, Available since v1.294.0) Configured Security Group id.
      * 
      */
     public Optional<Output<List<String>>> securityGroupIds() {
@@ -429,14 +424,14 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Instance status.
+     * (String) Instance status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Instance status.
+     * @return (String) Instance status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -667,7 +662,10 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param configuration User-defined configuration
+         * @param configuration {{% examples %}}
+         * The user-defined configuration of the instance, in YAML format. For example:
+         * 
+         * {{% /examples %}}
          * 
          * @return builder
          * 
@@ -678,7 +676,10 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param configuration User-defined configuration
+         * @param configuration {{% examples %}}
+         * The user-defined configuration of the instance, in YAML format. For example:
+         * 
+         * {{% /examples %}}
          * 
          * @return builder
          * 
@@ -688,7 +689,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime Instance creation time.
+         * @param createTime (String) Instance creation time.
          * 
          * @return builder
          * 
@@ -699,7 +700,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime Instance creation time.
+         * @param createTime (String) Instance creation time.
          * 
          * @return builder
          * 
@@ -772,7 +773,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param expireTime (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+         * @param expireTime (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
          * 
          * @return builder
          * 
@@ -783,7 +784,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param expireTime (Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
+         * @param expireTime (String, Available since v1.294.0) The expiration time of the instance, which is returned by the package year and month cluster.
          * 
          * @return builder
          * 
@@ -898,9 +899,9 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param multiZoneMode Availability Zone mode. The default Single.
-         * - Single: Single zone.
-         * - Two: Dual Availability Zones.
+         * @param multiZoneMode Availability zone mode. Supported values:
+         * - `Single`: Single zone (default).
+         * - `Two`: Dual availability zones.
          * 
          * @return builder
          * 
@@ -911,9 +912,9 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param multiZoneMode Availability Zone mode. The default Single.
-         * - Single: Single zone.
-         * - Two: Dual Availability Zones.
+         * @param multiZoneMode Availability zone mode. Supported values:
+         * - `Single`: Single zone (default).
+         * - `Two`: Dual availability zones.
          * 
          * @return builder
          * 
@@ -923,7 +924,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param orderId (Available since v1.294.0) Alibaba Cloud Order Number.
+         * @param orderId (String, Available since v1.294.0) Alibaba Cloud Order Number.
          * 
          * @return builder
          * 
@@ -934,7 +935,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param orderId (Available since v1.294.0) Alibaba Cloud Order Number.
+         * @param orderId (String, Available since v1.294.0) Alibaba Cloud Order Number.
          * 
          * @return builder
          * 
@@ -970,10 +971,6 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param paymentDurationUnit Paid unit , Enumeration value:
-         * - Month: Month
-         * - Year: Year
-         * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 
          * @return builder
          * 
@@ -985,10 +982,6 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param paymentDurationUnit Paid unit , Enumeration value:
-         * - Month: Month
-         * - Year: Year
-         * 
-         * &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
          * 
          * @return builder
          * 
@@ -998,9 +991,9 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param paymentType Payment Type ,Enumeration value:
-         * - PayAsYouGo: Pay by volume
-         * - Subscription: Package year package month
+         * @param paymentType Payment type. Supported values:
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription (monthly or yearly).
          * 
          * @return builder
          * 
@@ -1011,9 +1004,9 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param paymentType Payment Type ,Enumeration value:
-         * - PayAsYouGo: Pay by volume
-         * - Subscription: Package year package month
+         * @param paymentType Payment type. Supported values:
+         * - `PayAsYouGo`: Pay-as-you-go.
+         * - `Subscription`: Subscription (monthly or yearly).
          * 
          * @return builder
          * 
@@ -1044,7 +1037,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param regionId The regionId.
+         * @param regionId (String) The regionId.
          * 
          * @return builder
          * 
@@ -1055,7 +1048,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param regionId The regionId.
+         * @param regionId (String) The regionId.
          * 
          * @return builder
          * 
@@ -1086,7 +1079,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runningTime (Available since v1.294.0) Instance running time.
+         * @param runningTime (Int, Available since v1.294.0) Instance running time.
          * 
          * @return builder
          * 
@@ -1097,7 +1090,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param runningTime (Available since v1.294.0) Instance running time.
+         * @param runningTime (Int, Available since v1.294.0) Instance running time.
          * 
          * @return builder
          * 
@@ -1107,7 +1100,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param securityGroupIds (Available since v1.294.0) Configured Security Group id.
+         * @param securityGroupIds (List, Available since v1.294.0) Configured Security Group id.
          * 
          * @return builder
          * 
@@ -1118,7 +1111,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param securityGroupIds (Available since v1.294.0) Configured Security Group id.
+         * @param securityGroupIds (List, Available since v1.294.0) Configured Security Group id.
          * 
          * @return builder
          * 
@@ -1128,7 +1121,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param securityGroupIds (Available since v1.294.0) Configured Security Group id.
+         * @param securityGroupIds (List, Available since v1.294.0) Configured Security Group id.
          * 
          * @return builder
          * 
@@ -1138,7 +1131,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status Instance status.
+         * @param status (String) Instance status.
          * 
          * @return builder
          * 
@@ -1149,7 +1142,7 @@ public final class MilvusInstanceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status Instance status.
+         * @param status (String) Instance status.
          * 
          * @return builder
          * 

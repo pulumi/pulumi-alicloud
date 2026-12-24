@@ -106,7 +106,7 @@ type GroupPolicyAttachment struct {
 	GroupName pulumi.StringOutput `pulumi:"groupName"`
 	// The name of the policy.
 	PolicyName pulumi.StringOutput `pulumi:"policyName"`
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringOutput `pulumi:"policyType"`
@@ -155,7 +155,7 @@ type groupPolicyAttachmentState struct {
 	GroupName *string `pulumi:"groupName"`
 	// The name of the policy.
 	PolicyName *string `pulumi:"policyName"`
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType *string `pulumi:"policyType"`
@@ -166,7 +166,7 @@ type GroupPolicyAttachmentState struct {
 	GroupName pulumi.StringPtrInput
 	// The name of the policy.
 	PolicyName pulumi.StringPtrInput
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringPtrInput
@@ -187,7 +187,7 @@ type groupPolicyAttachmentArgs struct {
 	GroupName string `pulumi:"groupName"`
 	// The name of the policy.
 	PolicyName string `pulumi:"policyName"`
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType string `pulumi:"policyType"`
@@ -199,7 +199,7 @@ type GroupPolicyAttachmentArgs struct {
 	GroupName pulumi.StringInput
 	// The name of the policy.
 	PolicyName pulumi.StringInput
-	// Policy type.
+	// Policy type. Valid values: `System`, `Custom`.
 	// - Custom: Custom policy.
 	// - System: System policy.
 	PolicyType pulumi.StringInput
@@ -302,7 +302,7 @@ func (o GroupPolicyAttachmentOutput) PolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *GroupPolicyAttachment) pulumi.StringOutput { return v.PolicyName }).(pulumi.StringOutput)
 }
 
-// Policy type.
+// Policy type. Valid values: `System`, `Custom`.
 // - Custom: Custom policy.
 // - System: System policy.
 func (o GroupPolicyAttachmentOutput) PolicyType() pulumi.StringOutput {

@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud
         /// <summary>
         /// This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
+        /// &gt; **NOTE:** Available since v0.1.0
+        /// 
         /// &gt; **NOTE:** If one zone is sold out, it will not be exported.
         /// 
         /// ## Example Usage
@@ -42,6 +44,8 @@ namespace Pulumi.AliCloud
         /// <summary>
         /// This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
         /// 
+        /// &gt; **NOTE:** Available since v0.1.0
+        /// 
         /// &gt; **NOTE:** If one zone is sold out, it will not be exported.
         /// 
         /// ## Example Usage
@@ -69,6 +73,8 @@ namespace Pulumi.AliCloud
 
         /// <summary>
         /// This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
+        /// 
+        /// &gt; **NOTE:** Available since v0.1.0
         /// 
         /// &gt; **NOTE:** If one zone is sold out, it will not be exported.
         /// 
@@ -100,13 +106,13 @@ namespace Pulumi.AliCloud
     public sealed class GetZonesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Filter the results by a specific disk category. Can be either `Cloud`, `CloudEfficiency`, `CloudSsd`, `EphemeralSsd`.
+        /// Filter the results by a specific disk category. Can be either `Cloud`, `CloudEfficiency`, `CloudSsd`, `EphemeralSsd`. Valid values: `All`, `Cloud`, `EphemeralSsd`, `CloudEssd`, `CloudEfficiency`, `CloudSsd`, `LocalDisk`.
         /// </summary>
         [Input("availableDiskCategory")]
         public string? AvailableDiskCategory { get; set; }
 
         /// <summary>
-        /// Filter the results by a specific instance type.
+        /// Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
         /// </summary>
         [Input("availableInstanceType")]
         public string? AvailableInstanceType { get; set; }
@@ -136,7 +142,7 @@ namespace Pulumi.AliCloud
         public string? AvailableSlbAddressType { get; set; }
 
         /// <summary>
-        /// Default to false and only output `Id` in the `Zones` block. Set it to true can output more details.
+        /// Default to `False` and only output `Id` in the `Zones` block. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
@@ -166,7 +172,7 @@ namespace Pulumi.AliCloud
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+        /// Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
         /// </summary>
         [Input("spotStrategy")]
         public string? SpotStrategy { get; set; }
@@ -180,13 +186,13 @@ namespace Pulumi.AliCloud
     public sealed class GetZonesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Filter the results by a specific disk category. Can be either `Cloud`, `CloudEfficiency`, `CloudSsd`, `EphemeralSsd`.
+        /// Filter the results by a specific disk category. Can be either `Cloud`, `CloudEfficiency`, `CloudSsd`, `EphemeralSsd`. Valid values: `All`, `Cloud`, `EphemeralSsd`, `CloudEssd`, `CloudEfficiency`, `CloudSsd`, `LocalDisk`.
         /// </summary>
         [Input("availableDiskCategory")]
         public Input<string>? AvailableDiskCategory { get; set; }
 
         /// <summary>
-        /// Filter the results by a specific instance type.
+        /// Filter the results by a specific instance type. The value must start with `ecs.`, for example `ecs.g6.large`.
         /// </summary>
         [Input("availableInstanceType")]
         public Input<string>? AvailableInstanceType { get; set; }
@@ -216,7 +222,7 @@ namespace Pulumi.AliCloud
         public Input<string>? AvailableSlbAddressType { get; set; }
 
         /// <summary>
-        /// Default to false and only output `Id` in the `Zones` block. Set it to true can output more details.
+        /// Default to `False` and only output `Id` in the `Zones` block. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
@@ -246,7 +252,7 @@ namespace Pulumi.AliCloud
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// - (Optional) Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
+        /// Filter the results by a specific ECS spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
         /// </summary>
         [Input("spotStrategy")]
         public Input<string>? SpotStrategy { get; set; }
@@ -264,7 +270,7 @@ namespace Pulumi.AliCloud
         public readonly string? AvailableDiskCategory;
         public readonly string? AvailableInstanceType;
         /// <summary>
-        /// Type of resources that can be created.
+        /// (List) Type of resources that can be created.
         /// </summary>
         public readonly string? AvailableResourceCreation;
         public readonly string? AvailableSlbAddressIpVersion;
@@ -275,7 +281,7 @@ namespace Pulumi.AliCloud
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of zone IDs.
+        /// (List) A list of zone IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceChargeType;
@@ -284,7 +290,7 @@ namespace Pulumi.AliCloud
         public readonly string? OutputFile;
         public readonly string? SpotStrategy;
         /// <summary>
-        /// A list of availability zones. Each element contains the following attributes:
+        /// A list of availability zones.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneResult> Zones;
 

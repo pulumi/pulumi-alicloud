@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Ram.Outputs
     public sealed class GetSystemPolicysPolicyResult
     {
         /// <summary>
-        /// Number of references.
+        /// (Int) Number of references.
         /// </summary>
         public readonly int AttachmentCount;
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The permission policy description.
+        /// (String) The permission policy description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The permission policy name.
+        /// (String) The permission policy name.
         /// </summary>
         public readonly string PolicyName;
         /// <summary>
-        /// Permission policy type.
+        /// (String) Permission policy type.
         /// </summary>
         public readonly string PolicyType;
         /// <summary>
-        /// Modification time.
+        /// (String) Modification time.
         /// </summary>
         public readonly string UpdateDate;
 

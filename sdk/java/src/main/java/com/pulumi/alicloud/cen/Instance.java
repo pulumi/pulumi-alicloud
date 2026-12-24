@@ -88,14 +88,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.cenInstanceName;
     }
     /**
-     * The time when the CEN instance was created.
+     * (String) The time when the CEN instance was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the CEN instance was created.
+     * @return (String) The time when the CEN instance was created.
      * 
      */
     public Output<String> createTime() {
@@ -116,7 +116,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.98.0. New field &#39;cen_instance_name&#39; instead.
      * 
@@ -126,21 +126,21 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.246.0. New field &#39;cen_instance_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      * 
      */
     @Export(name="protectionLevel", refs={String.class}, tree="[0]")
     private Output<String> protectionLevel;
 
     /**
-     * @return The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * @return The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      * 
      */
     public Output<String> protectionLevel() {
@@ -161,14 +161,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+     * (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+     * @return (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
      * 
      */
     public Output<String> status() {

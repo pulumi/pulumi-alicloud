@@ -33,6 +33,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &RouterGrantAssociation{}
 	case "alicloud:expressconnect/routerInterface:RouterInterface":
 		r = &RouterInterface{}
+	case "alicloud:expressconnect/routerRouteMapAssociation:RouterRouteMapAssociation":
+		r = &RouterRouteMapAssociation{}
 	case "alicloud:expressconnect/routerTrAssociation:RouterTrAssociation":
 		r = &RouterTrAssociation{}
 	case "alicloud:expressconnect/routerVbrChildInstance:RouterVbrChildInstance":
@@ -94,6 +96,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"expressconnect/routerInterface",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"expressconnect/routerRouteMapAssociation",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

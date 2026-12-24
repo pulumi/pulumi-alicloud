@@ -19,12 +19,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEcsLaunchTemplatesTemplate {
     /**
-     * @return The automatic release time of the instance.
+     * @return (String) The automatic release time of the instance.
      * 
      */
     private String autoReleaseTime;
     /**
-     * @return The ID of the Alibaba Cloud account that created the launch template.
+     * @return (String) The ID of the Alibaba Cloud account that created the launch template.
      * 
      */
     private String createdBy;
@@ -34,107 +34,107 @@ public final class GetEcsLaunchTemplatesTemplate {
      */
     private List<GetEcsLaunchTemplatesTemplateDataDisk> dataDisks;
     /**
-     * @return The default version number of the launch template.
+     * @return (Int) The default version number of the launch template.
      * 
      */
     private Integer defaultVersionNumber;
     /**
-     * @return The ID of the deployment set.
+     * @return (String) The ID of the deployment set.
      * 
      */
     private String deploymentSetId;
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     private String description;
     /**
-     * @return Indicates whether the operating system configuration of the instance is enabled.
+     * @return (Bool) Indicates whether the operating system configuration of the instance is enabled.
      * 
      */
     private Boolean enableVmOsConfig;
     /**
-     * @return The hostname of the instance.
+     * @return (String) The hostname of the instance.
      * 
      */
     private String hostName;
     /**
-     * @return Whether to enable access to instance metadata.
+     * @return (String) Whether to enable access to instance metadata.
      * 
      */
     private String httpEndpoint;
     /**
-     * @return The HTTP PUT response hop limit required for instance metadata requests.
+     * @return (Int) The HTTP PUT response hop limit required for instance metadata requests.
      * 
      */
     private Integer httpPutResponseHopLimit;
     /**
-     * @return Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+     * @return (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
      * 
      */
     private String httpTokens;
     /**
-     * @return The ID of the Launch Template.
+     * @return (String) The ID of the Launch Template.
      * 
      */
     private String id;
     /**
-     * @return The ID of the image.
+     * @return (String) The ID of the image.
      * 
      */
     private String imageId;
     /**
-     * @return The source of the image.
+     * @return (String) The source of the image.
      * 
      */
     private String imageOwnerAlias;
     /**
-     * @return The billing method of the instance.
+     * @return (String) The billing method of the instance.
      * 
      */
     private String instanceChargeType;
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     private String instanceName;
     /**
-     * @return The instance type of the instance.
+     * @return (String) The instance type of the instance.
      * 
      */
     private String instanceType;
     /**
-     * @return The billing method for network usage.
+     * @return (String) The billing method for network usage.
      * 
      */
     private String internetChargeType;
     /**
-     * @return The maximum inbound public bandwidth.
+     * @return (Int) The maximum inbound public bandwidth.
      * 
      */
     private Integer internetMaxBandwidthIn;
     /**
-     * @return The maximum outbound public bandwidth.
+     * @return (Int) The maximum outbound public bandwidth.
      * 
      */
     private Integer internetMaxBandwidthOut;
     /**
-     * @return Indicates whether the instance is I/O optimized.
+     * @return (String) Indicates whether the instance is I/O optimized.
      * 
      */
     private String ioOptimized;
     /**
-     * @return The name of the key pair.
+     * @return (String) The name of the key pair.
      * 
      */
     private String keyPairName;
     /**
-     * @return The latest version number of the launch template.
+     * @return (Int) The latest version number of the launch template.
      * 
      */
     private Integer latestVersionNumber;
     /**
-     * @return The ID of the Launch Template.
+     * @return (String) The ID of the Launch Template.
      * 
      */
     private String launchTemplateId;
@@ -144,7 +144,7 @@ public final class GetEcsLaunchTemplatesTemplate {
      */
     private String launchTemplateName;
     /**
-     * @return The time when a version was added to or deleted from the launch template.
+     * @return (String) The time when a version was added to or deleted from the launch template.
      * 
      */
     private String modifiedTime;
@@ -154,62 +154,62 @@ public final class GetEcsLaunchTemplatesTemplate {
      */
     private List<GetEcsLaunchTemplatesTemplateNetworkInterface> networkInterfaces;
     /**
-     * @return Network type of the instance.
+     * @return (String) Network type of the instance.
      * 
      */
     private String networkType;
     /**
-     * @return Whether to use the password preset by the mirror.
+     * @return (Bool) Whether to use the password preset by the mirror.
      * 
      */
     private Boolean passwordInherit;
     /**
-     * @return The subscription period of the instance.
+     * @return (Int) The subscription period of the instance.
      * 
      */
     private Integer period;
     /**
-     * @return The private IP address of the instance.
+     * @return (String) The private IP address of the instance.
      * 
      */
     private String privateIpAddress;
     /**
-     * @return The RAM role name of the instance.
+     * @return (String) The RAM role name of the instance.
      * 
      */
     private String ramRoleName;
     /**
-     * @return The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+     * @return (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return Whether or not to activate the security enhancement feature and install network security software free of charge.
+     * @return (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
      * 
      */
     private String securityEnhancementStrategy;
     /**
-     * @return The security group ID must be one in the same VPC.
+     * @return (String) The security group ID must be one in the same VPC.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The security group IDs.
+     * @return (List) The security group IDs.
      * 
      */
     private List<String> securityGroupIds;
     /**
-     * @return The protection period of the preemptible instance.
+     * @return (String) The protection period of the preemptible instance.
      * 
      */
     private String spotDuration;
     /**
-     * @return Sets the maximum hourly instance price.
+     * @return (Float) Sets the maximum hourly instance price.
      * 
      */
     private Double spotPriceLimit;
     /**
-     * @return The spot strategy for a Pay-As-You-Go instance.
+     * @return (String) The spot strategy for a Pay-As-You-Go instance.
      * 
      */
     private String spotStrategy;
@@ -224,41 +224,41 @@ public final class GetEcsLaunchTemplatesTemplate {
      */
     private Map<String,String> templateTags;
     /**
-     * @return The user data of the instance.
+     * @return (String) The user data of the instance.
      * 
      */
     private String userData;
     /**
-     * @return The Version Description.
+     * @return (String) The Version Description.
      * 
      */
     private String versionDescription;
     /**
-     * @return VpcId.
+     * @return (String) VpcId.
      * 
      */
     private String vpcId;
     /**
-     * @return The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+     * @return (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
      * 
      */
     private String vswitchId;
     /**
-     * @return The Zone Id.
+     * @return (String) The Zone Id.
      * 
      */
     private String zoneId;
 
     private GetEcsLaunchTemplatesTemplate() {}
     /**
-     * @return The automatic release time of the instance.
+     * @return (String) The automatic release time of the instance.
      * 
      */
     public String autoReleaseTime() {
         return this.autoReleaseTime;
     }
     /**
-     * @return The ID of the Alibaba Cloud account that created the launch template.
+     * @return (String) The ID of the Alibaba Cloud account that created the launch template.
      * 
      */
     public String createdBy() {
@@ -272,147 +272,147 @@ public final class GetEcsLaunchTemplatesTemplate {
         return this.dataDisks;
     }
     /**
-     * @return The default version number of the launch template.
+     * @return (Int) The default version number of the launch template.
      * 
      */
     public Integer defaultVersionNumber() {
         return this.defaultVersionNumber;
     }
     /**
-     * @return The ID of the deployment set.
+     * @return (String) The ID of the deployment set.
      * 
      */
     public String deploymentSetId() {
         return this.deploymentSetId;
     }
     /**
-     * @return System disk description.
+     * @return (String) System disk description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Indicates whether the operating system configuration of the instance is enabled.
+     * @return (Bool) Indicates whether the operating system configuration of the instance is enabled.
      * 
      */
     public Boolean enableVmOsConfig() {
         return this.enableVmOsConfig;
     }
     /**
-     * @return The hostname of the instance.
+     * @return (String) The hostname of the instance.
      * 
      */
     public String hostName() {
         return this.hostName;
     }
     /**
-     * @return Whether to enable access to instance metadata.
+     * @return (String) Whether to enable access to instance metadata.
      * 
      */
     public String httpEndpoint() {
         return this.httpEndpoint;
     }
     /**
-     * @return The HTTP PUT response hop limit required for instance metadata requests.
+     * @return (Int) The HTTP PUT response hop limit required for instance metadata requests.
      * 
      */
     public Integer httpPutResponseHopLimit() {
         return this.httpPutResponseHopLimit;
     }
     /**
-     * @return Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+     * @return (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
      * 
      */
     public String httpTokens() {
         return this.httpTokens;
     }
     /**
-     * @return The ID of the Launch Template.
+     * @return (String) The ID of the Launch Template.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the image.
+     * @return (String) The ID of the image.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The source of the image.
+     * @return (String) The source of the image.
      * 
      */
     public String imageOwnerAlias() {
         return this.imageOwnerAlias;
     }
     /**
-     * @return The billing method of the instance.
+     * @return (String) The billing method of the instance.
      * 
      */
     public String instanceChargeType() {
         return this.instanceChargeType;
     }
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The instance type of the instance.
+     * @return (String) The instance type of the instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The billing method for network usage.
+     * @return (String) The billing method for network usage.
      * 
      */
     public String internetChargeType() {
         return this.internetChargeType;
     }
     /**
-     * @return The maximum inbound public bandwidth.
+     * @return (Int) The maximum inbound public bandwidth.
      * 
      */
     public Integer internetMaxBandwidthIn() {
         return this.internetMaxBandwidthIn;
     }
     /**
-     * @return The maximum outbound public bandwidth.
+     * @return (Int) The maximum outbound public bandwidth.
      * 
      */
     public Integer internetMaxBandwidthOut() {
         return this.internetMaxBandwidthOut;
     }
     /**
-     * @return Indicates whether the instance is I/O optimized.
+     * @return (String) Indicates whether the instance is I/O optimized.
      * 
      */
     public String ioOptimized() {
         return this.ioOptimized;
     }
     /**
-     * @return The name of the key pair.
+     * @return (String) The name of the key pair.
      * 
      */
     public String keyPairName() {
         return this.keyPairName;
     }
     /**
-     * @return The latest version number of the launch template.
+     * @return (Int) The latest version number of the launch template.
      * 
      */
     public Integer latestVersionNumber() {
         return this.latestVersionNumber;
     }
     /**
-     * @return The ID of the Launch Template.
+     * @return (String) The ID of the Launch Template.
      * 
      */
     public String launchTemplateId() {
@@ -426,7 +426,7 @@ public final class GetEcsLaunchTemplatesTemplate {
         return this.launchTemplateName;
     }
     /**
-     * @return The time when a version was added to or deleted from the launch template.
+     * @return (String) The time when a version was added to or deleted from the launch template.
      * 
      */
     public String modifiedTime() {
@@ -440,84 +440,84 @@ public final class GetEcsLaunchTemplatesTemplate {
         return this.networkInterfaces;
     }
     /**
-     * @return Network type of the instance.
+     * @return (String) Network type of the instance.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return Whether to use the password preset by the mirror.
+     * @return (Bool) Whether to use the password preset by the mirror.
      * 
      */
     public Boolean passwordInherit() {
         return this.passwordInherit;
     }
     /**
-     * @return The subscription period of the instance.
+     * @return (Int) The subscription period of the instance.
      * 
      */
     public Integer period() {
         return this.period;
     }
     /**
-     * @return The private IP address of the instance.
+     * @return (String) The private IP address of the instance.
      * 
      */
     public String privateIpAddress() {
         return this.privateIpAddress;
     }
     /**
-     * @return The RAM role name of the instance.
+     * @return (String) The RAM role name of the instance.
      * 
      */
     public String ramRoleName() {
         return this.ramRoleName;
     }
     /**
-     * @return The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+     * @return (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return Whether or not to activate the security enhancement feature and install network security software free of charge.
+     * @return (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
      * 
      */
     public String securityEnhancementStrategy() {
         return this.securityEnhancementStrategy;
     }
     /**
-     * @return The security group ID must be one in the same VPC.
+     * @return (String) The security group ID must be one in the same VPC.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The security group IDs.
+     * @return (List) The security group IDs.
      * 
      */
     public List<String> securityGroupIds() {
         return this.securityGroupIds;
     }
     /**
-     * @return The protection period of the preemptible instance.
+     * @return (String) The protection period of the preemptible instance.
      * 
      */
     public String spotDuration() {
         return this.spotDuration;
     }
     /**
-     * @return Sets the maximum hourly instance price.
+     * @return (Float) Sets the maximum hourly instance price.
      * 
      */
     public Double spotPriceLimit() {
         return this.spotPriceLimit;
     }
     /**
-     * @return The spot strategy for a Pay-As-You-Go instance.
+     * @return (String) The spot strategy for a Pay-As-You-Go instance.
      * 
      */
     public String spotStrategy() {
@@ -538,35 +538,35 @@ public final class GetEcsLaunchTemplatesTemplate {
         return this.templateTags;
     }
     /**
-     * @return The user data of the instance.
+     * @return (String) The user data of the instance.
      * 
      */
     public String userData() {
         return this.userData;
     }
     /**
-     * @return The Version Description.
+     * @return (String) The Version Description.
      * 
      */
     public String versionDescription() {
         return this.versionDescription;
     }
     /**
-     * @return VpcId.
+     * @return (String) VpcId.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+     * @return (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The Zone Id.
+     * @return (String) The Zone Id.
      * 
      */
     public String zoneId() {

@@ -16,7 +16,7 @@ public final class GetVpcFlowLogsLog {
      */
     private String description;
     /**
-     * @return The flow log ID.
+     * @return (String) The flow log ID.
      * 
      */
     private String flowLogId;
@@ -26,7 +26,7 @@ public final class GetVpcFlowLogsLog {
      */
     private String flowLogName;
     /**
-     * @return The ID of the Flow Log.
+     * @return (String) The ID of the Flow Log.
      * 
      */
     private String id;
@@ -46,17 +46,17 @@ public final class GetVpcFlowLogsLog {
      */
     private String resourceId;
     /**
-     * @return The resource type.
+     * @return The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
      * 
      */
     private String resourceType;
     /**
-     * @return The status of flow log.
+     * @return The status of  flow log. Valid values: `Active`, `Inactive`.
      * 
      */
     private String status;
     /**
-     * @return The traffic type.
+     * @return The traffic type. Valid values: `All`, `Allow`, `Drop`.
      * 
      */
     private String trafficType;
@@ -70,7 +70,7 @@ public final class GetVpcFlowLogsLog {
         return this.description;
     }
     /**
-     * @return The flow log ID.
+     * @return (String) The flow log ID.
      * 
      */
     public String flowLogId() {
@@ -84,7 +84,7 @@ public final class GetVpcFlowLogsLog {
         return this.flowLogName;
     }
     /**
-     * @return The ID of the Flow Log.
+     * @return (String) The ID of the Flow Log.
      * 
      */
     public String id() {
@@ -112,21 +112,21 @@ public final class GetVpcFlowLogsLog {
         return this.resourceId;
     }
     /**
-     * @return The resource type.
+     * @return The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return The status of flow log.
+     * @return The status of  flow log. Valid values: `Active`, `Inactive`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The traffic type.
+     * @return The traffic type. Valid values: `All`, `Allow`, `Drop`.
      * 
      */
     public String trafficType() {

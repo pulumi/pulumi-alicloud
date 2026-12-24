@@ -77,7 +77,7 @@ import javax.annotation.Nullable;
 public class TrafficQos extends com.pulumi.resources.CustomResource {
     /**
      * The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      * 
      */
     @Export(name="qosDescription", refs={String.class}, tree="[0]")
@@ -85,7 +85,7 @@ public class TrafficQos extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The description of the QoS policy.
-     * The length is `0` to `256` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `256` characters and cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> qosDescription() {
@@ -93,7 +93,7 @@ public class TrafficQos extends com.pulumi.resources.CustomResource {
     }
     /**
      * The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      * 
      */
     @Export(name="qosName", refs={String.class}, tree="[0]")
@@ -101,7 +101,7 @@ public class TrafficQos extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The name of the QoS policy.
-     * The length is `0` to `128` characters and cannot start with &#39;http:// &#39;or &#39;https.
+     * The length is `0` to `128` characters and cannot start with `http://` or `https`.
      * 
      */
     public Output<Optional<String>> qosName() {
@@ -122,14 +122,14 @@ public class TrafficQos extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the QoS policy.
+     * (String) The status of the QoS policy.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the QoS policy.
+     * @return (String) The status of the QoS policy.
      * 
      */
     public Output<String> status() {

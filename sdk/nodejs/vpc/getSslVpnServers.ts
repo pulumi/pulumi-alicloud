@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
  *
+ * > **NOTE:** Available since v1.39.0+.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -65,26 +67,28 @@ export interface GetSslVpnServersResult {
      */
     readonly id: string;
     /**
-     * A list of SSL-VPN server IDs.
+     * (List) A list of SSL-VPN server IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of SSL-VPN server names.
+     * (List) A list of SSL-VPN server names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of SSL-VPN servers. Each element contains the following attributes:
+     * A list of SSL-VPN servers.
      */
     readonly servers: outputs.vpc.GetSslVpnServersServer[];
     /**
-     * The ID of the VPN gateway instance.
+     * (String) The ID of the VPN gateway instance.
      */
     readonly vpnGatewayId?: string;
 }
 /**
  * The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+ *
+ * > **NOTE:** Available since v1.39.0+.
  *
  * ## Example Usage
  *

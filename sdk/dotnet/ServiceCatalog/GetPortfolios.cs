@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// <summary>
         /// This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
         /// 
-        /// &gt; **NOTE:** Available in 1.204.0+
+        /// &gt; **NOTE:** Available since v1.204.0+
         /// 
         /// ## Example Usage
         /// 
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// <summary>
         /// This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
         /// 
-        /// &gt; **NOTE:** Available in 1.204.0+
+        /// &gt; **NOTE:** Available since v1.204.0+
         /// 
         /// ## Example Usage
         /// 
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// <summary>
         /// This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
         /// 
-        /// &gt; **NOTE:** Available in 1.204.0+
+        /// &gt; **NOTE:** Available since v1.204.0+
         /// 
         /// ## Example Usage
         /// 
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public string? Scope { get; set; }
 
         /// <summary>
-        /// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+        /// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
         /// </summary>
         [Input("sortBy")]
         public string? SortBy { get; set; }
@@ -222,7 +222,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public Input<string>? Scope { get; set; }
 
         /// <summary>
-        /// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+        /// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
         /// </summary>
         [Input("sortBy")]
         public Input<string>? SortBy { get; set; }
@@ -248,19 +248,19 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Portfolio IDs.
+        /// (List) A list of Portfolio IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Portfolios.
+        /// (List) A list of name of Portfolios.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// A list of Portfolio Entries. Each element contains the following attributes:
+        /// A list of Portfolio Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPortfoliosPortfolioResult> Portfolios;
         public readonly string? ProductId;

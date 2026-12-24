@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuite {
     /**
-     * @return cipher suite name.
+     * @return (String) cipher suite name.
      * 
      */
     private String name;
     /**
-     * @return support versions.
+     * @return (List) support versions.
      * 
      */
     private List<String> supportVersions;
 
     private GetDomainsDomainTlsCipherSuitesConfigTlsCipherSuite() {}
     /**
-     * @return cipher suite name.
+     * @return (String) cipher suite name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return support versions.
+     * @return (List) support versions.
      * 
      */
     public List<String> supportVersions() {

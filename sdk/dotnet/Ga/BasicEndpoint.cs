@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string> EndpointGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Basic Endpoint.
+        /// (String) The ID of the Basic Endpoint.
         /// </summary>
         [Output("endpointId")]
         public Output<string> EndpointId { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Ga
         public Output<string?> EndpointZoneId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Basic Endpoint.
+        /// (String) The status of the Basic Endpoint.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -297,7 +297,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? EndpointGroupId { get; set; }
 
         /// <summary>
-        /// The ID of the Basic Endpoint.
+        /// (String) The ID of the Basic Endpoint.
         /// </summary>
         [Input("endpointId")]
         public Input<string>? EndpointId { get; set; }
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.Ga
         public Input<string>? EndpointZoneId { get; set; }
 
         /// <summary>
-        /// The status of the Basic Endpoint.
+        /// (String) The status of the Basic Endpoint.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

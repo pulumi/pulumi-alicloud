@@ -63,7 +63,7 @@ export interface GetDeliveriesArgs {
  */
 export interface GetDeliveriesResult {
     /**
-     * A list of Config Deliveries. Each element contains the following attributes:
+     * A list of Config Deliveries.
      */
     readonly deliveries: outputs.cfg.GetDeliveriesDelivery[];
     /**
@@ -73,12 +73,12 @@ export interface GetDeliveriesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Config Delivery names.
+     * (List) A list of Config Delivery names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+     * (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
      */
     readonly status?: number;
 }

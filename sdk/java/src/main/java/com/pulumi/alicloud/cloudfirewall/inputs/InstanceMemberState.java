@@ -17,14 +17,14 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
     public static final InstanceMemberState Empty = new InstanceMemberState();
 
     /**
-     * When the cloud firewall member account was added.&gt; use second-level timestamp format.
+     * (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return When the cloud firewall member account was added.&gt; use second-level timestamp format.
+     * @return (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -47,14 +47,14 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The name of the cloud firewall member account.
+     * (String) The name of the cloud firewall member account.
      * 
      */
     @Import(name="memberDisplayName")
     private @Nullable Output<String> memberDisplayName;
 
     /**
-     * @return The name of the cloud firewall member account.
+     * @return (String) The name of the cloud firewall member account.
      * 
      */
     public Optional<Output<String>> memberDisplayName() {
@@ -77,14 +77,14 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+     * (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<Integer> modifyTime;
 
     /**
-     * @return The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+     * @return (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
      * 
      */
     public Optional<Output<Integer>> modifyTime() {
@@ -92,14 +92,14 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The resource attribute field that represents the resource status.
+     * (String) The resource attribute field that represents the resource status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The resource attribute field that represents the resource status.
+     * @return (String) The resource attribute field that represents the resource status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -136,7 +136,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime When the cloud firewall member account was added.&gt; use second-level timestamp format.
+         * @param createTime (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime When the cloud firewall member account was added.&gt; use second-level timestamp format.
+         * @param createTime (Int) When the cloud firewall member account was added.&gt; use second-level timestamp format.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param memberDisplayName The name of the cloud firewall member account.
+         * @param memberDisplayName (String) The name of the cloud firewall member account.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param memberDisplayName The name of the cloud firewall member account.
+         * @param memberDisplayName (String) The name of the cloud firewall member account.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param modifyTime The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+         * @param modifyTime (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
          * 
          * @return builder
          * 
@@ -231,7 +231,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param modifyTime The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
+         * @param modifyTime (Int) The last modification time of the cloud firewall member account.&gt; use second-level timestamp format.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The resource attribute field that represents the resource status.
+         * @param status (String) The resource attribute field that represents the resource status.
          * 
          * @return builder
          * 
@@ -252,7 +252,7 @@ public final class InstanceMemberState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The resource attribute field that represents the resource status.
+         * @param status (String) The resource attribute field that represents the resource status.
          * 
          * @return builder
          * 

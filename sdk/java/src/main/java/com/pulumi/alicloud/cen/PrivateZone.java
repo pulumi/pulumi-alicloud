@@ -133,16 +133,12 @@ public class PrivateZone extends com.pulumi.resources.CustomResource {
     /**
      * The ID of the region where PrivateZone is deployed.
      * 
-     * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
-     * 
      */
     @Export(name="hostRegionId", refs={String.class}, tree="[0]")
     private Output<String> hostRegionId;
 
     /**
      * @return The ID of the region where PrivateZone is deployed.
-     * 
-     * -&gt;**NOTE:** The resource `alicloud.cen.PrivateZone` depends on the resource `alicloud.cen.InstanceAttachment`.
      * 
      */
     public Output<String> hostRegionId() {
@@ -163,14 +159,14 @@ public class PrivateZone extends com.pulumi.resources.CustomResource {
         return this.hostVpcId;
     }
     /**
-     * The status of the Private Zone.
+     * (String) The status of the Private Zone.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Private Zone.
+     * @return (String) The status of the Private Zone.
      * 
      */
     public Output<String> status() {

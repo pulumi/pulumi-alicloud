@@ -73,7 +73,7 @@ export interface GetDBClustersArgs {
      */
     resourceGroupId?: string;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
      */
     status?: string;
     /**
@@ -87,16 +87,16 @@ export interface GetDBClustersArgs {
  */
 export interface GetDBClustersResult {
     /**
-     * A list of Adb Db Clusters. Each element contains the following attributes:
+     * A list of Adb Db Clusters.
      */
     readonly clusters: outputs.adb.GetDBClustersCluster[];
     /**
-     * The description of DBCluster.
+     * (String) The description of DBCluster.
      */
     readonly description?: string;
     readonly descriptionRegex?: string;
     /**
-     * A list of DBCluster descriptions.
+     * (List) A list of DBCluster descriptions.
      */
     readonly descriptions: string[];
     readonly enableDetails?: boolean;
@@ -109,15 +109,15 @@ export interface GetDBClustersResult {
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     readonly status?: string;
     /**
-     * The tags of the resource.
+     * (Map) The tags of the resource.
      */
     readonly tags?: {[key: string]: string};
     readonly totalCount: number;
@@ -189,7 +189,7 @@ export interface GetDBClustersOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `ClassChanging`, `Creating`, `Deleting`, `NetAddressCreating`, `NetAddressDeleting`, `Preparing`, `Restoring`, `Running`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

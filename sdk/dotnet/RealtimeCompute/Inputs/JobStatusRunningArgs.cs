@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.RealtimeCompute.Inputs
     public sealed class JobStatusRunningArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Number of job restarts
+        /// (Int) Number of job restarts
         /// </summary>
         [Input("observedFlinkJobRestarts")]
         public Input<int>? ObservedFlinkJobRestarts { get; set; }
 
         /// <summary>
-        /// Flink job status
+        /// (String) Flink job status
         /// </summary>
         [Input("observedFlinkJobStatus")]
         public Input<string>? ObservedFlinkJobStatus { get; set; }

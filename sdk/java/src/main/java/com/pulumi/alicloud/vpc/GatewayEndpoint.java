@@ -105,14 +105,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/gatewayEndpoint:GatewayEndpoint")
 public class GatewayEndpoint extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the VPC gateway endpoint.
+     * (String) The creation time of the VPC gateway endpoint.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the VPC gateway endpoint.
+     * @return (String) The creation time of the VPC gateway endpoint.
      * 
      */
     public Output<String> createTime() {
@@ -177,14 +177,18 @@ public class GatewayEndpoint extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+     * The ID list of the route table associated with the VPC gateway endpoint.
+     * 
+     * &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
      * 
      */
     @Export(name="routeTables", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> routeTables;
 
     /**
-     * @return The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+     * @return The ID list of the route table associated with the VPC gateway endpoint.
+     * 
+     * &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
      * 
      */
     public Output<List<String>> routeTables() {
@@ -205,14 +209,14 @@ public class GatewayEndpoint extends com.pulumi.resources.CustomResource {
         return this.serviceName;
     }
     /**
-     * The status of VPC gateway endpoint.
+     * (String) The status of VPC gateway endpoint.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of VPC gateway endpoint.
+     * @return (String) The status of VPC gateway endpoint.
      * 
      */
     public Output<String> status() {

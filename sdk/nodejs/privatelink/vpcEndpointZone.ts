@@ -129,11 +129,11 @@ export class VpcEndpointZone extends pulumi.CustomResource {
      */
     declare public readonly eniIp: pulumi.Output<string>;
     /**
-     * (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+     * (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * The state of the zone.
+     * (String) The state of the zone.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -203,11 +203,11 @@ export interface VpcEndpointZoneState {
      */
     eniIp?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+     * (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * The state of the zone.
+     * (String) The state of the zone.
      */
     status?: pulumi.Input<string | undefined>;
     /**

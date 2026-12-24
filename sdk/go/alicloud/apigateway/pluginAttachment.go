@@ -126,16 +126,24 @@ import (
 // ```
 //
 // 📚 Need more examples? VIEW MORE EXAMPLES
+//
+// ## Import
+//
+// Api Gateway Plugin Attachment can be imported using the id, e.g.
+//
+// ```sh
+// $ pulumi import alicloud:apigateway/pluginAttachment:PluginAttachment example <id>
+// ```
 type PluginAttachment struct {
 	pulumi.CustomResourceState
 
-	// The apiId that plugin attaches to.
+	// The `apiId` that plugin attaches to.
 	ApiId pulumi.StringOutput `pulumi:"apiId"`
 	// The group that the api belongs to.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
 	// The plugin that attaches to the api.
 	PluginId pulumi.StringOutput `pulumi:"pluginId"`
-	// Stage that the plugin attaches to.
+	// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName pulumi.StringOutput `pulumi:"stageName"`
 }
 
@@ -181,24 +189,24 @@ func GetPluginAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering PluginAttachment resources.
 type pluginAttachmentState struct {
-	// The apiId that plugin attaches to.
+	// The `apiId` that plugin attaches to.
 	ApiId *string `pulumi:"apiId"`
 	// The group that the api belongs to.
 	GroupId *string `pulumi:"groupId"`
 	// The plugin that attaches to the api.
 	PluginId *string `pulumi:"pluginId"`
-	// Stage that the plugin attaches to.
+	// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName *string `pulumi:"stageName"`
 }
 
 type PluginAttachmentState struct {
-	// The apiId that plugin attaches to.
+	// The `apiId` that plugin attaches to.
 	ApiId pulumi.StringPtrInput
 	// The group that the api belongs to.
 	GroupId pulumi.StringPtrInput
 	// The plugin that attaches to the api.
 	PluginId pulumi.StringPtrInput
-	// Stage that the plugin attaches to.
+	// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName pulumi.StringPtrInput
 }
 
@@ -213,25 +221,25 @@ func PluginAttachmentExists(ctx *pulumi.Context,
 }
 
 type pluginAttachmentArgs struct {
-	// The apiId that plugin attaches to.
+	// The `apiId` that plugin attaches to.
 	ApiId string `pulumi:"apiId"`
 	// The group that the api belongs to.
 	GroupId string `pulumi:"groupId"`
 	// The plugin that attaches to the api.
 	PluginId string `pulumi:"pluginId"`
-	// Stage that the plugin attaches to.
+	// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName string `pulumi:"stageName"`
 }
 
 // The set of arguments for constructing a PluginAttachment resource.
 type PluginAttachmentArgs struct {
-	// The apiId that plugin attaches to.
+	// The `apiId` that plugin attaches to.
 	ApiId pulumi.StringInput
 	// The group that the api belongs to.
 	GroupId pulumi.StringInput
 	// The plugin that attaches to the api.
 	PluginId pulumi.StringInput
-	// Stage that the plugin attaches to.
+	// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
 	StageName pulumi.StringInput
 }
 
@@ -322,7 +330,7 @@ func (o PluginAttachmentOutput) ToPluginAttachmentOutputWithContext(ctx context.
 	return o
 }
 
-// The apiId that plugin attaches to.
+// The `apiId` that plugin attaches to.
 func (o PluginAttachmentOutput) ApiId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluginAttachment) pulumi.StringOutput { return v.ApiId }).(pulumi.StringOutput)
 }
@@ -337,7 +345,7 @@ func (o PluginAttachmentOutput) PluginId() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluginAttachment) pulumi.StringOutput { return v.PluginId }).(pulumi.StringOutput)
 }
 
-// Stage that the plugin attaches to.
+// Stage that the plugin attaches to. Valid values: `PRE`, `RELEASE`, `TEST`.
 func (o PluginAttachmentOutput) StageName() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluginAttachment) pulumi.StringOutput { return v.StageName }).(pulumi.StringOutput)
 }

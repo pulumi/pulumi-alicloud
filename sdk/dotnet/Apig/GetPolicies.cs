@@ -241,20 +241,20 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GetPoliciesResult
     {
         /// <summary>
-        /// The Mount point id list.
+        /// (List) The Mount point id list.
         /// </summary>
         public readonly string? AttachResourceIds;
         /// <summary>
-        /// The mount point type of the policy.
+        /// (String) The mount point type of the policy.
         /// </summary>
         public readonly string? AttachResourceType;
         public readonly bool? EnableDetails;
         /// <summary>
-        /// Environment id.
+        /// (String) Environment id.
         /// </summary>
         public readonly string? EnvironmentId;
         /// <summary>
-        /// Gateway id.
+        /// (String) Gateway id.
         /// </summary>
         public readonly string? GatewayId;
         /// <summary>
@@ -264,12 +264,12 @@ namespace Pulumi.AliCloud.Apig
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Policy names.
+        /// (List) A list of Policy names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Policy Entries. Each element contains the following attributes:
+        /// A list of Policy Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPoliciesPolicyResult> Policies;
 

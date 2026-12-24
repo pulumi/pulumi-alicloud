@@ -69,6 +69,9 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
+        """
+        A list of Simple Application Server Instances.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -79,6 +82,9 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Instance names.
+        """
         return pulumi.get(self, "names")
 
     @_builtins.property
@@ -89,11 +95,17 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> Optional[_builtins.str]:
+        """
+        (String) The billing method of the simple application server.
+        """
         return pulumi.get(self, "payment_type")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource.
+        """
         return pulumi.get(self, "status")
 
 
@@ -122,7 +134,7 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.135.0+.
+    > **NOTE:** Available since v1.135.0.
 
     ## Example Usage
 
@@ -142,8 +154,8 @@ def get_instances(ids: Optional[Sequence[_builtins.str]] = None,
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
     :param _builtins.str name_regex: A regex string to filter results by Instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str payment_type: The paymen type of the resource. Valid values: `Subscription`.
-    :param _builtins.str status: The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+    :param _builtins.str payment_type: The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
+    :param _builtins.str status: The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -172,7 +184,7 @@ def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
     """
     This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.135.0+.
+    > **NOTE:** Available since v1.135.0.
 
     ## Example Usage
 
@@ -192,8 +204,8 @@ def get_instances_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_built
     :param Sequence[_builtins.str] ids: A list of Instance IDs.
     :param _builtins.str name_regex: A regex string to filter results by Instance name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str payment_type: The paymen type of the resource. Valid values: `Subscription`.
-    :param _builtins.str status: The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+    :param _builtins.str payment_type: The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
+    :param _builtins.str status: The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
     """
     __args__ = dict()
     __args__['ids'] = ids

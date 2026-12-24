@@ -17,14 +17,14 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
     public static final LifecycleHookState Empty = new LifecycleHookState();
 
     /**
-     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
      * 
      */
     @Import(name="defaultResult")
     private @Nullable Output<String> defaultResult;
 
     /**
-     * @return Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+     * @return Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
      * 
      */
     public Optional<Output<String>> defaultResult() {
@@ -32,14 +32,14 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
      * 
      */
     @Import(name="heartbeatTimeout")
     private @Nullable Output<Integer> heartbeatTimeout;
 
     /**
-     * @return Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+     * @return Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
      * 
      */
     public Optional<Output<Integer>> heartbeatTimeout() {
@@ -47,14 +47,29 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+     * The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+     * 
+     */
+    @Import(name="lifecycleHookName")
+    private @Nullable Output<String> lifecycleHookName;
+
+    /**
+     * @return The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+     * 
+     */
+    public Optional<Output<String>> lifecycleHookName() {
+        return Optional.ofNullable(this.lifecycleHookName);
+    }
+
+    /**
+     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
      * 
      */
     @Import(name="lifecycleTransition")
     private @Nullable Output<String> lifecycleTransition;
 
     /**
-     * @return Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+     * @return Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
      * 
      */
     public Optional<Output<String>> lifecycleTransition() {
@@ -121,16 +136,33 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
         return Optional.ofNullable(this.scalingGroupId);
     }
 
+    /**
+     * The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+     * 
+     */
+    @Import(name="status")
+    private @Nullable Output<String> status;
+
+    /**
+     * @return The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+     * 
+     */
+    public Optional<Output<String>> status() {
+        return Optional.ofNullable(this.status);
+    }
+
     private LifecycleHookState() {}
 
     private LifecycleHookState(LifecycleHookState $) {
         this.defaultResult = $.defaultResult;
         this.heartbeatTimeout = $.heartbeatTimeout;
+        this.lifecycleHookName = $.lifecycleHookName;
         this.lifecycleTransition = $.lifecycleTransition;
         this.name = $.name;
         this.notificationArn = $.notificationArn;
         this.notificationMetadata = $.notificationMetadata;
         this.scalingGroupId = $.scalingGroupId;
+        this.status = $.status;
     }
 
     public static Builder builder() {
@@ -152,7 +184,7 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultResult Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+         * @param defaultResult Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
          * 
          * @return builder
          * 
@@ -163,7 +195,7 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param defaultResult Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+         * @param defaultResult Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
          * 
          * @return builder
          * 
@@ -173,7 +205,7 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param heartbeatTimeout Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+         * @param heartbeatTimeout Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
          * 
          * @return builder
          * 
@@ -184,7 +216,7 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param heartbeatTimeout Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+         * @param heartbeatTimeout Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
          * 
          * @return builder
          * 
@@ -194,7 +226,28 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param lifecycleTransition Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+         * @param lifecycleHookName The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder lifecycleHookName(@Nullable Output<String> lifecycleHookName) {
+            $.lifecycleHookName = lifecycleHookName;
+            return this;
+        }
+
+        /**
+         * @param lifecycleHookName The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder lifecycleHookName(String lifecycleHookName) {
+            return lifecycleHookName(Output.of(lifecycleHookName));
+        }
+
+        /**
+         * @param lifecycleTransition Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
          * 
          * @return builder
          * 
@@ -205,7 +258,7 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param lifecycleTransition Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+         * @param lifecycleTransition Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
          * 
          * @return builder
          * 
@@ -296,6 +349,27 @@ public final class LifecycleHookState extends com.pulumi.resources.ResourceArgs 
          */
         public Builder scalingGroupId(String scalingGroupId) {
             return scalingGroupId(Output.of(scalingGroupId));
+        }
+
+        /**
+         * @param status The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder status(@Nullable Output<String> status) {
+            $.status = status;
+            return this;
+        }
+
+        /**
+         * @param status The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder status(String status) {
+            return status(Output.of(status));
         }
 
         public LifecycleHookState build() {

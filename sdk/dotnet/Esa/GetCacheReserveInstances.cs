@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class GetCacheReserveInstancesResult
     {
         /// <summary>
-        /// The ID of the Cache Reserve Instance.
+        /// (String) The ID of the Cache Reserve Instance.
         /// </summary>
         public readonly string? CacheReserveInstanceId;
         /// <summary>
@@ -265,14 +265,14 @@ namespace Pulumi.AliCloud.Esa
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Cache Reserve Instances. Each element contains the following attributes:
+        /// A list of Cache Reserve Instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCacheReserveInstancesInstanceResult> Instances;
         public readonly string? OutputFile;
         public readonly string? SortBy;
         public readonly string? SortOrder;
         /// <summary>
-        /// The status of the instance.
+        /// (String) The status of the instance.
         /// </summary>
         public readonly string? Status;
 

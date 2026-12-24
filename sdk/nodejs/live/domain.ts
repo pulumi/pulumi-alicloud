@@ -87,7 +87,7 @@ export class Domain extends pulumi.CustomResource {
      */
     declare public readonly checkUrl: pulumi.Output<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -184,7 +184,7 @@ export interface DomainState {
      */
     checkUrl?: pulumi.Input<string | undefined>;
     /**
-     * Creation time.
+     * (String) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

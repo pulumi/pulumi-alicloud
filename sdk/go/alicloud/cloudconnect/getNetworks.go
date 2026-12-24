@@ -13,7 +13,7 @@ import (
 
 // This data source provides Cloud Connect Networks available to the user.
 //
-// > **NOTE:** Available in 1.59.0+
+// > **NOTE:** Available since v1.59.0+
 //
 // > **NOTE:** Only the following regions support create Cloud Connect Network. [`cn-shanghai`, `cn-shanghai-finance-1`, `cn-hongkong`, `ap-southeast-1`, `ap-southeast-3`, `ap-southeast-5`, `ap-northeast-1`, `eu-central-1`]
 //
@@ -31,24 +31,21 @@ import (
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_, err := cloudconnect.GetNetworks(ctx, &cloudconnect.GetNetworksArgs{
-//				Ids: []string{
-//					defaultAlicloudCloudConnectNetworks.Id,
-//				},
-//				NameRegex: pulumi.StringRef("^tf-testAcc.*"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cloudconnect.NewNetwork(ctx, "default", &cloudconnect.NetworkArgs{
-//				Name:        pulumi.String("tf-testAccCloudConnectNetworkName"),
-//				Description: pulumi.String("tf-testAccCloudConnectNetworkDescription"),
+//			defaultNetwork, err := cloudconnect.NewNetwork(ctx, "default", &cloudconnect.NetworkArgs{
+//				Name:        pulumi.String("terraform-example"),
+//				Description: pulumi.String("terraform-example"),
 //				CidrBlock:   pulumi.String("192.168.0.0/24"),
 //				IsDefault:   pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
 //			}
+//			_ = cloudconnect.GetNetworksOutput(ctx, cloudconnect.GetNetworksOutputArgs{
+//				Ids: pulumi.StringArray{
+//					defaultNetwork.ID(),
+//				},
+//				NameRegex: pulumi.String("^terraform-example"),
+//			}, nil)
 //			return nil
 //		})
 //	}
@@ -69,7 +66,8 @@ type GetNetworksArgs struct {
 	// A list of CCN instances IDs.
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter CCN instances by name.
-	NameRegex  *string `pulumi:"nameRegex"`
+	NameRegex *string `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 }
 
@@ -77,12 +75,12 @@ type GetNetworksArgs struct {
 type GetNetworksResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CCN instances IDs.
+	// (List) A list of CCN instances IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of CCN instances names.
+	// (List) A list of CCN instances names.
 	Names []string `pulumi:"names"`
-	// A list of CCN instances. Each element contains the following attributes:
+	// A list of CCN instances.
 	Networks   []GetNetworksNetwork `pulumi:"networks"`
 	OutputFile *string              `pulumi:"outputFile"`
 }
@@ -97,7 +95,8 @@ type GetNetworksOutputArgs struct {
 	// A list of CCN instances IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter CCN instances by name.
-	NameRegex  pulumi.StringPtrInput `pulumi:"nameRegex"`
+	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
+	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 }
 
@@ -125,7 +124,7 @@ func (o GetNetworksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CCN instances IDs.
+// (List) A list of CCN instances IDs.
 func (o GetNetworksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -134,12 +133,12 @@ func (o GetNetworksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetNetworksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of CCN instances names.
+// (List) A list of CCN instances names.
 func (o GetNetworksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// A list of CCN instances. Each element contains the following attributes:
+// A list of CCN instances.
 func (o GetNetworksResultOutput) Networks() GetNetworksNetworkArrayOutput {
 	return o.ApplyT(func(v GetNetworksResult) []GetNetworksNetwork { return v.Networks }).(GetNetworksNetworkArrayOutput)
 }

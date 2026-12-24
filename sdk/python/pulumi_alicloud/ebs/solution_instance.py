@@ -136,13 +136,13 @@ class _SolutionInstanceState:
         """
         Input properties used for looking up and filtering SolutionInstance resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Solution Instance Creation Time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Solution Instance Creation Time.
         :param pulumi.Input[_builtins.str] description: Solution Instance Description.
         :param pulumi.Input[Sequence[pulumi.Input['SolutionInstanceParameterArgs']]] parameters: Solution Instance Creation Parameters. See `parameters` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] solution_id: Solution ID.
         :param pulumi.Input[_builtins.str] solution_instance_name: Solution Instance Name.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if create_time is not None:
@@ -166,7 +166,7 @@ class _SolutionInstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Solution Instance Creation Time.
+        (String) Solution Instance Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -238,7 +238,7 @@ class _SolutionInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -572,13 +572,13 @@ class SolutionInstance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Solution Instance Creation Time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Solution Instance Creation Time.
         :param pulumi.Input[_builtins.str] description: Solution Instance Description.
         :param pulumi.Input[Sequence[pulumi.Input[Union['SolutionInstanceParameterArgs', 'SolutionInstanceParameterArgsDict', 'outputs.SolutionInstanceParameter']]]] parameters: Solution Instance Creation Parameters. See `parameters` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] solution_id: Solution ID.
         :param pulumi.Input[_builtins.str] solution_instance_name: Solution Instance Name.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -621,7 +621,7 @@ class SolutionInstance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Solution Instance Creation Time.
+        (String) Solution Instance Creation Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -669,7 +669,7 @@ class SolutionInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

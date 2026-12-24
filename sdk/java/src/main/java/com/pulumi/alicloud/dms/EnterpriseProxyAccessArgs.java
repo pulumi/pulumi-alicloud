@@ -47,14 +47,14 @@ public final class EnterpriseProxyAccessArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     @Import(name="proxyAccessId")
     private @Nullable Output<String> proxyAccessId;
 
     /**
-     * @return Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * @return (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     public Optional<Output<String>> proxyAccessId() {
@@ -162,7 +162,7 @@ public final class EnterpriseProxyAccessArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param proxyAccessId Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+         * @param proxyAccessId (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class EnterpriseProxyAccessArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param proxyAccessId Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+         * @param proxyAccessId (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
          * 
          * @return builder
          * 

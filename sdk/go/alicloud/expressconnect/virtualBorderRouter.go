@@ -98,13 +98,13 @@ type VirtualBorderRouter struct {
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
 	// The circuit code provided by the operator for the physical connection.
 	CircuitCode pulumi.StringPtrOutput `pulumi:"circuitCode"`
-	// (Available since v1.263.0) The creation time of the VBR.
+	// (String, Available since v1.263.0) The creation time of the VBR.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description information of the VBR.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Multiple of detection time.
 	// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-	// Valid values: **3 to 10 * *.
+	// Valid values: `3` to `10`.
 	DetectMultiplier pulumi.IntOutput `pulumi:"detectMultiplier"`
 	// Whether IPv6 is enabled.
 	EnableIpv6 pulumi.BoolPtrOutput `pulumi:"enableIpv6"`
@@ -130,11 +130,11 @@ type VirtualBorderRouter struct {
 	PhysicalConnectionId pulumi.StringOutput `pulumi:"physicalConnectionId"`
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// (Available since v1.263.0) The ID of the route table of the VBR.
+	// (String, Available since v1.263.0) The ID of the route table of the VBR.
 	RouteTableId pulumi.StringOutput `pulumi:"routeTableId"`
 	// Whether to allow inter-IDC communication
 	SitelinkEnable pulumi.BoolPtrOutput `pulumi:"sitelinkEnable"`
-	// Status of the VBR
+	// The status of the VBR. Supported values:
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -204,13 +204,13 @@ type virtualBorderRouterState struct {
 	Bandwidth *int `pulumi:"bandwidth"`
 	// The circuit code provided by the operator for the physical connection.
 	CircuitCode *string `pulumi:"circuitCode"`
-	// (Available since v1.263.0) The creation time of the VBR.
+	// (String, Available since v1.263.0) The creation time of the VBR.
 	CreateTime *string `pulumi:"createTime"`
 	// The description information of the VBR.
 	Description *string `pulumi:"description"`
 	// Multiple of detection time.
 	// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-	// Valid values: **3 to 10 * *.
+	// Valid values: `3` to `10`.
 	DetectMultiplier *int `pulumi:"detectMultiplier"`
 	// Whether IPv6 is enabled.
 	EnableIpv6 *bool `pulumi:"enableIpv6"`
@@ -236,11 +236,11 @@ type virtualBorderRouterState struct {
 	PhysicalConnectionId *string `pulumi:"physicalConnectionId"`
 	// The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// (Available since v1.263.0) The ID of the route table of the VBR.
+	// (String, Available since v1.263.0) The ID of the route table of the VBR.
 	RouteTableId *string `pulumi:"routeTableId"`
 	// Whether to allow inter-IDC communication
 	SitelinkEnable *bool `pulumi:"sitelinkEnable"`
-	// Status of the VBR
+	// The status of the VBR. Supported values:
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -266,13 +266,13 @@ type VirtualBorderRouterState struct {
 	Bandwidth pulumi.IntPtrInput
 	// The circuit code provided by the operator for the physical connection.
 	CircuitCode pulumi.StringPtrInput
-	// (Available since v1.263.0) The creation time of the VBR.
+	// (String, Available since v1.263.0) The creation time of the VBR.
 	CreateTime pulumi.StringPtrInput
 	// The description information of the VBR.
 	Description pulumi.StringPtrInput
 	// Multiple of detection time.
 	// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-	// Valid values: **3 to 10 * *.
+	// Valid values: `3` to `10`.
 	DetectMultiplier pulumi.IntPtrInput
 	// Whether IPv6 is enabled.
 	EnableIpv6 pulumi.BoolPtrInput
@@ -298,11 +298,11 @@ type VirtualBorderRouterState struct {
 	PhysicalConnectionId pulumi.StringPtrInput
 	// The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// (Available since v1.263.0) The ID of the route table of the VBR.
+	// (String, Available since v1.263.0) The ID of the route table of the VBR.
 	RouteTableId pulumi.StringPtrInput
 	// Whether to allow inter-IDC communication
 	SitelinkEnable pulumi.BoolPtrInput
-	// Status of the VBR
+	// The status of the VBR. Supported values:
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -342,7 +342,7 @@ type virtualBorderRouterArgs struct {
 	Description *string `pulumi:"description"`
 	// Multiple of detection time.
 	// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-	// Valid values: **3 to 10 * *.
+	// Valid values: `3` to `10`.
 	DetectMultiplier *int `pulumi:"detectMultiplier"`
 	// Whether IPv6 is enabled.
 	EnableIpv6 *bool `pulumi:"enableIpv6"`
@@ -370,7 +370,7 @@ type virtualBorderRouterArgs struct {
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// Whether to allow inter-IDC communication
 	SitelinkEnable *bool `pulumi:"sitelinkEnable"`
-	// Status of the VBR
+	// The status of the VBR. Supported values:
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -401,7 +401,7 @@ type VirtualBorderRouterArgs struct {
 	Description pulumi.StringPtrInput
 	// Multiple of detection time.
 	// That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-	// Valid values: **3 to 10 * *.
+	// Valid values: `3` to `10`.
 	DetectMultiplier pulumi.IntPtrInput
 	// Whether IPv6 is enabled.
 	EnableIpv6 pulumi.BoolPtrInput
@@ -429,7 +429,7 @@ type VirtualBorderRouterArgs struct {
 	ResourceGroupId pulumi.StringPtrInput
 	// Whether to allow inter-IDC communication
 	SitelinkEnable pulumi.BoolPtrInput
-	// Status of the VBR
+	// The status of the VBR. Supported values:
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -550,7 +550,7 @@ func (o VirtualBorderRouterOutput) CircuitCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *VirtualBorderRouter) pulumi.StringPtrOutput { return v.CircuitCode }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.263.0) The creation time of the VBR.
+// (String, Available since v1.263.0) The creation time of the VBR.
 func (o VirtualBorderRouterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualBorderRouter) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -562,7 +562,7 @@ func (o VirtualBorderRouterOutput) Description() pulumi.StringPtrOutput {
 
 // Multiple of detection time.
 // That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-// Valid values: **3 to 10 * *.
+// Valid values: `3` to `10`.
 func (o VirtualBorderRouterOutput) DetectMultiplier() pulumi.IntOutput {
 	return o.ApplyT(func(v *VirtualBorderRouter) pulumi.IntOutput { return v.DetectMultiplier }).(pulumi.IntOutput)
 }
@@ -627,7 +627,7 @@ func (o VirtualBorderRouterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualBorderRouter) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// (Available since v1.263.0) The ID of the route table of the VBR.
+// (String, Available since v1.263.0) The ID of the route table of the VBR.
 func (o VirtualBorderRouterOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualBorderRouter) pulumi.StringOutput { return v.RouteTableId }).(pulumi.StringOutput)
 }
@@ -637,7 +637,7 @@ func (o VirtualBorderRouterOutput) SitelinkEnable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VirtualBorderRouter) pulumi.BoolPtrOutput { return v.SitelinkEnable }).(pulumi.BoolPtrOutput)
 }
 
-// Status of the VBR
+// The status of the VBR. Supported values:
 func (o VirtualBorderRouterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *VirtualBorderRouter) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

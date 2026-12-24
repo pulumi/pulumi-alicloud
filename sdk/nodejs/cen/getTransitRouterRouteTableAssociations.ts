@@ -7,21 +7,9 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+ * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
  *
- * > **NOTE:** Available in 1.126.0+
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const _default = alicloud.cen.getTransitRouterRouteTableAssociations({
- *     transitRouterRouteTableId: "rtb-id1",
- * });
- * export const firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType = _default.then(_default => _default.associations?.[0]?.resourceType);
- * ```
+ * > **NOTE:** Available since v1.126.0+
  */
 export function getTransitRouterRouteTableAssociations(args?: GetTransitRouterRouteTableAssociationsArgs, opts?: pulumi.InvokeOptions): Promise<GetTransitRouterRouteTableAssociationsResult> {
     args = args || {};
@@ -42,7 +30,7 @@ export function getTransitRouterRouteTableAssociations(args?: GetTransitRouterRo
  */
 export interface GetTransitRouterRouteTableAssociationsArgs {
     /**
-     * A list of CEN Transit Router Route Table Association IDs.
+     * A list of transit router attachment IDs.
      */
     ids?: string[];
     /**
@@ -50,7 +38,7 @@ export interface GetTransitRouterRouteTableAssociationsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      */
     status?: string;
     /**
@@ -66,7 +54,7 @@ export interface GetTransitRouterRouteTableAssociationsArgs {
      * * `VPC`: virtual private cloud (VPC)
      * * `VBR`: virtual border router (VBR)
      * * `TR`: transit router
-     * * `VPN`: VPN attachment
+     * * `VPN`: VPN connection
      */
     transitRouterAttachmentResourceType?: string;
     /**
@@ -80,7 +68,7 @@ export interface GetTransitRouterRouteTableAssociationsArgs {
  */
 export interface GetTransitRouterRouteTableAssociationsResult {
     /**
-     * A list of CEN Transit Router Route Table Associations. Each element contains the following attributes:
+     * (List) A list of CEN Transit Router Route Table Associations. See `associations` below.
      */
     readonly associations: outputs.cen.GetTransitRouterRouteTableAssociationsAssociation[];
     /**
@@ -88,41 +76,29 @@ export interface GetTransitRouterRouteTableAssociationsResult {
      */
     readonly id: string;
     /**
-     * A list of CEN Transit Router Route Table Association IDs.
+     * (List) A list of transit router attachment IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the route table.
+     * (String) The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`, `Deleted`.
      */
     readonly status?: string;
     /**
-     * ID of the transit router attachment.
+     * (String) ID of the transit router attachment.
      */
     readonly transitRouterAttachmentId?: string;
     readonly transitRouterAttachmentResourceId?: string;
     readonly transitRouterAttachmentResourceType?: string;
     /**
-     * ID of the transit router route table.
+     * (String) ID of the transit router route table.
      */
     readonly transitRouterRouteTableId?: string;
 }
 /**
- * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://help.aliyun.com/document_detail/261243.html)
+ * This data source provides CEN Transit Router Route Table Associations available to the user.[What is Cen Transit Router Route Table Associations](https://www.alibabacloud.com/help/doc-detail/261243.html)
  *
- * > **NOTE:** Available in 1.126.0+
- *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const _default = alicloud.cen.getTransitRouterRouteTableAssociations({
- *     transitRouterRouteTableId: "rtb-id1",
- * });
- * export const firstTransitRouterPeerAttachmentsTransitRouterAttachmentResourceType = _default.then(_default => _default.associations?.[0]?.resourceType);
- * ```
+ * > **NOTE:** Available since v1.126.0+
  */
 export function getTransitRouterRouteTableAssociationsOutput(args?: GetTransitRouterRouteTableAssociationsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetTransitRouterRouteTableAssociationsResult> {
     args = args || {};
@@ -143,7 +119,7 @@ export function getTransitRouterRouteTableAssociationsOutput(args?: GetTransitRo
  */
 export interface GetTransitRouterRouteTableAssociationsOutputArgs {
     /**
-     * A list of CEN Transit Router Route Table Association IDs.
+     * A list of transit router attachment IDs.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -151,7 +127,7 @@ export interface GetTransitRouterRouteTableAssociationsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the route table, including `Active`, `Associating`, `Dissociating`.
+     * The status of the association forwarding. Valid values: `Active`, `Associating`, `Dissociating`. The legacy values `Creating` and `Deleting` remain accepted for backward compatibility and never match an association.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -167,7 +143,7 @@ export interface GetTransitRouterRouteTableAssociationsOutputArgs {
      * * `VPC`: virtual private cloud (VPC)
      * * `VBR`: virtual border router (VBR)
      * * `TR`: transit router
-     * * `VPN`: VPN attachment
+     * * `VPN`: VPN connection
      */
     transitRouterAttachmentResourceType?: pulumi.Input<string | undefined>;
     /**

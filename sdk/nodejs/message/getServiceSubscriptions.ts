@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *
@@ -80,29 +80,29 @@ export interface GetServiceSubscriptionsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Subscription names.
+     * (List) A list of Subscription names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The name of the subscription.
+     * (String) The name of the subscription.
      */
     readonly subscriptionName?: string;
     /**
-     * A list of Subscriptions. Each element contains the following attributes:
+     * A list of Subscriptions.
      */
     readonly subscriptions: outputs.message.GetServiceSubscriptionsSubscription[];
     /**
-     * The name of the topic.
+     * (String) The name of the topic.
      */
     readonly topicName: string;
 }
 /**
  * This data source provides the Message Notification Service Subscriptions of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *

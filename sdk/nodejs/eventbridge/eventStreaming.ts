@@ -129,7 +129,7 @@ export class EventStreaming extends pulumi.CustomResource {
      */
     declare public readonly source: pulumi.Output<string>;
     /**
-     * The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+     * The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -221,7 +221,7 @@ export interface EventStreamingState {
      */
     source?: pulumi.Input<string | undefined>;
     /**
-     * The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+     * The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -263,7 +263,7 @@ export interface EventStreamingArgs {
      */
     source: pulumi.Input<string>;
     /**
-     * The expected status of the event streaming. Valid values: `RUNNING` and `PAUSED`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created.
+     * The expected status of the event streaming. Valid values `PAUSED`, `RUNNING`. If you set this parameter to `RUNNING`, the event streaming is started. If you set this parameter to `PAUSED`, the event streaming is paused. If you do not set this parameter, the event streaming stays in the `READY` status after it is created. When read back from the service, possible values are `READY`, `STARTING`, `STARTING_FAILED`, `RUNNING`, `RUNNING_FAILED` and `PAUSED`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

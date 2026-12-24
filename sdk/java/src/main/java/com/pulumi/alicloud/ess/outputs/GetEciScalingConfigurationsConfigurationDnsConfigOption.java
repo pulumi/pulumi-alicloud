@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationDnsConfigOption {
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     private String name;
     /**
-     * @return Value of the environment variable.
+     * @return (String) Value of the environment variable.
      * 
      */
     private String value;
 
     private GetEciScalingConfigurationsConfigurationDnsConfigOption() {}
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Value of the environment variable.
+     * @return (String) Value of the environment variable.
      * 
      */
     public String value() {

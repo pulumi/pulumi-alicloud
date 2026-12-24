@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Lindorm.Outputs
     public sealed class InstanceV2EngineListNodeGroup
     {
         /// <summary>
-        /// Node Type
+        /// (String) Node Type
         /// </summary>
         public readonly string? Category;
         /// <summary>
-        /// Number of CPU cores
+        /// (Int) Number of CPU cores
         /// </summary>
         public readonly int? CpuCoreCount;
         /// <summary>
-        /// Whether to mount  local cloud disks
+        /// (Bool) Whether to mount  local cloud disks
         /// </summary>
         public readonly bool? EnableAttachLocalDisk;
         /// <summary>
-        /// Node memory size
+        /// (Int) Node memory size
         /// </summary>
         public readonly int? MemorySizeGiB;
         /// <summary>
@@ -85,11 +85,11 @@ namespace Pulumi.AliCloud.Lindorm.Outputs
         /// </summary>
         public readonly string ResourceGroupName;
         /// <summary>
-        /// Spec Id
+        /// (String) Spec Id
         /// </summary>
         public readonly string? SpecId;
         /// <summary>
-        /// Node Status
+        /// (String) Node Status
         /// </summary>
         public readonly string? Status;
 

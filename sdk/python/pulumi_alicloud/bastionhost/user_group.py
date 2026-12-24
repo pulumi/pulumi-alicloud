@@ -83,7 +83,7 @@ class _UserGroupState:
 
         :param pulumi.Input[_builtins.str] comment: Specify the New Group of Remark Information. Supports up to 500 Characters.
         :param pulumi.Input[_builtins.str] instance_id: Specify the New Group of the Bastion Host of Instance Id.
-        :param pulumi.Input[_builtins.str] user_group_id: The User Group self ID.
+        :param pulumi.Input[_builtins.str] user_group_id: (String) The User Group self ID.
         :param pulumi.Input[_builtins.str] user_group_name: Specify the New Group Name. Supports up to 128 Characters.
         """
         if comment is not None:
@@ -123,7 +123,7 @@ class _UserGroupState:
     @pulumi.getter(name="userGroupId")
     def user_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The User Group self ID.
+        (String) The User Group self ID.
         """
         return pulumi.get(self, "user_group_id")
 
@@ -326,7 +326,7 @@ class UserGroup(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comment: Specify the New Group of Remark Information. Supports up to 500 Characters.
         :param pulumi.Input[_builtins.str] instance_id: Specify the New Group of the Bastion Host of Instance Id.
-        :param pulumi.Input[_builtins.str] user_group_id: The User Group self ID.
+        :param pulumi.Input[_builtins.str] user_group_id: (String) The User Group self ID.
         :param pulumi.Input[_builtins.str] user_group_name: Specify the New Group Name. Supports up to 128 Characters.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -373,7 +373,7 @@ class UserGroup(pulumi.CustomResource):
     @pulumi.getter(name="userGroupId")
     def user_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The User Group self ID.
+        (String) The User Group self ID.
         """
         return pulumi.get(self, "user_group_id")
 

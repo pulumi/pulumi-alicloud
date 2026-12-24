@@ -17,7 +17,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
     public static final KubernetesAddonState Empty = new KubernetesAddonState();
 
     /**
-     * (Deprecated since v1.273.0) Is the addon ready for upgrade.
+     * (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
      * 
      * @deprecated Field &#39;can_upgrade&#39; has been deprecated from provider version 1.273.0. Please compare &#39;next_version&#39; and &#39;current_version&#39; of DataSource &#39;alicloud_cs_kubernetes_addons&#39; to replace it
      * 
@@ -27,7 +27,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
     private @Nullable Output<Boolean> canUpgrade;
 
     /**
-     * @return (Deprecated since v1.273.0) Is the addon ready for upgrade.
+     * @return (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
      * 
      * @deprecated Field &#39;can_upgrade&#39; has been deprecated from provider version 1.273.0. Please compare &#39;next_version&#39; and &#39;current_version&#39; of DataSource &#39;alicloud_cs_kubernetes_addons&#39; to replace it
      * 
@@ -98,7 +98,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Deprecated since v1.273.0) The version which addon can be upgraded to.
+     * (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
      * 
      * @deprecated Field &#39;next_version&#39; has been deprecated from provider version 1.273.0. Please use &#39;next_version&#39; of DataSource &#39;alicloud_cs_kubernetes_addons&#39; to replace it
      * 
@@ -108,7 +108,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> nextVersion;
 
     /**
-     * @return (Deprecated since v1.273.0) The version which addon can be upgraded to.
+     * @return (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
      * 
      * @deprecated Field &#39;next_version&#39; has been deprecated from provider version 1.273.0. Please use &#39;next_version&#39; of DataSource &#39;alicloud_cs_kubernetes_addons&#39; to replace it
      * 
@@ -119,14 +119,14 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Is it a mandatory addon to be installed.
+     * (Bool) Is it a mandatory addon to be installed.
      * 
      */
     @Import(name="required")
     private @Nullable Output<Boolean> required;
 
     /**
-     * @return Is it a mandatory addon to be installed.
+     * @return (Bool) Is it a mandatory addon to be installed.
      * 
      */
     public Optional<Output<Boolean>> required() {
@@ -180,7 +180,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param canUpgrade (Deprecated since v1.273.0) Is the addon ready for upgrade.
+         * @param canUpgrade (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param canUpgrade (Deprecated since v1.273.0) Is the addon ready for upgrade.
+         * @param canUpgrade (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nextVersion (Deprecated since v1.273.0) The version which addon can be upgraded to.
+         * @param nextVersion (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nextVersion (Deprecated since v1.273.0) The version which addon can be upgraded to.
+         * @param nextVersion (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
          * 
          * @return builder
          * 
@@ -318,7 +318,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param required Is it a mandatory addon to be installed.
+         * @param required (Bool) Is it a mandatory addon to be installed.
          * 
          * @return builder
          * 
@@ -329,7 +329,7 @@ public final class KubernetesAddonState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param required Is it a mandatory addon to be installed.
+         * @param required (Bool) Is it a mandatory addon to be installed.
          * 
          * @return builder
          * 

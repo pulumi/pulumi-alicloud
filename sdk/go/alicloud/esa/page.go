@@ -69,12 +69,19 @@ type Page struct {
 
 	// The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
 	Content pulumi.StringPtrOutput `pulumi:"content"`
-	// The Content-Type field in the HTTP header.
+	// The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+	// - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+	// - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+	// - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+	//
+	// > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
 	ContentType pulumi.StringOutput `pulumi:"contentType"`
 	// The description of the custom error page.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The name of the custom response page.
 	PageName pulumi.StringOutput `pulumi:"pageName"`
+	// The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+	SiteIds pulumi.StringArrayOutput `pulumi:"siteIds"`
 }
 
 // NewPage registers a new resource with the given unique name, arguments, and options.
@@ -115,23 +122,37 @@ func GetPage(ctx *pulumi.Context,
 type pageState struct {
 	// The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
 	Content *string `pulumi:"content"`
-	// The Content-Type field in the HTTP header.
+	// The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+	// - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+	// - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+	// - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+	//
+	// > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
 	ContentType *string `pulumi:"contentType"`
 	// The description of the custom error page.
 	Description *string `pulumi:"description"`
 	// The name of the custom response page.
 	PageName *string `pulumi:"pageName"`
+	// The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+	SiteIds []string `pulumi:"siteIds"`
 }
 
 type PageState struct {
 	// The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
 	Content pulumi.StringPtrInput
-	// The Content-Type field in the HTTP header.
+	// The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+	// - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+	// - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+	// - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+	//
+	// > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
 	ContentType pulumi.StringPtrInput
 	// The description of the custom error page.
 	Description pulumi.StringPtrInput
 	// The name of the custom response page.
 	PageName pulumi.StringPtrInput
+	// The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+	SiteIds pulumi.StringArrayInput
 }
 
 func (PageState) ElementType() reflect.Type {
@@ -147,24 +168,38 @@ func PageExists(ctx *pulumi.Context,
 type pageArgs struct {
 	// The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
 	Content *string `pulumi:"content"`
-	// The Content-Type field in the HTTP header.
+	// The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+	// - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+	// - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+	// - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+	//
+	// > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
 	ContentType string `pulumi:"contentType"`
 	// The description of the custom error page.
 	Description *string `pulumi:"description"`
 	// The name of the custom response page.
 	PageName string `pulumi:"pageName"`
+	// The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+	SiteIds []string `pulumi:"siteIds"`
 }
 
 // The set of arguments for constructing a Page resource.
 type PageArgs struct {
 	// The Base64-encoded content of the error page. The content type is specified by the Content-Type field.
 	Content pulumi.StringPtrInput
-	// The Content-Type field in the HTTP header.
+	// The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+	// - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+	// - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+	// - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+	//
+	// > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
 	ContentType pulumi.StringInput
 	// The description of the custom error page.
 	Description pulumi.StringPtrInput
 	// The name of the custom response page.
 	PageName pulumi.StringInput
+	// The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+	SiteIds pulumi.StringArrayInput
 }
 
 func (PageArgs) ElementType() reflect.Type {
@@ -259,7 +294,12 @@ func (o PageOutput) Content() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Page) pulumi.StringPtrOutput { return v.Content }).(pulumi.StringPtrOutput)
 }
 
-// The Content-Type field in the HTTP header.
+// The Content-Type field in the HTTP header. This value is returned to clients as the `Content-Type` response header after the page matches. Supported values:
+// - `text/html`: HTML page (requires HTML content, with `Content` being UTF-8 HTML text encoded in BASE64).
+// - `application/json`: JSON response (requires a valid JSON string encoded in BASE64 as `Content`).
+// - `text/plain`: Plain text (requires plain text content encoded in BASE64 as `Content`).
+//
+// > **NOTE:** The API supports additional `ContentType` values; the complete list is determined by the server. Passing a `ContentType` that does not match the actual format of `Content` may cause rendering errors on the client.
 func (o PageOutput) ContentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Page) pulumi.StringOutput { return v.ContentType }).(pulumi.StringOutput)
 }
@@ -272,6 +312,11 @@ func (o PageOutput) Description() pulumi.StringPtrOutput {
 // The name of the custom response page.
 func (o PageOutput) PageName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Page) pulumi.StringOutput { return v.PageName }).(pulumi.StringOutput)
+}
+
+// The list of site IDs that the custom error page is bound to. When set, it replaces the existing bindings, and an empty list removes all bindings. When `siteIds` is omitted, the bindings returned by the API are preserved, including for an existing page that already has bindings (for example a page upgrading from a provider version without `siteIds`, or an imported page), and updates to other attributes do not change bindings. If you create a page without `siteIds`, the page is created but is not bound to any site. A site can be bound to only one page of the same type.
+func (o PageOutput) SiteIds() pulumi.StringArrayOutput {
+	return o.ApplyT(func(v *Page) pulumi.StringArrayOutput { return v.SiteIds }).(pulumi.StringArrayOutput)
 }
 
 type PageArrayOutput struct{ *pulumi.OutputState }

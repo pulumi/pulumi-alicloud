@@ -16,14 +16,14 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
     public static final ProjectArgs Empty = new ProjectArgs();
 
     /**
-     * Comment of the datahub project. It cannot be longer than 255 characters.
+     * Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      * 
      */
     @Import(name="comment")
     private @Nullable Output<String> comment;
 
     /**
-     * @return Comment of the datahub project. It cannot be longer than 255 characters.
+     * @return Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      * 
      */
     public Optional<Output<String>> comment() {
@@ -71,7 +71,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub project. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ProjectArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub project. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
          * 
          * @return builder
          * 

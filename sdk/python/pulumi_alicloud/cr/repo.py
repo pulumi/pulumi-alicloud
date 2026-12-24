@@ -30,7 +30,9 @@ class RepoArgs:
         The set of arguments for constructing a Repo resource.
 
         :param pulumi.Input[_builtins.str] namespace: Name of container registry namespace where repository is located.
-        :param pulumi.Input[_builtins.str] repo_type: `PUBLIC` or `PRIVATE`, repo's visibility.
+        :param pulumi.Input[_builtins.str] repo_type: The visibility of the repository. Supported values:
+               - `PUBLIC`: Public repository.
+               - `PRIVATE`: Private repository.
         :param pulumi.Input[_builtins.str] summary: The repository general information. It can contain 1 to 80 characters.
         :param pulumi.Input[_builtins.str] detail: The repository specific information. MarkDown format is supported, and the length limit is 2000.
         :param pulumi.Input[_builtins.str] name: Name of container registry repository.
@@ -59,7 +61,9 @@ class RepoArgs:
     @pulumi.getter(name="repoType")
     def repo_type(self) -> pulumi.Input[_builtins.str]:
         """
-        `PUBLIC` or `PRIVATE`, repo's visibility.
+        The visibility of the repository. Supported values:
+        - `PUBLIC`: Public repository.
+        - `PRIVATE`: Private repository.
         """
         return pulumi.get(self, "repo_type")
 
@@ -117,10 +121,12 @@ class _RepoState:
         Input properties used for looking up and filtering Repo resources.
 
         :param pulumi.Input[_builtins.str] detail: The repository specific information. MarkDown format is supported, and the length limit is 2000.
-        :param pulumi.Input[Sequence[pulumi.Input['RepoDomainListArgs']]] domain_lists: (Optional) A list of repository domain.
+        :param pulumi.Input[Sequence[pulumi.Input['RepoDomainListArgs']]] domain_lists: (Computed) A list of repository domain.
         :param pulumi.Input[_builtins.str] name: Name of container registry repository.
         :param pulumi.Input[_builtins.str] namespace: Name of container registry namespace where repository is located.
-        :param pulumi.Input[_builtins.str] repo_type: `PUBLIC` or `PRIVATE`, repo's visibility.
+        :param pulumi.Input[_builtins.str] repo_type: The visibility of the repository. Supported values:
+               - `PUBLIC`: Public repository.
+               - `PRIVATE`: Private repository.
         :param pulumi.Input[_builtins.str] summary: The repository general information. It can contain 1 to 80 characters.
         """
         if detail is not None:
@@ -152,7 +158,7 @@ class _RepoState:
     @pulumi.getter(name="domainLists")
     def domain_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['RepoDomainListArgs']]]]:
         """
-        (Optional) A list of repository domain.
+        (Computed) A list of repository domain.
         """
         return pulumi.get(self, "domain_lists")
 
@@ -188,7 +194,9 @@ class _RepoState:
     @pulumi.getter(name="repoType")
     def repo_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        `PUBLIC` or `PRIVATE`, repo's visibility.
+        The visibility of the repository. Supported values:
+        - `PUBLIC`: Public repository.
+        - `PRIVATE`: Private repository.
         """
         return pulumi.get(self, "repo_type")
 
@@ -222,7 +230,7 @@ class Repo(pulumi.CustomResource):
                  summary: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+        > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
 
         This resource will help you to manager Container Registry repositories, see [What is Repository](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createrepository).
 
@@ -270,7 +278,9 @@ class Repo(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] detail: The repository specific information. MarkDown format is supported, and the length limit is 2000.
         :param pulumi.Input[_builtins.str] name: Name of container registry repository.
         :param pulumi.Input[_builtins.str] namespace: Name of container registry namespace where repository is located.
-        :param pulumi.Input[_builtins.str] repo_type: `PUBLIC` or `PRIVATE`, repo's visibility.
+        :param pulumi.Input[_builtins.str] repo_type: The visibility of the repository. Supported values:
+               - `PUBLIC`: Public repository.
+               - `PRIVATE`: Private repository.
         :param pulumi.Input[_builtins.str] summary: The repository general information. It can contain 1 to 80 characters.
         """
         ...
@@ -280,7 +290,7 @@ class Repo(pulumi.CustomResource):
                  args: RepoArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        > **DEPRECATION NOTICE:** This resource is deprecated and will be removed in a future release.
+        > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in a future release.
 
         This resource will help you to manager Container Registry repositories, see [What is Repository](https://www.alibabacloud.com/help/en/acr/developer-reference/api-cr-2018-12-01-createrepository).
 
@@ -388,10 +398,12 @@ class Repo(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] detail: The repository specific information. MarkDown format is supported, and the length limit is 2000.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['RepoDomainListArgs', 'RepoDomainListArgsDict', 'outputs.RepoDomainList']]]] domain_lists: (Optional) A list of repository domain.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['RepoDomainListArgs', 'RepoDomainListArgsDict', 'outputs.RepoDomainList']]]] domain_lists: (Computed) A list of repository domain.
         :param pulumi.Input[_builtins.str] name: Name of container registry repository.
         :param pulumi.Input[_builtins.str] namespace: Name of container registry namespace where repository is located.
-        :param pulumi.Input[_builtins.str] repo_type: `PUBLIC` or `PRIVATE`, repo's visibility.
+        :param pulumi.Input[_builtins.str] repo_type: The visibility of the repository. Supported values:
+               - `PUBLIC`: Public repository.
+               - `PRIVATE`: Private repository.
         :param pulumi.Input[_builtins.str] summary: The repository general information. It can contain 1 to 80 characters.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -436,7 +448,7 @@ class Repo(pulumi.CustomResource):
     @pulumi.getter(name="domainLists")
     def domain_lists(self) -> pulumi.Output[Sequence['outputs.RepoDomainList']]:
         """
-        (Optional) A list of repository domain.
+        (Computed) A list of repository domain.
         """
         return pulumi.get(self, "domain_lists")
 
@@ -460,7 +472,9 @@ class Repo(pulumi.CustomResource):
     @pulumi.getter(name="repoType")
     def repo_type(self) -> pulumi.Output[_builtins.str]:
         """
-        `PUBLIC` or `PRIVATE`, repo's visibility.
+        The visibility of the repository. Supported values:
+        - `PUBLIC`: Public repository.
+        - `PRIVATE`: Private repository.
         """
         return pulumi.get(self, "repo_type")
 

@@ -12,12 +12,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class SearchIndexSchemaIndexSortSorter {
     /**
-     * @return The name of the field that is used to sort data. only required if sorterType is FieldSort.
+     * @return The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
      * 
      */
     private @Nullable String fieldName;
     /**
-     * @return The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+     * @return The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
      * 
      */
     private @Nullable String mode;
@@ -27,21 +27,21 @@ public final class SearchIndexSchemaIndexSortSorter {
      */
     private @Nullable String order;
     /**
-     * @return Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+     * @return Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
      * 
      */
     private @Nullable String sorterType;
 
     private SearchIndexSchemaIndexSortSorter() {}
     /**
-     * @return The name of the field that is used to sort data. only required if sorterType is FieldSort.
+     * @return The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
      * 
      */
     public Optional<String> fieldName() {
         return Optional.ofNullable(this.fieldName);
     }
     /**
-     * @return The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+     * @return The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
      * 
      */
     public Optional<String> mode() {
@@ -55,7 +55,7 @@ public final class SearchIndexSchemaIndexSortSorter {
         return Optional.ofNullable(this.order);
     }
     /**
-     * @return Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+     * @return Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
      * 
      */
     public Optional<String> sorterType() {

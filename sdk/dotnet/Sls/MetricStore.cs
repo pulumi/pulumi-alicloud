@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<bool?> AutoSplit { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the MetricStore was created.
+        /// (Int) The time when the MetricStore was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<int?> InfrequentAccessTtl { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the MetricStore was last modified.
+        /// (Int) The time when the MetricStore was last modified.
         /// </summary>
         [Output("lastModifyTime")]
         public Output<int> LastModifyTime { get; private set; } = null!;
@@ -281,7 +281,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<bool>? AutoSplit { get; set; }
 
         /// <summary>
-        /// The time when the MetricStore was created.
+        /// (Int) The time when the MetricStore was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -305,7 +305,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<int>? InfrequentAccessTtl { get; set; }
 
         /// <summary>
-        /// The time when the MetricStore was last modified.
+        /// (Int) The time when the MetricStore was last modified.
         /// </summary>
         [Input("lastModifyTime")]
         public Input<int>? LastModifyTime { get; set; }

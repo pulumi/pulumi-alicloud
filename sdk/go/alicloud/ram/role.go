@@ -17,7 +17,7 @@ import (
 //
 // > **NOTE:** Available since v1.0.0.
 //
-// > **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+// > **NOTE:** To have Terraform detach policies before deleting this role, set `force = true` and run `pulumi up` while the role is still in the configuration. The delete operation uses the value saved in state.
 //
 // ## Example Usage
 //
@@ -86,19 +86,21 @@ import (
 type Role struct {
 	pulumi.CustomResourceState
 
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+	// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+	AllowConsoleLogin pulumi.BoolOutput `pulumi:"allowConsoleLogin"`
+	// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+	// The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
 	AssumeRolePolicyDocument pulumi.StringOutput `pulumi:"assumeRolePolicyDocument"`
-	// (Available since v1.252.0) The time when the RAM role was created.
+	// (String, Available since v1.252.0) The time when the RAM role was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the RAM role. The description must be `1` to `1024` characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
 	Document pulumi.StringOutput `pulumi:"document"`
-	// Specifies whether to force delete the Role. Default value: `false`. Valid values:
+	// Set to `true` to detach policies from the role before deletion. Defaults to `false`.
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
 	// The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
 	MaxSessionDuration pulumi.IntOutput `pulumi:"maxSessionDuration"`
@@ -106,21 +108,21 @@ type Role struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	RamUsers pulumi.StringArrayOutput `pulumi:"ramUsers"`
-	// The ID of the RAM role.
+	// (String) The ID of the RAM role.
 	RoleId pulumi.StringOutput `pulumi:"roleId"`
-	// The name of the RAM role.
+	// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
 	RoleName pulumi.StringOutput `pulumi:"roleName"`
-	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Services pulumi.StringArrayOutput `pulumi:"services"`
 	// The list of tags for the role.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Version pulumi.StringPtrOutput `pulumi:"version"`
@@ -156,19 +158,21 @@ func GetRole(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Role resources.
 type roleState struct {
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+	// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+	AllowConsoleLogin *bool `pulumi:"allowConsoleLogin"`
+	// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 	Arn *string `pulumi:"arn"`
-	// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+	// The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
 	AssumeRolePolicyDocument *string `pulumi:"assumeRolePolicyDocument"`
-	// (Available since v1.252.0) The time when the RAM role was created.
+	// (String, Available since v1.252.0) The time when the RAM role was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the RAM role. The description must be `1` to `1024` characters in length.
 	Description *string `pulumi:"description"`
-	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
 	Document *string `pulumi:"document"`
-	// Specifies whether to force delete the Role. Default value: `false`. Valid values:
+	// Set to `true` to detach policies from the role before deletion. Defaults to `false`.
 	Force *bool `pulumi:"force"`
 	// The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
 	MaxSessionDuration *int `pulumi:"maxSessionDuration"`
@@ -176,40 +180,42 @@ type roleState struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.
 	Name *string `pulumi:"name"`
-	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	RamUsers []string `pulumi:"ramUsers"`
-	// The ID of the RAM role.
+	// (String) The ID of the RAM role.
 	RoleId *string `pulumi:"roleId"`
-	// The name of the RAM role.
+	// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
 	RoleName *string `pulumi:"roleName"`
-	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Services []string `pulumi:"services"`
 	// The list of tags for the role.
 	Tags map[string]string `pulumi:"tags"`
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Version *string `pulumi:"version"`
 }
 
 type RoleState struct {
-	// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+	// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+	AllowConsoleLogin pulumi.BoolPtrInput
+	// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 	Arn pulumi.StringPtrInput
-	// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+	// The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
 	AssumeRolePolicyDocument pulumi.StringPtrInput
-	// (Available since v1.252.0) The time when the RAM role was created.
+	// (String, Available since v1.252.0) The time when the RAM role was created.
 	CreateTime pulumi.StringPtrInput
 	// The description of the RAM role. The description must be `1` to `1024` characters in length.
 	Description pulumi.StringPtrInput
-	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
 	Document pulumi.StringPtrInput
-	// Specifies whether to force delete the Role. Default value: `false`. Valid values:
+	// Set to `true` to detach policies from the role before deletion. Defaults to `false`.
 	Force pulumi.BoolPtrInput
 	// The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
 	MaxSessionDuration pulumi.IntPtrInput
@@ -217,21 +223,21 @@ type RoleState struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.
 	Name pulumi.StringPtrInput
-	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	RamUsers pulumi.StringArrayInput
-	// The ID of the RAM role.
+	// (String) The ID of the RAM role.
 	RoleId pulumi.StringPtrInput
-	// The name of the RAM role.
+	// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
 	RoleName pulumi.StringPtrInput
-	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Services pulumi.StringArrayInput
 	// The list of tags for the role.
 	Tags pulumi.StringMapInput
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Version pulumi.StringPtrInput
@@ -248,15 +254,17 @@ func RoleExists(ctx *pulumi.Context,
 }
 
 type roleArgs struct {
-	// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+	// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+	AllowConsoleLogin *bool `pulumi:"allowConsoleLogin"`
+	// The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
 	AssumeRolePolicyDocument *string `pulumi:"assumeRolePolicyDocument"`
 	// The description of the RAM role. The description must be `1` to `1024` characters in length.
 	Description *string `pulumi:"description"`
-	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
 	Document *string `pulumi:"document"`
-	// Specifies whether to force delete the Role. Default value: `false`. Valid values:
+	// Set to `true` to detach policies from the role before deletion. Defaults to `false`.
 	Force *bool `pulumi:"force"`
 	// The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
 	MaxSessionDuration *int `pulumi:"maxSessionDuration"`
@@ -264,19 +272,19 @@ type roleArgs struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.
 	Name *string `pulumi:"name"`
-	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	RamUsers []string `pulumi:"ramUsers"`
-	// The name of the RAM role.
+	// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
 	RoleName *string `pulumi:"roleName"`
-	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Services []string `pulumi:"services"`
 	// The list of tags for the role.
 	Tags map[string]string `pulumi:"tags"`
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Version *string `pulumi:"version"`
@@ -284,15 +292,17 @@ type roleArgs struct {
 
 // The set of arguments for constructing a Role resource.
 type RoleArgs struct {
-	// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+	// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+	AllowConsoleLogin pulumi.BoolPtrInput
+	// The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
 	AssumeRolePolicyDocument pulumi.StringPtrInput
 	// The description of the RAM role. The description must be `1` to `1024` characters in length.
 	Description pulumi.StringPtrInput
-	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+	// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
 	//
 	// Deprecated: Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
 	Document pulumi.StringPtrInput
-	// Specifies whether to force delete the Role. Default value: `false`. Valid values:
+	// Set to `true` to detach policies from the role before deletion. Defaults to `false`.
 	Force pulumi.BoolPtrInput
 	// The maximum session time of the RAM role. Default value: `3600`. Valid values: `3600` to `43200`.
 	MaxSessionDuration pulumi.IntPtrInput
@@ -300,19 +310,19 @@ type RoleArgs struct {
 	//
 	// Deprecated: Field 'name' has been deprecated from provider version 1.252.0. New field 'role_name' instead.
 	Name pulumi.StringPtrInput
-	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	RamUsers pulumi.StringArrayInput
-	// The name of the RAM role.
+	// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
 	RoleName pulumi.StringPtrInput
-	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Services pulumi.StringArrayInput
 	// The list of tags for the role.
 	Tags pulumi.StringMapInput
-	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+	// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 	//
 	// Deprecated: Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
 	Version pulumi.StringPtrInput
@@ -405,17 +415,22 @@ func (o RoleOutput) ToRoleOutputWithContext(ctx context.Context) RoleOutput {
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the RAM role.
+// Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+func (o RoleOutput) AllowConsoleLogin() pulumi.BoolOutput {
+	return o.ApplyT(func(v *Role) pulumi.BoolOutput { return v.AllowConsoleLogin }).(pulumi.BoolOutput)
+}
+
+// (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
 func (o RoleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+// The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
 func (o RoleOutput) AssumeRolePolicyDocument() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.AssumeRolePolicyDocument }).(pulumi.StringOutput)
 }
 
-// (Available since v1.252.0) The time when the RAM role was created.
+// (String, Available since v1.252.0) The time when the RAM role was created.
 func (o RoleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -425,14 +440,14 @@ func (o RoleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+// Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
 //
 // Deprecated: Field 'document' has been deprecated from provider version 1.252.0. New field 'assume_role_policy_document' instead.
 func (o RoleOutput) Document() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.Document }).(pulumi.StringOutput)
 }
 
-// Specifies whether to force delete the Role. Default value: `false`. Valid values:
+// Set to `true` to detach policies from the role before deletion. Defaults to `false`.
 func (o RoleOutput) Force() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.BoolPtrOutput { return v.Force }).(pulumi.BoolPtrOutput)
 }
@@ -449,24 +464,24 @@ func (o RoleOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+// Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 //
 // Deprecated: Field 'ram_users' has been deprecated from provider version 1.49.0. New field 'document' instead.
 func (o RoleOutput) RamUsers() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringArrayOutput { return v.RamUsers }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the RAM role.
+// (String) The ID of the RAM role.
 func (o RoleOutput) RoleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.RoleId }).(pulumi.StringOutput)
 }
 
-// The name of the RAM role.
+// The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
 func (o RoleOutput) RoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.RoleName }).(pulumi.StringOutput)
 }
 
-// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+// Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 //
 // Deprecated: Field 'services' has been deprecated from provider version 1.49.0. New field 'document' instead.
 func (o RoleOutput) Services() pulumi.StringArrayOutput {
@@ -478,7 +493,7 @@ func (o RoleOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+// Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
 //
 // Deprecated: Field 'version' has been deprecated from provider version 1.49.0. New field 'document' instead.
 func (o RoleOutput) Version() pulumi.StringPtrOutput {

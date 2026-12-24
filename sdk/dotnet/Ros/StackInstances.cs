@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Ros
     /// 
     /// &gt; **NOTE:** Available since v1.279.0.
     /// 
-    /// &gt; **Note:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
+    /// &gt; **NOTE:** Stack Groups and Stack Instances rely on asynchronous batch operations. Partial failures do not trigger automatic rollback. See the Important Notes section for operational guidance.
     /// 
     /// ## Example Usage
     /// 
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.Ros
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "tf-example";
+    ///     var name = config.Get("name") ?? "tf-example-si";
     ///     var @this = AliCloud.GetAccount.Invoke();
     /// 
     ///     var @default = AliCloud.Ros.GetRegions.Invoke();
@@ -100,10 +100,6 @@ namespace Pulumi.AliCloud.Ros
     /// 6. **ForceNew Parameters**: Most parameters (`StackGroupName`, `RegionIds`, `AccountIds`, `DisableRollback`, `DeploymentOptions`) require resource recreation if modified. `ParameterOverrides`, `OperationPreferences`, `TimeoutInMinutes`, `OperationDescription`, and `DeploymentTargets` support in-place updates.
     /// 
     /// 7. **Empty Results**: If your deployment targets result in no stack instances being created (e.g., targeting an empty folder), the `StackInstances` attribute will be an empty list. This is expected behavior and does not indicate an error.
-    /// 
-    /// ## Import
-    /// 
-    /// ROS Stack Instances cannot be imported.
     /// </summary>
     [AliCloudResourceType("alicloud:ros/stackInstances:StackInstances")]
     public partial class StackInstances : global::Pulumi.CustomResource
@@ -159,7 +155,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<ImmutableArray<string>> RegionIds { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         [Output("stackGroupName")]
         public Output<string> StackGroupName { get; private set; } = null!;
@@ -171,7 +167,7 @@ namespace Pulumi.AliCloud.Ros
         public Output<ImmutableArray<Outputs.StackInstancesStackInstance>> Instances { get; private set; } = null!;
 
         /// <summary>
-        /// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        /// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         /// </summary>
         [Output("timeoutInMinutes")]
         public Output<int?> TimeoutInMinutes { get; private set; } = null!;
@@ -299,13 +295,13 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         [Input("stackGroupName", required: true)]
         public Input<string> StackGroupName { get; set; } = null!;
 
         /// <summary>
-        /// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        /// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         /// </summary>
         [Input("timeoutInMinutes")]
         public Input<int>? TimeoutInMinutes { get; set; }
@@ -391,7 +387,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+        /// The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
         /// </summary>
         [Input("stackGroupName")]
         public Input<string>? StackGroupName { get; set; }
@@ -409,7 +405,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: 1 to 1440. Default value: 60.
+        /// The amount of time in minutes that can elapse before the stack operation status is set to `TIMED_OUT`. Valid values: `1` to `1440`. Default value: `60`.
         /// </summary>
         [Input("timeoutInMinutes")]
         public Input<int>? TimeoutInMinutes { get; set; }

@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.CS
     public static class GetManagedKubernetesClusters
     {
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
         /// 
         /// This data source provides a list Container Service Managed Kubernetes Clusters on Alibaba Cloud.
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.CS
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetManagedKubernetesClustersResult>("alicloud:cs/getManagedKubernetesClusters:getManagedKubernetesClusters", args ?? new GetManagedKubernetesClustersArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
         /// 
         /// This data source provides a list Container Service Managed Kubernetes Clusters on Alibaba Cloud.
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.CS
             => global::Pulumi.Deployment.Instance.Invoke<GetManagedKubernetesClustersResult>("alicloud:cs/getManagedKubernetesClusters:getManagedKubernetesClusters", args ?? new GetManagedKubernetesClustersInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// &gt; **DEPRECATION NOTICE:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
+        /// &gt; **DEPRECATED:** This data source has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.getClusters` instead.
         /// 
         /// This data source provides a list Container Service Managed Kubernetes Clusters on Alibaba Cloud.
         /// 
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.CS
         }
 
         /// <summary>
-        /// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, KubeConfig will not export KubeConfig if this field is not set. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it
+        /// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `KubeConfig` will not export `KubeConfig` if this field is not set. Please use the attribute `OutputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it
         /// </summary>
         [Input("kubeConfigFilePrefix")]
         [Obsolete(@"Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
@@ -190,7 +190,7 @@ namespace Pulumi.AliCloud.CS
         }
 
         /// <summary>
-        /// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, KubeConfig will not export KubeConfig if this field is not set. Please use the attribute OutputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it
+        /// The path prefix of kube config. You could store kube config in a specified directory by specifying this field, like `~/.kube/managed`, then it will be named with `~/.kube/managed-clusterID-kubeconfig`. From version 1.243.0, `KubeConfig` will not export `KubeConfig` if this field is not set. Please use the attribute `OutputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it
         /// </summary>
         [Input("kubeConfigFilePrefix")]
         [Obsolete(@"Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
@@ -219,7 +219,7 @@ namespace Pulumi.AliCloud.CS
     public sealed class GetManagedKubernetesClustersResult
     {
         /// <summary>
-        /// A list of matched Kubernetes clusters. Each element contains the following attributes:
+        /// A list of matched Kubernetes clusters.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetManagedKubernetesClustersClusterResult> Clusters;
         public readonly bool? EnableDetails;
@@ -228,14 +228,14 @@ namespace Pulumi.AliCloud.CS
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of matched Kubernetes clusters' ids.
+        /// (List) A list of matched Kubernetes clusters' ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         [Obsolete(@"Field 'kube_config_file_prefix' has been deprecated from provider version 1.243.0. From version 1.243.0, please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public readonly string? KubeConfigFilePrefix;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of matched Kubernetes clusters' names.
+        /// (List) A list of matched Kubernetes clusters' names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

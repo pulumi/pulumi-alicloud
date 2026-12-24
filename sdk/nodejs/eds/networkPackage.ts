@@ -86,11 +86,11 @@ export class NetworkPackage extends pulumi.CustomResource {
     }
 
     /**
-     * The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      */
     declare public readonly bandwidth: pulumi.Output<number>;
     /**
-     * The internet charge type  of  package.
+     * (Computed, String) The internet charge type  of  package.
      */
     declare public /*out*/ readonly internetChargeType: pulumi.Output<string>;
     /**
@@ -98,7 +98,7 @@ export class NetworkPackage extends pulumi.CustomResource {
      */
     declare public readonly officeSiteId: pulumi.Output<string>;
     /**
-     * The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+     * (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -142,11 +142,11 @@ export class NetworkPackage extends pulumi.CustomResource {
  */
 export interface NetworkPackageState {
     /**
-     * The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The internet charge type  of  package.
+     * (Computed, String) The internet charge type  of  package.
      */
     internetChargeType?: pulumi.Input<string | undefined>;
     /**
@@ -154,7 +154,7 @@ export interface NetworkPackageState {
      */
     officeSiteId?: pulumi.Input<string | undefined>;
     /**
-     * The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+     * (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -164,7 +164,7 @@ export interface NetworkPackageState {
  */
 export interface NetworkPackageArgs {
     /**
-     * The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      */
     bandwidth: pulumi.Input<number>;
     /**

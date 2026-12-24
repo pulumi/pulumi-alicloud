@@ -14,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class HoneypotPresetMeta {
     /**
-     * @return Burp counter.
+     * @return Burp counter. Valid values: `close`, `open`.
      * 
      */
     private String burp;
@@ -24,14 +24,14 @@ public final class HoneypotPresetMeta {
      */
     private @Nullable Boolean portraitOption;
     /**
-     * @return Git countered.
+     * @return Git countered. Valid values: `close`, `open`.
      * 
      */
     private @Nullable String trojanGit;
 
     private HoneypotPresetMeta() {}
     /**
-     * @return Burp counter.
+     * @return Burp counter. Valid values: `close`, `open`.
      * 
      */
     public String burp() {
@@ -45,7 +45,7 @@ public final class HoneypotPresetMeta {
         return Optional.ofNullable(this.portraitOption);
     }
     /**
-     * @return Git countered.
+     * @return Git countered. Valid values: `close`, `open`.
      * 
      */
     public Optional<String> trojanGit() {

@@ -966,7 +966,7 @@ type DomainNewSource struct {
 	Port *int `pulumi:"port"`
 	// Priority of the source. Valid values are `0` and `100`. Default value is `20`.
 	Priority *int `pulumi:"priority"`
-	// The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+	// The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
 	Type *string `pulumi:"type"`
 	// Weight of the source. Valid values are from `0` to `100`. Default value is `10`, but if type is `ipaddr`, the value can only be `10`.
 	Weight *int `pulumi:"weight"`
@@ -990,7 +990,7 @@ type DomainNewSourceArgs struct {
 	Port pulumi.IntPtrInput `pulumi:"port"`
 	// Priority of the source. Valid values are `0` and `100`. Default value is `20`.
 	Priority pulumi.IntPtrInput `pulumi:"priority"`
-	// The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+	// The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
 	Type pulumi.StringPtrInput `pulumi:"type"`
 	// Weight of the source. Valid values are from `0` to `100`. Default value is `10`, but if type is `ipaddr`, the value can only be `10`.
 	Weight pulumi.IntPtrInput `pulumi:"weight"`
@@ -1062,7 +1062,7 @@ func (o DomainNewSourceOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v DomainNewSource) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
-// The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+// The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
 func (o DomainNewSourceOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DomainNewSource) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
@@ -1567,11 +1567,11 @@ func (o DomainReferConfigPtrOutput) ReferType() pulumi.StringPtrOutput {
 }
 
 type GetBlockedRegionsRegion struct {
-	// The region to which the country belongs.
+	// (String) The region to which the country belongs.
 	Continent string `pulumi:"continent"`
-	// National region abbreviation.
+	// (String) National region abbreviation.
 	CountriesAndRegions string `pulumi:"countriesAndRegions"`
-	// The name of the country and region.
+	// (String) The name of the country and region.
 	CountriesAndRegionsName string `pulumi:"countriesAndRegionsName"`
 }
 
@@ -1587,11 +1587,11 @@ type GetBlockedRegionsRegionInput interface {
 }
 
 type GetBlockedRegionsRegionArgs struct {
-	// The region to which the country belongs.
+	// (String) The region to which the country belongs.
 	Continent pulumi.StringInput `pulumi:"continent"`
-	// National region abbreviation.
+	// (String) National region abbreviation.
 	CountriesAndRegions pulumi.StringInput `pulumi:"countriesAndRegions"`
-	// The name of the country and region.
+	// (String) The name of the country and region.
 	CountriesAndRegionsName pulumi.StringInput `pulumi:"countriesAndRegionsName"`
 }
 
@@ -1646,17 +1646,17 @@ func (o GetBlockedRegionsRegionOutput) ToGetBlockedRegionsRegionOutputWithContex
 	return o
 }
 
-// The region to which the country belongs.
+// (String) The region to which the country belongs.
 func (o GetBlockedRegionsRegionOutput) Continent() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBlockedRegionsRegion) string { return v.Continent }).(pulumi.StringOutput)
 }
 
-// National region abbreviation.
+// (String) National region abbreviation.
 func (o GetBlockedRegionsRegionOutput) CountriesAndRegions() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBlockedRegionsRegion) string { return v.CountriesAndRegions }).(pulumi.StringOutput)
 }
 
-// The name of the country and region.
+// (String) The name of the country and region.
 func (o GetBlockedRegionsRegionOutput) CountriesAndRegionsName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBlockedRegionsRegion) string { return v.CountriesAndRegionsName }).(pulumi.StringOutput)
 }
@@ -1688,9 +1688,9 @@ type GetDomainConfigsConfig struct {
 	FunctionArgs []GetDomainConfigsConfigFunctionArg `pulumi:"functionArgs"`
 	// The names of the features. Separate multiple feature names with commas (,).
 	FunctionName string `pulumi:"functionName"`
-	// The ID of the Domain Config.
+	// (String) The ID of the Domain Config.
 	Id string `pulumi:"id"`
-	// The ID of the rule condition.
+	// (String) The ID of the rule condition.
 	ParentId string `pulumi:"parentId"`
 	// The status of the configuration. Valid values: `success`, `testing`, `failed`, `configuring`.
 	Status string `pulumi:"status"`
@@ -1714,9 +1714,9 @@ type GetDomainConfigsConfigArgs struct {
 	FunctionArgs GetDomainConfigsConfigFunctionArgArrayInput `pulumi:"functionArgs"`
 	// The names of the features. Separate multiple feature names with commas (,).
 	FunctionName pulumi.StringInput `pulumi:"functionName"`
-	// The ID of the Domain Config.
+	// (String) The ID of the Domain Config.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the rule condition.
+	// (String) The ID of the rule condition.
 	ParentId pulumi.StringInput `pulumi:"parentId"`
 	// The status of the configuration. Valid values: `success`, `testing`, `failed`, `configuring`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -1788,12 +1788,12 @@ func (o GetDomainConfigsConfigOutput) FunctionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainConfigsConfig) string { return v.FunctionName }).(pulumi.StringOutput)
 }
 
-// The ID of the Domain Config.
+// (String) The ID of the Domain Config.
 func (o GetDomainConfigsConfigOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainConfigsConfig) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the rule condition.
+// (String) The ID of the rule condition.
 func (o GetDomainConfigsConfigOutput) ParentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainConfigsConfig) string { return v.ParentId }).(pulumi.StringOutput)
 }
@@ -1824,9 +1824,9 @@ func (o GetDomainConfigsConfigArrayOutput) Index(i pulumi.IntInput) GetDomainCon
 }
 
 type GetDomainConfigsConfigFunctionArg struct {
-	// The name of arg.
+	// (String) The name of arg.
 	ArgName string `pulumi:"argName"`
-	// The value of arg.
+	// (String) The value of arg.
 	ArgValue string `pulumi:"argValue"`
 }
 
@@ -1842,9 +1842,9 @@ type GetDomainConfigsConfigFunctionArgInput interface {
 }
 
 type GetDomainConfigsConfigFunctionArgArgs struct {
-	// The name of arg.
+	// (String) The name of arg.
 	ArgName pulumi.StringInput `pulumi:"argName"`
-	// The value of arg.
+	// (String) The value of arg.
 	ArgValue pulumi.StringInput `pulumi:"argValue"`
 }
 
@@ -1899,12 +1899,12 @@ func (o GetDomainConfigsConfigFunctionArgOutput) ToGetDomainConfigsConfigFunctio
 	return o
 }
 
-// The name of arg.
+// (String) The name of arg.
 func (o GetDomainConfigsConfigFunctionArgOutput) ArgName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainConfigsConfigFunctionArg) string { return v.ArgName }).(pulumi.StringOutput)
 }
 
-// The value of arg.
+// (String) The value of arg.
 func (o GetDomainConfigsConfigFunctionArgOutput) ArgValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDomainConfigsConfigFunctionArg) string { return v.ArgValue }).(pulumi.StringOutput)
 }
@@ -1930,15 +1930,15 @@ func (o GetDomainConfigsConfigFunctionArgArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetRealTimeLogDeliveriesDelivery struct {
-	// Real-Time Log Service Domain.
+	// The domain name.
 	Domain string `pulumi:"domain"`
-	// The ID of the Real Time Log Delivery.
+	// (String) The ID of the Real Time Log Delivery.
 	Id string `pulumi:"id"`
-	// The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+	// (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
 	Logstore string `pulumi:"logstore"`
-	// The name of the Log Service project that is used for real-time log delivery.
+	// (String) The name of the Log Service project that is used for real-time log delivery.
 	Project string `pulumi:"project"`
-	// The region where the Log Service project is deployed.
+	// (String) The region where the Log Service project is deployed.
 	SlsRegion string `pulumi:"slsRegion"`
 	// The status of the real-time log delivery feature. Valid Values: `online` and `offline`.
 	Status string `pulumi:"status"`
@@ -1956,15 +1956,15 @@ type GetRealTimeLogDeliveriesDeliveryInput interface {
 }
 
 type GetRealTimeLogDeliveriesDeliveryArgs struct {
-	// Real-Time Log Service Domain.
+	// The domain name.
 	Domain pulumi.StringInput `pulumi:"domain"`
-	// The ID of the Real Time Log Delivery.
+	// (String) The ID of the Real Time Log Delivery.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+	// (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
 	Logstore pulumi.StringInput `pulumi:"logstore"`
-	// The name of the Log Service project that is used for real-time log delivery.
+	// (String) The name of the Log Service project that is used for real-time log delivery.
 	Project pulumi.StringInput `pulumi:"project"`
-	// The region where the Log Service project is deployed.
+	// (String) The region where the Log Service project is deployed.
 	SlsRegion pulumi.StringInput `pulumi:"slsRegion"`
 	// The status of the real-time log delivery feature. Valid Values: `online` and `offline`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -2021,27 +2021,27 @@ func (o GetRealTimeLogDeliveriesDeliveryOutput) ToGetRealTimeLogDeliveriesDelive
 	return o
 }
 
-// Real-Time Log Service Domain.
+// The domain name.
 func (o GetRealTimeLogDeliveriesDeliveryOutput) Domain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRealTimeLogDeliveriesDelivery) string { return v.Domain }).(pulumi.StringOutput)
 }
 
-// The ID of the Real Time Log Delivery.
+// (String) The ID of the Real Time Log Delivery.
 func (o GetRealTimeLogDeliveriesDeliveryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRealTimeLogDeliveriesDelivery) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
+// (String) The name of the Logstore that collects log data from Alibaba Cloud Content Delivery Network (CDN) in real time.
 func (o GetRealTimeLogDeliveriesDeliveryOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRealTimeLogDeliveriesDelivery) string { return v.Logstore }).(pulumi.StringOutput)
 }
 
-// The name of the Log Service project that is used for real-time log delivery.
+// (String) The name of the Log Service project that is used for real-time log delivery.
 func (o GetRealTimeLogDeliveriesDeliveryOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRealTimeLogDeliveriesDelivery) string { return v.Project }).(pulumi.StringOutput)
 }
 
-// The region where the Log Service project is deployed.
+// (String) The region where the Log Service project is deployed.
 func (o GetRealTimeLogDeliveriesDeliveryOutput) SlsRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRealTimeLogDeliveriesDelivery) string { return v.SlsRegion }).(pulumi.StringOutput)
 }

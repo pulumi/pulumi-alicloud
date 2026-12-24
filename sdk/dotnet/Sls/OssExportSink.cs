@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Sls
     /// 
     /// &gt; **NOTE:** Available since v1.237.0.
     /// 
+    /// &gt; **NOTE:** `alicloud.sls.OssExportSink` and `alicloud.log.OssExport` provide the same capability of shipping data from a Logstore to OSS. This resource is based on the new SLS OSS export interface (CreateOSSExport of SLS API 2020-12-30), while `alicloud.log.OssExport` is based on the old interface and is no longer maintained. It is recommended to use this resource for new configurations. For details about the deprecated `alicloud.log.OssExport`, see alicloud_log_oss_export.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -106,7 +108,7 @@ namespace Pulumi.AliCloud.Sls
     ///                 }),
     ///                 BufferInterval = "300",
     ///                 BufferSize = "256",
-    ///                 Endpoint = "https://oss-cn-shanghai-internal.aliyuncs.com",
+    ///                 Endpoint = "https://oss-cn-hangzhou-internal.aliyuncs.com",
     ///             },
     ///             FromTime = 1732165733,
     ///             ToTime = 1732166733,
@@ -138,7 +140,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<Outputs.OssExportSinkConfiguration> Configuration { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time. Example value: 1718787534
+        /// (Int) Creation time. Example value: 1718787534
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -168,7 +170,7 @@ namespace Pulumi.AliCloud.Sls
         public Output<string> Project { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the post task. Example value: RUNNING
+        /// (String) The status of the post task. Example value: RUNNING
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -264,7 +266,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<Inputs.OssExportSinkConfigurationGetArgs>? Configuration { get; set; }
 
         /// <summary>
-        /// Creation time. Example value: 1718787534
+        /// (Int) Creation time. Example value: 1718787534
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -294,7 +296,7 @@ namespace Pulumi.AliCloud.Sls
         public Input<string>? Project { get; set; }
 
         /// <summary>
-        /// The status of the post task. Example value: RUNNING
+        /// (String) The status of the post task. Example value: RUNNING
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

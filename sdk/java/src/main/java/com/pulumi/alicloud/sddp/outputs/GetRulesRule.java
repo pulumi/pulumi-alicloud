@@ -17,22 +17,22 @@ public final class GetRulesRule {
      */
     private Integer category;
     /**
-     * @return Sensitive Data Identification Rules Belongs Type Name.
+     * @return (String) Sensitive Data Identification Rules Belongs Type Name.
      * 
      */
     private String categoryName;
     /**
-     * @return Sensitive Data Identification Rules the Content.
+     * @return (String) Sensitive Data Identification Rules the Content.
      * 
      */
     private String content;
     /**
-     * @return The Content Classification.
+     * @return The content category. Supported values:
      * 
      */
     private String contentCategory;
     /**
-     * @return Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+     * @return (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
      * 
      */
     private String createTime;
@@ -42,32 +42,32 @@ public final class GetRulesRule {
      */
     private Integer customType;
     /**
-     * @return Sensitive Data Identification a Description of the Rule Information.
+     * @return (String) Sensitive Data Identification a Description of the Rule Information.
      * 
      */
     private String description;
     /**
-     * @return Sensitive Data Identification Rules, Founder of Account Display Name.
+     * @return (String) Sensitive Data Identification Rules, Founder of Account Display Name.
      * 
      */
     private String displayName;
     /**
-     * @return Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+     * @return (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
      * 
      */
     private String gmtModified;
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     private String id;
     /**
-     * @return Sensitive Data Identification Rules, Founder Of Account Login.
+     * @return (String) Sensitive Data Identification Rules, Founder Of Account Login.
      * 
      */
     private String loginName;
     /**
-     * @return The Primary Key.
+     * @return (String) The Primary Key.
      * 
      */
     private String majorKey;
@@ -77,7 +77,7 @@ public final class GetRulesRule {
      */
     private String name;
     /**
-     * @return Product Code.
+     * @return (String) Product Code.
      * 
      */
     private String productCode;
@@ -92,32 +92,32 @@ public final class GetRulesRule {
      */
     private String riskLevelId;
     /**
-     * @return Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+     * @return (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
      * 
      */
     private String riskLevelName;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String ruleId;
     /**
-     * @return Triggered the Alarm Conditions.
+     * @return (String) Triggered the Alarm Conditions.
      * 
      */
     private String statExpress;
     /**
-     * @return Sensitive Data Identification Rules Detection State of.
+     * @return Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      * 
      */
     private Integer status;
     /**
-     * @return The Target.
+     * @return (String) The Target.
      * 
      */
     private String target;
     /**
-     * @return The User ID.
+     * @return (String) The User ID.
      * 
      */
     private String userId;
@@ -136,28 +136,28 @@ public final class GetRulesRule {
         return this.category;
     }
     /**
-     * @return Sensitive Data Identification Rules Belongs Type Name.
+     * @return (String) Sensitive Data Identification Rules Belongs Type Name.
      * 
      */
     public String categoryName() {
         return this.categoryName;
     }
     /**
-     * @return Sensitive Data Identification Rules the Content.
+     * @return (String) Sensitive Data Identification Rules the Content.
      * 
      */
     public String content() {
         return this.content;
     }
     /**
-     * @return The Content Classification.
+     * @return The content category. Supported values:
      * 
      */
     public String contentCategory() {
         return this.contentCategory;
     }
     /**
-     * @return Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+     * @return (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
      * 
      */
     public String createTime() {
@@ -171,42 +171,42 @@ public final class GetRulesRule {
         return this.customType;
     }
     /**
-     * @return Sensitive Data Identification a Description of the Rule Information.
+     * @return (String) Sensitive Data Identification a Description of the Rule Information.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Sensitive Data Identification Rules, Founder of Account Display Name.
+     * @return (String) Sensitive Data Identification Rules, Founder of Account Display Name.
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+     * @return (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
      * 
      */
     public String gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Sensitive Data Identification Rules, Founder Of Account Login.
+     * @return (String) Sensitive Data Identification Rules, Founder Of Account Login.
      * 
      */
     public String loginName() {
         return this.loginName;
     }
     /**
-     * @return The Primary Key.
+     * @return (String) The Primary Key.
      * 
      */
     public String majorKey() {
@@ -220,7 +220,7 @@ public final class GetRulesRule {
         return this.name;
     }
     /**
-     * @return Product Code.
+     * @return (String) Product Code.
      * 
      */
     public String productCode() {
@@ -241,42 +241,42 @@ public final class GetRulesRule {
         return this.riskLevelId;
     }
     /**
-     * @return Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+     * @return (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
      * 
      */
     public String riskLevelName() {
         return this.riskLevelName;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String ruleId() {
         return this.ruleId;
     }
     /**
-     * @return Triggered the Alarm Conditions.
+     * @return (String) Triggered the Alarm Conditions.
      * 
      */
     public String statExpress() {
         return this.statExpress;
     }
     /**
-     * @return Sensitive Data Identification Rules Detection State of.
+     * @return Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
      * 
      */
     public Integer status() {
         return this.status;
     }
     /**
-     * @return The Target.
+     * @return (String) The Target.
      * 
      */
     public String target() {
         return this.target;
     }
     /**
-     * @return The User ID.
+     * @return (String) The User ID.
      * 
      */
     public String userId() {

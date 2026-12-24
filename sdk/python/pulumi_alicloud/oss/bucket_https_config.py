@@ -29,7 +29,7 @@ class BucketHttpsConfigArgs:
         The set of arguments for constructing a BucketHttpsConfig resource.
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
         :param pulumi.Input['BucketHttpsConfigCipherSuitArgs'] cipher_suit: TLS encryption algorithm suite configuration See `cipher_suit` below.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: Specifies the TLS versions allowed to access this buckets.
         """
@@ -56,7 +56,7 @@ class BucketHttpsConfigArgs:
     @pulumi.getter
     def enable(self) -> pulumi.Input[_builtins.bool]:
         """
-        Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "enable")
 
@@ -101,7 +101,7 @@ class _BucketHttpsConfigState:
 
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
         :param pulumi.Input['BucketHttpsConfigCipherSuitArgs'] cipher_suit: TLS encryption algorithm suite configuration See `cipher_suit` below.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: Specifies the TLS versions allowed to access this buckets.
         """
         if bucket is not None:
@@ -141,7 +141,7 @@ class _BucketHttpsConfigState:
     @pulumi.getter
     def enable(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "enable")
 
@@ -226,7 +226,7 @@ class BucketHttpsConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
         :param pulumi.Input[Union['BucketHttpsConfigCipherSuitArgs', 'BucketHttpsConfigCipherSuitArgsDict', 'outputs.BucketHttpsConfigCipherSuit']] cipher_suit: TLS encryption algorithm suite configuration See `cipher_suit` below.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: Specifies the TLS versions allowed to access this buckets.
         """
         ...
@@ -343,7 +343,7 @@ class BucketHttpsConfig(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket
         :param pulumi.Input[Union['BucketHttpsConfigCipherSuitArgs', 'BucketHttpsConfigCipherSuitArgsDict', 'outputs.BucketHttpsConfigCipherSuit']] cipher_suit: TLS encryption algorithm suite configuration See `cipher_suit` below.
-        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        :param pulumi.Input[_builtins.bool] enable: Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] tls_versions: Specifies the TLS versions allowed to access this buckets.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -390,7 +390,7 @@ class BucketHttpsConfig(pulumi.CustomResource):
     @pulumi.getter
     def enable(self) -> pulumi.Output[_builtins.bool]:
         """
-        Specifies whether to enable TLS version management for the bucket. Valid values: true, false.
+        Specifies whether to enable TLS version management for the bucket. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "enable")
 

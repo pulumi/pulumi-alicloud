@@ -51,7 +51,7 @@ class GetCustomerGatewaysResult:
     @pulumi.getter
     def gateways(self) -> Sequence['outputs.GetCustomerGatewaysGatewayResult']:
         """
-        A list of VPN customer gateways. Each element contains the following attributes:
+        A list of VPN customer gateways.
         """
         return pulumi.get(self, "gateways")
 
@@ -67,7 +67,7 @@ class GetCustomerGatewaysResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        IDs of VPN customer gateway.
+        (List) IDs of VPN customer gateway.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetCustomerGatewaysResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        names of VPN customer gateway.
+        (List) names of VPN customer gateway.
         """
         return pulumi.get(self, "names")
 
@@ -110,6 +110,8 @@ def get_customer_gateways(ids: Optional[Sequence[_builtins.str]] = None,
                           opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetCustomerGatewaysResult:
     """
     The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.18.0+.
 
     ## Example Usage
 
@@ -150,6 +152,8 @@ def get_customer_gateways_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inpu
                                  opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetCustomerGatewaysResult]:
     """
     The VPN customers gateways data source lists a number of VPN customer gateways resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.18.0+.
 
     ## Example Usage
 

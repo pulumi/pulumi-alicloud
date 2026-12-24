@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.DirectMail.Outputs
     public sealed class GetTagsTagResult
     {
         /// <summary>
-        /// The ID of the tag.
+        /// (String) The ID of the tag.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the tag.
+        /// (String) The ID of the tag.
         /// </summary>
         public readonly string TagId;
         /// <summary>
-        /// The name of the tag.
+        /// (String) The name of the tag.
         /// </summary>
         public readonly string TagName;
 

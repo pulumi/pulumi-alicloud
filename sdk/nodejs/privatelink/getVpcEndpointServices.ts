@@ -89,7 +89,7 @@ export interface GetVpcEndpointServicesArgs {
  */
 export interface GetVpcEndpointServicesResult {
     /**
-     * Indicates whether endpoint connection requests are automatically accepted.
+     * (Bool) Indicates whether endpoint connection requests are automatically accepted.
      */
     readonly autoAcceptConnection?: boolean;
     /**
@@ -99,28 +99,28 @@ export interface GetVpcEndpointServicesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Vpc Endpoint Service names.
+     * (List) A list of Vpc Endpoint Service names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The service state of the endpoint service.
+     * (String) The service state of the endpoint service.
      */
     readonly serviceBusinessStatus?: string;
     /**
-     * A list of Vpc Endpoint Services. Each element contains the following attributes:
+     * A list of Vpc Endpoint Services.
      */
     readonly services: outputs.privatelink.GetVpcEndpointServicesService[];
     /**
-     * The state of the endpoint service.
+     * (String) The state of the endpoint service.
      */
     readonly status?: string;
     /**
-     * The tags added to the resource.
+     * (Map) The tags added to the resource.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The name of the endpoint service.
+     * (String) The name of the endpoint service.
      */
     readonly vpcEndpointServiceName?: string;
 }

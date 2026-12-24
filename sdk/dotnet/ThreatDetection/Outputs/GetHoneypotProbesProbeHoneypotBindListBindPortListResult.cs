@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetHoneypotProbesProbeHoneypotBindListBindPortListResult
     {
         /// <summary>
-        /// Whether to bind the port.
+        /// (Bool) Whether to bind the port.
         /// </summary>
         public readonly bool BindPort;
         /// <summary>
-        /// End port.
+        /// (Int) End port.
         /// </summary>
         public readonly int EndPort;
         /// <summary>
-        /// Whether the port is fixed.
+        /// (Bool) Whether the port is fixed.
         /// </summary>
         public readonly bool Fixed;
         /// <summary>
-        /// Start port.
+        /// (Int) Start port.
         /// </summary>
         public readonly int StartPort;
         /// <summary>
-        /// Destination port.
+        /// (Int) Destination port.
         /// </summary>
         public readonly int TargetPort;
 

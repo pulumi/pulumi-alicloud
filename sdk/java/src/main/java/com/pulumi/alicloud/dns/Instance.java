@@ -20,7 +20,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **DEPRECATED:** This resource has been renamed to alicloud.dns.AlidnsInstance from version 1.95.0.
  * 
- * &gt; **NOTE:** Available in v1.80.0+.
+ * &gt; **NOTE:** Available since v1.80.0.
  * 
  * ## Example Usage
  * 
@@ -103,9 +103,17 @@ public class Instance extends com.pulumi.resources.CustomResource {
     public Output<String> domainNumbers() {
         return this.domainNumbers;
     }
+    /**
+     * The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     * 
+     */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> paymentType;
 
+    /**
+     * @return The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     * 
+     */
     public Output<Optional<String>> paymentType() {
         return Codegen.optional(this.paymentType);
     }
@@ -166,14 +174,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.versionCode;
     }
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      * 
      */
     @Export(name="versionName", refs={String.class}, tree="[0]")
     private Output<String> versionName;
 
     /**
-     * @return Paid package version name.
+     * @return (String) Paid package version name.
      * 
      */
     public Output<String> versionName() {

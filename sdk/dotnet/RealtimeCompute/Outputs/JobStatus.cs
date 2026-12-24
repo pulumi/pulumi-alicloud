@@ -20,37 +20,37 @@ namespace Pulumi.AliCloud.RealtimeCompute.Outputs
         /// <summary>
         /// Job failure information
         /// </summary>
-        public readonly Outputs.JobStatusFailure? Failure;
+        public readonly ImmutableArray<Outputs.JobStatusFailure> Failures;
         /// <summary>
-        /// Job Run Health Score
+        /// (Int) Job Run Health Score
         /// </summary>
         public readonly int? HealthScore;
         /// <summary>
-        /// Risk level, which indicates the risk level of the operation status of the job.
+        /// (String) Risk level, which indicates the risk level of the operation status of the job.
         /// </summary>
         public readonly string? RiskLevel;
         /// <summary>
         /// job running status, which has value when the job is Running.
         /// </summary>
-        public readonly Outputs.JobStatusRunning? Running;
+        public readonly ImmutableArray<Outputs.JobStatusRunning> Runnings;
 
         [OutputConstructor]
         private JobStatus(
             string? currentJobStatus,
 
-            Outputs.JobStatusFailure? failure,
+            ImmutableArray<Outputs.JobStatusFailure> failures,
 
             int? healthScore,
 
             string? riskLevel,
 
-            Outputs.JobStatusRunning? running)
+            ImmutableArray<Outputs.JobStatusRunning> runnings)
         {
             CurrentJobStatus = currentJobStatus;
-            Failure = failure;
+            Failures = failures;
             HealthScore = healthScore;
             RiskLevel = riskLevel;
-            Running = running;
+            Runnings = runnings;
         }
     }
 }

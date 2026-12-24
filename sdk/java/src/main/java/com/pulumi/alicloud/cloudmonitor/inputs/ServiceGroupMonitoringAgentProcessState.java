@@ -49,14 +49,14 @@ public final class ServiceGroupMonitoringAgentProcessState extends com.pulumi.re
     }
 
     /**
-     * The ID of the Group Monitoring Agent Process.
+     * (String) The ID of the Group Monitoring Agent Process.
      * 
      */
     @Import(name="groupMonitoringAgentProcessId")
     private @Nullable Output<String> groupMonitoringAgentProcessId;
 
     /**
-     * @return The ID of the Group Monitoring Agent Process.
+     * @return (String) The ID of the Group Monitoring Agent Process.
      * 
      */
     public Optional<Output<String>> groupMonitoringAgentProcessId() {
@@ -190,7 +190,7 @@ public final class ServiceGroupMonitoringAgentProcessState extends com.pulumi.re
         }
 
         /**
-         * @param groupMonitoringAgentProcessId The ID of the Group Monitoring Agent Process.
+         * @param groupMonitoringAgentProcessId (String) The ID of the Group Monitoring Agent Process.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class ServiceGroupMonitoringAgentProcessState extends com.pulumi.re
         }
 
         /**
-         * @param groupMonitoringAgentProcessId The ID of the Group Monitoring Agent Process.
+         * @param groupMonitoringAgentProcessId (String) The ID of the Group Monitoring Agent Process.
          * 
          * @return builder
          * 

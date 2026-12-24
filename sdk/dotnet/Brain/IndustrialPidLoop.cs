@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.Brain
     ///         PidLoopConfiguration = "YourLoopConfiguration",
     ///         PidLoopDcsType = "standard",
     ///         PidLoopIsCrucial = true,
-    ///         PidLoopName = "tf-testAcc",
+    ///         PidLoopName = "tf-example",
     ///         PidLoopType = "0",
     ///         PidProjectId = "856c6b8f-ca63-40a4-xxxx-xxxx",
     ///     });
@@ -55,7 +55,12 @@ namespace Pulumi.AliCloud.Brain
     public partial class IndustrialPidLoop : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Pid Loop Configuration.
+        /// The configuration of the PID loop, in JSON format. The object contains the following keys:
+        /// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `Op`, `Pv`, `Sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `Integral`, `splitRangeControl`, `Kp`, `Kd`, `Ti`, `Td`, `opParam`, `pvRange` and `spOperate`.
+        /// - `identParam` - (Object) The model identification parameters, including `Delay` and `modelType`.
+        /// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+        /// 
+        /// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         /// </summary>
         [Output("pidLoopConfiguration")]
         public Output<string> PidLoopConfiguration { get; private set; } = null!;
@@ -97,7 +102,7 @@ namespace Pulumi.AliCloud.Brain
         public Output<string> PidProjectId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Pid Loop.
+        /// (String) The status of Pid Loop.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -149,7 +154,12 @@ namespace Pulumi.AliCloud.Brain
     public sealed class IndustrialPidLoopArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Pid Loop Configuration.
+        /// The configuration of the PID loop, in JSON format. The object contains the following keys:
+        /// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `Op`, `Pv`, `Sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `Integral`, `splitRangeControl`, `Kp`, `Kd`, `Ti`, `Td`, `opParam`, `pvRange` and `spOperate`.
+        /// - `identParam` - (Object) The model identification parameters, including `Delay` and `modelType`.
+        /// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+        /// 
+        /// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         /// </summary>
         [Input("pidLoopConfiguration", required: true)]
         public Input<string> PidLoopConfiguration { get; set; } = null!;
@@ -199,7 +209,12 @@ namespace Pulumi.AliCloud.Brain
     public sealed class IndustrialPidLoopState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Pid Loop Configuration.
+        /// The configuration of the PID loop, in JSON format. The object contains the following keys:
+        /// - `baseParam` - (Object) The basic controller parameters. The object includes fields such as `Op`, `Pv`, `Sp`, `sampleTime`, `openLoopTime`, `suitCtrlTime`, `forwardController`, `Integral`, `splitRangeControl`, `Kp`, `Kd`, `Ti`, `Td`, `opParam`, `pvRange` and `spOperate`.
+        /// - `identParam` - (Object) The model identification parameters, including `Delay` and `modelType`.
+        /// - `resetParam` - (Object) The reset parameters, including `ctrlMode` and `ctrlStuc`.
+        /// 
+        /// For example, `{"baseParam":{"op":"PIDBenchmark.FOPDT_OP","pv":"PIDBenchmark.FOPDT_PV","sp":"PIDBenchmark.FOPDT_SP","sampleTime":5,"openLoopTime":150,"suitCtrlTime":100,"forwardController":false,"integral":false,"splitRangeControl":false,"kp":{},"kd":{"tagValue":"20"},"ti":{},"td":{}},"identParam":{"delay":10,"modelType":3},"resetParam":{"ctrlMode":0,"ctrlStuc":1}}`.
         /// </summary>
         [Input("pidLoopConfiguration")]
         public Input<string>? PidLoopConfiguration { get; set; }
@@ -241,7 +256,7 @@ namespace Pulumi.AliCloud.Brain
         public Input<string>? PidProjectId { get; set; }
 
         /// <summary>
-        /// The status of Pid Loop.
+        /// (String) The status of Pid Loop.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

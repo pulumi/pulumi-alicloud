@@ -43,7 +43,7 @@ class NestServiceInstanceArgs:
         :param pulumi.Input[_builtins.bool] enable_instance_ops: Whether the service instance has the O&M function. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] enable_user_prometheus: Whether Prometheus monitoring is enabled. Default value: `false`. Valid values:
         :param pulumi.Input['NestServiceInstanceOperationMetadataArgs'] operation_metadata: The configuration of O&M. See `operation_metadata` below.
-        :param pulumi.Input[_builtins.str] parameters: The parameters entered by the deployment service instance.
+        :param pulumi.Input[_builtins.str] parameters: The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         :param pulumi.Input[_builtins.str] payment_type: The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] service_instance_name: The name of the Service Instance.
@@ -152,7 +152,7 @@ class NestServiceInstanceArgs:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The parameters entered by the deployment service instance.
+        The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         """
         return pulumi.get(self, "parameters")
 
@@ -257,14 +257,14 @@ class _NestServiceInstanceState:
         :param pulumi.Input[_builtins.bool] enable_instance_ops: Whether the service instance has the O&M function. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] enable_user_prometheus: Whether Prometheus monitoring is enabled. Default value: `false`. Valid values:
         :param pulumi.Input['NestServiceInstanceOperationMetadataArgs'] operation_metadata: The configuration of O&M. See `operation_metadata` below.
-        :param pulumi.Input[_builtins.str] parameters: The parameters entered by the deployment service instance.
+        :param pulumi.Input[_builtins.str] parameters: The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         :param pulumi.Input[_builtins.str] payment_type: The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] service_id: The ID of the service.
         :param pulumi.Input[_builtins.str] service_instance_name: The name of the Service Instance.
         :param pulumi.Input[_builtins.str] service_version: The version of the service.
         :param pulumi.Input[_builtins.str] specification_name: The name of the specification.
-        :param pulumi.Input[_builtins.str] status: The status of the Service Instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Service Instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_name: The name of the template.
         """
@@ -349,7 +349,7 @@ class _NestServiceInstanceState:
     @pulumi.getter
     def parameters(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The parameters entered by the deployment service instance.
+        The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         """
         return pulumi.get(self, "parameters")
 
@@ -433,7 +433,7 @@ class _NestServiceInstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Service Instance.
+        (String) The status of the Service Instance.
         """
         return pulumi.get(self, "status")
 
@@ -540,15 +540,15 @@ class NestServiceInstance(pulumi.CustomResource):
             operation_metadata={
                 "operation_start_time": "1681281179000",
                 "operation_end_time": "1681367579000",
-                "resources": default_instance.id.apply(lambda id: f\"\"\"    {{
-              \\"Type\\": \\"ResourceIds\\",
-              \\"RegionId\\": \\"cn-hangzhou\\",
-              \\"ResourceIds\\": {{
-              \\"ALIYUN::ECS::INSTANCE\\": [
-                \\"{id}\\"
-                ]
-              }} 
-            }}
+                "resources": default_instance.id.apply(lambda id: f\"\"\"{{
+          \\"Type\\": \\"ResourceIds\\",
+          \\"RegionId\\": \\"cn-hangzhou\\",
+          \\"ResourceIds\\": {{
+          \\"ALIYUN::ECS::INSTANCE\\": [
+            \\"{id}\\"
+            ]
+          }}
+        }}
         \"\"\"),
             },
             tags={
@@ -574,7 +574,7 @@ class NestServiceInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_instance_ops: Whether the service instance has the O&M function. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] enable_user_prometheus: Whether Prometheus monitoring is enabled. Default value: `false`. Valid values:
         :param pulumi.Input[Union['NestServiceInstanceOperationMetadataArgs', 'NestServiceInstanceOperationMetadataArgsDict', 'outputs.NestServiceInstanceOperationMetadata']] operation_metadata: The configuration of O&M. See `operation_metadata` below.
-        :param pulumi.Input[_builtins.str] parameters: The parameters entered by the deployment service instance.
+        :param pulumi.Input[_builtins.str] parameters: The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         :param pulumi.Input[_builtins.str] payment_type: The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] service_id: The ID of the service.
@@ -644,15 +644,15 @@ class NestServiceInstance(pulumi.CustomResource):
             operation_metadata={
                 "operation_start_time": "1681281179000",
                 "operation_end_time": "1681367579000",
-                "resources": default_instance.id.apply(lambda id: f\"\"\"    {{
-              \\"Type\\": \\"ResourceIds\\",
-              \\"RegionId\\": \\"cn-hangzhou\\",
-              \\"ResourceIds\\": {{
-              \\"ALIYUN::ECS::INSTANCE\\": [
-                \\"{id}\\"
-                ]
-              }} 
-            }}
+                "resources": default_instance.id.apply(lambda id: f\"\"\"{{
+          \\"Type\\": \\"ResourceIds\\",
+          \\"RegionId\\": \\"cn-hangzhou\\",
+          \\"ResourceIds\\": {{
+          \\"ALIYUN::ECS::INSTANCE\\": [
+            \\"{id}\\"
+            ]
+          }}
+        }}
         \"\"\"),
             },
             tags={
@@ -762,14 +762,14 @@ class NestServiceInstance(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] enable_instance_ops: Whether the service instance has the O&M function. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.bool] enable_user_prometheus: Whether Prometheus monitoring is enabled. Default value: `false`. Valid values:
         :param pulumi.Input[Union['NestServiceInstanceOperationMetadataArgs', 'NestServiceInstanceOperationMetadataArgsDict', 'outputs.NestServiceInstanceOperationMetadata']] operation_metadata: The configuration of O&M. See `operation_metadata` below.
-        :param pulumi.Input[_builtins.str] parameters: The parameters entered by the deployment service instance.
+        :param pulumi.Input[_builtins.str] parameters: The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         :param pulumi.Input[_builtins.str] payment_type: The type of payment. Valid values: `Permanent`, `Subscription`, `PayAsYouGo`, `CustomFixTime`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
         :param pulumi.Input[_builtins.str] service_id: The ID of the service.
         :param pulumi.Input[_builtins.str] service_instance_name: The name of the Service Instance.
         :param pulumi.Input[_builtins.str] service_version: The version of the service.
         :param pulumi.Input[_builtins.str] specification_name: The name of the specification.
-        :param pulumi.Input[_builtins.str] status: The status of the Service Instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Service Instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_name: The name of the template.
         """
@@ -863,7 +863,7 @@ class NestServiceInstance(pulumi.CustomResource):
     @pulumi.getter
     def parameters(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The parameters entered by the deployment service instance.
+        The deployment parameters of the service instance, in JSON format. The keys are the parameters defined by the service template, such as `RegionId`, `VpcId`, `VSwitchId`, `SecurityGroupId`, `ZoneId`, `InstanceType`, `SystemDiskSize`, `DataDiskSize`, `Count` and `Password`. If the service instance contains deployment region information, set `RegionId` in the parameters. For example, `{"RegionId":"cn-hangzhou","ZoneId":"cn-hangzhou-i","VpcId":"vpc-xxx","VSwitchId":"vsw-xxx","SecurityGroupId":"sg-xxx","InstanceType":"ecs.g6.large","SystemDiskSize":40,"Count":2}`.
         """
         return pulumi.get(self, "parameters")
 
@@ -919,7 +919,7 @@ class NestServiceInstance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Service Instance.
+        (String) The status of the Service Instance.
         """
         return pulumi.get(self, "status")
 

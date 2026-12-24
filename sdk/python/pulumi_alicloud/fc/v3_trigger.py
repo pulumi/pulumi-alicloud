@@ -34,11 +34,11 @@ class V3TriggerArgs:
 
         :param pulumi.Input[_builtins.str] function_name: Function Name
         :param pulumi.Input[_builtins.str] qualifier: The version or alias of the function
-        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         :param pulumi.Input[_builtins.str] description: Description of the trigger
         :param pulumi.Input[_builtins.str] invocation_role: The role required by the event source (such as OSS) to call the function.
         :param pulumi.Input[_builtins.str] source_arn: Trigger Event source ARN
-        :param pulumi.Input[_builtins.str] trigger_config: Trigger configuration. The configuration varies for different types of triggers.
+        :param pulumi.Input[_builtins.str] trigger_config: The configuration of the trigger, in JSON format. The keys depend on `trigger_type`:
         :param pulumi.Input[_builtins.str] trigger_name: Trigger Name
         """
         pulumi.set(__self__, "function_name", function_name)
@@ -83,7 +83,7 @@ class V3TriggerArgs:
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         return pulumi.get(self, "trigger_type")
 
@@ -131,7 +131,7 @@ class V3TriggerArgs:
     @pulumi.getter(name="triggerConfig")
     def trigger_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Trigger configuration. The configuration varies for different types of triggers.
+        The configuration of the trigger, in JSON format. The keys depend on `trigger_type`:
         """
         return pulumi.get(self, "trigger_config")
 
@@ -158,7 +158,7 @@ class _V3TriggerState:
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  function_name: pulumi.Input[Optional[_builtins.str]] = None,
-                 http_trigger: pulumi.Input[Optional['V3TriggerHttpTriggerArgs']] = None,
+                 http_triggers: pulumi.Input[Optional[Sequence[pulumi.Input['V3TriggerHttpTriggerArgs']]]] = None,
                  invocation_role: pulumi.Input[Optional[_builtins.str]] = None,
                  last_modified_time: pulumi.Input[Optional[_builtins.str]] = None,
                  qualifier: pulumi.Input[Optional[_builtins.str]] = None,
@@ -172,20 +172,20 @@ class _V3TriggerState:
         """
         Input properties used for looking up and filtering V3Trigger resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
         :param pulumi.Input[_builtins.str] description: Description of the trigger
         :param pulumi.Input[_builtins.str] function_name: Function Name
-        :param pulumi.Input['V3TriggerHttpTriggerArgs'] http_trigger: (Available since v1.234.0) HTTP trigger information
+        :param pulumi.Input[Sequence[pulumi.Input['V3TriggerHttpTriggerArgs']]] http_triggers: (Available since v1.234.0) HTTP trigger information
         :param pulumi.Input[_builtins.str] invocation_role: The role required by the event source (such as OSS) to call the function.
-        :param pulumi.Input[_builtins.str] last_modified_time: (Available since v1.234.0) The last modified time of the trigger
+        :param pulumi.Input[_builtins.str] last_modified_time: (String, Available since v1.234.0) The last modified time of the trigger
         :param pulumi.Input[_builtins.str] qualifier: The version or alias of the function
         :param pulumi.Input[_builtins.str] source_arn: Trigger Event source ARN
-        :param pulumi.Input[_builtins.str] status: The state of the trigger
-        :param pulumi.Input[_builtins.str] target_arn: (Available since v1.234.0) Resource identity of the function
-        :param pulumi.Input[_builtins.str] trigger_config: Trigger configuration. The configuration varies for different types of triggers.
-        :param pulumi.Input[_builtins.str] trigger_id: (Available since v1.234.0) Trigger ID
+        :param pulumi.Input[_builtins.str] status: (String) The state of the trigger
+        :param pulumi.Input[_builtins.str] target_arn: (String, Available since v1.234.0) Resource identity of the function
+        :param pulumi.Input[_builtins.str] trigger_config: The configuration of the trigger, in JSON format. The keys depend on `trigger_type`:
+        :param pulumi.Input[_builtins.str] trigger_id: (String, Available since v1.234.0) Trigger ID
         :param pulumi.Input[_builtins.str] trigger_name: Trigger Name
-        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -193,8 +193,8 @@ class _V3TriggerState:
             pulumi.set(__self__, "description", description)
         if function_name is not None:
             pulumi.set(__self__, "function_name", function_name)
-        if http_trigger is not None:
-            pulumi.set(__self__, "http_trigger", http_trigger)
+        if http_triggers is not None:
+            pulumi.set(__self__, "http_triggers", http_triggers)
         if invocation_role is not None:
             pulumi.set(__self__, "invocation_role", invocation_role)
         if last_modified_time is not None:
@@ -220,7 +220,7 @@ class _V3TriggerState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -253,16 +253,16 @@ class _V3TriggerState:
         pulumi.set(self, "function_name", value)
 
     @_builtins.property
-    @pulumi.getter(name="httpTrigger")
-    def http_trigger(self) -> pulumi.Input[Optional['V3TriggerHttpTriggerArgs']]:
+    @pulumi.getter(name="httpTriggers")
+    def http_triggers(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['V3TriggerHttpTriggerArgs']]]]:
         """
         (Available since v1.234.0) HTTP trigger information
         """
-        return pulumi.get(self, "http_trigger")
+        return pulumi.get(self, "http_triggers")
 
-    @http_trigger.setter
-    def http_trigger(self, value: pulumi.Input[Optional['V3TriggerHttpTriggerArgs']]):
-        pulumi.set(self, "http_trigger", value)
+    @http_triggers.setter
+    def http_triggers(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['V3TriggerHttpTriggerArgs']]]]):
+        pulumi.set(self, "http_triggers", value)
 
     @_builtins.property
     @pulumi.getter(name="invocationRole")
@@ -280,7 +280,7 @@ class _V3TriggerState:
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) The last modified time of the trigger
+        (String, Available since v1.234.0) The last modified time of the trigger
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -316,7 +316,7 @@ class _V3TriggerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the trigger
+        (String) The state of the trigger
         """
         return pulumi.get(self, "status")
 
@@ -328,7 +328,7 @@ class _V3TriggerState:
     @pulumi.getter(name="targetArn")
     def target_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Resource identity of the function
+        (String, Available since v1.234.0) Resource identity of the function
         """
         return pulumi.get(self, "target_arn")
 
@@ -340,7 +340,7 @@ class _V3TriggerState:
     @pulumi.getter(name="triggerConfig")
     def trigger_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Trigger configuration. The configuration varies for different types of triggers.
+        The configuration of the trigger, in JSON format. The keys depend on `trigger_type`:
         """
         return pulumi.get(self, "trigger_config")
 
@@ -352,7 +352,7 @@ class _V3TriggerState:
     @pulumi.getter(name="triggerId")
     def trigger_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.234.0) Trigger ID
+        (String, Available since v1.234.0) Trigger ID
         """
         return pulumi.get(self, "trigger_id")
 
@@ -376,7 +376,7 @@ class _V3TriggerState:
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         return pulumi.get(self, "trigger_type")
 
@@ -526,9 +526,9 @@ class V3Trigger(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] invocation_role: The role required by the event source (such as OSS) to call the function.
         :param pulumi.Input[_builtins.str] qualifier: The version or alias of the function
         :param pulumi.Input[_builtins.str] source_arn: Trigger Event source ARN
-        :param pulumi.Input[_builtins.str] trigger_config: Trigger configuration. The configuration varies for different types of triggers.
+        :param pulumi.Input[_builtins.str] trigger_config: The configuration of the trigger, in JSON format. The keys depend on `trigger_type`:
         :param pulumi.Input[_builtins.str] trigger_name: Trigger Name
-        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         ...
     @overload
@@ -702,7 +702,7 @@ class V3Trigger(pulumi.CustomResource):
                 raise TypeError("Missing required property 'trigger_type'")
             __props__.__dict__["trigger_type"] = trigger_type
             __props__.__dict__["create_time"] = None
-            __props__.__dict__["http_trigger"] = None
+            __props__.__dict__["http_triggers"] = None
             __props__.__dict__["last_modified_time"] = None
             __props__.__dict__["status"] = None
             __props__.__dict__["target_arn"] = None
@@ -720,7 +720,7 @@ class V3Trigger(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             function_name: pulumi.Input[Optional[_builtins.str]] = None,
-            http_trigger: pulumi.Input[Optional[Union['V3TriggerHttpTriggerArgs', 'V3TriggerHttpTriggerArgsDict', 'outputs.V3TriggerHttpTrigger']]] = None,
+            http_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['V3TriggerHttpTriggerArgs', 'V3TriggerHttpTriggerArgsDict', 'outputs.V3TriggerHttpTrigger']]]]] = None,
             invocation_role: pulumi.Input[Optional[_builtins.str]] = None,
             last_modified_time: pulumi.Input[Optional[_builtins.str]] = None,
             qualifier: pulumi.Input[Optional[_builtins.str]] = None,
@@ -738,20 +738,20 @@ class V3Trigger(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time
         :param pulumi.Input[_builtins.str] description: Description of the trigger
         :param pulumi.Input[_builtins.str] function_name: Function Name
-        :param pulumi.Input[Union['V3TriggerHttpTriggerArgs', 'V3TriggerHttpTriggerArgsDict', 'outputs.V3TriggerHttpTrigger']] http_trigger: (Available since v1.234.0) HTTP trigger information
+        :param pulumi.Input[Sequence[pulumi.Input[Union['V3TriggerHttpTriggerArgs', 'V3TriggerHttpTriggerArgsDict', 'outputs.V3TriggerHttpTrigger']]]] http_triggers: (Available since v1.234.0) HTTP trigger information
         :param pulumi.Input[_builtins.str] invocation_role: The role required by the event source (such as OSS) to call the function.
-        :param pulumi.Input[_builtins.str] last_modified_time: (Available since v1.234.0) The last modified time of the trigger
+        :param pulumi.Input[_builtins.str] last_modified_time: (String, Available since v1.234.0) The last modified time of the trigger
         :param pulumi.Input[_builtins.str] qualifier: The version or alias of the function
         :param pulumi.Input[_builtins.str] source_arn: Trigger Event source ARN
-        :param pulumi.Input[_builtins.str] status: The state of the trigger
-        :param pulumi.Input[_builtins.str] target_arn: (Available since v1.234.0) Resource identity of the function
-        :param pulumi.Input[_builtins.str] trigger_config: Trigger configuration. The configuration varies for different types of triggers.
-        :param pulumi.Input[_builtins.str] trigger_id: (Available since v1.234.0) Trigger ID
+        :param pulumi.Input[_builtins.str] status: (String) The state of the trigger
+        :param pulumi.Input[_builtins.str] target_arn: (String, Available since v1.234.0) Resource identity of the function
+        :param pulumi.Input[_builtins.str] trigger_config: The configuration of the trigger, in JSON format. The keys depend on `trigger_type`:
+        :param pulumi.Input[_builtins.str] trigger_id: (String, Available since v1.234.0) Trigger ID
         :param pulumi.Input[_builtins.str] trigger_name: Trigger Name
-        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        :param pulumi.Input[_builtins.str] trigger_type: The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -760,7 +760,7 @@ class V3Trigger(pulumi.CustomResource):
         __props__.__dict__["create_time"] = create_time
         __props__.__dict__["description"] = description
         __props__.__dict__["function_name"] = function_name
-        __props__.__dict__["http_trigger"] = http_trigger
+        __props__.__dict__["http_triggers"] = http_triggers
         __props__.__dict__["invocation_role"] = invocation_role
         __props__.__dict__["last_modified_time"] = last_modified_time
         __props__.__dict__["qualifier"] = qualifier
@@ -779,7 +779,7 @@ class V3Trigger(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
             function_name: pulumi.Input[Optional[_builtins.str]] = None,
-            http_trigger: pulumi.Input[Optional[Union['V3TriggerHttpTriggerArgs', 'V3TriggerHttpTriggerArgsDict', 'outputs.V3TriggerHttpTrigger']]] = None,
+            http_triggers: pulumi.Input[Optional[Sequence[pulumi.Input[Union['V3TriggerHttpTriggerArgs', 'V3TriggerHttpTriggerArgsDict', 'outputs.V3TriggerHttpTrigger']]]]] = None,
             invocation_role: pulumi.Input[Optional[_builtins.str]] = None,
             last_modified_time: pulumi.Input[Optional[_builtins.str]] = None,
             qualifier: pulumi.Input[Optional[_builtins.str]] = None,
@@ -794,7 +794,7 @@ class V3Trigger(pulumi.CustomResource):
         __props__["createTime"] = create_time
         __props__["description"] = description
         __props__["functionName"] = function_name
-        __props__["httpTrigger"] = http_trigger
+        __props__["httpTriggers"] = http_triggers
         __props__["invocationRole"] = invocation_role
         __props__["lastModifiedTime"] = last_modified_time
         __props__["qualifier"] = qualifier
@@ -811,7 +811,7 @@ class V3Trigger(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time
+        (String) Creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -832,12 +832,12 @@ class V3Trigger(pulumi.CustomResource):
         return pulumi.get(self, "function_name")
 
     @_builtins.property
-    @pulumi.getter(name="httpTrigger")
-    def http_trigger(self) -> pulumi.Output['outputs.V3TriggerHttpTrigger']:
+    @pulumi.getter(name="httpTriggers")
+    def http_triggers(self) -> pulumi.Output[Sequence['outputs.V3TriggerHttpTrigger']]:
         """
         (Available since v1.234.0) HTTP trigger information
         """
-        return pulumi.get(self, "http_trigger")
+        return pulumi.get(self, "http_triggers")
 
     @_builtins.property
     @pulumi.getter(name="invocationRole")
@@ -851,7 +851,7 @@ class V3Trigger(pulumi.CustomResource):
     @pulumi.getter(name="lastModifiedTime")
     def last_modified_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) The last modified time of the trigger
+        (String, Available since v1.234.0) The last modified time of the trigger
         """
         return pulumi.get(self, "last_modified_time")
 
@@ -875,7 +875,7 @@ class V3Trigger(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the trigger
+        (String) The state of the trigger
         """
         return pulumi.get(self, "status")
 
@@ -883,7 +883,7 @@ class V3Trigger(pulumi.CustomResource):
     @pulumi.getter(name="targetArn")
     def target_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Resource identity of the function
+        (String, Available since v1.234.0) Resource identity of the function
         """
         return pulumi.get(self, "target_arn")
 
@@ -891,7 +891,7 @@ class V3Trigger(pulumi.CustomResource):
     @pulumi.getter(name="triggerConfig")
     def trigger_config(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Trigger configuration. The configuration varies for different types of triggers.
+        The configuration of the trigger, in JSON format. The keys depend on `trigger_type`:
         """
         return pulumi.get(self, "trigger_config")
 
@@ -899,7 +899,7 @@ class V3Trigger(pulumi.CustomResource):
     @pulumi.getter(name="triggerId")
     def trigger_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.234.0) Trigger ID
+        (String, Available since v1.234.0) Trigger ID
         """
         return pulumi.get(self, "trigger_id")
 
@@ -915,7 +915,7 @@ class V3Trigger(pulumi.CustomResource):
     @pulumi.getter(name="triggerType")
     def trigger_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mns_topic and eventbridge.
+        The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdn_events`, `mns_topic` and eventbridge.
         """
         return pulumi.get(self, "trigger_type")
 

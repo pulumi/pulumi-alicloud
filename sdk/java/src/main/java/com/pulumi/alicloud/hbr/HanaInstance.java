@@ -104,14 +104,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:hbr/hanaInstance:HanaInstance")
 public class HanaInstance extends com.pulumi.resources.CustomResource {
     /**
-     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      * 
      */
     @Export(name="alertSetting", refs={String.class}, tree="[0]")
     private Output<String> alertSetting;
 
     /**
-     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault.
+     * @return The alert settings. Valid value: `INHERITED`, which indicates that the backup client sends alert notifications in the same way as the backup vault. Valid values: `INHERITED`.
      * 
      */
     public Output<String> alertSetting() {
@@ -132,14 +132,14 @@ public class HanaInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ecsInstanceIds);
     }
     /**
-     * The id of the Hana Instance.
+     * (String) The id of the Hana Instance.
      * 
      */
     @Export(name="hanaInstanceId", refs={String.class}, tree="[0]")
     private Output<String> hanaInstanceId;
 
     /**
-     * @return The id of the Hana Instance.
+     * @return (String) The id of the Hana Instance.
      * 
      */
     public Output<String> hanaInstanceId() {
@@ -230,14 +230,14 @@ public class HanaInstance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sid);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {

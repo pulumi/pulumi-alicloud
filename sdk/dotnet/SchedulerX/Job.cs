@@ -195,7 +195,7 @@ namespace Pulumi.AliCloud.SchedulerX
         public Output<string> GroupId { get; private set; } = null!;
 
         /// <summary>
-        /// JobId
+        /// (Int) JobId
         /// </summary>
         [Output("jobId")]
         public Output<int> JobId { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.SchedulerX
         public Output<string> JobName { get; private set; } = null!;
 
         /// <summary>
-        /// Job Type
+        /// The job type. Supported values:
         /// </summary>
         [Output("jobType")]
         public Output<string> JobType { get; private set; } = null!;
@@ -249,13 +249,15 @@ namespace Pulumi.AliCloud.SchedulerX
         public Output<string?> NamespaceSource { get; private set; } = null!;
 
         /// <summary>
-        /// User-defined parameters, which can be obtained at runtime.
+        /// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
         /// </summary>
         [Output("parameters")]
         public Output<string?> Parameters { get; private set; } = null!;
 
         /// <summary>
         /// Task status. The values are as follows:
+        /// - `Enable`: Enabled and can be triggered normally.
+        /// - `Disable`: Disabled and will not be triggered.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -273,7 +275,21 @@ namespace Pulumi.AliCloud.SchedulerX
         public Output<string?> TaskDispatchMode { get; private set; } = null!;
 
         /// <summary>
-        /// K8s task type custom task template
+        /// {{% examples %}}
+        /// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+        /// 
+        /// ```yaml
+        /// apiVersion: v1
+        /// kind: Pod
+        /// metadata:
+        /// name: example-{JOB_ID}
+        /// namespace: {NAMESPACE}
+        /// spec:
+        /// containers:
+        /// - name: example
+        /// image: python
+        /// ```
+        /// {{% /examples %}}
         /// </summary>
         [Output("template")]
         public Output<string?> Template { get; private set; } = null!;
@@ -399,7 +415,7 @@ namespace Pulumi.AliCloud.SchedulerX
         public Input<string> JobName { get; set; } = null!;
 
         /// <summary>
-        /// Job Type
+        /// The job type. Supported values:
         /// </summary>
         [Input("jobType", required: true)]
         public Input<string> JobType { get; set; } = null!;
@@ -435,13 +451,15 @@ namespace Pulumi.AliCloud.SchedulerX
         public Input<string>? NamespaceSource { get; set; }
 
         /// <summary>
-        /// User-defined parameters, which can be obtained at runtime.
+        /// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
         /// </summary>
         [Input("parameters")]
         public Input<string>? Parameters { get; set; }
 
         /// <summary>
         /// Task status. The values are as follows:
+        /// - `Enable`: Enabled and can be triggered normally.
+        /// - `Disable`: Disabled and will not be triggered.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -459,7 +477,21 @@ namespace Pulumi.AliCloud.SchedulerX
         public Input<string>? TaskDispatchMode { get; set; }
 
         /// <summary>
-        /// K8s task type custom task template
+        /// {{% examples %}}
+        /// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+        /// 
+        /// ```yaml
+        /// apiVersion: v1
+        /// kind: Pod
+        /// metadata:
+        /// name: example-{JOB_ID}
+        /// namespace: {NAMESPACE}
+        /// spec:
+        /// containers:
+        /// - name: example
+        /// image: python
+        /// ```
+        /// {{% /examples %}}
         /// </summary>
         [Input("template")]
         public Input<string>? Template { get; set; }
@@ -535,7 +567,7 @@ namespace Pulumi.AliCloud.SchedulerX
         public Input<string>? GroupId { get; set; }
 
         /// <summary>
-        /// JobId
+        /// (Int) JobId
         /// </summary>
         [Input("jobId")]
         public Input<int>? JobId { get; set; }
@@ -553,7 +585,7 @@ namespace Pulumi.AliCloud.SchedulerX
         public Input<string>? JobName { get; set; }
 
         /// <summary>
-        /// Job Type
+        /// The job type. Supported values:
         /// </summary>
         [Input("jobType")]
         public Input<string>? JobType { get; set; }
@@ -589,13 +621,15 @@ namespace Pulumi.AliCloud.SchedulerX
         public Input<string>? NamespaceSource { get; set; }
 
         /// <summary>
-        /// User-defined parameters, which can be obtained at runtime.
+        /// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&amp;key2=value2`.
         /// </summary>
         [Input("parameters")]
         public Input<string>? Parameters { get; set; }
 
         /// <summary>
         /// Task status. The values are as follows:
+        /// - `Enable`: Enabled and can be triggered normally.
+        /// - `Disable`: Disabled and will not be triggered.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -613,7 +647,21 @@ namespace Pulumi.AliCloud.SchedulerX
         public Input<string>? TaskDispatchMode { get; set; }
 
         /// <summary>
-        /// K8s task type custom task template
+        /// {{% examples %}}
+        /// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+        /// 
+        /// ```yaml
+        /// apiVersion: v1
+        /// kind: Pod
+        /// metadata:
+        /// name: example-{JOB_ID}
+        /// namespace: {NAMESPACE}
+        /// spec:
+        /// containers:
+        /// - name: example
+        /// image: python
+        /// ```
+        /// {{% /examples %}}
         /// </summary>
         [Input("template")]
         public Input<string>? Template { get; set; }

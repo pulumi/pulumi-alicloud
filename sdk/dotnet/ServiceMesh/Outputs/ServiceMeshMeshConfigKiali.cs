@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class ServiceMeshMeshConfigKiali
     {
         /// <summary>
-        /// When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+        /// (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
         /// </summary>
         public readonly string? AggregatedKialiAddress;
         /// <summary>
-        /// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+        /// The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `Token`, `Openid`, `Ramoauth`.
         /// </summary>
         public readonly string? AuthStrategy;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly string? CustomPrometheusUrl;
         /// <summary>
-        /// The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+        /// (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
         /// </summary>
         public readonly string? DistributedKialiAccessTokens;
         /// <summary>
-        /// When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+        /// (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
         /// </summary>
         public readonly string? DistributedKialiAddresses;
         /// <summary>
@@ -62,11 +62,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly Outputs.ServiceMeshMeshConfigKialiServerConfig? ServerConfig;
         /// <summary>
-        /// Kiali service address
+        /// (String) Kiali service address
         /// </summary>
         public readonly string? Url;
         /// <summary>
-        /// Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+        /// (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
         /// </summary>
         public readonly bool? UsePopulatedArmsPrometheus;
 

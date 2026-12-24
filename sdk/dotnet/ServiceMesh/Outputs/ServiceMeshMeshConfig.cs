@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly Outputs.ServiceMeshMeshConfigOpa? Opa;
         /// <summary>
-        /// Out to the traffic policy
+        /// Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         /// </summary>
         public readonly string? OutboundTrafficPolicy;
         /// <summary>
@@ -56,7 +56,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// <summary>
         /// Prometheus configuration
         /// </summary>
-        public readonly Outputs.ServiceMeshMeshConfigPrometheus? Prometheus;
+        public readonly ImmutableArray<Outputs.ServiceMeshMeshConfigPrometheus> Prometheuses;
         /// <summary>
         /// Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `Proxy` below.
         /// </summary>
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
 
             Outputs.ServiceMeshMeshConfigPilot? pilot,
 
-            Outputs.ServiceMeshMeshConfigPrometheus? prometheus,
+            ImmutableArray<Outputs.ServiceMeshMeshConfigPrometheus> prometheuses,
 
             Outputs.ServiceMeshMeshConfigProxy? proxy,
 
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
             Opa = opa;
             OutboundTrafficPolicy = outboundTrafficPolicy;
             Pilot = pilot;
-            Prometheus = prometheus;
+            Prometheuses = prometheuses;
             Proxy = proxy;
             SidecarInjector = sidecarInjector;
             Telemetry = telemetry;

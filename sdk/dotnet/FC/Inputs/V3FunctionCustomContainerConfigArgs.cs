@@ -12,15 +12,21 @@ namespace Pulumi.AliCloud.FC.Inputs
 
     public sealed class V3FunctionCustomContainerConfigArgs : global::Pulumi.ResourceArgs
     {
+        [Input("accelerationInfos")]
+        private InputList<Inputs.V3FunctionCustomContainerConfigAccelerationInfoArgs>? _accelerationInfos;
+
         /// <summary>
         /// (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
         /// </summary>
-        [Input("accelerationInfo")]
         [Obsolete(@"Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)")]
-        public Input<Inputs.V3FunctionCustomContainerConfigAccelerationInfoArgs>? AccelerationInfo { get; set; }
+        public InputList<Inputs.V3FunctionCustomContainerConfigAccelerationInfoArgs> AccelerationInfos
+        {
+            get => _accelerationInfos ?? (_accelerationInfos = new InputList<Inputs.V3FunctionCustomContainerConfigAccelerationInfoArgs>());
+            set => _accelerationInfos = value;
+        }
 
         /// <summary>
-        /// Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+        /// Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
         /// </summary>
         [Input("accelerationType")]
         [Obsolete(@"Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)")]
@@ -82,7 +88,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         public Input<Inputs.V3FunctionCustomContainerConfigRegistryConfigArgs>? RegistryConfig { get; set; }
 
         /// <summary>
-        /// The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+        /// (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
         /// </summary>
         [Input("resolvedImageUri")]
         public Input<string>? ResolvedImageUri { get; set; }

@@ -10,24 +10,24 @@ using Pulumi.Serialization;
 namespace Pulumi.AliCloud.Slb
 {
     /// <summary>
-    /// Provides a Lindorm Instance resource.
+    /// Provides a Classic Load Balancer (SLB) Forwarding Rule resource.
     /// 
     /// For information about Load Balancer Forwarding Rule and how to use it, see [What is Rule](https://www.alibabacloud.com/help/en/slb/classic-load-balancer/developer-reference/api-slb-2014-05-15-dir-forwarding-rules).
     /// 
     /// &gt; **NOTE:** Available since v1.6.0.
     /// 
-    /// A forwarding rule is configured in `HTTP`/`HTTPS` listener and it used to listen a list of backend servers which in one specified virtual backend server group.
+    /// A forwarding rule can only be configured on an `HTTP` or `HTTPS` listener and is used to forward requests to the backend servers in a specified virtual backend server group.
     /// You can add forwarding rules to a listener to forward requests based on the domain names or the URL in the request.
     /// 
     /// &gt; **NOTE:** One virtual backend server group can be attached in multiple forwarding rules.
     /// 
     /// &gt; **NOTE:** At least one "Domain" or "Url" must be specified when creating a new rule.
     /// 
-    /// &gt; **NOTE:** Having the same 'Domain' and 'Url' rule can not be created repeatedly in the one listener.
-    /// 
-    /// &gt; **NOTE:** Rule only be created in the `HTTP` or `HTTPS` listener.
+    /// &gt; **NOTE:** Having the same `Domain` and `Url` rule can not be created repeatedly in the one listener.
     /// 
     /// &gt; **NOTE:** Only rule's virtual server group can be modified.
+    /// 
+    /// &gt; **NOTE:** When creating multiple forwarding rules on the same listener, set a distinct `Name` for each rule. The default `tf-slb-rule` can cause a rule name conflict.
     /// 
     /// ## Example Usage
     /// 
@@ -43,22 +43,7 @@ namespace Pulumi.AliCloud.Slb
     ///     var slbRuleName = config.Get("slbRuleName") ?? "terraform-example";
     ///     var rule = AliCloud.GetZones.Invoke(new()
     ///     {
-    ///         AvailableDiskCategory = "cloud_efficiency",
     ///         AvailableResourceCreation = "VSwitch",
-    ///     });
-    /// 
-    ///     var ruleGetInstanceTypes = AliCloud.Ecs.GetInstanceTypes.Invoke(new()
-    ///     {
-    ///         AvailabilityZone = rule.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
-    ///         CpuCoreCount = 1,
-    ///         MemorySize = 2.0,
-    ///     });
-    /// 
-    ///     var ruleGetImages = AliCloud.Ecs.GetImages.Invoke(new()
-    ///     {
-    ///         NameRegex = "^ubuntu_18.*64",
-    ///         MostRecent = true,
-    ///         Owners = "system",
     ///     });
     /// 
     ///     var ruleNetwork = new AliCloud.Vpc.Network("rule", new()
@@ -73,26 +58,6 @@ namespace Pulumi.AliCloud.Slb
     ///         CidrBlock = "172.16.0.0/16",
     ///         ZoneId = rule.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
     ///         VswitchName = slbRuleName,
-    ///     });
-    /// 
-    ///     var ruleSecurityGroup = new AliCloud.Ecs.SecurityGroup("rule", new()
-    ///     {
-    ///         Name = slbRuleName,
-    ///         VpcId = ruleNetwork.Id,
-    ///     });
-    /// 
-    ///     var ruleInstance = new AliCloud.Ecs.Instance("rule", new()
-    ///     {
-    ///         ImageId = ruleGetImages.Apply(getImagesResult =&gt; getImagesResult.Images[0]?.Id),
-    ///         InstanceType = ruleGetInstanceTypes.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
-    ///         SecurityGroups = ruleSecurityGroup.Select(__item =&gt; __item.Id).ToList(),
-    ///         InternetChargeType = "PayByTraffic",
-    ///         InternetMaxBandwidthOut = 10,
-    ///         AvailabilityZone = rule.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id),
-    ///         InstanceChargeType = "PostPaid",
-    ///         SystemDiskCategory = "cloud_efficiency",
-    ///         VswitchId = ruleSwitch.Id,
-    ///         InstanceName = slbRuleName,
     ///     });
     /// 
     ///     var ruleApplicationLoadBalancer = new AliCloud.Slb.ApplicationLoadBalancer("rule", new()
@@ -155,18 +120,20 @@ namespace Pulumi.AliCloud.Slb
     /// ```sh
     /// $ pulumi import alicloud:slb/rule:Rule example &lt;id&gt;
     /// ```
+    /// 
+    /// The provider recovers `ListenerProtocol` from the rule's listener during import. Configuring the same protocol after import produces no change. Omitting or removing the argument preserves the current listener protocol; changing between `Http` and `Https` replaces the forwarding rule. If the rule later needs to be replaced while listeners with different protocols use the same `FrontendPort`, explicitly configure `ListenerProtocol` so that the replacement rule can be created on the intended listener.
     /// </summary>
     [AliCloudResourceType("alicloud:slb/rule:Rule")]
     public partial class Rule : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The cookie configured on the server. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+        /// The cookie configured on the server. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
         /// </summary>
         [Output("cookie")]
         public Output<string?> Cookie { get; private set; } = null!;
 
         /// <summary>
-        /// Cookie timeout. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+        /// Cookie timeout. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
         /// </summary>
         [Output("cookieTimeout")]
         public Output<int?> CookieTimeout { get; private set; } = null!;
@@ -178,28 +145,32 @@ namespace Pulumi.AliCloud.Slb
         public Output<bool?> DeleteProtectionValidation { get; private set; } = null!;
 
         /// <summary>
-        /// Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+        /// Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `Domain` and `Url` must be specified.
         /// and wildcard characters. The following two domain name formats are supported:
-        /// - Standard domain name: www.test.com
-        /// - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+        /// - Standard domain name: `www.test.com`
+        /// - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
         /// </summary>
         [Output("domain")]
         public Output<string?> Domain { get; private set; } = null!;
 
         /// <summary>
-        /// The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+        /// The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
         /// </summary>
         [Output("frontendPort")]
         public Output<int> FrontendPort { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable health check. Valid values: `On` and `Off`. `TCP` and `UDP` listener's `HealthCheck` is always `On`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `HealthCheck` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Whether to enable health check. Valid values: `On` and `Off`. `TCP` and `UDP` listener's `HealthCheck` is always `On`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `On`.
+        /// 
+        /// &gt; **NOTE:** `HealthCheck` is required and takes effect only when `ListenerSync` is set to `Off`. When `ListenerSync` is `Off` and `HealthCheck` is `On`, `HealthCheckInterval`, `HealthCheckTimeout`, `HealthyThreshold`, `UnhealthyThreshold` and `HealthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
         /// </summary>
         [Output("healthCheck")]
         public Output<string?> HealthCheck { get; private set; } = null!;
 
         /// <summary>
-        /// Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+        /// Port used for health check. For an active rule-level health check (`ListenerSync = "off"` and `HealthCheck = "on"`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+        /// 
+        /// &gt; **NOTE:** This argument is also `Computed`. When `HealthCheck` is `Off`, or the rule inherits the listener settings (the default `ListenerSync` is `On`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
         /// </summary>
         [Output("healthCheckConnectPort")]
         public Output<int> HealthCheckConnectPort { get; private set; } = null!;
@@ -217,28 +188,34 @@ namespace Pulumi.AliCloud.Slb
         public Output<string?> HealthCheckHttpCode { get; private set; } = null!;
 
         /// <summary>
-        /// Time interval of health checks. It is required when `HealthCheck` is `On`. Valid values: [1-50] in seconds. Default value: `2`.
+        /// Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
         /// </summary>
         [Output("healthCheckInterval")]
         public Output<int?> HealthCheckInterval { get; private set; } = null!;
 
         /// <summary>
-        /// Maximum timeout of each health check response. It is required when `HealthCheck` is `On`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `HealthCheckTimeout` &lt; `HealthCheckInterval`, its will be replaced by `HealthCheckInterval`.
+        /// Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `HealthCheckTimeout` &lt; `HealthCheckInterval`, its will be replaced by `HealthCheckInterval`.
         /// </summary>
         [Output("healthCheckTimeout")]
         public Output<int?> HealthCheckTimeout { get; private set; } = null!;
 
         /// <summary>
-        /// URI used for health check. When it used to launch TCP listener, `HealthCheckType` must be `Http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&amp;’ are allowed.
+        /// URI used for health check. When it used to launch TCP listener, `HealthCheckType` must be `Http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&amp;), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
         /// </summary>
         [Output("healthCheckUri")]
         public Output<string?> HealthCheckUri { get; private set; } = null!;
 
         /// <summary>
-        /// Threshold determining the result of the health check is success. It is required when `HealthCheck` is `On`. Valid values: [1-10] in seconds. Default value: `3`.
+        /// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `ListenerSync` is `Off` and `HealthCheck` is `On`.
         /// </summary>
         [Output("healthyThreshold")]
         public Output<int?> HealthyThreshold { get; private set; } = null!;
+
+        /// <summary>
+        /// The protocol of the listener on which the forwarding rule is created. Valid values: `Http`, `Https`. This argument is required when the target listener cannot be uniquely selected by `LoadBalancerId` and `FrontendPort`, which can happen when listeners with different protocols use the same `FrontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+        /// </summary>
+        [Output("listenerProtocol")]
+        public Output<string> ListenerProtocol { get; private set; } = null!;
 
         /// <summary>
         /// Indicates whether a forwarding rule inherits the settings of a health check , session persistence, and scheduling algorithm from a listener. Default value: `On`. Valid values: `On` and `Off`.
@@ -259,7 +236,9 @@ namespace Pulumi.AliCloud.Slb
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Scheduling algorithm. Valid values: `Wrr`, `Rr` and `Wlc`. Default value: `Wrr`. **NOTE:** `Scheduler` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Scheduling algorithm. Valid values: `Wrr`, `Rr` and `Wlc`. Default value: `Wrr`.
+        /// 
+        /// &gt; **NOTE:** `Scheduler` is required and takes effect only when `ListenerSync` is set to `Off`.
         /// </summary>
         [Output("scheduler")]
         public Output<string?> Scheduler { get; private set; } = null!;
@@ -271,7 +250,9 @@ namespace Pulumi.AliCloud.Slb
         public Output<string> ServerGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable session persistence. Valid values: `On` and `Off`. Default value: `Off`. **NOTE:** `StickySession` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Whether to enable session persistence. Valid values: `On` and `Off`. Default value: `Off`.
+        /// 
+        /// &gt; **NOTE:** `StickySession` is required and takes effect only when `ListenerSync` is set to `Off`.
         /// </summary>
         [Output("stickySession")]
         public Output<string?> StickySession { get; private set; } = null!;
@@ -283,7 +264,7 @@ namespace Pulumi.AliCloud.Slb
         public Output<string?> StickySessionType { get; private set; } = null!;
 
         /// <summary>
-        /// Threshold determining the result of the health check is fail. It is required when `HealthCheck` is `On`. Valid values: [1-10] in seconds. Default value: `3`.
+        /// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `ListenerSync` is `Off` and `HealthCheck` is `On`.
         /// </summary>
         [Output("unhealthyThreshold")]
         public Output<int?> UnhealthyThreshold { get; private set; } = null!;
@@ -341,13 +322,13 @@ namespace Pulumi.AliCloud.Slb
     public sealed class RuleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The cookie configured on the server. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+        /// The cookie configured on the server. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
         /// </summary>
         [Input("cookie")]
         public Input<string>? Cookie { get; set; }
 
         /// <summary>
-        /// Cookie timeout. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+        /// Cookie timeout. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
         /// </summary>
         [Input("cookieTimeout")]
         public Input<int>? CookieTimeout { get; set; }
@@ -359,28 +340,32 @@ namespace Pulumi.AliCloud.Slb
         public Input<bool>? DeleteProtectionValidation { get; set; }
 
         /// <summary>
-        /// Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+        /// Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `Domain` and `Url` must be specified.
         /// and wildcard characters. The following two domain name formats are supported:
-        /// - Standard domain name: www.test.com
-        /// - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+        /// - Standard domain name: `www.test.com`
+        /// - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
         /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+        /// The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
         /// </summary>
         [Input("frontendPort", required: true)]
         public Input<int> FrontendPort { get; set; } = null!;
 
         /// <summary>
-        /// Whether to enable health check. Valid values: `On` and `Off`. `TCP` and `UDP` listener's `HealthCheck` is always `On`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `HealthCheck` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Whether to enable health check. Valid values: `On` and `Off`. `TCP` and `UDP` listener's `HealthCheck` is always `On`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `On`.
+        /// 
+        /// &gt; **NOTE:** `HealthCheck` is required and takes effect only when `ListenerSync` is set to `Off`. When `ListenerSync` is `Off` and `HealthCheck` is `On`, `HealthCheckInterval`, `HealthCheckTimeout`, `HealthyThreshold`, `UnhealthyThreshold` and `HealthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
         /// </summary>
         [Input("healthCheck")]
         public Input<string>? HealthCheck { get; set; }
 
         /// <summary>
-        /// Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+        /// Port used for health check. For an active rule-level health check (`ListenerSync = "off"` and `HealthCheck = "on"`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+        /// 
+        /// &gt; **NOTE:** This argument is also `Computed`. When `HealthCheck` is `Off`, or the rule inherits the listener settings (the default `ListenerSync` is `On`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
         /// </summary>
         [Input("healthCheckConnectPort")]
         public Input<int>? HealthCheckConnectPort { get; set; }
@@ -398,28 +383,34 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? HealthCheckHttpCode { get; set; }
 
         /// <summary>
-        /// Time interval of health checks. It is required when `HealthCheck` is `On`. Valid values: [1-50] in seconds. Default value: `2`.
+        /// Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
         /// </summary>
         [Input("healthCheckInterval")]
         public Input<int>? HealthCheckInterval { get; set; }
 
         /// <summary>
-        /// Maximum timeout of each health check response. It is required when `HealthCheck` is `On`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `HealthCheckTimeout` &lt; `HealthCheckInterval`, its will be replaced by `HealthCheckInterval`.
+        /// Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `HealthCheckTimeout` &lt; `HealthCheckInterval`, its will be replaced by `HealthCheckInterval`.
         /// </summary>
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }
 
         /// <summary>
-        /// URI used for health check. When it used to launch TCP listener, `HealthCheckType` must be `Http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&amp;’ are allowed.
+        /// URI used for health check. When it used to launch TCP listener, `HealthCheckType` must be `Http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&amp;), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
         /// </summary>
         [Input("healthCheckUri")]
         public Input<string>? HealthCheckUri { get; set; }
 
         /// <summary>
-        /// Threshold determining the result of the health check is success. It is required when `HealthCheck` is `On`. Valid values: [1-10] in seconds. Default value: `3`.
+        /// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `ListenerSync` is `Off` and `HealthCheck` is `On`.
         /// </summary>
         [Input("healthyThreshold")]
         public Input<int>? HealthyThreshold { get; set; }
+
+        /// <summary>
+        /// The protocol of the listener on which the forwarding rule is created. Valid values: `Http`, `Https`. This argument is required when the target listener cannot be uniquely selected by `LoadBalancerId` and `FrontendPort`, which can happen when listeners with different protocols use the same `FrontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+        /// </summary>
+        [Input("listenerProtocol")]
+        public Input<string>? ListenerProtocol { get; set; }
 
         /// <summary>
         /// Indicates whether a forwarding rule inherits the settings of a health check , session persistence, and scheduling algorithm from a listener. Default value: `On`. Valid values: `On` and `Off`.
@@ -440,7 +431,9 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Scheduling algorithm. Valid values: `Wrr`, `Rr` and `Wlc`. Default value: `Wrr`. **NOTE:** `Scheduler` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Scheduling algorithm. Valid values: `Wrr`, `Rr` and `Wlc`. Default value: `Wrr`.
+        /// 
+        /// &gt; **NOTE:** `Scheduler` is required and takes effect only when `ListenerSync` is set to `Off`.
         /// </summary>
         [Input("scheduler")]
         public Input<string>? Scheduler { get; set; }
@@ -452,7 +445,9 @@ namespace Pulumi.AliCloud.Slb
         public Input<string> ServerGroupId { get; set; } = null!;
 
         /// <summary>
-        /// Whether to enable session persistence. Valid values: `On` and `Off`. Default value: `Off`. **NOTE:** `StickySession` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Whether to enable session persistence. Valid values: `On` and `Off`. Default value: `Off`.
+        /// 
+        /// &gt; **NOTE:** `StickySession` is required and takes effect only when `ListenerSync` is set to `Off`.
         /// </summary>
         [Input("stickySession")]
         public Input<string>? StickySession { get; set; }
@@ -464,7 +459,7 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? StickySessionType { get; set; }
 
         /// <summary>
-        /// Threshold determining the result of the health check is fail. It is required when `HealthCheck` is `On`. Valid values: [1-10] in seconds. Default value: `3`.
+        /// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `ListenerSync` is `Off` and `HealthCheck` is `On`.
         /// </summary>
         [Input("unhealthyThreshold")]
         public Input<int>? UnhealthyThreshold { get; set; }
@@ -484,13 +479,13 @@ namespace Pulumi.AliCloud.Slb
     public sealed class RuleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The cookie configured on the server. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Server`. Otherwise, it will be ignored. Valid value：String in line with RFC 2965, with length being `1` - `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
+        /// The cookie configured on the server. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Server`. Otherwise, it will be ignored. The value must be a string that follows RFC 2965, with a length from `1` to `200`. It only contains characters such as ASCII codes, English letters and digits instead of the comma, semicolon or spacing, and it cannot start with $.
         /// </summary>
         [Input("cookie")]
         public Input<string>? Cookie { get; set; }
 
         /// <summary>
-        /// Cookie timeout. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Insert`. Otherwise, it will be ignored. Valid values: [1-86400] in seconds.
+        /// Cookie timeout. It is mandatory when `StickySession` is `On` and `StickySessionType` is `Insert`. Otherwise, it will be ignored. Valid values: `1-86400` in seconds.
         /// </summary>
         [Input("cookieTimeout")]
         public Input<int>? CookieTimeout { get; set; }
@@ -502,28 +497,32 @@ namespace Pulumi.AliCloud.Slb
         public Input<bool>? DeleteProtectionValidation { get; set; }
 
         /// <summary>
-        /// Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),
+        /// Domain name of the forwarding rule. It can contain letters a-z, numbers 0-9, hyphens (-), and periods (.),. At least one of `Domain` and `Url` must be specified.
         /// and wildcard characters. The following two domain name formats are supported:
-        /// - Standard domain name: www.test.com
-        /// - Wildcard domain name: *.test.com. wildcard (*) must be the first character in the format of (*.)
+        /// - Standard domain name: `www.test.com`
+        /// - Wildcard domain name: `*.test.com`. wildcard (*) must be the first character in the format of (*.)
         /// </summary>
         [Input("domain")]
         public Input<string>? Domain { get; set; }
 
         /// <summary>
-        /// The listener frontend port which is used to launch the new forwarding rule. Valid values: [1-65535].
+        /// The listener frontend port which is used to launch the new forwarding rule. Valid values: `1-65535`.
         /// </summary>
         [Input("frontendPort")]
         public Input<int>? FrontendPort { get; set; }
 
         /// <summary>
-        /// Whether to enable health check. Valid values: `On` and `Off`. `TCP` and `UDP` listener's `HealthCheck` is always `On`, so it will be ignore when launching `TCP` or `UDP` listener. **NOTE:** `HealthCheck` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Whether to enable health check. Valid values: `On` and `Off`. `TCP` and `UDP` listener's `HealthCheck` is always `On`, so it will be ignore when launching `TCP` or `UDP` listener. Default Value: `On`.
+        /// 
+        /// &gt; **NOTE:** `HealthCheck` is required and takes effect only when `ListenerSync` is set to `Off`. When `ListenerSync` is `Off` and `HealthCheck` is `On`, `HealthCheckInterval`, `HealthCheckTimeout`, `HealthyThreshold`, `UnhealthyThreshold` and `HealthCheckConnectPort` must be positive. When these settings are inherited or health checks are disabled, zero values are accepted but ignored, and may also appear in refreshed or imported state; do not write them back solely to match the state.
         /// </summary>
         [Input("healthCheck")]
         public Input<string>? HealthCheck { get; set; }
 
         /// <summary>
-        /// Port used for health check. Valid values: [1-65535]. Default value: `None` means the backend server port is used.
+        /// Port used for health check. For an active rule-level health check (`ListenerSync = "off"` and `HealthCheck = "on"`), valid values are `1-65535` and `-520`, where `-520` means the backend server port is used. Zero is accepted only when these settings are inherited or health checks are disabled, as described in the NOTE above. Default value: `None` means the backend server port is used.
+        /// 
+        /// &gt; **NOTE:** This argument is also `Computed`. When `HealthCheck` is `Off`, or the rule inherits the listener settings (the default `ListenerSync` is `On`), the state may read back `0`. This `0` means no dedicated health check port is set on the rule; do not write it back to the configuration.
         /// </summary>
         [Input("healthCheckConnectPort")]
         public Input<int>? HealthCheckConnectPort { get; set; }
@@ -541,28 +540,34 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? HealthCheckHttpCode { get; set; }
 
         /// <summary>
-        /// Time interval of health checks. It is required when `HealthCheck` is `On`. Valid values: [1-50] in seconds. Default value: `2`.
+        /// Time interval of health checks. For an active rule-level health check, valid values are `1-50` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `2`.
         /// </summary>
         [Input("healthCheckInterval")]
         public Input<int>? HealthCheckInterval { get; set; }
 
         /// <summary>
-        /// Maximum timeout of each health check response. It is required when `HealthCheck` is `On`. Valid values: [1-300] in seconds. Default value: `5`. Note: If `HealthCheckTimeout` &lt; `HealthCheckInterval`, its will be replaced by `HealthCheckInterval`.
+        /// Maximum timeout of each health check response. For an active rule-level health check, valid values are `1-300` in seconds; zero is accepted only when these settings are inherited or health checks are disabled. Default value: `5`. Note: If `HealthCheckTimeout` &lt; `HealthCheckInterval`, its will be replaced by `HealthCheckInterval`.
         /// </summary>
         [Input("healthCheckTimeout")]
         public Input<int>? HealthCheckTimeout { get; set; }
 
         /// <summary>
-        /// URI used for health check. When it used to launch TCP listener, `HealthCheckType` must be `Http`. Its length is limited to 1-80 and it must start with /. Only characters such as letters, digits, ‘-’, ‘/’, ‘.’, ‘%’, ‘?’, #’ and ‘&amp;’ are allowed.
+        /// URI used for health check. When it used to launch TCP listener, `HealthCheckType` must be `Http`. Its length is limited to 1-80. It can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), ampersands (&amp;), underscores (_), equal signs (=), and other characters that are supported by the console. We recommend that the URI start with a forward slash (/) but not be a single forward slash (/). The value is passed through as is, and a URI that does not start with a forward slash (/) can also be created. Default Value: `/`.
         /// </summary>
         [Input("healthCheckUri")]
         public Input<string>? HealthCheckUri { get; set; }
 
         /// <summary>
-        /// Threshold determining the result of the health check is success. It is required when `HealthCheck` is `On`. Valid values: [1-10] in seconds. Default value: `3`.
+        /// The number of times that an unhealthy backend server must consecutively pass health checks before it is declared healthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `ListenerSync` is `Off` and `HealthCheck` is `On`.
         /// </summary>
         [Input("healthyThreshold")]
         public Input<int>? HealthyThreshold { get; set; }
+
+        /// <summary>
+        /// The protocol of the listener on which the forwarding rule is created. Valid values: `Http`, `Https`. This argument is required when the target listener cannot be uniquely selected by `LoadBalancerId` and `FrontendPort`, which can happen when listeners with different protocols use the same `FrontendPort`; otherwise, omitting it preserves the existing listener-selection behavior. The provider reads the protocol from the listener during refresh and import. Changing between non-empty values replaces the forwarding rule; omitting or removing the argument preserves the current listener protocol. Adding the argument to state created by an earlier provider version that did not store it adopts the configured value without replacement; the next refresh records the actual listener protocol, after which changes between non-empty values replace the rule.
+        /// </summary>
+        [Input("listenerProtocol")]
+        public Input<string>? ListenerProtocol { get; set; }
 
         /// <summary>
         /// Indicates whether a forwarding rule inherits the settings of a health check , session persistence, and scheduling algorithm from a listener. Default value: `On`. Valid values: `On` and `Off`.
@@ -583,7 +588,9 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Scheduling algorithm. Valid values: `Wrr`, `Rr` and `Wlc`. Default value: `Wrr`. **NOTE:** `Scheduler` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Scheduling algorithm. Valid values: `Wrr`, `Rr` and `Wlc`. Default value: `Wrr`.
+        /// 
+        /// &gt; **NOTE:** `Scheduler` is required and takes effect only when `ListenerSync` is set to `Off`.
         /// </summary>
         [Input("scheduler")]
         public Input<string>? Scheduler { get; set; }
@@ -595,7 +602,9 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? ServerGroupId { get; set; }
 
         /// <summary>
-        /// Whether to enable session persistence. Valid values: `On` and `Off`. Default value: `Off`. **NOTE:** `StickySession` is required and takes effect only when `ListenerSync` is set to `Off`.
+        /// Whether to enable session persistence. Valid values: `On` and `Off`. Default value: `Off`.
+        /// 
+        /// &gt; **NOTE:** `StickySession` is required and takes effect only when `ListenerSync` is set to `Off`.
         /// </summary>
         [Input("stickySession")]
         public Input<string>? StickySession { get; set; }
@@ -607,7 +616,7 @@ namespace Pulumi.AliCloud.Slb
         public Input<string>? StickySessionType { get; set; }
 
         /// <summary>
-        /// Threshold determining the result of the health check is fail. It is required when `HealthCheck` is `On`. Valid values: [1-10] in seconds. Default value: `3`.
+        /// The number of times that a healthy backend server must consecutively fail health checks before it is declared unhealthy. The provider accepts values from `1` to `10`. The default is `3`. For consistency with the SLB console, we recommend using values from `2` to `10` for new configurations. This setting takes effect only when `ListenerSync` is `Off` and `HealthCheck` is `On`.
         /// </summary>
         [Input("unhealthyThreshold")]
         public Input<int>? UnhealthyThreshold { get; set; }

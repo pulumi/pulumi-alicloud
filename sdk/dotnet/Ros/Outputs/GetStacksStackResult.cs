@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetStacksStackResult
     {
         /// <summary>
-        /// Specifies whether to enable deletion protection on the stack.
+        /// (String) Specifies whether to enable deletion protection on the stack.
         /// </summary>
         public readonly string DeletionProtection;
         /// <summary>
-        /// The Description of the Stack.
+        /// (String) The Description of the Stack.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Specifies whether to disable rollback on stack creation failure..
+        /// (Bool) Specifies whether to disable rollback on stack creation failure..
         /// </summary>
         public readonly bool DisableRollback;
         /// <summary>
-        /// Drift DetectionTime.
+        /// (String) Drift DetectionTime.
         /// </summary>
         public readonly string DriftDetectionTime;
         /// <summary>
-        /// The ID of the Stack.
+        /// (String) The ID of the Stack.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -38,31 +38,31 @@ namespace Pulumi.AliCloud.Ros.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetStacksStackParameterResult> Parameters;
         /// <summary>
-        /// Parent Stack Id.
+        /// ParentStackId.
         /// </summary>
         public readonly string ParentStackId;
         /// <summary>
-        /// The RamRoleName.
+        /// (String) The RamRoleName.
         /// </summary>
         public readonly string RamRoleName;
         /// <summary>
-        /// Root Stack Id.
+        /// (String) Root Stack Id.
         /// </summary>
         public readonly string RootStackId;
         /// <summary>
-        /// Stack DriftStatus.
+        /// (String) Stack DriftStatus.
         /// </summary>
         public readonly string StackDriftStatus;
         /// <summary>
-        /// Stack Id.
+        /// (String) Stack Id.
         /// </summary>
         public readonly string StackId;
         /// <summary>
-        /// Stack Name.
+        /// StackName.
         /// </summary>
         public readonly string StackName;
         /// <summary>
-        /// The structure that contains the stack policy body.
+        /// (String) The structure that contains the stack policy body.
         /// </summary>
         public readonly string StackPolicyBody;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Ros.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Status Reason.
+        /// (String) Status Reason.
         /// </summary>
         public readonly string StatusReason;
         /// <summary>
@@ -78,11 +78,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// Template Description.
+        /// (String) Template Description.
         /// </summary>
         public readonly string TemplateDescription;
         /// <summary>
-        /// Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
+        /// (Int) Specifies whether to use the values that were passed last time for the parameters that you do not specify in the current request.
         /// </summary>
         public readonly int TimeoutInMinutes;
 

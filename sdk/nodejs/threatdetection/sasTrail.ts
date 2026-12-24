@@ -33,7 +33,7 @@ import * as utilities from "../utilities";
  * Threat Detection Sas Trail can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_threat_detection_sas_trail.example 
+ * $ terraform import alicloud_threat_detection_sas_trail.example
  * ```
  */
 export class SasTrail extends pulumi.CustomResource {
@@ -76,13 +76,15 @@ export class SasTrail extends pulumi.CustomResource {
     }
 
     /**
-     * The service trace creation timestamp, in milliseconds.
+     * (Int) The service trace creation timestamp, in milliseconds.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
      * Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      */
-    declare public /*out*/ readonly serviceTrail: pulumi.Output<outputs.threatdetection.SasTrailServiceTrail>;
+    declare public /*out*/ readonly serviceTrails: pulumi.Output<outputs.threatdetection.SasTrailServiceTrail[]>;
 
     /**
      * Create a SasTrail resource with the given unique name, arguments, and options.
@@ -98,11 +100,11 @@ export class SasTrail extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as SasTrailState | undefined;
             resourceInputs["createTime"] = state?.createTime;
-            resourceInputs["serviceTrail"] = state?.serviceTrail;
+            resourceInputs["serviceTrails"] = state?.serviceTrails;
         } else {
             const args = argsOrState as SasTrailArgs | undefined;
             resourceInputs["createTime"] = undefined /*out*/;
-            resourceInputs["serviceTrail"] = undefined /*out*/;
+            resourceInputs["serviceTrails"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(SasTrail.__pulumiType, name, resourceInputs, opts);
@@ -114,13 +116,15 @@ export class SasTrail extends pulumi.CustomResource {
  */
 export interface SasTrailState {
     /**
-     * The service trace creation timestamp, in milliseconds.
+     * (Int) The service trace creation timestamp, in milliseconds.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
      * Service trace configuration information.
+     * - **on:** Open
+     * - **off:** off.
      */
-    serviceTrail?: pulumi.Input<inputs.threatdetection.SasTrailServiceTrail | undefined>;
+    serviceTrails?: pulumi.Input<pulumi.Input<inputs.threatdetection.SasTrailServiceTrail>[] | undefined>;
 }
 
 /**

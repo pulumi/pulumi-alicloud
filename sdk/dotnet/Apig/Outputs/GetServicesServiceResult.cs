@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetServicesServiceResult
     {
         /// <summary>
-        /// A list of domain names or fixed addresses.
+        /// (List) A list of domain names or fixed addresses.
         /// </summary>
         public readonly ImmutableArray<string> Addresses;
         /// <summary>
-        /// Creation timestamp.
+        /// (Int) Creation timestamp.
         /// </summary>
         public readonly int CreateTimestamp;
         /// <summary>
-        /// DNS servers.
+        /// (List) DNS servers.
         /// </summary>
         public readonly ImmutableArray<string> DnsServers;
         /// <summary>
-        /// Express type.
+        /// (String) Express type.
         /// </summary>
         public readonly string ExpressType;
         /// <summary>
@@ -38,19 +38,19 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicesServiceHealthCheckConfigResult> HealthCheckConfigs;
         /// <summary>
-        /// Health status.
+        /// (String) Health status.
         /// </summary>
         public readonly string HealthStatus;
         /// <summary>
-        /// Healthy panic threshold.
+        /// (Float) Healthy panic threshold.
         /// </summary>
         public readonly double HealthyPanicThreshold;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The namespace of the service.
+        /// (String) The namespace of the service.
         /// </summary>
         public readonly string Namespace;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicesServiceOutlierDetectionConfigResult> OutlierDetectionConfigs;
         /// <summary>
-        /// Outlier endpoints.
+        /// (List) Outlier endpoints.
         /// </summary>
         public readonly ImmutableArray<string> OutlierEndpoints;
         /// <summary>
@@ -66,11 +66,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicesServicePortResult> Ports;
         /// <summary>
-        /// Service protocol.
+        /// (String) Protocol TCP|UDP.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// The function version or alias.
+        /// (String) The function version or alias.
         /// </summary>
         public readonly string Qualifier;
         /// <summary>
@@ -78,19 +78,19 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Runtime detail error code.
+        /// (String) Runtime detail error code.
         /// </summary>
         public readonly string RuntimeDetailErrorCode;
         /// <summary>
-        /// Runtime detail status.
+        /// (String) Runtime detail status.
         /// </summary>
         public readonly string RuntimeDetailStatus;
         /// <summary>
-        /// service id.
+        /// (String) service id.
         /// </summary>
         public readonly string ServiceId;
         /// <summary>
-        /// Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
+        /// (String) Service Name, need to fill in manually when sourceType is VIP/DNS/AI.
         /// </summary>
         public readonly string ServiceName;
         /// <summary>
@@ -98,13 +98,17 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly string SourceType;
         /// <summary>
-        /// Unhealthy endpoints.
+        /// (List) Unhealthy endpoints.
         /// </summary>
         public readonly ImmutableArray<string> UnhealthyEndpoints;
         /// <summary>
-        /// Update timestamp.
+        /// (Int) Update timestamp.
         /// </summary>
         public readonly int UpdateTimestamp;
+        /// <summary>
+        /// (Bool, Available since v2.8.0) Whether the service accesses backend services through your VPC. If the API does not return this value, the service keeps the historical egress rule and `UseSocks5Proxy` is `False`.
+        /// </summary>
+        public readonly bool UseSocks5Proxy;
 
         [OutputConstructor]
         private GetServicesServiceResult(
@@ -152,7 +156,9 @@ namespace Pulumi.AliCloud.Apig.Outputs
 
             ImmutableArray<string> unhealthyEndpoints,
 
-            int updateTimestamp)
+            int updateTimestamp,
+
+            bool useSocks5Proxy)
         {
             Addresses = addresses;
             CreateTimestamp = createTimestamp;
@@ -177,6 +183,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
             SourceType = sourceType;
             UnhealthyEndpoints = unhealthyEndpoints;
             UpdateTimestamp = updateTimestamp;
+            UseSocks5Proxy = useSocks5Proxy;
         }
     }
 }

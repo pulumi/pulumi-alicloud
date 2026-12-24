@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * > **DEPRECATION NOTICE:** This resource has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.ManagedKubernetes` instead.
+ * > **DEPRECATED:** This resource has been deprecated since v1.276.0 and will be removed in a future release. Please use `alicloud.cs.ManagedKubernetes` instead.
  *
  * This resource will help you to manage a Edge Kubernetes Cluster in Alibaba Cloud Kubernetes Service, see [What is edge kubernetes](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/developer-reference/create-an-ack-edge-cluster).
  *
@@ -191,35 +191,35 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly availabilityZone: pulumi.Output<string>;
     /**
-     * (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificateAuthority of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificateAuthority` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     declare public /*out*/ readonly certificateAuthorities: pulumi.Output<outputs.cs.EdgeKubernetesCertificateAuthority[]>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      *
      * @deprecated Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      */
     declare public readonly clientCert: pulumi.Output<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      *
      * @deprecated Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      */
     declare public readonly clientKey: pulumi.Output<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      *
-     * *Removed params*
+     * Removed params
      *
      * @deprecated Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      */
     declare public readonly clusterCaCert: pulumi.Output<string | undefined>;
     /**
      * The cluster specifications of kubernetes cluster,which can be empty. Valid values:
-     * * ack.standard : Standard edge clusters.
-     * * ack.pro.small : Professional edge clusters.
+     * * `ack.standard` : Standard edge clusters.
+     * * `ack.pro.small` : Professional edge clusters.
      */
     declare public readonly clusterSpec: pulumi.Output<string>;
     /**
@@ -227,7 +227,7 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly connections: pulumi.Output<outputs.cs.EdgeKubernetesConnection[]>;
     /**
-     * Whether to enable cluster deletion protection.
+     * Whether to enable cluster deletion protection. Default Value: `false`.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
@@ -235,7 +235,7 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly installCloudMonitor: pulumi.Output<boolean | undefined>;
     /**
-     * Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+     * Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
      */
     declare public readonly isEnterpriseSecurityGroup: pulumi.Output<boolean>;
     /**
@@ -243,16 +243,16 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly keyName: pulumi.Output<string | undefined>;
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     declare public readonly kubeConfig: pulumi.Output<string | undefined>;
     /**
-     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html).
+     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * ->NOTE: If you want to use `Flannel` as CNI network plugin, You need to specific the `podCidr` field and addons with `flannel`.
      *
-     * *Worker params*
+     * Worker params
      */
     declare public readonly loadBalancerSpec: pulumi.Output<string>;
     /**
@@ -266,23 +266,23 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      */
     declare public readonly namePrefix: pulumi.Output<string | undefined>;
     /**
-     * The ID of nat gateway used to launch kubernetes cluster.
+     * (String) The ID of nat gateway used to launch kubernetes cluster.
      */
     declare public /*out*/ readonly natGatewayId: pulumi.Output<string>;
     /**
-     * Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
+     * Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
      */
     declare public readonly newNatGateway: pulumi.Output<boolean | undefined>;
     /**
-     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      */
     declare public readonly nodeCidrMask: pulumi.Output<number | undefined>;
     /**
-     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields.
+     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
     /**
@@ -290,7 +290,7 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly podCidr: pulumi.Output<string | undefined>;
     /**
-     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: ipvs.
+     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: `ipvs`. Valid values: `iptables`, `ipvs`.
      */
     declare public readonly proxyMode: pulumi.Output<string | undefined>;
     /**
@@ -318,22 +318,25 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly serviceCidr: pulumi.Output<string | undefined>;
     /**
-     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      *
-     * *Network params*
+     * Network params
      */
     declare public readonly skipSetCertificateAuthority: pulumi.Output<boolean | undefined>;
+    /**
+     * (String) The ID of APIServer load balancer.
+     */
     declare public /*out*/ readonly slbId: pulumi.Output<string>;
     /**
-     * The public ip of load balancer.
+     * (String) The public ip of load balancer.
      */
     declare public /*out*/ readonly slbInternet: pulumi.Output<string>;
     /**
-     * Whether to create internet load balancer for API Server. Default to true.
+     * Whether to create internet load balancer for API Server. Default to `true`.
      */
     declare public readonly slbInternetEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The ID of private load balancer where the current cluster master node is located.
+     * (String) The ID of private load balancer where the current cluster master node is located.
      */
     declare public /*out*/ readonly slbIntranet: pulumi.Output<string>;
     /**
@@ -349,7 +352,7 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly version: pulumi.Output<string>;
     /**
-     * The ID of VPC where the current cluster is located.
+     * (String) The ID of VPC where the current cluster is located.
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
     /**
@@ -365,13 +368,13 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public readonly workerDiskPerformanceLevel: pulumi.Output<string | undefined>;
     /**
-     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to 40.
+     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to `40`.
      */
     declare public readonly workerDiskSize: pulumi.Output<number | undefined>;
     /**
      * Worker node system disk auto snapshot policy.
      *
-     * *Computed params*
+     * Computed params
      *
      * You can set some file paths to save kubeConfig information, but this way is cumbersome. Since version 1.105.0, we've written it to tf state file. About its use，see export attribute certificate_authority. From version 1.187.0+, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kube_config.
      */
@@ -389,11 +392,11 @@ export class EdgeKubernetes extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly workerNodes: pulumi.Output<outputs.cs.EdgeKubernetesWorkerNode[]>;
     /**
-     * The cloud worker node number of the edge kubernetes cluster. Default to 1. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
+     * The cloud worker node number of the edge kubernetes cluster. Default to `1`. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
      */
     declare public readonly workerNumber: pulumi.Output<number>;
     /**
-     * The RamRole Name attached to worker node.
+     * (String) The RamRole Name attached to worker node.
      */
     declare public /*out*/ readonly workerRamRoleName: pulumi.Output<string>;
     /**
@@ -544,35 +547,35 @@ export interface EdgeKubernetesState {
      */
     availabilityZone?: pulumi.Input<string | undefined>;
     /**
-     * (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute certificateAuthority of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `certificateAuthority` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     certificateAuthorities?: pulumi.Input<pulumi.Input<inputs.cs.EdgeKubernetesCertificateAuthority>[] | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      *
      * @deprecated Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      */
     clientCert?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      *
      * @deprecated Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      */
     clientKey?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      *
-     * *Removed params*
+     * Removed params
      *
      * @deprecated Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      */
     clusterCaCert?: pulumi.Input<string | undefined>;
     /**
      * The cluster specifications of kubernetes cluster,which can be empty. Valid values:
-     * * ack.standard : Standard edge clusters.
-     * * ack.pro.small : Professional edge clusters.
+     * * `ack.standard` : Standard edge clusters.
+     * * `ack.pro.small` : Professional edge clusters.
      */
     clusterSpec?: pulumi.Input<string | undefined>;
     /**
@@ -580,7 +583,7 @@ export interface EdgeKubernetesState {
      */
     connections?: pulumi.Input<pulumi.Input<inputs.cs.EdgeKubernetesConnection>[] | undefined>;
     /**
-     * Whether to enable cluster deletion protection.
+     * Whether to enable cluster deletion protection. Default Value: `false`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -588,7 +591,7 @@ export interface EdgeKubernetesState {
      */
     installCloudMonitor?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+     * Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
      */
     isEnterpriseSecurityGroup?: pulumi.Input<boolean | undefined>;
     /**
@@ -596,16 +599,16 @@ export interface EdgeKubernetesState {
      */
     keyName?: pulumi.Input<string | undefined>;
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     kubeConfig?: pulumi.Input<string | undefined>;
     /**
-     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html).
+     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * ->NOTE: If you want to use `Flannel` as CNI network plugin, You need to specific the `podCidr` field and addons with `flannel`.
      *
-     * *Worker params*
+     * Worker params
      */
     loadBalancerSpec?: pulumi.Input<string | undefined>;
     /**
@@ -619,23 +622,23 @@ export interface EdgeKubernetesState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
-     * The ID of nat gateway used to launch kubernetes cluster.
+     * (String) The ID of nat gateway used to launch kubernetes cluster.
      */
     natGatewayId?: pulumi.Input<string | undefined>;
     /**
-     * Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
+     * Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
      */
     newNatGateway?: pulumi.Input<boolean | undefined>;
     /**
-     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      */
     nodeCidrMask?: pulumi.Input<number | undefined>;
     /**
-     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields.
+     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`.
      */
     password?: pulumi.Input<string | undefined>;
     /**
@@ -643,7 +646,7 @@ export interface EdgeKubernetesState {
      */
     podCidr?: pulumi.Input<string | undefined>;
     /**
-     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: ipvs.
+     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: `ipvs`. Valid values: `iptables`, `ipvs`.
      */
     proxyMode?: pulumi.Input<string | undefined>;
     /**
@@ -671,22 +674,25 @@ export interface EdgeKubernetesState {
      */
     serviceCidr?: pulumi.Input<string | undefined>;
     /**
-     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      *
-     * *Network params*
+     * Network params
      */
     skipSetCertificateAuthority?: pulumi.Input<boolean | undefined>;
+    /**
+     * (String) The ID of APIServer load balancer.
+     */
     slbId?: pulumi.Input<string | undefined>;
     /**
-     * The public ip of load balancer.
+     * (String) The public ip of load balancer.
      */
     slbInternet?: pulumi.Input<string | undefined>;
     /**
-     * Whether to create internet load balancer for API Server. Default to true.
+     * Whether to create internet load balancer for API Server. Default to `true`.
      */
     slbInternetEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of private load balancer where the current cluster master node is located.
+     * (String) The ID of private load balancer where the current cluster master node is located.
      */
     slbIntranet?: pulumi.Input<string | undefined>;
     /**
@@ -702,7 +708,7 @@ export interface EdgeKubernetesState {
      */
     version?: pulumi.Input<string | undefined>;
     /**
-     * The ID of VPC where the current cluster is located.
+     * (String) The ID of VPC where the current cluster is located.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
@@ -718,13 +724,13 @@ export interface EdgeKubernetesState {
      */
     workerDiskPerformanceLevel?: pulumi.Input<string | undefined>;
     /**
-     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to 40.
+     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to `40`.
      */
     workerDiskSize?: pulumi.Input<number | undefined>;
     /**
      * Worker node system disk auto snapshot policy.
      *
-     * *Computed params*
+     * Computed params
      *
      * You can set some file paths to save kubeConfig information, but this way is cumbersome. Since version 1.105.0, we've written it to tf state file. About its use，see export attribute certificate_authority. From version 1.187.0+, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kube_config.
      */
@@ -742,11 +748,11 @@ export interface EdgeKubernetesState {
      */
     workerNodes?: pulumi.Input<pulumi.Input<inputs.cs.EdgeKubernetesWorkerNode>[] | undefined>;
     /**
-     * The cloud worker node number of the edge kubernetes cluster. Default to 1. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
+     * The cloud worker node number of the edge kubernetes cluster. Default to `1`. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
      */
     workerNumber?: pulumi.Input<number | undefined>;
     /**
-     * The RamRole Name attached to worker node.
+     * (String) The RamRole Name attached to worker node.
      */
     workerRamRoleName?: pulumi.Input<string | undefined>;
     /**
@@ -768,33 +774,33 @@ export interface EdgeKubernetesArgs {
      */
     availabilityZone?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      *
      * @deprecated Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      */
     clientCert?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      *
      * @deprecated Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      */
     clientKey?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      *
-     * *Removed params*
+     * Removed params
      *
      * @deprecated Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      */
     clusterCaCert?: pulumi.Input<string | undefined>;
     /**
      * The cluster specifications of kubernetes cluster,which can be empty. Valid values:
-     * * ack.standard : Standard edge clusters.
-     * * ack.pro.small : Professional edge clusters.
+     * * `ack.standard` : Standard edge clusters.
+     * * `ack.pro.small` : Professional edge clusters.
      */
     clusterSpec?: pulumi.Input<string | undefined>;
     /**
-     * Whether to enable cluster deletion protection.
+     * Whether to enable cluster deletion protection. Default Value: `false`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
@@ -802,7 +808,7 @@ export interface EdgeKubernetesArgs {
      */
     installCloudMonitor?: pulumi.Input<boolean | undefined>;
     /**
-     * Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+     * Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `securityGroupId`.
      */
     isEnterpriseSecurityGroup?: pulumi.Input<boolean | undefined>;
     /**
@@ -810,16 +816,16 @@ export interface EdgeKubernetesArgs {
      */
     keyName?: pulumi.Input<string | undefined>;
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     kubeConfig?: pulumi.Input<string | undefined>;
     /**
-     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html).
+     * The cluster api server load balance instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * ->NOTE: If you want to use `Flannel` as CNI network plugin, You need to specific the `podCidr` field and addons with `flannel`.
      *
-     * *Worker params*
+     * Worker params
      */
     loadBalancerSpec?: pulumi.Input<string | undefined>;
     /**
@@ -833,19 +839,19 @@ export interface EdgeKubernetesArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
-     * Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
+     * Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice.
      */
     newNatGateway?: pulumi.Input<boolean | undefined>;
     /**
-     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      */
     nodeCidrMask?: pulumi.Input<number | undefined>;
     /**
-     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields.
+     * The password of ssh login cluster node. You have to specify one of `password`, `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`.
      */
     password?: pulumi.Input<string | undefined>;
     /**
@@ -853,7 +859,7 @@ export interface EdgeKubernetesArgs {
      */
     podCidr?: pulumi.Input<string | undefined>;
     /**
-     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: ipvs.
+     * Proxy mode is option of kube-proxy. options: iptables|ipvs. default: `ipvs`. Valid values: `iptables`, `ipvs`.
      */
     proxyMode?: pulumi.Input<string | undefined>;
     /**
@@ -881,13 +887,13 @@ export interface EdgeKubernetesArgs {
      */
     serviceCidr?: pulumi.Input<string | undefined>;
     /**
-     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`. For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      *
-     * *Network params*
+     * Network params
      */
     skipSetCertificateAuthority?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to create internet load balancer for API Server. Default to true.
+     * Whether to create internet load balancer for API Server. Default to `true`.
      */
     slbInternetEnabled?: pulumi.Input<boolean | undefined>;
     /**
@@ -915,13 +921,13 @@ export interface EdgeKubernetesArgs {
      */
     workerDiskPerformanceLevel?: pulumi.Input<string | undefined>;
     /**
-     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to 40.
+     * The system disk size of worker node. Its valid value range [20~32768] in GB. Default to `40`.
      */
     workerDiskSize?: pulumi.Input<number | undefined>;
     /**
      * Worker node system disk auto snapshot policy.
      *
-     * *Computed params*
+     * Computed params
      *
      * You can set some file paths to save kubeConfig information, but this way is cumbersome. Since version 1.105.0, we've written it to tf state file. About its use，see export attribute certificate_authority. From version 1.187.0+, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kube_config.
      */
@@ -935,7 +941,7 @@ export interface EdgeKubernetesArgs {
      */
     workerInstanceTypes: pulumi.Input<pulumi.Input<string>[]>;
     /**
-     * The cloud worker node number of the edge kubernetes cluster. Default to 1. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
+     * The cloud worker node number of the edge kubernetes cluster. Default to `1`. It is limited up to 50 and if you want to enlarge it, please apply white list or contact with us.
      */
     workerNumber: pulumi.Input<number>;
     /**

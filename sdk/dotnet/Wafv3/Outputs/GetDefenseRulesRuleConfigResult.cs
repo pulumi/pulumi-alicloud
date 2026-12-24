@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigResult
     {
         /// <summary>
-        /// The regions outside China from which you want to block requests.
+        /// (String) The regions outside China from which you want to block requests.
         /// </summary>
         public readonly string AbroadRegions;
         /// <summary>
@@ -22,35 +22,35 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleConfigAccountIdentifierResult> AccountIdentifiers;
         /// <summary>
-        /// Whether the new Web core protection rules are automatically updated.
+        /// (Bool) Whether the new Web core protection rules are automatically updated.
         /// </summary>
         public readonly bool AutoUpdate;
         /// <summary>
-        /// The list of regular rule IDs that are not detected.
+        /// (Set) The list of regular rule IDs that are not detected.
         /// </summary>
         public readonly ImmutableArray<string> BypassRegularRules;
         /// <summary>
-        /// The regular rule type is not detected.
+        /// (Set) The regular rule type is not detected.
         /// </summary>
         public readonly ImmutableArray<string> BypassRegularTypes;
         /// <summary>
-        /// The modules to which the whitelist applies.
+        /// (Set) The modules to which the whitelist applies.
         /// </summary>
         public readonly ImmutableArray<string> BypassTags;
         /// <summary>
-        /// Set the effective range of the speed limit.
+        /// (String) Set the effective range of the speed limit.
         /// </summary>
         public readonly string CcEffect;
         /// <summary>
-        /// Whether to open the speed limit.
+        /// (Int) Whether to open the speed limit.
         /// </summary>
         public readonly int CcStatus;
         /// <summary>
-        /// The regions in China from which you want to block requests.
+        /// (String) The regions in China from which you want to block requests.
         /// </summary>
         public readonly string CnRegions;
         /// <summary>
-        /// The type to enable decoding.
+        /// (Set) The type to enable decoding.
         /// </summary>
         public readonly ImmutableArray<string> CodecLists;
         /// <summary>
@@ -62,15 +62,15 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleConfigGrayConfigResult> GrayConfigs;
         /// <summary>
-        /// Specifies whether to enable canary release for the rule.
+        /// (Int) Specifies whether to enable canary release for the rule.
         /// </summary>
         public readonly int GrayStatus;
         /// <summary>
-        /// The HTTP flood protection mode.
+        /// (Int) The HTTP flood protection mode.
         /// </summary>
         public readonly int Mode;
         /// <summary>
-        /// The protocol type of the cached page address.
+        /// (String) The protocol type of the cached page address.
         /// </summary>
         public readonly string Protocol;
         /// <summary>
@@ -78,19 +78,19 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleConfigRateLimitResult> RateLimits;
         /// <summary>
-        /// The IP addresses that you want to add to the blacklist.
+        /// (Set) The IP addresses that you want to add to the blacklist.
         /// </summary>
         public readonly ImmutableArray<string> RemoteAddrs;
         /// <summary>
-        /// Web core protection rule action.
+        /// (String) Web core protection rule action.
         /// </summary>
         public readonly string RuleAction;
         /// <summary>
-        /// The throttling threshold.
+        /// (Int) The throttling threshold.
         /// </summary>
         public readonly int ThrottleThrehold;
         /// <summary>
-        /// The throttling method.
+        /// (String) The throttling method.
         /// </summary>
         public readonly string ThrottleType;
         /// <summary>
@@ -98,11 +98,11 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDefenseRulesRuleConfigTimeConfigResult> TimeConfigs;
         /// <summary>
-        /// The User-Agent string that is allowed for access to the address.
+        /// (String) The User-Agent string that is allowed for access to the address.
         /// </summary>
         public readonly string Ua;
         /// <summary>
-        /// The address of the cached page.
+        /// (String) The address of the cached page.
         /// </summary>
         public readonly string Url;
         /// <summary>

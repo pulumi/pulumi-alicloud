@@ -9,6 +9,8 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Function Compute functions of the current Alibaba Cloud user.
  *
+ * > **NOTE:** Available since v1.17.0.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -59,7 +61,7 @@ export interface GetFunctionsArgs {
  */
 export interface GetFunctionsResult {
     /**
-     * A list of functions. Each element contains the following attributes:
+     * A list of functions.
      */
     readonly functions: outputs.fc.GetFunctionsFunction[];
     /**
@@ -67,12 +69,12 @@ export interface GetFunctionsResult {
      */
     readonly id: string;
     /**
-     * A list of functions ids.
+     * (List) A list of functions ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of functions names.
+     * (List) A list of functions names.
      */
     readonly names: string[];
     readonly outputFile?: string;
@@ -80,6 +82,8 @@ export interface GetFunctionsResult {
 }
 /**
  * This data source provides the Function Compute functions of the current Alibaba Cloud user.
+ *
+ * > **NOTE:** Available since v1.17.0.
  *
  * ## Example Usage
  *

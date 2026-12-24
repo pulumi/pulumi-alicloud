@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersClusterApplication {
     /**
-     * @return Application Tags.
+     * @return (String) Application Tags.
      * 
      */
     private String tag;
 
     private GetClustersClusterApplication() {}
     /**
-     * @return Application Tags.
+     * @return (String) Application Tags.
      * 
      */
     public String tag() {

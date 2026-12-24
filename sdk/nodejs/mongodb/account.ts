@@ -134,7 +134,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly instanceId: pulumi.Output<string>;
     /**
-     * Account Status
+     * (String) Account Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -210,7 +210,7 @@ export interface AccountState {
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * Account Status
+     * (String) Account Status
      */
     status?: pulumi.Input<string | undefined>;
 }

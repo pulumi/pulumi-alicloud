@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationImageRegistryCredentialResult
     {
         /// <summary>
-        /// Password of the image registry.
+        /// (Sensitive, String) Password of the image registry.
         /// </summary>
         public readonly string Password;
         /// <summary>
-        /// Server address of the image registry.
+        /// (String) Server address of the image registry.
         /// </summary>
         public readonly string Server;
         /// <summary>
-        /// Username of the image registry.
+        /// (String) Username of the image registry.
         /// </summary>
         public readonly string Username;
 

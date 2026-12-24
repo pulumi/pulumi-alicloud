@@ -96,11 +96,11 @@ export class AccessRule extends pulumi.CustomResource {
      */
     declare public readonly accessGroupName: pulumi.Output<string>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     declare public /*out*/ readonly accessRuleId: pulumi.Output<string>;
     /**
-     * filesystem type. include standard, extreme.
+     * filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
      */
     declare public readonly fileSystemType: pulumi.Output<string>;
     /**
@@ -108,15 +108,15 @@ export class AccessRule extends pulumi.CustomResource {
      */
     declare public readonly ipv6SourceCidrIp: pulumi.Output<string | undefined>;
     /**
-     * Priority.
+     * Priority. Default Value: `1`.
      */
     declare public readonly priority: pulumi.Output<number | undefined>;
     /**
-     * (Available since v1.256.0) The region ID.
+     * (String, Available since v1.256.0) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * RWAccess.
+     * RWAccess. Valid values: `RDWR`, `RDONLY`.
      */
     declare public readonly rwAccessType: pulumi.Output<string>;
     /**
@@ -124,7 +124,7 @@ export class AccessRule extends pulumi.CustomResource {
      */
     declare public readonly sourceCidrIp: pulumi.Output<string | undefined>;
     /**
-     * UserAccess.
+     * UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
      */
     declare public readonly userAccessType: pulumi.Output<string>;
 
@@ -179,11 +179,11 @@ export interface AccessRuleState {
      */
     accessGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     accessRuleId?: pulumi.Input<string | undefined>;
     /**
-     * filesystem type. include standard, extreme.
+     * filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
      */
     fileSystemType?: pulumi.Input<string | undefined>;
     /**
@@ -191,15 +191,15 @@ export interface AccessRuleState {
      */
     ipv6SourceCidrIp?: pulumi.Input<string | undefined>;
     /**
-     * Priority.
+     * Priority. Default Value: `1`.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * (Available since v1.256.0) The region ID.
+     * (String, Available since v1.256.0) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * RWAccess.
+     * RWAccess. Valid values: `RDWR`, `RDONLY`.
      */
     rwAccessType?: pulumi.Input<string | undefined>;
     /**
@@ -207,7 +207,7 @@ export interface AccessRuleState {
      */
     sourceCidrIp?: pulumi.Input<string | undefined>;
     /**
-     * UserAccess.
+     * UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
      */
     userAccessType?: pulumi.Input<string | undefined>;
 }
@@ -221,7 +221,7 @@ export interface AccessRuleArgs {
      */
     accessGroupName: pulumi.Input<string>;
     /**
-     * filesystem type. include standard, extreme.
+     * filesystem type. include standard, extreme. Valid values: `standard`, `extreme`.
      */
     fileSystemType?: pulumi.Input<string | undefined>;
     /**
@@ -229,11 +229,11 @@ export interface AccessRuleArgs {
      */
     ipv6SourceCidrIp?: pulumi.Input<string | undefined>;
     /**
-     * Priority.
+     * Priority. Default Value: `1`.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * RWAccess.
+     * RWAccess. Valid values: `RDWR`, `RDONLY`.
      */
     rwAccessType?: pulumi.Input<string | undefined>;
     /**
@@ -241,7 +241,7 @@ export interface AccessRuleArgs {
      */
     sourceCidrIp?: pulumi.Input<string | undefined>;
     /**
-     * UserAccess.
+     * UserAccess. Valid values: `noSquash`, `rootSquash`, `allSquash`.
      */
     userAccessType?: pulumi.Input<string | undefined>;
 }

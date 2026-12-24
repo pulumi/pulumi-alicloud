@@ -12,50 +12,50 @@ import java.util.Objects;
 @CustomType
 public final class GetPolicyVersionsVersion {
     /**
-     * @return The ID of the resource, the value is `&lt;policy_name&gt;`:`&lt;version_id&gt;`.
+     * @return (String) The ID of the resource, the value is `&lt;policy_name&gt;`:`&lt;version_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the policy version is the default version.
+     * @return (Bool) Indicates whether the policy version is the default version.
      * 
      */
     private Boolean isDefaultVersion;
     /**
-     * @return (Available in v1.114.0+) The policy document of the policy version.
+     * @return (String, Available in v1.114.0+) The policy document of the policy version.
      * 
      */
     private String policyDocument;
     /**
-     * @return The ID of the policy version.
+     * @return (String) The ID of the policy version.
      * 
      */
     private String versionId;
 
     private GetPolicyVersionsVersion() {}
     /**
-     * @return The ID of the resource, the value is `&lt;policy_name&gt;`:`&lt;version_id&gt;`.
+     * @return (String) The ID of the resource, the value is `&lt;policy_name&gt;`:`&lt;version_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the policy version is the default version.
+     * @return (Bool) Indicates whether the policy version is the default version.
      * 
      */
     public Boolean isDefaultVersion() {
         return this.isDefaultVersion;
     }
     /**
-     * @return (Available in v1.114.0+) The policy document of the policy version.
+     * @return (String, Available in v1.114.0+) The policy document of the policy version.
      * 
      */
     public String policyDocument() {
         return this.policyDocument;
     }
     /**
-     * @return The ID of the policy version.
+     * @return (String) The ID of the policy version.
      * 
      */
     public String versionId() {

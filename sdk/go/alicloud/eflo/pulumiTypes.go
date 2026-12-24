@@ -1876,8 +1876,14 @@ func (o ClusterNetworksVpdInfoPtrOutput) VpdSubnets() pulumi.StringArrayOutput {
 }
 
 type ClusterNodeGroup struct {
+	// Whether to enable file system mounting.
+	FileSystemMountEnabled *bool `pulumi:"fileSystemMountEnabled"`
 	// System Image ID
 	ImageId *string `pulumi:"imageId"`
+	// The name of the key pair.
+	KeyPairName *string `pulumi:"keyPairName"`
+	// Login Password
+	LoginPassword *string `pulumi:"loginPassword"`
 	// Model
 	MachineType *string `pulumi:"machineType"`
 	// Node Group Description
@@ -1886,8 +1892,14 @@ type ClusterNodeGroup struct {
 	NodeGroupName *string `pulumi:"nodeGroupName"`
 	// Node List See `nodes` below.
 	Nodes []ClusterNodeGroupNode `pulumi:"nodes"`
+	// The RAM role name of the node.
+	RamRoleName *string `pulumi:"ramRoleName"`
+	// System disk configuration. See `systemDisk` below.
+	SystemDisk *ClusterNodeGroupSystemDisk `pulumi:"systemDisk"`
 	// Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
 	UserData *string `pulumi:"userData"`
+	// Whether to enable GPU splitting.
+	VirtualGpuEnabled *bool `pulumi:"virtualGpuEnabled"`
 	// Zone ID
 	ZoneId *string `pulumi:"zoneId"`
 }
@@ -1904,8 +1916,14 @@ type ClusterNodeGroupInput interface {
 }
 
 type ClusterNodeGroupArgs struct {
+	// Whether to enable file system mounting.
+	FileSystemMountEnabled pulumi.BoolPtrInput `pulumi:"fileSystemMountEnabled"`
 	// System Image ID
 	ImageId pulumi.StringPtrInput `pulumi:"imageId"`
+	// The name of the key pair.
+	KeyPairName pulumi.StringPtrInput `pulumi:"keyPairName"`
+	// Login Password
+	LoginPassword pulumi.StringPtrInput `pulumi:"loginPassword"`
 	// Model
 	MachineType pulumi.StringPtrInput `pulumi:"machineType"`
 	// Node Group Description
@@ -1914,8 +1932,14 @@ type ClusterNodeGroupArgs struct {
 	NodeGroupName pulumi.StringPtrInput `pulumi:"nodeGroupName"`
 	// Node List See `nodes` below.
 	Nodes ClusterNodeGroupNodeArrayInput `pulumi:"nodes"`
+	// The RAM role name of the node.
+	RamRoleName pulumi.StringPtrInput `pulumi:"ramRoleName"`
+	// System disk configuration. See `systemDisk` below.
+	SystemDisk ClusterNodeGroupSystemDiskPtrInput `pulumi:"systemDisk"`
 	// Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
 	UserData pulumi.StringPtrInput `pulumi:"userData"`
+	// Whether to enable GPU splitting.
+	VirtualGpuEnabled pulumi.BoolPtrInput `pulumi:"virtualGpuEnabled"`
 	// Zone ID
 	ZoneId pulumi.StringPtrInput `pulumi:"zoneId"`
 }
@@ -1971,9 +1995,24 @@ func (o ClusterNodeGroupOutput) ToClusterNodeGroupOutputWithContext(ctx context.
 	return o
 }
 
+// Whether to enable file system mounting.
+func (o ClusterNodeGroupOutput) FileSystemMountEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroup) *bool { return v.FileSystemMountEnabled }).(pulumi.BoolPtrOutput)
+}
+
 // System Image ID
 func (o ClusterNodeGroupOutput) ImageId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *string { return v.ImageId }).(pulumi.StringPtrOutput)
+}
+
+// The name of the key pair.
+func (o ClusterNodeGroupOutput) KeyPairName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroup) *string { return v.KeyPairName }).(pulumi.StringPtrOutput)
+}
+
+// Login Password
+func (o ClusterNodeGroupOutput) LoginPassword() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroup) *string { return v.LoginPassword }).(pulumi.StringPtrOutput)
 }
 
 // Model
@@ -1996,9 +2035,24 @@ func (o ClusterNodeGroupOutput) Nodes() ClusterNodeGroupNodeArrayOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) []ClusterNodeGroupNode { return v.Nodes }).(ClusterNodeGroupNodeArrayOutput)
 }
 
+// The RAM role name of the node.
+func (o ClusterNodeGroupOutput) RamRoleName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroup) *string { return v.RamRoleName }).(pulumi.StringPtrOutput)
+}
+
+// System disk configuration. See `systemDisk` below.
+func (o ClusterNodeGroupOutput) SystemDisk() ClusterNodeGroupSystemDiskPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroup) *ClusterNodeGroupSystemDisk { return v.SystemDisk }).(ClusterNodeGroupSystemDiskPtrOutput)
+}
+
 // Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
 func (o ClusterNodeGroupOutput) UserData() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v ClusterNodeGroup) *string { return v.UserData }).(pulumi.StringPtrOutput)
+}
+
+// Whether to enable GPU splitting.
+func (o ClusterNodeGroupOutput) VirtualGpuEnabled() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroup) *bool { return v.VirtualGpuEnabled }).(pulumi.BoolPtrOutput)
 }
 
 // Zone ID
@@ -2148,6 +2202,181 @@ func (o ClusterNodeGroupNodeArrayOutput) Index(i pulumi.IntInput) ClusterNodeGro
 	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ClusterNodeGroupNode {
 		return vs[0].([]ClusterNodeGroupNode)[vs[1].(int)]
 	}).(ClusterNodeGroupNodeOutput)
+}
+
+type ClusterNodeGroupSystemDisk struct {
+	// The category of the system disk. Valid values: `cloudEssd`.
+	Category *string `pulumi:"category"`
+	// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+	PerformanceLevel *string `pulumi:"performanceLevel"`
+	// The size of the system disk, in GB.
+	Size *int `pulumi:"size"`
+}
+
+// ClusterNodeGroupSystemDiskInput is an input type that accepts ClusterNodeGroupSystemDiskArgs and ClusterNodeGroupSystemDiskOutput values.
+// You can construct a concrete instance of `ClusterNodeGroupSystemDiskInput` via:
+//
+//	ClusterNodeGroupSystemDiskArgs{...}
+type ClusterNodeGroupSystemDiskInput interface {
+	pulumi.Input
+
+	ToClusterNodeGroupSystemDiskOutput() ClusterNodeGroupSystemDiskOutput
+	ToClusterNodeGroupSystemDiskOutputWithContext(context.Context) ClusterNodeGroupSystemDiskOutput
+}
+
+type ClusterNodeGroupSystemDiskArgs struct {
+	// The category of the system disk. Valid values: `cloudEssd`.
+	Category pulumi.StringPtrInput `pulumi:"category"`
+	// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
+	// The size of the system disk, in GB.
+	Size pulumi.IntPtrInput `pulumi:"size"`
+}
+
+func (ClusterNodeGroupSystemDiskArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterNodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (i ClusterNodeGroupSystemDiskArgs) ToClusterNodeGroupSystemDiskOutput() ClusterNodeGroupSystemDiskOutput {
+	return i.ToClusterNodeGroupSystemDiskOutputWithContext(context.Background())
+}
+
+func (i ClusterNodeGroupSystemDiskArgs) ToClusterNodeGroupSystemDiskOutputWithContext(ctx context.Context) ClusterNodeGroupSystemDiskOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterNodeGroupSystemDiskOutput)
+}
+
+func (i ClusterNodeGroupSystemDiskArgs) ToClusterNodeGroupSystemDiskPtrOutput() ClusterNodeGroupSystemDiskPtrOutput {
+	return i.ToClusterNodeGroupSystemDiskPtrOutputWithContext(context.Background())
+}
+
+func (i ClusterNodeGroupSystemDiskArgs) ToClusterNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) ClusterNodeGroupSystemDiskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterNodeGroupSystemDiskOutput).ToClusterNodeGroupSystemDiskPtrOutputWithContext(ctx)
+}
+
+// ClusterNodeGroupSystemDiskPtrInput is an input type that accepts ClusterNodeGroupSystemDiskArgs, ClusterNodeGroupSystemDiskPtr and ClusterNodeGroupSystemDiskPtrOutput values.
+// You can construct a concrete instance of `ClusterNodeGroupSystemDiskPtrInput` via:
+//
+//	        ClusterNodeGroupSystemDiskArgs{...}
+//
+//	or:
+//
+//	        nil
+type ClusterNodeGroupSystemDiskPtrInput interface {
+	pulumi.Input
+
+	ToClusterNodeGroupSystemDiskPtrOutput() ClusterNodeGroupSystemDiskPtrOutput
+	ToClusterNodeGroupSystemDiskPtrOutputWithContext(context.Context) ClusterNodeGroupSystemDiskPtrOutput
+}
+
+type clusterNodeGroupSystemDiskPtrType ClusterNodeGroupSystemDiskArgs
+
+func ClusterNodeGroupSystemDiskPtr(v *ClusterNodeGroupSystemDiskArgs) ClusterNodeGroupSystemDiskPtrInput {
+	return (*clusterNodeGroupSystemDiskPtrType)(v)
+}
+
+func (*clusterNodeGroupSystemDiskPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterNodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (i *clusterNodeGroupSystemDiskPtrType) ToClusterNodeGroupSystemDiskPtrOutput() ClusterNodeGroupSystemDiskPtrOutput {
+	return i.ToClusterNodeGroupSystemDiskPtrOutputWithContext(context.Background())
+}
+
+func (i *clusterNodeGroupSystemDiskPtrType) ToClusterNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) ClusterNodeGroupSystemDiskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ClusterNodeGroupSystemDiskPtrOutput)
+}
+
+type ClusterNodeGroupSystemDiskOutput struct{ *pulumi.OutputState }
+
+func (ClusterNodeGroupSystemDiskOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ClusterNodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (o ClusterNodeGroupSystemDiskOutput) ToClusterNodeGroupSystemDiskOutput() ClusterNodeGroupSystemDiskOutput {
+	return o
+}
+
+func (o ClusterNodeGroupSystemDiskOutput) ToClusterNodeGroupSystemDiskOutputWithContext(ctx context.Context) ClusterNodeGroupSystemDiskOutput {
+	return o
+}
+
+func (o ClusterNodeGroupSystemDiskOutput) ToClusterNodeGroupSystemDiskPtrOutput() ClusterNodeGroupSystemDiskPtrOutput {
+	return o.ToClusterNodeGroupSystemDiskPtrOutputWithContext(context.Background())
+}
+
+func (o ClusterNodeGroupSystemDiskOutput) ToClusterNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) ClusterNodeGroupSystemDiskPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ClusterNodeGroupSystemDisk) *ClusterNodeGroupSystemDisk {
+		return &v
+	}).(ClusterNodeGroupSystemDiskPtrOutput)
+}
+
+// The category of the system disk. Valid values: `cloudEssd`.
+func (o ClusterNodeGroupSystemDiskOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroupSystemDisk) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+func (o ClusterNodeGroupSystemDiskOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroupSystemDisk) *string { return v.PerformanceLevel }).(pulumi.StringPtrOutput)
+}
+
+// The size of the system disk, in GB.
+func (o ClusterNodeGroupSystemDiskOutput) Size() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ClusterNodeGroupSystemDisk) *int { return v.Size }).(pulumi.IntPtrOutput)
+}
+
+type ClusterNodeGroupSystemDiskPtrOutput struct{ *pulumi.OutputState }
+
+func (ClusterNodeGroupSystemDiskPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ClusterNodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (o ClusterNodeGroupSystemDiskPtrOutput) ToClusterNodeGroupSystemDiskPtrOutput() ClusterNodeGroupSystemDiskPtrOutput {
+	return o
+}
+
+func (o ClusterNodeGroupSystemDiskPtrOutput) ToClusterNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) ClusterNodeGroupSystemDiskPtrOutput {
+	return o
+}
+
+func (o ClusterNodeGroupSystemDiskPtrOutput) Elem() ClusterNodeGroupSystemDiskOutput {
+	return o.ApplyT(func(v *ClusterNodeGroupSystemDisk) ClusterNodeGroupSystemDisk {
+		if v != nil {
+			return *v
+		}
+		var ret ClusterNodeGroupSystemDisk
+		return ret
+	}).(ClusterNodeGroupSystemDiskOutput)
+}
+
+// The category of the system disk. Valid values: `cloudEssd`.
+func (o ClusterNodeGroupSystemDiskPtrOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterNodeGroupSystemDisk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Category
+	}).(pulumi.StringPtrOutput)
+}
+
+// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+func (o ClusterNodeGroupSystemDiskPtrOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ClusterNodeGroupSystemDisk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PerformanceLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// The size of the system disk, in GB.
+func (o ClusterNodeGroupSystemDiskPtrOutput) Size() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *ClusterNodeGroupSystemDisk) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Size
+	}).(pulumi.IntPtrOutput)
 }
 
 type ExperimentPlanTemplateTemplatePipeline struct {
@@ -3750,6 +3979,181 @@ func (o NodeGroupNodeArrayOutput) Index(i pulumi.IntInput) NodeGroupNodeOutput {
 	}).(NodeGroupNodeOutput)
 }
 
+type NodeGroupSystemDisk struct {
+	// The category of the system disk. Valid values: `cloudEssd`.
+	Category *string `pulumi:"category"`
+	// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+	PerformanceLevel *string `pulumi:"performanceLevel"`
+	// The size of the system disk, in GB.
+	Size *int `pulumi:"size"`
+}
+
+// NodeGroupSystemDiskInput is an input type that accepts NodeGroupSystemDiskArgs and NodeGroupSystemDiskOutput values.
+// You can construct a concrete instance of `NodeGroupSystemDiskInput` via:
+//
+//	NodeGroupSystemDiskArgs{...}
+type NodeGroupSystemDiskInput interface {
+	pulumi.Input
+
+	ToNodeGroupSystemDiskOutput() NodeGroupSystemDiskOutput
+	ToNodeGroupSystemDiskOutputWithContext(context.Context) NodeGroupSystemDiskOutput
+}
+
+type NodeGroupSystemDiskArgs struct {
+	// The category of the system disk. Valid values: `cloudEssd`.
+	Category pulumi.StringPtrInput `pulumi:"category"`
+	// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+	PerformanceLevel pulumi.StringPtrInput `pulumi:"performanceLevel"`
+	// The size of the system disk, in GB.
+	Size pulumi.IntPtrInput `pulumi:"size"`
+}
+
+func (NodeGroupSystemDiskArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (i NodeGroupSystemDiskArgs) ToNodeGroupSystemDiskOutput() NodeGroupSystemDiskOutput {
+	return i.ToNodeGroupSystemDiskOutputWithContext(context.Background())
+}
+
+func (i NodeGroupSystemDiskArgs) ToNodeGroupSystemDiskOutputWithContext(ctx context.Context) NodeGroupSystemDiskOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NodeGroupSystemDiskOutput)
+}
+
+func (i NodeGroupSystemDiskArgs) ToNodeGroupSystemDiskPtrOutput() NodeGroupSystemDiskPtrOutput {
+	return i.ToNodeGroupSystemDiskPtrOutputWithContext(context.Background())
+}
+
+func (i NodeGroupSystemDiskArgs) ToNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) NodeGroupSystemDiskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NodeGroupSystemDiskOutput).ToNodeGroupSystemDiskPtrOutputWithContext(ctx)
+}
+
+// NodeGroupSystemDiskPtrInput is an input type that accepts NodeGroupSystemDiskArgs, NodeGroupSystemDiskPtr and NodeGroupSystemDiskPtrOutput values.
+// You can construct a concrete instance of `NodeGroupSystemDiskPtrInput` via:
+//
+//	        NodeGroupSystemDiskArgs{...}
+//
+//	or:
+//
+//	        nil
+type NodeGroupSystemDiskPtrInput interface {
+	pulumi.Input
+
+	ToNodeGroupSystemDiskPtrOutput() NodeGroupSystemDiskPtrOutput
+	ToNodeGroupSystemDiskPtrOutputWithContext(context.Context) NodeGroupSystemDiskPtrOutput
+}
+
+type nodeGroupSystemDiskPtrType NodeGroupSystemDiskArgs
+
+func NodeGroupSystemDiskPtr(v *NodeGroupSystemDiskArgs) NodeGroupSystemDiskPtrInput {
+	return (*nodeGroupSystemDiskPtrType)(v)
+}
+
+func (*nodeGroupSystemDiskPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (i *nodeGroupSystemDiskPtrType) ToNodeGroupSystemDiskPtrOutput() NodeGroupSystemDiskPtrOutput {
+	return i.ToNodeGroupSystemDiskPtrOutputWithContext(context.Background())
+}
+
+func (i *nodeGroupSystemDiskPtrType) ToNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) NodeGroupSystemDiskPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NodeGroupSystemDiskPtrOutput)
+}
+
+type NodeGroupSystemDiskOutput struct{ *pulumi.OutputState }
+
+func (NodeGroupSystemDiskOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (o NodeGroupSystemDiskOutput) ToNodeGroupSystemDiskOutput() NodeGroupSystemDiskOutput {
+	return o
+}
+
+func (o NodeGroupSystemDiskOutput) ToNodeGroupSystemDiskOutputWithContext(ctx context.Context) NodeGroupSystemDiskOutput {
+	return o
+}
+
+func (o NodeGroupSystemDiskOutput) ToNodeGroupSystemDiskPtrOutput() NodeGroupSystemDiskPtrOutput {
+	return o.ToNodeGroupSystemDiskPtrOutputWithContext(context.Background())
+}
+
+func (o NodeGroupSystemDiskOutput) ToNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) NodeGroupSystemDiskPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NodeGroupSystemDisk) *NodeGroupSystemDisk {
+		return &v
+	}).(NodeGroupSystemDiskPtrOutput)
+}
+
+// The category of the system disk. Valid values: `cloudEssd`.
+func (o NodeGroupSystemDiskOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NodeGroupSystemDisk) *string { return v.Category }).(pulumi.StringPtrOutput)
+}
+
+// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+func (o NodeGroupSystemDiskOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NodeGroupSystemDisk) *string { return v.PerformanceLevel }).(pulumi.StringPtrOutput)
+}
+
+// The size of the system disk, in GB.
+func (o NodeGroupSystemDiskOutput) Size() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v NodeGroupSystemDisk) *int { return v.Size }).(pulumi.IntPtrOutput)
+}
+
+type NodeGroupSystemDiskPtrOutput struct{ *pulumi.OutputState }
+
+func (NodeGroupSystemDiskPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NodeGroupSystemDisk)(nil)).Elem()
+}
+
+func (o NodeGroupSystemDiskPtrOutput) ToNodeGroupSystemDiskPtrOutput() NodeGroupSystemDiskPtrOutput {
+	return o
+}
+
+func (o NodeGroupSystemDiskPtrOutput) ToNodeGroupSystemDiskPtrOutputWithContext(ctx context.Context) NodeGroupSystemDiskPtrOutput {
+	return o
+}
+
+func (o NodeGroupSystemDiskPtrOutput) Elem() NodeGroupSystemDiskOutput {
+	return o.ApplyT(func(v *NodeGroupSystemDisk) NodeGroupSystemDisk {
+		if v != nil {
+			return *v
+		}
+		var ret NodeGroupSystemDisk
+		return ret
+	}).(NodeGroupSystemDiskOutput)
+}
+
+// The category of the system disk. Valid values: `cloudEssd`.
+func (o NodeGroupSystemDiskPtrOutput) Category() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NodeGroupSystemDisk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Category
+	}).(pulumi.StringPtrOutput)
+}
+
+// The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+func (o NodeGroupSystemDiskPtrOutput) PerformanceLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NodeGroupSystemDisk) *string {
+		if v == nil {
+			return nil
+		}
+		return v.PerformanceLevel
+	}).(pulumi.StringPtrOutput)
+}
+
+// The size of the system disk, in GB.
+func (o NodeGroupSystemDiskPtrOutput) Size() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *NodeGroupSystemDisk) *int {
+		if v == nil {
+			return nil
+		}
+		return v.Size
+	}).(pulumi.IntPtrOutput)
+}
+
 type NodeIpAllocationPolicy struct {
 	// Specify the cluster subnet ID based on the bond name See `bondPolicy` below.
 	BondPolicy *NodeIpAllocationPolicyBondPolicy `pulumi:"bondPolicy"`
@@ -5065,19 +5469,19 @@ func (o ResourceUserAccessParamPtrOutput) WorkspaceId() pulumi.StringPtrOutput {
 }
 
 type GetSubnetsSubnet struct {
-	// Network segment
+	// (String) Network segment
 	Cidr string `pulumi:"cidr"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// Modification time
+	// (String) Modification time
 	GmtModified string `pulumi:"gmtModified"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id string `pulumi:"id"`
-	// Error message
+	// (String) Error message
 	Message string `pulumi:"message"`
 	// Resource Group ID.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
 	Status string `pulumi:"status"`
 	// Primary key ID.
 	SubnetId string `pulumi:"subnetId"`
@@ -5085,8 +5489,8 @@ type GetSubnetsSubnet struct {
 	SubnetName string `pulumi:"subnetName"`
 	// Eflo subnet usage type, optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type string `pulumi:"type"`
 	// The Eflo VPD ID.
 	VpdId string `pulumi:"vpdId"`
@@ -5106,19 +5510,19 @@ type GetSubnetsSubnetInput interface {
 }
 
 type GetSubnetsSubnetArgs struct {
-	// Network segment
+	// (String) Network segment
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Modification time
+	// (String) Modification time
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Error message
+	// (String) Error message
 	Message pulumi.StringInput `pulumi:"message"`
 	// Resource Group ID.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Primary key ID.
 	SubnetId pulumi.StringInput `pulumi:"subnetId"`
@@ -5126,8 +5530,8 @@ type GetSubnetsSubnetArgs struct {
 	SubnetName pulumi.StringInput `pulumi:"subnetName"`
 	// Eflo subnet usage type, optional value:
 	// - General type is not filled in
-	// - OOB:OOB type
-	// - LB: LB type
+	// - `OOB`:OOB type
+	// - `LB`: LB type
 	Type pulumi.StringInput `pulumi:"type"`
 	// The Eflo VPD ID.
 	VpdId pulumi.StringInput `pulumi:"vpdId"`
@@ -5186,27 +5590,27 @@ func (o GetSubnetsSubnetOutput) ToGetSubnetsSubnetOutputWithContext(ctx context.
 	return o
 }
 
-// Network segment
+// (String) Network segment
 func (o GetSubnetsSubnetOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetSubnetsSubnetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Modification time
+// (String) Modification time
 func (o GetSubnetsSubnetOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetSubnetsSubnetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Error message
+// (String) Error message
 func (o GetSubnetsSubnetOutput) Message() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.Message }).(pulumi.StringOutput)
 }
@@ -5216,7 +5620,7 @@ func (o GetSubnetsSubnetOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
 func (o GetSubnetsSubnetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5233,8 +5637,8 @@ func (o GetSubnetsSubnetOutput) SubnetName() pulumi.StringOutput {
 
 // Eflo subnet usage type, optional value:
 // - General type is not filled in
-// - OOB:OOB type
-// - LB: LB type
+// - `OOB`:OOB type
+// - `LB`: LB type
 func (o GetSubnetsSubnetOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSubnetsSubnet) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -5270,13 +5674,13 @@ func (o GetSubnetsSubnetArrayOutput) Index(i pulumi.IntInput) GetSubnetsSubnetOu
 }
 
 type GetVpdsVpd struct {
-	// CIDR network segment
+	// (String) CIDR network segment
 	Cidr string `pulumi:"cidr"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// Modification time
+	// (String) Modification time
 	GmtModified string `pulumi:"gmtModified"`
-	// The id of the vpd.
+	// (String) The id of the vpd.
 	Id string `pulumi:"id"`
 	// The Resource group id
 	ResourceGroupId string `pulumi:"resourceGroupId"`
@@ -5300,13 +5704,13 @@ type GetVpdsVpdInput interface {
 }
 
 type GetVpdsVpdArgs struct {
-	// CIDR network segment
+	// (String) CIDR network segment
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Modification time
+	// (String) Modification time
 	GmtModified pulumi.StringInput `pulumi:"gmtModified"`
-	// The id of the vpd.
+	// (String) The id of the vpd.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Resource group id
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
@@ -5369,22 +5773,22 @@ func (o GetVpdsVpdOutput) ToGetVpdsVpdOutputWithContext(ctx context.Context) Get
 	return o
 }
 
-// CIDR network segment
+// (String) CIDR network segment
 func (o GetVpdsVpdOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpdsVpd) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetVpdsVpdOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpdsVpd) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Modification time
+// (String) Modification time
 func (o GetVpdsVpdOutput) GmtModified() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpdsVpd) string { return v.GmtModified }).(pulumi.StringOutput)
 }
 
-// The id of the vpd.
+// (String) The id of the vpd.
 func (o GetVpdsVpdOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpdsVpd) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -5460,6 +5864,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterNodeGroupArrayInput)(nil)).Elem(), ClusterNodeGroupArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterNodeGroupNodeInput)(nil)).Elem(), ClusterNodeGroupNodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ClusterNodeGroupNodeArrayInput)(nil)).Elem(), ClusterNodeGroupNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterNodeGroupSystemDiskInput)(nil)).Elem(), ClusterNodeGroupSystemDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ClusterNodeGroupSystemDiskPtrInput)(nil)).Elem(), ClusterNodeGroupSystemDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentPlanTemplateTemplatePipelineInput)(nil)).Elem(), ExperimentPlanTemplateTemplatePipelineArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentPlanTemplateTemplatePipelineArrayInput)(nil)).Elem(), ExperimentPlanTemplateTemplatePipelineArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*ExperimentPlanTemplateTemplatePipelineEnvParamsInput)(nil)).Elem(), ExperimentPlanTemplateTemplatePipelineEnvParamsArgs{})
@@ -5485,6 +5891,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeGroupIpAllocationPolicyNodePolicyBondArrayInput)(nil)).Elem(), NodeGroupIpAllocationPolicyNodePolicyBondArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeGroupNodeInput)(nil)).Elem(), NodeGroupNodeArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeGroupNodeArrayInput)(nil)).Elem(), NodeGroupNodeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NodeGroupSystemDiskInput)(nil)).Elem(), NodeGroupSystemDiskArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NodeGroupSystemDiskPtrInput)(nil)).Elem(), NodeGroupSystemDiskArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeIpAllocationPolicyInput)(nil)).Elem(), NodeIpAllocationPolicyArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeIpAllocationPolicyArrayInput)(nil)).Elem(), NodeIpAllocationPolicyArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NodeIpAllocationPolicyBondPolicyInput)(nil)).Elem(), NodeIpAllocationPolicyBondPolicyArgs{})
@@ -5537,6 +5945,8 @@ func init() {
 	pulumi.RegisterOutputType(ClusterNodeGroupArrayOutput{})
 	pulumi.RegisterOutputType(ClusterNodeGroupNodeOutput{})
 	pulumi.RegisterOutputType(ClusterNodeGroupNodeArrayOutput{})
+	pulumi.RegisterOutputType(ClusterNodeGroupSystemDiskOutput{})
+	pulumi.RegisterOutputType(ClusterNodeGroupSystemDiskPtrOutput{})
 	pulumi.RegisterOutputType(ExperimentPlanTemplateTemplatePipelineOutput{})
 	pulumi.RegisterOutputType(ExperimentPlanTemplateTemplatePipelineArrayOutput{})
 	pulumi.RegisterOutputType(ExperimentPlanTemplateTemplatePipelineEnvParamsOutput{})
@@ -5562,6 +5972,8 @@ func init() {
 	pulumi.RegisterOutputType(NodeGroupIpAllocationPolicyNodePolicyBondArrayOutput{})
 	pulumi.RegisterOutputType(NodeGroupNodeOutput{})
 	pulumi.RegisterOutputType(NodeGroupNodeArrayOutput{})
+	pulumi.RegisterOutputType(NodeGroupSystemDiskOutput{})
+	pulumi.RegisterOutputType(NodeGroupSystemDiskPtrOutput{})
 	pulumi.RegisterOutputType(NodeIpAllocationPolicyOutput{})
 	pulumi.RegisterOutputType(NodeIpAllocationPolicyArrayOutput{})
 	pulumi.RegisterOutputType(NodeIpAllocationPolicyBondPolicyOutput{})

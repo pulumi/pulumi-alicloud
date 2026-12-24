@@ -56,7 +56,7 @@ class GetMainVersionsResult:
     @pulumi.getter(name="emrVersion")
     def emr_version(self) -> Optional[_builtins.str]:
         """
-        The version of the emr cluster instance.
+        (String) The version of the emr cluster instance.
         """
         return pulumi.get(self, "emr_version")
 
@@ -72,7 +72,7 @@ class GetMainVersionsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of emr instance types IDs.
+        (List) A list of emr instance types IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetMainVersionsResult:
     @pulumi.getter(name="mainVersions")
     def main_versions(self) -> Sequence['outputs.GetMainVersionsMainVersionResult']:
         """
-        A list of versions of the emr cluster instance. Each element contains the following attributes:
+        A list of versions of the emr cluster instance.
         """
         return pulumi.get(self, "main_versions")
 
@@ -112,7 +112,7 @@ def get_main_versions(cluster_types: Optional[Sequence[_builtins.str]] = None,
     The `emr_get_main_versions` data source provides a collection of emr
     main versions available in Alibaba Cloud account when create a emr cluster.
 
-    > **NOTE:** Available in 1.59.0+
+    > **NOTE:** Available since v1.59.0+.
 
     ## Example Usage
 
@@ -157,7 +157,7 @@ def get_main_versions_output(cluster_types: pulumi.Input[Optional[Sequence[pulum
     The `emr_get_main_versions` data source provides a collection of emr
     main versions available in Alibaba Cloud account when create a emr cluster.
 
-    > **NOTE:** Available in 1.59.0+
+    > **NOTE:** Available since v1.59.0+.
 
     ## Example Usage
 

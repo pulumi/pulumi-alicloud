@@ -17,12 +17,12 @@ public final class ProjectMemberRole {
      */
     private @Nullable String code;
     /**
-     * @return project role name
+     * @return (String) project role name
      * 
      */
     private @Nullable String name;
     /**
-     * @return project role type
+     * @return (String) project role type
      * 
      */
     private @Nullable String type;
@@ -36,14 +36,14 @@ public final class ProjectMemberRole {
         return Optional.ofNullable(this.code);
     }
     /**
-     * @return project role name
+     * @return (String) project role name
      * 
      */
     public Optional<String> name() {
         return Optional.ofNullable(this.name);
     }
     /**
-     * @return project role type
+     * @return (String) project role type
      * 
      */
     public Optional<String> type() {

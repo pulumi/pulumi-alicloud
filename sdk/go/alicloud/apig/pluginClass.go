@@ -79,7 +79,7 @@ type PluginClass struct {
 	Alias pulumi.StringPtrOutput `pulumi:"alias"`
 	// The description of the plugin class, which introduces the main functions of the plugin.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The document of the plugin class, which describes the functions and usage of the plugin in detail.
+	// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
 	Document pulumi.StringOutput `pulumi:"document"`
 	// The execution priority of the plugin. The larger the value, the higher the priority. The value must be greater than `0`.
 	ExecutePriority pulumi.IntOutput `pulumi:"executePriority"`
@@ -91,14 +91,14 @@ type PluginClass struct {
 	ExecuteStage pulumi.StringOutput `pulumi:"executeStage"`
 	// The name of the plugin class.
 	PluginClassName pulumi.StringOutput `pulumi:"pluginClassName"`
-	// The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+	// (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
 	// - `Success`: The plugin class is published successfully.
 	// - `Failed`: The plugin class fails to be published.
 	// - `Publishing`: The plugin class is being published.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The minimum gateway version supported by the plugin.
 	SupportedMinGatewayVersion pulumi.StringPtrOutput `pulumi:"supportedMinGatewayVersion"`
-	// The type of the plugin class. Valid values:
+	// (String) The type of the plugin class. Valid values:
 	// - `Auth`: The authentication and authorization plugin.
 	// - `FlowControl`: The traffic control plugin.
 	// - `FlowObservation`: The traffic observation plugin.
@@ -174,7 +174,7 @@ type pluginClassState struct {
 	Alias *string `pulumi:"alias"`
 	// The description of the plugin class, which introduces the main functions of the plugin.
 	Description *string `pulumi:"description"`
-	// The document of the plugin class, which describes the functions and usage of the plugin in detail.
+	// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
 	Document *string `pulumi:"document"`
 	// The execution priority of the plugin. The larger the value, the higher the priority. The value must be greater than `0`.
 	ExecutePriority *int `pulumi:"executePriority"`
@@ -186,14 +186,14 @@ type pluginClassState struct {
 	ExecuteStage *string `pulumi:"executeStage"`
 	// The name of the plugin class.
 	PluginClassName *string `pulumi:"pluginClassName"`
-	// The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+	// (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
 	// - `Success`: The plugin class is published successfully.
 	// - `Failed`: The plugin class fails to be published.
 	// - `Publishing`: The plugin class is being published.
 	Status *string `pulumi:"status"`
 	// The minimum gateway version supported by the plugin.
 	SupportedMinGatewayVersion *string `pulumi:"supportedMinGatewayVersion"`
-	// The type of the plugin class. Valid values:
+	// (String) The type of the plugin class. Valid values:
 	// - `Auth`: The authentication and authorization plugin.
 	// - `FlowControl`: The traffic control plugin.
 	// - `FlowObservation`: The traffic observation plugin.
@@ -216,7 +216,7 @@ type PluginClassState struct {
 	Alias pulumi.StringPtrInput
 	// The description of the plugin class, which introduces the main functions of the plugin.
 	Description pulumi.StringPtrInput
-	// The document of the plugin class, which describes the functions and usage of the plugin in detail.
+	// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
 	Document pulumi.StringPtrInput
 	// The execution priority of the plugin. The larger the value, the higher the priority. The value must be greater than `0`.
 	ExecutePriority pulumi.IntPtrInput
@@ -228,14 +228,14 @@ type PluginClassState struct {
 	ExecuteStage pulumi.StringPtrInput
 	// The name of the plugin class.
 	PluginClassName pulumi.StringPtrInput
-	// The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+	// (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
 	// - `Success`: The plugin class is published successfully.
 	// - `Failed`: The plugin class fails to be published.
 	// - `Publishing`: The plugin class is being published.
 	Status pulumi.StringPtrInput
 	// The minimum gateway version supported by the plugin.
 	SupportedMinGatewayVersion pulumi.StringPtrInput
-	// The type of the plugin class. Valid values:
+	// (String) The type of the plugin class. Valid values:
 	// - `Auth`: The authentication and authorization plugin.
 	// - `FlowControl`: The traffic control plugin.
 	// - `FlowObservation`: The traffic observation plugin.
@@ -415,7 +415,7 @@ func (o PluginClassOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluginClass) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The document of the plugin class, which describes the functions and usage of the plugin in detail.
+// (String) The document of the plugin class, which describes the functions and usage of the plugin in detail.
 func (o PluginClassOutput) Document() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluginClass) pulumi.StringOutput { return v.Document }).(pulumi.StringOutput)
 }
@@ -439,7 +439,7 @@ func (o PluginClassOutput) PluginClassName() pulumi.StringOutput {
 	return o.ApplyT(func(v *PluginClass) pulumi.StringOutput { return v.PluginClassName }).(pulumi.StringOutput)
 }
 
-// The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
+// (String) The publish status of the plugin class. Only a plugin class in the `Success` status can be installed. Valid values:
 // - `Success`: The plugin class is published successfully.
 // - `Failed`: The plugin class fails to be published.
 // - `Publishing`: The plugin class is being published.
@@ -452,7 +452,7 @@ func (o PluginClassOutput) SupportedMinGatewayVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *PluginClass) pulumi.StringPtrOutput { return v.SupportedMinGatewayVersion }).(pulumi.StringPtrOutput)
 }
 
-// The type of the plugin class. Valid values:
+// (String) The type of the plugin class. Valid values:
 // - `Auth`: The authentication and authorization plugin.
 // - `FlowControl`: The traffic control plugin.
 // - `FlowObservation`: The traffic observation plugin.

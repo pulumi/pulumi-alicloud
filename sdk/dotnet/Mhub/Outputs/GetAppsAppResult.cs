@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Mhub.Outputs
     public sealed class GetAppsAppResult
     {
         /// <summary>
-        /// Application AppKey, which uniquely identifies an application when requested by the interface
+        /// (String) Application AppKey, which uniquely identifies an application when requested by the interface
         /// </summary>
         public readonly string AppKey;
         /// <summary>
-        /// The Name of the App.
+        /// (String) The Name of the App.
         /// </summary>
         public readonly string AppName;
         /// <summary>
-        /// iOS application ID. Required when creating an iOS app. **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// (String) iOS application ID. Required when creating an iOS app.
         /// </summary>
         public readonly string BundleId;
         /// <summary>
-        /// The CreateTime of the App.
+        /// (String) The CreateTime of the App.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Base64 string of picture.
+        /// (String) Base64 string of picture.
         /// </summary>
         public readonly string EncodedIcon;
         /// <summary>
-        /// The ID of the App.
+        /// (String) The ID of the App.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
+        /// (String) The Industry ID of the app. For information about Industry and how to use it, MHUB[Industry](https://help.aliyun.com/document_detail/201638.html).
         /// </summary>
         public readonly string IndustryId;
         /// <summary>
-        /// Android App package name.  **NOTE:** Either `BundleId` or `PackageName` must be set.
+        /// (String) Android App package name.
         /// </summary>
         public readonly string PackageName;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Mhub.Outputs
         /// </summary>
         public readonly string ProductId;
         /// <summary>
-        /// The type of the App. Valid values: `Android` and `iOS`.
+        /// (String) The type of the App. Valid values: `Android` and `iOS`.
         /// </summary>
         public readonly string Type;
 

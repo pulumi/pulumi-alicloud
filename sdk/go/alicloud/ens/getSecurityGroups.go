@@ -79,15 +79,15 @@ type GetSecurityGroupsResult struct {
 	Groups []GetSecurityGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Security Group IDs.
+	// (List) A list of Security Group IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Security Group names.
+	// (List) A list of Security Group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the Security Group.
+	// (String) The ID of the Security Group.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
-	// Security group name.
+	// (String) Security group name.
 	SecurityGroupName *string `pulumi:"securityGroupName"`
 }
 
@@ -145,7 +145,7 @@ func (o GetSecurityGroupsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Security Group IDs.
+// (List) A list of Security Group IDs.
 func (o GetSecurityGroupsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -154,7 +154,7 @@ func (o GetSecurityGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Security Group names.
+// (List) A list of Security Group names.
 func (o GetSecurityGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -163,12 +163,12 @@ func (o GetSecurityGroupsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Security Group.
+// (String) The ID of the Security Group.
 func (o GetSecurityGroupsResultOutput) SecurityGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *string { return v.SecurityGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Security group name.
+// (String) Security group name.
 func (o GetSecurityGroupsResultOutput) SecurityGroupName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecurityGroupsResult) *string { return v.SecurityGroupName }).(pulumi.StringPtrOutput)
 }

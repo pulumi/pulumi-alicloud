@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.kvcachestoreKvCache
         public Output<int> Capacity { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the instance (ISO 8601).
+        /// (String) The creation time of the instance (ISO 8601).
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.kvcachestoreKvCache
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+        /// (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.kvcachestoreKvCache
         public Input<int>? Capacity { get; set; }
 
         /// <summary>
-        /// The creation time of the instance (ISO 8601).
+        /// (String) The creation time of the instance (ISO 8601).
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.kvcachestoreKvCache
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+        /// (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

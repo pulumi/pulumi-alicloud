@@ -10,6 +10,11 @@ export type AssociatedRule = import("./associatedRule").AssociatedRule;
 export const AssociatedRule: typeof import("./associatedRule").AssociatedRule = null as any;
 utilities.lazyLoad(exports, ["AssociatedRule"], () => require("./associatedRule"));
 
+export { CreatedByArgs, CreatedByState } from "./createdBy";
+export type CreatedBy = import("./createdBy").CreatedBy;
+export const CreatedBy: typeof import("./createdBy").CreatedBy = null as any;
+utilities.lazyLoad(exports, ["CreatedBy"], () => require("./createdBy"));
+
 export { GetMetaTagsArgs, GetMetaTagsResult, GetMetaTagsOutputArgs } from "./getMetaTags";
 export const getMetaTags: typeof import("./getMetaTags").getMetaTags = null as any;
 export const getMetaTagsOutput: typeof import("./getMetaTags").getMetaTagsOutput = null as any;
@@ -37,6 +42,8 @@ const _module = {
         switch (type) {
             case "alicloud:tag/associatedRule:AssociatedRule":
                 return new AssociatedRule(name, <any>undefined, { urn })
+            case "alicloud:tag/createdBy:CreatedBy":
+                return new CreatedBy(name, <any>undefined, { urn })
             case "alicloud:tag/metaTag:MetaTag":
                 return new MetaTag(name, <any>undefined, { urn })
             case "alicloud:tag/policy:Policy":
@@ -49,6 +56,7 @@ const _module = {
     },
 };
 pulumi.runtime.registerResourceModule("alicloud", "tag/associatedRule", _module)
+pulumi.runtime.registerResourceModule("alicloud", "tag/createdBy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "tag/metaTag", _module)
 pulumi.runtime.registerResourceModule("alicloud", "tag/policy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "tag/policyAttachment", _module)

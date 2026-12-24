@@ -14,54 +14,56 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlarmContactsContactResult
     {
         /// <summary>
-        /// The name of the alarm contact.
+        /// (String) The name of the alarm contact.
         /// </summary>
         public readonly string AlarmContactName;
         /// <summary>
-        /// The TradeManager ID of the alarm contact.
+        /// (String) The TradeManager ID of the alarm contact.
         /// </summary>
         public readonly string ChannelsAliim;
         /// <summary>
-        /// The webhook URL of the DingTalk chatbot.
+        /// (String) The webhook URL of the DingTalk chatbot.
         /// </summary>
         public readonly string ChannelsDingWebHook;
         /// <summary>
-        /// The email address of the alarm contact.
+        /// (String) The email address of the alarm contact.
         /// </summary>
         public readonly string ChannelsMail;
         /// <summary>
-        /// The phone number of the alarm contact.
+        /// (String) The phone number of the alarm contact.
         /// </summary>
         public readonly string ChannelsSms;
         /// <summary>
-        /// Indicates whether the TradeManager ID is valid.
+        /// (String) Indicates whether the TradeManager ID is valid.
         /// </summary>
         public readonly string ChannelsStateAliim;
         /// <summary>
-        /// Indicates whether the DingTalk chatbot is normal.
+        /// (String) Indicates whether the DingTalk chatbot is normal.
         /// </summary>
         public readonly string ChannelsStateDingWebHook;
         /// <summary>
-        /// The status of the email address.
+        /// (String) The status of the email address.
         /// </summary>
         public readonly string ChannelsStateMail;
         /// <summary>
-        /// The status of the phone number.
-        /// * `Lang` - The language type of the alarm.
+        /// (String) The status of the phone number.
         /// </summary>
         public readonly string ChannelsStatusSms;
         /// <summary>
-        /// The alert groups to which the alarm contact is added.
+        /// (List) The alert groups to which the alarm contact is added.
         /// </summary>
         public readonly ImmutableArray<string> ContactGroups;
         /// <summary>
-        /// The description of the alarm contact.
+        /// (String) The description of the alarm contact.
         /// </summary>
         public readonly string Describe;
         /// <summary>
-        /// The ID of the alarm contact.
+        /// (String) The ID of the alarm contact.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (String) The language type of the alarm.
+        /// </summary>
         public readonly string Lang;
 
         [OutputConstructor]

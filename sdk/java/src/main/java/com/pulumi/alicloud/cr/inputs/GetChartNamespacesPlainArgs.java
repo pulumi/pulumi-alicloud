@@ -17,14 +17,14 @@ public final class GetChartNamespacesPlainArgs extends com.pulumi.resources.Invo
     public static final GetChartNamespacesPlainArgs Empty = new GetChartNamespacesPlainArgs();
 
     /**
-     * A list of matched Container Registry Enterprise Edition namespaces.
+     * A list of Chart Namespace IDs.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of matched Container Registry Enterprise Edition namespaces.
+     * @return A list of Chart Namespace IDs.
      * 
      */
     public Optional<List<String>> ids() {
@@ -104,7 +104,7 @@ public final class GetChartNamespacesPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param ids A list of matched Container Registry Enterprise Edition namespaces.
+         * @param ids A list of Chart Namespace IDs.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class GetChartNamespacesPlainArgs extends com.pulumi.resources.Invo
         }
 
         /**
-         * @param ids A list of matched Container Registry Enterprise Edition namespaces.
+         * @param ids A list of Chart Namespace IDs.
          * 
          * @return builder
          * 

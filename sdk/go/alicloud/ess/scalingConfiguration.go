@@ -162,7 +162,7 @@ type ScalingConfiguration struct {
 
 	// Whether active current scaling configuration in the specified scaling group. Default to `false`.
 	Active pulumi.BoolOutput `pulumi:"active"`
-	// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+	// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
 	CreditSpecification pulumi.StringPtrOutput `pulumi:"creditSpecification"`
 	// You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `customPriorities` below for details.
 	CustomPriorities ScalingConfigurationCustomPriorityArrayOutput `pulumi:"customPriorities"`
@@ -170,21 +170,21 @@ type ScalingConfiguration struct {
 	DataDisks ScalingConfigurationDataDiskArrayOutput `pulumi:"dataDisks"`
 	// The ID of the dedicated host cluster.
 	DedicatedHostClusterId pulumi.StringPtrOutput `pulumi:"dedicatedHostClusterId"`
-	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
 	DeletionProtection pulumi.BoolPtrOutput `pulumi:"deletionProtection"`
 	// Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
 	Enable pulumi.BoolPtrOutput `pulumi:"enable"`
-	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
 	ForceDelete pulumi.BoolPtrOutput `pulumi:"forceDelete"`
 	// Hostname of an ECS instance.
 	HostName pulumi.StringPtrOutput `pulumi:"hostName"`
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
 	HttpEndpoint pulumi.StringPtrOutput `pulumi:"httpEndpoint"`
 	// ID of an image file, indicating the image resource selected when an instance is enabled.
 	ImageId pulumi.StringPtrOutput `pulumi:"imageId"`
 	// Name of an image file, indicating the image resource selected when an instance is enabled.
 	ImageName pulumi.StringPtrOutput `pulumi:"imageName"`
-	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
 	ImageOptionsLoginAsNonRoot pulumi.BoolPtrOutput `pulumi:"imageOptionsLoginAsNonRoot"`
 	// The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
 	InstanceDescription pulumi.StringPtrOutput `pulumi:"instanceDescription"`
@@ -192,17 +192,17 @@ type ScalingConfiguration struct {
 	//
 	// Deprecated: Field 'instance_ids' has been deprecated from provider version 1.6.0. New resource 'alicloud_ess_attachment' replaces it.
 	InstanceIds pulumi.StringArrayOutput `pulumi:"instanceIds"`
-	// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+	// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
 	InstanceName pulumi.StringPtrOutput `pulumi:"instanceName"`
 	// intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instancePatternInfo` below for details.
 	InstancePatternInfos ScalingConfigurationInstancePatternInfoArrayOutput `pulumi:"instancePatternInfos"`
-	// Resource type of an ECS instance.
+	// Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
 	InstanceType pulumi.StringPtrOutput `pulumi:"instanceType"`
-	// specify the weight of instance type.  See `instanceTypeOverride` below for details.
+	// specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
 	InstanceTypeOverrides ScalingConfigurationInstanceTypeOverrideArrayOutput `pulumi:"instanceTypeOverrides"`
-	// Resource types of an ECS instance.
+	// Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
 	InstanceTypes pulumi.StringArrayOutput `pulumi:"instanceTypes"`
-	// Network billing type, Values: PayByBandwidth or PayByTraffic.
+	// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringOutput `pulumi:"internetChargeType"`
 	// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
 	InternetMaxBandwidthIn pulumi.IntPtrOutput `pulumi:"internetMaxBandwidthIn"`
@@ -212,7 +212,7 @@ type ScalingConfiguration struct {
 	//
 	// Deprecated: Attribute ioOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.
 	IoOptimized pulumi.StringPtrOutput `pulumi:"ioOptimized"`
-	// Whether to use outdated instance type. Default to false.
+	// Whether to use outdated instance type. Default to `false`.
 	IsOutdated pulumi.BoolPtrOutput `pulumi:"isOutdated"`
 	// The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
 	KeyName pulumi.StringPtrOutput `pulumi:"keyName"`
@@ -220,19 +220,19 @@ type ScalingConfiguration struct {
 	KmsEncryptedPassword pulumi.StringPtrOutput `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a db account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapOutput `pulumi:"kmsEncryptionContext"`
-	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
 	NetworkInterfaces ScalingConfigurationNetworkInterfaceArrayOutput `pulumi:"networkInterfaces"`
-	// Indicates whether to overwrite the existing data. Default to false.
+	// Indicates whether to overwrite the existing data. Default to `false`.
 	Override pulumi.BoolPtrOutput `pulumi:"override"`
 	// The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
 	Password pulumi.StringPtrOutput `pulumi:"password"`
-	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
 	PasswordInherit pulumi.BoolPtrOutput `pulumi:"passwordInherit"`
 	// ID of resource group.
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
 	ResourcePoolOptionsPrivatePoolIds pulumi.StringArrayOutput `pulumi:"resourcePoolOptionsPrivatePoolIds"`
-	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
 	ResourcePoolOptionsPrivatePoolTags ScalingConfigurationResourcePoolOptionsPrivatePoolTagArrayOutput `pulumi:"resourcePoolOptionsPrivatePoolTags"`
 	// The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
 	// - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
@@ -260,46 +260,50 @@ type ScalingConfiguration struct {
 	ScalingConfigurationName pulumi.StringOutput `pulumi:"scalingConfigurationName"`
 	// ID of the scaling group of a scaling configuration.
 	ScalingGroupId pulumi.StringOutput `pulumi:"scalingGroupId"`
-	// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+	// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
 	SecurityEnhancementStrategy pulumi.StringPtrOutput `pulumi:"securityEnhancementStrategy"`
 	// ID of the security group used to create new instance. It is conflict with `securityGroupIds`.
 	SecurityGroupId pulumi.StringPtrOutput `pulumi:"securityGroupId"`
 	// List IDs of the security group used to create new instances. It is conflict with `securityGroupId`.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
-	// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+	// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
 	SpotDuration pulumi.IntPtrOutput `pulumi:"spotDuration"`
 	// Sets the maximum price hourly for instance types. See `spotPriceLimit` below for details.
 	SpotPriceLimits ScalingConfigurationSpotPriceLimitArrayOutput `pulumi:"spotPriceLimits"`
 	// The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
 	SpotStrategy pulumi.StringPtrOutput `pulumi:"spotStrategy"`
-	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
 	Substitute pulumi.StringOutput `pulumi:"substitute"`
 	// The id of auto snapshot policy for system disk.
 	SystemDiskAutoSnapshotPolicyId pulumi.StringPtrOutput `pulumi:"systemDiskAutoSnapshotPolicyId"`
-	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
 	SystemDiskCategory pulumi.StringPtrOutput `pulumi:"systemDiskCategory"`
 	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	SystemDiskDescription pulumi.StringPtrOutput `pulumi:"systemDiskDescription"`
-	// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+	// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
 	SystemDiskEncryptAlgorithm pulumi.StringPtrOutput `pulumi:"systemDiskEncryptAlgorithm"`
 	// Whether to encrypt the system disk.
 	SystemDiskEncrypted pulumi.BoolPtrOutput `pulumi:"systemDiskEncrypted"`
 	// The ID of the KMS key that you want to use to encrypt the system disk.
 	SystemDiskKmsKeyId pulumi.StringPtrOutput `pulumi:"systemDiskKmsKeyId"`
-	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 	SystemDiskName pulumi.StringPtrOutput `pulumi:"systemDiskName"`
 	// The performance level of the ESSD used as the system disk.
 	SystemDiskPerformanceLevel pulumi.StringPtrOutput `pulumi:"systemDiskPerformanceLevel"`
 	// IOPS measures the number of read and write operations that an EBS device can process per second.
 	SystemDiskProvisionedIops pulumi.IntPtrOutput `pulumi:"systemDiskProvisionedIops"`
-	// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+	// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
 	SystemDiskSize pulumi.IntPtrOutput `pulumi:"systemDiskSize"`
 	// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
 	// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+	//
+	// > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
-	UserData pulumi.StringPtrOutput `pulumi:"userData"`
+	//
+	// > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
+	UserData pulumi.StringOutput `pulumi:"userData"`
 }
 
 // NewScalingConfiguration registers a new resource with the given unique name, arguments, and options.
@@ -337,7 +341,7 @@ func GetScalingConfiguration(ctx *pulumi.Context,
 type scalingConfigurationState struct {
 	// Whether active current scaling configuration in the specified scaling group. Default to `false`.
 	Active *bool `pulumi:"active"`
-	// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+	// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
 	CreditSpecification *string `pulumi:"creditSpecification"`
 	// You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `customPriorities` below for details.
 	CustomPriorities []ScalingConfigurationCustomPriority `pulumi:"customPriorities"`
@@ -345,21 +349,21 @@ type scalingConfigurationState struct {
 	DataDisks []ScalingConfigurationDataDisk `pulumi:"dataDisks"`
 	// The ID of the dedicated host cluster.
 	DedicatedHostClusterId *string `pulumi:"dedicatedHostClusterId"`
-	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
 	Enable *bool `pulumi:"enable"`
-	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
 	ForceDelete *bool `pulumi:"forceDelete"`
 	// Hostname of an ECS instance.
 	HostName *string `pulumi:"hostName"`
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
 	HttpEndpoint *string `pulumi:"httpEndpoint"`
 	// ID of an image file, indicating the image resource selected when an instance is enabled.
 	ImageId *string `pulumi:"imageId"`
 	// Name of an image file, indicating the image resource selected when an instance is enabled.
 	ImageName *string `pulumi:"imageName"`
-	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
 	ImageOptionsLoginAsNonRoot *bool `pulumi:"imageOptionsLoginAsNonRoot"`
 	// The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
 	InstanceDescription *string `pulumi:"instanceDescription"`
@@ -367,17 +371,17 @@ type scalingConfigurationState struct {
 	//
 	// Deprecated: Field 'instance_ids' has been deprecated from provider version 1.6.0. New resource 'alicloud_ess_attachment' replaces it.
 	InstanceIds []string `pulumi:"instanceIds"`
-	// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+	// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
 	InstanceName *string `pulumi:"instanceName"`
 	// intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instancePatternInfo` below for details.
 	InstancePatternInfos []ScalingConfigurationInstancePatternInfo `pulumi:"instancePatternInfos"`
-	// Resource type of an ECS instance.
+	// Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
 	InstanceType *string `pulumi:"instanceType"`
-	// specify the weight of instance type.  See `instanceTypeOverride` below for details.
+	// specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
 	InstanceTypeOverrides []ScalingConfigurationInstanceTypeOverride `pulumi:"instanceTypeOverrides"`
-	// Resource types of an ECS instance.
+	// Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
 	InstanceTypes []string `pulumi:"instanceTypes"`
-	// Network billing type, Values: PayByBandwidth or PayByTraffic.
+	// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
 	InternetMaxBandwidthIn *int `pulumi:"internetMaxBandwidthIn"`
@@ -387,7 +391,7 @@ type scalingConfigurationState struct {
 	//
 	// Deprecated: Attribute ioOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.
 	IoOptimized *string `pulumi:"ioOptimized"`
-	// Whether to use outdated instance type. Default to false.
+	// Whether to use outdated instance type. Default to `false`.
 	IsOutdated *bool `pulumi:"isOutdated"`
 	// The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
 	KeyName *string `pulumi:"keyName"`
@@ -395,19 +399,19 @@ type scalingConfigurationState struct {
 	KmsEncryptedPassword *string `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a db account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext map[string]string `pulumi:"kmsEncryptionContext"`
-	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
 	NetworkInterfaces []ScalingConfigurationNetworkInterface `pulumi:"networkInterfaces"`
-	// Indicates whether to overwrite the existing data. Default to false.
+	// Indicates whether to overwrite the existing data. Default to `false`.
 	Override *bool `pulumi:"override"`
 	// The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
 	Password *string `pulumi:"password"`
-	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
 	PasswordInherit *bool `pulumi:"passwordInherit"`
 	// ID of resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
 	ResourcePoolOptionsPrivatePoolIds []string `pulumi:"resourcePoolOptionsPrivatePoolIds"`
-	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
 	ResourcePoolOptionsPrivatePoolTags []ScalingConfigurationResourcePoolOptionsPrivatePoolTag `pulumi:"resourcePoolOptionsPrivatePoolTags"`
 	// The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
 	// - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
@@ -435,52 +439,56 @@ type scalingConfigurationState struct {
 	ScalingConfigurationName *string `pulumi:"scalingConfigurationName"`
 	// ID of the scaling group of a scaling configuration.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
-	// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+	// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
 	SecurityEnhancementStrategy *string `pulumi:"securityEnhancementStrategy"`
 	// ID of the security group used to create new instance. It is conflict with `securityGroupIds`.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// List IDs of the security group used to create new instances. It is conflict with `securityGroupId`.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+	// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
 	SpotDuration *int `pulumi:"spotDuration"`
 	// Sets the maximum price hourly for instance types. See `spotPriceLimit` below for details.
 	SpotPriceLimits []ScalingConfigurationSpotPriceLimit `pulumi:"spotPriceLimits"`
 	// The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
 	SpotStrategy *string `pulumi:"spotStrategy"`
-	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
 	Substitute *string `pulumi:"substitute"`
 	// The id of auto snapshot policy for system disk.
 	SystemDiskAutoSnapshotPolicyId *string `pulumi:"systemDiskAutoSnapshotPolicyId"`
-	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
 	SystemDiskCategory *string `pulumi:"systemDiskCategory"`
 	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	SystemDiskDescription *string `pulumi:"systemDiskDescription"`
-	// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+	// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
 	SystemDiskEncryptAlgorithm *string `pulumi:"systemDiskEncryptAlgorithm"`
 	// Whether to encrypt the system disk.
 	SystemDiskEncrypted *bool `pulumi:"systemDiskEncrypted"`
 	// The ID of the KMS key that you want to use to encrypt the system disk.
 	SystemDiskKmsKeyId *string `pulumi:"systemDiskKmsKeyId"`
-	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 	SystemDiskName *string `pulumi:"systemDiskName"`
 	// The performance level of the ESSD used as the system disk.
 	SystemDiskPerformanceLevel *string `pulumi:"systemDiskPerformanceLevel"`
 	// IOPS measures the number of read and write operations that an EBS device can process per second.
 	SystemDiskProvisionedIops *int `pulumi:"systemDiskProvisionedIops"`
-	// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+	// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
 	SystemDiskSize *int `pulumi:"systemDiskSize"`
 	// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
 	// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+	//
+	// > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
 	Tags map[string]string `pulumi:"tags"`
 	// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+	//
+	// > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
 	UserData *string `pulumi:"userData"`
 }
 
 type ScalingConfigurationState struct {
 	// Whether active current scaling configuration in the specified scaling group. Default to `false`.
 	Active pulumi.BoolPtrInput
-	// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+	// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
 	CreditSpecification pulumi.StringPtrInput
 	// You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `customPriorities` below for details.
 	CustomPriorities ScalingConfigurationCustomPriorityArrayInput
@@ -488,21 +496,21 @@ type ScalingConfigurationState struct {
 	DataDisks ScalingConfigurationDataDiskArrayInput
 	// The ID of the dedicated host cluster.
 	DedicatedHostClusterId pulumi.StringPtrInput
-	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
 	DeletionProtection pulumi.BoolPtrInput
 	// Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
 	Enable pulumi.BoolPtrInput
-	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
 	ForceDelete pulumi.BoolPtrInput
 	// Hostname of an ECS instance.
 	HostName pulumi.StringPtrInput
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
 	HttpEndpoint pulumi.StringPtrInput
 	// ID of an image file, indicating the image resource selected when an instance is enabled.
 	ImageId pulumi.StringPtrInput
 	// Name of an image file, indicating the image resource selected when an instance is enabled.
 	ImageName pulumi.StringPtrInput
-	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
 	ImageOptionsLoginAsNonRoot pulumi.BoolPtrInput
 	// The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
 	InstanceDescription pulumi.StringPtrInput
@@ -510,17 +518,17 @@ type ScalingConfigurationState struct {
 	//
 	// Deprecated: Field 'instance_ids' has been deprecated from provider version 1.6.0. New resource 'alicloud_ess_attachment' replaces it.
 	InstanceIds pulumi.StringArrayInput
-	// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+	// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
 	InstanceName pulumi.StringPtrInput
 	// intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instancePatternInfo` below for details.
 	InstancePatternInfos ScalingConfigurationInstancePatternInfoArrayInput
-	// Resource type of an ECS instance.
+	// Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
 	InstanceType pulumi.StringPtrInput
-	// specify the weight of instance type.  See `instanceTypeOverride` below for details.
+	// specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
 	InstanceTypeOverrides ScalingConfigurationInstanceTypeOverrideArrayInput
-	// Resource types of an ECS instance.
+	// Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
 	InstanceTypes pulumi.StringArrayInput
-	// Network billing type, Values: PayByBandwidth or PayByTraffic.
+	// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
 	// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
 	InternetMaxBandwidthIn pulumi.IntPtrInput
@@ -530,7 +538,7 @@ type ScalingConfigurationState struct {
 	//
 	// Deprecated: Attribute ioOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.
 	IoOptimized pulumi.StringPtrInput
-	// Whether to use outdated instance type. Default to false.
+	// Whether to use outdated instance type. Default to `false`.
 	IsOutdated pulumi.BoolPtrInput
 	// The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
 	KeyName pulumi.StringPtrInput
@@ -538,19 +546,19 @@ type ScalingConfigurationState struct {
 	KmsEncryptedPassword pulumi.StringPtrInput
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a db account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapInput
-	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
 	NetworkInterfaces ScalingConfigurationNetworkInterfaceArrayInput
-	// Indicates whether to overwrite the existing data. Default to false.
+	// Indicates whether to overwrite the existing data. Default to `false`.
 	Override pulumi.BoolPtrInput
 	// The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
 	Password pulumi.StringPtrInput
-	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
 	PasswordInherit pulumi.BoolPtrInput
 	// ID of resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
 	ResourcePoolOptionsPrivatePoolIds pulumi.StringArrayInput
-	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
 	ResourcePoolOptionsPrivatePoolTags ScalingConfigurationResourcePoolOptionsPrivatePoolTagArrayInput
 	// The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
 	// - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
@@ -578,45 +586,49 @@ type ScalingConfigurationState struct {
 	ScalingConfigurationName pulumi.StringPtrInput
 	// ID of the scaling group of a scaling configuration.
 	ScalingGroupId pulumi.StringPtrInput
-	// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+	// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
 	SecurityEnhancementStrategy pulumi.StringPtrInput
 	// ID of the security group used to create new instance. It is conflict with `securityGroupIds`.
 	SecurityGroupId pulumi.StringPtrInput
 	// List IDs of the security group used to create new instances. It is conflict with `securityGroupId`.
 	SecurityGroupIds pulumi.StringArrayInput
-	// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+	// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
 	SpotDuration pulumi.IntPtrInput
 	// Sets the maximum price hourly for instance types. See `spotPriceLimit` below for details.
 	SpotPriceLimits ScalingConfigurationSpotPriceLimitArrayInput
 	// The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
 	SpotStrategy pulumi.StringPtrInput
-	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
 	Substitute pulumi.StringPtrInput
 	// The id of auto snapshot policy for system disk.
 	SystemDiskAutoSnapshotPolicyId pulumi.StringPtrInput
-	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
 	SystemDiskCategory pulumi.StringPtrInput
 	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	SystemDiskDescription pulumi.StringPtrInput
-	// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+	// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
 	SystemDiskEncryptAlgorithm pulumi.StringPtrInput
 	// Whether to encrypt the system disk.
 	SystemDiskEncrypted pulumi.BoolPtrInput
 	// The ID of the KMS key that you want to use to encrypt the system disk.
 	SystemDiskKmsKeyId pulumi.StringPtrInput
-	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 	SystemDiskName pulumi.StringPtrInput
 	// The performance level of the ESSD used as the system disk.
 	SystemDiskPerformanceLevel pulumi.StringPtrInput
 	// IOPS measures the number of read and write operations that an EBS device can process per second.
 	SystemDiskProvisionedIops pulumi.IntPtrInput
-	// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+	// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
 	SystemDiskSize pulumi.IntPtrInput
 	// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
 	// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+	//
+	// > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
 	Tags pulumi.StringMapInput
 	// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+	//
+	// > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
 	UserData pulumi.StringPtrInput
 }
 
@@ -633,7 +645,7 @@ func ScalingConfigurationExists(ctx *pulumi.Context,
 type scalingConfigurationArgs struct {
 	// Whether active current scaling configuration in the specified scaling group. Default to `false`.
 	Active *bool `pulumi:"active"`
-	// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+	// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
 	CreditSpecification *string `pulumi:"creditSpecification"`
 	// You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `customPriorities` below for details.
 	CustomPriorities []ScalingConfigurationCustomPriority `pulumi:"customPriorities"`
@@ -641,21 +653,21 @@ type scalingConfigurationArgs struct {
 	DataDisks []ScalingConfigurationDataDisk `pulumi:"dataDisks"`
 	// The ID of the dedicated host cluster.
 	DedicatedHostClusterId *string `pulumi:"dedicatedHostClusterId"`
-	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
 	DeletionProtection *bool `pulumi:"deletionProtection"`
 	// Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
 	Enable *bool `pulumi:"enable"`
-	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
 	ForceDelete *bool `pulumi:"forceDelete"`
 	// Hostname of an ECS instance.
 	HostName *string `pulumi:"hostName"`
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
 	HttpEndpoint *string `pulumi:"httpEndpoint"`
 	// ID of an image file, indicating the image resource selected when an instance is enabled.
 	ImageId *string `pulumi:"imageId"`
 	// Name of an image file, indicating the image resource selected when an instance is enabled.
 	ImageName *string `pulumi:"imageName"`
-	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
 	ImageOptionsLoginAsNonRoot *bool `pulumi:"imageOptionsLoginAsNonRoot"`
 	// The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
 	InstanceDescription *string `pulumi:"instanceDescription"`
@@ -663,17 +675,17 @@ type scalingConfigurationArgs struct {
 	//
 	// Deprecated: Field 'instance_ids' has been deprecated from provider version 1.6.0. New resource 'alicloud_ess_attachment' replaces it.
 	InstanceIds []string `pulumi:"instanceIds"`
-	// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+	// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
 	InstanceName *string `pulumi:"instanceName"`
 	// intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instancePatternInfo` below for details.
 	InstancePatternInfos []ScalingConfigurationInstancePatternInfo `pulumi:"instancePatternInfos"`
-	// Resource type of an ECS instance.
+	// Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
 	InstanceType *string `pulumi:"instanceType"`
-	// specify the weight of instance type.  See `instanceTypeOverride` below for details.
+	// specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
 	InstanceTypeOverrides []ScalingConfigurationInstanceTypeOverride `pulumi:"instanceTypeOverrides"`
-	// Resource types of an ECS instance.
+	// Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
 	InstanceTypes []string `pulumi:"instanceTypes"`
-	// Network billing type, Values: PayByBandwidth or PayByTraffic.
+	// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
 	// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
 	InternetMaxBandwidthIn *int `pulumi:"internetMaxBandwidthIn"`
@@ -683,7 +695,7 @@ type scalingConfigurationArgs struct {
 	//
 	// Deprecated: Attribute ioOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.
 	IoOptimized *string `pulumi:"ioOptimized"`
-	// Whether to use outdated instance type. Default to false.
+	// Whether to use outdated instance type. Default to `false`.
 	IsOutdated *bool `pulumi:"isOutdated"`
 	// The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
 	KeyName *string `pulumi:"keyName"`
@@ -691,19 +703,19 @@ type scalingConfigurationArgs struct {
 	KmsEncryptedPassword *string `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a db account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext map[string]string `pulumi:"kmsEncryptionContext"`
-	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
 	NetworkInterfaces []ScalingConfigurationNetworkInterface `pulumi:"networkInterfaces"`
-	// Indicates whether to overwrite the existing data. Default to false.
+	// Indicates whether to overwrite the existing data. Default to `false`.
 	Override *bool `pulumi:"override"`
 	// The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
 	Password *string `pulumi:"password"`
-	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
 	PasswordInherit *bool `pulumi:"passwordInherit"`
 	// ID of resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
 	ResourcePoolOptionsPrivatePoolIds []string `pulumi:"resourcePoolOptionsPrivatePoolIds"`
-	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
 	ResourcePoolOptionsPrivatePoolTags []ScalingConfigurationResourcePoolOptionsPrivatePoolTag `pulumi:"resourcePoolOptionsPrivatePoolTags"`
 	// The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
 	// - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
@@ -731,45 +743,49 @@ type scalingConfigurationArgs struct {
 	ScalingConfigurationName *string `pulumi:"scalingConfigurationName"`
 	// ID of the scaling group of a scaling configuration.
 	ScalingGroupId string `pulumi:"scalingGroupId"`
-	// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+	// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
 	SecurityEnhancementStrategy *string `pulumi:"securityEnhancementStrategy"`
 	// ID of the security group used to create new instance. It is conflict with `securityGroupIds`.
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// List IDs of the security group used to create new instances. It is conflict with `securityGroupId`.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+	// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
 	SpotDuration *int `pulumi:"spotDuration"`
 	// Sets the maximum price hourly for instance types. See `spotPriceLimit` below for details.
 	SpotPriceLimits []ScalingConfigurationSpotPriceLimit `pulumi:"spotPriceLimits"`
 	// The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
 	SpotStrategy *string `pulumi:"spotStrategy"`
-	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
 	Substitute *string `pulumi:"substitute"`
 	// The id of auto snapshot policy for system disk.
 	SystemDiskAutoSnapshotPolicyId *string `pulumi:"systemDiskAutoSnapshotPolicyId"`
-	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
 	SystemDiskCategory *string `pulumi:"systemDiskCategory"`
 	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	SystemDiskDescription *string `pulumi:"systemDiskDescription"`
-	// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+	// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
 	SystemDiskEncryptAlgorithm *string `pulumi:"systemDiskEncryptAlgorithm"`
 	// Whether to encrypt the system disk.
 	SystemDiskEncrypted *bool `pulumi:"systemDiskEncrypted"`
 	// The ID of the KMS key that you want to use to encrypt the system disk.
 	SystemDiskKmsKeyId *string `pulumi:"systemDiskKmsKeyId"`
-	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 	SystemDiskName *string `pulumi:"systemDiskName"`
 	// The performance level of the ESSD used as the system disk.
 	SystemDiskPerformanceLevel *string `pulumi:"systemDiskPerformanceLevel"`
 	// IOPS measures the number of read and write operations that an EBS device can process per second.
 	SystemDiskProvisionedIops *int `pulumi:"systemDiskProvisionedIops"`
-	// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+	// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
 	SystemDiskSize *int `pulumi:"systemDiskSize"`
 	// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
 	// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+	//
+	// > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
 	Tags map[string]string `pulumi:"tags"`
 	// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+	//
+	// > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
 	UserData *string `pulumi:"userData"`
 }
 
@@ -777,7 +793,7 @@ type scalingConfigurationArgs struct {
 type ScalingConfigurationArgs struct {
 	// Whether active current scaling configuration in the specified scaling group. Default to `false`.
 	Active pulumi.BoolPtrInput
-	// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+	// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
 	CreditSpecification pulumi.StringPtrInput
 	// You can use CustomPriorities to specify the priority of a custom ECS instance type + vSwitch combination. See `customPriorities` below for details.
 	CustomPriorities ScalingConfigurationCustomPriorityArrayInput
@@ -785,21 +801,21 @@ type ScalingConfigurationArgs struct {
 	DataDisks ScalingConfigurationDataDiskArrayInput
 	// The ID of the dedicated host cluster.
 	DedicatedHostClusterId pulumi.StringPtrInput
-	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+	// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
 	DeletionProtection pulumi.BoolPtrInput
 	// Whether enable the specified scaling group(make it active) to which the current scaling configuration belongs.
 	Enable pulumi.BoolPtrInput
-	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+	// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
 	ForceDelete pulumi.BoolPtrInput
 	// Hostname of an ECS instance.
 	HostName pulumi.StringPtrInput
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
 	HttpEndpoint pulumi.StringPtrInput
 	// ID of an image file, indicating the image resource selected when an instance is enabled.
 	ImageId pulumi.StringPtrInput
 	// Name of an image file, indicating the image resource selected when an instance is enabled.
 	ImageName pulumi.StringPtrInput
-	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+	// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
 	ImageOptionsLoginAsNonRoot pulumi.BoolPtrInput
 	// The description of ECS instances. The description must be 2 to 256 characters in length. It can contain letters but cannot start with http:// or https://.
 	InstanceDescription pulumi.StringPtrInput
@@ -807,17 +823,17 @@ type ScalingConfigurationArgs struct {
 	//
 	// Deprecated: Field 'instance_ids' has been deprecated from provider version 1.6.0. New resource 'alicloud_ess_attachment' replaces it.
 	InstanceIds pulumi.StringArrayInput
-	// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+	// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
 	InstanceName pulumi.StringPtrInput
 	// intelligent configuration mode. In this mode, you only need to specify the number of vCPUs, memory size, instance family, and maximum price. The system selects an instance type that is provided at the lowest price based on your configurations to create ECS instances. This mode is available only for scaling groups that reside in virtual private clouds (VPCs). This mode helps reduce the failures of scale-out activities caused by insufficient inventory of instance types.  See `instancePatternInfo` below for details.
 	InstancePatternInfos ScalingConfigurationInstancePatternInfoArrayInput
-	// Resource type of an ECS instance.
+	// Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
 	InstanceType pulumi.StringPtrInput
-	// specify the weight of instance type.  See `instanceTypeOverride` below for details.
+	// specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
 	InstanceTypeOverrides ScalingConfigurationInstanceTypeOverrideArrayInput
-	// Resource types of an ECS instance.
+	// Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
 	InstanceTypes pulumi.StringArrayInput
-	// Network billing type, Values: PayByBandwidth or PayByTraffic.
+	// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
 	// Maximum incoming bandwidth from the public network, measured in Mbps (Mega bit per second).
 	InternetMaxBandwidthIn pulumi.IntPtrInput
@@ -827,7 +843,7 @@ type ScalingConfigurationArgs struct {
 	//
 	// Deprecated: Attribute ioOptimized has been deprecated on instance resource. All the launched alicloud instances will be IO optimized. Suggest to remove it from your template.
 	IoOptimized pulumi.StringPtrInput
-	// Whether to use outdated instance type. Default to false.
+	// Whether to use outdated instance type. Default to `false`.
 	IsOutdated pulumi.BoolPtrInput
 	// The name of key pair that can login ECS instance successfully without password. If it is specified, the password would be invalid.
 	KeyName pulumi.StringPtrInput
@@ -835,19 +851,19 @@ type ScalingConfigurationArgs struct {
 	KmsEncryptedPassword pulumi.StringPtrInput
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a db account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapInput
-	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+	// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
 	NetworkInterfaces ScalingConfigurationNetworkInterfaceArrayInput
-	// Indicates whether to overwrite the existing data. Default to false.
+	// Indicates whether to overwrite the existing data. Default to `false`.
 	Override pulumi.BoolPtrInput
 	// The password of the ECS instance. The password must be 8 to 30 characters in length. It must contains at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include `() ~!@#$%^&*-_+=\|{}[]:;'<>,.?/`, The password of Windows-based instances cannot start with a forward slash (/).
 	Password pulumi.StringPtrInput
-	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+	// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
 	PasswordInherit pulumi.BoolPtrInput
 	// ID of resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+	// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
 	ResourcePoolOptionsPrivatePoolIds pulumi.StringArrayInput
-	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+	// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
 	ResourcePoolOptionsPrivatePoolTags ScalingConfigurationResourcePoolOptionsPrivatePoolTagArrayInput
 	// The ID of the private pool. The value can be the ID of an elastic assurance service or a capacity reservation service. You can specify only Target-mode private pool IDs. You cannot specify this parameter and the PrivatePoolTags parameter at the same time. N is an integer from 1 to 20.
 	// - `PrivatePoolFirst`: Prioritizes private pools. The system attempts to launch instances in the following order: 1. The specific private pool matching ResourcePoolOptions.PrivatePoolIds or PrivatePoolTags. 2. Any available open private pool. 3. The public pool.
@@ -875,45 +891,49 @@ type ScalingConfigurationArgs struct {
 	ScalingConfigurationName pulumi.StringPtrInput
 	// ID of the scaling group of a scaling configuration.
 	ScalingGroupId pulumi.StringInput
-	// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+	// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
 	SecurityEnhancementStrategy pulumi.StringPtrInput
 	// ID of the security group used to create new instance. It is conflict with `securityGroupIds`.
 	SecurityGroupId pulumi.StringPtrInput
 	// List IDs of the security group used to create new instances. It is conflict with `securityGroupId`.
 	SecurityGroupIds pulumi.StringArrayInput
-	// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+	// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
 	SpotDuration pulumi.IntPtrInput
 	// Sets the maximum price hourly for instance types. See `spotPriceLimit` below for details.
 	SpotPriceLimits ScalingConfigurationSpotPriceLimitArrayInput
 	// The spot strategy for a Pay-As-You-Go instance. Valid values: `NoSpot`, `SpotAsPriceGo`, `SpotWithPriceLimit`.
 	SpotStrategy pulumi.StringPtrInput
-	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+	// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
 	Substitute pulumi.StringPtrInput
 	// The id of auto snapshot policy for system disk.
 	SystemDiskAutoSnapshotPolicyId pulumi.StringPtrInput
-	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+	// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
 	SystemDiskCategory pulumi.StringPtrInput
 	// The description of the system disk. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
 	SystemDiskDescription pulumi.StringPtrInput
-	// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+	// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
 	SystemDiskEncryptAlgorithm pulumi.StringPtrInput
 	// Whether to encrypt the system disk.
 	SystemDiskEncrypted pulumi.BoolPtrInput
 	// The ID of the KMS key that you want to use to encrypt the system disk.
 	SystemDiskKmsKeyId pulumi.StringPtrInput
-	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+	// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 	SystemDiskName pulumi.StringPtrInput
 	// The performance level of the ESSD used as the system disk.
 	SystemDiskPerformanceLevel pulumi.StringPtrInput
 	// IOPS measures the number of read and write operations that an EBS device can process per second.
 	SystemDiskProvisionedIops pulumi.IntPtrInput
-	// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+	// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
 	SystemDiskSize pulumi.IntPtrInput
 	// A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
 	// - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
 	// - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+	//
+	// > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
 	Tags pulumi.StringMapInput
 	// User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
+	//
+	// > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
 	UserData pulumi.StringPtrInput
 }
 
@@ -1009,7 +1029,7 @@ func (o ScalingConfigurationOutput) Active() pulumi.BoolOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolOutput { return v.Active }).(pulumi.BoolOutput)
 }
 
-// Performance mode of the t5 burstable instance. Valid values: 'Standard', 'Unlimited'.
+// Performance mode of the t5 burstable instance. Valid values: `Standard`, `Unlimited`.
 func (o ScalingConfigurationOutput) CreditSpecification() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.CreditSpecification }).(pulumi.StringPtrOutput)
 }
@@ -1029,7 +1049,7 @@ func (o ScalingConfigurationOutput) DedicatedHostClusterId() pulumi.StringPtrOut
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.DedicatedHostClusterId }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: true, false. Default value: false.
+// Specifies whether to enable the Release Protection feature for ECS instances. This parameter is applicable to only pay-as-you-go instances. You can use this parameter to specify whether an ECS instance can be directly released by using the ECS console or calling the DeleteInstance operation. Valid values: `true`, `false`. Default value: `false`.
 func (o ScalingConfigurationOutput) DeletionProtection() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolPtrOutput { return v.DeletionProtection }).(pulumi.BoolPtrOutput)
 }
@@ -1039,7 +1059,7 @@ func (o ScalingConfigurationOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolPtrOutput { return v.Enable }).(pulumi.BoolPtrOutput)
 }
 
-// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to false.
+// The last scaling configuration will be deleted forcibly with deleting its scaling group. Default to `false`.
 func (o ScalingConfigurationOutput) ForceDelete() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolPtrOutput { return v.ForceDelete }).(pulumi.BoolPtrOutput)
 }
@@ -1049,7 +1069,7 @@ func (o ScalingConfigurationOutput) HostName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.HostName }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`.
 func (o ScalingConfigurationOutput) HttpEndpoint() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.HttpEndpoint }).(pulumi.StringPtrOutput)
 }
@@ -1064,7 +1084,7 @@ func (o ScalingConfigurationOutput) ImageName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.ImageName }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: true, false. Default value: false.
+// Specifies whether to use ecs-user to log on to an ECS instance. For more information, see Manage the username used to log on to an ECS instance. Valid values: `true`, `false`. Default value: `false`.
 func (o ScalingConfigurationOutput) ImageOptionsLoginAsNonRoot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolPtrOutput { return v.ImageOptionsLoginAsNonRoot }).(pulumi.BoolPtrOutput)
 }
@@ -1081,7 +1101,7 @@ func (o ScalingConfigurationOutput) InstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringArrayOutput { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// Name of an ECS instance. Default to "ESS-Instance". It is valid from version 1.7.1.
+// Name of an ECS instance. Default to `ESS-Instance`. It is valid from version 1.7.1.
 func (o ScalingConfigurationOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
@@ -1093,24 +1113,24 @@ func (o ScalingConfigurationOutput) InstancePatternInfos() ScalingConfigurationI
 	}).(ScalingConfigurationInstancePatternInfoArrayOutput)
 }
 
-// Resource type of an ECS instance.
+// Resource type of an ECS instance. It conflicts with `instanceTypes` and `instanceTypeOverride`.
 func (o ScalingConfigurationOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// specify the weight of instance type.  See `instanceTypeOverride` below for details.
+// specify the weight of instance type.  See `instanceTypeOverride` below for details. It conflicts with `instanceType` and `instanceTypes`.
 func (o ScalingConfigurationOutput) InstanceTypeOverrides() ScalingConfigurationInstanceTypeOverrideArrayOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) ScalingConfigurationInstanceTypeOverrideArrayOutput {
 		return v.InstanceTypeOverrides
 	}).(ScalingConfigurationInstanceTypeOverrideArrayOutput)
 }
 
-// Resource types of an ECS instance.
+// Resource types of an ECS instance. It conflicts with `instanceType` and `instanceTypeOverride`.
 func (o ScalingConfigurationOutput) InstanceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringArrayOutput { return v.InstanceTypes }).(pulumi.StringArrayOutput)
 }
 
-// Network billing type, Values: PayByBandwidth or PayByTraffic.
+// Network billing type, Values: PayByBandwidth or PayByTraffic. Valid values: `PayByBandwidth`, `PayByTraffic`.
 func (o ScalingConfigurationOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringOutput { return v.InternetChargeType }).(pulumi.StringOutput)
 }
@@ -1132,7 +1152,7 @@ func (o ScalingConfigurationOutput) IoOptimized() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.IoOptimized }).(pulumi.StringPtrOutput)
 }
 
-// Whether to use outdated instance type. Default to false.
+// Whether to use outdated instance type. Default to `false`.
 func (o ScalingConfigurationOutput) IsOutdated() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolPtrOutput { return v.IsOutdated }).(pulumi.BoolPtrOutput)
 }
@@ -1152,14 +1172,14 @@ func (o ScalingConfigurationOutput) KmsEncryptionContext() pulumi.StringMapOutpu
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringMapOutput { return v.KmsEncryptionContext }).(pulumi.StringMapOutput)
 }
 
-// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details.
+// Specify NetworkInterfaces.N to configure primary and secondary ENIs. In this case, specify at least one primary ENI. If you set NetworkInterfaces.N.InstanceType to Primary, a primary ENI is configured. If you set NetworkInterfaces.N.InstanceType to Secondary or leave the parameter empty, a secondary ENI is configured. See `networkInterfaces` below for details. This parameter conflicts with `securityGroupId`.
 func (o ScalingConfigurationOutput) NetworkInterfaces() ScalingConfigurationNetworkInterfaceArrayOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) ScalingConfigurationNetworkInterfaceArrayOutput {
 		return v.NetworkInterfaces
 	}).(ScalingConfigurationNetworkInterfaceArrayOutput)
 }
 
-// Indicates whether to overwrite the existing data. Default to false.
+// Indicates whether to overwrite the existing data. Default to `false`.
 func (o ScalingConfigurationOutput) Override() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolPtrOutput { return v.Override }).(pulumi.BoolPtrOutput)
 }
@@ -1169,7 +1189,7 @@ func (o ScalingConfigurationOutput) Password() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.Password }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured.
+// Specifies whether to use the password that is predefined in the image. If the PasswordInherit parameter is set to true, the `password` and `kmsEncryptedPassword` will be ignored. You must ensure that the selected image has a password configured. Default Value: `false`.
 func (o ScalingConfigurationOutput) PasswordInherit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.BoolPtrOutput { return v.PasswordInherit }).(pulumi.BoolPtrOutput)
 }
@@ -1179,12 +1199,12 @@ func (o ScalingConfigurationOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable the access channel for instance metadata. Valid values: enabled, disabled.
+// Specifies whether to enable the access channel for instance metadata. Valid values: `enabled`, `disabled`. It conflicts with `resourcePoolOptionsPrivatePoolTags`.
 func (o ScalingConfigurationOutput) ResourcePoolOptionsPrivatePoolIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringArrayOutput { return v.ResourcePoolOptionsPrivatePoolIds }).(pulumi.StringArrayOutput)
 }
 
-// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details.
+// Sets private pool tags. See `resourcePoolOptionsPrivatePoolTags` below for details. It conflicts with `resourcePoolOptionsPrivatePoolIds`.
 func (o ScalingConfigurationOutput) ResourcePoolOptionsPrivatePoolTags() ScalingConfigurationResourcePoolOptionsPrivatePoolTagArrayOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) ScalingConfigurationResourcePoolOptionsPrivatePoolTagArrayOutput {
 		return v.ResourcePoolOptionsPrivatePoolTags
@@ -1229,7 +1249,7 @@ func (o ScalingConfigurationOutput) ScalingGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringOutput { return v.ScalingGroupId }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable Security Hardening. Valid values: Active, Deactive.
+// Specifies whether to enable Security Hardening. Valid values: `Active`, `Deactive`.
 func (o ScalingConfigurationOutput) SecurityEnhancementStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SecurityEnhancementStrategy }).(pulumi.StringPtrOutput)
 }
@@ -1244,7 +1264,7 @@ func (o ScalingConfigurationOutput) SecurityGroupIds() pulumi.StringArrayOutput 
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The protection period of preemptible instances. Unit: hours. Valid values: 1, 0.
+// The protection period of preemptible instances. Unit: hours. Valid values: `1`, `0`.
 func (o ScalingConfigurationOutput) SpotDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.IntPtrOutput { return v.SpotDuration }).(pulumi.IntPtrOutput)
 }
@@ -1259,7 +1279,7 @@ func (o ScalingConfigurationOutput) SpotStrategy() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SpotStrategy }).(pulumi.StringPtrOutput)
 }
 
-// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to 'false'. It is invalid when `active` is 'true'.
+// The another scaling configuration which will be active automatically and replace current configuration when setting `active` to `false`. It is invalid when `active` is `true`.
 func (o ScalingConfigurationOutput) Substitute() pulumi.StringOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringOutput { return v.Substitute }).(pulumi.StringOutput)
 }
@@ -1269,7 +1289,7 @@ func (o ScalingConfigurationOutput) SystemDiskAutoSnapshotPolicyId() pulumi.Stri
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SystemDiskAutoSnapshotPolicyId }).(pulumi.StringPtrOutput)
 }
 
-// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`.
+// Category of the system disk. The parameter value options are `ephemeralSsd`, `cloudEfficiency`, `cloudSsd`, `cloudEssd` and `cloud`. `cloud` only is used to some no I/O optimized instance. Default to `cloudEfficiency`. Valid values: `cloud`, `ephemeralSsd`, `cloudSsd`, `cloudEssd`, `cloudEfficiency`, `cloudEssdXc1`.
 func (o ScalingConfigurationOutput) SystemDiskCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SystemDiskCategory }).(pulumi.StringPtrOutput)
 }
@@ -1279,7 +1299,7 @@ func (o ScalingConfigurationOutput) SystemDiskDescription() pulumi.StringPtrOutp
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SystemDiskDescription }).(pulumi.StringPtrOutput)
 }
 
-// The algorithm that you want to use to encrypt the system disk. Valid values: AES-256, SM4-128.
+// The algorithm that you want to use to encrypt the system disk. Valid values: `AES-256`, `SM4-128`.
 func (o ScalingConfigurationOutput) SystemDiskEncryptAlgorithm() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SystemDiskEncryptAlgorithm }).(pulumi.StringPtrOutput)
 }
@@ -1294,7 +1314,7 @@ func (o ScalingConfigurationOutput) SystemDiskKmsKeyId() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SystemDiskKmsKeyId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+// The name of the system disk. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
 func (o ScalingConfigurationOutput) SystemDiskName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.SystemDiskName }).(pulumi.StringPtrOutput)
 }
@@ -1309,7 +1329,7 @@ func (o ScalingConfigurationOutput) SystemDiskProvisionedIops() pulumi.IntPtrOut
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.IntPtrOutput { return v.SystemDiskProvisionedIops }).(pulumi.IntPtrOutput)
 }
 
-// Size of system disk, in GiB. Valid values: Basic disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+// Size of system disk, in GiB. Valid values: `Basic` disk: 20 to 500, ESSD: The valid values depend on the performance level (PL) of the system disk (PL0 ESSD: 1 to 2048, PL1 ESSD: 20 to 2048, PL2 ESSD: 461 to 2048, PL3 ESSD: 1261 to 2048) , ESSD AutoPL disk: 1 to 2048, Other disk categories: 20 to 2048. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
 func (o ScalingConfigurationOutput) SystemDiskSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.IntPtrOutput { return v.SystemDiskSize }).(pulumi.IntPtrOutput)
 }
@@ -1317,13 +1337,17 @@ func (o ScalingConfigurationOutput) SystemDiskSize() pulumi.IntPtrOutput {
 // A mapping of tags to assign to the resource. It will be applied for ECS instances finally.
 // - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "http://", or "https://". It cannot be a null string.
 // - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "http://", or "https://" It can be a null string.
+//
+// > **NOTE:** When `tags` is not set in the configuration, the provider keeps the tags returned by the API, so tags written out of band (for example by the ACK cluster autoscaler) do not produce a diff. Setting `tags = {}` sends an empty tag set to the API, but the Auto Scaling service keeps the existing instance tags, so the diff remains. Tags removed out of band (a non-empty tag document replaces the whole set) are refreshed into the state: a configuration that does not set `tags` does not recreate them, while one that sets `tags` converges back to the declared set.
 func (o ScalingConfigurationOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
 // User-defined data to customize the startup behaviors of the ECS instance and to pass data into the ECS instance.
-func (o ScalingConfigurationOutput) UserData() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringPtrOutput { return v.UserData }).(pulumi.StringPtrOutput)
+//
+// > **NOTE:** When `userData` is not set in the configuration, the provider keeps the value returned by the API, so user data written out of band (for example by the ACK cluster autoscaler) does not produce a diff. An empty `userData` is treated as unset, so the provider does not send a clear request; sending an empty `UserData` value directly to the API does not clear the stored value either.
+func (o ScalingConfigurationOutput) UserData() pulumi.StringOutput {
+	return o.ApplyT(func(v *ScalingConfiguration) pulumi.StringOutput { return v.UserData }).(pulumi.StringOutput)
 }
 
 type ScalingConfigurationArrayOutput struct{ *pulumi.OutputState }

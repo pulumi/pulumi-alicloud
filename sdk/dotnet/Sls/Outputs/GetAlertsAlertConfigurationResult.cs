@@ -14,25 +14,25 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetAlertsAlertConfigurationResult
     {
         /// <summary>
-        /// Template Annotations.
+        /// (Map) Template Annotations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationAnnotationResult> Annotations;
         /// <summary>
-        /// Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
+        /// (Bool) Whether to turn on automatic labeling.true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling.false: Turn off the automatic annotation function.
         /// </summary>
         public readonly bool AutoAnnotation;
         /// <summary>
         /// Alarm trigger condition.
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationConditionConfigurationResult ConditionConfiguration;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationConditionConfigurationResult> ConditionConfigurations;
         /// <summary>
-        /// The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
+        /// (String) The instrument cluster associated with the alarm. It is recommended to set to internal-alert-analysis.
         /// </summary>
         public readonly string Dashboard;
         /// <summary>
         /// Group evaluation configuration.
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationGroupConfigurationResult GroupConfiguration;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationGroupConfigurationResult> GroupConfigurations;
         /// <summary>
         /// Set operation configuration.
         /// </summary>
@@ -42,27 +42,27 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationLabelResult> Labels;
         /// <summary>
-        /// Second-level timestamp representing the temporary shutdown deadline.
+        /// (Int) Second-level timestamp representing the temporary shutdown deadline.
         /// </summary>
         public readonly int MuteUntil;
         /// <summary>
-        /// Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
+        /// (Bool) Whether no data triggers an alarm.true: If the number of times the query and analysis results (if there are multiple results, the result after the collection operation) is no data exceeds the continuous trigger threshold, an alarm is generated.false (default): Turn off the no data alarm function.
         /// </summary>
         public readonly bool NoDataFire;
         /// <summary>
-        /// Alarm severity when no data triggers an alarm.
+        /// (Int) Alarm severity when no data triggers an alarm.
         /// </summary>
         public readonly int NoDataSeverity;
         /// <summary>
         /// Alert policy configuration.
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult PolicyConfiguration;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult> PolicyConfigurations;
         /// <summary>
         /// Query the statistical list.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationQueryListResult> QueryLists;
         /// <summary>
-        /// Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
+        /// (Bool) Whether to send a recovery notification.true: A recovery alarm is triggered when the alarm is restored.false (default): Turn off the alarm recovery notification function.
         /// </summary>
         public readonly bool SendResolved;
         /// <summary>
@@ -72,33 +72,33 @@ namespace Pulumi.AliCloud.Sls.Outputs
         /// <summary>
         /// Configuration of Alerts Sent to Alerthub.
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationSinkAlerthubResult SinkAlerthub;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkAlerthubResult> SinkAlerthubs;
         /// <summary>
         /// Configure alerts sent to CloudMonitor.
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationSinkCmsResult SinkCms;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkCmResult> SinkCms;
         /// <summary>
         /// Configuration of sending alarms to EventStore.
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationSinkEventStoreResult SinkEventStore;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkEventStoreResult> SinkEventStores;
         /// <summary>
-        /// Customize the category of alarm monitoring rules.
+        /// (List) Customize the category of alarm monitoring rules.
         /// </summary>
         public readonly ImmutableArray<string> Tags;
         /// <summary>
         /// Alarm rule template configuration.
         /// </summary>
-        public readonly Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult TemplateConfiguration;
+        public readonly ImmutableArray<Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult> TemplateConfigurations;
         /// <summary>
-        /// Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
+        /// (Int) Set the continuous trigger threshold. When the cumulative number of triggers reaches this value, an alarm is generated. The statistics are not counted when the trigger condition is not met.
         /// </summary>
         public readonly int Threshold;
         /// <summary>
-        /// Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
+        /// (String) Check the frequency type. Log Service checks the query and analysis results according to the frequency you configured. The values are as follows:Fixedate: checks query and analysis results at regular intervals.Cron: specifies the time interval by using the Cron expression, and checks the query and analysis results at the specified time interval.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// Fixed as 2.0.
+        /// (String) Template Version.
         /// </summary>
         public readonly string Version;
 
@@ -108,11 +108,11 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             bool autoAnnotation,
 
-            Outputs.GetAlertsAlertConfigurationConditionConfigurationResult conditionConfiguration,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationConditionConfigurationResult> conditionConfigurations,
 
             string dashboard,
 
-            Outputs.GetAlertsAlertConfigurationGroupConfigurationResult groupConfiguration,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationGroupConfigurationResult> groupConfigurations,
 
             ImmutableArray<Outputs.GetAlertsAlertConfigurationJoinConfigurationResult> joinConfigurations,
 
@@ -124,7 +124,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             int noDataSeverity,
 
-            Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult policyConfiguration,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationPolicyConfigurationResult> policyConfigurations,
 
             ImmutableArray<Outputs.GetAlertsAlertConfigurationQueryListResult> queryLists,
 
@@ -132,15 +132,15 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             ImmutableArray<Outputs.GetAlertsAlertConfigurationSeverityConfigurationResult> severityConfigurations,
 
-            Outputs.GetAlertsAlertConfigurationSinkAlerthubResult sinkAlerthub,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkAlerthubResult> sinkAlerthubs,
 
-            Outputs.GetAlertsAlertConfigurationSinkCmsResult sinkCms,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkCmResult> sinkCms,
 
-            Outputs.GetAlertsAlertConfigurationSinkEventStoreResult sinkEventStore,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationSinkEventStoreResult> sinkEventStores,
 
             ImmutableArray<string> tags,
 
-            Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult templateConfiguration,
+            ImmutableArray<Outputs.GetAlertsAlertConfigurationTemplateConfigurationResult> templateConfigurations,
 
             int threshold,
 
@@ -150,23 +150,23 @@ namespace Pulumi.AliCloud.Sls.Outputs
         {
             Annotations = annotations;
             AutoAnnotation = autoAnnotation;
-            ConditionConfiguration = conditionConfiguration;
+            ConditionConfigurations = conditionConfigurations;
             Dashboard = dashboard;
-            GroupConfiguration = groupConfiguration;
+            GroupConfigurations = groupConfigurations;
             JoinConfigurations = joinConfigurations;
             Labels = labels;
             MuteUntil = muteUntil;
             NoDataFire = noDataFire;
             NoDataSeverity = noDataSeverity;
-            PolicyConfiguration = policyConfiguration;
+            PolicyConfigurations = policyConfigurations;
             QueryLists = queryLists;
             SendResolved = sendResolved;
             SeverityConfigurations = severityConfigurations;
-            SinkAlerthub = sinkAlerthub;
+            SinkAlerthubs = sinkAlerthubs;
             SinkCms = sinkCms;
-            SinkEventStore = sinkEventStore;
+            SinkEventStores = sinkEventStores;
             Tags = tags;
-            TemplateConfiguration = templateConfiguration;
+            TemplateConfigurations = templateConfigurations;
             Threshold = threshold;
             Type = type;
             Version = version;

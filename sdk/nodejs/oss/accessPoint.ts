@@ -105,9 +105,9 @@ export class AccessPoint extends pulumi.CustomResource {
     /**
      * Configuration of Access Point Blocking Public Access See `publicAccessBlockConfiguration` below.
      */
-    declare public readonly publicAccessBlockConfiguration: pulumi.Output<outputs.oss.AccessPointPublicAccessBlockConfiguration | undefined>;
+    declare public readonly publicAccessBlockConfiguration: pulumi.Output<outputs.oss.AccessPointPublicAccessBlockConfiguration>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -180,7 +180,7 @@ export interface AccessPointState {
      */
     publicAccessBlockConfiguration?: pulumi.Input<inputs.oss.AccessPointPublicAccessBlockConfiguration | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -97,8 +97,11 @@ export class ControlPolicyOrder extends pulumi.CustomResource {
      */
     declare public readonly direction: pulumi.Output<string>;
     /**
-     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+     *
      * > **NOTE:** From version 1.227.1, `order` must be set.
+     *
+     * > **NOTE:** The value of `-1` indicates the lowest priority.
      */
     declare public readonly order: pulumi.Output<number>;
 
@@ -151,8 +154,11 @@ export interface ControlPolicyOrderState {
      */
     direction?: pulumi.Input<string | undefined>;
     /**
-     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+     *
      * > **NOTE:** From version 1.227.1, `order` must be set.
+     *
+     * > **NOTE:** The value of `-1` indicates the lowest priority.
      */
     order?: pulumi.Input<number | undefined>;
 }
@@ -170,8 +176,11 @@ export interface ControlPolicyOrderArgs {
      */
     direction: pulumi.Input<string>;
     /**
-     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+     *
      * > **NOTE:** From version 1.227.1, `order` must be set.
+     *
+     * > **NOTE:** The value of `-1` indicates the lowest priority.
      */
     order: pulumi.Input<number>;
 }

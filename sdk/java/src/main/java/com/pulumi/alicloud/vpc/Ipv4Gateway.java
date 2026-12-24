@@ -91,28 +91,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:vpc/ipv4Gateway:Ipv4Gateway")
 public class Ipv4Gateway extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+     * Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
      * 
      */
     @Export(name="dryRun", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> dryRun;
 
     /**
-     * @return Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
+     * @return Whether to PreCheck only this request. Value:-**true**: The check request is sent without creating an IPv4 Gateway. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.-**false** (default): Sends a normal request, returns an HTTP 2xx status code and directly creates an IPv4 Gateway.
      * 
      */
     public Output<Optional<Boolean>> dryRun() {
@@ -161,14 +161,14 @@ public class Ipv4Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ipv4GatewayDescription);
     }
     /**
-     * Resource primary key field.
+     * (String) Resource primary key field.
      * 
      */
     @Export(name="ipv4GatewayId", refs={String.class}, tree="[0]")
     private Output<String> ipv4GatewayId;
 
     /**
-     * @return Resource primary key field.
+     * @return (String) Resource primary key field.
      * 
      */
     public Output<String> ipv4GatewayId() {
@@ -189,14 +189,14 @@ public class Ipv4Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ipv4GatewayName);
     }
     /**
-     * ID of the route table associated with IPv4 Gateway
+     * (String) ID of the route table associated with IPv4 Gateway
      * 
      */
     @Export(name="ipv4GatewayRouteTableId", refs={String.class}, tree="[0]")
     private Output<String> ipv4GatewayRouteTableId;
 
     /**
-     * @return ID of the route table associated with IPv4 Gateway
+     * @return (String) ID of the route table associated with IPv4 Gateway
      * 
      */
     public Output<String> ipv4GatewayRouteTableId() {
@@ -217,14 +217,14 @@ public class Ipv4Gateway extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

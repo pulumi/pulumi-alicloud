@@ -33,6 +33,7 @@ class InstanceArgs:
                  db_instance_category: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 effective_time: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_type: pulumi.Input[Optional[_builtins.str]] = None,
                  instance_charge_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -58,6 +59,7 @@ class InstanceArgs:
                  seg_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  src_db_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -76,9 +78,11 @@ class InstanceArgs:
         :param pulumi.Input[_builtins.str] engine: The database engine used by the instance. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance) `EngineVersion`.
         :param pulumi.Input[_builtins.str] engine_version: The version of the database engine used by the instance.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
-        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup set. If specified, the instance is created from the existing backup set. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
-        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`.
+               
+               > **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         :param pulumi.Input[_builtins.bool] create_sample_data: Whether to load the sample dataset after the instance is created. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] data_share_status: Specifies whether to enable or disable data sharing. Default value: `closed`. Valid values:
         :param pulumi.Input[_builtins.str] db_instance_category: The db instance category. Valid values: `Basic`, `HighAvailability`.
@@ -88,13 +92,18 @@ class InstanceArgs:
                
                > **NOTE:** This parameter must be passed in to create a storage reservation mode instance.
         :param pulumi.Input[_builtins.str] description: The description of the instance.
+        :param pulumi.Input[_builtins.str] effective_time: The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minor_version`, `seg_node_num`, `master_node_num`, `instance_spec`, `storage_size`, `serverless_resource`, `cache_storage_size`, `seg_disk_performance_level`) is changed. Valid values:
+               - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+               - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintain_start_time` and `maintain_end_time`) and takes effect within it.
+               
+               > **NOTE:** `effective_time` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
                
                > **NOTE:** If `encryption_type` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
         :param pulumi.Input[_builtins.str] encryption_type: The encryption type. Valid values: `CloudDisk`.
                
                > **NOTE:** Disk encryption cannot be disabled after it is enabled.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `payment_type`.
         :param pulumi.Input[_builtins.int] instance_group_count: The number of nodes. Valid values: `2`, `4`, `8`, `12`, `16`, `24`, `32`, `64`, `96`, `128`.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes. Valid values: `2C16G`, `4C32G`, `16C128G`, `2C8G`, `4C16G`, `8C32G`, `8C64G`, `16C64G`, `32C256G`, `64C512G`, `96C768G`, `128C1024G`.
@@ -103,31 +112,47 @@ class InstanceArgs:
                - If `db_instance_mode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
                
                > **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-               **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
+               
+               > **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
-               Default to creating a whitelist group with the group name "default" and security_ip_list "127.0.0.1".
+               If not set, a whitelist group named `default` is created with `security_ip_list` set to `127.0.0.1`. This parameter conflicts with `security_ip_list`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 03:00Z. start time should be later than end time.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 02:00Z.
         :param pulumi.Input[_builtins.int] master_cu: The amount of coordinator node resources. Valid values: `2`, `4`, `8`, `16`, `32`.
-        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes. **NOTE:** Field `master_node_num` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes.
         :param pulumi.Input[_builtins.str] minor_version: The minor version of the instance. When this attribute is changed, the provider calls the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) operation to upgrade the minor version of the instance and waits until the upgrade is complete. The value must be a valid minor version of the instance's engine version.
                
                > **NOTE:** The instance is created with the latest minor version, so this attribute does not take effect at creation time; it only triggers a minor version upgrade when it is changed after the instance is created. The current minor version of the instance is read back into state.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: The parameters. See `parameters` below.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         :param pulumi.Input[_builtins.str] period: The duration that you will buy the resource, in month. required when `payment_type` is `Subscription`, including when `payment_type` is modified to `Subscription`. Valid values: `Year`, `Month`.
-        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address. **NOTE:** Field `private_ip_address` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address.
         :param pulumi.Input[_builtins.str] prod_type: The type of the product. Default value: `standard`. Valid values: `standard`, `cost-effective`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance belongs.
         :param pulumi.Input[_builtins.str] resource_management_mode: Resource management mode. Valid values: `resourceGroup`, `resourceQueue`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead. This parameter conflicts with `ip_whitelist`.
         :param pulumi.Input[_builtins.str] seg_disk_performance_level: The ESSD cloud disk performance level. Valid values: `pl0`, `pl1`, `pl2`.
         :param pulumi.Input[_builtins.int] seg_node_num: Calculate the number of nodes. Valid values: `2` to `512`. The value range of the high-availability version of the storage elastic mode is `4` to `512`, and the value must be a multiple of `4`. The value range of the basic version of the storage elastic mode is `2` to `512`, and the value must be a multiple of `2`. The-Serverless version has a value range of `2` to `512`. The value must be a multiple of `2`.
                
                > **NOTE:** This parameter must be passed in to create a storage elastic mode instance and a Serverless version instance. During the public beta of the Serverless version (from 0101, 2022 to 0131, 2022), a maximum of 12 compute nodes can be created.
-        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`. **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
-        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
-        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`.
+               
+               > **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+               
+               > **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
+        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+               
+               > **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] sql_collector_status: Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+               - `Enabled`: Enables SQL collector.
+               - `Disabled`: Disables SQL collector.
+               
+               > **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+               
+               > **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sql_collector_status = "Disabled"` explicitly to disable it.
         :param pulumi.Input[_builtins.str] src_db_instance_name: The source instance ID for creating an instance from a backup set. Must be set together with `backup_id`; the GPDB CreateDBInstance API requires `SrcDbInstanceName` and `BackupId` to be null or not null at the same time. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] status: The expected status of the instance. Valid values:
@@ -145,7 +170,9 @@ class InstanceArgs:
                
                > **NOTE:** This parameter must be passed in to create a storage reservation mode instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
+        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`.
+               
+               > **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
         :param pulumi.Input[_builtins.str] vector_configuration_status: Specifies whether to enable vector engine optimization. Default value: `disabled`. Valid values: `enabled` and `disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc ID of the resource.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID of the instance.
@@ -173,6 +200,8 @@ class InstanceArgs:
             pulumi.set(__self__, "db_instance_class", db_instance_class)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if effective_time is not None:
+            pulumi.set(__self__, "effective_time", effective_time)
         if encryption_key is not None:
             pulumi.set(__self__, "encryption_key", encryption_key)
         if encryption_type is not None:
@@ -235,6 +264,8 @@ class InstanceArgs:
             pulumi.set(__self__, "serverless_mode", serverless_mode)
         if serverless_resource is not None:
             pulumi.set(__self__, "serverless_resource", serverless_resource)
+        if sql_collector_status is not None:
+            pulumi.set(__self__, "sql_collector_status", sql_collector_status)
         if src_db_instance_name is not None:
             pulumi.set(__self__, "src_db_instance_name", src_db_instance_name)
         if ssl_enabled is not None:
@@ -309,7 +340,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.""")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead.
+        Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead. This parameter conflicts with `zone_id`.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -333,7 +364,9 @@ class InstanceArgs:
     @pulumi.getter(name="cacheStorageSize")
     def cache_storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        The cache storage size, in GB. Valid values: `800` to `102400`.
+
+        > **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         """
         return pulumi.get(self, "cache_storage_size")
 
@@ -406,6 +439,22 @@ class InstanceArgs:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="effectiveTime")
+    def effective_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minor_version`, `seg_node_num`, `master_node_num`, `instance_spec`, `storage_size`, `serverless_resource`, `cache_storage_size`, `seg_disk_performance_level`) is changed. Valid values:
+        - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+        - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintain_start_time` and `maintain_end_time`) and takes effect within it.
+
+        > **NOTE:** `effective_time` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+        """
+        return pulumi.get(self, "effective_time")
+
+    @effective_time.setter
+    def effective_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "effective_time", value)
+
+    @_builtins.property
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -438,7 +487,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field `instance_charge_type` has been deprecated from version 1.187.0. Use `payment_type` instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead.
+        Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -480,7 +529,8 @@ class InstanceArgs:
         - If `db_instance_mode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
 
         > **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-        **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
+
+        > **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
         """
         return pulumi.get(self, "instance_spec")
 
@@ -493,7 +543,7 @@ class InstanceArgs:
     def ip_whitelists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]]:
         """
         The ip whitelist. See `ip_whitelist` below.
-        Default to creating a whitelist group with the group name "default" and security_ip_list "127.0.0.1".
+        If not set, a whitelist group named `default` is created with `security_ip_list` set to `127.0.0.1`. This parameter conflicts with `security_ip_list`.
         """
         return pulumi.get(self, "ip_whitelists")
 
@@ -542,7 +592,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field `master_node_num` has been deprecated from provider version 1.213.0.""")
     def master_node_num(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of Master nodes. **NOTE:** Field `master_node_num` has been deprecated from provider version 1.213.0.
+        The number of Master nodes.
         """
         return pulumi.get(self, "master_node_num")
 
@@ -580,7 +630,9 @@ class InstanceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+
+        > **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         """
         return pulumi.get(self, "payment_type")
 
@@ -605,7 +657,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field `private_ip_address` has been deprecated from provider version 1.213.0.""")
     def private_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private ip address. **NOTE:** Field `private_ip_address` has been deprecated from provider version 1.213.0.
+        The private ip address.
         """
         return pulumi.get(self, "private_ip_address")
 
@@ -654,7 +706,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'security_ip_list' has been deprecated from version 1.187.0. Use 'ip_whitelist' instead.""")
     def security_ip_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead.
+        Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead. This parameter conflicts with `ip_whitelist`.
         """
         return pulumi.get(self, "security_ip_lists")
 
@@ -692,7 +744,9 @@ class InstanceArgs:
     @pulumi.getter(name="segStorageType")
     def seg_storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The seg storage type. Valid values: `cloud_essd`. **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
+        The seg storage type. Valid values: `cloud_essd`.
+
+        > **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
         """
         return pulumi.get(self, "seg_storage_type")
 
@@ -704,7 +758,9 @@ class InstanceArgs:
     @pulumi.getter(name="serverlessMode")
     def serverless_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
+        The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+
+        > **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
         """
         return pulumi.get(self, "serverless_mode")
 
@@ -716,13 +772,33 @@ class InstanceArgs:
     @pulumi.getter(name="serverlessResource")
     def serverless_resource(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+
+        > **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         """
         return pulumi.get(self, "serverless_resource")
 
     @serverless_resource.setter
     def serverless_resource(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "serverless_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sqlCollectorStatus")
+    def sql_collector_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+        - `Enabled`: Enables SQL collector.
+        - `Disabled`: Disables SQL collector.
+
+        > **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+
+        > **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sql_collector_status = "Disabled"` explicitly to disable it.
+        """
+        return pulumi.get(self, "sql_collector_status")
+
+    @sql_collector_status.setter
+    def sql_collector_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sql_collector_status", value)
 
     @_builtins.property
     @pulumi.getter(name="srcDbInstanceName")
@@ -800,7 +876,9 @@ class InstanceArgs:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
+        The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`.
+
+        > **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
         """
         return pulumi.get(self, "used_time")
 
@@ -858,6 +936,7 @@ class _InstanceState:
                  db_instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 effective_time: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_type: pulumi.Input[Optional[_builtins.str]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
@@ -886,6 +965,7 @@ class _InstanceState:
                  seg_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  src_db_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -899,10 +979,12 @@ class _InstanceState:
         """
         Input properties used for looking up and filtering Instance resources.
 
-        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup set. If specified, the instance is created from the existing backup set. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
-        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.196.0) The connection string of the instance.
+        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`.
+               
+               > **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.196.0) The connection string of the instance.
         :param pulumi.Input[_builtins.bool] create_sample_data: Whether to load the sample dataset after the instance is created. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] data_share_status: Specifies whether to enable or disable data sharing. Default value: `closed`. Valid values:
         :param pulumi.Input[_builtins.str] db_instance_category: The db instance category. Valid values: `Basic`, `HighAvailability`.
@@ -915,6 +997,11 @@ class _InstanceState:
                
                > **NOTE:** `ServerlessPro` is a dedicated Serverless Pro instance form. When `db_instance_mode` is set to `ServerlessPro`, instance sizing is controlled via `serverless_resource` and `cache_storage_size` instead of `instance_spec`.
         :param pulumi.Input[_builtins.str] description: The description of the instance.
+        :param pulumi.Input[_builtins.str] effective_time: The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minor_version`, `seg_node_num`, `master_node_num`, `instance_spec`, `storage_size`, `serverless_resource`, `cache_storage_size`, `seg_disk_performance_level`) is changed. Valid values:
+               - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+               - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintain_start_time` and `maintain_end_time`) and takes effect within it.
+               
+               > **NOTE:** `effective_time` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
                
                > **NOTE:** If `encryption_type` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -923,7 +1010,7 @@ class _InstanceState:
                > **NOTE:** Disk encryption cannot be disabled after it is enabled.
         :param pulumi.Input[_builtins.str] engine: The database engine used by the instance. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance) `EngineVersion`.
         :param pulumi.Input[_builtins.str] engine_version: The version of the database engine used by the instance.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `payment_type`.
         :param pulumi.Input[_builtins.int] instance_group_count: The number of nodes. Valid values: `2`, `4`, `8`, `12`, `16`, `24`, `32`, `64`, `96`, `128`.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes. Valid values: `2C16G`, `4C32G`, `16C128G`, `2C8G`, `4C16G`, `8C32G`, `8C64G`, `16C64G`, `32C256G`, `64C512G`, `96C768G`, `128C1024G`.
@@ -932,32 +1019,48 @@ class _InstanceState:
                - If `db_instance_mode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
                
                > **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-               **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
+               
+               > **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
-               Default to creating a whitelist group with the group name "default" and security_ip_list "127.0.0.1".
+               If not set, a whitelist group named `default` is created with `security_ip_list` set to `127.0.0.1`. This parameter conflicts with `security_ip_list`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 03:00Z. start time should be later than end time.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 02:00Z.
         :param pulumi.Input[_builtins.int] master_cu: The amount of coordinator node resources. Valid values: `2`, `4`, `8`, `16`, `32`.
-        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes. **NOTE:** Field `master_node_num` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes.
         :param pulumi.Input[_builtins.str] minor_version: The minor version of the instance. When this attribute is changed, the provider calls the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) operation to upgrade the minor version of the instance and waits until the upgrade is complete. The value must be a valid minor version of the instance's engine version.
                
                > **NOTE:** The instance is created with the latest minor version, so this attribute does not take effect at creation time; it only triggers a minor version upgrade when it is changed after the instance is created. The current minor version of the instance is read back into state.
         :param pulumi.Input[Sequence[pulumi.Input['InstanceParameterArgs']]] parameters: The parameters. See `parameters` below.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         :param pulumi.Input[_builtins.str] period: The duration that you will buy the resource, in month. required when `payment_type` is `Subscription`, including when `payment_type` is modified to `Subscription`. Valid values: `Year`, `Month`.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the instance.
-        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address. **NOTE:** Field `private_ip_address` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the instance.
+        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address.
         :param pulumi.Input[_builtins.str] prod_type: The type of the product. Default value: `standard`. Valid values: `standard`, `cost-effective`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance belongs.
         :param pulumi.Input[_builtins.str] resource_management_mode: Resource management mode. Valid values: `resourceGroup`, `resourceQueue`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead. This parameter conflicts with `ip_whitelist`.
         :param pulumi.Input[_builtins.str] seg_disk_performance_level: The ESSD cloud disk performance level. Valid values: `pl0`, `pl1`, `pl2`.
         :param pulumi.Input[_builtins.int] seg_node_num: Calculate the number of nodes. Valid values: `2` to `512`. The value range of the high-availability version of the storage elastic mode is `4` to `512`, and the value must be a multiple of `4`. The value range of the basic version of the storage elastic mode is `2` to `512`, and the value must be a multiple of `2`. The-Serverless version has a value range of `2` to `512`. The value must be a multiple of `2`.
                
                > **NOTE:** This parameter must be passed in to create a storage elastic mode instance and a Serverless version instance. During the public beta of the Serverless version (from 0101, 2022 to 0131, 2022), a maximum of 12 compute nodes can be created.
-        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`. **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
-        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
-        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`.
+               
+               > **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+               
+               > **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
+        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+               
+               > **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] sql_collector_status: Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+               - `Enabled`: Enables SQL collector.
+               - `Disabled`: Disables SQL collector.
+               
+               > **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+               
+               > **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sql_collector_status = "Disabled"` explicitly to disable it.
         :param pulumi.Input[_builtins.str] src_db_instance_name: The source instance ID for creating an instance from a backup set. Must be set together with `backup_id`; the GPDB CreateDBInstance API requires `SrcDbInstanceName` and `BackupId` to be null or not null at the same time. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] status: The expected status of the instance. Valid values:
@@ -975,7 +1078,9 @@ class _InstanceState:
                
                > **NOTE:** This parameter must be passed in to create a storage reservation mode instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
+        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`.
+               
+               > **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
         :param pulumi.Input[_builtins.str] vector_configuration_status: Specifies whether to enable vector engine optimization. Default value: `disabled`. Valid values: `enabled` and `disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc ID of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
@@ -1004,6 +1109,8 @@ class _InstanceState:
             pulumi.set(__self__, "db_instance_mode", db_instance_mode)
         if description is not None:
             pulumi.set(__self__, "description", description)
+        if effective_time is not None:
+            pulumi.set(__self__, "effective_time", effective_time)
         if encryption_key is not None:
             pulumi.set(__self__, "encryption_key", encryption_key)
         if encryption_type is not None:
@@ -1072,6 +1179,8 @@ class _InstanceState:
             pulumi.set(__self__, "serverless_mode", serverless_mode)
         if serverless_resource is not None:
             pulumi.set(__self__, "serverless_resource", serverless_resource)
+        if sql_collector_status is not None:
+            pulumi.set(__self__, "sql_collector_status", sql_collector_status)
         if src_db_instance_name is not None:
             pulumi.set(__self__, "src_db_instance_name", src_db_instance_name)
         if ssl_enabled is not None:
@@ -1098,7 +1207,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.""")
     def availability_zone(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead.
+        Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead. This parameter conflicts with `zone_id`.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -1122,7 +1231,9 @@ class _InstanceState:
     @pulumi.getter(name="cacheStorageSize")
     def cache_storage_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        The cache storage size, in GB. Valid values: `800` to `102400`.
+
+        > **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         """
         return pulumi.get(self, "cache_storage_size")
 
@@ -1134,7 +1245,7 @@ class _InstanceState:
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The connection string of the instance.
+        (String, Available since v1.196.0) The connection string of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1221,6 +1332,22 @@ class _InstanceState:
         pulumi.set(self, "description", value)
 
     @_builtins.property
+    @pulumi.getter(name="effectiveTime")
+    def effective_time(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minor_version`, `seg_node_num`, `master_node_num`, `instance_spec`, `storage_size`, `serverless_resource`, `cache_storage_size`, `seg_disk_performance_level`) is changed. Valid values:
+        - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+        - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintain_start_time` and `maintain_end_time`) and takes effect within it.
+
+        > **NOTE:** `effective_time` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+        """
+        return pulumi.get(self, "effective_time")
+
+    @effective_time.setter
+    def effective_time(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "effective_time", value)
+
+    @_builtins.property
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1277,7 +1404,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field `instance_charge_type` has been deprecated from version 1.187.0. Use `payment_type` instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead.
+        Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -1319,7 +1446,8 @@ class _InstanceState:
         - If `db_instance_mode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
 
         > **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-        **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
+
+        > **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
         """
         return pulumi.get(self, "instance_spec")
 
@@ -1332,7 +1460,7 @@ class _InstanceState:
     def ip_whitelists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['InstanceIpWhitelistArgs']]]]:
         """
         The ip whitelist. See `ip_whitelist` below.
-        Default to creating a whitelist group with the group name "default" and security_ip_list "127.0.0.1".
+        If not set, a whitelist group named `default` is created with `security_ip_list` set to `127.0.0.1`. This parameter conflicts with `security_ip_list`.
         """
         return pulumi.get(self, "ip_whitelists")
 
@@ -1381,7 +1509,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field `master_node_num` has been deprecated from provider version 1.213.0.""")
     def master_node_num(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of Master nodes. **NOTE:** Field `master_node_num` has been deprecated from provider version 1.213.0.
+        The number of Master nodes.
         """
         return pulumi.get(self, "master_node_num")
 
@@ -1419,7 +1547,9 @@ class _InstanceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+
+        > **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         """
         return pulumi.get(self, "payment_type")
 
@@ -1443,7 +1573,7 @@ class _InstanceState:
     @pulumi.getter
     def port(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.196.0) The connection port of the instance.
+        (String, Available since v1.196.0) The connection port of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -1456,7 +1586,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field `private_ip_address` has been deprecated from provider version 1.213.0.""")
     def private_ip_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The private ip address. **NOTE:** Field `private_ip_address` has been deprecated from provider version 1.213.0.
+        The private ip address.
         """
         return pulumi.get(self, "private_ip_address")
 
@@ -1505,7 +1635,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'security_ip_list' has been deprecated from version 1.187.0. Use 'ip_whitelist' instead.""")
     def security_ip_lists(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead.
+        Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead. This parameter conflicts with `ip_whitelist`.
         """
         return pulumi.get(self, "security_ip_lists")
 
@@ -1543,7 +1673,9 @@ class _InstanceState:
     @pulumi.getter(name="segStorageType")
     def seg_storage_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The seg storage type. Valid values: `cloud_essd`. **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
+        The seg storage type. Valid values: `cloud_essd`.
+
+        > **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
         """
         return pulumi.get(self, "seg_storage_type")
 
@@ -1555,7 +1687,9 @@ class _InstanceState:
     @pulumi.getter(name="serverlessMode")
     def serverless_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
+        The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+
+        > **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
         """
         return pulumi.get(self, "serverless_mode")
 
@@ -1567,13 +1701,33 @@ class _InstanceState:
     @pulumi.getter(name="serverlessResource")
     def serverless_resource(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+
+        > **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         """
         return pulumi.get(self, "serverless_resource")
 
     @serverless_resource.setter
     def serverless_resource(self, value: pulumi.Input[Optional[_builtins.int]]):
         pulumi.set(self, "serverless_resource", value)
+
+    @_builtins.property
+    @pulumi.getter(name="sqlCollectorStatus")
+    def sql_collector_status(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+        - `Enabled`: Enables SQL collector.
+        - `Disabled`: Disables SQL collector.
+
+        > **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+
+        > **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sql_collector_status = "Disabled"` explicitly to disable it.
+        """
+        return pulumi.get(self, "sql_collector_status")
+
+    @sql_collector_status.setter
+    def sql_collector_status(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "sql_collector_status", value)
 
     @_builtins.property
     @pulumi.getter(name="srcDbInstanceName")
@@ -1651,7 +1805,9 @@ class _InstanceState:
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
+        The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`.
+
+        > **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
         """
         return pulumi.get(self, "used_time")
 
@@ -1723,6 +1879,7 @@ class Instance(pulumi.CustomResource):
                  db_instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 effective_time: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_type: pulumi.Input[Optional[_builtins.str]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1750,6 +1907,7 @@ class Instance(pulumi.CustomResource):
                  seg_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  src_db_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1820,9 +1978,11 @@ class Instance(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup set. If specified, the instance is created from the existing backup set. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
-        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`.
+               
+               > **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         :param pulumi.Input[_builtins.bool] create_sample_data: Whether to load the sample dataset after the instance is created. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] data_share_status: Specifies whether to enable or disable data sharing. Default value: `closed`. Valid values:
         :param pulumi.Input[_builtins.str] db_instance_category: The db instance category. Valid values: `Basic`, `HighAvailability`.
@@ -1835,6 +1995,11 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:** `ServerlessPro` is a dedicated Serverless Pro instance form. When `db_instance_mode` is set to `ServerlessPro`, instance sizing is controlled via `serverless_resource` and `cache_storage_size` instead of `instance_spec`.
         :param pulumi.Input[_builtins.str] description: The description of the instance.
+        :param pulumi.Input[_builtins.str] effective_time: The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minor_version`, `seg_node_num`, `master_node_num`, `instance_spec`, `storage_size`, `serverless_resource`, `cache_storage_size`, `seg_disk_performance_level`) is changed. Valid values:
+               - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+               - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintain_start_time` and `maintain_end_time`) and takes effect within it.
+               
+               > **NOTE:** `effective_time` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
                
                > **NOTE:** If `encryption_type` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -1843,7 +2008,7 @@ class Instance(pulumi.CustomResource):
                > **NOTE:** Disk encryption cannot be disabled after it is enabled.
         :param pulumi.Input[_builtins.str] engine: The database engine used by the instance. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance) `EngineVersion`.
         :param pulumi.Input[_builtins.str] engine_version: The version of the database engine used by the instance.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `payment_type`.
         :param pulumi.Input[_builtins.int] instance_group_count: The number of nodes. Valid values: `2`, `4`, `8`, `12`, `16`, `24`, `32`, `64`, `96`, `128`.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes. Valid values: `2C16G`, `4C32G`, `16C128G`, `2C8G`, `4C16G`, `8C32G`, `8C64G`, `16C64G`, `32C256G`, `64C512G`, `96C768G`, `128C1024G`.
@@ -1852,31 +2017,47 @@ class Instance(pulumi.CustomResource):
                - If `db_instance_mode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
                
                > **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-               **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
+               
+               > **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
-               Default to creating a whitelist group with the group name "default" and security_ip_list "127.0.0.1".
+               If not set, a whitelist group named `default` is created with `security_ip_list` set to `127.0.0.1`. This parameter conflicts with `security_ip_list`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 03:00Z. start time should be later than end time.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 02:00Z.
         :param pulumi.Input[_builtins.int] master_cu: The amount of coordinator node resources. Valid values: `2`, `4`, `8`, `16`, `32`.
-        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes. **NOTE:** Field `master_node_num` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes.
         :param pulumi.Input[_builtins.str] minor_version: The minor version of the instance. When this attribute is changed, the provider calls the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) operation to upgrade the minor version of the instance and waits until the upgrade is complete. The value must be a valid minor version of the instance's engine version.
                
                > **NOTE:** The instance is created with the latest minor version, so this attribute does not take effect at creation time; it only triggers a minor version upgrade when it is changed after the instance is created. The current minor version of the instance is read back into state.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]] parameters: The parameters. See `parameters` below.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         :param pulumi.Input[_builtins.str] period: The duration that you will buy the resource, in month. required when `payment_type` is `Subscription`, including when `payment_type` is modified to `Subscription`. Valid values: `Year`, `Month`.
-        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address. **NOTE:** Field `private_ip_address` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address.
         :param pulumi.Input[_builtins.str] prod_type: The type of the product. Default value: `standard`. Valid values: `standard`, `cost-effective`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance belongs.
         :param pulumi.Input[_builtins.str] resource_management_mode: Resource management mode. Valid values: `resourceGroup`, `resourceQueue`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead. This parameter conflicts with `ip_whitelist`.
         :param pulumi.Input[_builtins.str] seg_disk_performance_level: The ESSD cloud disk performance level. Valid values: `pl0`, `pl1`, `pl2`.
         :param pulumi.Input[_builtins.int] seg_node_num: Calculate the number of nodes. Valid values: `2` to `512`. The value range of the high-availability version of the storage elastic mode is `4` to `512`, and the value must be a multiple of `4`. The value range of the basic version of the storage elastic mode is `2` to `512`, and the value must be a multiple of `2`. The-Serverless version has a value range of `2` to `512`. The value must be a multiple of `2`.
                
                > **NOTE:** This parameter must be passed in to create a storage elastic mode instance and a Serverless version instance. During the public beta of the Serverless version (from 0101, 2022 to 0131, 2022), a maximum of 12 compute nodes can be created.
-        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`. **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
-        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
-        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`.
+               
+               > **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+               
+               > **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
+        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+               
+               > **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] sql_collector_status: Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+               - `Enabled`: Enables SQL collector.
+               - `Disabled`: Disables SQL collector.
+               
+               > **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+               
+               > **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sql_collector_status = "Disabled"` explicitly to disable it.
         :param pulumi.Input[_builtins.str] src_db_instance_name: The source instance ID for creating an instance from a backup set. Must be set together with `backup_id`; the GPDB CreateDBInstance API requires `SrcDbInstanceName` and `BackupId` to be null or not null at the same time. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] status: The expected status of the instance. Valid values:
@@ -1894,7 +2075,9 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:** This parameter must be passed in to create a storage reservation mode instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
+        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`.
+               
+               > **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
         :param pulumi.Input[_builtins.str] vector_configuration_status: Specifies whether to enable vector engine optimization. Default value: `disabled`. Valid values: `enabled` and `disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc ID of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
@@ -1987,6 +2170,7 @@ class Instance(pulumi.CustomResource):
                  db_instance_class: pulumi.Input[Optional[_builtins.str]] = None,
                  db_instance_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  description: pulumi.Input[Optional[_builtins.str]] = None,
+                 effective_time: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
                  encryption_type: pulumi.Input[Optional[_builtins.str]] = None,
                  engine: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2014,6 +2198,7 @@ class Instance(pulumi.CustomResource):
                  seg_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_mode: pulumi.Input[Optional[_builtins.str]] = None,
                  serverless_resource: pulumi.Input[Optional[_builtins.int]] = None,
+                 sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
                  src_db_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
                  ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2044,6 +2229,7 @@ class Instance(pulumi.CustomResource):
                 raise TypeError("Missing required property 'db_instance_mode'")
             __props__.__dict__["db_instance_mode"] = db_instance_mode
             __props__.__dict__["description"] = description
+            __props__.__dict__["effective_time"] = effective_time
             __props__.__dict__["encryption_key"] = encryption_key
             __props__.__dict__["encryption_type"] = encryption_type
             if engine is None and not opts.urn:
@@ -2075,6 +2261,7 @@ class Instance(pulumi.CustomResource):
             __props__.__dict__["seg_storage_type"] = seg_storage_type
             __props__.__dict__["serverless_mode"] = serverless_mode
             __props__.__dict__["serverless_resource"] = serverless_resource
+            __props__.__dict__["sql_collector_status"] = sql_collector_status
             __props__.__dict__["src_db_instance_name"] = src_db_instance_name
             __props__.__dict__["ssl_enabled"] = ssl_enabled
             __props__.__dict__["status"] = status
@@ -2109,6 +2296,7 @@ class Instance(pulumi.CustomResource):
             db_instance_class: pulumi.Input[Optional[_builtins.str]] = None,
             db_instance_mode: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            effective_time: pulumi.Input[Optional[_builtins.str]] = None,
             encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
             encryption_type: pulumi.Input[Optional[_builtins.str]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2137,6 +2325,7 @@ class Instance(pulumi.CustomResource):
             seg_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_mode: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_resource: pulumi.Input[Optional[_builtins.int]] = None,
+            sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
             src_db_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2154,10 +2343,12 @@ class Instance(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead.
+        :param pulumi.Input[_builtins.str] availability_zone: Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead. This parameter conflicts with `zone_id`.
         :param pulumi.Input[_builtins.str] backup_id: The ID of the backup set. If specified, the instance is created from the existing backup set. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
-        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
-        :param pulumi.Input[_builtins.str] connection_string: (Available since v1.196.0) The connection string of the instance.
+        :param pulumi.Input[_builtins.int] cache_storage_size: The cache storage size, in GB. Valid values: `800` to `102400`.
+               
+               > **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] connection_string: (String, Available since v1.196.0) The connection string of the instance.
         :param pulumi.Input[_builtins.bool] create_sample_data: Whether to load the sample dataset after the instance is created. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] data_share_status: Specifies whether to enable or disable data sharing. Default value: `closed`. Valid values:
         :param pulumi.Input[_builtins.str] db_instance_category: The db instance category. Valid values: `Basic`, `HighAvailability`.
@@ -2170,6 +2361,11 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:** `ServerlessPro` is a dedicated Serverless Pro instance form. When `db_instance_mode` is set to `ServerlessPro`, instance sizing is controlled via `serverless_resource` and `cache_storage_size` instead of `instance_spec`.
         :param pulumi.Input[_builtins.str] description: The description of the instance.
+        :param pulumi.Input[_builtins.str] effective_time: The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minor_version`, `seg_node_num`, `master_node_num`, `instance_spec`, `storage_size`, `serverless_resource`, `cache_storage_size`, `seg_disk_performance_level`) is changed. Valid values:
+               - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+               - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintain_start_time` and `maintain_end_time`) and takes effect within it.
+               
+               > **NOTE:** `effective_time` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
         :param pulumi.Input[_builtins.str] encryption_key: The ID of the encryption key.
                
                > **NOTE:** If `encryption_type` is set to `CloudDisk`, you must specify an encryption key that resides in the same region as the cloud disk that is specified by EncryptionType. Otherwise, leave this parameter empty.
@@ -2178,7 +2374,7 @@ class Instance(pulumi.CustomResource):
                > **NOTE:** Disk encryption cannot be disabled after it is enabled.
         :param pulumi.Input[_builtins.str] engine: The database engine used by the instance. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance) `EngineVersion`.
         :param pulumi.Input[_builtins.str] engine_version: The version of the database engine used by the instance.
-        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `payment_type`.
         :param pulumi.Input[_builtins.int] instance_group_count: The number of nodes. Valid values: `2`, `4`, `8`, `12`, `16`, `24`, `32`, `64`, `96`, `128`.
         :param pulumi.Input[_builtins.str] instance_network_type: The network type of the instance. Valid values: `VPC`.
         :param pulumi.Input[_builtins.str] instance_spec: The specification of segment nodes. Valid values: `2C16G`, `4C32G`, `16C128G`, `2C8G`, `4C16G`, `8C32G`, `8C64G`, `16C64G`, `32C256G`, `64C512G`, `96C768G`, `128C1024G`.
@@ -2187,32 +2383,48 @@ class Instance(pulumi.CustomResource):
                - If `db_instance_mode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
                
                > **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-               **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
+               
+               > **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceIpWhitelistArgs', 'InstanceIpWhitelistArgsDict', 'outputs.InstanceIpWhitelist']]]] ip_whitelists: The ip whitelist. See `ip_whitelist` below.
-               Default to creating a whitelist group with the group name "default" and security_ip_list "127.0.0.1".
+               If not set, a whitelist group named `default` is created with `security_ip_list` set to `127.0.0.1`. This parameter conflicts with `security_ip_list`.
         :param pulumi.Input[_builtins.str] maintain_end_time: The end time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 03:00Z. start time should be later than end time.
         :param pulumi.Input[_builtins.str] maintain_start_time: The start time of the maintenance window for the instance. in the format of HH:mmZ (UTC time), for example 02:00Z.
         :param pulumi.Input[_builtins.int] master_cu: The amount of coordinator node resources. Valid values: `2`, `4`, `8`, `16`, `32`.
-        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes. **NOTE:** Field `master_node_num` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.int] master_node_num: The number of Master nodes.
         :param pulumi.Input[_builtins.str] minor_version: The minor version of the instance. When this attribute is changed, the provider calls the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) operation to upgrade the minor version of the instance and waits until the upgrade is complete. The value must be a valid minor version of the instance's engine version.
                
                > **NOTE:** The instance is created with the latest minor version, so this attribute does not take effect at creation time; it only triggers a minor version upgrade when it is changed after the instance is created. The current minor version of the instance is read back into state.
         :param pulumi.Input[Sequence[pulumi.Input[Union['InstanceParameterArgs', 'InstanceParameterArgsDict', 'outputs.InstanceParameter']]]] parameters: The parameters. See `parameters` below.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+               
+               > **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         :param pulumi.Input[_builtins.str] period: The duration that you will buy the resource, in month. required when `payment_type` is `Subscription`, including when `payment_type` is modified to `Subscription`. Valid values: `Year`, `Month`.
-        :param pulumi.Input[_builtins.str] port: (Available since v1.196.0) The connection port of the instance.
-        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address. **NOTE:** Field `private_ip_address` has been deprecated from provider version 1.213.0.
+        :param pulumi.Input[_builtins.str] port: (String, Available since v1.196.0) The connection port of the instance.
+        :param pulumi.Input[_builtins.str] private_ip_address: The private ip address.
         :param pulumi.Input[_builtins.str] prod_type: The type of the product. Default value: `standard`. Valid values: `standard`, `cost-effective`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the enterprise resource group to which the instance belongs.
         :param pulumi.Input[_builtins.str] resource_management_mode: Resource management mode. Valid values: `resourceGroup`, `resourceQueue`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead. This parameter conflicts with `ip_whitelist`.
         :param pulumi.Input[_builtins.str] seg_disk_performance_level: The ESSD cloud disk performance level. Valid values: `pl0`, `pl1`, `pl2`.
         :param pulumi.Input[_builtins.int] seg_node_num: Calculate the number of nodes. Valid values: `2` to `512`. The value range of the high-availability version of the storage elastic mode is `4` to `512`, and the value must be a multiple of `4`. The value range of the basic version of the storage elastic mode is `2` to `512`, and the value must be a multiple of `2`. The-Serverless version has a value range of `2` to `512`. The value must be a multiple of `2`.
                
                > **NOTE:** This parameter must be passed in to create a storage elastic mode instance and a Serverless version instance. During the public beta of the Serverless version (from 0101, 2022 to 0131, 2022), a maximum of 12 compute nodes can be created.
-        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`. **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
-        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
-        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] seg_storage_type: The seg storage type. Valid values: `cloud_essd`.
+               
+               > **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] serverless_mode: The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+               
+               > **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
+        :param pulumi.Input[_builtins.int] serverless_resource: The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+               
+               > **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        :param pulumi.Input[_builtins.str] sql_collector_status: Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+               - `Enabled`: Enables SQL collector.
+               - `Disabled`: Disables SQL collector.
+               
+               > **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+               
+               > **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sql_collector_status = "Disabled"` explicitly to disable it.
         :param pulumi.Input[_builtins.str] src_db_instance_name: The source instance ID for creating an instance from a backup set. Must be set together with `backup_id`; the GPDB CreateDBInstance API requires `SrcDbInstanceName` and `BackupId` to be null or not null at the same time. See [CreateDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-createdbinstance).
         :param pulumi.Input[_builtins.int] ssl_enabled: Enable or disable SSL. Valid values: `0` and `1`.
         :param pulumi.Input[_builtins.str] status: The expected status of the instance. Valid values:
@@ -2230,7 +2442,9 @@ class Instance(pulumi.CustomResource):
                
                > **NOTE:** This parameter must be passed in to create a storage reservation mode instance.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
+        :param pulumi.Input[_builtins.str] used_time: The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`.
+               
+               > **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
         :param pulumi.Input[_builtins.str] vector_configuration_status: Specifies whether to enable vector engine optimization. Default value: `disabled`. Valid values: `enabled` and `disabled`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc ID of the resource.
         :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
@@ -2250,6 +2464,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["db_instance_class"] = db_instance_class
         __props__.__dict__["db_instance_mode"] = db_instance_mode
         __props__.__dict__["description"] = description
+        __props__.__dict__["effective_time"] = effective_time
         __props__.__dict__["encryption_key"] = encryption_key
         __props__.__dict__["encryption_type"] = encryption_type
         __props__.__dict__["engine"] = engine
@@ -2278,6 +2493,7 @@ class Instance(pulumi.CustomResource):
         __props__.__dict__["seg_storage_type"] = seg_storage_type
         __props__.__dict__["serverless_mode"] = serverless_mode
         __props__.__dict__["serverless_resource"] = serverless_resource
+        __props__.__dict__["sql_collector_status"] = sql_collector_status
         __props__.__dict__["src_db_instance_name"] = src_db_instance_name
         __props__.__dict__["ssl_enabled"] = ssl_enabled
         __props__.__dict__["status"] = status
@@ -2303,6 +2519,7 @@ class Instance(pulumi.CustomResource):
             db_instance_class: pulumi.Input[Optional[_builtins.str]] = None,
             db_instance_mode: pulumi.Input[Optional[_builtins.str]] = None,
             description: pulumi.Input[Optional[_builtins.str]] = None,
+            effective_time: pulumi.Input[Optional[_builtins.str]] = None,
             encryption_key: pulumi.Input[Optional[_builtins.str]] = None,
             encryption_type: pulumi.Input[Optional[_builtins.str]] = None,
             engine: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2331,6 +2548,7 @@ class Instance(pulumi.CustomResource):
             seg_storage_type: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_mode: pulumi.Input[Optional[_builtins.str]] = None,
             serverless_resource: pulumi.Input[Optional[_builtins.int]] = None,
+            sql_collector_status: pulumi.Input[Optional[_builtins.str]] = None,
             src_db_instance_name: pulumi.Input[Optional[_builtins.str]] = None,
             ssl_enabled: pulumi.Input[Optional[_builtins.int]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2352,6 +2570,7 @@ class Instance(pulumi.CustomResource):
         __props__["dbInstanceClass"] = db_instance_class
         __props__["dbInstanceMode"] = db_instance_mode
         __props__["description"] = description
+        __props__["effectiveTime"] = effective_time
         __props__["encryptionKey"] = encryption_key
         __props__["encryptionType"] = encryption_type
         __props__["engine"] = engine
@@ -2380,6 +2599,7 @@ class Instance(pulumi.CustomResource):
         __props__["segStorageType"] = seg_storage_type
         __props__["serverlessMode"] = serverless_mode
         __props__["serverlessResource"] = serverless_resource
+        __props__["sqlCollectorStatus"] = sql_collector_status
         __props__["srcDbInstanceName"] = src_db_instance_name
         __props__["sslEnabled"] = ssl_enabled
         __props__["status"] = status
@@ -2397,7 +2617,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'availability_zone' has been deprecated from version 1.187.0. Use 'zone_id' instead.""")
     def availability_zone(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead.
+        Field `availability_zone` has been deprecated from provider version 1.187.0. New field `zone_id` instead. This parameter conflicts with `zone_id`.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -2413,7 +2633,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="cacheStorageSize")
     def cache_storage_size(self) -> pulumi.Output[_builtins.int]:
         """
-        The cache storage size, in GB. Valid values: `800` to `102400`. **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        The cache storage size, in GB. Valid values: `800` to `102400`.
+
+        > **NOTE:** `cache_storage_size` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         """
         return pulumi.get(self, "cache_storage_size")
 
@@ -2421,7 +2643,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The connection string of the instance.
+        (String, Available since v1.196.0) The connection string of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -2480,6 +2702,18 @@ class Instance(pulumi.CustomResource):
         return pulumi.get(self, "description")
 
     @_builtins.property
+    @pulumi.getter(name="effectiveTime")
+    def effective_time(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The effective time of an in-place upgrade task. It is sent with the [UpgradeDBVersion](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbversion) and [UpgradeDBInstance](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-upgradedbinstance) operations when one of the upgradable attributes (`minor_version`, `seg_node_num`, `master_node_num`, `instance_spec`, `storage_size`, `serverless_resource`, `cache_storage_size`, `seg_disk_performance_level`) is changed. Valid values:
+        - `Immediate`: The upgrade takes effect immediately. This is the API default when the attribute is not set.
+        - `MaintainTime`: The upgrade is scheduled into the maintenance window (configured via `maintain_start_time` and `maintain_end_time`) and takes effect within it.
+
+        > **NOTE:** `effective_time` is a per-operation modifier and is not an instance attribute, so it is not read back from the API. When `MaintainTime` is used, the upgrade executes at the next maintenance window: until the upgrade task runs, the API keeps reporting the previous values of the upgraded attributes and the provider reports a plan diff for them. The provider does not wait for the value convergence in this case and returns after the upgrade request is accepted.
+        """
+        return pulumi.get(self, "effective_time")
+
+    @_builtins.property
     @pulumi.getter(name="encryptionKey")
     def encryption_key(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -2520,7 +2754,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field `instance_charge_type` has been deprecated from version 1.187.0. Use `payment_type` instead.""")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead.
+        Field `instance_charge_type` has been deprecated from provider version 1.187.0. New field `payment_type` instead. Valid values: `Prepaid`, `Postpaid`. This parameter conflicts with `payment_type`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -2550,7 +2784,8 @@ class Instance(pulumi.CustomResource):
         - If `db_instance_mode` is set to `Serverless`. Valid values: `4C16G`, `8C32G`.
 
         > **NOTE:** This parameter must be passed to create a storage elastic mode instance and a serverless version instance.
-        **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
+
+        > **NOTE:** For `ServerlessPro` instances, `instance_spec` is a server-side placeholder (e.g. `1C8G`) returned by the API and is not user-configurable; sizing is controlled via `serverless_resource` and `cache_storage_size`. The placeholder is read into state but should not be set in the configuration.
         """
         return pulumi.get(self, "instance_spec")
 
@@ -2559,7 +2794,7 @@ class Instance(pulumi.CustomResource):
     def ip_whitelists(self) -> pulumi.Output[Sequence['outputs.InstanceIpWhitelist']]:
         """
         The ip whitelist. See `ip_whitelist` below.
-        Default to creating a whitelist group with the group name "default" and security_ip_list "127.0.0.1".
+        If not set, a whitelist group named `default` is created with `security_ip_list` set to `127.0.0.1`. This parameter conflicts with `security_ip_list`.
         """
         return pulumi.get(self, "ip_whitelists")
 
@@ -2592,7 +2827,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field `master_node_num` has been deprecated from provider version 1.213.0.""")
     def master_node_num(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of Master nodes. **NOTE:** Field `master_node_num` has been deprecated from provider version 1.213.0.
+        The number of Master nodes.
         """
         return pulumi.get(self, "master_node_num")
 
@@ -2618,7 +2853,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`. **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
+        The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+
+        > **NOTE:** From provider version 1.287.0, `payment_type` can be modified in both directions between `Subscription` and `PayAsYouGo`. When modifying the billing method of an instance to `Subscription`, `period` and `used_time` are required; when modifying the billing method of an instance to `PayAsYouGo`, `period` and `used_time` are not required. See [ModifyDBInstancePayType](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifydbinstancepaytype).
         """
         return pulumi.get(self, "payment_type")
 
@@ -2634,7 +2871,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def port(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.196.0) The connection port of the instance.
+        (String, Available since v1.196.0) The connection port of the instance.
         """
         return pulumi.get(self, "port")
 
@@ -2643,7 +2880,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field `private_ip_address` has been deprecated from provider version 1.213.0.""")
     def private_ip_address(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The private ip address. **NOTE:** Field `private_ip_address` has been deprecated from provider version 1.213.0.
+        The private ip address.
         """
         return pulumi.get(self, "private_ip_address")
 
@@ -2676,7 +2913,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'security_ip_list' has been deprecated from version 1.187.0. Use 'ip_whitelist' instead.""")
     def security_ip_lists(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead.
+        Field `security_ip_list` has been deprecated from provider version 1.187.0. New field `ip_whitelist` instead. This parameter conflicts with `ip_whitelist`.
         """
         return pulumi.get(self, "security_ip_lists")
 
@@ -2702,7 +2939,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="segStorageType")
     def seg_storage_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The seg storage type. Valid values: `cloud_essd`. **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
+        The seg storage type. Valid values: `cloud_essd`.
+
+        > **NOTE:** If `db_instance_mode` is set to `StorageElastic`, `seg_storage_type` is required. From version 1.233.1, `seg_storage_type` cannot be modified, or set to `cloud_efficiency`. `seg_storage_type` can only be set to `cloud_essd`.
         """
         return pulumi.get(self, "seg_storage_type")
 
@@ -2710,7 +2949,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="serverlessMode")
     def serverless_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        The mode of the Serverless instance. Valid values: `Manual`, `Auto`. **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
+        The mode of the Serverless instance. Valid values: `Manual`, `Auto`.
+
+        > **NOTE:** `serverless_mode` is valid only when `db_instance_mode` is set to `Serverless`.
         """
         return pulumi.get(self, "serverless_mode")
 
@@ -2718,9 +2959,25 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="serverlessResource")
     def serverless_resource(self) -> pulumi.Output[_builtins.int]:
         """
-        The computing resource threshold, in ACU. Valid values: `16` to `1024`. **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
+        The computing resource threshold, in ACU. Valid values: `16` to `1024`.
+
+        > **NOTE:** `serverless_resource` is valid only when `db_instance_mode` is set to `ServerlessPro`. The value can be modified in place for `ServerlessPro` instances.
         """
         return pulumi.get(self, "serverless_resource")
+
+    @_builtins.property
+    @pulumi.getter(name="sqlCollectorStatus")
+    def sql_collector_status(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        Specifies whether to enable or disable SQL explorer (SQL collector). The provider calls the [ModifySQLCollectorPolicy](https://www.alibabacloud.com/help/en/analyticdb-for-postgresql/latest/api-gpdb-2016-05-03-modifysqlcollectorpolicy) operation when this attribute is set or changed. Valid values:
+        - `Enabled`: Enables SQL collector.
+        - `Disabled`: Disables SQL collector.
+
+        > **NOTE:** The ModifySQLCollectorPolicy operation is supported only by storage-reserved instances and the Serverless auto-scheduling version. Check the product documentation for the support scope of your instance mode.
+
+        > **NOTE:** The GPDB API does not provide an operation to query the SQL collector status, so this attribute is write-only: it is not read back into state during `terraform refresh` or import. Removing the attribute from the configuration does not disable SQL collector either: the provider does not call ModifySQLCollectorPolicy in that case, so the cloud-side status stays unchanged. Set `sql_collector_status = "Disabled"` explicitly to disable it.
+        """
+        return pulumi.get(self, "sql_collector_status")
 
     @_builtins.property
     @pulumi.getter(name="srcDbInstanceName")
@@ -2778,7 +3035,9 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="usedTime")
     def used_time(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`. **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
+        The used time. When the parameter `period` is `Year`, the `used_time` value is `1` to `3`. When the parameter `period` is `Month`, the `used_time` value is `1` to `9`.
+
+        > **NOTE:** From provider version 1.287.0, `used_time` is required (together with `period`) when `payment_type` is modified to `Subscription`.
         """
         return pulumi.get(self, "used_time")
 

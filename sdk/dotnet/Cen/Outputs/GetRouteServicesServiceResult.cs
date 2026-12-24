@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The IP address of the cloud service.
+        /// (List) The IP address of the cloud service.
         /// </summary>
         public readonly ImmutableArray<string> Cidrs;
         /// <summary>
-        /// The description of the cloud service.
+        /// (String) The description of the cloud service.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string HostVpcId;
         /// <summary>
-        /// The ID of the route service.
+        /// (String) The ID of the route service.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The update interval. Default value: 5. The value cannot be modified.
+        /// (String) The update interval. Default value: `5`. The value cannot be modified.
         /// </summary>
         public readonly string UpdateInterval;
 

@@ -50,13 +50,13 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class ServiceLinkedRole : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the role.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the role.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        /// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         /// </summary>
         [Output("customSuffix")]
         public Output<string?> CustomSuffix { get; private set; } = null!;
@@ -68,13 +68,13 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the role.
+        /// (String) The ID of the role.
         /// </summary>
         [Output("roleId")]
         public Output<string> RoleId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the role.
+        /// (String) The name of the role.
         /// </summary>
         [Output("roleName")]
         public Output<string> RoleName { get; private set; } = null!;
@@ -132,7 +132,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class ServiceLinkedRoleArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        /// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         /// </summary>
         [Input("customSuffix")]
         public Input<string>? CustomSuffix { get; set; }
@@ -158,13 +158,13 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class ServiceLinkedRoleState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The Alibaba Cloud Resource Name (ARN) of the role.
+        /// (String) The Alibaba Cloud Resource Name (ARN) of the role.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is ServiceLinkedRoleName_Example.
+        /// The suffix of the role name. Only a few service linked roles support custom suffixes. The role name (including its suffix) must be 1 to 64 characters in length and can contain letters, digits, periods (.), and hyphens (-). For example, if the suffix is Example, the role name is `ServiceLinkedRoleName_Example`.
         /// </summary>
         [Input("customSuffix")]
         public Input<string>? CustomSuffix { get; set; }
@@ -176,13 +176,13 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ID of the role.
+        /// (String) The ID of the role.
         /// </summary>
         [Input("roleId")]
         public Input<string>? RoleId { get; set; }
 
         /// <summary>
-        /// The name of the role.
+        /// (String) The name of the role.
         /// </summary>
         [Input("roleName")]
         public Input<string>? RoleName { get; set; }

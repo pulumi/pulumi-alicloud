@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Api Gateway Models of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.187.0+.
+// > **NOTE:** Available since v1.187.0.
 //
 // ## Example Usage
 //
@@ -81,17 +81,17 @@ type GetModelsArgs struct {
 
 // A collection of values returned by getModels.
 type GetModelsResult struct {
-	// The group of the model belongs to.
+	// (String) The group of the model belongs to.
 	GroupId string `pulumi:"groupId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The name of the Model.
+	// (String) The name of the Model.
 	ModelName *string `pulumi:"modelName"`
-	// A list of Api Gateway Models. Each element contains the following attributes:
+	// A list of Api Gateway Models.
 	Models    []GetModelsModel `pulumi:"models"`
 	NameRegex *string          `pulumi:"nameRegex"`
-	// A list of Model names.
+	// (List) A list of Model names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
@@ -138,7 +138,7 @@ func (o GetModelsResultOutput) ToGetModelsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// The group of the model belongs to.
+// (String) The group of the model belongs to.
 func (o GetModelsResultOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetModelsResult) string { return v.GroupId }).(pulumi.StringOutput)
 }
@@ -152,12 +152,12 @@ func (o GetModelsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetModelsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The name of the Model.
+// (String) The name of the Model.
 func (o GetModelsResultOutput) ModelName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetModelsResult) *string { return v.ModelName }).(pulumi.StringPtrOutput)
 }
 
-// A list of Api Gateway Models. Each element contains the following attributes:
+// A list of Api Gateway Models.
 func (o GetModelsResultOutput) Models() GetModelsModelArrayOutput {
 	return o.ApplyT(func(v GetModelsResult) []GetModelsModel { return v.Models }).(GetModelsModelArrayOutput)
 }
@@ -166,7 +166,7 @@ func (o GetModelsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetModelsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Model names.
+// (List) A list of Model names.
 func (o GetModelsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetModelsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

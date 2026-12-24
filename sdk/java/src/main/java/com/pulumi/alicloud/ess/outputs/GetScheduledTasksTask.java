@@ -13,52 +13,52 @@ import java.util.Objects;
 @CustomType
 public final class GetScheduledTasksTask {
     /**
-     * @return Description of the scheduled task.
+     * @return (String) Description of the scheduled task.
      * 
      */
     private String description;
     /**
-     * @return ID of the scheduled task id.
+     * @return (String) ID of the scheduled task id.
      * 
      */
     private String id;
     /**
-     * @return The time period during which a failed scheduled task is retried.
+     * @return (Int) The time period during which a failed scheduled task is retried.
      * 
      */
     private Integer launchExpirationTime;
     /**
-     * @return The time at which the scheduled task is triggered.
+     * @return (String) The time at which the scheduled task is triggered.
      * 
      */
     private String launchTime;
     /**
-     * @return The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+     * @return (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
      * 
      */
     private Integer maxValue;
     /**
-     * @return The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+     * @return (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
      * 
      */
     private Integer minValue;
     /**
-     * @return Name of the scheduled task name.
+     * @return (String) Name of the scheduled task name.
      * 
      */
     private String name;
     /**
-     * @return Specifies the end time after which the scheduled task is no longer repeated.
+     * @return (String) Specifies the end time after which the scheduled task is no longer repeated.
      * 
      */
     private String recurrenceEndTime;
     /**
-     * @return Specifies the recurrence type of the scheduled task.
+     * @return (String) Specifies the recurrence type of the scheduled task.
      * 
      */
     private String recurrenceType;
     /**
-     * @return Specifies how often a scheduled task recurs.
+     * @return (String) Specifies how often a scheduled task recurs.
      * 
      */
     private String recurrenceValue;
@@ -73,77 +73,77 @@ public final class GetScheduledTasksTask {
      */
     private String scheduledAction;
     /**
-     * @return Whether to start the scheduled task.
+     * @return (Bool) Whether to start the scheduled task.
      * 
      */
     private Boolean taskEnabled;
 
     private GetScheduledTasksTask() {}
     /**
-     * @return Description of the scheduled task.
+     * @return (String) Description of the scheduled task.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return ID of the scheduled task id.
+     * @return (String) ID of the scheduled task id.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time period during which a failed scheduled task is retried.
+     * @return (Int) The time period during which a failed scheduled task is retried.
      * 
      */
     public Integer launchExpirationTime() {
         return this.launchExpirationTime;
     }
     /**
-     * @return The time at which the scheduled task is triggered.
+     * @return (String) The time at which the scheduled task is triggered.
      * 
      */
     public String launchTime() {
         return this.launchTime;
     }
     /**
-     * @return The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+     * @return (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
      * 
      */
     public Integer maxValue() {
         return this.maxValue;
     }
     /**
-     * @return The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+     * @return (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
      * 
      */
     public Integer minValue() {
         return this.minValue;
     }
     /**
-     * @return Name of the scheduled task name.
+     * @return (String) Name of the scheduled task name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Specifies the end time after which the scheduled task is no longer repeated.
+     * @return (String) Specifies the end time after which the scheduled task is no longer repeated.
      * 
      */
     public String recurrenceEndTime() {
         return this.recurrenceEndTime;
     }
     /**
-     * @return Specifies the recurrence type of the scheduled task.
+     * @return (String) Specifies the recurrence type of the scheduled task.
      * 
      */
     public String recurrenceType() {
         return this.recurrenceType;
     }
     /**
-     * @return Specifies how often a scheduled task recurs.
+     * @return (String) Specifies how often a scheduled task recurs.
      * 
      */
     public String recurrenceValue() {
@@ -164,7 +164,7 @@ public final class GetScheduledTasksTask {
         return this.scheduledAction;
     }
     /**
-     * @return Whether to start the scheduled task.
+     * @return (Bool) Whether to start the scheduled task.
      * 
      */
     public Boolean taskEnabled() {

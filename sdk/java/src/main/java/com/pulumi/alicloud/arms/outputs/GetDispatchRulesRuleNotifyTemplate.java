@@ -11,110 +11,110 @@ import java.util.Objects;
 @CustomType
 public final class GetDispatchRulesRuleNotifyTemplate {
     /**
-     * @return The content of the email.
+     * @return (String) The content of the email.
      * 
      */
     private String emailContent;
     /**
-     * @return The content of the email.
+     * @return (String) The content of the email.
      * 
      */
     private String emailRecoverContent;
     /**
-     * @return The title of the email.
+     * @return (String) The title of the email.
      * 
      */
     private String emailRecoverTitle;
     /**
-     * @return The title of the email.
+     * @return (String) The title of the email.
      * 
      */
     private String emailTitle;
     /**
-     * @return The content of the robot.
+     * @return (String) The content of the robot.
      * 
      */
     private String robotContent;
     /**
-     * @return The content of the SMS.
+     * @return (String) The content of the SMS.
      * 
      */
     private String smsContent;
     /**
-     * @return The content of the SMS.
+     * @return (String) The content of the SMS.
      * 
      */
     private String smsRecoverContent;
     /**
-     * @return The content of the TTS.
+     * @return (String) The content of the TTS.
      * 
      */
     private String ttsContent;
     /**
-     * @return The content of the TTS.
+     * @return (String) The content of the TTS.
      * 
      */
     private String ttsRecoverContent;
 
     private GetDispatchRulesRuleNotifyTemplate() {}
     /**
-     * @return The content of the email.
+     * @return (String) The content of the email.
      * 
      */
     public String emailContent() {
         return this.emailContent;
     }
     /**
-     * @return The content of the email.
+     * @return (String) The content of the email.
      * 
      */
     public String emailRecoverContent() {
         return this.emailRecoverContent;
     }
     /**
-     * @return The title of the email.
+     * @return (String) The title of the email.
      * 
      */
     public String emailRecoverTitle() {
         return this.emailRecoverTitle;
     }
     /**
-     * @return The title of the email.
+     * @return (String) The title of the email.
      * 
      */
     public String emailTitle() {
         return this.emailTitle;
     }
     /**
-     * @return The content of the robot.
+     * @return (String) The content of the robot.
      * 
      */
     public String robotContent() {
         return this.robotContent;
     }
     /**
-     * @return The content of the SMS.
+     * @return (String) The content of the SMS.
      * 
      */
     public String smsContent() {
         return this.smsContent;
     }
     /**
-     * @return The content of the SMS.
+     * @return (String) The content of the SMS.
      * 
      */
     public String smsRecoverContent() {
         return this.smsRecoverContent;
     }
     /**
-     * @return The content of the TTS.
+     * @return (String) The content of the TTS.
      * 
      */
     public String ttsContent() {
         return this.ttsContent;
     }
     /**
-     * @return The content of the TTS.
+     * @return (String) The content of the TTS.
      * 
      */
     public String ttsRecoverContent() {

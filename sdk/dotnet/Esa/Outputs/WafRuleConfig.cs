@@ -38,7 +38,7 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly int? Id;
         /// <summary>
-        /// The ID of the managed rule group (deprecated).
+        /// (Int) The ID of the managed rule group (deprecated).
         /// </summary>
         public readonly int? ManagedGroupId;
         /// <summary>

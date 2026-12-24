@@ -134,10 +134,10 @@ import javax.annotation.Nullable;
  * 
  * ## Import
  * 
- * CEN transit router route table propagation can be imported using the id, e.g.
+ * CEN transit router route table propagation can be imported using the id, which consists of transitRouterAttachmentId and transit_router_route_table_id, e.g.
  * 
  * ```sh
- * $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default tr-********:tr-attach-********
+ * $ pulumi import alicloud:cen/transitRouterRouteTablePropagation:TransitRouterRouteTablePropagation default &lt;transit_router_attachment_id&gt;:&lt;transit_router_route_table_id&gt;
  * ```
  * 
  */
@@ -162,14 +162,14 @@ public class TransitRouterRouteTablePropagation extends com.pulumi.resources.Cus
         return Codegen.optional(this.dryRun);
     }
     /**
-     * The associating status of the network.
+     * (String) The associating status of the network.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The associating status of the network.
+     * @return (String) The associating status of the network.
      * 
      */
     public Output<String> status() {

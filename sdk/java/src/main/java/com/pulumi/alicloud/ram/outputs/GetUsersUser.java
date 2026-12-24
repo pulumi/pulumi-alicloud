@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetUsersUser {
     /**
-     * @return Creation date of the user.
+     * @return (String) Creation date of the user.
      * 
      */
     private String createDate;
     /**
-     * @return The original id is user&#39;s name, but it is user id in 1.37.0+.
+     * @return (String) The original id is user&#39;s name, but it is user id in 1.37.0+.
      * 
      */
     private String id;
     /**
-     * @return Name of the user.
+     * @return (String) Name of the user.
      * 
      */
     private String name;
 
     private GetUsersUser() {}
     /**
-     * @return Creation date of the user.
+     * @return (String) Creation date of the user.
      * 
      */
     public String createDate() {
         return this.createDate;
     }
     /**
-     * @return The original id is user&#39;s name, but it is user id in 1.37.0+.
+     * @return (String) The original id is user&#39;s name, but it is user id in 1.37.0+.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Name of the user.
+     * @return (String) Name of the user.
      * 
      */
     public String name() {

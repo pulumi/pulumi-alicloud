@@ -33,14 +33,14 @@ public final class BucketTransferAccelerationArgs extends com.pulumi.resources.R
     }
 
     /**
-     * Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+     * Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Boolean> enabled;
 
     /**
-     * @return Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+     * @return Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
      * 
      */
     public Optional<Output<Boolean>> enabled() {
@@ -94,7 +94,7 @@ public final class BucketTransferAccelerationArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param enabled Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+         * @param enabled Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class BucketTransferAccelerationArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param enabled Specifies whether to enable transfer acceleration for the bucket. Valid values: true: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
+         * @param enabled Specifies whether to enable transfer acceleration for the bucket. Valid values: `true`: transfer acceleration for the bucket is enabled. false: transfer acceleration for the bucket is disabled.
          * 
          * @return builder
          * 

@@ -51,7 +51,7 @@ class GetContactsResult:
     @pulumi.getter
     def contacts(self) -> Sequence['outputs.GetContactsContactResult']:
         """
-        A list of Contact Entries. Each element contains the following attributes:
+        A list of Contact Entries.
         """
         return pulumi.get(self, "contacts")
 
@@ -72,7 +72,7 @@ class GetContactsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Contact IDs.
+        (List) A list of Contact IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetContactsResult:
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the contact.
+        (String) The name of the contact.
         """
         return pulumi.get(self, "name")
 

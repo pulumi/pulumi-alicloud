@@ -16,14 +16,14 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
     public static final PolicyNetRedirectPolicyArgs Empty = new PolicyNetRedirectPolicyArgs();
 
     /**
-     * Whether to manually configure the transparent proxy.
+     * Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
      * 
      */
     @Import(name="customProxy")
     private @Nullable Output<String> customProxy;
 
     /**
-     * @return Whether to manually configure the transparent proxy.
+     * @return Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
      * 
      */
     public Optional<Output<String>> customProxy() {
@@ -46,14 +46,14 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Whether to enable network redirection.
+     * Whether to enable network redirection. Valid values: `on`, `off`.
      * 
      */
     @Import(name="netRedirect")
     private @Nullable Output<String> netRedirect;
 
     /**
-     * @return Whether to enable network redirection.
+     * @return Whether to enable network redirection. Valid values: `on`, `off`.
      * 
      */
     public Optional<Output<String>> netRedirect() {
@@ -91,14 +91,14 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Agent protocol type.
+     * Agent protocol type. Valid values: `socks5`.
      * 
      */
     @Import(name="proxyType")
     private @Nullable Output<String> proxyType;
 
     /**
-     * @return Agent protocol type.
+     * @return Agent protocol type. Valid values: `socks5`.
      * 
      */
     public Optional<Output<String>> proxyType() {
@@ -151,7 +151,7 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param customProxy Whether to manually configure the transparent proxy.
+         * @param customProxy Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param customProxy Whether to manually configure the transparent proxy.
+         * @param customProxy Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
          * 
          * @return builder
          * 
@@ -193,7 +193,7 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param netRedirect Whether to enable network redirection.
+         * @param netRedirect Whether to enable network redirection. Valid values: `on`, `off`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param netRedirect Whether to enable network redirection.
+         * @param netRedirect Whether to enable network redirection. Valid values: `on`, `off`.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param proxyType Agent protocol type.
+         * @param proxyType Agent protocol type. Valid values: `socks5`.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class PolicyNetRedirectPolicyArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param proxyType Agent protocol type.
+         * @param proxyType Agent protocol type. Valid values: `socks5`.
          * 
          * @return builder
          * 

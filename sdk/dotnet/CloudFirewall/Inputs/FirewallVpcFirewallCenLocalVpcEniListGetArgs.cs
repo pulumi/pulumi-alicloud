@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
     public sealed class FirewallVpcFirewallCenLocalVpcEniListGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the instance of the ENI in the VPC.
+        /// (String) The ID of the instance of the ENI in the VPC.
         /// </summary>
         [Input("eniId")]
         public Input<string>? EniId { get; set; }
 
         /// <summary>
-        /// The private IP address of the ENI in the VPC.
+        /// (String) The private IP address of the ENI in the VPC.
         /// </summary>
         [Input("eniPrivateIpAddress")]
         public Input<string>? EniPrivateIpAddress { get; set; }

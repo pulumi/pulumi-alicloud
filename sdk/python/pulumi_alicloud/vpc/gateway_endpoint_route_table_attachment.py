@@ -66,7 +66,7 @@ class _GatewayEndpointRouteTableAttachmentState:
 
         :param pulumi.Input[_builtins.str] gateway_endpoint_id: The ID of the gateway endpoint instance to which you want to associate the route table.
         :param pulumi.Input[_builtins.str] route_table_id: Routing table ID.
-        :param pulumi.Input[_builtins.str] status: Status of the gateway endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the gateway endpoint.
         """
         if gateway_endpoint_id is not None:
             pulumi.set(__self__, "gateway_endpoint_id", gateway_endpoint_id)
@@ -103,7 +103,7 @@ class _GatewayEndpointRouteTableAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of the gateway endpoint.
+        (String) Status of the gateway endpoint.
         """
         return pulumi.get(self, "status")
 
@@ -295,7 +295,7 @@ class GatewayEndpointRouteTableAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] gateway_endpoint_id: The ID of the gateway endpoint instance to which you want to associate the route table.
         :param pulumi.Input[_builtins.str] route_table_id: Routing table ID.
-        :param pulumi.Input[_builtins.str] status: Status of the gateway endpoint.
+        :param pulumi.Input[_builtins.str] status: (String) Status of the gateway endpoint.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -338,7 +338,7 @@ class GatewayEndpointRouteTableAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of the gateway endpoint.
+        (String) Status of the gateway endpoint.
         """
         return pulumi.get(self, "status")
 

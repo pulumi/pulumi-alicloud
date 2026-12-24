@@ -37,8 +37,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.vpc.VpcFunctions;
  * import com.pulumi.alicloud.vpc.inputs.GetNetworksArgs;
  * import com.pulumi.alicloud.vpc.inputs.GetSwitchesArgs;
- * import com.pulumi.alicloud.ecs.EcsFunctions;
- * import com.pulumi.alicloud.ecs.inputs.GetSecurityGroupsArgs;
+ * import com.pulumi.alicloud.ecs.SecurityGroup;
+ * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
  * import com.pulumi.alicloud.rds.Custom;
  * import com.pulumi.alicloud.rds.CustomArgs;
  * import com.pulumi.alicloud.rds.inputs.CustomSystemDiskArgs;
@@ -67,21 +67,22 @@ import javax.annotation.Nullable;
  * 
  *         final var defaultGetSwitches = VpcFunctions.getSwitches(GetSwitchesArgs.builder()
  *             .vpcId(default_.ids()[0])
- *             .zoneId("cn-hangzhou-i")
+ *             .zoneId("cn-hangzhou-j")
  *             .build());
  * 
- *         final var defaultGetSecurityGroups = EcsFunctions.getSecurityGroups(GetSecurityGroupsArgs.builder()
+ *         var defaultSecurityGroup = new SecurityGroup("defaultSecurityGroup", SecurityGroupArgs.builder()
+ *             .securityGroupName(name)
  *             .vpcId(default_.ids()[0])
- *             .nameRegex("default-NODELETING")
  *             .build());
  * 
  *         var defaultCustom = new Custom("defaultCustom", CustomArgs.builder()
- *             .zoneId(defaultGetSwitches.zoneId())
+ *             .zoneId(defaultGetSwitches.vswitches()[0].zoneId())
  *             .instanceChargeType("PostPaid")
  *             .vswitchId(defaultGetSwitches.ids()[0])
  *             .amount(1)
- *             .securityGroupIds(defaultGetSecurityGroups.ids()[0])
+ *             .securityGroupIds(defaultSecurityGroup.id())
  *             .systemDisk(CustomSystemDiskArgs.builder()
+ *                 .category("cloud_essd")
  *                 .size("40")
  *                 .build())
  *             .force(true)
@@ -90,9 +91,9 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultCustomDisk = new CustomDisk("defaultCustomDisk", CustomDiskArgs.builder()
- *             .zoneId(defaultGetSwitches.zoneId())
+ *             .zoneId(defaultGetSwitches.vswitches()[0].zoneId())
  *             .size(40)
- *             .diskCategory("cloud_ssd")
+ *             .diskCategory("cloud_essd")
  *             .autoPay(true)
  *             .diskName("ran_disk_attach")
  *             .build());
@@ -147,14 +148,14 @@ public class CustomDiskAttachment extends com.pulumi.resources.CustomResource {
         return this.deleteWithInstance;
     }
     /**
-     * The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+     * The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      * 
      */
     @Export(name="diskId", refs={String.class}, tree="[0]")
     private Output<String> diskId;
 
     /**
-     * @return The ID of the cloud disk to be mounted. The cloud disk (&#39;DiskId&#39;) and the instance (&#39;InstanceId&#39;) must be in the same zone.
+     * @return The ID of the cloud disk to be mounted. The cloud disk (`DiskId`) and the instance (`InstanceId`) must be in the same zone.
      * 
      */
     public Output<String> diskId() {
@@ -175,32 +176,46 @@ public class CustomDiskAttachment extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The status of the disk.
+     * (String) The status of the disk.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the disk.
+     * @return (String) The status of the disk.
      * 
      */
     public Output<String> status() {
         return this.status;
+    }
+    /**
+     * (String, Available since v2.8.0) The zone ID of the disk.
+     * 
+     */
+    @Export(name="zoneId", refs={String.class}, tree="[0]")
+    private Output<String> zoneId;
+
+    /**
+     * @return (String, Available since v2.8.0) The zone ID of the disk.
+     * 
+     */
+    public Output<String> zoneId() {
+        return this.zoneId;
     }
 
     /**

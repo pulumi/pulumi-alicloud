@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetNetworkOptimizationsResult {
     /**
-     * @return The ID of the Configuration.
+     * @return (String) The ID of the Configuration.
      * 
      */
     private @Nullable String configId;
     /**
-     * @return The type of the Configuration.
+     * @return (String) The type of the Configuration.
      * 
      */
     private @Nullable String configType;
@@ -33,38 +33,38 @@ public final class GetNetworkOptimizationsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Network Optimization names.
+     * @return (List) A list of Network Optimization names.
      * 
      */
     private List<String> names;
     /**
-     * @return A list of Network Optimizations. Each element contains the following attributes:
+     * @return A list of Network Optimizations.
      * 
      */
     private List<GetNetworkOptimizationsOptimization> optimizations;
     private @Nullable String outputFile;
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     private @Nullable String ruleName;
     private String siteId;
     /**
-     * @return The version of the site.
+     * @return (Int) The version of the site.
      * 
      */
     private @Nullable Integer siteVersion;
 
     private GetNetworkOptimizationsResult() {}
     /**
-     * @return The ID of the Configuration.
+     * @return (String) The ID of the Configuration.
      * 
      */
     public Optional<String> configId() {
         return Optional.ofNullable(this.configId);
     }
     /**
-     * @return The type of the Configuration.
+     * @return (String) The type of the Configuration.
      * 
      */
     public Optional<String> configType() {
@@ -84,14 +84,14 @@ public final class GetNetworkOptimizationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Network Optimization names.
+     * @return (List) A list of Network Optimization names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return A list of Network Optimizations. Each element contains the following attributes:
+     * @return A list of Network Optimizations.
      * 
      */
     public List<GetNetworkOptimizationsOptimization> optimizations() {
@@ -101,7 +101,7 @@ public final class GetNetworkOptimizationsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     public Optional<String> ruleName() {
@@ -111,7 +111,7 @@ public final class GetNetworkOptimizationsResult {
         return this.siteId;
     }
     /**
-     * @return The version of the site.
+     * @return (Int) The version of the site.
      * 
      */
     public Optional<Integer> siteVersion() {

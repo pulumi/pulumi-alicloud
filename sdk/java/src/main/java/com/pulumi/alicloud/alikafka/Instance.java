@@ -23,7 +23,7 @@ import javax.annotation.Nullable;
 /**
  * Provides an AliKafka instance resource.
  * 
- * For information about Kafka instance and how to use it, see [What is alikafka instance](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/api-alikafka-2019-09-16-startinstance).
+ * For information about Kafka instance and how to use it, see [CreatePostPayOrder](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-createpostpayorder).
  * 
  * &gt; **NOTE:** Available since v1.59.0.
  * 
@@ -154,6 +154,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The configurations of Confluent. See `confluentConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
      * 
      */
@@ -162,6 +163,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The configurations of Confluent. See `confluentConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
      * 
      */
@@ -183,14 +185,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.defaultTopicPartitionNum;
     }
     /**
-     * The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+     * The deployment type of the instance.
+     * 
+     * &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
      * 
      */
     @Export(name="deployType", refs={Integer.class}, tree="[0]")
     private Output<Integer> deployType;
 
     /**
-     * @return The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+     * @return The deployment type of the instance.
+     * 
+     * &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
      * 
      */
     public Output<Integer> deployType() {
@@ -198,6 +204,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
      * 
      */
@@ -206,6 +213,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
      * 
      */
@@ -227,14 +235,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.diskType);
     }
     /**
-     * (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
      * 
      */
     @Export(name="domainEndpoint", refs={String.class}, tree="[0]")
     private Output<String> domainEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+     * @return (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
      * 
      */
     public Output<String> domainEndpoint() {
@@ -283,42 +291,42 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.enableAutoTopic;
     }
     /**
-     * The EndPoint to access the kafka instance.
+     * (String) The EndPoint to access the kafka instance.
      * 
      */
     @Export(name="endPoint", refs={String.class}, tree="[0]")
     private Output<String> endPoint;
 
     /**
-     * @return The EndPoint to access the kafka instance.
+     * @return (String) The EndPoint to access the kafka instance.
      * 
      */
     public Output<String> endPoint() {
         return this.endPoint;
     }
     /**
-     * (Available since v1.214.1) The number of available groups.
+     * (Int, Available since v1.214.1) The number of available groups.
      * 
      */
     @Export(name="groupLeft", refs={Integer.class}, tree="[0]")
     private Output<Integer> groupLeft;
 
     /**
-     * @return (Available since v1.214.1) The number of available groups.
+     * @return (Int, Available since v1.214.1) The number of available groups.
      * 
      */
     public Output<Integer> groupLeft() {
         return this.groupLeft;
     }
     /**
-     * (Available since v1.214.1) The number of used groups.
+     * (Int, Available since v1.214.1) The number of used groups.
      * 
      */
     @Export(name="groupUsed", refs={Integer.class}, tree="[0]")
     private Output<Integer> groupUsed;
 
     /**
-     * @return (Available since v1.214.1) The number of used groups.
+     * @return (Int, Available since v1.214.1) The number of used groups.
      * 
      */
     public Output<Integer> groupUsed() {
@@ -371,14 +379,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.ioMaxSpec;
     }
     /**
-     * (Available since v1.214.1) The method that you use to purchase partitions.
+     * (Int, Available since v1.214.1) The method that you use to purchase partitions.
      * 
      */
     @Export(name="isPartitionBuy", refs={Integer.class}, tree="[0]")
     private Output<Integer> isPartitionBuy;
 
     /**
-     * @return (Available since v1.214.1) The method that you use to purchase partitions.
+     * @return (Int, Available since v1.214.1) The method that you use to purchase partitions.
      * 
      */
     public Output<Integer> isPartitionBuy() {
@@ -401,12 +409,16 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
      * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
+     * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
      * @return Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+     * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
      * 
      */
     public Output<String> name() {
@@ -415,6 +427,8 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
      * 
+     * &gt; **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
+     * 
      */
     @Export(name="paidType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> paidType;
@@ -422,19 +436,21 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * @return The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
      * 
+     * &gt; **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
+     * 
      */
     public Output<Optional<String>> paidType() {
         return Codegen.optional(this.paidType);
     }
     /**
-     * (Available since v1.214.1) The number of available partitions.
+     * (Int, Available since v1.214.1) The number of available partitions.
      * 
      */
     @Export(name="partitionLeft", refs={Integer.class}, tree="[0]")
     private Output<Integer> partitionLeft;
 
     /**
-     * @return (Available since v1.214.1) The number of available partitions.
+     * @return (Int, Available since v1.214.1) The number of available partitions.
      * 
      */
     public Output<Integer> partitionLeft() {
@@ -455,56 +471,64 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.partitionNum);
     }
     /**
-     * (Available since v1.214.1) The number of used partitions.
+     * (Int, Available since v1.214.1) The number of used partitions.
      * 
      */
     @Export(name="partitionUsed", refs={Integer.class}, tree="[0]")
     private Output<Integer> partitionUsed;
 
     /**
-     * @return (Available since v1.214.1) The number of used partitions.
+     * @return (Int, Available since v1.214.1) The number of used partitions.
      * 
      */
     public Output<Integer> partitionUsed() {
         return this.partitionUsed;
     }
     /**
-     * The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+     * The instance password.
+     * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
      * 
      */
     @Export(name="password", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> password;
 
     /**
-     * @return The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+     * @return The instance password.
+     * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
      * 
      */
     public Output<Optional<String>> password() {
         return Codegen.optional(this.password);
     }
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Output<String> resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
      * 
      */
     @Export(name="saslDomainEndpoint", refs={String.class}, tree="[0]")
     private Output<String> saslDomainEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+     * @return (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
      * 
      */
     public Output<String> saslDomainEndpoint() {
@@ -540,6 +564,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
      * 
      */
@@ -548,6 +573,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
      * 
      */
@@ -577,8 +603,12 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * The instance edition. Default value: `normal`. Valid values:
      * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
      * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+     * 
+     * &gt; **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
      * 
      */
     @Export(name="specType", refs={String.class}, tree="[0]")
@@ -587,50 +617,54 @@ public class Instance extends com.pulumi.resources.CustomResource {
     /**
      * @return The instance edition. Default value: `normal`. Valid values:
      * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
      * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+     * 
+     * &gt; **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
      * 
      */
     public Output<Optional<String>> specType() {
         return Codegen.optional(this.specType);
     }
     /**
-     * (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
      * 
      */
     @Export(name="sslDomainEndpoint", refs={String.class}, tree="[0]")
     private Output<String> sslDomainEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+     * @return (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
      * 
      */
     public Output<String> sslDomainEndpoint() {
         return this.sslDomainEndpoint;
     }
     /**
-     * (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+     * (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
      * 
      */
     @Export(name="sslEndpoint", refs={String.class}, tree="[0]")
     private Output<String> sslEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+     * @return (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
      * 
      */
     public Output<String> sslEndpoint() {
         return this.sslEndpoint;
     }
     /**
-     * The status of the instance.
+     * (Int) The status of the instance.
      * 
      */
     @Export(name="status", refs={Integer.class}, tree="[0]")
     private Output<Integer> status;
 
     /**
-     * @return The status of the instance.
+     * @return (Int) The status of the instance.
      * 
      */
     public Output<Integer> status() {
@@ -651,28 +685,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * (Available since v1.214.1) The number of available topics.
+     * (Int, Available since v1.214.1) The number of available topics.
      * 
      */
     @Export(name="topicLeft", refs={Integer.class}, tree="[0]")
     private Output<Integer> topicLeft;
 
     /**
-     * @return (Available since v1.214.1) The number of available topics.
+     * @return (Int, Available since v1.214.1) The number of available topics.
      * 
      */
     public Output<Integer> topicLeft() {
         return this.topicLeft;
     }
     /**
-     * (Available since v1.214.1) The number of purchased topics.
+     * (Int, Available since v1.214.1) The number of purchased topics.
      * 
      */
     @Export(name="topicNumOfBuy", refs={Integer.class}, tree="[0]")
     private Output<Integer> topicNumOfBuy;
 
     /**
-     * @return (Available since v1.214.1) The number of purchased topics.
+     * @return (Int, Available since v1.214.1) The number of purchased topics.
      * 
      */
     public Output<Integer> topicNumOfBuy() {
@@ -702,14 +736,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.topicQuota;
     }
     /**
-     * (Available since v1.214.1) The number of used topics.
+     * (Int, Available since v1.214.1) The number of used topics.
      * 
      */
     @Export(name="topicUsed", refs={Integer.class}, tree="[0]")
     private Output<Integer> topicUsed;
 
     /**
-     * @return (Available since v1.214.1) The number of used topics.
+     * @return (Int, Available since v1.214.1) The number of used topics.
      * 
      */
     public Output<Integer> topicUsed() {
@@ -730,14 +764,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.vpcId;
     }
     /**
-     * (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+     * (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
      * 
      */
     @Export(name="vpcSaslDomainEndpoint", refs={String.class}, tree="[0]")
     private Output<String> vpcSaslDomainEndpoint;
 
     /**
-     * @return (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+     * @return (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
      * 
      */
     public Output<String> vpcSaslDomainEndpoint() {
@@ -759,6 +793,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The IDs of the vSwitches with which the instance is associated.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
      * 
      */
@@ -767,6 +802,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The IDs of the vSwitches with which the instance is associated.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
      * 
      */
@@ -774,14 +810,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.vswitchIds;
     }
     /**
-     * The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+     * The zone ID of the instance. The value can be in zone x or region id-x format.
+     * 
+     * &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
      * 
      */
     @Export(name="zoneId", refs={String.class}, tree="[0]")
     private Output<String> zoneId;
 
     /**
-     * @return The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+     * @return The zone ID of the instance. The value can be in zone x or region id-x format.
+     * 
+     * &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
      * 
      */
     public Output<String> zoneId() {

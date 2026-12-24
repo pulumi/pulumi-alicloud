@@ -18,17 +18,17 @@ import java.util.Objects;
 @CustomType
 public final class GetEciScalingConfigurationsConfigurationContainer {
     /**
-     * @return Arguments passed to the init container.
+     * @return (List) Arguments passed to the init container.
      * 
      */
     private List<String> args;
     /**
-     * @return Commands run by the init container.
+     * @return (List) Commands run by the init container.
      * 
      */
     private List<String> commands;
     /**
-     * @return CPU size.
+     * @return (Float) CPU size.
      * 
      */
     private Double cpu;
@@ -38,82 +38,82 @@ public final class GetEciScalingConfigurationsConfigurationContainer {
      */
     private List<GetEciScalingConfigurationsConfigurationContainerEnvironmentVar> environmentVars;
     /**
-     * @return Number of GPUs.
+     * @return (Int) Number of GPUs.
      * 
      */
     private Integer gpu;
     /**
-     * @return Init container image.
+     * @return (String) Init container image.
      * 
      */
     private String image;
     /**
-     * @return Image pull policy.
+     * @return (String) Image pull policy.
      * 
      */
     private String imagePullPolicy;
     /**
-     * @return Commands run before the container stops.
+     * @return (List) Commands run before the container stops.
      * 
      */
     private List<String> lifecyclePreStopHandlerExecs;
     /**
-     * @return Commands in the liveness probe.
+     * @return (List) Commands in the liveness probe.
      * 
      */
     private List<String> livenessProbeExecCommands;
     /**
-     * @return Liveness probe failure threshold.
+     * @return (Int) Liveness probe failure threshold.
      * 
      */
     private Integer livenessProbeFailureThreshold;
     /**
-     * @return HTTP path in the liveness probe.
+     * @return (String) HTTP path in the liveness probe.
      * 
      */
     private String livenessProbeHttpGetPath;
     /**
-     * @return HTTP port in the liveness probe.
+     * @return (Int) HTTP port in the liveness probe.
      * 
      */
     private Integer livenessProbeHttpGetPort;
     /**
-     * @return HTTP scheme in the liveness probe.
+     * @return (String) HTTP scheme in the liveness probe.
      * 
      */
     private String livenessProbeHttpGetScheme;
     /**
-     * @return Liveness probe initial delay.
+     * @return (Int) Liveness probe initial delay.
      * 
      */
     private Integer livenessProbeInitialDelaySeconds;
     /**
-     * @return Liveness probe period.
+     * @return (Int) Liveness probe period.
      * 
      */
     private Integer livenessProbePeriodSeconds;
     /**
-     * @return Liveness probe success threshold.
+     * @return (Int) Liveness probe success threshold.
      * 
      */
     private Integer livenessProbeSuccessThreshold;
     /**
-     * @return TCP socket port in the liveness probe.
+     * @return (Int) TCP socket port in the liveness probe.
      * 
      */
     private Integer livenessProbeTcpSocketPort;
     /**
-     * @return Liveness probe timeout.
+     * @return (Int) Liveness probe timeout.
      * 
      */
     private Integer livenessProbeTimeoutSeconds;
     /**
-     * @return Memory size.
+     * @return (Float) Memory size.
      * 
      */
     private Double memory;
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     private String name;
@@ -123,77 +123,77 @@ public final class GetEciScalingConfigurationsConfigurationContainer {
      */
     private List<GetEciScalingConfigurationsConfigurationContainerPort> ports;
     /**
-     * @return Commands in the readiness probe.
+     * @return (List) Commands in the readiness probe.
      * 
      */
     private List<String> readinessProbeExecCommands;
     /**
-     * @return Readiness probe failure threshold.
+     * @return (Int) Readiness probe failure threshold.
      * 
      */
     private Integer readinessProbeFailureThreshold;
     /**
-     * @return HTTP path in the readiness probe.
+     * @return (String) HTTP path in the readiness probe.
      * 
      */
     private String readinessProbeHttpGetPath;
     /**
-     * @return HTTP port in the readiness probe.
+     * @return (Int) HTTP port in the readiness probe.
      * 
      */
     private Integer readinessProbeHttpGetPort;
     /**
-     * @return HTTP scheme in the readiness probe.
+     * @return (String) HTTP scheme in the readiness probe.
      * 
      */
     private String readinessProbeHttpGetScheme;
     /**
-     * @return Readiness probe initial delay.
+     * @return (Int) Readiness probe initial delay.
      * 
      */
     private Integer readinessProbeInitialDelaySeconds;
     /**
-     * @return Readiness probe period.
+     * @return (Int) Readiness probe period.
      * 
      */
     private Integer readinessProbePeriodSeconds;
     /**
-     * @return Readiness probe success threshold.
+     * @return (Int) Readiness probe success threshold.
      * 
      */
     private Integer readinessProbeSuccessThreshold;
     /**
-     * @return TCP socket port in the readiness probe.
+     * @return (Int) TCP socket port in the readiness probe.
      * 
      */
     private Integer readinessProbeTcpSocketPort;
     /**
-     * @return Readiness probe timeout.
+     * @return (Int) Readiness probe timeout.
      * 
      */
     private Integer readinessProbeTimeoutSeconds;
     /**
-     * @return Linux capabilities to add.
+     * @return (List) Linux capabilities to add.
      * 
      */
     private List<String> securityContextCapabilityAdds;
     /**
-     * @return Whether the root file system is read-only.
+     * @return (Bool) Whether the root file system is read-only.
      * 
      */
     private Boolean securityContextReadOnlyRootFileSystem;
     /**
-     * @return UID to run the container as.
+     * @return (Int) UID to run the container as.
      * 
      */
     private Integer securityContextRunAsUser;
     /**
-     * @return Whether to allocate stdin.
+     * @return (Bool) Whether to allocate stdin.
      * 
      */
     private Boolean stdin;
     /**
-     * @return Whether to allocate a TTY.
+     * @return (Bool) Whether to allocate a TTY.
      * 
      */
     private Boolean tty;
@@ -203,28 +203,28 @@ public final class GetEciScalingConfigurationsConfigurationContainer {
      */
     private List<GetEciScalingConfigurationsConfigurationContainerVolumeMount> volumeMounts;
     /**
-     * @return Working directory.
+     * @return (String) Working directory.
      * 
      */
     private String workingDir;
 
     private GetEciScalingConfigurationsConfigurationContainer() {}
     /**
-     * @return Arguments passed to the init container.
+     * @return (List) Arguments passed to the init container.
      * 
      */
     public List<String> args() {
         return this.args;
     }
     /**
-     * @return Commands run by the init container.
+     * @return (List) Commands run by the init container.
      * 
      */
     public List<String> commands() {
         return this.commands;
     }
     /**
-     * @return CPU size.
+     * @return (Float) CPU size.
      * 
      */
     public Double cpu() {
@@ -238,112 +238,112 @@ public final class GetEciScalingConfigurationsConfigurationContainer {
         return this.environmentVars;
     }
     /**
-     * @return Number of GPUs.
+     * @return (Int) Number of GPUs.
      * 
      */
     public Integer gpu() {
         return this.gpu;
     }
     /**
-     * @return Init container image.
+     * @return (String) Init container image.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return Image pull policy.
+     * @return (String) Image pull policy.
      * 
      */
     public String imagePullPolicy() {
         return this.imagePullPolicy;
     }
     /**
-     * @return Commands run before the container stops.
+     * @return (List) Commands run before the container stops.
      * 
      */
     public List<String> lifecyclePreStopHandlerExecs() {
         return this.lifecyclePreStopHandlerExecs;
     }
     /**
-     * @return Commands in the liveness probe.
+     * @return (List) Commands in the liveness probe.
      * 
      */
     public List<String> livenessProbeExecCommands() {
         return this.livenessProbeExecCommands;
     }
     /**
-     * @return Liveness probe failure threshold.
+     * @return (Int) Liveness probe failure threshold.
      * 
      */
     public Integer livenessProbeFailureThreshold() {
         return this.livenessProbeFailureThreshold;
     }
     /**
-     * @return HTTP path in the liveness probe.
+     * @return (String) HTTP path in the liveness probe.
      * 
      */
     public String livenessProbeHttpGetPath() {
         return this.livenessProbeHttpGetPath;
     }
     /**
-     * @return HTTP port in the liveness probe.
+     * @return (Int) HTTP port in the liveness probe.
      * 
      */
     public Integer livenessProbeHttpGetPort() {
         return this.livenessProbeHttpGetPort;
     }
     /**
-     * @return HTTP scheme in the liveness probe.
+     * @return (String) HTTP scheme in the liveness probe.
      * 
      */
     public String livenessProbeHttpGetScheme() {
         return this.livenessProbeHttpGetScheme;
     }
     /**
-     * @return Liveness probe initial delay.
+     * @return (Int) Liveness probe initial delay.
      * 
      */
     public Integer livenessProbeInitialDelaySeconds() {
         return this.livenessProbeInitialDelaySeconds;
     }
     /**
-     * @return Liveness probe period.
+     * @return (Int) Liveness probe period.
      * 
      */
     public Integer livenessProbePeriodSeconds() {
         return this.livenessProbePeriodSeconds;
     }
     /**
-     * @return Liveness probe success threshold.
+     * @return (Int) Liveness probe success threshold.
      * 
      */
     public Integer livenessProbeSuccessThreshold() {
         return this.livenessProbeSuccessThreshold;
     }
     /**
-     * @return TCP socket port in the liveness probe.
+     * @return (Int) TCP socket port in the liveness probe.
      * 
      */
     public Integer livenessProbeTcpSocketPort() {
         return this.livenessProbeTcpSocketPort;
     }
     /**
-     * @return Liveness probe timeout.
+     * @return (Int) Liveness probe timeout.
      * 
      */
     public Integer livenessProbeTimeoutSeconds() {
         return this.livenessProbeTimeoutSeconds;
     }
     /**
-     * @return Memory size.
+     * @return (Float) Memory size.
      * 
      */
     public Double memory() {
         return this.memory;
     }
     /**
-     * @return Name of the volume.
+     * @return (String) Name of the volume.
      * 
      */
     public String name() {
@@ -357,105 +357,105 @@ public final class GetEciScalingConfigurationsConfigurationContainer {
         return this.ports;
     }
     /**
-     * @return Commands in the readiness probe.
+     * @return (List) Commands in the readiness probe.
      * 
      */
     public List<String> readinessProbeExecCommands() {
         return this.readinessProbeExecCommands;
     }
     /**
-     * @return Readiness probe failure threshold.
+     * @return (Int) Readiness probe failure threshold.
      * 
      */
     public Integer readinessProbeFailureThreshold() {
         return this.readinessProbeFailureThreshold;
     }
     /**
-     * @return HTTP path in the readiness probe.
+     * @return (String) HTTP path in the readiness probe.
      * 
      */
     public String readinessProbeHttpGetPath() {
         return this.readinessProbeHttpGetPath;
     }
     /**
-     * @return HTTP port in the readiness probe.
+     * @return (Int) HTTP port in the readiness probe.
      * 
      */
     public Integer readinessProbeHttpGetPort() {
         return this.readinessProbeHttpGetPort;
     }
     /**
-     * @return HTTP scheme in the readiness probe.
+     * @return (String) HTTP scheme in the readiness probe.
      * 
      */
     public String readinessProbeHttpGetScheme() {
         return this.readinessProbeHttpGetScheme;
     }
     /**
-     * @return Readiness probe initial delay.
+     * @return (Int) Readiness probe initial delay.
      * 
      */
     public Integer readinessProbeInitialDelaySeconds() {
         return this.readinessProbeInitialDelaySeconds;
     }
     /**
-     * @return Readiness probe period.
+     * @return (Int) Readiness probe period.
      * 
      */
     public Integer readinessProbePeriodSeconds() {
         return this.readinessProbePeriodSeconds;
     }
     /**
-     * @return Readiness probe success threshold.
+     * @return (Int) Readiness probe success threshold.
      * 
      */
     public Integer readinessProbeSuccessThreshold() {
         return this.readinessProbeSuccessThreshold;
     }
     /**
-     * @return TCP socket port in the readiness probe.
+     * @return (Int) TCP socket port in the readiness probe.
      * 
      */
     public Integer readinessProbeTcpSocketPort() {
         return this.readinessProbeTcpSocketPort;
     }
     /**
-     * @return Readiness probe timeout.
+     * @return (Int) Readiness probe timeout.
      * 
      */
     public Integer readinessProbeTimeoutSeconds() {
         return this.readinessProbeTimeoutSeconds;
     }
     /**
-     * @return Linux capabilities to add.
+     * @return (List) Linux capabilities to add.
      * 
      */
     public List<String> securityContextCapabilityAdds() {
         return this.securityContextCapabilityAdds;
     }
     /**
-     * @return Whether the root file system is read-only.
+     * @return (Bool) Whether the root file system is read-only.
      * 
      */
     public Boolean securityContextReadOnlyRootFileSystem() {
         return this.securityContextReadOnlyRootFileSystem;
     }
     /**
-     * @return UID to run the container as.
+     * @return (Int) UID to run the container as.
      * 
      */
     public Integer securityContextRunAsUser() {
         return this.securityContextRunAsUser;
     }
     /**
-     * @return Whether to allocate stdin.
+     * @return (Bool) Whether to allocate stdin.
      * 
      */
     public Boolean stdin() {
         return this.stdin;
     }
     /**
-     * @return Whether to allocate a TTY.
+     * @return (Bool) Whether to allocate a TTY.
      * 
      */
     public Boolean tty() {
@@ -469,7 +469,7 @@ public final class GetEciScalingConfigurationsConfigurationContainer {
         return this.volumeMounts;
     }
     /**
-     * @return Working directory.
+     * @return (String) Working directory.
      * 
      */
     public String workingDir() {

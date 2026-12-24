@@ -18,31 +18,31 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string CacheReserveInstanceId;
         /// <summary>
-        /// The region where the cache reserve instance is used.
+        /// (String) The region where the cache reserve instance is used.
         /// </summary>
         public readonly string CrRegion;
         /// <summary>
-        /// The time when the instance was created.
+        /// (String) The time when the instance was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The expiration time of the instance.
+        /// (String) The expiration time of the instance.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the Cache Reserve Instance.
+        /// (String) The ID of the Cache Reserve Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The purchase duration of the instance, in months.
+        /// (Int) The purchase duration of the instance, in months.
         /// </summary>
         public readonly int Period;
         /// <summary>
-        /// The cache reserve capacity, in GB.
+        /// (Int) The cache reserve capacity, in GB.
         /// </summary>
         public readonly int QuotaGb;
         /// <summary>

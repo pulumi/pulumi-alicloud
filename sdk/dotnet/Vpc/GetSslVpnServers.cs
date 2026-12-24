@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
         /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -44,6 +46,8 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
         /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -73,6 +77,8 @@ namespace Pulumi.AliCloud.Vpc
 
         /// <summary>
         /// The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+        /// 
+        /// &gt; **NOTE:** Available since v1.39.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -188,21 +194,21 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of SSL-VPN server IDs.
+        /// (List) A list of SSL-VPN server IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SSL-VPN server names.
+        /// (List) A list of SSL-VPN server names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of SSL-VPN servers. Each element contains the following attributes:
+        /// A list of SSL-VPN servers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSslVpnServersServerResult> Servers;
         /// <summary>
-        /// The ID of the VPN gateway instance.
+        /// (String) The ID of the VPN gateway instance.
         /// </summary>
         public readonly string? VpnGatewayId;
 

@@ -16,14 +16,14 @@ public final class SourceNacosSourceInfoArgs extends com.pulumi.resources.Resour
     public static final SourceNacosSourceInfoArgs Empty = new SourceNacosSourceInfoArgs();
 
     /**
-     * The access address of the Nacos instance.
+     * (String) The access address of the Nacos instance.
      * 
      */
     @Import(name="address")
     private @Nullable Output<String> address;
 
     /**
-     * @return The access address of the Nacos instance.
+     * @return (String) The access address of the Nacos instance.
      * 
      */
     public Optional<Output<String>> address() {
@@ -31,14 +31,14 @@ public final class SourceNacosSourceInfoArgs extends com.pulumi.resources.Resour
     }
 
     /**
-     * The ID of the Nacos cluster.
+     * (String) The ID of the Nacos cluster.
      * 
      */
     @Import(name="clusterId")
     private @Nullable Output<String> clusterId;
 
     /**
-     * @return The ID of the Nacos cluster.
+     * @return (String) The ID of the Nacos cluster.
      * 
      */
     public Optional<Output<String>> clusterId() {
@@ -87,7 +87,7 @@ public final class SourceNacosSourceInfoArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param address The access address of the Nacos instance.
+         * @param address (String) The access address of the Nacos instance.
          * 
          * @return builder
          * 
@@ -98,7 +98,7 @@ public final class SourceNacosSourceInfoArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param address The access address of the Nacos instance.
+         * @param address (String) The access address of the Nacos instance.
          * 
          * @return builder
          * 
@@ -108,7 +108,7 @@ public final class SourceNacosSourceInfoArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param clusterId The ID of the Nacos cluster.
+         * @param clusterId (String) The ID of the Nacos cluster.
          * 
          * @return builder
          * 
@@ -119,7 +119,7 @@ public final class SourceNacosSourceInfoArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param clusterId The ID of the Nacos cluster.
+         * @param clusterId (String) The ID of the Nacos cluster.
          * 
          * @return builder
          * 

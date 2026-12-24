@@ -24,23 +24,23 @@ public final class GetStoresResult {
     private List<String> ids;
     private @Nullable String kvcsIds;
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     private @Nullable String name;
     private @Nullable String outputFile;
     /**
-     * @return The status of the instance. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The status of the instance.
      * 
      */
     private @Nullable String status;
     /**
-     * @return A list of Kv Cache Store entries. Each element contains the following attributes:
+     * @return A list of Kv Cache Store entries.
      * 
      */
     private List<GetStoresStore> stores;
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     private @Nullable String zoneId;
@@ -63,7 +63,7 @@ public final class GetStoresResult {
         return Optional.ofNullable(this.kvcsIds);
     }
     /**
-     * @return The name of the instance.
+     * @return (String) The name of the instance.
      * 
      */
     public Optional<String> name() {
@@ -73,21 +73,21 @@ public final class GetStoresResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the instance. **NOTE:** This field is only available when `enableDetails` is `true`.
+     * @return (String) The status of the instance.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return A list of Kv Cache Store entries. Each element contains the following attributes:
+     * @return A list of Kv Cache Store entries.
      * 
      */
     public List<GetStoresStore> stores() {
         return this.stores;
     }
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     public Optional<String> zoneId() {

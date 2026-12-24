@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string AccelerateIpId;
         /// <summary>
-        /// The id of the Global Accelerator Basic Accelerator instance.
+        /// (String) The id of the Global Accelerator Basic Accelerator instance.
         /// </summary>
         public readonly string AcceleratorId;
         /// <summary>
-        /// The id of the Basic Accelerate IP.
+        /// (String) The id of the Basic Accelerate IP.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string IpSetId;
         /// <summary>
-        /// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`.
+        /// The status of the Global Accelerator Basic Accelerate IP instance. Valid Value: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`. Valid values: `Active`, `Binding`, `Bound`, `Unbinding`, `Deleting`.
         /// </summary>
         public readonly string Status;
 

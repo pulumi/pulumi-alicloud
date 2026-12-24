@@ -191,7 +191,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> ConfigYaml { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Output("monitoringName")]
         public Output<string> MonitoringName { get; private set; } = null!;
@@ -203,7 +203,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`.
+        /// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -273,7 +273,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`.
+        /// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`.
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;
@@ -299,7 +299,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ConfigYaml { get; set; }
 
         /// <summary>
-        /// The name of the resource.
+        /// (String) The name of the resource.
         /// </summary>
         [Input("monitoringName")]
         public Input<string>? MonitoringName { get; set; }
@@ -311,7 +311,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`.
+        /// Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `Probe`.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

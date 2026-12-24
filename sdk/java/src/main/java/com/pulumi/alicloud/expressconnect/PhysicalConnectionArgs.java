@@ -162,6 +162,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
      * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
      * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
      * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+     * 
      * &gt; **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
      * 
      */
@@ -177,6 +178,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
      * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
      * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
      * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+     * 
      * &gt; **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
      * 
      */
@@ -186,6 +188,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
 
     /**
      * The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+     * 
      * &gt; **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
      * 
      */
@@ -194,6 +197,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
 
     /**
      * @return The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+     * 
      * &gt; **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
      * 
      */
@@ -202,14 +206,18 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+     * The ID of the redundant Express Connect circuit.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
      * 
      */
     @Import(name="redundantPhysicalConnectionId")
     private @Nullable Output<String> redundantPhysicalConnectionId;
 
     /**
-     * @return The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+     * @return The ID of the redundant Express Connect circuit.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
      * 
      */
     public Optional<Output<String>> redundantPhysicalConnectionId() {
@@ -217,14 +225,18 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+     * The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+     * @return The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+     * 
+     * &gt; **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
      * 
      */
     public Optional<Output<String>> status() {
@@ -475,6 +487,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
          * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
          * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
          * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+         * 
          * &gt; **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
          * 
          * @return builder
@@ -494,6 +507,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
          * - `10GBase-LR`: 10000 Mbit/s single-mode optical port (10 km).
          * - `40GBase-LR`: 40000 Mbit/s single-mode optical port.
          * - `100GBase-LR`: 100000 Mbit/s single-mode optical port.
+         * 
          * &gt; **NOTE:** From version 1.185.0, `portType` can be set to `40GBase-LR`, `100GBase-LR`. From version 1.230.1, `portType` cannot be modified.
          * 
          * @return builder
@@ -505,6 +519,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param pricingCycle The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+         * 
          * &gt; **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
          * 
          * @return builder
@@ -517,6 +532,7 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
 
         /**
          * @param pricingCycle The billing cycle of the subscription. Default value: `Month`. Valid values: `Month`, `Year`.
+         * 
          * &gt; **NOTE:** `period` and `pricingCycle` are valid only when `status` is set to `Enabled`.
          * 
          * @return builder
@@ -527,7 +543,9 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param redundantPhysicalConnectionId The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+         * @param redundantPhysicalConnectionId The ID of the redundant Express Connect circuit.
+         * 
+         * &gt; **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
          * 
          * @return builder
          * 
@@ -538,7 +556,9 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param redundantPhysicalConnectionId The ID of the redundant Express Connect circuit. **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
+         * @param redundantPhysicalConnectionId The ID of the redundant Express Connect circuit.
+         * 
+         * &gt; **NOTE:** From version 1.230.1, `redundantPhysicalConnectionId` cannot be modified.
          * 
          * @return builder
          * 
@@ -548,7 +568,9 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+         * @param status The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+         * 
+         * &gt; **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
          * 
          * @return builder
          * 
@@ -559,7 +581,9 @@ public final class PhysicalConnectionArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`. **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
+         * @param status The status of the Express Connect circuit. Valid values: `Confirmed`, `Enabled`, `Canceled`, `Terminated`.
+         * 
+         * &gt; **NOTE:** From version 1.230.1, `status` can be set to `Confirmed`. If you want to set `status` to `Enabled`, `period` must be set.
          * 
          * @return builder
          * 

@@ -33,14 +33,14 @@ public final class AlertRuleV2ScheduleConfigArgs extends com.pulumi.resources.Re
     }
 
     /**
-     * The scheduling type. Valid values: FIXED and CRON.
+     * The scheduling type. Valid values: `FIXED`.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return The scheduling type. Valid values: FIXED and CRON.
+     * @return The scheduling type. Valid values: `FIXED`.
      * 
      */
     public Output<String> type() {
@@ -94,7 +94,7 @@ public final class AlertRuleV2ScheduleConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type The scheduling type. Valid values: FIXED and CRON.
+         * @param type The scheduling type. Valid values: `FIXED`.
          * 
          * @return builder
          * 
@@ -105,7 +105,7 @@ public final class AlertRuleV2ScheduleConfigArgs extends com.pulumi.resources.Re
         }
 
         /**
-         * @param type The scheduling type. Valid values: FIXED and CRON.
+         * @param type The scheduling type. Valid values: `FIXED`.
          * 
          * @return builder
          * 

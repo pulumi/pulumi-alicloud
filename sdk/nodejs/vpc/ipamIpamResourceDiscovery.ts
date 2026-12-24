@@ -81,7 +81,7 @@ export class IpamIpamResourceDiscovery extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the resource discovery was created.
+     * (String) The time when the resource discovery was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -97,7 +97,7 @@ export class IpamIpamResourceDiscovery extends pulumi.CustomResource {
      */
     declare public readonly operatingRegionLists: pulumi.Output<string[]>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class IpamIpamResourceDiscovery extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource discovery instance. Value:
+     * (String) The status of the resource discovery instance. Value:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -158,7 +158,7 @@ export class IpamIpamResourceDiscovery extends pulumi.CustomResource {
  */
 export interface IpamIpamResourceDiscoveryState {
     /**
-     * The time when the resource discovery was created.
+     * (String) The time when the resource discovery was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -174,7 +174,7 @@ export interface IpamIpamResourceDiscoveryState {
      */
     operatingRegionLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -182,7 +182,7 @@ export interface IpamIpamResourceDiscoveryState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource discovery instance. Value:
+     * (String) The status of the resource discovery instance. Value:
      */
     status?: pulumi.Input<string | undefined>;
     /**

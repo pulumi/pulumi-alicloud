@@ -87,7 +87,7 @@ import (
 type VpdGrantRule struct {
 	pulumi.CustomResourceState
 
-	// The Creation time.
+	// (String) The Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The ID of the ER instance under the cross-account tenant.
 	ErId pulumi.StringOutput `pulumi:"erId"`
@@ -95,7 +95,7 @@ type VpdGrantRule struct {
 	GrantTenantId pulumi.StringOutput `pulumi:"grantTenantId"`
 	// Instance ID of VPD.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The Region ID.
+	// (String) The Region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 }
 
@@ -138,7 +138,7 @@ func GetVpdGrantRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpdGrantRule resources.
 type vpdGrantRuleState struct {
-	// The Creation time.
+	// (String) The Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// The ID of the ER instance under the cross-account tenant.
 	ErId *string `pulumi:"erId"`
@@ -146,12 +146,12 @@ type vpdGrantRuleState struct {
 	GrantTenantId *string `pulumi:"grantTenantId"`
 	// Instance ID of VPD.
 	InstanceId *string `pulumi:"instanceId"`
-	// The Region ID.
+	// (String) The Region ID.
 	RegionId *string `pulumi:"regionId"`
 }
 
 type VpdGrantRuleState struct {
-	// The Creation time.
+	// (String) The Creation time.
 	CreateTime pulumi.StringPtrInput
 	// The ID of the ER instance under the cross-account tenant.
 	ErId pulumi.StringPtrInput
@@ -159,7 +159,7 @@ type VpdGrantRuleState struct {
 	GrantTenantId pulumi.StringPtrInput
 	// Instance ID of VPD.
 	InstanceId pulumi.StringPtrInput
-	// The Region ID.
+	// (String) The Region ID.
 	RegionId pulumi.StringPtrInput
 }
 
@@ -279,7 +279,7 @@ func (o VpdGrantRuleOutput) ToVpdGrantRuleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// The Creation time.
+// (String) The Creation time.
 func (o VpdGrantRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpdGrantRule) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -299,7 +299,7 @@ func (o VpdGrantRuleOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpdGrantRule) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The Region ID.
+// (String) The Region ID.
 func (o VpdGrantRuleOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpdGrantRule) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

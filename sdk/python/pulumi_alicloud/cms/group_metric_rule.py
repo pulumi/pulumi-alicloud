@@ -48,16 +48,16 @@ class GroupMetricRuleArgs:
         :param pulumi.Input[_builtins.str] namespace: The namespace of the service.
         :param pulumi.Input[_builtins.str] rule_id: The ID of the alert rule.
         :param pulumi.Input[_builtins.str] category: The abbreviation of the service name.
-        :param pulumi.Input[_builtins.str] contact_groups: Alarm contact group.
+        :param pulumi.Input[_builtins.str] contact_groups: The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contact_groups = alicloud_cms_alarm_contact_group.default.id`. The `contact_groups` argument on `cms.MonitorGroup` takes a list of names instead.
         :param pulumi.Input[_builtins.str] dimensions: The dimensions that specify the resources to be associated with the alert rule.
-        :param pulumi.Input[_builtins.str] effective_interval: The time period during which the alert rule is effective.
+        :param pulumi.Input[_builtins.str] effective_interval: The time window when the rule is active, for example `05:31-23:59`.
         :param pulumi.Input[_builtins.str] email_subject: The subject of the alert notification email.
-        :param pulumi.Input[_builtins.str] interval: The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
-        :param pulumi.Input[_builtins.str] no_effective_interval: The time period during which the alert rule is ineffective.
-        :param pulumi.Input[_builtins.int] period: The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        :param pulumi.Input[_builtins.str] interval: The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
+        :param pulumi.Input[_builtins.str] no_effective_interval: The time window when the rule is inactive, for example `00:00-05:30`.
+        :param pulumi.Input[_builtins.int] period: The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
         :param pulumi.Input[_builtins.int] silence_time: The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
         :param pulumi.Input[Sequence[pulumi.Input['GroupMetricRuleTargetArgs']]] targets: The information about the resource for which alerts are triggered. See `targets` below.
-        :param pulumi.Input[_builtins.str] webhook: The callback URL.
+        :param pulumi.Input[_builtins.str] webhook: A publicly reachable callback URL that accepts HTTP `POST` notifications.
         """
         pulumi.set(__self__, "escalations", escalations)
         pulumi.set(__self__, "group_id", group_id)
@@ -176,7 +176,7 @@ class GroupMetricRuleArgs:
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Alarm contact group.
+        The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contact_groups = alicloud_cms_alarm_contact_group.default.id`. The `contact_groups` argument on `cms.MonitorGroup` takes a list of names instead.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -200,7 +200,7 @@ class GroupMetricRuleArgs:
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time period during which the alert rule is effective.
+        The time window when the rule is active, for example `05:31-23:59`.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -224,7 +224,7 @@ class GroupMetricRuleArgs:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+        The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
         """
         return pulumi.get(self, "interval")
 
@@ -236,7 +236,7 @@ class GroupMetricRuleArgs:
     @pulumi.getter(name="noEffectiveInterval")
     def no_effective_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time period during which the alert rule is ineffective.
+        The time window when the rule is inactive, for example `00:00-05:30`.
         """
         return pulumi.get(self, "no_effective_interval")
 
@@ -248,7 +248,7 @@ class GroupMetricRuleArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -284,7 +284,7 @@ class GroupMetricRuleArgs:
     @pulumi.getter
     def webhook(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The callback URL.
+        A publicly reachable callback URL that accepts HTTP `POST` notifications.
         """
         return pulumi.get(self, "webhook")
 
@@ -318,23 +318,23 @@ class _GroupMetricRuleState:
         Input properties used for looking up and filtering GroupMetricRule resources.
 
         :param pulumi.Input[_builtins.str] category: The abbreviation of the service name.
-        :param pulumi.Input[_builtins.str] contact_groups: Alarm contact group.
+        :param pulumi.Input[_builtins.str] contact_groups: The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contact_groups = alicloud_cms_alarm_contact_group.default.id`. The `contact_groups` argument on `cms.MonitorGroup` takes a list of names instead.
         :param pulumi.Input[_builtins.str] dimensions: The dimensions that specify the resources to be associated with the alert rule.
-        :param pulumi.Input[_builtins.str] effective_interval: The time period during which the alert rule is effective.
+        :param pulumi.Input[_builtins.str] effective_interval: The time window when the rule is active, for example `05:31-23:59`.
         :param pulumi.Input[_builtins.str] email_subject: The subject of the alert notification email.
         :param pulumi.Input['GroupMetricRuleEscalationsArgs'] escalations: Alarm level. See `escalations` below.
         :param pulumi.Input[_builtins.str] group_id: The ID of the application group.
         :param pulumi.Input[_builtins.str] group_metric_rule_name: The name of the alert rule.
-        :param pulumi.Input[_builtins.str] interval: The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+        :param pulumi.Input[_builtins.str] interval: The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
         :param pulumi.Input[_builtins.str] metric_name: The name of the metric.
         :param pulumi.Input[_builtins.str] namespace: The namespace of the service.
-        :param pulumi.Input[_builtins.str] no_effective_interval: The time period during which the alert rule is ineffective.
-        :param pulumi.Input[_builtins.int] period: The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        :param pulumi.Input[_builtins.str] no_effective_interval: The time window when the rule is inactive, for example `00:00-05:30`.
+        :param pulumi.Input[_builtins.int] period: The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
         :param pulumi.Input[_builtins.str] rule_id: The ID of the alert rule.
         :param pulumi.Input[_builtins.int] silence_time: The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
-        :param pulumi.Input[_builtins.str] status: The status of Group Metric Rule.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Group Metric Rule.
         :param pulumi.Input[Sequence[pulumi.Input['GroupMetricRuleTargetArgs']]] targets: The information about the resource for which alerts are triggered. See `targets` below.
-        :param pulumi.Input[_builtins.str] webhook: The callback URL.
+        :param pulumi.Input[_builtins.str] webhook: A publicly reachable callback URL that accepts HTTP `POST` notifications.
         """
         if category is not None:
             pulumi.set(__self__, "category", category)
@@ -389,7 +389,7 @@ class _GroupMetricRuleState:
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Alarm contact group.
+        The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contact_groups = alicloud_cms_alarm_contact_group.default.id`. The `contact_groups` argument on `cms.MonitorGroup` takes a list of names instead.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -413,7 +413,7 @@ class _GroupMetricRuleState:
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time period during which the alert rule is effective.
+        The time window when the rule is active, for example `05:31-23:59`.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -473,7 +473,7 @@ class _GroupMetricRuleState:
     @pulumi.getter
     def interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+        The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
         """
         return pulumi.get(self, "interval")
 
@@ -509,7 +509,7 @@ class _GroupMetricRuleState:
     @pulumi.getter(name="noEffectiveInterval")
     def no_effective_interval(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time period during which the alert rule is ineffective.
+        The time window when the rule is inactive, for example `00:00-05:30`.
         """
         return pulumi.get(self, "no_effective_interval")
 
@@ -521,7 +521,7 @@ class _GroupMetricRuleState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -557,7 +557,7 @@ class _GroupMetricRuleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of Group Metric Rule.
+        (String) The status of Group Metric Rule.
         """
         return pulumi.get(self, "status")
 
@@ -581,7 +581,7 @@ class _GroupMetricRuleState:
     @pulumi.getter
     def webhook(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The callback URL.
+        A publicly reachable callback URL that accepts HTTP `POST` notifications.
         """
         return pulumi.get(self, "webhook")
 
@@ -641,13 +641,14 @@ class GroupMetricRule(pulumi.CustomResource):
             contact_groups=[default.id])
         this = alicloud.cms.GroupMetricRule("this",
             group_id=default_monitor_group.id,
+            contact_groups=default.id,
             group_metric_rule_name=name,
             category="ecs",
             metric_name="cpu_total",
             namespace="acs_ecs_dashboard",
             rule_id=name,
             period=60,
-            interval="3600",
+            interval="60",
             silence_time=85800,
             no_effective_interval="00:00-05:30",
             webhook="http://www.aliyun.com",
@@ -681,22 +682,22 @@ class GroupMetricRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] category: The abbreviation of the service name.
-        :param pulumi.Input[_builtins.str] contact_groups: Alarm contact group.
+        :param pulumi.Input[_builtins.str] contact_groups: The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contact_groups = alicloud_cms_alarm_contact_group.default.id`. The `contact_groups` argument on `cms.MonitorGroup` takes a list of names instead.
         :param pulumi.Input[_builtins.str] dimensions: The dimensions that specify the resources to be associated with the alert rule.
-        :param pulumi.Input[_builtins.str] effective_interval: The time period during which the alert rule is effective.
+        :param pulumi.Input[_builtins.str] effective_interval: The time window when the rule is active, for example `05:31-23:59`.
         :param pulumi.Input[_builtins.str] email_subject: The subject of the alert notification email.
         :param pulumi.Input[Union['GroupMetricRuleEscalationsArgs', 'GroupMetricRuleEscalationsArgsDict', 'outputs.GroupMetricRuleEscalations']] escalations: Alarm level. See `escalations` below.
         :param pulumi.Input[_builtins.str] group_id: The ID of the application group.
         :param pulumi.Input[_builtins.str] group_metric_rule_name: The name of the alert rule.
-        :param pulumi.Input[_builtins.str] interval: The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+        :param pulumi.Input[_builtins.str] interval: The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
         :param pulumi.Input[_builtins.str] metric_name: The name of the metric.
         :param pulumi.Input[_builtins.str] namespace: The namespace of the service.
-        :param pulumi.Input[_builtins.str] no_effective_interval: The time period during which the alert rule is ineffective.
-        :param pulumi.Input[_builtins.int] period: The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        :param pulumi.Input[_builtins.str] no_effective_interval: The time window when the rule is inactive, for example `00:00-05:30`.
+        :param pulumi.Input[_builtins.int] period: The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
         :param pulumi.Input[_builtins.str] rule_id: The ID of the alert rule.
         :param pulumi.Input[_builtins.int] silence_time: The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GroupMetricRuleTargetArgs', 'GroupMetricRuleTargetArgsDict', 'outputs.GroupMetricRuleTarget']]]] targets: The information about the resource for which alerts are triggered. See `targets` below.
-        :param pulumi.Input[_builtins.str] webhook: The callback URL.
+        :param pulumi.Input[_builtins.str] webhook: A publicly reachable callback URL that accepts HTTP `POST` notifications.
         """
         ...
     @overload
@@ -731,13 +732,14 @@ class GroupMetricRule(pulumi.CustomResource):
             contact_groups=[default.id])
         this = alicloud.cms.GroupMetricRule("this",
             group_id=default_monitor_group.id,
+            contact_groups=default.id,
             group_metric_rule_name=name,
             category="ecs",
             metric_name="cpu_total",
             namespace="acs_ecs_dashboard",
             rule_id=name,
             period=60,
-            interval="3600",
+            interval="60",
             silence_time=85800,
             no_effective_interval="00:00-05:30",
             webhook="http://www.aliyun.com",
@@ -875,23 +877,23 @@ class GroupMetricRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] category: The abbreviation of the service name.
-        :param pulumi.Input[_builtins.str] contact_groups: Alarm contact group.
+        :param pulumi.Input[_builtins.str] contact_groups: The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contact_groups = alicloud_cms_alarm_contact_group.default.id`. The `contact_groups` argument on `cms.MonitorGroup` takes a list of names instead.
         :param pulumi.Input[_builtins.str] dimensions: The dimensions that specify the resources to be associated with the alert rule.
-        :param pulumi.Input[_builtins.str] effective_interval: The time period during which the alert rule is effective.
+        :param pulumi.Input[_builtins.str] effective_interval: The time window when the rule is active, for example `05:31-23:59`.
         :param pulumi.Input[_builtins.str] email_subject: The subject of the alert notification email.
         :param pulumi.Input[Union['GroupMetricRuleEscalationsArgs', 'GroupMetricRuleEscalationsArgsDict', 'outputs.GroupMetricRuleEscalations']] escalations: Alarm level. See `escalations` below.
         :param pulumi.Input[_builtins.str] group_id: The ID of the application group.
         :param pulumi.Input[_builtins.str] group_metric_rule_name: The name of the alert rule.
-        :param pulumi.Input[_builtins.str] interval: The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+        :param pulumi.Input[_builtins.str] interval: The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
         :param pulumi.Input[_builtins.str] metric_name: The name of the metric.
         :param pulumi.Input[_builtins.str] namespace: The namespace of the service.
-        :param pulumi.Input[_builtins.str] no_effective_interval: The time period during which the alert rule is ineffective.
-        :param pulumi.Input[_builtins.int] period: The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        :param pulumi.Input[_builtins.str] no_effective_interval: The time window when the rule is inactive, for example `00:00-05:30`.
+        :param pulumi.Input[_builtins.int] period: The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
         :param pulumi.Input[_builtins.str] rule_id: The ID of the alert rule.
         :param pulumi.Input[_builtins.int] silence_time: The mute period during which new alerts are not reported even if the alert trigger conditions are met. Unit: seconds. Default value: `86400`, which is equivalent to one day.
-        :param pulumi.Input[_builtins.str] status: The status of Group Metric Rule.
+        :param pulumi.Input[_builtins.str] status: (String) The status of Group Metric Rule.
         :param pulumi.Input[Sequence[pulumi.Input[Union['GroupMetricRuleTargetArgs', 'GroupMetricRuleTargetArgsDict', 'outputs.GroupMetricRuleTarget']]]] targets: The information about the resource for which alerts are triggered. See `targets` below.
-        :param pulumi.Input[_builtins.str] webhook: The callback URL.
+        :param pulumi.Input[_builtins.str] webhook: A publicly reachable callback URL that accepts HTTP `POST` notifications.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -971,7 +973,7 @@ class GroupMetricRule(pulumi.CustomResource):
     @pulumi.getter(name="contactGroups")
     def contact_groups(self) -> pulumi.Output[_builtins.str]:
         """
-        Alarm contact group.
+        The alarm contact group for this rule, as a string. When referencing a contact group, use its name directly, for example `contact_groups = alicloud_cms_alarm_contact_group.default.id`. The `contact_groups` argument on `cms.MonitorGroup` takes a list of names instead.
         """
         return pulumi.get(self, "contact_groups")
 
@@ -987,7 +989,7 @@ class GroupMetricRule(pulumi.CustomResource):
     @pulumi.getter(name="effectiveInterval")
     def effective_interval(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The time period during which the alert rule is effective.
+        The time window when the rule is active, for example `05:31-23:59`.
         """
         return pulumi.get(self, "effective_interval")
 
@@ -1025,9 +1027,9 @@ class GroupMetricRule(pulumi.CustomResource):
 
     @_builtins.property
     @pulumi.getter
-    def interval(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def interval(self) -> pulumi.Output[_builtins.str]:
         """
-        The interval at which Cloud Monitor checks whether the alert rule is triggered. Unit: seconds.
+        The alert detection interval in seconds, for example `"60"`. Cloud Monitor recommends matching `period` so each check has a new data point. A shorter detection interval can leave too few data points to trigger an alert. The [PutGroupMetricRule API](https://www.alibabacloud.com/help/en/cms/cloudmonitor-1-0/developer-reference/api-cms-2019-01-01-putgroupmetricrule) does not specify a separate numeric range for this parameter. Updating it does not recreate the rule. Omitting it retains the value returned by Cloud Monitor during refresh or import.
         """
         return pulumi.get(self, "interval")
 
@@ -1051,7 +1053,7 @@ class GroupMetricRule(pulumi.CustomResource):
     @pulumi.getter(name="noEffectiveInterval")
     def no_effective_interval(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The time period during which the alert rule is ineffective.
+        The time window when the rule is inactive, for example `00:00-05:30`.
         """
         return pulumi.get(self, "no_effective_interval")
 
@@ -1059,7 +1061,7 @@ class GroupMetricRule(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[_builtins.int]:
         """
-        The aggregation period of the monitoring data. Unit: seconds. The value is an integral multiple of 60. Default value: `300`.
+        The metric reporting interval in seconds. Select a positive multiple of `60` supported by the metric. When omitted on creation, Cloud Monitor defaults to `300`.
         """
         return pulumi.get(self, "period")
 
@@ -1083,7 +1085,7 @@ class GroupMetricRule(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of Group Metric Rule.
+        (String) The status of Group Metric Rule.
         """
         return pulumi.get(self, "status")
 
@@ -1099,7 +1101,7 @@ class GroupMetricRule(pulumi.CustomResource):
     @pulumi.getter
     def webhook(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The callback URL.
+        A publicly reachable callback URL that accepts HTTP `POST` notifications.
         """
         return pulumi.get(self, "webhook")
 

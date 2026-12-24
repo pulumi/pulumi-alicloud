@@ -132,56 +132,58 @@ public class Remediation extends com.pulumi.resources.CustomResource {
         return this.configRuleId;
     }
     /**
-     * Execution type, valid values: `Manual`, `Automatic`.
+     * Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
      * 
      */
     @Export(name="invokeType", refs={String.class}, tree="[0]")
     private Output<String> invokeType;
 
     /**
-     * @return Execution type, valid values: `Manual`, `Automatic`.
+     * @return Execution type, valid values: `NON_EXECUTION`, `AUTO_EXECUTION`, `MANUAL_EXECUTION`, `NOT_CONFIG`.
      * 
      */
     public Output<String> invokeType() {
         return this.invokeType;
     }
     /**
-     * Remediation parameter.
+     * The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+     * - `regionId` - (String) The region ID, for example `{regionId}`.
      * 
      */
     @Export(name="params", refs={String.class}, tree="[0]")
     private Output<String> params;
 
     /**
-     * @return Remediation parameter.
+     * @return The parameters of the remediation template, as a JSON object. Each key is the name of a template parameter and each value is a string. The keys depend on `remediationTemplateId`; for `ACS-TAG-TagResources`, the object contains the following keys:
+     * - `regionId` - (String) The region ID, for example `{regionId}`.
      * 
      */
     public Output<String> params() {
         return this.params;
     }
     /**
-     * Remediation ID.
+     * (String) Remediation ID.
      * 
      */
     @Export(name="remediationId", refs={String.class}, tree="[0]")
     private Output<String> remediationId;
 
     /**
-     * @return Remediation ID.
+     * @return (String) Remediation ID.
      * 
      */
     public Output<String> remediationId() {
         return this.remediationId;
     }
     /**
-     * Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+     * Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
      * 
      */
     @Export(name="remediationSourceType", refs={String.class}, tree="[0]")
     private Output<String> remediationSourceType;
 
     /**
-     * @return Remediation resource type, valid values: `ALIYUN` , `CUSTOMER`.
+     * @return Remediation resource type, valid values: `ALIYUN`, `CUSTOM`.
      * 
      */
     public Output<String> remediationSourceType() {

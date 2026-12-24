@@ -61,6 +61,8 @@ import javax.annotation.Nullable;
  * }
  * </pre>
  * 
+ * 📚 Need more examples? VIEW MORE EXAMPLES
+ * 
  * ## Import
  * 
  * Cloud Firewall Fw Switch can be imported using the id, e.g.
@@ -73,42 +75,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudfirewall/fwSwitch:FwSwitch")
 public class FwSwitch extends com.pulumi.resources.CustomResource {
     /**
-     * AliUid.
+     * (Int) AliUid.
      * 
      */
     @Export(name="aliUid", refs={Integer.class}, tree="[0]")
     private Output<Integer> aliUid;
 
     /**
-     * @return AliUid.
+     * @return (Int) AliUid.
      * 
      */
     public Output<Integer> aliUid() {
         return this.aliUid;
     }
     /**
-     * BindInstanceId.
+     * (String) BindInstanceId.
      * 
      */
     @Export(name="bindInstanceId", refs={String.class}, tree="[0]")
     private Output<String> bindInstanceId;
 
     /**
-     * @return BindInstanceId.
+     * @return (String) BindInstanceId.
      * 
      */
     public Output<String> bindInstanceId() {
         return this.bindInstanceId;
     }
     /**
-     * BindInstanceName.
+     * (String) BindInstanceName.
      * 
      */
     @Export(name="bindInstanceName", refs={String.class}, tree="[0]")
     private Output<String> bindInstanceName;
 
     /**
-     * @return BindInstanceName.
+     * @return (String) BindInstanceName.
      * 
      */
     public Output<String> bindInstanceName() {
@@ -147,14 +149,14 @@ public class FwSwitch extends com.pulumi.resources.CustomResource {
         return this.internetAddress;
     }
     /**
-     * IntranetAddress.
+     * (String) IntranetAddress.
      * 
      */
     @Export(name="intranetAddress", refs={String.class}, tree="[0]")
     private Output<String> intranetAddress;
 
     /**
-     * @return IntranetAddress.
+     * @return (String) IntranetAddress.
      * 
      */
     public Output<String> intranetAddress() {
@@ -203,154 +205,154 @@ public class FwSwitch extends com.pulumi.resources.CustomResource {
         return this.memberUid;
     }
     /**
-     * Name.
+     * (String) Name.
      * 
      */
     @Export(name="name", refs={String.class}, tree="[0]")
     private Output<String> name;
 
     /**
-     * @return Name.
+     * @return (String) Name.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * Note.
+     * (String) Note.
      * 
      */
     @Export(name="note", refs={String.class}, tree="[0]")
     private Output<String> note;
 
     /**
-     * @return Note.
+     * @return (String) Note.
      * 
      */
     public Output<String> note() {
         return this.note;
     }
     /**
-     * The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+     * (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
      * 
      */
     @Export(name="protectStatus", refs={String.class}, tree="[0]")
     private Output<String> protectStatus;
 
     /**
-     * @return The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+     * @return (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
      * 
      */
     public Output<String> protectStatus() {
         return this.protectStatus;
     }
     /**
-     * RegionId.
+     * (String) RegionId.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return RegionId.
+     * @return (String) RegionId.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * RegionStatus.
+     * (String) RegionStatus.
      * 
      */
     @Export(name="regionStatus", refs={String.class}, tree="[0]")
     private Output<String> regionStatus;
 
     /**
-     * @return RegionStatus.
+     * @return (String) RegionStatus.
      * 
      */
     public Output<String> regionStatus() {
         return this.regionStatus;
     }
     /**
-     * ResourceInstanceId.
+     * (String) ResourceInstanceId.
      * 
      */
     @Export(name="resourceInstanceId", refs={String.class}, tree="[0]")
     private Output<String> resourceInstanceId;
 
     /**
-     * @return ResourceInstanceId.
+     * @return (String) ResourceInstanceId.
      * 
      */
     public Output<String> resourceInstanceId() {
         return this.resourceInstanceId;
     }
     /**
-     * The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+     * (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
      * 
      */
     @Export(name="resourceType", refs={String.class}, tree="[0]")
     private Output<String> resourceType;
 
     /**
-     * @return The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+     * @return (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
      * 
      */
     public Output<String> resourceType() {
         return this.resourceType;
     }
     /**
-     * SgStatus.
+     * (String) SgStatus.
      * 
      */
     @Export(name="sgStatus", refs={String.class}, tree="[0]")
     private Output<String> sgStatus;
 
     /**
-     * @return SgStatus.
+     * @return (String) SgStatus.
      * 
      */
     public Output<String> sgStatus() {
         return this.sgStatus;
     }
     /**
-     * SgStatusTime.
+     * (Int) SgStatusTime.
      * 
      */
     @Export(name="sgStatusTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> sgStatusTime;
 
     /**
-     * @return SgStatusTime.
+     * @return (Int) SgStatusTime.
      * 
      */
     public Output<Integer> sgStatusTime() {
         return this.sgStatusTime;
     }
     /**
-     * SyncStatus.
+     * (String) SyncStatus.
      * 
      */
     @Export(name="syncStatus", refs={String.class}, tree="[0]")
     private Output<String> syncStatus;
 
     /**
-     * @return SyncStatus.
+     * @return (String) SyncStatus.
      * 
      */
     public Output<String> syncStatus() {
         return this.syncStatus;
     }
     /**
-     * Type.
+     * (String) Type.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Type.
+     * @return (String) Type.
      * 
      */
     public Output<String> type() {

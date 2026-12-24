@@ -63,22 +63,22 @@ import (
 type Handshake struct {
 	pulumi.CustomResourceState
 
-	// The time when the invitation was created. The time is displayed in UTC.
+	// (String) The time when the invitation was created. The time is displayed in UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The time when the invitation expires. The time is displayed in UTC.
+	// (String) The time when the invitation expires. The time is displayed in UTC.
 	ExpireTime pulumi.StringOutput `pulumi:"expireTime"`
-	// The ID of the management account of the resource directory.
+	// (String) The ID of the management account of the resource directory.
 	MasterAccountId pulumi.StringOutput `pulumi:"masterAccountId"`
-	// The name of the management account of the resource directory.
+	// (String) The name of the management account of the resource directory.
 	MasterAccountName pulumi.StringOutput `pulumi:"masterAccountName"`
-	// The time when the invitation was modified. The time is displayed in UTC.
+	// (String) The time when the invitation was modified. The time is displayed in UTC.
 	ModifyTime pulumi.StringOutput `pulumi:"modifyTime"`
 	// The description of the invitation.
 	// The description can be up to 1,024 characters in length.
 	Note pulumi.StringPtrOutput `pulumi:"note"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId pulumi.StringOutput `pulumi:"resourceDirectoryId"`
-	// The status of the invitation.
+	// (String) The status of the invitation.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID or logon email address of the account that you want to invite.
 	TargetEntity pulumi.StringOutput `pulumi:"targetEntity"`
@@ -125,22 +125,22 @@ func GetHandshake(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Handshake resources.
 type handshakeState struct {
-	// The time when the invitation was created. The time is displayed in UTC.
+	// (String) The time when the invitation was created. The time is displayed in UTC.
 	CreateTime *string `pulumi:"createTime"`
-	// The time when the invitation expires. The time is displayed in UTC.
+	// (String) The time when the invitation expires. The time is displayed in UTC.
 	ExpireTime *string `pulumi:"expireTime"`
-	// The ID of the management account of the resource directory.
+	// (String) The ID of the management account of the resource directory.
 	MasterAccountId *string `pulumi:"masterAccountId"`
-	// The name of the management account of the resource directory.
+	// (String) The name of the management account of the resource directory.
 	MasterAccountName *string `pulumi:"masterAccountName"`
-	// The time when the invitation was modified. The time is displayed in UTC.
+	// (String) The time when the invitation was modified. The time is displayed in UTC.
 	ModifyTime *string `pulumi:"modifyTime"`
 	// The description of the invitation.
 	// The description can be up to 1,024 characters in length.
 	Note *string `pulumi:"note"`
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId *string `pulumi:"resourceDirectoryId"`
-	// The status of the invitation.
+	// (String) The status of the invitation.
 	Status *string `pulumi:"status"`
 	// The ID or logon email address of the account that you want to invite.
 	TargetEntity *string `pulumi:"targetEntity"`
@@ -152,22 +152,22 @@ type handshakeState struct {
 }
 
 type HandshakeState struct {
-	// The time when the invitation was created. The time is displayed in UTC.
+	// (String) The time when the invitation was created. The time is displayed in UTC.
 	CreateTime pulumi.StringPtrInput
-	// The time when the invitation expires. The time is displayed in UTC.
+	// (String) The time when the invitation expires. The time is displayed in UTC.
 	ExpireTime pulumi.StringPtrInput
-	// The ID of the management account of the resource directory.
+	// (String) The ID of the management account of the resource directory.
 	MasterAccountId pulumi.StringPtrInput
-	// The name of the management account of the resource directory.
+	// (String) The name of the management account of the resource directory.
 	MasterAccountName pulumi.StringPtrInput
-	// The time when the invitation was modified. The time is displayed in UTC.
+	// (String) The time when the invitation was modified. The time is displayed in UTC.
 	ModifyTime pulumi.StringPtrInput
 	// The description of the invitation.
 	// The description can be up to 1,024 characters in length.
 	Note pulumi.StringPtrInput
-	// The ID of the resource directory.
+	// (String) The ID of the resource directory.
 	ResourceDirectoryId pulumi.StringPtrInput
-	// The status of the invitation.
+	// (String) The status of the invitation.
 	Status pulumi.StringPtrInput
 	// The ID or logon email address of the account that you want to invite.
 	TargetEntity pulumi.StringPtrInput
@@ -302,27 +302,27 @@ func (o HandshakeOutput) ToHandshakeOutputWithContext(ctx context.Context) Hands
 	return o
 }
 
-// The time when the invitation was created. The time is displayed in UTC.
+// (String) The time when the invitation was created. The time is displayed in UTC.
 func (o HandshakeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The time when the invitation expires. The time is displayed in UTC.
+// (String) The time when the invitation expires. The time is displayed in UTC.
 func (o HandshakeOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringOutput { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// The ID of the management account of the resource directory.
+// (String) The ID of the management account of the resource directory.
 func (o HandshakeOutput) MasterAccountId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringOutput { return v.MasterAccountId }).(pulumi.StringOutput)
 }
 
-// The name of the management account of the resource directory.
+// (String) The name of the management account of the resource directory.
 func (o HandshakeOutput) MasterAccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringOutput { return v.MasterAccountName }).(pulumi.StringOutput)
 }
 
-// The time when the invitation was modified. The time is displayed in UTC.
+// (String) The time when the invitation was modified. The time is displayed in UTC.
 func (o HandshakeOutput) ModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringOutput { return v.ModifyTime }).(pulumi.StringOutput)
 }
@@ -333,12 +333,12 @@ func (o HandshakeOutput) Note() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringPtrOutput { return v.Note }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource directory.
+// (String) The ID of the resource directory.
 func (o HandshakeOutput) ResourceDirectoryId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringOutput { return v.ResourceDirectoryId }).(pulumi.StringOutput)
 }
 
-// The status of the invitation.
+// (String) The status of the invitation.
 func (o HandshakeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Handshake) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -54,7 +54,7 @@ class GetServerGroupServerAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetServerGroupServerAttachmentsAttachmentResult']:
         """
-        A list of Nlb Server Group Server Attachments. Each element contains the following attributes:
+        A list of Nlb Server Group Server Attachments.
         """
         return pulumi.get(self, "attachments")
 
@@ -80,7 +80,7 @@ class GetServerGroupServerAttachmentsResult:
     @pulumi.getter(name="serverGroupId")
     def server_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the server group.
+        (String) The ID of the server group.
         """
         return pulumi.get(self, "server_group_id")
 

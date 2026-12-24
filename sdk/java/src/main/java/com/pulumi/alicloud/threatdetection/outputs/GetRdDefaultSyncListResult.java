@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetRdDefaultSyncListResult {
     /**
-     * @return The current list of synchronized resource directory folder ids.
+     * @return (List) The current list of synchronized resource directory folder ids.
      * 
      */
     private List<String> folderIds;
@@ -24,7 +24,7 @@ public final class GetRdDefaultSyncListResult {
 
     private GetRdDefaultSyncListResult() {}
     /**
-     * @return The current list of synchronized resource directory folder ids.
+     * @return (List) The current list of synchronized resource directory folder ids.
      * 
      */
     public List<String> folderIds() {

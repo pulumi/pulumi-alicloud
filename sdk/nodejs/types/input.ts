@@ -5,6 +5,20 @@ import * as pulumi from "@pulumi/pulumi";
 import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 
+export interface GetAppStreamingAppsTimeouts {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: string;
+}
+
+export interface GetAppStreamingAppsTimeoutsArgs {
+    /**
+     * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+     */
+    read?: pulumi.Input<string | undefined>;
+}
+
 export interface MilvusInstanceComponent {
     /**
      * The number of CU. For example: 4
@@ -21,7 +35,7 @@ export interface MilvusInstanceComponent {
      */
     dataDisks?: pulumi.Input<pulumi.Input<inputs.MilvusInstanceComponentDataDisk>[] | undefined>;
     /**
-     * Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal.
+     * Default Normal. The Query Node is configured with the capacity type, performance type, and capacity type Large, and the rest are configured with Normal. Valid values: `Normal`, `Large`.
      */
     diskSizeType?: pulumi.Input<string | undefined>;
     /**
@@ -78,7 +92,7 @@ export interface OpenApiExplorerApiMcpServerAdditionalApiDescription {
      */
     apiName?: pulumi.Input<string | undefined>;
     /**
-     * API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+     * API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as <https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json>.
      *
      * > **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.>
      */
@@ -88,7 +102,7 @@ export interface OpenApiExplorerApiMcpServerAdditionalApiDescription {
      */
     apiVersion?: pulumi.Input<string | undefined>;
     /**
-     * Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.\
+     * Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
      * Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
      */
     constParameters?: pulumi.Input<pulumi.Input<inputs.OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameter>[] | undefined>;
@@ -119,9 +133,11 @@ export interface OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParamet
      * Parameter location. Currently, except for ROA-style body parameters (which support up to two levels), nested parameter configurations beyond two levels are not supported. If you need to configure a composite data structure, set the Value to a JSON object.
      *
      * For RPC-style APIs, examples include:
+     *
      * - Name: sets the Name parameter to a fixed value.
      *
      * For ROA-style APIs, examples include:
+     *
      * - Name: sets a query or path parameter named Name to a fixed value;
      * - body.Name: sets the Name field within the request body to a fixed value.
      *
@@ -220,7 +236,7 @@ export interface ProviderAssumeRole {
     /**
      * The ARN of a RAM role to assume prior to making API calls.
      */
-    roleArn: pulumi.Input<string>;
+    roleArn?: pulumi.Input<string | undefined>;
     /**
      * The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
      */
@@ -254,7 +270,7 @@ export interface ProviderAssumeRoleWithOidc {
      */
     roleSessionName?: pulumi.Input<string | undefined>;
     /**
-     * The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+     * The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
      */
     sessionExpiration?: pulumi.Input<number | undefined>;
 }
@@ -640,7 +656,9 @@ export interface ProviderEndpoint {
      */
     kms?: pulumi.Input<string | undefined>;
     /**
-     * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+     * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` and `redisa` are not set.
+     *
+     * @deprecated Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
      */
     kvstore?: pulumi.Input<string | undefined>;
     /**
@@ -716,9 +734,13 @@ export interface ProviderEndpoint {
      */
     oss?: pulumi.Input<string | undefined>;
     /**
-     * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+     * Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `otsOpenapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `alicloud.ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`signVersion` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `otsOpenapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
      */
     ots?: pulumi.Input<string | undefined>;
+    /**
+     * Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+     */
+    otsOpenapi?: pulumi.Input<string | undefined>;
     /**
      * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
      */
@@ -748,7 +770,7 @@ export interface ProviderEndpoint {
      */
     quotas?: pulumi.Input<string | undefined>;
     /**
-     * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom rKvstore endpoints.
+     * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
      */
     rKvstore?: pulumi.Input<string | undefined>;
     /**
@@ -760,7 +782,9 @@ export interface ProviderEndpoint {
      */
     rds?: pulumi.Input<string | undefined>;
     /**
-     * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+     * Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `rKvstore` instead; this value still takes effect through the `rKvstore` fallback when `rKvstore` is not set.
+     *
+     * @deprecated Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.
      */
     redisa?: pulumi.Input<string | undefined>;
     /**
@@ -887,149 +911,38 @@ export interface ProviderFeaturesEcsInstance {
 }
 
 export interface ProviderSignVersion {
+    /**
+     * Overrides the default request signature version for CMS calls.
+     */
+    cms?: pulumi.Input<string | undefined>;
+    /**
+     * Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+     */
+    default?: pulumi.Input<string | undefined>;
+    /**
+     * Overrides the default request signature version for ECS calls.
+     */
+    ecs?: pulumi.Input<string | undefined>;
+    /**
+     * MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+     */
+    mns?: pulumi.Input<string | undefined>;
+    /**
+     * Overrides the default request signature version for NAS calls.
+     */
+    nas?: pulumi.Input<string | undefined>;
     oss?: pulumi.Input<string | undefined>;
+    ots?: pulumi.Input<string | undefined>;
     sls?: pulumi.Input<string | undefined>;
-}
-
-export interface StarRocksInstanceBackendNodeGroup {
     /**
-     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
+     * Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
      */
-    cu?: pulumi.Input<number | undefined>;
-    /**
-     * The number of disks.
-     */
-    diskNumber?: pulumi.Input<number | undefined>;
-    /**
-     * Local SSD instance specifications.
-     */
-    localStorageInstanceType?: pulumi.Input<string | undefined>;
-    /**
-     * Resident node number of node group.
-     */
-    residentNodeNumber?: pulumi.Input<number | undefined>;
-    /**
-     * Compute group specification types include the following:
-     * - standard
-     * - localSSD
-     * - bigData
-     * - ramEnhanced
-     * - networkEnhanced
-     */
-    specType?: pulumi.Input<string | undefined>;
-    /**
-     * Performance levels of cloud disks include the following values:
-     * - pl0: Maximum random read/write IOPS per disk is 10,000.
-     * - pl1: Maximum random read/write IOPS per disk is 50,000.
-     * - pl2: Maximum random read/write IOPS per disk is 100,000.
-     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-     */
-    storagePerformanceLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Storage size, measured in GiB.
-     */
-    storageSize?: pulumi.Input<number | undefined>;
-    /**
-     * Zone ID.
-     */
-    zoneId?: pulumi.Input<string | undefined>;
-}
-
-export interface StarRocksInstanceFrontendNodeGroup {
-    /**
-     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
-     */
-    cu?: pulumi.Input<number | undefined>;
-    /**
-     * DiskNumber
-     */
-    diskNumber?: pulumi.Input<number | undefined>;
-    /**
-     * Local SSD instance specifications.
-     */
-    localStorageInstanceType?: pulumi.Input<string | undefined>;
-    /**
-     * Resident node number of node group.
-     */
-    residentNodeNumber?: pulumi.Input<number | undefined>;
-    /**
-     * Compute group specification types include the following:
-     * - standard
-     * - ramEnhanced
-     */
-    specType?: pulumi.Input<string | undefined>;
-    /**
-     * Performance levels of cloud disks include the following values:
-     * - pl0: Maximum random read/write IOPS per disk is 10,000.
-     * - pl1: Maximum random read/write IOPS per disk is 50,000.
-     * - pl2: Maximum random read/write IOPS per disk is 100,000.
-     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-     */
-    storagePerformanceLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Storage size, measured in GiB.
-     */
-    storageSize?: pulumi.Input<number | undefined>;
-    /**
-     * Zone ID.
-     */
-    zoneId?: pulumi.Input<string | undefined>;
-}
-
-export interface StarRocksInstanceObserverNodeGroup {
-    /**
-     * Number of CUs. CU (Compute Unit) is the basic measurement unit of the service, where 1 CU = 1 CPU core + 4 GiB memory.
-     */
-    cu?: pulumi.Input<number | undefined>;
-    /**
-     * DiskNumber
-     */
-    diskNumber?: pulumi.Input<number | undefined>;
-    /**
-     * Local SSD instance specifications.
-     */
-    localStorageInstanceType?: pulumi.Input<string | undefined>;
-    /**
-     * Resident node number of node group.
-     */
-    residentNodeNumber?: pulumi.Input<number | undefined>;
-    /**
-     * Compute group specification types include the following:
-     * - standard
-     */
-    specType?: pulumi.Input<string | undefined>;
-    /**
-     * Performance levels of cloud disks include the following values:
-     * - pl0: Maximum random read/write IOPS per disk is 10,000.
-     * - pl1: Maximum random read/write IOPS per disk is 50,000.
-     * - pl2: Maximum random read/write IOPS per disk is 100,000.
-     * - pl3: Maximum random read/write IOPS per disk is 1,000,000.
-     */
-    storagePerformanceLevel?: pulumi.Input<string | undefined>;
-    /**
-     * Storage size, measured in GiB.
-     */
-    storageSize?: pulumi.Input<number | undefined>;
-    /**
-     * Zone ID.
-     */
-    zoneId?: pulumi.Input<string | undefined>;
-}
-
-export interface StarRocksInstanceVswitch {
-    /**
-     * ID of VSwitch.
-     */
-    vswitchId: pulumi.Input<string>;
-    /**
-     * Zone ID of VSwitch.
-     */
-    zoneId?: pulumi.Input<string | undefined>;
+    vpc?: pulumi.Input<string | undefined>;
 }
 export namespace ackone {
     export interface ClusterNetwork {
         /**
-         * Security group to which the cluster belongs.
+         * (List) Security group to which the cluster belongs.
          */
         securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -1078,10 +991,343 @@ export namespace adb {
     }
 }
 
+export namespace agentloop {
+    export interface EndpointConnectorHeader {
+        /**
+         * The key of the header.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the header.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface EvaluationTaskEvaluator {
+        /**
+         * The configuration of the evaluator. For inline LLM evaluators it carries the evaluation settings such as `prompt`; for referenced evaluators it is usually omitted and only carries run parameters such as `version`. The backend injects the resolved `version`, which is only tracked when configured.
+         */
+        config?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The name of the registered (built-in or custom) evaluator to reference. When set, it takes precedence over the inline definition.
+         */
+        evaluatorRef?: pulumi.Input<string | undefined>;
+        /**
+         * The filters of the evaluator. Its `query` takes effect together with the `query` of the task-level `dataFilter`.
+         */
+        filters?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The name of the evaluator. It is required when `evaluatorRef` is not set.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the evaluation result. In reference mode it falls back to the metric name of the referenced evaluator.
+         */
+        resultName?: pulumi.Input<string | undefined>;
+        /**
+         * The type of the evaluation result. Valid values: `score`, `binary`, `text`. It is required when `evaluatorRef` is not set; in reference mode it defaults to `score`.
+         */
+        resultType?: pulumi.Input<string | undefined>;
+        /**
+         * The type of the evaluator. Valid values: `LLM`, `AGENT`, `CODE`. Defaults to `LLM`. `CODE` is only supported in reference mode.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * The variable mapping of the evaluator. It is required for inline `LLM` and `AGENT` evaluators. In reference mode, each key must be a variable defined by the referenced evaluator.
+         */
+        variableMapping?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+    }
+
+    export interface EvaluationTaskRunStrategies {
+        /**
+         * The backfill strategy. See `backfill` below.
+         */
+        backfill?: pulumi.Input<inputs.agentloop.EvaluationTaskRunStrategiesBackfill | undefined>;
+        /**
+         * The continuous strategy. See `continuous` below.
+         */
+        continuous?: pulumi.Input<inputs.agentloop.EvaluationTaskRunStrategiesContinuous | undefined>;
+    }
+
+    export interface EvaluationTaskRunStrategiesBackfill {
+        /**
+         * Whether to enable the continuous strategy. Default value: `true` (matching the API, which treats an omitted value as enabled). `false` disables the strategy but keeps its configuration.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The end time of the backfill range, as a Unix timestamp in milliseconds. To start a backfill manually, provide both `startTime` and `endTime`.
+         */
+        endTime?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to run the backfill immediately. Default value: `false`.
+         */
+        immediate?: pulumi.Input<boolean | undefined>;
+        /**
+         * The start time of the backfill range, as a Unix timestamp in milliseconds. To start a backfill manually, provide both `startTime` and `endTime`.
+         */
+        startTime?: pulumi.Input<number | undefined>;
+    }
+
+    export interface EvaluationTaskRunStrategiesContinuous {
+        /**
+         * The data arrival delay, in minutes. Each run is created this many minutes after its window ends, so that the data of the window has fully arrived. Default value: `0`.
+         */
+        dataDelayMinutes?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to enable the continuous strategy. Default value: `true` (matching the API, which treats an omitted value as enabled). `false` disables the strategy but keeps its configuration.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The unit of the run interval. Valid values: `HOUR`, `MINUTE`, `DAY`.
+         */
+        intervalUnit: pulumi.Input<string>;
+        /**
+         * The value of the run interval, used together with `intervalUnit`. It must be greater than or equal to `1`.
+         */
+        intervalValue: pulumi.Input<number>;
+    }
+
+    export interface PipelineExecutePolicy {
+        /**
+         * The execute mode of the Pipeline. Valid values: `RunOnce`, `Scheduled`.
+         */
+        mode?: pulumi.Input<string | undefined>;
+        /**
+         * The run-once policy. It is required when `mode` is `RunOnce`. See `runOnce` below.
+         */
+        runOnce?: pulumi.Input<inputs.agentloop.PipelineExecutePolicyRunOnce | undefined>;
+        /**
+         * The scheduled policy. It is required when `mode` is `Scheduled`. See `scheduled` below.
+         */
+        scheduled?: pulumi.Input<inputs.agentloop.PipelineExecutePolicyScheduled | undefined>;
+    }
+
+    export interface PipelineExecutePolicyRunOnce {
+        /**
+         * The start time of the schedule, in Unix milliseconds.
+         */
+        fromTime?: pulumi.Input<number | undefined>;
+        /**
+         * The end time of the run, in Unix seconds. It must be greater than `fromTime`.
+         */
+        toTime?: pulumi.Input<number | undefined>;
+    }
+
+    export interface PipelineExecutePolicyScheduled {
+        /**
+         * The start time of the schedule, in Unix milliseconds.
+         */
+        fromTime?: pulumi.Input<number | undefined>;
+        /**
+         * The run interval. Valid values: `1h`, `6h`, `12h`, `1d`.
+         */
+        interval?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelinePipeline {
+        /**
+         * The processing nodes of the Pipeline. See `nodes` below.
+         */
+        nodes: pulumi.Input<pulumi.Input<inputs.agentloop.PipelinePipelineNode>[]>;
+    }
+
+    export interface PipelinePipelineNode {
+        /**
+         * The resource ID in terraform of Pipeline. It formats as `<agent_space>:<pipeline_name>`.
+         */
+        id?: pulumi.Input<string | undefined>;
+        /**
+         * The parameters of the node. The parameters vary depending on the node type. A value that is a valid JSON document (e.g. `jsonencode(["a", "b"])` for an array, `"10"` for a number, `"true"` for a boolean) is sent in its parsed form; any other value is sent verbatim as a string.
+         */
+        parameters?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSink {
+        /**
+         * The condition sink. It is valid when `type` is `condition`. See `condition` below.
+         */
+        condition?: pulumi.Input<inputs.agentloop.PipelineSinkCondition | undefined>;
+        /**
+         * The name of the target dataset.
+         */
+        dataset?: pulumi.Input<inputs.agentloop.PipelineSinkDataset | undefined>;
+        /**
+         * The type of the sink target. Valid values: `dataset`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSinkCondition {
+        /**
+         * The default sink target when no route matches. See `defaultSink` below.
+         */
+        defaultSink?: pulumi.Input<inputs.agentloop.PipelineSinkConditionDefaultSink | undefined>;
+        /**
+         * The match mode of the routes. Valid values: `all`.
+         */
+        matchMode?: pulumi.Input<string | undefined>;
+        /**
+         * The condition routes. See `routes` below.
+         */
+        routes?: pulumi.Input<pulumi.Input<inputs.agentloop.PipelineSinkConditionRoute>[] | undefined>;
+    }
+
+    export interface PipelineSinkConditionDefaultSink {
+        dataset?: pulumi.Input<inputs.agentloop.PipelineSinkConditionDefaultSinkDataset | undefined>;
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSinkConditionDefaultSinkDataset {
+        /**
+         * The name of the Agent Space to which the Pipeline belongs.
+         */
+        agentSpace?: pulumi.Input<string | undefined>;
+        dataset?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSinkConditionRoute {
+        /**
+         * The filter expression of the route, written in SPL. Only the `where`, `project` and `extend` instructions are supported.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * The resource ID in terraform of Pipeline. It formats as `<agent_space>:<pipeline_name>`.
+         */
+        id?: pulumi.Input<string | undefined>;
+        /**
+         * The data sink of the Pipeline. See `sink` below.
+         */
+        sink?: pulumi.Input<inputs.agentloop.PipelineSinkConditionRouteSink | undefined>;
+    }
+
+    export interface PipelineSinkConditionRouteSink {
+        /**
+         * The name of the target dataset.
+         */
+        dataset?: pulumi.Input<inputs.agentloop.PipelineSinkConditionRouteSinkDataset | undefined>;
+        /**
+         * The type of the sink target. Valid values: `dataset`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSinkConditionRouteSinkDataset {
+        /**
+         * The name of the Agent Space to which the Pipeline belongs.
+         */
+        agentSpace?: pulumi.Input<string | undefined>;
+        dataset?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSinkDataset {
+        /**
+         * The name of the Agent Space to which the Pipeline belongs.
+         */
+        agentSpace?: pulumi.Input<string | undefined>;
+        dataset?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSource {
+        /**
+         * The name of the source dataset. The dataset must belong to the Agent Space of the Pipeline.
+         */
+        dataset?: pulumi.Input<inputs.agentloop.PipelineSourceDataset | undefined>;
+        /**
+         * The input fields of the source. See `inputFields` below.
+         */
+        inputFields?: pulumi.Input<pulumi.Input<inputs.agentloop.PipelineSourceInputField>[] | undefined>;
+        /**
+         * The name of the SLS logstore.
+         */
+        logstore?: pulumi.Input<inputs.agentloop.PipelineSourceLogstore | undefined>;
+        /**
+         * The type of the input field. Valid values: `text`, `long`, `double`, `json`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSourceDataset {
+        dataset?: pulumi.Input<string | undefined>;
+        /**
+         * The filter expression of the source dataset. It can be updated in place.
+         */
+        filter?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSourceInputField {
+        /**
+         * The name of the input field.
+         */
+        name?: pulumi.Input<string | undefined>;
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PipelineSourceLogstore {
+        /**
+         * The name of the SLS logstore.
+         */
+        logstore?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the SLS project.
+         */
+        project?: pulumi.Input<string | undefined>;
+        /**
+         * The query statement used to filter the logstore data, written in the SLS query and analysis syntax.
+         */
+        query?: pulumi.Input<string | undefined>;
+    }
+}
+
+export namespace agentloopcontextstore {
+    export interface AgentloopContextStoreConfig {
+        /**
+         * The mapping between business metadata fields and storage fields. The map key is the business field name and the map value (string) is the field name used in storage, for example `userId = "userId"`. An update replaces the whole mapping, and removing a key deletes it from the Context Store. The Get API returns the mapping mixed with internal keys, so this field is kept from the prior state and cannot be recovered by `pulumi import`; the first apply after importing sends the configured mapping again in place.
+         */
+        metadataField?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
+        /**
+         * The list of service names whose data is imported into the Context Store. It must be a non-empty list when `contextType` is `experience`. An update replaces the whole list and keeps its order.
+         */
+        serviceNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The log data source of the Context Store. See `source` below.
+         */
+        source?: pulumi.Input<inputs.agentloopcontextstore.AgentloopContextStoreConfigSource | undefined>;
+    }
+
+    export interface AgentloopContextStoreConfigSource {
+        /**
+         * The name of the Agent Space to which the Context Store belongs. It must be 2 to 64 characters in length.
+         */
+        agentSpace?: pulumi.Input<string | undefined>;
+        /**
+         * The start time for data backfill, in ISO 8601 UTC format (`yyyy-MM-ddTHH:mm:ssZ`). If not specified, the current time is used.
+         */
+        startTime?: pulumi.Input<string | undefined>;
+    }
+}
+
+export namespace agentloopevaluator {
+    export interface SkillFile {
+        /**
+         * The content of the skill file.
+         */
+        content: pulumi.Input<string>;
+        /**
+         * The name of the skill file.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The remark of the skill file. When the Get API returns no remark (null or an empty string) for a file, the configured value is kept in the state; therefore clearing a remark outside Terraform cannot be detected as drift, and the remark cannot be recovered by `pulumi import`.
+         */
+        remark?: pulumi.Input<string | undefined>;
+    }
+}
+
 export namespace alb {
     export interface AScriptExtAttribute {
         /**
-         * Key to extend attribute
+         * Key to extend attribute. Valid values: `EsDebug`.
          */
         attributeKey?: pulumi.Input<string | undefined>;
         /**
@@ -1135,7 +1381,7 @@ export namespace alb {
          */
         tracingSample?: pulumi.Input<number | undefined>;
         /**
-         * Xtrace Type Value Is `Zipkin`.
+         * Xtrace Type Value Is `Zipkin`. Valid values: `Zipkin`.
          *
          * > **NOTE:**  `tracingenabled` valued True When Effective.
          */
@@ -1159,7 +1405,13 @@ export namespace alb {
          */
         aclId?: pulumi.Input<string | undefined>;
         /**
-         * The Current IP Address of the Listened State
+         * The current status of the listener. Supported values:
+         * - `Provisioning`: Provisioning.
+         * - `Running`: Running.
+         * - `Configuring`: Configuring.
+         * - `Stopped`: Stopped.
+         *
+         * > **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -1171,7 +1423,7 @@ export namespace alb {
         certificateId?: pulumi.Input<string | undefined>;
     }
 
-    export interface ListenerCertificates {
+    export interface ListenerCertificate {
         /**
          * The ID of the certificate. Currently, only server certificates are supported.
          */
@@ -1302,14 +1554,14 @@ export namespace alb {
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
+         * (String) Deletion Protection Turn-on Time Use Greenwich Mean Time, in the Format of Yyyy-MM-ddTHH: mm: SSZ
          */
         enabledTime?: pulumi.Input<string | undefined>;
     }
 
     export interface LoadBalancerLoadBalancerBillingConfig {
         /**
-         * Pay Type
+         * Pay Type. Valid values: `PayAsYouGo`.
          */
         payType: pulumi.Input<string>;
     }
@@ -1327,7 +1579,7 @@ export namespace alb {
 
     export interface LoadBalancerZoneMapping {
         /**
-         * An IP address of the IPv4 type.
+         * (String) An IP address of the IPv4 type.
          */
         address?: pulumi.Input<string | undefined>;
         /**
@@ -1335,7 +1587,7 @@ export namespace alb {
          */
         allocationId?: pulumi.Input<string | undefined>;
         /**
-         * The type of the EIP instance.
+         * The type of the EIP instance. Valid values: `Common`, `Anycast`. When omitted during creation, the API default `Common` is used. For an existing or imported load balancer, omitting this field keeps the current state value; the provider populates the attribute from the API response during read, and the value can be empty when the response omits the EIP type (for example, an Intranet load balancer).
          */
         eipType?: pulumi.Input<string | undefined>;
         /**
@@ -1343,7 +1595,7 @@ export namespace alb {
          */
         intranetAddress?: pulumi.Input<string | undefined>;
         /**
-         * An IP address of the IPv6 type.
+         * (String) An IP address of the IPv6 type.
          */
         ipv6Address?: pulumi.Input<string | undefined>;
         /**
@@ -1362,39 +1614,39 @@ export namespace alb {
 
     export interface LoadBalancerZoneMappingLoadBalancerAddress {
         /**
-         * An IP address of the IPv4 type.
+         * (String) An IP address of the IPv4 type.
          */
         address?: pulumi.Input<string | undefined>;
         /**
-         * The elastic IP identifier.
+         * (String) The elastic IP identifier.
          */
         allocationId?: pulumi.Input<string | undefined>;
         /**
-         * The type of the public EIP. Value:
+         * (String) The type of the public EIP. Valid values: `Common`, `Anycast`. The value is empty when the API response omits the EIP type, including for an Intranet load balancer.
          */
         eipType?: pulumi.Input<string | undefined>;
         /**
-         * IPv4 private network address.
+         * (String) IPv4 private network address.
          */
         intranetAddress?: pulumi.Input<string | undefined>;
         /**
-         * The private network IPv4 address detection status of the application-oriented load balancing instance.
+         * (String) The private network IPv4 address detection status of the application-oriented load balancing instance.
          */
         intranetAddressHcStatus?: pulumi.Input<string | undefined>;
         /**
-         * IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * (List) IPv4 Local address list. The list of addresses used by ALB to interact with the backend service.
          */
         ipv4LocalAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * An IP address of the IPv6 type.
+         * (String) An IP address of the IPv6 type.
          */
         ipv6Address?: pulumi.Input<string | undefined>;
         /**
-         * The IPv6 address detection status of the application-based load balancing instance.
+         * (String) The IPv6 address detection status of the application-based load balancing instance.
          */
         ipv6AddressHcStatus?: pulumi.Input<string | undefined>;
         /**
-         * IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
+         * (List) IPv6 Local address list. The list of addresses used by ALB to interact with the backend service.
          */
         ipv6LocalAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
@@ -1545,7 +1797,7 @@ export namespace alb {
 
     export interface RuleRuleActionRedirectConfig {
         /**
-         * The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+         * The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
          */
         host?: pulumi.Input<string | undefined>;
         /**
@@ -1553,21 +1805,21 @@ export namespace alb {
          */
         httpCode?: pulumi.Input<string | undefined>;
         /**
-         * The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+         * The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
          */
         path?: pulumi.Input<string | undefined>;
         /**
-         * The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: ${port}. You cannot use this value together with other characters at the same time.
+         * The port of the destination to which requests are redirected. Valid values: `1` to `63335`. Default value: `${port}`. You cannot use this value together with other characters at the same time.
          */
         port?: pulumi.Input<string | undefined>;
         /**
-         * The protocol of the requests to be redirected. Valid values: `HTTP` and `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
+         * The protocol of the requests to be redirected. Valid values: `${protocol}`, `HTTP`, `HTTPS`. Default value: `${protocol}`. You cannot use this value together with other characters at the same time.
          *
          * > **NOTE:** HTTPS listeners can redirect only HTTPS requests.
          */
         protocol?: pulumi.Input<string | undefined>;
         /**
-         * The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+         * The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
          */
         query?: pulumi.Input<string | undefined>;
     }
@@ -1578,15 +1830,15 @@ export namespace alb {
 
     export interface RuleRuleActionRewriteConfig {
         /**
-         * The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: ${host}. You cannot use this value with other characters at the same time.
+         * The host name of the destination to which requests are redirected within ALB. The host name must be 3 to 128 characters in length, and can contain letters, digits, hyphens (-), periods (.), asterisks (*), and question marks (?). The host name must contain at least one period (.), and cannot start or end with a period (.). The rightmost domain label can contain only letters, asterisks (*) and question marks (?) and cannot contain digits or hyphens (-). Other domain labels cannot start or end with a hyphen (-). You can include asterisks (*) and question marks (?) anywhere in a domain label. Default value: `${host}`. You cannot use this value with other characters at the same time.
          */
         host?: pulumi.Input<string | undefined>;
         /**
-         * The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: $ - _ . + / & ~ @ :. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: ${path}. This value can be used only once. You can use it with a valid string.
+         * The path to which requests are to be redirected within ALB. The path must be 1 to 128 characters in length, and start with a forward slash (/). The path can contain letters, digits, asterisks (*), question marks (?)and the following special characters: `$ - _ . + / & ~ @ :`. It cannot contain the following special characters: " % # ; ! ( ) [ ] ^ , ”. The path is case-sensitive. Default value: `${path}`. This value can be used only once. You can use it with a valid string.
          */
         path?: pulumi.Input<string | undefined>;
         /**
-         * The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: ${query}. This value can be used only once. You can use it with a valid string.
+         * The query string of the request to be redirected within ALB. The query string must be 1 to 128 characters in length, can contain letters and printable characters. It cannot contain the following special characters: # [ ] { } \ | < > &. Default value: `${query}`. This value can be used only once. You can use it with a valid string.
          */
         query?: pulumi.Input<string | undefined>;
     }
@@ -1758,6 +2010,21 @@ export namespace alb {
         values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface ServerGroupAttachmentTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface ServerGroupConnectionDrainConfig {
         /**
          * Specifies whether to enable connection draining. Valid values:
@@ -1795,15 +2062,15 @@ export namespace alb {
         /**
          * The domain name that is used for health checks.
          *
-         * *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+         * * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
          *
-         * *   **Custom Domain Name**: Enter a domain name.
+         * * **Custom Domain Name**: Enter a domain name.
          *
-         * *   The domain name must be 1 to 80 characters in length.
-         * *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-         * *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-         * *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-         * *   The domain name cannot start or end with a hyphen (-).
+         * * The domain name must be 1 to 80 characters in length.
+         * * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+         * * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+         * * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+         * * The domain name cannot start or end with a hyphen (-).
          *
          * > **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
          */
@@ -1811,9 +2078,9 @@ export namespace alb {
         /**
          * The HTTP version that is used for health checks. Valid values:
          *
-         * *   **HTTP1.0**
+         * * **HTTP1.0**
          *
-         * *   **HTTP1.1**
+         * * **HTTP1.1**
          *
          * > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
          */
@@ -1829,11 +2096,11 @@ export namespace alb {
         /**
          * The HTTP method that is used for health checks. Valid values:
          *
-         * *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+         * * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
          *
-         * *   `POST`: gRPC health checks use the POST method by default.
+         * * `POST`: gRPC health checks use the POST method by default.
          *
-         * *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+         * * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
          *
          * > **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
          */
@@ -1897,15 +2164,15 @@ export namespace alb {
          */
         remoteIpEnabled?: pulumi.Input<boolean | undefined>;
         /**
-         * The ID of the server group.
+         * (String) The ID of the server group.
          */
         serverGroupId?: pulumi.Input<string | undefined>;
         /**
          * The ID of the backend server. You can specify at most 200 servers in each call.
          *
-         * *   If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
+         * * If the server group is of the `Instance` type, set ServerId to the ID of a resource of the `Ecs`, `Eni`, or `Eci` type.
          *
-         * *   If the server group is of the `Ip` type, set ServerId to IP addresses.
+         * * If the server group is of the `Ip` type, set ServerId to IP addresses.
          *
          * > **NOTE:**   You cannot perform this operation on a server group of the Function Compute type. You can call the [ListServerGroups](https://www.alibabacloud.com/help/en/doc-detail/213627.html) operation to query the type of server groups.
          */
@@ -1927,14 +2194,15 @@ export namespace alb {
          */
         serverType: pulumi.Input<string>;
         /**
-         * The status of the resource
+         * (String) The addition status of the backend server. Value:
          */
         status?: pulumi.Input<string | undefined>;
         /**
          * The weight of the backend server. Valid values: `0` to `100`. Default value: `0`. If the value is set to `0`, no requests are forwarded to the server. You can specify at most 200 servers in each call.
          *
          * > **NOTE:**   Default value: `0`. We strongly recommend specifying this parameter.
-         * **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
+         *
+         * > **NOTE:**   You do not need to set this parameter if you set `ServerType` to `Fc`.
          */
         weight?: pulumi.Input<number | undefined>;
     }
@@ -1943,9 +2211,9 @@ export namespace alb {
         /**
          * The duration of a slow start.
          *
-         * Valid values: 30 to 900.
+         * Valid values: `30` to `900`.
          *
-         * Default value: 30.
+         * Default value: `30`.
          */
         slowStartDuration?: pulumi.Input<number | undefined>;
         /**
@@ -1980,11 +2248,11 @@ export namespace alb {
         /**
          * The method that is used to handle a cookie. Valid values:
          *
-         * *   `Insert`: inserts a cookie.
+         * * `Insert`: inserts a cookie.
          *
          * ALB inserts a cookie (SERVERID) into the first HTTP or HTTPS response packet that is sent to a client. The next request from the client contains this cookie and the listener forwards this request to the recorded backend server.
          *
-         * *   `Server`: rewrites a cookie.
+         * * `Server`: rewrites a cookie.
          *
          * When ALB detects a user-defined cookie, it overwrites the original cookie with the user-defined cookie. Subsequent requests to ALB carry this user-defined cookie, and ALB determines the destination servers of the requests based on the cookies.
          *
@@ -1995,7 +2263,7 @@ export namespace alb {
 
     export interface ServerGroupUchConfig {
         /**
-         * The parameter type. Only QueryString can be filled.
+         * The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -2109,11 +2377,13 @@ export namespace alikafka {
 
     export interface InstanceServerlessConfig {
         /**
-         * The reserved capacity for publishing messages. The minimum value is `60`.
+         * The reserved capacity for publishing messages. The minimum value is `60`. If `specType` is `basic`, the minimum value is `300` and the value must be a multiple of `300`.
          */
         reservedPublishCapacity?: pulumi.Input<number | undefined>;
         /**
-         * The reserved capacity for subscribing to message. The minimum value is `20`.
+         * The reserved capacity for subscribing to message. The minimum value is `20`. If `specType` is `basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `reservedPublishCapacity`.
+         *
+         * > **NOTE:** A `basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
          */
         reservedSubscribeCapacity?: pulumi.Input<number | undefined>;
     }
@@ -2147,50 +2417,50 @@ export namespace apig {
 
     export interface GatewayEnvironment {
         /**
-         * The alias of the environment.
+         * (String) The alias of the environment.
          */
         alias?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the environment.
+         * (String) The ID of the environment.
          */
         environmentId?: pulumi.Input<string | undefined>;
         /**
-         * The name of the availability zone for the gateway.
+         * (String) The name of the availability zone for the gateway.
          */
         name?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewayLoadBalancer {
         /**
-         * The address of the load balancer for the gateway.
+         * (String) The address of the load balancer for the gateway.
          */
         address?: pulumi.Input<string | undefined>;
         /**
-         * The IP version of the load balancer.
+         * (String) The IP version of the load balancer.
          */
         addressIpVersion?: pulumi.Input<string | undefined>;
         /**
-         * The load balancer address type.
+         * (String) The load balancer address type.
          */
         addressType?: pulumi.Input<string | undefined>;
         /**
-         * Indicates whether this is the default ingress address of the gateway.
+         * (Bool) Indicates whether this is the default ingress address of the gateway.
          */
         gatewayDefault?: pulumi.Input<boolean | undefined>;
         /**
-         * The list of IPv4 addresses.
+         * (List) The list of IPv4 addresses.
          */
         ipv4Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The list of IPv6 addresses.
+         * (List) The list of IPv6 addresses.
          */
         ipv6Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The ID of the load balancer associated with the gateway.
+         * (String) The ID of the load balancer associated with the gateway.
          */
         loadBalancerId?: pulumi.Input<string | undefined>;
         /**
-         * The load balancing provisioning mode for the gateway.
+         * (String) The load balancing provisioning mode for the gateway.
          */
         mode?: pulumi.Input<string | undefined>;
         /**
@@ -2198,22 +2468,22 @@ export namespace apig {
          */
         ports?: pulumi.Input<pulumi.Input<inputs.apig.GatewayLoadBalancerPort>[] | undefined>;
         /**
-         * The status of the gateway.
+         * (String) The status of the load balancer.
          */
         status?: pulumi.Input<string | undefined>;
         /**
-         * The type of the load balancer.
+         * (String) The type of the load balancer.
          */
         type?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewayLoadBalancerPort {
         /**
-         * The port number of the load balancer listener.
+         * (Int) The port number of the load balancer listener.
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * The protocol of the load balancer listener.
+         * (String) The protocol of the load balancer listener.
          */
         protocol?: pulumi.Input<string | undefined>;
     }
@@ -2227,9 +2497,13 @@ export namespace apig {
 
     export interface GatewayLogConfigSls {
         /**
-         * The Simple Log Service configuration for the gateway.
+         * Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
          */
         enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+         */
+        projectName?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewayNetworkAccessConfig {
@@ -2241,18 +2515,18 @@ export namespace apig {
 
     export interface GatewaySecurityGroup {
         /**
-         * The name of the availability zone for the gateway.
+         * (String) The name of the availability zone for the gateway.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the security group.
+         * (String) The ID of the security group.
          */
         securityGroupId?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewayVpc {
         /**
-         * The name of the availability zone for the gateway.
+         * (String) The name of the availability zone for the gateway.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -2263,7 +2537,7 @@ export namespace apig {
 
     export interface GatewayVswitch {
         /**
-         * The name of the availability zone for the gateway.
+         * (String) The name of the availability zone for the gateway.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -2274,7 +2548,7 @@ export namespace apig {
 
     export interface GatewayZone {
         /**
-         * The name of the availability zone for the gateway.
+         * (String) The name of the availability zone for the gateway.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -2289,7 +2563,7 @@ export namespace apig {
 
     export interface GatewayZoneConfig {
         /**
-         * Zone selection option.
+         * Zone selection option. Valid values: `Auto`, `Manual`.
          */
         selectOption: pulumi.Input<string>;
     }
@@ -2342,70 +2616,153 @@ export namespace apig {
 
     export interface GetRoutesEnvironmentInfoGatewayInfo {
         /**
-         * The edition of the gateway instance.
+         * (String) The edition of the gateway instance.
          */
         gatewayEdition?: string;
         /**
-         * The ID of the Cloud-native API Gateway.
+         * (String) The ID of the Cloud-native API Gateway.
          */
         gatewayId?: string;
         /**
-         * The parameter name.
+         * (String) The parameter name.
          */
         name?: string;
     }
 
     export interface GetRoutesEnvironmentInfoGatewayInfoArgs {
         /**
-         * The edition of the gateway instance.
+         * (String) The edition of the gateway instance.
          */
         gatewayEdition?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the Cloud-native API Gateway.
+         * (String) The ID of the Cloud-native API Gateway.
          */
         gatewayId?: pulumi.Input<string | undefined>;
         /**
-         * The parameter name.
+         * (String) The parameter name.
          */
         name?: pulumi.Input<string | undefined>;
     }
 
     export interface GetRoutesEnvironmentInfoSubDomain {
         /**
-         * The ID of the second-level domain name.
+         * (String) The ID of the second-level domain name.
          */
         domainId?: string;
         /**
-         * The parameter name.
+         * (String) The parameter name.
          */
         name?: string;
         /**
-         * The domain access type, such as Intranet or Internet.
+         * (String) The domain access type, such as Intranet or Internet.
          */
         networkType?: string;
         /**
-         * The domain protocol, such as HTTP or HTTPS.
+         * (String) The domain protocol, such as HTTP or HTTPS.
          */
         protocol?: string;
     }
 
     export interface GetRoutesEnvironmentInfoSubDomainArgs {
         /**
-         * The ID of the second-level domain name.
+         * (String) The ID of the second-level domain name.
          */
         domainId?: pulumi.Input<string | undefined>;
         /**
-         * The parameter name.
+         * (String) The parameter name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The domain access type, such as Intranet or Internet.
+         * (String) The domain access type, such as Intranet or Internet.
          */
         networkType?: pulumi.Input<string | undefined>;
         /**
-         * The domain protocol, such as HTTP or HTTPS.
+         * (String) The domain protocol, such as HTTP or HTTPS.
          */
         protocol?: pulumi.Input<string | undefined>;
+    }
+
+    export interface OperationMock {
+        /**
+         * Whether to enable mock.
+         */
+        enable: pulumi.Input<boolean>;
+        /**
+         * The mock response status code.
+         */
+        responseCode: pulumi.Input<number>;
+        /**
+         * The mock response content.
+         */
+        responseContent: pulumi.Input<string>;
+    }
+
+    export interface OperationTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PluginAttachmentPluginClassInfo {
+        /**
+         * (Computed, String) The execution priority of the plugin.
+         */
+        executePriority: pulumi.Input<string>;
+        /**
+         * (Computed, String) The execution stage of the plugin.
+         */
+        executeStage: pulumi.Input<string>;
+        /**
+         * (Computed, String) The plugin class name.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * (Computed, String) The plugin class type.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface PluginAttachmentTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PolicyAttachmentTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
     }
 
     export interface RouteBackend {
@@ -2425,7 +2782,7 @@ export namespace apig {
 
     export interface RouteBackendService {
         /**
-         * The name of the second-level domain name.
+         * (String) The name of the second-level domain name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -2433,7 +2790,7 @@ export namespace apig {
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * The domain protocol, such as HTTP or HTTPS.
+         * (String) The domain protocol, such as HTTP or HTTPS.
          */
         protocol?: pulumi.Input<string | undefined>;
         /**
@@ -2452,7 +2809,7 @@ export namespace apig {
 
     export interface RouteEnvironmentInfo {
         /**
-         * The alias of the environment name.
+         * (String) The alias of the environment name.
          */
         alias?: pulumi.Input<string | undefined>;
         /**
@@ -2464,7 +2821,7 @@ export namespace apig {
          */
         gatewayInfos?: pulumi.Input<pulumi.Input<inputs.apig.RouteEnvironmentInfoGatewayInfo>[] | undefined>;
         /**
-         * The name of the second-level domain name.
+         * (String) The name of the second-level domain name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -2475,34 +2832,34 @@ export namespace apig {
 
     export interface RouteEnvironmentInfoGatewayInfo {
         /**
-         * The edition of the gateway instance.
+         * (String) The edition of the gateway instance.
          */
         gatewayEdition?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the Cloud-native API Gateway.
+         * (String) The ID of the Cloud-native API Gateway.
          */
         gatewayId?: pulumi.Input<string | undefined>;
         /**
-         * The name of the second-level domain name.
+         * (String) The name of the second-level domain name.
          */
         name?: pulumi.Input<string | undefined>;
     }
 
     export interface RouteEnvironmentInfoSubDomain {
         /**
-         * The ID of the second-level domain name.
+         * (String) The ID of the second-level domain name.
          */
         domainId?: pulumi.Input<string | undefined>;
         /**
-         * The name of the second-level domain name.
+         * (String) The name of the second-level domain name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The domain access type, such as Intranet or Internet.
+         * (String) The domain access type, such as Intranet or Internet.
          */
         networkType?: pulumi.Input<string | undefined>;
         /**
-         * The domain protocol, such as HTTP or HTTPS.
+         * (String) The domain protocol, such as HTTP or HTTPS.
          */
         protocol?: pulumi.Input<string | undefined>;
     }
@@ -2517,7 +2874,7 @@ export namespace apig {
          */
         ignoreUriCase?: pulumi.Input<boolean | undefined>;
         /**
-         * The request method. Valid values: GET, HEAD, POST, PUT, DELETE, CONNECT, OPTION, TRACE, and PATCH.
+         * The request method. Valid values: `GET`, `HEAD`, `POST`, `PUT`, `DELETE`, `CONNECT`, `OPTION`, `TRACE`, and `PATCH`.
          */
         methods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -2532,11 +2889,11 @@ export namespace apig {
 
     export interface RouteMatchHeader {
         /**
-         * The name of the second-level domain name.
+         * (String) The name of the second-level domain name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+         * The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -2547,7 +2904,7 @@ export namespace apig {
 
     export interface RouteMatchPath {
         /**
-         * The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+         * The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -2558,11 +2915,11 @@ export namespace apig {
 
     export interface RouteMatchQueryParam {
         /**
-         * The name of the second-level domain name.
+         * (String) The name of the second-level domain name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The matching rule for the query parameter. Valid values: Exact (exact match), Prefix (prefix match), and Regex (regular expression match).
+         * The matching rule for the query parameter. Valid values: `Exact` (exact match), Prefix (prefix match), and Regex (regular expression match).
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -2646,11 +3003,11 @@ export namespace apig {
 
     export interface ServicePort {
         /**
-         * Port name.
+         * (String) Port name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * Port number.
+         * (Int) Port number.
          */
         port?: pulumi.Input<number | undefined>;
         /**
@@ -2663,18 +3020,37 @@ export namespace apig {
 
     export interface SourceK8sSourceInfo {
         /**
+         * The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+         */
+        authorizeSecurityGroupRules?: pulumi.Input<pulumi.Input<inputs.apig.SourceK8sSourceInfoAuthorizeSecurityGroupRule>[] | undefined>;
+        /**
          * The ID of the ACK cluster.
          */
         clusterId?: pulumi.Input<string | undefined>;
     }
 
+    export interface SourceK8sSourceInfoAuthorizeSecurityGroupRule {
+        /**
+         * The description of the security group authorization rule.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * The port ranges to authorize, for example `8080/8082`.
+         */
+        portRanges?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The ID of the security group to authorize.
+         */
+        securityGroupId?: pulumi.Input<string | undefined>;
+    }
+
     export interface SourceNacosSourceInfo {
         /**
-         * The access address of the Nacos instance.
+         * (String) The access address of the Nacos instance.
          */
         address?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the Nacos cluster.
+         * (String) The ID of the Nacos cluster.
          */
         clusterId?: pulumi.Input<string | undefined>;
         /**
@@ -2702,7 +3078,7 @@ export namespace apigateway {
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * Constant parameter location; values: 'HEAD' and 'QUERY'.
+         * Constant parameter location; values: `HEAD` and `QUERY`.
          */
         in: pulumi.Input<string>;
         /**
@@ -2740,7 +3116,7 @@ export namespace apigateway {
          */
         functionName?: pulumi.Input<string | undefined>;
         /**
-         * The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+         * The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
          */
         functionType?: pulumi.Input<string | undefined>;
         /**
@@ -2787,7 +3163,7 @@ export namespace apigateway {
          */
         aoneName?: pulumi.Input<string | undefined>;
         /**
-         * The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+         * The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
          */
         contentTypeCategory?: pulumi.Input<string | undefined>;
         /**
@@ -2814,7 +3190,7 @@ export namespace apigateway {
          */
         aoneName?: pulumi.Input<string | undefined>;
         /**
-         * The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+         * The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
          */
         contentTypeCategory?: pulumi.Input<string | undefined>;
         /**
@@ -2856,15 +3232,15 @@ export namespace apigateway {
 
     export interface ApiRequestConfig {
         /**
-         * The body format of the api, which support the values of 'STREAM' and 'FORM'.
+         * The body format of the api, which support the values of `STREAM` and `FORM`.
          */
         bodyFormat?: pulumi.Input<string | undefined>;
         /**
-         * The method of the api, including 'GET','POST','PUT' etc.
+         * The method of the api, including `GET`,`POST`,`PUT` etc.
          */
         method: pulumi.Input<string>;
         /**
-         * The mode of the parameters between request parameters and service parameters, which support the values of 'MAPPING' and 'PASSTHROUGH'.
+         * The mode of the parameters between request parameters and service parameters, which support the values of `MAPPING` and `PASSTHROUGH`.
          */
         mode: pulumi.Input<string>;
         /**
@@ -2872,7 +3248,7 @@ export namespace apigateway {
          */
         path: pulumi.Input<string>;
         /**
-         * The protocol of api which supports values of 'HTTP','HTTPS' or 'HTTP,HTTPS'.
+         * The protocol of api which supports values of `HTTP`,`HTTPS` or 'HTTP,HTTPS'.
          */
         protocol: pulumi.Input<string>;
     }
@@ -2907,14 +3283,14 @@ export namespace apigateway {
          */
         required: pulumi.Input<string>;
         /**
-         * Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+         * Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
          */
         type: pulumi.Input<string>;
     }
 
     export interface ApiSystemParameter {
         /**
-         * System parameter location; values: 'HEAD' and 'QUERY'.
+         * System parameter location; values: `HEAD` and `QUERY`.
          */
         in: pulumi.Input<string>;
         /**
@@ -3012,7 +3388,7 @@ export namespace arms {
          */
         groupingFields: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+         * The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
          */
         repeatInterval?: pulumi.Input<number | undefined>;
     }
@@ -3058,7 +3434,7 @@ export namespace arms {
 
     export interface DispatchRuleNotifyRule {
         /**
-         * The notification method. Valid values: dingTalk, sms, webhook, email, and wechat.
+         * The notification method. Valid values: `dingTalk`, `sms`, `webhook`, `email`, and `wechat`.
          */
         notifyChannels: pulumi.Input<pulumi.Input<string>[]>;
         /**
@@ -3085,7 +3461,7 @@ export namespace arms {
          */
         notifyObjectId: pulumi.Input<string>;
         /**
-         * The type of the alert contact. Valid values: ARMS_ROBOT: robot. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
+         * The type of the alert contact. Valid values: `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `ARMS_ROBOT`. ARMS_CONTACT: contact. ARMS_CONTACT_GROUP: contact group.
          */
         notifyType: pulumi.Input<string>;
     }
@@ -3129,6 +3505,120 @@ export namespace arms {
         ttsRecoverContent: pulumi.Input<string>;
     }
 
+    export interface NotificationPolicyGroupRule {
+        /**
+         * The group interval, in seconds. Defaults to `30`. Available since v2.2.0.
+         */
+        groupInterval?: pulumi.Input<number | undefined>;
+        /**
+         * The group wait time, in seconds. Defaults to `5`. Available since v2.2.0.
+         */
+        groupWait?: pulumi.Input<number | undefined>;
+        /**
+         * The grouping fields. An empty list is sent as an empty grouping array; omit the entire `groupRule` block to use the service's `alertname` grouping. Available since v2.2.0.
+         */
+        groupingFields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface NotificationPolicyMatchingRule {
+        /**
+         * The matching conditions. See `matchingConditions` below. Available since v2.2.0.
+         */
+        matchingConditions: pulumi.Input<pulumi.Input<inputs.arms.NotificationPolicyMatchingRuleMatchingCondition>[]>;
+    }
+
+    export interface NotificationPolicyMatchingRuleMatchingCondition {
+        /**
+         * The key of the matching condition. Available since v2.2.0.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The operator of the matching condition. Valid values: `eq`, `neq`, `in`, `nin`, `re`, `nre`. Available since v2.2.0.
+         */
+        operator: pulumi.Input<string>;
+        /**
+         * The value of the matching condition. Available since v2.2.0.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface NotificationPolicyNotifyRule {
+        /**
+         * The notification channels. Valid values: `dingTalk`, `email`, `sms`, `tts`, `webhook`. Available since v2.2.0.
+         */
+        notifyChannels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The end time of the notification window, in `HH:mm` format. Available since v2.2.0.
+         */
+        notifyEndTime?: pulumi.Input<string | undefined>;
+        /**
+         * The notification objects. See `notifyObjects` below. Available since v2.2.0.
+         */
+        notifyObjects?: pulumi.Input<pulumi.Input<inputs.arms.NotificationPolicyNotifyRuleNotifyObject>[] | undefined>;
+        /**
+         * The start time of the notification window, in `HH:mm` format. Available since v2.2.0.
+         */
+        notifyStartTime?: pulumi.Input<string | undefined>;
+    }
+
+    export interface NotificationPolicyNotifyRuleNotifyObject {
+        /**
+         * The notification channels of the notification object (when the object is a contact). When omitted, the effective channels are returned in state. Valid values: `email`, `sms`, `tts`. Available since v2.2.0.
+         */
+        notifyChannels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The ID of the notification object. Available since v2.2.0.
+         */
+        notifyObjectId?: pulumi.Input<number | undefined>;
+        /**
+         * The name of the notification object. Available since v2.2.0.
+         */
+        notifyObjectName?: pulumi.Input<string | undefined>;
+        /**
+         * The type of the notification object. Valid values: `CONTACT`, `CONTACT_GROUP`, `ARMS_CONTACT`, `ARMS_CONTACT_GROUP`, `DING_ROBOT_GROUP`, `CONTACT_SCHEDULE`. Available since v2.2.0.
+         */
+        notifyObjectType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface NotificationPolicyNotifyTemplate {
+        /**
+         * The content of the email alert notification. Available since v2.2.0.
+         */
+        emailContent?: pulumi.Input<string | undefined>;
+        /**
+         * The content of the email recovery notification. Available since v2.2.0.
+         */
+        emailRecoverContent?: pulumi.Input<string | undefined>;
+        /**
+         * The title of the email recovery notification. Available since v2.2.0.
+         */
+        emailRecoverTitle?: pulumi.Input<string | undefined>;
+        /**
+         * The title of the email alert notification. Available since v2.2.0.
+         */
+        emailTitle?: pulumi.Input<string | undefined>;
+        /**
+         * The content of the robot alert notification. Available since v2.2.0.
+         */
+        robotContent?: pulumi.Input<string | undefined>;
+        /**
+         * The content of the SMS alert notification. Available since v2.2.0.
+         */
+        smsContent?: pulumi.Input<string | undefined>;
+        /**
+         * The content of the SMS recovery notification. Available since v2.2.0.
+         */
+        smsRecoverContent?: pulumi.Input<string | undefined>;
+        /**
+         * The content of the TTS alert notification. Available since v2.2.0.
+         */
+        ttsContent?: pulumi.Input<string | undefined>;
+        /**
+         * The content of the TTS recovery notification. Available since v2.2.0.
+         */
+        ttsRecoverContent?: pulumi.Input<string | undefined>;
+    }
+
     export interface PrometheusAlertRuleAnnotation {
         /**
          * The name of the annotation.
@@ -3157,7 +3647,7 @@ export namespace arms {
          */
         expect: pulumi.Input<string>;
         /**
-         * Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; n_exist: does not exist; belong: belongs to; reg_match: regular matching.
+         * Condition: gt: greater than; gte: greater than or equal to; lt: less than; te: less than or equal to; eq: equal to; neq: not equal to; ctn: contains; nctn: does not contain; exist: exists; `nExist`: does not exist; belong: belongs to; `regMatch`: regular matching.
          */
         operator: pulumi.Input<string>;
         /**
@@ -3402,7 +3892,7 @@ export namespace arms {
          */
         verifyWay?: pulumi.Input<number | undefined>;
         /**
-         * DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+         * DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
          */
         whiteList?: pulumi.Input<string | undefined>;
     }
@@ -3535,7 +4025,7 @@ export namespace arms {
          */
         targetUrl?: pulumi.Input<string | undefined>;
         /**
-         * DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+         * DNS hijack whitelist. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
          */
         whiteList?: pulumi.Input<string | undefined>;
     }
@@ -3569,7 +4059,7 @@ export namespace arms {
          */
         disableCompression?: pulumi.Input<number | undefined>;
         /**
-         * When a domain name (such as www.aliyun.com) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, www.aliyun.com:203.0.3.55 | 203.3.44.67 indicates that all other IP addresses under the www.aliyun.com domain except 203.0.3.55 and 203.3.44.67 are hijacked.
+         * When a domain name (such as <www.aliyun.com>) is resolved, if the resolved IP address or CNAME is not in the DNS hijacking white list, the user will fail to access or return a target IP address that is not Aliyun. If the IP or CNAME in the resolution result is in the DNS white list, it will be determined that DNS hijacking has not occurred.  Fill in the format: Domain name: matching rules. Match rules support IP, IP wildcard, subnet mask, and CNAME. Multiple match rules can be filled in. Multiple match rules are separated by vertical bars (|). For example, <www.aliyun.com:203.0.3.55> | 203.3.44.67 indicates that all other IP addresses under the <www.aliyun.com> domain except 203.0.3.55 and 203.3.44.67 are hijacked.
          */
         dnsHijackWhitelist?: pulumi.Input<string | undefined>;
         /**
@@ -3597,7 +4087,7 @@ export namespace arms {
          */
         monitorTimeout?: pulumi.Input<number | undefined>;
         /**
-         * Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, www.aliyun.com:|/cc/bb/a.gif |/vv/bb/cc.jpg indicates that all the other elements of the www.aliyun.com domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
+         * Monitoring the page appears to be tampered with elements other than the domain settings that belong to the page. Common manifestations are pop-up advertisements, floating advertisements, jumps, etc.  Fill in the format: Domain name: Element. You can fill multiple elements separated by a vertical bar (|). For example, <www.aliyun.com:|/cc/bb/a.gif> |/vv/bb/cc.jpg indicates that all the other elements of the <www.aliyun.com> domain name except the basic document,/cc/bb/a.gif, and/vv/bb/cc.jpg are tampered.
          */
         pageTamper?: pulumi.Input<string | undefined>;
         /**
@@ -3624,6 +4114,27 @@ export namespace arms {
          * The maximum waiting time, in ms, is 5000 by default and can be selected from 5000 ms to 300000ms.
          */
         waitCompletionTime?: pulumi.Input<number | undefined>;
+    }
+}
+
+export namespace bailian {
+    export interface ModelPermissionModel {
+        /**
+         * Whether deployment is allowed.
+         */
+        deploy: pulumi.Input<boolean>;
+        /**
+         * Whether fine-tuning is allowed.
+         */
+        fineTune: pulumi.Input<boolean>;
+        /**
+         * Whether inference is allowed.
+         */
+        inference: pulumi.Input<boolean>;
+        /**
+         * The model identifier.
+         */
+        model: pulumi.Input<string>;
     }
 }
 
@@ -3734,7 +4245,7 @@ export namespace bastionhost {
 export namespace bp {
     export interface StudioApplicationInstance {
         /**
-         * The resource ID in terraform of Application.
+         * The id of the instance.
          */
         id?: pulumi.Input<string | undefined>;
         /**
@@ -3896,7 +4407,7 @@ export namespace cdn {
          */
         priority?: pulumi.Input<number | undefined>;
         /**
-         * The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+         * The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -3925,6 +4436,28 @@ export namespace cdn {
 }
 
 export namespace cen {
+    export interface GetTransitRouterRouteEntriesRouteFilter {
+        /**
+         * (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+         */
+        key?: string;
+        /**
+         * (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+         */
+        values?: string[];
+    }
+
+    export interface GetTransitRouterRouteEntriesRouteFilterArgs {
+        /**
+         * (Optional, String) The key of the route filter. Valid values: `PrefixExactMatchCidrs`, `LongestPrefixMatchCidrs`, `SubnetOfMatchCidrs`, `SupernetOfMatchCidrs`.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * (Optional, List) The CIDR blocks of the route filter, up to 500 CIDR blocks.
+         */
+        values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface TrafficMarkingPolicyTrafficMatchRule {
         /**
          * IP Address Family
@@ -3936,18 +4469,19 @@ export namespace cen {
          */
         dstCidr?: pulumi.Input<string | undefined>;
         /**
-         * The destination port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * The destination port of the traffic message. Valid values: `-1`, `1` to `65535`.
          *
          * The flow classification rule matches the traffic of the destination port number in the destination port range. If the flow classification rule is not set, it means that the flow classification rule matches the traffic of any destination port number.
          *
          * The current parameter supports a maximum of 2 port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with the destination port of 1.
-         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to match the traffic of the destination port in the range of 1 to 200.
+         *
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with the destination port of 1.
+         * - If you enter 2 port numbers, such as 1 and 200, the system defaults to `match` the traffic of the destination port in the range of 1 to 200.
          * - If you enter 2 port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any destination port.
          */
         dstPortRanges?: pulumi.Input<pulumi.Input<number>[] | undefined>;
         /**
-         * The DSCP value of the traffic message. Valid values: `0` to **63 * *.
+         * The DSCP value of the traffic message. Valid values: `0` to **63**.
          *
          * The flow classification rule matches the flow with the specified DSCP value. If the flow classification rule is not set, it means that the flow classification rule matches the flow with any DSCP value.
          *
@@ -3965,13 +4499,14 @@ export namespace cen {
          */
         srcCidr?: pulumi.Input<string | undefined>;
         /**
-         * The source port of the traffic message. Valid values: **-1**, `1` to `65535`.
+         * The source port of the traffic message. Valid values: `-1`, `1` to `65535`.
          *
          * The flow classification rule matches the traffic of the source port number in the source port range. If it is not set, it means that the flow classification rule matches the traffic of any source port number.
          *
          * The current parameter supports entering up to two port numbers. The input format is described as follows:
-         * - If you only enter a port number, such as 1, the system defaults to match the traffic with source port 1.
-         * - If you enter two port numbers, such as 1 and 200, the system defaults to match the traffic with the source port in the range of 1 to 200.
+         *
+         * - If you only enter a port number, such as 1, the system defaults to `match` the traffic with source port 1.
+         * - If you enter two port numbers, such as 1 and 200, the system defaults to `match` the traffic with the source port in the range of 1 to 200.
          * - If you enter two port numbers and one of them is - 1, the other port must also be - 1, indicating that it matches any source port.
          */
         srcPortRanges?: pulumi.Input<pulumi.Input<number>[] | undefined>;
@@ -3992,6 +4527,13 @@ export namespace cen {
          * Whether to enable IGMP function for multicast domain. Default value: `disable`. Valid values: `enable`, `disable`.
          */
         igmpv2Support?: pulumi.Input<string | undefined>;
+    }
+
+    export interface TransitRouterServiceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
     }
 
     export interface TransitRouterVpcAttachmentOptions {
@@ -4126,7 +4668,7 @@ export namespace cfg {
          */
         key?: pulumi.Input<string | undefined>;
         /**
-         * The matching logic. Currently, only In is supported.
+         * The matching logic. Currently, only In is supported. Valid values: `In`.
          */
         matchType?: pulumi.Input<string | undefined>;
         /**
@@ -4137,11 +4679,11 @@ export namespace cfg {
 
     export interface RuleCompliance {
         /**
-         * The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+         * (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
          */
         complianceType?: pulumi.Input<string | undefined>;
         /**
-         * The count of compliance.
+         * (Int) The count of compliance.
          */
         count?: pulumi.Input<number | undefined>;
     }
@@ -4197,23 +4739,23 @@ export namespace clickhouseenterprisedbcluster {
 
     export interface ClickHouseEnterpriseDbClusterEndpoint {
         /**
-         * The computing group ID.
+         * (String) The computing group ID.
          */
         computingGroupId?: pulumi.Input<string | undefined>;
         /**
-         * The instance connection string.
+         * (String) The instance connection string.
          */
         connectionString?: pulumi.Input<string | undefined>;
         /**
-         * The endpoint name.
+         * (String) The endpoint name.
          */
         endpointName?: pulumi.Input<string | undefined>;
         /**
-         * The IP address.
+         * (String) The IP address.
          */
         ipAddress?: pulumi.Input<string | undefined>;
         /**
-         * The network type of the connection string.
+         * (String) The network type of the connection string.
          */
         netType?: pulumi.Input<string | undefined>;
         /**
@@ -4221,7 +4763,7 @@ export namespace clickhouseenterprisedbcluster {
          */
         ports?: pulumi.Input<pulumi.Input<inputs.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbClusterEndpointPort>[] | undefined>;
         /**
-         * The instance status.
+         * (String) Status.
          */
         status?: pulumi.Input<string | undefined>;
         /**
@@ -4229,7 +4771,7 @@ export namespace clickhouseenterprisedbcluster {
          */
         vpcId?: pulumi.Input<string | undefined>;
         /**
-         * The VPC instance ID.
+         * (String) The VPC instance ID.
          */
         vpcInstanceId?: pulumi.Input<string | undefined>;
         /**
@@ -4240,11 +4782,11 @@ export namespace clickhouseenterprisedbcluster {
 
     export interface ClickHouseEnterpriseDbClusterEndpointPort {
         /**
-         * The access port.
+         * (Int) The access port.
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * The protocol type.
+         * (String) The protocol type.
          */
         protocol?: pulumi.Input<string | undefined>;
     }
@@ -4273,7 +4815,9 @@ export namespace cloudcontrol {
 export namespace cloudfirewall {
     export interface AddressBookAssetRegionResourceType {
         /**
-         * The region ID of the assets. Set the value to `all` to specify all the regions. **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
+         * The region ID of the assets. Set the value to `all` to specify all the regions.
+         *
+         * > **NOTE:** `assetRegionId` cannot be modified after the Address Book is created.
          */
         assetRegionId?: pulumi.Input<string | undefined>;
         /**
@@ -4410,17 +4954,58 @@ export namespace cloudfirewall {
         tagValue?: pulumi.Input<string | undefined>;
     }
 
+    export interface AssetTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ExplicitProxyConfigHeaderRewriteRule {
+        /**
+         * The name of the HTTP header to rewrite.
+         */
+        headerName: pulumi.Input<string>;
+        /**
+         * The value of the HTTP header. It is required and must not be empty when `type` is `ADD`; the API rejects an `ADD` rule without a value. A `DELETE` rule must not set a non-empty value.
+         */
+        headerValue?: pulumi.Input<string | undefined>;
+        /**
+         * The rewrite type of the header. Valid values: `ADD`, `DELETE`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface ExplicitProxyConfigTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface FirewallVpcFirewallCenLocalVpc {
         /**
-         * The connection ID of the network instance.
+         * (String) The connection ID of the network instance.
          */
         attachmentId?: pulumi.Input<string | undefined>;
         /**
-         * The connection name of the network instance.
+         * (String) The connection name of the network instance.
          */
         attachmentName?: pulumi.Input<string | undefined>;
         /**
-         * The list of network segments protected by the VPC firewall.
+         * (List) The list of network segments protected by the VPC firewall.
          */
         defendCidrLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -4428,7 +5013,7 @@ export namespace cloudfirewall {
          */
         eniLists?: pulumi.Input<pulumi.Input<inputs.cloudfirewall.FirewallVpcFirewallCenLocalVpcEniList>[] | undefined>;
         /**
-         * The ID of the vSwitch specified when the routing mode is manual mode.
+         * (String) The ID of the vSwitch specified when the routing mode is manual mode.
          */
         manualVswitchId?: pulumi.Input<string | undefined>;
         /**
@@ -4436,35 +5021,35 @@ export namespace cloudfirewall {
          */
         networkInstanceId: pulumi.Input<string>;
         /**
-         * The name of the network instance.
+         * (String) The name of the network instance.
          */
         networkInstanceName?: pulumi.Input<string | undefined>;
         /**
-         * The type of the network instance. Value: **VPC * *.
+         * (String) The type of the network instance. Value: **VPC**.
          */
         networkInstanceType?: pulumi.Input<string | undefined>;
         /**
-         * The UID of the Alibaba Cloud account to which the VPC belongs.
+         * (String) The UID of the Alibaba Cloud account to which the VPC belongs.
          */
         ownerId?: pulumi.Input<string | undefined>;
         /**
-         * The region ID of the VPC.
+         * (String) The region ID of the VPC.
          */
         regionNo?: pulumi.Input<string | undefined>;
         /**
-         * Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
+         * (String) Routing mode,. Value:-auto: indicates automatic mode.-manual: indicates manual mode.
          */
         routeMode?: pulumi.Input<string | undefined>;
         /**
-         * Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
+         * (String) Whether routing mode supports manual mode. Value:-**1**: Supported.-**0**: Not supported.
          */
         supportManualMode?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the CEN-TR instance.
+         * (String) The ID of the CEN-TR instance.
          */
         transitRouterId?: pulumi.Input<string | undefined>;
         /**
-         * The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
+         * (String) The version of the cloud enterprise network forwarding router (CEN-TR). Value:-**Basic**: Basic Edition.-**Enterprise**: Enterprise Edition.
          */
         transitRouterType?: pulumi.Input<string | undefined>;
         /**
@@ -4472,22 +5057,22 @@ export namespace cloudfirewall {
          */
         vpcCidrTableLists?: pulumi.Input<pulumi.Input<inputs.cloudfirewall.FirewallVpcFirewallCenLocalVpcVpcCidrTableList>[] | undefined>;
         /**
-         * The ID of the VPC instance.
+         * (String) The ID of the VPC instance.
          */
         vpcId?: pulumi.Input<string | undefined>;
         /**
-         * The instance name of the VPC.
+         * (String) The instance name of the VPC.
          */
         vpcName?: pulumi.Input<string | undefined>;
     }
 
     export interface FirewallVpcFirewallCenLocalVpcEniList {
         /**
-         * The ID of the instance of the ENI in the VPC.
+         * (String) The ID of the instance of the ENI in the VPC.
          */
         eniId?: pulumi.Input<string | undefined>;
         /**
-         * The private IP address of the ENI in the VPC.
+         * (String) The private IP address of the ENI in the VPC.
          */
         eniPrivateIpAddress?: pulumi.Input<string | undefined>;
     }
@@ -4498,29 +5083,29 @@ export namespace cloudfirewall {
          */
         routeEntryLists?: pulumi.Input<pulumi.Input<inputs.cloudfirewall.FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryList>[] | undefined>;
         /**
-         * The ID of the route table of the VPC.
+         * (String) The ID of the route table of the VPC.
          */
         routeTableId?: pulumi.Input<string | undefined>;
     }
 
     export interface FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryList {
         /**
-         * The target network segment of the VPC.
+         * (String) The target network segment of the VPC.
          */
         destinationCidr?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the next hop instance in the VPC.
+         * (String) The ID of the next hop instance in the VPC.
          */
         nextHopInstanceId?: pulumi.Input<string | undefined>;
     }
 
     export interface FirewallVpcFirewallLocalVpc {
         /**
-         * The ID of the instance of the ENI in the peer VPC.
+         * (String) The ID of the instance of the ENI in the peer VPC.
          */
         eniId?: pulumi.Input<string | undefined>;
         /**
-         * The private IP address of the elastic network card in the peer VPC.
+         * (String) The private IP address of the elastic network card in the peer VPC.
          */
         eniPrivateIpAddress?: pulumi.Input<string | undefined>;
         /**
@@ -4532,7 +5117,7 @@ export namespace cloudfirewall {
          */
         regionNo: pulumi.Input<string>;
         /**
-         * The ID of the router interface in the peer VPC.
+         * (String) The ID of the router interface in the peer VPC.
          */
         routerInterfaceId?: pulumi.Input<string | undefined>;
         /**
@@ -4540,7 +5125,7 @@ export namespace cloudfirewall {
          */
         vpcId: pulumi.Input<string>;
         /**
-         * The instance name of the peer VPC.
+         * (String) The instance name of the peer VPC.
          */
         vpcName?: pulumi.Input<string | undefined>;
     }
@@ -4569,11 +5154,11 @@ export namespace cloudfirewall {
 
     export interface FirewallVpcFirewallPeerVpc {
         /**
-         * The ID of the instance of the ENI in the peer VPC.
+         * (String) The ID of the instance of the ENI in the peer VPC.
          */
         eniId?: pulumi.Input<string | undefined>;
         /**
-         * The private IP address of the elastic network card in the peer VPC.
+         * (String) The private IP address of the elastic network card in the peer VPC.
          */
         eniPrivateIpAddress?: pulumi.Input<string | undefined>;
         /**
@@ -4585,7 +5170,7 @@ export namespace cloudfirewall {
          */
         regionNo: pulumi.Input<string>;
         /**
-         * The ID of the router interface in the peer VPC.
+         * (String) The ID of the router interface in the peer VPC.
          */
         routerInterfaceId?: pulumi.Input<string | undefined>;
         /**
@@ -4593,7 +5178,7 @@ export namespace cloudfirewall {
          */
         vpcId: pulumi.Input<string>;
         /**
-         * The instance name of the peer VPC.
+         * (String) The instance name of the peer VPC.
          */
         vpcName?: pulumi.Input<string | undefined>;
     }
@@ -4838,7 +5423,7 @@ export namespace cloudmonitor {
     export interface ServiceMetricAlarmRuleEscalationsCritical {
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
-         * Precondition for triggering a Warn-level alert.
+         * (String) Precondition for triggering a Warn-level alert.
          */
         preCondition?: pulumi.Input<string | undefined>;
         statistics?: pulumi.Input<string | undefined>;
@@ -4849,7 +5434,7 @@ export namespace cloudmonitor {
     export interface ServiceMetricAlarmRuleEscalationsInfo {
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
-         * Precondition for triggering a Warn-level alert.
+         * (String) Precondition for triggering a Warn-level alert.
          */
         preCondition?: pulumi.Input<string | undefined>;
         statistics?: pulumi.Input<string | undefined>;
@@ -4860,7 +5445,7 @@ export namespace cloudmonitor {
     export interface ServiceMetricAlarmRuleEscalationsWarn {
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
-         * Precondition for triggering a Warn-level alert.
+         * (String) Precondition for triggering a Warn-level alert.
          */
         preCondition?: pulumi.Input<string | undefined>;
         statistics?: pulumi.Input<string | undefined>;
@@ -4916,7 +5501,7 @@ export namespace cloudmonitor {
     export interface ServiceMetricAlarmRuleTarget {
         /**
          * The Alibaba Cloud Resource Name (ARN) of the resource that receives the alert. The API rejects a target that omits it. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service and Function Compute are supported:
-         * - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: queues, topics. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
+         * - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource that receives the alert. Valid values: `queues`, `topics`. {Resource name}: the queue name if the resource type is queues, or the topic name if the resource type is topics.
          * - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
          * - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
          * - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -4940,7 +5525,7 @@ export namespace cloudmonitor {
 export namespace cloudphone {
     export interface PolicyNetRedirectPolicy {
         /**
-         * Whether to manually configure the transparent proxy.
+         * Whether to manually configure the transparent proxy. Valid values: `on`, `off`.
          */
         customProxy?: pulumi.Input<string | undefined>;
         /**
@@ -4948,7 +5533,7 @@ export namespace cloudphone {
          */
         hostAddr?: pulumi.Input<string | undefined>;
         /**
-         * Whether to enable network redirection.
+         * Whether to enable network redirection. Valid values: `on`, `off`.
          */
         netRedirect?: pulumi.Input<string | undefined>;
         /**
@@ -4960,7 +5545,7 @@ export namespace cloudphone {
          */
         proxyPassword?: pulumi.Input<string | undefined>;
         /**
-         * Agent protocol type.
+         * Agent protocol type. Valid values: `socks5`.
          */
         proxyType?: pulumi.Input<string | undefined>;
         /**
@@ -4973,7 +5558,9 @@ export namespace cloudphone {
 export namespace cloudsso {
     export interface AccessConfigurationPermissionPolicy {
         /**
-         * The configurations of the inline policy. **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
+         * The configurations of the inline policy.
+         *
+         * > **NOTE:** If `permissionPolicyType` is set to `Inline`, `permissionPolicyDocument` is required.
          */
         permissionPolicyDocument?: pulumi.Input<string | undefined>;
         /**
@@ -5010,7 +5597,7 @@ export namespace cloudsso {
 
     export interface DirectoryPasswordPolicy {
         /**
-         * Whether to restrict login after Password Expiration
+         * (Bool) Whether to restrict login after Password Expiration
          */
         hardExpire?: pulumi.Input<boolean | undefined>;
         /**
@@ -5022,7 +5609,7 @@ export namespace cloudsso {
          */
         maxPasswordAge?: pulumi.Input<number | undefined>;
         /**
-         * Maximum password length.
+         * (Int) Maximum password length.
          */
         maxPasswordLength?: pulumi.Input<number | undefined>;
         /**
@@ -5042,19 +5629,19 @@ export namespace cloudsso {
          */
         passwordReusePrevention?: pulumi.Input<number | undefined>;
         /**
-         * Whether lowercase letters are required in the password.
+         * (Bool) Whether lowercase letters are required in the password.
          */
         requireLowerCaseChars?: pulumi.Input<boolean | undefined>;
         /**
-         * Whether numbers are required in the password.
+         * (Bool) Whether numbers are required in the password.
          */
         requireNumbers?: pulumi.Input<boolean | undefined>;
         /**
-         * Whether symbols are required in the password.
+         * (Bool) Whether symbols are required in the password.
          */
         requireSymbols?: pulumi.Input<boolean | undefined>;
         /**
-         * Whether uppercase letters are required in the password.
+         * (Bool) Whether uppercase letters are required in the password.
          */
         requireUpperCaseChars?: pulumi.Input<boolean | undefined>;
     }
@@ -5065,11 +5652,11 @@ export namespace cloudsso {
          */
         bindingType?: pulumi.Input<string | undefined>;
         /**
-         * Certificate ID list
+         * (List) Certificate ID list
          */
         certificateIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * CreateTime
+         * (String) CreateTime
          */
         createTime?: pulumi.Input<string | undefined>;
         /**
@@ -5085,11 +5672,11 @@ export namespace cloudsso {
          */
         loginUrl?: pulumi.Input<string | undefined>;
         /**
-         * SSOStatus
+         * SSOStatus. Valid values: `Disabled`, `Enabled`.
          */
         ssoStatus?: pulumi.Input<string | undefined>;
         /**
-         * UpdateTime
+         * (String) UpdateTime
          */
         updateTime?: pulumi.Input<string | undefined>;
         /**
@@ -5100,7 +5687,7 @@ export namespace cloudsso {
 
     export interface DirectorySamlServiceProvider {
         /**
-         * ACS URL of SP.
+         * (String) ACS URL of SP.
          */
         acsUrl?: pulumi.Input<string | undefined>;
         /**
@@ -5112,11 +5699,11 @@ export namespace cloudsso {
          */
         certificateType?: pulumi.Input<string | undefined>;
         /**
-         * SP metadata document (Base64 encoding).
+         * (String) SP metadata document (Base64 encoding).
          */
         encodedMetadataDocument?: pulumi.Input<string | undefined>;
         /**
-         * SP identity.
+         * (String) SP identity.
          */
         entityId?: pulumi.Input<string | undefined>;
         /**
@@ -5138,11 +5725,11 @@ export namespace cloudsso {
 
     export interface UserProvisioningUserProvisioningStatistic {
         /**
-         * Number of failed events
+         * (Int) Number of failed events
          */
         failedEventCount?: pulumi.Input<number | undefined>;
         /**
-         * Last Provisioning time
+         * (String) Last Provisioning time
          */
         gmtLatestSync?: pulumi.Input<string | undefined>;
     }
@@ -5152,9 +5739,81 @@ export namespace cloudstoragegateway {
 }
 
 export namespace cms {
+    export interface AddonReleaseEntityRules {
+        /**
+         * A collection of entity types.
+         */
+        entityTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The property matching rules. See `fieldRules` below.
+         */
+        fieldRules?: pulumi.Input<pulumi.Input<inputs.cms.AddonReleaseEntityRulesFieldRule>[] | undefined>;
+        /**
+         * A collection of instance IDs.
+         */
+        instanceIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * A collection of IP address matching rules. See `ipMatchRule` below.
+         */
+        ipMatchRule?: pulumi.Input<inputs.cms.AddonReleaseEntityRulesIpMatchRule | undefined>;
+        /**
+         * A collection of region IDs. To match entities in all regions, leave the argument empty (`[]`) or omit it. Do not pass an empty string element such as `[""]`: it is rejected at plan time, because the server would otherwise return an HTTP 500 error.
+         */
+        regionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The resource group ID.
+         */
+        resourceGroupId?: pulumi.Input<string | undefined>;
+        /**
+         * The tag-based service discovery rules. See `tags` below.
+         */
+        tags?: pulumi.Input<pulumi.Input<inputs.cms.AddonReleaseEntityRulesTag>[] | undefined>;
+    }
+
+    export interface AddonReleaseEntityRulesFieldRule {
+        /**
+         * The key of the property.
+         */
+        fieldKey?: pulumi.Input<string | undefined>;
+        /**
+         * A collection of property values.
+         */
+        fieldValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+         */
+        op?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AddonReleaseEntityRulesIpMatchRule {
+        /**
+         * The CIDR block to match against.
+         */
+        ipCidr?: pulumi.Input<string | undefined>;
+        /**
+         * The key of the IP address field.
+         */
+        ipFieldKey?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AddonReleaseEntityRulesTag {
+        /**
+         * The operation. Valid values: `in`, `notIn`, `equals`, `startWith`, `endWith`, `inAll`, `notExist`.
+         */
+        op?: pulumi.Input<string | undefined>;
+        /**
+         * The key of the tag.
+         */
+        tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * A collection of tag values.
+         */
+        tagValues?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
     export interface AlarmCompositeExpression {
         /**
-         * The relationship between the trigger conditions for multiple metrics. Valid values: `&&`, `||`.
+         * The relationship between the trigger conditions for multiple metrics. Valid values: `&&`.
          */
         expressionListJoin?: pulumi.Input<string | undefined>;
         /**
@@ -5191,11 +5850,13 @@ export namespace cms {
 
     export interface AlarmEscalationsCritical {
         /**
-         * Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+         * Critical level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+         *
+         * > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
          */
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
-         * Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs).
+         * Critical level alarm statistics method. It must be consistent with that defined for metrics. For more information, see [How to use it](https://cms.console.aliyun.com/metric-meta/acs_ecs_dashboard/ecs). Default Value: `Average`.
          */
         statistics?: pulumi.Input<string | undefined>;
         /**
@@ -5210,7 +5871,9 @@ export namespace cms {
 
     export interface AlarmEscalationsInfo {
         /**
-         * Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+         * Info level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+         *
+         * > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
          */
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
@@ -5229,7 +5892,9 @@ export namespace cms {
 
     export interface AlarmEscalationsWarn {
         /**
-         * Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`. **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
+         * Warn level alarm comparison operator. Default value: `>`. Valid values: `>`, `>=`, `<`, `<=`, `!=`, `==`, `GreaterThanYesterday`, `LessThanYesterday`, `GreaterThanLastWeek`, `LessThanLastWeek`, `GreaterThanLastPeriod`, `LessThanLastPeriod`.
+         *
+         * > **NOTE:** From version 1.231.0, `comparisonOperator` can be set to `==`.
          */
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
@@ -5256,7 +5921,9 @@ export namespace cms {
          */
         level?: pulumi.Input<string | undefined>;
         /**
-         * The PromQL query statement. **Note:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
+         * The PromQL query statement.
+         *
+         * > **NOTE:** The data obtained by using the PromQL query statement is the monitoring data. You must include the alert threshold in this statement.
          */
         promQl?: pulumi.Input<string | undefined>;
         /**
@@ -5268,7 +5935,7 @@ export namespace cms {
     export interface AlarmTarget {
         /**
          * The Alibaba Cloud Resource Name (ARN) of the resource. Simple Message Queue (formerly MNS) (SMQ), Auto Scaling, Simple Log Service, and Function Compute are supported:
-         * - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values:queues, topics. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
+         * - SMQ: `acs:mns:{regionId}:{userId}:/{Resource type}/{Resource name}/message`. {regionId}: the region ID of the SMQ queue or topic. {userId}: the ID of the Alibaba Cloud account that owns the resource. {Resource type}: the type of the resource for which alerts are triggered. Valid values: `queues` and `topics`. {Resource name}: the resource name. If the resource type is queues, the resource name is the queue name. If the resource type is topics, the resource name is the topic name.
          * - Auto Scaling: `acs:ess:{regionId}:{userId}:scalingGroupId/{Scaling group ID}:scalingRuleId/{Scaling rule ID}`
          * - Simple Log Service: `acs:log:{regionId}:{userId}:project/{Project name}/logstore/{Logstore name}`
          * - Function Compute: `acs:fc:{regionId}:{userId}:services/{Service name}/functions/{Function name}`
@@ -5308,71 +5975,139 @@ export namespace cms {
 
     export interface AlertRuleV2ConditionConfig {
         /**
+         * Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+         */
+        absDeviation?: pulumi.Input<number | undefined>;
+        /**
          * Aggregation Function
          */
         aggregate?: pulumi.Input<string | undefined>;
         /**
-         * Multiple comparison list (used when type=APM_COMPOSITE) See `compareList` below.
+         * Consecutive trigger count for `SLS_MULTI_CONDITION`.
+         */
+        alertCount?: pulumi.Input<number | undefined>;
+        /**
+         * Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+         */
+        baselinePeriod?: pulumi.Input<string | undefined>;
+        /**
+         * Multiple comparison list. At least one entry is required for `APM_COMPOSITE_CONDITION`. See `compareList` below.
          */
         compareLists?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigCompareList>[] | undefined>;
         /**
-         * The multi-metric composite trigger configuration. This parameter is required when type is set to CLOUD_MONITORING and escalationType is set to composite. See `compositeEscalation` below.
+         * The multi-metric composite trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "COMPOSITE"`. If this is the only configured escalation block and `escalationType` is omitted, `COMPOSITE` is inferred. See `compositeEscalation` below.
          */
-        compositeEscalations?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigCompositeEscalation>[] | undefined>;
+        compositeEscalation?: pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigCompositeEscalation | undefined>;
         /**
-         * Duration (seconds). Used when type=PROMETHEUS_SIMPLE or UMODEL_METRICSET.
+         * Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+         */
+        countOperator?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+         */
+        countThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
          */
         durationSecs?: pulumi.Input<number | undefined>;
         /**
-         * The escalation policy type (type=CLOUD_MONITORING). Valid values: SIMPLE, COMPOSITE, EXPRESS, and PROMETHEUS.
+         * Whether only the highest-severity trigger is reported for the same entity. Serialized only for `UMODEL_METRICSET_MULTI_CONDITION` and `PROMETHEUS_MULTI_CONDITION`.
+         */
+        enableSeveritySuppression?: pulumi.Input<boolean | undefined>;
+        /**
+         * The escalation policy type for `CLOUD_MONITORING_CONDITION`. When exactly one of `simpleEscalation` or `compositeEscalation` is configured, this field may be omitted and `SIMPLE` or `COMPOSITE` is inferred respectively. Configuring both blocks requires an explicit type, and an explicit type must match the configured block. A new configuration with neither an escalation type nor an escalation block is invalid; existing refreshed configurations may omit it when no escalation change is requested. Valid values: `SIMPLE` and `COMPOSITE`. Existing rules refreshed or imported with `EXPRESS` or `PROMETHEUS` retain those read-only values; do not configure them for write operations.
          */
         escalationType?: pulumi.Input<string | undefined>;
         /**
-         * Expression trigger configuration. This parameter is required when type=CLOUD_MONITORING and escalationType=express. See `expressEscalation` below.
+         * Expression trigger configuration returned for a Cloud Monitoring expression condition. See `expressEscalation` below.
          */
         expressEscalations?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigExpressEscalation>[] | undefined>;
         /**
-         * The original V1 condition JSON string returned when type=UNKNOWN and parsing fails. The frontend displays this field as read-only.
+         * The original V1 condition JSON string returned when `type = "UNKNOWN_CONDITION"` and parsing fails.
          */
         legacyRaw?: pulumi.Input<string | undefined>;
         /**
-         * Returned when type=UNKNOWN, indicating that this rule cannot be edited by using the new API.
+         * Returned when `type = "UNKNOWN_CONDITION"`, indicating that this rule cannot be edited through the new API.
          */
         legacyType?: pulumi.Input<string | undefined>;
         /**
-         * No-data processing policy (type=CLOUD_MONITORING)
+         * Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+         */
+        matchField?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+         */
+        matchOperator?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+         */
+        matchValue?: pulumi.Input<string | undefined>;
+        /**
+         * Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         */
+        max?: pulumi.Input<number | undefined>;
+        /**
+         * Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         */
+        min?: pulumi.Input<number | undefined>;
+        /**
+         * No-data alert level for `SLS_MULTI_CONDITION`. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`.
+         */
+        noDataAlertLevel?: pulumi.Input<string | undefined>;
+        /**
+         * No-data alert severity for Prometheus simple and multi conditions. It requires `noDataPolicy = "NO_DATA_TO_ALERT"` and is forbidden with other policies. Valid values: `CRITICAL`, `ERROR`, `WARNING`, `WARN`, and `INFO`. It is not currently supported by UModel metric-set conditions.
+         */
+        noDataAlertSeverity?: pulumi.Input<string | undefined>;
+        /**
+         * Value appended when an APM simple or composite condition uses `noDataPolicy = "APPEND_VALUE"`. Explicit zero is supported.
+         */
+        noDataAppendValue?: pulumi.Input<number | undefined>;
+        /**
+         * Reserved for future use. The Cms product currently rejects this field for UModel metric-set conditions; do not configure it.
+         */
+        noDataDurationSecs?: pulumi.Input<number | undefined>;
+        /**
+         * No-data processing policy. Supported by `CLOUD_MONITORING_CONDITION`, `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `APM_SIMPLE_CONDITION`, and `APM_COMPOSITE_CONDITION`. Valid values: `NO_DATA_TO_OK`, `NO_DATA_TO_ALERT`, `KEEP_LAST_STATE`, and `APPEND_VALUE` (APM only). It is not currently supported by `UMODEL_METRICSET_CONDITION` or `UMODEL_METRICSET_MULTI_CONDITION`.
          */
         noDataPolicy?: pulumi.Input<string | undefined>;
         /**
-         * Comparison Operator
+         * Child comparison operator. Required for every child condition. `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` are supported only for `UMODEL_METRICSET_MULTI_CONDITION`, not Prometheus multi conditions. Prometheus multi children also reject `IN_RANGE`, `OUT_OF_RANGE`, `min`, and `max`.
          */
         operator?: pulumi.Input<string | undefined>;
         /**
-         * The PromQL trigger configuration. This field is not empty when type=CLOUD_MONITORING and escalationType=prometheus. See `prometheus` below.
+         * The PromQL trigger configuration returned for a Cloud Monitoring Prometheus condition. See `prometheus` below.
          */
         prometheuses?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigPrometheus>[] | undefined>;
         /**
-         * The logical relationship between multiple metrics
+         * The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
          */
         relation?: pulumi.Input<string | undefined>;
         /**
-         * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+         */
+        sensitivity?: pulumi.Input<string | undefined>;
+        /**
+         * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          */
         severity?: pulumi.Input<string | undefined>;
         /**
-         * Single-metric trigger configuration (Required when type=CLOUD_MONITORING and escalationType=simple) See `simpleEscalation` below.
+         * Single-metric trigger configuration. Required when `type = "CLOUD_MONITORING_CONDITION"` and `escalationType = "SIMPLE"`. If this is the only configured escalation block and `escalationType` is omitted, `SIMPLE` is inferred. See `simpleEscalation` below.
          */
-        simpleEscalations?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigSimpleEscalation>[] | undefined>;
+        simpleEscalation?: pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigSimpleEscalation | undefined>;
         /**
-         * Threshold
+         * Threshold.
          */
         threshold?: pulumi.Input<number | undefined>;
         /**
-         * Multi-Threshold List (Used for APM_SIMPLE or UMODEL_METRICSET_MULTI_SEVERITY) See `thresholdList` below.
+         * Multi-threshold list for APM simple conditions. See `thresholdList` below.
          */
         thresholdLists?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigThresholdList>[] | undefined>;
         /**
-         * The detection condition type. Valid values: PROMETHEUS_SIMPLE, UMODEL_METRICSET, APM_SIMPLE, APM_COMPOSITE, CLOUD_MONITORING, and UNKNOWN.
+         * Trigger cases for SLS, UModel metric-set multi, and Prometheus multi conditions. At least one entry is required for those condition types. SLS entries use `condition` and `countCondition`; multi entries use `expressionType = "SIMPLE"` with `queryName`, or `COMPOSITE` with `logicOperator` and `conditions`. See `triggers` below.
+         */
+        triggers?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigTrigger>[] | undefined>;
+        /**
+         * The detection condition type. Valid values for Create and Update: `PROMETHEUS_SIMPLE_CONDITION`, `PROMETHEUS_MULTI_CONDITION`, `UMODEL_METRICSET_CONDITION`, `UMODEL_METRICSET_MULTI_CONDITION`, `UMODEL_LOGSET_CONDITION`, `APM_SIMPLE_CONDITION`, `APM_COMPOSITE_CONDITION`, `CLOUD_MONITORING_CONDITION`, and `SLS_MULTI_CONDITION`. `UNKNOWN_CONDITION` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
          */
         type: pulumi.Input<string>;
         /**
@@ -5386,13 +6121,10 @@ export namespace cms {
     }
 
     export interface AlertRuleV2ConditionConfigCompareList {
-        /**
-         * Aggregation Function
-         */
         aggregate?: pulumi.Input<string | undefined>;
         operator?: pulumi.Input<string | undefined>;
         /**
-         * Threshold
+         * Threshold.
          */
         threshold?: pulumi.Input<number | undefined>;
         /**
@@ -5407,61 +6139,61 @@ export namespace cms {
 
     export interface AlertRuleV2ConditionConfigCompositeEscalation {
         /**
-         * Trigger Condition List See `escalations` below.
+         * Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          */
         escalations?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigCompositeEscalationEscalation>[] | undefined>;
         /**
-         * The logical relationship between multiple metrics
+         * The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
          */
         relation?: pulumi.Input<string | undefined>;
         /**
-         * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          */
         severity?: pulumi.Input<string | undefined>;
         /**
-         * Consecutive Trigger Count
+         * Consecutive trigger count.
          */
         times?: pulumi.Input<number | undefined>;
     }
 
     export interface AlertRuleV2ConditionConfigCompositeEscalationEscalation {
         /**
-         * Comparison operator
+         * Comparison operator.
          */
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
-         * Metric name
+         * Metric name.
          */
         metricName?: pulumi.Input<string | undefined>;
         /**
-         * Collection period (s)
+         * Collection period in seconds.
          */
         period?: pulumi.Input<number | undefined>;
         /**
-         * Precondition
+         * Precondition.
          */
         preCondition?: pulumi.Input<string | undefined>;
         /**
-         * Statistical Method
+         * Statistical method.
          */
         statistics?: pulumi.Input<string | undefined>;
         /**
-         * Threshold
+         * Threshold.
          */
         threshold?: pulumi.Input<string | undefined>;
     }
 
     export interface AlertRuleV2ConditionConfigExpressEscalation {
         /**
-         * Raw Expression
+         * Raw expression.
          */
         rawExpression?: pulumi.Input<string | undefined>;
         /**
-         * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          */
         severity?: pulumi.Input<string | undefined>;
         /**
-         * Consecutive Trigger Count
+         * Consecutive trigger count.
          */
         times?: pulumi.Input<number | undefined>;
     }
@@ -5469,71 +6201,172 @@ export namespace cms {
     export interface AlertRuleV2ConditionConfigPrometheus {
         promQl?: pulumi.Input<string | undefined>;
         /**
-         * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          */
         severity?: pulumi.Input<string | undefined>;
         /**
-         * Consecutive Trigger Count
+         * Consecutive trigger count.
          */
         times?: pulumi.Input<number | undefined>;
     }
 
     export interface AlertRuleV2ConditionConfigSimpleEscalation {
         /**
-         * Trigger Condition List See `escalations` below.
+         * Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          */
         escalations?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigSimpleEscalationEscalation>[] | undefined>;
         /**
-         * Metric name
+         * Metric name.
          */
         metricName?: pulumi.Input<string | undefined>;
         /**
-         * Collection period (s)
+         * Collection period in seconds.
          */
         period?: pulumi.Input<number | undefined>;
     }
 
     export interface AlertRuleV2ConditionConfigSimpleEscalationEscalation {
         /**
-         * Comparison operator
+         * Comparison operator.
          */
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
-         * Precondition
+         * Precondition.
          */
         preCondition?: pulumi.Input<string | undefined>;
         /**
-         * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          */
         severity?: pulumi.Input<string | undefined>;
         /**
-         * Statistical Method
+         * Statistical method.
          */
         statistics?: pulumi.Input<string | undefined>;
         /**
-         * Threshold
+         * Threshold.
          */
         threshold?: pulumi.Input<string | undefined>;
         /**
-         * Consecutive Trigger Count
+         * Consecutive trigger count.
          */
         times?: pulumi.Input<number | undefined>;
     }
 
     export interface AlertRuleV2ConditionConfigThresholdList {
         /**
-         * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          */
         severity?: pulumi.Input<string | undefined>;
         /**
-         * Threshold
+         * Threshold.
+         */
+        threshold?: pulumi.Input<number | undefined>;
+    }
+
+    export interface AlertRuleV2ConditionConfigTrigger {
+        /**
+         * SLS match expression, preserved verbatim. Required for SLS and not valid for UModel metric-set multi or Prometheus multi trigger cases.
+         */
+        condition?: pulumi.Input<string | undefined>;
+        conditions?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2ConditionConfigTriggerCondition>[] | undefined>;
+        /**
+         * Count match expression, preserved verbatim. Required for SLS trigger cases.
+         */
+        countCondition?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS count comparison operator. Do not use it on the SLS write path; use `countCondition` instead.
+         */
+        countOperator?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS match-count threshold. Do not use it on the SLS write path; use `countCondition` instead. This field is retained only for Read and Import of existing remote objects.
+         */
+        countThreshold?: pulumi.Input<number | undefined>;
+        /**
+         * Trigger duration in seconds. Required for every Prometheus multi trigger. UModel metric-set multi triggers may use it instead of the global `condition_config.duration_secs`.
+         */
+        durationSecs?: pulumi.Input<number | undefined>;
+        /**
+         * Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+         */
+        expressionType?: pulumi.Input<string | undefined>;
+        /**
+         * Logical operator for a multi `COMPOSITE` trigger. Required for `COMPOSITE`. Valid values: `AND`, `OR`, and `UNLESS`.
+         */
+        logicOperator?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS match field. Do not use it on the SLS write path; use `condition` instead.
+         */
+        matchField?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS match operator. Do not use it on the SLS write path; use `condition` instead.
+         */
+        matchOperator?: pulumi.Input<string | undefined>;
+        /**
+         * Deprecated SLS match value. Do not use it on the SLS write path; use `condition` instead.
+         */
+        matchValue?: pulumi.Input<string | undefined>;
+        /**
+         * Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         */
+        max?: pulumi.Input<number | undefined>;
+        /**
+         * Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         */
+        min?: pulumi.Input<number | undefined>;
+        operator?: pulumi.Input<string | undefined>;
+        /**
+         * Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+         */
+        queryName?: pulumi.Input<string | undefined>;
+        /**
+         * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
+         */
+        severity?: pulumi.Input<string | undefined>;
+        /**
+         * Threshold.
+         */
+        threshold?: pulumi.Input<number | undefined>;
+    }
+
+    export interface AlertRuleV2ConditionConfigTriggerCondition {
+        /**
+         * Absolute deviation dead zone for dynamic-baseline operators. `0` means no dead-zone limit.
+         */
+        absDeviation?: pulumi.Input<number | undefined>;
+        /**
+         * Dynamic-baseline period. Valid values: `AUTO`, `DAILY`, `WEEKLY`, and `NONE`.
+         */
+        baselinePeriod?: pulumi.Input<string | undefined>;
+        /**
+         * Child expression model. Only `SIMPLE` is accepted. The provider omits this fixed field from write requests and normalizes an omitted API response to `SIMPLE` in state.
+         */
+        expressionType?: pulumi.Input<string | undefined>;
+        /**
+         * Child upper bound. Required with `min` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         */
+        max?: pulumi.Input<number | undefined>;
+        /**
+         * Child lower bound. Required with `max` for UModel `IN_RANGE` and `OUT_OF_RANGE`. Must be omitted for Prometheus multi children and for `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND`.
+         */
+        min?: pulumi.Input<number | undefined>;
+        operator?: pulumi.Input<string | undefined>;
+        /**
+         * Name of a `query_config.queries` entry referenced by this child condition. Required for every child condition.
+         */
+        queryName?: pulumi.Input<string | undefined>;
+        /**
+         * Dynamic-baseline sensitivity used by `ABOVE_UPPER`, `BELOW_LOWER`, and `OUT_OF_BAND` in UModel metric-set multi conditions. If omitted, the server defaults to `MEDIUM`. Valid values: `HIGH`, `MEDIUM`, and `LOW`.
+         */
+        sensitivity?: pulumi.Input<string | undefined>;
+        /**
+         * Threshold.
          */
         threshold?: pulumi.Input<number | undefined>;
     }
 
     export interface AlertRuleV2DatasourceConfig {
         /**
-         * The Prometheus instance ID. This parameter is used when type=PROMETHEUS.
+         * The Prometheus instance ID. Required when `type` is `PROMETHEUS` or `VIRTUAL_PROMETHEUS`.
          */
         instanceId?: pulumi.Input<string | undefined>;
         /**
@@ -5545,30 +6378,49 @@ export namespace cms {
          */
         legacyType?: pulumi.Input<string | undefined>;
         /**
-         * The cloud service category. This parameter is used when type=CLOUD_MONITORING. If this parameter is not specified, unknown is returned.
+         * The cloud service category. Used by Cloud Monitoring data sources.
          */
         productCategory?: pulumi.Input<string | undefined>;
         /**
-         * The region ID. This parameter is available for all types. By default, the value is the same as the region where the rule resides.
+         * SLS project name. Required when `type = "SLS"`; all stores share this project.
+         */
+        project?: pulumi.Input<string | undefined>;
+        /**
+         * The region ID. By default, the value is the same as the region where the rule resides.
          */
         regionId?: pulumi.Input<string | undefined>;
         /**
-         * The data source type. Valid values: PROMETHEUS, UMODEL, APM, CLOUD_MONITORING, and UNKNOWN.
+         * Ordered SLS store list. At least one entry is required for SLS, and each entry requires `store` and `storeType`. See `stores` below.
+         */
+        stores?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2DatasourceConfigStore>[] | undefined>;
+        /**
+         * The data source type. Valid values for Create and Update: `PROMETHEUS`, `VIRTUAL_PROMETHEUS`, `UMODEL`, `APM`, `XTRACE`, `EBPF`, `RUM`, `CLOUD_MONITORING`, and `SLS`. `UNKNOWN` is a read-only fallback for existing unrecognized rules; do not configure it for write operations.
          */
         type: pulumi.Input<string>;
     }
 
+    export interface AlertRuleV2DatasourceConfigStore {
+        /**
+         * SLS store name. Required for each SLS store entry.
+         */
+        store?: pulumi.Input<string | undefined>;
+        /**
+         * SLS store type. Required for each SLS store entry. Valid values: `LOG` and `METRIC`.
+         */
+        storeType?: pulumi.Input<string | undefined>;
+    }
+
     export interface AlertRuleV2NotifyConfig {
         /**
-         * The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: [1,2,3,4,5,6,7]
+         * The days of the week on which notifications are sent, 1-7 (type=DIRECT_NOTIFY). Default: `1`, `2`, `3`, `4`, `5`, `6`, `7`
          */
         activeDays?: pulumi.Input<pulumi.Input<number>[] | undefined>;
         /**
-         * The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 23:59
+         * The daily end time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `23:59`
          */
         activeEndTime?: pulumi.Input<string | undefined>;
         /**
-         * The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: 00:00
+         * The daily start time of the effective notification period (HH:mm, type=DIRECT_NOTIFY). Default: `00:00`
          */
         activeStartTime?: pulumi.Input<string | undefined>;
         /**
@@ -5580,7 +6432,7 @@ export namespace cms {
          */
         notifyStrategies?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The channel silence period in seconds (type=DIRECT_NOTIFY). Default: 86400
+         * The channel silence period in seconds (type=DIRECT_NOTIFY). Default: `86400`
          */
         silenceTimeSecs?: pulumi.Input<number | undefined>;
         /**
@@ -5588,7 +6440,7 @@ export namespace cms {
          */
         type: pulumi.Input<string>;
         /**
-         * UTC time zone offset (type=DIRECT_NOTIFY). Default: +08:00
+         * UTC time zone offset (type=DIRECT_NOTIFY). Default: `+08:00`
          */
         utcOffset?: pulumi.Input<string | undefined>;
     }
@@ -5601,33 +6453,64 @@ export namespace cms {
         type?: pulumi.Input<string | undefined>;
     }
 
-    export interface AlertRuleV2QueryConfig {
+    export interface AlertRuleV2ObserveResourceConfig {
         /**
-         * The dimension list (type=CLOUD_MONITORING_QUERY). Each dimension is a key-value string mapping. See `dimensions` below.
-         */
-        dimensions?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
-        /**
-         * Whether to Enable Data Completeness Check (type=PROMETHEUS_SINGLE_QUERY)
-         */
-        enableDataCompleteCheck?: pulumi.Input<boolean | undefined>;
-        /**
-         * Domain to which the entity belongs (type=UMODEL_METRICSET_QUERY)
+         * Observed entity domain, such as `apm`.
          */
         entityDomain?: pulumi.Input<string | undefined>;
         /**
-         * List of Entity Fields to Return (type=UMODEL_METRICSET_QUERY) See `entityFields` below.
-         */
-        entityFields?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigEntityField>[] | undefined>;
-        /**
-         * The list of entity filter conditions (type=UMODEL_METRICSET_QUERY). See `entityFilters` below.
-         */
-        entityFilters?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigEntityFilter>[] | undefined>;
-        /**
-         * Entity type (type=UMODEL_METRICSET_QUERY)
+         * Observed entity type, such as `apm.service`.
          */
         entityType?: pulumi.Input<string | undefined>;
         /**
-         * Prometheus query statement (type=PROMETHEUS_SINGLE_QUERY, recommended field)
+         * Observed resource namespace.
+         */
+        namespace?: pulumi.Input<string | undefined>;
+        /**
+         * Observed resource product category. Changes require replacement. For `CLOUD_MONITORING` data sources, configure this value consistently with `query_config.namespace`, `datasource_config.product_category`, and `observe_resource_config.namespace`. Cloud Monitoring can derive a conflicting value from the query namespace instead of independently writing this field.
+         */
+        productCategory?: pulumi.Input<string | undefined>;
+        /**
+         * Resource relation type. Valid values: `ALL`, `UMODEL_ENTITY`, `CLOUD_INSTANCE`, `GROUP_V1`, `GROUP_V2`, and `TAG`. `UMODEL_ENTITY` is read-only and cannot be configured for Create or Update. `TAG` requires `datasource_config.type = "APM"` and `query_config.type = "APM_MULTI_QUERY"`.
+         */
+        relationType?: pulumi.Input<string | undefined>;
+        /**
+         * Ordered observed resource IDs.
+         */
+        resources?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface AlertRuleV2QueryConfig {
+        /**
+         * Aggregation function for UModel metric-set and log-set queries. Required for `UMODEL_METRICSET_QUERY`. Valid values: `AVG`, `MAX`, `MIN`, `SUM`, and `LAST`.
+         */
+        aggregate?: pulumi.Input<string | undefined>;
+        /**
+         * Ordered dimension list for `CLOUD_MONITORING_QUERY`. Each dimension is a key-value string mapping. See `dimensions` below.
+         */
+        dimensions?: pulumi.Input<pulumi.Input<{[key: string]: pulumi.Input<string>}>[] | undefined>;
+        /**
+         * Whether to enable the data completeness check for `PROMETHEUS_SINGLE_QUERY` and `PROMETHEUS_MULTI_QUERY`. Explicit `false` is supported.
+         */
+        enableDataCompleteCheck?: pulumi.Input<boolean | undefined>;
+        /**
+         * Domain to which the entity belongs for UModel metric-set, metric-set multi, and log-set queries.
+         */
+        entityDomain?: pulumi.Input<string | undefined>;
+        /**
+         * List of entity fields to return for UModel metric-set, metric-set multi, and log-set queries. See `entityFields` below.
+         */
+        entityFields?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigEntityField>[] | undefined>;
+        /**
+         * The list of entity filter conditions for UModel metric-set, metric-set multi, and log-set queries. See `entityFilters` below.
+         */
+        entityFilters?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigEntityFilter>[] | undefined>;
+        /**
+         * Entity type for UModel metric-set, metric-set multi, and log-set queries.
+         */
+        entityType?: pulumi.Input<string | undefined>;
+        /**
+         * SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
          */
         expr?: pulumi.Input<string | undefined>;
         /**
@@ -5635,11 +6518,23 @@ export namespace cms {
          */
         filterLists?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigFilterList>[] | undefined>;
         /**
-         * Resource group ID (used when type=CLOUD_MONITORING_QUERY and relationType=GROUP)
+         * Ordered SLS custom grouping field names. Use only with `groupType = "custom"`; for example, `["hostName"]`.
+         */
+        groupFieldLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Resource group ID. Used when `type = "CLOUD_MONITORING_QUERY"` and `relationType = "GROUP"`.
          */
         groupId?: pulumi.Input<string | undefined>;
         /**
-         * List of label filter conditions (type=UMODEL_METRICSET_QUERY) See `labelFilters` below.
+         * SLS query grouping type. Valid values: `none`, `label`, and `custom`.
+         */
+        groupType?: pulumi.Input<string | undefined>;
+        /**
+         * Ordered SLS query joins. See `joinings` below.
+         */
+        joinings?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigJoining>[] | undefined>;
+        /**
+         * Label filters for a UModel metric-set multi query. See `labelFilters` below.
          */
         labelFilters?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigLabelFilter>[] | undefined>;
         /**
@@ -5651,27 +6546,39 @@ export namespace cms {
          */
         legacyType?: pulumi.Input<string | undefined>;
         /**
+         * UModel log-set name. Required for `UMODEL_LOGSET_QUERY`.
+         */
+        logSet?: pulumi.Input<string | undefined>;
+        /**
          * APM measure configuration list (type=APM_MULTI_QUERY) See `measureList` below.
          */
         measureLists?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigMeasureList>[] | undefined>;
         /**
-         * Metric name (type=UMODEL_METRICSET_QUERY)
+         * UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
          */
         metric?: pulumi.Input<string | undefined>;
         /**
-         * Metric set name (type=UMODEL_METRICSET_QUERY)
+         * UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
          */
         metricSet?: pulumi.Input<string | undefined>;
         /**
-         * CloudMonitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
+         * Cloud Monitor namespace (cloud service name, type=CLOUD_MONITORING_QUERY)
          */
         namespace?: pulumi.Input<string | undefined>;
+        /**
+         * Query window offset in seconds for UModel metric-set and log-set queries. Valid range: `0` to `86400`.
+         */
+        offsetSecs?: pulumi.Input<number | undefined>;
         /**
          * [Deprecated] Legacy PromQL field. Use Expr instead. The backend automatically normalizes this field to Expr.
          */
         promQl?: pulumi.Input<string | undefined>;
         /**
-         * Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: INSTANCE, GROUP, and USER.
+         * Named or positional subqueries. At least one entry is required for `SLS_MULTI_QUERY`, `PROMETHEUS_MULTI_QUERY`, and `UMODEL_METRICSET_MULTI_QUERY`. Multi-condition `queryName` references must match a query `name`. See `queries` below.
+         */
+        queries?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigQuery>[] | undefined>;
+        /**
+         * Resource association type (type=CLOUD_MONITORING_QUERY). Valid values: `INSTANCE`, `GROUP`, and `USER`.
          */
         relationType?: pulumi.Input<string | undefined>;
         /**
@@ -5679,9 +6586,13 @@ export namespace cms {
          */
         serviceIdLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The APM filter type. Valid values: ALL, EQ, NE, and DISABLED.
+         * The APM filter type. Valid values: `ALL`, `EQ`, `NE`, `CONTAIN`, `NOT_CONTAIN`, `REGEX_MATCH`, `REGEX_NOT_MATCH`, and `DISABLED`.
          */
         type: pulumi.Input<string>;
+        /**
+         * Query Time Window (Seconds)
+         */
+        windowSecs?: pulumi.Input<number | undefined>;
     }
 
     export interface AlertRuleV2QueryConfigEntityField {
@@ -5719,6 +6630,23 @@ export namespace cms {
         value?: pulumi.Input<string | undefined>;
     }
 
+    export interface AlertRuleV2QueryConfigJoining {
+        conditions?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigJoiningCondition>[] | undefined>;
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AlertRuleV2QueryConfigJoiningCondition {
+        /**
+         * Left-hand field in `$<query_index>.<field>` format. It must reference the left query joined at this position.
+         */
+        lhsField?: pulumi.Input<string | undefined>;
+        operator?: pulumi.Input<string | undefined>;
+        /**
+         * Right-hand field in `$<query_index>.<field>` format. It must reference the right query joined at this position.
+         */
+        rhsField?: pulumi.Input<string | undefined>;
+    }
+
     export interface AlertRuleV2QueryConfigLabelFilter {
         /**
          * Label name
@@ -5746,15 +6674,107 @@ export namespace cms {
         windowSecs?: pulumi.Input<number | undefined>;
     }
 
+    export interface AlertRuleV2QueryConfigQuery {
+        /**
+         * Exclusive SLS end offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. It is mutually exclusive with `window`.
+         */
+        end?: pulumi.Input<number | undefined>;
+        /**
+         * SLS SPL or Prometheus PromQL expression. Required for SLS and Prometheus multi queries. Not valid for UModel metric-set multi queries.
+         */
+        expr?: pulumi.Input<string | undefined>;
+        /**
+         * Label filters for a UModel metric-set multi query. See `labelFilters` below.
+         */
+        labelFilters?: pulumi.Input<pulumi.Input<inputs.cms.AlertRuleV2QueryConfigQueryLabelFilter>[] | undefined>;
+        /**
+         * UModel metric name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+         */
+        metric?: pulumi.Input<string | undefined>;
+        /**
+         * UModel metric-set name. Required for `UMODEL_METRICSET_MULTI_QUERY` and not valid for SLS or Prometheus multi queries.
+         */
+        metricSet?: pulumi.Input<string | undefined>;
+        /**
+         * Label name
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * Inclusive SLS start offset in the selected time unit. Configure at least one of `start` or `end`, or configure `window` instead. `start` and `end` may be configured independently or together. Explicit zero is supported.
+         */
+        start?: pulumi.Input<number | undefined>;
+        /**
+         * SLS subquery time unit. Valid values: `day`, `hour`, `minute`, and `second`.
+         */
+        timeUnit?: pulumi.Input<string | undefined>;
+        /**
+         * Relative SLS query window in the selected time unit. It is mutually exclusive with `start` and `end`. At least one of `window`, `start`, or `end` is required.
+         */
+        window?: pulumi.Input<number | undefined>;
+    }
+
+    export interface AlertRuleV2QueryConfigQueryLabelFilter {
+        /**
+         * Label name
+         */
+        name?: pulumi.Input<string | undefined>;
+        operator?: pulumi.Input<string | undefined>;
+        /**
+         * Label value
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AlertRuleV2RcaConfig {
+        /**
+         * Digital employee name. This field can be updated and must be non-empty when `enableRca = true`. When `enableRca = false`, set it to an empty string to clear the current name. If omitted, the current or API-provided value is retained.
+         */
+        digitalEmployeeName?: pulumi.Input<string | undefined>;
+        /**
+         * Whether root-cause analysis is enabled. Changing this field recreates the alert rule.
+         */
+        enableRca?: pulumi.Input<boolean | undefined>;
+    }
+
     export interface AlertRuleV2ScheduleConfig {
         /**
          * The scheduling interval in seconds. This parameter is used when the type is set to FIXED.
          */
         intervalSecs?: pulumi.Input<number | undefined>;
         /**
-         * The scheduling type. Valid values: FIXED and CRON.
+         * The scheduling type. Valid values: `FIXED`.
          */
         type: pulumi.Input<string>;
+    }
+
+    export interface AlertWebhookTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface CloudResourceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
     }
 
     export interface DynamicTagGroupMatchExpress {
@@ -5766,6 +6786,17 @@ export namespace cms {
          * The method that is used to match the tag values of the cloud resources. Valid values: `all`, `startWith`, `endWith`, `contains`, `notContains`, `equals`.
          */
         tagValueMatchFunction: pulumi.Input<string>;
+    }
+
+    export interface EntityStoreTimeouts {
+        /**
+         * The timeout for creating the entity store, including the post-create read-back. Defaults to `5m`.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * The timeout for deleting the entity store. Defaults to `5m`.
+         */
+        delete?: pulumi.Input<string | undefined>;
     }
 
     export interface EventNotifyPolicyNotifyStrategy {
@@ -5839,7 +6870,7 @@ export namespace cms {
 
     export interface EventNotifyPolicyNotifyStrategyRouteChannel {
         /**
-         * The channel type. Valid values: `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
+         * The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `CONTACT`, `GROUP`, `DUTY`, `DING_COOL_APP`.
          */
         channelType?: pulumi.Input<string | undefined>;
         /**
@@ -5847,22 +6878,22 @@ export namespace cms {
          */
         enabledSubChannels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The list of recipient identifiers for the channel. At least one item is required. For a webhook channel it is the webhook UUID, for a robot channel it is the robot UUID, and for `CONTACT` it is the contact ID.
+         * The list of recipient identifiers for the channel. At least one item is required. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `alicloud.cms.AlarmContact` and `alicloud.cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. Obtain the value from the Cms 2.0 OpenAPI or console: `WEBHOOK` uses the `id` of an `alicloud.cms.AlertWebhook` resource, or the `webhookId` of an existing webhook listed by `ListAlertWebhooks`; `DING`, `WEIXIN`, `FEISHU`, `SLACK` and `DING_COOL_APP` use the `robotId` of a robot listed by `ListAlertRobots` (the `types` filter of that action accepts exactly these channel types); `TEAMS` uses the `alertRobotId` returned by `CreateAlertRobot` with `type=TEAMS`; the `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID; `CONTACT` uses the contact ID listed by `ListContacts`, `GROUP` uses the contact group ID listed by `ListContactGroups`, and `DUTY` uses the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
          */
         receivers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface EventNotifyPolicyNotifyStrategyRouteEffectTimeRange {
         /**
-         * The effective days of the week. Valid values: 0 to 6 (0 indicates Sunday and 6 indicates Saturday).
+         * The effective days of the week. Valid values: `0` to `6` (0 indicates Sunday and 6 indicates Saturday).
          */
         dayInWeeks?: pulumi.Input<pulumi.Input<number>[] | undefined>;
         /**
-         * The end time in minutes. Valid values: 0 to 1439.
+         * The end time in minutes. Valid values: `0` to `1439`.
          */
         endTimeInMinute?: pulumi.Input<number | undefined>;
         /**
-         * The start time in minutes. Valid values: 0 to 1438.
+         * The start time in minutes. Valid values: `0` to `1438`.
          */
         startTimeInMinute?: pulumi.Input<number | undefined>;
         /**
@@ -6022,7 +7053,7 @@ export namespace cms {
 
     export interface EventRuleFcParameter {
         /**
-         * (Available since v1.211.1) The ARN of the API operation.
+         * (String, Available since v1.211.1) The ARN of the API operation.
          */
         arn?: pulumi.Input<string | undefined>;
         /**
@@ -6045,7 +7076,7 @@ export namespace cms {
 
     export interface EventRuleMnsParameter {
         /**
-         * (Available since v1.211.1) The ARN of the API operation.
+         * (String, Available since v1.211.1) The ARN of the API operation.
          */
         arn?: pulumi.Input<string | undefined>;
         /**
@@ -6072,7 +7103,7 @@ export namespace cms {
          */
         action?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.211.1) The ARN of the API operation.
+         * (String, Available since v1.211.1) The ARN of the API operation.
          */
         arn?: pulumi.Input<string | undefined>;
         /**
@@ -6099,7 +7130,7 @@ export namespace cms {
 
     export interface EventRuleSlsParameter {
         /**
-         * (Available since v1.211.1) The ARN of the API operation.
+         * (String, Available since v1.211.1) The ARN of the API operation.
          */
         arn?: pulumi.Input<string | undefined>;
         /**
@@ -6214,6 +7245,7 @@ export namespace cms {
     export interface GroupMetricRuleTarget {
         /**
          * The Alibaba Cloud Resource Name (ARN) of the resource.
+         *
          * > **NOTE:** Currently, the Alibaba Cloud Resource Name (ARN) of the resource. To use, please [submit an application](https://www.alibabacloud.com/help/en/cloudmonitor/latest/describemetricruletargets).
          */
         arn?: pulumi.Input<string | undefined>;
@@ -6322,7 +7354,9 @@ export namespace cms {
          */
         parameterOne?: pulumi.Input<string | undefined>;
         /**
-         * The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
+         * The value of the function that is used to aggregate logs imported from Log Service.
+         *
+         * > **NOTE:** This parameter is required only if the `function` parameter is set to `distribution`. This parameter specifies the upper limit of the statistical interval.
          */
         parameterTwo?: pulumi.Input<string | undefined>;
         /**
@@ -6333,13 +7367,99 @@ export namespace cms {
 
     export interface IntegrationPolicyEntityGroup {
         /**
-         * The cluster entity type.
+         * The entity type of the cluster. If you do not specify it, the value is computed from `clusterId`. Valid values:
+         * - `acs.ack.cluster`: ACK cluster.
+         * - `acs.one.cluster`: ACK One cluster.
+         * - `acs.asi.cluster`: ACS cluster.
          */
         clusterEntityType?: pulumi.Input<string | undefined>;
         /**
-         * The cluster ID.
+         * The ID of the cluster to integrate.
          */
         clusterId?: pulumi.Input<string | undefined>;
+        /**
+         * The namespace in which the add-on (probe) is deployed in the cluster, for example `arms-prom`.
+         *
+         * > **NOTE:** If `disablePolicyShare` is set to `true`, you can create multiple policies for a container cluster, and `clusterNamespace` is required.
+         */
+        clusterNamespace?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to disable unique policy binding. Default Value: `false`. Valid values: `true`, `false`.
+         */
+        disablePolicyShare?: pulumi.Input<boolean | undefined>;
+        /**
+         * The UID of the Alibaba Cloud account that owns the cluster. Specify it when the cluster belongs to another account, for example `data.alicloud_account.default.id` for a cluster in the current account.
+         */
+        entityUserId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface MaintainWindowEffectTimeRange {
+        /**
+         * The days of the week the window takes effect, where `0` is Sunday and `6` is Saturday. Valid values: `0` to `6`. The list must be in ascending order without duplicates.
+         */
+        dayInWeeks: pulumi.Input<pulumi.Input<number>[]>;
+        /**
+         * The minute of the day the effective range ends. Valid values: `0` to `1439`. The range cannot cross days.
+         */
+        endTimeInMinute: pulumi.Input<number>;
+        /**
+         * The minute of the day the effective range starts. Valid values: `0` to `1438`. The range cannot cross days.
+         */
+        startTimeInMinute: pulumi.Input<number>;
+    }
+
+    export interface MaintainWindowFilterSetting {
+        /**
+         * The conditions that decide whether an event matches the maintain window. At least `1` and at most `100` conditions are allowed. See `conditions` below.
+         */
+        conditions?: pulumi.Input<pulumi.Input<inputs.cms.MaintainWindowFilterSettingCondition>[] | undefined>;
+        /**
+         * The filter expression that combines the conditions, for example `1 and 2 or 3`. It takes precedence over `relation` when it is not empty. Removing the argument clears the stored expression on update, so the filter falls back to `relation`.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * The logical relationship between the conditions. Defaults to `AND`. It is used only when `expression` is empty; removing the argument restores the default `AND` on update. Valid values:
+         * - `AND`
+         * - `OR`
+         */
+        relation?: pulumi.Input<string | undefined>;
+    }
+
+    export interface MaintainWindowFilterSettingCondition {
+        /**
+         * The event field to match, expressed as a JSON path such as `labels.alertname`.
+         */
+        field: pulumi.Input<string>;
+        /**
+         * The comparison operator. Valid values:
+         * - `EQ`
+         * - `IN`
+         * - `CONTAIN`
+         */
+        op: pulumi.Input<string>;
+        /**
+         * The value to compare the event field against. Several `IN` values are separated by commas.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface MaintainWindowTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 
     export interface MetricRuleBlackListMetric {
@@ -6356,6 +7476,7 @@ export namespace cms {
     export interface MetricRuleTemplateAlertTemplate {
         /**
          * The abbreviation of the Alibaba Cloud service name.
+         *
          * > **NOTE:** To obtain the abbreviation of an Alibaba Cloud service name, call the [DescribeProjectMeta](https://www.alibabacloud.com/help/en/cms/developer-reference/api-cms-2019-01-01-describeprojectmeta) operation. The metricCategory tag in the Labels response parameter indicates the abbreviation of the Alibaba Cloud service name.
          */
         category: pulumi.Input<string>;
@@ -6365,11 +7486,13 @@ export namespace cms {
         escalations?: pulumi.Input<inputs.cms.MetricRuleTemplateAlertTemplateEscalations | undefined>;
         /**
          * The name of the metric.
+         *
          * > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
          */
         metricName: pulumi.Input<string>;
         /**
          * The namespace of the cloud service.
+         *
          * > **NOTE:** For more information, see [DescribeMetricMetaList](https://www.alibabacloud.com/help/doc-detail/98846.htm) or [Appendix 1: Metrics](https://www.alibabacloud.com/help/doc-detail/28619.htm).
          */
         namespace: pulumi.Input<string>;
@@ -6705,12 +7828,147 @@ export namespace cms {
          */
         slsUserId?: pulumi.Input<string | undefined>;
     }
+
+    export interface SubscriptionAgentConfig {
+        /**
+         * The identifier of the agent that handles the subscription events. Cms does not expose an OpenAPI action or a Terraform resource that creates or lists agents, so the value cannot be looked up. The Cms 2.0 console currently offers two preset agents: `agent-nis`, the Network Intelligence Service (NIS) agent, and `polardbx-agent`, the PolarDB-X intelligent diagnostics agent. More agents may be added, so these values are not an exhaustive list and the provider does not validate the value locally. Whether an agent is available to your account, region and workspace, and whether it requires an instance of the product it belongs to, depends on that agent. Configure `agentUuid`, at least one `routes` block, or both; a subscription configured with `agentUuid` reads back with `subscriptionType` set to `AI_AGENT`.
+         */
+        agentUuid?: pulumi.Input<string | undefined>;
+        /**
+         * The routing configuration of the agent. At most 64 routes are supported. See `routes` below. The order of the routes is not significant.
+         */
+        routes?: pulumi.Input<pulumi.Input<inputs.cms.SubscriptionAgentConfigRoute>[] | undefined>;
+    }
+
+    export interface SubscriptionAgentConfigRoute {
+        /**
+         * The notification channels. At most 32 channels are supported per route. See `channels` below. The order of the channels is not significant.
+         */
+        channels?: pulumi.Input<pulumi.Input<inputs.cms.SubscriptionAgentConfigRouteChannel>[] | undefined>;
+        /**
+         * The time window in which the route is effective. At most one block is supported. See `effectTimeRange` below.
+         */
+        effectTimeRange?: pulumi.Input<inputs.cms.SubscriptionAgentConfigRouteEffectTimeRange | undefined>;
+    }
+
+    export interface SubscriptionAgentConfigRouteChannel {
+        /**
+         * The channel type. Valid values: `WEBHOOK`, `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `TEAMS`, `DING_COOL_APP`, `CONTACT`, `GROUP` and `DUTY`.
+         */
+        channelType?: pulumi.Input<string | undefined>;
+        /**
+         * The enabled sub channels of a `CONTACT`, `GROUP` or `DUTY` channel, for example `EMAIL`, `SMS`, `VOICE`, `DING`, `WEIXIN`, `FEISHU` or `WEBHOOK`. Required when `channelType` is `CONTACT`, `GROUP` or `DUTY`; the configuration is rejected locally when it is omitted. The order of the sub channels is not significant.
+         */
+        enabledSubChannels?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The receiver identifiers of the channel. It may be omitted for agent routes that do not require explicit receiver identifiers; an agent `WEBHOOK` route is valid without this list. When set, provide at least one item and at most 100 receivers; the order is not significant. `ListAlertWebhooks` and `ListAlertRobots` accept a `workspace` filter when you need to list receivers visible in a particular workspace. The CMS 1.0 `alicloud.cms.AlarmContact` and `alicloud.cms.AlarmContactGroup` resources manage CMS 1.0 contact objects and do not provide the CMS 2.0 identifiers used here. For channels that require explicit receiver identifiers, obtain the value from the Cms 2.0 OpenAPI or console:
+         * * `WEBHOOK`: the `id` of an `alicloud.cms.AlertWebhook` resource. Create the webhook in the same configuration and reference its ID directly, or use the `webhookId` of an existing webhook listed by `ListAlertWebhooks`.
+         * * `DING`, `WEIXIN`, `FEISHU`, `SLACK`, `DING_COOL_APP`: the `robotId` of a robot listed by `ListAlertRobots`. The `types` filter of that action accepts exactly these channel types.
+         * * `TEAMS`: create a Teams robot with `CreateAlertRobot` using `type=TEAMS` and use the returned `alertRobotId` as the receiver. The `types` filter of `ListAlertRobots` does not accept `TEAMS`, so do not use that filter to look up the ID.
+         * * `CONTACT`: the contact ID listed by `ListContacts`. `GROUP`: the contact group ID listed by `ListContactGroups`. `DUTY`: the `oncallScheduleId` of an on-call schedule listed by `ListOncallSchedules`, which accepts an optional `workspace` filter.
+         */
+        receivers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface SubscriptionAgentConfigRouteEffectTimeRange {
+        /**
+         * The effective days of a week. Valid values: `0-6`, where `0` is Sunday. The order of the days is not significant.
+         */
+        dayInWeeks?: pulumi.Input<pulumi.Input<number>[] | undefined>;
+        /**
+         * The end time of the window in minutes from 00:00. Valid values: `0` to `1439`.
+         */
+        endTimeInMinute?: pulumi.Input<number | undefined>;
+        /**
+         * The start time of the window in minutes from 00:00. Valid values: `0` to `1438`.
+         */
+        startTimeInMinute?: pulumi.Input<number | undefined>;
+        /**
+         * The IANA time zone of the time window, for example `Asia/Shanghai`.
+         */
+        timeZone?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SubscriptionFilterSetting {
+        /**
+         * The event conditions. At most 100 conditions are supported. The order is significant: `expression` refers to a condition by its one-based position in this list. See `conditions` below.
+         */
+        conditions?: pulumi.Input<pulumi.Input<inputs.cms.SubscriptionFilterSettingCondition>[] | undefined>;
+        /**
+         * The boolean expression over the conditions, for example `1 and 2 or 3`. Must not be set together with `relation`: the service ignores `relation` when `expression` is set, and the combination is rejected during `pulumi preview` when both values are known there.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * The logical relation applied to all conditions when `expression` is empty. Valid values: `AND`, `OR`. The service echoes the relation it stores, so a configuration that omits this argument keeps the value read back from the service. A request that omits it still carries `AND`, the service default, so the filter is stored.
+         */
+        relation?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SubscriptionFilterSettingCondition {
+        /**
+         * The JSON path of the event field, dot-notation is supported, for example `labels.alertname`.
+         */
+        field: pulumi.Input<string>;
+        /**
+         * The comparison operator. The published Cms enum for this member is `IN`, `CONTAIN` and `EQ`; the parameter description also mentions `NOT_IN`, which the published enum does not list.
+         */
+        op: pulumi.Input<string>;
+        /**
+         * The value to match. Multiple values are separated by commas when `op` is `IN`.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface SubscriptionPushingSetting {
+        /**
+         * The IDs of the action integrations triggered when an alert fires. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+         */
+        alertActionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The ID of the response plan to trigger for the subscription. The response plan belongs to the workspace notification policy, and the policy must belong to the same workspace as the subscription. Reference the exported `alicloud_cms_event_notify_policy.<name>.response_plan_id` attribute instead of copying an ID by hand, so the policy and its response plan are created and destroyed together with the subscription dependency.
+         */
+        responsePlanId?: pulumi.Input<string | undefined>;
+        /**
+         * The IDs of the action integrations triggered when an alert recovers. Use the action integration IDs configured in the Cms 2.0 console for the same workspace; Cms does not expose a Terraform resource for them. The order of the IDs is not significant.
+         */
+        restoreActionIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The UUID of the message template configured in the Cms 2.0 console for the same workspace. Cms does not expose a Terraform resource for message templates, so obtain the UUID from the console or the OpenAPI.
+         */
+        templateUuid?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SubscriptionTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SubscriptionWorkspaceFilterSetting {
+        /**
+         * The other workspaces whose events this global subscription also receives. Although the API member is named `workspaceUuids`, the Subscription API accepts and returns workspace names in this list. Pass `alicloud_cms_workspace.<name>.workspace_name`, not a notification-policy UUID. The top-level `workspace` argument also uses the workspace name. Leave it unset to receive only the events of the subscription's own workspace. When set, configure at least one non-empty value; the order of the values is not significant.
+         */
+        workspaceUuids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
 }
 
 export namespace compute {
     export interface GetNestServiceInstancesFilter {
         /**
-         * The name of the service.
+         * The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
          */
         name?: string;
         /**
@@ -6721,7 +7979,7 @@ export namespace compute {
 
     export interface GetNestServiceInstancesFilterArgs {
         /**
-         * The name of the service.
+         * The name of the filter. Valid Values: `Name`, `ServiceInstanceName`, `ServiceInstanceId`, `ServiceId`, `Version`, `Status`, `DeployType`, `ServiceType`, `OperationStartTimeBefore`, `OperationStartTimeAfter`, `OperationEndTimeBefore`, `OperationEndTimeAfter`, `OperatedServiceInstanceId`, `OperationServiceInstanceId`, `EnableInstanceOps`.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -6762,24 +8020,6 @@ export namespace compute {
 }
 
 export namespace config {
-    export interface ReportTemplateReportScope {
-        /**
-         * Key for reporting scope, currently supported:
-         * - AggregatorId
-         * - CompliancePackId
-         * - RuleId
-         */
-        key?: pulumi.Input<string | undefined>;
-        /**
-         * The matching logic. Currently, only In is supported.
-         */
-        matchType?: pulumi.Input<string | undefined>;
-        /**
-         * The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
-         */
-        value?: pulumi.Input<string | undefined>;
-    }
-
 }
 
 export namespace cr {
@@ -6813,7 +8053,9 @@ export namespace cr {
 
     export interface ChainChainConfigNodeNodeConfig {
         /**
-         * Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below. **Note:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
+         * Blocking rules for scanning nodes in delivery chain nodes. See `denyPolicy` below.
+         *
+         * > **NOTE:** When `nodeName` is `VULNERABILITY_SCANNING`, the parameters in `denyPolicy` need to be filled in.
          */
         denyPolicies?: pulumi.Input<pulumi.Input<inputs.cr.ChainChainConfigNodeNodeConfigDenyPolicy>[] | undefined>;
     }
@@ -6877,41 +8119,71 @@ export namespace cr {
 
     export interface RegistryEnterpriseInstanceInstanceEndpoint {
         /**
+         * (Bool, Available since v2.3.0) Whether ACL is enabled for the endpoint. It is only returned for the `internet` endpoint type.
+         */
+        aclEnable?: pulumi.Input<boolean | undefined>;
+        /**
+         * (List, Available since v2.3.0) The ACL entries of the endpoint. It is only returned after the ACL is configured.
+         */
+        aclEntries?: pulumi.Input<pulumi.Input<inputs.cr.RegistryEnterpriseInstanceInstanceEndpointAclEntry>[] | undefined>;
+        /**
          * Domain List
          */
         domains?: pulumi.Input<pulumi.Input<inputs.cr.RegistryEnterpriseInstanceInstanceEndpointDomain>[] | undefined>;
         /**
-         * enable
+         * (Bool) enable
          */
         enable?: pulumi.Input<boolean | undefined>;
         /**
-         * Network Access Endpoint Type
+         * (String) Network Access Endpoint Type
          */
         endpointType?: pulumi.Input<string | undefined>;
+        /**
+         * (List, Available since v2.3.0) The VPCs linked to the endpoint.
+         */
+        linkedVpcs?: pulumi.Input<pulumi.Input<inputs.cr.RegistryEnterpriseInstanceInstanceEndpointLinkedVpc>[] | undefined>;
+        /**
+         * (String, Available since v2.3.0) The status of the endpoint, e.g. `RUNNING`. It may be empty for newly created instances.
+         */
+        status?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RegistryEnterpriseInstanceInstanceEndpointAclEntry {
+        /**
+         * (String) The ACL entry, e.g. an IP address or CIDR block.
+         */
+        entry?: pulumi.Input<string | undefined>;
     }
 
     export interface RegistryEnterpriseInstanceInstanceEndpointDomain {
         /**
-         * Domain
+         * (String) Domain
          */
         domain?: pulumi.Input<string | undefined>;
         /**
-         * Domain Type
+         * (String) Domain Type
          */
         type?: pulumi.Input<string | undefined>;
     }
 
+    export interface RegistryEnterpriseInstanceInstanceEndpointLinkedVpc {
+        /**
+         * (String) The ID of the linked VPC.
+         */
+        vpcId?: pulumi.Input<string | undefined>;
+    }
+
     export interface RepoDomainList {
         /**
-         * Domain of internal endpoint, only in some regions.
+         * (String) Domain of internal endpoint, only in some regions.
          */
         internal?: pulumi.Input<string | undefined>;
         /**
-         * Domain of public endpoint.
+         * (String) Domain of public endpoint.
          */
         public?: pulumi.Input<string | undefined>;
         /**
-         * Domain of vpc endpoint.
+         * (String) Domain of vpc endpoint.
          */
         vpc?: pulumi.Input<string | undefined>;
     }
@@ -6933,26 +8205,91 @@ export namespace cr {
 }
 
 export namespace cs {
+    export interface AutoRepairPolicyRule {
+        /**
+         * The incidents that trigger the repair. See `incidents` below.
+         */
+        incidents: pulumi.Input<pulumi.Input<inputs.cs.AutoRepairPolicyRuleIncident>[]>;
+        /**
+         * The repair procedures executed in order when the incidents are detected. See `repairProcedure` below. The procedures must be a subsequence of the built-in template of the incident, and the procedures marked as required in the template must be included. A procedure cannot be repeated, and `QuarantineNode` must be listed before `Evict` and `UnquarantineNode`.
+         */
+        repairProcedures: pulumi.Input<pulumi.Input<inputs.cs.AutoRepairPolicyRuleRepairProcedure>[]>;
+    }
+
+    export interface AutoRepairPolicyRuleIncident {
+        /**
+         * The name of the auto repair policy.
+         */
+        name: pulumi.Input<string>;
+    }
+
+    export interface AutoRepairPolicyRuleRepairProcedure {
+        /**
+         * The configuration of the procedure as a JSON object, for example `jsonencode({ evictTimeout = 300 })` for `Evict`. An empty value and an empty JSON object are equivalent. See the `config` key table in Repair procedure reference for the accepted keys.
+         */
+        config?: pulumi.Input<string | undefined>;
+        /**
+         * The manual approval configuration of the procedure. See `intervention` below.
+         */
+        intervention?: pulumi.Input<inputs.cs.AutoRepairPolicyRuleRepairProcedureIntervention | undefined>;
+        /**
+         * The name of the auto repair policy.
+         */
+        name: pulumi.Input<string>;
+    }
+
+    export interface AutoRepairPolicyRuleRepairProcedureIntervention {
+        /**
+         * The label that marks the request as approved. The value must differ from the value of the inquiring label, for example `approved`. See `approvedLabel` below.
+         *
+         * When manual approval is enabled, the procedure pauses after the inquiring label is written, and all subsequent procedures of the same policy wait until the approved label is written to the node.
+         */
+        approvedLabel?: pulumi.Input<inputs.cs.AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabel | undefined>;
+        /**
+         * Whether manual approval is required before the procedure runs. Defaults to `false`.
+         */
+        enable?: pulumi.Input<boolean | undefined>;
+        /**
+         * The label written to the node to request approval. The key identifies the procedure, for example `intervention.autorepair.node.k8s.aliyun.com/<procedure_name>`, with the `hypernode` domain for Lingjun super nodes, and the value is the inquiry value, for example `inquiring`. See `inquiringLabel` below.
+         */
+        inquiringLabel?: pulumi.Input<inputs.cs.AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabel | undefined>;
+        /**
+         * (String) The type of the auto repair policy. Valid values: `custom`, `builtin`.
+         */
+        type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface AutoRepairPolicyRuleRepairProcedureInterventionApprovedLabel {
+        /**
+         * The key of the label. Both labels must use the same key.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The value of the label. It must differ from the value of the inquiring label.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface AutoRepairPolicyRuleRepairProcedureInterventionInquiringLabel {
+        /**
+         * The key of the label. Both labels must use the same key.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The value of the label. It must differ from the value of the inquiring label.
+         */
+        value: pulumi.Input<string>;
+    }
+
     export interface EdgeKubernetesAddon {
         /**
-         * The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+         * The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
          */
         config?: pulumi.Input<string | undefined>;
         /**
          * Disables the automatic installation of a component. Default is `false`.
          *
          * The following example is the definition of addons block, The type of this field is list:
-         *
-         * ```
-         * # install nginx ingress, conflict with SLB ingress
-         * addons {
-         * name = "nginx-ingress-controller"
-         * # use internet
-         * config = "{\"IngressSlbNetworkType\":\"internet",\"IngressSlbSpec\":\"slb.s2.small\"}"
-         * # if use intranet, detail below.
-         * # config = "{\"IngressSlbNetworkType\":\"intranet",\"IngressSlbSpec\":\"slb.s2.small\"}"
-         * }
-         * ```
          */
         disabled?: pulumi.Input<boolean | undefined>;
         /**
@@ -6967,34 +8304,34 @@ export namespace cs {
 
     export interface EdgeKubernetesCertificateAuthority {
         /**
-         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          */
         clientCert?: pulumi.Input<string | undefined>;
         /**
-         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          */
         clientKey?: pulumi.Input<string | undefined>;
         /**
-         * The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+         * (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
          */
         clusterCert?: pulumi.Input<string | undefined>;
     }
 
     export interface EdgeKubernetesConnection {
         /**
-         * API Server Internet endpoint.
+         * (String) API Server Internet endpoint.
          */
         apiServerInternet?: pulumi.Input<string | undefined>;
         /**
-         * API Server Intranet endpoint.
+         * (String) API Server Intranet endpoint.
          */
         apiServerIntranet?: pulumi.Input<string | undefined>;
         /**
-         * Master node SSH IP address.
+         * (String) Master node SSH IP address.
          */
         masterPublicIp?: pulumi.Input<string | undefined>;
         /**
-         * Service Access Domain.
+         * (String) Service Access Domain.
          */
         serviceDomain?: pulumi.Input<string | undefined>;
     }
@@ -7012,20 +8349,13 @@ export namespace cs {
 
     export interface EdgeKubernetesRuntime {
         /**
-         * The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+         * The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
          */
         name?: pulumi.Input<string | undefined>;
         /**
          * The version of the runtime.
          *
          * The following example is the definition of runtime block:
-         *
-         * ```
-         * runtime = {
-         * name = "containerd"
-         * version = "1.6.28"
-         * }
-         * ```
          */
         version?: pulumi.Input<string | undefined>;
     }
@@ -7036,7 +8366,7 @@ export namespace cs {
          */
         autoSnapshotPolicyId?: pulumi.Input<string | undefined>;
         /**
-         * The type of the data disks. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd` and `cloudEssd`. Default to `cloudEfficiency`.
+         * The type of the data disks. Valid values: `all`, `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `localDisk`. Default to `cloudEfficiency`.
          */
         category?: pulumi.Input<string | undefined>;
         /**
@@ -7044,7 +8374,7 @@ export namespace cs {
          */
         device?: pulumi.Input<string | undefined>;
         /**
-         * Specifies whether to encrypt data disks. Valid values: true and false. Default is `false`.
+         * Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default is `false`.
          */
         encrypted?: pulumi.Input<string | undefined>;
         /**
@@ -7071,7 +8401,7 @@ export namespace cs {
 
     export interface EdgeKubernetesWorkerNode {
         /**
-         * ID of the node.
+         * (String) ID of the node.
          */
         id?: pulumi.Input<string | undefined>;
         /**
@@ -7079,14 +8409,14 @@ export namespace cs {
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The private IP address of node.
+         * (String) The private IP address of node.
          */
         privateIp?: pulumi.Input<string | undefined>;
     }
 
     export interface KubernetesAddon {
         /**
-         * The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+         * The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
          */
         config?: pulumi.Input<string | undefined>;
         /**
@@ -7094,7 +8424,7 @@ export namespace cs {
          *
          * The following example is the definition of addons block, The type of this field is list:
          *
-         * ```
+         * ```text
          * # install nginx ingress, conflict with SLB ingress
          * addons {
          * name = "nginx-ingress-controller"
@@ -7133,34 +8463,34 @@ export namespace cs {
 
     export interface KubernetesCertificateAuthority {
         /**
-         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          */
         clientCert?: pulumi.Input<string | undefined>;
         /**
-         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          */
         clientKey?: pulumi.Input<string | undefined>;
         /**
-         * The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+         * (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
          */
         clusterCert?: pulumi.Input<string | undefined>;
     }
 
     export interface KubernetesConnection {
         /**
-         * API Server Internet endpoint.
+         * (String) API Server Internet endpoint.
          */
         apiServerInternet?: pulumi.Input<string | undefined>;
         /**
-         * API Server Intranet endpoint.
+         * (String) API Server Intranet endpoint.
          */
         apiServerIntranet?: pulumi.Input<string | undefined>;
         /**
-         * Master node SSH IP address.
+         * (String) Master node SSH IP address.
          */
         masterPublicIp?: pulumi.Input<string | undefined>;
         /**
-         * Service Access Domain.
+         * (String) Service Access Domain.
          */
         serviceDomain?: pulumi.Input<string | undefined>;
     }
@@ -7177,7 +8507,7 @@ export namespace cs {
          * - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
          * - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
          *
-         * ```
+         * ```text
          * ...
          * // Specify delete_options as below when deleting cluster
          * // delete SLB resources created by the Nginx Ingress Service
@@ -7207,7 +8537,7 @@ export namespace cs {
 
     export interface KubernetesMasterNode {
         /**
-         * ID of the node.
+         * (Computed, String) The id of a node.
          */
         id?: pulumi.Input<string | undefined>;
         /**
@@ -7215,7 +8545,7 @@ export namespace cs {
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The private IP address of node.
+         * (Computed, String) The private ip of a node.
          */
         privateIp?: pulumi.Input<string | undefined>;
     }
@@ -7234,7 +8564,7 @@ export namespace cs {
          */
         isRamRole?: pulumi.Input<boolean | undefined>;
         /**
-         * The namespace to which the permissions are scoped. This parameter is required only if you set roleType to namespace.
+         * The namespace to which the permissions are scoped. This parameter is required only if you set `roleType` to namespace.
          */
         namespace?: pulumi.Input<string | undefined>;
         /**
@@ -7249,7 +8579,7 @@ export namespace cs {
 
     export interface KubernetesRuntime {
         /**
-         * The name of the runtime. Supported runtimes can be queried by data source alicloud_cs_kubernetes_version.
+         * The name of the runtime. Supported runtimes can be queried by data source `alicloud.cs.getKubernetesVersion`.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -7257,7 +8587,7 @@ export namespace cs {
          *
          * The following example is the definition of runtime block:
          *
-         * ```
+         * ```text
          * runtime = {
          * name = "containerd"
          * version = "1.6.28"
@@ -7269,7 +8599,7 @@ export namespace cs {
 
     export interface ManagedKubernetesAddon {
         /**
-         * If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+         * If this parameter is left empty, no configurations are required. For more config information, see `csKubernetesAddonMetadata`.
          */
         config?: pulumi.Input<string | undefined>;
         /**
@@ -7283,191 +8613,81 @@ export namespace cs {
          *
          * `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
          *
-         * The `main.tf`:
+         * Add the following `dynamic` block to the `alicloud.cs.ManagedKubernetes` resource in your `main.tf`:
          *
-         * ```typescript
-         * import * as pulumi from "@pulumi/pulumi";
-         * import * as alicloud from "@pulumi/alicloud";
-         * import * as std from "@pulumi/std";
-         *
-         * const k8s = new alicloud.cs.ManagedKubernetes("k8s", {addons: Object.entries(clusterAddons).sort().map(([k, v]) => ({key: k, value: v})).map(entry => ({
-         *     name: output(std.lookup({
-         *         map: entry.value,
-         *         key: "name",
-         *         "default": clusterAddons,
-         *     }).then(invoke => invoke.result)).apply(x =>String(x)),
-         *     config: output(std.lookup({
-         *         map: entry.value,
-         *         key: "config",
-         *         "default": clusterAddons,
-         *     }).then(invoke => invoke.result)).apply(x =>String(x)),
-         *     version: output(std.lookup({
-         *         map: entry.value,
-         *         key: "version",
-         *         "default": clusterAddons,
-         *     }).then(invoke => invoke.result)).apply(x =>String(x)),
-         *     disabled: output(std.lookup({
-         *         map: entry.value,
-         *         key: "disabled",
-         *         "default": clusterAddons,
-         *     }).then(invoke => invoke.result)).apply(x =>x === "true"),
-         * }))});
+         * ```text
+         * dynamic "addons" {
+         * for_each = var.cluster_addons
+         * content {
+         * name     = lookup(addons.value, "name", var.cluster_addons)
+         * config   = lookup(addons.value, "config", var.cluster_addons)
+         * version  = lookup(addons.value, "version", var.cluster_addons)
+         * disabled = lookup(addons.value, "disabled", var.cluster_addons)
+         * }
+         * }
          * ```
          *
-         * The `varibales.tf`:
+         * The `clusterAddons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
          *
-         * ```
-         * # Network-flannel is required, Conflicts With Network-terway
-         * variable "cluster_addons" {
-         * description = "Addon components in kubernetes cluster"
-         *
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         *
-         * default = [
+         * ```text
+         * cluster_addons = [
          * {
-         * "name"     = "flannel",
-         * "config"   = "",
-         * }
-         * ]
-         * }
-         *
-         * # Network-terway is required, Conflicts With Network-flannel
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         *
-         * default = [
-         * {
-         * "name"     = "terway-eniip",
-         * "config"   = "",
-         * }
-         * ]
-         * }
-         *
-         * # Storage-csi is required, Conflicts With Storage-flexvolume
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         *
-         * default = [
-         * {
-         * "name"     = "csi-plugin",
-         * "config"   = "",
+         * name   = "flannel"
+         * config = ""
          * },
          * {
-         * "name"     = "csi-provisioner",
-         * "config"   = "",
-         * }
-         * ]
-         * }
-         *
-         * # Storage-flexvolume is required, Conflicts With Storage-csi
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         * default = [
+         * name   = "csi-plugin"
+         * config = ""
+         * },
          * {
-         * "name"     = "flexvolume",
-         * "config"   = "",
-         * }
+         * name   = "csi-provisioner"
+         * config = ""
+         * },
          * ]
-         * }
+         * ```
          *
-         * # Log, Optional
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         * default = [
+         * `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+         *
+         * Append the optional components to the same list:
+         *
+         * ```text
+         * # Logs.
          * {
-         * "name"     = "logtail-ds",
-         * "config"   = "{\"IngressDashboardEnabled\":\"true\",\"sls_project_name\":\"your-sls-project-name\"}",
-         * }
-         * ]
-         * }
-         *
-         * # Ingress,Optional
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         *
-         * default = [
+         * name   = "logtail-ds"
+         * config = "{\"IngressDashboardEnabled\":\"true\",\"sls_project_name\":\"your-sls-project-name\"}"
+         * },
+         * # Ingress. IngressSlbNetworkType is internet or intranet.
          * {
-         * "name"     = "nginx-ingress-controller",
-         * "config"   = "{\"IngressSlbNetworkType\":\"internet\"}",
-         * }
-         * ]
-         * }
-         *
-         * # Ingress-Disable, Optional
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * disabled  = bool
-         * }))
-         *
-         * default = [
+         * name   = "nginx-ingress-controller"
+         * config = "{\"IngressSlbNetworkType\":\"internet\"}"
+         * },
+         * # Prometheus monitoring.
          * {
-         * "name"     = "nginx-ingress-controller",
-         * "config"   = "",
-         * "disabled": true,
-         * }
-         * ]
-         *
-         * # Prometheus, Optional.
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         *
-         * default = [
+         * name   = "arms-prometheus"
+         * config = ""
+         * },
+         * # Event center.
          * {
-         * "name"     = "arms-prometheus",
-         * "config"   = "",
-         * }
-         * ]
-         * }
+         * name   = "ack-node-problem-detector"
+         * config = "{\"sls_project_name\":\"\"}"
+         * },
+         * # ACK default alert.
+         * {
+         * name   = "alicloud-monitor-controller"
+         * config = "{\"group_contact_ids\":\"[159]\"}"
+         * },
+         * ```
          *
-         * # Event Center, Optional.
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         * default = [
+         * To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
+         *
+         * ```text
+         * cluster_addons = [
          * {
-         * "name"     = "ack-node-problem-detector",
-         * "config"   = "{\"sls_project_name\":\"\"}",
-         * }
+         * name     = "nginx-ingress-controller"
+         * config   = ""
+         * disabled = true
+         * },
          * ]
-         * }
-         * # ACK default alert, Optional.
-         * variable "cluster_addons" {
-         * type = list(object({
-         * name      = string
-         * config    = string
-         * }))
-         * default = [
-         * {
-         * "name"     = "alicloud-monitor-controller",
-         * "config"   = "{\"group_contact_ids\":\"[159]\"}",
-         * }
-         * ]
-         * }
          * ```
          */
         disabled?: pulumi.Input<boolean | undefined>;
@@ -7501,34 +8721,34 @@ export namespace cs {
 
     export interface ManagedKubernetesCertificateAuthority {
         /**
-         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          */
         clientCert?: pulumi.Input<string | undefined>;
         /**
-         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          */
         clientKey?: pulumi.Input<string | undefined>;
         /**
-         * The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
+         * (String) The base64 encoded cluster certificate data required to communicate with your cluster. Add this to the certificate-authority-data section of the kubeconfig file for your cluster.
          */
         clusterCert?: pulumi.Input<string | undefined>;
     }
 
     export interface ManagedKubernetesConnection {
         /**
-         * API Server Internet endpoint.
+         * (String) API Server Internet endpoint.
          */
         apiServerInternet?: pulumi.Input<string | undefined>;
         /**
-         * API Server Intranet endpoint.
+         * (String) API Server Intranet endpoint.
          */
         apiServerIntranet?: pulumi.Input<string | undefined>;
         /**
-         * Master node SSH IP address.
+         * (String) Master node SSH IP address.
          */
         masterPublicIp?: pulumi.Input<string | undefined>;
         /**
-         * Service Access Domain.
+         * (String) Service Access Domain.
          */
         serviceDomain?: pulumi.Input<string | undefined>;
     }
@@ -7550,7 +8770,7 @@ export namespace cs {
          */
         bindVpcs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Whether the RRSA feature has been enabled.
+         * (Bool) Whether the RRSA feature has been enabled.
          */
         enabled?: pulumi.Input<boolean | undefined>;
     }
@@ -7582,7 +8802,7 @@ export namespace cs {
          * - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
          * - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
          *
-         * ```
+         * ```text
          * ...
          * // Specify delete_options as below when deleting cluster
          * // delete SLB resources created by the Nginx Ingress Service
@@ -7627,7 +8847,8 @@ export namespace cs {
          * Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
          *
          * for example:
-         * ```
+         *
+         * ```text
          * maintenance_window {
          * enable            = true
          * maintenance_time  = "2024-10-15T12:31:00.000+08:00"
@@ -7651,7 +8872,8 @@ export namespace cs {
          * The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
          *
          * for example:
-         * ```
+         *
+         * ```text
          * operation_policy {
          * cluster_auto_upgrade {
          * enabled = true
@@ -7662,26 +8884,26 @@ export namespace cs {
          */
         channel?: pulumi.Input<string | undefined>;
         /**
-         * Whether the RRSA feature has been enabled.
+         * (Bool) Whether the RRSA feature has been enabled.
          */
         enabled?: pulumi.Input<boolean | undefined>;
     }
 
     export interface ManagedKubernetesRrsaMetadata {
         /**
-         * Whether the RRSA feature has been enabled.
+         * (Bool) Whether the RRSA feature has been enabled.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * The arn of OIDC provider that was registered in RAM.
+         * (String) The arn of OIDC provider that was registered in RAM.
          */
         ramOidcProviderArn?: pulumi.Input<string | undefined>;
         /**
-         * The name of OIDC Provider that was registered in RAM.
+         * (String) The name of OIDC Provider that was registered in RAM.
          */
         ramOidcProviderName?: pulumi.Input<string | undefined>;
         /**
-         * The issuer URL of RRSA OIDC Token.
+         * (String) The issuer URL of RRSA OIDC Token.
          */
         rrsaOidcIssuerUrl?: pulumi.Input<string | undefined>;
     }
@@ -7691,7 +8913,8 @@ export namespace cs {
          * Whether to upgrade only the control plane without upgrading worker nodes. Valid values: `true`, `false`. When set to `true`, only the cluster control plane components will be upgraded, and worker nodes will remain at their current version. Default is `false`.
          *
          * for example:
-         * ```
+         *
+         * ```text
          * # Upgrade cluster version with control plane only
          * version = "1.32.1-aliyun.1"
          *
@@ -7714,7 +8937,7 @@ export namespace cs {
 
     export interface NodePoolContainerdConfig {
         /**
-         * Whether to ignore volumes defined in the image. Valid values: lowercase `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
+         * Whether to ignore volumes defined in the image. Valid values: `lowercase` `"true"`, `"false"` or `""`. If not set (or set to `""`), this option is not written to the node containerd configuration. Explicitly setting it (including `"false"`) writes the key to the containerd configuration. Removing this field from the configuration removes the key from the cloud-side containerd configuration.
          */
         ignoreImageDefinedVolume?: pulumi.Input<string | undefined>;
         /**
@@ -7745,7 +8968,7 @@ export namespace cs {
 
     export interface NodePoolDataDisk {
         /**
-         * Whether to automatically mount the data disk. Valid values: true and false.
+         * Whether to automatically mount the data disk. Valid values: `true` and `false`.
          */
         autoFormat?: pulumi.Input<string | undefined>;
         /**
@@ -7753,7 +8976,7 @@ export namespace cs {
          */
         autoSnapshotPolicyId?: pulumi.Input<string | undefined>;
         /**
-         * Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is cloud_auto.
+         * Whether the data disk is enabled with Burst (performance Burst). This is configured when the disk type is `cloudAuto`.
          */
         burstingEnabled?: pulumi.Input<boolean | undefined>;
         /**
@@ -7765,11 +8988,11 @@ export namespace cs {
          */
         device?: pulumi.Input<string | undefined>;
         /**
-         * Specifies whether to encrypt data disks. Valid values: true and false. Default to `false`.
+         * Specifies whether to encrypt data disks. Valid values: `true` and `false`. Default to `false`.
          */
         encrypted?: pulumi.Input<string | undefined>;
         /**
-         * The type of the mounted file system. Works when autoFormat is true. Optional value: `ext4`, `xfs`.
+         * The type of the mounted file system. Works when `autoFormat` is true. Optional value: `ext4`, `xfs`.
          */
         fileSystem?: pulumi.Input<string | undefined>;
         /**
@@ -7777,11 +9000,11 @@ export namespace cs {
          */
         kmsKeyId?: pulumi.Input<string | undefined>;
         /**
-         * The Mount path. Works when autoFormat is true.
+         * The Mount path. Works when `autoFormat` is true.
          */
         mountTarget?: pulumi.Input<string | undefined>;
         /**
-         * The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if autoFormat is set.
+         * The length is 2~128 English or Chinese characters. It must start with an uppercase or lowr letter or a Chinese character and cannot start with http:// or https. Can contain numbers, colons (:), underscores (_), or dashes (-). It will be overwritten if `autoFormat` is set.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -7789,7 +9012,7 @@ export namespace cs {
          */
         performanceLevel?: pulumi.Input<string | undefined>;
         /**
-         * The read/write IOPS preconfigured for the data disk, which is configured when the disk type is cloud_auto.
+         * The read/write IOPS preconfigured for the data disk, which is configured when the disk type is `cloudAuto`.
          */
         provisionedIops?: pulumi.Input<number | undefined>;
         /**
@@ -7816,13 +9039,6 @@ export namespace cs {
     export interface NodePoolInstanceMetadataOptions {
         /**
          * ECS instance metadata access mode configuration. Value range:
-         *
-         * - 'optional': Compatible with both normal mode and reinforced mode.
-         * - 'required': Enables only hardening mode (IMDSv2). When enabled, applications in the node cannot access the ECS instance metadata in normal mode. Ensure that the component and operating system versions in the cluster meet the minimum version requirements. For more information, see [accessing ECS instance metadata in hardened mode only](https://www.alibabacloud.com/help/ack/ack-managed-and-ack-dedicated/security-and-compliance/secure-access-to-ecs-instance-metadata).
-         *
-         * Default value: 'optional '.
-         *
-         * This parameter is only supported for ACK-managed clusters of 1.28 or later versions.
          */
         httpTokens?: pulumi.Input<string | undefined>;
     }
@@ -8056,7 +9272,7 @@ export namespace cs {
 
     export interface NodePoolManagement {
         /**
-         * Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see csKubernetesAddon for installation.
+         * Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resourceIds` when it is queried. Turning `autoRepair` back on makes the retained policy take effect again. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `csKubernetesAddon` for installation.
          */
         autoRepair?: pulumi.Input<boolean | undefined>;
         /**
@@ -8080,21 +9296,21 @@ export namespace cs {
          */
         autoVulFixPolicy?: pulumi.Input<inputs.cs.NodePoolManagementAutoVulFixPolicy | undefined>;
         /**
-         * Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+         * Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
          */
         enable?: pulumi.Input<boolean | undefined>;
         /**
-         * Maximum number of unavailable nodes. Default value: 1. Value range:\[1,1000\].
+         * Maximum number of unavailable nodes. Default value: `1`. Value range:\[1,1000\].
          */
         maxUnavailable?: pulumi.Input<number | undefined>;
         /**
-         * Number of additional nodes. You have to specify one of surge, surge_percentage.
+         * Number of additional nodes. You have to specify one of surge, `surgePercentage`.
          *
          * @deprecated Field 'surge' has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.
          */
         surge?: pulumi.Input<number | undefined>;
         /**
-         * Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+         * Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
          *
          * @deprecated Field 'surge_percentage' has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.
          */
@@ -8103,7 +9319,23 @@ export namespace cs {
 
     export interface NodePoolManagementAutoRepairPolicy {
         /**
+         * The ID of the auto repair policy bound to the node pool. It takes precedence over `restartNode`. The value is only sent when it is non-empty: Terraform treats an empty attribute value as unset, so to suspend automatic repair set `autoRepair` to `false` instead of clearing this field. The binding is retained while auto repair is off and takes effect again when `autoRepair` is turned back on. Once a policy ID has been bound explicitly, removing the argument from the configuration does not unbind the policy. You can use `alicloud.cs.AutoRepairPolicy` to create a custom policy, or reference a builtin policy returned by the `alicloud.cs.getAutoRepairPolicies` data source. The builtin policies are `r-repair-sys-comp-failure` (repair, restarting the node when needed) and `r-repair-sys-comp-failure-without-reboots` (repair without restarting the node). They replace the deprecated `restartNode` switch: `r-repair-sys-comp-failure` is equivalent to `restartNode = true` and `r-repair-sys-comp-failure-without-reboots` to `restartNode = false`. The policy subtype must match the node pool type (`ess` or `lingjun`).
+         */
+        autoRepairPolicyId?: pulumi.Input<string | undefined>;
+        /**
+         * The maximum number of nodes that can be repaired simultaneously. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]` (decimals such as `2.5%` are accepted). Defaults to `1`. An empty value is treated as unset by Terraform and is not sent.
+         */
+        maxParallelRepairingNodes?: pulumi.Input<string | undefined>;
+        /**
+         * The circuit breaker threshold for auto repair. When the number of unhealthy nodes in the node pool reaches this threshold, the node pool stops starting new repair actions. Valid values are integers in the range of `1` to `100000`, or a percentage in the range of `(0%, 100%]`. It must be greater than or equal to `maxParallelRepairingNodes` when both are given in the same form (both a count or both a percentage). Defaults to `100%`. An empty value is treated as unset by Terraform and is not sent.
+         *
+         * > **NOTE:** An auto repair policy can only be bound to a managed node pool of an ACK Pro cluster, and Auto mode node pools do not support auto repair policies. Binding a policy requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later; automatic fault diagnosis additionally requires `ack-node-problem-detector` at version `1.2.41` or later. The service validates the installed versions on every request and rejects requests whose add-on version is below the minimum, so install or upgrade the add-ons with csKubernetesAddon before enabling these features.
+         */
+        maxUnhealthyNodesThreshold?: pulumi.Input<string | undefined>;
+        /**
          * Specifies whether to automatically restart nodes after patching CVE vulnerabilities. Valid values: `true`, `false`.
+         *
+         * @deprecated Field 'management.auto_repair_policy.restart_node' has been deprecated from provider version 2.3.0. Use 'management.auto_repair_policy.auto_repair_policy_id' instead: set it to 'r-repair-sys-comp-failure' to replace restartNode = true, or to 'r-repair-sys-comp-failure-without-reboots' to replace restartNode = false. When both are set, autoRepairPolicyId takes precedence and restartNode is ignored.
          */
         restartNode?: pulumi.Input<boolean | undefined>;
     }
@@ -8175,11 +9407,11 @@ export namespace cs {
 
     export interface NodePoolScalingConfig {
         /**
-         * Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`.
+         * Peak EIP bandwidth. Its valid value range [1~500] in Mbps. It works if `is_bond_eip=true`. Default to `5`. This parameter conflicts with `internetChargeType`.
          */
         eipBandwidth?: pulumi.Input<number | undefined>;
         /**
-         * EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one.
+         * EIP billing type. `PayByBandwidth`: Charged at fixed bandwidth. `PayByTraffic`: Billed as used traffic. Default: `PayByBandwidth`. It works if `is_bond_eip=true`, conflict with `internetChargeType`. EIP and public network IP can only choose one. Valid values: `PayByBandwidth`, `PayByTraffic`.
          */
         eipInternetChargeType?: pulumi.Input<string | undefined>;
         /**
@@ -8187,7 +9419,7 @@ export namespace cs {
          */
         enable?: pulumi.Input<boolean | undefined>;
         /**
-         * Whether to bind EIP for an instance. Default: `false`.
+         * Whether to bind EIP for an instance. Default: `false`. This parameter conflicts with `internetChargeType`.
          */
         isBondEip?: pulumi.Input<boolean | undefined>;
         /**
@@ -8262,40 +9494,13 @@ export namespace cs {
 
     export interface ServerlessKubernetesAddon {
         /**
-         * The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+         * The ACK add-on configurations. For more config information, see `csKubernetesAddonMetadata`.
          */
         config?: pulumi.Input<string | undefined>;
         /**
          * Disables the automatic installation of a component. Default is `false`.
          *
          * The following example is the definition of addons block, The type of this field is list:
-         *
-         * ```
-         * # install nginx ingress, conflict with ALB ingress
-         * addons {
-         * name = "nginx-ingress-controller"
-         * # use internet
-         * config = "{\"IngressSlbNetworkType\":\"internet",\"IngressSlbSpec\":\"slb.s2.small\"}"
-         * # if use intranet, detail below.
-         * # config = "{\"IngressSlbNetworkType\":\"intranet",\"IngressSlbSpec\":\"slb.s2.small\"}"
-         * }
-         * # install ALB ingress, conflict with nginx ingress
-         * addons {
-         * name = "alb-ingress-controller"
-         * }
-         * # install metric server
-         * addons {
-         * name = "metrics-server"
-         * }
-         * # install knative
-         * addons {
-         * name = "knative"
-         * }
-         * # install prometheus
-         * addons {
-         * name = "arms-prometheus"
-         * }
-         * ```
          */
         disabled?: pulumi.Input<boolean | undefined>;
         /**
@@ -8320,35 +9525,6 @@ export namespace cs {
          * - `SLS_Data`: SLS Project used by the cluster logging feature, default behavior is to retain, option to delete is available.
          * - `SLS_ControlPlane`: SLS Project used for the managed cluster control plane logs, default behavior is to retain, option to delete is available.
          * - `PrivateZone`: PrivateZone resources created by the cluster, default behavior is to retain, option to delete is available.
-         * ```
-         * ...
-         * // Specify delete_options as below when deleting cluster
-         * // delete SLB resources created by the Nginx Ingress Service
-         * delete_options {
-         * delete_mode = "delete"
-         * resource_type = "SLB"
-         * }
-         * // delete ALB resources created by the ALB Ingress Controller
-         * delete_options {
-         * delete_mode = "delete"
-         * resource_type = "ALB"
-         * }
-         * // delete SLS Project used by the cluster logging feature
-         * delete_options {
-         * delete_mode = "delete"
-         * resource_type = "SLS_Data"
-         * }
-         * // delete SLS Project used for the managed cluster control plane logs
-         * delete_options {
-         * delete_mode = "delete"
-         * resource_type = "SLS_ControlPlane"
-         * }
-         * // delete PrivateZone resources created by the cluster
-         * delete_options {
-         * delete_mode = "delete"
-         * resource_type = "PrivateZone"
-         * }
-         * ```
          */
         resourceType?: pulumi.Input<string | undefined>;
     }
@@ -8370,14 +9546,6 @@ export namespace cs {
          * Maintenance cycle, you can set the values from Monday to Sunday, separated by commas when the values are multiple. The default is Thursday.
          *
          * for example:
-         * ```
-         * maintenance_window {
-         * enable            = true
-         * maintenance_time  = "2024-10-15T12:31:00.000+08:00"
-         * duration          = "3h"
-         * weekly_period     = "Monday,Friday"
-         * }
-         * ```
          */
         weeklyPeriod?: pulumi.Input<string | undefined>;
     }
@@ -8394,37 +9562,29 @@ export namespace cs {
          * The automatic cluster upgrade channel. Valid values: `patch`, `stable`, `rapid`.
          *
          * for example:
-         * ```
-         * operation_policy {
-         * cluster_auto_upgrade {
-         * enabled = true
-         * channel = "stable"
-         * }
-         * }
-         * ```
          */
         channel?: pulumi.Input<string | undefined>;
         /**
-         * Whether the RRSA feature has been enabled.
+         * (Bool) Whether the RRSA feature has been enabled.
          */
         enabled?: pulumi.Input<boolean | undefined>;
     }
 
     export interface ServerlessKubernetesRrsaMetadata {
         /**
-         * Whether the RRSA feature has been enabled.
+         * (Bool) Whether the RRSA feature has been enabled.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * The arn of OIDC provider that was registered in RAM.
+         * (String) The arn of OIDC provider that was registered in RAM.
          */
         ramOidcProviderArn?: pulumi.Input<string | undefined>;
         /**
-         * The name of OIDC Provider that was registered in RAM.
+         * (String) The name of OIDC Provider that was registered in RAM.
          */
         ramOidcProviderName?: pulumi.Input<string | undefined>;
         /**
-         * The issuer URL of RRSA OIDC Token.
+         * (String) The issuer URL of RRSA OIDC Token.
          */
         rrsaOidcIssuerUrl?: pulumi.Input<string | undefined>;
     }
@@ -8479,7 +9639,7 @@ export namespace dataworks {
 
     export interface DiAlarmRuleNotificationSettingsNotificationReceiver {
         /**
-         * The type of the receiver. Valid values: AliyunUid/DingToken/FeishuToken/WebHookUrl.
+         * The type of the receiver. Valid values: `AliyunUid`/`DingToken`/`FeishuToken`/`WebHookUrl`.
          */
         receiverType?: pulumi.Input<string | undefined>;
         /**
@@ -8705,11 +9865,11 @@ export namespace dataworks {
     export interface DiJobTableMappingSourceObjectSelectionRule {
         action?: pulumi.Input<string | undefined>;
         /**
-         * Expression, such as mysql_table_1
+         * Expression, such as `mysqlTable1`
          */
         expression?: pulumi.Input<string | undefined>;
         /**
-         * Expression type, value range: Exact/Regex
+         * Expression type. Valid values: `Exact`.
          */
         expressionType?: pulumi.Input<string | undefined>;
         /**
@@ -8792,11 +9952,11 @@ export namespace dataworks {
          */
         code?: pulumi.Input<string | undefined>;
         /**
-         * project role name
+         * (String) project role name
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * project role type
+         * (String) project role type
          */
         type?: pulumi.Input<string | undefined>;
     }
@@ -8827,7 +9987,7 @@ export namespace dcdn {
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * The priority of the origin if multiple origins are specified. Default to `20`.
+         * The priority of the origin if multiple origins are specified. Default to `20`. Valid values: `20`, `30`.
          */
         priority?: pulumi.Input<string | undefined>;
         /**
@@ -8842,147 +10002,147 @@ export namespace dcdn {
 
     export interface ErEnvConf {
         /**
-         * The configuration of a presetCanaryAnhui environment. See `staging` below.
+         * The configuration of a presetCanaryAnhui environment. See `presetCanaryAnhui` below.
          */
         presetCanaryAnhui?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryAnhui | undefined>;
         /**
-         * The configuration of a presetCanaryBeijing environment. See `staging` below.
+         * The configuration of a presetCanaryBeijing environment. See `presetCanaryBeijing` below.
          */
         presetCanaryBeijing?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryBeijing | undefined>;
         /**
-         * The configuration of a presetCanaryChongqing environment. See `staging` below.
+         * The configuration of a presetCanaryChongqing environment. See `presetCanaryChongqing` below.
          */
         presetCanaryChongqing?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryChongqing | undefined>;
         /**
-         * The configuration of a presetCanaryFujian environment. See `staging` below.
+         * The configuration of a presetCanaryFujian environment. See `presetCanaryFujian` below.
          */
         presetCanaryFujian?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryFujian | undefined>;
         /**
-         * The configuration of a presetCanaryGansu environment. See `staging` below.
+         * The configuration of a presetCanaryGansu environment. See `presetCanaryGansu` below.
          */
         presetCanaryGansu?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryGansu | undefined>;
         /**
-         * The configuration of a presetCanaryGuangdong environment. See `staging` below.
+         * The configuration of a presetCanaryGuangdong environment. See `presetCanaryGuangdong` below.
          */
         presetCanaryGuangdong?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryGuangdong | undefined>;
         /**
-         * The configuration of a presetCanaryGuangxi environment. See `staging` below.
+         * The configuration of a presetCanaryGuangxi environment. See `presetCanaryGuangxi` below.
          */
         presetCanaryGuangxi?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryGuangxi | undefined>;
         /**
-         * The configuration of a presetCanaryGuizhou environment. See `staging` below.
+         * The configuration of a presetCanaryGuizhou environment. See `presetCanaryGuizhou` below.
          */
         presetCanaryGuizhou?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryGuizhou | undefined>;
         /**
-         * The configuration of a presetCanaryHainan environment. See `staging` below.
+         * The configuration of a presetCanaryHainan environment. See `presetCanaryHainan` below.
          */
         presetCanaryHainan?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryHainan | undefined>;
         /**
-         * The configuration of a presetCanaryHebei environment. See `staging` below.
+         * The configuration of a presetCanaryHebei environment. See `presetCanaryHebei` below.
          */
         presetCanaryHebei?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryHebei | undefined>;
         /**
-         * The configuration of a presetCanaryHeilongjiang environment. See `staging` below.
+         * The configuration of a presetCanaryHeilongjiang environment. See `presetCanaryHeilongjiang` below.
          */
         presetCanaryHeilongjiang?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryHeilongjiang | undefined>;
         /**
-         * The configuration of a presetCanaryHenan environment. See `staging` below.
+         * The configuration of a presetCanaryHenan environment. See `presetCanaryHenan` below.
          */
         presetCanaryHenan?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryHenan | undefined>;
         /**
-         * The configuration of a presetCanaryHongKong environment. See `staging` below.
+         * The configuration of a presetCanaryHongKong environment. See `presetCanaryHongKong` below.
          */
         presetCanaryHongKong?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryHongKong | undefined>;
         /**
-         * The configuration of a presetCanaryHubei environment. See `staging` below.
+         * The configuration of a presetCanaryHubei environment. See `presetCanaryHubei` below.
          */
         presetCanaryHubei?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryHubei | undefined>;
         /**
-         * The configuration of a presetCanaryHunan environment. See `staging` below.
+         * The configuration of a presetCanaryHunan environment. See `presetCanaryHunan` below.
          */
         presetCanaryHunan?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryHunan | undefined>;
         /**
-         * The configuration of a presetCanaryJiangsu environment. See `staging` below.
+         * The configuration of a presetCanaryJiangsu environment. See `presetCanaryJiangsu` below.
          */
         presetCanaryJiangsu?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryJiangsu | undefined>;
         /**
-         * The configuration of a presetCanaryJiangxi environment. See `staging` below.
+         * The configuration of a presetCanaryJiangxi environment. See `presetCanaryJiangxi` below.
          */
         presetCanaryJiangxi?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryJiangxi | undefined>;
         /**
-         * The configuration of a presetCanaryJilin environment. See `staging` below.
+         * The configuration of a presetCanaryJilin environment. See `presetCanaryJilin` below.
          */
         presetCanaryJilin?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryJilin | undefined>;
         /**
-         * The configuration of a presetCanaryLiaoning environment. See `staging` below.
+         * The configuration of a presetCanaryLiaoning environment. See `presetCanaryLiaoning` below.
          */
         presetCanaryLiaoning?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryLiaoning | undefined>;
         /**
-         * The configuration of a presetCanaryMacau environment. See `staging` below.
+         * The configuration of a presetCanaryMacau environment. See `presetCanaryMacau` below.
          */
         presetCanaryMacau?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryMacau | undefined>;
         /**
-         * The configuration of a presetCanaryNeimenggu environment. See `staging` below.
+         * The configuration of a presetCanaryNeimenggu environment. See `presetCanaryNeimenggu` below.
          */
         presetCanaryNeimenggu?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryNeimenggu | undefined>;
         /**
-         * The configuration of a presetCanaryNingxia environment. See `staging` below.
+         * The configuration of a presetCanaryNingxia environment. See `presetCanaryNingxia` below.
          */
         presetCanaryNingxia?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryNingxia | undefined>;
         /**
-         * The configuration of a presetCanaryOverseas environment. See `staging` below.
+         * The configuration of a presetCanaryOverseas environment. See `presetCanaryOverseas` below.
          */
         presetCanaryOverseas?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryOverseas | undefined>;
         /**
-         * The configuration of a presetCanaryQinghai environment. See `staging` below.
+         * The configuration of a presetCanaryQinghai environment. See `presetCanaryQinghai` below.
          */
         presetCanaryQinghai?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryQinghai | undefined>;
         /**
-         * The configuration of a presetCanaryShaanxi environment. See `staging` below.
+         * The configuration of a presetCanaryShaanxi environment. See `presetCanaryShaanxi` below.
          */
         presetCanaryShaanxi?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryShaanxi | undefined>;
         /**
-         * The configuration of a presetCanaryShandong environment. See `staging` below.
+         * The configuration of a presetCanaryShandong environment. See `presetCanaryShandong` below.
          */
         presetCanaryShandong?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryShandong | undefined>;
         /**
-         * The configuration of a presetCanaryShanghai environment. See `staging` below.
+         * The configuration of a presetCanaryShanghai environment. See `presetCanaryShanghai` below.
          */
         presetCanaryShanghai?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryShanghai | undefined>;
         /**
-         * The configuration of a presetCanaryShanxi environment. See `staging` below.
+         * The configuration of a presetCanaryShanxi environment. See `presetCanaryShanxi` below.
          */
         presetCanaryShanxi?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryShanxi | undefined>;
         /**
-         * The configuration of a presetCanarySichuan environment. See `staging` below.
+         * The configuration of a presetCanarySichuan environment. See `presetCanarySichuan` below.
          */
         presetCanarySichuan?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanarySichuan | undefined>;
         /**
-         * The configuration of a presetCanaryTaiwan environment. See `staging` below.
+         * The configuration of a presetCanaryTaiwan environment. See `presetCanaryTaiwan` below.
          */
         presetCanaryTaiwan?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryTaiwan | undefined>;
         /**
-         * The configuration of a presetCanaryTianjin environment. See `staging` below.
+         * The configuration of a presetCanaryTianjin environment. See `presetCanaryTianjin` below.
          */
         presetCanaryTianjin?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryTianjin | undefined>;
         /**
-         * The configuration of a presetCanaryXinjiang environment. See `staging` below.
+         * The configuration of a presetCanaryXinjiang environment. See `presetCanaryXinjiang` below.
          */
         presetCanaryXinjiang?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryXinjiang | undefined>;
         /**
-         * The configuration of a presetCanaryXizang environment. See `staging` below.
+         * The configuration of a presetCanaryXizang environment. See `presetCanaryXizang` below.
          */
         presetCanaryXizang?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryXizang | undefined>;
         /**
-         * The configuration of a presetCanaryYunnan environment. See `staging` below.
+         * The configuration of a presetCanaryYunnan environment. See `presetCanaryYunnan` below.
          */
         presetCanaryYunnan?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryYunnan | undefined>;
         /**
-         * The configuration of a presetCanaryZhejiang environment. See `staging` below.
+         * The configuration of a presetCanaryZhejiang environment. See `presetCanaryZhejiang` below.
          */
         presetCanaryZhejiang?: pulumi.Input<inputs.dcdn.ErEnvConfPresetCanaryZhejiang | undefined>;
         /**
-         * The configuration of a production environment. See `staging` below.
+         * The configuration of a production environment. See `production` below.
          */
         production?: pulumi.Input<inputs.dcdn.ErEnvConfProduction | undefined>;
         /**
@@ -9560,7 +10720,7 @@ export namespace dcdn {
          */
         priority: pulumi.Input<string>;
         /**
-         * The type of the origin server. Valid values: `ipaddr`, `domain`, `oss`.
+         * The type of the origin server. Valid values: `domain`, `ipaddr`.
          */
         type: pulumi.Input<string>;
         /**
@@ -9602,15 +10762,15 @@ export namespace dcdn {
          */
         subKey?: pulumi.Input<string | undefined>;
         /**
-         * The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported.
+         * The statistical field for frequency control. Currently, `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session` is supported. Valid values: `IP`, `Header`, `Query String Parameter`, `Cookie Name`, `Session`.
          */
         target?: pulumi.Input<string | undefined>;
         /**
-         * The trigger threshold of rate limiting. Valid values: 2 to 500000. Unit: requests.
+         * The trigger threshold of rate limiting. Valid values: `2` to `500000`. Unit: requests.
          */
         threshold?: pulumi.Input<number | undefined>;
         /**
-         * The validity period of the blacklist. Valid values: 60 to 86400. Unit: seconds.
+         * The validity period of the blacklist. Valid values: `60` to `86400`. Unit: seconds.
          */
         ttl?: pulumi.Input<number | undefined>;
     }
@@ -9621,11 +10781,11 @@ export namespace dcdn {
          */
         code?: pulumi.Input<string | undefined>;
         /**
-         * The number of times that the HTTP status code that was returned. Valid values: 2 to 50000. You can configure only one of the `ratio` and `count` fields.
+         * The number of times that the HTTP status code that was returned. Valid values: `2` to `50000`. You can configure only one of the `ratio` and `count` fields.
          */
         count?: pulumi.Input<number | undefined>;
         /**
-         * The percentage of HTTP status codes. Valid values: 1 to 100. You can configure only one of the `ratio` and `count` fields.
+         * The percentage of HTTP status codes. Valid values: `1` to `100`. You can configure only one of the `ratio` and `count` fields.
          */
         ratio?: pulumi.Input<number | undefined>;
     }
@@ -9654,7 +10814,7 @@ export namespace ddos {
          */
         fingerPrintRuleLists?: pulumi.Input<pulumi.Input<inputs.ddos.BgpPolicyContentFingerPrintRuleList>[] | undefined>;
         /**
-         * Smart mode. Valid values: weak, hard, and default.
+         * Smart mode. Valid values: `weak`, `hard`, and `default`.
          */
         intelligenceLevel?: pulumi.Input<string | undefined>;
         /**
@@ -9721,7 +10881,7 @@ export namespace ddos {
          */
         offset?: pulumi.Input<number | undefined>;
         /**
-         * Load match, hexadecimal string; Similar to 'abcd'.
+         * Load match, hexadecimal string; Similar to `abcd`.
          */
         payloadBytes?: pulumi.Input<string | undefined>;
         /**
@@ -9748,7 +10908,7 @@ export namespace ddos {
 
     export interface BgpPolicyContentLayer4RuleList {
         /**
-         * 1 for observation 2 for blocking.
+         * The action of the layer 4 rule. Valid values: `observe` and `block`.
          */
         action: pulumi.Input<string>;
         /**
@@ -9841,7 +11001,7 @@ export namespace ddos {
          */
         exceedLimitTimes: pulumi.Input<number>;
         /**
-         * Type
+         * The type of the policy, for example `l4`.
          */
         type: pulumi.Input<number>;
     }
@@ -10013,7 +11173,9 @@ export namespace ddos {
          */
         priority?: pulumi.Input<number | undefined>;
         /**
-         * The region where the interaction resource that is used in the scheduling rule is deployed. **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
+         * The region where the interaction resource that is used in the scheduling rule is deployed.
+         *
+         * > **NOTE:** This parameter is returned only if the RuleType parameter is set to 2.
          */
         regionId?: pulumi.Input<string | undefined>;
         /**
@@ -10047,11 +11209,11 @@ export namespace dds {
 export namespace dfs {
     export interface VscMountPointInstance {
         /**
-         * The ID of the ECS instance to which the HDFS file system is mounted.
+         * (String) The ID of the ECS instance to which the HDFS file system is mounted.
          */
         instanceId?: pulumi.Input<string | undefined>;
         /**
-         * The status of the ECS instance on which the HDFS file system is mounted.
+         * (String) The status of the ECS instance on which the HDFS file system is mounted.
          */
         status?: pulumi.Input<string | undefined>;
         /**
@@ -10062,21 +11224,130 @@ export namespace dfs {
 
     export interface VscMountPointInstanceVsc {
         /**
-         * VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+         * (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
          */
         vscId?: pulumi.Input<string | undefined>;
         /**
-         * VSC Mount status.
+         * (String) VSC Mount status.
          */
         vscStatus?: pulumi.Input<string | undefined>;
         /**
-         * The VSC type.
+         * (String) The VSC type.
          */
         vscType?: pulumi.Input<string | undefined>;
     }
 }
 
 export namespace directmail {
+    export interface ConfigSetValidationOption {
+        /**
+         * Whether the address validation feature is enabled. true: enabled (the BASIC_ONLY mode of the ValidateEmail API). false: disabled.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The list of address validation main statuses to block. Before sending, the system pre-validates the recipient address; messages whose validation main status matches this list are rejected. Valid values: `INVALID`, `CATCH_ALL`, `DO_NOT_MAIL`, `UNKNOWN`.
+         */
+        forbiddenStatusLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * The list of address validation sub-statuses to block, providing finer-grained interception control than the main statuses. Takes effect as a union with ForbiddenStatusList (a hit in either list blocks the message). Valid values: `NO_DNS_ENTRIES`, `MISSPELLED`, `DOES_NOT_ACCEPT_MAIL`, `MAILBOX_NOT_EXISTS`, `SYSTEM_ERROR`, `MX_FORWARD`, `SYNTAX_INVALID`, `ROLE_ACCOUNT`, `SMTP_CONNECT_FAILED`, `DISABLED`, `UNSPECIFIED`, `IP_UNROUTABLE`, `GRAY_LIST`, `MAILBOX_FULL`, `DISPOSABLE`, `TIMEOUT_EXCEEDED`.
+         */
+        forbiddenSubStatusLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    }
+
+    export interface DedicatedIpPoolIp {
+        /**
+         * (Computed, String, Available since v2.2.0) The ID of the purchased instance.
+         */
+        id?: pulumi.Input<string | undefined>;
+        /**
+         * (Computed, String, Available since v2.2.0) The IP address.
+         */
+        ip?: pulumi.Input<string | undefined>;
+        /**
+         * (Computed, String, Available since v2.2.0) The zone ID.
+         */
+        zoneId?: pulumi.Input<string | undefined>;
+    }
+
+}
+
+export namespace dlfnext {
+    export interface CatalogTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PermissionColumnMasking {
+        /**
+         * The column the masking rule applies to. Each column may appear in at most one rule.
+         */
+        column: pulumi.Input<string>;
+        /**
+         * The masking expression of the column rule, e.g. `CONCAT('***-**-****')`. The API rejects a rule whose expression is empty, so every rule must set it.
+         */
+        expression?: pulumi.Input<string | undefined>;
+        /**
+         * The structured transform of the column rule. The API echoes this form when the mask is a built-in transform; it is optional on input.
+         *
+         * The API requires a non-empty `expression` for every rule; `transform` only carries the structured form of a built-in transform. A rule that sets only `transform` is rejected at plan time (the API answers `Mask expression is empty` for it), so add the `expression` to any rule that previously carried the transform alone.
+         */
+        transform?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PermissionTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+}
+
+export namespace dlfnextvpc {
+    export interface ConfigTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
 }
 
 export namespace dms {
@@ -10124,7 +11395,9 @@ export namespace dns {
          */
         attributeInfo: pulumi.Input<string>;
         /**
-         * The weight of the address. **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
+         * The weight of the address.
+         *
+         * > **NOTE:** The attribute is valid when the attribute `lbaStrategy` is `RATIO`.
          */
         lbaWeight?: pulumi.Input<number | undefined>;
         /**
@@ -10189,6 +11462,21 @@ export namespace drds {
 }
 
 export namespace dts {
+    export interface GadInstanceTimeouts {
+        /**
+         * Maximum retry and wait duration for this operation, for example 10m.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum retry and wait duration for this operation, for example 10m.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * Maximum retry and wait duration for this operation, for example 10m.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
 }
 
 export namespace eais {
@@ -10205,6 +11493,21 @@ export namespace eais {
 }
 
 export namespace ebs {
+    export interface DiskPoolTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface EnterpriseSnapshotPolicyCrossRegionCopyInfo {
         /**
          * Enable Snapshot replication.
@@ -10299,7 +11602,17 @@ export namespace ecddesktop {
 export namespace eci {
     export interface ContainerGroupAcrRegistryInfo {
         /**
-         * The domain name of the ACR Enterprise Edition instance. Defaults to all domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
+         * The ARN of a RAM role in the account that owns the container group. ECI assumes this role to obtain the image pull credential. On its own, it restricts which role ECI uses to pull images from an ACR Personal Edition instance, or from an ACR Enterprise Edition instance through its default domain, in the same account. To pull from an ACR Enterprise Edition instance in another account, set it together with `arnUser`. The role must trust `eci.aliyuncs.com` and be granted `AliyunSTSAssumeRoleAccess`. The value can be built with the provider-defined function `arnBuild`, for example `provider::alicloud::arn_build("ram", "", "<account-id>", "role/<role-name>")`.
+         */
+        arnService?: pulumi.Input<string | undefined>;
+        /**
+         * The ARN of a RAM role in the account that owns the ACR Enterprise Edition instance, used for cross-account image pulling. It must be set together with `arnService`. The role must trust the role specified by `arnService` and be granted image pull permissions on the instance, for example `cr:GetAuthorizationToken` and `cr:PullRepository` (the official example grants `AliyunContainerRegistryFullAccess`). When the instance is accessed through a custom domain, `instanceId` is required.
+         *
+         * > **NOTE:** `arnService` and `arnUser` are create-time inputs. They are retained in Terraform state after creation, but cannot be retrieved from an existing container group during import. Configuring them after import requires replacement of the container group. Review the plan before applying configuration to an imported group.
+         */
+        arnUser?: pulumi.Input<string | undefined>;
+        /**
+         * The domain name of the ACR Enterprise Edition instance. Defaults to `all` domain names of the corresponding instance. Support specifying individual domain names, multiple separated by half comma.
          */
         domains?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -10687,6 +12000,7 @@ export namespace eci {
     export interface ContainerGroupVolume {
         /**
          * The paths of the ConfigFile volume. See `configFileVolumeConfigFileToPaths` below.
+         *
          * > **NOTE:** Every volumes mounted must have `name` and `type` attributes.
          */
         configFileVolumeConfigFileToPaths?: pulumi.Input<pulumi.Input<inputs.eci.ContainerGroupVolumeConfigFileVolumeConfigFileToPath>[] | undefined>;
@@ -10756,8 +12070,17 @@ export namespace eci {
     }
 
     export interface OpenApiImageCacheImageRegistryCredential {
+        /**
+         * The password of the Image Registry.
+         */
         password?: pulumi.Input<string | undefined>;
+        /**
+         * The address of Image Registry without `http://` or `https://`.
+         */
         server?: pulumi.Input<string | undefined>;
+        /**
+         * The user name of Image Registry.
+         */
         userName?: pulumi.Input<string | undefined>;
     }
 
@@ -10828,13 +12151,28 @@ export namespace ecs {
 
     export interface DedicatedHostNetworkAttribute {
         /**
-         * The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: 15 to 310.
+         * The timeout period for a UDP session between Server Load Balancer (SLB) and the dedicated host. Unit: seconds. Valid values: `15` to `310`.
          */
         slbUdpTimeout?: pulumi.Input<number | undefined>;
         /**
-         * The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: 15 to 310.
+         * The timeout period for a UDP session between a user and an Alibaba Cloud service on the dedicated host. Unit: seconds. Valid values: `15` to `310`.
          */
         udpTimeout?: pulumi.Input<number | undefined>;
+    }
+
+    export interface DiagnosticReportTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
     }
 
     export interface EcsInstanceSetDataDisk {
@@ -10843,7 +12181,7 @@ export namespace ecs {
          */
         autoSnapshotPolicyId?: pulumi.Input<string | undefined>;
         /**
-         * The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+         * The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
          */
         diskCategory?: pulumi.Input<string | undefined>;
         /**
@@ -10974,11 +12312,19 @@ export namespace ecs {
          */
         description?: pulumi.Input<string | undefined>;
         /**
+         * The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+         */
+        instanceType?: pulumi.Input<string | undefined>;
+        /**
          * The ENI name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The primary private IP address of the ENI.
+         * The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+         */
+        networkInterfaceTrafficMode?: pulumi.Input<string | undefined>;
+        /**
+         * The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
          */
         primaryIp?: pulumi.Input<string | undefined>;
         /**
@@ -10989,6 +12335,19 @@ export namespace ecs {
          * The VSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
          */
         vswitchId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface EcsLaunchTemplateSecurityOptions {
+        /**
+         * Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+         *
+         * > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+         */
+        enableSecureBoot?: pulumi.Input<boolean | undefined>;
+        /**
+         * The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+         */
+        trustedSystemMode?: pulumi.Input<string | undefined>;
     }
 
     export interface EcsLaunchTemplateSystemDisk {
@@ -11047,6 +12406,28 @@ export namespace ecs {
         description?: pulumi.Input<string | undefined>;
     }
 
+    export interface ElasticityAssuranceRecurrenceRule {
+        /**
+         * The time when the time-division elasticity assurance ends. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+         */
+        endHour?: pulumi.Input<number | undefined>;
+        /**
+         * The policy type of the recurrence rule. Valid values: `Daily`, `Weekly`, `Monthly`. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+         */
+        recurrenceType?: pulumi.Input<string | undefined>;
+        /**
+         * The value on which the recurrence rule is executed.
+         * - When `recurrenceType` is set to `Daily`, only one value can be specified. Valid values: `1-31`. The value indicates the interval in days at which the rule is executed.
+         * - When `recurrenceType` is set to `Weekly`, multiple values can be specified and must be separated by commas (`,`). Valid values: `0`, `1`, `2`, `3`, `4`, `5`, `6`, which indicate Sunday, Monday, Tuesday, Wednesday, Thursday, Friday, and Saturday in sequence. For example, `1,2` indicates that the rule is executed on Monday and Tuesday.
+         * - When `recurrenceType` is set to `Monthly`, the format is `A-B`. Valid values of A and B: `1-31`, and B must be greater than or equal to A. For example, `1-5` indicates that the rule is executed from the 1st to the 5th day of each month. **NOTE:** You must specify both `recurrenceType` and `recurrenceValue`.
+         */
+        recurrenceValue?: pulumi.Input<string | undefined>;
+        /**
+         * The time when the time-division elasticity assurance takes effect. The value must be on the hour. Valid values: `0-24`. **NOTE:** You must specify both `startHour` and `endHour`, and the difference between them must be at least `4` hours.
+         */
+        startHour?: pulumi.Input<number | undefined>;
+    }
+
     export interface GetDedicatedHostsOperationLock {
         /**
          * The reason why the dedicated host resource is locked.
@@ -11062,10 +12443,16 @@ export namespace ecs {
     }
 
     export interface GetDisksOperationLock {
+        /**
+         * The reason of the operation lock.
+         */
         lockReason?: string;
     }
 
     export interface GetDisksOperationLockArgs {
+        /**
+         * The reason of the operation lock.
+         */
         lockReason?: pulumi.Input<string | undefined>;
     }
 
@@ -11083,6 +12470,20 @@ export namespace ecs {
         lockReason?: pulumi.Input<string | undefined>;
     }
 
+    export interface GetPlanMaintenanceWindowsTimeouts {
+        /**
+         * The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+         */
+        read?: string;
+    }
+
+    export interface GetPlanMaintenanceWindowsTimeoutsArgs {
+        /**
+         * The total Read operation budget, including retries and every DescribePlanMaintenanceWindows page, as a Go duration string. Defaults to 1m when omitted.
+         */
+        read?: pulumi.Input<string | undefined>;
+    }
+
     export interface ImageDiskDeviceMapping {
         /**
          * The device name of disk N in the custom image. Valid values:
@@ -11097,30 +12498,30 @@ export namespace ecs {
          */
         diskType?: pulumi.Input<string | undefined>;
         /**
-         * Image format.
+         * (String) Image format.
          */
         format?: pulumi.Input<string | undefined>;
         /**
-         * Import the bucket of the OSS to which the image belongs.
+         * (String) Import the bucket of the OSS to which the image belongs.
          */
         importOssBucket?: pulumi.Input<string | undefined>;
         /**
-         * Import the object of the OSS to which the image file belongs.
+         * (String) Import the object of the OSS to which the image file belongs.
          */
         importOssObject?: pulumi.Input<string | undefined>;
         /**
-         * Copy the progress of the task.
+         * (String) Copy the progress of the task.
          */
         progress?: pulumi.Input<string | undefined>;
         /**
-         * For an image being replicated, return the remaining time of the replication task, in seconds.
+         * (Int) For an image being replicated, return the remaining time of the replication task, in seconds.
          */
         remainTime?: pulumi.Input<number | undefined>;
         /**
          * The size of disk N in the custom image. Unit: GiB. The valid values and default value of DiskDeviceMapping.N.Size vary based on the value of DiskDeviceMapping.N.SnapshotId.
          * - If no corresponding snapshot IDs are specified in the value of DiskDeviceMapping.N.SnapshotId, DiskDeviceMapping.N.Size has the following valid values and default values:
-         * *   For basic disks, the valid values range from 5 to 2000, and the default value is 5.
-         * *   For other disks, the valid values range from 20 to 32768, and the default value is 20.
+         * * For basic disks, the valid values range from 5 to 2000, and the default value is 5.
+         * * For other disks, the valid values range from 20 to 32768, and the default value is 20.
          * - If a corresponding snapshot ID is specified in the value of DiskDeviceMapping.N.SnapshotId, the value of DiskDeviceMapping.N.Size must be greater than or equal to the size of the specified snapshot. The default value of DiskDeviceMapping.N.Size is the size of the specified snapshot.
          */
         size?: pulumi.Input<number | undefined>;
@@ -11200,11 +12601,11 @@ export namespace ecs {
          */
         burstingEnabled?: pulumi.Input<boolean | undefined>;
         /**
-         * The category of the disk. Default value: `cloudEfficiency`. Valid values:
+         * The category of the disk. Defaults to `cloudEfficiency`. Valid values:
          */
         category?: pulumi.Input<string | undefined>;
         /**
-         * Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloudSsd disk. If the category of this data disk was ephemeral_ssd, please don't set this param. Default value: `true`.
+         * Delete this data disk when the instance is destroyed. It only works on cloud, `cloudEfficiency`, `cloudEssd`, `cloudSsd` disk. If the category of this data disk was `ephemeralSsd`, please don't set this param. Default value: `true`.
          */
         deleteWithInstance?: pulumi.Input<boolean | undefined>;
         /**
@@ -11273,7 +12674,7 @@ export namespace ecs {
         startTime?: pulumi.Input<string | undefined>;
     }
 
-    export interface InstanceNetworkInterfaces {
+    export interface InstanceNetworkInterface {
         /**
          * The index of the network card for Secondary ENI.
          */
@@ -11308,70 +12709,77 @@ export namespace ecs {
 
     export interface LaunchTemplateDataDisk {
         /**
-         * The category of the disk:
-         * - cloud: Basic cloud disk.
-         * - cloud_efficiency: Ultra cloud disk.
-         * - cloud_ssd: SSD cloud Disks.
-         * - ephemeral_ssd: local SSD Disks
-         * - cloud_essd: ESSD cloud Disks.
-         *
-         * Default to `cloudEfficiency`.
+         * The category of the disk.
          */
         category?: pulumi.Input<string | undefined>;
         /**
-         * Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-         *
-         * Default to true
+         * Delete this data disk when the instance is destroyed. Default to `true`.
          */
         deleteWithInstance?: pulumi.Input<boolean | undefined>;
         /**
          * The description of the data disk.
          */
         description?: pulumi.Input<string | undefined>;
+        /**
+         * The mount point of the data disk.
+         */
         device?: pulumi.Input<string | undefined>;
         /**
-         * Encrypted the data in this disk.
-         *
-         * Default to false
+         * Encrypted the data in this disk. Default to `false`.
          */
         encrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * The ID of the KMS key used for the data disk.
+         */
         kmsKeyId?: pulumi.Input<string | undefined>;
         /**
          * The name of the data disk.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * The performance level of the ESSD used as the data disk.
+         */
         performanceLevel?: pulumi.Input<string | undefined>;
         /**
          * The size of the data disk.
-         * - cloud：[5, 2000]
-         * - cloud_efficiency：[20, 32768]
-         * - cloud_ssd：[20, 32768]
-         * - cloud_essd：[20, 32768]
-         * - ephemeral_ssd: [5, 800]
          */
         size?: pulumi.Input<number | undefined>;
         /**
-         * The snapshot ID used to initialize the data disk. If the size specified by snapshot is greater that the size of the disk, use the size specified by snapshot as the size of the data disk.
+         * The snapshot ID used to initialize the data disk.
          */
         snapshotId?: pulumi.Input<string | undefined>;
     }
 
     export interface LaunchTemplateImageOptions {
+        /**
+         * Whether the instance that uses the image supports logons of the ecs-user user.
+         */
         loginAsNonRoot?: pulumi.Input<boolean | undefined>;
     }
 
     export interface LaunchTemplateNetworkInterfaces {
+        /**
+         * Whether to release the ENI when the instance is released.
+         */
         deleteOnRelease?: pulumi.Input<boolean | undefined>;
         /**
          * The ENI description.
          */
         description?: pulumi.Input<string | undefined>;
         /**
+         * The type of the ENI. Valid values: `Primary`, `Secondary`. If omitted, the parameter is not sent and the server default `Secondary` applies. Ordinary refreshes read this value into state only when it is already managed; import restores the public remote value. When it is `Primary`, set `securityGroupId` and `vswitchId` for the ENI and do not set top-level `securityGroupId`, `securityGroupIds`, or `vswitchId`.
+         */
+        instanceType?: pulumi.Input<string | undefined>;
+        /**
          * ENI name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The primary private IP address of the ENI.
+         * The communication mode of the primary ENI. Valid values: `Standard`, `HighPerformance`. Applies only to the primary ENI. The provider sends this parameter only when it is configured. Ordinary refreshes read it into state only when it is already managed; import restores the public remote value, and removing it from the configuration clears it on the next update.
+         */
+        networkInterfaceTrafficMode?: pulumi.Input<string | undefined>;
+        /**
+         * The primary private IP address of the ENI. When `instanceType` is `Primary`, this value conflicts with top-level `privateIpAddress`.
          */
         primaryIp?: pulumi.Input<string | undefined>;
         /**
@@ -11384,66 +12792,136 @@ export namespace ecs {
         vswitchId?: pulumi.Input<string | undefined>;
     }
 
+    export interface LaunchTemplateSecurityOptions {
+        /**
+         * Specifies whether to enable UEFI Secure Boot. Valid values: `true`, `false`. Defaults to `false`. The instance type and region must support Secure Boot.
+         *
+         * > **NOTE:** `enableSecureBoot` is create-only: `CreateLaunchTemplate` persists `SecurityOptions.EnableSecureBoot` for the initial version, but `CreateLaunchTemplateVersion` does not persist it, and `DescribeLaunchTemplateVersions` does not return it. Changing or removing `enableSecureBoot`, or changing any versioned argument while it is `true`, forces the launch template to be replaced so Secure Boot is preserved; while `enableSecureBoot` is `false` or unset, updates create a new version in place. When a versioned argument's new value is not yet known at plan time while `enableSecureBoot` stays `true`, a whole-template replacement lets `CreateLaunchTemplate` resolve the unknown value at apply time. Replacement is selected when another changed versioned argument is already fully known, when the unknown argument is non-nested and already has a known old value, or when any other `ForceNew` change already replaces the template. If none of these conditions applies, an unknown value that starts from an empty value or belongs to a nested block is rejected at plan time, including when only a sibling inside the same nested block has a known change (a nested block with any unknown value is treated as unknown). When the planned configuration disables or removes `enableSecureBoot`, the template is replaced and versioned arguments with unknown values remain plannable. A planned `securityOptions` block that is not yet fully known at plan time is rejected when the plan would otherwise be an in-place version update and the planned `enableSecureBoot` is `true` or not yet known (the block or `enableSecureBoot` itself is not yet known), because an update cannot persist `SecurityOptions.EnableSecureBoot`; when `enableSecureBoot` is `false` or unset and only other values are not yet known, the plan stays in place, and when another `ForceNew` change (or enabling `enableSecureBoot` itself) already turns the plan into a whole-template replacement, unknown `securityOptions` values are allowed and resolved by `CreateLaunchTemplate` at apply time. When the old state has `enableSecureBoot = true`, a known change to another versioned argument also forces replacement if the planned `securityOptions` block or its boolean value is unknown, because resolving the unknown value to either `true` or `false` requires replacement. Because the API does not return this value, read-back cannot detect out-of-band changes to it: when a later version exists (`latestVersionNumber` is greater than `1`), the provider reports `false` so the loss shows up as drift. Importing a template cannot restore this value; setting `enableSecureBoot` again after import forces the launch template to be replaced.
+         */
+        enableSecureBoot?: pulumi.Input<boolean | undefined>;
+        /**
+         * The trusted system mode. Valid values: `vTPM`. Supported for the `g7`, `c7`, `r7`, `g7t`, `c7t`, and `r7t` instance families; set this parameter when creating instances of these instance families. Ordinary refreshes read it back only when `securityOptions` is already managed; import restores the public remote value without restoring the unreadable `enableSecureBoot` value.
+         */
+        trustedSystemMode?: pulumi.Input<string | undefined>;
+    }
+
     export interface LaunchTemplateSystemDisk {
         /**
-         * The category of the disk:
-         * - cloud: Basic cloud disk.
-         * - cloud_efficiency: Ultra cloud disk.
-         * - cloud_ssd: SSD cloud Disks.
-         * - ephemeral_ssd: local SSD Disks
-         * - cloud_essd: ESSD cloud Disks.
-         *
-         * Default to `cloudEfficiency`.
+         * The category of the system disk.
          */
         category?: pulumi.Input<string | undefined>;
         /**
-         * Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloudSsd and cloudEssd disk. If the category of this data disk was ephemeral_ssd, please don't set this param.
-         *
-         * Default to true
+         * Whether to release the system disk when the instance is released. Default to `true`.
          */
         deleteWithInstance?: pulumi.Input<boolean | undefined>;
         /**
-         * Description of instance launch template version 1. It can be [2, 256] characters in length. It cannot start with "http://" or "https://". The default value is null.
+         * System disk description.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * Encrypted the data in this disk.
-         *
-         * Default to false
+         * Whether the system disk is encrypted.
          */
         encrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * The Iops.
+         */
         iops?: pulumi.Input<string | undefined>;
+        /**
+         * The ID of the KMS key to use for the system disk.
+         */
         kmsKeyId?: pulumi.Input<string | undefined>;
         /**
-         * Instance launch template name. Can contain [2, 128] characters in length. It must start with an English letter or Chinese, can contain numbers, periods (.), colons (:), underscores (_), and hyphens (-). It cannot start with "http://" or "https://".
+         * System disk name.
          */
         name?: pulumi.Input<string | undefined>;
+        /**
+         * The performance level of the ESSD used as the system disk.
+         */
         performanceLevel?: pulumi.Input<string | undefined>;
         /**
-         * The size of the data disk.
-         * - cloud：[5, 2000]
-         * - cloud_efficiency：[20, 32768]
-         * - cloud_ssd：[20, 32768]
-         * - cloud_essd：[20, 32768]
-         * - ephemeral_ssd: [5, 800]
+         * Size of the system disk, measured in GB.
          */
         size?: pulumi.Input<number | undefined>;
     }
 
+    export interface PlanMaintenanceWindowTag {
+        /**
+         * The key of the tag used to filter the target resources.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The value of the tag used to filter the target resources.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface PlanMaintenanceWindowTimePeriod {
+        /**
+         * The period unit of the window. Valid values: `Daily`, `Weekly`.
+         */
+        periodUnit: pulumi.Input<string>;
+        /**
+         * The time ranges in which the window takes effect within the period. See `rangeList` below.
+         */
+        rangeLists: pulumi.Input<pulumi.Input<inputs.ecs.PlanMaintenanceWindowTimePeriodRangeList>[]>;
+    }
+
+    export interface PlanMaintenanceWindowTimePeriodRangeList {
+        /**
+         * The end time of the window (UTC), in the same format as `startTime`. Each range must span at least 2 hours; 1-hour ranges are rejected.
+         */
+        endTime: pulumi.Input<string>;
+        /**
+         * The start time of the window (UTC). `Weekly` format: `Monday,22:00` (weekday substitutable, `Sunday` included); `Daily` format: `22:00`. Hours: `00`-`23`; minutes: only `00` is supported.
+         */
+        startTime: pulumi.Input<string>;
+    }
+
+    export interface PlanMaintenanceWindowTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface ReservedInstanceOperationLock {
         /**
-         * The reason why the reserved instance was locked.
+         * (String) The reason why the reserved instance was locked.
          */
         lockReason?: pulumi.Input<string | undefined>;
     }
 
     export interface SnapshotPolicyCopyEncryptionConfiguration {
+        /**
+         * Whether to encrypt the snapshot.
+         */
         encrypted?: pulumi.Input<boolean | undefined>;
+        /**
+         * The KMS key ID used for encryption.
+         */
         kmsKeyId?: pulumi.Input<string | undefined>;
     }
 
     export interface SnapshotPolicyTargetTag {
+        /**
+         * The key of the tag.
+         */
         tagKey?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the tag.
+         */
         tagValue?: pulumi.Input<string | undefined>;
     }
 }
@@ -11459,30 +12937,30 @@ export namespace edas {
          */
         portMappings: pulumi.Input<pulumi.Input<inputs.edas.K8sSlbAttachmentSlbConfigPortMapping>[]>;
         /**
-         * The scheduler policy of SLB configuration, values can be 'rr'(round-robin) or 'wrr'(weighted round-robin).
+         * The scheduler policy of SLB configuration, values can be `rr`(round-robin) or `wrr`(weighted round-robin). Valid values: `rr`, `wrr`.
          */
         scheduler: pulumi.Input<string>;
         /**
-         * The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with 'specification' field.
+         * The ID of your SLB instance, if value is empty which means EDAS will purchase an SLB instance with `specification` field.
          */
         slbId?: pulumi.Input<string | undefined>;
         /**
-         * The instance specification of SLB, values can be found [here](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for 'slb.s1.small'.
+         * The instance specification of SLB, values can be found in [SLB instance specifications](https://www.alibabacloud.com/help/en/server-load-balancer/latest/createloadbalancer-2#t4182.html), empty for `slb.s1.small`.
          */
         specification?: pulumi.Input<string | undefined>;
         /**
-         * The type of SLB instance, values can be 'internet' or 'intranet'.
+         * The type of SLB instance, values can be `internet` or `intranet`. Valid values: `internet`, `intranet`.
          */
         type: pulumi.Input<string>;
     }
 
     export interface K8sSlbAttachmentSlbConfigPortMapping {
         /**
-         * The ID of your tls certification, this is used for 'HTTPS' protocol only.
+         * The ID of your tls certification, this is used for `HTTPS` protocol only.
          */
         certId?: pulumi.Input<string | undefined>;
         /**
-         * The protocol of SLB instance configuration, values can be 'TCP', 'HTTP' or 'HTTPS'.
+         * The protocol of SLB instance configuration, values can be `TCP`, `HTTP` or `HTTPS`. Valid values: `TCP`, `HTTP`, `HTTPS`.
          */
         loadbalancerProtocol: pulumi.Input<string>;
         /**
@@ -11497,7 +12975,7 @@ export namespace edas {
          */
         port: pulumi.Input<number>;
         /**
-         * The protocol of k8s service, values can be 'TCP' or 'UDP'.
+         * The protocol of k8s service, values can be `TCP` or `UDP`. Valid values: `TCP`, `UDP`.
          */
         protocol: pulumi.Input<string>;
         /**
@@ -11517,6 +12995,39 @@ export namespace eds {
          * The value of an attribute id.
          */
         propertyValueId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DesktopDesktopTimer {
+        /**
+         * Whether to allow the end user to configure the scheduled timer task. Default to `false`.
+         */
+        allowClientSetting?: pulumi.Input<boolean | undefined>;
+        /**
+         * The cron expression of the scheduled timer task. The cron expression uses UTC time. For example, to execute at 00:00 Beijing time every day, set the value to `0 0 16 ? * 1,2,3,4,5,6,7`.
+         */
+        cronExpression?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to force the execution of the scheduled timer task.
+         */
+        enforce?: pulumi.Input<boolean | undefined>;
+        /**
+         * The time interval, in minutes.
+         */
+        interval?: pulumi.Input<number | undefined>;
+        /**
+         * The operation type of the scheduled timer task, only valid when `timerType` is `NoConnect`. Valid values: `Hibernate`, `Shutdown`.
+         *
+         * > **NOTE:** `desktopTimers` is a write-only field. Since the DescribeDesktops API does not return timer configurations, Terraform cannot detect drift on this field, and the field is ignored when importing. Removing the block stops Terraform from managing the timers: no update is sent, because `ModifyDesktopTimer` rejects a request that sets neither a timer type nor timer entries, so previously configured timers stay on the cloud desktop.
+         */
+        operationType?: pulumi.Input<string | undefined>;
+        /**
+         * The reset type of the Desktop. Valid values: `RESET_TYPE_BOTH`, `RESET_TYPE_SYSTEM`.
+         */
+        resetType?: pulumi.Input<string | undefined>;
+        /**
+         * The type of the scheduled timer task. Required when a `desktopTimers` block is configured. Valid values: `LoginAutoConnect`, `LogoutShutdown`, `NoConnect`, `NoOperationDisconnect`, `NoOperationReboot`, `NoOperationShutdown`, `TimerBoot`, `TimerReboot`, `TimerReset`, `TimerShutdown`.
+         */
+        timerType?: pulumi.Input<string | undefined>;
     }
 
     export interface EcdPolicyGroupAuthorizeAccessPolicyRule {
@@ -11559,6 +13070,36 @@ export namespace eds {
          * The type of security rules.
          */
         type?: pulumi.Input<string | undefined>;
+    }
+
+    export interface EcdPolicyGroupClientType {
+        /**
+         * The client type. Valid values: `android`, `html5`, `ios`, `macos`, `windows`.
+         */
+        clientType?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to allow the client type to access. Valid values: `off`, `on`.
+         *
+         * > **NOTE:** `clientTypes` manages only the client types listed in the configuration; types that are not listed are not sent to the API and are left to the service. `DescribePolicyGroups` returns every client type, but unconfigured entries are not written back to state, and entries that omit `status` are not read back either, so out-of-band changes to those values are not detected. `pulumi import` does not populate `clientTypes`; apply the configuration again to manage the client types. Removing all `clientTypes` blocks calls `ModifyPolicyGroup` without client-type parameters, which the API treats as allowing every client type.
+         */
+        status?: pulumi.Input<string | undefined>;
+    }
+
+    export interface EcdPolicyGroupDomainResolveRule {
+        /**
+         * The description of the rule.
+         *
+         * > **NOTE:** `domainResolveRule` is effective only when `domainResolveRuleType` is `on`, and at least one rule block is required while the switch is `on`. An `on` switch without rule blocks, rule blocks together with `off`, rule blocks without the switch, and a rule block with an empty `domain` are all rejected at plan time. To remove the domain access control configuration, set `domainResolveRuleType` to `off` and drop the rule blocks in the same apply; `ModifyPolicyGroup` keeps omitted parameters, so dropping the blocks without disabling the switch does not clear the rules already stored on the server.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
+         * The domain. Must be non-empty when a rule block is configured. The domain supports the `*` wildcard, e.g. `*.example.com`.
+         */
+        domain?: pulumi.Input<string | undefined>;
+        /**
+         * The resolve policy. Valid values: `allow`, `block`.
+         */
+        policy?: pulumi.Input<string | undefined>;
     }
 
 }
@@ -11753,9 +13294,21 @@ export namespace eflo {
 
     export interface ClusterNodeGroup {
         /**
+         * Whether to enable file system mounting.
+         */
+        fileSystemMountEnabled?: pulumi.Input<boolean | undefined>;
+        /**
          * System Image ID
          */
         imageId?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the key pair.
+         */
+        keyPairName?: pulumi.Input<string | undefined>;
+        /**
+         * Login Password
+         */
+        loginPassword?: pulumi.Input<string | undefined>;
         /**
          * Model
          */
@@ -11773,9 +13326,21 @@ export namespace eflo {
          */
         nodes?: pulumi.Input<pulumi.Input<inputs.eflo.ClusterNodeGroupNode>[] | undefined>;
         /**
+         * The RAM role name of the node.
+         */
+        ramRoleName?: pulumi.Input<string | undefined>;
+        /**
+         * System disk configuration. See `systemDisk` below.
+         */
+        systemDisk?: pulumi.Input<inputs.eflo.ClusterNodeGroupSystemDisk | undefined>;
+        /**
          * Instance custom data. It needs to be encoded in Base64 mode, and the original data is at most 16KB.
          */
         userData?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to enable GPU splitting.
+         */
+        virtualGpuEnabled?: pulumi.Input<boolean | undefined>;
         /**
          * Zone ID
          */
@@ -11794,6 +13359,21 @@ export namespace eflo {
         nodeId?: pulumi.Input<string | undefined>;
         vpcId?: pulumi.Input<string | undefined>;
         vswitchId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterNodeGroupSystemDisk {
+        /**
+         * The category of the system disk. Valid values: `cloudEssd`.
+         */
+        category?: pulumi.Input<string | undefined>;
+        /**
+         * The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+         */
+        performanceLevel?: pulumi.Input<string | undefined>;
+        /**
+         * The size of the system disk, in GB.
+         */
+        size?: pulumi.Input<number | undefined>;
     }
 
     export interface ExperimentPlanTemplateTemplatePipeline {
@@ -12028,6 +13608,21 @@ export namespace eflo {
         vswitchId?: pulumi.Input<string | undefined>;
     }
 
+    export interface NodeGroupSystemDisk {
+        /**
+         * The category of the system disk. Valid values: `cloudEssd`.
+         */
+        category?: pulumi.Input<string | undefined>;
+        /**
+         * The performance level of the system disk. Valid values: `PL0`, `PL1`, `PL2`, `PL3`.
+         */
+        performanceLevel?: pulumi.Input<string | undefined>;
+        /**
+         * The size of the system disk, in GB.
+         */
+        size?: pulumi.Input<number | undefined>;
+    }
+
     export interface NodeIpAllocationPolicy {
         /**
          * Specify the cluster subnet ID based on the bond name See `bondPolicy` below.
@@ -12211,7 +13806,7 @@ export namespace ehpc {
          */
         volumeMountpoint?: pulumi.Input<string | undefined>;
         /**
-         * The type of the protocol that is used by the additional file system. Valid values: `NFS`, `SMB`. Default value: `NFS`
+         * The type of the protocol that is used by the additional file system. Valid values: `nfs`, `smb`.
          */
         volumeProtocol?: pulumi.Input<string | undefined>;
         /**
@@ -12281,7 +13876,7 @@ export namespace ehpc {
          */
         keyPairName?: pulumi.Input<string | undefined>;
         /**
-         * The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: () ~! @ # $ % ^ & * - = + { } [ ] : ; ',. ? /
+         * The root password of the cluster node. It is 8 to 20 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) ~ ! @ # $ % ^ & * - = + { } [ ] : ; ' , . ? /`.
          */
         password?: pulumi.Input<string | undefined>;
     }
@@ -12350,13 +13945,13 @@ export namespace ehpc {
         duration?: pulumi.Input<number | undefined>;
         enableHt?: pulumi.Input<boolean | undefined>;
         /**
-         * The expiration time of the management node.
+         * (String) The expiration time of the management node.
          */
         expiredTime?: pulumi.Input<string | undefined>;
         imageId?: pulumi.Input<string | undefined>;
         instanceChargeType?: pulumi.Input<string | undefined>;
         /**
-         * The instance ID of the management node.
+         * (String) The instance ID of the management node.
          */
         instanceId?: pulumi.Input<string | undefined>;
         instanceType?: pulumi.Input<string | undefined>;
@@ -12621,7 +14216,7 @@ export namespace elasticsearch {
          */
         disk?: pulumi.Input<number | undefined>;
         /**
-         * Storage type of the node. Only ultra disk (cloud_efficiency) is supported.
+         * Storage type of the node. Only ultra disk (`cloudEfficiency`) is supported. Valid values: `cloudEfficiency`.
          */
         diskType?: pulumi.Input<string | undefined>;
         /**
@@ -12632,7 +14227,7 @@ export namespace elasticsearch {
 
     export interface InstanceDataNodeConfiguration {
         /**
-         * Number of data nodes. Valid values: 2 to 50.
+         * Number of data nodes. Valid values: `2` to `50`.
          */
         amount?: pulumi.Input<number | undefined>;
         /**
@@ -12652,11 +14247,34 @@ export namespace elasticsearch {
          */
         diskType?: pulumi.Input<string | undefined>;
         /**
-         * Performance level of ESSD cloud disks. This parameter is required when diskType is set to cloud_essd. Supported values: PL1, PL2, PL3.
+         * Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
          */
         performanceLevel?: pulumi.Input<string | undefined>;
         /**
-         * Node specification. For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+         * Node specification. The specifications supported vary by region. In the China (Beijing), China (Shanghai), China (Hangzhou), and China (Shenzhen) regions, data nodes that use the new-generation cloud disk type require a specification family with the `.new` suffix, such as `elasticsearch.sn1ne.large.new`. The `.new` suffix marks the new-generation cloud disk specification families. For more information, see [Elasticsearch node specifications](https://help.aliyun.com/zh/es/product-overview/node-specifications).
+         */
+        spec: pulumi.Input<string>;
+    }
+
+    export interface InstanceIndexNodeConfiguration {
+        /**
+         * Number of index nodes.
+         */
+        amount?: pulumi.Input<number | undefined>;
+        /**
+         * Storage capacity per node, in GB.
+         */
+        disk?: pulumi.Input<number | undefined>;
+        /**
+         * Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+         */
+        diskType?: pulumi.Input<string | undefined>;
+        /**
+         * Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+         */
+        performanceLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
          */
         spec: pulumi.Input<string>;
     }
@@ -12686,13 +14304,36 @@ export namespace elasticsearch {
          */
         disk?: pulumi.Input<number | undefined>;
         /**
-         * Node storage type. Only cloudSsd (SSD cloud disk) is supported.
+         * Node storage type. Only `cloudSsd` (SSD cloud disk) is supported.
          */
         diskType?: pulumi.Input<string | undefined>;
         /**
          * Node specification. For specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
          */
         spec?: pulumi.Input<string | undefined>;
+    }
+
+    export interface InstanceSearchNodeConfiguration {
+        /**
+         * Number of search (query) nodes.
+         */
+        amount?: pulumi.Input<number | undefined>;
+        /**
+         * Storage capacity per node, in GB.
+         */
+        disk?: pulumi.Input<number | undefined>;
+        /**
+         * Storage type of the node. ESSD (`cloudEssd`) is supported. Changing this forces recreation.
+         */
+        diskType?: pulumi.Input<string | undefined>;
+        /**
+         * Performance level of ESSD cloud disks. This parameter is required when diskType is set to `cloudEssd`. Supported values: PL1, PL2, PL3.
+         */
+        performanceLevel?: pulumi.Input<string | undefined>;
+        /**
+         * Node specification. **Note: The parameter is immutable after resource creation.** For more information about specifications, see [Product Specifications](https://help.aliyun.com/document_detail/271718.html).
+         */
+        spec: pulumi.Input<string>;
     }
 
     export interface InstanceWarmNodeConfiguration {
@@ -12728,19 +14369,19 @@ export namespace emr {
          */
         arg?: pulumi.Input<string | undefined>;
         /**
-         * bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: "FAILED_BLOCKED
+         * bootstrap action execution fail strategy, ’FAILED_BLOCKED’ or ‘FAILED_CONTINUE’ . Default value: `FAILED_BLOCKED` Valid values: `FAILED_BLOCKED`, `FAILED_CONTINUE`.
          */
         executionFailStrategy?: pulumi.Input<string | undefined>;
         /**
-         * bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: "BEFORE_INSTALL".
+         * bootstrap action execution moment, ’BEFORE_INSTALL’ or ‘AFTER_STARTED’ . Default value: `BEFORE_INSTALL`. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`.
          */
         executionMoment?: pulumi.Input<string | undefined>;
         /**
-         * bootstrap action execution target, you can specify the host group name, e.g. "coreGroup". If this is not specified, the bootstrap action execution target is whole cluster.
+         * bootstrap action execution target, you can specify the host group name, e.g. "`coreGroup`". If this is not specified, the bootstrap action execution target is whole cluster.
          */
         executionTarget?: pulumi.Input<string | undefined>;
         /**
-         * The name of emr cluster. The name length must be less than 64. Supported characters: chinese character, english character, number, "-", "_".
+         * bootstrap action name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -12762,16 +14403,19 @@ export namespace emr {
          * Custom configuration service file name, e.g. ’hdfs-site’.
          */
         fileName: pulumi.Input<string>;
+        /**
+         * Custom configuration service name, e.g. ’HDFS’.
+         */
         serviceName: pulumi.Input<string>;
     }
 
     export interface ClusterHostGroup {
         /**
-         * Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+         * Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
          */
         autoRenew?: pulumi.Input<boolean | undefined>;
         /**
-         * Charge Type for this cluster. Supported value: PostPaid or PrePaid. Default value: PostPaid.
+         * Charge Type for this group of hosts: PostPaid or PrePaid. If this is not specified, charge type will follow global `chargeType` value.
          */
         chargeType?: pulumi.Input<string | undefined>;
         /**
@@ -12787,24 +14431,27 @@ export namespace emr {
          */
         diskCount?: pulumi.Input<string | undefined>;
         /**
-         * Data disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,local_disk,cloud_essd.
+         * Data disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`localDisk`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `localDisk`.
          */
         diskType?: pulumi.Input<string | undefined>;
         /**
-         * Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: false.
+         * Enable hadoop cluster of task node graceful decommission, ’true’ or ‘false’ . Default value: `false`.
          */
         enableGracefulDecommission?: pulumi.Input<boolean | undefined>;
+        /**
+         * GPU driver.
+         */
         gpuDriver?: pulumi.Input<string | undefined>;
         /**
          * host group name.
          */
         hostGroupName?: pulumi.Input<string | undefined>;
         /**
-         * host group type, supported value: MASTER, CORE or TASK, supported 'GATEWAY' available in 1.61.0+.
+         * host group type, supported value: MASTER, CORE or TASK, supported `GATEWAY` available in 1.61.0+. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`.
          */
         hostGroupType?: pulumi.Input<string | undefined>;
         /**
-         * Instance list for cluster scale down. This value follows the json format, e.g. ["instanceId1","instanceId2"]. escape character for " is \".
+         * Instance list for cluster scale down. This value follows the json format, e.g. ["`instanceId1`","`instanceId2`"]. escape character for " is \".
          */
         instanceList?: pulumi.Input<string | undefined>;
         /**
@@ -12824,7 +14471,7 @@ export namespace emr {
          */
         sysDiskCapacity?: pulumi.Input<string | undefined>;
         /**
-         * System disk type. Supported value: cloud,cloud_efficiency,cloud_ssd,cloud_essd.
+         * System disk type. Supported value: cloud,`cloudEfficiency`,`cloudSsd`,`cloudEssd`. Valid values: `cloud`, `cloudEfficiency`, `cloudSsd`, `cloudEssd`.
          */
         sysDiskType?: pulumi.Input<string | undefined>;
     }
@@ -12877,9 +14524,26 @@ export namespace emr {
          * Cluster service configuration modification refresh host config, ’true’ or ’false’.
          */
         refreshHostConfig?: pulumi.Input<boolean | undefined>;
+        /**
+         * Cluster service configuration modification name, e.g. ’HDFS’.
+         */
         serviceName: pulumi.Input<string>;
     }
 
+    export interface ServerlessSparkWorkspaceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace emrv2 {
@@ -12905,7 +14569,7 @@ export namespace emrv2 {
          */
         configItemValue: pulumi.Input<string>;
         /**
-         * The configuration scope of emr cluster. Supported value: CLUSTER or NODEGROUP.
+         * The configuration scope of emr cluster. Valid values: `CLUSTER`, `NODE_GROUP`.
          */
         configScope?: pulumi.Input<string | undefined>;
         /**
@@ -12920,11 +14584,11 @@ export namespace emrv2 {
 
     export interface ClusterBootstrapScript {
         /**
-         * The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ .
+         * The bootstrap scripts execution fail strategy, ’FAILED_BLOCK’ or ‘FAILED_CONTINUE’ . Valid values: `FAILED_CONTINUE`, `FAILED_BLOCK`.
          */
         executionFailStrategy: pulumi.Input<string>;
         /**
-         * The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0.
+         * The bootstrap scripts execution moment, ’BEFORE_INSTALL’, ‘AFTER_STARTED’ or ‘BEFORE_START’. The execution moment of BEFORE_START is available since v1.243.0. Valid values: `BEFORE_INSTALL`, `AFTER_STARTED`, `BEFORE_START`.
          */
         executionMoment: pulumi.Input<string>;
         /**
@@ -12977,7 +14641,7 @@ export namespace emrv2 {
          */
         nodeNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The bootstrap scripts execution target node select type. Supported value: NODE, NODEGROUP or CLUSTER.
+         * The bootstrap scripts execution target node select type. Valid values: `CLUSTER`, `NODE_GROUP`, `NODE`.
          */
         nodeSelectType: pulumi.Input<string>;
     }
@@ -12988,7 +14652,7 @@ export namespace emrv2 {
          */
         dataDiskEncrypted?: pulumi.Input<boolean | undefined>;
         /**
-         * The kms key id used to encrypt the data disk. It takes effect when dataDiskEncrypted is true.
+         * The kms key id used to encrypt the data disk. It takes effect when `dataDiskEncrypted` is true.
          */
         dataDiskKmsKeyId?: pulumi.Input<string | undefined>;
         /**
@@ -13008,7 +14672,7 @@ export namespace emrv2 {
          */
         systemDiskEncrypted?: pulumi.Input<boolean | undefined>;
         /**
-         * The kms key id used to encrypt the system disk. It takes effect when systemDiskEncrypted is true.
+         * The kms key id used to encrypt the system disk. It takes effect when `systemDiskEncrypted` is true.
          */
         systemDiskKmsKeyId?: pulumi.Input<string | undefined>;
         /**
@@ -13027,7 +14691,9 @@ export namespace emrv2 {
          */
         ackConfig?: pulumi.Input<inputs.emrv2.ClusterNodeGroupAckConfig | undefined>;
         /**
-         * Additional security Group IDS for Cluster, you can also specify this key for each node group. **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
+         * Additional security Group IDS for Cluster, you can also specify this key for each node group.
+         *
+         * > **NOTE:** From version 1.236.0, `additionalSecurityGroupIds` can be modified.
          */
         additionalSecurityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -13035,7 +14701,9 @@ export namespace emrv2 {
          */
         autoScalingPolicy?: pulumi.Input<inputs.emrv2.ClusterNodeGroupAutoScalingPolicy | undefined>;
         /**
-         * The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below. **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
+         * The detail cost optimized configuration of emr cluster. See `costOptimizedConfig` below.
+         *
+         * > **NOTE:** From version 1.236.0, `costOptimizedConfig` can be modified.
          */
         costOptimizedConfig?: pulumi.Input<inputs.emrv2.ClusterNodeGroupCostOptimizedConfig | undefined>;
         /**
@@ -13043,7 +14711,9 @@ export namespace emrv2 {
          */
         dataDisks: pulumi.Input<pulumi.Input<inputs.emrv2.ClusterNodeGroupDataDisk>[]>;
         /**
-         * Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
+         * Deployment set strategy for this cluster node group. Supported value: NONE, CLUSTER or NODE_GROUP. Valid values: `NONE`, `CLUSTER`, `NODE_GROUP`.
+         *
+         * > **NOTE:** From version 1.236.0, `deploymentSetStrategy` can be modified.
          */
         deploymentSetStrategy?: pulumi.Input<string | undefined>;
         /**
@@ -13051,7 +14721,9 @@ export namespace emrv2 {
          */
         gracefulShutdown?: pulumi.Input<boolean | undefined>;
         /**
-         * Host Ecs instance types. **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
+         * Host Ecs instance types.
+         *
+         * > **NOTE:** From version 1.236.0, `instanceTypes` can be modified.
          */
         instanceTypes: pulumi.Input<pulumi.Input<string>[]>;
         /**
@@ -13063,11 +14735,11 @@ export namespace emrv2 {
          */
         nodeGroupName: pulumi.Input<string>;
         /**
-         * The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0.
+         * The node group type of emr cluster, supported value: MASTER, CORE or TASK. Node group type of GATEWAY is available since v1.219.0. Node group type of MASTER-EXTEND is available since v1.243.0. Valid values: `MASTER`, `CORE`, `TASK`, `GATEWAY`, `MASTER-EXTEND`.
          */
         nodeGroupType: pulumi.Input<string>;
         /**
-         * Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED.
+         * Node resize strategy for this cluster node group. Supported value: PRIORITY, COST_OPTIMIZED. Valid values: `PRIORITY`, `COST_OPTIMIZED`.
          */
         nodeResizeStrategy?: pulumi.Input<string | undefined>;
         /**
@@ -13099,11 +14771,15 @@ export namespace emrv2 {
          */
         systemDisk: pulumi.Input<inputs.emrv2.ClusterNodeGroupSystemDisk>;
         /**
-         * Global vSwitch ids, you can also specify it in node group. **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
+         * Global vSwitch ids, you can also specify it in node group.
+         *
+         * > **NOTE:** From version 1.236.0, `vswitchIds` can be modified.
          */
         vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Whether the node has a public IP address enabled. **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
+         * Whether the node has a public IP address enabled.
+         *
+         * > **NOTE:** From version 1.236.0, `withPublicIp` can be modified.
          */
         withPublicIp?: pulumi.Input<boolean | undefined>;
     }
@@ -13370,7 +15046,7 @@ export namespace emrv2 {
          */
         metricName: pulumi.Input<string>;
         /**
-         * The statistics for this scaling rule specific metrics trigger.
+         * The statistics for this scaling rule specific metrics trigger. Valid values: `MAX`, `MIN`, `AVG`.
          */
         statistics: pulumi.Input<string>;
         /**
@@ -13449,7 +15125,9 @@ export namespace emrv2 {
 
     export interface ClusterNodeGroupDataDisk {
         /**
-         * The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+         * The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+         *
+         * > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
          */
         category: pulumi.Input<string>;
         /**
@@ -13494,7 +15172,7 @@ export namespace emrv2 {
          */
         autoPayOrder?: pulumi.Input<boolean | undefined>;
         /**
-         * Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+         * Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
          */
         autoRenew?: pulumi.Input<boolean | undefined>;
         /**
@@ -13502,7 +15180,7 @@ export namespace emrv2 {
          */
         autoRenewDuration?: pulumi.Input<number | undefined>;
         /**
-         * If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          */
         autoRenewDurationUnit?: pulumi.Input<string | undefined>;
         /**
@@ -13510,14 +15188,16 @@ export namespace emrv2 {
          */
         paymentDuration: pulumi.Input<number>;
         /**
-         * If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          */
         paymentDurationUnit: pulumi.Input<string>;
     }
 
     export interface ClusterNodeGroupSystemDisk {
         /**
-         * The type of the data disk. Valid values: `cloudEfficiency`, `cloudEssd`, `cloud`, `localHddPro`, `localDisk`, `localSsdPro`. **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
+         * The type of the data disk. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `localDisk`, `localHddPro`, `localSsdPro`.
+         *
+         * > **NOTE:** Since version v1.230.0, the categories `cloud`, `localHddPro`, `localDisk`, `localSsdPro` are available.
          */
         category: pulumi.Input<string>;
         /**
@@ -13540,7 +15220,7 @@ export namespace emrv2 {
          */
         autoPayOrder?: pulumi.Input<boolean | undefined>;
         /**
-         * Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+         * Auto renew for prepaid, ’true’ or ‘false’ . Default value: `false`.
          */
         autoRenew?: pulumi.Input<boolean | undefined>;
         /**
@@ -13548,7 +15228,7 @@ export namespace emrv2 {
          */
         autoRenewDuration?: pulumi.Input<number | undefined>;
         /**
-         * If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          */
         autoRenewDurationUnit?: pulumi.Input<string | undefined>;
         /**
@@ -13556,7 +15236,7 @@ export namespace emrv2 {
          */
         paymentDuration: pulumi.Input<number>;
         /**
-         * If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+         * If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
          */
         paymentDurationUnit: pulumi.Input<string>;
     }
@@ -13574,7 +15254,7 @@ export namespace ens {
          */
         category?: pulumi.Input<string | undefined>;
         /**
-         * Cloud Disk ID.
+         * (String) Cloud Disk ID.
          */
         diskId?: pulumi.Input<string | undefined>;
         /**
@@ -13616,11 +15296,11 @@ export namespace ens {
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+         * Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
          */
         serverId: pulumi.Input<string>;
         /**
-         * Backend server type  Example value: ens.
+         * Backend server type  Example value: ens. Valid values: `ens`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -13644,12 +15324,12 @@ export namespace ens {
          */
         destCidrIp?: pulumi.Input<string | undefined>;
         /**
-         * Authorized direction
+         * Authorized direction. Valid values: `ingress`, `egress`.
          * Example value: ingress
          */
         direction?: pulumi.Input<string | undefined>;
         /**
-         * IP protocol
+         * IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
          * Example value: TCP
          */
         ipProtocol?: pulumi.Input<string | undefined>;
@@ -13662,7 +15342,7 @@ export namespace ens {
          */
         ipv6SourceCidrIp?: pulumi.Input<string | undefined>;
         /**
-         * Authorization Policy
+         * Authorization Policy. Valid values: `Accept`, `Drop`.
          * Example value: Accept
          */
         policy?: pulumi.Input<string | undefined>;
@@ -13688,6 +15368,32 @@ export namespace ens {
 }
 
 export namespace esa {
+    export interface ErrorPagesRedirectRuleErrorPagesRedirect {
+        /**
+         * The response status code used by the node when returning the redirection address to the client. Valid values: `400`, `403`, `404`, `405`, `414`, `416`, `500`, `501`, `502`, `503`, `504`.
+         */
+        statusCode: pulumi.Input<string>;
+        /**
+         * The target URL after redirection. Must be an absolute URL, for example `https://example.com/notfound`; a relative URL is rejected at plan time.
+         */
+        targetUrl: pulumi.Input<string>;
+    }
+
+    export interface ErrorPagesRedirectRuleTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface GetListsQueryArgs {
         /**
          * Whether to sort in descending order. Valid values: `true`, `false`.
@@ -13913,7 +15619,7 @@ export namespace esa {
          */
         method?: pulumi.Input<string | undefined>;
         /**
-         * Probe Point Region, default to Global
+         * Probe Point Region, default to `Global`
          * - `Global`: Global.
          * - `ChineseMainland`: Chinese mainland.
          * - `OutsideChineseMainland`: Global (excluding the Chinese mainland).
@@ -14028,7 +15734,7 @@ export namespace esa {
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * Origin ID.
+         * (String) Origin ID.
          */
         originId?: pulumi.Input<string | undefined>;
         /**
@@ -14043,7 +15749,7 @@ export namespace esa {
 
     export interface OriginPoolOriginAuthConf {
         /**
-         * The AccessKey to be passed when AuthType is set to privateCrossAccount or private.
+         * The AccessKey to be passed when AuthType is set to `privateCrossAccount` or private.
          */
         accessKey?: pulumi.Input<string | undefined>;
         /**
@@ -14055,7 +15761,7 @@ export namespace esa {
          */
         region?: pulumi.Input<string | undefined>;
         /**
-         * The SecretKey to be passed when AuthType is set to privateCrossAccount or private.
+         * The SecretKey to be passed when AuthType is set to `privateCrossAccount` or private.
          */
         secretKey?: pulumi.Input<string | undefined>;
         /**
@@ -14066,7 +15772,7 @@ export namespace esa {
 
     export interface RecordAuthConf {
         /**
-         * The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_cross_account, or when the SourceType is S3 and AuthType is private.
+         * The access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateCrossAccount`, or when the SourceType is S3 and AuthType is private.
          */
         accessKey?: pulumi.Input<string | undefined>;
         /**
@@ -14078,7 +15784,7 @@ export namespace esa {
          */
         region?: pulumi.Input<string | undefined>;
         /**
-         * The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is private_same_account, or when the SourceType is S3 and AuthType is private.
+         * The secret access key of the account to which the origin server belongs. This parameter is required when the SourceType is OSS, and AuthType is `privateSameAccount`, or when the SourceType is S3 and AuthType is private.
          */
         secretKey?: pulumi.Input<string | undefined>;
         /**
@@ -14160,7 +15866,7 @@ export namespace esa {
          */
         codeVersion: pulumi.Input<string>;
         /**
-         * The traffic percentage of this code version. Valid values: 1 to 100.
+         * The traffic percentage of this code version. Valid values: `1` to `100`.
          */
         percentage: pulumi.Input<number>;
     }
@@ -14284,11 +15990,11 @@ export namespace esa {
          */
         action?: pulumi.Input<string | undefined>;
         /**
-         * Rule ID.
+         * (Int) Rule ID.
          */
         id?: pulumi.Input<number | undefined>;
         /**
-         * The status of the resource
+         * (String) The status of the resource
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -14322,7 +16028,7 @@ export namespace esa {
          */
         action?: pulumi.Input<string | undefined>;
         /**
-         * Rule ID.
+         * (Int) Rule ID.
          */
         id?: pulumi.Input<number | undefined>;
     }
@@ -14347,7 +16053,7 @@ export namespace esa {
          */
         action?: pulumi.Input<string | undefined>;
         /**
-         * Rule ID.
+         * (Int) Rule ID.
          */
         id?: pulumi.Input<number | undefined>;
     }
@@ -14358,7 +16064,7 @@ export namespace esa {
          */
         action?: pulumi.Input<string | undefined>;
         /**
-         * Rule ID.
+         * (Int) Rule ID.
          */
         id?: pulumi.Input<number | undefined>;
     }
@@ -14403,7 +16109,7 @@ export namespace esa {
          */
         protocol: pulumi.Input<string>;
         /**
-         * Rule ID.
+         * (Int) Rule ID.
          */
         ruleId?: pulumi.Input<number | undefined>;
         /**
@@ -14446,7 +16152,7 @@ export namespace esa {
          */
         id?: pulumi.Input<number | undefined>;
         /**
-         * The ID of the managed rule group (deprecated).
+         * (Int) The ID of the managed rule group (deprecated).
          */
         managedGroupId?: pulumi.Input<number | undefined>;
         /**
@@ -14536,7 +16242,7 @@ export namespace esa {
     export interface WafRuleConfigActionsResponse {
         code?: pulumi.Input<number | undefined>;
         /**
-         * The internal unique ID of the WAF rule.
+         * (Int) The internal unique ID of the WAF rule.
          */
         id?: pulumi.Input<number | undefined>;
     }
@@ -14593,11 +16299,11 @@ export namespace esa {
          */
         managedRules?: pulumi.Input<pulumi.Input<inputs.esa.WafRuleConfigManagedRulesetManagedRule>[] | undefined>;
         /**
-         * Number of rules currently enabled.
+         * (Int) Number of rules currently enabled.
          */
         numberEnabled?: pulumi.Input<number | undefined>;
         /**
-         * Total number of rules in this ruleset.
+         * (Int) Total number of rules in this ruleset.
          */
         numberTotal?: pulumi.Input<number | undefined>;
         /**
@@ -14609,7 +16315,7 @@ export namespace esa {
     export interface WafRuleConfigManagedRulesetManagedRule {
         action?: pulumi.Input<string | undefined>;
         /**
-         * The internal unique ID of the WAF rule.
+         * (Int) The internal unique ID of the WAF rule.
          */
         id?: pulumi.Input<number | undefined>;
         /**
@@ -14795,7 +16501,7 @@ export namespace esa {
     export interface WafRuleSharedActionsResponse {
         code?: pulumi.Input<number | undefined>;
         /**
-         * The internal unique ID of the WAF rule.
+         * (Int) The internal unique ID of the WAF rule.
          */
         id?: pulumi.Input<number | undefined>;
     }
@@ -14841,7 +16547,7 @@ export namespace esa {
 export namespace ess {
     export interface AlarmExpression {
         /**
-         * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported value: >=, <=, >, <. Defaults to >=.
+         * The arithmetic operation to use when comparing the specified Statistic and Threshold. The specified Statistic value is used as the first operand. Supported values: `>=`, `<=`, `>`, `<`. Defaults to `>=`.
          */
         comparisonOperator?: pulumi.Input<string | undefined>;
         /**
@@ -14849,11 +16555,11 @@ export namespace ess {
          */
         metricName?: pulumi.Input<string | undefined>;
         /**
-         * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to 300.
+         * The period in seconds over which the specified statistic is applied. Supported value: 60, 120, 300, 900. Defaults to `300`.
          */
         period?: pulumi.Input<number | undefined>;
         /**
-         * The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to Average.
+         * The statistic to apply to the alarm's associated metric. Supported value: Average, Minimum, Maximum. Defaults to `Average`.
          */
         statistics?: pulumi.Input<string | undefined>;
         /**
@@ -14924,7 +16630,7 @@ export namespace ess {
          */
         livenessProbeExecCommands?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+         * The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
          */
         livenessProbeFailureThreshold?: pulumi.Input<number | undefined>;
         /**
@@ -14936,7 +16642,7 @@ export namespace ess {
          */
         livenessProbeHttpGetPort?: pulumi.Input<number | undefined>;
         /**
-         * The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+         * The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
          */
         livenessProbeHttpGetScheme?: pulumi.Input<string | undefined>;
         /**
@@ -14944,11 +16650,11 @@ export namespace ess {
          */
         livenessProbeInitialDelaySeconds?: pulumi.Input<number | undefined>;
         /**
-         * The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+         * The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
          */
         livenessProbePeriodSeconds?: pulumi.Input<number | undefined>;
         /**
-         * The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+         * The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
          */
         livenessProbeSuccessThreshold?: pulumi.Input<number | undefined>;
         /**
@@ -14956,7 +16662,7 @@ export namespace ess {
          */
         livenessProbeTcpSocketPort?: pulumi.Input<number | undefined>;
         /**
-         * The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+         * The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
          */
         livenessProbeTimeoutSeconds?: pulumi.Input<number | undefined>;
         /**
@@ -14976,7 +16682,7 @@ export namespace ess {
          */
         readinessProbeExecCommands?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+         * The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
          */
         readinessProbeFailureThreshold?: pulumi.Input<number | undefined>;
         /**
@@ -14988,7 +16694,7 @@ export namespace ess {
          */
         readinessProbeHttpGetPort?: pulumi.Input<number | undefined>;
         /**
-         * The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+         * The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
          */
         readinessProbeHttpGetScheme?: pulumi.Input<string | undefined>;
         /**
@@ -14996,11 +16702,11 @@ export namespace ess {
          */
         readinessProbeInitialDelaySeconds?: pulumi.Input<number | undefined>;
         /**
-         * The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+         * The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
          */
         readinessProbePeriodSeconds?: pulumi.Input<number | undefined>;
         /**
-         * The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+         * The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
          */
         readinessProbeSuccessThreshold?: pulumi.Input<number | undefined>;
         /**
@@ -15008,7 +16714,7 @@ export namespace ess {
          */
         readinessProbeTcpSocketPort?: pulumi.Input<number | undefined>;
         /**
-         * The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+         * The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
          */
         readinessProbeTimeoutSeconds?: pulumi.Input<number | undefined>;
         /**
@@ -15030,7 +16736,7 @@ export namespace ess {
          */
         stdin?: pulumi.Input<boolean | undefined>;
         /**
-         * Specifies whether to enable the Interaction feature. Valid values: true, false.
+         * Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
          */
         tty?: pulumi.Input<boolean | undefined>;
         /**
@@ -15385,7 +17091,7 @@ export namespace ess {
          */
         kmsKeyId?: pulumi.Input<string | undefined>;
         /**
-         * The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: null.
+         * The name of data disk N. Valid values of N: 1 to 16. It must be 2 to 128 characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), and hyphens (-). Default value: `null`.
          */
         name?: pulumi.Input<string | undefined>;
         /**
@@ -15397,7 +17103,7 @@ export namespace ess {
          */
         provisionedIops?: pulumi.Input<number | undefined>;
         /**
-         * Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an ephemeralSsd disk, [20,32768] for cloud_efficiency, cloud_ssd, cloudEssd disk.
+         * Size of data disk, in GB. The value ranges [5,2000] for a cloud disk, [5,1024] for an ephemeral disk, [5,800] for an `ephemeralSsd` disk, [20,32768] for `cloudEfficiency`, `cloudSsd`, `cloudEssd` disk.
          */
         size?: pulumi.Input<number | undefined>;
         /**
@@ -15408,11 +17114,11 @@ export namespace ess {
 
     export interface ScalingConfigurationInstancePatternInfo {
         /**
-         * Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+         * Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
          */
         architectures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+         * Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
          */
         burstablePerformance?: pulumi.Input<string | undefined>;
         /**
@@ -15420,7 +17126,7 @@ export namespace ess {
          */
         cores?: pulumi.Input<number | undefined>;
         /**
-         * CPU architecture N of the instance types. Valid values: x86,Arm.
+         * CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
          */
         cpuArchitectures?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -15432,11 +17138,11 @@ export namespace ess {
          */
         gpuSpecs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+         * Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
          */
         instanceCategories?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The instance family level in instancePatternInfo.
+         * The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
          */
         instanceFamilyLevel?: pulumi.Input<string | undefined>;
         /**
@@ -15514,15 +17220,15 @@ export namespace ess {
 
     export interface ScalingConfigurationNetworkInterface {
         /**
-         * The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+         * The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
          */
         instanceType?: pulumi.Input<string | undefined>;
         /**
-         * The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+         * The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
          */
         ipv6AddressCount?: pulumi.Input<number | undefined>;
         /**
-         * The communication mode of the ENI. Valid values: Standard, HighPerformance.
+         * The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
          */
         networkInterfaceTrafficMode?: pulumi.Input<string | undefined>;
         /**
@@ -15580,7 +17286,7 @@ export namespace ess {
          *
          * > **NOTE:** When detach dbInstances, private ip of instances in group will be remove from dbInstance's `WhiteList`; On the contrary, When attach dbInstances, private ip of instances in group will be added to dbInstance's `WhiteList`.
          *
-         * > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is 'COST_OPTIMIZED'.
+         * > **NOTE:** `onDemandBaseCapacity`,`onDemandPercentageAboveBaseCapacity`,`spotInstancePools`,`spotInstanceRemedy` are valid only if `multiAzPolicy` is `COST_OPTIMIZED`.
          */
         spotPriceLimit?: pulumi.Input<number | undefined>;
         /**
@@ -15645,7 +17351,7 @@ export namespace ess {
          */
         metricName?: pulumi.Input<string | undefined>;
         /**
-         * The statistical method of the metric value. Valid values: Average, Minimum, Maximum.
+         * The statistical method of the metric value. Valid values: `Average`, `Minimum`, `Maximum`.
          */
         statistic?: pulumi.Input<string | undefined>;
     }
@@ -15816,7 +17522,9 @@ export namespace eventbridge {
 
     export interface ConnectionNetworkParameters {
         /**
-         * The network type. Valid values: `PublicNetwork`, `PrivateNetwork`. **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
+         * The network type. Valid values: `PublicNetwork`, `PrivateNetwork`.
+         *
+         * > **NOTE:** If you set `networkType` to `PrivateNetwork`, you must configure `vpcId`, `vswitcheId`, and `securityGroupId`.
          */
         networkType: pulumi.Input<string>;
         /**
@@ -15852,7 +17560,7 @@ export namespace eventbridge {
          */
         methods?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The public network request URL.
+         * (List) The public network request URL.
          */
         publicWebHookUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -15874,7 +17582,7 @@ export namespace eventbridge {
          */
         type?: pulumi.Input<string | undefined>;
         /**
-         * The intranet request URL.
+         * (List) The intranet request URL.
          */
         vpcWebHookUrls?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
@@ -16104,7 +17812,8 @@ export namespace eventbridge {
         targetId: pulumi.Input<string>;
         /**
          * The type of the event target. Valid values: `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.dingtalk`, `acs.eventbridge`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fc.function`, `acs.fnf`, `acs.k8s`, `acs.mail`, `acs.mns.queue`, `acs.mns.topic`, `acs.openapi`, `acs.rabbitmq`, `acs.rds.mysql`, `acs.rocketmq`, `acs.sae`, `acs.sls`, `acs.sms`, `ApacheKafkaSelf`, `http`,`https` and `mysql`.
-         * **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
+         *
+         * > **NOTE:** From version 1.208.1, `type` can be set to `acs.alikafka`, `acs.api.destination`, `acs.arms.loki`, `acs.datahub`, `acs.eventbridge.olap`, `acs.eventbus.SLSCloudLens`, `acs.fnf`, `acs.k8s`, `acs.openapi`, `acs.rds.mysql`, `acs.sae`, `acs.sls`, `mysql`.
          */
         type: pulumi.Input<string>;
     }
@@ -16132,19 +17841,7 @@ export namespace eventbridge {
         /**
          * The value of the event target parameter.
          *
-         * > **NOTE:** There exists a potential diff error that the backend service will return a default param as following:
-         *
-         * ```
-         * param_list {
-         * resource_key = "IsBase64Encode"
-         * form         = "CONSTANT"
-         * value        = "false"
-         * template     = ""
-         * }
-         * ```
-         *
-         * In order to fix the diff, from version 1.160.0, this resource has removed the param which `resourceKey = "IsBase64Encode"` and `value = "false"`.
-         * If you want to set `resourceKey = "IsBase64Encode"`, please avoid to set `value = "false"`.
+         * > **NOTE:** The backend service returns a completed effective param list that contains server-side default params which were not part of the request, e.g. `InvocationType = "Sync"` and `DataFormat = "Object"` are added for `acs.fc.function` targets and `IsBase64Encode` is added for queue targets:
          */
         value?: pulumi.Input<string | undefined>;
     }
@@ -16152,12 +17849,24 @@ export namespace eventbridge {
 
 export namespace expressconnect {
     export interface GetRouterInterfacesFilter {
+        /**
+         * The key of the field to filter by.
+         */
         key?: string;
+        /**
+         * Set of values that are accepted for the given field.
+         */
         values?: string[];
     }
 
     export interface GetRouterInterfacesFilterArgs {
+        /**
+         * The key of the field to filter by.
+         */
         key?: pulumi.Input<string | undefined>;
+        /**
+         * Set of values that are accepted for the given field.
+         */
         values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
@@ -16185,13 +17894,43 @@ export namespace expressconnect {
         values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface RouterExpressConnectRouterDisabledRouteEntry {
+        /**
+         * (Computed, String, Available since v2.3.0) The destination CIDR block of the disabled route entry.
+         */
+        destinationCidrBlock?: pulumi.Input<string | undefined>;
+        /**
+         * (Computed, String, Available since v2.3.0) The ID of the next hop instance of the disabled route entry.
+         */
+        nexthopInstanceId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface RouterExpressConnectRouterGrantedInstance {
+        /**
+         * (Computed, String, Available since v2.3.0) The ID of the granted network instance, for example `vpc-xxx` or `vbr-xxx`.
+         */
+        nodeId?: pulumi.Input<string | undefined>;
+        /**
+         * (Computed, String, Available since v2.3.0) The ID of the Alibaba Cloud account that owns the granted network instance.
+         */
+        nodeOwnerUid?: pulumi.Input<string | undefined>;
+        /**
+         * (Computed, String, Available since v2.3.0) The region ID of the granted network instance.
+         */
+        nodeRegionId?: pulumi.Input<string | undefined>;
+        /**
+         * (Computed, String, Available since v2.3.0) The type of the granted network instance. Valid values: `VPC`, `VBR`.
+         */
+        nodeType?: pulumi.Input<string | undefined>;
+    }
+
     export interface RouterExpressConnectRouterRegion {
         /**
          * Representative region ID.
          */
         regionId?: pulumi.Input<string | undefined>;
         /**
-         * Represents the forwarding mode of the current region.
+         * Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
          */
         transitMode?: pulumi.Input<string | undefined>;
     }
@@ -16211,11 +17950,11 @@ export namespace fc {
          */
         certName: pulumi.Input<string>;
         /**
-         * Certificate data of the HTTPS certificates, follow the 'pem' format.
+         * Certificate data of the HTTPS certificates, follow the `pem` format.
          */
         certificate: pulumi.Input<string>;
         /**
-         * Private key of the HTTPS certificates, follow the 'pem' format.
+         * Private key of the HTTPS certificates, follow the `pem` format.
          */
         privateKey: pulumi.Input<string>;
     }
@@ -16330,7 +18069,7 @@ export namespace fc {
 
     export interface ServiceTracingConfig {
         /**
-         * Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: <http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces>.
+         * Tracing parameters, which type is map[string]string. When the protocol type is Jaeger, the key is "endpoint" and the value is your tracing intranet endpoint. For example endpoint: `http://tracing-analysis-dc-hz.aliyuncs.com/adapt_xxx/api/traces`.
          */
         params: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
         /**
@@ -16520,7 +18259,7 @@ export namespace fc {
          */
         authInfo?: pulumi.Input<string | undefined>;
         /**
-         * Authentication type. anonymous, function, or jwt.
+         * Authentication type. anonymous, function, or jwt. Valid values: `anonymous`, `function`, `jwt`.
          */
         authType?: pulumi.Input<string | undefined>;
     }
@@ -16651,11 +18390,11 @@ export namespace fc {
          */
         cipherSuites?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+         * The maximum version of TLS. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
          */
         maxVersion?: pulumi.Input<string | undefined>;
         /**
-         * TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0
+         * TLS minimum version number. Enumeration values: TLSv1.3, TLSv1.2, TLSv1.1, TLSv1.0. Valid values: `TLSv1.3`, `TLSv1.2`, `TLSv1.1`, `TLSv1.0`.
          */
         minVersion?: pulumi.Input<string | undefined>;
     }
@@ -16692,9 +18431,9 @@ export namespace fc {
          *
          * @deprecated Field 'acceleration_info' has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
          */
-        accelerationInfo?: pulumi.Input<inputs.fc.V3FunctionCustomContainerConfigAccelerationInfo | undefined>;
+        accelerationInfos?: pulumi.Input<pulumi.Input<inputs.fc.V3FunctionCustomContainerConfigAccelerationInfo>[] | undefined>;
         /**
-         * Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+         * Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
          *
          * @deprecated Field 'acceleration_type' has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
          */
@@ -16730,14 +18469,14 @@ export namespace fc {
          */
         registryConfig?: pulumi.Input<inputs.fc.V3FunctionCustomContainerConfigRegistryConfig | undefined>;
         /**
-         * The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+         * (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
          */
         resolvedImageUri?: pulumi.Input<string | undefined>;
     }
 
     export interface V3FunctionCustomContainerConfigAccelerationInfo {
         /**
-         * Image Acceleration Status (Deprecated)
+         * (Deprecated, String) Image Acceleration Status (Deprecated)
          *
          * @deprecated Field 'status' has been deprecated from provider version 1.228.0. Image Acceleration Status (Deprecated)
          */
@@ -16855,14 +18594,17 @@ export namespace fc {
 
     export interface V3FunctionGpuConfig {
         /**
-         * GPU memory specification, unit: MB, multiple of 1024MB
+         * GPU memory specification, unit: MB, multiple of 1024MB. The value should match the full video memory of the selected GPU card type, for example 24576 for `fc.gpu.ada.2` and 49152 for `fc.gpu.ada.3`.
          */
         gpuMemorySize?: pulumi.Input<number | undefined>;
         /**
-         * GPU card architecture.
+         * GPU card architecture. Valid values: `fc.gpu.tesla.1`, `fc.gpu.ampere.1`, `fc.gpu.ada.1`, `fc.gpu.ada.2`, `fc.gpu.ada.3`, `g1`.
          * - fc.gpu.tesla.1 indicates the type of the Tesla Architecture Series card of the GPU instance (the same as the NVIDIA T4 card type).
          * - fc.gpu.ampere.1 indicates the GPU instance type of Ampere Architecture Series card (same as NVIDIA A10 card type).
-         * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type.
+         * - fc.gpu.ada.1 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+         * - fc.gpu.ada.2 Indicates the GPU instance Ada Lovelace architecture family card type (24 GB video memory).
+         * - fc.gpu.ada.3 Indicates the GPU instance Ada Lovelace architecture family card type (48 GB video memory).
+         * - g1 is the same as fc.gpu.tesla.1.
          */
         gpuType?: pulumi.Input<string | undefined>;
     }
@@ -16907,7 +18649,7 @@ export namespace fc {
          */
         disable?: pulumi.Input<boolean | undefined>;
         /**
-         * Last time the function was Updated
+         * (String) Last modified time of invocation restriction
          */
         lastModifiedTime?: pulumi.Input<string | undefined>;
         /**
@@ -16926,7 +18668,7 @@ export namespace fc {
          */
         enableRequestMetrics?: pulumi.Input<boolean | undefined>;
         /**
-         * Log Line First Matching Rules
+         * Log Line First Matching Rules. Valid values: `None`, `DefaultRegex`.
          */
         logBeginRule?: pulumi.Input<string | undefined>;
         /**
@@ -16995,11 +18737,11 @@ export namespace fc {
 
     export interface V3FunctionTracingConfig {
         /**
-         * Tracing parameters
+         * (Map) Tracing parameters
          */
         params?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
         /**
-         * The tracing protocol type. Currently, only Jaeger is supported.
+         * (String) The tracing protocol type. Currently, only Jaeger is supported.
          */
         type?: pulumi.Input<string | undefined>;
     }
@@ -17102,11 +18844,11 @@ export namespace fc {
 
     export interface V3TriggerHttpTrigger {
         /**
-         * The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
+         * (String) The public domain name address. On the Internet, you can access the HTTP Trigger through the HTTP protocol or HTTPS protocol.
          */
         urlInternet?: pulumi.Input<string | undefined>;
         /**
-         * The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
+         * (String) The private domain name address. In a VPC, you can access the HTTP Trigger through HTTP or HTTPS.
          */
         urlIntranet?: pulumi.Input<string | undefined>;
     }
@@ -17130,7 +18872,7 @@ export namespace ga {
          */
         entry?: pulumi.Input<string | undefined>;
         /**
-         * The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.),and underscores (_).
+         * The description of the IP entry. The description must be `1` to `256` characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), underscores (_), and Chinese characters.
          */
         entryDescription?: pulumi.Input<string | undefined>;
     }
@@ -17161,6 +18903,7 @@ export namespace ga {
         endpoint: pulumi.Input<string>;
         /**
          * The private IP address of the ENI.
+         *
          * > **NOTE:** `subAddress` is valid only when `type` is set to `ENI`.
          */
         subAddress?: pulumi.Input<string | undefined>;
@@ -17188,6 +18931,7 @@ export namespace ga {
         vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
          * The weight of Endpoint N in the endpoint group. Valid values: `0` to `255`.
+         *
          * > **NOTE:** If the weight of a terminal node is set to `0`, global acceleration will terminate the distribution of traffic to the terminal node. Please be careful.
          */
         weight: pulumi.Input<number>;
@@ -17207,6 +18951,7 @@ export namespace ga {
     export interface ForwardingRuleRuleAction {
         /**
          * Forwarding configuration. See `forwardGroupConfig` below.
+         *
          * > **NOTE:** From version 1.207.0, We recommend that you do not use `forwardGroupConfig`, and we recommend that you use the `ruleActionType` and `ruleActionValue` to configure forwarding actions.
          */
         forwardGroupConfig?: pulumi.Input<inputs.ga.ForwardingRuleRuleActionForwardGroupConfig | undefined>;
@@ -17241,6 +18986,7 @@ export namespace ga {
     export interface ForwardingRuleRuleCondition {
         /**
          * The configuration of the domain name. See `hostConfig` below.
+         *
          * > **NOTE:** From version 1.231.0, We recommend that you do not use `pathConfig` or `hostConfig`, and we recommend that you use the `ruleConditionType` and `ruleConditionValue` to configure forwarding conditions.
          */
         hostConfigs?: pulumi.Input<pulumi.Input<inputs.ga.ForwardingRuleRuleConditionHostConfig>[] | undefined>;
@@ -17249,7 +18995,9 @@ export namespace ga {
          */
         pathConfig?: pulumi.Input<inputs.ga.ForwardingRuleRuleConditionPathConfig | undefined>;
         /**
-         * The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`. **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+         * The type of the forwarding conditions. Valid values: `Host`, `Path`, `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
+         *
+         * > **NOTE:** From version 1.231.0, `ruleConditionType` can be set to `RequestHeader`, `Query`, `Method`, `Cookie`, `SourceIP`.
          */
         ruleConditionType: pulumi.Input<string>;
         /**
@@ -17312,6 +19060,21 @@ export namespace ga {
          */
         toPort: pulumi.Input<number>;
     }
+
+    export interface ResourceAttachmentTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace governance {
@@ -17336,11 +19099,21 @@ export namespace governance {
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The baseline item version.
+         * The baseline item version. Valid values: `1.0`.
          */
         version?: pulumi.Input<string | undefined>;
     }
 
+    export interface ServiceActivationTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace gpdb {
@@ -17381,7 +19154,7 @@ export namespace gpdb {
          */
         planCronTime?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.231.0) The status of the plan task.
+         * (String, Available since v1.231.0) The status of the plan task.
          */
         planTaskStatus?: pulumi.Input<string | undefined>;
     }
@@ -17396,7 +19169,7 @@ export namespace gpdb {
          */
         planCronTime?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.231.0) The status of the plan task.
+         * (String, Available since v1.231.0) The status of the plan task.
          */
         planTaskStatus?: pulumi.Input<string | undefined>;
     }
@@ -17415,7 +19188,7 @@ export namespace gpdb {
          */
         planCronTime?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.231.0) The status of the plan task.
+         * (String, Available since v1.231.0) The status of the plan task.
          */
         planTaskStatus?: pulumi.Input<string | undefined>;
     }
@@ -17430,7 +19203,7 @@ export namespace gpdb {
          */
         planCronTime?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.231.0) The status of the plan task.
+         * (String, Available since v1.231.0) The status of the plan task.
          */
         planTaskStatus?: pulumi.Input<string | undefined>;
         /**
@@ -17449,7 +19222,7 @@ export namespace gpdb {
          */
         planCronTime?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.231.0) The status of the plan task.
+         * (String, Available since v1.231.0) The status of the plan task.
          */
         planTaskStatus?: pulumi.Input<string | undefined>;
         /**
@@ -17472,7 +19245,7 @@ export namespace gpdb {
          */
         planCronTime?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.231.0) The status of the plan task.
+         * (String, Available since v1.231.0) The status of the plan task.
          */
         planTaskStatus?: pulumi.Input<string | undefined>;
     }
@@ -17484,7 +19257,7 @@ export namespace gpdb {
          */
         ipGroupAttribute?: pulumi.Input<string | undefined>;
         /**
-         * IP whitelist group name.
+         * IP whitelist group name. Defaults to `default`, the built-in whitelist group; a group without a name is applied to the `default` group instead of creating a new one.
          */
         ipGroupName?: pulumi.Input<string | undefined>;
         /**
@@ -17561,11 +19334,11 @@ export namespace gwlb {
 
     export interface LoadBalancerZoneMappingLoadBalancerAddress {
         /**
-         * The ID of the elastic network interface (ENI) used by the GWLB instance.
+         * (String) The ID of the elastic network interface (ENI) used by the GWLB instance.
          */
         eniId?: pulumi.Input<string | undefined>;
         /**
-         * The private IPv4 address.
+         * (String) The private IPv4 address.
          */
         privateIpv4Address?: pulumi.Input<string | undefined>;
     }
@@ -17589,19 +19362,19 @@ export namespace gwlb {
 
     export interface ServerGroupDrainingServer {
         /**
-         * The backend server ID.
+         * (String) The backend server ID.
          */
         serverId?: pulumi.Input<string | undefined>;
         /**
-         * The IP address of the backend server.
+         * (String) The IP address of the backend server.
          */
         serverIp?: pulumi.Input<string | undefined>;
         /**
-         * The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+         * (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
          */
         serverType?: pulumi.Input<string | undefined>;
         /**
-         * Indicates the status of the backend server.
+         * (String) The status of the backend server. Valid values: `Draining`, `Removing`.
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -17652,7 +19425,7 @@ export namespace gwlb {
         /**
          * The URL that is used for health checks.
          *
-         * The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: \_ ; ~ ! ( ) \* \[ ] @ $ ^ : ' , + =
+         * The URL must be 1 to 80 characters in length, and can contain letters, digits, hyphens (-), forward slashes (/), periods (.), percent signs (%), question marks (?), number signs (#), and ampersands (&). The URL can also contain the following extended characters: `_ ; ~ ! ( ) * [ ] @ $ ^ : ' , + =`.
          *
          * The URL must start with a forward slash (/).
          *
@@ -17727,47 +19500,62 @@ export namespace gwlb {
 }
 
 export namespace hbase {
+    export interface InstanceIpWhitelist {
+        /**
+         * (Optional, String) The name of the whitelist group for the target instance. It must be configured for every block.
+         */
+        groupName?: pulumi.Input<string | undefined>;
+        /**
+         * (Optional, Set) The IP addresses or CIDR blocks in this group. At least one value must be configured for every block. The order of values does not affect the plan.
+         */
+        ipLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * (Optional, String) The IP version of the group Valid values:
+         */
+        ipVersion?: pulumi.Input<string | undefined>;
+    }
+
     export interface InstanceSlbConnAddr {
         /**
-         * The Phoenix address.
+         * (Computed, String) The Phoenix address.
          */
         connAddr?: pulumi.Input<string | undefined>;
         /**
-         * The number of the port over which Phoenix connects to the instance.
+         * (Computed, String) The number of the port over which Phoenix connects to the instance.
          */
         connAddrPort?: pulumi.Input<string | undefined>;
         /**
-         * The type of the network. Valid values:
+         * (Computed, String) The type of the network. Valid values:
          */
         netType?: pulumi.Input<string | undefined>;
     }
 
     export interface InstanceUiProxyConnAddr {
         /**
-         * The Phoenix address.
+         * (Computed, String) The Phoenix address.
          */
         connAddr?: pulumi.Input<string | undefined>;
         /**
-         * The number of the port over which Phoenix connects to the instance.
+         * (Computed, String) The number of the port over which Phoenix connects to the instance.
          */
         connAddrPort?: pulumi.Input<string | undefined>;
         /**
-         * The type of the network. Valid values:
+         * (Computed, String) The type of the network. Valid values:
          */
         netType?: pulumi.Input<string | undefined>;
     }
 
     export interface InstanceZkConnAddr {
         /**
-         * The Phoenix address.
+         * (Computed, String) The Phoenix address.
          */
         connAddr?: pulumi.Input<string | undefined>;
         /**
-         * The number of the port over which Phoenix connects to the instance.
+         * (Computed, String) The number of the port over which Phoenix connects to the instance.
          */
         connAddrPort?: pulumi.Input<string | undefined>;
         /**
-         * The type of the network. Valid values:
+         * (Computed, String) The type of the network. Valid values:
          */
         netType?: pulumi.Input<string | undefined>;
     }
@@ -17808,6 +19596,34 @@ export namespace hbr {
         values?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface GetProtectedResourceSnapshotsTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        read?: string;
+    }
+
+    export interface GetProtectedResourceSnapshotsTimeoutsArgs {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        read?: pulumi.Input<string | undefined>;
+    }
+
+    export interface GetProtectedResourcesTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        read?: string;
+    }
+
+    export interface GetProtectedResourcesTimeoutsArgs {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        read?: pulumi.Input<string | undefined>;
+    }
+
     export interface GetServerBackupPlansFilter {
         /**
          * The key of the field to filter. Valid values: `planId`, `instanceId`, `planName`.
@@ -17832,30 +19648,41 @@ export namespace hbr {
 
     export interface OtsBackupPlanOtsDetail {
         /**
-         * The names of the destination tables in the Tablestore instance. **Note:** Required while sourceType equals `OTS_TABLE`.
+         * The names of the destination tables in the Tablestore instance.
+         *
+         * > **NOTE:** Required while sourceType equals `OTS_TABLE`.
          */
         tableNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface OtsBackupPlanRule {
         /**
-         * Backup type. Valid values: `COMPLETE`.
+         * The backup type. Valid values: `COMPLETE`, `INCREMENTAL`.
+         *
+         * > **NOTE:** Required while sourceType equals `OTS_TABLE`.
          */
         backupType?: pulumi.Input<string | undefined>;
         /**
-         * Whether to disable the backup task. Valid values: `true`, `false`. Default values: `false`.
+         * Whether to disable the backup task. Valid values: `true`, `false`.
          */
         disabled?: pulumi.Input<boolean | undefined>;
         /**
          * Backup retention days, the minimum is 1.
+         *
+         * > **NOTE:** Required while sourceType equals `OTS_TABLE`.
          */
         retention?: pulumi.Input<string | undefined>;
         /**
-         * The name of the backup rule.**Note:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
+         * The name of the backup rule.
+         *
+         * > **NOTE:** Required while sourceType equals `OTS_TABLE`. `ruleName` should be unique for the specific user.
          */
         ruleName?: pulumi.Input<string | undefined>;
         /**
          * Backup strategy. Optional format: `I|{startTime}|{interval}`. It means to execute a backup task every `{interval}` starting from `{startTime}`. The backup task for the elapsed time will not be compensated. If the last backup task has not completed yet, the next backup task will not be triggered.
+         *
+         * > **NOTE:** Required while sourceType equals `OTS_TABLE`.
+         *
          * - `startTime` Backup start time, UNIX time seconds.
          */
         schedule?: pulumi.Input<string | undefined>;
@@ -17944,7 +19771,7 @@ export namespace hbr {
          */
         archiveDays?: pulumi.Input<number | undefined>;
         /**
-         * This parameter is required only when the `RuleType` value is **BACKUP. Backup Type
+         * This parameter is required only when the `RuleType` value is **BACKUP. Backup Type. Valid values: `COMPLETE`, `INCREMENTAL`.
          */
         backupType?: pulumi.Input<string | undefined>;
         /**
@@ -17952,7 +19779,7 @@ export namespace hbr {
          */
         dataSourceFilters?: pulumi.Input<pulumi.Input<inputs.hbr.PolicyRuleDataSourceFilter>[] | undefined>;
         /**
-         * Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires.
+         * Specifies whether to enable the backup lock (immutable backup) for the rule. Valid only when `PolicyType` is set to `UDM_ECS_ONLY`. When enabled, backups generated by this rule cannot be deleted until the retention period expires. Once the backup lock is enabled it cannot be disabled: changing `immutable` from `true` to `false`, or removing a locked `SECURITY` rule, makes the update fail and the lock stays enabled on the remote policy. If the policy was imported or its state contains a locked rule that is not declared in the configuration, add that rule with `immutable = true` so Terraform can keep managing the policy.
          */
         immutable?: pulumi.Input<boolean | undefined>;
         /**
@@ -17972,7 +19799,7 @@ export namespace hbr {
          */
         retentionRules?: pulumi.Input<pulumi.Input<inputs.hbr.PolicyRuleRetentionRule>[] | undefined>;
         /**
-         * Rule ID
+         * (String) Rule ID
          */
         ruleId?: pulumi.Input<string | undefined>;
         /**
@@ -18002,7 +19829,7 @@ export namespace hbr {
 
     export interface PolicyRuleRetentionRule {
         /**
-         * Valid values: `annually`, `MONTHLY`, and `WEEKLY`:- `annually`: the first backup of each year. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
+         * Valid values: `DAILY`, `MONTHLY`, `WEEKLY`, `YEARLY`. - `MONTHLY`: The first backup of the month. - `WEEKLY`: The first backup of the week. - `DAILY`: The first backup of the day.
          */
         advancedRetentionType?: pulumi.Input<string | undefined>;
         /**
@@ -18039,11 +19866,15 @@ export namespace hbr {
          */
         appConsistent: pulumi.Input<boolean>;
         /**
-         * Only vaild when DoCopy is true. The destination region ID when replicating to another region. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * Only vaild when DoCopy is true. The destination region ID when replicating to another region.
+         *
+         * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          */
         destinationRegionId?: pulumi.Input<string | undefined>;
         /**
-         * Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * Only vaild when DoCopy is true. The retention days of the destination backup. When not specified, the destination backup will be saved permanently. Default Value: `-1`.
+         *
+         * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          */
         destinationRetention?: pulumi.Input<number | undefined>;
         /**
@@ -18080,15 +19911,15 @@ export namespace hbr {
 export namespace hologram {
     export interface InstanceEndpoint {
         /**
-         * Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
+         * (String) Some old instances have both AnyTunnel and SingleTunnel enabled. When switching from AnyTunnel to SingleTunnel, the endpoints of both are retained. Therefore, one more field is required to store the Endpoint.
          */
         alternativeEndpoints?: pulumi.Input<string | undefined>;
         /**
-         * Whether to turn on the network.
+         * (Bool) Whether to turn on the network.
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * Domain name.
+         * (String) Domain name.
          */
         endpoint?: pulumi.Input<string | undefined>;
         /**
@@ -18100,7 +19931,7 @@ export namespace hologram {
          */
         vpcId?: pulumi.Input<string | undefined>;
         /**
-         * The vpc instance ID.
+         * (String) The vpc instance ID.
          */
         vpcInstanceId?: pulumi.Input<string | undefined>;
         /**
@@ -18110,13 +19941,57 @@ export namespace hologram {
     }
 }
 
+export namespace hsm {
+    export interface ClusterInstance {
+        /**
+         * The id of the HSM instance.
+         */
+        instanceId: pulumi.Input<string>;
+        /**
+         * Whether the instance is the master node of the cluster.
+         */
+        master: pulumi.Input<boolean>;
+        /**
+         * The node id of the HSM instance in the cluster.
+         */
+        nodeId: pulumi.Input<number>;
+    }
+
+    export interface ClusterTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ClusterZone {
+        /**
+         * The id of the vSwitch.
+         */
+        vswitchId: pulumi.Input<string>;
+        /**
+         * The id of the availability zone.
+         */
+        zoneId: pulumi.Input<string>;
+    }
+
+}
+
 export namespace imm {
 }
 
 export namespace imp {
     export interface AppTemplateConfigList {
         /**
-         * Configuration item key. Valid values: ["config.appCallbackAuthKey","config.appCallbackUrl","config.callbackClass.live","config.callbackClass.user","config.livePullDomain","config.livePushDomain","config.multipleClientsLogin","config.regionId","config.streamChangeCallbackUrl"].
+         * Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
          */
         key?: pulumi.Input<string | undefined>;
         /**
@@ -18130,6 +20005,25 @@ export namespace imp {
 }
 
 export namespace ims {
+    export interface ExternalApplicationTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
 }
 
 export namespace iot {
@@ -18160,6 +20054,17 @@ export namespace kvcachestorekvcache {
 }
 
 export namespace kvstore {
+    export interface InstanceAdditionalBandwidth {
+        /**
+         * The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+         */
+        bandwidth?: pulumi.Input<number | undefined>;
+        /**
+         * The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on [cluster](https://www.alibabacloud.com/help/en/redis/user-guide/cluster-instances) and [read/write splitting](https://www.alibabacloud.com/help/en/redis/user-guide/read-write-splitting-based-on-proxy-nodes) instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+         */
+        nodeId?: pulumi.Input<string | undefined>;
+    }
+
     export interface InstanceParameter {
         /**
          * Field `parameters` has been deprecated from provider version 1.101.0 and `config` instead.
@@ -18186,6 +20091,7 @@ export namespace lindorm {
          * Engine
          *
          * Enumeration value:
+         *
          * - `TABLE`: Wide table engine
          * - `TSDB`: Time series Engine
          * - `LSEARCH`: Search engine
@@ -18200,11 +20106,11 @@ export namespace lindorm {
          */
         engineType: pulumi.Input<string>;
         /**
-         * Whether it is the latest version
+         * (Bool) Whether it is the latest version
          */
         isLastVersion?: pulumi.Input<boolean | undefined>;
         /**
-         * Latest Version
+         * (String) Latest Version
          */
         latestVersion?: pulumi.Input<string | undefined>;
         /**
@@ -18212,41 +20118,41 @@ export namespace lindorm {
          */
         nodeGroups?: pulumi.Input<pulumi.Input<inputs.lindorm.InstanceV2EngineListNodeGroup>[] | undefined>;
         /**
-         * Engine Version
+         * (String) Engine Version
          */
         version?: pulumi.Input<string | undefined>;
     }
 
     export interface InstanceV2EngineListConnectAddressList {
         /**
-         * Connect Address
+         * (String) Connect Address
          */
         address?: pulumi.Input<string | undefined>;
         /**
-         * Connect Port
+         * (String) Connect Port
          */
         port?: pulumi.Input<string | undefined>;
         /**
-         * Connect Type:
+         * (String) Connect Type:
          */
         type?: pulumi.Input<string | undefined>;
     }
 
     export interface InstanceV2EngineListNodeGroup {
         /**
-         * Node Type
+         * (String) Node Type
          */
         category?: pulumi.Input<string | undefined>;
         /**
-         * Number of CPU cores
+         * (Int) Number of CPU cores
          */
         cpuCoreCount?: pulumi.Input<number | undefined>;
         /**
-         * Whether to mount  local cloud disks
+         * (Bool) Whether to mount  local cloud disks
          */
         enableAttachLocalDisk?: pulumi.Input<boolean | undefined>;
         /**
-         * Node memory size
+         * (Int) Node memory size
          */
         memorySizeGiB?: pulumi.Input<number | undefined>;
         /**
@@ -18305,11 +20211,11 @@ export namespace lindorm {
          */
         resourceGroupName: pulumi.Input<string>;
         /**
-         * Spec Id
+         * (String) Spec Id
          */
         specId?: pulumi.Input<string | undefined>;
         /**
-         * Node Status
+         * (String) Node Status
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -18326,6 +20232,19 @@ export namespace lindorm {
     }
 }
 
+export namespace live {
+    export interface PrivateLineTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+    }
+}
+
 export namespace log {
     export interface AlertAnnotation {
         /**
@@ -18339,9 +20258,12 @@ export namespace log {
     }
 
     export interface AlertGroupConfiguration {
+        /**
+         * Group configuration's fields list when type is custom.
+         */
         fields?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Group configuration type, including no_group, labels_auto, custom.
+         * Group configuration type, including `noGroup`, `labelsAuto`, custom.
          */
         type: pulumi.Input<string>;
     }
@@ -18352,7 +20274,7 @@ export namespace log {
          */
         condition: pulumi.Input<string>;
         /**
-         * Join type, including cross_join, inner_join, left_join, right_join, full_join, left_exclude, right_exclude, concat, no_join.
+         * Join type, including `crossJoin`, `innerJoin`, `leftJoin`, `rightJoin`, `fullJoin`, `leftExclude`, `rightExclude`, concat, `noJoin`.
          */
         type: pulumi.Input<string>;
     }
@@ -18426,7 +20348,7 @@ export namespace log {
          */
         logstore?: pulumi.Input<string | undefined>;
         /**
-         * default disable, whether to use power sql. support auto, enable, disable.
+         * default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
          */
         powerSqlMode?: pulumi.Input<string | undefined>;
         /**
@@ -18472,6 +20394,9 @@ export namespace log {
          * Day of week when type is Weekly, including 0,1,2,3,4,5,6, 0 for Sunday, 1 for Monday
          */
         dayOfWeek?: pulumi.Input<number | undefined>;
+        /**
+         * Delay time for schedule.
+         */
         delay?: pulumi.Input<number | undefined>;
         /**
          * Hour of day when type is Weekly/Daily.
@@ -18481,6 +20406,9 @@ export namespace log {
          * Execution interval. 60 seconds minimum, such as 60s, 1h. used when type is FixedRate.
          */
         interval?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to run the alert immediately.
+         */
         runImmediately?: pulumi.Input<boolean | undefined>;
         /**
          * Time zone for schedule.
@@ -18494,7 +20422,7 @@ export namespace log {
 
     export interface AlertSeverityConfiguration {
         /**
-         * Severity when this condition is met.
+         * Severity when this condition is met. The map supports `condition` (condition for each row) and `countCondition` (count's condition for the rows met condition above) keys.
          */
         evalCondition: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
         /**
@@ -18537,8 +20465,6 @@ export namespace log {
         accessKeySecret?: pulumi.Input<string | undefined>;
         /**
          * LogETL datasets.
-         *
-         * > **Note:** `fromTime` and `toTime` no modification allowed after successful creation.
          */
         datasets?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
@@ -18587,8 +20513,33 @@ export namespace log {
     }
 
     export interface OssShipperParquetConfig {
+        /**
+         * The name of the key.
+         */
         name: pulumi.Input<string>;
+        /**
+         * Type of configuration name.
+         */
         type: pulumi.Input<string>;
+    }
+
+    export interface SavedSearchTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 
     export interface StoreEncryptConf {
@@ -18601,7 +20552,7 @@ export namespace log {
          */
         encryptType?: pulumi.Input<string | undefined>;
         /**
-         * User bring your own key (BYOK) encryption Refer to details, the format is as follows. See userCmkInfo below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
+         * User bring your own key (BYOK) encryption Refer to details, the format is as follows. See `userCmkInfo` below. `{ "cmkKeyId": "yourCmkKeyId", "arn": "yourRoleArn", "regionId": "youCmkRegionId" }`. See `userCmkInfo` below.
          */
         userCmkInfo?: pulumi.Input<inputs.log.StoreEncryptConfUserCmkInfo | undefined>;
     }
@@ -18627,15 +20578,15 @@ export namespace log {
          */
         alias?: pulumi.Input<string | undefined>;
         /**
-         * Whether the case sensitive for the field. Default to false. It is valid when "type" is "text" or "json".
+         * Whether the case sensitive for the field. Default to `false`. It is valid when "type" is "text" or "json".
          */
         caseSensitive?: pulumi.Input<boolean | undefined>;
         /**
-         * Whether to enable field analytics. Default to true.
+         * Whether to enable field analytics. Default to `true`.
          */
         enableAnalytics?: pulumi.Input<boolean | undefined>;
         /**
-         * Whether includes the chinese for the field. Default to false. It is valid when "type" is "text" or "json".
+         * Whether includes the chinese for the field. Default to `false`. It is valid when "type" is "text" or "json".
          */
         includeChinese?: pulumi.Input<boolean | undefined>;
         /**
@@ -18643,7 +20594,7 @@ export namespace log {
          */
         jsonKeys?: pulumi.Input<pulumi.Input<inputs.log.StoreIndexFieldSearchJsonKey>[] | undefined>;
         /**
-         * When using the jsonKeys field, this field is required.
+         * When using the `jsonKeys` field, this field is required.
          */
         name: pulumi.Input<string>;
         /**
@@ -18651,7 +20602,7 @@ export namespace log {
          */
         token?: pulumi.Input<string | undefined>;
         /**
-         * The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+         * The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
          */
         type?: pulumi.Input<string | undefined>;
     }
@@ -18662,28 +20613,26 @@ export namespace log {
          */
         alias?: pulumi.Input<string | undefined>;
         /**
-         * Whether to enable statistics. default to true.
-         *
-         * > **Note:** At least one of the "fullText" and "fieldSearch" should be specified.
+         * Whether to enable statistics. default to `true`.
          */
         docValue?: pulumi.Input<boolean | undefined>;
         /**
-         * When using the jsonKeys field, this field is required.
+         * When using the `jsonKeys` field, this field is required.
          */
         name: pulumi.Input<string>;
         /**
-         * The type of one field. Valid values: ["long", "text", "double"]. Default to "long"
+         * The type of one field. Valid values: `long`, `text`, `double`. Default to `long`
          */
         type?: pulumi.Input<string | undefined>;
     }
 
     export interface StoreIndexFullText {
         /**
-         * Whether the case sensitive. Default to false.
+         * Whether the case sensitive. Default to `false`.
          */
         caseSensitive?: pulumi.Input<boolean | undefined>;
         /**
-         * Whether includes the chinese. Default to false.
+         * Whether includes the chinese. Default to `false`.
          */
         includeChinese?: pulumi.Input<boolean | undefined>;
         /**
@@ -18694,19 +20643,19 @@ export namespace log {
 
     export interface StoreShard {
         /**
-         * The begin value of the shard range(MD5), included in the shard range.
+         * (String) The begin value of the shard range(MD5), included in the shard range.
          */
         beginKey?: pulumi.Input<string | undefined>;
         /**
-         * The end value of the shard range(MD5), not included in shard range.
+         * (String) The end value of the shard range(MD5), not included in shard range.
          */
         endKey?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the shard.
+         * (Int) The ID of the shard.
          */
         id?: pulumi.Input<number | undefined>;
         /**
-         * Shard status, only two status of `readwrite` and `readonly`.
+         * (String) Shard status, only two status of `readwrite` and `readonly`.
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -18746,7 +20695,8 @@ export namespace maxcompute {
         enableDr?: pulumi.Input<boolean | undefined>;
         /**
          * Storage encryption. For details, see [Storage Encryption](https://www.alibabacloud.com/help/en/maxcompute/security-and-compliance/storage-encryption)
-         * > **NOTE :**:
+         *
+         * > **NOTE:**
          * To enable storage encryption, you need to modify the parameters of the basic attributes of the MaxCompute project. This operation permission is authenticated by RAM, and you need to have the Super_Administrator role permission of the corresponding project.
          *
          * To configure the permissions and IP whitelist parameters of the MaxCompute project, you must have the management permissions (Admin) of the corresponding project, including Super_Administrator, Admin, or custom management permissions. For more information, see the project management permissions list.
@@ -18802,7 +20752,7 @@ export namespace maxcompute {
 
     export interface ProjectPropertiesTableLifecycle {
         /**
-         * Project type
+         * (String) Project type
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -18837,7 +20787,7 @@ export namespace maxcompute {
          */
         usingAcl?: pulumi.Input<boolean | undefined>;
         /**
-         * Set whether to use the Policy permission control function (https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
+         * Set whether to use the [Policy permission control function](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1), that is, set the CheckPermissionUsingACL attribute, which is in use by default.
          */
         usingPolicy?: pulumi.Input<boolean | undefined>;
     }
@@ -18875,11 +20825,11 @@ export namespace maxcompute {
          */
         elasticReservedCu: pulumi.Input<number>;
         /**
-         * The value of maxCU in Reserved CUs.
+         * (Int) The value of maxCU in Reserved CUs.
          */
         maxCu?: pulumi.Input<number | undefined>;
         /**
-         * The value of minCU in Reserved CUs.
+         * (Int) The value of minCU in Reserved CUs.
          */
         minCu?: pulumi.Input<number | undefined>;
     }
@@ -18903,11 +20853,11 @@ export namespace maxcompute {
          */
         elasticReservedCu: pulumi.Input<number>;
         /**
-         * The value of maxCU in Reserved CUs.
+         * (Int) The value of maxCU in Reserved CUs.
          */
         maxCu: pulumi.Input<number>;
         /**
-         * The value of minCU in Reserved CUs.
+         * (Int) The value of minCU in Reserved CUs.
          */
         minCu: pulumi.Input<number>;
     }
@@ -18922,7 +20872,7 @@ export namespace maxcompute {
          */
         plan: pulumi.Input<string>;
         /**
-         * The type of the quota plan. Valid values: daily
+         * The type of the quota plan. Valid values: `daily`
          *
          * > **NOTE:** Currently, only daily is supported.
          */
@@ -18957,11 +20907,11 @@ export namespace maxcompute {
 
     export interface QuotaSubQuotaInfoListParameter {
         /**
-         * Enable priority. Valid values: true/false, default: false
+         * Enable priority. Valid values: `true`/`false`, default: `false`
          */
         enablePriority?: pulumi.Input<boolean | undefined>;
         /**
-         * Exclusive or not. Valid values: true/false, default: false
+         * Exclusive or not. Valid values: `true`/`false`, default: `false`
          */
         forceReservedMin?: pulumi.Input<boolean | undefined>;
         /**
@@ -18977,11 +20927,11 @@ export namespace maxcompute {
          */
         minCu: pulumi.Input<number>;
         /**
-         * Scheduling policy. Valid values: Fifo/Fair, default: Fifo
+         * Scheduling policy. Valid values: `Fifo`/`Fair`, default: `Fifo`
          */
         schedulerType?: pulumi.Input<string | undefined>;
         /**
-         * Single job CU upper limit. Valid value: greater than or equal to 1
+         * Single job CU upper limit. Valid value: `greater` than or equal to 1
          *
          * > **NOTE:** -- If you want to not restrict SingleJobCuLimit, please make sure that this parameter is not included in the configuration at all. That is, do not configure SingleJobCuLimit to "null" or any other invalid value
          */
@@ -19030,18 +20980,9 @@ export namespace message {
     }
 
     export interface ServiceEventRuleMatchRule {
-        /**
-         * Match state. valid values: `true`, `false`.
-         */
         matchState?: pulumi.Input<string | undefined>;
         name?: pulumi.Input<string | undefined>;
-        /**
-         * Prefix matching rule.
-         */
         prefix?: pulumi.Input<string | undefined>;
-        /**
-         * Suffix matching rule.
-         */
         suffix?: pulumi.Input<string | undefined>;
     }
 
@@ -19070,6 +21011,17 @@ export namespace message {
          */
         enabled?: pulumi.Input<boolean | undefined>;
     }
+
+    export interface ServiceSubscriptionDmAttributes {
+        /**
+         * ) The sender address configured in Direct Mail, for example `notify@example.com`.
+         */
+        accountName?: pulumi.Input<string | undefined>;
+        /**
+         * ) The email subject.
+         */
+        subject?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace mhub {
@@ -19092,32 +21044,35 @@ export namespace mongodb {
 
     export interface InstanceReplicaSet {
         /**
-         * The connection address of the node.
+         * (String) The connection address of the node.
          */
         connectionDomain?: pulumi.Input<string | undefined>;
         /**
-         * The connection port of the node.
+         * (String) The connection port of the node.
          */
         connectionPort?: pulumi.Input<string | undefined>;
         /**
-         * The network type of the instance. Valid values: `VPC`.
+         * The network type of the instance. Valid values: `Classic`, `VPC`.
+         *
          * > **NOTE:** From 2022.2.21, `networkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
          */
         networkType?: pulumi.Input<string | undefined>;
         /**
-         * The role of the node.
+         * (String) The role of the node.
          */
         replicaSetRole?: pulumi.Input<string | undefined>;
         /**
-         * The id of the role.
+         * (String) The id of the role.
          */
         roleId?: pulumi.Input<string | undefined>;
         /**
-         * VPC instance ID.
+         * (String) VPC instance ID.
          */
         vpcCloudInstanceId?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the VPC. > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+         * The ID of the VPC. ->
+         *
+         * > **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
          */
         vpcId?: pulumi.Input<string | undefined>;
         /**
@@ -19143,19 +21098,19 @@ export namespace mongodb {
 
     export interface InstanceZoneInfo {
         /**
-         * The ID of the node.
+         * (String) The ID of the node.
          */
         insName?: pulumi.Input<string | undefined>;
         /**
-         * The type of the node.
+         * (String) The type of the node.
          */
         nodeType?: pulumi.Input<string | undefined>;
         /**
-         * The id of the role.
+         * (String) The id of the role.
          */
         roleId?: pulumi.Input<string | undefined>;
         /**
-         * The role of the node.
+         * (String) The role of the node.
          */
         roleType?: pulumi.Input<string | undefined>;
         /**
@@ -19168,27 +21123,27 @@ export namespace mongodb {
 
     export interface PublicNetworkAddressReplicaSet {
         /**
-         * The connection address of the node.
+         * (String) The connection address of the node.
          */
         connectionDomain?: pulumi.Input<string | undefined>;
         /**
-         * The connection port of the node.
+         * (String) The connection port of the node.
          */
         connectionPort?: pulumi.Input<string | undefined>;
         /**
-         * The connection type.
+         * (String) The connection type.
          */
         connectionType?: pulumi.Input<string | undefined>;
         /**
-         * The network type, should be always "Public".
+         * (String) The network type, should be always "Public".
          */
         networkType?: pulumi.Input<string | undefined>;
         /**
-         * The role of the node.
+         * (String) The role of the node.
          */
         replicaSetRole?: pulumi.Input<string | undefined>;
         /**
-         * The id of the role.
+         * (String) The id of the role.
          */
         roleId?: pulumi.Input<string | undefined>;
     }
@@ -19210,15 +21165,15 @@ export namespace mongodb {
 
     export interface ShardingInstanceConfigServerList {
         /**
-         * The connection address of the Config Server node.
+         * (String) The connection address of the Config Server node.
          */
         connectString?: pulumi.Input<string | undefined>;
         /**
-         * The max connections of the Config Server node.
+         * (Int) The max connections of the Config Server node.
          */
         maxConnections?: pulumi.Input<number | undefined>;
         /**
-         * The maximum IOPS of the Config Server node.
+         * (Int) The maximum IOPS of the Config Server node.
          */
         maxIops?: pulumi.Input<number | undefined>;
         /**
@@ -19226,11 +21181,11 @@ export namespace mongodb {
          */
         nodeClass?: pulumi.Input<string | undefined>;
         /**
-         * The description of the Config Server node.
+         * (String) The description of the Config Server node.
          */
         nodeDescription?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the Config Server node.
+         * (String) The ID of the Config Server node.
          */
         nodeId?: pulumi.Input<string | undefined>;
         /**
@@ -19238,14 +21193,14 @@ export namespace mongodb {
          */
         nodeStorage?: pulumi.Input<number | undefined>;
         /**
-         * The connection port of the Config Server node.
+         * (Int) The connection port of the Config Server node.
          */
         port?: pulumi.Input<number | undefined>;
     }
 
     export interface ShardingInstanceMongoList {
         /**
-         * The connection address of the Config Server node.
+         * (String) The connection address of the Config Server node.
          */
         connectString?: pulumi.Input<string | undefined>;
         /**
@@ -19253,11 +21208,11 @@ export namespace mongodb {
          */
         nodeClass: pulumi.Input<string>;
         /**
-         * The ID of the Config Server node.
+         * (String) The ID of the Config Server node.
          */
         nodeId?: pulumi.Input<string | undefined>;
         /**
-         * The connection port of the Config Server node.
+         * (Int) The connection port of the Config Server node.
          */
         port?: pulumi.Input<number | undefined>;
     }
@@ -19294,7 +21249,7 @@ export namespace mongodb {
          */
         nodeClass: pulumi.Input<string>;
         /**
-         * The ID of the Config Server node.
+         * (String) The ID of the Config Server node.
          */
         nodeId?: pulumi.Input<string | undefined>;
         /**
@@ -19311,19 +21266,19 @@ export namespace mongodb {
 
     export interface ShardingInstanceZoneInfo {
         /**
-         * The ID of the node.
+         * (String) The ID of the node.
          */
         insName?: pulumi.Input<string | undefined>;
         /**
-         * The type of the node.
+         * (String) The type of the node.
          */
         nodeType?: pulumi.Input<string | undefined>;
         /**
-         * The role ID.
+         * (String) The role ID.
          */
         roleId?: pulumi.Input<string | undefined>;
         /**
-         * The role of the node.
+         * (String) The role of the node.
          */
         roleType?: pulumi.Input<string | undefined>;
         /**
@@ -19335,19 +21290,19 @@ export namespace mongodb {
 
     export interface ShardingNetworkPrivateAddressNetworkAddress {
         /**
-         * The remaining duration of the classic network endpoint.
+         * (String) The remaining duration of the classic network endpoint.
          */
         expiredTime?: pulumi.Input<string | undefined>;
         /**
-         * The IP address of the instance.
+         * (String) The IP address of the instance.
          */
         ipAddress?: pulumi.Input<string | undefined>;
         /**
-         * The connection string of the instance.
+         * (String) The connection string of the instance.
          */
         networkAddress?: pulumi.Input<string | undefined>;
         /**
-         * The network type of the instance.
+         * (String) The network type of the instance.
          */
         networkType?: pulumi.Input<string | undefined>;
         /**
@@ -19355,42 +21310,42 @@ export namespace mongodb {
          */
         nodeId?: pulumi.Input<string | undefined>;
         /**
-         * The type of the node.
+         * (String) The type of the node.
          */
         nodeType?: pulumi.Input<string | undefined>;
         /**
-         * The port that is used to connect to the instance.
+         * (String) The port that is used to connect to the instance.
          */
         port?: pulumi.Input<string | undefined>;
         /**
-         * The role of the node.
+         * (String) The role of the node.
          */
         role?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the VPC.
+         * (String) The ID of the VPC.
          */
         vpcId?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the vSwitch in the VPC.
+         * (String) The ID of the vSwitch in the VPC.
          */
         vswitchId?: pulumi.Input<string | undefined>;
     }
 
     export interface ShardingNetworkPublicAddressNetworkAddress {
         /**
-         * The remaining duration of the classic network address. Unit: `seconds`.
+         * (String) The remaining duration of the classic network address. Unit: `seconds`.
          */
         expiredTime?: pulumi.Input<string | undefined>;
         /**
-         * The IP address of the instance.
+         * (String) The IP address of the instance.
          */
         ipAddress?: pulumi.Input<string | undefined>;
         /**
-         * The endpoint of the instance.
+         * (String) The endpoint of the instance.
          */
         networkAddress?: pulumi.Input<string | undefined>;
         /**
-         * The network type.
+         * (String) The network type.
          */
         networkType?: pulumi.Input<string | undefined>;
         /**
@@ -19398,23 +21353,23 @@ export namespace mongodb {
          */
         nodeId?: pulumi.Input<string | undefined>;
         /**
-         * The type of the node.
+         * (String) The type of the node.
          */
         nodeType?: pulumi.Input<string | undefined>;
         /**
-         * The port number.
+         * (String) The port number.
          */
         port?: pulumi.Input<string | undefined>;
         /**
-         * The role of the node.
+         * (String) The role of the node.
          */
         role?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the VPC.
+         * (String) The ID of the VPC.
          */
         vpcId?: pulumi.Input<string | undefined>;
         /**
-         * The vSwitch ID of the VPC.
+         * (String) The vSwitch ID of the VPC.
          */
         vswitchId?: pulumi.Input<string | undefined>;
     }
@@ -19423,35 +21378,35 @@ export namespace mongodb {
 export namespace mse {
     export interface GatewaySlbList {
         /**
-         * The associate id.
+         * (String) The associate id.
          */
         associateId?: pulumi.Input<string | undefined>;
         /**
-         * The Mode of the gateway slb.
+         * (String) The Mode of the gateway slb.
          */
         gatewaySlbMode?: pulumi.Input<string | undefined>;
         /**
-         * The Status of the gateway slb.
+         * (String) The Status of the gateway slb.
          */
         gatewaySlbStatus?: pulumi.Input<string | undefined>;
         /**
-         * The creation time of the gateway slb.
+         * (String) The creation time of the gateway slb.
          */
         gmtCreate?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the gateway slb.
+         * (String) The ID of the gateway slb.
          */
         slbId?: pulumi.Input<string | undefined>;
         /**
-         * The ip of the gateway slb.
+         * (String) The ip of the gateway slb.
          */
         slbIp?: pulumi.Input<string | undefined>;
         /**
-         * The port of the gateway slb.
+         * (String) The port of the gateway slb.
          */
         slbPort?: pulumi.Input<string | undefined>;
         /**
-         * The type of the gateway slb.
+         * (String) The type of the gateway slb.
          */
         type?: pulumi.Input<string | undefined>;
     }
@@ -19465,7 +21420,7 @@ export namespace nas {
          */
         posixGroupId?: pulumi.Input<number | undefined>;
         /**
-         * The ID of the second user group.
+         * (List) The ID of the second user group.
          */
         posixSecondaryGroupIds?: pulumi.Input<pulumi.Input<number>[] | undefined>;
         /**
@@ -19489,6 +21444,29 @@ export namespace nas {
         permission?: pulumi.Input<string | undefined>;
     }
 
+    export interface FileSystemAutoUpgradeConfig {
+        /**
+         * The capacity usage threshold. Valid values: `1` to `99`. Unit: percent.
+         */
+        capacityUsedRatio?: pulumi.Input<number | undefined>;
+        /**
+         * Whether to enable automatic capacity expansion.
+         */
+        enabled?: pulumi.Input<boolean | undefined>;
+        /**
+         * The capacity expansion step. Unit: GiB.
+         */
+        step?: pulumi.Input<number | undefined>;
+        /**
+         * The duration threshold. Unit: minutes.
+         *
+         * > **NOTE:** Automatic capacity expansion is a modify-time feature: it is applied through the NAS ModifyFileSystem API after the file system has been created.
+         *
+         * > **NOTE:** This block is Optional and Computed. Removing the entire block from the configuration does **not** disable automatic capacity expansion or send a disable request to the server; the previous server value is retained as a computed value and the plan stays stable. To disable automatic capacity expansion, set `enabled = false` explicitly. When only `enabled` is configured, the other attributes (`capacityUsedRatio`, `step`, `time`) become computed and are read back from the server.
+         */
+        time?: pulumi.Input<number | undefined>;
+    }
+
     export interface FileSystemNfsAcl {
         /**
          * Whether the NFS ACL function is enabled.
@@ -19509,7 +21487,7 @@ export namespace nas {
 
     export interface FileSystemRecycleBin {
         /**
-         * Recycle Bin open time
+         * (String) Recycle Bin open time
          */
         enableTime?: pulumi.Input<string | undefined>;
         /**
@@ -19517,11 +21495,11 @@ export namespace nas {
          */
         reservedDays?: pulumi.Input<number | undefined>;
         /**
-         * Amount of low-frequency data stored in the recycle bin. Unit: Byte.
+         * (Int) Amount of low-frequency data stored in the recycle bin. Unit: Byte.
          */
         secondarySize?: pulumi.Input<number | undefined>;
         /**
-         * The amount of files stored in the Recycle Bin. Unit: Byte.
+         * (Int) The amount of files stored in the Recycle Bin. Unit: Byte.
          */
         size?: pulumi.Input<number | undefined>;
         /**
@@ -19599,7 +21577,7 @@ export namespace nlb {
          */
         enabled?: pulumi.Input<boolean | undefined>;
         /**
-         * Opening time of the configuration read-only mode.
+         * (String) Opening time of the configuration read-only mode.
          */
         enabledTime?: pulumi.Input<string | undefined>;
         /**
@@ -19612,7 +21590,7 @@ export namespace nlb {
 
     export interface LoadBalancerModificationProtectionConfig {
         /**
-         * Opening time of the configuration read-only mode.
+         * (String) Opening time of the configuration read-only mode.
          */
         enabledTime?: pulumi.Input<string | undefined>;
         /**
@@ -19637,7 +21615,7 @@ export namespace nlb {
          */
         allocationId?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the elastic network interface (ENI).
+         * (String) The ID of the elastic network interface (ENI).
          */
         eniId?: pulumi.Input<string | undefined>;
         /**
@@ -19657,11 +21635,11 @@ export namespace nlb {
          */
         privateIpv4Address?: pulumi.Input<string | undefined>;
         /**
-         * The public IPv4 address of the NLB instance.
+         * (String) The public IPv4 address of the NLB instance.
          */
         publicIpv4Address?: pulumi.Input<string | undefined>;
         /**
-         * Zone Status
+         * (String) Zone Status
          */
         status?: pulumi.Input<string | undefined>;
         /**
@@ -19722,7 +21700,7 @@ export namespace nlb {
          */
         healthCheckReq?: pulumi.Input<string | undefined>;
         /**
-         * The protocol that you want to use for health checks. Valid values: `TCP` (default) and `HTTP`.
+         * The protocol that you want to use for health checks. Valid values: `HTTP`, `TCP`, `UDP`.
          */
         healthCheckType?: pulumi.Input<string | undefined>;
         /**
@@ -19758,12 +21736,42 @@ export namespace ocean {
 }
 
 export namespace oos {
+    export interface GetInventoriesFilter {
+        /**
+         * The property name of the component, for example `ACS:InstanceInformation.InstanceId`.
+         */
+        name: string;
+        /**
+         * The comparison operator for the component property query value. Valid values: `Equal`, `NotEqual`, `BeginWith`, `LessThan` and `GreaterThan`.
+         */
+        operator: string;
+        /**
+         * The list of component property query values.
+         */
+        values: string[];
+    }
+
+    export interface GetInventoriesFilterArgs {
+        /**
+         * The property name of the component, for example `ACS:InstanceInformation.InstanceId`.
+         */
+        name: pulumi.Input<string>;
+        /**
+         * The comparison operator for the component property query value. Valid values: `Equal`, `NotEqual`, `BeginWith`, `LessThan` and `GreaterThan`.
+         */
+        operator: pulumi.Input<string>;
+        /**
+         * The list of component property query values.
+         */
+        values: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
 }
 
 export namespace opensearch {
     export interface AppGroupOrder {
         /**
-         * Whether to renew automatically. It only takes effect when the parameter paymentType takes the value `Subscription`.
+         * Whether to renew automatically. It only takes effect when the parameter `paymentType` takes the value `Subscription`.
          */
         autoRenew?: pulumi.Input<boolean | undefined>;
         /**
@@ -19790,14 +21798,7 @@ export namespace opensearch {
          */
         qps?: pulumi.Input<number | undefined>;
         /**
-         * Specification. Valid values:
-         * * `opensearch.share.junior`: Entry-level.
-         * * `opensearch.share.common`: Shared universal.
-         * * `opensearch.share.compute`: Shared computing.
-         * * `opensearch.share.storage`: Shared storage type.
-         * * `opensearch.private.common`: Exclusive universal type.
-         * * `opensearch.private.compute`: Exclusive computing type.
-         * * `opensearch.private.storage`: Exclusive storage type
+         * Specification. Valid values: `opensearch.share.junior` (Entry-level), `opensearch.share.common` (Shared universal), `opensearch.share.compute` (Shared computing), `opensearch.share.storage` (Shared storage type), `opensearch.private.common` (Exclusive universal type), `opensearch.private.compute` (Exclusive computing type), `opensearch.private.storage` (Exclusive storage type).
          */
         spec: pulumi.Input<string>;
     }
@@ -19836,11 +21837,11 @@ export namespace oss {
          */
         certificate?: pulumi.Input<string | undefined>;
         /**
-         * Certificate creation time
+         * (String) Certificate creation time
          */
         creationDate?: pulumi.Input<string | undefined>;
         /**
-         * Certificate Fingerprint
+         * (String) Certificate Fingerprint
          */
         fingerprint?: pulumi.Input<string | undefined>;
         /**
@@ -19848,19 +21849,19 @@ export namespace oss {
          */
         privateKey?: pulumi.Input<string | undefined>;
         /**
-         * Cname status
+         * (String) Certificate Status
          */
         status?: pulumi.Input<string | undefined>;
         /**
-         * Certificate Type
+         * (String) Certificate Type
          */
         type?: pulumi.Input<string | undefined>;
         /**
-         * Certificate validity period end time
+         * (String) Certificate validity period end time
          */
         validEndDate?: pulumi.Input<string | undefined>;
         /**
-         * Certificate validity period start time
+         * (String) Certificate validity period start time
          */
         validStartDate?: pulumi.Input<string | undefined>;
     }
@@ -19871,7 +21872,7 @@ export namespace oss {
          */
         allowedHeaders?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+         * The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
          */
         allowedMethods: pulumi.Input<pulumi.Input<string>[]>;
         /**
@@ -19951,7 +21952,7 @@ export namespace oss {
          */
         bucket?: pulumi.Input<string | undefined>;
         /**
-         * The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+         * The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
          */
         encryption?: pulumi.Input<inputs.oss.BucketInventoryDestinationOssBucketDestinationEncryption | undefined>;
         /**
@@ -20184,11 +22185,12 @@ export namespace oss {
          */
         isAccessTime?: pulumi.Input<boolean | undefined>;
         /**
-         * Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+         * Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+         * `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
          */
         returnToStdWhenVisit?: pulumi.Input<boolean | undefined>;
         /**
-         * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+         * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
          */
         storageClass: pulumi.Input<string>;
     }
@@ -20207,11 +22209,12 @@ export namespace oss {
          */
         isAccessTime?: pulumi.Input<boolean | undefined>;
         /**
-         * Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+         * Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+         * `NOTE`: When `isAccessTime` is set to `true` and `returnToStdWhenVisit` is set to `true`, `storageClass` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `isAccessTime` is not set to `true`, the provider does not send `returnToStdWhenVisit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `accessMonitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
          */
         returnToStdWhenVisit?: pulumi.Input<boolean | undefined>;
         /**
-         * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+         * The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
          */
         storageClass: pulumi.Input<string>;
     }
@@ -20240,11 +22243,11 @@ export namespace oss {
          */
         days?: pulumi.Input<number | undefined>;
         /**
-         * Compliance retention mode.
+         * Compliance retention mode. Valid values: `COMPLIANCE`.
          */
         mode?: pulumi.Input<string | undefined>;
         /**
-         * Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+         * Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
          */
         years?: pulumi.Input<number | undefined>;
     }
@@ -20327,11 +22330,11 @@ export namespace oss {
 
     export interface BucketReplicationProgress {
         /**
-         * The percentage of the replicated historical data. This element is valid only when historicalObjectReplication is set to enabled.
+         * (String) The percentage of the replicated historical data. This element is valid only when `historicalObjectReplication` is set to enabled.
          */
         historicalObject?: pulumi.Input<string | undefined>;
         /**
-         * The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+         * (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
          */
         newObject?: pulumi.Input<string | undefined>;
     }
@@ -20349,14 +22352,25 @@ export namespace oss {
 
     export interface BucketReplicationSourceSelectionCriteria {
         /**
+         * Specifies whether to replicate delete markers generated in the source bucket. See `incrementalDeleteMarker` below.
+         */
+        incrementalDeleteMarker?: pulumi.Input<inputs.oss.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker | undefined>;
+        /**
          * Filter source objects encrypted by using SSE-KMS. See `sseKmsEncryptedObjects` below.
          */
         sseKmsEncryptedObjects?: pulumi.Input<inputs.oss.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects | undefined>;
     }
 
+    export interface BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker {
+        /**
+         * (String) The status of the data replication task. Can be starting, doing and closing.
+         */
+        status?: pulumi.Input<string | undefined>;
+    }
+
     export interface BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects {
         /**
-         * The status of the data replication task. Can be starting, doing and closing.
+         * (String) The status of the data replication task. Can be starting, doing and closing.
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -20586,7 +22600,9 @@ export namespace oss {
          */
         mirrorIsExpressTunnel?: pulumi.Input<boolean | undefined>;
         /**
-         * Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
+         * Mirror back-to-source multi-source station configuration container.
+         *
+         * > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorMultiAlternates` below.
          */
         mirrorMultiAlternates?: pulumi.Input<inputs.oss.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates | undefined>;
         /**
@@ -20602,7 +22618,9 @@ export namespace oss {
          */
         mirrorProxyPass?: pulumi.Input<boolean | undefined>;
         /**
-         * The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
+         * The container that saves the image back to the source and returns the response header rule.
+         *
+         * > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorReturnHeaders` below.
          */
         mirrorReturnHeaders?: pulumi.Input<inputs.oss.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders | undefined>;
         /**
@@ -20622,7 +22640,9 @@ export namespace oss {
          */
         mirrorSwitchAllErrors?: pulumi.Input<boolean | undefined>;
         /**
-         * Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
+         * Save the label according to the parameters when saving the file from the mirror back to the source.
+         *
+         * > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirrorTaggings` below.
          */
         mirrorTaggings?: pulumi.Input<inputs.oss.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings | undefined>;
         /**
@@ -20782,7 +22802,7 @@ export namespace oss {
 export namespace ots {
     export interface SearchIndexSchema {
         /**
-         * A list of field schemas. See `fieldSchema` below.
+         * A list of field schemas. The Provider ignores field order when comparing the enclosing `schema` block. See `fieldSchema` below.
          */
         fieldSchemas: pulumi.Input<pulumi.Input<inputs.ots.SearchIndexSchemaFieldSchema>[]>;
         /**
@@ -20797,33 +22817,113 @@ export namespace ots {
 
     export interface SearchIndexSchemaFieldSchema {
         /**
-         * Specifies the type of the analyzer that you want to use. If fieldType is set to Text, you can configure this parameter. Otherwise, the default analyzer type single-word tokenization is used.
+         * Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
          */
         analyzer?: pulumi.Input<string | undefined>;
         /**
-         * Specifies whether to enable sorting and aggregation. Type: Boolean. Sorting can be enabled only for fields for which enableSortAndAgg is set to true.
+         * Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+         */
+        dateFormatLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
          */
         enableSortAndAgg?: pulumi.Input<boolean | undefined>;
         /**
-         * The name of the field that is used to sort data. only required if sorterType is FieldSort.
+         * The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
          */
         fieldName: pulumi.Input<string>;
         /**
-         * Specifies the type of the field. Valid values: Text, Long, Double, Boolean, Keyword, Date, GeoPoint, Nested.
+         * Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
          */
         fieldType: pulumi.Input<string>;
         /**
-         * Specifies whether to enable indexing for the column. Type: Boolean.
+         * Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
          */
         index?: pulumi.Input<boolean | undefined>;
         /**
-         * Specifies whether the value is an array. Type: Boolean.
+         * Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
          */
         isArray?: pulumi.Input<boolean | undefined>;
         /**
-         * Specifies whether to store the value of the field in the search index. Type: Boolean. If you set store to true, you can read the value of the field from the search index without querying the data table. This improves query performance.
+         * Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+         */
+        isVirtualField?: pulumi.Input<boolean | undefined>;
+        /**
+         * Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+         */
+        sourceFieldName?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
          */
         store?: pulumi.Input<boolean | undefined>;
+        /**
+         * The sub-fields of a top-level field whose `fieldType` is `Nested`; required in that case. Only one nesting level is supported. See `subFieldSchemas` below. Available since v2.4.0.
+         *
+         * > **NOTE:** The Provider rejects attributes that do not apply to a `Nested` container itself (`index = false`, `isArray = true`, `store = true`, a non-empty `analyzer`, `enableSortAndAgg = true` and `isVirtualField = true`) at plan time, so an invalid configuration fails before any resource is created or replaced; omit `index` on a `Nested` field, which is always indexed. `Vector` fields are not supported as `Nested` sub-fields.
+         */
+        subFieldSchemas?: pulumi.Input<pulumi.Input<inputs.ots.SearchIndexSchemaFieldSchemaSubFieldSchema>[] | undefined>;
+        /**
+         * The vector settings of a field whose `fieldType` is `Vector`. Required for `Vector` fields and not supported for other field types. See `vectorOptions` below. Available since v2.4.0.
+         */
+        vectorOptions?: pulumi.Input<inputs.ots.SearchIndexSchemaFieldSchemaVectorOptions | undefined>;
+    }
+
+    export interface SearchIndexSchemaFieldSchemaSubFieldSchema {
+        /**
+         * Specifies the type of the analyzer of the sub-field. Type: String. Applies to `Text` sub-fields. Valid values: `SingleWord`, `Split`, `MinWord`, `MaxWord`, `Fuzzy`. Available since v2.4.0.
+         */
+        analyzer?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies the date formats supported by a `Date` sub-field; other sub-field types do not support this argument. This parameter is required when the sub-field `fieldType` is `Date`. Use `epochSecond`, `epochMillis`, `epochMicros` or `epochNanos` for numeric timestamps, or a custom format matching string date values such as `yyyy-MM-dd HH:mm:ss.SSS`. The Provider does not validate the format strings and the service performs the final check. Available since v2.4.0.
+         */
+        dateFormatLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+        /**
+         * Specifies whether to enable sorting and aggregation for the sub-field. Type: Boolean. `Text` and `FuzzyKeyword` sub-fields do not support sorting or aggregation. Available since v2.4.0.
+         */
+        enableSortAndAgg?: pulumi.Input<boolean | undefined>;
+        /**
+         * The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
+         */
+        fieldName: pulumi.Input<string>;
+        /**
+         * Specifies the type of the sub-field. Type: String. Valid values: `Text`, `Long`, `Double`, `Boolean`, `Keyword`, `Date`, `GeoPoint`, `FuzzyKeyword`. The Provider does not support `Nested` or `Vector` sub-fields. Available since v2.4.0.
+         */
+        fieldType: pulumi.Input<string>;
+        /**
+         * Specifies whether to enable indexing for the sub-field. Type: Boolean. Defaults to `true`. Available since v2.4.0.
+         */
+        index?: pulumi.Input<boolean | undefined>;
+        /**
+         * Specifies whether the value of the sub-field is an array. Type: Boolean. `FuzzyKeyword` sub-fields do not support arrays. Available since v2.4.0.
+         */
+        isArray?: pulumi.Input<boolean | undefined>;
+        /**
+         * Specifies whether the sub-field is a virtual column. Type: Boolean. When set to `true`, `sourceFieldName` is required and `index` must be `true`. Available since v2.4.0.
+         */
+        isVirtualField?: pulumi.Input<boolean | undefined>;
+        /**
+         * Specifies the data table column that provides the values of a virtual sub-field. Type: String. Exactly one source column is supported, it must exist in the data table, and its type must map to the target search index sub-field type. Only valid together with `isVirtualField = true`. See [Virtual columns](https://help.aliyun.com/zh/tablestore/table-store-service/virtual-columns). Available since v2.4.0.
+         */
+        sourceFieldName?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to store the value of the sub-field in the search index. Type: Boolean. When omitted, the field follows the SDK default: `false` for `Text` and `true` for the other supported sub-field types. Available since v2.4.0.
+         */
+        store?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface SearchIndexSchemaFieldSchemaVectorOptions {
+        /**
+         * The data type of the vector. Type: String. Valid values: `float32`. Required by the service. Available since v2.4.0.
+         */
+        dataType?: pulumi.Input<string | undefined>;
+        /**
+         * The number of dimensions of the vector. Type: Int. Valid values: `1` to `4096`. Required by the service. Available since v2.4.0.
+         */
+        dimension?: pulumi.Input<number | undefined>;
+        /**
+         * The similarity metric. Type: String. Valid values: `euclidean`, `cosine`, `dotProduct`. Required by the service. Available since v2.4.0.
+         */
+        metricType?: pulumi.Input<string | undefined>;
     }
 
     export interface SearchIndexSchemaIndexSetting {
@@ -20842,11 +22942,11 @@ export namespace ots {
 
     export interface SearchIndexSchemaIndexSortSorter {
         /**
-         * The name of the field that is used to sort data. only required if sorterType is FieldSort.
+         * The name of the field that is used to sort data. only required if `sorterType` is FieldSort.
          */
         fieldName?: pulumi.Input<string | undefined>;
         /**
-         * The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if sorterType is FieldSort.
+         * The sorting method that is used when the field contains multiple values. valid values: `Min`, `Max`, `Avg`. only required if `sorterType` is FieldSort.
          */
         mode?: pulumi.Input<string | undefined>;
         /**
@@ -20854,7 +22954,7 @@ export namespace ots {
          */
         order?: pulumi.Input<string | undefined>;
         /**
-         * Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`.
+         * Data is sorted by Which fields or keys. valid values: `PrimaryKeySort`, `FieldSort`. Default Value: `PrimaryKeySort`.
          */
         sorterType?: pulumi.Input<string | undefined>;
     }
@@ -20872,6 +22972,10 @@ export namespace ots {
 
     export interface TablePrimaryKey {
         /**
+         * Specifies whether the primary key column is auto-incremented. Defaults to `false`. The primary key column must be of type `Integer`, cannot be the first primary key (the partition key) of the table, and only one primary key column in a table can enable `autoIncrement`. Changing this field forces a new resource.
+         */
+        autoIncrement?: pulumi.Input<boolean | undefined>;
+        /**
          * Name for primary key.
          */
         name: pulumi.Input<string>;
@@ -20881,31 +22985,72 @@ export namespace ots {
         type: pulumi.Input<string>;
     }
 
+    export interface TableStreamSpecification {
+        /**
+         * Whether to enable stream for the table. Defaults to `false`. Setting it to `false` disables stream on the next apply. Removing a `streamSpecification` block that was configured before also disables stream, while a Stream enabled outside the configuration (for example by an OTS tunnel) is left untouched. Changing this value updates the stream configuration without recreating the table.
+         */
+        enableStream?: pulumi.Input<boolean | undefined>;
+        /**
+         * The retention period of stream records, in hours. Valid values: `1` to `168`. This parameter is required when `enableStream` is `true` and only takes effect with it; when `enableStream` is `false` the retention period is ignored and omitted from the request. Changing this value updates the retention period without recreating the table.
+         */
+        expirationTime?: pulumi.Input<number | undefined>;
+    }
+
     export interface TunnelChannel {
         /**
-         * The id of the channel.
+         * (String) The id of the channel.
          */
         channelId?: pulumi.Input<string | undefined>;
         /**
-         * The latest consumption time of the channel, unix time in nanosecond.
+         * (Int) The latest consumption time of the channel, unix time in nanosecond.
          */
         channelRpo?: pulumi.Input<number | undefined>;
         /**
-         * The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+         * (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
          */
         channelStatus?: pulumi.Input<string | undefined>;
         /**
-         * The type of the channel, valid values: `BaseData`, `Stream`.
+         * (String) The type of the channel, valid values: `BaseData`, `Stream`.
          */
         channelType?: pulumi.Input<string | undefined>;
         /**
-         * The client id of the channel.
+         * (String) The client id of the channel.
          */
         clientId?: pulumi.Input<string | undefined>;
     }
 }
 
 export namespace pai {
+    export interface WorkspaceConfigLabel {
+        /**
+         * The key of the label, unique within the set. Any key is accepted, including keys that use the `system.` prefix, except `system.categoryName`, which PAI manages itself.
+         */
+        key: pulumi.Input<string>;
+        /**
+         * The value of the label.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface WorkspaceConfigTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface WorkspaceDatasetLabel {
         /**
          * The key of the tag. The length is limited to 128 bytes. "=" and "," are not supported.
@@ -20924,6 +23069,54 @@ export namespace pai {
         key?: pulumi.Input<string | undefined>;
         /**
          * The value of the tags
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceDefaultWorkspaceCondition {
+        /**
+         * (Computed, Int) The stage return code. `200` means the stage succeeded.
+         */
+        code: pulumi.Input<number>;
+        /**
+         * (Computed, String) The error message of the stage. The value is empty when the return code is `200`.
+         */
+        message: pulumi.Input<string>;
+        /**
+         * (Computed, String) The type of the stage. Valid values: `CREATING`, `WORKSPACE_CREATED`, `MEMBERS_ADDED`, `ENABLED`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface WorkspaceDefaultWorkspaceOwner {
+        /**
+         * (Computed, String) The owner's user UID, as returned in `UserId`.
+         */
+        userId: pulumi.Input<string>;
+        /**
+         * (Computed, String) The owner's user UID, as returned in `UserKp`.
+         */
+        userKp: pulumi.Input<string>;
+        /**
+         * (Computed, String) The user name of the owner.
+         */
+        userName: pulumi.Input<string>;
+    }
+
+    export interface WorkspaceDefaultWorkspaceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceExperimentLabel {
+        /**
+         * The key of the experiment label.
+         */
+        key?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the experiment label.
          */
         value?: pulumi.Input<string | undefined>;
     }
@@ -20948,6 +23141,32 @@ export namespace pai {
          * label value.
          */
         value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceProductInstanceProperty {
+        /**
+         * The code of the instance property, such as `region`.
+         */
+        code?: pulumi.Input<string | undefined>;
+        /**
+         * The display name of the instance property.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the instance property, such as `cn-hangzhou` for the `region` property.
+         */
+        value?: pulumi.Input<string | undefined>;
+    }
+
+    export interface WorkspaceProductTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
     }
 }
 
@@ -20978,6 +23197,140 @@ export namespace polardb {
         parameterValue?: pulumi.Input<string | undefined>;
     }
 
+    export interface BackupPolicyAdvancedDataPolicy {
+        /**
+         * Whether the service generated the rule.
+         */
+        autoCreated?: pulumi.Input<boolean | undefined>;
+        /**
+         * Backup type supplied by the service.
+         */
+        bakType?: pulumi.Input<string | undefined>;
+        /**
+         * Destination region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+         */
+        destRegion?: pulumi.Input<string | undefined>;
+        /**
+         * `level1`, `level2`, or `level2Cross`.
+         */
+        destType: pulumi.Input<string>;
+        /**
+         * `copy`.
+         */
+        dumpAction?: pulumi.Input<string | undefined>;
+        /**
+         * `dayOfWeek`, `dayOfMonth`, `dayOfYear`, or `backupInterval`; required for `crontab`.
+         */
+        filterKey?: pulumi.Input<string | undefined>;
+        /**
+         * `crontab` or `event`.
+         */
+        filterType: pulumi.Input<string>;
+        /**
+         * Filter expression corresponding to `filterKey`.
+         */
+        filterValue?: pulumi.Input<string | undefined>;
+        /**
+         * Whether to retain only one backup per day. If omitted, the service default is used.
+         */
+        onlyPreserveOneEachDay?: pulumi.Input<boolean | undefined>;
+        /**
+         * Hourly preservation setting supplied by the service.
+         */
+        onlyPreserveOneEachHour?: pulumi.Input<boolean | undefined>;
+        /**
+         * Service-assigned rule ID. Specify it to take over and update an existing custom rule after importing the cluster policy.
+         */
+        policyId?: pulumi.Input<string | undefined>;
+        /**
+         * `never` or `delay`.
+         */
+        retentionType: pulumi.Input<string>;
+        /**
+         * Retention duration in days; required when `retentionType` is `delay`.
+         */
+        retentionValue?: pulumi.Input<string | undefined>;
+        /**
+         * Source region. For same-region rules the provider region is used implicitly; for cross-region rules it must be set explicitly.
+         */
+        srcRegion?: pulumi.Input<string | undefined>;
+        /**
+         * `db`, `level1`, `level2`, or `level2Cross`.
+         */
+        srcType: pulumi.Input<string>;
+        /**
+         * Destination storage class.
+         */
+        storageClass?: pulumi.Input<string | undefined>;
+    }
+
+    export interface BackupPolicyAutoCreatedAdvancedDataPolicy {
+        /**
+         * (Bool) Whether the service generated the rule.
+         */
+        autoCreated?: pulumi.Input<boolean | undefined>;
+        /**
+         * (String) Backup type.
+         */
+        bakType?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Destination region.
+         */
+        destRegion?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Destination type.
+         */
+        destType?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Method for converting level-1 backups to level-2 backups.
+         */
+        dumpAction?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Scheduling key.
+         */
+        filterKey?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Scheduling type.
+         */
+        filterType?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Scheduling expression.
+         */
+        filterValue?: pulumi.Input<string | undefined>;
+        /**
+         * (Bool) Whether only one backup is retained per day.
+         */
+        onlyPreserveOneEachDay?: pulumi.Input<boolean | undefined>;
+        /**
+         * (Bool) Hourly preservation setting.
+         */
+        onlyPreserveOneEachHour?: pulumi.Input<boolean | undefined>;
+        /**
+         * (String) Service-assigned rule ID.
+         */
+        policyId?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Retention period type.
+         */
+        retentionType?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Retention duration in days.
+         */
+        retentionValue?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Source region.
+         */
+        srcRegion?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Source type.
+         */
+        srcType?: pulumi.Input<string | undefined>;
+        /**
+         * (String) Destination storage class.
+         */
+        storageClass?: pulumi.Input<string | undefined>;
+    }
+
     export interface BatchTaskTaskParam {
         /**
          * The name of the skill to be installed or uninstalled. For example, `polarClaw`.
@@ -20992,12 +23345,17 @@ export namespace polardb {
     export interface ClusterDbClusterIpArray {
         /**
          * The name of the IP whitelist group. The group name must be 2 to 120 characters in length and consists of lowercase letters and digits. It must start with a letter, and end with a letter or a digit.
-         * **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
+         *
+         * > **NOTE:** If the specified whitelist group name does not exist, the whitelist group is created. If the specified whitelist group name exists, the whitelist group is modified. If you do not specify this parameter, the default group is modified. You can create a maximum of 50 IP whitelist groups for a cluster.
          */
         dbClusterIpArrayName?: pulumi.Input<string | undefined>;
         /**
-         * The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
-         * **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
+         * The method for modifying the IP whitelist. Supported values:
+         * - `Cover`: Overwrites the original IP whitelist (default).
+         * - `Append`: Appends IP addresses.
+         * - `Delete`: Deletes IP addresses.
+         *
+         * > **NOTE:** There does not recommend setting modifyMode to `Append` or `Delete` and it will bring a potential diff error.
          */
         modifyMode?: pulumi.Input<string | undefined>;
         /**
@@ -21008,19 +23366,19 @@ export namespace polardb {
 
     export interface ClusterDbRevisionVersionList {
         /**
-         * (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+         * (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
          */
         releaseNote?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
+         * (String, Available since v1.216.0) Database version release status. Valid values are `Stable`, `Old`, `HighRisk`.
          */
         releaseType?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
+         * (String, Available since v1.216.0) The revised version Code of the database engine is used to specify the upgrade to the target version.
          */
         revisionVersionCode?: pulumi.Input<string | undefined>;
         /**
-         * (Available since v1.216.0) The revision version number of the database engine.
+         * (String, Available since v1.216.0) The revision version number of the database engine.
          */
         revisionVersionName?: pulumi.Input<string | undefined>;
     }
@@ -21034,6 +23392,13 @@ export namespace polardb {
          * Kernel parameter value.
          */
         value: pulumi.Input<string>;
+    }
+
+    export interface CrossCloudTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
     }
 
     export interface DynamoTableAttribute {
@@ -21110,27 +23475,27 @@ export namespace polardb {
 
     export interface GatewayEndpoint {
         /**
-         * The endpoint address.
+         * (String) The endpoint address.
          */
         address?: pulumi.Input<string | undefined>;
         /**
-         * The endpoint ID.
+         * (String) The endpoint ID.
          */
         endpointId?: pulumi.Input<string | undefined>;
         /**
-         * The gateway ID.
+         * (String) The gateway ID.
          */
         gatewayId?: pulumi.Input<string | undefined>;
         /**
-         * The network type. Valid values: `Private`, `Public`.
+         * (String) The network type. Valid values: `Private`, `Public`.
          */
         networkType?: pulumi.Input<string | undefined>;
         /**
-         * The endpoint port.
+         * (Int) The endpoint port.
          */
         port?: pulumi.Input<number | undefined>;
         /**
-         * The tunnel ID.
+         * (String) The tunnel ID.
          */
         tunnelId?: pulumi.Input<string | undefined>;
         /**
@@ -21141,13 +23506,43 @@ export namespace polardb {
 
     export interface GatewaySecurityIpArray {
         /**
-         * The IP addresses in the whitelist group.
+         * (String) The IP addresses in the whitelist group.
          */
         ipList?: pulumi.Input<string | undefined>;
         /**
-         * The whitelist group name.
+         * (String) The whitelist group name.
          */
         name?: pulumi.Input<string | undefined>;
+    }
+
+    export interface KnowledgeBaseTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface NetworkChannelTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
     }
 
     export interface ParameterGroupParameter {
@@ -21159,6 +23554,52 @@ export namespace polardb {
          * The value of the parameter.
          */
         paramValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PolarFsEndpointAddressItem {
+        /**
+         * (String, Available since v2.1.0) The connection string.
+         */
+        connectionString?: pulumi.Input<string | undefined>;
+        /**
+         * (String, Available since v2.1.0) The IP address.
+         */
+        ipAddress?: pulumi.Input<string | undefined>;
+        /**
+         * (String, Available since v2.1.0) The network type.
+         */
+        netType?: pulumi.Input<string | undefined>;
+        /**
+         * (String, Available since v2.1.0) The port.
+         */
+        port?: pulumi.Input<string | undefined>;
+        /**
+         * (String, Available since v2.1.0) The PrivateZone connection string.
+         */
+        privateZoneConnectionString?: pulumi.Input<string | undefined>;
+        /**
+         * The VPC ID.
+         */
+        vpcId?: pulumi.Input<string | undefined>;
+        /**
+         * The vSwitch ID.
+         */
+        vswitchId?: pulumi.Input<string | undefined>;
+    }
+
+    export interface SearchTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 }
 
@@ -21199,13 +23640,49 @@ export namespace pvtz {
         zoneId: pulumi.Input<string>;
     }
 
+    export interface InboundEndpointIpConfig {
+        /**
+         * The availability zone ID of the VSwitch.
+         */
+        azId: pulumi.Input<string>;
+        /**
+         * The subnet mask, in the CIDR format of the VSwitch.
+         */
+        cidrBlock: pulumi.Input<string>;
+        /**
+         * The IP address within the subnet mask range. It must not be an empty string. If you omit it when the endpoint is created, the system assigns an IP address from the VSwitch. If you set it, the value is kept in the configuration and sent on update instead of being replaced by an automatically assigned address. If you only remove an explicitly configured `ip` from the configuration, the address that is currently in use is kept and no IP change is sent for that entry. If `ipConfigs` changes while an entry has no explicit `ip`, that entry is sent without an address and the system assigns one.
+         */
+        ip?: pulumi.Input<string | undefined>;
+        /**
+         * The VSwitch ID.
+         */
+        vswitchId: pulumi.Input<string>;
+    }
+
+    export interface InboundEndpointTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface RuleAttachmentVpc {
         /**
          * The region of the vpc. If not set, the current region will instead of.
          */
         regionId: pulumi.Input<string>;
         /**
-         * The ID of the VPC.  **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
+         * The ID of the VPC.
+         *
+         * > **NOTE:** The VPC that can be associated with the forwarding rule must belong to the same region as the Endpoint.
          */
         vpcId: pulumi.Input<string>;
     }
@@ -21249,37 +23726,79 @@ export namespace quickbi {
 
 export namespace quotas {
     export interface ApplicationInfoDimension {
+        /**
+         * The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+         */
         key?: pulumi.Input<string | undefined>;
+        /**
+         * The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+         */
         value?: pulumi.Input<string | undefined>;
     }
 
     export interface GetApplicationInfosDimension {
+        /**
+         * The key of dimensions.
+         */
         key?: string;
+        /**
+         * The value of dimensions.
+         */
         value?: string;
     }
 
     export interface GetApplicationInfosDimensionArgs {
+        /**
+         * The key of dimensions.
+         */
         key?: pulumi.Input<string | undefined>;
+        /**
+         * The value of dimensions.
+         */
         value?: pulumi.Input<string | undefined>;
     }
 
     export interface GetQuotaAlarmsQuotaDimension {
+        /**
+         * The key of `quotaDimensions`.
+         */
         key?: string;
+        /**
+         * The value of `quotaDimensions`.
+         */
         value?: string;
     }
 
     export interface GetQuotaAlarmsQuotaDimensionArgs {
+        /**
+         * The key of `quotaDimensions`.
+         */
         key?: pulumi.Input<string | undefined>;
+        /**
+         * The value of `quotaDimensions`.
+         */
         value?: pulumi.Input<string | undefined>;
     }
 
     export interface GetQuotaApplicationsDimension {
+        /**
+         * The key of dimensions.
+         */
         key?: string;
+        /**
+         * The value of dimensions.
+         */
         value?: string;
     }
 
     export interface GetQuotaApplicationsDimensionArgs {
+        /**
+         * The key of dimensions.
+         */
         key?: pulumi.Input<string | undefined>;
+        /**
+         * The value of dimensions.
+         */
         value?: pulumi.Input<string | undefined>;
     }
 
@@ -21307,11 +23826,11 @@ export namespace quotas {
 
     export interface QuotaAlarmQuotaDimension {
         /**
-         * The Key of quota_dimensions.
+         * The Key of `quotaDimensions`.
          */
         key?: pulumi.Input<string | undefined>;
         /**
-         * The Value of quota_dimensions.
+         * The Value of `quotaDimensions`.
          */
         value?: pulumi.Input<string | undefined>;
     }
@@ -21340,19 +23859,19 @@ export namespace quotas {
 
     export interface TemplateApplicationsQuotaApplicationDetail {
         /**
-         * Alibaba Cloud account (primary account).
+         * (String) Alibaba Cloud account (primary account).
          */
         aliyunUid?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the quota promotion request.
+         * (String) The ID of the quota promotion request.
          */
         applicationId?: pulumi.Input<string | undefined>;
         /**
-         * The approved quota value of the quota increase request.
+         * (Float) The approved quota value of the quota increase request.
          */
         approveValue?: pulumi.Input<number | undefined>;
         /**
-         * Approval comments on quota increase applications.
+         * (String) Approval comments on quota increase applications.
          */
         auditReason?: pulumi.Input<string | undefined>;
         /**
@@ -21366,38 +23885,37 @@ export namespace quotas {
          */
         envLanguage?: pulumi.Input<string | undefined>;
         /**
-         * Whether to send notification of quota application result. Value:
-         * - 0 (default): No.
-         * - 3: Yes.
+         * Whether to send notification of the quota application result. Supported values:
          */
         noticeType?: pulumi.Input<number | undefined>;
         /**
-         * Quota calculation period.
+         * Quota calculation period. See `period` below.
          */
-        period?: pulumi.Input<inputs.quotas.TemplateApplicationsQuotaApplicationDetailPeriod | undefined>;
+        periods?: pulumi.Input<pulumi.Input<inputs.quotas.TemplateApplicationsQuotaApplicationDetailPeriod>[] | undefined>;
         /**
-         * Quota ARN.
+         * (String) Quota ARN.
          */
         quotaArn?: pulumi.Input<string | undefined>;
         /**
-         * The quota description.
+         * (String) The quota description.
          */
         quotaDescription?: pulumi.Input<string | undefined>;
         /**
-         * The quota name.
+         * (String) The quota name.
          */
         quotaName?: pulumi.Input<string | undefined>;
         /**
-         * Quota unit.
+         * (String) Quota unit.
          */
         quotaUnit?: pulumi.Input<string | undefined>;
         /**
          * Reason for quota application.
+         *
          * > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
          */
         reason?: pulumi.Input<string | undefined>;
         /**
-         * The approval status of the quota promotion application. Value:
+         * (String) The approval status of the quota promotion application. Value:
          * - Disagree: reject.
          * - Approve: approved.
          * - Process: under review.
@@ -21408,28 +23926,42 @@ export namespace quotas {
 
     export interface TemplateApplicationsQuotaApplicationDetailPeriod {
         /**
-         * Quota calculation cycle unit.
+         * (String) Quota calculation cycle unit.
          */
         periodUnit?: pulumi.Input<string | undefined>;
         /**
-         * The quota calculation period value.
+         * (Int) The quota calculation period value.
          */
         periodValue?: pulumi.Input<number | undefined>;
     }
 
     export interface TemplateQuotaDimension {
         /**
-         * The Key of quota_dimensions.
+         * The Key of `quotaDimensions`.
          */
         key?: pulumi.Input<string | undefined>;
         /**
-         * The Value of quota_dimensions.
+         * The Value of `quotaDimensions`.
          */
         value?: pulumi.Input<string | undefined>;
     }
 }
 
 export namespace ram {
+    export interface GetMfaDevicesTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        read?: string;
+    }
+
+    export interface GetMfaDevicesTimeoutsArgs {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        read?: pulumi.Input<string | undefined>;
+    }
+
     export interface GetPolicyDocumentStatement {
         /**
          * Action of the RAM policy document. If you want to create a RAM role policy document, it must be `["sts:AssumeRole"]`.
@@ -21528,17 +24060,32 @@ export namespace ram {
         identifiers: pulumi.Input<pulumi.Input<string>[]>;
     }
 
+    export interface MfaDeviceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+    }
+
     export interface PolicyStatement {
         /**
-         * (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
+         * List of operations for the `resource`. The format of each item in this list is `${service}:${action_name}`, such as `oss:ListBuckets` and `ecs:Describe*`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${action_name}` refers to the name of an api interface which related to the `${service}`.
          */
         actions: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * (It has been deprecated since version 1.49.0, and use field `document` to replace.) This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
+         * This parameter indicates whether or not the `action` is allowed. Valid values are `Allow` and `Deny`.
          */
         effect: pulumi.Input<string>;
         /**
-         * (It has been deprecated since version 1.49.0, and use field `document` to replace.) List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone` s Alicloud account id or you can use  `*`to replace, the`${relative_id}`is the resource description section which related to the`${service}`.
+         * List of specific objects which will be authorized. The format of each item in this list is `acs:${service}:${region}:${account_id}:${relative_id}`, such as `acs:ecs:*:*:instance/inst-002` and `acs:oss:*:1234567890000:mybucket`. The `${service}` can be `ecs`, `oss`, `ots` and so on, the `${region}` is the region info which can use `*` replace when it is not supplied, the `${account_id}` refers to someone's Alicloud account id or you can use `*` to replace, the `${relative_id}` is the resource description section which related to the `${service}`.
          */
         resources: pulumi.Input<pulumi.Input<string>[]>;
     }
@@ -21614,9 +24161,24 @@ export namespace rds {
          */
         nodeId: pulumi.Input<string>;
         /**
-         * The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+         * The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
          */
         weight: pulumi.Input<number>;
+    }
+
+    export interface DbInstanceSecurityGroupRuleTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 
     export interface DdrInstanceParameter {
@@ -21652,7 +24214,7 @@ export namespace rds {
          */
         option?: pulumi.Input<string | undefined>;
         /**
-         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
          */
         priorityId: pulumi.Input<number>;
         /**
@@ -21672,30 +24234,30 @@ export namespace rds {
 
     export interface GetCollationTimeZonesCollationTimeZone {
         /**
-         * The code of the instance type.
+         * The description.
          */
         description?: string;
         /**
-         * The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+         * The offset of the UTC time.
          */
         standardTimeOffset?: string;
         /**
-         * The time zone that is available for use in ApsaraDB RDS.
+         * The time zone.
          */
         timeZone?: string;
     }
 
     export interface GetCollationTimeZonesCollationTimeZoneArgs {
         /**
-         * The code of the instance type.
+         * The description.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * The offset of the UTC time. The offset is in the following format: (UTC+<i>HH:mm</i>).
+         * The offset of the UTC time.
          */
         standardTimeOffset?: pulumi.Input<string | undefined>;
         /**
-         * The time zone that is available for use in ApsaraDB RDS.
+         * The time zone.
          */
         timeZone?: pulumi.Input<string | undefined>;
     }
@@ -21792,9 +24354,20 @@ export namespace rds {
          */
         masterUsername: pulumi.Input<string>;
         /**
-         * The migration mode of the instance. Valid values: **single-db** and **multi-db**.
+         * The migration mode of the instance. Valid values: `multi-db`, `single-db`.
          */
         migrationMode: pulumi.Input<string>;
+    }
+
+    export interface InstanceDbInstanceIpArray {
+        /**
+         * The name of the IP address whitelist group. When a `dbInstanceIpArrays` block is declared, `name` must be explicitly set to a non-empty string; omitting it or setting it to `""` fails during plan before any whitelist change. It must be 1 to 64 characters long, must be unique within this block set, and must differ from `dbInstanceIpArrayName`. Group names are compared case-insensitively, so `Office` and `office` are the same group name and are rejected as a duplicate. The service also validates the group-name characters: on RDS MySQL, writing a group whose name contains uppercase letters is rejected by ModifySecurityIps with the `InvalidGroupName.Malformed` error, so use lowercase letters, digits and underscores. Renaming the group deletes the old group and creates the new one, except that a rename which differs only in letter case is rejected during the plan; remove the group and apply first, then re-add it with the new name.
+         */
+        name?: pulumi.Input<string | undefined>;
+        /**
+         * A set of IP addresses or CIDR blocks in the group. At least one entry is required; a group without any entry is rejected during plan. Each element must contain exactly one IP address or CIDR block as a non-empty string without leading or trailing whitespace. Use separate set elements for multiple entries; a comma-separated list within one element is rejected. This restriction applies only to `db_instance_ip_arrays[*].security_ips`; the legacy top-level `securityIps` attribute continues to accept comma-separated entries.
+         */
+        securityIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface InstanceParameter {
@@ -21818,7 +24391,7 @@ export namespace rds {
          */
         database: pulumi.Input<string>;
         /**
-         * The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+         * The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
          */
         mask?: pulumi.Input<string | undefined>;
         /**
@@ -21826,11 +24399,11 @@ export namespace rds {
          */
         method: pulumi.Input<string>;
         /**
-         * Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+         * Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
          */
         option?: pulumi.Input<string | undefined>;
         /**
-         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
          */
         priorityId: pulumi.Input<number>;
         /**
@@ -21881,6 +24454,25 @@ export namespace rds {
         switchForce?: pulumi.Input<boolean | undefined>;
     }
 
+    export interface PostgresExtensionsTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Read operations occur during any refresh or planning operation when refresh is enabled.
+         */
+        read?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface RdsCloneDbInstanceParameter {
         /**
          * The parameters name.
@@ -21902,7 +24494,7 @@ export namespace rds {
          */
         database: pulumi.Input<string>;
         /**
-         * The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+         * The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
          */
         mask?: pulumi.Input<string | undefined>;
         /**
@@ -21910,11 +24502,11 @@ export namespace rds {
          */
         method: pulumi.Input<string>;
         /**
-         * Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+         * Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
          */
         option?: pulumi.Input<string | undefined>;
         /**
-         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
          */
         priorityId: pulumi.Input<number>;
         /**
@@ -22007,7 +24599,7 @@ export namespace rds {
          */
         database: pulumi.Input<string>;
         /**
-         * The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address.
+         * The mask of the instance. If the value of the `Address` parameter is an IP address, you can use this parameter to specify the mask of the IP address. Default Value: `""`.
          */
         mask?: pulumi.Input<string | undefined>;
         /**
@@ -22015,11 +24607,11 @@ export namespace rds {
          */
         method: pulumi.Input<string>;
         /**
-         * Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html).
+         * Optional. The value of this parameter is based on the value of the HbaItem.N.Method parameter. In this topic, LDAP is used as an example. You must configure this parameter. For more information, see [Authentication Methods](https://www.postgresql.org/docs/11/auth-methods.html). Default Value: `""`.
          */
         option?: pulumi.Input<string | undefined>;
         /**
-         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: 0 to 10000. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
+         * The priority of an AD domain. If you set this parameter to 0, the AD domain has the highest priority. Valid values: `0` to `10000`. This parameter is used to identify each AD domain. When you add an AD domain, the value of the PriorityId parameter of the new AD domain cannot be the same as the value of the PriorityId parameter for any existing AD domain. When you modify or delete an AD domain, you must also modify or delete the value of the PriorityId parameter for this AD domain.
          */
         priorityId: pulumi.Input<number>;
         /**
@@ -22044,19 +24636,62 @@ export namespace rds {
         name: pulumi.Input<string>;
         /**
          * The parameter value.
+         *
+         * > **NOTE:** By default (`forceRestart = false`), modifying a parameter that is marked as `ForceRestart` in the parameter template fails during `pulumi up` with the error `Modifying RDS instance's parameter '<name>' requires setting 'force_restart = true'.`. Set `forceRestart` to `true` to apply such parameters, which restarts the instance.
          */
         value: pulumi.Input<string>;
     }
 }
 
 export namespace realtimecompute {
+    export interface CustomRoleDeniedPolicy {
+        /**
+         * (String) The ID of the denied policy.
+         */
+        policyId: pulumi.Input<string>;
+        /**
+         * (String) The name of the denied policy.
+         */
+        policyName: pulumi.Input<string>;
+    }
+
+    export interface CustomRolePolicy {
+        /**
+         * (String) The ID of the denied policy.
+         */
+        policyId: pulumi.Input<string>;
+        /**
+         * (String) The name of the denied policy.
+         */
+        policyName: pulumi.Input<string>;
+        /**
+         * (String) How the policy became effective. `DIRECT` means the policy was granted directly to the role; `SUB_POLICY` means it was pulled in by the recursive expansion of a directly granted policy's sub-policies. This attribute is read only.
+         */
+        source: pulumi.Input<string>;
+    }
+
+    export interface CustomRoleTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface DeploymentArtifact {
         /**
          * JarArtifact See `jarArtifact` below.
          */
         jarArtifact?: pulumi.Input<inputs.realtimecompute.DeploymentArtifactJarArtifact | undefined>;
         /**
-         * Artifact type
+         * Artifact type. Valid values: `SQLSCRIPT`, `JAR`, `PYTHON`.
          */
         kind: pulumi.Input<string>;
         /**
@@ -22155,7 +24790,7 @@ export namespace realtimecompute {
 
     export interface DeploymentDeploymentTarget {
         /**
-         * Deployment mode, valid values: PER_JOB or SESSION
+         * Deployment mode, valid values: `PER_JOB` or `SESSION`
          */
         mode: pulumi.Input<string>;
         /**
@@ -22226,7 +24861,7 @@ export namespace realtimecompute {
          */
         expertResourceSetting?: pulumi.Input<inputs.realtimecompute.DeploymentStreamingResourceSettingExpertResourceSetting | undefined>;
         /**
-         * Resource mode used in streaming mode, valid values: BASIC or EXPERT
+         * Resource mode used in streaming mode, valid values: `BASIC` or `EXPERT`
          */
         resourceSettingMode?: pulumi.Input<string | undefined>;
     }
@@ -22281,7 +24916,7 @@ export namespace realtimecompute {
          */
         jobStartTimeInMs?: pulumi.Input<number | undefined>;
         /**
-         * Restore type
+         * Restore type. Valid values: `NONE`, `LATEST_SAVEPOINT`, `FROM_SAVEPOINT`, `LATEST_STATE`.
          */
         kind?: pulumi.Input<string | undefined>;
         /**
@@ -22298,45 +24933,56 @@ export namespace realtimecompute {
         /**
          * Job failure information
          */
-        failure?: pulumi.Input<inputs.realtimecompute.JobStatusFailure | undefined>;
+        failures?: pulumi.Input<pulumi.Input<inputs.realtimecompute.JobStatusFailure>[] | undefined>;
         /**
-         * Job Run Health Score
+         * (Int) Job Run Health Score
          */
         healthScore?: pulumi.Input<number | undefined>;
         /**
-         * Risk level, which indicates the risk level of the operation status of the job.
+         * (String) Risk level, which indicates the risk level of the operation status of the job.
          */
         riskLevel?: pulumi.Input<string | undefined>;
         /**
          * job running status, which has value when the job is Running.
          */
-        running?: pulumi.Input<inputs.realtimecompute.JobStatusRunning | undefined>;
+        runnings?: pulumi.Input<pulumi.Input<inputs.realtimecompute.JobStatusRunning>[] | undefined>;
     }
 
     export interface JobStatusFailure {
         /**
-         * Job failure time
+         * (Int) Job failure time
          */
         failedAt?: pulumi.Input<number | undefined>;
         /**
-         * Failure Information Details
+         * (String) Failure Information Details
          */
         message?: pulumi.Input<string | undefined>;
         /**
-         * Failure Reason
+         * (String) Failure Reason
          */
         reason?: pulumi.Input<string | undefined>;
     }
 
     export interface JobStatusRunning {
         /**
-         * Number of job restarts
+         * (Int) Number of job restarts
          */
         observedFlinkJobRestarts?: pulumi.Input<number | undefined>;
         /**
-         * Flink job status
+         * (String) Flink job status
          */
         observedFlinkJobStatus?: pulumi.Input<string | undefined>;
+    }
+
+    export interface VvpInstanceDefaultNamespaceResourceSpec {
+        /**
+         * The number of CPUs.
+         */
+        cpu?: pulumi.Input<number | undefined>;
+        /**
+         * The memory size.
+         */
+        memoryGb?: pulumi.Input<number | undefined>;
     }
 
     export interface VvpInstanceResourceSpec {
@@ -22363,9 +25009,96 @@ export namespace realtimecompute {
          */
         bucket: pulumi.Input<string>;
     }
+
+    export interface VvpNamespaceElasticResourceSpec {
+        /**
+         * (Computed, Float) The used CPU cores.
+         */
+        cpu: pulumi.Input<number>;
+        /**
+         * (Computed, Float) The used memory size in GB.
+         */
+        memoryGb: pulumi.Input<number>;
+    }
+
+    export interface VvpNamespaceGuaranteedResourceSpec {
+        /**
+         * (Computed, Float) The used CPU cores.
+         */
+        cpu: pulumi.Input<number>;
+        /**
+         * (Computed, Float) The used memory size in GB.
+         */
+        memoryGb: pulumi.Input<number>;
+    }
+
+    export interface VvpNamespaceResourceSpec {
+        /**
+         * The number of CPU cores. It must be at least 1, because a namespace requires at least 1 CU.
+         */
+        cpu: pulumi.Input<number>;
+        /**
+         * The memory size in GB. It must be exactly 4 times `cpu`: the product rejects any other ratio, so the provider rejects it at plan time.
+         */
+        memoryGb: pulumi.Input<number>;
+    }
+
+    export interface VvpNamespaceResourceUsed {
+        /**
+         * (Computed, Float) The used CPU cores.
+         */
+        cpu: pulumi.Input<number>;
+        /**
+         * (Computed, Float) The used compute units.
+         */
+        cu: pulumi.Input<number>;
+        /**
+         * (Computed, Float) The used memory size in GB.
+         */
+        memoryGb: pulumi.Input<number>;
+    }
+
+    export interface VvpNamespaceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
 }
 
 export namespace redis {
+    export interface TairAiGatewayInstanceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+    }
+
+    export interface TairInstanceAdditionalBandwidth {
+        /**
+         * The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+         */
+        bandwidth?: pulumi.Input<number | undefined>;
+        /**
+         * The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on cluster and read/write splitting instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+         */
+        nodeId?: pulumi.Input<string | undefined>;
+    }
+}
+
+export namespace reserved {
 }
 
 export namespace resourcemanager {
@@ -22410,6 +25143,7 @@ export namespace resourcemanager {
          * The type of the delivery destination.
          *
          * Valid values:
+         *
          * - SLS
          */
         targetType?: pulumi.Input<string | undefined>;
@@ -22448,6 +25182,7 @@ export namespace resourcemanager {
          * The type of the delivery destination.
          *
          * Valid values:
+         *
          * - `OSS` for standard delivery
          * - `OSS` or `SLS` for custom delivery
          */
@@ -22492,6 +25227,7 @@ export namespace resourcemanager {
          * The type of the delivery destination.
          *
          * Valid values:
+         *
          * - SLS
          */
         targetType?: pulumi.Input<string | undefined>;
@@ -22530,6 +25266,7 @@ export namespace resourcemanager {
          * The type of the delivery destination.
          *
          * Valid values:
+         *
          * - `OSS` for standard delivery
          * - `OSS` or `SLS` for custom delivery
          */
@@ -22542,13 +25279,86 @@ export namespace resourcemanager {
 
     export interface ResourceGroupRegionStatus {
         /**
-         * The status of the region.
+         * (String) The ID of the region.
          */
         regionId?: pulumi.Input<string | undefined>;
         /**
-         * The status of the resource group.
+         * (String) The status of the resource group.
          */
         status?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResourceShareAccepterInvitationFailedDetail {
+        /**
+         * (String) The associate type of the failure detail, e.g. `ResourceShare`.
+         */
+        associateType: pulumi.Input<string>;
+        /**
+         * (String) The human-readable description of the failure.
+         */
+        failureDescription: pulumi.Input<string>;
+        /**
+         * (String) The machine-readable reason of the failure.
+         */
+        failureReason: pulumi.Input<string>;
+        /**
+         * (String) The operation of the failure detail, e.g. `Associate`.
+         */
+        operationType: pulumi.Input<string>;
+        /**
+         * (String) The ARN of the resource that failed to be associated.
+         */
+        resourceArn: pulumi.Input<string>;
+        /**
+         * (String) The ID of the resource that failed to be associated.
+         */
+        resourceId: pulumi.Input<string>;
+        /**
+         * (String) The type of the resource that failed to be associated.
+         */
+        resourceType: pulumi.Input<string>;
+        /**
+         * (String) The status of the failure detail.
+         */
+        status: pulumi.Input<string>;
+        /**
+         * (String) The status message of the failure detail.
+         */
+        statusMessage: pulumi.Input<string>;
+    }
+
+    export interface ResourceShareAccepterSharedResource {
+        /**
+         * (String) The ARN of the resource that failed to be associated.
+         */
+        resourceArn: pulumi.Input<string>;
+        /**
+         * (String) The ID of the resource that failed to be associated.
+         */
+        resourceId: pulumi.Input<string>;
+        /**
+         * (String) The association status of the shared resource, e.g. `Associated`.
+         */
+        resourceStatus: pulumi.Input<string>;
+        /**
+         * (String) The message attached to the association status of the shared resource.
+         */
+        resourceStatusMessage: pulumi.Input<string>;
+        /**
+         * (String) The type of the resource that failed to be associated.
+         */
+        resourceType: pulumi.Input<string>;
+    }
+
+    export interface ResourceShareAccepterTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
     }
 
     export interface ResourceShareResource {
@@ -22557,7 +25367,7 @@ export namespace resourcemanager {
          *
          * The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
          *
-         * > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+         * > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
          */
         resourceId?: pulumi.Input<string | undefined>;
         /**
@@ -22567,7 +25377,7 @@ export namespace resourcemanager {
          *
          * For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
          *
-         * > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+         * > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
          */
         resourceType?: pulumi.Input<string | undefined>;
     }
@@ -22595,7 +25405,7 @@ export namespace rocketmq {
          */
         maxRetryTimes?: pulumi.Input<number | undefined>;
         /**
-         * Consume retry policy.
+         * Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
          */
         retryPolicy?: pulumi.Input<string | undefined>;
     }
@@ -22628,15 +25438,15 @@ export namespace rocketmq {
 
     export interface RocketMQInstanceNetworkInfoEndpoint {
         /**
-         * Access point type.
+         * (String) Access point type.
          */
         endpointType?: pulumi.Input<string | undefined>;
         /**
-         * Access point address.
+         * (String) Access point address.
          */
         endpointUrl?: pulumi.Input<string | undefined>;
         /**
-         * White list of access addresses.
+         * (List) White list of access addresses.
          */
         ipWhiteLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
@@ -22682,7 +25492,7 @@ export namespace rocketmq {
          */
         vswitchId?: pulumi.Input<string | undefined>;
         /**
-         * Multiple VSwitches. At least two VSwitches are required for a serverless instance. See `vswitches` below.
+         * Multiple VSwitches. At least two VSwitches are required for a serverless instance. Only serverless instances support multiple VSwitches; instances of other types support only one VSwitch. See `vswitches` below.
          */
         vswitches?: pulumi.Input<pulumi.Input<inputs.rocketmq.RocketMQInstanceNetworkInfoVpcInfoVswitch>[] | undefined>;
     }
@@ -22696,7 +25506,7 @@ export namespace rocketmq {
 
     export interface RocketMQInstanceProductInfo {
         /**
-         * is open auto scaling.
+         * is open auto scaling. If not specified, the value on the server side is retained.
          */
         autoScaling?: pulumi.Input<boolean | undefined>;
         /**
@@ -22720,7 +25530,7 @@ export namespace rocketmq {
          */
         storageSecretKey?: pulumi.Input<string | undefined>;
         /**
-         * is support auto scaling.
+         * (Bool) is support auto scaling.
          */
         supportAutoScaling?: pulumi.Input<boolean | undefined>;
         /**
@@ -22731,15 +25541,17 @@ export namespace rocketmq {
 
     export interface RocketMQInstanceSoftware {
         /**
-         * Upgrade time period.
+         * The RocketMQ API has deprecated this maintenance-window setting. Omit it from new configurations; existing state remains readable. See [GetInstance](https://help.aliyun.com/en/apsaramq-for-rocketmq/cloud-message-queue-rocketmq-5-x-series/developer-reference/api-rocketmq-2022-08-01-getinstance).
+         *
+         * @deprecated The RocketMQ API has deprecated maintainTime. Remove maintainTime from configuration; existing state remains readable.
          */
         maintainTime?: pulumi.Input<string | undefined>;
         /**
-         * Software version.
+         * (String) Software version.
          */
         softwareVersion?: pulumi.Input<string | undefined>;
         /**
-         * Upgrade method.
+         * (String) Upgrade method.
          */
         upgradeMethod?: pulumi.Input<string | undefined>;
     }
@@ -22753,6 +25565,28 @@ export namespace ros {
         parameterKey: pulumi.Input<string>;
         /**
          * The parameter value.
+         */
+        parameterValue: pulumi.Input<string>;
+    }
+
+    export interface GetTemplateEstimateCostParameter {
+        /**
+         * The name of the template parameter.
+         */
+        parameterKey: string;
+        /**
+         * The value of the template parameter.
+         */
+        parameterValue: string;
+    }
+
+    export interface GetTemplateEstimateCostParameterArgs {
+        /**
+         * The name of the template parameter.
+         */
+        parameterKey: pulumi.Input<string>;
+        /**
+         * The value of the template parameter.
          */
         parameterValue: pulumi.Input<string>;
     }
@@ -22803,19 +25637,19 @@ export namespace ros {
 
     export interface StackInstancesOperationPreferences {
         /**
-         * Number of failures tolerated per region. Valid values: 0 to 20. Conflicts with `failureTolerancePercentage`.
+         * Number of failures tolerated per region. Valid values: `0` to `20`. Conflicts with `failureTolerancePercentage`.
          */
         failureToleranceCount?: pulumi.Input<number | undefined>;
         /**
-         * Percentage of failures tolerated per region. Valid values: 0 to 100. Conflicts with `failureToleranceCount`.
+         * Percentage of failures tolerated per region. Valid values: `0` to `100`. Conflicts with `failureToleranceCount`.
          */
         failureTolerancePercentage?: pulumi.Input<number | undefined>;
         /**
-         * Maximum number of concurrent operations per region. Valid values: 1 to 20. Conflicts with `maxConcurrentPercentage`.
+         * Maximum number of concurrent operations per region. Valid values: `1` to `20`. Conflicts with `maxConcurrentPercentage`.
          */
         maxConcurrentCount?: pulumi.Input<number | undefined>;
         /**
-         * Maximum percentage of concurrent targets per region. Valid values: 1 to 100. Conflicts with `maxConcurrentCount`.
+         * Maximum percentage of concurrent targets per region. Valid values: `1` to `100`. Conflicts with `maxConcurrentCount`.
          */
         maxConcurrentPercentage?: pulumi.Input<number | undefined>;
         /**
@@ -22837,47 +25671,47 @@ export namespace ros {
 
     export interface StackInstancesStackInstance {
         /**
-         * The Alibaba Cloud account ID where the stack instance is deployed.
+         * (String) The Alibaba Cloud account ID where the stack instance is deployed.
          */
         accountId?: pulumi.Input<string | undefined>;
         /**
-         * The timestamp when drift detection was last performed.
+         * (String) The timestamp when drift detection was last performed.
          */
         driftDetectionTime?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the last operation performed on this stack instance.
+         * (String) The ID of the last operation performed on this stack instance.
          */
         lastOperationId?: pulumi.Input<string | undefined>;
         /**
-         * The Resource Directory folder ID (if applicable).
+         * (String) The Resource Directory folder ID (if applicable).
          */
         rdFolderId?: pulumi.Input<string | undefined>;
         /**
-         * The region ID where the stack instance is deployed.
+         * (String) The region ID where the stack instance is deployed.
          */
         regionId?: pulumi.Input<string | undefined>;
         /**
-         * The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
+         * (String) The drift status of the stack. Valid values: `NOT_CHECKED`, `IN_SYNC`, `DRIFTED`, `CHECK_FAILED`, etc.
          */
         stackDriftStatus?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the stack group to which this instance belongs.
+         * (String) The ID of the stack group to which this instance belongs.
          */
         stackGroupId?: pulumi.Input<string | undefined>;
         /**
-         * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation.
+         * The name of the stack group to which the stack instances belong. This parameter cannot be modified after creation. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
          */
         stackGroupName?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the underlying stack.
+         * (String) The ID of the underlying stack.
          */
         stackId?: pulumi.Input<string | undefined>;
         /**
-         * The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
+         * (String) The status of the stack instance. Valid values: `CURRENT`, `OUTDATED`, `INOPERABLE`, `RUNNING`, `FAILED`, `SUCCEEDED`, etc.
          */
         status?: pulumi.Input<string | undefined>;
         /**
-         * The reason for the current status of the stack instance.
+         * (String) The reason for the current status of the stack instance.
          */
         statusReason?: pulumi.Input<string | undefined>;
     }
@@ -22910,7 +25744,7 @@ export namespace ros {
          */
         resourceId: pulumi.Input<string>;
         /**
-         * The type of the Source resource.
+         * The type of the Source Resource.
          */
         resourceType: pulumi.Input<string>;
     }
@@ -22920,14 +25754,26 @@ export namespace ros {
          * The ID of the Source Resource Group.
          */
         resourceGroupId: pulumi.Input<string>;
+        /**
+         * Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+         *
+         * > **NOTE:** A maximum of `20` resource type filter can be configured.
+         */
         resourceTypeFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
     export interface TemplateScratchSourceTag {
         /**
-         * Source label. **NOTE:** A maximum of 10 source labels can be configured.
+         * Source label.
+         *
+         * > **NOTE:** A maximum of 10 source labels can be configured.
          */
         resourceTags: pulumi.Input<{[key: string]: pulumi.Input<string>}>;
+        /**
+         * Source Resource type filter list. If the resource type list is specified, it means to scan the resources of the specified resource type and in the specified resource group; Otherwise, it means to scan all resources in the specified resource group.
+         *
+         * > **NOTE:** A maximum of `20` resource type filter can be configured.
+         */
         resourceTypeFilters?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 }
@@ -23229,7 +26075,8 @@ export namespace sae {
          * - SLB_RT: The average response time of public network SLB within 15 seconds.
          * - INTRANET_SLB_QPS: The average private network SLB QPS of a single instance within 15 seconds.
          * - INTRANET_SLB_RT: The average response time of private network SLB within 15 seconds.
-         *   **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
+         *
+         * > **NOTE:** From version 1.206.0, `metricType` can be set to `QPS`, `RT`, `INTRANET_SLB_QPS`, `INTRANET_SLB_RT`.
          */
         metricType?: pulumi.Input<string | undefined>;
         /**
@@ -23307,7 +26154,9 @@ export namespace sae {
         maxReplicas?: pulumi.Input<number | undefined>;
         minReplicas?: pulumi.Input<number | undefined>;
         /**
-         * This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
+         * This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. ->
+         *
+         * > **NOTE:** The attribute is valid when the attribute `scalingRuleType` is `timing`.
          */
         targetReplicas?: pulumi.Input<number | undefined>;
     }
@@ -23514,34 +26363,68 @@ export namespace sae {
          */
         targetPort?: pulumi.Input<number | undefined>;
     }
+
+    export interface LoadBalancerNlbListener {
+        /**
+         * The IDs of the server certificates. Multiple certificate IDs are separated by commas (`,`). It must be set to an empty string (`""`) when `protocol` is not `TCPSSL`. For `TCPSSL`, upload a certificate with `alicloud.cas.ServiceCertificate` and reference its exported global identifier, for example `certIds = alicloud_ssl_certificates_service_certificate.default.cert_identifier`. The `certIdentifier` value has the `<certificate_id>-<region_id>` format.
+         *
+         * > **NOTE:** Changing `protocol` or `port` unbinds the old listener and binds the new one. Changing `targetPort` or `certIds` unbinds the listener and binds it again with the new value, so the listener is briefly unavailable.
+         */
+        certIds: pulumi.Input<string>;
+        /**
+         * The frontend port of the listener. Valid values: `0` to `65535`.
+         */
+        port: pulumi.Input<number>;
+        /**
+         * The protocol of the listener. Valid values: `TCP`, `UDP`, `TCPSSL`.
+         */
+        protocol: pulumi.Input<string>;
+        /**
+         * The backend port of the listener. Valid values: `0` to `65535`.
+         */
+        targetPort: pulumi.Input<number>;
+    }
+
+    export interface LoadBalancerNlbZoneMapping {
+        /**
+         * The ID of the vSwitch in the zone.
+         *
+         * > **NOTE:** The maximum number of zone mappings is not validated by this resource; keep it within the zone limit supported by the NLB instance.
+         */
+        vswitchId: pulumi.Input<string>;
+        /**
+         * The ID of the zone.
+         */
+        zoneId: pulumi.Input<string>;
+    }
 }
 
 export namespace sag {
 }
 
+export namespace sandbox {
+}
+
 export namespace scdn {
     export interface DomainCertInfo {
         /**
-         * If You Enable HTTPS Here Certificate Name.
+         * The certificate name when HTTPS is enabled.
          */
         certName?: pulumi.Input<string | undefined>;
         /**
-         * Certificate Type. Value Range:
-         * * upload: Certificate
-         * * cas: Certificate Authority Certificate.
-         * * free: Free Certificate.
+         * Certificate Type. Valid values:
          */
         certType?: pulumi.Input<string | undefined>;
         /**
-         * Private Key. Do Not Enable Certificate without Entering a User Name and Configure Certificates Enter Private Key.
+         * Private Key. Required when uploading a certificate.
          */
         sslPri?: pulumi.Input<string | undefined>;
         /**
-         * Whether to Enable SSL Certificate. Valid Values: on, off. Valid values: `on`, `off`.
+         * Whether to enable SSL certificate. Valid values: `on`, `off`.
          */
         sslProtocol?: pulumi.Input<string | undefined>;
         /**
-         * If You Enable HTTPS Here Key.
+         * The public key when HTTPS is enabled.
          */
         sslPub?: pulumi.Input<string | undefined>;
     }
@@ -23563,7 +26446,7 @@ export namespace scdn {
          */
         content: pulumi.Input<string>;
         /**
-         * The source status. Valid values: online, offline.
+         * The source status. Valid values: `online`, `offline`.
          */
         enabled?: pulumi.Input<string | undefined>;
         /**
@@ -23575,10 +26458,7 @@ export namespace scdn {
          */
         priority: pulumi.Input<string>;
         /**
-         * The Origin Server Type. Valid Values:
-         * * ipaddr: IP Source Station
-         * * domain: the Domain Name
-         * * oss: OSS Bucket as a Source Station.
+         * The Origin Server Type. Valid values:
          */
         type: pulumi.Input<string>;
     }
@@ -23714,31 +26594,31 @@ export namespace selectdb {
 
     export interface DbClusterParamChangeLog {
         /**
-         * The id of parameter change.
+         * (Int) The id of parameter change.
          */
         configId?: pulumi.Input<number | undefined>;
         /**
-         * When the parameter change is created.
+         * (String) When the parameter change is created.
          */
         gmtCreated?: pulumi.Input<string | undefined>;
         /**
-         * When the parameter change is modified.
+         * (String) When the parameter change is modified.
          */
         gmtModified?: pulumi.Input<string | undefined>;
         /**
-         * Whether the parameter changing is applied.
+         * (Bool) Whether the parameter changing is applied.
          */
         isApplied?: pulumi.Input<boolean | undefined>;
         /**
-         * Changed parameter name.
+         * (String) Changed parameter name.
          */
         name?: pulumi.Input<string | undefined>;
         /**
-         * The new value of parameter.
+         * (String) The new value of parameter.
          */
         newValue?: pulumi.Input<string | undefined>;
         /**
-         * The old value of parameter.
+         * (String) The old value of parameter.
          */
         oldValue?: pulumi.Input<string | undefined>;
     }
@@ -23756,15 +26636,15 @@ export namespace selectdb {
 
     export interface DbInstanceInstanceNetInfo {
         /**
-         * The connection string of the instance.
+         * (String) The connection string of the instance.
          */
         connectionString?: pulumi.Input<string | undefined>;
         /**
-         * The IP address of the instance.
+         * (String) The IP address of the instance.
          */
         dbIp?: pulumi.Input<string | undefined>;
         /**
-         * The network type of the instance.
+         * (String) The network type of the instance.
          */
         netType?: pulumi.Input<string | undefined>;
         /**
@@ -23772,7 +26652,7 @@ export namespace selectdb {
          */
         portLists?: pulumi.Input<pulumi.Input<inputs.selectdb.DbInstanceInstanceNetInfoPortList>[] | undefined>;
         /**
-         * The VPC ID.
+         * (String) The VPC ID.
          */
         vpcInstanceId?: pulumi.Input<string | undefined>;
         /**
@@ -23783,34 +26663,34 @@ export namespace selectdb {
 
     export interface DbInstanceInstanceNetInfoPortList {
         /**
-         * The port that is used to connect.
+         * (String) The port that is used to connect.
          */
         port?: pulumi.Input<string | undefined>;
         /**
-         * The protocol of the port.
+         * (String) The protocol of the port.
          */
         protocol?: pulumi.Input<string | undefined>;
     }
 
     export interface DbInstanceSecurityIpList {
         /**
-         * Security group name.
+         * (String) Security group name.
          */
         groupName?: pulumi.Input<string | undefined>;
         /**
-         * The tag of Security group.
+         * (String) The tag of Security group.
          */
         groupTag?: pulumi.Input<string | undefined>;
         /**
-         * The network type of Security group.
+         * (String) The network type of Security group.
          */
         listNetType?: pulumi.Input<string | undefined>;
         /**
-         * The IP list of Security group. Each single IP value should be Separated by comma.
+         * (String) The IP list of Security group. Each single IP value should be Separated by comma.
          */
         securityIpList?: pulumi.Input<string | undefined>;
         /**
-         * The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
+         * (String) The IP address type. Valid values: `ipv4`, `ipv6` (not supported).
          */
         securityIpType?: pulumi.Input<string | undefined>;
     }
@@ -23820,15 +26700,15 @@ export namespace selectdb {
 export namespace servicecatalog {
     export interface ProvisionedProductOutput {
         /**
-         * Description of the output value defined in the template.
+         * (String) Description of the output value defined in the template.
          */
         description?: pulumi.Input<string | undefined>;
         /**
-         * The name of the output value defined in the template.
+         * (String) The name of the output value defined in the template.
          */
         outputKey?: pulumi.Input<string | undefined>;
         /**
-         * The content of the output value defined in the template.
+         * (String) The content of the output value defined in the template.
          */
         outputValue?: pulumi.Input<string | undefined>;
     }
@@ -23855,7 +26735,7 @@ export namespace servicemesh {
 
     export interface ServiceMeshLoadBalancer {
         /**
-         * The Instance ID of APIServer Load Balancer
+         * (String) The Instance ID of APIServer Load Balancer
          */
         apiServerLoadbalancerId?: pulumi.Input<string | undefined>;
         /**
@@ -23863,7 +26743,9 @@ export namespace servicemesh {
          */
         apiServerPublicEip?: pulumi.Input<boolean | undefined>;
         /**
-         * Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
+         * Indicates whether to use the IP address of a public network exposure Istio Pilot.
+         *
+         * > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilotPublicEipId instead.
          */
         pilotPublicEip?: pulumi.Input<boolean | undefined>;
         /**
@@ -23871,7 +26753,7 @@ export namespace servicemesh {
          */
         pilotPublicEipId?: pulumi.Input<string | undefined>;
         /**
-         * The Instance ID of Pilot Load Balancer
+         * (String) The Instance ID of Pilot Load Balancer
          */
         pilotPublicLoadbalancerId?: pulumi.Input<string | undefined>;
     }
@@ -23910,7 +26792,7 @@ export namespace servicemesh {
          */
         opa?: pulumi.Input<inputs.servicemesh.ServiceMeshMeshConfigOpa | undefined>;
         /**
-         * Out to the traffic policy
+         * Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
          */
         outboundTrafficPolicy?: pulumi.Input<string | undefined>;
         /**
@@ -23920,7 +26802,7 @@ export namespace servicemesh {
         /**
          * Prometheus configuration
          */
-        prometheus?: pulumi.Input<inputs.servicemesh.ServiceMeshMeshConfigPrometheus | undefined>;
+        prometheuses?: pulumi.Input<pulumi.Input<inputs.servicemesh.ServiceMeshMeshConfigPrometheus>[] | undefined>;
         /**
          * Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
          */
@@ -23994,11 +26876,11 @@ export namespace servicemesh {
 
     export interface ServiceMeshMeshConfigKiali {
         /**
-         * When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+         * (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
          */
         aggregatedKialiAddress?: pulumi.Input<string | undefined>;
         /**
-         * The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+         * The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
          */
         authStrategy?: pulumi.Input<string | undefined>;
         /**
@@ -24006,11 +26888,11 @@ export namespace servicemesh {
          */
         customPrometheusUrl?: pulumi.Input<string | undefined>;
         /**
-         * The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+         * (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
          */
         distributedKialiAccessTokens?: pulumi.Input<string | undefined>;
         /**
-         * When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+         * (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
          */
         distributedKialiAddresses?: pulumi.Input<string | undefined>;
         /**
@@ -24042,11 +26924,11 @@ export namespace servicemesh {
          */
         serverConfig?: pulumi.Input<inputs.servicemesh.ServiceMeshMeshConfigKialiServerConfig | undefined>;
         /**
-         * Kiali service address
+         * (String) Kiali service address
          */
         url?: pulumi.Input<string | undefined>;
         /**
-         * Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+         * (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
          */
         usePopulatedArmsPrometheus?: pulumi.Input<boolean | undefined>;
     }
@@ -24091,7 +26973,7 @@ export namespace servicemesh {
          */
         webRoot?: pulumi.Input<string | undefined>;
         /**
-         * The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+         * The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
          */
         webSchema?: pulumi.Input<string | undefined>;
     }
@@ -24136,11 +27018,11 @@ export namespace servicemesh {
 
     export interface ServiceMeshMeshConfigPrometheus {
         /**
-         * Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+         * (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
          */
         externalUrl?: pulumi.Input<string | undefined>;
         /**
-         * Whether to enable external Prometheus
+         * (Bool) Whether to enable external Prometheus
          */
         useExternal?: pulumi.Input<boolean | undefined>;
     }
@@ -24198,7 +27080,7 @@ export namespace servicemesh {
          */
         requestMemory?: pulumi.Input<string | undefined>;
         /**
-         * Other automatic injection Sidecar configuration (in YAML format)
+         * (String) Other automatic injection Sidecar configuration (in YAML format)
          */
         sidecarInjectorWebhookAsYaml?: pulumi.Input<string | undefined>;
     }
@@ -24216,7 +27098,7 @@ export namespace servicemesh {
 
     export interface ServiceMeshNetwork {
         /**
-         * Security group ID
+         * (String) Security group ID
          */
         securityGroupId?: pulumi.Input<string | undefined>;
         /**
@@ -24226,7 +27108,7 @@ export namespace servicemesh {
         /**
          * Virtual Switch ID
          */
-        vswitcheList: pulumi.Input<string>;
+        vswitcheLists: pulumi.Input<pulumi.Input<string>[]>;
     }
 
     export interface UserPermissionPermission {
@@ -24246,7 +27128,7 @@ export namespace servicemesh {
          */
         roleName?: pulumi.Input<string | undefined>;
         /**
-         * The role type. Valid Value: `custom`.
+         * The role type. Valid Value: `custom`. Valid values: `custom`.
          */
         roleType?: pulumi.Input<string | undefined>;
         /**
@@ -24260,23 +27142,58 @@ export namespace simpleapplicationserver {
 }
 
 export namespace slb {
-    export interface AclEntryList {
+    export interface AclEntryAttachmentEntry {
+        /**
+         * The comment of the acl entry.
+         */
         comment?: pulumi.Input<string | undefined>;
+        /**
+         * The CIDR block of the acl entry.
+         */
+        entry: pulumi.Input<string>;
+    }
+
+    export interface AclEntryList {
+        /**
+         * The comment of the entry.
+         */
+        comment?: pulumi.Input<string | undefined>;
+        /**
+         * The CIDR blocks.
+         */
         entry?: pulumi.Input<string | undefined>;
     }
 
     export interface BackendServerBackendServer {
+        /**
+         * A list backend server ID (ECS instance ID).
+         */
         serverId: pulumi.Input<string>;
+        /**
+         * ServerIp of the backend server. This parameter can be specified when the type is `eni`. `ecs` type currently does not support adding `serverIp` parameter.
+         */
         serverIp?: pulumi.Input<string | undefined>;
+        /**
+         * Type of the backend server. Valid value `ecs`, `eni`, `eci`. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
+         *
+         * > **NOTE:** From 1.170.0+, The `eci` is valid.
+         */
         type?: pulumi.Input<string | undefined>;
+        /**
+         * Weight of the backend server. Valid value range: [0-100].
+         */
         weight: pulumi.Input<number>;
     }
 
     export interface ListenerXForwardedFor {
         /**
-         * Whether to retrieve the client ip.
+         * (Bool) Whether to retrieve the client ip.
          */
         retriveClientIp?: pulumi.Input<boolean | undefined>;
+        /**
+         * Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+         */
+        retriveClientSrcPort?: pulumi.Input<boolean | undefined>;
         /**
          * Indicates whether the SLB-ID header is used to retrieve the ID of the CLB instance. Default value: `false`. Valid values: `true`, `false`.
          */
@@ -24286,6 +27203,10 @@ export namespace slb {
          */
         retriveSlbIp?: pulumi.Input<boolean | undefined>;
         /**
+         * Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+         */
+        retriveSlbPort?: pulumi.Input<boolean | undefined>;
+        /**
          * Specifies whether to use the X-Forwarded-Proto header to retrieve the listener protocol. Default value: `false`. Valid values: `true`, `false`.
          */
         retriveSlbProto?: pulumi.Input<boolean | undefined>;
@@ -24293,23 +27214,27 @@ export namespace slb {
 
     export interface MasterSlaveServerGroupServer {
         /**
+         * The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+         */
+        description?: pulumi.Input<string | undefined>;
+        /**
          * The port used by the backend server. Valid value range: [1-65535].
          */
         port: pulumi.Input<number>;
         /**
-         * A list backend server ID (ECS instance ID).
+         * A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
          */
         serverId: pulumi.Input<string>;
         /**
-         * The server type of the backend server. Valid value Master, Slave.
+         * The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
          */
         serverType?: pulumi.Input<string | undefined>;
         /**
-         * Type of the backend server. Valid value ecs, eni. Default to eni.
+         * Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
-         * Weight of the backend server. Valid value range: [0-100]. Default to 100.
+         * Weight of the backend server. Valid value range: [0-100]. Default to `100`.
          */
         weight?: pulumi.Input<number | undefined>;
     }
@@ -24320,11 +27245,11 @@ export namespace slb {
          */
         port: pulumi.Input<number>;
         /**
-         * The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+         * The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
          */
         serverIds: pulumi.Input<pulumi.Input<string>[]>;
         /**
-         * Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+         * Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
          */
         type?: pulumi.Input<string | undefined>;
         /**
@@ -24341,7 +27266,7 @@ export namespace sls {
          */
         annotations?: pulumi.Input<pulumi.Input<inputs.sls.AlertConfigurationAnnotation>[] | undefined>;
         /**
-         * Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+         * Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
          */
         autoAnnotation?: pulumi.Input<boolean | undefined>;
         /**
@@ -24443,7 +27368,7 @@ export namespace sls {
          */
         condition?: pulumi.Input<string | undefined>;
         /**
-         * The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+         * The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
          */
         countCondition?: pulumi.Input<string | undefined>;
     }
@@ -24562,7 +27487,7 @@ export namespace sls {
          */
         condition?: pulumi.Input<string | undefined>;
         /**
-         * The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such as__count__> 3.
+         * The number of pieces of data to determine the number of pieces of data to indicate how many pieces of data meet the conditions. If data exists, it is satisfied. Set it to an empty string. In other cases, it needs to be set as an expression, such `as__count__`> 3.
          */
         countCondition?: pulumi.Input<string | undefined>;
     }
@@ -24630,7 +27555,7 @@ export namespace sls {
 
     export interface AlertSchedule {
         /**
-         * Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 * * * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
+         * Cron expression, the minimum accuracy is minutes, 24 hours. For example, 0 0/1 ** * means that the check is conducted every 1 hour from 00:00. When type is set to Cron, cronExpression must be set.
          */
         cronExpression?: pulumi.Input<string | undefined>;
         /**
@@ -24676,7 +27601,7 @@ export namespace sls {
 
     export interface CollectionPolicyDataConfig {
         /**
-         * This setting is valid only when the log type is a global log type—for example, when productCode is sls.
+         * (String) This setting is valid only when the log type is a global log type—for example, when productCode is sls.
          */
         dataProject?: pulumi.Input<string | undefined>;
         /**
@@ -24695,11 +27620,11 @@ export namespace sls {
          */
         regions?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs.
+         * Resource collection mode. If set to all, all instances under the account are collected into the default Logstore. If set to attributeMode, instances are filtered based on their region attributes and resource tags. If set to instanceMode, instances are filtered by their instance IDs. Valid values: `all`, `instanceMode`, `attributeMode`.
          */
         resourceMode: pulumi.Input<string>;
         /**
-         * Resource tags. This parameter is valid only when resourceMode is set to attributeMode.\
+         * Resource tags. This parameter is valid only when resourceMode is set to attributeMode.
          * If the resource tag filter is empty, no filtering by resource tags is applied, and all instances satisfy the resource tag condition. Otherwise, only instances whose resource tag attributes fully match the specified resource tag configuration are collected.
          * Resource tags and the region set of the instance work together. An instance is collected only if it satisfies both conditions.
          */
@@ -24717,13 +27642,51 @@ export namespace sls {
         members?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     }
 
+    export interface DashboardChart {
+        /**
+         * The action configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+         */
+        action: pulumi.Input<string>;
+        /**
+         * The display configuration of the chart as a JSON object. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object.
+         */
+        display: pulumi.Input<string>;
+        /**
+         * The query configuration of the chart as a JSON object. The `search`, `display` and `action` keys are always sent in the CreateDashboard and UpdateDashboard requests. An empty object `jsonencode({})` is valid and sent as-is. Use `jsonencode` to build the object, for example `jsonencode({ logstore = "example-logstore", query = "* | select count(*)", start = "-1h", end = "now" })`.
+         */
+        search: pulumi.Input<string>;
+        /**
+         * The chart title. It supports letters, digits, underscores and hyphens, must start and end with a letter or digit, and must be 2 to 64 characters long.
+         */
+        title: pulumi.Input<string>;
+        /**
+         * The chart type, for example `linepro` or `map`.
+         */
+        type: pulumi.Input<string>;
+    }
+
+    export interface DashboardTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface EtlConfiguration {
         /**
          * The start timestamp of the processing time (accurate to the second). Enter 0 to start consuming from the first log received in the source Logstore.
          */
         fromTime: pulumi.Input<number>;
         /**
-         * The syntax type used for data transformation.
+         * The syntax type used for data transformation. Valid values: `SPL`.
          */
         lang: pulumi.Input<string>;
         /**
@@ -24800,6 +27763,32 @@ export namespace sls {
          * Delimiter
          */
         tokens: pulumi.Input<pulumi.Input<string>[]>;
+    }
+
+    export interface IngestProcessorConfiguration {
+        /**
+         * The action taken when the SPL statement fails to process a record. Valid values: `keep` and `drop`. `keep` retains the original data and `drop` discards the original data. When omitted, the value reported by the service is used; removing the attribute after it has been set retains its current value.
+         */
+        parseFail?: pulumi.Input<string | undefined>;
+        /**
+         * The SPL statement used to transform the ingested data. For example, `* | project content` keeps only the `content` field.
+         */
+        spl: pulumi.Input<string>;
+    }
+
+    export interface IngestProcessorTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
     }
 
     export interface LogtailConfigOutputDetail {
@@ -24887,11 +27876,11 @@ export namespace sls {
          */
         bucket: pulumi.Input<string>;
         /**
-         * The interval between two data shipping operations. Valid values: 300 to 900. Unit: seconds.
+         * The interval between two data shipping operations. Valid values: `300` to `900`. Unit: seconds.
          */
         bufferInterval: pulumi.Input<string>;
         /**
-         * The size of the OSS object to which data is shipped. Valid values: 5 to 256. Unit: MB.
+         * The size of the OSS object to which data is shipped. Valid values: `5` to `256`. Unit: MB.
          */
         bufferSize: pulumi.Input<string>;
         /**
@@ -24919,7 +27908,7 @@ export namespace sls {
          *
          * The invalid field content parameter is null to specify the delivery content when the field name does not exist.
          *
-         * The escape character parameter "quote". Optional values are "" "," '", or" ".
+         * The escape character parameter `quote`. Optional values are an empty string, a comma or a single quote.
          *
          * Example:{"null": "-", "header": false, "lineFeed": "\n", "quote": "", "delimiter": ",", "columns": ["a", "B", "c", "d"]}
          *
@@ -24933,7 +27922,7 @@ export namespace sls {
          */
         contentDetail: pulumi.Input<string>;
         /**
-         * The storage format of the OSS object. Valid values: json, parquet, csv, and orc.
+         * The storage format of the OSS object. Valid values: `json`, `parquet`, `csv`, and `orc`.
          */
         contentType: pulumi.Input<string>;
         /**
@@ -24941,7 +27930,7 @@ export namespace sls {
          */
         delaySeconds?: pulumi.Input<number | undefined>;
         /**
-         * The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: https://oss-cn-hangzhou-internal.aliyuncs.com
+         * The OSS Endpoint can only be an OSS intranet Endpoint and only supports the same region. Example value: `https://oss-cn-hangzhou-internal.aliyuncs.com`
          */
         endpoint: pulumi.Input<string>;
         /**
@@ -24949,7 +27938,7 @@ export namespace sls {
          */
         pathFormat?: pulumi.Input<string | undefined>;
         /**
-         * The partition format type. only support time
+         * The partition format type. only support time. Valid values: `time`.
          */
         pathFormatType?: pulumi.Input<string | undefined>;
         /**
@@ -24972,7 +27961,7 @@ export namespace sls {
 
     export interface ScheduledSqlSchedule {
         /**
-         * Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 * * * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
+         * Cron expression with a minimum precision of minutes in 24-hour format. For example, 0 0/1 ** * means checking once every hour starting from 00:00. When type is set to Cron, cronExpression must be specified.
          */
         cronExpression?: pulumi.Input<string | undefined>;
         /**
@@ -25072,6 +28061,28 @@ export namespace sls {
          */
         toTimeExpr?: pulumi.Input<string | undefined>;
     }
+
+    export interface ServiceTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+    }
+
+    export interface StoreViewStore {
+        /**
+         * The name of the project that owns the referenced store. The name must be 3 to 63 characters long, contain only lowercase letters, digits and hyphens (`-`), and start and end with a lowercase letter or digit. The project must be readable by the account that runs the request.
+         */
+        project: pulumi.Input<string>;
+        /**
+         * The query statement applied when the store is read through the data view, for example `*`. If omitted, the store is read without an extra query condition. Removing `query` or setting it to an empty string clears the stored query on update.
+         */
+        query?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the referenced logstore or metricstore. The store type must match `storeType`.
+         */
+        storeName: pulumi.Input<string>;
+    }
 }
 
 export namespace sslcertificatesservice {
@@ -25080,11 +28091,11 @@ export namespace sslcertificatesservice {
 export namespace sslcertificatesservicecertificate {
     export interface ApplyDomainValidationList {
         /**
-         * The record value used when the domain is validated through a CNAME record.
+         * (String) The record value used when the domain is validated through a CNAME record.
          */
         cname?: pulumi.Input<string | undefined>;
         /**
-         * The host record used when the domain is validated through a CNAME record.
+         * (String) The host record used when the domain is validated through a CNAME record.
          */
         cnameKey?: pulumi.Input<string | undefined>;
         /**
@@ -25092,19 +28103,19 @@ export namespace sslcertificatesservicecertificate {
          */
         domain?: pulumi.Input<string | undefined>;
         /**
-         * The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
+         * (String) The root domain of the domain name to be validated. Use this value to locate the DNS zone when adding the validation record.
          */
         rootDomain?: pulumi.Input<string | undefined>;
         /**
-         * The host record of the validation record.
+         * (String) The host record of the validation record.
          */
         validationKey?: pulumi.Input<string | undefined>;
         /**
-         * The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
+         * (String) The type of the validation record. Valid values: `TXT`, `CNAME` and `FILE`.
          */
         validationType?: pulumi.Input<string | undefined>;
         /**
-         * The value of the validation record.
+         * (String) The value of the validation record.
          */
         validationValue?: pulumi.Input<string | undefined>;
     }
@@ -25276,6 +28287,21 @@ export namespace starrocks {
 }
 
 export namespace tag {
+    export interface CreatedByTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
 }
 
 export namespace threatdetection {
@@ -25355,9 +28381,109 @@ export namespace threatdetection {
         sectionId?: pulumi.Input<number | undefined>;
     }
 
+    export interface CustomCheckItemAssistInfo {
+        /**
+         * The text type. Only `text` is supported. Defaults to `text`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * The help information content.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface CustomCheckItemDescription {
+        /**
+         * The text type. Only `text` is supported. Defaults to `text`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * The description content.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface CustomCheckItemSolution {
+        /**
+         * The text type. Only `text` is supported. Defaults to `text`.
+         */
+        type?: pulumi.Input<string | undefined>;
+        /**
+         * The solution content.
+         */
+        value: pulumi.Input<string>;
+    }
+
+    export interface CustomCheckItemTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DataSetRecordTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DataSetTimeouts {
+        /**
+         * Used when creating the data set.
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * Used when deleting the data set.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * Used when updating the data set.
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DataStorageTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface DetectionRuleTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface HoneypotPresetMeta {
         /**
-         * Burp counter.
+         * Burp counter. Valid values: `close`, `open`.
          */
         burp: pulumi.Input<string>;
         /**
@@ -25365,14 +28491,14 @@ export namespace threatdetection {
          */
         portraitOption?: pulumi.Input<boolean | undefined>;
         /**
-         * Git countered.
+         * Git countered. Valid values: `close`, `open`.
          */
         trojanGit?: pulumi.Input<string | undefined>;
     }
 
     export interface HoneypotProbeHoneypotBindList {
         /**
-         * List of listening ports.See the following `Block BindPortList`.
+         * List of listening ports.See the following `bindPortList` below.
          */
         bindPortLists?: pulumi.Input<pulumi.Input<inputs.threatdetection.HoneypotProbeHoneypotBindListBindPortList>[] | undefined>;
         /**
@@ -25410,6 +28536,10 @@ export namespace threatdetection {
          */
         agentless?: pulumi.Input<number | undefined>;
         /**
+         * The AI digital human module. Valid values:
+         */
+        aiDigital?: pulumi.Input<number | undefined>;
+        /**
          * Anti-Ransomware Module. Valid values:
          */
         antiRansomware?: pulumi.Input<number | undefined>;
@@ -25422,6 +28552,10 @@ export namespace threatdetection {
          */
         cspm?: pulumi.Input<number | undefined>;
         /**
+         * The Agentic cloud security configuration check module. Valid values:
+         */
+        cspmInstance?: pulumi.Input<number | undefined>;
+        /**
          * Threat Analysis and Response Module. Valid values:
          */
         ctdr?: pulumi.Input<number | undefined>;
@@ -25429,6 +28563,10 @@ export namespace threatdetection {
          * Log Management Module. Valid values:
          */
         ctdrStorage?: pulumi.Input<number | undefined>;
+        /**
+         * The image scan module. Valid values:
+         */
+        imageScan?: pulumi.Input<number | undefined>;
         /**
          * Host and Container Security Module. Valid values:
          */
@@ -25455,15 +28593,211 @@ export namespace threatdetection {
         webLock?: pulumi.Input<number | undefined>;
     }
 
+    export interface NormalizationRuleTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PlaybookPlaybookInputConfig {
+        /**
+         * Whether the input field is an array. Defaults to `false`.
+         */
+        arrayed?: pulumi.Input<boolean | undefined>;
+        /**
+         * The default value of the input field.
+         */
+        defaultValue?: pulumi.Input<string | undefined>;
+        /**
+         * The regular expression used to validate the input field.
+         */
+        fieldCheckRegex?: pulumi.Input<string | undefined>;
+        /**
+         * The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `fieldConfigs`, which are not managed by this resource.
+         */
+        fieldClass?: pulumi.Input<string | undefined>;
+        /**
+         * The description of the input field.
+         */
+        fieldDescription?: pulumi.Input<string | undefined>;
+        /**
+         * The example value of the input field.
+         */
+        fieldExample?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the input field.
+         */
+        fieldName?: pulumi.Input<string | undefined>;
+        /**
+         * The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+         */
+        fieldPath?: pulumi.Input<string | undefined>;
+        /**
+         * The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+         */
+        fieldType?: pulumi.Input<string | undefined>;
+        /**
+         * Whether the input field is required. Defaults to `false`.
+         */
+        required?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface PlaybookPlaybookOutputConfig {
+        /**
+         * The default value of the output field.
+         */
+        defaultValue?: pulumi.Input<string | undefined>;
+        /**
+         * The description of the output field.
+         */
+        fieldDescription?: pulumi.Input<string | undefined>;
+        /**
+         * The example value of the output field.
+         */
+        fieldExample?: pulumi.Input<string | undefined>;
+        /**
+         * The name of the output field.
+         */
+        fieldName?: pulumi.Input<string | undefined>;
+        /**
+         * The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+         */
+        fieldType?: pulumi.Input<string | undefined>;
+    }
+
+    export interface PlaybookTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponseRuleResponseActionConfig {
+        /**
+         * The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+         */
+        actionType: pulumi.Input<string>;
+        /**
+         * The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `disposeParam` below.
+         */
+        disposeParam?: pulumi.Input<inputs.threatdetection.ResponseRuleResponseActionConfigDisposeParam | undefined>;
+        /**
+         * The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+         */
+        entityType?: pulumi.Input<string | undefined>;
+        /**
+         * The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+         */
+        eventStatus?: pulumi.Input<number | undefined>;
+        /**
+         * The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+         */
+        playbookName?: pulumi.Input<string | undefined>;
+        /**
+         * The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+         */
+        playbookUuid?: pulumi.Input<string | undefined>;
+        /**
+         * The execution order of the action, stored as `priority`.
+         */
+        priority?: pulumi.Input<number | undefined>;
+        /**
+         * The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+         *
+         * The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `responseTriggerType = "alert"`, and `alertWhitelist` is supported with `responseTriggerType = "event"` or `"eventUpdate"`.
+         *
+         * The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `responseActionConfig` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+         */
+        threatLevel?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponseRuleResponseActionConfigDisposeParam {
+        /**
+         * The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+         */
+        period?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponseRuleResponseExecutionCondition {
+        /**
+         * The condition groups. At least one block is required. See `groups` below.
+         */
+        groups?: pulumi.Input<pulumi.Input<inputs.threatdetection.ResponseRuleResponseExecutionConditionGroup>[] | undefined>;
+        /**
+         * The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+         */
+        logic?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponseRuleResponseExecutionConditionGroup {
+        /**
+         * The conditions of the group. Configure at least one block, a non-empty `nestedGroups` value, or both.
+         */
+        conditions?: pulumi.Input<pulumi.Input<inputs.threatdetection.ResponseRuleResponseExecutionConditionGroupCondition>[] | undefined>;
+        /**
+         * The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+         */
+        logic?: pulumi.Input<string | undefined>;
+        /**
+         * Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+         */
+        nestedGroups?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponseRuleResponseExecutionConditionGroupCondition {
+        /**
+         * The field name checked by the condition, stored as `left.value`.
+         */
+        leftValue: pulumi.Input<string>;
+        /**
+         * The comparison operator, stored as `operator`.
+         */
+        operator: pulumi.Input<string>;
+        /**
+         * The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+         */
+        rightValue?: pulumi.Input<string | undefined>;
+    }
+
+    export interface ResponseRuleTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface SasTrailServiceTrail {
         /**
-         * Service tracking on status. The value is:
-         * - **on:** Open
-         * - **off:** off.
+         * (String) Service tracking on status. The value is:
          */
         config?: pulumi.Input<string | undefined>;
         /**
-         * The timestamp of the last service update. Unit: milliseconds.
+         * (Int) The timestamp of the last service update. Unit: milliseconds.
          */
         updateTime?: pulumi.Input<number | undefined>;
     }
@@ -25482,15 +28816,15 @@ export namespace vod {
          */
         sourceContent: pulumi.Input<string>;
         /**
-         * The port number. You can specify port 443 or 80. **Default value: 80**. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
+         * The port number. You can specify port 443 or 80. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
          */
         sourcePort: pulumi.Input<string>;
         /**
-         * The priority of the origin server if multiple origin servers are specified. Valid values: `20` and `30`. **Default value: 20**. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
+         * The priority of the origin server if multiple origin servers are specified. Valid values: `20`, `30`. Default value: `20`. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
          */
         sourcePriority?: pulumi.Input<string | undefined>;
         /**
-         * The type of the origin server. Valid values:
+         * The origin server type. Valid values:
          */
         sourceType: pulumi.Input<string>;
     }
@@ -25500,7 +28834,7 @@ export namespace vod {
 export namespace vpc {
     export interface DhcpOptionsSetAssociateVpc {
         /**
-         * The status of the VPC associated with the DHCP option set.
+         * (String) The status of the VPC associated with the DHCP option set.
          */
         associateStatus?: pulumi.Input<string | undefined>;
         /**
@@ -25561,7 +28895,9 @@ export namespace vpc {
          */
         modeValue?: pulumi.Input<string | undefined>;
         /**
-         * The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
+         * The type of Tunnel. Valid values: `geneve`.
+         *
+         * > **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
          */
         tunnelType?: pulumi.Input<string | undefined>;
     }
@@ -25595,7 +28931,7 @@ export namespace vpc {
          */
         entryType?: pulumi.Input<string | undefined>;
         /**
-         * The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+         * The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
          */
         ipVersion?: pulumi.Input<string | undefined>;
         /**
@@ -25699,7 +29035,7 @@ export namespace vpc {
          */
         entryType?: pulumi.Input<string | undefined>;
         /**
-         * The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+         * The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
          */
         ipVersion?: pulumi.Input<string | undefined>;
         /**
@@ -25744,7 +29080,7 @@ export namespace vpc {
          */
         resourceType: pulumi.Input<string>;
         /**
-         * The state of the network ACL.
+         * (String) The state of the associated resource
          */
         status?: pulumi.Input<string | undefined>;
     }
@@ -25779,48 +29115,63 @@ export namespace vpc {
         description?: pulumi.Input<string | undefined>;
     }
 
+    export interface PrefixListEntryTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface PrefixListPrefixListAssociation {
         /**
-         * The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+         * (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
          */
         ownerId?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the query Prefix List.
+         * (String) The instance ID of the prefix list.
          */
         prefixListId?: pulumi.Input<string | undefined>;
         /**
-         * Reason when the association fails.
+         * (String) Reason when the association fails.
          */
         reason?: pulumi.Input<string | undefined>;
         /**
-         * The region ID of the prefix list to be queried.
+         * (String) The region ID of the prefix list to be queried.
          */
         regionId?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the associated resource.
+         * (String) The ID of the associated resource.
          */
         resourceId?: pulumi.Input<string | undefined>;
         /**
-         * The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+         * (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
          */
         resourceType?: pulumi.Input<string | undefined>;
         /**
-         * The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+         * (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
          */
         resourceUid?: pulumi.Input<string | undefined>;
         /**
-         * Resource attribute fields that represent the status of the resource.
+         * (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
          */
         status?: pulumi.Input<string | undefined>;
     }
 
     export interface RouteTargetGroupRouteTargetMemberList {
         /**
-         * Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+         * (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
          */
         enableStatus?: pulumi.Input<string | undefined>;
         /**
-         * The health check status of the current route target configuration.
+         * (String) The health check status of the current route target configuration.
          */
         healthCheckStatus?: pulumi.Input<string | undefined>;
         /**
@@ -25836,47 +29187,124 @@ export namespace vpc {
          * Sets the weight attribute for the current route target configuration.
          *
          * In active-standby mode, the weight can only be set to 0 or 100:
-         * - Only one route target configuration can be set to 100, serving as the active instance.
-         * - Only one route target configuration can be set to 0, serving as the standby instance.
+         *
+         * * Only one route target configuration can be set to 100, serving as the active instance.
+         * * Only one route target configuration can be set to 0, serving as the standby instance.
          */
         weight: pulumi.Input<number>;
     }
 
     export interface TrafficMirrorFilterEgressRule {
+        /**
+         * The collection policy of the outbound rule. Valid values:
+         */
         action: pulumi.Input<string>;
+        /**
+         * The destination CIDR block of the network traffic for the outbound rule.
+         */
         destinationCidrBlock?: pulumi.Input<string | undefined>;
+        /**
+         * The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         *
+         * > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+         */
         destinationPortRange?: pulumi.Input<string | undefined>;
+        /**
+         * The IP version of the instance. Valid values:
+         * - `IPv4`: IPv4 version.
+         * - `IPv6`: IPv6 version.
+         */
+        ipVersion?: pulumi.Input<string | undefined>;
+        /**
+         * The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+         */
         priority?: pulumi.Input<number | undefined>;
+        /**
+         * The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+         * - `ALL`: All protocols.
+         * - `ICMP`: Internet Control Message Protocol.
+         * - `TCP`: Transmission Control Protocol.
+         * - `UDP`: User Datagram Protocol.
+         *
+         * > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+         */
         protocol: pulumi.Input<string>;
+        /**
+         * The source CIDR block of the network traffic for the outbound rule.
+         */
         sourceCidrBlock?: pulumi.Input<string | undefined>;
+        /**
+         * The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         */
         sourcePortRange?: pulumi.Input<string | undefined>;
+        /**
+         * The status of the outbound rule.
+         */
         trafficMirrorFilterRuleStatus?: pulumi.Input<string | undefined>;
     }
 
     export interface TrafficMirrorFilterIngressRule {
+        /**
+         * The collection policy of the inbound rule. Valid values:
+         */
         action: pulumi.Input<string>;
+        /**
+         * The destination CIDR block of the network traffic for the inbound rule.
+         */
         destinationCidrBlock?: pulumi.Input<string | undefined>;
+        /**
+         * The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         *
+         * > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+         */
         destinationPortRange?: pulumi.Input<string | undefined>;
+        /**
+         * The IP version of the instance. Valid values:
+         * - `IPv4`: IPv4 version.
+         * - `IPv6`: IPv6 version.
+         */
+        ipVersion?: pulumi.Input<string | undefined>;
+        /**
+         * The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+         */
         priority?: pulumi.Input<number | undefined>;
+        /**
+         * The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+         * - `ALL`: All protocols.
+         * - `ICMP`: Internet Control Message Protocol.
+         * - `TCP`: Transmission Control Protocol.
+         * - `UDP`: User Datagram Protocol.
+         *
+         * > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+         */
         protocol: pulumi.Input<string>;
+        /**
+         * The source CIDR block of the network traffic for the inbound rule.
+         */
         sourceCidrBlock?: pulumi.Input<string | undefined>;
+        /**
+         * The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+         */
         sourcePortRange?: pulumi.Input<string | undefined>;
+        /**
+         * The status of the inbound rule.
+         */
         trafficMirrorFilterRuleStatus?: pulumi.Input<string | undefined>;
     }
 
     export interface VPCRouteEntryNextHop {
         /**
-         * Whether the route is available.
+         * (Int) Whether the route is available.
          */
         enabled?: pulumi.Input<number | undefined>;
         /**
-         * The region of the next instance.
+         * (String) The region of the next instance.
          */
         nextHopRegionId?: pulumi.Input<string | undefined>;
         /**
          * Next hop information.
          */
-        nextHopRelatedInfo?: pulumi.Input<inputs.vpc.VPCRouteEntryNextHopNextHopRelatedInfo | undefined>;
+        nextHopRelatedInfos?: pulumi.Input<pulumi.Input<inputs.vpc.VPCRouteEntryNextHopNextHopRelatedInfo>[] | undefined>;
         /**
          * ID of next hop
          */
@@ -25893,22 +29321,22 @@ export namespace vpc {
 
     export interface VPCRouteEntryNextHopNextHopRelatedInfo {
         /**
-         * InstanceId
+         * (String) InstanceId
          */
         instanceId?: pulumi.Input<string | undefined>;
         /**
-         * InstanceType
+         * (String) InstanceType
          */
         instanceType?: pulumi.Input<string | undefined>;
         /**
-         * The region of the instance associated with the next hop.
+         * (String) The region of the instance associated with the next hop.
          */
         regionId?: pulumi.Input<string | undefined>;
     }
 
     export interface VPCRouteEntryRoutePublishTarget {
         /**
-         * Route Publish Status
+         * (String) Route Publish Status
          */
         publishStatus?: pulumi.Input<string | undefined>;
         /**
@@ -25916,7 +29344,7 @@ export namespace vpc {
          */
         targetInstanceId?: pulumi.Input<string | undefined>;
         /**
-         * Route publish target type
+         * Route publish target type. Valid values: `ECR`.
          */
         targetType: pulumi.Input<string>;
     }
@@ -25925,12 +29353,12 @@ export namespace vpc {
 export namespace vpn {
     export interface ConnectionBgpConfig {
         /**
-         * specifies whether to enable BGP. Valid values: true and false (default).
+         * specifies whether to enable BGP. Valid values: `true` and `false` (default).
          */
         enable?: pulumi.Input<boolean | undefined>;
         /**
          * the autonomous system number (ASN) on the Alibaba Cloud side.
-         * Valid values: 1 to 4294967295. Default value: 45104. You can enter a value in two segments separated by a period (.).
+         * Valid values: `1` to `4294967295`. Default value: `45104`. You can enter a value in two segments separated by a period (.).
          * Each segment is 16 bits in length. Enter the number in each segment in decimal format.
          * For example, if you enter 123.456, the ASN is 8061384. The ASN is calculated by using the following formula: 123 × 65536 + 456 = 8061384.
          */
@@ -25940,7 +29368,7 @@ export namespace vpn {
          */
         localBgpIp?: pulumi.Input<string | undefined>;
         /**
-         * The negotiation status of Tunnel.
+         * (String) The negotiation status of Tunnel.
          */
         status?: pulumi.Input<string | undefined>;
         /**
@@ -25955,15 +29383,15 @@ export namespace vpn {
          */
         dip?: pulumi.Input<string | undefined>;
         /**
-         * specifies whether to enable health checks. Valid values: true and false. Default value: false.
+         * specifies whether to enable health checks. Valid values: `true` and `false`. Default value: `false`.
          */
         enable?: pulumi.Input<boolean | undefined>;
         /**
-         * the time interval of health check retries. Unit: seconds. Default value: 3.
+         * the time interval of health check retries. Unit: seconds. Default value: `3`.
          */
         interval?: pulumi.Input<number | undefined>;
         /**
-         * the maximum number of health check retries. Default value: 3.
+         * the maximum number of health check retries. Default value: `3`.
          */
         retry?: pulumi.Input<number | undefined>;
         /**
@@ -25974,15 +29402,15 @@ export namespace vpn {
 
     export interface ConnectionIkeConfig {
         /**
-         * the authentication algorithm that is used in Phase 1 negotiations. Valid values: md5, sha1, sha2
+         * the authentication algorithm that is used in Phase 1 negotiations. Valid values: `md5`, `sha1`, `sha2`
          */
         ikeAuthAlg?: pulumi.Input<string | undefined>;
         /**
-         * the encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+         * the encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
          */
         ikeEncAlg?: pulumi.Input<string | undefined>;
         /**
-         * the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+         * the SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
          */
         ikeLifetime?: pulumi.Input<number | undefined>;
         /**
@@ -25990,13 +29418,13 @@ export namespace vpn {
          */
         ikeLocalId?: pulumi.Input<string | undefined>;
         /**
-         * the negotiation mode of IKE. Valid values: main and aggressive. Default value: main.
+         * the negotiation mode of IKE. Valid values: `main` and `aggressive`. Default value: `main`.
          * - main: This mode offers higher security during negotiations.
          * - aggressive: This mode supports faster negotiations and a higher success rate.
          */
         ikeMode?: pulumi.Input<string | undefined>;
         /**
-         * the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: group1, group2, group5, and group14. Default value: group2.
+         * the Diffie-Hellman key exchange algorithm that is used in Phase 1 negotiations. Valid values: `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
          */
         ikePfs?: pulumi.Input<string | undefined>;
         /**
@@ -26004,31 +29432,31 @@ export namespace vpn {
          */
         ikeRemoteId?: pulumi.Input<string | undefined>;
         /**
-         * the version of the Internet Key Exchange (IKE) protocol. Valid values: ikev1 and ikev2. Default value: ikev1.
+         * the version of the Internet Key Exchange (IKE) protocol. Valid values: `ikev1` and `ikev2`. Default value: `ikev1`.
          * Compared with IKEv1, IKEv2 simplifies the security association (SA) negotiation process and provides better support for scenarios with multiple CIDR blocks.
          */
         ikeVersion?: pulumi.Input<string | undefined>;
         /**
-         * the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: ~!\`@#$%^&*()_-+={}[]|;:',.<>/? If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
+         * the pre-shared key that is used for identity authentication between the VPN gateway and the on-premises data center. The key must be 1 to 100 characters in length and can contain digits, letters, and the following special characters: `~ ! @ # $ % ^ & * ( ) _ - + = { } [ ] | ; : ' , . < > / ?` If you do not specify a pre-shared key, the system randomly generates a 16-bit string as the pre-shared key. You can call the DescribeVpnConnection operation to query the pre-shared key that is automatically generated by the system.
          */
         psk?: pulumi.Input<string | undefined>;
     }
 
     export interface ConnectionIpsecConfig {
         /**
-         * the authentication algorithm that is used in Phase 2 negotiations. Valid values: md5, sha1, sha256, sha384, and sha512. Default value: md5.
+         * the authentication algorithm that is used in Phase 2 negotiations. Valid values: `md5`, `sha1`, `sha256`, `sha384`, and `sha512`. Default value: `md5`.
          */
         ipsecAuthAlg?: pulumi.Input<string | undefined>;
         /**
-         * the encryption algorithm that is used in Phase 2 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+         * the encryption algorithm that is used in Phase 2 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
          */
         ipsecEncAlg?: pulumi.Input<string | undefined>;
         /**
-         * the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+         * the SA lifetime that is determined by Phase 2 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
          */
         ipsecLifetime?: pulumi.Input<number | undefined>;
         /**
-         * the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: disabled, group1, group2, group5, and group14. Default value: group2.
+         * the DH key exchange algorithm that is used in Phase 2 negotiations. Valid values: `disabled`, `group1`, `group2`, `group5`, and `group14`. Default value: `group2`.
          */
         ipsecPfs?: pulumi.Input<string | undefined>;
     }
@@ -26047,7 +29475,7 @@ export namespace vpn {
          */
         enableNatTraversal?: pulumi.Input<boolean | undefined>;
         /**
-         * The local internet IP in Tunnel.
+         * (String) The local internet IP in Tunnel.
          */
         internetIp?: pulumi.Input<string | undefined>;
         /**
@@ -26055,11 +29483,11 @@ export namespace vpn {
          */
         role?: pulumi.Input<string | undefined>;
         /**
-         * The state of Tunnel.
+         * (String) The state of Tunnel.
          */
         state?: pulumi.Input<string | undefined>;
         /**
-         * The negotiation status of Tunnel.
+         * (String) The negotiation status of Tunnel.
          */
         status?: pulumi.Input<string | undefined>;
         /**
@@ -26067,7 +29495,7 @@ export namespace vpn {
          */
         tunnelBgpConfig?: pulumi.Input<inputs.vpn.ConnectionTunnelOptionsSpecificationTunnelBgpConfig | undefined>;
         /**
-         * The tunnel ID of IPsec-VPN connection.
+         * (String) The tunnel ID of IPsec-VPN connection.
          */
         tunnelId?: pulumi.Input<string | undefined>;
         /**
@@ -26079,24 +29507,24 @@ export namespace vpn {
          */
         tunnelIpsecConfig?: pulumi.Input<inputs.vpn.ConnectionTunnelOptionsSpecificationTunnelIpsecConfig | undefined>;
         /**
-         * The zoneNo of tunnel.
+         * (String) The zoneNo of tunnel.
          */
         zoneNo?: pulumi.Input<string | undefined>;
     }
 
     export interface ConnectionTunnelOptionsSpecificationTunnelBgpConfig {
         /**
-         * Whether BGP function is turned on.
+         * (String) Whether BGP function is turned on.
          */
         bgpStatus?: pulumi.Input<string | undefined>;
         localAsn?: pulumi.Input<string | undefined>;
         localBgpIp?: pulumi.Input<string | undefined>;
         /**
-         * Peer asn.
+         * (String) Peer asn.
          */
         peerAsn?: pulumi.Input<string | undefined>;
         /**
-         * Peer bgp ip.
+         * (String) Peer bgp ip.
          */
         peerBgpIp?: pulumi.Input<string | undefined>;
         tunnelCidr?: pulumi.Input<string | undefined>;
@@ -26131,11 +29559,11 @@ export namespace vpn {
 
     export interface GatewayVpnAttachmentBgpConfig {
         /**
-         * Whether to enable the BGP function. Valid values: true or false (default).
+         * Whether to enable the BGP function. Valid values: `true` or `false` (default).
          */
         enable?: pulumi.Input<boolean | undefined>;
         /**
-         * The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: 45104
+         * The autonomous system number on the Alibaba Cloud side. The value range of autonomous system number is 1~4294967295. Default value: `45104`
          */
         localAsn?: pulumi.Input<number | undefined>;
         /**
@@ -26145,7 +29573,7 @@ export namespace vpn {
          */
         localBgpIp?: pulumi.Input<string | undefined>;
         /**
-         * The negotiation status of Tunnel.
+         * (String) The negotiation status of Tunnel.
          */
         status?: pulumi.Input<string | undefined>;
         /**
@@ -26180,34 +29608,34 @@ export namespace vpn {
          */
         sip?: pulumi.Input<string | undefined>;
         /**
-         * The negotiation status of Tunnel.
+         * (String) The negotiation status of Tunnel.
          */
         status?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewayVpnAttachmentIkeConfig {
         /**
-         * The authentication algorithm negotiated in the first stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: md5.
+         * The authentication algorithm negotiated in the first stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `md5`.
          */
         ikeAuthAlg?: pulumi.Input<string | undefined>;
         /**
-         * The encryption algorithm that is used in Phase 1 negotiations. Valid values: aes, aes192, aes256, des, and 3des. Default value: aes.
+         * The encryption algorithm that is used in Phase 1 negotiations. Valid values: `aes`, `aes192`, `aes256`, `des`, and `3des`. Default value: `aes`.
          */
         ikeEncAlg?: pulumi.Input<string | undefined>;
         /**
-         * The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: 0 to 86400. Default value: 86400.
+         * The SA lifetime as a result of Phase 1 negotiations. Unit: seconds. Valid values: `0` to `86400`. Default value: `86400`.
          */
         ikeLifetime?: pulumi.Input<number | undefined>;
         /**
-         * IKE mode, the negotiation mode. Valid values: main and aggressive. Default value: main.
+         * IKE mode, the negotiation mode. Valid values: `main` and `aggressive`. Default value: `main`.
          */
         ikeMode?: pulumi.Input<string | undefined>;
         /**
-         * The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: group1, group2, group5, or group14. Default value: group2.
+         * The Diffie-Hellman key exchange algorithm used in the first stage negotiation. Valid values: `group1`, `group2`, `group5`, or `group14`. Default value: `group2`.
          */
         ikePfs?: pulumi.Input<string | undefined>;
         /**
-         * The version of the IKE protocol. Value: ikev1 or ikev2. Default value: ikev1.
+         * The version of the IKE protocol. Value: ikev1 or ikev2. Default value: `ikev1`. Valid values: `ikev1`, `ikev2`.
          */
         ikeVersion?: pulumi.Input<string | undefined>;
         /**
@@ -26228,19 +29656,19 @@ export namespace vpn {
 
     export interface GatewayVpnAttachmentIpsecConfig {
         /**
-         * The authentication algorithm negotiated in the second stage. Valid values: md5, sha1, sha256, sha384, sha512. Default value: MD5.
+         * The authentication algorithm negotiated in the second stage. Valid values: `md5`, `sha1`, `sha256`, `sha384`, `sha512`. Default value: `MD5`.
          */
         ipsecAuthAlg?: pulumi.Input<string | undefined>;
         /**
-         * The encryption algorithm negotiated in the second stage. Valid values: aes, aes192, aes256, des, or 3des. Default value: aes.
+         * The encryption algorithm negotiated in the second stage. Valid values: `aes`, `aes192`, `aes256`, `des`, or `3des`. Default value: `aes`.
          */
         ipsecEncAlg?: pulumi.Input<string | undefined>;
         /**
-         * The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: 86400.
+         * The life cycle of SA negotiated in the second stage. Unit: seconds. Value range: 0~86400. Default value: `86400`.
          */
         ipsecLifetime?: pulumi.Input<number | undefined>;
         /**
-         * Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation
+         * Diffie-Hellman Key Exchange Algorithm Used in Second Stage Negotiation. Valid values: `group2`, `disabled`, `group1`, `group5`, `group14`.
          */
         ipsecPfs?: pulumi.Input<string | undefined>;
     }
@@ -26261,7 +29689,7 @@ export namespace vpn {
          */
         enableNatTraversal?: pulumi.Input<boolean | undefined>;
         /**
-         * The local internet IP in Tunnel.
+         * (String) The local internet IP in Tunnel.
          */
         internetIp?: pulumi.Input<string | undefined>;
         /**
@@ -26269,11 +29697,11 @@ export namespace vpn {
          */
         role?: pulumi.Input<string | undefined>;
         /**
-         * The state of Tunnel.
+         * (String) The state of Tunnel.
          */
         state?: pulumi.Input<string | undefined>;
         /**
-         * The negotiation status of Tunnel.
+         * (String) The negotiation status of Tunnel.
          */
         status?: pulumi.Input<string | undefined>;
         /**
@@ -26284,7 +29712,7 @@ export namespace vpn {
          */
         tunnelBgpConfig?: pulumi.Input<inputs.vpn.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig | undefined>;
         /**
-         * The tunnel ID of IPsec-VPN connection.
+         * (String) The tunnel ID of IPsec-VPN connection.
          */
         tunnelId?: pulumi.Input<string | undefined>;
         /**
@@ -26300,24 +29728,24 @@ export namespace vpn {
          */
         tunnelIpsecConfig?: pulumi.Input<inputs.vpn.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfig | undefined>;
         /**
-         * The zoneNo of tunnel.
+         * (String) The zoneNo of tunnel.
          */
         zoneNo?: pulumi.Input<string | undefined>;
     }
 
     export interface GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfig {
         /**
-         * BGP status.
+         * (String) BGP status.
          */
         bgpStatus?: pulumi.Input<string | undefined>;
         localAsn?: pulumi.Input<number | undefined>;
         localBgpIp?: pulumi.Input<string | undefined>;
         /**
-         * Peer asn.
+         * (String) Peer asn.
          */
         peerAsn?: pulumi.Input<string | undefined>;
         /**
-         * Peer bgp ip.
+         * (String) Peer bgp ip.
          */
         peerBgpIp?: pulumi.Input<string | undefined>;
         tunnelCidr?: pulumi.Input<string | undefined>;
@@ -26399,13 +29827,34 @@ export namespace vpn {
 
 export namespace waf {
     export interface DomainLogHeader {
+        /**
+         * The key of label.
+         */
         key?: pulumi.Input<string | undefined>;
+        /**
+         * The value of label.
+         */
         value?: pulumi.Input<string | undefined>;
     }
 
 }
 
 export namespace wafv3 {
+    export interface DefenseResourceLogStatusTimeouts {
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        create?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+         */
+        delete?: pulumi.Input<string | undefined>;
+        /**
+         * A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+         */
+        update?: pulumi.Input<string | undefined>;
+    }
+
     export interface DefenseRuleConfig {
         /**
          * The regions outside China from which you want to block requests. Separate multiple region codes with commas (,). You can call the DescribeIpAbroadCountryInfos operation to query the countries and regions outside China that can be blocked.
@@ -26420,11 +29869,11 @@ export namespace wafv3 {
          */
         autoUpdate?: pulumi.Input<boolean | undefined>;
         /**
-         * The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to regular_rule).
+         * The list of regular rule IDs that are not detected. The value is in the ["XX1", "XX2",...] format. This parameter is required only when the module to which the whitelist applies is set to specific regular rules in basic protection (BypassTags is set to `regularRule`).
          */
         bypassRegularRules?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
-         * The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is regular_type). Value:
+         * The regular rule type is not detected. This parameter is configured only when the whitelist module is configured as the Web application regular type (the value of the BypassTags parameter is `regularType`). Value:
          * - sqli: Indicates SQL injection.
          * - xss: Indicates cross-site scripting (XSS).
          * - cmdi: Indicates OS command injection.
@@ -26509,7 +29958,7 @@ export namespace wafv3 {
          */
         mode?: pulumi.Input<number | undefined>;
         /**
-         * The protocol type of the cached page address. Valid values: http, https.
+         * The protocol type of the cached page address. Valid values: `http`, `https`.
          */
         protocol?: pulumi.Input<string | undefined>;
         /**
@@ -26563,7 +30012,7 @@ export namespace wafv3 {
          */
         decodeType?: pulumi.Input<string | undefined>;
         /**
-         * Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+         * Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
          *
          * > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
          */
@@ -26573,7 +30022,7 @@ export namespace wafv3 {
          */
         position?: pulumi.Input<string | undefined>;
         /**
-         * The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+         * The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
          */
         priority?: pulumi.Input<number | undefined>;
         /**
@@ -26584,7 +30033,7 @@ export namespace wafv3 {
 
     export interface DefenseRuleConfigCondition {
         /**
-         * Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+         * Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
          *
          * > **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
          */
@@ -26651,7 +30100,7 @@ export namespace wafv3 {
     export interface DefenseRuleConfigRateLimit {
         /**
          * The statistical period, in seconds. This parameter specifies the period during which access counts are collected, and works with the Threshold parameter.
-         * Valid values: 1 to 1800 seconds.
+         * Valid values: `1` to `1800` seconds.
          */
         interval?: pulumi.Input<number | undefined>;
         /**
@@ -26677,7 +30126,7 @@ export namespace wafv3 {
         threshold?: pulumi.Input<number | undefined>;
         /**
          * The period of time during which you want the specified action to be valid. Unit: seconds.
-         * Valid values: 60 to 86400.
+         * Valid values: `60` to `86400`.
          */
         ttl?: pulumi.Input<number | undefined>;
     }
@@ -26688,11 +30137,11 @@ export namespace wafv3 {
          */
         code?: pulumi.Input<number | undefined>;
         /**
-         * The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 2 to 50000. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+         * The threshold for the number of occurrences. When the number of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `2` to `50000`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
          */
         count?: pulumi.Input<number | undefined>;
         /**
-         * The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: 1 to 100. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
+         * The threshold for the proportion of occurrences (percentage). When the proportion of occurrences of the specified HTTP status code exceeds this threshold, the protection rule is triggered. Valid values: `1` to `100`. You can specify Count or Ratio. You cannot specify the two parameters at the same time.
          */
         ratio?: pulumi.Input<number | undefined>;
     }
@@ -26770,7 +30219,7 @@ export namespace wafv3 {
          */
         ruleAction?: pulumi.Input<string | undefined>;
         /**
-         * The protection rule ID.
+         * (Int) The protection rule ID.
          */
         ruleId?: pulumi.Input<string | undefined>;
         /**
@@ -26857,6 +30306,10 @@ export namespace wafv3 {
 
     export interface DomainRedirect {
         /**
+         * The custom port configurations that map listening ports to back-to-source ports. Each item contains the listening port, back-to-source port, and protocol; all three fields must be set together. If this parameter is not specified when the domain is created, the back-to-source port is the same as the listening port. Once configured, the value is read back from the server, so removing it from the configuration does not restore the default mapping; to reset a mapping, set the back-to-source port to the same value as the listening port. When an existing state does not contain this attribute, the provider omits the parameter instead of sending an empty list; mappings configured outside Terraform are read back on refresh and resent on later updates. When this parameter is configured, every listening port in `listen` must have a mapping; the API rejects partial mappings (`Waf.Pullin.BackendPortNotMatched`). See `backendPorts` below.
+         */
+        backendPorts?: pulumi.Input<pulumi.Input<inputs.wafv3.DomainRedirectBackendPort>[] | undefined>;
+        /**
          * The IP addresses or domain names of the origin server. You cannot specify both IP addresses and domain names. If you specify domain names, the domain names can be resolved only to IPv4 addresses.
          *
          * - If you specify IP addresses, specify the value in the **\["ip1","ip2",...]** format. You can enter up to 20 IP addresses.
@@ -26869,7 +30322,7 @@ export namespace wafv3 {
         backupBackends?: pulumi.Input<pulumi.Input<string>[] | undefined>;
         /**
          * Connection timeout duration. Unit: seconds.
-         * Value range: 1~3600. Default value: 5.
+         * Value range: 1~3600. Default value: `5`.
          */
         connectTimeout?: pulumi.Input<number | undefined>;
         /**
@@ -26889,7 +30342,7 @@ export namespace wafv3 {
          */
         keepalive?: pulumi.Input<boolean | undefined>;
         /**
-         * The number of reused persistent connections. Valid values: 60 to 1000. Default value: 1000
+         * The number of reused persistent connections. Valid values: `60` to `1000`. Default value: `1000`
          *
          * > **NOTE:**   This parameter specifies the number of persistent connections that can be reused after you enable the persistent connection feature.
          */
@@ -26906,11 +30359,12 @@ export namespace wafv3 {
         loadbalance: pulumi.Input<string>;
         /**
          * The maximum size of a request body. Valid values: `2` to `10`. Default value: `2`. Unit: GB.
+         *
          * > **NOTE:** This parameter is supported only by the Ultimate edition.
          */
         maxBodySize?: pulumi.Input<number | undefined>;
         /**
-         * The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+         * The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
          */
         readTimeout?: pulumi.Input<number | undefined>;
         /**
@@ -26933,13 +30387,28 @@ export namespace wafv3 {
          */
         sniHost?: pulumi.Input<string | undefined>;
         /**
-         * The timeout period of write connections. Unit: seconds. Valid values: 1 to 3600. Default value: 120.
+         * The timeout period of write connections. Unit: seconds. Valid values: `1` to `3600`. Default value: `120`.
          */
         writeTimeout?: pulumi.Input<number | undefined>;
         /**
          * Specifies whether to use the X-Forward-For-Proto header field to pass the protocol used by WAF to forward requests to the origin server. Valid values:
          */
         xffProto?: pulumi.Input<boolean | undefined>;
+    }
+
+    export interface DomainRedirectBackendPort {
+        /**
+         * The back-to-source port. Valid values: `1` to `65535`. Required together with `listenPort` and `protocol`.
+         */
+        backendPort?: pulumi.Input<number | undefined>;
+        /**
+         * The listening port. Valid values: `1` to `65535`. Required together with `backendPort` and `protocol`.
+         */
+        listenPort?: pulumi.Input<number | undefined>;
+        /**
+         * The protocol type. Valid values: `http` and `https`. Required together with `listenPort` and `backendPort`.
+         */
+        protocol?: pulumi.Input<string | undefined>;
     }
 
     export interface DomainRedirectRequestHeader {
@@ -26957,32 +30426,104 @@ export namespace wafv3 {
 
 export namespace yundun {
     export interface BastionHostInstanceAdAuthServer {
+        /**
+         * The username of the account that is used for the AD server.
+         */
         account: pulumi.Input<string>;
+        /**
+         * The Base distinguished name (DN).
+         */
         baseDn: pulumi.Input<string>;
+        /**
+         * The domain on the AD server.
+         */
         domain: pulumi.Input<string>;
+        /**
+         * The field that is used to indicate the email address of a user on the AD server.
+         */
         emailMapping?: pulumi.Input<string | undefined>;
+        /**
+         * The condition that is used to filter users.
+         */
         filter?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to support SSL.
+         */
         isSsl: pulumi.Input<boolean>;
+        /**
+         * The field that is used to indicate the mobile phone number of a user on the AD server.
+         */
         mobileMapping?: pulumi.Input<string | undefined>;
+        /**
+         * The field that is used to indicate the name of a user on the AD server.
+         */
         nameMapping?: pulumi.Input<string | undefined>;
+        /**
+         * The password of the account that is used for the AD server.
+         */
         password?: pulumi.Input<string | undefined>;
+        /**
+         * The port that is used to access the AD server.
+         */
         port: pulumi.Input<number>;
+        /**
+         * The address of the AD server.
+         */
         server: pulumi.Input<string>;
+        /**
+         * The address of the secondary AD server.
+         */
         standbyServer?: pulumi.Input<string | undefined>;
     }
 
     export interface BastionHostInstanceLdapAuthServer {
+        /**
+         * The username of the account that is used for the LDAP server.
+         */
         account: pulumi.Input<string>;
+        /**
+         * The Base distinguished name (DN).
+         */
         baseDn: pulumi.Input<string>;
+        /**
+         * The field that is used to indicate the email address of a user on the LDAP server.
+         */
         emailMapping?: pulumi.Input<string | undefined>;
+        /**
+         * The condition that is used to filter users.
+         */
         filter?: pulumi.Input<string | undefined>;
+        /**
+         * Specifies whether to support SSL.
+         */
         isSsl?: pulumi.Input<boolean | undefined>;
+        /**
+         * The field that is used to indicate the logon name of a user on the LDAP server.
+         */
         loginNameMapping?: pulumi.Input<string | undefined>;
+        /**
+         * The field that is used to indicate the mobile phone number of a user on the LDAP server.
+         */
         mobileMapping?: pulumi.Input<string | undefined>;
+        /**
+         * The field that are used to indicate the name of a user on the LDAP server.
+         */
         nameMapping?: pulumi.Input<string | undefined>;
+        /**
+         * The password of the account that is used for the LDAP server.
+         */
         password?: pulumi.Input<string | undefined>;
+        /**
+         * The port that is used to access the LDAP server.
+         */
         port: pulumi.Input<number>;
+        /**
+         * The address of the LDAP server.
+         */
         server: pulumi.Input<string>;
+        /**
+         * The address of the secondary LDAP server.
+         */
         standbyServer?: pulumi.Input<string | undefined>;
     }
 

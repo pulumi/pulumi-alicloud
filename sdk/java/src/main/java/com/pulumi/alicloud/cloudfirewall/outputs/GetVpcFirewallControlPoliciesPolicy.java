@@ -24,12 +24,12 @@ public final class GetVpcFirewallControlPoliciesPolicy {
      */
     private String aclUuid;
     /**
-     * @return Policy specifies the application ID.
+     * @return (String) Policy specifies the application ID.
      * 
      */
     private String applicationId;
     /**
-     * @return Access control over VPC firewalls policies support the application types.
+     * @return (String) Access control over VPC firewalls policies support the application types.
      * 
      */
     private String applicationName;
@@ -39,22 +39,22 @@ public final class GetVpcFirewallControlPoliciesPolicy {
      */
     private String description;
     /**
-     * @return Access control over VPC firewalls strategy access traffic of the destination port.
+     * @return (String) Access control over VPC firewalls strategy access traffic of the destination port.
      * 
      */
     private String destPort;
     /**
-     * @return Access control policy in the access traffic of the destination port address book name.
+     * @return (String) Access control policy in the access traffic of the destination port address book name.
      * 
      */
     private String destPortGroup;
     /**
-     * @return Port Address Book port list.
+     * @return (List) Port Address Book port list.
      * 
      */
     private List<String> destPortGroupPorts;
     /**
-     * @return Access control over VPC firewalls strategy access traffic of the destination port type.
+     * @return (String) Access control over VPC firewalls strategy access traffic of the destination port type.
      * 
      */
     private String destPortType;
@@ -64,27 +64,27 @@ public final class GetVpcFirewallControlPoliciesPolicy {
      */
     private String destination;
     /**
-     * @return Destination address book defined in the address list.
+     * @return (List) Destination address book defined in the address list.
      * 
      */
     private List<String> destinationGroupCidrs;
     /**
-     * @return The destination address book type in the access control policy. Value: `ip`, `domain`.
+     * @return (String) The destination address book type in the access control policy. Value: `ip`, `domain`.
      * 
      */
     private String destinationGroupType;
     /**
-     * @return Access control over VPC firewalls strategy in the destination address of the type.
+     * @return (String) Access control over VPC firewalls strategy in the destination address of the type.
      * 
      */
     private String destinationType;
     /**
-     * @return Control strategy of hits per second.
+     * @return (Int) Control strategy of hits per second.
      * 
      */
     private Integer hitTimes;
     /**
-     * @return The ID of the Cloud Firewall Vpc Firewall Control Policy.
+     * @return (String) The ID of the Cloud Firewall Vpc Firewall Control Policy.
      * 
      */
     private String id;
@@ -94,12 +94,12 @@ public final class GetVpcFirewallControlPoliciesPolicy {
      */
     private String memberUid;
     /**
-     * @return Access control over VPC firewalls policies will go into effect of priority. The priority value starts from 1, the smaller the priority number, the higher the priority. -1 represents the lowest priority.
+     * @return (Int) Access control over VPC firewalls policies will go into effect of priority. The priority value starts from 1, the smaller the priority number, the higher the priority. -1 represents the lowest priority.
      * 
      */
     private Integer order;
     /**
-     * @return Access control over VPC firewalls strategy access traffic of the protocol type.
+     * @return Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      * 
      */
     private String proto;
@@ -116,17 +116,17 @@ public final class GetVpcFirewallControlPoliciesPolicy {
      */
     private String source;
     /**
-     * @return SOURCE address of the address list.
+     * @return (List) SOURCE address of the address list.
      * 
      */
     private List<String> sourceGroupCidrs;
     /**
-     * @return The source address type in the access control policy. Unique value: **ip**. The IP address book contains one or more IP address segments.
+     * @return (String) The source address type in the access control policy. Unique value: **ip**. The IP address book contains one or more IP address segments.
      * 
      */
     private String sourceGroupType;
     /**
-     * @return Access control over VPC firewalls policy source address type.
+     * @return (String) Access control over VPC firewalls policy source address type.
      * 
      */
     private String sourceType;
@@ -154,14 +154,14 @@ public final class GetVpcFirewallControlPoliciesPolicy {
         return this.aclUuid;
     }
     /**
-     * @return Policy specifies the application ID.
+     * @return (String) Policy specifies the application ID.
      * 
      */
     public String applicationId() {
         return this.applicationId;
     }
     /**
-     * @return Access control over VPC firewalls policies support the application types.
+     * @return (String) Access control over VPC firewalls policies support the application types.
      * 
      */
     public String applicationName() {
@@ -175,28 +175,28 @@ public final class GetVpcFirewallControlPoliciesPolicy {
         return this.description;
     }
     /**
-     * @return Access control over VPC firewalls strategy access traffic of the destination port.
+     * @return (String) Access control over VPC firewalls strategy access traffic of the destination port.
      * 
      */
     public String destPort() {
         return this.destPort;
     }
     /**
-     * @return Access control policy in the access traffic of the destination port address book name.
+     * @return (String) Access control policy in the access traffic of the destination port address book name.
      * 
      */
     public String destPortGroup() {
         return this.destPortGroup;
     }
     /**
-     * @return Port Address Book port list.
+     * @return (List) Port Address Book port list.
      * 
      */
     public List<String> destPortGroupPorts() {
         return this.destPortGroupPorts;
     }
     /**
-     * @return Access control over VPC firewalls strategy access traffic of the destination port type.
+     * @return (String) Access control over VPC firewalls strategy access traffic of the destination port type.
      * 
      */
     public String destPortType() {
@@ -210,35 +210,35 @@ public final class GetVpcFirewallControlPoliciesPolicy {
         return this.destination;
     }
     /**
-     * @return Destination address book defined in the address list.
+     * @return (List) Destination address book defined in the address list.
      * 
      */
     public List<String> destinationGroupCidrs() {
         return this.destinationGroupCidrs;
     }
     /**
-     * @return The destination address book type in the access control policy. Value: `ip`, `domain`.
+     * @return (String) The destination address book type in the access control policy. Value: `ip`, `domain`.
      * 
      */
     public String destinationGroupType() {
         return this.destinationGroupType;
     }
     /**
-     * @return Access control over VPC firewalls strategy in the destination address of the type.
+     * @return (String) Access control over VPC firewalls strategy in the destination address of the type.
      * 
      */
     public String destinationType() {
         return this.destinationType;
     }
     /**
-     * @return Control strategy of hits per second.
+     * @return (Int) Control strategy of hits per second.
      * 
      */
     public Integer hitTimes() {
         return this.hitTimes;
     }
     /**
-     * @return The ID of the Cloud Firewall Vpc Firewall Control Policy.
+     * @return (String) The ID of the Cloud Firewall Vpc Firewall Control Policy.
      * 
      */
     public String id() {
@@ -252,14 +252,14 @@ public final class GetVpcFirewallControlPoliciesPolicy {
         return this.memberUid;
     }
     /**
-     * @return Access control over VPC firewalls policies will go into effect of priority. The priority value starts from 1, the smaller the priority number, the higher the priority. -1 represents the lowest priority.
+     * @return (Int) Access control over VPC firewalls policies will go into effect of priority. The priority value starts from 1, the smaller the priority number, the higher the priority. -1 represents the lowest priority.
      * 
      */
     public Integer order() {
         return this.order;
     }
     /**
-     * @return Access control over VPC firewalls strategy access traffic of the protocol type.
+     * @return Access control over VPC firewalls strategy access traffic of the protocol type. Valid values: `ANY`, `TCP`, `UDP`, `ICMP`.
      * 
      */
     public String proto() {
@@ -282,21 +282,21 @@ public final class GetVpcFirewallControlPoliciesPolicy {
         return this.source;
     }
     /**
-     * @return SOURCE address of the address list.
+     * @return (List) SOURCE address of the address list.
      * 
      */
     public List<String> sourceGroupCidrs() {
         return this.sourceGroupCidrs;
     }
     /**
-     * @return The source address type in the access control policy. Unique value: **ip**. The IP address book contains one or more IP address segments.
+     * @return (String) The source address type in the access control policy. Unique value: **ip**. The IP address book contains one or more IP address segments.
      * 
      */
     public String sourceGroupType() {
         return this.sourceGroupType;
     }
     /**
-     * @return Access control over VPC firewalls policy source address type.
+     * @return (String) Access control over VPC firewalls policy source address type.
      * 
      */
     public String sourceType() {

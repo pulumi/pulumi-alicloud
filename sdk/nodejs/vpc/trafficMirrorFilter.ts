@@ -23,27 +23,11 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const default3iXhoa = new alicloud.resourcemanager.ResourceGroup("default3iXhoa", {
- *     displayName: "testname03",
- *     resourceGroupName: name,
- * });
- * const defaultdNz2qk = new alicloud.resourcemanager.ResourceGroup("defaultdNz2qk", {
- *     displayName: "testname04",
- *     resourceGroupName: `${name}1`,
- * });
- * const _default = new alicloud.vpc.TrafficMirrorFilter("default", {
- *     trafficMirrorFilterDescription: "test",
+ * const _default = alicloud.resourcemanager.getResourceGroups({});
+ * const defaultTrafficMirrorFilter = new alicloud.vpc.TrafficMirrorFilter("default", {
  *     trafficMirrorFilterName: name,
- *     resourceGroupId: default3iXhoa.id,
- *     egressRules: [{
- *         priority: 1,
- *         protocol: "TCP",
- *         action: "accept",
- *         destinationCidrBlock: "32.0.0.0/4",
- *         destinationPortRange: "80/80",
- *         sourceCidrBlock: "16.0.0.0/4",
- *         sourcePortRange: "80/80",
- *     }],
+ *     trafficMirrorFilterDescription: name,
+ *     resourceGroupId: _default.then(_default => _default.ids?.[1]),
  *     ingressRules: [{
  *         priority: 1,
  *         protocol: "TCP",
@@ -51,6 +35,15 @@ import * as utilities from "../utilities";
  *         destinationCidrBlock: "10.64.0.0/10",
  *         destinationPortRange: "80/80",
  *         sourceCidrBlock: "10.0.0.0/8",
+ *         sourcePortRange: "80/80",
+ *     }],
+ *     egressRules: [{
+ *         priority: 1,
+ *         protocol: "TCP",
+ *         action: "accept",
+ *         destinationCidrBlock: "32.0.0.0/4",
+ *         destinationPortRange: "80/80",
+ *         sourceCidrBlock: "16.0.0.0/4",
  *         sourcePortRange: "80/80",
  *     }],
  * });
@@ -106,17 +99,15 @@ export class TrafficMirrorFilter extends pulumi.CustomResource {
     }
 
     /**
-     * Whether to PreCheck only this request. Value:
-     * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-     * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+     * Specifies whether to only perform a dry run for this request. Valid values:
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * Information about the outbound rule. See the following `Block EgressRules`.
+     * The information about the outbound rules. See `egressRules` below.
      */
     declare public readonly egressRules: pulumi.Output<outputs.vpc.TrafficMirrorFilterEgressRule[]>;
     /**
-     * Inward direction rule information. See the following `Block IngressRules`.
+     * The information about the inbound rules. See `ingressRules` below.
      */
     declare public readonly ingressRules: pulumi.Output<outputs.vpc.TrafficMirrorFilterIngressRule[]>;
     /**
@@ -124,11 +115,11 @@ export class TrafficMirrorFilter extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the Traffic Mirror Filter.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The tags of this resource.
+     * A mapping of tags to assign to the resource.
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
@@ -182,17 +173,15 @@ export class TrafficMirrorFilter extends pulumi.CustomResource {
  */
 export interface TrafficMirrorFilterState {
     /**
-     * Whether to PreCheck only this request. Value:
-     * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-     * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+     * Specifies whether to only perform a dry run for this request. Valid values:
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * Information about the outbound rule. See the following `Block EgressRules`.
+     * The information about the outbound rules. See `egressRules` below.
      */
     egressRules?: pulumi.Input<pulumi.Input<inputs.vpc.TrafficMirrorFilterEgressRule>[] | undefined>;
     /**
-     * Inward direction rule information. See the following `Block IngressRules`.
+     * The information about the inbound rules. See `ingressRules` below.
      */
     ingressRules?: pulumi.Input<pulumi.Input<inputs.vpc.TrafficMirrorFilterIngressRule>[] | undefined>;
     /**
@@ -200,11 +189,11 @@ export interface TrafficMirrorFilterState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the Traffic Mirror Filter.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The tags of this resource.
+     * A mapping of tags to assign to the resource.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
@@ -222,17 +211,15 @@ export interface TrafficMirrorFilterState {
  */
 export interface TrafficMirrorFilterArgs {
     /**
-     * Whether to PreCheck only this request. Value:
-     * - **true**: The check request is sent without creating traffic Image filter conditions. Check items include whether required parameters, request format, and business restrictions are filled in. If the check does not pass, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
-     * - **false** (default): Sends a normal request, returns a 2xx HTTP status code after passing the check, and directly creates a filter condition.
+     * Specifies whether to only perform a dry run for this request. Valid values:
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * Information about the outbound rule. See the following `Block EgressRules`.
+     * The information about the outbound rules. See `egressRules` below.
      */
     egressRules?: pulumi.Input<pulumi.Input<inputs.vpc.TrafficMirrorFilterEgressRule>[] | undefined>;
     /**
-     * Inward direction rule information. See the following `Block IngressRules`.
+     * The information about the inbound rules. See `ingressRules` below.
      */
     ingressRules?: pulumi.Input<pulumi.Input<inputs.vpc.TrafficMirrorFilterIngressRule>[] | undefined>;
     /**
@@ -240,7 +227,7 @@ export interface TrafficMirrorFilterArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The tags of this resource.
+     * A mapping of tags to assign to the resource.
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**

@@ -17,12 +17,12 @@ import javax.annotation.Nullable;
 public final class GetGroupsResult {
     private @Nullable String groupIdRegex;
     /**
-     * @return Specify the protocol applicable to the created Group ID.
+     * @return (String) Specify the protocol applicable to the created Group ID.
      * 
      */
     private @Nullable String groupType;
     /**
-     * @return A list of groups. Each element contains the following attributes:
+     * @return A list of groups.
      * 
      */
     private List<GetGroupsGroup> groups;
@@ -32,16 +32,24 @@ public final class GetGroupsResult {
      */
     private String id;
     /**
-     * @return A list of group names.
+     * @return (List) A list of group names.
      * 
      */
     private List<String> ids;
+    /**
+     * @return (String) ID of the ONS Instance that owns the group.
+     * 
+     */
     private String instanceId;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of group names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A map of tags assigned to the Ons group.
+     * @return (Map) A map of tags assigned to the Ons group.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -51,14 +59,14 @@ public final class GetGroupsResult {
         return Optional.ofNullable(this.groupIdRegex);
     }
     /**
-     * @return Specify the protocol applicable to the created Group ID.
+     * @return (String) Specify the protocol applicable to the created Group ID.
      * 
      */
     public Optional<String> groupType() {
         return Optional.ofNullable(this.groupType);
     }
     /**
-     * @return A list of groups. Each element contains the following attributes:
+     * @return A list of groups.
      * 
      */
     public List<GetGroupsGroup> groups() {
@@ -72,18 +80,26 @@ public final class GetGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of group names.
+     * @return (List) A list of group names.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) ID of the ONS Instance that owns the group.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of group names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
@@ -91,7 +107,7 @@ public final class GetGroupsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A map of tags assigned to the Ons group.
+     * @return (Map) A map of tags assigned to the Ons group.
      * 
      */
     public Map<String,String> tags() {

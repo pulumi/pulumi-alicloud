@@ -118,8 +118,8 @@ class _ChildInstanceRouteEntryToAttachmentState:
         :param pulumi.Input[_builtins.str] child_instance_route_table_id: The first ID of the resource
         :param pulumi.Input[_builtins.str] destination_cidr_block: DestinationCidrBlock
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform pre-check on this request, including permission and instance status verification.
-        :param pulumi.Input[_builtins.str] service_type: ServiceType
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] service_type: (String) ServiceType
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: TransitRouterAttachmentId
         """
         if cen_id is not None:
@@ -189,7 +189,7 @@ class _ChildInstanceRouteEntryToAttachmentState:
     @pulumi.getter(name="serviceType")
     def service_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ServiceType
+        (String) ServiceType
         """
         return pulumi.get(self, "service_type")
 
@@ -201,7 +201,7 @@ class _ChildInstanceRouteEntryToAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -478,8 +478,8 @@ class ChildInstanceRouteEntryToAttachment(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] child_instance_route_table_id: The first ID of the resource
         :param pulumi.Input[_builtins.str] destination_cidr_block: DestinationCidrBlock
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform pre-check on this request, including permission and instance status verification.
-        :param pulumi.Input[_builtins.str] service_type: ServiceType
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] service_type: (String) ServiceType
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_id: TransitRouterAttachmentId
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -551,7 +551,7 @@ class ChildInstanceRouteEntryToAttachment(pulumi.CustomResource):
     @pulumi.getter(name="serviceType")
     def service_type(self) -> pulumi.Output[_builtins.str]:
         """
-        ServiceType
+        (String) ServiceType
         """
         return pulumi.get(self, "service_type")
 
@@ -559,7 +559,7 @@ class ChildInstanceRouteEntryToAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

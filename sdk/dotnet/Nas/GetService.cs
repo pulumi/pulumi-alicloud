@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Nas
         /// 
         /// For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.97.0+
+        /// &gt; **NOTE:** Available since v1.97.0+
         /// 
         /// ## Example Usage
         /// 
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Nas
         /// 
         /// For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.97.0+
+        /// &gt; **NOTE:** Available since v1.97.0+
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Nas
         /// 
         /// For information about NAS and how to use it, see [What is NAS](https://www.alibabacloud.com/help/product/27516.htm).
         /// 
-        /// &gt; **NOTE:** Available in v1.97.0+
+        /// &gt; **NOTE:** Available since v1.97.0+
         /// 
         /// ## Example Usage
         /// 
@@ -100,9 +100,11 @@ namespace Pulumi.AliCloud.Nas
     public sealed class GetServiceArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the NAS service that means you have read and agreed the [NAS Terms of Service](https://www.alibabacloud.com/help/en/scu/latest/overview-of-scu). The service can not closed once it is opened.
+        /// 
+        /// &gt; **NOTE:** With legacy signing, `OpenNASService` uses the public activation endpoint even if a regional NAS endpoint is configured. When NAS uses V4 signing, set `endpoints.nas` to your EO activation endpoint.
         /// </summary>
         [Input("enable")]
         public string? Enable { get; set; }
@@ -116,9 +118,11 @@ namespace Pulumi.AliCloud.Nas
     public sealed class GetServiceInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+        /// Setting the value to `On` to enable the service. If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
         /// 
         /// &gt; **NOTE:** Setting `enable = "On"` to open the NAS service that means you have read and agreed the [NAS Terms of Service](https://www.alibabacloud.com/help/en/scu/latest/overview-of-scu). The service can not closed once it is opened.
+        /// 
+        /// &gt; **NOTE:** With legacy signing, `OpenNASService` uses the public activation endpoint even if a regional NAS endpoint is configured. When NAS uses V4 signing, set `endpoints.nas` to your EO activation endpoint.
         /// </summary>
         [Input("enable")]
         public Input<string>? Enable { get; set; }
@@ -139,7 +143,7 @@ namespace Pulumi.AliCloud.Nas
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetAddressBooksBookAssetRegionResourceTypeResourceTypeIpv6 {
     /**
-     * @return Whether the assets of the type AiGatewayEIPv6 are included.
+     * @return (Bool) Whether the assets of the type AiGatewayEIPv6 are included.
      * 
      */
     private Boolean aiGatewayEipv6;
     /**
-     * @return Whether the assets of the type AlbIPv6 are included.
+     * @return (Bool) Whether the assets of the type AlbIPv6 are included.
      * 
      */
     private Boolean albIpv6;
     /**
-     * @return Whether the assets of the type ApiGatewayEIPv6 are included.
+     * @return (Bool) Whether the assets of the type ApiGatewayEIPv6 are included.
      * 
      */
     private Boolean apiGatewayEipv6;
     /**
-     * @return Whether the assets of the type EcsIPv6 are included.
+     * @return (Bool) Whether the assets of the type EcsIPv6 are included.
      * 
      */
     private Boolean ecsIpv6;
     /**
-     * @return Whether the assets of the type EniEIPv6 are included.
+     * @return (Bool) Whether the assets of the type EniEIPv6 are included.
      * 
      */
     private Boolean eniEipv6;
     /**
-     * @return Whether the assets of the type GaEIPv6 are included.
+     * @return (Bool) Whether the assets of the type GaEIPv6 are included.
      * 
      */
     private Boolean gaEipv6;
     /**
-     * @return Whether the assets of the type NlbIPv6 are included.
+     * @return (Bool) Whether the assets of the type NlbIPv6 are included.
      * 
      */
     private Boolean nlbIpv6;
     /**
-     * @return Whether the assets of the type SlbIPv6 are included.
+     * @return (Bool) Whether the assets of the type SlbIPv6 are included.
      * 
      */
     private Boolean slbIpv6;
 
     private GetAddressBooksBookAssetRegionResourceTypeResourceTypeIpv6() {}
     /**
-     * @return Whether the assets of the type AiGatewayEIPv6 are included.
+     * @return (Bool) Whether the assets of the type AiGatewayEIPv6 are included.
      * 
      */
     public Boolean aiGatewayEipv6() {
         return this.aiGatewayEipv6;
     }
     /**
-     * @return Whether the assets of the type AlbIPv6 are included.
+     * @return (Bool) Whether the assets of the type AlbIPv6 are included.
      * 
      */
     public Boolean albIpv6() {
         return this.albIpv6;
     }
     /**
-     * @return Whether the assets of the type ApiGatewayEIPv6 are included.
+     * @return (Bool) Whether the assets of the type ApiGatewayEIPv6 are included.
      * 
      */
     public Boolean apiGatewayEipv6() {
         return this.apiGatewayEipv6;
     }
     /**
-     * @return Whether the assets of the type EcsIPv6 are included.
+     * @return (Bool) Whether the assets of the type EcsIPv6 are included.
      * 
      */
     public Boolean ecsIpv6() {
         return this.ecsIpv6;
     }
     /**
-     * @return Whether the assets of the type EniEIPv6 are included.
+     * @return (Bool) Whether the assets of the type EniEIPv6 are included.
      * 
      */
     public Boolean eniEipv6() {
         return this.eniEipv6;
     }
     /**
-     * @return Whether the assets of the type GaEIPv6 are included.
+     * @return (Bool) Whether the assets of the type GaEIPv6 are included.
      * 
      */
     public Boolean gaEipv6() {
         return this.gaEipv6;
     }
     /**
-     * @return Whether the assets of the type NlbIPv6 are included.
+     * @return (Bool) Whether the assets of the type NlbIPv6 are included.
      * 
      */
     public Boolean nlbIpv6() {
         return this.nlbIpv6;
     }
     /**
-     * @return Whether the assets of the type SlbIPv6 are included.
+     * @return (Bool) Whether the assets of the type SlbIPv6 are included.
      * 
      */
     public Boolean slbIpv6() {

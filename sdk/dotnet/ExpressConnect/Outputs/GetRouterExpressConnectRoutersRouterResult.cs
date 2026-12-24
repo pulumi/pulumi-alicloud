@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
     public sealed class GetRouterExpressConnectRoutersRouterResult
     {
         /// <summary>
-        /// The ASN of the ECR instance.
+        /// (String) The ASN of the ECR instance.
         /// </summary>
         public readonly string AlibabaSideAsn;
         /// <summary>
-        /// The business status of the service instance.
+        /// (String) The business status of the service instance.
         /// </summary>
         public readonly string BizStatus;
         /// <summary>
-        /// The time when the ECR was created.
+        /// (String) The time when the ECR was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the ECR instance.
+        /// (String) The description of the ECR instance.
         /// </summary>
         public readonly string Description;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
         /// </summary>
         public readonly string EcrName;
         /// <summary>
-        /// The ID of the Express Connect Router.
+        /// (String) The ID of the Express Connect Router.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time when the ECR was modified.
+        /// (String) The time when the ECR was modified.
         /// </summary>
         public readonly string ModifyTime;
         /// <summary>
-        /// The ID of the Alibaba Cloud account to which the ECR belongs.
+        /// (String) The ID of the Alibaba Cloud account to which the ECR belongs.
         /// </summary>
         public readonly string OwnerId;
         /// <summary>

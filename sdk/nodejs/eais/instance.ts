@@ -110,7 +110,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly category: pulumi.Output<string>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -132,11 +132,11 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly instanceName: pulumi.Output<string>;
     /**
-     * EAIS instance type
+     * EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * Region ID
+     * (String) Region ID
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -148,7 +148,18 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly securityGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     *
+     * > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -225,7 +236,7 @@ export interface InstanceState {
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -247,11 +258,11 @@ export interface InstanceState {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * EAIS instance type
+     * EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * Region ID
+     * (String) Region ID
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -263,7 +274,18 @@ export interface InstanceState {
      */
     securityGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     *
+     * > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -303,7 +325,7 @@ export interface InstanceArgs {
      */
     instanceName?: pulumi.Input<string | undefined>;
     /**
-     * EAIS instance type
+     * EAIS instance type. Valid values: `eais.ei-a6.2xlarge`, `eais.ei-a6.medium`.
      */
     instanceType: pulumi.Input<string>;
     /**
@@ -315,7 +337,18 @@ export interface InstanceArgs {
      */
     securityGroupId: pulumi.Input<string>;
     /**
-     * The status of the resource
+     * The status of the EAIS instance. Supported values:
+     * - `Attaching`: The instance is being attached.
+     * - `Available`: The instance is available.
+     * - `Bindable`: The instance is ready to be bound.
+     * - `Bound`: The instance is bound.
+     * - `Detaching`: The instance is being detached.
+     * - `InUse`: The instance is in use.
+     * - `Starting`: The instance is starting.
+     * - `Stopped`: The instance is stopped.
+     * - `Unavailable`: The instance is unavailable.
+     *
+     * > **NOTE:** The status reached after creation depends on `category`: when `category` is `eais` (the default) or not set the instance reaches `Available`; when `category` is `jupyter` it reaches `InUse`; when `category` is `ei` it reaches `Bindable`. For a `jupyter` instance, set `status` to `InUse` to start it or to `Stopped` to stop it.
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -201,7 +201,7 @@ class _ForwardEntryState:
         :param pulumi.Input[_builtins.str] external_port: The external port or port range that is used for port forwarding when you query DNAT entries of Internet NAT gateways. Valid values: `1` to `65535`.
                - If you want to query a port range, separate the first port and last port with a forward slash (/), such as 10/20.
                - If you set ExternalPort to a port range, you must also set InternalPort to a port range, and the number of ports specified by these parameters must be the same. For example, if you set ExternalPort to 10/20, you can set InternalPort to 80/90.
-        :param pulumi.Input[_builtins.str] forward_entry_id: (Available since v1.43.0) The id of the forward entry on the server.
+        :param pulumi.Input[_builtins.str] forward_entry_id: (String, Available since v1.43.0) The id of the forward entry on the server.
         :param pulumi.Input[_builtins.str] forward_entry_name: The name of the DNAT entry.
         :param pulumi.Input[_builtins.str] forward_table_id: The ID of the DNAT table to which the DNAT entry belongs.
         :param pulumi.Input[_builtins.str] internal_ip: The private IP address.
@@ -212,7 +212,7 @@ class _ForwardEntryState:
         :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values:
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.119.1. New field `forward_entry_name` instead.
         :param pulumi.Input[_builtins.bool] port_break: Specifies whether to enable port break. Valid values:
-        :param pulumi.Input[_builtins.str] status: (Available since v1.119.1) The status of forward entry.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.119.1) The status of forward entry.
         """
         if external_ip is not None:
             pulumi.set(__self__, "external_ip", external_ip)
@@ -271,7 +271,7 @@ class _ForwardEntryState:
     @pulumi.getter(name="forwardEntryId")
     def forward_entry_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.43.0) The id of the forward entry on the server.
+        (String, Available since v1.43.0) The id of the forward entry on the server.
         """
         return pulumi.get(self, "forward_entry_id")
 
@@ -371,7 +371,7 @@ class _ForwardEntryState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.119.1) The status of forward entry.
+        (String, Available since v1.119.1) The status of forward entry.
         """
         return pulumi.get(self, "status")
 
@@ -633,7 +633,7 @@ class ForwardEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] external_port: The external port or port range that is used for port forwarding when you query DNAT entries of Internet NAT gateways. Valid values: `1` to `65535`.
                - If you want to query a port range, separate the first port and last port with a forward slash (/), such as 10/20.
                - If you set ExternalPort to a port range, you must also set InternalPort to a port range, and the number of ports specified by these parameters must be the same. For example, if you set ExternalPort to 10/20, you can set InternalPort to 80/90.
-        :param pulumi.Input[_builtins.str] forward_entry_id: (Available since v1.43.0) The id of the forward entry on the server.
+        :param pulumi.Input[_builtins.str] forward_entry_id: (String, Available since v1.43.0) The id of the forward entry on the server.
         :param pulumi.Input[_builtins.str] forward_entry_name: The name of the DNAT entry.
         :param pulumi.Input[_builtins.str] forward_table_id: The ID of the DNAT table to which the DNAT entry belongs.
         :param pulumi.Input[_builtins.str] internal_ip: The private IP address.
@@ -644,7 +644,7 @@ class ForwardEntry(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] ip_protocol: The protocol type. Valid values:
         :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.119.1. New field `forward_entry_name` instead.
         :param pulumi.Input[_builtins.bool] port_break: Specifies whether to enable port break. Valid values:
-        :param pulumi.Input[_builtins.str] status: (Available since v1.119.1) The status of forward entry.
+        :param pulumi.Input[_builtins.str] status: (String, Available since v1.119.1) The status of forward entry.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -714,7 +714,7 @@ class ForwardEntry(pulumi.CustomResource):
     @pulumi.getter(name="forwardEntryId")
     def forward_entry_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.43.0) The id of the forward entry on the server.
+        (String, Available since v1.43.0) The id of the forward entry on the server.
         """
         return pulumi.get(self, "forward_entry_id")
 
@@ -782,7 +782,7 @@ class ForwardEntry(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.119.1) The status of forward entry.
+        (String, Available since v1.119.1) The status of forward entry.
         """
         return pulumi.get(self, "status")
 

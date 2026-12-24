@@ -13,13 +13,10 @@ namespace Pulumi.AliCloud.Cms.Outputs
     [OutputType]
     public sealed class AlertRuleV2ConditionConfigCompareList
     {
-        /// <summary>
-        /// Aggregation Function
-        /// </summary>
         public readonly string? Aggregate;
         public readonly string? Operator;
         /// <summary>
-        /// Threshold
+        /// Threshold.
         /// </summary>
         public readonly double? Threshold;
         /// <summary>

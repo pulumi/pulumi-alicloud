@@ -51,7 +51,7 @@ class GetGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetGroupsGroupResult']:
         """
-        A list of groups. Each element contains the following attributes:
+        A list of groups.
         """
         return pulumi.get(self, "groups")
 
@@ -67,7 +67,7 @@ class GetGroupsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of group IDs.
+        (List) A list of group IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of group names.
+        (List) A list of group names.
         """
         return pulumi.get(self, "names")
 
@@ -110,6 +110,8 @@ def get_groups(ids: Optional[Sequence[_builtins.str]] = None,
                opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetGroupsResult:
     """
     This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
+
+    > **NOTE:** Available since v1.2.0+.
 
     ## Example Usage
 
@@ -147,6 +149,8 @@ def get_groups_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins
                       opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetGroupsResult]:
     """
     This data source provides a list of DNS Domain Groups in an Alibaba Cloud account according to the specified filters.
+
+    > **NOTE:** Available since v1.2.0+.
 
     ## Example Usage
 

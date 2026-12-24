@@ -27,11 +27,11 @@ class ValueAddedServiceArgs:
         """
         The set of arguments for constructing a ValueAddedService resource.
 
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year. Valid values: `0` to `3`.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years. Valid values: `0` to `3`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status of the specified instance. Valid values:
@@ -55,7 +55,7 @@ class ValueAddedServiceArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -67,7 +67,7 @@ class ValueAddedServiceArgs:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Prepaid cycle. Unit for year
+        Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 
         > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -81,7 +81,7 @@ class ValueAddedServiceArgs:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period, in years.
+        Automatic renewal period, in years. Valid values: `0` to `3`.
 
         > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         """
@@ -134,13 +134,13 @@ class _ValueAddedServiceState:
         """
         Input properties used for looking up and filtering ValueAddedService resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year. Valid values: `0` to `3`.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years. Valid values: `0` to `3`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status of the specified instance. Valid values:
@@ -148,7 +148,7 @@ class _ValueAddedServiceState:
                - AutoRenewal: The instance is automatically renewed.
                - ManualRenewal: The instance is manually renewed.
                - NotRenewal: The instance is not renewed.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] value_added_service: The value added service type. Valid values:
         """
         if create_time is not None:
@@ -172,7 +172,7 @@ class _ValueAddedServiceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -184,7 +184,7 @@ class _ValueAddedServiceState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -196,7 +196,7 @@ class _ValueAddedServiceState:
     @pulumi.getter
     def period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Prepaid cycle. Unit for year
+        Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 
         > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -210,7 +210,7 @@ class _ValueAddedServiceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -222,7 +222,7 @@ class _ValueAddedServiceState:
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Automatic renewal period, in years.
+        Automatic renewal period, in years. Valid values: `0` to `3`.
 
         > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         """
@@ -252,7 +252,7 @@ class _ValueAddedServiceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -329,11 +329,11 @@ class ValueAddedService(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year. Valid values: `0` to `3`.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years.
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years. Valid values: `0` to `3`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status of the specified instance. Valid values:
@@ -455,13 +455,13 @@ class ValueAddedService(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.int] period: Prepaid cycle. Unit for year. Valid values: `0` to `3`.
                
                > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.int] renew_period: Automatic renewal period, in years. Valid values: `0` to `3`.
                
                > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         :param pulumi.Input[_builtins.str] renew_status: The renewal status of the specified instance. Valid values:
@@ -469,7 +469,7 @@ class ValueAddedService(pulumi.CustomResource):
                - AutoRenewal: The instance is automatically renewed.
                - ManualRenewal: The instance is manually renewed.
                - NotRenewal: The instance is not renewed.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] value_added_service: The value added service type. Valid values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -512,7 +512,7 @@ class ValueAddedService(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -520,7 +520,7 @@ class ValueAddedService(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -528,7 +528,7 @@ class ValueAddedService(pulumi.CustomResource):
     @pulumi.getter
     def period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Prepaid cycle. Unit for year
+        Prepaid cycle. Unit for year. Valid values: `0` to `3`.
 
         > **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
         """
@@ -538,7 +538,7 @@ class ValueAddedService(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -546,7 +546,7 @@ class ValueAddedService(pulumi.CustomResource):
     @pulumi.getter(name="renewPeriod")
     def renew_period(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Automatic renewal period, in years.
+        Automatic renewal period, in years. Valid values: `0` to `3`.
 
         > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
         """
@@ -568,7 +568,7 @@ class ValueAddedService(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string Address;
         /// <summary>
-        /// The ID of the Custom Routing Endpoint Traffic Policy.
+        /// (String) The ID of the Custom Routing Endpoint Traffic Policy.
         /// </summary>
         public readonly string CustomRoutingEndpointTrafficPolicyId;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Ga.Outputs
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
-        /// The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `&lt;endpoint_id&gt;:&lt;custom_routing_endpoint_traffic_policy_id&gt;`.
+        /// (String) The id of the Global Accelerator Custom Routing Endpoint Traffic Policy. It formats as `&lt;endpoint_id&gt;:&lt;custom_routing_endpoint_traffic_policy_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>

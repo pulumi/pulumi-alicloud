@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemory {
     /**
-     * @return Memory resource limit.
+     * @return (Map) Memory resource limit.
      * 
      */
     private Map<String,String> limits;
     /**
-     * @return The NUMA node.
+     * @return (Int) The NUMA node.
      * 
      */
     private Integer numaNode;
 
     private GetKubernetesNodePoolsNodepoolKubeletConfigurationReservedMemory() {}
     /**
-     * @return Memory resource limit.
+     * @return (Map) Memory resource limit.
      * 
      */
     public Map<String,String> limits() {
         return this.limits;
     }
     /**
-     * @return The NUMA node.
+     * @return (Int) The NUMA node.
      * 
      */
     public Integer numaNode() {

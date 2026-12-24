@@ -7,9 +7,9 @@ import * as utilities from "../utilities";
 /**
  * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
  *
- * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+ * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
  *
- * > **NOTE:** Available in v1.111.0+
+ * > **NOTE:** Available since v1.111.0.
  *
  * ## Example Usage
  *
@@ -52,16 +52,16 @@ export interface GetServiceResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
 /**
  * Using this data source can open ONS service automatically. If the service has been opened, it will return opened.
  *
- * For information about ONS and how to use it, see [What is ONS](https://help.aliyun.com/product/29530.html).
+ * For information about ONS and how to use it, see [What is ONS](https://www.alibabacloud.com/help/product/29530.html).
  *
- * > **NOTE:** Available in v1.111.0+
+ * > **NOTE:** Available since v1.111.0.
  *
  * ## Example Usage
  *

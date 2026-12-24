@@ -20,14 +20,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     public static final RuleState Empty = new RuleState();
 
     /**
-     * The ID of Alicloud account.
+     * (Int) The ID of Alicloud account.
      * 
      */
     @Import(name="accountId")
     private @Nullable Output<Integer> accountId;
 
     /**
-     * @return The ID of Alicloud account.
+     * @return (Int) The ID of Alicloud account.
      * 
      */
     public Optional<Output<Integer>> accountId() {
@@ -35,29 +35,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * compliance information.
-     * 
-     */
-    @Import(name="compliance")
-    private @Nullable Output<RuleComplianceArgs> compliance;
-
-    /**
-     * @return compliance information.
-     * 
-     */
-    public Optional<Output<RuleComplianceArgs>> compliance() {
-        return Optional.ofNullable(this.compliance);
-    }
-
-    /**
-     * Compliance Package ID.
+     * (String) Compliance Package ID.
      * 
      */
     @Import(name="compliancePackId")
     private @Nullable Output<String> compliancePackId;
 
     /**
-     * @return Compliance Package ID.
+     * @return (String) Compliance Package ID.
      * 
      */
     public Optional<Output<String>> compliancePackId() {
@@ -65,14 +50,29 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * config rule arn.
+     * compliance information.
+     * 
+     */
+    @Import(name="compliances")
+    private @Nullable Output<List<RuleComplianceArgs>> compliances;
+
+    /**
+     * @return compliance information.
+     * 
+     */
+    public Optional<Output<List<RuleComplianceArgs>>> compliances() {
+        return Optional.ofNullable(this.compliances);
+    }
+
+    /**
+     * (String) config rule arn.
      * 
      */
     @Import(name="configRuleArn")
     private @Nullable Output<String> configRuleArn;
 
     /**
-     * @return config rule arn.
+     * @return (String) config rule arn.
      * 
      */
     public Optional<Output<String>> configRuleArn() {
@@ -80,14 +80,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the rule.
+     * (String) The ID of the rule.
      * 
      */
     @Import(name="configRuleId")
     private @Nullable Output<String> configRuleId;
 
     /**
-     * @return The ID of the rule.
+     * @return (String) The ID of the rule.
      * 
      */
     public Optional<Output<String>> configRuleId() {
@@ -95,14 +95,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+     * The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
      * 
      */
     @Import(name="configRuleTriggerTypes")
     private @Nullable Output<String> configRuleTriggerTypes;
 
     /**
-     * @return The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+     * @return The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
      * 
      */
     public Optional<Output<String>> configRuleTriggerTypes() {
@@ -110,14 +110,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The timestamp when the rule was created.
+     * (Int) The timestamp when the rule was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The timestamp when the rule was created.
+     * @return (Int) The timestamp when the rule was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -140,14 +140,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The event source of the rule.
+     * (String) The event source of the rule.
      * 
      */
     @Import(name="eventSource")
     private @Nullable Output<String> eventSource;
 
     /**
-     * @return The event source of the rule.
+     * @return (String) The event source of the rule.
      * 
      */
     public Optional<Output<String>> eventSource() {
@@ -185,14 +185,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+     * The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
      * 
      */
     @Import(name="maximumExecutionFrequency")
     private @Nullable Output<String> maximumExecutionFrequency;
 
     /**
-     * @return The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+     * @return The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
      * 
      */
     public Optional<Output<String>> maximumExecutionFrequency() {
@@ -200,14 +200,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The timestamp when the rule was last modified.
+     * (Int) The timestamp when the rule was last modified.
      * 
      */
     @Import(name="modifiedTimestamp")
     private @Nullable Output<Integer> modifiedTimestamp;
 
     /**
-     * @return The timestamp when the rule was last modified.
+     * @return (Int) The timestamp when the rule was last modified.
      * 
      */
     public Optional<Output<Integer>> modifiedTimestamp() {
@@ -245,14 +245,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The types of the resources to be evaluated against the rule.
+     * The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
      * 
      */
     @Import(name="resourceTypesScopes")
     private @Nullable Output<List<String>> resourceTypesScopes;
 
     /**
-     * @return The types of the resources to be evaluated against the rule.
+     * @return The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
      * 
      */
     public Optional<Output<List<String>>> resourceTypesScopes() {
@@ -290,7 +290,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
+     * Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
      * 
      * @deprecated Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
      * 
@@ -300,7 +300,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> scopeComplianceResourceTypes;
 
     /**
-     * @return Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
+     * @return Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
      * 
      * @deprecated Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
      * 
@@ -311,7 +311,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
+     * Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
      * 
      * @deprecated Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
      * 
@@ -321,7 +321,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> sourceDetailMessageType;
 
     /**
-     * @return Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
+     * @return Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
      * 
      * @deprecated Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
      * 
@@ -347,7 +347,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
+     * Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
      * 
      * @deprecated Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
      * 
@@ -357,7 +357,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> sourceMaximumExecutionFrequency;
 
     /**
-     * @return Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
+     * @return Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
      * 
      * @deprecated Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
      * 
@@ -383,14 +383,14 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+     * The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+     * @return The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
      * 
      */
     public Optional<Output<String>> status() {
@@ -435,8 +435,8 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
 
     private RuleState(RuleState $) {
         this.accountId = $.accountId;
-        this.compliance = $.compliance;
         this.compliancePackId = $.compliancePackId;
+        this.compliances = $.compliances;
         this.configRuleArn = $.configRuleArn;
         this.configRuleId = $.configRuleId;
         this.configRuleTriggerTypes = $.configRuleTriggerTypes;
@@ -481,7 +481,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountId The ID of Alicloud account.
+         * @param accountId (Int) The ID of Alicloud account.
          * 
          * @return builder
          * 
@@ -492,7 +492,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accountId The ID of Alicloud account.
+         * @param accountId (Int) The ID of Alicloud account.
          * 
          * @return builder
          * 
@@ -502,28 +502,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compliance compliance information.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder compliance(@Nullable Output<RuleComplianceArgs> compliance) {
-            $.compliance = compliance;
-            return this;
-        }
-
-        /**
-         * @param compliance compliance information.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder compliance(RuleComplianceArgs compliance) {
-            return compliance(Output.of(compliance));
-        }
-
-        /**
-         * @param compliancePackId Compliance Package ID.
+         * @param compliancePackId (String) Compliance Package ID.
          * 
          * @return builder
          * 
@@ -534,7 +513,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compliancePackId Compliance Package ID.
+         * @param compliancePackId (String) Compliance Package ID.
          * 
          * @return builder
          * 
@@ -544,7 +523,38 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configRuleArn config rule arn.
+         * @param compliances compliance information.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder compliances(@Nullable Output<List<RuleComplianceArgs>> compliances) {
+            $.compliances = compliances;
+            return this;
+        }
+
+        /**
+         * @param compliances compliance information.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder compliances(List<RuleComplianceArgs> compliances) {
+            return compliances(Output.of(compliances));
+        }
+
+        /**
+         * @param compliances compliance information.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder compliances(RuleComplianceArgs... compliances) {
+            return compliances(List.of(compliances));
+        }
+
+        /**
+         * @param configRuleArn (String) config rule arn.
          * 
          * @return builder
          * 
@@ -555,7 +565,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configRuleArn config rule arn.
+         * @param configRuleArn (String) config rule arn.
          * 
          * @return builder
          * 
@@ -565,7 +575,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configRuleId The ID of the rule.
+         * @param configRuleId (String) The ID of the rule.
          * 
          * @return builder
          * 
@@ -576,7 +586,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configRuleId The ID of the rule.
+         * @param configRuleId (String) The ID of the rule.
          * 
          * @return builder
          * 
@@ -586,7 +596,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configRuleTriggerTypes The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+         * @param configRuleTriggerTypes The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
          * 
          * @return builder
          * 
@@ -597,7 +607,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param configRuleTriggerTypes The trigger type of the rule. Valid values:  `ConfigurationItemChangeNotification`: The rule is triggered upon configuration changes. `ScheduledNotification`: The rule is triggered as scheduled.
+         * @param configRuleTriggerTypes The trigger type of the rule. Specify exactly one of this argument and the deprecated `sourceDetailMessageType`. Valid values: `ConfigurationItemChangeNotification` for configuration changes, `ScheduledNotification` for scheduled evaluations, and `ConfigurationItemChangeNotification,ScheduledNotification` to enable both triggers.
          * 
          * @return builder
          * 
@@ -607,7 +617,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The timestamp when the rule was created.
+         * @param createTime (Int) The timestamp when the rule was created.
          * 
          * @return builder
          * 
@@ -618,7 +628,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The timestamp when the rule was created.
+         * @param createTime (Int) The timestamp when the rule was created.
          * 
          * @return builder
          * 
@@ -649,7 +659,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eventSource The event source of the rule.
+         * @param eventSource (String) The event source of the rule.
          * 
          * @return builder
          * 
@@ -660,7 +670,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param eventSource The event source of the rule.
+         * @param eventSource (String) The event source of the rule.
          * 
          * @return builder
          * 
@@ -712,7 +722,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maximumExecutionFrequency The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+         * @param maximumExecutionFrequency The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
          * 
          * @return builder
          * 
@@ -723,7 +733,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maximumExecutionFrequency The frequency of the compliance evaluations, it is required if the ConfigRuleTriggerTypes value is ScheduledNotification. Valid values:  `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`.
+         * @param maximumExecutionFrequency The interval between scheduled evaluations. Set this argument when `configRuleTriggerTypes` includes `ScheduledNotification`. It conflicts with the deprecated `sourceMaximumExecutionFrequency`. Valid values: `One_Hour`, `Three_Hours`, `Six_Hours`, `Twelve_Hours`, `TwentyFour_Hours`. It has no effect for a rule triggered only by configuration changes.
          * 
          * @return builder
          * 
@@ -733,7 +743,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifiedTimestamp The timestamp when the rule was last modified.
+         * @param modifiedTimestamp (Int) The timestamp when the rule was last modified.
          * 
          * @return builder
          * 
@@ -744,7 +754,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifiedTimestamp The timestamp when the rule was last modified.
+         * @param modifiedTimestamp (Int) The timestamp when the rule was last modified.
          * 
          * @return builder
          * 
@@ -796,7 +806,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceTypesScopes The types of the resources to be evaluated against the rule.
+         * @param resourceTypesScopes The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
          * 
          * @return builder
          * 
@@ -807,7 +817,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceTypesScopes The types of the resources to be evaluated against the rule.
+         * @param resourceTypesScopes The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
          * 
          * @return builder
          * 
@@ -817,7 +827,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceTypesScopes The types of the resources to be evaluated against the rule.
+         * @param resourceTypesScopes The resource types to evaluate, such as `[&#34;ACS::ECS::Instance&#34;]`. Specify exactly one of this argument and the deprecated `scopeComplianceResourceTypes`, which accepts a comma-separated string.
          * 
          * @return builder
          * 
@@ -869,7 +879,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scopeComplianceResourceTypes Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
+         * @param scopeComplianceResourceTypes Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
          * 
          * @return builder
          * 
@@ -883,7 +893,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scopeComplianceResourceTypes Field &#39;scope_compliance_resource_types&#39; has been deprecated from provider version 1.124.1. New field &#39;resource_types_scope&#39; instead.
+         * @param scopeComplianceResourceTypes Field `scopeComplianceResourceTypes` has been deprecated from provider version 1.124.1. New field `resourceTypesScope` instead.
          * 
          * @return builder
          * 
@@ -896,7 +906,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceDetailMessageType Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
+         * @param sourceDetailMessageType Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
          * 
          * @return builder
          * 
@@ -910,7 +920,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceDetailMessageType Field &#39;source_detail_message_type&#39; has been deprecated from provider version 1.124.1. New field &#39;config_rule_trigger_types&#39; instead.
+         * @param sourceDetailMessageType Field `sourceDetailMessageType` has been deprecated from provider version 1.124.1. New field `configRuleTriggerTypes` instead.
          * 
          * @return builder
          * 
@@ -944,7 +954,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceMaximumExecutionFrequency Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
+         * @param sourceMaximumExecutionFrequency Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
          * 
          * @return builder
          * 
@@ -958,7 +968,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sourceMaximumExecutionFrequency Field &#39;source_maximum_execution_frequency&#39; has been deprecated from provider version 1.124.1. New field &#39;maximum_execution_frequency&#39; instead.
+         * @param sourceMaximumExecutionFrequency Field `sourceMaximumExecutionFrequency` has been deprecated from provider version 1.124.1. New field `maximumExecutionFrequency` instead.
          * 
          * @return builder
          * 
@@ -992,7 +1002,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+         * @param status The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
          * 
          * @return builder
          * 
@@ -1003,7 +1013,7 @@ public final class RuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the rule. Valid values: ACTIVE: The rule is monitoring the configurations of target resources. DELETING_RESULTS: The compliance evaluation result returned by the rule is being deleted. EVALUATING: The rule is triggered and is evaluating whether the configurations of target resources are compliant. INACTIVE: The rule is disabled from monitoring the configurations of target resources.
+         * @param status The desired state of the rule. Valid values: `ACTIVE` to enable the rule, and `INACTIVE` to disable it. If omitted, Terraform reads the current state. `EVALUATING` and `DELETING_RESULTS` are service-reported states, not configurable targets.
          * 
          * @return builder
          * 

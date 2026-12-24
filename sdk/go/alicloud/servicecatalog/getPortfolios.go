@@ -13,7 +13,7 @@ import (
 
 // This data source provides Service Catalog Portfolio available to the user.[What is Portfolio](https://www.alibabacloud.com/help/en/service-catalog/developer-reference/api-servicecatalog-2021-09-01-createportfolio)
 //
-// > **NOTE:** Available in 1.204.0+
+// > **NOTE:** Available since v1.204.0+
 //
 // ## Example Usage
 //
@@ -68,7 +68,7 @@ type GetPortfoliosArgs struct {
 	ProductId *string `pulumi:"productId"`
 	// The query scope. Valid values: `Local`(default), `Import`, `All`.
 	Scope *string `pulumi:"scope"`
-	// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+	// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
 	SortBy *string `pulumi:"sortBy"`
 	// The order in which you want to sort the queried data. Valid values: `Asc`, `Desc`.
 	SortOrder *string `pulumi:"sortOrder"`
@@ -78,15 +78,15 @@ type GetPortfoliosArgs struct {
 type GetPortfoliosResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Portfolio IDs.
+	// (List) A list of Portfolio IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Portfolios.
+	// (List) A list of name of Portfolios.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
 	PageSize   *int     `pulumi:"pageSize"`
-	// A list of Portfolio Entries. Each element contains the following attributes:
+	// A list of Portfolio Entries.
 	Portfolios []GetPortfoliosPortfolio `pulumi:"portfolios"`
 	ProductId  *string                  `pulumi:"productId"`
 	Scope      *string                  `pulumi:"scope"`
@@ -113,7 +113,7 @@ type GetPortfoliosOutputArgs struct {
 	ProductId pulumi.StringPtrInput `pulumi:"productId"`
 	// The query scope. Valid values: `Local`(default), `Import`, `All`.
 	Scope pulumi.StringPtrInput `pulumi:"scope"`
-	// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios.
+	// The field that is used to sort the queried data. The value is fixed as CreateTime, which specifies the creation time of product portfolios. Valid values: `CreateTime`.
 	SortBy pulumi.StringPtrInput `pulumi:"sortBy"`
 	// The order in which you want to sort the queried data. Valid values: `Asc`, `Desc`.
 	SortOrder pulumi.StringPtrInput `pulumi:"sortOrder"`
@@ -143,7 +143,7 @@ func (o GetPortfoliosResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPortfoliosResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Portfolio IDs.
+// (List) A list of Portfolio IDs.
 func (o GetPortfoliosResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPortfoliosResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -152,7 +152,7 @@ func (o GetPortfoliosResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPortfoliosResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Portfolios.
+// (List) A list of name of Portfolios.
 func (o GetPortfoliosResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPortfoliosResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -169,7 +169,7 @@ func (o GetPortfoliosResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetPortfoliosResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// A list of Portfolio Entries. Each element contains the following attributes:
+// A list of Portfolio Entries.
 func (o GetPortfoliosResultOutput) Portfolios() GetPortfoliosPortfolioArrayOutput {
 	return o.ApplyT(func(v GetPortfoliosResult) []GetPortfoliosPortfolio { return v.Portfolios }).(GetPortfoliosPortfolioArrayOutput)
 }

@@ -80,13 +80,13 @@ type V3Alias struct {
 	AdditionalVersionWeight pulumi.Float64MapOutput `pulumi:"additionalVersionWeight"`
 	// Function Alias
 	AliasName pulumi.StringOutput `pulumi:"aliasName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Function Name
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
-	// (Available since v1.234.0) Last modification time
+	// (String, Available since v1.234.0) Last modification time
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
 	// The version that the alias points
 	VersionId pulumi.StringPtrOutput `pulumi:"versionId"`
@@ -129,13 +129,13 @@ type v3aliasState struct {
 	AdditionalVersionWeight map[string]float64 `pulumi:"additionalVersionWeight"`
 	// Function Alias
 	AliasName *string `pulumi:"aliasName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Description
 	Description *string `pulumi:"description"`
 	// Function Name
 	FunctionName *string `pulumi:"functionName"`
-	// (Available since v1.234.0) Last modification time
+	// (String, Available since v1.234.0) Last modification time
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// The version that the alias points
 	VersionId *string `pulumi:"versionId"`
@@ -146,13 +146,13 @@ type V3AliasState struct {
 	AdditionalVersionWeight pulumi.Float64MapInput
 	// Function Alias
 	AliasName pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Description
 	Description pulumi.StringPtrInput
 	// Function Name
 	FunctionName pulumi.StringPtrInput
-	// (Available since v1.234.0) Last modification time
+	// (String, Available since v1.234.0) Last modification time
 	LastModifiedTime pulumi.StringPtrInput
 	// The version that the alias points
 	VersionId pulumi.StringPtrInput
@@ -292,7 +292,7 @@ func (o V3AliasOutput) AliasName() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Alias) pulumi.StringOutput { return v.AliasName }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o V3AliasOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Alias) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -307,7 +307,7 @@ func (o V3AliasOutput) FunctionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Alias) pulumi.StringOutput { return v.FunctionName }).(pulumi.StringOutput)
 }
 
-// (Available since v1.234.0) Last modification time
+// (String, Available since v1.234.0) Last modification time
 func (o V3AliasOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *V3Alias) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }

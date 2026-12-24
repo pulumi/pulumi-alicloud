@@ -41,6 +41,38 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     * 
+     */
+    @Import(name="accountPasswordWo")
+    private @Nullable Output<String> accountPasswordWo;
+
+    /**
+     * @return **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+     * 
+     */
+    public Optional<Output<String>> accountPasswordWo() {
+        return Optional.ofNullable(this.accountPasswordWo);
+    }
+
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     * 
+     */
+    @Import(name="accountPasswordWoVersion")
+    private @Nullable Output<Integer> accountPasswordWoVersion;
+
+    /**
+     * @return The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+     * 
+     */
+    public Optional<Output<Integer>> accountPasswordWoVersion() {
+        return Optional.ofNullable(this.accountPasswordWoVersion);
+    }
+
+    /**
      * Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
      * 
      */
@@ -57,6 +89,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     * 
      * &gt; **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      * 
      */
@@ -65,6 +98,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+     * 
      * &gt; **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
      * 
      */
@@ -88,14 +122,14 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+     * MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
      * 
      */
     @Import(name="backupPeriods")
     private @Nullable Output<List<String>> backupPeriods;
 
     /**
-     * @return MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+     * @return MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
      * 
      */
     public Optional<Output<List<String>>> backupPeriods() {
@@ -166,15 +200,15 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
      * The ConfigServer nodes of the instance. See `configServerList` below.
      * 
      */
-    @Import(name="configServerLists")
-    private @Nullable Output<List<ShardingInstanceConfigServerListArgs>> configServerLists;
+    @Import(name="configServerList")
+    private @Nullable Output<ShardingInstanceConfigServerListArgs> configServerList;
 
     /**
      * @return The ConfigServer nodes of the instance. See `configServerList` below.
      * 
      */
-    public Optional<Output<List<ShardingInstanceConfigServerListArgs>>> configServerLists() {
-        return Optional.ofNullable(this.configServerLists);
+    public Optional<Output<ShardingInstanceConfigServerListArgs>> configServerList() {
+        return Optional.ofNullable(this.configServerList);
     }
 
     /**
@@ -223,14 +257,14 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of the custom key.
+     * The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      * 
      */
     @Import(name="encryptionKey")
     private @Nullable Output<String> encryptionKey;
 
     /**
-     * @return The ID of the custom key.
+     * @return The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      * 
      */
     public Optional<Output<String>> encryptionKey() {
@@ -238,14 +272,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     * 
+     * &gt; **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      * 
      */
     @Import(name="encryptorName")
     private @Nullable Output<String> encryptorName;
 
     /**
-     * @return The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+     * @return The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+     * 
+     * &gt; **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
      * 
      */
     public Optional<Output<String>> encryptorName() {
@@ -253,14 +291,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+     * Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+     * 
+     * &gt; **NOTE:** From version 1.225.1, `engineVersion` can be modified.
      * 
      */
     @Import(name="engineVersion", required=true)
     private Output<String> engineVersion;
 
     /**
-     * @return Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+     * @return Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+     * 
+     * &gt; **NOTE:** From version 1.225.1, `engineVersion` can be modified.
      * 
      */
     public Output<String> engineVersion() {
@@ -298,14 +340,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+     * Configure the zone where the hidden node is located to deploy multiple zones.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
      * 
      */
     @Import(name="hiddenZoneId")
     private @Nullable Output<String> hiddenZoneId;
 
     /**
-     * @return Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+     * @return Configure the zone where the hidden node is located to deploy multiple zones.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
      * 
      */
     public Optional<Output<String>> hiddenZoneId() {
@@ -313,14 +359,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+     * The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     * 
+     * &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
      * 
      */
     @Import(name="instanceChargeType")
     private @Nullable Output<String> instanceChargeType;
 
     /**
-     * @return The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+     * @return The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+     * 
+     * &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
      * 
      */
     public Optional<Output<String>> instanceChargeType() {
@@ -358,14 +408,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * The number of days for which log backups are retained. Valid values: `7` to `730`.
+     * 
+     * &gt; **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      * 
      */
     @Import(name="logBackupRetentionPeriod")
     private @Nullable Output<Integer> logBackupRetentionPeriod;
 
     /**
-     * @return The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+     * @return The number of days for which log backups are retained. Valid values: `7` to `730`.
+     * 
+     * &gt; **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
      * 
      */
     public Optional<Output<Integer>> logBackupRetentionPeriod() {
@@ -451,7 +505,8 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
      * The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
-     *   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+     * 
+     * &gt; **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      * 
      */
     @Import(name="orderType")
@@ -461,7 +516,8 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
      * @return The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
      * - `UPGRADE`: The specifications are upgraded.
      * - `DOWNGRADE`: The specifications are downgraded.
-     *   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+     * 
+     * &gt; **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
      * 
      */
     public Optional<Output<String>> orderType() {
@@ -484,14 +540,14 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+     * @return The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -545,6 +601,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     * 
      * &gt; **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      * 
      */
@@ -553,6 +610,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
     /**
      * @return The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+     * 
      * &gt; **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
      * 
      */
@@ -576,14 +634,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+     * Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
      * 
      */
     @Import(name="secondaryZoneId")
     private @Nullable Output<String> secondaryZoneId;
 
     /**
-     * @return Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+     * @return Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+     * 
+     * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
      * 
      */
     public Optional<Output<String>> secondaryZoneId() {
@@ -689,6 +751,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     * 
      * &gt; **NOTE:** Once `sslAction` is set, it isn&#39;t allowed to be removed from the Terraform code.
      * 
      */
@@ -700,6 +763,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
      * - `Open`: turn on SSL encryption.
      * - `Close`: turn off SSL encryption.
      * - `Update`: update SSL certificate.
+     * 
      * &gt; **NOTE:** Once `sslAction` is set, it isn&#39;t allowed to be removed from the Terraform code.
      * 
      */
@@ -723,14 +787,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     * 
+     * &gt; **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      * 
      */
     @Import(name="storageType")
     private @Nullable Output<String> storageType;
 
     /**
-     * @return The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+     * @return The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+     * 
+     * &gt; **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
      * 
      */
     public Optional<Output<String>> storageType() {
@@ -753,14 +821,14 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+     * The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      * 
      */
     @Import(name="tdeStatus")
     private @Nullable Output<String> tdeStatus;
 
     /**
-     * @return The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+     * @return The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
      * 
      */
     public Optional<Output<String>> tdeStatus() {
@@ -768,14 +836,18 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+     * @return The ID of the VPC. -&gt;
+     * 
+     * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -818,6 +890,8 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
     private ShardingInstanceArgs(ShardingInstanceArgs $) {
         this.accountPassword = $.accountPassword;
+        this.accountPasswordWo = $.accountPasswordWo;
+        this.accountPasswordWoVersion = $.accountPasswordWoVersion;
         this.autoRenew = $.autoRenew;
         this.autoRenewDuration = $.autoRenewDuration;
         this.backupInterval = $.backupInterval;
@@ -826,7 +900,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         this.backupRetentionPolicyOnClusterDeletion = $.backupRetentionPolicyOnClusterDeletion;
         this.backupTime = $.backupTime;
         this.cloudDiskEncryptionKey = $.cloudDiskEncryptionKey;
-        this.configServerLists = $.configServerLists;
+        this.configServerList = $.configServerList;
         this.dbInstanceReleaseProtection = $.dbInstanceReleaseProtection;
         this.enableBackupLog = $.enableBackupLog;
         this.encrypted = $.encrypted;
@@ -910,6 +984,50 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
+         * @param accountPasswordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountPasswordWo(@Nullable Output<String> accountPasswordWo) {
+            $.accountPasswordWo = accountPasswordWo;
+            return this;
+        }
+
+        /**
+         * @param accountPasswordWo **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+         * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountPasswordWo(String accountPasswordWo) {
+            return accountPasswordWo(Output.of(accountPasswordWo));
+        }
+
+        /**
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountPasswordWoVersion(@Nullable Output<Integer> accountPasswordWoVersion) {
+            $.accountPasswordWoVersion = accountPasswordWoVersion;
+            return this;
+        }
+
+        /**
+         * @param accountPasswordWoVersion The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder accountPasswordWoVersion(Integer accountPasswordWoVersion) {
+            return accountPasswordWoVersion(Output.of(accountPasswordWoVersion));
+        }
+
+        /**
          * @param autoRenew Auto renew for prepaid. Default value: `false`. Valid values: `true`, `false`.
          * 
          * @return builder
@@ -932,6 +1050,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param autoRenewDuration The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+         * 
          * &gt; **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
          * 
          * @return builder
@@ -944,6 +1063,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param autoRenewDuration The auto-renewal period. Unit: months. Valid values: `1` to `12`.
+         * 
          * &gt; **NOTE:** If `autoRenew` is set to `true`, `autoRenewDuration` must be set.
          * 
          * @return builder
@@ -975,7 +1095,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param backupPeriods MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+         * @param backupPeriods MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
          * 
          * @return builder
          * 
@@ -986,7 +1106,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param backupPeriods MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+         * @param backupPeriods MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
          * 
          * @return builder
          * 
@@ -996,7 +1116,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param backupPeriods MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]. Default to [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday]
+         * @param backupPeriods MongoDB Instance backup period. It is required when `backupTime` was existed. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`. Default to `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`
          * 
          * @return builder
          * 
@@ -1090,34 +1210,24 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param configServerLists The ConfigServer nodes of the instance. See `configServerList` below.
+         * @param configServerList The ConfigServer nodes of the instance. See `configServerList` below.
          * 
          * @return builder
          * 
          */
-        public Builder configServerLists(@Nullable Output<List<ShardingInstanceConfigServerListArgs>> configServerLists) {
-            $.configServerLists = configServerLists;
+        public Builder configServerList(@Nullable Output<ShardingInstanceConfigServerListArgs> configServerList) {
+            $.configServerList = configServerList;
             return this;
         }
 
         /**
-         * @param configServerLists The ConfigServer nodes of the instance. See `configServerList` below.
+         * @param configServerList The ConfigServer nodes of the instance. See `configServerList` below.
          * 
          * @return builder
          * 
          */
-        public Builder configServerLists(List<ShardingInstanceConfigServerListArgs> configServerLists) {
-            return configServerLists(Output.of(configServerLists));
-        }
-
-        /**
-         * @param configServerLists The ConfigServer nodes of the instance. See `configServerList` below.
-         * 
-         * @return builder
-         * 
-         */
-        public Builder configServerLists(ShardingInstanceConfigServerListArgs... configServerLists) {
-            return configServerLists(List.of(configServerLists));
+        public Builder configServerList(ShardingInstanceConfigServerListArgs configServerList) {
+            return configServerList(Output.of(configServerList));
         }
 
         /**
@@ -1184,7 +1294,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptionKey The ID of the custom key.
+         * @param encryptionKey The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
          * 
          * @return builder
          * 
@@ -1195,7 +1305,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptionKey The ID of the custom key.
+         * @param encryptionKey The ID of the custom key. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
          * 
          * @return builder
          * 
@@ -1205,7 +1315,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptorName The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+         * @param encryptorName The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+         * 
+         * &gt; **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
          * 
          * @return builder
          * 
@@ -1216,7 +1328,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param encryptorName The encryption method. **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
+         * @param encryptorName The encryption method. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
+         * 
+         * &gt; **NOTE:** `encryptorName` is valid only when `tdeStatus` is set to `enabled`.
          * 
          * @return builder
          * 
@@ -1226,7 +1340,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engineVersion Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+         * @param engineVersion Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+         * 
+         * &gt; **NOTE:** From version 1.225.1, `engineVersion` can be modified.
          * 
          * @return builder
          * 
@@ -1237,7 +1353,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param engineVersion Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`. **NOTE:** From version 1.225.1, `engineVersion` can be modified.
+         * @param engineVersion Database version. Value options can refer to the latest docs [CreateDBInstance](https://www.alibabacloud.com/help/en/doc-detail/61884.htm) `EngineVersion`.
+         * 
+         * &gt; **NOTE:** From version 1.225.1, `engineVersion` can be modified.
          * 
          * @return builder
          * 
@@ -1299,7 +1417,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param hiddenZoneId Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+         * @param hiddenZoneId Configure the zone where the hidden node is located to deploy multiple zones.
+         * 
+         * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
          * 
          * @return builder
          * 
@@ -1310,7 +1430,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param hiddenZoneId Configure the zone where the hidden node is located to deploy multiple zones. **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
+         * @param hiddenZoneId Configure the zone where the hidden node is located to deploy multiple zones.
+         * 
+         * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `secondaryZoneId` parameter values.
          * 
          * @return builder
          * 
@@ -1320,7 +1442,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceChargeType The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+         * @param instanceChargeType The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+         * 
+         * &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
          * 
          * @return builder
          * 
@@ -1331,7 +1455,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceChargeType The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`. **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
+         * @param instanceChargeType The billing method of the instance. Default value: `PostPaid`. Valid values: `PrePaid`, `PostPaid`.
+         * 
+         * &gt; **NOTE:** It can be modified from `PostPaid` to `PrePaid` after version v1.141.0.
          * 
          * @return builder
          * 
@@ -1383,7 +1509,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param logBackupRetentionPeriod The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+         * @param logBackupRetentionPeriod The number of days for which log backups are retained. Valid values: `7` to `730`.
+         * 
+         * &gt; **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
          * 
          * @return builder
          * 
@@ -1394,7 +1522,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param logBackupRetentionPeriod The number of days for which log backups are retained. Valid values: `7` to `730`. **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
+         * @param logBackupRetentionPeriod The number of days for which log backups are retained. Valid values: `7` to `730`.
+         * 
+         * &gt; **NOTE:** `logBackupRetentionPeriod` is valid only when `enableBackupLog` is set to `1`.
          * 
          * @return builder
          * 
@@ -1522,7 +1652,8 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param orderType The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
          * - `UPGRADE`: The specifications are upgraded.
          * - `DOWNGRADE`: The specifications are downgraded.
-         *   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+         * 
+         * &gt; **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
          * 
          * @return builder
          * 
@@ -1536,7 +1667,8 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
          * @param orderType The type of configuration changes performed. Default value: `DOWNGRADE`. Valid values:
          * - `UPGRADE`: The specifications are upgraded.
          * - `DOWNGRADE`: The specifications are downgraded.
-         *   **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
+         * 
+         * &gt; **NOTE:** `orderType` is only applicable to instances when `instanceChargeType` is `PrePaid`.
          * 
          * @return builder
          * 
@@ -1577,7 +1709,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+         * @param period The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -1588,7 +1720,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param period The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: [1~9], 12, 24, 36.
+         * @param period The duration that you will buy DB instance (in month). It is valid when `instanceChargeType` is `PrePaid`. Default value: `1`. Valid values: `1~9`, 12, 24, 36.
          * 
          * @return builder
          * 
@@ -1662,6 +1794,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param restoreTime The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+         * 
          * &gt; **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
          * 
          * @return builder
@@ -1674,6 +1807,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
 
         /**
          * @param restoreTime The point in time to which you want to restore the instance. You can specify any point in time within the last seven days. The time must be in the yyyy-MM-ddTHH:mm:ssZ format and in UTC.
+         * 
          * &gt; **NOTE:** You must specify `srcDbInstanceId` and `restoreTime` only when you clone an instance based on a point in time.
          * 
          * @return builder
@@ -1705,7 +1839,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param secondaryZoneId Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+         * @param secondaryZoneId Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+         * 
+         * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
          * 
          * @return builder
          * 
@@ -1716,7 +1852,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param secondaryZoneId Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment. **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
+         * @param secondaryZoneId Configure the available area where the slave node (Secondary node) is located to realize multi-available area deployment.
+         * 
+         * &gt; **NOTE:** This parameter value cannot be the same as `zoneId` and `hiddenZoneId` parameter values.
          * 
          * @return builder
          * 
@@ -1890,6 +2028,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
          * - `Open`: turn on SSL encryption.
          * - `Close`: turn off SSL encryption.
          * - `Update`: update SSL certificate.
+         * 
          * &gt; **NOTE:** Once `sslAction` is set, it isn&#39;t allowed to be removed from the Terraform code.
          * 
          * @return builder
@@ -1905,6 +2044,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
          * - `Open`: turn on SSL encryption.
          * - `Close`: turn off SSL encryption.
          * - `Update`: update SSL certificate.
+         * 
          * &gt; **NOTE:** Once `sslAction` is set, it isn&#39;t allowed to be removed from the Terraform code.
          * 
          * @return builder
@@ -1936,7 +2076,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param storageType The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+         * @param storageType The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+         * 
+         * &gt; **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
          * 
          * @return builder
          * 
@@ -1947,7 +2089,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param storageType The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`. **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
+         * @param storageType The storage type of the instance. Valid values: `cloudEssd1`, `cloudEssd2`, `cloudEssd3`, `cloudAuto`, `localSsd`.
+         * 
+         * &gt; **NOTE:** From version 1.229.0, `storageType` can be modified. However, `storageType` can only be modified to `cloudAuto`.
          * 
          * @return builder
          * 
@@ -1978,7 +2122,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tdeStatus The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+         * @param tdeStatus The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
          * 
          * @return builder
          * 
@@ -1989,7 +2133,7 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param tdeStatus The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0.
+         * @param tdeStatus The TDE(Transparent Data Encryption) status. It can be updated from version 1.160.0. It conflicts with `encrypted` and `cloudDiskEncryptionKey`.
          * 
          * @return builder
          * 
@@ -1999,7 +2143,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vpcId The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+         * @param vpcId The ID of the VPC. -&gt;
+         * 
+         * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
          * 
          * @return builder
          * 
@@ -2010,7 +2156,9 @@ public final class ShardingInstanceArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param vpcId The ID of the VPC. &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
+         * @param vpcId The ID of the VPC. -&gt;
+         * 
+         * &gt; **NOTE:** `vpcId` is valid only when `networkType` is set to `VPC`.
          * 
          * @return builder
          * 

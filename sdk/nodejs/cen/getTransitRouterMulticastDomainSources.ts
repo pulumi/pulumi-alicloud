@@ -61,11 +61,11 @@ export interface GetTransitRouterMulticastDomainSourcesResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Transit Router Multicast Domain Source Entries. Each element contains the following attributes:
+     * A list of Transit Router Multicast Domain Source Entries.
      */
     readonly sources: outputs.cen.GetTransitRouterMulticastDomainSourcesSource[];
     /**
-     * The ID of the multicast domain to which the multicast source belongs.
+     * (String) The ID of the multicast domain to which the multicast source belongs.
      */
     readonly transitRouterMulticastDomainId: string;
 }

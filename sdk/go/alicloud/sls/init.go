@@ -25,10 +25,14 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Alert{}
 	case "alicloud:sls/collectionPolicy:CollectionPolicy":
 		r = &CollectionPolicy{}
+	case "alicloud:sls/dashboard:Dashboard":
+		r = &Dashboard{}
 	case "alicloud:sls/etl:Etl":
 		r = &Etl{}
 	case "alicloud:sls/index:Index":
 		r = &Index{}
+	case "alicloud:sls/ingestProcessor:IngestProcessor":
+		r = &IngestProcessor{}
 	case "alicloud:sls/logtailConfig:LogtailConfig":
 		r = &LogtailConfig{}
 	case "alicloud:sls/logtailPipelineConfig:LogtailPipelineConfig":
@@ -41,6 +45,10 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &OssExportSink{}
 	case "alicloud:sls/scheduledSql:ScheduledSql":
 		r = &ScheduledSql{}
+	case "alicloud:sls/service:Service":
+		r = &Service{}
+	case "alicloud:sls/storeView:StoreView":
+		r = &StoreView{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -66,12 +74,22 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"sls/dashboard",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"sls/etl",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"sls/index",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"sls/ingestProcessor",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -102,6 +120,16 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"sls/scheduledSql",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"sls/service",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"sls/storeView",
 		&module{version},
 	)
 }

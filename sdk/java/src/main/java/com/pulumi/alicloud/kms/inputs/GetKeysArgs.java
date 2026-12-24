@@ -33,6 +33,21 @@ public final class GetKeysArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
+     * Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     * 
+     */
+    @Import(name="dkmsInstanceId")
+    private @Nullable Output<String> dkmsInstanceId;
+
+    /**
+     * @return Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     * 
+     */
+    public Optional<Output<String>> dkmsInstanceId() {
+        return Optional.ofNullable(this.dkmsInstanceId);
+    }
+
+    /**
      * Default to `true`. Set it to `true` can output more details about resource attributes.
      * 
      */
@@ -50,6 +65,7 @@ public final class GetKeysArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * The CMK filter. The filter consists of one or more key-value pairs.
      * You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
      * 
      */
     @Import(name="filters")
@@ -58,6 +74,7 @@ public final class GetKeysArgs extends com.pulumi.resources.InvokeArgs {
     /**
      * @return The CMK filter. The filter consists of one or more key-value pairs.
      * You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+     * A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
      * 
      */
     public Optional<Output<String>> filters() {
@@ -113,6 +130,7 @@ public final class GetKeysArgs extends com.pulumi.resources.InvokeArgs {
 
     private GetKeysArgs(GetKeysArgs $) {
         this.descriptionRegex = $.descriptionRegex;
+        this.dkmsInstanceId = $.dkmsInstanceId;
         this.enableDetails = $.enableDetails;
         this.filters = $.filters;
         this.ids = $.ids;
@@ -160,6 +178,27 @@ public final class GetKeysArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
+         * @param dkmsInstanceId Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dkmsInstanceId(@Nullable Output<String> dkmsInstanceId) {
+            $.dkmsInstanceId = dkmsInstanceId;
+            return this;
+        }
+
+        /**
+         * @param dkmsInstanceId Filter the results by the ID of the KMS instance (dedicated KMS). It is sent as the `DKMSInstanceId` filter key of the API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dkmsInstanceId(String dkmsInstanceId) {
+            return dkmsInstanceId(Output.of(dkmsInstanceId));
+        }
+
+        /**
          * @param enableDetails Default to `true`. Set it to `true` can output more details about resource attributes.
          * 
          * @return builder
@@ -183,6 +222,7 @@ public final class GetKeysArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param filters The CMK filter. The filter consists of one or more key-value pairs.
          * You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+         * A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
          * 
          * @return builder
          * 
@@ -195,6 +235,7 @@ public final class GetKeysArgs extends com.pulumi.resources.InvokeArgs {
         /**
          * @param filters The CMK filter. The filter consists of one or more key-value pairs.
          * You can specify a maximum of 10 key-value pairs. More details see API [ListKeys](https://www.alibabacloud.com/help/en/key-management-service/latest/listkeys).
+         * A `filters` entry whose `Key` is `DKMSInstanceId` is replaced by the `dkmsInstanceId` argument, so the merged filter never carries two entries for one key; the merged filter is still limited to 10 entries and an error is returned otherwise.
          * 
          * @return builder
          * 

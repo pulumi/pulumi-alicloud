@@ -204,30 +204,30 @@ public class TransitRouterVpnAttachment extends com.pulumi.resources.CustomResou
         return this.cenId;
     }
     /**
-     * The billing method.
-     * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+     * The billing method. Supported values:
+     * - `POSTPAY`: Pay-as-you-go billing method (default).
      * 
      */
     @Export(name="chargeType", refs={String.class}, tree="[0]")
     private Output<String> chargeType;
 
     /**
-     * @return The billing method.
-     * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+     * @return The billing method. Supported values:
+     * - `POSTPAY`: Pay-as-you-go billing method (default).
      * 
      */
     public Output<String> chargeType() {
         return this.chargeType;
     }
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -254,28 +254,28 @@ public class TransitRouterVpnAttachment extends com.pulumi.resources.CustomResou
         return this.orderType;
     }
     /**
-     * The ID of the region where the transit router is deployed.
+     * (String) The ID of the region where the transit router is deployed.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where the transit router is deployed.
+     * @return (String) The ID of the region where the transit router is deployed.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * Status.
+     * (String) Status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status.
+     * @return (String) Status.
      * 
      */
     public Output<String> status() {
@@ -312,7 +312,7 @@ public class TransitRouterVpnAttachment extends com.pulumi.resources.CustomResou
         return Codegen.optional(this.transitRouterAttachmentDescription);
     }
     /**
-     * . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
      * 
      * @deprecated Field &#39;transit_router_attachment_name&#39; has been deprecated since provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
      * 
@@ -322,7 +322,7 @@ public class TransitRouterVpnAttachment extends com.pulumi.resources.CustomResou
     private Output<String> transitRouterAttachmentName;
 
     /**
-     * @return . Field &#39;transit_router_attachment_name&#39; has been deprecated from provider version 1.274.0. New field &#39;transit_router_vpn_attachment_name&#39; instead.
+     * @return . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
      * 
      */
     public Output<String> transitRouterAttachmentName() {

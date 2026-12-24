@@ -13,6 +13,112 @@ import (
 
 var _ = internal.GetEnvOrDefault
 
+type InstanceAdditionalBandwidth struct {
+	// The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+	Bandwidth *int `pulumi:"bandwidth"`
+	// The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on [cluster](https://www.alibabacloud.com/help/en/redis/user-guide/cluster-instances) and [read/write splitting](https://www.alibabacloud.com/help/en/redis/user-guide/read-write-splitting-based-on-proxy-nodes) instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+	NodeId *string `pulumi:"nodeId"`
+}
+
+// InstanceAdditionalBandwidthInput is an input type that accepts InstanceAdditionalBandwidthArgs and InstanceAdditionalBandwidthOutput values.
+// You can construct a concrete instance of `InstanceAdditionalBandwidthInput` via:
+//
+//	InstanceAdditionalBandwidthArgs{...}
+type InstanceAdditionalBandwidthInput interface {
+	pulumi.Input
+
+	ToInstanceAdditionalBandwidthOutput() InstanceAdditionalBandwidthOutput
+	ToInstanceAdditionalBandwidthOutputWithContext(context.Context) InstanceAdditionalBandwidthOutput
+}
+
+type InstanceAdditionalBandwidthArgs struct {
+	// The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+	Bandwidth pulumi.IntPtrInput `pulumi:"bandwidth"`
+	// The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on [cluster](https://www.alibabacloud.com/help/en/redis/user-guide/cluster-instances) and [read/write splitting](https://www.alibabacloud.com/help/en/redis/user-guide/read-write-splitting-based-on-proxy-nodes) instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+	NodeId pulumi.StringPtrInput `pulumi:"nodeId"`
+}
+
+func (InstanceAdditionalBandwidthArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (i InstanceAdditionalBandwidthArgs) ToInstanceAdditionalBandwidthOutput() InstanceAdditionalBandwidthOutput {
+	return i.ToInstanceAdditionalBandwidthOutputWithContext(context.Background())
+}
+
+func (i InstanceAdditionalBandwidthArgs) ToInstanceAdditionalBandwidthOutputWithContext(ctx context.Context) InstanceAdditionalBandwidthOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceAdditionalBandwidthOutput)
+}
+
+// InstanceAdditionalBandwidthArrayInput is an input type that accepts InstanceAdditionalBandwidthArray and InstanceAdditionalBandwidthArrayOutput values.
+// You can construct a concrete instance of `InstanceAdditionalBandwidthArrayInput` via:
+//
+//	InstanceAdditionalBandwidthArray{ InstanceAdditionalBandwidthArgs{...} }
+type InstanceAdditionalBandwidthArrayInput interface {
+	pulumi.Input
+
+	ToInstanceAdditionalBandwidthArrayOutput() InstanceAdditionalBandwidthArrayOutput
+	ToInstanceAdditionalBandwidthArrayOutputWithContext(context.Context) InstanceAdditionalBandwidthArrayOutput
+}
+
+type InstanceAdditionalBandwidthArray []InstanceAdditionalBandwidthInput
+
+func (InstanceAdditionalBandwidthArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (i InstanceAdditionalBandwidthArray) ToInstanceAdditionalBandwidthArrayOutput() InstanceAdditionalBandwidthArrayOutput {
+	return i.ToInstanceAdditionalBandwidthArrayOutputWithContext(context.Background())
+}
+
+func (i InstanceAdditionalBandwidthArray) ToInstanceAdditionalBandwidthArrayOutputWithContext(ctx context.Context) InstanceAdditionalBandwidthArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(InstanceAdditionalBandwidthArrayOutput)
+}
+
+type InstanceAdditionalBandwidthOutput struct{ *pulumi.OutputState }
+
+func (InstanceAdditionalBandwidthOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*InstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (o InstanceAdditionalBandwidthOutput) ToInstanceAdditionalBandwidthOutput() InstanceAdditionalBandwidthOutput {
+	return o
+}
+
+func (o InstanceAdditionalBandwidthOutput) ToInstanceAdditionalBandwidthOutputWithContext(ctx context.Context) InstanceAdditionalBandwidthOutput {
+	return o
+}
+
+// The additional bandwidth to add. Unit: MB/s. Must be set in every `additionalBandwidth` block; a block without it is rejected. Valid values: `non-negative` integers. The maximum value is 6 times the default bandwidth of the instance (or shard) specification, capped at 192 MB/s. Set to `0` to release the additional bandwidth purchased for the shard.
+func (o InstanceAdditionalBandwidthOutput) Bandwidth() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstanceAdditionalBandwidth) *int { return v.Bandwidth }).(pulumi.IntPtrOutput)
+}
+
+// The data shard whose bandwidth is adjusted. Use the shard node name (`r-xxx-db-0`, the `InsName` reported by the `DescribeRoleZoneInfo` operation) or its full topology ID (`r-xxx-db-0#123456`); a suffix such as `db-0` is also accepted when exactly one data shard of the instance ends with it. Required on [cluster](https://www.alibabacloud.com/help/en/redis/user-guide/cluster-instances) and [read/write splitting](https://www.alibabacloud.com/help/en/redis/user-guide/read-write-splitting-based-on-proxy-nodes) instances, and each data shard can be configured at most once. A standard instance takes `bandwidth` alone and must leave this argument unset, because `EnableAdditionalBandwidth` only accepts `NodeId` for the cluster and read/write splitting architectures.
+func (o InstanceAdditionalBandwidthOutput) NodeId() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v InstanceAdditionalBandwidth) *string { return v.NodeId }).(pulumi.StringPtrOutput)
+}
+
+type InstanceAdditionalBandwidthArrayOutput struct{ *pulumi.OutputState }
+
+func (InstanceAdditionalBandwidthArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]InstanceAdditionalBandwidth)(nil)).Elem()
+}
+
+func (o InstanceAdditionalBandwidthArrayOutput) ToInstanceAdditionalBandwidthArrayOutput() InstanceAdditionalBandwidthArrayOutput {
+	return o
+}
+
+func (o InstanceAdditionalBandwidthArrayOutput) ToInstanceAdditionalBandwidthArrayOutputWithContext(ctx context.Context) InstanceAdditionalBandwidthArrayOutput {
+	return o
+}
+
+func (o InstanceAdditionalBandwidthArrayOutput) Index(i pulumi.IntInput) InstanceAdditionalBandwidthOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) InstanceAdditionalBandwidth {
+		return vs[0].([]InstanceAdditionalBandwidth)[vs[1].(int)]
+	}).(InstanceAdditionalBandwidthOutput)
+}
+
 type InstanceParameter struct {
 	// Field `parameters` has been deprecated from provider version 1.101.0 and `config` instead.
 	//
@@ -134,17 +240,17 @@ func (o InstanceParameterArrayOutput) Index(i pulumi.IntInput) InstanceParameter
 type GetAccountsAccount struct {
 	// The name of the account.
 	AccountName string `pulumi:"accountName"`
-	// The privilege of account access database.
+	// (String) The privilege of account access database.
 	AccountPrivilege string `pulumi:"accountPrivilege"`
-	// Privilege type of account.
+	// (String) Privilege type of account.
 	AccountType string `pulumi:"accountType"`
-	// The description of account.
+	// (String) The description of account.
 	Description string `pulumi:"description"`
-	// The ID of the Account.
+	// (String) The ID of the Account.
 	Id string `pulumi:"id"`
 	// The Id of instance in which account belongs.
 	InstanceId string `pulumi:"instanceId"`
-	// The status of account.
+	// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
 	Status string `pulumi:"status"`
 }
 
@@ -162,17 +268,17 @@ type GetAccountsAccountInput interface {
 type GetAccountsAccountArgs struct {
 	// The name of the account.
 	AccountName pulumi.StringInput `pulumi:"accountName"`
-	// The privilege of account access database.
+	// (String) The privilege of account access database.
 	AccountPrivilege pulumi.StringInput `pulumi:"accountPrivilege"`
-	// Privilege type of account.
+	// (String) Privilege type of account.
 	AccountType pulumi.StringInput `pulumi:"accountType"`
-	// The description of account.
+	// (String) The description of account.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Account.
+	// (String) The ID of the Account.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The Id of instance in which account belongs.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The status of account.
+	// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -232,22 +338,22 @@ func (o GetAccountsAccountOutput) AccountName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountName }).(pulumi.StringOutput)
 }
 
-// The privilege of account access database.
+// (String) The privilege of account access database.
 func (o GetAccountsAccountOutput) AccountPrivilege() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountPrivilege }).(pulumi.StringOutput)
 }
 
-// Privilege type of account.
+// (String) Privilege type of account.
 func (o GetAccountsAccountOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.AccountType }).(pulumi.StringOutput)
 }
 
-// The description of account.
+// (String) The description of account.
 func (o GetAccountsAccountOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Account.
+// (String) The ID of the Account.
 func (o GetAccountsAccountOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -257,7 +363,7 @@ func (o GetAccountsAccountOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The status of account.
+// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account. Valid Values: `Available`, `Unavailable`.
 func (o GetAccountsAccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccountsAccount) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -283,25 +389,27 @@ func (o GetAccountsAccountArrayOutput) Index(i pulumi.IntInput) GetAccountsAccou
 }
 
 type GetConnectionsConnection struct {
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	ConnectionString string `pulumi:"connectionString"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	DbInstanceNetType string `pulumi:"dbInstanceNetType"`
-	// The expiration time of the classic network address.
+	// (String) The expiration time of the classic network address.
 	ExpiredTime string `pulumi:"expiredTime"`
-	Id          string `pulumi:"id"`
-	InstanceId  string `pulumi:"instanceId"`
-	// The IP address of the instance.
+	// (String) The ID of the instance.
+	Id string `pulumi:"id"`
+	// (String) The ID of the instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The IP address of the instance.
 	IpAddress string `pulumi:"ipAddress"`
-	// The port number of the instance.
+	// (String) The port number of the instance.
 	Port string `pulumi:"port"`
-	// The remaining validity period of the endpoint of the classic network.
+	// (String) The remaining validity period of the endpoint of the classic network.
 	Upgradeable string `pulumi:"upgradeable"`
-	// The ID of the VPC where the instance is deployed.
+	// (String) The ID of the VPC where the instance is deployed.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+	// (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
 	VpcInstanceId string `pulumi:"vpcInstanceId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -317,25 +425,27 @@ type GetConnectionsConnectionInput interface {
 }
 
 type GetConnectionsConnectionArgs struct {
-	// The connection string of the instance.
+	// (String) The connection string of the instance.
 	ConnectionString pulumi.StringInput `pulumi:"connectionString"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	DbInstanceNetType pulumi.StringInput `pulumi:"dbInstanceNetType"`
-	// The expiration time of the classic network address.
+	// (String) The expiration time of the classic network address.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	Id          pulumi.StringInput `pulumi:"id"`
-	InstanceId  pulumi.StringInput `pulumi:"instanceId"`
-	// The IP address of the instance.
+	// (String) The ID of the instance.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The IP address of the instance.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The port number of the instance.
+	// (String) The port number of the instance.
 	Port pulumi.StringInput `pulumi:"port"`
-	// The remaining validity period of the endpoint of the classic network.
+	// (String) The remaining validity period of the endpoint of the classic network.
 	Upgradeable pulumi.StringInput `pulumi:"upgradeable"`
-	// The ID of the VPC where the instance is deployed.
+	// (String) The ID of the VPC where the instance is deployed.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+	// (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
 	VpcInstanceId pulumi.StringInput `pulumi:"vpcInstanceId"`
-	// The ID of the vSwitch.
+	// (String) The ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -390,55 +500,57 @@ func (o GetConnectionsConnectionOutput) ToGetConnectionsConnectionOutputWithCont
 	return o
 }
 
-// The connection string of the instance.
+// (String) The connection string of the instance.
 func (o GetConnectionsConnectionOutput) ConnectionString() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.ConnectionString }).(pulumi.StringOutput)
 }
 
-// The network type of the instance.
+// (String) The network type of the instance.
 func (o GetConnectionsConnectionOutput) DbInstanceNetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.DbInstanceNetType }).(pulumi.StringOutput)
 }
 
-// The expiration time of the classic network address.
+// (String) The expiration time of the classic network address.
 func (o GetConnectionsConnectionOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the instance.
 func (o GetConnectionsConnectionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the instance.
 func (o GetConnectionsConnectionOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The IP address of the instance.
+// (String) The IP address of the instance.
 func (o GetConnectionsConnectionOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The port number of the instance.
+// (String) The port number of the instance.
 func (o GetConnectionsConnectionOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// The remaining validity period of the endpoint of the classic network.
+// (String) The remaining validity period of the endpoint of the classic network.
 func (o GetConnectionsConnectionOutput) Upgradeable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.Upgradeable }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC where the instance is deployed.
+// (String) The ID of the VPC where the instance is deployed.
 func (o GetConnectionsConnectionOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
+// (String) The ID of the instance. It is returned only when the value of the DBInstanceNetType parameter is 2 (indicating VPC).
 func (o GetConnectionsConnectionOutput) VpcInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.VpcInstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch.
+// (String) The ID of the vSwitch.
 func (o GetConnectionsConnectionOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsConnection) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -464,9 +576,10 @@ func (o GetConnectionsConnectionArrayOutput) Index(i pulumi.IntInput) GetConnect
 }
 
 type GetInstanceClassesClass struct {
-	// KVStore available instance class.
+	// (String) KVStore available instance class.
 	InstanceClass string `pulumi:"instanceClass"`
-	Price         string `pulumi:"price"`
+	// (String) The price of the instance class.
+	Price string `pulumi:"price"`
 }
 
 // GetInstanceClassesClassInput is an input type that accepts GetInstanceClassesClassArgs and GetInstanceClassesClassOutput values.
@@ -481,9 +594,10 @@ type GetInstanceClassesClassInput interface {
 }
 
 type GetInstanceClassesClassArgs struct {
-	// KVStore available instance class.
+	// (String) KVStore available instance class.
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
-	Price         pulumi.StringInput `pulumi:"price"`
+	// (String) The price of the instance class.
+	Price pulumi.StringInput `pulumi:"price"`
 }
 
 func (GetInstanceClassesClassArgs) ElementType() reflect.Type {
@@ -537,11 +651,12 @@ func (o GetInstanceClassesClassOutput) ToGetInstanceClassesClassOutputWithContex
 	return o
 }
 
-// KVStore available instance class.
+// (String) KVStore available instance class.
 func (o GetInstanceClassesClassOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesClass) string { return v.InstanceClass }).(pulumi.StringOutput)
 }
 
+// (String) The price of the instance class.
 func (o GetInstanceClassesClassOutput) Price() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceClassesClass) string { return v.Price }).(pulumi.StringOutput)
 }
@@ -684,103 +799,103 @@ func (o GetInstanceEnginesInstanceEngineArrayOutput) Index(i pulumi.IntInput) Ge
 type GetInstancesInstance struct {
 	// The type of the architecture. Valid values: `cluster`, `standard` and `SplitRW`.
 	ArchitectureType string `pulumi:"architectureType"`
-	// Indicates whether auto-renewal is enabled for the instance.
+	// (Bool) Indicates whether auto-renewal is enabled for the instance.
 	AutoRenew bool `pulumi:"autoRenew"`
-	// The duration for which the instance is automatically renewed. Unit: months.
+	// (Int) The duration for which the instance is automatically renewed. Unit: months.
 	AutoRenewPeriod int `pulumi:"autoRenewPeriod"`
-	// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `zoneId` instead.
 	AvailabilityZone string `pulumi:"availabilityZone"`
-	// Instance bandwidth limit. Unit: Mbit/s.
+	// (Int) Instance bandwidth limit. Unit: Mbit/s.
 	Bandwidth int `pulumi:"bandwidth"`
-	// Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+	// (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
 	Capacity int `pulumi:"capacity"`
-	// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `paymentType` instead.
 	ChargeType string `pulumi:"chargeType"`
-	// The parameter configuration of the instance.
+	// (Map) The parameter configuration of the instance.
 	Config map[string]string `pulumi:"config"`
-	// Instance connection domain (only Intranet access supported).
+	// (String) Instance connection domain (only Intranet access supported).
 	ConnectionDomain string `pulumi:"connectionDomain"`
-	// The connection mode of the instance.
+	// (String) The connection mode of the instance.
 	ConnectionMode string `pulumi:"connectionMode"`
-	// IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
+	// (Int) IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
 	Connections int `pulumi:"connections"`
-	// Creation time of the instance.
+	// (String) Creation time of the instance.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	DbInstanceId string `pulumi:"dbInstanceId"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	DbInstanceName string `pulumi:"dbInstanceName"`
-	// The time when the instance was destroyed.
+	// (String) The time when the instance was destroyed.
 	DestroyTime string `pulumi:"destroyTime"`
-	// Expiration time. Pay-As-You-Go instances are never expire.
+	// (String) Expiration time. Pay-As-You-Go instances are never expire.
 	EndTime string `pulumi:"endTime"`
 	// The engine version. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`.
 	EngineVersion string `pulumi:"engineVersion"`
-	// It has been deprecated from provider version 1.101.0 and `endTime` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `endTime` instead.
 	ExpireTime string `pulumi:"expireTime"`
-	// Indicates whether there was an order of renewal with configuration change that had not taken effect.
+	// (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
 	HasRenewChangeOrder bool `pulumi:"hasRenewChangeOrder"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	Id string `pulumi:"id"`
 	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. For more information, see [Instance type table](https://help.aliyun.com/zh/redis/developer-reference/instance-types).
 	InstanceClass string `pulumi:"instanceClass"`
-	// Indicates whether the release protection feature is enabled for the instance.
+	// (Bool) Indicates whether the release protection feature is enabled for the instance.
 	InstanceReleaseProtection bool `pulumi:"instanceReleaseProtection"`
 	// The engine type of the KVStore DBInstance. Options are `Memcache`, and `Redis`. If no value is specified, all types are returned.
 	InstanceType string `pulumi:"instanceType"`
-	// Indicates whether the instance is managed by Relational Database Service (RDS).
+	// (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
 	IsRds bool `pulumi:"isRds"`
-	// The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+	// (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
 	MaintainEndTime string `pulumi:"maintainEndTime"`
-	// The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+	// (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
 	MaintainStartTime string `pulumi:"maintainStartTime"`
-	// Instance connection quantity limit. Unit: count.
+	// (Int) Instance connection quantity limit. Unit: count.
 	MaxConnections int `pulumi:"maxConnections"`
-	// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
 	Name string `pulumi:"name"`
 	// The type of the network. Valid values: `CLASSIC`, `VPC`.
 	NetworkType string `pulumi:"networkType"`
-	// The node type of the instance.
+	// (String) The node type of the instance.
 	NodeType string `pulumi:"nodeType"`
-	// The type of the package.
+	// (String) The type of the package.
 	PackageType string `pulumi:"packageType"`
 	// The payment type. Valid values: `PostPaid`, `PrePaid`.
 	PaymentType string `pulumi:"paymentType"`
-	// The service port of the instance.
+	// (Int) The service port of the instance.
 	Port int `pulumi:"port"`
-	// Private IP address of the instance.
+	// (String) Private IP address of the instance.
 	PrivateIp string `pulumi:"privateIp"`
-	// The queries per second (QPS) supported by the instance.
+	// (Int) The queries per second (QPS) supported by the instance.
 	Qps int `pulumi:"qps"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId string `pulumi:"regionId"`
-	// The logical ID of the replica instance.
+	// (String) The logical ID of the replica instance.
 	ReplacateId string `pulumi:"replacateId"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// The name of the instance.
 	SearchKey string `pulumi:"searchKey"`
-	// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+	// (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
 	SecondaryZoneId string `pulumi:"secondaryZoneId"`
-	// The ID of the security group associated with the instance.
+	// (String) The ID of the security group associated with the instance.
 	SecurityGroupId string `pulumi:"securityGroupId"`
-	// By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+	// (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
 	SecurityIpGroupAttribute string `pulumi:"securityIpGroupAttribute"`
-	// The name of the IP address whitelist.
+	// (String) The name of the IP address whitelist.
 	SecurityIpGroupName string `pulumi:"securityIpGroupName"`
-	// The IP addresses in the whitelist.
+	// (List) The IP addresses in the whitelist.
 	SecurityIps []string `pulumi:"securityIps"`
-	// Indicates whether SSL encryption is enabled.
+	// (String) Indicates whether SSL encryption is enabled.
 	SslEnable string `pulumi:"sslEnable"`
 	// The status of the KVStore DBInstance. Valid values: `Changing`, `CleaningUpExpiredData`, `Creating`, `Flushing`, `HASwitching`, `Inactive`, `MajorVersionUpgrading`, `Migrating`, `NetworkModifying`, `Normal`, `Rebooting`, `SSLModifying`, `Transforming`, `ZoneMigrating`.
 	Status string `pulumi:"status"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags map[string]string `pulumi:"tags"`
-	// The username of the instance.
+	// (String) The username of the instance.
 	UserName string `pulumi:"userName"`
-	// Indicates whether password authentication is enabled. Valid values: Open, Close.
+	// (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
 	VpcAuthMode string `pulumi:"vpcAuthMode"`
-	// Connection port of the instance.
+	// (String) Connection port of the instance.
 	VpcCloudInstanceId string `pulumi:"vpcCloudInstanceId"`
 	// Used to retrieve instances belong to specified VPC.
 	VpcId string `pulumi:"vpcId"`
@@ -804,103 +919,103 @@ type GetInstancesInstanceInput interface {
 type GetInstancesInstanceArgs struct {
 	// The type of the architecture. Valid values: `cluster`, `standard` and `SplitRW`.
 	ArchitectureType pulumi.StringInput `pulumi:"architectureType"`
-	// Indicates whether auto-renewal is enabled for the instance.
+	// (Bool) Indicates whether auto-renewal is enabled for the instance.
 	AutoRenew pulumi.BoolInput `pulumi:"autoRenew"`
-	// The duration for which the instance is automatically renewed. Unit: months.
+	// (Int) The duration for which the instance is automatically renewed. Unit: months.
 	AutoRenewPeriod pulumi.IntInput `pulumi:"autoRenewPeriod"`
-	// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `zoneId` instead.
 	AvailabilityZone pulumi.StringInput `pulumi:"availabilityZone"`
-	// Instance bandwidth limit. Unit: Mbit/s.
+	// (Int) Instance bandwidth limit. Unit: Mbit/s.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+	// (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
 	Capacity pulumi.IntInput `pulumi:"capacity"`
-	// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `paymentType` instead.
 	ChargeType pulumi.StringInput `pulumi:"chargeType"`
-	// The parameter configuration of the instance.
+	// (Map) The parameter configuration of the instance.
 	Config pulumi.StringMapInput `pulumi:"config"`
-	// Instance connection domain (only Intranet access supported).
+	// (String) Instance connection domain (only Intranet access supported).
 	ConnectionDomain pulumi.StringInput `pulumi:"connectionDomain"`
-	// The connection mode of the instance.
+	// (String) The connection mode of the instance.
 	ConnectionMode pulumi.StringInput `pulumi:"connectionMode"`
-	// IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
+	// (Int) IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
 	Connections pulumi.IntInput `pulumi:"connections"`
-	// Creation time of the instance.
+	// (String) Creation time of the instance.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	DbInstanceId pulumi.StringInput `pulumi:"dbInstanceId"`
-	// The name of the instance.
+	// (String) The name of the instance.
 	DbInstanceName pulumi.StringInput `pulumi:"dbInstanceName"`
-	// The time when the instance was destroyed.
+	// (String) The time when the instance was destroyed.
 	DestroyTime pulumi.StringInput `pulumi:"destroyTime"`
-	// Expiration time. Pay-As-You-Go instances are never expire.
+	// (String) Expiration time. Pay-As-You-Go instances are never expire.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
 	// The engine version. Valid values: `2.8`, `4.0`, `5.0`, `6.0`, `7.0`.
 	EngineVersion pulumi.StringInput `pulumi:"engineVersion"`
-	// It has been deprecated from provider version 1.101.0 and `endTime` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `endTime` instead.
 	ExpireTime pulumi.StringInput `pulumi:"expireTime"`
-	// Indicates whether there was an order of renewal with configuration change that had not taken effect.
+	// (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
 	HasRenewChangeOrder pulumi.BoolInput `pulumi:"hasRenewChangeOrder"`
-	// The ID of the instance.
+	// (String) The ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Type of the applied Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance. For more information, see [Instance type table](https://help.aliyun.com/zh/redis/developer-reference/instance-types).
 	InstanceClass pulumi.StringInput `pulumi:"instanceClass"`
-	// Indicates whether the release protection feature is enabled for the instance.
+	// (Bool) Indicates whether the release protection feature is enabled for the instance.
 	InstanceReleaseProtection pulumi.BoolInput `pulumi:"instanceReleaseProtection"`
 	// The engine type of the KVStore DBInstance. Options are `Memcache`, and `Redis`. If no value is specified, all types are returned.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// Indicates whether the instance is managed by Relational Database Service (RDS).
+	// (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
 	IsRds pulumi.BoolInput `pulumi:"isRds"`
-	// The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+	// (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
 	MaintainEndTime pulumi.StringInput `pulumi:"maintainEndTime"`
-	// The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+	// (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
 	MaintainStartTime pulumi.StringInput `pulumi:"maintainStartTime"`
-	// Instance connection quantity limit. Unit: count.
+	// (Int) Instance connection quantity limit. Unit: count.
 	MaxConnections pulumi.IntInput `pulumi:"maxConnections"`
-	// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
+	// (String) It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The type of the network. Valid values: `CLASSIC`, `VPC`.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The node type of the instance.
+	// (String) The node type of the instance.
 	NodeType pulumi.StringInput `pulumi:"nodeType"`
-	// The type of the package.
+	// (String) The type of the package.
 	PackageType pulumi.StringInput `pulumi:"packageType"`
 	// The payment type. Valid values: `PostPaid`, `PrePaid`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The service port of the instance.
+	// (Int) The service port of the instance.
 	Port pulumi.IntInput `pulumi:"port"`
-	// Private IP address of the instance.
+	// (String) Private IP address of the instance.
 	PrivateIp pulumi.StringInput `pulumi:"privateIp"`
-	// The queries per second (QPS) supported by the instance.
+	// (Int) The queries per second (QPS) supported by the instance.
 	Qps pulumi.IntInput `pulumi:"qps"`
-	// Region ID the instance belongs to.
+	// (String) Region ID the instance belongs to.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The logical ID of the replica instance.
+	// (String) The logical ID of the replica instance.
 	ReplacateId pulumi.StringInput `pulumi:"replacateId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// The name of the instance.
 	SearchKey pulumi.StringInput `pulumi:"searchKey"`
-	// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+	// (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
 	SecondaryZoneId pulumi.StringInput `pulumi:"secondaryZoneId"`
-	// The ID of the security group associated with the instance.
+	// (String) The ID of the security group associated with the instance.
 	SecurityGroupId pulumi.StringInput `pulumi:"securityGroupId"`
-	// By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+	// (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
 	SecurityIpGroupAttribute pulumi.StringInput `pulumi:"securityIpGroupAttribute"`
-	// The name of the IP address whitelist.
+	// (String) The name of the IP address whitelist.
 	SecurityIpGroupName pulumi.StringInput `pulumi:"securityIpGroupName"`
-	// The IP addresses in the whitelist.
+	// (List) The IP addresses in the whitelist.
 	SecurityIps pulumi.StringArrayInput `pulumi:"securityIps"`
-	// Indicates whether SSL encryption is enabled.
+	// (String) Indicates whether SSL encryption is enabled.
 	SslEnable pulumi.StringInput `pulumi:"sslEnable"`
 	// The status of the KVStore DBInstance. Valid values: `Changing`, `CleaningUpExpiredData`, `Creating`, `Flushing`, `HASwitching`, `Inactive`, `MajorVersionUpgrading`, `Migrating`, `NetworkModifying`, `Normal`, `Rebooting`, `SSLModifying`, `Transforming`, `ZoneMigrating`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// The username of the instance.
+	// (String) The username of the instance.
 	UserName pulumi.StringInput `pulumi:"userName"`
-	// Indicates whether password authentication is enabled. Valid values: Open, Close.
+	// (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
 	VpcAuthMode pulumi.StringInput `pulumi:"vpcAuthMode"`
-	// Connection port of the instance.
+	// (String) Connection port of the instance.
 	VpcCloudInstanceId pulumi.StringInput `pulumi:"vpcCloudInstanceId"`
 	// Used to retrieve instances belong to specified VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -966,77 +1081,77 @@ func (o GetInstancesInstanceOutput) ArchitectureType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ArchitectureType }).(pulumi.StringOutput)
 }
 
-// Indicates whether auto-renewal is enabled for the instance.
+// (Bool) Indicates whether auto-renewal is enabled for the instance.
 func (o GetInstancesInstanceOutput) AutoRenew() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.AutoRenew }).(pulumi.BoolOutput)
 }
 
-// The duration for which the instance is automatically renewed. Unit: months.
+// (Int) The duration for which the instance is automatically renewed. Unit: months.
 func (o GetInstancesInstanceOutput) AutoRenewPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.AutoRenewPeriod }).(pulumi.IntOutput)
 }
 
-// It has been deprecated from provider version 1.101.0 and `zoneId` instead.
+// (String) It has been deprecated from provider version 1.101.0 and `zoneId` instead.
 func (o GetInstancesInstanceOutput) AvailabilityZone() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.AvailabilityZone }).(pulumi.StringOutput)
 }
 
-// Instance bandwidth limit. Unit: Mbit/s.
+// (Int) Instance bandwidth limit. Unit: Mbit/s.
 func (o GetInstancesInstanceOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
+// (Int) Capacity of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. Unit: MB.
 func (o GetInstancesInstanceOutput) Capacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Capacity }).(pulumi.IntOutput)
 }
 
-// It has been deprecated from provider version 1.101.0 and `paymentType` instead.
+// (String) It has been deprecated from provider version 1.101.0 and `paymentType` instead.
 func (o GetInstancesInstanceOutput) ChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ChargeType }).(pulumi.StringOutput)
 }
 
-// The parameter configuration of the instance.
+// (Map) The parameter configuration of the instance.
 func (o GetInstancesInstanceOutput) Config() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Config }).(pulumi.StringMapOutput)
 }
 
-// Instance connection domain (only Intranet access supported).
+// (String) Instance connection domain (only Intranet access supported).
 func (o GetInstancesInstanceOutput) ConnectionDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ConnectionDomain }).(pulumi.StringOutput)
 }
 
-// The connection mode of the instance.
+// (String) The connection mode of the instance.
 func (o GetInstancesInstanceOutput) ConnectionMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ConnectionMode }).(pulumi.StringOutput)
 }
 
-// IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
+// (Int) IIt has been deprecated from provider version 1.101.0 and `maxConnections` instead.
 func (o GetInstancesInstanceOutput) Connections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Connections }).(pulumi.IntOutput)
 }
 
-// Creation time of the instance.
+// (String) Creation time of the instance.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetInstancesInstanceOutput) DbInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the instance.
+// (String) The name of the instance.
 func (o GetInstancesInstanceOutput) DbInstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DbInstanceName }).(pulumi.StringOutput)
 }
 
-// The time when the instance was destroyed.
+// (String) The time when the instance was destroyed.
 func (o GetInstancesInstanceOutput) DestroyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DestroyTime }).(pulumi.StringOutput)
 }
 
-// Expiration time. Pay-As-You-Go instances are never expire.
+// (String) Expiration time. Pay-As-You-Go instances are never expire.
 func (o GetInstancesInstanceOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EndTime }).(pulumi.StringOutput)
 }
@@ -1046,17 +1161,17 @@ func (o GetInstancesInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// It has been deprecated from provider version 1.101.0 and `endTime` instead.
+// (String) It has been deprecated from provider version 1.101.0 and `endTime` instead.
 func (o GetInstancesInstanceOutput) ExpireTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpireTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether there was an order of renewal with configuration change that had not taken effect.
+// (Bool) Indicates whether there was an order of renewal with configuration change that had not taken effect.
 func (o GetInstancesInstanceOutput) HasRenewChangeOrder() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.HasRenewChangeOrder }).(pulumi.BoolOutput)
 }
 
-// The ID of the instance.
+// (String) The ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -1066,7 +1181,7 @@ func (o GetInstancesInstanceOutput) InstanceClass() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceClass }).(pulumi.StringOutput)
 }
 
-// Indicates whether the release protection feature is enabled for the instance.
+// (Bool) Indicates whether the release protection feature is enabled for the instance.
 func (o GetInstancesInstanceOutput) InstanceReleaseProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.InstanceReleaseProtection }).(pulumi.BoolOutput)
 }
@@ -1076,27 +1191,27 @@ func (o GetInstancesInstanceOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// Indicates whether the instance is managed by Relational Database Service (RDS).
+// (Bool) Indicates whether the instance is managed by Relational Database Service (RDS).
 func (o GetInstancesInstanceOutput) IsRds() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetInstancesInstance) bool { return v.IsRds }).(pulumi.BoolOutput)
 }
 
-// The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+// (String) The end time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
 func (o GetInstancesInstanceOutput) MaintainEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MaintainEndTime }).(pulumi.StringOutput)
 }
 
-// The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
+// (String) The start time of the maintenance window. The time is in the HH:mmZ format. The time is displayed in UTC.
 func (o GetInstancesInstanceOutput) MaintainStartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.MaintainStartTime }).(pulumi.StringOutput)
 }
 
-// Instance connection quantity limit. Unit: count.
+// (Int) Instance connection quantity limit. Unit: count.
 func (o GetInstancesInstanceOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
+// (String) It has been deprecated from provider version 1.101.0 and `dbInstanceName` instead.
 func (o GetInstancesInstanceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -1106,12 +1221,12 @@ func (o GetInstancesInstanceOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The node type of the instance.
+// (String) The node type of the instance.
 func (o GetInstancesInstanceOutput) NodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.NodeType }).(pulumi.StringOutput)
 }
 
-// The type of the package.
+// (String) The type of the package.
 func (o GetInstancesInstanceOutput) PackageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PackageType }).(pulumi.StringOutput)
 }
@@ -1121,27 +1236,27 @@ func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The service port of the instance.
+// (Int) The service port of the instance.
 func (o GetInstancesInstanceOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// Private IP address of the instance.
+// (String) Private IP address of the instance.
 func (o GetInstancesInstanceOutput) PrivateIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PrivateIp }).(pulumi.StringOutput)
 }
 
-// The queries per second (QPS) supported by the instance.
+// (Int) The queries per second (QPS) supported by the instance.
 func (o GetInstancesInstanceOutput) Qps() pulumi.IntOutput {
 	return o.ApplyT(func(v GetInstancesInstance) int { return v.Qps }).(pulumi.IntOutput)
 }
 
-// Region ID the instance belongs to.
+// (String) Region ID the instance belongs to.
 func (o GetInstancesInstanceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The logical ID of the replica instance.
+// (String) The logical ID of the replica instance.
 func (o GetInstancesInstanceOutput) ReplacateId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ReplacateId }).(pulumi.StringOutput)
 }
@@ -1156,32 +1271,32 @@ func (o GetInstancesInstanceOutput) SearchKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SearchKey }).(pulumi.StringOutput)
 }
 
-// The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
+// (String) The ID of the secondary zone to which you want to migrate the Tair (Redis OSS-Compatible) And Memcache (KVStore) Classic Instance.
 func (o GetInstancesInstanceOutput) SecondaryZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SecondaryZoneId }).(pulumi.StringOutput)
 }
 
-// The ID of the security group associated with the instance.
+// (String) The ID of the security group associated with the instance.
 func (o GetInstancesInstanceOutput) SecurityGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SecurityGroupId }).(pulumi.StringOutput)
 }
 
-// By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
+// (String) By default, this parameter is left empty. The attribute of the whitelist. The console does not display the whitelist whose value of this parameter is hidden
 func (o GetInstancesInstanceOutput) SecurityIpGroupAttribute() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SecurityIpGroupAttribute }).(pulumi.StringOutput)
 }
 
-// The name of the IP address whitelist.
+// (String) The name of the IP address whitelist.
 func (o GetInstancesInstanceOutput) SecurityIpGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SecurityIpGroupName }).(pulumi.StringOutput)
 }
 
-// The IP addresses in the whitelist.
+// (List) The IP addresses in the whitelist.
 func (o GetInstancesInstanceOutput) SecurityIps() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesInstance) []string { return v.SecurityIps }).(pulumi.StringArrayOutput)
 }
 
-// Indicates whether SSL encryption is enabled.
+// (String) Indicates whether SSL encryption is enabled.
 func (o GetInstancesInstanceOutput) SslEnable() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.SslEnable }).(pulumi.StringOutput)
 }
@@ -1196,17 +1311,17 @@ func (o GetInstancesInstanceOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesInstance) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// The username of the instance.
+// (String) The username of the instance.
 func (o GetInstancesInstanceOutput) UserName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.UserName }).(pulumi.StringOutput)
 }
 
-// Indicates whether password authentication is enabled. Valid values: Open, Close.
+// (String) Indicates whether password authentication is enabled. Valid values: `Open`, `Close`.
 func (o GetInstancesInstanceOutput) VpcAuthMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcAuthMode }).(pulumi.StringOutput)
 }
 
-// Connection port of the instance.
+// (String) Connection port of the instance.
 func (o GetInstancesInstanceOutput) VpcCloudInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.VpcCloudInstanceId }).(pulumi.StringOutput)
 }
@@ -1247,9 +1362,9 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetZonesZone struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id string `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds []string `pulumi:"multiZoneIds"`
 }
 
@@ -1265,9 +1380,9 @@ type GetZonesZoneInput interface {
 }
 
 type GetZonesZoneArgs struct {
-	// ID of the zone.
+	// (String) ID of the zone.
 	Id pulumi.StringInput `pulumi:"id"`
-	// A list of zone ids in which the multi zone.
+	// (List) A list of zone ids in which the multi zone.
 	MultiZoneIds pulumi.StringArrayInput `pulumi:"multiZoneIds"`
 }
 
@@ -1322,12 +1437,12 @@ func (o GetZonesZoneOutput) ToGetZonesZoneOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ID of the zone.
+// (String) ID of the zone.
 func (o GetZonesZoneOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of zone ids in which the multi zone.
+// (List) A list of zone ids in which the multi zone.
 func (o GetZonesZoneOutput) MultiZoneIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []string { return v.MultiZoneIds }).(pulumi.StringArrayOutput)
 }
@@ -1353,6 +1468,8 @@ func (o GetZonesZoneArrayOutput) Index(i pulumi.IntInput) GetZonesZoneOutput {
 }
 
 func init() {
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAdditionalBandwidthInput)(nil)).Elem(), InstanceAdditionalBandwidthArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*InstanceAdditionalBandwidthArrayInput)(nil)).Elem(), InstanceAdditionalBandwidthArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceParameterInput)(nil)).Elem(), InstanceParameterArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstanceParameterArrayInput)(nil)).Elem(), InstanceParameterArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAccountsAccountInput)(nil)).Elem(), GetAccountsAccountArgs{})
@@ -1367,6 +1484,8 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceArrayInput)(nil)).Elem(), GetInstancesInstanceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneInput)(nil)).Elem(), GetZonesZoneArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetZonesZoneArrayInput)(nil)).Elem(), GetZonesZoneArray{})
+	pulumi.RegisterOutputType(InstanceAdditionalBandwidthOutput{})
+	pulumi.RegisterOutputType(InstanceAdditionalBandwidthArrayOutput{})
 	pulumi.RegisterOutputType(InstanceParameterOutput{})
 	pulumi.RegisterOutputType(InstanceParameterArrayOutput{})
 	pulumi.RegisterOutputType(GetAccountsAccountOutput{})

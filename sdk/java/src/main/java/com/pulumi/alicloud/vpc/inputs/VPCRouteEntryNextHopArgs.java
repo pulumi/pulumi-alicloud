@@ -8,6 +8,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -18,14 +19,14 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
     public static final VPCRouteEntryNextHopArgs Empty = new VPCRouteEntryNextHopArgs();
 
     /**
-     * Whether the route is available.
+     * (Int) Whether the route is available.
      * 
      */
     @Import(name="enabled")
     private @Nullable Output<Integer> enabled;
 
     /**
-     * @return Whether the route is available.
+     * @return (Int) Whether the route is available.
      * 
      */
     public Optional<Output<Integer>> enabled() {
@@ -33,14 +34,14 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The region of the next instance.
+     * (String) The region of the next instance.
      * 
      */
     @Import(name="nextHopRegionId")
     private @Nullable Output<String> nextHopRegionId;
 
     /**
-     * @return The region of the next instance.
+     * @return (String) The region of the next instance.
      * 
      */
     public Optional<Output<String>> nextHopRegionId() {
@@ -51,15 +52,15 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
      * Next hop information.
      * 
      */
-    @Import(name="nextHopRelatedInfo")
-    private @Nullable Output<VPCRouteEntryNextHopNextHopRelatedInfoArgs> nextHopRelatedInfo;
+    @Import(name="nextHopRelatedInfos")
+    private @Nullable Output<List<VPCRouteEntryNextHopNextHopRelatedInfoArgs>> nextHopRelatedInfos;
 
     /**
      * @return Next hop information.
      * 
      */
-    public Optional<Output<VPCRouteEntryNextHopNextHopRelatedInfoArgs>> nextHopRelatedInfo() {
-        return Optional.ofNullable(this.nextHopRelatedInfo);
+    public Optional<Output<List<VPCRouteEntryNextHopNextHopRelatedInfoArgs>>> nextHopRelatedInfos() {
+        return Optional.ofNullable(this.nextHopRelatedInfos);
     }
 
     /**
@@ -112,7 +113,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
     private VPCRouteEntryNextHopArgs(VPCRouteEntryNextHopArgs $) {
         this.enabled = $.enabled;
         this.nextHopRegionId = $.nextHopRegionId;
-        this.nextHopRelatedInfo = $.nextHopRelatedInfo;
+        this.nextHopRelatedInfos = $.nextHopRelatedInfos;
         this.nexthopId = $.nexthopId;
         this.nexthopType = $.nexthopType;
         this.weight = $.weight;
@@ -137,7 +138,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enabled Whether the route is available.
+         * @param enabled (Int) Whether the route is available.
          * 
          * @return builder
          * 
@@ -148,7 +149,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param enabled Whether the route is available.
+         * @param enabled (Int) Whether the route is available.
          * 
          * @return builder
          * 
@@ -158,7 +159,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param nextHopRegionId The region of the next instance.
+         * @param nextHopRegionId (String) The region of the next instance.
          * 
          * @return builder
          * 
@@ -169,7 +170,7 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param nextHopRegionId The region of the next instance.
+         * @param nextHopRegionId (String) The region of the next instance.
          * 
          * @return builder
          * 
@@ -179,24 +180,34 @@ public final class VPCRouteEntryNextHopArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param nextHopRelatedInfo Next hop information.
+         * @param nextHopRelatedInfos Next hop information.
          * 
          * @return builder
          * 
          */
-        public Builder nextHopRelatedInfo(@Nullable Output<VPCRouteEntryNextHopNextHopRelatedInfoArgs> nextHopRelatedInfo) {
-            $.nextHopRelatedInfo = nextHopRelatedInfo;
+        public Builder nextHopRelatedInfos(@Nullable Output<List<VPCRouteEntryNextHopNextHopRelatedInfoArgs>> nextHopRelatedInfos) {
+            $.nextHopRelatedInfos = nextHopRelatedInfos;
             return this;
         }
 
         /**
-         * @param nextHopRelatedInfo Next hop information.
+         * @param nextHopRelatedInfos Next hop information.
          * 
          * @return builder
          * 
          */
-        public Builder nextHopRelatedInfo(VPCRouteEntryNextHopNextHopRelatedInfoArgs nextHopRelatedInfo) {
-            return nextHopRelatedInfo(Output.of(nextHopRelatedInfo));
+        public Builder nextHopRelatedInfos(List<VPCRouteEntryNextHopNextHopRelatedInfoArgs> nextHopRelatedInfos) {
+            return nextHopRelatedInfos(Output.of(nextHopRelatedInfos));
+        }
+
+        /**
+         * @param nextHopRelatedInfos Next hop information.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder nextHopRelatedInfos(VPCRouteEntryNextHopNextHopRelatedInfoArgs... nextHopRelatedInfos) {
+            return nextHopRelatedInfos(List.of(nextHopRelatedInfos));
         }
 
         /**

@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<ImmutableArray<string>> AlertGroups { get; private set; } = null!;
 
         /// <summary>
-        /// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        /// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         /// </summary>
         [Output("cnameType")]
         public Output<string> CnameType { get; private set; } = null!;
@@ -108,7 +108,7 @@ namespace Pulumi.AliCloud.Dns
         public Output<bool?> ForceUpdate { get; private set; } = null!;
 
         /// <summary>
-        /// The quota of detection tasks.
+        /// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Output("healthCheckTaskCount")]
         public Output<int> HealthCheckTaskCount { get; private set; } = null!;
@@ -132,13 +132,13 @@ namespace Pulumi.AliCloud.Dns
         public Output<string> PackageEdition { get; private set; } = null!;
 
         /// <summary>
-        /// The Payment Type of the resource. Valid value: `Subscription`.
+        /// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        /// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Output("period")]
         public Output<int> Period { get; private set; } = null!;
@@ -186,10 +186,10 @@ namespace Pulumi.AliCloud.Dns
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The quota of SMS notifications.
+        /// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         /// </summary>
         [Output("smsNotificationCount")]
-        public Output<int> SmsNotificationCount { get; private set; } = null!;
+        public Output<int?> SmsNotificationCount { get; private set; } = null!;
 
         /// <summary>
         /// The type of the access policy. Valid values: `GEO`, `LATENCY`.
@@ -274,7 +274,7 @@ namespace Pulumi.AliCloud.Dns
         }
 
         /// <summary>
-        /// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        /// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         /// </summary>
         [Input("cnameType")]
         public Input<string>? CnameType { get; set; }
@@ -286,7 +286,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<bool>? ForceUpdate { get; set; }
 
         /// <summary>
-        /// The quota of detection tasks.
+        /// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("healthCheckTaskCount", required: true)]
         public Input<int> HealthCheckTaskCount { get; set; } = null!;
@@ -310,13 +310,13 @@ namespace Pulumi.AliCloud.Dns
         public Input<string> PackageEdition { get; set; } = null!;
 
         /// <summary>
-        /// The Payment Type of the resource. Valid value: `Subscription`.
+        /// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        /// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("period", required: true)]
         public Input<int> Period { get; set; } = null!;
@@ -364,10 +364,10 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The quota of SMS notifications.
+        /// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         /// </summary>
-        [Input("smsNotificationCount", required: true)]
-        public Input<int> SmsNotificationCount { get; set; } = null!;
+        [Input("smsNotificationCount")]
+        public Input<int>? SmsNotificationCount { get; set; }
 
         /// <summary>
         /// The type of the access policy. Valid values: `GEO`, `LATENCY`.
@@ -414,7 +414,7 @@ namespace Pulumi.AliCloud.Dns
         }
 
         /// <summary>
-        /// The access type of the CNAME domain name. Valid value: `PUBLIC`.
+        /// The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
         /// </summary>
         [Input("cnameType")]
         public Input<string>? CnameType { get; set; }
@@ -426,7 +426,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<bool>? ForceUpdate { get; set; }
 
         /// <summary>
-        /// The quota of detection tasks.
+        /// The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("healthCheckTaskCount")]
         public Input<int>? HealthCheckTaskCount { get; set; }
@@ -450,13 +450,13 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? PackageEdition { get; set; }
 
         /// <summary>
-        /// The Payment Type of the resource. Valid value: `Subscription`.
+        /// The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+        /// Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -504,7 +504,7 @@ namespace Pulumi.AliCloud.Dns
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The quota of SMS notifications.
+        /// The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
         /// </summary>
         [Input("smsNotificationCount")]
         public Input<int>? SmsNotificationCount { get; set; }

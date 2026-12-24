@@ -51,10 +51,12 @@ class LoadBalancerArgs:
                > **NOTE:**   To enable a public IPv6 address for an NLB instance, call the [EnableLoadBalancerIpv6Internet](https://www.alibabacloud.com/help/en/doc-detail/445878.html) operation.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC where the NLB instance is deployed.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]] zone_mappings: Available Area Configuration List. You must add at least two zones. You can add a maximum of 10 zones. See `zone_mappings` below.
-        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Default value: `Ipv4`. Valid values:
                
-               - **ipv4:** IPv4. This is the default value.
-               - **DualStack:** dual stack.
+               - `Ipv4`: IPv4.
+               - `DualStack`: dual stack.
+               
+               > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
         :param pulumi.Input[_builtins.str] bandwidth_package_id: The ID of the EIP bandwidth plan that is associated with the Internet-facing NLB instance.
         :param pulumi.Input[_builtins.int] cps: The speed limit of new connections per second processed by NLB instances in each VIP. Value range: `0` to `1000000`.
                
@@ -68,13 +70,13 @@ class LoadBalancerArgs:
                - `Intranet`: a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the VPC where the NLB instance is deployed.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the NLB instance.
                The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The value must start with a letter.
-        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         :param pulumi.Input['LoadBalancerModificationProtectionConfigArgs'] modification_protection_config: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modification_protection_config` below.
         :param pulumi.Input[_builtins.str] modification_protection_reason: The reason why the configuration read-only mode is enabled. The `modification_protection_reason` takes effect only when `modification_protection_status` is set to `ConsoleProtection`.
         :param pulumi.Input[_builtins.str] modification_protection_status: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. Valid values:
                - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modification_protection_reason`. If the `modification_protection_reason` is set, the value is cleared.
                - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modification_protection_reason`.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The security group to which the network-based SLB instance belongs.
@@ -162,10 +164,12 @@ class LoadBalancerArgs:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol version. Valid values:
+        The protocol version. Default value: `Ipv4`. Valid values:
 
-        - **ipv4:** IPv4. This is the default value.
-        - **DualStack:** dual stack.
+        - `Ipv4`: IPv4.
+        - `DualStack`: dual stack.
+
+        > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -278,7 +282,7 @@ class LoadBalancerArgs:
     @pulumi.getter(name="loadBalancerType")
     def load_balancer_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+        The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         """
         return pulumi.get(self, "load_balancer_type")
 
@@ -328,7 +332,7 @@ class LoadBalancerArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -405,10 +409,12 @@ class _LoadBalancerState:
         """
         Input properties used for looking up and filtering LoadBalancer resources.
 
-        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Default value: `Ipv4`. Valid values:
                
-               - **ipv4:** IPv4. This is the default value.
-               - **DualStack:** dual stack.
+               - `Ipv4`: IPv4.
+               - `DualStack`: dual stack.
+               
+               > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
         :param pulumi.Input[_builtins.str] address_type: The type of IPv4 address used by the NLB instance. Valid values:
                - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
                - `Intranet`: The NLB instance uses a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the virtual private cloud (VPC) where the NLB instance is deployed.
@@ -418,30 +424,30 @@ class _LoadBalancerState:
         :param pulumi.Input[_builtins.int] cps: The speed limit of new connections per second processed by NLB instances in each VIP. Value range: `0` to `1000000`.
                
                - *0** means no speed limit.
-        :param pulumi.Input[_builtins.str] create_time: Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+        :param pulumi.Input[_builtins.str] create_time: (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
         :param pulumi.Input[_builtins.bool] cross_zone_enabled: Specifies whether to enable cross-zone load balancing for the NLB instance. Valid values:
         :param pulumi.Input['LoadBalancerDeletionProtectionConfigArgs'] deletion_protection_config: Specifies whether to enable deletion protection. Default value: `false`. See `deletion_protection_config` below.
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Specifies whether to enable deletion protection. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] deletion_protection_reason: The reason why the deletion protection feature is enabled or disabled. The `deletion_protection_reason` takes effect only when `deletion_protection_enabled` is set to `true`.
-        :param pulumi.Input[_builtins.str] dns_name: The domain name of the NLB instance.
+        :param pulumi.Input[_builtins.str] dns_name: (String) The domain name of the NLB instance.
         :param pulumi.Input[_builtins.str] ipv6_address_type: The type of IPv6 address used by the NLB instance. Valid values:
                - `Internet`: a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
                - `Intranet`: a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the VPC where the NLB instance is deployed.
-        :param pulumi.Input[_builtins.str] load_balancer_business_status: The business status of the NLB instance.
+        :param pulumi.Input[_builtins.str] load_balancer_business_status: (String) The business status of the NLB instance.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the NLB instance.
                The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The value must start with a letter.
-        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         :param pulumi.Input['LoadBalancerModificationProtectionConfigArgs'] modification_protection_config: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modification_protection_config` below.
         :param pulumi.Input[_builtins.str] modification_protection_reason: The reason why the configuration read-only mode is enabled. The `modification_protection_reason` takes effect only when `modification_protection_status` is set to `ConsoleProtection`.
         :param pulumi.Input[_builtins.str] modification_protection_status: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. Valid values:
                - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modification_protection_reason`. If the `modification_protection_reason` is set, the value is cleared.
                - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modification_protection_reason`.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the NLB instance is deployed.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the NLB instance is deployed.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The security group to which the network-based SLB instance belongs.
-        :param pulumi.Input[_builtins.str] status: Zone Status
+        :param pulumi.Input[_builtins.str] status: (String) Zone Status
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of labels.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC where the NLB instance is deployed.
         :param pulumi.Input[Sequence[pulumi.Input['LoadBalancerZoneMappingArgs']]] zone_mappings: Available Area Configuration List. You must add at least two zones. You can add a maximum of 10 zones. See `zone_mappings` below.
@@ -501,10 +507,12 @@ class _LoadBalancerState:
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protocol version. Valid values:
+        The protocol version. Default value: `Ipv4`. Valid values:
 
-        - **ipv4:** IPv4. This is the default value.
-        - **DualStack:** dual stack.
+        - `Ipv4`: IPv4.
+        - `DualStack`: dual stack.
+
+        > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -558,7 +566,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+        (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
         """
         return pulumi.get(self, "create_time")
 
@@ -618,7 +626,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="dnsName")
     def dns_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The domain name of the NLB instance.
+        (String) The domain name of the NLB instance.
         """
         return pulumi.get(self, "dns_name")
 
@@ -644,7 +652,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="loadBalancerBusinessStatus")
     def load_balancer_business_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The business status of the NLB instance.
+        (String) The business status of the NLB instance.
         """
         return pulumi.get(self, "load_balancer_business_status")
 
@@ -669,7 +677,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="loadBalancerType")
     def load_balancer_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+        The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         """
         return pulumi.get(self, "load_balancer_type")
 
@@ -719,7 +727,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -731,7 +739,7 @@ class _LoadBalancerState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the NLB instance is deployed.
+        (String) The ID of the region where the NLB instance is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -768,7 +776,7 @@ class _LoadBalancerState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Zone Status
+        (String) Zone Status
         """
         return pulumi.get(self, "status")
 
@@ -952,8 +960,7 @@ class LoadBalancer(pulumi.CustomResource):
                     "vswitch_id": vsw[1].id,
                     "zone_id": zone[1],
                 },
-            ],
-            opts = pulumi.ResourceOptions(depends_on=[default]))
+            ])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -969,10 +976,12 @@ class LoadBalancer(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Default value: `Ipv4`. Valid values:
                
-               - **ipv4:** IPv4. This is the default value.
-               - **DualStack:** dual stack.
+               - `Ipv4`: IPv4.
+               - `DualStack`: dual stack.
+               
+               > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
         :param pulumi.Input[_builtins.str] address_type: The type of IPv4 address used by the NLB instance. Valid values:
                - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
                - `Intranet`: The NLB instance uses a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the virtual private cloud (VPC) where the NLB instance is deployed.
@@ -991,13 +1000,13 @@ class LoadBalancer(pulumi.CustomResource):
                - `Intranet`: a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the VPC where the NLB instance is deployed.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the NLB instance.
                The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The value must start with a letter.
-        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         :param pulumi.Input[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']] modification_protection_config: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modification_protection_config` below.
         :param pulumi.Input[_builtins.str] modification_protection_reason: The reason why the configuration read-only mode is enabled. The `modification_protection_reason` takes effect only when `modification_protection_status` is set to `ConsoleProtection`.
         :param pulumi.Input[_builtins.str] modification_protection_status: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. Valid values:
                - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modification_protection_reason`. If the `modification_protection_reason` is set, the value is cleared.
                - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modification_protection_reason`.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The security group to which the network-based SLB instance belongs.
@@ -1123,8 +1132,7 @@ class LoadBalancer(pulumi.CustomResource):
                     "vswitch_id": vsw[1].id,
                     "zone_id": zone[1],
                 },
-            ],
-            opts = pulumi.ResourceOptions(depends_on=[default]))
+            ])
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -1255,10 +1263,12 @@ class LoadBalancer(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Valid values:
+        :param pulumi.Input[_builtins.str] address_ip_version: The protocol version. Default value: `Ipv4`. Valid values:
                
-               - **ipv4:** IPv4. This is the default value.
-               - **DualStack:** dual stack.
+               - `Ipv4`: IPv4.
+               - `DualStack`: dual stack.
+               
+               > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
         :param pulumi.Input[_builtins.str] address_type: The type of IPv4 address used by the NLB instance. Valid values:
                - `Internet`: The NLB instance uses a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
                - `Intranet`: The NLB instance uses a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the virtual private cloud (VPC) where the NLB instance is deployed.
@@ -1268,30 +1278,30 @@ class LoadBalancer(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] cps: The speed limit of new connections per second processed by NLB instances in each VIP. Value range: `0` to `1000000`.
                
                - *0** means no speed limit.
-        :param pulumi.Input[_builtins.str] create_time: Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+        :param pulumi.Input[_builtins.str] create_time: (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
         :param pulumi.Input[_builtins.bool] cross_zone_enabled: Specifies whether to enable cross-zone load balancing for the NLB instance. Valid values:
         :param pulumi.Input[Union['LoadBalancerDeletionProtectionConfigArgs', 'LoadBalancerDeletionProtectionConfigArgsDict', 'outputs.LoadBalancerDeletionProtectionConfig']] deletion_protection_config: Specifies whether to enable deletion protection. Default value: `false`. See `deletion_protection_config` below.
         :param pulumi.Input[_builtins.bool] deletion_protection_enabled: Specifies whether to enable deletion protection. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] deletion_protection_reason: The reason why the deletion protection feature is enabled or disabled. The `deletion_protection_reason` takes effect only when `deletion_protection_enabled` is set to `true`.
-        :param pulumi.Input[_builtins.str] dns_name: The domain name of the NLB instance.
+        :param pulumi.Input[_builtins.str] dns_name: (String) The domain name of the NLB instance.
         :param pulumi.Input[_builtins.str] ipv6_address_type: The type of IPv6 address used by the NLB instance. Valid values:
                - `Internet`: a public IP address. The domain name of the NLB instance is resolved to the public IP address. Therefore, the NLB instance can be accessed over the Internet.
                - `Intranet`: a private IP address. The domain name of the NLB instance is resolved to the private IP address. Therefore, the NLB instance can be accessed over the VPC where the NLB instance is deployed.
-        :param pulumi.Input[_builtins.str] load_balancer_business_status: The business status of the NLB instance.
+        :param pulumi.Input[_builtins.str] load_balancer_business_status: (String) The business status of the NLB instance.
         :param pulumi.Input[_builtins.str] load_balancer_name: The name of the NLB instance.
                The value must be 2 to 128 characters in length, and can contain letters, digits, periods (.), underscores (\\_), and hyphens (-). The value must start with a letter.
-        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+        :param pulumi.Input[_builtins.str] load_balancer_type: The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         :param pulumi.Input[Union['LoadBalancerModificationProtectionConfigArgs', 'LoadBalancerModificationProtectionConfigArgsDict', 'outputs.LoadBalancerModificationProtectionConfig']] modification_protection_config: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. See `modification_protection_config` below.
         :param pulumi.Input[_builtins.str] modification_protection_reason: The reason why the configuration read-only mode is enabled. The `modification_protection_reason` takes effect only when `modification_protection_status` is set to `ConsoleProtection`.
         :param pulumi.Input[_builtins.str] modification_protection_status: Specifies whether to enable the configuration read-only mode. Default value: `NonProtection`. Valid values:
                - `NonProtection`: Does not enable the configuration read-only mode. You cannot set the `modification_protection_reason`. If the `modification_protection_reason` is set, the value is cleared.
                - `ConsoleProtection`: Enables the configuration read-only mode. You can set the `modification_protection_reason`.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the NLB instance is deployed.
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the NLB instance is deployed.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the new resource group.
                You can log on to the [Resource Management console](https://resourcemanager.console.aliyun.com/resource-groups) to view resource group IDs.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_group_ids: The security group to which the network-based SLB instance belongs.
-        :param pulumi.Input[_builtins.str] status: Zone Status
+        :param pulumi.Input[_builtins.str] status: (String) Zone Status
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of labels.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC where the NLB instance is deployed.
         :param pulumi.Input[Sequence[pulumi.Input[Union['LoadBalancerZoneMappingArgs', 'LoadBalancerZoneMappingArgsDict', 'outputs.LoadBalancerZoneMapping']]]] zone_mappings: Available Area Configuration List. You must add at least two zones. You can add a maximum of 10 zones. See `zone_mappings` below.
@@ -1387,10 +1397,12 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="addressIpVersion")
     def address_ip_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The protocol version. Valid values:
+        The protocol version. Default value: `Ipv4`. Valid values:
 
-        - **ipv4:** IPv4. This is the default value.
-        - **DualStack:** dual stack.
+        - `Ipv4`: IPv4.
+        - `DualStack`: dual stack.
+
+        > **NOTE:** The value is case-insensitive, and lowercase `ipv4` is normalized to `Ipv4`.
         """
         return pulumi.get(self, "address_ip_version")
 
@@ -1428,7 +1440,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Resource creation time, using Greenwich Mean Time, formating' yyyy-MM-ddTHH:mm:ssZ '.
+        (String) Resource creation time, using Greenwich Mean Time, formatted as `yyyy-MM-ddTHH:mm:ssZ`.
         """
         return pulumi.get(self, "create_time")
 
@@ -1468,7 +1480,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="dnsName")
     def dns_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The domain name of the NLB instance.
+        (String) The domain name of the NLB instance.
         """
         return pulumi.get(self, "dns_name")
 
@@ -1486,7 +1498,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="loadBalancerBusinessStatus")
     def load_balancer_business_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The business status of the NLB instance.
+        (String) The business status of the NLB instance.
         """
         return pulumi.get(self, "load_balancer_business_status")
 
@@ -1503,7 +1515,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="loadBalancerType")
     def load_balancer_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the Server Load Balancer (SLB) instance. Set the value to `network`, which specifies NLB.
+        The type of the Server Load Balancer (SLB) instance. Valid values: `Network`, `Gateway`, `Inner`.
         """
         return pulumi.get(self, "load_balancer_type")
 
@@ -1537,7 +1549,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1545,7 +1557,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the NLB instance is deployed.
+        (String) The ID of the region where the NLB instance is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -1570,7 +1582,7 @@ class LoadBalancer(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Zone Status
+        (String) Zone Status
         """
         return pulumi.get(self, "status")
 

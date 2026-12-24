@@ -33,14 +33,33 @@ public final class ServiceCertificateState extends com.pulumi.resources.Resource
     }
 
     /**
-     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * (String, Available since v2.3.0) The global certificate identifier in the format of &#34;id+region&#34;, e.g. &#34;13781326-cn-hangzhou&#34;.
+     * 
+     */
+    @Import(name="certIdentifier")
+    private @Nullable Output<String> certIdentifier;
+
+    /**
+     * @return (String, Available since v2.3.0) The global certificate identifier in the format of &#34;id+region&#34;, e.g. &#34;13781326-cn-hangzhou&#34;.
+     * 
+     */
+    public Optional<Output<String>> certIdentifier() {
+        return Optional.ofNullable(this.certIdentifier);
+    }
+
+    /**
+     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     * 
+     * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
      * 
      */
     @Import(name="certificateName")
     private @Nullable Output<String> certificateName;
 
     /**
-     * @return A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * @return A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     * 
+     * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
      * 
      */
     public Optional<Output<String>> certificateName() {
@@ -110,14 +129,14 @@ public final class ServiceCertificateState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      * 
      */
     @Import(name="keyWoVersion")
     private @Nullable Output<Integer> keyWoVersion;
 
     /**
-     * @return The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * @return The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      * 
      */
     public Optional<Output<Integer>> keyWoVersion() {
@@ -230,6 +249,7 @@ public final class ServiceCertificateState extends com.pulumi.resources.Resource
 
     private ServiceCertificateState(ServiceCertificateState $) {
         this.cert = $.cert;
+        this.certIdentifier = $.certIdentifier;
         this.certificateName = $.certificateName;
         this.encryptCert = $.encryptCert;
         this.encryptPrivateKey = $.encryptPrivateKey;
@@ -284,7 +304,30 @@ public final class ServiceCertificateState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+         * @param certIdentifier (String, Available since v2.3.0) The global certificate identifier in the format of &#34;id+region&#34;, e.g. &#34;13781326-cn-hangzhou&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder certIdentifier(@Nullable Output<String> certIdentifier) {
+            $.certIdentifier = certIdentifier;
+            return this;
+        }
+
+        /**
+         * @param certIdentifier (String, Available since v2.3.0) The global certificate identifier in the format of &#34;id+region&#34;, e.g. &#34;13781326-cn-hangzhou&#34;.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder certIdentifier(String certIdentifier) {
+            return certIdentifier(Output.of(certIdentifier));
+        }
+
+        /**
+         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+         * 
+         * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
          * 
          * @return builder
          * 
@@ -295,7 +338,9 @@ public final class ServiceCertificateState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+         * @param certificateName A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+         * 
+         * &gt; **NOTE:** From version 1.260.1, `certificateName` can be modified.
          * 
          * @return builder
          * 
@@ -391,7 +436,7 @@ public final class ServiceCertificateState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
          * 
          * @return builder
          * 
@@ -402,7 +447,7 @@ public final class ServiceCertificateState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+         * @param keyWoVersion The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
          * 
          * @return builder
          * 

@@ -19,65 +19,90 @@ public final class GetInstancesInstance {
      * 
      */
     private String availabilityZone;
+    /**
+     * @return (String) The billing method of the instance.
+     * 
+     */
     private String chargeType;
     /**
-     * @return The connection string of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     private String connectionString;
     /**
-     * @return The number of CPU cores of the computing node. Unit: Core.
+     * @return (String) The number of CPU cores of the computing node. Unit: Core.
      * 
      */
     private String cpuCores;
     /**
-     * @return The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+     * @return (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
      * 
      */
     private String createTime;
+    /**
+     * @return (String) The time when the instance was created.
+     * 
+     */
     private String creationTime;
     /**
-     * @return The db instance category. Valid values: `HighAvailability`, `Basic`.
+     * @return (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
      * 
      */
     private String dbInstanceCategory;
     /**
-     * @return The db instance class.
+     * @return (String) The db instance class.
      * 
      */
     private String dbInstanceClass;
     /**
-     * @return The db instance id.
+     * @return (String) The db instance id.
      * 
      */
     private String dbInstanceId;
     /**
-     * @return The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+     * @return (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
      * 
      */
     private String dbInstanceMode;
+    /**
+     * @return (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
+     * 
+     */
+    private String dbInstanceNetType;
     /**
      * @return The description of the instance.
      * 
      */
     private String description;
     /**
-     * @return The database engine used by the instance.
+     * @return (String) The database engine used by the instance.
      * 
      */
     private String engine;
     /**
-     * @return The version of the database engine used by the instance.
+     * @return (String) The version of the database engine used by the instance.
      * 
      */
     private String engineVersion;
     /**
-     * @return The ID of the db Instance.
+     * @return (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+     * 
+     */
+    private String expireTime;
+    /**
+     * @return (String) The ID of the db Instance.
      * 
      */
     private String id;
     /**
-     * @return The network type of the instance.
+     * @return (String) The deployment type of the instance.
+     * 
+     */
+    private String instanceDeployType;
+    /**
+     * @return The network type of the instance. Supported values:
+     * - `VPC`: Virtual Private Cloud.
+     * - `Classic`: Classic network.
      * 
      */
     private String instanceNetworkType;
@@ -87,37 +112,47 @@ public final class GetInstancesInstance {
      */
     private List<GetInstancesInstanceIpWhitelist> ipWhitelists;
     /**
-     * @return The end time of the maintenance window for the instance.
+     * @return (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+     * 
+     */
+    private String lockMode;
+    /**
+     * @return (String) The reason why the instance is locked.
+     * 
+     */
+    private String lockReason;
+    /**
+     * @return (String) The end time of the maintenance window for the instance.
      * 
      */
     private String maintainEndTime;
     /**
-     * @return The start time of the maintenance window for the instance.
+     * @return (String) The start time of the maintenance window for the instance.
      * 
      */
     private String maintainStartTime;
     /**
-     * @return The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
+     * @return (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
      * 
      */
     private String masterNodeNum;
     /**
-     * @return The memory size of the compute node.
+     * @return (String) The memory size of the compute node.
      * 
      */
     private String memorySize;
     /**
-     * @return The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+     * @return (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     private String paymentType;
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     private String regionId;
     /**
-     * @return Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+     * @return (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
      * 
      */
     private String segNodeNum;
@@ -127,32 +162,32 @@ public final class GetInstancesInstance {
      */
     private String status;
     /**
-     * @return The storage capacity. Unit: GB. Value: `50` to `4000`.
+     * @return (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
      * 
      */
     private Integer storageSize;
     /**
-     * @return The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
+     * @return (String) The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
      * 
      */
     private String storageType;
     /**
-     * @return The tags of the instance.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The ID of the VPC。.
+     * @return (String) The ID of the VPC.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return Used to retrieve instances belong to specified `vswitch` resources.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     private String zoneId;
@@ -165,60 +200,75 @@ public final class GetInstancesInstance {
     public String availabilityZone() {
         return this.availabilityZone;
     }
+    /**
+     * @return (String) The billing method of the instance.
+     * 
+     */
     public String chargeType() {
         return this.chargeType;
     }
     /**
-     * @return The connection string of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return The number of CPU cores of the computing node. Unit: Core.
+     * @return (String) The number of CPU cores of the computing node. Unit: Core.
      * 
      */
     public String cpuCores() {
         return this.cpuCores;
     }
     /**
-     * @return The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+     * @return (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
+    /**
+     * @return (String) The time when the instance was created.
+     * 
+     */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return The db instance category. Valid values: `HighAvailability`, `Basic`.
+     * @return (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
      * 
      */
     public String dbInstanceCategory() {
         return this.dbInstanceCategory;
     }
     /**
-     * @return The db instance class.
+     * @return (String) The db instance class.
      * 
      */
     public String dbInstanceClass() {
         return this.dbInstanceClass;
     }
     /**
-     * @return The db instance id.
+     * @return (String) The db instance id.
      * 
      */
     public String dbInstanceId() {
         return this.dbInstanceId;
     }
     /**
-     * @return The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+     * @return (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
      * 
      */
     public String dbInstanceMode() {
         return this.dbInstanceMode;
+    }
+    /**
+     * @return (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
+     * 
+     */
+    public String dbInstanceNetType() {
+        return this.dbInstanceNetType;
     }
     /**
      * @return The description of the instance.
@@ -228,28 +278,44 @@ public final class GetInstancesInstance {
         return this.description;
     }
     /**
-     * @return The database engine used by the instance.
+     * @return (String) The database engine used by the instance.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The version of the database engine used by the instance.
+     * @return (String) The version of the database engine used by the instance.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The ID of the db Instance.
+     * @return (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+     * 
+     */
+    public String expireTime() {
+        return this.expireTime;
+    }
+    /**
+     * @return (String) The ID of the db Instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The network type of the instance.
+     * @return (String) The deployment type of the instance.
+     * 
+     */
+    public String instanceDeployType() {
+        return this.instanceDeployType;
+    }
+    /**
+     * @return The network type of the instance. Supported values:
+     * - `VPC`: Virtual Private Cloud.
+     * - `Classic`: Classic network.
      * 
      */
     public String instanceNetworkType() {
@@ -263,49 +329,63 @@ public final class GetInstancesInstance {
         return this.ipWhitelists;
     }
     /**
-     * @return The end time of the maintenance window for the instance.
+     * @return (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+     * 
+     */
+    public String lockMode() {
+        return this.lockMode;
+    }
+    /**
+     * @return (String) The reason why the instance is locked.
+     * 
+     */
+    public String lockReason() {
+        return this.lockReason;
+    }
+    /**
+     * @return (String) The end time of the maintenance window for the instance.
      * 
      */
     public String maintainEndTime() {
         return this.maintainEndTime;
     }
     /**
-     * @return The start time of the maintenance window for the instance.
+     * @return (String) The start time of the maintenance window for the instance.
      * 
      */
     public String maintainStartTime() {
         return this.maintainStartTime;
     }
     /**
-     * @return The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
+     * @return (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
      * 
      */
     public String masterNodeNum() {
         return this.masterNodeNum;
     }
     /**
-     * @return The memory size of the compute node.
+     * @return (String) The memory size of the compute node.
      * 
      */
     public String memorySize() {
         return this.memorySize;
     }
     /**
-     * @return The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+     * @return (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+     * @return (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
      * 
      */
     public String segNodeNum() {
@@ -319,42 +399,42 @@ public final class GetInstancesInstance {
         return this.status;
     }
     /**
-     * @return The storage capacity. Unit: GB. Value: `50` to `4000`.
+     * @return (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
      * 
      */
     public Integer storageSize() {
         return this.storageSize;
     }
     /**
-     * @return The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
+     * @return (String) The type of disks. Valid values: `cloudEssd`, `cloudEfficiency`.
      * 
      */
     public String storageType() {
         return this.storageType;
     }
     /**
-     * @return The tags of the instance.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The ID of the VPC。.
+     * @return (String) The ID of the VPC.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return Used to retrieve instances belong to specified `vswitch` resources.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID of the instance.
+     * @return (String) The zone ID of the instance.
      * 
      */
     public String zoneId() {
@@ -380,12 +460,17 @@ public final class GetInstancesInstance {
         private String dbInstanceClass;
         private String dbInstanceId;
         private String dbInstanceMode;
+        private String dbInstanceNetType;
         private String description;
         private String engine;
         private String engineVersion;
+        private String expireTime;
         private String id;
+        private String instanceDeployType;
         private String instanceNetworkType;
         private List<GetInstancesInstanceIpWhitelist> ipWhitelists;
+        private String lockMode;
+        private String lockReason;
         private String maintainEndTime;
         private String maintainStartTime;
         private String masterNodeNum;
@@ -413,12 +498,17 @@ public final class GetInstancesInstance {
     	      this.dbInstanceClass = defaults.dbInstanceClass;
     	      this.dbInstanceId = defaults.dbInstanceId;
     	      this.dbInstanceMode = defaults.dbInstanceMode;
+    	      this.dbInstanceNetType = defaults.dbInstanceNetType;
     	      this.description = defaults.description;
     	      this.engine = defaults.engine;
     	      this.engineVersion = defaults.engineVersion;
+    	      this.expireTime = defaults.expireTime;
     	      this.id = defaults.id;
+    	      this.instanceDeployType = defaults.instanceDeployType;
     	      this.instanceNetworkType = defaults.instanceNetworkType;
     	      this.ipWhitelists = defaults.ipWhitelists;
+    	      this.lockMode = defaults.lockMode;
+    	      this.lockReason = defaults.lockReason;
     	      this.maintainEndTime = defaults.maintainEndTime;
     	      this.maintainStartTime = defaults.maintainStartTime;
     	      this.masterNodeNum = defaults.masterNodeNum;
@@ -516,6 +606,14 @@ public final class GetInstancesInstance {
             return this;
         }
         @CustomType.Setter
+        public Builder dbInstanceNetType(String dbInstanceNetType) {
+            if (dbInstanceNetType == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "dbInstanceNetType");
+            }
+            this.dbInstanceNetType = dbInstanceNetType;
+            return this;
+        }
+        @CustomType.Setter
         public Builder description(String description) {
             if (description == null) {
               throw new MissingRequiredPropertyException("GetInstancesInstance", "description");
@@ -540,11 +638,27 @@ public final class GetInstancesInstance {
             return this;
         }
         @CustomType.Setter
+        public Builder expireTime(String expireTime) {
+            if (expireTime == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "expireTime");
+            }
+            this.expireTime = expireTime;
+            return this;
+        }
+        @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
               throw new MissingRequiredPropertyException("GetInstancesInstance", "id");
             }
             this.id = id;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder instanceDeployType(String instanceDeployType) {
+            if (instanceDeployType == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "instanceDeployType");
+            }
+            this.instanceDeployType = instanceDeployType;
             return this;
         }
         @CustomType.Setter
@@ -565,6 +679,22 @@ public final class GetInstancesInstance {
         }
         public Builder ipWhitelists(GetInstancesInstanceIpWhitelist... ipWhitelists) {
             return ipWhitelists(List.of(ipWhitelists));
+        }
+        @CustomType.Setter
+        public Builder lockMode(String lockMode) {
+            if (lockMode == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "lockMode");
+            }
+            this.lockMode = lockMode;
+            return this;
+        }
+        @CustomType.Setter
+        public Builder lockReason(String lockReason) {
+            if (lockReason == null) {
+              throw new MissingRequiredPropertyException("GetInstancesInstance", "lockReason");
+            }
+            this.lockReason = lockReason;
+            return this;
         }
         @CustomType.Setter
         public Builder maintainEndTime(String maintainEndTime) {
@@ -690,12 +820,17 @@ public final class GetInstancesInstance {
             _resultValue.dbInstanceClass = dbInstanceClass;
             _resultValue.dbInstanceId = dbInstanceId;
             _resultValue.dbInstanceMode = dbInstanceMode;
+            _resultValue.dbInstanceNetType = dbInstanceNetType;
             _resultValue.description = description;
             _resultValue.engine = engine;
             _resultValue.engineVersion = engineVersion;
+            _resultValue.expireTime = expireTime;
             _resultValue.id = id;
+            _resultValue.instanceDeployType = instanceDeployType;
             _resultValue.instanceNetworkType = instanceNetworkType;
             _resultValue.ipWhitelists = ipWhitelists;
+            _resultValue.lockMode = lockMode;
+            _resultValue.lockReason = lockReason;
             _resultValue.maintainEndTime = maintainEndTime;
             _resultValue.maintainStartTime = maintainStartTime;
             _resultValue.masterNodeNum = masterNodeNum;

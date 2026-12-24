@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Sls.Outputs
     public sealed class GetIndexsIndexResult
     {
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Field index
+        /// (String) Field index
         /// </summary>
         public readonly string Keys;
         /// <summary>
         /// Full-text index
         /// </summary>
-        public readonly Outputs.GetIndexsIndexLineResult Line;
+        public readonly ImmutableArray<Outputs.GetIndexsIndexLineResult> Lines;
         /// <summary>
-        /// The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
+        /// (List) The blacklist of the cluster fields of log clustering is filtered only when log clustering is enabled.
         /// </summary>
         public readonly ImmutableArray<string> LogReduceBlackLists;
         /// <summary>
-        /// The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
+        /// (List) The whitelist of the cluster fields for log clustering. This filter is valid only when log clustering is enabled.
         /// </summary>
         public readonly ImmutableArray<string> LogReduceWhiteLists;
         /// <summary>
-        /// Maximum length of statistical field
+        /// (Int) Maximum length of statistical field
         /// </summary>
         public readonly int MaxTextLen;
         /// <summary>
-        /// Log index storage time
+        /// (Int) Log index storage time
         /// </summary>
         public readonly int Ttl;
 
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
 
             string keys,
 
-            Outputs.GetIndexsIndexLineResult line,
+            ImmutableArray<Outputs.GetIndexsIndexLineResult> lines,
 
             ImmutableArray<string> logReduceBlackLists,
 
@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.Sls.Outputs
         {
             Id = id;
             Keys = keys;
-            Line = line;
+            Lines = lines;
             LogReduceBlackLists = logReduceBlackLists;
             LogReduceWhiteLists = logReduceWhiteLists;
             MaxTextLen = maxTextLen;

@@ -85,10 +85,10 @@ class _EnvServiceMonitorState:
 
         :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
-        :param pulumi.Input[_builtins.str] env_service_monitor_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] env_service_monitor_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] namespace: The namespace where the resource is located.
-        :param pulumi.Input[_builtins.str] status: Status: run, stop.
+        :param pulumi.Input[_builtins.str] namespace: (String) The namespace where the resource is located.
+        :param pulumi.Input[_builtins.str] status: (String) Status: run, stop.
         """
         if aliyun_lang is not None:
             pulumi.set(__self__, "aliyun_lang", aliyun_lang)
@@ -131,7 +131,7 @@ class _EnvServiceMonitorState:
     @pulumi.getter(name="envServiceMonitorName")
     def env_service_monitor_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "env_service_monitor_name")
 
@@ -155,7 +155,7 @@ class _EnvServiceMonitorState:
     @pulumi.getter
     def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The namespace where the resource is located.
+        (String) The namespace where the resource is located.
         """
         return pulumi.get(self, "namespace")
 
@@ -167,7 +167,7 @@ class _EnvServiceMonitorState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status: run, stop.
+        (String) Status: run, stop.
         """
         return pulumi.get(self, "status")
 
@@ -500,10 +500,10 @@ class EnvServiceMonitor(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] aliyun_lang: Language environment, default is Chinese zh | en.
         :param pulumi.Input[_builtins.str] config_yaml: Yaml configuration string.
-        :param pulumi.Input[_builtins.str] env_service_monitor_name: The name of the resource.
+        :param pulumi.Input[_builtins.str] env_service_monitor_name: (String) The name of the resource.
         :param pulumi.Input[_builtins.str] environment_id: Environment id.
-        :param pulumi.Input[_builtins.str] namespace: The namespace where the resource is located.
-        :param pulumi.Input[_builtins.str] status: Status: run, stop.
+        :param pulumi.Input[_builtins.str] namespace: (String) The namespace where the resource is located.
+        :param pulumi.Input[_builtins.str] status: (String) Status: run, stop.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -555,7 +555,7 @@ class EnvServiceMonitor(pulumi.CustomResource):
     @pulumi.getter(name="envServiceMonitorName")
     def env_service_monitor_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "env_service_monitor_name")
 
@@ -571,7 +571,7 @@ class EnvServiceMonitor(pulumi.CustomResource):
     @pulumi.getter
     def namespace(self) -> pulumi.Output[_builtins.str]:
         """
-        The namespace where the resource is located.
+        (String) The namespace where the resource is located.
         """
         return pulumi.get(self, "namespace")
 
@@ -579,7 +579,7 @@ class EnvServiceMonitor(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status: run, stop.
+        (String) Status: run, stop.
         """
         return pulumi.get(self, "status")
 

@@ -19,7 +19,7 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
 
     /**
      * If instances of scaling group are attached/removed from backend server when
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      * 
      */
     @Import(name="forceAttach")
@@ -27,7 +27,7 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
 
     /**
      * @return If instances of scaling group are attached/removed from backend server when
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      * 
      */
     public Optional<Output<Boolean>> forceAttach() {
@@ -80,7 +80,8 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The type of server group N. Valid values: ALB, NLB, GWLB.
+     * The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+     * 
      * &gt; **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
      * 
      */
@@ -88,7 +89,8 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of server group N. Valid values: ALB, NLB, GWLB.
+     * @return The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+     * 
      * &gt; **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
      * 
      */
@@ -142,7 +144,7 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
 
         /**
          * @param forceAttach If instances of scaling group are attached/removed from backend server when
-         * server group from scaling group. Default to false.
+         * server group from scaling group. Default to `false`.
          * 
          * @return builder
          * 
@@ -154,7 +156,7 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
 
         /**
          * @param forceAttach If instances of scaling group are attached/removed from backend server when
-         * server group from scaling group. Default to false.
+         * server group from scaling group. Default to `false`.
          * 
          * @return builder
          * 
@@ -227,7 +229,8 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type The type of server group N. Valid values: ALB, NLB, GWLB.
+         * @param type The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+         * 
          * &gt; **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
          * 
          * @return builder
@@ -239,7 +242,8 @@ public final class ServerGroupAttachmentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param type The type of server group N. Valid values: ALB, NLB, GWLB.
+         * @param type The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+         * 
          * &gt; **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
          * 
          * @return builder

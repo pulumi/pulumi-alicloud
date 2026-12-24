@@ -80,13 +80,13 @@ type GetTlsInspectCaCertificatesArgs struct {
 
 // A collection of values returned by getTlsInspectCaCertificates.
 type GetTlsInspectCaCertificatesResult struct {
-	// CA certificate ID
+	// (String) CA certificate ID
 	CaCertId *string `pulumi:"caCertId"`
-	// A list of Tls Inspect Ca Certificate Entries. Each element contains the following attributes:
+	// A list of Tls Inspect Ca Certificate Entries.
 	Certificates []GetTlsInspectCaCertificatesCertificate `pulumi:"certificates"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Tls Inspect Ca Certificate IDs.
+	// (List) A list of Tls Inspect Ca Certificate IDs.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
 	PageNumber *int     `pulumi:"pageNumber"`
@@ -131,12 +131,12 @@ func (o GetTlsInspectCaCertificatesResultOutput) ToGetTlsInspectCaCertificatesRe
 	return o
 }
 
-// CA certificate ID
+// (String) CA certificate ID
 func (o GetTlsInspectCaCertificatesResultOutput) CaCertId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTlsInspectCaCertificatesResult) *string { return v.CaCertId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Tls Inspect Ca Certificate Entries. Each element contains the following attributes:
+// A list of Tls Inspect Ca Certificate Entries.
 func (o GetTlsInspectCaCertificatesResultOutput) Certificates() GetTlsInspectCaCertificatesCertificateArrayOutput {
 	return o.ApplyT(func(v GetTlsInspectCaCertificatesResult) []GetTlsInspectCaCertificatesCertificate {
 		return v.Certificates
@@ -148,7 +148,7 @@ func (o GetTlsInspectCaCertificatesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTlsInspectCaCertificatesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Tls Inspect Ca Certificate IDs.
+// (List) A list of Tls Inspect Ca Certificate IDs.
 func (o GetTlsInspectCaCertificatesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTlsInspectCaCertificatesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

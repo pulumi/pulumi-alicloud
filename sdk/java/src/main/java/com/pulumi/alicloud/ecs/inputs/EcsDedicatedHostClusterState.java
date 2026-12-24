@@ -63,6 +63,21 @@ public final class EcsDedicatedHostClusterState extends com.pulumi.resources.Res
     }
 
     /**
+     * (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+     * 
+     */
+    @Import(name="resourceGroupId")
+    private @Nullable Output<String> resourceGroupId;
+
+    /**
+     * @return (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+     * 
+     */
+    public Optional<Output<String>> resourceGroupId() {
+        return Optional.ofNullable(this.resourceGroupId);
+    }
+
+    /**
      * A mapping of tags to assign to the resource.
      * 
      */
@@ -98,6 +113,7 @@ public final class EcsDedicatedHostClusterState extends com.pulumi.resources.Res
         this.dedicatedHostClusterName = $.dedicatedHostClusterName;
         this.description = $.description;
         this.dryRun = $.dryRun;
+        this.resourceGroupId = $.resourceGroupId;
         this.tags = $.tags;
         this.zoneId = $.zoneId;
     }
@@ -181,6 +197,27 @@ public final class EcsDedicatedHostClusterState extends com.pulumi.resources.Res
          */
         public Builder dryRun(Boolean dryRun) {
             return dryRun(Output.of(dryRun));
+        }
+
+        /**
+         * @param resourceGroupId (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(@Nullable Output<String> resourceGroupId) {
+            $.resourceGroupId = resourceGroupId;
+            return this;
+        }
+
+        /**
+         * @param resourceGroupId (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder resourceGroupId(String resourceGroupId) {
+            return resourceGroupId(Output.of(resourceGroupId));
         }
 
         /**

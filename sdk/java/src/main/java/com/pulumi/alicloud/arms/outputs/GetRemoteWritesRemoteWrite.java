@@ -16,17 +16,17 @@ public final class GetRemoteWritesRemoteWrite {
      */
     private String clusterId;
     /**
-     * @return The ID of the Remote Write. It formats as `&lt;cluster_id&gt;:&lt;remote_write_name&gt;`.
+     * @return (String) The ID of the Remote Write. It formats as `&lt;cluster_id&gt;:&lt;remote_write_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The name of the Remote Write configuration item.
+     * @return (String) The name of the Remote Write configuration item.
      * 
      */
     private String remoteWriteName;
     /**
-     * @return The details of the Remote Write configuration item. The value is in the YAML format.
+     * @return (String) The details of the Remote Write configuration item. The value is in the YAML format.
      * 
      */
     private String remoteWriteYaml;
@@ -40,21 +40,21 @@ public final class GetRemoteWritesRemoteWrite {
         return this.clusterId;
     }
     /**
-     * @return The ID of the Remote Write. It formats as `&lt;cluster_id&gt;:&lt;remote_write_name&gt;`.
+     * @return (String) The ID of the Remote Write. It formats as `&lt;cluster_id&gt;:&lt;remote_write_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the Remote Write configuration item.
+     * @return (String) The name of the Remote Write configuration item.
      * 
      */
     public String remoteWriteName() {
         return this.remoteWriteName;
     }
     /**
-     * @return The details of the Remote Write configuration item. The value is in the YAML format.
+     * @return (String) The details of the Remote Write configuration item. The value is in the YAML format.
      * 
      */
     public String remoteWriteYaml() {

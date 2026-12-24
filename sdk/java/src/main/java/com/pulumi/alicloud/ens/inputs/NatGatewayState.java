@@ -16,14 +16,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     public static final NatGatewayState Empty = new NatGatewayState();
 
     /**
-     * Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+     * (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +46,28 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * NAT specifications. Value: `enat.default`.
+     * NAT specifications. Supported values:
+     * - `enat.default`: Default NAT specification.
+     * - `enat.s1.small`: NAT s1.small specification.
+     * - `enat.s1.medium`: NAT s1.medium specification.
+     * - `enat.s2.small`: NAT s2.small specification.
+     * - `enat.s2.medium`: NAT s2.medium specification.
+     * 
+     * Default value: `enat.default`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return NAT specifications. Value: `enat.default`.
+     * @return NAT specifications. Supported values:
+     * - `enat.default`: Default NAT specification.
+     * - `enat.s1.small`: NAT s1.small specification.
+     * - `enat.s1.medium`: NAT s1.medium specification.
+     * - `enat.s2.small`: NAT s2.small specification.
+     * - `enat.s2.medium`: NAT s2.medium specification.
+     * 
+     * Default value: `enat.default`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -61,14 +75,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with &#39;http:// &#39;or &#39;https.
+     * The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
      * 
      */
     @Import(name="natName")
     private @Nullable Output<String> natName;
 
     /**
-     * @return The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with &#39;http:// &#39;or &#39;https.
+     * @return The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> natName() {
@@ -135,7 +149,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+         * @param createTime (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
          * 
          * @return builder
          * 
@@ -146,7 +160,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
+         * @param createTime (String) Creation time. UTC time, in the format of YYYY-MM-DDThh:mm:ssZ.
          * 
          * @return builder
          * 
@@ -177,7 +191,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType NAT specifications. Value: `enat.default`.
+         * @param instanceType NAT specifications. Supported values:
+         * - `enat.default`: Default NAT specification.
+         * - `enat.s1.small`: NAT s1.small specification.
+         * - `enat.s1.medium`: NAT s1.medium specification.
+         * - `enat.s2.small`: NAT s2.small specification.
+         * - `enat.s2.medium`: NAT s2.medium specification.
+         * 
+         * Default value: `enat.default`.
          * 
          * @return builder
          * 
@@ -188,7 +209,14 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceType NAT specifications. Value: `enat.default`.
+         * @param instanceType NAT specifications. Supported values:
+         * - `enat.default`: Default NAT specification.
+         * - `enat.s1.small`: NAT s1.small specification.
+         * - `enat.s1.medium`: NAT s1.medium specification.
+         * - `enat.s2.small`: NAT s2.small specification.
+         * - `enat.s2.medium`: NAT s2.medium specification.
+         * 
+         * Default value: `enat.default`.
          * 
          * @return builder
          * 
@@ -198,7 +226,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param natName The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with &#39;http:// &#39;or &#39;https.
+         * @param natName The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -209,7 +237,7 @@ public final class NatGatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param natName The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with &#39;http:// &#39;or &#39;https.
+         * @param natName The name of the NAT gateway. The length is 1 to 128 characters, but it cannot start with `http://` or `https`.
          * 
          * @return builder
          * 

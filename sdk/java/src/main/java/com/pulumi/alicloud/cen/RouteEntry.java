@@ -150,20 +150,12 @@ public class RouteEntry extends com.pulumi.resources.CustomResource {
     /**
      * The destination CIDR block of the route entry to publish.
      * 
-     * -&gt;**NOTE:** The &#34;alicloudCenInstanceRouteEntries&#34; resource depends on the related &#34;alicloud.cen.InstanceAttachment&#34; resource.
-     * 
-     * -&gt;**NOTE:** The &#34;alicloud.cen.InstanceAttachment&#34; resource should depend on the related &#34;alicloud.vpc.Switch&#34; resource.
-     * 
      */
     @Export(name="cidrBlock", refs={String.class}, tree="[0]")
     private Output<String> cidrBlock;
 
     /**
      * @return The destination CIDR block of the route entry to publish.
-     * 
-     * -&gt;**NOTE:** The &#34;alicloudCenInstanceRouteEntries&#34; resource depends on the related &#34;alicloud.cen.InstanceAttachment&#34; resource.
-     * 
-     * -&gt;**NOTE:** The &#34;alicloud.cen.InstanceAttachment&#34; resource should depend on the related &#34;alicloud.vpc.Switch&#34; resource.
      * 
      */
     public Output<String> cidrBlock() {

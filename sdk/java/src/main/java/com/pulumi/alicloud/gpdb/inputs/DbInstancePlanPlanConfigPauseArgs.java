@@ -46,14 +46,14 @@ public final class DbInstancePlanPlanConfigPauseArgs extends com.pulumi.resource
     }
 
     /**
-     * (Available since v1.231.0) The status of the plan task.
+     * (String, Available since v1.231.0) The status of the plan task.
      * 
      */
     @Import(name="planTaskStatus")
     private @Nullable Output<String> planTaskStatus;
 
     /**
-     * @return (Available since v1.231.0) The status of the plan task.
+     * @return (String, Available since v1.231.0) The status of the plan task.
      * 
      */
     public Optional<Output<String>> planTaskStatus() {
@@ -129,7 +129,7 @@ public final class DbInstancePlanPlanConfigPauseArgs extends com.pulumi.resource
         }
 
         /**
-         * @param planTaskStatus (Available since v1.231.0) The status of the plan task.
+         * @param planTaskStatus (String, Available since v1.231.0) The status of the plan task.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class DbInstancePlanPlanConfigPauseArgs extends com.pulumi.resource
         }
 
         /**
-         * @param planTaskStatus (Available since v1.231.0) The status of the plan task.
+         * @param planTaskStatus (String, Available since v1.231.0) The status of the plan task.
          * 
          * @return builder
          * 

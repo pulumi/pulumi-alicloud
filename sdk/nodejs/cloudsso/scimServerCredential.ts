@@ -80,11 +80,11 @@ export class ScimServerCredential extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.245.0) The time when the SCIM credential was created.
+     * (String, Available since v1.245.0) The time when the SCIM credential was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The ID of the SCIM credential.
+     * (String) The ID of the SCIM credential.
      */
     declare public /*out*/ readonly credentialId: pulumi.Output<string>;
     /**
@@ -92,7 +92,7 @@ export class ScimServerCredential extends pulumi.CustomResource {
      */
     declare public readonly credentialSecretFile: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.245.0) The type of the SCIM credential.
+     * (String, Available since v1.245.0) The type of the SCIM credential.
      */
     declare public /*out*/ readonly credentialType: pulumi.Output<string>;
     /**
@@ -100,7 +100,7 @@ export class ScimServerCredential extends pulumi.CustomResource {
      */
     declare public readonly directoryId: pulumi.Output<string>;
     /**
-     * (Available since v1.245.0) The time when the SCIM credential expires.
+     * (String, Available since v1.245.0) The time when the SCIM credential expires.
      */
     declare public /*out*/ readonly expireTime: pulumi.Output<string>;
     /**
@@ -151,11 +151,11 @@ export class ScimServerCredential extends pulumi.CustomResource {
  */
 export interface ScimServerCredentialState {
     /**
-     * (Available since v1.245.0) The time when the SCIM credential was created.
+     * (String, Available since v1.245.0) The time when the SCIM credential was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the SCIM credential.
+     * (String) The ID of the SCIM credential.
      */
     credentialId?: pulumi.Input<string | undefined>;
     /**
@@ -163,7 +163,7 @@ export interface ScimServerCredentialState {
      */
     credentialSecretFile?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.245.0) The type of the SCIM credential.
+     * (String, Available since v1.245.0) The type of the SCIM credential.
      */
     credentialType?: pulumi.Input<string | undefined>;
     /**
@@ -171,7 +171,7 @@ export interface ScimServerCredentialState {
      */
     directoryId?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.245.0) The time when the SCIM credential expires.
+     * (String, Available since v1.245.0) The time when the SCIM credential expires.
      */
     expireTime?: pulumi.Input<string | undefined>;
     /**

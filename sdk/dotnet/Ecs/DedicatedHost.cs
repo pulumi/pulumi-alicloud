@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// &gt; **NOTE:** Available since v1.91.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `PrePaid` instance fails with an error since v2.1.0. To destroy it, convert the instance to `PostPaid` by setting `PaymentType = "PostPaid"` and re-applying, or unsubscribe it in the Alibaba Cloud console. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -68,6 +70,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// });
     /// ```
+    /// 
     /// ### Deleting alicloud.ecs.DedicatedHost or removing it from your configuration
     /// 
     /// The alicloud.ecs.DedicatedHost resource allows you to manage PaymentType = "PrePaid" dedicated host, but Terraform cannot destroy it.
@@ -89,7 +92,7 @@ namespace Pulumi.AliCloud.Ecs
     public partial class DedicatedHost : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        /// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         /// </summary>
         [Output("actionOnMaintenance")]
         public Output<string?> ActionOnMaintenance { get; private set; } = null!;
@@ -173,7 +176,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<int?> MinQuantity { get; private set; } = null!;
 
         /// <summary>
-        /// dedicated host network parameters. contains the following attributes:
+        /// Dedicated host network parameters. See `NetworkAttributes` below.
         /// </summary>
         [Output("networkAttributes")]
         public Output<ImmutableArray<Outputs.DedicatedHostNetworkAttribute>> NetworkAttributes { get; private set; } = null!;
@@ -197,7 +200,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> SaleCycle { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the dedicated host.
+        /// (String) The status of the dedicated host.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -261,7 +264,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class DedicatedHostArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        /// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         /// </summary>
         [Input("actionOnMaintenance")]
         public Input<string>? ActionOnMaintenance { get; set; }
@@ -348,7 +351,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<Inputs.DedicatedHostNetworkAttributeArgs>? _networkAttributes;
 
         /// <summary>
-        /// dedicated host network parameters. contains the following attributes:
+        /// Dedicated host network parameters. See `NetworkAttributes` below.
         /// </summary>
         public InputList<Inputs.DedicatedHostNetworkAttributeArgs> NetworkAttributes
         {
@@ -401,7 +404,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class DedicatedHostState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`.
+        /// The policy used to migrate the instances from the dedicated host when the dedicated host fails or needs to be repaired online. Valid values: `Migrate`, `Stop`. Default Value: `Stop`.
         /// </summary>
         [Input("actionOnMaintenance")]
         public Input<string>? ActionOnMaintenance { get; set; }
@@ -488,7 +491,7 @@ namespace Pulumi.AliCloud.Ecs
         private InputList<Inputs.DedicatedHostNetworkAttributeGetArgs>? _networkAttributes;
 
         /// <summary>
-        /// dedicated host network parameters. contains the following attributes:
+        /// Dedicated host network parameters. See `NetworkAttributes` below.
         /// </summary>
         public InputList<Inputs.DedicatedHostNetworkAttributeGetArgs> NetworkAttributes
         {
@@ -515,7 +518,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SaleCycle { get; set; }
 
         /// <summary>
-        /// The status of the dedicated host.
+        /// (String) The status of the dedicated host.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

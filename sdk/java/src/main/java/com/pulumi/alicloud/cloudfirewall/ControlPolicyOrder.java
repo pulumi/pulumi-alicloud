@@ -116,16 +116,22 @@ public class ControlPolicyOrder extends com.pulumi.resources.CustomResource {
         return this.direction;
     }
     /**
-     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+     * The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+     * 
      * &gt; **NOTE:** From version 1.227.1, `order` must be set.
+     * 
+     * &gt; **NOTE:** The value of `-1` indicates the lowest priority.
      * 
      */
     @Export(name="order", refs={Integer.class}, tree="[0]")
     private Output<Integer> order;
 
     /**
-     * @return The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority. **NOTE:** The value of `-1` indicates the lowest priority.
+     * @return The priority of the access control policy. The priority value starts from 1. A small priority value indicates a high priority.
+     * 
      * &gt; **NOTE:** From version 1.227.1, `order` must be set.
+     * 
+     * &gt; **NOTE:** The value of `-1` indicates the lowest priority.
      * 
      */
     public Output<Integer> order() {

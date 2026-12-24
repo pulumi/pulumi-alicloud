@@ -121,35 +121,36 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
     }
 
     /**
-     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
      */
     declare public readonly addons: pulumi.Output<outputs.cs.ServerlessKubernetesAddon[] | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      *
      * @deprecated Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      */
     declare public readonly clientCert: pulumi.Output<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      *
      * @deprecated Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      */
     declare public readonly clientKey: pulumi.Output<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      *
      * @deprecated Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      */
     declare public readonly clusterCaCert: pulumi.Output<string | undefined>;
     /**
      * The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-     * - ack.standard: Standard serverless clusters.
-     * - ack.pro.small: Professional serverless clusters.
+     * - `ack.standard`: Standard serverless clusters.
+     * - `ack.pro.small`: Professional serverless clusters.
      */
     declare public readonly clusterSpec: pulumi.Output<string>;
     /**
      * Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+     *
      * > **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
      */
     declare public readonly customSan: pulumi.Output<string | undefined>;
@@ -158,14 +159,13 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
      */
     declare public readonly deleteOptions: pulumi.Output<outputs.cs.ServerlessKubernetesDeleteOption[] | undefined>;
     /**
-     * Whether enable the deletion protection or not.
-     * - true: Enable deletion protection.
-     * - false: Disable deletion protection.
+     * Whether enable the deletion protection or not. Default Value: `false`.
      */
     declare public readonly deletionProtection: pulumi.Output<boolean | undefined>;
     /**
      * Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-     * > **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     *
+     * > **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      */
     declare public readonly disableEncryption: pulumi.Output<boolean>;
     /**
@@ -174,27 +174,28 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
     declare public readonly enableRrsa: pulumi.Output<boolean | undefined>;
     /**
      * The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-     * > **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     *
+     * > **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      */
     declare public readonly encryptionProviderKey: pulumi.Output<string | undefined>;
     /**
-     * Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+     * Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
      */
     declare public readonly endpointPublicAccessEnabled: pulumi.Output<boolean | undefined>;
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     declare public readonly kubeConfig: pulumi.Output<string | undefined>;
     /**
-     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      *
      * @deprecated Field 'load_balancer_spec' has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.
      */
     declare public readonly loadBalancerSpec: pulumi.Output<string>;
     /**
-     * Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+     * Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
      *
      * @deprecated Field 'logging_type' has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.
      */
@@ -208,7 +209,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      */
     declare public readonly namePrefix: pulumi.Output<string | undefined>;
     /**
@@ -218,11 +219,11 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
     /**
      * The cluster automatic operation policy. See `operationPolicy` below.
      *
-     * *Removed params*
+     * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
      */
     declare public readonly operationPolicy: pulumi.Output<outputs.cs.ServerlessKubernetesOperationPolicy>;
     /**
-     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
      *
      * @deprecated Field 'private_zone' has been deprecated from provider version 1.123.1. New field 'service_discovery_types' replace it.
      */
@@ -238,7 +239,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
     /**
      * Nested attribute containing RRSA related data for your cluster.
      */
-    declare public /*out*/ readonly rrsaMetadata: pulumi.Output<outputs.cs.ServerlessKubernetesRrsaMetadata>;
+    declare public /*out*/ readonly rrsaMetadatas: pulumi.Output<outputs.cs.ServerlessKubernetesRrsaMetadata[]>;
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
      */
@@ -248,7 +249,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
      */
     declare public readonly serviceCidr: pulumi.Output<string | undefined>;
     /**
-     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
      */
     declare public readonly serviceDiscoveryTypes: pulumi.Output<string[] | undefined>;
     /**
@@ -266,19 +267,19 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
      */
     declare public readonly timeZone: pulumi.Output<string>;
     /**
-     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      */
     declare public readonly version: pulumi.Output<string>;
     /**
-     * The vpc where new kubernetes cluster will be located. Specify one vpc's id, if it is not specified, a new VPC will be built.
+     * The vpc where new kubernetes cluster will be located. Specify one vpc's id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
      */
     declare public readonly vpcId: pulumi.Output<string>;
     /**
-     * The vswitches where new kubernetes cluster will be located.
+     * The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
      */
     declare public readonly vswitchIds: pulumi.Output<string[]>;
     /**
-     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
      */
     declare public readonly zoneId: pulumi.Output<string | undefined>;
 
@@ -318,7 +319,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
             resourceInputs["privateZone"] = state?.privateZone;
             resourceInputs["resourceGroupId"] = state?.resourceGroupId;
             resourceInputs["retainResources"] = state?.retainResources;
-            resourceInputs["rrsaMetadata"] = state?.rrsaMetadata;
+            resourceInputs["rrsaMetadatas"] = state?.rrsaMetadatas;
             resourceInputs["securityGroupId"] = state?.securityGroupId;
             resourceInputs["serviceCidr"] = state?.serviceCidr;
             resourceInputs["serviceDiscoveryTypes"] = state?.serviceDiscoveryTypes;
@@ -364,7 +365,7 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
             resourceInputs["vpcId"] = args?.vpcId;
             resourceInputs["vswitchIds"] = args?.vswitchIds;
             resourceInputs["zoneId"] = args?.zoneId;
-            resourceInputs["rrsaMetadata"] = undefined /*out*/;
+            resourceInputs["rrsaMetadatas"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(ServerlessKubernetes.__pulumiType, name, resourceInputs, opts);
@@ -376,35 +377,36 @@ export class ServerlessKubernetes extends pulumi.CustomResource {
  */
 export interface ServerlessKubernetesState {
     /**
-     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
      */
     addons?: pulumi.Input<pulumi.Input<inputs.cs.ServerlessKubernetesAddon>[] | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      *
      * @deprecated Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      */
     clientCert?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      *
      * @deprecated Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      */
     clientKey?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      *
      * @deprecated Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      */
     clusterCaCert?: pulumi.Input<string | undefined>;
     /**
      * The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-     * - ack.standard: Standard serverless clusters.
-     * - ack.pro.small: Professional serverless clusters.
+     * - `ack.standard`: Standard serverless clusters.
+     * - `ack.pro.small`: Professional serverless clusters.
      */
     clusterSpec?: pulumi.Input<string | undefined>;
     /**
      * Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+     *
      * > **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
      */
     customSan?: pulumi.Input<string | undefined>;
@@ -413,14 +415,13 @@ export interface ServerlessKubernetesState {
      */
     deleteOptions?: pulumi.Input<pulumi.Input<inputs.cs.ServerlessKubernetesDeleteOption>[] | undefined>;
     /**
-     * Whether enable the deletion protection or not.
-     * - true: Enable deletion protection.
-     * - false: Disable deletion protection.
+     * Whether enable the deletion protection or not. Default Value: `false`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
      * Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-     * > **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     *
+     * > **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      */
     disableEncryption?: pulumi.Input<boolean | undefined>;
     /**
@@ -429,27 +430,28 @@ export interface ServerlessKubernetesState {
     enableRrsa?: pulumi.Input<boolean | undefined>;
     /**
      * The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-     * > **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     *
+     * > **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      */
     encryptionProviderKey?: pulumi.Input<string | undefined>;
     /**
-     * Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+     * Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
      */
     endpointPublicAccessEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     kubeConfig?: pulumi.Input<string | undefined>;
     /**
-     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      *
      * @deprecated Field 'load_balancer_spec' has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.
      */
     loadBalancerSpec?: pulumi.Input<string | undefined>;
     /**
-     * Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+     * Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
      *
      * @deprecated Field 'logging_type' has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.
      */
@@ -463,7 +465,7 @@ export interface ServerlessKubernetesState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
@@ -473,11 +475,11 @@ export interface ServerlessKubernetesState {
     /**
      * The cluster automatic operation policy. See `operationPolicy` below.
      *
-     * *Removed params*
+     * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
      */
     operationPolicy?: pulumi.Input<inputs.cs.ServerlessKubernetesOperationPolicy | undefined>;
     /**
-     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
      *
      * @deprecated Field 'private_zone' has been deprecated from provider version 1.123.1. New field 'service_discovery_types' replace it.
      */
@@ -493,7 +495,7 @@ export interface ServerlessKubernetesState {
     /**
      * Nested attribute containing RRSA related data for your cluster.
      */
-    rrsaMetadata?: pulumi.Input<inputs.cs.ServerlessKubernetesRrsaMetadata | undefined>;
+    rrsaMetadatas?: pulumi.Input<pulumi.Input<inputs.cs.ServerlessKubernetesRrsaMetadata>[] | undefined>;
     /**
      * The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
      */
@@ -503,7 +505,7 @@ export interface ServerlessKubernetesState {
      */
     serviceCidr?: pulumi.Input<string | undefined>;
     /**
-     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
      */
     serviceDiscoveryTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -521,19 +523,19 @@ export interface ServerlessKubernetesState {
      */
     timeZone?: pulumi.Input<string | undefined>;
     /**
-     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      */
     version?: pulumi.Input<string | undefined>;
     /**
-     * The vpc where new kubernetes cluster will be located. Specify one vpc's id, if it is not specified, a new VPC will be built.
+     * The vpc where new kubernetes cluster will be located. Specify one vpc's id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The vswitches where new kubernetes cluster will be located.
+     * The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
      */
     vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }
@@ -543,35 +545,36 @@ export interface ServerlessKubernetesState {
  */
 export interface ServerlessKubernetesArgs {
     /**
-     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
+     * You can specific network plugin, log component, ingress component and so on. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created. **Note: The parameter is immutable after resource creation.**
      */
     addons?: pulumi.Input<pulumi.Input<inputs.cs.ServerlessKubernetesAddon>[] | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      *
      * @deprecated Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      */
     clientCert?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      *
      * @deprecated Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      */
     clientKey?: pulumi.Input<string | undefined>;
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      *
      * @deprecated Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      */
     clusterCaCert?: pulumi.Input<string | undefined>;
     /**
      * The cluster specifications of serverless kubernetes cluster, which can be empty. Valid values:
-     * - ack.standard: Standard serverless clusters.
-     * - ack.pro.small: Professional serverless clusters.
+     * - `ack.standard`: Standard serverless clusters.
+     * - `ack.pro.small`: Professional serverless clusters.
      */
     clusterSpec?: pulumi.Input<string | undefined>;
     /**
      * Customize the certificate SAN, multiple IP or domain names are separated by English commas (,).
+     *
      * > **NOTE:** Make sure you have specified all certificate SANs before updating. Updating this field will lead APIServer to restart.
      */
     customSan?: pulumi.Input<string | undefined>;
@@ -580,14 +583,13 @@ export interface ServerlessKubernetesArgs {
      */
     deleteOptions?: pulumi.Input<pulumi.Input<inputs.cs.ServerlessKubernetesDeleteOption>[] | undefined>;
     /**
-     * Whether enable the deletion protection or not.
-     * - true: Enable deletion protection.
-     * - false: Disable deletion protection.
+     * Whether enable the deletion protection or not. Default Value: `false`.
      */
     deletionProtection?: pulumi.Input<boolean | undefined>;
     /**
      * Whether to disable encryption for Kubernetes Secrets. Default value is `false`. Set to `true` to disable encryption.
-     * > **Note:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
+     *
+     * > **NOTE:** When enabling encryption, you must explicitly set `disableEncryption = false` along with `encryptionProviderKey`. When disabling encryption, you only need to set `disableEncryption = true`, and the `encryptionProviderKey` will be ignored.
      */
     disableEncryption?: pulumi.Input<boolean | undefined>;
     /**
@@ -596,27 +598,28 @@ export interface ServerlessKubernetesArgs {
     enableRrsa?: pulumi.Input<boolean | undefined>;
     /**
      * The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
-     * > **Note:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
+     *
+     * > **NOTE:** To enable encryption, you must specify both `encryptionProviderKey` and `disableEncryption = false`. When `disableEncryption` is set to `true`, changes to `encryptionProviderKey` will be ignored.
      */
     encryptionProviderKey?: pulumi.Input<string | undefined>;
     /**
-     * Whether to create internet eip for API Server. Default to false. Only works for **Create** Operation.
+     * Whether to create internet eip for API Server. Default to `false`. Only works for **Create** Operation.
      */
     endpointPublicAccessEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The path of kube config, like ~/.kube/config. Please use the attribute outputFile of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+     * The path of kube config, like ~/.kube/config. Please use the attribute `outputFile` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
      *
      * @deprecated Field 'kube_config' has been deprecated from provider version 1.187.0. Please use the attribute 'output_file' of new DataSource 'alicloud_cs_cluster_credential' to replace it.
      */
     kubeConfig?: pulumi.Input<string | undefined>;
     /**
-     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation.
+     * The cluster api server load balance instance specification, default `slb.s2.small`. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      *
      * @deprecated Field 'load_balancer_spec' has been deprecated from provider version 1.229.1. The load balancer has been changed to PayByCLCU so that the spec is no need anymore.
      */
     loadBalancerSpec?: pulumi.Input<string | undefined>;
     /**
-     * Enable log service, Valid value `SLS`. Only works for **Create** Operation.
+     * Enable log service, Valid value `SLS`. Only works for **Create** Operation. Default Value: `SLS`.
      *
      * @deprecated Field 'logging_type' has been deprecated from provider version 1.229.1. Please use addons `alibaba-log-controller` to enable logging.
      */
@@ -630,7 +633,7 @@ export interface ServerlessKubernetesArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to "Terraform-Creation".
+     * The kubernetes cluster name's prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      */
     namePrefix?: pulumi.Input<string | undefined>;
     /**
@@ -640,11 +643,11 @@ export interface ServerlessKubernetesArgs {
     /**
      * The cluster automatic operation policy. See `operationPolicy` below.
      *
-     * *Removed params*
+     * The following arguments have been removed since v1.229.1: `vswitchId`, `createV2Cluster`, and `forceUpdate`. Use `vswitchIds` instead of `vswitchId`.
      */
     operationPolicy?: pulumi.Input<inputs.cs.ServerlessKubernetesOperationPolicy | undefined>;
     /**
-     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`.
+     * Has been deprecated from provider version 1.123.1. `PrivateZone` is used as the enumeration value of `serviceDiscoveryTypes`. This parameter conflicts with `serviceDiscoveryTypes`.
      *
      * @deprecated Field 'private_zone' has been deprecated from provider version 1.123.1. New field 'service_discovery_types' replace it.
      */
@@ -666,7 +669,7 @@ export interface ServerlessKubernetesArgs {
      */
     serviceCidr?: pulumi.Input<string | undefined>;
     /**
-     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`.
+     * Service discovery type. Only works for **Create** Operation. If the value is empty, it means that service discovery is not enabled. Valid values are `CoreDNS` and `PrivateZone`. This parameter conflicts with `privateZone`.
      */
     serviceDiscoveryTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -684,19 +687,19 @@ export interface ServerlessKubernetesArgs {
      */
     timeZone?: pulumi.Input<string | undefined>;
     /**
-     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see clusterAutoUpgrade for more information.
+     * Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used.  Do not specify if cluster auto upgrade is enabled, see `clusterAutoUpgrade` for more information.
      */
     version?: pulumi.Input<string | undefined>;
     /**
-     * The vpc where new kubernetes cluster will be located. Specify one vpc's id, if it is not specified, a new VPC will be built.
+     * The vpc where new kubernetes cluster will be located. Specify one vpc's id, if it is not specified, a new VPC will be built. It conflicts with `zoneId`.
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
-     * The vswitches where new kubernetes cluster will be located.
+     * The vswitches where new kubernetes cluster will be located. It conflicts with `zoneId`.
      */
     vswitchIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation.
+     * When creating a cluster using automatic VPC creation, you need to specify the zone where the VPC is located. Only works for **Create** Operation. It conflicts with `vpcId` and `vswitchIds`.
      */
     zoneId?: pulumi.Input<string | undefined>;
 }

@@ -103,6 +103,7 @@ import javax.annotation.Nullable;
  *             .sourceInstanceIdsReverseMatch(false)
  *             .destinationInstanceIds(exampleShInstanceAttachment.childInstanceId())
  *             .destinationInstanceIdsReverseMatch(false)
+ *             .destinationRegionIds(destinationRegion)
  *             .sourceRouteTableIds(exampleHz.routeTableId())
  *             .destinationRouteTableIds(exampleSh.routeTableId())
  *             .sourceChildInstanceTypes("VPC")
@@ -139,14 +140,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cen/routeMap:RouteMap")
 public class RouteMap extends com.pulumi.resources.CustomResource {
     /**
-     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     @Export(name="asPathMatchMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> asPathMatchMode;
 
     /**
-     * @return A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * @return A match statement. It indicates the mode in which the AS path attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     public Output<Optional<String>> asPathMatchMode() {
@@ -181,42 +182,42 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return this.cenRegionId;
     }
     /**
-     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     @Export(name="cidrMatchMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> cidrMatchMode;
 
     /**
-     * @return A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * @return A match statement. It indicates the mode in which the prefix attribute is matched. Valid values: `Include`, `Complete`.
      * 
      */
     public Output<Optional<String>> cidrMatchMode() {
         return Codegen.optional(this.cidrMatchMode);
     }
     /**
-     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
      * 
      */
     @Export(name="communityMatchMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> communityMatchMode;
 
     /**
-     * @return A match statement. It indicates the mode in which the community attribute is matched. Valid values: [&#34;Include&#34;, &#34;Complete&#34;].
+     * @return A match statement. It indicates the mode in which the community attribute is matched. Valid values: `Complete`, `Contain`, `Include`.
      * 
      */
     public Output<Optional<String>> communityMatchMode() {
         return Codegen.optional(this.communityMatchMode);
     }
     /**
-     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: [&#34;Additive&#34;, &#34;Replace&#34;].
+     * An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
      * 
      */
     @Export(name="communityOperateMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> communityOperateMode;
 
     /**
-     * @return An action statement. It indicates the mode in which the community attribute is operated. Valid values: [&#34;Additive&#34;, &#34;Replace&#34;].
+     * @return An action statement. It indicates the mode in which the community attribute is operated. Valid values: `Additive`, `Replace`.
      * 
      */
     public Output<Optional<String>> communityOperateMode() {
@@ -237,14 +238,14 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * A match statement that indicates the list of destination instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;, &#34;VPN&#34;].
+     * A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
      * 
      */
     @Export(name="destinationChildInstanceTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> destinationChildInstanceTypes;
 
     /**
-     * @return A match statement that indicates the list of destination instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;, &#34;VPN&#34;].
+     * @return A match statement that indicates the list of destination instance types. Valid values: `VPC`, `VBR`, `CCN`, `VPN`.
      * 
      */
     public Output<Optional<List<String>>> destinationChildInstanceTypes() {
@@ -279,18 +280,32 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.destinationInstanceIds);
     }
     /**
-     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     @Export(name="destinationInstanceIdsReverseMatch", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> destinationInstanceIdsReverseMatch;
 
     /**
-     * @return Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * @return Indicates whether to enable the reverse match method for the DestinationInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> destinationInstanceIdsReverseMatch() {
         return Codegen.optional(this.destinationInstanceIdsReverseMatch);
+    }
+    /**
+     * A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+     * 
+     */
+    @Export(name="destinationRegionIds", refs={List.class,String.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<String>> destinationRegionIds;
+
+    /**
+     * @return A match statement that indicates the list of IDs of the destination regions. You can enter a maximum of 64 region IDs.
+     * 
+     */
+    public Output<Optional<List<String>>> destinationRegionIds() {
+        return Codegen.optional(this.destinationRegionIds);
     }
     /**
      * A match statement that indicates the list of IDs of the destination route tables. You can enter a maximum of 32 route table IDs.
@@ -307,14 +322,14 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.destinationRouteTableIds);
     }
     /**
-     * The action that is performed to a route if the route matches all the match conditions. Valid values: [&#34;Permit&#34;, &#34;Deny&#34;].
+     * The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
      * 
      */
     @Export(name="mapResult", refs={String.class}, tree="[0]")
     private Output<String> mapResult;
 
     /**
-     * @return The action that is performed to a route if the route matches all the match conditions. Valid values: [&#34;Permit&#34;, &#34;Deny&#34;].
+     * @return The action that is performed to a route if the route matches all the match conditions. Valid values: `Permit`, `Deny`.
      * 
      */
     public Output<String> mapResult() {
@@ -419,42 +434,42 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return this.priority;
     }
     /**
-     * ID of the RouteMap. It is available in 1.161.0+.
+     * (String) ID of the RouteMap. It is available in 1.161.0+.
      * 
      */
     @Export(name="routeMapId", refs={String.class}, tree="[0]")
     private Output<String> routeMapId;
 
     /**
-     * @return ID of the RouteMap. It is available in 1.161.0+.
+     * @return (String) ID of the RouteMap. It is available in 1.161.0+.
      * 
      */
     public Output<String> routeMapId() {
         return this.routeMapId;
     }
     /**
-     * A match statement that indicates the list of route types. Valid values: [&#34;System&#34;, &#34;Custom&#34;, &#34;BGP&#34;].
+     * A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
      * 
      */
     @Export(name="routeTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> routeTypes;
 
     /**
-     * @return A match statement that indicates the list of route types. Valid values: [&#34;System&#34;, &#34;Custom&#34;, &#34;BGP&#34;].
+     * @return A match statement that indicates the list of route types. Valid values: `System`, `Custom`, `BGP`.
      * 
      */
     public Output<Optional<List<String>>> routeTypes() {
         return Codegen.optional(this.routeTypes);
     }
     /**
-     * A match statement that indicates the list of source instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;].
+     * A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
      * 
      */
     @Export(name="sourceChildInstanceTypes", refs={List.class,String.class}, tree="[0,1]")
     private Output</* @Nullable */ List<String>> sourceChildInstanceTypes;
 
     /**
-     * @return A match statement that indicates the list of source instance types. Valid values: [&#34;VPC&#34;, &#34;VBR&#34;, &#34;CCN&#34;].
+     * @return A match statement that indicates the list of source instance types. Valid values: `VPC`, `VBR`, `CCN`.
      * 
      */
     public Output<Optional<List<String>>> sourceChildInstanceTypes() {
@@ -475,14 +490,14 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceInstanceIds);
     }
     /**
-     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     @Export(name="sourceInstanceIdsReverseMatch", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> sourceInstanceIdsReverseMatch;
 
     /**
-     * @return Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: [&#34;false&#34;, &#34;true&#34;]. Default to &#34;false&#34;.
+     * @return Indicates whether to enable the reverse match method for the SourceInstanceIds match condition. Valid values: `false`, `true`. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> sourceInstanceIdsReverseMatch() {
@@ -517,14 +532,14 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceRouteTableIds);
     }
     /**
-     * (Computed) The status of route map. Valid values: [&#34;Creating&#34;, &#34;Active&#34;, &#34;Deleting&#34;].
+     * (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Computed) The status of route map. Valid values: [&#34;Creating&#34;, &#34;Active&#34;, &#34;Deleting&#34;].
+     * @return (Computed, String) The status of route map. Valid values: `Creating`, `Active`, `Deleting`.
      * 
      */
     public Output<String> status() {
@@ -545,14 +560,14 @@ public class RouteMap extends com.pulumi.resources.CustomResource {
         return this.transitRouterRouteTableId;
     }
     /**
-     * The direction in which the route map is applied. Valid values: [&#34;RegionIn&#34;, &#34;RegionOut&#34;].
+     * The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     @Export(name="transmitDirection", refs={String.class}, tree="[0]")
     private Output<String> transmitDirection;
 
     /**
-     * @return The direction in which the route map is applied. Valid values: [&#34;RegionIn&#34;, &#34;RegionOut&#34;].
+     * @return The direction in which the route map is applied. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     public Output<String> transmitDirection() {

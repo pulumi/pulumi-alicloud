@@ -13,7 +13,7 @@ import (
 
 // This data source provides available lifecycle hook resources.
 //
-// > **NOTE:** Available in 1.72.0+
+// > **NOTE:** Available since v1.72.0+.
 //
 // ## Example Usage
 //
@@ -66,17 +66,17 @@ type GetLifecycleHooksArgs struct {
 
 // A collection of values returned by getLifecycleHooks.
 type GetLifecycleHooksResult struct {
-	// A list of lifecycle hooks. Each element contains the following attributes:
+	// A list of lifecycle hooks.
 	Hooks []GetLifecycleHooksHook `pulumi:"hooks"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of lifecycle hook ids.
+	// (List) A list of lifecycle hook ids.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of lifecycle hook names.
+	// (List) A list of lifecycle hook names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// ID of the scaling group.
+	// (String) ID of the scaling group.
 	ScalingGroupId *string `pulumi:"scalingGroupId"`
 }
 
@@ -116,7 +116,7 @@ func (o GetLifecycleHooksResultOutput) ToGetLifecycleHooksResultOutputWithContex
 	return o
 }
 
-// A list of lifecycle hooks. Each element contains the following attributes:
+// A list of lifecycle hooks.
 func (o GetLifecycleHooksResultOutput) Hooks() GetLifecycleHooksHookArrayOutput {
 	return o.ApplyT(func(v GetLifecycleHooksResult) []GetLifecycleHooksHook { return v.Hooks }).(GetLifecycleHooksHookArrayOutput)
 }
@@ -126,7 +126,7 @@ func (o GetLifecycleHooksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetLifecycleHooksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of lifecycle hook ids.
+// (List) A list of lifecycle hook ids.
 func (o GetLifecycleHooksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLifecycleHooksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -135,7 +135,7 @@ func (o GetLifecycleHooksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLifecycleHooksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of lifecycle hook names.
+// (List) A list of lifecycle hook names.
 func (o GetLifecycleHooksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetLifecycleHooksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -144,7 +144,7 @@ func (o GetLifecycleHooksResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLifecycleHooksResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// ID of the scaling group.
+// (String) ID of the scaling group.
 func (o GetLifecycleHooksResultOutput) ScalingGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetLifecycleHooksResult) *string { return v.ScalingGroupId }).(pulumi.StringPtrOutput)
 }

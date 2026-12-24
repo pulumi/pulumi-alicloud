@@ -112,7 +112,7 @@ class HpcCluster(pulumi.CustomResource):
 
         For information about ECS Hpc Cluster and how to use it, see [What is Hpc Cluster](https://www.alibabacloud.com/help/en/doc-detail/109138.htm).
 
-        > **NOTE:** Available in v1.116.0+.
+        > **NOTE:** Available since v1.116.0.
 
         ## Example Usage
 
@@ -123,7 +123,7 @@ class HpcCluster(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         example = alicloud.ecs.HpcCluster("example",
-            name="tf-testAcc",
+            name="tf-example",
             description="For Terraform Test")
         ```
 
@@ -154,7 +154,7 @@ class HpcCluster(pulumi.CustomResource):
 
         For information about ECS Hpc Cluster and how to use it, see [What is Hpc Cluster](https://www.alibabacloud.com/help/en/doc-detail/109138.htm).
 
-        > **NOTE:** Available in v1.116.0+.
+        > **NOTE:** Available since v1.116.0.
 
         ## Example Usage
 
@@ -165,7 +165,7 @@ class HpcCluster(pulumi.CustomResource):
         import pulumi_alicloud as alicloud
 
         example = alicloud.ecs.HpcCluster("example",
-            name="tf-testAcc",
+            name="tf-example",
             description="For Terraform Test")
         ```
 

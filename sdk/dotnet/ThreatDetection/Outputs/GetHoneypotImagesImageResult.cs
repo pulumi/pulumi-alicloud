@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetHoneypotImagesImageResult
     {
         /// <summary>
-        /// The name of the honeypot image display.
+        /// (String) The name of the honeypot image display.
         /// </summary>
         public readonly string HoneypotImageDisplayName;
         /// <summary>
-        /// The image ID of the honeypot.
+        /// (String) The image ID of the honeypot.
         /// </summary>
         public readonly string HoneypotImageId;
         /// <summary>
-        /// Honeypot mirror name.
+        /// (String) Honeypot mirror name.
         /// </summary>
         public readonly string HoneypotImageName;
         /// <summary>
-        /// Honeypot mirror type.
+        /// (String) Honeypot mirror type.
         /// </summary>
         public readonly string HoneypotImageType;
         /// <summary>
-        /// Honeypot Mirror version.
+        /// (String) Honeypot Mirror version.
         /// </summary>
         public readonly string HoneypotImageVersion;
         /// <summary>
-        /// The image ID of the honeypot.The value is the same as `HoneypotImageId`.
+        /// (String) The image ID of the honeypot.The value is the same as `HoneypotImageId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
+        /// (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`LogType`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`PortStr`: supports port strings-**type**: type
         /// </summary>
         public readonly string Multiports;
         /// <summary>
-        /// Honeypot-supported protocols.
+        /// (String) Honeypot-supported protocols.
         /// </summary>
         public readonly string Proto;
         /// <summary>
-        /// Honeypot service port.
+        /// (String) Honeypot service port.
         /// </summary>
         public readonly string ServicePort;
         /// <summary>
-        /// Honeypot configuration parameter template.
+        /// (String) Honeypot configuration parameter template.
         /// </summary>
         public readonly string Template;
 

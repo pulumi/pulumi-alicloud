@@ -69,7 +69,7 @@ class CacheRuleArgs:
         :param pulumi.Input[_builtins.str] include_cookie: When generating the cache key, add the specified cookie names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] include_header: When generating the cache key, add the specified header names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] post_body_cache_key: Processing pattern for the cache key.
-        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         :param pulumi.Input[_builtins.str] post_cache: Toggle for the Post cache feature.
         :param pulumi.Input[_builtins.str] query_string: Query strings to be reserved or excluded. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] query_string_mode: The processing mode for query strings when generating the cache key. Possible values:
@@ -80,7 +80,7 @@ class CacheRuleArgs:
         :param pulumi.Input[_builtins.str] rule_name: Rule name. When adding global configuration, this parameter does not need to be set.
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] serve_stale: Serve stale cache. When enabled, the node can still respond to user requests with expired cached files when the origin server is unavailable. Value range:
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] sort_query_string_for_cache: Query string sorting, disabled by default. Possible values:
         :param pulumi.Input[_builtins.str] user_device_type: When generating the cache key, add the client device type. Possible values:
         :param pulumi.Input[_builtins.str] user_geo: When generating the cache key, add the client's geographic location. Possible values:
@@ -331,7 +331,7 @@ class CacheRuleArgs:
     @pulumi.getter(name="postBodySizeLimit")
     def post_body_size_limit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         """
         return pulumi.get(self, "post_body_size_limit")
 
@@ -441,7 +441,7 @@ class CacheRuleArgs:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -540,7 +540,7 @@ class _CacheRuleState:
         :param pulumi.Input[_builtins.str] bypass_cache: Set the bypass cache mode. Possible values:
         :param pulumi.Input[_builtins.str] cache_deception_armor: Cache deception protection. Used to defend against web cache deception attacks, only the cache content that passes the validation will be cached. Value range:
         :param pulumi.Input[_builtins.str] cache_reserve_eligibility: Cache retention eligibility. Used to control whether user requests bypass the cache retention node when returning to the origin. Possible values:
-        :param pulumi.Input[_builtins.int] cache_rule_id: Cache Rule Id.
+        :param pulumi.Input[_builtins.int] cache_rule_id: (Int) Cache Rule Id.
         :param pulumi.Input[_builtins.str] check_presence_cookie: When generating the cache key, check if the cookie exists. If it does, add the cookie name (case-insensitive) to the cache key. Multiple cookie names are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] check_presence_header: When generating the cache key, check if the header exists. If it does, add the header name (case-insensitive) to the cache key. Multiple header names are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] edge_cache_mode: Edge cache mode. Possible values:
@@ -552,7 +552,7 @@ class _CacheRuleState:
         :param pulumi.Input[_builtins.str] include_cookie: When generating the cache key, add the specified cookie names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] include_header: When generating the cache key, add the specified header names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] post_body_cache_key: Processing pattern for the cache key.
-        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         :param pulumi.Input[_builtins.str] post_cache: Toggle for the Post cache feature.
         :param pulumi.Input[_builtins.str] query_string: Query strings to be reserved or excluded. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] query_string_mode: The processing mode for query strings when generating the cache key. Possible values:
@@ -564,7 +564,7 @@ class _CacheRuleState:
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] serve_stale: Serve stale cache. When enabled, the node can still respond to user requests with expired cached files when the origin server is unavailable. Value range:
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the [ListSites] API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] sort_query_string_for_cache: Query string sorting, disabled by default. Possible values:
         :param pulumi.Input[_builtins.str] user_device_type: When generating the cache key, add the client device type. Possible values:
         :param pulumi.Input[_builtins.str] user_geo: When generating the cache key, add the client's geographic location. Possible values:
@@ -707,7 +707,7 @@ class _CacheRuleState:
     @pulumi.getter(name="cacheRuleId")
     def cache_rule_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Cache Rule Id.
+        (Int) Cache Rule Id.
         """
         return pulumi.get(self, "cache_rule_id")
 
@@ -818,7 +818,7 @@ class _CacheRuleState:
     @pulumi.getter(name="postBodySizeLimit")
     def post_body_size_limit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         """
         return pulumi.get(self, "post_body_size_limit")
 
@@ -940,7 +940,7 @@ class _CacheRuleState:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -1107,7 +1107,7 @@ class CacheRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] include_cookie: When generating the cache key, add the specified cookie names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] include_header: When generating the cache key, add the specified header names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] post_body_cache_key: Processing pattern for the cache key.
-        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         :param pulumi.Input[_builtins.str] post_cache: Toggle for the Post cache feature.
         :param pulumi.Input[_builtins.str] query_string: Query strings to be reserved or excluded. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] query_string_mode: The processing mode for query strings when generating the cache key. Possible values:
@@ -1119,7 +1119,7 @@ class CacheRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] serve_stale: Serve stale cache. When enabled, the node can still respond to user requests with expired cached files when the origin server is unavailable. Value range:
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the [ListSites] API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] sort_query_string_for_cache: Query string sorting, disabled by default. Possible values:
         :param pulumi.Input[_builtins.str] user_device_type: When generating the cache key, add the client device type. Possible values:
         :param pulumi.Input[_builtins.str] user_geo: When generating the cache key, add the client's geographic location. Possible values:
@@ -1324,7 +1324,7 @@ class CacheRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bypass_cache: Set the bypass cache mode. Possible values:
         :param pulumi.Input[_builtins.str] cache_deception_armor: Cache deception protection. Used to defend against web cache deception attacks, only the cache content that passes the validation will be cached. Value range:
         :param pulumi.Input[_builtins.str] cache_reserve_eligibility: Cache retention eligibility. Used to control whether user requests bypass the cache retention node when returning to the origin. Possible values:
-        :param pulumi.Input[_builtins.int] cache_rule_id: Cache Rule Id.
+        :param pulumi.Input[_builtins.int] cache_rule_id: (Int) Cache Rule Id.
         :param pulumi.Input[_builtins.str] check_presence_cookie: When generating the cache key, check if the cookie exists. If it does, add the cookie name (case-insensitive) to the cache key. Multiple cookie names are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] check_presence_header: When generating the cache key, check if the header exists. If it does, add the header name (case-insensitive) to the cache key. Multiple header names are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] edge_cache_mode: Edge cache mode. Possible values:
@@ -1336,7 +1336,7 @@ class CacheRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] include_cookie: When generating the cache key, add the specified cookie names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] include_header: When generating the cache key, add the specified header names and their values. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] post_body_cache_key: Processing pattern for the cache key.
-        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        :param pulumi.Input[_builtins.str] post_body_size_limit: Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         :param pulumi.Input[_builtins.str] post_cache: Toggle for the Post cache feature.
         :param pulumi.Input[_builtins.str] query_string: Query strings to be reserved or excluded. Multiple values are supported, separated by spaces.
         :param pulumi.Input[_builtins.str] query_string_mode: The processing mode for query strings when generating the cache key. Possible values:
@@ -1348,7 +1348,7 @@ class CacheRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] sequence: The rule execution order prioritizes lower numerical values. It is only applicable when setting or modifying the order of individual rule configurations.
         :param pulumi.Input[_builtins.str] serve_stale: Serve stale cache. When enabled, the node can still respond to user requests with expired cached files when the origin server is unavailable. Value range:
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the [ListSites] API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] sort_query_string_for_cache: Query string sorting, disabled by default. Possible values:
         :param pulumi.Input[_builtins.str] user_device_type: When generating the cache key, add the client device type. Possible values:
         :param pulumi.Input[_builtins.str] user_geo: When generating the cache key, add the client's geographic location. Possible values:
@@ -1508,7 +1508,7 @@ class CacheRule(pulumi.CustomResource):
     @pulumi.getter(name="cacheRuleId")
     def cache_rule_id(self) -> pulumi.Output[_builtins.int]:
         """
-        Cache Rule Id.
+        (Int) Cache Rule Id.
         """
         return pulumi.get(self, "cache_rule_id")
 
@@ -1583,7 +1583,7 @@ class CacheRule(pulumi.CustomResource):
     @pulumi.getter(name="postBodySizeLimit")
     def post_body_size_limit(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+        Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
         """
         return pulumi.get(self, "post_body_size_limit")
 
@@ -1665,7 +1665,7 @@ class CacheRule(pulumi.CustomResource):
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 

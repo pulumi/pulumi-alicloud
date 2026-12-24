@@ -19,7 +19,7 @@ import javax.annotation.Nullable;
  * 
  * For information about SLB Tls Cipher Policy and how to use it, see [What is Tls Cipher Policy](https://www.alibabacloud.com/help/doc-detail/196714.htm).
  * 
- * &gt; **NOTE:** Available in v1.135.0+.
+ * &gt; **NOTE:** Available since v1.135.0+.
  * 
  * ## Example Usage
  * 
@@ -88,14 +88,14 @@ public class TlsCipherPolicy extends com.pulumi.resources.CustomResource {
         return this.ciphers;
     }
     /**
-     * TLS policy instance state.
+     * (String) TLS policy instance state.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return TLS policy instance state.
+     * @return (String) TLS policy instance state.
      * 
      */
     public Output<String> status() {

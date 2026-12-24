@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetCheckStructuresStructureStandardRequirementSectionResult
     {
         /// <summary>
-        /// The ID of the section for the check item.
+        /// (Int) The ID of the section for the check item.
         /// </summary>
         public readonly int Id;
         /// <summary>
-        /// The display name of the section for the check item.
+        /// (String) The display name of the section for the check item.
         /// </summary>
         public readonly string ShowName;
 

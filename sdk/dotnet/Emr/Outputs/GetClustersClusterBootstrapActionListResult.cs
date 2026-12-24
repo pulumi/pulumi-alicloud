@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Emr.Outputs
     public sealed class GetClustersClusterBootstrapActionListResult
     {
         /// <summary>
-        /// Parameters of the boot operation.
+        /// (String) Parameters of the boot operation.
         /// </summary>
         public readonly string Arg;
         /// <summary>
-        /// The name of the boot operation.
+        /// (String) The internal name of the service.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Boot operation script path.
+        /// (String) Boot operation script path.
         /// </summary>
         public readonly string Path;
 

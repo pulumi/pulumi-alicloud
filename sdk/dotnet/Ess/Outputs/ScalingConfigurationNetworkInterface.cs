@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class ScalingConfigurationNetworkInterface
     {
         /// <summary>
-        /// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: Primary, Secondary.
+        /// The ENI type. If you specify NetworkInterfaces.N, specify at least one primary ENI. You cannot specify SecurityGroupId or SecurityGroupIds.N. Valid values: `Primary`, `Secondary`.
         /// </summary>
         public readonly string? InstanceType;
         /// <summary>
-        /// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N.
+        /// The number of randomly generated IPv6 addresses that you want to assign to primary ENI N. Setting it to `0` or removing it from the configuration stops requesting IPv6 addresses: the parameter is left out of the request and the Auto Scaling service drops the previously requested count.
         /// </summary>
         public readonly int? Ipv6AddressCount;
         /// <summary>
-        /// The communication mode of the ENI. Valid values: Standard, HighPerformance.
+        /// The communication mode of the ENI. Valid values: `Standard`, `HighPerformance`.
         /// </summary>
         public readonly string? NetworkInterfaceTrafficMode;
         /// <summary>

@@ -13,38 +13,42 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return Instance creation time
+     * @return (String) Instance creation time
      * 
      */
     private String createTime;
     /**
-     * @return The target database engine type.
+     * @return (String) The target database engine type.
      * 
      */
     private String destinationEndpointEngineName;
     /**
-     * @return The destination instance region.
+     * @return (String) The target instance region.
      * 
      */
     private String destinationRegion;
     /**
-     * @return The ID of the subscription instance.
+     * @return (String) The ID of the subscription instance.
      * 
      */
     private String dtsInstanceId;
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     private String id;
     /**
-     * @return The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+     * @return (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
      * 
      */
     private String instanceClass;
+    /**
+     * @return (String) The name of the instance.
+     * 
+     */
     private String instanceName;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
@@ -54,79 +58,83 @@ public final class GetInstancesInstance {
      */
     private String resourceGroupId;
     /**
-     * @return Source instance database engine type.
+     * @return (String) Source instance database engine type.
      * 
      */
     private String sourceEndpointEngineName;
     /**
-     * @return The source instance region.
+     * @return (String) The source instance region.
      * 
      */
     private String sourceRegion;
     /**
-     * @return Instance status.
+     * @return (String) Instance status.
      * 
      */
     private String status;
     /**
-     * @return The tag value corresponding to the tag key.
+     * @return (Optional, Map) The tag value corresponding to the tag key.
      * 
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
+     * @return (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
      * 
      */
     private String type;
 
     private GetInstancesInstance() {}
     /**
-     * @return Instance creation time
+     * @return (String) Instance creation time
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The target database engine type.
+     * @return (String) The target database engine type.
      * 
      */
     public String destinationEndpointEngineName() {
         return this.destinationEndpointEngineName;
     }
     /**
-     * @return The destination instance region.
+     * @return (String) The target instance region.
      * 
      */
     public String destinationRegion() {
         return this.destinationRegion;
     }
     /**
-     * @return The ID of the subscription instance.
+     * @return (String) The ID of the subscription instance.
      * 
      */
     public String dtsInstanceId() {
         return this.dtsInstanceId;
     }
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+     * @return (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
      * 
      */
     public String instanceClass() {
         return this.instanceClass;
     }
+    /**
+     * @return (String) The name of the instance.
+     * 
+     */
     public String instanceName() {
         return this.instanceName;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
@@ -140,35 +148,35 @@ public final class GetInstancesInstance {
         return this.resourceGroupId;
     }
     /**
-     * @return Source instance database engine type.
+     * @return (String) Source instance database engine type.
      * 
      */
     public String sourceEndpointEngineName() {
         return this.sourceEndpointEngineName;
     }
     /**
-     * @return The source instance region.
+     * @return (String) The source instance region.
      * 
      */
     public String sourceRegion() {
         return this.sourceRegion;
     }
     /**
-     * @return Instance status.
+     * @return (String) Instance status.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The tag value corresponding to the tag key.
+     * @return (Optional, Map) The tag value corresponding to the tag key.
      * 
      */
     public Map<String,String> tags() {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
+     * @return (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
      * 
      */
     public String type() {

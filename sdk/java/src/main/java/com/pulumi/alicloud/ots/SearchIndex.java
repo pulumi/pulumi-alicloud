@@ -24,6 +24,12 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.187.0.
  * 
+ * &gt; **NOTE:** The examples use short fixed OTS instance names (`tf-example-ots2`, `tf-example-ots3`) to fit the 16-byte instance name limit. Destroy the instance before running an example again with the same account, or change the name.
+ * 
+ * &gt; **NOTE:** The search index API does not return every configured value, so the imported `schema` is a best-effort reconstruction. `store` is returned only when the service keeps it, the default `PrimaryKeySort` sorter is added when the index has no custom sort, and the `mode` of a `FieldSort` sorter cannot be read back. Review the plan after importing and align the configuration with the imported state; the importer only fills `schema` when the state does not have one, and normal refreshes never rewrite the configured schema.
+ * 
+ * &gt; **NOTE:** `schema.field_schema` remains a list in configuration, but the Provider ignores only the top-level field order when comparing the enclosing `schema` block. Changing only the field order does not change the index or propose replacement; changing field membership or values still forces replacement. Order normalization changes the hash used to represent the existing `schema` state, so review the first plan after upgrading the Provider before applying it.
+ * 
  * ## Example Usage
  * 
  * <pre>
@@ -33,8 +39,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
  * import com.pulumi.alicloud.ots.Instance;
  * import com.pulumi.alicloud.ots.InstanceArgs;
  * import com.pulumi.alicloud.ots.Table;
@@ -62,13 +66,8 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
- *             .min(10000)
- *             .max(99999)
- *             .build());
- * 
- *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
- *             .name(String.format("%s-%s", name,default_.get("result")))
+ *         var default_ = new Instance("default", InstanceArgs.builder()
+ *             .name("tf-example-ots3")
  *             .description(name)
  *             .accessedBy("Any")
  *             .tags(Map.ofEntries(
@@ -78,7 +77,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultTable = new Table("defaultTable", TableArgs.builder()
- *             .instanceName(defaultInstance.name())
+ *             .instanceName(default_.name())
  *             .tableName("tf_example")
  *             .timeToLive(-1)
  *             .maxVersion(1)
@@ -100,7 +99,7 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var defaultSearchIndex = new SearchIndex("defaultSearchIndex", SearchIndexArgs.builder()
- *             .instanceName(defaultInstance.name())
+ *             .instanceName(default_.name())
  *             .tableName(defaultTable.tableName())
  *             .indexName("example_index")
  *             .timeToLive(-1)
@@ -155,6 +154,146 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ### Search Index with Nested, Vector, Date and Virtual Fields
+ * 
+ * <pre>
+ * {@code
+ * package generated_program;
+ * 
+ * import com.pulumi.Context;
+ * import com.pulumi.Pulumi;
+ * import com.pulumi.core.Output;
+ * import com.pulumi.alicloud.ots.Instance;
+ * import com.pulumi.alicloud.ots.InstanceArgs;
+ * import com.pulumi.alicloud.ots.Table;
+ * import com.pulumi.alicloud.ots.TableArgs;
+ * import com.pulumi.alicloud.ots.inputs.TablePrimaryKeyArgs;
+ * import com.pulumi.alicloud.ots.inputs.TableDefinedColumnArgs;
+ * import com.pulumi.alicloud.ots.SearchIndex;
+ * import com.pulumi.alicloud.ots.SearchIndexArgs;
+ * import com.pulumi.alicloud.ots.inputs.SearchIndexSchemaArgs;
+ * import com.pulumi.alicloud.ots.inputs.SearchIndexSchemaFieldSchemaArgs;
+ * import com.pulumi.alicloud.ots.inputs.SearchIndexSchemaFieldSchemaVectorOptionsArgs;
+ * import com.pulumi.alicloud.ots.inputs.SearchIndexSchemaFieldSchemaSubFieldSchemaArgs;
+ * import java.util.ArrayList;
+ * import java.util.Arrays;
+ * import java.util.Map;
+ * import java.io.File;
+ * import java.nio.file.Files;
+ * import java.nio.file.Paths;
+ * 
+ * public class App {
+ *     public static void main(String[] args) {
+ *         Pulumi.run(App::stack);
+ *     }
+ * 
+ *     public static void stack(Context ctx) {
+ *         var default_ = new Instance("default", InstanceArgs.builder()
+ *             .name("tf-example-ots2")
+ *             .description("tf-example-ots2")
+ *             .accessedBy("Any")
+ *             .build());
+ * 
+ *         var defaultTable = new Table("defaultTable", TableArgs.builder()
+ *             .instanceName(default_.name())
+ *             .tableName("terraform_example_nested")
+ *             .primaryKeys(            
+ *                 TablePrimaryKeyArgs.builder()
+ *                     .name("pk1")
+ *                     .type("Integer")
+ *                     .build(),
+ *                 TablePrimaryKeyArgs.builder()
+ *                     .name("pk2")
+ *                     .type("String")
+ *                     .build())
+ *             .definedColumns(            
+ *                 TableDefinedColumnArgs.builder()
+ *                     .name("vector_col")
+ *                     .type("String")
+ *                     .build(),
+ *                 TableDefinedColumnArgs.builder()
+ *                     .name("fuzzy_col")
+ *                     .type("String")
+ *                     .build(),
+ *                 TableDefinedColumnArgs.builder()
+ *                     .name("nested_col")
+ *                     .type("String")
+ *                     .build(),
+ *                 TableDefinedColumnArgs.builder()
+ *                     .name("date_col")
+ *                     .type("String")
+ *                     .build())
+ *             .timeToLive(-1)
+ *             .maxVersion(1)
+ *             .build());
+ * 
+ *         var defaultSearchIndex = new SearchIndex("defaultSearchIndex", SearchIndexArgs.builder()
+ *             .instanceName(default_.name())
+ *             .tableName(defaultTable.tableName())
+ *             .indexName("terraform_example_nested_index")
+ *             .timeToLive(-1)
+ *             .schemas(SearchIndexSchemaArgs.builder()
+ *                 .fieldSchemas(                
+ *                     SearchIndexSchemaFieldSchemaArgs.builder()
+ *                         .fieldName("vector_col")
+ *                         .fieldType("Vector")
+ *                         .vectorOptions(SearchIndexSchemaFieldSchemaVectorOptionsArgs.builder()
+ *                             .dataType("float32")
+ *                             .dimension(4)
+ *                             .metricType("cosine")
+ *                             .build())
+ *                         .build(),
+ *                     SearchIndexSchemaFieldSchemaArgs.builder()
+ *                         .fieldName("fuzzy_col")
+ *                         .fieldType("FuzzyKeyword")
+ *                         .build(),
+ *                     SearchIndexSchemaFieldSchemaArgs.builder()
+ *                         .fieldName("nested_col")
+ *                         .fieldType("Nested")
+ *                         .subFieldSchemas(                        
+ *                             SearchIndexSchemaFieldSchemaSubFieldSchemaArgs.builder()
+ *                                 .fieldName("nested_long")
+ *                                 .fieldType("Long")
+ *                                 .enableSortAndAgg(true)
+ *                                 .build(),
+ *                             SearchIndexSchemaFieldSchemaSubFieldSchemaArgs.builder()
+ *                                 .fieldName("nested_text")
+ *                                 .fieldType("Text")
+ *                                 .analyzer("SingleWord")
+ *                                 .store(true)
+ *                                 .build(),
+ *                             SearchIndexSchemaFieldSchemaSubFieldSchemaArgs.builder()
+ *                                 .fieldName("nested_virtual")
+ *                                 .fieldType("Keyword")
+ *                                 .isVirtualField(true)
+ *                                 .sourceFieldName("pk2")
+ *                                 .build())
+ *                         .build(),
+ *                     SearchIndexSchemaFieldSchemaArgs.builder()
+ *                         .fieldName("date_col")
+ *                         .fieldType("Date")
+ *                         .dateFormatLists(                        
+ *                             "yyyy-MM-dd HH:mm:ss",
+ *                             "yyyy-MM-dd")
+ *                         .build(),
+ *                     SearchIndexSchemaFieldSchemaArgs.builder()
+ *                         .fieldName("virtual_keyword")
+ *                         .fieldType("Keyword")
+ *                         .isVirtualField(true)
+ *                         .sourceFieldName("pk2")
+ *                         .build(),
+ *                     SearchIndexSchemaFieldSchemaArgs.builder()
+ *                         .fieldName("pk2")
+ *                         .fieldType("Text")
+ *                         .build())
+ *                 .build())
+ *             .build());
+ * 
+ *     }
+ * }
+ * }
+ * </pre>
+ * 
  * ## Import
  * 
  * OTS search index can be imported using id, e.g.
@@ -163,46 +302,48 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:ots/searchIndex:SearchIndex index1 &lt;instance_name&gt;:&lt;table_name&gt;:&lt;index_name&gt;:&lt;index_type&gt;
  * ```
  * 
+ * The importer reads `schema`, `instanceName`, `tableName`, `indexName` and `timeToLive` from the existing search index.
+ * 
  */
 @ResourceType(type="alicloud:ots/searchIndex:SearchIndex")
 public class SearchIndex extends com.pulumi.resources.CustomResource {
     /**
-     * The search index create time.
+     * (Int) The search index create time.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return The search index create time.
+     * @return (Int) The search index create time.
      * 
      */
     public Output<Integer> createTime() {
         return this.createTime;
     }
     /**
-     * The timestamp for sync phase.
+     * (Int) The timestamp for sync phase.
      * 
      */
     @Export(name="currentSyncTimestamp", refs={Integer.class}, tree="[0]")
     private Output<Integer> currentSyncTimestamp;
 
     /**
-     * @return The timestamp for sync phase.
+     * @return (Int) The timestamp for sync phase.
      * 
      */
     public Output<Integer> currentSyncTimestamp() {
         return this.currentSyncTimestamp;
     }
     /**
-     * The index id of the search index which could not be changed.
+     * (String) The index id of the search index which could not be changed.
      * 
      */
     @Export(name="indexId", refs={String.class}, tree="[0]")
     private Output<String> indexId;
 
     /**
-     * @return The index id of the search index which could not be changed.
+     * @return (String) The index id of the search index which could not be changed.
      * 
      */
     public Output<String> indexId() {
@@ -251,14 +392,14 @@ public class SearchIndex extends com.pulumi.resources.CustomResource {
         return this.schemas;
     }
     /**
-     * The search index sync phase. possible values: `Full`, `Incr`.
+     * (String) The search index sync phase. possible values: `Full`, `Incr`.
      * 
      */
     @Export(name="syncPhase", refs={String.class}, tree="[0]")
     private Output<String> syncPhase;
 
     /**
-     * @return The search index sync phase. possible values: `Full`, `Incr`.
+     * @return (String) The search index sync phase. possible values: `Full`, `Incr`.
      * 
      */
     public Output<String> syncPhase() {
@@ -279,7 +420,7 @@ public class SearchIndex extends com.pulumi.resources.CustomResource {
         return this.tableName;
     }
     /**
-     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      * 
      */
@@ -287,7 +428,7 @@ public class SearchIndex extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> timeToLive;
 
     /**
-     * @return The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * @return The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      * 
      */

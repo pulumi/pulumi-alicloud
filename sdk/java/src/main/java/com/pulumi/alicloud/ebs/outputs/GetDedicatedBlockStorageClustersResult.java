@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetDedicatedBlockStorageClustersResult {
     /**
-     * @return A list of Dedicated Block Storage Cluster Entries. Each element contains the following attributes:
+     * @return A list of Dedicated Block Storage Cluster Entries.
      * 
      */
     private List<GetDedicatedBlockStorageClustersCluster> clusters;
@@ -25,13 +25,13 @@ public final class GetDedicatedBlockStorageClustersResult {
      */
     private String id;
     /**
-     * @return A list of Dedicated Block Storage Cluster IDs.
+     * @return (List) A list of Dedicated Block Storage Cluster IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Dedicated Block Storage Clusters.
+     * @return (List) A list of name of Dedicated Block Storage Clusters.
      * 
      */
     private List<String> names;
@@ -39,7 +39,7 @@ public final class GetDedicatedBlockStorageClustersResult {
 
     private GetDedicatedBlockStorageClustersResult() {}
     /**
-     * @return A list of Dedicated Block Storage Cluster Entries. Each element contains the following attributes:
+     * @return A list of Dedicated Block Storage Cluster Entries.
      * 
      */
     public List<GetDedicatedBlockStorageClustersCluster> clusters() {
@@ -53,7 +53,7 @@ public final class GetDedicatedBlockStorageClustersResult {
         return this.id;
     }
     /**
-     * @return A list of Dedicated Block Storage Cluster IDs.
+     * @return (List) A list of Dedicated Block Storage Cluster IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetDedicatedBlockStorageClustersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Dedicated Block Storage Clusters.
+     * @return (List) A list of name of Dedicated Block Storage Clusters.
      * 
      */
     public List<String> names() {

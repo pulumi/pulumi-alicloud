@@ -63,7 +63,7 @@ class GetChainsResult:
     @pulumi.getter
     def chains(self) -> Sequence['outputs.GetChainsChainResult']:
         """
-        A list of Cr Chains. Each element contains the following attributes:
+        A list of Cr Chains.
         """
         return pulumi.get(self, "chains")
 
@@ -84,7 +84,7 @@ class GetChainsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Chain IDs.
+        (Optional, List) A list of Chain IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -92,7 +92,7 @@ class GetChainsResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of CR Enterprise Edition instance.
+        (String) The ID of CR Enterprise Edition instance.
         """
         return pulumi.get(self, "instance_id")
 
@@ -105,7 +105,7 @@ class GetChainsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Chain names.
+        (List) A list of Chain names.
         """
         return pulumi.get(self, "names")
 
@@ -156,7 +156,7 @@ def get_chains(enable_details: Optional[_builtins.bool] = None,
 
     For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
 
-    > **NOTE:** Available in v1.161.0+.
+    > **NOTE:** Available since v1.161.0.
 
     ## Example Usage
 
@@ -178,7 +178,8 @@ def get_chains(enable_details: Optional[_builtins.bool] = None,
     ```
 
 
-    :param Sequence[_builtins.str] ids: A list of Chain IDs.
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
+    :param Sequence[_builtins.str] ids: (Optional, List) A list of Chain IDs.
     :param _builtins.str instance_id: The ID of CR Enterprise Edition instance.
     :param _builtins.str name_regex: A regex string to filter results by Chain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
@@ -220,7 +221,7 @@ def get_chains_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = N
 
     For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
 
-    > **NOTE:** Available in v1.161.0+.
+    > **NOTE:** Available since v1.161.0.
 
     ## Example Usage
 
@@ -242,7 +243,8 @@ def get_chains_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = N
     ```
 
 
-    :param Sequence[_builtins.str] ids: A list of Chain IDs.
+    :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
+    :param Sequence[_builtins.str] ids: (Optional, List) A list of Chain IDs.
     :param _builtins.str instance_id: The ID of CR Enterprise Edition instance.
     :param _builtins.str name_regex: A regex string to filter results by Chain name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).

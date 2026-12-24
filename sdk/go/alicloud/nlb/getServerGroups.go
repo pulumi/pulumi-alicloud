@@ -80,23 +80,23 @@ type GetServerGroupsArgs struct {
 
 // A collection of values returned by getServerGroups.
 type GetServerGroupsResult struct {
-	// A list of Nlb Server Groups. Each element contains the following attributes:
+	// A list of Nlb Server Groups.
 	Groups []GetServerGroupsGroup `pulumi:"groups"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Server Group names.
+	// (List) A list of Server Group names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the resource group to which the security group belongs.
+	// (String) The ID of the resource group to which the security group belongs.
 	ResourceGroupId  *string  `pulumi:"resourceGroupId"`
 	ServerGroupNames []string `pulumi:"serverGroupNames"`
-	// The type of the server group.
+	// (String) The type of the server group.
 	ServerGroupType *string `pulumi:"serverGroupType"`
-	// The status of the server group.
+	// (String) The status of the server group.
 	Status *string `pulumi:"status"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -144,7 +144,7 @@ func (o GetServerGroupsResultOutput) ToGetServerGroupsResultOutputWithContext(ct
 	return o
 }
 
-// A list of Nlb Server Groups. Each element contains the following attributes:
+// A list of Nlb Server Groups.
 func (o GetServerGroupsResultOutput) Groups() GetServerGroupsGroupArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []GetServerGroupsGroup { return v.Groups }).(GetServerGroupsGroupArrayOutput)
 }
@@ -162,7 +162,7 @@ func (o GetServerGroupsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Server Group names.
+// (List) A list of Server Group names.
 func (o GetServerGroupsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -171,7 +171,7 @@ func (o GetServerGroupsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the security group belongs.
+// (String) The ID of the resource group to which the security group belongs.
 func (o GetServerGroupsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
@@ -180,17 +180,17 @@ func (o GetServerGroupsResultOutput) ServerGroupNames() pulumi.StringArrayOutput
 	return o.ApplyT(func(v GetServerGroupsResult) []string { return v.ServerGroupNames }).(pulumi.StringArrayOutput)
 }
 
-// The type of the server group.
+// (String) The type of the server group.
 func (o GetServerGroupsResultOutput) ServerGroupType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.ServerGroupType }).(pulumi.StringPtrOutput)
 }
 
-// The status of the server group.
+// (String) The status of the server group.
 func (o GetServerGroupsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetServerGroupsResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetServerGroupsResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

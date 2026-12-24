@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRoutesRouteMatchHeaderResult> Headers;
         /// <summary>
-        /// Specifies whether the path is case-sensitive.
+        /// (Bool) Specifies whether the path is case-sensitive.
         /// </summary>
         public readonly bool IgnoreUriCase;
         /// <summary>
-        /// The request method.
+        /// (List) The request method.
         /// </summary>
         public readonly ImmutableArray<string> Methods;
         /// <summary>

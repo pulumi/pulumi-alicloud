@@ -123,25 +123,25 @@ type GetInstancesArgs struct {
 
 // A collection of values returned by getInstances.
 type GetInstancesResult struct {
-	// The zone ID of the instance.
+	// (String) The zone ID of the instance.
 	AvailabilityZone *string `pulumi:"availabilityZone"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The instance type.
+	// (String) The instance type.
 	InstanceClass *string `pulumi:"instanceClass"`
-	// The instance architecture.
+	// (String) The instance architecture.
 	InstanceType *string `pulumi:"instanceType"`
-	// A list of Instances. Each element contains the following attributes:
+	// A list of Instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// (Available since v1.42.0) A list of Instance names.
+	// (List, Available since v1.42.0) A list of Instance names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The instance status.
+	// (String) The instance status.
 	Status *string `pulumi:"status"`
-	// (Available since v1.66.0) The details of the resource tags.
+	// (Map, Available since v1.66.0) The details of the resource tags.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -191,7 +191,7 @@ func (o GetInstancesResultOutput) ToGetInstancesResultOutputWithContext(ctx cont
 	return o
 }
 
-// The zone ID of the instance.
+// (String) The zone ID of the instance.
 func (o GetInstancesResultOutput) AvailabilityZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
 }
@@ -209,17 +209,17 @@ func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The instance type.
+// (String) The instance type.
 func (o GetInstancesResultOutput) InstanceClass() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.InstanceClass }).(pulumi.StringPtrOutput)
 }
 
-// The instance architecture.
+// (String) The instance architecture.
 func (o GetInstancesResultOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Instances. Each element contains the following attributes:
+// A list of Instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -228,7 +228,7 @@ func (o GetInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.42.0) A list of Instance names.
+// (List, Available since v1.42.0) A list of Instance names.
 func (o GetInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -237,12 +237,12 @@ func (o GetInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The instance status.
+// (String) The instance status.
 func (o GetInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.66.0) The details of the resource tags.
+// (Map, Available since v1.66.0) The details of the resource tags.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

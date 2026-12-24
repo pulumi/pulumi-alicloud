@@ -25,7 +25,7 @@ class VersionArgs:
         """
         The set of arguments for constructing a Version resource.
 
-        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
         :param pulumi.Input[_builtins.str] description: The Site version's description.
         """
@@ -38,7 +38,7 @@ class VersionArgs:
     @pulumi.getter(name="originVersion")
     def origin_version(self) -> pulumi.Input[_builtins.int]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "origin_version")
 
@@ -83,12 +83,12 @@ class _VersionState:
         """
         Input properties used for looking up and filtering Version resources.
 
-        :param pulumi.Input[_builtins.str] create_time: The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         :param pulumi.Input[_builtins.str] description: The Site version's description.
-        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
-        :param pulumi.Input[_builtins.str] status: Site version status:：`online`.：`configuring`._faild`：`configure_faild`.
+        :param pulumi.Input[_builtins.int] site_version: (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
+        :param pulumi.Input[_builtins.str] status: (String) Site version status: `online`, `configuring`, `faild`, `configure_faild`.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -107,7 +107,7 @@ class _VersionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -131,7 +131,7 @@ class _VersionState:
     @pulumi.getter(name="originVersion")
     def origin_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "origin_version")
 
@@ -155,7 +155,7 @@ class _VersionState:
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -167,7 +167,7 @@ class _VersionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Site version status:：`online`.：`configuring`._faild`：`configure_faild`.
+        (String) Site version status: `online`, `configuring`, `faild`, `configure_faild`.
         """
         return pulumi.get(self, "status")
 
@@ -232,7 +232,7 @@ class Version(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The Site version's description.
-        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
         """
         ...
@@ -344,12 +344,12 @@ class Version(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         :param pulumi.Input[_builtins.str] description: The Site version's description.
-        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        :param pulumi.Input[_builtins.int] origin_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         :param pulumi.Input[_builtins.str] site_id: The site ID, which can be obtained by calling the ListSites API.
-        :param pulumi.Input[_builtins.int] site_version: The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
-        :param pulumi.Input[_builtins.str] status: Site version status:：`online`.：`configuring`._faild`：`configure_faild`.
+        :param pulumi.Input[_builtins.int] site_version: (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
+        :param pulumi.Input[_builtins.str] status: (String) Site version status: `online`, `configuring`, `faild`, `configure_faild`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -385,7 +385,7 @@ class Version(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        (String) The creation time. The date format follows ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -401,7 +401,7 @@ class Version(pulumi.CustomResource):
     @pulumi.getter(name="originVersion")
     def origin_version(self) -> pulumi.Output[_builtins.int]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "origin_version")
 
@@ -417,7 +417,7 @@ class Version(pulumi.CustomResource):
     @pulumi.getter(name="siteVersion")
     def site_version(self) -> pulumi.Output[_builtins.int]:
         """
-        The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+        (Int) The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
         """
         return pulumi.get(self, "site_version")
 
@@ -425,7 +425,7 @@ class Version(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Site version status:：`online`.：`configuring`._faild`：`configure_faild`.
+        (String) Site version status: `online`, `configuring`, `faild`, `configure_faild`.
         """
         return pulumi.get(self, "status")
 

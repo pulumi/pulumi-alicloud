@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Ram
     public sealed class GetAccountAliasResult
     {
         /// <summary>
-        /// Alias of the account.
+        /// (String) Alias of the account.
         /// </summary>
         public readonly string AccountAlias;
         /// <summary>

@@ -88,17 +88,17 @@ type GetCacheReserveInstancesArgs struct {
 
 // A collection of values returned by getCacheReserveInstances.
 type GetCacheReserveInstancesResult struct {
-	// The ID of the Cache Reserve Instance.
+	// (String) The ID of the Cache Reserve Instance.
 	CacheReserveInstanceId *string `pulumi:"cacheReserveInstanceId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of Cache Reserve Instances. Each element contains the following attributes:
+	// A list of Cache Reserve Instances.
 	Instances  []GetCacheReserveInstancesInstance `pulumi:"instances"`
 	OutputFile *string                            `pulumi:"outputFile"`
 	SortBy     *string                            `pulumi:"sortBy"`
 	SortOrder  *string                            `pulumi:"sortOrder"`
-	// The status of the instance.
+	// (String) The status of the instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -142,7 +142,7 @@ func (o GetCacheReserveInstancesResultOutput) ToGetCacheReserveInstancesResultOu
 	return o
 }
 
-// The ID of the Cache Reserve Instance.
+// (String) The ID of the Cache Reserve Instance.
 func (o GetCacheReserveInstancesResultOutput) CacheReserveInstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesResult) *string { return v.CacheReserveInstanceId }).(pulumi.StringPtrOutput)
 }
@@ -156,7 +156,7 @@ func (o GetCacheReserveInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of Cache Reserve Instances. Each element contains the following attributes:
+// A list of Cache Reserve Instances.
 func (o GetCacheReserveInstancesResultOutput) Instances() GetCacheReserveInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesResult) []GetCacheReserveInstancesInstance { return v.Instances }).(GetCacheReserveInstancesInstanceArrayOutput)
 }
@@ -173,7 +173,7 @@ func (o GetCacheReserveInstancesResultOutput) SortOrder() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetCacheReserveInstancesResult) *string { return v.SortOrder }).(pulumi.StringPtrOutput)
 }
 
-// The status of the instance.
+// (String) The status of the instance.
 func (o GetCacheReserveInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCacheReserveInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

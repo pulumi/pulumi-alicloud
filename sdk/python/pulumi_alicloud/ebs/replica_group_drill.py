@@ -50,8 +50,8 @@ class _ReplicaGroupDrillState:
         Input properties used for looking up and filtering ReplicaGroupDrill resources.
 
         :param pulumi.Input[_builtins.str] group_id: The ID of the replication group. You can use the describediskreplicaggroups interface to query the asynchronous replication group list to obtain the value of the replication group ID input parameter.
-        :param pulumi.Input[_builtins.str] replica_group_drill_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] status: Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        :param pulumi.Input[_builtins.str] replica_group_drill_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         if group_id is not None:
             pulumi.set(__self__, "group_id", group_id)
@@ -76,7 +76,7 @@ class _ReplicaGroupDrillState:
     @pulumi.getter(name="replicaGroupDrillId")
     def replica_group_drill_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "replica_group_drill_id")
 
@@ -88,7 +88,7 @@ class _ReplicaGroupDrillState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         return pulumi.get(self, "status")
 
@@ -232,8 +232,8 @@ class ReplicaGroupDrill(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] group_id: The ID of the replication group. You can use the describediskreplicaggroups interface to query the asynchronous replication group list to obtain the value of the replication group ID input parameter.
-        :param pulumi.Input[_builtins.str] replica_group_drill_id: The first ID of the resource.
-        :param pulumi.Input[_builtins.str] status: Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        :param pulumi.Input[_builtins.str] replica_group_drill_id: (String) The first ID of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -268,7 +268,7 @@ class ReplicaGroupDrill(pulumi.CustomResource):
     @pulumi.getter(name="replicaGroupDrillId")
     def replica_group_drill_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "replica_group_drill_id")
 
@@ -276,7 +276,7 @@ class ReplicaGroupDrill(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
+        (String) Walkthrough status. _failed: Execution failed._failed: Cleanup failed.
         """
         return pulumi.get(self, "status")
 

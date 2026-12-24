@@ -13,37 +13,37 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
     public sealed class PublicNetworkAddressReplicaSetGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection address of the node.
+        /// (String) The connection address of the node.
         /// </summary>
         [Input("connectionDomain")]
         public Input<string>? ConnectionDomain { get; set; }
 
         /// <summary>
-        /// The connection port of the node.
+        /// (String) The connection port of the node.
         /// </summary>
         [Input("connectionPort")]
         public Input<string>? ConnectionPort { get; set; }
 
         /// <summary>
-        /// The connection type.
+        /// (String) The connection type.
         /// </summary>
         [Input("connectionType")]
         public Input<string>? ConnectionType { get; set; }
 
         /// <summary>
-        /// The network type, should be always "Public".
+        /// (String) The network type, should be always "Public".
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         [Input("replicaSetRole")]
         public Input<string>? ReplicaSetRole { get; set; }
 
         /// <summary>
-        /// The id of the role.
+        /// (String) The id of the role.
         /// </summary>
         [Input("roleId")]
         public Input<string>? RoleId { get; set; }

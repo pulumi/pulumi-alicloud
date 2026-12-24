@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// 
     /// &gt; **NOTE:** Available since v1.224.0.
     /// 
-    /// &gt; **NOTE** Since v1.276.0. Set `NewOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
+    /// &gt; **NOTE:** Since v1.276.0. Set `NewOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` to manage the policy ordering.&lt;br&gt;
     /// If you want manged the policy order in parallel, **do not** set the `NewOrder`, instead use `alicloud.cloudfirewall.NatFirewallControlPolicyOrder` manage the policy order.
     /// 
     /// ## Example Usage
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> AclAction { get; private set; } = null!;
 
         /// <summary>
-        /// The unique ID of the security access control policy.
+        /// (String) The unique ID of the security access control policy.
         /// </summary>
         [Output("aclUuid")]
         public Output<string> AclUuid { get; private set; } = null!;
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<ImmutableArray<string>> ApplicationNameLists { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the policy was created.
+        /// (Int) The time when the policy was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -344,7 +344,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// Collection of recurring dates for the policy validity period of the access control policy.
         /// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
         /// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-        /// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+        /// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         /// </summary>
         [Output("repeatDays")]
         public Output<ImmutableArray<int>> RepeatDays { get; private set; } = null!;
@@ -574,7 +574,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// Collection of recurring dates for the policy validity period of the access control policy.
         /// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
         /// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-        /// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+        /// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         /// </summary>
         public InputList<int> RepeatDays
         {
@@ -646,7 +646,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? AclAction { get; set; }
 
         /// <summary>
-        /// The unique ID of the security access control policy.
+        /// (String) The unique ID of the security access control policy.
         /// </summary>
         [Input("aclUuid")]
         public Input<string>? AclUuid { get; set; }
@@ -664,7 +664,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         }
 
         /// <summary>
-        /// The time when the policy was created.
+        /// (Int) The time when the policy was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -781,7 +781,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// Collection of recurring dates for the policy validity period of the access control policy.
         /// - When RepeatType is `Permanent`, `None`, `Daily`, RepeatDays is an empty collection. For example:`[]`
         /// - When RepeatType is Weekly, RepeatDays cannot be empty. For example:`["0", "6"]`. When the RepeatType is set to Weekly, RepeatDays cannot be repeated.
-        /// - RepeatDays cannot be empty when RepeatType is 'Monthly. For example:`[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
+        /// - RepeatDays cannot be empty when RepeatType is `Monthly`. For example `[1, 31]`. When RepeatType is set to Monthly, RepeatDays cannot be repeated.
         /// </summary>
         public InputList<int> RepeatDays
         {

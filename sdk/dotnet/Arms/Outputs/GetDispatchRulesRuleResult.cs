@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetDispatchRulesRuleResult
     {
         /// <summary>
-        /// Dispatch rule ID.
+        /// (String) Dispatch rule ID.
         /// </summary>
         public readonly string DispatchRuleId;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDispatchRulesRuleGroupRuleResult> GroupRules;
         /// <summary>
-        /// The ID of the Dispatch Rule.
+        /// (String) The ID of the Dispatch Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDispatchRulesRuleNotifyTemplateResult> NotifyTemplates;
         /// <summary>
-        /// The resource status of Alert Dispatch Rule.
+        /// (String) The resource status of Alert Dispatch Rule.
         /// </summary>
         public readonly string Status;
 

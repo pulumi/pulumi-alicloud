@@ -38,7 +38,7 @@ class BucketReplicationArgs:
         :param pulumi.Input['BucketReplicationDestinationArgs'] destination: Specifies the destination for the rule. See `destination` below.
         :param pulumi.Input[_builtins.str] action: The operations that can be synchronized to the destination bucket. You can set action to one or more of the following operation types. Valid values: `ALL`(contains PUT, DELETE, and ABORT), `PUT`, `DELETE` and `ABORT`. Defaults to `ALL`.
         :param pulumi.Input['BucketReplicationEncryptionConfigurationArgs'] encryption_configuration: Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryption_configuration` below.
-        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
         :param pulumi.Input['BucketReplicationPrefixSetArgs'] prefix_set: The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefix_set` below.
         :param pulumi.Input['BucketReplicationProgressArgs'] progress: Specifies the progress for querying the progress of a data replication task of a bucket.
         :param pulumi.Input['BucketReplicationRtcArgs'] rtc: Configures the Replication Time Control (RTC) feature for a data replication task of a bucket. See `rtc` below.
@@ -116,7 +116,7 @@ class BucketReplicationArgs:
     @pulumi.getter(name="historicalObjectReplication")
     def historical_object_replication(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+        Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
         """
         return pulumi.get(self, "historical_object_replication")
 
@@ -207,13 +207,13 @@ class _BucketReplicationState:
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
         :param pulumi.Input['BucketReplicationDestinationArgs'] destination: Specifies the destination for the rule. See `destination` below.
         :param pulumi.Input['BucketReplicationEncryptionConfigurationArgs'] encryption_configuration: Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryption_configuration` below.
-        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
         :param pulumi.Input['BucketReplicationPrefixSetArgs'] prefix_set: The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefix_set` below.
         :param pulumi.Input['BucketReplicationProgressArgs'] progress: Specifies the progress for querying the progress of a data replication task of a bucket.
         :param pulumi.Input['BucketReplicationRtcArgs'] rtc: Configures the Replication Time Control (RTC) feature for a data replication task of a bucket. See `rtc` below.
-        :param pulumi.Input[_builtins.str] rule_id: The ID of the data replication rule.
+        :param pulumi.Input[_builtins.str] rule_id: (String) The ID of the data replication rule.
         :param pulumi.Input['BucketReplicationSourceSelectionCriteriaArgs'] source_selection_criteria: Specifies other conditions used to filter the source objects to replicate. See `source_selection_criteria` below.
-        :param pulumi.Input[_builtins.str] status: The status of the data replication task. Can be starting, doing and closing.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the data replication task. Can be starting, doing and closing.
         :param pulumi.Input[_builtins.str] sync_role: Specifies the role that you authorize OSS to use to replicate data. If SSE-KMS is specified to encrypt the objects replicated to the destination bucket, it must be specified.
         """
         if action is not None:
@@ -293,7 +293,7 @@ class _BucketReplicationState:
     @pulumi.getter(name="historicalObjectReplication")
     def historical_object_replication(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+        Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
         """
         return pulumi.get(self, "historical_object_replication")
 
@@ -341,7 +341,7 @@ class _BucketReplicationState:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the data replication rule.
+        (String) The ID of the data replication rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -365,7 +365,7 @@ class _BucketReplicationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the data replication task. Can be starting, doing and closing.
+        (String) The status of the data replication task. Can be starting, doing and closing.
         """
         return pulumi.get(self, "status")
 
@@ -422,43 +422,51 @@ class BucketReplication(pulumi.CustomResource):
         default = random.Integer("default",
             max=99999,
             min=10000)
-        bucket_src = alicloud.oss.Bucket("bucket_src", bucket=f"example-src-{default['result']}")
-        bucket_dest = alicloud.oss.Bucket("bucket_dest", bucket=f"example-dest-{default['result']}")
+        bucket_src = alicloud.oss.Bucket("bucket_src",
+            bucket=f"example-src-{default['result']}",
+            versioning={
+                "status": "Enabled",
+            })
+        bucket_dest = alicloud.oss.Bucket("bucket_dest",
+            bucket=f"example-dest-{default['result']}",
+            versioning={
+                "status": "Enabled",
+            })
         role = alicloud.ram.Role("role",
             role_name=f"example-role-{default['result']}",
-            assume_role_policy_document=\"\"\"\\t\\t{
-        \\t\\t  \\"Statement\\": [
-        \\t\\t\\t{
-        \\t\\t\\t  \\"Action\\": \\"sts:AssumeRole\\",
-        \\t\\t\\t  \\"Effect\\": \\"Allow\\",
-        \\t\\t\\t  \\"Principal\\": {
-        \\t\\t\\t\\t\\"Service\\": [
-        \\t\\t\\t\\t  \\"oss.aliyuncs.com\\"
-        \\t\\t\\t\\t]
-        \\t\\t\\t  }
-        \\t\\t\\t}
-        \\t\\t  ],
-        \\t\\t  \\"Version\\": \\"1\\"
-        \\t\\t}
+            assume_role_policy_document=\"\"\"{
+          \\"Statement\\": [
+         {
+           \\"Action\\": \\"sts:AssumeRole\\",
+           \\"Effect\\": \\"Allow\\",
+           \\"Principal\\": {
+          \\"Service\\": [
+            \\"oss.aliyuncs.com\\"
+          ]
+           }
+         }
+          ],
+          \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a test",
             force=True)
         policy = alicloud.ram.Policy("policy",
             policy_name=f"example-policy-{default['result']}",
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t  \\"Statement\\": [
-        \\t\\t\\t{
-        \\t\\t\\t  \\"Action\\": [
-        \\t\\t\\t\\t\\"*\\"
-        \\t\\t\\t  ],
-        \\t\\t\\t  \\"Effect\\": \\"Allow\\",
-        \\t\\t\\t  \\"Resource\\": [
-        \\t\\t\\t\\t\\"*\\"
-        \\t\\t\\t  ]
-        \\t\\t\\t}
-        \\t\\t  ],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"{
+          \\"Statement\\": [
+         {
+           \\"Action\\": [
+          \\"*\\"
+           ],
+           \\"Effect\\": \\"Allow\\",
+           \\"Resource\\": [
+          \\"*\\"
+           ]
+         }
+          ],
+         \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a policy test",
             force=True)
@@ -492,6 +500,9 @@ class BucketReplication(pulumi.CustomResource):
                 "sse_kms_encrypted_objects": {
                     "status": "Enabled",
                 },
+                "incremental_delete_marker": {
+                    "status": "Enabled",
+                },
             })
         ```
 
@@ -512,7 +523,7 @@ class BucketReplication(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
         :param pulumi.Input[Union['BucketReplicationDestinationArgs', 'BucketReplicationDestinationArgsDict', 'outputs.BucketReplicationDestination']] destination: Specifies the destination for the rule. See `destination` below.
         :param pulumi.Input[Union['BucketReplicationEncryptionConfigurationArgs', 'BucketReplicationEncryptionConfigurationArgsDict', 'outputs.BucketReplicationEncryptionConfiguration']] encryption_configuration: Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryption_configuration` below.
-        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
         :param pulumi.Input[Union['BucketReplicationPrefixSetArgs', 'BucketReplicationPrefixSetArgsDict', 'outputs.BucketReplicationPrefixSet']] prefix_set: The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefix_set` below.
         :param pulumi.Input[Union['BucketReplicationProgressArgs', 'BucketReplicationProgressArgsDict', 'outputs.BucketReplicationProgress']] progress: Specifies the progress for querying the progress of a data replication task of a bucket.
         :param pulumi.Input[Union['BucketReplicationRtcArgs', 'BucketReplicationRtcArgsDict', 'outputs.BucketReplicationRtc']] rtc: Configures the Replication Time Control (RTC) feature for a data replication task of a bucket. See `rtc` below.
@@ -544,43 +555,51 @@ class BucketReplication(pulumi.CustomResource):
         default = random.Integer("default",
             max=99999,
             min=10000)
-        bucket_src = alicloud.oss.Bucket("bucket_src", bucket=f"example-src-{default['result']}")
-        bucket_dest = alicloud.oss.Bucket("bucket_dest", bucket=f"example-dest-{default['result']}")
+        bucket_src = alicloud.oss.Bucket("bucket_src",
+            bucket=f"example-src-{default['result']}",
+            versioning={
+                "status": "Enabled",
+            })
+        bucket_dest = alicloud.oss.Bucket("bucket_dest",
+            bucket=f"example-dest-{default['result']}",
+            versioning={
+                "status": "Enabled",
+            })
         role = alicloud.ram.Role("role",
             role_name=f"example-role-{default['result']}",
-            assume_role_policy_document=\"\"\"\\t\\t{
-        \\t\\t  \\"Statement\\": [
-        \\t\\t\\t{
-        \\t\\t\\t  \\"Action\\": \\"sts:AssumeRole\\",
-        \\t\\t\\t  \\"Effect\\": \\"Allow\\",
-        \\t\\t\\t  \\"Principal\\": {
-        \\t\\t\\t\\t\\"Service\\": [
-        \\t\\t\\t\\t  \\"oss.aliyuncs.com\\"
-        \\t\\t\\t\\t]
-        \\t\\t\\t  }
-        \\t\\t\\t}
-        \\t\\t  ],
-        \\t\\t  \\"Version\\": \\"1\\"
-        \\t\\t}
+            assume_role_policy_document=\"\"\"{
+          \\"Statement\\": [
+         {
+           \\"Action\\": \\"sts:AssumeRole\\",
+           \\"Effect\\": \\"Allow\\",
+           \\"Principal\\": {
+          \\"Service\\": [
+            \\"oss.aliyuncs.com\\"
+          ]
+           }
+         }
+          ],
+          \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a test",
             force=True)
         policy = alicloud.ram.Policy("policy",
             policy_name=f"example-policy-{default['result']}",
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t  \\"Statement\\": [
-        \\t\\t\\t{
-        \\t\\t\\t  \\"Action\\": [
-        \\t\\t\\t\\t\\"*\\"
-        \\t\\t\\t  ],
-        \\t\\t\\t  \\"Effect\\": \\"Allow\\",
-        \\t\\t\\t  \\"Resource\\": [
-        \\t\\t\\t\\t\\"*\\"
-        \\t\\t\\t  ]
-        \\t\\t\\t}
-        \\t\\t  ],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"{
+          \\"Statement\\": [
+         {
+           \\"Action\\": [
+          \\"*\\"
+           ],
+           \\"Effect\\": \\"Allow\\",
+           \\"Resource\\": [
+          \\"*\\"
+           ]
+         }
+          ],
+         \\"Version\\": \\"1\\"
+        }
         \"\"\",
             description="this is a policy test",
             force=True)
@@ -612,6 +631,9 @@ class BucketReplication(pulumi.CustomResource):
             },
             source_selection_criteria={
                 "sse_kms_encrypted_objects": {
+                    "status": "Enabled",
+                },
+                "incremental_delete_marker": {
                     "status": "Enabled",
                 },
             })
@@ -711,13 +733,13 @@ class BucketReplication(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] bucket: The name of the bucket.
         :param pulumi.Input[Union['BucketReplicationDestinationArgs', 'BucketReplicationDestinationArgsDict', 'outputs.BucketReplicationDestination']] destination: Specifies the destination for the rule. See `destination` below.
         :param pulumi.Input[Union['BucketReplicationEncryptionConfigurationArgs', 'BucketReplicationEncryptionConfigurationArgsDict', 'outputs.BucketReplicationEncryptionConfiguration']] encryption_configuration: Specifies the encryption configuration for the objects replicated to the destination bucket. See `encryption_configuration` below.
-        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+        :param pulumi.Input[_builtins.str] historical_object_replication: Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
         :param pulumi.Input[Union['BucketReplicationPrefixSetArgs', 'BucketReplicationPrefixSetArgsDict', 'outputs.BucketReplicationPrefixSet']] prefix_set: The prefixes used to specify the object to replicate. Only objects that match the prefix are replicated to the destination bucket. See `prefix_set` below.
         :param pulumi.Input[Union['BucketReplicationProgressArgs', 'BucketReplicationProgressArgsDict', 'outputs.BucketReplicationProgress']] progress: Specifies the progress for querying the progress of a data replication task of a bucket.
         :param pulumi.Input[Union['BucketReplicationRtcArgs', 'BucketReplicationRtcArgsDict', 'outputs.BucketReplicationRtc']] rtc: Configures the Replication Time Control (RTC) feature for a data replication task of a bucket. See `rtc` below.
-        :param pulumi.Input[_builtins.str] rule_id: The ID of the data replication rule.
+        :param pulumi.Input[_builtins.str] rule_id: (String) The ID of the data replication rule.
         :param pulumi.Input[Union['BucketReplicationSourceSelectionCriteriaArgs', 'BucketReplicationSourceSelectionCriteriaArgsDict', 'outputs.BucketReplicationSourceSelectionCriteria']] source_selection_criteria: Specifies other conditions used to filter the source objects to replicate. See `source_selection_criteria` below.
-        :param pulumi.Input[_builtins.str] status: The status of the data replication task. Can be starting, doing and closing.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the data replication task. Can be starting, doing and closing.
         :param pulumi.Input[_builtins.str] sync_role: Specifies the role that you authorize OSS to use to replicate data. If SSE-KMS is specified to encrypt the objects replicated to the destination bucket, it must be specified.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -804,7 +826,7 @@ class BucketReplication(pulumi.CustomResource):
     @pulumi.getter(name="historicalObjectReplication")
     def historical_object_replication(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`.
+        Specifies whether to replicate historical data from the source bucket to the destination bucket before data replication is enabled. Can be `enabled` or `disabled`. Defaults to `enabled`. Valid values: `enabled`, `disabled`.
         """
         return pulumi.get(self, "historical_object_replication")
 
@@ -836,7 +858,7 @@ class BucketReplication(pulumi.CustomResource):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the data replication rule.
+        (String) The ID of the data replication rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -852,7 +874,7 @@ class BucketReplication(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the data replication task. Can be starting, doing and closing.
+        (String) The status of the data replication task. Can be starting, doing and closing.
         """
         return pulumi.get(self, "status")
 

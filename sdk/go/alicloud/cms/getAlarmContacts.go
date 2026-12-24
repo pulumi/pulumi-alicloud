@@ -13,7 +13,7 @@ import (
 
 // Provides a list of alarm contact owned by an Alibaba Cloud account.
 //
-// > **NOTE:** Available in v1.99.0+.
+// > **NOTE:** Available since v1.99.0+.
 //
 // ## Example Usage
 //
@@ -75,14 +75,14 @@ type GetAlarmContactsArgs struct {
 type GetAlarmContactsResult struct {
 	ChanelType  *string `pulumi:"chanelType"`
 	ChanelValue *string `pulumi:"chanelValue"`
-	// A list of alarm contacts. Each element contains the following attributes:
+	// A list of alarm contacts.
 	Contacts []GetAlarmContactsContact `pulumi:"contacts"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of alarm contact IDs.
+	// (List) A list of alarm contact IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of alarm contact names.
+	// (List) A list of alarm contact names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -135,7 +135,7 @@ func (o GetAlarmContactsResultOutput) ChanelValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlarmContactsResult) *string { return v.ChanelValue }).(pulumi.StringPtrOutput)
 }
 
-// A list of alarm contacts. Each element contains the following attributes:
+// A list of alarm contacts.
 func (o GetAlarmContactsResultOutput) Contacts() GetAlarmContactsContactArrayOutput {
 	return o.ApplyT(func(v GetAlarmContactsResult) []GetAlarmContactsContact { return v.Contacts }).(GetAlarmContactsContactArrayOutput)
 }
@@ -145,7 +145,7 @@ func (o GetAlarmContactsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAlarmContactsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of alarm contact IDs.
+// (List) A list of alarm contact IDs.
 func (o GetAlarmContactsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlarmContactsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -154,7 +154,7 @@ func (o GetAlarmContactsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAlarmContactsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of alarm contact names.
+// (List) A list of alarm contact names.
 func (o GetAlarmContactsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAlarmContactsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

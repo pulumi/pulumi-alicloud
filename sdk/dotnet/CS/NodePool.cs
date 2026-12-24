@@ -190,6 +190,10 @@ namespace Pulumi.AliCloud.CS
     ///     });
     /// 
     ///     // Create a managed node pool. If you need to enable maintenance window, you need to set the maintenance window in `alicloud_cs_managed_kubernetes`.
+    ///     // The management features below require the node-lifecycle-controller add-on at version
+    ///     // v2.3.13-b581b592 or later and the ack-node-problem-detector add-on at version 1.2.41 or later.
+    ///     // The service validates the installed versions and rejects the request when an add-on is
+    ///     // missing or too old, so install or upgrade them with alicloud_cs_kubernetes_addon first.
     ///     var maintenance = new AliCloud.CS.NodePool("maintenance", new()
     ///     {
     ///         NodePoolName = "maintenance",
@@ -212,7 +216,7 @@ namespace Pulumi.AliCloud.CS
     ///             AutoRepair = true,
     ///             AutoRepairPolicy = new AliCloud.CS.Inputs.NodePoolManagementAutoRepairPolicyArgs
     ///             {
-    ///                 RestartNode = true,
+    ///                 AutoRepairPolicyId = "r-repair-sys-comp-failure",
     ///             },
     ///             AutoUpgrade = true,
     ///             AutoUpgradePolicy = new AliCloud.CS.Inputs.NodePoolManagementAutoUpgradePolicyArgs
@@ -474,7 +478,10 @@ namespace Pulumi.AliCloud.CS
     ///         PrivatePoolOptionsName = name,
     ///         Period = 1,
     ///         PrivatePoolOptionsMatchCriteria = "Target",
-    ///         InstanceType = cloudEssd.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
+    ///         InstanceTypes = new[]
+    ///         {
+    ///             cloudEssd.Apply(getInstanceTypesResult =&gt; getInstanceTypesResult.InstanceTypes[0]?.Id),
+    ///         },
     ///         PeriodUnit = "Month",
     ///         AssuranceTimes = "Unlimited",
     ///     });
@@ -973,7 +980,9 @@ namespace Pulumi.AliCloud.CS
     public partial class NodePool : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations. **Note:** When `AutoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `AutoMode` below.
+        /// Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations.
+        /// 
+        /// &gt; **NOTE:** When `AutoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `AutoMode` below.
         /// </summary>
         [Output("autoMode")]
         public Output<Outputs.NodePoolAutoMode> AutoMode { get; private set; } = null!;
@@ -985,7 +994,7 @@ namespace Pulumi.AliCloud.CS
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+        /// The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
         /// </summary>
         [Output("autoRenewPeriod")]
         public Output<int?> AutoRenewPeriod { get; private set; } = null!;
@@ -1036,7 +1045,7 @@ namespace Pulumi.AliCloud.CS
         public Output<string?> DeploymentSetId { get; private set; } = null!;
 
         /// <summary>
-        /// Number of expected nodes in the node pool.
+        /// Number of expected nodes in the node pool. This parameter conflicts with `Instances`, `NodeCount`.
         /// </summary>
         [Output("desiredSize")]
         public Output<string?> DesiredSize { get; private set; } = null!;
@@ -1093,13 +1102,15 @@ namespace Pulumi.AliCloud.CS
         public Output<string> ImageType { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `False`. Valid values:
+        /// Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `True`. Valid values:
         /// </summary>
         [Output("installCloudMonitor")]
         public Output<bool?> InstallCloudMonitor { get; private set; } = null!;
 
         /// <summary>
         /// Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `Period`, `PeriodUnit`, `AutoRenew` and `AutoRenewPeriod` are required.
+        /// 
+        /// &gt; **NOTE:** Deleting a node pool, scaling in a node pool, or removing nodes in a node pool does not automatically release the subscription (`PrePaid`) nodes. To release the subscription nodes, first convert them to pay-as-you-go nodes by following the instructions in [Switch from subscription to pay-as-you-go](https://help.aliyun.com/en/ecs/change-the-billing-method-of-an-instance-from-subscription-to-pay-as-you-go-1), and then release the instances in the ECS console.
         /// </summary>
         [Output("instanceChargeType")]
         public Output<string> InstanceChargeType { get; private set; } = null!;
@@ -1123,7 +1134,7 @@ namespace Pulumi.AliCloud.CS
         public Output<ImmutableArray<string>> InstanceTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The instance list. Add existing nodes under the same cluster VPC to the node pool.
+        /// The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `NodeCount`, `ScalingConfig`, `DesiredSize`.
         /// </summary>
         [Output("instances")]
         public Output<ImmutableArray<string>> Instances { get; private set; } = null!;
@@ -1142,6 +1153,8 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// Add an existing instance to the node pool, whether to keep the original instance name. It is recommended to set to `True`.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
         [Output("keepInstanceName")]
         public Output<bool> KeepInstanceName { get; private set; } = null!;
@@ -1189,20 +1202,20 @@ namespace Pulumi.AliCloud.CS
         public Output<Outputs.NodePoolManagement> Management { get; private set; } = null!;
 
         /// <summary>
-        /// The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+        /// The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources. Valid values: `PRIORITY`, `COST_OPTIMIZED`, `BALANCE`.
         /// </summary>
         [Output("multiAzPolicy")]
         public Output<string> MultiAzPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.219.0. New field 'node_pool_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.219.0. New field `NodePoolName` instead.
         /// </summary>
         [Output("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.219.0. New field 'node_pool_name' instead.")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required.
+        /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required. This parameter conflicts with `Instances`, `DesiredSize`.
         /// </summary>
         [Output("nodeCount")]
         [Obsolete(@"Field 'node_count' has been deprecated from provider version 1.158.0. New field 'desired_size' instead.")]
@@ -1212,13 +1225,13 @@ namespace Pulumi.AliCloud.CS
         /// Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.
         /// - The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.
         /// - The node IP address is the complete private IP address of the node.
-        /// - For example, if the string `customized,aliyun,ip,com` is passed in (where 'customized' and 'ip' are fixed strings, 'aliyun' is the prefix, and 'com' is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+        /// - For example, if the string `customized,aliyun,ip,com` is passed in (where `Customized` and `Ip` are fixed strings, `Aliyun` is the prefix, and `Com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
         /// </summary>
         [Output("nodeNameMode")]
         public Output<string> NodeNameMode { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("nodePoolId")]
         public Output<string> NodePoolId { get; private set; } = null!;
@@ -1230,19 +1243,19 @@ namespace Pulumi.AliCloud.CS
         public Output<string> NodePoolName { get; private set; } = null!;
 
         /// <summary>
-        /// The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+        /// The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
         /// </summary>
         [Output("onDemandBaseCapacity")]
         public Output<string?> OnDemandBaseCapacity { get; private set; } = null!;
 
         /// <summary>
-        /// The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: 0 to 100.
+        /// The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: `0` to `100`.
         /// </summary>
         [Output("onDemandPercentageAboveBaseCapacity")]
         public Output<string?> OnDemandPercentageAboveBaseCapacity { get; private set; } = null!;
 
         /// <summary>
-        /// The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+        /// The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols). This parameter conflicts with `KeyName`, `KmsEncryptedPassword`.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
@@ -1254,13 +1267,13 @@ namespace Pulumi.AliCloud.CS
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// Node payment period unit, valid value: `Month`. Default is `Month`.
+        /// Node payment period unit, valid value: `Month`. Default is `Month`. Valid values: `Month`.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
 
         /// <summary>
-        /// Operating system release, using `ImageType` instead.
+        /// Operating system release, using `ImageType` instead. Valid values: `CentOS`, `AliyunLinux`, `Windows`, `WindowsCore`.
         /// </summary>
         [Output("platform")]
         [Obsolete(@"Field 'platform' has been deprecated from provider version 1.145.0. Operating system release, using `ImageType` instead.")]
@@ -1281,7 +1294,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// The name of the Worker RAM role.
         /// * If it is empty, the default Worker RAM role created in the cluster will be used.
-        /// * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with 'KubernetesMasterRole-'or 'KubernetesWorkerRole.
+        /// * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
         /// 
         /// &gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
         /// </summary>
@@ -1301,7 +1314,7 @@ namespace Pulumi.AliCloud.CS
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The resource pool and resource pool strategy used when launching instances. See `ResourcePoolOptions` below.
+        /// The resource pool and resource pool strategy used when launching instances. See `ResourcePoolOptions` below. It conflicts with `PrivatePoolOptions`.
         /// 
         /// &gt; **NOTE:** `ResourcePoolOptions` only takes effect when creating PostPaid (pay-as-you-go) instances, and it cannot be set together with `private_pool_options.private_pool_options_match_criteria` and `private_pool_options.private_pool_options_id`.
         /// </summary>
@@ -1329,13 +1342,13 @@ namespace Pulumi.AliCloud.CS
         public Output<string> RuntimeVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Automatic scaling configuration. See `ScalingConfig` below.
+        /// Automatic scaling configuration. See `ScalingConfig` below. This parameter conflicts with `Instances`, `NodeCount`.
         /// </summary>
         [Output("scalingConfig")]
         public Output<Outputs.NodePoolScalingConfig> ScalingConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the scaling group.
+        /// (String) The ID of the scaling group.
         /// </summary>
         [Output("scalingGroupId")]
         public Output<string> ScalingGroupId { get; private set; } = null!;
@@ -1374,7 +1387,7 @@ namespace Pulumi.AliCloud.CS
         public Output<bool?> SocEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+        /// The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
         /// </summary>
         [Output("spotInstancePools")]
         public Output<int?> SpotInstancePools { get; private set; } = null!;
@@ -1419,7 +1432,7 @@ namespace Pulumi.AliCloud.CS
         public Output<string> SystemDiskCategory { get; private set; } = null!;
 
         /// <summary>
-        /// The encryption algorithm used by the system disk. Value range: aes-256.
+        /// The encryption algorithm used by the system disk. Value range: aes-256. Valid values: `aes-256`.
         /// </summary>
         [Output("systemDiskEncryptAlgorithm")]
         public Output<string?> SystemDiskEncryptAlgorithm { get; private set; } = null!;
@@ -1447,13 +1460,13 @@ namespace Pulumi.AliCloud.CS
         public Output<string?> SystemDiskPerformanceLevel { get; private set; } = null!;
 
         /// <summary>
-        /// The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
+        /// The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
         /// </summary>
         [Output("systemDiskProvisionedIops")]
         public Output<int?> SystemDiskProvisionedIops { get; private set; } = null!;
 
         /// <summary>
-        /// The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        /// The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         /// - Basic disk: 20 to 500.
         /// - ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.
         /// - ESSD AutoPL disk (cloud_auto): 1 to 2048.
@@ -1488,8 +1501,6 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// Node pool type, value range:
-        /// -'ess': common node pool (including hosting function and auto scaling function).
-        /// -'lingjun': Lingjun node pool.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
@@ -1517,7 +1528,7 @@ namespace Pulumi.AliCloud.CS
         public Output<Outputs.NodePoolUpgradePolicy?> UpgradePolicy { get; private set; } = null!;
 
         /// <summary>
-        /// Node custom data, base64-encoded.
+        /// The custom data of the node, which is a script in cloud-init format and runs after the node joins the cluster. The value can be the script itself or its Base64-encoded form, and the provider encodes the value automatically when it is not valid Base64. The size is subject to the UserData length limit of the node pool. For example, `IyEvYmluL2Jhc2gKCmVjaG8gInRoaXMgaXMgYW4gZXhhbXBsZSI=` is a Base64-encoded shell script.
         /// </summary>
         [Output("userData")]
         public Output<string?> UserData { get; private set; } = null!;
@@ -1580,7 +1591,9 @@ namespace Pulumi.AliCloud.CS
     public sealed class NodePoolArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations. **Note:** When `AutoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `AutoMode` below.
+        /// Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations.
+        /// 
+        /// &gt; **NOTE:** When `AutoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `AutoMode` below.
         /// </summary>
         [Input("autoMode")]
         public Input<Inputs.NodePoolAutoModeArgs>? AutoMode { get; set; }
@@ -1592,7 +1605,7 @@ namespace Pulumi.AliCloud.CS
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+        /// The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -1649,7 +1662,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? DeploymentSetId { get; set; }
 
         /// <summary>
-        /// Number of expected nodes in the node pool.
+        /// Number of expected nodes in the node pool. This parameter conflicts with `Instances`, `NodeCount`.
         /// </summary>
         [Input("desiredSize")]
         public Input<string>? DesiredSize { get; set; }
@@ -1706,13 +1719,15 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ImageType { get; set; }
 
         /// <summary>
-        /// Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `False`. Valid values:
+        /// Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `True`. Valid values:
         /// </summary>
         [Input("installCloudMonitor")]
         public Input<bool>? InstallCloudMonitor { get; set; }
 
         /// <summary>
         /// Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `Period`, `PeriodUnit`, `AutoRenew` and `AutoRenewPeriod` are required.
+        /// 
+        /// &gt; **NOTE:** Deleting a node pool, scaling in a node pool, or removing nodes in a node pool does not automatically release the subscription (`PrePaid`) nodes. To release the subscription nodes, first convert them to pay-as-you-go nodes by following the instructions in [Switch from subscription to pay-as-you-go](https://help.aliyun.com/en/ecs/change-the-billing-method-of-an-instance-from-subscription-to-pay-as-you-go-1), and then release the instances in the ECS console.
         /// </summary>
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
@@ -1751,7 +1766,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<string>? _instances;
 
         /// <summary>
-        /// The instance list. Add existing nodes under the same cluster VPC to the node pool.
+        /// The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `NodeCount`, `ScalingConfig`, `DesiredSize`.
         /// </summary>
         public InputList<string> Instances
         {
@@ -1773,6 +1788,8 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// Add an existing instance to the node pool, whether to keep the original instance name. It is recommended to set to `True`.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
         [Input("keepInstanceName")]
         public Input<bool>? KeepInstanceName { get; set; }
@@ -1842,20 +1859,20 @@ namespace Pulumi.AliCloud.CS
         public Input<Inputs.NodePoolManagementArgs>? Management { get; set; }
 
         /// <summary>
-        /// The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+        /// The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources. Valid values: `PRIORITY`, `COST_OPTIMIZED`, `BALANCE`.
         /// </summary>
         [Input("multiAzPolicy")]
         public Input<string>? MultiAzPolicy { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.219.0. New field 'node_pool_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.219.0. New field `NodePoolName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.219.0. New field 'node_pool_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required.
+        /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required. This parameter conflicts with `Instances`, `DesiredSize`.
         /// </summary>
         [Input("nodeCount")]
         [Obsolete(@"Field 'node_count' has been deprecated from provider version 1.158.0. New field 'desired_size' instead.")]
@@ -1865,7 +1882,7 @@ namespace Pulumi.AliCloud.CS
         /// Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.
         /// - The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.
         /// - The node IP address is the complete private IP address of the node.
-        /// - For example, if the string `customized,aliyun,ip,com` is passed in (where 'customized' and 'ip' are fixed strings, 'aliyun' is the prefix, and 'com' is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+        /// - For example, if the string `customized,aliyun,ip,com` is passed in (where `Customized` and `Ip` are fixed strings, `Aliyun` is the prefix, and `Com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
         /// </summary>
         [Input("nodeNameMode")]
         public Input<string>? NodeNameMode { get; set; }
@@ -1877,13 +1894,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? NodePoolName { get; set; }
 
         /// <summary>
-        /// The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+        /// The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
         /// </summary>
         [Input("onDemandBaseCapacity")]
         public Input<string>? OnDemandBaseCapacity { get; set; }
 
         /// <summary>
-        /// The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: 0 to 100.
+        /// The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: `0` to `100`.
         /// </summary>
         [Input("onDemandPercentageAboveBaseCapacity")]
         public Input<string>? OnDemandPercentageAboveBaseCapacity { get; set; }
@@ -1892,7 +1909,7 @@ namespace Pulumi.AliCloud.CS
         private Input<string>? _password;
 
         /// <summary>
-        /// The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+        /// The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols). This parameter conflicts with `KeyName`, `KmsEncryptedPassword`.
         /// </summary>
         public Input<string>? Password
         {
@@ -1911,13 +1928,13 @@ namespace Pulumi.AliCloud.CS
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Node payment period unit, valid value: `Month`. Default is `Month`.
+        /// Node payment period unit, valid value: `Month`. Default is `Month`. Valid values: `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// Operating system release, using `ImageType` instead.
+        /// Operating system release, using `ImageType` instead. Valid values: `CentOS`, `AliyunLinux`, `Windows`, `WindowsCore`.
         /// </summary>
         [Input("platform")]
         [Obsolete(@"Field 'platform' has been deprecated from provider version 1.145.0. Operating system release, using `ImageType` instead.")]
@@ -1938,7 +1955,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// The name of the Worker RAM role.
         /// * If it is empty, the default Worker RAM role created in the cluster will be used.
-        /// * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with 'KubernetesMasterRole-'or 'KubernetesWorkerRole.
+        /// * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
         /// 
         /// &gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
         /// </summary>
@@ -1964,7 +1981,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The resource pool and resource pool strategy used when launching instances. See `ResourcePoolOptions` below.
+        /// The resource pool and resource pool strategy used when launching instances. See `ResourcePoolOptions` below. It conflicts with `PrivatePoolOptions`.
         /// 
         /// &gt; **NOTE:** `ResourcePoolOptions` only takes effect when creating PostPaid (pay-as-you-go) instances, and it cannot be set together with `private_pool_options.private_pool_options_match_criteria` and `private_pool_options.private_pool_options_id`.
         /// </summary>
@@ -1992,7 +2009,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? RuntimeVersion { get; set; }
 
         /// <summary>
-        /// Automatic scaling configuration. See `ScalingConfig` below.
+        /// Automatic scaling configuration. See `ScalingConfig` below. This parameter conflicts with `Instances`, `NodeCount`.
         /// </summary>
         [Input("scalingConfig")]
         public Input<Inputs.NodePoolScalingConfigArgs>? ScalingConfig { get; set; }
@@ -2037,7 +2054,7 @@ namespace Pulumi.AliCloud.CS
         public Input<bool>? SocEnabled { get; set; }
 
         /// <summary>
-        /// The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+        /// The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
         /// </summary>
         [Input("spotInstancePools")]
         public Input<int>? SpotInstancePools { get; set; }
@@ -2094,7 +2111,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
-        /// The encryption algorithm used by the system disk. Value range: aes-256.
+        /// The encryption algorithm used by the system disk. Value range: aes-256. Valid values: `aes-256`.
         /// </summary>
         [Input("systemDiskEncryptAlgorithm")]
         public Input<string>? SystemDiskEncryptAlgorithm { get; set; }
@@ -2122,13 +2139,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? SystemDiskPerformanceLevel { get; set; }
 
         /// <summary>
-        /// The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
+        /// The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
         /// </summary>
         [Input("systemDiskProvisionedIops")]
         public Input<int>? SystemDiskProvisionedIops { get; set; }
 
         /// <summary>
-        /// The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        /// The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         /// - Basic disk: 20 to 500.
         /// - ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.
         /// - ESSD AutoPL disk (cloud_auto): 1 to 2048.
@@ -2175,8 +2192,6 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// Node pool type, value range:
-        /// -'ess': common node pool (including hosting function and auto scaling function).
-        /// -'lingjun': Lingjun node pool.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -2204,7 +2219,7 @@ namespace Pulumi.AliCloud.CS
         public Input<Inputs.NodePoolUpgradePolicyArgs>? UpgradePolicy { get; set; }
 
         /// <summary>
-        /// Node custom data, base64-encoded.
+        /// The custom data of the node, which is a script in cloud-init format and runs after the node joins the cluster. The value can be the script itself or its Base64-encoded form, and the provider encodes the value automatically when it is not valid Base64. The size is subject to the UserData length limit of the node pool. For example, `IyEvYmluL2Jhc2gKCmVjaG8gInRoaXMgaXMgYW4gZXhhbXBsZSI=` is a Base64-encoded shell script.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }
@@ -2230,7 +2245,9 @@ namespace Pulumi.AliCloud.CS
     public sealed class NodePoolState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations. **Note:** When `AutoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `AutoMode` below.
+        /// Whether to enable auto mode. When enabled, the system will automatically manage the node pool with optimized default configurations.
+        /// 
+        /// &gt; **NOTE:** When `AutoMode` is enabled, many parameters will be automatically set to default values and cannot be modified. See `auto_mode.enable` below for details. See `AutoMode` below.
         /// </summary>
         [Input("autoMode")]
         public Input<Inputs.NodePoolAutoModeGetArgs>? AutoMode { get; set; }
@@ -2242,7 +2259,7 @@ namespace Pulumi.AliCloud.CS
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: 1.
+        /// The automatic renewal period of nodes in the node pool takes effect only when you select Prepaid and Automatic Renewal, and is a required value. When `PeriodUnit = Month`, the value range is {1, 2, 3, 6, 12}. Default value: `1`.
         /// </summary>
         [Input("autoRenewPeriod")]
         public Input<int>? AutoRenewPeriod { get; set; }
@@ -2299,7 +2316,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? DeploymentSetId { get; set; }
 
         /// <summary>
-        /// Number of expected nodes in the node pool.
+        /// Number of expected nodes in the node pool. This parameter conflicts with `Instances`, `NodeCount`.
         /// </summary>
         [Input("desiredSize")]
         public Input<string>? DesiredSize { get; set; }
@@ -2356,13 +2373,15 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ImageType { get; set; }
 
         /// <summary>
-        /// Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `False`. Valid values:
+        /// Whether to install cloud monitoring on the ECS node. After installation, you can view the monitoring information of the created ECS instance in the cloud monitoring console and recommend enable it. Default value: `True`. Valid values:
         /// </summary>
         [Input("installCloudMonitor")]
         public Input<bool>? InstallCloudMonitor { get; set; }
 
         /// <summary>
         /// Node payment type. Valid values: `PostPaid`, `PrePaid`, default is `PostPaid`. If value is `PrePaid`, the arguments `Period`, `PeriodUnit`, `AutoRenew` and `AutoRenewPeriod` are required.
+        /// 
+        /// &gt; **NOTE:** Deleting a node pool, scaling in a node pool, or removing nodes in a node pool does not automatically release the subscription (`PrePaid`) nodes. To release the subscription nodes, first convert them to pay-as-you-go nodes by following the instructions in [Switch from subscription to pay-as-you-go](https://help.aliyun.com/en/ecs/change-the-billing-method-of-an-instance-from-subscription-to-pay-as-you-go-1), and then release the instances in the ECS console.
         /// </summary>
         [Input("instanceChargeType")]
         public Input<string>? InstanceChargeType { get; set; }
@@ -2401,7 +2420,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<string>? _instances;
 
         /// <summary>
-        /// The instance list. Add existing nodes under the same cluster VPC to the node pool.
+        /// The instance list. Add existing nodes under the same cluster VPC to the node pool. This parameter conflicts with `NodeCount`, `ScalingConfig`, `DesiredSize`.
         /// </summary>
         public InputList<string> Instances
         {
@@ -2423,6 +2442,8 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// Add an existing instance to the node pool, whether to keep the original instance name. It is recommended to set to `True`.
+        /// 
+        /// The following arguments will be discarded. Please use new fields as soon as possible:
         /// </summary>
         [Input("keepInstanceName")]
         public Input<bool>? KeepInstanceName { get; set; }
@@ -2492,20 +2513,20 @@ namespace Pulumi.AliCloud.CS
         public Input<Inputs.NodePoolManagementGetArgs>? Management { get; set; }
 
         /// <summary>
-        /// The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources.
+        /// The scaling policy for ECS instances in a multi-zone scaling group. Valid value: `PRIORITY`, `COST_OPTIMIZED` and `BALANCE`. `PRIORITY`: scales the capacity according to the virtual switches you define (VSwitchIds.N). When an ECS instance cannot be created in the zone where the higher-priority vSwitch is located, the next-priority vSwitch is automatically used to create an ECS instance. `COST_OPTIMIZED`: try to create by vCPU unit price from low to high. When the scaling configuration is configured with multiple instances of preemptible billing, preemptible instances are created first. You can continue to use the `CompensateWithOnDemand` parameter to specify whether to automatically try to create a preemptible instance by paying for it. It takes effect only when the scaling configuration has multi-instance specifications or preemptible instances. `BALANCE`: distributes ECS instances evenly among the multi-zone specified by the scaling group. If the zones become unbalanced due to insufficient inventory, you can use the API RebalanceInstances to balance resources. Valid values: `PRIORITY`, `COST_OPTIMIZED`, `BALANCE`.
         /// </summary>
         [Input("multiAzPolicy")]
         public Input<string>? MultiAzPolicy { get; set; }
 
         /// <summary>
-        /// . Field 'name' has been deprecated from provider version 1.219.0. New field 'node_pool_name' instead.
+        /// . Field `Name` has been deprecated from provider version 1.219.0. New field `NodePoolName` instead.
         /// </summary>
         [Input("name")]
         [Obsolete(@"Field 'name' has been deprecated since provider version 1.219.0. New field 'node_pool_name' instead.")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required.
+        /// The worker node number of the node pool. From version 1.111.0, `NodeCount` is not required. This parameter conflicts with `Instances`, `DesiredSize`.
         /// </summary>
         [Input("nodeCount")]
         [Obsolete(@"Field 'node_count' has been deprecated from provider version 1.158.0. New field 'desired_size' instead.")]
@@ -2515,13 +2536,13 @@ namespace Pulumi.AliCloud.CS
         /// Each node name consists of a prefix, its private network IP, and a suffix, separated by commas. The input format is `customized,,ip,`.
         /// - The prefix and suffix can be composed of one or more parts separated by '.', each part can use lowercase letters, numbers and '-', and the beginning and end of the node name must be lowercase letters and numbers.
         /// - The node IP address is the complete private IP address of the node.
-        /// - For example, if the string `customized,aliyun,ip,com` is passed in (where 'customized' and 'ip' are fixed strings, 'aliyun' is the prefix, and 'com' is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
+        /// - For example, if the string `customized,aliyun,ip,com` is passed in (where `Customized` and `Ip` are fixed strings, `Aliyun` is the prefix, and `Com` is the suffix), the name of the node is `aliyun192.168.xxx.xxxcom`.
         /// </summary>
         [Input("nodeNameMode")]
         public Input<string>? NodeNameMode { get; set; }
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("nodePoolId")]
         public Input<string>? NodePoolId { get; set; }
@@ -2533,13 +2554,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? NodePoolName { get; set; }
 
         /// <summary>
-        /// The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: 0 to 1000. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
+        /// The minimum number of pay-as-you-go instances that must be kept in the scaling group. Valid values: `0` to `1000`. If the number of pay-as-you-go instances is less than the value of this parameter, Auto Scaling preferably creates pay-as-you-go instances.
         /// </summary>
         [Input("onDemandBaseCapacity")]
         public Input<string>? OnDemandBaseCapacity { get; set; }
 
         /// <summary>
-        /// The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: 0 to 100.
+        /// The percentage of pay-as-you-go instances among the extra instances that exceed the number specified by `OnDemandBaseCapacity`. Valid values: `0` to `100`.
         /// </summary>
         [Input("onDemandPercentageAboveBaseCapacity")]
         public Input<string>? OnDemandPercentageAboveBaseCapacity { get; set; }
@@ -2548,7 +2569,7 @@ namespace Pulumi.AliCloud.CS
         private Input<string>? _password;
 
         /// <summary>
-        /// The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols).
+        /// The password of ssh login. You have to specify one of `Password` and `KeyName` fields. The password rule is 8 to 30 characters and contains at least three items (upper and lower case letters, numbers, and special symbols). This parameter conflicts with `KeyName`, `KmsEncryptedPassword`.
         /// </summary>
         public Input<string>? Password
         {
@@ -2567,13 +2588,13 @@ namespace Pulumi.AliCloud.CS
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// Node payment period unit, valid value: `Month`. Default is `Month`.
+        /// Node payment period unit, valid value: `Month`. Default is `Month`. Valid values: `Month`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
 
         /// <summary>
-        /// Operating system release, using `ImageType` instead.
+        /// Operating system release, using `ImageType` instead. Valid values: `CentOS`, `AliyunLinux`, `Windows`, `WindowsCore`.
         /// </summary>
         [Input("platform")]
         [Obsolete(@"Field 'platform' has been deprecated from provider version 1.145.0. Operating system release, using `ImageType` instead.")]
@@ -2594,7 +2615,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// The name of the Worker RAM role.
         /// * If it is empty, the default Worker RAM role created in the cluster will be used.
-        /// * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with 'KubernetesMasterRole-'or 'KubernetesWorkerRole.
+        /// * If the specified RAM role is not empty, the specified RAM role must be a **Common Service role**, and its **trusted service** configuration must be **cloud server**. For more information, see [Create a common service role](https://help.aliyun.com/document_detail/116800.html). If the specified RAM role is not the default Worker RAM role created in the cluster, the role name cannot start with `KubernetesMasterRole-` or `KubernetesWorkerRole-`.
         /// 
         /// &gt; **NOTE:**  This parameter is only supported for ACK-managed clusters of 1.22 or later versions.
         /// </summary>
@@ -2620,7 +2641,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The resource pool and resource pool strategy used when launching instances. See `ResourcePoolOptions` below.
+        /// The resource pool and resource pool strategy used when launching instances. See `ResourcePoolOptions` below. It conflicts with `PrivatePoolOptions`.
         /// 
         /// &gt; **NOTE:** `ResourcePoolOptions` only takes effect when creating PostPaid (pay-as-you-go) instances, and it cannot be set together with `private_pool_options.private_pool_options_match_criteria` and `private_pool_options.private_pool_options_id`.
         /// </summary>
@@ -2648,13 +2669,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? RuntimeVersion { get; set; }
 
         /// <summary>
-        /// Automatic scaling configuration. See `ScalingConfig` below.
+        /// Automatic scaling configuration. See `ScalingConfig` below. This parameter conflicts with `Instances`, `NodeCount`.
         /// </summary>
         [Input("scalingConfig")]
         public Input<Inputs.NodePoolScalingConfigGetArgs>? ScalingConfig { get; set; }
 
         /// <summary>
-        /// The ID of the scaling group.
+        /// (String) The ID of the scaling group.
         /// </summary>
         [Input("scalingGroupId")]
         public Input<string>? ScalingGroupId { get; set; }
@@ -2699,7 +2720,7 @@ namespace Pulumi.AliCloud.CS
         public Input<bool>? SocEnabled { get; set; }
 
         /// <summary>
-        /// The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: 1 to 10.
+        /// The number of instance types that are available. Auto Scaling creates preemptible instances of multiple instance types that are available at the lowest cost. Valid values: `1` to `10`.
         /// </summary>
         [Input("spotInstancePools")]
         public Input<int>? SpotInstancePools { get; set; }
@@ -2756,7 +2777,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? SystemDiskCategory { get; set; }
 
         /// <summary>
-        /// The encryption algorithm used by the system disk. Value range: aes-256.
+        /// The encryption algorithm used by the system disk. Value range: aes-256. Valid values: `aes-256`.
         /// </summary>
         [Input("systemDiskEncryptAlgorithm")]
         public Input<string>? SystemDiskEncryptAlgorithm { get; set; }
@@ -2784,13 +2805,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? SystemDiskPerformanceLevel { get; set; }
 
         /// <summary>
-        /// The predefined IOPS of a system disk. Valid values: 0 to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
+        /// The predefined IOPS of a system disk. Valid values: `0` to min{50,000, 1,000 × Capacity - Baseline IOPS}. Baseline IOPS = min{1,800 + 50 × Capacity, 50,000}. This parameter is supported only when `SystemDiskCategory` is set to `CloudAuto`.
         /// </summary>
         [Input("systemDiskProvisionedIops")]
         public Input<int>? SystemDiskProvisionedIops { get; set; }
 
         /// <summary>
-        /// The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: 40 or the size of the image, whichever is larger.
+        /// The size of the system disk. Unit: GiB. The value of this parameter must be at least 1 and greater than or equal to the image size. Default value: `40` or the size of the image, whichever is larger.
         /// - Basic disk: 20 to 500.
         /// - ESSD (cloud_essd): The valid values vary based on the performance level of the ESSD. PL0 ESSD: 1 to 2048. PL1 ESSD: 20 to 2048. PL2 ESSD: 461 to 2048. PL3 ESSD: 1261 to 2048.
         /// - ESSD AutoPL disk (cloud_auto): 1 to 2048.
@@ -2837,8 +2858,6 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// Node pool type, value range:
-        /// -'ess': common node pool (including hosting function and auto scaling function).
-        /// -'lingjun': Lingjun node pool.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -2866,7 +2885,7 @@ namespace Pulumi.AliCloud.CS
         public Input<Inputs.NodePoolUpgradePolicyGetArgs>? UpgradePolicy { get; set; }
 
         /// <summary>
-        /// Node custom data, base64-encoded.
+        /// The custom data of the node, which is a script in cloud-init format and runs after the node joins the cluster. The value can be the script itself or its Base64-encoded form, and the provider encodes the value automatically when it is not valid Base64. The size is subject to the UserData length limit of the node pool. For example, `IyEvYmluL2Jhc2gKCmVjaG8gInRoaXMgaXMgYW4gZXhhbXBsZSI=` is a Base64-encoded shell script.
         /// </summary>
         [Input("userData")]
         public Input<string>? UserData { get; set; }

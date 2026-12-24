@@ -86,7 +86,7 @@ import (
 type EnterpriseSnapshotPolicy struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Snapshot replication information. See `crossRegionCopyInfo` below.
 	CrossRegionCopyInfo EnterpriseSnapshotPolicyCrossRegionCopyInfoOutput `pulumi:"crossRegionCopyInfo"`
@@ -102,13 +102,16 @@ type EnterpriseSnapshotPolicy struct {
 	Schedule EnterpriseSnapshotPolicyScheduleOutput `pulumi:"schedule"`
 	// Snapshot special retention rules. See `specialRetainRules` below.
 	SpecialRetainRules EnterpriseSnapshotPolicySpecialRetainRulesOutput `pulumi:"specialRetainRules"`
-	// The status of the resource.
+	// The status of the resource. Supported values:
+	// - `DISABLED`: The policy is disabled.
+	// - `ENABLED`: The policy is enabled.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Snapshot storage policy. See `storageRule` below.
 	StorageRule EnterpriseSnapshotPolicyStorageRulePtrOutput `pulumi:"storageRule"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Represents the target type of resource binding.
+	// The target type of resource binding. Supported values:
+	// - `DISK`: Disk.
 	TargetType pulumi.StringOutput `pulumi:"targetType"`
 }
 
@@ -154,7 +157,7 @@ func GetEnterpriseSnapshotPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EnterpriseSnapshotPolicy resources.
 type enterpriseSnapshotPolicyState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// Snapshot replication information. See `crossRegionCopyInfo` below.
 	CrossRegionCopyInfo *EnterpriseSnapshotPolicyCrossRegionCopyInfo `pulumi:"crossRegionCopyInfo"`
@@ -170,18 +173,21 @@ type enterpriseSnapshotPolicyState struct {
 	Schedule *EnterpriseSnapshotPolicySchedule `pulumi:"schedule"`
 	// Snapshot special retention rules. See `specialRetainRules` below.
 	SpecialRetainRules *EnterpriseSnapshotPolicySpecialRetainRules `pulumi:"specialRetainRules"`
-	// The status of the resource.
+	// The status of the resource. Supported values:
+	// - `DISABLED`: The policy is disabled.
+	// - `ENABLED`: The policy is enabled.
 	Status *string `pulumi:"status"`
 	// Snapshot storage policy. See `storageRule` below.
 	StorageRule *EnterpriseSnapshotPolicyStorageRule `pulumi:"storageRule"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Represents the target type of resource binding.
+	// The target type of resource binding. Supported values:
+	// - `DISK`: Disk.
 	TargetType *string `pulumi:"targetType"`
 }
 
 type EnterpriseSnapshotPolicyState struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// Snapshot replication information. See `crossRegionCopyInfo` below.
 	CrossRegionCopyInfo EnterpriseSnapshotPolicyCrossRegionCopyInfoPtrInput
@@ -197,13 +203,16 @@ type EnterpriseSnapshotPolicyState struct {
 	Schedule EnterpriseSnapshotPolicySchedulePtrInput
 	// Snapshot special retention rules. See `specialRetainRules` below.
 	SpecialRetainRules EnterpriseSnapshotPolicySpecialRetainRulesPtrInput
-	// The status of the resource.
+	// The status of the resource. Supported values:
+	// - `DISABLED`: The policy is disabled.
+	// - `ENABLED`: The policy is enabled.
 	Status pulumi.StringPtrInput
 	// Snapshot storage policy. See `storageRule` below.
 	StorageRule EnterpriseSnapshotPolicyStorageRulePtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
-	// Represents the target type of resource binding.
+	// The target type of resource binding. Supported values:
+	// - `DISK`: Disk.
 	TargetType pulumi.StringPtrInput
 }
 
@@ -232,13 +241,16 @@ type enterpriseSnapshotPolicyArgs struct {
 	Schedule EnterpriseSnapshotPolicySchedule `pulumi:"schedule"`
 	// Snapshot special retention rules. See `specialRetainRules` below.
 	SpecialRetainRules *EnterpriseSnapshotPolicySpecialRetainRules `pulumi:"specialRetainRules"`
-	// The status of the resource.
+	// The status of the resource. Supported values:
+	// - `DISABLED`: The policy is disabled.
+	// - `ENABLED`: The policy is enabled.
 	Status *string `pulumi:"status"`
 	// Snapshot storage policy. See `storageRule` below.
 	StorageRule *EnterpriseSnapshotPolicyStorageRule `pulumi:"storageRule"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Represents the target type of resource binding.
+	// The target type of resource binding. Supported values:
+	// - `DISK`: Disk.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -258,13 +270,16 @@ type EnterpriseSnapshotPolicyArgs struct {
 	Schedule EnterpriseSnapshotPolicyScheduleInput
 	// Snapshot special retention rules. See `specialRetainRules` below.
 	SpecialRetainRules EnterpriseSnapshotPolicySpecialRetainRulesPtrInput
-	// The status of the resource.
+	// The status of the resource. Supported values:
+	// - `DISABLED`: The policy is disabled.
+	// - `ENABLED`: The policy is enabled.
 	Status pulumi.StringPtrInput
 	// Snapshot storage policy. See `storageRule` below.
 	StorageRule EnterpriseSnapshotPolicyStorageRulePtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
-	// Represents the target type of resource binding.
+	// The target type of resource binding. Supported values:
+	// - `DISK`: Disk.
 	TargetType pulumi.StringInput
 }
 
@@ -355,7 +370,7 @@ func (o EnterpriseSnapshotPolicyOutput) ToEnterpriseSnapshotPolicyOutputWithCont
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o EnterpriseSnapshotPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseSnapshotPolicy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -399,7 +414,9 @@ func (o EnterpriseSnapshotPolicyOutput) SpecialRetainRules() EnterpriseSnapshotP
 	}).(EnterpriseSnapshotPolicySpecialRetainRulesOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Supported values:
+// - `DISABLED`: The policy is disabled.
+// - `ENABLED`: The policy is enabled.
 func (o EnterpriseSnapshotPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseSnapshotPolicy) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -414,7 +431,8 @@ func (o EnterpriseSnapshotPolicyOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *EnterpriseSnapshotPolicy) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Represents the target type of resource binding.
+// The target type of resource binding. Supported values:
+// - `DISK`: Disk.
 func (o EnterpriseSnapshotPolicyOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnterpriseSnapshotPolicy) pulumi.StringOutput { return v.TargetType }).(pulumi.StringOutput)
 }

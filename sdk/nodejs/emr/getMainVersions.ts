@@ -10,7 +10,7 @@ import * as utilities from "../utilities";
  * The `alicloud.emr.getMainVersions` data source provides a collection of emr
  * main versions available in Alibaba Cloud account when create a emr cluster.
  *
- * > **NOTE:** Available in 1.59.0+
+ * > **NOTE:** Available since v1.59.0+.
  *
  * ## Example Usage
  *
@@ -64,7 +64,7 @@ export interface GetMainVersionsArgs {
 export interface GetMainVersionsResult {
     readonly clusterTypes?: string[];
     /**
-     * The version of the emr cluster instance.
+     * (String) The version of the emr cluster instance.
      */
     readonly emrVersion?: string;
     /**
@@ -72,11 +72,11 @@ export interface GetMainVersionsResult {
      */
     readonly id: string;
     /**
-     * A list of emr instance types IDs.
+     * (List) A list of emr instance types IDs.
      */
     readonly ids: string[];
     /**
-     * A list of versions of the emr cluster instance. Each element contains the following attributes:
+     * A list of versions of the emr cluster instance.
      */
     readonly mainVersions: outputs.emr.GetMainVersionsMainVersion[];
     readonly outputFile?: string;
@@ -85,7 +85,7 @@ export interface GetMainVersionsResult {
  * The `alicloud.emr.getMainVersions` data source provides a collection of emr
  * main versions available in Alibaba Cloud account when create a emr cluster.
  *
- * > **NOTE:** Available in 1.59.0+
+ * > **NOTE:** Available since v1.59.0+.
  *
  * ## Example Usage
  *

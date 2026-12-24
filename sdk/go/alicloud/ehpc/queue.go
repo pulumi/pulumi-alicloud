@@ -102,7 +102,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			queueMinimalExampleAccessRule, err := nas.NewAccessRule(ctx, "queue_minimal_example_access_rule", &nas.AccessRuleArgs{
+//			_, err = nas.NewAccessRule(ctx, "queue_minimal_example_access_rule", &nas.AccessRuleArgs{
 //				Priority:        pulumi.Int(1),
 //				AccessGroupName: queueMinimalExampleAccessGroup.AccessGroupName,
 //				FileSystemType:  queueMinimalExampleNas.FileSystemType,
@@ -246,9 +246,7 @@ import (
 //						Version: pulumi.String("1.0"),
 //					},
 //				},
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				queueMinimalExampleAccessRule,
-//			}))
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -278,11 +276,11 @@ type Queue struct {
 	pulumi.CustomResourceState
 
 	// The cluster ID.
-	// You can call the ListClusters operation to query the cluster ID.
+	// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
 	// The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `computeNodes` below.
 	ComputeNodes QueueComputeNodeArrayOutput `pulumi:"computeNodes"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable auto scale-in for the queue. Valid values:
 	//
@@ -343,11 +341,11 @@ func GetQueue(ctx *pulumi.Context,
 // Input properties used for looking up and filtering Queue resources.
 type queueState struct {
 	// The cluster ID.
-	// You can call the ListClusters operation to query the cluster ID.
+	// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
 	ClusterId *string `pulumi:"clusterId"`
 	// The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `computeNodes` below.
 	ComputeNodes []QueueComputeNode `pulumi:"computeNodes"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable auto scale-in for the queue. Valid values:
 	//
@@ -379,11 +377,11 @@ type queueState struct {
 
 type QueueState struct {
 	// The cluster ID.
-	// You can call the ListClusters operation to query the cluster ID.
+	// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
 	ClusterId pulumi.StringPtrInput
 	// The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `computeNodes` below.
 	ComputeNodes QueueComputeNodeArrayInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable auto scale-in for the queue. Valid values:
 	//
@@ -425,7 +423,7 @@ func QueueExists(ctx *pulumi.Context,
 
 type queueArgs struct {
 	// The cluster ID.
-	// You can call the ListClusters operation to query the cluster ID.
+	// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
 	ClusterId *string `pulumi:"clusterId"`
 	// The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `computeNodes` below.
 	ComputeNodes []QueueComputeNode `pulumi:"computeNodes"`
@@ -460,7 +458,7 @@ type queueArgs struct {
 // The set of arguments for constructing a Queue resource.
 type QueueArgs struct {
 	// The cluster ID.
-	// You can call the ListClusters operation to query the cluster ID.
+	// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
 	ClusterId pulumi.StringPtrInput
 	// The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `computeNodes` below.
 	ComputeNodes QueueComputeNodeArrayInput
@@ -580,7 +578,7 @@ func (o QueueOutput) ToQueueOutputWithContext(ctx context.Context) QueueOutput {
 }
 
 // The cluster ID.
-// You can call the ListClusters operation to query the cluster ID.
+// You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
 func (o QueueOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Queue) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
@@ -590,7 +588,7 @@ func (o QueueOutput) ComputeNodes() QueueComputeNodeArrayOutput {
 	return o.ApplyT(func(v *Queue) QueueComputeNodeArrayOutput { return v.ComputeNodes }).(QueueComputeNodeArrayOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o QueueOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Queue) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

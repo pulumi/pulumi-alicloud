@@ -144,9 +144,9 @@ namespace Pulumi.AliCloud.Ess
     {
         /// <summary>
         /// Adjustment mode of a scaling rule. Optional values:
-        /// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-        /// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-        /// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+        /// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+        /// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+        /// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         /// </summary>
         [Output("adjustmentType")]
         public Output<string?> AdjustmentType { get; private set; } = null!;
@@ -167,7 +167,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<Outputs.ScalingRuleAlarmDimension?> AlarmDimension { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the scaling rule.
+        /// (Computed, String) The unique identifier of the scaling rule.
         /// </summary>
         [Output("ari")]
         public Output<string> Ari { get; private set; } = null!;
@@ -179,13 +179,13 @@ namespace Pulumi.AliCloud.Ess
         public Output<int?> Cooldown { get; private set; } = null!;
 
         /// <summary>
-        /// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+        /// Indicates whether scale in by the target tracking policy is disabled. Default to `False`.
         /// </summary>
         [Output("disableScaleIn")]
         public Output<bool?> DisableScaleIn { get; private set; } = null!;
 
         /// <summary>
-        /// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        /// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         /// </summary>
         [Output("estimatedInstanceWarmup")]
         public Output<int> EstimatedInstanceWarmup { get; private set; } = null!;
@@ -215,7 +215,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string?> MetricName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the metric. Valid values: system, custom, hybrid.
+        /// The type of the metric. Valid values: `System`, `Custom`, `Hybrid`.
         /// </summary>
         [Output("metricType")]
         public Output<string> MetricType { get; private set; } = null!;
@@ -227,25 +227,25 @@ namespace Pulumi.AliCloud.Ess
         public Output<int?> MinAdjustmentMagnitude { get; private set; } = null!;
 
         /// <summary>
-        /// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+        /// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
         /// </summary>
         [Output("predictiveScalingMode")]
         public Output<string> PredictiveScalingMode { get; private set; } = null!;
 
         /// <summary>
-        /// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+        /// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
         /// </summary>
         [Output("predictiveTaskBufferTime")]
         public Output<int> PredictiveTaskBufferTime { get; private set; } = null!;
 
         /// <summary>
-        /// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+        /// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
         /// </summary>
         [Output("predictiveValueBehavior")]
         public Output<string> PredictiveValueBehavior { get; private set; } = null!;
 
         /// <summary>
-        /// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        /// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         /// </summary>
         [Output("predictiveValueBuffer")]
         public Output<int> PredictiveValueBuffer { get; private set; } = null!;
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.Ess
         public Output<string> ScalingRuleName { get; private set; } = null!;
 
         /// <summary>
-        /// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        /// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         /// </summary>
         [Output("scalingRuleType")]
         public Output<string?> ScalingRuleType { get; private set; } = null!;
@@ -340,9 +340,9 @@ namespace Pulumi.AliCloud.Ess
     {
         /// <summary>
         /// Adjustment mode of a scaling rule. Optional values:
-        /// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-        /// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-        /// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+        /// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+        /// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+        /// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         /// </summary>
         [Input("adjustmentType")]
         public Input<string>? AdjustmentType { get; set; }
@@ -369,13 +369,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? Cooldown { get; set; }
 
         /// <summary>
-        /// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+        /// Indicates whether scale in by the target tracking policy is disabled. Default to `False`.
         /// </summary>
         [Input("disableScaleIn")]
         public Input<bool>? DisableScaleIn { get; set; }
 
         /// <summary>
-        /// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        /// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         /// </summary>
         [Input("estimatedInstanceWarmup")]
         public Input<int>? EstimatedInstanceWarmup { get; set; }
@@ -411,7 +411,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The type of the metric. Valid values: system, custom, hybrid.
+        /// The type of the metric. Valid values: `System`, `Custom`, `Hybrid`.
         /// </summary>
         [Input("metricType")]
         public Input<string>? MetricType { get; set; }
@@ -423,25 +423,25 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? MinAdjustmentMagnitude { get; set; }
 
         /// <summary>
-        /// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+        /// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
         /// </summary>
         [Input("predictiveScalingMode")]
         public Input<string>? PredictiveScalingMode { get; set; }
 
         /// <summary>
-        /// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+        /// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
         /// </summary>
         [Input("predictiveTaskBufferTime")]
         public Input<int>? PredictiveTaskBufferTime { get; set; }
 
         /// <summary>
-        /// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+        /// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
         /// </summary>
         [Input("predictiveValueBehavior")]
         public Input<string>? PredictiveValueBehavior { get; set; }
 
         /// <summary>
-        /// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        /// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         /// </summary>
         [Input("predictiveValueBuffer")]
         public Input<int>? PredictiveValueBuffer { get; set; }
@@ -471,7 +471,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScalingRuleName { get; set; }
 
         /// <summary>
-        /// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        /// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         /// </summary>
         [Input("scalingRuleType")]
         public Input<string>? ScalingRuleType { get; set; }
@@ -504,9 +504,9 @@ namespace Pulumi.AliCloud.Ess
     {
         /// <summary>
         /// Adjustment mode of a scaling rule. Optional values:
-        /// - QuantityChangeInCapacity: It is used to increase or decrease a specified number of ECS instances.
-        /// - PercentChangeInCapacity: It is used to increase or decrease a specified proportion of ECS instances.
-        /// - TotalCapacity: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
+        /// - `QuantityChangeInCapacity`: It is used to increase or decrease a specified number of ECS instances.
+        /// - `PercentChangeInCapacity`: It is used to increase or decrease a specified proportion of ECS instances.
+        /// - `TotalCapacity`: It is used to adjust the quantity of ECS instances in the current scaling group to a specified value.
         /// </summary>
         [Input("adjustmentType")]
         public Input<string>? AdjustmentType { get; set; }
@@ -527,7 +527,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<Inputs.ScalingRuleAlarmDimensionGetArgs>? AlarmDimension { get; set; }
 
         /// <summary>
-        /// The unique identifier of the scaling rule.
+        /// (Computed, String) The unique identifier of the scaling rule.
         /// </summary>
         [Input("ari")]
         public Input<string>? Ari { get; set; }
@@ -539,13 +539,13 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? Cooldown { get; set; }
 
         /// <summary>
-        /// Indicates whether scale in by the target tracking policy is disabled. Default to false.
+        /// Indicates whether scale in by the target tracking policy is disabled. Default to `False`.
         /// </summary>
         [Input("disableScaleIn")]
         public Input<bool>? DisableScaleIn { get; set; }
 
         /// <summary>
-        /// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to 300.
+        /// The estimated time, in seconds, until a newly launched instance will contribute CloudMonitor metrics. Default to `300`.
         /// </summary>
         [Input("estimatedInstanceWarmup")]
         public Input<int>? EstimatedInstanceWarmup { get; set; }
@@ -581,7 +581,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? MetricName { get; set; }
 
         /// <summary>
-        /// The type of the metric. Valid values: system, custom, hybrid.
+        /// The type of the metric. Valid values: `System`, `Custom`, `Hybrid`.
         /// </summary>
         [Input("metricType")]
         public Input<string>? MetricType { get; set; }
@@ -593,25 +593,25 @@ namespace Pulumi.AliCloud.Ess
         public Input<int>? MinAdjustmentMagnitude { get; set; }
 
         /// <summary>
-        /// The mode of the predictive scaling rule. Valid values: PredictAndScale, PredictOnly.
+        /// The mode of the predictive scaling rule. Valid values: `PredictAndScale`, `PredictOnly`.
         /// </summary>
         [Input("predictiveScalingMode")]
         public Input<string>? PredictiveScalingMode { get; set; }
 
         /// <summary>
-        /// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: 0 to 60. Unit: minutes.
+        /// The amount of buffer time before the prediction task runs. By default, all prediction tasks that are automatically created by a predictive scaling rule run on the hour. You can specify a buffer time to run prediction tasks and prepare resources in advance. Valid values: `0` to `60`. Unit: minutes.
         /// </summary>
         [Input("predictiveTaskBufferTime")]
         public Input<int>? PredictiveTaskBufferTime { get; set; }
 
         /// <summary>
-        /// The action on the predicted maximum value. Valid values: MaxOverridePredictiveValue, PredictiveValueOverrideMax, PredictiveValueOverrideMaxWithBuffer.
+        /// The action on the predicted maximum value. Valid values: `MaxOverridePredictiveValue`, `PredictiveValueOverrideMax`, `PredictiveValueOverrideMaxWithBuffer`.
         /// </summary>
         [Input("predictiveValueBehavior")]
         public Input<string>? PredictiveValueBehavior { get; set; }
 
         /// <summary>
-        /// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: 0 to 100.
+        /// The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks. Valid values: `0` to `100`.
         /// </summary>
         [Input("predictiveValueBuffer")]
         public Input<int>? PredictiveValueBuffer { get; set; }
@@ -641,7 +641,7 @@ namespace Pulumi.AliCloud.Ess
         public Input<string>? ScalingRuleName { get; set; }
 
         /// <summary>
-        /// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to "SimpleScalingRule".
+        /// The scaling rule type, either "SimpleScalingRule", "TargetTrackingScalingRule", "StepScalingRule", "PredictiveScalingRule". Default to `SimpleScalingRule`.
         /// </summary>
         [Input("scalingRuleType")]
         public Input<string>? ScalingRuleType { get; set; }

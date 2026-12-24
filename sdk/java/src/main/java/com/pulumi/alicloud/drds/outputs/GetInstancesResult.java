@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 public final class GetInstancesResult {
     private @Nullable String descriptionRegex;
     /**
-     * @return A list of DRDS descriptions.
+     * @return (List) A list of DRDS descriptions.
      * 
      */
     private List<String> descriptions;
@@ -26,7 +26,7 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of DRDS instance IDs.
+     * @return (List) A list of DRDS instance IDs.
      * 
      */
     private List<String> ids;
@@ -48,7 +48,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.descriptionRegex);
     }
     /**
-     * @return A list of DRDS descriptions.
+     * @return (List) A list of DRDS descriptions.
      * 
      */
     public List<String> descriptions() {
@@ -62,7 +62,7 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of DRDS instance IDs.
+     * @return (List) A list of DRDS instance IDs.
      * 
      */
     public List<String> ids() {

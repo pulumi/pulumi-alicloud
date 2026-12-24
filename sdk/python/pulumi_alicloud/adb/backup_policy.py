@@ -26,7 +26,7 @@ class BackupPolicyArgs:
         The set of arguments for constructing a BackupPolicy resource.
 
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
         """
         pulumi.set(__self__, "db_cluster_id", db_cluster_id)
@@ -49,7 +49,7 @@ class BackupPolicyArgs:
     @pulumi.getter(name="preferredBackupPeriods")
     def preferred_backup_periods(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         """
         return pulumi.get(self, "preferred_backup_periods")
 
@@ -80,9 +80,9 @@ class _BackupPolicyState:
         """
         Input properties used for looking up and filtering BackupPolicy resources.
 
-        :param pulumi.Input[_builtins.str] backup_retention_period: Cluster backup retention days, Fixed for 7 days, not modified.
+        :param pulumi.Input[_builtins.str] backup_retention_period: (String) Cluster backup retention days, Fixed for 7 days, not modified.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
         """
         if backup_retention_period is not None:
@@ -98,7 +98,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Cluster backup retention days, Fixed for 7 days, not modified.
+        (String) Cluster backup retention days, Fixed for 7 days, not modified.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -122,7 +122,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="preferredBackupPeriods")
     def preferred_backup_periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         """
         return pulumi.get(self, "preferred_backup_periods")
 
@@ -189,6 +189,7 @@ class BackupPolicy(pulumi.CustomResource):
             ],
             preferred_backup_time="10:00Z-11:00Z")
         ```
+
         ### Removing adb.Cluster from your configuration
 
         The adb.BackupPolicy resource allows you to manage your adb cluster policy, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the cluster policy. You can resume managing the cluster via the adb Console.
@@ -207,7 +208,7 @@ class BackupPolicy(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
         """
         ...
@@ -252,6 +253,7 @@ class BackupPolicy(pulumi.CustomResource):
             ],
             preferred_backup_time="10:00Z-11:00Z")
         ```
+
         ### Removing adb.Cluster from your configuration
 
         The adb.BackupPolicy resource allows you to manage your adb cluster policy, but Terraform cannot destroy it. Removing this resource from your configuration will remove it from your statefile and management, but will not destroy the cluster policy. You can resume managing the cluster via the adb Console.
@@ -325,9 +327,9 @@ class BackupPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] backup_retention_period: Cluster backup retention days, Fixed for 7 days, not modified.
+        :param pulumi.Input[_builtins.str] backup_retention_period: (String) Cluster backup retention days, Fixed for 7 days, not modified.
         :param pulumi.Input[_builtins.str] db_cluster_id: The Id of cluster that can run database.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] preferred_backup_periods: ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         :param pulumi.Input[_builtins.str] preferred_backup_time: ADB Cluster backup time, in the format of HH:mmZ- HH:mmZ. Time setting interval is one hour. China time is 8 hours behind it.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -358,7 +360,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Output[_builtins.str]:
         """
-        Cluster backup retention days, Fixed for 7 days, not modified.
+        (String) Cluster backup retention days, Fixed for 7 days, not modified.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -374,7 +376,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="preferredBackupPeriods")
     def preferred_backup_periods(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+        ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
         """
         return pulumi.get(self, "preferred_backup_periods")
 

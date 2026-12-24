@@ -37,7 +37,7 @@ class QueueArgs:
         The set of arguments for constructing a Queue resource.
 
         :param pulumi.Input[_builtins.str] cluster_id: The cluster ID.
-               You can call the ListClusters operation to query the cluster ID.
+               You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         :param pulumi.Input[Sequence[pulumi.Input['QueueComputeNodeArgs']]] compute_nodes: The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `compute_nodes` below.
         :param pulumi.Input[_builtins.bool] enable_scale_in: Specifies whether to enable auto scale-in for the queue. Valid values:
                
@@ -86,7 +86,7 @@ class QueueArgs:
     def cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The cluster ID.
-        You can call the ListClusters operation to query the cluster ID.
+        You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -253,9 +253,9 @@ class _QueueState:
         Input properties used for looking up and filtering Queue resources.
 
         :param pulumi.Input[_builtins.str] cluster_id: The cluster ID.
-               You can call the ListClusters operation to query the cluster ID.
+               You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         :param pulumi.Input[Sequence[pulumi.Input['QueueComputeNodeArgs']]] compute_nodes: The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `compute_nodes` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.bool] enable_scale_in: Specifies whether to enable auto scale-in for the queue. Valid values:
                
                - true
@@ -305,7 +305,7 @@ class _QueueState:
     def cluster_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The cluster ID.
-        You can call the ListClusters operation to query the cluster ID.
+        You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -329,7 +329,7 @@ class _QueueState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -671,8 +671,7 @@ class Queue(pulumi.CustomResource):
                     "type": "nis",
                     "version": "1.0",
                 },
-            },
-            opts = pulumi.ResourceOptions(depends_on=[queue_minimal_example_access_rule]))
+            })
         default = alicloud.ehpc.Queue("default",
             cluster_id=queue_minimal_cluster_example.id,
             queue_name="autoque1")
@@ -692,7 +691,7 @@ class Queue(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The cluster ID.
-               You can call the ListClusters operation to query the cluster ID.
+               You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         :param pulumi.Input[Sequence[pulumi.Input[Union['QueueComputeNodeArgs', 'QueueComputeNodeArgsDict', 'outputs.QueueComputeNode']]]] compute_nodes: The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `compute_nodes` below.
         :param pulumi.Input[_builtins.bool] enable_scale_in: Specifies whether to enable auto scale-in for the queue. Valid values:
                
@@ -905,8 +904,7 @@ class Queue(pulumi.CustomResource):
                     "type": "nis",
                     "version": "1.0",
                 },
-            },
-            opts = pulumi.ResourceOptions(depends_on=[queue_minimal_example_access_rule]))
+            })
         default = alicloud.ehpc.Queue("default",
             cluster_id=queue_minimal_cluster_example.id,
             queue_name="autoque1")
@@ -1003,9 +1001,9 @@ class Queue(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The cluster ID.
-               You can call the ListClusters operation to query the cluster ID.
+               You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         :param pulumi.Input[Sequence[pulumi.Input[Union['QueueComputeNodeArgs', 'QueueComputeNodeArgsDict', 'outputs.QueueComputeNode']]]] compute_nodes: The hardware configurations of the compute nodes in the queue. Valid values of N: 1 to 10. See `compute_nodes` below.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.bool] enable_scale_in: Specifies whether to enable auto scale-in for the queue. Valid values:
                
                - true
@@ -1079,7 +1077,7 @@ class Queue(pulumi.CustomResource):
     def cluster_id(self) -> pulumi.Output[_builtins.str]:
         """
         The cluster ID.
-        You can call the ListClusters operation to query the cluster ID.
+        You can call the [ListClusters](https://help.aliyun.com/document_detail/87116.html) operation to query the cluster ID.
         """
         return pulumi.get(self, "cluster_id")
 
@@ -1095,7 +1093,7 @@ class Queue(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 

@@ -82,7 +82,7 @@ export interface GetServiceHybridDoubleWritesArgs {
  */
 export interface GetServiceHybridDoubleWritesResult {
     /**
-     * A list of Hybrid Double Writes. Each element contains the following attributes:
+     * A list of Hybrid Double Writes.
      */
     readonly hybridDoubleWrites: outputs.cloudmonitor.GetServiceHybridDoubleWritesHybridDoubleWrite[];
     /**
@@ -91,20 +91,20 @@ export interface GetServiceHybridDoubleWritesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * Target Namespace.
+     * (String) Target Namespace.
      */
     readonly namespace?: string;
     readonly outputFile?: string;
     /**
-     * Source Namespace.
+     * (String) Source Namespace.
      */
     readonly sourceNamespace?: string;
     /**
-     * Source UserId.
+     * (String) Source UserId.
      */
     readonly sourceUserId?: string;
     /**
-     * Target UserId.
+     * (String) Target UserId.
      */
     readonly userId?: string;
 }

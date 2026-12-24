@@ -24,14 +24,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     public static final KubernetesArgs Empty = new KubernetesArgs();
 
     /**
-     * The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created.
+     * The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created.
      * 
      */
     @Import(name="addons")
     private @Nullable Output<List<KubernetesAddonArgs>> addons;
 
     /**
-     * @return The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created.
+     * @return The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created.
      * 
      */
     public Optional<Output<List<KubernetesAddonArgs>>> addons() {
@@ -54,7 +54,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -64,7 +64,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> clientCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
      * @deprecated Field &#39;client_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
      * 
@@ -75,7 +75,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -85,7 +85,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> clientKey;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
      * @deprecated Field &#39;client_key&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.client_key&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/client-key.pem) for replace it.
      * 
@@ -96,9 +96,13 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
-     * *Removed params*
+     * Removed params:
+     * 
+     * The following parameters have been removed from the resource. Use `alicloud.cs.NodePool` to manage worker nodes instead.
+     * 
+     * `masterInstanceType`, `workerInstanceType`, `vswitchId`, `vswitchIds`, `forceUpdate`, `logConfig`, `clusterNetworkType`, `workerDataDiskCategory`, `workerDataDiskSize`, `workerNumbers`, `nodes`, `excludeAutoscalerNodes`, `kubeConfig`, `availabilityZone`, `workerNumber`, `workerVswitchIds`, `workerInstanceTypes`, `workerInstanceChargeType`, `workerPeriod`, `workerPeriodUnit`, `workerAutoRenew`, `workerAutoRenewPeriod`, `workerDiskCategory`, `workerDiskSize`, `workerDataDisks`, `nodePortRange`, `cpuPolicy`, `userData`, `taints`, `workerDiskPerformanceLevel`, `workerDiskSnapshotPolicyId`
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -108,9 +112,13 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> clusterCaCert;
 
     /**
-     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+     * @return From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
-     * *Removed params*
+     * Removed params:
+     * 
+     * The following parameters have been removed from the resource. Use `alicloud.cs.NodePool` to manage worker nodes instead.
+     * 
+     * `masterInstanceType`, `workerInstanceType`, `vswitchId`, `vswitchIds`, `forceUpdate`, `logConfig`, `clusterNetworkType`, `workerDataDiskCategory`, `workerDataDiskSize`, `workerNumbers`, `nodes`, `excludeAutoscalerNodes`, `kubeConfig`, `availabilityZone`, `workerNumber`, `workerVswitchIds`, `workerInstanceTypes`, `workerInstanceChargeType`, `workerPeriod`, `workerPeriodUnit`, `workerAutoRenew`, `workerAutoRenewPeriod`, `workerDiskCategory`, `workerDiskSize`, `workerDataDisks`, `nodePortRange`, `cpuPolicy`, `userData`, `taints`, `workerDiskPerformanceLevel`, `workerDiskSnapshotPolicyId`
      * 
      * @deprecated Field &#39;cluster_ca_cert&#39; has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource &#39;alicloud_cs_cluster_credential&#39; is recommended to manage cluster&#39;s kubeconfig, you can also save the &#39;certificate_authority.cluster_cert&#39; attribute content of new DataSource &#39;alicloud_cs_cluster_credential&#39; to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
      * 
@@ -166,14 +174,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to enable cluster deletion protection.
+     * Whether to enable cluster deletion protection. Default Value: `false`.
      * 
      */
     @Import(name="deletionProtection")
     private @Nullable Output<Boolean> deletionProtection;
 
     /**
-     * @return Whether to enable cluster deletion protection.
+     * @return Whether to enable cluster deletion protection. Default Value: `false`.
      * 
      */
     public Optional<Output<Boolean>> deletionProtection() {
@@ -226,14 +234,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+     * Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `securityGroupId`.
      * 
      */
     @Import(name="isEnterpriseSecurityGroup")
     private @Nullable Output<Boolean> isEnterpriseSecurityGroup;
 
     /**
-     * @return Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+     * @return Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `securityGroupId`.
      * 
      */
     public Optional<Output<Boolean>> isEnterpriseSecurityGroup() {
@@ -256,14 +264,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+     * An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `password`, `keyName`.
      * 
      */
     @Import(name="kmsEncryptedPassword")
     private @Nullable Output<String> kmsEncryptedPassword;
 
     /**
-     * @return An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+     * @return An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `password`, `keyName`.
      * 
      */
     public Optional<Output<String>> kmsEncryptedPassword() {
@@ -286,7 +294,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+     * The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      * @deprecated Field &#39;load_balancer_spec&#39; has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU
      * 
@@ -296,7 +304,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> loadBalancerSpec;
 
     /**
-     * @return The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+     * @return The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
      * 
      * @deprecated Field &#39;load_balancer_spec&#39; has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU
      * 
@@ -307,14 +315,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Enable master payment auto-renew, defaults to false.
+     * Enable master payment auto-renew, defaults to `false`.
      * 
      */
     @Import(name="masterAutoRenew")
     private @Nullable Output<Boolean> masterAutoRenew;
 
     /**
-     * @return Enable master payment auto-renew, defaults to false.
+     * @return Enable master payment auto-renew, defaults to `false`.
      * 
      */
     public Optional<Output<Boolean>> masterAutoRenew() {
@@ -322,14 +330,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+     * Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
      * 
      */
     @Import(name="masterAutoRenewPeriod")
     private @Nullable Output<Integer> masterAutoRenewPeriod;
 
     /**
-     * @return Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+     * @return Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> masterAutoRenewPeriod() {
@@ -367,14 +375,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+     * The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
      * 
      */
     @Import(name="masterDiskSize")
     private @Nullable Output<Integer> masterDiskSize;
 
     /**
-     * @return The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+     * @return The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
      * 
      */
     public Optional<Output<Integer>> masterDiskSize() {
@@ -384,7 +392,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * Master node system disk auto snapshot policy.
      * 
-     * *Computed params*
+     * Computed params:
      * 
      */
     @Import(name="masterDiskSnapshotPolicyId")
@@ -393,7 +401,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     /**
      * @return Master node system disk auto snapshot policy.
      * 
-     * *Computed params*
+     * Computed params:
      * 
      */
     public Optional<Output<String>> masterDiskSnapshotPolicyId() {
@@ -431,14 +439,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
+     * Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
      * 
      */
     @Import(name="masterPeriod")
     private @Nullable Output<Integer> masterPeriod;
 
     /**
-     * @return Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
+     * @return Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
      * 
      */
     public Optional<Output<Integer>> masterPeriod() {
@@ -446,14 +454,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Master payment period unit, the valid value is `Month`.
+     * Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
      * 
      */
     @Import(name="masterPeriodUnit")
     private @Nullable Output<String> masterPeriodUnit;
 
     /**
-     * @return Master payment period unit, the valid value is `Month`.
+     * @return Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
      * 
      */
     public Optional<Output<String>> masterPeriodUnit() {
@@ -491,7 +499,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      * @deprecated Field &#39;name_prefix&#39; has been deprecated from provider version 1.75.0.
      * 
@@ -501,7 +509,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> namePrefix;
 
     /**
-     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+     * @return The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
      * 
      * @deprecated Field &#39;name_prefix&#39; has been deprecated from provider version 1.75.0.
      * 
@@ -512,14 +520,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+     * Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
      * 
      */
     @Import(name="newNatGateway")
     private @Nullable Output<Boolean> newNatGateway;
 
     /**
-     * @return Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+     * @return Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
      * 
      */
     public Optional<Output<Boolean>> newNatGateway() {
@@ -527,14 +535,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      * 
      */
     @Import(name="nodeCidrMask")
     private @Nullable Output<Integer> nodeCidrMask;
 
     /**
-     * @return The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+     * @return The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
      * 
      */
     public Optional<Output<Integer>> nodeCidrMask() {
@@ -557,14 +565,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
+     * The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
      * 
      */
     @Import(name="osType")
     private @Nullable Output<String> osType;
 
     /**
-     * @return The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
+     * @return The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
      * 
      */
     public Optional<Output<String>> osType() {
@@ -572,14 +580,14 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+     * The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+     * @return The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
      * 
      */
     public Optional<Output<String>> password() {
@@ -752,18 +760,18 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      * 
-     * *Network params*
+     * Network params:
      * 
      */
     @Import(name="skipSetCertificateAuthority")
     private @Nullable Output<Boolean> skipSetCertificateAuthority;
 
     /**
-     * @return Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+     * @return Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
      * 
-     * *Network params*
+     * Network params:
      * 
      */
     public Optional<Output<Boolean>> skipSetCertificateAuthority() {
@@ -771,24 +779,24 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+     * Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
      * 
      * &gt; **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `podVswitchIds` field and addons with `terway-eniip`.
      * If you want to use `Flannel` as CNI network plugin, You need to specify the `podCidr` field and addons with `flannel`.
      * 
-     * *Master params*
+     * Master params:
      * 
      */
     @Import(name="slbInternetEnabled")
     private @Nullable Output<Boolean> slbInternetEnabled;
 
     /**
-     * @return Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+     * @return Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
      * 
      * &gt; **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `podVswitchIds` field and addons with `terway-eniip`.
      * If you want to use `Flannel` as CNI network plugin, You need to specify the `podCidr` field and addons with `flannel`.
      * 
-     * *Master params*
+     * Master params:
      * 
      */
     public Optional<Output<Boolean>> slbInternetEnabled() {
@@ -931,7 +939,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addons The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created.
+         * @param addons The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created.
          * 
          * @return builder
          * 
@@ -942,7 +950,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addons The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created.
+         * @param addons The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created.
          * 
          * @return builder
          * 
@@ -952,7 +960,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param addons The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource csKubernetesAddon to manage addons if cluster is created.
+         * @param addons The addon you want to install in cluster. See `addons` below. Only works for **Create** Operation, use resource `csKubernetesAddon` to manage addons if cluster is created.
          * 
          * @return builder
          * 
@@ -993,7 +1001,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -1007,7 +1015,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+         * @param clientCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
          * 
          * @return builder
          * 
@@ -1020,7 +1028,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          * 
          * @return builder
          * 
@@ -1034,7 +1042,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+         * @param clientKey From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
          * 
          * @return builder
          * 
@@ -1047,9 +1055,13 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
          * 
-         * *Removed params*
+         * Removed params:
+         * 
+         * The following parameters have been removed from the resource. Use `alicloud.cs.NodePool` to manage worker nodes instead.
+         * 
+         * `masterInstanceType`, `workerInstanceType`, `vswitchId`, `vswitchIds`, `forceUpdate`, `logConfig`, `clusterNetworkType`, `workerDataDiskCategory`, `workerDataDiskSize`, `workerNumbers`, `nodes`, `excludeAutoscalerNodes`, `kubeConfig`, `availabilityZone`, `workerNumber`, `workerVswitchIds`, `workerInstanceTypes`, `workerInstanceChargeType`, `workerPeriod`, `workerPeriodUnit`, `workerAutoRenew`, `workerAutoRenewPeriod`, `workerDiskCategory`, `workerDiskSize`, `workerDataDisks`, `nodePortRange`, `cpuPolicy`, `userData`, `taints`, `workerDiskPerformanceLevel`, `workerDiskSnapshotPolicyId`
          * 
          * @return builder
          * 
@@ -1063,9 +1075,13 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
+         * @param clusterCaCert From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster&#39;s kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
          * 
-         * *Removed params*
+         * Removed params:
+         * 
+         * The following parameters have been removed from the resource. Use `alicloud.cs.NodePool` to manage worker nodes instead.
+         * 
+         * `masterInstanceType`, `workerInstanceType`, `vswitchId`, `vswitchIds`, `forceUpdate`, `logConfig`, `clusterNetworkType`, `workerDataDiskCategory`, `workerDataDiskSize`, `workerNumbers`, `nodes`, `excludeAutoscalerNodes`, `kubeConfig`, `availabilityZone`, `workerNumber`, `workerVswitchIds`, `workerInstanceTypes`, `workerInstanceChargeType`, `workerPeriod`, `workerPeriodUnit`, `workerAutoRenew`, `workerAutoRenewPeriod`, `workerDiskCategory`, `workerDiskSize`, `workerDataDisks`, `nodePortRange`, `cpuPolicy`, `userData`, `taints`, `workerDiskPerformanceLevel`, `workerDiskSnapshotPolicyId`
          * 
          * @return builder
          * 
@@ -1151,7 +1167,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether to enable cluster deletion protection.
+         * @param deletionProtection Whether to enable cluster deletion protection. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -1162,7 +1178,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deletionProtection Whether to enable cluster deletion protection.
+         * @param deletionProtection Whether to enable cluster deletion protection. Default Value: `false`.
          * 
          * @return builder
          * 
@@ -1235,7 +1251,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `securityGroupId`.
          * 
          * @return builder
          * 
@@ -1246,7 +1262,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: false. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation.
+         * @param isEnterpriseSecurityGroup Enable to create advanced security group. default: `false`. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). Only works for **Create** Operation. It conflicts with `securityGroupId`.
          * 
          * @return builder
          * 
@@ -1277,7 +1293,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsEncryptedPassword An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+         * @param kmsEncryptedPassword An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `password`, `keyName`.
          * 
          * @return builder
          * 
@@ -1288,7 +1304,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param kmsEncryptedPassword An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+         * @param kmsEncryptedPassword An KMS encrypts password used to a cs kubernetes. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `password`, `keyName`.
          * 
          * @return builder
          * 
@@ -1319,7 +1335,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerSpec The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+         * @param loadBalancerSpec The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
          * 
          * @return builder
          * 
@@ -1333,7 +1349,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param loadBalancerSpec The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+         * @param loadBalancerSpec The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
          * 
          * @return builder
          * 
@@ -1346,7 +1362,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAutoRenew Enable master payment auto-renew, defaults to false.
+         * @param masterAutoRenew Enable master payment auto-renew, defaults to `false`.
          * 
          * @return builder
          * 
@@ -1357,7 +1373,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAutoRenew Enable master payment auto-renew, defaults to false.
+         * @param masterAutoRenew Enable master payment auto-renew, defaults to `false`.
          * 
          * @return builder
          * 
@@ -1367,7 +1383,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAutoRenewPeriod Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+         * @param masterAutoRenewPeriod Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -1378,7 +1394,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterAutoRenewPeriod Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}.
+         * @param masterAutoRenewPeriod Master payment auto-renew period, it can be one of {1, 2, 3, 6, 12}. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -1430,7 +1446,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterDiskSize The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+         * @param masterDiskSize The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
          * 
          * @return builder
          * 
@@ -1441,7 +1457,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterDiskSize The system disk size of master node. Its valid value range [20~500] in GB. Default to 20.
+         * @param masterDiskSize The system disk size of master node. Its valid value range [20~500] in GB. Default to `40`.
          * 
          * @return builder
          * 
@@ -1453,7 +1469,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param masterDiskSnapshotPolicyId Master node system disk auto snapshot policy.
          * 
-         * *Computed params*
+         * Computed params:
          * 
          * @return builder
          * 
@@ -1466,7 +1482,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         /**
          * @param masterDiskSnapshotPolicyId Master node system disk auto snapshot policy.
          * 
-         * *Computed params*
+         * Computed params:
          * 
          * @return builder
          * 
@@ -1528,7 +1544,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterPeriod Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
+         * @param masterPeriod Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -1539,7 +1555,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterPeriod Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}.
+         * @param masterPeriod Master payment period.Its valid value is one of {1, 2, 3, 6, 12, 24, 36, 48, 60}. Default Value: `1`.
          * 
          * @return builder
          * 
@@ -1549,7 +1565,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterPeriodUnit Master payment period unit, the valid value is `Month`.
+         * @param masterPeriodUnit Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
          * 
          * @return builder
          * 
@@ -1560,7 +1576,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param masterPeriodUnit Master payment period unit, the valid value is `Month`.
+         * @param masterPeriodUnit Master payment period unit, the valid value is `Month`, `Week`. Default Value: `Month`. Valid values: `Week`, `Month`.
          * 
          * @return builder
          * 
@@ -1622,7 +1638,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
          * 
          * @return builder
          * 
@@ -1636,7 +1652,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to &#34;Terraform-Creation&#34;.
+         * @param namePrefix The kubernetes cluster name&#39;s prefix. It is conflict with `name`. If it is specified, terraform will using it to build the only cluster name. Default to `Terraform-Creation`.
          * 
          * @return builder
          * 
@@ -1649,7 +1665,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
          * 
          * @return builder
          * 
@@ -1660,7 +1676,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
+         * @param newNatGateway Whether to create a new nat gateway while creating kubernetes cluster. Default to `true`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Your cluster nodes and applications will have public network access. If there is a NAT gateway in the selected VPC, ACK will use this gateway by default; if there is no NAT gateway in the selected VPC, ACK will create a new NAT gateway for you and automatically configure SNAT rules. Only works for **Create** Operation.
          * 
          * @return builder
          * 
@@ -1670,7 +1686,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
          * 
          * @return builder
          * 
@@ -1681,7 +1697,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+         * @param nodeCidrMask The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
          * 
          * @return builder
          * 
@@ -1712,7 +1728,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osType The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
+         * @param osType The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
          * 
          * @return builder
          * 
@@ -1723,7 +1739,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param osType The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`.
+         * @param osType The operating system of the nodes that run pods, its valid value is either `Linux` or `Windows`. Default to `Linux`. Valid values: `Windows`, `Linux`.
          * 
          * @return builder
          * 
@@ -1733,7 +1749,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+         * @param password The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
          * 
          * @return builder
          * 
@@ -1744,7 +1760,7 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields.
+         * @param password The password of ssh login cluster node. You have to specify one of `password` `keyName` `kmsEncryptedPassword` fields. This parameter conflicts with `keyName`, `kmsEncryptedPassword`.
          * 
          * @return builder
          * 
@@ -2025,9 +2041,9 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
          * 
-         * *Network params*
+         * Network params:
          * 
          * @return builder
          * 
@@ -2038,9 +2054,9 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute certificateAuthority removed.
+         * @param skipSetCertificateAuthority Configure whether to save certificate authority data for your cluster to attribute `certificateAuthority`.For cluster security, recommended configuration as `true`. Will be removed with attribute `certificateAuthority` removed.
          * 
-         * *Network params*
+         * Network params:
          * 
          * @return builder
          * 
@@ -2050,12 +2066,12 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
          * 
          * &gt; **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `podVswitchIds` field and addons with `terway-eniip`.
          * If you want to use `Flannel` as CNI network plugin, You need to specify the `podCidr` field and addons with `flannel`.
          * 
-         * *Master params*
+         * Master params:
          * 
          * @return builder
          * 
@@ -2066,12 +2082,12 @@ public final class KubernetesArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+         * @param slbInternetEnabled Whether to create internet load balancer for API Server. Default to `true`. Only works for **Create** Operation.
          * 
          * &gt; **NOTE:** If you want to use `Terway` as CNI network plugin, You need to specify the `podVswitchIds` field and addons with `terway-eniip`.
          * If you want to use `Flannel` as CNI network plugin, You need to specify the `podCidr` field and addons with `flannel`.
          * 
-         * *Master params*
+         * Master params:
          * 
          * @return builder
          * 

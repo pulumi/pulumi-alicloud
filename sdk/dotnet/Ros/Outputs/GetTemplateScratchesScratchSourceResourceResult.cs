@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetTemplateScratchesScratchSourceResourceResult
     {
         /// <summary>
-        /// The ID of the Source Resource.
+        /// (String) The ID of the Source Resource.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The type of the Source resource.
+        /// (String) The type of the Source Resource.
         /// </summary>
         public readonly string ResourceType;
 

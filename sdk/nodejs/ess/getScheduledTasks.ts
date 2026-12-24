@@ -76,26 +76,26 @@ export interface GetScheduledTasksResult {
      */
     readonly id: string;
     /**
-     * A list of scheduled task ids.
+     * (List) A list of scheduled task ids.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of scheduled task names.
+     * (List) A list of scheduled task names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The id of the scaling group to which the scheduled task belongs.
+     * (String) The id of the scaling group to which the scheduled task belongs.
      */
     readonly scalingGroupId?: string;
     /**
-     * The operation to be performed when a scheduled task is triggered.
+     * (String) The operation to be performed when a scheduled task is triggered.
      */
     readonly scheduledAction?: string;
     readonly scheduledTaskId?: string;
     /**
-     * A list of scheduled tasks. Each element contains the following attributes:
+     * A list of scheduled tasks.
      */
     readonly tasks: outputs.ess.GetScheduledTasksTask[];
 }

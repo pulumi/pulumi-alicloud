@@ -116,14 +116,14 @@ public class SecretParameter extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.constraints);
     }
     /**
-     * Parameter creation time
+     * (String) Parameter creation time
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Parameter creation time
+     * @return (String) Parameter creation time
      * 
      */
     public Output<String> createTime() {

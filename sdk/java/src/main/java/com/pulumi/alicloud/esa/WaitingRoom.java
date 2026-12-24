@@ -302,8 +302,6 @@ public class WaitingRoom extends com.pulumi.resources.CustomResource {
     }
     /**
      * Waiting room enabled status. Value:
-     * - &#39;on&#39;: Enable waiting room
-     * - &#39;off&#39;: Disabled waiting room
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
@@ -311,8 +309,6 @@ public class WaitingRoom extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Waiting room enabled status. Value:
-     * - &#39;on&#39;: Enable waiting room
-     * - &#39;off&#39;: Disabled waiting room
      * 
      */
     public Output<String> status() {
@@ -333,14 +329,14 @@ public class WaitingRoom extends com.pulumi.resources.CustomResource {
         return this.totalActiveUsers;
     }
     /**
-     * The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+     * (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
      * 
      */
     @Export(name="waitingRoomId", refs={String.class}, tree="[0]")
     private Output<String> waitingRoomId;
 
     /**
-     * @return The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+     * @return (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
      * 
      */
     public Output<String> waitingRoomId() {

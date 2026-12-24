@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Cen
         /// <summary>
         /// This data source provides the Cen Transit Router Multicast Domain Associations of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.195.0+.
+        /// &gt; **NOTE:** Available since v1.195.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -148,13 +148,13 @@ namespace Pulumi.AliCloud.Cen
         public string? ResourceId { get; set; }
 
         /// <summary>
-        /// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+        /// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
         /// </summary>
         [Input("resourceType")]
         public string? ResourceType { get; set; }
 
         /// <summary>
-        /// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+        /// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -210,13 +210,13 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? ResourceId { get; set; }
 
         /// <summary>
-        /// The type of resource associated with the multicast domain. Valid Value: `VPC`.
+        /// The type of resource associated with the multicast domain. Valid Value: `VPC`. Valid values: `VPC`.
         /// </summary>
         [Input("resourceType")]
         public Input<string>? ResourceType { get; set; }
 
         /// <summary>
-        /// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`.
+        /// The status of the associated resource. Valid Value: `Associated`, `Associating`, `Dissociating`. Valid values: `Associated`, `Associating`, `Dissociating`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -250,7 +250,7 @@ namespace Pulumi.AliCloud.Cen
     public sealed class GetTransitRouterMulticastDomainAssociationsResult
     {
         /// <summary>
-        /// A list of Cen Transit Router Multicast Domain Associations. Each element contains the following attributes:
+        /// A list of Cen Transit Router Multicast Domain Associations.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterMulticastDomainAssociationsAssociationResult> Associations;
         /// <summary>
@@ -260,27 +260,27 @@ namespace Pulumi.AliCloud.Cen
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource associated with the multicast domain.
+        /// (String) The ID of the resource associated with the multicast domain.
         /// </summary>
         public readonly string? ResourceId;
         /// <summary>
-        /// The type of resource associated with the multicast domain.
+        /// (String) The type of resource associated with the multicast domain.
         /// </summary>
         public readonly string? ResourceType;
         /// <summary>
-        /// The status of the associated resource.
+        /// (String) The status of the associated resource.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The ID of the network instance connection.
+        /// (String) The ID of the network instance connection.
         /// </summary>
         public readonly string? TransitRouterAttachmentId;
         /// <summary>
-        /// The ID of the multicast domain.
+        /// (String) The ID of the multicast domain.
         /// </summary>
         public readonly string TransitRouterMulticastDomainId;
         /// <summary>
-        /// The ID of the vSwitch.
+        /// (String) The ID of the vSwitch.
         /// </summary>
         public readonly string? VswitchId;
 

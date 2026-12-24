@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshMeshConfigControlPlaneLogResult> ControlPlaneLogs;
         /// <summary>
-        /// Whether or not to enable the use of a custom zipkin.
+        /// (Bool) Whether or not to enable the use of a custom zipkin.
         /// </summary>
         public readonly bool CustomizedZipkin;
         /// <summary>
-        /// Whether to enable service can access the service through the nearest node access.
+        /// (Bool) Whether to enable service can access the service through the nearest node access.
         /// </summary>
         public readonly bool EnableLocalityLb;
         /// <summary>
-        /// The IP ADDRESS range.
+        /// (String) The IP ADDRESS range.
         /// </summary>
         public readonly string IncludeIpRanges;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshMeshConfigOpaResult> Opas;
         /// <summary>
-        /// The policy of the Out to the traffic.
+        /// (String) The policy of the Out to the traffic.
         /// </summary>
         public readonly string OutboundTrafficPolicy;
         /// <summary>
@@ -66,11 +66,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMeshesMeshMeshConfigSidecarInjectorResult> SidecarInjectors;
         /// <summary>
-        /// Whether to enable acquisition Prometheus metrics.
+        /// (Bool) Whether to enable acquisition Prometheus metrics.
         /// </summary>
         public readonly bool Telemetry;
         /// <summary>
-        /// Whether to enable link trace.
+        /// (Bool) Whether to enable link trace.
         /// </summary>
         public readonly bool Tracing;
 

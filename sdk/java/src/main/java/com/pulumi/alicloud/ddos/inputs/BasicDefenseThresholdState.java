@@ -33,14 +33,14 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * The type of the threshold to query. Valid values: `defense`.
      * 
      */
     @Import(name="ddosType")
     private @Nullable Output<String> ddosType;
 
     /**
-     * @return The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * @return The type of the threshold to query. Valid values: `defense`.
      * 
      */
     public Optional<Output<String>> ddosType() {
@@ -63,14 +63,14 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * @return The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -108,14 +108,14 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The maximum traffic scrubbing threshold. Unit: Mbit/s.
+     * (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
      * 
      */
     @Import(name="maxBps")
     private @Nullable Output<Integer> maxBps;
 
     /**
-     * @return The maximum traffic scrubbing threshold. Unit: Mbit/s.
+     * @return (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
      * 
      */
     public Optional<Output<Integer>> maxBps() {
@@ -123,14 +123,14 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The maximum packet scrubbing threshold. Unit: pps.
+     * (Int) The maximum packet scrubbing threshold. Unit: pps.
      * 
      */
     @Import(name="maxPps")
     private @Nullable Output<Integer> maxPps;
 
     /**
-     * @return The maximum packet scrubbing threshold. Unit: pps.
+     * @return (Int) The maximum packet scrubbing threshold. Unit: pps.
      * 
      */
     public Optional<Output<Integer>> maxPps() {
@@ -206,7 +206,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ddosType The type of the threshold to query. Valid values: `defense`,`blackhole`.
+         * @param ddosType The type of the threshold to query. Valid values: `defense`.
          * 
          * @return builder
          * 
@@ -217,7 +217,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ddosType The type of the threshold to query. Valid values: `defense`,`blackhole`.
+         * @param ddosType The type of the threshold to query. Valid values: `defense`.
          * 
          * @return builder
          * 
@@ -248,7 +248,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+         * @param instanceType The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxBps The maximum traffic scrubbing threshold. Unit: Mbit/s.
+         * @param maxBps (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxBps The maximum traffic scrubbing threshold. Unit: Mbit/s.
+         * @param maxBps (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
          * 
          * @return builder
          * 
@@ -332,7 +332,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxPps The maximum packet scrubbing threshold. Unit: pps.
+         * @param maxPps (Int) The maximum packet scrubbing threshold. Unit: pps.
          * 
          * @return builder
          * 
@@ -343,7 +343,7 @@ public final class BasicDefenseThresholdState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param maxPps The maximum packet scrubbing threshold. Unit: pps.
+         * @param maxPps (Int) The maximum packet scrubbing threshold. Unit: pps.
          * 
          * @return builder
          * 

@@ -101,11 +101,11 @@ export class FirewallVpcFirewall extends pulumi.CustomResource {
     }
 
     /**
-     * Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      */
     declare public /*out*/ readonly bandwidth: pulumi.Output<number>;
     /**
-     * The communication type of the VPC firewall.
+     * (String) The communication type of the VPC firewall.
      */
     declare public /*out*/ readonly connectType: pulumi.Output<string>;
     /**
@@ -125,7 +125,7 @@ export class FirewallVpcFirewall extends pulumi.CustomResource {
      */
     declare public readonly peerVpc: pulumi.Output<outputs.cloudfirewall.FirewallVpcFirewallPeerVpc>;
     /**
-     * The region is open.
+     * (String) The region is open.
      */
     declare public /*out*/ readonly regionStatus: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export class FirewallVpcFirewall extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The ID of the VPC firewall instance.
+     * (String) The ID of the VPC firewall instance.
      */
     declare public /*out*/ readonly vpcFirewallId: pulumi.Output<string>;
     /**
@@ -199,11 +199,11 @@ export class FirewallVpcFirewall extends pulumi.CustomResource {
  */
 export interface FirewallVpcFirewallState {
     /**
-     * Bandwidth specifications for high-speed channels. Unit: Mbps.
+     * (Int) Bandwidth specifications for high-speed channels. Unit: Mbps.
      */
     bandwidth?: pulumi.Input<number | undefined>;
     /**
-     * The communication type of the VPC firewall.
+     * (String) The communication type of the VPC firewall.
      */
     connectType?: pulumi.Input<string | undefined>;
     /**
@@ -223,7 +223,7 @@ export interface FirewallVpcFirewallState {
      */
     peerVpc?: pulumi.Input<inputs.cloudfirewall.FirewallVpcFirewallPeerVpc | undefined>;
     /**
-     * The region is open.
+     * (String) The region is open.
      */
     regionStatus?: pulumi.Input<string | undefined>;
     /**
@@ -231,7 +231,7 @@ export interface FirewallVpcFirewallState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the VPC firewall instance.
+     * (String) The ID of the VPC firewall instance.
      */
     vpcFirewallId?: pulumi.Input<string | undefined>;
     /**

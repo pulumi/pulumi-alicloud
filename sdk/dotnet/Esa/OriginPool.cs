@@ -130,7 +130,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<bool> Enabled { get; private set; } = null!;
 
         /// <summary>
-        /// OriginPool Id
+        /// (String) OriginPool Id
         /// </summary>
         [Output("originPoolId")]
         public Output<string> OriginPoolId { get; private set; } = null!;
@@ -244,7 +244,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<bool>? Enabled { get; set; }
 
         /// <summary>
-        /// OriginPool Id
+        /// (String) OriginPool Id
         /// </summary>
         [Input("originPoolId")]
         public Input<string>? OriginPoolId { get; set; }

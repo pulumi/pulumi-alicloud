@@ -112,7 +112,7 @@ import * as utilities from "../utilities";
  *       app: arms-prometheus-ack-arms-prometheus
  *       release: arms-prometheus
  *   namespaceSelector:
- *     any: true    
+ *     any: true
  *   podMetricsEndpoints:
  *   - interval: 30s
  *     targetPort: 9335
@@ -174,7 +174,7 @@ export class EnvPodMonitor extends pulumi.CustomResource {
     }
 
     /**
-     * Language environment, default is Chinese zh | en.
+     * Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      */
     declare public readonly aliyunLang: pulumi.Output<string | undefined>;
     /**
@@ -182,7 +182,7 @@ export class EnvPodMonitor extends pulumi.CustomResource {
      */
     declare public readonly configYaml: pulumi.Output<string>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     declare public /*out*/ readonly envPodMonitorName: pulumi.Output<string>;
     /**
@@ -190,11 +190,11 @@ export class EnvPodMonitor extends pulumi.CustomResource {
      */
     declare public readonly environmentId: pulumi.Output<string>;
     /**
-     * Resource namespace.
+     * (String) Resource namespace.
      */
     declare public /*out*/ readonly namespace: pulumi.Output<string>;
     /**
-     * PodMonitor status.
+     * (String) PodMonitor status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -242,7 +242,7 @@ export class EnvPodMonitor extends pulumi.CustomResource {
  */
 export interface EnvPodMonitorState {
     /**
-     * Language environment, default is Chinese zh | en.
+     * Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      */
     aliyunLang?: pulumi.Input<string | undefined>;
     /**
@@ -250,7 +250,7 @@ export interface EnvPodMonitorState {
      */
     configYaml?: pulumi.Input<string | undefined>;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     envPodMonitorName?: pulumi.Input<string | undefined>;
     /**
@@ -258,11 +258,11 @@ export interface EnvPodMonitorState {
      */
     environmentId?: pulumi.Input<string | undefined>;
     /**
-     * Resource namespace.
+     * (String) Resource namespace.
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * PodMonitor status.
+     * (String) PodMonitor status.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -272,7 +272,7 @@ export interface EnvPodMonitorState {
  */
 export interface EnvPodMonitorArgs {
     /**
-     * Language environment, default is Chinese zh | en.
+     * Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      */
     aliyunLang?: pulumi.Input<string | undefined>;
     /**

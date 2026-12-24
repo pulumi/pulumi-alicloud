@@ -70,6 +70,16 @@ export const getOtsSnapshots: typeof import("./getOtsSnapshots").getOtsSnapshots
 export const getOtsSnapshotsOutput: typeof import("./getOtsSnapshots").getOtsSnapshotsOutput = null as any;
 utilities.lazyLoad(exports, ["getOtsSnapshots","getOtsSnapshotsOutput"], () => require("./getOtsSnapshots"));
 
+export { GetProtectedResourceSnapshotsArgs, GetProtectedResourceSnapshotsResult, GetProtectedResourceSnapshotsOutputArgs } from "./getProtectedResourceSnapshots";
+export const getProtectedResourceSnapshots: typeof import("./getProtectedResourceSnapshots").getProtectedResourceSnapshots = null as any;
+export const getProtectedResourceSnapshotsOutput: typeof import("./getProtectedResourceSnapshots").getProtectedResourceSnapshotsOutput = null as any;
+utilities.lazyLoad(exports, ["getProtectedResourceSnapshots","getProtectedResourceSnapshotsOutput"], () => require("./getProtectedResourceSnapshots"));
+
+export { GetProtectedResourcesArgs, GetProtectedResourcesResult, GetProtectedResourcesOutputArgs } from "./getProtectedResources";
+export const getProtectedResources: typeof import("./getProtectedResources").getProtectedResources = null as any;
+export const getProtectedResourcesOutput: typeof import("./getProtectedResources").getProtectedResourcesOutput = null as any;
+utilities.lazyLoad(exports, ["getProtectedResources","getProtectedResourcesOutput"], () => require("./getProtectedResources"));
+
 export { GetReplicationVaultRegionsArgs, GetReplicationVaultRegionsResult, GetReplicationVaultRegionsOutputArgs } from "./getReplicationVaultRegions";
 export const getReplicationVaultRegions: typeof import("./getReplicationVaultRegions").getReplicationVaultRegions = null as any;
 export const getReplicationVaultRegionsOutput: typeof import("./getReplicationVaultRegions").getReplicationVaultRegionsOutput = null as any;

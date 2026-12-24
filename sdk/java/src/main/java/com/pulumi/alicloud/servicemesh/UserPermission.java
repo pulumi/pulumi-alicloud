@@ -99,7 +99,7 @@ import javax.annotation.Nullable;
  *             .version(default_.versions()[0].version())
  *             .network(ServiceMeshNetworkArgs.builder()
  *                 .vpcId(defaultGetNetworks.ids()[0])
- *                 .vswitcheLists(Arrays.asList(defaultGetSwitches.ids()[0]))
+ *                 .vswitcheLists(defaultGetSwitches.ids()[0])
  *                 .build())
  *             .loadBalancer(ServiceMeshLoadBalancerArgs.builder()
  *                 .pilotPublicEip(false)
@@ -136,14 +136,18 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:servicemesh/userPermission:UserPermission")
 public class UserPermission extends com.pulumi.resources.CustomResource {
     /**
-     * List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+     * List of permissions.
+     * 
+     * &gt; **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
      * 
      */
     @Export(name="permissions", refs={List.class,UserPermissionPermission.class}, tree="[0,1]")
     private Output<List<UserPermissionPermission>> permissions;
 
     /**
-     * @return List of permissions. **Warning:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
+     * @return List of permissions.
+     * 
+     * &gt; **WARNING:** The list requires the full amount of permission information to be passed. Adding permissions means adding items to the list, and deleting them or inputting nothing means removing items. See `permissions` below.
      * 
      */
     public Output<List<UserPermissionPermission>> permissions() {

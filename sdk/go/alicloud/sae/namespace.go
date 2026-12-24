@@ -86,7 +86,7 @@ type Namespace struct {
 	EnableMicroRegistration pulumi.BoolOutput `pulumi:"enableMicroRegistration"`
 	// The Description of Namespace.
 	NamespaceDescription pulumi.StringPtrOutput `pulumi:"namespaceDescription"`
-	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
 	NamespaceId pulumi.StringOutput `pulumi:"namespaceId"`
 	// The Name of Namespace.
 	NamespaceName pulumi.StringOutput `pulumi:"namespaceName"`
@@ -131,7 +131,7 @@ type namespaceState struct {
 	EnableMicroRegistration *bool `pulumi:"enableMicroRegistration"`
 	// The Description of Namespace.
 	NamespaceDescription *string `pulumi:"namespaceDescription"`
-	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
 	NamespaceId *string `pulumi:"namespaceId"`
 	// The Name of Namespace.
 	NamespaceName *string `pulumi:"namespaceName"`
@@ -144,7 +144,7 @@ type NamespaceState struct {
 	EnableMicroRegistration pulumi.BoolPtrInput
 	// The Description of Namespace.
 	NamespaceDescription pulumi.StringPtrInput
-	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
 	NamespaceId pulumi.StringPtrInput
 	// The Name of Namespace.
 	NamespaceName pulumi.StringPtrInput
@@ -167,7 +167,7 @@ type namespaceArgs struct {
 	EnableMicroRegistration *bool `pulumi:"enableMicroRegistration"`
 	// The Description of Namespace.
 	NamespaceDescription *string `pulumi:"namespaceDescription"`
-	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
 	NamespaceId *string `pulumi:"namespaceId"`
 	// The Name of Namespace.
 	NamespaceName string `pulumi:"namespaceName"`
@@ -181,7 +181,7 @@ type NamespaceArgs struct {
 	EnableMicroRegistration pulumi.BoolPtrInput
 	// The Description of Namespace.
 	NamespaceDescription pulumi.StringPtrInput
-	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+	// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
 	NamespaceId pulumi.StringPtrInput
 	// The Name of Namespace.
 	NamespaceName pulumi.StringInput
@@ -286,7 +286,7 @@ func (o NamespaceOutput) NamespaceDescription() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Namespace) pulumi.StringPtrOutput { return v.NamespaceDescription }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`.
+// The ID of the Namespace. It can contain 2 to 32 lowercase characters. The value is in format `{RegionId}:{namespace}`. Exactly one of `namespaceId` and `namespaceShortId` must be specified.
 func (o NamespaceOutput) NamespaceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Namespace) pulumi.StringOutput { return v.NamespaceId }).(pulumi.StringOutput)
 }

@@ -16,142 +16,13 @@ from .. import _utilities
 from . import outputs
 
 __all__ = [
-    'ReportTemplateReportScope',
-    'AssumeRole',
     'AssumeRoleWithOidc',
+    'AssumeRoles',
     'Endpoints',
     'Features',
     'FeaturesEcsInstance',
     'SignVersion',
 ]
-
-@pulumi.output_type
-class ReportTemplateReportScope(dict):
-    @staticmethod
-    def __key_warning(key: str):
-        suggest = None
-        if key == "matchType":
-            suggest = "match_type"
-
-        if suggest:
-            pulumi.log.warn(f"Key '{key}' not found in ReportTemplateReportScope. Access the value via the '{suggest}' property getter instead.")
-
-    def __getitem__(self, key: str) -> Any:
-        ReportTemplateReportScope.__key_warning(key)
-        return super().__getitem__(key)
-
-    def get(self, key: str, default = None) -> Any:
-        ReportTemplateReportScope.__key_warning(key)
-        return super().get(key, default)
-
-    def __init__(__self__, *,
-                 key: Optional[_builtins.str] = None,
-                 match_type: Optional[_builtins.str] = None,
-                 value: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str key: Key for reporting scope, currently supported:
-               - AggregatorId
-               - CompliancePackId
-               - RuleId
-        :param _builtins.str match_type: The matching logic. Currently, only In is supported.
-        :param _builtins.str value: The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
-        """
-        if key is not None:
-            pulumi.set(__self__, "key", key)
-        if match_type is not None:
-            pulumi.set(__self__, "match_type", match_type)
-        if value is not None:
-            pulumi.set(__self__, "value", value)
-
-    @_builtins.property
-    @pulumi.getter
-    def key(self) -> Optional[_builtins.str]:
-        """
-        Key for reporting scope, currently supported:
-        - AggregatorId
-        - CompliancePackId
-        - RuleId
-        """
-        return pulumi.get(self, "key")
-
-    @_builtins.property
-    @pulumi.getter(name="matchType")
-    def match_type(self) -> Optional[_builtins.str]:
-        """
-        The matching logic. Currently, only In is supported.
-        """
-        return pulumi.get(self, "match_type")
-
-    @_builtins.property
-    @pulumi.getter
-    def value(self) -> Optional[_builtins.str]:
-        """
-        The value of the report range. Each k-v pair is an OR logic. For example, multiple rule IDs can be separated by commas (,).
-        """
-        return pulumi.get(self, "value")
-
-
-@pulumi.output_type
-class AssumeRole(dict):
-    def __init__(__self__, *,
-                 role_arn: _builtins.str,
-                 external_id: Optional[_builtins.str] = None,
-                 policy: Optional[_builtins.str] = None,
-                 session_expiration: Optional[_builtins.int] = None,
-                 session_name: Optional[_builtins.str] = None):
-        """
-        :param _builtins.str role_arn: The ARN of a RAM role to assume prior to making API calls.
-        :param _builtins.str policy: The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
-        :param _builtins.int session_expiration: The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
-        :param _builtins.str session_name: The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
-        """
-        pulumi.set(__self__, "role_arn", role_arn)
-        if external_id is not None:
-            pulumi.set(__self__, "external_id", external_id)
-        if policy is not None:
-            pulumi.set(__self__, "policy", policy)
-        if session_expiration is not None:
-            pulumi.set(__self__, "session_expiration", session_expiration)
-        if session_name is not None:
-            pulumi.set(__self__, "session_name", session_name)
-
-    @_builtins.property
-    @pulumi.getter(name="roleArn")
-    def role_arn(self) -> _builtins.str:
-        """
-        The ARN of a RAM role to assume prior to making API calls.
-        """
-        return pulumi.get(self, "role_arn")
-
-    @_builtins.property
-    @pulumi.getter(name="externalId")
-    def external_id(self) -> Optional[_builtins.str]:
-        return pulumi.get(self, "external_id")
-
-    @_builtins.property
-    @pulumi.getter
-    def policy(self) -> Optional[_builtins.str]:
-        """
-        The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
-        """
-        return pulumi.get(self, "policy")
-
-    @_builtins.property
-    @pulumi.getter(name="sessionExpiration")
-    def session_expiration(self) -> Optional[_builtins.int]:
-        """
-        The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
-        """
-        return pulumi.get(self, "session_expiration")
-
-    @_builtins.property
-    @pulumi.getter(name="sessionName")
-    def session_name(self) -> Optional[_builtins.str]:
-        """
-        The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
-        """
-        return pulumi.get(self, "session_name")
-
 
 @pulumi.output_type
 class AssumeRoleWithOidc(dict):
@@ -169,7 +40,7 @@ class AssumeRoleWithOidc(dict):
         :param _builtins.str oidc_token_file: The file path of OIDC token that is issued by the external IdP.
         :param _builtins.str policy: The policy that specifies the permissions of the returned STS token. You can use this parameter to grant the STS token fewer permissions than the permissions granted to the RAM role.
         :param _builtins.str role_session_name: The custom name of the role session. Set this parameter based on your business requirements. In most cases, this parameter is set to the identity of the user who calls the operation, for example, the username.
-        :param _builtins.int session_expiration: The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+        :param _builtins.int session_expiration: The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
         """
         pulumi.set(__self__, "oidc_provider_arn", oidc_provider_arn)
         pulumi.set(__self__, "role_arn", role_arn)
@@ -233,9 +104,72 @@ class AssumeRoleWithOidc(dict):
     @pulumi.getter(name="sessionExpiration")
     def session_expiration(self) -> Optional[_builtins.int]:
         """
-        The validity period of the STS token. Unit: seconds. Default value: 3600. Minimum value: 900. Maximum value: the value of the MaxSessionDuration parameter when creating a ram role.
+        The validity period of the STS token. Unit: seconds. Valid value range: 900 to 3600. Default value: 3600.
         """
         return pulumi.get(self, "session_expiration")
+
+
+@pulumi.output_type
+class AssumeRoles(dict):
+    def __init__(__self__, *,
+                 external_id: Optional[_builtins.str] = None,
+                 policy: Optional[_builtins.str] = None,
+                 role_arn: Optional[_builtins.str] = None,
+                 session_expiration: Optional[_builtins.int] = None,
+                 session_name: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str policy: The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+        :param _builtins.str role_arn: The ARN of a RAM role to assume prior to making API calls.
+        :param _builtins.int session_expiration: The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
+        :param _builtins.str session_name: The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
+        """
+        if external_id is not None:
+            pulumi.set(__self__, "external_id", external_id)
+        if policy is not None:
+            pulumi.set(__self__, "policy", policy)
+        if role_arn is not None:
+            pulumi.set(__self__, "role_arn", role_arn)
+        if session_expiration is not None:
+            pulumi.set(__self__, "session_expiration", session_expiration)
+        if session_name is not None:
+            pulumi.set(__self__, "session_name", session_name)
+
+    @_builtins.property
+    @pulumi.getter(name="externalId")
+    def external_id(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "external_id")
+
+    @_builtins.property
+    @pulumi.getter
+    def policy(self) -> Optional[_builtins.str]:
+        """
+        The permissions applied when assuming a role. You cannot use, this policy to grant further permissions that are in excess to those of the, role that is being assumed.
+        """
+        return pulumi.get(self, "policy")
+
+    @_builtins.property
+    @pulumi.getter(name="roleArn")
+    def role_arn(self) -> Optional[_builtins.str]:
+        """
+        The ARN of a RAM role to assume prior to making API calls.
+        """
+        return pulumi.get(self, "role_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionExpiration")
+    def session_expiration(self) -> Optional[_builtins.int]:
+        """
+        The time after which the established session for assuming role expires. Valid value range: [900-3600] seconds. Default to 0 (in this case Alicloud use own default value).
+        """
+        return pulumi.get(self, "session_expiration")
+
+    @_builtins.property
+    @pulumi.getter(name="sessionName")
+    def session_name(self) -> Optional[_builtins.str]:
+        """
+        The session name to use when assuming the role. If omitted, `terraform` is passed to the AssumeRole call as session name.
+        """
+        return pulumi.get(self, "session_name")
 
 
 @pulumi.output_type
@@ -361,6 +295,7 @@ class Endpoints(dict):
                  opensearch: Optional[_builtins.str] = None,
                  oss: Optional[_builtins.str] = None,
                  ots: Optional[_builtins.str] = None,
+                 ots_openapi: Optional[_builtins.str] = None,
                  polardb: Optional[_builtins.str] = None,
                  polardbx: Optional[_builtins.str] = None,
                  privatelink: Optional[_builtins.str] = None,
@@ -495,7 +430,7 @@ class Endpoints(dict):
         :param _builtins.str ims: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ims endpoints.
         :param _builtins.str iot: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom iot endpoints.
         :param _builtins.str kms: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom KMS endpoints.
-        :param _builtins.str kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+        :param _builtins.str kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` and `redisa` are not set.
         :param _builtins.str location: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Location Service endpoints.
         :param _builtins.str log: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Log Service endpoints.
         :param _builtins.str market: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Market Place endpoints.
@@ -514,7 +449,8 @@ class Endpoints(dict):
         :param _builtins.str oos: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom oos endpoints.
         :param _builtins.str opensearch: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom opensearch endpoints.
         :param _builtins.str oss: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom OSS endpoints.
-        :param _builtins.str ots: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+        :param _builtins.str ots: Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `ots_openapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`sign_version` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `ots_openapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
+        :param _builtins.str ots_openapi: Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
         :param _builtins.str polardb: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom PolarDB endpoints.
         :param _builtins.str polardbx: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom DRDS endpoints.
         :param _builtins.str privatelink: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom privatelink endpoints.
@@ -522,10 +458,10 @@ class Endpoints(dict):
         :param _builtins.str quickbi: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quickbi endpoints.
         :param _builtins.str quickbi_public: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quickbi endpoints.
         :param _builtins.str quotas: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom quotas endpoints.
-        :param _builtins.str r_kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom r_kvstore endpoints.
+        :param _builtins.str r_kvstore: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
         :param _builtins.str ram: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RAM endpoints.
         :param _builtins.str rds: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom RDS endpoints.
-        :param _builtins.str redisa: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+        :param _builtins.str redisa: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` is not set.
         :param _builtins.str resourcemanager: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcemanager endpoints.
         :param _builtins.str ressharing: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom resourcesharing endpoints.
         :param _builtins.str ros: Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom ros endpoints.
@@ -793,6 +729,8 @@ class Endpoints(dict):
             pulumi.set(__self__, "oss", oss)
         if ots is not None:
             pulumi.set(__self__, "ots", ots)
+        if ots_openapi is not None:
+            pulumi.set(__self__, "ots_openapi", ots_openapi)
         if polardb is not None:
             pulumi.set(__self__, "polardb", polardb)
         if polardbx is not None:
@@ -1655,9 +1593,10 @@ class Endpoints(dict):
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""Field 'kvstore' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""")
     def kvstore(self) -> Optional[_builtins.str]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints.
+        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` and `redisa` are not set.
         """
         return pulumi.get(self, "kvstore")
 
@@ -1809,9 +1748,17 @@ class Endpoints(dict):
     @pulumi.getter
     def ots(self) -> Optional[_builtins.str]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom Table Store endpoints.
+        Use this to override the endpoint of the Table Store data requests. The endpoint is used exactly as given, so a custom DNS, CNAME, or reverse proxy endpoint such as `ots-proxy.example.com:8443/api` keeps its scheme, port, and path and is not modified; an endpoint that already addresses one instance must simply point at that instance. Two forms identify a shared regional host and are expanded for each instance instead: an endpoint containing the `{instance}` placeholder, so `https://{instance}.ots.example.com:8443/api` is used as `https://myinstance.ots.example.com:8443/api` for the instance `myinstance`, and the official regional shared host `{region}.ots.aliyuncs.com`, so `cn-hangzhou.ots.aliyuncs.com` is used as `myinstance.cn-hangzhou.ots.aliyuncs.com`. When this is not set, the endpoint is resolved from the `OTS_ENDPOINT` environment variable or the local endpoint file, and falls back to `{instance}.{region}.ots.aliyuncs.com` when neither provides one. Use `ots_openapi` to override the OTS openapi endpoint. Without it, the VPC attachment calls of `ots.InstanceAttachment` fall back to this endpoint, and the instance lifecycle calls also fall back to it whenever it names a custom site and they sign with V4 (`sign_version` default `v4` with `ots` not overridden to `v1`; the legacy V1 chain has no such fallback), so a private deployment whose openapi is reachable only through the site keeps working with only `ots` set; the two shared regional host forms described above — the `{instance}` template and the official regional shared host — address the data plane only, so they do not move the openapi, which keeps resolving its default `tablestore.{region}.aliyuncs.com` host. Set `ots_openapi` to move all instance openapi calls to one host. When this endpoint is used as the OTS openapi fallback, only the host and an optional port are accepted, so path, query, fragment, and userinfo components are rejected with an error.
         """
         return pulumi.get(self, "ots")
+
+    @_builtins.property
+    @pulumi.getter(name="otsOpenapi")
+    def ots_openapi(self) -> Optional[_builtins.str]:
+        """
+        Use this to override the endpoint of the OTS openapi requests, which are published under the `tablestore` product code. It's typically used to connect to custom Table Store openapi endpoints. Only the host and an optional port are used, so a URL scheme is ignored, path, query, fragment, and userinfo components are rejected with an error, and an IPv4 or IPv6 endpoint is used unchanged without any instance name prefix. The same host-only rule applies when the endpoint is resolved from the `OTS_ENDPOINT` or `TABLESTORE_ENDPOINT` environment variables, the local endpoint file, or the `ots` endpoint fallback, so those components are rejected there as well. The Table Store data requests use the `ots` endpoint instead.
+        """
+        return pulumi.get(self, "ots_openapi")
 
     @_builtins.property
     @pulumi.getter
@@ -1873,7 +1820,7 @@ class Endpoints(dict):
     @pulumi.getter(name="rKvstore")
     def r_kvstore(self) -> Optional[_builtins.str]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom r_kvstore endpoints.
+        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. The deprecated `kvstore` and `redisa` keys are accepted aliases with lower precedence.
         """
         return pulumi.get(self, "r_kvstore")
 
@@ -1895,9 +1842,10 @@ class Endpoints(dict):
 
     @_builtins.property
     @pulumi.getter
+    @_utilities.deprecated("""Field 'redisa' has been deprecated. Use 'r_kvstore' in the endpoints block instead.""")
     def redisa(self) -> Optional[_builtins.str]:
         """
-        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom redisa endpoints.
+        Use this to override the default endpoint URL constructed from the `region`. It's typically used to connect to custom R-KVStore endpoints. Deprecated: use `r_kvstore` instead; this value still takes effect through the `r_kvstore` fallback when `r_kvstore` is not set.
         """
         return pulumi.get(self, "redisa")
 
@@ -2166,12 +2114,81 @@ class FeaturesEcsInstance(dict):
 @pulumi.output_type
 class SignVersion(dict):
     def __init__(__self__, *,
+                 cms: Optional[_builtins.str] = None,
+                 default: Optional[_builtins.str] = None,
+                 ecs: Optional[_builtins.str] = None,
+                 mns: Optional[_builtins.str] = None,
+                 nas: Optional[_builtins.str] = None,
                  oss: Optional[_builtins.str] = None,
-                 sls: Optional[_builtins.str] = None):
+                 ots: Optional[_builtins.str] = None,
+                 sls: Optional[_builtins.str] = None,
+                 vpc: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str cms: Overrides the default request signature version for CMS calls.
+        :param _builtins.str default: Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+        :param _builtins.str ecs: Overrides the default request signature version for ECS calls.
+        :param _builtins.str mns: MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+        :param _builtins.str nas: Overrides the default request signature version for NAS calls.
+        :param _builtins.str vpc: Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+        """
+        if cms is not None:
+            pulumi.set(__self__, "cms", cms)
+        if default is not None:
+            pulumi.set(__self__, "default", default)
+        if ecs is not None:
+            pulumi.set(__self__, "ecs", ecs)
+        if mns is not None:
+            pulumi.set(__self__, "mns", mns)
+        if nas is not None:
+            pulumi.set(__self__, "nas", nas)
         if oss is not None:
             pulumi.set(__self__, "oss", oss)
+        if ots is not None:
+            pulumi.set(__self__, "ots", ots)
         if sls is not None:
             pulumi.set(__self__, "sls", sls)
+        if vpc is not None:
+            pulumi.set(__self__, "vpc", vpc)
+
+    @_builtins.property
+    @pulumi.getter
+    def cms(self) -> Optional[_builtins.str]:
+        """
+        Overrides the default request signature version for CMS calls.
+        """
+        return pulumi.get(self, "cms")
+
+    @_builtins.property
+    @pulumi.getter
+    def default(self) -> Optional[_builtins.str]:
+        """
+        Default request signature version. V4 requires the physical signing region from provider configuration, the environment, or a CLI profile.
+        """
+        return pulumi.get(self, "default")
+
+    @_builtins.property
+    @pulumi.getter
+    def ecs(self) -> Optional[_builtins.str]:
+        """
+        Overrides the default request signature version for ECS calls.
+        """
+        return pulumi.get(self, "ecs")
+
+    @_builtins.property
+    @pulumi.getter
+    def mns(self) -> Optional[_builtins.str]:
+        """
+        MNS data plane request signature version. The legacy HMAC-SHA1 signature is kept unless this is set to v4 (or sign_version.default = v4 is set); set v1 to opt the MNS data plane out of a default v4 selection.
+        """
+        return pulumi.get(self, "mns")
+
+    @_builtins.property
+    @pulumi.getter
+    def nas(self) -> Optional[_builtins.str]:
+        """
+        Overrides the default request signature version for NAS calls.
+        """
+        return pulumi.get(self, "nas")
 
     @_builtins.property
     @pulumi.getter
@@ -2180,7 +2197,20 @@ class SignVersion(dict):
 
     @_builtins.property
     @pulumi.getter
+    def ots(self) -> Optional[_builtins.str]:
+        return pulumi.get(self, "ots")
+
+    @_builtins.property
+    @pulumi.getter
     def sls(self) -> Optional[_builtins.str]:
         return pulumi.get(self, "sls")
+
+    @_builtins.property
+    @pulumi.getter
+    def vpc(self) -> Optional[_builtins.str]:
+        """
+        Overrides the default request signature version for the VPC calls made by the provider's own products (including the cross-product vswitch, route table, NAT gateway, VPN gateway and router interface lookups).
+        """
+        return pulumi.get(self, "vpc")
 
 

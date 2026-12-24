@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster.Inputs
     public sealed class ClickHouseEnterpriseDbClusterEndpointPortGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The access port.
+        /// (Int) The access port.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The protocol type.
+        /// (String) The protocol type.
         /// </summary>
         [Input("protocol")]
         public Input<string>? Protocol { get; set; }

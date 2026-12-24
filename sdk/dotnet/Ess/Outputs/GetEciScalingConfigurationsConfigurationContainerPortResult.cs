@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationContainerPortResult
     {
         /// <summary>
-        /// Port number.
+        /// (Int) Port number.
         /// </summary>
         public readonly int Port;
         /// <summary>
-        /// Protocol of the port.
+        /// (String) Protocol of the port.
         /// </summary>
         public readonly string Protocol;
 

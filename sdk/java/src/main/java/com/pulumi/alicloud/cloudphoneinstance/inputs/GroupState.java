@@ -63,14 +63,18 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The billing type.
+     * The billing type. Supported values:
+     * - `PostPaid`: Pay-as-you-go.
+     * - `PrePaid`: Subscription.
      * 
      */
     @Import(name="chargeType")
     private @Nullable Output<String> chargeType;
 
     /**
-     * @return The billing type.
+     * @return The billing type. Supported values:
+     * - `PostPaid`: Pay-as-you-go.
+     * - `PrePaid`: Subscription.
      * 
      */
     public Optional<Output<String>> chargeType() {
@@ -135,14 +139,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance group specifications.
+     * The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
      * 
      */
     @Import(name="instanceGroupSpec")
     private @Nullable Output<String> instanceGroupSpec;
 
     /**
-     * @return Instance group specifications.
+     * @return The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
      * 
      */
     public Optional<Output<String>> instanceGroupSpec() {
@@ -199,14 +203,20 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unit of time for purchasing resources.
+     * The unit of time for purchasing resources. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
+     * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
      * 
      */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
     /**
-     * @return The unit of time for purchasing resources.
+     * @return The unit of time for purchasing resources. Supported values:
+     * - `Month`: Month.
+     * - `Year`: Year.
+     * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -229,14 +239,14 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Instance group status
+     * (String) Instance group status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Instance group status
+     * @return (String) Instance group status
      * 
      */
     public Optional<Output<String>> status() {
@@ -360,7 +370,9 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param chargeType The billing type.
+         * @param chargeType The billing type. Supported values:
+         * - `PostPaid`: Pay-as-you-go.
+         * - `PrePaid`: Subscription.
          * 
          * @return builder
          * 
@@ -371,7 +383,9 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param chargeType The billing type.
+         * @param chargeType The billing type. Supported values:
+         * - `PostPaid`: Pay-as-you-go.
+         * - `PrePaid`: Subscription.
          * 
          * @return builder
          * 
@@ -456,7 +470,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceGroupSpec Instance group specifications.
+         * @param instanceGroupSpec The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
          * 
          * @return builder
          * 
@@ -467,7 +481,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param instanceGroupSpec Instance group specifications.
+         * @param instanceGroupSpec The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
          * 
          * @return builder
          * 
@@ -544,7 +558,10 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit The unit of time for purchasing resources.
+         * @param periodUnit The unit of time for purchasing resources. Supported values:
+         * - `Month`: Month.
+         * - `Year`: Year.
+         * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
          * 
          * @return builder
          * 
@@ -555,7 +572,10 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodUnit The unit of time for purchasing resources.
+         * @param periodUnit The unit of time for purchasing resources. Supported values:
+         * - `Month`: Month.
+         * - `Year`: Year.
+         * - `Hour`: Hour. Only supported when `chargeType` is `PostPaid`.
          * 
          * @return builder
          * 
@@ -586,7 +606,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Instance group status
+         * @param status (String) Instance group status
          * 
          * @return builder
          * 
@@ -597,7 +617,7 @@ public final class GroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Instance group status
+         * @param status (String) Instance group status
          * 
          * @return builder
          * 

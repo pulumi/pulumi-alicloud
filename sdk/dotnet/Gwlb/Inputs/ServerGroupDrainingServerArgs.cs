@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Gwlb.Inputs
     public sealed class ServerGroupDrainingServerArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The backend server ID.
+        /// (String) The backend server ID.
         /// </summary>
         [Input("serverId")]
         public Input<string>? ServerId { get; set; }
 
         /// <summary>
-        /// The IP address of the backend server.
+        /// (String) The IP address of the backend server.
         /// </summary>
         [Input("serverIp")]
         public Input<string>? ServerIp { get; set; }
 
         /// <summary>
-        /// The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
+        /// (String) The type of the backend server. Valid values: `Ecs`, `Eni`, `Eci`, `Ip`.
         /// </summary>
         [Input("serverType")]
         public Input<string>? ServerType { get; set; }
 
         /// <summary>
-        /// Indicates the status of the backend server.
+        /// (String) The status of the backend server. Valid values: `Draining`, `Removing`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

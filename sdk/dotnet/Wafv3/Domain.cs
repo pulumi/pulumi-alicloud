@@ -37,7 +37,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Output<string?> AccessType { get; private set; } = null!;
 
         /// <summary>
-        /// The CNAME assigned by WAF to the domain name.
+        /// (String) The CNAME assigned by WAF to the domain name.
         /// </summary>
         [Output("cname")]
         public Output<string> Cname { get; private set; } = null!;
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Output<string> DomainName { get; private set; } = null!;
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Output("domainId")]
         public Output<string> DomainId { get; private set; } = null!;
@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Output<string> ResourceManagerResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the domain name.
+        /// (Int) The status of the domain name.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? AccessType { get; set; }
 
         /// <summary>
-        /// The CNAME assigned by WAF to the domain name.
+        /// (String) The CNAME assigned by WAF to the domain name.
         /// </summary>
         [Input("cname")]
         public Input<string>? Cname { get; set; }
@@ -217,7 +217,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? DomainName { get; set; }
 
         /// <summary>
-        /// The domain ID.
+        /// (String) The domain ID.
         /// </summary>
         [Input("domainId")]
         public Input<string>? DomainId { get; set; }
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Wafv3
         public Input<string>? ResourceManagerResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the domain name.
+        /// (Int) The status of the domain name.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

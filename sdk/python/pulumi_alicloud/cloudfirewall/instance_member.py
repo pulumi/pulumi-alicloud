@@ -68,12 +68,12 @@ class _InstanceMemberState:
         """
         Input properties used for looking up and filtering InstanceMember resources.
 
-        :param pulumi.Input[_builtins.int] create_time: When the cloud firewall member account was added.> use second-level timestamp format.
+        :param pulumi.Input[_builtins.int] create_time: (Int) When the cloud firewall member account was added.> use second-level timestamp format.
         :param pulumi.Input[_builtins.str] member_desc: Remarks of cloud firewall member accounts.
-        :param pulumi.Input[_builtins.str] member_display_name: The name of the cloud firewall member account.
+        :param pulumi.Input[_builtins.str] member_display_name: (String) The name of the cloud firewall member account.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the cloud firewall member account.
-        :param pulumi.Input[_builtins.int] modify_time: The last modification time of the cloud firewall member account.> use second-level timestamp format.
-        :param pulumi.Input[_builtins.str] status: The resource attribute field that represents the resource status.
+        :param pulumi.Input[_builtins.int] modify_time: (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
+        :param pulumi.Input[_builtins.str] status: (String) The resource attribute field that represents the resource status.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -92,7 +92,7 @@ class _InstanceMemberState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        When the cloud firewall member account was added.> use second-level timestamp format.
+        (Int) When the cloud firewall member account was added.> use second-level timestamp format.
         """
         return pulumi.get(self, "create_time")
 
@@ -116,7 +116,7 @@ class _InstanceMemberState:
     @pulumi.getter(name="memberDisplayName")
     def member_display_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the cloud firewall member account.
+        (String) The name of the cloud firewall member account.
         """
         return pulumi.get(self, "member_display_name")
 
@@ -140,7 +140,7 @@ class _InstanceMemberState:
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The last modification time of the cloud firewall member account.> use second-level timestamp format.
+        (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
         """
         return pulumi.get(self, "modify_time")
 
@@ -152,7 +152,7 @@ class _InstanceMemberState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource attribute field that represents the resource status.
+        (String) The resource attribute field that represents the resource status.
         """
         return pulumi.get(self, "status")
 
@@ -318,12 +318,12 @@ class InstanceMember(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] create_time: When the cloud firewall member account was added.> use second-level timestamp format.
+        :param pulumi.Input[_builtins.int] create_time: (Int) When the cloud firewall member account was added.> use second-level timestamp format.
         :param pulumi.Input[_builtins.str] member_desc: Remarks of cloud firewall member accounts.
-        :param pulumi.Input[_builtins.str] member_display_name: The name of the cloud firewall member account.
+        :param pulumi.Input[_builtins.str] member_display_name: (String) The name of the cloud firewall member account.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the cloud firewall member account.
-        :param pulumi.Input[_builtins.int] modify_time: The last modification time of the cloud firewall member account.> use second-level timestamp format.
-        :param pulumi.Input[_builtins.str] status: The resource attribute field that represents the resource status.
+        :param pulumi.Input[_builtins.int] modify_time: (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
+        :param pulumi.Input[_builtins.str] status: (String) The resource attribute field that represents the resource status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -359,7 +359,7 @@ class InstanceMember(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        When the cloud firewall member account was added.> use second-level timestamp format.
+        (Int) When the cloud firewall member account was added.> use second-level timestamp format.
         """
         return pulumi.get(self, "create_time")
 
@@ -375,7 +375,7 @@ class InstanceMember(pulumi.CustomResource):
     @pulumi.getter(name="memberDisplayName")
     def member_display_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the cloud firewall member account.
+        (String) The name of the cloud firewall member account.
         """
         return pulumi.get(self, "member_display_name")
 
@@ -391,7 +391,7 @@ class InstanceMember(pulumi.CustomResource):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The last modification time of the cloud firewall member account.> use second-level timestamp format.
+        (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
         """
         return pulumi.get(self, "modify_time")
 
@@ -399,7 +399,7 @@ class InstanceMember(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource attribute field that represents the resource status.
+        (String) The resource attribute field that represents the resource status.
         """
         return pulumi.get(self, "status")
 

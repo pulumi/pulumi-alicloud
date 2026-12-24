@@ -109,14 +109,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/rewriteUrlRule:RewriteUrlRule")
 public class RewriteUrlRule extends com.pulumi.resources.CustomResource {
     /**
-     * ConfigId
+     * (Int) ConfigId
      * 
      */
     @Export(name="configId", refs={Integer.class}, tree="[0]")
     private Output<Integer> configId;
 
     /**
-     * @return ConfigId
+     * @return (Int) ConfigId
      * 
      */
     public Output<Integer> configId() {
@@ -179,7 +179,7 @@ public class RewriteUrlRule extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.rule);
     }
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
      * ‒ on: open.
      * ‒ off: close.
      * 
@@ -188,7 +188,7 @@ public class RewriteUrlRule extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> ruleEnable;
 
     /**
-     * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
      * ‒ on: open.
      * ‒ off: close.
      * 

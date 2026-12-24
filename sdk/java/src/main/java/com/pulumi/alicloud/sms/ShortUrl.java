@@ -114,14 +114,14 @@ public class ShortUrl extends com.pulumi.resources.CustomResource {
         return this.sourceUrl;
     }
     /**
-     * Short chain status.
+     * (String) Short chain status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Short chain status.
+     * @return (String) Short chain status.
      * 
      */
     public Output<String> status() {

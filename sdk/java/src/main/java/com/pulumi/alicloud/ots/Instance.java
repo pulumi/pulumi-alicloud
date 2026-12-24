@@ -89,7 +89,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * * `Vpc` - Only can the attached VPC allow to access the instance.
      * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
      * 
-     * Default to &#34;Any&#34;.
+     * Default to `Any`.
      * 
      */
     @Export(name="accessedBy", refs={String.class}, tree="[0]")
@@ -101,7 +101,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * * `Vpc` - Only can the attached VPC allow to access the instance.
      * * `ConsoleOrVpc` - Allow web console or the attached VPC to access the instance.
      * 
-     * Default to &#34;Any&#34;.
+     * Default to `Any`.
      * 
      */
     public Output<String> accessedBy() {
@@ -122,14 +122,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to &#34;HighPerformance&#34;.
+     * The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to `HighPerformance`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instanceType;
 
     /**
-     * @return The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to &#34;HighPerformance&#34;.
+     * @return The type of instance. Valid values are &#34;Capacity&#34; and &#34;HighPerformance&#34;. Default to `HighPerformance`.
      * 
      */
     public Output<Optional<String>> instanceType() {
@@ -153,7 +153,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * The set of request sources that are allowed access. Valid optional values:
      * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
      * 
-     * Default to [&#34;TRUST_PROXY&#34;].
+     * Default to `TRUST_PROXY`.
      * 
      */
     @Export(name="networkSourceAcls", refs={List.class,String.class}, tree="[0,1]")
@@ -163,7 +163,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * @return The set of request sources that are allowed access. Valid optional values:
      * * `TRUST_PROXY` - Trusted proxy, usually the Alibaba Cloud console.
      * 
-     * Default to [&#34;TRUST_PROXY&#34;].
+     * Default to `TRUST_PROXY`.
      * 
      */
     public Output<List<String>> networkSourceAcls() {
@@ -175,7 +175,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * * `VPC` - VPC network.
      * * `INTERNET` - Public internet.
      * 
-     * Default to [&#34;VPC&#34;, &#34;CLASSIC&#34;, &#34;INTERNET&#34;].
+     * Default to `VPC`, `CLASSIC`, `INTERNET`.
      * 
      */
     @Export(name="networkTypeAcls", refs={List.class,String.class}, tree="[0,1]")
@@ -187,7 +187,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
      * * `VPC` - VPC network.
      * * `INTERNET` - Public internet.
      * 
-     * Default to [&#34;VPC&#34;, &#34;CLASSIC&#34;, &#34;INTERNET&#34;].
+     * Default to `VPC`, `CLASSIC`, `INTERNET`.
      * 
      */
     public Output<List<String>> networkTypeAcls() {
@@ -195,7 +195,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The resource group the instance belongs to.
-     * Default to Alibaba Cloud default resource group.
+     * If not set, the Alibaba Cloud default resource group is used.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
@@ -203,7 +203,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The resource group the instance belongs to.
-     * Default to Alibaba Cloud default resource group.
+     * If not set, the Alibaba Cloud default resource group is used.
      * 
      */
     public Output<String> resourceGroupId() {

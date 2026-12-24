@@ -83,13 +83,13 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ecs/ecsImageComponent:EcsImageComponent")
 public class EcsImageComponent extends com.pulumi.resources.CustomResource {
     /**
-     * The component type. Supports mirrored build components and test components.
+     * The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
      * 
      * Value range:
      * - Build
      * - Test
      * 
-     * Default value: Build.
+     * Default value: `Build`.
      * 
      * &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
      * 
@@ -98,13 +98,13 @@ public class EcsImageComponent extends com.pulumi.resources.CustomResource {
     private Output<String> componentType;
 
     /**
-     * @return The component type. Supports mirrored build components and test components.
+     * @return The component type. Supports mirrored build components and test components. Valid values: `Build`, `Test`.
      * 
      * Value range:
      * - Build
      * - Test
      * 
-     * Default value: Build.
+     * Default value: `Build`.
      * 
      * &gt; **NOTE:**  Build components can only be used in build templates and test components can only be used in test templates.
      * 
@@ -115,7 +115,7 @@ public class EcsImageComponent extends com.pulumi.resources.CustomResource {
     /**
      * The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
      * 
-     * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+     * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
      * 
      */
     @Export(name="componentVersion", refs={String.class}, tree="[0]")
@@ -124,7 +124,7 @@ public class EcsImageComponent extends com.pulumi.resources.CustomResource {
     /**
      * @return The component version number, which is used in conjunction with the component name, is in the format of major.minor.patch and is a non-negative integer.
      * 
-     * Default value:(x +1).0.0, where x is the maximum major version of the current component.
+     * The default value is `(x+1).0.0`, where x is the maximum major version of the current component.
      * 
      */
     public Output<String> componentVersion() {
@@ -145,14 +145,14 @@ public class EcsImageComponent extends com.pulumi.resources.CustomResource {
         return this.content;
     }
     /**
-     * Component creation time.
+     * (String) Component creation time.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return Component creation time.
+     * @return (String) Component creation time.
      * 
      */
     public Output<String> createTime() {
@@ -175,7 +175,7 @@ public class EcsImageComponent extends com.pulumi.resources.CustomResource {
     /**
      * The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
      * 
-     * &gt; **NOTE:**  When &#39;Name&#39; is not set, the &#39;ImageComponentId&#39; return value is used by default.
+     * &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
      * 
      */
     @Export(name="imageComponentName", refs={String.class}, tree="[0]")
@@ -184,7 +184,7 @@ public class EcsImageComponent extends com.pulumi.resources.CustomResource {
     /**
      * @return The component name. It must be 2 to 128 characters in length and start with an uppercase letter or a Chinese character. It cannot start with http:// or https. Can contain Chinese, English, numbers, half-length colons (:), underscores (_), half-length periods (.), or dashes (-).
      * 
-     * &gt; **NOTE:**  When &#39;Name&#39; is not set, the &#39;ImageComponentId&#39; return value is used by default.
+     * &gt; **NOTE:**  When `Name` is not set, the `ImageComponentId` return value is used by default.
      * 
      */
     public Output<String> imageComponentName() {
@@ -205,26 +205,26 @@ public class EcsImageComponent extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The operating system supported by the component.
+     * The operating system supported by the component. Valid values: `Linux`, `Windows`.
      * 
      * Value range:
      * - Linux
      * - Windows
      * 
-     * Default value: Linux.
+     * Default value: `Linux`.
      * 
      */
     @Export(name="systemType", refs={String.class}, tree="[0]")
     private Output<String> systemType;
 
     /**
-     * @return The operating system supported by the component.
+     * @return The operating system supported by the component. Valid values: `Linux`, `Windows`.
      * 
      * Value range:
      * - Linux
      * - Windows
      * 
-     * Default value: Linux.
+     * Default value: `Linux`.
      * 
      */
     public Output<String> systemType() {

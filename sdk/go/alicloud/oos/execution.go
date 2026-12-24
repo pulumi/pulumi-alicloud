@@ -16,6 +16,8 @@ import (
 //
 // > **NOTE:** Available since v1.93.0.
 //
+// > **NOTE:** For executions launched by a trigger task (e.g. `ACS::TimerTrigger`, `ACS::EventTrigger` or `ACS::AlarmTrigger`), the parent execution stays in `Waiting` until the trigger end date and only reaches `Success` at that time. Terraform completes the creation as soon as such an execution reaches `Waiting` or `Running` instead of waiting for a terminal state, and destroying it cancels and removes the waiting execution with force.
+//
 // ## Example Usage
 //
 // ```go
@@ -77,7 +79,7 @@ import (
 //			_, err = oos.NewExecution(ctx, "example", &oos.ExecutionArgs{
 //				TemplateName: defaultTemplate.TemplateName,
 //				Description:  pulumi.String("From TF Test"),
-//				Parameters:   pulumi.String("\\t\\t\\t\\t{\\\"Status\\\":\\\"Running\\\"}\n"),
+//				Parameters:   pulumi.String("    {\\\"Status\\\":\\\"Running\\\"}\n"),
 //				Tags: pulumi.StringMap{
 //					"Created": pulumi.String("TF"),
 //					"For":     pulumi.String("execution Test"),
@@ -104,49 +106,52 @@ import (
 type Execution struct {
 	pulumi.CustomResourceState
 
-	// The counters of OOS Execution.
+	// (String) The counters of OOS Execution.
 	Counters pulumi.StringOutput `pulumi:"counters"`
-	// The time when the execution was created.
+	// (String) The time when the execution was created.
 	CreateDate pulumi.StringOutput `pulumi:"createDate"`
 	// The description of OOS Execution.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The time when the execution was ended.
+	// (String) The time when the execution was ended.
 	EndDate pulumi.StringOutput `pulumi:"endDate"`
-	// The user who execute the template.
+	// (String) The user who execute the template.
 	ExecutedBy pulumi.StringOutput `pulumi:"executedBy"`
-	// Whether to include subtasks.
+	// (Bool) Whether to include subtasks.
 	IsParent pulumi.BoolOutput `pulumi:"isParent"`
-	// The loop mode of OOS Execution.
+	// The loop mode of OOS execution. Supported values:
+	// - `Automatic`: Do not pause (default).
+	// - `FirstBatchPause`: Pause after the first batch.
+	// - `EveryBatchPause`: Pause after each batch.
 	LoopMode pulumi.StringPtrOutput `pulumi:"loopMode"`
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode pulumi.StringPtrOutput `pulumi:"mode"`
-	// The outputs of OOS Execution.
+	// (String) The outputs of OOS Execution.
 	Outputs pulumi.StringOutput `pulumi:"outputs"`
 	// The parameters required by the template. Default to `{}`.
 	Parameters pulumi.StringPtrOutput `pulumi:"parameters"`
 	// The id of parent execution.
 	ParentExecutionId pulumi.StringPtrOutput `pulumi:"parentExecutionId"`
-	// The role that executes the current template.
+	// (String) The role that executes the current template.
 	RamRole pulumi.StringOutput `pulumi:"ramRole"`
-	// The mode of safety check.
-	SafetyCheck pulumi.StringPtrOutput `pulumi:"safetyCheck"`
-	// The time when the execution was started.
+	// The mode of safety check. If not specified, the mode returned by the server is used.
+	SafetyCheck pulumi.StringOutput `pulumi:"safetyCheck"`
+	// (String) The time when the execution was started.
 	StartDate pulumi.StringOutput `pulumi:"startDate"`
-	// The status of OOS Execution.
+	// (String) The status of OOS Execution.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The message of status.
+	// (String) The message of status.
 	StatusMessage pulumi.StringOutput `pulumi:"statusMessage"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The content of template. When the user selects an existing template to create and execute a task, it is not necessary to pass in this field.
 	TemplateContent pulumi.StringPtrOutput `pulumi:"templateContent"`
-	// The id of template.
+	// (String) The id of template.
 	TemplateId pulumi.StringOutput `pulumi:"templateId"`
 	// The name of execution template.
 	TemplateName pulumi.StringOutput `pulumi:"templateName"`
 	// The version of execution template.
 	TemplateVersion pulumi.StringOutput `pulumi:"templateVersion"`
-	// The time when the execution was updated.
+	// (String) The time when the execution was updated.
 	UpdateDate pulumi.StringOutput `pulumi:"updateDate"`
 }
 
@@ -183,96 +188,102 @@ func GetExecution(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Execution resources.
 type executionState struct {
-	// The counters of OOS Execution.
+	// (String) The counters of OOS Execution.
 	Counters *string `pulumi:"counters"`
-	// The time when the execution was created.
+	// (String) The time when the execution was created.
 	CreateDate *string `pulumi:"createDate"`
 	// The description of OOS Execution.
 	Description *string `pulumi:"description"`
-	// The time when the execution was ended.
+	// (String) The time when the execution was ended.
 	EndDate *string `pulumi:"endDate"`
-	// The user who execute the template.
+	// (String) The user who execute the template.
 	ExecutedBy *string `pulumi:"executedBy"`
-	// Whether to include subtasks.
+	// (Bool) Whether to include subtasks.
 	IsParent *bool `pulumi:"isParent"`
-	// The loop mode of OOS Execution.
+	// The loop mode of OOS execution. Supported values:
+	// - `Automatic`: Do not pause (default).
+	// - `FirstBatchPause`: Pause after the first batch.
+	// - `EveryBatchPause`: Pause after each batch.
 	LoopMode *string `pulumi:"loopMode"`
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode *string `pulumi:"mode"`
-	// The outputs of OOS Execution.
+	// (String) The outputs of OOS Execution.
 	Outputs *string `pulumi:"outputs"`
 	// The parameters required by the template. Default to `{}`.
 	Parameters *string `pulumi:"parameters"`
 	// The id of parent execution.
 	ParentExecutionId *string `pulumi:"parentExecutionId"`
-	// The role that executes the current template.
+	// (String) The role that executes the current template.
 	RamRole *string `pulumi:"ramRole"`
-	// The mode of safety check.
+	// The mode of safety check. If not specified, the mode returned by the server is used.
 	SafetyCheck *string `pulumi:"safetyCheck"`
-	// The time when the execution was started.
+	// (String) The time when the execution was started.
 	StartDate *string `pulumi:"startDate"`
-	// The status of OOS Execution.
+	// (String) The status of OOS Execution.
 	Status *string `pulumi:"status"`
-	// The message of status.
+	// (String) The message of status.
 	StatusMessage *string `pulumi:"statusMessage"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The content of template. When the user selects an existing template to create and execute a task, it is not necessary to pass in this field.
 	TemplateContent *string `pulumi:"templateContent"`
-	// The id of template.
+	// (String) The id of template.
 	TemplateId *string `pulumi:"templateId"`
 	// The name of execution template.
 	TemplateName *string `pulumi:"templateName"`
 	// The version of execution template.
 	TemplateVersion *string `pulumi:"templateVersion"`
-	// The time when the execution was updated.
+	// (String) The time when the execution was updated.
 	UpdateDate *string `pulumi:"updateDate"`
 }
 
 type ExecutionState struct {
-	// The counters of OOS Execution.
+	// (String) The counters of OOS Execution.
 	Counters pulumi.StringPtrInput
-	// The time when the execution was created.
+	// (String) The time when the execution was created.
 	CreateDate pulumi.StringPtrInput
 	// The description of OOS Execution.
 	Description pulumi.StringPtrInput
-	// The time when the execution was ended.
+	// (String) The time when the execution was ended.
 	EndDate pulumi.StringPtrInput
-	// The user who execute the template.
+	// (String) The user who execute the template.
 	ExecutedBy pulumi.StringPtrInput
-	// Whether to include subtasks.
+	// (Bool) Whether to include subtasks.
 	IsParent pulumi.BoolPtrInput
-	// The loop mode of OOS Execution.
+	// The loop mode of OOS execution. Supported values:
+	// - `Automatic`: Do not pause (default).
+	// - `FirstBatchPause`: Pause after the first batch.
+	// - `EveryBatchPause`: Pause after each batch.
 	LoopMode pulumi.StringPtrInput
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode pulumi.StringPtrInput
-	// The outputs of OOS Execution.
+	// (String) The outputs of OOS Execution.
 	Outputs pulumi.StringPtrInput
 	// The parameters required by the template. Default to `{}`.
 	Parameters pulumi.StringPtrInput
 	// The id of parent execution.
 	ParentExecutionId pulumi.StringPtrInput
-	// The role that executes the current template.
+	// (String) The role that executes the current template.
 	RamRole pulumi.StringPtrInput
-	// The mode of safety check.
+	// The mode of safety check. If not specified, the mode returned by the server is used.
 	SafetyCheck pulumi.StringPtrInput
-	// The time when the execution was started.
+	// (String) The time when the execution was started.
 	StartDate pulumi.StringPtrInput
-	// The status of OOS Execution.
+	// (String) The status of OOS Execution.
 	Status pulumi.StringPtrInput
-	// The message of status.
+	// (String) The message of status.
 	StatusMessage pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The content of template. When the user selects an existing template to create and execute a task, it is not necessary to pass in this field.
 	TemplateContent pulumi.StringPtrInput
-	// The id of template.
+	// (String) The id of template.
 	TemplateId pulumi.StringPtrInput
 	// The name of execution template.
 	TemplateName pulumi.StringPtrInput
 	// The version of execution template.
 	TemplateVersion pulumi.StringPtrInput
-	// The time when the execution was updated.
+	// (String) The time when the execution was updated.
 	UpdateDate pulumi.StringPtrInput
 }
 
@@ -289,15 +300,18 @@ func ExecutionExists(ctx *pulumi.Context,
 type executionArgs struct {
 	// The description of OOS Execution.
 	Description *string `pulumi:"description"`
-	// The loop mode of OOS Execution.
+	// The loop mode of OOS execution. Supported values:
+	// - `Automatic`: Do not pause (default).
+	// - `FirstBatchPause`: Pause after the first batch.
+	// - `EveryBatchPause`: Pause after each batch.
 	LoopMode *string `pulumi:"loopMode"`
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode *string `pulumi:"mode"`
 	// The parameters required by the template. Default to `{}`.
 	Parameters *string `pulumi:"parameters"`
 	// The id of parent execution.
 	ParentExecutionId *string `pulumi:"parentExecutionId"`
-	// The mode of safety check.
+	// The mode of safety check. If not specified, the mode returned by the server is used.
 	SafetyCheck *string `pulumi:"safetyCheck"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -313,15 +327,18 @@ type executionArgs struct {
 type ExecutionArgs struct {
 	// The description of OOS Execution.
 	Description pulumi.StringPtrInput
-	// The loop mode of OOS Execution.
+	// The loop mode of OOS execution. Supported values:
+	// - `Automatic`: Do not pause (default).
+	// - `FirstBatchPause`: Pause after the first batch.
+	// - `EveryBatchPause`: Pause after each batch.
 	LoopMode pulumi.StringPtrInput
-	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+	// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
 	Mode pulumi.StringPtrInput
 	// The parameters required by the template. Default to `{}`.
 	Parameters pulumi.StringPtrInput
 	// The id of parent execution.
 	ParentExecutionId pulumi.StringPtrInput
-	// The mode of safety check.
+	// The mode of safety check. If not specified, the mode returned by the server is used.
 	SafetyCheck pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -420,12 +437,12 @@ func (o ExecutionOutput) ToExecutionOutputWithContext(ctx context.Context) Execu
 	return o
 }
 
-// The counters of OOS Execution.
+// (String) The counters of OOS Execution.
 func (o ExecutionOutput) Counters() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.Counters }).(pulumi.StringOutput)
 }
 
-// The time when the execution was created.
+// (String) The time when the execution was created.
 func (o ExecutionOutput) CreateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.CreateDate }).(pulumi.StringOutput)
 }
@@ -435,32 +452,35 @@ func (o ExecutionOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The time when the execution was ended.
+// (String) The time when the execution was ended.
 func (o ExecutionOutput) EndDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.EndDate }).(pulumi.StringOutput)
 }
 
-// The user who execute the template.
+// (String) The user who execute the template.
 func (o ExecutionOutput) ExecutedBy() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.ExecutedBy }).(pulumi.StringOutput)
 }
 
-// Whether to include subtasks.
+// (Bool) Whether to include subtasks.
 func (o ExecutionOutput) IsParent() pulumi.BoolOutput {
 	return o.ApplyT(func(v *Execution) pulumi.BoolOutput { return v.IsParent }).(pulumi.BoolOutput)
 }
 
-// The loop mode of OOS Execution.
+// The loop mode of OOS execution. Supported values:
+// - `Automatic`: Do not pause (default).
+// - `FirstBatchPause`: Pause after the first batch.
+// - `EveryBatchPause`: Pause after each batch.
 func (o ExecutionOutput) LoopMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringPtrOutput { return v.LoopMode }).(pulumi.StringPtrOutput)
 }
 
-// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+// The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
 func (o ExecutionOutput) Mode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringPtrOutput { return v.Mode }).(pulumi.StringPtrOutput)
 }
 
-// The outputs of OOS Execution.
+// (String) The outputs of OOS Execution.
 func (o ExecutionOutput) Outputs() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.Outputs }).(pulumi.StringOutput)
 }
@@ -475,27 +495,27 @@ func (o ExecutionOutput) ParentExecutionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringPtrOutput { return v.ParentExecutionId }).(pulumi.StringPtrOutput)
 }
 
-// The role that executes the current template.
+// (String) The role that executes the current template.
 func (o ExecutionOutput) RamRole() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.RamRole }).(pulumi.StringOutput)
 }
 
-// The mode of safety check.
-func (o ExecutionOutput) SafetyCheck() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *Execution) pulumi.StringPtrOutput { return v.SafetyCheck }).(pulumi.StringPtrOutput)
+// The mode of safety check. If not specified, the mode returned by the server is used.
+func (o ExecutionOutput) SafetyCheck() pulumi.StringOutput {
+	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.SafetyCheck }).(pulumi.StringOutput)
 }
 
-// The time when the execution was started.
+// (String) The time when the execution was started.
 func (o ExecutionOutput) StartDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.StartDate }).(pulumi.StringOutput)
 }
 
-// The status of OOS Execution.
+// (String) The status of OOS Execution.
 func (o ExecutionOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The message of status.
+// (String) The message of status.
 func (o ExecutionOutput) StatusMessage() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.StatusMessage }).(pulumi.StringOutput)
 }
@@ -510,7 +530,7 @@ func (o ExecutionOutput) TemplateContent() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringPtrOutput { return v.TemplateContent }).(pulumi.StringPtrOutput)
 }
 
-// The id of template.
+// (String) The id of template.
 func (o ExecutionOutput) TemplateId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.TemplateId }).(pulumi.StringOutput)
 }
@@ -525,7 +545,7 @@ func (o ExecutionOutput) TemplateVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.TemplateVersion }).(pulumi.StringOutput)
 }
 
-// The time when the execution was updated.
+// (String) The time when the execution was updated.
 func (o ExecutionOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Execution) pulumi.StringOutput { return v.UpdateDate }).(pulumi.StringOutput)
 }

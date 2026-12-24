@@ -76,14 +76,14 @@ public final class GetAnycastEipAddressesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+     * The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     @Import(name="internetChargeType")
     private @Nullable String internetChargeType;
 
     /**
-     * @return The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+     * @return The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
      * 
      */
     public Optional<String> internetChargeType() {
@@ -136,14 +136,14 @@ public final class GetAnycastEipAddressesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+     * The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable String paymentType;
 
     /**
-     * @return The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+     * @return The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
      * 
      */
     public Optional<String> paymentType() {
@@ -166,14 +166,14 @@ public final class GetAnycastEipAddressesPlainArgs extends com.pulumi.resources.
     }
 
     /**
-     * IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+     * IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+     * @return IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
      * 
      */
     public Optional<String> status() {
@@ -279,7 +279,7 @@ public final class GetAnycastEipAddressesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param internetChargeType The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic.
+         * @param internetChargeType The billing method of Anycast EIP instance. `PayByBandwidth`: refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
          * 
          * @return builder
          * 
@@ -323,7 +323,7 @@ public final class GetAnycastEipAddressesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param paymentType The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`.
+         * @param paymentType The payment model of Anycast EIP instance. `PayAsYouGo`: Refers to the post-paid mode. Default value is `PayAsYouGo`. Valid values: `PayAsYouGo`.
          * 
          * @return builder
          * 
@@ -345,7 +345,7 @@ public final class GetAnycastEipAddressesPlainArgs extends com.pulumi.resources.
         }
 
         /**
-         * @param status IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`.
+         * @param status IP status。- `Associating`, `Unassociating`, `Allocated`, `Associated`, `Modifying`, `Releasing`, `Released`. Valid values: `Allocated`, `Associated`, `Associating`, `Unassociating`.
          * 
          * @return builder
          * 

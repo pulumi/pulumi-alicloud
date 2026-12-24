@@ -87,7 +87,7 @@ type BasicIpSet struct {
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
 	// The line type of the elastic IP address (EIP) in the acceleration region. Default value: `BGP`. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`.
 	IspType pulumi.StringOutput `pulumi:"ispType"`
-	// The status of the Basic Ip Set instance.
+	// (String) The status of the Basic Ip Set instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -135,7 +135,7 @@ type basicIpSetState struct {
 	Bandwidth *int `pulumi:"bandwidth"`
 	// The line type of the elastic IP address (EIP) in the acceleration region. Default value: `BGP`. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`.
 	IspType *string `pulumi:"ispType"`
-	// The status of the Basic Ip Set instance.
+	// (String) The status of the Basic Ip Set instance.
 	Status *string `pulumi:"status"`
 }
 
@@ -148,7 +148,7 @@ type BasicIpSetState struct {
 	Bandwidth pulumi.IntPtrInput
 	// The line type of the elastic IP address (EIP) in the acceleration region. Default value: `BGP`. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`.
 	IspType pulumi.StringPtrInput
-	// The status of the Basic Ip Set instance.
+	// (String) The status of the Basic Ip Set instance.
 	Status pulumi.StringPtrInput
 }
 
@@ -292,7 +292,7 @@ func (o BasicIpSetOutput) IspType() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicIpSet) pulumi.StringOutput { return v.IspType }).(pulumi.StringOutput)
 }
 
-// The status of the Basic Ip Set instance.
+// (String) The status of the Basic Ip Set instance.
 func (o BasicIpSetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BasicIpSet) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

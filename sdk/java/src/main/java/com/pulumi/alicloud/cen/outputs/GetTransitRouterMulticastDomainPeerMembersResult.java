@@ -21,7 +21,7 @@ public final class GetTransitRouterMulticastDomainPeerMembersResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Transit Router Multicast Domain Peer Member Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Multicast Domain Peer Member Entries.
      * 
      */
     private List<GetTransitRouterMulticastDomainPeerMembersMember> members;
@@ -31,7 +31,7 @@ public final class GetTransitRouterMulticastDomainPeerMembersResult {
     private @Nullable String resourceType;
     private @Nullable String transitRouterAttachmentId;
     /**
-     * @return The ID of the multicast domain to which the multicast member belongs.
+     * @return (String) The ID of the multicast domain to which the multicast member belongs.
      * 
      */
     private String transitRouterMulticastDomainId;
@@ -48,7 +48,7 @@ public final class GetTransitRouterMulticastDomainPeerMembersResult {
         return this.ids;
     }
     /**
-     * @return A list of Transit Router Multicast Domain Peer Member Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Multicast Domain Peer Member Entries.
      * 
      */
     public List<GetTransitRouterMulticastDomainPeerMembersMember> members() {
@@ -70,7 +70,7 @@ public final class GetTransitRouterMulticastDomainPeerMembersResult {
         return Optional.ofNullable(this.transitRouterAttachmentId);
     }
     /**
-     * @return The ID of the multicast domain to which the multicast member belongs.
+     * @return (String) The ID of the multicast domain to which the multicast member belongs.
      * 
      */
     public String transitRouterMulticastDomainId() {

@@ -127,7 +127,7 @@ export class Application extends pulumi.CustomResource {
      */
     declare public readonly logicalRegionId: pulumi.Output<string | undefined>;
     /**
-     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
      */
     declare public readonly packageType: pulumi.Output<string>;
     /**
@@ -228,7 +228,7 @@ export interface ApplicationState {
      */
     logicalRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
      */
     packageType?: pulumi.Input<string | undefined>;
     /**
@@ -278,7 +278,7 @@ export interface ApplicationArgs {
      */
     logicalRegionId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application.
+     * The type of the package for the deployment of the application that you want to create. The valid values are: WAR and JAR. We strongly recommend you to set this parameter when creating the application. Valid values: `JAR`, `WAR`.
      */
     packageType: pulumi.Input<string>;
     /**

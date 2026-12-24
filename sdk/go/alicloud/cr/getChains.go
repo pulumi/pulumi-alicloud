@@ -15,7 +15,7 @@ import (
 //
 // For information about CR Chains and how to use it, see [What is Chain](https://www.alibabacloud.com/help/en/doc-detail/357821.html).
 //
-// > **NOTE:** Available in v1.161.0+.
+// > **NOTE:** Available since v1.161.0.
 //
 // ## Example Usage
 //
@@ -69,8 +69,9 @@ func GetChains(ctx *pulumi.Context, args *GetChainsArgs, opts ...pulumi.InvokeOp
 
 // A collection of arguments for invoking getChains.
 type GetChainsArgs struct {
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails *bool `pulumi:"enableDetails"`
-	// A list of Chain IDs.
+	// (Optional, List) A list of Chain IDs.
 	Ids []string `pulumi:"ids"`
 	// The ID of CR Enterprise Edition instance.
 	InstanceId string `pulumi:"instanceId"`
@@ -86,17 +87,17 @@ type GetChainsArgs struct {
 
 // A collection of values returned by getChains.
 type GetChainsResult struct {
-	// A list of Cr Chains. Each element contains the following attributes:
+	// A list of Cr Chains.
 	Chains        []GetChainsChain `pulumi:"chains"`
 	EnableDetails *bool            `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Chain IDs.
+	// (Optional, List) A list of Chain IDs.
 	Ids []string `pulumi:"ids"`
-	// The ID of CR Enterprise Edition instance.
+	// (String) The ID of CR Enterprise Edition instance.
 	InstanceId string  `pulumi:"instanceId"`
 	NameRegex  *string `pulumi:"nameRegex"`
-	// A list of Chain names.
+	// (List) A list of Chain names.
 	Names             []string `pulumi:"names"`
 	OutputFile        *string  `pulumi:"outputFile"`
 	RepoName          *string  `pulumi:"repoName"`
@@ -110,8 +111,9 @@ func GetChainsOutput(ctx *pulumi.Context, args GetChainsOutputArgs, opts ...pulu
 
 // A collection of arguments for invoking getChains.
 type GetChainsOutputArgs struct {
+	// Default to `false`. Set it to `true` can output more details about resource attributes.
 	EnableDetails pulumi.BoolPtrInput `pulumi:"enableDetails"`
-	// A list of Chain IDs.
+	// (Optional, List) A list of Chain IDs.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// The ID of CR Enterprise Edition instance.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
@@ -144,7 +146,7 @@ func (o GetChainsResultOutput) ToGetChainsResultOutputWithContext(ctx context.Co
 	return o
 }
 
-// A list of Cr Chains. Each element contains the following attributes:
+// A list of Cr Chains.
 func (o GetChainsResultOutput) Chains() GetChainsChainArrayOutput {
 	return o.ApplyT(func(v GetChainsResult) []GetChainsChain { return v.Chains }).(GetChainsChainArrayOutput)
 }
@@ -158,12 +160,12 @@ func (o GetChainsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Chain IDs.
+// (Optional, List) A list of Chain IDs.
 func (o GetChainsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChainsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of CR Enterprise Edition instance.
+// (String) The ID of CR Enterprise Edition instance.
 func (o GetChainsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChainsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }
@@ -172,7 +174,7 @@ func (o GetChainsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChainsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Chain names.
+// (List) A list of Chain names.
 func (o GetChainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

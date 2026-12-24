@@ -20,23 +20,23 @@ public final class GetSiteMonitorsResult {
      */
     private String id;
     /**
-     * @return A list of Site Monitor IDs.
+     * @return (List) A list of Site Monitor IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of Site Monitor Entries. Each element contains the following attributes:
+     * @return A list of Site Monitor Entries.
      * 
      */
     private List<GetSiteMonitorsMonitor> monitors;
     private @Nullable String outputFile;
     /**
-     * @return Task Id.
+     * @return (String) Task Id.
      * 
      */
     private @Nullable String taskId;
     /**
-     * @return Task Type.
+     * @return (String) Task Type.
      * 
      */
     private @Nullable String taskType;
@@ -50,14 +50,14 @@ public final class GetSiteMonitorsResult {
         return this.id;
     }
     /**
-     * @return A list of Site Monitor IDs.
+     * @return (List) A list of Site Monitor IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of Site Monitor Entries. Each element contains the following attributes:
+     * @return A list of Site Monitor Entries.
      * 
      */
     public List<GetSiteMonitorsMonitor> monitors() {
@@ -67,14 +67,14 @@ public final class GetSiteMonitorsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Task Id.
+     * @return (String) Task Id.
      * 
      */
     public Optional<String> taskId() {
         return Optional.ofNullable(this.taskId);
     }
     /**
-     * @return Task Type.
+     * @return (String) Task Type.
      * 
      */
     public Optional<String> taskType() {

@@ -25,9 +25,11 @@ class UserArgs:
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  first_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_random_password: pulumi.Input[Optional[_builtins.bool]] = None,
                  last_name: pulumi.Input[Optional[_builtins.str]] = None,
                  mfa_authentication_settings: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_password_reset_for_next_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None):
         """
@@ -39,9 +41,11 @@ class UserArgs:
         :param pulumi.Input[_builtins.str] display_name: The display name of the user. The display name can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] email: The email address of the user. The email address must be unique within the directory. The email address can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] first_name: The first name of the user. The first name can be up to 64 characters in length.
+        :param pulumi.Input[_builtins.bool] generate_random_password: Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `require_password_reset_for_next_login = true` or reset the password separately.
         :param pulumi.Input[_builtins.str] last_name: The last name of the user. The last name can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] mfa_authentication_settings: Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
-        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generate_random_password = true` is rejected at plan time for in-place updates (changing the ForceNew `directory_id` or `user_name` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generate_random_password = true`.
+        :param pulumi.Input[_builtins.bool] require_password_reset_for_next_login: Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generate_random_password = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
         :param pulumi.Input[_builtins.str] status: The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         """
@@ -55,12 +59,16 @@ class UserArgs:
             pulumi.set(__self__, "email", email)
         if first_name is not None:
             pulumi.set(__self__, "first_name", first_name)
+        if generate_random_password is not None:
+            pulumi.set(__self__, "generate_random_password", generate_random_password)
         if last_name is not None:
             pulumi.set(__self__, "last_name", last_name)
         if mfa_authentication_settings is not None:
             pulumi.set(__self__, "mfa_authentication_settings", mfa_authentication_settings)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if require_password_reset_for_next_login is not None:
+            pulumi.set(__self__, "require_password_reset_for_next_login", require_password_reset_for_next_login)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -139,6 +147,18 @@ class UserArgs:
         pulumi.set(self, "first_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="generateRandomPassword")
+    def generate_random_password(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `require_password_reset_for_next_login = true` or reset the password separately.
+        """
+        return pulumi.get(self, "generate_random_password")
+
+    @generate_random_password.setter
+    def generate_random_password(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "generate_random_password", value)
+
+    @_builtins.property
     @pulumi.getter(name="lastName")
     def last_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -166,13 +186,25 @@ class UserArgs:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generate_random_password = true` is rejected at plan time for in-place updates (changing the ForceNew `directory_id` or `user_name` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generate_random_password = true`.
         """
         return pulumi.get(self, "password")
 
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requirePasswordResetForNextLogin")
+    def require_password_reset_for_next_login(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generate_random_password = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+        """
+        return pulumi.get(self, "require_password_reset_for_next_login")
+
+    @require_password_reset_for_next_login.setter
+    def require_password_reset_for_next_login(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "require_password_reset_for_next_login", value)
 
     @_builtins.property
     @pulumi.getter
@@ -208,9 +240,11 @@ class _UserState:
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  first_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_random_password: pulumi.Input[Optional[_builtins.bool]] = None,
                  last_name: pulumi.Input[Optional[_builtins.str]] = None,
                  mfa_authentication_settings: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_password_reset_for_next_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  user_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -218,18 +252,20 @@ class _UserState:
         """
         Input properties used for looking up and filtering User resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.262.1) The time when the user was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.262.1) The time when the user was created.
         :param pulumi.Input[_builtins.str] description: The description of the user. The description can be up to 1,024 characters in length.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory.
         :param pulumi.Input[_builtins.str] display_name: The display name of the user. The display name can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] email: The email address of the user. The email address must be unique within the directory. The email address can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] first_name: The first name of the user. The first name can be up to 64 characters in length.
+        :param pulumi.Input[_builtins.bool] generate_random_password: Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `require_password_reset_for_next_login = true` or reset the password separately.
         :param pulumi.Input[_builtins.str] last_name: The last name of the user. The last name can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] mfa_authentication_settings: Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
-        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generate_random_password = true` is rejected at plan time for in-place updates (changing the ForceNew `directory_id` or `user_name` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generate_random_password = true`.
+        :param pulumi.Input[_builtins.bool] require_password_reset_for_next_login: Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generate_random_password = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
         :param pulumi.Input[_builtins.str] status: The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] user_id: The ID of the user.
+        :param pulumi.Input[_builtins.str] user_id: (String) The ID of the user.
         :param pulumi.Input[_builtins.str] user_name: The username of the user. The username can contain digits, letters, and the following special characters: @_-. The username can be up to 64 characters in length.
         """
         if create_time is not None:
@@ -244,12 +280,16 @@ class _UserState:
             pulumi.set(__self__, "email", email)
         if first_name is not None:
             pulumi.set(__self__, "first_name", first_name)
+        if generate_random_password is not None:
+            pulumi.set(__self__, "generate_random_password", generate_random_password)
         if last_name is not None:
             pulumi.set(__self__, "last_name", last_name)
         if mfa_authentication_settings is not None:
             pulumi.set(__self__, "mfa_authentication_settings", mfa_authentication_settings)
         if password is not None:
             pulumi.set(__self__, "password", password)
+        if require_password_reset_for_next_login is not None:
+            pulumi.set(__self__, "require_password_reset_for_next_login", require_password_reset_for_next_login)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -263,7 +303,7 @@ class _UserState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.262.1) The time when the user was created.
+        (String, Available since v1.262.1) The time when the user was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -332,6 +372,18 @@ class _UserState:
         pulumi.set(self, "first_name", value)
 
     @_builtins.property
+    @pulumi.getter(name="generateRandomPassword")
+    def generate_random_password(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `require_password_reset_for_next_login = true` or reset the password separately.
+        """
+        return pulumi.get(self, "generate_random_password")
+
+    @generate_random_password.setter
+    def generate_random_password(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "generate_random_password", value)
+
+    @_builtins.property
     @pulumi.getter(name="lastName")
     def last_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -359,13 +411,25 @@ class _UserState:
     @pulumi.getter
     def password(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generate_random_password = true` is rejected at plan time for in-place updates (changing the ForceNew `directory_id` or `user_name` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generate_random_password = true`.
         """
         return pulumi.get(self, "password")
 
     @password.setter
     def password(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "password", value)
+
+    @_builtins.property
+    @pulumi.getter(name="requirePasswordResetForNextLogin")
+    def require_password_reset_for_next_login(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generate_random_password = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+        """
+        return pulumi.get(self, "require_password_reset_for_next_login")
+
+    @require_password_reset_for_next_login.setter
+    def require_password_reset_for_next_login(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "require_password_reset_for_next_login", value)
 
     @_builtins.property
     @pulumi.getter
@@ -395,7 +459,7 @@ class _UserState:
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the user.
+        (String) The ID of the user.
         """
         return pulumi.get(self, "user_id")
 
@@ -427,9 +491,11 @@ class User(pulumi.CustomResource):
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  first_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_random_password: pulumi.Input[Optional[_builtins.bool]] = None,
                  last_name: pulumi.Input[Optional[_builtins.str]] = None,
                  mfa_authentication_settings: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_password_reset_for_next_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  user_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -493,9 +559,11 @@ class User(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] display_name: The display name of the user. The display name can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] email: The email address of the user. The email address must be unique within the directory. The email address can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] first_name: The first name of the user. The first name can be up to 64 characters in length.
+        :param pulumi.Input[_builtins.bool] generate_random_password: Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `require_password_reset_for_next_login = true` or reset the password separately.
         :param pulumi.Input[_builtins.str] last_name: The last name of the user. The last name can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] mfa_authentication_settings: Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
-        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generate_random_password = true` is rejected at plan time for in-place updates (changing the ForceNew `directory_id` or `user_name` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generate_random_password = true`.
+        :param pulumi.Input[_builtins.bool] require_password_reset_for_next_login: Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generate_random_password = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
         :param pulumi.Input[_builtins.str] status: The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] user_name: The username of the user. The username can contain digits, letters, and the following special characters: @_-. The username can be up to 64 characters in length.
@@ -578,9 +646,11 @@ class User(pulumi.CustomResource):
                  display_name: pulumi.Input[Optional[_builtins.str]] = None,
                  email: pulumi.Input[Optional[_builtins.str]] = None,
                  first_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 generate_random_password: pulumi.Input[Optional[_builtins.bool]] = None,
                  last_name: pulumi.Input[Optional[_builtins.str]] = None,
                  mfa_authentication_settings: pulumi.Input[Optional[_builtins.str]] = None,
                  password: pulumi.Input[Optional[_builtins.str]] = None,
+                 require_password_reset_for_next_login: pulumi.Input[Optional[_builtins.bool]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  user_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -600,9 +670,11 @@ class User(pulumi.CustomResource):
             __props__.__dict__["display_name"] = display_name
             __props__.__dict__["email"] = email
             __props__.__dict__["first_name"] = first_name
+            __props__.__dict__["generate_random_password"] = generate_random_password
             __props__.__dict__["last_name"] = last_name
             __props__.__dict__["mfa_authentication_settings"] = mfa_authentication_settings
             __props__.__dict__["password"] = None if password is None else pulumi.Output.secret(password)
+            __props__.__dict__["require_password_reset_for_next_login"] = require_password_reset_for_next_login
             __props__.__dict__["status"] = status
             __props__.__dict__["tags"] = tags
             if user_name is None and not opts.urn:
@@ -628,9 +700,11 @@ class User(pulumi.CustomResource):
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             email: pulumi.Input[Optional[_builtins.str]] = None,
             first_name: pulumi.Input[Optional[_builtins.str]] = None,
+            generate_random_password: pulumi.Input[Optional[_builtins.bool]] = None,
             last_name: pulumi.Input[Optional[_builtins.str]] = None,
             mfa_authentication_settings: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            require_password_reset_for_next_login: pulumi.Input[Optional[_builtins.bool]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             user_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -642,18 +716,20 @@ class User(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.262.1) The time when the user was created.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.262.1) The time when the user was created.
         :param pulumi.Input[_builtins.str] description: The description of the user. The description can be up to 1,024 characters in length.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the directory.
         :param pulumi.Input[_builtins.str] display_name: The display name of the user. The display name can be up to 256 characters in length.
         :param pulumi.Input[_builtins.str] email: The email address of the user. The email address must be unique within the directory. The email address can be up to 128 characters in length.
         :param pulumi.Input[_builtins.str] first_name: The first name of the user. The first name can be up to 64 characters in length.
+        :param pulumi.Input[_builtins.bool] generate_random_password: Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `require_password_reset_for_next_login = true` or reset the password separately.
         :param pulumi.Input[_builtins.str] last_name: The last name of the user. The last name can be up to 64 characters in length.
         :param pulumi.Input[_builtins.str] mfa_authentication_settings: Specifies whether to enable MFA for the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
-        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        :param pulumi.Input[_builtins.str] password: The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generate_random_password = true` is rejected at plan time for in-place updates (changing the ForceNew `directory_id` or `user_name` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generate_random_password = true`.
+        :param pulumi.Input[_builtins.bool] require_password_reset_for_next_login: Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generate_random_password = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
         :param pulumi.Input[_builtins.str] status: The status of the user. Default value: `Enabled`. Valid values: `Enabled`, `Disabled`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] user_id: The ID of the user.
+        :param pulumi.Input[_builtins.str] user_id: (String) The ID of the user.
         :param pulumi.Input[_builtins.str] user_name: The username of the user. The username can contain digits, letters, and the following special characters: @_-. The username can be up to 64 characters in length.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -666,9 +742,11 @@ class User(pulumi.CustomResource):
         __props__.__dict__["display_name"] = display_name
         __props__.__dict__["email"] = email
         __props__.__dict__["first_name"] = first_name
+        __props__.__dict__["generate_random_password"] = generate_random_password
         __props__.__dict__["last_name"] = last_name
         __props__.__dict__["mfa_authentication_settings"] = mfa_authentication_settings
         __props__.__dict__["password"] = password
+        __props__.__dict__["require_password_reset_for_next_login"] = require_password_reset_for_next_login
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["user_id"] = user_id
@@ -684,9 +762,11 @@ class User(pulumi.CustomResource):
             display_name: pulumi.Input[Optional[_builtins.str]] = None,
             email: pulumi.Input[Optional[_builtins.str]] = None,
             first_name: pulumi.Input[Optional[_builtins.str]] = None,
+            generate_random_password: pulumi.Input[Optional[_builtins.bool]] = None,
             last_name: pulumi.Input[Optional[_builtins.str]] = None,
             mfa_authentication_settings: pulumi.Input[Optional[_builtins.str]] = None,
             password: pulumi.Input[Optional[_builtins.str]] = None,
+            require_password_reset_for_next_login: pulumi.Input[Optional[_builtins.bool]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             user_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -698,9 +778,11 @@ class User(pulumi.CustomResource):
         __props__["displayName"] = display_name
         __props__["email"] = email
         __props__["firstName"] = first_name
+        __props__["generateRandomPassword"] = generate_random_password
         __props__["lastName"] = last_name
         __props__["mfaAuthenticationSettings"] = mfa_authentication_settings
         __props__["password"] = password
+        __props__["requirePasswordResetForNextLogin"] = require_password_reset_for_next_login
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["userId"] = user_id
@@ -711,7 +793,7 @@ class User(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.262.1) The time when the user was created.
+        (String, Available since v1.262.1) The time when the user was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -756,6 +838,14 @@ class User(pulumi.CustomResource):
         return pulumi.get(self, "first_name")
 
     @_builtins.property
+    @pulumi.getter(name="generateRandomPassword")
+    def generate_random_password(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `require_password_reset_for_next_login = true` or reset the password separately.
+        """
+        return pulumi.get(self, "generate_random_password")
+
+    @_builtins.property
     @pulumi.getter(name="lastName")
     def last_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -775,9 +865,17 @@ class User(pulumi.CustomResource):
     @pulumi.getter
     def password(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+        The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generate_random_password = true` is rejected at plan time for in-place updates (changing the ForceNew `directory_id` or `user_name` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generate_random_password = true`.
         """
         return pulumi.get(self, "password")
+
+    @_builtins.property
+    @pulumi.getter(name="requirePasswordResetForNextLogin")
+    def require_password_reset_for_next_login(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generate_random_password = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+        """
+        return pulumi.get(self, "require_password_reset_for_next_login")
 
     @_builtins.property
     @pulumi.getter
@@ -799,7 +897,7 @@ class User(pulumi.CustomResource):
     @pulumi.getter(name="userId")
     def user_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the user.
+        (String) The ID of the user.
         """
         return pulumi.get(self, "user_id")
 

@@ -232,20 +232,20 @@ namespace Pulumi.AliCloud.Ecs
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Auto Snapshot Policy names.
+        /// (List) A list of Auto Snapshot Policy names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Ecs Auto Snapshot Policies. Each element contains the following attributes:
+        /// A list of Ecs Auto Snapshot Policies.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAutoSnapshotPoliciesPolicyResult> Policies;
         /// <summary>
-        /// The status of Auto Snapshot Policy.
+        /// (String) The status of Auto Snapshot Policy.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A mapping of tags to assign to the resource.
+        /// (Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

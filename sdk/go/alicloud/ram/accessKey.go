@@ -150,15 +150,15 @@ import (
 type AccessKey struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.246.0) The create time of the AccessKey.
+	// (String, Available since v1.246.0) The create time of the AccessKey.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+	// (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
 	EncryptedSecret pulumi.StringOutput `pulumi:"encryptedSecret"`
-	// (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+	// (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
 	KeyFingerprint pulumi.StringOutput `pulumi:"keyFingerprint"`
 	// Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`
 	PgpKey pulumi.StringPtrOutput `pulumi:"pgpKey"`
-	// (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+	// (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
 	// If you use this, please protect your backend state file judiciously.
 	// Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
 	// at the cost of preventing the use of the secret key in automation.
@@ -166,8 +166,8 @@ type AccessKey struct {
 	// The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
 	SecretFile pulumi.StringPtrOutput `pulumi:"secretFile"`
 	// The status of the AccessKey. Value:
-	// - Active: Activated.
-	// - Inactive: Disabled.
+	// - `Active`: Activated.
+	// - `Inactive`: Disabled.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The RAM user name.
 	UserName pulumi.StringPtrOutput `pulumi:"userName"`
@@ -207,15 +207,15 @@ func GetAccessKey(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering AccessKey resources.
 type accessKeyState struct {
-	// (Available since v1.246.0) The create time of the AccessKey.
+	// (String, Available since v1.246.0) The create time of the AccessKey.
 	CreateTime *string `pulumi:"createTime"`
-	// (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+	// (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
 	EncryptedSecret *string `pulumi:"encryptedSecret"`
-	// (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+	// (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
 	KeyFingerprint *string `pulumi:"keyFingerprint"`
 	// Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`
 	PgpKey *string `pulumi:"pgpKey"`
-	// (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+	// (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
 	// If you use this, please protect your backend state file judiciously.
 	// Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
 	// at the cost of preventing the use of the secret key in automation.
@@ -223,23 +223,23 @@ type accessKeyState struct {
 	// The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
 	SecretFile *string `pulumi:"secretFile"`
 	// The status of the AccessKey. Value:
-	// - Active: Activated.
-	// - Inactive: Disabled.
+	// - `Active`: Activated.
+	// - `Inactive`: Disabled.
 	Status *string `pulumi:"status"`
 	// The RAM user name.
 	UserName *string `pulumi:"userName"`
 }
 
 type AccessKeyState struct {
-	// (Available since v1.246.0) The create time of the AccessKey.
+	// (String, Available since v1.246.0) The create time of the AccessKey.
 	CreateTime pulumi.StringPtrInput
-	// (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+	// (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
 	EncryptedSecret pulumi.StringPtrInput
-	// (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+	// (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
 	KeyFingerprint pulumi.StringPtrInput
 	// Either a base-64 encoded PGP public key, or a keybase username in the form `keybase:some_person_that_exists`
 	PgpKey pulumi.StringPtrInput
-	// (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+	// (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
 	// If you use this, please protect your backend state file judiciously.
 	// Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
 	// at the cost of preventing the use of the secret key in automation.
@@ -247,8 +247,8 @@ type AccessKeyState struct {
 	// The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
 	SecretFile pulumi.StringPtrInput
 	// The status of the AccessKey. Value:
-	// - Active: Activated.
-	// - Inactive: Disabled.
+	// - `Active`: Activated.
+	// - `Inactive`: Disabled.
 	Status pulumi.StringPtrInput
 	// The RAM user name.
 	UserName pulumi.StringPtrInput
@@ -270,8 +270,8 @@ type accessKeyArgs struct {
 	// The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
 	SecretFile *string `pulumi:"secretFile"`
 	// The status of the AccessKey. Value:
-	// - Active: Activated.
-	// - Inactive: Disabled.
+	// - `Active`: Activated.
+	// - `Inactive`: Disabled.
 	Status *string `pulumi:"status"`
 	// The RAM user name.
 	UserName *string `pulumi:"userName"`
@@ -284,8 +284,8 @@ type AccessKeyArgs struct {
 	// The name of file that can save access key id and access key secret. Strongly suggest you to specified it when you creating access key, otherwise, you wouldn't get its secret ever.
 	SecretFile pulumi.StringPtrInput
 	// The status of the AccessKey. Value:
-	// - Active: Activated.
-	// - Inactive: Disabled.
+	// - `Active`: Activated.
+	// - `Inactive`: Disabled.
 	Status pulumi.StringPtrInput
 	// The RAM user name.
 	UserName pulumi.StringPtrInput
@@ -378,17 +378,17 @@ func (o AccessKeyOutput) ToAccessKeyOutputWithContext(ctx context.Context) Acces
 	return o
 }
 
-// (Available since v1.246.0) The create time of the AccessKey.
+// (String, Available since v1.246.0) The create time of the AccessKey.
 func (o AccessKeyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessKey) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// (Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
+// (String, Available since v1.47.0) The encrypted secret, base64 encoded. > NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output encryptedSecret | base64 --decode | keybase pgp decrypt`.
 func (o AccessKeyOutput) EncryptedSecret() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessKey) pulumi.StringOutput { return v.EncryptedSecret }).(pulumi.StringOutput)
 }
 
-// (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+// (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
 func (o AccessKeyOutput) KeyFingerprint() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessKey) pulumi.StringOutput { return v.KeyFingerprint }).(pulumi.StringOutput)
 }
@@ -398,7 +398,7 @@ func (o AccessKeyOutput) PgpKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessKey) pulumi.StringPtrOutput { return v.PgpKey }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+// (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
 // If you use this, please protect your backend state file judiciously.
 // Alternatively, you may supply a `pgpKey` instead, which will prevent the secret from being stored in plaintext,
 // at the cost of preventing the use of the secret key in automation.
@@ -412,8 +412,8 @@ func (o AccessKeyOutput) SecretFile() pulumi.StringPtrOutput {
 }
 
 // The status of the AccessKey. Value:
-// - Active: Activated.
-// - Inactive: Disabled.
+// - `Active`: Activated.
+// - `Inactive`: Disabled.
 func (o AccessKeyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessKey) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

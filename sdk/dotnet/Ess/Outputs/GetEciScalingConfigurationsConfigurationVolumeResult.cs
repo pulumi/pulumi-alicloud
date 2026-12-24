@@ -18,67 +18,67 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEciScalingConfigurationsConfigurationVolumeConfigFileVolumeConfigFileToPathResult> ConfigFileVolumeConfigFileToPaths;
         /// <summary>
-        /// Default mode of config file volume files.
+        /// (Int) Default mode of config file volume files.
         /// </summary>
         public readonly int ConfigFileVolumeDefaultMode;
         /// <summary>
-        /// ID of the disk volume.
+        /// (String) ID of the disk volume.
         /// </summary>
         public readonly string DiskVolumeDiskId;
         /// <summary>
-        /// Size of the disk volume.
+        /// (Int) Size of the disk volume.
         /// </summary>
         public readonly int DiskVolumeDiskSize;
         /// <summary>
-        /// File system type of the disk volume.
+        /// (String) File system type of the disk volume.
         /// </summary>
         public readonly string DiskVolumeFsType;
         /// <summary>
-        /// Storage medium for the empty directory volume.
+        /// (String) Storage medium for the empty directory volume.
         /// </summary>
         public readonly string EmptyDirVolumeMedium;
         /// <summary>
-        /// Size limit of the empty directory volume.
+        /// (String) Size limit of the empty directory volume.
         /// </summary>
         public readonly string EmptyDirVolumeSizeLimit;
         /// <summary>
-        /// Driver of the FlexVolume.
+        /// (String) Driver of the FlexVolume.
         /// </summary>
         public readonly string FlexVolumeDriver;
         /// <summary>
-        /// File system type of the FlexVolume.
+        /// (String) File system type of the FlexVolume.
         /// </summary>
         public readonly string FlexVolumeFsType;
         /// <summary>
-        /// Options of the FlexVolume.
+        /// (String) Options of the FlexVolume.
         /// </summary>
         public readonly string FlexVolumeOptions;
         /// <summary>
-        /// Path of the host path volume.
+        /// (String) Path of the host path volume.
         /// </summary>
         public readonly string HostPathVolumePath;
         /// <summary>
-        /// Type of the host path volume.
+        /// (String) Type of the host path volume.
         /// </summary>
         public readonly string HostPathVolumeType;
         /// <summary>
-        /// Name of the volume.
+        /// (String) Name of the volume.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Path of the NFS volume.
+        /// (String) Path of the NFS volume.
         /// </summary>
         public readonly string NfsVolumePath;
         /// <summary>
-        /// Whether the NFS volume is read-only.
+        /// (Bool) Whether the NFS volume is read-only.
         /// </summary>
         public readonly bool NfsVolumeReadOnly;
         /// <summary>
-        /// Server of the NFS volume.
+        /// (String) Server of the NFS volume.
         /// </summary>
         public readonly string NfsVolumeServer;
         /// <summary>
-        /// Type of the volume.
+        /// (String) Type of the volume.
         /// </summary>
         public readonly string Type;
 

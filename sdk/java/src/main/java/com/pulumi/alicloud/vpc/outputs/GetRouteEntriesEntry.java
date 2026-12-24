@@ -21,7 +21,7 @@ public final class GetRouteEntriesEntry {
      */
     private String instanceId;
     /**
-     * @return The type of the next hop.
+     * @return (String) The type of the next hop.
      * 
      */
     private String nextHopType;
@@ -31,12 +31,17 @@ public final class GetRouteEntriesEntry {
      */
     private String routeTableId;
     /**
-     * @return The status of the route entry.
+     * @return (String) The status of the route entry.
      * 
      */
     private String status;
     /**
-     * @return The type of the route entry.
+     * @return The type of the route entry. Supported values:
+     * - `Custom`: Custom route.
+     * - `System`: System route.
+     * - `BGP`: BGP route.
+     * - `CEN`: Cloud Enterprise Network (CEN) route.
+     * - `ECR`: Express Connect Router route.
      * 
      */
     private String type;
@@ -57,7 +62,7 @@ public final class GetRouteEntriesEntry {
         return this.instanceId;
     }
     /**
-     * @return The type of the next hop.
+     * @return (String) The type of the next hop.
      * 
      */
     public String nextHopType() {
@@ -71,14 +76,19 @@ public final class GetRouteEntriesEntry {
         return this.routeTableId;
     }
     /**
-     * @return The status of the route entry.
+     * @return (String) The status of the route entry.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The type of the route entry.
+     * @return The type of the route entry. Supported values:
+     * - `Custom`: Custom route.
+     * - `System`: System route.
+     * - `BGP`: BGP route.
+     * - `CEN`: Cloud Enterprise Network (CEN) route.
+     * - `ECR`: Express Connect Router route.
      * 
      */
     public String type() {

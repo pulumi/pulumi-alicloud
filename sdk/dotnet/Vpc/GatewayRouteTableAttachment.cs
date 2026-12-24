@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Vpc
     public partial class GatewayRouteTableAttachment : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> RouteTableId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the IPv4 Gateway instance. Value:
+        /// (String) The status of the IPv4 Gateway instance. Value:
         /// - **Creating**: The function is being created.
         /// - **Created**: Created and available.
         /// - **Modifying**: is being modified.
@@ -180,7 +180,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GatewayRouteTableAttachmentState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -204,7 +204,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? RouteTableId { get; set; }
 
         /// <summary>
-        /// The status of the IPv4 Gateway instance. Value:
+        /// (String) The status of the IPv4 Gateway instance. Value:
         /// - **Creating**: The function is being created.
         /// - **Created**: Created and available.
         /// - **Modifying**: is being modified.

@@ -283,7 +283,7 @@ namespace Pulumi.AliCloud.PrivateLink
     public sealed class GetVpcEndpointServicesResult
     {
         /// <summary>
-        /// Indicates whether endpoint connection requests are automatically accepted.
+        /// (Bool) Indicates whether endpoint connection requests are automatically accepted.
         /// </summary>
         public readonly bool? AutoAcceptConnection;
         /// <summary>
@@ -293,28 +293,28 @@ namespace Pulumi.AliCloud.PrivateLink
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Vpc Endpoint Service names.
+        /// (List) A list of Vpc Endpoint Service names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The service state of the endpoint service.
+        /// (String) The service state of the endpoint service.
         /// </summary>
         public readonly string? ServiceBusinessStatus;
         /// <summary>
-        /// A list of Vpc Endpoint Services. Each element contains the following attributes:
+        /// A list of Vpc Endpoint Services.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpcEndpointServicesServiceResult> Services;
         /// <summary>
-        /// The state of the endpoint service.
+        /// (String) The state of the endpoint service.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The tags added to the resource.
+        /// (Map) The tags added to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The name of the endpoint service.
+        /// (String) The name of the endpoint service.
         /// </summary>
         public readonly string? VpcEndpointServiceName;
 

@@ -13,44 +13,47 @@ namespace Pulumi.AliCloud.MongoDB.Inputs
     public sealed class InstanceReplicaSetGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The connection address of the node.
+        /// (String) The connection address of the node.
         /// </summary>
         [Input("connectionDomain")]
         public Input<string>? ConnectionDomain { get; set; }
 
         /// <summary>
-        /// The connection port of the node.
+        /// (String) The connection port of the node.
         /// </summary>
         [Input("connectionPort")]
         public Input<string>? ConnectionPort { get; set; }
 
         /// <summary>
-        /// The network type of the instance. Valid values: `VPC`.
+        /// The network type of the instance. Valid values: `Classic`, `VPC`.
+        /// 
         /// &gt; **NOTE:** From 2022.2.21, `NetworkType` cannot be set to `Classic`. For more information, see[Product Notification](https://www.alibabacloud.com/help/en/mongodb/product-overview/eol-notice-for-apsaradb-for-mongodb-instances-in-the-classic-network)
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// The role of the node.
+        /// (String) The role of the node.
         /// </summary>
         [Input("replicaSetRole")]
         public Input<string>? ReplicaSetRole { get; set; }
 
         /// <summary>
-        /// The id of the role.
+        /// (String) The id of the role.
         /// </summary>
         [Input("roleId")]
         public Input<string>? RoleId { get; set; }
 
         /// <summary>
-        /// VPC instance ID.
+        /// (String) VPC instance ID.
         /// </summary>
         [Input("vpcCloudInstanceId")]
         public Input<string>? VpcCloudInstanceId { get; set; }
 
         /// <summary>
-        /// The ID of the VPC. &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
+        /// The ID of the VPC. -&gt;
+        /// 
+        /// &gt; **NOTE:** `VpcId` is valid only when `NetworkType` is set to `VPC`.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

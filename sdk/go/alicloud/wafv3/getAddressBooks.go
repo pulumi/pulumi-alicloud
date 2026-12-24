@@ -96,16 +96,16 @@ type GetAddressBooksArgs struct {
 
 // A collection of values returned by getAddressBooks.
 type GetAddressBooksResult struct {
-	// A list of Address Book Entries. Each element contains the following attributes:
+	// A list of Address Book Entries.
 	Books         []GetAddressBooksBook `pulumi:"books"`
 	EnableDetails *bool                 `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Address Book IDs.
+	// (List) A list of Address Book IDs.
 	Ids        []string `pulumi:"ids"`
 	InstanceId string   `pulumi:"instanceId"`
 	NameRegex  *string  `pulumi:"nameRegex"`
-	// A list of name of Address Books.
+	// (List) A list of name of Address Books.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -150,7 +150,7 @@ func (o GetAddressBooksResultOutput) ToGetAddressBooksResultOutputWithContext(ct
 	return o
 }
 
-// A list of Address Book Entries. Each element contains the following attributes:
+// A list of Address Book Entries.
 func (o GetAddressBooksResultOutput) Books() GetAddressBooksBookArrayOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) []GetAddressBooksBook { return v.Books }).(GetAddressBooksBookArrayOutput)
 }
@@ -164,7 +164,7 @@ func (o GetAddressBooksResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Address Book IDs.
+// (List) A list of Address Book IDs.
 func (o GetAddressBooksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -177,7 +177,7 @@ func (o GetAddressBooksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Address Books.
+// (List) A list of name of Address Books.
 func (o GetAddressBooksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAddressBooksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

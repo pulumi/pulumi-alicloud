@@ -14,17 +14,17 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class VPCRouteEntryNextHop
     {
         /// <summary>
-        /// Whether the route is available.
+        /// (Int) Whether the route is available.
         /// </summary>
         public readonly int? Enabled;
         /// <summary>
-        /// The region of the next instance.
+        /// (String) The region of the next instance.
         /// </summary>
         public readonly string? NextHopRegionId;
         /// <summary>
         /// Next hop information.
         /// </summary>
-        public readonly Outputs.VPCRouteEntryNextHopNextHopRelatedInfo? NextHopRelatedInfo;
+        public readonly ImmutableArray<Outputs.VPCRouteEntryNextHopNextHopRelatedInfo> NextHopRelatedInfos;
         /// <summary>
         /// ID of next hop
         /// </summary>
@@ -44,7 +44,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
 
             string? nextHopRegionId,
 
-            Outputs.VPCRouteEntryNextHopNextHopRelatedInfo? nextHopRelatedInfo,
+            ImmutableArray<Outputs.VPCRouteEntryNextHopNextHopRelatedInfo> nextHopRelatedInfos,
 
             string? nexthopId,
 
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         {
             Enabled = enabled;
             NextHopRegionId = nextHopRegionId;
-            NextHopRelatedInfo = nextHopRelatedInfo;
+            NextHopRelatedInfos = nextHopRelatedInfos;
             NexthopId = nexthopId;
             NexthopType = nexthopType;
             Weight = weight;

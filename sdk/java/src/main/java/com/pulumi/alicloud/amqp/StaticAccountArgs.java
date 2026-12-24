@@ -6,8 +6,11 @@ package com.pulumi.alicloud.amqp;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Objects;
+import java.util.Optional;
+import javax.annotation.Nullable;
 
 
 public final class StaticAccountArgs extends com.pulumi.resources.ResourceArgs {
@@ -45,14 +48,29 @@ public final class StaticAccountArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Secret key.
+     * Whether to remove the sensitive values from the Terraform state. Defaults to `false` (the `password` returned by the API and the configured `secretKey` are persisted to state, masked as sensitive, backward compatible). When set to `true`, the provider empties the `password` and replaces the `secretKey` with the `tf-removed:` digest marker on every read, so neither secret is present in state after creation. For a resource that already exists in state and was **created by Terraform** (the argument unset or `false`), setting it to `true` and applying changes it in place — the resource has no server-side update and nothing is recreated — and removes any existing values, including ones written by an older provider version before upgrade; a bare `terraform refresh` takes effect only after the argument value is already in state. For a resource brought into state with `pulumi import` (the argument unset), the first apply that sets it to `true` instead triggers one replacement (DeleteAccount + CreateOrGetAccount, so the `password` is regenerated): the imported state holds no `secretKey` (the API never returns it), so the configured Required/ForceNew `secretKey` differs from the empty slot and the first apply of the configuration plans a replacement, with or without the switch; after that one replacement the account is managed in place like a created one. Setting the argument back to `false` and applying is also an in-place change: the `password` is re-persisted from the API and the `secretKey` from the configuration within the same apply, so the account is not recreated and the old password keeps working. While `true`, changing the configured credentials (`accessKey` and `secretKey` as one pair) still recreates the account exactly once, and so does any other ForceNew change (`instanceId`) or a tainted replacement — the create always signs with the `secretKey` from the configuration, never the state digest marker. This mirrors the parameter-controlled state behavior of `alicloud_rds_backup.remove_from_state`.
+     * 
+     */
+    @Import(name="removeSensitiveFromState")
+    private @Nullable Output<Boolean> removeSensitiveFromState;
+
+    /**
+     * @return Whether to remove the sensitive values from the Terraform state. Defaults to `false` (the `password` returned by the API and the configured `secretKey` are persisted to state, masked as sensitive, backward compatible). When set to `true`, the provider empties the `password` and replaces the `secretKey` with the `tf-removed:` digest marker on every read, so neither secret is present in state after creation. For a resource that already exists in state and was **created by Terraform** (the argument unset or `false`), setting it to `true` and applying changes it in place — the resource has no server-side update and nothing is recreated — and removes any existing values, including ones written by an older provider version before upgrade; a bare `terraform refresh` takes effect only after the argument value is already in state. For a resource brought into state with `pulumi import` (the argument unset), the first apply that sets it to `true` instead triggers one replacement (DeleteAccount + CreateOrGetAccount, so the `password` is regenerated): the imported state holds no `secretKey` (the API never returns it), so the configured Required/ForceNew `secretKey` differs from the empty slot and the first apply of the configuration plans a replacement, with or without the switch; after that one replacement the account is managed in place like a created one. Setting the argument back to `false` and applying is also an in-place change: the `password` is re-persisted from the API and the `secretKey` from the configuration within the same apply, so the account is not recreated and the old password keeps working. While `true`, changing the configured credentials (`accessKey` and `secretKey` as one pair) still recreates the account exactly once, and so does any other ForceNew change (`instanceId`) or a tainted replacement — the create always signs with the `secretKey` from the configuration, never the state digest marker. This mirrors the parameter-controlled state behavior of `alicloud_rds_backup.remove_from_state`.
+     * 
+     */
+    public Optional<Output<Boolean>> removeSensitiveFromState() {
+        return Optional.ofNullable(this.removeSensitiveFromState);
+    }
+
+    /**
+     * Secret key. While `removeSensitiveFromState = true` the state copy is replaced with the non-reversible `tf-removed:` digest marker on every read and the resulting plan difference is suppressed, so re-applying the same configuration produces no changes and no recreate; a genuinely changed credential pair still recreates the account exactly once (see the notes above: the server validates `accessKey` and `secretKey` as one RAM credential pair). This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     @Import(name="secretKey", required=true)
     private Output<String> secretKey;
 
     /**
-     * @return Secret key.
+     * @return Secret key. While `removeSensitiveFromState = true` the state copy is replaced with the non-reversible `tf-removed:` digest marker on every read and the resulting plan difference is suppressed, so re-applying the same configuration produces no changes and no recreate; a genuinely changed credential pair still recreates the account exactly once (see the notes above: the server validates `accessKey` and `secretKey` as one RAM credential pair). This parameter is not returned by the API and must be manually configured after import.
      * 
      */
     public Output<String> secretKey() {
@@ -64,6 +82,7 @@ public final class StaticAccountArgs extends com.pulumi.resources.ResourceArgs {
     private StaticAccountArgs(StaticAccountArgs $) {
         this.accessKey = $.accessKey;
         this.instanceId = $.instanceId;
+        this.removeSensitiveFromState = $.removeSensitiveFromState;
         this.secretKey = $.secretKey;
     }
 
@@ -128,7 +147,28 @@ public final class StaticAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secretKey Secret key.
+         * @param removeSensitiveFromState Whether to remove the sensitive values from the Terraform state. Defaults to `false` (the `password` returned by the API and the configured `secretKey` are persisted to state, masked as sensitive, backward compatible). When set to `true`, the provider empties the `password` and replaces the `secretKey` with the `tf-removed:` digest marker on every read, so neither secret is present in state after creation. For a resource that already exists in state and was **created by Terraform** (the argument unset or `false`), setting it to `true` and applying changes it in place — the resource has no server-side update and nothing is recreated — and removes any existing values, including ones written by an older provider version before upgrade; a bare `terraform refresh` takes effect only after the argument value is already in state. For a resource brought into state with `pulumi import` (the argument unset), the first apply that sets it to `true` instead triggers one replacement (DeleteAccount + CreateOrGetAccount, so the `password` is regenerated): the imported state holds no `secretKey` (the API never returns it), so the configured Required/ForceNew `secretKey` differs from the empty slot and the first apply of the configuration plans a replacement, with or without the switch; after that one replacement the account is managed in place like a created one. Setting the argument back to `false` and applying is also an in-place change: the `password` is re-persisted from the API and the `secretKey` from the configuration within the same apply, so the account is not recreated and the old password keeps working. While `true`, changing the configured credentials (`accessKey` and `secretKey` as one pair) still recreates the account exactly once, and so does any other ForceNew change (`instanceId`) or a tainted replacement — the create always signs with the `secretKey` from the configuration, never the state digest marker. This mirrors the parameter-controlled state behavior of `alicloud_rds_backup.remove_from_state`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder removeSensitiveFromState(@Nullable Output<Boolean> removeSensitiveFromState) {
+            $.removeSensitiveFromState = removeSensitiveFromState;
+            return this;
+        }
+
+        /**
+         * @param removeSensitiveFromState Whether to remove the sensitive values from the Terraform state. Defaults to `false` (the `password` returned by the API and the configured `secretKey` are persisted to state, masked as sensitive, backward compatible). When set to `true`, the provider empties the `password` and replaces the `secretKey` with the `tf-removed:` digest marker on every read, so neither secret is present in state after creation. For a resource that already exists in state and was **created by Terraform** (the argument unset or `false`), setting it to `true` and applying changes it in place — the resource has no server-side update and nothing is recreated — and removes any existing values, including ones written by an older provider version before upgrade; a bare `terraform refresh` takes effect only after the argument value is already in state. For a resource brought into state with `pulumi import` (the argument unset), the first apply that sets it to `true` instead triggers one replacement (DeleteAccount + CreateOrGetAccount, so the `password` is regenerated): the imported state holds no `secretKey` (the API never returns it), so the configured Required/ForceNew `secretKey` differs from the empty slot and the first apply of the configuration plans a replacement, with or without the switch; after that one replacement the account is managed in place like a created one. Setting the argument back to `false` and applying is also an in-place change: the `password` is re-persisted from the API and the `secretKey` from the configuration within the same apply, so the account is not recreated and the old password keeps working. While `true`, changing the configured credentials (`accessKey` and `secretKey` as one pair) still recreates the account exactly once, and so does any other ForceNew change (`instanceId`) or a tainted replacement — the create always signs with the `secretKey` from the configuration, never the state digest marker. This mirrors the parameter-controlled state behavior of `alicloud_rds_backup.remove_from_state`.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder removeSensitiveFromState(Boolean removeSensitiveFromState) {
+            return removeSensitiveFromState(Output.of(removeSensitiveFromState));
+        }
+
+        /**
+         * @param secretKey Secret key. While `removeSensitiveFromState = true` the state copy is replaced with the non-reversible `tf-removed:` digest marker on every read and the resulting plan difference is suppressed, so re-applying the same configuration produces no changes and no recreate; a genuinely changed credential pair still recreates the account exactly once (see the notes above: the server validates `accessKey` and `secretKey` as one RAM credential pair). This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 
@@ -139,7 +179,7 @@ public final class StaticAccountArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param secretKey Secret key.
+         * @param secretKey Secret key. While `removeSensitiveFromState = true` the state copy is replaced with the non-reversible `tf-removed:` digest marker on every read and the resulting plan difference is suppressed, so re-applying the same configuration produces no changes and no recreate; a genuinely changed credential pair still recreates the account exactly once (see the notes above: the server validates `accessKey` and `secretKey` as one RAM credential pair). This parameter is not returned by the API and must be manually configured after import.
          * 
          * @return builder
          * 

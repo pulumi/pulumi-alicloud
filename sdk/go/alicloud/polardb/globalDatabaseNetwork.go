@@ -22,68 +22,6 @@ import (
 //
 // # Basic Usage
 //
-// ```go
-// package main
-//
-// import (
-//
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/polardb"
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
-//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
-//
-// )
-//
-//	func main() {
-//		pulumi.Run(func(ctx *pulumi.Context) error {
-//			_default, err := polardb.GetNodeClasses(ctx, &polardb.GetNodeClassesArgs{
-//				DbType:    pulumi.StringRef("MySQL"),
-//				DbVersion: pulumi.StringRef("8.0"),
-//				Category:  pulumi.StringRef("Normal"),
-//				PayType:   "PostPaid",
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
-//				VpcName:   pulumi.String("terraform-example"),
-//				CidrBlock: pulumi.String("172.16.0.0/16"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
-//				VpcId:       defaultNetwork.ID(),
-//				CidrBlock:   pulumi.String("172.16.0.0/24"),
-//				ZoneId:      pulumi.String(_default.Classes[0].ZoneId),
-//				VswitchName: pulumi.String("terraform-example"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			defaultCluster, err := polardb.NewCluster(ctx, "default", &polardb.ClusterArgs{
-//				DbType:      pulumi.String("MySQL"),
-//				DbVersion:   pulumi.String("8.0"),
-//				DbNodeClass: pulumi.String(_default.Classes[0].SupportedEngines[0].AvailableResources[0].DbNodeClass),
-//				PayType:     pulumi.String("PostPaid"),
-//				VswitchId:   defaultSwitch.ID(),
-//				Description: pulumi.String("terraform-example"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = polardb.NewGlobalDatabaseNetwork(ctx, "default", &polardb.GlobalDatabaseNetworkArgs{
-//				DbClusterId: defaultCluster.ID(),
-//				Description: pulumi.String("terraform-example"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			return nil
-//		})
-//	}
-//
-// ```
-//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
@@ -100,7 +38,11 @@ type GlobalDatabaseNetwork struct {
 	DbClusterId pulumi.StringOutput `pulumi:"dbClusterId"`
 	// The description of the Global Database Network.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The status of the Global Database Network.
+	// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+	EnableGlobalDomainName pulumi.BoolOutput `pulumi:"enableGlobalDomainName"`
+	// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+	GdnVersion pulumi.StringOutput `pulumi:"gdnVersion"`
+	// (String) The status of the Global Database Network.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -141,7 +83,11 @@ type globalDatabaseNetworkState struct {
 	DbClusterId *string `pulumi:"dbClusterId"`
 	// The description of the Global Database Network.
 	Description *string `pulumi:"description"`
-	// The status of the Global Database Network.
+	// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+	EnableGlobalDomainName *bool `pulumi:"enableGlobalDomainName"`
+	// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+	GdnVersion *string `pulumi:"gdnVersion"`
+	// (String) The status of the Global Database Network.
 	Status *string `pulumi:"status"`
 }
 
@@ -150,7 +96,11 @@ type GlobalDatabaseNetworkState struct {
 	DbClusterId pulumi.StringPtrInput
 	// The description of the Global Database Network.
 	Description pulumi.StringPtrInput
-	// The status of the Global Database Network.
+	// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+	EnableGlobalDomainName pulumi.BoolPtrInput
+	// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+	GdnVersion pulumi.StringPtrInput
+	// (String) The status of the Global Database Network.
 	Status pulumi.StringPtrInput
 }
 
@@ -169,6 +119,10 @@ type globalDatabaseNetworkArgs struct {
 	DbClusterId string `pulumi:"dbClusterId"`
 	// The description of the Global Database Network.
 	Description *string `pulumi:"description"`
+	// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+	EnableGlobalDomainName *bool `pulumi:"enableGlobalDomainName"`
+	// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+	GdnVersion *string `pulumi:"gdnVersion"`
 }
 
 // The set of arguments for constructing a GlobalDatabaseNetwork resource.
@@ -177,6 +131,10 @@ type GlobalDatabaseNetworkArgs struct {
 	DbClusterId pulumi.StringInput
 	// The description of the Global Database Network.
 	Description pulumi.StringPtrInput
+	// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+	EnableGlobalDomainName pulumi.BoolPtrInput
+	// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+	GdnVersion pulumi.StringPtrInput
 }
 
 func (GlobalDatabaseNetworkArgs) ElementType() reflect.Type {
@@ -276,7 +234,17 @@ func (o GlobalDatabaseNetworkOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *GlobalDatabaseNetwork) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The status of the Global Database Network.
+// Specifies whether to create a global domain name. The effective setting is read from the presence of `GlobalDomainName`, so import and refresh recover the current setting. When omitted, the current setting is preserved.
+func (o GlobalDatabaseNetworkOutput) EnableGlobalDomainName() pulumi.BoolOutput {
+	return o.ApplyT(func(v *GlobalDatabaseNetwork) pulumi.BoolOutput { return v.EnableGlobalDomainName }).(pulumi.BoolOutput)
+}
+
+// The version of the Global Database Network. The value must not be empty. When omitted, the service uses `1.0`. Changing this value replaces the resource. If an imported resource's response omits `Labels.GDNVersion`, leave this argument unset until the version can be read; Terraform rejects setting an explicit version while the current version is unknown instead of replacing the resource.
+func (o GlobalDatabaseNetworkOutput) GdnVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v *GlobalDatabaseNetwork) pulumi.StringOutput { return v.GdnVersion }).(pulumi.StringOutput)
+}
+
+// (String) The status of the Global Database Network.
 func (o GlobalDatabaseNetworkOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *GlobalDatabaseNetwork) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

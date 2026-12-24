@@ -119,7 +119,7 @@ class _DynamicTagGroupState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_group_lists: The alert contact groups. The alert notifications of the application group are sent to the alert contacts that belong to the specified alert contact groups.
         :param pulumi.Input[_builtins.str] match_express_filter_relation: The relationship between the conditional expressions for the tag values of the cloud resources. Valid values: `and`, `or`.
         :param pulumi.Input[Sequence[pulumi.Input['DynamicTagGroupMatchExpressArgs']]] match_expresses: The conditional expressions used to create an application group based on the tag. See `match_express` below.
-        :param pulumi.Input[_builtins.str] status: The status of the Dynamic Tag Group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Dynamic Tag Group.
         :param pulumi.Input[_builtins.str] tag_key: The tag keys of the cloud resources.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] template_id_lists: The IDs of the alert templates.
         """
@@ -176,7 +176,7 @@ class _DynamicTagGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Dynamic Tag Group.
+        (String) The status of the Dynamic Tag Group.
         """
         return pulumi.get(self, "status")
 
@@ -382,7 +382,7 @@ class DynamicTagGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] contact_group_lists: The alert contact groups. The alert notifications of the application group are sent to the alert contacts that belong to the specified alert contact groups.
         :param pulumi.Input[_builtins.str] match_express_filter_relation: The relationship between the conditional expressions for the tag values of the cloud resources. Valid values: `and`, `or`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DynamicTagGroupMatchExpressArgs', 'DynamicTagGroupMatchExpressArgsDict', 'outputs.DynamicTagGroupMatchExpress']]]] match_expresses: The conditional expressions used to create an application group based on the tag. See `match_express` below.
-        :param pulumi.Input[_builtins.str] status: The status of the Dynamic Tag Group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Dynamic Tag Group.
         :param pulumi.Input[_builtins.str] tag_key: The tag keys of the cloud resources.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] template_id_lists: The IDs of the alert templates.
         """
@@ -444,7 +444,7 @@ class DynamicTagGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Dynamic Tag Group.
+        (String) The status of the Dynamic Tag Group.
         """
         return pulumi.get(self, "status")
 

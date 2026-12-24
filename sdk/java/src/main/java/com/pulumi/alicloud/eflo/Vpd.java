@@ -97,56 +97,60 @@ public class Vpd extends com.pulumi.resources.CustomResource {
         return this.cidr;
     }
     /**
-     * The time when the activation code was created.
+     * (String) The time when the activation code was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the activation code was created.
+     * @return (String) The time when the activation code was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The time when the O&amp;M task was modified.
+     * (String) The time when the O&amp;M task was modified.
      * 
      */
     @Export(name="gmtModified", refs={String.class}, tree="[0]")
     private Output<String> gmtModified;
 
     /**
-     * @return The time when the O&amp;M task was modified.
+     * @return (String) The time when the O&amp;M task was modified.
      * 
      */
     public Output<String> gmtModified() {
         return this.gmtModified;
     }
     /**
-     * (Available since v1.263.0) The region ID.
+     * (String, Available since v1.263.0) The region ID.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.263.0) The region ID.
+     * @return (String, Available since v1.263.0) The region ID.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * The Resource group ID.
+     * 
+     * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      * 
      */
     @Export(name="resourceGroupId", refs={String.class}, tree="[0]")
     private Output<String> resourceGroupId;
 
     /**
-     * @return The Resource group ID. **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
+     * @return The Resource group ID.
+     * 
+     * &gt; **NOTE:** From version 1.263.0, `resourceGroupId` can be modified.
      * 
      */
     public Output<String> resourceGroupId() {
@@ -167,14 +171,14 @@ public class Vpd extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.secondaryCidrBlocks);
     }
     /**
-     * The current state of the instance.
+     * (String) The current state of the instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The current state of the instance.
+     * @return (String) The current state of the instance.
      * 
      */
     public Output<String> status() {

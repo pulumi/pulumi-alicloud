@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
     public sealed class GetPortfoliosPortfolioResult
     {
         /// <summary>
-        /// The creation time of the portfolio
+        /// (String) The creation time of the portfolio
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the portfolio
+        /// (String) The description of the portfolio
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the portfolio
+        /// (String) The ID of the portfolio
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ARN of the portfolio
+        /// (String) The ARN of the portfolio
         /// </summary>
         public readonly string PortfolioArn;
         /// <summary>
-        /// The ID of the portfolio
+        /// (String) The ID of the portfolio
         /// </summary>
         public readonly string PortfolioId;
         /// <summary>
-        /// The name of the portfolio
+        /// (String) The name of the portfolio
         /// </summary>
         public readonly string PortfolioName;
         /// <summary>
-        /// The provider name of the portfolio
+        /// (String) The provider name of the portfolio
         /// </summary>
         public readonly string ProviderName;
 

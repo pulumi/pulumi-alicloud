@@ -55,7 +55,7 @@ namespace Pulumi.AliCloud.ApiGateway.Inputs
         public Input<string> Required { get; set; } = null!;
 
         /// <summary>
-        /// Parameter type which supports values of 'STRING','INT','BOOLEAN','LONG',"FLOAT" and "DOUBLE".
+        /// Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,"FLOAT" and "DOUBLE".
         /// </summary>
         [Input("type", required: true)]
         public Input<string> Type { get; set; } = null!;

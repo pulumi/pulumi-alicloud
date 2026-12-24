@@ -13,7 +13,7 @@ import java.util.Objects;
 @CustomType
 public final class GetRoutesRouteBackend {
     /**
-     * @return The backend service scenario.
+     * @return (String) The backend service scenario.
      * 
      */
     private String scene;
@@ -25,7 +25,7 @@ public final class GetRoutesRouteBackend {
 
     private GetRoutesRouteBackend() {}
     /**
-     * @return The backend service scenario.
+     * @return (String) The backend service scenario.
      * 
      */
     public String scene() {

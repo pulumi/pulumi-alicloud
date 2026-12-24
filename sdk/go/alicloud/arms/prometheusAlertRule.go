@@ -100,14 +100,14 @@ type PrometheusAlertRule struct {
 	// The message of the alert notification.
 	Message pulumi.StringOutput `pulumi:"message"`
 	// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
-	NotifyType pulumi.StringPtrOutput `pulumi:"notifyType"`
-	// The first ID of the resource.
+	NotifyType pulumi.StringOutput `pulumi:"notifyType"`
+	// (Int) The first ID of the resource.
 	PrometheusAlertRuleId pulumi.IntOutput `pulumi:"prometheusAlertRuleId"`
 	// The name of the resource.
 	PrometheusAlertRuleName pulumi.StringOutput `pulumi:"prometheusAlertRuleName"`
-	// The status of the resource. Valid values: `0`, `1`.
+	// (Int) The status of the resource. Valid values: `0`, `1`.
 	Status pulumi.IntOutput `pulumi:"status"`
-	// The type of the alert rule.
+	// The type of the alert rule. Supported values:
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -172,13 +172,13 @@ type prometheusAlertRuleState struct {
 	Message *string `pulumi:"message"`
 	// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
 	NotifyType *string `pulumi:"notifyType"`
-	// The first ID of the resource.
+	// (Int) The first ID of the resource.
 	PrometheusAlertRuleId *int `pulumi:"prometheusAlertRuleId"`
 	// The name of the resource.
 	PrometheusAlertRuleName *string `pulumi:"prometheusAlertRuleName"`
-	// The status of the resource. Valid values: `0`, `1`.
+	// (Int) The status of the resource. Valid values: `0`, `1`.
 	Status *int `pulumi:"status"`
-	// The type of the alert rule.
+	// The type of the alert rule. Supported values:
 	Type *string `pulumi:"type"`
 }
 
@@ -199,13 +199,13 @@ type PrometheusAlertRuleState struct {
 	Message pulumi.StringPtrInput
 	// The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
 	NotifyType pulumi.StringPtrInput
-	// The first ID of the resource.
+	// (Int) The first ID of the resource.
 	PrometheusAlertRuleId pulumi.IntPtrInput
 	// The name of the resource.
 	PrometheusAlertRuleName pulumi.StringPtrInput
-	// The status of the resource. Valid values: `0`, `1`.
+	// (Int) The status of the resource. Valid values: `0`, `1`.
 	Status pulumi.IntPtrInput
-	// The type of the alert rule.
+	// The type of the alert rule. Supported values:
 	Type pulumi.StringPtrInput
 }
 
@@ -238,7 +238,7 @@ type prometheusAlertRuleArgs struct {
 	NotifyType *string `pulumi:"notifyType"`
 	// The name of the resource.
 	PrometheusAlertRuleName string `pulumi:"prometheusAlertRuleName"`
-	// The type of the alert rule.
+	// The type of the alert rule. Supported values:
 	Type *string `pulumi:"type"`
 }
 
@@ -262,7 +262,7 @@ type PrometheusAlertRuleArgs struct {
 	NotifyType pulumi.StringPtrInput
 	// The name of the resource.
 	PrometheusAlertRuleName pulumi.StringInput
-	// The type of the alert rule.
+	// The type of the alert rule. Supported values:
 	Type pulumi.StringPtrInput
 }
 
@@ -389,11 +389,11 @@ func (o PrometheusAlertRuleOutput) Message() pulumi.StringOutput {
 }
 
 // The method of sending the alert notification. Valid values: `ALERT_MANAGER`, `DISPATCH_RULE`.
-func (o PrometheusAlertRuleOutput) NotifyType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *PrometheusAlertRule) pulumi.StringPtrOutput { return v.NotifyType }).(pulumi.StringPtrOutput)
+func (o PrometheusAlertRuleOutput) NotifyType() pulumi.StringOutput {
+	return o.ApplyT(func(v *PrometheusAlertRule) pulumi.StringOutput { return v.NotifyType }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (Int) The first ID of the resource.
 func (o PrometheusAlertRuleOutput) PrometheusAlertRuleId() pulumi.IntOutput {
 	return o.ApplyT(func(v *PrometheusAlertRule) pulumi.IntOutput { return v.PrometheusAlertRuleId }).(pulumi.IntOutput)
 }
@@ -403,12 +403,12 @@ func (o PrometheusAlertRuleOutput) PrometheusAlertRuleName() pulumi.StringOutput
 	return o.ApplyT(func(v *PrometheusAlertRule) pulumi.StringOutput { return v.PrometheusAlertRuleName }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `0`, `1`.
+// (Int) The status of the resource. Valid values: `0`, `1`.
 func (o PrometheusAlertRuleOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v *PrometheusAlertRule) pulumi.IntOutput { return v.Status }).(pulumi.IntOutput)
 }
 
-// The type of the alert rule.
+// The type of the alert rule. Supported values:
 func (o PrometheusAlertRuleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *PrometheusAlertRule) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

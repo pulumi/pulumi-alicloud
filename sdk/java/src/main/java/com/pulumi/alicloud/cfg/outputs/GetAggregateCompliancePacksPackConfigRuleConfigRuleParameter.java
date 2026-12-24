@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAggregateCompliancePacksPackConfigRuleConfigRuleParameter {
     /**
-     * @return The Parameter Name.
+     * @return (String) The Parameter Name.
      * 
      */
     private String parameterName;
     /**
-     * @return The Parameter Value.
+     * @return (String) The Parameter Value.
      * 
      */
     private String parameterValue;
     /**
-     * @return Required.
+     * @return (Bool) Required.
      * 
      */
     private Boolean required;
 
     private GetAggregateCompliancePacksPackConfigRuleConfigRuleParameter() {}
     /**
-     * @return The Parameter Name.
+     * @return (String) The Parameter Name.
      * 
      */
     public String parameterName() {
         return this.parameterName;
     }
     /**
-     * @return The Parameter Value.
+     * @return (String) The Parameter Value.
      * 
      */
     public String parameterValue() {
         return this.parameterValue;
     }
     /**
-     * @return Required.
+     * @return (Bool) Required.
      * 
      */
     public Boolean required() {

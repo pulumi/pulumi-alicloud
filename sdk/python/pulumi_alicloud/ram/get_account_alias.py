@@ -41,7 +41,7 @@ class GetAccountAliasResult:
     @pulumi.getter(name="accountAlias")
     def account_alias(self) -> _builtins.str:
         """
-        Alias of the account.
+        (String) Alias of the account.
         """
         return pulumi.get(self, "account_alias")
 

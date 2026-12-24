@@ -137,7 +137,13 @@ export class ServiceCertificate extends pulumi.CustomResource {
      */
     declare public readonly cert: pulumi.Output<string | undefined>;
     /**
-     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+     */
+    declare public /*out*/ readonly certIdentifier: pulumi.Output<string>;
+    /**
+     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     *
+     * > **NOTE:** From version 1.260.1, `certificateName` can be modified.
      */
     declare public readonly certificateName: pulumi.Output<string>;
     /**
@@ -158,7 +164,7 @@ export class ServiceCertificate extends pulumi.CustomResource {
      */
     declare public readonly keyWo: pulumi.Output<string | undefined>;
     /**
-     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      */
     declare public readonly keyWoVersion: pulumi.Output<number | undefined>;
     /**
@@ -204,6 +210,7 @@ export class ServiceCertificate extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as ServiceCertificateState | undefined;
             resourceInputs["cert"] = state?.cert;
+            resourceInputs["certIdentifier"] = state?.certIdentifier;
             resourceInputs["certificateName"] = state?.certificateName;
             resourceInputs["encryptCert"] = state?.encryptCert;
             resourceInputs["encryptPrivateKey"] = state?.encryptPrivateKey;
@@ -231,6 +238,7 @@ export class ServiceCertificate extends pulumi.CustomResource {
             resourceInputs["signCert"] = args?.signCert;
             resourceInputs["signPrivateKey"] = args?.signPrivateKey ? pulumi.secret(args.signPrivateKey) : undefined;
             resourceInputs["tags"] = args?.tags;
+            resourceInputs["certIdentifier"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         const secretOpts = { additionalSecretOutputs: ["encryptPrivateKey", "key", "keyWo", "signPrivateKey"] };
@@ -248,7 +256,13 @@ export interface ServiceCertificateState {
      */
     cert?: pulumi.Input<string | undefined>;
     /**
-     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * (String, Available since v2.3.0) The global certificate identifier in the format of "id+region", e.g. "13781326-cn-hangzhou".
+     */
+    certIdentifier?: pulumi.Input<string | undefined>;
+    /**
+     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     *
+     * > **NOTE:** From version 1.260.1, `certificateName` can be modified.
      */
     certificateName?: pulumi.Input<string | undefined>;
     /**
@@ -269,7 +283,7 @@ export interface ServiceCertificateState {
      */
     keyWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      */
     keyWoVersion?: pulumi.Input<number | undefined>;
     /**
@@ -311,7 +325,9 @@ export interface ServiceCertificateArgs {
      */
     cert?: pulumi.Input<string | undefined>;
     /**
-     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores. **NOTE:** From version 1.260.1, `certificateName` can be modified.
+     * A custom name for the certificate. The name can be up to 64 characters long and can contain any character type, such as letters, numbers, and underscores.
+     *
+     * > **NOTE:** From version 1.260.1, `certificateName` can be modified.
      */
     certificateName?: pulumi.Input<string | undefined>;
     /**
@@ -332,7 +348,7 @@ export interface ServiceCertificateArgs {
      */
     keyWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value.
+     * The version of the write-only private key. The write-only private key is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `keyWo` value. This parameter must be specified together with `keyWo`.
      */
     keyWoVersion?: pulumi.Input<number | undefined>;
     /**

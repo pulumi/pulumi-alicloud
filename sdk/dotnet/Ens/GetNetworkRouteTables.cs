@@ -157,7 +157,9 @@ namespace Pulumi.AliCloud.Ens
     public sealed class GetNetworkRouteTablesArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+        /// The binding type of the routing table. Supported values:
+        /// - `VSwitch`: VSwitch.
+        /// - `Gateway`: Gateway.
         /// </summary>
         [Input("associateType")]
         public string? AssociateType { get; set; }
@@ -187,7 +189,9 @@ namespace Pulumi.AliCloud.Ens
         public string? RouteTableName { get; set; }
 
         /// <summary>
-        /// The type of the routing table. Value: `Custom`, `System`.
+        /// The type of the routing table. Supported values:
+        /// - `Custom`: Custom.
+        /// - `System`: System.
         /// </summary>
         [Input("routeTableType")]
         public string? RouteTableType { get; set; }
@@ -201,7 +205,9 @@ namespace Pulumi.AliCloud.Ens
     public sealed class GetNetworkRouteTablesInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+        /// The binding type of the routing table. Supported values:
+        /// - `VSwitch`: VSwitch.
+        /// - `Gateway`: Gateway.
         /// </summary>
         [Input("associateType")]
         public Input<string>? AssociateType { get; set; }
@@ -231,7 +237,9 @@ namespace Pulumi.AliCloud.Ens
         public Input<string>? RouteTableName { get; set; }
 
         /// <summary>
-        /// The type of the routing table. Value: `Custom`, `System`.
+        /// The type of the routing table. Supported values:
+        /// - `Custom`: Custom.
+        /// - `System`: System.
         /// </summary>
         [Input("routeTableType")]
         public Input<string>? RouteTableType { get; set; }
@@ -247,7 +255,7 @@ namespace Pulumi.AliCloud.Ens
     public sealed class GetNetworkRouteTablesResult
     {
         /// <summary>
-        /// The binding type of the routing table.
+        /// (String) The binding type of the routing table.
         /// </summary>
         public readonly string? AssociateType;
         /// <summary>
@@ -255,32 +263,32 @@ namespace Pulumi.AliCloud.Ens
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of routing table IDs.
+        /// (List) A list of routing table IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of routing table names.
+        /// (List) A list of routing table names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         /// <summary>
-        /// The network ID.
+        /// (String) The network ID.
         /// </summary>
         public readonly string? NetworkId;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the routing table.
+        /// (String) The ID of the routing table.
         /// </summary>
         public readonly string? RouteTableId;
         /// <summary>
-        /// The name of the routing table.
+        /// (String) The name of the routing table.
         /// </summary>
         public readonly string? RouteTableName;
         /// <summary>
-        /// The type of the routing table.
+        /// (String) The type of the routing table.
         /// </summary>
         public readonly string? RouteTableType;
         /// <summary>
-        /// A list of routing tables. Each element contains the following attributes:
+        /// A list of routing tables.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetNetworkRouteTablesTableResult> Tables;
 

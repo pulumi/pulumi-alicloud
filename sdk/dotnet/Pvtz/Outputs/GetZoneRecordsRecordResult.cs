@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetZoneRecordsRecordResult
     {
         /// <summary>
-        /// The ID of the Private Zone Record.
+        /// (String) The ID of the Private Zone Record.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The priority of the MX record.
+        /// (Int) The priority of the MX record.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// The ID of the Record.
+        /// (String) The ID of the Record.
         /// </summary>
         public readonly string RecordId;
         /// <summary>
-        /// The description of the Private Zone Record.
+        /// (String) The description of the Private Zone Record.
         /// </summary>
         public readonly string Remark;
         /// <summary>
-        /// The hostname of the Private Zone Record.
+        /// (String) The hostname of the Private Zone Record.
         /// </summary>
         public readonly string ResourceRecord;
         /// <summary>
-        /// The hostname of the Private Zone Record.
+        /// (String) The hostname of the Private Zone Record.
         /// </summary>
         public readonly string Rr;
         /// <summary>
@@ -44,15 +44,15 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The time to live (TTL) of the Private Zone Record.
+        /// (Int) The time to live (TTL) of the Private Zone Record.
         /// </summary>
         public readonly int Ttl;
         /// <summary>
-        /// The type of the Private Zone Record.
+        /// (String) The type of the Private Zone Record.
         /// </summary>
         public readonly string Type;
         /// <summary>
-        /// The value of the Private Zone Record.
+        /// (String) The value of the Private Zone Record.
         /// </summary>
         public readonly string Value;
 

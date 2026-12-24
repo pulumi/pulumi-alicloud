@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetNamespacesNamespace {
     /**
-     * @return The description of the resource.
+     * @return (String) The description of the resource.
      * 
      */
     private String description;
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     private String namespaceId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String namespaceName;
 
     private GetNamespacesNamespace() {}
     /**
-     * @return The description of the resource.
+     * @return (String) The description of the resource.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the resource.
+     * @return (String) The ID of the resource.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Namespace.
+     * @return (String) The ID of the Namespace.
      * 
      */
     public String namespaceId() {
         return this.namespaceId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String namespaceName() {

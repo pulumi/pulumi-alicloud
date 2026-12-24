@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.161.0+
+        /// &gt; **NOTE:** Available since v1.161.0.
         /// 
         /// ## Example Usage
         /// 
@@ -45,7 +45,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.161.0+
+        /// &gt; **NOTE:** Available since v1.161.0.
         /// 
         /// ## Example Usage
         /// 
@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS User Tenants in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.161.0+
+        /// &gt; **NOTE:** Available since v1.161.0.
         /// 
         /// ## Example Usage
         /// 
@@ -127,7 +127,7 @@ namespace Pulumi.AliCloud.Dms
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the user tenant.
+        /// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -159,7 +159,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// The status of the user tenant.
+        /// The status of the user tenant. Valid values: `ACTIVE`, `IN_ACTIVE`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -179,20 +179,20 @@ namespace Pulumi.AliCloud.Dms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of DMS User Tenant IDs (UID).
+        /// (List) A list of DMS User Tenant IDs (UID).
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of DMS User Tenant names.
+        /// (List) A list of DMS User Tenant names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The status of the user tenant.
+        /// (String) The status of the user tenant.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// A list of DMS User Tenants. Each element contains the following attributes:
+        /// A list of DMS User Tenants.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetUserTenantsTenantResult> Tenants;
 

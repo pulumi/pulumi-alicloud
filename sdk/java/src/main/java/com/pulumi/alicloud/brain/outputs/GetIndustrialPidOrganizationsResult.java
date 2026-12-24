@@ -22,12 +22,12 @@ public final class GetIndustrialPidOrganizationsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Pid Organization names.
+     * @return (List) A list of Pid Organization names.
      * 
      */
     private List<String> names;
     /**
-     * @return A list of Brain Industrial Pid Organizations. Each element contains the following attributes:
+     * @return A list of Brain Industrial Pid Organizations.
      * 
      */
     private List<GetIndustrialPidOrganizationsOrganization> organizations;
@@ -49,14 +49,14 @@ public final class GetIndustrialPidOrganizationsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Pid Organization names.
+     * @return (List) A list of Pid Organization names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return A list of Brain Industrial Pid Organizations. Each element contains the following attributes:
+     * @return A list of Brain Industrial Pid Organizations.
      * 
      */
     public List<GetIndustrialPidOrganizationsOrganization> organizations() {

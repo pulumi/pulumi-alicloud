@@ -137,14 +137,14 @@ public class SiteOriginClientCertificate extends com.pulumi.resources.CustomReso
         return this.certificate;
     }
     /**
-     * The time when the certificate was created.
+     * (String) The time when the certificate was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The time when the certificate was created.
+     * @return (String) The time when the certificate was created.
      * 
      */
     public Output<String> createTime() {
@@ -179,14 +179,14 @@ public class SiteOriginClientCertificate extends com.pulumi.resources.CustomReso
         return this.siteId;
     }
     /**
-     * The certificate ID on ESA.
+     * (String) The certificate ID on ESA.
      * 
      */
     @Export(name="siteOriginClientCertificateId", refs={String.class}, tree="[0]")
     private Output<String> siteOriginClientCertificateId;
 
     /**
-     * @return The certificate ID on ESA.
+     * @return (String) The certificate ID on ESA.
      * 
      */
     public Output<String> siteOriginClientCertificateId() {
@@ -207,14 +207,14 @@ public class SiteOriginClientCertificate extends com.pulumi.resources.CustomReso
         return Codegen.optional(this.siteOriginClientCertificateName);
     }
     /**
-     * The status of the certificate.
+     * (String) The status of the certificate.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the certificate.
+     * @return (String) The status of the certificate.
      * 
      */
     public Output<String> status() {

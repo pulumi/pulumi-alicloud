@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Ros Change Sets of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.105.0+.
+// > **NOTE:** Available since v1.105.0.
 //
 // ## Example Usage
 //
@@ -71,23 +71,28 @@ type GetChangeSetsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
 	StackId string `pulumi:"stackId"`
-	// The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`.
+	// The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getChangeSets.
 type GetChangeSetsResult struct {
+	// (String) The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	ChangeSetName *string `pulumi:"changeSetName"`
 	EnableDetails *bool   `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id         string             `pulumi:"id"`
-	Ids        []string           `pulumi:"ids"`
-	NameRegex  *string            `pulumi:"nameRegex"`
-	Names      []string           `pulumi:"names"`
-	OutputFile *string            `pulumi:"outputFile"`
-	Sets       []GetChangeSetsSet `pulumi:"sets"`
-	StackId    string             `pulumi:"stackId"`
-	Status     *string            `pulumi:"status"`
+	Id        string   `pulumi:"id"`
+	Ids       []string `pulumi:"ids"`
+	NameRegex *string  `pulumi:"nameRegex"`
+	// (List) A list of Change Set names.
+	Names      []string `pulumi:"names"`
+	OutputFile *string  `pulumi:"outputFile"`
+	// A list of Ros Change Sets. Each element contains the following attributes. See `sets` below.
+	Sets []GetChangeSetsSet `pulumi:"sets"`
+	// (String) The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
+	StackId string `pulumi:"stackId"`
+	// (String) The status of the change set.
+	Status *string `pulumi:"status"`
 }
 
 func GetChangeSetsOutput(ctx *pulumi.Context, args GetChangeSetsOutputArgs, opts ...pulumi.InvokeOption) GetChangeSetsResultOutput {
@@ -109,7 +114,7 @@ type GetChangeSetsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
 	StackId pulumi.StringInput `pulumi:"stackId"`
-	// The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`.
+	// The status of the change set. Valid Value: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE` and `DELETE_FAILED`. Valid values: `CREATE_COMPLETE`, `CREATE_FAILED`, `CREATE_IN_PROGRESS`, `CREATE_PENDING`, `DELETE_COMPLETE`, `DELETE_FAILED`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -132,6 +137,7 @@ func (o GetChangeSetsResultOutput) ToGetChangeSetsResultOutputWithContext(ctx co
 	return o
 }
 
+// (String) The name of the change set.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 func (o GetChangeSetsResultOutput) ChangeSetName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChangeSetsResult) *string { return v.ChangeSetName }).(pulumi.StringPtrOutput)
 }
@@ -153,6 +159,7 @@ func (o GetChangeSetsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChangeSetsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
+// (List) A list of Change Set names.
 func (o GetChangeSetsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetChangeSetsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -161,14 +168,17 @@ func (o GetChangeSetsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChangeSetsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// A list of Ros Change Sets. Each element contains the following attributes. See `sets` below.
 func (o GetChangeSetsResultOutput) Sets() GetChangeSetsSetArrayOutput {
 	return o.ApplyT(func(v GetChangeSetsResult) []GetChangeSetsSet { return v.Sets }).(GetChangeSetsSetArrayOutput)
 }
 
+// (String) The ID of the stack for which you want to create the change set. ROS generates the change set by comparing the stack information with the information that you submit, such as a modified template or different inputs.
 func (o GetChangeSetsResultOutput) StackId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetChangeSetsResult) string { return v.StackId }).(pulumi.StringOutput)
 }
 
+// (String) The status of the change set.
 func (o GetChangeSetsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetChangeSetsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

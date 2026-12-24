@@ -27,25 +27,330 @@ import com.pulumi.deployment.InvokeOutputOptions;
 import java.util.concurrent.CompletableFuture;
 
 public final class QuotasFunctions {
+    /**
+     * This data source provides the Quotas Quota Applications of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.117.0.
+     * 
+     * This is an alias of `alicloud.quotas.getQuotaApplications`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.quotas.QuotaApplication;
+     * import com.pulumi.alicloud.quotas.QuotaApplicationArgs;
+     * import com.pulumi.alicloud.quotas.QuotasFunctions;
+     * import com.pulumi.alicloud.quotas.inputs.GetApplicationInfosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultQuotaApplication = new QuotaApplication("defaultQuotaApplication", QuotaApplicationArgs.builder()
+     *             .productCode("vpc")
+     *             .noticeType(3)
+     *             .effectiveTime("2023-05-22T16:00:00Z")
+     *             .expireTime("2024-09-15T00:08:32Z")
+     *             .desireValue(1.0)
+     *             .reason("")
+     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
+     *             .auditMode("Sync")
+     *             .envLanguage("zh")
+     *             .quotaCategory("WhiteListLabel")
+     *             .build());
+     * 
+     *         final var default = QuotasFunctions.getApplicationInfos(GetApplicationInfosArgs.builder()
+     *             .productCode("vpc")
+     *             .enableDetails(true)
+     *             .quotaCategory(defaultQuotaApplication.quotaCategory())
+     *             .ids(defaultQuotaApplication.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetApplicationInfosResult> getApplicationInfos(GetApplicationInfosArgs args) {
         return getApplicationInfos(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Quotas Quota Applications of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.117.0.
+     * 
+     * This is an alias of `alicloud.quotas.getQuotaApplications`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.quotas.QuotaApplication;
+     * import com.pulumi.alicloud.quotas.QuotaApplicationArgs;
+     * import com.pulumi.alicloud.quotas.QuotasFunctions;
+     * import com.pulumi.alicloud.quotas.inputs.GetApplicationInfosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultQuotaApplication = new QuotaApplication("defaultQuotaApplication", QuotaApplicationArgs.builder()
+     *             .productCode("vpc")
+     *             .noticeType(3)
+     *             .effectiveTime("2023-05-22T16:00:00Z")
+     *             .expireTime("2024-09-15T00:08:32Z")
+     *             .desireValue(1.0)
+     *             .reason("")
+     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
+     *             .auditMode("Sync")
+     *             .envLanguage("zh")
+     *             .quotaCategory("WhiteListLabel")
+     *             .build());
+     * 
+     *         final var default = QuotasFunctions.getApplicationInfos(GetApplicationInfosArgs.builder()
+     *             .productCode("vpc")
+     *             .enableDetails(true)
+     *             .quotaCategory(defaultQuotaApplication.quotaCategory())
+     *             .ids(defaultQuotaApplication.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetApplicationInfosResult> getApplicationInfosPlain(GetApplicationInfosPlainArgs args) {
         return getApplicationInfosPlain(args, InvokeOptions.Empty);
     }
+    /**
+     * This data source provides the Quotas Quota Applications of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.117.0.
+     * 
+     * This is an alias of `alicloud.quotas.getQuotaApplications`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.quotas.QuotaApplication;
+     * import com.pulumi.alicloud.quotas.QuotaApplicationArgs;
+     * import com.pulumi.alicloud.quotas.QuotasFunctions;
+     * import com.pulumi.alicloud.quotas.inputs.GetApplicationInfosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultQuotaApplication = new QuotaApplication("defaultQuotaApplication", QuotaApplicationArgs.builder()
+     *             .productCode("vpc")
+     *             .noticeType(3)
+     *             .effectiveTime("2023-05-22T16:00:00Z")
+     *             .expireTime("2024-09-15T00:08:32Z")
+     *             .desireValue(1.0)
+     *             .reason("")
+     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
+     *             .auditMode("Sync")
+     *             .envLanguage("zh")
+     *             .quotaCategory("WhiteListLabel")
+     *             .build());
+     * 
+     *         final var default = QuotasFunctions.getApplicationInfos(GetApplicationInfosArgs.builder()
+     *             .productCode("vpc")
+     *             .enableDetails(true)
+     *             .quotaCategory(defaultQuotaApplication.quotaCategory())
+     *             .ids(defaultQuotaApplication.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetApplicationInfosResult> getApplicationInfos(GetApplicationInfosArgs args, InvokeOptions options) {
         return Deployment.getInstance().invoke("alicloud:quotas/getApplicationInfos:getApplicationInfos", TypeShape.of(GetApplicationInfosResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Quotas Quota Applications of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.117.0.
+     * 
+     * This is an alias of `alicloud.quotas.getQuotaApplications`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.quotas.QuotaApplication;
+     * import com.pulumi.alicloud.quotas.QuotaApplicationArgs;
+     * import com.pulumi.alicloud.quotas.QuotasFunctions;
+     * import com.pulumi.alicloud.quotas.inputs.GetApplicationInfosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultQuotaApplication = new QuotaApplication("defaultQuotaApplication", QuotaApplicationArgs.builder()
+     *             .productCode("vpc")
+     *             .noticeType(3)
+     *             .effectiveTime("2023-05-22T16:00:00Z")
+     *             .expireTime("2024-09-15T00:08:32Z")
+     *             .desireValue(1.0)
+     *             .reason("")
+     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
+     *             .auditMode("Sync")
+     *             .envLanguage("zh")
+     *             .quotaCategory("WhiteListLabel")
+     *             .build());
+     * 
+     *         final var default = QuotasFunctions.getApplicationInfos(GetApplicationInfosArgs.builder()
+     *             .productCode("vpc")
+     *             .enableDetails(true)
+     *             .quotaCategory(defaultQuotaApplication.quotaCategory())
+     *             .ids(defaultQuotaApplication.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static Output<GetApplicationInfosResult> getApplicationInfos(GetApplicationInfosArgs args, InvokeOutputOptions options) {
         return Deployment.getInstance().invoke("alicloud:quotas/getApplicationInfos:getApplicationInfos", TypeShape.of(GetApplicationInfosResult.class), args, Utilities.withVersion(options));
     }
+    /**
+     * This data source provides the Quotas Quota Applications of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.117.0.
+     * 
+     * This is an alias of `alicloud.quotas.getQuotaApplications`.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.quotas.QuotaApplication;
+     * import com.pulumi.alicloud.quotas.QuotaApplicationArgs;
+     * import com.pulumi.alicloud.quotas.QuotasFunctions;
+     * import com.pulumi.alicloud.quotas.inputs.GetApplicationInfosArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         var defaultQuotaApplication = new QuotaApplication("defaultQuotaApplication", QuotaApplicationArgs.builder()
+     *             .productCode("vpc")
+     *             .noticeType(3)
+     *             .effectiveTime("2023-05-22T16:00:00Z")
+     *             .expireTime("2024-09-15T00:08:32Z")
+     *             .desireValue(1.0)
+     *             .reason("")
+     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
+     *             .auditMode("Sync")
+     *             .envLanguage("zh")
+     *             .quotaCategory("WhiteListLabel")
+     *             .build());
+     * 
+     *         final var default = QuotasFunctions.getApplicationInfos(GetApplicationInfosArgs.builder()
+     *             .productCode("vpc")
+     *             .enableDetails(true)
+     *             .quotaCategory(defaultQuotaApplication.quotaCategory())
+     *             .ids(defaultQuotaApplication.id())
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
     public static CompletableFuture<GetApplicationInfosResult> getApplicationInfosPlain(GetApplicationInfosPlainArgs args, InvokeOptions options) {
         return Deployment.getInstance().invokeAsync("alicloud:quotas/getApplicationInfos:getApplicationInfos", TypeShape.of(GetApplicationInfosResult.class), args, Utilities.withVersion(options));
     }
     /**
      * This data source provides the Quotas Quota Alarms of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -91,7 +396,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quota Alarms of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -137,7 +442,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quota Alarms of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -183,7 +488,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quota Alarms of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -229,7 +534,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quota Alarms of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -275,7 +580,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quota Alarms of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -321,7 +626,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quota Alarms of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.116.0+.
+     * &gt; **NOTE:** Available since v1.116.0.
      * 
      * ## Example Usage
      * 
@@ -677,7 +982,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quotas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.115.0+.
+     * &gt; **NOTE:** Available since v1.115.0.
      * 
      * ## Example Usage
      * 
@@ -707,7 +1012,7 @@ public final class QuotasFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = QuotasFunctions.getQuotas(GetQuotasArgs.builder()
      *             .productCode("ecs")
-     *             .nameRegex("专有宿主机总数量上限")
+     *             .nameRegex("Maximum.*")
      *             .build());
      * 
      *         ctx.export("firstQuotasQuotaId", example.quotas()[0].id());
@@ -723,7 +1028,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quotas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.115.0+.
+     * &gt; **NOTE:** Available since v1.115.0.
      * 
      * ## Example Usage
      * 
@@ -753,7 +1058,7 @@ public final class QuotasFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = QuotasFunctions.getQuotas(GetQuotasArgs.builder()
      *             .productCode("ecs")
-     *             .nameRegex("专有宿主机总数量上限")
+     *             .nameRegex("Maximum.*")
      *             .build());
      * 
      *         ctx.export("firstQuotasQuotaId", example.quotas()[0].id());
@@ -769,7 +1074,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quotas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.115.0+.
+     * &gt; **NOTE:** Available since v1.115.0.
      * 
      * ## Example Usage
      * 
@@ -799,7 +1104,7 @@ public final class QuotasFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = QuotasFunctions.getQuotas(GetQuotasArgs.builder()
      *             .productCode("ecs")
-     *             .nameRegex("专有宿主机总数量上限")
+     *             .nameRegex("Maximum.*")
      *             .build());
      * 
      *         ctx.export("firstQuotasQuotaId", example.quotas()[0].id());
@@ -815,7 +1120,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quotas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.115.0+.
+     * &gt; **NOTE:** Available since v1.115.0.
      * 
      * ## Example Usage
      * 
@@ -845,7 +1150,7 @@ public final class QuotasFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = QuotasFunctions.getQuotas(GetQuotasArgs.builder()
      *             .productCode("ecs")
-     *             .nameRegex("专有宿主机总数量上限")
+     *             .nameRegex("Maximum.*")
      *             .build());
      * 
      *         ctx.export("firstQuotasQuotaId", example.quotas()[0].id());
@@ -861,7 +1166,7 @@ public final class QuotasFunctions {
     /**
      * This data source provides the Quotas Quotas of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.115.0+.
+     * &gt; **NOTE:** Available since v1.115.0.
      * 
      * ## Example Usage
      * 
@@ -891,7 +1196,7 @@ public final class QuotasFunctions {
      *     public static void stack(Context ctx) {
      *         final var example = QuotasFunctions.getQuotas(GetQuotasArgs.builder()
      *             .productCode("ecs")
-     *             .nameRegex("专有宿主机总数量上限")
+     *             .nameRegex("Maximum.*")
      *             .build());
      * 
      *         ctx.export("firstQuotasQuotaId", example.quotas()[0].id());
@@ -920,9 +1225,6 @@ public final class QuotasFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
      * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
-     * import com.pulumi.alicloud.quotas.TemplateApplications;
-     * import com.pulumi.alicloud.quotas.TemplateApplicationsArgs;
-     * import com.pulumi.alicloud.quotas.inputs.TemplateApplicationsDimensionArgs;
      * import com.pulumi.alicloud.quotas.QuotasFunctions;
      * import com.pulumi.alicloud.quotas.inputs.GetTemplateApplicationsArgs;
      * import java.util.ArrayList;
@@ -942,38 +1244,13 @@ public final class QuotasFunctions {
      *             .status("CreateSuccess")
      *             .build());
      * 
-     *         var defaultTemplateApplications = new TemplateApplications("defaultTemplateApplications", TemplateApplicationsArgs.builder()
-     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
-     *             .productCode("vpc")
-     *             .quotaCategory("FlowControl")
-     *             .aliyunUids(default_.ids()[0])
-     *             .desireValue(6.0)
-     *             .noticeType(0)
-     *             .envLanguage("zh")
-     *             .reason("example")
-     *             .dimensions(            
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiName")
-     *                     .value("GetProductQuotaDimension")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiVersion")
-     *                     .value("2020-05-10")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("regionId")
-     *                     .value("cn-hangzhou")
-     *                     .build())
-     *             .build());
-     * 
      *         final var defaultGetTemplateApplications = QuotasFunctions.getTemplateApplications(GetTemplateApplicationsArgs.builder()
-     *             .ids(defaultTemplateApplications.id())
      *             .productCode("vpc")
      *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
      *             .quotaCategory("FlowControl")
      *             .build());
      * 
-     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applyValue(_defaultGetTemplateApplications -> _defaultGetTemplateApplications.applications().get(0).id()));
+     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applications()[0].id());
      *     }
      * }
      * }
@@ -999,9 +1276,6 @@ public final class QuotasFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
      * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
-     * import com.pulumi.alicloud.quotas.TemplateApplications;
-     * import com.pulumi.alicloud.quotas.TemplateApplicationsArgs;
-     * import com.pulumi.alicloud.quotas.inputs.TemplateApplicationsDimensionArgs;
      * import com.pulumi.alicloud.quotas.QuotasFunctions;
      * import com.pulumi.alicloud.quotas.inputs.GetTemplateApplicationsArgs;
      * import java.util.ArrayList;
@@ -1021,38 +1295,13 @@ public final class QuotasFunctions {
      *             .status("CreateSuccess")
      *             .build());
      * 
-     *         var defaultTemplateApplications = new TemplateApplications("defaultTemplateApplications", TemplateApplicationsArgs.builder()
-     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
-     *             .productCode("vpc")
-     *             .quotaCategory("FlowControl")
-     *             .aliyunUids(default_.ids()[0])
-     *             .desireValue(6.0)
-     *             .noticeType(0)
-     *             .envLanguage("zh")
-     *             .reason("example")
-     *             .dimensions(            
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiName")
-     *                     .value("GetProductQuotaDimension")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiVersion")
-     *                     .value("2020-05-10")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("regionId")
-     *                     .value("cn-hangzhou")
-     *                     .build())
-     *             .build());
-     * 
      *         final var defaultGetTemplateApplications = QuotasFunctions.getTemplateApplications(GetTemplateApplicationsArgs.builder()
-     *             .ids(defaultTemplateApplications.id())
      *             .productCode("vpc")
      *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
      *             .quotaCategory("FlowControl")
      *             .build());
      * 
-     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applyValue(_defaultGetTemplateApplications -> _defaultGetTemplateApplications.applications().get(0).id()));
+     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applications()[0].id());
      *     }
      * }
      * }
@@ -1078,9 +1327,6 @@ public final class QuotasFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
      * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
-     * import com.pulumi.alicloud.quotas.TemplateApplications;
-     * import com.pulumi.alicloud.quotas.TemplateApplicationsArgs;
-     * import com.pulumi.alicloud.quotas.inputs.TemplateApplicationsDimensionArgs;
      * import com.pulumi.alicloud.quotas.QuotasFunctions;
      * import com.pulumi.alicloud.quotas.inputs.GetTemplateApplicationsArgs;
      * import java.util.ArrayList;
@@ -1100,38 +1346,13 @@ public final class QuotasFunctions {
      *             .status("CreateSuccess")
      *             .build());
      * 
-     *         var defaultTemplateApplications = new TemplateApplications("defaultTemplateApplications", TemplateApplicationsArgs.builder()
-     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
-     *             .productCode("vpc")
-     *             .quotaCategory("FlowControl")
-     *             .aliyunUids(default_.ids()[0])
-     *             .desireValue(6.0)
-     *             .noticeType(0)
-     *             .envLanguage("zh")
-     *             .reason("example")
-     *             .dimensions(            
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiName")
-     *                     .value("GetProductQuotaDimension")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiVersion")
-     *                     .value("2020-05-10")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("regionId")
-     *                     .value("cn-hangzhou")
-     *                     .build())
-     *             .build());
-     * 
      *         final var defaultGetTemplateApplications = QuotasFunctions.getTemplateApplications(GetTemplateApplicationsArgs.builder()
-     *             .ids(defaultTemplateApplications.id())
      *             .productCode("vpc")
      *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
      *             .quotaCategory("FlowControl")
      *             .build());
      * 
-     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applyValue(_defaultGetTemplateApplications -> _defaultGetTemplateApplications.applications().get(0).id()));
+     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applications()[0].id());
      *     }
      * }
      * }
@@ -1157,9 +1378,6 @@ public final class QuotasFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
      * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
-     * import com.pulumi.alicloud.quotas.TemplateApplications;
-     * import com.pulumi.alicloud.quotas.TemplateApplicationsArgs;
-     * import com.pulumi.alicloud.quotas.inputs.TemplateApplicationsDimensionArgs;
      * import com.pulumi.alicloud.quotas.QuotasFunctions;
      * import com.pulumi.alicloud.quotas.inputs.GetTemplateApplicationsArgs;
      * import java.util.ArrayList;
@@ -1179,38 +1397,13 @@ public final class QuotasFunctions {
      *             .status("CreateSuccess")
      *             .build());
      * 
-     *         var defaultTemplateApplications = new TemplateApplications("defaultTemplateApplications", TemplateApplicationsArgs.builder()
-     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
-     *             .productCode("vpc")
-     *             .quotaCategory("FlowControl")
-     *             .aliyunUids(default_.ids()[0])
-     *             .desireValue(6.0)
-     *             .noticeType(0)
-     *             .envLanguage("zh")
-     *             .reason("example")
-     *             .dimensions(            
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiName")
-     *                     .value("GetProductQuotaDimension")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiVersion")
-     *                     .value("2020-05-10")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("regionId")
-     *                     .value("cn-hangzhou")
-     *                     .build())
-     *             .build());
-     * 
      *         final var defaultGetTemplateApplications = QuotasFunctions.getTemplateApplications(GetTemplateApplicationsArgs.builder()
-     *             .ids(defaultTemplateApplications.id())
      *             .productCode("vpc")
      *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
      *             .quotaCategory("FlowControl")
      *             .build());
      * 
-     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applyValue(_defaultGetTemplateApplications -> _defaultGetTemplateApplications.applications().get(0).id()));
+     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applications()[0].id());
      *     }
      * }
      * }
@@ -1236,9 +1429,6 @@ public final class QuotasFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
      * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
-     * import com.pulumi.alicloud.quotas.TemplateApplications;
-     * import com.pulumi.alicloud.quotas.TemplateApplicationsArgs;
-     * import com.pulumi.alicloud.quotas.inputs.TemplateApplicationsDimensionArgs;
      * import com.pulumi.alicloud.quotas.QuotasFunctions;
      * import com.pulumi.alicloud.quotas.inputs.GetTemplateApplicationsArgs;
      * import java.util.ArrayList;
@@ -1258,38 +1448,13 @@ public final class QuotasFunctions {
      *             .status("CreateSuccess")
      *             .build());
      * 
-     *         var defaultTemplateApplications = new TemplateApplications("defaultTemplateApplications", TemplateApplicationsArgs.builder()
-     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
-     *             .productCode("vpc")
-     *             .quotaCategory("FlowControl")
-     *             .aliyunUids(default_.ids()[0])
-     *             .desireValue(6.0)
-     *             .noticeType(0)
-     *             .envLanguage("zh")
-     *             .reason("example")
-     *             .dimensions(            
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiName")
-     *                     .value("GetProductQuotaDimension")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiVersion")
-     *                     .value("2020-05-10")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("regionId")
-     *                     .value("cn-hangzhou")
-     *                     .build())
-     *             .build());
-     * 
      *         final var defaultGetTemplateApplications = QuotasFunctions.getTemplateApplications(GetTemplateApplicationsArgs.builder()
-     *             .ids(defaultTemplateApplications.id())
      *             .productCode("vpc")
      *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
      *             .quotaCategory("FlowControl")
      *             .build());
      * 
-     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applyValue(_defaultGetTemplateApplications -> _defaultGetTemplateApplications.applications().get(0).id()));
+     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applications()[0].id());
      *     }
      * }
      * }
@@ -1315,9 +1480,6 @@ public final class QuotasFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
      * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
-     * import com.pulumi.alicloud.quotas.TemplateApplications;
-     * import com.pulumi.alicloud.quotas.TemplateApplicationsArgs;
-     * import com.pulumi.alicloud.quotas.inputs.TemplateApplicationsDimensionArgs;
      * import com.pulumi.alicloud.quotas.QuotasFunctions;
      * import com.pulumi.alicloud.quotas.inputs.GetTemplateApplicationsArgs;
      * import java.util.ArrayList;
@@ -1337,38 +1499,13 @@ public final class QuotasFunctions {
      *             .status("CreateSuccess")
      *             .build());
      * 
-     *         var defaultTemplateApplications = new TemplateApplications("defaultTemplateApplications", TemplateApplicationsArgs.builder()
-     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
-     *             .productCode("vpc")
-     *             .quotaCategory("FlowControl")
-     *             .aliyunUids(default_.ids()[0])
-     *             .desireValue(6.0)
-     *             .noticeType(0)
-     *             .envLanguage("zh")
-     *             .reason("example")
-     *             .dimensions(            
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiName")
-     *                     .value("GetProductQuotaDimension")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiVersion")
-     *                     .value("2020-05-10")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("regionId")
-     *                     .value("cn-hangzhou")
-     *                     .build())
-     *             .build());
-     * 
      *         final var defaultGetTemplateApplications = QuotasFunctions.getTemplateApplications(GetTemplateApplicationsArgs.builder()
-     *             .ids(defaultTemplateApplications.id())
      *             .productCode("vpc")
      *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
      *             .quotaCategory("FlowControl")
      *             .build());
      * 
-     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applyValue(_defaultGetTemplateApplications -> _defaultGetTemplateApplications.applications().get(0).id()));
+     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applications()[0].id());
      *     }
      * }
      * }
@@ -1394,9 +1531,6 @@ public final class QuotasFunctions {
      * import com.pulumi.core.Output;
      * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
      * import com.pulumi.alicloud.resourcemanager.inputs.GetAccountsArgs;
-     * import com.pulumi.alicloud.quotas.TemplateApplications;
-     * import com.pulumi.alicloud.quotas.TemplateApplicationsArgs;
-     * import com.pulumi.alicloud.quotas.inputs.TemplateApplicationsDimensionArgs;
      * import com.pulumi.alicloud.quotas.QuotasFunctions;
      * import com.pulumi.alicloud.quotas.inputs.GetTemplateApplicationsArgs;
      * import java.util.ArrayList;
@@ -1416,38 +1550,13 @@ public final class QuotasFunctions {
      *             .status("CreateSuccess")
      *             .build());
      * 
-     *         var defaultTemplateApplications = new TemplateApplications("defaultTemplateApplications", TemplateApplicationsArgs.builder()
-     *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
-     *             .productCode("vpc")
-     *             .quotaCategory("FlowControl")
-     *             .aliyunUids(default_.ids()[0])
-     *             .desireValue(6.0)
-     *             .noticeType(0)
-     *             .envLanguage("zh")
-     *             .reason("example")
-     *             .dimensions(            
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiName")
-     *                     .value("GetProductQuotaDimension")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("apiVersion")
-     *                     .value("2020-05-10")
-     *                     .build(),
-     *                 TemplateApplicationsDimensionArgs.builder()
-     *                     .key("regionId")
-     *                     .value("cn-hangzhou")
-     *                     .build())
-     *             .build());
-     * 
      *         final var defaultGetTemplateApplications = QuotasFunctions.getTemplateApplications(GetTemplateApplicationsArgs.builder()
-     *             .ids(defaultTemplateApplications.id())
      *             .productCode("vpc")
      *             .quotaActionCode("vpc_whitelist/ha_vip_whitelist")
      *             .quotaCategory("FlowControl")
      *             .build());
      * 
-     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applyValue(_defaultGetTemplateApplications -> _defaultGetTemplateApplications.applications().get(0).id()));
+     *         ctx.export("alicloudQuotasTemplateApplicationsExampleId", defaultGetTemplateApplications.applications()[0].id());
      *     }
      * }
      * }

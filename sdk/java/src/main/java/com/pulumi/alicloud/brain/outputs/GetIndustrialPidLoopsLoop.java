@@ -12,24 +12,32 @@ import java.util.Objects;
 @CustomType
 public final class GetIndustrialPidLoopsLoop {
     /**
-     * @return The ID of the Pid Loop.
+     * @return (String) The ID of the Pid Loop.
      * 
      */
     private String id;
+    /**
+     * @return (String) The configuration of Pid Loop.
+     * 
+     */
     private String pidLoopConfiguration;
     /**
-     * @return The dcs type of Pid Loop.
+     * @return (String) The dcs type of Pid Loop.
      * 
      */
     private String pidLoopDcsType;
+    /**
+     * @return (String) The description of Pid Loop.
+     * 
+     */
     private String pidLoopDesc;
     /**
-     * @return The ID of the Pid Loop.
+     * @return (String) The ID of the Pid Loop.
      * 
      */
     private String pidLoopId;
     /**
-     * @return Whether is crucial Pid Loop.
+     * @return (Bool) Whether is crucial Pid Loop.
      * 
      */
     private Boolean pidLoopIsCrucial;
@@ -39,7 +47,7 @@ public final class GetIndustrialPidLoopsLoop {
      */
     private String pidLoopName;
     /**
-     * @return The type of Pid Loop.
+     * @return (String) The type of Pid Loop.
      * 
      */
     private String pidLoopType;
@@ -49,41 +57,49 @@ public final class GetIndustrialPidLoopsLoop {
      */
     private String pidProjectId;
     /**
-     * @return The status of Pid Loop.
+     * @return The status of Pid Loop. Valid values: `0`, `1`.
      * 
      */
     private String status;
 
     private GetIndustrialPidLoopsLoop() {}
     /**
-     * @return The ID of the Pid Loop.
+     * @return (String) The ID of the Pid Loop.
      * 
      */
     public String id() {
         return this.id;
     }
+    /**
+     * @return (String) The configuration of Pid Loop.
+     * 
+     */
     public String pidLoopConfiguration() {
         return this.pidLoopConfiguration;
     }
     /**
-     * @return The dcs type of Pid Loop.
+     * @return (String) The dcs type of Pid Loop.
      * 
      */
     public String pidLoopDcsType() {
         return this.pidLoopDcsType;
     }
+    /**
+     * @return (String) The description of Pid Loop.
+     * 
+     */
     public String pidLoopDesc() {
         return this.pidLoopDesc;
     }
     /**
-     * @return The ID of the Pid Loop.
+     * @return (String) The ID of the Pid Loop.
      * 
      */
     public String pidLoopId() {
         return this.pidLoopId;
     }
     /**
-     * @return Whether is crucial Pid Loop.
+     * @return (Bool) Whether is crucial Pid Loop.
      * 
      */
     public Boolean pidLoopIsCrucial() {
@@ -97,7 +113,7 @@ public final class GetIndustrialPidLoopsLoop {
         return this.pidLoopName;
     }
     /**
-     * @return The type of Pid Loop.
+     * @return (String) The type of Pid Loop.
      * 
      */
     public String pidLoopType() {
@@ -111,7 +127,7 @@ public final class GetIndustrialPidLoopsLoop {
         return this.pidProjectId;
     }
     /**
-     * @return The status of Pid Loop.
+     * @return The status of Pid Loop. Valid values: `0`, `1`.
      * 
      */
     public String status() {

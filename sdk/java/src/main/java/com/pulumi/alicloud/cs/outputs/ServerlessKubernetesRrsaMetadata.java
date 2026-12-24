@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServerlessKubernetesRrsaMetadata {
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     private @Nullable Boolean enabled;
     /**
-     * @return The arn of OIDC provider that was registered in RAM.
+     * @return (String) The arn of OIDC provider that was registered in RAM.
      * 
      */
     private @Nullable String ramOidcProviderArn;
     /**
-     * @return The name of OIDC Provider that was registered in RAM.
+     * @return (String) The name of OIDC Provider that was registered in RAM.
      * 
      */
     private @Nullable String ramOidcProviderName;
     /**
-     * @return The issuer URL of RRSA OIDC Token.
+     * @return (String) The issuer URL of RRSA OIDC Token.
      * 
      */
     private @Nullable String rrsaOidcIssuerUrl;
 
     private ServerlessKubernetesRrsaMetadata() {}
     /**
-     * @return Whether the RRSA feature has been enabled.
+     * @return (Bool) Whether the RRSA feature has been enabled.
      * 
      */
     public Optional<Boolean> enabled() {
         return Optional.ofNullable(this.enabled);
     }
     /**
-     * @return The arn of OIDC provider that was registered in RAM.
+     * @return (String) The arn of OIDC provider that was registered in RAM.
      * 
      */
     public Optional<String> ramOidcProviderArn() {
         return Optional.ofNullable(this.ramOidcProviderArn);
     }
     /**
-     * @return The name of OIDC Provider that was registered in RAM.
+     * @return (String) The name of OIDC Provider that was registered in RAM.
      * 
      */
     public Optional<String> ramOidcProviderName() {
         return Optional.ofNullable(this.ramOidcProviderName);
     }
     /**
-     * @return The issuer URL of RRSA OIDC Token.
+     * @return (String) The issuer URL of RRSA OIDC Token.
      * 
      */
     public Optional<String> rrsaOidcIssuerUrl() {

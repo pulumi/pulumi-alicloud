@@ -23,11 +23,11 @@ func GetAccountId(ctx *pulumi.Context) string {
 func GetAccountType(ctx *pulumi.Context) string {
 	return config.Get(ctx, "alicloud:accountType")
 }
-func GetAssumeRole(ctx *pulumi.Context) string {
-	return config.Get(ctx, "alicloud:assumeRole")
-}
 func GetAssumeRoleWithOidc(ctx *pulumi.Context) string {
 	return config.Get(ctx, "alicloud:assumeRoleWithOidc")
+}
+func GetAssumeRoles(ctx *pulumi.Context) string {
+	return config.Get(ctx, "alicloud:assumeRoles")
 }
 
 // The maximum timeout of the client connection server.

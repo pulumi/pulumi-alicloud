@@ -42,15 +42,15 @@ import (
 //				return err
 //			}
 //			example, err := log.NewProject(ctx, "example", &log.ProjectArgs{
-//				Name:        pulumi.Sprintf("terraform-example-%v", _default.Result),
+//				ProjectName: pulumi.Sprintf("terraform-example-%v", _default.Result),
 //				Description: pulumi.String("terraform-example"),
 //			})
 //			if err != nil {
 //				return err
 //			}
 //			_, err = log.NewStore(ctx, "example", &log.StoreArgs{
-//				Project:            example.Name,
-//				Name:               pulumi.String("example-store"),
+//				ProjectName:        example.ProjectName,
+//				LogstoreName:       pulumi.String("example-store"),
 //				ShardCount:         pulumi.Int(3),
 //				AutoSplit:          pulumi.Bool(true),
 //				MaxSplitShardCount: pulumi.Int(60),
@@ -191,17 +191,17 @@ import (
 type Store struct {
 	pulumi.CustomResourceState
 
-	// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+	// Whether to append the log receive time and client IP address to logs. Defaults to `true`.
 	AppendMeta pulumi.BoolPtrOutput `pulumi:"appendMeta"`
 	// Determines whether to automatically split a shard. Default to `false`.
 	AutoSplit pulumi.BoolPtrOutput `pulumi:"autoSplit"`
-	// Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+	// (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
 	CreateTime pulumi.IntOutput `pulumi:"createTime"`
 	// Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
 	EnableWebTracking pulumi.BoolPtrOutput `pulumi:"enableWebTracking"`
-	// Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+	// Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
 	EncryptConf StoreEncryptConfOutput `pulumi:"encryptConf"`
-	// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+	// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
 	HotTtl pulumi.IntPtrOutput `pulumi:"hotTtl"`
 	// Low frequency storage time
 	InfrequentAccessTtl pulumi.IntPtrOutput `pulumi:"infrequentAccessTtl"`
@@ -213,19 +213,19 @@ type Store struct {
 	MeteringMode pulumi.StringOutput `pulumi:"meteringMode"`
 	// The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
 	Mode pulumi.StringOutput `pulumi:"mode"`
-	// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+	// . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.
 	Name pulumi.StringOutput `pulumi:"name"`
-	// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+	// . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.
 	Project pulumi.StringOutput `pulumi:"project"`
 	// The project name to the log store belongs. You need to specify one of the attributes: `projectName`, `project`.
 	ProjectName pulumi.StringOutput `pulumi:"projectName"`
-	// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+	// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
 	RetentionPeriod pulumi.IntPtrOutput `pulumi:"retentionPeriod"`
-	// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+	// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
 	ShardCount pulumi.IntPtrOutput `pulumi:"shardCount"`
 	// The shard attribute.
 	Shards StoreShardArrayOutput `pulumi:"shards"`
@@ -265,17 +265,17 @@ func GetStore(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Store resources.
 type storeState struct {
-	// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+	// Whether to append the log receive time and client IP address to logs. Defaults to `true`.
 	AppendMeta *bool `pulumi:"appendMeta"`
 	// Determines whether to automatically split a shard. Default to `false`.
 	AutoSplit *bool `pulumi:"autoSplit"`
-	// Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+	// (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
 	CreateTime *int `pulumi:"createTime"`
 	// Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
 	EnableWebTracking *bool `pulumi:"enableWebTracking"`
-	// Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+	// Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
 	EncryptConf *StoreEncryptConf `pulumi:"encryptConf"`
-	// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+	// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
 	HotTtl *int `pulumi:"hotTtl"`
 	// Low frequency storage time
 	InfrequentAccessTtl *int `pulumi:"infrequentAccessTtl"`
@@ -287,19 +287,19 @@ type storeState struct {
 	MeteringMode *string `pulumi:"meteringMode"`
 	// The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
 	Mode *string `pulumi:"mode"`
-	// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+	// . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.
 	Name *string `pulumi:"name"`
-	// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+	// . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.
 	Project *string `pulumi:"project"`
 	// The project name to the log store belongs. You need to specify one of the attributes: `projectName`, `project`.
 	ProjectName *string `pulumi:"projectName"`
-	// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+	// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
 	RetentionPeriod *int `pulumi:"retentionPeriod"`
-	// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+	// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
 	ShardCount *int `pulumi:"shardCount"`
 	// The shard attribute.
 	Shards []StoreShard `pulumi:"shards"`
@@ -310,17 +310,17 @@ type storeState struct {
 }
 
 type StoreState struct {
-	// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+	// Whether to append the log receive time and client IP address to logs. Defaults to `true`.
 	AppendMeta pulumi.BoolPtrInput
 	// Determines whether to automatically split a shard. Default to `false`.
 	AutoSplit pulumi.BoolPtrInput
-	// Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+	// (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
 	CreateTime pulumi.IntPtrInput
 	// Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
 	EnableWebTracking pulumi.BoolPtrInput
-	// Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+	// Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
 	EncryptConf StoreEncryptConfPtrInput
-	// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+	// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
 	HotTtl pulumi.IntPtrInput
 	// Low frequency storage time
 	InfrequentAccessTtl pulumi.IntPtrInput
@@ -332,19 +332,19 @@ type StoreState struct {
 	MeteringMode pulumi.StringPtrInput
 	// The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
 	Mode pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+	// . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.
 	Name pulumi.StringPtrInput
-	// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+	// . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.
 	Project pulumi.StringPtrInput
 	// The project name to the log store belongs. You need to specify one of the attributes: `projectName`, `project`.
 	ProjectName pulumi.StringPtrInput
-	// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+	// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
 	RetentionPeriod pulumi.IntPtrInput
-	// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+	// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
 	ShardCount pulumi.IntPtrInput
 	// The shard attribute.
 	Shards StoreShardArrayInput
@@ -365,15 +365,15 @@ func StoreExists(ctx *pulumi.Context,
 }
 
 type storeArgs struct {
-	// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+	// Whether to append the log receive time and client IP address to logs. Defaults to `true`.
 	AppendMeta *bool `pulumi:"appendMeta"`
 	// Determines whether to automatically split a shard. Default to `false`.
 	AutoSplit *bool `pulumi:"autoSplit"`
 	// Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
 	EnableWebTracking *bool `pulumi:"enableWebTracking"`
-	// Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+	// Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
 	EncryptConf *StoreEncryptConf `pulumi:"encryptConf"`
-	// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+	// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
 	HotTtl *int `pulumi:"hotTtl"`
 	// Low frequency storage time
 	InfrequentAccessTtl *int `pulumi:"infrequentAccessTtl"`
@@ -385,19 +385,19 @@ type storeArgs struct {
 	MeteringMode *string `pulumi:"meteringMode"`
 	// The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
 	Mode *string `pulumi:"mode"`
-	// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+	// . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.
 	Name *string `pulumi:"name"`
-	// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+	// . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.
 	Project *string `pulumi:"project"`
 	// The project name to the log store belongs. You need to specify one of the attributes: `projectName`, `project`.
 	ProjectName *string `pulumi:"projectName"`
-	// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+	// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
 	RetentionPeriod *int `pulumi:"retentionPeriod"`
-	// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+	// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
 	ShardCount *int `pulumi:"shardCount"`
 	// Determines whether store type is metric. `Metrics` means metric store, empty means log store.
 	//
@@ -407,15 +407,15 @@ type storeArgs struct {
 
 // The set of arguments for constructing a Store resource.
 type StoreArgs struct {
-	// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+	// Whether to append the log receive time and client IP address to logs. Defaults to `true`.
 	AppendMeta pulumi.BoolPtrInput
 	// Determines whether to automatically split a shard. Default to `false`.
 	AutoSplit pulumi.BoolPtrInput
 	// Whether open webtracking. webtracking network tracing, support the collection of HTML log, H5, Ios and android platforms.
 	EnableWebTracking pulumi.BoolPtrInput
-	// Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+	// Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
 	EncryptConf StoreEncryptConfPtrInput
-	// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+	// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
 	HotTtl pulumi.IntPtrInput
 	// Low frequency storage time
 	InfrequentAccessTtl pulumi.IntPtrInput
@@ -427,19 +427,19 @@ type StoreArgs struct {
 	MeteringMode pulumi.StringPtrInput
 	// The mode of storage. Default to `standard`, must be `standard` or `query`, `lite`.
 	Mode pulumi.StringPtrInput
-	// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+	// . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
 	//
 	// Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.
 	Name pulumi.StringPtrInput
-	// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+	// . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
 	//
 	// Deprecated: Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.
 	Project pulumi.StringPtrInput
 	// The project name to the log store belongs. You need to specify one of the attributes: `projectName`, `project`.
 	ProjectName pulumi.StringPtrInput
-	// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+	// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
 	RetentionPeriod pulumi.IntPtrInput
-	// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+	// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
 	ShardCount pulumi.IntPtrInput
 	// Determines whether store type is metric. `Metrics` means metric store, empty means log store.
 	//
@@ -534,7 +534,7 @@ func (o StoreOutput) ToStoreOutputWithContext(ctx context.Context) StoreOutput {
 	return o
 }
 
-// Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+// Whether to append the log receive time and client IP address to logs. Defaults to `true`.
 func (o StoreOutput) AppendMeta() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Store) pulumi.BoolPtrOutput { return v.AppendMeta }).(pulumi.BoolPtrOutput)
 }
@@ -544,7 +544,7 @@ func (o StoreOutput) AutoSplit() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Store) pulumi.BoolPtrOutput { return v.AutoSplit }).(pulumi.BoolPtrOutput)
 }
 
-// Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+// (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
 func (o StoreOutput) CreateTime() pulumi.IntOutput {
 	return o.ApplyT(func(v *Store) pulumi.IntOutput { return v.CreateTime }).(pulumi.IntOutput)
 }
@@ -554,12 +554,12 @@ func (o StoreOutput) EnableWebTracking() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Store) pulumi.BoolPtrOutput { return v.EnableWebTracking }).(pulumi.BoolPtrOutput)
 }
 
-// Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+// Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
 func (o StoreOutput) EncryptConf() StoreEncryptConfOutput {
 	return o.ApplyT(func(v *Store) StoreEncryptConfOutput { return v.EncryptConf }).(StoreEncryptConfOutput)
 }
 
-// The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+// The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
 func (o StoreOutput) HotTtl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Store) pulumi.IntPtrOutput { return v.HotTtl }).(pulumi.IntPtrOutput)
 }
@@ -589,14 +589,14 @@ func (o StoreOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v *Store) pulumi.StringOutput { return v.Mode }).(pulumi.StringOutput)
 }
 
-// . Field 'name' has been deprecated from provider version 1.215.0. New field 'logstore_name' instead.
+// . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
 //
 // Deprecated: Field 'name' has been deprecated since provider version 1.215.0. New field 'logstore_name' instead.
 func (o StoreOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v *Store) pulumi.StringOutput { return v.Name }).(pulumi.StringOutput)
 }
 
-// . Field 'project' has been deprecated from provider version 1.215.0. New field 'project_name' instead.
+// . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
 //
 // Deprecated: Field 'project' has been deprecated since provider version 1.215.0. New field 'project_name' instead.
 func (o StoreOutput) Project() pulumi.StringOutput {
@@ -608,12 +608,12 @@ func (o StoreOutput) ProjectName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Store) pulumi.StringOutput { return v.ProjectName }).(pulumi.StringOutput)
 }
 
-// The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+// The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
 func (o StoreOutput) RetentionPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Store) pulumi.IntPtrOutput { return v.RetentionPeriod }).(pulumi.IntPtrOutput)
 }
 
-// The number of shards in this log store. Default to 2. You can modify it by "Split" or "Merge" operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+// The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
 func (o StoreOutput) ShardCount() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Store) pulumi.IntPtrOutput { return v.ShardCount }).(pulumi.IntPtrOutput)
 }

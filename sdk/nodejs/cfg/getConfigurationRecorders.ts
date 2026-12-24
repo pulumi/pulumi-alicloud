@@ -49,7 +49,7 @@ export interface GetConfigurationRecordersResult {
     readonly id: string;
     readonly outputFile?: string;
     /**
-     * A list of Config Configuration Recorders. Each element contains the following attributes:
+     * A list of Config Configuration Recorders.
      */
     readonly recorders: outputs.cfg.GetConfigurationRecordersRecorder[];
 }

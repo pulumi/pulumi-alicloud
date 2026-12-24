@@ -14,38 +14,43 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetCertificatesCertificate struct {
-	// The cert is buy from aliyun or not.
-	BuyInAliyun     bool   `pulumi:"buyInAliyun"`
-	Cert            string `pulumi:"cert"`
-	CertId          string `pulumi:"certId"`
+	// (Bool) Whether the certificate was purchased from Aliyun.
+	BuyInAliyun bool `pulumi:"buyInAliyun"`
+	// (String) The Cert of the certificate.
+	Cert string `pulumi:"cert"`
+	// (String) The ID of the certificate.
+	CertId string `pulumi:"certId"`
+	// (String) The name of the certificate.
 	CertificateName string `pulumi:"certificateName"`
-	// The cert's city.
+	// (String) The city in which the organization is located.
 	City string `pulumi:"city"`
-	// The cert's common name.
+	// (String) The parent domain name of the certificate.
 	Common string `pulumi:"common"`
-	// The cert's country.
+	// (String) The code of the country in which the organization is located.
 	Country string `pulumi:"country"`
-	// The cert's not valid after time.
+	// (String) The time at which the certificate expires.
 	EndDate string `pulumi:"endDate"`
-	// The cert is expired or not.
-	Expired     bool   `pulumi:"expired"`
+	// (Bool) Whether the certificate has expired.
+	Expired bool `pulumi:"expired"`
+	// (String) The fingerprint of the certificate.
 	Fingerprint string `pulumi:"fingerprint"`
-	// The cert's id.
+	// (String) The ID of the Ssl Certificates Service Certificate.
 	Id string `pulumi:"id"`
-	// The cert's .
+	// (String) The issuer of the certificate.
 	Issuer string `pulumi:"issuer"`
-	Key    string `pulumi:"key"`
-	// The cert's name.
+	// (String) The Key of the certificate.
+	Key string `pulumi:"key"`
+	// (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
 	Name string `pulumi:"name"`
-	// The cert's organization.
+	// (String) The name of the organization that is associated with the certificate.
 	OrgName string `pulumi:"orgName"`
-	// The cert's province.
+	// (String) The province or autonomous region in which the organization is located.
 	Province string `pulumi:"province"`
-	// The cert's subject alternative name.
+	// (String) All domain names that are bound to the certificate.
 	Sans string `pulumi:"sans"`
-	// The cert's not valid before time.
+	// (String) The time at which the certificate starts to take effect.
 	StartDate string `pulumi:"startDate"`
 }
 
@@ -61,38 +66,43 @@ type GetCertificatesCertificateInput interface {
 }
 
 type GetCertificatesCertificateArgs struct {
-	// The cert is buy from aliyun or not.
-	BuyInAliyun     pulumi.BoolInput   `pulumi:"buyInAliyun"`
-	Cert            pulumi.StringInput `pulumi:"cert"`
-	CertId          pulumi.StringInput `pulumi:"certId"`
+	// (Bool) Whether the certificate was purchased from Aliyun.
+	BuyInAliyun pulumi.BoolInput `pulumi:"buyInAliyun"`
+	// (String) The Cert of the certificate.
+	Cert pulumi.StringInput `pulumi:"cert"`
+	// (String) The ID of the certificate.
+	CertId pulumi.StringInput `pulumi:"certId"`
+	// (String) The name of the certificate.
 	CertificateName pulumi.StringInput `pulumi:"certificateName"`
-	// The cert's city.
+	// (String) The city in which the organization is located.
 	City pulumi.StringInput `pulumi:"city"`
-	// The cert's common name.
+	// (String) The parent domain name of the certificate.
 	Common pulumi.StringInput `pulumi:"common"`
-	// The cert's country.
+	// (String) The code of the country in which the organization is located.
 	Country pulumi.StringInput `pulumi:"country"`
-	// The cert's not valid after time.
+	// (String) The time at which the certificate expires.
 	EndDate pulumi.StringInput `pulumi:"endDate"`
-	// The cert is expired or not.
-	Expired     pulumi.BoolInput   `pulumi:"expired"`
+	// (Bool) Whether the certificate has expired.
+	Expired pulumi.BoolInput `pulumi:"expired"`
+	// (String) The fingerprint of the certificate.
 	Fingerprint pulumi.StringInput `pulumi:"fingerprint"`
-	// The cert's id.
+	// (String) The ID of the Ssl Certificates Service Certificate.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The cert's .
+	// (String) The issuer of the certificate.
 	Issuer pulumi.StringInput `pulumi:"issuer"`
-	Key    pulumi.StringInput `pulumi:"key"`
-	// The cert's name.
+	// (String) The Key of the certificate.
+	Key pulumi.StringInput `pulumi:"key"`
+	// (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The cert's organization.
+	// (String) The name of the organization that is associated with the certificate.
 	OrgName pulumi.StringInput `pulumi:"orgName"`
-	// The cert's province.
+	// (String) The province or autonomous region in which the organization is located.
 	Province pulumi.StringInput `pulumi:"province"`
-	// The cert's subject alternative name.
+	// (String) All domain names that are bound to the certificate.
 	Sans pulumi.StringInput `pulumi:"sans"`
-	// The cert's not valid before time.
+	// (String) The time at which the certificate starts to take effect.
 	StartDate pulumi.StringInput `pulumi:"startDate"`
 }
 
@@ -147,89 +157,94 @@ func (o GetCertificatesCertificateOutput) ToGetCertificatesCertificateOutputWith
 	return o
 }
 
-// The cert is buy from aliyun or not.
+// (Bool) Whether the certificate was purchased from Aliyun.
 func (o GetCertificatesCertificateOutput) BuyInAliyun() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) bool { return v.BuyInAliyun }).(pulumi.BoolOutput)
 }
 
+// (String) The Cert of the certificate.
 func (o GetCertificatesCertificateOutput) Cert() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Cert }).(pulumi.StringOutput)
 }
 
+// (String) The ID of the certificate.
 func (o GetCertificatesCertificateOutput) CertId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.CertId }).(pulumi.StringOutput)
 }
 
+// (String) The name of the certificate.
 func (o GetCertificatesCertificateOutput) CertificateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.CertificateName }).(pulumi.StringOutput)
 }
 
-// The cert's city.
+// (String) The city in which the organization is located.
 func (o GetCertificatesCertificateOutput) City() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.City }).(pulumi.StringOutput)
 }
 
-// The cert's common name.
+// (String) The parent domain name of the certificate.
 func (o GetCertificatesCertificateOutput) Common() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Common }).(pulumi.StringOutput)
 }
 
-// The cert's country.
+// (String) The code of the country in which the organization is located.
 func (o GetCertificatesCertificateOutput) Country() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Country }).(pulumi.StringOutput)
 }
 
-// The cert's not valid after time.
+// (String) The time at which the certificate expires.
 func (o GetCertificatesCertificateOutput) EndDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.EndDate }).(pulumi.StringOutput)
 }
 
-// The cert is expired or not.
+// (Bool) Whether the certificate has expired.
 func (o GetCertificatesCertificateOutput) Expired() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) bool { return v.Expired }).(pulumi.BoolOutput)
 }
 
+// (String) The fingerprint of the certificate.
 func (o GetCertificatesCertificateOutput) Fingerprint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Fingerprint }).(pulumi.StringOutput)
 }
 
-// The cert's id.
+// (String) The ID of the Ssl Certificates Service Certificate.
 func (o GetCertificatesCertificateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The cert's .
+// (String) The issuer of the certificate.
 func (o GetCertificatesCertificateOutput) Issuer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Issuer }).(pulumi.StringOutput)
 }
 
+// (String) The Key of the certificate.
 func (o GetCertificatesCertificateOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// The cert's name.
+// (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
 //
 // Deprecated: Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
 func (o GetCertificatesCertificateOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The cert's organization.
+// (String) The name of the organization that is associated with the certificate.
 func (o GetCertificatesCertificateOutput) OrgName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.OrgName }).(pulumi.StringOutput)
 }
 
-// The cert's province.
+// (String) The province or autonomous region in which the organization is located.
 func (o GetCertificatesCertificateOutput) Province() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Province }).(pulumi.StringOutput)
 }
 
-// The cert's subject alternative name.
+// (String) All domain names that are bound to the certificate.
 func (o GetCertificatesCertificateOutput) Sans() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.Sans }).(pulumi.StringOutput)
 }
 
-// The cert's not valid before time.
+// (String) The time at which the certificate starts to take effect.
 func (o GetCertificatesCertificateOutput) StartDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCertificatesCertificate) string { return v.StartDate }).(pulumi.StringOutput)
 }
@@ -255,43 +270,43 @@ func (o GetCertificatesCertificateArrayOutput) Index(i pulumi.IntInput) GetCerti
 }
 
 type GetServiceCertificatesCertificate struct {
-	// Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `buyInAliyun` takes effect only if `enableDetails` is set to `true`.
+	// (Bool) Whether the certificate was purchased from Aliyun.
 	BuyInAliyun bool `pulumi:"buyInAliyun"`
-	// The Cert of the certificate. **Note:** `cert` takes effect only if `enableDetails` is set to `true`.
+	// (String) The Cert of the certificate.
 	Cert string `pulumi:"cert"`
-	// The ID of the certificate.
+	// (String) The ID of the certificate.
 	CertId string `pulumi:"certId"`
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertificateName string `pulumi:"certificateName"`
-	// The city in which the organization is located.
+	// (String) The city in which the organization is located.
 	City string `pulumi:"city"`
-	// The parent domain name of the certificate.
+	// (String) The parent domain name of the certificate.
 	Common string `pulumi:"common"`
-	// The code of the country in which the organization is located.
+	// (String) The code of the country in which the organization is located.
 	Country string `pulumi:"country"`
-	// The time at which the certificate expires.
+	// (String) The time at which the certificate expires.
 	EndDate string `pulumi:"endDate"`
-	// Whether the certificate has expired.
+	// (Bool) Whether the certificate has expired.
 	Expired bool `pulumi:"expired"`
-	// The fingerprint of the certificate.
+	// (String) The fingerprint of the certificate.
 	Fingerprint string `pulumi:"fingerprint"`
-	// The ID of the Ssl Certificates Service Certificate.
+	// (String) The ID of the Ssl Certificates Service Certificate.
 	Id string `pulumi:"id"`
-	// The issuer of the certificate.
+	// (String) The issuer of the certificate.
 	Issuer string `pulumi:"issuer"`
-	// The Key of the certificate. **Note:** `key` takes effect only if `enableDetails` is set to `true`.
+	// (String) The Key of the certificate.
 	Key string `pulumi:"key"`
-	// (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
+	// (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
 	Name string `pulumi:"name"`
-	// The name of the organization that is associated with the certificate.
+	// (String) The name of the organization that is associated with the certificate.
 	OrgName string `pulumi:"orgName"`
-	// The province or autonomous region in which the organization is located.
+	// (String) The province or autonomous region in which the organization is located.
 	Province string `pulumi:"province"`
-	// All domain names that are bound to the certificate.
+	// (String) All domain names that are bound to the certificate.
 	Sans string `pulumi:"sans"`
-	// The time at which the certificate starts to take effect.
+	// (String) The time at which the certificate starts to take effect.
 	StartDate string `pulumi:"startDate"`
 }
 
@@ -307,43 +322,43 @@ type GetServiceCertificatesCertificateInput interface {
 }
 
 type GetServiceCertificatesCertificateArgs struct {
-	// Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `buyInAliyun` takes effect only if `enableDetails` is set to `true`.
+	// (Bool) Whether the certificate was purchased from Aliyun.
 	BuyInAliyun pulumi.BoolInput `pulumi:"buyInAliyun"`
-	// The Cert of the certificate. **Note:** `cert` takes effect only if `enableDetails` is set to `true`.
+	// (String) The Cert of the certificate.
 	Cert pulumi.StringInput `pulumi:"cert"`
-	// The ID of the certificate.
+	// (String) The ID of the certificate.
 	CertId pulumi.StringInput `pulumi:"certId"`
-	// The name of the certificate.
+	// (String) The name of the certificate.
 	CertificateName pulumi.StringInput `pulumi:"certificateName"`
-	// The city in which the organization is located.
+	// (String) The city in which the organization is located.
 	City pulumi.StringInput `pulumi:"city"`
-	// The parent domain name of the certificate.
+	// (String) The parent domain name of the certificate.
 	Common pulumi.StringInput `pulumi:"common"`
-	// The code of the country in which the organization is located.
+	// (String) The code of the country in which the organization is located.
 	Country pulumi.StringInput `pulumi:"country"`
-	// The time at which the certificate expires.
+	// (String) The time at which the certificate expires.
 	EndDate pulumi.StringInput `pulumi:"endDate"`
-	// Whether the certificate has expired.
+	// (Bool) Whether the certificate has expired.
 	Expired pulumi.BoolInput `pulumi:"expired"`
-	// The fingerprint of the certificate.
+	// (String) The fingerprint of the certificate.
 	Fingerprint pulumi.StringInput `pulumi:"fingerprint"`
-	// The ID of the Ssl Certificates Service Certificate.
+	// (String) The ID of the Ssl Certificates Service Certificate.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The issuer of the certificate.
+	// (String) The issuer of the certificate.
 	Issuer pulumi.StringInput `pulumi:"issuer"`
-	// The Key of the certificate. **Note:** `key` takes effect only if `enableDetails` is set to `true`.
+	// (String) The Key of the certificate.
 	Key pulumi.StringInput `pulumi:"key"`
-	// (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
+	// (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
 	//
 	// Deprecated: Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The name of the organization that is associated with the certificate.
+	// (String) The name of the organization that is associated with the certificate.
 	OrgName pulumi.StringInput `pulumi:"orgName"`
-	// The province or autonomous region in which the organization is located.
+	// (String) The province or autonomous region in which the organization is located.
 	Province pulumi.StringInput `pulumi:"province"`
-	// All domain names that are bound to the certificate.
+	// (String) All domain names that are bound to the certificate.
 	Sans pulumi.StringInput `pulumi:"sans"`
-	// The time at which the certificate starts to take effect.
+	// (String) The time at which the certificate starts to take effect.
 	StartDate pulumi.StringInput `pulumi:"startDate"`
 }
 
@@ -398,94 +413,94 @@ func (o GetServiceCertificatesCertificateOutput) ToGetServiceCertificatesCertifi
 	return o
 }
 
-// Whether the certificate was purchased from Aliyun. **Note:** From version 1.232.0, `buyInAliyun` takes effect only if `enableDetails` is set to `true`.
+// (Bool) Whether the certificate was purchased from Aliyun.
 func (o GetServiceCertificatesCertificateOutput) BuyInAliyun() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) bool { return v.BuyInAliyun }).(pulumi.BoolOutput)
 }
 
-// The Cert of the certificate. **Note:** `cert` takes effect only if `enableDetails` is set to `true`.
+// (String) The Cert of the certificate.
 func (o GetServiceCertificatesCertificateOutput) Cert() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Cert }).(pulumi.StringOutput)
 }
 
-// The ID of the certificate.
+// (String) The ID of the certificate.
 func (o GetServiceCertificatesCertificateOutput) CertId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.CertId }).(pulumi.StringOutput)
 }
 
-// The name of the certificate.
+// (String) The name of the certificate.
 func (o GetServiceCertificatesCertificateOutput) CertificateName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.CertificateName }).(pulumi.StringOutput)
 }
 
-// The city in which the organization is located.
+// (String) The city in which the organization is located.
 func (o GetServiceCertificatesCertificateOutput) City() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.City }).(pulumi.StringOutput)
 }
 
-// The parent domain name of the certificate.
+// (String) The parent domain name of the certificate.
 func (o GetServiceCertificatesCertificateOutput) Common() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Common }).(pulumi.StringOutput)
 }
 
-// The code of the country in which the organization is located.
+// (String) The code of the country in which the organization is located.
 func (o GetServiceCertificatesCertificateOutput) Country() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Country }).(pulumi.StringOutput)
 }
 
-// The time at which the certificate expires.
+// (String) The time at which the certificate expires.
 func (o GetServiceCertificatesCertificateOutput) EndDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.EndDate }).(pulumi.StringOutput)
 }
 
-// Whether the certificate has expired.
+// (Bool) Whether the certificate has expired.
 func (o GetServiceCertificatesCertificateOutput) Expired() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) bool { return v.Expired }).(pulumi.BoolOutput)
 }
 
-// The fingerprint of the certificate.
+// (String) The fingerprint of the certificate.
 func (o GetServiceCertificatesCertificateOutput) Fingerprint() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Fingerprint }).(pulumi.StringOutput)
 }
 
-// The ID of the Ssl Certificates Service Certificate.
+// (String) The ID of the Ssl Certificates Service Certificate.
 func (o GetServiceCertificatesCertificateOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The issuer of the certificate.
+// (String) The issuer of the certificate.
 func (o GetServiceCertificatesCertificateOutput) Issuer() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Issuer }).(pulumi.StringOutput)
 }
 
-// The Key of the certificate. **Note:** `key` takes effect only if `enableDetails` is set to `true`.
+// (String) The Key of the certificate.
 func (o GetServiceCertificatesCertificateOutput) Key() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Key }).(pulumi.StringOutput)
 }
 
-// (Deprecated since v1.129.0) The name of the certificate. **Note:** Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
+// (Deprecated since v1.129.0, String) The name of the certificate. Use `certificateName` instead.
 //
 // Deprecated: Field `name` has been deprecated from provider version 1.129.0. New field `certificateName` instead.
 func (o GetServiceCertificatesCertificateOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The name of the organization that is associated with the certificate.
+// (String) The name of the organization that is associated with the certificate.
 func (o GetServiceCertificatesCertificateOutput) OrgName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.OrgName }).(pulumi.StringOutput)
 }
 
-// The province or autonomous region in which the organization is located.
+// (String) The province or autonomous region in which the organization is located.
 func (o GetServiceCertificatesCertificateOutput) Province() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Province }).(pulumi.StringOutput)
 }
 
-// All domain names that are bound to the certificate.
+// (String) All domain names that are bound to the certificate.
 func (o GetServiceCertificatesCertificateOutput) Sans() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.Sans }).(pulumi.StringOutput)
 }
 
-// The time at which the certificate starts to take effect.
+// (String) The time at which the certificate starts to take effect.
 func (o GetServiceCertificatesCertificateOutput) StartDate() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServiceCertificatesCertificate) string { return v.StartDate }).(pulumi.StringOutput)
 }

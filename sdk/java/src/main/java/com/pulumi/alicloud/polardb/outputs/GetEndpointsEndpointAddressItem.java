@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetEndpointsEndpointAddressItem {
     /**
-     * @return Connection instance string.
+     * @return (String) Connection instance string.
      * 
      */
     private String connectionString;
     /**
-     * @return The ip address of connection string.
+     * @return (String) The ip address of connection string.
      * 
      */
     private String ipAddress;
     /**
-     * @return IP network type:`Public` or `Private`.
+     * @return (String) IP network type:`Public` or `Private`.
      * 
      */
     private String netType;
     /**
-     * @return Intranet connection port.
+     * @return (String) Intranet connection port.
      * 
      */
     private String port;
     /**
-     * @return ID of the VPC the instance belongs to.
+     * @return (String) ID of the VPC the instance belongs to.
      * 
      */
     private String vpcId;
     /**
-     * @return ID of the vSwitch the cluster belongs to.
+     * @return (String) ID of the vSwitch the cluster belongs to.
      * 
      */
     private String vswitchId;
 
     private GetEndpointsEndpointAddressItem() {}
     /**
-     * @return Connection instance string.
+     * @return (String) Connection instance string.
      * 
      */
     public String connectionString() {
         return this.connectionString;
     }
     /**
-     * @return The ip address of connection string.
+     * @return (String) The ip address of connection string.
      * 
      */
     public String ipAddress() {
         return this.ipAddress;
     }
     /**
-     * @return IP network type:`Public` or `Private`.
+     * @return (String) IP network type:`Public` or `Private`.
      * 
      */
     public String netType() {
         return this.netType;
     }
     /**
-     * @return Intranet connection port.
+     * @return (String) Intranet connection port.
      * 
      */
     public String port() {
         return this.port;
     }
     /**
-     * @return ID of the VPC the instance belongs to.
+     * @return (String) ID of the VPC the instance belongs to.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return ID of the vSwitch the cluster belongs to.
+     * @return (String) ID of the vSwitch the cluster belongs to.
      * 
      */
     public String vswitchId() {

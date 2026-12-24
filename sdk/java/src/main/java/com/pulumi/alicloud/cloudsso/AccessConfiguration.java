@@ -101,14 +101,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudsso/accessConfiguration:AccessConfiguration")
 public class AccessConfiguration extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the Access Configuration.
+     * (String) The ID of the Access Configuration.
      * 
      */
     @Export(name="accessConfigurationId", refs={String.class}, tree="[0]")
     private Output<String> accessConfigurationId;
 
     /**
-     * @return The ID of the Access Configuration.
+     * @return (String) The ID of the Access Configuration.
      * 
      */
     public Output<String> accessConfigurationId() {
@@ -159,7 +159,7 @@ public class AccessConfiguration extends com.pulumi.resources.CustomResource {
     /**
      * This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
      * 
-     * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+     * &gt; **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
      * 
      */
     @Export(name="forceRemovePermissionPolicies", refs={Boolean.class}, tree="[0]")
@@ -168,7 +168,7 @@ public class AccessConfiguration extends com.pulumi.resources.CustomResource {
     /**
      * @return This parameter is used to force deletion `permissionPolicies`. Valid Value: `true`, `false`.
      * 
-     * * **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
+     * &gt; **NOTE:** The `permissionPolicies` will be removed automatically when the resource is deleted, please operate with caution. If there are left more permission policies in the access configuration, please remove them before deleting the access configuration.
      * 
      */
     public Output<Optional<Boolean>> forceRemovePermissionPolicies() {

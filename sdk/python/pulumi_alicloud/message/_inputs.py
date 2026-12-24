@@ -23,6 +23,8 @@ __all__ = [
     'ServiceQueueDlqPolicyArgsDict',
     'ServiceSubscriptionDlqPolicyArgs',
     'ServiceSubscriptionDlqPolicyArgsDict',
+    'ServiceSubscriptionDmAttributesArgs',
+    'ServiceSubscriptionDmAttributesArgsDict',
 ]
 
 class ServiceEventRuleEndpointArgsDict(TypedDict):
@@ -76,18 +78,9 @@ class ServiceEventRuleEndpointArgs:
 
 class ServiceEventRuleMatchRuleArgsDict(TypedDict):
     match_state: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Match state. valid values: `true`, `false`.
-    """
     name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     prefix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Prefix matching rule.
-    """
     suffix: NotRequired[pulumi.Input[Optional[_builtins.str]]]
-    """
-    Suffix matching rule.
-    """
 
 @pulumi.input_type
 class ServiceEventRuleMatchRuleArgs:
@@ -96,11 +89,6 @@ class ServiceEventRuleMatchRuleArgs:
                  name: pulumi.Input[Optional[_builtins.str]] = None,
                  prefix: pulumi.Input[Optional[_builtins.str]] = None,
                  suffix: pulumi.Input[Optional[_builtins.str]] = None):
-        """
-        :param pulumi.Input[_builtins.str] match_state: Match state. valid values: `true`, `false`.
-        :param pulumi.Input[_builtins.str] prefix: Prefix matching rule.
-        :param pulumi.Input[_builtins.str] suffix: Suffix matching rule.
-        """
         if match_state is not None:
             pulumi.set(__self__, "match_state", match_state)
         if name is not None:
@@ -113,9 +101,6 @@ class ServiceEventRuleMatchRuleArgs:
     @_builtins.property
     @pulumi.getter(name="matchState")
     def match_state(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Match state. valid values: `true`, `false`.
-        """
         return pulumi.get(self, "match_state")
 
     @match_state.setter
@@ -134,9 +119,6 @@ class ServiceEventRuleMatchRuleArgs:
     @_builtins.property
     @pulumi.getter
     def prefix(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Prefix matching rule.
-        """
         return pulumi.get(self, "prefix")
 
     @prefix.setter
@@ -146,9 +128,6 @@ class ServiceEventRuleMatchRuleArgs:
     @_builtins.property
     @pulumi.getter
     def suffix(self) -> pulumi.Input[Optional[_builtins.str]]:
-        """
-        Suffix matching rule.
-        """
         return pulumi.get(self, "suffix")
 
     @suffix.setter
@@ -272,5 +251,54 @@ class ServiceSubscriptionDlqPolicyArgs:
     @enabled.setter
     def enabled(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "enabled", value)
+
+
+class ServiceSubscriptionDmAttributesArgsDict(TypedDict):
+    account_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ) The sender address configured in Direct Mail, for example `notify@example.com`.
+    """
+    subject: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ) The email subject.
+    """
+
+@pulumi.input_type
+class ServiceSubscriptionDmAttributesArgs:
+    def __init__(__self__, *,
+                 account_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 subject: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] account_name: ) The sender address configured in Direct Mail, for example `notify@example.com`.
+        :param pulumi.Input[_builtins.str] subject: ) The email subject.
+        """
+        if account_name is not None:
+            pulumi.set(__self__, "account_name", account_name)
+        if subject is not None:
+            pulumi.set(__self__, "subject", subject)
+
+    @_builtins.property
+    @pulumi.getter(name="accountName")
+    def account_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ) The sender address configured in Direct Mail, for example `notify@example.com`.
+        """
+        return pulumi.get(self, "account_name")
+
+    @account_name.setter
+    def account_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "account_name", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def subject(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ) The email subject.
+        """
+        return pulumi.get(self, "subject")
+
+    @subject.setter
+    def subject(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "subject", value)
 
 

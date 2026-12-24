@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ros
         /// <summary>
         /// This data source provides the Ros Templates of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.108.0+.
+        /// &gt; **NOTE:** Available since v1.108.0.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Ros
         /// <summary>
         /// This data source provides the Ros Templates of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.108.0+.
+        /// &gt; **NOTE:** Available since v1.108.0.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Ros
         /// <summary>
         /// This data source provides the Ros Templates of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.108.0+.
+        /// &gt; **NOTE:** Available since v1.108.0.
         /// 
         /// ## Example Usage
         /// 
@@ -172,7 +172,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         /// </summary>
         [Input("templateName")]
         public string? TemplateName { get; set; }
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.Ros
         }
 
         /// <summary>
-        /// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
+        /// The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
         /// </summary>
         [Input("templateName")]
         public Input<string>? TemplateName { get; set; }
@@ -256,11 +256,26 @@ namespace Pulumi.AliCloud.Ros
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Template names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) Share Type.
+        /// </summary>
         public readonly string? ShareType;
+        /// <summary>
+        /// (Map) Tags.
+        /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
+        /// <summary>
+        /// (String) The name of the template.  The name can be up to 255 characters in length and can contain digits, letters, Chinese characters, hyphens (-), and underscores (_). It must start with a letter or Chinese character.
+        /// </summary>
         public readonly string? TemplateName;
+        /// <summary>
+        /// A list of Ros Templates.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetTemplatesTemplateResult> Templates;
 
         [OutputConstructor]

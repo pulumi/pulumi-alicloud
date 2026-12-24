@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.FNF
     /// {
     ///     var example = new AliCloud.FNF.Flow("example", new()
     ///     {
-    ///         Definition = @"  version: v1beta1
-    ///   type: flow
-    ///   steps:
-    ///     - type: pass
-    ///       name: helloworld
+    ///         Definition = @"version: v1beta1
+    /// type: flow
+    /// steps:
+    ///   - type: pass
+    ///     name: helloworld
     /// ",
     ///         Description = "tf-exampleFnFFlow983041",
     ///         Name = "tf-exampleSchedule",
@@ -80,7 +80,7 @@ namespace Pulumi.AliCloud.FNF
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to enable the time-based schedule you want to create. Valid values: `False`, `True`.
+        /// Specifies whether to enable the time-based schedule you want to create. Valid values: `False`, `True`. Default Value: `True`.
         /// </summary>
         [Output("enable")]
         public Output<bool?> Enable { get; private set; } = null!;
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.FNF
         public Output<string> FlowName { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the time-based schedule was last updated.
+        /// (String) The time when the time-based schedule was last updated.
         /// </summary>
         [Output("lastModifiedTime")]
         public Output<string> LastModifiedTime { get; private set; } = null!;
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.FNF
         public Output<string?> Payload { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the time-based schedule.
+        /// (String) The ID of the time-based schedule.
         /// </summary>
         [Output("scheduleId")]
         public Output<string> ScheduleId { get; private set; } = null!;
@@ -174,7 +174,7 @@ namespace Pulumi.AliCloud.FNF
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the time-based schedule you want to create. Valid values: `False`, `True`.
+        /// Specifies whether to enable the time-based schedule you want to create. Valid values: `False`, `True`. Default Value: `True`.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.FNF
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Specifies whether to enable the time-based schedule you want to create. Valid values: `False`, `True`.
+        /// Specifies whether to enable the time-based schedule you want to create. Valid values: `False`, `True`. Default Value: `True`.
         /// </summary>
         [Input("enable")]
         public Input<bool>? Enable { get; set; }
@@ -230,7 +230,7 @@ namespace Pulumi.AliCloud.FNF
         public Input<string>? FlowName { get; set; }
 
         /// <summary>
-        /// The time when the time-based schedule was last updated.
+        /// (String) The time when the time-based schedule was last updated.
         /// </summary>
         [Input("lastModifiedTime")]
         public Input<string>? LastModifiedTime { get; set; }
@@ -242,7 +242,7 @@ namespace Pulumi.AliCloud.FNF
         public Input<string>? Payload { get; set; }
 
         /// <summary>
-        /// The ID of the time-based schedule.
+        /// (String) The ID of the time-based schedule.
         /// </summary>
         [Input("scheduleId")]
         public Input<string>? ScheduleId { get; set; }

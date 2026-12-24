@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetNatFirewallsResult {
     /**
-     * @return A list of Nat Firewall Entries. Each element contains the following attributes:
+     * @return A list of Nat Firewall Entries.
      * 
      */
     private List<GetNatFirewallsFirewall> firewalls;
@@ -26,18 +26,18 @@ public final class GetNatFirewallsResult {
      */
     private String id;
     /**
-     * @return A list of Nat Firewall IDs.
+     * @return (List) A list of Nat Firewall IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String lang;
     /**
-     * @return Member Account ID
+     * @return (Int) Member Account ID
      * 
      */
     private @Nullable Integer memberUid;
     /**
-     * @return NAT gateway ID
+     * @return (String) NAT gateway ID
      * 
      */
     private @Nullable String natGatewayId;
@@ -45,34 +45,34 @@ public final class GetNatFirewallsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return NAT firewall ID
+     * @return (String) NAT firewall ID
      * 
      */
     private @Nullable String proxyId;
     /**
-     * @return NAT firewall name
+     * @return (String) NAT firewall name
      * 
      */
     private @Nullable String proxyName;
     /**
-     * @return The region ID of the NAT firewall.
+     * @return (String) The region ID of the NAT firewall.
      * 
      */
     private @Nullable String regionNo;
     /**
-     * @return The status of the NAT firewall.
+     * @return (String) The status of the NAT firewall.
      * 
      */
     private @Nullable String status;
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     private @Nullable String vpcId;
 
     private GetNatFirewallsResult() {}
     /**
-     * @return A list of Nat Firewall Entries. Each element contains the following attributes:
+     * @return A list of Nat Firewall Entries.
      * 
      */
     public List<GetNatFirewallsFirewall> firewalls() {
@@ -86,7 +86,7 @@ public final class GetNatFirewallsResult {
         return this.id;
     }
     /**
-     * @return A list of Nat Firewall IDs.
+     * @return (List) A list of Nat Firewall IDs.
      * 
      */
     public List<String> ids() {
@@ -96,14 +96,14 @@ public final class GetNatFirewallsResult {
         return Optional.ofNullable(this.lang);
     }
     /**
-     * @return Member Account ID
+     * @return (Int) Member Account ID
      * 
      */
     public Optional<Integer> memberUid() {
         return Optional.ofNullable(this.memberUid);
     }
     /**
-     * @return NAT gateway ID
+     * @return (String) NAT gateway ID
      * 
      */
     public Optional<String> natGatewayId() {
@@ -119,35 +119,35 @@ public final class GetNatFirewallsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return NAT firewall ID
+     * @return (String) NAT firewall ID
      * 
      */
     public Optional<String> proxyId() {
         return Optional.ofNullable(this.proxyId);
     }
     /**
-     * @return NAT firewall name
+     * @return (String) NAT firewall name
      * 
      */
     public Optional<String> proxyName() {
         return Optional.ofNullable(this.proxyName);
     }
     /**
-     * @return The region ID of the NAT firewall.
+     * @return (String) The region ID of the NAT firewall.
      * 
      */
     public Optional<String> regionNo() {
         return Optional.ofNullable(this.regionNo);
     }
     /**
-     * @return The status of the NAT firewall.
+     * @return (String) The status of the NAT firewall.
      * 
      */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
     /**
-     * @return The ID of the VPC instance.
+     * @return (String) The ID of the VPC instance.
      * 
      */
     public Optional<String> vpcId() {

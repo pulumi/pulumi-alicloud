@@ -429,7 +429,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return this.proxyProtocolEnabled;
     }
     /**
-     * The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+     * (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
      * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
      * 
      */
@@ -437,7 +437,7 @@ public class Listener extends com.pulumi.resources.CustomResource {
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where the Network Load Balancer (NLB) instance is deployed.
+     * @return (String) The ID of the region where the Network Load Balancer (NLB) instance is deployed.
      * You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/doc-detail/443657.html) operation to query the most recent region list.
      * 
      */

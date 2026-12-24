@@ -4,6 +4,7 @@
 package com.pulumi.alicloud.message.inputs;
 
 import com.pulumi.alicloud.message.inputs.ServiceSubscriptionDlqPolicyArgs;
+import com.pulumi.alicloud.message.inputs.ServiceSubscriptionDmAttributesArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.Integer;
@@ -18,14 +19,14 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
     public static final ServiceSubscriptionState Empty = new ServiceSubscriptionState();
 
     /**
-     * (Available since v1.244.0) The time when the subscription was created.
+     * (Int, Available since v1.244.0) The time when the subscription was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return (Available since v1.244.0) The time when the subscription was created.
+     * @return (Int, Available since v1.244.0) The time when the subscription was created.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -48,24 +49,47 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The endpoint has three format. Available values format:
+     * ) The email push attributes. It takes effect only when `pushType` is set to `dm`, which also requires `stsRoleArn`. Changing this block or either of its fields destroys and recreates the subscription. See `dmAttributes` below.
+     * 
+     */
+    @Import(name="dmAttributes")
+    private @Nullable Output<ServiceSubscriptionDmAttributesArgs> dmAttributes;
+
+    /**
+     * @return ) The email push attributes. It takes effect only when `pushType` is set to `dm`, which also requires `stsRoleArn`. Changing this block or either of its fields destroys and recreates the subscription. See `dmAttributes` below.
+     * 
+     */
+    public Optional<Output<ServiceSubscriptionDmAttributesArgs>> dmAttributes() {
+        return Optional.ofNullable(this.dmAttributes);
+    }
+
+    /**
+     * The endpoint has the following formats:
      * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
      * - `Queue Format`: A queue name.
      * - `MPush Format`: An AppKey.
      * - `Sms Format`: A mobile number
      * - `Email Format`: An email address.
+     * - `Dm Format`: The endpoint for email push, in the format `smq-ep:dm:&lt;account_id&gt;:__dynamic`, where `&lt;account_id&gt;` is the ID of the Alibaba Cloud account that owns the topic.
+     * - `Dysms Format`: The endpoint for SMS push, in the format `smq-ep:dysms:&lt;account_id&gt;:&lt;phone_number&gt;`.
+     * - `Fc Format`: A Function Compute endpoint in the format `acs:fc:&lt;region_id&gt;:&lt;account_id&gt;:services/&lt;service_name&gt;/functions/&lt;function_name&gt;`.
+     * - `Eventbus Format`: An EventBridge endpoint in the format `acs:eventbridge:&lt;region_id&gt;:&lt;account_id&gt;:eventbus/&lt;eventbus_name&gt;`.
      * 
      */
     @Import(name="endpoint")
     private @Nullable Output<String> endpoint;
 
     /**
-     * @return The endpoint has three format. Available values format:
+     * @return The endpoint has the following formats:
      * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
      * - `Queue Format`: A queue name.
      * - `MPush Format`: An AppKey.
      * - `Sms Format`: A mobile number
      * - `Email Format`: An email address.
+     * - `Dm Format`: The endpoint for email push, in the format `smq-ep:dm:&lt;account_id&gt;:__dynamic`, where `&lt;account_id&gt;` is the ID of the Alibaba Cloud account that owns the topic.
+     * - `Dysms Format`: The endpoint for SMS push, in the format `smq-ep:dysms:&lt;account_id&gt;:&lt;phone_number&gt;`.
+     * - `Fc Format`: A Function Compute endpoint in the format `acs:fc:&lt;region_id&gt;:&lt;account_id&gt;:services/&lt;service_name&gt;/functions/&lt;function_name&gt;`.
+     * - `Eventbus Format`: An EventBridge endpoint in the format `acs:eventbridge:&lt;region_id&gt;:&lt;account_id&gt;:eventbus/&lt;eventbus_name&gt;`.
      * 
      */
     public Optional<Output<String>> endpoint() {
@@ -122,14 +146,14 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
+     * The Push type of Subscription. Valid values: `http`, `queue`, `dm`, `dysms`, `fc` and `eventbus`. The `mpush`, `alisms`, `email` and `kafka` values are deprecated and kept only for compatibility; use `dm` for email push. `dysms` requires a `DysmsAttributes` block, which this resource does not expose, so SMS push cannot be configured through this resource. The API cannot change the push type of an existing subscription and does not return it, so Terraform cannot detect a changed push type: updating this value in place is not applied and the subscription keeps its original push type. To change the push type, destroy and recreate the subscription.
      * 
      */
     @Import(name="pushType")
     private @Nullable Output<String> pushType;
 
     /**
-     * @return The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
+     * @return The Push type of Subscription. Valid values: `http`, `queue`, `dm`, `dysms`, `fc` and `eventbus`. The `mpush`, `alisms`, `email` and `kafka` values are deprecated and kept only for compatibility; use `dm` for email push. `dysms` requires a `DysmsAttributes` block, which this resource does not expose, so SMS push cannot be configured through this resource. The API cannot change the push type of an existing subscription and does not return it, so Terraform cannot detect a changed push type: updating this value in place is not applied and the subscription keeps its original push type. To change the push type, destroy and recreate the subscription.
      * 
      */
     public Optional<Output<String>> pushType() {
@@ -186,6 +210,7 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
     private ServiceSubscriptionState(ServiceSubscriptionState $) {
         this.createTime = $.createTime;
         this.dlqPolicy = $.dlqPolicy;
+        this.dmAttributes = $.dmAttributes;
         this.endpoint = $.endpoint;
         this.filterTag = $.filterTag;
         this.notifyContentFormat = $.notifyContentFormat;
@@ -215,7 +240,7 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime (Available since v1.244.0) The time when the subscription was created.
+         * @param createTime (Int, Available since v1.244.0) The time when the subscription was created.
          * 
          * @return builder
          * 
@@ -226,7 +251,7 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime (Available since v1.244.0) The time when the subscription was created.
+         * @param createTime (Int, Available since v1.244.0) The time when the subscription was created.
          * 
          * @return builder
          * 
@@ -257,12 +282,37 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param endpoint The endpoint has three format. Available values format:
+         * @param dmAttributes ) The email push attributes. It takes effect only when `pushType` is set to `dm`, which also requires `stsRoleArn`. Changing this block or either of its fields destroys and recreates the subscription. See `dmAttributes` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dmAttributes(@Nullable Output<ServiceSubscriptionDmAttributesArgs> dmAttributes) {
+            $.dmAttributes = dmAttributes;
+            return this;
+        }
+
+        /**
+         * @param dmAttributes ) The email push attributes. It takes effect only when `pushType` is set to `dm`, which also requires `stsRoleArn`. Changing this block or either of its fields destroys and recreates the subscription. See `dmAttributes` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder dmAttributes(ServiceSubscriptionDmAttributesArgs dmAttributes) {
+            return dmAttributes(Output.of(dmAttributes));
+        }
+
+        /**
+         * @param endpoint The endpoint has the following formats:
          * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
          * - `Queue Format`: A queue name.
          * - `MPush Format`: An AppKey.
          * - `Sms Format`: A mobile number
          * - `Email Format`: An email address.
+         * - `Dm Format`: The endpoint for email push, in the format `smq-ep:dm:&lt;account_id&gt;:__dynamic`, where `&lt;account_id&gt;` is the ID of the Alibaba Cloud account that owns the topic.
+         * - `Dysms Format`: The endpoint for SMS push, in the format `smq-ep:dysms:&lt;account_id&gt;:&lt;phone_number&gt;`.
+         * - `Fc Format`: A Function Compute endpoint in the format `acs:fc:&lt;region_id&gt;:&lt;account_id&gt;:services/&lt;service_name&gt;/functions/&lt;function_name&gt;`.
+         * - `Eventbus Format`: An EventBridge endpoint in the format `acs:eventbridge:&lt;region_id&gt;:&lt;account_id&gt;:eventbus/&lt;eventbus_name&gt;`.
          * 
          * @return builder
          * 
@@ -273,12 +323,16 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param endpoint The endpoint has three format. Available values format:
+         * @param endpoint The endpoint has the following formats:
          * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
          * - `Queue Format`: A queue name.
          * - `MPush Format`: An AppKey.
          * - `Sms Format`: A mobile number
          * - `Email Format`: An email address.
+         * - `Dm Format`: The endpoint for email push, in the format `smq-ep:dm:&lt;account_id&gt;:__dynamic`, where `&lt;account_id&gt;` is the ID of the Alibaba Cloud account that owns the topic.
+         * - `Dysms Format`: The endpoint for SMS push, in the format `smq-ep:dysms:&lt;account_id&gt;:&lt;phone_number&gt;`.
+         * - `Fc Format`: A Function Compute endpoint in the format `acs:fc:&lt;region_id&gt;:&lt;account_id&gt;:services/&lt;service_name&gt;/functions/&lt;function_name&gt;`.
+         * - `Eventbus Format`: An EventBridge endpoint in the format `acs:eventbridge:&lt;region_id&gt;:&lt;account_id&gt;:eventbus/&lt;eventbus_name&gt;`.
          * 
          * @return builder
          * 
@@ -355,7 +409,7 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param pushType The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
+         * @param pushType The Push type of Subscription. Valid values: `http`, `queue`, `dm`, `dysms`, `fc` and `eventbus`. The `mpush`, `alisms`, `email` and `kafka` values are deprecated and kept only for compatibility; use `dm` for email push. `dysms` requires a `DysmsAttributes` block, which this resource does not expose, so SMS push cannot be configured through this resource. The API cannot change the push type of an existing subscription and does not return it, so Terraform cannot detect a changed push type: updating this value in place is not applied and the subscription keeps its original push type. To change the push type, destroy and recreate the subscription.
          * 
          * @return builder
          * 
@@ -366,7 +420,7 @@ public final class ServiceSubscriptionState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param pushType The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
+         * @param pushType The Push type of Subscription. Valid values: `http`, `queue`, `dm`, `dysms`, `fc` and `eventbus`. The `mpush`, `alisms`, `email` and `kafka` values are deprecated and kept only for compatibility; use `dm` for email push. `dysms` requires a `DysmsAttributes` block, which this resource does not expose, so SMS push cannot be configured through this resource. The API cannot change the push type of an existing subscription and does not return it, so Terraform cannot detect a changed push type: updating this value in place is not applied and the subscription keeps its original push type. To change the push type, destroy and recreate the subscription.
          * 
          * @return builder
          * 

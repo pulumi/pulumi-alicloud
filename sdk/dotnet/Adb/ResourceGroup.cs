@@ -116,13 +116,13 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> ClusterSizeResource { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.261.0) The endpoint of the resource group.
+        /// (String, Available since v1.261.0) The endpoint of the resource group.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the resource group was created.
+        /// (String) The time when the resource group was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -152,7 +152,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> GroupName { get; private set; } = null!;
 
         /// <summary>
-        /// The query execution mode. Default value: `Interactive`. Valid values: `Interactive`, `Batch`.
+        /// The query execution mode. Default value: `Interactive`. Valid values: `Batch`, `DefaultType`, `Interactive`, `Job`.
         /// </summary>
         [Output("groupType")]
         public Output<string> GroupType { get; private set; } = null!;
@@ -188,25 +188,25 @@ namespace Pulumi.AliCloud.Adb
         public Output<int> NodeNum { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.261.0) The port number of the resource group.
+        /// (String, Available since v1.261.0) The port number of the resource group.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.261.0) The status of the resource group.
+        /// (String, Available since v1.261.0) The status of the resource group.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the resource group was updated.
+        /// (String) The time when the resource group was updated.
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The database accounts that are associated with the resource group.
+        /// (String) The database accounts that are associated with the resource group.
         /// </summary>
         [Output("user")]
         public Output<string> User { get; private set; } = null!;
@@ -306,7 +306,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string> GroupName { get; set; } = null!;
 
         /// <summary>
-        /// The query execution mode. Default value: `Interactive`. Valid values: `Interactive`, `Batch`.
+        /// The query execution mode. Default value: `Interactive`. Valid values: `Batch`, `DefaultType`, `Interactive`, `Job`.
         /// </summary>
         [Input("groupType")]
         public Input<string>? GroupType { get; set; }
@@ -374,13 +374,13 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? ClusterSizeResource { get; set; }
 
         /// <summary>
-        /// (Available since v1.261.0) The endpoint of the resource group.
+        /// (String, Available since v1.261.0) The endpoint of the resource group.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
 
         /// <summary>
-        /// The time when the resource group was created.
+        /// (String) The time when the resource group was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -416,7 +416,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? GroupName { get; set; }
 
         /// <summary>
-        /// The query execution mode. Default value: `Interactive`. Valid values: `Interactive`, `Batch`.
+        /// The query execution mode. Default value: `Interactive`. Valid values: `Batch`, `DefaultType`, `Interactive`, `Job`.
         /// </summary>
         [Input("groupType")]
         public Input<string>? GroupType { get; set; }
@@ -452,25 +452,25 @@ namespace Pulumi.AliCloud.Adb
         public Input<int>? NodeNum { get; set; }
 
         /// <summary>
-        /// (Available since v1.261.0) The port number of the resource group.
+        /// (String, Available since v1.261.0) The port number of the resource group.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// (Available since v1.261.0) The status of the resource group.
+        /// (String, Available since v1.261.0) The status of the resource group.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The time when the resource group was updated.
+        /// (String) The time when the resource group was updated.
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }
 
         /// <summary>
-        /// The database accounts that are associated with the resource group.
+        /// (String) The database accounts that are associated with the resource group.
         /// </summary>
         [Input("user")]
         public Input<string>? User { get; set; }

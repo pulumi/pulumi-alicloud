@@ -31,7 +31,9 @@ class ProductVersionArgs:
 
         :param pulumi.Input[_builtins.str] product_id: Product ID
         :param pulumi.Input[_builtins.str] product_version_name: The name of the resource
-        :param pulumi.Input[_builtins.str] template_type: Template Type
+        :param pulumi.Input[_builtins.str] template_type: The template type. Supported values:
+               - `RosTerraformTemplate`: Terraform template supported by ROS.
+               - `RosStandardTemplate`: Standard ROS template.
         :param pulumi.Input[_builtins.str] template_url: Template URL
         :param pulumi.Input[_builtins.bool] active: Whether the version is activated
         :param pulumi.Input[_builtins.str] description: Version description
@@ -76,7 +78,9 @@ class ProductVersionArgs:
     @pulumi.getter(name="templateType")
     def template_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Template Type
+        The template type. Supported values:
+        - `RosTerraformTemplate`: Terraform template supported by ROS.
+        - `RosStandardTemplate`: Standard ROS template.
         """
         return pulumi.get(self, "template_type")
 
@@ -148,12 +152,14 @@ class _ProductVersionState:
         Input properties used for looking up and filtering ProductVersion resources.
 
         :param pulumi.Input[_builtins.bool] active: Whether the version is activated
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Version description
         :param pulumi.Input[_builtins.str] guidance: Administrator guidance
         :param pulumi.Input[_builtins.str] product_id: Product ID
         :param pulumi.Input[_builtins.str] product_version_name: The name of the resource
-        :param pulumi.Input[_builtins.str] template_type: Template Type
+        :param pulumi.Input[_builtins.str] template_type: The template type. Supported values:
+               - `RosTerraformTemplate`: Terraform template supported by ROS.
+               - `RosStandardTemplate`: Standard ROS template.
         :param pulumi.Input[_builtins.str] template_url: Template URL
         """
         if active is not None:
@@ -189,7 +195,7 @@ class _ProductVersionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -249,7 +255,9 @@ class _ProductVersionState:
     @pulumi.getter(name="templateType")
     def template_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Template Type
+        The template type. Supported values:
+        - `RosTerraformTemplate`: Terraform template supported by ROS.
+        - `RosStandardTemplate`: Standard ROS template.
         """
         return pulumi.get(self, "template_type")
 
@@ -337,7 +345,9 @@ class ProductVersion(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] guidance: Administrator guidance
         :param pulumi.Input[_builtins.str] product_id: Product ID
         :param pulumi.Input[_builtins.str] product_version_name: The name of the resource
-        :param pulumi.Input[_builtins.str] template_type: Template Type
+        :param pulumi.Input[_builtins.str] template_type: The template type. Supported values:
+               - `RosTerraformTemplate`: Terraform template supported by ROS.
+               - `RosStandardTemplate`: Standard ROS template.
         :param pulumi.Input[_builtins.str] template_url: Template URL
         """
         ...
@@ -465,12 +475,14 @@ class ProductVersion(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] active: Whether the version is activated
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Version description
         :param pulumi.Input[_builtins.str] guidance: Administrator guidance
         :param pulumi.Input[_builtins.str] product_id: Product ID
         :param pulumi.Input[_builtins.str] product_version_name: The name of the resource
-        :param pulumi.Input[_builtins.str] template_type: Template Type
+        :param pulumi.Input[_builtins.str] template_type: The template type. Supported values:
+               - `RosTerraformTemplate`: Terraform template supported by ROS.
+               - `RosStandardTemplate`: Standard ROS template.
         :param pulumi.Input[_builtins.str] template_url: Template URL
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -521,7 +533,7 @@ class ProductVersion(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -561,7 +573,9 @@ class ProductVersion(pulumi.CustomResource):
     @pulumi.getter(name="templateType")
     def template_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Template Type
+        The template type. Supported values:
+        - `RosTerraformTemplate`: Terraform template supported by ROS.
+        - `RosStandardTemplate`: Standard ROS template.
         """
         return pulumi.get(self, "template_type")
 

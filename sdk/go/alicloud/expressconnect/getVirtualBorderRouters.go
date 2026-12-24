@@ -102,14 +102,14 @@ type GetVirtualBorderRoutersResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Virtual Border Router names.
+	// (List) A list of Virtual Border Router names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Express Connect Virtual Border Routers. Each element contains the following attributes:
+	// A list of Express Connect Virtual Border Routers.
 	Routers []GetVirtualBorderRoutersRouter `pulumi:"routers"`
-	// The VBR state.
+	// (String) The VBR state.
 	Status *string `pulumi:"status"`
-	// The tags of the Virtual Border Router.
+	// (Map) The tags of the Virtual Border Router.
 	Tags map[string]string `pulumi:"tags"`
 }
 
@@ -170,7 +170,7 @@ func (o GetVirtualBorderRoutersResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetVirtualBorderRoutersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Virtual Border Router names.
+// (List) A list of Virtual Border Router names.
 func (o GetVirtualBorderRoutersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -179,17 +179,17 @@ func (o GetVirtualBorderRoutersResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetVirtualBorderRoutersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Express Connect Virtual Border Routers. Each element contains the following attributes:
+// A list of Express Connect Virtual Border Routers.
 func (o GetVirtualBorderRoutersResultOutput) Routers() GetVirtualBorderRoutersRouterArrayOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersResult) []GetVirtualBorderRoutersRouter { return v.Routers }).(GetVirtualBorderRoutersRouterArrayOutput)
 }
 
-// The VBR state.
+// (String) The VBR state.
 func (o GetVirtualBorderRoutersResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the Virtual Border Router.
+// (Map) The tags of the Virtual Border Router.
 func (o GetVirtualBorderRoutersResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetVirtualBorderRoutersResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

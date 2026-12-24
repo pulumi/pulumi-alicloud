@@ -22,12 +22,28 @@ public final class GetAccessStrategiesResult {
      */
     private String id;
     private List<String> ids;
+    /**
+     * @return (String) The Id of the associated instance.
+     * 
+     */
     private String instanceId;
     private @Nullable String lang;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Access Strategy names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Alidns Access Strategies.
+     * 
+     */
     private List<GetAccessStrategiesStrategy> strategies;
+    /**
+     * @return (String) The type of the access policy.
+     * 
+     */
     private String strategyMode;
 
     private GetAccessStrategiesResult() {}
@@ -44,6 +60,10 @@ public final class GetAccessStrategiesResult {
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The Id of the associated instance.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
@@ -53,15 +73,27 @@ public final class GetAccessStrategiesResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Access Strategy names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Alidns Access Strategies.
+     * 
+     */
     public List<GetAccessStrategiesStrategy> strategies() {
         return this.strategies;
     }
+    /**
+     * @return (String) The type of the access policy.
+     * 
+     */
     public String strategyMode() {
         return this.strategyMode;
     }

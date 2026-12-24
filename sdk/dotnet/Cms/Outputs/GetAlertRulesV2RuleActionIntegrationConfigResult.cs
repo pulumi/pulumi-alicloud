@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetAlertRulesV2RuleActionIntegrationConfigResult
     {
         /// <summary>
-        /// List of actions.
+        /// (List) List of actions.
         /// </summary>
         public readonly ImmutableArray<string> Actions;
         /// <summary>
-        /// Specifies whether the alert rule is enabled.
+        /// (Bool) Specifies whether to enable ARMS integration.
         /// </summary>
         public readonly bool Enabled;
 

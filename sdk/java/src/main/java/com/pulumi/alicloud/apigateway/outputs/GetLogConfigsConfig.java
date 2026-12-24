@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetLogConfigsConfig {
     /**
-     * @return The ID of the Log Config.
+     * @return (String) The ID of the Log Config.
      * 
      */
     private String id;
     /**
-     * @return The type the of log.
+     * @return The type the of log. Valid values: `PROVIDER`.
      * 
      */
     private String logType;
     /**
-     * @return The region ID of the Log Config.
+     * @return (String) The region ID of the Log Config.
      * 
      */
     private String regionId;
     /**
-     * @return The name of the Log Store.
+     * @return (String) The name of the Log Store.
      * 
      */
     private String slsLogStore;
     /**
-     * @return The name of the Project.
+     * @return (String) The name of the Project.
      * 
      */
     private String slsProject;
 
     private GetLogConfigsConfig() {}
     /**
-     * @return The ID of the Log Config.
+     * @return (String) The ID of the Log Config.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The type the of log.
+     * @return The type the of log. Valid values: `PROVIDER`.
      * 
      */
     public String logType() {
         return this.logType;
     }
     /**
-     * @return The region ID of the Log Config.
+     * @return (String) The region ID of the Log Config.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The name of the Log Store.
+     * @return (String) The name of the Log Store.
      * 
      */
     public String slsLogStore() {
         return this.slsLogStore;
     }
     /**
-     * @return The name of the Project.
+     * @return (String) The name of the Project.
      * 
      */
     public String slsProject() {

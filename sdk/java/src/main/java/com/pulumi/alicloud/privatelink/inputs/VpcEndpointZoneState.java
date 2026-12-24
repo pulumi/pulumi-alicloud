@@ -62,14 +62,14 @@ public final class VpcEndpointZoneState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+     * (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+     * @return (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -77,14 +77,14 @@ public final class VpcEndpointZoneState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The state of the zone.
+     * (String) The state of the zone.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the zone.
+     * @return (String) The state of the zone.
      * 
      */
     public Optional<Output<String>> status() {
@@ -215,7 +215,7 @@ public final class VpcEndpointZoneState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regionId (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+         * @param regionId (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class VpcEndpointZoneState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regionId (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+         * @param regionId (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
          * 
          * @return builder
          * 
@@ -236,7 +236,7 @@ public final class VpcEndpointZoneState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The state of the zone.
+         * @param status (String) The state of the zone.
          * 
          * @return builder
          * 
@@ -247,7 +247,7 @@ public final class VpcEndpointZoneState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The state of the zone.
+         * @param status (String) The state of the zone.
          * 
          * @return builder
          * 

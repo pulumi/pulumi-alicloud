@@ -11,32 +11,32 @@ import java.util.Objects;
 @CustomType
 public final class GetDatasetsDataset {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String datasetName;
     /**
-     * @return The description of the dataset.
+     * @return (String) The description of the dataset.
      * 
      */
     private String description;
     /**
-     * @return The ID of the resource. It is formatted as `&lt;workspace&gt;:&lt;dataset_name&gt;`.
+     * @return (String) The ID of the resource. It is formatted as `&lt;workspace&gt;:&lt;dataset_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     private String regionId;
     /**
-     * @return The last modified time of the resource.
+     * @return (String) The last modified time of the resource.
      * 
      */
     private String updateTime;
@@ -48,42 +48,42 @@ public final class GetDatasetsDataset {
 
     private GetDatasetsDataset() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String datasetName() {
         return this.datasetName;
     }
     /**
-     * @return The description of the dataset.
+     * @return (String) The description of the dataset.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the resource. It is formatted as `&lt;workspace&gt;:&lt;dataset_name&gt;`.
+     * @return (String) The ID of the resource. It is formatted as `&lt;workspace&gt;:&lt;dataset_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The region ID of the resource.
+     * @return (String) The region ID of the resource.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The last modified time of the resource.
+     * @return (String) The last modified time of the resource.
      * 
      */
     public String updateTime() {

@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Cen
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Transit Router Multicast Domain Peer Member Entries. Each element contains the following attributes:
+        /// A list of Transit Router Multicast Domain Peer Member Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterMulticastDomainPeerMembersMemberResult> Members;
         public readonly string? OutputFile;
@@ -256,7 +256,7 @@ namespace Pulumi.AliCloud.Cen
         public readonly string? ResourceType;
         public readonly string? TransitRouterAttachmentId;
         /// <summary>
-        /// The ID of the multicast domain to which the multicast member belongs.
+        /// (String) The ID of the multicast domain to which the multicast member belongs.
         /// </summary>
         public readonly string TransitRouterMulticastDomainId;
 

@@ -85,7 +85,7 @@ export class DbInstance extends pulumi.CustomResource {
     }
 
     /**
-     * (Available in 1.196.0+)  The connection string of the instance.
+     * (String, Available in 1.196.0+)  The connection string of the instance.
      */
     declare public /*out*/ readonly connectionString: pulumi.Output<string>;
     /**
@@ -125,11 +125,11 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * (Available in 1.196.0+) The connection port of the instance.
+     * (String, Available in 1.196.0+) The connection port of the instance.
      */
     declare public /*out*/ readonly port: pulumi.Output<string>;
     /**
-     * Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -222,7 +222,7 @@ export class DbInstance extends pulumi.CustomResource {
  */
 export interface DbInstanceState {
     /**
-     * (Available in 1.196.0+)  The connection string of the instance.
+     * (String, Available in 1.196.0+)  The connection string of the instance.
      */
     connectionString?: pulumi.Input<string | undefined>;
     /**
@@ -262,11 +262,11 @@ export interface DbInstanceState {
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * (Available in 1.196.0+) The connection port of the instance.
+     * (String, Available in 1.196.0+) The connection port of the instance.
      */
     port?: pulumi.Input<string | undefined>;
     /**
-     * Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
+     * (String) Instance status. Value range: `Creating`, `Running`, `Deleting`, `Rebooting`, `DBInstanceClassChanging`, `NetAddressCreating` and `NetAddressDeleting`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

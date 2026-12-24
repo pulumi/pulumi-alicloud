@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// <summary>
         /// This data source provides the Bastionhost Hosts of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.135.0+.
+        /// &gt; **NOTE:** Available since v1.135.0.
         /// 
         /// ## Example Usage
         /// 
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// <summary>
         /// This data source provides the Bastionhost Hosts of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.135.0+.
+        /// &gt; **NOTE:** Available since v1.135.0.
         /// 
         /// ## Example Usage
         /// 
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.BastionHost
         /// <summary>
         /// This data source provides the Bastionhost Hosts of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.135.0+.
+        /// &gt; **NOTE:** Available since v1.135.0.
         /// 
         /// ## Example Usage
         /// 
@@ -190,7 +190,7 @@ namespace Pulumi.AliCloud.BastionHost
         public string? NameRegex { get; set; }
 
         /// <summary>
-        /// Specify the new create the host's operating system. Valid values: Linux Windows.
+        /// Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
         /// </summary>
         [Input("osType")]
         public string? OsType { get; set; }
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.BastionHost
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+        /// Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
         /// </summary>
         [Input("source")]
         public string? Source { get; set; }
@@ -214,7 +214,9 @@ namespace Pulumi.AliCloud.BastionHost
         public string? SourceInstanceId { get; set; }
 
         /// <summary>
-        /// The source instance state.
+        /// The source instance state. Supported values:
+        /// - `Normal`: Normal.
+        /// - `Release`: Released.
         /// </summary>
         [Input("sourceInstanceState")]
         public string? SourceInstanceState { get; set; }
@@ -270,7 +272,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string>? NameRegex { get; set; }
 
         /// <summary>
-        /// Specify the new create the host's operating system. Valid values: Linux Windows.
+        /// Specify the new create the host's operating system. Valid values: `Linux`, `Windows`.
         /// </summary>
         [Input("osType")]
         public Input<string>? OsType { get; set; }
@@ -282,7 +284,7 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+        /// Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
         /// </summary>
         [Input("source")]
         public Input<string>? Source { get; set; }
@@ -294,7 +296,9 @@ namespace Pulumi.AliCloud.BastionHost
         public Input<string>? SourceInstanceId { get; set; }
 
         /// <summary>
-        /// The source instance state.
+        /// The source instance state. Supported values:
+        /// - `Normal`: Normal.
+        /// - `Release`: Released.
         /// </summary>
         [Input("sourceInstanceState")]
         public Input<string>? SourceInstanceState { get; set; }
@@ -311,19 +315,40 @@ namespace Pulumi.AliCloud.BastionHost
     {
         public readonly bool? EnableDetails;
         public readonly string? HostAddress;
+        /// <summary>
+        /// (String) Specify the new create a host name of the supports up to 128 characters.
+        /// </summary>
         public readonly string? HostName;
+        /// <summary>
+        /// A list of Bastionhost Hosts.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetHostsHostResult> Hosts;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (String) Specify the new create a host where the Bastion host ID of.
+        /// </summary>
         public readonly string InstanceId;
         public readonly string? NameRegex;
+        /// <summary>
+        /// (List) A list of Host names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
+        /// <summary>
+        /// (String) Specify the new create the host's operating system. Valid values: `Linux` Windows.
+        /// </summary>
         public readonly string? OsType;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) Specify the new create a host of source. Valid values: `Local`: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+        /// </summary>
         public readonly string? Source;
+        /// <summary>
+        /// (String) Specify the newly created ECS instance ID or dedicated cluster host ID.
+        /// </summary>
         public readonly string? SourceInstanceId;
         public readonly string? SourceInstanceState;
 

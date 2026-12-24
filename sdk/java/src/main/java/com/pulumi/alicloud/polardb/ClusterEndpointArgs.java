@@ -94,14 +94,14 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The network type of the endpoint address.
+     * The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     @Import(name="netType")
     private @Nullable Output<String> netType;
 
     /**
-     * @return The network type of the endpoint address.
+     * @return The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
      * 
      */
     public Optional<Output<String>> netType() {
@@ -124,14 +124,14 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Port of the specified endpoint. Valid values: 3000 to 5999.
+     * Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return Port of the specified endpoint. Valid values: 3000 to 5999.
+     * @return Port of the specified endpoint. Valid values: `3000` to `5999`.
      * 
      */
     public Optional<Output<String>> port() {
@@ -170,7 +170,8 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      * 
      */
@@ -179,7 +180,8 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-     * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+     * 
+     * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
      * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
      * 
      */
@@ -343,7 +345,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
          * 
          * @return builder
          * 
@@ -354,7 +356,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param netType The network type of the endpoint address.
+         * @param netType The network type of the endpoint address. Valid values: `Public`, `Private`, `Inner`.
          * 
          * @return builder
          * 
@@ -395,7 +397,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -406,7 +408,7 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param port Port of the specified endpoint. Valid values: 3000 to 5999.
+         * @param port Port of the specified endpoint. Valid values: `3000` to `5999`.
          * 
          * @return builder
          * 
@@ -459,7 +461,8 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param sslAutoRotate Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-         * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+         * 
+         * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
          * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
          * 
          * @return builder
@@ -472,7 +475,8 @@ public final class ClusterEndpointArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param sslAutoRotate Specifies whether automatic rotation of SSL certificates is enabled. Valid values: `Enable`,`Disable`.
-         * **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
+         * 
+         * &gt; **NOTE:** For a PolarDB for MySQL cluster, this parameter is required, and only one connection string in each endpoint can enable the ssl, for other notes, see [Configure SSL encryption](https://www.alibabacloud.com/help/doc-detail/153182.htm).
          * For a PolarDB for PostgreSQL cluster or a PolarDB-O cluster, this parameter is not required, by default, SSL encryption is enabled for all endpoints.
          * 
          * @return builder

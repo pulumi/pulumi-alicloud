@@ -31,14 +31,14 @@ public final class PrivateSrvNetworkAddressState extends com.pulumi.resources.Re
     }
 
     /**
-     * Private network SRV highly available connection address
+     * (String) Private network SRV highly available connection address
      * 
      */
     @Import(name="privateSrvConnectionStringUri")
     private @Nullable Output<String> privateSrvConnectionStringUri;
 
     /**
-     * @return Private network SRV highly available connection address
+     * @return (String) Private network SRV highly available connection address
      * 
      */
     public Optional<Output<String>> privateSrvConnectionStringUri() {
@@ -92,7 +92,7 @@ public final class PrivateSrvNetworkAddressState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param privateSrvConnectionStringUri Private network SRV highly available connection address
+         * @param privateSrvConnectionStringUri (String) Private network SRV highly available connection address
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class PrivateSrvNetworkAddressState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param privateSrvConnectionStringUri Private network SRV highly available connection address
+         * @param privateSrvConnectionStringUri (String) Private network SRV highly available connection address
          * 
          * @return builder
          * 

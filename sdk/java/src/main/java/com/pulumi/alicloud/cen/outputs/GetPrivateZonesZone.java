@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetPrivateZonesZone {
     /**
-     * @return The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+     * @return (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
      * 
      */
     private String accessRegionId;
@@ -21,34 +21,34 @@ public final class GetPrivateZonesZone {
      */
     private String cenId;
     /**
-     * @return The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+     * @return The service region is the target region of the PrivateZone service accessed through CEN.
      * 
      */
     private String hostRegionId;
     /**
-     * @return The VPC that belongs to the service region.
+     * @return (String) The VPC that belongs to the service region.
      * 
      */
     private String hostVpcId;
     /**
-     * @return The ID of the private zone. It formats as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
+     * @return (String) The ID of the private zone. It formats as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The DNS IP addresses of the PrivateZone service.
+     * @return (String) The DNS IP addresses of the PrivateZone service.
      * 
      */
     private String privateZoneDnsServers;
     /**
-     * @return The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+     * @return The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     private String status;
 
     private GetPrivateZonesZone() {}
     /**
-     * @return The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+     * @return (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
      * 
      */
     public String accessRegionId() {
@@ -62,35 +62,35 @@ public final class GetPrivateZonesZone {
         return this.cenId;
     }
     /**
-     * @return The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+     * @return The service region is the target region of the PrivateZone service accessed through CEN.
      * 
      */
     public String hostRegionId() {
         return this.hostRegionId;
     }
     /**
-     * @return The VPC that belongs to the service region.
+     * @return (String) The VPC that belongs to the service region.
      * 
      */
     public String hostVpcId() {
         return this.hostVpcId;
     }
     /**
-     * @return The ID of the private zone. It formats as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
+     * @return (String) The ID of the private zone. It formats as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The DNS IP addresses of the PrivateZone service.
+     * @return (String) The DNS IP addresses of the PrivateZone service.
      * 
      */
     public String privateZoneDnsServers() {
         return this.privateZoneDnsServers;
     }
     /**
-     * @return The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+     * @return The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     public String status() {

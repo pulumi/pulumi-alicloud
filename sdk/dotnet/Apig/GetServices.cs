@@ -54,7 +54,6 @@ namespace Pulumi.AliCloud.Apig
         ///         Vswitch = new AliCloud.Apig.Inputs.GatewayVswitchArgs
         ///         {
         ///             VswitchId = defaultvswitch.Id,
-        ///             Name = defaultvswitch.VswitchName,
         ///         },
         ///         ZoneConfig = new AliCloud.Apig.Inputs.GatewayZoneConfigArgs
         ///         {
@@ -152,7 +151,6 @@ namespace Pulumi.AliCloud.Apig
         ///         Vswitch = new AliCloud.Apig.Inputs.GatewayVswitchArgs
         ///         {
         ///             VswitchId = defaultvswitch.Id,
-        ///             Name = defaultvswitch.VswitchName,
         ///         },
         ///         ZoneConfig = new AliCloud.Apig.Inputs.GatewayZoneConfigArgs
         ///         {
@@ -250,7 +248,6 @@ namespace Pulumi.AliCloud.Apig
         ///         Vswitch = new AliCloud.Apig.Inputs.GatewayVswitchArgs
         ///         {
         ///             VswitchId = defaultvswitch.Id,
-        ///             Name = defaultvswitch.VswitchName,
         ///         },
         ///         ZoneConfig = new AliCloud.Apig.Inputs.GatewayZoneConfigArgs
         ///         {
@@ -412,7 +409,7 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GetServicesResult
     {
         /// <summary>
-        /// The ID of the Cloud Native API Gateway.
+        /// (String) The ID of the Cloud Native API Gateway.
         /// </summary>
         public readonly string? GatewayId;
         /// <summary>
@@ -420,25 +417,25 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Service IDs.
+        /// (List) A list of Service IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Services.
+        /// (List) A list of name of Services.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group.
+        /// (String) The ID of the resource group.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// A list of Service Entries. Each element contains the following attributes:
+        /// A list of Service Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServicesServiceResult> Services;
         /// <summary>
-        /// service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
+        /// (String) service source type, optional value is K8S/MSE_NACOS/FC3/SAE_K8S_SERVICE/VIP/DNS/AI.
         /// </summary>
         public readonly string? SourceType;
 

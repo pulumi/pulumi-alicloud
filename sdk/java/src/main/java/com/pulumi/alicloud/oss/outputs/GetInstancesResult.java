@@ -21,24 +21,24 @@ public final class GetInstancesResult {
      */
     private String id;
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     private List<GetInstancesInstance> instances;
     private @Nullable String nameRegex;
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The tags of the instance.
+     * @return (Map) The tags of the instance.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -52,14 +52,14 @@ public final class GetInstancesResult {
         return this.id;
     }
     /**
-     * @return A list of instance IDs.
+     * @return (List) A list of instance IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return A list of instances. Each element contains the following attributes:
+     * @return A list of instances.
      * 
      */
     public List<GetInstancesInstance> instances() {
@@ -69,7 +69,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of instance names.
+     * @return (List) A list of instance names.
      * 
      */
     public List<String> names() {
@@ -79,7 +79,7 @@ public final class GetInstancesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The tags of the instance.
+     * @return (Map) The tags of the instance.
      * 
      */
     public Map<String,String> tags() {

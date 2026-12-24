@@ -54,7 +54,7 @@ class GetTlsInspectCaCertificatesResult:
     @pulumi.getter(name="caCertId")
     def ca_cert_id(self) -> Optional[_builtins.str]:
         """
-        CA certificate ID
+        (String) CA certificate ID
         """
         return pulumi.get(self, "ca_cert_id")
 
@@ -62,7 +62,7 @@ class GetTlsInspectCaCertificatesResult:
     @pulumi.getter
     def certificates(self) -> Sequence['outputs.GetTlsInspectCaCertificatesCertificateResult']:
         """
-        A list of Tls Inspect Ca Certificate Entries. Each element contains the following attributes:
+        A list of Tls Inspect Ca Certificate Entries.
         """
         return pulumi.get(self, "certificates")
 
@@ -78,7 +78,7 @@ class GetTlsInspectCaCertificatesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Tls Inspect Ca Certificate IDs.
+        (List) A list of Tls Inspect Ca Certificate IDs.
         """
         return pulumi.get(self, "ids")
 

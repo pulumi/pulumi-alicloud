@@ -47,7 +47,7 @@ export interface GetKvAccountResult {
      */
     readonly id: string;
     /**
-     * The current kv account enable status.
+     * (String) The current kv account enable status.
      */
     readonly status: string;
 }

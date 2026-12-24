@@ -15,14 +15,14 @@ public final class AppAttachmentArgs extends com.pulumi.resources.ResourceArgs {
     public static final AppAttachmentArgs Empty = new AppAttachmentArgs();
 
     /**
-     * The apiId that app apply to access.
+     * The `apiId` that app apply to access.
      * 
      */
     @Import(name="apiId", required=true)
     private Output<String> apiId;
 
     /**
-     * @return The apiId that app apply to access.
+     * @return The `apiId` that app apply to access.
      * 
      */
     public Output<String> apiId() {
@@ -60,14 +60,14 @@ public final class AppAttachmentArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Stage that the app apply to access.
+     * Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     @Import(name="stageName", required=true)
     private Output<String> stageName;
 
     /**
-     * @return Stage that the app apply to access.
+     * @return Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
      * 
      */
     public Output<String> stageName() {
@@ -102,7 +102,7 @@ public final class AppAttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiId The apiId that app apply to access.
+         * @param apiId The `apiId` that app apply to access.
          * 
          * @return builder
          * 
@@ -113,7 +113,7 @@ public final class AppAttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param apiId The apiId that app apply to access.
+         * @param apiId The `apiId` that app apply to access.
          * 
          * @return builder
          * 
@@ -165,7 +165,7 @@ public final class AppAttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageName Stage that the app apply to access.
+         * @param stageName Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class AppAttachmentArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stageName Stage that the app apply to access.
+         * @param stageName Stage that the app apply to access. Valid values: `PRE`, `RELEASE`, `TEST`.
          * 
          * @return builder
          * 

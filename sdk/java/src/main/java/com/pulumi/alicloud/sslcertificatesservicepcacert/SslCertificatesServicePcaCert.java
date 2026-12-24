@@ -36,8 +36,8 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.alicloud.sslcertificatesservice.PcaCertificate;
- * import com.pulumi.alicloud.sslcertificatesservice.PcaCertificateArgs;
+ * import com.pulumi.alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate;
+ * import com.pulumi.alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificateArgs;
  * import com.pulumi.alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert;
  * import com.pulumi.alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCertArgs;
  * import java.util.ArrayList;
@@ -53,7 +53,7 @@ import javax.annotation.Nullable;
  *     }}{@code
  * 
  *     public static void stack(Context ctx) }{{@code
- *         var root = new PcaCertificate("root", PcaCertificateArgs.builder()
+ *         var root = new SslCertificatesServicePcaCertificate("root", SslCertificatesServicePcaCertificateArgs.builder()
  *             .organization("a")
  *             .years(1)
  *             .locality("a")
@@ -62,7 +62,7 @@ import javax.annotation.Nullable;
  *             .commonName("cbc.certqa.cn")
  *             .build());
  * 
- *         var sub = new PcaCertificate("sub", PcaCertificateArgs.builder()
+ *         var sub = new SslCertificatesServicePcaCertificate("sub", SslCertificatesServicePcaCertificateArgs.builder()
  *             .parentIdentifier(root.id())
  *             .organization("a")
  *             .years(1)
@@ -222,7 +222,7 @@ public class SslCertificatesServicePcaCert extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.commonName);
     }
     /**
-     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+     * Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      * 
      */
@@ -230,7 +230,7 @@ public class SslCertificatesServicePcaCert extends com.pulumi.resources.CustomRe
     private Output</* @Nullable */ String> countryCode;
 
     /**
-     * @return Country code of the organization associated with the subordinate CA certificate that issued this certificate.&#92;
+     * @return Country code of the organization associated with the subordinate CA certificate that issued this certificate.
      * For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
      * 
      */
@@ -255,10 +255,12 @@ public class SslCertificatesServicePcaCert extends com.pulumi.resources.CustomRe
      * Validity period of the client certificate, in days.
      * 
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     * 
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      * 
      * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     * 
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      * 
      */
@@ -269,10 +271,12 @@ public class SslCertificatesServicePcaCert extends com.pulumi.resources.CustomRe
      * @return Validity period of the client certificate, in days.
      * 
      * The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+     * 
      * - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
      * - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
      * 
      * &gt; **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+     * 
      * - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
      * 
      */
@@ -356,14 +360,14 @@ public class SslCertificatesServicePcaCert extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.organization);
     }
     /**
-     * Department name. Default: Aliyun CDN.
+     * Department name. Default: `Aliyun` CDN.
      * 
      */
     @Export(name="organizationUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> organizationUnit;
 
     /**
-     * @return Department name. Default: Aliyun CDN.
+     * @return Department name. Default: `Aliyun` CDN.
      * 
      */
     public Output<Optional<String>> organizationUnit() {
@@ -446,8 +450,9 @@ public class SslCertificatesServicePcaCert extends com.pulumi.resources.CustomRe
         return Codegen.optional(this.state);
     }
     /**
-     * The status of the certificate. Valid values:
+     * The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     * 
      * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      * 
      */
@@ -455,8 +460,9 @@ public class SslCertificatesServicePcaCert extends com.pulumi.resources.CustomRe
     private Output<String> status;
 
     /**
-     * @return The status of the certificate. Valid values:
+     * @return The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
      * - `REVOKE`: indicates that the certificate has been revoked.
+     * 
      * &gt; **NOTE:** If you want to destroy `alicloud.sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
      * 
      */

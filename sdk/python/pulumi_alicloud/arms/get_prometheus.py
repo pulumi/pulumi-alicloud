@@ -83,7 +83,7 @@ class GetPrometheusResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Prometheus names.
+        (List) A list of Prometheus names.
         """
         return pulumi.get(self, "names")
 
@@ -96,7 +96,7 @@ class GetPrometheusResult:
     @pulumi.getter
     def prometheis(self) -> Sequence['outputs.GetPrometheusPrometheiResult']:
         """
-        A list of Prometheus. Each element contains the following attributes:
+        A list of Prometheus.
         """
         return pulumi.get(self, "prometheis")
 
@@ -104,7 +104,7 @@ class GetPrometheusResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -112,7 +112,7 @@ class GetPrometheusResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the Prometheus.
+        (Map) The tag of the Prometheus.
         """
         return pulumi.get(self, "tags")
 

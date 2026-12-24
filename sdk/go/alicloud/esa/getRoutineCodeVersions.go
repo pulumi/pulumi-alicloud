@@ -75,7 +75,7 @@ type GetRoutineCodeVersionsResult struct {
 	OutputFile    *string  `pulumi:"outputFile"`
 	RoutineName   string   `pulumi:"routineName"`
 	SearchKeyWord *string  `pulumi:"searchKeyWord"`
-	// A list of Routine Code Versions. Each element contains the following attributes:
+	// A list of Routine Code Versions.
 	Versions []GetRoutineCodeVersionsVersion `pulumi:"versions"`
 }
 
@@ -136,7 +136,7 @@ func (o GetRoutineCodeVersionsResultOutput) SearchKeyWord() pulumi.StringPtrOutp
 	return o.ApplyT(func(v GetRoutineCodeVersionsResult) *string { return v.SearchKeyWord }).(pulumi.StringPtrOutput)
 }
 
-// A list of Routine Code Versions. Each element contains the following attributes:
+// A list of Routine Code Versions.
 func (o GetRoutineCodeVersionsResultOutput) Versions() GetRoutineCodeVersionsVersionArrayOutput {
 	return o.ApplyT(func(v GetRoutineCodeVersionsResult) []GetRoutineCodeVersionsVersion { return v.Versions }).(GetRoutineCodeVersionsVersionArrayOutput)
 }

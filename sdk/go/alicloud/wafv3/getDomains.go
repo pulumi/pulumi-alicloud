@@ -89,9 +89,9 @@ type GetDomainsArgs struct {
 // A collection of values returned by getDomains.
 type GetDomainsResult struct {
 	Backend *string `pulumi:"backend"`
-	// The name of the domain.
+	// (String) The name of the domain.
 	Domain *string `pulumi:"domain"`
-	// A list of Domain Entries. Each element contains the following attributes:
+	// A list of Domain Entries.
 	Domains       []GetDomainsDomain `pulumi:"domains"`
 	EnableDetails *bool              `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
@@ -149,12 +149,12 @@ func (o GetDomainsResultOutput) Backend() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.Backend }).(pulumi.StringPtrOutput)
 }
 
-// The name of the domain.
+// (String) The name of the domain.
 func (o GetDomainsResultOutput) Domain() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetDomainsResult) *string { return v.Domain }).(pulumi.StringPtrOutput)
 }
 
-// A list of Domain Entries. Each element contains the following attributes:
+// A list of Domain Entries.
 func (o GetDomainsResultOutput) Domains() GetDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetDomainsResult) []GetDomainsDomain { return v.Domains }).(GetDomainsDomainArrayOutput)
 }

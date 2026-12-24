@@ -13,19 +13,19 @@ namespace Pulumi.AliCloud.Apig.Inputs
     public sealed class GatewayEnvironmentArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The alias of the environment.
+        /// (String) The alias of the environment.
         /// </summary>
         [Input("alias")]
         public Input<string>? Alias { get; set; }
 
         /// <summary>
-        /// The ID of the environment.
+        /// (String) The ID of the environment.
         /// </summary>
         [Input("environmentId")]
         public Input<string>? EnvironmentId { get; set; }
 
         /// <summary>
-        /// The name of the availability zone for the gateway.
+        /// (String) The name of the availability zone for the gateway.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }

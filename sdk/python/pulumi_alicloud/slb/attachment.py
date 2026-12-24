@@ -31,9 +31,9 @@ class AttachmentArgs:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of instance ids to added backend server in the SLB.
         :param pulumi.Input[_builtins.str] load_balancer_id: ID of the load balancer.
         :param pulumi.Input[_builtins.str] backend_servers: The backend servers of the load balancer.
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
-        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to ecs.
-        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to 100.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
+        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
+        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to `100`.
         """
         pulumi.set(__self__, "instance_ids", instance_ids)
         pulumi.set(__self__, "load_balancer_id", load_balancer_id)
@@ -86,7 +86,7 @@ class AttachmentArgs:
     @pulumi.getter(name="deleteProtectionValidation")
     def delete_protection_validation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         """
         return pulumi.get(self, "delete_protection_validation")
 
@@ -98,7 +98,7 @@ class AttachmentArgs:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the instances. Valid value ecs, eni. Default to ecs.
+        Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
         """
         return pulumi.get(self, "server_type")
 
@@ -110,7 +110,7 @@ class AttachmentArgs:
     @pulumi.getter
     def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Weight of the instances. Valid value range: [0-100]. Default to 100.
+        Weight of the instances. Valid value range: [0-100]. Default to `100`.
         """
         return pulumi.get(self, "weight")
 
@@ -132,11 +132,11 @@ class _AttachmentState:
         Input properties used for looking up and filtering Attachment resources.
 
         :param pulumi.Input[_builtins.str] backend_servers: The backend servers of the load balancer.
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of instance ids to added backend server in the SLB.
         :param pulumi.Input[_builtins.str] load_balancer_id: ID of the load balancer.
-        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to ecs.
-        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to 100.
+        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
+        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to `100`.
         """
         if backend_servers is not None:
             pulumi.set(__self__, "backend_servers", backend_servers)
@@ -167,7 +167,7 @@ class _AttachmentState:
     @pulumi.getter(name="deleteProtectionValidation")
     def delete_protection_validation(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         """
         return pulumi.get(self, "delete_protection_validation")
 
@@ -203,7 +203,7 @@ class _AttachmentState:
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the instances. Valid value ecs, eni. Default to ecs.
+        Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
         """
         return pulumi.get(self, "server_type")
 
@@ -215,7 +215,7 @@ class _AttachmentState:
     @pulumi.getter
     def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Weight of the instances. Valid value range: [0-100]. Default to 100.
+        Weight of the instances. Valid value range: [0-100]. Default to `100`.
         """
         return pulumi.get(self, "weight")
 
@@ -304,11 +304,11 @@ class Attachment(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] backend_servers: The backend servers of the load balancer.
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of instance ids to added backend server in the SLB.
         :param pulumi.Input[_builtins.str] load_balancer_id: ID of the load balancer.
-        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to ecs.
-        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to 100.
+        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
+        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to `100`.
         """
         ...
     @overload
@@ -444,11 +444,11 @@ class Attachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] backend_servers: The backend servers of the load balancer.
-        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        :param pulumi.Input[_builtins.bool] delete_protection_validation: Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of instance ids to added backend server in the SLB.
         :param pulumi.Input[_builtins.str] load_balancer_id: ID of the load balancer.
-        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to ecs.
-        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to 100.
+        :param pulumi.Input[_builtins.str] server_type: Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
+        :param pulumi.Input[_builtins.int] weight: Weight of the instances. Valid value range: [0-100]. Default to `100`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -492,7 +492,7 @@ class Attachment(pulumi.CustomResource):
     @pulumi.getter(name="deleteProtectionValidation")
     def delete_protection_validation(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+        Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
         """
         return pulumi.get(self, "delete_protection_validation")
 
@@ -516,7 +516,7 @@ class Attachment(pulumi.CustomResource):
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Type of the instances. Valid value ecs, eni. Default to ecs.
+        Type of the instances. Valid value ecs, eni. Default to `ecs`. Valid values: `eni`, `ecs`.
         """
         return pulumi.get(self, "server_type")
 
@@ -524,7 +524,7 @@ class Attachment(pulumi.CustomResource):
     @pulumi.getter
     def weight(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Weight of the instances. Valid value range: [0-100]. Default to 100.
+        Weight of the instances. Valid value range: [0-100]. Default to `100`.
         """
         return pulumi.get(self, "weight")
 

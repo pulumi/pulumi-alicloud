@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetPrivateZonesZoneResult
     {
         /// <summary>
-        /// The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
+        /// (String) The access region. The access region is the region of the cloud resource that accesses the PrivateZone service through CEN.
         /// </summary>
         public readonly string AccessRegionId;
         /// <summary>
@@ -22,23 +22,23 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+        /// The service region is the target region of the PrivateZone service accessed through CEN.
         /// </summary>
         public readonly string HostRegionId;
         /// <summary>
-        /// The VPC that belongs to the service region.
+        /// (String) The VPC that belongs to the service region.
         /// </summary>
         public readonly string HostVpcId;
         /// <summary>
-        /// The ID of the private zone. It formats as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
+        /// (String) The ID of the private zone. It formats as `&lt;cen_id&gt;:&lt;access_region_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The DNS IP addresses of the PrivateZone service.
+        /// (String) The DNS IP addresses of the PrivateZone service.
         /// </summary>
         public readonly string PrivateZoneDnsServers;
         /// <summary>
-        /// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+        /// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
         /// </summary>
         public readonly string Status;
 

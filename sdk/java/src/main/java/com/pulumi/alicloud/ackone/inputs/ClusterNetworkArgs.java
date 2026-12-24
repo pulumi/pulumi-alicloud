@@ -18,14 +18,14 @@ public final class ClusterNetworkArgs extends com.pulumi.resources.ResourceArgs 
     public static final ClusterNetworkArgs Empty = new ClusterNetworkArgs();
 
     /**
-     * Security group to which the cluster belongs.
+     * (List) Security group to which the cluster belongs.
      * 
      */
     @Import(name="securityGroupIds")
     private @Nullable Output<List<String>> securityGroupIds;
 
     /**
-     * @return Security group to which the cluster belongs.
+     * @return (List) Security group to which the cluster belongs.
      * 
      */
     public Optional<Output<List<String>>> securityGroupIds() {
@@ -89,7 +89,7 @@ public final class ClusterNetworkArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param securityGroupIds Security group to which the cluster belongs.
+         * @param securityGroupIds (List) Security group to which the cluster belongs.
          * 
          * @return builder
          * 
@@ -100,7 +100,7 @@ public final class ClusterNetworkArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param securityGroupIds Security group to which the cluster belongs.
+         * @param securityGroupIds (List) Security group to which the cluster belongs.
          * 
          * @return builder
          * 
@@ -110,7 +110,7 @@ public final class ClusterNetworkArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param securityGroupIds Security group to which the cluster belongs.
+         * @param securityGroupIds (List) Security group to which the cluster belongs.
          * 
          * @return builder
          * 

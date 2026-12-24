@@ -102,7 +102,7 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly backendServers: pulumi.Output<outputs.ens.LoadBalancerBackendServer[] | undefined>;
     /**
-     * The creation Time (UTC) of the load balancing instance.
+     * (String) The creation Time (UTC) of the load balancing instance.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -122,11 +122,11 @@ export class LoadBalancer extends pulumi.CustomResource {
      */
     declare public readonly networkId: pulumi.Output<string>;
     /**
-     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * The status of the SLB instance.
+     * (String) The status of the SLB instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -197,7 +197,7 @@ export interface LoadBalancerState {
      */
     backendServers?: pulumi.Input<pulumi.Input<inputs.ens.LoadBalancerBackendServer>[] | undefined>;
     /**
-     * The creation Time (UTC) of the load balancing instance.
+     * (String) The creation Time (UTC) of the load balancing instance.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -217,11 +217,11 @@ export interface LoadBalancerState {
      */
     networkId?: pulumi.Input<string | undefined>;
     /**
-     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the SLB instance.
+     * (String) The status of the SLB instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -255,7 +255,7 @@ export interface LoadBalancerArgs {
      */
     networkId: pulumi.Input<string>;
     /**
-     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo
+     * Server Load Balancer Instance Payment Type. Value:PayAsYouGo. Valid values: `PayAsYouGo`.
      */
     paymentType: pulumi.Input<string>;
     /**

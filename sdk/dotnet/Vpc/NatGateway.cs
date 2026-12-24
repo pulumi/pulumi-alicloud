@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
     /// 
     /// &gt; **NOTE:** Resource bandwidth packages will not be supported since 00:00 on November 4, 2017, and public IP can be replaced be elastic IPs.
     /// If a Nat Gateway has already bought some bandwidth packages, it can not bind elastic IP and you have to submit the [work order](https://selfservice.console.aliyun.com/ticket/createIndex) to solve.
-    /// If you want to add public IP, you can use resource 'alicloud_eip_association' to bind several elastic IPs for one Nat Gateway.
+    /// If you want to add public IP, you can use resource `alicloud.ecs.EipAssociation` to bind several elastic IPs for one Nat Gateway.
     /// 
     /// &gt; **NOTE:** When you create an enhanced NAT gateway for the first time, the system automatically creates the service-linked role AliyunServiceRoleForNatgw. Then, the system attaches the permission policy AliyunServiceRolePolicyForNatgw to the role. This allows the NAT gateway to access other resources on Alibaba Cloud. For more information, see Service-linked roles.
     /// 
@@ -22,11 +22,13 @@ namespace Pulumi.AliCloud.Vpc
     /// 
     /// &gt; **NOTE:** Available since v1.37.0.
     /// 
+    /// &gt; **NOTE:** Destroying a `Subscription` or `PrePaid` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic usage
     /// 
-    /// - create enhanced nat gateway
+    /// * create enhanced nat gateway
     /// 
     /// ```csharp
     /// using System.Collections.Generic;
@@ -66,7 +68,7 @@ namespace Pulumi.AliCloud.Vpc
     /// });
     /// ```
     /// 
-    /// - transform nat from Normal to Enhanced
+    /// * transform nat from Normal to Enhanced
     /// &gt; **NOTE:** You must set `NatType` to `Enhanced` and set `VswitchId`.
     /// 
     /// ```csharp
@@ -126,7 +128,10 @@ namespace Pulumi.AliCloud.Vpc
         public Output<Outputs.NatGatewayAccessMode> AccessMode { get; private set; } = null!;
 
         /// <summary>
-        /// The disaster recovery mode of the NAT gateway. **NOTE:** `AvailabilityMode` requires `NatType` to be set to `Enhanced`. Valid values:
+        /// The disaster recovery mode of the NAT gateway.
+        /// 
+        /// &gt; **NOTE:** `AvailabilityMode` requires `NatType` to be set to `Enhanced`. Valid values:
+        /// 
         /// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
         /// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         /// </summary>
@@ -142,7 +147,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        /// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `Null`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
@@ -168,7 +173,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool?> Force { get; private set; } = null!;
 
         /// <summary>
-        /// The nat gateway will auto create a forward item.
+        /// (String) The nat gateway will auto create a forward item.
         /// </summary>
         [Output("forwardTableIds")]
         public Output<string> ForwardTableIds { get; private set; } = null!;
@@ -180,7 +185,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool> IcmpReplyEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead.
+        /// Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// 
         /// &gt; **NOTE:** From version 1.194.0, `EipBindMode` can be modified. If the `EipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `EipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
         /// 
@@ -191,7 +196,9 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> InstanceChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `InternetChargeType` cannot be set to `PayBySpec`.
+        /// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+        /// 
+        /// &gt; **NOTE:** From version 1.137.0, `InternetChargeType` cannot be set to `PayBySpec`.
         /// </summary>
         [Output("internetChargeType")]
         public Output<string> InternetChargeType { get; private set; } = null!;
@@ -204,13 +211,15 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+        /// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `Null`.
         /// </summary>
         [Output("natGatewayName")]
         public Output<string> NatGatewayName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `NatType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        /// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+        /// 
+        /// &gt; **NOTE:** From version 1.137.0, `NatType` cannot be set to `Normal`. The parameter is immutable after resource creation.
         /// </summary>
         [Output("natType")]
         public Output<string> NatType { get; private set; } = null!;
@@ -222,14 +231,17 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> NetworkType { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+        /// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        /// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+        /// 
+        /// &gt; **NOTE:** International station only supports `Subscription`.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
@@ -241,19 +253,19 @@ namespace Pulumi.AliCloud.Vpc
         public Output<bool?> PrivateLinkEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The nat gateway will auto create a snat item.
+        /// (String) The nat gateway will auto create a snat item.
         /// </summary>
         [Output("snatTableIds")]
         public Output<string> SnatTableIds { get; private set; } = null!;
 
         /// <summary>
-        /// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `InternetChargeType` is `PayBySpec` and `NetworkType` is `Internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        /// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `InternetChargeType` is `PayBySpec` and `NetworkType` is `Internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         /// </summary>
         [Output("specification")]
         public Output<string> Specification { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.121.0) The status of NAT gateway.
+        /// (String, Available since v1.121.0) The status of NAT gateway.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -271,7 +283,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The id of VSwitch. The parameter is immutable after resource creation.
+        /// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         /// </summary>
         [Output("vswitchId")]
         public Output<string?> VswitchId { get; private set; } = null!;
@@ -329,7 +341,10 @@ namespace Pulumi.AliCloud.Vpc
         public Input<Inputs.NatGatewayAccessModeArgs>? AccessMode { get; set; }
 
         /// <summary>
-        /// The disaster recovery mode of the NAT gateway. **NOTE:** `AvailabilityMode` requires `NatType` to be set to `Enhanced`. Valid values:
+        /// The disaster recovery mode of the NAT gateway.
+        /// 
+        /// &gt; **NOTE:** `AvailabilityMode` requires `NatType` to be set to `Enhanced`. Valid values:
+        /// 
         /// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
         /// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         /// </summary>
@@ -345,7 +360,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        /// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -377,7 +392,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? IcmpReplyEnabled { get; set; }
 
         /// <summary>
-        /// Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead.
+        /// Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// 
         /// &gt; **NOTE:** From version 1.194.0, `EipBindMode` can be modified. If the `EipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `EipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
         /// 
@@ -388,7 +403,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `InternetChargeType` cannot be set to `PayBySpec`.
+        /// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+        /// 
+        /// &gt; **NOTE:** From version 1.137.0, `InternetChargeType` cannot be set to `PayBySpec`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
@@ -401,13 +418,15 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+        /// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `Null`.
         /// </summary>
         [Input("natGatewayName")]
         public Input<string>? NatGatewayName { get; set; }
 
         /// <summary>
-        /// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `NatType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        /// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+        /// 
+        /// &gt; **NOTE:** From version 1.137.0, `NatType` cannot be set to `Normal`. The parameter is immutable after resource creation.
         /// </summary>
         [Input("natType")]
         public Input<string>? NatType { get; set; }
@@ -419,14 +438,17 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+        /// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        /// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+        /// 
+        /// &gt; **NOTE:** International station only supports `Subscription`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -438,7 +460,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? PrivateLinkEnabled { get; set; }
 
         /// <summary>
-        /// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `InternetChargeType` is `PayBySpec` and `NetworkType` is `Internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        /// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `InternetChargeType` is `PayBySpec` and `NetworkType` is `Internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         /// </summary>
         [Input("specification")]
         public Input<string>? Specification { get; set; }
@@ -462,7 +484,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string> VpcId { get; set; } = null!;
 
         /// <summary>
-        /// The id of VSwitch. The parameter is immutable after resource creation.
+        /// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }
@@ -482,7 +504,10 @@ namespace Pulumi.AliCloud.Vpc
         public Input<Inputs.NatGatewayAccessModeGetArgs>? AccessMode { get; set; }
 
         /// <summary>
-        /// The disaster recovery mode of the NAT gateway. **NOTE:** `AvailabilityMode` requires `NatType` to be set to `Enhanced`. Valid values:
+        /// The disaster recovery mode of the NAT gateway.
+        /// 
+        /// &gt; **NOTE:** `AvailabilityMode` requires `NatType` to be set to `Enhanced`. Valid values:
+        /// 
         /// - `CrossAZ`: cross-zone disaster recovery (default). The NAT gateway is deployed across multiple zones.
         /// - `SingleAZ`: single-zone disaster recovery. The NAT gateway is deployed in a single zone.
         /// </summary>
@@ -498,7 +523,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to null.
+        /// Description of the nat gateway, This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Defaults to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -524,7 +549,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? Force { get; set; }
 
         /// <summary>
-        /// The nat gateway will auto create a forward item.
+        /// (String) The nat gateway will auto create a forward item.
         /// </summary>
         [Input("forwardTableIds")]
         public Input<string>? ForwardTableIds { get; set; }
@@ -536,7 +561,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? IcmpReplyEnabled { get; set; }
 
         /// <summary>
-        /// Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead.
+        /// Field `InstanceChargeType` has been deprecated from provider version 1.121.0. New field `PaymentType` instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// 
         /// &gt; **NOTE:** From version 1.194.0, `EipBindMode` can be modified. If the `EipBindMode` parameter is set to `MULTI_BINDED` when the NAT gateway is created, you can change the value of this parameter from `MULTI_BINDED` to `NAT`. If the `EipBindMode` parameter is set to `NAT` when the NAT gateway is created, you cannot change the value of this parameter from `NAT` to `MULTI_BINDED`.
         /// 
@@ -547,7 +572,9 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? InstanceChargeType { get; set; }
 
         /// <summary>
-        /// The internet charge type. Valid values `PayByLcu`. The `PayByLcu` is only support enhanced NAT. **NOTE:** From version 1.137.0, `InternetChargeType` cannot be set to `PayBySpec`.
+        /// The internet charge type. Valid values `PayByLcu`, `PayBySpec`. The `PayByLcu` is only support enhanced NAT.
+        /// 
+        /// &gt; **NOTE:** From version 1.137.0, `InternetChargeType` cannot be set to `PayBySpec`.
         /// </summary>
         [Input("internetChargeType")]
         public Input<string>? InternetChargeType { get; set; }
@@ -560,13 +587,15 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to null.
+        /// Name of the nat gateway. The value can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Defaults to `Null`.
         /// </summary>
         [Input("natGatewayName")]
         public Input<string>? NatGatewayName { get; set; }
 
         /// <summary>
-        /// The type of NAT gateway. Valid values: `Enhanced`. **NOTE:** From version 1.137.0, `NatType` cannot be set to `Normal`. The parameter is immutable after resource creation.
+        /// The type of NAT gateway. Valid values: `Enhanced`, `Normal`.
+        /// 
+        /// &gt; **NOTE:** From version 1.137.0, `NatType` cannot be set to `Normal`. The parameter is immutable after resource creation.
         /// </summary>
         [Input("natType")]
         public Input<string>? NatType { get; set; }
@@ -578,14 +607,17 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// The billing method of the NAT gateway. Valid values are `PayAsYouGo`. Default to `PayAsYouGo`.
+        /// The billing method of the NAT gateway. Valid values are `PayAsYouGo`, `Subscription`. Default to `PayAsYouGo`. This parameter conflicts with `InstanceChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Valid values: [1-9, 12, 24, 36]. At present, the provider does not support modify "period" and you can do that via web console. **NOTE:** International station only supports `Subscription`.
+        /// The duration that you will buy the resource, in month. It is valid when `PaymentType` is `Subscription`. Valid values: `1-9`, `12`, `24`, `36`. At present, the provider does not support modify "period" and you can do that via web console.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
+        /// 
+        /// &gt; **NOTE:** International station only supports `Subscription`.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
@@ -597,19 +629,19 @@ namespace Pulumi.AliCloud.Vpc
         public Input<bool>? PrivateLinkEnabled { get; set; }
 
         /// <summary>
-        /// The nat gateway will auto create a snat item.
+        /// (String) The nat gateway will auto create a snat item.
         /// </summary>
         [Input("snatTableIds")]
         public Input<string>? SnatTableIds { get; set; }
 
         /// <summary>
-        /// The specification of the nat gateway. Valid values are `Small`, `Middle` and `Large`. Effective when `InternetChargeType` is `PayBySpec` and `NetworkType` is `Internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
+        /// The specification of the nat gateway. Valid values are `Large`, `Middle`, `Small`, `XLarge.1`. Effective when `InternetChargeType` is `PayBySpec` and `NetworkType` is `Internet`. Details refer to [Nat Gateway Specification](https://help.aliyun.com/document_detail/203500.html).
         /// </summary>
         [Input("specification")]
         public Input<string>? Specification { get; set; }
 
         /// <summary>
-        /// (Available since v1.121.0) The status of NAT gateway.
+        /// (String, Available since v1.121.0) The status of NAT gateway.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -633,7 +665,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The id of VSwitch. The parameter is immutable after resource creation.
+        /// The ID of the VSwitch to which the NAT gateway belongs. This parameter is required when you create a NAT gateway. Make sure that the zone of the VSwitch supports NAT gateways and the VSwitch has available IP addresses, then the system assigns an idle private IP address in the VSwitch to the NAT gateway. The parameter is immutable after resource creation.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

@@ -126,7 +126,7 @@ namespace Pulumi.AliCloud.Rds
     public partial class DbInstanceEndpoint : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The internal endpoint.
+        /// (String) The internal endpoint.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -144,13 +144,13 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> DbInstanceEndpointDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The Endpoint ID of the instance.
+        /// (String) The Endpoint ID of the instance.
         /// </summary>
         [Output("dbInstanceEndpointId")]
         public Output<string> DbInstanceEndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the endpoint.
+        /// (String) The type of the endpoint.
         /// </summary>
         [Output("dbInstanceEndpointType")]
         public Output<string> DbInstanceEndpointType { get; private set; } = null!;
@@ -162,25 +162,25 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the IP address.
+        /// (String) The type of the IP address.
         /// </summary>
         [Output("ipType")]
         public Output<string> IpType { get; private set; } = null!;
 
         /// <summary>
-        /// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `NodeItems` below.
+        /// The information about the node that is configured for the endpoint.  It contains two sub-fields(`NodeId` and weight). See `NodeItems` below.
         /// </summary>
         [Output("nodeItems")]
         public Output<ImmutableArray<Outputs.DbInstanceEndpointNodeItem>> NodeItems { get; private set; } = null!;
 
         /// <summary>
-        /// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        /// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
 
         /// <summary>
-        /// The IP address of the internal endpoint.
+        /// (String) The IP address of the internal endpoint.
         /// </summary>
         [Output("privateIpAddress")]
         public Output<string> PrivateIpAddress { get; private set; } = null!;
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.Rds
         private InputList<Inputs.DbInstanceEndpointNodeItemArgs>? _nodeItems;
 
         /// <summary>
-        /// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `NodeItems` below.
+        /// The information about the node that is configured for the endpoint.  It contains two sub-fields(`NodeId` and weight). See `NodeItems` below.
         /// </summary>
         public InputList<Inputs.DbInstanceEndpointNodeItemArgs> NodeItems
         {
@@ -274,7 +274,7 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        /// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         /// </summary>
         [Input("port", required: true)]
         public Input<string> Port { get; set; } = null!;
@@ -300,7 +300,7 @@ namespace Pulumi.AliCloud.Rds
     public sealed class DbInstanceEndpointState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The internal endpoint.
+        /// (String) The internal endpoint.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -318,13 +318,13 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbInstanceEndpointDescription { get; set; }
 
         /// <summary>
-        /// The Endpoint ID of the instance.
+        /// (String) The Endpoint ID of the instance.
         /// </summary>
         [Input("dbInstanceEndpointId")]
         public Input<string>? DbInstanceEndpointId { get; set; }
 
         /// <summary>
-        /// The type of the endpoint.
+        /// (String) The type of the endpoint.
         /// </summary>
         [Input("dbInstanceEndpointType")]
         public Input<string>? DbInstanceEndpointType { get; set; }
@@ -336,7 +336,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// The type of the IP address.
+        /// (String) The type of the IP address.
         /// </summary>
         [Input("ipType")]
         public Input<string>? IpType { get; set; }
@@ -345,7 +345,7 @@ namespace Pulumi.AliCloud.Rds
         private InputList<Inputs.DbInstanceEndpointNodeItemGetArgs>? _nodeItems;
 
         /// <summary>
-        /// The information about the node that is configured for the endpoint.  It contains two sub-fields(node_id and weight). See `NodeItems` below.
+        /// The information about the node that is configured for the endpoint.  It contains two sub-fields(`NodeId` and weight). See `NodeItems` below.
         /// </summary>
         public InputList<Inputs.DbInstanceEndpointNodeItemGetArgs> NodeItems
         {
@@ -354,13 +354,13 @@ namespace Pulumi.AliCloud.Rds
         }
 
         /// <summary>
-        /// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: 3000 to 5999.
+        /// The port number of the internal endpoint. You can specify the port number for the internal endpoint.Valid values: `3000` to `5999`.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
 
         /// <summary>
-        /// The IP address of the internal endpoint.
+        /// (String) The IP address of the internal endpoint.
         /// </summary>
         [Input("privateIpAddress")]
         public Input<string>? PrivateIpAddress { get; set; }

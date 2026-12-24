@@ -74,6 +74,7 @@ public final class DeliveryChannelResourceChangeDeliveryArgs extends com.pulumi.
      * The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - SLS
      * 
      */
@@ -84,6 +85,7 @@ public final class DeliveryChannelResourceChangeDeliveryArgs extends com.pulumi.
      * @return The type of the delivery destination.
      * 
      * Valid values:
+     * 
      * - SLS
      * 
      */
@@ -193,6 +195,7 @@ public final class DeliveryChannelResourceChangeDeliveryArgs extends com.pulumi.
          * @param targetType The type of the delivery destination.
          * 
          * Valid values:
+         * 
          * - SLS
          * 
          * @return builder
@@ -207,6 +210,7 @@ public final class DeliveryChannelResourceChangeDeliveryArgs extends com.pulumi.
          * @param targetType The type of the delivery destination.
          * 
          * Valid values:
+         * 
          * - SLS
          * 
          * @return builder

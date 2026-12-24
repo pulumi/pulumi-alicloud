@@ -14,17 +14,17 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetImagesImage struct {
-	// The description of the image.
+	// (String) The description of the image.
 	Description string `pulumi:"description"`
-	// The ID of the Instance Image.
+	// (String) The ID of the Instance Image.
 	Id string `pulumi:"id"`
-	// The ID of the image.
+	// (String) The ID of the image.
 	ImageId string `pulumi:"imageId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	ImageName string `pulumi:"imageName"`
-	// The type of the image. Valid values: `app`, `custom`, `system`.
+	// The image type. Valid values: `app`, `custom`, `system`.
 	ImageType string `pulumi:"imageType"`
-	// The platform of Plan supported.
+	// Available in v1.161.0. The platform of Image supported. Valid values: `Linux`, `Windows`.
 	Platform string `pulumi:"platform"`
 }
 
@@ -40,17 +40,17 @@ type GetImagesImageInput interface {
 }
 
 type GetImagesImageArgs struct {
-	// The description of the image.
+	// (String) The description of the image.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Instance Image.
+	// (String) The ID of the Instance Image.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the image.
+	// (String) The ID of the image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	ImageName pulumi.StringInput `pulumi:"imageName"`
-	// The type of the image. Valid values: `app`, `custom`, `system`.
+	// The image type. Valid values: `app`, `custom`, `system`.
 	ImageType pulumi.StringInput `pulumi:"imageType"`
-	// The platform of Plan supported.
+	// Available in v1.161.0. The platform of Image supported. Valid values: `Linux`, `Windows`.
 	Platform pulumi.StringInput `pulumi:"platform"`
 }
 
@@ -105,32 +105,32 @@ func (o GetImagesImageOutput) ToGetImagesImageOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The description of the image.
+// (String) The description of the image.
 func (o GetImagesImageOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Instance Image.
+// (String) The ID of the Instance Image.
 func (o GetImagesImageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the image.
+// (String) The ID of the image.
 func (o GetImagesImageOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetImagesImageOutput) ImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageName }).(pulumi.StringOutput)
 }
 
-// The type of the image. Valid values: `app`, `custom`, `system`.
+// The image type. Valid values: `app`, `custom`, `system`.
 func (o GetImagesImageOutput) ImageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.ImageType }).(pulumi.StringOutput)
 }
 
-// The platform of Plan supported.
+// Available in v1.161.0. The platform of Image supported. Valid values: `Linux`, `Windows`.
 func (o GetImagesImageOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImagesImage) string { return v.Platform }).(pulumi.StringOutput)
 }
@@ -156,31 +156,31 @@ func (o GetImagesImageArrayOutput) Index(i pulumi.IntInput) GetImagesImageOutput
 }
 
 type GetInstancesInstance struct {
-	// The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+	// (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// The time when the simple application server was created.
+	// (String) The time when the simple application server was created.
 	CreateTime string `pulumi:"createTime"`
-	// The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+	// (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
 	DdosStatus string `pulumi:"ddosStatus"`
-	// The time when the simple application server expires.
+	// (String) The time when the simple application server expires.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id string `pulumi:"id"`
-	// The ID of the simple application server Image.
+	// (String) The ID of the simple application server Image.
 	ImageId string `pulumi:"imageId"`
-	// The internal IP address of the simple application server.
+	// (String) The internal IP address of the simple application server.
 	InnerIpAddress string `pulumi:"innerIpAddress"`
-	// The ID of the simple application server.
+	// (String) The ID of the simple application server.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	InstanceName string `pulumi:"instanceName"`
-	// The billing method of the simple application server.
+	// The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// The ID of the simple application server plan.
+	// (String) The ID of the simple application server plan.
 	PlanId string `pulumi:"planId"`
-	// The public IP address of the simple application server.
+	// (String) The public IP address of the simple application server.
 	PublicIpAddress string `pulumi:"publicIpAddress"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
 	Status string `pulumi:"status"`
 }
 
@@ -196,31 +196,31 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+	// (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// The time when the simple application server was created.
+	// (String) The time when the simple application server was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+	// (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
 	DdosStatus pulumi.StringInput `pulumi:"ddosStatus"`
-	// The time when the simple application server expires.
+	// (String) The time when the simple application server expires.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The ID of the Instance.
+	// (String) The ID of the Instance.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the simple application server Image.
+	// (String) The ID of the simple application server Image.
 	ImageId pulumi.StringInput `pulumi:"imageId"`
-	// The internal IP address of the simple application server.
+	// (String) The internal IP address of the simple application server.
 	InnerIpAddress pulumi.StringInput `pulumi:"innerIpAddress"`
-	// The ID of the simple application server.
+	// (String) The ID of the simple application server.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The billing method of the simple application server.
+	// The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The ID of the simple application server plan.
+	// (String) The ID of the simple application server plan.
 	PlanId pulumi.StringInput `pulumi:"planId"`
-	// The public IP address of the simple application server.
+	// (String) The public IP address of the simple application server.
 	PublicIpAddress pulumi.StringInput `pulumi:"publicIpAddress"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -275,67 +275,67 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
+// (String) The billing status of the simple application server. Valid values: `Normal`, `Expired` and `Overdue`.
 func (o GetInstancesInstanceOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The time when the simple application server was created.
+// (String) The time when the simple application server was created.
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
+// (String) The DDoS protection status. Valid values: `Normal`, `BlackHole`, and `Defense`.
 func (o GetInstancesInstanceOutput) DdosStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.DdosStatus }).(pulumi.StringOutput)
 }
 
-// The time when the simple application server expires.
+// (String) The time when the simple application server expires.
 func (o GetInstancesInstanceOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Instance.
+// (String) The ID of the Instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the simple application server Image.
+// (String) The ID of the simple application server Image.
 func (o GetInstancesInstanceOutput) ImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.ImageId }).(pulumi.StringOutput)
 }
 
-// The internal IP address of the simple application server.
+// (String) The internal IP address of the simple application server.
 func (o GetInstancesInstanceOutput) InnerIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InnerIpAddress }).(pulumi.StringOutput)
 }
 
-// The ID of the simple application server.
+// (String) The ID of the simple application server.
 func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetInstancesInstanceOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The billing method of the simple application server.
+// The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The ID of the simple application server plan.
+// (String) The ID of the simple application server plan.
 func (o GetInstancesInstanceOutput) PlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PlanId }).(pulumi.StringOutput)
 }
 
-// The public IP address of the simple application server.
+// (String) The public IP address of the simple application server.
 func (o GetInstancesInstanceOutput) PublicIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PublicIpAddress }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -361,15 +361,15 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 }
 
 type GetServerCustomImagesImage struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	CustomImageId string `pulumi:"customImageId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	CustomImageName string `pulumi:"customImageName"`
-	// Image description information.
+	// (String) Image description information.
 	Description string `pulumi:"description"`
-	// The ID of the Custom Image.
+	// (String) The ID of the Custom Image.
 	Id string `pulumi:"id"`
-	// The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+	// (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
 	Platform string `pulumi:"platform"`
 }
 
@@ -385,15 +385,15 @@ type GetServerCustomImagesImageInput interface {
 }
 
 type GetServerCustomImagesImageArgs struct {
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	CustomImageId pulumi.StringInput `pulumi:"customImageId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	CustomImageName pulumi.StringInput `pulumi:"customImageName"`
-	// Image description information.
+	// (String) Image description information.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Custom Image.
+	// (String) The ID of the Custom Image.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+	// (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
 	Platform pulumi.StringInput `pulumi:"platform"`
 }
 
@@ -448,27 +448,27 @@ func (o GetServerCustomImagesImageOutput) ToGetServerCustomImagesImageOutputWith
 	return o
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetServerCustomImagesImageOutput) CustomImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerCustomImagesImage) string { return v.CustomImageId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetServerCustomImagesImageOutput) CustomImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerCustomImagesImage) string { return v.CustomImageName }).(pulumi.StringOutput)
 }
 
-// Image description information.
+// (String) Image description information.
 func (o GetServerCustomImagesImageOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerCustomImagesImage) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Custom Image.
+// (String) The ID of the Custom Image.
 func (o GetServerCustomImagesImageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerCustomImagesImage) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
+// (String) The type of operating system used by the Mirror. Valid values: `Linux`, `Windows`.
 func (o GetServerCustomImagesImageOutput) Platform() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerCustomImagesImage) string { return v.Platform }).(pulumi.StringOutput)
 }
@@ -494,27 +494,27 @@ func (o GetServerCustomImagesImageArrayOutput) Index(i pulumi.IntInput) GetServe
 }
 
 type GetServerDisksDisk struct {
-	// Disk type. Possible values: `ESSD`, `SSD`.
+	// (String) Disk type. Possible values: `ESSD`, `SSD`.
 	Category string `pulumi:"category"`
-	// The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	CreateTime string `pulumi:"createTime"`
-	// The device name of the disk on the simple application server.
+	// (String) The device name of the disk on the simple application server.
 	Device string `pulumi:"device"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	DiskId string `pulumi:"diskId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	DiskName string `pulumi:"diskName"`
 	// The type of the disk. Possible values: `System`, `Data`.
 	DiskType string `pulumi:"diskType"`
-	// The ID of the Disk.
+	// (String) The ID of the Disk.
 	Id string `pulumi:"id"`
-	// Alibaba Cloud simple application server instance ID.
+	// The ID of the simple application server to which the disk is attached.
 	InstanceId string `pulumi:"instanceId"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
-	// The size of the disk. Unit: `GB`.
+	// (Int) The size of the disk. Unit: `GB`.
 	Size int `pulumi:"size"`
-	// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+	// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
 	Status string `pulumi:"status"`
 }
 
@@ -530,27 +530,27 @@ type GetServerDisksDiskInput interface {
 }
 
 type GetServerDisksDiskArgs struct {
-	// Disk type. Possible values: `ESSD`, `SSD`.
+	// (String) Disk type. Possible values: `ESSD`, `SSD`.
 	Category pulumi.StringInput `pulumi:"category"`
-	// The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The device name of the disk on the simple application server.
+	// (String) The device name of the disk on the simple application server.
 	Device pulumi.StringInput `pulumi:"device"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	// The name of the resource.
+	// (String) The name of the resource.
 	DiskName pulumi.StringInput `pulumi:"diskName"`
 	// The type of the disk. Possible values: `System`, `Data`.
 	DiskType pulumi.StringInput `pulumi:"diskType"`
-	// The ID of the Disk.
+	// (String) The ID of the Disk.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Alibaba Cloud simple application server instance ID.
+	// The ID of the simple application server to which the disk is attached.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+	// (String) The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The size of the disk. Unit: `GB`.
+	// (Int) The size of the disk. Unit: `GB`.
 	Size pulumi.IntInput `pulumi:"size"`
-	// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+	// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -605,27 +605,27 @@ func (o GetServerDisksDiskOutput) ToGetServerDisksDiskOutputWithContext(ctx cont
 	return o
 }
 
-// Disk type. Possible values: `ESSD`, `SSD`.
+// (String) Disk type. Possible values: `ESSD`, `SSD`.
 func (o GetServerDisksDiskOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.Category }).(pulumi.StringOutput)
 }
 
-// The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+// (String) The time when the disk was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 func (o GetServerDisksDiskOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The device name of the disk on the simple application server.
+// (String) The device name of the disk on the simple application server.
 func (o GetServerDisksDiskOutput) Device() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.Device }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetServerDisksDiskOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The name of the resource.
+// (String) The name of the resource.
 func (o GetServerDisksDiskOutput) DiskName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.DiskName }).(pulumi.StringOutput)
 }
@@ -635,27 +635,27 @@ func (o GetServerDisksDiskOutput) DiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.DiskType }).(pulumi.StringOutput)
 }
 
-// The ID of the Disk.
+// (String) The ID of the Disk.
 func (o GetServerDisksDiskOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Alibaba Cloud simple application server instance ID.
+// The ID of the simple application server to which the disk is attached.
 func (o GetServerDisksDiskOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+// (String) The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
 func (o GetServerDisksDiskOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The size of the disk. Unit: `GB`.
+// (Int) The size of the disk. Unit: `GB`.
 func (o GetServerDisksDiskOutput) Size() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) int { return v.Size }).(pulumi.IntOutput)
 }
 
-// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_Use`, `Available`, `Attaching`, `Detaching`.
+// The status of the disk. Valid values: `ReIniting`, `Creating`, `In_use`, `Available`, `Attaching`, `Detaching`.
 func (o GetServerDisksDiskOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerDisksDisk) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -681,17 +681,17 @@ func (o GetServerDisksDiskArrayOutput) Index(i pulumi.IntInput) GetServerDisksDi
 }
 
 type GetServerFirewallRulesRule struct {
-	// The ID of the firewall rule.
+	// (String) The ID of the firewall rule.
 	FirewallRuleId string `pulumi:"firewallRuleId"`
-	// The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
+	// (String) The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
 	Id string `pulumi:"id"`
 	// Alibaba Cloud simple application server instance ID.
 	InstanceId string `pulumi:"instanceId"`
-	// The port range of the firewall rule.
+	// (String) The port range of the firewall rule.
 	Port string `pulumi:"port"`
-	// The remarks of the firewall rule.
+	// (String) The remarks of the firewall rule.
 	Remark string `pulumi:"remark"`
-	// The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+	// (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
 	RuleProtocol string `pulumi:"ruleProtocol"`
 }
 
@@ -707,17 +707,17 @@ type GetServerFirewallRulesRuleInput interface {
 }
 
 type GetServerFirewallRulesRuleArgs struct {
-	// The ID of the firewall rule.
+	// (String) The ID of the firewall rule.
 	FirewallRuleId pulumi.StringInput `pulumi:"firewallRuleId"`
-	// The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
+	// (String) The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Alibaba Cloud simple application server instance ID.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The port range of the firewall rule.
+	// (String) The port range of the firewall rule.
 	Port pulumi.StringInput `pulumi:"port"`
-	// The remarks of the firewall rule.
+	// (String) The remarks of the firewall rule.
 	Remark pulumi.StringInput `pulumi:"remark"`
-	// The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+	// (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
 	RuleProtocol pulumi.StringInput `pulumi:"ruleProtocol"`
 }
 
@@ -772,12 +772,12 @@ func (o GetServerFirewallRulesRuleOutput) ToGetServerFirewallRulesRuleOutputWith
 	return o
 }
 
-// The ID of the firewall rule.
+// (String) The ID of the firewall rule.
 func (o GetServerFirewallRulesRuleOutput) FirewallRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerFirewallRulesRule) string { return v.FirewallRuleId }).(pulumi.StringOutput)
 }
 
-// The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
+// (String) The ID of the Firewall Rule. The value formats as `<instance_id>:<firewall_rule_id>`.
 func (o GetServerFirewallRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerFirewallRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -787,17 +787,17 @@ func (o GetServerFirewallRulesRuleOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerFirewallRulesRule) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The port range of the firewall rule.
+// (String) The port range of the firewall rule.
 func (o GetServerFirewallRulesRuleOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerFirewallRulesRule) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// The remarks of the firewall rule.
+// (String) The remarks of the firewall rule.
 func (o GetServerFirewallRulesRuleOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerFirewallRulesRule) string { return v.Remark }).(pulumi.StringOutput)
 }
 
-// The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
+// (String) The transport layer protocol. Valid values: `Tcp`, `Udp`, `TcpAndUdp`.
 func (o GetServerFirewallRulesRuleOutput) RuleProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerFirewallRulesRule) string { return v.RuleProtocol }).(pulumi.StringOutput)
 }
@@ -831,13 +831,13 @@ type GetServerPlansPlan struct {
 	DiskSize int `pulumi:"diskSize"`
 	// The monthly data transfer quota. Unit: GB.
 	Flow int `pulumi:"flow"`
-	// The ID of the Instance Plan.
+	// (String) The ID of the Instance Plan.
 	Id string `pulumi:"id"`
 	// The memory size. Unit: GB.
 	Memory float64 `pulumi:"memory"`
-	// The ID of the Instance Plan.
+	// (String) The ID of the Instance Plan.
 	PlanId string `pulumi:"planId"`
-	// The platform of Plan supported.
+	// (String, Available in v1.161.0) The platform of Plan supported.
 	SupportPlatform string `pulumi:"supportPlatform"`
 }
 
@@ -861,13 +861,13 @@ type GetServerPlansPlanArgs struct {
 	DiskSize pulumi.IntInput `pulumi:"diskSize"`
 	// The monthly data transfer quota. Unit: GB.
 	Flow pulumi.IntInput `pulumi:"flow"`
-	// The ID of the Instance Plan.
+	// (String) The ID of the Instance Plan.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The memory size. Unit: GB.
 	Memory pulumi.Float64Input `pulumi:"memory"`
-	// The ID of the Instance Plan.
+	// (String) The ID of the Instance Plan.
 	PlanId pulumi.StringInput `pulumi:"planId"`
-	// The platform of Plan supported.
+	// (String, Available in v1.161.0) The platform of Plan supported.
 	SupportPlatform pulumi.StringInput `pulumi:"supportPlatform"`
 }
 
@@ -942,7 +942,7 @@ func (o GetServerPlansPlanOutput) Flow() pulumi.IntOutput {
 	return o.ApplyT(func(v GetServerPlansPlan) int { return v.Flow }).(pulumi.IntOutput)
 }
 
-// The ID of the Instance Plan.
+// (String) The ID of the Instance Plan.
 func (o GetServerPlansPlanOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerPlansPlan) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -952,12 +952,12 @@ func (o GetServerPlansPlanOutput) Memory() pulumi.Float64Output {
 	return o.ApplyT(func(v GetServerPlansPlan) float64 { return v.Memory }).(pulumi.Float64Output)
 }
 
-// The ID of the Instance Plan.
+// (String) The ID of the Instance Plan.
 func (o GetServerPlansPlanOutput) PlanId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerPlansPlan) string { return v.PlanId }).(pulumi.StringOutput)
 }
 
-// The platform of Plan supported.
+// (String, Available in v1.161.0) The platform of Plan supported.
 func (o GetServerPlansPlanOutput) SupportPlatform() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerPlansPlan) string { return v.SupportPlatform }).(pulumi.StringOutput)
 }
@@ -983,21 +983,21 @@ func (o GetServerPlansPlanArrayOutput) Index(i pulumi.IntInput) GetServerPlansPl
 }
 
 type GetServerSnapshotsSnapshot struct {
-	// The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the source disk. This parameter has a value even after the source disk is released.
+	// The ID of the disk.
 	DiskId string `pulumi:"diskId"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id string `pulumi:"id"`
-	// The progress of snapshot creation.
+	// (String) The progress of snapshot creation.
 	Progress string `pulumi:"progress"`
-	// The remarks of the snapshot.
+	// (String) The remarks of the snapshot.
 	Remark string `pulumi:"remark"`
-	// The ID of the snapshot.
+	// (String) The ID of the snapshot.
 	SnapshotId string `pulumi:"snapshotId"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	SnapshotName string `pulumi:"snapshotName"`
-	// A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+	// (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
 	SourceDiskType string `pulumi:"sourceDiskType"`
 	// The status of the snapshots. Valid values: `Progressing`, `Accomplished` and `Failed`.
 	Status string `pulumi:"status"`
@@ -1015,21 +1015,21 @@ type GetServerSnapshotsSnapshotInput interface {
 }
 
 type GetServerSnapshotsSnapshotArgs struct {
-	// The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+	// (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the source disk. This parameter has a value even after the source disk is released.
+	// The ID of the disk.
 	DiskId pulumi.StringInput `pulumi:"diskId"`
-	// The ID of the Snapshot.
+	// (String) The ID of the Snapshot.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The progress of snapshot creation.
+	// (String) The progress of snapshot creation.
 	Progress pulumi.StringInput `pulumi:"progress"`
-	// The remarks of the snapshot.
+	// (String) The remarks of the snapshot.
 	Remark pulumi.StringInput `pulumi:"remark"`
-	// The ID of the snapshot.
+	// (String) The ID of the snapshot.
 	SnapshotId pulumi.StringInput `pulumi:"snapshotId"`
-	// The name of the snapshot.
+	// (String) The name of the snapshot.
 	SnapshotName pulumi.StringInput `pulumi:"snapshotName"`
-	// A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+	// (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
 	SourceDiskType pulumi.StringInput `pulumi:"sourceDiskType"`
 	// The status of the snapshots. Valid values: `Progressing`, `Accomplished` and `Failed`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -1086,42 +1086,42 @@ func (o GetServerSnapshotsSnapshotOutput) ToGetServerSnapshotsSnapshotOutputWith
 	return o
 }
 
-// The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
+// (String) The time when the snapshot was created. The time follows the ISO 8601 standard in the `yyyy-MM-ddTHH:mm:ssZ` format. The time is displayed in UTC.
 func (o GetServerSnapshotsSnapshotOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the source disk. This parameter has a value even after the source disk is released.
+// The ID of the disk.
 func (o GetServerSnapshotsSnapshotOutput) DiskId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.DiskId }).(pulumi.StringOutput)
 }
 
-// The ID of the Snapshot.
+// (String) The ID of the Snapshot.
 func (o GetServerSnapshotsSnapshotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The progress of snapshot creation.
+// (String) The progress of snapshot creation.
 func (o GetServerSnapshotsSnapshotOutput) Progress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.Progress }).(pulumi.StringOutput)
 }
 
-// The remarks of the snapshot.
+// (String) The remarks of the snapshot.
 func (o GetServerSnapshotsSnapshotOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.Remark }).(pulumi.StringOutput)
 }
 
-// The ID of the snapshot.
+// (String) The ID of the snapshot.
 func (o GetServerSnapshotsSnapshotOutput) SnapshotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.SnapshotId }).(pulumi.StringOutput)
 }
 
-// The name of the snapshot.
+// (String) The name of the snapshot.
 func (o GetServerSnapshotsSnapshotOutput) SnapshotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.SnapshotName }).(pulumi.StringOutput)
 }
 
-// A snapshot of the source of a disk type. Possible values: `System`, `Data`.
+// (String) A snapshot of the source of a disk type. Possible values: `System`, `Data`.
 func (o GetServerSnapshotsSnapshotOutput) SourceDiskType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetServerSnapshotsSnapshot) string { return v.SourceDiskType }).(pulumi.StringOutput)
 }

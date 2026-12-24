@@ -51,7 +51,7 @@ class GetResourceGroupsResult:
     @pulumi.getter(name="dbClusterId")
     def db_cluster_id(self) -> _builtins.str:
         """
-        DB cluster id.
+        (String) DB cluster id.
         """
         return pulumi.get(self, "db_cluster_id")
 
@@ -59,7 +59,7 @@ class GetResourceGroupsResult:
     @pulumi.getter(name="groupName")
     def group_name(self) -> Optional[_builtins.str]:
         """
-        The name of the resource pool.
+        (String) The name of the resource pool.
         """
         return pulumi.get(self, "group_name")
 
@@ -67,7 +67,7 @@ class GetResourceGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetResourceGroupsGroupResult']:
         """
-        A list of Resource Group Entries. Each element contains the following attributes:
+        A list of Resource Group Entries.
         """
         return pulumi.get(self, "groups")
 

@@ -177,6 +177,7 @@ export interface GetRouteTargetGroupsArgs {
     /**
      * The member list of the route target group.
      * In active/standby mode, the following restrictions apply to route target group members:
+     *
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      */
@@ -196,7 +197,7 @@ export interface GetRouteTargetGroupsArgs {
  */
 export interface GetRouteTargetGroupsResult {
     /**
-     * A list of Route Target Group Entries. Each element contains the following attributes:
+     * A list of Route Target Group Entries.
      */
     readonly groups: outputs.vpc.GetRouteTargetGroupsGroup[];
     /**
@@ -204,21 +205,21 @@ export interface GetRouteTargetGroupsResult {
      */
     readonly id: string;
     /**
-     * A list of Route Target Group IDs.
+     * (List) A list of Route Target Group IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Route Target Groups.
+     * (List) A list of name of Route Target Groups.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group to which the route target group belongs.
+     * (String) The ID of the resource group to which the route target group belongs.
      */
     readonly resourceGroupId?: string;
     /**
-     * The ID of the route target group.
+     * (String) The ID of the route target group.
      */
     readonly routeTargetGroupId?: string;
     /**
@@ -226,11 +227,11 @@ export interface GetRouteTargetGroupsResult {
      */
     readonly routeTargetMemberLists?: outputs.vpc.GetRouteTargetGroupsRouteTargetMemberList[];
     /**
-     * The tags of the route target group.
+     * (Map) The tags of the route target group.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The ID of the VPC to which the route target group belongs.
+     * (String) The ID of the VPC to which the route target group belongs.
      */
     readonly vpcId?: string;
 }
@@ -405,6 +406,7 @@ export interface GetRouteTargetGroupsOutputArgs {
     /**
      * The member list of the route target group.
      * In active/standby mode, the following restrictions apply to route target group members:
+     *
      * 1. The route target group must contain exactly two members.
      * 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
      */

@@ -129,7 +129,7 @@ type DedicatedHost struct {
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
 	// The ID of the dedicated cluster.
 	DedicatedHostGroupId pulumi.StringOutput `pulumi:"dedicatedHostGroupId"`
-	// The ID of the host.
+	// (String) The ID of the host.
 	DedicatedHostId pulumi.StringOutput `pulumi:"dedicatedHostId"`
 	// The instance type of the host. For more information about the supported instance types of hosts, see [Host specification details](https://www.alibabacloud.com/help/doc-detail/206343.htm).
 	HostClass pulumi.StringOutput `pulumi:"hostClass"`
@@ -137,13 +137,15 @@ type DedicatedHost struct {
 	HostName pulumi.StringOutput `pulumi:"hostName"`
 	// Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
 	ImageCategory pulumi.StringPtrOutput `pulumi:"imageCategory"`
-	// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+	// Host password.
+	//
+	// > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
 	OsPassword pulumi.StringPtrOutput `pulumi:"osPassword"`
 	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Week`.
 	Period pulumi.StringPtrOutput `pulumi:"period"`
-	// The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+	// (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -216,7 +218,7 @@ type dedicatedHostState struct {
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// The ID of the dedicated cluster.
 	DedicatedHostGroupId *string `pulumi:"dedicatedHostGroupId"`
-	// The ID of the host.
+	// (String) The ID of the host.
 	DedicatedHostId *string `pulumi:"dedicatedHostId"`
 	// The instance type of the host. For more information about the supported instance types of hosts, see [Host specification details](https://www.alibabacloud.com/help/doc-detail/206343.htm).
 	HostClass *string `pulumi:"hostClass"`
@@ -224,13 +226,15 @@ type dedicatedHostState struct {
 	HostName *string `pulumi:"hostName"`
 	// Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
 	ImageCategory *string `pulumi:"imageCategory"`
-	// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+	// Host password.
+	//
+	// > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
 	OsPassword *string `pulumi:"osPassword"`
 	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType *string `pulumi:"paymentType"`
 	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Week`.
 	Period *string `pulumi:"period"`
-	// The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+	// (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
 	Status *string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -252,7 +256,7 @@ type DedicatedHostState struct {
 	AutoRenew pulumi.BoolPtrInput
 	// The ID of the dedicated cluster.
 	DedicatedHostGroupId pulumi.StringPtrInput
-	// The ID of the host.
+	// (String) The ID of the host.
 	DedicatedHostId pulumi.StringPtrInput
 	// The instance type of the host. For more information about the supported instance types of hosts, see [Host specification details](https://www.alibabacloud.com/help/doc-detail/206343.htm).
 	HostClass pulumi.StringPtrInput
@@ -260,13 +264,15 @@ type DedicatedHostState struct {
 	HostName pulumi.StringPtrInput
 	// Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
 	ImageCategory pulumi.StringPtrInput
-	// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+	// Host password.
+	//
+	// > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
 	OsPassword pulumi.StringPtrInput
 	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType pulumi.StringPtrInput
 	// The unit of the subscription duration. Valid values: `Year`, `Month`, `Week`.
 	Period pulumi.StringPtrInput
-	// The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+	// (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
 	Status pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
@@ -304,7 +310,9 @@ type dedicatedHostArgs struct {
 	HostName *string `pulumi:"hostName"`
 	// Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
 	ImageCategory *string `pulumi:"imageCategory"`
-	// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+	// Host password.
+	//
+	// > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
 	OsPassword *string `pulumi:"osPassword"`
 	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
@@ -337,7 +345,9 @@ type DedicatedHostArgs struct {
 	HostName pulumi.StringPtrInput
 	// Host Image Category. Valid values: `WindowsWithMssqlEntAlwaysonLicense`, `WindowsWithMssqlStdLicense`, `WindowsWithMssqlEntLicense`, `WindowsWithMssqlWebLicense`, `AliLinux`.
 	ImageCategory pulumi.StringPtrInput
-	// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+	// Host password.
+	//
+	// > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
 	OsPassword pulumi.StringPtrInput
 	// The payment type of the resource. Valid values: `Subscription`.
 	PaymentType pulumi.StringInput
@@ -458,7 +468,7 @@ func (o DedicatedHostOutput) DedicatedHostGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedHost) pulumi.StringOutput { return v.DedicatedHostGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the host.
+// (String) The ID of the host.
 func (o DedicatedHostOutput) DedicatedHostId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedHost) pulumi.StringOutput { return v.DedicatedHostId }).(pulumi.StringOutput)
 }
@@ -478,7 +488,9 @@ func (o DedicatedHostOutput) ImageCategory() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedHost) pulumi.StringPtrOutput { return v.ImageCategory }).(pulumi.StringPtrOutput)
 }
 
-// Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+// Host password.
+//
+// > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
 func (o DedicatedHostOutput) OsPassword() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedHost) pulumi.StringPtrOutput { return v.OsPassword }).(pulumi.StringPtrOutput)
 }
@@ -493,7 +505,7 @@ func (o DedicatedHostOutput) Period() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *DedicatedHost) pulumi.StringPtrOutput { return v.Period }).(pulumi.StringPtrOutput)
 }
 
-// The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+// (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
 func (o DedicatedHostOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedHost) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

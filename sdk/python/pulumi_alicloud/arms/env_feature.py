@@ -84,8 +84,8 @@ class _EnvFeatureState:
         :param pulumi.Input[_builtins.str] env_feature_name: The name of the resource.
         :param pulumi.Input[_builtins.str] environment_id: The first ID of the resource.
         :param pulumi.Input[_builtins.str] feature_version: Version information of the Feature. You can query Feature information by using ListEnvironmentFeatures.
-        :param pulumi.Input[_builtins.str] namespace: Namespace.
-        :param pulumi.Input[_builtins.str] status: Status.
+        :param pulumi.Input[_builtins.str] namespace: (String) Namespace.
+        :param pulumi.Input[_builtins.str] status: (String) Status.
         """
         if env_feature_name is not None:
             pulumi.set(__self__, "env_feature_name", env_feature_name)
@@ -138,7 +138,7 @@ class _EnvFeatureState:
     @pulumi.getter
     def namespace(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Namespace.
+        (String) Namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -150,7 +150,7 @@ class _EnvFeatureState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 
@@ -438,8 +438,8 @@ class EnvFeature(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] env_feature_name: The name of the resource.
         :param pulumi.Input[_builtins.str] environment_id: The first ID of the resource.
         :param pulumi.Input[_builtins.str] feature_version: Version information of the Feature. You can query Feature information by using ListEnvironmentFeatures.
-        :param pulumi.Input[_builtins.str] namespace: Namespace.
-        :param pulumi.Input[_builtins.str] status: Status.
+        :param pulumi.Input[_builtins.str] namespace: (String) Namespace.
+        :param pulumi.Input[_builtins.str] status: (String) Status.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -496,7 +496,7 @@ class EnvFeature(pulumi.CustomResource):
     @pulumi.getter
     def namespace(self) -> pulumi.Output[_builtins.str]:
         """
-        Namespace.
+        (String) Namespace.
         """
         return pulumi.get(self, "namespace")
 
@@ -504,7 +504,7 @@ class EnvFeature(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status.
+        (String) Status.
         """
         return pulumi.get(self, "status")
 

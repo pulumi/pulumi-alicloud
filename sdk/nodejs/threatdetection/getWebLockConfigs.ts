@@ -75,7 +75,7 @@ export interface GetWebLockConfigsArgs {
  */
 export interface GetWebLockConfigsResult {
     /**
-     * A list of Web Lock Config Entries. Each element contains the following attributes:
+     * A list of Web Lock Config Entries.
      */
     readonly configs: outputs.threatdetection.GetWebLockConfigsConfig[];
     /**
@@ -83,7 +83,7 @@ export interface GetWebLockConfigsResult {
      */
     readonly id: string;
     /**
-     * A list of Web Lock Config IDs.
+     * (List) A list of Web Lock Config IDs.
      */
     readonly ids: string[];
     readonly lang?: string;

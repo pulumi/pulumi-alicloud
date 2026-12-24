@@ -31,14 +31,14 @@ public final class HostGroupState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Host Group ID.
+     * (String) Host Group ID.
      * 
      */
     @Import(name="hostGroupId")
     private @Nullable Output<String> hostGroupId;
 
     /**
-     * @return Host Group ID.
+     * @return (String) Host Group ID.
      * 
      */
     public Optional<Output<String>> hostGroupId() {
@@ -124,7 +124,7 @@ public final class HostGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostGroupId Host Group ID.
+         * @param hostGroupId (String) Host Group ID.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class HostGroupState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param hostGroupId Host Group ID.
+         * @param hostGroupId (String) Host Group ID.
          * 
          * @return builder
          * 

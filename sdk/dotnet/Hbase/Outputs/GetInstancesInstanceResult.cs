@@ -14,75 +14,75 @@ namespace Pulumi.AliCloud.Hbase.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// The Backup Status of the instance.
+        /// (String) The Backup Status of the instance.
         /// </summary>
         public readonly string BackupStatus;
         /// <summary>
-        /// Core node disk size, unit:GB.
+        /// (Int) Core node disk size, unit:GB.
         /// </summary>
         public readonly int CoreDiskSize;
         /// <summary>
-        /// Cloud_ssd or cloud_efficiency
+        /// (String) `CloudSsd` or `CloudEfficiency`
         /// </summary>
         public readonly string CoreDiskType;
         /// <summary>
-        /// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+        /// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
         /// </summary>
         public readonly string CoreInstanceType;
         /// <summary>
-        /// Same with "CoreInstanceQuantity"
+        /// (Int) Same with "`CoreInstanceQuantity`"
         /// </summary>
         public readonly int CoreNodeCount;
         /// <summary>
-        /// The created time of the instance.
+        /// (String) The created time of the instance.
         /// </summary>
         public readonly string CreatedTime;
         /// <summary>
-        /// The switch of delete protection.
+        /// (Bool) The switch of delete protection.
         /// </summary>
         public readonly bool DeletionProtection;
         /// <summary>
-        /// The engine of the instance.
+        /// (String) The engine of the instance.
         /// </summary>
         public readonly string Engine;
         /// <summary>
-        /// The EngineVersion of the instance.
+        /// (String) The `EngineVersion` of the instance.
         /// </summary>
         public readonly string EngineVersion;
         /// <summary>
-        /// The expire time of the instance.
+        /// (String) The expire time of the instance.
         /// </summary>
         public readonly string ExpireTime;
         /// <summary>
-        /// The ID of the HBase instance.
+        /// (String) The ID of the HBase instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+        /// (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
         /// </summary>
         public readonly string MasterInstanceType;
         /// <summary>
-        /// The node count of master
+        /// (Int) The node count of master
         /// </summary>
         public readonly int MasterNodeCount;
         /// <summary>
-        /// The name of the HBase instance.
+        /// (String) The name of the HBase instance.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Classic network or VPC.
+        /// (String) Classic network or VPC.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+        /// (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
         /// </summary>
         public readonly string PayType;
         /// <summary>
-        /// Region ID the instance belongs to.
+        /// (String) Region ID the instance belongs to.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// Status of the instance.
+        /// (String) Status of the instance.
         /// </summary>
         public readonly string Status;
         /// <summary>
@@ -90,15 +90,15 @@ namespace Pulumi.AliCloud.Hbase.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// VPC ID the instance belongs to.
+        /// (String) VPC ID the instance belongs to.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// VSwitch ID the instance belongs to.
+        /// (String) VSwitch ID the instance belongs to.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// Zone ID the instance belongs to.
+        /// (String) Zone ID the instance belongs to.
         /// </summary>
         public readonly string ZoneId;
 

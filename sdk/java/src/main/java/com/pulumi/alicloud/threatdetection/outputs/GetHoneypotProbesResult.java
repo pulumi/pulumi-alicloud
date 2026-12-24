@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetHoneypotProbesResult {
     /**
-     * @return Probe name.
+     * @return (String) Probe name.
      * 
      */
     private @Nullable String displayName;
@@ -27,7 +27,7 @@ public final class GetHoneypotProbesResult {
      */
     private String id;
     /**
-     * @return A list of Honeypot Probe IDs.
+     * @return (List) A list of Honeypot Probe IDs.
      * 
      */
     private List<String> ids;
@@ -35,19 +35,19 @@ public final class GetHoneypotProbesResult {
     private @Nullable String outputFile;
     private @Nullable String probeStatus;
     /**
-     * @return Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
+     * @return (String) Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
      * 
      */
     private @Nullable String probeType;
     /**
-     * @return A list of Honeypot Probe Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Probe Entries.
      * 
      */
     private List<GetHoneypotProbesProbe> probes;
 
     private GetHoneypotProbesResult() {}
     /**
-     * @return Probe name.
+     * @return (String) Probe name.
      * 
      */
     public Optional<String> displayName() {
@@ -64,7 +64,7 @@ public final class GetHoneypotProbesResult {
         return this.id;
     }
     /**
-     * @return A list of Honeypot Probe IDs.
+     * @return (List) A list of Honeypot Probe IDs.
      * 
      */
     public List<String> ids() {
@@ -80,14 +80,14 @@ public final class GetHoneypotProbesResult {
         return Optional.ofNullable(this.probeStatus);
     }
     /**
-     * @return Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
+     * @return (String) Probe type, support `hostProbe` and `vpcBlackHoleProbe`.
      * 
      */
     public Optional<String> probeType() {
         return Optional.ofNullable(this.probeType);
     }
     /**
-     * @return A list of Honeypot Probe Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Probe Entries.
      * 
      */
     public List<GetHoneypotProbesProbe> probes() {

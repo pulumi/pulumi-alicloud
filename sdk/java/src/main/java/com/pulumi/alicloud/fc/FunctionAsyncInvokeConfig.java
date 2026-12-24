@@ -18,7 +18,7 @@ import java.util.Optional;
 import javax.annotation.Nullable;
 
 /**
- * Manages an asynchronous invocation configuration for a FC Function or Alias.&#92;
+ * Manages an asynchronous invocation configuration for a FC Function or Alias.
  *  For the detailed information, please refer to the [developer guide](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-putfunctionasyncinvokeconfig).
  * 
  * &gt; **NOTE:** Available since v1.100.0.
@@ -29,7 +29,7 @@ import javax.annotation.Nullable;
  * 
  * ### Destination Configuration
  * 
- * &gt; **NOTE** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
+ * &gt; **NOTE:** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
  * 
  * <pre>
  * {@code
@@ -92,20 +92,20 @@ import javax.annotation.Nullable;
  *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
  *             .name(String.format("examplerole%s", defaultInteger.get("result")))
  *             .document("""
- * }&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t  }{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Principal}&#92;{@code ": }{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  }&#92;{@code "Service}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "fc.aliyuncs.com}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t  ]
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}}{@code
- * }&#92;{@code t}&#92;{@code t  }}{@code
- * }&#92;{@code t}&#92;{@code t],
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
- * }&#92;{@code t}}{@code
+ *  }{{@code
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *     }{{@code
+ *    }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+ *    }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+ *    }&#92;{@code "Principal}&#92;{@code ": }{{@code
+ *      }&#92;{@code "Service}&#92;{@code ": [
+ *     }&#92;{@code "fc.aliyuncs.com}&#92;{@code "
+ *      ]
+ *    }}{@code
+ *     }}{@code
+ *   ],
+ *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+ *  }}{@code
  *             """)
  *             .description("this is a example")
  *             .force(true)
@@ -114,16 +114,16 @@ import javax.annotation.Nullable;
  *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
  *             .policyName(String.format("examplepolicy%s", defaultInteger.get("result")))
  *             .policyDocument("""
- * }&#92;{@code t}{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code "Statement}&#92;{@code ": [
- * }&#92;{@code t}&#92;{@code t  }{{@code
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Action}&#92;{@code ": }&#92;{@code "mns:*}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Resource}&#92;{@code ": }&#92;{@code "*}&#92;{@code ",
- * }&#92;{@code t}&#92;{@code t}&#92;{@code t}&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code "
- * }&#92;{@code t}&#92;{@code t  }}{@code
- * }&#92;{@code t}&#92;{@code t]
- * }&#92;{@code t  }}{@code
+ *  }{{@code
+ *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code ",
+ *   }&#92;{@code "Statement}&#92;{@code ": [
+ *     }{{@code
+ *    }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "mns:*}&#92;{@code ",
+ *    }&#92;{@code "Resource}&#92;{@code ": }&#92;{@code "*}&#92;{@code ",
+ *    }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code "
+ *     }}{@code
+ *   ]
+ *    }}{@code
  *             """)
  *             .build());
  * 
@@ -211,14 +211,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:fc/functionAsyncInvokeConfig:FunctionAsyncInvokeConfig")
 public class FunctionAsyncInvokeConfig extends com.pulumi.resources.CustomResource {
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      * 
      */
     @Export(name="createdTime", refs={String.class}, tree="[0]")
     private Output<String> createdTime;
 
     /**
-     * @return The date this resource was created.
+     * @return (String) The date this resource was created.
      * 
      */
     public Output<String> createdTime() {
@@ -253,14 +253,14 @@ public class FunctionAsyncInvokeConfig extends com.pulumi.resources.CustomResour
         return this.functionName;
     }
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      * 
      */
     @Export(name="lastModifiedTime", refs={String.class}, tree="[0]")
     private Output<String> lastModifiedTime;
 
     /**
-     * @return The date this resource was last modified.
+     * @return (String) The date this resource was last modified.
      * 
      */
     public Output<String> lastModifiedTime() {
@@ -281,14 +281,14 @@ public class FunctionAsyncInvokeConfig extends com.pulumi.resources.CustomResour
         return Codegen.optional(this.maximumEventAgeInSeconds);
     }
     /**
-     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      * 
      */
     @Export(name="maximumRetryAttempts", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> maximumRetryAttempts;
 
     /**
-     * @return Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * @return Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      * 
      */
     public Output<Optional<Integer>> maximumRetryAttempts() {

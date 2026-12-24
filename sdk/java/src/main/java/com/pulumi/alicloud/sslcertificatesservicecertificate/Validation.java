@@ -44,7 +44,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.core.Output;
  * import com.pulumi.alicloud.alb.Listener;
  * import com.pulumi.alicloud.alb.ListenerArgs;
- * import com.pulumi.alicloud.alb.inputs.ListenerCertificatesArgs;
+ * import com.pulumi.alicloud.alb.inputs.ListenerCertificateArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -59,7 +59,7 @@ import javax.annotation.Nullable;
  * 
  *     public static void stack(Context ctx) {
  *         var default_ = new Listener("default", ListenerArgs.builder()
- *             .certificates(ListenerCertificatesArgs.builder()
+ *             .certificates(ListenerCertificateArgs.builder()
  *                 .certificateId(defaultAlicloudSslCertificatesServiceCertificateValidation.get("certIdentifier"))
  *                 .build())
  *             .build());
@@ -87,42 +87,42 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:sslcertificatesservicecertificate/validation:Validation")
 public class Validation extends com.pulumi.resources.CustomResource {
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     @Export(name="certIdentifier", refs={String.class}, tree="[0]")
     private Output<String> certIdentifier;
 
     /**
-     * @return The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * @return (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      * 
      */
     public Output<String> certIdentifier() {
         return this.certIdentifier;
     }
     /**
-     * The ID of the issued certificate.
+     * (Int) The ID of the issued certificate.
      * 
      */
     @Export(name="certificateId", refs={Integer.class}, tree="[0]")
     private Output<Integer> certificateId;
 
     /**
-     * @return The ID of the issued certificate.
+     * @return (Int) The ID of the issued certificate.
      * 
      */
     public Output<Integer> certificateId() {
         return this.certificateId;
     }
     /**
-     * The status of the issued certificate.
+     * (String) The status of the issued certificate.
      * 
      */
     @Export(name="certificateStatus", refs={String.class}, tree="[0]")
     private Output<String> certificateStatus;
 
     /**
-     * @return The status of the issued certificate.
+     * @return (String) The status of the issued certificate.
      * 
      */
     public Output<String> certificateStatus() {

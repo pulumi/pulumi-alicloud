@@ -12,9 +12,9 @@ namespace Pulumi.AliCloud.Eflo
     public static class GetVpds
     {
         /// <summary>
-        /// This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+        /// This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
         /// 
-        /// &gt; **NOTE:** Available in 1.201.0+
+        /// &gt; **NOTE:** Available since v1.201.0.
         /// 
         /// ## Example Usage
         /// 
@@ -47,9 +47,9 @@ namespace Pulumi.AliCloud.Eflo
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetVpdsResult>("alicloud:eflo/getVpds:getVpds", args ?? new GetVpdsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+        /// This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
         /// 
-        /// &gt; **NOTE:** Available in 1.201.0+
+        /// &gt; **NOTE:** Available since v1.201.0.
         /// 
         /// ## Example Usage
         /// 
@@ -82,9 +82,9 @@ namespace Pulumi.AliCloud.Eflo
             => global::Pulumi.Deployment.Instance.Invoke<GetVpdsResult>("alicloud:eflo/getVpds:getVpds", args ?? new GetVpdsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+        /// This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
         /// 
-        /// &gt; **NOTE:** Available in 1.201.0+
+        /// &gt; **NOTE:** Available since v1.201.0.
         /// 
         /// ## Example Usage
         /// 
@@ -264,35 +264,35 @@ namespace Pulumi.AliCloud.Eflo
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Vpd IDs.
+        /// (List) A list of Vpd IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Vpds.
+        /// (List) A list of name of Vpds.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// Resource group id
+        /// (String) Resource group id
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The Vpd status.
+        /// (String) The Vpd status.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The id of the vpd.
+        /// (String) The id of the vpd.
         /// </summary>
         public readonly string? VpdId;
         /// <summary>
-        /// The Name of the VPD.
+        /// (String) The Name of the VPD.
         /// </summary>
         public readonly string? VpdName;
         /// <summary>
-        /// A list of Vpd Entries. Each element contains the following attributes:
+        /// A list of Vpd Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetVpdsVpdResult> Vpds;
 

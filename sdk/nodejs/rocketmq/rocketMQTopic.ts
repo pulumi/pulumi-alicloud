@@ -52,9 +52,6 @@ import * as utilities from "../utilities";
  *         "10.10.0.0/16",
  *         "172.168.0.0/16",
  *     ],
- *     software: {
- *         maintainTime: "02:00-06:00",
- *     },
  *     tags: {
  *         Created: "TF",
  *         For: "example",
@@ -132,35 +129,39 @@ export class RocketMQTopic extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * Instance ID.
+     * The ID of the instance to which the topic belongs.
      */
     declare public readonly instanceId: pulumi.Output<string>;
+    /**
+     * The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+     */
+    declare public readonly liteTopicExpiration: pulumi.Output<number>;
     /**
      * The maximum TPS for message sending.
      */
     declare public readonly maxSendTps: pulumi.Output<number | undefined>;
     /**
-     * Message type.
+     * The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
      */
     declare public readonly messageType: pulumi.Output<string | undefined>;
     /**
-     * (Available since v1.247.0) The region ID to which the instance belongs.
+     * (String, Available since v1.247.0) The region ID to which the instance belongs.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Custom remarks.
+     * The description of the topic that you want to create.
      */
     declare public readonly remark: pulumi.Output<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * Topic name and identification.
+     * The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
      */
     declare public readonly topicName: pulumi.Output<string>;
 
@@ -179,6 +180,7 @@ export class RocketMQTopic extends pulumi.CustomResource {
             const state = argsOrState as RocketMQTopicState | undefined;
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["instanceId"] = state?.instanceId;
+            resourceInputs["liteTopicExpiration"] = state?.liteTopicExpiration;
             resourceInputs["maxSendTps"] = state?.maxSendTps;
             resourceInputs["messageType"] = state?.messageType;
             resourceInputs["regionId"] = state?.regionId;
@@ -194,6 +196,7 @@ export class RocketMQTopic extends pulumi.CustomResource {
                 throw new Error("Missing required property 'topicName'");
             }
             resourceInputs["instanceId"] = args?.instanceId;
+            resourceInputs["liteTopicExpiration"] = args?.liteTopicExpiration;
             resourceInputs["maxSendTps"] = args?.maxSendTps;
             resourceInputs["messageType"] = args?.messageType;
             resourceInputs["remark"] = args?.remark;
@@ -212,35 +215,39 @@ export class RocketMQTopic extends pulumi.CustomResource {
  */
 export interface RocketMQTopicState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * Instance ID.
+     * The ID of the instance to which the topic belongs.
      */
     instanceId?: pulumi.Input<string | undefined>;
+    /**
+     * The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+     */
+    liteTopicExpiration?: pulumi.Input<number | undefined>;
     /**
      * The maximum TPS for message sending.
      */
     maxSendTps?: pulumi.Input<number | undefined>;
     /**
-     * Message type.
+     * The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
      */
     messageType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.247.0) The region ID to which the instance belongs.
+     * (String, Available since v1.247.0) The region ID to which the instance belongs.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Custom remarks.
+     * The description of the topic that you want to create.
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * Topic name and identification.
+     * The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
      */
     topicName?: pulumi.Input<string | undefined>;
 }
@@ -250,23 +257,27 @@ export interface RocketMQTopicState {
  */
 export interface RocketMQTopicArgs {
     /**
-     * Instance ID.
+     * The ID of the instance to which the topic belongs.
      */
     instanceId: pulumi.Input<string>;
+    /**
+     * The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+     */
+    liteTopicExpiration?: pulumi.Input<number | undefined>;
     /**
      * The maximum TPS for message sending.
      */
     maxSendTps?: pulumi.Input<number | undefined>;
     /**
-     * Message type.
+     * The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
      */
     messageType?: pulumi.Input<string | undefined>;
     /**
-     * Custom remarks.
+     * The description of the topic that you want to create.
      */
     remark?: pulumi.Input<string | undefined>;
     /**
-     * Topic name and identification.
+     * The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
      */
     topicName: pulumi.Input<string>;
 }

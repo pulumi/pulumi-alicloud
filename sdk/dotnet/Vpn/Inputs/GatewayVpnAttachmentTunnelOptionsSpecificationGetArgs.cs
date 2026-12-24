@@ -33,7 +33,7 @@ namespace Pulumi.AliCloud.Vpn.Inputs
         public Input<bool>? EnableNatTraversal { get; set; }
 
         /// <summary>
-        /// The local internet IP in Tunnel.
+        /// (String) The local internet IP in Tunnel.
         /// </summary>
         [Input("internetIp")]
         public Input<string>? InternetIp { get; set; }
@@ -45,13 +45,13 @@ namespace Pulumi.AliCloud.Vpn.Inputs
         public Input<string>? Role { get; set; }
 
         /// <summary>
-        /// The state of Tunnel.
+        /// (String) The state of Tunnel.
         /// </summary>
         [Input("state")]
         public Input<string>? State { get; set; }
 
         /// <summary>
-        /// The negotiation status of Tunnel.
+        /// (String) The negotiation status of Tunnel.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Vpn.Inputs
         public Input<Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelBgpConfigGetArgs>? TunnelBgpConfig { get; set; }
 
         /// <summary>
-        /// The tunnel ID of IPsec-VPN connection.
+        /// (String) The tunnel ID of IPsec-VPN connection.
         /// </summary>
         [Input("tunnelId")]
         public Input<string>? TunnelId { get; set; }
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Vpn.Inputs
         public Input<Inputs.GatewayVpnAttachmentTunnelOptionsSpecificationTunnelIpsecConfigGetArgs>? TunnelIpsecConfig { get; set; }
 
         /// <summary>
-        /// The zoneNo of tunnel.
+        /// (String) The zoneNo of tunnel.
         /// </summary>
         [Input("zoneNo")]
         public Input<string>? ZoneNo { get; set; }

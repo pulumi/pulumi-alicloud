@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetNasFileSystemsSystemResult
     {
         /// <summary>
-        /// The capacity of nas file system.
+        /// (String) The capacity of nas file system.
         /// </summary>
         public readonly string Capacity;
         /// <summary>
-        /// The create time of nas file system.
+        /// (String) The create time of nas file system.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of nas file system.
+        /// (String) The description of nas file system.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The filesystem id of nas file system.
+        /// (String) The filesystem id of nas file system.
         /// </summary>
         public readonly string FileSystemId;
         /// <summary>
-        /// The type of nas file system.
+        /// (String) The type of nas file system.
         /// </summary>
         public readonly string FileSystemType;
         /// <summary>
-        /// The ID of the Nas File System.
+        /// (String) The ID of the Nas File System.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The size of metered.
+        /// (String) The size of metered.
         /// </summary>
         public readonly string MeteredSize;
         /// <summary>
-        /// The domain of mount target.
+        /// (String) The domain of mount target.
         /// </summary>
         public readonly string MountTargetDomain;
         /// <summary>
-        /// The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
+        /// (String) The status of mount target. Valid values: `Pending`, `Active`, `Inactive`,`Deleting`,`Invalid`.
         /// </summary>
         public readonly string MountTargetStatus;
         /// <summary>
-        /// The name of nas file system.
+        /// (String) The name of nas file system.
         /// </summary>
         public readonly string NasFileSystemName;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string OfficeSiteId;
         /// <summary>
-        /// The name of office site.
+        /// (String) The name of office site.
         /// </summary>
         public readonly string OfficeSiteName;
         /// <summary>
@@ -66,15 +66,15 @@ namespace Pulumi.AliCloud.Eds.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The storage type of nas file system.
+        /// (String) The storage type of nas file system.
         /// </summary>
         public readonly string StorageType;
         /// <summary>
-        /// Whether to support Acl.
+        /// (Bool) Whether to support Acl.
         /// </summary>
         public readonly bool SupportAcl;
         /// <summary>
-        /// The zone id of nas file system.
+        /// (String) The zone id of nas file system.
         /// </summary>
         public readonly string ZoneId;
 

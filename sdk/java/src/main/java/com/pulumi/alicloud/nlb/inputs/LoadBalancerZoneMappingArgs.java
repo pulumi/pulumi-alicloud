@@ -33,14 +33,14 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID of the elastic network interface (ENI).
+     * (String) The ID of the elastic network interface (ENI).
      * 
      */
     @Import(name="eniId")
     private @Nullable Output<String> eniId;
 
     /**
-     * @return The ID of the elastic network interface (ENI).
+     * @return (String) The ID of the elastic network interface (ENI).
      * 
      */
     public Optional<Output<String>> eniId() {
@@ -108,14 +108,14 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * The public IPv4 address of the NLB instance.
+     * (String) The public IPv4 address of the NLB instance.
      * 
      */
     @Import(name="publicIpv4Address")
     private @Nullable Output<String> publicIpv4Address;
 
     /**
-     * @return The public IPv4 address of the NLB instance.
+     * @return (String) The public IPv4 address of the NLB instance.
      * 
      */
     public Optional<Output<String>> publicIpv4Address() {
@@ -123,14 +123,14 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
     }
 
     /**
-     * Zone Status
+     * (String) Zone Status
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Zone Status
+     * @return (String) Zone Status
      * 
      */
     public Optional<Output<String>> status() {
@@ -224,7 +224,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param eniId The ID of the elastic network interface (ENI).
+         * @param eniId (String) The ID of the elastic network interface (ENI).
          * 
          * @return builder
          * 
@@ -235,7 +235,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param eniId The ID of the elastic network interface (ENI).
+         * @param eniId (String) The ID of the elastic network interface (ENI).
          * 
          * @return builder
          * 
@@ -349,7 +349,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param publicIpv4Address The public IPv4 address of the NLB instance.
+         * @param publicIpv4Address (String) The public IPv4 address of the NLB instance.
          * 
          * @return builder
          * 
@@ -360,7 +360,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param publicIpv4Address The public IPv4 address of the NLB instance.
+         * @param publicIpv4Address (String) The public IPv4 address of the NLB instance.
          * 
          * @return builder
          * 
@@ -370,7 +370,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status Zone Status
+         * @param status (String) Zone Status
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class LoadBalancerZoneMappingArgs extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status Zone Status
+         * @param status (String) Zone Status
          * 
          * @return builder
          * 

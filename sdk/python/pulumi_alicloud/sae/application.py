@@ -58,6 +58,7 @@ class ApplicationArgs:
                  min_ready_instances: pulumi.Input[Optional[_builtins.int]] = None,
                  namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nas_configs: pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationNasConfigArgs']]]] = None,
+                 oidc_role_name: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_mount_descs: pulumi.Input[Optional[_builtins.str]] = None,
@@ -96,62 +97,66 @@ class ApplicationArgs:
         :param pulumi.Input[_builtins.str] app_name: Application Name. Combinations of numbers, letters, and dashes (-) are allowed. It must start with a letter and the maximum length is 36 characters.
         :param pulumi.Input[_builtins.str] package_type: Application package type. Valid values: `FatJar`, `War`, `Image`, `PhpZip`, `IMAGE_PHP_5_4`, `IMAGE_PHP_5_4_ALPINE`, `IMAGE_PHP_5_5`, `IMAGE_PHP_5_5_ALPINE`, `IMAGE_PHP_5_6`, `IMAGE_PHP_5_6_ALPINE`, `IMAGE_PHP_7_0`, `IMAGE_PHP_7_0_ALPINE`, `IMAGE_PHP_7_1`, `IMAGE_PHP_7_1_ALPINE`, `IMAGE_PHP_7_2`, `IMAGE_PHP_7_2_ALPINE`, `IMAGE_PHP_7_3`, `IMAGE_PHP_7_3_ALPINE`, `PythonZip`.
         :param pulumi.Input[_builtins.int] replicas: Initial number of instances.
-        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `app_description` can be modified.
+        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters.
+               
+               > **NOTE:** From version 1.211.0, `app_description` can be modified.
         :param pulumi.Input[_builtins.bool] auto_config: The auto config. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] auto_enable_application_scaling_rule: The auto enable application scaling rule. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] batch_wait_time: The batch wait time.
         :param pulumi.Input[_builtins.str] change_order_desc: The change order desc.
         :param pulumi.Input[_builtins.str] command: Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
-        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command.
-        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. **NOTE:** Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationConfigMapMountDescV2Args']]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below.
+        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `command_args_v2` instead. This parameter conflicts with `command_args_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command. This parameter conflicts with `command_args`.
+        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. Use `config_map_mount_desc_v2` instead. This parameter conflicts with `config_map_mount_desc_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationConfigMapMountDescV2Args']]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below. This parameter conflicts with `config_map_mount_desc`.
         :param pulumi.Input[_builtins.int] cpu: The CPU required for each instance, in millicores, cannot be 0. Valid values: `500`, `1000`, `2000`, `4000`, `8000`, `16000`, `32000`.
-        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationCustomHostAliasV2Args']]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below.
+        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `custom_host_alias_v2` instead. This parameter conflicts with `custom_host_alias_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationCustomHostAliasV2Args']]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below. This parameter conflicts with `custom_host_alias`.
         :param pulumi.Input[_builtins.bool] deploy: The deploy. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] edas_container_version: The operating environment used by the Pandora application.
         :param pulumi.Input[_builtins.str] enable_ahas: The enable ahas. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_grey_tag_route: The enable grey tag route. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
         :param pulumi.Input[_builtins.str] image_pull_secrets: The ID of the corresponding Secret.
         :param pulumi.Input[_builtins.str] image_url: Mirror address. Only Image type applications can configure the mirror address.
-        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
-        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         :param pulumi.Input[_builtins.str] jdk: The JDK version that the deployment package depends on. Image type applications are not supported.
         :param pulumi.Input['ApplicationKafkaConfigsArgs'] kafka_configs: The logging configurations of ApsaraMQ for Kafka. See `kafka_configs` below.
-        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-               **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.
-        :param pulumi.Input['ApplicationLivenessV2Args'] liveness_v2: The liveness check settings of the container. See `liveness_v2` below.
+        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `liveness_v2` instead. This parameter conflicts with `liveness_v2`.
+        :param pulumi.Input['ApplicationLivenessV2Args'] liveness_v2: The liveness check settings of the container. See `liveness_v2` below. This parameter conflicts with `liveness`.
         :param pulumi.Input[_builtins.int] memory: The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU. Valid values: `1024`, `2048`, `4096`, `8192`, `12288`, `16384`, `24576`, `32768`, `65536`, `131072`.
         :param pulumi.Input[_builtins.str] micro_registration: Select the Nacos registry. Valid values: `0`, `1`, `2`.
-        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage. **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage.
+               
+               > **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+               
                * `-1`: Initialization value, indicating that percentages are not used.
                * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         :param pulumi.Input[_builtins.int] min_ready_instances: The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
         :param pulumi.Input[_builtins.str] namespace_id: SAE namespace ID. Only namespaces whose names are lowercase letters and dashes (-) are supported, and must start with a letter. The namespace can be obtained by calling the DescribeNamespaceList interface.
         :param pulumi.Input[Sequence[pulumi.Input['ApplicationNasConfigArgs']]] nas_configs: The configurations for mounting the NAS file system. See `nas_configs` below.
+        :param pulumi.Input[_builtins.str] oidc_role_name: The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
         :param pulumi.Input[_builtins.str] oss_ak_id: OSS AccessKey ID.
         :param pulumi.Input[_builtins.str] oss_ak_secret: OSS  AccessKey Secret.
-        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. **NOTE:** Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationOssMountDescsV2Args']]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below.
+        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. Use `oss_mount_descs_v2` instead. This parameter conflicts with `oss_mount_descs_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationOssMountDescsV2Args']]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below. This parameter conflicts with `oss_mount_descs`.
         :param pulumi.Input[_builtins.str] package_url: Deployment package address. Only FatJar or War type applications can configure the deployment package address.
         :param pulumi.Input[_builtins.str] package_version: The version number of the deployment package. Required when the Package Type is War and FatJar.
         :param pulumi.Input[_builtins.str] php: The Php environment.
         :param pulumi.Input[_builtins.str] php_arms_config_location: The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
-        :param pulumi.Input[_builtins.str] php_config: PHP configuration file content.
+        :param pulumi.Input[_builtins.str] php_config: The content of the PHP configuration file that is mounted at `php_config_location`, in `key=value` format. For example, `k1=v1`.
         :param pulumi.Input[_builtins.str] php_config_location: PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
-        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.
-        :param pulumi.Input['ApplicationPostStartV2Args'] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below.
-        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.
-        :param pulumi.Input['ApplicationPreStopV2Args'] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below.
+        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `post_start_v2` instead. This parameter conflicts with `post_start_v2`.
+        :param pulumi.Input['ApplicationPostStartV2Args'] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below. This parameter conflicts with `post_start`.
+        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `pre_stop_v2` instead. This parameter conflicts with `pre_stop_v2`.
+        :param pulumi.Input['ApplicationPreStopV2Args'] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below. This parameter conflicts with `pre_stop`.
         :param pulumi.Input[_builtins.str] programming_language: The programming language that is used to create the application. Valid values: `java`, `php`, `other`.
         :param pulumi.Input['ApplicationPvtzDiscoverySvcArgs'] pvtz_discovery_svc: The configurations of Kubernetes Service-based service registration and discovery. See `pvtz_discovery_svc` below.
-        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-               **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.
-        :param pulumi.Input['ApplicationReadinessV2Args'] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below.
+        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readiness_v2` instead. This parameter conflicts with `readiness_v2`.
+        :param pulumi.Input['ApplicationReadinessV2Args'] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below. This parameter conflicts with `readiness`.
         :param pulumi.Input[_builtins.str] security_group_id: Security group ID.
         :param pulumi.Input[_builtins.str] sls_configs: Configuration for log collection to SLS. Valid parameter descriptions are as follows:
                * `projectName`: Configures the project name on SLS.
@@ -164,18 +169,19 @@ class ApplicationArgs:
                - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
                - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
                
-               **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+               > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `RUNNING`, `STOPPED`, `UNKNOWN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         :param pulumi.Input[_builtins.str] timezone: Time zone. Default value: `Asia/Shanghai`.
-        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-               **NOTE:** Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.
-        :param pulumi.Input['ApplicationTomcatConfigV2Args'] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below.
-        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. **NOTE:** Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.
-        :param pulumi.Input['ApplicationUpdateStrategyV2Args'] update_strategy_v2: The release policy. See `update_strategy_v2` below.
+        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcat_config_v2` instead. This parameter conflicts with `tomcat_config_v2`.
+        :param pulumi.Input['ApplicationTomcatConfigV2Args'] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below. This parameter conflicts with `tomcat_config`.
+        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. Use `update_strategy_v2` instead. This parameter conflicts with `update_strategy_v2`.
+        :param pulumi.Input['ApplicationUpdateStrategyV2Args'] update_strategy_v2: The release policy. See `update_strategy_v2` below. This parameter conflicts with `update_strategy`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc id.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id. **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
+        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
+               
+               > **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
         :param pulumi.Input[_builtins.str] war_start_options: WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
         :param pulumi.Input[_builtins.str] web_container: The version of tomcat that the deployment package depends on. Image type applications are not supported.
         """
@@ -262,6 +268,8 @@ class ApplicationArgs:
             pulumi.set(__self__, "namespace_id", namespace_id)
         if nas_configs is not None:
             pulumi.set(__self__, "nas_configs", nas_configs)
+        if oidc_role_name is not None:
+            pulumi.set(__self__, "oidc_role_name", oidc_role_name)
         if oss_ak_id is not None:
             pulumi.set(__self__, "oss_ak_id", oss_ak_id)
         if oss_ak_secret is not None:
@@ -385,7 +393,7 @@ class ApplicationArgs:
     @pulumi.getter(name="acrAssumeRoleArn")
     def acr_assume_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the RAM role required when pulling images across accounts. Only necessary if the image_url is pointing to an ACR EE instance.
+        The ARN of the RAM role required when pulling images across accounts. Only necessary if the `image_url` is pointing to an ACR EE instance.
         """
         return pulumi.get(self, "acr_assume_role_arn")
 
@@ -397,7 +405,7 @@ class ApplicationArgs:
     @pulumi.getter(name="acrInstanceId")
     def acr_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the ACR EE instance. Only necessary if the image_url is pointing to an ACR EE instance.
+        The ID of the ACR EE instance. Only necessary if the `image_url` is pointing to an ACR EE instance.
         """
         return pulumi.get(self, "acr_instance_id")
 
@@ -409,7 +417,9 @@ class ApplicationArgs:
     @pulumi.getter(name="appDescription")
     def app_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `app_description` can be modified.
+        Application description information. No more than 1024 characters.
+
+        > **NOTE:** From version 1.211.0, `app_description` can be modified.
         """
         return pulumi.get(self, "app_description")
 
@@ -482,7 +492,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.""")
     def command_args(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.
+        Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `command_args_v2` instead. This parameter conflicts with `command_args_v2`.
         """
         return pulumi.get(self, "command_args")
 
@@ -494,7 +504,7 @@ class ApplicationArgs:
     @pulumi.getter(name="commandArgsV2s")
     def command_args_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The parameters of the image startup command.
+        The parameters of the image startup command. This parameter conflicts with `command_args`.
         """
         return pulumi.get(self, "command_args_v2s")
 
@@ -507,7 +517,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.""")
     def config_map_mount_desc(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ConfigMap mount description. **NOTE:** Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.
+        ConfigMap mount description. Use `config_map_mount_desc_v2` instead. This parameter conflicts with `config_map_mount_desc_v2`.
         """
         return pulumi.get(self, "config_map_mount_desc")
 
@@ -519,7 +529,7 @@ class ApplicationArgs:
     @pulumi.getter(name="configMapMountDescV2s")
     def config_map_mount_desc_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationConfigMapMountDescV2Args']]]]:
         """
-        The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below.
+        The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below. This parameter conflicts with `config_map_mount_desc`.
         """
         return pulumi.get(self, "config_map_mount_desc_v2s")
 
@@ -544,7 +554,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.""")
     def custom_host_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.
+        Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `custom_host_alias_v2` instead. This parameter conflicts with `custom_host_alias_v2`.
         """
         return pulumi.get(self, "custom_host_alias")
 
@@ -556,7 +566,7 @@ class ApplicationArgs:
     @pulumi.getter(name="customHostAliasV2s")
     def custom_host_alias_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationCustomHostAliasV2Args']]]]:
         """
-        The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below.
+        The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below. This parameter conflicts with `custom_host_alias`.
         """
         return pulumi.get(self, "custom_host_alias_v2s")
 
@@ -616,7 +626,7 @@ class ApplicationArgs:
     @pulumi.getter
     def envs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
         """
         return pulumi.get(self, "envs")
 
@@ -652,7 +662,7 @@ class ApplicationArgs:
     @pulumi.getter(name="jarStartArgs")
     def jar_start_args(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_args")
 
@@ -664,7 +674,7 @@ class ApplicationArgs:
     @pulumi.getter(name="jarStartOptions")
     def jar_start_options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_options")
 
@@ -701,8 +711,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.""")
     def liveness(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-        **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.
+        Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `liveness_v2` instead. This parameter conflicts with `liveness_v2`.
         """
         return pulumi.get(self, "liveness")
 
@@ -714,7 +723,7 @@ class ApplicationArgs:
     @pulumi.getter(name="livenessV2")
     def liveness_v2(self) -> pulumi.Input[Optional['ApplicationLivenessV2Args']]:
         """
-        The liveness check settings of the container. See `liveness_v2` below.
+        The liveness check settings of the container. See `liveness_v2` below. This parameter conflicts with `liveness`.
         """
         return pulumi.get(self, "liveness_v2")
 
@@ -750,7 +759,10 @@ class ApplicationArgs:
     @pulumi.getter(name="minReadyInstanceRatio")
     def min_ready_instance_ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum Survival Instance Percentage. **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        Minimum Survival Instance Percentage.
+
+        > **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+
         * `-1`: Initialization value, indicating that percentages are not used.
         * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         """
@@ -797,6 +809,18 @@ class ApplicationArgs:
         pulumi.set(self, "nas_configs", value)
 
     @_builtins.property
+    @pulumi.getter(name="oidcRoleName")
+    def oidc_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+        """
+        return pulumi.get(self, "oidc_role_name")
+
+    @oidc_role_name.setter
+    def oidc_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oidc_role_name", value)
+
+    @_builtins.property
     @pulumi.getter(name="ossAkId")
     def oss_ak_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -825,7 +849,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.""")
     def oss_mount_descs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OSS mount description information. **NOTE:** Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.
+        OSS mount description information. Use `oss_mount_descs_v2` instead. This parameter conflicts with `oss_mount_descs_v2`.
         """
         return pulumi.get(self, "oss_mount_descs")
 
@@ -837,7 +861,7 @@ class ApplicationArgs:
     @pulumi.getter(name="ossMountDescsV2s")
     def oss_mount_descs_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationOssMountDescsV2Args']]]]:
         """
-        The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below.
+        The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below. This parameter conflicts with `oss_mount_descs`.
         """
         return pulumi.get(self, "oss_mount_descs_v2s")
 
@@ -897,7 +921,7 @@ class ApplicationArgs:
     @pulumi.getter(name="phpConfig")
     def php_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PHP configuration file content.
+        The content of the PHP configuration file that is mounted at `php_config_location`, in `key=value` format. For example, `k1=v1`.
         """
         return pulumi.get(self, "php_config")
 
@@ -922,7 +946,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.""")
     def post_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.
+        Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `post_start_v2` instead. This parameter conflicts with `post_start_v2`.
         """
         return pulumi.get(self, "post_start")
 
@@ -934,7 +958,7 @@ class ApplicationArgs:
     @pulumi.getter(name="postStartV2")
     def post_start_v2(self) -> pulumi.Input[Optional['ApplicationPostStartV2Args']]:
         """
-        The script that is run immediately after the container is started. See `post_start_v2` below.
+        The script that is run immediately after the container is started. See `post_start_v2` below. This parameter conflicts with `post_start`.
         """
         return pulumi.get(self, "post_start_v2")
 
@@ -947,7 +971,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.""")
     def pre_stop(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.
+        Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `pre_stop_v2` instead. This parameter conflicts with `pre_stop_v2`.
         """
         return pulumi.get(self, "pre_stop")
 
@@ -959,7 +983,7 @@ class ApplicationArgs:
     @pulumi.getter(name="preStopV2")
     def pre_stop_v2(self) -> pulumi.Input[Optional['ApplicationPreStopV2Args']]:
         """
-        The script that is run before the container is stopped. See `pre_stop_v2` below.
+        The script that is run before the container is stopped. See `pre_stop_v2` below. This parameter conflicts with `pre_stop`.
         """
         return pulumi.get(self, "pre_stop_v2")
 
@@ -996,8 +1020,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.""")
     def readiness(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-        **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.
+        Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readiness_v2` instead. This parameter conflicts with `readiness_v2`.
         """
         return pulumi.get(self, "readiness")
 
@@ -1009,7 +1032,7 @@ class ApplicationArgs:
     @pulumi.getter(name="readinessV2")
     def readiness_v2(self) -> pulumi.Input[Optional['ApplicationReadinessV2Args']]:
         """
-        The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below.
+        The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below. This parameter conflicts with `readiness`.
         """
         return pulumi.get(self, "readiness_v2")
 
@@ -1044,7 +1067,7 @@ class ApplicationArgs:
         - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
         - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
 
-        **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+        > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         """
         return pulumi.get(self, "sls_configs")
 
@@ -1080,7 +1103,7 @@ class ApplicationArgs:
     @pulumi.getter(name="terminationGracePeriodSeconds")
     def termination_grace_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         """
         return pulumi.get(self, "termination_grace_period_seconds")
 
@@ -1105,8 +1128,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.""")
     def tomcat_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-        **NOTE:** Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.
+        Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcat_config_v2` instead. This parameter conflicts with `tomcat_config_v2`.
         """
         return pulumi.get(self, "tomcat_config")
 
@@ -1118,7 +1140,7 @@ class ApplicationArgs:
     @pulumi.getter(name="tomcatConfigV2")
     def tomcat_config_v2(self) -> pulumi.Input[Optional['ApplicationTomcatConfigV2Args']]:
         """
-        The Tomcat configuration. See `tomcat_config_v2` below.
+        The Tomcat configuration. See `tomcat_config_v2` below. This parameter conflicts with `tomcat_config`.
         """
         return pulumi.get(self, "tomcat_config_v2")
 
@@ -1131,7 +1153,7 @@ class ApplicationArgs:
     @_utilities.deprecated("""Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.""")
     def update_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The update strategy. **NOTE:** Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.
+        The update strategy. Use `update_strategy_v2` instead. This parameter conflicts with `update_strategy_v2`.
         """
         return pulumi.get(self, "update_strategy")
 
@@ -1143,7 +1165,7 @@ class ApplicationArgs:
     @pulumi.getter(name="updateStrategyV2")
     def update_strategy_v2(self) -> pulumi.Input[Optional['ApplicationUpdateStrategyV2Args']]:
         """
-        The release policy. See `update_strategy_v2` below.
+        The release policy. See `update_strategy_v2` below. This parameter conflicts with `update_strategy`.
         """
         return pulumi.get(self, "update_strategy_v2")
 
@@ -1167,7 +1189,9 @@ class ApplicationArgs:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The vswitch id. **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
+        The vswitch id.
+
+        > **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1238,6 +1262,7 @@ class _ApplicationState:
                  min_ready_instances: pulumi.Input[Optional[_builtins.int]] = None,
                  namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nas_configs: pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationNasConfigArgs']]]] = None,
+                 oidc_role_name: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_mount_descs: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1275,64 +1300,68 @@ class _ApplicationState:
         """
         Input properties used for looking up and filtering Application resources.
 
-        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `app_description` can be modified.
+        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters.
+               
+               > **NOTE:** From version 1.211.0, `app_description` can be modified.
         :param pulumi.Input[_builtins.str] app_name: Application Name. Combinations of numbers, letters, and dashes (-) are allowed. It must start with a letter and the maximum length is 36 characters.
         :param pulumi.Input[_builtins.bool] auto_config: The auto config. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] auto_enable_application_scaling_rule: The auto enable application scaling rule. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] batch_wait_time: The batch wait time.
         :param pulumi.Input[_builtins.str] change_order_desc: The change order desc.
         :param pulumi.Input[_builtins.str] command: Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
-        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command.
-        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. **NOTE:** Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationConfigMapMountDescV2Args']]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below.
+        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `command_args_v2` instead. This parameter conflicts with `command_args_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command. This parameter conflicts with `command_args`.
+        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. Use `config_map_mount_desc_v2` instead. This parameter conflicts with `config_map_mount_desc_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationConfigMapMountDescV2Args']]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below. This parameter conflicts with `config_map_mount_desc`.
         :param pulumi.Input[_builtins.int] cpu: The CPU required for each instance, in millicores, cannot be 0. Valid values: `500`, `1000`, `2000`, `4000`, `8000`, `16000`, `32000`.
-        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationCustomHostAliasV2Args']]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below.
+        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `custom_host_alias_v2` instead. This parameter conflicts with `custom_host_alias_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationCustomHostAliasV2Args']]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below. This parameter conflicts with `custom_host_alias`.
         :param pulumi.Input[_builtins.bool] deploy: The deploy. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] edas_container_version: The operating environment used by the Pandora application.
         :param pulumi.Input[_builtins.str] enable_ahas: The enable ahas. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_grey_tag_route: The enable grey tag route. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
         :param pulumi.Input[_builtins.str] image_pull_secrets: The ID of the corresponding Secret.
         :param pulumi.Input[_builtins.str] image_url: Mirror address. Only Image type applications can configure the mirror address.
-        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
-        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         :param pulumi.Input[_builtins.str] jdk: The JDK version that the deployment package depends on. Image type applications are not supported.
         :param pulumi.Input['ApplicationKafkaConfigsArgs'] kafka_configs: The logging configurations of ApsaraMQ for Kafka. See `kafka_configs` below.
-        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-               **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.
-        :param pulumi.Input['ApplicationLivenessV2Args'] liveness_v2: The liveness check settings of the container. See `liveness_v2` below.
+        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `liveness_v2` instead. This parameter conflicts with `liveness_v2`.
+        :param pulumi.Input['ApplicationLivenessV2Args'] liveness_v2: The liveness check settings of the container. See `liveness_v2` below. This parameter conflicts with `liveness`.
         :param pulumi.Input[_builtins.int] memory: The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU. Valid values: `1024`, `2048`, `4096`, `8192`, `12288`, `16384`, `24576`, `32768`, `65536`, `131072`.
         :param pulumi.Input[_builtins.str] micro_registration: Select the Nacos registry. Valid values: `0`, `1`, `2`.
-        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage. **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage.
+               
+               > **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+               
                * `-1`: Initialization value, indicating that percentages are not used.
                * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         :param pulumi.Input[_builtins.int] min_ready_instances: The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
         :param pulumi.Input[_builtins.str] namespace_id: SAE namespace ID. Only namespaces whose names are lowercase letters and dashes (-) are supported, and must start with a letter. The namespace can be obtained by calling the DescribeNamespaceList interface.
         :param pulumi.Input[Sequence[pulumi.Input['ApplicationNasConfigArgs']]] nas_configs: The configurations for mounting the NAS file system. See `nas_configs` below.
+        :param pulumi.Input[_builtins.str] oidc_role_name: The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
         :param pulumi.Input[_builtins.str] oss_ak_id: OSS AccessKey ID.
         :param pulumi.Input[_builtins.str] oss_ak_secret: OSS  AccessKey Secret.
-        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. **NOTE:** Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input['ApplicationOssMountDescsV2Args']]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below.
+        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. Use `oss_mount_descs_v2` instead. This parameter conflicts with `oss_mount_descs_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input['ApplicationOssMountDescsV2Args']]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below. This parameter conflicts with `oss_mount_descs`.
         :param pulumi.Input[_builtins.str] package_type: Application package type. Valid values: `FatJar`, `War`, `Image`, `PhpZip`, `IMAGE_PHP_5_4`, `IMAGE_PHP_5_4_ALPINE`, `IMAGE_PHP_5_5`, `IMAGE_PHP_5_5_ALPINE`, `IMAGE_PHP_5_6`, `IMAGE_PHP_5_6_ALPINE`, `IMAGE_PHP_7_0`, `IMAGE_PHP_7_0_ALPINE`, `IMAGE_PHP_7_1`, `IMAGE_PHP_7_1_ALPINE`, `IMAGE_PHP_7_2`, `IMAGE_PHP_7_2_ALPINE`, `IMAGE_PHP_7_3`, `IMAGE_PHP_7_3_ALPINE`, `PythonZip`.
         :param pulumi.Input[_builtins.str] package_url: Deployment package address. Only FatJar or War type applications can configure the deployment package address.
         :param pulumi.Input[_builtins.str] package_version: The version number of the deployment package. Required when the Package Type is War and FatJar.
         :param pulumi.Input[_builtins.str] php: The Php environment.
         :param pulumi.Input[_builtins.str] php_arms_config_location: The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
-        :param pulumi.Input[_builtins.str] php_config: PHP configuration file content.
+        :param pulumi.Input[_builtins.str] php_config: The content of the PHP configuration file that is mounted at `php_config_location`, in `key=value` format. For example, `k1=v1`.
         :param pulumi.Input[_builtins.str] php_config_location: PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
-        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.
-        :param pulumi.Input['ApplicationPostStartV2Args'] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below.
-        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.
-        :param pulumi.Input['ApplicationPreStopV2Args'] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below.
+        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `post_start_v2` instead. This parameter conflicts with `post_start_v2`.
+        :param pulumi.Input['ApplicationPostStartV2Args'] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below. This parameter conflicts with `post_start`.
+        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `pre_stop_v2` instead. This parameter conflicts with `pre_stop_v2`.
+        :param pulumi.Input['ApplicationPreStopV2Args'] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below. This parameter conflicts with `pre_stop`.
         :param pulumi.Input[_builtins.str] programming_language: The programming language that is used to create the application. Valid values: `java`, `php`, `other`.
         :param pulumi.Input['ApplicationPvtzDiscoverySvcArgs'] pvtz_discovery_svc: The configurations of Kubernetes Service-based service registration and discovery. See `pvtz_discovery_svc` below.
-        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-               **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.
-        :param pulumi.Input['ApplicationReadinessV2Args'] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below.
+        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readiness_v2` instead. This parameter conflicts with `readiness_v2`.
+        :param pulumi.Input['ApplicationReadinessV2Args'] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below. This parameter conflicts with `readiness`.
         :param pulumi.Input[_builtins.int] replicas: Initial number of instances.
         :param pulumi.Input[_builtins.str] security_group_id: Security group ID.
         :param pulumi.Input[_builtins.str] sls_configs: Configuration for log collection to SLS. Valid parameter descriptions are as follows:
@@ -1346,18 +1375,19 @@ class _ApplicationState:
                - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
                - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
                
-               **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+               > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `RUNNING`, `STOPPED`, `UNKNOWN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         :param pulumi.Input[_builtins.str] timezone: Time zone. Default value: `Asia/Shanghai`.
-        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-               **NOTE:** Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.
-        :param pulumi.Input['ApplicationTomcatConfigV2Args'] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below.
-        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. **NOTE:** Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.
-        :param pulumi.Input['ApplicationUpdateStrategyV2Args'] update_strategy_v2: The release policy. See `update_strategy_v2` below.
+        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcat_config_v2` instead. This parameter conflicts with `tomcat_config_v2`.
+        :param pulumi.Input['ApplicationTomcatConfigV2Args'] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below. This parameter conflicts with `tomcat_config`.
+        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. Use `update_strategy_v2` instead. This parameter conflicts with `update_strategy_v2`.
+        :param pulumi.Input['ApplicationUpdateStrategyV2Args'] update_strategy_v2: The release policy. See `update_strategy_v2` below. This parameter conflicts with `update_strategy`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc id.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id. **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
+        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
+               
+               > **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
         :param pulumi.Input[_builtins.str] war_start_options: WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
         :param pulumi.Input[_builtins.str] web_container: The version of tomcat that the deployment package depends on. Image type applications are not supported.
         """
@@ -1443,6 +1473,8 @@ class _ApplicationState:
             pulumi.set(__self__, "namespace_id", namespace_id)
         if nas_configs is not None:
             pulumi.set(__self__, "nas_configs", nas_configs)
+        if oidc_role_name is not None:
+            pulumi.set(__self__, "oidc_role_name", oidc_role_name)
         if oss_ak_id is not None:
             pulumi.set(__self__, "oss_ak_id", oss_ak_id)
         if oss_ak_secret is not None:
@@ -1534,7 +1566,7 @@ class _ApplicationState:
     @pulumi.getter(name="acrAssumeRoleArn")
     def acr_assume_role_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ARN of the RAM role required when pulling images across accounts. Only necessary if the image_url is pointing to an ACR EE instance.
+        The ARN of the RAM role required when pulling images across accounts. Only necessary if the `image_url` is pointing to an ACR EE instance.
         """
         return pulumi.get(self, "acr_assume_role_arn")
 
@@ -1546,7 +1578,7 @@ class _ApplicationState:
     @pulumi.getter(name="acrInstanceId")
     def acr_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the ACR EE instance. Only necessary if the image_url is pointing to an ACR EE instance.
+        The ID of the ACR EE instance. Only necessary if the `image_url` is pointing to an ACR EE instance.
         """
         return pulumi.get(self, "acr_instance_id")
 
@@ -1558,7 +1590,9 @@ class _ApplicationState:
     @pulumi.getter(name="appDescription")
     def app_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `app_description` can be modified.
+        Application description information. No more than 1024 characters.
+
+        > **NOTE:** From version 1.211.0, `app_description` can be modified.
         """
         return pulumi.get(self, "app_description")
 
@@ -1643,7 +1677,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.""")
     def command_args(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.
+        Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `command_args_v2` instead. This parameter conflicts with `command_args_v2`.
         """
         return pulumi.get(self, "command_args")
 
@@ -1655,7 +1689,7 @@ class _ApplicationState:
     @pulumi.getter(name="commandArgsV2s")
     def command_args_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The parameters of the image startup command.
+        The parameters of the image startup command. This parameter conflicts with `command_args`.
         """
         return pulumi.get(self, "command_args_v2s")
 
@@ -1668,7 +1702,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.""")
     def config_map_mount_desc(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ConfigMap mount description. **NOTE:** Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.
+        ConfigMap mount description. Use `config_map_mount_desc_v2` instead. This parameter conflicts with `config_map_mount_desc_v2`.
         """
         return pulumi.get(self, "config_map_mount_desc")
 
@@ -1680,7 +1714,7 @@ class _ApplicationState:
     @pulumi.getter(name="configMapMountDescV2s")
     def config_map_mount_desc_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationConfigMapMountDescV2Args']]]]:
         """
-        The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below.
+        The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below. This parameter conflicts with `config_map_mount_desc`.
         """
         return pulumi.get(self, "config_map_mount_desc_v2s")
 
@@ -1705,7 +1739,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.""")
     def custom_host_alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.
+        Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `custom_host_alias_v2` instead. This parameter conflicts with `custom_host_alias_v2`.
         """
         return pulumi.get(self, "custom_host_alias")
 
@@ -1717,7 +1751,7 @@ class _ApplicationState:
     @pulumi.getter(name="customHostAliasV2s")
     def custom_host_alias_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationCustomHostAliasV2Args']]]]:
         """
-        The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below.
+        The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below. This parameter conflicts with `custom_host_alias`.
         """
         return pulumi.get(self, "custom_host_alias_v2s")
 
@@ -1777,7 +1811,7 @@ class _ApplicationState:
     @pulumi.getter
     def envs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
         """
         return pulumi.get(self, "envs")
 
@@ -1813,7 +1847,7 @@ class _ApplicationState:
     @pulumi.getter(name="jarStartArgs")
     def jar_start_args(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_args")
 
@@ -1825,7 +1859,7 @@ class _ApplicationState:
     @pulumi.getter(name="jarStartOptions")
     def jar_start_options(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_options")
 
@@ -1862,8 +1896,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.""")
     def liveness(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-        **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.
+        Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `liveness_v2` instead. This parameter conflicts with `liveness_v2`.
         """
         return pulumi.get(self, "liveness")
 
@@ -1875,7 +1908,7 @@ class _ApplicationState:
     @pulumi.getter(name="livenessV2")
     def liveness_v2(self) -> pulumi.Input[Optional['ApplicationLivenessV2Args']]:
         """
-        The liveness check settings of the container. See `liveness_v2` below.
+        The liveness check settings of the container. See `liveness_v2` below. This parameter conflicts with `liveness`.
         """
         return pulumi.get(self, "liveness_v2")
 
@@ -1911,7 +1944,10 @@ class _ApplicationState:
     @pulumi.getter(name="minReadyInstanceRatio")
     def min_ready_instance_ratio(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimum Survival Instance Percentage. **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        Minimum Survival Instance Percentage.
+
+        > **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+
         * `-1`: Initialization value, indicating that percentages are not used.
         * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         """
@@ -1958,6 +1994,18 @@ class _ApplicationState:
         pulumi.set(self, "nas_configs", value)
 
     @_builtins.property
+    @pulumi.getter(name="oidcRoleName")
+    def oidc_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+        """
+        return pulumi.get(self, "oidc_role_name")
+
+    @oidc_role_name.setter
+    def oidc_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "oidc_role_name", value)
+
+    @_builtins.property
     @pulumi.getter(name="ossAkId")
     def oss_ak_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -1986,7 +2034,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.""")
     def oss_mount_descs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        OSS mount description information. **NOTE:** Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.
+        OSS mount description information. Use `oss_mount_descs_v2` instead. This parameter conflicts with `oss_mount_descs_v2`.
         """
         return pulumi.get(self, "oss_mount_descs")
 
@@ -1998,7 +2046,7 @@ class _ApplicationState:
     @pulumi.getter(name="ossMountDescsV2s")
     def oss_mount_descs_v2s(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ApplicationOssMountDescsV2Args']]]]:
         """
-        The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below.
+        The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below. This parameter conflicts with `oss_mount_descs`.
         """
         return pulumi.get(self, "oss_mount_descs_v2s")
 
@@ -2070,7 +2118,7 @@ class _ApplicationState:
     @pulumi.getter(name="phpConfig")
     def php_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        PHP configuration file content.
+        The content of the PHP configuration file that is mounted at `php_config_location`, in `key=value` format. For example, `k1=v1`.
         """
         return pulumi.get(self, "php_config")
 
@@ -2095,7 +2143,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.""")
     def post_start(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.
+        Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `post_start_v2` instead. This parameter conflicts with `post_start_v2`.
         """
         return pulumi.get(self, "post_start")
 
@@ -2107,7 +2155,7 @@ class _ApplicationState:
     @pulumi.getter(name="postStartV2")
     def post_start_v2(self) -> pulumi.Input[Optional['ApplicationPostStartV2Args']]:
         """
-        The script that is run immediately after the container is started. See `post_start_v2` below.
+        The script that is run immediately after the container is started. See `post_start_v2` below. This parameter conflicts with `post_start`.
         """
         return pulumi.get(self, "post_start_v2")
 
@@ -2120,7 +2168,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.""")
     def pre_stop(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.
+        Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `pre_stop_v2` instead. This parameter conflicts with `pre_stop_v2`.
         """
         return pulumi.get(self, "pre_stop")
 
@@ -2132,7 +2180,7 @@ class _ApplicationState:
     @pulumi.getter(name="preStopV2")
     def pre_stop_v2(self) -> pulumi.Input[Optional['ApplicationPreStopV2Args']]:
         """
-        The script that is run before the container is stopped. See `pre_stop_v2` below.
+        The script that is run before the container is stopped. See `pre_stop_v2` below. This parameter conflicts with `pre_stop`.
         """
         return pulumi.get(self, "pre_stop_v2")
 
@@ -2169,8 +2217,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.""")
     def readiness(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-        **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.
+        Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readiness_v2` instead. This parameter conflicts with `readiness_v2`.
         """
         return pulumi.get(self, "readiness")
 
@@ -2182,7 +2229,7 @@ class _ApplicationState:
     @pulumi.getter(name="readinessV2")
     def readiness_v2(self) -> pulumi.Input[Optional['ApplicationReadinessV2Args']]:
         """
-        The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below.
+        The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below. This parameter conflicts with `readiness`.
         """
         return pulumi.get(self, "readiness_v2")
 
@@ -2229,7 +2276,7 @@ class _ApplicationState:
         - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
         - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
 
-        **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+        > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         """
         return pulumi.get(self, "sls_configs")
 
@@ -2265,7 +2312,7 @@ class _ApplicationState:
     @pulumi.getter(name="terminationGracePeriodSeconds")
     def termination_grace_period_seconds(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         """
         return pulumi.get(self, "termination_grace_period_seconds")
 
@@ -2290,8 +2337,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.""")
     def tomcat_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-        **NOTE:** Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.
+        Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcat_config_v2` instead. This parameter conflicts with `tomcat_config_v2`.
         """
         return pulumi.get(self, "tomcat_config")
 
@@ -2303,7 +2349,7 @@ class _ApplicationState:
     @pulumi.getter(name="tomcatConfigV2")
     def tomcat_config_v2(self) -> pulumi.Input[Optional['ApplicationTomcatConfigV2Args']]:
         """
-        The Tomcat configuration. See `tomcat_config_v2` below.
+        The Tomcat configuration. See `tomcat_config_v2` below. This parameter conflicts with `tomcat_config`.
         """
         return pulumi.get(self, "tomcat_config_v2")
 
@@ -2316,7 +2362,7 @@ class _ApplicationState:
     @_utilities.deprecated("""Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.""")
     def update_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The update strategy. **NOTE:** Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.
+        The update strategy. Use `update_strategy_v2` instead. This parameter conflicts with `update_strategy_v2`.
         """
         return pulumi.get(self, "update_strategy")
 
@@ -2328,7 +2374,7 @@ class _ApplicationState:
     @pulumi.getter(name="updateStrategyV2")
     def update_strategy_v2(self) -> pulumi.Input[Optional['ApplicationUpdateStrategyV2Args']]:
         """
-        The release policy. See `update_strategy_v2` below.
+        The release policy. See `update_strategy_v2` below. This parameter conflicts with `update_strategy`.
         """
         return pulumi.get(self, "update_strategy_v2")
 
@@ -2352,7 +2398,9 @@ class _ApplicationState:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The vswitch id. **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
+        The vswitch id.
+
+        > **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2426,6 +2474,7 @@ class Application(pulumi.CustomResource):
                  min_ready_instances: pulumi.Input[Optional[_builtins.int]] = None,
                  namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nas_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApplicationNasConfigArgs', 'ApplicationNasConfigArgsDict', 'outputs.ApplicationNasConfig']]]]] = None,
+                 oidc_role_name: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_mount_descs: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2531,64 +2580,68 @@ class Application(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `app_description` can be modified.
+        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters.
+               
+               > **NOTE:** From version 1.211.0, `app_description` can be modified.
         :param pulumi.Input[_builtins.str] app_name: Application Name. Combinations of numbers, letters, and dashes (-) are allowed. It must start with a letter and the maximum length is 36 characters.
         :param pulumi.Input[_builtins.bool] auto_config: The auto config. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] auto_enable_application_scaling_rule: The auto enable application scaling rule. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] batch_wait_time: The batch wait time.
         :param pulumi.Input[_builtins.str] change_order_desc: The change order desc.
         :param pulumi.Input[_builtins.str] command: Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
-        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command.
-        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. **NOTE:** Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationConfigMapMountDescV2Args', 'ApplicationConfigMapMountDescV2ArgsDict', 'outputs.ApplicationConfigMapMountDescV2']]]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below.
+        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `command_args_v2` instead. This parameter conflicts with `command_args_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command. This parameter conflicts with `command_args`.
+        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. Use `config_map_mount_desc_v2` instead. This parameter conflicts with `config_map_mount_desc_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationConfigMapMountDescV2Args', 'ApplicationConfigMapMountDescV2ArgsDict', 'outputs.ApplicationConfigMapMountDescV2']]]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below. This parameter conflicts with `config_map_mount_desc`.
         :param pulumi.Input[_builtins.int] cpu: The CPU required for each instance, in millicores, cannot be 0. Valid values: `500`, `1000`, `2000`, `4000`, `8000`, `16000`, `32000`.
-        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationCustomHostAliasV2Args', 'ApplicationCustomHostAliasV2ArgsDict', 'outputs.ApplicationCustomHostAliasV2']]]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below.
+        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `custom_host_alias_v2` instead. This parameter conflicts with `custom_host_alias_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationCustomHostAliasV2Args', 'ApplicationCustomHostAliasV2ArgsDict', 'outputs.ApplicationCustomHostAliasV2']]]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below. This parameter conflicts with `custom_host_alias`.
         :param pulumi.Input[_builtins.bool] deploy: The deploy. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] edas_container_version: The operating environment used by the Pandora application.
         :param pulumi.Input[_builtins.str] enable_ahas: The enable ahas. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_grey_tag_route: The enable grey tag route. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
         :param pulumi.Input[_builtins.str] image_pull_secrets: The ID of the corresponding Secret.
         :param pulumi.Input[_builtins.str] image_url: Mirror address. Only Image type applications can configure the mirror address.
-        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
-        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         :param pulumi.Input[_builtins.str] jdk: The JDK version that the deployment package depends on. Image type applications are not supported.
         :param pulumi.Input[Union['ApplicationKafkaConfigsArgs', 'ApplicationKafkaConfigsArgsDict', 'outputs.ApplicationKafkaConfigs']] kafka_configs: The logging configurations of ApsaraMQ for Kafka. See `kafka_configs` below.
-        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-               **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.
-        :param pulumi.Input[Union['ApplicationLivenessV2Args', 'ApplicationLivenessV2ArgsDict', 'outputs.ApplicationLivenessV2']] liveness_v2: The liveness check settings of the container. See `liveness_v2` below.
+        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `liveness_v2` instead. This parameter conflicts with `liveness_v2`.
+        :param pulumi.Input[Union['ApplicationLivenessV2Args', 'ApplicationLivenessV2ArgsDict', 'outputs.ApplicationLivenessV2']] liveness_v2: The liveness check settings of the container. See `liveness_v2` below. This parameter conflicts with `liveness`.
         :param pulumi.Input[_builtins.int] memory: The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU. Valid values: `1024`, `2048`, `4096`, `8192`, `12288`, `16384`, `24576`, `32768`, `65536`, `131072`.
         :param pulumi.Input[_builtins.str] micro_registration: Select the Nacos registry. Valid values: `0`, `1`, `2`.
-        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage. **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage.
+               
+               > **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+               
                * `-1`: Initialization value, indicating that percentages are not used.
                * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         :param pulumi.Input[_builtins.int] min_ready_instances: The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
         :param pulumi.Input[_builtins.str] namespace_id: SAE namespace ID. Only namespaces whose names are lowercase letters and dashes (-) are supported, and must start with a letter. The namespace can be obtained by calling the DescribeNamespaceList interface.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationNasConfigArgs', 'ApplicationNasConfigArgsDict', 'outputs.ApplicationNasConfig']]]] nas_configs: The configurations for mounting the NAS file system. See `nas_configs` below.
+        :param pulumi.Input[_builtins.str] oidc_role_name: The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
         :param pulumi.Input[_builtins.str] oss_ak_id: OSS AccessKey ID.
         :param pulumi.Input[_builtins.str] oss_ak_secret: OSS  AccessKey Secret.
-        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. **NOTE:** Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationOssMountDescsV2Args', 'ApplicationOssMountDescsV2ArgsDict', 'outputs.ApplicationOssMountDescsV2']]]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below.
+        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. Use `oss_mount_descs_v2` instead. This parameter conflicts with `oss_mount_descs_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationOssMountDescsV2Args', 'ApplicationOssMountDescsV2ArgsDict', 'outputs.ApplicationOssMountDescsV2']]]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below. This parameter conflicts with `oss_mount_descs`.
         :param pulumi.Input[_builtins.str] package_type: Application package type. Valid values: `FatJar`, `War`, `Image`, `PhpZip`, `IMAGE_PHP_5_4`, `IMAGE_PHP_5_4_ALPINE`, `IMAGE_PHP_5_5`, `IMAGE_PHP_5_5_ALPINE`, `IMAGE_PHP_5_6`, `IMAGE_PHP_5_6_ALPINE`, `IMAGE_PHP_7_0`, `IMAGE_PHP_7_0_ALPINE`, `IMAGE_PHP_7_1`, `IMAGE_PHP_7_1_ALPINE`, `IMAGE_PHP_7_2`, `IMAGE_PHP_7_2_ALPINE`, `IMAGE_PHP_7_3`, `IMAGE_PHP_7_3_ALPINE`, `PythonZip`.
         :param pulumi.Input[_builtins.str] package_url: Deployment package address. Only FatJar or War type applications can configure the deployment package address.
         :param pulumi.Input[_builtins.str] package_version: The version number of the deployment package. Required when the Package Type is War and FatJar.
         :param pulumi.Input[_builtins.str] php: The Php environment.
         :param pulumi.Input[_builtins.str] php_arms_config_location: The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
-        :param pulumi.Input[_builtins.str] php_config: PHP configuration file content.
+        :param pulumi.Input[_builtins.str] php_config: The content of the PHP configuration file that is mounted at `php_config_location`, in `key=value` format. For example, `k1=v1`.
         :param pulumi.Input[_builtins.str] php_config_location: PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
-        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.
-        :param pulumi.Input[Union['ApplicationPostStartV2Args', 'ApplicationPostStartV2ArgsDict', 'outputs.ApplicationPostStartV2']] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below.
-        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.
-        :param pulumi.Input[Union['ApplicationPreStopV2Args', 'ApplicationPreStopV2ArgsDict', 'outputs.ApplicationPreStopV2']] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below.
+        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `post_start_v2` instead. This parameter conflicts with `post_start_v2`.
+        :param pulumi.Input[Union['ApplicationPostStartV2Args', 'ApplicationPostStartV2ArgsDict', 'outputs.ApplicationPostStartV2']] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below. This parameter conflicts with `post_start`.
+        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `pre_stop_v2` instead. This parameter conflicts with `pre_stop_v2`.
+        :param pulumi.Input[Union['ApplicationPreStopV2Args', 'ApplicationPreStopV2ArgsDict', 'outputs.ApplicationPreStopV2']] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below. This parameter conflicts with `pre_stop`.
         :param pulumi.Input[_builtins.str] programming_language: The programming language that is used to create the application. Valid values: `java`, `php`, `other`.
         :param pulumi.Input[Union['ApplicationPvtzDiscoverySvcArgs', 'ApplicationPvtzDiscoverySvcArgsDict', 'outputs.ApplicationPvtzDiscoverySvc']] pvtz_discovery_svc: The configurations of Kubernetes Service-based service registration and discovery. See `pvtz_discovery_svc` below.
-        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-               **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.
-        :param pulumi.Input[Union['ApplicationReadinessV2Args', 'ApplicationReadinessV2ArgsDict', 'outputs.ApplicationReadinessV2']] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below.
+        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readiness_v2` instead. This parameter conflicts with `readiness_v2`.
+        :param pulumi.Input[Union['ApplicationReadinessV2Args', 'ApplicationReadinessV2ArgsDict', 'outputs.ApplicationReadinessV2']] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below. This parameter conflicts with `readiness`.
         :param pulumi.Input[_builtins.int] replicas: Initial number of instances.
         :param pulumi.Input[_builtins.str] security_group_id: Security group ID.
         :param pulumi.Input[_builtins.str] sls_configs: Configuration for log collection to SLS. Valid parameter descriptions are as follows:
@@ -2602,18 +2655,19 @@ class Application(pulumi.CustomResource):
                - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
                - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
                
-               **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+               > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `RUNNING`, `STOPPED`, `UNKNOWN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         :param pulumi.Input[_builtins.str] timezone: Time zone. Default value: `Asia/Shanghai`.
-        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-               **NOTE:** Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.
-        :param pulumi.Input[Union['ApplicationTomcatConfigV2Args', 'ApplicationTomcatConfigV2ArgsDict', 'outputs.ApplicationTomcatConfigV2']] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below.
-        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. **NOTE:** Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.
-        :param pulumi.Input[Union['ApplicationUpdateStrategyV2Args', 'ApplicationUpdateStrategyV2ArgsDict', 'outputs.ApplicationUpdateStrategyV2']] update_strategy_v2: The release policy. See `update_strategy_v2` below.
+        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcat_config_v2` instead. This parameter conflicts with `tomcat_config_v2`.
+        :param pulumi.Input[Union['ApplicationTomcatConfigV2Args', 'ApplicationTomcatConfigV2ArgsDict', 'outputs.ApplicationTomcatConfigV2']] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below. This parameter conflicts with `tomcat_config`.
+        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. Use `update_strategy_v2` instead. This parameter conflicts with `update_strategy_v2`.
+        :param pulumi.Input[Union['ApplicationUpdateStrategyV2Args', 'ApplicationUpdateStrategyV2ArgsDict', 'outputs.ApplicationUpdateStrategyV2']] update_strategy_v2: The release policy. See `update_strategy_v2` below. This parameter conflicts with `update_strategy`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc id.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id. **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
+        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
+               
+               > **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
         :param pulumi.Input[_builtins.str] war_start_options: WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
         :param pulumi.Input[_builtins.str] web_container: The version of tomcat that the deployment package depends on. Image type applications are not supported.
         """
@@ -2741,6 +2795,7 @@ class Application(pulumi.CustomResource):
                  min_ready_instances: pulumi.Input[Optional[_builtins.int]] = None,
                  namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
                  nas_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApplicationNasConfigArgs', 'ApplicationNasConfigArgsDict', 'outputs.ApplicationNasConfig']]]]] = None,
+                 oidc_role_name: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_id: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_ak_secret: pulumi.Input[Optional[_builtins.str]] = None,
                  oss_mount_descs: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2821,6 +2876,7 @@ class Application(pulumi.CustomResource):
             __props__.__dict__["min_ready_instances"] = min_ready_instances
             __props__.__dict__["namespace_id"] = namespace_id
             __props__.__dict__["nas_configs"] = nas_configs
+            __props__.__dict__["oidc_role_name"] = oidc_role_name
             __props__.__dict__["oss_ak_id"] = None if oss_ak_id is None else pulumi.Output.secret(oss_ak_id)
             __props__.__dict__["oss_ak_secret"] = None if oss_ak_secret is None else pulumi.Output.secret(oss_ak_secret)
             __props__.__dict__["oss_mount_descs"] = oss_mount_descs
@@ -2906,6 +2962,7 @@ class Application(pulumi.CustomResource):
             min_ready_instances: pulumi.Input[Optional[_builtins.int]] = None,
             namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
             nas_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApplicationNasConfigArgs', 'ApplicationNasConfigArgsDict', 'outputs.ApplicationNasConfig']]]]] = None,
+            oidc_role_name: pulumi.Input[Optional[_builtins.str]] = None,
             oss_ak_id: pulumi.Input[Optional[_builtins.str]] = None,
             oss_ak_secret: pulumi.Input[Optional[_builtins.str]] = None,
             oss_mount_descs: pulumi.Input[Optional[_builtins.str]] = None,
@@ -2947,64 +3004,68 @@ class Application(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the image_url is pointing to an ACR EE instance.
-        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `app_description` can be modified.
+        :param pulumi.Input[_builtins.str] acr_assume_role_arn: The ARN of the RAM role required when pulling images across accounts. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] acr_instance_id: The ID of the ACR EE instance. Only necessary if the `image_url` is pointing to an ACR EE instance.
+        :param pulumi.Input[_builtins.str] app_description: Application description information. No more than 1024 characters.
+               
+               > **NOTE:** From version 1.211.0, `app_description` can be modified.
         :param pulumi.Input[_builtins.str] app_name: Application Name. Combinations of numbers, letters, and dashes (-) are allowed. It must start with a letter and the maximum length is 36 characters.
         :param pulumi.Input[_builtins.bool] auto_config: The auto config. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] auto_enable_application_scaling_rule: The auto enable application scaling rule. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.int] batch_wait_time: The batch wait time.
         :param pulumi.Input[_builtins.str] change_order_desc: The change order desc.
         :param pulumi.Input[_builtins.str] command: Mirror start command. The command must be an executable object in the container. For example: sleep. Setting this command will cause the original startup command of the mirror to become invalid.
-        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command.
-        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. **NOTE:** Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationConfigMapMountDescV2Args', 'ApplicationConfigMapMountDescV2ArgsDict', 'outputs.ApplicationConfigMapMountDescV2']]]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below.
+        :param pulumi.Input[_builtins.str] command_args: Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `command_args_v2` instead. This parameter conflicts with `command_args_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] command_args_v2s: The parameters of the image startup command. This parameter conflicts with `command_args`.
+        :param pulumi.Input[_builtins.str] config_map_mount_desc: ConfigMap mount description. Use `config_map_mount_desc_v2` instead. This parameter conflicts with `config_map_mount_desc_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationConfigMapMountDescV2Args', 'ApplicationConfigMapMountDescV2ArgsDict', 'outputs.ApplicationConfigMapMountDescV2']]]] config_map_mount_desc_v2s: The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below. This parameter conflicts with `config_map_mount_desc`.
         :param pulumi.Input[_builtins.int] cpu: The CPU required for each instance, in millicores, cannot be 0. Valid values: `500`, `1000`, `2000`, `4000`, `8000`, `16000`, `32000`.
-        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationCustomHostAliasV2Args', 'ApplicationCustomHostAliasV2ArgsDict', 'outputs.ApplicationCustomHostAliasV2']]]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below.
+        :param pulumi.Input[_builtins.str] custom_host_alias: Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `custom_host_alias_v2` instead. This parameter conflicts with `custom_host_alias_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationCustomHostAliasV2Args', 'ApplicationCustomHostAliasV2ArgsDict', 'outputs.ApplicationCustomHostAliasV2']]]] custom_host_alias_v2s: The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below. This parameter conflicts with `custom_host_alias`.
         :param pulumi.Input[_builtins.bool] deploy: The deploy. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.str] edas_container_version: The operating environment used by the Pandora application.
         :param pulumi.Input[_builtins.str] enable_ahas: The enable ahas. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] enable_grey_tag_route: The enable grey tag route. Default value: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        :param pulumi.Input[_builtins.str] envs: Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
         :param pulumi.Input[_builtins.str] image_pull_secrets: The ID of the corresponding Secret.
         :param pulumi.Input[_builtins.str] image_url: Mirror address. Only Image type applications can configure the mirror address.
-        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
-        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_args: The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
+        :param pulumi.Input[_builtins.str] jar_start_options: The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         :param pulumi.Input[_builtins.str] jdk: The JDK version that the deployment package depends on. Image type applications are not supported.
         :param pulumi.Input[Union['ApplicationKafkaConfigsArgs', 'ApplicationKafkaConfigsArgsDict', 'outputs.ApplicationKafkaConfigs']] kafka_configs: The logging configurations of ApsaraMQ for Kafka. See `kafka_configs` below.
-        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-               **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.
-        :param pulumi.Input[Union['ApplicationLivenessV2Args', 'ApplicationLivenessV2ArgsDict', 'outputs.ApplicationLivenessV2']] liveness_v2: The liveness check settings of the container. See `liveness_v2` below.
+        :param pulumi.Input[_builtins.str] liveness: Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `liveness_v2` instead. This parameter conflicts with `liveness_v2`.
+        :param pulumi.Input[Union['ApplicationLivenessV2Args', 'ApplicationLivenessV2ArgsDict', 'outputs.ApplicationLivenessV2']] liveness_v2: The liveness check settings of the container. See `liveness_v2` below. This parameter conflicts with `liveness`.
         :param pulumi.Input[_builtins.int] memory: The memory required for each instance, in MB, cannot be 0. One-to-one correspondence with CPU. Valid values: `1024`, `2048`, `4096`, `8192`, `12288`, `16384`, `24576`, `32768`, `65536`, `131072`.
         :param pulumi.Input[_builtins.str] micro_registration: Select the Nacos registry. Valid values: `0`, `1`, `2`.
-        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage. **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        :param pulumi.Input[_builtins.int] min_ready_instance_ratio: Minimum Survival Instance Percentage.
+               
+               > **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+               
                * `-1`: Initialization value, indicating that percentages are not used.
                * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         :param pulumi.Input[_builtins.int] min_ready_instances: The Minimum Available Instance. On the Change Had Promised during the Available Number of Instances to Be.
         :param pulumi.Input[_builtins.str] namespace_id: SAE namespace ID. Only namespaces whose names are lowercase letters and dashes (-) are supported, and must start with a letter. The namespace can be obtained by calling the DescribeNamespaceList interface.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationNasConfigArgs', 'ApplicationNasConfigArgsDict', 'outputs.ApplicationNasConfig']]]] nas_configs: The configurations for mounting the NAS file system. See `nas_configs` below.
+        :param pulumi.Input[_builtins.str] oidc_role_name: The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
         :param pulumi.Input[_builtins.str] oss_ak_id: OSS AccessKey ID.
         :param pulumi.Input[_builtins.str] oss_ak_secret: OSS  AccessKey Secret.
-        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. **NOTE:** Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationOssMountDescsV2Args', 'ApplicationOssMountDescsV2ArgsDict', 'outputs.ApplicationOssMountDescsV2']]]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below.
+        :param pulumi.Input[_builtins.str] oss_mount_descs: OSS mount description information. Use `oss_mount_descs_v2` instead. This parameter conflicts with `oss_mount_descs_v2`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ApplicationOssMountDescsV2Args', 'ApplicationOssMountDescsV2ArgsDict', 'outputs.ApplicationOssMountDescsV2']]]] oss_mount_descs_v2s: The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below. This parameter conflicts with `oss_mount_descs`.
         :param pulumi.Input[_builtins.str] package_type: Application package type. Valid values: `FatJar`, `War`, `Image`, `PhpZip`, `IMAGE_PHP_5_4`, `IMAGE_PHP_5_4_ALPINE`, `IMAGE_PHP_5_5`, `IMAGE_PHP_5_5_ALPINE`, `IMAGE_PHP_5_6`, `IMAGE_PHP_5_6_ALPINE`, `IMAGE_PHP_7_0`, `IMAGE_PHP_7_0_ALPINE`, `IMAGE_PHP_7_1`, `IMAGE_PHP_7_1_ALPINE`, `IMAGE_PHP_7_2`, `IMAGE_PHP_7_2_ALPINE`, `IMAGE_PHP_7_3`, `IMAGE_PHP_7_3_ALPINE`, `PythonZip`.
         :param pulumi.Input[_builtins.str] package_url: Deployment package address. Only FatJar or War type applications can configure the deployment package address.
         :param pulumi.Input[_builtins.str] package_version: The version number of the deployment package. Required when the Package Type is War and FatJar.
         :param pulumi.Input[_builtins.str] php: The Php environment.
         :param pulumi.Input[_builtins.str] php_arms_config_location: The PHP application monitors the mount path, and you need to ensure that the PHP server will load the configuration file of this path. You don't need to pay attention to the configuration content, SAE will automatically render the correct configuration file.
-        :param pulumi.Input[_builtins.str] php_config: PHP configuration file content.
+        :param pulumi.Input[_builtins.str] php_config: The content of the PHP configuration file that is mounted at `php_config_location`, in `key=value` format. For example, `k1=v1`.
         :param pulumi.Input[_builtins.str] php_config_location: PHP application startup configuration mount path, you need to ensure that the PHP server will start using this configuration file.
-        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.
-        :param pulumi.Input[Union['ApplicationPostStartV2Args', 'ApplicationPostStartV2ArgsDict', 'outputs.ApplicationPostStartV2']] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below.
-        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.
-        :param pulumi.Input[Union['ApplicationPreStopV2Args', 'ApplicationPreStopV2ArgsDict', 'outputs.ApplicationPreStopV2']] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below.
+        :param pulumi.Input[_builtins.str] post_start: Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `post_start_v2` instead. This parameter conflicts with `post_start_v2`.
+        :param pulumi.Input[Union['ApplicationPostStartV2Args', 'ApplicationPostStartV2ArgsDict', 'outputs.ApplicationPostStartV2']] post_start_v2: The script that is run immediately after the container is started. See `post_start_v2` below. This parameter conflicts with `post_start`.
+        :param pulumi.Input[_builtins.str] pre_stop: Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `pre_stop_v2` instead. This parameter conflicts with `pre_stop_v2`.
+        :param pulumi.Input[Union['ApplicationPreStopV2Args', 'ApplicationPreStopV2ArgsDict', 'outputs.ApplicationPreStopV2']] pre_stop_v2: The script that is run before the container is stopped. See `pre_stop_v2` below. This parameter conflicts with `pre_stop`.
         :param pulumi.Input[_builtins.str] programming_language: The programming language that is used to create the application. Valid values: `java`, `php`, `other`.
         :param pulumi.Input[Union['ApplicationPvtzDiscoverySvcArgs', 'ApplicationPvtzDiscoverySvcArgsDict', 'outputs.ApplicationPvtzDiscoverySvc']] pvtz_discovery_svc: The configurations of Kubernetes Service-based service registration and discovery. See `pvtz_discovery_svc` below.
-        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-               **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.
-        :param pulumi.Input[Union['ApplicationReadinessV2Args', 'ApplicationReadinessV2ArgsDict', 'outputs.ApplicationReadinessV2']] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below.
+        :param pulumi.Input[_builtins.str] readiness: Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readiness_v2` instead. This parameter conflicts with `readiness_v2`.
+        :param pulumi.Input[Union['ApplicationReadinessV2Args', 'ApplicationReadinessV2ArgsDict', 'outputs.ApplicationReadinessV2']] readiness_v2: The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below. This parameter conflicts with `readiness`.
         :param pulumi.Input[_builtins.int] replicas: Initial number of instances.
         :param pulumi.Input[_builtins.str] security_group_id: Security group ID.
         :param pulumi.Input[_builtins.str] sls_configs: Configuration for log collection to SLS. Valid parameter descriptions are as follows:
@@ -3018,18 +3079,19 @@ class Application(pulumi.CustomResource):
                - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
                - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
                
-               **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+               > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `RUNNING`, `STOPPED`, `UNKNOWN`.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
-        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        :param pulumi.Input[_builtins.int] termination_grace_period_seconds: Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         :param pulumi.Input[_builtins.str] timezone: Time zone. Default value: `Asia/Shanghai`.
-        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-               **NOTE:** Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.
-        :param pulumi.Input[Union['ApplicationTomcatConfigV2Args', 'ApplicationTomcatConfigV2ArgsDict', 'outputs.ApplicationTomcatConfigV2']] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below.
-        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. **NOTE:** Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.
-        :param pulumi.Input[Union['ApplicationUpdateStrategyV2Args', 'ApplicationUpdateStrategyV2ArgsDict', 'outputs.ApplicationUpdateStrategyV2']] update_strategy_v2: The release policy. See `update_strategy_v2` below.
+        :param pulumi.Input[_builtins.str] tomcat_config: Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcat_config_v2` instead. This parameter conflicts with `tomcat_config_v2`.
+        :param pulumi.Input[Union['ApplicationTomcatConfigV2Args', 'ApplicationTomcatConfigV2ArgsDict', 'outputs.ApplicationTomcatConfigV2']] tomcat_config_v2: The Tomcat configuration. See `tomcat_config_v2` below. This parameter conflicts with `tomcat_config`.
+        :param pulumi.Input[_builtins.str] update_strategy: The update strategy. Use `update_strategy_v2` instead. This parameter conflicts with `update_strategy_v2`.
+        :param pulumi.Input[Union['ApplicationUpdateStrategyV2Args', 'ApplicationUpdateStrategyV2ArgsDict', 'outputs.ApplicationUpdateStrategyV2']] update_strategy_v2: The release policy. See `update_strategy_v2` below. This parameter conflicts with `update_strategy`.
         :param pulumi.Input[_builtins.str] vpc_id: The vpc id.
-        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id. **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
+        :param pulumi.Input[_builtins.str] vswitch_id: The vswitch id.
+               
+               > **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
         :param pulumi.Input[_builtins.str] war_start_options: WAR package launch application option. Application default startup command: java $JAVA_OPTS $CATALINA_OPTS [-Options] org.apache.catalina.startup.Bootstrap "$@" start.
         :param pulumi.Input[_builtins.str] web_container: The version of tomcat that the deployment package depends on. Image type applications are not supported.
         """
@@ -3072,6 +3134,7 @@ class Application(pulumi.CustomResource):
         __props__.__dict__["min_ready_instances"] = min_ready_instances
         __props__.__dict__["namespace_id"] = namespace_id
         __props__.__dict__["nas_configs"] = nas_configs
+        __props__.__dict__["oidc_role_name"] = oidc_role_name
         __props__.__dict__["oss_ak_id"] = oss_ak_id
         __props__.__dict__["oss_ak_secret"] = oss_ak_secret
         __props__.__dict__["oss_mount_descs"] = oss_mount_descs
@@ -3146,6 +3209,7 @@ class Application(pulumi.CustomResource):
             min_ready_instances: pulumi.Input[Optional[_builtins.int]] = None,
             namespace_id: pulumi.Input[Optional[_builtins.str]] = None,
             nas_configs: pulumi.Input[Optional[Sequence[pulumi.Input[Union['ApplicationNasConfigArgs', 'ApplicationNasConfigArgsDict', 'outputs.ApplicationNasConfig']]]]] = None,
+            oidc_role_name: pulumi.Input[Optional[_builtins.str]] = None,
             oss_ak_id: pulumi.Input[Optional[_builtins.str]] = None,
             oss_ak_secret: pulumi.Input[Optional[_builtins.str]] = None,
             oss_mount_descs: pulumi.Input[Optional[_builtins.str]] = None,
@@ -3216,6 +3280,7 @@ class Application(pulumi.CustomResource):
         __props__["minReadyInstances"] = min_ready_instances
         __props__["namespaceId"] = namespace_id
         __props__["nasConfigs"] = nas_configs
+        __props__["oidcRoleName"] = oidc_role_name
         __props__["ossAkId"] = oss_ak_id
         __props__["ossAkSecret"] = oss_ak_secret
         __props__["ossMountDescs"] = oss_mount_descs
@@ -3256,7 +3321,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="acrAssumeRoleArn")
     def acr_assume_role_arn(self) -> pulumi.Output[_builtins.str]:
         """
-        The ARN of the RAM role required when pulling images across accounts. Only necessary if the image_url is pointing to an ACR EE instance.
+        The ARN of the RAM role required when pulling images across accounts. Only necessary if the `image_url` is pointing to an ACR EE instance.
         """
         return pulumi.get(self, "acr_assume_role_arn")
 
@@ -3264,7 +3329,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="acrInstanceId")
     def acr_instance_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The ID of the ACR EE instance. Only necessary if the image_url is pointing to an ACR EE instance.
+        The ID of the ACR EE instance. Only necessary if the `image_url` is pointing to an ACR EE instance.
         """
         return pulumi.get(self, "acr_instance_id")
 
@@ -3272,7 +3337,9 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="appDescription")
     def app_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `app_description` can be modified.
+        Application description information. No more than 1024 characters.
+
+        > **NOTE:** From version 1.211.0, `app_description` can be modified.
         """
         return pulumi.get(self, "app_description")
 
@@ -3329,7 +3396,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.""")
     def command_args(self) -> pulumi.Output[_builtins.str]:
         """
-        Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `command_args` has been deprecated from provider version 1.211.0. New field `command_args_v2` instead.
+        Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `command_args_v2` instead. This parameter conflicts with `command_args_v2`.
         """
         return pulumi.get(self, "command_args")
 
@@ -3337,7 +3404,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="commandArgsV2s")
     def command_args_v2s(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        The parameters of the image startup command.
+        The parameters of the image startup command. This parameter conflicts with `command_args`.
         """
         return pulumi.get(self, "command_args_v2s")
 
@@ -3346,7 +3413,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.""")
     def config_map_mount_desc(self) -> pulumi.Output[_builtins.str]:
         """
-        ConfigMap mount description. **NOTE:** Field `config_map_mount_desc` has been deprecated from provider version 1.211.0. New field `config_map_mount_desc_v2` instead.
+        ConfigMap mount description. Use `config_map_mount_desc_v2` instead. This parameter conflicts with `config_map_mount_desc_v2`.
         """
         return pulumi.get(self, "config_map_mount_desc")
 
@@ -3354,7 +3421,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="configMapMountDescV2s")
     def config_map_mount_desc_v2s(self) -> pulumi.Output[Sequence['outputs.ApplicationConfigMapMountDescV2']]:
         """
-        The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below.
+        The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `config_map_mount_desc_v2` below. This parameter conflicts with `config_map_mount_desc`.
         """
         return pulumi.get(self, "config_map_mount_desc_v2s")
 
@@ -3371,7 +3438,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.""")
     def custom_host_alias(self) -> pulumi.Output[_builtins.str]:
         """
-        Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. **NOTE:** Field `custom_host_alias` has been deprecated from provider version 1.211.0. New field `custom_host_alias_v2` instead.
+        Custom host mapping in the container. For example: [{`hostName`:`samplehost`,`ip`:`127.0.0.1`}]. Use `custom_host_alias_v2` instead. This parameter conflicts with `custom_host_alias_v2`.
         """
         return pulumi.get(self, "custom_host_alias")
 
@@ -3379,7 +3446,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="customHostAliasV2s")
     def custom_host_alias_v2s(self) -> pulumi.Output[Sequence['outputs.ApplicationCustomHostAliasV2']]:
         """
-        The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below.
+        The custom mapping between the hostname and IP address in the container. See `custom_host_alias_v2` below. This parameter conflicts with `custom_host_alias`.
         """
         return pulumi.get(self, "custom_host_alias_v2s")
 
@@ -3419,7 +3486,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter
     def envs(self) -> pulumi.Output[_builtins.str]:
         """
-        Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `envs` below.
         """
         return pulumi.get(self, "envs")
 
@@ -3443,7 +3510,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="jarStartArgs")
     def jar_start_args(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_args")
 
@@ -3451,7 +3518,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="jarStartOptions")
     def jar_start_options(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`package_path`" $JarStartArgs.
         """
         return pulumi.get(self, "jar_start_options")
 
@@ -3476,8 +3543,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.""")
     def liveness(self) -> pulumi.Output[_builtins.str]:
         """
-        Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-        **NOTE:** Field `liveness` has been deprecated from provider version 1.211.0. New field `liveness_v2` instead.
+        Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `liveness_v2` instead. This parameter conflicts with `liveness_v2`.
         """
         return pulumi.get(self, "liveness")
 
@@ -3485,7 +3551,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="livenessV2")
     def liveness_v2(self) -> pulumi.Output['outputs.ApplicationLivenessV2']:
         """
-        The liveness check settings of the container. See `liveness_v2` below.
+        The liveness check settings of the container. See `liveness_v2` below. This parameter conflicts with `liveness`.
         """
         return pulumi.get(self, "liveness_v2")
 
@@ -3509,7 +3575,10 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="minReadyInstanceRatio")
     def min_ready_instance_ratio(self) -> pulumi.Output[_builtins.int]:
         """
-        Minimum Survival Instance Percentage. **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        Minimum Survival Instance Percentage.
+
+        > **NOTE:** When `min_ready_instances` and `min_ready_instance_ratio` are passed at the same time, and the value of `min_ready_instance_ratio` is not -1, the `min_ready_instance_ratio` parameter shall prevail. Assuming that `min_ready_instances` is 5 and `min_ready_instance_ratio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+
         * `-1`: Initialization value, indicating that percentages are not used.
         * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         """
@@ -3540,6 +3609,14 @@ class Application(pulumi.CustomResource):
         return pulumi.get(self, "nas_configs")
 
     @_builtins.property
+    @pulumi.getter(name="oidcRoleName")
+    def oidc_role_name(self) -> pulumi.Output[Optional[_builtins.str]]:
+        """
+        The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+        """
+        return pulumi.get(self, "oidc_role_name")
+
+    @_builtins.property
     @pulumi.getter(name="ossAkId")
     def oss_ak_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
@@ -3560,7 +3637,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.""")
     def oss_mount_descs(self) -> pulumi.Output[_builtins.str]:
         """
-        OSS mount description information. **NOTE:** Field `oss_mount_descs` has been deprecated from provider version 1.211.0. New field `oss_mount_descs_v2` instead.
+        OSS mount description information. Use `oss_mount_descs_v2` instead. This parameter conflicts with `oss_mount_descs_v2`.
         """
         return pulumi.get(self, "oss_mount_descs")
 
@@ -3568,7 +3645,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="ossMountDescsV2s")
     def oss_mount_descs_v2s(self) -> pulumi.Output[Sequence['outputs.ApplicationOssMountDescsV2']]:
         """
-        The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below.
+        The description of the mounted Object Storage Service (OSS) bucket. See `oss_mount_descs_v2` below. This parameter conflicts with `oss_mount_descs`.
         """
         return pulumi.get(self, "oss_mount_descs_v2s")
 
@@ -3616,7 +3693,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="phpConfig")
     def php_config(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        PHP configuration file content.
+        The content of the PHP configuration file that is mounted at `php_config_location`, in `key=value` format. For example, `k1=v1`.
         """
         return pulumi.get(self, "php_config")
 
@@ -3633,7 +3710,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.""")
     def post_start(self) -> pulumi.Output[_builtins.str]:
         """
-        Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `post_start` has been deprecated from provider version 1.211.0. New field `post_start_v2` instead.
+        Execute the script after startup, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `post_start_v2` instead. This parameter conflicts with `post_start_v2`.
         """
         return pulumi.get(self, "post_start")
 
@@ -3641,7 +3718,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="postStartV2")
     def post_start_v2(self) -> pulumi.Output['outputs.ApplicationPostStartV2']:
         """
-        The script that is run immediately after the container is started. See `post_start_v2` below.
+        The script that is run immediately after the container is started. See `post_start_v2` below. This parameter conflicts with `post_start`.
         """
         return pulumi.get(self, "post_start_v2")
 
@@ -3650,7 +3727,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.""")
     def pre_stop(self) -> pulumi.Output[_builtins.str]:
         """
-        Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. **NOTE:** Field `pre_stop` has been deprecated from provider version 1.211.0. New field `pre_stop_v2` instead.
+        Execute the script before stopping, the format is like: {`exec`:{`command`:[`cat`,"/etc/group"]}}. Use `pre_stop_v2` instead. This parameter conflicts with `pre_stop_v2`.
         """
         return pulumi.get(self, "pre_stop")
 
@@ -3658,7 +3735,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="preStopV2")
     def pre_stop_v2(self) -> pulumi.Output['outputs.ApplicationPreStopV2']:
         """
-        The script that is run before the container is stopped. See `pre_stop_v2` below.
+        The script that is run before the container is stopped. See `pre_stop_v2` below. This parameter conflicts with `pre_stop`.
         """
         return pulumi.get(self, "pre_stop_v2")
 
@@ -3683,8 +3760,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.""")
     def readiness(self) -> pulumi.Output[_builtins.str]:
         """
-        Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-        **NOTE:** Field `readiness` has been deprecated from provider version 1.211.0. New field `readiness_v2` instead.
+        Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`exec`:{`command`:[`sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `readiness_v2` instead. This parameter conflicts with `readiness_v2`.
         """
         return pulumi.get(self, "readiness")
 
@@ -3692,7 +3768,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="readinessV2")
     def readiness_v2(self) -> pulumi.Output['outputs.ApplicationReadinessV2']:
         """
-        The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below.
+        The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `readiness_v2` below. This parameter conflicts with `readiness`.
         """
         return pulumi.get(self, "readiness_v2")
 
@@ -3727,7 +3803,7 @@ class Application(pulumi.CustomResource):
         - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
         - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
 
-        **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+        > **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         """
         return pulumi.get(self, "sls_configs")
 
@@ -3751,7 +3827,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="terminationGracePeriodSeconds")
     def termination_grace_period_seconds(self) -> pulumi.Output[_builtins.int]:
         """
-        Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         """
         return pulumi.get(self, "termination_grace_period_seconds")
 
@@ -3768,8 +3844,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.""")
     def tomcat_config(self) -> pulumi.Output[_builtins.str]:
         """
-        Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-        **NOTE:** Field `tomcat_config` has been deprecated from provider version 1.211.0. New field `tomcat_config_v2` instead.
+        Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `tomcat_config_v2` instead. This parameter conflicts with `tomcat_config_v2`.
         """
         return pulumi.get(self, "tomcat_config")
 
@@ -3777,7 +3852,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="tomcatConfigV2")
     def tomcat_config_v2(self) -> pulumi.Output['outputs.ApplicationTomcatConfigV2']:
         """
-        The Tomcat configuration. See `tomcat_config_v2` below.
+        The Tomcat configuration. See `tomcat_config_v2` below. This parameter conflicts with `tomcat_config`.
         """
         return pulumi.get(self, "tomcat_config_v2")
 
@@ -3786,7 +3861,7 @@ class Application(pulumi.CustomResource):
     @_utilities.deprecated("""Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.""")
     def update_strategy(self) -> pulumi.Output[_builtins.str]:
         """
-        The update strategy. **NOTE:** Field `update_strategy` has been deprecated from provider version 1.211.0. New field `update_strategy_v2` instead.
+        The update strategy. Use `update_strategy_v2` instead. This parameter conflicts with `update_strategy_v2`.
         """
         return pulumi.get(self, "update_strategy")
 
@@ -3794,7 +3869,7 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="updateStrategyV2")
     def update_strategy_v2(self) -> pulumi.Output['outputs.ApplicationUpdateStrategyV2']:
         """
-        The release policy. See `update_strategy_v2` below.
+        The release policy. See `update_strategy_v2` below. This parameter conflicts with `update_strategy`.
         """
         return pulumi.get(self, "update_strategy_v2")
 
@@ -3810,7 +3885,9 @@ class Application(pulumi.CustomResource):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The vswitch id. **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
+        The vswitch id.
+
+        > **NOTE:** From version 1.211.0, `vswitch_id` can be modified.
         """
         return pulumi.get(self, "vswitch_id")
 

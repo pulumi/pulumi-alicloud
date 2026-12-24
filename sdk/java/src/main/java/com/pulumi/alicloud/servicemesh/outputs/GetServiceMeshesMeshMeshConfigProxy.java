@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigProxy {
     /**
-     * @return The domain name of the Cluster.
+     * @return (String) The domain name of the Cluster.
      * 
      */
     private String clusterDomain;
     /**
-     * @return Sidecar injector Pods on the throttle.
+     * @return (String) Sidecar injector Pods on the throttle.
      * 
      */
     private String limitCpu;
     /**
-     * @return The memory limit  of the Sidecar injector Pods.
+     * @return (String) The memory limit  of the Sidecar injector Pods.
      * 
      */
     private String limitMemory;
     /**
-     * @return The requested cpu the Sidecar injector Pods.
+     * @return (String) The requested cpu the Sidecar injector Pods.
      * 
      */
     private String requestCpu;
     /**
-     * @return The requested memory the Sidecar injector Pods.
+     * @return (String) The requested memory the Sidecar injector Pods.
      * 
      */
     private String requestMemory;
 
     private GetServiceMeshesMeshMeshConfigProxy() {}
     /**
-     * @return The domain name of the Cluster.
+     * @return (String) The domain name of the Cluster.
      * 
      */
     public String clusterDomain() {
         return this.clusterDomain;
     }
     /**
-     * @return Sidecar injector Pods on the throttle.
+     * @return (String) Sidecar injector Pods on the throttle.
      * 
      */
     public String limitCpu() {
         return this.limitCpu;
     }
     /**
-     * @return The memory limit  of the Sidecar injector Pods.
+     * @return (String) The memory limit  of the Sidecar injector Pods.
      * 
      */
     public String limitMemory() {
         return this.limitMemory;
     }
     /**
-     * @return The requested cpu the Sidecar injector Pods.
+     * @return (String) The requested cpu the Sidecar injector Pods.
      * 
      */
     public String requestCpu() {
         return this.requestCpu;
     }
     /**
-     * @return The requested memory the Sidecar injector Pods.
+     * @return (String) The requested memory the Sidecar injector Pods.
      * 
      */
     public String requestMemory() {

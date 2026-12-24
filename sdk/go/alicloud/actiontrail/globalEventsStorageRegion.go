@@ -17,6 +17,8 @@ import (
 //
 // > **NOTE:** Available since v1.201.0.
 //
+// > **NOTE:** Before changing the storage region, submit an Alibaba Cloud support ticket to obtain access to the `UpdateGlobalEventsStorageRegion` API. This resource manages an account-level setting. Destroying it only removes it from Terraform state; it does not reset the storage region or restore the previous value. To restore a previous region, configure that value and apply before removing the resource.
+//
 // ## Example Usage
 //
 // ```go
@@ -47,11 +49,11 @@ import (
 //
 // ## Import
 //
-// Global events storage region not can be imported.
+// This resource does not support import.
 type GlobalEventsStorageRegion struct {
 	pulumi.CustomResourceState
 
-	// Global Events Storage Region.
+	// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
 	StorageRegion pulumi.StringOutput `pulumi:"storageRegion"`
 }
 
@@ -85,12 +87,12 @@ func GetGlobalEventsStorageRegion(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering GlobalEventsStorageRegion resources.
 type globalEventsStorageRegionState struct {
-	// Global Events Storage Region.
+	// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
 	StorageRegion *string `pulumi:"storageRegion"`
 }
 
 type GlobalEventsStorageRegionState struct {
-	// Global Events Storage Region.
+	// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
 	StorageRegion pulumi.StringPtrInput
 }
 
@@ -105,13 +107,13 @@ func GlobalEventsStorageRegionExists(ctx *pulumi.Context,
 }
 
 type globalEventsStorageRegionArgs struct {
-	// Global Events Storage Region.
+	// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
 	StorageRegion *string `pulumi:"storageRegion"`
 }
 
 // The set of arguments for constructing a GlobalEventsStorageRegion resource.
 type GlobalEventsStorageRegionArgs struct {
-	// Global Events Storage Region.
+	// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
 	StorageRegion pulumi.StringPtrInput
 }
 
@@ -202,7 +204,7 @@ func (o GlobalEventsStorageRegionOutput) ToGlobalEventsStorageRegionOutputWithCo
 	return o
 }
 
-// Global Events Storage Region.
+// The region ID used to store global events. Valid values: `cn-hangzhou` (China (Hangzhou)), `ap-southeast-1` (Singapore). When omitted, the provider reads the current setting without changing it.
 func (o GlobalEventsStorageRegionOutput) StorageRegion() pulumi.StringOutput {
 	return o.ApplyT(func(v *GlobalEventsStorageRegion) pulumi.StringOutput { return v.StorageRegion }).(pulumi.StringOutput)
 }

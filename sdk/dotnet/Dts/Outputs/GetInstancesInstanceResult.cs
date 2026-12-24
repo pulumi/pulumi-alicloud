@@ -14,32 +14,35 @@ namespace Pulumi.AliCloud.Dts.Outputs
     public sealed class GetInstancesInstanceResult
     {
         /// <summary>
-        /// Instance creation time
+        /// (String) Instance creation time
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The target database engine type.
+        /// (String) The target database engine type.
         /// </summary>
         public readonly string DestinationEndpointEngineName;
         /// <summary>
-        /// The destination instance region.
+        /// (String) The target instance region.
         /// </summary>
         public readonly string DestinationRegion;
         /// <summary>
-        /// The ID of the subscription instance.
+        /// (String) The ID of the subscription instance.
         /// </summary>
         public readonly string DtsInstanceId;
         /// <summary>
-        /// The ID of the instance.
+        /// (String) The ID of the instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
+        /// (String) The type of the migration or synchronization instance.- The specifications of the migration instance: **xxlarge**, **xlarge**, **large**, **medium**, **small**.- The types of synchronization instances: **large**, **medium**, **small**, **micro**.
         /// </summary>
         public readonly string InstanceClass;
+        /// <summary>
+        /// (String) The name of the instance.
+        /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The payment type of the resource.
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
@@ -47,23 +50,23 @@ namespace Pulumi.AliCloud.Dts.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Source instance database engine type.
+        /// (String) Source instance database engine type.
         /// </summary>
         public readonly string SourceEndpointEngineName;
         /// <summary>
-        /// The source instance region.
+        /// (String) The source instance region.
         /// </summary>
         public readonly string SourceRegion;
         /// <summary>
-        /// Instance status.
+        /// (String) Instance status.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The tag value corresponding to the tag key.
+        /// (Optional, Map) The tag value corresponding to the tag key.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The instance type. Valid values: -**MIGRATION**: MIGRATION.-**SYNC**: synchronization.-**SUBSCRIBE**: SUBSCRIBE.
+        /// (String) The instance type. Valid values: `MIGRATION` (migration), `SYNC` (synchronization) and `SUBSCRIBE` (subscription).
         /// </summary>
         public readonly string Type;
 

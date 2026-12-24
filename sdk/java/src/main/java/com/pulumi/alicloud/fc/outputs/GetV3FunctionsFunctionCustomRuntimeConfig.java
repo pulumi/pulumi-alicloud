@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionCustomRuntimeConfig {
     /**
-     * @return Instance startup parameters.
+     * @return (List) Instance startup parameters.
      * 
      */
     private List<String> args;
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     private List<String> commands;
@@ -27,23 +27,23 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
      * @return Function custom health check configuration.
      * 
      */
-    private GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig;
+    private List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs;
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     private Integer port;
 
     private GetV3FunctionsFunctionCustomRuntimeConfig() {}
     /**
-     * @return Instance startup parameters.
+     * @return (List) Instance startup parameters.
      * 
      */
     public List<String> args() {
         return this.args;
     }
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     public List<String> commands() {
@@ -53,11 +53,11 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
      * @return Function custom health check configuration.
      * 
      */
-    public GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig() {
-        return this.healthCheckConfig;
+    public List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs() {
+        return this.healthCheckConfigs;
     }
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     public Integer port() {
@@ -75,14 +75,14 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
     public static final class Builder {
         private List<String> args;
         private List<String> commands;
-        private GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig;
+        private List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs;
         private Integer port;
         public Builder() {}
         public Builder(GetV3FunctionsFunctionCustomRuntimeConfig defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.args = defaults.args;
     	      this.commands = defaults.commands;
-    	      this.healthCheckConfig = defaults.healthCheckConfig;
+    	      this.healthCheckConfigs = defaults.healthCheckConfigs;
     	      this.port = defaults.port;
         }
 
@@ -109,12 +109,15 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
             return commands(List.of(commands));
         }
         @CustomType.Setter
-        public Builder healthCheckConfig(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig healthCheckConfig) {
-            if (healthCheckConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomRuntimeConfig", "healthCheckConfig");
+        public Builder healthCheckConfigs(List<GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig> healthCheckConfigs) {
+            if (healthCheckConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomRuntimeConfig", "healthCheckConfigs");
             }
-            this.healthCheckConfig = healthCheckConfig;
+            this.healthCheckConfigs = healthCheckConfigs;
             return this;
+        }
+        public Builder healthCheckConfigs(GetV3FunctionsFunctionCustomRuntimeConfigHealthCheckConfig... healthCheckConfigs) {
+            return healthCheckConfigs(List.of(healthCheckConfigs));
         }
         @CustomType.Setter
         public Builder port(Integer port) {
@@ -128,7 +131,7 @@ public final class GetV3FunctionsFunctionCustomRuntimeConfig {
             final var _resultValue = new GetV3FunctionsFunctionCustomRuntimeConfig();
             _resultValue.args = args;
             _resultValue.commands = commands;
-            _resultValue.healthCheckConfig = healthCheckConfig;
+            _resultValue.healthCheckConfigs = healthCheckConfigs;
             _resultValue.port = port;
             return _resultValue;
         }

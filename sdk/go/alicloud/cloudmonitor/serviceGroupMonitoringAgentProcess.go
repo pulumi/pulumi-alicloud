@@ -118,7 +118,7 @@ type ServiceGroupMonitoringAgentProcess struct {
 	AlertConfigs ServiceGroupMonitoringAgentProcessAlertConfigArrayOutput `pulumi:"alertConfigs"`
 	// The ID of the application group.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
-	// The ID of the Group Monitoring Agent Process.
+	// (String) The ID of the Group Monitoring Agent Process.
 	GroupMonitoringAgentProcessId pulumi.StringOutput `pulumi:"groupMonitoringAgentProcessId"`
 	// The logical operator used between conditional expressions that are used to match instances. Valid values: `all`, `and`, `or`.
 	MatchExpressFilterRelation pulumi.StringOutput `pulumi:"matchExpressFilterRelation"`
@@ -171,7 +171,7 @@ type serviceGroupMonitoringAgentProcessState struct {
 	AlertConfigs []ServiceGroupMonitoringAgentProcessAlertConfig `pulumi:"alertConfigs"`
 	// The ID of the application group.
 	GroupId *string `pulumi:"groupId"`
-	// The ID of the Group Monitoring Agent Process.
+	// (String) The ID of the Group Monitoring Agent Process.
 	GroupMonitoringAgentProcessId *string `pulumi:"groupMonitoringAgentProcessId"`
 	// The logical operator used between conditional expressions that are used to match instances. Valid values: `all`, `and`, `or`.
 	MatchExpressFilterRelation *string `pulumi:"matchExpressFilterRelation"`
@@ -186,7 +186,7 @@ type ServiceGroupMonitoringAgentProcessState struct {
 	AlertConfigs ServiceGroupMonitoringAgentProcessAlertConfigArrayInput
 	// The ID of the application group.
 	GroupId pulumi.StringPtrInput
-	// The ID of the Group Monitoring Agent Process.
+	// (String) The ID of the Group Monitoring Agent Process.
 	GroupMonitoringAgentProcessId pulumi.StringPtrInput
 	// The logical operator used between conditional expressions that are used to match instances. Valid values: `all`, `and`, `or`.
 	MatchExpressFilterRelation pulumi.StringPtrInput
@@ -332,7 +332,7 @@ func (o ServiceGroupMonitoringAgentProcessOutput) GroupId() pulumi.StringOutput 
 	return o.ApplyT(func(v *ServiceGroupMonitoringAgentProcess) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Group Monitoring Agent Process.
+// (String) The ID of the Group Monitoring Agent Process.
 func (o ServiceGroupMonitoringAgentProcessOutput) GroupMonitoringAgentProcessId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceGroupMonitoringAgentProcess) pulumi.StringOutput {
 		return v.GroupMonitoringAgentProcessId

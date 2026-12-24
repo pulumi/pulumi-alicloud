@@ -99,14 +99,14 @@ class _HoneyPotState:
         """
         Input properties used for looking up and filtering HoneyPot resources.
 
-        :param pulumi.Input[_builtins.str] honeypot_id: Honeypot ID.
+        :param pulumi.Input[_builtins.str] honeypot_id: (String) Honeypot ID.
         :param pulumi.Input[_builtins.str] honeypot_image_id: The image ID of the honeypot.
         :param pulumi.Input[_builtins.str] honeypot_image_name: Honeypot mirror name.
         :param pulumi.Input[_builtins.str] honeypot_name: Honeypot custom name.
         :param pulumi.Input[_builtins.str] node_id: The ID of the honeypot management node.
-        :param pulumi.Input[_builtins.str] preset_id: The custom parameter ID of honeypot.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] states: Honeypot status.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] preset_id: (String) The custom parameter ID of honeypot.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] states: (List) Honeypot status.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         if honeypot_id is not None:
             pulumi.set(__self__, "honeypot_id", honeypot_id)
@@ -129,7 +129,7 @@ class _HoneyPotState:
     @pulumi.getter(name="honeypotId")
     def honeypot_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Honeypot ID.
+        (String) Honeypot ID.
         """
         return pulumi.get(self, "honeypot_id")
 
@@ -189,7 +189,7 @@ class _HoneyPotState:
     @pulumi.getter(name="presetId")
     def preset_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The custom parameter ID of honeypot.
+        (String) The custom parameter ID of honeypot.
         """
         return pulumi.get(self, "preset_id")
 
@@ -201,7 +201,7 @@ class _HoneyPotState:
     @pulumi.getter
     def states(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Honeypot status.
+        (List) Honeypot status.
         """
         return pulumi.get(self, "states")
 
@@ -213,7 +213,7 @@ class _HoneyPotState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -399,14 +399,14 @@ class HoneyPot(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] honeypot_id: Honeypot ID.
+        :param pulumi.Input[_builtins.str] honeypot_id: (String) Honeypot ID.
         :param pulumi.Input[_builtins.str] honeypot_image_id: The image ID of the honeypot.
         :param pulumi.Input[_builtins.str] honeypot_image_name: Honeypot mirror name.
         :param pulumi.Input[_builtins.str] honeypot_name: Honeypot custom name.
         :param pulumi.Input[_builtins.str] node_id: The ID of the honeypot management node.
-        :param pulumi.Input[_builtins.str] preset_id: The custom parameter ID of honeypot.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] states: Honeypot status.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] preset_id: (String) The custom parameter ID of honeypot.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] states: (List) Honeypot status.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -448,7 +448,7 @@ class HoneyPot(pulumi.CustomResource):
     @pulumi.getter(name="honeypotId")
     def honeypot_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Honeypot ID.
+        (String) Honeypot ID.
         """
         return pulumi.get(self, "honeypot_id")
 
@@ -488,7 +488,7 @@ class HoneyPot(pulumi.CustomResource):
     @pulumi.getter(name="presetId")
     def preset_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The custom parameter ID of honeypot.
+        (String) The custom parameter ID of honeypot.
         """
         return pulumi.get(self, "preset_id")
 
@@ -496,7 +496,7 @@ class HoneyPot(pulumi.CustomResource):
     @pulumi.getter
     def states(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Honeypot status.
+        (List) Honeypot status.
         """
         return pulumi.get(self, "states")
 
@@ -504,7 +504,7 @@ class HoneyPot(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

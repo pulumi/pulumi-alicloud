@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetAccessConfigurationsConfigurationPermissionPolicy {
     /**
-     * @return The Creation time of policy.
+     * @return (String) The Creation time of policy.
      * 
      */
     private String addTime;
     /**
-     * @return The Content of Policy.
+     * @return (String) The Content of Policy.
      * 
      */
     private String permissionPolicyDocument;
     /**
-     * @return The Policy Name of policy.
+     * @return (String) The Policy Name of policy.
      * 
      */
     private String permissionPolicyName;
     /**
-     * @return The Policy Type of policy. Valid values: `System`, `Inline`.
+     * @return (String) The Policy Type of policy. Valid values: `System`, `Inline`.
      * 
      */
     private String permissionPolicyType;
 
     private GetAccessConfigurationsConfigurationPermissionPolicy() {}
     /**
-     * @return The Creation time of policy.
+     * @return (String) The Creation time of policy.
      * 
      */
     public String addTime() {
         return this.addTime;
     }
     /**
-     * @return The Content of Policy.
+     * @return (String) The Content of Policy.
      * 
      */
     public String permissionPolicyDocument() {
         return this.permissionPolicyDocument;
     }
     /**
-     * @return The Policy Name of policy.
+     * @return (String) The Policy Name of policy.
      * 
      */
     public String permissionPolicyName() {
         return this.permissionPolicyName;
     }
     /**
-     * @return The Policy Type of policy. Valid values: `System`, `Inline`.
+     * @return (String) The Policy Type of policy. Valid values: `System`, `Inline`.
      * 
      */
     public String permissionPolicyType() {

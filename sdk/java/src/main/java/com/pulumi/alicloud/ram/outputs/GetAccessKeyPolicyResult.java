@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAccessKeyPolicyResult {
     /**
-     * @return The network access restriction policy in JSON format.
+     * @return (String) The network access restriction policy in JSON format.
      * 
      */
     private String accessKeyPolicy;
@@ -27,7 +27,7 @@ public final class GetAccessKeyPolicyResult {
 
     private GetAccessKeyPolicyResult() {}
     /**
-     * @return The network access restriction policy in JSON format.
+     * @return (String) The network access restriction policy in JSON format.
      * 
      */
     public String accessKeyPolicy() {

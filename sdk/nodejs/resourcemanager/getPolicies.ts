@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Resource Manager Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0.
  *
  * ## Example Usage
  *
@@ -19,7 +19,6 @@ import * as utilities from "../utilities";
  *
  * const example = alicloud.resourcemanager.getPolicies({
  *     nameRegex: "tftest",
- *     descriptionRegex: "tftest_policy",
  *     policyType: "Custom",
  * });
  * export const firstPolicyId = example.then(example => example.policies?.[0]?.id);
@@ -67,28 +66,28 @@ export interface GetPoliciesResult {
      */
     readonly id: string;
     /**
-     * A list of policy IDs.
+     * (List) A list of policy IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of policy names.
+     * (List) A list of policy names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of policies. Each element contains the following attributes:
+     * A list of policies.
      */
     readonly policies: outputs.resourcemanager.GetPoliciesPolicy[];
     /**
-     * The type of the policy.
+     * (String) The type of the policy.
      */
     readonly policyType?: string;
 }
 /**
  * This data source provides the Resource Manager Policies of the current Alibaba Cloud user.
  *
- * > **NOTE:**  Available in 1.86.0+.
+ * > **NOTE:** Available since v1.86.0.
  *
  * ## Example Usage
  *
@@ -98,7 +97,6 @@ export interface GetPoliciesResult {
  *
  * const example = alicloud.resourcemanager.getPolicies({
  *     nameRegex: "tftest",
- *     descriptionRegex: "tftest_policy",
  *     policyType: "Custom",
  * });
  * export const firstPolicyId = example.then(example => example.policies?.[0]?.id);

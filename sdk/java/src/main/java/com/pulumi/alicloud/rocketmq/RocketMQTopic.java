@@ -42,7 +42,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.rocketmq.RocketMQInstance;
  * import com.pulumi.alicloud.rocketmq.RocketMQInstanceArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceProductInfoArgs;
- * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceSoftwareArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoArgs;
  * import com.pulumi.alicloud.rocketmq.inputs.RocketMQInstanceNetworkInfoVpcInfoVswitchArgs;
@@ -97,9 +96,6 @@ import javax.annotation.Nullable;
  *                 "192.168.0.0/16",
  *                 "10.10.0.0/16",
  *                 "172.168.0.0/16")
- *             .software(RocketMQInstanceSoftwareArgs.builder()
- *                 .maintainTime("02:00-06:00")
- *                 .build())
  *             .tags(Map.ofEntries(
  *                 Map.entry("Created", "TF"),
  *                 Map.entry("For", "example")
@@ -146,32 +142,46 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:rocketmq/rocketMQTopic:RocketMQTopic")
 public class RocketMQTopic extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * Instance ID.
+     * The ID of the instance to which the topic belongs.
      * 
      */
     @Export(name="instanceId", refs={String.class}, tree="[0]")
     private Output<String> instanceId;
 
     /**
-     * @return Instance ID.
+     * @return The ID of the instance to which the topic belongs.
      * 
      */
     public Output<String> instanceId() {
         return this.instanceId;
+    }
+    /**
+     * The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+     * 
+     */
+    @Export(name="liteTopicExpiration", refs={Integer.class}, tree="[0]")
+    private Output<Integer> liteTopicExpiration;
+
+    /**
+     * @return The expiration time of a LITE topic, in minutes. Valid values: `-1` and integers from `30` to `720`. Defaults to `-1`. When omitted during creation, the topic never expires and this attribute is `-1` in state. Removing this argument after configuration retains the current remote value; set `liteTopicExpiration = -1` explicitly to restore permanent retention. Only valid when `messageType` is set to `LITE`; this attribute is not set for non-LITE topics.
+     * 
+     */
+    public Output<Integer> liteTopicExpiration() {
+        return this.liteTopicExpiration;
     }
     /**
      * The maximum TPS for message sending.
@@ -188,70 +198,70 @@ public class RocketMQTopic extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.maxSendTps);
     }
     /**
-     * Message type.
+     * The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
      * 
      */
     @Export(name="messageType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> messageType;
 
     /**
-     * @return Message type.
+     * @return The type of messages in the topic that you want to create. Valid values: `NORMAL`, `FIFO`, `DELAY`, `TRANSACTION`, `LITE`.
      * 
      */
     public Output<Optional<String>> messageType() {
         return Codegen.optional(this.messageType);
     }
     /**
-     * (Available since v1.247.0) The region ID to which the instance belongs.
+     * (String, Available since v1.247.0) The region ID to which the instance belongs.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.247.0) The region ID to which the instance belongs.
+     * @return (String, Available since v1.247.0) The region ID to which the instance belongs.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * Custom remarks.
+     * The description of the topic that you want to create.
      * 
      */
     @Export(name="remark", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> remark;
 
     /**
-     * @return Custom remarks.
+     * @return The description of the topic that you want to create.
      * 
      */
     public Output<Optional<String>> remark() {
         return Codegen.optional(this.remark);
     }
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * Topic name and identification.
+     * The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
      * 
      */
     @Export(name="topicName", refs={String.class}, tree="[0]")
     private Output<String> topicName;
 
     /**
-     * @return Topic name and identification.
+     * @return The name of the topic to be created, used for identifying the topic, and it must be globally unique. The name supports letters `a` to `z` or `A` to `Z`, numbers `0` to `9`, and underscores (`_`), hyphens (`-`). Length restrictions: `1` to `60` characters.
      * 
      */
     public Output<String> topicName() {

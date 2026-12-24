@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Ga.Outputs
     public sealed class GetBandwidthPackagesPackageResult
     {
         /// <summary>
-        /// The bandwidth value of bandwidth packet.
+        /// (Int) The bandwidth value of bandwidth packet.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The Resource ID of the bandwidth.
+        /// (String) The Resource ID of the bandwidth.
         /// </summary>
         public readonly string BandwidthPackageId;
         /// <summary>
-        /// The name of the bandwidth packet.
+        /// (String) The name of the bandwidth packet.
         /// </summary>
         public readonly string BandwidthPackageName;
         /// <summary>
-        /// The bandwidth type of the bandwidth.
+        /// (String) The bandwidth type of the bandwidth.
         /// </summary>
         public readonly string BandwidthType;
         /// <summary>
-        /// Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
+        /// (String) Interworking area A of cross domain acceleration package. Only international stations support returning this parameter.
         /// </summary>
         public readonly string CbnGeographicRegionIda;
         /// <summary>
-        /// Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
+        /// (String) Interworking area B of cross domain acceleration package. Only international stations support returning this parameter.
         /// </summary>
         public readonly string CbnGeographicRegionIdb;
         /// <summary>
-        /// The description of bandwidth package.
+        /// (String) The description of bandwidth package.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Bandwidth package expiration time.
+        /// (String) Bandwidth package expiration time.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The ID of the Bandwidth Package.
+        /// (String) The ID of the Bandwidth Package.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The payment type of the bandwidth.
+        /// (String) The payment type of the bandwidth.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>

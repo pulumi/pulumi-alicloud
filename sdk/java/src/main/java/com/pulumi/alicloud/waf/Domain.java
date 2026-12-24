@@ -102,35 +102,35 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.clusterType);
     }
     /**
-     * The CNAME record assigned by the WAF instance to the specified domain.
+     * (String) The CNAME record assigned by the WAF instance to the specified domain.
      * 
      */
     @Export(name="cname", refs={String.class}, tree="[0]")
     private Output<String> cname;
 
     /**
-     * @return The CNAME record assigned by the WAF instance to the specified domain.
+     * @return (String) The CNAME record assigned by the WAF instance to the specified domain.
      * 
      */
     public Output<String> cname() {
         return this.cname;
     }
     /**
-     * The connection timeout for WAF exclusive clusters. Unit: seconds.
+     * The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
      * 
      */
     @Export(name="connectionTime", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> connectionTime;
 
     /**
-     * @return The connection timeout for WAF exclusive clusters. Unit: seconds.
+     * @return The connection timeout for WAF exclusive clusters. Unit: seconds. Default Value: `5`.
      * 
      */
     public Output<Optional<Integer>> connectionTime() {
         return Codegen.optional(this.connectionTime);
     }
     /**
-     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
      * 
      * @deprecated Field &#39;domain&#39; has been deprecated from version 1.94.0. Use &#39;domain_name&#39; instead.
      * 
@@ -140,7 +140,7 @@ public class Domain extends com.pulumi.resources.CustomResource {
     private Output<String> domain;
 
     /**
-     * @return Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead.
+     * @return Field `domain` has been deprecated from version 1.94.0. Use `domainName` instead. This parameter conflicts with `domainName`.
      * 
      */
     public Output<String> domain() {
@@ -189,7 +189,7 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.httpPorts);
     }
     /**
-     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
      * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
@@ -197,7 +197,7 @@ public class Domain extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> httpToUserIp;
 
     /**
-     * @return Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server.
+     * @return Specifies whether to enable the HTTP back-to-origin feature. After this feature is enabled, the WAF instance can use HTTP to forward HTTPS requests to the origin server. Default Value: `Off`. Valid values: `Off`, `On`.
      * By default, port 80 is used to forward the requests to the origin server. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
@@ -219,14 +219,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.httpsPorts);
     }
     /**
-     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: &#34;On&#34; and `Off`. Default to `Off`.
+     * Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     @Export(name="httpsRedirect", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> httpsRedirect;
 
     /**
-     * @return Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: &#34;On&#34; and `Off`. Default to `Off`.
+     * @return Specifies whether to redirect HTTP requests as HTTPS requests. Valid values: `On` and `Off`. Default to `Off`.
      * 
      */
     public Output<Optional<String>> httpsRedirect() {
@@ -275,32 +275,28 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.loadBalancing);
     }
     /**
-     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-     * * key: The key of label
-     * * value: The value of label
+     * The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
      * 
      */
     @Export(name="logHeaders", refs={List.class,DomainLogHeader.class}, tree="[0,1]")
     private Output</* @Nullable */ List<DomainLogHeader>> logHeaders;
 
     /**
-     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field:
-     * * key: The key of label
-     * * value: The value of label
+     * @return The key-value pair that is used to mark the traffic that flows through WAF to the domain. Each item contains two field. See `logHeaders` below.
      * 
      */
     public Output<Optional<List<DomainLogHeader>>> logHeaders() {
         return Codegen.optional(this.logHeaders);
     }
     /**
-     * The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
      * 
      */
     @Export(name="readTime", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> readTime;
 
     /**
-     * @return The read timeout of a WAF exclusive cluster. Unit: seconds.
+     * @return The read timeout of a WAF exclusive cluster. Unit: seconds. Default Value: `120`.
      * 
      */
     public Output<Optional<Integer>> readTime() {
@@ -335,14 +331,14 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceIps);
     }
     /**
-     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
      * 
      */
     @Export(name="writeTime", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> writeTime;
 
     /**
-     * @return The timeout period for a WAF exclusive cluster write connection. Unit: seconds.
+     * @return The timeout period for a WAF exclusive cluster write connection. Unit: seconds. Default Value: `120`.
      * 
      */
     public Output<Optional<Integer>> writeTime() {

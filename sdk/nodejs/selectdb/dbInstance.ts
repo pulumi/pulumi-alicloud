@@ -103,31 +103,31 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public readonly cacheSize: pulumi.Output<number>;
     /**
-     * The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      */
     declare public /*out*/ readonly cacheSizePostpaid: pulumi.Output<number>;
     /**
-     * The sum of cache size for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      */
     declare public /*out*/ readonly cacheSizePrepaid: pulumi.Output<number>;
     /**
-     * The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      */
     declare public /*out*/ readonly clusterCountPostpaid: pulumi.Output<number>;
     /**
-     * The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      */
     declare public /*out*/ readonly clusterCountPrepaid: pulumi.Output<number>;
     /**
-     * The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      */
     declare public /*out*/ readonly cpuPostpaid: pulumi.Output<number>;
     /**
-     * The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      */
     declare public /*out*/ readonly cpuPrepaid: pulumi.Output<number>;
     /**
-     * The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      */
     declare public readonly dbInstanceClass: pulumi.Output<string>;
     /**
@@ -143,23 +143,23 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public readonly enablePublicNetwork: pulumi.Output<boolean | undefined>;
     /**
-     * The engine of DBInstance. Always `selectdb`.
+     * (String) The engine of DBInstance. Always `selectdb`.
      */
     declare public /*out*/ readonly engine: pulumi.Output<string>;
     /**
-     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      */
     declare public readonly engineMinorVersion: pulumi.Output<string>;
     /**
-     * The time when DBInstance is created.
+     * (String) The time when DBInstance is created.
      */
     declare public /*out*/ readonly gmtCreated: pulumi.Output<string>;
     /**
-     * The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      */
     declare public /*out*/ readonly gmtExpired: pulumi.Output<string>;
     /**
-     * The time when DBInstance is modified.
+     * (String) The time when DBInstance is modified.
      */
     declare public /*out*/ readonly gmtModified: pulumi.Output<string>;
     /**
@@ -167,19 +167,19 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly instanceNetInfos: pulumi.Output<outputs.selectdb.DbInstanceInstanceNetInfo[]>;
     /**
-     * The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      */
     declare public /*out*/ readonly lockMode: pulumi.Output<string>;
     /**
-     * The reason why the instance is locked.
+     * (String) The reason why the instance is locked.
      */
     declare public /*out*/ readonly lockReason: pulumi.Output<string>;
     /**
-     * The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      */
     declare public /*out*/ readonly memoryPostpaid: pulumi.Output<number>;
     /**
-     * The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      */
     declare public /*out*/ readonly memoryPrepaid: pulumi.Output<number>;
     /**
@@ -187,15 +187,15 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      */
     declare public readonly period: pulumi.Output<string | undefined>;
     /**
-     * The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      */
     declare public readonly periodTime: pulumi.Output<number | undefined>;
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -203,11 +203,11 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public /*out*/ readonly securityIpLists: pulumi.Output<outputs.selectdb.DbInstanceSecurityIpList[]>;
     /**
-     * The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The sub domain of DBInstance.
+     * (String) The sub domain of DBInstance.
      */
     declare public /*out*/ readonly subDomain: pulumi.Output<string>;
     /**
@@ -217,7 +217,7 @@ export class DbInstance extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      *
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      */
@@ -360,31 +360,31 @@ export interface DbInstanceState {
      */
     cacheSize?: pulumi.Input<number | undefined>;
     /**
-     * The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
      */
     cacheSizePostpaid?: pulumi.Input<number | undefined>;
     /**
-     * The sum of cache size for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
      */
     cacheSizePrepaid?: pulumi.Input<number | undefined>;
     /**
-     * The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
      */
     clusterCountPostpaid?: pulumi.Input<number | undefined>;
     /**
-     * The sum of cluster counts for `Subscription` clusters in DBInstance.
+     * (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
      */
     clusterCountPrepaid?: pulumi.Input<number | undefined>;
     /**
-     * The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
      */
     cpuPostpaid?: pulumi.Input<number | undefined>;
     /**
-     * The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+     * (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
      */
     cpuPrepaid?: pulumi.Input<number | undefined>;
     /**
-     * The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      */
     dbInstanceClass?: pulumi.Input<string | undefined>;
     /**
@@ -400,23 +400,23 @@ export interface DbInstanceState {
      */
     enablePublicNetwork?: pulumi.Input<boolean | undefined>;
     /**
-     * The engine of DBInstance. Always `selectdb`.
+     * (String) The engine of DBInstance. Always `selectdb`.
      */
     engine?: pulumi.Input<string | undefined>;
     /**
-     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      */
     engineMinorVersion?: pulumi.Input<string | undefined>;
     /**
-     * The time when DBInstance is created.
+     * (String) The time when DBInstance is created.
      */
     gmtCreated?: pulumi.Input<string | undefined>;
     /**
-     * The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+     * (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
      */
     gmtExpired?: pulumi.Input<string | undefined>;
     /**
-     * The time when DBInstance is modified.
+     * (String) The time when DBInstance is modified.
      */
     gmtModified?: pulumi.Input<string | undefined>;
     /**
@@ -424,19 +424,19 @@ export interface DbInstanceState {
      */
     instanceNetInfos?: pulumi.Input<pulumi.Input<inputs.selectdb.DbInstanceInstanceNetInfo>[] | undefined>;
     /**
-     * The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+     * (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
      */
     lockMode?: pulumi.Input<string | undefined>;
     /**
-     * The reason why the instance is locked.
+     * (String) The reason why the instance is locked.
      */
     lockReason?: pulumi.Input<string | undefined>;
     /**
-     * The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
      */
     memoryPostpaid?: pulumi.Input<number | undefined>;
     /**
-     * The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+     * (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
      */
     memoryPrepaid?: pulumi.Input<number | undefined>;
     /**
@@ -444,15 +444,15 @@ export interface DbInstanceState {
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      */
     period?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      */
     periodTime?: pulumi.Input<number | undefined>;
     /**
-     * The region ID of the instance.
+     * (String) The region ID of the instance.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
@@ -460,11 +460,11 @@ export interface DbInstanceState {
      */
     securityIpLists?: pulumi.Input<pulumi.Input<inputs.selectdb.DbInstanceSecurityIpList>[] | undefined>;
     /**
-     * The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+     * (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The sub domain of DBInstance.
+     * (String) The sub domain of DBInstance.
      */
     subDomain?: pulumi.Input<string | undefined>;
     /**
@@ -474,7 +474,7 @@ export interface DbInstanceState {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      *
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      */
@@ -506,7 +506,7 @@ export interface DbInstanceArgs {
      */
     cacheSize: pulumi.Input<number>;
     /**
-     * The class for default cluster in DBInstance. dbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+     * The class for default cluster in DBInstance. `dbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
      */
     dbInstanceClass: pulumi.Input<string>;
     /**
@@ -522,7 +522,7 @@ export interface DbInstanceArgs {
      */
     enablePublicNetwork?: pulumi.Input<boolean | undefined>;
     /**
-     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+     * The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `upgradedEngineMinorVersion`.
      */
     engineMinorVersion?: pulumi.Input<string | undefined>;
     /**
@@ -530,11 +530,11 @@ export interface DbInstanceArgs {
      */
     paymentType: pulumi.Input<string>;
     /**
-     * It is valid when paymentType is `Subscription`. Valid values are `Year`, `Month`.
+     * It is valid when `paymentType` is `Subscription`. Valid values are `Year`, `Month`.
      */
     period?: pulumi.Input<string | undefined>;
     /**
-     * The duration that you will buy DBInstance. It is valid when paymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+     * The duration that you will buy DBInstance. It is valid when `paymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
      */
     periodTime?: pulumi.Input<number | undefined>;
     /**
@@ -544,7 +544,7 @@ export interface DbInstanceArgs {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
+     * Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead. This parameter conflicts with `engineMinorVersion`.
      *
      * @deprecated Field `upgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `engineMinorVersion` instead.
      */

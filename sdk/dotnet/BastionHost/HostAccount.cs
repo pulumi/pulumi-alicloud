@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.BastionHost
     public partial class HostAccount : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Hosting account ID.
+        /// (String) Hosting account ID.
         /// </summary>
         [Output("hostAccountId")]
         public Output<string> HostAccountId { get; private set; } = null!;
@@ -128,7 +128,9 @@ namespace Pulumi.AliCloud.BastionHost
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`.
+        /// The passphrase of the private key for the host account.
+        /// 
+        /// &gt; **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`.
         /// </summary>
         [Output("passPhrase")]
         public Output<string?> PassPhrase { get; private set; } = null!;
@@ -140,13 +142,15 @@ namespace Pulumi.AliCloud.BastionHost
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
-        /// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`
+        /// The private key of the host account. The value is a Base64-encoded string.
+        /// 
+        /// &gt; **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`
         /// </summary>
         [Output("privateKey")]
         public Output<string?> PrivateKey { get; private set; } = null!;
 
         /// <summary>
-        /// The protocol used by the host account. Valid values: SSH,RDP
+        /// The protocol used by the host account. Valid values: `SSH`,`RDP`
         /// </summary>
         [Output("protocolName")]
         public Output<string> ProtocolName { get; private set; } = null!;
@@ -225,7 +229,9 @@ namespace Pulumi.AliCloud.BastionHost
         private Input<string>? _passPhrase;
 
         /// <summary>
-        /// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`.
+        /// The passphrase of the private key for the host account.
+        /// 
+        /// &gt; **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`.
         /// </summary>
         public Input<string>? PassPhrase
         {
@@ -257,7 +263,9 @@ namespace Pulumi.AliCloud.BastionHost
         private Input<string>? _privateKey;
 
         /// <summary>
-        /// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`
+        /// The private key of the host account. The value is a Base64-encoded string.
+        /// 
+        /// &gt; **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`
         /// </summary>
         public Input<string>? PrivateKey
         {
@@ -270,7 +278,7 @@ namespace Pulumi.AliCloud.BastionHost
         }
 
         /// <summary>
-        /// The protocol used by the host account. Valid values: SSH,RDP
+        /// The protocol used by the host account. Valid values: `SSH`,`RDP`
         /// </summary>
         [Input("protocolName", required: true)]
         public Input<string> ProtocolName { get; set; } = null!;
@@ -284,7 +292,7 @@ namespace Pulumi.AliCloud.BastionHost
     public sealed class HostAccountState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Hosting account ID.
+        /// (String) Hosting account ID.
         /// </summary>
         [Input("hostAccountId")]
         public Input<string>? HostAccountId { get; set; }
@@ -311,7 +319,9 @@ namespace Pulumi.AliCloud.BastionHost
         private Input<string>? _passPhrase;
 
         /// <summary>
-        /// The passphrase of the private key for the host account. **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`.
+        /// The passphrase of the private key for the host account.
+        /// 
+        /// &gt; **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`.
         /// </summary>
         public Input<string>? PassPhrase
         {
@@ -343,7 +353,9 @@ namespace Pulumi.AliCloud.BastionHost
         private Input<string>? _privateKey;
 
         /// <summary>
-        /// The private key of the host account. The value is a Base64-encoded string. **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`
+        /// The private key of the host account. The value is a Base64-encoded string.
+        /// 
+        /// &gt; **NOTE:** It is valid when the attribute `ProtocolName` is `SSH`
         /// </summary>
         public Input<string>? PrivateKey
         {
@@ -356,7 +368,7 @@ namespace Pulumi.AliCloud.BastionHost
         }
 
         /// <summary>
-        /// The protocol used by the host account. Valid values: SSH,RDP
+        /// The protocol used by the host account. Valid values: `SSH`,`RDP`
         /// </summary>
         [Input("protocolName")]
         public Input<string>? ProtocolName { get; set; }

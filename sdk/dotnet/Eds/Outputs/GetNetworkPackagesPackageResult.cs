@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetNetworkPackagesPackageResult
     {
         /// <summary>
-        /// The bandwidth of package.
+        /// (Int) The bandwidth of package.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The creation time of network package.
+        /// (String) The creation time of network package.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The public IP address list of the network packet.
+        /// (List) The public IP address list of the network packet.
         /// </summary>
         public readonly ImmutableArray<string> EipAddresses;
         /// <summary>
-        /// The expired time of package.
+        /// (String) The expired time of package.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The ID of the Network Package.
+        /// (String) The ID of the Network Package.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The internet charge type  of  package.
+        /// (String) The internet charge type  of  package.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
-        /// The ID of network package.
+        /// (String) The ID of network package.
         /// </summary>
         public readonly string NetworkPackageId;
         /// <summary>
-        /// The ID of office site.
+        /// (String) The ID of office site.
         /// </summary>
         public readonly string OfficeSiteId;
         /// <summary>
-        /// The name of office site.
+        /// (String) The name of office site.
         /// </summary>
         public readonly string OfficeSiteName;
         /// <summary>

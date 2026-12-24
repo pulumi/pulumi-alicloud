@@ -173,14 +173,14 @@ public class PolarDbExtension extends com.pulumi.resources.CustomResource {
         return this.dbName;
     }
     /**
-     * Default version.
+     * (String) Default version.
      * 
      */
     @Export(name="defaultVersion", refs={String.class}, tree="[0]")
     private Output<String> defaultVersion;
 
     /**
-     * @return Default version.
+     * @return (String) Default version.
      * 
      */
     public Output<String> defaultVersion() {

@@ -32,7 +32,7 @@ public final class AlertConfiguration {
      */
     private @Nullable List<AlertConfigurationAnnotation> annotations;
     /**
-     * @return Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+     * @return Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
      * 
      */
     private @Nullable Boolean autoAnnotation;
@@ -146,7 +146,7 @@ public final class AlertConfiguration {
         return this.annotations == null ? List.of() : this.annotations;
     }
     /**
-     * @return Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such as__county__to the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
+     * @return Whether to turn on automatic labeling. true (default): The automatic annotation function is enabled, and the system automatically adds information such `as__county__to` the alarm. For more information, see Automatic Labeling. false: Turn off the automatic annotation function.
      * 
      */
     public Optional<Boolean> autoAnnotation() {

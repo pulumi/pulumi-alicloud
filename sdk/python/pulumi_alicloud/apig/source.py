@@ -121,16 +121,16 @@ class _SourceState:
         """
         Input properties used for looking up and filtering Source resources.
 
-        :param pulumi.Input[_builtins.str] association_reason: The reason for the association status.
-        :param pulumi.Input[_builtins.str] association_status: The association status of the source.
-        :param pulumi.Input[_builtins.int] create_time: The creation timestamp of the source.
+        :param pulumi.Input[_builtins.str] association_reason: (String) The reason for the association status.
+        :param pulumi.Input[_builtins.str] association_status: (String) The association status of the source.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation timestamp of the source.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway instance.
         :param pulumi.Input['SourceK8sSourceInfoArgs'] k8s_source_info: The ACK cluster source information. Required when `type` is `K8S`. See `k8s_source_info` below.
         :param pulumi.Input['SourceNacosSourceInfoArgs'] nacos_source_info: The MSE Nacos source information. Required when `type` is `MSE_NACOS`. See `nacos_source_info` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] source_name: The name of the source.
+        :param pulumi.Input[_builtins.str] source_name: (String) The name of the source.
         :param pulumi.Input[_builtins.str] type: The type of the source. Valid values: `K8S` (Container Service for Kubernetes), `MSE_NACOS` (MSE Nacos).
-        :param pulumi.Input[_builtins.int] update_time: The update timestamp of the source.
+        :param pulumi.Input[_builtins.int] update_time: (Int) The update timestamp of the source.
         """
         if association_reason is not None:
             pulumi.set(__self__, "association_reason", association_reason)
@@ -157,7 +157,7 @@ class _SourceState:
     @pulumi.getter(name="associationReason")
     def association_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The reason for the association status.
+        (String) The reason for the association status.
         """
         return pulumi.get(self, "association_reason")
 
@@ -169,7 +169,7 @@ class _SourceState:
     @pulumi.getter(name="associationStatus")
     def association_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The association status of the source.
+        (String) The association status of the source.
         """
         return pulumi.get(self, "association_status")
 
@@ -181,7 +181,7 @@ class _SourceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The creation timestamp of the source.
+        (Int) The creation timestamp of the source.
         """
         return pulumi.get(self, "create_time")
 
@@ -241,7 +241,7 @@ class _SourceState:
     @pulumi.getter(name="sourceName")
     def source_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the source.
+        (String) The name of the source.
         """
         return pulumi.get(self, "source_name")
 
@@ -265,7 +265,7 @@ class _SourceState:
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The update timestamp of the source.
+        (Int) The update timestamp of the source.
         """
         return pulumi.get(self, "update_time")
 
@@ -307,8 +307,6 @@ class Source(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        # The ID of an existing ACK cluster used as the gateway service source
-        cluster_id = config.require("clusterId")
         default = alicloud.vpc.Network("default",
             vpc_name=name,
             cidr_block="10.0.0.0/8")
@@ -317,6 +315,18 @@ class Source(pulumi.CustomResource):
             vpc_id=default.id,
             zone_id="cn-hangzhou-i",
             cidr_block="10.0.0.0/24")
+        default_security_group = alicloud.ecs.SecurityGroup("default",
+            security_group_name=name,
+            vpc_id=default.id)
+        default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
+            name=name,
+            cluster_spec="ack.pro.small",
+            vswitch_ids=[default_switch.id],
+            pod_cidr="172.16.0.0/16",
+            service_cidr="172.23.0.0/16",
+            slb_internet_enabled=True,
+            new_nat_gateway=True,
+            deletion_protection=False)
         default_gateway = alicloud.apig.Gateway("default",
             gateway_name=name,
             spec="apigw.small.x1",
@@ -344,7 +354,12 @@ class Source(pulumi.CustomResource):
             type="K8S",
             gateway_id=default_gateway.id,
             k8s_source_info={
-                "cluster_id": cluster_id,
+                "cluster_id": default_managed_kubernetes.id,
+                "authorize_security_group_rules": [{
+                    "security_group_id": default_security_group.id,
+                    "port_ranges": ["8080/8082"],
+                    "description": "Allow gateway access",
+                }],
             })
         ```
 
@@ -353,6 +368,8 @@ class Source(pulumi.CustomResource):
         ## Import
 
         APIG Source can be imported using the id, e.g.
+
+        GetSource does not return `authorize_security_group_rules`. If you add non-empty rules after import, the next plan proposes to destroy and replace the Source because the rules are `ForceNew`. Review the plan and arrange a replacement window before applying it.
 
         ```sh
         $ pulumi import alicloud:apig/source:Source example <source_id>
@@ -394,8 +411,6 @@ class Source(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        # The ID of an existing ACK cluster used as the gateway service source
-        cluster_id = config.require("clusterId")
         default = alicloud.vpc.Network("default",
             vpc_name=name,
             cidr_block="10.0.0.0/8")
@@ -404,6 +419,18 @@ class Source(pulumi.CustomResource):
             vpc_id=default.id,
             zone_id="cn-hangzhou-i",
             cidr_block="10.0.0.0/24")
+        default_security_group = alicloud.ecs.SecurityGroup("default",
+            security_group_name=name,
+            vpc_id=default.id)
+        default_managed_kubernetes = alicloud.cs.ManagedKubernetes("default",
+            name=name,
+            cluster_spec="ack.pro.small",
+            vswitch_ids=[default_switch.id],
+            pod_cidr="172.16.0.0/16",
+            service_cidr="172.23.0.0/16",
+            slb_internet_enabled=True,
+            new_nat_gateway=True,
+            deletion_protection=False)
         default_gateway = alicloud.apig.Gateway("default",
             gateway_name=name,
             spec="apigw.small.x1",
@@ -431,7 +458,12 @@ class Source(pulumi.CustomResource):
             type="K8S",
             gateway_id=default_gateway.id,
             k8s_source_info={
-                "cluster_id": cluster_id,
+                "cluster_id": default_managed_kubernetes.id,
+                "authorize_security_group_rules": [{
+                    "security_group_id": default_security_group.id,
+                    "port_ranges": ["8080/8082"],
+                    "description": "Allow gateway access",
+                }],
             })
         ```
 
@@ -440,6 +472,8 @@ class Source(pulumi.CustomResource):
         ## Import
 
         APIG Source can be imported using the id, e.g.
+
+        GetSource does not return `authorize_security_group_rules`. If you add non-empty rules after import, the next plan proposes to destroy and replace the Source because the rules are `ForceNew`. Review the plan and arrange a replacement window before applying it.
 
         ```sh
         $ pulumi import alicloud:apig/source:Source example <source_id>
@@ -516,16 +550,16 @@ class Source(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] association_reason: The reason for the association status.
-        :param pulumi.Input[_builtins.str] association_status: The association status of the source.
-        :param pulumi.Input[_builtins.int] create_time: The creation timestamp of the source.
+        :param pulumi.Input[_builtins.str] association_reason: (String) The reason for the association status.
+        :param pulumi.Input[_builtins.str] association_status: (String) The association status of the source.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The creation timestamp of the source.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway instance.
         :param pulumi.Input[Union['SourceK8sSourceInfoArgs', 'SourceK8sSourceInfoArgsDict', 'outputs.SourceK8sSourceInfo']] k8s_source_info: The ACK cluster source information. Required when `type` is `K8S`. See `k8s_source_info` below.
         :param pulumi.Input[Union['SourceNacosSourceInfoArgs', 'SourceNacosSourceInfoArgsDict', 'outputs.SourceNacosSourceInfo']] nacos_source_info: The MSE Nacos source information. Required when `type` is `MSE_NACOS`. See `nacos_source_info` below.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] source_name: The name of the source.
+        :param pulumi.Input[_builtins.str] source_name: (String) The name of the source.
         :param pulumi.Input[_builtins.str] type: The type of the source. Valid values: `K8S` (Container Service for Kubernetes), `MSE_NACOS` (MSE Nacos).
-        :param pulumi.Input[_builtins.int] update_time: The update timestamp of the source.
+        :param pulumi.Input[_builtins.int] update_time: (Int) The update timestamp of the source.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -573,7 +607,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="associationReason")
     def association_reason(self) -> pulumi.Output[_builtins.str]:
         """
-        The reason for the association status.
+        (String) The reason for the association status.
         """
         return pulumi.get(self, "association_reason")
 
@@ -581,7 +615,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="associationStatus")
     def association_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The association status of the source.
+        (String) The association status of the source.
         """
         return pulumi.get(self, "association_status")
 
@@ -589,7 +623,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The creation timestamp of the source.
+        (Int) The creation timestamp of the source.
         """
         return pulumi.get(self, "create_time")
 
@@ -629,7 +663,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="sourceName")
     def source_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the source.
+        (String) The name of the source.
         """
         return pulumi.get(self, "source_name")
 
@@ -645,7 +679,7 @@ class Source(pulumi.CustomResource):
     @pulumi.getter(name="updateTime")
     def update_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The update timestamp of the source.
+        (Int) The update timestamp of the source.
         """
         return pulumi.get(self, "update_time")
 

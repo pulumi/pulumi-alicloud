@@ -62,14 +62,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The paymen type of the resource. Valid values: `Subscription`.
+     * The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The paymen type of the resource. Valid values: `Subscription`.
+     * @return The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -77,14 +77,14 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+     * The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+     * @return The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -193,7 +193,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param paymentType The paymen type of the resource. Valid values: `Subscription`.
+         * @param paymentType The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param paymentType The paymen type of the resource. Valid values: `Subscription`.
+         * @param paymentType The paymen type of the resource. Valid values: `Subscription`. Default Value: `Subscription`.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+         * @param status The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class GetInstancesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param status The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`.
+         * @param status The status of the resource. Valid values: `Resetting`, `Running`, `Stopped`, `Upgrading`, `Disabled`, `Pending`, `Starting`, `Stopping`.
          * 
          * @return builder
          * 

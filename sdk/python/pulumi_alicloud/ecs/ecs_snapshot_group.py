@@ -32,8 +32,8 @@ class EcsSnapshotGroupArgs:
         The set of arguments for constructing a EcsSnapshotGroup resource.
 
         :param pulumi.Input[_builtins.str] description: The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `exclude_disk_id`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `disk_id`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.bool] instant_access: Specifies whether to enable the instant access feature.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Specify the number of days for which the instant access feature is available. Unit: days. Valid values: `1` to `65535`.
@@ -76,7 +76,7 @@ class EcsSnapshotGroupArgs:
     @pulumi.getter(name="diskIds")
     def disk_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+        The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `exclude_disk_id`.
         """
         return pulumi.get(self, "disk_ids")
 
@@ -88,7 +88,7 @@ class EcsSnapshotGroupArgs:
     @pulumi.getter(name="excludeDiskIds")
     def exclude_disk_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `disk_id`.
         """
         return pulumi.get(self, "exclude_disk_ids")
 
@@ -186,14 +186,14 @@ class _EcsSnapshotGroupState:
         Input properties used for looking up and filtering EcsSnapshotGroup resources.
 
         :param pulumi.Input[_builtins.str] description: The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `exclude_disk_id`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `disk_id`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.bool] instant_access: Specifies whether to enable the instant access feature.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Specify the number of days for which the instant access feature is available. Unit: days. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the snapshot consistency group belongs.
         :param pulumi.Input[_builtins.str] snapshot_group_name: The name of the snapshot-consistent group. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and colons (:). It must start with a letter or a digit and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the snapshot group.
         """
         if description is not None:
@@ -233,7 +233,7 @@ class _EcsSnapshotGroupState:
     @pulumi.getter(name="diskIds")
     def disk_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+        The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `exclude_disk_id`.
         """
         return pulumi.get(self, "disk_ids")
 
@@ -245,7 +245,7 @@ class _EcsSnapshotGroupState:
     @pulumi.getter(name="excludeDiskIds")
     def exclude_disk_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `disk_id`.
         """
         return pulumi.get(self, "exclude_disk_ids")
 
@@ -317,7 +317,7 @@ class _EcsSnapshotGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -431,8 +431,8 @@ class EcsSnapshotGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `exclude_disk_id`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `disk_id`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.bool] instant_access: Specifies whether to enable the instant access feature.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Specify the number of days for which the instant access feature is available. Unit: days. Valid values: `1` to `65535`.
@@ -591,14 +591,14 @@ class EcsSnapshotGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of the snapshot-consistent group. The description must be 2 to 256 characters in length and cannot start with http:// or https://.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] disk_ids: The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `exclude_disk_id`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] exclude_disk_ids: The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `disk_id`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
         :param pulumi.Input[_builtins.bool] instant_access: Specifies whether to enable the instant access feature.
         :param pulumi.Input[_builtins.int] instant_access_retention_days: Specify the number of days for which the instant access feature is available. Unit: days. Valid values: `1` to `65535`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the snapshot consistency group belongs.
         :param pulumi.Input[_builtins.str] snapshot_group_name: The name of the snapshot-consistent group. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), underscores (_), hyphens (-), and colons (:). It must start with a letter or a digit and cannot start with `http://` or `https://`.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the snapshot group.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -655,7 +655,7 @@ class EcsSnapshotGroup(pulumi.CustomResource):
     @pulumi.getter(name="diskIds")
     def disk_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone.
+        The ID of disk for which to create snapshots. You can specify multiple disk IDs across instances with the same zone. It conflicts with `exclude_disk_id`.
         """
         return pulumi.get(self, "disk_ids")
 
@@ -663,7 +663,7 @@ class EcsSnapshotGroup(pulumi.CustomResource):
     @pulumi.getter(name="excludeDiskIds")
     def exclude_disk_ids(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk.
+        The ID of disk N for which you do not need to create snapshots. After this parameter is specified, the created snapshot-consistent group does not contain snapshots of the disk. It conflicts with `disk_id`.
         """
         return pulumi.get(self, "exclude_disk_ids")
 
@@ -711,7 +711,7 @@ class EcsSnapshotGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

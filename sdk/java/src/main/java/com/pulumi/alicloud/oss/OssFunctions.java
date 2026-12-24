@@ -47,13 +47,20 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.Policy;
+     * import com.pulumi.alicloud.ram.PolicyArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
      * import com.pulumi.alicloud.oss.BucketInventory;
      * import com.pulumi.alicloud.oss.BucketInventoryArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationArgs;
+     * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationOssBucketDestinationArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryOptionalFieldsArgs;
-     * import com.pulumi.alicloud.oss.inputs.BucketInventoryFilterArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryScheduleArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
      * import com.pulumi.alicloud.oss.inputs.GetBucketInventoriesArgs;
@@ -64,20 +71,86 @@ public final class OssFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
      *         var createBucket = new Bucket("createBucket", BucketArgs.builder()
      *             .storageClass("Standard")
      *             .build());
      * 
+     *         var destinationBucket = new Bucket("destinationBucket", BucketArgs.builder()
+     *             .storageClass("Standard")
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("%s-inventory", name))
+     *             .description("The role that OSS assumes to export the inventory manifest.")
+     *             .force(true)
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
+     *             .policyName(String.format("%s-inventory", name))
+     *             .force(true)
+     *             .policyDocument(Output.tuple(createBucket.id(), destinationBucket.id()).applyValue(values -> }{{@code
+     *                 var createBucketId = values.t1;
+     *                 var destinationBucketId = values.t2;
+     *                 return """
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:GetObject}&#92;{@code ", }&#92;{@code "oss:ListObjects}&#92;{@code ", }&#92;{@code "oss:PutObject}&#92;{@code ", }&#92;{@code "oss:AbortMultipartUpload}&#92;{@code "],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:%s}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     * ", createBucketId,createBucketId,destinationBucketId);
+     *             }}{@code ))
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .policyName(defaultPolicy.policyName())
+     *             .policyType(defaultPolicy.type())
+     *             .roleName(defaultRole.roleName())
+     *             .build());
+     * 
      *         var defaultBucketInventory = new BucketInventory("defaultBucketInventory", BucketInventoryArgs.builder()
      *             .destination(BucketInventoryDestinationArgs.builder()
+     *                 .ossBucketDestination(BucketInventoryDestinationOssBucketDestinationArgs.builder()
+     *                     .format("CSV")
+     *                     .accountId(current.id())
+     *                     .roleArn(defaultRolePolicyAttachment.roleName().applyValue(_roleName -> String.format("acs:ram::%s:role/%s", current.id(),_roleName)))
+     *                     .bucket(destinationBucket.id().applyValue(_id -> String.format("acs:oss:::%s", _id)))
+     *                     .prefix("inventory/")
+     *                     .build())
      *                 .build())
      *             .optionalFields(BucketInventoryOptionalFieldsArgs.builder()
      *                 .fields(                
@@ -86,18 +159,12 @@ public final class OssFunctions {
      *                     "ETag")
      *                 .build())
      *             .bucket(createBucket.id())
-     *             .filter(BucketInventoryFilterArgs.builder()
-     *                 .prefix("Pics/")
-     *                 .lowerSizeBound(256)
-     *                 .upperSizeBound(999999)
-     *                 .storageClass("Standard")
-     *                 .build())
      *             .includedObjectVersions("Current")
      *             .schedule(BucketInventoryScheduleArgs.builder()
      *                 .frequency("Daily")
      *                 .build())
      *             .inventoryId("report01")
-     *             .isEnabled(false)
+     *             .isEnabled(true)
      *             .build());
      * 
      *         final var default = OssFunctions.getBucketInventories(GetBucketInventoriesArgs.builder()
@@ -106,8 +173,8 @@ public final class OssFunctions {
      *             .build());
      * 
      *         ctx.export("alicloudOssBucketInventoryExampleId", default_.applyValue(_default_ -> _default_.inventories().get(0).id()));
-     *     }
-     * }
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -129,13 +196,20 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.Policy;
+     * import com.pulumi.alicloud.ram.PolicyArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
      * import com.pulumi.alicloud.oss.BucketInventory;
      * import com.pulumi.alicloud.oss.BucketInventoryArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationArgs;
+     * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationOssBucketDestinationArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryOptionalFieldsArgs;
-     * import com.pulumi.alicloud.oss.inputs.BucketInventoryFilterArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryScheduleArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
      * import com.pulumi.alicloud.oss.inputs.GetBucketInventoriesArgs;
@@ -146,20 +220,86 @@ public final class OssFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
      *         var createBucket = new Bucket("createBucket", BucketArgs.builder()
      *             .storageClass("Standard")
      *             .build());
      * 
+     *         var destinationBucket = new Bucket("destinationBucket", BucketArgs.builder()
+     *             .storageClass("Standard")
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("%s-inventory", name))
+     *             .description("The role that OSS assumes to export the inventory manifest.")
+     *             .force(true)
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
+     *             .policyName(String.format("%s-inventory", name))
+     *             .force(true)
+     *             .policyDocument(Output.tuple(createBucket.id(), destinationBucket.id()).applyValue(values -> }{{@code
+     *                 var createBucketId = values.t1;
+     *                 var destinationBucketId = values.t2;
+     *                 return """
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:GetObject}&#92;{@code ", }&#92;{@code "oss:ListObjects}&#92;{@code ", }&#92;{@code "oss:PutObject}&#92;{@code ", }&#92;{@code "oss:AbortMultipartUpload}&#92;{@code "],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:%s}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     * ", createBucketId,createBucketId,destinationBucketId);
+     *             }}{@code ))
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .policyName(defaultPolicy.policyName())
+     *             .policyType(defaultPolicy.type())
+     *             .roleName(defaultRole.roleName())
+     *             .build());
+     * 
      *         var defaultBucketInventory = new BucketInventory("defaultBucketInventory", BucketInventoryArgs.builder()
      *             .destination(BucketInventoryDestinationArgs.builder()
+     *                 .ossBucketDestination(BucketInventoryDestinationOssBucketDestinationArgs.builder()
+     *                     .format("CSV")
+     *                     .accountId(current.id())
+     *                     .roleArn(defaultRolePolicyAttachment.roleName().applyValue(_roleName -> String.format("acs:ram::%s:role/%s", current.id(),_roleName)))
+     *                     .bucket(destinationBucket.id().applyValue(_id -> String.format("acs:oss:::%s", _id)))
+     *                     .prefix("inventory/")
+     *                     .build())
      *                 .build())
      *             .optionalFields(BucketInventoryOptionalFieldsArgs.builder()
      *                 .fields(                
@@ -168,18 +308,12 @@ public final class OssFunctions {
      *                     "ETag")
      *                 .build())
      *             .bucket(createBucket.id())
-     *             .filter(BucketInventoryFilterArgs.builder()
-     *                 .prefix("Pics/")
-     *                 .lowerSizeBound(256)
-     *                 .upperSizeBound(999999)
-     *                 .storageClass("Standard")
-     *                 .build())
      *             .includedObjectVersions("Current")
      *             .schedule(BucketInventoryScheduleArgs.builder()
      *                 .frequency("Daily")
      *                 .build())
      *             .inventoryId("report01")
-     *             .isEnabled(false)
+     *             .isEnabled(true)
      *             .build());
      * 
      *         final var default = OssFunctions.getBucketInventories(GetBucketInventoriesArgs.builder()
@@ -188,8 +322,8 @@ public final class OssFunctions {
      *             .build());
      * 
      *         ctx.export("alicloudOssBucketInventoryExampleId", default_.applyValue(_default_ -> _default_.inventories().get(0).id()));
-     *     }
-     * }
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -211,13 +345,20 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.Policy;
+     * import com.pulumi.alicloud.ram.PolicyArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
      * import com.pulumi.alicloud.oss.BucketInventory;
      * import com.pulumi.alicloud.oss.BucketInventoryArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationArgs;
+     * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationOssBucketDestinationArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryOptionalFieldsArgs;
-     * import com.pulumi.alicloud.oss.inputs.BucketInventoryFilterArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryScheduleArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
      * import com.pulumi.alicloud.oss.inputs.GetBucketInventoriesArgs;
@@ -228,20 +369,86 @@ public final class OssFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
      *         var createBucket = new Bucket("createBucket", BucketArgs.builder()
      *             .storageClass("Standard")
      *             .build());
      * 
+     *         var destinationBucket = new Bucket("destinationBucket", BucketArgs.builder()
+     *             .storageClass("Standard")
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("%s-inventory", name))
+     *             .description("The role that OSS assumes to export the inventory manifest.")
+     *             .force(true)
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
+     *             .policyName(String.format("%s-inventory", name))
+     *             .force(true)
+     *             .policyDocument(Output.tuple(createBucket.id(), destinationBucket.id()).applyValue(values -> }{{@code
+     *                 var createBucketId = values.t1;
+     *                 var destinationBucketId = values.t2;
+     *                 return """
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:GetObject}&#92;{@code ", }&#92;{@code "oss:ListObjects}&#92;{@code ", }&#92;{@code "oss:PutObject}&#92;{@code ", }&#92;{@code "oss:AbortMultipartUpload}&#92;{@code "],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:%s}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     * ", createBucketId,createBucketId,destinationBucketId);
+     *             }}{@code ))
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .policyName(defaultPolicy.policyName())
+     *             .policyType(defaultPolicy.type())
+     *             .roleName(defaultRole.roleName())
+     *             .build());
+     * 
      *         var defaultBucketInventory = new BucketInventory("defaultBucketInventory", BucketInventoryArgs.builder()
      *             .destination(BucketInventoryDestinationArgs.builder()
+     *                 .ossBucketDestination(BucketInventoryDestinationOssBucketDestinationArgs.builder()
+     *                     .format("CSV")
+     *                     .accountId(current.id())
+     *                     .roleArn(defaultRolePolicyAttachment.roleName().applyValue(_roleName -> String.format("acs:ram::%s:role/%s", current.id(),_roleName)))
+     *                     .bucket(destinationBucket.id().applyValue(_id -> String.format("acs:oss:::%s", _id)))
+     *                     .prefix("inventory/")
+     *                     .build())
      *                 .build())
      *             .optionalFields(BucketInventoryOptionalFieldsArgs.builder()
      *                 .fields(                
@@ -250,18 +457,12 @@ public final class OssFunctions {
      *                     "ETag")
      *                 .build())
      *             .bucket(createBucket.id())
-     *             .filter(BucketInventoryFilterArgs.builder()
-     *                 .prefix("Pics/")
-     *                 .lowerSizeBound(256)
-     *                 .upperSizeBound(999999)
-     *                 .storageClass("Standard")
-     *                 .build())
      *             .includedObjectVersions("Current")
      *             .schedule(BucketInventoryScheduleArgs.builder()
      *                 .frequency("Daily")
      *                 .build())
      *             .inventoryId("report01")
-     *             .isEnabled(false)
+     *             .isEnabled(true)
      *             .build());
      * 
      *         final var default = OssFunctions.getBucketInventories(GetBucketInventoriesArgs.builder()
@@ -270,8 +471,8 @@ public final class OssFunctions {
      *             .build());
      * 
      *         ctx.export("alicloudOssBucketInventoryExampleId", default_.applyValue(_default_ -> _default_.inventories().get(0).id()));
-     *     }
-     * }
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -293,13 +494,20 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.Policy;
+     * import com.pulumi.alicloud.ram.PolicyArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
      * import com.pulumi.alicloud.oss.BucketInventory;
      * import com.pulumi.alicloud.oss.BucketInventoryArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationArgs;
+     * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationOssBucketDestinationArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryOptionalFieldsArgs;
-     * import com.pulumi.alicloud.oss.inputs.BucketInventoryFilterArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryScheduleArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
      * import com.pulumi.alicloud.oss.inputs.GetBucketInventoriesArgs;
@@ -310,20 +518,86 @@ public final class OssFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
      *         var createBucket = new Bucket("createBucket", BucketArgs.builder()
      *             .storageClass("Standard")
      *             .build());
      * 
+     *         var destinationBucket = new Bucket("destinationBucket", BucketArgs.builder()
+     *             .storageClass("Standard")
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("%s-inventory", name))
+     *             .description("The role that OSS assumes to export the inventory manifest.")
+     *             .force(true)
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
+     *             .policyName(String.format("%s-inventory", name))
+     *             .force(true)
+     *             .policyDocument(Output.tuple(createBucket.id(), destinationBucket.id()).applyValue(values -> }{{@code
+     *                 var createBucketId = values.t1;
+     *                 var destinationBucketId = values.t2;
+     *                 return """
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:GetObject}&#92;{@code ", }&#92;{@code "oss:ListObjects}&#92;{@code ", }&#92;{@code "oss:PutObject}&#92;{@code ", }&#92;{@code "oss:AbortMultipartUpload}&#92;{@code "],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:%s}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     * ", createBucketId,createBucketId,destinationBucketId);
+     *             }}{@code ))
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .policyName(defaultPolicy.policyName())
+     *             .policyType(defaultPolicy.type())
+     *             .roleName(defaultRole.roleName())
+     *             .build());
+     * 
      *         var defaultBucketInventory = new BucketInventory("defaultBucketInventory", BucketInventoryArgs.builder()
      *             .destination(BucketInventoryDestinationArgs.builder()
+     *                 .ossBucketDestination(BucketInventoryDestinationOssBucketDestinationArgs.builder()
+     *                     .format("CSV")
+     *                     .accountId(current.id())
+     *                     .roleArn(defaultRolePolicyAttachment.roleName().applyValue(_roleName -> String.format("acs:ram::%s:role/%s", current.id(),_roleName)))
+     *                     .bucket(destinationBucket.id().applyValue(_id -> String.format("acs:oss:::%s", _id)))
+     *                     .prefix("inventory/")
+     *                     .build())
      *                 .build())
      *             .optionalFields(BucketInventoryOptionalFieldsArgs.builder()
      *                 .fields(                
@@ -332,18 +606,12 @@ public final class OssFunctions {
      *                     "ETag")
      *                 .build())
      *             .bucket(createBucket.id())
-     *             .filter(BucketInventoryFilterArgs.builder()
-     *                 .prefix("Pics/")
-     *                 .lowerSizeBound(256)
-     *                 .upperSizeBound(999999)
-     *                 .storageClass("Standard")
-     *                 .build())
      *             .includedObjectVersions("Current")
      *             .schedule(BucketInventoryScheduleArgs.builder()
      *                 .frequency("Daily")
      *                 .build())
      *             .inventoryId("report01")
-     *             .isEnabled(false)
+     *             .isEnabled(true)
      *             .build());
      * 
      *         final var default = OssFunctions.getBucketInventories(GetBucketInventoriesArgs.builder()
@@ -352,8 +620,8 @@ public final class OssFunctions {
      *             .build());
      * 
      *         ctx.export("alicloudOssBucketInventoryExampleId", default_.applyValue(_default_ -> _default_.inventories().get(0).id()));
-     *     }
-     * }
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -375,13 +643,20 @@ public final class OssFunctions {
      * import com.pulumi.Context;
      * import com.pulumi.Pulumi;
      * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
      * import com.pulumi.alicloud.oss.Bucket;
      * import com.pulumi.alicloud.oss.BucketArgs;
+     * import com.pulumi.alicloud.ram.Role;
+     * import com.pulumi.alicloud.ram.RoleArgs;
+     * import com.pulumi.alicloud.ram.Policy;
+     * import com.pulumi.alicloud.ram.PolicyArgs;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachment;
+     * import com.pulumi.alicloud.ram.RolePolicyAttachmentArgs;
      * import com.pulumi.alicloud.oss.BucketInventory;
      * import com.pulumi.alicloud.oss.BucketInventoryArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationArgs;
+     * import com.pulumi.alicloud.oss.inputs.BucketInventoryDestinationOssBucketDestinationArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryOptionalFieldsArgs;
-     * import com.pulumi.alicloud.oss.inputs.BucketInventoryFilterArgs;
      * import com.pulumi.alicloud.oss.inputs.BucketInventoryScheduleArgs;
      * import com.pulumi.alicloud.oss.OssFunctions;
      * import com.pulumi.alicloud.oss.inputs.GetBucketInventoriesArgs;
@@ -392,20 +667,86 @@ public final class OssFunctions {
      * import java.nio.file.Files;
      * import java.nio.file.Paths;
      * 
-     * public class App {
-     *     public static void main(String[] args) {
+     * public class App }{{@code
+     *     public static void main(String[] args) }{{@code
      *         Pulumi.run(App::stack);
-     *     }
+     *     }}{@code
      * 
-     *     public static void stack(Context ctx) {
+     *     public static void stack(Context ctx) }{{@code
      *         final var config = ctx.config();
      *         final var name = config.get("name").orElse("terraform-example");
+     *         final var current = AlicloudFunctions.getAccount(%!v(PANIC=Format method: runtime error: invalid memory address or nil pointer dereference);
+     * 
      *         var createBucket = new Bucket("createBucket", BucketArgs.builder()
      *             .storageClass("Standard")
      *             .build());
      * 
+     *         var destinationBucket = new Bucket("destinationBucket", BucketArgs.builder()
+     *             .storageClass("Standard")
+     *             .build());
+     * 
+     *         var defaultRole = new Role("defaultRole", RoleArgs.builder()
+     *             .roleName(String.format("%s-inventory", name))
+     *             .description("The role that OSS assumes to export the inventory manifest.")
+     *             .force(true)
+     *             .assumeRolePolicyDocument("""
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": }&#92;{@code "sts:AssumeRole}&#92;{@code ",
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Principal}&#92;{@code ": }{{@code
+     *         }&#92;{@code "Service}&#92;{@code ": [
+     *           }&#92;{@code "oss.aliyuncs.com}&#92;{@code "
+     *         ]
+     *       }}{@code
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     *             """)
+     *             .build());
+     * 
+     *         var defaultPolicy = new Policy("defaultPolicy", PolicyArgs.builder()
+     *             .policyName(String.format("%s-inventory", name))
+     *             .force(true)
+     *             .policyDocument(Output.tuple(createBucket.id(), destinationBucket.id()).applyValue(values -> }{{@code
+     *                 var createBucketId = values.t1;
+     *                 var destinationBucketId = values.t2;
+     *                 return """
+     * }{{@code
+     *   }&#92;{@code "Statement}&#92;{@code ": [
+     *     }{{@code
+     *       }&#92;{@code "Action}&#92;{@code ": [}&#92;{@code "oss:GetObject}&#92;{@code ", }&#92;{@code "oss:ListObjects}&#92;{@code ", }&#92;{@code "oss:PutObject}&#92;{@code ", }&#92;{@code "oss:AbortMultipartUpload}&#92;{@code "],
+     *       }&#92;{@code "Effect}&#92;{@code ": }&#92;{@code "Allow}&#92;{@code ",
+     *       }&#92;{@code "Resource}&#92;{@code ": [
+     *         }&#92;{@code "acs:oss:*:*:%s}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code ",
+     *         }&#92;{@code "acs:oss:*:*:%s/*}&#92;{@code "
+     *       ]
+     *     }}{@code
+     *   ],
+     *   }&#92;{@code "Version}&#92;{@code ": }&#92;{@code "1}&#92;{@code "
+     * }}{@code
+     * ", createBucketId,createBucketId,destinationBucketId);
+     *             }}{@code ))
+     *             .build());
+     * 
+     *         var defaultRolePolicyAttachment = new RolePolicyAttachment("defaultRolePolicyAttachment", RolePolicyAttachmentArgs.builder()
+     *             .policyName(defaultPolicy.policyName())
+     *             .policyType(defaultPolicy.type())
+     *             .roleName(defaultRole.roleName())
+     *             .build());
+     * 
      *         var defaultBucketInventory = new BucketInventory("defaultBucketInventory", BucketInventoryArgs.builder()
      *             .destination(BucketInventoryDestinationArgs.builder()
+     *                 .ossBucketDestination(BucketInventoryDestinationOssBucketDestinationArgs.builder()
+     *                     .format("CSV")
+     *                     .accountId(current.id())
+     *                     .roleArn(defaultRolePolicyAttachment.roleName().applyValue(_roleName -> String.format("acs:ram::%s:role/%s", current.id(),_roleName)))
+     *                     .bucket(destinationBucket.id().applyValue(_id -> String.format("acs:oss:::%s", _id)))
+     *                     .prefix("inventory/")
+     *                     .build())
      *                 .build())
      *             .optionalFields(BucketInventoryOptionalFieldsArgs.builder()
      *                 .fields(                
@@ -414,18 +755,12 @@ public final class OssFunctions {
      *                     "ETag")
      *                 .build())
      *             .bucket(createBucket.id())
-     *             .filter(BucketInventoryFilterArgs.builder()
-     *                 .prefix("Pics/")
-     *                 .lowerSizeBound(256)
-     *                 .upperSizeBound(999999)
-     *                 .storageClass("Standard")
-     *                 .build())
      *             .includedObjectVersions("Current")
      *             .schedule(BucketInventoryScheduleArgs.builder()
      *                 .frequency("Daily")
      *                 .build())
      *             .inventoryId("report01")
-     *             .isEnabled(false)
+     *             .isEnabled(true)
      *             .build());
      * 
      *         final var default = OssFunctions.getBucketInventories(GetBucketInventoriesArgs.builder()
@@ -434,8 +769,8 @@ public final class OssFunctions {
      *             .build());
      * 
      *         ctx.export("alicloudOssBucketInventoryExampleId", default_.applyValue(_default_ -> _default_.inventories().get(0).id()));
-     *     }
-     * }
+     *     }}{@code
+     * }}{@code
      * }
      * </pre>
      * 
@@ -445,6 +780,8 @@ public final class OssFunctions {
     }
     /**
      * This data source provides the objects of an OSS bucket.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0.
      * 
      * ## Example Usage
      * 
@@ -488,6 +825,8 @@ public final class OssFunctions {
     /**
      * This data source provides the objects of an OSS bucket.
      * 
+     * &gt; **NOTE:** Available since v1.17.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -529,6 +868,8 @@ public final class OssFunctions {
     }
     /**
      * This data source provides the objects of an OSS bucket.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0.
      * 
      * ## Example Usage
      * 
@@ -572,6 +913,8 @@ public final class OssFunctions {
     /**
      * This data source provides the objects of an OSS bucket.
      * 
+     * &gt; **NOTE:** Available since v1.17.0.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -613,6 +956,8 @@ public final class OssFunctions {
     }
     /**
      * This data source provides the objects of an OSS bucket.
+     * 
+     * &gt; **NOTE:** Available since v1.17.0.
      * 
      * ## Example Usage
      * 
@@ -1048,6 +1393,8 @@ public final class OssFunctions {
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1093,6 +1440,8 @@ public final class OssFunctions {
     }
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -1140,6 +1489,8 @@ public final class OssFunctions {
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1186,6 +1537,8 @@ public final class OssFunctions {
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
      * 
+     * &gt; **NOTE:** Available since v1.39.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -1231,6 +1584,8 @@ public final class OssFunctions {
     }
     /**
      * This data source provides the ots instance attachments of the current Alibaba Cloud user.
+     * 
+     * &gt; **NOTE:** Available since v1.39.0+.
      * 
      * ## Example Usage
      * 
@@ -1602,7 +1957,7 @@ public final class OssFunctions {
      * 
      * For information about OSS and how to use it, see [What is OSS](https://www.alibabacloud.com/help/product/31815.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1646,7 +2001,7 @@ public final class OssFunctions {
      * 
      * For information about OSS and how to use it, see [What is OSS](https://www.alibabacloud.com/help/product/31815.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1690,7 +2045,7 @@ public final class OssFunctions {
      * 
      * For information about OSS and how to use it, see [What is OSS](https://www.alibabacloud.com/help/product/31815.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1734,7 +2089,7 @@ public final class OssFunctions {
      * 
      * For information about OSS and how to use it, see [What is OSS](https://www.alibabacloud.com/help/product/31815.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1778,7 +2133,7 @@ public final class OssFunctions {
      * 
      * For information about OSS and how to use it, see [What is OSS](https://www.alibabacloud.com/help/product/31815.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1822,7 +2177,7 @@ public final class OssFunctions {
      * 
      * For information about OSS and how to use it, see [What is OSS](https://www.alibabacloud.com/help/product/31815.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1866,7 +2221,7 @@ public final class OssFunctions {
      * 
      * For information about OSS and how to use it, see [What is OSS](https://www.alibabacloud.com/help/product/31815.htm).
      * 
-     * &gt; **NOTE:** Available in v1.97.0+
+     * &gt; **NOTE:** Available since v1.97.0+
      * 
      * ## Example Usage
      * 
@@ -1908,7 +2263,7 @@ public final class OssFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -1956,7 +2311,7 @@ public final class OssFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -2004,7 +2359,7 @@ public final class OssFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -2052,7 +2407,7 @@ public final class OssFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 
@@ -2100,7 +2455,7 @@ public final class OssFunctions {
     /**
      * This data source provides the ots tables of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.40.0+.
+     * &gt; **NOTE:** Available since v1.40.0.
      * 
      * ## Example Usage
      * 

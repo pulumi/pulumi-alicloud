@@ -65,7 +65,7 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable List<String> livenessProbeExecCommands;
     /**
-     * @return The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+     * @return The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     private @Nullable Integer livenessProbeFailureThreshold;
@@ -80,7 +80,7 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable Integer livenessProbeHttpGetPort;
     /**
-     * @return The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+     * @return The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     private @Nullable String livenessProbeHttpGetScheme;
@@ -90,12 +90,12 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable Integer livenessProbeInitialDelaySeconds;
     /**
-     * @return The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * @return The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     private @Nullable Integer livenessProbePeriodSeconds;
     /**
-     * @return The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * @return The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     private @Nullable Integer livenessProbeSuccessThreshold;
@@ -105,7 +105,7 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable Integer livenessProbeTcpSocketPort;
     /**
-     * @return The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * @return The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     private @Nullable Integer livenessProbeTimeoutSeconds;
@@ -130,7 +130,7 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable List<String> readinessProbeExecCommands;
     /**
-     * @return The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+     * @return The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     private @Nullable Integer readinessProbeFailureThreshold;
@@ -145,7 +145,7 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable Integer readinessProbeHttpGetPort;
     /**
-     * @return The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+     * @return The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     private @Nullable String readinessProbeHttpGetScheme;
@@ -155,12 +155,12 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable Integer readinessProbeInitialDelaySeconds;
     /**
-     * @return The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * @return The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     private @Nullable Integer readinessProbePeriodSeconds;
     /**
-     * @return The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * @return The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     private @Nullable Integer readinessProbeSuccessThreshold;
@@ -170,7 +170,7 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable Integer readinessProbeTcpSocketPort;
     /**
-     * @return The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * @return The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     private @Nullable Integer readinessProbeTimeoutSeconds;
@@ -197,7 +197,7 @@ public final class EciScalingConfigurationContainer {
      */
     private @Nullable Boolean stdin;
     /**
-     * @return Specifies whether to enable the Interaction feature. Valid values: true, false.
+     * @return Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
      * 
      */
     private @Nullable Boolean tty;
@@ -279,7 +279,7 @@ public final class EciScalingConfigurationContainer {
         return this.livenessProbeExecCommands == null ? List.of() : this.livenessProbeExecCommands;
     }
     /**
-     * @return The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: 3.
+     * @return The minimum number of consecutive failures for the liveness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     public Optional<Integer> livenessProbeFailureThreshold() {
@@ -300,7 +300,7 @@ public final class EciScalingConfigurationContainer {
         return Optional.ofNullable(this.livenessProbeHttpGetPort);
     }
     /**
-     * @return The protocol type of HTTP GET requests when you use HTTP requests for liveness probes.Valid values:HTTP and HTTPS.
+     * @return The protocol type of HTTP GET requests when you use HTTP requests for liveness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     public Optional<String> livenessProbeHttpGetScheme() {
@@ -314,14 +314,14 @@ public final class EciScalingConfigurationContainer {
         return Optional.ofNullable(this.livenessProbeInitialDelaySeconds);
     }
     /**
-     * @return The interval at which the liveness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * @return The interval at which the liveness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     public Optional<Integer> livenessProbePeriodSeconds() {
         return Optional.ofNullable(this.livenessProbePeriodSeconds);
     }
     /**
-     * @return The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * @return The minimum number of consecutive successes for the liveness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     public Optional<Integer> livenessProbeSuccessThreshold() {
@@ -335,7 +335,7 @@ public final class EciScalingConfigurationContainer {
         return Optional.ofNullable(this.livenessProbeTcpSocketPort);
     }
     /**
-     * @return The timeout period for the liveness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * @return The timeout period for the liveness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     public Optional<Integer> livenessProbeTimeoutSeconds() {
@@ -370,7 +370,7 @@ public final class EciScalingConfigurationContainer {
         return this.readinessProbeExecCommands == null ? List.of() : this.readinessProbeExecCommands;
     }
     /**
-     * @return The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: 3.
+     * @return The minimum number of consecutive failures for the readiness probe to be considered failed after having been successful. Default value: `3`.
      * 
      */
     public Optional<Integer> readinessProbeFailureThreshold() {
@@ -391,7 +391,7 @@ public final class EciScalingConfigurationContainer {
         return Optional.ofNullable(this.readinessProbeHttpGetPort);
     }
     /**
-     * @return The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: HTTP and HTTPS.
+     * @return The protocol type of HTTP GET requests when you use HTTP requests for readiness probes. Valid values: `HTTP` and `HTTPS`.
      * 
      */
     public Optional<String> readinessProbeHttpGetScheme() {
@@ -405,14 +405,14 @@ public final class EciScalingConfigurationContainer {
         return Optional.ofNullable(this.readinessProbeInitialDelaySeconds);
     }
     /**
-     * @return The interval at which the readiness probe is performed. Unit: seconds. Default value: 10. Minimum value: 1.
+     * @return The interval at which the readiness probe is performed. Unit: seconds. Default value: `10`. Minimum value: 1.
      * 
      */
     public Optional<Integer> readinessProbePeriodSeconds() {
         return Optional.ofNullable(this.readinessProbePeriodSeconds);
     }
     /**
-     * @return The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: 1. Set the value to 1.
+     * @return The minimum number of consecutive successes for the readiness probe to be considered successful after having failed. Default value: `1`. Set the value to 1.
      * 
      */
     public Optional<Integer> readinessProbeSuccessThreshold() {
@@ -426,7 +426,7 @@ public final class EciScalingConfigurationContainer {
         return Optional.ofNullable(this.readinessProbeTcpSocketPort);
     }
     /**
-     * @return The timeout period for the readiness probe. Unit: seconds. Default value: 1. Minimum value: 1.
+     * @return The timeout period for the readiness probe. Unit: seconds. Default value: `1`. Minimum value: 1.
      * 
      */
     public Optional<Integer> readinessProbeTimeoutSeconds() {
@@ -463,7 +463,7 @@ public final class EciScalingConfigurationContainer {
         return Optional.ofNullable(this.stdin);
     }
     /**
-     * @return Specifies whether to enable the Interaction feature. Valid values: true, false.
+     * @return Specifies whether to enable the Interaction feature. Valid values: `true`, `false`.
      * 
      */
     public Optional<Boolean> tty() {

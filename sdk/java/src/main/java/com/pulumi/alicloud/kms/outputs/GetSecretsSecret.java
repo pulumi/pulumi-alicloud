@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetSecretsSecret {
     /**
-     * @return (Available since v1.124.0) A mapping of tags to assign to the resource.
+     * @return (String, Available since v1.124.0) A mapping of tags to assign to the resource.
      * 
      */
     private String arn;
     /**
-     * @return (Available since v1.124.0)  The description of the secret.
+     * @return (String, Available since v1.124.0)  The description of the secret.
      * 
      */
     private String description;
     /**
-     * @return (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+     * @return (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
      * 
      */
     private String encryptionKeyId;
     /**
-     * @return ID of the Kms Secret. The value is same as KMS secret_name.
+     * @return (String) ID of the Kms Secret. The value is same as KMS `secretName`.
      * 
      */
     private String id;
     /**
-     * @return Schedule deletion time.
+     * @return (String) Schedule deletion time.
      * 
      */
     private String plannedDeleteTime;
     /**
-     * @return (Available since v1.124.0)  The value of the secret that you want to create.
+     * @return (String, Available since v1.124.0)  The value of the secret that you want to create.
      * 
      */
     private String secretData;
     /**
-     * @return (Available since v1.124.0)  The type of the secret data value.
+     * @return (String, Available since v1.124.0)  The type of the secret data value.
      * 
      */
     private String secretDataType;
     /**
-     * @return Name of the KMS Secret.
+     * @return (String) Name of the KMS Secret.
      * 
      */
     private String secretName;
     /**
-     * @return (Available since v1.124.0)  The type of the secret.
+     * @return Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
      * 
      */
     private String secretType;
@@ -63,75 +63,75 @@ public final class GetSecretsSecret {
      */
     private Map<String,String> tags;
     /**
-     * @return (Available since v1.124.0)  The version number of the initial version.
+     * @return (String, Available since v1.124.0)  The version number of the initial version.
      * 
      */
     private String versionId;
     /**
-     * @return (Available since v1.124.0)  The stage labels that mark the new secret version.
+     * @return (List, Available since v1.124.0)  The stage labels that mark the new secret version.
      * 
      */
     private List<String> versionStages;
 
     private GetSecretsSecret() {}
     /**
-     * @return (Available since v1.124.0) A mapping of tags to assign to the resource.
+     * @return (String, Available since v1.124.0) A mapping of tags to assign to the resource.
      * 
      */
     public String arn() {
         return this.arn;
     }
     /**
-     * @return (Available since v1.124.0)  The description of the secret.
+     * @return (String, Available since v1.124.0)  The description of the secret.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return (Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
+     * @return (String, Available since v1.124.0)  The ID of the KMS CMK that is used to encrypt the secret value.
      * 
      */
     public String encryptionKeyId() {
         return this.encryptionKeyId;
     }
     /**
-     * @return ID of the Kms Secret. The value is same as KMS secret_name.
+     * @return (String) ID of the Kms Secret. The value is same as KMS `secretName`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Schedule deletion time.
+     * @return (String) Schedule deletion time.
      * 
      */
     public String plannedDeleteTime() {
         return this.plannedDeleteTime;
     }
     /**
-     * @return (Available since v1.124.0)  The value of the secret that you want to create.
+     * @return (String, Available since v1.124.0)  The value of the secret that you want to create.
      * 
      */
     public String secretData() {
         return this.secretData;
     }
     /**
-     * @return (Available since v1.124.0)  The type of the secret data value.
+     * @return (String, Available since v1.124.0)  The type of the secret data value.
      * 
      */
     public String secretDataType() {
         return this.secretDataType;
     }
     /**
-     * @return Name of the KMS Secret.
+     * @return (String) Name of the KMS Secret.
      * 
      */
     public String secretName() {
         return this.secretName;
     }
     /**
-     * @return (Available since v1.124.0)  The type of the secret.
+     * @return Filter the results by the type of the secret. It is sent as the `SecretType` filter key of the API [ListSecrets](https://www.alibabacloud.com/help/en/key-management-service/latest/listsecrets). Valid values: `Generic`, `Rds`, `Redis`, `RAMCredentials`, `ECS`, `PolarDB`.
      * 
      */
     public String secretType() {
@@ -145,14 +145,14 @@ public final class GetSecretsSecret {
         return this.tags;
     }
     /**
-     * @return (Available since v1.124.0)  The version number of the initial version.
+     * @return (String, Available since v1.124.0)  The version number of the initial version.
      * 
      */
     public String versionId() {
         return this.versionId;
     }
     /**
-     * @return (Available since v1.124.0)  The stage labels that mark the new secret version.
+     * @return (List, Available since v1.124.0)  The stage labels that mark the new secret version.
      * 
      */
     public List<String> versionStages() {

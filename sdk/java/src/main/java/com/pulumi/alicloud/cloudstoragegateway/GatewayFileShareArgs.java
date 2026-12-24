@@ -19,14 +19,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     public static final GatewayFileShareArgs Empty = new GatewayFileShareArgs();
 
     /**
-     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     @Import(name="accessBasedEnumeration")
     private @Nullable Output<Boolean> accessBasedEnumeration;
 
     /**
-     * @return Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * @return Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     public Optional<Output<Boolean>> accessBasedEnumeration() {
@@ -34,14 +38,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     * 
+     * &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
      * 
      */
     @Import(name="backendLimit")
     private @Nullable Output<Integer> backendLimit;
 
     /**
-     * @return The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+     * @return The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+     * 
+     * &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
      * 
      */
     public Optional<Output<Integer>> backendLimit() {
@@ -109,14 +117,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+     * The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+     * 
+     * &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
      * 
      */
     @Import(name="downloadLimit")
     private @Nullable Output<Integer> downloadLimit;
 
     /**
-     * @return The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+     * @return The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+     * 
+     * &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
      * 
      */
     public Optional<Output<Integer>> downloadLimit() {
@@ -124,14 +136,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+     * The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
      * 
      */
     @Import(name="fastReclaim")
     private @Nullable Output<Boolean> fastReclaim;
 
     /**
-     * @return The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+     * @return The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
      * 
      */
     public Optional<Output<Boolean>> fastReclaim() {
@@ -184,14 +200,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+     * The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+     * 
+     * &gt; **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
      * 
      */
     @Import(name="ignoreDelete")
     private @Nullable Output<Boolean> ignoreDelete;
 
     /**
-     * @return The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+     * @return The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+     * 
+     * &gt; **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
      * 
      */
     public Optional<Output<Boolean>> ignoreDelete() {
@@ -214,14 +234,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
      * 
      */
     @Import(name="lagPeriod")
     private @Nullable Output<Integer> lagPeriod;
 
     /**
-     * @return The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+     * @return The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
      * 
      */
     public Optional<Output<Integer>> lagPeriod() {
@@ -244,14 +268,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+     * The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
      * 
      */
     @Import(name="nfsV4Optimization")
     private @Nullable Output<Boolean> nfsV4Optimization;
 
     /**
-     * @return The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+     * @return The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+     * 
+     * &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
      * 
      */
     public Optional<Output<Boolean>> nfsV4Optimization() {
@@ -289,14 +317,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+     * The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+     * 
+     * &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
      * 
      */
     @Import(name="ossEndpoint", required=true)
     private Output<String> ossEndpoint;
 
     /**
-     * @return The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+     * @return The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+     * 
+     * &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
      * 
      */
     public Output<String> ossEndpoint() {
@@ -334,14 +366,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+     * 
+     * &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
      * 
      */
     @Import(name="pollingInterval")
     private @Nullable Output<Integer> pollingInterval;
 
     /**
-     * @return The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+     * @return The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+     * 
+     * &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
      * 
      */
     public Optional<Output<Integer>> pollingInterval() {
@@ -379,14 +415,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+     * Copy mode, whether to download the file data. Default value: `false`.
+     * 
+     * &gt; **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
      * 
      */
     @Import(name="remoteSyncDownload")
     private @Nullable Output<Boolean> remoteSyncDownload;
 
     /**
-     * @return Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+     * @return Copy mode, whether to download the file data. Default value: `false`.
+     * 
+     * &gt; **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
      * 
      */
     public Optional<Output<Boolean>> remoteSyncDownload() {
@@ -454,14 +494,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+     * The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
      * 
      */
     @Import(name="squash")
     private @Nullable Output<String> squash;
 
     /**
-     * @return The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+     * @return The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
      * 
      */
     public Optional<Output<String>> squash() {
@@ -484,14 +528,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+     * The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
      * 
      */
     @Import(name="transferAcceleration")
     private @Nullable Output<Boolean> transferAcceleration;
 
     /**
-     * @return The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+     * @return The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+     * 
+     * &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
      * 
      */
     public Optional<Output<Boolean>> transferAcceleration() {
@@ -499,14 +547,18 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     @Import(name="windowsAcl")
     private @Nullable Output<Boolean> windowsAcl;
 
     /**
-     * @return Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+     * @return Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+     * 
+     * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
      * 
      */
     public Optional<Output<Boolean>> windowsAcl() {
@@ -570,7 +622,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param accessBasedEnumeration Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+         * @param accessBasedEnumeration Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+         * 
+         * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
          * 
          * @return builder
          * 
@@ -581,7 +635,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param accessBasedEnumeration Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+         * @param accessBasedEnumeration Whether to enable Windows ABE, the prime minister, need windowsAcl parameter is set to true in the entry into force of. Default value: `false`.
+         * 
+         * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
          * 
          * @return builder
          * 
@@ -591,7 +647,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param backendLimit The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+         * @param backendLimit The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+         * 
+         * &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
          * 
          * @return builder
          * 
@@ -602,7 +660,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param backendLimit The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`. **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
+         * @param backendLimit The Max upload speed of the gateway file share. Unit: `MB/s`, 0 means unlimited. Value range: `0` ~ `1280`. Default value: `0`.
+         * 
+         * &gt; **NOTE:** at the same time if you have to limit the maximum write speed, maximum upload speed is no less than the maximum write speed.
          * 
          * @return builder
          * 
@@ -696,7 +756,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param downloadLimit The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+         * @param downloadLimit The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+         * 
+         * &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
          * 
          * @return builder
          * 
@@ -707,7 +769,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param downloadLimit The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`. **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
+         * @param downloadLimit The maximum download speed of the gateway file share. Unit: `MB/s`. `0` means unlimited. Value range: `0` ~ `1280`.
+         * 
+         * &gt; **NOTE:** only in copy mode and enable download file data can be set. only when the shared opens the reverse synchronization or acceded to by the speed synchronization Group when, this parameter will not take effect. Gateway version &gt;= 1.3.0 above support.
          * 
          * @return builder
          * 
@@ -717,7 +781,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param fastReclaim The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+         * @param fastReclaim The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+         * 
+         * &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
          * 
          * @return builder
          * 
@@ -728,7 +794,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param fastReclaim The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`. **NOTE:** Gateway version &gt;= 1.0.39 above support.
+         * @param fastReclaim The whether to enable Upload optimization of the gateway file share, which is suitable for data pure backup migration scenarios. Default value: `false`.
+         * 
+         * &gt; **NOTE:** Gateway version &gt;= 1.0.39 above support.
          * 
          * @return builder
          * 
@@ -801,7 +869,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ignoreDelete The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+         * @param ignoreDelete The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+         * 
+         * &gt; **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
          * 
          * @return builder
          * 
@@ -812,7 +882,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ignoreDelete The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`. **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
+         * @param ignoreDelete The whether to ignore deleted of the gateway file share. After the opening of the Gateway side delete file or delete cloud (OSS) corresponding to the file. Default value: `false`.
+         * 
+         * &gt; **NOTE:** `ignoreDelete` and `remoteSync` cannot be enabled simultaneously. Gateway version &gt;= 1.0.40 above support.
          * 
          * @return builder
          * 
@@ -843,7 +915,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param lagPeriod The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+         * @param lagPeriod The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+         * 
+         * &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
          * 
          * @return builder
          * 
@@ -854,7 +928,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param lagPeriod The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`. **NOTE:** Gateway version &gt;= 1.0.40 above support.
+         * @param lagPeriod The synchronization delay, I.e. gateway local cache sync to Alibaba Cloud Object Storage Service (oss) of the delay time. Unit: `Seconds`. Value range: `5` ~ `120`. Default value: `5`.
+         * 
+         * &gt; **NOTE:** Gateway version &gt;= 1.0.40 above support.
          * 
          * @return builder
          * 
@@ -885,7 +961,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nfsV4Optimization The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+         * @param nfsV4Optimization The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+         * 
+         * &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
          * 
          * @return builder
          * 
@@ -896,7 +974,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param nfsV4Optimization The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`. **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
+         * @param nfsV4Optimization The set up gateway file share NFS protocol, whether to enable NFS v4 optimization improve Mount Upload efficiency. Default value: `false`.
+         * 
+         * &gt; **NOTE:** If it is enabled, NFS V3 cannot be mounted. The attribute is valid when the attribute `protocol` is `NFS`. Gateway version &gt;= 1.2.0 above support.
          * 
          * @return builder
          * 
@@ -948,7 +1028,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ossEndpoint The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+         * @param ossEndpoint The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+         * 
+         * &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
          * 
          * @return builder
          * 
@@ -959,7 +1041,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param ossEndpoint The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint. **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
+         * @param ossEndpoint The gateway file share corresponds to the Object Storage SERVICE (OSS), Bucket Endpoint.
+         * 
+         * &gt; **NOTE:** distinguish between intranet and internet Endpoint. We recommend that if the OSS Bucket and the gateway is in the same Region is use the RDS intranet IP Endpoint: `oss-cn-hangzhou-internal.aliyuncs.com`.
          * 
          * @return builder
          * 
@@ -1011,7 +1095,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pollingInterval The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+         * @param pollingInterval The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+         * 
+         * &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
          * 
          * @return builder
          * 
@@ -1022,7 +1108,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pollingInterval The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`. **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
+         * @param pollingInterval The reverse synchronization time intervals of the gateway file share. Value range: `15` ~ `36000`.
+         * 
+         * &gt; **NOTE:** in copy mode + reverse synchronization is enabled Download file data, value range: `3600` ~ `36000`.
          * 
          * @return builder
          * 
@@ -1074,7 +1162,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param remoteSyncDownload Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+         * @param remoteSyncDownload Copy mode, whether to download the file data. Default value: `false`.
+         * 
+         * &gt; **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
          * 
          * @return builder
          * 
@@ -1085,7 +1175,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param remoteSyncDownload Copy mode, whether to download the file data. Default value: `false`. **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
+         * @param remoteSyncDownload Copy mode, whether to download the file data. Default value: `false`.
+         * 
+         * &gt; **NOTE:** only when the attribute `remoteSync` is `true` or acceded to by the speed synchronization group, this parameter will not take effect.
          * 
          * @return builder
          * 
@@ -1179,7 +1271,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param squash The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+         * @param squash The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+         * 
+         * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
          * 
          * @return builder
          * 
@@ -1190,7 +1284,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param squash The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`. **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
+         * @param squash The NFS protocol user mapping of the gateway file share. Valid values: `none`, `rootSquash`, `allSquash`, `allAnonymous`. Default value: `none`.
+         * 
+         * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `NFS`.
          * 
          * @return builder
          * 
@@ -1221,7 +1317,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param transferAcceleration The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+         * @param transferAcceleration The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+         * 
+         * &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
          * 
          * @return builder
          * 
@@ -1232,7 +1330,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param transferAcceleration The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration. **NOTE:** Gateway version &gt;= 1.3.0 above support.
+         * @param transferAcceleration The set up gateway file share whether to enable transmission acceleration needs corresponding OSS Bucket enabled transport acceleration.
+         * 
+         * &gt; **NOTE:** Gateway version &gt;= 1.3.0 above support.
          * 
          * @return builder
          * 
@@ -1242,7 +1342,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param windowsAcl Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+         * @param windowsAcl Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+         * 
+         * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
          * 
          * @return builder
          * 
@@ -1253,7 +1355,9 @@ public final class GatewayFileShareArgs extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param windowsAcl Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`. **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
+         * @param windowsAcl Whether to enable by Windows access list (requires AD domain) the permissions control. Default value: `false`.
+         * 
+         * &gt; **NOTE:** The attribute is valid when the attribute `protocol` is `SMB`. Gateway version &gt;= 1.0.45 above support.
          * 
          * @return builder
          * 

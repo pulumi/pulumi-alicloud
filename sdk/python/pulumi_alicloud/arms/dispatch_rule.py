@@ -35,8 +35,8 @@ class DispatchRuleArgs:
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleGroupRuleArgs']]] group_rules: Sets the event group. See `group_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleLabelMatchExpressionGridArgs']]] label_match_expression_grids: Sets the dispatch rule. See `label_match_expression_grid` below.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleNotifyRuleArgs']]] notify_rules: Sets the notification rule. See `notify_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
-        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
-        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
+        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleNotifyTemplateArgs']]] notify_templates: Sets the notification template. See `notify_template` below.
         """
         pulumi.set(__self__, "dispatch_rule_name", dispatch_rule_name)
@@ -102,7 +102,7 @@ class DispatchRuleArgs:
     @pulumi.getter(name="dispatchType")
     def dispatch_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         """
         return pulumi.get(self, "dispatch_type")
 
@@ -114,7 +114,7 @@ class DispatchRuleArgs:
     @pulumi.getter(name="isRecover")
     def is_recover(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
         """
         return pulumi.get(self, "is_recover")
 
@@ -150,13 +150,13 @@ class _DispatchRuleState:
         Input properties used for looking up and filtering DispatchRule resources.
 
         :param pulumi.Input[_builtins.str] dispatch_rule_name: The name of the dispatch policy.
-        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleGroupRuleArgs']]] group_rules: Sets the event group. See `group_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
-        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleLabelMatchExpressionGridArgs']]] label_match_expression_grids: Sets the dispatch rule. See `label_match_expression_grid` below.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleNotifyRuleArgs']]] notify_rules: Sets the notification rule. See `notify_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
         :param pulumi.Input[Sequence[pulumi.Input['DispatchRuleNotifyTemplateArgs']]] notify_templates: Sets the notification template. See `notify_template` below.
-        :param pulumi.Input[_builtins.str] status: The resource status of Alert Dispatch Rule.
+        :param pulumi.Input[_builtins.str] status: (String) The resource status of Alert Dispatch Rule.
         """
         if dispatch_rule_name is not None:
             pulumi.set(__self__, "dispatch_rule_name", dispatch_rule_name)
@@ -191,7 +191,7 @@ class _DispatchRuleState:
     @pulumi.getter(name="dispatchType")
     def dispatch_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         """
         return pulumi.get(self, "dispatch_type")
 
@@ -215,7 +215,7 @@ class _DispatchRuleState:
     @pulumi.getter(name="isRecover")
     def is_recover(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
         """
         return pulumi.get(self, "is_recover")
 
@@ -263,7 +263,7 @@ class _DispatchRuleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource status of Alert Dispatch Rule.
+        (String) The resource status of Alert Dispatch Rule.
         """
         return pulumi.get(self, "status")
 
@@ -372,9 +372,9 @@ class DispatchRule(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dispatch_rule_name: The name of the dispatch policy.
-        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleGroupRuleArgs', 'DispatchRuleGroupRuleArgsDict', 'outputs.DispatchRuleGroupRule']]]] group_rules: Sets the event group. See `group_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
-        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleLabelMatchExpressionGridArgs', 'DispatchRuleLabelMatchExpressionGridArgsDict', 'outputs.DispatchRuleLabelMatchExpressionGrid']]]] label_match_expression_grids: Sets the dispatch rule. See `label_match_expression_grid` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleNotifyRuleArgs', 'DispatchRuleNotifyRuleArgsDict', 'outputs.DispatchRuleNotifyRule']]]] notify_rules: Sets the notification rule. See `notify_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleNotifyTemplateArgs', 'DispatchRuleNotifyTemplateArgsDict', 'outputs.DispatchRuleNotifyTemplate']]]] notify_templates: Sets the notification template. See `notify_template` below.
@@ -541,13 +541,13 @@ class DispatchRule(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dispatch_rule_name: The name of the dispatch policy.
-        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        :param pulumi.Input[_builtins.str] dispatch_type: The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleGroupRuleArgs', 'DispatchRuleGroupRuleArgsDict', 'outputs.DispatchRuleGroupRule']]]] group_rules: Sets the event group. See `group_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
-        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        :param pulumi.Input[_builtins.bool] is_recover: Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleLabelMatchExpressionGridArgs', 'DispatchRuleLabelMatchExpressionGridArgsDict', 'outputs.DispatchRuleLabelMatchExpressionGrid']]]] label_match_expression_grids: Sets the dispatch rule. See `label_match_expression_grid` below.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleNotifyRuleArgs', 'DispatchRuleNotifyRuleArgsDict', 'outputs.DispatchRuleNotifyRule']]]] notify_rules: Sets the notification rule. See `notify_rules` below. It will be ignored  when `dispatch_type = "DISCARD_ALERT"`.
         :param pulumi.Input[Sequence[pulumi.Input[Union['DispatchRuleNotifyTemplateArgs', 'DispatchRuleNotifyTemplateArgsDict', 'outputs.DispatchRuleNotifyTemplate']]]] notify_templates: Sets the notification template. See `notify_template` below.
-        :param pulumi.Input[_builtins.str] status: The resource status of Alert Dispatch Rule.
+        :param pulumi.Input[_builtins.str] status: (String) The resource status of Alert Dispatch Rule.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -597,7 +597,7 @@ class DispatchRule(pulumi.CustomResource):
     @pulumi.getter(name="dispatchType")
     def dispatch_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The alert handling method. Valid values: CREATE_ALERT: generates an alert. DISCARD_ALERT: discards the alert event and generates no alert.
+        The alert handling method. Valid values: `CREATE_ALERT`, `DISCARD_ALERT`. DISCARD_ALERT: discards the alert event and generates no alert.
         """
         return pulumi.get(self, "dispatch_type")
 
@@ -613,7 +613,7 @@ class DispatchRule(pulumi.CustomResource):
     @pulumi.getter(name="isRecover")
     def is_recover(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies whether to send the restored alert. Valid values: true: sends the alert. false: does not send the alert.
+        Specifies whether to send the restored alert. Valid values: `true`: sends the alert. false: does not send the alert.
         """
         return pulumi.get(self, "is_recover")
 
@@ -645,7 +645,7 @@ class DispatchRule(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource status of Alert Dispatch Rule.
+        (String) The resource status of Alert Dispatch Rule.
         """
         return pulumi.get(self, "status")
 

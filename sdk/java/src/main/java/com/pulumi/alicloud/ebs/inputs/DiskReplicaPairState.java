@@ -25,7 +25,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
      * - 51200 Kbps: equal to 50 Mbps.
      * - 102400 Kbps: equal to 100 Mbps.
      * 
-     * Default value: 10240.
+     * Default value: `10240`.
      * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      * 
      */
@@ -39,7 +39,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
      * - 51200 Kbps: equal to 50 Mbps.
      * - 102400 Kbps: equal to 100 Mbps.
      * 
-     * Default value: 10240.
+     * Default value: `10240`.
      * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
      * 
      */
@@ -48,14 +48,14 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The creation time of the resource
+     * (Int) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (Int) The creation time of the resource
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -63,14 +63,14 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+     * The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+     * @return The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
      * 
      */
     public Optional<Output<String>> description() {
@@ -138,14 +138,14 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      * 
      */
     @Import(name="diskReplicaPairName")
     private @Nullable Output<String> diskReplicaPairName;
 
     /**
-     * @return The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+     * @return The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
      * 
      */
     public Optional<Output<String>> diskReplicaPairName() {
@@ -157,7 +157,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     @Import(name="oneShot")
@@ -168,7 +168,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
      * - true: Start data synchronization immediately.
      * - false: Data Synchronization starts after the RPO time period.
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> oneShot() {
@@ -176,7 +176,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * . Field &#39;pair_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
+     * . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
      * 
      * @deprecated Field &#39;pair_name&#39; has been deprecated since provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
      * 
@@ -186,7 +186,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> pairName;
 
     /**
-     * @return . Field &#39;pair_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
+     * @return . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
      * 
      * @deprecated Field &#39;pair_name&#39; has been deprecated since provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
      * 
@@ -197,14 +197,18 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The payment type of the resource
+     * The payment type of the resource. Supported values:
+     * - `PREPAY`: Subscription.
+     * - `POSTPAY`: Pay-as-you-go (default).
      * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
 
     /**
-     * @return The payment type of the resource
+     * @return The payment type of the resource. Supported values:
+     * - `PREPAY`: Subscription.
+     * - `POSTPAY`: Pay-as-you-go (default).
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -235,7 +239,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
      * - Week: Week.
      * - Month: Month.
      * 
-     * Default value: Month.
+     * Default value: `Month`.
      * 
      */
     @Import(name="periodUnit")
@@ -246,7 +250,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
      * - Week: Week.
      * - Month: Month.
      * 
-     * Default value: Month.
+     * Default value: `Month`.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -254,14 +258,14 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The region ID  of the resource
+     * (String) The region ID  of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID  of the resource
+     * @return (String) The region ID  of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -284,14 +288,14 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      * 
      */
     @Import(name="reverseReplicate")
     private @Nullable Output<Boolean> reverseReplicate;
 
     /**
-     * @return Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+     * @return Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
      * 
      */
     public Optional<Output<Boolean>> reverseReplicate() {
@@ -329,14 +333,14 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -412,7 +416,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
          * - 51200 Kbps: equal to 50 Mbps.
          * - 102400 Kbps: equal to 100 Mbps.
          * 
-         * Default value: 10240.
+         * Default value: `10240`.
          * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
          * 
          * @return builder
@@ -430,7 +434,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
          * - 51200 Kbps: equal to 50 Mbps.
          * - 102400 Kbps: equal to 100 Mbps.
          * 
-         * Default value: 10240.
+         * Default value: `10240`.
          * This parameter cannot be specified when the ChargeType value is PayAsYouGo The system value is 0, which indicates that the disk is dynamically allocated according to data write changes during asynchronous replication.
          * 
          * @return builder
@@ -441,7 +445,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (Int) The creation time of the resource
          * 
          * @return builder
          * 
@@ -452,7 +456,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (Int) The creation time of the resource
          * 
          * @return builder
          * 
@@ -462,7 +466,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+         * @param description The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -473,7 +477,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param description The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with&#39; http:// &#39;or&#39; https.
+         * @param description The description of the asynchronous replication relationship. 2 to 256 English or Chinese characters in length and cannot start with `http://` or `https`.
          * 
          * @return builder
          * 
@@ -567,7 +571,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskReplicaPairName The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+         * @param diskReplicaPairName The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
          * 
          * @return builder
          * 
@@ -578,7 +582,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param diskReplicaPairName The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with http:// or https. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
+         * @param diskReplicaPairName The name of the asynchronous replication relationship. The length must be 2 to 128 characters in length and must start with a letter or Chinese name. It cannot start with `http://` or `https`. It can contain Chinese, English, numbers, half-width colons (:), underscores (_), half-width periods (.), or dashes (-).
          * 
          * @return builder
          * 
@@ -592,7 +596,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
          * - true: Start data synchronization immediately.
          * - false: Data Synchronization starts after the RPO time period.
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 
@@ -607,7 +611,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
          * - true: Start data synchronization immediately.
          * - false: Data Synchronization starts after the RPO time period.
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 
@@ -617,7 +621,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pairName . Field &#39;pair_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
+         * @param pairName . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
          * 
          * @return builder
          * 
@@ -631,7 +635,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param pairName . Field &#39;pair_name&#39; has been deprecated from provider version 1.245.0. New field &#39;disk_replica_pair_name&#39; instead.
+         * @param pairName . Field `pairName` has been deprecated from provider version 1.245.0. New field `diskReplicaPairName` instead.
          * 
          * @return builder
          * 
@@ -644,7 +648,9 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Supported values:
+         * - `PREPAY`: Subscription.
+         * - `POSTPAY`: Pay-as-you-go (default).
          * 
          * @return builder
          * 
@@ -655,7 +661,9 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param paymentType The payment type of the resource
+         * @param paymentType The payment type of the resource. Supported values:
+         * - `PREPAY`: Subscription.
+         * - `POSTPAY`: Pay-as-you-go (default).
          * 
          * @return builder
          * 
@@ -694,7 +702,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
          * - Week: Week.
          * - Month: Month.
          * 
-         * Default value: Month.
+         * Default value: `Month`.
          * 
          * @return builder
          * 
@@ -709,7 +717,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
          * - Week: Week.
          * - Month: Month.
          * 
-         * Default value: Month.
+         * Default value: `Month`.
          * 
          * @return builder
          * 
@@ -719,7 +727,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regionId The region ID  of the resource
+         * @param regionId (String) The region ID  of the resource
          * 
          * @return builder
          * 
@@ -730,7 +738,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param regionId The region ID  of the resource
+         * @param regionId (String) The region ID  of the resource
          * 
          * @return builder
          * 
@@ -761,7 +769,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
          * 
          * @return builder
          * 
@@ -772,7 +780,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: true and false. Default value: true.
+         * @param reverseReplicate Specifies whether to enable the reverse replication sub-feature. Valid values: `true` and `false`. Default value: `true`.
          * 
          * @return builder
          * 
@@ -824,7 +832,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -835,7 +843,7 @@ public final class DiskReplicaPairState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

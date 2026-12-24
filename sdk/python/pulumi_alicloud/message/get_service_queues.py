@@ -78,7 +78,7 @@ class GetServiceQueuesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Queue names.
+        (List) A list of Queue names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetServiceQueuesResult:
     @pulumi.getter(name="queueName")
     def queue_name(self) -> Optional[_builtins.str]:
         """
-        The name of the queue.
+        (String) The name of the queue.
         """
         return pulumi.get(self, "queue_name")
 
@@ -109,7 +109,7 @@ class GetServiceQueuesResult:
     @pulumi.getter
     def queues(self) -> Sequence['outputs.GetServiceQueuesQueueResult']:
         """
-        A list of Queues. Each element contains the following attributes:
+        A list of Queues.
         """
         return pulumi.get(self, "queues")
 
@@ -141,7 +141,7 @@ def get_service_queues(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 
@@ -191,7 +191,7 @@ def get_service_queues_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_
     """
     This data source provides the Message Notification Service Queues of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 

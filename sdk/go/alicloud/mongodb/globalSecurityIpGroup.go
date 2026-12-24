@@ -73,7 +73,7 @@ type GlobalSecurityIpGroup struct {
 	//
 	// > **NOTE:** Separate multiple IP addresses with commas (,). You can create up to 1000 IP addresses or CIDR blocks for all IP address whitelists.
 	GlobalSecurityIpList pulumi.StringOutput `pulumi:"globalSecurityIpList"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 }
 
@@ -119,7 +119,7 @@ type globalSecurityIpGroupState struct {
 	//
 	// > **NOTE:** Separate multiple IP addresses with commas (,). You can create up to 1000 IP addresses or CIDR blocks for all IP address whitelists.
 	GlobalSecurityIpList *string `pulumi:"globalSecurityIpList"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
 }
 
@@ -130,7 +130,7 @@ type GlobalSecurityIpGroupState struct {
 	//
 	// > **NOTE:** Separate multiple IP addresses with commas (,). You can create up to 1000 IP addresses or CIDR blocks for all IP address whitelists.
 	GlobalSecurityIpList pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
 }
 
@@ -262,7 +262,7 @@ func (o GlobalSecurityIpGroupOutput) GlobalSecurityIpList() pulumi.StringOutput 
 	return o.ApplyT(func(v *GlobalSecurityIpGroup) pulumi.StringOutput { return v.GlobalSecurityIpList }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o GlobalSecurityIpGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *GlobalSecurityIpGroup) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }

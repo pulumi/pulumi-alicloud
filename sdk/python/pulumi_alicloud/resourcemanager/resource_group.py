@@ -29,8 +29,8 @@ class ResourceGroupArgs:
         The set of arguments for constructing a ResourceGroup resource.
 
         :param pulumi.Input[_builtins.str] display_name: The display name of the resource group. The name must be 1 to 50 characters in length.
-        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. Use `resource_group_name` instead. This argument conflicts with `resource_group_name`; one of them is required when creating a resource group.
+        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. Specify exactly one of `resource_group_name` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resource_group_name` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         pulumi.set(__self__, "display_name", display_name)
@@ -61,7 +61,7 @@ class ResourceGroupArgs:
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.
+        Field `name` has been deprecated from provider version 1.114.0. Use `resource_group_name` instead. This argument conflicts with `resource_group_name`; one of them is required when creating a resource group.
         """
         return pulumi.get(self, "name")
 
@@ -73,7 +73,7 @@ class ResourceGroupArgs:
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        The unique identifier of the resource group. Specify exactly one of `resource_group_name` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resource_group_name` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -107,12 +107,12 @@ class _ResourceGroupState:
         """
         Input properties used for looking up and filtering ResourceGroup resources.
 
-        :param pulumi.Input[_builtins.str] account_id: The ID of the Alibaba Cloud account to which the resource group belongs.
+        :param pulumi.Input[_builtins.str] account_id: (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         :param pulumi.Input[_builtins.str] display_name: The display name of the resource group. The name must be 1 to 50 characters in length.
-        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.
-        :param pulumi.Input[Sequence[pulumi.Input['ResourceGroupRegionStatusArgs']]] region_statuses: The status of the resource group in all regions.
-        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
-        :param pulumi.Input[_builtins.str] status: The status of the resource group.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. Use `resource_group_name` instead. This argument conflicts with `resource_group_name`; one of them is required when creating a resource group.
+        :param pulumi.Input[Sequence[pulumi.Input['ResourceGroupRegionStatusArgs']]] region_statuses: The status of the resource group in all regions. See `region_statuses` below.
+        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. Specify exactly one of `resource_group_name` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resource_group_name` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if account_id is not None:
@@ -137,7 +137,7 @@ class _ResourceGroupState:
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Alibaba Cloud account to which the resource group belongs.
+        (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         """
         return pulumi.get(self, "account_id")
 
@@ -162,7 +162,7 @@ class _ResourceGroupState:
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.
+        Field `name` has been deprecated from provider version 1.114.0. Use `resource_group_name` instead. This argument conflicts with `resource_group_name`; one of them is required when creating a resource group.
         """
         return pulumi.get(self, "name")
 
@@ -174,7 +174,7 @@ class _ResourceGroupState:
     @pulumi.getter(name="regionStatuses")
     def region_statuses(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['ResourceGroupRegionStatusArgs']]]]:
         """
-        The status of the resource group in all regions.
+        The status of the resource group in all regions. See `region_statuses` below.
         """
         return pulumi.get(self, "region_statuses")
 
@@ -186,7 +186,7 @@ class _ResourceGroupState:
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        The unique identifier of the resource group. Specify exactly one of `resource_group_name` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resource_group_name` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -198,7 +198,7 @@ class _ResourceGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource group.
+        (String) The status of the resource group.
         """
         return pulumi.get(self, "status")
 
@@ -237,6 +237,8 @@ class ResourceGroup(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.82.0.
 
+        > **NOTE:** The default resource group cannot be deleted. Before deleting another resource group, move or delete its cloud resources; this resource does not clean them up automatically. Deletion is asynchronous, so a successful Terraform destroy does not mean the service has permanently removed the group. See [Delete a resource group](https://www.alibabacloud.com/help/en/resource-management/resource-group/user-guide/delete-a-resource-group).
+
         ## Example Usage
 
         Basic Usage
@@ -268,8 +270,8 @@ class ResourceGroup(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] display_name: The display name of the resource group. The name must be 1 to 50 characters in length.
-        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.
-        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. Use `resource_group_name` instead. This argument conflicts with `resource_group_name`; one of them is required when creating a resource group.
+        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. Specify exactly one of `resource_group_name` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resource_group_name` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         ...
@@ -284,6 +286,8 @@ class ResourceGroup(pulumi.CustomResource):
         For information about Resource Manager Resource Group and how to use it, see [What is Resource Group](https://www.alibabacloud.com/help/en/resource-management/developer-reference/api-createresourcegroup).
 
         > **NOTE:** Available since v1.82.0.
+
+        > **NOTE:** The default resource group cannot be deleted. Before deleting another resource group, move or delete its cloud resources; this resource does not clean them up automatically. Deletion is asynchronous, so a successful Terraform destroy does not mean the service has permanently removed the group. See [Delete a resource group](https://www.alibabacloud.com/help/en/resource-management/resource-group/user-guide/delete-a-resource-group).
 
         ## Example Usage
 
@@ -374,12 +378,12 @@ class ResourceGroup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] account_id: The ID of the Alibaba Cloud account to which the resource group belongs.
+        :param pulumi.Input[_builtins.str] account_id: (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         :param pulumi.Input[_builtins.str] display_name: The display name of the resource group. The name must be 1 to 50 characters in length.
-        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['ResourceGroupRegionStatusArgs', 'ResourceGroupRegionStatusArgsDict', 'outputs.ResourceGroupRegionStatus']]]] region_statuses: The status of the resource group in all regions.
-        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
-        :param pulumi.Input[_builtins.str] status: The status of the resource group.
+        :param pulumi.Input[_builtins.str] name: Field `name` has been deprecated from provider version 1.114.0. Use `resource_group_name` instead. This argument conflicts with `resource_group_name`; one of them is required when creating a resource group.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['ResourceGroupRegionStatusArgs', 'ResourceGroupRegionStatusArgsDict', 'outputs.ResourceGroupRegionStatus']]]] region_statuses: The status of the resource group in all regions. See `region_statuses` below.
+        :param pulumi.Input[_builtins.str] resource_group_name: The unique identifier of the resource group. Specify exactly one of `resource_group_name` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resource_group_name` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -419,7 +423,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="accountId")
     def account_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Alibaba Cloud account to which the resource group belongs.
+        (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         """
         return pulumi.get(self, "account_id")
 
@@ -436,7 +440,7 @@ class ResourceGroup(pulumi.CustomResource):
     @_utilities.deprecated("""Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Field `name` has been deprecated from provider version 1.114.0. New field `resource_group_name` instead.
+        Field `name` has been deprecated from provider version 1.114.0. Use `resource_group_name` instead. This argument conflicts with `resource_group_name`; one of them is required when creating a resource group.
         """
         return pulumi.get(self, "name")
 
@@ -444,7 +448,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionStatuses")
     def region_statuses(self) -> pulumi.Output[Sequence['outputs.ResourceGroupRegionStatus']]:
         """
-        The status of the resource group in all regions.
+        The status of the resource group in all regions. See `region_statuses` below.
         """
         return pulumi.get(self, "region_statuses")
 
@@ -452,7 +456,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The unique identifier of the resource group. The identifier must be 3 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
+        The unique identifier of the resource group. Specify exactly one of `resource_group_name` and the deprecated `name` when creating a resource group; the arguments conflict with each other. Use `resource_group_name` for new configurations. The identifier must be 2 to 50 characters in length and can contain letters, digits, and hyphens (-). The identifier must start with a letter.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -460,7 +464,7 @@ class ResourceGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource group.
+        (String) The status of the resource group.
         """
         return pulumi.get(self, "status")
 

@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetAddressBooksBookAssetRegionResourceTypeResourceTypeIpv6Result
     {
         /// <summary>
-        /// Whether the assets of the type AiGatewayEIPv6 are included.
+        /// (Bool) Whether the assets of the type AiGatewayEIPv6 are included.
         /// </summary>
         public readonly bool AiGatewayEipv6;
         /// <summary>
-        /// Whether the assets of the type AlbIPv6 are included.
+        /// (Bool) Whether the assets of the type AlbIPv6 are included.
         /// </summary>
         public readonly bool AlbIpv6;
         /// <summary>
-        /// Whether the assets of the type ApiGatewayEIPv6 are included.
+        /// (Bool) Whether the assets of the type ApiGatewayEIPv6 are included.
         /// </summary>
         public readonly bool ApiGatewayEipv6;
         /// <summary>
-        /// Whether the assets of the type EcsIPv6 are included.
+        /// (Bool) Whether the assets of the type EcsIPv6 are included.
         /// </summary>
         public readonly bool EcsIpv6;
         /// <summary>
-        /// Whether the assets of the type EniEIPv6 are included.
+        /// (Bool) Whether the assets of the type EniEIPv6 are included.
         /// </summary>
         public readonly bool EniEipv6;
         /// <summary>
-        /// Whether the assets of the type GaEIPv6 are included.
+        /// (Bool) Whether the assets of the type GaEIPv6 are included.
         /// </summary>
         public readonly bool GaEipv6;
         /// <summary>
-        /// Whether the assets of the type NlbIPv6 are included.
+        /// (Bool) Whether the assets of the type NlbIPv6 are included.
         /// </summary>
         public readonly bool NlbIpv6;
         /// <summary>
-        /// Whether the assets of the type SlbIPv6 are included.
+        /// (Bool) Whether the assets of the type SlbIPv6 are included.
         /// </summary>
         public readonly bool SlbIpv6;
 

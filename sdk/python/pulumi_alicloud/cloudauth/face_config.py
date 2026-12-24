@@ -25,7 +25,9 @@ class FaceConfigArgs:
         The set of arguments for constructing a FaceConfig resource.
 
         :param pulumi.Input[_builtins.str] biz_name: Scene name.
-        :param pulumi.Input[_builtins.str] biz_type: Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        :param pulumi.Input[_builtins.str] biz_type: Scene type.
+               
+               > **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         """
         pulumi.set(__self__, "biz_name", biz_name)
         pulumi.set(__self__, "biz_type", biz_type)
@@ -46,7 +48,9 @@ class FaceConfigArgs:
     @pulumi.getter(name="bizType")
     def biz_type(self) -> pulumi.Input[_builtins.str]:
         """
-        Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        Scene type.
+
+        > **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         """
         return pulumi.get(self, "biz_type")
 
@@ -65,8 +69,10 @@ class _FaceConfigState:
         Input properties used for looking up and filtering FaceConfig resources.
 
         :param pulumi.Input[_builtins.str] biz_name: Scene name.
-        :param pulumi.Input[_builtins.str] biz_type: Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
-        :param pulumi.Input[_builtins.str] gmt_modified: Last Modified Date.
+        :param pulumi.Input[_builtins.str] biz_type: Scene type.
+               
+               > **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) Last Modified Date.
         """
         if biz_name is not None:
             pulumi.set(__self__, "biz_name", biz_name)
@@ -91,7 +97,9 @@ class _FaceConfigState:
     @pulumi.getter(name="bizType")
     def biz_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        Scene type.
+
+        > **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         """
         return pulumi.get(self, "biz_type")
 
@@ -103,7 +111,7 @@ class _FaceConfigState:
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last Modified Date.
+        (String) Last Modified Date.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -124,11 +132,11 @@ class FaceConfig(pulumi.CustomResource):
         """
         Provides a Cloudauth Face Config resource.
 
-        For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://help.aliyun.com/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
+        For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://www.alibabacloud.com/help/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
 
         > **NOTE:** Available since v1.137.0.
 
-        > **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://help.aliyun.com/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
+        > **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://www.alibabacloud.com/help/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
 
         ## Example Usage
 
@@ -168,7 +176,9 @@ class FaceConfig(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] biz_name: Scene name.
-        :param pulumi.Input[_builtins.str] biz_type: Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        :param pulumi.Input[_builtins.str] biz_type: Scene type.
+               
+               > **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         """
         ...
     @overload
@@ -179,11 +189,11 @@ class FaceConfig(pulumi.CustomResource):
         """
         Provides a Cloudauth Face Config resource.
 
-        For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://help.aliyun.com/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
+        For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://www.alibabacloud.com/help/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
 
         > **NOTE:** Available since v1.137.0.
 
-        > **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://help.aliyun.com/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
+        > **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://www.alibabacloud.com/help/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
 
         ## Example Usage
 
@@ -274,8 +284,10 @@ class FaceConfig(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] biz_name: Scene name.
-        :param pulumi.Input[_builtins.str] biz_type: Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
-        :param pulumi.Input[_builtins.str] gmt_modified: Last Modified Date.
+        :param pulumi.Input[_builtins.str] biz_type: Scene type.
+               
+               > **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        :param pulumi.Input[_builtins.str] gmt_modified: (String) Last Modified Date.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -310,7 +322,9 @@ class FaceConfig(pulumi.CustomResource):
     @pulumi.getter(name="bizType")
     def biz_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Scene type. **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        Scene type.
+
+        > **NOTE:** The biz_type cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         """
         return pulumi.get(self, "biz_type")
 
@@ -318,7 +332,7 @@ class FaceConfig(pulumi.CustomResource):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> pulumi.Output[_builtins.str]:
         """
-        Last Modified Date.
+        (String) Last Modified Date.
         """
         return pulumi.get(self, "gmt_modified")
 

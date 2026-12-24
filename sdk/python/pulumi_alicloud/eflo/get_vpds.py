@@ -85,7 +85,7 @@ class GetVpdsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpd IDs.
+        (List) A list of Vpd IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -98,7 +98,7 @@ class GetVpdsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Vpds.
+        (List) A list of name of Vpds.
         """
         return pulumi.get(self, "names")
 
@@ -121,7 +121,7 @@ class GetVpdsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        Resource group id
+        (String) Resource group id
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -129,7 +129,7 @@ class GetVpdsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The Vpd status.
+        (String) The Vpd status.
         """
         return pulumi.get(self, "status")
 
@@ -137,7 +137,7 @@ class GetVpdsResult:
     @pulumi.getter(name="vpdId")
     def vpd_id(self) -> Optional[_builtins.str]:
         """
-        The id of the vpd.
+        (String) The id of the vpd.
         """
         return pulumi.get(self, "vpd_id")
 
@@ -145,7 +145,7 @@ class GetVpdsResult:
     @pulumi.getter(name="vpdName")
     def vpd_name(self) -> Optional[_builtins.str]:
         """
-        The Name of the VPD.
+        (String) The Name of the VPD.
         """
         return pulumi.get(self, "vpd_name")
 
@@ -153,7 +153,7 @@ class GetVpdsResult:
     @pulumi.getter
     def vpds(self) -> Sequence['outputs.GetVpdsVpdResult']:
         """
-        A list of Vpd Entries. Each element contains the following attributes:
+        A list of Vpd Entries.
         """
         return pulumi.get(self, "vpds")
 
@@ -191,9 +191,9 @@ def get_vpds(enable_details: Optional[_builtins.bool] = None,
              vpd_name: Optional[_builtins.str] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetVpdsResult:
     """
-    This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+    This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
 
-    > **NOTE:** Available in 1.201.0+
+    > **NOTE:** Available since v1.201.0.
 
     ## Example Usage
 
@@ -257,9 +257,9 @@ def get_vpds_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = Non
                     vpd_name: pulumi.Input[Optional[_builtins.str]] = None,
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetVpdsResult]:
     """
-    This data source provides Eflo Vpd available to the user.[What is Vpd](https://help.aliyun.com/document_detail/604976.html)
+    This data source provides Eflo Vpd available to the user.[What is Vpd](https://next.api.alibabacloud.com/document/eflo/2022-05-30/CreateVpd)
 
-    > **NOTE:** Available in 1.201.0+
+    > **NOTE:** Available since v1.201.0.
 
     ## Example Usage
 

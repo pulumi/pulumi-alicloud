@@ -43,8 +43,6 @@ import javax.annotation.Nullable;
  * import com.pulumi.Context;
  * import com.pulumi.Pulumi;
  * import com.pulumi.core.Output;
- * import com.pulumi.random.Integer;
- * import com.pulumi.random.IntegerArgs;
  * import com.pulumi.alicloud.slb.ApplicationLoadBalancer;
  * import com.pulumi.alicloud.slb.ApplicationLoadBalancerArgs;
  * import com.pulumi.alicloud.slb.Acl;
@@ -54,6 +52,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.slb.inputs.ListenerXForwardedForArgs;
  * import com.pulumi.alicloud.slb.AclEntryAttachment;
  * import com.pulumi.alicloud.slb.AclEntryAttachmentArgs;
+ * import com.pulumi.alicloud.slb.inputs.AclEntryAttachmentEntryArgs;
  * import java.util.ArrayList;
  * import java.util.Arrays;
  * import java.util.Map;
@@ -69,20 +68,15 @@ import javax.annotation.Nullable;
  *     public static void stack(Context ctx) {
  *         final var config = ctx.config();
  *         final var name = config.get("name").orElse("tf-example");
- *         var default_ = new Integer("default", IntegerArgs.builder()
- *             .min(10000)
- *             .max(99999)
- *             .build());
- * 
  *         var listener = new ApplicationLoadBalancer("listener", ApplicationLoadBalancerArgs.builder()
- *             .loadBalancerName(String.format("%s-%s", name,default_.get("result")))
+ *             .loadBalancerName(name)
  *             .internetChargeType("PayByTraffic")
  *             .addressType("internet")
  *             .instanceChargeType("PayByCLCU")
  *             .build());
  * 
  *         var listenerAcl = new Acl("listenerAcl", AclArgs.builder()
- *             .name(String.format("%s-%s", name,default_.get("result")))
+ *             .name(name)
  *             .ipVersion("ipv4")
  *             .build());
  * 
@@ -116,16 +110,17 @@ import javax.annotation.Nullable;
  *             .idleTimeout(30)
  *             .build());
  * 
- *         var first = new AclEntryAttachment("first", AclEntryAttachmentArgs.builder()
+ *         var default_ = new AclEntryAttachment("default", AclEntryAttachmentArgs.builder()
  *             .aclId(listenerAcl.id())
- *             .entry("10.10.10.0/24")
- *             .comment("first")
- *             .build());
- * 
- *         var second = new AclEntryAttachment("second", AclEntryAttachmentArgs.builder()
- *             .aclId(listenerAcl.id())
- *             .entry("168.10.10.0/24")
- *             .comment("second")
+ *             .entries(            
+ *                 AclEntryAttachmentEntryArgs.builder()
+ *                     .entry("10.10.10.0/24")
+ *                     .comment("first")
+ *                     .build(),
+ *                 AclEntryAttachmentEntryArgs.builder()
+ *                     .entry("168.10.10.0/24")
+ *                     .comment("second")
+ *                     .build())
  *             .build());
  * 
  *     }
@@ -143,7 +138,7 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:slb/listener:Listener example &lt;load_balancer_id&gt;:&lt;protocol&gt;:&lt;frontend_port&gt;
  * ```
  * 
- * **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
+ * &gt; **NOTE:** Before provider version 1.57.1, Classic Load Balancer (SLB) Load Balancer Listener can be imported using the id, e.g.
  * 
  * ```sh
  * $ pulumi import alicloud:slb/listener:Listener example &lt;load_balancer_id&gt;:&lt;frontend_port&gt;
@@ -198,6 +193,18 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<String>> caCertificateId() {
         return Codegen.optional(this.caCertificateId);
+    }
+    @Export(name="connectionDrain", refs={String.class}, tree="[0]")
+    private Output<String> connectionDrain;
+
+    public Output<String> connectionDrain() {
+        return this.connectionDrain;
+    }
+    @Export(name="connectionDrainTimeout", refs={Integer.class}, tree="[0]")
+    private Output<Integer> connectionDrainTimeout;
+
+    public Output<Integer> connectionDrainTimeout() {
+        return this.connectionDrainTimeout;
     }
     @Export(name="cookie", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> cookie;
@@ -271,6 +278,12 @@ public class Listener extends com.pulumi.resources.CustomResource {
     public Output<Optional<String>> healthCheckDomain() {
         return Codegen.optional(this.healthCheckDomain);
     }
+    @Export(name="healthCheckExp", refs={String.class}, tree="[0]")
+    private Output<String> healthCheckExp;
+
+    public Output<String> healthCheckExp() {
+        return this.healthCheckExp;
+    }
     @Export(name="healthCheckHttpCode", refs={String.class}, tree="[0]")
     private Output<String> healthCheckHttpCode;
 
@@ -288,6 +301,12 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     public Output<String> healthCheckMethod() {
         return this.healthCheckMethod;
+    }
+    @Export(name="healthCheckReq", refs={String.class}, tree="[0]")
+    private Output<String> healthCheckReq;
+
+    public Output<String> healthCheckReq() {
+        return this.healthCheckReq;
     }
     @Export(name="healthCheckTimeout", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> healthCheckTimeout;
@@ -401,6 +420,12 @@ public class Listener extends com.pulumi.resources.CustomResource {
 
     public Output<Optional<String>> stickySessionType() {
         return Codegen.optional(this.stickySessionType);
+    }
+    @Export(name="synProxy", refs={String.class}, tree="[0]")
+    private Output<String> synProxy;
+
+    public Output<String> synProxy() {
+        return this.synProxy;
     }
     @Export(name="tlsCipherPolicy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> tlsCipherPolicy;

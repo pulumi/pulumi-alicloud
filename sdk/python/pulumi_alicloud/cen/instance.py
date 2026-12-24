@@ -30,8 +30,8 @@ class InstanceArgs:
 
         :param pulumi.Input[_builtins.str] cen_instance_name: The name of the CEN instance.
         :param pulumi.Input[_builtins.str] description: The description of the CEN instance.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
-        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.246.0. New field `cen_instance_name` instead.
+        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the CEN instance.
                
@@ -82,7 +82,7 @@ class InstanceArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+        . Field `name` has been deprecated from provider version 1.246.0. New field `cen_instance_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -94,7 +94,7 @@ class InstanceArgs:
     @pulumi.getter(name="protectionLevel")
     def protection_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         """
         return pulumi.get(self, "protection_level")
 
@@ -144,12 +144,12 @@ class _InstanceState:
         Input properties used for looking up and filtering Instance resources.
 
         :param pulumi.Input[_builtins.str] cen_instance_name: The name of the CEN instance.
-        :param pulumi.Input[_builtins.str] create_time: The time when the CEN instance was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the CEN instance was created.
         :param pulumi.Input[_builtins.str] description: The description of the CEN instance.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
-        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.246.0. New field `cen_instance_name` instead.
+        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the CEN instance.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -190,7 +190,7 @@ class _InstanceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the CEN instance was created.
+        (String) The time when the CEN instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -215,7 +215,7 @@ class _InstanceState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+        . Field `name` has been deprecated from provider version 1.246.0. New field `cen_instance_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -227,7 +227,7 @@ class _InstanceState:
     @pulumi.getter(name="protectionLevel")
     def protection_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         """
         return pulumi.get(self, "protection_level")
 
@@ -251,7 +251,7 @@ class _InstanceState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+        (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
         """
         return pulumi.get(self, "status")
 
@@ -326,8 +326,8 @@ class Instance(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_instance_name: The name of the CEN instance.
         :param pulumi.Input[_builtins.str] description: The description of the CEN instance.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
-        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.246.0. New field `cen_instance_name` instead.
+        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the CEN instance.
                
@@ -438,12 +438,12 @@ class Instance(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cen_instance_name: The name of the CEN instance.
-        :param pulumi.Input[_builtins.str] create_time: The time when the CEN instance was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the CEN instance was created.
         :param pulumi.Input[_builtins.str] description: The description of the CEN instance.
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
-        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.246.0. New field `cen_instance_name` instead.
+        :param pulumi.Input[_builtins.str] protection_level: The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
-        :param pulumi.Input[_builtins.str] status: The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of the CEN instance.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
@@ -496,7 +496,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the CEN instance was created.
+        (String) The time when the CEN instance was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -513,7 +513,7 @@ class Instance(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+        . Field `name` has been deprecated from provider version 1.246.0. New field `cen_instance_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -521,7 +521,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter(name="protectionLevel")
     def protection_level(self) -> pulumi.Output[_builtins.str]:
         """
-        The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+        The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
         """
         return pulumi.get(self, "protection_level")
 
@@ -537,7 +537,7 @@ class Instance(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+        (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
         """
         return pulumi.get(self, "status")
 

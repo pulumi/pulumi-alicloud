@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCheckItemConfigsResult {
     /**
-     * @return A list of Check Item Config Entries. Each element contains the following attributes:
+     * @return A list of Check Item Config Entries.
      * 
      */
     private List<GetCheckItemConfigsConfig> configs;
@@ -26,7 +26,7 @@ public final class GetCheckItemConfigsResult {
      */
     private String id;
     /**
-     * @return A list of Check Item Config IDs.
+     * @return (List) A list of Check Item Config IDs.
      * 
      */
     private List<String> ids;
@@ -38,7 +38,7 @@ public final class GetCheckItemConfigsResult {
 
     private GetCheckItemConfigsResult() {}
     /**
-     * @return A list of Check Item Config Entries. Each element contains the following attributes:
+     * @return A list of Check Item Config Entries.
      * 
      */
     public List<GetCheckItemConfigsConfig> configs() {
@@ -52,7 +52,7 @@ public final class GetCheckItemConfigsResult {
         return this.id;
     }
     /**
-     * @return A list of Check Item Config IDs.
+     * @return (List) A list of Check Item Config IDs.
      * 
      */
     public List<String> ids() {

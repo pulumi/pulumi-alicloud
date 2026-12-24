@@ -14,20 +14,23 @@ namespace Pulumi.AliCloud.CloudConnect.Outputs
     public sealed class GetNetworksNetworkResult
     {
         /// <summary>
-        /// CidrBlock of the CCN instance.
+        /// (String) CidrBlock of the CCN instance.
         /// </summary>
         public readonly string CidrBlock;
+        /// <summary>
+        /// (String) The description of the CCN instance.
+        /// </summary>
         public readonly string Description;
         /// <summary>
-        /// ID of the CCN instance.
+        /// (String) ID of the CCN instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// IsDefault of the CCN instance.
+        /// (Bool) IsDefault of the CCN instance.
         /// </summary>
         public readonly bool IsDefault;
         /// <summary>
-        /// Name of the CCN instance.
+        /// (String) Name of the CCN instance.
         /// </summary>
         public readonly string Name;
 

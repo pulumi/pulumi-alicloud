@@ -13,7 +13,7 @@ import (
 
 // Provides a collection of ECI Image Cache to the specified filters.
 //
-// > **NOTE:** Available in 1.90.0+.
+// > **NOTE:** Available since v1.90.0.
 //
 // ## Example Usage
 //
@@ -28,18 +28,18 @@ import (
 // )
 //
 //	func main() {
-//	   pulumi.Run(func(ctx *pulumi.Context) error {
-//	       example, err := eci.GetImageCaches(ctx, &eci.GetImageCachesArgs{
-//	           Ids: []string{
-//	               "imc-bp1ef0dyp7ldhb1d****",
-//	           },
-//	       }, nil)
-//	       if err != nil {
-//	           return err
-//	       }
-//	       ctx.Export("imageCache", example.Caches[0].Id)
-//	       return nil
-//	   })
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			example, err := eci.GetImageCaches(ctx, &eci.GetImageCachesArgs{
+//				Ids: []string{
+//					"imc-bp1ef0dyp7ldhb1d****",
+//				},
+//			}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("imageCache", example.Caches[0].Id)
+//			return nil
+//		})
 //	}
 //
 // ```
@@ -67,28 +67,28 @@ type GetImageCachesArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The id of snapshot.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The status of ECI Image Cache.
+	// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getImageCaches.
 type GetImageCachesResult struct {
-	// A list of caches. Each element contains the following attributes:
+	// A list of caches.
 	Caches []GetImageCachesCache `pulumi:"caches"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list ids of ECI Image Cache.
+	// (List) A list ids of ECI Image Cache.
 	Ids   []string `pulumi:"ids"`
 	Image *string  `pulumi:"image"`
-	// The name of the ECI Image Cache.
+	// (String) The name of the ECI Image Cache.
 	ImageCacheName *string `pulumi:"imageCacheName"`
 	NameRegex      *string `pulumi:"nameRegex"`
-	// A list of ECI Image Cache names.
+	// (List) A list of ECI Image Cache names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The id of snapshot.
+	// (String) The id of snapshot.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// The status of ECI Image Cache.
+	// (String) The status of ECI Image Cache.
 	Status *string `pulumi:"status"`
 }
 
@@ -111,7 +111,7 @@ type GetImageCachesOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The id of snapshot.
 	SnapshotId pulumi.StringPtrInput `pulumi:"snapshotId"`
-	// The status of ECI Image Cache.
+	// The status of ECI Image Cache. Valid values: `Creating`, `Failed`, `Preparing`, `Ready`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -134,7 +134,7 @@ func (o GetImageCachesResultOutput) ToGetImageCachesResultOutputWithContext(ctx 
 	return o
 }
 
-// A list of caches. Each element contains the following attributes:
+// A list of caches.
 func (o GetImageCachesResultOutput) Caches() GetImageCachesCacheArrayOutput {
 	return o.ApplyT(func(v GetImageCachesResult) []GetImageCachesCache { return v.Caches }).(GetImageCachesCacheArrayOutput)
 }
@@ -144,7 +144,7 @@ func (o GetImageCachesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetImageCachesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list ids of ECI Image Cache.
+// (List) A list ids of ECI Image Cache.
 func (o GetImageCachesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetImageCachesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -153,7 +153,7 @@ func (o GetImageCachesResultOutput) Image() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImageCachesResult) *string { return v.Image }).(pulumi.StringPtrOutput)
 }
 
-// The name of the ECI Image Cache.
+// (String) The name of the ECI Image Cache.
 func (o GetImageCachesResultOutput) ImageCacheName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImageCachesResult) *string { return v.ImageCacheName }).(pulumi.StringPtrOutput)
 }
@@ -162,7 +162,7 @@ func (o GetImageCachesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImageCachesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ECI Image Cache names.
+// (List) A list of ECI Image Cache names.
 func (o GetImageCachesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetImageCachesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -171,12 +171,12 @@ func (o GetImageCachesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImageCachesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The id of snapshot.
+// (String) The id of snapshot.
 func (o GetImageCachesResultOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImageCachesResult) *string { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// The status of ECI Image Cache.
+// (String) The status of ECI Image Cache.
 func (o GetImageCachesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetImageCachesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

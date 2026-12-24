@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class RouteEnvironmentInfo
     {
         /// <summary>
-        /// The alias of the environment name.
+        /// (String) The alias of the environment name.
         /// </summary>
         public readonly string? Alias;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.RouteEnvironmentInfoGatewayInfo> GatewayInfos;
         /// <summary>
-        /// The name of the second-level domain name.
+        /// (String) The name of the second-level domain name.
         /// </summary>
         public readonly string? Name;
         /// <summary>

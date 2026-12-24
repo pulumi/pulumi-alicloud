@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.ServiceMesh
         /// <summary>
         /// This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.191.0+.
+        /// &gt; **NOTE:** Available since v1.191.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -59,7 +59,7 @@ namespace Pulumi.AliCloud.ServiceMesh
         /// <summary>
         /// This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.191.0+.
+        /// &gt; **NOTE:** Available since v1.191.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.ServiceMesh
         /// <summary>
         /// This data source provides the Service Mesh Extension Providers of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.191.0+.
+        /// &gt; **NOTE:** Available since v1.191.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -247,20 +247,20 @@ namespace Pulumi.AliCloud.ServiceMesh
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Extension Provider names.
+        /// (List) A list of Extension Provider names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Service Mesh Extension Providers. Each element contains the following attributes:
+        /// A list of Service Mesh Extension Providers.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetExtensionProvidersProviderResult> Providers;
         /// <summary>
-        /// The ID of the Service Mesh.
+        /// (String) The ID of the Service Mesh.
         /// </summary>
         public readonly string ServiceMeshId;
         /// <summary>
-        /// The type of the Service Mesh Extension Provider.
+        /// (String) The type of the Service Mesh Extension Provider.
         /// </summary>
         public readonly string Type;
 

@@ -35,7 +35,9 @@ class AccessManagementArgs:
         :param pulumi.Input[_builtins.str] principal_type: The type of the CloudSSO identity. Valid values: `User`, `Group`.
         :param pulumi.Input[_builtins.str] target_id: The ID of the task object.
         :param pulumi.Input[_builtins.str] target_type: The type of the task object. Valid values: `RD-Account`.
-        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+               
+               > **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         """
         pulumi.set(__self__, "access_configuration_id", access_configuration_id)
         pulumi.set(__self__, "directory_id", directory_id)
@@ -122,7 +124,9 @@ class AccessManagementArgs:
     @pulumi.getter(name="deprovisionStrategy")
     def deprovision_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+
+        > **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         """
         return pulumi.get(self, "deprovision_strategy")
 
@@ -146,8 +150,10 @@ class _AccessManagementState:
         Input properties used for looking up and filtering AccessManagement resources.
 
         :param pulumi.Input[_builtins.str] access_configuration_id: The ID of the access configuration.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.254.0) The time when the access permissions were assigned.
-        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.254.0) The time when the access permissions were assigned.
+        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+               
+               > **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
         :param pulumi.Input[_builtins.str] principal_id: The ID of the CloudSSO identity.
         :param pulumi.Input[_builtins.str] principal_type: The type of the CloudSSO identity. Valid values: `User`, `Group`.
@@ -187,7 +193,7 @@ class _AccessManagementState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.254.0) The time when the access permissions were assigned.
+        (String, Available since v1.254.0) The time when the access permissions were assigned.
         """
         return pulumi.get(self, "create_time")
 
@@ -199,7 +205,9 @@ class _AccessManagementState:
     @pulumi.getter(name="deprovisionStrategy")
     def deprovision_strategy(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+
+        > **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         """
         return pulumi.get(self, "deprovision_strategy")
 
@@ -353,7 +361,9 @@ class AccessManagement(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_configuration_id: The ID of the access configuration.
-        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+               
+               > **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
         :param pulumi.Input[_builtins.str] principal_id: The ID of the CloudSSO identity.
         :param pulumi.Input[_builtins.str] principal_type: The type of the CloudSSO identity. Valid values: `User`, `Group`.
@@ -511,8 +521,10 @@ class AccessManagement(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] access_configuration_id: The ID of the access configuration.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.254.0) The time when the access permissions were assigned.
-        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.254.0) The time when the access permissions were assigned.
+        :param pulumi.Input[_builtins.str] deprovision_strategy: Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+               
+               > **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         :param pulumi.Input[_builtins.str] directory_id: The ID of the Directory.
         :param pulumi.Input[_builtins.str] principal_id: The ID of the CloudSSO identity.
         :param pulumi.Input[_builtins.str] principal_type: The type of the CloudSSO identity. Valid values: `User`, `Group`.
@@ -567,7 +579,7 @@ class AccessManagement(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.254.0) The time when the access permissions were assigned.
+        (String, Available since v1.254.0) The time when the access permissions were assigned.
         """
         return pulumi.get(self, "create_time")
 
@@ -575,7 +587,9 @@ class AccessManagement(pulumi.CustomResource):
     @pulumi.getter(name="deprovisionStrategy")
     def deprovision_strategy(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`. **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
+        Specifies whether to de-provision the access configuration when you remove the access permissions from the CloudSSO identity. Valid values: `DeprovisionForLastAccessAssignmentOnAccount` and `None`. Default Value: `DeprovisionForLastAccessAssignmentOnAccount`.
+
+        > **NOTE:** When `deprovision_strategy` is `DeprovisionForLastAccessAssignmentOnAccount`, and the access assignment to be deleted is the last access assignment for the same account and the same AC, this option is used for the undeployment operation.
         """
         return pulumi.get(self, "deprovision_strategy")
 

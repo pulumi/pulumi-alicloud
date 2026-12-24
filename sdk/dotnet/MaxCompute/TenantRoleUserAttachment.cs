@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Output<string> AccountId { get; private set; } = null!;
 
         /// <summary>
-        /// Tenant role. By default, admin and SuperAdministrator are available. You can add more roles in the console.
+        /// Tenant role. By default, admin and `SuperAdministrator` are available. You can add more roles in the console.
         /// </summary>
         [Output("tenantRole")]
         public Output<string> TenantRole { get; private set; } = null!;
@@ -139,7 +139,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// Tenant role. By default, admin and SuperAdministrator are available. You can add more roles in the console.
+        /// Tenant role. By default, admin and `SuperAdministrator` are available. You can add more roles in the console.
         /// </summary>
         [Input("tenantRole")]
         public Input<string>? TenantRole { get; set; }
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.MaxCompute
         public Input<string>? AccountId { get; set; }
 
         /// <summary>
-        /// Tenant role. By default, admin and SuperAdministrator are available. You can add more roles in the console.
+        /// Tenant role. By default, admin and `SuperAdministrator` are available. You can add more roles in the console.
         /// </summary>
         [Input("tenantRole")]
         public Input<string>? TenantRole { get; set; }

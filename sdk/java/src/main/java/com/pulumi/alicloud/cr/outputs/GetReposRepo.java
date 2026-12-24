@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetReposRepo {
     /**
-     * @return A list of repository domain:
+     * @return A list of repository domain.
      * 
      */
     private List<GetReposRepoDomainList> domainLists;
     /**
-     * @return Name of container registry namespace.
+     * @return (String) Name of container registry namespace.
      * 
      */
     private String name;
@@ -29,31 +29,31 @@ public final class GetReposRepo {
      */
     private String namespace;
     /**
-     * @return `PUBLIC` or `PRIVATE`, repository&#39;s visibility.
+     * @return (String) `PUBLIC` or `PRIVATE`, repository&#39;s visibility.
      * 
      */
     private String repoType;
     /**
-     * @return The repository general information.
+     * @return (String) The repository general information.
      * 
      */
     private String summary;
     /**
-     * @return A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+     * @return A list of image tags belong to this repository. Each contains several attributes.
      * 
      */
     private List<GetReposRepoTag> tags;
 
     private GetReposRepo() {}
     /**
-     * @return A list of repository domain:
+     * @return A list of repository domain.
      * 
      */
     public List<GetReposRepoDomainList> domainLists() {
         return this.domainLists;
     }
     /**
-     * @return Name of container registry namespace.
+     * @return (String) Name of container registry namespace.
      * 
      */
     public String name() {
@@ -67,21 +67,21 @@ public final class GetReposRepo {
         return this.namespace;
     }
     /**
-     * @return `PUBLIC` or `PRIVATE`, repository&#39;s visibility.
+     * @return (String) `PUBLIC` or `PRIVATE`, repository&#39;s visibility.
      * 
      */
     public String repoType() {
         return this.repoType;
     }
     /**
-     * @return The repository general information.
+     * @return (String) The repository general information.
      * 
      */
     public String summary() {
         return this.summary;
     }
     /**
-     * @return A list of image tags belong to this repository. Each contains several attributes, see `Block Tag`.
+     * @return A list of image tags belong to this repository. Each contains several attributes.
      * 
      */
     public List<GetReposRepoTag> tags() {

@@ -177,7 +177,7 @@ export class DiAlarmRule extends pulumi.CustomResource {
 
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Resource attribute field representing resource level ID
+     * (Int) Resource attribute field representing resource level ID
      */
     declare public /*out*/ readonly diAlarmRuleId: pulumi.Output<number>;
     /**
@@ -190,10 +190,10 @@ export class DiAlarmRule extends pulumi.CustomResource {
     declare public readonly diJobId: pulumi.Output<number>;
     declare public readonly enabled: pulumi.Output<boolean | undefined>;
     /**
-     * Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      */
     declare public readonly metricType: pulumi.Output<string>;
     /**
@@ -263,7 +263,7 @@ export class DiAlarmRule extends pulumi.CustomResource {
 export interface DiAlarmRuleState {
     description?: pulumi.Input<string | undefined>;
     /**
-     * Resource attribute field representing resource level ID
+     * (Int) Resource attribute field representing resource level ID
      */
     diAlarmRuleId?: pulumi.Input<number | undefined>;
     /**
@@ -276,10 +276,10 @@ export interface DiAlarmRuleState {
     diJobId?: pulumi.Input<number | undefined>;
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      */
     metricType?: pulumi.Input<string | undefined>;
     /**
@@ -307,10 +307,10 @@ export interface DiAlarmRuleArgs {
     diJobId: pulumi.Input<number>;
     enabled?: pulumi.Input<boolean | undefined>;
     /**
-     * Alarm indicator type. Optional enumerated values:
-     * - Heartbeat (task status alarm)
-     * - FailoverCount(failover times alarm)
-     * - Delay (task Delay alarm)
+     * Alarm indicator type. Supported values:
+     * - `Heartbeat`: Task status alarm.
+     * - `FailoverCount`: Failover times alarm.
+     * - `Delay`: Task delay alarm.
      */
     metricType: pulumi.Input<string>;
     /**

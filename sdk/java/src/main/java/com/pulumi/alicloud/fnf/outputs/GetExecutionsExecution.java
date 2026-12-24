@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetExecutionsExecution {
     /**
-     * @return The name of the execution.
+     * @return (String) The name of the execution.
      * 
      */
     private String executionName;
@@ -21,39 +21,39 @@ public final class GetExecutionsExecution {
      */
     private String flowName;
     /**
-     * @return The ID of the Execution. The value formats as `&lt;flow_name&gt;:&lt;execution_name&gt;`.
+     * @return (String) The ID of the Execution. The value formats as `&lt;flow_name&gt;:&lt;execution_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The Input information for this execution.
+     * @return (String) The Input information for this execution.
      * 
      */
     private String input;
     /**
-     * @return The output of the execution.
+     * @return (String) The output of the execution.
      * 
      */
     private String output;
     /**
-     * @return The started time of the execution.
+     * @return (String) The started time of the execution.
      * 
      */
     private String startedTime;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
      * 
      */
     private String status;
     /**
-     * @return The stopped time of the execution.
+     * @return (String) The stopped time of the execution.
      * 
      */
     private String stoppedTime;
 
     private GetExecutionsExecution() {}
     /**
-     * @return The name of the execution.
+     * @return (String) The name of the execution.
      * 
      */
     public String executionName() {
@@ -67,42 +67,42 @@ public final class GetExecutionsExecution {
         return this.flowName;
     }
     /**
-     * @return The ID of the Execution. The value formats as `&lt;flow_name&gt;:&lt;execution_name&gt;`.
+     * @return (String) The ID of the Execution. The value formats as `&lt;flow_name&gt;:&lt;execution_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Input information for this execution.
+     * @return (String) The Input information for this execution.
      * 
      */
     public String input() {
         return this.input;
     }
     /**
-     * @return The output of the execution.
+     * @return (String) The output of the execution.
      * 
      */
     public String output() {
         return this.output;
     }
     /**
-     * @return The started time of the execution.
+     * @return (String) The started time of the execution.
      * 
      */
     public String startedTime() {
         return this.startedTime;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Running`, `Stopped`, `Succeeded`, `Failed`, `TimedOut`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The stopped time of the execution.
+     * @return (String) The stopped time of the execution.
      * 
      */
     public String stoppedTime() {

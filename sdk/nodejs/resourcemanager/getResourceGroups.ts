@@ -58,7 +58,9 @@ export interface GetResourceGroupsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+     * The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+     *
+     * > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
      */
     status?: string;
 }
@@ -69,7 +71,7 @@ export interface GetResourceGroupsArgs {
 export interface GetResourceGroupsResult {
     readonly enableDetails?: boolean;
     /**
-     * A list of resource groups. Each element contains the following attributes:
+     * A list of resource groups.
      */
     readonly groups: outputs.resourcemanager.GetResourceGroupsGroup[];
     /**
@@ -82,12 +84,12 @@ export interface GetResourceGroupsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of resource group identifiers.
+     * (List) A list of resource group identifiers.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the regional resource group.
+     * (String) The status of the regional resource group.
      */
     readonly status?: string;
 }
@@ -143,7 +145,9 @@ export interface GetResourceGroupsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+     * The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+     *
+     * > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
 }

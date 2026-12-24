@@ -70,7 +70,7 @@ class EipAddressArgs:
         :param pulumi.Input[_builtins.str] high_definition_monitor_log_status: The status of fine-grained monitoring. Valid values:
                - `ON`
                - `OFF`
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.126.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid values:
                - `PayByBandwidth` (default): pay-by-bandwidth.
                - `PayByTraffic`: pay-by-data-transfer.
@@ -79,7 +79,7 @@ class EipAddressArgs:
                
                When `payment_type` is set to `PayAsYouGo`, set `internet_charge_type` to `PayByBandwidth` or `PayByTraffic`.
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the EIP. Supports a maximum of 50 EIPs.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
                - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
                
@@ -100,9 +100,9 @@ class EipAddressArgs:
                - `NAT` (default): NAT mode
                - `MULTI_BINDED`: multi-EIP-to-ENI mode
                - `BINDED`: cut-network interface controller mode
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
-        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid values:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.126.0. New field `address_name` instead.
+        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. This parameter conflicts with `instance_charge_type`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
                - `Subscription`: subscription
                - `PayAsYouGo` (default): pay-as-you-go
                
@@ -298,7 +298,7 @@ class EipAddressArgs:
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        . Field `instance_charge_type` has been deprecated from provider version 1.126.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -340,7 +340,7 @@ class EipAddressArgs:
     @pulumi.getter
     def isp(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The line type. Valid values:
+        The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
         - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
 
@@ -406,7 +406,7 @@ class EipAddressArgs:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+        . Field `name` has been deprecated from provider version 1.126.0. New field `address_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -418,7 +418,7 @@ class EipAddressArgs:
     @pulumi.getter
     def netmode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type. By default, this value is set to `public`, which specifies the public network type.
+        The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
         """
         return pulumi.get(self, "netmode")
 
@@ -430,7 +430,7 @@ class EipAddressArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the EIP. Valid values:
+        The billing method of the EIP. This parameter conflicts with `instance_charge_type`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         - `Subscription`: subscription
         - `PayAsYouGo` (default): pay-as-you-go
 
@@ -584,7 +584,7 @@ class _EipAddressState:
                - When `payment_type` is set to `Subscription`, valid values for `bandwidth` are `1` to `1000`.
                
                Default value: `5` Mbit /s.
-        :param pulumi.Input[_builtins.str] create_time: The time when the EIP was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the EIP was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable deletion protection. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the EIP.
                
@@ -594,7 +594,7 @@ class _EipAddressState:
         :param pulumi.Input[_builtins.str] high_definition_monitor_log_status: The status of fine-grained monitoring. Valid values:
                - `ON`
                - `OFF`
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.126.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid values:
                - `PayByBandwidth` (default): pay-by-bandwidth.
                - `PayByTraffic`: pay-by-data-transfer.
@@ -603,7 +603,7 @@ class _EipAddressState:
                
                When `payment_type` is set to `PayAsYouGo`, set `internet_charge_type` to `PayByBandwidth` or `PayByTraffic`.
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the EIP. Supports a maximum of 50 EIPs.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
                - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
                
@@ -624,9 +624,9 @@ class _EipAddressState:
                - `NAT` (default): NAT mode
                - `MULTI_BINDED`: multi-EIP-to-ENI mode
                - `BINDED`: cut-network interface controller mode
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
-        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid values:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.126.0. New field `address_name` instead.
+        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. This parameter conflicts with `instance_charge_type`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
                - `Subscription`: subscription
                - `PayAsYouGo` (default): pay-as-you-go
                
@@ -644,7 +644,7 @@ class _EipAddressState:
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_protection_types: Security protection level.
                - When the return is empty, the basic DDoS protection is specified.
                - When `antidos_enhanced` is returned, it indicates DDoS protection (enhanced version).
-        :param pulumi.Input[_builtins.str] status: The state of the EIP.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the EIP.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] zone: The zone of the EIP. When the service type of the IP address pool specified by `PublicIpAddressPoolId` is CloudBox, the default value is the zone of the IP address pool. For more information, see [ListPublicIpAddressPools](https://www.alibabacloud.com/help/en/doc-detail/429433.html).
                
@@ -784,7 +784,7 @@ class _EipAddressState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the EIP was created.
+        (String) The time when the EIP was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -839,7 +839,7 @@ class _EipAddressState:
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        . Field `instance_charge_type` has been deprecated from provider version 1.126.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -881,7 +881,7 @@ class _EipAddressState:
     @pulumi.getter
     def isp(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The line type. Valid values:
+        The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
         - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
 
@@ -947,7 +947,7 @@ class _EipAddressState:
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.""")
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+        . Field `name` has been deprecated from provider version 1.126.0. New field `address_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -959,7 +959,7 @@ class _EipAddressState:
     @pulumi.getter
     def netmode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The network type. By default, this value is set to `public`, which specifies the public network type.
+        The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
         """
         return pulumi.get(self, "netmode")
 
@@ -971,7 +971,7 @@ class _EipAddressState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of the EIP. Valid values:
+        The billing method of the EIP. This parameter conflicts with `instance_charge_type`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         - `Subscription`: subscription
         - `PayAsYouGo` (default): pay-as-you-go
 
@@ -1055,7 +1055,7 @@ class _EipAddressState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the EIP.
+        (String) The state of the EIP.
         """
         return pulumi.get(self, "status")
 
@@ -1200,7 +1200,7 @@ class EipAddress(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] high_definition_monitor_log_status: The status of fine-grained monitoring. Valid values:
                - `ON`
                - `OFF`
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.126.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid values:
                - `PayByBandwidth` (default): pay-by-bandwidth.
                - `PayByTraffic`: pay-by-data-transfer.
@@ -1209,7 +1209,7 @@ class EipAddress(pulumi.CustomResource):
                
                When `payment_type` is set to `PayAsYouGo`, set `internet_charge_type` to `PayByBandwidth` or `PayByTraffic`.
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the EIP. Supports a maximum of 50 EIPs.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
                - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
                
@@ -1230,9 +1230,9 @@ class EipAddress(pulumi.CustomResource):
                - `NAT` (default): NAT mode
                - `MULTI_BINDED`: multi-EIP-to-ENI mode
                - `BINDED`: cut-network interface controller mode
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
-        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid values:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.126.0. New field `address_name` instead.
+        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. This parameter conflicts with `instance_charge_type`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
                - `Subscription`: subscription
                - `PayAsYouGo` (default): pay-as-you-go
                
@@ -1448,7 +1448,7 @@ class EipAddress(pulumi.CustomResource):
                - When `payment_type` is set to `Subscription`, valid values for `bandwidth` are `1` to `1000`.
                
                Default value: `5` Mbit /s.
-        :param pulumi.Input[_builtins.str] create_time: The time when the EIP was created.
+        :param pulumi.Input[_builtins.str] create_time: (String) The time when the EIP was created.
         :param pulumi.Input[_builtins.bool] deletion_protection: Specifies whether to enable deletion protection. Valid values:
         :param pulumi.Input[_builtins.str] description: The description of the EIP.
                
@@ -1458,7 +1458,7 @@ class EipAddress(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] high_definition_monitor_log_status: The status of fine-grained monitoring. Valid values:
                - `ON`
                - `OFF`
-        :param pulumi.Input[_builtins.str] instance_charge_type: . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        :param pulumi.Input[_builtins.str] instance_charge_type: . Field `instance_charge_type` has been deprecated from provider version 1.126.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         :param pulumi.Input[_builtins.str] internet_charge_type: The metering method of the EIP. Valid values:
                - `PayByBandwidth` (default): pay-by-bandwidth.
                - `PayByTraffic`: pay-by-data-transfer.
@@ -1467,7 +1467,7 @@ class EipAddress(pulumi.CustomResource):
                
                When `payment_type` is set to `PayAsYouGo`, set `internet_charge_type` to `PayByBandwidth` or `PayByTraffic`.
         :param pulumi.Input[_builtins.str] ip_address: The IP address of the EIP. Supports a maximum of 50 EIPs.
-        :param pulumi.Input[_builtins.str] isp: The line type. Valid values:
+        :param pulumi.Input[_builtins.str] isp: The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
                - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
                - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
                
@@ -1488,9 +1488,9 @@ class EipAddress(pulumi.CustomResource):
                - `NAT` (default): NAT mode
                - `MULTI_BINDED`: multi-EIP-to-ENI mode
                - `BINDED`: cut-network interface controller mode
-        :param pulumi.Input[_builtins.str] name: . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
-        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type.
-        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. Valid values:
+        :param pulumi.Input[_builtins.str] name: . Field `name` has been deprecated from provider version 1.126.0. New field `address_name` instead.
+        :param pulumi.Input[_builtins.str] netmode: The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
+        :param pulumi.Input[_builtins.str] payment_type: The billing method of the EIP. This parameter conflicts with `instance_charge_type`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
                - `Subscription`: subscription
                - `PayAsYouGo` (default): pay-as-you-go
                
@@ -1508,7 +1508,7 @@ class EipAddress(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_protection_types: Security protection level.
                - When the return is empty, the basic DDoS protection is specified.
                - When `antidos_enhanced` is returned, it indicates DDoS protection (enhanced version).
-        :param pulumi.Input[_builtins.str] status: The state of the EIP.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the EIP.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] zone: The zone of the EIP. When the service type of the IP address pool specified by `PublicIpAddressPoolId` is CloudBox, the default value is the zone of the IP address pool. For more information, see [ListPublicIpAddressPools](https://www.alibabacloud.com/help/en/doc-detail/429433.html).
                
@@ -1660,7 +1660,7 @@ class EipAddress(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the EIP was created.
+        (String) The time when the EIP was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1699,7 +1699,7 @@ class EipAddress(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'instance_charge_type' has been deprecated since provider version 1.126.0. New field 'payment_type' instead.""")
     def instance_charge_type(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'instance_charge_type' has been deprecated from provider version 1.126.0. New field 'payment_type' instead.
+        . Field `instance_charge_type` has been deprecated from provider version 1.126.0. New field `payment_type` instead. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -1729,7 +1729,7 @@ class EipAddress(pulumi.CustomResource):
     @pulumi.getter
     def isp(self) -> pulumi.Output[_builtins.str]:
         """
-        The line type. Valid values:
+        The line type. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`, `BGP_International`.
         - `BGP` (default): BGP (Multi-ISP) line The BGP (Multi-ISP) line is supported in all regions.
         - `BGP_PRO`: BGP (Multi-ISP) Pro line The BGP (Multi-ISP) Pro line is supported in the China (Hong Kong), Singapore, Malaysia (Kuala Lumpur), Philippines (Manila), Indonesia (Jakarta), and Thailand (Bangkok) regions.
 
@@ -1779,7 +1779,7 @@ class EipAddress(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'name' has been deprecated since provider version 1.126.0. New field 'address_name' instead.""")
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'name' has been deprecated from provider version 1.126.0. New field 'address_name' instead.
+        . Field `name` has been deprecated from provider version 1.126.0. New field `address_name` instead.
         """
         return pulumi.get(self, "name")
 
@@ -1787,7 +1787,7 @@ class EipAddress(pulumi.CustomResource):
     @pulumi.getter
     def netmode(self) -> pulumi.Output[_builtins.str]:
         """
-        The network type. By default, this value is set to `public`, which specifies the public network type.
+        The network type. By default, this value is set to `public`, which specifies the public network type. Valid values: `public`.
         """
         return pulumi.get(self, "netmode")
 
@@ -1795,7 +1795,7 @@ class EipAddress(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The billing method of the EIP. Valid values:
+        The billing method of the EIP. This parameter conflicts with `instance_charge_type`. Valid values: `Subscription`, `PayAsYouGo`, `PrePaid`, `PostPaid`.
         - `Subscription`: subscription
         - `PayAsYouGo` (default): pay-as-you-go
 
@@ -1855,7 +1855,7 @@ class EipAddress(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the EIP.
+        (String) The state of the EIP.
         """
         return pulumi.get(self, "status")
 

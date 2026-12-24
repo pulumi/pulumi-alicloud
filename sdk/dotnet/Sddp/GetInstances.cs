@@ -137,7 +137,7 @@ namespace Pulumi.AliCloud.Sddp
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Sddp Instances. Each element contains the following attributes:
+        /// A list of Sddp Instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? OutputFile;

@@ -16,27 +16,27 @@ import java.util.Objects;
 @CustomType
 public final class GetServerGroupsGroup {
     /**
-     * @return The configuration of health checks. **Note:** `healthCheckConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of health checks.
      * 
      */
     private List<GetServerGroupsGroupHealthCheckConfig> healthCheckConfigs;
     /**
-     * @return The ID of the Server Group.
+     * @return (String) The ID of the Server Group.
      * 
      */
     private String id;
     /**
-     * @return The backend protocol.
+     * @return (String) The backend protocol.
      * 
      */
     private String protocol;
     /**
-     * @return The scheduling algorithm.
+     * @return (String) The scheduling algorithm.
      * 
      */
     private String scheduler;
     /**
-     * @return The ID of the Server Group.
+     * @return (String) The ID of the Server Group.
      * 
      */
     private String serverGroupId;
@@ -46,7 +46,7 @@ public final class GetServerGroupsGroup {
      */
     private String serverGroupName;
     /**
-     * @return The backend server. **Note:** `servers` takes effect only if `enableDetails` is set to `true`.
+     * @return The backend server.
      * 
      */
     private List<GetServerGroupsGroupServer> servers;
@@ -56,7 +56,7 @@ public final class GetServerGroupsGroup {
      */
     private String status;
     /**
-     * @return The configuration of the sticky session. **Note:** `stickySessionConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the sticky session.
      * 
      */
     private List<GetServerGroupsGroupStickySessionConfig> stickySessionConfigs;
@@ -73,35 +73,35 @@ public final class GetServerGroupsGroup {
 
     private GetServerGroupsGroup() {}
     /**
-     * @return The configuration of health checks. **Note:** `healthCheckConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of health checks.
      * 
      */
     public List<GetServerGroupsGroupHealthCheckConfig> healthCheckConfigs() {
         return this.healthCheckConfigs;
     }
     /**
-     * @return The ID of the Server Group.
+     * @return (String) The ID of the Server Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The backend protocol.
+     * @return (String) The backend protocol.
      * 
      */
     public String protocol() {
         return this.protocol;
     }
     /**
-     * @return The scheduling algorithm.
+     * @return (String) The scheduling algorithm.
      * 
      */
     public String scheduler() {
         return this.scheduler;
     }
     /**
-     * @return The ID of the Server Group.
+     * @return (String) The ID of the Server Group.
      * 
      */
     public String serverGroupId() {
@@ -115,7 +115,7 @@ public final class GetServerGroupsGroup {
         return this.serverGroupName;
     }
     /**
-     * @return The backend server. **Note:** `servers` takes effect only if `enableDetails` is set to `true`.
+     * @return The backend server.
      * 
      */
     public List<GetServerGroupsGroupServer> servers() {
@@ -129,7 +129,7 @@ public final class GetServerGroupsGroup {
         return this.status;
     }
     /**
-     * @return The configuration of the sticky session. **Note:** `stickySessionConfig` takes effect only if `enableDetails` is set to `true`.
+     * @return The configuration of the sticky session.
      * 
      */
     public List<GetServerGroupsGroupStickySessionConfig> stickySessionConfigs() {

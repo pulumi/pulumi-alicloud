@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string?> CertRegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time.
+        /// (Int) The creation time.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -101,7 +101,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The modification time.
+        /// (Int) The modification time.
         /// </summary>
         [Output("modifiedTime")]
         public Output<int> ModifiedTime { get; private set; } = null!;
@@ -113,7 +113,7 @@ namespace Pulumi.AliCloud.CR
         public Output<string> ModuleName { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -215,7 +215,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? CertRegionId { get; set; }
 
         /// <summary>
-        /// The creation time.
+        /// (Int) The creation time.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -233,7 +233,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The modification time.
+        /// (Int) The modification time.
         /// </summary>
         [Input("modifiedTime")]
         public Input<int>? ModifiedTime { get; set; }
@@ -245,7 +245,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string>? ModuleName { get; set; }
 
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

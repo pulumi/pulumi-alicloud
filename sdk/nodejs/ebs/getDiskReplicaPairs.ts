@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides Ebs Disk Replica Pair available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0.
  *
  * ## Example Usage
  *
@@ -65,12 +65,12 @@ export interface GetDiskReplicaPairsResult {
      */
     readonly id: string;
     /**
-     * A list of Disk Replica Pair IDs.
+     * (List) A list of Disk Replica Pair IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Disk Replica Pair Entries. Each element contains the following attributes:
+     * A list of Disk Replica Pair Entries.
      */
     readonly pairs: outputs.ebs.GetDiskReplicaPairsPair[];
     readonly replicaGroupId?: string;
@@ -79,7 +79,7 @@ export interface GetDiskReplicaPairsResult {
 /**
  * This data source provides Ebs Disk Replica Pair available to the user.
  *
- * > **NOTE:** Available in 1.196.0+
+ * > **NOTE:** Available since v1.196.0.
  *
  * ## Example Usage
  *

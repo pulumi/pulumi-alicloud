@@ -83,36 +83,44 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dms/enterpriseProxyAccess:EnterpriseProxyAccess")
 public class EnterpriseProxyAccess extends com.pulumi.resources.CustomResource {
     /**
-     * The authorized account of the security agent.
+     * (String) The authorized account of the security agent.
      * 
      */
     @Export(name="accessId", refs={String.class}, tree="[0]")
     private Output<String> accessId;
 
     /**
-     * @return The authorized account of the security agent.
+     * @return (String) The authorized account of the security agent.
      * 
      */
     public Output<String> accessId() {
         return this.accessId;
     }
     /**
-     * Secure access agent authorization password.
+     * (Sensitive, String) Secure access agent authorization password.
      * 
      */
     @Export(name="accessSecret", refs={String.class}, tree="[0]")
     private Output<String> accessSecret;
 
     /**
-     * @return Secure access agent authorization password.
+     * @return (Sensitive, String) Secure access agent authorization password.
      * 
      */
     public Output<String> accessSecret() {
         return this.accessSecret;
     }
+    /**
+     * (String) The authorization time of the security access agent permission.
+     * 
+     */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
+    /**
+     * @return (String) The authorization time of the security access agent permission.
+     * 
+     */
     public Output<String> createTime() {
         return this.createTime;
     }
@@ -145,21 +153,21 @@ public class EnterpriseProxyAccess extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.indepPassword);
     }
     /**
-     * The ID of the instance.
+     * (String) The ID of the instance.
      * 
      */
     @Export(name="instanceId", refs={String.class}, tree="[0]")
     private Output<String> instanceId;
 
     /**
-     * @return The ID of the instance.
+     * @return (String) The ID of the instance.
      * 
      */
     public Output<String> instanceId() {
         return this.instanceId;
     }
     /**
-     * The source information of the security access agent permission is enabled, and the return value is as follows:
+     * (String) The source information of the security access agent permission is enabled, and the return value is as follows:
      * * **Owner Authorization**: The UID of the owner in parentheses.
      * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      * 
@@ -168,7 +176,7 @@ public class EnterpriseProxyAccess extends com.pulumi.resources.CustomResource {
     private Output<String> originInfo;
 
     /**
-     * @return The source information of the security access agent permission is enabled, and the return value is as follows:
+     * @return (String) The source information of the security access agent permission is enabled, and the return value is as follows:
      * * **Owner Authorization**: The UID of the owner in parentheses.
      * * **Work Order Authorization**: The ticket number in parentheses is the number of the user to apply for permission.
      * 
@@ -177,14 +185,14 @@ public class EnterpriseProxyAccess extends com.pulumi.resources.CustomResource {
         return this.originInfo;
     }
     /**
-     * Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     @Export(name="proxyAccessId", refs={String.class}, tree="[0]")
     private Output<String> proxyAccessId;
 
     /**
-     * @return Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
+     * @return (Optional, String) Security Protection authorization ID. After the target user is authorized by the security protection agent, the system automatically generates a security protection authorization ID, which is globally unique.
      * 
      */
     public Output<String> proxyAccessId() {
@@ -219,28 +227,28 @@ public class EnterpriseProxyAccess extends com.pulumi.resources.CustomResource {
         return this.userId;
     }
     /**
-     * User nickname.
+     * (String) User nickname.
      * 
      */
     @Export(name="userName", refs={String.class}, tree="[0]")
     private Output<String> userName;
 
     /**
-     * @return User nickname.
+     * @return (String) User nickname.
      * 
      */
     public Output<String> userName() {
         return this.userName;
     }
     /**
-     * User UID.
+     * (String) User UID.
      * 
      */
     @Export(name="userUid", refs={String.class}, tree="[0]")
     private Output<String> userUid;
 
     /**
-     * @return User UID.
+     * @return (String) User UID.
      * 
      */
     public Output<String> userUid() {

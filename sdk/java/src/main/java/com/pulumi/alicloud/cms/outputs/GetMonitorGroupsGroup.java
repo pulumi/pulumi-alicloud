@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetMonitorGroupsGroup {
     /**
-     * @return The URL of the Kubernetes cluster from which the application group is synchronized.
+     * @return (String) The URL of the Kubernetes cluster from which the application group is synchronized.
      * 
      */
     private String bindUrl;
     /**
-     * @return The list of  alert groups that receive alert notifications for the application group.
+     * @return (List) The list of  alert groups that receive alert notifications for the application group.
      * 
      */
     private List<String> contactGroups;
@@ -29,22 +29,22 @@ public final class GetMonitorGroupsGroup {
      */
     private String dynamicTagRuleId;
     /**
-     * @return The time when the application group was created.
+     * @return (Int) The time when the application group was created.
      * 
      */
     private Integer gmtCreate;
     /**
-     * @return The time when the application group was modified.
+     * @return (Int) The time when the application group was modified.
      * 
      */
     private Integer gmtModified;
     /**
-     * @return The ID of the application group.
+     * @return (String) The ID of the application group.
      * 
      */
     private String groupId;
     /**
-     * @return The ID of the Monitor Group.
+     * @return (String) The ID of the Monitor Group.
      * 
      */
     private String id;
@@ -54,36 +54,36 @@ public final class GetMonitorGroupsGroup {
      */
     private String monitorGroupName;
     /**
-     * @return The ID of the Alibaba Cloud service.
+     * @return (String) The ID of the Alibaba Cloud service.
      * 
      */
     private String serviceId;
     /**
-     * @return A map of tags assigned to the Cms Monitor Group.
+     * @return A mapping of tags to filter the Cms Monitor Group.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return The alert templates applied to the application group.
+     * @return (List) The alert templates applied to the application group.
      * 
      */
     private List<String> templateIds;
     /**
-     * @return The type of the application group.
+     * @return The type of the application group. Valid values: `custom`, `ehpcCluster`, `kubernetes`.
      * 
      */
     private String type;
 
     private GetMonitorGroupsGroup() {}
     /**
-     * @return The URL of the Kubernetes cluster from which the application group is synchronized.
+     * @return (String) The URL of the Kubernetes cluster from which the application group is synchronized.
      * 
      */
     public String bindUrl() {
         return this.bindUrl;
     }
     /**
-     * @return The list of  alert groups that receive alert notifications for the application group.
+     * @return (List) The list of  alert groups that receive alert notifications for the application group.
      * 
      */
     public List<String> contactGroups() {
@@ -97,28 +97,28 @@ public final class GetMonitorGroupsGroup {
         return this.dynamicTagRuleId;
     }
     /**
-     * @return The time when the application group was created.
+     * @return (Int) The time when the application group was created.
      * 
      */
     public Integer gmtCreate() {
         return this.gmtCreate;
     }
     /**
-     * @return The time when the application group was modified.
+     * @return (Int) The time when the application group was modified.
      * 
      */
     public Integer gmtModified() {
         return this.gmtModified;
     }
     /**
-     * @return The ID of the application group.
+     * @return (String) The ID of the application group.
      * 
      */
     public String groupId() {
         return this.groupId;
     }
     /**
-     * @return The ID of the Monitor Group.
+     * @return (String) The ID of the Monitor Group.
      * 
      */
     public String id() {
@@ -132,28 +132,28 @@ public final class GetMonitorGroupsGroup {
         return this.monitorGroupName;
     }
     /**
-     * @return The ID of the Alibaba Cloud service.
+     * @return (String) The ID of the Alibaba Cloud service.
      * 
      */
     public String serviceId() {
         return this.serviceId;
     }
     /**
-     * @return A map of tags assigned to the Cms Monitor Group.
+     * @return A mapping of tags to filter the Cms Monitor Group.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return The alert templates applied to the application group.
+     * @return (List) The alert templates applied to the application group.
      * 
      */
     public List<String> templateIds() {
         return this.templateIds;
     }
     /**
-     * @return The type of the application group.
+     * @return The type of the application group. Valid values: `custom`, `ehpcCluster`, `kubernetes`.
      * 
      */
     public String type() {

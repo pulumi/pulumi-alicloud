@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// Provide  a data source to retrieve the type of protocol used to create NAS file system.
         /// 
-        /// &gt; **NOTE:** Available in 1.42.0
+        /// &gt; **NOTE:** Available since v1.42.0.
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// Provide  a data source to retrieve the type of protocol used to create NAS file system.
         /// 
-        /// &gt; **NOTE:** Available in 1.42.0
+        /// &gt; **NOTE:** Available since v1.42.0.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Nas
         /// <summary>
         /// Provide  a data source to retrieve the type of protocol used to create NAS file system.
         /// 
-        /// &gt; **NOTE:** Available in 1.42.0
+        /// &gt; **NOTE:** Available since v1.42.0.
         /// 
         /// ## Example Usage
         /// 
@@ -171,7 +171,7 @@ namespace Pulumi.AliCloud.Nas
         public readonly string Id;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of supported protocol type..
+        /// (List) A list of supported protocol type..
         /// </summary>
         public readonly ImmutableArray<string> Protocols;
         public readonly string Type;

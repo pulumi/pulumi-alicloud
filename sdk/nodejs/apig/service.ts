@@ -42,7 +42,6 @@ import * as utilities from "../utilities";
  *     },
  *     vswitch: {
  *         vswitchId: defaultvswitch.id,
- *         name: defaultvswitch.vswitchName,
  *     },
  *     zoneConfig: {
  *         selectOption: "Auto",
@@ -122,7 +121,7 @@ export class Service extends pulumi.CustomResource {
      */
     declare public readonly addresses: pulumi.Output<string[]>;
     /**
-     * Creation timestamp.
+     * (Int) Creation timestamp.
      */
     declare public /*out*/ readonly createTimestamp: pulumi.Output<number>;
     /**
@@ -142,7 +141,7 @@ export class Service extends pulumi.CustomResource {
      */
     declare public readonly healthCheckConfig: pulumi.Output<outputs.apig.ServiceHealthCheckConfig>;
     /**
-     * Health status.
+     * (String) Health status.
      */
     declare public /*out*/ readonly healthStatus: pulumi.Output<string>;
     /**
@@ -158,11 +157,11 @@ export class Service extends pulumi.CustomResource {
      */
     declare public readonly outlierDetectionConfig: pulumi.Output<outputs.apig.ServiceOutlierDetectionConfig>;
     /**
-     * Outlier endpoints.
+     * (List) Outlier endpoints.
      */
     declare public /*out*/ readonly outlierEndpoints: pulumi.Output<string[]>;
     /**
-     * Port information derived by the gateway. Each element contains:
+     * Port information derived by the gateway.
      */
     declare public /*out*/ readonly ports: pulumi.Output<outputs.apig.ServicePort[]>;
     /**
@@ -180,11 +179,11 @@ export class Service extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * Runtime detail error code.
+     * (String) Runtime detail error code.
      */
     declare public /*out*/ readonly runtimeDetailErrorCode: pulumi.Output<string>;
     /**
-     * Runtime detail status.
+     * (String) Runtime detail status.
      */
     declare public /*out*/ readonly runtimeDetailStatus: pulumi.Output<string>;
     /**
@@ -199,13 +198,17 @@ export class Service extends pulumi.CustomResource {
      */
     declare public readonly sourceType: pulumi.Output<string | undefined>;
     /**
-     * Unhealthy endpoints.
+     * (List) Unhealthy endpoints.
      */
     declare public /*out*/ readonly unhealthyEndpoints: pulumi.Output<string[]>;
     /**
-     * Update timestamp.
+     * (Int) Update timestamp.
      */
     declare public /*out*/ readonly updateTimestamp: pulumi.Output<number>;
+    /**
+     * Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     */
+    declare public readonly useSocks5Proxy: pulumi.Output<boolean>;
 
     /**
      * Create a Service resource with the given unique name, arguments, and options.
@@ -241,6 +244,7 @@ export class Service extends pulumi.CustomResource {
             resourceInputs["sourceType"] = state?.sourceType;
             resourceInputs["unhealthyEndpoints"] = state?.unhealthyEndpoints;
             resourceInputs["updateTimestamp"] = state?.updateTimestamp;
+            resourceInputs["useSocks5Proxy"] = state?.useSocks5Proxy;
         } else {
             const args = argsOrState as ServiceArgs | undefined;
             resourceInputs["addresses"] = args?.addresses;
@@ -256,6 +260,7 @@ export class Service extends pulumi.CustomResource {
             resourceInputs["resourceGroupId"] = args?.resourceGroupId;
             resourceInputs["serviceName"] = args?.serviceName;
             resourceInputs["sourceType"] = args?.sourceType;
+            resourceInputs["useSocks5Proxy"] = args?.useSocks5Proxy;
             resourceInputs["createTimestamp"] = undefined /*out*/;
             resourceInputs["healthStatus"] = undefined /*out*/;
             resourceInputs["outlierEndpoints"] = undefined /*out*/;
@@ -279,7 +284,7 @@ export interface ServiceState {
      */
     addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Creation timestamp.
+     * (Int) Creation timestamp.
      */
     createTimestamp?: pulumi.Input<number | undefined>;
     /**
@@ -299,7 +304,7 @@ export interface ServiceState {
      */
     healthCheckConfig?: pulumi.Input<inputs.apig.ServiceHealthCheckConfig | undefined>;
     /**
-     * Health status.
+     * (String) Health status.
      */
     healthStatus?: pulumi.Input<string | undefined>;
     /**
@@ -315,11 +320,11 @@ export interface ServiceState {
      */
     outlierDetectionConfig?: pulumi.Input<inputs.apig.ServiceOutlierDetectionConfig | undefined>;
     /**
-     * Outlier endpoints.
+     * (List) Outlier endpoints.
      */
     outlierEndpoints?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Port information derived by the gateway. Each element contains:
+     * Port information derived by the gateway.
      */
     ports?: pulumi.Input<pulumi.Input<inputs.apig.ServicePort>[] | undefined>;
     /**
@@ -337,11 +342,11 @@ export interface ServiceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Runtime detail error code.
+     * (String) Runtime detail error code.
      */
     runtimeDetailErrorCode?: pulumi.Input<string | undefined>;
     /**
-     * Runtime detail status.
+     * (String) Runtime detail status.
      */
     runtimeDetailStatus?: pulumi.Input<string | undefined>;
     /**
@@ -356,13 +361,17 @@ export interface ServiceState {
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
-     * Unhealthy endpoints.
+     * (List) Unhealthy endpoints.
      */
     unhealthyEndpoints?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Update timestamp.
+     * (Int) Update timestamp.
      */
     updateTimestamp?: pulumi.Input<number | undefined>;
+    /**
+     * Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     */
+    useSocks5Proxy?: pulumi.Input<boolean | undefined>;
 }
 
 /**
@@ -426,4 +435,8 @@ export interface ServiceArgs {
      * - `FC3`: a Function Compute service (set `qualifier`).
      */
     sourceType?: pulumi.Input<string | undefined>;
+    /**
+     * Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     */
+    useSocks5Proxy?: pulumi.Input<boolean | undefined>;
 }

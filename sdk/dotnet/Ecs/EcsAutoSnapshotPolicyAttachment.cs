@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> DiskId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+        /// (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -180,7 +180,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? DiskId { get; set; }
 
         /// <summary>
-        /// (Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
+        /// (String, Available since v1.271.0) The ID of the region where the automatic snapshot policy and the cloud disk are located.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

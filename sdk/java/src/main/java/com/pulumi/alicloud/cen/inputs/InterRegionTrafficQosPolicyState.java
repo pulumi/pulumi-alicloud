@@ -61,14 +61,14 @@ public final class InterRegionTrafficQosPolicyState extends com.pulumi.resources
     }
 
     /**
-     * The status of the traffic scheduling policy.
+     * (String) The status of the traffic scheduling policy.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the traffic scheduling policy.
+     * @return (String) The status of the traffic scheduling policy.
      * 
      */
     public Optional<Output<String>> status() {
@@ -198,7 +198,7 @@ public final class InterRegionTrafficQosPolicyState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the traffic scheduling policy.
+         * @param status (String) The status of the traffic scheduling policy.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class InterRegionTrafficQosPolicyState extends com.pulumi.resources
         }
 
         /**
-         * @param status The status of the traffic scheduling policy.
+         * @param status (String) The status of the traffic scheduling policy.
          * 
          * @return builder
          * 

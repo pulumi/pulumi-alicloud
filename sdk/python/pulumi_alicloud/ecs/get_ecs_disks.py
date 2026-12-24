@@ -138,7 +138,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="autoSnapshotPolicyId")
     def auto_snapshot_policy_id(self) -> Optional[_builtins.str]:
         """
-        Query cloud disks based on the automatic snapshot policy ID.
+        (String) Query cloud disks based on the automatic snapshot policy ID.
         """
         return pulumi.get(self, "auto_snapshot_policy_id")
 
@@ -147,7 +147,7 @@ class GetEcsDisksResult:
     @_utilities.deprecated("""Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead""")
     def availability_zone(self) -> Optional[_builtins.str]:
         """
-        Availability zone of the disk.
+        (String) Availability zone of the disk.
         """
         return pulumi.get(self, "availability_zone")
 
@@ -155,7 +155,7 @@ class GetEcsDisksResult:
     @pulumi.getter
     def category(self) -> Optional[_builtins.str]:
         """
-        Disk category.
+        (String) Disk category.
         """
         return pulumi.get(self, "category")
 
@@ -163,7 +163,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="deleteAutoSnapshot")
     def delete_auto_snapshot(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether the automatic snapshot is deleted when the disk is released.
+        (Bool) Indicates whether the automatic snapshot is deleted when the disk is released.
         """
         return pulumi.get(self, "delete_auto_snapshot")
 
@@ -171,7 +171,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="deleteWithInstance")
     def delete_with_instance(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether the disk is released together with the instance.
+        (Bool) Indicates whether the disk is released together with the instance.
         """
         return pulumi.get(self, "delete_with_instance")
 
@@ -179,7 +179,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="diskName")
     def disk_name(self) -> Optional[_builtins.str]:
         """
-        The disk name.
+        (String) The disk name.
         """
         return pulumi.get(self, "disk_name")
 
@@ -187,7 +187,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="diskType")
     def disk_type(self) -> Optional[_builtins.str]:
         """
-        The type of the disk.
+        (String) The type of the disk.
         """
         return pulumi.get(self, "disk_type")
 
@@ -195,7 +195,7 @@ class GetEcsDisksResult:
     @pulumi.getter
     def disks(self) -> Sequence['outputs.GetEcsDisksDiskResult']:
         """
-        A list of Ecs Disks. Each element contains the following attributes:
+        A list of Ecs Disks.
         """
         return pulumi.get(self, "disks")
 
@@ -208,7 +208,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="enableAutoSnapshot")
     def enable_auto_snapshot(self) -> Optional[_builtins.bool]:
         """
-        Whether the disk implements an automatic snapshot policy.
+        (Bool) Whether the disk implements an automatic snapshot policy.
         """
         return pulumi.get(self, "enable_auto_snapshot")
 
@@ -216,7 +216,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="enableAutomatedSnapshotPolicy")
     def enable_automated_snapshot_policy(self) -> Optional[_builtins.bool]:
         """
-        Whether the disk implements an automatic snapshot policy.
+        (Bool) Whether the disk implements an automatic snapshot policy.
         """
         return pulumi.get(self, "enable_automated_snapshot_policy")
 
@@ -229,7 +229,7 @@ class GetEcsDisksResult:
     @pulumi.getter
     def encrypted(self) -> Optional[_builtins.str]:
         """
-        Indicate whether the disk is encrypted or not.
+        (String) Indicate whether the disk is encrypted or not.
         """
         return pulumi.get(self, "encrypted")
 
@@ -250,7 +250,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The instance ID of the disk mount.
+        (String) The instance ID of the disk mount.
         """
         return pulumi.get(self, "instance_id")
 
@@ -258,7 +258,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="kmsKeyId")
     def kms_key_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the KMS key that is used for the cloud disk.
+        (String) The ID of the KMS key that is used for the cloud disk.
         """
         return pulumi.get(self, "kms_key_id")
 
@@ -271,7 +271,7 @@ class GetEcsDisksResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Disk names.
+        (List) A list of Disk names.
         """
         return pulumi.get(self, "names")
 
@@ -302,7 +302,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> Optional[_builtins.str]:
         """
-        Payment method for disk.
+        (String) Payment method for disk.
         """
         return pulumi.get(self, "payment_type")
 
@@ -310,7 +310,7 @@ class GetEcsDisksResult:
     @pulumi.getter
     def portable(self) -> Optional[_builtins.bool]:
         """
-        Whether the disk is unmountable.
+        (Bool) Whether the disk is unmountable.
         """
         return pulumi.get(self, "portable")
 
@@ -318,7 +318,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The Id of resource group.
+        (String) The Id of resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -326,7 +326,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="snapshotId")
     def snapshot_id(self) -> Optional[_builtins.str]:
         """
-        Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+        (String) Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
         """
         return pulumi.get(self, "snapshot_id")
 
@@ -334,7 +334,7 @@ class GetEcsDisksResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Current status.
+        (String) Current status.
         """
         return pulumi.get(self, "status")
 
@@ -342,7 +342,7 @@ class GetEcsDisksResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A map of tags assigned to the disk.
+        (Map) A map of tags assigned to the disk.
         """
         return pulumi.get(self, "tags")
 
@@ -356,7 +356,7 @@ class GetEcsDisksResult:
     @_utilities.deprecated("""Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.""")
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the disk.
+        (String) The type of the disk.
         """
         return pulumi.get(self, "type")
 
@@ -364,7 +364,7 @@ class GetEcsDisksResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The zone id.
+        (String) The zone id.
         """
         return pulumi.get(self, "zone_id")
 
@@ -471,12 +471,12 @@ def get_ecs_disks(additional_attributes: Optional[Sequence[_builtins.str]] = Non
     :param Sequence[_builtins.str] additional_attributes: Other attribute values. Currently, only the incoming value of IOPS is supported, which means to query the IOPS upper limit of the current disk.
     :param _builtins.str auto_snapshot_policy_id: Query cloud disks based on the automatic snapshot policy ID.
     :param _builtins.str availability_zone: Field `availability_zone` has been deprecated from provider version 1.122.0. New field `zone_id` instead.
-    :param _builtins.str category: Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`.
+    :param _builtins.str category: Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`, `cloud_regional_disk_auto`.
     :param _builtins.bool delete_auto_snapshot: Indicates whether the automatic snapshot is deleted when the disk is released.
     :param _builtins.bool delete_with_instance: Indicates whether the disk is released together with the instance.
     :param _builtins.str disk_name: The disk name.
     :param _builtins.str disk_type: The disk type. Valid values: `system`, `data`, `all`.
-    :param _builtins.bool dry_run: Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+    :param _builtins.bool dry_run: Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
     :param _builtins.bool enable_auto_snapshot: Indicates whether the automatic snapshot is deleted when the disk is released.
     :param _builtins.bool enable_automated_snapshot_policy: Whether the cloud disk has an automatic snapshot policy
     :param _builtins.bool enable_shared: Whether it is shared block storage.
@@ -493,7 +493,7 @@ def get_ecs_disks(additional_attributes: Optional[Sequence[_builtins.str]] = Non
     :param _builtins.str snapshot_id: The source snapshot id.
     :param _builtins.str status: The status of disk. Valid Values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the disks.
-    :param _builtins.str type: Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead.
+    :param _builtins.str type: Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead. Valid values: `system`, `data`, `all`.
     :param _builtins.str zone_id: ID of the free zone to which the disk belongs.
     """
     __args__ = dict()
@@ -624,12 +624,12 @@ def get_ecs_disks_output(additional_attributes: pulumi.Input[Optional[Sequence[p
     :param Sequence[_builtins.str] additional_attributes: Other attribute values. Currently, only the incoming value of IOPS is supported, which means to query the IOPS upper limit of the current disk.
     :param _builtins.str auto_snapshot_policy_id: Query cloud disks based on the automatic snapshot policy ID.
     :param _builtins.str availability_zone: Field `availability_zone` has been deprecated from provider version 1.122.0. New field `zone_id` instead.
-    :param _builtins.str category: Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`.
+    :param _builtins.str category: Disk category. Valid values: `cloud`, `cloud_efficiency`, `cloud_essd`, `cloud_ssd`, `ephemeral_ssd`, `cloud_auto`, `cloud_essd_entry`, `cloud_regional_disk_auto`.
     :param _builtins.bool delete_auto_snapshot: Indicates whether the automatic snapshot is deleted when the disk is released.
     :param _builtins.bool delete_with_instance: Indicates whether the disk is released together with the instance.
     :param _builtins.str disk_name: The disk name.
     :param _builtins.str disk_type: The disk type. Valid values: `system`, `data`, `all`.
-    :param _builtins.bool dry_run: Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+    :param _builtins.bool dry_run: Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
     :param _builtins.bool enable_auto_snapshot: Indicates whether the automatic snapshot is deleted when the disk is released.
     :param _builtins.bool enable_automated_snapshot_policy: Whether the cloud disk has an automatic snapshot policy
     :param _builtins.bool enable_shared: Whether it is shared block storage.
@@ -646,7 +646,7 @@ def get_ecs_disks_output(additional_attributes: pulumi.Input[Optional[Sequence[p
     :param _builtins.str snapshot_id: The source snapshot id.
     :param _builtins.str status: The status of disk. Valid Values: `Attaching`, `Available`, `Creating`, `Detaching`, `In_use`, `Migrating`, `ReIniting`, `Transferring`.
     :param Mapping[str, _builtins.str] tags: A map of tags assigned to the disks.
-    :param _builtins.str type: Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead.
+    :param _builtins.str type: Field `type` has been deprecated from provider version 1.122.0. New field `disk_type` instead. Valid values: `system`, `data`, `all`.
     :param _builtins.str zone_id: ID of the free zone to which the disk belongs.
     """
     __args__ = dict()

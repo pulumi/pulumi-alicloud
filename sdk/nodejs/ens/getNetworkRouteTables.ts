@@ -57,7 +57,9 @@ export function getNetworkRouteTables(args?: GetNetworkRouteTablesArgs, opts?: p
  */
 export interface GetNetworkRouteTablesArgs {
     /**
-     * The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      */
     associateType?: string;
     /**
@@ -77,7 +79,9 @@ export interface GetNetworkRouteTablesArgs {
      */
     routeTableName?: string;
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      */
     routeTableType?: string;
 }
@@ -87,7 +91,7 @@ export interface GetNetworkRouteTablesArgs {
  */
 export interface GetNetworkRouteTablesResult {
     /**
-     * The binding type of the routing table.
+     * (String) The binding type of the routing table.
      */
     readonly associateType?: string;
     /**
@@ -95,32 +99,32 @@ export interface GetNetworkRouteTablesResult {
      */
     readonly id: string;
     /**
-     * A list of routing table IDs.
+     * (List) A list of routing table IDs.
      */
     readonly ids: string[];
     /**
-     * A list of routing table names.
+     * (List) A list of routing table names.
      */
     readonly names: string[];
     /**
-     * The network ID.
+     * (String) The network ID.
      */
     readonly networkId?: string;
     readonly outputFile?: string;
     /**
-     * The ID of the routing table.
+     * (String) The ID of the routing table.
      */
     readonly routeTableId?: string;
     /**
-     * The name of the routing table.
+     * (String) The name of the routing table.
      */
     readonly routeTableName?: string;
     /**
-     * The type of the routing table.
+     * (String) The type of the routing table.
      */
     readonly routeTableType?: string;
     /**
-     * A list of routing tables. Each element contains the following attributes:
+     * A list of routing tables.
      */
     readonly tables: outputs.ens.GetNetworkRouteTablesTable[];
 }
@@ -175,7 +179,9 @@ export function getNetworkRouteTablesOutput(args?: GetNetworkRouteTablesOutputAr
  */
 export interface GetNetworkRouteTablesOutputArgs {
     /**
-     * The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+     * The binding type of the routing table. Supported values:
+     * - `VSwitch`: VSwitch.
+     * - `Gateway`: Gateway.
      */
     associateType?: pulumi.Input<string | undefined>;
     /**
@@ -195,7 +201,9 @@ export interface GetNetworkRouteTablesOutputArgs {
      */
     routeTableName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * The type of the routing table. Supported values:
+     * - `Custom`: Custom.
+     * - `System`: System.
      */
     routeTableType?: pulumi.Input<string | undefined>;
 }

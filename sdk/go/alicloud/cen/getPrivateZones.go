@@ -13,7 +13,7 @@ import (
 
 // This data source provides CEN Private Zones available to the user.
 //
-// > **NOTE:** Available in v1.88.0+.
+// > **NOTE:** Available since v1.88.0+.
 //
 // ## Example Usage
 //
@@ -59,33 +59,32 @@ func GetPrivateZones(ctx *pulumi.Context, args *GetPrivateZonesArgs, opts ...pul
 type GetPrivateZonesArgs struct {
 	// The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+	// The service region is the target region of the PrivateZone service accessed through CEN.
 	HostRegionId *string `pulumi:"hostRegionId"`
 	// A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-	// **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
-	// * ` hostRegionId  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+	//
+	// > **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getPrivateZones.
 type GetPrivateZonesResult struct {
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+	// (String) The service region. The service region is the target region of the PrivateZone service accessed through CEN.
 	HostRegionId *string `pulumi:"hostRegionId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-	// **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
+	// (List) A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the PrivateZone service.
+	// (String) The status of the PrivateZone service.
 	Status *string `pulumi:"status"`
-	// A list of CEN private zones. Each element contains the following attributes:
+	// A list of CEN private zones.
 	Zones []GetPrivateZonesZone `pulumi:"zones"`
 }
 
@@ -98,15 +97,15 @@ func GetPrivateZonesOutput(ctx *pulumi.Context, args GetPrivateZonesOutputArgs, 
 type GetPrivateZonesOutputArgs struct {
 	// The ID of the CEN instance.
 	CenId pulumi.StringInput `pulumi:"cenId"`
-	// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+	// The service region is the target region of the PrivateZone service accessed through CEN.
 	HostRegionId pulumi.StringPtrInput `pulumi:"hostRegionId"`
 	// A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-	// **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
-	// * ` hostRegionId  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+	//
+	// > **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+	// The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -129,12 +128,12 @@ func (o GetPrivateZonesResultOutput) ToGetPrivateZonesResultOutputWithContext(ct
 	return o
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetPrivateZonesResultOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesResult) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+// (String) The service region. The service region is the target region of the PrivateZone service accessed through CEN.
 func (o GetPrivateZonesResultOutput) HostRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPrivateZonesResult) *string { return v.HostRegionId }).(pulumi.StringPtrOutput)
 }
@@ -144,8 +143,7 @@ func (o GetPrivateZonesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrivateZonesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-// **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
+// (List) A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
 func (o GetPrivateZonesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetPrivateZonesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -154,12 +152,12 @@ func (o GetPrivateZonesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPrivateZonesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the PrivateZone service.
+// (String) The status of the PrivateZone service.
 func (o GetPrivateZonesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPrivateZonesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A list of CEN private zones. Each element contains the following attributes:
+// A list of CEN private zones.
 func (o GetPrivateZonesResultOutput) Zones() GetPrivateZonesZoneArrayOutput {
 	return o.ApplyT(func(v GetPrivateZonesResult) []GetPrivateZonesZone { return v.Zones }).(GetPrivateZonesZoneArrayOutput)
 }

@@ -117,7 +117,7 @@ export class NetworkAcl extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -133,7 +133,7 @@ export class NetworkAcl extends pulumi.CustomResource {
      */
     declare public readonly ingressAclEntries: pulumi.Output<outputs.vpc.NetworkAclIngressAclEntry[]>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+     * . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
      */
@@ -152,7 +152,7 @@ export class NetworkAcl extends pulumi.CustomResource {
      */
     declare public readonly sourceNetworkAclId: pulumi.Output<string | undefined>;
     /**
-     * The state of the network ACL.
+     * (String) The state of the associated resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -217,7 +217,7 @@ export class NetworkAcl extends pulumi.CustomResource {
  */
 export interface NetworkAclState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +233,7 @@ export interface NetworkAclState {
      */
     ingressAclEntries?: pulumi.Input<pulumi.Input<inputs.vpc.NetworkAclIngressAclEntry>[] | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+     * . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
      */
@@ -252,7 +252,7 @@ export interface NetworkAclState {
      */
     sourceNetworkAclId?: pulumi.Input<string | undefined>;
     /**
-     * The state of the network ACL.
+     * (String) The state of the associated resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -284,7 +284,7 @@ export interface NetworkAclArgs {
      */
     ingressAclEntries?: pulumi.Input<pulumi.Input<inputs.vpc.NetworkAclIngressAclEntry>[] | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.122.0. New field 'network_acl_name' instead.
+     * . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.122.0. New field 'network_acl_name' instead.
      */

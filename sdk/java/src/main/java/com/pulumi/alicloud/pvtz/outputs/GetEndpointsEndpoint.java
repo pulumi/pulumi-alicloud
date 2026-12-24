@@ -13,15 +13,19 @@ import java.util.Objects;
 @CustomType
 public final class GetEndpointsEndpoint {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String endpointName;
+    /**
+     * @return (String) The ID of the Endpoint.
+     * 
+     */
     private String id;
     /**
      * @return The Ip Configs.
@@ -29,46 +33,50 @@ public final class GetEndpointsEndpoint {
      */
     private List<GetEndpointsEndpointIpConfig> ipConfigs;
     /**
-     * @return The ID of the Security Group.
+     * @return (String) The ID of the Security Group.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+     * @return The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
      * 
      */
     private String status;
     /**
-     * @return The VPC ID.
+     * @return (String) The VPC ID.
      * 
      */
     private String vpcId;
     /**
-     * @return The name of the VPC.
+     * @return (String) The name of the VPC.
      * 
      */
     private String vpcName;
     /**
-     * @return The Region of the VPC.
+     * @return (String) The Region of the VPC.
      * 
      */
     private String vpcRegionId;
 
     private GetEndpointsEndpoint() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String endpointName() {
         return this.endpointName;
     }
+    /**
+     * @return (String) The ID of the Endpoint.
+     * 
+     */
     public String id() {
         return this.id;
     }
@@ -80,35 +88,35 @@ public final class GetEndpointsEndpoint {
         return this.ipConfigs;
     }
     /**
-     * @return The ID of the Security Group.
+     * @return (String) The ID of the Security Group.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The status of the resource. Valid values: `CHANGE_FAILED`, `CHANGE_INIT`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
+     * @return The status of the resource. Valid values: `CHANGE_FAILED`, `EXCEPTION`, `FAILED`, `INIT`, `SUCCESS`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The VPC ID.
+     * @return (String) The VPC ID.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The name of the VPC.
+     * @return (String) The name of the VPC.
      * 
      */
     public String vpcName() {
         return this.vpcName;
     }
     /**
-     * @return The Region of the VPC.
+     * @return (String) The Region of the VPC.
      * 
      */
     public String vpcRegionId() {

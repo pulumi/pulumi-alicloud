@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy {
     /**
-     * @return Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
+     * @return (Bool) Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
      * 
      */
     private Boolean autoUpgradeKubelet;
 
     private GetKubernetesNodePoolsNodepoolManagementAutoUpgradePolicy() {}
     /**
-     * @return Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
+     * @return (Bool) Specifies whether  to automatically update the kubelet. Valid values: `true`: yes; `false`: no.
      * 
      */
     public Boolean autoUpgradeKubelet() {

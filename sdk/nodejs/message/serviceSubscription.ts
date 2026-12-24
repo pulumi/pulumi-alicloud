@@ -13,6 +13,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.188.0.
  *
+ * > **NOTE:** The API does not return `pushType`, `stsRoleArn` or `dmAttributes`, so these values are not populated after import and must be configured in the resource declaration. `stsRoleArn` and `dmAttributes` are ForceNew: adding them to an imported subscription replaces it.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -89,7 +91,7 @@ export class ServiceSubscription extends pulumi.CustomResource {
     }
 
     /**
-     * (Available since v1.244.0) The time when the subscription was created.
+     * (Int, Available since v1.244.0) The time when the subscription was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -97,12 +99,20 @@ export class ServiceSubscription extends pulumi.CustomResource {
      */
     declare public readonly dlqPolicy: pulumi.Output<outputs.message.ServiceSubscriptionDlqPolicy>;
     /**
-     * The endpoint has three format. Available values format:
+     * ) The email push attributes. It takes effect only when `pushType` is set to `dm`, which also requires `stsRoleArn`. Changing this block or either of its fields destroys and recreates the subscription. See `dmAttributes` below.
+     */
+    declare public readonly dmAttributes: pulumi.Output<outputs.message.ServiceSubscriptionDmAttributes | undefined>;
+    /**
+     * The endpoint has the following formats:
      * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
      * - `Queue Format`: A queue name.
      * - `MPush Format`: An AppKey.
      * - `Sms Format`: A mobile number
      * - `Email Format`: An email address.
+     * - `Dm Format`: The endpoint for email push, in the format `smq-ep:dm:<account_id>:__dynamic`, where `<account_id>` is the ID of the Alibaba Cloud account that owns the topic.
+     * - `Dysms Format`: The endpoint for SMS push, in the format `smq-ep:dysms:<account_id>:<phone_number>`.
+     * - `Fc Format`: A Function Compute endpoint in the format `acs:fc:<region_id>:<account_id>:services/<service_name>/functions/<function_name>`.
+     * - `Eventbus Format`: An EventBridge endpoint in the format `acs:eventbridge:<region_id>:<account_id>:eventbus/<eventbus_name>`.
      */
     declare public readonly endpoint: pulumi.Output<string>;
     /**
@@ -120,7 +130,7 @@ export class ServiceSubscription extends pulumi.CustomResource {
      */
     declare public readonly notifyStrategy: pulumi.Output<string>;
     /**
-     * The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
+     * The Push type of Subscription. Valid values: `http`, `queue`, `dm`, `dysms`, `fc` and `eventbus`. The `mpush`, `alisms`, `email` and `kafka` values are deprecated and kept only for compatibility; use `dm` for email push. `dysms` requires a `DysmsAttributes` block, which this resource does not expose, so SMS push cannot be configured through this resource. The API cannot change the push type of an existing subscription and does not return it, so Terraform cannot detect a changed push type: updating this value in place is not applied and the subscription keeps its original push type. To change the push type, destroy and recreate the subscription.
      */
     declare public readonly pushType: pulumi.Output<string>;
     /**
@@ -151,6 +161,7 @@ export class ServiceSubscription extends pulumi.CustomResource {
             const state = argsOrState as ServiceSubscriptionState | undefined;
             resourceInputs["createTime"] = state?.createTime;
             resourceInputs["dlqPolicy"] = state?.dlqPolicy;
+            resourceInputs["dmAttributes"] = state?.dmAttributes;
             resourceInputs["endpoint"] = state?.endpoint;
             resourceInputs["filterTag"] = state?.filterTag;
             resourceInputs["notifyContentFormat"] = state?.notifyContentFormat;
@@ -174,6 +185,7 @@ export class ServiceSubscription extends pulumi.CustomResource {
                 throw new Error("Missing required property 'topicName'");
             }
             resourceInputs["dlqPolicy"] = args?.dlqPolicy;
+            resourceInputs["dmAttributes"] = args?.dmAttributes;
             resourceInputs["endpoint"] = args?.endpoint;
             resourceInputs["filterTag"] = args?.filterTag;
             resourceInputs["notifyContentFormat"] = args?.notifyContentFormat;
@@ -194,7 +206,7 @@ export class ServiceSubscription extends pulumi.CustomResource {
  */
 export interface ServiceSubscriptionState {
     /**
-     * (Available since v1.244.0) The time when the subscription was created.
+     * (Int, Available since v1.244.0) The time when the subscription was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -202,12 +214,20 @@ export interface ServiceSubscriptionState {
      */
     dlqPolicy?: pulumi.Input<inputs.message.ServiceSubscriptionDlqPolicy | undefined>;
     /**
-     * The endpoint has three format. Available values format:
+     * ) The email push attributes. It takes effect only when `pushType` is set to `dm`, which also requires `stsRoleArn`. Changing this block or either of its fields destroys and recreates the subscription. See `dmAttributes` below.
+     */
+    dmAttributes?: pulumi.Input<inputs.message.ServiceSubscriptionDmAttributes | undefined>;
+    /**
+     * The endpoint has the following formats:
      * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
      * - `Queue Format`: A queue name.
      * - `MPush Format`: An AppKey.
      * - `Sms Format`: A mobile number
      * - `Email Format`: An email address.
+     * - `Dm Format`: The endpoint for email push, in the format `smq-ep:dm:<account_id>:__dynamic`, where `<account_id>` is the ID of the Alibaba Cloud account that owns the topic.
+     * - `Dysms Format`: The endpoint for SMS push, in the format `smq-ep:dysms:<account_id>:<phone_number>`.
+     * - `Fc Format`: A Function Compute endpoint in the format `acs:fc:<region_id>:<account_id>:services/<service_name>/functions/<function_name>`.
+     * - `Eventbus Format`: An EventBridge endpoint in the format `acs:eventbridge:<region_id>:<account_id>:eventbus/<eventbus_name>`.
      */
     endpoint?: pulumi.Input<string | undefined>;
     /**
@@ -225,7 +245,7 @@ export interface ServiceSubscriptionState {
      */
     notifyStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
+     * The Push type of Subscription. Valid values: `http`, `queue`, `dm`, `dysms`, `fc` and `eventbus`. The `mpush`, `alisms`, `email` and `kafka` values are deprecated and kept only for compatibility; use `dm` for email push. `dysms` requires a `DysmsAttributes` block, which this resource does not expose, so SMS push cannot be configured through this resource. The API cannot change the push type of an existing subscription and does not return it, so Terraform cannot detect a changed push type: updating this value in place is not applied and the subscription keeps its original push type. To change the push type, destroy and recreate the subscription.
      */
     pushType?: pulumi.Input<string | undefined>;
     /**
@@ -251,12 +271,20 @@ export interface ServiceSubscriptionArgs {
      */
     dlqPolicy?: pulumi.Input<inputs.message.ServiceSubscriptionDlqPolicy | undefined>;
     /**
-     * The endpoint has three format. Available values format:
+     * ) The email push attributes. It takes effect only when `pushType` is set to `dm`, which also requires `stsRoleArn`. Changing this block or either of its fields destroys and recreates the subscription. See `dmAttributes` below.
+     */
+    dmAttributes?: pulumi.Input<inputs.message.ServiceSubscriptionDmAttributes | undefined>;
+    /**
+     * The endpoint has the following formats:
      * - `HTTP Format`: An HTTP URL that starts with http:// or https://.
      * - `Queue Format`: A queue name.
      * - `MPush Format`: An AppKey.
      * - `Sms Format`: A mobile number
      * - `Email Format`: An email address.
+     * - `Dm Format`: The endpoint for email push, in the format `smq-ep:dm:<account_id>:__dynamic`, where `<account_id>` is the ID of the Alibaba Cloud account that owns the topic.
+     * - `Dysms Format`: The endpoint for SMS push, in the format `smq-ep:dysms:<account_id>:<phone_number>`.
+     * - `Fc Format`: A Function Compute endpoint in the format `acs:fc:<region_id>:<account_id>:services/<service_name>/functions/<function_name>`.
+     * - `Eventbus Format`: An EventBridge endpoint in the format `acs:eventbridge:<region_id>:<account_id>:eventbus/<eventbus_name>`.
      */
     endpoint: pulumi.Input<string>;
     /**
@@ -274,7 +302,7 @@ export interface ServiceSubscriptionArgs {
      */
     notifyStrategy?: pulumi.Input<string | undefined>;
     /**
-     * The Push type of Subscription. The Valid values: `http`, `queue`, `mpush`, `alisms` and `email`.
+     * The Push type of Subscription. Valid values: `http`, `queue`, `dm`, `dysms`, `fc` and `eventbus`. The `mpush`, `alisms`, `email` and `kafka` values are deprecated and kept only for compatibility; use `dm` for email push. `dysms` requires a `DysmsAttributes` block, which this resource does not expose, so SMS push cannot be configured through this resource. The API cannot change the push type of an existing subscription and does not return it, so Terraform cannot detect a changed push type: updating this value in place is not applied and the subscription keeps its original push type. To change the push type, destroy and recreate the subscription.
      */
     pushType: pulumi.Input<string>;
     /**

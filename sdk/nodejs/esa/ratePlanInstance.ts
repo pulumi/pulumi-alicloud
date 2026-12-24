@@ -96,11 +96,11 @@ export class RatePlanInstance extends pulumi.CustomResource {
      */
     declare public readonly coverage: pulumi.Output<string | undefined>;
     /**
-     * The time when the plan was purchased.
+     * (String) The time when the plan was purchased.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The instance status.
+     * (String) The instance status.
      */
     declare public /*out*/ readonly instanceStatus: pulumi.Output<string>;
     /**
@@ -121,7 +121,7 @@ export class RatePlanInstance extends pulumi.CustomResource {
      */
     declare public readonly planName: pulumi.Output<string | undefined>;
     /**
-     * The plan status.
+     * (String) The plan status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -193,11 +193,11 @@ export interface RatePlanInstanceState {
      */
     coverage?: pulumi.Input<string | undefined>;
     /**
-     * The time when the plan was purchased.
+     * (String) The time when the plan was purchased.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The instance status.
+     * (String) The instance status.
      */
     instanceStatus?: pulumi.Input<string | undefined>;
     /**
@@ -218,7 +218,7 @@ export interface RatePlanInstanceState {
      */
     planName?: pulumi.Input<string | undefined>;
     /**
-     * The plan status.
+     * (String) The plan status.
      */
     status?: pulumi.Input<string | undefined>;
     /**

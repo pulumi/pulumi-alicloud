@@ -32,14 +32,14 @@ public final class GetFaceConfigsArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * A regex string to filter results by biz_name.
+     * A regex string to filter results by `bizName`.
      * 
      */
     @Import(name="nameRegex")
     private @Nullable Output<String> nameRegex;
 
     /**
-     * @return A regex string to filter results by biz_name.
+     * @return A regex string to filter results by `bizName`.
      * 
      */
     public Optional<Output<String>> nameRegex() {
@@ -119,7 +119,7 @@ public final class GetFaceConfigsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter results by biz_name.
+         * @param nameRegex A regex string to filter results by `bizName`.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class GetFaceConfigsArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param nameRegex A regex string to filter results by biz_name.
+         * @param nameRegex A regex string to filter results by `bizName`.
          * 
          * @return builder
          * 

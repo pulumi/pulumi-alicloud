@@ -37,17 +37,17 @@ public final class GetServiceMeshesMeshMeshConfig {
      */
     private List<GetServiceMeshesMeshMeshConfigControlPlaneLog> controlPlaneLogs;
     /**
-     * @return Whether or not to enable the use of a custom zipkin.
+     * @return (Bool) Whether or not to enable the use of a custom zipkin.
      * 
      */
     private Boolean customizedZipkin;
     /**
-     * @return Whether to enable service can access the service through the nearest node access.
+     * @return (Bool) Whether to enable service can access the service through the nearest node access.
      * 
      */
     private Boolean enableLocalityLb;
     /**
-     * @return The IP ADDRESS range.
+     * @return (String) The IP ADDRESS range.
      * 
      */
     private String includeIpRanges;
@@ -62,7 +62,7 @@ public final class GetServiceMeshesMeshMeshConfig {
      */
     private List<GetServiceMeshesMeshMeshConfigOpa> opas;
     /**
-     * @return The policy of the Out to the traffic.
+     * @return (String) The policy of the Out to the traffic.
      * 
      */
     private String outboundTrafficPolicy;
@@ -87,12 +87,12 @@ public final class GetServiceMeshesMeshMeshConfig {
      */
     private List<GetServiceMeshesMeshMeshConfigSidecarInjector> sidecarInjectors;
     /**
-     * @return Whether to enable acquisition Prometheus metrics.
+     * @return (Bool) Whether to enable acquisition Prometheus metrics.
      * 
      */
     private Boolean telemetry;
     /**
-     * @return Whether to enable link trace.
+     * @return (Bool) Whether to enable link trace.
      * 
      */
     private Boolean tracing;
@@ -120,21 +120,21 @@ public final class GetServiceMeshesMeshMeshConfig {
         return this.controlPlaneLogs;
     }
     /**
-     * @return Whether or not to enable the use of a custom zipkin.
+     * @return (Bool) Whether or not to enable the use of a custom zipkin.
      * 
      */
     public Boolean customizedZipkin() {
         return this.customizedZipkin;
     }
     /**
-     * @return Whether to enable service can access the service through the nearest node access.
+     * @return (Bool) Whether to enable service can access the service through the nearest node access.
      * 
      */
     public Boolean enableLocalityLb() {
         return this.enableLocalityLb;
     }
     /**
-     * @return The IP ADDRESS range.
+     * @return (String) The IP ADDRESS range.
      * 
      */
     public String includeIpRanges() {
@@ -155,7 +155,7 @@ public final class GetServiceMeshesMeshMeshConfig {
         return this.opas;
     }
     /**
-     * @return The policy of the Out to the traffic.
+     * @return (String) The policy of the Out to the traffic.
      * 
      */
     public String outboundTrafficPolicy() {
@@ -190,14 +190,14 @@ public final class GetServiceMeshesMeshMeshConfig {
         return this.sidecarInjectors;
     }
     /**
-     * @return Whether to enable acquisition Prometheus metrics.
+     * @return (Bool) Whether to enable acquisition Prometheus metrics.
      * 
      */
     public Boolean telemetry() {
         return this.telemetry;
     }
     /**
-     * @return Whether to enable link trace.
+     * @return (Bool) Whether to enable link trace.
      * 
      */
     public Boolean tracing() {

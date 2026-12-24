@@ -77,7 +77,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="coreInstanceTypes")
     def core_instance_types(self) -> Sequence['outputs.GetInstanceTypesCoreInstanceTypeResult']:
         """
-        (Available in 1.115.0+) A list of core instance types. Each element contains the following attributes:
+        (Available in 1.115.0+) A list of core instance types.
         """
         return pulumi.get(self, "core_instance_types")
 
@@ -90,7 +90,7 @@ class GetInstanceTypesResult:
     @pulumi.getter
     def engine(self) -> Optional[_builtins.str]:
         """
-        Name of the engine.
+        (String) Name of the engine.
         """
         return pulumi.get(self, "engine")
 
@@ -106,7 +106,7 @@ class GetInstanceTypesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of instance types type IDs.
+        (List) A list of instance types type IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -114,7 +114,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        Name of the instance type.
+        (String) Name of the instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -122,7 +122,7 @@ class GetInstanceTypesResult:
     @pulumi.getter(name="masterInstanceTypes")
     def master_instance_types(self) -> Sequence['outputs.GetInstanceTypesMasterInstanceTypeResult']:
         """
-        (Available in 1.115.0+) A list of master instance types. Each element contains the following attributes:
+        (Available in 1.115.0+) A list of master instance types.
         """
         return pulumi.get(self, "master_instance_types")
 
@@ -140,7 +140,7 @@ class GetInstanceTypesResult:
     @pulumi.getter
     def types(self) -> Sequence['outputs.GetInstanceTypesTypeResult']:
         """
-        (Deprecated) A list of instance types. Each element contains the following attributes:
+        A list of instance types.
         """
         return pulumi.get(self, "types")
 
@@ -148,7 +148,7 @@ class GetInstanceTypesResult:
     @pulumi.getter
     def version(self) -> Optional[_builtins.str]:
         """
-        The version of the engine.
+        (String) The version of the engine.
         """
         return pulumi.get(self, "version")
 
@@ -210,9 +210,9 @@ def get_instance_types(charge_type: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str charge_type: The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
-    :param _builtins.str disk_type: The disk type, `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`.
-    :param _builtins.str engine: The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+    :param _builtins.str charge_type: The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
+    :param _builtins.str disk_type: The disk type, `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`. Valid values: `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`.
+    :param _builtins.str engine: The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
     :param _builtins.str instance_type: The hbase instance type of create hbase cluster instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str region_id: The dest region id, default client region.
@@ -276,9 +276,9 @@ def get_instance_types_output(charge_type: pulumi.Input[Optional[_builtins.str]]
     ```
 
 
-    :param _builtins.str charge_type: The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`.
-    :param _builtins.str disk_type: The disk type, `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`.
-    :param _builtins.str engine: The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`.
+    :param _builtins.str charge_type: The charge type of create hbase cluster instance, `PrePaid` or `PostPaid`. Default Value: `PostPaid`.
+    :param _builtins.str disk_type: The disk type, `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`. Valid values: `cloud_ssd`, `cloud_essd_pl1`, `cloud_efficiency`, `local_hdd_pro`, `local_ssd_pro`.
+    :param _builtins.str engine: The engine name, `singlehbase`, `hbase`, `hbaseue`, `bds`. Valid values: `singlehbase`, `hbase`, `hbaseue`, `bds`.
     :param _builtins.str instance_type: The hbase instance type of create hbase cluster instance.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str region_id: The dest region id, default client region.

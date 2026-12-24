@@ -25,12 +25,12 @@ public final class InstanceDataDisk {
      */
     private @Nullable Boolean burstingEnabled;
     /**
-     * @return The category of the disk. Default value: `cloudEfficiency`. Valid values:
+     * @return The category of the disk. Defaults to `cloudEfficiency`. Valid values:
      * 
      */
     private @Nullable String category;
     /**
-     * @return Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloudSsd disk. If the category of this data disk was ephemeral_ssd, please don&#39;t set this param. Default value: `true`.
+     * @return Delete this data disk when the instance is destroyed. It only works on cloud, `cloudEfficiency`, `cloudEssd`, `cloudSsd` disk. If the category of this data disk was `ephemeralSsd`, please don&#39;t set this param. Default value: `true`.
      * 
      */
     private @Nullable Boolean deleteWithInstance;
@@ -106,14 +106,14 @@ public final class InstanceDataDisk {
         return Optional.ofNullable(this.burstingEnabled);
     }
     /**
-     * @return The category of the disk. Default value: `cloudEfficiency`. Valid values:
+     * @return The category of the disk. Defaults to `cloudEfficiency`. Valid values:
      * 
      */
     public Optional<String> category() {
         return Optional.ofNullable(this.category);
     }
     /**
-     * @return Delete this data disk when the instance is destroyed. It only works on cloud, cloud_efficiency, cloud_essd, cloudSsd disk. If the category of this data disk was ephemeral_ssd, please don&#39;t set this param. Default value: `true`.
+     * @return Delete this data disk when the instance is destroyed. It only works on cloud, `cloudEfficiency`, `cloudEssd`, `cloudSsd` disk. If the category of this data disk was `ephemeralSsd`, please don&#39;t set this param. Default value: `true`.
      * 
      */
     public Optional<Boolean> deleteWithInstance() {

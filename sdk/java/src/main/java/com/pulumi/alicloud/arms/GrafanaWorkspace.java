@@ -89,7 +89,7 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
     /**
      * Value Description:
      * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
      * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
      * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
      * 
@@ -100,7 +100,7 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
     /**
      * @return Value Description:
      * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
      * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
      * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
      * 
@@ -128,7 +128,7 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
     }
     /**
      * Whether to automatically renew. Value range:
-     * - true: Automatic renewal. Default value: true.
+     * - true: Automatic renewal. Default value: `true`.
      * - false: Do not renew automatically.
      * 
      */
@@ -137,7 +137,7 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Whether to automatically renew. Value range:
-     * - true: Automatic renewal. Default value: true.
+     * - true: Automatic renewal. Default value: `true`.
      * - false: Do not renew automatically.
      * 
      */
@@ -145,14 +145,14 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -197,7 +197,7 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
     /**
      * The time of the instance package. Valid values:
      * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
      * 
      */
     @Export(name="duration", refs={String.class}, tree="[0]")
@@ -206,7 +206,7 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
     /**
      * @return The time of the instance package. Valid values:
      * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
      * 
      */
     public Output<Optional<String>> duration() {
@@ -227,8 +227,8 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.grafanaVersion);
     }
     /**
-     * The edition. **Valid values:**
-     * - standard: ` Beta Edition(For internal testing only)  `
+     * The edition. Valid values:
+     * - standard: `Beta Edition(For internal testing only)`
      * - personal_edition: Developer Edition
      * - experts_edition: Pro Edition
      * - advanced_edition: Advanced Edition
@@ -238,8 +238,8 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> grafanaWorkspaceEdition;
 
     /**
-     * @return The edition. **Valid values:**
-     * - standard: ` Beta Edition(For internal testing only)  `
+     * @return The edition. Valid values:
+     * - standard: `Beta Edition(For internal testing only)`
      * - personal_edition: Developer Edition
      * - experts_edition: Pro Edition
      * - advanced_edition: Advanced Edition
@@ -263,14 +263,14 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
         return this.grafanaWorkspaceName;
     }
     /**
-     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()&#39;~! {@literal @}#$%^&amp; *-_+ =
+     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) &#39; ~ ! {@literal @} # $ % ^ &amp; * - _ + =`.
      * 
      */
     @Export(name="password", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> password;
 
     /**
-     * @return The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()&#39;~! {@literal @}#$%^&amp; *-_+ =
+     * @return The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) &#39; ~ ! {@literal @} # $ % ^ &amp; * - _ + =`.
      * 
      */
     public Output<Optional<String>> password() {
@@ -291,14 +291,14 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pricingCycle);
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {
@@ -319,14 +319,14 @@ public class GrafanaWorkspace extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

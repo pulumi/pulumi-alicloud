@@ -96,15 +96,15 @@ export class AclRule extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+     * The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
      */
     declare public readonly destCidr: pulumi.Output<string>;
     /**
-     * The range of the destination port. Valid value: 80/80.
+     * The range of the destination port. Valid value: `80/80`.
      */
     declare public readonly destPortRange: pulumi.Output<string>;
     /**
-     * The direction of the ACL rule. Valid values: in|out.
+     * The direction of the ACL rule. Valid values: `in` or `out`
      */
     declare public readonly direction: pulumi.Output<string>;
     /**
@@ -112,7 +112,7 @@ export class AclRule extends pulumi.CustomResource {
      */
     declare public readonly ipProtocol: pulumi.Output<string>;
     /**
-     * The policy used by the ACL rule. Valid values: accept|drop.
+     * The policy used by the ACL rule. Valid values: `accept` or `drop`
      */
     declare public readonly policy: pulumi.Output<string>;
     /**
@@ -120,11 +120,11 @@ export class AclRule extends pulumi.CustomResource {
      */
     declare public readonly priority: pulumi.Output<number | undefined>;
     /**
-     * The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+     * The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
      */
     declare public readonly sourceCidr: pulumi.Output<string>;
     /**
-     * The range of the source port. Valid value: 80/80.
+     * The range of the source port. Valid value: `80/80`.
      */
     declare public readonly sourcePortRange: pulumi.Output<string>;
 
@@ -206,15 +206,15 @@ export interface AclRuleState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+     * The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
      */
     destCidr?: pulumi.Input<string | undefined>;
     /**
-     * The range of the destination port. Valid value: 80/80.
+     * The range of the destination port. Valid value: `80/80`.
      */
     destPortRange?: pulumi.Input<string | undefined>;
     /**
-     * The direction of the ACL rule. Valid values: in|out.
+     * The direction of the ACL rule. Valid values: `in` or `out`
      */
     direction?: pulumi.Input<string | undefined>;
     /**
@@ -222,7 +222,7 @@ export interface AclRuleState {
      */
     ipProtocol?: pulumi.Input<string | undefined>;
     /**
-     * The policy used by the ACL rule. Valid values: accept|drop.
+     * The policy used by the ACL rule. Valid values: `accept` or `drop`
      */
     policy?: pulumi.Input<string | undefined>;
     /**
@@ -230,11 +230,11 @@ export interface AclRuleState {
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+     * The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
      */
     sourceCidr?: pulumi.Input<string | undefined>;
     /**
-     * The range of the source port. Valid value: 80/80.
+     * The range of the source port. Valid value: `80/80`.
      */
     sourcePortRange?: pulumi.Input<string | undefined>;
 }
@@ -252,15 +252,15 @@ export interface AclRuleArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The destination address. It is an IPv4 address range in CIDR format. Default value: 0.0.0.0/0.
+     * The destination address. It is an IPv4 address range in CIDR format. Default value: `0.0.0.0/0`.
      */
     destCidr: pulumi.Input<string>;
     /**
-     * The range of the destination port. Valid value: 80/80.
+     * The range of the destination port. Valid value: `80/80`.
      */
     destPortRange: pulumi.Input<string>;
     /**
-     * The direction of the ACL rule. Valid values: in|out.
+     * The direction of the ACL rule. Valid values: `in` or `out`
      */
     direction: pulumi.Input<string>;
     /**
@@ -268,7 +268,7 @@ export interface AclRuleArgs {
      */
     ipProtocol: pulumi.Input<string>;
     /**
-     * The policy used by the ACL rule. Valid values: accept|drop.
+     * The policy used by the ACL rule. Valid values: `accept` or `drop`
      */
     policy: pulumi.Input<string>;
     /**
@@ -276,11 +276,11 @@ export interface AclRuleArgs {
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * The source address. It is an IPv4 address range in the CIDR format. Default value: 0.0.0.0/0.
+     * The source address. It is an IPv4 address range in the CIDR format. Default value: `0.0.0.0/0`.
      */
     sourceCidr: pulumi.Input<string>;
     /**
-     * The range of the source port. Valid value: 80/80.
+     * The range of the source port. Valid value: `80/80`.
      */
     sourcePortRange: pulumi.Input<string>;
 }

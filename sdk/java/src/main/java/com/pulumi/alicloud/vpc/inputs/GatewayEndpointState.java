@@ -18,14 +18,14 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
     public static final GatewayEndpointState Empty = new GatewayEndpointState();
 
     /**
-     * The creation time of the VPC gateway endpoint.
+     * (String) The creation time of the VPC gateway endpoint.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the VPC gateway endpoint.
+     * @return (String) The creation time of the VPC gateway endpoint.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -95,14 +95,18 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+     * The ID list of the route table associated with the VPC gateway endpoint.
+     * 
+     * &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
      * 
      */
     @Import(name="routeTables")
     private @Nullable Output<List<String>> routeTables;
 
     /**
-     * @return The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+     * @return The ID list of the route table associated with the VPC gateway endpoint.
+     * 
+     * &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
      * 
      */
     public Optional<Output<List<String>>> routeTables() {
@@ -125,14 +129,14 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of VPC gateway endpoint.
+     * (String) The status of VPC gateway endpoint.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of VPC gateway endpoint.
+     * @return (String) The status of VPC gateway endpoint.
      * 
      */
     public Optional<Output<String>> status() {
@@ -203,7 +207,7 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The creation time of the VPC gateway endpoint.
+         * @param createTime (String) The creation time of the VPC gateway endpoint.
          * 
          * @return builder
          * 
@@ -214,7 +218,7 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param createTime The creation time of the VPC gateway endpoint.
+         * @param createTime (String) The creation time of the VPC gateway endpoint.
          * 
          * @return builder
          * 
@@ -310,7 +314,9 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param routeTables The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+         * @param routeTables The ID list of the route table associated with the VPC gateway endpoint.
+         * 
+         * &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
          * 
          * @return builder
          * 
@@ -321,7 +327,9 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param routeTables The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+         * @param routeTables The ID list of the route table associated with the VPC gateway endpoint.
+         * 
+         * &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
          * 
          * @return builder
          * 
@@ -331,7 +339,9 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param routeTables The ID list of the route table associated with the VPC gateway endpoint. **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
+         * @param routeTables The ID list of the route table associated with the VPC gateway endpoint.
+         * 
+         * &gt; **NOTE:** this argument cannot be set at the same time as `alicloud.vpc.GatewayEndpointRouteTableAttachment`.
          * 
          * @return builder
          * 
@@ -362,7 +372,7 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of VPC gateway endpoint.
+         * @param status (String) The status of VPC gateway endpoint.
          * 
          * @return builder
          * 
@@ -373,7 +383,7 @@ public final class GatewayEndpointState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of VPC gateway endpoint.
+         * @param status (String) The status of VPC gateway endpoint.
          * 
          * @return builder
          * 

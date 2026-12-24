@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string FingerPrint;
         /// <summary>
-        /// The ID of the Key Pair.
+        /// (String) The ID of the Key Pair.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,11 +26,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsKeyPairsKeyPairInstanceResult> Instances;
         /// <summary>
-        /// The name of the key pair.
+        /// (String) The name of the key pair.
         /// </summary>
         public readonly string KeyName;
         /// <summary>
-        /// The name of the Key Pair.
+        /// (String) The name of the Key Pair.
         /// </summary>
         public readonly string KeyPairName;
         /// <summary>

@@ -165,7 +165,7 @@ export interface GetEnvServiceMonitorsArgs {
  */
 export interface GetEnvServiceMonitorsResult {
     /**
-     * The environment ID.
+     * (String) The environment ID.
      */
     readonly environmentId: string;
     /**
@@ -174,12 +174,12 @@ export interface GetEnvServiceMonitorsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of ARMS Env Service Monitors. Each element contains the following attributes:
+     * A list of ARMS Env Service Monitors.
      */
     readonly monitors: outputs.arms.GetEnvServiceMonitorsMonitor[];
     readonly nameRegex?: string;
     /**
-     * A list of ARMS Env Service Monitor names.
+     * (List) A list of ARMS Env Service Monitor names.
      */
     readonly names: string[];
     readonly outputFile?: string;

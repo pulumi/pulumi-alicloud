@@ -115,7 +115,7 @@ type LookupAccessKeyPolicyArgs struct {
 
 // A collection of values returned by getAccessKeyPolicy.
 type LookupAccessKeyPolicyResult struct {
-	// The network access restriction policy in JSON format.
+	// (String) The network access restriction policy in JSON format.
 	AccessKeyPolicy string `pulumi:"accessKeyPolicy"`
 	// The provider-assigned unique ID for this managed resource.
 	Id                string  `pulumi:"id"`
@@ -155,7 +155,7 @@ func (o LookupAccessKeyPolicyResultOutput) ToLookupAccessKeyPolicyResultOutputWi
 	return o
 }
 
-// The network access restriction policy in JSON format.
+// (String) The network access restriction policy in JSON format.
 func (o LookupAccessKeyPolicyResultOutput) AccessKeyPolicy() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupAccessKeyPolicyResult) string { return v.AccessKeyPolicy }).(pulumi.StringOutput)
 }

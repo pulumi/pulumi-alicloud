@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVbrPconnAssociationsResult {
     /**
-     * @return A list of Vbr Pconn Association Entries. Each element contains the following attributes:
+     * @return A list of Vbr Pconn Association Entries.
      * 
      */
     private List<GetVbrPconnAssociationsAssociation> associations;
@@ -30,14 +30,14 @@ public final class GetVbrPconnAssociationsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return The ID of the VBR instance.
+     * @return (String) The ID of the VBR instance.
      * 
      */
     private @Nullable String vbrId;
 
     private GetVbrPconnAssociationsResult() {}
     /**
-     * @return A list of Vbr Pconn Association Entries. Each element contains the following attributes:
+     * @return A list of Vbr Pconn Association Entries.
      * 
      */
     public List<GetVbrPconnAssociationsAssociation> associations() {
@@ -63,7 +63,7 @@ public final class GetVbrPconnAssociationsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return The ID of the VBR instance.
+     * @return (String) The ID of the VBR instance.
      * 
      */
     public Optional<String> vbrId() {

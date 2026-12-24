@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetReceiversReceiverse {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Receivers.
+     * @return (String) The ID of the Receivers.
      * 
      */
     private String id;
     /**
-     * @return The Receivers Alias.
+     * @return (String) The Receivers Alias.
      * 
      */
     private String receiversAlias;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String receiversId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String receiversName;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid Values: `0` means uploading, `1` means upload completed.
      * 
      */
     private Integer status;
 
     private GetReceiversReceiverse() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description.
+     * @return (String) The description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Receivers.
+     * @return (String) The ID of the Receivers.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Receivers Alias.
+     * @return (String) The Receivers Alias.
      * 
      */
     public String receiversAlias() {
         return this.receiversAlias;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String receiversId() {
         return this.receiversId;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String receiversName() {
         return this.receiversName;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid Values: `0` means uploading, `1` means upload completed.
      * 
      */
     public Integer status() {

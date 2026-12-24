@@ -163,7 +163,7 @@ export class GatewayVcoRoute extends pulumi.CustomResource {
      */
     declare public readonly routeDest: pulumi.Output<string>;
     /**
-     * The status of the vpn route entry.
+     * (String) The status of the vpn route entry.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -237,7 +237,7 @@ export interface GatewayVcoRouteState {
      */
     routeDest?: pulumi.Input<string | undefined>;
     /**
-     * The status of the vpn route entry.
+     * (String) The status of the vpn route entry.
      */
     status?: pulumi.Input<string | undefined>;
     /**

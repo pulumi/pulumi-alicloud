@@ -91,14 +91,14 @@ public class Store extends com.pulumi.resources.CustomResource {
         return this.capacity;
     }
     /**
-     * The creation time of the instance (ISO 8601).
+     * (String) The creation time of the instance (ISO 8601).
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the instance (ISO 8601).
+     * @return (String) The creation time of the instance (ISO 8601).
      * 
      */
     public Output<String> createTime() {
@@ -161,14 +161,14 @@ public class Store extends com.pulumi.resources.CustomResource {
         return this.paymentType;
     }
     /**
-     * The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+     * (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
+     * @return (String) The status of the instance. Valid values: `Creating`, `Available`, `InUse`, `Stopping`, `Stopped`, `Deleting`.
      * 
      */
     public Output<String> status() {

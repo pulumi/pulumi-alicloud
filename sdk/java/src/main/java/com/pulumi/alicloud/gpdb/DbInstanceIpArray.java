@@ -140,14 +140,14 @@ public class DbInstanceIpArray extends com.pulumi.resources.CustomResource {
         return this.dbInstanceId;
     }
     /**
-     * The default is empty. To distinguish between different attribute values, the console does not display groups with the &#39;hidden&#39; attribute.
+     * The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
      * 
      */
     @Export(name="dbInstanceIpArrayAttribute", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> dbInstanceIpArrayAttribute;
 
     /**
-     * @return The default is empty. To distinguish between different attribute values, the console does not display groups with the &#39;hidden&#39; attribute.
+     * @return The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
      * 
      */
     public Output<Optional<String>> dbInstanceIpArrayAttribute() {

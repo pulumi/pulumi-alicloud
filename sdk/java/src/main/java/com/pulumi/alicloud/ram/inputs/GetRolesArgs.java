@@ -78,14 +78,18 @@ public final class GetRolesArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+     * The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+     * 
+     * &gt; **NOTE:** `policyType` takes effect only when `policyName` is set.
      * 
      */
     @Import(name="policyType")
     private @Nullable Output<String> policyType;
 
     /**
-     * @return The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+     * @return The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+     * 
+     * &gt; **NOTE:** `policyType` takes effect only when `policyName` is set.
      * 
      */
     public Optional<Output<String>> policyType() {
@@ -231,7 +235,9 @@ public final class GetRolesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param policyType The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+         * @param policyType The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+         * 
+         * &gt; **NOTE:** `policyType` takes effect only when `policyName` is set.
          * 
          * @return builder
          * 
@@ -242,7 +248,9 @@ public final class GetRolesArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param policyType The type of the policy. Default value: `System`. Valid values: `System`, `Custom`. **Note:** `policyType` takes effect only when `policyName` is set.
+         * @param policyType The type of the policy. Default value: `System`. Valid values: `System`, `Custom`.
+         * 
+         * &gt; **NOTE:** `policyType` takes effect only when `policyName` is set.
          * 
          * @return builder
          * 

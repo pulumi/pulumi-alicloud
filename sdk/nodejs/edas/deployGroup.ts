@@ -107,7 +107,7 @@ export class DeployGroup extends pulumi.CustomResource {
      */
     declare public readonly groupName: pulumi.Output<string>;
     /**
-     * The type of the instance group that you want to create. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+     * (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
      */
     declare public /*out*/ readonly groupType: pulumi.Output<number>;
 
@@ -157,7 +157,7 @@ export interface DeployGroupState {
      */
     groupName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the instance group that you want to create. Valid values: 0: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
+     * (Int) The type of the instance group. Valid values: `0`: Default group. 1: Phased release is disabled for traffic management. 2: Phased release is enabled for traffic management.
      */
     groupType?: pulumi.Input<number | undefined>;
 }

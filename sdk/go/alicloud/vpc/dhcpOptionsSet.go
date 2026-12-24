@@ -72,7 +72,7 @@ import (
 type DhcpOptionsSet struct {
 	pulumi.CustomResourceState
 
-	// Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+	// Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
 	//
 	// Deprecated: Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.
 	AssociateVpcs DhcpOptionsSetAssociateVpcArrayOutput `pulumi:"associateVpcs"`
@@ -90,18 +90,18 @@ type DhcpOptionsSet struct {
 	// Whether to PreCheck only this request, value:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
 	// The lease time of the IPv6 DHCP option set.
-	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
 	Ipv6LeaseTime pulumi.StringOutput `pulumi:"ipv6LeaseTime"`
 	// The lease time of the IPv4 addresses for the DHCP options set.
-	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
 	LeaseTime pulumi.StringOutput `pulumi:"leaseTime"`
-	// The ID of the account to which the DHCP options set belongs.
+	// (Int) The ID of the account to which the DHCP options set belongs.
 	OwnerId pulumi.IntOutput `pulumi:"ownerId"`
 	// The ID of the resource group to which the DHCP options set belongs.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Tags of the current resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -137,7 +137,7 @@ func GetDhcpOptionsSet(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DhcpOptionsSet resources.
 type dhcpOptionsSetState struct {
-	// Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+	// Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
 	//
 	// Deprecated: Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.
 	AssociateVpcs []DhcpOptionsSetAssociateVpc `pulumi:"associateVpcs"`
@@ -155,25 +155,25 @@ type dhcpOptionsSetState struct {
 	// Whether to PreCheck only this request, value:
 	DryRun *bool `pulumi:"dryRun"`
 	// The lease time of the IPv6 DHCP option set.
-	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
 	Ipv6LeaseTime *string `pulumi:"ipv6LeaseTime"`
 	// The lease time of the IPv4 addresses for the DHCP options set.
-	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
 	LeaseTime *string `pulumi:"leaseTime"`
-	// The ID of the account to which the DHCP options set belongs.
+	// (Int) The ID of the account to which the DHCP options set belongs.
 	OwnerId *int `pulumi:"ownerId"`
 	// The ID of the resource group to which the DHCP options set belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// Tags of the current resource.
 	Tags map[string]string `pulumi:"tags"`
 }
 
 type DhcpOptionsSetState struct {
-	// Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+	// Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
 	//
 	// Deprecated: Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.
 	AssociateVpcs DhcpOptionsSetAssociateVpcArrayInput
@@ -191,18 +191,18 @@ type DhcpOptionsSetState struct {
 	// Whether to PreCheck only this request, value:
 	DryRun pulumi.BoolPtrInput
 	// The lease time of the IPv6 DHCP option set.
-	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
 	Ipv6LeaseTime pulumi.StringPtrInput
 	// The lease time of the IPv4 addresses for the DHCP options set.
-	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
 	LeaseTime pulumi.StringPtrInput
-	// The ID of the account to which the DHCP options set belongs.
+	// (Int) The ID of the account to which the DHCP options set belongs.
 	OwnerId pulumi.IntPtrInput
 	// The ID of the resource group to which the DHCP options set belongs.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// Tags of the current resource.
 	Tags pulumi.StringMapInput
@@ -219,7 +219,7 @@ func DhcpOptionsSetExists(ctx *pulumi.Context,
 }
 
 type dhcpOptionsSetArgs struct {
-	// Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+	// Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
 	//
 	// Deprecated: Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.
 	AssociateVpcs []DhcpOptionsSetAssociateVpc `pulumi:"associateVpcs"`
@@ -237,12 +237,12 @@ type dhcpOptionsSetArgs struct {
 	// Whether to PreCheck only this request, value:
 	DryRun *bool `pulumi:"dryRun"`
 	// The lease time of the IPv6 DHCP option set.
-	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
 	Ipv6LeaseTime *string `pulumi:"ipv6LeaseTime"`
 	// The lease time of the IPv4 addresses for the DHCP options set.
-	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
 	LeaseTime *string `pulumi:"leaseTime"`
 	// The ID of the resource group to which the DHCP options set belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -252,7 +252,7 @@ type dhcpOptionsSetArgs struct {
 
 // The set of arguments for constructing a DhcpOptionsSet resource.
 type DhcpOptionsSetArgs struct {
-	// Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+	// Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
 	//
 	// Deprecated: Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.
 	AssociateVpcs DhcpOptionsSetAssociateVpcArrayInput
@@ -270,12 +270,12 @@ type DhcpOptionsSetArgs struct {
 	// Whether to PreCheck only this request, value:
 	DryRun pulumi.BoolPtrInput
 	// The lease time of the IPv6 DHCP option set.
-	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+	// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+	// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
 	Ipv6LeaseTime pulumi.StringPtrInput
 	// The lease time of the IPv4 addresses for the DHCP options set.
-	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+	// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+	// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
 	LeaseTime pulumi.StringPtrInput
 	// The ID of the resource group to which the DHCP options set belongs.
 	ResourceGroupId pulumi.StringPtrInput
@@ -370,7 +370,7 @@ func (o DhcpOptionsSetOutput) ToDhcpOptionsSetOutputWithContext(ctx context.Cont
 	return o
 }
 
-// Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
+// Field `associateVpcs` has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource `vpc.DhcpOptionsSetAttachment` to attach DhcpOptionsSet and Vpc. See `associateVpcs` below.
 //
 // Deprecated: Field 'associate_vpcs' has been deprecated from provider version 1.153.0. Field 'associate_vpcs' has been deprecated from provider version 1.153.0 and it will be removed in the future version. Please use the new resource 'alicloud_vpc_dhcp_options_set_attachment' to attach DhcpOptionsSet and Vpc.
 func (o DhcpOptionsSetOutput) AssociateVpcs() DhcpOptionsSetAssociateVpcArrayOutput {
@@ -406,20 +406,20 @@ func (o DhcpOptionsSetOutput) DryRun() pulumi.BoolPtrOutput {
 }
 
 // The lease time of the IPv6 DHCP option set.
-// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: 87600h.
-// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: 1d.
+// When the lease time is set to hours: Unit: h. Value range: 24h ~ 1176h,87600h ~ 175200h. Default value: `87600h`.
+// When the lease time is set to day: Unit: d. Value range: 1d ~ 49d,3650d ~ 7300d. Default value: `1d`.
 func (o DhcpOptionsSetOutput) Ipv6LeaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *DhcpOptionsSet) pulumi.StringOutput { return v.Ipv6LeaseTime }).(pulumi.StringOutput)
 }
 
 // The lease time of the IPv4 addresses for the DHCP options set.
-// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: 87600h.
-// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: 3650d.
+// If you use hours as the unit, valid values are 24h to 1176h and 87600h to 175200h. Default value: `87600h`.
+// If you use days as the unit, valid values are 1d to 49d and 3650d to 7300d. Default value: `3650d`.
 func (o DhcpOptionsSetOutput) LeaseTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *DhcpOptionsSet) pulumi.StringOutput { return v.LeaseTime }).(pulumi.StringOutput)
 }
 
-// The ID of the account to which the DHCP options set belongs.
+// (Int) The ID of the account to which the DHCP options set belongs.
 func (o DhcpOptionsSetOutput) OwnerId() pulumi.IntOutput {
 	return o.ApplyT(func(v *DhcpOptionsSet) pulumi.IntOutput { return v.OwnerId }).(pulumi.IntOutput)
 }
@@ -429,7 +429,7 @@ func (o DhcpOptionsSetOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DhcpOptionsSet) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o DhcpOptionsSetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DhcpOptionsSet) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

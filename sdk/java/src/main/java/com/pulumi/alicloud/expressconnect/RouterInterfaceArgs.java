@@ -35,7 +35,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.263.0.
+     * . Field `name` has been deprecated from provider version 1.263.0.
      * 
      * @deprecated Field &#39;auto_pay&#39; has been deprecated since provider version 1.263.0.
      * 
@@ -45,7 +45,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
     private @Nullable Output<Boolean> autoPay;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.263.0.
+     * @return . Field `name` has been deprecated from provider version 1.263.0.
      * 
      * @deprecated Field &#39;auto_pay&#39; has been deprecated since provider version 1.263.0.
      * 
@@ -191,7 +191,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * . Field &#39;router_table_id&#39; has been deprecated from provider version 1.263.0.
+     * . Field `routerTableId` has been deprecated from provider version 1.263.0.
      * 
      * @deprecated Field &#39;opposite_interface_id&#39; has been deprecated since provider version 1.263.0.
      * 
@@ -201,7 +201,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
     private @Nullable Output<String> oppositeInterfaceId;
 
     /**
-     * @return . Field &#39;router_table_id&#39; has been deprecated from provider version 1.263.0.
+     * @return . Field `routerTableId` has been deprecated from provider version 1.263.0.
      * 
      * @deprecated Field &#39;opposite_interface_id&#39; has been deprecated since provider version 1.263.0.
      * 
@@ -258,8 +258,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The router type associated with the peer router interface. Valid values:
-     * - VRouter: VPC router.
-     * - VBR: Virtual Border Router.
+     * - `VRouter`: VPC router.
+     * - `VBR`: Virtual Border Router.
      * 
      */
     @Import(name="oppositeRouterType")
@@ -267,8 +267,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The router type associated with the peer router interface. Valid values:
-     * - VRouter: VPC router.
-     * - VBR: Virtual Border Router.
+     * - `VRouter`: VPC router.
+     * - `VBR`: Virtual Border Router.
      * 
      */
     public Optional<Output<String>> oppositeRouterType() {
@@ -277,8 +277,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The payment method of the router interface. Valid values:
-     * - Subscription : PrePaid.
-     * - PayAsYouGo : PostPaid.
+     * - `Subscription` : PrePaid.
+     * - `PayAsYouGo` : PostPaid.
      * 
      */
     @Import(name="paymentType")
@@ -286,8 +286,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The payment method of the router interface. Valid values:
-     * - Subscription : PrePaid.
-     * - PayAsYouGo : PostPaid.
+     * - `Subscription` : PrePaid.
+     * - `PayAsYouGo` : PostPaid.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -295,9 +295,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * Purchase duration, value:
-     * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-     * - When you choose to pay per year, the value range is **1 to 3**.
+     * The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
      * 
      * &gt; **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
      * 
@@ -308,9 +306,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
     private @Nullable Output<Integer> period;
 
     /**
-     * @return Purchase duration, value:
-     * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-     * - When you choose to pay per year, the value range is **1 to 3**.
+     * @return The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
      * 
      * &gt; **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
      * 
@@ -365,8 +361,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The role of the router interface. Valid values:
-     * - InitiatingSide : the initiator of the connection.
-     * - AcceptingSide : Connect to the receiving end.
+     * - `InitiatingSide` : the initiator of the connection.
+     * - `AcceptingSide` : Connect to the receiving end.
      * 
      */
     @Import(name="role", required=true)
@@ -374,8 +370,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The role of the router interface. Valid values:
-     * - InitiatingSide : the initiator of the connection.
-     * - AcceptingSide : Connect to the receiving end.
+     * - `InitiatingSide` : the initiator of the connection.
+     * - `AcceptingSide` : Connect to the receiving end.
      * 
      */
     public Output<String> role() {
@@ -414,8 +410,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The type of the router where the routing table resides. Valid values:
-     * - VRouter:VPC router
-     * - VBR: Border Router
+     * - `VRouter`:VPC router
+     * - `VBR`: Border Router
      * 
      */
     @Import(name="routerType", required=true)
@@ -423,8 +419,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The type of the router where the routing table resides. Valid values:
-     * - VRouter:VPC router
-     * - VBR: Border Router
+     * - `VRouter`:VPC router
+     * - `VBR`: Border Router
      * 
      */
     public Output<String> routerType() {
@@ -433,18 +429,19 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-     * - Mini.2: 2 Mbps
-     * - Mini.5: 5 Mbps
-     * - Small.1: 10 Mbps
-     * - Small.2: 20 Mbps
-     * - Small.5: 50 Mbps
-     * - Middle.1: 100 Mbps
-     * - Middle.2: 200 Mbps
-     * - Middle.5: 500 Mbps
-     * - Large.1: 1000 Mbps
-     * - Large.2: 2000 Mbps
-     * - Large.5: 5000 Mbps
-     * - Xlarge.1: 10000 Mbps
+     * - `Mini.2`: 2 Mbps
+     * - `Mini.5`: 5 Mbps
+     * - `Small.1`: 10 Mbps
+     * - `Small.2`: 20 Mbps
+     * - `Small.5`: 50 Mbps
+     * - `Middle.1`: 100 Mbps
+     * - `Middle.2`: 200 Mbps
+     * - `Middle.5`: 500 Mbps
+     * - `Large.1`: 1000 Mbps
+     * - `Large.2`: 2000 Mbps
+     * - `Large.5`: 5000 Mbps
+     * - `Xlarge.1`: 10000 Mbps
+     * - `Negative`
      * 
      * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
      * 
@@ -454,18 +451,19 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-     * - Mini.2: 2 Mbps
-     * - Mini.5: 5 Mbps
-     * - Small.1: 10 Mbps
-     * - Small.2: 20 Mbps
-     * - Small.5: 50 Mbps
-     * - Middle.1: 100 Mbps
-     * - Middle.2: 200 Mbps
-     * - Middle.5: 500 Mbps
-     * - Large.1: 1000 Mbps
-     * - Large.2: 2000 Mbps
-     * - Large.5: 5000 Mbps
-     * - Xlarge.1: 10000 Mbps
+     * - `Mini.2`: 2 Mbps
+     * - `Mini.5`: 5 Mbps
+     * - `Small.1`: 10 Mbps
+     * - `Small.2`: 20 Mbps
+     * - `Small.5`: 50 Mbps
+     * - `Middle.1`: 100 Mbps
+     * - `Middle.2`: 200 Mbps
+     * - `Middle.5`: 500 Mbps
+     * - `Large.1`: 1000 Mbps
+     * - `Large.2`: 2000 Mbps
+     * - `Large.5`: 5000 Mbps
+     * - `Xlarge.1`: 10000 Mbps
+     * - `Negative`
      * 
      * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
      * 
@@ -476,16 +474,16 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * Resource attribute fields that represent the status of the resource. Value range:
-     * - Idle : Initialize.
-     * - Connecting : the initiator is in the process of Connecting.
-     * - AcceptingConnecting : the receiving end is being connected.
-     * - Activating : Restoring.
-     * - Active : Normal.
-     * - Modifying : Modifying.
-     * - Deactivating : Freezing.
-     * - Inactive : Frozen.
-     * - Deleting : Deleting.
-     * - Deleted : Deleted.
+     * - `Idle` : Initialize.
+     * - `Connecting` : the initiator is in the process of Connecting.
+     * - `AcceptingConnecting` : the receiving end is being connected.
+     * - `Activating` : Restoring.
+     * - `Active` : Normal.
+     * - `Modifying` : Modifying.
+     * - `Deactivating` : Freezing.
+     * - `Inactive` : Frozen.
+     * - `Deleting` : Deleting.
+     * - `Deleted` : Deleted.
      * 
      */
     @Import(name="status")
@@ -493,16 +491,16 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
     /**
      * @return Resource attribute fields that represent the status of the resource. Value range:
-     * - Idle : Initialize.
-     * - Connecting : the initiator is in the process of Connecting.
-     * - AcceptingConnecting : the receiving end is being connected.
-     * - Activating : Restoring.
-     * - Active : Normal.
-     * - Modifying : Modifying.
-     * - Deactivating : Freezing.
-     * - Inactive : Frozen.
-     * - Deleting : Deleting.
-     * - Deleted : Deleted.
+     * - `Idle` : Initialize.
+     * - `Connecting` : the initiator is in the process of Connecting.
+     * - `AcceptingConnecting` : the receiving end is being connected.
+     * - `Activating` : Restoring.
+     * - `Active` : Normal.
+     * - `Modifying` : Modifying.
+     * - `Deactivating` : Freezing.
+     * - `Inactive` : Frozen.
+     * - `Deleting` : Deleting.
+     * - `Deleted` : Deleted.
      * 
      */
     public Optional<Output<String>> status() {
@@ -600,7 +598,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param autoPay . Field &#39;name&#39; has been deprecated from provider version 1.263.0.
+         * @param autoPay . Field `name` has been deprecated from provider version 1.263.0.
          * 
          * @return builder
          * 
@@ -614,7 +612,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param autoPay . Field &#39;name&#39; has been deprecated from provider version 1.263.0.
+         * @param autoPay . Field `name` has been deprecated from provider version 1.263.0.
          * 
          * @return builder
          * 
@@ -816,7 +814,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param oppositeInterfaceId . Field &#39;router_table_id&#39; has been deprecated from provider version 1.263.0.
+         * @param oppositeInterfaceId . Field `routerTableId` has been deprecated from provider version 1.263.0.
          * 
          * @return builder
          * 
@@ -830,7 +828,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param oppositeInterfaceId . Field &#39;router_table_id&#39; has been deprecated from provider version 1.263.0.
+         * @param oppositeInterfaceId . Field `routerTableId` has been deprecated from provider version 1.263.0.
          * 
          * @return builder
          * 
@@ -907,8 +905,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param oppositeRouterType The router type associated with the peer router interface. Valid values:
-         * - VRouter: VPC router.
-         * - VBR: Virtual Border Router.
+         * - `VRouter`: VPC router.
+         * - `VBR`: Virtual Border Router.
          * 
          * @return builder
          * 
@@ -920,8 +918,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param oppositeRouterType The router type associated with the peer router interface. Valid values:
-         * - VRouter: VPC router.
-         * - VBR: Virtual Border Router.
+         * - `VRouter`: VPC router.
+         * - `VBR`: Virtual Border Router.
          * 
          * @return builder
          * 
@@ -932,8 +930,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param paymentType The payment method of the router interface. Valid values:
-         * - Subscription : PrePaid.
-         * - PayAsYouGo : PostPaid.
+         * - `Subscription` : PrePaid.
+         * - `PayAsYouGo` : PostPaid.
          * 
          * @return builder
          * 
@@ -945,8 +943,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param paymentType The payment method of the router interface. Valid values:
-         * - Subscription : PrePaid.
-         * - PayAsYouGo : PostPaid.
+         * - `Subscription` : PrePaid.
+         * - `PayAsYouGo` : PostPaid.
          * 
          * @return builder
          * 
@@ -956,9 +954,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param period Purchase duration, value:
-         * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-         * - When you choose to pay per year, the value range is **1 to 3**.
+         * @param period The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
          * 
          * &gt; **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
          * 
@@ -973,9 +969,7 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param period Purchase duration, value:
-         * - When you choose to pay on a monthly basis, the value range is **1 to 9**.
-         * - When you choose to pay per year, the value range is **1 to 3**.
+         * @param period The purchase duration. Valid values: `1` to `9` when paying monthly, or `1` to `3` when paying yearly.
          * 
          * &gt; **NOTE:**  `period` is required when the value of the parameter `paymentType` is `Subscription`.
          * 
@@ -1044,8 +1038,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param role The role of the router interface. Valid values:
-         * - InitiatingSide : the initiator of the connection.
-         * - AcceptingSide : Connect to the receiving end.
+         * - `InitiatingSide` : the initiator of the connection.
+         * - `AcceptingSide` : Connect to the receiving end.
          * 
          * @return builder
          * 
@@ -1057,8 +1051,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param role The role of the router interface. Valid values:
-         * - InitiatingSide : the initiator of the connection.
-         * - AcceptingSide : Connect to the receiving end.
+         * - `InitiatingSide` : the initiator of the connection.
+         * - `AcceptingSide` : Connect to the receiving end.
          * 
          * @return builder
          * 
@@ -1111,8 +1105,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param routerType The type of the router where the routing table resides. Valid values:
-         * - VRouter:VPC router
-         * - VBR: Border Router
+         * - `VRouter`:VPC router
+         * - `VBR`: Border Router
          * 
          * @return builder
          * 
@@ -1124,8 +1118,8 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param routerType The type of the router where the routing table resides. Valid values:
-         * - VRouter:VPC router
-         * - VBR: Border Router
+         * - `VRouter`:VPC router
+         * - `VBR`: Border Router
          * 
          * @return builder
          * 
@@ -1136,18 +1130,19 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param spec The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-         * - Mini.2: 2 Mbps
-         * - Mini.5: 5 Mbps
-         * - Small.1: 10 Mbps
-         * - Small.2: 20 Mbps
-         * - Small.5: 50 Mbps
-         * - Middle.1: 100 Mbps
-         * - Middle.2: 200 Mbps
-         * - Middle.5: 500 Mbps
-         * - Large.1: 1000 Mbps
-         * - Large.2: 2000 Mbps
-         * - Large.5: 5000 Mbps
-         * - Xlarge.1: 10000 Mbps
+         * - `Mini.2`: 2 Mbps
+         * - `Mini.5`: 5 Mbps
+         * - `Small.1`: 10 Mbps
+         * - `Small.2`: 20 Mbps
+         * - `Small.5`: 50 Mbps
+         * - `Middle.1`: 100 Mbps
+         * - `Middle.2`: 200 Mbps
+         * - `Middle.5`: 500 Mbps
+         * - `Large.1`: 1000 Mbps
+         * - `Large.2`: 2000 Mbps
+         * - `Large.5`: 5000 Mbps
+         * - `Xlarge.1`: 10000 Mbps
+         * - `Negative`
          * 
          * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
          * 
@@ -1161,18 +1156,19 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param spec The specification of the router interface. The available specifications and corresponding bandwidth values are as follows:
-         * - Mini.2: 2 Mbps
-         * - Mini.5: 5 Mbps
-         * - Small.1: 10 Mbps
-         * - Small.2: 20 Mbps
-         * - Small.5: 50 Mbps
-         * - Middle.1: 100 Mbps
-         * - Middle.2: 200 Mbps
-         * - Middle.5: 500 Mbps
-         * - Large.1: 1000 Mbps
-         * - Large.2: 2000 Mbps
-         * - Large.5: 5000 Mbps
-         * - Xlarge.1: 10000 Mbps
+         * - `Mini.2`: 2 Mbps
+         * - `Mini.5`: 5 Mbps
+         * - `Small.1`: 10 Mbps
+         * - `Small.2`: 20 Mbps
+         * - `Small.5`: 50 Mbps
+         * - `Middle.1`: 100 Mbps
+         * - `Middle.2`: 200 Mbps
+         * - `Middle.5`: 500 Mbps
+         * - `Large.1`: 1000 Mbps
+         * - `Large.2`: 2000 Mbps
+         * - `Large.5`: 5000 Mbps
+         * - `Xlarge.1`: 10000 Mbps
+         * - `Negative`
          * 
          * When the Role is AcceptingSide (connecting to the receiving end), the Spec value is Negative, which means that the specification is not involved in creating the receiving end router interface.
          * 
@@ -1185,16 +1181,16 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param status Resource attribute fields that represent the status of the resource. Value range:
-         * - Idle : Initialize.
-         * - Connecting : the initiator is in the process of Connecting.
-         * - AcceptingConnecting : the receiving end is being connected.
-         * - Activating : Restoring.
-         * - Active : Normal.
-         * - Modifying : Modifying.
-         * - Deactivating : Freezing.
-         * - Inactive : Frozen.
-         * - Deleting : Deleting.
-         * - Deleted : Deleted.
+         * - `Idle` : Initialize.
+         * - `Connecting` : the initiator is in the process of Connecting.
+         * - `AcceptingConnecting` : the receiving end is being connected.
+         * - `Activating` : Restoring.
+         * - `Active` : Normal.
+         * - `Modifying` : Modifying.
+         * - `Deactivating` : Freezing.
+         * - `Inactive` : Frozen.
+         * - `Deleting` : Deleting.
+         * - `Deleted` : Deleted.
          * 
          * @return builder
          * 
@@ -1206,16 +1202,16 @@ public final class RouterInterfaceArgs extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param status Resource attribute fields that represent the status of the resource. Value range:
-         * - Idle : Initialize.
-         * - Connecting : the initiator is in the process of Connecting.
-         * - AcceptingConnecting : the receiving end is being connected.
-         * - Activating : Restoring.
-         * - Active : Normal.
-         * - Modifying : Modifying.
-         * - Deactivating : Freezing.
-         * - Inactive : Frozen.
-         * - Deleting : Deleting.
-         * - Deleted : Deleted.
+         * - `Idle` : Initialize.
+         * - `Connecting` : the initiator is in the process of Connecting.
+         * - `AcceptingConnecting` : the receiving end is being connected.
+         * - `Activating` : Restoring.
+         * - `Active` : Normal.
+         * - `Modifying` : Modifying.
+         * - `Deactivating` : Freezing.
+         * - `Inactive` : Frozen.
+         * - `Deleting` : Deleting.
+         * - `Deleted` : Deleted.
          * 
          * @return builder
          * 

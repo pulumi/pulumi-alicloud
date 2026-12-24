@@ -44,7 +44,7 @@ import * as utilities from "../utilities";
  *     vswitchName: `${name}-bar`,
  * });
  * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
- *     name: myName,
+ *     securityGroupName: myName,
  *     vpcId: defaultNetwork.id,
  * });
  * const defaultScalingGroup = new alicloud.ess.ScalingGroup("default", {
@@ -67,6 +67,7 @@ import * as utilities from "../utilities";
  *     lifecycleTransition: "SCALE_OUT",
  *     heartbeatTimeout: 400,
  *     notificationMetadata: "example",
+ *     status: "Active",
  * });
  * ```
  *
@@ -125,15 +126,19 @@ export class LifecycleHook extends pulumi.CustomResource {
     }
 
     /**
-     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
      */
     declare public readonly defaultResult: pulumi.Output<string | undefined>;
     /**
-     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
      */
     declare public readonly heartbeatTimeout: pulumi.Output<number | undefined>;
     /**
-     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+     * The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+     */
+    declare public readonly lifecycleHookName: pulumi.Output<string>;
+    /**
+     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
      */
     declare public readonly lifecycleTransition: pulumi.Output<string>;
     /**
@@ -152,6 +157,10 @@ export class LifecycleHook extends pulumi.CustomResource {
      * The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
      */
     declare public readonly scalingGroupId: pulumi.Output<string>;
+    /**
+     * The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+     */
+    declare public readonly status: pulumi.Output<string>;
 
     /**
      * Create a LifecycleHook resource with the given unique name, arguments, and options.
@@ -168,11 +177,13 @@ export class LifecycleHook extends pulumi.CustomResource {
             const state = argsOrState as LifecycleHookState | undefined;
             resourceInputs["defaultResult"] = state?.defaultResult;
             resourceInputs["heartbeatTimeout"] = state?.heartbeatTimeout;
+            resourceInputs["lifecycleHookName"] = state?.lifecycleHookName;
             resourceInputs["lifecycleTransition"] = state?.lifecycleTransition;
             resourceInputs["name"] = state?.name;
             resourceInputs["notificationArn"] = state?.notificationArn;
             resourceInputs["notificationMetadata"] = state?.notificationMetadata;
             resourceInputs["scalingGroupId"] = state?.scalingGroupId;
+            resourceInputs["status"] = state?.status;
         } else {
             const args = argsOrState as LifecycleHookArgs | undefined;
             if (args?.lifecycleTransition === undefined && !opts.urn) {
@@ -183,11 +194,13 @@ export class LifecycleHook extends pulumi.CustomResource {
             }
             resourceInputs["defaultResult"] = args?.defaultResult;
             resourceInputs["heartbeatTimeout"] = args?.heartbeatTimeout;
+            resourceInputs["lifecycleHookName"] = args?.lifecycleHookName;
             resourceInputs["lifecycleTransition"] = args?.lifecycleTransition;
             resourceInputs["name"] = args?.name;
             resourceInputs["notificationArn"] = args?.notificationArn;
             resourceInputs["notificationMetadata"] = args?.notificationMetadata;
             resourceInputs["scalingGroupId"] = args?.scalingGroupId;
+            resourceInputs["status"] = args?.status;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(LifecycleHook.__pulumiType, name, resourceInputs, opts);
@@ -199,15 +212,19 @@ export class LifecycleHook extends pulumi.CustomResource {
  */
 export interface LifecycleHookState {
     /**
-     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
      */
     defaultResult?: pulumi.Input<string | undefined>;
     /**
-     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
      */
     heartbeatTimeout?: pulumi.Input<number | undefined>;
     /**
-     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+     * The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+     */
+    lifecycleHookName?: pulumi.Input<string | undefined>;
+    /**
+     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
      */
     lifecycleTransition?: pulumi.Input<string | undefined>;
     /**
@@ -226,6 +243,10 @@ export interface LifecycleHookState {
      * The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
      */
     scalingGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+     */
+    status?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -233,15 +254,19 @@ export interface LifecycleHookState {
  */
 export interface LifecycleHookArgs {
     /**
-     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: CONTINUE.
+     * Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses. Applicable value: CONTINUE, ABANDON, ROLLBACK, default value: `CONTINUE`. Valid values: `CONTINUE`, `ABANDON`, `ROLLBACK`.
      */
     defaultResult?: pulumi.Input<string | undefined>;
     /**
-     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the defaultResult parameter. Default value: 600.
+     * Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `defaultResult` parameter. Default value: `600`.
      */
     heartbeatTimeout?: pulumi.Input<number | undefined>;
     /**
-     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN.
+     * The name of the lifecycle hook, which has the same meaning as `name`. If both `name` and `lifecycleHookName` are configured, they must be set to the same value, otherwise the plan fails with an error. It must contain 2-64 characters (English or Chinese), starting with numbers, English letters or Chinese characters, and can contain number, underscores `_`, hypens `-`, and decimal point `.`. If this parameter value is not specified, the default value is lifecycle hook id. Changing this parameter will create a new resource. Available since v2.8.0.
+     */
+    lifecycleHookName?: pulumi.Input<string | undefined>;
+    /**
+     * Type of Scaling activity attached to lifecycle hook. Supported value: SCALE_OUT, SCALE_IN. Valid values: `SCALE_IN`, `SCALE_OUT`.
      */
     lifecycleTransition: pulumi.Input<string>;
     /**
@@ -260,4 +285,8 @@ export interface LifecycleHookArgs {
      * The ID of the Auto Scaling group to which you want to assign the lifecycle hook.
      */
     scalingGroupId: pulumi.Input<string>;
+    /**
+     * The status of the lifecycle hook. Valid values: `Active` and `InActive`. `Active` enables the lifecycle hook and `InActive` pauses it. If this parameter is not specified, the current status is retained; a newly created lifecycle hook is in the `Active` status by default. Available since v2.8.0.
+     */
+    status?: pulumi.Input<string | undefined>;
 }

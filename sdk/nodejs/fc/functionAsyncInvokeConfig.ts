@@ -7,7 +7,7 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * Manages an asynchronous invocation configuration for a FC Function or Alias.\
+ * Manages an asynchronous invocation configuration for a FC Function or Alias.
  *  For the detailed information, please refer to the [developer guide](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-putfunctionasyncinvokeconfig).
  *
  * > **NOTE:** Available since v1.100.0.
@@ -18,7 +18,7 @@ import * as utilities from "../utilities";
  *
  * ### Destination Configuration
  *
- * > **NOTE** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
+ * > **NOTE:** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -35,36 +35,36 @@ import * as utilities from "../utilities";
  * });
  * const defaultRole = new alicloud.ram.Role("default", {
  *     name: `examplerole${defaultInteger.result}`,
- *     document: `\\t{
- * \\t\\t\\"Statement\\": [
- * \\t\\t  {
- * \\t\\t\\t\\"Action\\": \\"sts:AssumeRole\\",
- * \\t\\t\\t\\"Effect\\": \\"Allow\\",
- * \\t\\t\\t\\"Principal\\": {
- * \\t\\t\\t  \\"Service\\": [
- * \\t\\t\\t\\t\\"fc.aliyuncs.com\\"
- * \\t\\t\\t  ]
- * \\t\\t\\t}
- * \\t\\t  }
- * \\t\\t],
- * \\t\\t\\"Version\\": \\"1\\"
- * \\t}
+ *     document: ` {
+ *   \\"Statement\\": [
+ *     {
+ *    \\"Action\\": \\"sts:AssumeRole\\",
+ *    \\"Effect\\": \\"Allow\\",
+ *    \\"Principal\\": {
+ *      \\"Service\\": [
+ *     \\"fc.aliyuncs.com\\"
+ *      ]
+ *    }
+ *     }
+ *   ],
+ *   \\"Version\\": \\"1\\"
+ *  }
  * `,
  *     description: "this is a example",
  *     force: true,
  * });
  * const defaultPolicy = new alicloud.ram.Policy("default", {
  *     policyName: `examplepolicy${defaultInteger.result}`,
- *     policyDocument: `\\t{
- * \\t\\t\\"Version\\": \\"1\\",
- * \\t\\t\\"Statement\\": [
- * \\t\\t  {
- * \\t\\t\\t\\"Action\\": \\"mns:*\\",
- * \\t\\t\\t\\"Resource\\": \\"*\\",
- * \\t\\t\\t\\"Effect\\": \\"Allow\\"
- * \\t\\t  }
- * \\t\\t]
- * \\t  }
+ *     policyDocument: ` {
+ *   \\"Version\\": \\"1\\",
+ *   \\"Statement\\": [
+ *     {
+ *    \\"Action\\": \\"mns:*\\",
+ *    \\"Resource\\": \\"*\\",
+ *    \\"Effect\\": \\"Allow\\"
+ *     }
+ *   ]
+ *    }
  * `,
  * });
  * const defaultRolePolicyAttachment = new alicloud.ram.RolePolicyAttachment("default", {
@@ -169,7 +169,7 @@ export class FunctionAsyncInvokeConfig extends pulumi.CustomResource {
     }
 
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      */
     declare public /*out*/ readonly createdTime: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export class FunctionAsyncInvokeConfig extends pulumi.CustomResource {
      */
     declare public readonly functionName: pulumi.Output<string>;
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
@@ -189,7 +189,7 @@ export class FunctionAsyncInvokeConfig extends pulumi.CustomResource {
      */
     declare public readonly maximumEventAgeInSeconds: pulumi.Output<number | undefined>;
     /**
-     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      */
     declare public readonly maximumRetryAttempts: pulumi.Output<number | undefined>;
     /**
@@ -255,7 +255,7 @@ export class FunctionAsyncInvokeConfig extends pulumi.CustomResource {
  */
 export interface FunctionAsyncInvokeConfigState {
     /**
-     * The date this resource was created.
+     * (String) The date this resource was created.
      */
     createdTime?: pulumi.Input<string | undefined>;
     /**
@@ -267,7 +267,7 @@ export interface FunctionAsyncInvokeConfigState {
      */
     functionName?: pulumi.Input<string | undefined>;
     /**
-     * The date this resource was last modified.
+     * (String) The date this resource was last modified.
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**
@@ -275,7 +275,7 @@ export interface FunctionAsyncInvokeConfigState {
      */
     maximumEventAgeInSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      */
     maximumRetryAttempts?: pulumi.Input<number | undefined>;
     /**
@@ -309,7 +309,7 @@ export interface FunctionAsyncInvokeConfigArgs {
      */
     maximumEventAgeInSeconds?: pulumi.Input<number | undefined>;
     /**
-     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+     * Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
      */
     maximumRetryAttempts?: pulumi.Input<number | undefined>;
     /**

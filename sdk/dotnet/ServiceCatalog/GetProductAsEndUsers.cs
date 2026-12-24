@@ -138,9 +138,15 @@ namespace Pulumi.AliCloud.ServiceCatalog
         [Input("outputFile")]
         public string? OutputFile { get; set; }
 
+        /// <summary>
+        /// The field that is used to sort the queried data.
+        /// </summary>
         [Input("sortBy")]
         public string? SortBy { get; set; }
 
+        /// <summary>
+        /// The sorting method. Valid values: `Asc`, `Desc`.
+        /// </summary>
         [Input("sortOrder")]
         public string? SortOrder { get; set; }
 
@@ -176,9 +182,15 @@ namespace Pulumi.AliCloud.ServiceCatalog
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
 
+        /// <summary>
+        /// The field that is used to sort the queried data.
+        /// </summary>
         [Input("sortBy")]
         public Input<string>? SortBy { get; set; }
 
+        /// <summary>
+        /// The sorting method. Valid values: `Asc`, `Desc`.
+        /// </summary>
         [Input("sortOrder")]
         public Input<string>? SortOrder { get; set; }
 
@@ -197,7 +209,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Product As End User IDs.
+        /// (List) A list of Product As End User IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
@@ -205,7 +217,7 @@ namespace Pulumi.AliCloud.ServiceCatalog
         public readonly string? SortBy;
         public readonly string? SortOrder;
         /// <summary>
-        /// A list of Product As End User Entries. Each element contains the following attributes:
+        /// A list of Product As End User Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetProductAsEndUsersUserResult> Users;
 

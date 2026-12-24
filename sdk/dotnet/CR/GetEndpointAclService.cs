@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.CR
         public string InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The ModuleName. Valid values: `Registry`.
+        /// The ModuleName. Valid values: `Chart`, `Registry`.
         /// 
         /// &gt; **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
         /// 
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.CR
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The ModuleName. Valid values: `Registry`.
+        /// The ModuleName. Valid values: `Chart`, `Registry`.
         /// 
         /// &gt; **NOTE:** After You enable access over the Internet, the Classless Inter-Domain Routing (CIDR) block `127.0.0.1/32` is automatically added to the whitelist.
         /// 
@@ -197,7 +197,7 @@ namespace Pulumi.AliCloud.CR
         public readonly string InstanceId;
         public readonly string? ModuleName;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
 

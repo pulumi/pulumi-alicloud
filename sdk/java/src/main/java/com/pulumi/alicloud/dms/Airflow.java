@@ -119,14 +119,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dms/airflow:Airflow")
 public class Airflow extends com.pulumi.resources.CustomResource {
     /**
-     * AirflowId
+     * (String) AirflowId
      * 
      */
     @Export(name="airflowId", refs={String.class}, tree="[0]")
     private Output<String> airflowId;
 
     /**
-     * @return AirflowId
+     * @return (String) AirflowId
      * 
      */
     public Output<String> airflowId() {
@@ -147,14 +147,24 @@ public class Airflow extends com.pulumi.resources.CustomResource {
         return this.airflowName;
     }
     /**
-     * Airflow instance specifications
+     * Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      * 
      */
     @Export(name="appSpec", refs={String.class}, tree="[0]")
     private Output<String> appSpec;
 
     /**
-     * @return Airflow instance specifications
+     * @return Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      * 
      */
     public Output<String> appSpec() {
@@ -231,14 +241,14 @@ public class Airflow extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.pluginsDir);
     }
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Output<String> regionId() {

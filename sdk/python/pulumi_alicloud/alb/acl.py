@@ -30,7 +30,8 @@ class AclArgs:
         The set of arguments for constructing a Acl resource.
 
         :param pulumi.Input[Sequence[pulumi.Input['AclAclEntryArgs']]] acl_entries: The list of the ACL entries. You can add up to `20` entries in each call.  See `acl_entries` below for details.
-               **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+               
+               > **NOTE:** "Field `acl_entries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
         :param pulumi.Input[_builtins.str] acl_name: The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, hyphens (-) and underscores (_). It must start with a letter.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -56,7 +57,8 @@ class AclArgs:
     def acl_entries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AclAclEntryArgs']]]]:
         """
         The list of the ACL entries. You can add up to `20` entries in each call.  See `acl_entries` below for details.
-        **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+
+        > **NOTE:** "Field `acl_entries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
         """
         return pulumi.get(self, "acl_entries")
 
@@ -126,11 +128,12 @@ class _AclState:
         Input properties used for looking up and filtering Acl resources.
 
         :param pulumi.Input[Sequence[pulumi.Input['AclAclEntryArgs']]] acl_entries: The list of the ACL entries. You can add up to `20` entries in each call.  See `acl_entries` below for details.
-               **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+               
+               > **NOTE:** "Field `acl_entries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
         :param pulumi.Input[_builtins.str] acl_name: The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, hyphens (-) and underscores (_). It must start with a letter.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         if acl_entries is not None:
@@ -155,7 +158,8 @@ class _AclState:
     def acl_entries(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AclAclEntryArgs']]]]:
         """
         The list of the ACL entries. You can add up to `20` entries in each call.  See `acl_entries` below for details.
-        **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+
+        > **NOTE:** "Field `acl_entries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
         """
         return pulumi.get(self, "acl_entries")
 
@@ -203,7 +207,7 @@ class _AclState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+        (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
         """
         return pulumi.get(self, "status")
 
@@ -271,7 +275,8 @@ class Acl(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AclAclEntryArgs', 'AclAclEntryArgsDict', 'outputs.AclAclEntry']]]] acl_entries: The list of the ACL entries. You can add up to `20` entries in each call.  See `acl_entries` below for details.
-               **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+               
+               > **NOTE:** "Field `acl_entries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
         :param pulumi.Input[_builtins.str] acl_name: The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, hyphens (-) and underscores (_). It must start with a letter.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
@@ -374,11 +379,12 @@ class Acl(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[Union['AclAclEntryArgs', 'AclAclEntryArgsDict', 'outputs.AclAclEntry']]]] acl_entries: The list of the ACL entries. You can add up to `20` entries in each call.  See `acl_entries` below for details.
-               **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+               
+               > **NOTE:** "Field `acl_entries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
         :param pulumi.Input[_builtins.str] acl_name: The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, hyphens (-) and underscores (_). It must start with a letter.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the API request.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -417,7 +423,8 @@ class Acl(pulumi.CustomResource):
     def acl_entries(self) -> pulumi.Output[Sequence['outputs.AclAclEntry']]:
         """
         The list of the ACL entries. You can add up to `20` entries in each call.  See `acl_entries` below for details.
-        **NOTE:** "Field 'acl_entries' has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource 'alicloud_alb_acl_entry_attachment'.",
+
+        > **NOTE:** "Field `acl_entries` has been deprecated from provider version 1.166.0 and it will be removed in the future version. Please use the new resource `alb.AclEntryAttachment`.",
         """
         return pulumi.get(self, "acl_entries")
 
@@ -449,7 +456,7 @@ class Acl(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
+        (String) The state of the ACL. Valid values:`Provisioning`, `Available` and `Configuring`. `Provisioning`: The ACL is being created. `Available`: The ACL is available. `Configuring`: The ACL is being configured.
         """
         return pulumi.get(self, "status")
 

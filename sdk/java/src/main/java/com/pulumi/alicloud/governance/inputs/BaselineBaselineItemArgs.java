@@ -46,14 +46,14 @@ public final class BaselineBaselineItemArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * The baseline item version.
+     * The baseline item version. Valid values: `1.0`.
      * 
      */
     @Import(name="version")
     private @Nullable Output<String> version;
 
     /**
-     * @return The baseline item version.
+     * @return The baseline item version. Valid values: `1.0`.
      * 
      */
     public Optional<Output<String>> version() {
@@ -129,7 +129,7 @@ public final class BaselineBaselineItemArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version The baseline item version.
+         * @param version The baseline item version. Valid values: `1.0`.
          * 
          * @return builder
          * 
@@ -140,7 +140,7 @@ public final class BaselineBaselineItemArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param version The baseline item version.
+         * @param version The baseline item version. Valid values: `1.0`.
          * 
          * @return builder
          * 

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
     public sealed class GetParameterGroupsGroupResult
     {
         /// <summary>
-        /// The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when the parameter template was created. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The type of the database engine. Only `MySQL` is supported.
+        /// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
         /// </summary>
         public readonly string DbType;
         /// <summary>
@@ -26,31 +26,31 @@ namespace Pulumi.AliCloud.PolarDB.Outputs
         /// </summary>
         public readonly string DbVersion;
         /// <summary>
-        /// Indicates whether to restart the cluster when this parameter template is applied.
+        /// (String) Indicates whether to restart the cluster when this parameter template is applied.
         /// </summary>
         public readonly string ForceRestart;
         /// <summary>
-        /// The ID of the Parameter Group.
+        /// (String) The ID of the Parameter Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The number of parameters in the parameter template.
+        /// (Int) The number of parameters in the parameter template.
         /// </summary>
         public readonly int ParameterCounts;
         /// <summary>
-        /// The description of the parameter template.
+        /// (String) The description of the parameter template.
         /// </summary>
         public readonly string ParameterGroupDesc;
         /// <summary>
-        /// The ID of the Parameter Group.
+        /// (String) The ID of the Parameter Group.
         /// </summary>
         public readonly string ParameterGroupId;
         /// <summary>
-        /// The name of the parameter template.
+        /// (String) The name of the parameter template.
         /// </summary>
         public readonly string ParameterGroupName;
         /// <summary>
-        /// The type of the parameter template.
+        /// (String) The type of the parameter template.
         /// </summary>
         public readonly string ParameterGroupType;
 

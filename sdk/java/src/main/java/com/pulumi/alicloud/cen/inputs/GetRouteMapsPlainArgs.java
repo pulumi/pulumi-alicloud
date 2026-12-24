@@ -92,14 +92,14 @@ public final class GetRouteMapsPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The status of the route map, including `Creating`, `Active` and `Deleting`.
+     * The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the route map, including `Creating`, `Active` and `Deleting`.
+     * @return The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     public Optional<String> status() {
@@ -107,14 +107,14 @@ public final class GetRouteMapsPlainArgs extends com.pulumi.resources.InvokeArgs
     }
 
     /**
-     * The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+     * The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     @Import(name="transmitDirection")
     private @Nullable String transmitDirection;
 
     /**
-     * @return The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+     * @return The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     public Optional<String> transmitDirection() {
@@ -217,7 +217,7 @@ public final class GetRouteMapsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param status The status of the route map, including `Creating`, `Active` and `Deleting`.
+         * @param status The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
          * 
          * @return builder
          * 
@@ -228,7 +228,7 @@ public final class GetRouteMapsPlainArgs extends com.pulumi.resources.InvokeArgs
         }
 
         /**
-         * @param transmitDirection The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+         * @param transmitDirection The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
          * 
          * @return builder
          * 

@@ -18,14 +18,14 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
     public static final RouteTargetGroupRouteTargetMemberListArgs Empty = new RouteTargetGroupRouteTargetMemberListArgs();
 
     /**
-     * Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+     * (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
      * 
      */
     @Import(name="enableStatus")
     private @Nullable Output<String> enableStatus;
 
     /**
-     * @return Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+     * @return (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
      * 
      */
     public Optional<Output<String>> enableStatus() {
@@ -33,14 +33,14 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
     }
 
     /**
-     * The health check status of the current route target configuration.
+     * (String) The health check status of the current route target configuration.
      * 
      */
     @Import(name="healthCheckStatus")
     private @Nullable Output<String> healthCheckStatus;
 
     /**
-     * @return The health check status of the current route target configuration.
+     * @return (String) The health check status of the current route target configuration.
      * 
      */
     public Optional<Output<String>> healthCheckStatus() {
@@ -83,8 +83,9 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
      * Sets the weight attribute for the current route target configuration.
      * 
      * In active-standby mode, the weight can only be set to 0 or 100:
-     * - Only one route target configuration can be set to 100, serving as the active instance.
-     * - Only one route target configuration can be set to 0, serving as the standby instance.
+     * 
+     * * Only one route target configuration can be set to 100, serving as the active instance.
+     * * Only one route target configuration can be set to 0, serving as the standby instance.
      * 
      */
     @Import(name="weight", required=true)
@@ -94,8 +95,9 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
      * @return Sets the weight attribute for the current route target configuration.
      * 
      * In active-standby mode, the weight can only be set to 0 or 100:
-     * - Only one route target configuration can be set to 100, serving as the active instance.
-     * - Only one route target configuration can be set to 0, serving as the standby instance.
+     * 
+     * * Only one route target configuration can be set to 100, serving as the active instance.
+     * * Only one route target configuration can be set to 0, serving as the standby instance.
      * 
      */
     public Output<Integer> weight() {
@@ -131,7 +133,7 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
         }
 
         /**
-         * @param enableStatus Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+         * @param enableStatus (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
          * 
          * @return builder
          * 
@@ -142,7 +144,7 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
         }
 
         /**
-         * @param enableStatus Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+         * @param enableStatus (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
          * 
          * @return builder
          * 
@@ -152,7 +154,7 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
         }
 
         /**
-         * @param healthCheckStatus The health check status of the current route target configuration.
+         * @param healthCheckStatus (String) The health check status of the current route target configuration.
          * 
          * @return builder
          * 
@@ -163,7 +165,7 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
         }
 
         /**
-         * @param healthCheckStatus The health check status of the current route target configuration.
+         * @param healthCheckStatus (String) The health check status of the current route target configuration.
          * 
          * @return builder
          * 
@@ -220,8 +222,9 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
          * @param weight Sets the weight attribute for the current route target configuration.
          * 
          * In active-standby mode, the weight can only be set to 0 or 100:
-         * - Only one route target configuration can be set to 100, serving as the active instance.
-         * - Only one route target configuration can be set to 0, serving as the standby instance.
+         * 
+         * * Only one route target configuration can be set to 100, serving as the active instance.
+         * * Only one route target configuration can be set to 0, serving as the standby instance.
          * 
          * @return builder
          * 
@@ -235,8 +238,9 @@ public final class RouteTargetGroupRouteTargetMemberListArgs extends com.pulumi.
          * @param weight Sets the weight attribute for the current route target configuration.
          * 
          * In active-standby mode, the weight can only be set to 0 or 100:
-         * - Only one route target configuration can be set to 100, serving as the active instance.
-         * - Only one route target configuration can be set to 0, serving as the standby instance.
+         * 
+         * * Only one route target configuration can be set to 100, serving as the active instance.
+         * * Only one route target configuration can be set to 0, serving as the standby instance.
          * 
          * @return builder
          * 

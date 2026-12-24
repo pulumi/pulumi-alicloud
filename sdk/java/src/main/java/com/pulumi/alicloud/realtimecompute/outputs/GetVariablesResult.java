@@ -22,23 +22,23 @@ public final class GetVariablesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Variable names.
+     * @return (List) A list of Variable names.
      * 
      */
     private List<String> names;
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     private String namespace;
     private @Nullable String outputFile;
     /**
-     * @return A list of Variables. Each element contains the following attributes:
+     * @return A list of Variables.
      * 
      */
     private List<GetVariablesVariable> variables;
     /**
-     * @return The workspace ID.
+     * @return (String) The workspace ID.
      * 
      */
     private String workspace;
@@ -58,14 +58,14 @@ public final class GetVariablesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Variable names.
+     * @return (List) A list of Variable names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return The name of the namespace.
+     * @return (String) The name of the namespace.
      * 
      */
     public String namespace() {
@@ -75,14 +75,14 @@ public final class GetVariablesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Variables. Each element contains the following attributes:
+     * @return A list of Variables.
      * 
      */
     public List<GetVariablesVariable> variables() {
         return this.variables;
     }
     /**
-     * @return The workspace ID.
+     * @return (String) The workspace ID.
      * 
      */
     public String workspace() {

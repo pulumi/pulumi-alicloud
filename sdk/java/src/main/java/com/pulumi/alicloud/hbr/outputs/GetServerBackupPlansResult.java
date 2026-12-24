@@ -23,6 +23,10 @@ public final class GetServerBackupPlansResult {
     private String id;
     private List<String> ids;
     private @Nullable String outputFile;
+    /**
+     * @return A list of HBR server backup plan.
+     * 
+     */
     private List<GetServerBackupPlansPlan> plans;
 
     private GetServerBackupPlansResult() {}
@@ -42,6 +46,10 @@ public final class GetServerBackupPlansResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of HBR server backup plan.
+     * 
+     */
     public List<GetServerBackupPlansPlan> plans() {
         return this.plans;
     }

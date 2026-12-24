@@ -108,14 +108,14 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The priority of the queue.
+     * The priority of the queue. Valid values: `1` to `10` (recommended).
      * 
      */
     @Import(name="maximumPriority")
     private @Nullable Output<Integer> maximumPriority;
 
     /**
-     * @return The priority of the queue.
+     * @return The priority of the queue. Valid values: `1` to `10` (recommended).
      * 
      */
     public Optional<Output<Integer>> maximumPriority() {
@@ -327,7 +327,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maximumPriority The priority of the queue.
+         * @param maximumPriority The priority of the queue. Valid values: `1` to `10` (recommended).
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class QueueState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param maximumPriority The priority of the queue.
+         * @param maximumPriority The priority of the queue. Valid values: `1` to `10` (recommended).
          * 
          * @return builder
          * 

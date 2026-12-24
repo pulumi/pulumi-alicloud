@@ -16,14 +16,14 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
     public static final SharedResourceState Empty = new SharedResourceState();
 
     /**
-     * The time when the shared resource was associated with the resource share.
+     * (String) The time when the shared resource was associated with the resource share.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the shared resource was associated with the resource share.
+     * @return (String) The time when the shared resource was associated with the resource share.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -67,7 +67,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
     /**
      * Associated resource ARN.
      * 
-     * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+     * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      * 
      */
     @Import(name="resourceArn")
@@ -76,7 +76,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
     /**
      * @return Associated resource ARN.
      * 
-     * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+     * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
      * 
      */
     public Optional<Output<String>> resourceArn() {
@@ -144,14 +144,14 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The association status.
+     * (String) The association status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The association status.
+     * @return (String) The association status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -191,7 +191,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The time when the shared resource was associated with the resource share.
+         * @param createTime (String) The time when the shared resource was associated with the resource share.
          * 
          * @return builder
          * 
@@ -202,7 +202,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime The time when the shared resource was associated with the resource share.
+         * @param createTime (String) The time when the shared resource was associated with the resource share.
          * 
          * @return builder
          * 
@@ -260,7 +260,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
         /**
          * @param resourceArn Associated resource ARN.
          * 
-         * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+         * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
         /**
          * @param resourceArn Associated resource ARN.
          * 
-         * &gt; **NOTE:**  This parameter is not available when the association type &#39;AssociationType&#39; is the resource consumer &#39;Target&#39;.
+         * &gt; **NOTE:**  This parameter is not available when the association type `AssociationType` is the resource consumer `Target`.
          * 
          * @return builder
          * 
@@ -367,7 +367,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The association status.
+         * @param status (String) The association status.
          * 
          * @return builder
          * 
@@ -378,7 +378,7 @@ public final class SharedResourceState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param status The association status.
+         * @param status (String) The association status.
          * 
          * @return builder
          * 

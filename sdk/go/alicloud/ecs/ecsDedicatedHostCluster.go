@@ -75,6 +75,8 @@ type EcsDedicatedHostCluster struct {
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The dry run.
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
+	// (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
 	// The ID of the zone in which to create the dedicated host cluster.
@@ -120,6 +122,8 @@ type ecsDedicatedHostClusterState struct {
 	Description *string `pulumi:"description"`
 	// The dry run.
 	DryRun *bool `pulumi:"dryRun"`
+	// (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+	ResourceGroupId *string `pulumi:"resourceGroupId"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
 	// The ID of the zone in which to create the dedicated host cluster.
@@ -133,6 +137,8 @@ type EcsDedicatedHostClusterState struct {
 	Description pulumi.StringPtrInput
 	// The dry run.
 	DryRun pulumi.BoolPtrInput
+	// (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+	ResourceGroupId pulumi.StringPtrInput
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput
 	// The ID of the zone in which to create the dedicated host cluster.
@@ -276,6 +282,11 @@ func (o EcsDedicatedHostClusterOutput) Description() pulumi.StringPtrOutput {
 // The dry run.
 func (o EcsDedicatedHostClusterOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EcsDedicatedHostCluster) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
+}
+
+// (Computed, String, Available since v2.8.0) The ID of the resource group to which the dedicated host cluster belongs. It is empty when the cluster belongs to the default resource group.
+func (o EcsDedicatedHostClusterOutput) ResourceGroupId() pulumi.StringOutput {
+	return o.ApplyT(func(v *EcsDedicatedHostCluster) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
 // A mapping of tags to assign to the resource.

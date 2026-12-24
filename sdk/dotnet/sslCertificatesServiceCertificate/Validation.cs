@@ -105,9 +105,12 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     /// {
     ///     var @default = new AliCloud.Alb.Listener("default", new()
     ///     {
-    ///         Certificates = new AliCloud.Alb.Inputs.ListenerCertificatesArgs
+    ///         Certificates = new[]
     ///         {
-    ///             CertificateId = defaultAlicloudSslCertificatesServiceCertificateValidation.CertIdentifier,
+    ///             new AliCloud.Alb.Inputs.ListenerCertificateArgs
+    ///             {
+    ///                 CertificateId = defaultAlicloudSslCertificatesServiceCertificateValidation.CertIdentifier,
+    ///             },
     ///         },
     ///     });
     /// 
@@ -132,19 +135,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     public partial class Validation : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        /// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         /// </summary>
         [Output("certIdentifier")]
         public Output<string> CertIdentifier { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the issued certificate.
+        /// (Int) The ID of the issued certificate.
         /// </summary>
         [Output("certificateId")]
         public Output<int> CertificateId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the issued certificate.
+        /// (String) The status of the issued certificate.
         /// </summary>
         [Output("certificateStatus")]
         public Output<string> CertificateStatus { get; private set; } = null!;
@@ -234,19 +237,19 @@ namespace Pulumi.AliCloud.sslCertificatesServiceCertificate
     public sealed class ValidationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+        /// (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
         /// </summary>
         [Input("certIdentifier")]
         public Input<string>? CertIdentifier { get; set; }
 
         /// <summary>
-        /// The ID of the issued certificate.
+        /// (Int) The ID of the issued certificate.
         /// </summary>
         [Input("certificateId")]
         public Input<int>? CertificateId { get; set; }
 
         /// <summary>
-        /// The status of the issued certificate.
+        /// (String) The status of the issued certificate.
         /// </summary>
         [Input("certificateStatus")]
         public Input<string>? CertificateStatus { get; set; }

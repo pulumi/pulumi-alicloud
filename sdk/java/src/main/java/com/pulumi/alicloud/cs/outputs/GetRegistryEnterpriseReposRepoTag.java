@@ -12,86 +12,86 @@ import java.util.Objects;
 @CustomType
 public final class GetRegistryEnterpriseReposRepoTag {
     /**
-     * @return The digest of the image.
+     * @return (String) The digest of the image.
      * 
      */
     private String digest;
     /**
-     * @return The time when the image was created.
+     * @return (String) The time when the image was created.
      * 
      */
     private String imageCreate;
     /**
-     * @return The ID of the image.
+     * @return (String) The ID of the image.
      * 
      */
     private String imageId;
     /**
-     * @return The size of the image.
+     * @return (Int) The size of the image.
      * 
      */
     private Integer imageSize;
     /**
-     * @return The time when the image was last updated.
+     * @return (String) The time when the image was last updated.
      * 
      */
     private String imageUpdate;
     /**
-     * @return The status of the image.
+     * @return (String) The status of the image.
      * 
      */
     private String status;
     /**
-     * @return The tag of the image.
+     * @return (String) The tag of the image.
      * 
      */
     private String tag;
 
     private GetRegistryEnterpriseReposRepoTag() {}
     /**
-     * @return The digest of the image.
+     * @return (String) The digest of the image.
      * 
      */
     public String digest() {
         return this.digest;
     }
     /**
-     * @return The time when the image was created.
+     * @return (String) The time when the image was created.
      * 
      */
     public String imageCreate() {
         return this.imageCreate;
     }
     /**
-     * @return The ID of the image.
+     * @return (String) The ID of the image.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The size of the image.
+     * @return (Int) The size of the image.
      * 
      */
     public Integer imageSize() {
         return this.imageSize;
     }
     /**
-     * @return The time when the image was last updated.
+     * @return (String) The time when the image was last updated.
      * 
      */
     public String imageUpdate() {
         return this.imageUpdate;
     }
     /**
-     * @return The status of the image.
+     * @return (String) The status of the image.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The tag of the image.
+     * @return (String) The tag of the image.
      * 
      */
     public String tag() {

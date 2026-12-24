@@ -79,15 +79,15 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
     /**
      * The domain name that is used for health checks.
      * 
-     * *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+     * * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
      * 
-     * *   **Custom Domain Name**: Enter a domain name.
+     * * **Custom Domain Name**: Enter a domain name.
      * 
-     * *   The domain name must be 1 to 80 characters in length.
-     * *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-     * *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-     * *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-     * *   The domain name cannot start or end with a hyphen (-).
+     * * The domain name must be 1 to 80 characters in length.
+     * * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+     * * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+     * * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+     * * The domain name cannot start or end with a hyphen (-).
      * 
      * &gt; **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
      * 
@@ -98,15 +98,15 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
     /**
      * @return The domain name that is used for health checks.
      * 
-     * *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+     * * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
      * 
-     * *   **Custom Domain Name**: Enter a domain name.
+     * * **Custom Domain Name**: Enter a domain name.
      * 
-     * *   The domain name must be 1 to 80 characters in length.
-     * *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-     * *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-     * *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-     * *   The domain name cannot start or end with a hyphen (-).
+     * * The domain name must be 1 to 80 characters in length.
+     * * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+     * * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+     * * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+     * * The domain name cannot start or end with a hyphen (-).
      * 
      * &gt; **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
      * 
@@ -118,9 +118,9 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
     /**
      * The HTTP version that is used for health checks. Valid values:
      * 
-     * *   **HTTP1.0**
+     * * **HTTP1.0**
      * 
-     * *   **HTTP1.1**
+     * * **HTTP1.1**
      * 
      * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
      * 
@@ -131,9 +131,9 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
     /**
      * @return The HTTP version that is used for health checks. Valid values:
      * 
-     * *   **HTTP1.0**
+     * * **HTTP1.0**
      * 
-     * *   **HTTP1.1**
+     * * **HTTP1.1**
      * 
      * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
      * 
@@ -168,11 +168,11 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
     /**
      * The HTTP method that is used for health checks. Valid values:
      * 
-     * *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+     * * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
      * 
-     * *   `POST`: gRPC health checks use the POST method by default.
+     * * `POST`: gRPC health checks use the POST method by default.
      * 
-     * *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+     * * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
      * 
      * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
      * 
@@ -183,11 +183,11 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
     /**
      * @return The HTTP method that is used for health checks. Valid values:
      * 
-     * *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+     * * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
      * 
-     * *   `POST`: gRPC health checks use the POST method by default.
+     * * `POST`: gRPC health checks use the POST method by default.
      * 
-     * *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+     * * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
      * 
      * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
      * 
@@ -436,15 +436,15 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
         /**
          * @param healthCheckHost The domain name that is used for health checks.
          * 
-         * *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+         * * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
          * 
-         * *   **Custom Domain Name**: Enter a domain name.
+         * * **Custom Domain Name**: Enter a domain name.
          * 
-         * *   The domain name must be 1 to 80 characters in length.
-         * *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-         * *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-         * *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-         * *   The domain name cannot start or end with a hyphen (-).
+         * * The domain name must be 1 to 80 characters in length.
+         * * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+         * * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+         * * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+         * * The domain name cannot start or end with a hyphen (-).
          * 
          * &gt; **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
          * 
@@ -459,15 +459,15 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
         /**
          * @param healthCheckHost The domain name that is used for health checks.
          * 
-         * *   **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
+         * * **Backend Server Internal IP** (default): Use the internal IP address of backend servers as the health check domain name.
          * 
-         * *   **Custom Domain Name**: Enter a domain name.
+         * * **Custom Domain Name**: Enter a domain name.
          * 
-         * *   The domain name must be 1 to 80 characters in length.
-         * *   The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
-         * *   The domain name must contain at least one period (.) but cannot start or end with a period (.).
-         * *   The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
-         * *   The domain name cannot start or end with a hyphen (-).
+         * * The domain name must be 1 to 80 characters in length.
+         * * The domain name can contain lowercase letters, digits, hyphens (-), and periods (.).
+         * * The domain name must contain at least one period (.) but cannot start or end with a period (.).
+         * * The rightmost domain label of the domain name can contain only letters, and cannot contain digits or hyphens (-).
+         * * The domain name cannot start or end with a hyphen (-).
          * 
          * &gt; **NOTE:**   This parameter takes effect only if `HealthCheckProtocol` is set to `HTTP`, `HTTPS`, or `gRPC`.
          * 
@@ -481,9 +481,9 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
         /**
          * @param healthCheckHttpVersion The HTTP version that is used for health checks. Valid values:
          * 
-         * *   **HTTP1.0**
+         * * **HTTP1.0**
          * 
-         * *   **HTTP1.1**
+         * * **HTTP1.1**
          * 
          * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
          * 
@@ -498,9 +498,9 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
         /**
          * @param healthCheckHttpVersion The HTTP version that is used for health checks. Valid values:
          * 
-         * *   **HTTP1.0**
+         * * **HTTP1.0**
          * 
-         * *   **HTTP1.1**
+         * * **HTTP1.1**
          * 
          * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP` or `HTTPS`.
          * 
@@ -543,11 +543,11 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
         /**
          * @param healthCheckMethod The HTTP method that is used for health checks. Valid values:
          * 
-         * *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+         * * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
          * 
-         * *   `POST`: gRPC health checks use the POST method by default.
+         * * `POST`: gRPC health checks use the POST method by default.
          * 
-         * *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+         * * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
          * 
          * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
          * 
@@ -562,11 +562,11 @@ public final class ServerGroupHealthCheckConfigArgs extends com.pulumi.resources
         /**
          * @param healthCheckMethod The HTTP method that is used for health checks. Valid values:
          * 
-         * *   `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
+         * * `GET`: If the length of a response exceeds 8 KB, the response is truncated. However, the health check result is not affected.
          * 
-         * *   `POST`: gRPC health checks use the POST method by default.
+         * * `POST`: gRPC health checks use the POST method by default.
          * 
-         * *   `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
+         * * `HEAD`: HTTP and HTTPS health checks use the HEAD method by default.
          * 
          * &gt; **NOTE:**   This parameter takes effect only if you set `HealthCheckEnabled` to true and `HealthCheckProtocol` to `HTTP`, `HTTPS`, or `gRPC`.
          * 

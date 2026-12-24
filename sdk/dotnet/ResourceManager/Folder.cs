@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.ResourceManager
     /// 
     /// &gt; **NOTE:** Available since v1.82.0.
     /// 
+    /// &gt; **NOTE:** Before deleting or replacing a folder, move out its member accounts and move or delete its child folders. This resource does not recursively clean up or move these objects. See [DeleteFolder](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcemanager-2020-03-31-deletefolder).
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -61,19 +63,19 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class Folder : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.259.0) The time when the folder was created.
+        /// (String, Available since v1.259.0) The time when the folder was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the folder.
+        /// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
         /// </summary>
         [Output("folderName")]
         public Output<string> FolderName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the parent folder.
+        /// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         /// </summary>
         [Output("parentFolderId")]
         public Output<string> ParentFolderId { get; private set; } = null!;
@@ -131,13 +133,13 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class FolderArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the folder.
+        /// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
         /// </summary>
         [Input("folderName", required: true)]
         public Input<string> FolderName { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the parent folder.
+        /// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         /// </summary>
         [Input("parentFolderId")]
         public Input<string>? ParentFolderId { get; set; }
@@ -163,19 +165,19 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class FolderState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.259.0) The time when the folder was created.
+        /// (String, Available since v1.259.0) The time when the folder was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The name of the folder.
+        /// The name of the folder. It must be 1 to 24 characters in length and can contain Chinese characters, letters, digits, underscores (_), periods (.), and hyphens (-). The name must be unique within the parent folder. Updating this argument renames the folder in place.
         /// </summary>
         [Input("folderName")]
         public Input<string>? FolderName { get; set; }
 
         /// <summary>
-        /// The ID of the parent folder.
+        /// The ID of the parent folder. For a parent managed by Terraform, use `alicloud_resource_manager_folder.parent.id`; otherwise obtain the folder ID from Resource Management. When omitted, Terraform records the parent ID returned by Resource Directory; set this argument explicitly to select a specific parent. Changing this argument replaces the folder; it does not move the existing folder or its contents.
         /// </summary>
         [Input("parentFolderId")]
         public Input<string>? ParentFolderId { get; set; }

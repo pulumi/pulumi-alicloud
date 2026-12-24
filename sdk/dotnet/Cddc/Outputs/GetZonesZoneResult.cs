@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Cddc.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// The ID of the zone.
+        /// (String) The ID of the zone.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the region.
+        /// (String) The ID of the region.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The ID of the zone.
+        /// (String) The ID of the zone.
         /// </summary>
         public readonly string ZoneId;
 

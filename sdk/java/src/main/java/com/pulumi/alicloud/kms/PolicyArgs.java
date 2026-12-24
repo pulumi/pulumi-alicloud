@@ -18,14 +18,14 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     public static final PolicyArgs Empty = new PolicyArgs();
 
     /**
-     * Network Rules in JSON struct.
+     * The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{&#34;NetworkRules&#34;:[&#34;&lt;network_rule_name&gt;&#34;]}`.
      * 
      */
     @Import(name="accessControlRules", required=true)
     private Output<String> accessControlRules;
 
     /**
-     * @return Network Rules in JSON struct.
+     * @return The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{&#34;NetworkRules&#34;:[&#34;&lt;network_rule_name&gt;&#34;]}`.
      * 
      */
     public Output<String> accessControlRules() {
@@ -137,7 +137,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessControlRules Network Rules in JSON struct.
+         * @param accessControlRules The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{&#34;NetworkRules&#34;:[&#34;&lt;network_rule_name&gt;&#34;]}`.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param accessControlRules Network Rules in JSON struct.
+         * @param accessControlRules The network access control rules of the policy, in JSON format. The object contains a `NetworkRules` array of network control rule names. You can query network control rule names by using the `ListNetworkRules` operation. For example, `{&#34;NetworkRules&#34;:[&#34;&lt;network_rule_name&gt;&#34;]}`.
          * 
          * @return builder
          * 

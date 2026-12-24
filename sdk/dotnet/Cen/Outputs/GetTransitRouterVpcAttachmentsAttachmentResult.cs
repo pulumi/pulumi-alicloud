@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTransitRouterVpcAttachmentsAttachmentResult
     {
         /// <summary>
-        /// (Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
+        /// (Bool, Available since v1.224.0) Whether the transit router is automatically published to the VPC instance.
         /// </summary>
         public readonly bool AutoPublishRouteEnabled;
         /// <summary>
@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The resource ID in terraform of Transit Router VPC Attachment. It formats as `&lt;cen_id&gt;:&lt;transit_router_attachment_id&gt;`.
+        /// (String) The resource ID in terraform of Transit Router VPC Attachment. It formats as `&lt;cen_id&gt;:&lt;transit_router_attachment_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,11 +30,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetTransitRouterVpcAttachmentsAttachmentOptionResult> Options;
         /// <summary>
-        /// The payment type of the resource.
+        /// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+        /// </summary>
+        public readonly string OrderType;
+        /// <summary>
+        /// (String) The payment type of the resource.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// The resource type of the Transit Router VPC Attachment.
+        /// (String) The resource type of the Transit Router VPC Attachment.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
@@ -42,7 +46,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The description of the Transit Router VPC Attachment.
+        /// (String) The description of the Transit Router VPC Attachment.
         /// </summary>
         public readonly string TransitRouterAttachmentDescription;
         /// <summary>
@@ -50,7 +54,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string TransitRouterAttachmentId;
         /// <summary>
-        /// The name of the Transit Router VPC Attachment.
+        /// (String) The name of the Transit Router VPC Attachment.
         /// </summary>
         public readonly string TransitRouterAttachmentName;
         /// <summary>
@@ -62,7 +66,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The Owner ID of the VPC.
+        /// (String) The Owner ID of the VPC.
         /// </summary>
         public readonly string VpcOwnerId;
         /// <summary>
@@ -79,6 +83,8 @@ namespace Pulumi.AliCloud.Cen.Outputs
             string id,
 
             ImmutableArray<Outputs.GetTransitRouterVpcAttachmentsAttachmentOptionResult> options,
+
+            string orderType,
 
             string paymentType,
 
@@ -104,6 +110,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
             CenId = cenId;
             Id = id;
             Options = options;
+            OrderType = orderType;
             PaymentType = paymentType;
             ResourceType = resourceType;
             Status = status;

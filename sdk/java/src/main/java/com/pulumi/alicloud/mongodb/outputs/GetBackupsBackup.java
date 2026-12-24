@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetBackupsBackup {
     /**
-     * @return Backup DB Names.
+     * @return (String) Backup DB Names.
      * 
      */
     private String backupDbNames;
     /**
-     * @return Backup Download URL.
+     * @return (String) Backup Download URL.
      * 
      */
     private String backupDownloadUrl;
     /**
-     * @return The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     private String backupEndTime;
@@ -32,68 +32,68 @@ public final class GetBackupsBackup {
      */
     private String backupId;
     /**
-     * @return Backup Intranet DownloadURL.
+     * @return (String) Backup Intranet DownloadURL.
      * 
      */
     private String backupIntranetDownloadUrl;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The backup task ID.
+     * @return (String) The backup task ID.
      * 
      */
     private String backupJobId;
     /**
-     * @return Backup Method.
+     * @return (String) Backup Method.
      * 
      */
     private String backupMethod;
     /**
-     * @return Backup Mode.
+     * @return (String) Backup Mode.
      * 
      */
     private String backupMode;
     /**
-     * @return Backup Size.
+     * @return (Int) Backup Size.
      * 
      */
     private Integer backupSize;
     /**
-     * @return The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     private String backupStartTime;
     /**
-     * @return Backup Type.
+     * @return (String) Backup Type.
      * 
      */
     private String backupType;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     private String status;
 
     private GetBackupsBackup() {}
     /**
-     * @return Backup DB Names.
+     * @return (String) Backup DB Names.
      * 
      */
     public String backupDbNames() {
         return this.backupDbNames;
     }
     /**
-     * @return Backup Download URL.
+     * @return (String) Backup Download URL.
      * 
      */
     public String backupDownloadUrl() {
         return this.backupDownloadUrl;
     }
     /**
-     * @return The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     public String backupEndTime() {
@@ -107,63 +107,63 @@ public final class GetBackupsBackup {
         return this.backupId;
     }
     /**
-     * @return Backup Intranet DownloadURL.
+     * @return (String) Backup Intranet DownloadURL.
      * 
      */
     public String backupIntranetDownloadUrl() {
         return this.backupIntranetDownloadUrl;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The backup task ID.
+     * @return (String) The backup task ID.
      * 
      */
     public String backupJobId() {
         return this.backupJobId;
     }
     /**
-     * @return Backup Method.
+     * @return (String) Backup Method.
      * 
      */
     public String backupMethod() {
         return this.backupMethod;
     }
     /**
-     * @return Backup Mode.
+     * @return (String) Backup Mode.
      * 
      */
     public String backupMode() {
         return this.backupMode;
     }
     /**
-     * @return Backup Size.
+     * @return (Int) Backup Size.
      * 
      */
     public Integer backupSize() {
         return this.backupSize;
     }
     /**
-     * @return The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+     * @return (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
      * 
      */
     public String backupStartTime() {
         return this.backupStartTime;
     }
     /**
-     * @return Backup Type.
+     * @return (String) Backup Type.
      * 
      */
     public String backupType() {
         return this.backupType;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public String status() {

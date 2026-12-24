@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.ApiGateway.Inputs
         public Input<string>? FunctionName { get; set; }
 
         /// <summary>
-        /// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`.
+        /// The type of function compute service. Supports values of `FCEvent`,`HttpTrigger`. Default value: `FCEvent`. Valid values: `FCEvent`, `HttpTrigger`.
         /// </summary>
         [Input("functionType")]
         public Input<string>? FunctionType { get; set; }

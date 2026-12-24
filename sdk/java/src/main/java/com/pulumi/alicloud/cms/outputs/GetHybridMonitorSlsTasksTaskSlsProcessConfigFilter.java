@@ -18,7 +18,7 @@ public final class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilter {
      */
     private List<GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter> filters;
     /**
-     * @return The relationship between multiple filter conditions.
+     * @return (String) The relationship between multiple filter conditions.
      * 
      */
     private String relation;
@@ -32,7 +32,7 @@ public final class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilter {
         return this.filters;
     }
     /**
-     * @return The relationship between multiple filter conditions.
+     * @return (String) The relationship between multiple filter conditions.
      * 
      */
     public String relation() {

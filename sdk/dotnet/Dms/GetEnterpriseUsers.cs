@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.90.0+
+        /// &gt; **NOTE:** Available since v1.90.0.
         /// 
         /// ## Example Usage
         /// 
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.90.0+
+        /// &gt; **NOTE:** Available since v1.90.0.
         /// 
         /// ## Example Usage
         /// 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.Dms
         /// <summary>
         /// This data source provides a list of DMS Enterprise Users in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in 1.90.0+
+        /// &gt; **NOTE:** Available since v1.90.0.
         /// 
         /// ## Example Usage
         /// 
@@ -136,7 +136,7 @@ namespace Pulumi.AliCloud.Dms
         }
 
         /// <summary>
-        /// A regex string to filter the results by the DMS Enterprise User nick_name.
+        /// A regex string to filter the results by the DMS Enterprise User `NickName`.
         /// </summary>
         [Input("nameRegex")]
         public string? NameRegex { get; set; }
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.Dms
         public string? SearchKey { get; set; }
 
         /// <summary>
-        /// The status of the user.
+        /// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -192,7 +192,7 @@ namespace Pulumi.AliCloud.Dms
         }
 
         /// <summary>
-        /// A regex string to filter the results by the DMS Enterprise User nick_name.
+        /// A regex string to filter the results by the DMS Enterprise User `NickName`.
         /// </summary>
         [Input("nameRegex")]
         public Input<string>? NameRegex { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.Dms
         public Input<string>? SearchKey { get; set; }
 
         /// <summary>
-        /// The status of the user.
+        /// The status of the user. Valid values: `DELETE`, `DISABLE`, `NORMAL`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -242,24 +242,24 @@ namespace Pulumi.AliCloud.Dms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of DMS Enterprise User IDs (UID).
+        /// (List) A list of DMS Enterprise User IDs (UID).
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of DMS Enterprise User names.
+        /// (List) A list of DMS Enterprise User names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly string? Role;
         public readonly string? SearchKey;
         /// <summary>
-        /// The status of the user.
+        /// (String) The status of the user.
         /// </summary>
         public readonly string? Status;
         public readonly int? Tid;
         /// <summary>
-        /// A list of DMS Enterprise Users. Each element contains the following attributes:
+        /// A list of DMS Enterprise Users.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEnterpriseUsersUserResult> Users;
 

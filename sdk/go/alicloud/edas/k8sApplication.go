@@ -180,29 +180,29 @@ type K8sApplication struct {
 	EdasContainerVersion pulumi.StringPtrOutput `pulumi:"edasContainerVersion"`
 	// Deployment environment variables, the format must conform to the JSON object array, such as: `{"name":"x","value":"y"},{"name":"x2","value":"y2"}`, If you want to cancel the configuration, you need to set an empty JSON array "" to indicate no configuration.
 	Envs pulumi.StringMapOutput `pulumi:"envs"`
-	// Mirror address. When the packageType is set to 'Image', this parameter item is required.
+	// Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
 	ImageUrl pulumi.StringPtrOutput `pulumi:"imageUrl"`
 	// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbId pulumi.StringPtrOutput `pulumi:"internetSlbId"`
-	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbPort pulumi.IntPtrOutput `pulumi:"internetSlbPort"`
-	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
 	//
 	// Deprecated: Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbProtocol pulumi.StringPtrOutput `pulumi:"internetSlbProtocol"`
 	// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetTargetPort pulumi.IntPtrOutput `pulumi:"internetTargetPort"`
 	// The JDK version that the deployed package depends on. The optional parameter values are Open JDK 7 and Open JDK 8. Image does not support this parameter.
 	Jdk pulumi.StringPtrOutput `pulumi:"jdk"`
-	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
 	LimitMCpu pulumi.IntPtrOutput `pulumi:"limitMCpu"`
 	// The memory limit of the application instance during application operation, unit: M.
 	LimitMem pulumi.IntPtrOutput `pulumi:"limitMem"`
@@ -214,13 +214,13 @@ type K8sApplication struct {
 	LogicalRegionId pulumi.StringPtrOutput `pulumi:"logicalRegionId"`
 	// Mount configuration description, as a serialized JSON. For example: `[{"nasPath": "/k8s","mountPath": "/mnt"},{"nasPath": "/files","mountPath": "/app/files"}]`. Among them, nasPath refers to the file storage path; mountPath refers to the path mounted in the container.
 	MountDescs pulumi.StringPtrOutput `pulumi:"mountDescs"`
-	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
 	Namespace pulumi.StringPtrOutput `pulumi:"namespace"`
 	// The ID of the mounted NAS must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field exists, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 	NasId pulumi.StringPtrOutput `pulumi:"nasId"`
-	// Application package type. Optional parameter values include: FatJar, WAR and Image.
+	// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
 	PackageType pulumi.StringPtrOutput `pulumi:"packageType"`
-	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
 	PackageUrl pulumi.StringPtrOutput `pulumi:"packageUrl"`
 	// The version number of the deployment package. WAR and FatJar types are required. Please customize its meaning.
 	PackageVersion pulumi.StringOutput `pulumi:"packageVersion"`
@@ -230,9 +230,9 @@ type K8sApplication struct {
 	PreStop pulumi.StringPtrOutput `pulumi:"preStop"`
 	// Container service status check. If the check fails, the traffic passing through K8s Service will not be transferred to the container. The format is: `{"failureThreshold": 3,"initialDelaySeconds": 5,"successThreshold": 1,"timeoutSeconds": 1, "httpGet": {"path": "/consumer","port": 8080,"scheme": "HTTP","httpHeaders": [{"name": "test","value": "testvalue"} ]}}`.
 	Readiness pulumi.StringPtrOutput `pulumi:"readiness"`
-	// Number of application instances.
+	// Number of application instances. Default Value: `1`.
 	Replicas pulumi.IntPtrOutput `pulumi:"replicas"`
-	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
 	RequestsMCpu pulumi.IntPtrOutput `pulumi:"requestsMCpu"`
 	// When the application is created, the memory limit of the application instance, unit: M. When set to 0, it means unlimited.
 	RequestsMem pulumi.IntPtrOutput `pulumi:"requestsMem"`
@@ -290,29 +290,29 @@ type k8sApplicationState struct {
 	EdasContainerVersion *string `pulumi:"edasContainerVersion"`
 	// Deployment environment variables, the format must conform to the JSON object array, such as: `{"name":"x","value":"y"},{"name":"x2","value":"y2"}`, If you want to cancel the configuration, you need to set an empty JSON array "" to indicate no configuration.
 	Envs map[string]string `pulumi:"envs"`
-	// Mirror address. When the packageType is set to 'Image', this parameter item is required.
+	// Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
 	ImageUrl *string `pulumi:"imageUrl"`
 	// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbId *string `pulumi:"internetSlbId"`
-	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbPort *int `pulumi:"internetSlbPort"`
-	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
 	//
 	// Deprecated: Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbProtocol *string `pulumi:"internetSlbProtocol"`
 	// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetTargetPort *int `pulumi:"internetTargetPort"`
 	// The JDK version that the deployed package depends on. The optional parameter values are Open JDK 7 and Open JDK 8. Image does not support this parameter.
 	Jdk *string `pulumi:"jdk"`
-	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
 	LimitMCpu *int `pulumi:"limitMCpu"`
 	// The memory limit of the application instance during application operation, unit: M.
 	LimitMem *int `pulumi:"limitMem"`
@@ -324,13 +324,13 @@ type k8sApplicationState struct {
 	LogicalRegionId *string `pulumi:"logicalRegionId"`
 	// Mount configuration description, as a serialized JSON. For example: `[{"nasPath": "/k8s","mountPath": "/mnt"},{"nasPath": "/files","mountPath": "/app/files"}]`. Among them, nasPath refers to the file storage path; mountPath refers to the path mounted in the container.
 	MountDescs *string `pulumi:"mountDescs"`
-	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
 	Namespace *string `pulumi:"namespace"`
 	// The ID of the mounted NAS must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field exists, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 	NasId *string `pulumi:"nasId"`
-	// Application package type. Optional parameter values include: FatJar, WAR and Image.
+	// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
 	PackageType *string `pulumi:"packageType"`
-	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
 	PackageUrl *string `pulumi:"packageUrl"`
 	// The version number of the deployment package. WAR and FatJar types are required. Please customize its meaning.
 	PackageVersion *string `pulumi:"packageVersion"`
@@ -340,9 +340,9 @@ type k8sApplicationState struct {
 	PreStop *string `pulumi:"preStop"`
 	// Container service status check. If the check fails, the traffic passing through K8s Service will not be transferred to the container. The format is: `{"failureThreshold": 3,"initialDelaySeconds": 5,"successThreshold": 1,"timeoutSeconds": 1, "httpGet": {"path": "/consumer","port": 8080,"scheme": "HTTP","httpHeaders": [{"name": "test","value": "testvalue"} ]}}`.
 	Readiness *string `pulumi:"readiness"`
-	// Number of application instances.
+	// Number of application instances. Default Value: `1`.
 	Replicas *int `pulumi:"replicas"`
-	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
 	RequestsMCpu *int `pulumi:"requestsMCpu"`
 	// When the application is created, the memory limit of the application instance, unit: M. When set to 0, it means unlimited.
 	RequestsMem *int `pulumi:"requestsMem"`
@@ -365,29 +365,29 @@ type K8sApplicationState struct {
 	EdasContainerVersion pulumi.StringPtrInput
 	// Deployment environment variables, the format must conform to the JSON object array, such as: `{"name":"x","value":"y"},{"name":"x2","value":"y2"}`, If you want to cancel the configuration, you need to set an empty JSON array "" to indicate no configuration.
 	Envs pulumi.StringMapInput
-	// Mirror address. When the packageType is set to 'Image', this parameter item is required.
+	// Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
 	ImageUrl pulumi.StringPtrInput
 	// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbId pulumi.StringPtrInput
-	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbPort pulumi.IntPtrInput
-	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
 	//
 	// Deprecated: Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbProtocol pulumi.StringPtrInput
 	// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetTargetPort pulumi.IntPtrInput
 	// The JDK version that the deployed package depends on. The optional parameter values are Open JDK 7 and Open JDK 8. Image does not support this parameter.
 	Jdk pulumi.StringPtrInput
-	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
 	LimitMCpu pulumi.IntPtrInput
 	// The memory limit of the application instance during application operation, unit: M.
 	LimitMem pulumi.IntPtrInput
@@ -399,13 +399,13 @@ type K8sApplicationState struct {
 	LogicalRegionId pulumi.StringPtrInput
 	// Mount configuration description, as a serialized JSON. For example: `[{"nasPath": "/k8s","mountPath": "/mnt"},{"nasPath": "/files","mountPath": "/app/files"}]`. Among them, nasPath refers to the file storage path; mountPath refers to the path mounted in the container.
 	MountDescs pulumi.StringPtrInput
-	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
 	Namespace pulumi.StringPtrInput
 	// The ID of the mounted NAS must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field exists, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 	NasId pulumi.StringPtrInput
-	// Application package type. Optional parameter values include: FatJar, WAR and Image.
+	// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
 	PackageType pulumi.StringPtrInput
-	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
 	PackageUrl pulumi.StringPtrInput
 	// The version number of the deployment package. WAR and FatJar types are required. Please customize its meaning.
 	PackageVersion pulumi.StringPtrInput
@@ -415,9 +415,9 @@ type K8sApplicationState struct {
 	PreStop pulumi.StringPtrInput
 	// Container service status check. If the check fails, the traffic passing through K8s Service will not be transferred to the container. The format is: `{"failureThreshold": 3,"initialDelaySeconds": 5,"successThreshold": 1,"timeoutSeconds": 1, "httpGet": {"path": "/consumer","port": 8080,"scheme": "HTTP","httpHeaders": [{"name": "test","value": "testvalue"} ]}}`.
 	Readiness pulumi.StringPtrInput
-	// Number of application instances.
+	// Number of application instances. Default Value: `1`.
 	Replicas pulumi.IntPtrInput
-	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
 	RequestsMCpu pulumi.IntPtrInput
 	// When the application is created, the memory limit of the application instance, unit: M. When set to 0, it means unlimited.
 	RequestsMem pulumi.IntPtrInput
@@ -450,29 +450,29 @@ type k8sApplicationArgs struct {
 	EdasContainerVersion *string `pulumi:"edasContainerVersion"`
 	// Deployment environment variables, the format must conform to the JSON object array, such as: `{"name":"x","value":"y"},{"name":"x2","value":"y2"}`, If you want to cancel the configuration, you need to set an empty JSON array "" to indicate no configuration.
 	Envs map[string]string `pulumi:"envs"`
-	// Mirror address. When the packageType is set to 'Image', this parameter item is required.
+	// Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
 	ImageUrl *string `pulumi:"imageUrl"`
 	// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbId *string `pulumi:"internetSlbId"`
-	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbPort *int `pulumi:"internetSlbPort"`
-	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
 	//
 	// Deprecated: Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbProtocol *string `pulumi:"internetSlbProtocol"`
 	// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetTargetPort *int `pulumi:"internetTargetPort"`
 	// The JDK version that the deployed package depends on. The optional parameter values are Open JDK 7 and Open JDK 8. Image does not support this parameter.
 	Jdk *string `pulumi:"jdk"`
-	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
 	LimitMCpu *int `pulumi:"limitMCpu"`
 	// The memory limit of the application instance during application operation, unit: M.
 	LimitMem *int `pulumi:"limitMem"`
@@ -484,13 +484,13 @@ type k8sApplicationArgs struct {
 	LogicalRegionId *string `pulumi:"logicalRegionId"`
 	// Mount configuration description, as a serialized JSON. For example: `[{"nasPath": "/k8s","mountPath": "/mnt"},{"nasPath": "/files","mountPath": "/app/files"}]`. Among them, nasPath refers to the file storage path; mountPath refers to the path mounted in the container.
 	MountDescs *string `pulumi:"mountDescs"`
-	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
 	Namespace *string `pulumi:"namespace"`
 	// The ID of the mounted NAS must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field exists, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 	NasId *string `pulumi:"nasId"`
-	// Application package type. Optional parameter values include: FatJar, WAR and Image.
+	// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
 	PackageType *string `pulumi:"packageType"`
-	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
 	PackageUrl *string `pulumi:"packageUrl"`
 	// The version number of the deployment package. WAR and FatJar types are required. Please customize its meaning.
 	PackageVersion *string `pulumi:"packageVersion"`
@@ -500,9 +500,9 @@ type k8sApplicationArgs struct {
 	PreStop *string `pulumi:"preStop"`
 	// Container service status check. If the check fails, the traffic passing through K8s Service will not be transferred to the container. The format is: `{"failureThreshold": 3,"initialDelaySeconds": 5,"successThreshold": 1,"timeoutSeconds": 1, "httpGet": {"path": "/consumer","port": 8080,"scheme": "HTTP","httpHeaders": [{"name": "test","value": "testvalue"} ]}}`.
 	Readiness *string `pulumi:"readiness"`
-	// Number of application instances.
+	// Number of application instances. Default Value: `1`.
 	Replicas *int `pulumi:"replicas"`
-	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
 	RequestsMCpu *int `pulumi:"requestsMCpu"`
 	// When the application is created, the memory limit of the application instance, unit: M. When set to 0, it means unlimited.
 	RequestsMem *int `pulumi:"requestsMem"`
@@ -526,29 +526,29 @@ type K8sApplicationArgs struct {
 	EdasContainerVersion pulumi.StringPtrInput
 	// Deployment environment variables, the format must conform to the JSON object array, such as: `{"name":"x","value":"y"},{"name":"x2","value":"y2"}`, If you want to cancel the configuration, you need to set an empty JSON array "" to indicate no configuration.
 	Envs pulumi.StringMapInput
-	// Mirror address. When the packageType is set to 'Image', this parameter item is required.
+	// Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
 	ImageUrl pulumi.StringPtrInput
 	// Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbId pulumi.StringPtrInput
-	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbPort pulumi.IntPtrInput
-	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
 	//
 	// Deprecated: Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetSlbProtocol pulumi.StringPtrInput
 	// The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-	// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+	// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 	//
 	// Deprecated: Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 	InternetTargetPort pulumi.IntPtrInput
 	// The JDK version that the deployed package depends on. The optional parameter values are Open JDK 7 and Open JDK 8. Image does not support this parameter.
 	Jdk pulumi.StringPtrInput
-	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+	// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
 	LimitMCpu pulumi.IntPtrInput
 	// The memory limit of the application instance during application operation, unit: M.
 	LimitMem pulumi.IntPtrInput
@@ -560,13 +560,13 @@ type K8sApplicationArgs struct {
 	LogicalRegionId pulumi.StringPtrInput
 	// Mount configuration description, as a serialized JSON. For example: `[{"nasPath": "/k8s","mountPath": "/mnt"},{"nasPath": "/files","mountPath": "/app/files"}]`. Among them, nasPath refers to the file storage path; mountPath refers to the path mounted in the container.
 	MountDescs pulumi.StringPtrInput
-	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+	// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
 	Namespace pulumi.StringPtrInput
 	// The ID of the mounted NAS must be in the same region as the cluster. It must have an available mount point creation quota, or its mount point must be on a switch in the VPC. If it is not filled in and the mountDescs field exists, a NAS will be automatically purchased and mounted on the switch in the VPC by default.
 	NasId pulumi.StringPtrInput
-	// Application package type. Optional parameter values include: FatJar, WAR and Image.
+	// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
 	PackageType pulumi.StringPtrInput
-	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+	// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
 	PackageUrl pulumi.StringPtrInput
 	// The version number of the deployment package. WAR and FatJar types are required. Please customize its meaning.
 	PackageVersion pulumi.StringPtrInput
@@ -576,9 +576,9 @@ type K8sApplicationArgs struct {
 	PreStop pulumi.StringPtrInput
 	// Container service status check. If the check fails, the traffic passing through K8s Service will not be transferred to the container. The format is: `{"failureThreshold": 3,"initialDelaySeconds": 5,"successThreshold": 1,"timeoutSeconds": 1, "httpGet": {"path": "/consumer","port": 8080,"scheme": "HTTP","httpHeaders": [{"name": "test","value": "testvalue"} ]}}`.
 	Readiness pulumi.StringPtrInput
-	// Number of application instances.
+	// Number of application instances. Default Value: `1`.
 	Replicas pulumi.IntPtrInput
-	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+	// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
 	RequestsMCpu pulumi.IntPtrInput
 	// When the application is created, the memory limit of the application instance, unit: M. When set to 0, it means unlimited.
 	RequestsMem pulumi.IntPtrInput
@@ -708,27 +708,27 @@ func (o K8sApplicationOutput) Envs() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringMapOutput { return v.Envs }).(pulumi.StringMapOutput)
 }
 
-// Mirror address. When the packageType is set to 'Image', this parameter item is required.
+// Mirror address. When the `packageType` is set to `Image`, this parameter item is required. It conflicts with `packageUrl`.
 func (o K8sApplicationOutput) ImageUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.ImageUrl }).(pulumi.StringPtrOutput)
 }
 
 // Public network SLB ID. If not configured, EDAS will automatically purchase a new SLB for the user.
-// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 //
 // Deprecated: Field 'internet_slb_id' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 func (o K8sApplicationOutput) InternetSlbId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.InternetSlbId }).(pulumi.StringPtrOutput)
 }
 
-// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+// The public network SLB front-end port, range 1~65535. It has been deprecated and new resource `edas.K8sSlbAttachment` replaces it.
 //
 // Deprecated: Field 'internet_slb_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 func (o K8sApplicationOutput) InternetSlbPort() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.IntPtrOutput { return v.InternetSlbPort }).(pulumi.IntPtrOutput)
 }
 
-// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+// The public network SLB protocol supports TCP, HTTP and HTTPS protocols. It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it. Valid values: `TCP`, `HTTP`, `HTTPS`.
 //
 // Deprecated: Field 'internet_slb_protocol' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 func (o K8sApplicationOutput) InternetSlbProtocol() pulumi.StringPtrOutput {
@@ -736,7 +736,7 @@ func (o K8sApplicationOutput) InternetSlbProtocol() pulumi.StringPtrOutput {
 }
 
 // The private SLB back-end port, is also the service port of the application, ranging from 1 to 65535.
-// It has been deprecated, and new resource 'alicloud_edas_k8s_slb_attachment' replaces it.
+// It has been deprecated, and new resource `edas.K8sSlbAttachment` replaces it.
 //
 // Deprecated: Field 'internet_target_port' has been deprecated, New Resource 'alicloud_edas_k8s_slb_attachment' replaces it
 func (o K8sApplicationOutput) InternetTargetPort() pulumi.IntPtrOutput {
@@ -748,7 +748,7 @@ func (o K8sApplicationOutput) Jdk() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.Jdk }).(pulumi.StringPtrOutput)
 }
 
-// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to request_cpu.
+// The CPU quota of the application instance during application operation. Unit: Number of millcores, set to 0 means unlimited, similar to `requestCpu`.
 func (o K8sApplicationOutput) LimitMCpu() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.IntPtrOutput { return v.LimitMCpu }).(pulumi.IntPtrOutput)
 }
@@ -778,7 +778,7 @@ func (o K8sApplicationOutput) MountDescs() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.MountDescs }).(pulumi.StringPtrOutput)
 }
 
-// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is 'default'.
+// The namespace of the K8s cluster, it will determine which K8s namespace your application is deployed in. The default is `default`.
 func (o K8sApplicationOutput) Namespace() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.Namespace }).(pulumi.StringPtrOutput)
 }
@@ -788,12 +788,12 @@ func (o K8sApplicationOutput) NasId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.NasId }).(pulumi.StringPtrOutput)
 }
 
-// Application package type. Optional parameter values include: FatJar, WAR and Image.
+// Application package type. Default Value: `Image`. Valid values: `FatJar`, `War`, `Image`.
 func (o K8sApplicationOutput) PackageType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.PackageType }).(pulumi.StringPtrOutput)
 }
 
-// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it.
+// The url of the package to deploy.Applications deployed through FatJar or WAR packages need to configure it. It conflicts with `imageUrl`.
 func (o K8sApplicationOutput) PackageUrl() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.PackageUrl }).(pulumi.StringPtrOutput)
 }
@@ -818,12 +818,12 @@ func (o K8sApplicationOutput) Readiness() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.StringPtrOutput { return v.Readiness }).(pulumi.StringPtrOutput)
 }
 
-// Number of application instances.
+// Number of application instances. Default Value: `1`.
 func (o K8sApplicationOutput) Replicas() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.IntPtrOutput { return v.Replicas }).(pulumi.IntPtrOutput)
 }
 
-// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to request_cpu
+// When the application is created, the CPU quota of the application instance, unit: number of millcores, similar to `requestCpu`
 func (o K8sApplicationOutput) RequestsMCpu() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *K8sApplication) pulumi.IntPtrOutput { return v.RequestsMCpu }).(pulumi.IntPtrOutput)
 }

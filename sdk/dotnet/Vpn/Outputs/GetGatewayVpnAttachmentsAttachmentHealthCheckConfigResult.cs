@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayVpnAttachmentsAttachmentHealthCheckConfigResult
     {
         /// <summary>
-        /// Target IP.
+        /// (String) Target IP.
         /// </summary>
         public readonly string Dip;
         /// <summary>
-        /// Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
+        /// (Bool) Whether health check is enabled:-**false**: not enabled. -**true**: enabled.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// The health check retry interval, in seconds.
+        /// (Int) The health check retry interval, in seconds.
         /// </summary>
         public readonly int Interval;
         /// <summary>
-        /// Whether to revoke the published route when the health check fails- **revoke_route**(default): withdraws published routes.- **reserve_route**: does not withdraw published routes.
+        /// (String) Whether to revoke the published route when the health check fails- `RevokeRoute`(default): withdraws published routes.- `ReserveRoute`: does not withdraw published routes.
         /// </summary>
         public readonly string Policy;
         /// <summary>
-        /// Number of retries for health check.
+        /// (Int) Number of retries for health check.
         /// </summary>
         public readonly int Retry;
         /// <summary>
-        /// SOURCE IP.
+        /// (String) SOURCE IP.
         /// </summary>
         public readonly string Sip;
         /// <summary>

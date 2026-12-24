@@ -448,7 +448,16 @@ namespace Pulumi.AliCloud.Apig
         public string? RouteName { get; set; }
 
         /// <summary>
-        /// The deployment status of the route.
+        /// The deployment status of the route. Supported values:
+        /// - `Deploying`: Deploying.
+        /// - `DeployedWithChanges`: Deployed with changes.
+        /// - `Undeploying`: Undeploying.
+        /// - `NotDeployed`: Not deployed.
+        /// - `Deployed`: Deployed.
+        /// - `UndeployFailed`: Undeploy failed.
+        /// - `DeployFailed`: Deploy failed.
+        /// 
+        /// &gt; **NOTE:** When `Status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -504,7 +513,16 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? RouteName { get; set; }
 
         /// <summary>
-        /// The deployment status of the route.
+        /// The deployment status of the route. Supported values:
+        /// - `Deploying`: Deploying.
+        /// - `DeployedWithChanges`: Deployed with changes.
+        /// - `Undeploying`: Undeploying.
+        /// - `NotDeployed`: Not deployed.
+        /// - `Deployed`: Deployed.
+        /// - `UndeployFailed`: Undeploy failed.
+        /// - `DeployFailed`: Deploy failed.
+        /// 
+        /// &gt; **NOTE:** When `Status` is used as a filter, it is sent as the `deployStatuses` query parameter; the filter may accept only a subset of the status values returned in the response.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -529,25 +547,25 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Route IDs.
+        /// (List) A list of Route IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Routes.
+        /// (List) A list of name of Routes.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the route.
+        /// (String) The name of the route.
         /// </summary>
         public readonly string? RouteName;
         /// <summary>
-        /// A list of Route Entries. Each element contains the following attributes:
+        /// A list of Route Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRoutesRouteResult> Routes;
         /// <summary>
-        /// The deployment status of the route.
+        /// (String) The deployment status of the route.
         /// </summary>
         public readonly string? Status;
 

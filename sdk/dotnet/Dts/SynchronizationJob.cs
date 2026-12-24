@@ -54,6 +54,7 @@ namespace Pulumi.AliCloud.Dts
     ///         InstanceChargeType = "PostPaid",
     ///         Category = "Basic",
     ///         DbInstanceStorageType = "cloud_essd",
+    ///         DbInstanceClass = "mysql.n2.medium.1",
     ///     });
     /// 
     ///     var exampleNetwork = new AliCloud.Vpc.Network("example", new()
@@ -85,7 +86,7 @@ namespace Pulumi.AliCloud.Dts
     ///             Engine = "MySQL",
     ///             EngineVersion = "8.0",
     ///             InstanceType = exampleGetInstanceClasses.Apply(getInstanceClassesResult =&gt; getInstanceClassesResult.InstanceClasses[0]?.InstanceClass),
-    ///             InstanceStorage = exampleGetInstanceClasses.Apply(getInstanceClassesResult =&gt; getInstanceClassesResult.InstanceClasses[0]?.StorageRanges?.Min),
+    ///             InstanceStorage = Output.Create(exampleGetInstanceClasses.Apply(getInstanceClassesResult =&gt; getInstanceClassesResult.InstanceClasses[0]?.StorageRanges[0]?.Min)).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
     ///             InstanceChargeType = "Postpaid",
     ///             InstanceName = Std.Format.Invoke(new()
     ///             {
@@ -137,7 +138,7 @@ namespace Pulumi.AliCloud.Dts
     ///         exampleDatabase.Add(new AliCloud.Rds.Database($"example-{range.Value}", new()
     ///         {
     ///             InstanceId = exampleInstance[range.Value].Id,
-    ///             Name = Std.Format.Invoke(new()
+    ///             DataBaseName = Std.Format.Invoke(new()
     ///             {
     ///                 Input = "%s_%d",
     ///                 Args = new[]
@@ -159,7 +160,7 @@ namespace Pulumi.AliCloud.Dts
     ///             Privilege = "ReadWrite",
     ///             DbNames = new[]
     ///             {
-    ///                 exampleDatabase[range.Value].Name,
+    ///                 exampleDatabase[range.Value].DataBaseName,
     ///             },
     ///         }));
     ///     }
@@ -190,15 +191,15 @@ namespace Pulumi.AliCloud.Dts
     ///         DestinationEndpointRegion = example.Apply(getRegionsResult =&gt; getRegionsResult.Regions[0]?.Id),
     ///         DestinationEndpointUserName = exampleRdsAccount[1].AccountName,
     ///         DestinationEndpointPassword = exampleRdsAccount[1].AccountPassword,
-    ///         DbList = Output.JsonSerialize(Output.Create(Output.Tuple(exampleDatabase[0].Name, exampleDatabase[1].Name).Apply(values =&gt;
+    ///         DbList = Output.JsonSerialize(Output.Create(Output.Tuple(exampleDatabase[0].DataBaseName, exampleDatabase[1].DataBaseName).Apply(values =&gt;
     ///         {
-    ///             var exampleDatabaseName = values.Item1;
-    ///             var exampleDatabaseName1 = values.Item2;
+    ///             var exampleDatabaseDataBaseName = values.Item1;
+    ///             var exampleDatabaseDataBaseName1 = values.Item2;
     ///             return 
     ///             {
-    ///                 { exampleDatabaseName, 
+    ///                 { exampleDatabaseDataBaseName, 
     ///                 {
-    ///                     { "name", exampleDatabaseName1 },
+    ///                     { "name", exampleDatabaseDataBaseName1 },
     ///                     { "all", true },
     ///                 } },
     ///             };
@@ -206,7 +207,6 @@ namespace Pulumi.AliCloud.Dts
     ///         StructureInitialization = true,
     ///         DataInitialization = true,
     ///         DataSynchronization = true,
-    ///         Status = "Synchronizing",
     ///     });
     /// 
     /// });
@@ -225,11 +225,15 @@ namespace Pulumi.AliCloud.Dts
     /// 
     /// ## Import
     /// 
-    /// DTS Synchronization Job can be imported using the id, e.g.
+    /// DTS Synchronization Job can be imported using its canonical `DtsJobId`, e.g.
     /// 
     /// ```sh
-    /// $ pulumi import alicloud:dts/synchronizationJob:SynchronizationJob example &lt;id&gt;
+    /// $ pulumi import alicloud:dts/synchronizationJob:SynchronizationJob example &lt;DtsJobId&gt;
     /// ```
+    /// 
+    /// The import ID must exactly match `DtsJobId` returned by `DescribeDtsJobDetail`. A DTS instance ID (`DtsInstanceID`) is not a job ID, even if the detail API accepts it as a lookup key. Import rejects a different or missing job identity and does not automatically bind to another task.
+    /// 
+    /// If existing state contains an instance ID, first back up the state and verify the intended job in DTS. Remove only the incorrect local state binding with `terraform state rm`, then explicitly import the verified `DtsJobId`. Do not delete the cloud job to correct its state binding. If the original job has been deleted or rebuilt, verify the replacement separately before importing it.
     /// </summary>
     [AliCloudResourceType("alicloud:dts/synchronizationJob:SynchronizationJob")]
     public partial class SynchronizationJob : global::Pulumi.CustomResource
@@ -259,7 +263,9 @@ namespace Pulumi.AliCloud.Dts
         public Output<bool> DataSynchronization { get; private set; } = null!;
 
         /// <summary>
-        /// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `DbList` can be modified.
+        /// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+        /// 
+        /// &gt; **NOTE:** From version 1.173.0, `DbList` can be modified.
         /// </summary>
         [Output("dbList")]
         public Output<string> DbList { get; private set; } = null!;
@@ -296,6 +302,8 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+        /// 
+        /// &gt; **NOTE:** `SrcPrimaryVswitchId`, `SrcSecondaryVswitchId`, `DestPrimaryVswitchId` and `DestSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         /// </summary>
         [Output("destSecondaryVswitchId")]
         public Output<string?> DestSecondaryVswitchId { get; private set; } = null!;
@@ -307,7 +315,7 @@ namespace Pulumi.AliCloud.Dts
         public Output<string?> DestinationEndpointDatabaseName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `Reserve`. For the configuration method, see the description of `Reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        /// The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `Reserve`. For the configuration method, see the description of `Reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         /// </summary>
         [Output("destinationEndpointEngineName")]
         public Output<string> DestinationEndpointEngineName { get; private set; } = null!;
@@ -316,13 +324,15 @@ namespace Pulumi.AliCloud.Dts
         /// The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `DestinationEndpointInstanceType`. For example, the value of `DestinationEndpointInstanceType` is:
         /// - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         /// - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
+        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+        /// 
+        /// &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
         /// </summary>
         [Output("destinationEndpointInstanceId")]
         public Output<string?> DestinationEndpointInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `Ads`.
         /// </summary>
         [Output("destinationEndpointInstanceType")]
         public Output<string> DestinationEndpointInstanceType { get; private set; } = null!;
@@ -383,12 +393,6 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The environment label of the DTS instance. The value is: **normal**, **online**.
-        /// 
-        /// &gt; **NOTE:** `SrcPrimaryVswitchId`, `SrcSecondaryVswitchId`, `DestPrimaryVswitchId` and `DestSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-        /// 
-        /// &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-        /// 
-        /// &gt; **NOTE:** If you want to upgrade the synchronization job specifications by the property `InstanceClass`, you must also modify the property `InstanceClass` of it's instance to keep them consistent.
         /// </summary>
         [Output("dtsBisLabel")]
         public Output<string?> DtsBisLabel { get; private set; } = null!;
@@ -418,7 +422,9 @@ namespace Pulumi.AliCloud.Dts
         public Output<string?> ErrorPhone { get; private set; } = null!;
 
         /// <summary>
-        /// The instance class. Valid values: `Large`, `Medium`, `Micro`, `Small`, `Xlarge`, `Xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        /// The instance class. Valid values: `Xmicro`, `Micro`, `Small`, `Medium`, `Large`, `Xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+        /// 
+        /// &gt; **NOTE:** `InstanceClass` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `Large` or above, the target class cannot be lower than `Medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `alicloud.dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         /// </summary>
         [Output("instanceClass")]
         public Output<string> InstanceClass { get; private set; } = null!;
@@ -438,6 +444,12 @@ namespace Pulumi.AliCloud.Dts
         public Output<string> Reserve { get; private set; } = null!;
 
         /// <summary>
+        /// The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `DtsInstanceId`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+        /// </summary>
+        [Output("resourceGroupId")]
+        public Output<string> ResourceGroupId { get; private set; } = null!;
+
+        /// <summary>
         /// The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
         /// </summary>
         [Output("sourceEndpointDatabaseName")]
@@ -453,13 +465,15 @@ namespace Pulumi.AliCloud.Dts
         /// The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `SourceEndpointInstanceType`. For example, the value of `SourceEndpointInstanceType` is:
         /// - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         /// - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
+        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+        /// 
+        /// &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
         /// </summary>
         [Output("sourceEndpointInstanceId")]
         public Output<string?> SourceEndpointInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         /// </summary>
         [Output("sourceEndpointInstanceType")]
         public Output<string> SourceEndpointInstanceType { get; private set; } = null!;
@@ -538,6 +552,8 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+        /// 
+        /// &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -553,6 +569,14 @@ namespace Pulumi.AliCloud.Dts
         /// </summary>
         [Output("synchronizationDirection")]
         public Output<string> SynchronizationDirection { get; private set; } = null!;
+
+        /// <summary>
+        /// A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `DtsInstanceId`, so all jobs that share the instance have the same tags. If `Tags` is not configured, the tags currently set on the instance are returned.
+        /// 
+        /// &gt; **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `alicloud.dts.Instance`, or with more than one `alicloud.dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `Tags` to an empty map removes all tags from the shared instance.
+        /// </summary>
+        [Output("tags")]
+        public Output<ImmutableDictionary<string, string>> Tags { get; private set; } = null!;
 
 
         /// <summary>
@@ -625,7 +649,9 @@ namespace Pulumi.AliCloud.Dts
         public Input<bool> DataSynchronization { get; set; } = null!;
 
         /// <summary>
-        /// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `DbList` can be modified.
+        /// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+        /// 
+        /// &gt; **NOTE:** From version 1.173.0, `DbList` can be modified.
         /// </summary>
         [Input("dbList", required: true)]
         public Input<string> DbList { get; set; } = null!;
@@ -662,6 +688,8 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+        /// 
+        /// &gt; **NOTE:** `SrcPrimaryVswitchId`, `SrcSecondaryVswitchId`, `DestPrimaryVswitchId` and `DestSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         /// </summary>
         [Input("destSecondaryVswitchId")]
         public Input<string>? DestSecondaryVswitchId { get; set; }
@@ -673,7 +701,7 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? DestinationEndpointDatabaseName { get; set; }
 
         /// <summary>
-        /// The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `Reserve`. For the configuration method, see the description of `Reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        /// The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `Reserve`. For the configuration method, see the description of `Reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         /// </summary>
         [Input("destinationEndpointEngineName", required: true)]
         public Input<string> DestinationEndpointEngineName { get; set; } = null!;
@@ -682,13 +710,15 @@ namespace Pulumi.AliCloud.Dts
         /// The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `DestinationEndpointInstanceType`. For example, the value of `DestinationEndpointInstanceType` is:
         /// - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         /// - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
+        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+        /// 
+        /// &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
         /// </summary>
         [Input("destinationEndpointInstanceId")]
         public Input<string>? DestinationEndpointInstanceId { get; set; }
 
         /// <summary>
-        /// The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `Ads`.
         /// </summary>
         [Input("destinationEndpointInstanceType", required: true)]
         public Input<string> DestinationEndpointInstanceType { get; set; } = null!;
@@ -749,12 +779,6 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The environment label of the DTS instance. The value is: **normal**, **online**.
-        /// 
-        /// &gt; **NOTE:** `SrcPrimaryVswitchId`, `SrcSecondaryVswitchId`, `DestPrimaryVswitchId` and `DestSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-        /// 
-        /// &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-        /// 
-        /// &gt; **NOTE:** If you want to upgrade the synchronization job specifications by the property `InstanceClass`, you must also modify the property `InstanceClass` of it's instance to keep them consistent.
         /// </summary>
         [Input("dtsBisLabel")]
         public Input<string>? DtsBisLabel { get; set; }
@@ -784,7 +808,9 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? ErrorPhone { get; set; }
 
         /// <summary>
-        /// The instance class. Valid values: `Large`, `Medium`, `Micro`, `Small`, `Xlarge`, `Xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        /// The instance class. Valid values: `Xmicro`, `Micro`, `Small`, `Medium`, `Large`, `Xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+        /// 
+        /// &gt; **NOTE:** `InstanceClass` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `Large` or above, the target class cannot be lower than `Medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `alicloud.dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         /// </summary>
         [Input("instanceClass")]
         public Input<string>? InstanceClass { get; set; }
@@ -804,6 +830,12 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? Reserve { get; set; }
 
         /// <summary>
+        /// The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `DtsInstanceId`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
+
+        /// <summary>
         /// The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
         /// </summary>
         [Input("sourceEndpointDatabaseName")]
@@ -819,13 +851,15 @@ namespace Pulumi.AliCloud.Dts
         /// The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `SourceEndpointInstanceType`. For example, the value of `SourceEndpointInstanceType` is:
         /// - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         /// - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
+        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+        /// 
+        /// &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
         /// </summary>
         [Input("sourceEndpointInstanceId")]
         public Input<string>? SourceEndpointInstanceId { get; set; }
 
         /// <summary>
-        /// The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         /// </summary>
         [Input("sourceEndpointInstanceType", required: true)]
         public Input<string> SourceEndpointInstanceType { get; set; } = null!;
@@ -904,6 +938,8 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+        /// 
+        /// &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -919,6 +955,20 @@ namespace Pulumi.AliCloud.Dts
         /// </summary>
         [Input("synchronizationDirection")]
         public Input<string>? SynchronizationDirection { get; set; }
+
+        [Input("tags")]
+        private InputMap<string>? _tags;
+
+        /// <summary>
+        /// A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `DtsInstanceId`, so all jobs that share the instance have the same tags. If `Tags` is not configured, the tags currently set on the instance are returned.
+        /// 
+        /// &gt; **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `alicloud.dts.Instance`, or with more than one `alicloud.dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `Tags` to an empty map removes all tags from the shared instance.
+        /// </summary>
+        public InputMap<string> Tags
+        {
+            get => _tags ?? (_tags = new InputMap<string>());
+            set => _tags = value;
+        }
 
         public SynchronizationJobArgs()
         {
@@ -953,7 +1003,9 @@ namespace Pulumi.AliCloud.Dts
         public Input<bool>? DataSynchronization { get; set; }
 
         /// <summary>
-        /// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html). **NOTE:** From version 1.173.0, `DbList` can be modified.
+        /// Migration object, in the format of JSON strings. For detailed definition instructions, please refer to [the description of migration, synchronization or subscription objects](https://help.aliyun.com/document_detail/209545.html).
+        /// 
+        /// &gt; **NOTE:** From version 1.173.0, `DbList` can be modified.
         /// </summary>
         [Input("dbList")]
         public Input<string>? DbList { get; set; }
@@ -990,6 +1042,8 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The ID of the secondary vSwitch on the destination side of a VPC NAT connection.
+        /// 
+        /// &gt; **NOTE:** `SrcPrimaryVswitchId`, `SrcSecondaryVswitchId`, `DestPrimaryVswitchId` and `DestSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
         /// </summary>
         [Input("destSecondaryVswitchId")]
         public Input<string>? DestSecondaryVswitchId { get; set; }
@@ -1001,7 +1055,7 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? DestinationEndpointDatabaseName { get; set; }
 
         /// <summary>
-        /// The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `Reserve`. For the configuration method, see the description of `Reserve` parameters. Valid values: `ADS`, `ADB30`, `AS400`, `DATAHUB`, `DB2`, `GREENPLUM`, `KAFKA`, `MONGODB`, `MSSQL`, `MySQL`, `ORACLE`, `PolarDB`, `POLARDBX20`, `POLARDB_O`, `PostgreSQL`, `POLARDB_PG`, `MARIADB`, `POLARDBX10`, `ODPS`, `Tablestore`, `ELK`, `REDIS`.
+        /// The type of destination database. The default value is MYSQL. For the correspondence between supported target libraries and source libraries, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the database type of the target instance is KAFKA or MONGODB, you also need to pass in some information in the reserved parameter `Reserve`. For the configuration method, see the description of `Reserve` parameters. Valid values: `ADB20`, `ADB30`, `ADS`, `AS400`, `DATAHUB`, `DB2`, `ELK`, `GREENPLUM`, `KAFKA`, `MARIADB`, `MONGODB`, `MSSQL`, `MySQL`, `ODPS`, `ORACLE`, `POLARDBX10`, `POLARDBX20`, `POLARDB_O`, `POLARDB_PG`, `PolarDB`, `PostgreSQL`, `REDIS`, `Tablestore`.
         /// </summary>
         [Input("destinationEndpointEngineName")]
         public Input<string>? DestinationEndpointEngineName { get; set; }
@@ -1010,13 +1064,15 @@ namespace Pulumi.AliCloud.Dts
         /// The ID of destination instance. If the target instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the target instance is a self-built database, the value of this parameter changes according to the value of `DestinationEndpointInstanceType`. For example, the value of `DestinationEndpointInstanceType` is:
         /// - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         /// - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
+        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+        /// 
+        /// &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
         /// </summary>
         [Input("destinationEndpointInstanceId")]
         public Input<string>? DestinationEndpointInstanceId { get; set; }
 
         /// <summary>
-        /// The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// The type of destination instance. If the target instance is a PolarDB O engine cluster, the target instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. If the target instance is the Kafka version of Message Queuing, the target instance type needs to be `ECS` or `EXPRESS` as a self-built database, and access via ECS or dedicated line. For the correspondence between supported targets and source instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the target instance is a self-built database, you also need to perform corresponding preparations, please refer to the [overview of preparations](https://help.aliyun.com/document_detail/146958.htm). Valid values: `ADS`, `CEN`, `DATAHUB`, `DG`, `ECS`, `ELK`, `EXPRESS`, `GREENPLUM`, `MONGODB`, `ODPS`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`, `Tablestore`, `Ads`.
         /// </summary>
         [Input("destinationEndpointInstanceType")]
         public Input<string>? DestinationEndpointInstanceType { get; set; }
@@ -1077,12 +1133,6 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The environment label of the DTS instance. The value is: **normal**, **online**.
-        /// 
-        /// &gt; **NOTE:** `SrcPrimaryVswitchId`, `SrcSecondaryVswitchId`, `DestPrimaryVswitchId` and `DestSecondaryVswitchId` are only used when the job is created. They are not refreshed from the server, and are not populated by `pulumi import`.
-        /// 
-        /// &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
-        /// 
-        /// &gt; **NOTE:** If you want to upgrade the synchronization job specifications by the property `InstanceClass`, you must also modify the property `InstanceClass` of it's instance to keep them consistent.
         /// </summary>
         [Input("dtsBisLabel")]
         public Input<string>? DtsBisLabel { get; set; }
@@ -1112,7 +1162,9 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? ErrorPhone { get; set; }
 
         /// <summary>
-        /// The instance class. Valid values: `Large`, `Medium`, `Micro`, `Small`, `Xlarge`, `Xxlarge`. You can only upgrade the configuration, not downgrade the configuration. If you downgrade the instance, you need to [submit a ticket](https://selfservice.console.aliyun.com/ticket/category/dts/today).
+        /// The instance class. Valid values: `Xmicro`, `Micro`, `Small`, `Medium`, `Large`, `Xlarge`, `2xlarge`, `4xlarge`, `6xlarge`, `8xlarge`. Upgrades take effect directly; downgrades are a restricted capability, see the note below.
+        /// 
+        /// &gt; **NOTE:** `InstanceClass` is applied through `TransferInstanceClass`, which is called only when the configured class differs from the class reported by the service. Downgrading is restricted: it is supported only for synchronization instances that have entered the incremental synchronization stage, are running, paused or failed, and are of class `Large` or above, the target class cannot be lower than `Medium`, and the account must be granted downgrade permission first; otherwise the request fails with `DTS.Msg.TransferInstanceClass.NoPermission` (see [Downgrade the specifications of an instance](https://help.aliyun.com/zh/dts/user-guide/downgrade-a-dts-instance) and the [DTS FAQ](https://help.aliyun.com/zh/dts/support/performance-and-specification-issues)). The job uses the class of its bound `alicloud.dts.SynchronizationInstance`; when the class changes here, keep the configuration of that instance consistent with the resulting class, because the instance resource does not change the class of an existing instance.
         /// </summary>
         [Input("instanceClass")]
         public Input<string>? InstanceClass { get; set; }
@@ -1132,6 +1184,12 @@ namespace Pulumi.AliCloud.Dts
         public Input<string>? Reserve { get; set; }
 
         /// <summary>
+        /// The ID of the resource group to which the synchronization job belongs, for example `rg-acfmzawhxxc****`. The resource group belongs to the DTS instance identified by `DtsInstanceId`, so all jobs that share the instance resolve to the same resource group. If it is not specified on creation, the instance uses the default resource group of the account and the actual value is returned after creation. Specifying it on creation moves the shared instance into the specified resource group once the job is configured, and changing this value later moves the instance in place; removing the argument from the configuration keeps the current resource group and does not move the instance back.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
+
+        /// <summary>
         /// The name of the database to which the migration object belongs in the source instance. Note: this parameter is only available and must be passed in when the source instance, or the database type of the source instance is PolarDB O engine, PostgreSQL, or MongoDB database.
         /// </summary>
         [Input("sourceEndpointDatabaseName")]
@@ -1147,13 +1205,15 @@ namespace Pulumi.AliCloud.Dts
         /// The ID of source instance. If the source instance is a cloud database (such as RDS MySQL), you need to pass in the instance ID of the cloud database (such as the instance ID of RDS MySQL). If the source instance is a self-built database, the value of this parameter changes according to the value of `SourceEndpointInstanceType`. For example, the value of `SourceEndpointInstanceType` is:
         /// - `ECS`, then this parameter needs to be passed into the instance ID of ECS.
         /// - `DG`, then this parameter needs to be passed into the ID of database gateway.
-        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database. **Note**: when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
+        /// - `EXPRESS`, `CEN`, then this parameter needs to be passed in the ID of VPC that has been interconnected with the source database.
+        /// 
+        /// &gt; **NOTE:** when the value is `CEN`, you also need to pass in the ID of CEN instance in the cloud enterprise network with the reserved parameter `Reserve`.
         /// </summary>
         [Input("sourceEndpointInstanceId")]
         public Input<string>? SourceEndpointInstanceId { get; set; }
 
         /// <summary>
-        /// The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `PolarDB`, `POLARDBX20`, `RDS`.
+        /// The type of source instance. If the source instance is a `PolarDB O` engine cluster, the source instance type needs to be `OTHER` or `EXPRESS` as a self-built database, and access via public IP or dedicated line. For the correspondence between supported source and target instances, see [Supported Databases](https://help.aliyun.com/document_detail/131497.htm). When the source instance is a self-built database, you also need to perform corresponding preparations, for details, see [Preparations Overview](https://help.aliyun.com/document_detail/146958.htm). Valid values: `CEN`, `DG`, `DISTRIBUTED_DMSLOGICDB`, `DISTRIBUTED_POLARDBX10`, `ECS`, `EXPRESS`, `MONGODB`, `OTHER`, `POLARDBX20`, `PolarDB`, `RDS`, `REDIS`.
         /// </summary>
         [Input("sourceEndpointInstanceType")]
         public Input<string>? SourceEndpointInstanceType { get; set; }
@@ -1232,6 +1292,8 @@ namespace Pulumi.AliCloud.Dts
 
         /// <summary>
         /// The status of the resource. Valid values: `Synchronizing`, `Suspending`. You can stop the task by specifying `Suspending` and start the task by specifying `Synchronizing`.
+        /// 
+        /// &gt; **NOTE:** From the status of `NotStarted` to `Synchronizing`, the resource goes through the `Prechecking` and `Initializing` phases. Because of the `Initializing` phase takes too long, and once the resource passes to the status of `Prechecking`, it can be considered that the task can be executed normally. Therefore, we treat the status of `Initializing` as an equivalent to `Synchronizing`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -1247,6 +1309,20 @@ namespace Pulumi.AliCloud.Dts
         /// </summary>
         [Input("synchronizationDirection")]
         public Input<string>? SynchronizationDirection { get; set; }
+
+        [Input("tags")]
+        private InputMap<string>? _tags;
+
+        /// <summary>
+        /// A mapping of tags to assign to the synchronization job. The tags are bound to the DTS instance identified by `DtsInstanceId`, so all jobs that share the instance have the same tags. If `Tags` is not configured, the tags currently set on the instance are returned.
+        /// 
+        /// &gt; **NOTE:** Do not manage the tags of the same DTS instance with both this resource and `alicloud.dts.Instance`, or with more than one `alicloud.dts.SynchronizationJob` that shares the instance. The last applied configuration overwrites the others, and setting `Tags` to an empty map removes all tags from the shared instance.
+        /// </summary>
+        public InputMap<string> Tags
+        {
+            get => _tags ?? (_tags = new InputMap<string>());
+            set => _tags = value;
+        }
 
         public SynchronizationJobState()
         {

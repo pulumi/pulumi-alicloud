@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.ApiGateway.Inputs
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Constant parameter location; values: 'HEAD' and 'QUERY'.
+        /// Constant parameter location; values: `HEAD` and `QUERY`.
         /// </summary>
         [Input("in", required: true)]
         public Input<string> In { get; set; } = null!;

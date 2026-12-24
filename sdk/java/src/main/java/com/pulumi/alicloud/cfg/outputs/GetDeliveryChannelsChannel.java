@@ -12,42 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetDeliveryChannelsChannel {
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
      * 
      */
     private String deliveryChannelAssumeRoleArn;
     /**
-     * @return The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+     * @return (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
      * 
      */
     private String deliveryChannelCondition;
     /**
-     * @return The ID of the delivery channel.
+     * @return (String) The ID of the delivery channel.
      * 
      */
     private String deliveryChannelId;
     /**
-     * @return The name of the delivery channel.
+     * @return (String) The name of the delivery channel.
      * 
      */
     private String deliveryChannelName;
     /**
-     * @return The ARN of the delivery destination.
+     * @return (String) The ARN of the delivery destination.
      * 
      */
     private String deliveryChannelTargetArn;
     /**
-     * @return The type of the delivery channel.
+     * @return (String) The type of the delivery channel.
      * 
      */
     private String deliveryChannelType;
     /**
-     * @return The description of the delivery channel.
+     * @return (String) The description of the delivery channel.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Config Delivery Channel.
+     * @return (String) The ID of the Config Delivery Channel.
      * 
      */
     private String id;
@@ -59,56 +59,56 @@ public final class GetDeliveryChannelsChannel {
 
     private GetDeliveryChannelsChannel() {}
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the role assumed by delivery method.
      * 
      */
     public String deliveryChannelAssumeRoleArn() {
         return this.deliveryChannelAssumeRoleArn;
     }
     /**
-     * @return The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
+     * @return (String) The rule attached to the delivery method. This parameter is applicable only to delivery methods of the Message Service (MNS) type.
      * 
      */
     public String deliveryChannelCondition() {
         return this.deliveryChannelCondition;
     }
     /**
-     * @return The ID of the delivery channel.
+     * @return (String) The ID of the delivery channel.
      * 
      */
     public String deliveryChannelId() {
         return this.deliveryChannelId;
     }
     /**
-     * @return The name of the delivery channel.
+     * @return (String) The name of the delivery channel.
      * 
      */
     public String deliveryChannelName() {
         return this.deliveryChannelName;
     }
     /**
-     * @return The ARN of the delivery destination.
+     * @return (String) The ARN of the delivery destination.
      * 
      */
     public String deliveryChannelTargetArn() {
         return this.deliveryChannelTargetArn;
     }
     /**
-     * @return The type of the delivery channel.
+     * @return (String) The type of the delivery channel.
      * 
      */
     public String deliveryChannelType() {
         return this.deliveryChannelType;
     }
     /**
-     * @return The description of the delivery channel.
+     * @return (String) The description of the delivery channel.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Config Delivery Channel.
+     * @return (String) The ID of the Config Delivery Channel.
      * 
      */
     public String id() {

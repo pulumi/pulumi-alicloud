@@ -65,14 +65,14 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
     }
 
     /**
-     * The public network request URL.
+     * (List) The public network request URL.
      * 
      */
     @Import(name="publicWebHookUrls")
     private @Nullable Output<List<String>> publicWebHookUrls;
 
     /**
-     * @return The public network request URL.
+     * @return (List) The public network request URL.
      * 
      */
     public Optional<Output<List<String>>> publicWebHookUrls() {
@@ -137,14 +137,14 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
     }
 
     /**
-     * The intranet request URL.
+     * (List) The intranet request URL.
      * 
      */
     @Import(name="vpcWebHookUrls")
     private @Nullable Output<List<String>> vpcWebHookUrls;
 
     /**
-     * @return The intranet request URL.
+     * @return (List) The intranet request URL.
      * 
      */
     public Optional<Output<List<String>>> vpcWebHookUrls() {
@@ -271,7 +271,7 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
         }
 
         /**
-         * @param publicWebHookUrls The public network request URL.
+         * @param publicWebHookUrls (List) The public network request URL.
          * 
          * @return builder
          * 
@@ -282,7 +282,7 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
         }
 
         /**
-         * @param publicWebHookUrls The public network request URL.
+         * @param publicWebHookUrls (List) The public network request URL.
          * 
          * @return builder
          * 
@@ -292,7 +292,7 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
         }
 
         /**
-         * @param publicWebHookUrls The public network request URL.
+         * @param publicWebHookUrls (List) The public network request URL.
          * 
          * @return builder
          * 
@@ -387,7 +387,7 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
         }
 
         /**
-         * @param vpcWebHookUrls The intranet request URL.
+         * @param vpcWebHookUrls (List) The intranet request URL.
          * 
          * @return builder
          * 
@@ -398,7 +398,7 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
         }
 
         /**
-         * @param vpcWebHookUrls The intranet request URL.
+         * @param vpcWebHookUrls (List) The intranet request URL.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class EventSourceV2SourceHttpEventParametersArgs extends com.pulumi
         }
 
         /**
-         * @param vpcWebHookUrls The intranet request URL.
+         * @param vpcWebHookUrls (List) The intranet request URL.
          * 
          * @return builder
          * 

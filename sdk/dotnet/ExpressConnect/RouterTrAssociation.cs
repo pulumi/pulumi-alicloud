@@ -16,6 +16,10 @@ namespace Pulumi.AliCloud.ExpressConnect
     /// 
     /// &gt; **NOTE:** Available since v1.224.0.
     /// 
+    /// &gt; **NOTE:** When an association is created with `CreateAttachment = true`, destroying it also deletes the TR-side attachment created by that request. When `CreateAttachment` is `False` or unavailable after import, the provider does not send `DeleteAttachment` and does not inspect or delete independently managed attachments. If deletion returns `OperationDenied.EcrAttachmentExisted`, the attachment manager must delete the TR-side attachment before the association destroy is retried; the provider does not retry that error with `DeleteAttachment = true`. No pre-delete `cen:ListTransitRouterEcrAttachments` permission is required.
+    /// 
+    /// &gt; **NOTE:** The TR-side ECR attachment can also be managed by `alicloud.cen.TransitRouterEcrAttachment`. `CreateTransitRouterEcrAttachment` requires the association to exist first. When the two resources are used together, preserve the association-to-attachment reference shown in the CEN attachment example so Terraform creates the association first and destroys the independently managed attachment before the association. The association resource does not automatically delete an independently managed or unknown-ownership attachment.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -65,6 +69,9 @@ namespace Pulumi.AliCloud.ExpressConnect
     ///         },
     ///         TransitRouterId = defaultRYcjsc.TransitRouterId,
     ///         AssociationRegionId = "cn-hangzhou",
+    ///         CreateAttachment = true,
+    ///         AllowedPrefixesMode = "MatchMode",
+    ///         Description = "tf-testacc-description",
     ///     });
     /// 
     /// });
@@ -79,6 +86,8 @@ namespace Pulumi.AliCloud.ExpressConnect
     /// ```sh
     /// $ pulumi import alicloud:expressconnect/routerTrAssociation:RouterTrAssociation example &lt;ecr_id&gt;:&lt;association_id&gt;:&lt;transit_router_id&gt;
     /// ```
+    /// 
+    /// `CreateAttachment` is create-only and is not returned by the API, so it is not restored on import. An imported association has unknown attachment ownership: the provider omits `DeleteAttachment`, does not inspect the TR side, and does not escalate `OperationDenied.EcrAttachmentExisted` into a cascading delete. The attachment manager must remove an independently managed or unknown-ownership attachment before the association can be destroyed. Only an association configured with `CreateAttachment = true` may use `DeleteAttachment = true`. Other transient errors (`IncorrectStatus.EcrAssociation`, `Conflict.Lock`, `IncorrectStatus.Ecr`, `OperationDenied.ForceDeleting`) are retried without changing the delete scope.
     /// </summary>
     [AliCloudResourceType("alicloud:expressconnect/routerTrAssociation:RouterTrAssociation")]
     public partial class RouterTrAssociation : global::Pulumi.CustomResource
@@ -90,7 +99,13 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<ImmutableArray<string>> AllowedPrefixes { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource.
+        /// The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `AllowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `AllowedPrefixesMode` together with setting `AllowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `AllowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `AllowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        /// </summary>
+        [Output("allowedPrefixesMode")]
+        public Output<string> AllowedPrefixesMode { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("associationId")]
         public Output<string> AssociationId { get; private set; } = null!;
@@ -108,10 +123,22 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string?> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// Whether the ECR side initiates the association when the ECR binds the TR. `True` means the association does not need to be initiated on the transit router side; `False` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        /// </summary>
+        [Output("createAttachment")]
+        public Output<bool> CreateAttachment { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
+
+        /// <summary>
+        /// The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+        /// </summary>
+        [Output("description")]
+        public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the leased line gateway instance.
@@ -120,7 +147,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> EcrId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -196,6 +223,12 @@ namespace Pulumi.AliCloud.ExpressConnect
         }
 
         /// <summary>
+        /// The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `AllowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `AllowedPrefixesMode` together with setting `AllowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `AllowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `AllowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        /// </summary>
+        [Input("allowedPrefixesMode")]
+        public Input<string>? AllowedPrefixesMode { get; set; }
+
+        /// <summary>
         /// The region to which the VPC or TR belongs.
         /// </summary>
         [Input("associationRegionId", required: true)]
@@ -206,6 +239,18 @@ namespace Pulumi.AliCloud.ExpressConnect
         /// </summary>
         [Input("cenId")]
         public Input<string>? CenId { get; set; }
+
+        /// <summary>
+        /// Whether the ECR side initiates the association when the ECR binds the TR. `True` means the association does not need to be initiated on the transit router side; `False` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        /// </summary>
+        [Input("createAttachment")]
+        public Input<bool>? CreateAttachment { get; set; }
+
+        /// <summary>
+        /// The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+        /// </summary>
+        [Input("description")]
+        public Input<string>? Description { get; set; }
 
         /// <summary>
         /// The ID of the leased line gateway instance.
@@ -246,7 +291,13 @@ namespace Pulumi.AliCloud.ExpressConnect
         }
 
         /// <summary>
-        /// The first ID of the resource.
+        /// The prefix routing mode. Valid values: `MatchMode` and `IncrementalMode`. Configuring this argument requires a non-empty `AllowedPrefixes` list; otherwise Terraform rejects the configuration during plan. To clear a non-empty prefix list, remove `AllowedPrefixesMode` together with setting `AllowedPrefixes = []` or removing both arguments. `MatchMode` advertises only the configured `AllowedPrefixes` to the data center and withdraws the detailed routes that were advertised before; `IncrementalMode` advertises the configured `AllowedPrefixes` and withdraws only the detailed routes inside them, while detailed routes outside the configured prefixes stay advertised. When omitted, the value returned by the API is kept in state.
+        /// </summary>
+        [Input("allowedPrefixesMode")]
+        public Input<string>? AllowedPrefixesMode { get; set; }
+
+        /// <summary>
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("associationId")]
         public Input<string>? AssociationId { get; set; }
@@ -264,10 +315,22 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// Whether the ECR side initiates the association when the ECR binds the TR. `True` means the association does not need to be initiated on the transit router side; `False` means it must be initiated from the transit router side. Changing this argument replaces the association. The value is only sent when the association is created and is not returned by the API, so it is not restored after import.
+        /// </summary>
+        [Input("createAttachment")]
+        public Input<bool>? CreateAttachment { get; set; }
+
+        /// <summary>
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
+
+        /// <summary>
+        /// The description of the association resource. The length is 0-128 characters. Removing the argument clears the description.
+        /// </summary>
+        [Input("description")]
+        public Input<string>? Description { get; set; }
 
         /// <summary>
         /// The ID of the leased line gateway instance.
@@ -276,7 +339,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? EcrId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

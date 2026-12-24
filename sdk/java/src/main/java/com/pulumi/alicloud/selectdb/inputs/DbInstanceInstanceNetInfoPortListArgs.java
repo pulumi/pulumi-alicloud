@@ -16,14 +16,14 @@ public final class DbInstanceInstanceNetInfoPortListArgs extends com.pulumi.reso
     public static final DbInstanceInstanceNetInfoPortListArgs Empty = new DbInstanceInstanceNetInfoPortListArgs();
 
     /**
-     * The port that is used to connect.
+     * (String) The port that is used to connect.
      * 
      */
     @Import(name="port")
     private @Nullable Output<String> port;
 
     /**
-     * @return The port that is used to connect.
+     * @return (String) The port that is used to connect.
      * 
      */
     public Optional<Output<String>> port() {
@@ -31,14 +31,14 @@ public final class DbInstanceInstanceNetInfoPortListArgs extends com.pulumi.reso
     }
 
     /**
-     * The protocol of the port.
+     * (String) The protocol of the port.
      * 
      */
     @Import(name="protocol")
     private @Nullable Output<String> protocol;
 
     /**
-     * @return The protocol of the port.
+     * @return (String) The protocol of the port.
      * 
      */
     public Optional<Output<String>> protocol() {
@@ -71,7 +71,7 @@ public final class DbInstanceInstanceNetInfoPortListArgs extends com.pulumi.reso
         }
 
         /**
-         * @param port The port that is used to connect.
+         * @param port (String) The port that is used to connect.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class DbInstanceInstanceNetInfoPortListArgs extends com.pulumi.reso
         }
 
         /**
-         * @param port The port that is used to connect.
+         * @param port (String) The port that is used to connect.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class DbInstanceInstanceNetInfoPortListArgs extends com.pulumi.reso
         }
 
         /**
-         * @param protocol The protocol of the port.
+         * @param protocol (String) The protocol of the port.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class DbInstanceInstanceNetInfoPortListArgs extends com.pulumi.reso
         }
 
         /**
-         * @param protocol The protocol of the port.
+         * @param protocol (String) The protocol of the port.
          * 
          * @return builder
          * 

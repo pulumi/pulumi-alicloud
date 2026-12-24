@@ -27,15 +27,15 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/sslcertificatesservice"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/sslcertificatesservicepcacert"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/sslcertificatesservicepcacertificate"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			root, err := sslcertificatesservice.NewPcaCertificate(ctx, "root", &sslcertificatesservice.PcaCertificateArgs{
+//			root, err := sslcertificatesservicepcacertificate.NewSslCertificatesServicePcaCertificate(ctx, "root", &sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificateArgs{
 //				Organization:     pulumi.String("a"),
 //				Years:            pulumi.Int(1),
 //				Locality:         pulumi.String("a"),
@@ -46,7 +46,7 @@ import (
 //			if err != nil {
 //				return err
 //			}
-//			sub, err := sslcertificatesservice.NewPcaCertificate(ctx, "sub", &sslcertificatesservice.PcaCertificateArgs{
+//			sub, err := sslcertificatesservicepcacertificate.NewSslCertificatesServicePcaCertificate(ctx, "sub", &sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificateArgs{
 //				ParentIdentifier: root.ID(),
 //				Organization:     pulumi.String("a"),
 //				Years:            pulumi.Int(1),
@@ -132,7 +132,7 @@ type SslCertificatesServicePcaCert struct {
 	BeforeTime pulumi.IntPtrOutput `pulumi:"beforeTime"`
 	// Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
 	CommonName pulumi.StringPtrOutput `pulumi:"commonName"`
-	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
 	// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
 	CountryCode pulumi.StringPtrOutput `pulumi:"countryCode"`
 	// A user-defined unique identifier.
@@ -140,10 +140,12 @@ type SslCertificatesServicePcaCert struct {
 	// Validity period of the client certificate, in days.
 	//
 	// The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+	//
 	// - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
 	// - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
 	//
 	// > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+	//
 	// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
 	Days pulumi.IntOutput `pulumi:"days"`
 	// Whether to include the CRL URL. Valid values:
@@ -159,7 +161,7 @@ type SslCertificatesServicePcaCert struct {
 	Months pulumi.IntPtrOutput `pulumi:"months"`
 	// Name of the organization associated with the subordinate CA certificate that issued this certificate.
 	Organization pulumi.StringPtrOutput `pulumi:"organization"`
-	// Department name. Default: Aliyun CDN.
+	// Department name. Default: `Aliyun` CDN.
 	OrganizationUnit pulumi.StringPtrOutput `pulumi:"organizationUnit"`
 	// The unique identifier of the subordinate CA certificate that issued this certificate.
 	ParentIdentifier pulumi.StringOutput `pulumi:"parentIdentifier"`
@@ -174,8 +176,9 @@ type SslCertificatesServicePcaCert struct {
 	// The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
 	// The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
 	State pulumi.StringPtrOutput `pulumi:"state"`
-	// The status of the certificate. Valid values:
+	// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
 	// - `REVOKE`: indicates that the certificate has been revoked.
+	//
 	// > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Information about the queried instances and their associated tags.
@@ -254,7 +257,7 @@ type sslCertificatesServicePcaCertState struct {
 	BeforeTime *int `pulumi:"beforeTime"`
 	// Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
 	CommonName *string `pulumi:"commonName"`
-	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
 	// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
 	CountryCode *string `pulumi:"countryCode"`
 	// A user-defined unique identifier.
@@ -262,10 +265,12 @@ type sslCertificatesServicePcaCertState struct {
 	// Validity period of the client certificate, in days.
 	//
 	// The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+	//
 	// - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
 	// - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
 	//
 	// > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+	//
 	// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
 	Days *int `pulumi:"days"`
 	// Whether to include the CRL URL. Valid values:
@@ -281,7 +286,7 @@ type sslCertificatesServicePcaCertState struct {
 	Months *int `pulumi:"months"`
 	// Name of the organization associated with the subordinate CA certificate that issued this certificate.
 	Organization *string `pulumi:"organization"`
-	// Department name. Default: Aliyun CDN.
+	// Department name. Default: `Aliyun` CDN.
 	OrganizationUnit *string `pulumi:"organizationUnit"`
 	// The unique identifier of the subordinate CA certificate that issued this certificate.
 	ParentIdentifier *string `pulumi:"parentIdentifier"`
@@ -296,8 +301,9 @@ type sslCertificatesServicePcaCertState struct {
 	// The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
 	// The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
 	State *string `pulumi:"state"`
-	// The status of the certificate. Valid values:
+	// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
 	// - `REVOKE`: indicates that the certificate has been revoked.
+	//
 	// > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
 	Status *string `pulumi:"status"`
 	// Information about the queried instances and their associated tags.
@@ -338,7 +344,7 @@ type SslCertificatesServicePcaCertState struct {
 	BeforeTime pulumi.IntPtrInput
 	// Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
 	CommonName pulumi.StringPtrInput
-	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
 	// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
 	CountryCode pulumi.StringPtrInput
 	// A user-defined unique identifier.
@@ -346,10 +352,12 @@ type SslCertificatesServicePcaCertState struct {
 	// Validity period of the client certificate, in days.
 	//
 	// The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+	//
 	// - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
 	// - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
 	//
 	// > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+	//
 	// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
 	Days pulumi.IntPtrInput
 	// Whether to include the CRL URL. Valid values:
@@ -365,7 +373,7 @@ type SslCertificatesServicePcaCertState struct {
 	Months pulumi.IntPtrInput
 	// Name of the organization associated with the subordinate CA certificate that issued this certificate.
 	Organization pulumi.StringPtrInput
-	// Department name. Default: Aliyun CDN.
+	// Department name. Default: `Aliyun` CDN.
 	OrganizationUnit pulumi.StringPtrInput
 	// The unique identifier of the subordinate CA certificate that issued this certificate.
 	ParentIdentifier pulumi.StringPtrInput
@@ -380,8 +388,9 @@ type SslCertificatesServicePcaCertState struct {
 	// The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
 	// The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
 	State pulumi.StringPtrInput
-	// The status of the certificate. Valid values:
+	// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
 	// - `REVOKE`: indicates that the certificate has been revoked.
+	//
 	// > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
 	Status pulumi.StringPtrInput
 	// Information about the queried instances and their associated tags.
@@ -432,7 +441,7 @@ type sslCertificatesServicePcaCertArgs struct {
 	BeforeTime *int `pulumi:"beforeTime"`
 	// Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
 	CommonName *string `pulumi:"commonName"`
-	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
 	// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
 	CountryCode *string `pulumi:"countryCode"`
 	// A user-defined unique identifier.
@@ -440,10 +449,12 @@ type sslCertificatesServicePcaCertArgs struct {
 	// Validity period of the client certificate, in days.
 	//
 	// The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+	//
 	// - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
 	// - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
 	//
 	// > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+	//
 	// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
 	Days *int `pulumi:"days"`
 	// Whether to include the CRL URL. Valid values:
@@ -459,7 +470,7 @@ type sslCertificatesServicePcaCertArgs struct {
 	Months *int `pulumi:"months"`
 	// Name of the organization associated with the subordinate CA certificate that issued this certificate.
 	Organization *string `pulumi:"organization"`
-	// Department name. Default: Aliyun CDN.
+	// Department name. Default: `Aliyun` CDN.
 	OrganizationUnit *string `pulumi:"organizationUnit"`
 	// The unique identifier of the subordinate CA certificate that issued this certificate.
 	ParentIdentifier string `pulumi:"parentIdentifier"`
@@ -474,8 +485,9 @@ type sslCertificatesServicePcaCertArgs struct {
 	// The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
 	// The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
 	State *string `pulumi:"state"`
-	// The status of the certificate. Valid values:
+	// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
 	// - `REVOKE`: indicates that the certificate has been revoked.
+	//
 	// > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
 	Status *string `pulumi:"status"`
 	// Information about the queried instances and their associated tags.
@@ -517,7 +529,7 @@ type SslCertificatesServicePcaCertArgs struct {
 	BeforeTime pulumi.IntPtrInput
 	// Name of the certificate subject. For a Client Authentication (ClientAuth) certificate, the subject is typically an individual, company, organization, or application. We recommend using the common name of the subject—for example, Zhang San, Alibaba, Alibaba Cloud KMS, or Tmall Genie.
 	CommonName pulumi.StringPtrInput
-	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+	// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
 	// For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
 	CountryCode pulumi.StringPtrInput
 	// A user-defined unique identifier.
@@ -525,10 +537,12 @@ type SslCertificatesServicePcaCertArgs struct {
 	// Validity period of the client certificate, in days.
 	//
 	// The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+	//
 	// - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
 	// - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
 	//
 	// > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+	//
 	// - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
 	Days pulumi.IntPtrInput
 	// Whether to include the CRL URL. Valid values:
@@ -544,7 +558,7 @@ type SslCertificatesServicePcaCertArgs struct {
 	Months pulumi.IntPtrInput
 	// Name of the organization associated with the subordinate CA certificate that issued this certificate.
 	Organization pulumi.StringPtrInput
-	// Department name. Default: Aliyun CDN.
+	// Department name. Default: `Aliyun` CDN.
 	OrganizationUnit pulumi.StringPtrInput
 	// The unique identifier of the subordinate CA certificate that issued this certificate.
 	ParentIdentifier pulumi.StringInput
@@ -559,8 +573,9 @@ type SslCertificatesServicePcaCertArgs struct {
 	// The name of the province, municipality, or autonomous region where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the province, municipality, or autonomous region of the organization associated with the subordinate CA certificate that issued this certificate.
 	// The name of the state or province where the certificate's organization is located. Chinese and English characters are supported. By default, this value is the same as the state or province of the organization associated with the subordinate CA certificate that issued this certificate.
 	State pulumi.StringPtrInput
-	// The status of the certificate. Valid values:
+	// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
 	// - `REVOKE`: indicates that the certificate has been revoked.
+	//
 	// > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
 	Status pulumi.StringPtrInput
 	// Information about the queried instances and their associated tags.
@@ -702,7 +717,7 @@ func (o SslCertificatesServicePcaCertOutput) CommonName() pulumi.StringPtrOutput
 	return o.ApplyT(func(v *SslCertificatesServicePcaCert) pulumi.StringPtrOutput { return v.CommonName }).(pulumi.StringPtrOutput)
 }
 
-// Country code of the organization associated with the subordinate CA certificate that issued this certificate.\
+// Country code of the organization associated with the subordinate CA certificate that issued this certificate.
 // For the meanings of different country codes, see the **International Codes** section in [Manage Company Information](https://help.aliyun.com/document_detail/198289.html).
 func (o SslCertificatesServicePcaCertOutput) CountryCode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SslCertificatesServicePcaCert) pulumi.StringPtrOutput { return v.CountryCode }).(pulumi.StringPtrOutput)
@@ -716,10 +731,12 @@ func (o SslCertificatesServicePcaCertOutput) CustomIdentifier() pulumi.StringPtr
 // Validity period of the client certificate, in days.
 //
 // The `days`, `beforeTime`, and `afterTime` parameters cannot all be empty. Additionally, `beforeTime` and `afterTime` must either both be set or both remain unset. The specific rules are as follows:
+//
 // - If you set the `days` parameter, you may optionally also set `beforeTime` and `afterTime`.
 // - If you do not set the `days` parameter, you must set both `beforeTime` and `afterTime`.
 //
 // > **NOTE:** - If you set `days`, `beforeTime`, and `afterTime` simultaneously, the validity period of the client certificate is determined by the value of `days`.
+//
 // - The validity period of the client certificate cannot exceed that of the issuing subordinate CA certificate. You can call [DescribeCACertificate](https://help.aliyun.com/document_detail/465954.html) to check the validity period of the subordinate CA certificate.
 func (o SslCertificatesServicePcaCertOutput) Days() pulumi.IntOutput {
 	return o.ApplyT(func(v *SslCertificatesServicePcaCert) pulumi.IntOutput { return v.Days }).(pulumi.IntOutput)
@@ -753,7 +770,7 @@ func (o SslCertificatesServicePcaCertOutput) Organization() pulumi.StringPtrOutp
 	return o.ApplyT(func(v *SslCertificatesServicePcaCert) pulumi.StringPtrOutput { return v.Organization }).(pulumi.StringPtrOutput)
 }
 
-// Department name. Default: Aliyun CDN.
+// Department name. Default: `Aliyun` CDN.
 func (o SslCertificatesServicePcaCertOutput) OrganizationUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SslCertificatesServicePcaCert) pulumi.StringPtrOutput { return v.OrganizationUnit }).(pulumi.StringPtrOutput)
 }
@@ -786,8 +803,9 @@ func (o SslCertificatesServicePcaCertOutput) State() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SslCertificatesServicePcaCert) pulumi.StringPtrOutput { return v.State }).(pulumi.StringPtrOutput)
 }
 
-// The status of the certificate. Valid values:
+// The status of the certificate. Valid values: `ISSUE`, `PENDING`, `REVOKE`.
 // - `REVOKE`: indicates that the certificate has been revoked.
+//
 // > **NOTE:** If you want to destroy `sslcertificatesservicepcacert.SslCertificatesServicePcaCert`, `status` must be set to `REVOKE`
 func (o SslCertificatesServicePcaCertOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SslCertificatesServicePcaCert) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)

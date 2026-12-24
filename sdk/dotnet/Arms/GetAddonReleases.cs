@@ -565,7 +565,7 @@ namespace Pulumi.AliCloud.Arms
     public sealed class GetAddonReleasesResult
     {
         /// <summary>
-        /// The environment ID.
+        /// (String) The environment ID.
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
@@ -575,12 +575,12 @@ namespace Pulumi.AliCloud.Arms
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of ARMS Addon Release names.
+        /// (List) A list of ARMS Addon Release names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of ARMS Addon Releases. Each element contains the following attributes:
+        /// A list of ARMS Addon Releases.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAddonReleasesReleaseResult> Releases;
 

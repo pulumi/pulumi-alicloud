@@ -22,7 +22,7 @@ import java.util.Objects;
 @CustomType
 public final class GetContainerGroupsGroup {
     /**
-     * @return The id if ContainerGroup.
+     * @return (String) The id if ContainerGroup.
      * 
      */
     private String containerGroupId;
@@ -32,15 +32,19 @@ public final class GetContainerGroupsGroup {
      */
     private String containerGroupName;
     /**
-     * @return A list of containers. Each element contains the following attributes:
+     * @return A list of containers.
      * 
      */
     private List<GetContainerGroupsGroupContainer> containers;
     /**
-     * @return The amount of CPU resources allocated to the container group.
+     * @return (Float) The amount of CPU resources allocated to the container.
      * 
      */
     private Double cpu;
+    /**
+     * @return (Int) The discount of the container group.
+     * 
+     */
     private Integer discount;
     /**
      * @return The DNS settings.
@@ -53,7 +57,7 @@ public final class GetContainerGroupsGroup {
      */
     private List<GetContainerGroupsGroupEciSecurityContext> eciSecurityContexts;
     /**
-     * @return The ID of the ENI instance.
+     * @return (String) The ID of the ENI instance.
      * 
      */
     private String eniInstanceId;
@@ -63,12 +67,12 @@ public final class GetContainerGroupsGroup {
      */
     private List<GetContainerGroupsGroupEvent> events;
     /**
-     * @return The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+     * @return (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
      * 
      */
     private String expiredTime;
     /**
-     * @return The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+     * @return (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
      * 
      */
     private String failedTime;
@@ -78,42 +82,42 @@ public final class GetContainerGroupsGroup {
      */
     private List<GetContainerGroupsGroupHostAlias> hostAliases;
     /**
-     * @return The ID of the Container Group.
+     * @return (String) The ID of the Container Group.
      * 
      */
     private String id;
     /**
-     * @return A list of init containers. Each element contains the following attributes:
+     * @return A list of init containers.
      * 
      */
     private List<GetContainerGroupsGroupInitContainer> initContainers;
     /**
-     * @return The type of the ECS instance.
+     * @return (String) The type of the ECS instance.
      * 
      */
     private String instanceType;
     /**
-     * @return The public IP address of the container group.
+     * @return (String) The public IP address of the container group.
      * 
      */
     private String internetIp;
     /**
-     * @return The internal IP address of the container group.
+     * @return (String) The internal IP address of the container group.
      * 
      */
     private String intranetIp;
     /**
-     * @return The IPv6 address.
+     * @return (String) The IPv6 address.
      * 
      */
     private String ipv6Address;
     /**
-     * @return The amount of memory resources allocated to the container group.
+     * @return (Float) The amount of memory resources allocated to the container.
      * 
      */
     private Double memory;
     /**
-     * @return The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+     * @return (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
      * 
      */
     private String ramRoleName;
@@ -123,27 +127,27 @@ public final class GetContainerGroupsGroup {
      */
     private String resourceGroupId;
     /**
-     * @return The restart policy of the container group.
+     * @return (String) The restart policy of the container group.
      * 
      */
     private String restartPolicy;
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The status of container.
+     * @return The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
      * 
      */
     private String status;
     /**
-     * @return The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+     * @return (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
      * 
      */
     private String succeededTime;
     /**
-     * @return The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
@@ -153,24 +157,24 @@ public final class GetContainerGroupsGroup {
      */
     private List<GetContainerGroupsGroupVolume> volumes;
     /**
-     * @return The if of vpc.
+     * @return (String) The if of vpc.
      * 
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
      * 
      */
     private String vswitchId;
     /**
-     * @return The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+     * @return The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
      * 
      */
     private String zoneId;
 
     private GetContainerGroupsGroup() {}
     /**
-     * @return The id if ContainerGroup.
+     * @return (String) The id if ContainerGroup.
      * 
      */
     public String containerGroupId() {
@@ -184,19 +188,23 @@ public final class GetContainerGroupsGroup {
         return this.containerGroupName;
     }
     /**
-     * @return A list of containers. Each element contains the following attributes:
+     * @return A list of containers.
      * 
      */
     public List<GetContainerGroupsGroupContainer> containers() {
         return this.containers;
     }
     /**
-     * @return The amount of CPU resources allocated to the container group.
+     * @return (Float) The amount of CPU resources allocated to the container.
      * 
      */
     public Double cpu() {
         return this.cpu;
     }
+    /**
+     * @return (Int) The discount of the container group.
+     * 
+     */
     public Integer discount() {
         return this.discount;
     }
@@ -215,7 +223,7 @@ public final class GetContainerGroupsGroup {
         return this.eciSecurityContexts;
     }
     /**
-     * @return The ID of the ENI instance.
+     * @return (String) The ID of the ENI instance.
      * 
      */
     public String eniInstanceId() {
@@ -229,14 +237,14 @@ public final class GetContainerGroupsGroup {
         return this.events;
     }
     /**
-     * @return The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
+     * @return (String) The time when the container group failed to run due to overdue payments. The timestamp follows the UTC and RFC3339 formats.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
+     * @return (String) The time when the container failed to run tasks. The timestamp follows the UTC and RFC3339 formats.
      * 
      */
     public String failedTime() {
@@ -250,56 +258,56 @@ public final class GetContainerGroupsGroup {
         return this.hostAliases;
     }
     /**
-     * @return The ID of the Container Group.
+     * @return (String) The ID of the Container Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return A list of init containers. Each element contains the following attributes:
+     * @return A list of init containers.
      * 
      */
     public List<GetContainerGroupsGroupInitContainer> initContainers() {
         return this.initContainers;
     }
     /**
-     * @return The type of the ECS instance.
+     * @return (String) The type of the ECS instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The public IP address of the container group.
+     * @return (String) The public IP address of the container group.
      * 
      */
     public String internetIp() {
         return this.internetIp;
     }
     /**
-     * @return The internal IP address of the container group.
+     * @return (String) The internal IP address of the container group.
      * 
      */
     public String intranetIp() {
         return this.intranetIp;
     }
     /**
-     * @return The IPv6 address.
+     * @return (String) The IPv6 address.
      * 
      */
     public String ipv6Address() {
         return this.ipv6Address;
     }
     /**
-     * @return The amount of memory resources allocated to the container group.
+     * @return (Float) The amount of memory resources allocated to the container.
      * 
      */
     public Double memory() {
         return this.memory;
     }
     /**
-     * @return The RAM role that the container group assumes. ECI and ECS share the same RAM role.
+     * @return (String) The RAM role that the container group assumes. ECI and ECS share the same RAM role.
      * 
      */
     public String ramRoleName() {
@@ -313,35 +321,35 @@ public final class GetContainerGroupsGroup {
         return this.resourceGroupId;
     }
     /**
-     * @return The restart policy of the container group.
+     * @return (String) The restart policy of the container group.
      * 
      */
     public String restartPolicy() {
         return this.restartPolicy;
     }
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The status of container.
+     * @return The status list. For more information, see the description of ContainerGroup arrays. Valid values: `Pending`, `Running`, `ScheduleFailed`, `Scheduling`, `Succeeded`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
+     * @return (String) The time when all containers in the container group completed running the specified tasks. The timestamp follows the UTC and RFC 3339 formats. For example, 2018-08-02T15:00:00Z.
      * 
      */
     public String succeededTime() {
         return this.succeededTime;
     }
     /**
-     * @return The tags attached to the container group. Each tag is a key-value pair. You can attach up to 20 tags to a container group.
+     * @return A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
@@ -355,21 +363,21 @@ public final class GetContainerGroupsGroup {
         return this.volumes;
     }
     /**
-     * @return The if of vpc.
+     * @return (String) The if of vpc.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return The ID of the vSwitch. Currently, container groups can only be deployed in VPC networks.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The IDs of the zones where the container groups are deployed. If this parameter is not set, the system automatically selects the zones. By default, no value is specified.
+     * @return The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
      * 
      */
     public String zoneId() {

@@ -12,7 +12,7 @@ namespace Pulumi.AliCloud.alikafka
     /// <summary>
     /// Provides an AliKafka instance resource.
     /// 
-    /// For information about Kafka instance and how to use it, see [What is alikafka instance](https://www.alibabacloud.com/help/en/message-queue-for-apache-kafka/latest/api-alikafka-2019-09-16-startinstance).
+    /// For information about Kafka instance and how to use it, see [CreatePostPayOrder](https://www.alibabacloud.com/help/en/apsaramq-for-kafka/cloud-message-queue-for-kafka/developer-reference/api-alikafka-2019-09-16-createpostpayorder).
     /// 
     /// &gt; **NOTE:** Available since v1.59.0.
     /// 
@@ -116,6 +116,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The configurations of Confluent. See `ConfluentConfig` below.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `ConfluentConfig` is required.
         /// </summary>
         [Output("confluentConfig")]
@@ -128,13 +129,16 @@ namespace Pulumi.AliCloud.alikafka
         public Output<int> DefaultTopicPartitionNum { get; private set; } = null!;
 
         /// <summary>
-        /// The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        /// The deployment type of the instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         /// </summary>
         [Output("deployType")]
         public Output<int> DeployType { get; private set; } = null!;
 
         /// <summary>
         /// The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `Alikafka`, `DiskSize` is required.
         /// </summary>
         [Output("diskSize")]
@@ -147,7 +151,7 @@ namespace Pulumi.AliCloud.alikafka
         public Output<int?> DiskType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+        /// (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
         /// </summary>
         [Output("domainEndpoint")]
         public Output<string> DomainEndpoint { get; private set; } = null!;
@@ -171,19 +175,19 @@ namespace Pulumi.AliCloud.alikafka
         public Output<string> EnableAutoTopic { get; private set; } = null!;
 
         /// <summary>
-        /// The EndPoint to access the kafka instance.
+        /// (String) The EndPoint to access the kafka instance.
         /// </summary>
         [Output("endPoint")]
         public Output<string> EndPoint { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The number of available groups.
+        /// (Int, Available since v1.214.1) The number of available groups.
         /// </summary>
         [Output("groupLeft")]
         public Output<int> GroupLeft { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The number of used groups.
+        /// (Int, Available since v1.214.1) The number of used groups.
         /// </summary>
         [Output("groupUsed")]
         public Output<int> GroupUsed { get; private set; } = null!;
@@ -209,7 +213,7 @@ namespace Pulumi.AliCloud.alikafka
         public Output<string> IoMaxSpec { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The method that you use to purchase partitions.
+        /// (Int, Available since v1.214.1) The method that you use to purchase partitions.
         /// </summary>
         [Output("isPartitionBuy")]
         public Output<int> IsPartitionBuy { get; private set; } = null!;
@@ -222,18 +226,22 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+        /// 
+        /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         /// </summary>
         [Output("name")]
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
         /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** When you create an instance, the provider maps `PaidType` and `InstanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `InstanceType` is `Alikafka` or `AlikafkaConfluent` and `3` when `InstanceType` is `AlikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `InstanceType` is `Alikafka` or `AlikafkaServerless` and `4` when `InstanceType` is `AlikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         /// </summary>
         [Output("paidType")]
         public Output<string?> PaidType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The number of available partitions.
+        /// (Int, Available since v1.214.1) The number of available partitions.
         /// </summary>
         [Output("partitionLeft")]
         public Output<int> PartitionLeft { get; private set; } = null!;
@@ -245,25 +253,29 @@ namespace Pulumi.AliCloud.alikafka
         public Output<int?> PartitionNum { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The number of used partitions.
+        /// (Int, Available since v1.214.1) The number of used partitions.
         /// </summary>
         [Output("partitionUsed")]
         public Output<int> PartitionUsed { get; private set; } = null!;
 
         /// <summary>
-        /// The instance password. **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `Password` is required.
+        /// The instance password.
+        /// 
+        /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `Password` is required.
         /// </summary>
         [Output("password")]
         public Output<string?> Password { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+        /// (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
         /// </summary>
         [Output("saslDomainEndpoint")]
         public Output<string> SaslDomainEndpoint { get; private set; } = null!;
@@ -282,6 +294,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The parameters configured for the serverless ApsaraMQ for Kafka instance. See `ServerlessConfig` below.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaServerless`, `ServerlessConfig` is required.
         /// </summary>
         [Output("serverlessConfig")]
@@ -299,26 +312,30 @@ namespace Pulumi.AliCloud.alikafka
         /// <summary>
         /// The instance edition. Default value: `Normal`. Valid values:
         /// - If `InstanceType` is set to `Alikafka`. Valid values: `Normal`, `Professional`, `professionalForHighRead`.
-        /// - If `InstanceType` is set to `AlikafkaServerless`. Valid values: `Basic`, `Normal`, `Professional`. **NOTE:** `Basic` is not supported when `PaidType` is set to `PrePaid`.
+        /// - If `InstanceType` is set to `AlikafkaServerless`. Valid values: `Basic`, `Normal`, `Professional`.
         /// - If `InstanceType` is set to `AlikafkaConfluent`. Valid values: `Professional`, `Enterprise`.
+        /// 
+        /// &gt; **NOTE:** `Basic` is not supported when `PaidType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** If `SpecType` is `Basic`, `ServerlessConfig` must use the larger minimum capacities of the `Basic` edition. See `ServerlessConfig` below.
         /// </summary>
         [Output("specType")]
         public Output<string?> SpecType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+        /// (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
         /// </summary>
         [Output("sslDomainEndpoint")]
         public Output<string> SslDomainEndpoint { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+        /// (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
         /// </summary>
         [Output("sslEndpoint")]
         public Output<string> SslEndpoint { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the instance.
+        /// (Int) The status of the instance.
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -330,13 +347,13 @@ namespace Pulumi.AliCloud.alikafka
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The number of available topics.
+        /// (Int, Available since v1.214.1) The number of available topics.
         /// </summary>
         [Output("topicLeft")]
         public Output<int> TopicLeft { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The number of purchased topics.
+        /// (Int, Available since v1.214.1) The number of purchased topics.
         /// </summary>
         [Output("topicNumOfBuy")]
         public Output<int> TopicNumOfBuy { get; private set; } = null!;
@@ -352,7 +369,7 @@ namespace Pulumi.AliCloud.alikafka
         public Output<int> TopicQuota { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.214.1) The number of used topics.
+        /// (Int, Available since v1.214.1) The number of used topics.
         /// </summary>
         [Output("topicUsed")]
         public Output<int> TopicUsed { get; private set; } = null!;
@@ -364,7 +381,7 @@ namespace Pulumi.AliCloud.alikafka
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+        /// (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
         /// </summary>
         [Output("vpcSaslDomainEndpoint")]
         public Output<string> VpcSaslDomainEndpoint { get; private set; } = null!;
@@ -377,13 +394,16 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The IDs of the vSwitches with which the instance is associated.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `Alikafka` or `AlikafkaServerless`, `VswitchIds` is required. When `InstanceType` is set to `AlikafkaConfluent`, you must specify at least one of the `VswitchId` and `VswitchIds`, and if you specify both `VswitchId` and `VswitchIds`, only the `VswitchIds` takes effect.
         /// </summary>
         [Output("vswitchIds")]
         public Output<ImmutableArray<string>> VswitchIds { get; private set; } = null!;
 
         /// <summary>
-        /// The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        /// The zone ID of the instance. The value can be in zone x or region id-x format.
+        /// 
+        /// &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         /// </summary>
         [Output("zoneId")]
         public Output<string> ZoneId { get; private set; } = null!;
@@ -442,6 +462,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The configurations of Confluent. See `ConfluentConfig` below.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `ConfluentConfig` is required.
         /// </summary>
         [Input("confluentConfig")]
@@ -454,13 +475,16 @@ namespace Pulumi.AliCloud.alikafka
         public Input<int>? DefaultTopicPartitionNum { get; set; }
 
         /// <summary>
-        /// The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        /// The deployment type of the instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         /// </summary>
         [Input("deployType", required: true)]
         public Input<int> DeployType { get; set; } = null!;
 
         /// <summary>
         /// The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `Alikafka`, `DiskSize` is required.
         /// </summary>
         [Input("diskSize")]
@@ -518,12 +542,16 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+        /// 
+        /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** When you create an instance, the provider maps `PaidType` and `InstanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `InstanceType` is `Alikafka` or `AlikafkaConfluent` and `3` when `InstanceType` is `AlikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `InstanceType` is `Alikafka` or `AlikafkaServerless` and `4` when `InstanceType` is `AlikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         /// </summary>
         [Input("paidType")]
         public Input<string>? PaidType { get; set; }
@@ -535,13 +563,17 @@ namespace Pulumi.AliCloud.alikafka
         public Input<int>? PartitionNum { get; set; }
 
         /// <summary>
-        /// The instance password. **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `Password` is required.
+        /// The instance password.
+        /// 
+        /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `Password` is required.
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
@@ -566,6 +598,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The parameters configured for the serverless ApsaraMQ for Kafka instance. See `ServerlessConfig` below.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaServerless`, `ServerlessConfig` is required.
         /// </summary>
         [Input("serverlessConfig")]
@@ -583,8 +616,12 @@ namespace Pulumi.AliCloud.alikafka
         /// <summary>
         /// The instance edition. Default value: `Normal`. Valid values:
         /// - If `InstanceType` is set to `Alikafka`. Valid values: `Normal`, `Professional`, `professionalForHighRead`.
-        /// - If `InstanceType` is set to `AlikafkaServerless`. Valid values: `Basic`, `Normal`, `Professional`. **NOTE:** `Basic` is not supported when `PaidType` is set to `PrePaid`.
+        /// - If `InstanceType` is set to `AlikafkaServerless`. Valid values: `Basic`, `Normal`, `Professional`.
         /// - If `InstanceType` is set to `AlikafkaConfluent`. Valid values: `Professional`, `Enterprise`.
+        /// 
+        /// &gt; **NOTE:** `Basic` is not supported when `PaidType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** If `SpecType` is `Basic`, `ServerlessConfig` must use the larger minimum capacities of the `Basic` edition. See `ServerlessConfig` below.
         /// </summary>
         [Input("specType")]
         public Input<string>? SpecType { get; set; }
@@ -628,6 +665,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The IDs of the vSwitches with which the instance is associated.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `Alikafka` or `AlikafkaServerless`, `VswitchIds` is required. When `InstanceType` is set to `AlikafkaConfluent`, you must specify at least one of the `VswitchId` and `VswitchIds`, and if you specify both `VswitchId` and `VswitchIds`, only the `VswitchIds` takes effect.
         /// </summary>
         public InputList<string> VswitchIds
@@ -637,7 +675,9 @@ namespace Pulumi.AliCloud.alikafka
         }
 
         /// <summary>
-        /// The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        /// The zone ID of the instance. The value can be in zone x or region id-x format.
+        /// 
+        /// &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }
@@ -658,6 +698,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The configurations of Confluent. See `ConfluentConfig` below.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `ConfluentConfig` is required.
         /// </summary>
         [Input("confluentConfig")]
@@ -670,13 +711,16 @@ namespace Pulumi.AliCloud.alikafka
         public Input<int>? DefaultTopicPartitionNum { get; set; }
 
         /// <summary>
-        /// The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+        /// The deployment type of the instance.
+        /// 
+        /// &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
         /// </summary>
         [Input("deployType")]
         public Input<int>? DeployType { get; set; }
 
         /// <summary>
         /// The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `Alikafka`, `DiskSize` is required.
         /// </summary>
         [Input("diskSize")]
@@ -689,7 +733,7 @@ namespace Pulumi.AliCloud.alikafka
         public Input<int>? DiskType { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+        /// (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
         /// </summary>
         [Input("domainEndpoint")]
         public Input<string>? DomainEndpoint { get; set; }
@@ -713,19 +757,19 @@ namespace Pulumi.AliCloud.alikafka
         public Input<string>? EnableAutoTopic { get; set; }
 
         /// <summary>
-        /// The EndPoint to access the kafka instance.
+        /// (String) The EndPoint to access the kafka instance.
         /// </summary>
         [Input("endPoint")]
         public Input<string>? EndPoint { get; set; }
 
         /// <summary>
-        /// (Available since v1.214.1) The number of available groups.
+        /// (Int, Available since v1.214.1) The number of available groups.
         /// </summary>
         [Input("groupLeft")]
         public Input<int>? GroupLeft { get; set; }
 
         /// <summary>
-        /// (Available since v1.214.1) The number of used groups.
+        /// (Int, Available since v1.214.1) The number of used groups.
         /// </summary>
         [Input("groupUsed")]
         public Input<int>? GroupUsed { get; set; }
@@ -751,7 +795,7 @@ namespace Pulumi.AliCloud.alikafka
         public Input<string>? IoMaxSpec { get; set; }
 
         /// <summary>
-        /// (Available since v1.214.1) The method that you use to purchase partitions.
+        /// (Int, Available since v1.214.1) The method that you use to purchase partitions.
         /// </summary>
         [Input("isPartitionBuy")]
         public Input<int>? IsPartitionBuy { get; set; }
@@ -764,18 +808,22 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+        /// 
+        /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
         /// </summary>
         [Input("name")]
         public Input<string>? Name { get; set; }
 
         /// <summary>
         /// The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** When you create an instance, the provider maps `PaidType` and `InstanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `InstanceType` is `Alikafka` or `AlikafkaConfluent` and `3` when `InstanceType` is `AlikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `InstanceType` is `Alikafka` or `AlikafkaServerless` and `4` when `InstanceType` is `AlikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
         /// </summary>
         [Input("paidType")]
         public Input<string>? PaidType { get; set; }
 
         /// <summary>
-        /// (Available since v1.214.1) The number of available partitions.
+        /// (Int, Available since v1.214.1) The number of available partitions.
         /// </summary>
         [Input("partitionLeft")]
         public Input<int>? PartitionLeft { get; set; }
@@ -787,25 +835,29 @@ namespace Pulumi.AliCloud.alikafka
         public Input<int>? PartitionNum { get; set; }
 
         /// <summary>
-        /// (Available since v1.214.1) The number of used partitions.
+        /// (Int, Available since v1.214.1) The number of used partitions.
         /// </summary>
         [Input("partitionUsed")]
         public Input<int>? PartitionUsed { get; set; }
 
         /// <summary>
-        /// The instance password. **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `Password` is required.
+        /// The instance password.
+        /// 
+        /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaConfluent`, `Password` is required.
         /// </summary>
         [Input("password")]
         public Input<string>? Password { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+        /// (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
         /// </summary>
         [Input("saslDomainEndpoint")]
         public Input<string>? SaslDomainEndpoint { get; set; }
@@ -830,6 +882,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The parameters configured for the serverless ApsaraMQ for Kafka instance. See `ServerlessConfig` below.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `AlikafkaServerless`, `ServerlessConfig` is required.
         /// </summary>
         [Input("serverlessConfig")]
@@ -847,26 +900,30 @@ namespace Pulumi.AliCloud.alikafka
         /// <summary>
         /// The instance edition. Default value: `Normal`. Valid values:
         /// - If `InstanceType` is set to `Alikafka`. Valid values: `Normal`, `Professional`, `professionalForHighRead`.
-        /// - If `InstanceType` is set to `AlikafkaServerless`. Valid values: `Basic`, `Normal`, `Professional`. **NOTE:** `Basic` is not supported when `PaidType` is set to `PrePaid`.
+        /// - If `InstanceType` is set to `AlikafkaServerless`. Valid values: `Basic`, `Normal`, `Professional`.
         /// - If `InstanceType` is set to `AlikafkaConfluent`. Valid values: `Professional`, `Enterprise`.
+        /// 
+        /// &gt; **NOTE:** `Basic` is not supported when `PaidType` is set to `PrePaid`.
+        /// 
+        /// &gt; **NOTE:** If `SpecType` is `Basic`, `ServerlessConfig` must use the larger minimum capacities of the `Basic` edition. See `ServerlessConfig` below.
         /// </summary>
         [Input("specType")]
         public Input<string>? SpecType { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+        /// (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
         /// </summary>
         [Input("sslDomainEndpoint")]
         public Input<string>? SslDomainEndpoint { get; set; }
 
         /// <summary>
-        /// (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+        /// (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
         /// </summary>
         [Input("sslEndpoint")]
         public Input<string>? SslEndpoint { get; set; }
 
         /// <summary>
-        /// The status of the instance.
+        /// (Int) The status of the instance.
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }
@@ -884,13 +941,13 @@ namespace Pulumi.AliCloud.alikafka
         }
 
         /// <summary>
-        /// (Available since v1.214.1) The number of available topics.
+        /// (Int, Available since v1.214.1) The number of available topics.
         /// </summary>
         [Input("topicLeft")]
         public Input<int>? TopicLeft { get; set; }
 
         /// <summary>
-        /// (Available since v1.214.1) The number of purchased topics.
+        /// (Int, Available since v1.214.1) The number of purchased topics.
         /// </summary>
         [Input("topicNumOfBuy")]
         public Input<int>? TopicNumOfBuy { get; set; }
@@ -906,7 +963,7 @@ namespace Pulumi.AliCloud.alikafka
         public Input<int>? TopicQuota { get; set; }
 
         /// <summary>
-        /// (Available since v1.214.1) The number of used topics.
+        /// (Int, Available since v1.214.1) The number of used topics.
         /// </summary>
         [Input("topicUsed")]
         public Input<int>? TopicUsed { get; set; }
@@ -918,7 +975,7 @@ namespace Pulumi.AliCloud.alikafka
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+        /// (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
         /// </summary>
         [Input("vpcSaslDomainEndpoint")]
         public Input<string>? VpcSaslDomainEndpoint { get; set; }
@@ -934,6 +991,7 @@ namespace Pulumi.AliCloud.alikafka
 
         /// <summary>
         /// The IDs of the vSwitches with which the instance is associated.
+        /// 
         /// &gt; **NOTE:** If `InstanceType` is set to `Alikafka` or `AlikafkaServerless`, `VswitchIds` is required. When `InstanceType` is set to `AlikafkaConfluent`, you must specify at least one of the `VswitchId` and `VswitchIds`, and if you specify both `VswitchId` and `VswitchIds`, only the `VswitchIds` takes effect.
         /// </summary>
         public InputList<string> VswitchIds
@@ -943,7 +1001,9 @@ namespace Pulumi.AliCloud.alikafka
         }
 
         /// <summary>
-        /// The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+        /// The zone ID of the instance. The value can be in zone x or region id-x format.
+        /// 
+        /// &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
         /// </summary>
         [Input("zoneId")]
         public Input<string>? ZoneId { get; set; }

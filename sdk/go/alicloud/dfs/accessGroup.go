@@ -69,11 +69,11 @@ type AccessGroup struct {
 
 	// The permission group name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
 	AccessGroupName pulumi.StringOutput `pulumi:"accessGroupName"`
-	// The creation time of the permission group resource.
+	// (String) The creation time of the permission group resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The permission group description.  No more than 32 characters in length.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The permission group type. Only VPC (VPC) is supported.
+	// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
 	NetworkType pulumi.StringOutput `pulumi:"networkType"`
 }
 
@@ -115,22 +115,22 @@ func GetAccessGroup(ctx *pulumi.Context,
 type accessGroupState struct {
 	// The permission group name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
 	AccessGroupName *string `pulumi:"accessGroupName"`
-	// The creation time of the permission group resource.
+	// (String) The creation time of the permission group resource.
 	CreateTime *string `pulumi:"createTime"`
 	// The permission group description.  No more than 32 characters in length.
 	Description *string `pulumi:"description"`
-	// The permission group type. Only VPC (VPC) is supported.
+	// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
 	NetworkType *string `pulumi:"networkType"`
 }
 
 type AccessGroupState struct {
 	// The permission group name. The naming rules are as follows: The length is 6~64 characters. Globally unique and cannot be an empty string. English letters are supported and can contain numbers, underscores (_), and dashes (-).
 	AccessGroupName pulumi.StringPtrInput
-	// The creation time of the permission group resource.
+	// (String) The creation time of the permission group resource.
 	CreateTime pulumi.StringPtrInput
 	// The permission group description.  No more than 32 characters in length.
 	Description pulumi.StringPtrInput
-	// The permission group type. Only VPC (VPC) is supported.
+	// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
 	NetworkType pulumi.StringPtrInput
 }
 
@@ -149,7 +149,7 @@ type accessGroupArgs struct {
 	AccessGroupName string `pulumi:"accessGroupName"`
 	// The permission group description.  No more than 32 characters in length.
 	Description *string `pulumi:"description"`
-	// The permission group type. Only VPC (VPC) is supported.
+	// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
 	NetworkType string `pulumi:"networkType"`
 }
 
@@ -159,7 +159,7 @@ type AccessGroupArgs struct {
 	AccessGroupName pulumi.StringInput
 	// The permission group description.  No more than 32 characters in length.
 	Description pulumi.StringPtrInput
-	// The permission group type. Only VPC (VPC) is supported.
+	// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
 	NetworkType pulumi.StringInput
 }
 
@@ -255,7 +255,7 @@ func (o AccessGroupOutput) AccessGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.AccessGroupName }).(pulumi.StringOutput)
 }
 
-// The creation time of the permission group resource.
+// (String) The creation time of the permission group resource.
 func (o AccessGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -265,7 +265,7 @@ func (o AccessGroupOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The permission group type. Only VPC (VPC) is supported.
+// The permission group type. Only VPC (VPC) is supported. Valid values: `VPC`.
 func (o AccessGroupOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessGroup) pulumi.StringOutput { return v.NetworkType }).(pulumi.StringOutput)
 }

@@ -14,13 +14,13 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type GetGroupsGroup struct {
-	// GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
+	// (Int) GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
 	GroupFlag int `pulumi:"groupFlag"`
-	// The ID of Group.
+	// (String) The ID of Group.
 	GroupId string `pulumi:"groupId"`
-	// The name of Group.
+	// (String) The name of Group.
 	GroupName string `pulumi:"groupName"`
-	// The ID of the Group(same as the group_id).
+	// (String) The ID of the Group(same as the `groupId`).
 	Id string `pulumi:"id"`
 }
 
@@ -36,13 +36,13 @@ type GetGroupsGroupInput interface {
 }
 
 type GetGroupsGroupArgs struct {
-	// GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
+	// (Int) GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
 	GroupFlag pulumi.IntInput `pulumi:"groupFlag"`
-	// The ID of Group.
+	// (String) The ID of Group.
 	GroupId pulumi.StringInput `pulumi:"groupId"`
-	// The name of Group.
+	// (String) The name of Group.
 	GroupName pulumi.StringInput `pulumi:"groupName"`
-	// The ID of the Group(same as the group_id).
+	// (String) The ID of the Group(same as the `groupId`).
 	Id pulumi.StringInput `pulumi:"id"`
 }
 
@@ -97,22 +97,22 @@ func (o GetGroupsGroupOutput) ToGetGroupsGroupOutputWithContext(ctx context.Cont
 	return o
 }
 
-// GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
+// (Int) GroupFlag, '0' mean default group(created by system), '1' means customer defined group.
 func (o GetGroupsGroupOutput) GroupFlag() pulumi.IntOutput {
 	return o.ApplyT(func(v GetGroupsGroup) int { return v.GroupFlag }).(pulumi.IntOutput)
 }
 
-// The ID of Group.
+// (String) The ID of Group.
 func (o GetGroupsGroupOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// The name of Group.
+// (String) The name of Group.
 func (o GetGroupsGroupOutput) GroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.GroupName }).(pulumi.StringOutput)
 }
 
-// The ID of the Group(same as the group_id).
+// (String) The ID of the Group(same as the `groupId`).
 func (o GetGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }

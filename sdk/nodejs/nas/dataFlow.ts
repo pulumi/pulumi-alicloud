@@ -130,7 +130,7 @@ export class DataFlow extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the Data flow.
+     * (String) The ID of the Data flow.
      */
     declare public /*out*/ readonly dataFlowId: pulumi.Output<string>;
     /**
@@ -167,7 +167,9 @@ export class DataFlow extends pulumi.CustomResource {
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     *
+     * > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      */
     declare public readonly throughput: pulumi.Output<number>;
 
@@ -227,7 +229,7 @@ export class DataFlow extends pulumi.CustomResource {
  */
 export interface DataFlowState {
     /**
-     * The ID of the Data flow.
+     * (String) The ID of the Data flow.
      */
     dataFlowId?: pulumi.Input<string | undefined>;
     /**
@@ -264,7 +266,9 @@ export interface DataFlowState {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     *
+     * > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      */
     throughput?: pulumi.Input<number | undefined>;
 }
@@ -307,7 +311,9 @@ export interface DataFlowArgs {
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`. **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
+     * The maximum transmission bandwidth of data flow, unit: `MB/s`. Valid values: `1200`, `1500`, `600`.
+     *
+     * > **NOTE:** The transmission bandwidth of data flow must be less than the IO bandwidth of the file system.
      */
     throughput: pulumi.Input<number>;
 }

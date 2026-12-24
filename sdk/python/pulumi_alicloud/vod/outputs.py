@@ -53,9 +53,9 @@ class DomainSource(dict):
                  source_priority: Optional[_builtins.str] = None):
         """
         :param _builtins.str source_content: The address of the origin server. You can specify an IP address or a domain name.
-        :param _builtins.str source_port: The port number. You can specify port 443 or 80. **Default value: 80**. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
-        :param _builtins.str source_type: The type of the origin server. Valid values:
-        :param _builtins.str source_priority: The priority of the origin server if multiple origin servers are specified. Valid values: `20` and `30`. **Default value: 20**. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
+        :param _builtins.str source_port: The port number. You can specify port 443 or 80. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
+        :param _builtins.str source_type: The origin server type. Valid values:
+        :param _builtins.str source_priority: The priority of the origin server if multiple origin servers are specified. Valid values: `20`, `30`. Default value: `20`. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
         """
         pulumi.set(__self__, "source_content", source_content)
         pulumi.set(__self__, "source_port", source_port)
@@ -75,7 +75,7 @@ class DomainSource(dict):
     @pulumi.getter(name="sourcePort")
     def source_port(self) -> _builtins.str:
         """
-        The port number. You can specify port 443 or 80. **Default value: 80**. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
+        The port number. You can specify port 443 or 80. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
         """
         return pulumi.get(self, "source_port")
 
@@ -83,7 +83,7 @@ class DomainSource(dict):
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
         """
-        The type of the origin server. Valid values:
+        The origin server type. Valid values:
         """
         return pulumi.get(self, "source_type")
 
@@ -91,7 +91,7 @@ class DomainSource(dict):
     @pulumi.getter(name="sourcePriority")
     def source_priority(self) -> Optional[_builtins.str]:
         """
-        The priority of the origin server if multiple origin servers are specified. Valid values: `20` and `30`. **Default value: 20**. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
+        The priority of the origin server if multiple origin servers are specified. Valid values: `20`, `30`. Default value: `20`. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
         """
         return pulumi.get(self, "source_priority")
 
@@ -110,16 +110,16 @@ class GetDomainsDomainResult(dict):
                  ssl_protocol: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str cname: The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
-        :param _builtins.str description: The description of the domain name for CDN.
-        :param _builtins.str domain_name: The domain name for CDN.
-        :param _builtins.str gmt_created: The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.str gmt_modified: The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
-        :param _builtins.str id: The ID of the Domain. Its value is same as Queue Name.
-        :param _builtins.str sand_box: Indicates whether the domain name for CDN is in a sandbox environment.
-        :param Sequence['GetDomainsDomainSourceArgs'] sources: The information about the address of the origin server. For more information about the Sources parameter, See the following `Block sources`.
-        :param _builtins.str ssl_protocol: Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str cname: (String) The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
+        :param _builtins.str description: (String) The description of the domain name for CDN.
+        :param _builtins.str domain_name: (String) The domain name for CDN.
+        :param _builtins.str gmt_created: (String) The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str gmt_modified: (String) The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        :param _builtins.str id: (String) The ID of the Domain. Its value is same as Queue Name.
+        :param _builtins.str sand_box: (String) Indicates whether the domain name for CDN is in a sandbox environment.
+        :param Sequence['GetDomainsDomainSourceArgs'] sources: The information about the address of the origin server.
+        :param _builtins.str ssl_protocol: (String) Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
+        :param _builtins.str status: The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
         """
         pulumi.set(__self__, "cname", cname)
         pulumi.set(__self__, "description", description)
@@ -136,7 +136,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def cname(self) -> _builtins.str:
         """
-        The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
+        (String) The CNAME that is assigned to the domain name for CDN. You must add a CNAME record in the system of your Domain Name System (DNS) service provider to map the domain name for CDN to the CNAME.
         """
         return pulumi.get(self, "cname")
 
@@ -144,7 +144,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the domain name for CDN.
+        (String) The description of the domain name for CDN.
         """
         return pulumi.get(self, "description")
 
@@ -152,7 +152,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The domain name for CDN.
+        (String) The domain name for CDN.
         """
         return pulumi.get(self, "domain_name")
 
@@ -160,7 +160,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="gmtCreated")
     def gmt_created(self) -> _builtins.str:
         """
-        The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The time when the domain name for CDN was added. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "gmt_created")
 
@@ -168,7 +168,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="gmtModified")
     def gmt_modified(self) -> _builtins.str:
         """
-        The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        (String) The last time when the domain name for CDN was modified. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         """
         return pulumi.get(self, "gmt_modified")
 
@@ -176,7 +176,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Domain. Its value is same as Queue Name.
+        (String) The ID of the Domain. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -184,7 +184,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="sandBox")
     def sand_box(self) -> _builtins.str:
         """
-        Indicates whether the domain name for CDN is in a sandbox environment.
+        (String) Indicates whether the domain name for CDN is in a sandbox environment.
         """
         return pulumi.get(self, "sand_box")
 
@@ -192,7 +192,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def sources(self) -> Sequence['outputs.GetDomainsDomainSourceResult']:
         """
-        The information about the address of the origin server. For more information about the Sources parameter, See the following `Block sources`.
+        The information about the address of the origin server.
         """
         return pulumi.get(self, "sources")
 
@@ -200,7 +200,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter(name="sslProtocol")
     def ssl_protocol(self) -> _builtins.str:
         """
-        Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
+        (String) Indicates whether the Secure Sockets Layer (SSL) certificate is enabled. Valid values: `on`,`off`.
         """
         return pulumi.get(self, "ssl_protocol")
 
@@ -208,7 +208,7 @@ class GetDomainsDomainResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the domain name. The value of this parameter is used as a condition to filter domain names. Valid values: `check_failed`, `checking`, `configure_failed`, `configuring`, `offline`, `online`.
         """
         return pulumi.get(self, "status")
 
@@ -220,6 +220,12 @@ class GetDomainsDomainSourceResult(dict):
                  source_port: _builtins.str,
                  source_priority: _builtins.str,
                  source_type: _builtins.str):
+        """
+        :param _builtins.str source_content: (String) The address of the origin server. You can specify an IP address or a domain name.
+        :param _builtins.str source_port: (String) The port number. You can specify port 443 or 80. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
+        :param _builtins.str source_priority: (String) The priority of the origin server if multiple origin servers are specified. Valid values: `20`, `30`. Default value: `20`. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
+        :param _builtins.str source_type: (String) The origin server type. Valid values: `ipaddr`, `domain`, `oss`.
+        """
         pulumi.set(__self__, "source_content", source_content)
         pulumi.set(__self__, "source_port", source_port)
         pulumi.set(__self__, "source_priority", source_priority)
@@ -228,21 +234,33 @@ class GetDomainsDomainSourceResult(dict):
     @_builtins.property
     @pulumi.getter(name="sourceContent")
     def source_content(self) -> _builtins.str:
+        """
+        (String) The address of the origin server. You can specify an IP address or a domain name.
+        """
         return pulumi.get(self, "source_content")
 
     @_builtins.property
     @pulumi.getter(name="sourcePort")
     def source_port(self) -> _builtins.str:
+        """
+        (String) The port number. You can specify port 443 or 80. If you specify port 443, Alibaba Cloud CDN communicates with the origin server over HTTPS. You can also customize a port.
+        """
         return pulumi.get(self, "source_port")
 
     @_builtins.property
     @pulumi.getter(name="sourcePriority")
     def source_priority(self) -> _builtins.str:
+        """
+        (String) The priority of the origin server if multiple origin servers are specified. Valid values: `20`, `30`. Default value: `20`. A value of 20 indicates that the origin server is the primary origin server. A value of 30 indicates that the origin server is a secondary origin server.
+        """
         return pulumi.get(self, "source_priority")
 
     @_builtins.property
     @pulumi.getter(name="sourceType")
     def source_type(self) -> _builtins.str:
+        """
+        (String) The origin server type. Valid values: `ipaddr`, `domain`, `oss`.
+        """
         return pulumi.get(self, "source_type")
 
 

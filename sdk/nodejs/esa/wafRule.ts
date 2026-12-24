@@ -129,7 +129,7 @@ export class WafRule extends pulumi.CustomResource {
      */
     declare public readonly siteVersion: pulumi.Output<number | undefined>;
     /**
-     * The unique identifier of the WAF rule.
+     * (Int) The unique identifier of the WAF rule.
      */
     declare public /*out*/ readonly wafRuleId: pulumi.Output<number>;
 
@@ -207,7 +207,7 @@ export interface WafRuleState {
      */
     siteVersion?: pulumi.Input<number | undefined>;
     /**
-     * The unique identifier of the WAF rule.
+     * (Int) The unique identifier of the WAF rule.
      */
     wafRuleId?: pulumi.Input<number | undefined>;
 }

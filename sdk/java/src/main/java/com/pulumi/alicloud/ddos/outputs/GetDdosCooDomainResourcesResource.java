@@ -15,47 +15,47 @@ import java.util.Objects;
 @CustomType
 public final class GetDdosCooDomainResourcesResource {
     /**
-     * @return The IP addresses in the blacklist for the domain name.
+     * @return (List) The IP addresses in the blacklist for the domain name.
      * 
      */
     private List<String> blackLists;
     /**
-     * @return Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+     * @return (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
      * 
      */
     private Boolean ccEnabled;
     /**
-     * @return Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+     * @return (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
      * 
      */
     private Boolean ccRuleEnabled;
     /**
-     * @return The mode of the Frequency Control policy.
+     * @return (String) The mode of the Frequency Control policy.
      * 
      */
     private String ccTemplate;
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     private String certName;
     /**
-     * @return The domain name of the website that you want to add to the instance.
+     * @return (String) The domain name of the website that you want to add to the instance.
      * 
      */
     private String domain;
     /**
-     * @return Whether Http2.0 is enabled.
+     * @return (Bool) Whether Http2.0 is enabled.
      * 
      */
     private Boolean http2Enable;
     /**
-     * @return The advanced HTTPS settings.
+     * @return (String) The advanced HTTPS settings.
      * 
      */
     private String httpsExt;
     /**
-     * @return The ID of the Domain Resource.
+     * @return (String) The ID of the Domain Resource.
      * 
      */
     private String id;
@@ -65,12 +65,12 @@ public final class GetDdosCooDomainResourcesResource {
      */
     private List<String> instanceIds;
     /**
-     * @return The type of backload algorithm.
+     * @return (String) The type of backload algorithm.
      * 
      */
     private String policyMode;
     /**
-     * @return Whether the website service forwarding rules have been turned on.
+     * @return (Bool) Whether the website service forwarding rules have been turned on.
      * 
      */
     private Boolean proxyEnabled;
@@ -80,90 +80,90 @@ public final class GetDdosCooDomainResourcesResource {
      */
     private List<GetDdosCooDomainResourcesResourceProxyType> proxyTypes;
     /**
-     * @return Server address information of the source station.
+     * @return (List) Server address information of the source station.
      * 
      */
     private List<String> realServers;
     /**
-     * @return Server address type.
+     * @return (Int) Server address type.
      * 
      */
     private Integer rsType;
     /**
-     * @return The type of the cipher suite.
+     * @return (String) The type of the cipher suite.
      * 
      */
     private String sslCiphers;
     /**
-     * @return The version of the TLS protocol.
+     * @return (String) The version of the TLS protocol.
      * 
      */
     private String sslProtocols;
     /**
-     * @return The IP addresses in the whitelist for the domain name.
+     * @return (List) The IP addresses in the whitelist for the domain name.
      * 
      */
     private List<String> whiteLists;
 
     private GetDdosCooDomainResourcesResource() {}
     /**
-     * @return The IP addresses in the blacklist for the domain name.
+     * @return (List) The IP addresses in the blacklist for the domain name.
      * 
      */
     public List<String> blackLists() {
         return this.blackLists;
     }
     /**
-     * @return Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+     * @return (Bool) Whether frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
      * 
      */
     public Boolean ccEnabled() {
         return this.ccEnabled;
     }
     /**
-     * @return Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
+     * @return (Bool) Whether custom frequency control guard (CC guard) is enabled. Values: `True`: Opened, `False`: Not enabled.
      * 
      */
     public Boolean ccRuleEnabled() {
         return this.ccRuleEnabled;
     }
     /**
-     * @return The mode of the Frequency Control policy.
+     * @return (String) The mode of the Frequency Control policy.
      * 
      */
     public String ccTemplate() {
         return this.ccTemplate;
     }
     /**
-     * @return The name of the certificate.
+     * @return (String) The name of the certificate.
      * 
      */
     public String certName() {
         return this.certName;
     }
     /**
-     * @return The domain name of the website that you want to add to the instance.
+     * @return (String) The domain name of the website that you want to add to the instance.
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return Whether Http2.0 is enabled.
+     * @return (Bool) Whether Http2.0 is enabled.
      * 
      */
     public Boolean http2Enable() {
         return this.http2Enable;
     }
     /**
-     * @return The advanced HTTPS settings.
+     * @return (String) The advanced HTTPS settings.
      * 
      */
     public String httpsExt() {
         return this.httpsExt;
     }
     /**
-     * @return The ID of the Domain Resource.
+     * @return (String) The ID of the Domain Resource.
      * 
      */
     public String id() {
@@ -177,14 +177,14 @@ public final class GetDdosCooDomainResourcesResource {
         return this.instanceIds;
     }
     /**
-     * @return The type of backload algorithm.
+     * @return (String) The type of backload algorithm.
      * 
      */
     public String policyMode() {
         return this.policyMode;
     }
     /**
-     * @return Whether the website service forwarding rules have been turned on.
+     * @return (Bool) Whether the website service forwarding rules have been turned on.
      * 
      */
     public Boolean proxyEnabled() {
@@ -198,35 +198,35 @@ public final class GetDdosCooDomainResourcesResource {
         return this.proxyTypes;
     }
     /**
-     * @return Server address information of the source station.
+     * @return (List) Server address information of the source station.
      * 
      */
     public List<String> realServers() {
         return this.realServers;
     }
     /**
-     * @return Server address type.
+     * @return (Int) Server address type.
      * 
      */
     public Integer rsType() {
         return this.rsType;
     }
     /**
-     * @return The type of the cipher suite.
+     * @return (String) The type of the cipher suite.
      * 
      */
     public String sslCiphers() {
         return this.sslCiphers;
     }
     /**
-     * @return The version of the TLS protocol.
+     * @return (String) The version of the TLS protocol.
      * 
      */
     public String sslProtocols() {
         return this.sslProtocols;
     }
     /**
-     * @return The IP addresses in the whitelist for the domain name.
+     * @return (List) The IP addresses in the whitelist for the domain name.
      * 
      */
     public List<String> whiteLists() {

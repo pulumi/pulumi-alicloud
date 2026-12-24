@@ -77,14 +77,14 @@ public final class AclAttachmentState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the Acl Attachment.
+     * (String) The status of the Acl Attachment.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Acl Attachment.
+     * @return (String) The status of the Acl Attachment.
      * 
      */
     public Optional<Output<String>> status() {
@@ -204,7 +204,7 @@ public final class AclAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the Acl Attachment.
+         * @param status (String) The status of the Acl Attachment.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class AclAttachmentState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the Acl Attachment.
+         * @param status (String) The status of the Acl Attachment.
          * 
          * @return builder
          * 

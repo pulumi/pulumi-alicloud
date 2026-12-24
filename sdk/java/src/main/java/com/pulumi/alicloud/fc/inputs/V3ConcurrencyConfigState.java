@@ -17,14 +17,14 @@ public final class V3ConcurrencyConfigState extends com.pulumi.resources.Resourc
     public static final V3ConcurrencyConfigState Empty = new V3ConcurrencyConfigState();
 
     /**
-     * (Available since v1.234.0) Resource identity of the function
+     * (String, Available since v1.234.0) Resource identity of the function
      * 
      */
     @Import(name="functionArn")
     private @Nullable Output<String> functionArn;
 
     /**
-     * @return (Available since v1.234.0) Resource identity of the function
+     * @return (String, Available since v1.234.0) Resource identity of the function
      * 
      */
     public Optional<Output<String>> functionArn() {
@@ -88,7 +88,7 @@ public final class V3ConcurrencyConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param functionArn (Available since v1.234.0) Resource identity of the function
+         * @param functionArn (String, Available since v1.234.0) Resource identity of the function
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class V3ConcurrencyConfigState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param functionArn (Available since v1.234.0) Resource identity of the function
+         * @param functionArn (String, Available since v1.234.0) Resource identity of the function
          * 
          * @return builder
          * 

@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetStacksStackParameter {
     /**
-     * @return The key of parameters.
+     * @return (String) The key of parameters.
      * 
      */
     private String parameterKey;
     /**
-     * @return The value of parameters.
+     * @return (String) The value of parameters.
      * 
      */
     private String parameterValue;
 
     private GetStacksStackParameter() {}
     /**
-     * @return The key of parameters.
+     * @return (String) The key of parameters.
      * 
      */
     public String parameterKey() {
         return this.parameterKey;
     }
     /**
-     * @return The value of parameters.
+     * @return (String) The value of parameters.
      * 
      */
     public String parameterValue() {

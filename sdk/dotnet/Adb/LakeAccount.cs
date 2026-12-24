@@ -157,7 +157,9 @@ namespace Pulumi.AliCloud.Adb
         public Output<ImmutableArray<Outputs.LakeAccountAccountPrivilege>> AccountPrivileges { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the account.
+        /// The type of the account. Supported values:
+        /// - `Normal`: Normal account.
+        /// - `Super`: Super account.
         /// </summary>
         [Output("accountType")]
         public Output<string?> AccountType { get; private set; } = null!;
@@ -175,7 +177,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<ImmutableArray<string>> RamUserLists { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -271,7 +273,9 @@ namespace Pulumi.AliCloud.Adb
         }
 
         /// <summary>
-        /// The type of the account.
+        /// The type of the account. Supported values:
+        /// - `Normal`: Normal account.
+        /// - `Super`: Super account.
         /// </summary>
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
@@ -343,7 +347,9 @@ namespace Pulumi.AliCloud.Adb
         }
 
         /// <summary>
-        /// The type of the account.
+        /// The type of the account. Supported values:
+        /// - `Normal`: Normal account.
+        /// - `Super`: Super account.
         /// </summary>
         [Input("accountType")]
         public Input<string>? AccountType { get; set; }
@@ -367,7 +373,7 @@ namespace Pulumi.AliCloud.Adb
         }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

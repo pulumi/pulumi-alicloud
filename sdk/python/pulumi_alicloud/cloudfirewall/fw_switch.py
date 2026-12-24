@@ -134,28 +134,28 @@ class _FwSwitchState:
         """
         Input properties used for looking up and filtering FwSwitch resources.
 
-        :param pulumi.Input[_builtins.int] ali_uid: AliUid.
-        :param pulumi.Input[_builtins.str] bind_instance_id: BindInstanceId.
-        :param pulumi.Input[_builtins.str] bind_instance_name: BindInstanceName.
+        :param pulumi.Input[_builtins.int] ali_uid: (Int) AliUid.
+        :param pulumi.Input[_builtins.str] bind_instance_id: (String) BindInstanceId.
+        :param pulumi.Input[_builtins.str] bind_instance_name: (String) BindInstanceName.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request only. Valid values: `true`, `false`.
                
                > **NOTE:** This parameter is only evaluated during resource creation and deletion. Modifying it in isolation will not trigger any action.
         :param pulumi.Input[_builtins.str] internet_address: The public IP address of the internet boundary firewall asset for which to enable or disable protection. It is also the unique ID of the resource.
-        :param pulumi.Input[_builtins.str] intranet_address: IntranetAddress.
+        :param pulumi.Input[_builtins.str] intranet_address: (String) IntranetAddress.
         :param pulumi.Input[_builtins.str] ip_version: The IP version. Valid values: `4` (IPv4) and `6` (IPv6).
         :param pulumi.Input[_builtins.str] lang: The language type of the received message.
         :param pulumi.Input[_builtins.int] member_uid: The UID of the Cloud Firewall member account.
-        :param pulumi.Input[_builtins.str] name: Name.
-        :param pulumi.Input[_builtins.str] note: Note.
-        :param pulumi.Input[_builtins.str] protect_status: The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
-        :param pulumi.Input[_builtins.str] region_id: RegionId.
-        :param pulumi.Input[_builtins.str] region_status: RegionStatus.
-        :param pulumi.Input[_builtins.str] resource_instance_id: ResourceInstanceId.
-        :param pulumi.Input[_builtins.str] resource_type: The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
-        :param pulumi.Input[_builtins.str] sg_status: SgStatus.
-        :param pulumi.Input[_builtins.int] sg_status_time: SgStatusTime.
-        :param pulumi.Input[_builtins.str] sync_status: SyncStatus.
-        :param pulumi.Input[_builtins.str] type: Type.
+        :param pulumi.Input[_builtins.str] name: (String) Name.
+        :param pulumi.Input[_builtins.str] note: (String) Note.
+        :param pulumi.Input[_builtins.str] protect_status: (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId.
+        :param pulumi.Input[_builtins.str] region_status: (String) RegionStatus.
+        :param pulumi.Input[_builtins.str] resource_instance_id: (String) ResourceInstanceId.
+        :param pulumi.Input[_builtins.str] resource_type: (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+        :param pulumi.Input[_builtins.str] sg_status: (String) SgStatus.
+        :param pulumi.Input[_builtins.int] sg_status_time: (Int) SgStatusTime.
+        :param pulumi.Input[_builtins.str] sync_status: (String) SyncStatus.
+        :param pulumi.Input[_builtins.str] type: (String) Type.
         """
         if ali_uid is not None:
             pulumi.set(__self__, "ali_uid", ali_uid)
@@ -202,7 +202,7 @@ class _FwSwitchState:
     @pulumi.getter(name="aliUid")
     def ali_uid(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        AliUid.
+        (Int) AliUid.
         """
         return pulumi.get(self, "ali_uid")
 
@@ -214,7 +214,7 @@ class _FwSwitchState:
     @pulumi.getter(name="bindInstanceId")
     def bind_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        BindInstanceId.
+        (String) BindInstanceId.
         """
         return pulumi.get(self, "bind_instance_id")
 
@@ -226,7 +226,7 @@ class _FwSwitchState:
     @pulumi.getter(name="bindInstanceName")
     def bind_instance_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        BindInstanceName.
+        (String) BindInstanceName.
         """
         return pulumi.get(self, "bind_instance_name")
 
@@ -264,7 +264,7 @@ class _FwSwitchState:
     @pulumi.getter(name="intranetAddress")
     def intranet_address(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        IntranetAddress.
+        (String) IntranetAddress.
         """
         return pulumi.get(self, "intranet_address")
 
@@ -312,7 +312,7 @@ class _FwSwitchState:
     @pulumi.getter
     def name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name.
+        (String) Name.
         """
         return pulumi.get(self, "name")
 
@@ -324,7 +324,7 @@ class _FwSwitchState:
     @pulumi.getter
     def note(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Note.
+        (String) Note.
         """
         return pulumi.get(self, "note")
 
@@ -336,7 +336,7 @@ class _FwSwitchState:
     @pulumi.getter(name="protectStatus")
     def protect_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+        (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
         """
         return pulumi.get(self, "protect_status")
 
@@ -348,7 +348,7 @@ class _FwSwitchState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RegionId.
+        (String) RegionId.
         """
         return pulumi.get(self, "region_id")
 
@@ -360,7 +360,7 @@ class _FwSwitchState:
     @pulumi.getter(name="regionStatus")
     def region_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        RegionStatus.
+        (String) RegionStatus.
         """
         return pulumi.get(self, "region_status")
 
@@ -372,7 +372,7 @@ class _FwSwitchState:
     @pulumi.getter(name="resourceInstanceId")
     def resource_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ResourceInstanceId.
+        (String) ResourceInstanceId.
         """
         return pulumi.get(self, "resource_instance_id")
 
@@ -384,7 +384,7 @@ class _FwSwitchState:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+        (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -396,7 +396,7 @@ class _FwSwitchState:
     @pulumi.getter(name="sgStatus")
     def sg_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SgStatus.
+        (String) SgStatus.
         """
         return pulumi.get(self, "sg_status")
 
@@ -408,7 +408,7 @@ class _FwSwitchState:
     @pulumi.getter(name="sgStatusTime")
     def sg_status_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        SgStatusTime.
+        (Int) SgStatusTime.
         """
         return pulumi.get(self, "sg_status_time")
 
@@ -420,7 +420,7 @@ class _FwSwitchState:
     @pulumi.getter(name="syncStatus")
     def sync_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        SyncStatus.
+        (String) SyncStatus.
         """
         return pulumi.get(self, "sync_status")
 
@@ -432,7 +432,7 @@ class _FwSwitchState:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type.
+        (String) Type.
         """
         return pulumi.get(self, "type")
 
@@ -474,6 +474,8 @@ class FwSwitch(pulumi.CustomResource):
             internet_address="203.0.113.1",
             member_uid=int(1412345678901234))
         ```
+
+        📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
 
@@ -521,6 +523,8 @@ class FwSwitch(pulumi.CustomResource):
             internet_address="203.0.113.1",
             member_uid=int(1412345678901234))
         ```
+
+        📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
 
@@ -619,28 +623,28 @@ class FwSwitch(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] ali_uid: AliUid.
-        :param pulumi.Input[_builtins.str] bind_instance_id: BindInstanceId.
-        :param pulumi.Input[_builtins.str] bind_instance_name: BindInstanceName.
+        :param pulumi.Input[_builtins.int] ali_uid: (Int) AliUid.
+        :param pulumi.Input[_builtins.str] bind_instance_id: (String) BindInstanceId.
+        :param pulumi.Input[_builtins.str] bind_instance_name: (String) BindInstanceName.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck the request only. Valid values: `true`, `false`.
                
                > **NOTE:** This parameter is only evaluated during resource creation and deletion. Modifying it in isolation will not trigger any action.
         :param pulumi.Input[_builtins.str] internet_address: The public IP address of the internet boundary firewall asset for which to enable or disable protection. It is also the unique ID of the resource.
-        :param pulumi.Input[_builtins.str] intranet_address: IntranetAddress.
+        :param pulumi.Input[_builtins.str] intranet_address: (String) IntranetAddress.
         :param pulumi.Input[_builtins.str] ip_version: The IP version. Valid values: `4` (IPv4) and `6` (IPv6).
         :param pulumi.Input[_builtins.str] lang: The language type of the received message.
         :param pulumi.Input[_builtins.int] member_uid: The UID of the Cloud Firewall member account.
-        :param pulumi.Input[_builtins.str] name: Name.
-        :param pulumi.Input[_builtins.str] note: Note.
-        :param pulumi.Input[_builtins.str] protect_status: The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
-        :param pulumi.Input[_builtins.str] region_id: RegionId.
-        :param pulumi.Input[_builtins.str] region_status: RegionStatus.
-        :param pulumi.Input[_builtins.str] resource_instance_id: ResourceInstanceId.
-        :param pulumi.Input[_builtins.str] resource_type: The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
-        :param pulumi.Input[_builtins.str] sg_status: SgStatus.
-        :param pulumi.Input[_builtins.int] sg_status_time: SgStatusTime.
-        :param pulumi.Input[_builtins.str] sync_status: SyncStatus.
-        :param pulumi.Input[_builtins.str] type: Type.
+        :param pulumi.Input[_builtins.str] name: (String) Name.
+        :param pulumi.Input[_builtins.str] note: (String) Note.
+        :param pulumi.Input[_builtins.str] protect_status: (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+        :param pulumi.Input[_builtins.str] region_id: (String) RegionId.
+        :param pulumi.Input[_builtins.str] region_status: (String) RegionStatus.
+        :param pulumi.Input[_builtins.str] resource_instance_id: (String) ResourceInstanceId.
+        :param pulumi.Input[_builtins.str] resource_type: (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+        :param pulumi.Input[_builtins.str] sg_status: (String) SgStatus.
+        :param pulumi.Input[_builtins.int] sg_status_time: (Int) SgStatusTime.
+        :param pulumi.Input[_builtins.str] sync_status: (String) SyncStatus.
+        :param pulumi.Input[_builtins.str] type: (String) Type.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -718,7 +722,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="aliUid")
     def ali_uid(self) -> pulumi.Output[_builtins.int]:
         """
-        AliUid.
+        (Int) AliUid.
         """
         return pulumi.get(self, "ali_uid")
 
@@ -726,7 +730,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="bindInstanceId")
     def bind_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        BindInstanceId.
+        (String) BindInstanceId.
         """
         return pulumi.get(self, "bind_instance_id")
 
@@ -734,7 +738,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="bindInstanceName")
     def bind_instance_name(self) -> pulumi.Output[_builtins.str]:
         """
-        BindInstanceName.
+        (String) BindInstanceName.
         """
         return pulumi.get(self, "bind_instance_name")
 
@@ -760,7 +764,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="intranetAddress")
     def intranet_address(self) -> pulumi.Output[_builtins.str]:
         """
-        IntranetAddress.
+        (String) IntranetAddress.
         """
         return pulumi.get(self, "intranet_address")
 
@@ -792,7 +796,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter
     def name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name.
+        (String) Name.
         """
         return pulumi.get(self, "name")
 
@@ -800,7 +804,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter
     def note(self) -> pulumi.Output[_builtins.str]:
         """
-        Note.
+        (String) Note.
         """
         return pulumi.get(self, "note")
 
@@ -808,7 +812,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="protectStatus")
     def protect_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
+        (String) The protection status of the asset. Valid values: `open`, `opening`, `closed`, `closing`.
         """
         return pulumi.get(self, "protect_status")
 
@@ -816,7 +820,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        RegionId.
+        (String) RegionId.
         """
         return pulumi.get(self, "region_id")
 
@@ -824,7 +828,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="regionStatus")
     def region_status(self) -> pulumi.Output[_builtins.str]:
         """
-        RegionStatus.
+        (String) RegionStatus.
         """
         return pulumi.get(self, "region_status")
 
@@ -832,7 +836,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="resourceInstanceId")
     def resource_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
-        ResourceInstanceId.
+        (String) ResourceInstanceId.
         """
         return pulumi.get(self, "resource_instance_id")
 
@@ -840,7 +844,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
+        (String) The type of the asset public IP. Valid values: `BastionHostIP`, `EcsEIP`, `EcsPublicIP`, `EIP`, `EniEIP`, `NatEIP`, `NatPublicIP`, `SlbEIP`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -848,7 +852,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="sgStatus")
     def sg_status(self) -> pulumi.Output[_builtins.str]:
         """
-        SgStatus.
+        (String) SgStatus.
         """
         return pulumi.get(self, "sg_status")
 
@@ -856,7 +860,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="sgStatusTime")
     def sg_status_time(self) -> pulumi.Output[_builtins.int]:
         """
-        SgStatusTime.
+        (Int) SgStatusTime.
         """
         return pulumi.get(self, "sg_status_time")
 
@@ -864,7 +868,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter(name="syncStatus")
     def sync_status(self) -> pulumi.Output[_builtins.str]:
         """
-        SyncStatus.
+        (String) SyncStatus.
         """
         return pulumi.get(self, "sync_status")
 
@@ -872,7 +876,7 @@ class FwSwitch(pulumi.CustomResource):
     @pulumi.getter
     def type(self) -> pulumi.Output[_builtins.str]:
         """
-        Type.
+        (String) Type.
         """
         return pulumi.get(self, "type")
 

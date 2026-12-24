@@ -12,80 +12,80 @@ import java.util.Objects;
 @CustomType
 public final class GetVirtualPhysicalConnectionsConnection {
     /**
-     * @return The ID of the access point of the physical connection.
+     * @return (String) The ID of the access point of the physical connection.
      * 
      */
     private String accessPointId;
     /**
-     * @return The physical location where the physical connection access device is located.
+     * @return (String) The physical location where the physical connection access device is located.
      * 
      */
     private String adLocation;
     /**
-     * @return The bandwidth of the physical connection. Unit: Mbps.
+     * @return (String) The bandwidth of the physical connection. Unit: Mbps.
      * 
      */
     private String bandwidth;
     /**
      * @return The commercial status of the physical line. Value:
-     * - **Normal**: activated.
-     * - **Financialized**: Arrears locked.
-     * - **SecurityLocked**: locked for security reasons.
+     * - `Normal`: activated.
+     * - `FinancialLocked`: Arrears locked.
+     * - `SecurityLocked`: locked for security reasons.
      * 
      */
     private String businessStatus;
     /**
-     * @return The circuit code provided by the operator for the physical connection.
+     * @return (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     private String circuitCode;
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     private String createTime;
     /**
-     * @return The description of the physical connection.
+     * @return (String) The description of the physical connection.
      * 
      */
     private String description;
     /**
-     * @return The opening time of the physical connection.
+     * @return (String) The opening time of the physical connection.
      * 
      */
     private String enabledTime;
     /**
-     * @return The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     private String endTime;
     /**
-     * @return The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
+     * @return (String) The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
      * 
      */
     private String expectSpec;
     /**
-     * @return The ID of the Virtual Physical Connection.
+     * @return (String) The ID of the Virtual Physical Connection.
      * 
      */
     private String id;
     /**
-     * @return Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * @return (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      * 
      */
     private String lineOperator;
     /**
-     * @return The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * @return (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      * 
      */
     private String loaStatus;
     /**
-     * @return The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * @return (String) The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
      * 
      */
     private String orderMode;
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      * 
      */
     private String parentPhysicalConnectionAliUid;
@@ -95,60 +95,60 @@ public final class GetVirtualPhysicalConnectionsConnection {
      */
     private String parentPhysicalConnectionId;
     /**
-     * @return The geographic location of the local data center.
+     * @return (String) The geographic location of the local data center.
      * 
      */
     private String peerLocation;
     /**
-     * @return The port number of the physical connection device.
+     * @return (String) The port number of the physical connection device.
      * 
      */
     private String portNumber;
     /**
-     * @return Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * @return (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      * 
      */
     private String portType;
     /**
-     * @return The ID of the redundant physical connection.
+     * @return (String) The ID of the redundant physical connection.
      * 
      */
     private String redundantPhysicalConnectionId;
     /**
-     * @return The resource group id
+     * @return (String) The resource group id
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
+     * @return (String) The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
      * 
      */
     private String spec;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
     /**
-     * @return The ID of the hosted connection
+     * @return (String) The ID of the hosted connection
      * 
      */
     private String virtualPhysicalConnectionId;
     /**
-     * @return The name of the physical connection.
+     * @return (String) The name of the physical connection.
      * 
      */
     private String virtualPhysicalConnectionName;
     /**
      * @return The business status of the shared line. Value:
-     * - **Confirmed**: The shared line has been Confirmed to receive.
-     * - **UnConfirmed**: The shared line has not been confirmed to be received.
-     * - **Deleted**: The shared line has been Deleted.
+     * - `Confirmed`: The shared line has been Confirmed to receive.
+     * - `UnConfirmed`: The shared line has not been confirmed to be received.
+     * - `Deleted`: The shared line has been Deleted.
      * 
      */
     private String virtualPhysicalConnectionStatus;
     /**
-     * @return The VLAN ID of the shared leased line.
+     * @return (Int) The VLAN ID of the shared leased line.
      * 
      */
     private Integer vlanId;
@@ -160,21 +160,21 @@ public final class GetVirtualPhysicalConnectionsConnection {
 
     private GetVirtualPhysicalConnectionsConnection() {}
     /**
-     * @return The ID of the access point of the physical connection.
+     * @return (String) The ID of the access point of the physical connection.
      * 
      */
     public String accessPointId() {
         return this.accessPointId;
     }
     /**
-     * @return The physical location where the physical connection access device is located.
+     * @return (String) The physical location where the physical connection access device is located.
      * 
      */
     public String adLocation() {
         return this.adLocation;
     }
     /**
-     * @return The bandwidth of the physical connection. Unit: Mbps.
+     * @return (String) The bandwidth of the physical connection. Unit: Mbps.
      * 
      */
     public String bandwidth() {
@@ -182,86 +182,86 @@ public final class GetVirtualPhysicalConnectionsConnection {
     }
     /**
      * @return The commercial status of the physical line. Value:
-     * - **Normal**: activated.
-     * - **Financialized**: Arrears locked.
-     * - **SecurityLocked**: locked for security reasons.
+     * - `Normal`: activated.
+     * - `FinancialLocked`: Arrears locked.
+     * - `SecurityLocked`: locked for security reasons.
      * 
      */
     public String businessStatus() {
         return this.businessStatus;
     }
     /**
-     * @return The circuit code provided by the operator for the physical connection.
+     * @return (String) The circuit code provided by the operator for the physical connection.
      * 
      */
     public String circuitCode() {
         return this.circuitCode;
     }
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of the physical connection.
+     * @return (String) The description of the physical connection.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The opening time of the physical connection.
+     * @return (String) The opening time of the physical connection.
      * 
      */
     public String enabledTime() {
         return this.enabledTime;
     }
     /**
-     * @return The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
+     * @return (String) The expiration time of the shared line.Time is expressed according to ISO8601 standard and UTC time is used. The format is: YYYY-MM-DDThh:mm:ssZ.
      * 
      */
     public String endTime() {
         return this.endTime;
     }
     /**
-     * @return The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
+     * @return (String) The estimated bandwidth value of the shared line. The expected bandwidth value will not take effect until the payment is completed.Unit: **M** indicates Mbps,**G** indicates Gbps.
      * 
      */
     public String expectSpec() {
         return this.expectSpec;
     }
     /**
-     * @return The ID of the Virtual Physical Connection.
+     * @return (String) The ID of the Virtual Physical Connection.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
+     * @return (String) Operators that provide access to physical lines. Value:-**CT**: China Telecom.-**CU**: China Unicom.-**CM**: China Mobile.-**CO**: China Other.-**Equinix**:Equinix.-**Other**: Other abroad.
      * 
      */
     public String lineOperator() {
         return this.lineOperator;
     }
     /**
-     * @return The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
+     * @return (String) The state of LOA. Value:-**Applying**:LOA application.-**Accept**:LOA application passed.-**Available**:LOA is Available.-**Rejected**:LOA application Rejected.-**Completing**: The dedicated line is under construction.-**Complete**: The construction of the dedicated line is completed.-**Deleted**:LOA has been Deleted.
      * 
      */
     public String loaStatus() {
         return this.loaStatus;
     }
     /**
-     * @return The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
+     * @return (String) The payment method of shared dedicated line. Value:-**PayByPhysicalConnectionOwner**: indicates that the owner of the physical line associated with the shared line pays.-**PayByVirtualPhysicalConnectionOwner**: indicates that the owner of the shared line pays.
      * 
      */
     public String orderMode() {
         return this.orderMode;
     }
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
+     * @return (String) The ID of the Alibaba Cloud account (primary account) to which the physical connection belongs.
      * 
      */
     public String parentPhysicalConnectionAliUid() {
@@ -275,63 +275,63 @@ public final class GetVirtualPhysicalConnectionsConnection {
         return this.parentPhysicalConnectionId;
     }
     /**
-     * @return The geographic location of the local data center.
+     * @return (String) The geographic location of the local data center.
      * 
      */
     public String peerLocation() {
         return this.peerLocation;
     }
     /**
-     * @return The port number of the physical connection device.
+     * @return (String) The port number of the physical connection device.
      * 
      */
     public String portNumber() {
         return this.portNumber;
     }
     /**
-     * @return Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
+     * @return (String) Physical connection port type. Value:-**100Base-T**: 100 megabytes port.-**1000Base-T**: Gigabit port.-**1000Base-LX**: Gigabit single mode optical port (10km).-**10GBase-T**: 10 Gigabit port.-**10GBase-LR**: 10 Gigabit single mode optical port (10km).-**40GBase-LR**: 40 megabytes single-mode optical port.-**100GBase-LR**: 100,000 megabytes single-mode optical port.
      * 
      */
     public String portType() {
         return this.portType;
     }
     /**
-     * @return The ID of the redundant physical connection.
+     * @return (String) The ID of the redundant physical connection.
      * 
      */
     public String redundantPhysicalConnectionId() {
         return this.redundantPhysicalConnectionId;
     }
     /**
-     * @return The resource group id
+     * @return (String) The resource group id
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
+     * @return (String) The bandwidth value of the shared line.Unit: **M** indicates Mbps,**G** indicates Gbps.
      * 
      */
     public String spec() {
         return this.spec;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The ID of the hosted connection
+     * @return (String) The ID of the hosted connection
      * 
      */
     public String virtualPhysicalConnectionId() {
         return this.virtualPhysicalConnectionId;
     }
     /**
-     * @return The name of the physical connection.
+     * @return (String) The name of the physical connection.
      * 
      */
     public String virtualPhysicalConnectionName() {
@@ -339,16 +339,16 @@ public final class GetVirtualPhysicalConnectionsConnection {
     }
     /**
      * @return The business status of the shared line. Value:
-     * - **Confirmed**: The shared line has been Confirmed to receive.
-     * - **UnConfirmed**: The shared line has not been confirmed to be received.
-     * - **Deleted**: The shared line has been Deleted.
+     * - `Confirmed`: The shared line has been Confirmed to receive.
+     * - `UnConfirmed`: The shared line has not been confirmed to be received.
+     * - `Deleted`: The shared line has been Deleted.
      * 
      */
     public String virtualPhysicalConnectionStatus() {
         return this.virtualPhysicalConnectionStatus;
     }
     /**
-     * @return The VLAN ID of the shared leased line.
+     * @return (Int) The VLAN ID of the shared leased line.
      * 
      */
     public Integer vlanId() {

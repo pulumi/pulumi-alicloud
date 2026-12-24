@@ -43,32 +43,32 @@ import (
 //			}
 //			example, err := resourcemanager.NewPolicy(ctx, "example", &resourcemanager.PolicyArgs{
 //				PolicyName: pulumi.String(name),
-//				PolicyDocument: pulumi.String(`\t\t{
+//				PolicyDocument: pulumi.String(`  {
+//	   \"Statement\": [{
+//	    \"Action\": [\"oss:*\"],
+//	    \"Effect\": \"Allow\",
+//	    \"Resource\": [\"acs:oss:*:*:*\"]
+//	   }],
+//	   \"Version\": \"1\"
+//	  }
 //
-// \t\t\t\"Statement\": [{
-// \t\t\t\t\"Action\": [\"oss:*\"],
-// \t\t\t\t\"Effect\": \"Allow\",
-// \t\t\t\t\"Resource\": [\"acs:oss:*:*:*\"]
-// \t\t\t}],
-// \t\t\t\"Version\": \"1\"
-// \t\t}
 // `),
 //
-//	})
-//	if err != nil {
-//		return err
-//	}
-//	_, err = resourcemanager.NewPolicyVersion(ctx, "example", &resourcemanager.PolicyVersionArgs{
-//		PolicyName: example.PolicyName,
-//		PolicyDocument: pulumi.String(`\t\t{
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = resourcemanager.NewPolicyVersion(ctx, "example", &resourcemanager.PolicyVersionArgs{
+//				PolicyName: example.PolicyName,
+//				PolicyDocument: pulumi.String(`  {
+//	   \"Statement\": [{
+//	    \"Action\": [\"oss:*\"],
+//	    \"Effect\": \"Allow\",
+//	    \"Resource\": [\"acs:oss:*:*:myphotos\"]
+//	   }],
+//	   \"Version\": \"1\"
+//	  }
 //
-// \t\t\t\"Statement\": [{
-// \t\t\t\t\"Action\": [\"oss:*\"],
-// \t\t\t\t\"Effect\": \"Allow\",
-// \t\t\t\t\"Resource\": [\"acs:oss:*:*:myphotos\"]
-// \t\t\t}],
-// \t\t\t\"Version\": \"1\"
-// \t\t}
 // `),
 //
 //			})

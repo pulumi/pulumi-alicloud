@@ -60,7 +60,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public partial class WebLockConfig : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        /// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `Block`, `Audit`.
         /// </summary>
         [Output("defenceMode")]
         public Output<string> DefenceMode { get; private set; } = null!;
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Output<string> LocalBackupDir { get; private set; } = null!;
 
         /// <summary>
-        /// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        /// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `Whitelist`, `Blacklist`.
         /// </summary>
         [Output("mode")]
         public Output<string> Mode { get; private set; } = null!;
@@ -160,7 +160,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class WebLockConfigArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        /// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `Block`, `Audit`.
         /// </summary>
         [Input("defenceMode", required: true)]
         public Input<string> DefenceMode { get; set; } = null!;
@@ -202,7 +202,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string> LocalBackupDir { get; set; } = null!;
 
         /// <summary>
-        /// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        /// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `Whitelist`, `Blacklist`.
         /// </summary>
         [Input("mode", required: true)]
         public Input<string> Mode { get; set; } = null!;
@@ -222,7 +222,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class WebLockConfigState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+        /// Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `Block`, `Audit`.
         /// </summary>
         [Input("defenceMode")]
         public Input<string>? DefenceMode { get; set; }
@@ -264,7 +264,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         public Input<string>? LocalBackupDir { get; set; }
 
         /// <summary>
-        /// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+        /// Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `Whitelist`, `Blacklist`.
         /// </summary>
         [Input("mode")]
         public Input<string>? Mode { get; set; }

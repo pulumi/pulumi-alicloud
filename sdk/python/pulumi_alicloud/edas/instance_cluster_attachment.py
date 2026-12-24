@@ -67,10 +67,10 @@ class _InstanceClusterAttachmentState:
         Input properties used for looking up and filtering InstanceClusterAttachment resources.
 
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the cluster that you want to create the application.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] cluster_member_ids: The cluster members map of the resource supplied above. The key is instance_id and the value is cluster_member_id.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] ecu_map: The ecu map of the resource supplied above. The key is instance_id and the value is ecu_id.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] cluster_member_ids: (Map) The cluster members map of the resource supplied above. The key is `instance_id` and the value is `cluster_member_id`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] ecu_map: (Map) The ecu map of the resource supplied above. The key is `instance_id` and the value is `ecu_id`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The ID of instance. Type: list.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.int]]] status_map: The status map of the resource supplied above. The key is instance_id and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.int]]] status_map: (Map) The status map of the resource supplied above. The key is `instance_id` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
         """
         if cluster_id is not None:
             pulumi.set(__self__, "cluster_id", cluster_id)
@@ -99,7 +99,7 @@ class _InstanceClusterAttachmentState:
     @pulumi.getter(name="clusterMemberIds")
     def cluster_member_ids(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The cluster members map of the resource supplied above. The key is instance_id and the value is cluster_member_id.
+        (Map) The cluster members map of the resource supplied above. The key is `instance_id` and the value is `cluster_member_id`.
         """
         return pulumi.get(self, "cluster_member_ids")
 
@@ -111,7 +111,7 @@ class _InstanceClusterAttachmentState:
     @pulumi.getter(name="ecuMap")
     def ecu_map(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The ecu map of the resource supplied above. The key is instance_id and the value is ecu_id.
+        (Map) The ecu map of the resource supplied above. The key is `instance_id` and the value is `ecu_id`.
         """
         return pulumi.get(self, "ecu_map")
 
@@ -135,7 +135,7 @@ class _InstanceClusterAttachmentState:
     @pulumi.getter(name="statusMap")
     def status_map(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.int]]]]:
         """
-        The status map of the resource supplied above. The key is instance_id and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+        (Map) The status map of the resource supplied above. The key is `instance_id` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
         """
         return pulumi.get(self, "status_map")
 
@@ -206,6 +206,14 @@ class InstanceClusterAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Edas Instance Cluster Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:edas/instanceClusterAttachment:InstanceClusterAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -271,6 +279,14 @@ class InstanceClusterAttachment(pulumi.CustomResource):
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
+        ## Import
+
+        Edas Instance Cluster Attachment can be imported using the id, e.g.
+
+        ```sh
+        $ pulumi import alicloud:edas/instanceClusterAttachment:InstanceClusterAttachment example <id>
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param InstanceClusterAttachmentArgs args: The arguments to use to populate this resource's properties.
@@ -330,10 +346,10 @@ class InstanceClusterAttachment(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: The ID of the cluster that you want to create the application.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] cluster_member_ids: The cluster members map of the resource supplied above. The key is instance_id and the value is cluster_member_id.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] ecu_map: The ecu map of the resource supplied above. The key is instance_id and the value is ecu_id.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] cluster_member_ids: (Map) The cluster members map of the resource supplied above. The key is `instance_id` and the value is `cluster_member_id`.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] ecu_map: (Map) The ecu map of the resource supplied above. The key is `instance_id` and the value is `ecu_id`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: The ID of instance. Type: list.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.int]]] status_map: The status map of the resource supplied above. The key is instance_id and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.int]]] status_map: (Map) The status map of the resource supplied above. The key is `instance_id` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -374,7 +390,7 @@ class InstanceClusterAttachment(pulumi.CustomResource):
     @pulumi.getter(name="clusterMemberIds")
     def cluster_member_ids(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        The cluster members map of the resource supplied above. The key is instance_id and the value is cluster_member_id.
+        (Map) The cluster members map of the resource supplied above. The key is `instance_id` and the value is `cluster_member_id`.
         """
         return pulumi.get(self, "cluster_member_ids")
 
@@ -382,7 +398,7 @@ class InstanceClusterAttachment(pulumi.CustomResource):
     @pulumi.getter(name="ecuMap")
     def ecu_map(self) -> pulumi.Output[Mapping[str, _builtins.str]]:
         """
-        The ecu map of the resource supplied above. The key is instance_id and the value is ecu_id.
+        (Map) The ecu map of the resource supplied above. The key is `instance_id` and the value is `ecu_id`.
         """
         return pulumi.get(self, "ecu_map")
 
@@ -398,7 +414,7 @@ class InstanceClusterAttachment(pulumi.CustomResource):
     @pulumi.getter(name="statusMap")
     def status_map(self) -> pulumi.Output[Mapping[str, _builtins.int]]:
         """
-        The status map of the resource supplied above. The key is instance_id and the values are 1(running) 0(converting) -1(failed) and -2(offline).
+        (Map) The status map of the resource supplied above. The key is `instance_id` and the values are 1(running) 0(converting) -1(failed) and -2(offline).
         """
         return pulumi.get(self, "status_map")
 

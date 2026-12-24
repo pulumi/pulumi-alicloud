@@ -129,6 +129,7 @@ export function getRules(args?: GetRulesArgs, opts?: pulumi.InvokeOptions): Prom
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invoke("alicloud:alb/getRules:getRules", {
+        "direction": args.direction,
         "ids": args.ids,
         "listenerIds": args.listenerIds,
         "loadBalancerIds": args.loadBalancerIds,
@@ -143,6 +144,10 @@ export function getRules(args?: GetRulesArgs, opts?: pulumi.InvokeOptions): Prom
  * A collection of arguments for invoking getRules.
  */
 export interface GetRulesArgs {
+    /**
+     * The direction of the forwarding rule. Valid values: `Request`, `Response`.
+     */
+    direction?: string;
     /**
      * A list of Rule IDs.
      */
@@ -178,6 +183,10 @@ export interface GetRulesArgs {
  */
 export interface GetRulesResult {
     /**
+     * (String, Available since v2.7.0) The direction of the forwarding rule.
+     */
+    readonly direction?: string;
+    /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
@@ -186,17 +195,17 @@ export interface GetRulesResult {
     readonly loadBalancerIds?: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Rule names.
+     * (List) A list of Rule names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly ruleIds?: string[];
     /**
-     * A list of Alb Rules. Each element contains the following attributes:
+     * A list of Alb Rules.
      */
     readonly rules: outputs.alb.GetRulesRule[];
     /**
-     * The status of the forwarding rule.
+     * (String) The status of the forwarding rule.
      */
     readonly status?: string;
 }
@@ -323,6 +332,7 @@ export function getRulesOutput(args?: GetRulesOutputArgs, opts?: pulumi.InvokeOu
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
     return pulumi.runtime.invokeOutput("alicloud:alb/getRules:getRules", {
+        "direction": args.direction,
         "ids": args.ids,
         "listenerIds": args.listenerIds,
         "loadBalancerIds": args.loadBalancerIds,
@@ -337,6 +347,10 @@ export function getRulesOutput(args?: GetRulesOutputArgs, opts?: pulumi.InvokeOu
  * A collection of arguments for invoking getRules.
  */
 export interface GetRulesOutputArgs {
+    /**
+     * The direction of the forwarding rule. Valid values: `Request`, `Response`.
+     */
+    direction?: pulumi.Input<string | undefined>;
     /**
      * A list of Rule IDs.
      */

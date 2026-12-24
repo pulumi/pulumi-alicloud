@@ -60,13 +60,13 @@ namespace Pulumi.AliCloud.Vpc
     public partial class PublicIpAddressPool : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The name of the VPC Public IP address pool.
+        /// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         /// </summary>
         [Output("bizType")]
         public Output<string> BizType { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Whether there is a free IP address.
+        /// (Bool) Whether there is a free IP address.
         /// </summary>
         [Output("ipAddressRemaining")]
         public Output<bool> IpAddressRemaining { get; private set; } = null!;
@@ -90,7 +90,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<string> Isp { get; private set; } = null!;
 
         /// <summary>
-        /// The resource ID in terraform of VPC Public Ip Address Pool.
+        /// (String) The resource ID in terraform of VPC Public Ip Address Pool.
         /// </summary>
         [Output("publicIpAddressPoolId")]
         public Output<string> PublicIpAddressPoolId { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableArray<string>> SecurityProtectionTypes { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the VPC Public IP address pool.
+        /// (String) The status of the VPC Public IP address pool.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -128,13 +128,13 @@ namespace Pulumi.AliCloud.Vpc
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The total number of public IP address pools.
+        /// (Int) The total number of public IP address pools.
         /// </summary>
         [Output("totalIpNum")]
         public Output<int> TotalIpNum { get; private set; } = null!;
 
         /// <summary>
-        /// The number of used IP addresses in the public IP address pool.
+        /// (Int) The number of used IP addresses in the public IP address pool.
         /// </summary>
         [Output("usedIpNum")]
         public Output<int> UsedIpNum { get; private set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class PublicIpAddressPoolArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the VPC Public IP address pool.
+        /// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         /// </summary>
         [Input("bizType")]
         public Input<string>? BizType { get; set; }
@@ -250,13 +250,13 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class PublicIpAddressPoolState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The name of the VPC Public IP address pool.
+        /// The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         /// </summary>
         [Input("bizType")]
         public Input<string>? BizType { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -268,7 +268,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Whether there is a free IP address.
+        /// (Bool) Whether there is a free IP address.
         /// </summary>
         [Input("ipAddressRemaining")]
         public Input<bool>? IpAddressRemaining { get; set; }
@@ -280,7 +280,7 @@ namespace Pulumi.AliCloud.Vpc
         public Input<string>? Isp { get; set; }
 
         /// <summary>
-        /// The resource ID in terraform of VPC Public Ip Address Pool.
+        /// (String) The resource ID in terraform of VPC Public Ip Address Pool.
         /// </summary>
         [Input("publicIpAddressPoolId")]
         public Input<string>? PublicIpAddressPoolId { get; set; }
@@ -312,7 +312,7 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The status of the VPC Public IP address pool.
+        /// (String) The status of the VPC Public IP address pool.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -330,13 +330,13 @@ namespace Pulumi.AliCloud.Vpc
         }
 
         /// <summary>
-        /// The total number of public IP address pools.
+        /// (Int) The total number of public IP address pools.
         /// </summary>
         [Input("totalIpNum")]
         public Input<int>? TotalIpNum { get; set; }
 
         /// <summary>
-        /// The number of used IP addresses in the public IP address pool.
+        /// (Int) The number of used IP addresses in the public IP address pool.
         /// </summary>
         [Input("usedIpNum")]
         public Input<int>? UsedIpNum { get; set; }

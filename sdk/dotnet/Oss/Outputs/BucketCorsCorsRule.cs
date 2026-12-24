@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly ImmutableArray<string> AllowedHeaders;
         /// <summary>
-        /// The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+        /// The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
         /// </summary>
         public readonly ImmutableArray<string> AllowedMethods;
         /// <summary>

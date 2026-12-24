@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetNatGatewaysGatewayResult
     {
         /// <summary>
-        /// The state of the NAT gateway.
+        /// (String) The state of the NAT gateway.
         /// </summary>
         public readonly string BusinessStatus;
         /// <summary>
-        /// Indicates whether deletion protection is enabled.
+        /// (Bool) Indicates whether deletion protection is enabled.
         /// </summary>
         public readonly bool DeletionProtection;
         /// <summary>
-        /// The description of the NAT gateway.
+        /// (String) The description of the NAT gateway.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Indicates whether the traffic monitoring feature is enabled.
+        /// (Bool) Indicates whether the traffic monitoring feature is enabled.
         /// </summary>
         public readonly bool EcsMetricEnabled;
         /// <summary>
-        /// The time when the NAT gateway expires.
+        /// (String) The time when the NAT gateway expires.
         /// </summary>
         public readonly string ExpiredTime;
         /// <summary>
-        /// The ID of the DNAT table.
+        /// (List) The ID of the DNAT table.
         /// </summary>
         public readonly ImmutableArray<string> ForwardTableIds;
         /// <summary>
-        /// The ID of the NAT gateway.
+        /// (String) The ID of the NAT gateway.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The metering method of the NAT gateway.
+        /// (String) The metering method of the NAT gateway.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
-        /// The ip address of the bind eip.
+        /// (List) The ip address of the bind eip.
         /// </summary>
         public readonly ImmutableArray<string> IpLists;
         /// <summary>
-        /// Name of the NAT gateway.
+        /// (String) Name of the NAT gateway.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The ID of the NAT gateway.
+        /// (String) The ID of the NAT gateway.
         /// </summary>
         public readonly string NatGatewayId;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string NatType;
         /// <summary>
-        /// (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `Internet` and `Intranet`.
+        /// (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `Internet` and `Intranet`.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
@@ -78,11 +78,11 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The ID of the SNAT table that is associated with the NAT gateway.
+        /// (List) The ID of the SNAT table that is associated with the NAT gateway.
         /// </summary>
         public readonly ImmutableArray<string> SnatTableIds;
         /// <summary>
-        /// The specification of the NAT gateway.
+        /// (String) The specification of the NAT gateway.
         /// </summary>
         public readonly string Spec;
         /// <summary>
@@ -102,7 +102,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The ID of the vSwitch to which the NAT gateway belongs.
+        /// (String) The ID of the vSwitch to which the NAT gateway belongs.
         /// </summary>
         public readonly string VswitchId;
 

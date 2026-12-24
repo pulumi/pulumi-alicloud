@@ -93,7 +93,7 @@ export class EnterpriseWorkspace extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
@@ -152,7 +152,7 @@ export interface EnterpriseWorkspaceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The region ID of the resource.
+     * (String) The region ID of the resource.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**

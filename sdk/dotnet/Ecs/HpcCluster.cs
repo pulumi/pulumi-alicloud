@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ecs
     /// 
     /// For information about ECS Hpc Cluster and how to use it, see [What is Hpc Cluster](https://www.alibabacloud.com/help/en/doc-detail/109138.htm).
     /// 
-    /// &gt; **NOTE:** Available in v1.116.0+.
+    /// &gt; **NOTE:** Available since v1.116.0.
     /// 
     /// ## Example Usage
     /// 
@@ -30,7 +30,7 @@ namespace Pulumi.AliCloud.Ecs
     /// {
     ///     var example = new AliCloud.Ecs.HpcCluster("example", new()
     ///     {
-    ///         Name = "tf-testAcc",
+    ///         Name = "tf-example",
     ///         Description = "For Terraform Test",
     ///     });
     /// 

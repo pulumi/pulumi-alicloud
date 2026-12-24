@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsLaunchTemplatesTemplateResult
     {
         /// <summary>
-        /// The automatic release time of the instance.
+        /// (String) The automatic release time of the instance.
         /// </summary>
         public readonly string AutoReleaseTime;
         /// <summary>
-        /// The ID of the Alibaba Cloud account that created the launch template.
+        /// (String) The ID of the Alibaba Cloud account that created the launch template.
         /// </summary>
         public readonly string CreatedBy;
         /// <summary>
@@ -26,87 +26,87 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsLaunchTemplatesTemplateDataDiskResult> DataDisks;
         /// <summary>
-        /// The default version number of the launch template.
+        /// (Int) The default version number of the launch template.
         /// </summary>
         public readonly int DefaultVersionNumber;
         /// <summary>
-        /// The ID of the deployment set.
+        /// (String) The ID of the deployment set.
         /// </summary>
         public readonly string DeploymentSetId;
         /// <summary>
-        /// System disk description.
+        /// (String) System disk description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Indicates whether the operating system configuration of the instance is enabled.
+        /// (Bool) Indicates whether the operating system configuration of the instance is enabled.
         /// </summary>
         public readonly bool EnableVmOsConfig;
         /// <summary>
-        /// The hostname of the instance.
+        /// (String) The hostname of the instance.
         /// </summary>
         public readonly string HostName;
         /// <summary>
-        /// Whether to enable access to instance metadata.
+        /// (String) Whether to enable access to instance metadata.
         /// </summary>
         public readonly string HttpEndpoint;
         /// <summary>
-        /// The HTTP PUT response hop limit required for instance metadata requests.
+        /// (Int) The HTTP PUT response hop limit required for instance metadata requests.
         /// </summary>
         public readonly int HttpPutResponseHopLimit;
         /// <summary>
-        /// Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
+        /// (String) Whether to use the hardened mode (IMDSv2) when accessing instance metadata.
         /// </summary>
         public readonly string HttpTokens;
         /// <summary>
-        /// The ID of the Launch Template.
+        /// (String) The ID of the Launch Template.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ID of the image.
+        /// (String) The ID of the image.
         /// </summary>
         public readonly string ImageId;
         /// <summary>
-        /// The source of the image.
+        /// (String) The source of the image.
         /// </summary>
         public readonly string ImageOwnerAlias;
         /// <summary>
-        /// The billing method of the instance.
+        /// (String) The billing method of the instance.
         /// </summary>
         public readonly string InstanceChargeType;
         /// <summary>
-        /// The name of the instance.
+        /// (String) The name of the instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The instance type of the instance.
+        /// (String) The instance type of the instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The billing method for network usage.
+        /// (String) The billing method for network usage.
         /// </summary>
         public readonly string InternetChargeType;
         /// <summary>
-        /// The maximum inbound public bandwidth.
+        /// (Int) The maximum inbound public bandwidth.
         /// </summary>
         public readonly int InternetMaxBandwidthIn;
         /// <summary>
-        /// The maximum outbound public bandwidth.
+        /// (Int) The maximum outbound public bandwidth.
         /// </summary>
         public readonly int InternetMaxBandwidthOut;
         /// <summary>
-        /// Indicates whether the instance is I/O optimized.
+        /// (String) Indicates whether the instance is I/O optimized.
         /// </summary>
         public readonly string IoOptimized;
         /// <summary>
-        /// The name of the key pair.
+        /// (String) The name of the key pair.
         /// </summary>
         public readonly string KeyPairName;
         /// <summary>
-        /// The latest version number of the launch template.
+        /// (Int) The latest version number of the launch template.
         /// </summary>
         public readonly int LatestVersionNumber;
         /// <summary>
-        /// The ID of the Launch Template.
+        /// (String) The ID of the Launch Template.
         /// </summary>
         public readonly string LaunchTemplateId;
         /// <summary>
@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string LaunchTemplateName;
         /// <summary>
-        /// The time when a version was added to or deleted from the launch template.
+        /// (String) The time when a version was added to or deleted from the launch template.
         /// </summary>
         public readonly string ModifiedTime;
         /// <summary>
@@ -122,51 +122,51 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsLaunchTemplatesTemplateNetworkInterfaceResult> NetworkInterfaces;
         /// <summary>
-        /// Network type of the instance.
+        /// (String) Network type of the instance.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// Whether to use the password preset by the mirror.
+        /// (Bool) Whether to use the password preset by the mirror.
         /// </summary>
         public readonly bool PasswordInherit;
         /// <summary>
-        /// The subscription period of the instance.
+        /// (Int) The subscription period of the instance.
         /// </summary>
         public readonly int Period;
         /// <summary>
-        /// The private IP address of the instance.
+        /// (String) The private IP address of the instance.
         /// </summary>
         public readonly string PrivateIpAddress;
         /// <summary>
-        /// The RAM role name of the instance.
+        /// (String) The RAM role name of the instance.
         /// </summary>
         public readonly string RamRoleName;
         /// <summary>
-        /// The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
+        /// (String) The ID of the resource group to which to assign the instance, Elastic Block Storage (EBS) device, and ENI.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Whether or not to activate the security enhancement feature and install network security software free of charge.
+        /// (String) Whether or not to activate the security enhancement feature and install network security software free of charge.
         /// </summary>
         public readonly string SecurityEnhancementStrategy;
         /// <summary>
-        /// The security group ID must be one in the same VPC.
+        /// (String) The security group ID must be one in the same VPC.
         /// </summary>
         public readonly string SecurityGroupId;
         /// <summary>
-        /// The security group IDs.
+        /// (List) The security group IDs.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// The protection period of the preemptible instance.
+        /// (String) The protection period of the preemptible instance.
         /// </summary>
         public readonly string SpotDuration;
         /// <summary>
-        /// Sets the maximum hourly instance price.
+        /// (Float) Sets the maximum hourly instance price.
         /// </summary>
         public readonly double SpotPriceLimit;
         /// <summary>
-        /// The spot strategy for a Pay-As-You-Go instance.
+        /// (String) The spot strategy for a Pay-As-You-Go instance.
         /// </summary>
         public readonly string SpotStrategy;
         /// <summary>
@@ -178,23 +178,23 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> TemplateTags;
         /// <summary>
-        /// The user data of the instance.
+        /// (String) The user data of the instance.
         /// </summary>
         public readonly string UserData;
         /// <summary>
-        /// The Version Description.
+        /// (String) The Version Description.
         /// </summary>
         public readonly string VersionDescription;
         /// <summary>
-        /// VpcId.
+        /// (String) VpcId.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
+        /// (String) The vSwitch ID for ENI. The instance must be in the same zone of the same VPC network as the ENI, but they may belong to different VSwitches.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The Zone Id.
+        /// (String) The Zone Id.
         /// </summary>
         public readonly string ZoneId;
 

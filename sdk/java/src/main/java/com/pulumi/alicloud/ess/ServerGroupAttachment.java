@@ -166,12 +166,20 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * Ess Server Group Attachment can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:ess/serverGroupAttachment:ServerGroupAttachment example &lt;id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:ess/serverGroupAttachment:ServerGroupAttachment")
 public class ServerGroupAttachment extends com.pulumi.resources.CustomResource {
     /**
      * If instances of scaling group are attached/removed from backend server when
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      * 
      */
     @Export(name="forceAttach", refs={Boolean.class}, tree="[0]")
@@ -179,7 +187,7 @@ public class ServerGroupAttachment extends com.pulumi.resources.CustomResource {
 
     /**
      * @return If instances of scaling group are attached/removed from backend server when
-     * server group from scaling group. Default to false.
+     * server group from scaling group. Default to `false`.
      * 
      */
     public Output<Optional<Boolean>> forceAttach() {
@@ -228,7 +236,8 @@ public class ServerGroupAttachment extends com.pulumi.resources.CustomResource {
         return this.serverGroupId;
     }
     /**
-     * The type of server group N. Valid values: ALB, NLB, GWLB.
+     * The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+     * 
      * &gt; **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
      * 
      */
@@ -236,7 +245,8 @@ public class ServerGroupAttachment extends com.pulumi.resources.CustomResource {
     private Output<String> type;
 
     /**
-     * @return The type of server group N. Valid values: ALB, NLB, GWLB.
+     * @return The type of server group N. Valid values: `ALB`, `NLB`, `GWLB`.
+     * 
      * &gt; **NOTE:** From version 1.279.0, `type` can be set to `GWLB`.
      * 
      */

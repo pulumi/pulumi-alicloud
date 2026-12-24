@@ -76,11 +76,11 @@ class _PluginState:
         :param pulumi.Input[_builtins.str] gateway_id: The filter parameter for the gateway instance ID.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] gateway_name: The gateway name.
+        :param pulumi.Input[_builtins.str] gateway_name: (String) The gateway name.
         :param pulumi.Input[_builtins.str] plugin_class_id: The plugin class ID.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] plugin_class_name: The filter parameter for the plugin class name.
+        :param pulumi.Input[_builtins.str] plugin_class_name: (String) The filter parameter for the plugin class name.
         """
         if gateway_id is not None:
             pulumi.set(__self__, "gateway_id", gateway_id)
@@ -109,7 +109,7 @@ class _PluginState:
     @pulumi.getter(name="gatewayName")
     def gateway_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The gateway name.
+        (String) The gateway name.
         """
         return pulumi.get(self, "gateway_name")
 
@@ -135,7 +135,7 @@ class _PluginState:
     @pulumi.getter(name="pluginClassName")
     def plugin_class_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The filter parameter for the plugin class name.
+        (String) The filter parameter for the plugin class name.
         """
         return pulumi.get(self, "plugin_class_name")
 
@@ -360,11 +360,11 @@ class Plugin(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] gateway_id: The filter parameter for the gateway instance ID.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] gateway_name: The gateway name.
+        :param pulumi.Input[_builtins.str] gateway_name: (String) The gateway name.
         :param pulumi.Input[_builtins.str] plugin_class_id: The plugin class ID.
                
                > **NOTE:** This parameter is immutable. Changing it after creation has no effect.
-        :param pulumi.Input[_builtins.str] plugin_class_name: The filter parameter for the plugin class name.
+        :param pulumi.Input[_builtins.str] plugin_class_name: (String) The filter parameter for the plugin class name.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -404,7 +404,7 @@ class Plugin(pulumi.CustomResource):
     @pulumi.getter(name="gatewayName")
     def gateway_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The gateway name.
+        (String) The gateway name.
         """
         return pulumi.get(self, "gateway_name")
 
@@ -422,7 +422,7 @@ class Plugin(pulumi.CustomResource):
     @pulumi.getter(name="pluginClassName")
     def plugin_class_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The filter parameter for the plugin class name.
+        (String) The filter parameter for the plugin class name.
         """
         return pulumi.get(self, "plugin_class_name")
 

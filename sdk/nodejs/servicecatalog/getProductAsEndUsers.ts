@@ -54,7 +54,13 @@ export interface GetProductAsEndUsersArgs {
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: string;
+    /**
+     * The field that is used to sort the queried data.
+     */
     sortBy?: string;
+    /**
+     * The sorting method. Valid values: `Asc`, `Desc`.
+     */
     sortOrder?: string;
 }
 
@@ -67,7 +73,7 @@ export interface GetProductAsEndUsersResult {
      */
     readonly id: string;
     /**
-     * A list of Product As End User IDs.
+     * (List) A list of Product As End User IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
@@ -75,7 +81,7 @@ export interface GetProductAsEndUsersResult {
     readonly sortBy?: string;
     readonly sortOrder?: string;
     /**
-     * A list of Product As End User Entries. Each element contains the following attributes:
+     * A list of Product As End User Entries.
      */
     readonly users: outputs.servicecatalog.GetProductAsEndUsersUser[];
 }
@@ -127,6 +133,12 @@ export interface GetProductAsEndUsersOutputArgs {
      * File name where to save data source results (after running `pulumi preview`).
      */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * The field that is used to sort the queried data.
+     */
     sortBy?: pulumi.Input<string | undefined>;
+    /**
+     * The sorting method. Valid values: `Asc`, `Desc`.
+     */
     sortOrder?: pulumi.Input<string | undefined>;
 }

@@ -32,16 +32,16 @@ class GetUsersUserResult(dict):
                  user_id: _builtins.str,
                  user_type: _builtins.str):
         """
-        :param _builtins.str account_id: Alibaba Cloud account ID.
-        :param _builtins.str account_name: An Alibaba Cloud account, Alibaba Cloud name.
-        :param _builtins.bool admin_user: Whether it is the administrator. Valid values: `true` and `false`.
-        :param _builtins.bool auth_admin_user: Whether this is a permissions administrator. Valid values: `true` and `false`.
-        :param _builtins.str email: The email of the user.
-        :param _builtins.str id: The ID of the User.
-        :param _builtins.str nick_name: The nickname of the user.
-        :param _builtins.str phone: The phone number of the user.
-        :param _builtins.str user_id: The ID of the User.
-        :param _builtins.str user_type: The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+        :param _builtins.str account_id: (String) Alibaba Cloud account ID.
+        :param _builtins.str account_name: (String) An Alibaba Cloud account, Alibaba Cloud name.
+        :param _builtins.bool admin_user: (Bool) Whether it is the administrator. Valid values: `true` and `false`.
+        :param _builtins.bool auth_admin_user: (Bool) Whether this is a permissions administrator. Valid values: `true` and `false`.
+        :param _builtins.str email: (String) The email of the user.
+        :param _builtins.str id: (String) The ID of the User.
+        :param _builtins.str nick_name: (String) The nickname of the user.
+        :param _builtins.str phone: (String) The phone number of the user.
+        :param _builtins.str user_id: (String) The ID of the User.
+        :param _builtins.str user_type: (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "account_name", account_name)
@@ -58,7 +58,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        Alibaba Cloud account ID.
+        (String) Alibaba Cloud account ID.
         """
         return pulumi.get(self, "account_id")
 
@@ -66,7 +66,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        An Alibaba Cloud account, Alibaba Cloud name.
+        (String) An Alibaba Cloud account, Alibaba Cloud name.
         """
         return pulumi.get(self, "account_name")
 
@@ -74,7 +74,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="adminUser")
     def admin_user(self) -> _builtins.bool:
         """
-        Whether it is the administrator. Valid values: `true` and `false`.
+        (Bool) Whether it is the administrator. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "admin_user")
 
@@ -82,7 +82,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="authAdminUser")
     def auth_admin_user(self) -> _builtins.bool:
         """
-        Whether this is a permissions administrator. Valid values: `true` and `false`.
+        (Bool) Whether this is a permissions administrator. Valid values: `true` and `false`.
         """
         return pulumi.get(self, "auth_admin_user")
 
@@ -90,7 +90,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def email(self) -> _builtins.str:
         """
-        The email of the user.
+        (String) The email of the user.
         """
         return pulumi.get(self, "email")
 
@@ -98,7 +98,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the User.
+        (String) The ID of the User.
         """
         return pulumi.get(self, "id")
 
@@ -106,7 +106,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="nickName")
     def nick_name(self) -> _builtins.str:
         """
-        The nickname of the user.
+        (String) The nickname of the user.
         """
         return pulumi.get(self, "nick_name")
 
@@ -114,7 +114,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter
     def phone(self) -> _builtins.str:
         """
-        The phone number of the user.
+        (String) The phone number of the user.
         """
         return pulumi.get(self, "phone")
 
@@ -122,7 +122,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The ID of the User.
+        (String) The ID of the User.
         """
         return pulumi.get(self, "user_id")
 
@@ -130,7 +130,7 @@ class GetUsersUserResult(dict):
     @pulumi.getter(name="userType")
     def user_type(self) -> _builtins.str:
         """
-        The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
+        (String) The members of the organization of the type of role separately. Valid values: `Analyst`, `Developer` and `Visitor`.
         """
         return pulumi.get(self, "user_type")
 

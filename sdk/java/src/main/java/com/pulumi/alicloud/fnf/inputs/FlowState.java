@@ -46,14 +46,14 @@ public final class FlowState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique ID of the flow.
+     * (String) The unique ID of the flow.
      * 
      */
     @Import(name="flowId")
     private @Nullable Output<String> flowId;
 
     /**
-     * @return The unique ID of the flow.
+     * @return (String) The unique ID of the flow.
      * 
      */
     public Optional<Output<String>> flowId() {
@@ -61,14 +61,14 @@ public final class FlowState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the flow was last modified.
+     * (String) The time when the flow was last modified.
      * 
      */
     @Import(name="lastModifiedTime")
     private @Nullable Output<String> lastModifiedTime;
 
     /**
-     * @return The time when the flow was last modified.
+     * @return (String) The time when the flow was last modified.
      * 
      */
     public Optional<Output<String>> lastModifiedTime() {
@@ -193,7 +193,7 @@ public final class FlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param flowId The unique ID of the flow.
+         * @param flowId (String) The unique ID of the flow.
          * 
          * @return builder
          * 
@@ -204,7 +204,7 @@ public final class FlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param flowId The unique ID of the flow.
+         * @param flowId (String) The unique ID of the flow.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class FlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime The time when the flow was last modified.
+         * @param lastModifiedTime (String) The time when the flow was last modified.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class FlowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifiedTime The time when the flow was last modified.
+         * @param lastModifiedTime (String) The time when the flow was last modified.
          * 
          * @return builder
          * 

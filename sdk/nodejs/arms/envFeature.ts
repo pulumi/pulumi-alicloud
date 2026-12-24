@@ -162,11 +162,11 @@ export class EnvFeature extends pulumi.CustomResource {
      */
     declare public readonly featureVersion: pulumi.Output<string>;
     /**
-     * Namespace.
+     * (String) Namespace.
      */
     declare public /*out*/ readonly namespace: pulumi.Output<string>;
     /**
-     * Status.
+     * (String) Status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -227,11 +227,11 @@ export interface EnvFeatureState {
      */
     featureVersion?: pulumi.Input<string | undefined>;
     /**
-     * Namespace.
+     * (String) Namespace.
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * Status.
+     * (String) Status.
      */
     status?: pulumi.Input<string | undefined>;
 }

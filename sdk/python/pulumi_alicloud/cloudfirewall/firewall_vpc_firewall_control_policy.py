@@ -65,10 +65,10 @@ class FirewallVpcFirewallControlPolicyArgs:
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.267.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
         :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
                
-               ->**Note:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
+               > **NOTE:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
         :param pulumi.Input[_builtins.str] dest_port_group: Access control policy in the access traffic of the destination port address book name.
                
-               ->**Note:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
+               > **NOTE:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] domain_resolve_type: The domain name resolution method for the access control policy. Valid values: `FQDN`, `DNS`, `FQDN_AND_DNS`.
         :param pulumi.Input[_builtins.int] end_time: The end time of the policy validity period.
@@ -258,7 +258,7 @@ class FirewallVpcFirewallControlPolicyArgs:
         """
         The destination port in the access control policy.
 
-        ->**Note:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
+        > **NOTE:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
         """
         return pulumi.get(self, "dest_port")
 
@@ -272,7 +272,7 @@ class FirewallVpcFirewallControlPolicyArgs:
         """
         Access control policy in the access traffic of the destination port address book name.
 
-        ->**Note:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
+        > **NOTE:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
         """
         return pulumi.get(self, "dest_port_group")
 
@@ -467,32 +467,32 @@ class _FirewallVpcFirewallControlPolicyState:
         Input properties used for looking up and filtering FirewallVpcFirewallControlPolicy resources.
 
         :param pulumi.Input[_builtins.str] acl_action: The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
-        :param pulumi.Input[_builtins.str] acl_uuid: Access control over VPC firewalls strategy unique identifier.
-        :param pulumi.Input[_builtins.str] application_id: Policy specifies the application ID.
+        :param pulumi.Input[_builtins.str] acl_uuid: (String) Access control over VPC firewalls strategy unique identifier.
+        :param pulumi.Input[_builtins.str] application_id: (String) Policy specifies the application ID.
         :param pulumi.Input[_builtins.str] application_name: The type of the applications that the access control policy supports. Valid values: `FTP`, `HTTP`, `HTTPS`, `MySQL`, `SMTP`, `SMTPS`, `RDP`, `VNC`, `SSH`, `Redis`, `MQTT`, `MongoDB`, `Memcache`, `SSL`, `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The list of application types that the access control policy supports.
                
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.267.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.267.0) The time when the policy was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.267.0) The time when the policy was created.
         :param pulumi.Input[_builtins.str] description: Access control over VPC firewalls description of the strategy information.
         :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
                
-               ->**Note:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
+               > **NOTE:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
         :param pulumi.Input[_builtins.str] dest_port_group: Access control policy in the access traffic of the destination port address book name.
                
-               ->**Note:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_port_group_ports: Port Address Book port list.
+               > **NOTE:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_port_group_ports: (List) Port Address Book port list.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] destination: The destination address in the access control policy. Valid values:
                - If `destination_type` is set to `net`, the value of `destination` must be a CIDR block.
                - If `destination_type` is set to `group`, the value of `destination` must be an address book.
                - If `destination_type` is set to `domain`, the value of `destination` must be a domain name.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_group_cidrs: Destination address book defined in the address list.
-        :param pulumi.Input[_builtins.str] destination_group_type: The destination address book type in the access control policy.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_group_cidrs: (List) Destination address book defined in the address list.
+        :param pulumi.Input[_builtins.str] destination_group_type: (String) The destination address book type in the access control policy.
         :param pulumi.Input[_builtins.str] destination_type: The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`.
         :param pulumi.Input[_builtins.str] domain_resolve_type: The domain name resolution method for the access control policy. Valid values: `FQDN`, `DNS`, `FQDN_AND_DNS`.
         :param pulumi.Input[_builtins.int] end_time: The end time of the policy validity period.
-        :param pulumi.Input[_builtins.int] hit_times: Control strategy of hits per second.
+        :param pulumi.Input[_builtins.int] hit_times: (Int) Control strategy of hits per second.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the member account of the current Alibaba cloud account.
         :param pulumi.Input[_builtins.int] order: The priority of the access control policy. The priority value starts from 1. A smaller priority value indicates a higher priority.
@@ -505,8 +505,8 @@ class _FirewallVpcFirewallControlPolicyState:
         :param pulumi.Input[_builtins.str] repeat_start_time: The recurring start time of the policy validity period.
         :param pulumi.Input[_builtins.str] repeat_type: The recurrence type for the policy validity period. Default value: `Permanent`. Valid values: `Permanent`, `None`, `Daily`, `Weekly`, `Monthly`.
         :param pulumi.Input[_builtins.str] source: Access control over VPC firewalls strategy in the source address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_group_cidrs: SOURCE address of the address list.
-        :param pulumi.Input[_builtins.str] source_group_type: The source address type in the access control policy.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_group_cidrs: (List) SOURCE address of the address list.
+        :param pulumi.Input[_builtins.str] source_group_type: (String) The source address type in the access control policy.
         :param pulumi.Input[_builtins.str] source_type: The type of the source address in the access control policy. Valid values: `net`, `group`.
         :param pulumi.Input[_builtins.int] start_time: The start time of the policy validity period.
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall instance. Valid values:
@@ -596,7 +596,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Access control over VPC firewalls strategy unique identifier.
+        (String) Access control over VPC firewalls strategy unique identifier.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -608,7 +608,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Policy specifies the application ID.
+        (String) Policy specifies the application ID.
         """
         return pulumi.get(self, "application_id")
 
@@ -646,7 +646,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        (Available since v1.267.0) The time when the policy was created.
+        (Int, Available since v1.267.0) The time when the policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -672,7 +672,7 @@ class _FirewallVpcFirewallControlPolicyState:
         """
         The destination port in the access control policy.
 
-        ->**Note:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
+        > **NOTE:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
         """
         return pulumi.get(self, "dest_port")
 
@@ -686,7 +686,7 @@ class _FirewallVpcFirewallControlPolicyState:
         """
         Access control policy in the access traffic of the destination port address book name.
 
-        ->**Note:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
+        > **NOTE:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
         """
         return pulumi.get(self, "dest_port_group")
 
@@ -698,7 +698,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="destPortGroupPorts")
     def dest_port_group_ports(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Port Address Book port list.
+        (List) Port Address Book port list.
         """
         return pulumi.get(self, "dest_port_group_ports")
 
@@ -737,7 +737,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="destinationGroupCidrs")
     def destination_group_cidrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        Destination address book defined in the address list.
+        (List) Destination address book defined in the address list.
         """
         return pulumi.get(self, "destination_group_cidrs")
 
@@ -749,7 +749,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="destinationGroupType")
     def destination_group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The destination address book type in the access control policy.
+        (String) The destination address book type in the access control policy.
         """
         return pulumi.get(self, "destination_group_type")
 
@@ -797,7 +797,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="hitTimes")
     def hit_times(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Control strategy of hits per second.
+        (Int) Control strategy of hits per second.
         """
         return pulumi.get(self, "hit_times")
 
@@ -931,7 +931,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="sourceGroupCidrs")
     def source_group_cidrs(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        SOURCE address of the address list.
+        (List) SOURCE address of the address list.
         """
         return pulumi.get(self, "source_group_cidrs")
 
@@ -943,7 +943,7 @@ class _FirewallVpcFirewallControlPolicyState:
     @pulumi.getter(name="sourceGroupType")
     def source_group_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The source address type in the access control policy.
+        (String) The source address type in the access control policy.
         """
         return pulumi.get(self, "source_group_type")
 
@@ -1030,7 +1030,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.194.0.
 
-        > **NOTE** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
+        > **NOTE:** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
           If you want manged the policy order in parallel **do not** set the `new_order`, instead use `cloudfirewall.VpcFirewallControlPolicyOrder` manage the policy order.
 
         ## Example Usage
@@ -1092,10 +1092,10 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Access control over VPC firewalls description of the strategy information.
         :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
                
-               ->**Note:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
+               > **NOTE:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
         :param pulumi.Input[_builtins.str] dest_port_group: Access control policy in the access traffic of the destination port address book name.
                
-               ->**Note:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
+               > **NOTE:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] destination: The destination address in the access control policy. Valid values:
                - If `destination_type` is set to `net`, the value of `destination` must be a CIDR block.
@@ -1137,7 +1137,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.194.0.
 
-        > **NOTE** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
+        > **NOTE:** Since v1.276.0. Set `new_order = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
           If you want manged the policy order in parallel **do not** set the `new_order`, instead use `cloudfirewall.VpcFirewallControlPolicyOrder` manage the policy order.
 
         ## Example Usage
@@ -1337,32 +1337,32 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] acl_action: The action that Cloud Firewall performs on the traffic. Valid values: `accept`, `drop`, `log`.
-        :param pulumi.Input[_builtins.str] acl_uuid: Access control over VPC firewalls strategy unique identifier.
-        :param pulumi.Input[_builtins.str] application_id: Policy specifies the application ID.
+        :param pulumi.Input[_builtins.str] acl_uuid: (String) Access control over VPC firewalls strategy unique identifier.
+        :param pulumi.Input[_builtins.str] application_id: (String) Policy specifies the application ID.
         :param pulumi.Input[_builtins.str] application_name: The type of the applications that the access control policy supports. Valid values: `FTP`, `HTTP`, `HTTPS`, `MySQL`, `SMTP`, `SMTPS`, `RDP`, `VNC`, `SSH`, `Redis`, `MQTT`, `MongoDB`, `Memcache`, `SSL`, `ANY`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] application_name_lists: The list of application types that the access control policy supports.
                
                > **NOTE:** If `proto` is set to `TCP`, you can set `application_name_list` to any valid value. If `proto` is set to `UDP`, `ICMP`, or `ANY`, you can only set `application_name_list` to `["ANY"]`. From version 1.267.0, You must specify at least one of the `application_name_list` and `application_name`. If you specify both `application_name_list` and `application_name`, only the `application_name_list` takes effect.
-        :param pulumi.Input[_builtins.int] create_time: (Available since v1.267.0) The time when the policy was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int, Available since v1.267.0) The time when the policy was created.
         :param pulumi.Input[_builtins.str] description: Access control over VPC firewalls description of the strategy information.
         :param pulumi.Input[_builtins.str] dest_port: The destination port in the access control policy.
                
-               ->**Note:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
+               > **NOTE:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
         :param pulumi.Input[_builtins.str] dest_port_group: Access control policy in the access traffic of the destination port address book name.
                
-               ->**Note:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_port_group_ports: Port Address Book port list.
+               > **NOTE:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] dest_port_group_ports: (List) Port Address Book port list.
         :param pulumi.Input[_builtins.str] dest_port_type: The type of the destination port in the access control policy. Valid values: `port`, `group`.
         :param pulumi.Input[_builtins.str] destination: The destination address in the access control policy. Valid values:
                - If `destination_type` is set to `net`, the value of `destination` must be a CIDR block.
                - If `destination_type` is set to `group`, the value of `destination` must be an address book.
                - If `destination_type` is set to `domain`, the value of `destination` must be a domain name.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_group_cidrs: Destination address book defined in the address list.
-        :param pulumi.Input[_builtins.str] destination_group_type: The destination address book type in the access control policy.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] destination_group_cidrs: (List) Destination address book defined in the address list.
+        :param pulumi.Input[_builtins.str] destination_group_type: (String) The destination address book type in the access control policy.
         :param pulumi.Input[_builtins.str] destination_type: The type of the destination address in the access control policy. Valid values: `net`, `group`, `domain`.
         :param pulumi.Input[_builtins.str] domain_resolve_type: The domain name resolution method for the access control policy. Valid values: `FQDN`, `DNS`, `FQDN_AND_DNS`.
         :param pulumi.Input[_builtins.int] end_time: The end time of the policy validity period.
-        :param pulumi.Input[_builtins.int] hit_times: Control strategy of hits per second.
+        :param pulumi.Input[_builtins.int] hit_times: (Int) Control strategy of hits per second.
         :param pulumi.Input[_builtins.str] lang: The language of the content within the request and response. Valid values: `zh`, `en`.
         :param pulumi.Input[_builtins.str] member_uid: The UID of the member account of the current Alibaba cloud account.
         :param pulumi.Input[_builtins.int] order: The priority of the access control policy. The priority value starts from 1. A smaller priority value indicates a higher priority.
@@ -1375,8 +1375,8 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] repeat_start_time: The recurring start time of the policy validity period.
         :param pulumi.Input[_builtins.str] repeat_type: The recurrence type for the policy validity period. Default value: `Permanent`. Valid values: `Permanent`, `None`, `Daily`, `Weekly`, `Monthly`.
         :param pulumi.Input[_builtins.str] source: Access control over VPC firewalls strategy in the source address.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_group_cidrs: SOURCE address of the address list.
-        :param pulumi.Input[_builtins.str] source_group_type: The source address type in the access control policy.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] source_group_cidrs: (List) SOURCE address of the address list.
+        :param pulumi.Input[_builtins.str] source_group_type: (String) The source address type in the access control policy.
         :param pulumi.Input[_builtins.str] source_type: The type of the source address in the access control policy. Valid values: `net`, `group`.
         :param pulumi.Input[_builtins.int] start_time: The start time of the policy validity period.
         :param pulumi.Input[_builtins.str] vpc_firewall_id: The ID of the VPC firewall instance. Valid values:
@@ -1506,7 +1506,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="aclUuid")
     def acl_uuid(self) -> pulumi.Output[_builtins.str]:
         """
-        Access control over VPC firewalls strategy unique identifier.
+        (String) Access control over VPC firewalls strategy unique identifier.
         """
         return pulumi.get(self, "acl_uuid")
 
@@ -1514,7 +1514,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Policy specifies the application ID.
+        (String) Policy specifies the application ID.
         """
         return pulumi.get(self, "application_id")
 
@@ -1540,7 +1540,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        (Available since v1.267.0) The time when the policy was created.
+        (Int, Available since v1.267.0) The time when the policy was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -1558,7 +1558,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
         """
         The destination port in the access control policy.
 
-        ->**Note:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
+        > **NOTE:** If `dest_port_type` is set to `port`, `dest_port` is mandatory.
         """
         return pulumi.get(self, "dest_port")
 
@@ -1568,7 +1568,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
         """
         Access control policy in the access traffic of the destination port address book name.
 
-        ->**Note:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
+        > **NOTE:** If `dest_port_type` is set to `group`, `dest_port_group` is mandatory.
         """
         return pulumi.get(self, "dest_port_group")
 
@@ -1576,7 +1576,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="destPortGroupPorts")
     def dest_port_group_ports(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Port Address Book port list.
+        (List) Port Address Book port list.
         """
         return pulumi.get(self, "dest_port_group_ports")
 
@@ -1603,7 +1603,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="destinationGroupCidrs")
     def destination_group_cidrs(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        Destination address book defined in the address list.
+        (List) Destination address book defined in the address list.
         """
         return pulumi.get(self, "destination_group_cidrs")
 
@@ -1611,7 +1611,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="destinationGroupType")
     def destination_group_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The destination address book type in the access control policy.
+        (String) The destination address book type in the access control policy.
         """
         return pulumi.get(self, "destination_group_type")
 
@@ -1643,7 +1643,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="hitTimes")
     def hit_times(self) -> pulumi.Output[_builtins.int]:
         """
-        Control strategy of hits per second.
+        (Int) Control strategy of hits per second.
         """
         return pulumi.get(self, "hit_times")
 
@@ -1733,7 +1733,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="sourceGroupCidrs")
     def source_group_cidrs(self) -> pulumi.Output[Sequence[_builtins.str]]:
         """
-        SOURCE address of the address list.
+        (List) SOURCE address of the address list.
         """
         return pulumi.get(self, "source_group_cidrs")
 
@@ -1741,7 +1741,7 @@ class FirewallVpcFirewallControlPolicy(pulumi.CustomResource):
     @pulumi.getter(name="sourceGroupType")
     def source_group_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The source address type in the access control policy.
+        (String) The source address type in the access control policy.
         """
         return pulumi.get(self, "source_group_type")
 

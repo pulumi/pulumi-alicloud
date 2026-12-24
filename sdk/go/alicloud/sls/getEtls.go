@@ -122,17 +122,17 @@ type GetEtlsArgs struct {
 
 // A collection of values returned by getEtls.
 type GetEtlsResult struct {
-	// A list of Etl Entries. Each element contains the following attributes:
+	// A list of Etl Entries.
 	Etls []GetEtlsEtl `pulumi:"etls"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Etl IDs.
+	// (List) A list of Etl IDs.
 	Ids []string `pulumi:"ids"`
-	// Destination Logstore Name.
+	// (String) Destination Logstore Name.
 	Logstore   string  `pulumi:"logstore"`
 	Offset     *int    `pulumi:"offset"`
 	OutputFile *string `pulumi:"outputFile"`
-	// Target Project name.
+	// (String) Target Project name.
 	Project string `pulumi:"project"`
 	Size    *int   `pulumi:"size"`
 }
@@ -177,7 +177,7 @@ func (o GetEtlsResultOutput) ToGetEtlsResultOutputWithContext(ctx context.Contex
 	return o
 }
 
-// A list of Etl Entries. Each element contains the following attributes:
+// A list of Etl Entries.
 func (o GetEtlsResultOutput) Etls() GetEtlsEtlArrayOutput {
 	return o.ApplyT(func(v GetEtlsResult) []GetEtlsEtl { return v.Etls }).(GetEtlsEtlArrayOutput)
 }
@@ -187,12 +187,12 @@ func (o GetEtlsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Etl IDs.
+// (List) A list of Etl IDs.
 func (o GetEtlsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEtlsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Destination Logstore Name.
+// (String) Destination Logstore Name.
 func (o GetEtlsResultOutput) Logstore() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsResult) string { return v.Logstore }).(pulumi.StringOutput)
 }
@@ -205,7 +205,7 @@ func (o GetEtlsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEtlsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Target Project name.
+// (String) Target Project name.
 func (o GetEtlsResultOutput) Project() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEtlsResult) string { return v.Project }).(pulumi.StringOutput)
 }

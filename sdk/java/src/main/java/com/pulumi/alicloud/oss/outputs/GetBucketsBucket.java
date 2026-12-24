@@ -20,82 +20,82 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketsBucket {
     /**
-     * @return Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+     * @return (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
      * 
      */
     private String acl;
     /**
-     * @return A list of CORS rule configurations. Each element contains the following attributes:
+     * @return A list of CORS rule configurations.
      * 
      */
     private List<GetBucketsBucketCorsRule> corsRules;
     /**
-     * @return Bucket creation date.
+     * @return (String) Bucket creation date.
      * 
      */
     private String creationDate;
     /**
-     * @return Internet domain name for accessing the bucket from outside.
+     * @return (String) Internet domain name for accessing the bucket from outside.
      * 
      */
     private String extranetEndpoint;
     /**
-     * @return Intranet domain name for accessing the bucket from an ECS instance in the same region.
+     * @return (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
      * 
      */
     private String intranetEndpoint;
     /**
-     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
      * 
      */
     private List<GetBucketsBucketLifecycleRule> lifecycleRules;
     /**
-     * @return Region of the data center where the bucket is located.
+     * @return (String) Region of the data center where the bucket is located.
      * 
      */
     private String location;
     /**
-     * @return A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used for storing access log information.
      * 
      */
-    private GetBucketsBucketLogging logging;
+    private List<GetBucketsBucketLogging> loggings;
     /**
-     * @return Bucket name.
+     * @return (String) Bucket name.
      * 
      */
     private String name;
     /**
-     * @return Bucket owner.
+     * @return (String) Bucket owner.
      * 
      */
     private String owner;
     /**
-     * @return The policies configured for a specified bucket.
+     * @return (String) The policies configured for a specified bucket.
      * 
      */
     private String policy;
     /**
-     * @return Redundancy type. Possible values: `LRS`, and `ZRS`.
+     * @return (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
      * 
      */
     private String redundancyType;
     /**
-     * @return A list of one element containing referer configuration. It contains the following attributes:
+     * @return A list of one element containing referer configuration.
      * 
      */
-    private GetBucketsBucketRefererConfig refererConfig;
+    private List<GetBucketsBucketRefererConfig> refererConfigs;
     /**
-     * @return A configuration of default encryption for a bucket. It contains the following attributes:
+     * @return A configuration of default encryption for a bucket.
      * 
      */
-    private GetBucketsBucketServerSideEncryptionRule serverSideEncryptionRule;
+    private List<GetBucketsBucketServerSideEncryptionRule> serverSideEncryptionRules;
     /**
-     * @return Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+     * @return (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
      * 
      */
     private String storageClass;
     /**
-     * @return A mapping of tags.
+     * @return (Map) A mapping of tags.
      * 
      */
     private Map<String,String> tags;
@@ -103,121 +103,121 @@ public final class GetBucketsBucket {
      * @return If present , the versioning state has been set on the bucket. It contains the following attribute.
      * 
      */
-    private GetBucketsBucketVersioning versioning;
+    private List<GetBucketsBucketVersioning> versionings;
     /**
-     * @return A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used when the bucket is used as a website.
      * 
      */
-    private GetBucketsBucketWebsite website;
+    private List<GetBucketsBucketWebsite> websites;
 
     private GetBucketsBucket() {}
     /**
-     * @return Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+     * @return (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
      * 
      */
     public String acl() {
         return this.acl;
     }
     /**
-     * @return A list of CORS rule configurations. Each element contains the following attributes:
+     * @return A list of CORS rule configurations.
      * 
      */
     public List<GetBucketsBucketCorsRule> corsRules() {
         return this.corsRules;
     }
     /**
-     * @return Bucket creation date.
+     * @return (String) Bucket creation date.
      * 
      */
     public String creationDate() {
         return this.creationDate;
     }
     /**
-     * @return Internet domain name for accessing the bucket from outside.
+     * @return (String) Internet domain name for accessing the bucket from outside.
      * 
      */
     public String extranetEndpoint() {
         return this.extranetEndpoint;
     }
     /**
-     * @return Intranet domain name for accessing the bucket from an ECS instance in the same region.
+     * @return (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
      * 
      */
     public String intranetEndpoint() {
         return this.intranetEndpoint;
     }
     /**
-     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+     * @return A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
      * 
      */
     public List<GetBucketsBucketLifecycleRule> lifecycleRules() {
         return this.lifecycleRules;
     }
     /**
-     * @return Region of the data center where the bucket is located.
+     * @return (String) Region of the data center where the bucket is located.
      * 
      */
     public String location() {
         return this.location;
     }
     /**
-     * @return A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used for storing access log information.
      * 
      */
-    public GetBucketsBucketLogging logging() {
-        return this.logging;
+    public List<GetBucketsBucketLogging> loggings() {
+        return this.loggings;
     }
     /**
-     * @return Bucket name.
+     * @return (String) Bucket name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Bucket owner.
+     * @return (String) Bucket owner.
      * 
      */
     public String owner() {
         return this.owner;
     }
     /**
-     * @return The policies configured for a specified bucket.
+     * @return (String) The policies configured for a specified bucket.
      * 
      */
     public String policy() {
         return this.policy;
     }
     /**
-     * @return Redundancy type. Possible values: `LRS`, and `ZRS`.
+     * @return (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
      * 
      */
     public String redundancyType() {
         return this.redundancyType;
     }
     /**
-     * @return A list of one element containing referer configuration. It contains the following attributes:
+     * @return A list of one element containing referer configuration.
      * 
      */
-    public GetBucketsBucketRefererConfig refererConfig() {
-        return this.refererConfig;
+    public List<GetBucketsBucketRefererConfig> refererConfigs() {
+        return this.refererConfigs;
     }
     /**
-     * @return A configuration of default encryption for a bucket. It contains the following attributes:
+     * @return A configuration of default encryption for a bucket.
      * 
      */
-    public GetBucketsBucketServerSideEncryptionRule serverSideEncryptionRule() {
-        return this.serverSideEncryptionRule;
+    public List<GetBucketsBucketServerSideEncryptionRule> serverSideEncryptionRules() {
+        return this.serverSideEncryptionRules;
     }
     /**
-     * @return Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+     * @return (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
      * 
      */
     public String storageClass() {
         return this.storageClass;
     }
     /**
-     * @return A mapping of tags.
+     * @return (Map) A mapping of tags.
      * 
      */
     public Map<String,String> tags() {
@@ -227,15 +227,15 @@ public final class GetBucketsBucket {
      * @return If present , the versioning state has been set on the bucket. It contains the following attribute.
      * 
      */
-    public GetBucketsBucketVersioning versioning() {
-        return this.versioning;
+    public List<GetBucketsBucketVersioning> versionings() {
+        return this.versionings;
     }
     /**
-     * @return A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+     * @return A list of one element containing configuration parameters used when the bucket is used as a website.
      * 
      */
-    public GetBucketsBucketWebsite website() {
-        return this.website;
+    public List<GetBucketsBucketWebsite> websites() {
+        return this.websites;
     }
 
     public static Builder builder() {
@@ -254,17 +254,17 @@ public final class GetBucketsBucket {
         private String intranetEndpoint;
         private List<GetBucketsBucketLifecycleRule> lifecycleRules;
         private String location;
-        private GetBucketsBucketLogging logging;
+        private List<GetBucketsBucketLogging> loggings;
         private String name;
         private String owner;
         private String policy;
         private String redundancyType;
-        private GetBucketsBucketRefererConfig refererConfig;
-        private GetBucketsBucketServerSideEncryptionRule serverSideEncryptionRule;
+        private List<GetBucketsBucketRefererConfig> refererConfigs;
+        private List<GetBucketsBucketServerSideEncryptionRule> serverSideEncryptionRules;
         private String storageClass;
         private Map<String,String> tags;
-        private GetBucketsBucketVersioning versioning;
-        private GetBucketsBucketWebsite website;
+        private List<GetBucketsBucketVersioning> versionings;
+        private List<GetBucketsBucketWebsite> websites;
         public Builder() {}
         public Builder(GetBucketsBucket defaults) {
     	      Objects.requireNonNull(defaults);
@@ -275,17 +275,17 @@ public final class GetBucketsBucket {
     	      this.intranetEndpoint = defaults.intranetEndpoint;
     	      this.lifecycleRules = defaults.lifecycleRules;
     	      this.location = defaults.location;
-    	      this.logging = defaults.logging;
+    	      this.loggings = defaults.loggings;
     	      this.name = defaults.name;
     	      this.owner = defaults.owner;
     	      this.policy = defaults.policy;
     	      this.redundancyType = defaults.redundancyType;
-    	      this.refererConfig = defaults.refererConfig;
-    	      this.serverSideEncryptionRule = defaults.serverSideEncryptionRule;
+    	      this.refererConfigs = defaults.refererConfigs;
+    	      this.serverSideEncryptionRules = defaults.serverSideEncryptionRules;
     	      this.storageClass = defaults.storageClass;
     	      this.tags = defaults.tags;
-    	      this.versioning = defaults.versioning;
-    	      this.website = defaults.website;
+    	      this.versionings = defaults.versionings;
+    	      this.websites = defaults.websites;
         }
 
         @CustomType.Setter
@@ -351,12 +351,15 @@ public final class GetBucketsBucket {
             return this;
         }
         @CustomType.Setter
-        public Builder logging(GetBucketsBucketLogging logging) {
-            if (logging == null) {
-              throw new MissingRequiredPropertyException("GetBucketsBucket", "logging");
+        public Builder loggings(List<GetBucketsBucketLogging> loggings) {
+            if (loggings == null) {
+              throw new MissingRequiredPropertyException("GetBucketsBucket", "loggings");
             }
-            this.logging = logging;
+            this.loggings = loggings;
             return this;
+        }
+        public Builder loggings(GetBucketsBucketLogging... loggings) {
+            return loggings(List.of(loggings));
         }
         @CustomType.Setter
         public Builder name(String name) {
@@ -391,20 +394,26 @@ public final class GetBucketsBucket {
             return this;
         }
         @CustomType.Setter
-        public Builder refererConfig(GetBucketsBucketRefererConfig refererConfig) {
-            if (refererConfig == null) {
-              throw new MissingRequiredPropertyException("GetBucketsBucket", "refererConfig");
+        public Builder refererConfigs(List<GetBucketsBucketRefererConfig> refererConfigs) {
+            if (refererConfigs == null) {
+              throw new MissingRequiredPropertyException("GetBucketsBucket", "refererConfigs");
             }
-            this.refererConfig = refererConfig;
+            this.refererConfigs = refererConfigs;
             return this;
         }
+        public Builder refererConfigs(GetBucketsBucketRefererConfig... refererConfigs) {
+            return refererConfigs(List.of(refererConfigs));
+        }
         @CustomType.Setter
-        public Builder serverSideEncryptionRule(GetBucketsBucketServerSideEncryptionRule serverSideEncryptionRule) {
-            if (serverSideEncryptionRule == null) {
-              throw new MissingRequiredPropertyException("GetBucketsBucket", "serverSideEncryptionRule");
+        public Builder serverSideEncryptionRules(List<GetBucketsBucketServerSideEncryptionRule> serverSideEncryptionRules) {
+            if (serverSideEncryptionRules == null) {
+              throw new MissingRequiredPropertyException("GetBucketsBucket", "serverSideEncryptionRules");
             }
-            this.serverSideEncryptionRule = serverSideEncryptionRule;
+            this.serverSideEncryptionRules = serverSideEncryptionRules;
             return this;
+        }
+        public Builder serverSideEncryptionRules(GetBucketsBucketServerSideEncryptionRule... serverSideEncryptionRules) {
+            return serverSideEncryptionRules(List.of(serverSideEncryptionRules));
         }
         @CustomType.Setter
         public Builder storageClass(String storageClass) {
@@ -423,20 +432,26 @@ public final class GetBucketsBucket {
             return this;
         }
         @CustomType.Setter
-        public Builder versioning(GetBucketsBucketVersioning versioning) {
-            if (versioning == null) {
-              throw new MissingRequiredPropertyException("GetBucketsBucket", "versioning");
+        public Builder versionings(List<GetBucketsBucketVersioning> versionings) {
+            if (versionings == null) {
+              throw new MissingRequiredPropertyException("GetBucketsBucket", "versionings");
             }
-            this.versioning = versioning;
+            this.versionings = versionings;
             return this;
         }
+        public Builder versionings(GetBucketsBucketVersioning... versionings) {
+            return versionings(List.of(versionings));
+        }
         @CustomType.Setter
-        public Builder website(GetBucketsBucketWebsite website) {
-            if (website == null) {
-              throw new MissingRequiredPropertyException("GetBucketsBucket", "website");
+        public Builder websites(List<GetBucketsBucketWebsite> websites) {
+            if (websites == null) {
+              throw new MissingRequiredPropertyException("GetBucketsBucket", "websites");
             }
-            this.website = website;
+            this.websites = websites;
             return this;
+        }
+        public Builder websites(GetBucketsBucketWebsite... websites) {
+            return websites(List.of(websites));
         }
         public GetBucketsBucket build() {
             final var _resultValue = new GetBucketsBucket();
@@ -447,17 +462,17 @@ public final class GetBucketsBucket {
             _resultValue.intranetEndpoint = intranetEndpoint;
             _resultValue.lifecycleRules = lifecycleRules;
             _resultValue.location = location;
-            _resultValue.logging = logging;
+            _resultValue.loggings = loggings;
             _resultValue.name = name;
             _resultValue.owner = owner;
             _resultValue.policy = policy;
             _resultValue.redundancyType = redundancyType;
-            _resultValue.refererConfig = refererConfig;
-            _resultValue.serverSideEncryptionRule = serverSideEncryptionRule;
+            _resultValue.refererConfigs = refererConfigs;
+            _resultValue.serverSideEncryptionRules = serverSideEncryptionRules;
             _resultValue.storageClass = storageClass;
             _resultValue.tags = tags;
-            _resultValue.versioning = versioning;
-            _resultValue.website = website;
+            _resultValue.versionings = versionings;
+            _resultValue.websites = websites;
             return _resultValue;
         }
     }

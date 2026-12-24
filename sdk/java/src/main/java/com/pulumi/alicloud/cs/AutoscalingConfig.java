@@ -30,6 +30,10 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** From version 1.256.0, support for setting the priority of scaling groups by parameter `priorities`.
  * 
+ * &gt; **NOTE:** Import reads the `cluster-autoscaler` configuration of the cluster. After importing, also declare `clusterId` in your configuration: it is `ForceNew`, and an omitted `clusterId` would plan a replacement. If you use a different `scalerType` or configure `priorities`, declare them again as well.
+ * 
+ * &gt; **NOTE:** Removing `skipNodesWithSystemPods`, `skipNodesWithLocalStorage`, `daemonsetEvictionForNodes`, `recycleNodeDeletionEnabled` or `scaleUpFromZero` from the configuration makes the provider stop sending that argument; the provider does not send the server default instead. Removing an argument whose cluster value is `true` is not supported: the plan uses the zero value and the configuration does not converge. Set the argument to `false` explicitly instead of removing it.
+ * 
  * ## Example Usage
  * 
  * If you do not have an existing cluster, you need to create an ACK cluster through alicloud.cs.ManagedKubernetes first, and then configure automatic scaling.
@@ -178,6 +182,14 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
+ * ## Import
+ * 
+ * The auto scaling configuration of an ACK cluster can be imported using the cluster ID, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:cs/autoscalingConfig:AutoscalingConfig example &lt;cluster_id&gt;
+ * ```
+ * 
  */
 @ResourceType(type="alicloud:cs/autoscalingConfig:AutoscalingConfig")
 public class AutoscalingConfig extends com.pulumi.resources.CustomResource {
@@ -224,14 +236,14 @@ public class AutoscalingConfig extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.daemonsetEvictionForNodes);
     }
     /**
-     * The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+     * The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
      * 
      */
     @Export(name="expander", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> expander;
 
     /**
-     * @return The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl)
+     * @return The policy for selecting which node pool to scale. Valid values: `least-waste`, `random`, `priority`. For scaler type `goatscaler`, only the `least-waste` expander is currently supported. For more information on these policies, see [Configure auto scaling](https://www.alibabacloud.com/help/en/container-service-for-kubernetes/latest/auto-scaling-of-nodes#section-3bg-2ko-inl) Default Value: `least-waste`.
      * 
      */
     public Output<Optional<String>> expander() {

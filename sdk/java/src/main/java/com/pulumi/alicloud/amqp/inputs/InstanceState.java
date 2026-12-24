@@ -50,14 +50,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The time when the order was created. Unix timestamp, to millisecond level.
+     * (String) The time when the order was created. Unix timestamp, to millisecond level.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the order was created. Unix timestamp, to millisecond level.
+     * @return (String) The time when the order was created. Unix timestamp, to millisecond level.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -119,11 +119,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Instance type. Valid values:
-     * - professional: professional Edition
-     * - enterprise: enterprise Edition
-     * - vip: Platinum Edition.
-     * - serverless: Serverless Edition.
-     * &gt; **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = &#34;PayAsYouGo&#34;` and choose `serverlessChargeType = &#34;onDemand&#34;` or `serverlessChargeType = &#34;provisioned&#34;`.
      * 
      */
     @Import(name="instanceType")
@@ -131,11 +126,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Instance type. Valid values:
-     * - professional: professional Edition
-     * - enterprise: enterprise Edition
-     * - vip: Platinum Edition.
-     * - serverless: Serverless Edition.
-     * &gt; **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = &#34;PayAsYouGo&#34;` and choose `serverlessChargeType = &#34;onDemand&#34;` or `serverlessChargeType = &#34;provisioned&#34;`.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -219,8 +209,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-     * - Upgrade: Upgrade
-     * - Downgrade: Downgrading.
+     * - `Upgrade`: Upgrade
+     * - `Downgrade`: Downgrading.
      * 
      */
     @Import(name="modifyType")
@@ -228,8 +218,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-     * - Upgrade: Upgrade
-     * - Downgrade: Downgrading.
+     * - `Upgrade`: Upgrade
+     * - `Downgrade`: Downgrading.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -238,8 +228,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The Payment type. Valid value:
-     * - Subscription: Pre-paid.
-     * - PayAsYouGo: Post-paid, and for serverless Edition.
+     * - `Subscription`: Pre-paid.
+     * - `PayAsYouGo`: Post-paid, and for serverless Edition.
      * 
      */
     @Import(name="paymentType")
@@ -247,8 +237,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The Payment type. Valid value:
-     * - Subscription: Pre-paid.
-     * - PayAsYouGo: Post-paid, and for serverless Edition.
+     * - `Subscription`: Pre-paid.
+     * - `PayAsYouGo`: Post-paid, and for serverless Edition.
      * 
      */
     public Optional<Output<String>> paymentType() {
@@ -271,14 +261,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Prepaid cycle units. Value: Month, Year.
+     * Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
      * 
      */
     @Import(name="periodCycle")
     private @Nullable Output<String> periodCycle;
 
     /**
-     * @return Prepaid cycle units. Value: Month, Year.
+     * @return Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
      * 
      */
     public Optional<Output<String>> periodCycle() {
@@ -331,14 +321,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+     * Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
      * 
      */
     @Import(name="renewalDurationUnit")
     private @Nullable Output<String> renewalDurationUnit;
 
     /**
-     * @return Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+     * @return Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
      * 
      */
     public Optional<Output<String>> renewalDurationUnit() {
@@ -346,14 +336,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+     * The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
      * 
      */
     @Import(name="renewalStatus")
     private @Nullable Output<String> renewalStatus;
 
     /**
-     * @return The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+     * @return The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
      * 
      */
     public Optional<Output<String>> renewalStatus() {
@@ -361,14 +351,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+     * The ID of the security group.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `securityGroupId` is required.
      * 
      */
     @Import(name="securityGroupId")
     private @Nullable Output<String> securityGroupId;
 
     /**
-     * @return The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+     * @return The ID of the security group.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `securityGroupId` is required.
      * 
      */
     public Optional<Output<String>> securityGroupId() {
@@ -406,14 +400,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -496,14 +490,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+     * The ID of the VPC.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vpcId` is required.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+     * @return The ID of the VPC.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vpcId` is required.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -511,14 +509,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+     * The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vswitchIds` is required.
      * 
      */
     @Import(name="vswitchIds")
     private @Nullable Output<List<String>> vswitchIds;
 
     /**
-     * @return The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+     * @return The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+     * 
+     * &gt; **NOTE:** From version 1.274.0, `vswitchIds` is required.
      * 
      */
     public Optional<Output<List<String>>> vswitchIds() {
@@ -623,7 +625,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the order was created. Unix timestamp, to millisecond level.
+         * @param createTime (String) The time when the order was created. Unix timestamp, to millisecond level.
          * 
          * @return builder
          * 
@@ -634,7 +636,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The time when the order was created. Unix timestamp, to millisecond level.
+         * @param createTime (String) The time when the order was created. Unix timestamp, to millisecond level.
          * 
          * @return builder
          * 
@@ -716,11 +718,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param instanceType Instance type. Valid values:
-         * - professional: professional Edition
-         * - enterprise: enterprise Edition
-         * - vip: Platinum Edition.
-         * - serverless: Serverless Edition.
-         * &gt; **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = &#34;PayAsYouGo&#34;` and choose `serverlessChargeType = &#34;onDemand&#34;` or `serverlessChargeType = &#34;provisioned&#34;`.
          * 
          * @return builder
          * 
@@ -732,11 +729,6 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param instanceType Instance type. Valid values:
-         * - professional: professional Edition
-         * - enterprise: enterprise Edition
-         * - vip: Platinum Edition.
-         * - serverless: Serverless Edition.
-         * &gt; **NOTE:** Do not set `instanceType` when creating a serverless instance. Set `paymentType = &#34;PayAsYouGo&#34;` and choose `serverlessChargeType = &#34;onDemand&#34;` or `serverlessChargeType = &#34;provisioned&#34;`.
          * 
          * @return builder
          * 
@@ -852,8 +844,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param modifyType This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-         * - Upgrade: Upgrade
-         * - Downgrade: Downgrading.
+         * - `Upgrade`: Upgrade
+         * - `Downgrade`: Downgrading.
          * 
          * @return builder
          * 
@@ -865,8 +857,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param modifyType This parameter must be provided while you change the instance specification. Type of instance lifting and lowering:
-         * - Upgrade: Upgrade
-         * - Downgrade: Downgrading.
+         * - `Upgrade`: Upgrade
+         * - `Downgrade`: Downgrading.
          * 
          * @return builder
          * 
@@ -877,8 +869,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType The Payment type. Valid value:
-         * - Subscription: Pre-paid.
-         * - PayAsYouGo: Post-paid, and for serverless Edition.
+         * - `Subscription`: Pre-paid.
+         * - `PayAsYouGo`: Post-paid, and for serverless Edition.
          * 
          * @return builder
          * 
@@ -890,8 +882,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType The Payment type. Valid value:
-         * - Subscription: Pre-paid.
-         * - PayAsYouGo: Post-paid, and for serverless Edition.
+         * - `Subscription`: Pre-paid.
+         * - `PayAsYouGo`: Post-paid, and for serverless Edition.
          * 
          * @return builder
          * 
@@ -922,7 +914,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodCycle Prepaid cycle units. Value: Month, Year.
+         * @param periodCycle Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 
@@ -933,7 +925,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param periodCycle Prepaid cycle units. Value: Month, Year.
+         * @param periodCycle Prepaid cycle units. Value: Month, Year. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 
@@ -1006,7 +998,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDurationUnit Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+         * @param renewalDurationUnit Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 
@@ -1017,7 +1009,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDurationUnit Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years.
+         * @param renewalDurationUnit Auto-Renewal Cycle Unit Values Include: Month: Month. Year: Years. Valid values: `Month`, `Year`.
          * 
          * @return builder
          * 
@@ -1027,7 +1019,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalStatus The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+         * @param renewalStatus The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
          * 
          * @return builder
          * 
@@ -1038,7 +1030,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalStatus The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal.
+         * @param renewalStatus The renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. NotRenewal: no renewal. Valid values: `AutoRenewal`, `ManualRenewal`, `NotRenewal`.
          * 
          * @return builder
          * 
@@ -1048,7 +1040,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityGroupId The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+         * @param securityGroupId The ID of the security group.
+         * 
+         * &gt; **NOTE:** From version 1.274.0, `securityGroupId` is required.
          * 
          * @return builder
          * 
@@ -1059,7 +1053,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityGroupId The ID of the security group. **NOTE:** From version 1.274.0, `securityGroupId` is required.
+         * @param securityGroupId The ID of the security group.
+         * 
+         * &gt; **NOTE:** From version 1.274.0, `securityGroupId` is required.
          * 
          * @return builder
          * 
@@ -1111,7 +1107,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -1122,7 +1118,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -1237,7 +1233,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+         * @param vpcId The ID of the VPC.
+         * 
+         * &gt; **NOTE:** From version 1.274.0, `vpcId` is required.
          * 
          * @return builder
          * 
@@ -1248,7 +1246,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The ID of the VPC. **NOTE:** From version 1.274.0, `vpcId` is required.
+         * @param vpcId The ID of the VPC.
+         * 
+         * &gt; **NOTE:** From version 1.274.0, `vpcId` is required.
          * 
          * @return builder
          * 
@@ -1258,7 +1258,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchIds The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+         * @param vswitchIds The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+         * 
+         * &gt; **NOTE:** From version 1.274.0, `vswitchIds` is required.
          * 
          * @return builder
          * 
@@ -1269,7 +1271,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchIds The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+         * @param vswitchIds The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+         * 
+         * &gt; **NOTE:** From version 1.274.0, `vswitchIds` is required.
          * 
          * @return builder
          * 
@@ -1279,7 +1283,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchIds The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values. **NOTE:** From version 1.274.0, `vswitchIds` is required.
+         * @param vswitchIds The IDs of the vSwitches with which the instance is associated. `vswitchIds` only supports setting two values.
+         * 
+         * &gt; **NOTE:** From version 1.274.0, `vswitchIds` is required.
          * 
          * @return builder
          * 

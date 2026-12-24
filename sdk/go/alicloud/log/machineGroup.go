@@ -16,6 +16,8 @@ import (
 //
 //	[Refer to details](https://www.alibabacloud.com/help/doc-detail/28966.htm)
 //
+// > **NOTE:** Available since v1.9.5.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -85,7 +87,7 @@ type MachineGroup struct {
 
 	// The specific machine identification, which can be an IP address or user-defined identity.
 	IdentifyLists pulumi.StringArrayOutput `pulumi:"identifyLists"`
-	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
 	IdentifyType pulumi.StringPtrOutput `pulumi:"identifyType"`
 	// The machine group name, which is unique in the same project.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -133,7 +135,7 @@ func GetMachineGroup(ctx *pulumi.Context,
 type machineGroupState struct {
 	// The specific machine identification, which can be an IP address or user-defined identity.
 	IdentifyLists []string `pulumi:"identifyLists"`
-	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
 	IdentifyType *string `pulumi:"identifyType"`
 	// The machine group name, which is unique in the same project.
 	Name *string `pulumi:"name"`
@@ -146,7 +148,7 @@ type machineGroupState struct {
 type MachineGroupState struct {
 	// The specific machine identification, which can be an IP address or user-defined identity.
 	IdentifyLists pulumi.StringArrayInput
-	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
 	IdentifyType pulumi.StringPtrInput
 	// The machine group name, which is unique in the same project.
 	Name pulumi.StringPtrInput
@@ -169,7 +171,7 @@ func MachineGroupExists(ctx *pulumi.Context,
 type machineGroupArgs struct {
 	// The specific machine identification, which can be an IP address or user-defined identity.
 	IdentifyLists []string `pulumi:"identifyLists"`
-	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
 	IdentifyType *string `pulumi:"identifyType"`
 	// The machine group name, which is unique in the same project.
 	Name *string `pulumi:"name"`
@@ -183,7 +185,7 @@ type machineGroupArgs struct {
 type MachineGroupArgs struct {
 	// The specific machine identification, which can be an IP address or user-defined identity.
 	IdentifyLists pulumi.StringArrayInput
-	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+	// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
 	IdentifyType pulumi.StringPtrInput
 	// The machine group name, which is unique in the same project.
 	Name pulumi.StringPtrInput
@@ -285,7 +287,7 @@ func (o MachineGroupOutput) IdentifyLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *MachineGroup) pulumi.StringArrayOutput { return v.IdentifyLists }).(pulumi.StringArrayOutput)
 }
 
-// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default to "ip".
+// The machine identification type, including IP and user-defined identity. Valid values are "ip" and "userdefined". Default value: `ip`.
 func (o MachineGroupOutput) IdentifyType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MachineGroup) pulumi.StringPtrOutput { return v.IdentifyType }).(pulumi.StringPtrOutput)
 }

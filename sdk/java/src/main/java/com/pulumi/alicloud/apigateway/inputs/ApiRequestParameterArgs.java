@@ -122,14 +122,14 @@ public final class ApiRequestParameterArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Parameter type which supports values of &#39;STRING&#39;,&#39;INT&#39;,&#39;BOOLEAN&#39;,&#39;LONG&#39;,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
+     * Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
      * 
      */
     @Import(name="type", required=true)
     private Output<String> type;
 
     /**
-     * @return Parameter type which supports values of &#39;STRING&#39;,&#39;INT&#39;,&#39;BOOLEAN&#39;,&#39;LONG&#39;,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
+     * @return Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
      * 
      */
     public Output<String> type() {
@@ -315,7 +315,7 @@ public final class ApiRequestParameterArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Parameter type which supports values of &#39;STRING&#39;,&#39;INT&#39;,&#39;BOOLEAN&#39;,&#39;LONG&#39;,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
+         * @param type Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
          * 
          * @return builder
          * 
@@ -326,7 +326,7 @@ public final class ApiRequestParameterArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param type Parameter type which supports values of &#39;STRING&#39;,&#39;INT&#39;,&#39;BOOLEAN&#39;,&#39;LONG&#39;,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
+         * @param type Parameter type which supports values of `STRING`,`INT`,`BOOLEAN`,`LONG`,&#34;FLOAT&#34; and &#34;DOUBLE&#34;.
          * 
          * @return builder
          * 

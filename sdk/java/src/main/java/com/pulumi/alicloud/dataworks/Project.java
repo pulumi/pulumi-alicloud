@@ -191,14 +191,14 @@ public class Project extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * Workspace Status
+     * Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Workspace Status
+     * @return Workspace Status. Valid values: `Available`, `Initializing`, `Forbidden`, `InitFailed`, `Deleting`, `DeleteFailed`, `Frozen`, `Updating`, `UpdateFailed`.
      * 
      */
     public Output<String> status() {

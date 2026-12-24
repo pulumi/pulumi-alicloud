@@ -19,14 +19,14 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
     public static final SearchIndexState Empty = new SearchIndexState();
 
     /**
-     * The search index create time.
+     * (Int) The search index create time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The search index create time.
+     * @return (Int) The search index create time.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -34,14 +34,14 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The timestamp for sync phase.
+     * (Int) The timestamp for sync phase.
      * 
      */
     @Import(name="currentSyncTimestamp")
     private @Nullable Output<Integer> currentSyncTimestamp;
 
     /**
-     * @return The timestamp for sync phase.
+     * @return (Int) The timestamp for sync phase.
      * 
      */
     public Optional<Output<Integer>> currentSyncTimestamp() {
@@ -49,14 +49,14 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The index id of the search index which could not be changed.
+     * (String) The index id of the search index which could not be changed.
      * 
      */
     @Import(name="indexId")
     private @Nullable Output<String> indexId;
 
     /**
-     * @return The index id of the search index which could not be changed.
+     * @return (String) The index id of the search index which could not be changed.
      * 
      */
     public Optional<Output<String>> indexId() {
@@ -109,14 +109,14 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The search index sync phase. possible values: `Full`, `Incr`.
+     * (String) The search index sync phase. possible values: `Full`, `Incr`.
      * 
      */
     @Import(name="syncPhase")
     private @Nullable Output<String> syncPhase;
 
     /**
-     * @return The search index sync phase. possible values: `Full`, `Incr`.
+     * @return (String) The search index sync phase. possible values: `Full`, `Incr`.
      * 
      */
     public Optional<Output<String>> syncPhase() {
@@ -139,7 +139,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      * 
      */
@@ -147,7 +147,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<Integer> timeToLive;
 
     /**
-     * @return The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+     * @return The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
      * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
      * 
      */
@@ -188,7 +188,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The search index create time.
+         * @param createTime (Int) The search index create time.
          * 
          * @return builder
          * 
@@ -199,7 +199,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The search index create time.
+         * @param createTime (Int) The search index create time.
          * 
          * @return builder
          * 
@@ -209,7 +209,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param currentSyncTimestamp The timestamp for sync phase.
+         * @param currentSyncTimestamp (Int) The timestamp for sync phase.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param currentSyncTimestamp The timestamp for sync phase.
+         * @param currentSyncTimestamp (Int) The timestamp for sync phase.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param indexId The index id of the search index which could not be changed.
+         * @param indexId (String) The index id of the search index which could not be changed.
          * 
          * @return builder
          * 
@@ -241,7 +241,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param indexId The index id of the search index which could not be changed.
+         * @param indexId (String) The index id of the search index which could not be changed.
          * 
          * @return builder
          * 
@@ -324,7 +324,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param syncPhase The search index sync phase. possible values: `Full`, `Incr`.
+         * @param syncPhase (String) The search index sync phase. possible values: `Full`, `Incr`.
          * 
          * @return builder
          * 
@@ -335,7 +335,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param syncPhase The search index sync phase. possible values: `Full`, `Incr`.
+         * @param syncPhase (String) The search index sync phase. possible values: `Full`, `Incr`.
          * 
          * @return builder
          * 
@@ -366,7 +366,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
          * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
          * 
          * @return builder
@@ -378,7 +378,7 @@ public final class SearchIndexState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: -1.
+         * @param timeToLive The index type of the OTS Table. Specifies the retention period of data in the search index. Unit: seconds. Default value: `-1`.
          * If the retention period exceeds the TTL value, OTS automatically deletes expired data.
          * 
          * @return builder

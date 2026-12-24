@@ -83,7 +83,7 @@ class _DhcpOptionsSetAttachmentState:
 
         :param pulumi.Input[_builtins.str] dhcp_options_set_id: The ID of the DHCP options set.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck this request only. Default values: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC network that is to be associated with the DHCP options set..
         """
         if dhcp_options_set_id is not None:
@@ -123,7 +123,7 @@ class _DhcpOptionsSetAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+        (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -310,7 +310,7 @@ class DhcpOptionsSetAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dhcp_options_set_id: The ID of the DHCP options set.
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to precheck this request only. Default values: `false`. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC network that is to be associated with the DHCP options set..
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -357,7 +357,7 @@ class DhcpOptionsSetAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+        (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
         """
         return pulumi.get(self, "status")
 

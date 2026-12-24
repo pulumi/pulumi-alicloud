@@ -24,9 +24,9 @@ import javax.annotation.Nullable;
  * 
  * For information about MongoDB Serverless Instance and how to use it, see [What is Serverless Instance](https://www.alibabacloud.com/help/doc-detail/26558.html).
  * 
- * &gt; **NOTE:** Deprecated since v1.214.0.
+ * &gt; **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
  * 
- * &gt; **DEPRECATED:**  This resource has been deprecated from version `1.214.0`.
+ * &gt; **DEPRECATED:** This resource has been deprecated from v1.214.0.
  * 
  * ## Example Usage
  * 
@@ -223,14 +223,18 @@ public class ServerlessInstance extends com.pulumi.resources.CustomResource {
         return this.engineVersion;
     }
     /**
-     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+     * The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
      * 
      */
     @Export(name="maintainEndTime", refs={String.class}, tree="[0]")
     private Output<String> maintainEndTime;
 
     /**
-     * @return The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+     * @return The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+     * 
+     * &gt; **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
      * 
      */
     public Output<String> maintainEndTime() {
@@ -293,28 +297,28 @@ public class ServerlessInstance extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * An array that consists of the information of IP whitelists.
+     * An array that consists of the information of IP whitelists. See `securityIpGroups` below.
      * 
      */
     @Export(name="securityIpGroups", refs={List.class,ServerlessInstanceSecurityIpGroup.class}, tree="[0,1]")
     private Output</* @Nullable */ List<ServerlessInstanceSecurityIpGroup>> securityIpGroups;
 
     /**
-     * @return An array that consists of the information of IP whitelists.
+     * @return An array that consists of the information of IP whitelists. See `securityIpGroups` below.
      * 
      */
     public Output<Optional<List<ServerlessInstanceSecurityIpGroup>>> securityIpGroups() {
         return Codegen.optional(this.securityIpGroups);
     }
     /**
-     * The instance status. For more information, see the instance Status Table.
+     * (String) The instance status. For more information, see the instance Status Table.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The instance status. For more information, see the instance Status Table.
+     * @return (String) The instance status. For more information, see the instance Status Table.
      * 
      */
     public Output<String> status() {

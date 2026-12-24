@@ -21,14 +21,14 @@ public final class IndexArgs extends com.pulumi.resources.ResourceArgs {
     public static final IndexArgs Empty = new IndexArgs();
 
     /**
-     * Field index
+     * Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
      * 
      */
     @Import(name="keys")
     private @Nullable Output<String> keys;
 
     /**
-     * @return Field index
+     * @return Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
      * 
      */
     public Optional<Output<String>> keys() {
@@ -172,7 +172,7 @@ public final class IndexArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keys Field index
+         * @param keys Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class IndexArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param keys Field index
+         * @param keys Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
          * 
          * @return builder
          * 

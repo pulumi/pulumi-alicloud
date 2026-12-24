@@ -98,7 +98,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<ImmutableArray<Outputs.BucketCorsCorsRule>> CorsRules { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        /// Specifies whether to return the Vary: Origin header. Valid values: `True`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         /// </summary>
         [Output("responseVary")]
         public Output<bool> ResponseVary { get; private set; } = null!;
@@ -168,7 +168,7 @@ namespace Pulumi.AliCloud.Oss
         }
 
         /// <summary>
-        /// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        /// Specifies whether to return the Vary: Origin header. Valid values: `True`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         /// </summary>
         [Input("responseVary")]
         public Input<bool>? ResponseVary { get; set; }
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.Oss
         }
 
         /// <summary>
-        /// Specifies whether to return the Vary: Origin header. Valid values: true: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
+        /// Specifies whether to return the Vary: Origin header. Valid values: `True`: returns the Vary: Origin header, regardless of whether the request is a cross-origin request or whether the cross-origin request succeeds. false: does not return the Vary: Origin header. This element is valid only when at least one CORS rule is configured.
         /// </summary>
         [Input("responseVary")]
         public Input<bool>? ResponseVary { get; set; }

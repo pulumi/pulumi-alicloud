@@ -13,32 +13,32 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayEndpoint {
     /**
-     * @return The endpoint address.
+     * @return (String) The endpoint address.
      * 
      */
     private @Nullable String address;
     /**
-     * @return The endpoint ID.
+     * @return (String) The endpoint ID.
      * 
      */
     private @Nullable String endpointId;
     /**
-     * @return The gateway ID.
+     * @return (String) The gateway ID.
      * 
      */
     private @Nullable String gatewayId;
     /**
-     * @return The network type. Valid values: `Private`, `Public`.
+     * @return (String) The network type. Valid values: `Private`, `Public`.
      * 
      */
     private @Nullable String networkType;
     /**
-     * @return The endpoint port.
+     * @return (Int) The endpoint port.
      * 
      */
     private @Nullable Integer port;
     /**
-     * @return The tunnel ID.
+     * @return (String) The tunnel ID.
      * 
      */
     private @Nullable String tunnelId;
@@ -50,42 +50,42 @@ public final class GatewayEndpoint {
 
     private GatewayEndpoint() {}
     /**
-     * @return The endpoint address.
+     * @return (String) The endpoint address.
      * 
      */
     public Optional<String> address() {
         return Optional.ofNullable(this.address);
     }
     /**
-     * @return The endpoint ID.
+     * @return (String) The endpoint ID.
      * 
      */
     public Optional<String> endpointId() {
         return Optional.ofNullable(this.endpointId);
     }
     /**
-     * @return The gateway ID.
+     * @return (String) The gateway ID.
      * 
      */
     public Optional<String> gatewayId() {
         return Optional.ofNullable(this.gatewayId);
     }
     /**
-     * @return The network type. Valid values: `Private`, `Public`.
+     * @return (String) The network type. Valid values: `Private`, `Public`.
      * 
      */
     public Optional<String> networkType() {
         return Optional.ofNullable(this.networkType);
     }
     /**
-     * @return The endpoint port.
+     * @return (Int) The endpoint port.
      * 
      */
     public Optional<Integer> port() {
         return Optional.ofNullable(this.port);
     }
     /**
-     * @return The tunnel ID.
+     * @return (String) The tunnel ID.
      * 
      */
     public Optional<String> tunnelId() {

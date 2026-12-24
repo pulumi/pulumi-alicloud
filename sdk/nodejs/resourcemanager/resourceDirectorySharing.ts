@@ -80,7 +80,7 @@ export class ResourceDirectorySharing extends pulumi.CustomResource {
     }
 
     /**
-     * Indicates whether sharing with the resource directory is enabled.
+     * (Bool) Indicates whether sharing with the resource directory is enabled.
      */
     declare public /*out*/ readonly enableSharingWithRd: pulumi.Output<boolean>;
 
@@ -112,7 +112,7 @@ export class ResourceDirectorySharing extends pulumi.CustomResource {
  */
 export interface ResourceDirectorySharingState {
     /**
-     * Indicates whether sharing with the resource directory is enabled.
+     * (Bool) Indicates whether sharing with the resource directory is enabled.
      */
     enableSharingWithRd?: pulumi.Input<boolean | undefined>;
 }

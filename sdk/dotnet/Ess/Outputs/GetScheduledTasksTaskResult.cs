@@ -14,43 +14,43 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScheduledTasksTaskResult
     {
         /// <summary>
-        /// Description of the scheduled task.
+        /// (String) Description of the scheduled task.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// ID of the scheduled task id.
+        /// (String) ID of the scheduled task id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The time period during which a failed scheduled task is retried.
+        /// (Int) The time period during which a failed scheduled task is retried.
         /// </summary>
         public readonly int LaunchExpirationTime;
         /// <summary>
-        /// The time at which the scheduled task is triggered.
+        /// (String) The time at which the scheduled task is triggered.
         /// </summary>
         public readonly string LaunchTime;
         /// <summary>
-        /// The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        /// (Int) The maximum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
         /// </summary>
         public readonly int MaxValue;
         /// <summary>
-        /// The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
+        /// (Int) The minimum number of instances in a scaling group when the scaling method of the scheduled task is to specify the number of instances in a scaling group.
         /// </summary>
         public readonly int MinValue;
         /// <summary>
-        /// Name of the scheduled task name.
+        /// (String) Name of the scheduled task name.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Specifies the end time after which the scheduled task is no longer repeated.
+        /// (String) Specifies the end time after which the scheduled task is no longer repeated.
         /// </summary>
         public readonly string RecurrenceEndTime;
         /// <summary>
-        /// Specifies the recurrence type of the scheduled task.
+        /// (String) Specifies the recurrence type of the scheduled task.
         /// </summary>
         public readonly string RecurrenceType;
         /// <summary>
-        /// Specifies how often a scheduled task recurs.
+        /// (String) Specifies how often a scheduled task recurs.
         /// </summary>
         public readonly string RecurrenceValue;
         /// <summary>
@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly string ScheduledAction;
         /// <summary>
-        /// Whether to start the scheduled task.
+        /// (Bool) Whether to start the scheduled task.
         /// </summary>
         public readonly bool TaskEnabled;
 

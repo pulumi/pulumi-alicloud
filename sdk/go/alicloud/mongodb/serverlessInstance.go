@@ -16,9 +16,9 @@ import (
 //
 // For information about MongoDB Serverless Instance and how to use it, see [What is Serverless Instance](https://www.alibabacloud.com/help/doc-detail/26558.html).
 //
-// > **NOTE:** Deprecated since v1.214.0.
+// > **NOTE:** Destroying a `Subscription` instance fails with an error since v2.1.0. To destroy it, unsubscribe the instance in the Alibaba Cloud console or wait for it to expire. To remove the instance from the state only, run `terraform state rm`.
 //
-// > **DEPRECATED:**  This resource has been deprecated from version `1.214.0`.
+// > **DEPRECATED:** This resource has been deprecated from v1.214.0.
 //
 // ## Example Usage
 //
@@ -122,7 +122,9 @@ type ServerlessInstance struct {
 	Engine pulumi.StringOutput `pulumi:"engine"`
 	// The database version number. Valid values: `4.2`.
 	EngineVersion pulumi.StringOutput `pulumi:"engineVersion"`
-	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
 	MaintainEndTime pulumi.StringOutput `pulumi:"maintainEndTime"`
 	// The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
 	MaintainStartTime pulumi.StringOutput `pulumi:"maintainStartTime"`
@@ -132,9 +134,9 @@ type ServerlessInstance struct {
 	PeriodPriceType pulumi.StringPtrOutput `pulumi:"periodPriceType"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// An array that consists of the information of IP whitelists.
+	// An array that consists of the information of IP whitelists. See `securityIpGroups` below.
 	SecurityIpGroups ServerlessInstanceSecurityIpGroupArrayOutput `pulumi:"securityIpGroups"`
-	// The instance status. For more information, see the instance Status Table.
+	// (String) The instance status. For more information, see the instance Status Table.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The storage engine used by the instance. Valid values: `WiredTiger`.
 	StorageEngine pulumi.StringOutput `pulumi:"storageEngine"`
@@ -222,7 +224,9 @@ type serverlessInstanceState struct {
 	Engine *string `pulumi:"engine"`
 	// The database version number. Valid values: `4.2`.
 	EngineVersion *string `pulumi:"engineVersion"`
-	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
 	MaintainEndTime *string `pulumi:"maintainEndTime"`
 	// The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
 	MaintainStartTime *string `pulumi:"maintainStartTime"`
@@ -232,9 +236,9 @@ type serverlessInstanceState struct {
 	PeriodPriceType *string `pulumi:"periodPriceType"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// An array that consists of the information of IP whitelists.
+	// An array that consists of the information of IP whitelists. See `securityIpGroups` below.
 	SecurityIpGroups []ServerlessInstanceSecurityIpGroup `pulumi:"securityIpGroups"`
-	// The instance status. For more information, see the instance Status Table.
+	// (String) The instance status. For more information, see the instance Status Table.
 	Status *string `pulumi:"status"`
 	// The storage engine used by the instance. Valid values: `WiredTiger`.
 	StorageEngine *string `pulumi:"storageEngine"`
@@ -265,7 +269,9 @@ type ServerlessInstanceState struct {
 	Engine pulumi.StringPtrInput
 	// The database version number. Valid values: `4.2`.
 	EngineVersion pulumi.StringPtrInput
-	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
 	MaintainEndTime pulumi.StringPtrInput
 	// The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
 	MaintainStartTime pulumi.StringPtrInput
@@ -275,9 +281,9 @@ type ServerlessInstanceState struct {
 	PeriodPriceType pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// An array that consists of the information of IP whitelists.
+	// An array that consists of the information of IP whitelists. See `securityIpGroups` below.
 	SecurityIpGroups ServerlessInstanceSecurityIpGroupArrayInput
-	// The instance status. For more information, see the instance Status Table.
+	// (String) The instance status. For more information, see the instance Status Table.
 	Status pulumi.StringPtrInput
 	// The storage engine used by the instance. Valid values: `WiredTiger`.
 	StorageEngine pulumi.StringPtrInput
@@ -318,7 +324,9 @@ type serverlessInstanceArgs struct {
 	Engine *string `pulumi:"engine"`
 	// The database version number. Valid values: `4.2`.
 	EngineVersion string `pulumi:"engineVersion"`
-	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
 	MaintainEndTime *string `pulumi:"maintainEndTime"`
 	// The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
 	MaintainStartTime *string `pulumi:"maintainStartTime"`
@@ -328,7 +336,7 @@ type serverlessInstanceArgs struct {
 	PeriodPriceType *string `pulumi:"periodPriceType"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// An array that consists of the information of IP whitelists.
+	// An array that consists of the information of IP whitelists. See `securityIpGroups` below.
 	SecurityIpGroups []ServerlessInstanceSecurityIpGroup `pulumi:"securityIpGroups"`
 	// The storage engine used by the instance. Valid values: `WiredTiger`.
 	StorageEngine *string `pulumi:"storageEngine"`
@@ -360,7 +368,9 @@ type ServerlessInstanceArgs struct {
 	Engine pulumi.StringPtrInput
 	// The database version number. Valid values: `4.2`.
 	EngineVersion pulumi.StringInput
-	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+	// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+	//
+	// > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
 	MaintainEndTime pulumi.StringPtrInput
 	// The start time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
 	MaintainStartTime pulumi.StringPtrInput
@@ -370,7 +380,7 @@ type ServerlessInstanceArgs struct {
 	PeriodPriceType pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// An array that consists of the information of IP whitelists.
+	// An array that consists of the information of IP whitelists. See `securityIpGroups` below.
 	SecurityIpGroups ServerlessInstanceSecurityIpGroupArrayInput
 	// The storage engine used by the instance. Valid values: `WiredTiger`.
 	StorageEngine pulumi.StringPtrInput
@@ -508,7 +518,9 @@ func (o ServerlessInstanceOutput) EngineVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerlessInstance) pulumi.StringOutput { return v.EngineVersion }).(pulumi.StringOutput)
 }
 
-// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC. **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
+// The end time of the maintenance window. Specify the time in the `HH:mmZ` format. The time must be in UTC.
+//
+// > **NOTE:** The difference between the start time and end time must be one hour. For example, if `maintainStartTime` is `01:00Z`, `maintainEndTime` must be `02:00Z`.
 func (o ServerlessInstanceOutput) MaintainEndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerlessInstance) pulumi.StringOutput { return v.MaintainEndTime }).(pulumi.StringOutput)
 }
@@ -533,12 +545,12 @@ func (o ServerlessInstanceOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerlessInstance) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// An array that consists of the information of IP whitelists.
+// An array that consists of the information of IP whitelists. See `securityIpGroups` below.
 func (o ServerlessInstanceOutput) SecurityIpGroups() ServerlessInstanceSecurityIpGroupArrayOutput {
 	return o.ApplyT(func(v *ServerlessInstance) ServerlessInstanceSecurityIpGroupArrayOutput { return v.SecurityIpGroups }).(ServerlessInstanceSecurityIpGroupArrayOutput)
 }
 
-// The instance status. For more information, see the instance Status Table.
+// (String) The instance status. For more information, see the instance Status Table.
 func (o ServerlessInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServerlessInstance) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

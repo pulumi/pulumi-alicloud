@@ -84,7 +84,7 @@ class _SwitchDasProState:
 
         :param pulumi.Input[_builtins.str] instance_id: The ID of the database instance.
         :param pulumi.Input[_builtins.int] sql_retention: The storage duration of SQL Explorer data. Valid values: `30`, `180`, `365`, `1095`, `1825`. Unit: days. Default value: `30`.
-        :param pulumi.Input[_builtins.bool] status: Whether the database instance has DAS professional.
+        :param pulumi.Input[_builtins.bool] status: (Bool) Whether the database instance has DAS professional.
         :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account that is used to create the database instance.
         """
         if instance_id is not None:
@@ -124,7 +124,7 @@ class _SwitchDasProState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether the database instance has DAS professional.
+        (Bool) Whether the database instance has DAS professional.
         """
         return pulumi.get(self, "status")
 
@@ -160,7 +160,7 @@ class SwitchDasPro(pulumi.CustomResource):
 
         For information about DAS Switch Das Pro and how to use it, see [What is Switch Das Pro](https://www.alibabacloud.com/help/en/database-autonomy-service/latest/enabledaspro).
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:**  This resource has been deprecated from version `1.249.0`.
 
@@ -236,7 +236,7 @@ class SwitchDasPro(pulumi.CustomResource):
 
         For information about DAS Switch Das Pro and how to use it, see [What is Switch Das Pro](https://www.alibabacloud.com/help/en/database-autonomy-service/latest/enabledaspro).
 
-        > **NOTE:** Deprecated since v1.249.0.
+        > **DEPRECATED:** Deprecated since v1.249.0.
 
         > **DEPRECATED:**  This resource has been deprecated from version `1.249.0`.
 
@@ -351,7 +351,7 @@ class SwitchDasPro(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the database instance.
         :param pulumi.Input[_builtins.int] sql_retention: The storage duration of SQL Explorer data. Valid values: `30`, `180`, `365`, `1095`, `1825`. Unit: days. Default value: `30`.
-        :param pulumi.Input[_builtins.bool] status: Whether the database instance has DAS professional.
+        :param pulumi.Input[_builtins.bool] status: (Bool) Whether the database instance has DAS professional.
         :param pulumi.Input[_builtins.str] user_id: The ID of the Alibaba Cloud account that is used to create the database instance.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -398,7 +398,7 @@ class SwitchDasPro(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether the database instance has DAS professional.
+        (Bool) Whether the database instance has DAS professional.
         """
         return pulumi.get(self, "status")
 

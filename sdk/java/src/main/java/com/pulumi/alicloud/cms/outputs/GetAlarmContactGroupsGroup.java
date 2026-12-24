@@ -13,62 +13,62 @@ import java.util.Objects;
 @CustomType
 public final class GetAlarmContactGroupsGroup {
     /**
-     * @return The name of Alarm Contact Group.
+     * @return (String) The name of Alarm Contact Group.
      * 
      */
     private String alarmContactGroupName;
     /**
-     * @return The alarm contacts in the alarm group.
+     * @return (List) The alarm contacts in the alarm group.
      * 
      */
     private List<String> contacts;
     /**
-     * @return The description of the Alarm Group.
+     * @return (String) The description of the Alarm Group.
      * 
      */
     private String describe;
     /**
-     * @return Indicates whether the alarm group subscribes to weekly reports.
+     * @return (Bool) Indicates whether the alarm group subscribes to weekly reports.
      * 
      */
     private Boolean enableSubscribed;
     /**
-     * @return The ID of the CMS.
+     * @return (String) The ID of the CMS.
      * 
      */
     private String id;
 
     private GetAlarmContactGroupsGroup() {}
     /**
-     * @return The name of Alarm Contact Group.
+     * @return (String) The name of Alarm Contact Group.
      * 
      */
     public String alarmContactGroupName() {
         return this.alarmContactGroupName;
     }
     /**
-     * @return The alarm contacts in the alarm group.
+     * @return (List) The alarm contacts in the alarm group.
      * 
      */
     public List<String> contacts() {
         return this.contacts;
     }
     /**
-     * @return The description of the Alarm Group.
+     * @return (String) The description of the Alarm Group.
      * 
      */
     public String describe() {
         return this.describe;
     }
     /**
-     * @return Indicates whether the alarm group subscribes to weekly reports.
+     * @return (Bool) Indicates whether the alarm group subscribes to weekly reports.
      * 
      */
     public Boolean enableSubscribed() {
         return this.enableSubscribed;
     }
     /**
-     * @return The ID of the CMS.
+     * @return (String) The ID of the CMS.
      * 
      */
     public String id() {

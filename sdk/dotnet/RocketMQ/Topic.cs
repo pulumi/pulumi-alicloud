@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.RocketMQ
     /// 
     /// For more information about how to use it, see [RocketMQ Topic Management API](https://www.alibabacloud.com/help/doc-detail/29591.html).
     /// 
-    /// &gt; **NOTE:** Available in 1.53.0+
+    /// &gt; **NOTE:** Available since v1.53.0+.
     /// 
     /// ## Example Usage
     /// 
@@ -75,7 +75,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        /// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         /// </summary>
         [Output("messageType")]
         public Output<int> MessageType { get; private set; } = null!;
@@ -104,14 +104,14 @@ namespace Pulumi.AliCloud.RocketMQ
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Replaced by `TopicName` after version 1.97.0.
+        /// Replaced by `TopicName` after version 1.97.0. This parameter conflicts with `TopicName`.
         /// </summary>
         [Output("topic")]
         [Obsolete(@"Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.")]
         public Output<string> TopicDeprecated { get; private set; } = null!;
 
         /// <summary>
-        /// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        /// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         /// </summary>
         [Output("topicName")]
         public Output<string> TopicName { get; private set; } = null!;
@@ -169,7 +169,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string> InstanceId { get; set; } = null!;
 
         /// <summary>
-        /// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        /// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         /// </summary>
         [Input("messageType", required: true)]
         public Input<int> MessageType { get; set; } = null!;
@@ -204,14 +204,14 @@ namespace Pulumi.AliCloud.RocketMQ
         }
 
         /// <summary>
-        /// Replaced by `TopicName` after version 1.97.0.
+        /// Replaced by `TopicName` after version 1.97.0. This parameter conflicts with `TopicName`.
         /// </summary>
         [Input("topic")]
         [Obsolete(@"Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.")]
         public Input<string>? TopicDeprecated { get; set; }
 
         /// <summary>
-        /// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        /// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         /// </summary>
         [Input("topicName")]
         public Input<string>? TopicName { get; set; }
@@ -231,7 +231,7 @@ namespace Pulumi.AliCloud.RocketMQ
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        /// The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         /// </summary>
         [Input("messageType")]
         public Input<int>? MessageType { get; set; }
@@ -266,14 +266,14 @@ namespace Pulumi.AliCloud.RocketMQ
         }
 
         /// <summary>
-        /// Replaced by `TopicName` after version 1.97.0.
+        /// Replaced by `TopicName` after version 1.97.0. This parameter conflicts with `TopicName`.
         /// </summary>
         [Input("topic")]
         [Obsolete(@"Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.")]
         public Input<string>? TopicDeprecated { get; set; }
 
         /// <summary>
-        /// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        /// Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         /// </summary>
         [Input("topicName")]
         public Input<string>? TopicName { get; set; }

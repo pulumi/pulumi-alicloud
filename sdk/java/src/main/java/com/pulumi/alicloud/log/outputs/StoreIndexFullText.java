@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class StoreIndexFullText {
     /**
-     * @return Whether the case sensitive. Default to false.
+     * @return Whether the case sensitive. Default to `false`.
      * 
      */
     private @Nullable Boolean caseSensitive;
     /**
-     * @return Whether includes the chinese. Default to false.
+     * @return Whether includes the chinese. Default to `false`.
      * 
      */
     private @Nullable Boolean includeChinese;
@@ -30,14 +30,14 @@ public final class StoreIndexFullText {
 
     private StoreIndexFullText() {}
     /**
-     * @return Whether the case sensitive. Default to false.
+     * @return Whether the case sensitive. Default to `false`.
      * 
      */
     public Optional<Boolean> caseSensitive() {
         return Optional.ofNullable(this.caseSensitive);
     }
     /**
-     * @return Whether includes the chinese. Default to false.
+     * @return Whether includes the chinese. Default to `false`.
      * 
      */
     public Optional<Boolean> includeChinese() {

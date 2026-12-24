@@ -33,7 +33,7 @@ class TrafficMarkingPolicyArgs:
         The set of arguments for constructing a TrafficMarkingPolicy resource.
 
         :param pulumi.Input[_builtins.int] marking_dscp: MarkingDscp
-        :param pulumi.Input[_builtins.int] priority: Priority
+        :param pulumi.Input[_builtins.int] priority: The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         :param pulumi.Input[_builtins.str] transit_router_id: TransitRouterId
         :param pulumi.Input[_builtins.str] description: TrafficMarkingPolicyDescription
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
@@ -72,7 +72,7 @@ class TrafficMarkingPolicyArgs:
     @pulumi.getter
     def priority(self) -> pulumi.Input[_builtins.int]:
         """
-        Priority
+        The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         """
         return pulumi.get(self, "priority")
 
@@ -174,9 +174,9 @@ class _TrafficMarkingPolicyState:
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
         :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the traffic marker policy. Valid values:
         :param pulumi.Input[_builtins.int] marking_dscp: MarkingDscp
-        :param pulumi.Input[_builtins.int] priority: Priority
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] traffic_marking_policy_id: The first ID of the resource
+        :param pulumi.Input[_builtins.int] priority: The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] traffic_marking_policy_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] traffic_marking_policy_name: TrafficMarkingPolicyName
         :param pulumi.Input[Sequence[pulumi.Input['TrafficMarkingPolicyTrafficMatchRuleArgs']]] traffic_match_rules: List of stream classification rules.
                You can add up to 50 stream classification rules at a time. See `traffic_match_rules` below.
@@ -255,7 +255,7 @@ class _TrafficMarkingPolicyState:
     @pulumi.getter
     def priority(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Priority
+        The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         """
         return pulumi.get(self, "priority")
 
@@ -267,7 +267,7 @@ class _TrafficMarkingPolicyState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -279,7 +279,7 @@ class _TrafficMarkingPolicyState:
     @pulumi.getter(name="trafficMarkingPolicyId")
     def traffic_marking_policy_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "traffic_marking_policy_id")
 
@@ -385,7 +385,7 @@ class TrafficMarkingPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
         :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the traffic marker policy. Valid values:
         :param pulumi.Input[_builtins.int] marking_dscp: MarkingDscp
-        :param pulumi.Input[_builtins.int] priority: Priority
+        :param pulumi.Input[_builtins.int] priority: The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         :param pulumi.Input[_builtins.str] traffic_marking_policy_name: TrafficMarkingPolicyName
         :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMarkingPolicyTrafficMatchRuleArgs', 'TrafficMarkingPolicyTrafficMatchRuleArgsDict', 'outputs.TrafficMarkingPolicyTrafficMatchRule']]]] traffic_match_rules: List of stream classification rules.
                You can add up to 50 stream classification rules at a time. See `traffic_match_rules` below.
@@ -515,9 +515,9 @@ class TrafficMarkingPolicy(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request. Value:
         :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the traffic marker policy. Valid values:
         :param pulumi.Input[_builtins.int] marking_dscp: MarkingDscp
-        :param pulumi.Input[_builtins.int] priority: Priority
-        :param pulumi.Input[_builtins.str] status: The status of the resource
-        :param pulumi.Input[_builtins.str] traffic_marking_policy_id: The first ID of the resource
+        :param pulumi.Input[_builtins.int] priority: The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
+        :param pulumi.Input[_builtins.str] traffic_marking_policy_id: (String) The first ID of the resource
         :param pulumi.Input[_builtins.str] traffic_marking_policy_name: TrafficMarkingPolicyName
         :param pulumi.Input[Sequence[pulumi.Input[Union['TrafficMarkingPolicyTrafficMatchRuleArgs', 'TrafficMarkingPolicyTrafficMatchRuleArgsDict', 'outputs.TrafficMarkingPolicyTrafficMatchRule']]]] traffic_match_rules: List of stream classification rules.
                You can add up to 50 stream classification rules at a time. See `traffic_match_rules` below.
@@ -601,7 +601,7 @@ class TrafficMarkingPolicy(pulumi.CustomResource):
     @pulumi.getter
     def priority(self) -> pulumi.Output[_builtins.int]:
         """
-        Priority
+        The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
         """
         return pulumi.get(self, "priority")
 
@@ -609,7 +609,7 @@ class TrafficMarkingPolicy(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -617,7 +617,7 @@ class TrafficMarkingPolicy(pulumi.CustomResource):
     @pulumi.getter(name="trafficMarkingPolicyId")
     def traffic_marking_policy_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "traffic_marking_policy_id")
 

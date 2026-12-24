@@ -16,14 +16,18 @@ public final class MscSubContractState extends com.pulumi.resources.ResourceArgs
     public static final MscSubContractState Empty = new MscSubContractState();
 
     /**
-     * The User&#39;s Contact Name. **Note:** The name must be 2 to 12 characters in length.
+     * The User&#39;s Contact Name.
+     * 
+     * &gt; **NOTE:** The name must be 2 to 12 characters in length.
      * 
      */
     @Import(name="contactName")
     private @Nullable Output<String> contactName;
 
     /**
-     * @return The User&#39;s Contact Name. **Note:** The name must be 2 to 12 characters in length.
+     * @return The User&#39;s Contact Name.
+     * 
+     * &gt; **NOTE:** The name must be 2 to 12 characters in length.
      * 
      */
     public Optional<Output<String>> contactName() {
@@ -63,16 +67,12 @@ public final class MscSubContractState extends com.pulumi.resources.ResourceArgs
     /**
      * The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
      * 
-     * &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
-     * 
      */
     @Import(name="position")
     private @Nullable Output<String> position;
 
     /**
      * @return The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-     * 
-     * &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
      * 
      */
     public Optional<Output<String>> position() {
@@ -107,7 +107,9 @@ public final class MscSubContractState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param contactName The User&#39;s Contact Name. **Note:** The name must be 2 to 12 characters in length.
+         * @param contactName The User&#39;s Contact Name.
+         * 
+         * &gt; **NOTE:** The name must be 2 to 12 characters in length.
          * 
          * @return builder
          * 
@@ -118,7 +120,9 @@ public final class MscSubContractState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param contactName The User&#39;s Contact Name. **Note:** The name must be 2 to 12 characters in length.
+         * @param contactName The User&#39;s Contact Name.
+         * 
+         * &gt; **NOTE:** The name must be 2 to 12 characters in length.
          * 
          * @return builder
          * 
@@ -172,8 +176,6 @@ public final class MscSubContractState extends com.pulumi.resources.ResourceArgs
         /**
          * @param position The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
          * 
-         * &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
-         * 
          * @return builder
          * 
          */
@@ -184,8 +186,6 @@ public final class MscSubContractState extends com.pulumi.resources.ResourceArgs
 
         /**
          * @param position The User&#39;s Position. Valid values: `CEO`, `Technical Director`, `Maintenance Director`, `Project Director`,`Finance Director` and `Other`.
-         * 
-         * &gt; **NOTE:** When the user creates a contact, the user should use `alicloud.getMscSubContactVerificationMessage` to receive the verification message and confirm it.
          * 
          * @return builder
          * 

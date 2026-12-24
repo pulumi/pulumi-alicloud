@@ -92,28 +92,28 @@ public class Domain extends com.pulumi.resources.CustomResource {
         return this.acceleratorId;
     }
     /**
-     * The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+     * The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      * 
      */
     @Export(name="domain", refs={String.class}, tree="[0]")
     private Output<String> domain;
 
     /**
-     * @return The accelerated domain name to be added. only top-level domain names are supported, such as &#39;example.com&#39;.
+     * @return The accelerated domain name to be added. only top-level domain names are supported, such as `example.com`.
      * 
      */
     public Output<String> domain() {
         return this.domain;
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {

@@ -15,6 +15,8 @@ else:
 from .. import _utilities
 
 __all__ = [
+    'AclEntryAttachmentEntryArgs',
+    'AclEntryAttachmentEntryArgsDict',
     'AclEntryListArgs',
     'AclEntryListArgsDict',
     'BackendServerBackendServerArgs',
@@ -27,15 +29,73 @@ __all__ = [
     'ServerGroupServerArgsDict',
 ]
 
+class AclEntryAttachmentEntryArgsDict(TypedDict):
+    entry: pulumi.Input[_builtins.str]
+    """
+    The CIDR block of the acl entry.
+    """
+    comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The comment of the acl entry.
+    """
+
+@pulumi.input_type
+class AclEntryAttachmentEntryArgs:
+    def __init__(__self__, *,
+                 entry: pulumi.Input[_builtins.str],
+                 comment: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] entry: The CIDR block of the acl entry.
+        :param pulumi.Input[_builtins.str] comment: The comment of the acl entry.
+        """
+        pulumi.set(__self__, "entry", entry)
+        if comment is not None:
+            pulumi.set(__self__, "comment", comment)
+
+    @_builtins.property
+    @pulumi.getter
+    def entry(self) -> pulumi.Input[_builtins.str]:
+        """
+        The CIDR block of the acl entry.
+        """
+        return pulumi.get(self, "entry")
+
+    @entry.setter
+    def entry(self, value: pulumi.Input[_builtins.str]):
+        pulumi.set(self, "entry", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The comment of the acl entry.
+        """
+        return pulumi.get(self, "comment")
+
+    @comment.setter
+    def comment(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "comment", value)
+
+
 class AclEntryListArgsDict(TypedDict):
     comment: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The comment of the entry.
+    """
     entry: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The CIDR blocks.
+    """
 
 @pulumi.input_type
 class AclEntryListArgs:
     def __init__(__self__, *,
                  comment: pulumi.Input[Optional[_builtins.str]] = None,
                  entry: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] comment: The comment of the entry.
+        :param pulumi.Input[_builtins.str] entry: The CIDR blocks.
+        """
         if comment is not None:
             pulumi.set(__self__, "comment", comment)
         if entry is not None:
@@ -44,6 +104,9 @@ class AclEntryListArgs:
     @_builtins.property
     @pulumi.getter
     def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The comment of the entry.
+        """
         return pulumi.get(self, "comment")
 
     @comment.setter
@@ -53,6 +116,9 @@ class AclEntryListArgs:
     @_builtins.property
     @pulumi.getter
     def entry(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The CIDR blocks.
+        """
         return pulumi.get(self, "entry")
 
     @entry.setter
@@ -62,9 +128,23 @@ class AclEntryListArgs:
 
 class BackendServerBackendServerArgsDict(TypedDict):
     server_id: pulumi.Input[_builtins.str]
+    """
+    A list backend server ID (ECS instance ID).
+    """
     weight: pulumi.Input[_builtins.int]
+    """
+    Weight of the backend server. Valid value range: [0-100].
+    """
     server_ip: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    ServerIp of the backend server. This parameter can be specified when the type is `eni`. `ecs` type currently does not support adding `server_ip` parameter.
+    """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    Type of the backend server. Valid value `ecs`, `eni`, `eci`. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
+
+    > **NOTE:** From 1.170.0+, The `eci` is valid.
+    """
 
 @pulumi.input_type
 class BackendServerBackendServerArgs:
@@ -73,6 +153,14 @@ class BackendServerBackendServerArgs:
                  weight: pulumi.Input[_builtins.int],
                  server_ip: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] server_id: A list backend server ID (ECS instance ID).
+        :param pulumi.Input[_builtins.int] weight: Weight of the backend server. Valid value range: [0-100].
+        :param pulumi.Input[_builtins.str] server_ip: ServerIp of the backend server. This parameter can be specified when the type is `eni`. `ecs` type currently does not support adding `server_ip` parameter.
+        :param pulumi.Input[_builtins.str] type: Type of the backend server. Valid value `ecs`, `eni`, `eci`. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
+               
+               > **NOTE:** From 1.170.0+, The `eci` is valid.
+        """
         pulumi.set(__self__, "server_id", server_id)
         pulumi.set(__self__, "weight", weight)
         if server_ip is not None:
@@ -83,6 +171,9 @@ class BackendServerBackendServerArgs:
     @_builtins.property
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[_builtins.str]:
+        """
+        A list backend server ID (ECS instance ID).
+        """
         return pulumi.get(self, "server_id")
 
     @server_id.setter
@@ -92,6 +183,9 @@ class BackendServerBackendServerArgs:
     @_builtins.property
     @pulumi.getter
     def weight(self) -> pulumi.Input[_builtins.int]:
+        """
+        Weight of the backend server. Valid value range: [0-100].
+        """
         return pulumi.get(self, "weight")
 
     @weight.setter
@@ -101,6 +195,9 @@ class BackendServerBackendServerArgs:
     @_builtins.property
     @pulumi.getter(name="serverIp")
     def server_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        ServerIp of the backend server. This parameter can be specified when the type is `eni`. `ecs` type currently does not support adding `server_ip` parameter.
+        """
         return pulumi.get(self, "server_ip")
 
     @server_ip.setter
@@ -110,6 +207,11 @@ class BackendServerBackendServerArgs:
     @_builtins.property
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        Type of the backend server. Valid value `ecs`, `eni`, `eci`. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
+
+        > **NOTE:** From 1.170.0+, The `eci` is valid.
+        """
         return pulumi.get(self, "type")
 
     @type.setter
@@ -120,7 +222,11 @@ class BackendServerBackendServerArgs:
 class ListenerXForwardedForArgsDict(TypedDict):
     retrive_client_ip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
-    Whether to retrieve the client ip.
+    (Bool) Whether to retrieve the client ip.
+    """
+    retrive_client_src_port: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
     """
     retrive_slb_id: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -129,6 +235,10 @@ class ListenerXForwardedForArgsDict(TypedDict):
     retrive_slb_ip: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
     Indicates whether the SLB-IP header is used to retrieve the virtual IP address (VIP) requested by the client. Default value: `false`. Valid values: `true`, `false`.
+    """
+    retrive_slb_port: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
+    """
+    Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
     """
     retrive_slb_proto: NotRequired[pulumi.Input[Optional[_builtins.bool]]]
     """
@@ -139,21 +249,29 @@ class ListenerXForwardedForArgsDict(TypedDict):
 class ListenerXForwardedForArgs:
     def __init__(__self__, *,
                  retrive_client_ip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 retrive_client_src_port: pulumi.Input[Optional[_builtins.bool]] = None,
                  retrive_slb_id: pulumi.Input[Optional[_builtins.bool]] = None,
                  retrive_slb_ip: pulumi.Input[Optional[_builtins.bool]] = None,
+                 retrive_slb_port: pulumi.Input[Optional[_builtins.bool]] = None,
                  retrive_slb_proto: pulumi.Input[Optional[_builtins.bool]] = None):
         """
-        :param pulumi.Input[_builtins.bool] retrive_client_ip: Whether to retrieve the client ip.
+        :param pulumi.Input[_builtins.bool] retrive_client_ip: (Bool) Whether to retrieve the client ip.
+        :param pulumi.Input[_builtins.bool] retrive_client_src_port: Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
         :param pulumi.Input[_builtins.bool] retrive_slb_id: Indicates whether the SLB-ID header is used to retrieve the ID of the CLB instance. Default value: `false`. Valid values: `true`, `false`.
         :param pulumi.Input[_builtins.bool] retrive_slb_ip: Indicates whether the SLB-IP header is used to retrieve the virtual IP address (VIP) requested by the client. Default value: `false`. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.bool] retrive_slb_port: Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
         :param pulumi.Input[_builtins.bool] retrive_slb_proto: Specifies whether to use the X-Forwarded-Proto header to retrieve the listener protocol. Default value: `false`. Valid values: `true`, `false`.
         """
         if retrive_client_ip is not None:
             pulumi.set(__self__, "retrive_client_ip", retrive_client_ip)
+        if retrive_client_src_port is not None:
+            pulumi.set(__self__, "retrive_client_src_port", retrive_client_src_port)
         if retrive_slb_id is not None:
             pulumi.set(__self__, "retrive_slb_id", retrive_slb_id)
         if retrive_slb_ip is not None:
             pulumi.set(__self__, "retrive_slb_ip", retrive_slb_ip)
+        if retrive_slb_port is not None:
+            pulumi.set(__self__, "retrive_slb_port", retrive_slb_port)
         if retrive_slb_proto is not None:
             pulumi.set(__self__, "retrive_slb_proto", retrive_slb_proto)
 
@@ -161,13 +279,25 @@ class ListenerXForwardedForArgs:
     @pulumi.getter(name="retriveClientIp")
     def retrive_client_ip(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to retrieve the client ip.
+        (Bool) Whether to retrieve the client ip.
         """
         return pulumi.get(self, "retrive_client_ip")
 
     @retrive_client_ip.setter
     def retrive_client_ip(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "retrive_client_ip", value)
+
+    @_builtins.property
+    @pulumi.getter(name="retriveClientSrcPort")
+    def retrive_client_src_port(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to use the `X-Forwarded-Client-srcport` header to retrieve the source port of the client. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_ClientSrcPort`.
+        """
+        return pulumi.get(self, "retrive_client_src_port")
+
+    @retrive_client_src_port.setter
+    def retrive_client_src_port(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "retrive_client_src_port", value)
 
     @_builtins.property
     @pulumi.getter(name="retriveSlbId")
@@ -194,6 +324,18 @@ class ListenerXForwardedForArgs:
         pulumi.set(self, "retrive_slb_ip", value)
 
     @_builtins.property
+    @pulumi.getter(name="retriveSlbPort")
+    def retrive_slb_port(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Specifies whether to use the `X-Forwarded-Port` header to retrieve the listener port. Valid values: `true`, `false`. If omitted, the current value is retained. Set `false` explicitly to disable it. **NOTE:** Only HTTP and HTTPS listeners support this field. It is supported only in China (Hangzhou), China (Shanghai), China (Qingdao), China (Beijing), China (Zhangjiakou), China (Shenzhen), China (Hong Kong), and Singapore. See the [HTTP listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-http-listener-1) and [HTTPS listener guide](https://help.aliyun.com/zh/slb/classic-load-balancer/user-guide/add-an-https-listener-1). The API parameter is `XForwardedFor_SLBPORT`.
+        """
+        return pulumi.get(self, "retrive_slb_port")
+
+    @retrive_slb_port.setter
+    def retrive_slb_port(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "retrive_slb_port", value)
+
+    @_builtins.property
     @pulumi.getter(name="retriveSlbProto")
     def retrive_slb_proto(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
@@ -213,19 +355,23 @@ class MasterSlaveServerGroupServerArgsDict(TypedDict):
     """
     server_id: pulumi.Input[_builtins.str]
     """
-    A list backend server ID (ECS instance ID).
+    A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
+    """
+    description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
     """
     server_type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The server type of the backend server. Valid value Master, Slave.
+    The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Type of the backend server. Valid value ecs, eni. Default to eni.
+    Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
     """
     weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Weight of the backend server. Valid value range: [0-100]. Default to 100.
+    Weight of the backend server. Valid value range: [0-100]. Default to `100`.
     """
 
 @pulumi.input_type
@@ -233,18 +379,22 @@ class MasterSlaveServerGroupServerArgs:
     def __init__(__self__, *,
                  port: pulumi.Input[_builtins.int],
                  server_id: pulumi.Input[_builtins.str],
+                 description: pulumi.Input[Optional[_builtins.str]] = None,
                  server_type: pulumi.Input[Optional[_builtins.str]] = None,
                  type: pulumi.Input[Optional[_builtins.str]] = None,
                  weight: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] port: The port used by the backend server. Valid value range: [1-65535].
-        :param pulumi.Input[_builtins.str] server_id: A list backend server ID (ECS instance ID).
-        :param pulumi.Input[_builtins.str] server_type: The server type of the backend server. Valid value Master, Slave.
-        :param pulumi.Input[_builtins.str] type: Type of the backend server. Valid value ecs, eni. Default to eni.
-        :param pulumi.Input[_builtins.int] weight: Weight of the backend server. Valid value range: [0-100]. Default to 100.
+        :param pulumi.Input[_builtins.str] server_id: A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
+        :param pulumi.Input[_builtins.str] description: The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+        :param pulumi.Input[_builtins.str] server_type: The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
+        :param pulumi.Input[_builtins.str] type: Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
+        :param pulumi.Input[_builtins.int] weight: Weight of the backend server. Valid value range: [0-100]. Default to `100`.
         """
         pulumi.set(__self__, "port", port)
         pulumi.set(__self__, "server_id", server_id)
+        if description is not None:
+            pulumi.set(__self__, "description", description)
         if server_type is not None:
             pulumi.set(__self__, "server_type", server_type)
         if type is not None:
@@ -268,7 +418,7 @@ class MasterSlaveServerGroupServerArgs:
     @pulumi.getter(name="serverId")
     def server_id(self) -> pulumi.Input[_builtins.str]:
         """
-        A list backend server ID (ECS instance ID).
+        A backend server ID (ECS instance ID, ENI ID or ECI container group ID).
         """
         return pulumi.get(self, "server_id")
 
@@ -277,10 +427,22 @@ class MasterSlaveServerGroupServerArgs:
         pulumi.set(self, "server_id", value)
 
     @_builtins.property
+    @pulumi.getter
+    def description(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The description of the backend server. It must be 1 to 80 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.) and underscores (_). Available since v2.4.0.
+        """
+        return pulumi.get(self, "description")
+
+    @description.setter
+    def description(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "description", value)
+
+    @_builtins.property
     @pulumi.getter(name="serverType")
     def server_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The server type of the backend server. Valid value Master, Slave.
+        The server type of the backend server. Valid value Master, Slave. Valid values: `Master`, `Slave`.
         """
         return pulumi.get(self, "server_type")
 
@@ -292,7 +454,7 @@ class MasterSlaveServerGroupServerArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of the backend server. Valid value ecs, eni. Default to eni.
+        Type of the backend server. Valid value ecs, eni, eci. Default to `ecs`. Valid values: `eni`, `ecs`, `eci`.
         """
         return pulumi.get(self, "type")
 
@@ -304,7 +466,7 @@ class MasterSlaveServerGroupServerArgs:
     @pulumi.getter
     def weight(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Weight of the backend server. Valid value range: [0-100]. Default to 100.
+        Weight of the backend server. Valid value range: [0-100]. Default to `100`.
         """
         return pulumi.get(self, "weight")
 
@@ -320,11 +482,11 @@ class ServerGroupServerArgsDict(TypedDict):
     """
     server_ids: pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]
     """
-    The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+    The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
     """
     type: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+    Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
     """
     weight: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
@@ -340,8 +502,8 @@ class ServerGroupServerArgs:
                  weight: pulumi.Input[Optional[_builtins.int]] = None):
         """
         :param pulumi.Input[_builtins.int] port: The port used by the backend server. Valid values: `1` to `65535`.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
-        :param pulumi.Input[_builtins.str] type: Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] server_ids: The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
+        :param pulumi.Input[_builtins.str] type: Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
         :param pulumi.Input[_builtins.int] weight: Weight of the backend server. Default value: `100`. Valid values: `0` to `100`.
         """
         pulumi.set(__self__, "port", port)
@@ -367,7 +529,7 @@ class ServerGroupServerArgs:
     @pulumi.getter(name="serverIds")
     def server_ids(self) -> pulumi.Input[Sequence[pulumi.Input[_builtins.str]]]:
         """
-        The list of Elastic Compute Service (ECS) Ids or Elastic Network Interface (ENI) Ids.
+        The list of Elastic Compute Service (ECS) Ids, Elastic Network Interface (ENI) Ids or Elastic Container Instance (ECI) container group Ids.
         """
         return pulumi.get(self, "server_ids")
 
@@ -379,7 +541,7 @@ class ServerGroupServerArgs:
     @pulumi.getter
     def type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`.
+        Specify the type of the backend server. Default value: `ecs`. Valid values: `ecs`, `eni`, `eci`.
         """
         return pulumi.get(self, "type")
 

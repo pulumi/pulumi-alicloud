@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetApplicationScalingRulesRuleScalingRuleTimerScheduleResult
     {
         /// <summary>
-        /// Time point. Format: `hours:minutes`.
+        /// (String) Time point. Format: `hours:minutes`.
         /// </summary>
         public readonly string AtTime;
         /// <summary>
-        /// The maximum number of instances.
+        /// (Int) The maximum number of instances.
         /// </summary>
         public readonly int MaxReplicas;
         /// <summary>
-        /// The minimum number of instances.
+        /// (Int) The minimum number of instances.
         /// </summary>
         public readonly int MinReplicas;
         /// <summary>
-        /// The number of target instances.
+        /// (Int) The number of target instances.
         /// </summary>
         public readonly int TargetReplicas;
 

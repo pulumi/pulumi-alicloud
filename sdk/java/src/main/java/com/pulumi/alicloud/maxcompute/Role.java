@@ -96,16 +96,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:maxcompute/role:Role")
 public class Role extends com.pulumi.resources.CustomResource {
     /**
-     * Policy Authorization
-     * Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+     * Policy authorization, as a JSON string. The policy contains a `Version` field (for example `&#34;1&#34;`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/&lt;project&gt;/tables/*`). For example: `{&#34;Version&#34;:&#34;1&#34;,&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:[&#34;odps:*&#34;],&#34;Resource&#34;:[&#34;acs:odps:*:projects/project_name/authorization/roles&#34;]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
      * 
      */
     @Export(name="policy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> policy;
 
     /**
-     * @return Policy Authorization
-     * Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices)
+     * @return Policy authorization, as a JSON string. The policy contains a `Version` field (for example `&#34;1&#34;`) and a `Statement` array whose elements support `Effect` (for example `Allow`), `Action` (for example `odps:*` or `odps:Select`) and `Resource` (for example `acs:odps:*:projects/&lt;project&gt;/tables/*`). For example: `{&#34;Version&#34;:&#34;1&#34;,&#34;Statement&#34;:[{&#34;Effect&#34;:&#34;Allow&#34;,&#34;Action&#34;:[&#34;odps:*&#34;],&#34;Resource&#34;:[&#34;acs:odps:*:projects/project_name/authorization/roles&#34;]}]}`. Refer to [Policy-based access control](https://www.alibabacloud.com/help/en/maxcompute/user-guide/policy-based-access-control-1) and [Authorization practices](https://www.alibabacloud.com/help/en/maxcompute/use-cases/authorization-practices).
      * 
      */
     public Output<Optional<String>> policy() {
@@ -144,7 +142,7 @@ public class Role extends com.pulumi.resources.CustomResource {
         return this.roleName;
     }
     /**
-     * Role type Valid values: admin/resource
+     * Role type Valid values: `admin`/`resource`
      * 
      * &gt; **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
      * 
@@ -153,7 +151,7 @@ public class Role extends com.pulumi.resources.CustomResource {
     private Output<String> type;
 
     /**
-     * @return Role type Valid values: admin/resource
+     * @return Role type Valid values: `admin`/`resource`
      * 
      * &gt; **NOTE:** -- management type (admin) role: You can grant management type permissions through Policy. You cannot grant resource permissions to management type roles. You cannot grant management type permissions to management type roles through ACL. -- resource role: you can authorize resource type permissions through Policy or ACL, but cannot authorize management type permissions. For details, see [role-planning](https://www.alibabacloud.com/help/en/maxcompute/user-guide/role-planning)
      * 

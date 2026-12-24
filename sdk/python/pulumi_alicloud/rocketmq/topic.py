@@ -30,7 +30,7 @@ class TopicArgs:
         The set of arguments for constructing a Topic resource.
 
         :param pulumi.Input[_builtins.str] instance_id: ID of the ONS Instance that owns the topics.
-        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         :param pulumi.Input[_builtins.int] perm: This attribute has been deprecated.
         :param pulumi.Input[_builtins.str] remark: This attribute is a concise description of topic. The length cannot exceed 128.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -38,8 +38,8 @@ class TopicArgs:
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
                
                > **NOTE:** At least one of `topic_name` and `topic` should be set.
-        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0.
-        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0. This parameter conflicts with `topic_name`.
+        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         pulumi.set(__self__, "message_type", message_type)
@@ -76,7 +76,7 @@ class TopicArgs:
     @pulumi.getter(name="messageType")
     def message_type(self) -> pulumi.Input[_builtins.int]:
         """
-        The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         """
         return pulumi.get(self, "message_type")
 
@@ -130,7 +130,7 @@ class TopicArgs:
     @_utilities.deprecated("""Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.""")
     def topic(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Replaced by `topic_name` after version 1.97.0.
+        Replaced by `topic_name` after version 1.97.0. This parameter conflicts with `topic_name`.
         """
         return pulumi.get(self, "topic")
 
@@ -142,7 +142,7 @@ class TopicArgs:
     @pulumi.getter(name="topicName")
     def topic_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         """
         return pulumi.get(self, "topic_name")
 
@@ -165,7 +165,7 @@ class _TopicState:
         Input properties used for looking up and filtering Topic resources.
 
         :param pulumi.Input[_builtins.str] instance_id: ID of the ONS Instance that owns the topics.
-        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         :param pulumi.Input[_builtins.int] perm: This attribute has been deprecated.
         :param pulumi.Input[_builtins.str] remark: This attribute is a concise description of topic. The length cannot exceed 128.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -173,8 +173,8 @@ class _TopicState:
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
                
                > **NOTE:** At least one of `topic_name` and `topic` should be set.
-        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0.
-        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0. This parameter conflicts with `topic_name`.
+        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         """
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
@@ -213,7 +213,7 @@ class _TopicState:
     @pulumi.getter(name="messageType")
     def message_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         """
         return pulumi.get(self, "message_type")
 
@@ -267,7 +267,7 @@ class _TopicState:
     @_utilities.deprecated("""Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.""")
     def topic(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Replaced by `topic_name` after version 1.97.0.
+        Replaced by `topic_name` after version 1.97.0. This parameter conflicts with `topic_name`.
         """
         return pulumi.get(self, "topic")
 
@@ -279,7 +279,7 @@ class _TopicState:
     @pulumi.getter(name="topicName")
     def topic_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         """
         return pulumi.get(self, "topic_name")
 
@@ -307,7 +307,7 @@ class Topic(pulumi.CustomResource):
 
         For more information about how to use it, see [RocketMQ Topic Management API](https://www.alibabacloud.com/help/doc-detail/29591.html).
 
-        > **NOTE:** Available in 1.53.0+
+        > **NOTE:** Available since v1.53.0+.
 
         ## Example Usage
 
@@ -352,7 +352,7 @@ class Topic(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: ID of the ONS Instance that owns the topics.
-        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         :param pulumi.Input[_builtins.int] perm: This attribute has been deprecated.
         :param pulumi.Input[_builtins.str] remark: This attribute is a concise description of topic. The length cannot exceed 128.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -360,8 +360,8 @@ class Topic(pulumi.CustomResource):
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
                
                > **NOTE:** At least one of `topic_name` and `topic` should be set.
-        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0.
-        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0. This parameter conflicts with `topic_name`.
+        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         """
         ...
     @overload
@@ -374,7 +374,7 @@ class Topic(pulumi.CustomResource):
 
         For more information about how to use it, see [RocketMQ Topic Management API](https://www.alibabacloud.com/help/doc-detail/29591.html).
 
-        > **NOTE:** Available in 1.53.0+
+        > **NOTE:** Available since v1.53.0+.
 
         ## Example Usage
 
@@ -483,7 +483,7 @@ class Topic(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] instance_id: ID of the ONS Instance that owns the topics.
-        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        :param pulumi.Input[_builtins.int] message_type: The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         :param pulumi.Input[_builtins.int] perm: This attribute has been deprecated.
         :param pulumi.Input[_builtins.str] remark: This attribute is a concise description of topic. The length cannot exceed 128.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
@@ -491,8 +491,8 @@ class Topic(pulumi.CustomResource):
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
                
                > **NOTE:** At least one of `topic_name` and `topic` should be set.
-        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0.
-        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        :param pulumi.Input[_builtins.str] topic: Replaced by `topic_name` after version 1.97.0. This parameter conflicts with `topic_name`.
+        :param pulumi.Input[_builtins.str] topic_name: Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -539,7 +539,7 @@ class Topic(pulumi.CustomResource):
     @pulumi.getter(name="messageType")
     def message_type(self) -> pulumi.Output[_builtins.int]:
         """
-        The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details.
+        The type of the message. Read [Ons Topic Create](https://www.alibabacloud.com/help/doc-detail/29591.html) for further details. Valid values: `0`, `1`, `2`, `4`, `5`.
         """
         return pulumi.get(self, "message_type")
 
@@ -577,7 +577,7 @@ class Topic(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'topic' has been deprecated from version 1.97.0. Use 'topic_name' instead.""")
     def topic(self) -> pulumi.Output[_builtins.str]:
         """
-        Replaced by `topic_name` after version 1.97.0.
+        Replaced by `topic_name` after version 1.97.0. This parameter conflicts with `topic_name`.
         """
         return pulumi.get(self, "topic")
 
@@ -585,7 +585,7 @@ class Topic(pulumi.CustomResource):
     @pulumi.getter(name="topicName")
     def topic_name(self) -> pulumi.Output[_builtins.str]:
         """
-        Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with 'GID' or 'CID'. The length cannot exceed 64 characters.
+        Name of the topic. Two topics on a single instance cannot have the same name and the name cannot start with `GID` or `CID`. The length cannot exceed 64 characters.
         """
         return pulumi.get(self, "topic_name")
 

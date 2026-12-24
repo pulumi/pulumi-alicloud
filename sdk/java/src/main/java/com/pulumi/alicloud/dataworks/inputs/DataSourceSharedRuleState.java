@@ -17,14 +17,14 @@ public final class DataSourceSharedRuleState extends com.pulumi.resources.Resour
     public static final DataSourceSharedRuleState Empty = new DataSourceSharedRuleState();
 
     /**
-     * The creation time of the data source sharing rule.
+     * (Int) The creation time of the data source sharing rule.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<Integer> createTime;
 
     /**
-     * @return The creation time of the data source sharing rule.
+     * @return (Int) The creation time of the data source sharing rule.
      * 
      */
     public Optional<Output<Integer>> createTime() {
@@ -47,14 +47,14 @@ public final class DataSourceSharedRuleState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+     * (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
      * 
      */
     @Import(name="dataSourceSharedRuleId")
     private @Nullable Output<String> dataSourceSharedRuleId;
 
     /**
-     * @return The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+     * @return (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
      * 
      */
     public Optional<Output<String>> dataSourceSharedRuleId() {
@@ -136,7 +136,7 @@ public final class DataSourceSharedRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime The creation time of the data source sharing rule.
+         * @param createTime (Int) The creation time of the data source sharing rule.
          * 
          * @return builder
          * 
@@ -147,7 +147,7 @@ public final class DataSourceSharedRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime The creation time of the data source sharing rule.
+         * @param createTime (Int) The creation time of the data source sharing rule.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class DataSourceSharedRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param dataSourceSharedRuleId The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+         * @param dataSourceSharedRuleId (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
          * 
          * @return builder
          * 
@@ -189,7 +189,7 @@ public final class DataSourceSharedRuleState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param dataSourceSharedRuleId The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
+         * @param dataSourceSharedRuleId (String) The data source sharing rule ID, that is, the unique identifier of the data source sharing rule.
          * 
          * @return builder
          * 

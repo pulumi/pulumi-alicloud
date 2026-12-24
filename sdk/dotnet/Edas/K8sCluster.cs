@@ -126,7 +126,7 @@ namespace Pulumi.AliCloud.Edas
     public partial class K8sCluster : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The import status of cluster:
+        /// (Int) The import status of cluster:
         /// `1`: success.
         /// `2`: failed.
         /// `3`: importing.
@@ -136,13 +136,13 @@ namespace Pulumi.AliCloud.Edas
         public Output<int> ClusterImportStatus { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the cluster that you want to create.
+        /// (String) The name of the cluster that you want to create.
         /// </summary>
         [Output("clusterName")]
         public Output<string> ClusterName { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+        /// (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
         /// </summary>
         [Output("clusterType")]
         public Output<int> ClusterType { get; private set; } = null!;
@@ -160,13 +160,13 @@ namespace Pulumi.AliCloud.Edas
         public Output<string?> NamespaceId { get; private set; } = null!;
 
         /// <summary>
-        /// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        /// (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         /// </summary>
         [Output("networkMode")]
         public Output<int> NetworkMode { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the Virtual Private Cloud (VPC) for the cluster.
+        /// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
@@ -238,7 +238,7 @@ namespace Pulumi.AliCloud.Edas
     public sealed class K8sClusterState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The import status of cluster:
+        /// (Int) The import status of cluster:
         /// `1`: success.
         /// `2`: failed.
         /// `3`: importing.
@@ -248,13 +248,13 @@ namespace Pulumi.AliCloud.Edas
         public Input<int>? ClusterImportStatus { get; set; }
 
         /// <summary>
-        /// The name of the cluster that you want to create.
+        /// (String) The name of the cluster that you want to create.
         /// </summary>
         [Input("clusterName")]
         public Input<string>? ClusterName { get; set; }
 
         /// <summary>
-        /// The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
+        /// (Int) The type of the cluster that you want to create. Valid values only: 5: K8s cluster.
         /// </summary>
         [Input("clusterType")]
         public Input<int>? ClusterType { get; set; }
@@ -272,13 +272,13 @@ namespace Pulumi.AliCloud.Edas
         public Input<string>? NamespaceId { get; set; }
 
         /// <summary>
-        /// The network type of the cluster that you want to create. Valid values: 1: classic network. 2: VPC.
+        /// (Int) The network type of the cluster that you want to create. Valid values: `1`: classic network. 2: VPC.
         /// </summary>
         [Input("networkMode")]
         public Input<int>? NetworkMode { get; set; }
 
         /// <summary>
-        /// The ID of the Virtual Private Cloud (VPC) for the cluster.
+        /// (String) The ID of the Virtual Private Cloud (VPC) for the cluster.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }

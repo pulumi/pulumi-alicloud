@@ -170,7 +170,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string?> DropMetrics { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Output("environmentId")]
         public Output<string> EnvironmentId { get; private set; } = null!;
@@ -186,21 +186,25 @@ namespace Pulumi.AliCloud.Arms
         /// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
         /// - Type of ECS: currently supports ECS.
         /// - Type of Cloud: currently supports Cloud.
+        /// - `ECS`
+        /// - `ACK`
+        /// - `Cloud`
+        /// - `ManagedKubernetes`
+        /// - `Kubernetes`
+        /// - `ExternalKubernetes`
+        /// - `One`
         /// </summary>
         [Output("environmentSubType")]
         public Output<string> EnvironmentSubType { get; private set; } = null!;
 
         /// <summary>
-        /// Type of environment.
+        /// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         /// </summary>
         [Output("environmentType")]
         public Output<string> EnvironmentType { get; private set; } = null!;
 
         /// <summary>
         /// Hosting type:
-        /// - none: unmanaged. The default value of the ACK cluster.
-        /// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-        /// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         /// </summary>
         [Output("managedType")]
         public Output<string> ManagedType { get; private set; } = null!;
@@ -292,21 +296,25 @@ namespace Pulumi.AliCloud.Arms
         /// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
         /// - Type of ECS: currently supports ECS.
         /// - Type of Cloud: currently supports Cloud.
+        /// - `ECS`
+        /// - `ACK`
+        /// - `Cloud`
+        /// - `ManagedKubernetes`
+        /// - `Kubernetes`
+        /// - `ExternalKubernetes`
+        /// - `One`
         /// </summary>
         [Input("environmentSubType", required: true)]
         public Input<string> EnvironmentSubType { get; set; } = null!;
 
         /// <summary>
-        /// Type of environment.
+        /// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         /// </summary>
         [Input("environmentType", required: true)]
         public Input<string> EnvironmentType { get; set; } = null!;
 
         /// <summary>
         /// Hosting type:
-        /// - none: unmanaged. The default value of the ACK cluster.
-        /// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-        /// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         /// </summary>
         [Input("managedType")]
         public Input<string>? ManagedType { get; set; }
@@ -356,7 +364,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? DropMetrics { get; set; }
 
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         [Input("environmentId")]
         public Input<string>? EnvironmentId { get; set; }
@@ -372,21 +380,25 @@ namespace Pulumi.AliCloud.Arms
         /// - Type of CS: ACK is currently supported. ManagedKubernetes, Kubernetes, ExternalKubernetes, and One are also supported.
         /// - Type of ECS: currently supports ECS.
         /// - Type of Cloud: currently supports Cloud.
+        /// - `ECS`
+        /// - `ACK`
+        /// - `Cloud`
+        /// - `ManagedKubernetes`
+        /// - `Kubernetes`
+        /// - `ExternalKubernetes`
+        /// - `One`
         /// </summary>
         [Input("environmentSubType")]
         public Input<string>? EnvironmentSubType { get; set; }
 
         /// <summary>
-        /// Type of environment.
+        /// Type of environment. Valid values: `ECS`, `CS`, `Cloud`.
         /// </summary>
         [Input("environmentType")]
         public Input<string>? EnvironmentType { get; set; }
 
         /// <summary>
         /// Hosting type:
-        /// - none: unmanaged. The default value of the ACK cluster.
-        /// - agent: Managed agent (including ksm). Default values of ASK, ACS, and Acone clusters.
-        /// - agent-exproter: Managed agent and exporter. The default value of the cloud service type.
         /// </summary>
         [Input("managedType")]
         public Input<string>? ManagedType { get; set; }

@@ -25,8 +25,6 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * // The ID of an existing ACK cluster used as the gateway service source
- * const clusterId = config.require("clusterId");
  * const _default = new alicloud.vpc.Network("default", {
  *     vpcName: name,
  *     cidrBlock: "10.0.0.0/8",
@@ -36,6 +34,20 @@ import * as utilities from "../utilities";
  *     vpcId: _default.id,
  *     zoneId: "cn-hangzhou-i",
  *     cidrBlock: "10.0.0.0/24",
+ * });
+ * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
+ *     securityGroupName: name,
+ *     vpcId: _default.id,
+ * });
+ * const defaultManagedKubernetes = new alicloud.cs.ManagedKubernetes("default", {
+ *     name: name,
+ *     clusterSpec: "ack.pro.small",
+ *     vswitchIds: [defaultSwitch.id],
+ *     podCidr: "172.16.0.0/16",
+ *     serviceCidr: "172.23.0.0/16",
+ *     slbInternetEnabled: true,
+ *     newNatGateway: true,
+ *     deletionProtection: false,
  * });
  * const defaultGateway = new alicloud.apig.Gateway("default", {
  *     gatewayName: name,
@@ -65,7 +77,12 @@ import * as utilities from "../utilities";
  *     type: "K8S",
  *     gatewayId: defaultGateway.id,
  *     k8sSourceInfo: {
- *         clusterId: clusterId,
+ *         clusterId: defaultManagedKubernetes.id,
+ *         authorizeSecurityGroupRules: [{
+ *             securityGroupId: defaultSecurityGroup.id,
+ *             portRanges: ["8080/8082"],
+ *             description: "Allow gateway access",
+ *         }],
  *     },
  * });
  * ```
@@ -75,6 +92,8 @@ import * as utilities from "../utilities";
  * ## Import
  *
  * APIG Source can be imported using the id, e.g.
+ *
+ * GetSource does not return `authorizeSecurityGroupRules`. If you add non-empty rules after import, the next plan proposes to destroy and replace the Source because the rules are `ForceNew`. Review the plan and arrange a replacement window before applying it.
  *
  * ```sh
  * $ pulumi import alicloud:apig/source:Source example <source_id>
@@ -120,15 +139,15 @@ export class Source extends pulumi.CustomResource {
     }
 
     /**
-     * The reason for the association status.
+     * (String) The reason for the association status.
      */
     declare public /*out*/ readonly associationReason: pulumi.Output<string>;
     /**
-     * The association status of the source.
+     * (String) The association status of the source.
      */
     declare public /*out*/ readonly associationStatus: pulumi.Output<string>;
     /**
-     * The creation timestamp of the source.
+     * (Int) The creation timestamp of the source.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -148,7 +167,7 @@ export class Source extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The name of the source.
+     * (String) The name of the source.
      */
     declare public /*out*/ readonly sourceName: pulumi.Output<string>;
     /**
@@ -156,7 +175,7 @@ export class Source extends pulumi.CustomResource {
      */
     declare public readonly type: pulumi.Output<string>;
     /**
-     * The update timestamp of the source.
+     * (Int) The update timestamp of the source.
      */
     declare public /*out*/ readonly updateTime: pulumi.Output<number>;
 
@@ -212,15 +231,15 @@ export class Source extends pulumi.CustomResource {
  */
 export interface SourceState {
     /**
-     * The reason for the association status.
+     * (String) The reason for the association status.
      */
     associationReason?: pulumi.Input<string | undefined>;
     /**
-     * The association status of the source.
+     * (String) The association status of the source.
      */
     associationStatus?: pulumi.Input<string | undefined>;
     /**
-     * The creation timestamp of the source.
+     * (Int) The creation timestamp of the source.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -240,7 +259,7 @@ export interface SourceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the source.
+     * (String) The name of the source.
      */
     sourceName?: pulumi.Input<string | undefined>;
     /**
@@ -248,7 +267,7 @@ export interface SourceState {
      */
     type?: pulumi.Input<string | undefined>;
     /**
-     * The update timestamp of the source.
+     * (Int) The update timestamp of the source.
      */
     updateTime?: pulumi.Input<number | undefined>;
 }

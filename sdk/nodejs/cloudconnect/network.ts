@@ -23,11 +23,13 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new alicloud.cloudconnect.Network("default", {
+ * const _default = alicloud.resourcemanager.getResourceGroups({});
+ * const defaultNetwork = new alicloud.cloudconnect.Network("default", {
  *     name: name,
  *     description: name,
  *     cidrBlock: "192.168.0.0/24",
  *     isDefault: true,
+ *     resourceGroupId: _default.then(_default => _default.ids?.[0]),
  * });
  * ```
  *
@@ -81,7 +83,7 @@ export class Network extends pulumi.CustomResource {
     }
 
     /**
-     * The CidrBlock of the CCN instance. Defaults to null.
+     * The CidrBlock of the CCN instance. Defaults to `null`.
      */
     declare public readonly cidrBlock: pulumi.Output<string | undefined>;
     /**
@@ -89,13 +91,17 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
      */
     declare public readonly isDefault: pulumi.Output<boolean>;
     /**
      * The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+     */
+    declare public readonly resourceGroupId: pulumi.Output<string>;
 
     /**
      * Create a Network resource with the given unique name, arguments, and options.
@@ -114,6 +120,7 @@ export class Network extends pulumi.CustomResource {
             resourceInputs["description"] = state?.description;
             resourceInputs["isDefault"] = state?.isDefault;
             resourceInputs["name"] = state?.name;
+            resourceInputs["resourceGroupId"] = state?.resourceGroupId;
         } else {
             const args = argsOrState as NetworkArgs | undefined;
             if (args?.isDefault === undefined && !opts.urn) {
@@ -123,6 +130,7 @@ export class Network extends pulumi.CustomResource {
             resourceInputs["description"] = args?.description;
             resourceInputs["isDefault"] = args?.isDefault;
             resourceInputs["name"] = args?.name;
+            resourceInputs["resourceGroupId"] = args?.resourceGroupId;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(Network.__pulumiType, name, resourceInputs, opts);
@@ -134,7 +142,7 @@ export class Network extends pulumi.CustomResource {
  */
 export interface NetworkState {
     /**
-     * The CidrBlock of the CCN instance. Defaults to null.
+     * The CidrBlock of the CCN instance. Defaults to `null`.
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
@@ -142,13 +150,17 @@ export interface NetworkState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
      */
     isDefault?: pulumi.Input<boolean | undefined>;
     /**
      * The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
 }
 
 /**
@@ -156,7 +168,7 @@ export interface NetworkState {
  */
 export interface NetworkArgs {
     /**
-     * The CidrBlock of the CCN instance. Defaults to null.
+     * The CidrBlock of the CCN instance. Defaults to `null`.
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
@@ -164,11 +176,15 @@ export interface NetworkArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace.
+     * Created by default. If the client does not have ccn in the binding, it will create a ccn for the user to replace. **Note: The parameter is immutable after resource creation.**
      */
     isDefault: pulumi.Input<boolean>;
     /**
      * The name of the CCN instance. The name can contain 2 to 128 characters including a-z, A-Z, 0-9, periods, underlines, and hyphens. The name must start with an English letter, but cannot start with http:// or https://.
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * The ID of the resource group to which the CCN instance belongs. If it is not set, the CCN instance is created in the default resource group and the actual resource group ID is exported. Changing this value moves the CCN instance to the specified resource group in place, without recreating it. Removing this argument from the configuration leaves the CCN instance in its current resource group.
+     */
+    resourceGroupId?: pulumi.Input<string | undefined>;
 }

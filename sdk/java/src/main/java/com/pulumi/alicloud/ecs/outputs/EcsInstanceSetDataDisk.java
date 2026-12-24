@@ -20,7 +20,7 @@ public final class EcsInstanceSetDataDisk {
      */
     private @Nullable String autoSnapshotPolicyId;
     /**
-     * @return The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+     * @return The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
      * 
      */
     private @Nullable String diskCategory;
@@ -73,7 +73,7 @@ public final class EcsInstanceSetDataDisk {
         return Optional.ofNullable(this.autoSnapshotPolicyId);
     }
     /**
-     * @return The category of the disk. Valid values: `cloudEfficiency`, `cloudSsd`, `cloudEssd`, `cloud`.
+     * @return The category of the disk. Valid values: `cloud`, `cloudAuto`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`.
      * 
      */
     public Optional<String> diskCategory() {

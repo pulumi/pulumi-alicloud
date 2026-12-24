@@ -101,14 +101,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:esa/customResponseCodeRule:CustomResponseCodeRule")
 public class CustomResponseCodeRule extends com.pulumi.resources.CustomResource {
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      * 
      */
     @Export(name="configId", refs={String.class}, tree="[0]")
     private Output<String> configId;
 
     /**
-     * @return The ID of the configuration.
+     * @return (String) The ID of the configuration.
      * 
      */
     public Output<String> configId() {
@@ -163,20 +163,14 @@ public class CustomResponseCodeRule extends com.pulumi.resources.CustomResource 
         return Codegen.optional(this.rule);
     }
     /**
-     * Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     * 
-     * - on
-     * - off
+     * Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      * 
      */
     @Export(name="ruleEnable", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ruleEnable;
 
     /**
-     * @return Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     * 
-     * - on
-     * - off
+     * @return Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      * 
      */
     public Output<Optional<String>> ruleEnable() {

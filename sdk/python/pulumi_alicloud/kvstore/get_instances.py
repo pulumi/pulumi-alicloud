@@ -102,7 +102,7 @@ class GetInstancesResult:
     @pulumi.getter(name="architectureType")
     def architecture_type(self) -> Optional[_builtins.str]:
         """
-        The architecture type of the instance.
+        (String) The architecture type of the instance.
         """
         return pulumi.get(self, "architecture_type")
 
@@ -120,7 +120,7 @@ class GetInstancesResult:
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> Optional[_builtins.str]:
         """
-        The engine version of the instance.
+        (String) The engine version of the instance.
         """
         return pulumi.get(self, "engine_version")
 
@@ -146,7 +146,7 @@ class GetInstancesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of KVStore Instance IDs.
+        (List) A list of KVStore Instance IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -154,7 +154,7 @@ class GetInstancesResult:
     @pulumi.getter(name="instanceClass")
     def instance_class(self) -> Optional[_builtins.str]:
         """
-        Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
+        (String) Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
         """
         return pulumi.get(self, "instance_class")
 
@@ -162,7 +162,7 @@ class GetInstancesResult:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
+        (String) Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
         """
         return pulumi.get(self, "instance_type")
 
@@ -170,7 +170,7 @@ class GetInstancesResult:
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
         """
-        A list of KVStore Instances. Its every element contains the following attributes:
+        A list of KVStore Instances.
         """
         return pulumi.get(self, "instances")
 
@@ -183,7 +183,7 @@ class GetInstancesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of KVStore Instance names.
+        (List) A list of KVStore Instance names.
         """
         return pulumi.get(self, "names")
 
@@ -191,7 +191,7 @@ class GetInstancesResult:
     @pulumi.getter(name="networkType")
     def network_type(self) -> Optional[_builtins.str]:
         """
-        The network type of the instance.
+        (String) The network type of the instance.
         """
         return pulumi.get(self, "network_type")
 
@@ -204,7 +204,7 @@ class GetInstancesResult:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> Optional[_builtins.str]:
         """
-        Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+        (String) Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
         """
         return pulumi.get(self, "payment_type")
 
@@ -212,7 +212,7 @@ class GetInstancesResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group to which the instance belongs.
+        (String) The ID of the resource group to which the instance belongs.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -220,7 +220,7 @@ class GetInstancesResult:
     @pulumi.getter(name="searchKey")
     def search_key(self) -> Optional[_builtins.str]:
         """
-        The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
+        (String) The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
         """
         return pulumi.get(self, "search_key")
 
@@ -228,7 +228,7 @@ class GetInstancesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the instance.
+        (String) Status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -236,7 +236,7 @@ class GetInstancesResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the resource.
+        (Map) A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -244,7 +244,7 @@ class GetInstancesResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        VPC ID the instance belongs to.
+        (String) VPC ID the instance belongs to.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -252,7 +252,7 @@ class GetInstancesResult:
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> Optional[_builtins.str]:
         """
-        VSwitch ID the instance belongs to.
+        (String) VSwitch ID the instance belongs to.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -260,7 +260,7 @@ class GetInstancesResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The ID of zone.
+        (String) The ID of zone.
         """
         return pulumi.get(self, "zone_id")
 

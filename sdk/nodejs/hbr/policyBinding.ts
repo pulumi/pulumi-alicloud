@@ -71,34 +71,61 @@ import * as utilities from "../utilities";
  *
  * const config = new pulumi.Config();
  * const name = config.get("name") || "terraform-example";
- * const _default = new random.index.Integer("default", {
+ * const defaultInteger = new random.index.Integer("default", {
  *     max: 99999,
  *     min: 10000,
  * });
  * const defaultVault = new alicloud.hbr.Vault("default", {
  *     vaultType: "STANDARD",
- *     vaultName: `example-value-${_default.result}`,
+ *     vaultName: `example-value-${defaultInteger.result}`,
  * });
  * const defaultPolicy = new alicloud.hbr.Policy("default", {
- *     policyName: `example-value-${_default.result}`,
+ *     policyName: `example-value-${defaultInteger.result}`,
  *     rules: [{
  *         ruleType: "BACKUP",
  *         backupType: "COMPLETE",
  *         schedule: "I|1631685600|P1D",
  *         retention: 7,
  *         archiveDays: 0,
- *         vaultId: defaultVault.id,
  *     }],
  *     policyDescription: "policy example",
  * });
+ * const _default = alicloud.getZones({
+ *     availableResourceCreation: "Instance",
+ * });
+ * const defaultGetImages = alicloud.ecs.getImages({
+ *     nameRegex: "^aliyun_2_1903_x64_20G_alibase",
+ *     mostRecent: true,
+ *     owners: "system",
+ * });
+ * const defaultGetInstanceTypes = Promise.all([_default, defaultGetImages]).then(([_default, defaultGetImages]) => alicloud.ecs.getInstanceTypes({
+ *     availabilityZone: _default.zones?.[0]?.id,
+ *     instanceTypeFamily: "ecs.g7",
+ *     systemDiskCategory: "cloud_essd",
+ *     imageId: defaultGetImages.images?.[0]?.id,
+ * }));
+ * const defaultNetwork = new alicloud.vpc.Network("default", {
+ *     vpcName: `example-value-${defaultInteger.result}`,
+ *     cidrBlock: "172.16.0.0/12",
+ * });
+ * const defaultSwitch = new alicloud.vpc.Switch("default", {
+ *     vswitchName: `example-value-${defaultInteger.result}`,
+ *     cidrBlock: "172.16.0.0/24",
+ *     zoneId: _default.then(_default => _default.zones?.[0]?.id),
+ *     vpcId: defaultNetwork.id,
+ * });
+ * const defaultSecurityGroup = new alicloud.ecs.SecurityGroup("default", {
+ *     securityGroupName: `example-value-${defaultInteger.result}`,
+ *     vpcId: defaultNetwork.id,
+ * });
  * const defaultInstance = new alicloud.ecs.Instance("default", {
- *     instanceName: `example-value-${_default.result}`,
- *     instanceType: "ecs.g7.large",
- *     imageId: "aliyun_2_1903_x64_7h_cor_4.0.40_alibase",
- *     systemDisk: [{
- *         category: "cloud_essd",
- *         size: "40",
- *     }],
+ *     instanceName: `example-value-${defaultInteger.result}`,
+ *     instanceType: defaultGetInstanceTypes.then(defaultGetInstanceTypes => defaultGetInstanceTypes.instanceTypes?.[0]?.id),
+ *     imageId: defaultGetImages.then(defaultGetImages => defaultGetImages.images?.[0]?.id),
+ *     vswitchId: defaultSwitch.id,
+ *     securityGroups: [defaultSecurityGroup.id],
+ *     systemDiskCategory: "cloud_essd",
+ *     systemDiskSize: 40,
  * });
  * const defaultPolicyBinding = new alicloud.hbr.PolicyBinding("default", {
  *     sourceType: "UDM_ECS",
@@ -117,6 +144,46 @@ import * as utilities from "../utilities";
  *             enableWriters: true,
  *         },
  *     },
+ * });
+ * ```
+ *
+ * CPFS Agentless Backup
+ *
+ * This example binds an existing CPFS for Lingjun file system to an HBR policy. Set `cpfsFileSystemId` to the `bmcpfs-*` file system ID.
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ * import * as random from "@pulumi/random";
+ *
+ * const config = new pulumi.Config();
+ * // The ID of an existing CPFS for Lingjun file system, for example bmcpfs-*.
+ * const cpfsFileSystemId = config.require("cpfsFileSystemId");
+ * const name = config.get("name") || "terraform-example-cpfs";
+ * const _default = new random.index.Integer("default", {
+ *     max: 99999,
+ *     min: 10000,
+ * });
+ * const defaultVault = new alicloud.hbr.Vault("default", {
+ *     vaultType: "STANDARD",
+ *     vaultName: `${name}-${_default.result}`,
+ * });
+ * const defaultPolicy = new alicloud.hbr.Policy("default", {
+ *     policyName: `${name}-${_default.result}`,
+ *     rules: [{
+ *         ruleType: "BACKUP",
+ *         backupType: "COMPLETE",
+ *         schedule: "I|1631685600|P1D",
+ *         retention: 7,
+ *         archiveDays: 0,
+ *         vaultId: defaultVault.id,
+ *     }],
+ * });
+ * const defaultPolicyBinding = new alicloud.hbr.PolicyBinding("default", {
+ *     sourceType: "CPFS",
+ *     policyId: defaultPolicy.id,
+ *     dataSourceId: cpfsFileSystemId,
+ *     source: "[\"/\"]",
  * });
  * ```
  *
@@ -174,7 +241,7 @@ export class PolicyBinding extends pulumi.CustomResource {
      */
     declare public readonly advancedOptions: pulumi.Output<outputs.hbr.PolicyBindingAdvancedOptions>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -182,7 +249,7 @@ export class PolicyBinding extends pulumi.CustomResource {
      */
     declare public readonly crossAccountRoleName: pulumi.Output<string | undefined>;
     /**
-     * Cross-account type, supported
+     * Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
      */
     declare public readonly crossAccountType: pulumi.Output<string>;
     /**
@@ -190,7 +257,7 @@ export class PolicyBinding extends pulumi.CustomResource {
      */
     declare public readonly crossAccountUserId: pulumi.Output<number | undefined>;
     /**
-     * The data source ID.
+     * The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
      */
     declare public readonly dataSourceId: pulumi.Output<string>;
     /**
@@ -200,11 +267,11 @@ export class PolicyBinding extends pulumi.CustomResource {
      */
     declare public readonly disabled: pulumi.Output<boolean | undefined>;
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.log"]`.
      */
     declare public readonly exclude: pulumi.Output<string | undefined>;
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.txt"]`.
      */
     declare public readonly include: pulumi.Output<string | undefined>;
     /**
@@ -216,7 +283,7 @@ export class PolicyBinding extends pulumi.CustomResource {
      */
     declare public readonly policyId: pulumi.Output<string>;
     /**
-     * When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+     * The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `["/"]`.
      */
     declare public readonly source: pulumi.Output<string | undefined>;
     /**
@@ -227,6 +294,7 @@ export class PolicyBinding extends pulumi.CustomResource {
      * - `ECS_FILE`: indicates that the ECS file is backed up.
      * - `File`: indicates a local File backup.
      * - `OTS`: indicates the Tablestore backup.
+     * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
      */
     declare public readonly sourceType: pulumi.Output<string>;
     /**
@@ -292,7 +360,7 @@ export interface PolicyBindingState {
      */
     advancedOptions?: pulumi.Input<inputs.hbr.PolicyBindingAdvancedOptions | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -300,7 +368,7 @@ export interface PolicyBindingState {
      */
     crossAccountRoleName?: pulumi.Input<string | undefined>;
     /**
-     * Cross-account type, supported
+     * Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
      */
     crossAccountType?: pulumi.Input<string | undefined>;
     /**
@@ -308,7 +376,7 @@ export interface PolicyBindingState {
      */
     crossAccountUserId?: pulumi.Input<number | undefined>;
     /**
-     * The data source ID.
+     * The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
      */
     dataSourceId?: pulumi.Input<string | undefined>;
     /**
@@ -318,11 +386,11 @@ export interface PolicyBindingState {
      */
     disabled?: pulumi.Input<boolean | undefined>;
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.log"]`.
      */
     exclude?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.txt"]`.
      */
     include?: pulumi.Input<string | undefined>;
     /**
@@ -334,7 +402,7 @@ export interface PolicyBindingState {
      */
     policyId?: pulumi.Input<string | undefined>;
     /**
-     * When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+     * The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `["/"]`.
      */
     source?: pulumi.Input<string | undefined>;
     /**
@@ -345,6 +413,7 @@ export interface PolicyBindingState {
      * - `ECS_FILE`: indicates that the ECS file is backed up.
      * - `File`: indicates a local File backup.
      * - `OTS`: indicates the Tablestore backup.
+     * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**
@@ -366,7 +435,7 @@ export interface PolicyBindingArgs {
      */
     crossAccountRoleName?: pulumi.Input<string | undefined>;
     /**
-     * Cross-account type, supported
+     * Cross-account type, supported. Valid values: `SELF_ACCOUNT`, `CROSS_ACCOUNT`.
      */
     crossAccountType?: pulumi.Input<string | undefined>;
     /**
@@ -374,7 +443,7 @@ export interface PolicyBindingArgs {
      */
     crossAccountUserId?: pulumi.Input<number | undefined>;
     /**
-     * The data source ID.
+     * The data source ID. When `sourceType` is `CPFS`, the value is a CPFS for Lingjun file system ID, for example a `bmcpfs-*` ID.
      */
     dataSourceId?: pulumi.Input<string | undefined>;
     /**
@@ -384,11 +453,11 @@ export interface PolicyBindingArgs {
      */
     disabled?: pulumi.Input<boolean | undefined>;
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates a file type that does not need to be backed up. All files of this type are not backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.log"]`.
      */
     exclude?: pulumi.Input<string | undefined>;
     /**
-     * This parameter is required only when the value of SourceType is ECS_FILE or File. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported.
+     * This parameter is supported when `sourceType` is `ECS_FILE`, `File`, `NAS` or `CPFS`. Indicates the file types to be backed up, and all files of these types are backed up. A maximum of 255 characters is supported. For `CPFS`, use a JSON array string such as `["*.txt"]`.
      */
     include?: pulumi.Input<string | undefined>;
     /**
@@ -400,7 +469,7 @@ export interface PolicyBindingArgs {
      */
     policyId?: pulumi.Input<string | undefined>;
     /**
-     * When SourceType is OSS, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up.
+     * The backup source. When `sourceType` is `OSS`, a prefix is specified to be backed up. If it is not specified, the entire root directory of the Bucket is backed up. When `sourceType` is `CPFS`, the value is required and is a JSON array string of backup paths that supports multiple paths; the root path is `["/"]`.
      */
     source?: pulumi.Input<string | undefined>;
     /**
@@ -411,6 +480,7 @@ export interface PolicyBindingArgs {
      * - `ECS_FILE`: indicates that the ECS file is backed up.
      * - `File`: indicates a local File backup.
      * - `OTS`: indicates the Tablestore backup.
+     * - `CPFS`: indicates CPFS for Lingjun agentless backup. The file system ID uses the `bmcpfs-*` format.
      */
     sourceType?: pulumi.Input<string | undefined>;
     /**

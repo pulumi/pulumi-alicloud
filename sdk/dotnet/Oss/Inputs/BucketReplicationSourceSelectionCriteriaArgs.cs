@@ -13,6 +13,12 @@ namespace Pulumi.AliCloud.Oss.Inputs
     public sealed class BucketReplicationSourceSelectionCriteriaArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
+        /// Specifies whether to replicate delete markers generated in the source bucket. See `IncrementalDeleteMarker` below.
+        /// </summary>
+        [Input("incrementalDeleteMarker")]
+        public Input<Inputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs>? IncrementalDeleteMarker { get; set; }
+
+        /// <summary>
         /// Filter source objects encrypted by using SSE-KMS. See `SseKmsEncryptedObjects` below.
         /// </summary>
         [Input("sseKmsEncryptedObjects")]

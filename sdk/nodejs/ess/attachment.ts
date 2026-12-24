@@ -156,11 +156,11 @@ export class Attachment extends pulumi.CustomResource {
     }
 
     /**
-     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
      */
     declare public readonly entrusted: pulumi.Output<boolean | undefined>;
     /**
-     * Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+     * Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
@@ -234,11 +234,11 @@ export class Attachment extends pulumi.CustomResource {
  */
 export interface AttachmentState {
     /**
-     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
      */
     entrusted?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+     * Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -274,11 +274,11 @@ export interface AttachmentState {
  */
 export interface AttachmentArgs {
     /**
-     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group.
+     * Specifies whether the scaling group manages the lifecycles of the instances that are manually added to the scaling group. Default Value: `false`.
      */
     entrusted?: pulumi.Input<boolean | undefined>;
     /**
-     * Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to false.
+     * Whether to remove forcibly "AutoCreated" ECS instances in order to release scaling group capacity "MaxSize" for attaching ECS instances. Default to `false`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**

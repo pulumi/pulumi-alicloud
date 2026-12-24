@@ -57,7 +57,7 @@ class GetAggregatorsResult:
     @pulumi.getter
     def aggregators(self) -> Sequence['outputs.GetAggregatorsAggregatorResult']:
         """
-        A list of config aggregators. Each element contains the following attributes:
+        A list of config aggregators.
         """
         return pulumi.get(self, "aggregators")
 
@@ -88,7 +88,7 @@ class GetAggregatorsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Aggregator names.
+        (List) A list of Aggregator names.
         """
         return pulumi.get(self, "names")
 
@@ -101,7 +101,7 @@ class GetAggregatorsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -151,7 +151,7 @@ def get_aggregators(enable_details: Optional[_builtins.bool] = None,
     :param Sequence[_builtins.str] ids: A list of aggregator ids.
     :param _builtins.str name_regex: A regex string to filter results by aggregator name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+    :param _builtins.str status: The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -200,7 +200,7 @@ def get_aggregators_output(enable_details: pulumi.Input[Optional[_builtins.bool]
     :param Sequence[_builtins.str] ids: A list of aggregator ids.
     :param _builtins.str name_regex: A regex string to filter results by aggregator name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+    :param _builtins.str status: The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

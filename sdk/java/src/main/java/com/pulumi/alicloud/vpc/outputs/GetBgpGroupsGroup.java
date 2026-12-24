@@ -13,158 +13,158 @@ import java.util.Objects;
 @CustomType
 public final class GetBgpGroupsGroup {
     /**
-     * @return The key used by the BGP group.
+     * @return (String) The key used by the BGP group.
      * 
      */
     private String authKey;
     /**
-     * @return The name of the BGP group.
+     * @return (String) The name of the BGP group.
      * 
      */
     private String bgpGroupName;
     /**
-     * @return Description of the BGP group.
+     * @return (String) Description of the BGP group.
      * 
      */
     private String description;
     /**
-     * @return The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+     * @return (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
      * 
      */
     private String hold;
     /**
-     * @return The ID of the Bgp Group.
+     * @return (String) The ID of the Bgp Group.
      * 
      */
     private String id;
     /**
-     * @return IP version.
+     * @return (String) IP version.
      * 
      */
     private String ipVersion;
     /**
-     * @return Whether the AS number is false.
+     * @return (Bool) Whether the AS number is false.
      * 
      */
     private Boolean isFakeAsn;
     /**
-     * @return The keepalive time.
+     * @return (String) The keepalive time.
      * 
      */
     private String keepalive;
     /**
-     * @return The local AS number.
+     * @return (Int) The local AS number.
      * 
      */
     private Integer localAsn;
     /**
-     * @return The autonomous system (AS) number of the BGP peer.
+     * @return (Int) The autonomous system (AS) number of the BGP peer.
      * 
      */
     private Integer peerAsn;
     /**
-     * @return Routing limits.
+     * @return (String) Routing limits.
      * 
      */
     private String routeLimit;
     /**
-     * @return The ID of the VBR.
+     * @return The ID of the virtual border router (VBR) that is associated with the BGP group.
      * 
      */
     private String routerId;
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
      * 
      */
     private String status;
 
     private GetBgpGroupsGroup() {}
     /**
-     * @return The key used by the BGP group.
+     * @return (String) The key used by the BGP group.
      * 
      */
     public String authKey() {
         return this.authKey;
     }
     /**
-     * @return The name of the BGP group.
+     * @return (String) The name of the BGP group.
      * 
      */
     public String bgpGroupName() {
         return this.bgpGroupName;
     }
     /**
-     * @return Description of the BGP group.
+     * @return (String) Description of the BGP group.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+     * @return (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
      * 
      */
     public String hold() {
         return this.hold;
     }
     /**
-     * @return The ID of the Bgp Group.
+     * @return (String) The ID of the Bgp Group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return IP version.
+     * @return (String) IP version.
      * 
      */
     public String ipVersion() {
         return this.ipVersion;
     }
     /**
-     * @return Whether the AS number is false.
+     * @return (Bool) Whether the AS number is false.
      * 
      */
     public Boolean isFakeAsn() {
         return this.isFakeAsn;
     }
     /**
-     * @return The keepalive time.
+     * @return (String) The keepalive time.
      * 
      */
     public String keepalive() {
         return this.keepalive;
     }
     /**
-     * @return The local AS number.
+     * @return (Int) The local AS number.
      * 
      */
     public Integer localAsn() {
         return this.localAsn;
     }
     /**
-     * @return The autonomous system (AS) number of the BGP peer.
+     * @return (Int) The autonomous system (AS) number of the BGP peer.
      * 
      */
     public Integer peerAsn() {
         return this.peerAsn;
     }
     /**
-     * @return Routing limits.
+     * @return (String) Routing limits.
      * 
      */
     public String routeLimit() {
         return this.routeLimit;
     }
     /**
-     * @return The ID of the VBR.
+     * @return The ID of the virtual border router (VBR) that is associated with the BGP group.
      * 
      */
     public String routerId() {
         return this.routerId;
     }
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
      * 
      */
     public String status() {

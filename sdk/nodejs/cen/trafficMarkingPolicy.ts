@@ -103,15 +103,15 @@ export class TrafficMarkingPolicy extends pulumi.CustomResource {
      */
     declare public readonly markingDscp: pulumi.Output<number>;
     /**
-     * Priority
+     * The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
      */
     declare public readonly priority: pulumi.Output<number>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly trafficMarkingPolicyId: pulumi.Output<string>;
     /**
@@ -199,15 +199,15 @@ export interface TrafficMarkingPolicyState {
      */
     markingDscp?: pulumi.Input<number | undefined>;
     /**
-     * Priority
+     * The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
      */
     priority?: pulumi.Input<number | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     trafficMarkingPolicyId?: pulumi.Input<string | undefined>;
     /**
@@ -246,7 +246,7 @@ export interface TrafficMarkingPolicyArgs {
      */
     markingDscp: pulumi.Input<number>;
     /**
-     * Priority
+     * The priority of the traffic marking policy. Valid values: `1` to `100`. In a transit router instance, each traffic marking policy must have a unique priority; a smaller value indicates a higher priority.
      */
     priority: pulumi.Input<number>;
     /**

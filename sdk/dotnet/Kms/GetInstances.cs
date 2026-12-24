@@ -584,12 +584,12 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Instance IDs.
+        /// (List) A list of Instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceName;
         /// <summary>
-        /// A list of Instance Entries. Each element contains the following attributes:
+        /// A list of Instance Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? OutputFile;

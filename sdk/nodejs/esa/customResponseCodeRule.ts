@@ -98,7 +98,7 @@ export class CustomResponseCodeRule extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      */
     declare public /*out*/ readonly configId: pulumi.Output<string>;
     /**
@@ -117,10 +117,7 @@ export class CustomResponseCodeRule extends pulumi.CustomResource {
      */
     declare public readonly rule: pulumi.Output<string | undefined>;
     /**
-     * Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     *
-     * - on
-     * - off
+     * Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      */
     declare public readonly ruleEnable: pulumi.Output<string | undefined>;
     /**
@@ -193,7 +190,7 @@ export class CustomResponseCodeRule extends pulumi.CustomResource {
  */
 export interface CustomResponseCodeRuleState {
     /**
-     * The ID of the configuration.
+     * (String) The ID of the configuration.
      */
     configId?: pulumi.Input<string | undefined>;
     /**
@@ -212,10 +209,7 @@ export interface CustomResponseCodeRuleState {
      */
     rule?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     *
-     * - on
-     * - off
+     * Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**
@@ -256,10 +250,7 @@ export interface CustomResponseCodeRuleArgs {
      */
     rule?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the rule. Valid values: You do not need to set this parameter when you add global configurations. Valid values:
-     *
-     * - on
-     * - off
+     * Specifies whether to enable the rule. You do not need to set this parameter when you add global configurations. Valid values:
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**

@@ -18,6 +18,8 @@ import (
 //
 // > **NOTE:** Available since v1.235.0.
 //
+// > **NOTE:** `CreateExpressConnectRouterAssociation` is required before creating this attachment. Keep the association-to-attachment reference shown below so Terraform creates them in that order and destroys this independently managed attachment before the association. Only an association configured with `createAttachment = true` may delete its owned TR-side attachment together with the association; independently managed or unknown-ownership attachments are not automatically deleted.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -111,13 +113,13 @@ type TransitRouterEcrAttachment struct {
 
 	// CenId
 	CenId pulumi.StringPtrOutput `pulumi:"cenId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// EcrId
 	EcrId pulumi.StringOutput `pulumi:"ecrId"`
 	// EcrOwnerId
 	EcrOwnerId pulumi.IntPtrOutput `pulumi:"ecrOwnerId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -164,13 +166,13 @@ func GetTransitRouterEcrAttachment(ctx *pulumi.Context,
 type transitRouterEcrAttachmentState struct {
 	// CenId
 	CenId *string `pulumi:"cenId"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime *string `pulumi:"createTime"`
 	// EcrId
 	EcrId *string `pulumi:"ecrId"`
 	// EcrOwnerId
 	EcrOwnerId *int `pulumi:"ecrOwnerId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
@@ -185,13 +187,13 @@ type transitRouterEcrAttachmentState struct {
 type TransitRouterEcrAttachmentState struct {
 	// CenId
 	CenId pulumi.StringPtrInput
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringPtrInput
 	// EcrId
 	EcrId pulumi.StringPtrInput
 	// EcrOwnerId
 	EcrOwnerId pulumi.IntPtrInput
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
@@ -340,7 +342,7 @@ func (o TransitRouterEcrAttachmentOutput) CenId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *TransitRouterEcrAttachment) pulumi.StringPtrOutput { return v.CenId }).(pulumi.StringPtrOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o TransitRouterEcrAttachmentOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterEcrAttachment) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -355,7 +357,7 @@ func (o TransitRouterEcrAttachmentOutput) EcrOwnerId() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *TransitRouterEcrAttachment) pulumi.IntPtrOutput { return v.EcrOwnerId }).(pulumi.IntPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o TransitRouterEcrAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterEcrAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

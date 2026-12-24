@@ -233,20 +233,20 @@ namespace Pulumi.AliCloud.Ga
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Bandwidth Package names.
+        /// (List) A list of Bandwidth Package names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Ga Bandwidth Packages. Each element contains the following attributes:
+        /// A list of Ga Bandwidth Packages.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetBandwidthPackagesPackageResult> Packages;
         /// <summary>
-        /// The status of the bandwidth plan.
+        /// (String) The status of the bandwidth plan.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The type of the bandwidth packet. China station only supports return to basic.
+        /// (String) The type of the bandwidth packet. China station only supports return to basic.
         /// </summary>
         public readonly string? Type;
 

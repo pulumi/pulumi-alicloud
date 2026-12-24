@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Message
     public partial class ServiceQueue : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.223.2) The time when the queue was created.
+        /// (Int, Available since v1.223.2) The time when the queue was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -81,7 +81,7 @@ namespace Pulumi.AliCloud.Message
         public Output<bool> EnableSse { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `True` after server-side encryption is disabled because existing messages are still stored as encrypted.
+        /// (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `True` after server-side encryption is disabled because existing messages are still stored as encrypted.
         /// </summary>
         [Output("encryptionEnabled")]
         public Output<bool> EncryptionEnabled { get; private set; } = null!;
@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.Message
         public Output<string> QueueType { get; private set; } = null!;
 
         /// <summary>
-        /// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        /// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         /// </summary>
         [Output("sseAlgorithm")]
         public Output<string> SseAlgorithm { get; private set; } = null!;
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.Message
         public Input<string>? QueueType { get; set; }
 
         /// <summary>
-        /// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        /// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         /// </summary>
         [Input("sseAlgorithm")]
         public Input<string>? SseAlgorithm { get; set; }
@@ -309,7 +309,7 @@ namespace Pulumi.AliCloud.Message
     public sealed class ServiceQueueState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.223.2) The time when the queue was created.
+        /// (Int, Available since v1.223.2) The time when the queue was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -333,7 +333,7 @@ namespace Pulumi.AliCloud.Message
         public Input<bool>? EnableSse { get; set; }
 
         /// <summary>
-        /// (Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `True` after server-side encryption is disabled because existing messages are still stored as encrypted.
+        /// (Bool, Available since v1.291.0) Indicates whether server-side encryption is applied to the queue. The value remains `True` after server-side encryption is disabled because existing messages are still stored as encrypted.
         /// </summary>
         [Input("encryptionEnabled")]
         public Input<bool>? EncryptionEnabled { get; set; }
@@ -381,7 +381,7 @@ namespace Pulumi.AliCloud.Message
         public Input<string>? QueueType { get; set; }
 
         /// <summary>
-        /// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`.
+        /// The encryption algorithm that is used to encrypt the messages in the queue. Valid value: `AES-256-GCM`. Valid values: `AES-256-GCM`.
         /// </summary>
         [Input("sseAlgorithm")]
         public Input<string>? SseAlgorithm { get; set; }

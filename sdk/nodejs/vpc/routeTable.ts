@@ -88,7 +88,7 @@ export class RouteTable extends pulumi.CustomResource {
      */
     declare public readonly associateType: pulumi.Output<string>;
     /**
-     * The creation time of the routing table
+     * (String) The creation time of the routing table
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -96,13 +96,13 @@ export class RouteTable extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+     * . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * Resource group ID.
+     * (String) Resource group ID.
      */
     declare public /*out*/ readonly resourceGroupId: pulumi.Output<string>;
     /**
@@ -114,7 +114,7 @@ export class RouteTable extends pulumi.CustomResource {
      */
     declare public readonly routeTableName: pulumi.Output<string>;
     /**
-     * Routing table state
+     * (String) Routing table state
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -183,7 +183,7 @@ export interface RouteTableState {
      */
     associateType?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the routing table
+     * (String) The creation time of the routing table
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -191,13 +191,13 @@ export interface RouteTableState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+     * . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Resource group ID.
+     * (String) Resource group ID.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
@@ -209,7 +209,7 @@ export interface RouteTableState {
      */
     routeTableName?: pulumi.Input<string | undefined>;
     /**
-     * Routing table state
+     * (String) Routing table state
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -239,7 +239,7 @@ export interface RouteTableArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.119.1. New field 'route_table_name' instead.
+     * . Field `name` has been deprecated from provider version 1.119.1. New field `routeTableName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.119.1. New field 'route_table_name' instead.
      */

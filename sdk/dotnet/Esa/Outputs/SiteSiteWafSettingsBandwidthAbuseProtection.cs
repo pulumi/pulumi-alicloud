@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.Esa.Outputs
         /// </summary>
         public readonly string? Action;
         /// <summary>
-        /// Rule ID.
+        /// (Int) Rule ID.
         /// </summary>
         public readonly int? Id;
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         public readonly string? Status;
 

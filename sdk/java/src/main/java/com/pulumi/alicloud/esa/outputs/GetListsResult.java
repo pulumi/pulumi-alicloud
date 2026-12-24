@@ -22,13 +22,13 @@ public final class GetListsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Lists. Each element contains the following attributes:
+     * @return A list of Lists.
      * 
      */
     private List<GetListsList> lists;
     private @Nullable String nameRegex;
     /**
-     * @return A list of List names.
+     * @return (List) A list of List names.
      * 
      */
     private List<String> names;
@@ -47,7 +47,7 @@ public final class GetListsResult {
         return this.ids;
     }
     /**
-     * @return A list of Lists. Each element contains the following attributes:
+     * @return A list of Lists.
      * 
      */
     public List<GetListsList> lists() {
@@ -57,7 +57,7 @@ public final class GetListsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of List names.
+     * @return (List) A list of List names.
      * 
      */
     public List<String> names() {

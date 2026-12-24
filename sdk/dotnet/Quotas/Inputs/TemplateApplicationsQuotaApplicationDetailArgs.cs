@@ -13,25 +13,25 @@ namespace Pulumi.AliCloud.Quotas.Inputs
     public sealed class TemplateApplicationsQuotaApplicationDetailArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Alibaba Cloud account (primary account).
+        /// (String) Alibaba Cloud account (primary account).
         /// </summary>
         [Input("aliyunUid")]
         public Input<string>? AliyunUid { get; set; }
 
         /// <summary>
-        /// The ID of the quota promotion request.
+        /// (String) The ID of the quota promotion request.
         /// </summary>
         [Input("applicationId")]
         public Input<string>? ApplicationId { get; set; }
 
         /// <summary>
-        /// The approved quota value of the quota increase request.
+        /// (Float) The approved quota value of the quota increase request.
         /// </summary>
         [Input("approveValue")]
         public Input<double>? ApproveValue { get; set; }
 
         /// <summary>
-        /// Approval comments on quota increase applications.
+        /// (String) Approval comments on quota increase applications.
         /// </summary>
         [Input("auditReason")]
         public Input<string>? AuditReason { get; set; }
@@ -57,52 +57,57 @@ namespace Pulumi.AliCloud.Quotas.Inputs
         public Input<string>? EnvLanguage { get; set; }
 
         /// <summary>
-        /// Whether to send notification of quota application result. Value:
-        /// - 0 (default): No.
-        /// - 3: Yes.
+        /// Whether to send notification of the quota application result. Supported values:
         /// </summary>
         [Input("noticeType")]
         public Input<int>? NoticeType { get; set; }
 
-        /// <summary>
-        /// Quota calculation period.
-        /// </summary>
-        [Input("period")]
-        public Input<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodArgs>? Period { get; set; }
+        [Input("periods")]
+        private InputList<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodArgs>? _periods;
 
         /// <summary>
-        /// Quota ARN.
+        /// Quota calculation period. See `Period` below.
+        /// </summary>
+        public InputList<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodArgs> Periods
+        {
+            get => _periods ?? (_periods = new InputList<Inputs.TemplateApplicationsQuotaApplicationDetailPeriodArgs>());
+            set => _periods = value;
+        }
+
+        /// <summary>
+        /// (String) Quota ARN.
         /// </summary>
         [Input("quotaArn")]
         public Input<string>? QuotaArn { get; set; }
 
         /// <summary>
-        /// The quota description.
+        /// (String) The quota description.
         /// </summary>
         [Input("quotaDescription")]
         public Input<string>? QuotaDescription { get; set; }
 
         /// <summary>
-        /// The quota name.
+        /// (String) The quota name.
         /// </summary>
         [Input("quotaName")]
         public Input<string>? QuotaName { get; set; }
 
         /// <summary>
-        /// Quota unit.
+        /// (String) Quota unit.
         /// </summary>
         [Input("quotaUnit")]
         public Input<string>? QuotaUnit { get; set; }
 
         /// <summary>
         /// Reason for quota application.
+        /// 
         /// &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         /// </summary>
         [Input("reason")]
         public Input<string>? Reason { get; set; }
 
         /// <summary>
-        /// The approval status of the quota promotion application. Value:
+        /// (String) The approval status of the quota promotion application. Value:
         /// - Disagree: reject.
         /// - Approve: approved.
         /// - Process: under review.

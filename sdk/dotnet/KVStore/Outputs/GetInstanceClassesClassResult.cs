@@ -14,9 +14,12 @@ namespace Pulumi.AliCloud.KVStore.Outputs
     public sealed class GetInstanceClassesClassResult
     {
         /// <summary>
-        /// KVStore available instance class.
+        /// (String) KVStore available instance class.
         /// </summary>
         public readonly string InstanceClass;
+        /// <summary>
+        /// (String) The price of the instance class.
+        /// </summary>
         public readonly string Price;
 
         [OutputConstructor]

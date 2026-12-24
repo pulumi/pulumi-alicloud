@@ -23,19 +23,19 @@ public final class GetServiceMeshesResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Service Mesh Service Meshes. Each element contains the following attributes:
+     * @return A list of Service Mesh Service Meshes.
      * 
      */
     private List<GetServiceMeshesMesh> meshes;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Service Mesh names.
+     * @return (List) A list of Service Mesh names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the Service Mesh instance.
+     * @return (String) The status of the Service Mesh instance.
      * 
      */
     private @Nullable String status;
@@ -55,7 +55,7 @@ public final class GetServiceMeshesResult {
         return this.ids;
     }
     /**
-     * @return A list of Service Mesh Service Meshes. Each element contains the following attributes:
+     * @return A list of Service Mesh Service Meshes.
      * 
      */
     public List<GetServiceMeshesMesh> meshes() {
@@ -65,7 +65,7 @@ public final class GetServiceMeshesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Service Mesh names.
+     * @return (List) A list of Service Mesh names.
      * 
      */
     public List<String> names() {
@@ -75,7 +75,7 @@ public final class GetServiceMeshesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the Service Mesh instance.
+     * @return (String) The status of the Service Mesh instance.
      * 
      */
     public Optional<String> status() {

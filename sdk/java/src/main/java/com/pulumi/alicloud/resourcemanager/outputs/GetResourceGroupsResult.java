@@ -17,7 +17,7 @@ import javax.annotation.Nullable;
 public final class GetResourceGroupsResult {
     private @Nullable Boolean enableDetails;
     /**
-     * @return A list of resource groups. Each element contains the following attributes:
+     * @return A list of resource groups.
      * 
      */
     private List<GetResourceGroupsGroup> groups;
@@ -33,13 +33,13 @@ public final class GetResourceGroupsResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of resource group identifiers.
+     * @return (List) A list of resource group identifiers.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the regional resource group.
+     * @return (String) The status of the regional resource group.
      * 
      */
     private @Nullable String status;
@@ -49,7 +49,7 @@ public final class GetResourceGroupsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return A list of resource groups. Each element contains the following attributes:
+     * @return A list of resource groups.
      * 
      */
     public List<GetResourceGroupsGroup> groups() {
@@ -73,7 +73,7 @@ public final class GetResourceGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of resource group identifiers.
+     * @return (List) A list of resource group identifiers.
      * 
      */
     public List<String> names() {
@@ -83,7 +83,7 @@ public final class GetResourceGroupsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the regional resource group.
+     * @return (String) The status of the regional resource group.
      * 
      */
     public Optional<String> status() {

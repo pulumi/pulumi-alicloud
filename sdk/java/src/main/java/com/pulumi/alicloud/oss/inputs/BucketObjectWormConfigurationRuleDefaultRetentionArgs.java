@@ -32,14 +32,14 @@ public final class BucketObjectWormConfigurationRuleDefaultRetentionArgs extends
     }
 
     /**
-     * Compliance retention mode.
+     * Compliance retention mode. Valid values: `COMPLIANCE`.
      * 
      */
     @Import(name="mode")
     private @Nullable Output<String> mode;
 
     /**
-     * @return Compliance retention mode.
+     * @return Compliance retention mode. Valid values: `COMPLIANCE`.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -47,14 +47,14 @@ public final class BucketObjectWormConfigurationRuleDefaultRetentionArgs extends
     }
 
     /**
-     * Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+     * Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
      * 
      */
     @Import(name="years")
     private @Nullable Output<Integer> years;
 
     /**
-     * @return Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+     * @return Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
      * 
      */
     public Optional<Output<Integer>> years() {
@@ -109,7 +109,7 @@ public final class BucketObjectWormConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param mode Compliance retention mode.
+         * @param mode Compliance retention mode. Valid values: `COMPLIANCE`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class BucketObjectWormConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param mode Compliance retention mode.
+         * @param mode Compliance retention mode. Valid values: `COMPLIANCE`.
          * 
          * @return builder
          * 
@@ -130,7 +130,7 @@ public final class BucketObjectWormConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param years Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+         * @param years Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
          * 
          * @return builder
          * 
@@ -141,7 +141,7 @@ public final class BucketObjectWormConfigurationRuleDefaultRetentionArgs extends
         }
 
         /**
-         * @param years Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+         * @param years Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
          * 
          * @return builder
          * 

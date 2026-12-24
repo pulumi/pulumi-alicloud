@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.Drds
         public Output<int> CnNodeCount { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Drds
         public Output<string> DnStorageSpace { get; private set; } = null!;
 
         /// <summary>
-        /// Engine version, default 5.7
+        /// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         /// </summary>
         [Output("engineVersion")]
         public Output<string> EngineVersion { get; private set; } = null!;
@@ -149,7 +149,7 @@ namespace Pulumi.AliCloud.Drds
         public Output<string> PrimaryZone { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -179,7 +179,7 @@ namespace Pulumi.AliCloud.Drds
         public Output<string?> SpecifiedDnSpecMapJson { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -309,7 +309,7 @@ namespace Pulumi.AliCloud.Drds
         public Input<string>? DnStorageSpace { get; set; }
 
         /// <summary>
-        /// Engine version, default 5.7
+        /// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -421,7 +421,7 @@ namespace Pulumi.AliCloud.Drds
         public Input<int>? CnNodeCount { get; set; }
 
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -451,7 +451,7 @@ namespace Pulumi.AliCloud.Drds
         public Input<string>? DnStorageSpace { get; set; }
 
         /// <summary>
-        /// Engine version, default 5.7
+        /// Engine version, default 5.7. Valid values: `5.7`, `8.0`.
         /// </summary>
         [Input("engineVersion")]
         public Input<string>? EngineVersion { get; set; }
@@ -477,7 +477,7 @@ namespace Pulumi.AliCloud.Drds
         public Input<string>? PrimaryZone { get; set; }
 
         /// <summary>
-        /// The region ID of the resource
+        /// (String) The region ID of the resource
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -507,7 +507,7 @@ namespace Pulumi.AliCloud.Drds
         public Input<string>? SpecifiedDnSpecMapJson { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

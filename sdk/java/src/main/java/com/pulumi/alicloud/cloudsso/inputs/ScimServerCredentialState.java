@@ -16,14 +16,14 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
     public static final ScimServerCredentialState Empty = new ScimServerCredentialState();
 
     /**
-     * (Available since v1.245.0) The time when the SCIM credential was created.
+     * (String, Available since v1.245.0) The time when the SCIM credential was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.245.0) The time when the SCIM credential was created.
+     * @return (String, Available since v1.245.0) The time when the SCIM credential was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -31,14 +31,14 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The ID of the SCIM credential.
+     * (String) The ID of the SCIM credential.
      * 
      */
     @Import(name="credentialId")
     private @Nullable Output<String> credentialId;
 
     /**
-     * @return The ID of the SCIM credential.
+     * @return (String) The ID of the SCIM credential.
      * 
      */
     public Optional<Output<String>> credentialId() {
@@ -61,14 +61,14 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
     }
 
     /**
-     * (Available since v1.245.0) The type of the SCIM credential.
+     * (String, Available since v1.245.0) The type of the SCIM credential.
      * 
      */
     @Import(name="credentialType")
     private @Nullable Output<String> credentialType;
 
     /**
-     * @return (Available since v1.245.0) The type of the SCIM credential.
+     * @return (String, Available since v1.245.0) The type of the SCIM credential.
      * 
      */
     public Optional<Output<String>> credentialType() {
@@ -91,14 +91,14 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
     }
 
     /**
-     * (Available since v1.245.0) The time when the SCIM credential expires.
+     * (String, Available since v1.245.0) The time when the SCIM credential expires.
      * 
      */
     @Import(name="expireTime")
     private @Nullable Output<String> expireTime;
 
     /**
-     * @return (Available since v1.245.0) The time when the SCIM credential expires.
+     * @return (String, Available since v1.245.0) The time when the SCIM credential expires.
      * 
      */
     public Optional<Output<String>> expireTime() {
@@ -151,7 +151,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime (Available since v1.245.0) The time when the SCIM credential was created.
+         * @param createTime (String, Available since v1.245.0) The time when the SCIM credential was created.
          * 
          * @return builder
          * 
@@ -162,7 +162,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param createTime (Available since v1.245.0) The time when the SCIM credential was created.
+         * @param createTime (String, Available since v1.245.0) The time when the SCIM credential was created.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param credentialId The ID of the SCIM credential.
+         * @param credentialId (String) The ID of the SCIM credential.
          * 
          * @return builder
          * 
@@ -183,7 +183,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param credentialId The ID of the SCIM credential.
+         * @param credentialId (String) The ID of the SCIM credential.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param credentialType (Available since v1.245.0) The type of the SCIM credential.
+         * @param credentialType (String, Available since v1.245.0) The type of the SCIM credential.
          * 
          * @return builder
          * 
@@ -225,7 +225,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param credentialType (Available since v1.245.0) The type of the SCIM credential.
+         * @param credentialType (String, Available since v1.245.0) The type of the SCIM credential.
          * 
          * @return builder
          * 
@@ -256,7 +256,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param expireTime (Available since v1.245.0) The time when the SCIM credential expires.
+         * @param expireTime (String, Available since v1.245.0) The time when the SCIM credential expires.
          * 
          * @return builder
          * 
@@ -267,7 +267,7 @@ public final class ScimServerCredentialState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param expireTime (Available since v1.245.0) The time when the SCIM credential expires.
+         * @param expireTime (String, Available since v1.245.0) The time when the SCIM credential expires.
          * 
          * @return builder
          * 

@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
     public sealed class GetGatewayCacheDisksDiskResult
     {
         /// <summary>
-        /// The category of eht cache disk.
+        /// (String) The category of eht cache disk.
         /// </summary>
         public readonly string CacheDiskCategory;
         /// <summary>
-        /// The size of the cache disk.
+        /// (Int) The size of the cache disk.
         /// </summary>
         public readonly int CacheDiskSizeInGb;
         /// <summary>
-        /// The ID of the cache disk.
+        /// (String) The ID of the cache disk.
         /// </summary>
         public readonly string CacheId;
         /// <summary>
-        /// The expiration time. Time stamp in seconds (s).
+        /// (Int) The expiration time. Time stamp in seconds (s).
         /// </summary>
         public readonly int ExpiredTime;
         /// <summary>
@@ -34,27 +34,27 @@ namespace Pulumi.AliCloud.CloudStorageGateway.Outputs
         /// </summary>
         public readonly string GatewayId;
         /// <summary>
-        /// The ID of the Gateway Cache Disk.
+        /// (String) The ID of the Gateway Cache Disk.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Per second of the input output.
+        /// (Int) Per second of the input output.
         /// </summary>
         public readonly int Iops;
         /// <summary>
-        /// Whether it is used.
+        /// (Bool) Whether it is used.
         /// </summary>
         public readonly bool IsUsed;
         /// <summary>
-        /// The cache disk inside the device name.
+        /// (String) The cache disk inside the device name.
         /// </summary>
         public readonly string LocalFilePath;
         /// <summary>
-        /// A renewal link of the cache disk.
+        /// (String) A renewal link of the cache disk.
         /// </summary>
         public readonly string RenewUrl;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `0`, `1`, `2`. `0`: Normal. `1`: Is about to expire. `2`: Has expired.
         /// </summary>
         public readonly int Status;
 

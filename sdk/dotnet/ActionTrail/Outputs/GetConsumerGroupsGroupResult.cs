@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
     public sealed class GetConsumerGroupsGroupResult
     {
         /// <summary>
-        /// The name of the consumer group.
+        /// (String) The name of the consumer group.
         /// </summary>
         public readonly string ConsumerId;
         /// <summary>
-        /// The ID of the consumer group, It is formatted to `&lt;instance_id&gt;:&lt;consumer_id&gt;`.
+        /// (String) The ID of the consumer group, It is formatted to `&lt;instance_id&gt;:&lt;consumer_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.ActionTrail.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The remark of the consumer group.
+        /// (String) The remark of the consumer group.
         /// </summary>
         public readonly string Remark;
         /// <summary>

@@ -313,7 +313,7 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class GetGatewaysArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+        /// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
         /// </summary>
         [Input("businessStatus")]
         public string? BusinessStatus { get; set; }
@@ -362,13 +362,13 @@ namespace Pulumi.AliCloud.Vpn
         public string? OutputFile { get; set; }
 
         /// <summary>
-        /// Indicates whether the SSL-VPN feature is enabled. Valid value is `Enable`, `Disable`.
+        /// Indicates whether the SSL-VPN feature is enabled. Valid value is `Enable`, `Disable`. Valid values: `Enable`, `Disable`.
         /// </summary>
         [Input("sslVpn")]
         public string? SslVpn { get; set; }
 
         /// <summary>
-        /// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+        /// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -388,7 +388,7 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class GetGatewaysInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Limit search to specific business status - valid value is "Normal", "FinancialLocked".
+        /// Limit search to specific business status - valid value is "Normal", "FinancialLocked". Valid values: `Normal`, `FinancialLocked`.
         /// </summary>
         [Input("businessStatus")]
         public Input<string>? BusinessStatus { get; set; }
@@ -437,13 +437,13 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? OutputFile { get; set; }
 
         /// <summary>
-        /// Indicates whether the SSL-VPN feature is enabled. Valid value is `Enable`, `Disable`.
+        /// Indicates whether the SSL-VPN feature is enabled. Valid value is `Enable`, `Disable`. Valid values: `Enable`, `Disable`.
         /// </summary>
         [Input("sslVpn")]
         public Input<string>? SslVpn { get; set; }
 
         /// <summary>
-        /// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting".
+        /// Limit search to specific status - valid value is "Init", "Provisioning", "Active", "Updating", "Deleting". Valid values: `Init`, `Provisioning`, `Active`, `Updating`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -465,17 +465,17 @@ namespace Pulumi.AliCloud.Vpn
     public sealed class GetGatewaysResult
     {
         /// <summary>
-        /// The business status of the VPN gateway.
+        /// (String) The business status of the VPN gateway.
         /// </summary>
         public readonly string? BusinessStatus;
         /// <summary>
-        /// Whether the ipsec function is enabled.
+        /// (String) Whether the ipsec function is enabled.
         /// </summary>
         [Obsolete(@"Field 'enable_ipsec' has been deprecated from provider version 1.193.0 and it will be removed in the future version.")]
         public readonly bool? EnableIpsec;
         public readonly string? GatewayType;
         /// <summary>
-        /// A list of VPN gateways. Each element contains the following attributes:
+        /// A list of VPN gateways.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGatewaysGatewayResult> Gateways;
         /// <summary>
@@ -483,26 +483,26 @@ namespace Pulumi.AliCloud.Vpn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// IDs of the VPN.
+        /// (List) IDs of the VPN.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly bool? IncludeReservationData;
         public readonly string? NameRegex;
         /// <summary>
-        /// names of the VPN.
+        /// (List) names of the VPN.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// Whether the ssl function is enabled.
+        /// (String) Whether the ssl function is enabled.
         /// </summary>
         public readonly string? SslVpn;
         /// <summary>
-        /// The status of the VPN
+        /// (String) The status of the VPN
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// ID of the VPC that the VPN belongs.
+        /// (String) ID of the VPC that the VPN belongs.
         /// </summary>
         public readonly string? VpcId;
 

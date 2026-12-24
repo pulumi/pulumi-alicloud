@@ -63,14 +63,14 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The monitoring dimensions for the specified resource.
+     * (String) The monitoring dimensions for the specified resource.
      * 
      */
     @Import(name="dimensions")
     private @Nullable Output<String> dimensions;
 
     /**
-     * @return The monitoring dimensions for the specified resource.
+     * @return (String) The monitoring dimensions for the specified resource.
      * 
      */
     public Optional<Output<String>> dimensions() {
@@ -228,20 +228,20 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The policy to apply when no monitoring data is available. Valid values:
+     * The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-     * - OK: The alert status is set to &#34;OK.&#34;
+     * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+     * - `OK`: The alert status is set to &#34;OK.&#34;
      * 
      */
     @Import(name="noDataPolicy")
     private @Nullable Output<String> noDataPolicy;
 
     /**
-     * @return The policy to apply when no monitoring data is available. Valid values:
+     * @return The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
      * - KEEP_LAST_STATE (default): No action is taken.
-     * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-     * - OK: The alert status is set to &#34;OK.&#34;
+     * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+     * - `OK`: The alert status is set to &#34;OK.&#34;
      * 
      */
     public Optional<Output<String>> noDataPolicy() {
@@ -359,7 +359,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Channel silence period. Unit: seconds. Default value: 86400.
+     * Channel silence period. Unit: seconds. Default value: `86400`.
      * 
      * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      * 
@@ -368,7 +368,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
     private @Nullable Output<String> silenceTime;
 
     /**
-     * @return Channel silence period. Unit: seconds. Default value: 86400.
+     * @return Channel silence period. Unit: seconds. Default value: `86400`.
      * 
      * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
      * 
@@ -378,14 +378,14 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The type of the alarm rule.
+     * (String) The type of the alarm rule.
      * 
      */
     @Import(name="sourceType")
     private @Nullable Output<String> sourceType;
 
     /**
-     * @return The type of the alarm rule.
+     * @return (String) The type of the alarm rule.
      * 
      */
     public Optional<Output<String>> sourceType() {
@@ -540,7 +540,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param dimensions The monitoring dimensions for the specified resource.
+         * @param dimensions (String) The monitoring dimensions for the specified resource.
          * 
          * @return builder
          * 
@@ -551,7 +551,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param dimensions The monitoring dimensions for the specified resource.
+         * @param dimensions (String) The monitoring dimensions for the specified resource.
          * 
          * @return builder
          * 
@@ -772,10 +772,10 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values:
+         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
          * - KEEP_LAST_STATE (default): No action is taken.
-         * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-         * - OK: The alert status is set to &#34;OK.&#34;
+         * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+         * - `OK`: The alert status is set to &#34;OK.&#34;
          * 
          * @return builder
          * 
@@ -786,10 +786,10 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values:
+         * @param noDataPolicy The policy to apply when no monitoring data is available. Valid values: `KEEP_LAST_STATE`, `INSUFFICIENT_DATA`, `OK`.
          * - KEEP_LAST_STATE (default): No action is taken.
-         * - INSUFFICIENT_DATA: The alert status is set to &#34;Insufficient Data.&#34;
-         * - OK: The alert status is set to &#34;OK.&#34;
+         * - `INSUFFICIENT_DATA`: The alert status is set to &#34;Insufficient Data.&#34;
+         * - `OK`: The alert status is set to &#34;OK.&#34;
          * 
          * @return builder
          * 
@@ -945,7 +945,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param silenceTime Channel silence period. Unit: seconds. Default value: 86400.
+         * @param silenceTime Channel silence period. Unit: seconds. Default value: `86400`.
          * 
          * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
          * 
@@ -958,7 +958,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param silenceTime Channel silence period. Unit: seconds. Default value: 86400.
+         * @param silenceTime Channel silence period. Unit: seconds. Default value: `86400`.
          * 
          * &gt; **NOTE:**  The channel silence period specifies how long to wait before resending an alarm notification if the alarm condition has not returned to normal after the initial alarm.
          * 
@@ -970,7 +970,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param sourceType The type of the alarm rule.
+         * @param sourceType (String) The type of the alarm rule.
          * 
          * @return builder
          * 
@@ -981,7 +981,7 @@ public final class ServiceMetricAlarmRuleState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param sourceType The type of the alarm rule.
+         * @param sourceType (String) The type of the alarm rule.
          * 
          * @return builder
          * 

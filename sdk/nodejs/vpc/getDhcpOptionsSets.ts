@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.134.0+.
+ * > **NOTE:** Available since v1.134.0+.
  *
  * ## Example Usage
  *
@@ -90,7 +90,17 @@ export interface GetDhcpOptionsSetsArgs {
  * A collection of values returned by getDhcpOptionsSets.
  */
 export interface GetDhcpOptionsSetsResult {
+    /**
+     * (String) The root domain, for example, example.com. After a DHCP options set is associated with a
+     * Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
+     * ECS instances in the VPC network.
+     */
     readonly dhcpOptionsSetName?: string;
+    /**
+     * (String) The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
+     * Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
+     * instances in the VPC network.
+     */
     readonly domainName?: string;
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -98,15 +108,24 @@ export interface GetDhcpOptionsSetsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Dhcp Options Set names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Vpc Dhcp Options Sets.
+     */
     readonly sets: outputs.vpc.GetDhcpOptionsSetsSet[];
+    /**
+     * (String) The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Vpc Dhcp Options Sets of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.134.0+.
+ * > **NOTE:** Available since v1.134.0+.
  *
  * ## Example Usage
  *

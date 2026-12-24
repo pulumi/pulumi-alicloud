@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Eds
     /// 
     /// &gt; **NOTE:** Available since v1.130.0.
     /// 
+    /// &gt; **NOTE:** Importing a policy group records the domain access control the server returns: `DomainResolveRuleType` comes from the service, and the rules are recorded as `DomainList` when they carry no descriptions or as `DomainResolveRule` blocks when they do. Dropping the recorded fields without managing them is a visible removal diff, and applying it disables the control. To take over an imported configuration, manage the same form with matching values; to clear it, set `DomainResolveRuleType = "off"`. Refresh records the switch the server reports, so a close that failed or was reverted out of band reappears as a plan diff against the configured value and the next apply re-sends it.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -63,6 +65,53 @@ namespace Pulumi.AliCloud.Eds
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
+    /// Domain Access Control Usage
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @default = new AliCloud.Eds.EcdPolicyGroup("default", new()
+    ///     {
+    ///         PolicyGroupName = "terraform-example",
+    ///         DomainResolveRuleType = "on",
+    ///         DomainResolveRules = new[]
+    ///         {
+    ///             new AliCloud.Eds.Inputs.EcdPolicyGroupDomainResolveRuleArgs
+    ///             {
+    ///                 Domain = "*.trycloudflare.com",
+    ///                 Policy = "block",
+    ///                 Description = "block wildcard domain",
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// To remove the domain access control configuration, set `DomainResolveRuleType` to `Off` (and drop the `DomainResolveRule` blocks):
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var @default = new AliCloud.Eds.EcdPolicyGroup("default", new()
+    ///     {
+    ///         PolicyGroupName = "terraform-example",
+    ///         DomainResolveRuleType = "off",
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// ## Import
     /// 
     /// Elastic Desktop Service (ECD) Policy Group can be imported using the id, e.g.
@@ -93,16 +142,48 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> CameraRedirect { get; private set; } = null!;
 
         /// <summary>
+        /// The list of client type access rules used to control which clients can access cloud desktops. See `ClientTypes` below.
+        /// </summary>
+        [Output("clientTypes")]
+        public Output<ImmutableArray<Outputs.EcdPolicyGroupClientType>> ClientTypes { get; private set; } = null!;
+
+        /// <summary>
         /// The clipboard policy. Valid values: `Off`, `Read`, `Readwrite`.
         /// </summary>
         [Output("clipboard")]
         public Output<string> Clipboard { get; private set; } = null!;
 
         /// <summary>
-        /// The list of domain.
+        /// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `DomainResolveRule` and `DomainResolveRuleType`.
+        /// 
+        /// &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `DomainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `Off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `DomainResolveRuleType` together with `DomainResolveRule` for new configurations. Switching between `DomainList` and `DomainResolveRule` in a single apply is rejected: disable domain access control first (`DomainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
         /// </summary>
         [Output("domainList")]
         public Output<string?> DomainList { get; private set; } = null!;
+
+        /// <summary>
+        /// The switch of the domain resolve policy. Valid values: `On`, `Off`. Setting it to `Off` disables and clears the domain access control configuration; drop the configured `DomainList`/`DomainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        /// </summary>
+        [Output("domainResolveRuleType")]
+        public Output<string> DomainResolveRuleType { get; private set; } = null!;
+
+        /// <summary>
+        /// The list of domain resolve rules. See `DomainResolveRule` below. It conflicts with `DomainList`.
+        /// </summary>
+        [Output("domainResolveRules")]
+        public Output<ImmutableArray<Outputs.EcdPolicyGroupDomainResolveRule>> DomainResolveRules { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to allow end users to apply for administrator assistance. Valid values: `Off`, `On`.
+        /// </summary>
+        [Output("endUserApplyAdminCoordinate")]
+        public Output<string> EndUserApplyAdminCoordinate { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to allow end users to join user groups. Valid values: `Off`, `On`.
+        /// </summary>
+        [Output("endUserGroupCoordinate")]
+        public Output<string> EndUserGroupCoordinate { get; private set; } = null!;
 
         /// <summary>
         /// The access of html5. Valid values: `Off`, `On`.
@@ -117,22 +198,34 @@ namespace Pulumi.AliCloud.Eds
         public Output<string> HtmlFileTransfer { get; private set; } = null!;
 
         /// <summary>
-        /// Local drive redirect policy. Valid values: `  readwrite `, `Off`, `Read`.
+        /// The network communication protocol. Valid values: `BOTH`, `TCP`.
+        /// </summary>
+        [Output("internetCommunicationProtocol")]
+        public Output<string> InternetCommunicationProtocol { get; private set; } = null!;
+
+        /// <summary>
+        /// Local drive redirect policy. Valid values: `Readwrite`, `Off`, `Read`.
         /// </summary>
         [Output("localDrive")]
         public Output<string> LocalDrive { get; private set; } = null!;
 
         /// <summary>
-        /// The name of policy group.
+        /// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
         /// </summary>
         [Output("policyGroupName")]
-        public Output<string?> PolicyGroupName { get; private set; } = null!;
+        public Output<string> PolicyGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to enable screen recording. Valid values: `Off`, `all-time`, `Period`.
+        /// Whether to enable screen recording. Valid values: `Off`, `Alltime`, `Period`.
         /// </summary>
         [Output("recording")]
         public Output<string> Recording { get; private set; } = null!;
+
+        /// <summary>
+        /// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+        /// </summary>
+        [Output("recordingDuration")]
+        public Output<int> RecordingDuration { get; private set; } = null!;
 
         /// <summary>
         /// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `Recording` is `Period`.
@@ -141,7 +234,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string?> RecordingEndTime { get; private set; } = null!;
 
         /// <summary>
-        /// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `Recording` is `Period` or `all-time`.
+        /// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `Recording` is `Period` or `Alltime`.
         /// </summary>
         [Output("recordingExpires")]
         public Output<int> RecordingExpires { get; private set; } = null!;
@@ -159,7 +252,7 @@ namespace Pulumi.AliCloud.Eds
         public Output<string?> RecordingStartTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of policy.
+        /// (String) The status of policy.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -270,6 +363,18 @@ namespace Pulumi.AliCloud.Eds
         [Input("cameraRedirect")]
         public Input<string>? CameraRedirect { get; set; }
 
+        [Input("clientTypes")]
+        private InputList<Inputs.EcdPolicyGroupClientTypeArgs>? _clientTypes;
+
+        /// <summary>
+        /// The list of client type access rules used to control which clients can access cloud desktops. See `ClientTypes` below.
+        /// </summary>
+        public InputList<Inputs.EcdPolicyGroupClientTypeArgs> ClientTypes
+        {
+            get => _clientTypes ?? (_clientTypes = new InputList<Inputs.EcdPolicyGroupClientTypeArgs>());
+            set => _clientTypes = value;
+        }
+
         /// <summary>
         /// The clipboard policy. Valid values: `Off`, `Read`, `Readwrite`.
         /// </summary>
@@ -277,10 +382,42 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? Clipboard { get; set; }
 
         /// <summary>
-        /// The list of domain.
+        /// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `DomainResolveRule` and `DomainResolveRuleType`.
+        /// 
+        /// &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `DomainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `Off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `DomainResolveRuleType` together with `DomainResolveRule` for new configurations. Switching between `DomainList` and `DomainResolveRule` in a single apply is rejected: disable domain access control first (`DomainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
         /// </summary>
         [Input("domainList")]
         public Input<string>? DomainList { get; set; }
+
+        /// <summary>
+        /// The switch of the domain resolve policy. Valid values: `On`, `Off`. Setting it to `Off` disables and clears the domain access control configuration; drop the configured `DomainList`/`DomainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        /// </summary>
+        [Input("domainResolveRuleType")]
+        public Input<string>? DomainResolveRuleType { get; set; }
+
+        [Input("domainResolveRules")]
+        private InputList<Inputs.EcdPolicyGroupDomainResolveRuleArgs>? _domainResolveRules;
+
+        /// <summary>
+        /// The list of domain resolve rules. See `DomainResolveRule` below. It conflicts with `DomainList`.
+        /// </summary>
+        public InputList<Inputs.EcdPolicyGroupDomainResolveRuleArgs> DomainResolveRules
+        {
+            get => _domainResolveRules ?? (_domainResolveRules = new InputList<Inputs.EcdPolicyGroupDomainResolveRuleArgs>());
+            set => _domainResolveRules = value;
+        }
+
+        /// <summary>
+        /// Whether to allow end users to apply for administrator assistance. Valid values: `Off`, `On`.
+        /// </summary>
+        [Input("endUserApplyAdminCoordinate")]
+        public Input<string>? EndUserApplyAdminCoordinate { get; set; }
+
+        /// <summary>
+        /// Whether to allow end users to join user groups. Valid values: `Off`, `On`.
+        /// </summary>
+        [Input("endUserGroupCoordinate")]
+        public Input<string>? EndUserGroupCoordinate { get; set; }
 
         /// <summary>
         /// The access of html5. Valid values: `Off`, `On`.
@@ -295,22 +432,34 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? HtmlFileTransfer { get; set; }
 
         /// <summary>
-        /// Local drive redirect policy. Valid values: `  readwrite `, `Off`, `Read`.
+        /// The network communication protocol. Valid values: `BOTH`, `TCP`.
+        /// </summary>
+        [Input("internetCommunicationProtocol")]
+        public Input<string>? InternetCommunicationProtocol { get; set; }
+
+        /// <summary>
+        /// Local drive redirect policy. Valid values: `Readwrite`, `Off`, `Read`.
         /// </summary>
         [Input("localDrive")]
         public Input<string>? LocalDrive { get; set; }
 
         /// <summary>
-        /// The name of policy group.
+        /// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
         /// </summary>
         [Input("policyGroupName")]
         public Input<string>? PolicyGroupName { get; set; }
 
         /// <summary>
-        /// Whether to enable screen recording. Valid values: `Off`, `all-time`, `Period`.
+        /// Whether to enable screen recording. Valid values: `Off`, `Alltime`, `Period`.
         /// </summary>
         [Input("recording")]
         public Input<string>? Recording { get; set; }
+
+        /// <summary>
+        /// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+        /// </summary>
+        [Input("recordingDuration")]
+        public Input<int>? RecordingDuration { get; set; }
 
         /// <summary>
         /// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `Recording` is `Period`.
@@ -319,7 +468,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? RecordingEndTime { get; set; }
 
         /// <summary>
-        /// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `Recording` is `Period` or `all-time`.
+        /// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `Recording` is `Period` or `Alltime`.
         /// </summary>
         [Input("recordingExpires")]
         public Input<int>? RecordingExpires { get; set; }
@@ -404,6 +553,18 @@ namespace Pulumi.AliCloud.Eds
         [Input("cameraRedirect")]
         public Input<string>? CameraRedirect { get; set; }
 
+        [Input("clientTypes")]
+        private InputList<Inputs.EcdPolicyGroupClientTypeGetArgs>? _clientTypes;
+
+        /// <summary>
+        /// The list of client type access rules used to control which clients can access cloud desktops. See `ClientTypes` below.
+        /// </summary>
+        public InputList<Inputs.EcdPolicyGroupClientTypeGetArgs> ClientTypes
+        {
+            get => _clientTypes ?? (_clientTypes = new InputList<Inputs.EcdPolicyGroupClientTypeGetArgs>());
+            set => _clientTypes = value;
+        }
+
         /// <summary>
         /// The clipboard policy. Valid values: `Off`, `Read`, `Readwrite`.
         /// </summary>
@@ -411,10 +572,42 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? Clipboard { get; set; }
 
         /// <summary>
-        /// The list of domain.
+        /// The legacy domain access control list. The value must start with the rule type `[black:]` or `[white:]` followed by comma-separated domains that support the `*` wildcard, e.g. `[black:],*.example.com,www.example.com`. It conflicts with `DomainResolveRule` and `DomainResolveRuleType`.
+        /// 
+        /// &gt; **NOTE:** `DomainList` is rejected by the service with `InvalidDomainRuleType` when the `[black:]`/`[white:]` prefix is missing. Removing `DomainList` that this configuration managed disables domain access control by sending `DomainResolveRuleType=OFF`, since `ModifyPolicyGroup` keeps omitted parameters and an empty `DomainList` alone cannot clear an existing configuration. Domain access control that was never recorded in state (for example changed out of band on a group this configuration never managed) is left untouched by unrelated updates; domain access control recorded in state — managed here or imported — plans a visible removal when the configuration drops it, and applying that removal sends the OFF. If the server has not converged to `Off` yet, refresh keeps mirroring the rules it still reports, so the removal stays a visible diff and the next apply re-sends the OFF. Prefer `DomainResolveRuleType` together with `DomainResolveRule` for new configurations. Switching between `DomainList` and `DomainResolveRule` in a single apply is rejected: disable domain access control first (`DomainResolveRuleType = "off"` and drop the configured form), apply, then configure the other form.
         /// </summary>
         [Input("domainList")]
         public Input<string>? DomainList { get; set; }
+
+        /// <summary>
+        /// The switch of the domain resolve policy. Valid values: `On`, `Off`. Setting it to `Off` disables and clears the domain access control configuration; drop the configured `DomainList`/`DomainResolveRule` fields in the same apply, otherwise the plan is rejected. The switch is refreshed from the value the server reports, so drift against a configured value is detected and re-sent.
+        /// </summary>
+        [Input("domainResolveRuleType")]
+        public Input<string>? DomainResolveRuleType { get; set; }
+
+        [Input("domainResolveRules")]
+        private InputList<Inputs.EcdPolicyGroupDomainResolveRuleGetArgs>? _domainResolveRules;
+
+        /// <summary>
+        /// The list of domain resolve rules. See `DomainResolveRule` below. It conflicts with `DomainList`.
+        /// </summary>
+        public InputList<Inputs.EcdPolicyGroupDomainResolveRuleGetArgs> DomainResolveRules
+        {
+            get => _domainResolveRules ?? (_domainResolveRules = new InputList<Inputs.EcdPolicyGroupDomainResolveRuleGetArgs>());
+            set => _domainResolveRules = value;
+        }
+
+        /// <summary>
+        /// Whether to allow end users to apply for administrator assistance. Valid values: `Off`, `On`.
+        /// </summary>
+        [Input("endUserApplyAdminCoordinate")]
+        public Input<string>? EndUserApplyAdminCoordinate { get; set; }
+
+        /// <summary>
+        /// Whether to allow end users to join user groups. Valid values: `Off`, `On`.
+        /// </summary>
+        [Input("endUserGroupCoordinate")]
+        public Input<string>? EndUserGroupCoordinate { get; set; }
 
         /// <summary>
         /// The access of html5. Valid values: `Off`, `On`.
@@ -429,22 +622,34 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? HtmlFileTransfer { get; set; }
 
         /// <summary>
-        /// Local drive redirect policy. Valid values: `  readwrite `, `Off`, `Read`.
+        /// The network communication protocol. Valid values: `BOTH`, `TCP`.
+        /// </summary>
+        [Input("internetCommunicationProtocol")]
+        public Input<string>? InternetCommunicationProtocol { get; set; }
+
+        /// <summary>
+        /// Local drive redirect policy. Valid values: `Readwrite`, `Off`, `Read`.
         /// </summary>
         [Input("localDrive")]
         public Input<string>? LocalDrive { get; set; }
 
         /// <summary>
-        /// The name of policy group.
+        /// The name of policy group. When omitted, `CreatePolicyGroup` generates the name and the generated value is stored in state.
         /// </summary>
         [Input("policyGroupName")]
         public Input<string>? PolicyGroupName { get; set; }
 
         /// <summary>
-        /// Whether to enable screen recording. Valid values: `Off`, `all-time`, `Period`.
+        /// Whether to enable screen recording. Valid values: `Off`, `Alltime`, `Period`.
         /// </summary>
         [Input("recording")]
         public Input<string>? Recording { get; set; }
+
+        /// <summary>
+        /// The recording duration. Valid values: `10`, `20`, `30`, `60`.
+        /// </summary>
+        [Input("recordingDuration")]
+        public Input<int>? RecordingDuration { get; set; }
 
         /// <summary>
         /// The end time of recording, value: `HH:MM:SS`. This return value is meaningful only when the value of `Recording` is `Period`.
@@ -453,7 +658,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? RecordingEndTime { get; set; }
 
         /// <summary>
-        /// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `Recording` is `Period` or `all-time`.
+        /// The screen recording video retention. Valid values between 30 and 180. This return value is meaningful only when the value of `Recording` is `Period` or `Alltime`.
         /// </summary>
         [Input("recordingExpires")]
         public Input<int>? RecordingExpires { get; set; }
@@ -471,7 +676,7 @@ namespace Pulumi.AliCloud.Eds
         public Input<string>? RecordingStartTime { get; set; }
 
         /// <summary>
-        /// The status of policy.
+        /// (String) The status of policy.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

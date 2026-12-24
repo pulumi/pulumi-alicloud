@@ -54,7 +54,7 @@ class GetTransitRouterVbrAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetTransitRouterVbrAttachmentsAttachmentResult']:
         """
-        A list of CEN Transit Router VBR Attachments. Each element contains the following attributes:
+        A list of CEN Transit Router VBR Attachments.
         """
         return pulumi.get(self, "attachments")
 
@@ -75,7 +75,7 @@ class GetTransitRouterVbrAttachmentsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Transit Router VBR attachment IDs.
+        (List) A list of CEN Transit Router VBR attachment IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +88,7 @@ class GetTransitRouterVbrAttachmentsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the transit router attachment.
+        (String) The status of the transit router attachment.
         """
         return pulumi.get(self, "status")
 
@@ -120,9 +120,9 @@ def get_transit_router_vbr_attachments(cen_id: Optional[_builtins.str] = None,
                                        transit_router_id: Optional[_builtins.str] = None,
                                        opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetTransitRouterVbrAttachmentsResult:
     """
-    This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+    This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
 
-    > **NOTE:** Available in 1.126.0+
+    > **NOTE:** Available since v1.126.0+
 
     ## Example Usage
 
@@ -165,9 +165,9 @@ def get_transit_router_vbr_attachments_output(cen_id: pulumi.Input[Optional[_bui
                                               transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                                               opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetTransitRouterVbrAttachmentsResult]:
     """
-    This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://help.aliyun.com/document_detail/261226.html)
+    This data source provides CEN Transit Router VBR Attachments available to the user.[What is Cen Transit Router VBR Attachments](https://www.alibabacloud.com/help/doc-detail/261226.html)
 
-    > **NOTE:** Available in 1.126.0+
+    > **NOTE:** Available since v1.126.0+
 
     ## Example Usage
 

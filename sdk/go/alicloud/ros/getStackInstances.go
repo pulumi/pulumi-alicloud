@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Ros Stack Instances of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.145.0+.
+// > **NOTE:** Available since v1.145.0.
 //
 // ## Example Usage
 //
@@ -24,52 +24,94 @@ import (
 //
 // import (
 //
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/ros"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			ids, err := ros.LookupStackInstances(ctx, &ros.LookupStackInstancesArgs{
-//				StackGroupName: "example_value",
-//				Ids: []string{
-//					"example_value-1",
-//					"example_value-2",
+//			cfg := config.New(ctx, "")
+//			name := "tf-example-ds"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			this, err := alicloud.GetAccount(ctx, map[string]interface{}{}, nil)
+//			if err != nil {
+//				return err
+//			}
+//			defaultStackGroup, err := ros.NewStackGroup(ctx, "default", &ros.StackGroupArgs{
+//				StackGroupName: pulumi.String(name),
+//				TemplateBody:   pulumi.String("{\"ROSTemplateFormatVersion\":\"2015-09-01\", \"Parameters\": {\"VpcName\": {\"Type\": \"String\"},\"InstanceType\": {\"Type\": \"String\"}}}"),
+//				Description:    pulumi.String("test for stack groups"),
+//				Parameters: ros.StackGroupParameterArray{
+//					&ros.StackGroupParameterArgs{
+//						ParameterKey:   pulumi.String("VpcName"),
+//						ParameterValue: pulumi.String("VpcName"),
+//					},
+//					&ros.StackGroupParameterArgs{
+//						ParameterKey:   pulumi.String("InstanceType"),
+//						ParameterValue: pulumi.String("InstanceType"),
+//					},
 //				},
-//				EnableDetails: pulumi.BoolRef(true),
-//			}, nil)
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			ctx.Export("rosStackInstanceId1", ids.Instances[0].Id)
-//			status, err := ros.LookupStackInstances(ctx, &ros.LookupStackInstancesArgs{
-//				StackGroupName: "example_value",
-//				Status:         pulumi.StringRef("CURRENT"),
-//				EnableDetails:  pulumi.BoolRef(true),
-//			}, nil)
+//			_default, err := ros.GetRegions(ctx, &ros.GetRegionsArgs{}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			ctx.Export("rosStackInstanceId2", status.Instances[0].Id)
-//			regionId, err := ros.LookupStackInstances(ctx, &ros.LookupStackInstancesArgs{
-//				StackGroupName:        "example_value",
-//				StackInstanceRegionId: pulumi.StringRef("example_value"),
-//				EnableDetails:         pulumi.BoolRef(true),
-//			}, nil)
+//			defaultStackInstance, err := ros.NewStackInstance(ctx, "default", &ros.StackInstanceArgs{
+//				StackInstanceAccountId: pulumi.String(this.Id),
+//				StackGroupName:         defaultStackGroup.StackGroupName,
+//				StackInstanceRegionId:  pulumi.String(_default.Regions[0].RegionId),
+//				ParameterOverrides: ros.StackInstanceParameterOverrideArray{
+//					&ros.StackInstanceParameterOverrideArgs{
+//						ParameterValue: pulumi.String("VpcName"),
+//						ParameterKey:   pulumi.String("VpcName"),
+//					},
+//				},
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			ctx.Export("rosStackInstanceId3", regionId.Instances[0].Id)
-//			accountId, err := ros.LookupStackInstances(ctx, &ros.LookupStackInstancesArgs{
-//				StackGroupName:         "example_value",
-//				StackInstanceAccountId: pulumi.StringRef("example_value"),
-//				EnableDetails:          pulumi.BoolRef(true),
+//			ids := ros.LookupStackInstancesOutput(ctx, ros.GetStackInstancesOutputArgs{
+//				StackGroupName: defaultStackGroup.StackGroupName,
+//				Ids: pulumi.StringArray{
+//					defaultStackInstance.ID(),
+//				},
+//				EnableDetails: pulumi.Bool(true),
 //			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			ctx.Export("rosStackInstanceId4", accountId.Instances[0].Id)
+//			ctx.Export("rosStackInstanceId1", ids.ApplyT(func(ids ros.GetStackInstancesResult) (*string, error) {
+//				return ids.Instances[0].Id, nil
+//			}).(pulumi.StringPtrOutput))
+//			status := ros.LookupStackInstancesOutput(ctx, ros.GetStackInstancesOutputArgs{
+//				StackGroupName: defaultStackInstance.StackGroupName,
+//				Status:         pulumi.String("CURRENT"),
+//				EnableDetails:  pulumi.Bool(true),
+//			}, nil)
+//			ctx.Export("rosStackInstanceId2", status.ApplyT(func(status ros.GetStackInstancesResult) (*string, error) {
+//				return status.Instances[0].Id, nil
+//			}).(pulumi.StringPtrOutput))
+//			regionId := ros.LookupStackInstancesOutput(ctx, ros.GetStackInstancesOutputArgs{
+//				StackGroupName:        defaultStackInstance.StackGroupName,
+//				StackInstanceRegionId: defaultStackInstance.StackInstanceRegionId,
+//				EnableDetails:         pulumi.Bool(true),
+//			}, nil)
+//			ctx.Export("rosStackInstanceId3", regionId.ApplyT(func(regionId ros.GetStackInstancesResult) (*string, error) {
+//				return regionId.Instances[0].Id, nil
+//			}).(pulumi.StringPtrOutput))
+//			accountId := ros.LookupStackInstancesOutput(ctx, ros.GetStackInstancesOutputArgs{
+//				StackGroupName:         defaultStackInstance.StackGroupName,
+//				StackInstanceAccountId: defaultStackInstance.StackInstanceAccountId,
+//				EnableDetails:          pulumi.Bool(true),
+//			}, nil)
+//			ctx.Export("rosStackInstanceId4", accountId.ApplyT(func(accountId ros.GetStackInstancesResult) (*string, error) {
+//				return accountId.Instances[0].Id, nil
+//			}).(pulumi.StringPtrOutput))
 //			return nil
 //		})
 //	}
@@ -93,7 +135,7 @@ type LookupStackInstancesArgs struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The name of the stack group.
+	// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName string `pulumi:"stackGroupName"`
 	// The account to which the stack instance belongs.
 	StackInstanceAccountId *string `pulumi:"stackInstanceAccountId"`
@@ -112,14 +154,19 @@ type LookupStackInstancesArgs struct {
 type LookupStackInstancesResult struct {
 	EnableDetails *bool `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
-	Id                     string                      `pulumi:"id"`
-	Ids                    []string                    `pulumi:"ids"`
-	Instances              []GetStackInstancesInstance `pulumi:"instances"`
-	OutputFile             *string                     `pulumi:"outputFile"`
-	StackGroupName         string                      `pulumi:"stackGroupName"`
-	StackInstanceAccountId *string                     `pulumi:"stackInstanceAccountId"`
-	StackInstanceRegionId  *string                     `pulumi:"stackInstanceRegionId"`
-	Status                 *string                     `pulumi:"status"`
+	Id  string   `pulumi:"id"`
+	Ids []string `pulumi:"ids"`
+	// A list of Ros Stack Instances.
+	Instances  []GetStackInstancesInstance `pulumi:"instances"`
+	OutputFile *string                     `pulumi:"outputFile"`
+	// (String) The name of the stack group.
+	StackGroupName string `pulumi:"stackGroupName"`
+	// (String) The account to which the stack instance belongs.
+	StackInstanceAccountId *string `pulumi:"stackInstanceAccountId"`
+	// (String) The region of the stack instance.
+	StackInstanceRegionId *string `pulumi:"stackInstanceRegionId"`
+	// (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
+	Status *string `pulumi:"status"`
 }
 
 func LookupStackInstancesOutput(ctx *pulumi.Context, args LookupStackInstancesOutputArgs, opts ...pulumi.InvokeOption) LookupStackInstancesResultOutput {
@@ -135,7 +182,7 @@ type LookupStackInstancesOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The name of the stack group.
+	// The name of the stack group. The name can be up to 255 characters in length and can contain digits, letters, hyphens (-), and underscores (_). It must start with a digit or letter.
 	StackGroupName pulumi.StringInput `pulumi:"stackGroupName"`
 	// The account to which the stack instance belongs.
 	StackInstanceAccountId pulumi.StringPtrInput `pulumi:"stackInstanceAccountId"`
@@ -182,6 +229,7 @@ func (o LookupStackInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v LookupStackInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// A list of Ros Stack Instances.
 func (o LookupStackInstancesResultOutput) Instances() GetStackInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v LookupStackInstancesResult) []GetStackInstancesInstance { return v.Instances }).(GetStackInstancesInstanceArrayOutput)
 }
@@ -190,18 +238,22 @@ func (o LookupStackInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupStackInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
+// (String) The name of the stack group.
 func (o LookupStackInstancesResultOutput) StackGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupStackInstancesResult) string { return v.StackGroupName }).(pulumi.StringOutput)
 }
 
+// (String) The account to which the stack instance belongs.
 func (o LookupStackInstancesResultOutput) StackInstanceAccountId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupStackInstancesResult) *string { return v.StackInstanceAccountId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The region of the stack instance.
 func (o LookupStackInstancesResultOutput) StackInstanceRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupStackInstancesResult) *string { return v.StackInstanceRegionId }).(pulumi.StringPtrOutput)
 }
 
+// (String) The status of the stack instance. Valid values: `CURRENT` or `OUTDATED`. `CURRENT` means the stack corresponding to the stack instance is up to date with the stack group. `OUTDATED` means the stack corresponding to the stack instance is not up to date with the stack group, which may be caused by: stack creation failures when CreateStackInstances is called; stack update failures or partial updates when UpdateStackInstances or UpdateStackGroup is called; or the create or update operation is not complete.
 func (o LookupStackInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v LookupStackInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

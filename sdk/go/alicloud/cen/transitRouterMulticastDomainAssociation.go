@@ -123,7 +123,7 @@ import (
 type TransitRouterMulticastDomainAssociation struct {
 	pulumi.CustomResourceState
 
-	// The status of the Transit Router Multicast Domain Association.
+	// (String) The status of the Transit Router Multicast Domain Association.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the VPC connection.
 	TransitRouterAttachmentId pulumi.StringOutput `pulumi:"transitRouterAttachmentId"`
@@ -172,7 +172,7 @@ func GetTransitRouterMulticastDomainAssociation(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering TransitRouterMulticastDomainAssociation resources.
 type transitRouterMulticastDomainAssociationState struct {
-	// The status of the Transit Router Multicast Domain Association.
+	// (String) The status of the Transit Router Multicast Domain Association.
 	Status *string `pulumi:"status"`
 	// The ID of the VPC connection.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
@@ -183,7 +183,7 @@ type transitRouterMulticastDomainAssociationState struct {
 }
 
 type TransitRouterMulticastDomainAssociationState struct {
-	// The status of the Transit Router Multicast Domain Association.
+	// (String) The status of the Transit Router Multicast Domain Association.
 	Status pulumi.StringPtrInput
 	// The ID of the VPC connection.
 	TransitRouterAttachmentId pulumi.StringPtrInput
@@ -309,7 +309,7 @@ func (o TransitRouterMulticastDomainAssociationOutput) ToTransitRouterMulticastD
 	return o
 }
 
-// The status of the Transit Router Multicast Domain Association.
+// (String) The status of the Transit Router Multicast Domain Association.
 func (o TransitRouterMulticastDomainAssociationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *TransitRouterMulticastDomainAssociation) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

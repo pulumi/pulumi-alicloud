@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetStoresStore {
     /**
-     * @return The ID of the store.
+     * @return (String) The ID of the store.
      * 
      */
     private String id;
     /**
-     * @return The name of the store.
+     * @return (String) The name of the store.
      * 
      */
     private String storeName;
 
     private GetStoresStore() {}
     /**
-     * @return The ID of the store.
+     * @return (String) The ID of the store.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the store.
+     * @return (String) The name of the store.
      * 
      */
     public String storeName() {

@@ -181,14 +181,14 @@ public class ShardingAuditFilter extends com.pulumi.resources.CustomResource {
         return this.hotStoragePeriod;
     }
     /**
-     * The region ID of the sharding cluster instance.
+     * (String) The region ID of the sharding cluster instance.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The region ID of the sharding cluster instance.
+     * @return (String) The region ID of the sharding cluster instance.
      * 
      */
     public Output<String> regionId() {

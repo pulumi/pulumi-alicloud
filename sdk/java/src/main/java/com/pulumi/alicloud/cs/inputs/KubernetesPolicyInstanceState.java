@@ -18,14 +18,14 @@ public final class KubernetesPolicyInstanceState extends com.pulumi.resources.Re
     public static final KubernetesPolicyInstanceState Empty = new KubernetesPolicyInstanceState();
 
     /**
-     * Policy Governance Implementation Actions
+     * Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      * 
      */
     @Import(name="action")
     private @Nullable Output<String> action;
 
     /**
-     * @return Policy Governance Implementation Actions
+     * @return Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
      * 
      */
     public Optional<Output<String>> action() {
@@ -48,14 +48,14 @@ public final class KubernetesPolicyInstanceState extends com.pulumi.resources.Re
     }
 
     /**
-     * Rule Instance Name
+     * (String) Rule Instance Name
      * 
      */
     @Import(name="instanceName")
     private @Nullable Output<String> instanceName;
 
     /**
-     * @return Rule Instance Name
+     * @return (String) Rule Instance Name
      * 
      */
     public Optional<Output<String>> instanceName() {
@@ -137,7 +137,7 @@ public final class KubernetesPolicyInstanceState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param action Policy Governance Implementation Actions
+         * @param action Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class KubernetesPolicyInstanceState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param action Policy Governance Implementation Actions
+         * @param action Policy Governance Implementation Actions. Valid values: `warn`, `deny`.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class KubernetesPolicyInstanceState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param instanceName Rule Instance Name
+         * @param instanceName (String) Rule Instance Name
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class KubernetesPolicyInstanceState extends com.pulumi.resources.Re
         }
 
         /**
-         * @param instanceName Rule Instance Name
+         * @param instanceName (String) Rule Instance Name
          * 
          * @return builder
          * 

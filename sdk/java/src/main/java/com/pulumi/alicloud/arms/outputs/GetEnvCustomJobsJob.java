@@ -11,12 +11,12 @@ import java.util.Objects;
 @CustomType
 public final class GetEnvCustomJobsJob {
     /**
-     * @return The YAML configuration string.
+     * @return (String) The YAML configuration string.
      * 
      */
     private String configYaml;
     /**
-     * @return The name of the custom job.
+     * @return (String) The name of the custom job.
      * 
      */
     private String envCustomJobName;
@@ -26,31 +26,31 @@ public final class GetEnvCustomJobsJob {
      */
     private String environmentId;
     /**
-     * @return The ID of the custom job. It formats as `&lt;environment_id&gt;:&lt;env_custom_job_name&gt;`.
+     * @return (String) The ID of the custom job. It formats as `&lt;environment_id&gt;:&lt;env_custom_job_name&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     private String regionId;
     /**
-     * @return The status of the custom job.
+     * @return (String) The status of the custom job.
      * 
      */
     private String status;
 
     private GetEnvCustomJobsJob() {}
     /**
-     * @return The YAML configuration string.
+     * @return (String) The YAML configuration string.
      * 
      */
     public String configYaml() {
         return this.configYaml;
     }
     /**
-     * @return The name of the custom job.
+     * @return (String) The name of the custom job.
      * 
      */
     public String envCustomJobName() {
@@ -64,21 +64,21 @@ public final class GetEnvCustomJobsJob {
         return this.environmentId;
     }
     /**
-     * @return The ID of the custom job. It formats as `&lt;environment_id&gt;:&lt;env_custom_job_name&gt;`.
+     * @return (String) The ID of the custom job. It formats as `&lt;environment_id&gt;:&lt;env_custom_job_name&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The region ID.
+     * @return (String) The region ID.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The status of the custom job.
+     * @return (String) The status of the custom job.
      * 
      */
     public String status() {

@@ -19,7 +19,7 @@ namespace Pulumi.AliCloud.Sls.Inputs
         public Input<int> FromTime { get; set; } = null!;
 
         /// <summary>
-        /// The syntax type used for data transformation.
+        /// The syntax type used for data transformation. Valid values: `SPL`.
         /// </summary>
         [Input("lang", required: true)]
         public Input<string> Lang { get; set; } = null!;

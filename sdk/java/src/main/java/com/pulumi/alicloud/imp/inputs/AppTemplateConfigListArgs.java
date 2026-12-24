@@ -16,14 +16,14 @@ public final class AppTemplateConfigListArgs extends com.pulumi.resources.Resour
     public static final AppTemplateConfigListArgs Empty = new AppTemplateConfigListArgs();
 
     /**
-     * Configuration item key. Valid values: [&#34;config.appCallbackAuthKey&#34;,&#34;config.appCallbackUrl&#34;,&#34;config.callbackClass.live&#34;,&#34;config.callbackClass.user&#34;,&#34;config.livePullDomain&#34;,&#34;config.livePushDomain&#34;,&#34;config.multipleClientsLogin&#34;,&#34;config.regionId&#34;,&#34;config.streamChangeCallbackUrl&#34;].
+     * Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
      * 
      */
     @Import(name="key")
     private @Nullable Output<String> key;
 
     /**
-     * @return Configuration item key. Valid values: [&#34;config.appCallbackAuthKey&#34;,&#34;config.appCallbackUrl&#34;,&#34;config.callbackClass.live&#34;,&#34;config.callbackClass.user&#34;,&#34;config.livePullDomain&#34;,&#34;config.livePushDomain&#34;,&#34;config.multipleClientsLogin&#34;,&#34;config.regionId&#34;,&#34;config.streamChangeCallbackUrl&#34;].
+     * @return Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
      * 
      */
     public Optional<Output<String>> key() {
@@ -75,7 +75,7 @@ public final class AppTemplateConfigListArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param key Configuration item key. Valid values: [&#34;config.appCallbackAuthKey&#34;,&#34;config.appCallbackUrl&#34;,&#34;config.callbackClass.live&#34;,&#34;config.callbackClass.user&#34;,&#34;config.livePullDomain&#34;,&#34;config.livePushDomain&#34;,&#34;config.multipleClientsLogin&#34;,&#34;config.regionId&#34;,&#34;config.streamChangeCallbackUrl&#34;].
+         * @param key Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
          * 
          * @return builder
          * 
@@ -86,7 +86,7 @@ public final class AppTemplateConfigListArgs extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param key Configuration item key. Valid values: [&#34;config.appCallbackAuthKey&#34;,&#34;config.appCallbackUrl&#34;,&#34;config.callbackClass.live&#34;,&#34;config.callbackClass.user&#34;,&#34;config.livePullDomain&#34;,&#34;config.livePushDomain&#34;,&#34;config.multipleClientsLogin&#34;,&#34;config.regionId&#34;,&#34;config.streamChangeCallbackUrl&#34;].
+         * @param key Configuration item key. Valid values: `config.appCallbackAuthKey`, `config.appCallbackUrl`, `config.callbackClass.live`, `config.callbackClass.user`, `config.livePullDomain`, `config.livePushDomain`, `config.multipleClientsLogin`, `config.regionId`, `config.streamChangeCallbackUrl`.
          * 
          * @return builder
          * 

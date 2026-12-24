@@ -4,7 +4,7 @@
 package com.pulumi.alicloud.cloudmonitor.outputs;
 
 import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleCompositeExpression;
-import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleEscalations;
+import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleEscalation;
 import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRuleLabel;
 import com.pulumi.alicloud.cloudmonitor.outputs.GetServiceMetricAlarmRulesRulePrometheus;
 import com.pulumi.core.annotations.CustomType;
@@ -20,9 +20,9 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Alert condition for multiple metrics.
      * 
      */
-    private GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression;
+    private List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions;
     /**
-     * @return Alarm contact groups.
+     * @return (String) Alarm contact groups.
      * 
      */
     private String contactGroups;
@@ -33,12 +33,12 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private String dimensions;
     /**
-     * @return The time range during which the alert rule is effective.
+     * @return (String) The time range during which the alert rule is effective.
      * 
      */
     private String effectiveInterval;
     /**
-     * @return Subject of alert emails.
+     * @return (String) Subject of alert emails.
      * 
      */
     private String emailSubject;
@@ -46,9 +46,9 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return The trigger conditions for alert levels.
      * 
      */
-    private GetServiceMetricAlarmRulesRuleEscalations escalations;
+    private List<GetServiceMetricAlarmRulesRuleEscalation> escalations;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
@@ -81,17 +81,17 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private String namespace;
     /**
-     * @return The policy to apply when no monitoring data is available.
+     * @return (String) The policy to apply when no monitoring data is available.
      * 
      */
     private String noDataPolicy;
     /**
-     * @return The time range during which the alarm rule is inactive.
+     * @return (String) The time range during which the alarm rule is inactive.
      * 
      */
     private String noEffectiveInterval;
     /**
-     * @return The statistical period of the metric.
+     * @return (Int) Aggregation period of the metric.
      * 
      */
     private String period;
@@ -99,9 +99,9 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Prometheus alert.
      * 
      */
-    private GetServiceMetricAlarmRulesRulePrometheus prometheus;
+    private List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses;
     /**
-     * @return Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
+     * @return (String) Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
      * 
      */
     private String resources;
@@ -115,17 +115,17 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private String ruleName;
     /**
-     * @return Specifies whether to send recovery notifications.
+     * @return (Bool) Specifies whether to send recovery notifications.
      * 
      */
     private Boolean sendOk;
     /**
-     * @return Channel silence period.
+     * @return (String) Channel silence period.
      * 
      */
     private String silenceTime;
     /**
-     * @return The type of the alarm rule.
+     * @return (String) The type of the alarm rule.
      * 
      */
     private String sourceType;
@@ -137,7 +137,7 @@ public final class GetServiceMetricAlarmRulesRule {
      */
     private Boolean status;
     /**
-     * @return The URL address specified for callback when an alert is triggered.
+     * @return (String) The URL address specified for callback when an alert is triggered.
      * 
      */
     private String webhook;
@@ -147,11 +147,11 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Alert condition for multiple metrics.
      * 
      */
-    public GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression() {
-        return this.compositeExpression;
+    public List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions() {
+        return this.compositeExpressions;
     }
     /**
-     * @return Alarm contact groups.
+     * @return (String) Alarm contact groups.
      * 
      */
     public String contactGroups() {
@@ -166,14 +166,14 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.dimensions;
     }
     /**
-     * @return The time range during which the alert rule is effective.
+     * @return (String) The time range during which the alert rule is effective.
      * 
      */
     public String effectiveInterval() {
         return this.effectiveInterval;
     }
     /**
-     * @return Subject of alert emails.
+     * @return (String) Subject of alert emails.
      * 
      */
     public String emailSubject() {
@@ -183,11 +183,11 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return The trigger conditions for alert levels.
      * 
      */
-    public GetServiceMetricAlarmRulesRuleEscalations escalations() {
+    public List<GetServiceMetricAlarmRulesRuleEscalation> escalations() {
         return this.escalations;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
@@ -230,21 +230,21 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.namespace;
     }
     /**
-     * @return The policy to apply when no monitoring data is available.
+     * @return (String) The policy to apply when no monitoring data is available.
      * 
      */
     public String noDataPolicy() {
         return this.noDataPolicy;
     }
     /**
-     * @return The time range during which the alarm rule is inactive.
+     * @return (String) The time range during which the alarm rule is inactive.
      * 
      */
     public String noEffectiveInterval() {
         return this.noEffectiveInterval;
     }
     /**
-     * @return The statistical period of the metric.
+     * @return (Int) Aggregation period of the metric.
      * 
      */
     public String period() {
@@ -254,11 +254,11 @@ public final class GetServiceMetricAlarmRulesRule {
      * @return Prometheus alert.
      * 
      */
-    public GetServiceMetricAlarmRulesRulePrometheus prometheus() {
-        return this.prometheus;
+    public List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses() {
+        return this.prometheuses;
     }
     /**
-     * @return Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
+     * @return (String) Resource information, for example: `[{&#34;instanceId&#34;:&#34;i-uf6j91r34rnwawoo****&#34;}]`, `[{&#34;userId&#34;:&#34;100931896542****&#34;}]`.
      * 
      */
     public String resources() {
@@ -276,21 +276,21 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.ruleName;
     }
     /**
-     * @return Specifies whether to send recovery notifications.
+     * @return (Bool) Specifies whether to send recovery notifications.
      * 
      */
     public Boolean sendOk() {
         return this.sendOk;
     }
     /**
-     * @return Channel silence period.
+     * @return (String) Channel silence period.
      * 
      */
     public String silenceTime() {
         return this.silenceTime;
     }
     /**
-     * @return The type of the alarm rule.
+     * @return (String) The type of the alarm rule.
      * 
      */
     public String sourceType() {
@@ -306,7 +306,7 @@ public final class GetServiceMetricAlarmRulesRule {
         return this.status;
     }
     /**
-     * @return The URL address specified for callback when an alert is triggered.
+     * @return (String) The URL address specified for callback when an alert is triggered.
      * 
      */
     public String webhook() {
@@ -322,12 +322,12 @@ public final class GetServiceMetricAlarmRulesRule {
     }
     @CustomType.Builder
     public static final class Builder {
-        private GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression;
+        private List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions;
         private String contactGroups;
         private String dimensions;
         private String effectiveInterval;
         private String emailSubject;
-        private GetServiceMetricAlarmRulesRuleEscalations escalations;
+        private List<GetServiceMetricAlarmRulesRuleEscalation> escalations;
         private String id;
         private List<GetServiceMetricAlarmRulesRuleLabel> labels;
         private String metricAlarmRuleId;
@@ -336,7 +336,7 @@ public final class GetServiceMetricAlarmRulesRule {
         private String noDataPolicy;
         private String noEffectiveInterval;
         private String period;
-        private GetServiceMetricAlarmRulesRulePrometheus prometheus;
+        private List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses;
         private String resources;
         private String ruleName;
         private Boolean sendOk;
@@ -347,7 +347,7 @@ public final class GetServiceMetricAlarmRulesRule {
         public Builder() {}
         public Builder(GetServiceMetricAlarmRulesRule defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.compositeExpression = defaults.compositeExpression;
+    	      this.compositeExpressions = defaults.compositeExpressions;
     	      this.contactGroups = defaults.contactGroups;
     	      this.dimensions = defaults.dimensions;
     	      this.effectiveInterval = defaults.effectiveInterval;
@@ -361,7 +361,7 @@ public final class GetServiceMetricAlarmRulesRule {
     	      this.noDataPolicy = defaults.noDataPolicy;
     	      this.noEffectiveInterval = defaults.noEffectiveInterval;
     	      this.period = defaults.period;
-    	      this.prometheus = defaults.prometheus;
+    	      this.prometheuses = defaults.prometheuses;
     	      this.resources = defaults.resources;
     	      this.ruleName = defaults.ruleName;
     	      this.sendOk = defaults.sendOk;
@@ -372,12 +372,15 @@ public final class GetServiceMetricAlarmRulesRule {
         }
 
         @CustomType.Setter
-        public Builder compositeExpression(GetServiceMetricAlarmRulesRuleCompositeExpression compositeExpression) {
-            if (compositeExpression == null) {
-              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "compositeExpression");
+        public Builder compositeExpressions(List<GetServiceMetricAlarmRulesRuleCompositeExpression> compositeExpressions) {
+            if (compositeExpressions == null) {
+              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "compositeExpressions");
             }
-            this.compositeExpression = compositeExpression;
+            this.compositeExpressions = compositeExpressions;
             return this;
+        }
+        public Builder compositeExpressions(GetServiceMetricAlarmRulesRuleCompositeExpression... compositeExpressions) {
+            return compositeExpressions(List.of(compositeExpressions));
         }
         @CustomType.Setter
         public Builder contactGroups(String contactGroups) {
@@ -412,12 +415,15 @@ public final class GetServiceMetricAlarmRulesRule {
             return this;
         }
         @CustomType.Setter
-        public Builder escalations(GetServiceMetricAlarmRulesRuleEscalations escalations) {
+        public Builder escalations(List<GetServiceMetricAlarmRulesRuleEscalation> escalations) {
             if (escalations == null) {
               throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "escalations");
             }
             this.escalations = escalations;
             return this;
+        }
+        public Builder escalations(GetServiceMetricAlarmRulesRuleEscalation... escalations) {
+            return escalations(List.of(escalations));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -487,12 +493,15 @@ public final class GetServiceMetricAlarmRulesRule {
             return this;
         }
         @CustomType.Setter
-        public Builder prometheus(GetServiceMetricAlarmRulesRulePrometheus prometheus) {
-            if (prometheus == null) {
-              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "prometheus");
+        public Builder prometheuses(List<GetServiceMetricAlarmRulesRulePrometheus> prometheuses) {
+            if (prometheuses == null) {
+              throw new MissingRequiredPropertyException("GetServiceMetricAlarmRulesRule", "prometheuses");
             }
-            this.prometheus = prometheus;
+            this.prometheuses = prometheuses;
             return this;
+        }
+        public Builder prometheuses(GetServiceMetricAlarmRulesRulePrometheus... prometheuses) {
+            return prometheuses(List.of(prometheuses));
         }
         @CustomType.Setter
         public Builder resources(String resources) {
@@ -552,7 +561,7 @@ public final class GetServiceMetricAlarmRulesRule {
         }
         public GetServiceMetricAlarmRulesRule build() {
             final var _resultValue = new GetServiceMetricAlarmRulesRule();
-            _resultValue.compositeExpression = compositeExpression;
+            _resultValue.compositeExpressions = compositeExpressions;
             _resultValue.contactGroups = contactGroups;
             _resultValue.dimensions = dimensions;
             _resultValue.effectiveInterval = effectiveInterval;
@@ -566,7 +575,7 @@ public final class GetServiceMetricAlarmRulesRule {
             _resultValue.noDataPolicy = noDataPolicy;
             _resultValue.noEffectiveInterval = noEffectiveInterval;
             _resultValue.period = period;
-            _resultValue.prometheus = prometheus;
+            _resultValue.prometheuses = prometheuses;
             _resultValue.resources = resources;
             _resultValue.ruleName = ruleName;
             _resultValue.sendOk = sendOk;

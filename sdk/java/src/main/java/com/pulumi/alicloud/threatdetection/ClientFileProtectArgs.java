@@ -19,14 +19,14 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
     public static final ClientFileProtectArgs Empty = new ClientFileProtectArgs();
 
     /**
-     * 0 no alert 1 info 2 suspicious 3 critical.
+     * The alert notification level. Supported values:
      * 
      */
     @Import(name="alertLevel")
     private @Nullable Output<Integer> alertLevel;
 
     /**
-     * @return 0 no alert 1 info 2 suspicious 3 critical.
+     * @return The alert notification level. Supported values:
      * 
      */
     public Optional<Output<Integer>> alertLevel() {
@@ -64,6 +64,21 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
+     * The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+     * 
+     */
+    @Import(name="platform")
+    private @Nullable Output<String> platform;
+
+    /**
+     * @return The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+     * 
+     */
+    public Optional<Output<String>> platform() {
+        return Optional.ofNullable(this.platform);
+    }
+
+    /**
      * process path.
      * 
      */
@@ -79,14 +94,14 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * rule action, pass or alert.
+     * rule action, pass or alert. Valid values: `pass`, `alert`.
      * 
      */
     @Import(name="ruleAction", required=true)
     private Output<String> ruleAction;
 
     /**
-     * @return rule action, pass or alert.
+     * @return rule action, pass or alert. Valid values: `pass`, `alert`.
      * 
      */
     public Output<String> ruleAction() {
@@ -109,14 +124,14 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * rule status 0 is disable 1 is enable.
+     * The rule status. Supported values:
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return rule status 0 is disable 1 is enable.
+     * @return The rule status. Supported values:
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -144,6 +159,7 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         this.alertLevel = $.alertLevel;
         this.fileOps = $.fileOps;
         this.filePaths = $.filePaths;
+        this.platform = $.platform;
         this.procPaths = $.procPaths;
         this.ruleAction = $.ruleAction;
         this.ruleName = $.ruleName;
@@ -170,7 +186,7 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param alertLevel 0 no alert 1 info 2 suspicious 3 critical.
+         * @param alertLevel The alert notification level. Supported values:
          * 
          * @return builder
          * 
@@ -181,7 +197,7 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param alertLevel 0 no alert 1 info 2 suspicious 3 critical.
+         * @param alertLevel The alert notification level. Supported values:
          * 
          * @return builder
          * 
@@ -253,6 +269,27 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
+         * @param platform The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder platform(@Nullable Output<String> platform) {
+            $.platform = platform;
+            return this;
+        }
+
+        /**
+         * @param platform The type of the operating system. Valid values: `windows`, `linux`. If you do not specify this parameter, the value assigned by the service is used. Removing this parameter from the configuration retains the existing value; explicitly changing this value forces a new resource to be created.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder platform(String platform) {
+            return platform(Output.of(platform));
+        }
+
+        /**
          * @param procPaths process path.
          * 
          * @return builder
@@ -284,7 +321,7 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ruleAction rule action, pass or alert.
+         * @param ruleAction rule action, pass or alert. Valid values: `pass`, `alert`.
          * 
          * @return builder
          * 
@@ -295,7 +332,7 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param ruleAction rule action, pass or alert.
+         * @param ruleAction rule action, pass or alert. Valid values: `pass`, `alert`.
          * 
          * @return builder
          * 
@@ -326,7 +363,7 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status rule status 0 is disable 1 is enable.
+         * @param status The rule status. Supported values:
          * 
          * @return builder
          * 
@@ -337,7 +374,7 @@ public final class ClientFileProtectArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status rule status 0 is disable 1 is enable.
+         * @param status The rule status. Supported values:
          * 
          * @return builder
          * 

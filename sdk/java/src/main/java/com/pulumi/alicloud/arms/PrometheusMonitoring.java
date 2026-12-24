@@ -226,14 +226,14 @@ public class PrometheusMonitoring extends com.pulumi.resources.CustomResource {
         return this.configYaml;
     }
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Export(name="monitoringName", refs={String.class}, tree="[0]")
     private Output<String> monitoringName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Output<String> monitoringName() {
@@ -254,14 +254,14 @@ public class PrometheusMonitoring extends com.pulumi.resources.CustomResource {
         return this.status;
     }
     /**
-     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * @return Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      * 
      */
     public Output<String> type() {

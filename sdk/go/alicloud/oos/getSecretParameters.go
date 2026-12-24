@@ -104,7 +104,9 @@ type GetSecretParametersArgs struct {
 	SortOrder *string `pulumi:"sortOrder"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// Specifies whether to decrypt the parameter value. Default value: `false`. **Note:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
+	// Specifies whether to decrypt the parameter value. Default value: `false`.
+	//
+	// > **NOTE:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
 	WithDecryption *bool `pulumi:"withDecryption"`
 }
 
@@ -115,18 +117,18 @@ type GetSecretParametersResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Secret Parameter names.
+	// (List) A list of Secret Parameter names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Oos Secret Parameters. Each element contains the following attributes:
+	// A list of Oos Secret Parameters.
 	Parameters []GetSecretParametersParameter `pulumi:"parameters"`
-	// The ID of the Resource Group.
+	// (String) The ID of the Resource Group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The name of the encryption parameter.
+	// (String) The name of the encryption parameter.
 	SecretParameterName *string `pulumi:"secretParameterName"`
 	SortField           *string `pulumi:"sortField"`
 	SortOrder           *string `pulumi:"sortOrder"`
-	// The tags of the parameter.
+	// (Map) The tags of the parameter.
 	Tags           map[string]string `pulumi:"tags"`
 	WithDecryption *bool             `pulumi:"withDecryption"`
 }
@@ -156,7 +158,9 @@ type GetSecretParametersOutputArgs struct {
 	SortOrder pulumi.StringPtrInput `pulumi:"sortOrder"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Specifies whether to decrypt the parameter value. Default value: `false`. **Note:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
+	// Specifies whether to decrypt the parameter value. Default value: `false`.
+	//
+	// > **NOTE:** `withDecryption` takes effect only if `enableDetails` is set to `true`.
 	WithDecryption pulumi.BoolPtrInput `pulumi:"withDecryption"`
 }
 
@@ -196,7 +200,7 @@ func (o GetSecretParametersResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Secret Parameter names.
+// (List) A list of Secret Parameter names.
 func (o GetSecretParametersResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -205,17 +209,17 @@ func (o GetSecretParametersResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Oos Secret Parameters. Each element contains the following attributes:
+// A list of Oos Secret Parameters.
 func (o GetSecretParametersResultOutput) Parameters() GetSecretParametersParameterArrayOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) []GetSecretParametersParameter { return v.Parameters }).(GetSecretParametersParameterArrayOutput)
 }
 
-// The ID of the Resource Group.
+// (String) The ID of the Resource Group.
 func (o GetSecretParametersResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The name of the encryption parameter.
+// (String) The name of the encryption parameter.
 func (o GetSecretParametersResultOutput) SecretParameterName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) *string { return v.SecretParameterName }).(pulumi.StringPtrOutput)
 }
@@ -228,7 +232,7 @@ func (o GetSecretParametersResultOutput) SortOrder() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) *string { return v.SortOrder }).(pulumi.StringPtrOutput)
 }
 
-// The tags of the parameter.
+// (Map) The tags of the parameter.
 func (o GetSecretParametersResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetSecretParametersResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }

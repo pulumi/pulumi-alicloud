@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
@@ -16,44 +17,44 @@ public final class GetEtlsEtl {
      * @return Detailed configuration of data processing tasks
      * 
      */
-    private GetEtlsEtlConfiguration configuration;
+    private List<GetEtlsEtlConfiguration> configurations;
     /**
-     * @return Task creation time. Example value: 1718787534
+     * @return (Int) Task creation time. Example value: 1718787534
      * 
      */
     private Integer createTime;
     /**
-     * @return Data Processing Task Description
+     * @return (String) Data Processing Task Description
      * 
      */
     private String description;
     /**
-     * @return Data processing task display name
+     * @return (String) Data processing task display name
      * 
      */
     private String displayName;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return Unique identification of data processing task
+     * @return (String) Unique identification of data processing task
      * 
      */
     private String jobName;
     /**
-     * @return The time when the task was last modified. Example value: 1718787681
+     * @return (Int) The time when the task was last modified. Example value: 1718787681
      * 
      */
     private Integer lastModifiedTime;
     /**
-     * @return The task ID. Example values:
+     * @return (String) The task ID. Example values:
      * 
      */
     private String scheduleId;
     /**
-     * @return Task Status
+     * @return (String) Task Status
      * 
      */
     private String status;
@@ -63,60 +64,60 @@ public final class GetEtlsEtl {
      * @return Detailed configuration of data processing tasks
      * 
      */
-    public GetEtlsEtlConfiguration configuration() {
-        return this.configuration;
+    public List<GetEtlsEtlConfiguration> configurations() {
+        return this.configurations;
     }
     /**
-     * @return Task creation time. Example value: 1718787534
+     * @return (Int) Task creation time. Example value: 1718787534
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return Data Processing Task Description
+     * @return (String) Data Processing Task Description
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Data processing task display name
+     * @return (String) Data processing task display name
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Unique identification of data processing task
+     * @return (String) Unique identification of data processing task
      * 
      */
     public String jobName() {
         return this.jobName;
     }
     /**
-     * @return The time when the task was last modified. Example value: 1718787681
+     * @return (Int) The time when the task was last modified. Example value: 1718787681
      * 
      */
     public Integer lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The task ID. Example values:
+     * @return (String) The task ID. Example values:
      * 
      */
     public String scheduleId() {
         return this.scheduleId;
     }
     /**
-     * @return Task Status
+     * @return (String) Task Status
      * 
      */
     public String status() {
@@ -132,7 +133,7 @@ public final class GetEtlsEtl {
     }
     @CustomType.Builder
     public static final class Builder {
-        private GetEtlsEtlConfiguration configuration;
+        private List<GetEtlsEtlConfiguration> configurations;
         private Integer createTime;
         private String description;
         private String displayName;
@@ -144,7 +145,7 @@ public final class GetEtlsEtl {
         public Builder() {}
         public Builder(GetEtlsEtl defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.configuration = defaults.configuration;
+    	      this.configurations = defaults.configurations;
     	      this.createTime = defaults.createTime;
     	      this.description = defaults.description;
     	      this.displayName = defaults.displayName;
@@ -156,12 +157,15 @@ public final class GetEtlsEtl {
         }
 
         @CustomType.Setter
-        public Builder configuration(GetEtlsEtlConfiguration configuration) {
-            if (configuration == null) {
-              throw new MissingRequiredPropertyException("GetEtlsEtl", "configuration");
+        public Builder configurations(List<GetEtlsEtlConfiguration> configurations) {
+            if (configurations == null) {
+              throw new MissingRequiredPropertyException("GetEtlsEtl", "configurations");
             }
-            this.configuration = configuration;
+            this.configurations = configurations;
             return this;
+        }
+        public Builder configurations(GetEtlsEtlConfiguration... configurations) {
+            return configurations(List.of(configurations));
         }
         @CustomType.Setter
         public Builder createTime(Integer createTime) {
@@ -229,7 +233,7 @@ public final class GetEtlsEtl {
         }
         public GetEtlsEtl build() {
             final var _resultValue = new GetEtlsEtl();
-            _resultValue.configuration = configuration;
+            _resultValue.configurations = configurations;
             _resultValue.createTime = createTime;
             _resultValue.description = description;
             _resultValue.displayName = displayName;

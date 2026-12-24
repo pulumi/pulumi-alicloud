@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> ManagerUserPassword { get; private set; } = null!;
 
         /// <summary>
-        /// The first ID of the resource
+        /// (Int) The first ID of the resource
         /// </summary>
         [Output("remoteAdbDataSourceId")]
         public Output<int> RemoteAdbDataSourceId { get; private set; } = null!;
@@ -183,7 +183,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> RemoteDbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -374,7 +374,7 @@ namespace Pulumi.AliCloud.Gpdb
         }
 
         /// <summary>
-        /// The first ID of the resource
+        /// (Int) The first ID of the resource
         /// </summary>
         [Input("remoteAdbDataSourceId")]
         public Input<int>? RemoteAdbDataSourceId { get; set; }
@@ -392,7 +392,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? RemoteDbInstanceId { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

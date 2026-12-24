@@ -17,8 +17,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
     /**
      * The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      * 
      */
     @Import(name="memberAccountDisplayNameSyncStatus")
@@ -26,8 +26,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
     /**
      * @return The status of the Member Display Name Synchronization feature. Valid values:
-     * - Enabled
-     * - Disabled
+     * - `Enabled`
+     * - `Disabled`
      * 
      */
     public Optional<Output<String>> memberAccountDisplayNameSyncStatus() {
@@ -36,8 +36,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
     /**
      * The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      * 
      */
     @Import(name="memberDeletionStatus")
@@ -45,8 +45,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
     /**
      * @return The status of the member deletion feature. Valid values:
-     * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-     * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+     * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+     * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
      * 
      */
     public Optional<Output<String>> memberDeletionStatus() {
@@ -54,14 +54,22 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * ScpStatus
+     * The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return ScpStatus
+     * @return The control policy status. Supported values:
+     * - `Enabled`: Enabled.
+     * - `PendingEnable`: Enabling.
+     * - `Disabled`: Disabled.
+     * - `PendingDisable`: Disabling.
      * 
      */
     public Optional<Output<String>> status() {
@@ -96,8 +104,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
         /**
          * @param memberAccountDisplayNameSyncStatus The status of the Member Display Name Synchronization feature. Valid values:
-         * - Enabled
-         * - Disabled
+         * - `Enabled`
+         * - `Disabled`
          * 
          * @return builder
          * 
@@ -109,8 +117,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
         /**
          * @param memberAccountDisplayNameSyncStatus The status of the Member Display Name Synchronization feature. Valid values:
-         * - Enabled
-         * - Disabled
+         * - `Enabled`
+         * - `Disabled`
          * 
          * @return builder
          * 
@@ -121,8 +129,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
         /**
          * @param memberDeletionStatus The status of the member deletion feature. Valid values:
-         * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-         * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+         * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+         * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
          * 
          * @return builder
          * 
@@ -134,8 +142,8 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
 
         /**
          * @param memberDeletionStatus The status of the member deletion feature. Valid values:
-         * - Enabled: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
-         * - Disabled: The feature is disabled. You cannot delete members of the resource account type.
+         * - `Enabled`: The feature is enabled. You can call the DeleteAccount operation to delete members of the resource account type.
+         * - `Disabled`: The feature is disabled. You cannot delete members of the resource account type.
          * 
          * @return builder
          * 
@@ -145,7 +153,11 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status ScpStatus
+         * @param status The control policy status. Supported values:
+         * - `Enabled`: Enabled.
+         * - `PendingEnable`: Enabling.
+         * - `Disabled`: Disabled.
+         * - `PendingDisable`: Disabling.
          * 
          * @return builder
          * 
@@ -156,7 +168,11 @@ public final class ResourceDirectoryArgs extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status ScpStatus
+         * @param status The control policy status. Supported values:
+         * - `Enabled`: Enabled.
+         * - `PendingEnable`: Enabling.
+         * - `Disabled`: Disabled.
+         * - `PendingDisable`: Disabling.
          * 
          * @return builder
          * 

@@ -96,7 +96,7 @@ type RoutineRoute struct {
 	// - on: Open
 	// - off: off
 	Bypass pulumi.StringOutput `pulumi:"bypass"`
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Spare
 	Fallback pulumi.StringOutput `pulumi:"fallback"`
@@ -108,7 +108,7 @@ type RoutineRoute struct {
 	RouteName pulumi.StringOutput `pulumi:"routeName"`
 	// The edge function Routine name.
 	RoutineName pulumi.StringOutput `pulumi:"routineName"`
-	// The rule content.
+	// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
 	Rule pulumi.StringOutput `pulumi:"rule"`
 	// Rule execution order.
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
@@ -165,7 +165,7 @@ type routineRouteState struct {
 	// - on: Open
 	// - off: off
 	Bypass *string `pulumi:"bypass"`
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// Spare
 	Fallback *string `pulumi:"fallback"`
@@ -177,7 +177,7 @@ type routineRouteState struct {
 	RouteName *string `pulumi:"routeName"`
 	// The edge function Routine name.
 	RoutineName *string `pulumi:"routineName"`
-	// The rule content.
+	// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
 	Rule *string `pulumi:"rule"`
 	// Rule execution order.
 	Sequence *int `pulumi:"sequence"`
@@ -190,7 +190,7 @@ type RoutineRouteState struct {
 	// - on: Open
 	// - off: off
 	Bypass pulumi.StringPtrInput
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// Spare
 	Fallback pulumi.StringPtrInput
@@ -202,7 +202,7 @@ type RoutineRouteState struct {
 	RouteName pulumi.StringPtrInput
 	// The edge function Routine name.
 	RoutineName pulumi.StringPtrInput
-	// The rule content.
+	// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
 	Rule pulumi.StringPtrInput
 	// Rule execution order.
 	Sequence pulumi.IntPtrInput
@@ -235,7 +235,7 @@ type routineRouteArgs struct {
 	RouteName string `pulumi:"routeName"`
 	// The edge function Routine name.
 	RoutineName string `pulumi:"routineName"`
-	// The rule content.
+	// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
 	Rule string `pulumi:"rule"`
 	// Rule execution order.
 	Sequence *int `pulumi:"sequence"`
@@ -259,7 +259,7 @@ type RoutineRouteArgs struct {
 	RouteName pulumi.StringInput
 	// The edge function Routine name.
 	RoutineName pulumi.StringInput
-	// The rule content.
+	// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
 	Rule pulumi.StringInput
 	// Rule execution order.
 	Sequence pulumi.IntPtrInput
@@ -361,7 +361,7 @@ func (o RoutineRouteOutput) Bypass() pulumi.StringOutput {
 	return o.ApplyT(func(v *RoutineRoute) pulumi.StringOutput { return v.Bypass }).(pulumi.StringOutput)
 }
 
-// Config Id
+// (Int) Config Id
 func (o RoutineRouteOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *RoutineRoute) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -388,7 +388,7 @@ func (o RoutineRouteOutput) RoutineName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RoutineRoute) pulumi.StringOutput { return v.RoutineName }).(pulumi.StringOutput)
 }
 
-// The rule content.
+// The rule content, written as a conditional expression that matches incoming requests. For example, `(http.host eq "video.example.com")` matches requests whose host is `video.example.com`; conditions can be combined with `and`/`or`, as in `(http.request.method eq "GET" and http.host eq "video.example.com")`.
 func (o RoutineRouteOutput) Rule() pulumi.StringOutput {
 	return o.ApplyT(func(v *RoutineRoute) pulumi.StringOutput { return v.Rule }).(pulumi.StringOutput)
 }

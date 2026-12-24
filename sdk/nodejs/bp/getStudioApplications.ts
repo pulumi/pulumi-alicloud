@@ -84,7 +84,7 @@ export interface GetStudioApplicationsArgs {
  */
 export interface GetStudioApplicationsResult {
     /**
-     * A list of Cloud Architect Design Tools (BPStudio) Applications. Each element contains the following attributes:
+     * A list of Cloud Architect Design Tools (BPStudio) Applications.
      */
     readonly applications: outputs.bp.GetStudioApplicationsApplication[];
     /**
@@ -96,17 +96,17 @@ export interface GetStudioApplicationsResult {
     readonly maxResults?: number;
     readonly nameRegex?: string;
     /**
-     * A list of Application names.
+     * (List) A list of Application names.
      */
     readonly names: string[];
     readonly orderType?: number;
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The status of the Application.
+     * (String) The status of the Application.
      */
     readonly status?: string;
 }

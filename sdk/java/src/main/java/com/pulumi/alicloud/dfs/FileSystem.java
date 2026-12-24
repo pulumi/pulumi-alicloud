@@ -80,14 +80,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dfs/fileSystem:FileSystem")
 public class FileSystem extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the file system instance.
+     * (String) The creation time of the file system instance.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the file system instance.
+     * @return (String) The creation time of the file system instance.
      * 
      */
     public Output<String> createTime() {
@@ -95,8 +95,8 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
     }
     /**
      * Redundancy mode of the file system. Value:
-     * - LRS (default): Local redundancy.
-     * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
+     * - `LRS` (default): Local redundancy.
+     * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
      * 
      */
     @Export(name="dataRedundancyType", refs={String.class}, tree="[0]")
@@ -104,8 +104,8 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
 
     /**
      * @return Redundancy mode of the file system. Value:
-     * - LRS (default): Local redundancy.
-     * - ZRS: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
+     * - `LRS` (default): Local redundancy.
+     * - `ZRS`: Same-City redundancy. When ZRS is selected, zoneId is a string consisting of multiple zones that are expected to be redundant in the same city, for example,  &#39;zoneId1,zoneId2 &#39;.
      * 
      */
     public Output<Optional<String>> dataRedundancyType() {
@@ -168,14 +168,14 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.partitionNumber);
     }
     /**
-     * The protocol type. Value: `HDFS`, `PANGU`.
+     * The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
      * 
      */
     @Export(name="protocolType", refs={String.class}, tree="[0]")
     private Output<String> protocolType;
 
     /**
-     * @return The protocol type. Value: `HDFS`, `PANGU`.
+     * @return The protocol type. Value: `HDFS`, `PANGU`. Valid values: `HDFS`, `PANGU`.
      * 
      */
     public Output<String> protocolType() {
@@ -196,14 +196,14 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.provisionedThroughputInMiBps);
     }
     /**
-     * (Available since v1.242.0) The region ID of the File System.
+     * (String, Available since v1.242.0) The region ID of the File System.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.242.0) The region ID of the File System.
+     * @return (String, Available since v1.242.0) The region ID of the File System.
      * 
      */
     public Output<String> regionId() {
@@ -238,28 +238,28 @@ public class FileSystem extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.storageSetName);
     }
     /**
-     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+     * The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
      * 
      */
     @Export(name="storageType", refs={String.class}, tree="[0]")
     private Output<String> storageType;
 
     /**
-     * @return The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type.
+     * @return The storage media type. Value: STANDARD (default): STANDARD PERFORMANCE: PERFORMANCE type. Valid values: `STANDARD`, `PERFORMANCE`.
      * 
      */
     public Output<String> storageType() {
         return this.storageType;
     }
     /**
-     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+     * The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
      * 
      */
     @Export(name="throughputMode", refs={String.class}, tree="[0]")
     private Output<String> throughputMode;
 
     /**
-     * @return The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput.
+     * @return The throughput mode. Value: Standard (default): Standard throughput Provisioned: preset throughput. Valid values: `Standard`, `Provisioned`.
      * 
      */
     public Output<String> throughputMode() {

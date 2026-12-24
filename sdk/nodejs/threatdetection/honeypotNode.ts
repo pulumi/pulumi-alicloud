@@ -86,7 +86,7 @@ export class HoneypotNode extends pulumi.CustomResource {
      */
     declare public readonly availableProbeNum: pulumi.Output<number>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -98,7 +98,7 @@ export class HoneypotNode extends pulumi.CustomResource {
      */
     declare public readonly securityGroupProbeIpLists: pulumi.Output<string[] | undefined>;
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<number>;
 
@@ -154,7 +154,7 @@ export interface HoneypotNodeState {
      */
     availableProbeNum?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -166,7 +166,7 @@ export interface HoneypotNodeState {
      */
     securityGroupProbeIpLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      */
     status?: pulumi.Input<number | undefined>;
 }

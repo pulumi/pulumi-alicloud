@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Cfg.Outputs
     public sealed class GetConfigurationRecordersRecorderResult
     {
         /// <summary>
-        /// The ID of the Alicloud account.
+        /// (String) The ID of the Alicloud account.
         /// </summary>
         public readonly string AccountId;
         /// <summary>
-        /// The ID of the Config Configuration Recorder. Value as the `AccountId`.
+        /// (String) The ID of the Config Configuration Recorder. Value as the `AccountId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Enterprise version configuration audit enabled status.
+        /// (String) Enterprise version configuration audit enabled status.
         /// </summary>
         public readonly string OrganizationEnableStatus;
         /// <summary>
-        /// The ID of the Enterprise management account.
+        /// (Int) The ID of the Enterprise management account.
         /// </summary>
         public readonly int OrganizationMasterId;
         /// <summary>
-        /// A list of resource types to be monitored.
+        /// (List) A list of resource types to be monitored.
         /// </summary>
         public readonly ImmutableArray<string> ResourceTypes;
         /// <summary>
-        /// Status of resource monitoring.
+        /// (String) Status of resource monitoring.
         /// </summary>
         public readonly string Status;
 

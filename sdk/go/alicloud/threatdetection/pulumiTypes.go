@@ -569,12 +569,1317 @@ func (o CheckConfigSelectedCheckArrayOutput) Index(i pulumi.IntInput) CheckConfi
 	}).(CheckConfigSelectedCheckOutput)
 }
 
+type CustomCheckItemAssistInfo struct {
+	// The text type. Only `text` is supported. Defaults to `text`.
+	Type *string `pulumi:"type"`
+	// The help information content.
+	Value string `pulumi:"value"`
+}
+
+// CustomCheckItemAssistInfoInput is an input type that accepts CustomCheckItemAssistInfoArgs and CustomCheckItemAssistInfoOutput values.
+// You can construct a concrete instance of `CustomCheckItemAssistInfoInput` via:
+//
+//	CustomCheckItemAssistInfoArgs{...}
+type CustomCheckItemAssistInfoInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemAssistInfoOutput() CustomCheckItemAssistInfoOutput
+	ToCustomCheckItemAssistInfoOutputWithContext(context.Context) CustomCheckItemAssistInfoOutput
+}
+
+type CustomCheckItemAssistInfoArgs struct {
+	// The text type. Only `text` is supported. Defaults to `text`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// The help information content.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (CustomCheckItemAssistInfoArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemAssistInfo)(nil)).Elem()
+}
+
+func (i CustomCheckItemAssistInfoArgs) ToCustomCheckItemAssistInfoOutput() CustomCheckItemAssistInfoOutput {
+	return i.ToCustomCheckItemAssistInfoOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemAssistInfoArgs) ToCustomCheckItemAssistInfoOutputWithContext(ctx context.Context) CustomCheckItemAssistInfoOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemAssistInfoOutput)
+}
+
+func (i CustomCheckItemAssistInfoArgs) ToCustomCheckItemAssistInfoPtrOutput() CustomCheckItemAssistInfoPtrOutput {
+	return i.ToCustomCheckItemAssistInfoPtrOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemAssistInfoArgs) ToCustomCheckItemAssistInfoPtrOutputWithContext(ctx context.Context) CustomCheckItemAssistInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemAssistInfoOutput).ToCustomCheckItemAssistInfoPtrOutputWithContext(ctx)
+}
+
+// CustomCheckItemAssistInfoPtrInput is an input type that accepts CustomCheckItemAssistInfoArgs, CustomCheckItemAssistInfoPtr and CustomCheckItemAssistInfoPtrOutput values.
+// You can construct a concrete instance of `CustomCheckItemAssistInfoPtrInput` via:
+//
+//	        CustomCheckItemAssistInfoArgs{...}
+//
+//	or:
+//
+//	        nil
+type CustomCheckItemAssistInfoPtrInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemAssistInfoPtrOutput() CustomCheckItemAssistInfoPtrOutput
+	ToCustomCheckItemAssistInfoPtrOutputWithContext(context.Context) CustomCheckItemAssistInfoPtrOutput
+}
+
+type customCheckItemAssistInfoPtrType CustomCheckItemAssistInfoArgs
+
+func CustomCheckItemAssistInfoPtr(v *CustomCheckItemAssistInfoArgs) CustomCheckItemAssistInfoPtrInput {
+	return (*customCheckItemAssistInfoPtrType)(v)
+}
+
+func (*customCheckItemAssistInfoPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemAssistInfo)(nil)).Elem()
+}
+
+func (i *customCheckItemAssistInfoPtrType) ToCustomCheckItemAssistInfoPtrOutput() CustomCheckItemAssistInfoPtrOutput {
+	return i.ToCustomCheckItemAssistInfoPtrOutputWithContext(context.Background())
+}
+
+func (i *customCheckItemAssistInfoPtrType) ToCustomCheckItemAssistInfoPtrOutputWithContext(ctx context.Context) CustomCheckItemAssistInfoPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemAssistInfoPtrOutput)
+}
+
+type CustomCheckItemAssistInfoOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemAssistInfoOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemAssistInfo)(nil)).Elem()
+}
+
+func (o CustomCheckItemAssistInfoOutput) ToCustomCheckItemAssistInfoOutput() CustomCheckItemAssistInfoOutput {
+	return o
+}
+
+func (o CustomCheckItemAssistInfoOutput) ToCustomCheckItemAssistInfoOutputWithContext(ctx context.Context) CustomCheckItemAssistInfoOutput {
+	return o
+}
+
+func (o CustomCheckItemAssistInfoOutput) ToCustomCheckItemAssistInfoPtrOutput() CustomCheckItemAssistInfoPtrOutput {
+	return o.ToCustomCheckItemAssistInfoPtrOutputWithContext(context.Background())
+}
+
+func (o CustomCheckItemAssistInfoOutput) ToCustomCheckItemAssistInfoPtrOutputWithContext(ctx context.Context) CustomCheckItemAssistInfoPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CustomCheckItemAssistInfo) *CustomCheckItemAssistInfo {
+		return &v
+	}).(CustomCheckItemAssistInfoPtrOutput)
+}
+
+// The text type. Only `text` is supported. Defaults to `text`.
+func (o CustomCheckItemAssistInfoOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomCheckItemAssistInfo) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// The help information content.
+func (o CustomCheckItemAssistInfoOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomCheckItemAssistInfo) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type CustomCheckItemAssistInfoPtrOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemAssistInfoPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemAssistInfo)(nil)).Elem()
+}
+
+func (o CustomCheckItemAssistInfoPtrOutput) ToCustomCheckItemAssistInfoPtrOutput() CustomCheckItemAssistInfoPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemAssistInfoPtrOutput) ToCustomCheckItemAssistInfoPtrOutputWithContext(ctx context.Context) CustomCheckItemAssistInfoPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemAssistInfoPtrOutput) Elem() CustomCheckItemAssistInfoOutput {
+	return o.ApplyT(func(v *CustomCheckItemAssistInfo) CustomCheckItemAssistInfo {
+		if v != nil {
+			return *v
+		}
+		var ret CustomCheckItemAssistInfo
+		return ret
+	}).(CustomCheckItemAssistInfoOutput)
+}
+
+// The text type. Only `text` is supported. Defaults to `text`.
+func (o CustomCheckItemAssistInfoPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemAssistInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// The help information content.
+func (o CustomCheckItemAssistInfoPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemAssistInfo) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type CustomCheckItemDescription struct {
+	// The text type. Only `text` is supported. Defaults to `text`.
+	Type *string `pulumi:"type"`
+	// The description content.
+	Value string `pulumi:"value"`
+}
+
+// CustomCheckItemDescriptionInput is an input type that accepts CustomCheckItemDescriptionArgs and CustomCheckItemDescriptionOutput values.
+// You can construct a concrete instance of `CustomCheckItemDescriptionInput` via:
+//
+//	CustomCheckItemDescriptionArgs{...}
+type CustomCheckItemDescriptionInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemDescriptionOutput() CustomCheckItemDescriptionOutput
+	ToCustomCheckItemDescriptionOutputWithContext(context.Context) CustomCheckItemDescriptionOutput
+}
+
+type CustomCheckItemDescriptionArgs struct {
+	// The text type. Only `text` is supported. Defaults to `text`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// The description content.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (CustomCheckItemDescriptionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemDescription)(nil)).Elem()
+}
+
+func (i CustomCheckItemDescriptionArgs) ToCustomCheckItemDescriptionOutput() CustomCheckItemDescriptionOutput {
+	return i.ToCustomCheckItemDescriptionOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemDescriptionArgs) ToCustomCheckItemDescriptionOutputWithContext(ctx context.Context) CustomCheckItemDescriptionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemDescriptionOutput)
+}
+
+func (i CustomCheckItemDescriptionArgs) ToCustomCheckItemDescriptionPtrOutput() CustomCheckItemDescriptionPtrOutput {
+	return i.ToCustomCheckItemDescriptionPtrOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemDescriptionArgs) ToCustomCheckItemDescriptionPtrOutputWithContext(ctx context.Context) CustomCheckItemDescriptionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemDescriptionOutput).ToCustomCheckItemDescriptionPtrOutputWithContext(ctx)
+}
+
+// CustomCheckItemDescriptionPtrInput is an input type that accepts CustomCheckItemDescriptionArgs, CustomCheckItemDescriptionPtr and CustomCheckItemDescriptionPtrOutput values.
+// You can construct a concrete instance of `CustomCheckItemDescriptionPtrInput` via:
+//
+//	        CustomCheckItemDescriptionArgs{...}
+//
+//	or:
+//
+//	        nil
+type CustomCheckItemDescriptionPtrInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemDescriptionPtrOutput() CustomCheckItemDescriptionPtrOutput
+	ToCustomCheckItemDescriptionPtrOutputWithContext(context.Context) CustomCheckItemDescriptionPtrOutput
+}
+
+type customCheckItemDescriptionPtrType CustomCheckItemDescriptionArgs
+
+func CustomCheckItemDescriptionPtr(v *CustomCheckItemDescriptionArgs) CustomCheckItemDescriptionPtrInput {
+	return (*customCheckItemDescriptionPtrType)(v)
+}
+
+func (*customCheckItemDescriptionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemDescription)(nil)).Elem()
+}
+
+func (i *customCheckItemDescriptionPtrType) ToCustomCheckItemDescriptionPtrOutput() CustomCheckItemDescriptionPtrOutput {
+	return i.ToCustomCheckItemDescriptionPtrOutputWithContext(context.Background())
+}
+
+func (i *customCheckItemDescriptionPtrType) ToCustomCheckItemDescriptionPtrOutputWithContext(ctx context.Context) CustomCheckItemDescriptionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemDescriptionPtrOutput)
+}
+
+type CustomCheckItemDescriptionOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemDescriptionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemDescription)(nil)).Elem()
+}
+
+func (o CustomCheckItemDescriptionOutput) ToCustomCheckItemDescriptionOutput() CustomCheckItemDescriptionOutput {
+	return o
+}
+
+func (o CustomCheckItemDescriptionOutput) ToCustomCheckItemDescriptionOutputWithContext(ctx context.Context) CustomCheckItemDescriptionOutput {
+	return o
+}
+
+func (o CustomCheckItemDescriptionOutput) ToCustomCheckItemDescriptionPtrOutput() CustomCheckItemDescriptionPtrOutput {
+	return o.ToCustomCheckItemDescriptionPtrOutputWithContext(context.Background())
+}
+
+func (o CustomCheckItemDescriptionOutput) ToCustomCheckItemDescriptionPtrOutputWithContext(ctx context.Context) CustomCheckItemDescriptionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CustomCheckItemDescription) *CustomCheckItemDescription {
+		return &v
+	}).(CustomCheckItemDescriptionPtrOutput)
+}
+
+// The text type. Only `text` is supported. Defaults to `text`.
+func (o CustomCheckItemDescriptionOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomCheckItemDescription) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// The description content.
+func (o CustomCheckItemDescriptionOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomCheckItemDescription) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type CustomCheckItemDescriptionPtrOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemDescriptionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemDescription)(nil)).Elem()
+}
+
+func (o CustomCheckItemDescriptionPtrOutput) ToCustomCheckItemDescriptionPtrOutput() CustomCheckItemDescriptionPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemDescriptionPtrOutput) ToCustomCheckItemDescriptionPtrOutputWithContext(ctx context.Context) CustomCheckItemDescriptionPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemDescriptionPtrOutput) Elem() CustomCheckItemDescriptionOutput {
+	return o.ApplyT(func(v *CustomCheckItemDescription) CustomCheckItemDescription {
+		if v != nil {
+			return *v
+		}
+		var ret CustomCheckItemDescription
+		return ret
+	}).(CustomCheckItemDescriptionOutput)
+}
+
+// The text type. Only `text` is supported. Defaults to `text`.
+func (o CustomCheckItemDescriptionPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemDescription) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// The description content.
+func (o CustomCheckItemDescriptionPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemDescription) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type CustomCheckItemSolution struct {
+	// The text type. Only `text` is supported. Defaults to `text`.
+	Type *string `pulumi:"type"`
+	// The solution content.
+	Value string `pulumi:"value"`
+}
+
+// CustomCheckItemSolutionInput is an input type that accepts CustomCheckItemSolutionArgs and CustomCheckItemSolutionOutput values.
+// You can construct a concrete instance of `CustomCheckItemSolutionInput` via:
+//
+//	CustomCheckItemSolutionArgs{...}
+type CustomCheckItemSolutionInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemSolutionOutput() CustomCheckItemSolutionOutput
+	ToCustomCheckItemSolutionOutputWithContext(context.Context) CustomCheckItemSolutionOutput
+}
+
+type CustomCheckItemSolutionArgs struct {
+	// The text type. Only `text` is supported. Defaults to `text`.
+	Type pulumi.StringPtrInput `pulumi:"type"`
+	// The solution content.
+	Value pulumi.StringInput `pulumi:"value"`
+}
+
+func (CustomCheckItemSolutionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemSolution)(nil)).Elem()
+}
+
+func (i CustomCheckItemSolutionArgs) ToCustomCheckItemSolutionOutput() CustomCheckItemSolutionOutput {
+	return i.ToCustomCheckItemSolutionOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemSolutionArgs) ToCustomCheckItemSolutionOutputWithContext(ctx context.Context) CustomCheckItemSolutionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemSolutionOutput)
+}
+
+func (i CustomCheckItemSolutionArgs) ToCustomCheckItemSolutionPtrOutput() CustomCheckItemSolutionPtrOutput {
+	return i.ToCustomCheckItemSolutionPtrOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemSolutionArgs) ToCustomCheckItemSolutionPtrOutputWithContext(ctx context.Context) CustomCheckItemSolutionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemSolutionOutput).ToCustomCheckItemSolutionPtrOutputWithContext(ctx)
+}
+
+// CustomCheckItemSolutionPtrInput is an input type that accepts CustomCheckItemSolutionArgs, CustomCheckItemSolutionPtr and CustomCheckItemSolutionPtrOutput values.
+// You can construct a concrete instance of `CustomCheckItemSolutionPtrInput` via:
+//
+//	        CustomCheckItemSolutionArgs{...}
+//
+//	or:
+//
+//	        nil
+type CustomCheckItemSolutionPtrInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemSolutionPtrOutput() CustomCheckItemSolutionPtrOutput
+	ToCustomCheckItemSolutionPtrOutputWithContext(context.Context) CustomCheckItemSolutionPtrOutput
+}
+
+type customCheckItemSolutionPtrType CustomCheckItemSolutionArgs
+
+func CustomCheckItemSolutionPtr(v *CustomCheckItemSolutionArgs) CustomCheckItemSolutionPtrInput {
+	return (*customCheckItemSolutionPtrType)(v)
+}
+
+func (*customCheckItemSolutionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemSolution)(nil)).Elem()
+}
+
+func (i *customCheckItemSolutionPtrType) ToCustomCheckItemSolutionPtrOutput() CustomCheckItemSolutionPtrOutput {
+	return i.ToCustomCheckItemSolutionPtrOutputWithContext(context.Background())
+}
+
+func (i *customCheckItemSolutionPtrType) ToCustomCheckItemSolutionPtrOutputWithContext(ctx context.Context) CustomCheckItemSolutionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemSolutionPtrOutput)
+}
+
+type CustomCheckItemSolutionOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemSolutionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemSolution)(nil)).Elem()
+}
+
+func (o CustomCheckItemSolutionOutput) ToCustomCheckItemSolutionOutput() CustomCheckItemSolutionOutput {
+	return o
+}
+
+func (o CustomCheckItemSolutionOutput) ToCustomCheckItemSolutionOutputWithContext(ctx context.Context) CustomCheckItemSolutionOutput {
+	return o
+}
+
+func (o CustomCheckItemSolutionOutput) ToCustomCheckItemSolutionPtrOutput() CustomCheckItemSolutionPtrOutput {
+	return o.ToCustomCheckItemSolutionPtrOutputWithContext(context.Background())
+}
+
+func (o CustomCheckItemSolutionOutput) ToCustomCheckItemSolutionPtrOutputWithContext(ctx context.Context) CustomCheckItemSolutionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CustomCheckItemSolution) *CustomCheckItemSolution {
+		return &v
+	}).(CustomCheckItemSolutionPtrOutput)
+}
+
+// The text type. Only `text` is supported. Defaults to `text`.
+func (o CustomCheckItemSolutionOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomCheckItemSolution) *string { return v.Type }).(pulumi.StringPtrOutput)
+}
+
+// The solution content.
+func (o CustomCheckItemSolutionOutput) Value() pulumi.StringOutput {
+	return o.ApplyT(func(v CustomCheckItemSolution) string { return v.Value }).(pulumi.StringOutput)
+}
+
+type CustomCheckItemSolutionPtrOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemSolutionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemSolution)(nil)).Elem()
+}
+
+func (o CustomCheckItemSolutionPtrOutput) ToCustomCheckItemSolutionPtrOutput() CustomCheckItemSolutionPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemSolutionPtrOutput) ToCustomCheckItemSolutionPtrOutputWithContext(ctx context.Context) CustomCheckItemSolutionPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemSolutionPtrOutput) Elem() CustomCheckItemSolutionOutput {
+	return o.ApplyT(func(v *CustomCheckItemSolution) CustomCheckItemSolution {
+		if v != nil {
+			return *v
+		}
+		var ret CustomCheckItemSolution
+		return ret
+	}).(CustomCheckItemSolutionOutput)
+}
+
+// The text type. Only `text` is supported. Defaults to `text`.
+func (o CustomCheckItemSolutionPtrOutput) Type() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemSolution) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Type
+	}).(pulumi.StringPtrOutput)
+}
+
+// The solution content.
+func (o CustomCheckItemSolutionPtrOutput) Value() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemSolution) *string {
+		if v == nil {
+			return nil
+		}
+		return &v.Value
+	}).(pulumi.StringPtrOutput)
+}
+
+type CustomCheckItemTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// CustomCheckItemTimeoutsInput is an input type that accepts CustomCheckItemTimeoutsArgs and CustomCheckItemTimeoutsOutput values.
+// You can construct a concrete instance of `CustomCheckItemTimeoutsInput` via:
+//
+//	CustomCheckItemTimeoutsArgs{...}
+type CustomCheckItemTimeoutsInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemTimeoutsOutput() CustomCheckItemTimeoutsOutput
+	ToCustomCheckItemTimeoutsOutputWithContext(context.Context) CustomCheckItemTimeoutsOutput
+}
+
+type CustomCheckItemTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (CustomCheckItemTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemTimeouts)(nil)).Elem()
+}
+
+func (i CustomCheckItemTimeoutsArgs) ToCustomCheckItemTimeoutsOutput() CustomCheckItemTimeoutsOutput {
+	return i.ToCustomCheckItemTimeoutsOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemTimeoutsArgs) ToCustomCheckItemTimeoutsOutputWithContext(ctx context.Context) CustomCheckItemTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemTimeoutsOutput)
+}
+
+func (i CustomCheckItemTimeoutsArgs) ToCustomCheckItemTimeoutsPtrOutput() CustomCheckItemTimeoutsPtrOutput {
+	return i.ToCustomCheckItemTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i CustomCheckItemTimeoutsArgs) ToCustomCheckItemTimeoutsPtrOutputWithContext(ctx context.Context) CustomCheckItemTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemTimeoutsOutput).ToCustomCheckItemTimeoutsPtrOutputWithContext(ctx)
+}
+
+// CustomCheckItemTimeoutsPtrInput is an input type that accepts CustomCheckItemTimeoutsArgs, CustomCheckItemTimeoutsPtr and CustomCheckItemTimeoutsPtrOutput values.
+// You can construct a concrete instance of `CustomCheckItemTimeoutsPtrInput` via:
+//
+//	        CustomCheckItemTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type CustomCheckItemTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToCustomCheckItemTimeoutsPtrOutput() CustomCheckItemTimeoutsPtrOutput
+	ToCustomCheckItemTimeoutsPtrOutputWithContext(context.Context) CustomCheckItemTimeoutsPtrOutput
+}
+
+type customCheckItemTimeoutsPtrType CustomCheckItemTimeoutsArgs
+
+func CustomCheckItemTimeoutsPtr(v *CustomCheckItemTimeoutsArgs) CustomCheckItemTimeoutsPtrInput {
+	return (*customCheckItemTimeoutsPtrType)(v)
+}
+
+func (*customCheckItemTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemTimeouts)(nil)).Elem()
+}
+
+func (i *customCheckItemTimeoutsPtrType) ToCustomCheckItemTimeoutsPtrOutput() CustomCheckItemTimeoutsPtrOutput {
+	return i.ToCustomCheckItemTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *customCheckItemTimeoutsPtrType) ToCustomCheckItemTimeoutsPtrOutputWithContext(ctx context.Context) CustomCheckItemTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(CustomCheckItemTimeoutsPtrOutput)
+}
+
+type CustomCheckItemTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*CustomCheckItemTimeouts)(nil)).Elem()
+}
+
+func (o CustomCheckItemTimeoutsOutput) ToCustomCheckItemTimeoutsOutput() CustomCheckItemTimeoutsOutput {
+	return o
+}
+
+func (o CustomCheckItemTimeoutsOutput) ToCustomCheckItemTimeoutsOutputWithContext(ctx context.Context) CustomCheckItemTimeoutsOutput {
+	return o
+}
+
+func (o CustomCheckItemTimeoutsOutput) ToCustomCheckItemTimeoutsPtrOutput() CustomCheckItemTimeoutsPtrOutput {
+	return o.ToCustomCheckItemTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o CustomCheckItemTimeoutsOutput) ToCustomCheckItemTimeoutsPtrOutputWithContext(ctx context.Context) CustomCheckItemTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v CustomCheckItemTimeouts) *CustomCheckItemTimeouts {
+		return &v
+	}).(CustomCheckItemTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomCheckItemTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomCheckItemTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CustomCheckItemTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomCheckItemTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomCheckItemTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v CustomCheckItemTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type CustomCheckItemTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (CustomCheckItemTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**CustomCheckItemTimeouts)(nil)).Elem()
+}
+
+func (o CustomCheckItemTimeoutsPtrOutput) ToCustomCheckItemTimeoutsPtrOutput() CustomCheckItemTimeoutsPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemTimeoutsPtrOutput) ToCustomCheckItemTimeoutsPtrOutputWithContext(ctx context.Context) CustomCheckItemTimeoutsPtrOutput {
+	return o
+}
+
+func (o CustomCheckItemTimeoutsPtrOutput) Elem() CustomCheckItemTimeoutsOutput {
+	return o.ApplyT(func(v *CustomCheckItemTimeouts) CustomCheckItemTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret CustomCheckItemTimeouts
+		return ret
+	}).(CustomCheckItemTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomCheckItemTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o CustomCheckItemTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o CustomCheckItemTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *CustomCheckItemTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type DataSetRecordTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+}
+
+// DataSetRecordTimeoutsInput is an input type that accepts DataSetRecordTimeoutsArgs and DataSetRecordTimeoutsOutput values.
+// You can construct a concrete instance of `DataSetRecordTimeoutsInput` via:
+//
+//	DataSetRecordTimeoutsArgs{...}
+type DataSetRecordTimeoutsInput interface {
+	pulumi.Input
+
+	ToDataSetRecordTimeoutsOutput() DataSetRecordTimeoutsOutput
+	ToDataSetRecordTimeoutsOutputWithContext(context.Context) DataSetRecordTimeoutsOutput
+}
+
+type DataSetRecordTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+}
+
+func (DataSetRecordTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataSetRecordTimeouts)(nil)).Elem()
+}
+
+func (i DataSetRecordTimeoutsArgs) ToDataSetRecordTimeoutsOutput() DataSetRecordTimeoutsOutput {
+	return i.ToDataSetRecordTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DataSetRecordTimeoutsArgs) ToDataSetRecordTimeoutsOutputWithContext(ctx context.Context) DataSetRecordTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataSetRecordTimeoutsOutput)
+}
+
+func (i DataSetRecordTimeoutsArgs) ToDataSetRecordTimeoutsPtrOutput() DataSetRecordTimeoutsPtrOutput {
+	return i.ToDataSetRecordTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DataSetRecordTimeoutsArgs) ToDataSetRecordTimeoutsPtrOutputWithContext(ctx context.Context) DataSetRecordTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataSetRecordTimeoutsOutput).ToDataSetRecordTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DataSetRecordTimeoutsPtrInput is an input type that accepts DataSetRecordTimeoutsArgs, DataSetRecordTimeoutsPtr and DataSetRecordTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DataSetRecordTimeoutsPtrInput` via:
+//
+//	        DataSetRecordTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DataSetRecordTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDataSetRecordTimeoutsPtrOutput() DataSetRecordTimeoutsPtrOutput
+	ToDataSetRecordTimeoutsPtrOutputWithContext(context.Context) DataSetRecordTimeoutsPtrOutput
+}
+
+type dataSetRecordTimeoutsPtrType DataSetRecordTimeoutsArgs
+
+func DataSetRecordTimeoutsPtr(v *DataSetRecordTimeoutsArgs) DataSetRecordTimeoutsPtrInput {
+	return (*dataSetRecordTimeoutsPtrType)(v)
+}
+
+func (*dataSetRecordTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DataSetRecordTimeouts)(nil)).Elem()
+}
+
+func (i *dataSetRecordTimeoutsPtrType) ToDataSetRecordTimeoutsPtrOutput() DataSetRecordTimeoutsPtrOutput {
+	return i.ToDataSetRecordTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *dataSetRecordTimeoutsPtrType) ToDataSetRecordTimeoutsPtrOutputWithContext(ctx context.Context) DataSetRecordTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataSetRecordTimeoutsPtrOutput)
+}
+
+type DataSetRecordTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DataSetRecordTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataSetRecordTimeouts)(nil)).Elem()
+}
+
+func (o DataSetRecordTimeoutsOutput) ToDataSetRecordTimeoutsOutput() DataSetRecordTimeoutsOutput {
+	return o
+}
+
+func (o DataSetRecordTimeoutsOutput) ToDataSetRecordTimeoutsOutputWithContext(ctx context.Context) DataSetRecordTimeoutsOutput {
+	return o
+}
+
+func (o DataSetRecordTimeoutsOutput) ToDataSetRecordTimeoutsPtrOutput() DataSetRecordTimeoutsPtrOutput {
+	return o.ToDataSetRecordTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DataSetRecordTimeoutsOutput) ToDataSetRecordTimeoutsPtrOutputWithContext(ctx context.Context) DataSetRecordTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DataSetRecordTimeouts) *DataSetRecordTimeouts {
+		return &v
+	}).(DataSetRecordTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DataSetRecordTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataSetRecordTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DataSetRecordTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataSetRecordTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+type DataSetRecordTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DataSetRecordTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DataSetRecordTimeouts)(nil)).Elem()
+}
+
+func (o DataSetRecordTimeoutsPtrOutput) ToDataSetRecordTimeoutsPtrOutput() DataSetRecordTimeoutsPtrOutput {
+	return o
+}
+
+func (o DataSetRecordTimeoutsPtrOutput) ToDataSetRecordTimeoutsPtrOutputWithContext(ctx context.Context) DataSetRecordTimeoutsPtrOutput {
+	return o
+}
+
+func (o DataSetRecordTimeoutsPtrOutput) Elem() DataSetRecordTimeoutsOutput {
+	return o.ApplyT(func(v *DataSetRecordTimeouts) DataSetRecordTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DataSetRecordTimeouts
+		return ret
+	}).(DataSetRecordTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DataSetRecordTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DataSetRecordTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DataSetRecordTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DataSetRecordTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+type DataSetTimeouts struct {
+	// Used when creating the data set.
+	Create *string `pulumi:"create"`
+	// Used when deleting the data set.
+	Delete *string `pulumi:"delete"`
+	// Used when updating the data set.
+	Update *string `pulumi:"update"`
+}
+
+// DataSetTimeoutsInput is an input type that accepts DataSetTimeoutsArgs and DataSetTimeoutsOutput values.
+// You can construct a concrete instance of `DataSetTimeoutsInput` via:
+//
+//	DataSetTimeoutsArgs{...}
+type DataSetTimeoutsInput interface {
+	pulumi.Input
+
+	ToDataSetTimeoutsOutput() DataSetTimeoutsOutput
+	ToDataSetTimeoutsOutputWithContext(context.Context) DataSetTimeoutsOutput
+}
+
+type DataSetTimeoutsArgs struct {
+	// Used when creating the data set.
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// Used when deleting the data set.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// Used when updating the data set.
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DataSetTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataSetTimeouts)(nil)).Elem()
+}
+
+func (i DataSetTimeoutsArgs) ToDataSetTimeoutsOutput() DataSetTimeoutsOutput {
+	return i.ToDataSetTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DataSetTimeoutsArgs) ToDataSetTimeoutsOutputWithContext(ctx context.Context) DataSetTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataSetTimeoutsOutput)
+}
+
+func (i DataSetTimeoutsArgs) ToDataSetTimeoutsPtrOutput() DataSetTimeoutsPtrOutput {
+	return i.ToDataSetTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DataSetTimeoutsArgs) ToDataSetTimeoutsPtrOutputWithContext(ctx context.Context) DataSetTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataSetTimeoutsOutput).ToDataSetTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DataSetTimeoutsPtrInput is an input type that accepts DataSetTimeoutsArgs, DataSetTimeoutsPtr and DataSetTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DataSetTimeoutsPtrInput` via:
+//
+//	        DataSetTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DataSetTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDataSetTimeoutsPtrOutput() DataSetTimeoutsPtrOutput
+	ToDataSetTimeoutsPtrOutputWithContext(context.Context) DataSetTimeoutsPtrOutput
+}
+
+type dataSetTimeoutsPtrType DataSetTimeoutsArgs
+
+func DataSetTimeoutsPtr(v *DataSetTimeoutsArgs) DataSetTimeoutsPtrInput {
+	return (*dataSetTimeoutsPtrType)(v)
+}
+
+func (*dataSetTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DataSetTimeouts)(nil)).Elem()
+}
+
+func (i *dataSetTimeoutsPtrType) ToDataSetTimeoutsPtrOutput() DataSetTimeoutsPtrOutput {
+	return i.ToDataSetTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *dataSetTimeoutsPtrType) ToDataSetTimeoutsPtrOutputWithContext(ctx context.Context) DataSetTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataSetTimeoutsPtrOutput)
+}
+
+type DataSetTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DataSetTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataSetTimeouts)(nil)).Elem()
+}
+
+func (o DataSetTimeoutsOutput) ToDataSetTimeoutsOutput() DataSetTimeoutsOutput {
+	return o
+}
+
+func (o DataSetTimeoutsOutput) ToDataSetTimeoutsOutputWithContext(ctx context.Context) DataSetTimeoutsOutput {
+	return o
+}
+
+func (o DataSetTimeoutsOutput) ToDataSetTimeoutsPtrOutput() DataSetTimeoutsPtrOutput {
+	return o.ToDataSetTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DataSetTimeoutsOutput) ToDataSetTimeoutsPtrOutputWithContext(ctx context.Context) DataSetTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DataSetTimeouts) *DataSetTimeouts {
+		return &v
+	}).(DataSetTimeoutsPtrOutput)
+}
+
+// Used when creating the data set.
+func (o DataSetTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataSetTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// Used when deleting the data set.
+func (o DataSetTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataSetTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// Used when updating the data set.
+func (o DataSetTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataSetTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DataSetTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DataSetTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DataSetTimeouts)(nil)).Elem()
+}
+
+func (o DataSetTimeoutsPtrOutput) ToDataSetTimeoutsPtrOutput() DataSetTimeoutsPtrOutput {
+	return o
+}
+
+func (o DataSetTimeoutsPtrOutput) ToDataSetTimeoutsPtrOutputWithContext(ctx context.Context) DataSetTimeoutsPtrOutput {
+	return o
+}
+
+func (o DataSetTimeoutsPtrOutput) Elem() DataSetTimeoutsOutput {
+	return o.ApplyT(func(v *DataSetTimeouts) DataSetTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DataSetTimeouts
+		return ret
+	}).(DataSetTimeoutsOutput)
+}
+
+// Used when creating the data set.
+func (o DataSetTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DataSetTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// Used when deleting the data set.
+func (o DataSetTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DataSetTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// Used when updating the data set.
+func (o DataSetTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DataSetTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type DataStorageTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// DataStorageTimeoutsInput is an input type that accepts DataStorageTimeoutsArgs and DataStorageTimeoutsOutput values.
+// You can construct a concrete instance of `DataStorageTimeoutsInput` via:
+//
+//	DataStorageTimeoutsArgs{...}
+type DataStorageTimeoutsInput interface {
+	pulumi.Input
+
+	ToDataStorageTimeoutsOutput() DataStorageTimeoutsOutput
+	ToDataStorageTimeoutsOutputWithContext(context.Context) DataStorageTimeoutsOutput
+}
+
+type DataStorageTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DataStorageTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataStorageTimeouts)(nil)).Elem()
+}
+
+func (i DataStorageTimeoutsArgs) ToDataStorageTimeoutsOutput() DataStorageTimeoutsOutput {
+	return i.ToDataStorageTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DataStorageTimeoutsArgs) ToDataStorageTimeoutsOutputWithContext(ctx context.Context) DataStorageTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataStorageTimeoutsOutput)
+}
+
+func (i DataStorageTimeoutsArgs) ToDataStorageTimeoutsPtrOutput() DataStorageTimeoutsPtrOutput {
+	return i.ToDataStorageTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DataStorageTimeoutsArgs) ToDataStorageTimeoutsPtrOutputWithContext(ctx context.Context) DataStorageTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataStorageTimeoutsOutput).ToDataStorageTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DataStorageTimeoutsPtrInput is an input type that accepts DataStorageTimeoutsArgs, DataStorageTimeoutsPtr and DataStorageTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DataStorageTimeoutsPtrInput` via:
+//
+//	        DataStorageTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DataStorageTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDataStorageTimeoutsPtrOutput() DataStorageTimeoutsPtrOutput
+	ToDataStorageTimeoutsPtrOutputWithContext(context.Context) DataStorageTimeoutsPtrOutput
+}
+
+type dataStorageTimeoutsPtrType DataStorageTimeoutsArgs
+
+func DataStorageTimeoutsPtr(v *DataStorageTimeoutsArgs) DataStorageTimeoutsPtrInput {
+	return (*dataStorageTimeoutsPtrType)(v)
+}
+
+func (*dataStorageTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DataStorageTimeouts)(nil)).Elem()
+}
+
+func (i *dataStorageTimeoutsPtrType) ToDataStorageTimeoutsPtrOutput() DataStorageTimeoutsPtrOutput {
+	return i.ToDataStorageTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *dataStorageTimeoutsPtrType) ToDataStorageTimeoutsPtrOutputWithContext(ctx context.Context) DataStorageTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DataStorageTimeoutsPtrOutput)
+}
+
+type DataStorageTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DataStorageTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DataStorageTimeouts)(nil)).Elem()
+}
+
+func (o DataStorageTimeoutsOutput) ToDataStorageTimeoutsOutput() DataStorageTimeoutsOutput {
+	return o
+}
+
+func (o DataStorageTimeoutsOutput) ToDataStorageTimeoutsOutputWithContext(ctx context.Context) DataStorageTimeoutsOutput {
+	return o
+}
+
+func (o DataStorageTimeoutsOutput) ToDataStorageTimeoutsPtrOutput() DataStorageTimeoutsPtrOutput {
+	return o.ToDataStorageTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DataStorageTimeoutsOutput) ToDataStorageTimeoutsPtrOutputWithContext(ctx context.Context) DataStorageTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DataStorageTimeouts) *DataStorageTimeouts {
+		return &v
+	}).(DataStorageTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DataStorageTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataStorageTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DataStorageTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DataStorageTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DataStorageTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DataStorageTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DataStorageTimeouts)(nil)).Elem()
+}
+
+func (o DataStorageTimeoutsPtrOutput) ToDataStorageTimeoutsPtrOutput() DataStorageTimeoutsPtrOutput {
+	return o
+}
+
+func (o DataStorageTimeoutsPtrOutput) ToDataStorageTimeoutsPtrOutputWithContext(ctx context.Context) DataStorageTimeoutsPtrOutput {
+	return o
+}
+
+func (o DataStorageTimeoutsPtrOutput) Elem() DataStorageTimeoutsOutput {
+	return o.ApplyT(func(v *DataStorageTimeouts) DataStorageTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DataStorageTimeouts
+		return ret
+	}).(DataStorageTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DataStorageTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DataStorageTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DataStorageTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DataStorageTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type DetectionRuleTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// DetectionRuleTimeoutsInput is an input type that accepts DetectionRuleTimeoutsArgs and DetectionRuleTimeoutsOutput values.
+// You can construct a concrete instance of `DetectionRuleTimeoutsInput` via:
+//
+//	DetectionRuleTimeoutsArgs{...}
+type DetectionRuleTimeoutsInput interface {
+	pulumi.Input
+
+	ToDetectionRuleTimeoutsOutput() DetectionRuleTimeoutsOutput
+	ToDetectionRuleTimeoutsOutputWithContext(context.Context) DetectionRuleTimeoutsOutput
+}
+
+type DetectionRuleTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (DetectionRuleTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*DetectionRuleTimeouts)(nil)).Elem()
+}
+
+func (i DetectionRuleTimeoutsArgs) ToDetectionRuleTimeoutsOutput() DetectionRuleTimeoutsOutput {
+	return i.ToDetectionRuleTimeoutsOutputWithContext(context.Background())
+}
+
+func (i DetectionRuleTimeoutsArgs) ToDetectionRuleTimeoutsOutputWithContext(ctx context.Context) DetectionRuleTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DetectionRuleTimeoutsOutput)
+}
+
+func (i DetectionRuleTimeoutsArgs) ToDetectionRuleTimeoutsPtrOutput() DetectionRuleTimeoutsPtrOutput {
+	return i.ToDetectionRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i DetectionRuleTimeoutsArgs) ToDetectionRuleTimeoutsPtrOutputWithContext(ctx context.Context) DetectionRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DetectionRuleTimeoutsOutput).ToDetectionRuleTimeoutsPtrOutputWithContext(ctx)
+}
+
+// DetectionRuleTimeoutsPtrInput is an input type that accepts DetectionRuleTimeoutsArgs, DetectionRuleTimeoutsPtr and DetectionRuleTimeoutsPtrOutput values.
+// You can construct a concrete instance of `DetectionRuleTimeoutsPtrInput` via:
+//
+//	        DetectionRuleTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type DetectionRuleTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToDetectionRuleTimeoutsPtrOutput() DetectionRuleTimeoutsPtrOutput
+	ToDetectionRuleTimeoutsPtrOutputWithContext(context.Context) DetectionRuleTimeoutsPtrOutput
+}
+
+type detectionRuleTimeoutsPtrType DetectionRuleTimeoutsArgs
+
+func DetectionRuleTimeoutsPtr(v *DetectionRuleTimeoutsArgs) DetectionRuleTimeoutsPtrInput {
+	return (*detectionRuleTimeoutsPtrType)(v)
+}
+
+func (*detectionRuleTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**DetectionRuleTimeouts)(nil)).Elem()
+}
+
+func (i *detectionRuleTimeoutsPtrType) ToDetectionRuleTimeoutsPtrOutput() DetectionRuleTimeoutsPtrOutput {
+	return i.ToDetectionRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *detectionRuleTimeoutsPtrType) ToDetectionRuleTimeoutsPtrOutputWithContext(ctx context.Context) DetectionRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(DetectionRuleTimeoutsPtrOutput)
+}
+
+type DetectionRuleTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (DetectionRuleTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*DetectionRuleTimeouts)(nil)).Elem()
+}
+
+func (o DetectionRuleTimeoutsOutput) ToDetectionRuleTimeoutsOutput() DetectionRuleTimeoutsOutput {
+	return o
+}
+
+func (o DetectionRuleTimeoutsOutput) ToDetectionRuleTimeoutsOutputWithContext(ctx context.Context) DetectionRuleTimeoutsOutput {
+	return o
+}
+
+func (o DetectionRuleTimeoutsOutput) ToDetectionRuleTimeoutsPtrOutput() DetectionRuleTimeoutsPtrOutput {
+	return o.ToDetectionRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o DetectionRuleTimeoutsOutput) ToDetectionRuleTimeoutsPtrOutputWithContext(ctx context.Context) DetectionRuleTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v DetectionRuleTimeouts) *DetectionRuleTimeouts {
+		return &v
+	}).(DetectionRuleTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DetectionRuleTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DetectionRuleTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DetectionRuleTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DetectionRuleTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DetectionRuleTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v DetectionRuleTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type DetectionRuleTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (DetectionRuleTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**DetectionRuleTimeouts)(nil)).Elem()
+}
+
+func (o DetectionRuleTimeoutsPtrOutput) ToDetectionRuleTimeoutsPtrOutput() DetectionRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o DetectionRuleTimeoutsPtrOutput) ToDetectionRuleTimeoutsPtrOutputWithContext(ctx context.Context) DetectionRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o DetectionRuleTimeoutsPtrOutput) Elem() DetectionRuleTimeoutsOutput {
+	return o.ApplyT(func(v *DetectionRuleTimeouts) DetectionRuleTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret DetectionRuleTimeouts
+		return ret
+	}).(DetectionRuleTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DetectionRuleTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DetectionRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o DetectionRuleTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DetectionRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o DetectionRuleTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *DetectionRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type HoneypotPresetMeta struct {
-	// Burp counter.
+	// Burp counter. Valid values: `close`, `open`.
 	Burp string `pulumi:"burp"`
 	// Social traceability.
 	PortraitOption *bool `pulumi:"portraitOption"`
-	// Git countered.
+	// Git countered. Valid values: `close`, `open`.
 	TrojanGit *string `pulumi:"trojanGit"`
 }
 
@@ -590,11 +1895,11 @@ type HoneypotPresetMetaInput interface {
 }
 
 type HoneypotPresetMetaArgs struct {
-	// Burp counter.
+	// Burp counter. Valid values: `close`, `open`.
 	Burp pulumi.StringInput `pulumi:"burp"`
 	// Social traceability.
 	PortraitOption pulumi.BoolPtrInput `pulumi:"portraitOption"`
-	// Git countered.
+	// Git countered. Valid values: `close`, `open`.
 	TrojanGit pulumi.StringPtrInput `pulumi:"trojanGit"`
 }
 
@@ -675,7 +1980,7 @@ func (o HoneypotPresetMetaOutput) ToHoneypotPresetMetaPtrOutputWithContext(ctx c
 	}).(HoneypotPresetMetaPtrOutput)
 }
 
-// Burp counter.
+// Burp counter. Valid values: `close`, `open`.
 func (o HoneypotPresetMetaOutput) Burp() pulumi.StringOutput {
 	return o.ApplyT(func(v HoneypotPresetMeta) string { return v.Burp }).(pulumi.StringOutput)
 }
@@ -685,7 +1990,7 @@ func (o HoneypotPresetMetaOutput) PortraitOption() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v HoneypotPresetMeta) *bool { return v.PortraitOption }).(pulumi.BoolPtrOutput)
 }
 
-// Git countered.
+// Git countered. Valid values: `close`, `open`.
 func (o HoneypotPresetMetaOutput) TrojanGit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v HoneypotPresetMeta) *string { return v.TrojanGit }).(pulumi.StringPtrOutput)
 }
@@ -714,7 +2019,7 @@ func (o HoneypotPresetMetaPtrOutput) Elem() HoneypotPresetMetaOutput {
 	}).(HoneypotPresetMetaOutput)
 }
 
-// Burp counter.
+// Burp counter. Valid values: `close`, `open`.
 func (o HoneypotPresetMetaPtrOutput) Burp() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HoneypotPresetMeta) *string {
 		if v == nil {
@@ -734,7 +2039,7 @@ func (o HoneypotPresetMetaPtrOutput) PortraitOption() pulumi.BoolPtrOutput {
 	}).(pulumi.BoolPtrOutput)
 }
 
-// Git countered.
+// Git countered. Valid values: `close`, `open`.
 func (o HoneypotPresetMetaPtrOutput) TrojanGit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *HoneypotPresetMeta) *string {
 		if v == nil {
@@ -745,7 +2050,7 @@ func (o HoneypotPresetMetaPtrOutput) TrojanGit() pulumi.StringPtrOutput {
 }
 
 type HoneypotProbeHoneypotBindList struct {
-	// List of listening ports.See the following `Block BindPortList`.
+	// List of listening ports.See the following `bindPortList` below.
 	BindPortLists []HoneypotProbeHoneypotBindListBindPortList `pulumi:"bindPortLists"`
 	// Honeypot ID.
 	HoneypotId *string `pulumi:"honeypotId"`
@@ -763,7 +2068,7 @@ type HoneypotProbeHoneypotBindListInput interface {
 }
 
 type HoneypotProbeHoneypotBindListArgs struct {
-	// List of listening ports.See the following `Block BindPortList`.
+	// List of listening ports.See the following `bindPortList` below.
 	BindPortLists HoneypotProbeHoneypotBindListBindPortListArrayInput `pulumi:"bindPortLists"`
 	// Honeypot ID.
 	HoneypotId pulumi.StringPtrInput `pulumi:"honeypotId"`
@@ -820,7 +2125,7 @@ func (o HoneypotProbeHoneypotBindListOutput) ToHoneypotProbeHoneypotBindListOutp
 	return o
 }
 
-// List of listening ports.See the following `Block BindPortList`.
+// List of listening ports.See the following `bindPortList` below.
 func (o HoneypotProbeHoneypotBindListOutput) BindPortLists() HoneypotProbeHoneypotBindListBindPortListArrayOutput {
 	return o.ApplyT(func(v HoneypotProbeHoneypotBindList) []HoneypotProbeHoneypotBindListBindPortList {
 		return v.BindPortLists
@@ -988,16 +2293,22 @@ func (o HoneypotProbeHoneypotBindListBindPortListArrayOutput) Index(i pulumi.Int
 type InstancePostPayModuleSwitchObj struct {
 	// Agentless Detection Module. Valid values:
 	Agentless *int `pulumi:"agentless"`
+	// The AI digital human module. Valid values:
+	AiDigital *int `pulumi:"aiDigital"`
 	// Anti-Ransomware Module. Valid values:
 	AntiRansomware *int `pulumi:"antiRansomware"`
 	// Basic service module. Valid values:
 	BasicService *int `pulumi:"basicService"`
 	// Cloud Security Configuration Check Module. Valid values:
 	Cspm *int `pulumi:"cspm"`
+	// The Agentic cloud security configuration check module. Valid values:
+	CspmInstance *int `pulumi:"cspmInstance"`
 	// Threat Analysis and Response Module. Valid values:
 	Ctdr *int `pulumi:"ctdr"`
 	// Log Management Module. Valid values:
 	CtdrStorage *int `pulumi:"ctdrStorage"`
+	// The image scan module. Valid values:
+	ImageScan *int `pulumi:"imageScan"`
 	// Host and Container Security Module. Valid values:
 	PostHost *int `pulumi:"postHost"`
 	// Application Protection Module. Valid values:
@@ -1026,16 +2337,22 @@ type InstancePostPayModuleSwitchObjInput interface {
 type InstancePostPayModuleSwitchObjArgs struct {
 	// Agentless Detection Module. Valid values:
 	Agentless pulumi.IntPtrInput `pulumi:"agentless"`
+	// The AI digital human module. Valid values:
+	AiDigital pulumi.IntPtrInput `pulumi:"aiDigital"`
 	// Anti-Ransomware Module. Valid values:
 	AntiRansomware pulumi.IntPtrInput `pulumi:"antiRansomware"`
 	// Basic service module. Valid values:
 	BasicService pulumi.IntPtrInput `pulumi:"basicService"`
 	// Cloud Security Configuration Check Module. Valid values:
 	Cspm pulumi.IntPtrInput `pulumi:"cspm"`
+	// The Agentic cloud security configuration check module. Valid values:
+	CspmInstance pulumi.IntPtrInput `pulumi:"cspmInstance"`
 	// Threat Analysis and Response Module. Valid values:
 	Ctdr pulumi.IntPtrInput `pulumi:"ctdr"`
 	// Log Management Module. Valid values:
 	CtdrStorage pulumi.IntPtrInput `pulumi:"ctdrStorage"`
+	// The image scan module. Valid values:
+	ImageScan pulumi.IntPtrInput `pulumi:"imageScan"`
 	// Host and Container Security Module. Valid values:
 	PostHost pulumi.IntPtrInput `pulumi:"postHost"`
 	// Application Protection Module. Valid values:
@@ -1132,6 +2449,11 @@ func (o InstancePostPayModuleSwitchObjOutput) Agentless() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.Agentless }).(pulumi.IntPtrOutput)
 }
 
+// The AI digital human module. Valid values:
+func (o InstancePostPayModuleSwitchObjOutput) AiDigital() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.AiDigital }).(pulumi.IntPtrOutput)
+}
+
 // Anti-Ransomware Module. Valid values:
 func (o InstancePostPayModuleSwitchObjOutput) AntiRansomware() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.AntiRansomware }).(pulumi.IntPtrOutput)
@@ -1147,6 +2469,11 @@ func (o InstancePostPayModuleSwitchObjOutput) Cspm() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.Cspm }).(pulumi.IntPtrOutput)
 }
 
+// The Agentic cloud security configuration check module. Valid values:
+func (o InstancePostPayModuleSwitchObjOutput) CspmInstance() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.CspmInstance }).(pulumi.IntPtrOutput)
+}
+
 // Threat Analysis and Response Module. Valid values:
 func (o InstancePostPayModuleSwitchObjOutput) Ctdr() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.Ctdr }).(pulumi.IntPtrOutput)
@@ -1155,6 +2482,11 @@ func (o InstancePostPayModuleSwitchObjOutput) Ctdr() pulumi.IntPtrOutput {
 // Log Management Module. Valid values:
 func (o InstancePostPayModuleSwitchObjOutput) CtdrStorage() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.CtdrStorage }).(pulumi.IntPtrOutput)
+}
+
+// The image scan module. Valid values:
+func (o InstancePostPayModuleSwitchObjOutput) ImageScan() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v InstancePostPayModuleSwitchObj) *int { return v.ImageScan }).(pulumi.IntPtrOutput)
 }
 
 // Host and Container Security Module. Valid values:
@@ -1221,6 +2553,16 @@ func (o InstancePostPayModuleSwitchObjPtrOutput) Agentless() pulumi.IntPtrOutput
 	}).(pulumi.IntPtrOutput)
 }
 
+// The AI digital human module. Valid values:
+func (o InstancePostPayModuleSwitchObjPtrOutput) AiDigital() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstancePostPayModuleSwitchObj) *int {
+		if v == nil {
+			return nil
+		}
+		return v.AiDigital
+	}).(pulumi.IntPtrOutput)
+}
+
 // Anti-Ransomware Module. Valid values:
 func (o InstancePostPayModuleSwitchObjPtrOutput) AntiRansomware() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstancePostPayModuleSwitchObj) *int {
@@ -1251,6 +2593,16 @@ func (o InstancePostPayModuleSwitchObjPtrOutput) Cspm() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+// The Agentic cloud security configuration check module. Valid values:
+func (o InstancePostPayModuleSwitchObjPtrOutput) CspmInstance() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstancePostPayModuleSwitchObj) *int {
+		if v == nil {
+			return nil
+		}
+		return v.CspmInstance
+	}).(pulumi.IntPtrOutput)
+}
+
 // Threat Analysis and Response Module. Valid values:
 func (o InstancePostPayModuleSwitchObjPtrOutput) Ctdr() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *InstancePostPayModuleSwitchObj) *int {
@@ -1268,6 +2620,16 @@ func (o InstancePostPayModuleSwitchObjPtrOutput) CtdrStorage() pulumi.IntPtrOutp
 			return nil
 		}
 		return v.CtdrStorage
+	}).(pulumi.IntPtrOutput)
+}
+
+// The image scan module. Valid values:
+func (o InstancePostPayModuleSwitchObjPtrOutput) ImageScan() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v *InstancePostPayModuleSwitchObj) *int {
+		if v == nil {
+			return nil
+		}
+		return v.ImageScan
 	}).(pulumi.IntPtrOutput)
 }
 
@@ -1331,12 +2693,1547 @@ func (o InstancePostPayModuleSwitchObjPtrOutput) WebLock() pulumi.IntPtrOutput {
 	}).(pulumi.IntPtrOutput)
 }
 
+type NormalizationRuleTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// NormalizationRuleTimeoutsInput is an input type that accepts NormalizationRuleTimeoutsArgs and NormalizationRuleTimeoutsOutput values.
+// You can construct a concrete instance of `NormalizationRuleTimeoutsInput` via:
+//
+//	NormalizationRuleTimeoutsArgs{...}
+type NormalizationRuleTimeoutsInput interface {
+	pulumi.Input
+
+	ToNormalizationRuleTimeoutsOutput() NormalizationRuleTimeoutsOutput
+	ToNormalizationRuleTimeoutsOutputWithContext(context.Context) NormalizationRuleTimeoutsOutput
+}
+
+type NormalizationRuleTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (NormalizationRuleTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*NormalizationRuleTimeouts)(nil)).Elem()
+}
+
+func (i NormalizationRuleTimeoutsArgs) ToNormalizationRuleTimeoutsOutput() NormalizationRuleTimeoutsOutput {
+	return i.ToNormalizationRuleTimeoutsOutputWithContext(context.Background())
+}
+
+func (i NormalizationRuleTimeoutsArgs) ToNormalizationRuleTimeoutsOutputWithContext(ctx context.Context) NormalizationRuleTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NormalizationRuleTimeoutsOutput)
+}
+
+func (i NormalizationRuleTimeoutsArgs) ToNormalizationRuleTimeoutsPtrOutput() NormalizationRuleTimeoutsPtrOutput {
+	return i.ToNormalizationRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i NormalizationRuleTimeoutsArgs) ToNormalizationRuleTimeoutsPtrOutputWithContext(ctx context.Context) NormalizationRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NormalizationRuleTimeoutsOutput).ToNormalizationRuleTimeoutsPtrOutputWithContext(ctx)
+}
+
+// NormalizationRuleTimeoutsPtrInput is an input type that accepts NormalizationRuleTimeoutsArgs, NormalizationRuleTimeoutsPtr and NormalizationRuleTimeoutsPtrOutput values.
+// You can construct a concrete instance of `NormalizationRuleTimeoutsPtrInput` via:
+//
+//	        NormalizationRuleTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type NormalizationRuleTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToNormalizationRuleTimeoutsPtrOutput() NormalizationRuleTimeoutsPtrOutput
+	ToNormalizationRuleTimeoutsPtrOutputWithContext(context.Context) NormalizationRuleTimeoutsPtrOutput
+}
+
+type normalizationRuleTimeoutsPtrType NormalizationRuleTimeoutsArgs
+
+func NormalizationRuleTimeoutsPtr(v *NormalizationRuleTimeoutsArgs) NormalizationRuleTimeoutsPtrInput {
+	return (*normalizationRuleTimeoutsPtrType)(v)
+}
+
+func (*normalizationRuleTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**NormalizationRuleTimeouts)(nil)).Elem()
+}
+
+func (i *normalizationRuleTimeoutsPtrType) ToNormalizationRuleTimeoutsPtrOutput() NormalizationRuleTimeoutsPtrOutput {
+	return i.ToNormalizationRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *normalizationRuleTimeoutsPtrType) ToNormalizationRuleTimeoutsPtrOutputWithContext(ctx context.Context) NormalizationRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(NormalizationRuleTimeoutsPtrOutput)
+}
+
+type NormalizationRuleTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (NormalizationRuleTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*NormalizationRuleTimeouts)(nil)).Elem()
+}
+
+func (o NormalizationRuleTimeoutsOutput) ToNormalizationRuleTimeoutsOutput() NormalizationRuleTimeoutsOutput {
+	return o
+}
+
+func (o NormalizationRuleTimeoutsOutput) ToNormalizationRuleTimeoutsOutputWithContext(ctx context.Context) NormalizationRuleTimeoutsOutput {
+	return o
+}
+
+func (o NormalizationRuleTimeoutsOutput) ToNormalizationRuleTimeoutsPtrOutput() NormalizationRuleTimeoutsPtrOutput {
+	return o.ToNormalizationRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o NormalizationRuleTimeoutsOutput) ToNormalizationRuleTimeoutsPtrOutputWithContext(ctx context.Context) NormalizationRuleTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v NormalizationRuleTimeouts) *NormalizationRuleTimeouts {
+		return &v
+	}).(NormalizationRuleTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o NormalizationRuleTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NormalizationRuleTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o NormalizationRuleTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NormalizationRuleTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o NormalizationRuleTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v NormalizationRuleTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type NormalizationRuleTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (NormalizationRuleTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**NormalizationRuleTimeouts)(nil)).Elem()
+}
+
+func (o NormalizationRuleTimeoutsPtrOutput) ToNormalizationRuleTimeoutsPtrOutput() NormalizationRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o NormalizationRuleTimeoutsPtrOutput) ToNormalizationRuleTimeoutsPtrOutputWithContext(ctx context.Context) NormalizationRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o NormalizationRuleTimeoutsPtrOutput) Elem() NormalizationRuleTimeoutsOutput {
+	return o.ApplyT(func(v *NormalizationRuleTimeouts) NormalizationRuleTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret NormalizationRuleTimeouts
+		return ret
+	}).(NormalizationRuleTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o NormalizationRuleTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NormalizationRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o NormalizationRuleTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NormalizationRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o NormalizationRuleTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *NormalizationRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type PlaybookPlaybookInputConfig struct {
+	// Whether the input field is an array. Defaults to `false`.
+	Arrayed *bool `pulumi:"arrayed"`
+	// The default value of the input field.
+	DefaultValue *string `pulumi:"defaultValue"`
+	// The regular expression used to validate the input field.
+	FieldCheckRegex *string `pulumi:"fieldCheckRegex"`
+	// The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `fieldConfigs`, which are not managed by this resource.
+	FieldClass *string `pulumi:"fieldClass"`
+	// The description of the input field.
+	FieldDescription *string `pulumi:"fieldDescription"`
+	// The example value of the input field.
+	FieldExample *string `pulumi:"fieldExample"`
+	// The name of the input field.
+	FieldName *string `pulumi:"fieldName"`
+	// The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+	FieldPath *string `pulumi:"fieldPath"`
+	// The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+	FieldType *string `pulumi:"fieldType"`
+	// Whether the input field is required. Defaults to `false`.
+	Required *bool `pulumi:"required"`
+}
+
+// PlaybookPlaybookInputConfigInput is an input type that accepts PlaybookPlaybookInputConfigArgs and PlaybookPlaybookInputConfigOutput values.
+// You can construct a concrete instance of `PlaybookPlaybookInputConfigInput` via:
+//
+//	PlaybookPlaybookInputConfigArgs{...}
+type PlaybookPlaybookInputConfigInput interface {
+	pulumi.Input
+
+	ToPlaybookPlaybookInputConfigOutput() PlaybookPlaybookInputConfigOutput
+	ToPlaybookPlaybookInputConfigOutputWithContext(context.Context) PlaybookPlaybookInputConfigOutput
+}
+
+type PlaybookPlaybookInputConfigArgs struct {
+	// Whether the input field is an array. Defaults to `false`.
+	Arrayed pulumi.BoolPtrInput `pulumi:"arrayed"`
+	// The default value of the input field.
+	DefaultValue pulumi.StringPtrInput `pulumi:"defaultValue"`
+	// The regular expression used to validate the input field.
+	FieldCheckRegex pulumi.StringPtrInput `pulumi:"fieldCheckRegex"`
+	// The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `fieldConfigs`, which are not managed by this resource.
+	FieldClass pulumi.StringPtrInput `pulumi:"fieldClass"`
+	// The description of the input field.
+	FieldDescription pulumi.StringPtrInput `pulumi:"fieldDescription"`
+	// The example value of the input field.
+	FieldExample pulumi.StringPtrInput `pulumi:"fieldExample"`
+	// The name of the input field.
+	FieldName pulumi.StringPtrInput `pulumi:"fieldName"`
+	// The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+	FieldPath pulumi.StringPtrInput `pulumi:"fieldPath"`
+	// The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+	FieldType pulumi.StringPtrInput `pulumi:"fieldType"`
+	// Whether the input field is required. Defaults to `false`.
+	Required pulumi.BoolPtrInput `pulumi:"required"`
+}
+
+func (PlaybookPlaybookInputConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (i PlaybookPlaybookInputConfigArgs) ToPlaybookPlaybookInputConfigOutput() PlaybookPlaybookInputConfigOutput {
+	return i.ToPlaybookPlaybookInputConfigOutputWithContext(context.Background())
+}
+
+func (i PlaybookPlaybookInputConfigArgs) ToPlaybookPlaybookInputConfigOutputWithContext(ctx context.Context) PlaybookPlaybookInputConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybookPlaybookInputConfigOutput)
+}
+
+// PlaybookPlaybookInputConfigArrayInput is an input type that accepts PlaybookPlaybookInputConfigArray and PlaybookPlaybookInputConfigArrayOutput values.
+// You can construct a concrete instance of `PlaybookPlaybookInputConfigArrayInput` via:
+//
+//	PlaybookPlaybookInputConfigArray{ PlaybookPlaybookInputConfigArgs{...} }
+type PlaybookPlaybookInputConfigArrayInput interface {
+	pulumi.Input
+
+	ToPlaybookPlaybookInputConfigArrayOutput() PlaybookPlaybookInputConfigArrayOutput
+	ToPlaybookPlaybookInputConfigArrayOutputWithContext(context.Context) PlaybookPlaybookInputConfigArrayOutput
+}
+
+type PlaybookPlaybookInputConfigArray []PlaybookPlaybookInputConfigInput
+
+func (PlaybookPlaybookInputConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (i PlaybookPlaybookInputConfigArray) ToPlaybookPlaybookInputConfigArrayOutput() PlaybookPlaybookInputConfigArrayOutput {
+	return i.ToPlaybookPlaybookInputConfigArrayOutputWithContext(context.Background())
+}
+
+func (i PlaybookPlaybookInputConfigArray) ToPlaybookPlaybookInputConfigArrayOutputWithContext(ctx context.Context) PlaybookPlaybookInputConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybookPlaybookInputConfigArrayOutput)
+}
+
+type PlaybookPlaybookInputConfigOutput struct{ *pulumi.OutputState }
+
+func (PlaybookPlaybookInputConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (o PlaybookPlaybookInputConfigOutput) ToPlaybookPlaybookInputConfigOutput() PlaybookPlaybookInputConfigOutput {
+	return o
+}
+
+func (o PlaybookPlaybookInputConfigOutput) ToPlaybookPlaybookInputConfigOutputWithContext(ctx context.Context) PlaybookPlaybookInputConfigOutput {
+	return o
+}
+
+// Whether the input field is an array. Defaults to `false`.
+func (o PlaybookPlaybookInputConfigOutput) Arrayed() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *bool { return v.Arrayed }).(pulumi.BoolPtrOutput)
+}
+
+// The default value of the input field.
+func (o PlaybookPlaybookInputConfigOutput) DefaultValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.DefaultValue }).(pulumi.StringPtrOutput)
+}
+
+// The regular expression used to validate the input field.
+func (o PlaybookPlaybookInputConfigOutput) FieldCheckRegex() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.FieldCheckRegex }).(pulumi.StringPtrOutput)
+}
+
+// The class of the input field. Valid values: `normal` and `custom`. Defaults to `normal`. When set to `custom`, the API supports nested `fieldConfigs`, which are not managed by this resource.
+func (o PlaybookPlaybookInputConfigOutput) FieldClass() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.FieldClass }).(pulumi.StringPtrOutput)
+}
+
+// The description of the input field.
+func (o PlaybookPlaybookInputConfigOutput) FieldDescription() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.FieldDescription }).(pulumi.StringPtrOutput)
+}
+
+// The example value of the input field.
+func (o PlaybookPlaybookInputConfigOutput) FieldExample() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.FieldExample }).(pulumi.StringPtrOutput)
+}
+
+// The name of the input field.
+func (o PlaybookPlaybookInputConfigOutput) FieldName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.FieldName }).(pulumi.StringPtrOutput)
+}
+
+// The path of the input field. The API does not return this value for top-level input fields; the provider retains the configured value in state. After importing a playbook, restore this value in configuration because it cannot be recovered from the API.
+func (o PlaybookPlaybookInputConfigOutput) FieldPath() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.FieldPath }).(pulumi.StringPtrOutput)
+}
+
+// The type of the input field. Valid values: `String`, `Long`, `Integer`, `Double`, `Boolean`, `ip`, `file`, `process`, `incident`, `alert`, `host`, `domain` and `container`.
+func (o PlaybookPlaybookInputConfigOutput) FieldType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *string { return v.FieldType }).(pulumi.StringPtrOutput)
+}
+
+// Whether the input field is required. Defaults to `false`.
+func (o PlaybookPlaybookInputConfigOutput) Required() pulumi.BoolPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookInputConfig) *bool { return v.Required }).(pulumi.BoolPtrOutput)
+}
+
+type PlaybookPlaybookInputConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (PlaybookPlaybookInputConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (o PlaybookPlaybookInputConfigArrayOutput) ToPlaybookPlaybookInputConfigArrayOutput() PlaybookPlaybookInputConfigArrayOutput {
+	return o
+}
+
+func (o PlaybookPlaybookInputConfigArrayOutput) ToPlaybookPlaybookInputConfigArrayOutputWithContext(ctx context.Context) PlaybookPlaybookInputConfigArrayOutput {
+	return o
+}
+
+func (o PlaybookPlaybookInputConfigArrayOutput) Index(i pulumi.IntInput) PlaybookPlaybookInputConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PlaybookPlaybookInputConfig {
+		return vs[0].([]PlaybookPlaybookInputConfig)[vs[1].(int)]
+	}).(PlaybookPlaybookInputConfigOutput)
+}
+
+type PlaybookPlaybookOutputConfig struct {
+	// The default value of the output field.
+	DefaultValue *string `pulumi:"defaultValue"`
+	// The description of the output field.
+	FieldDescription *string `pulumi:"fieldDescription"`
+	// The example value of the output field.
+	FieldExample *string `pulumi:"fieldExample"`
+	// The name of the output field.
+	FieldName *string `pulumi:"fieldName"`
+	// The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+	FieldType *string `pulumi:"fieldType"`
+}
+
+// PlaybookPlaybookOutputConfigInput is an input type that accepts PlaybookPlaybookOutputConfigArgs and PlaybookPlaybookOutputConfigOutput values.
+// You can construct a concrete instance of `PlaybookPlaybookOutputConfigInput` via:
+//
+//	PlaybookPlaybookOutputConfigArgs{...}
+type PlaybookPlaybookOutputConfigInput interface {
+	pulumi.Input
+
+	ToPlaybookPlaybookOutputConfigOutput() PlaybookPlaybookOutputConfigOutput
+	ToPlaybookPlaybookOutputConfigOutputWithContext(context.Context) PlaybookPlaybookOutputConfigOutput
+}
+
+type PlaybookPlaybookOutputConfigArgs struct {
+	// The default value of the output field.
+	DefaultValue pulumi.StringPtrInput `pulumi:"defaultValue"`
+	// The description of the output field.
+	FieldDescription pulumi.StringPtrInput `pulumi:"fieldDescription"`
+	// The example value of the output field.
+	FieldExample pulumi.StringPtrInput `pulumi:"fieldExample"`
+	// The name of the output field.
+	FieldName pulumi.StringPtrInput `pulumi:"fieldName"`
+	// The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+	FieldType pulumi.StringPtrInput `pulumi:"fieldType"`
+}
+
+func (PlaybookPlaybookOutputConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (i PlaybookPlaybookOutputConfigArgs) ToPlaybookPlaybookOutputConfigOutput() PlaybookPlaybookOutputConfigOutput {
+	return i.ToPlaybookPlaybookOutputConfigOutputWithContext(context.Background())
+}
+
+func (i PlaybookPlaybookOutputConfigArgs) ToPlaybookPlaybookOutputConfigOutputWithContext(ctx context.Context) PlaybookPlaybookOutputConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybookPlaybookOutputConfigOutput)
+}
+
+// PlaybookPlaybookOutputConfigArrayInput is an input type that accepts PlaybookPlaybookOutputConfigArray and PlaybookPlaybookOutputConfigArrayOutput values.
+// You can construct a concrete instance of `PlaybookPlaybookOutputConfigArrayInput` via:
+//
+//	PlaybookPlaybookOutputConfigArray{ PlaybookPlaybookOutputConfigArgs{...} }
+type PlaybookPlaybookOutputConfigArrayInput interface {
+	pulumi.Input
+
+	ToPlaybookPlaybookOutputConfigArrayOutput() PlaybookPlaybookOutputConfigArrayOutput
+	ToPlaybookPlaybookOutputConfigArrayOutputWithContext(context.Context) PlaybookPlaybookOutputConfigArrayOutput
+}
+
+type PlaybookPlaybookOutputConfigArray []PlaybookPlaybookOutputConfigInput
+
+func (PlaybookPlaybookOutputConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (i PlaybookPlaybookOutputConfigArray) ToPlaybookPlaybookOutputConfigArrayOutput() PlaybookPlaybookOutputConfigArrayOutput {
+	return i.ToPlaybookPlaybookOutputConfigArrayOutputWithContext(context.Background())
+}
+
+func (i PlaybookPlaybookOutputConfigArray) ToPlaybookPlaybookOutputConfigArrayOutputWithContext(ctx context.Context) PlaybookPlaybookOutputConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybookPlaybookOutputConfigArrayOutput)
+}
+
+type PlaybookPlaybookOutputConfigOutput struct{ *pulumi.OutputState }
+
+func (PlaybookPlaybookOutputConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (o PlaybookPlaybookOutputConfigOutput) ToPlaybookPlaybookOutputConfigOutput() PlaybookPlaybookOutputConfigOutput {
+	return o
+}
+
+func (o PlaybookPlaybookOutputConfigOutput) ToPlaybookPlaybookOutputConfigOutputWithContext(ctx context.Context) PlaybookPlaybookOutputConfigOutput {
+	return o
+}
+
+// The default value of the output field.
+func (o PlaybookPlaybookOutputConfigOutput) DefaultValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookOutputConfig) *string { return v.DefaultValue }).(pulumi.StringPtrOutput)
+}
+
+// The description of the output field.
+func (o PlaybookPlaybookOutputConfigOutput) FieldDescription() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookOutputConfig) *string { return v.FieldDescription }).(pulumi.StringPtrOutput)
+}
+
+// The example value of the output field.
+func (o PlaybookPlaybookOutputConfigOutput) FieldExample() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookOutputConfig) *string { return v.FieldExample }).(pulumi.StringPtrOutput)
+}
+
+// The name of the output field.
+func (o PlaybookPlaybookOutputConfigOutput) FieldName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookOutputConfig) *string { return v.FieldName }).(pulumi.StringPtrOutput)
+}
+
+// The type of the output field. Valid values: `String`, `Long`, `Integer`, `Double` and `Boolean`.
+func (o PlaybookPlaybookOutputConfigOutput) FieldType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookPlaybookOutputConfig) *string { return v.FieldType }).(pulumi.StringPtrOutput)
+}
+
+type PlaybookPlaybookOutputConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (PlaybookPlaybookOutputConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (o PlaybookPlaybookOutputConfigArrayOutput) ToPlaybookPlaybookOutputConfigArrayOutput() PlaybookPlaybookOutputConfigArrayOutput {
+	return o
+}
+
+func (o PlaybookPlaybookOutputConfigArrayOutput) ToPlaybookPlaybookOutputConfigArrayOutputWithContext(ctx context.Context) PlaybookPlaybookOutputConfigArrayOutput {
+	return o
+}
+
+func (o PlaybookPlaybookOutputConfigArrayOutput) Index(i pulumi.IntInput) PlaybookPlaybookOutputConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PlaybookPlaybookOutputConfig {
+		return vs[0].([]PlaybookPlaybookOutputConfig)[vs[1].(int)]
+	}).(PlaybookPlaybookOutputConfigOutput)
+}
+
+type PlaybookTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// PlaybookTimeoutsInput is an input type that accepts PlaybookTimeoutsArgs and PlaybookTimeoutsOutput values.
+// You can construct a concrete instance of `PlaybookTimeoutsInput` via:
+//
+//	PlaybookTimeoutsArgs{...}
+type PlaybookTimeoutsInput interface {
+	pulumi.Input
+
+	ToPlaybookTimeoutsOutput() PlaybookTimeoutsOutput
+	ToPlaybookTimeoutsOutputWithContext(context.Context) PlaybookTimeoutsOutput
+}
+
+type PlaybookTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (PlaybookTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybookTimeouts)(nil)).Elem()
+}
+
+func (i PlaybookTimeoutsArgs) ToPlaybookTimeoutsOutput() PlaybookTimeoutsOutput {
+	return i.ToPlaybookTimeoutsOutputWithContext(context.Background())
+}
+
+func (i PlaybookTimeoutsArgs) ToPlaybookTimeoutsOutputWithContext(ctx context.Context) PlaybookTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybookTimeoutsOutput)
+}
+
+func (i PlaybookTimeoutsArgs) ToPlaybookTimeoutsPtrOutput() PlaybookTimeoutsPtrOutput {
+	return i.ToPlaybookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i PlaybookTimeoutsArgs) ToPlaybookTimeoutsPtrOutputWithContext(ctx context.Context) PlaybookTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybookTimeoutsOutput).ToPlaybookTimeoutsPtrOutputWithContext(ctx)
+}
+
+// PlaybookTimeoutsPtrInput is an input type that accepts PlaybookTimeoutsArgs, PlaybookTimeoutsPtr and PlaybookTimeoutsPtrOutput values.
+// You can construct a concrete instance of `PlaybookTimeoutsPtrInput` via:
+//
+//	        PlaybookTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PlaybookTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToPlaybookTimeoutsPtrOutput() PlaybookTimeoutsPtrOutput
+	ToPlaybookTimeoutsPtrOutputWithContext(context.Context) PlaybookTimeoutsPtrOutput
+}
+
+type playbookTimeoutsPtrType PlaybookTimeoutsArgs
+
+func PlaybookTimeoutsPtr(v *PlaybookTimeoutsArgs) PlaybookTimeoutsPtrInput {
+	return (*playbookTimeoutsPtrType)(v)
+}
+
+func (*playbookTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlaybookTimeouts)(nil)).Elem()
+}
+
+func (i *playbookTimeoutsPtrType) ToPlaybookTimeoutsPtrOutput() PlaybookTimeoutsPtrOutput {
+	return i.ToPlaybookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *playbookTimeoutsPtrType) ToPlaybookTimeoutsPtrOutputWithContext(ctx context.Context) PlaybookTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PlaybookTimeoutsPtrOutput)
+}
+
+type PlaybookTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (PlaybookTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PlaybookTimeouts)(nil)).Elem()
+}
+
+func (o PlaybookTimeoutsOutput) ToPlaybookTimeoutsOutput() PlaybookTimeoutsOutput {
+	return o
+}
+
+func (o PlaybookTimeoutsOutput) ToPlaybookTimeoutsOutputWithContext(ctx context.Context) PlaybookTimeoutsOutput {
+	return o
+}
+
+func (o PlaybookTimeoutsOutput) ToPlaybookTimeoutsPtrOutput() PlaybookTimeoutsPtrOutput {
+	return o.ToPlaybookTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o PlaybookTimeoutsOutput) ToPlaybookTimeoutsPtrOutputWithContext(ctx context.Context) PlaybookTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PlaybookTimeouts) *PlaybookTimeouts {
+		return &v
+	}).(PlaybookTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlaybookTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PlaybookTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlaybookTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PlaybookTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type PlaybookTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (PlaybookTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PlaybookTimeouts)(nil)).Elem()
+}
+
+func (o PlaybookTimeoutsPtrOutput) ToPlaybookTimeoutsPtrOutput() PlaybookTimeoutsPtrOutput {
+	return o
+}
+
+func (o PlaybookTimeoutsPtrOutput) ToPlaybookTimeoutsPtrOutputWithContext(ctx context.Context) PlaybookTimeoutsPtrOutput {
+	return o
+}
+
+func (o PlaybookTimeoutsPtrOutput) Elem() PlaybookTimeoutsOutput {
+	return o.ApplyT(func(v *PlaybookTimeouts) PlaybookTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret PlaybookTimeouts
+		return ret
+	}).(PlaybookTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlaybookTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlaybookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PlaybookTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlaybookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PlaybookTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PlaybookTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseActionConfig struct {
+	// The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+	ActionType string `pulumi:"actionType"`
+	// The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `disposeParam` below.
+	DisposeParam *ResponseRuleResponseActionConfigDisposeParam `pulumi:"disposeParam"`
+	// The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+	EntityType *string `pulumi:"entityType"`
+	// The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+	EventStatus *int `pulumi:"eventStatus"`
+	// The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+	PlaybookName *string `pulumi:"playbookName"`
+	// The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+	PlaybookUuid *string `pulumi:"playbookUuid"`
+	// The execution order of the action, stored as `priority`.
+	Priority *int `pulumi:"priority"`
+	// The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+	//
+	// The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `responseTriggerType = "alert"`, and `alertWhitelist` is supported with `responseTriggerType = "event"` or `"eventUpdate"`.
+	//
+	// The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `responseActionConfig` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+	ThreatLevel *string `pulumi:"threatLevel"`
+}
+
+// ResponseRuleResponseActionConfigInput is an input type that accepts ResponseRuleResponseActionConfigArgs and ResponseRuleResponseActionConfigOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseActionConfigInput` via:
+//
+//	ResponseRuleResponseActionConfigArgs{...}
+type ResponseRuleResponseActionConfigInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseActionConfigOutput() ResponseRuleResponseActionConfigOutput
+	ToResponseRuleResponseActionConfigOutputWithContext(context.Context) ResponseRuleResponseActionConfigOutput
+}
+
+type ResponseRuleResponseActionConfigArgs struct {
+	// The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+	ActionType pulumi.StringInput `pulumi:"actionType"`
+	// The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `disposeParam` below.
+	DisposeParam ResponseRuleResponseActionConfigDisposeParamPtrInput `pulumi:"disposeParam"`
+	// The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+	EntityType pulumi.StringPtrInput `pulumi:"entityType"`
+	// The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+	EventStatus pulumi.IntPtrInput `pulumi:"eventStatus"`
+	// The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+	PlaybookName pulumi.StringPtrInput `pulumi:"playbookName"`
+	// The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+	PlaybookUuid pulumi.StringPtrInput `pulumi:"playbookUuid"`
+	// The execution order of the action, stored as `priority`.
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+	//
+	// The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `responseTriggerType = "alert"`, and `alertWhitelist` is supported with `responseTriggerType = "event"` or `"eventUpdate"`.
+	//
+	// The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `responseActionConfig` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+	ThreatLevel pulumi.StringPtrInput `pulumi:"threatLevel"`
+}
+
+func (ResponseRuleResponseActionConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseActionConfig)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseActionConfigArgs) ToResponseRuleResponseActionConfigOutput() ResponseRuleResponseActionConfigOutput {
+	return i.ToResponseRuleResponseActionConfigOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseActionConfigArgs) ToResponseRuleResponseActionConfigOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseActionConfigOutput)
+}
+
+// ResponseRuleResponseActionConfigArrayInput is an input type that accepts ResponseRuleResponseActionConfigArray and ResponseRuleResponseActionConfigArrayOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseActionConfigArrayInput` via:
+//
+//	ResponseRuleResponseActionConfigArray{ ResponseRuleResponseActionConfigArgs{...} }
+type ResponseRuleResponseActionConfigArrayInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseActionConfigArrayOutput() ResponseRuleResponseActionConfigArrayOutput
+	ToResponseRuleResponseActionConfigArrayOutputWithContext(context.Context) ResponseRuleResponseActionConfigArrayOutput
+}
+
+type ResponseRuleResponseActionConfigArray []ResponseRuleResponseActionConfigInput
+
+func (ResponseRuleResponseActionConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponseRuleResponseActionConfig)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseActionConfigArray) ToResponseRuleResponseActionConfigArrayOutput() ResponseRuleResponseActionConfigArrayOutput {
+	return i.ToResponseRuleResponseActionConfigArrayOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseActionConfigArray) ToResponseRuleResponseActionConfigArrayOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseActionConfigArrayOutput)
+}
+
+type ResponseRuleResponseActionConfigOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseActionConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseActionConfig)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseActionConfigOutput) ToResponseRuleResponseActionConfigOutput() ResponseRuleResponseActionConfigOutput {
+	return o
+}
+
+func (o ResponseRuleResponseActionConfigOutput) ToResponseRuleResponseActionConfigOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigOutput {
+	return o
+}
+
+// The type of the action, stored as `actionType`. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+func (o ResponseRuleResponseActionConfigOutput) ActionType() pulumi.StringOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) string { return v.ActionType }).(pulumi.StringOutput)
+}
+
+// The disposal parameters of a `doPlaybook` action, stored as `disposeParam`. At most one block is supported. See `disposeParam` below.
+func (o ResponseRuleResponseActionConfigOutput) DisposeParam() ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) *ResponseRuleResponseActionConfigDisposeParam {
+		return v.DisposeParam
+	}).(ResponseRuleResponseActionConfigDisposeParamPtrOutput)
+}
+
+// The entity template the playbook operates on, stored as `entityType`; for example `template-ip`, `template-alert` or `template-incident` as stored on the service rules.
+func (o ResponseRuleResponseActionConfigOutput) EntityType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) *string { return v.EntityType }).(pulumi.StringPtrOutput)
+}
+
+// The target event status, stored as `eventStatus`. Required for a `changeEventStatus` action. The service rules returned by `ListResponseRules` use `10` for the processed status.
+func (o ResponseRuleResponseActionConfigOutput) EventStatus() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) *int { return v.EventStatus }).(pulumi.IntPtrOutput)
+}
+
+// The display name of the playbook, stored as `playbookName`. Used by a `doPlaybook` action.
+func (o ResponseRuleResponseActionConfigOutput) PlaybookName() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) *string { return v.PlaybookName }).(pulumi.StringPtrOutput)
+}
+
+// The UUID of the playbook, stored as `playbookUuid`. Required for a `doPlaybook` action.
+func (o ResponseRuleResponseActionConfigOutput) PlaybookUuid() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) *string { return v.PlaybookUuid }).(pulumi.StringPtrOutput)
+}
+
+// The execution order of the action, stored as `priority`.
+func (o ResponseRuleResponseActionConfigOutput) Priority() pulumi.IntPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) *int { return v.Priority }).(pulumi.IntPtrOutput)
+}
+
+// The target threat level, stored as `threatLevel`. Required for a `changeThreatLevel` action.
+//
+// The provider validates the fields required by each action type but does not add local trigger/action combination restrictions. The service validates the combination when the rule is written. In particular, `changeThreatLevel` is supported with `responseTriggerType = "alert"`, and `alertWhitelist` is supported with `responseTriggerType = "event"` or `"eventUpdate"`.
+//
+// The published API reference documents the `doPlaybook` example fields (`playbookName`, `playbookUuid` and `disposeParam`) and the service stores `responseActionConfig` verbatim; the other action types accept the action type and common optional fields listed above. Configure the documented or observed fields for the action type in use.
+func (o ResponseRuleResponseActionConfigOutput) ThreatLevel() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfig) *string { return v.ThreatLevel }).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseActionConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseActionConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponseRuleResponseActionConfig)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseActionConfigArrayOutput) ToResponseRuleResponseActionConfigArrayOutput() ResponseRuleResponseActionConfigArrayOutput {
+	return o
+}
+
+func (o ResponseRuleResponseActionConfigArrayOutput) ToResponseRuleResponseActionConfigArrayOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigArrayOutput {
+	return o
+}
+
+func (o ResponseRuleResponseActionConfigArrayOutput) Index(i pulumi.IntInput) ResponseRuleResponseActionConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResponseRuleResponseActionConfig {
+		return vs[0].([]ResponseRuleResponseActionConfig)[vs[1].(int)]
+	}).(ResponseRuleResponseActionConfigOutput)
+}
+
+type ResponseRuleResponseActionConfigDisposeParam struct {
+	// The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+	Period *string `pulumi:"period"`
+}
+
+// ResponseRuleResponseActionConfigDisposeParamInput is an input type that accepts ResponseRuleResponseActionConfigDisposeParamArgs and ResponseRuleResponseActionConfigDisposeParamOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseActionConfigDisposeParamInput` via:
+//
+//	ResponseRuleResponseActionConfigDisposeParamArgs{...}
+type ResponseRuleResponseActionConfigDisposeParamInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseActionConfigDisposeParamOutput() ResponseRuleResponseActionConfigDisposeParamOutput
+	ToResponseRuleResponseActionConfigDisposeParamOutputWithContext(context.Context) ResponseRuleResponseActionConfigDisposeParamOutput
+}
+
+type ResponseRuleResponseActionConfigDisposeParamArgs struct {
+	// The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+	Period pulumi.StringPtrInput `pulumi:"period"`
+}
+
+func (ResponseRuleResponseActionConfigDisposeParamArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseActionConfigDisposeParam)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseActionConfigDisposeParamArgs) ToResponseRuleResponseActionConfigDisposeParamOutput() ResponseRuleResponseActionConfigDisposeParamOutput {
+	return i.ToResponseRuleResponseActionConfigDisposeParamOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseActionConfigDisposeParamArgs) ToResponseRuleResponseActionConfigDisposeParamOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigDisposeParamOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseActionConfigDisposeParamOutput)
+}
+
+func (i ResponseRuleResponseActionConfigDisposeParamArgs) ToResponseRuleResponseActionConfigDisposeParamPtrOutput() ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return i.ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseActionConfigDisposeParamArgs) ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseActionConfigDisposeParamOutput).ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(ctx)
+}
+
+// ResponseRuleResponseActionConfigDisposeParamPtrInput is an input type that accepts ResponseRuleResponseActionConfigDisposeParamArgs, ResponseRuleResponseActionConfigDisposeParamPtr and ResponseRuleResponseActionConfigDisposeParamPtrOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseActionConfigDisposeParamPtrInput` via:
+//
+//	        ResponseRuleResponseActionConfigDisposeParamArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResponseRuleResponseActionConfigDisposeParamPtrInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseActionConfigDisposeParamPtrOutput() ResponseRuleResponseActionConfigDisposeParamPtrOutput
+	ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(context.Context) ResponseRuleResponseActionConfigDisposeParamPtrOutput
+}
+
+type responseRuleResponseActionConfigDisposeParamPtrType ResponseRuleResponseActionConfigDisposeParamArgs
+
+func ResponseRuleResponseActionConfigDisposeParamPtr(v *ResponseRuleResponseActionConfigDisposeParamArgs) ResponseRuleResponseActionConfigDisposeParamPtrInput {
+	return (*responseRuleResponseActionConfigDisposeParamPtrType)(v)
+}
+
+func (*responseRuleResponseActionConfigDisposeParamPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResponseRuleResponseActionConfigDisposeParam)(nil)).Elem()
+}
+
+func (i *responseRuleResponseActionConfigDisposeParamPtrType) ToResponseRuleResponseActionConfigDisposeParamPtrOutput() ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return i.ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(context.Background())
+}
+
+func (i *responseRuleResponseActionConfigDisposeParamPtrType) ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseActionConfigDisposeParamPtrOutput)
+}
+
+type ResponseRuleResponseActionConfigDisposeParamOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseActionConfigDisposeParamOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseActionConfigDisposeParam)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseActionConfigDisposeParamOutput) ToResponseRuleResponseActionConfigDisposeParamOutput() ResponseRuleResponseActionConfigDisposeParamOutput {
+	return o
+}
+
+func (o ResponseRuleResponseActionConfigDisposeParamOutput) ToResponseRuleResponseActionConfigDisposeParamOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigDisposeParamOutput {
+	return o
+}
+
+func (o ResponseRuleResponseActionConfigDisposeParamOutput) ToResponseRuleResponseActionConfigDisposeParamPtrOutput() ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return o.ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(context.Background())
+}
+
+func (o ResponseRuleResponseActionConfigDisposeParamOutput) ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResponseRuleResponseActionConfigDisposeParam) *ResponseRuleResponseActionConfigDisposeParam {
+		return &v
+	}).(ResponseRuleResponseActionConfigDisposeParamPtrOutput)
+}
+
+// The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+func (o ResponseRuleResponseActionConfigDisposeParamOutput) Period() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseActionConfigDisposeParam) *string { return v.Period }).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseActionConfigDisposeParamPtrOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseActionConfigDisposeParamPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResponseRuleResponseActionConfigDisposeParam)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseActionConfigDisposeParamPtrOutput) ToResponseRuleResponseActionConfigDisposeParamPtrOutput() ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return o
+}
+
+func (o ResponseRuleResponseActionConfigDisposeParamPtrOutput) ToResponseRuleResponseActionConfigDisposeParamPtrOutputWithContext(ctx context.Context) ResponseRuleResponseActionConfigDisposeParamPtrOutput {
+	return o
+}
+
+func (o ResponseRuleResponseActionConfigDisposeParamPtrOutput) Elem() ResponseRuleResponseActionConfigDisposeParamOutput {
+	return o.ApplyT(func(v *ResponseRuleResponseActionConfigDisposeParam) ResponseRuleResponseActionConfigDisposeParam {
+		if v != nil {
+			return *v
+		}
+		var ret ResponseRuleResponseActionConfigDisposeParam
+		return ret
+	}).(ResponseRuleResponseActionConfigDisposeParamOutput)
+}
+
+// The valid period of the disposal action, stored as `disposeParam.period`. For example `7d`.
+func (o ResponseRuleResponseActionConfigDisposeParamPtrOutput) Period() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResponseRuleResponseActionConfigDisposeParam) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Period
+	}).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseExecutionCondition struct {
+	// The condition groups. At least one block is required. See `groups` below.
+	Groups []ResponseRuleResponseExecutionConditionGroup `pulumi:"groups"`
+	// The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+	Logic *string `pulumi:"logic"`
+}
+
+// ResponseRuleResponseExecutionConditionInput is an input type that accepts ResponseRuleResponseExecutionConditionArgs and ResponseRuleResponseExecutionConditionOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseExecutionConditionInput` via:
+//
+//	ResponseRuleResponseExecutionConditionArgs{...}
+type ResponseRuleResponseExecutionConditionInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseExecutionConditionOutput() ResponseRuleResponseExecutionConditionOutput
+	ToResponseRuleResponseExecutionConditionOutputWithContext(context.Context) ResponseRuleResponseExecutionConditionOutput
+}
+
+type ResponseRuleResponseExecutionConditionArgs struct {
+	// The condition groups. At least one block is required. See `groups` below.
+	Groups ResponseRuleResponseExecutionConditionGroupArrayInput `pulumi:"groups"`
+	// The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+	Logic pulumi.StringPtrInput `pulumi:"logic"`
+}
+
+func (ResponseRuleResponseExecutionConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseExecutionCondition)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseExecutionConditionArgs) ToResponseRuleResponseExecutionConditionOutput() ResponseRuleResponseExecutionConditionOutput {
+	return i.ToResponseRuleResponseExecutionConditionOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseExecutionConditionArgs) ToResponseRuleResponseExecutionConditionOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseExecutionConditionOutput)
+}
+
+func (i ResponseRuleResponseExecutionConditionArgs) ToResponseRuleResponseExecutionConditionPtrOutput() ResponseRuleResponseExecutionConditionPtrOutput {
+	return i.ToResponseRuleResponseExecutionConditionPtrOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseExecutionConditionArgs) ToResponseRuleResponseExecutionConditionPtrOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseExecutionConditionOutput).ToResponseRuleResponseExecutionConditionPtrOutputWithContext(ctx)
+}
+
+// ResponseRuleResponseExecutionConditionPtrInput is an input type that accepts ResponseRuleResponseExecutionConditionArgs, ResponseRuleResponseExecutionConditionPtr and ResponseRuleResponseExecutionConditionPtrOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseExecutionConditionPtrInput` via:
+//
+//	        ResponseRuleResponseExecutionConditionArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResponseRuleResponseExecutionConditionPtrInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseExecutionConditionPtrOutput() ResponseRuleResponseExecutionConditionPtrOutput
+	ToResponseRuleResponseExecutionConditionPtrOutputWithContext(context.Context) ResponseRuleResponseExecutionConditionPtrOutput
+}
+
+type responseRuleResponseExecutionConditionPtrType ResponseRuleResponseExecutionConditionArgs
+
+func ResponseRuleResponseExecutionConditionPtr(v *ResponseRuleResponseExecutionConditionArgs) ResponseRuleResponseExecutionConditionPtrInput {
+	return (*responseRuleResponseExecutionConditionPtrType)(v)
+}
+
+func (*responseRuleResponseExecutionConditionPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResponseRuleResponseExecutionCondition)(nil)).Elem()
+}
+
+func (i *responseRuleResponseExecutionConditionPtrType) ToResponseRuleResponseExecutionConditionPtrOutput() ResponseRuleResponseExecutionConditionPtrOutput {
+	return i.ToResponseRuleResponseExecutionConditionPtrOutputWithContext(context.Background())
+}
+
+func (i *responseRuleResponseExecutionConditionPtrType) ToResponseRuleResponseExecutionConditionPtrOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseExecutionConditionPtrOutput)
+}
+
+type ResponseRuleResponseExecutionConditionOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseExecutionConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseExecutionCondition)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseExecutionConditionOutput) ToResponseRuleResponseExecutionConditionOutput() ResponseRuleResponseExecutionConditionOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionOutput) ToResponseRuleResponseExecutionConditionOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionOutput) ToResponseRuleResponseExecutionConditionPtrOutput() ResponseRuleResponseExecutionConditionPtrOutput {
+	return o.ToResponseRuleResponseExecutionConditionPtrOutputWithContext(context.Background())
+}
+
+func (o ResponseRuleResponseExecutionConditionOutput) ToResponseRuleResponseExecutionConditionPtrOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResponseRuleResponseExecutionCondition) *ResponseRuleResponseExecutionCondition {
+		return &v
+	}).(ResponseRuleResponseExecutionConditionPtrOutput)
+}
+
+// The condition groups. At least one block is required. See `groups` below.
+func (o ResponseRuleResponseExecutionConditionOutput) Groups() ResponseRuleResponseExecutionConditionGroupArrayOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionCondition) []ResponseRuleResponseExecutionConditionGroup {
+		return v.Groups
+	}).(ResponseRuleResponseExecutionConditionGroupArrayOutput)
+}
+
+// The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+func (o ResponseRuleResponseExecutionConditionOutput) Logic() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionCondition) *string { return v.Logic }).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseExecutionConditionPtrOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseExecutionConditionPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResponseRuleResponseExecutionCondition)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseExecutionConditionPtrOutput) ToResponseRuleResponseExecutionConditionPtrOutput() ResponseRuleResponseExecutionConditionPtrOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionPtrOutput) ToResponseRuleResponseExecutionConditionPtrOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionPtrOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionPtrOutput) Elem() ResponseRuleResponseExecutionConditionOutput {
+	return o.ApplyT(func(v *ResponseRuleResponseExecutionCondition) ResponseRuleResponseExecutionCondition {
+		if v != nil {
+			return *v
+		}
+		var ret ResponseRuleResponseExecutionCondition
+		return ret
+	}).(ResponseRuleResponseExecutionConditionOutput)
+}
+
+// The condition groups. At least one block is required. See `groups` below.
+func (o ResponseRuleResponseExecutionConditionPtrOutput) Groups() ResponseRuleResponseExecutionConditionGroupArrayOutput {
+	return o.ApplyT(func(v *ResponseRuleResponseExecutionCondition) []ResponseRuleResponseExecutionConditionGroup {
+		if v == nil {
+			return nil
+		}
+		return v.Groups
+	}).(ResponseRuleResponseExecutionConditionGroupArrayOutput)
+}
+
+// The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+func (o ResponseRuleResponseExecutionConditionPtrOutput) Logic() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResponseRuleResponseExecutionCondition) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Logic
+	}).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseExecutionConditionGroup struct {
+	// The conditions of the group. Configure at least one block, a non-empty `nestedGroups` value, or both.
+	Conditions []ResponseRuleResponseExecutionConditionGroupCondition `pulumi:"conditions"`
+	// The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+	Logic *string `pulumi:"logic"`
+	// Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+	NestedGroups *string `pulumi:"nestedGroups"`
+}
+
+// ResponseRuleResponseExecutionConditionGroupInput is an input type that accepts ResponseRuleResponseExecutionConditionGroupArgs and ResponseRuleResponseExecutionConditionGroupOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseExecutionConditionGroupInput` via:
+//
+//	ResponseRuleResponseExecutionConditionGroupArgs{...}
+type ResponseRuleResponseExecutionConditionGroupInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseExecutionConditionGroupOutput() ResponseRuleResponseExecutionConditionGroupOutput
+	ToResponseRuleResponseExecutionConditionGroupOutputWithContext(context.Context) ResponseRuleResponseExecutionConditionGroupOutput
+}
+
+type ResponseRuleResponseExecutionConditionGroupArgs struct {
+	// The conditions of the group. Configure at least one block, a non-empty `nestedGroups` value, or both.
+	Conditions ResponseRuleResponseExecutionConditionGroupConditionArrayInput `pulumi:"conditions"`
+	// The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+	Logic pulumi.StringPtrInput `pulumi:"logic"`
+	// Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+	NestedGroups pulumi.StringPtrInput `pulumi:"nestedGroups"`
+}
+
+func (ResponseRuleResponseExecutionConditionGroupArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroup)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupArgs) ToResponseRuleResponseExecutionConditionGroupOutput() ResponseRuleResponseExecutionConditionGroupOutput {
+	return i.ToResponseRuleResponseExecutionConditionGroupOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupArgs) ToResponseRuleResponseExecutionConditionGroupOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseExecutionConditionGroupOutput)
+}
+
+// ResponseRuleResponseExecutionConditionGroupArrayInput is an input type that accepts ResponseRuleResponseExecutionConditionGroupArray and ResponseRuleResponseExecutionConditionGroupArrayOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseExecutionConditionGroupArrayInput` via:
+//
+//	ResponseRuleResponseExecutionConditionGroupArray{ ResponseRuleResponseExecutionConditionGroupArgs{...} }
+type ResponseRuleResponseExecutionConditionGroupArrayInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseExecutionConditionGroupArrayOutput() ResponseRuleResponseExecutionConditionGroupArrayOutput
+	ToResponseRuleResponseExecutionConditionGroupArrayOutputWithContext(context.Context) ResponseRuleResponseExecutionConditionGroupArrayOutput
+}
+
+type ResponseRuleResponseExecutionConditionGroupArray []ResponseRuleResponseExecutionConditionGroupInput
+
+func (ResponseRuleResponseExecutionConditionGroupArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponseRuleResponseExecutionConditionGroup)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupArray) ToResponseRuleResponseExecutionConditionGroupArrayOutput() ResponseRuleResponseExecutionConditionGroupArrayOutput {
+	return i.ToResponseRuleResponseExecutionConditionGroupArrayOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupArray) ToResponseRuleResponseExecutionConditionGroupArrayOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseExecutionConditionGroupArrayOutput)
+}
+
+type ResponseRuleResponseExecutionConditionGroupOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseExecutionConditionGroupOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroup)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupOutput) ToResponseRuleResponseExecutionConditionGroupOutput() ResponseRuleResponseExecutionConditionGroupOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupOutput) ToResponseRuleResponseExecutionConditionGroupOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupOutput {
+	return o
+}
+
+// The conditions of the group. Configure at least one block, a non-empty `nestedGroups` value, or both.
+func (o ResponseRuleResponseExecutionConditionGroupOutput) Conditions() ResponseRuleResponseExecutionConditionGroupConditionArrayOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionConditionGroup) []ResponseRuleResponseExecutionConditionGroupCondition {
+		return v.Conditions
+	}).(ResponseRuleResponseExecutionConditionGroupConditionArrayOutput)
+}
+
+// The logical operator combining the conditions inside the group. Valid values: `AND` and `OR`. Defaults to `AND`.
+func (o ResponseRuleResponseExecutionConditionGroupOutput) Logic() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionConditionGroup) *string { return v.Logic }).(pulumi.StringPtrOutput)
+}
+
+// Additional condition groups nested inside this group, as a JSON array of group objects with the same `logic` and `conditions` shape. Use it for structures nested deeper than the two structured levels (`groups` and their `conditions`); the nested groups are appended to the group's `conditions` array after the simple conditions when the request is serialized. The provider keeps the configured JSON text in state and treats semantically equal JSON documents as unchanged, so any valid JSON formatting is accepted. Empty or whitespace-only values are invalid; omit the argument to remove nested groups.
+func (o ResponseRuleResponseExecutionConditionGroupOutput) NestedGroups() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionConditionGroup) *string { return v.NestedGroups }).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseExecutionConditionGroupArrayOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseExecutionConditionGroupArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponseRuleResponseExecutionConditionGroup)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupArrayOutput) ToResponseRuleResponseExecutionConditionGroupArrayOutput() ResponseRuleResponseExecutionConditionGroupArrayOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupArrayOutput) ToResponseRuleResponseExecutionConditionGroupArrayOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupArrayOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupArrayOutput) Index(i pulumi.IntInput) ResponseRuleResponseExecutionConditionGroupOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResponseRuleResponseExecutionConditionGroup {
+		return vs[0].([]ResponseRuleResponseExecutionConditionGroup)[vs[1].(int)]
+	}).(ResponseRuleResponseExecutionConditionGroupOutput)
+}
+
+type ResponseRuleResponseExecutionConditionGroupCondition struct {
+	// The field name checked by the condition, stored as `left.value`.
+	LeftValue string `pulumi:"leftValue"`
+	// The comparison operator, stored as `operator`.
+	Operator string `pulumi:"operator"`
+	// The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+	RightValue *string `pulumi:"rightValue"`
+}
+
+// ResponseRuleResponseExecutionConditionGroupConditionInput is an input type that accepts ResponseRuleResponseExecutionConditionGroupConditionArgs and ResponseRuleResponseExecutionConditionGroupConditionOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseExecutionConditionGroupConditionInput` via:
+//
+//	ResponseRuleResponseExecutionConditionGroupConditionArgs{...}
+type ResponseRuleResponseExecutionConditionGroupConditionInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseExecutionConditionGroupConditionOutput() ResponseRuleResponseExecutionConditionGroupConditionOutput
+	ToResponseRuleResponseExecutionConditionGroupConditionOutputWithContext(context.Context) ResponseRuleResponseExecutionConditionGroupConditionOutput
+}
+
+type ResponseRuleResponseExecutionConditionGroupConditionArgs struct {
+	// The field name checked by the condition, stored as `left.value`.
+	LeftValue pulumi.StringInput `pulumi:"leftValue"`
+	// The comparison operator, stored as `operator`.
+	Operator pulumi.StringInput `pulumi:"operator"`
+	// The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+	RightValue pulumi.StringPtrInput `pulumi:"rightValue"`
+}
+
+func (ResponseRuleResponseExecutionConditionGroupConditionArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroupCondition)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupConditionArgs) ToResponseRuleResponseExecutionConditionGroupConditionOutput() ResponseRuleResponseExecutionConditionGroupConditionOutput {
+	return i.ToResponseRuleResponseExecutionConditionGroupConditionOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupConditionArgs) ToResponseRuleResponseExecutionConditionGroupConditionOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupConditionOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseExecutionConditionGroupConditionOutput)
+}
+
+// ResponseRuleResponseExecutionConditionGroupConditionArrayInput is an input type that accepts ResponseRuleResponseExecutionConditionGroupConditionArray and ResponseRuleResponseExecutionConditionGroupConditionArrayOutput values.
+// You can construct a concrete instance of `ResponseRuleResponseExecutionConditionGroupConditionArrayInput` via:
+//
+//	ResponseRuleResponseExecutionConditionGroupConditionArray{ ResponseRuleResponseExecutionConditionGroupConditionArgs{...} }
+type ResponseRuleResponseExecutionConditionGroupConditionArrayInput interface {
+	pulumi.Input
+
+	ToResponseRuleResponseExecutionConditionGroupConditionArrayOutput() ResponseRuleResponseExecutionConditionGroupConditionArrayOutput
+	ToResponseRuleResponseExecutionConditionGroupConditionArrayOutputWithContext(context.Context) ResponseRuleResponseExecutionConditionGroupConditionArrayOutput
+}
+
+type ResponseRuleResponseExecutionConditionGroupConditionArray []ResponseRuleResponseExecutionConditionGroupConditionInput
+
+func (ResponseRuleResponseExecutionConditionGroupConditionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponseRuleResponseExecutionConditionGroupCondition)(nil)).Elem()
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupConditionArray) ToResponseRuleResponseExecutionConditionGroupConditionArrayOutput() ResponseRuleResponseExecutionConditionGroupConditionArrayOutput {
+	return i.ToResponseRuleResponseExecutionConditionGroupConditionArrayOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleResponseExecutionConditionGroupConditionArray) ToResponseRuleResponseExecutionConditionGroupConditionArrayOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupConditionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleResponseExecutionConditionGroupConditionArrayOutput)
+}
+
+type ResponseRuleResponseExecutionConditionGroupConditionOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseExecutionConditionGroupConditionOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroupCondition)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupConditionOutput) ToResponseRuleResponseExecutionConditionGroupConditionOutput() ResponseRuleResponseExecutionConditionGroupConditionOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupConditionOutput) ToResponseRuleResponseExecutionConditionGroupConditionOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupConditionOutput {
+	return o
+}
+
+// The field name checked by the condition, stored as `left.value`.
+func (o ResponseRuleResponseExecutionConditionGroupConditionOutput) LeftValue() pulumi.StringOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionConditionGroupCondition) string { return v.LeftValue }).(pulumi.StringOutput)
+}
+
+// The comparison operator, stored as `operator`.
+func (o ResponseRuleResponseExecutionConditionGroupConditionOutput) Operator() pulumi.StringOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionConditionGroupCondition) string { return v.Operator }).(pulumi.StringOutput)
+}
+
+// The comparison value, stored as `right.value`. Required unless the operator takes no right value (`isEmpty` and `notEmpty`); for those operators, omit this argument instead of configuring an empty string.
+func (o ResponseRuleResponseExecutionConditionGroupConditionOutput) RightValue() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleResponseExecutionConditionGroupCondition) *string { return v.RightValue }).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleResponseExecutionConditionGroupConditionArrayOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleResponseExecutionConditionGroupConditionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]ResponseRuleResponseExecutionConditionGroupCondition)(nil)).Elem()
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupConditionArrayOutput) ToResponseRuleResponseExecutionConditionGroupConditionArrayOutput() ResponseRuleResponseExecutionConditionGroupConditionArrayOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupConditionArrayOutput) ToResponseRuleResponseExecutionConditionGroupConditionArrayOutputWithContext(ctx context.Context) ResponseRuleResponseExecutionConditionGroupConditionArrayOutput {
+	return o
+}
+
+func (o ResponseRuleResponseExecutionConditionGroupConditionArrayOutput) Index(i pulumi.IntInput) ResponseRuleResponseExecutionConditionGroupConditionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) ResponseRuleResponseExecutionConditionGroupCondition {
+		return vs[0].([]ResponseRuleResponseExecutionConditionGroupCondition)[vs[1].(int)]
+	}).(ResponseRuleResponseExecutionConditionGroupConditionOutput)
+}
+
+type ResponseRuleTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// ResponseRuleTimeoutsInput is an input type that accepts ResponseRuleTimeoutsArgs and ResponseRuleTimeoutsOutput values.
+// You can construct a concrete instance of `ResponseRuleTimeoutsInput` via:
+//
+//	ResponseRuleTimeoutsArgs{...}
+type ResponseRuleTimeoutsInput interface {
+	pulumi.Input
+
+	ToResponseRuleTimeoutsOutput() ResponseRuleTimeoutsOutput
+	ToResponseRuleTimeoutsOutputWithContext(context.Context) ResponseRuleTimeoutsOutput
+}
+
+type ResponseRuleTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (ResponseRuleTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleTimeouts)(nil)).Elem()
+}
+
+func (i ResponseRuleTimeoutsArgs) ToResponseRuleTimeoutsOutput() ResponseRuleTimeoutsOutput {
+	return i.ToResponseRuleTimeoutsOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleTimeoutsArgs) ToResponseRuleTimeoutsOutputWithContext(ctx context.Context) ResponseRuleTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleTimeoutsOutput)
+}
+
+func (i ResponseRuleTimeoutsArgs) ToResponseRuleTimeoutsPtrOutput() ResponseRuleTimeoutsPtrOutput {
+	return i.ToResponseRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i ResponseRuleTimeoutsArgs) ToResponseRuleTimeoutsPtrOutputWithContext(ctx context.Context) ResponseRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleTimeoutsOutput).ToResponseRuleTimeoutsPtrOutputWithContext(ctx)
+}
+
+// ResponseRuleTimeoutsPtrInput is an input type that accepts ResponseRuleTimeoutsArgs, ResponseRuleTimeoutsPtr and ResponseRuleTimeoutsPtrOutput values.
+// You can construct a concrete instance of `ResponseRuleTimeoutsPtrInput` via:
+//
+//	        ResponseRuleTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type ResponseRuleTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToResponseRuleTimeoutsPtrOutput() ResponseRuleTimeoutsPtrOutput
+	ToResponseRuleTimeoutsPtrOutputWithContext(context.Context) ResponseRuleTimeoutsPtrOutput
+}
+
+type responseRuleTimeoutsPtrType ResponseRuleTimeoutsArgs
+
+func ResponseRuleTimeoutsPtr(v *ResponseRuleTimeoutsArgs) ResponseRuleTimeoutsPtrInput {
+	return (*responseRuleTimeoutsPtrType)(v)
+}
+
+func (*responseRuleTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResponseRuleTimeouts)(nil)).Elem()
+}
+
+func (i *responseRuleTimeoutsPtrType) ToResponseRuleTimeoutsPtrOutput() ResponseRuleTimeoutsPtrOutput {
+	return i.ToResponseRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *responseRuleTimeoutsPtrType) ToResponseRuleTimeoutsPtrOutputWithContext(ctx context.Context) ResponseRuleTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(ResponseRuleTimeoutsPtrOutput)
+}
+
+type ResponseRuleTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*ResponseRuleTimeouts)(nil)).Elem()
+}
+
+func (o ResponseRuleTimeoutsOutput) ToResponseRuleTimeoutsOutput() ResponseRuleTimeoutsOutput {
+	return o
+}
+
+func (o ResponseRuleTimeoutsOutput) ToResponseRuleTimeoutsOutputWithContext(ctx context.Context) ResponseRuleTimeoutsOutput {
+	return o
+}
+
+func (o ResponseRuleTimeoutsOutput) ToResponseRuleTimeoutsPtrOutput() ResponseRuleTimeoutsPtrOutput {
+	return o.ToResponseRuleTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o ResponseRuleTimeoutsOutput) ToResponseRuleTimeoutsPtrOutputWithContext(ctx context.Context) ResponseRuleTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v ResponseRuleTimeouts) *ResponseRuleTimeouts {
+		return &v
+	}).(ResponseRuleTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResponseRuleTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ResponseRuleTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResponseRuleTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v ResponseRuleTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type ResponseRuleTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (ResponseRuleTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**ResponseRuleTimeouts)(nil)).Elem()
+}
+
+func (o ResponseRuleTimeoutsPtrOutput) ToResponseRuleTimeoutsPtrOutput() ResponseRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o ResponseRuleTimeoutsPtrOutput) ToResponseRuleTimeoutsPtrOutputWithContext(ctx context.Context) ResponseRuleTimeoutsPtrOutput {
+	return o
+}
+
+func (o ResponseRuleTimeoutsPtrOutput) Elem() ResponseRuleTimeoutsOutput {
+	return o.ApplyT(func(v *ResponseRuleTimeouts) ResponseRuleTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret ResponseRuleTimeouts
+		return ret
+	}).(ResponseRuleTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResponseRuleTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResponseRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o ResponseRuleTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResponseRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o ResponseRuleTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *ResponseRuleTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
+}
+
 type SasTrailServiceTrail struct {
-	// Service tracking on status. The value is:
-	// - **on:** Open
-	// - **off:** off.
+	// (String) Service tracking on status. The value is:
 	Config *string `pulumi:"config"`
-	// The timestamp of the last service update. Unit: milliseconds.
+	// (Int) The timestamp of the last service update. Unit: milliseconds.
 	UpdateTime *int `pulumi:"updateTime"`
 }
 
@@ -1352,11 +4249,9 @@ type SasTrailServiceTrailInput interface {
 }
 
 type SasTrailServiceTrailArgs struct {
-	// Service tracking on status. The value is:
-	// - **on:** Open
-	// - **off:** off.
+	// (String) Service tracking on status. The value is:
 	Config pulumi.StringPtrInput `pulumi:"config"`
-	// The timestamp of the last service update. Unit: milliseconds.
+	// (Int) The timestamp of the last service update. Unit: milliseconds.
 	UpdateTime pulumi.IntPtrInput `pulumi:"updateTime"`
 }
 
@@ -1372,45 +4267,29 @@ func (i SasTrailServiceTrailArgs) ToSasTrailServiceTrailOutputWithContext(ctx co
 	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailOutput)
 }
 
-func (i SasTrailServiceTrailArgs) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
-	return i.ToSasTrailServiceTrailPtrOutputWithContext(context.Background())
-}
-
-func (i SasTrailServiceTrailArgs) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailOutput).ToSasTrailServiceTrailPtrOutputWithContext(ctx)
-}
-
-// SasTrailServiceTrailPtrInput is an input type that accepts SasTrailServiceTrailArgs, SasTrailServiceTrailPtr and SasTrailServiceTrailPtrOutput values.
-// You can construct a concrete instance of `SasTrailServiceTrailPtrInput` via:
+// SasTrailServiceTrailArrayInput is an input type that accepts SasTrailServiceTrailArray and SasTrailServiceTrailArrayOutput values.
+// You can construct a concrete instance of `SasTrailServiceTrailArrayInput` via:
 //
-//	        SasTrailServiceTrailArgs{...}
-//
-//	or:
-//
-//	        nil
-type SasTrailServiceTrailPtrInput interface {
+//	SasTrailServiceTrailArray{ SasTrailServiceTrailArgs{...} }
+type SasTrailServiceTrailArrayInput interface {
 	pulumi.Input
 
-	ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput
-	ToSasTrailServiceTrailPtrOutputWithContext(context.Context) SasTrailServiceTrailPtrOutput
+	ToSasTrailServiceTrailArrayOutput() SasTrailServiceTrailArrayOutput
+	ToSasTrailServiceTrailArrayOutputWithContext(context.Context) SasTrailServiceTrailArrayOutput
 }
 
-type sasTrailServiceTrailPtrType SasTrailServiceTrailArgs
+type SasTrailServiceTrailArray []SasTrailServiceTrailInput
 
-func SasTrailServiceTrailPtr(v *SasTrailServiceTrailArgs) SasTrailServiceTrailPtrInput {
-	return (*sasTrailServiceTrailPtrType)(v)
+func (SasTrailServiceTrailArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SasTrailServiceTrail)(nil)).Elem()
 }
 
-func (*sasTrailServiceTrailPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**SasTrailServiceTrail)(nil)).Elem()
+func (i SasTrailServiceTrailArray) ToSasTrailServiceTrailArrayOutput() SasTrailServiceTrailArrayOutput {
+	return i.ToSasTrailServiceTrailArrayOutputWithContext(context.Background())
 }
 
-func (i *sasTrailServiceTrailPtrType) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
-	return i.ToSasTrailServiceTrailPtrOutputWithContext(context.Background())
-}
-
-func (i *sasTrailServiceTrailPtrType) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailPtrOutput)
+func (i SasTrailServiceTrailArray) ToSasTrailServiceTrailArrayOutputWithContext(ctx context.Context) SasTrailServiceTrailArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(SasTrailServiceTrailArrayOutput)
 }
 
 type SasTrailServiceTrailOutput struct{ *pulumi.OutputState }
@@ -1427,90 +4306,52 @@ func (o SasTrailServiceTrailOutput) ToSasTrailServiceTrailOutputWithContext(ctx 
 	return o
 }
 
-func (o SasTrailServiceTrailOutput) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
-	return o.ToSasTrailServiceTrailPtrOutputWithContext(context.Background())
-}
-
-func (o SasTrailServiceTrailOutput) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v SasTrailServiceTrail) *SasTrailServiceTrail {
-		return &v
-	}).(SasTrailServiceTrailPtrOutput)
-}
-
-// Service tracking on status. The value is:
-// - **on:** Open
-// - **off:** off.
+// (String) Service tracking on status. The value is:
 func (o SasTrailServiceTrailOutput) Config() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v SasTrailServiceTrail) *string { return v.Config }).(pulumi.StringPtrOutput)
 }
 
-// The timestamp of the last service update. Unit: milliseconds.
+// (Int) The timestamp of the last service update. Unit: milliseconds.
 func (o SasTrailServiceTrailOutput) UpdateTime() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v SasTrailServiceTrail) *int { return v.UpdateTime }).(pulumi.IntPtrOutput)
 }
 
-type SasTrailServiceTrailPtrOutput struct{ *pulumi.OutputState }
+type SasTrailServiceTrailArrayOutput struct{ *pulumi.OutputState }
 
-func (SasTrailServiceTrailPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**SasTrailServiceTrail)(nil)).Elem()
+func (SasTrailServiceTrailArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]SasTrailServiceTrail)(nil)).Elem()
 }
 
-func (o SasTrailServiceTrailPtrOutput) ToSasTrailServiceTrailPtrOutput() SasTrailServiceTrailPtrOutput {
+func (o SasTrailServiceTrailArrayOutput) ToSasTrailServiceTrailArrayOutput() SasTrailServiceTrailArrayOutput {
 	return o
 }
 
-func (o SasTrailServiceTrailPtrOutput) ToSasTrailServiceTrailPtrOutputWithContext(ctx context.Context) SasTrailServiceTrailPtrOutput {
+func (o SasTrailServiceTrailArrayOutput) ToSasTrailServiceTrailArrayOutputWithContext(ctx context.Context) SasTrailServiceTrailArrayOutput {
 	return o
 }
 
-func (o SasTrailServiceTrailPtrOutput) Elem() SasTrailServiceTrailOutput {
-	return o.ApplyT(func(v *SasTrailServiceTrail) SasTrailServiceTrail {
-		if v != nil {
-			return *v
-		}
-		var ret SasTrailServiceTrail
-		return ret
+func (o SasTrailServiceTrailArrayOutput) Index(i pulumi.IntInput) SasTrailServiceTrailOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) SasTrailServiceTrail {
+		return vs[0].([]SasTrailServiceTrail)[vs[1].(int)]
 	}).(SasTrailServiceTrailOutput)
 }
 
-// Service tracking on status. The value is:
-// - **on:** Open
-// - **off:** off.
-func (o SasTrailServiceTrailPtrOutput) Config() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *SasTrailServiceTrail) *string {
-		if v == nil {
-			return nil
-		}
-		return v.Config
-	}).(pulumi.StringPtrOutput)
-}
-
-// The timestamp of the last service update. Unit: milliseconds.
-func (o SasTrailServiceTrailPtrOutput) UpdateTime() pulumi.IntPtrOutput {
-	return o.ApplyT(func(v *SasTrailServiceTrail) *int {
-		if v == nil {
-			return nil
-		}
-		return v.UpdateTime
-	}).(pulumi.IntPtrOutput)
-}
-
 type GetAntiBruteForceRulesRule struct {
-	// The ID of the defense rule.
+	// (String) The ID of the defense rule.
 	AntiBruteForceRuleId string `pulumi:"antiBruteForceRuleId"`
-	// The name of the defense rule.
+	// (String) The name of the defense rule.
 	AntiBruteForceRuleName string `pulumi:"antiBruteForceRuleName"`
-	// Specifies whether to set the defense rule as the default rule.
+	// (Bool) Specifies whether to set the defense rule as the default rule.
 	DefaultRule bool `pulumi:"defaultRule"`
-	// The threshold for the number of failed user logins when the brute-force defense rule takes effect.
+	// (Int) The threshold for the number of failed user logins when the brute-force defense rule takes effect.
 	FailCount int `pulumi:"failCount"`
-	// The period of time during which logons from an account are not allowed. Unit: minutes.
+	// (Int) The period of time during which logons from an account are not allowed. Unit: minutes.
 	ForbiddenTime int `pulumi:"forbiddenTime"`
-	// The ID of the defense rule.
+	// (String) The ID of the defense rule.
 	Id string `pulumi:"id"`
-	// The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
+	// (Int) The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
 	Span int `pulumi:"span"`
-	// An array consisting of the UUIDs of servers to which the defense rule is applied.
+	// (List) An array consisting of the UUIDs of servers to which the defense rule is applied.
 	UuidLists []string `pulumi:"uuidLists"`
 }
 
@@ -1526,21 +4367,21 @@ type GetAntiBruteForceRulesRuleInput interface {
 }
 
 type GetAntiBruteForceRulesRuleArgs struct {
-	// The ID of the defense rule.
+	// (String) The ID of the defense rule.
 	AntiBruteForceRuleId pulumi.StringInput `pulumi:"antiBruteForceRuleId"`
-	// The name of the defense rule.
+	// (String) The name of the defense rule.
 	AntiBruteForceRuleName pulumi.StringInput `pulumi:"antiBruteForceRuleName"`
-	// Specifies whether to set the defense rule as the default rule.
+	// (Bool) Specifies whether to set the defense rule as the default rule.
 	DefaultRule pulumi.BoolInput `pulumi:"defaultRule"`
-	// The threshold for the number of failed user logins when the brute-force defense rule takes effect.
+	// (Int) The threshold for the number of failed user logins when the brute-force defense rule takes effect.
 	FailCount pulumi.IntInput `pulumi:"failCount"`
-	// The period of time during which logons from an account are not allowed. Unit: minutes.
+	// (Int) The period of time during which logons from an account are not allowed. Unit: minutes.
 	ForbiddenTime pulumi.IntInput `pulumi:"forbiddenTime"`
-	// The ID of the defense rule.
+	// (String) The ID of the defense rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
+	// (Int) The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
 	Span pulumi.IntInput `pulumi:"span"`
-	// An array consisting of the UUIDs of servers to which the defense rule is applied.
+	// (List) An array consisting of the UUIDs of servers to which the defense rule is applied.
 	UuidLists pulumi.StringArrayInput `pulumi:"uuidLists"`
 }
 
@@ -1595,42 +4436,42 @@ func (o GetAntiBruteForceRulesRuleOutput) ToGetAntiBruteForceRulesRuleOutputWith
 	return o
 }
 
-// The ID of the defense rule.
+// (String) The ID of the defense rule.
 func (o GetAntiBruteForceRulesRuleOutput) AntiBruteForceRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) string { return v.AntiBruteForceRuleId }).(pulumi.StringOutput)
 }
 
-// The name of the defense rule.
+// (String) The name of the defense rule.
 func (o GetAntiBruteForceRulesRuleOutput) AntiBruteForceRuleName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) string { return v.AntiBruteForceRuleName }).(pulumi.StringOutput)
 }
 
-// Specifies whether to set the defense rule as the default rule.
+// (Bool) Specifies whether to set the defense rule as the default rule.
 func (o GetAntiBruteForceRulesRuleOutput) DefaultRule() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) bool { return v.DefaultRule }).(pulumi.BoolOutput)
 }
 
-// The threshold for the number of failed user logins when the brute-force defense rule takes effect.
+// (Int) The threshold for the number of failed user logins when the brute-force defense rule takes effect.
 func (o GetAntiBruteForceRulesRuleOutput) FailCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) int { return v.FailCount }).(pulumi.IntOutput)
 }
 
-// The period of time during which logons from an account are not allowed. Unit: minutes.
+// (Int) The period of time during which logons from an account are not allowed. Unit: minutes.
 func (o GetAntiBruteForceRulesRuleOutput) ForbiddenTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) int { return v.ForbiddenTime }).(pulumi.IntOutput)
 }
 
-// The ID of the defense rule.
+// (String) The ID of the defense rule.
 func (o GetAntiBruteForceRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
+// (Int) The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
 func (o GetAntiBruteForceRulesRuleOutput) Span() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) int { return v.Span }).(pulumi.IntOutput)
 }
 
-// An array consisting of the UUIDs of servers to which the defense rule is applied.
+// (List) An array consisting of the UUIDs of servers to which the defense rule is applied.
 func (o GetAntiBruteForceRulesRuleOutput) UuidLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesRule) []string { return v.UuidLists }).(pulumi.StringArrayOutput)
 }
@@ -1656,29 +4497,29 @@ func (o GetAntiBruteForceRulesRuleArrayOutput) Index(i pulumi.IntInput) GetAntiB
 }
 
 type GetAssetsAsset struct {
-	// The ID of the cluster.
+	// (String) The ID of the cluster.
 	ClusterId string `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName string `pulumi:"clusterName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// The UUID of the asset.
+	// (String) The UUID of the asset.
 	Id string `pulumi:"id"`
-	// The ID of the asset.
+	// (String) The ID of the asset.
 	InstanceId string `pulumi:"instanceId"`
-	// The name of the asset.
+	// (String) The name of the asset.
 	InstanceName string `pulumi:"instanceName"`
-	// The public IP address of the asset.
+	// (String) The public IP address of the asset.
 	InternetIp string `pulumi:"internetIp"`
-	// The private IP address of the asset.
+	// (String) The private IP address of the asset.
 	IntranetIp string `pulumi:"intranetIp"`
-	// The status of the asset. Valid values:
+	// (String) The status of the asset. Valid values:
 	// - **Running**: running
 	// - **notRunning**: stopped
 	Status string `pulumi:"status"`
-	// The UUID of the asset. Same as `id`.
+	// (String) The UUID of the asset. Same as `id`.
 	Uuid string `pulumi:"uuid"`
-	// The ID of the VPC to which the asset belongs.
+	// (String) The ID of the VPC to which the asset belongs.
 	VpcInstanceId string `pulumi:"vpcInstanceId"`
 }
 
@@ -1694,29 +4535,29 @@ type GetAssetsAssetInput interface {
 }
 
 type GetAssetsAssetArgs struct {
-	// The ID of the cluster.
+	// (String) The ID of the cluster.
 	ClusterId pulumi.StringInput `pulumi:"clusterId"`
-	// The name of the cluster.
+	// (String) The name of the cluster.
 	ClusterName pulumi.StringInput `pulumi:"clusterName"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The UUID of the asset.
+	// (String) The UUID of the asset.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the asset.
+	// (String) The ID of the asset.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The name of the asset.
+	// (String) The name of the asset.
 	InstanceName pulumi.StringInput `pulumi:"instanceName"`
-	// The public IP address of the asset.
+	// (String) The public IP address of the asset.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
-	// The private IP address of the asset.
+	// (String) The private IP address of the asset.
 	IntranetIp pulumi.StringInput `pulumi:"intranetIp"`
-	// The status of the asset. Valid values:
+	// (String) The status of the asset. Valid values:
 	// - **Running**: running
 	// - **notRunning**: stopped
 	Status pulumi.StringInput `pulumi:"status"`
-	// The UUID of the asset. Same as `id`.
+	// (String) The UUID of the asset. Same as `id`.
 	Uuid pulumi.StringInput `pulumi:"uuid"`
-	// The ID of the VPC to which the asset belongs.
+	// (String) The ID of the VPC to which the asset belongs.
 	VpcInstanceId pulumi.StringInput `pulumi:"vpcInstanceId"`
 }
 
@@ -1771,59 +4612,59 @@ func (o GetAssetsAssetOutput) ToGetAssetsAssetOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The ID of the cluster.
+// (String) The ID of the cluster.
 func (o GetAssetsAssetOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// The name of the cluster.
+// (String) The name of the cluster.
 func (o GetAssetsAssetOutput) ClusterName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.ClusterName }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetAssetsAssetOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The UUID of the asset.
+// (String) The UUID of the asset.
 func (o GetAssetsAssetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the asset.
+// (String) The ID of the asset.
 func (o GetAssetsAssetOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The name of the asset.
+// (String) The name of the asset.
 func (o GetAssetsAssetOutput) InstanceName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.InstanceName }).(pulumi.StringOutput)
 }
 
-// The public IP address of the asset.
+// (String) The public IP address of the asset.
 func (o GetAssetsAssetOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The private IP address of the asset.
+// (String) The private IP address of the asset.
 func (o GetAssetsAssetOutput) IntranetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.IntranetIp }).(pulumi.StringOutput)
 }
 
-// The status of the asset. Valid values:
+// (String) The status of the asset. Valid values:
 // - **Running**: running
 // - **notRunning**: stopped
 func (o GetAssetsAssetOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The UUID of the asset. Same as `id`.
+// (String) The UUID of the asset. Same as `id`.
 func (o GetAssetsAssetOutput) Uuid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.Uuid }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC to which the asset belongs.
+// (String) The ID of the VPC to which the asset belongs.
 func (o GetAssetsAssetOutput) VpcInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAssetsAsset) string { return v.VpcInstanceId }).(pulumi.StringOutput)
 }
@@ -1849,21 +4690,21 @@ func (o GetAssetsAssetArrayOutput) Index(i pulumi.IntInput) GetAssetsAssetOutput
 }
 
 type GetAttackPathWhitelistsWhitelist struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of attack path cloud product assets.
+	// The list of attack path cloud product assets.
 	AttackPathAssetLists []GetAttackPathWhitelistsWhitelistAttackPathAssetList `pulumi:"attackPathAssetLists"`
-	// The ID of the attack path whitelist.
+	// (String) The ID of the attack path whitelist.
 	AttackPathWhitelistId string `pulumi:"attackPathWhitelistId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The path name of the whitelist.
+	// (String) The path name of the whitelist.
 	PathName string `pulumi:"pathName"`
 	// The path type of the whitelist. You can call [ListAvailableAttackPath](https://next.api.alibabacloud.com/document/Sas/2018-12-03/ListAvailableAttackPath) to query the available path types.
 	PathType string `pulumi:"pathType"`
-	// The remarks of the whitelist.
+	// (String) The remarks of the whitelist.
 	Remark string `pulumi:"remark"`
 	// The name of the whitelist.
 	WhitelistName string `pulumi:"whitelistName"`
-	// The type of the whitelist.
+	// (String) The type of the whitelist.
 	WhitelistType string `pulumi:"whitelistType"`
 }
 
@@ -1879,21 +4720,21 @@ type GetAttackPathWhitelistsWhitelistInput interface {
 }
 
 type GetAttackPathWhitelistsWhitelistArgs struct {
-	// **NOTE:** This field is only available when `enableDetails` is `true`. The list of attack path cloud product assets.
+	// The list of attack path cloud product assets.
 	AttackPathAssetLists GetAttackPathWhitelistsWhitelistAttackPathAssetListArrayInput `pulumi:"attackPathAssetLists"`
-	// The ID of the attack path whitelist.
+	// (String) The ID of the attack path whitelist.
 	AttackPathWhitelistId pulumi.StringInput `pulumi:"attackPathWhitelistId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The path name of the whitelist.
+	// (String) The path name of the whitelist.
 	PathName pulumi.StringInput `pulumi:"pathName"`
 	// The path type of the whitelist. You can call [ListAvailableAttackPath](https://next.api.alibabacloud.com/document/Sas/2018-12-03/ListAvailableAttackPath) to query the available path types.
 	PathType pulumi.StringInput `pulumi:"pathType"`
-	// The remarks of the whitelist.
+	// (String) The remarks of the whitelist.
 	Remark pulumi.StringInput `pulumi:"remark"`
 	// The name of the whitelist.
 	WhitelistName pulumi.StringInput `pulumi:"whitelistName"`
-	// The type of the whitelist.
+	// (String) The type of the whitelist.
 	WhitelistType pulumi.StringInput `pulumi:"whitelistType"`
 }
 
@@ -1948,24 +4789,24 @@ func (o GetAttackPathWhitelistsWhitelistOutput) ToGetAttackPathWhitelistsWhiteli
 	return o
 }
 
-// **NOTE:** This field is only available when `enableDetails` is `true`. The list of attack path cloud product assets.
+// The list of attack path cloud product assets.
 func (o GetAttackPathWhitelistsWhitelistOutput) AttackPathAssetLists() GetAttackPathWhitelistsWhitelistAttackPathAssetListArrayOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) []GetAttackPathWhitelistsWhitelistAttackPathAssetList {
 		return v.AttackPathAssetLists
 	}).(GetAttackPathWhitelistsWhitelistAttackPathAssetListArrayOutput)
 }
 
-// The ID of the attack path whitelist.
+// (String) The ID of the attack path whitelist.
 func (o GetAttackPathWhitelistsWhitelistOutput) AttackPathWhitelistId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) string { return v.AttackPathWhitelistId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetAttackPathWhitelistsWhitelistOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The path name of the whitelist.
+// (String) The path name of the whitelist.
 func (o GetAttackPathWhitelistsWhitelistOutput) PathName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) string { return v.PathName }).(pulumi.StringOutput)
 }
@@ -1975,7 +4816,7 @@ func (o GetAttackPathWhitelistsWhitelistOutput) PathType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) string { return v.PathType }).(pulumi.StringOutput)
 }
 
-// The remarks of the whitelist.
+// (String) The remarks of the whitelist.
 func (o GetAttackPathWhitelistsWhitelistOutput) Remark() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) string { return v.Remark }).(pulumi.StringOutput)
 }
@@ -1985,7 +4826,7 @@ func (o GetAttackPathWhitelistsWhitelistOutput) WhitelistName() pulumi.StringOut
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) string { return v.WhitelistName }).(pulumi.StringOutput)
 }
 
-// The type of the whitelist.
+// (String) The type of the whitelist.
 func (o GetAttackPathWhitelistsWhitelistOutput) WhitelistType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelist) string { return v.WhitelistType }).(pulumi.StringOutput)
 }
@@ -2011,17 +4852,17 @@ func (o GetAttackPathWhitelistsWhitelistArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetAttackPathWhitelistsWhitelistAttackPathAssetList struct {
-	// The subtype of the cloud product asset.
+	// (Int) The subtype of the cloud product asset.
 	AssetSubType int `pulumi:"assetSubType"`
-	// The type of the cloud product asset.
+	// (Int) The type of the cloud product asset.
 	AssetType int `pulumi:"assetType"`
-	// The instance ID of the cloud product asset.
+	// (String) The instance ID of the cloud product asset.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the whitelist node.
+	// (String) The type of the whitelist node.
 	NodeType string `pulumi:"nodeType"`
-	// The region ID of the cloud product asset instance.
+	// (String) The region ID of the cloud product asset instance.
 	RegionId string `pulumi:"regionId"`
-	// The vendor of the cloud product asset.
+	// (Int) The vendor of the cloud product asset.
 	Vendor int `pulumi:"vendor"`
 }
 
@@ -2037,17 +4878,17 @@ type GetAttackPathWhitelistsWhitelistAttackPathAssetListInput interface {
 }
 
 type GetAttackPathWhitelistsWhitelistAttackPathAssetListArgs struct {
-	// The subtype of the cloud product asset.
+	// (Int) The subtype of the cloud product asset.
 	AssetSubType pulumi.IntInput `pulumi:"assetSubType"`
-	// The type of the cloud product asset.
+	// (Int) The type of the cloud product asset.
 	AssetType pulumi.IntInput `pulumi:"assetType"`
-	// The instance ID of the cloud product asset.
+	// (String) The instance ID of the cloud product asset.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The type of the whitelist node.
+	// (String) The type of the whitelist node.
 	NodeType pulumi.StringInput `pulumi:"nodeType"`
-	// The region ID of the cloud product asset instance.
+	// (String) The region ID of the cloud product asset instance.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The vendor of the cloud product asset.
+	// (Int) The vendor of the cloud product asset.
 	Vendor pulumi.IntInput `pulumi:"vendor"`
 }
 
@@ -2102,32 +4943,32 @@ func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListOutput) ToGetAttackPa
 	return o
 }
 
-// The subtype of the cloud product asset.
+// (Int) The subtype of the cloud product asset.
 func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListOutput) AssetSubType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelistAttackPathAssetList) int { return v.AssetSubType }).(pulumi.IntOutput)
 }
 
-// The type of the cloud product asset.
+// (Int) The type of the cloud product asset.
 func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListOutput) AssetType() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelistAttackPathAssetList) int { return v.AssetType }).(pulumi.IntOutput)
 }
 
-// The instance ID of the cloud product asset.
+// (String) The instance ID of the cloud product asset.
 func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelistAttackPathAssetList) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the whitelist node.
+// (String) The type of the whitelist node.
 func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListOutput) NodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelistAttackPathAssetList) string { return v.NodeType }).(pulumi.StringOutput)
 }
 
-// The region ID of the cloud product asset instance.
+// (String) The region ID of the cloud product asset instance.
 func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelistAttackPathAssetList) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The vendor of the cloud product asset.
+// (Int) The vendor of the cloud product asset.
 func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListOutput) Vendor() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAttackPathWhitelistsWhitelistAttackPathAssetList) int { return v.Vendor }).(pulumi.IntOutput)
 }
@@ -2153,21 +4994,21 @@ func (o GetAttackPathWhitelistsWhitelistAttackPathAssetListArrayOutput) Index(i 
 }
 
 type GetBackupPoliciesPolicy struct {
-	// The ID of the anti-ransomware policy.
+	// (Int) The ID of the anti-ransomware policy.
 	BackupPolicyId int `pulumi:"backupPolicyId"`
-	// The name of the anti-ransomware policy.
+	// (String) The name of the anti-ransomware policy.
 	BackupPolicyName string `pulumi:"backupPolicyName"`
-	// The ID of the anti-ransomware policy.
+	// (Int) The ID of the anti-ransomware policy.
 	Id int `pulumi:"id"`
-	// The configurations of the anti-ransomware policy.
+	// (String) The configurations of the anti-ransomware policy.
 	Policy string `pulumi:"policy"`
-	// The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+	// (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
 	PolicyRegionId string `pulumi:"policyRegionId"`
-	// The version of the anti-ransomware policy.
+	// (String) The version of the anti-ransomware policy.
 	PolicyVersion string `pulumi:"policyVersion"`
-	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
 	Status string `pulumi:"status"`
-	// The UUIDs of the servers to which the anti-ransomware policy is applied.
+	// (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
 	UuidLists []string `pulumi:"uuidLists"`
 }
 
@@ -2183,21 +5024,21 @@ type GetBackupPoliciesPolicyInput interface {
 }
 
 type GetBackupPoliciesPolicyArgs struct {
-	// The ID of the anti-ransomware policy.
+	// (Int) The ID of the anti-ransomware policy.
 	BackupPolicyId pulumi.IntInput `pulumi:"backupPolicyId"`
-	// The name of the anti-ransomware policy.
+	// (String) The name of the anti-ransomware policy.
 	BackupPolicyName pulumi.StringInput `pulumi:"backupPolicyName"`
-	// The ID of the anti-ransomware policy.
+	// (Int) The ID of the anti-ransomware policy.
 	Id pulumi.IntInput `pulumi:"id"`
-	// The configurations of the anti-ransomware policy.
+	// (String) The configurations of the anti-ransomware policy.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+	// (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
 	PolicyRegionId pulumi.StringInput `pulumi:"policyRegionId"`
-	// The version of the anti-ransomware policy.
+	// (String) The version of the anti-ransomware policy.
 	PolicyVersion pulumi.StringInput `pulumi:"policyVersion"`
-	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+	// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The UUIDs of the servers to which the anti-ransomware policy is applied.
+	// (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
 	UuidLists pulumi.StringArrayInput `pulumi:"uuidLists"`
 }
 
@@ -2252,42 +5093,42 @@ func (o GetBackupPoliciesPolicyOutput) ToGetBackupPoliciesPolicyOutputWithContex
 	return o
 }
 
-// The ID of the anti-ransomware policy.
+// (Int) The ID of the anti-ransomware policy.
 func (o GetBackupPoliciesPolicyOutput) BackupPolicyId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) int { return v.BackupPolicyId }).(pulumi.IntOutput)
 }
 
-// The name of the anti-ransomware policy.
+// (String) The name of the anti-ransomware policy.
 func (o GetBackupPoliciesPolicyOutput) BackupPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.BackupPolicyName }).(pulumi.StringOutput)
 }
 
-// The ID of the anti-ransomware policy.
+// (Int) The ID of the anti-ransomware policy.
 func (o GetBackupPoliciesPolicyOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The configurations of the anti-ransomware policy.
+// (String) The configurations of the anti-ransomware policy.
 func (o GetBackupPoliciesPolicyOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
+// (String) The ID of the region that you specified for data backup when you installed the anti-ransomware agent for the server not deployed on Alibaba Cloud.
 func (o GetBackupPoliciesPolicyOutput) PolicyRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.PolicyRegionId }).(pulumi.StringOutput)
 }
 
-// The version of the anti-ransomware policy.
+// (String) The version of the anti-ransomware policy.
 func (o GetBackupPoliciesPolicyOutput) PolicyVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.PolicyVersion }).(pulumi.StringOutput)
 }
 
-// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`.
+// The status of the anti-ransomware policy. Valid Value: `enabled`, `disabled`, `closed`. Valid values: `enabled`, `disabled`, `closed`.
 func (o GetBackupPoliciesPolicyOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The UUIDs of the servers to which the anti-ransomware policy is applied.
+// (List) The UUIDs of the servers to which the anti-ransomware policy is applied.
 func (o GetBackupPoliciesPolicyOutput) UuidLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetBackupPoliciesPolicy) []string { return v.UuidLists }).(pulumi.StringArrayOutput)
 }
@@ -2313,27 +5154,29 @@ func (o GetBackupPoliciesPolicyArrayOutput) Index(i pulumi.IntInput) GetBackupPo
 }
 
 type GetBaselineStrategiesStrategy struct {
-	// The ID of the baseline check policy.
+	// (String) The ID of the baseline check policy.
 	BaselineStrategyId string `pulumi:"baselineStrategyId"`
-	// Policy name.
+	// (String) Policy name.
 	BaselineStrategyName string `pulumi:"baselineStrategyName"`
 	// The type of policy. Value:-**common**: standard policy-**custom**: custom policy
 	CustomType string `pulumi:"customType"`
-	// The detection period of the policy.
+	// (Int) The detection period of the policy.
 	CycleDays int `pulumi:"cycleDays"`
-	// The detection period of the policy. Value:
+	// (Int) The detection period of the policy. Value:
 	// * **0**: 0:00~06:00
 	// * **6**: 6:00~12:00
 	// * *12**: 12:00~18:00
 	// * **18**: 18:00~24:00
 	CycleStartTime int `pulumi:"cycleStartTime"`
-	// The baseline check policy execution end time.
+	// (String) The baseline check policy execution end time.
 	EndTime string `pulumi:"endTime"`
-	// The ID of the baseline check policy.
-	Id              string `pulumi:"id"`
+	// (String) The ID of the baseline check policy.
+	Id string `pulumi:"id"`
+	// (String) The risk sub type name of the baseline check policy.
 	RiskSubTypeName string `pulumi:"riskSubTypeName"`
-	// The baseline check policy start time.
-	StartTime  string `pulumi:"startTime"`
+	// (String) The baseline check policy start time.
+	StartTime string `pulumi:"startTime"`
+	// (String) The target type of the baseline check policy.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -2349,27 +5192,29 @@ type GetBaselineStrategiesStrategyInput interface {
 }
 
 type GetBaselineStrategiesStrategyArgs struct {
-	// The ID of the baseline check policy.
+	// (String) The ID of the baseline check policy.
 	BaselineStrategyId pulumi.StringInput `pulumi:"baselineStrategyId"`
-	// Policy name.
+	// (String) Policy name.
 	BaselineStrategyName pulumi.StringInput `pulumi:"baselineStrategyName"`
 	// The type of policy. Value:-**common**: standard policy-**custom**: custom policy
 	CustomType pulumi.StringInput `pulumi:"customType"`
-	// The detection period of the policy.
+	// (Int) The detection period of the policy.
 	CycleDays pulumi.IntInput `pulumi:"cycleDays"`
-	// The detection period of the policy. Value:
+	// (Int) The detection period of the policy. Value:
 	// * **0**: 0:00~06:00
 	// * **6**: 6:00~12:00
 	// * *12**: 12:00~18:00
 	// * **18**: 18:00~24:00
 	CycleStartTime pulumi.IntInput `pulumi:"cycleStartTime"`
-	// The baseline check policy execution end time.
+	// (String) The baseline check policy execution end time.
 	EndTime pulumi.StringInput `pulumi:"endTime"`
-	// The ID of the baseline check policy.
-	Id              pulumi.StringInput `pulumi:"id"`
+	// (String) The ID of the baseline check policy.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The risk sub type name of the baseline check policy.
 	RiskSubTypeName pulumi.StringInput `pulumi:"riskSubTypeName"`
-	// The baseline check policy start time.
-	StartTime  pulumi.StringInput `pulumi:"startTime"`
+	// (String) The baseline check policy start time.
+	StartTime pulumi.StringInput `pulumi:"startTime"`
+	// (String) The target type of the baseline check policy.
 	TargetType pulumi.StringInput `pulumi:"targetType"`
 }
 
@@ -2424,12 +5269,12 @@ func (o GetBaselineStrategiesStrategyOutput) ToGetBaselineStrategiesStrategyOutp
 	return o
 }
 
-// The ID of the baseline check policy.
+// (String) The ID of the baseline check policy.
 func (o GetBaselineStrategiesStrategyOutput) BaselineStrategyId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.BaselineStrategyId }).(pulumi.StringOutput)
 }
 
-// Policy name.
+// (String) Policy name.
 func (o GetBaselineStrategiesStrategyOutput) BaselineStrategyName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.BaselineStrategyName }).(pulumi.StringOutput)
 }
@@ -2439,12 +5284,12 @@ func (o GetBaselineStrategiesStrategyOutput) CustomType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.CustomType }).(pulumi.StringOutput)
 }
 
-// The detection period of the policy.
+// (Int) The detection period of the policy.
 func (o GetBaselineStrategiesStrategyOutput) CycleDays() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) int { return v.CycleDays }).(pulumi.IntOutput)
 }
 
-// The detection period of the policy. Value:
+// (Int) The detection period of the policy. Value:
 // * **0**: 0:00~06:00
 // * **6**: 6:00~12:00
 // * *12**: 12:00~18:00
@@ -2453,25 +5298,27 @@ func (o GetBaselineStrategiesStrategyOutput) CycleStartTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) int { return v.CycleStartTime }).(pulumi.IntOutput)
 }
 
-// The baseline check policy execution end time.
+// (String) The baseline check policy execution end time.
 func (o GetBaselineStrategiesStrategyOutput) EndTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.EndTime }).(pulumi.StringOutput)
 }
 
-// The ID of the baseline check policy.
+// (String) The ID of the baseline check policy.
 func (o GetBaselineStrategiesStrategyOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (String) The risk sub type name of the baseline check policy.
 func (o GetBaselineStrategiesStrategyOutput) RiskSubTypeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.RiskSubTypeName }).(pulumi.StringOutput)
 }
 
-// The baseline check policy start time.
+// (String) The baseline check policy start time.
 func (o GetBaselineStrategiesStrategyOutput) StartTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.StartTime }).(pulumi.StringOutput)
 }
 
+// (String) The target type of the baseline check policy.
 func (o GetBaselineStrategiesStrategyOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBaselineStrategiesStrategy) string { return v.TargetType }).(pulumi.StringOutput)
 }
@@ -2497,54 +5344,54 @@ func (o GetBaselineStrategiesStrategyArrayOutput) Index(i pulumi.IntInput) GetBa
 }
 
 type GetCheckItemConfigsConfig struct {
-	// The ID of the check item.
+	// (Int) The ID of the check item.
 	CheckId int `pulumi:"checkId"`
-	// The name of the check item.
+	// (String) The name of the check item.
 	CheckShowName string `pulumi:"checkShowName"`
-	// The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+	// (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
 	CheckType string `pulumi:"checkType"`
 	// The custom configuration items of the check item.
 	CustomConfigs []GetCheckItemConfigsConfigCustomConfig `pulumi:"customConfigs"`
 	// The description of the check item.
-	Description GetCheckItemConfigsConfigDescription `pulumi:"description"`
-	// The estimated quota that will be consumed by this check item.
+	Descriptions []GetCheckItemConfigsConfigDescription `pulumi:"descriptions"`
+	// (Int) The estimated quota that will be consumed by this check item.
 	EstimatedCount int `pulumi:"estimatedCount"`
-	// The asset subtype of the cloud service. Valid values depend on `instanceType`:
-	// * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-	// * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-	// * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-	// * `WAF`: `DOMAIN`.
-	// * Other values: `INSTANCE`.
+	// (String) The asset subtype of the cloud service. Valid values depend on `instanceType`:
+	// - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+	// - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+	// - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+	// - `WAF`: `DOMAIN`.
+	// - Other values: `INSTANCE`.
 	InstanceSubType string `pulumi:"instanceSubType"`
-	// The asset type of the cloud service. Valid values:
-	// * `ECS`: Elastic Compute Service.
-	// * `SLB`: Server Load Balancer.
-	// * `RDS`: ApsaraDB RDS.
-	// * `MONGODB`: ApsaraDB for MongoDB.
-	// * `KVSTORE`: ApsaraDB for Redis.
-	// * `ACR`: Container Registry.
-	// * `CSK`: Container Service for Kubernetes.
-	// * `VPC`: Virtual Private Cloud.
-	// * `ACTIONTRAIL`: ActionTrail.
-	// * `CDN`: Alibaba Cloud CDN.
-	// * `CAS`: Certificate Management Service.
-	// * `RDC`: Apsara DevOps.
-	// * `RAM`: Resource Access Management.
-	// * `DDOS`: Anti-DDoS.
-	// * `WAF`: Web Application Firewall.
-	// * `OSS`: Object Storage Service.
-	// * `POLARDB`: PolarDB.
-	// * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-	// * `MSE`: Microservices Engine.
-	// * `NAS`: File Storage NAS.
-	// * `SDDP`: Sensitive Data Discovery and Protection.
-	// * `EIP`: Elastic IP Address.
+	// (String) The asset type of the cloud service. Valid values:
+	// - `ECS`: Elastic Compute Service.
+	// - `SLB`: Server Load Balancer.
+	// - `RDS`: ApsaraDB RDS.
+	// - `MONGODB`: ApsaraDB for MongoDB.
+	// - `KVSTORE`: ApsaraDB for Redis.
+	// - `ACR`: Container Registry.
+	// - `CSK`: Container Service for Kubernetes.
+	// - `VPC`: Virtual Private Cloud.
+	// - `ACTIONTRAIL`: ActionTrail.
+	// - `CDN`: Alibaba Cloud CDN.
+	// - `CAS`: Certificate Management Service.
+	// - `RDC`: Apsara DevOps.
+	// - `RAM`: Resource Access Management.
+	// - `DDOS`: Anti-DDoS.
+	// - `WAF`: Web Application Firewall.
+	// - `OSS`: Object Storage Service.
+	// - `POLARDB`: PolarDB.
+	// - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+	// - `MSE`: Microservices Engine.
+	// - `NAS`: File Storage NAS.
+	// - `SDDP`: Sensitive Data Discovery and Protection.
+	// - `EIP`: Elastic IP Address.
 	InstanceType string `pulumi:"instanceType"`
-	// The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+	// (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
 	RiskLevel string `pulumi:"riskLevel"`
-	// The IDs of the sections associated with the check items.
+	// (List) The IDs of the sections associated with the check items.
 	SectionIds []int `pulumi:"sectionIds"`
-	// The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+	// (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
 	Vendor string `pulumi:"vendor"`
 }
 
@@ -2560,54 +5407,54 @@ type GetCheckItemConfigsConfigInput interface {
 }
 
 type GetCheckItemConfigsConfigArgs struct {
-	// The ID of the check item.
+	// (Int) The ID of the check item.
 	CheckId pulumi.IntInput `pulumi:"checkId"`
-	// The name of the check item.
+	// (String) The name of the check item.
 	CheckShowName pulumi.StringInput `pulumi:"checkShowName"`
-	// The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+	// (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
 	CheckType pulumi.StringInput `pulumi:"checkType"`
 	// The custom configuration items of the check item.
 	CustomConfigs GetCheckItemConfigsConfigCustomConfigArrayInput `pulumi:"customConfigs"`
 	// The description of the check item.
-	Description GetCheckItemConfigsConfigDescriptionInput `pulumi:"description"`
-	// The estimated quota that will be consumed by this check item.
+	Descriptions GetCheckItemConfigsConfigDescriptionArrayInput `pulumi:"descriptions"`
+	// (Int) The estimated quota that will be consumed by this check item.
 	EstimatedCount pulumi.IntInput `pulumi:"estimatedCount"`
-	// The asset subtype of the cloud service. Valid values depend on `instanceType`:
-	// * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-	// * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-	// * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-	// * `WAF`: `DOMAIN`.
-	// * Other values: `INSTANCE`.
+	// (String) The asset subtype of the cloud service. Valid values depend on `instanceType`:
+	// - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+	// - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+	// - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+	// - `WAF`: `DOMAIN`.
+	// - Other values: `INSTANCE`.
 	InstanceSubType pulumi.StringInput `pulumi:"instanceSubType"`
-	// The asset type of the cloud service. Valid values:
-	// * `ECS`: Elastic Compute Service.
-	// * `SLB`: Server Load Balancer.
-	// * `RDS`: ApsaraDB RDS.
-	// * `MONGODB`: ApsaraDB for MongoDB.
-	// * `KVSTORE`: ApsaraDB for Redis.
-	// * `ACR`: Container Registry.
-	// * `CSK`: Container Service for Kubernetes.
-	// * `VPC`: Virtual Private Cloud.
-	// * `ACTIONTRAIL`: ActionTrail.
-	// * `CDN`: Alibaba Cloud CDN.
-	// * `CAS`: Certificate Management Service.
-	// * `RDC`: Apsara DevOps.
-	// * `RAM`: Resource Access Management.
-	// * `DDOS`: Anti-DDoS.
-	// * `WAF`: Web Application Firewall.
-	// * `OSS`: Object Storage Service.
-	// * `POLARDB`: PolarDB.
-	// * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-	// * `MSE`: Microservices Engine.
-	// * `NAS`: File Storage NAS.
-	// * `SDDP`: Sensitive Data Discovery and Protection.
-	// * `EIP`: Elastic IP Address.
+	// (String) The asset type of the cloud service. Valid values:
+	// - `ECS`: Elastic Compute Service.
+	// - `SLB`: Server Load Balancer.
+	// - `RDS`: ApsaraDB RDS.
+	// - `MONGODB`: ApsaraDB for MongoDB.
+	// - `KVSTORE`: ApsaraDB for Redis.
+	// - `ACR`: Container Registry.
+	// - `CSK`: Container Service for Kubernetes.
+	// - `VPC`: Virtual Private Cloud.
+	// - `ACTIONTRAIL`: ActionTrail.
+	// - `CDN`: Alibaba Cloud CDN.
+	// - `CAS`: Certificate Management Service.
+	// - `RDC`: Apsara DevOps.
+	// - `RAM`: Resource Access Management.
+	// - `DDOS`: Anti-DDoS.
+	// - `WAF`: Web Application Firewall.
+	// - `OSS`: Object Storage Service.
+	// - `POLARDB`: PolarDB.
+	// - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+	// - `MSE`: Microservices Engine.
+	// - `NAS`: File Storage NAS.
+	// - `SDDP`: Sensitive Data Discovery and Protection.
+	// - `EIP`: Elastic IP Address.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+	// (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
 	RiskLevel pulumi.StringInput `pulumi:"riskLevel"`
-	// The IDs of the sections associated with the check items.
+	// (List) The IDs of the sections associated with the check items.
 	SectionIds pulumi.IntArrayInput `pulumi:"sectionIds"`
-	// The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+	// (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
 	Vendor pulumi.StringInput `pulumi:"vendor"`
 }
 
@@ -2662,17 +5509,17 @@ func (o GetCheckItemConfigsConfigOutput) ToGetCheckItemConfigsConfigOutputWithCo
 	return o
 }
 
-// The ID of the check item.
+// (Int) The ID of the check item.
 func (o GetCheckItemConfigsConfigOutput) CheckId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) int { return v.CheckId }).(pulumi.IntOutput)
 }
 
-// The name of the check item.
+// (String) The name of the check item.
 func (o GetCheckItemConfigsConfigOutput) CheckShowName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) string { return v.CheckShowName }).(pulumi.StringOutput)
 }
 
-// The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
+// (String) The source type of the Situation Awareness check item. Valid values: `CUSTOM` (user-defined), `SYSTEM` (predefined by the situational awareness platform).
 func (o GetCheckItemConfigsConfigOutput) CheckType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) string { return v.CheckType }).(pulumi.StringOutput)
 }
@@ -2683,63 +5530,63 @@ func (o GetCheckItemConfigsConfigOutput) CustomConfigs() GetCheckItemConfigsConf
 }
 
 // The description of the check item.
-func (o GetCheckItemConfigsConfigOutput) Description() GetCheckItemConfigsConfigDescriptionOutput {
-	return o.ApplyT(func(v GetCheckItemConfigsConfig) GetCheckItemConfigsConfigDescription { return v.Description }).(GetCheckItemConfigsConfigDescriptionOutput)
+func (o GetCheckItemConfigsConfigOutput) Descriptions() GetCheckItemConfigsConfigDescriptionArrayOutput {
+	return o.ApplyT(func(v GetCheckItemConfigsConfig) []GetCheckItemConfigsConfigDescription { return v.Descriptions }).(GetCheckItemConfigsConfigDescriptionArrayOutput)
 }
 
-// The estimated quota that will be consumed by this check item.
+// (Int) The estimated quota that will be consumed by this check item.
 func (o GetCheckItemConfigsConfigOutput) EstimatedCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) int { return v.EstimatedCount }).(pulumi.IntOutput)
 }
 
-// The asset subtype of the cloud service. Valid values depend on `instanceType`:
-// * `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
-// * `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
-// * `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
-// * `WAF`: `DOMAIN`.
-// * Other values: `INSTANCE`.
+// (String) The asset subtype of the cloud service. Valid values depend on `instanceType`:
+// - `ECS`: `INSTANCE`, `DISK`, `SECURITY_GROUP`.
+// - `ACR`: `REPOSITORY_ENTERPRISE`, `REPOSITORY_PERSON`.
+// - `RAM`: `ALIAS`, `USER`, `POLICY`, `GROUP`.
+// - `WAF`: `DOMAIN`.
+// - Other values: `INSTANCE`.
 func (o GetCheckItemConfigsConfigOutput) InstanceSubType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) string { return v.InstanceSubType }).(pulumi.StringOutput)
 }
 
-// The asset type of the cloud service. Valid values:
-// * `ECS`: Elastic Compute Service.
-// * `SLB`: Server Load Balancer.
-// * `RDS`: ApsaraDB RDS.
-// * `MONGODB`: ApsaraDB for MongoDB.
-// * `KVSTORE`: ApsaraDB for Redis.
-// * `ACR`: Container Registry.
-// * `CSK`: Container Service for Kubernetes.
-// * `VPC`: Virtual Private Cloud.
-// * `ACTIONTRAIL`: ActionTrail.
-// * `CDN`: Alibaba Cloud CDN.
-// * `CAS`: Certificate Management Service.
-// * `RDC`: Apsara DevOps.
-// * `RAM`: Resource Access Management.
-// * `DDOS`: Anti-DDoS.
-// * `WAF`: Web Application Firewall.
-// * `OSS`: Object Storage Service.
-// * `POLARDB`: PolarDB.
-// * `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
-// * `MSE`: Microservices Engine.
-// * `NAS`: File Storage NAS.
-// * `SDDP`: Sensitive Data Discovery and Protection.
-// * `EIP`: Elastic IP Address.
+// (String) The asset type of the cloud service. Valid values:
+// - `ECS`: Elastic Compute Service.
+// - `SLB`: Server Load Balancer.
+// - `RDS`: ApsaraDB RDS.
+// - `MONGODB`: ApsaraDB for MongoDB.
+// - `KVSTORE`: ApsaraDB for Redis.
+// - `ACR`: Container Registry.
+// - `CSK`: Container Service for Kubernetes.
+// - `VPC`: Virtual Private Cloud.
+// - `ACTIONTRAIL`: ActionTrail.
+// - `CDN`: Alibaba Cloud CDN.
+// - `CAS`: Certificate Management Service.
+// - `RDC`: Apsara DevOps.
+// - `RAM`: Resource Access Management.
+// - `DDOS`: Anti-DDoS.
+// - `WAF`: Web Application Firewall.
+// - `OSS`: Object Storage Service.
+// - `POLARDB`: PolarDB.
+// - `POSTGRESQL`: ApsaraDB RDS for PostgreSQL.
+// - `MSE`: Microservices Engine.
+// - `NAS`: File Storage NAS.
+// - `SDDP`: Sensitive Data Discovery and Protection.
+// - `EIP`: Elastic IP Address.
 func (o GetCheckItemConfigsConfigOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+// (String) The risk level of the check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
 func (o GetCheckItemConfigsConfigOutput) RiskLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) string { return v.RiskLevel }).(pulumi.StringOutput)
 }
 
-// The IDs of the sections associated with the check items.
+// (List) The IDs of the sections associated with the check items.
 func (o GetCheckItemConfigsConfigOutput) SectionIds() pulumi.IntArrayOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) []int { return v.SectionIds }).(pulumi.IntArrayOutput)
 }
 
-// The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
+// (String) The type of the cloud asset. Valid values: `0` (an asset provided by Alibaba Cloud), `1` (an asset outside Alibaba Cloud), `2` (an asset in a data center), `3`/`4`/`5`/`7` (other cloud asset), `8` (a simple application server).
 func (o GetCheckItemConfigsConfigOutput) Vendor() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfig) string { return v.Vendor }).(pulumi.StringOutput)
 }
@@ -2765,15 +5612,15 @@ func (o GetCheckItemConfigsConfigArrayOutput) Index(i pulumi.IntInput) GetCheckI
 }
 
 type GetCheckItemConfigsConfigCustomConfig struct {
-	// The default value of the custom configuration item. The value is a string.
+	// (String) The default value of the custom configuration item. The value is a string.
 	DefaultValue string `pulumi:"defaultValue"`
-	// The name of the custom configuration item, which is unique in a check item.
+	// (String) The name of the custom configuration item, which is unique in a check item.
 	Name string `pulumi:"name"`
-	// The display name of the custom configuration item for internationalization.
+	// (String) The display name of the custom configuration item for internationalization.
 	ShowName string `pulumi:"showName"`
-	// The type of the custom configuration item. The value is a JSON string.
+	// (String) The type of the custom configuration item. The value is a JSON string.
 	TypeDefine string `pulumi:"typeDefine"`
-	// The content of the description for the check item when the Type parameter is text.
+	// (String) The content of the description for the check item when the Type parameter is text.
 	Value string `pulumi:"value"`
 }
 
@@ -2789,15 +5636,15 @@ type GetCheckItemConfigsConfigCustomConfigInput interface {
 }
 
 type GetCheckItemConfigsConfigCustomConfigArgs struct {
-	// The default value of the custom configuration item. The value is a string.
+	// (String) The default value of the custom configuration item. The value is a string.
 	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
-	// The name of the custom configuration item, which is unique in a check item.
+	// (String) The name of the custom configuration item, which is unique in a check item.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The display name of the custom configuration item for internationalization.
+	// (String) The display name of the custom configuration item for internationalization.
 	ShowName pulumi.StringInput `pulumi:"showName"`
-	// The type of the custom configuration item. The value is a JSON string.
+	// (String) The type of the custom configuration item. The value is a JSON string.
 	TypeDefine pulumi.StringInput `pulumi:"typeDefine"`
-	// The content of the description for the check item when the Type parameter is text.
+	// (String) The content of the description for the check item when the Type parameter is text.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2852,27 +5699,27 @@ func (o GetCheckItemConfigsConfigCustomConfigOutput) ToGetCheckItemConfigsConfig
 	return o
 }
 
-// The default value of the custom configuration item. The value is a string.
+// (String) The default value of the custom configuration item. The value is a string.
 func (o GetCheckItemConfigsConfigCustomConfigOutput) DefaultValue() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigCustomConfig) string { return v.DefaultValue }).(pulumi.StringOutput)
 }
 
-// The name of the custom configuration item, which is unique in a check item.
+// (String) The name of the custom configuration item, which is unique in a check item.
 func (o GetCheckItemConfigsConfigCustomConfigOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigCustomConfig) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The display name of the custom configuration item for internationalization.
+// (String) The display name of the custom configuration item for internationalization.
 func (o GetCheckItemConfigsConfigCustomConfigOutput) ShowName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigCustomConfig) string { return v.ShowName }).(pulumi.StringOutput)
 }
 
-// The type of the custom configuration item. The value is a JSON string.
+// (String) The type of the custom configuration item. The value is a JSON string.
 func (o GetCheckItemConfigsConfigCustomConfigOutput) TypeDefine() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigCustomConfig) string { return v.TypeDefine }).(pulumi.StringOutput)
 }
 
-// The content of the description for the check item when the Type parameter is text.
+// (String) The content of the description for the check item when the Type parameter is text.
 func (o GetCheckItemConfigsConfigCustomConfigOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigCustomConfig) string { return v.Value }).(pulumi.StringOutput)
 }
@@ -2898,9 +5745,9 @@ func (o GetCheckItemConfigsConfigCustomConfigArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetCheckItemConfigsConfigDescription struct {
-	// The type of the description of the check item. Valid value: `text`.
+	// (String) The type of the description of the check item. Valid value: `text`.
 	Type string `pulumi:"type"`
-	// The content of the description for the check item when the Type parameter is text.
+	// (String) The content of the description for the check item when the Type parameter is text.
 	Value string `pulumi:"value"`
 }
 
@@ -2916,9 +5763,9 @@ type GetCheckItemConfigsConfigDescriptionInput interface {
 }
 
 type GetCheckItemConfigsConfigDescriptionArgs struct {
-	// The type of the description of the check item. Valid value: `text`.
+	// (String) The type of the description of the check item. Valid value: `text`.
 	Type pulumi.StringInput `pulumi:"type"`
-	// The content of the description for the check item when the Type parameter is text.
+	// (String) The content of the description for the check item when the Type parameter is text.
 	Value pulumi.StringInput `pulumi:"value"`
 }
 
@@ -2932,6 +5779,31 @@ func (i GetCheckItemConfigsConfigDescriptionArgs) ToGetCheckItemConfigsConfigDes
 
 func (i GetCheckItemConfigsConfigDescriptionArgs) ToGetCheckItemConfigsConfigDescriptionOutputWithContext(ctx context.Context) GetCheckItemConfigsConfigDescriptionOutput {
 	return pulumi.ToOutputWithContext(ctx, i).(GetCheckItemConfigsConfigDescriptionOutput)
+}
+
+// GetCheckItemConfigsConfigDescriptionArrayInput is an input type that accepts GetCheckItemConfigsConfigDescriptionArray and GetCheckItemConfigsConfigDescriptionArrayOutput values.
+// You can construct a concrete instance of `GetCheckItemConfigsConfigDescriptionArrayInput` via:
+//
+//	GetCheckItemConfigsConfigDescriptionArray{ GetCheckItemConfigsConfigDescriptionArgs{...} }
+type GetCheckItemConfigsConfigDescriptionArrayInput interface {
+	pulumi.Input
+
+	ToGetCheckItemConfigsConfigDescriptionArrayOutput() GetCheckItemConfigsConfigDescriptionArrayOutput
+	ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(context.Context) GetCheckItemConfigsConfigDescriptionArrayOutput
+}
+
+type GetCheckItemConfigsConfigDescriptionArray []GetCheckItemConfigsConfigDescriptionInput
+
+func (GetCheckItemConfigsConfigDescriptionArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckItemConfigsConfigDescription)(nil)).Elem()
+}
+
+func (i GetCheckItemConfigsConfigDescriptionArray) ToGetCheckItemConfigsConfigDescriptionArrayOutput() GetCheckItemConfigsConfigDescriptionArrayOutput {
+	return i.ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(context.Background())
+}
+
+func (i GetCheckItemConfigsConfigDescriptionArray) ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(ctx context.Context) GetCheckItemConfigsConfigDescriptionArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCheckItemConfigsConfigDescriptionArrayOutput)
 }
 
 type GetCheckItemConfigsConfigDescriptionOutput struct{ *pulumi.OutputState }
@@ -2948,18 +5820,38 @@ func (o GetCheckItemConfigsConfigDescriptionOutput) ToGetCheckItemConfigsConfigD
 	return o
 }
 
-// The type of the description of the check item. Valid value: `text`.
+// (String) The type of the description of the check item. Valid value: `text`.
 func (o GetCheckItemConfigsConfigDescriptionOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigDescription) string { return v.Type }).(pulumi.StringOutput)
 }
 
-// The content of the description for the check item when the Type parameter is text.
+// (String) The content of the description for the check item when the Type parameter is text.
 func (o GetCheckItemConfigsConfigDescriptionOutput) Value() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckItemConfigsConfigDescription) string { return v.Value }).(pulumi.StringOutput)
 }
 
+type GetCheckItemConfigsConfigDescriptionArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCheckItemConfigsConfigDescriptionArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCheckItemConfigsConfigDescription)(nil)).Elem()
+}
+
+func (o GetCheckItemConfigsConfigDescriptionArrayOutput) ToGetCheckItemConfigsConfigDescriptionArrayOutput() GetCheckItemConfigsConfigDescriptionArrayOutput {
+	return o
+}
+
+func (o GetCheckItemConfigsConfigDescriptionArrayOutput) ToGetCheckItemConfigsConfigDescriptionArrayOutputWithContext(ctx context.Context) GetCheckItemConfigsConfigDescriptionArrayOutput {
+	return o
+}
+
+func (o GetCheckItemConfigsConfigDescriptionArrayOutput) Index(i pulumi.IntInput) GetCheckItemConfigsConfigDescriptionOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCheckItemConfigsConfigDescription {
+		return vs[0].([]GetCheckItemConfigsConfigDescription)[vs[1].(int)]
+	}).(GetCheckItemConfigsConfigDescriptionOutput)
+}
+
 type GetCheckStructuresStructure struct {
-	// The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
+	// (String) The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
 	StandardType string `pulumi:"standardType"`
 	// The structure information about the check items of the business type.
 	Standards []GetCheckStructuresStructureStandard `pulumi:"standards"`
@@ -2977,7 +5869,7 @@ type GetCheckStructuresStructureInput interface {
 }
 
 type GetCheckStructuresStructureArgs struct {
-	// The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
+	// (String) The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
 	StandardType pulumi.StringInput `pulumi:"standardType"`
 	// The structure information about the check items of the business type.
 	Standards GetCheckStructuresStructureStandardArrayInput `pulumi:"standards"`
@@ -3034,7 +5926,7 @@ func (o GetCheckStructuresStructureOutput) ToGetCheckStructuresStructureOutputWi
 	return o
 }
 
-// The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
+// (String) The type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (Cloud Infrastructure Entitlement Management, CIEM), `COMPLIANCE` (security compliance).
 func (o GetCheckStructuresStructureOutput) StandardType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructure) string { return v.StandardType }).(pulumi.StringOutput)
 }
@@ -3065,13 +5957,13 @@ func (o GetCheckStructuresStructureArrayOutput) Index(i pulumi.IntInput) GetChec
 }
 
 type GetCheckStructuresStructureStandard struct {
-	// The ID of the section for the check item.
+	// (Int) The ID of the section for the check item.
 	Id int `pulumi:"id"`
 	// The standards of the check items.
 	Requirements []GetCheckStructuresStructureStandardRequirement `pulumi:"requirements"`
-	// The display name of the section for the check item.
+	// (String) The display name of the section for the check item.
 	ShowName string `pulumi:"showName"`
-	// The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
+	// (String) The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
 	Type string `pulumi:"type"`
 }
 
@@ -3087,13 +5979,13 @@ type GetCheckStructuresStructureStandardInput interface {
 }
 
 type GetCheckStructuresStructureStandardArgs struct {
-	// The ID of the section for the check item.
+	// (Int) The ID of the section for the check item.
 	Id pulumi.IntInput `pulumi:"id"`
 	// The standards of the check items.
 	Requirements GetCheckStructuresStructureStandardRequirementArrayInput `pulumi:"requirements"`
-	// The display name of the section for the check item.
+	// (String) The display name of the section for the check item.
 	ShowName pulumi.StringInput `pulumi:"showName"`
-	// The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
+	// (String) The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -3148,7 +6040,7 @@ func (o GetCheckStructuresStructureStandardOutput) ToGetCheckStructuresStructure
 	return o
 }
 
-// The ID of the section for the check item.
+// (Int) The ID of the section for the check item.
 func (o GetCheckStructuresStructureStandardOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandard) int { return v.Id }).(pulumi.IntOutput)
 }
@@ -3160,12 +6052,12 @@ func (o GetCheckStructuresStructureStandardOutput) Requirements() GetCheckStruct
 	}).(GetCheckStructuresStructureStandardRequirementArrayOutput)
 }
 
-// The display name of the section for the check item.
+// (String) The display name of the section for the check item.
 func (o GetCheckStructuresStructureStandardOutput) ShowName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandard) string { return v.ShowName }).(pulumi.StringOutput)
 }
 
-// The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
+// (String) The standard type of the check item. Valid values: `RISK` (security risk), `IDENTITY_PERMISSION` (CIEM), `COMPLIANCE` (security compliance).
 func (o GetCheckStructuresStructureStandardOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandard) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -3191,13 +6083,13 @@ func (o GetCheckStructuresStructureStandardArrayOutput) Index(i pulumi.IntInput)
 }
 
 type GetCheckStructuresStructureStandardRequirement struct {
-	// The ID of the section for the check item.
+	// (Int) The ID of the section for the check item.
 	Id int `pulumi:"id"`
 	// The information about the sections of check items.
 	Sections []GetCheckStructuresStructureStandardRequirementSection `pulumi:"sections"`
-	// The display name of the section for the check item.
+	// (String) The display name of the section for the check item.
 	ShowName string `pulumi:"showName"`
-	// The total number of check items for the requirement.
+	// (Int) The total number of check items for the requirement.
 	TotalCheckCount int `pulumi:"totalCheckCount"`
 }
 
@@ -3213,13 +6105,13 @@ type GetCheckStructuresStructureStandardRequirementInput interface {
 }
 
 type GetCheckStructuresStructureStandardRequirementArgs struct {
-	// The ID of the section for the check item.
+	// (Int) The ID of the section for the check item.
 	Id pulumi.IntInput `pulumi:"id"`
 	// The information about the sections of check items.
 	Sections GetCheckStructuresStructureStandardRequirementSectionArrayInput `pulumi:"sections"`
-	// The display name of the section for the check item.
+	// (String) The display name of the section for the check item.
 	ShowName pulumi.StringInput `pulumi:"showName"`
-	// The total number of check items for the requirement.
+	// (Int) The total number of check items for the requirement.
 	TotalCheckCount pulumi.IntInput `pulumi:"totalCheckCount"`
 }
 
@@ -3274,7 +6166,7 @@ func (o GetCheckStructuresStructureStandardRequirementOutput) ToGetCheckStructur
 	return o
 }
 
-// The ID of the section for the check item.
+// (Int) The ID of the section for the check item.
 func (o GetCheckStructuresStructureStandardRequirementOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandardRequirement) int { return v.Id }).(pulumi.IntOutput)
 }
@@ -3286,12 +6178,12 @@ func (o GetCheckStructuresStructureStandardRequirementOutput) Sections() GetChec
 	}).(GetCheckStructuresStructureStandardRequirementSectionArrayOutput)
 }
 
-// The display name of the section for the check item.
+// (String) The display name of the section for the check item.
 func (o GetCheckStructuresStructureStandardRequirementOutput) ShowName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandardRequirement) string { return v.ShowName }).(pulumi.StringOutput)
 }
 
-// The total number of check items for the requirement.
+// (Int) The total number of check items for the requirement.
 func (o GetCheckStructuresStructureStandardRequirementOutput) TotalCheckCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandardRequirement) int { return v.TotalCheckCount }).(pulumi.IntOutput)
 }
@@ -3317,9 +6209,9 @@ func (o GetCheckStructuresStructureStandardRequirementArrayOutput) Index(i pulum
 }
 
 type GetCheckStructuresStructureStandardRequirementSection struct {
-	// The ID of the section for the check item.
+	// (Int) The ID of the section for the check item.
 	Id int `pulumi:"id"`
-	// The display name of the section for the check item.
+	// (String) The display name of the section for the check item.
 	ShowName string `pulumi:"showName"`
 }
 
@@ -3335,9 +6227,9 @@ type GetCheckStructuresStructureStandardRequirementSectionInput interface {
 }
 
 type GetCheckStructuresStructureStandardRequirementSectionArgs struct {
-	// The ID of the section for the check item.
+	// (Int) The ID of the section for the check item.
 	Id pulumi.IntInput `pulumi:"id"`
-	// The display name of the section for the check item.
+	// (String) The display name of the section for the check item.
 	ShowName pulumi.StringInput `pulumi:"showName"`
 }
 
@@ -3392,12 +6284,12 @@ func (o GetCheckStructuresStructureStandardRequirementSectionOutput) ToGetCheckS
 	return o
 }
 
-// The ID of the section for the check item.
+// (Int) The ID of the section for the check item.
 func (o GetCheckStructuresStructureStandardRequirementSectionOutput) Id() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandardRequirementSection) int { return v.Id }).(pulumi.IntOutput)
 }
 
-// The display name of the section for the check item.
+// (String) The display name of the section for the check item.
 func (o GetCheckStructuresStructureStandardRequirementSectionOutput) ShowName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCheckStructuresStructureStandardRequirementSection) string { return v.ShowName }).(pulumi.StringOutput)
 }
@@ -3422,24 +6314,959 @@ func (o GetCheckStructuresStructureStandardRequirementSectionArrayOutput) Index(
 	}).(GetCheckStructuresStructureStandardRequirementSectionOutput)
 }
 
+type GetCustomCheckItemsItem struct {
+	// (String) The text type of the help information, for example `text`.
+	AssistInfoType string `pulumi:"assistInfoType"`
+	// (String) The help information content.
+	AssistInfoValue string `pulumi:"assistInfoValue"`
+	// (String) The rule definition of the custom check item as a JSON string, for example `{"MatchProperty":{"Operator":"AND","MatchProperties":[]}}`.
+	CheckRule string `pulumi:"checkRule"`
+	// The display name of the custom check item to filter. The provider also applies an exact match locally.
+	CheckShowName string `pulumi:"checkShowName"`
+	// (String) The source type of the custom check item. Valid values: `CUSTOM`, `SYSTEM`.
+	CheckType string `pulumi:"checkType"`
+	// (String) The text type of the description, for example `text`.
+	DescriptionType string `pulumi:"descriptionType"`
+	// (String) The description content.
+	DescriptionValue string `pulumi:"descriptionValue"`
+	// (String) The ID of the custom check item.
+	Id string `pulumi:"id"`
+	// (String) The asset subtype of the cloud product.
+	InstanceSubType string `pulumi:"instanceSubType"`
+	// (String) The asset type of the cloud product.
+	InstanceType string `pulumi:"instanceType"`
+	// (String) The remark of the custom check item.
+	Remark string `pulumi:"remark"`
+	// (String) The risk level of the custom check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+	RiskLevel string `pulumi:"riskLevel"`
+	// (String) The text type of the solution, for example `text`.
+	SolutionType string `pulumi:"solutionType"`
+	// (String) The solution content.
+	SolutionValue string `pulumi:"solutionValue"`
+	// (String) The status of the custom check item. Valid values: `EDIT`, `RELEASE`.
+	Status string `pulumi:"status"`
+	// (String) The cloud asset vendor.
+	Vendor string `pulumi:"vendor"`
+}
+
+// GetCustomCheckItemsItemInput is an input type that accepts GetCustomCheckItemsItemArgs and GetCustomCheckItemsItemOutput values.
+// You can construct a concrete instance of `GetCustomCheckItemsItemInput` via:
+//
+//	GetCustomCheckItemsItemArgs{...}
+type GetCustomCheckItemsItemInput interface {
+	pulumi.Input
+
+	ToGetCustomCheckItemsItemOutput() GetCustomCheckItemsItemOutput
+	ToGetCustomCheckItemsItemOutputWithContext(context.Context) GetCustomCheckItemsItemOutput
+}
+
+type GetCustomCheckItemsItemArgs struct {
+	// (String) The text type of the help information, for example `text`.
+	AssistInfoType pulumi.StringInput `pulumi:"assistInfoType"`
+	// (String) The help information content.
+	AssistInfoValue pulumi.StringInput `pulumi:"assistInfoValue"`
+	// (String) The rule definition of the custom check item as a JSON string, for example `{"MatchProperty":{"Operator":"AND","MatchProperties":[]}}`.
+	CheckRule pulumi.StringInput `pulumi:"checkRule"`
+	// The display name of the custom check item to filter. The provider also applies an exact match locally.
+	CheckShowName pulumi.StringInput `pulumi:"checkShowName"`
+	// (String) The source type of the custom check item. Valid values: `CUSTOM`, `SYSTEM`.
+	CheckType pulumi.StringInput `pulumi:"checkType"`
+	// (String) The text type of the description, for example `text`.
+	DescriptionType pulumi.StringInput `pulumi:"descriptionType"`
+	// (String) The description content.
+	DescriptionValue pulumi.StringInput `pulumi:"descriptionValue"`
+	// (String) The ID of the custom check item.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The asset subtype of the cloud product.
+	InstanceSubType pulumi.StringInput `pulumi:"instanceSubType"`
+	// (String) The asset type of the cloud product.
+	InstanceType pulumi.StringInput `pulumi:"instanceType"`
+	// (String) The remark of the custom check item.
+	Remark pulumi.StringInput `pulumi:"remark"`
+	// (String) The risk level of the custom check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+	RiskLevel pulumi.StringInput `pulumi:"riskLevel"`
+	// (String) The text type of the solution, for example `text`.
+	SolutionType pulumi.StringInput `pulumi:"solutionType"`
+	// (String) The solution content.
+	SolutionValue pulumi.StringInput `pulumi:"solutionValue"`
+	// (String) The status of the custom check item. Valid values: `EDIT`, `RELEASE`.
+	Status pulumi.StringInput `pulumi:"status"`
+	// (String) The cloud asset vendor.
+	Vendor pulumi.StringInput `pulumi:"vendor"`
+}
+
+func (GetCustomCheckItemsItemArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomCheckItemsItem)(nil)).Elem()
+}
+
+func (i GetCustomCheckItemsItemArgs) ToGetCustomCheckItemsItemOutput() GetCustomCheckItemsItemOutput {
+	return i.ToGetCustomCheckItemsItemOutputWithContext(context.Background())
+}
+
+func (i GetCustomCheckItemsItemArgs) ToGetCustomCheckItemsItemOutputWithContext(ctx context.Context) GetCustomCheckItemsItemOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomCheckItemsItemOutput)
+}
+
+// GetCustomCheckItemsItemArrayInput is an input type that accepts GetCustomCheckItemsItemArray and GetCustomCheckItemsItemArrayOutput values.
+// You can construct a concrete instance of `GetCustomCheckItemsItemArrayInput` via:
+//
+//	GetCustomCheckItemsItemArray{ GetCustomCheckItemsItemArgs{...} }
+type GetCustomCheckItemsItemArrayInput interface {
+	pulumi.Input
+
+	ToGetCustomCheckItemsItemArrayOutput() GetCustomCheckItemsItemArrayOutput
+	ToGetCustomCheckItemsItemArrayOutputWithContext(context.Context) GetCustomCheckItemsItemArrayOutput
+}
+
+type GetCustomCheckItemsItemArray []GetCustomCheckItemsItemInput
+
+func (GetCustomCheckItemsItemArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomCheckItemsItem)(nil)).Elem()
+}
+
+func (i GetCustomCheckItemsItemArray) ToGetCustomCheckItemsItemArrayOutput() GetCustomCheckItemsItemArrayOutput {
+	return i.ToGetCustomCheckItemsItemArrayOutputWithContext(context.Background())
+}
+
+func (i GetCustomCheckItemsItemArray) ToGetCustomCheckItemsItemArrayOutputWithContext(ctx context.Context) GetCustomCheckItemsItemArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetCustomCheckItemsItemArrayOutput)
+}
+
+type GetCustomCheckItemsItemOutput struct{ *pulumi.OutputState }
+
+func (GetCustomCheckItemsItemOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetCustomCheckItemsItem)(nil)).Elem()
+}
+
+func (o GetCustomCheckItemsItemOutput) ToGetCustomCheckItemsItemOutput() GetCustomCheckItemsItemOutput {
+	return o
+}
+
+func (o GetCustomCheckItemsItemOutput) ToGetCustomCheckItemsItemOutputWithContext(ctx context.Context) GetCustomCheckItemsItemOutput {
+	return o
+}
+
+// (String) The text type of the help information, for example `text`.
+func (o GetCustomCheckItemsItemOutput) AssistInfoType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.AssistInfoType }).(pulumi.StringOutput)
+}
+
+// (String) The help information content.
+func (o GetCustomCheckItemsItemOutput) AssistInfoValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.AssistInfoValue }).(pulumi.StringOutput)
+}
+
+// (String) The rule definition of the custom check item as a JSON string, for example `{"MatchProperty":{"Operator":"AND","MatchProperties":[]}}`.
+func (o GetCustomCheckItemsItemOutput) CheckRule() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.CheckRule }).(pulumi.StringOutput)
+}
+
+// The display name of the custom check item to filter. The provider also applies an exact match locally.
+func (o GetCustomCheckItemsItemOutput) CheckShowName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.CheckShowName }).(pulumi.StringOutput)
+}
+
+// (String) The source type of the custom check item. Valid values: `CUSTOM`, `SYSTEM`.
+func (o GetCustomCheckItemsItemOutput) CheckType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.CheckType }).(pulumi.StringOutput)
+}
+
+// (String) The text type of the description, for example `text`.
+func (o GetCustomCheckItemsItemOutput) DescriptionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.DescriptionType }).(pulumi.StringOutput)
+}
+
+// (String) The description content.
+func (o GetCustomCheckItemsItemOutput) DescriptionValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.DescriptionValue }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the custom check item.
+func (o GetCustomCheckItemsItemOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The asset subtype of the cloud product.
+func (o GetCustomCheckItemsItemOutput) InstanceSubType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.InstanceSubType }).(pulumi.StringOutput)
+}
+
+// (String) The asset type of the cloud product.
+func (o GetCustomCheckItemsItemOutput) InstanceType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.InstanceType }).(pulumi.StringOutput)
+}
+
+// (String) The remark of the custom check item.
+func (o GetCustomCheckItemsItemOutput) Remark() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.Remark }).(pulumi.StringOutput)
+}
+
+// (String) The risk level of the custom check item. Valid values: `HIGH`, `MEDIUM`, `LOW`.
+func (o GetCustomCheckItemsItemOutput) RiskLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.RiskLevel }).(pulumi.StringOutput)
+}
+
+// (String) The text type of the solution, for example `text`.
+func (o GetCustomCheckItemsItemOutput) SolutionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.SolutionType }).(pulumi.StringOutput)
+}
+
+// (String) The solution content.
+func (o GetCustomCheckItemsItemOutput) SolutionValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.SolutionValue }).(pulumi.StringOutput)
+}
+
+// (String) The status of the custom check item. Valid values: `EDIT`, `RELEASE`.
+func (o GetCustomCheckItemsItemOutput) Status() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.Status }).(pulumi.StringOutput)
+}
+
+// (String) The cloud asset vendor.
+func (o GetCustomCheckItemsItemOutput) Vendor() pulumi.StringOutput {
+	return o.ApplyT(func(v GetCustomCheckItemsItem) string { return v.Vendor }).(pulumi.StringOutput)
+}
+
+type GetCustomCheckItemsItemArrayOutput struct{ *pulumi.OutputState }
+
+func (GetCustomCheckItemsItemArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetCustomCheckItemsItem)(nil)).Elem()
+}
+
+func (o GetCustomCheckItemsItemArrayOutput) ToGetCustomCheckItemsItemArrayOutput() GetCustomCheckItemsItemArrayOutput {
+	return o
+}
+
+func (o GetCustomCheckItemsItemArrayOutput) ToGetCustomCheckItemsItemArrayOutputWithContext(ctx context.Context) GetCustomCheckItemsItemArrayOutput {
+	return o
+}
+
+func (o GetCustomCheckItemsItemArrayOutput) Index(i pulumi.IntInput) GetCustomCheckItemsItemOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetCustomCheckItemsItem {
+		return vs[0].([]GetCustomCheckItemsItem)[vs[1].(int)]
+	}).(GetCustomCheckItemsItemOutput)
+}
+
+type GetDataSetRecordsRecord struct {
+	// (Int) The creation time of the record, in milliseconds.
+	CreateTime int `pulumi:"createTime"`
+	// The ID of the dataset whose records are queried.
+	DataSetId string `pulumi:"dataSetId"`
+	// (String) The name of the dataset that contains the record.
+	DataSetName string `pulumi:"dataSetName"`
+	// The primary-key value of a record. When set, only the record with this exact ID in `dataSetId` is returned.
+	DataSetRecordId string `pulumi:"dataSetRecordId"`
+	// (String) The record values, as a JSON object string.
+	DataSetRecordValues string `pulumi:"dataSetRecordValues"`
+	// (String) The ID of the record, which is the primary-key value of the record.
+	Id string `pulumi:"id"`
+	// (Int) The update time of the record, in milliseconds.
+	UpdateTime int `pulumi:"updateTime"`
+}
+
+// GetDataSetRecordsRecordInput is an input type that accepts GetDataSetRecordsRecordArgs and GetDataSetRecordsRecordOutput values.
+// You can construct a concrete instance of `GetDataSetRecordsRecordInput` via:
+//
+//	GetDataSetRecordsRecordArgs{...}
+type GetDataSetRecordsRecordInput interface {
+	pulumi.Input
+
+	ToGetDataSetRecordsRecordOutput() GetDataSetRecordsRecordOutput
+	ToGetDataSetRecordsRecordOutputWithContext(context.Context) GetDataSetRecordsRecordOutput
+}
+
+type GetDataSetRecordsRecordArgs struct {
+	// (Int) The creation time of the record, in milliseconds.
+	CreateTime pulumi.IntInput `pulumi:"createTime"`
+	// The ID of the dataset whose records are queried.
+	DataSetId pulumi.StringInput `pulumi:"dataSetId"`
+	// (String) The name of the dataset that contains the record.
+	DataSetName pulumi.StringInput `pulumi:"dataSetName"`
+	// The primary-key value of a record. When set, only the record with this exact ID in `dataSetId` is returned.
+	DataSetRecordId pulumi.StringInput `pulumi:"dataSetRecordId"`
+	// (String) The record values, as a JSON object string.
+	DataSetRecordValues pulumi.StringInput `pulumi:"dataSetRecordValues"`
+	// (String) The ID of the record, which is the primary-key value of the record.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Int) The update time of the record, in milliseconds.
+	UpdateTime pulumi.IntInput `pulumi:"updateTime"`
+}
+
+func (GetDataSetRecordsRecordArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDataSetRecordsRecord)(nil)).Elem()
+}
+
+func (i GetDataSetRecordsRecordArgs) ToGetDataSetRecordsRecordOutput() GetDataSetRecordsRecordOutput {
+	return i.ToGetDataSetRecordsRecordOutputWithContext(context.Background())
+}
+
+func (i GetDataSetRecordsRecordArgs) ToGetDataSetRecordsRecordOutputWithContext(ctx context.Context) GetDataSetRecordsRecordOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDataSetRecordsRecordOutput)
+}
+
+// GetDataSetRecordsRecordArrayInput is an input type that accepts GetDataSetRecordsRecordArray and GetDataSetRecordsRecordArrayOutput values.
+// You can construct a concrete instance of `GetDataSetRecordsRecordArrayInput` via:
+//
+//	GetDataSetRecordsRecordArray{ GetDataSetRecordsRecordArgs{...} }
+type GetDataSetRecordsRecordArrayInput interface {
+	pulumi.Input
+
+	ToGetDataSetRecordsRecordArrayOutput() GetDataSetRecordsRecordArrayOutput
+	ToGetDataSetRecordsRecordArrayOutputWithContext(context.Context) GetDataSetRecordsRecordArrayOutput
+}
+
+type GetDataSetRecordsRecordArray []GetDataSetRecordsRecordInput
+
+func (GetDataSetRecordsRecordArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDataSetRecordsRecord)(nil)).Elem()
+}
+
+func (i GetDataSetRecordsRecordArray) ToGetDataSetRecordsRecordArrayOutput() GetDataSetRecordsRecordArrayOutput {
+	return i.ToGetDataSetRecordsRecordArrayOutputWithContext(context.Background())
+}
+
+func (i GetDataSetRecordsRecordArray) ToGetDataSetRecordsRecordArrayOutputWithContext(ctx context.Context) GetDataSetRecordsRecordArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDataSetRecordsRecordArrayOutput)
+}
+
+type GetDataSetRecordsRecordOutput struct{ *pulumi.OutputState }
+
+func (GetDataSetRecordsRecordOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDataSetRecordsRecord)(nil)).Elem()
+}
+
+func (o GetDataSetRecordsRecordOutput) ToGetDataSetRecordsRecordOutput() GetDataSetRecordsRecordOutput {
+	return o
+}
+
+func (o GetDataSetRecordsRecordOutput) ToGetDataSetRecordsRecordOutputWithContext(ctx context.Context) GetDataSetRecordsRecordOutput {
+	return o
+}
+
+// (Int) The creation time of the record, in milliseconds.
+func (o GetDataSetRecordsRecordOutput) CreateTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDataSetRecordsRecord) int { return v.CreateTime }).(pulumi.IntOutput)
+}
+
+// The ID of the dataset whose records are queried.
+func (o GetDataSetRecordsRecordOutput) DataSetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetRecordsRecord) string { return v.DataSetId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the dataset that contains the record.
+func (o GetDataSetRecordsRecordOutput) DataSetName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetRecordsRecord) string { return v.DataSetName }).(pulumi.StringOutput)
+}
+
+// The primary-key value of a record. When set, only the record with this exact ID in `dataSetId` is returned.
+func (o GetDataSetRecordsRecordOutput) DataSetRecordId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetRecordsRecord) string { return v.DataSetRecordId }).(pulumi.StringOutput)
+}
+
+// (String) The record values, as a JSON object string.
+func (o GetDataSetRecordsRecordOutput) DataSetRecordValues() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetRecordsRecord) string { return v.DataSetRecordValues }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the record, which is the primary-key value of the record.
+func (o GetDataSetRecordsRecordOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetRecordsRecord) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (Int) The update time of the record, in milliseconds.
+func (o GetDataSetRecordsRecordOutput) UpdateTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDataSetRecordsRecord) int { return v.UpdateTime }).(pulumi.IntOutput)
+}
+
+type GetDataSetRecordsRecordArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDataSetRecordsRecordArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDataSetRecordsRecord)(nil)).Elem()
+}
+
+func (o GetDataSetRecordsRecordArrayOutput) ToGetDataSetRecordsRecordArrayOutput() GetDataSetRecordsRecordArrayOutput {
+	return o
+}
+
+func (o GetDataSetRecordsRecordArrayOutput) ToGetDataSetRecordsRecordArrayOutputWithContext(ctx context.Context) GetDataSetRecordsRecordArrayOutput {
+	return o
+}
+
+func (o GetDataSetRecordsRecordArrayOutput) Index(i pulumi.IntInput) GetDataSetRecordsRecordOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDataSetRecordsRecord {
+		return vs[0].([]GetDataSetRecordsRecord)[vs[1].(int)]
+	}).(GetDataSetRecordsRecordOutput)
+}
+
+type GetDataSetsSet struct {
+	// (Int) The creation time of the dataset, in milliseconds.
+	CreateTime int `pulumi:"createTime"`
+	// (String) The description of the dataset.
+	DataSetDescription string `pulumi:"dataSetDescription"`
+	// (String) The primary-key field name of the dataset.
+	DataSetFieldKeyName string `pulumi:"dataSetFieldKeyName"`
+	// (String) The dataset field names, as a JSON string.
+	DataSetFieldNames string `pulumi:"dataSetFieldNames"`
+	// The exact dataset ID. The returned entries are also matched locally.
+	DataSetId string `pulumi:"dataSetId"`
+	// The exact dataset name. The returned entries are also matched locally.
+	DataSetName string `pulumi:"dataSetName"`
+	// The dataset type passed to the list API. Valid values: `custom` and `preset`.
+	DataSetType string `pulumi:"dataSetType"`
+	// (String) The ID of the dataset.
+	Id string `pulumi:"id"`
+	// (Int) The update time of the dataset, in milliseconds.
+	UpdateTime int `pulumi:"updateTime"`
+}
+
+// GetDataSetsSetInput is an input type that accepts GetDataSetsSetArgs and GetDataSetsSetOutput values.
+// You can construct a concrete instance of `GetDataSetsSetInput` via:
+//
+//	GetDataSetsSetArgs{...}
+type GetDataSetsSetInput interface {
+	pulumi.Input
+
+	ToGetDataSetsSetOutput() GetDataSetsSetOutput
+	ToGetDataSetsSetOutputWithContext(context.Context) GetDataSetsSetOutput
+}
+
+type GetDataSetsSetArgs struct {
+	// (Int) The creation time of the dataset, in milliseconds.
+	CreateTime pulumi.IntInput `pulumi:"createTime"`
+	// (String) The description of the dataset.
+	DataSetDescription pulumi.StringInput `pulumi:"dataSetDescription"`
+	// (String) The primary-key field name of the dataset.
+	DataSetFieldKeyName pulumi.StringInput `pulumi:"dataSetFieldKeyName"`
+	// (String) The dataset field names, as a JSON string.
+	DataSetFieldNames pulumi.StringInput `pulumi:"dataSetFieldNames"`
+	// The exact dataset ID. The returned entries are also matched locally.
+	DataSetId pulumi.StringInput `pulumi:"dataSetId"`
+	// The exact dataset name. The returned entries are also matched locally.
+	DataSetName pulumi.StringInput `pulumi:"dataSetName"`
+	// The dataset type passed to the list API. Valid values: `custom` and `preset`.
+	DataSetType pulumi.StringInput `pulumi:"dataSetType"`
+	// (String) The ID of the dataset.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Int) The update time of the dataset, in milliseconds.
+	UpdateTime pulumi.IntInput `pulumi:"updateTime"`
+}
+
+func (GetDataSetsSetArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDataSetsSet)(nil)).Elem()
+}
+
+func (i GetDataSetsSetArgs) ToGetDataSetsSetOutput() GetDataSetsSetOutput {
+	return i.ToGetDataSetsSetOutputWithContext(context.Background())
+}
+
+func (i GetDataSetsSetArgs) ToGetDataSetsSetOutputWithContext(ctx context.Context) GetDataSetsSetOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDataSetsSetOutput)
+}
+
+// GetDataSetsSetArrayInput is an input type that accepts GetDataSetsSetArray and GetDataSetsSetArrayOutput values.
+// You can construct a concrete instance of `GetDataSetsSetArrayInput` via:
+//
+//	GetDataSetsSetArray{ GetDataSetsSetArgs{...} }
+type GetDataSetsSetArrayInput interface {
+	pulumi.Input
+
+	ToGetDataSetsSetArrayOutput() GetDataSetsSetArrayOutput
+	ToGetDataSetsSetArrayOutputWithContext(context.Context) GetDataSetsSetArrayOutput
+}
+
+type GetDataSetsSetArray []GetDataSetsSetInput
+
+func (GetDataSetsSetArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDataSetsSet)(nil)).Elem()
+}
+
+func (i GetDataSetsSetArray) ToGetDataSetsSetArrayOutput() GetDataSetsSetArrayOutput {
+	return i.ToGetDataSetsSetArrayOutputWithContext(context.Background())
+}
+
+func (i GetDataSetsSetArray) ToGetDataSetsSetArrayOutputWithContext(ctx context.Context) GetDataSetsSetArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDataSetsSetArrayOutput)
+}
+
+type GetDataSetsSetOutput struct{ *pulumi.OutputState }
+
+func (GetDataSetsSetOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDataSetsSet)(nil)).Elem()
+}
+
+func (o GetDataSetsSetOutput) ToGetDataSetsSetOutput() GetDataSetsSetOutput {
+	return o
+}
+
+func (o GetDataSetsSetOutput) ToGetDataSetsSetOutputWithContext(ctx context.Context) GetDataSetsSetOutput {
+	return o
+}
+
+// (Int) The creation time of the dataset, in milliseconds.
+func (o GetDataSetsSetOutput) CreateTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDataSetsSet) int { return v.CreateTime }).(pulumi.IntOutput)
+}
+
+// (String) The description of the dataset.
+func (o GetDataSetsSetOutput) DataSetDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetsSet) string { return v.DataSetDescription }).(pulumi.StringOutput)
+}
+
+// (String) The primary-key field name of the dataset.
+func (o GetDataSetsSetOutput) DataSetFieldKeyName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetsSet) string { return v.DataSetFieldKeyName }).(pulumi.StringOutput)
+}
+
+// (String) The dataset field names, as a JSON string.
+func (o GetDataSetsSetOutput) DataSetFieldNames() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetsSet) string { return v.DataSetFieldNames }).(pulumi.StringOutput)
+}
+
+// The exact dataset ID. The returned entries are also matched locally.
+func (o GetDataSetsSetOutput) DataSetId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetsSet) string { return v.DataSetId }).(pulumi.StringOutput)
+}
+
+// The exact dataset name. The returned entries are also matched locally.
+func (o GetDataSetsSetOutput) DataSetName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetsSet) string { return v.DataSetName }).(pulumi.StringOutput)
+}
+
+// The dataset type passed to the list API. Valid values: `custom` and `preset`.
+func (o GetDataSetsSetOutput) DataSetType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetsSet) string { return v.DataSetType }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the dataset.
+func (o GetDataSetsSetOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataSetsSet) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (Int) The update time of the dataset, in milliseconds.
+func (o GetDataSetsSetOutput) UpdateTime() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDataSetsSet) int { return v.UpdateTime }).(pulumi.IntOutput)
+}
+
+type GetDataSetsSetArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDataSetsSetArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDataSetsSet)(nil)).Elem()
+}
+
+func (o GetDataSetsSetArrayOutput) ToGetDataSetsSetArrayOutput() GetDataSetsSetArrayOutput {
+	return o
+}
+
+func (o GetDataSetsSetArrayOutput) ToGetDataSetsSetArrayOutputWithContext(ctx context.Context) GetDataSetsSetArrayOutput {
+	return o
+}
+
+func (o GetDataSetsSetArrayOutput) Index(i pulumi.IntInput) GetDataSetsSetOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDataSetsSet {
+		return vs[0].([]GetDataSetsSet)[vs[1].(int)]
+	}).(GetDataSetsSetOutput)
+}
+
+type GetDataStoragesDataStorage struct {
+	// (Int) The configuration version of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+	ConfigurationVersion int `pulumi:"configurationVersion"`
+	// (String) The region where logs are stored, returned by `GetDataStorage`.
+	DataStorageRegionId string `pulumi:"dataStorageRegionId"`
+	// (String) The Log Service project that stores the logs, returned by `GetDataStorage`.
+	LogProject string `pulumi:"logProject"`
+	// (Bool) Whether centralized delivery from member accounts to the current account is enabled, returned from the `Enabled` field of `GetDataStorage` `DeliverySettings`. It is null when the settings are not returned.
+	MultiAccountDeliveryEnabled bool `pulumi:"multiAccountDeliveryEnabled"`
+	// (String) The target Log Service project of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+	TargetProject string `pulumi:"targetProject"`
+}
+
+// GetDataStoragesDataStorageInput is an input type that accepts GetDataStoragesDataStorageArgs and GetDataStoragesDataStorageOutput values.
+// You can construct a concrete instance of `GetDataStoragesDataStorageInput` via:
+//
+//	GetDataStoragesDataStorageArgs{...}
+type GetDataStoragesDataStorageInput interface {
+	pulumi.Input
+
+	ToGetDataStoragesDataStorageOutput() GetDataStoragesDataStorageOutput
+	ToGetDataStoragesDataStorageOutputWithContext(context.Context) GetDataStoragesDataStorageOutput
+}
+
+type GetDataStoragesDataStorageArgs struct {
+	// (Int) The configuration version of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+	ConfigurationVersion pulumi.IntInput `pulumi:"configurationVersion"`
+	// (String) The region where logs are stored, returned by `GetDataStorage`.
+	DataStorageRegionId pulumi.StringInput `pulumi:"dataStorageRegionId"`
+	// (String) The Log Service project that stores the logs, returned by `GetDataStorage`.
+	LogProject pulumi.StringInput `pulumi:"logProject"`
+	// (Bool) Whether centralized delivery from member accounts to the current account is enabled, returned from the `Enabled` field of `GetDataStorage` `DeliverySettings`. It is null when the settings are not returned.
+	MultiAccountDeliveryEnabled pulumi.BoolInput `pulumi:"multiAccountDeliveryEnabled"`
+	// (String) The target Log Service project of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+	TargetProject pulumi.StringInput `pulumi:"targetProject"`
+}
+
+func (GetDataStoragesDataStorageArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDataStoragesDataStorage)(nil)).Elem()
+}
+
+func (i GetDataStoragesDataStorageArgs) ToGetDataStoragesDataStorageOutput() GetDataStoragesDataStorageOutput {
+	return i.ToGetDataStoragesDataStorageOutputWithContext(context.Background())
+}
+
+func (i GetDataStoragesDataStorageArgs) ToGetDataStoragesDataStorageOutputWithContext(ctx context.Context) GetDataStoragesDataStorageOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDataStoragesDataStorageOutput)
+}
+
+// GetDataStoragesDataStorageArrayInput is an input type that accepts GetDataStoragesDataStorageArray and GetDataStoragesDataStorageArrayOutput values.
+// You can construct a concrete instance of `GetDataStoragesDataStorageArrayInput` via:
+//
+//	GetDataStoragesDataStorageArray{ GetDataStoragesDataStorageArgs{...} }
+type GetDataStoragesDataStorageArrayInput interface {
+	pulumi.Input
+
+	ToGetDataStoragesDataStorageArrayOutput() GetDataStoragesDataStorageArrayOutput
+	ToGetDataStoragesDataStorageArrayOutputWithContext(context.Context) GetDataStoragesDataStorageArrayOutput
+}
+
+type GetDataStoragesDataStorageArray []GetDataStoragesDataStorageInput
+
+func (GetDataStoragesDataStorageArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDataStoragesDataStorage)(nil)).Elem()
+}
+
+func (i GetDataStoragesDataStorageArray) ToGetDataStoragesDataStorageArrayOutput() GetDataStoragesDataStorageArrayOutput {
+	return i.ToGetDataStoragesDataStorageArrayOutputWithContext(context.Background())
+}
+
+func (i GetDataStoragesDataStorageArray) ToGetDataStoragesDataStorageArrayOutputWithContext(ctx context.Context) GetDataStoragesDataStorageArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDataStoragesDataStorageArrayOutput)
+}
+
+type GetDataStoragesDataStorageOutput struct{ *pulumi.OutputState }
+
+func (GetDataStoragesDataStorageOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDataStoragesDataStorage)(nil)).Elem()
+}
+
+func (o GetDataStoragesDataStorageOutput) ToGetDataStoragesDataStorageOutput() GetDataStoragesDataStorageOutput {
+	return o
+}
+
+func (o GetDataStoragesDataStorageOutput) ToGetDataStoragesDataStorageOutputWithContext(ctx context.Context) GetDataStoragesDataStorageOutput {
+	return o
+}
+
+// (Int) The configuration version of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+func (o GetDataStoragesDataStorageOutput) ConfigurationVersion() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDataStoragesDataStorage) int { return v.ConfigurationVersion }).(pulumi.IntOutput)
+}
+
+// (String) The region where logs are stored, returned by `GetDataStorage`.
+func (o GetDataStoragesDataStorageOutput) DataStorageRegionId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataStoragesDataStorage) string { return v.DataStorageRegionId }).(pulumi.StringOutput)
+}
+
+// (String) The Log Service project that stores the logs, returned by `GetDataStorage`.
+func (o GetDataStoragesDataStorageOutput) LogProject() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataStoragesDataStorage) string { return v.LogProject }).(pulumi.StringOutput)
+}
+
+// (Bool) Whether centralized delivery from member accounts to the current account is enabled, returned from the `Enabled` field of `GetDataStorage` `DeliverySettings`. It is null when the settings are not returned.
+func (o GetDataStoragesDataStorageOutput) MultiAccountDeliveryEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetDataStoragesDataStorage) bool { return v.MultiAccountDeliveryEnabled }).(pulumi.BoolOutput)
+}
+
+// (String) The target Log Service project of the multi-account delivery settings, returned from `GetDataStorage` `DeliverySettings`.
+func (o GetDataStoragesDataStorageOutput) TargetProject() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDataStoragesDataStorage) string { return v.TargetProject }).(pulumi.StringOutput)
+}
+
+type GetDataStoragesDataStorageArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDataStoragesDataStorageArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDataStoragesDataStorage)(nil)).Elem()
+}
+
+func (o GetDataStoragesDataStorageArrayOutput) ToGetDataStoragesDataStorageArrayOutput() GetDataStoragesDataStorageArrayOutput {
+	return o
+}
+
+func (o GetDataStoragesDataStorageArrayOutput) ToGetDataStoragesDataStorageArrayOutputWithContext(ctx context.Context) GetDataStoragesDataStorageArrayOutput {
+	return o
+}
+
+func (o GetDataStoragesDataStorageArrayOutput) Index(i pulumi.IntInput) GetDataStoragesDataStorageOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDataStoragesDataStorage {
+		return vs[0].([]GetDataStoragesDataStorage)[vs[1].(int)]
+	}).(GetDataStoragesDataStorageOutput)
+}
+
+type GetDetectionRulesRule struct {
+	// (String) The MITRE ATT&CK technique mapping of the detection rule.
+	AlertAttCkMapping string `pulumi:"alertAttCkMapping"`
+	// The alert severity level of the detection rules to filter. Valid values: `1`, `2`, `3`, `4`, `5`.
+	AlertLevel string `pulumi:"alertLevel"`
+	// (String) The alert level mapping of the detection rule.
+	AlertLevelMapping string `pulumi:"alertLevelMapping"`
+	// (Int) The alert threshold count.
+	AlertThresholdCount int `pulumi:"alertThresholdCount"`
+	// (String) The alert threshold fields as a JSON string array, for example `["alertType","ip"]`.
+	AlertThresholdGroup string `pulumi:"alertThresholdGroup"`
+	// (String) The alert threshold period.
+	AlertThresholdPeriod string `pulumi:"alertThresholdPeriod"`
+	// The alert type of the detection rules to filter, for example `WebShell`.
+	AlertType string `pulumi:"alertType"`
+	// (String) The alert type mapping of the detection rule.
+	AlertTypeMapping string `pulumi:"alertTypeMapping"`
+	// The expression type of the detection rules to filter. Valid values: `sql`, `playbook`, `graphical`.
+	DetectionExpressionType string `pulumi:"detectionExpressionType"`
+	// (String) The description of the detection rule.
+	DetectionRuleDescription string `pulumi:"detectionRuleDescription"`
+	// The name of the detection rule to filter.
+	DetectionRuleName string `pulumi:"detectionRuleName"`
+	// The status of the detection rules to filter. Valid values: `enabled`, `disabled`, `testing`.
+	DetectionRuleStatus string `pulumi:"detectionRuleStatus"`
+	// (String) The ID of the detection rule template the rule was created from.
+	DetectionRuleTemplateId string `pulumi:"detectionRuleTemplateId"`
+	// (String) The version of the detection rule template the rule was created from.
+	DetectionRuleTemplateVersion string `pulumi:"detectionRuleTemplateVersion"`
+	// The type of the detection rules to filter. Valid values: `preset`, `custom`, `customTemplate`. Defaults to `custom`.
+	DetectionRuleType string `pulumi:"detectionRuleType"`
+	// (String) The ID of the detection rule.
+	Id string `pulumi:"id"`
+	// (Int) The maximum number of retries of the scheduling task.
+	ScheduleMaxRetries int `pulumi:"scheduleMaxRetries"`
+	// (Int) The timeout of the scheduling task, in seconds.
+	ScheduleMaxTimeout int `pulumi:"scheduleMaxTimeout"`
+}
+
+// GetDetectionRulesRuleInput is an input type that accepts GetDetectionRulesRuleArgs and GetDetectionRulesRuleOutput values.
+// You can construct a concrete instance of `GetDetectionRulesRuleInput` via:
+//
+//	GetDetectionRulesRuleArgs{...}
+type GetDetectionRulesRuleInput interface {
+	pulumi.Input
+
+	ToGetDetectionRulesRuleOutput() GetDetectionRulesRuleOutput
+	ToGetDetectionRulesRuleOutputWithContext(context.Context) GetDetectionRulesRuleOutput
+}
+
+type GetDetectionRulesRuleArgs struct {
+	// (String) The MITRE ATT&CK technique mapping of the detection rule.
+	AlertAttCkMapping pulumi.StringInput `pulumi:"alertAttCkMapping"`
+	// The alert severity level of the detection rules to filter. Valid values: `1`, `2`, `3`, `4`, `5`.
+	AlertLevel pulumi.StringInput `pulumi:"alertLevel"`
+	// (String) The alert level mapping of the detection rule.
+	AlertLevelMapping pulumi.StringInput `pulumi:"alertLevelMapping"`
+	// (Int) The alert threshold count.
+	AlertThresholdCount pulumi.IntInput `pulumi:"alertThresholdCount"`
+	// (String) The alert threshold fields as a JSON string array, for example `["alertType","ip"]`.
+	AlertThresholdGroup pulumi.StringInput `pulumi:"alertThresholdGroup"`
+	// (String) The alert threshold period.
+	AlertThresholdPeriod pulumi.StringInput `pulumi:"alertThresholdPeriod"`
+	// The alert type of the detection rules to filter, for example `WebShell`.
+	AlertType pulumi.StringInput `pulumi:"alertType"`
+	// (String) The alert type mapping of the detection rule.
+	AlertTypeMapping pulumi.StringInput `pulumi:"alertTypeMapping"`
+	// The expression type of the detection rules to filter. Valid values: `sql`, `playbook`, `graphical`.
+	DetectionExpressionType pulumi.StringInput `pulumi:"detectionExpressionType"`
+	// (String) The description of the detection rule.
+	DetectionRuleDescription pulumi.StringInput `pulumi:"detectionRuleDescription"`
+	// The name of the detection rule to filter.
+	DetectionRuleName pulumi.StringInput `pulumi:"detectionRuleName"`
+	// The status of the detection rules to filter. Valid values: `enabled`, `disabled`, `testing`.
+	DetectionRuleStatus pulumi.StringInput `pulumi:"detectionRuleStatus"`
+	// (String) The ID of the detection rule template the rule was created from.
+	DetectionRuleTemplateId pulumi.StringInput `pulumi:"detectionRuleTemplateId"`
+	// (String) The version of the detection rule template the rule was created from.
+	DetectionRuleTemplateVersion pulumi.StringInput `pulumi:"detectionRuleTemplateVersion"`
+	// The type of the detection rules to filter. Valid values: `preset`, `custom`, `customTemplate`. Defaults to `custom`.
+	DetectionRuleType pulumi.StringInput `pulumi:"detectionRuleType"`
+	// (String) The ID of the detection rule.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (Int) The maximum number of retries of the scheduling task.
+	ScheduleMaxRetries pulumi.IntInput `pulumi:"scheduleMaxRetries"`
+	// (Int) The timeout of the scheduling task, in seconds.
+	ScheduleMaxTimeout pulumi.IntInput `pulumi:"scheduleMaxTimeout"`
+}
+
+func (GetDetectionRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDetectionRulesRule)(nil)).Elem()
+}
+
+func (i GetDetectionRulesRuleArgs) ToGetDetectionRulesRuleOutput() GetDetectionRulesRuleOutput {
+	return i.ToGetDetectionRulesRuleOutputWithContext(context.Background())
+}
+
+func (i GetDetectionRulesRuleArgs) ToGetDetectionRulesRuleOutputWithContext(ctx context.Context) GetDetectionRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDetectionRulesRuleOutput)
+}
+
+// GetDetectionRulesRuleArrayInput is an input type that accepts GetDetectionRulesRuleArray and GetDetectionRulesRuleArrayOutput values.
+// You can construct a concrete instance of `GetDetectionRulesRuleArrayInput` via:
+//
+//	GetDetectionRulesRuleArray{ GetDetectionRulesRuleArgs{...} }
+type GetDetectionRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetDetectionRulesRuleArrayOutput() GetDetectionRulesRuleArrayOutput
+	ToGetDetectionRulesRuleArrayOutputWithContext(context.Context) GetDetectionRulesRuleArrayOutput
+}
+
+type GetDetectionRulesRuleArray []GetDetectionRulesRuleInput
+
+func (GetDetectionRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDetectionRulesRule)(nil)).Elem()
+}
+
+func (i GetDetectionRulesRuleArray) ToGetDetectionRulesRuleArrayOutput() GetDetectionRulesRuleArrayOutput {
+	return i.ToGetDetectionRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetDetectionRulesRuleArray) ToGetDetectionRulesRuleArrayOutputWithContext(ctx context.Context) GetDetectionRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetDetectionRulesRuleArrayOutput)
+}
+
+type GetDetectionRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (GetDetectionRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetDetectionRulesRule)(nil)).Elem()
+}
+
+func (o GetDetectionRulesRuleOutput) ToGetDetectionRulesRuleOutput() GetDetectionRulesRuleOutput {
+	return o
+}
+
+func (o GetDetectionRulesRuleOutput) ToGetDetectionRulesRuleOutputWithContext(ctx context.Context) GetDetectionRulesRuleOutput {
+	return o
+}
+
+// (String) The MITRE ATT&CK technique mapping of the detection rule.
+func (o GetDetectionRulesRuleOutput) AlertAttCkMapping() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.AlertAttCkMapping }).(pulumi.StringOutput)
+}
+
+// The alert severity level of the detection rules to filter. Valid values: `1`, `2`, `3`, `4`, `5`.
+func (o GetDetectionRulesRuleOutput) AlertLevel() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.AlertLevel }).(pulumi.StringOutput)
+}
+
+// (String) The alert level mapping of the detection rule.
+func (o GetDetectionRulesRuleOutput) AlertLevelMapping() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.AlertLevelMapping }).(pulumi.StringOutput)
+}
+
+// (Int) The alert threshold count.
+func (o GetDetectionRulesRuleOutput) AlertThresholdCount() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) int { return v.AlertThresholdCount }).(pulumi.IntOutput)
+}
+
+// (String) The alert threshold fields as a JSON string array, for example `["alertType","ip"]`.
+func (o GetDetectionRulesRuleOutput) AlertThresholdGroup() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.AlertThresholdGroup }).(pulumi.StringOutput)
+}
+
+// (String) The alert threshold period.
+func (o GetDetectionRulesRuleOutput) AlertThresholdPeriod() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.AlertThresholdPeriod }).(pulumi.StringOutput)
+}
+
+// The alert type of the detection rules to filter, for example `WebShell`.
+func (o GetDetectionRulesRuleOutput) AlertType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.AlertType }).(pulumi.StringOutput)
+}
+
+// (String) The alert type mapping of the detection rule.
+func (o GetDetectionRulesRuleOutput) AlertTypeMapping() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.AlertTypeMapping }).(pulumi.StringOutput)
+}
+
+// The expression type of the detection rules to filter. Valid values: `sql`, `playbook`, `graphical`.
+func (o GetDetectionRulesRuleOutput) DetectionExpressionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.DetectionExpressionType }).(pulumi.StringOutput)
+}
+
+// (String) The description of the detection rule.
+func (o GetDetectionRulesRuleOutput) DetectionRuleDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.DetectionRuleDescription }).(pulumi.StringOutput)
+}
+
+// The name of the detection rule to filter.
+func (o GetDetectionRulesRuleOutput) DetectionRuleName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.DetectionRuleName }).(pulumi.StringOutput)
+}
+
+// The status of the detection rules to filter. Valid values: `enabled`, `disabled`, `testing`.
+func (o GetDetectionRulesRuleOutput) DetectionRuleStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.DetectionRuleStatus }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the detection rule template the rule was created from.
+func (o GetDetectionRulesRuleOutput) DetectionRuleTemplateId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.DetectionRuleTemplateId }).(pulumi.StringOutput)
+}
+
+// (String) The version of the detection rule template the rule was created from.
+func (o GetDetectionRulesRuleOutput) DetectionRuleTemplateVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.DetectionRuleTemplateVersion }).(pulumi.StringOutput)
+}
+
+// The type of the detection rules to filter. Valid values: `preset`, `custom`, `customTemplate`. Defaults to `custom`.
+func (o GetDetectionRulesRuleOutput) DetectionRuleType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.DetectionRuleType }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the detection rule.
+func (o GetDetectionRulesRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (Int) The maximum number of retries of the scheduling task.
+func (o GetDetectionRulesRuleOutput) ScheduleMaxRetries() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) int { return v.ScheduleMaxRetries }).(pulumi.IntOutput)
+}
+
+// (Int) The timeout of the scheduling task, in seconds.
+func (o GetDetectionRulesRuleOutput) ScheduleMaxTimeout() pulumi.IntOutput {
+	return o.ApplyT(func(v GetDetectionRulesRule) int { return v.ScheduleMaxTimeout }).(pulumi.IntOutput)
+}
+
+type GetDetectionRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetDetectionRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetDetectionRulesRule)(nil)).Elem()
+}
+
+func (o GetDetectionRulesRuleArrayOutput) ToGetDetectionRulesRuleArrayOutput() GetDetectionRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetDetectionRulesRuleArrayOutput) ToGetDetectionRulesRuleArrayOutputWithContext(ctx context.Context) GetDetectionRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetDetectionRulesRuleArrayOutput) Index(i pulumi.IntInput) GetDetectionRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetDetectionRulesRule {
+		return vs[0].([]GetDetectionRulesRule)[vs[1].(int)]
+	}).(GetDetectionRulesRuleOutput)
+}
+
 type GetHoneyPotsPot struct {
 	// Honeypot ID.
 	HoneypotId string `pulumi:"honeypotId"`
-	// The image ID of the honeypot.
+	// (String) The image ID of the honeypot.
 	HoneypotImageId string `pulumi:"honeypotImageId"`
-	// Honeypot mirror name.
+	// (String) Honeypot mirror name.
 	HoneypotImageName string `pulumi:"honeypotImageName"`
 	// Honeypot custom name.
 	HoneypotName string `pulumi:"honeypotName"`
-	// Honeypot ID. The value is the same as `honeypotId`.
+	// (String) Honeypot ID. The value is the same as `honeypotId`.
 	Id string `pulumi:"id"`
 	// The ID of the honeypot management node.
 	NodeId string `pulumi:"nodeId"`
-	// The custom parameter ID of honeypot.
+	// (String) The custom parameter ID of honeypot.
 	PresetId string `pulumi:"presetId"`
-	// Honeypot status.
+	// (List) Honeypot status.
 	States []string `pulumi:"states"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
 }
 
@@ -3457,21 +7284,21 @@ type GetHoneyPotsPotInput interface {
 type GetHoneyPotsPotArgs struct {
 	// Honeypot ID.
 	HoneypotId pulumi.StringInput `pulumi:"honeypotId"`
-	// The image ID of the honeypot.
+	// (String) The image ID of the honeypot.
 	HoneypotImageId pulumi.StringInput `pulumi:"honeypotImageId"`
-	// Honeypot mirror name.
+	// (String) Honeypot mirror name.
 	HoneypotImageName pulumi.StringInput `pulumi:"honeypotImageName"`
 	// Honeypot custom name.
 	HoneypotName pulumi.StringInput `pulumi:"honeypotName"`
-	// Honeypot ID. The value is the same as `honeypotId`.
+	// (String) Honeypot ID. The value is the same as `honeypotId`.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the honeypot management node.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
-	// The custom parameter ID of honeypot.
+	// (String) The custom parameter ID of honeypot.
 	PresetId pulumi.StringInput `pulumi:"presetId"`
-	// Honeypot status.
+	// (List) Honeypot status.
 	States pulumi.StringArrayInput `pulumi:"states"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -3531,12 +7358,12 @@ func (o GetHoneyPotsPotOutput) HoneypotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.HoneypotId }).(pulumi.StringOutput)
 }
 
-// The image ID of the honeypot.
+// (String) The image ID of the honeypot.
 func (o GetHoneyPotsPotOutput) HoneypotImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.HoneypotImageId }).(pulumi.StringOutput)
 }
 
-// Honeypot mirror name.
+// (String) Honeypot mirror name.
 func (o GetHoneyPotsPotOutput) HoneypotImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.HoneypotImageName }).(pulumi.StringOutput)
 }
@@ -3546,7 +7373,7 @@ func (o GetHoneyPotsPotOutput) HoneypotName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.HoneypotName }).(pulumi.StringOutput)
 }
 
-// Honeypot ID. The value is the same as `honeypotId`.
+// (String) Honeypot ID. The value is the same as `honeypotId`.
 func (o GetHoneyPotsPotOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3556,17 +7383,17 @@ func (o GetHoneyPotsPotOutput) NodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.NodeId }).(pulumi.StringOutput)
 }
 
-// The custom parameter ID of honeypot.
+// (String) The custom parameter ID of honeypot.
 func (o GetHoneyPotsPotOutput) PresetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.PresetId }).(pulumi.StringOutput)
 }
 
-// Honeypot status.
+// (List) Honeypot status.
 func (o GetHoneyPotsPotOutput) States() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) []string { return v.States }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetHoneyPotsPotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneyPotsPot) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3592,25 +7419,25 @@ func (o GetHoneyPotsPotArrayOutput) Index(i pulumi.IntInput) GetHoneyPotsPotOutp
 }
 
 type GetHoneypotImagesImage struct {
-	// The name of the honeypot image display.
+	// (String) The name of the honeypot image display.
 	HoneypotImageDisplayName string `pulumi:"honeypotImageDisplayName"`
-	// The image ID of the honeypot.
+	// (String) The image ID of the honeypot.
 	HoneypotImageId string `pulumi:"honeypotImageId"`
-	// Honeypot mirror name.
+	// (String) Honeypot mirror name.
 	HoneypotImageName string `pulumi:"honeypotImageName"`
-	// Honeypot mirror type.
+	// (String) Honeypot mirror type.
 	HoneypotImageType string `pulumi:"honeypotImageType"`
-	// Honeypot Mirror version.
+	// (String) Honeypot Mirror version.
 	HoneypotImageVersion string `pulumi:"honeypotImageVersion"`
-	// The image ID of the honeypot.The value is the same as `honeypotImageId`.
+	// (String) The image ID of the honeypot.The value is the same as `honeypotImageId`.
 	Id string `pulumi:"id"`
-	// Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
+	// (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`logType`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`portStr`: supports port strings-**type**: type
 	Multiports string `pulumi:"multiports"`
-	// Honeypot-supported protocols.
+	// (String) Honeypot-supported protocols.
 	Proto string `pulumi:"proto"`
-	// Honeypot service port.
+	// (String) Honeypot service port.
 	ServicePort string `pulumi:"servicePort"`
-	// Honeypot configuration parameter template.
+	// (String) Honeypot configuration parameter template.
 	Template string `pulumi:"template"`
 }
 
@@ -3626,25 +7453,25 @@ type GetHoneypotImagesImageInput interface {
 }
 
 type GetHoneypotImagesImageArgs struct {
-	// The name of the honeypot image display.
+	// (String) The name of the honeypot image display.
 	HoneypotImageDisplayName pulumi.StringInput `pulumi:"honeypotImageDisplayName"`
-	// The image ID of the honeypot.
+	// (String) The image ID of the honeypot.
 	HoneypotImageId pulumi.StringInput `pulumi:"honeypotImageId"`
-	// Honeypot mirror name.
+	// (String) Honeypot mirror name.
 	HoneypotImageName pulumi.StringInput `pulumi:"honeypotImageName"`
-	// Honeypot mirror type.
+	// (String) Honeypot mirror type.
 	HoneypotImageType pulumi.StringInput `pulumi:"honeypotImageType"`
-	// Honeypot Mirror version.
+	// (String) Honeypot Mirror version.
 	HoneypotImageVersion pulumi.StringInput `pulumi:"honeypotImageVersion"`
-	// The image ID of the honeypot.The value is the same as `honeypotImageId`.
+	// (String) The image ID of the honeypot.The value is the same as `honeypotImageId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
+	// (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`logType`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`portStr`: supports port strings-**type**: type
 	Multiports pulumi.StringInput `pulumi:"multiports"`
-	// Honeypot-supported protocols.
+	// (String) Honeypot-supported protocols.
 	Proto pulumi.StringInput `pulumi:"proto"`
-	// Honeypot service port.
+	// (String) Honeypot service port.
 	ServicePort pulumi.StringInput `pulumi:"servicePort"`
-	// Honeypot configuration parameter template.
+	// (String) Honeypot configuration parameter template.
 	Template pulumi.StringInput `pulumi:"template"`
 }
 
@@ -3699,52 +7526,52 @@ func (o GetHoneypotImagesImageOutput) ToGetHoneypotImagesImageOutputWithContext(
 	return o
 }
 
-// The name of the honeypot image display.
+// (String) The name of the honeypot image display.
 func (o GetHoneypotImagesImageOutput) HoneypotImageDisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.HoneypotImageDisplayName }).(pulumi.StringOutput)
 }
 
-// The image ID of the honeypot.
+// (String) The image ID of the honeypot.
 func (o GetHoneypotImagesImageOutput) HoneypotImageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.HoneypotImageId }).(pulumi.StringOutput)
 }
 
-// Honeypot mirror name.
+// (String) Honeypot mirror name.
 func (o GetHoneypotImagesImageOutput) HoneypotImageName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.HoneypotImageName }).(pulumi.StringOutput)
 }
 
-// Honeypot mirror type.
+// (String) Honeypot mirror type.
 func (o GetHoneypotImagesImageOutput) HoneypotImageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.HoneypotImageType }).(pulumi.StringOutput)
 }
 
-// Honeypot Mirror version.
+// (String) Honeypot Mirror version.
 func (o GetHoneypotImagesImageOutput) HoneypotImageVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.HoneypotImageVersion }).(pulumi.StringOutput)
 }
 
-// The image ID of the honeypot.The value is the same as `honeypotImageId`.
+// (String) The image ID of the honeypot.The value is the same as `honeypotImageId`.
 func (o GetHoneypotImagesImageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Ports supported by honeypots. In JSON format. Contains the following fields:-**log_type**: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-**port_str**: supports port strings-**type**: type
+// (String) Ports supported by honeypots. In JSON format. Contains the following fields:-`logType`: log type-**proto**: Support Protocol-**description**: description-**ports**: supports Port collection-`portStr`: supports port strings-**type**: type
 func (o GetHoneypotImagesImageOutput) Multiports() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.Multiports }).(pulumi.StringOutput)
 }
 
-// Honeypot-supported protocols.
+// (String) Honeypot-supported protocols.
 func (o GetHoneypotImagesImageOutput) Proto() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.Proto }).(pulumi.StringOutput)
 }
 
-// Honeypot service port.
+// (String) Honeypot service port.
 func (o GetHoneypotImagesImageOutput) ServicePort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.ServicePort }).(pulumi.StringOutput)
 }
 
-// Honeypot configuration parameter template.
+// (String) Honeypot configuration parameter template.
 func (o GetHoneypotImagesImageOutput) Template() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotImagesImage) string { return v.Template }).(pulumi.StringOutput)
 }
@@ -3770,20 +7597,22 @@ func (o GetHoneypotImagesImageArrayOutput) Index(i pulumi.IntInput) GetHoneypotI
 }
 
 type GetHoneypotNodesNode struct {
-	// Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+	// (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
 	AllowHoneypotAccessInternet bool `pulumi:"allowHoneypotAccessInternet"`
-	// Number of probes available.
-	AvailableProbeNum int    `pulumi:"availableProbeNum"`
-	CreateTime        string `pulumi:"createTime"`
-	// The ID of the Honeypot management node.
+	// (Int) Number of probes available.
+	AvailableProbeNum int `pulumi:"availableProbeNum"`
+	// (String) The creation time of the honeypot management node.
+	CreateTime string `pulumi:"createTime"`
+	// (String) The ID of the Honeypot management node.
 	Id string `pulumi:"id"`
 	// Honeypot management node id.
 	NodeId string `pulumi:"nodeId"`
 	// The name of the management node.
 	NodeName string `pulumi:"nodeName"`
-	// Release the collection of network segments.
+	// (List) Release the collection of network segments.
 	SecurityGroupProbeIpLists []string `pulumi:"securityGroupProbeIpLists"`
-	Status                    int      `pulumi:"status"`
+	// (Int) The status of the honeypot management node.
+	Status int `pulumi:"status"`
 }
 
 // GetHoneypotNodesNodeInput is an input type that accepts GetHoneypotNodesNodeArgs and GetHoneypotNodesNodeOutput values.
@@ -3798,20 +7627,22 @@ type GetHoneypotNodesNodeInput interface {
 }
 
 type GetHoneypotNodesNodeArgs struct {
-	// Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+	// (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
 	AllowHoneypotAccessInternet pulumi.BoolInput `pulumi:"allowHoneypotAccessInternet"`
-	// Number of probes available.
-	AvailableProbeNum pulumi.IntInput    `pulumi:"availableProbeNum"`
-	CreateTime        pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Honeypot management node.
+	// (Int) Number of probes available.
+	AvailableProbeNum pulumi.IntInput `pulumi:"availableProbeNum"`
+	// (String) The creation time of the honeypot management node.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) The ID of the Honeypot management node.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Honeypot management node id.
 	NodeId pulumi.StringInput `pulumi:"nodeId"`
 	// The name of the management node.
 	NodeName pulumi.StringInput `pulumi:"nodeName"`
-	// Release the collection of network segments.
+	// (List) Release the collection of network segments.
 	SecurityGroupProbeIpLists pulumi.StringArrayInput `pulumi:"securityGroupProbeIpLists"`
-	Status                    pulumi.IntInput         `pulumi:"status"`
+	// (Int) The status of the honeypot management node.
+	Status pulumi.IntInput `pulumi:"status"`
 }
 
 func (GetHoneypotNodesNodeArgs) ElementType() reflect.Type {
@@ -3865,21 +7696,22 @@ func (o GetHoneypotNodesNodeOutput) ToGetHoneypotNodesNodeOutputWithContext(ctx 
 	return o
 }
 
-// Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
+// (Bool) Whether to allow honeypot access to the external network. Value:-**true**: Allow-**false**: Disabled
 func (o GetHoneypotNodesNodeOutput) AllowHoneypotAccessInternet() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHoneypotNodesNode) bool { return v.AllowHoneypotAccessInternet }).(pulumi.BoolOutput)
 }
 
-// Number of probes available.
+// (Int) Number of probes available.
 func (o GetHoneypotNodesNodeOutput) AvailableProbeNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHoneypotNodesNode) int { return v.AvailableProbeNum }).(pulumi.IntOutput)
 }
 
+// (String) The creation time of the honeypot management node.
 func (o GetHoneypotNodesNodeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotNodesNode) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Honeypot management node.
+// (String) The ID of the Honeypot management node.
 func (o GetHoneypotNodesNodeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotNodesNode) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3894,11 +7726,12 @@ func (o GetHoneypotNodesNodeOutput) NodeName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotNodesNode) string { return v.NodeName }).(pulumi.StringOutput)
 }
 
-// Release the collection of network segments.
+// (List) Release the collection of network segments.
 func (o GetHoneypotNodesNodeOutput) SecurityGroupProbeIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotNodesNode) []string { return v.SecurityGroupProbeIpLists }).(pulumi.StringArrayOutput)
 }
 
+// (Int) The status of the honeypot management node.
 func (o GetHoneypotNodesNodeOutput) Status() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHoneypotNodesNode) int { return v.Status }).(pulumi.IntOutput)
 }
@@ -3926,9 +7759,9 @@ func (o GetHoneypotNodesNodeArrayOutput) Index(i pulumi.IntInput) GetHoneypotNod
 type GetHoneypotPresetsPreset struct {
 	// Honeypot mirror name
 	HoneypotImageName string `pulumi:"honeypotImageName"`
-	// Unique ID of honeypot Template.
+	// (String) Unique ID of honeypot Template.
 	HoneypotPresetId string `pulumi:"honeypotPresetId"`
-	// The id of the Honeypot template.
+	// (String) The id of the Honeypot template.
 	Id string `pulumi:"id"`
 	// Honeypot template custom parameters.
 	Metas []GetHoneypotPresetsPresetMeta `pulumi:"metas"`
@@ -3952,9 +7785,9 @@ type GetHoneypotPresetsPresetInput interface {
 type GetHoneypotPresetsPresetArgs struct {
 	// Honeypot mirror name
 	HoneypotImageName pulumi.StringInput `pulumi:"honeypotImageName"`
-	// Unique ID of honeypot Template.
+	// (String) Unique ID of honeypot Template.
 	HoneypotPresetId pulumi.StringInput `pulumi:"honeypotPresetId"`
-	// The id of the Honeypot template.
+	// (String) The id of the Honeypot template.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Honeypot template custom parameters.
 	Metas GetHoneypotPresetsPresetMetaArrayInput `pulumi:"metas"`
@@ -4020,12 +7853,12 @@ func (o GetHoneypotPresetsPresetOutput) HoneypotImageName() pulumi.StringOutput 
 	return o.ApplyT(func(v GetHoneypotPresetsPreset) string { return v.HoneypotImageName }).(pulumi.StringOutput)
 }
 
-// Unique ID of honeypot Template.
+// (String) Unique ID of honeypot Template.
 func (o GetHoneypotPresetsPresetOutput) HoneypotPresetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsPreset) string { return v.HoneypotPresetId }).(pulumi.StringOutput)
 }
 
-// The id of the Honeypot template.
+// (String) The id of the Honeypot template.
 func (o GetHoneypotPresetsPresetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsPreset) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4066,11 +7899,11 @@ func (o GetHoneypotPresetsPresetArrayOutput) Index(i pulumi.IntInput) GetHoneypo
 }
 
 type GetHoneypotPresetsPresetMeta struct {
-	// Burp counter.
+	// (String) Burp counter.
 	Burp string `pulumi:"burp"`
-	// Social traceability.
+	// (Bool) Social traceability.
 	PortraitOption bool `pulumi:"portraitOption"`
-	// Git countered.
+	// (String) Git countered.
 	TrojanGit string `pulumi:"trojanGit"`
 }
 
@@ -4086,11 +7919,11 @@ type GetHoneypotPresetsPresetMetaInput interface {
 }
 
 type GetHoneypotPresetsPresetMetaArgs struct {
-	// Burp counter.
+	// (String) Burp counter.
 	Burp pulumi.StringInput `pulumi:"burp"`
-	// Social traceability.
+	// (Bool) Social traceability.
 	PortraitOption pulumi.BoolInput `pulumi:"portraitOption"`
-	// Git countered.
+	// (String) Git countered.
 	TrojanGit pulumi.StringInput `pulumi:"trojanGit"`
 }
 
@@ -4145,17 +7978,17 @@ func (o GetHoneypotPresetsPresetMetaOutput) ToGetHoneypotPresetsPresetMetaOutput
 	return o
 }
 
-// Burp counter.
+// (String) Burp counter.
 func (o GetHoneypotPresetsPresetMetaOutput) Burp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsPresetMeta) string { return v.Burp }).(pulumi.StringOutput)
 }
 
-// Social traceability.
+// (Bool) Social traceability.
 func (o GetHoneypotPresetsPresetMetaOutput) PortraitOption() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsPresetMeta) bool { return v.PortraitOption }).(pulumi.BoolOutput)
 }
 
-// Git countered.
+// (String) Git countered.
 func (o GetHoneypotPresetsPresetMetaOutput) TrojanGit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotPresetsPresetMeta) string { return v.TrojanGit }).(pulumi.StringOutput)
 }
@@ -4181,28 +8014,29 @@ func (o GetHoneypotPresetsPresetMetaArrayOutput) Index(i pulumi.IntInput) GetHon
 }
 
 type GetHoneypotProbesProbe struct {
-	// ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
+	// (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
 	Arp bool `pulumi:"arp"`
-	// The ID of the management node.
+	// (String) The ID of the management node.
 	ControlNodeId string `pulumi:"controlNodeId"`
 	// Probe name
-	DisplayName       string                                   `pulumi:"displayName"`
+	DisplayName string `pulumi:"displayName"`
+	// A list of honeypot bind. Available when `enableDetails` is on.
 	HoneypotBindLists []GetHoneypotProbesProbeHoneypotBindList `pulumi:"honeypotBindLists"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	HoneypotProbeId string `pulumi:"honeypotProbeId"`
-	// The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
+	// (String) The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
 	Id string `pulumi:"id"`
-	// Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
+	// (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
 	Ping bool `pulumi:"ping"`
-	// Probe type
+	// The probe type. Supported values:
 	ProbeType string `pulumi:"probeType"`
-	// Listen to the IP address list. Available when `enableDetails` is on.
+	// (List) Listen to the IP address list. Available when `enableDetails` is on.
 	ServiceIpLists []string `pulumi:"serviceIpLists"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
-	// Machine uuid. Has a value when the type is `hostProbe`.
+	// (String) Machine uuid. Has a value when the type is `hostProbe`.
 	Uuid string `pulumi:"uuid"`
-	// The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
+	// (String) The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -4218,28 +8052,29 @@ type GetHoneypotProbesProbeInput interface {
 }
 
 type GetHoneypotProbesProbeArgs struct {
-	// ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
+	// (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
 	Arp pulumi.BoolInput `pulumi:"arp"`
-	// The ID of the management node.
+	// (String) The ID of the management node.
 	ControlNodeId pulumi.StringInput `pulumi:"controlNodeId"`
 	// Probe name
-	DisplayName       pulumi.StringInput                               `pulumi:"displayName"`
+	DisplayName pulumi.StringInput `pulumi:"displayName"`
+	// A list of honeypot bind. Available when `enableDetails` is on.
 	HoneypotBindLists GetHoneypotProbesProbeHoneypotBindListArrayInput `pulumi:"honeypotBindLists"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	HoneypotProbeId pulumi.StringInput `pulumi:"honeypotProbeId"`
-	// The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
+	// (String) The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
+	// (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
 	Ping pulumi.BoolInput `pulumi:"ping"`
-	// Probe type
+	// The probe type. Supported values:
 	ProbeType pulumi.StringInput `pulumi:"probeType"`
-	// Listen to the IP address list. Available when `enableDetails` is on.
+	// (List) Listen to the IP address list. Available when `enableDetails` is on.
 	ServiceIpLists pulumi.StringArrayInput `pulumi:"serviceIpLists"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
-	// Machine uuid. Has a value when the type is `hostProbe`.
+	// (String) Machine uuid. Has a value when the type is `hostProbe`.
 	Uuid pulumi.StringInput `pulumi:"uuid"`
-	// The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
+	// (String) The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -4294,12 +8129,12 @@ func (o GetHoneypotProbesProbeOutput) ToGetHoneypotProbesProbeOutputWithContext(
 	return o
 }
 
-// ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
+// (Bool) ARP spoofing detection.-**true**: Enable-**false**: Disabled. Available when `enableDetails` is on.
 func (o GetHoneypotProbesProbeOutput) Arp() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) bool { return v.Arp }).(pulumi.BoolOutput)
 }
 
-// The ID of the management node.
+// (String) The ID of the management node.
 func (o GetHoneypotProbesProbeOutput) ControlNodeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.ControlNodeId }).(pulumi.StringOutput)
 }
@@ -4309,46 +8144,47 @@ func (o GetHoneypotProbesProbeOutput) DisplayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.DisplayName }).(pulumi.StringOutput)
 }
 
+// A list of honeypot bind. Available when `enableDetails` is on.
 func (o GetHoneypotProbesProbeOutput) HoneypotBindLists() GetHoneypotProbesProbeHoneypotBindListArrayOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) []GetHoneypotProbesProbeHoneypotBindList { return v.HoneypotBindLists }).(GetHoneypotProbesProbeHoneypotBindListArrayOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o GetHoneypotProbesProbeOutput) HoneypotProbeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.HoneypotProbeId }).(pulumi.StringOutput)
 }
 
-// The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
+// (String) The ID of the honeypot probe. Its value is the same as `honeypotProbeId`.
 func (o GetHoneypotProbesProbeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
+// (Bool) Ping scan detection. Value:**true**: Enable **false**: Disabled. Available when `enableDetails` is on.
 func (o GetHoneypotProbesProbeOutput) Ping() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) bool { return v.Ping }).(pulumi.BoolOutput)
 }
 
-// Probe type
+// The probe type. Supported values:
 func (o GetHoneypotProbesProbeOutput) ProbeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.ProbeType }).(pulumi.StringOutput)
 }
 
-// Listen to the IP address list. Available when `enableDetails` is on.
+// (List) Listen to the IP address list. Available when `enableDetails` is on.
 func (o GetHoneypotProbesProbeOutput) ServiceIpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) []string { return v.ServiceIpLists }).(pulumi.StringArrayOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetHoneypotProbesProbeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// Machine uuid. Has a value when the type is `hostProbe`.
+// (String) Machine uuid. Has a value when the type is `hostProbe`.
 func (o GetHoneypotProbesProbeOutput) Uuid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.Uuid }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
+// (String) The ID of the VPC. Has a value when the type is `vpcBlackHoleProbe`.
 func (o GetHoneypotProbesProbeOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbe) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -4376,7 +8212,8 @@ func (o GetHoneypotProbesProbeArrayOutput) Index(i pulumi.IntInput) GetHoneypotP
 type GetHoneypotProbesProbeHoneypotBindList struct {
 	// List of listening ports. Available when `enableDetails` is on.
 	BindPortLists []GetHoneypotProbesProbeHoneypotBindListBindPortList `pulumi:"bindPortLists"`
-	HoneypotId    string                                               `pulumi:"honeypotId"`
+	// (String) Honeypot ID.
+	HoneypotId string `pulumi:"honeypotId"`
 }
 
 // GetHoneypotProbesProbeHoneypotBindListInput is an input type that accepts GetHoneypotProbesProbeHoneypotBindListArgs and GetHoneypotProbesProbeHoneypotBindListOutput values.
@@ -4393,7 +8230,8 @@ type GetHoneypotProbesProbeHoneypotBindListInput interface {
 type GetHoneypotProbesProbeHoneypotBindListArgs struct {
 	// List of listening ports. Available when `enableDetails` is on.
 	BindPortLists GetHoneypotProbesProbeHoneypotBindListBindPortListArrayInput `pulumi:"bindPortLists"`
-	HoneypotId    pulumi.StringInput                                           `pulumi:"honeypotId"`
+	// (String) Honeypot ID.
+	HoneypotId pulumi.StringInput `pulumi:"honeypotId"`
 }
 
 func (GetHoneypotProbesProbeHoneypotBindListArgs) ElementType() reflect.Type {
@@ -4454,6 +8292,7 @@ func (o GetHoneypotProbesProbeHoneypotBindListOutput) BindPortLists() GetHoneypo
 	}).(GetHoneypotProbesProbeHoneypotBindListBindPortListArrayOutput)
 }
 
+// (String) Honeypot ID.
 func (o GetHoneypotProbesProbeHoneypotBindListOutput) HoneypotId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbeHoneypotBindList) string { return v.HoneypotId }).(pulumi.StringOutput)
 }
@@ -4479,15 +8318,15 @@ func (o GetHoneypotProbesProbeHoneypotBindListArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetHoneypotProbesProbeHoneypotBindListBindPortList struct {
-	// Whether to bind the port.
+	// (Bool) Whether to bind the port.
 	BindPort bool `pulumi:"bindPort"`
-	// End port.
+	// (Int) End port.
 	EndPort int `pulumi:"endPort"`
-	// Whether the port is fixed.
+	// (Bool) Whether the port is fixed.
 	Fixed bool `pulumi:"fixed"`
-	// Start port.
+	// (Int) Start port.
 	StartPort int `pulumi:"startPort"`
-	// Destination port.
+	// (Int) Destination port.
 	TargetPort int `pulumi:"targetPort"`
 }
 
@@ -4503,15 +8342,15 @@ type GetHoneypotProbesProbeHoneypotBindListBindPortListInput interface {
 }
 
 type GetHoneypotProbesProbeHoneypotBindListBindPortListArgs struct {
-	// Whether to bind the port.
+	// (Bool) Whether to bind the port.
 	BindPort pulumi.BoolInput `pulumi:"bindPort"`
-	// End port.
+	// (Int) End port.
 	EndPort pulumi.IntInput `pulumi:"endPort"`
-	// Whether the port is fixed.
+	// (Bool) Whether the port is fixed.
 	Fixed pulumi.BoolInput `pulumi:"fixed"`
-	// Start port.
+	// (Int) Start port.
 	StartPort pulumi.IntInput `pulumi:"startPort"`
-	// Destination port.
+	// (Int) Destination port.
 	TargetPort pulumi.IntInput `pulumi:"targetPort"`
 }
 
@@ -4566,27 +8405,27 @@ func (o GetHoneypotProbesProbeHoneypotBindListBindPortListOutput) ToGetHoneypotP
 	return o
 }
 
-// Whether to bind the port.
+// (Bool) Whether to bind the port.
 func (o GetHoneypotProbesProbeHoneypotBindListBindPortListOutput) BindPort() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbeHoneypotBindListBindPortList) bool { return v.BindPort }).(pulumi.BoolOutput)
 }
 
-// End port.
+// (Int) End port.
 func (o GetHoneypotProbesProbeHoneypotBindListBindPortListOutput) EndPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbeHoneypotBindListBindPortList) int { return v.EndPort }).(pulumi.IntOutput)
 }
 
-// Whether the port is fixed.
+// (Bool) Whether the port is fixed.
 func (o GetHoneypotProbesProbeHoneypotBindListBindPortListOutput) Fixed() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbeHoneypotBindListBindPortList) bool { return v.Fixed }).(pulumi.BoolOutput)
 }
 
-// Start port.
+// (Int) Start port.
 func (o GetHoneypotProbesProbeHoneypotBindListBindPortListOutput) StartPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbeHoneypotBindListBindPortList) int { return v.StartPort }).(pulumi.IntOutput)
 }
 
-// Destination port.
+// (Int) Destination port.
 func (o GetHoneypotProbesProbeHoneypotBindListBindPortListOutput) TargetPort() pulumi.IntOutput {
 	return o.ApplyT(func(v GetHoneypotProbesProbeHoneypotBindListBindPortList) int { return v.TargetPort }).(pulumi.IntOutput)
 }
@@ -4612,15 +8451,15 @@ func (o GetHoneypotProbesProbeHoneypotBindListBindPortListArrayOutput) Index(i p
 }
 
 type GetInstancesInstance struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime string `pulumi:"createTime"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id string `pulumi:"id"`
 	// The first ID of the resource
 	InstanceId string `pulumi:"instanceId"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 }
 
@@ -4636,15 +8475,15 @@ type GetInstancesInstanceInput interface {
 }
 
 type GetInstancesInstanceArgs struct {
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// ID of the instance.
+	// (String) ID of the instance.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The first ID of the resource
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4699,12 +8538,12 @@ func (o GetInstancesInstanceOutput) ToGetInstancesInstanceOutputWithContext(ctx 
 	return o
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o GetInstancesInstanceOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// ID of the instance.
+// (String) ID of the instance.
 func (o GetInstancesInstanceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4714,12 +8553,12 @@ func (o GetInstancesInstanceOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetInstancesInstanceOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetInstancesInstanceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesInstance) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4744,16 +8583,1311 @@ func (o GetInstancesInstanceArrayOutput) Index(i pulumi.IntInput) GetInstancesIn
 	}).(GetInstancesInstanceOutput)
 }
 
-type GetVulWhitelistsWhitelist struct {
-	// The ID of the Vul Whitelist.
+type GetNormalizationRulesRule struct {
+	// (String) The creation time of the normalization rule, in epoch milliseconds.
+	CreateTime string `pulumi:"createTime"`
+	// (String) Whether non-standard fields are packed into `extendContent`. Valid values: `enabled`, `disabled`.
+	ExtendContentPacked string `pulumi:"extendContentPacked"`
+	// (String) The storage mode of extended fields. Valid values: `flat`, `pack`, `reject`.
+	ExtendFieldStoreMode string `pulumi:"extendFieldStoreMode"`
+	// (String) The ID of the normalization rule.
 	Id string `pulumi:"id"`
-	// Reason for adding whitelist.
+	// The ID of the normalization category to filter, for example `NETWORK_CATEGORY`.
+	NormalizationCategoryId string `pulumi:"normalizationCategoryId"`
+	// (String) The field source of the normalization rule. Valid values: `native` (raw log) and `normalized` (normalized log).
+	NormalizationFieldSource string `pulumi:"normalizationFieldSource"`
+	// (String) The description of the normalization rule.
+	NormalizationRuleDescription string `pulumi:"normalizationRuleDescription"`
+	// (String) The expression of the normalization rule.
+	NormalizationRuleExpression string `pulumi:"normalizationRuleExpression"`
+	// (String) The format of the normalization rule expression.
+	NormalizationRuleFormat string `pulumi:"normalizationRuleFormat"`
+	// (String) The mode of the normalization rule. Valid values: `both`, `scan`, `realtime`.
+	NormalizationRuleMode string `pulumi:"normalizationRuleMode"`
+	// The name of the normalization rule to filter.
+	NormalizationRuleName string `pulumi:"normalizationRuleName"`
+	// (String) The status of the normalization rule.
+	NormalizationRuleStatus string `pulumi:"normalizationRuleStatus"`
+	// The type of the normalization rules to filter. Valid values: `custom`, `preset`.
+	NormalizationRuleType string `pulumi:"normalizationRuleType"`
+	// (String) The current version of the normalization rule, as returned by the list API.
+	NormalizationRuleVersion string `pulumi:"normalizationRuleVersion"`
+	// The ID of the normalization schema to filter, for example `HTTP_ACTIVITY`.
+	NormalizationSchemaId string `pulumi:"normalizationSchemaId"`
+	// The ID of the normalization security domain to filter, for example `NETWORK_AND_WEB_SECURITY`.
+	NormalizationSecurityDomainId string `pulumi:"normalizationSecurityDomainId"`
+	// The ID of the product to filter, for example `general`.
+	ProductId string `pulumi:"productId"`
+	// (String) The update time of the normalization rule, in epoch milliseconds.
+	UpdateTime string `pulumi:"updateTime"`
+	// The ID of the vendor to filter, for example `general`.
+	VendorId string `pulumi:"vendorId"`
+}
+
+// GetNormalizationRulesRuleInput is an input type that accepts GetNormalizationRulesRuleArgs and GetNormalizationRulesRuleOutput values.
+// You can construct a concrete instance of `GetNormalizationRulesRuleInput` via:
+//
+//	GetNormalizationRulesRuleArgs{...}
+type GetNormalizationRulesRuleInput interface {
+	pulumi.Input
+
+	ToGetNormalizationRulesRuleOutput() GetNormalizationRulesRuleOutput
+	ToGetNormalizationRulesRuleOutputWithContext(context.Context) GetNormalizationRulesRuleOutput
+}
+
+type GetNormalizationRulesRuleArgs struct {
+	// (String) The creation time of the normalization rule, in epoch milliseconds.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (String) Whether non-standard fields are packed into `extendContent`. Valid values: `enabled`, `disabled`.
+	ExtendContentPacked pulumi.StringInput `pulumi:"extendContentPacked"`
+	// (String) The storage mode of extended fields. Valid values: `flat`, `pack`, `reject`.
+	ExtendFieldStoreMode pulumi.StringInput `pulumi:"extendFieldStoreMode"`
+	// (String) The ID of the normalization rule.
+	Id pulumi.StringInput `pulumi:"id"`
+	// The ID of the normalization category to filter, for example `NETWORK_CATEGORY`.
+	NormalizationCategoryId pulumi.StringInput `pulumi:"normalizationCategoryId"`
+	// (String) The field source of the normalization rule. Valid values: `native` (raw log) and `normalized` (normalized log).
+	NormalizationFieldSource pulumi.StringInput `pulumi:"normalizationFieldSource"`
+	// (String) The description of the normalization rule.
+	NormalizationRuleDescription pulumi.StringInput `pulumi:"normalizationRuleDescription"`
+	// (String) The expression of the normalization rule.
+	NormalizationRuleExpression pulumi.StringInput `pulumi:"normalizationRuleExpression"`
+	// (String) The format of the normalization rule expression.
+	NormalizationRuleFormat pulumi.StringInput `pulumi:"normalizationRuleFormat"`
+	// (String) The mode of the normalization rule. Valid values: `both`, `scan`, `realtime`.
+	NormalizationRuleMode pulumi.StringInput `pulumi:"normalizationRuleMode"`
+	// The name of the normalization rule to filter.
+	NormalizationRuleName pulumi.StringInput `pulumi:"normalizationRuleName"`
+	// (String) The status of the normalization rule.
+	NormalizationRuleStatus pulumi.StringInput `pulumi:"normalizationRuleStatus"`
+	// The type of the normalization rules to filter. Valid values: `custom`, `preset`.
+	NormalizationRuleType pulumi.StringInput `pulumi:"normalizationRuleType"`
+	// (String) The current version of the normalization rule, as returned by the list API.
+	NormalizationRuleVersion pulumi.StringInput `pulumi:"normalizationRuleVersion"`
+	// The ID of the normalization schema to filter, for example `HTTP_ACTIVITY`.
+	NormalizationSchemaId pulumi.StringInput `pulumi:"normalizationSchemaId"`
+	// The ID of the normalization security domain to filter, for example `NETWORK_AND_WEB_SECURITY`.
+	NormalizationSecurityDomainId pulumi.StringInput `pulumi:"normalizationSecurityDomainId"`
+	// The ID of the product to filter, for example `general`.
+	ProductId pulumi.StringInput `pulumi:"productId"`
+	// (String) The update time of the normalization rule, in epoch milliseconds.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+	// The ID of the vendor to filter, for example `general`.
+	VendorId pulumi.StringInput `pulumi:"vendorId"`
+}
+
+func (GetNormalizationRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNormalizationRulesRule)(nil)).Elem()
+}
+
+func (i GetNormalizationRulesRuleArgs) ToGetNormalizationRulesRuleOutput() GetNormalizationRulesRuleOutput {
+	return i.ToGetNormalizationRulesRuleOutputWithContext(context.Background())
+}
+
+func (i GetNormalizationRulesRuleArgs) ToGetNormalizationRulesRuleOutputWithContext(ctx context.Context) GetNormalizationRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNormalizationRulesRuleOutput)
+}
+
+// GetNormalizationRulesRuleArrayInput is an input type that accepts GetNormalizationRulesRuleArray and GetNormalizationRulesRuleArrayOutput values.
+// You can construct a concrete instance of `GetNormalizationRulesRuleArrayInput` via:
+//
+//	GetNormalizationRulesRuleArray{ GetNormalizationRulesRuleArgs{...} }
+type GetNormalizationRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetNormalizationRulesRuleArrayOutput() GetNormalizationRulesRuleArrayOutput
+	ToGetNormalizationRulesRuleArrayOutputWithContext(context.Context) GetNormalizationRulesRuleArrayOutput
+}
+
+type GetNormalizationRulesRuleArray []GetNormalizationRulesRuleInput
+
+func (GetNormalizationRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNormalizationRulesRule)(nil)).Elem()
+}
+
+func (i GetNormalizationRulesRuleArray) ToGetNormalizationRulesRuleArrayOutput() GetNormalizationRulesRuleArrayOutput {
+	return i.ToGetNormalizationRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetNormalizationRulesRuleArray) ToGetNormalizationRulesRuleArrayOutputWithContext(ctx context.Context) GetNormalizationRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetNormalizationRulesRuleArrayOutput)
+}
+
+type GetNormalizationRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (GetNormalizationRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetNormalizationRulesRule)(nil)).Elem()
+}
+
+func (o GetNormalizationRulesRuleOutput) ToGetNormalizationRulesRuleOutput() GetNormalizationRulesRuleOutput {
+	return o
+}
+
+func (o GetNormalizationRulesRuleOutput) ToGetNormalizationRulesRuleOutputWithContext(ctx context.Context) GetNormalizationRulesRuleOutput {
+	return o
+}
+
+// (String) The creation time of the normalization rule, in epoch milliseconds.
+func (o GetNormalizationRulesRuleOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (String) Whether non-standard fields are packed into `extendContent`. Valid values: `enabled`, `disabled`.
+func (o GetNormalizationRulesRuleOutput) ExtendContentPacked() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.ExtendContentPacked }).(pulumi.StringOutput)
+}
+
+// (String) The storage mode of extended fields. Valid values: `flat`, `pack`, `reject`.
+func (o GetNormalizationRulesRuleOutput) ExtendFieldStoreMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.ExtendFieldStoreMode }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the normalization rule.
+func (o GetNormalizationRulesRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// The ID of the normalization category to filter, for example `NETWORK_CATEGORY`.
+func (o GetNormalizationRulesRuleOutput) NormalizationCategoryId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationCategoryId }).(pulumi.StringOutput)
+}
+
+// (String) The field source of the normalization rule. Valid values: `native` (raw log) and `normalized` (normalized log).
+func (o GetNormalizationRulesRuleOutput) NormalizationFieldSource() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationFieldSource }).(pulumi.StringOutput)
+}
+
+// (String) The description of the normalization rule.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleDescription }).(pulumi.StringOutput)
+}
+
+// (String) The expression of the normalization rule.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleExpression() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleExpression }).(pulumi.StringOutput)
+}
+
+// (String) The format of the normalization rule expression.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleFormat() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleFormat }).(pulumi.StringOutput)
+}
+
+// (String) The mode of the normalization rule. Valid values: `both`, `scan`, `realtime`.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleMode() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleMode }).(pulumi.StringOutput)
+}
+
+// The name of the normalization rule to filter.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleName }).(pulumi.StringOutput)
+}
+
+// (String) The status of the normalization rule.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleStatus }).(pulumi.StringOutput)
+}
+
+// The type of the normalization rules to filter. Valid values: `custom`, `preset`.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleType }).(pulumi.StringOutput)
+}
+
+// (String) The current version of the normalization rule, as returned by the list API.
+func (o GetNormalizationRulesRuleOutput) NormalizationRuleVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationRuleVersion }).(pulumi.StringOutput)
+}
+
+// The ID of the normalization schema to filter, for example `HTTP_ACTIVITY`.
+func (o GetNormalizationRulesRuleOutput) NormalizationSchemaId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationSchemaId }).(pulumi.StringOutput)
+}
+
+// The ID of the normalization security domain to filter, for example `NETWORK_AND_WEB_SECURITY`.
+func (o GetNormalizationRulesRuleOutput) NormalizationSecurityDomainId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.NormalizationSecurityDomainId }).(pulumi.StringOutput)
+}
+
+// The ID of the product to filter, for example `general`.
+func (o GetNormalizationRulesRuleOutput) ProductId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.ProductId }).(pulumi.StringOutput)
+}
+
+// (String) The update time of the normalization rule, in epoch milliseconds.
+func (o GetNormalizationRulesRuleOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+// The ID of the vendor to filter, for example `general`.
+func (o GetNormalizationRulesRuleOutput) VendorId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetNormalizationRulesRule) string { return v.VendorId }).(pulumi.StringOutput)
+}
+
+type GetNormalizationRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetNormalizationRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetNormalizationRulesRule)(nil)).Elem()
+}
+
+func (o GetNormalizationRulesRuleArrayOutput) ToGetNormalizationRulesRuleArrayOutput() GetNormalizationRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetNormalizationRulesRuleArrayOutput) ToGetNormalizationRulesRuleArrayOutputWithContext(ctx context.Context) GetNormalizationRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetNormalizationRulesRuleArrayOutput) Index(i pulumi.IntInput) GetNormalizationRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetNormalizationRulesRule {
+		return vs[0].([]GetNormalizationRulesRule)[vs[1].(int)]
+	}).(GetNormalizationRulesRuleOutput)
+}
+
+type GetPlaybooksPlaybook struct {
+	// (Computed, String) The time when the playbook was created, as a millisecond timestamp.
+	CreateTime string `pulumi:"createTime"`
+	// (Computed, String) The description of the playbook.
+	PlaybookDescription string `pulumi:"playbookDescription"`
+	// (Computed, String) The extension information of the playbook.
+	PlaybookExtension string `pulumi:"playbookExtension"`
+	// (Computed, List) The input parameter configuration list of the playbook. See `playbookInputConfigs` below.
+	PlaybookInputConfigs []GetPlaybooksPlaybookPlaybookInputConfig `pulumi:"playbookInputConfigs"`
+	// (Computed, String) The name of the playbook.
+	PlaybookName string `pulumi:"playbookName"`
+	// (Computed, List) The output parameter configuration list of the playbook. See `playbookOutputConfigs` below.
+	PlaybookOutputConfigs []GetPlaybooksPlaybookPlaybookOutputConfig `pulumi:"playbookOutputConfigs"`
+	// (Computed, String) The parameter type of the playbook.
+	PlaybookParamType string `pulumi:"playbookParamType"`
+	// (Computed, Int) The publishing status of the playbook. Valid values: `0` (not published) and `1` (published).
+	PlaybookStatus int `pulumi:"playbookStatus"`
+	// The type of the playbooks used to filter the results. Valid values: `preset`, `user` and `component`.
+	PlaybookType string `pulumi:"playbookType"`
+	// (Computed, String) The UUID of the playbook.
+	PlaybookUuid string `pulumi:"playbookUuid"`
+	// (Computed, String) The time when the playbook was last updated, as a millisecond timestamp.
+	UpdateTime string `pulumi:"updateTime"`
+}
+
+// GetPlaybooksPlaybookInput is an input type that accepts GetPlaybooksPlaybookArgs and GetPlaybooksPlaybookOutput values.
+// You can construct a concrete instance of `GetPlaybooksPlaybookInput` via:
+//
+//	GetPlaybooksPlaybookArgs{...}
+type GetPlaybooksPlaybookInput interface {
+	pulumi.Input
+
+	ToGetPlaybooksPlaybookOutput() GetPlaybooksPlaybookOutput
+	ToGetPlaybooksPlaybookOutputWithContext(context.Context) GetPlaybooksPlaybookOutput
+}
+
+type GetPlaybooksPlaybookArgs struct {
+	// (Computed, String) The time when the playbook was created, as a millisecond timestamp.
+	CreateTime pulumi.StringInput `pulumi:"createTime"`
+	// (Computed, String) The description of the playbook.
+	PlaybookDescription pulumi.StringInput `pulumi:"playbookDescription"`
+	// (Computed, String) The extension information of the playbook.
+	PlaybookExtension pulumi.StringInput `pulumi:"playbookExtension"`
+	// (Computed, List) The input parameter configuration list of the playbook. See `playbookInputConfigs` below.
+	PlaybookInputConfigs GetPlaybooksPlaybookPlaybookInputConfigArrayInput `pulumi:"playbookInputConfigs"`
+	// (Computed, String) The name of the playbook.
+	PlaybookName pulumi.StringInput `pulumi:"playbookName"`
+	// (Computed, List) The output parameter configuration list of the playbook. See `playbookOutputConfigs` below.
+	PlaybookOutputConfigs GetPlaybooksPlaybookPlaybookOutputConfigArrayInput `pulumi:"playbookOutputConfigs"`
+	// (Computed, String) The parameter type of the playbook.
+	PlaybookParamType pulumi.StringInput `pulumi:"playbookParamType"`
+	// (Computed, Int) The publishing status of the playbook. Valid values: `0` (not published) and `1` (published).
+	PlaybookStatus pulumi.IntInput `pulumi:"playbookStatus"`
+	// The type of the playbooks used to filter the results. Valid values: `preset`, `user` and `component`.
+	PlaybookType pulumi.StringInput `pulumi:"playbookType"`
+	// (Computed, String) The UUID of the playbook.
+	PlaybookUuid pulumi.StringInput `pulumi:"playbookUuid"`
+	// (Computed, String) The time when the playbook was last updated, as a millisecond timestamp.
+	UpdateTime pulumi.StringInput `pulumi:"updateTime"`
+}
+
+func (GetPlaybooksPlaybookArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlaybooksPlaybook)(nil)).Elem()
+}
+
+func (i GetPlaybooksPlaybookArgs) ToGetPlaybooksPlaybookOutput() GetPlaybooksPlaybookOutput {
+	return i.ToGetPlaybooksPlaybookOutputWithContext(context.Background())
+}
+
+func (i GetPlaybooksPlaybookArgs) ToGetPlaybooksPlaybookOutputWithContext(ctx context.Context) GetPlaybooksPlaybookOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlaybooksPlaybookOutput)
+}
+
+// GetPlaybooksPlaybookArrayInput is an input type that accepts GetPlaybooksPlaybookArray and GetPlaybooksPlaybookArrayOutput values.
+// You can construct a concrete instance of `GetPlaybooksPlaybookArrayInput` via:
+//
+//	GetPlaybooksPlaybookArray{ GetPlaybooksPlaybookArgs{...} }
+type GetPlaybooksPlaybookArrayInput interface {
+	pulumi.Input
+
+	ToGetPlaybooksPlaybookArrayOutput() GetPlaybooksPlaybookArrayOutput
+	ToGetPlaybooksPlaybookArrayOutputWithContext(context.Context) GetPlaybooksPlaybookArrayOutput
+}
+
+type GetPlaybooksPlaybookArray []GetPlaybooksPlaybookInput
+
+func (GetPlaybooksPlaybookArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlaybooksPlaybook)(nil)).Elem()
+}
+
+func (i GetPlaybooksPlaybookArray) ToGetPlaybooksPlaybookArrayOutput() GetPlaybooksPlaybookArrayOutput {
+	return i.ToGetPlaybooksPlaybookArrayOutputWithContext(context.Background())
+}
+
+func (i GetPlaybooksPlaybookArray) ToGetPlaybooksPlaybookArrayOutputWithContext(ctx context.Context) GetPlaybooksPlaybookArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlaybooksPlaybookArrayOutput)
+}
+
+type GetPlaybooksPlaybookOutput struct{ *pulumi.OutputState }
+
+func (GetPlaybooksPlaybookOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlaybooksPlaybook)(nil)).Elem()
+}
+
+func (o GetPlaybooksPlaybookOutput) ToGetPlaybooksPlaybookOutput() GetPlaybooksPlaybookOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookOutput) ToGetPlaybooksPlaybookOutputWithContext(ctx context.Context) GetPlaybooksPlaybookOutput {
+	return o
+}
+
+// (Computed, String) The time when the playbook was created, as a millisecond timestamp.
+func (o GetPlaybooksPlaybookOutput) CreateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.CreateTime }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The description of the playbook.
+func (o GetPlaybooksPlaybookOutput) PlaybookDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.PlaybookDescription }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The extension information of the playbook.
+func (o GetPlaybooksPlaybookOutput) PlaybookExtension() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.PlaybookExtension }).(pulumi.StringOutput)
+}
+
+// (Computed, List) The input parameter configuration list of the playbook. See `playbookInputConfigs` below.
+func (o GetPlaybooksPlaybookOutput) PlaybookInputConfigs() GetPlaybooksPlaybookPlaybookInputConfigArrayOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) []GetPlaybooksPlaybookPlaybookInputConfig { return v.PlaybookInputConfigs }).(GetPlaybooksPlaybookPlaybookInputConfigArrayOutput)
+}
+
+// (Computed, String) The name of the playbook.
+func (o GetPlaybooksPlaybookOutput) PlaybookName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.PlaybookName }).(pulumi.StringOutput)
+}
+
+// (Computed, List) The output parameter configuration list of the playbook. See `playbookOutputConfigs` below.
+func (o GetPlaybooksPlaybookOutput) PlaybookOutputConfigs() GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) []GetPlaybooksPlaybookPlaybookOutputConfig {
+		return v.PlaybookOutputConfigs
+	}).(GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput)
+}
+
+// (Computed, String) The parameter type of the playbook.
+func (o GetPlaybooksPlaybookOutput) PlaybookParamType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.PlaybookParamType }).(pulumi.StringOutput)
+}
+
+// (Computed, Int) The publishing status of the playbook. Valid values: `0` (not published) and `1` (published).
+func (o GetPlaybooksPlaybookOutput) PlaybookStatus() pulumi.IntOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) int { return v.PlaybookStatus }).(pulumi.IntOutput)
+}
+
+// The type of the playbooks used to filter the results. Valid values: `preset`, `user` and `component`.
+func (o GetPlaybooksPlaybookOutput) PlaybookType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.PlaybookType }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The UUID of the playbook.
+func (o GetPlaybooksPlaybookOutput) PlaybookUuid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.PlaybookUuid }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The time when the playbook was last updated, as a millisecond timestamp.
+func (o GetPlaybooksPlaybookOutput) UpdateTime() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybook) string { return v.UpdateTime }).(pulumi.StringOutput)
+}
+
+type GetPlaybooksPlaybookArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPlaybooksPlaybookArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlaybooksPlaybook)(nil)).Elem()
+}
+
+func (o GetPlaybooksPlaybookArrayOutput) ToGetPlaybooksPlaybookArrayOutput() GetPlaybooksPlaybookArrayOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookArrayOutput) ToGetPlaybooksPlaybookArrayOutputWithContext(ctx context.Context) GetPlaybooksPlaybookArrayOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookArrayOutput) Index(i pulumi.IntInput) GetPlaybooksPlaybookOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPlaybooksPlaybook {
+		return vs[0].([]GetPlaybooksPlaybook)[vs[1].(int)]
+	}).(GetPlaybooksPlaybookOutput)
+}
+
+type GetPlaybooksPlaybookPlaybookInputConfig struct {
+	// (Computed, Bool) Whether the input field is an array.
+	Arrayed bool `pulumi:"arrayed"`
+	// (Computed, String) The default value of the output field.
+	DefaultValue string `pulumi:"defaultValue"`
+	// (Computed, String) The regular expression used to validate the input field.
+	FieldCheckRegex string `pulumi:"fieldCheckRegex"`
+	// (Computed, String) The class of the input field. Valid values: `normal` and `custom`.
+	FieldClass string `pulumi:"fieldClass"`
+	// (Computed, String) The description of the output field.
+	FieldDescription string `pulumi:"fieldDescription"`
+	// (Computed, String) The example value of the output field.
+	FieldExample string `pulumi:"fieldExample"`
+	// (Computed, String) The name of the output field.
+	FieldName string `pulumi:"fieldName"`
+	// (Computed, String) The path of the input field. The API can return an empty value for top-level input fields; this data source exposes the returned value without substituting a configured value.
+	FieldPath string `pulumi:"fieldPath"`
+	// (Computed, String) The type of the output field.
+	FieldType string `pulumi:"fieldType"`
+	// (Computed, Bool) Whether the input field is required.
+	Required bool `pulumi:"required"`
+}
+
+// GetPlaybooksPlaybookPlaybookInputConfigInput is an input type that accepts GetPlaybooksPlaybookPlaybookInputConfigArgs and GetPlaybooksPlaybookPlaybookInputConfigOutput values.
+// You can construct a concrete instance of `GetPlaybooksPlaybookPlaybookInputConfigInput` via:
+//
+//	GetPlaybooksPlaybookPlaybookInputConfigArgs{...}
+type GetPlaybooksPlaybookPlaybookInputConfigInput interface {
+	pulumi.Input
+
+	ToGetPlaybooksPlaybookPlaybookInputConfigOutput() GetPlaybooksPlaybookPlaybookInputConfigOutput
+	ToGetPlaybooksPlaybookPlaybookInputConfigOutputWithContext(context.Context) GetPlaybooksPlaybookPlaybookInputConfigOutput
+}
+
+type GetPlaybooksPlaybookPlaybookInputConfigArgs struct {
+	// (Computed, Bool) Whether the input field is an array.
+	Arrayed pulumi.BoolInput `pulumi:"arrayed"`
+	// (Computed, String) The default value of the output field.
+	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
+	// (Computed, String) The regular expression used to validate the input field.
+	FieldCheckRegex pulumi.StringInput `pulumi:"fieldCheckRegex"`
+	// (Computed, String) The class of the input field. Valid values: `normal` and `custom`.
+	FieldClass pulumi.StringInput `pulumi:"fieldClass"`
+	// (Computed, String) The description of the output field.
+	FieldDescription pulumi.StringInput `pulumi:"fieldDescription"`
+	// (Computed, String) The example value of the output field.
+	FieldExample pulumi.StringInput `pulumi:"fieldExample"`
+	// (Computed, String) The name of the output field.
+	FieldName pulumi.StringInput `pulumi:"fieldName"`
+	// (Computed, String) The path of the input field. The API can return an empty value for top-level input fields; this data source exposes the returned value without substituting a configured value.
+	FieldPath pulumi.StringInput `pulumi:"fieldPath"`
+	// (Computed, String) The type of the output field.
+	FieldType pulumi.StringInput `pulumi:"fieldType"`
+	// (Computed, Bool) Whether the input field is required.
+	Required pulumi.BoolInput `pulumi:"required"`
+}
+
+func (GetPlaybooksPlaybookPlaybookInputConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlaybooksPlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (i GetPlaybooksPlaybookPlaybookInputConfigArgs) ToGetPlaybooksPlaybookPlaybookInputConfigOutput() GetPlaybooksPlaybookPlaybookInputConfigOutput {
+	return i.ToGetPlaybooksPlaybookPlaybookInputConfigOutputWithContext(context.Background())
+}
+
+func (i GetPlaybooksPlaybookPlaybookInputConfigArgs) ToGetPlaybooksPlaybookPlaybookInputConfigOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookInputConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlaybooksPlaybookPlaybookInputConfigOutput)
+}
+
+// GetPlaybooksPlaybookPlaybookInputConfigArrayInput is an input type that accepts GetPlaybooksPlaybookPlaybookInputConfigArray and GetPlaybooksPlaybookPlaybookInputConfigArrayOutput values.
+// You can construct a concrete instance of `GetPlaybooksPlaybookPlaybookInputConfigArrayInput` via:
+//
+//	GetPlaybooksPlaybookPlaybookInputConfigArray{ GetPlaybooksPlaybookPlaybookInputConfigArgs{...} }
+type GetPlaybooksPlaybookPlaybookInputConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetPlaybooksPlaybookPlaybookInputConfigArrayOutput() GetPlaybooksPlaybookPlaybookInputConfigArrayOutput
+	ToGetPlaybooksPlaybookPlaybookInputConfigArrayOutputWithContext(context.Context) GetPlaybooksPlaybookPlaybookInputConfigArrayOutput
+}
+
+type GetPlaybooksPlaybookPlaybookInputConfigArray []GetPlaybooksPlaybookPlaybookInputConfigInput
+
+func (GetPlaybooksPlaybookPlaybookInputConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlaybooksPlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (i GetPlaybooksPlaybookPlaybookInputConfigArray) ToGetPlaybooksPlaybookPlaybookInputConfigArrayOutput() GetPlaybooksPlaybookPlaybookInputConfigArrayOutput {
+	return i.ToGetPlaybooksPlaybookPlaybookInputConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetPlaybooksPlaybookPlaybookInputConfigArray) ToGetPlaybooksPlaybookPlaybookInputConfigArrayOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookInputConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlaybooksPlaybookPlaybookInputConfigArrayOutput)
+}
+
+type GetPlaybooksPlaybookPlaybookInputConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPlaybooksPlaybookPlaybookInputConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlaybooksPlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) ToGetPlaybooksPlaybookPlaybookInputConfigOutput() GetPlaybooksPlaybookPlaybookInputConfigOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) ToGetPlaybooksPlaybookPlaybookInputConfigOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookInputConfigOutput {
+	return o
+}
+
+// (Computed, Bool) Whether the input field is an array.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) Arrayed() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) bool { return v.Arrayed }).(pulumi.BoolOutput)
+}
+
+// (Computed, String) The default value of the output field.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) DefaultValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.DefaultValue }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The regular expression used to validate the input field.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) FieldCheckRegex() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.FieldCheckRegex }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The class of the input field. Valid values: `normal` and `custom`.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) FieldClass() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.FieldClass }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The description of the output field.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) FieldDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.FieldDescription }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The example value of the output field.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) FieldExample() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.FieldExample }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The name of the output field.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) FieldName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.FieldName }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The path of the input field. The API can return an empty value for top-level input fields; this data source exposes the returned value without substituting a configured value.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) FieldPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.FieldPath }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The type of the output field.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) FieldType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) string { return v.FieldType }).(pulumi.StringOutput)
+}
+
+// (Computed, Bool) Whether the input field is required.
+func (o GetPlaybooksPlaybookPlaybookInputConfigOutput) Required() pulumi.BoolOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookInputConfig) bool { return v.Required }).(pulumi.BoolOutput)
+}
+
+type GetPlaybooksPlaybookPlaybookInputConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPlaybooksPlaybookPlaybookInputConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlaybooksPlaybookPlaybookInputConfig)(nil)).Elem()
+}
+
+func (o GetPlaybooksPlaybookPlaybookInputConfigArrayOutput) ToGetPlaybooksPlaybookPlaybookInputConfigArrayOutput() GetPlaybooksPlaybookPlaybookInputConfigArrayOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookPlaybookInputConfigArrayOutput) ToGetPlaybooksPlaybookPlaybookInputConfigArrayOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookInputConfigArrayOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookPlaybookInputConfigArrayOutput) Index(i pulumi.IntInput) GetPlaybooksPlaybookPlaybookInputConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPlaybooksPlaybookPlaybookInputConfig {
+		return vs[0].([]GetPlaybooksPlaybookPlaybookInputConfig)[vs[1].(int)]
+	}).(GetPlaybooksPlaybookPlaybookInputConfigOutput)
+}
+
+type GetPlaybooksPlaybookPlaybookOutputConfig struct {
+	// (Computed, String) The default value of the output field.
+	DefaultValue string `pulumi:"defaultValue"`
+	// (Computed, String) The description of the output field.
+	FieldDescription string `pulumi:"fieldDescription"`
+	// (Computed, String) The example value of the output field.
+	FieldExample string `pulumi:"fieldExample"`
+	// (Computed, String) The name of the output field.
+	FieldName string `pulumi:"fieldName"`
+	// (Computed, String) The type of the output field.
+	FieldType string `pulumi:"fieldType"`
+}
+
+// GetPlaybooksPlaybookPlaybookOutputConfigInput is an input type that accepts GetPlaybooksPlaybookPlaybookOutputConfigArgs and GetPlaybooksPlaybookPlaybookOutputConfigOutput values.
+// You can construct a concrete instance of `GetPlaybooksPlaybookPlaybookOutputConfigInput` via:
+//
+//	GetPlaybooksPlaybookPlaybookOutputConfigArgs{...}
+type GetPlaybooksPlaybookPlaybookOutputConfigInput interface {
+	pulumi.Input
+
+	ToGetPlaybooksPlaybookPlaybookOutputConfigOutput() GetPlaybooksPlaybookPlaybookOutputConfigOutput
+	ToGetPlaybooksPlaybookPlaybookOutputConfigOutputWithContext(context.Context) GetPlaybooksPlaybookPlaybookOutputConfigOutput
+}
+
+type GetPlaybooksPlaybookPlaybookOutputConfigArgs struct {
+	// (Computed, String) The default value of the output field.
+	DefaultValue pulumi.StringInput `pulumi:"defaultValue"`
+	// (Computed, String) The description of the output field.
+	FieldDescription pulumi.StringInput `pulumi:"fieldDescription"`
+	// (Computed, String) The example value of the output field.
+	FieldExample pulumi.StringInput `pulumi:"fieldExample"`
+	// (Computed, String) The name of the output field.
+	FieldName pulumi.StringInput `pulumi:"fieldName"`
+	// (Computed, String) The type of the output field.
+	FieldType pulumi.StringInput `pulumi:"fieldType"`
+}
+
+func (GetPlaybooksPlaybookPlaybookOutputConfigArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlaybooksPlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (i GetPlaybooksPlaybookPlaybookOutputConfigArgs) ToGetPlaybooksPlaybookPlaybookOutputConfigOutput() GetPlaybooksPlaybookPlaybookOutputConfigOutput {
+	return i.ToGetPlaybooksPlaybookPlaybookOutputConfigOutputWithContext(context.Background())
+}
+
+func (i GetPlaybooksPlaybookPlaybookOutputConfigArgs) ToGetPlaybooksPlaybookPlaybookOutputConfigOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookOutputConfigOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlaybooksPlaybookPlaybookOutputConfigOutput)
+}
+
+// GetPlaybooksPlaybookPlaybookOutputConfigArrayInput is an input type that accepts GetPlaybooksPlaybookPlaybookOutputConfigArray and GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput values.
+// You can construct a concrete instance of `GetPlaybooksPlaybookPlaybookOutputConfigArrayInput` via:
+//
+//	GetPlaybooksPlaybookPlaybookOutputConfigArray{ GetPlaybooksPlaybookPlaybookOutputConfigArgs{...} }
+type GetPlaybooksPlaybookPlaybookOutputConfigArrayInput interface {
+	pulumi.Input
+
+	ToGetPlaybooksPlaybookPlaybookOutputConfigArrayOutput() GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput
+	ToGetPlaybooksPlaybookPlaybookOutputConfigArrayOutputWithContext(context.Context) GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput
+}
+
+type GetPlaybooksPlaybookPlaybookOutputConfigArray []GetPlaybooksPlaybookPlaybookOutputConfigInput
+
+func (GetPlaybooksPlaybookPlaybookOutputConfigArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlaybooksPlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (i GetPlaybooksPlaybookPlaybookOutputConfigArray) ToGetPlaybooksPlaybookPlaybookOutputConfigArrayOutput() GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput {
+	return i.ToGetPlaybooksPlaybookPlaybookOutputConfigArrayOutputWithContext(context.Background())
+}
+
+func (i GetPlaybooksPlaybookPlaybookOutputConfigArray) ToGetPlaybooksPlaybookPlaybookOutputConfigArrayOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput)
+}
+
+type GetPlaybooksPlaybookPlaybookOutputConfigOutput struct{ *pulumi.OutputState }
+
+func (GetPlaybooksPlaybookPlaybookOutputConfigOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetPlaybooksPlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (o GetPlaybooksPlaybookPlaybookOutputConfigOutput) ToGetPlaybooksPlaybookPlaybookOutputConfigOutput() GetPlaybooksPlaybookPlaybookOutputConfigOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookPlaybookOutputConfigOutput) ToGetPlaybooksPlaybookPlaybookOutputConfigOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookOutputConfigOutput {
+	return o
+}
+
+// (Computed, String) The default value of the output field.
+func (o GetPlaybooksPlaybookPlaybookOutputConfigOutput) DefaultValue() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookOutputConfig) string { return v.DefaultValue }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The description of the output field.
+func (o GetPlaybooksPlaybookPlaybookOutputConfigOutput) FieldDescription() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookOutputConfig) string { return v.FieldDescription }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The example value of the output field.
+func (o GetPlaybooksPlaybookPlaybookOutputConfigOutput) FieldExample() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookOutputConfig) string { return v.FieldExample }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The name of the output field.
+func (o GetPlaybooksPlaybookPlaybookOutputConfigOutput) FieldName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookOutputConfig) string { return v.FieldName }).(pulumi.StringOutput)
+}
+
+// (Computed, String) The type of the output field.
+func (o GetPlaybooksPlaybookPlaybookOutputConfigOutput) FieldType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetPlaybooksPlaybookPlaybookOutputConfig) string { return v.FieldType }).(pulumi.StringOutput)
+}
+
+type GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput struct{ *pulumi.OutputState }
+
+func (GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetPlaybooksPlaybookPlaybookOutputConfig)(nil)).Elem()
+}
+
+func (o GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput) ToGetPlaybooksPlaybookPlaybookOutputConfigArrayOutput() GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput) ToGetPlaybooksPlaybookPlaybookOutputConfigArrayOutputWithContext(ctx context.Context) GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput {
+	return o
+}
+
+func (o GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput) Index(i pulumi.IntInput) GetPlaybooksPlaybookPlaybookOutputConfigOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetPlaybooksPlaybookPlaybookOutputConfig {
+		return vs[0].([]GetPlaybooksPlaybookPlaybookOutputConfig)[vs[1].(int)]
+	}).(GetPlaybooksPlaybookPlaybookOutputConfigOutput)
+}
+
+type GetResponseRulesRule struct {
+	// (String) The ID of the response rule.
+	Id string `pulumi:"id"`
+	// (String) The action configuration of the response rule as the JSON string returned by the list API.
+	ResponseActionConfig string `pulumi:"responseActionConfig"`
+	// The action type passed to the list API. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+	ResponseActionType string `pulumi:"responseActionType"`
+	// (String) The trigger condition of the response rule as the JSON string returned by the list API. The document has the same structure as the `responseExecutionCondition` argument of `threatdetection.ResponseRule`: a root object with `logic` and `conditions`, whose groups and conditions are serialized as JSON objects, or a flat condition array for preset rules.
+	ResponseExecutionCondition string `pulumi:"responseExecutionCondition"`
+	// (String) The ID of the response rule.
+	ResponseRuleId string `pulumi:"responseRuleId"`
+	// The exact rule name passed to the list API.
+	ResponseRuleName string `pulumi:"responseRuleName"`
+	// (Int) The execution priority of the response rule.
+	ResponseRulePriority int `pulumi:"responseRulePriority"`
+	// (String) The remark of the response rule.
+	ResponseRuleRemark string `pulumi:"responseRuleRemark"`
+	// The rule status passed to the list API. Valid values: `0` and `100`.
+	ResponseRuleStatus int `pulumi:"responseRuleStatus"`
+	// The rule type passed to the list API. Valid values: `preset` and `custom`.
+	ResponseRuleType string `pulumi:"responseRuleType"`
+	// The trigger type passed to the list API. Valid values: `event`, `eventUpdate` and `alert`.
+	ResponseTriggerType string `pulumi:"responseTriggerType"`
+}
+
+// GetResponseRulesRuleInput is an input type that accepts GetResponseRulesRuleArgs and GetResponseRulesRuleOutput values.
+// You can construct a concrete instance of `GetResponseRulesRuleInput` via:
+//
+//	GetResponseRulesRuleArgs{...}
+type GetResponseRulesRuleInput interface {
+	pulumi.Input
+
+	ToGetResponseRulesRuleOutput() GetResponseRulesRuleOutput
+	ToGetResponseRulesRuleOutputWithContext(context.Context) GetResponseRulesRuleOutput
+}
+
+type GetResponseRulesRuleArgs struct {
+	// (String) The ID of the response rule.
+	Id pulumi.StringInput `pulumi:"id"`
+	// (String) The action configuration of the response rule as the JSON string returned by the list API.
+	ResponseActionConfig pulumi.StringInput `pulumi:"responseActionConfig"`
+	// The action type passed to the list API. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+	ResponseActionType pulumi.StringInput `pulumi:"responseActionType"`
+	// (String) The trigger condition of the response rule as the JSON string returned by the list API. The document has the same structure as the `responseExecutionCondition` argument of `threatdetection.ResponseRule`: a root object with `logic` and `conditions`, whose groups and conditions are serialized as JSON objects, or a flat condition array for preset rules.
+	ResponseExecutionCondition pulumi.StringInput `pulumi:"responseExecutionCondition"`
+	// (String) The ID of the response rule.
+	ResponseRuleId pulumi.StringInput `pulumi:"responseRuleId"`
+	// The exact rule name passed to the list API.
+	ResponseRuleName pulumi.StringInput `pulumi:"responseRuleName"`
+	// (Int) The execution priority of the response rule.
+	ResponseRulePriority pulumi.IntInput `pulumi:"responseRulePriority"`
+	// (String) The remark of the response rule.
+	ResponseRuleRemark pulumi.StringInput `pulumi:"responseRuleRemark"`
+	// The rule status passed to the list API. Valid values: `0` and `100`.
+	ResponseRuleStatus pulumi.IntInput `pulumi:"responseRuleStatus"`
+	// The rule type passed to the list API. Valid values: `preset` and `custom`.
+	ResponseRuleType pulumi.StringInput `pulumi:"responseRuleType"`
+	// The trigger type passed to the list API. Valid values: `event`, `eventUpdate` and `alert`.
+	ResponseTriggerType pulumi.StringInput `pulumi:"responseTriggerType"`
+}
+
+func (GetResponseRulesRuleArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResponseRulesRule)(nil)).Elem()
+}
+
+func (i GetResponseRulesRuleArgs) ToGetResponseRulesRuleOutput() GetResponseRulesRuleOutput {
+	return i.ToGetResponseRulesRuleOutputWithContext(context.Background())
+}
+
+func (i GetResponseRulesRuleArgs) ToGetResponseRulesRuleOutputWithContext(ctx context.Context) GetResponseRulesRuleOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResponseRulesRuleOutput)
+}
+
+// GetResponseRulesRuleArrayInput is an input type that accepts GetResponseRulesRuleArray and GetResponseRulesRuleArrayOutput values.
+// You can construct a concrete instance of `GetResponseRulesRuleArrayInput` via:
+//
+//	GetResponseRulesRuleArray{ GetResponseRulesRuleArgs{...} }
+type GetResponseRulesRuleArrayInput interface {
+	pulumi.Input
+
+	ToGetResponseRulesRuleArrayOutput() GetResponseRulesRuleArrayOutput
+	ToGetResponseRulesRuleArrayOutputWithContext(context.Context) GetResponseRulesRuleArrayOutput
+}
+
+type GetResponseRulesRuleArray []GetResponseRulesRuleInput
+
+func (GetResponseRulesRuleArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResponseRulesRule)(nil)).Elem()
+}
+
+func (i GetResponseRulesRuleArray) ToGetResponseRulesRuleArrayOutput() GetResponseRulesRuleArrayOutput {
+	return i.ToGetResponseRulesRuleArrayOutputWithContext(context.Background())
+}
+
+func (i GetResponseRulesRuleArray) ToGetResponseRulesRuleArrayOutputWithContext(ctx context.Context) GetResponseRulesRuleArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetResponseRulesRuleArrayOutput)
+}
+
+type GetResponseRulesRuleOutput struct{ *pulumi.OutputState }
+
+func (GetResponseRulesRuleOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetResponseRulesRule)(nil)).Elem()
+}
+
+func (o GetResponseRulesRuleOutput) ToGetResponseRulesRuleOutput() GetResponseRulesRuleOutput {
+	return o
+}
+
+func (o GetResponseRulesRuleOutput) ToGetResponseRulesRuleOutputWithContext(ctx context.Context) GetResponseRulesRuleOutput {
+	return o
+}
+
+// (String) The ID of the response rule.
+func (o GetResponseRulesRuleOutput) Id() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.Id }).(pulumi.StringOutput)
+}
+
+// (String) The action configuration of the response rule as the JSON string returned by the list API.
+func (o GetResponseRulesRuleOutput) ResponseActionConfig() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseActionConfig }).(pulumi.StringOutput)
+}
+
+// The action type passed to the list API. Valid values: `doPlaybook`, `changeEventStatus`, `changeThreatLevel`, `addEventTag`, `deleteEventTag` and `alertWhitelist`.
+func (o GetResponseRulesRuleOutput) ResponseActionType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseActionType }).(pulumi.StringOutput)
+}
+
+// (String) The trigger condition of the response rule as the JSON string returned by the list API. The document has the same structure as the `responseExecutionCondition` argument of `threatdetection.ResponseRule`: a root object with `logic` and `conditions`, whose groups and conditions are serialized as JSON objects, or a flat condition array for preset rules.
+func (o GetResponseRulesRuleOutput) ResponseExecutionCondition() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseExecutionCondition }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the response rule.
+func (o GetResponseRulesRuleOutput) ResponseRuleId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseRuleId }).(pulumi.StringOutput)
+}
+
+// The exact rule name passed to the list API.
+func (o GetResponseRulesRuleOutput) ResponseRuleName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseRuleName }).(pulumi.StringOutput)
+}
+
+// (Int) The execution priority of the response rule.
+func (o GetResponseRulesRuleOutput) ResponseRulePriority() pulumi.IntOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) int { return v.ResponseRulePriority }).(pulumi.IntOutput)
+}
+
+// (String) The remark of the response rule.
+func (o GetResponseRulesRuleOutput) ResponseRuleRemark() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseRuleRemark }).(pulumi.StringOutput)
+}
+
+// The rule status passed to the list API. Valid values: `0` and `100`.
+func (o GetResponseRulesRuleOutput) ResponseRuleStatus() pulumi.IntOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) int { return v.ResponseRuleStatus }).(pulumi.IntOutput)
+}
+
+// The rule type passed to the list API. Valid values: `preset` and `custom`.
+func (o GetResponseRulesRuleOutput) ResponseRuleType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseRuleType }).(pulumi.StringOutput)
+}
+
+// The trigger type passed to the list API. Valid values: `event`, `eventUpdate` and `alert`.
+func (o GetResponseRulesRuleOutput) ResponseTriggerType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetResponseRulesRule) string { return v.ResponseTriggerType }).(pulumi.StringOutput)
+}
+
+type GetResponseRulesRuleArrayOutput struct{ *pulumi.OutputState }
+
+func (GetResponseRulesRuleArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetResponseRulesRule)(nil)).Elem()
+}
+
+func (o GetResponseRulesRuleArrayOutput) ToGetResponseRulesRuleArrayOutput() GetResponseRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetResponseRulesRuleArrayOutput) ToGetResponseRulesRuleArrayOutputWithContext(ctx context.Context) GetResponseRulesRuleArrayOutput {
+	return o
+}
+
+func (o GetResponseRulesRuleArrayOutput) Index(i pulumi.IntInput) GetResponseRulesRuleOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetResponseRulesRule {
+		return vs[0].([]GetResponseRulesRule)[vs[1].(int)]
+	}).(GetResponseRulesRuleOutput)
+}
+
+type GetScaDetailsDetail struct {
+	// (String) The type of the asset fingerprint.
+	BizType string `pulumi:"bizType"`
+	// (String) The display name of the type. The attribute name keeps the original spelling of the API.
+	BizTypeDispaly string `pulumi:"bizTypeDispaly"`
+	// (String) The command line of the process.
+	Cmdline string `pulumi:"cmdline"`
+	// (String) The path of the configuration file.
+	ConfigPath string `pulumi:"configPath"`
+	// (String) The name of the container.
+	ContainerName string `pulumi:"containerName"`
+	// (Int) The timestamp when the asset fingerprint was last scanned, in milliseconds.
+	CreateTimestamp int `pulumi:"createTimestamp"`
+	// (String) The name of the image.
+	ImageName string `pulumi:"imageName"`
+	// (String) The ID of the instance.
+	InstanceId string `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName string `pulumi:"instanceName"`
+	// (String) The public IP address of the server.
+	InternetIp string `pulumi:"internetIp"`
+	// (String) The private IP address of the server.
+	IntranetIp string `pulumi:"intranetIp"`
+	// (String) The IP address of the server.
+	Ip string `pulumi:"ip"`
+	// (String) The IP address that the process listens on.
+	ListenIp string `pulumi:"listenIp"`
+	// (String) The protocol that the process listens on.
+	ListenProtocol string `pulumi:"listenProtocol"`
+	// (String) The listening status of the process.
+	ListenStatus string `pulumi:"listenStatus"`
+	// (String) The name of the middleware, database or web service.
+	Name string `pulumi:"name"`
+	// (String) The path of the process.
+	Path string `pulumi:"path"`
+	// (String) The ID of the process.
+	Pid string `pulumi:"pid"`
+	// (String) The name of the pod.
+	PodName string `pulumi:"podName"`
+	// (String) The listening port of the process.
+	Port string `pulumi:"port"`
+	// (String) The ID of the parent process.
+	Ppid string `pulumi:"ppid"`
+	// (Int) The timestamp when the process started, in seconds.
+	ProcessStarted int `pulumi:"processStarted"`
+	// (String) The user that runs the process.
+	ProcessUser string `pulumi:"processUser"`
+	// (String) The evidence of the asset fingerprint.
+	Proof string `pulumi:"proof"`
+	// (String) The version of the runtime environment.
+	RuntimeEnvVersion string `pulumi:"runtimeEnvVersion"`
+	// (String) The type of the middleware, database or web service.
+	Type string `pulumi:"type"`
+	// (String) The UUID of the server.
+	Uuid string `pulumi:"uuid"`
+	// (String) The version of the middleware, database or web service.
+	Version string `pulumi:"version"`
+	// (String) The path of the web service.
+	WebPath string `pulumi:"webPath"`
+}
+
+// GetScaDetailsDetailInput is an input type that accepts GetScaDetailsDetailArgs and GetScaDetailsDetailOutput values.
+// You can construct a concrete instance of `GetScaDetailsDetailInput` via:
+//
+//	GetScaDetailsDetailArgs{...}
+type GetScaDetailsDetailInput interface {
+	pulumi.Input
+
+	ToGetScaDetailsDetailOutput() GetScaDetailsDetailOutput
+	ToGetScaDetailsDetailOutputWithContext(context.Context) GetScaDetailsDetailOutput
+}
+
+type GetScaDetailsDetailArgs struct {
+	// (String) The type of the asset fingerprint.
+	BizType pulumi.StringInput `pulumi:"bizType"`
+	// (String) The display name of the type. The attribute name keeps the original spelling of the API.
+	BizTypeDispaly pulumi.StringInput `pulumi:"bizTypeDispaly"`
+	// (String) The command line of the process.
+	Cmdline pulumi.StringInput `pulumi:"cmdline"`
+	// (String) The path of the configuration file.
+	ConfigPath pulumi.StringInput `pulumi:"configPath"`
+	// (String) The name of the container.
+	ContainerName pulumi.StringInput `pulumi:"containerName"`
+	// (Int) The timestamp when the asset fingerprint was last scanned, in milliseconds.
+	CreateTimestamp pulumi.IntInput `pulumi:"createTimestamp"`
+	// (String) The name of the image.
+	ImageName pulumi.StringInput `pulumi:"imageName"`
+	// (String) The ID of the instance.
+	InstanceId pulumi.StringInput `pulumi:"instanceId"`
+	// (String) The name of the instance.
+	InstanceName pulumi.StringInput `pulumi:"instanceName"`
+	// (String) The public IP address of the server.
+	InternetIp pulumi.StringInput `pulumi:"internetIp"`
+	// (String) The private IP address of the server.
+	IntranetIp pulumi.StringInput `pulumi:"intranetIp"`
+	// (String) The IP address of the server.
+	Ip pulumi.StringInput `pulumi:"ip"`
+	// (String) The IP address that the process listens on.
+	ListenIp pulumi.StringInput `pulumi:"listenIp"`
+	// (String) The protocol that the process listens on.
+	ListenProtocol pulumi.StringInput `pulumi:"listenProtocol"`
+	// (String) The listening status of the process.
+	ListenStatus pulumi.StringInput `pulumi:"listenStatus"`
+	// (String) The name of the middleware, database or web service.
+	Name pulumi.StringInput `pulumi:"name"`
+	// (String) The path of the process.
+	Path pulumi.StringInput `pulumi:"path"`
+	// (String) The ID of the process.
+	Pid pulumi.StringInput `pulumi:"pid"`
+	// (String) The name of the pod.
+	PodName pulumi.StringInput `pulumi:"podName"`
+	// (String) The listening port of the process.
+	Port pulumi.StringInput `pulumi:"port"`
+	// (String) The ID of the parent process.
+	Ppid pulumi.StringInput `pulumi:"ppid"`
+	// (Int) The timestamp when the process started, in seconds.
+	ProcessStarted pulumi.IntInput `pulumi:"processStarted"`
+	// (String) The user that runs the process.
+	ProcessUser pulumi.StringInput `pulumi:"processUser"`
+	// (String) The evidence of the asset fingerprint.
+	Proof pulumi.StringInput `pulumi:"proof"`
+	// (String) The version of the runtime environment.
+	RuntimeEnvVersion pulumi.StringInput `pulumi:"runtimeEnvVersion"`
+	// (String) The type of the middleware, database or web service.
+	Type pulumi.StringInput `pulumi:"type"`
+	// (String) The UUID of the server.
+	Uuid pulumi.StringInput `pulumi:"uuid"`
+	// (String) The version of the middleware, database or web service.
+	Version pulumi.StringInput `pulumi:"version"`
+	// (String) The path of the web service.
+	WebPath pulumi.StringInput `pulumi:"webPath"`
+}
+
+func (GetScaDetailsDetailArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScaDetailsDetail)(nil)).Elem()
+}
+
+func (i GetScaDetailsDetailArgs) ToGetScaDetailsDetailOutput() GetScaDetailsDetailOutput {
+	return i.ToGetScaDetailsDetailOutputWithContext(context.Background())
+}
+
+func (i GetScaDetailsDetailArgs) ToGetScaDetailsDetailOutputWithContext(ctx context.Context) GetScaDetailsDetailOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScaDetailsDetailOutput)
+}
+
+// GetScaDetailsDetailArrayInput is an input type that accepts GetScaDetailsDetailArray and GetScaDetailsDetailArrayOutput values.
+// You can construct a concrete instance of `GetScaDetailsDetailArrayInput` via:
+//
+//	GetScaDetailsDetailArray{ GetScaDetailsDetailArgs{...} }
+type GetScaDetailsDetailArrayInput interface {
+	pulumi.Input
+
+	ToGetScaDetailsDetailArrayOutput() GetScaDetailsDetailArrayOutput
+	ToGetScaDetailsDetailArrayOutputWithContext(context.Context) GetScaDetailsDetailArrayOutput
+}
+
+type GetScaDetailsDetailArray []GetScaDetailsDetailInput
+
+func (GetScaDetailsDetailArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScaDetailsDetail)(nil)).Elem()
+}
+
+func (i GetScaDetailsDetailArray) ToGetScaDetailsDetailArrayOutput() GetScaDetailsDetailArrayOutput {
+	return i.ToGetScaDetailsDetailArrayOutputWithContext(context.Background())
+}
+
+func (i GetScaDetailsDetailArray) ToGetScaDetailsDetailArrayOutputWithContext(ctx context.Context) GetScaDetailsDetailArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(GetScaDetailsDetailArrayOutput)
+}
+
+type GetScaDetailsDetailOutput struct{ *pulumi.OutputState }
+
+func (GetScaDetailsDetailOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*GetScaDetailsDetail)(nil)).Elem()
+}
+
+func (o GetScaDetailsDetailOutput) ToGetScaDetailsDetailOutput() GetScaDetailsDetailOutput {
+	return o
+}
+
+func (o GetScaDetailsDetailOutput) ToGetScaDetailsDetailOutputWithContext(ctx context.Context) GetScaDetailsDetailOutput {
+	return o
+}
+
+// (String) The type of the asset fingerprint.
+func (o GetScaDetailsDetailOutput) BizType() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.BizType }).(pulumi.StringOutput)
+}
+
+// (String) The display name of the type. The attribute name keeps the original spelling of the API.
+func (o GetScaDetailsDetailOutput) BizTypeDispaly() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.BizTypeDispaly }).(pulumi.StringOutput)
+}
+
+// (String) The command line of the process.
+func (o GetScaDetailsDetailOutput) Cmdline() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Cmdline }).(pulumi.StringOutput)
+}
+
+// (String) The path of the configuration file.
+func (o GetScaDetailsDetailOutput) ConfigPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.ConfigPath }).(pulumi.StringOutput)
+}
+
+// (String) The name of the container.
+func (o GetScaDetailsDetailOutput) ContainerName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.ContainerName }).(pulumi.StringOutput)
+}
+
+// (Int) The timestamp when the asset fingerprint was last scanned, in milliseconds.
+func (o GetScaDetailsDetailOutput) CreateTimestamp() pulumi.IntOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) int { return v.CreateTimestamp }).(pulumi.IntOutput)
+}
+
+// (String) The name of the image.
+func (o GetScaDetailsDetailOutput) ImageName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.ImageName }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the instance.
+func (o GetScaDetailsDetailOutput) InstanceId() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.InstanceId }).(pulumi.StringOutput)
+}
+
+// (String) The name of the instance.
+func (o GetScaDetailsDetailOutput) InstanceName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.InstanceName }).(pulumi.StringOutput)
+}
+
+// (String) The public IP address of the server.
+func (o GetScaDetailsDetailOutput) InternetIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.InternetIp }).(pulumi.StringOutput)
+}
+
+// (String) The private IP address of the server.
+func (o GetScaDetailsDetailOutput) IntranetIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.IntranetIp }).(pulumi.StringOutput)
+}
+
+// (String) The IP address of the server.
+func (o GetScaDetailsDetailOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Ip }).(pulumi.StringOutput)
+}
+
+// (String) The IP address that the process listens on.
+func (o GetScaDetailsDetailOutput) ListenIp() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.ListenIp }).(pulumi.StringOutput)
+}
+
+// (String) The protocol that the process listens on.
+func (o GetScaDetailsDetailOutput) ListenProtocol() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.ListenProtocol }).(pulumi.StringOutput)
+}
+
+// (String) The listening status of the process.
+func (o GetScaDetailsDetailOutput) ListenStatus() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.ListenStatus }).(pulumi.StringOutput)
+}
+
+// (String) The name of the middleware, database or web service.
+func (o GetScaDetailsDetailOutput) Name() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Name }).(pulumi.StringOutput)
+}
+
+// (String) The path of the process.
+func (o GetScaDetailsDetailOutput) Path() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Path }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the process.
+func (o GetScaDetailsDetailOutput) Pid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Pid }).(pulumi.StringOutput)
+}
+
+// (String) The name of the pod.
+func (o GetScaDetailsDetailOutput) PodName() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.PodName }).(pulumi.StringOutput)
+}
+
+// (String) The listening port of the process.
+func (o GetScaDetailsDetailOutput) Port() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Port }).(pulumi.StringOutput)
+}
+
+// (String) The ID of the parent process.
+func (o GetScaDetailsDetailOutput) Ppid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Ppid }).(pulumi.StringOutput)
+}
+
+// (Int) The timestamp when the process started, in seconds.
+func (o GetScaDetailsDetailOutput) ProcessStarted() pulumi.IntOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) int { return v.ProcessStarted }).(pulumi.IntOutput)
+}
+
+// (String) The user that runs the process.
+func (o GetScaDetailsDetailOutput) ProcessUser() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.ProcessUser }).(pulumi.StringOutput)
+}
+
+// (String) The evidence of the asset fingerprint.
+func (o GetScaDetailsDetailOutput) Proof() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Proof }).(pulumi.StringOutput)
+}
+
+// (String) The version of the runtime environment.
+func (o GetScaDetailsDetailOutput) RuntimeEnvVersion() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.RuntimeEnvVersion }).(pulumi.StringOutput)
+}
+
+// (String) The type of the middleware, database or web service.
+func (o GetScaDetailsDetailOutput) Type() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Type }).(pulumi.StringOutput)
+}
+
+// (String) The UUID of the server.
+func (o GetScaDetailsDetailOutput) Uuid() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Uuid }).(pulumi.StringOutput)
+}
+
+// (String) The version of the middleware, database or web service.
+func (o GetScaDetailsDetailOutput) Version() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.Version }).(pulumi.StringOutput)
+}
+
+// (String) The path of the web service.
+func (o GetScaDetailsDetailOutput) WebPath() pulumi.StringOutput {
+	return o.ApplyT(func(v GetScaDetailsDetail) string { return v.WebPath }).(pulumi.StringOutput)
+}
+
+type GetScaDetailsDetailArrayOutput struct{ *pulumi.OutputState }
+
+func (GetScaDetailsDetailArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]GetScaDetailsDetail)(nil)).Elem()
+}
+
+func (o GetScaDetailsDetailArrayOutput) ToGetScaDetailsDetailArrayOutput() GetScaDetailsDetailArrayOutput {
+	return o
+}
+
+func (o GetScaDetailsDetailArrayOutput) ToGetScaDetailsDetailArrayOutputWithContext(ctx context.Context) GetScaDetailsDetailArrayOutput {
+	return o
+}
+
+func (o GetScaDetailsDetailArrayOutput) Index(i pulumi.IntInput) GetScaDetailsDetailOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) GetScaDetailsDetail {
+		return vs[0].([]GetScaDetailsDetail)[vs[1].(int)]
+	}).(GetScaDetailsDetailOutput)
+}
+
+type GetVulWhitelistsWhitelist struct {
+	// (String) The ID of the Vul Whitelist.
+	Id string `pulumi:"id"`
+	// (String) Reason for adding whitelist.
 	Reason string `pulumi:"reason"`
-	// Set the effective range of the whitelist.
+	// (String) Set the effective range of the whitelist.
 	TargetInfo string `pulumi:"targetInfo"`
-	// The ID of the Vul Whitelist.
+	// (String) The ID of the Vul Whitelist.
 	VulWhitelistId string `pulumi:"vulWhitelistId"`
-	// Information about the vulnerability to be added to the whitelist.
+	// (String) Information about the vulnerability to be added to the whitelist.
 	Whitelist string `pulumi:"whitelist"`
 }
 
@@ -4769,15 +9903,15 @@ type GetVulWhitelistsWhitelistInput interface {
 }
 
 type GetVulWhitelistsWhitelistArgs struct {
-	// The ID of the Vul Whitelist.
+	// (String) The ID of the Vul Whitelist.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Reason for adding whitelist.
+	// (String) Reason for adding whitelist.
 	Reason pulumi.StringInput `pulumi:"reason"`
-	// Set the effective range of the whitelist.
+	// (String) Set the effective range of the whitelist.
 	TargetInfo pulumi.StringInput `pulumi:"targetInfo"`
-	// The ID of the Vul Whitelist.
+	// (String) The ID of the Vul Whitelist.
 	VulWhitelistId pulumi.StringInput `pulumi:"vulWhitelistId"`
-	// Information about the vulnerability to be added to the whitelist.
+	// (String) Information about the vulnerability to be added to the whitelist.
 	Whitelist pulumi.StringInput `pulumi:"whitelist"`
 }
 
@@ -4832,27 +9966,27 @@ func (o GetVulWhitelistsWhitelistOutput) ToGetVulWhitelistsWhitelistOutputWithCo
 	return o
 }
 
-// The ID of the Vul Whitelist.
+// (String) The ID of the Vul Whitelist.
 func (o GetVulWhitelistsWhitelistOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVulWhitelistsWhitelist) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Reason for adding whitelist.
+// (String) Reason for adding whitelist.
 func (o GetVulWhitelistsWhitelistOutput) Reason() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVulWhitelistsWhitelist) string { return v.Reason }).(pulumi.StringOutput)
 }
 
-// Set the effective range of the whitelist.
+// (String) Set the effective range of the whitelist.
 func (o GetVulWhitelistsWhitelistOutput) TargetInfo() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVulWhitelistsWhitelist) string { return v.TargetInfo }).(pulumi.StringOutput)
 }
 
-// The ID of the Vul Whitelist.
+// (String) The ID of the Vul Whitelist.
 func (o GetVulWhitelistsWhitelistOutput) VulWhitelistId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVulWhitelistsWhitelist) string { return v.VulWhitelistId }).(pulumi.StringOutput)
 }
 
-// Information about the vulnerability to be added to the whitelist.
+// (String) Information about the vulnerability to be added to the whitelist.
 func (o GetVulWhitelistsWhitelistOutput) Whitelist() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVulWhitelistsWhitelist) string { return v.Whitelist }).(pulumi.StringOutput)
 }
@@ -4878,25 +10012,25 @@ func (o GetVulWhitelistsWhitelistArrayOutput) Index(i pulumi.IntInput) GetVulWhi
 }
 
 type GetWebLockConfigsConfig struct {
-	// The prevention mode.
+	// (String) The prevention mode.
 	DefenceMode string `pulumi:"defenceMode"`
-	// The directory that has web tamper proofing enabled.
+	// (String) The directory that has web tamper proofing enabled.
 	Dir string `pulumi:"dir"`
-	// The directory that has web tamper proofing disabled.
+	// (String) The directory that has web tamper proofing disabled.
 	ExclusiveDir string `pulumi:"exclusiveDir"`
-	// The file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+	// (String) The file that has web tamper proofing disabled.
 	ExclusiveFile string `pulumi:"exclusiveFile"`
-	// The type of the file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+	// (String) The type of the file that has web tamper proofing disabled.
 	ExclusiveFileType string `pulumi:"exclusiveFileType"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id string `pulumi:"id"`
-	// The type of the file that has web tamper proofing enabled. **Note:** If the value of `mode` is `whitelist`, this parameter is returned.
+	// (String) The type of the file that has web tamper proofing enabled.
 	InclusiveFileType string `pulumi:"inclusiveFileType"`
-	// The local path to the backup files of the protected directory.
+	// (String) The local path to the backup files of the protected directory.
 	LocalBackupDir string `pulumi:"localBackupDir"`
-	// The protection mode of web tamper proofing.
+	// (String) The protection mode of web tamper proofing.
 	Mode string `pulumi:"mode"`
-	// The UUID of the server that has web tamper proofing enabled.
+	// (String) The UUID of the server that has web tamper proofing enabled.
 	Uuid string `pulumi:"uuid"`
 }
 
@@ -4912,25 +10046,25 @@ type GetWebLockConfigsConfigInput interface {
 }
 
 type GetWebLockConfigsConfigArgs struct {
-	// The prevention mode.
+	// (String) The prevention mode.
 	DefenceMode pulumi.StringInput `pulumi:"defenceMode"`
-	// The directory that has web tamper proofing enabled.
+	// (String) The directory that has web tamper proofing enabled.
 	Dir pulumi.StringInput `pulumi:"dir"`
-	// The directory that has web tamper proofing disabled.
+	// (String) The directory that has web tamper proofing disabled.
 	ExclusiveDir pulumi.StringInput `pulumi:"exclusiveDir"`
-	// The file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+	// (String) The file that has web tamper proofing disabled.
 	ExclusiveFile pulumi.StringInput `pulumi:"exclusiveFile"`
-	// The type of the file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+	// (String) The type of the file that has web tamper proofing disabled.
 	ExclusiveFileType pulumi.StringInput `pulumi:"exclusiveFileType"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The type of the file that has web tamper proofing enabled. **Note:** If the value of `mode` is `whitelist`, this parameter is returned.
+	// (String) The type of the file that has web tamper proofing enabled.
 	InclusiveFileType pulumi.StringInput `pulumi:"inclusiveFileType"`
-	// The local path to the backup files of the protected directory.
+	// (String) The local path to the backup files of the protected directory.
 	LocalBackupDir pulumi.StringInput `pulumi:"localBackupDir"`
-	// The protection mode of web tamper proofing.
+	// (String) The protection mode of web tamper proofing.
 	Mode pulumi.StringInput `pulumi:"mode"`
-	// The UUID of the server that has web tamper proofing enabled.
+	// (String) The UUID of the server that has web tamper proofing enabled.
 	Uuid pulumi.StringInput `pulumi:"uuid"`
 }
 
@@ -4985,52 +10119,52 @@ func (o GetWebLockConfigsConfigOutput) ToGetWebLockConfigsConfigOutputWithContex
 	return o
 }
 
-// The prevention mode.
+// (String) The prevention mode.
 func (o GetWebLockConfigsConfigOutput) DefenceMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.DefenceMode }).(pulumi.StringOutput)
 }
 
-// The directory that has web tamper proofing enabled.
+// (String) The directory that has web tamper proofing enabled.
 func (o GetWebLockConfigsConfigOutput) Dir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.Dir }).(pulumi.StringOutput)
 }
 
-// The directory that has web tamper proofing disabled.
+// (String) The directory that has web tamper proofing disabled.
 func (o GetWebLockConfigsConfigOutput) ExclusiveDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.ExclusiveDir }).(pulumi.StringOutput)
 }
 
-// The file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+// (String) The file that has web tamper proofing disabled.
 func (o GetWebLockConfigsConfigOutput) ExclusiveFile() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.ExclusiveFile }).(pulumi.StringOutput)
 }
 
-// The type of the file that has web tamper proofing disabled. **Note:** If the value of `mode` is `blacklist`, this parameter is returned.
+// (String) The type of the file that has web tamper proofing disabled.
 func (o GetWebLockConfigsConfigOutput) ExclusiveFileType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.ExclusiveFileType }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetWebLockConfigsConfigOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The type of the file that has web tamper proofing enabled. **Note:** If the value of `mode` is `whitelist`, this parameter is returned.
+// (String) The type of the file that has web tamper proofing enabled.
 func (o GetWebLockConfigsConfigOutput) InclusiveFileType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.InclusiveFileType }).(pulumi.StringOutput)
 }
 
-// The local path to the backup files of the protected directory.
+// (String) The local path to the backup files of the protected directory.
 func (o GetWebLockConfigsConfigOutput) LocalBackupDir() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.LocalBackupDir }).(pulumi.StringOutput)
 }
 
-// The protection mode of web tamper proofing.
+// (String) The protection mode of web tamper proofing.
 func (o GetWebLockConfigsConfigOutput) Mode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.Mode }).(pulumi.StringOutput)
 }
 
-// The UUID of the server that has web tamper proofing enabled.
+// (String) The UUID of the server that has web tamper proofing enabled.
 func (o GetWebLockConfigsConfigOutput) Uuid() pulumi.StringOutput {
 	return o.ApplyT(func(v GetWebLockConfigsConfig) string { return v.Uuid }).(pulumi.StringOutput)
 }
@@ -5064,6 +10198,22 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*AttackPathWhitelistAttackPathAssetListArrayInput)(nil)).Elem(), AttackPathWhitelistAttackPathAssetListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CheckConfigSelectedCheckInput)(nil)).Elem(), CheckConfigSelectedCheckArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*CheckConfigSelectedCheckArrayInput)(nil)).Elem(), CheckConfigSelectedCheckArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemAssistInfoInput)(nil)).Elem(), CustomCheckItemAssistInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemAssistInfoPtrInput)(nil)).Elem(), CustomCheckItemAssistInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemDescriptionInput)(nil)).Elem(), CustomCheckItemDescriptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemDescriptionPtrInput)(nil)).Elem(), CustomCheckItemDescriptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemSolutionInput)(nil)).Elem(), CustomCheckItemSolutionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemSolutionPtrInput)(nil)).Elem(), CustomCheckItemSolutionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemTimeoutsInput)(nil)).Elem(), CustomCheckItemTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*CustomCheckItemTimeoutsPtrInput)(nil)).Elem(), CustomCheckItemTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataSetRecordTimeoutsInput)(nil)).Elem(), DataSetRecordTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataSetRecordTimeoutsPtrInput)(nil)).Elem(), DataSetRecordTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataSetTimeoutsInput)(nil)).Elem(), DataSetTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataSetTimeoutsPtrInput)(nil)).Elem(), DataSetTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataStorageTimeoutsInput)(nil)).Elem(), DataStorageTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DataStorageTimeoutsPtrInput)(nil)).Elem(), DataStorageTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DetectionRuleTimeoutsInput)(nil)).Elem(), DetectionRuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*DetectionRuleTimeoutsPtrInput)(nil)).Elem(), DetectionRuleTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HoneypotPresetMetaInput)(nil)).Elem(), HoneypotPresetMetaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HoneypotPresetMetaPtrInput)(nil)).Elem(), HoneypotPresetMetaArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*HoneypotProbeHoneypotBindListInput)(nil)).Elem(), HoneypotProbeHoneypotBindListArgs{})
@@ -5072,8 +10222,28 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*HoneypotProbeHoneypotBindListBindPortListArrayInput)(nil)).Elem(), HoneypotProbeHoneypotBindListBindPortListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstancePostPayModuleSwitchObjInput)(nil)).Elem(), InstancePostPayModuleSwitchObjArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*InstancePostPayModuleSwitchObjPtrInput)(nil)).Elem(), InstancePostPayModuleSwitchObjArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NormalizationRuleTimeoutsInput)(nil)).Elem(), NormalizationRuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*NormalizationRuleTimeoutsPtrInput)(nil)).Elem(), NormalizationRuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybookPlaybookInputConfigInput)(nil)).Elem(), PlaybookPlaybookInputConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybookPlaybookInputConfigArrayInput)(nil)).Elem(), PlaybookPlaybookInputConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybookPlaybookOutputConfigInput)(nil)).Elem(), PlaybookPlaybookOutputConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybookPlaybookOutputConfigArrayInput)(nil)).Elem(), PlaybookPlaybookOutputConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybookTimeoutsInput)(nil)).Elem(), PlaybookTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PlaybookTimeoutsPtrInput)(nil)).Elem(), PlaybookTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseActionConfigInput)(nil)).Elem(), ResponseRuleResponseActionConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseActionConfigArrayInput)(nil)).Elem(), ResponseRuleResponseActionConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseActionConfigDisposeParamInput)(nil)).Elem(), ResponseRuleResponseActionConfigDisposeParamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseActionConfigDisposeParamPtrInput)(nil)).Elem(), ResponseRuleResponseActionConfigDisposeParamArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseExecutionConditionInput)(nil)).Elem(), ResponseRuleResponseExecutionConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseExecutionConditionPtrInput)(nil)).Elem(), ResponseRuleResponseExecutionConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroupInput)(nil)).Elem(), ResponseRuleResponseExecutionConditionGroupArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroupArrayInput)(nil)).Elem(), ResponseRuleResponseExecutionConditionGroupArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroupConditionInput)(nil)).Elem(), ResponseRuleResponseExecutionConditionGroupConditionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleResponseExecutionConditionGroupConditionArrayInput)(nil)).Elem(), ResponseRuleResponseExecutionConditionGroupConditionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleTimeoutsInput)(nil)).Elem(), ResponseRuleTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*ResponseRuleTimeoutsPtrInput)(nil)).Elem(), ResponseRuleTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*SasTrailServiceTrailInput)(nil)).Elem(), SasTrailServiceTrailArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*SasTrailServiceTrailPtrInput)(nil)).Elem(), SasTrailServiceTrailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*SasTrailServiceTrailArrayInput)(nil)).Elem(), SasTrailServiceTrailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAntiBruteForceRulesRuleInput)(nil)).Elem(), GetAntiBruteForceRulesRuleArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAntiBruteForceRulesRuleArrayInput)(nil)).Elem(), GetAntiBruteForceRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetAssetsAssetInput)(nil)).Elem(), GetAssetsAssetArgs{})
@@ -5091,6 +10261,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigCustomConfigInput)(nil)).Elem(), GetCheckItemConfigsConfigCustomConfigArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigCustomConfigArrayInput)(nil)).Elem(), GetCheckItemConfigsConfigCustomConfigArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigDescriptionInput)(nil)).Elem(), GetCheckItemConfigsConfigDescriptionArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckItemConfigsConfigDescriptionArrayInput)(nil)).Elem(), GetCheckItemConfigsConfigDescriptionArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureInput)(nil)).Elem(), GetCheckStructuresStructureArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureArrayInput)(nil)).Elem(), GetCheckStructuresStructureArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureStandardInput)(nil)).Elem(), GetCheckStructuresStructureStandardArgs{})
@@ -5099,6 +10270,16 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureStandardRequirementArrayInput)(nil)).Elem(), GetCheckStructuresStructureStandardRequirementArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureStandardRequirementSectionInput)(nil)).Elem(), GetCheckStructuresStructureStandardRequirementSectionArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetCheckStructuresStructureStandardRequirementSectionArrayInput)(nil)).Elem(), GetCheckStructuresStructureStandardRequirementSectionArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomCheckItemsItemInput)(nil)).Elem(), GetCustomCheckItemsItemArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetCustomCheckItemsItemArrayInput)(nil)).Elem(), GetCustomCheckItemsItemArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDataSetRecordsRecordInput)(nil)).Elem(), GetDataSetRecordsRecordArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDataSetRecordsRecordArrayInput)(nil)).Elem(), GetDataSetRecordsRecordArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDataSetsSetInput)(nil)).Elem(), GetDataSetsSetArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDataSetsSetArrayInput)(nil)).Elem(), GetDataSetsSetArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDataStoragesDataStorageInput)(nil)).Elem(), GetDataStoragesDataStorageArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDataStoragesDataStorageArrayInput)(nil)).Elem(), GetDataStoragesDataStorageArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDetectionRulesRuleInput)(nil)).Elem(), GetDetectionRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetDetectionRulesRuleArrayInput)(nil)).Elem(), GetDetectionRulesRuleArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHoneyPotsPotInput)(nil)).Elem(), GetHoneyPotsPotArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHoneyPotsPotArrayInput)(nil)).Elem(), GetHoneyPotsPotArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHoneypotImagesImageInput)(nil)).Elem(), GetHoneypotImagesImageArgs{})
@@ -5117,6 +10298,18 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*GetHoneypotProbesProbeHoneypotBindListBindPortListArrayInput)(nil)).Elem(), GetHoneypotProbesProbeHoneypotBindListBindPortListArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceInput)(nil)).Elem(), GetInstancesInstanceArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetInstancesInstanceArrayInput)(nil)).Elem(), GetInstancesInstanceArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNormalizationRulesRuleInput)(nil)).Elem(), GetNormalizationRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetNormalizationRulesRuleArrayInput)(nil)).Elem(), GetNormalizationRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlaybooksPlaybookInput)(nil)).Elem(), GetPlaybooksPlaybookArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlaybooksPlaybookArrayInput)(nil)).Elem(), GetPlaybooksPlaybookArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlaybooksPlaybookPlaybookInputConfigInput)(nil)).Elem(), GetPlaybooksPlaybookPlaybookInputConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlaybooksPlaybookPlaybookInputConfigArrayInput)(nil)).Elem(), GetPlaybooksPlaybookPlaybookInputConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlaybooksPlaybookPlaybookOutputConfigInput)(nil)).Elem(), GetPlaybooksPlaybookPlaybookOutputConfigArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetPlaybooksPlaybookPlaybookOutputConfigArrayInput)(nil)).Elem(), GetPlaybooksPlaybookPlaybookOutputConfigArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResponseRulesRuleInput)(nil)).Elem(), GetResponseRulesRuleArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetResponseRulesRuleArrayInput)(nil)).Elem(), GetResponseRulesRuleArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScaDetailsDetailInput)(nil)).Elem(), GetScaDetailsDetailArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*GetScaDetailsDetailArrayInput)(nil)).Elem(), GetScaDetailsDetailArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVulWhitelistsWhitelistInput)(nil)).Elem(), GetVulWhitelistsWhitelistArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetVulWhitelistsWhitelistArrayInput)(nil)).Elem(), GetVulWhitelistsWhitelistArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetWebLockConfigsConfigInput)(nil)).Elem(), GetWebLockConfigsConfigArgs{})
@@ -5129,6 +10322,22 @@ func init() {
 	pulumi.RegisterOutputType(AttackPathWhitelistAttackPathAssetListArrayOutput{})
 	pulumi.RegisterOutputType(CheckConfigSelectedCheckOutput{})
 	pulumi.RegisterOutputType(CheckConfigSelectedCheckArrayOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemAssistInfoOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemAssistInfoPtrOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemDescriptionOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemDescriptionPtrOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemSolutionOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemSolutionPtrOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemTimeoutsOutput{})
+	pulumi.RegisterOutputType(CustomCheckItemTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DataSetRecordTimeoutsOutput{})
+	pulumi.RegisterOutputType(DataSetRecordTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DataSetTimeoutsOutput{})
+	pulumi.RegisterOutputType(DataSetTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DataStorageTimeoutsOutput{})
+	pulumi.RegisterOutputType(DataStorageTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(DetectionRuleTimeoutsOutput{})
+	pulumi.RegisterOutputType(DetectionRuleTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(HoneypotPresetMetaOutput{})
 	pulumi.RegisterOutputType(HoneypotPresetMetaPtrOutput{})
 	pulumi.RegisterOutputType(HoneypotProbeHoneypotBindListOutput{})
@@ -5137,8 +10346,28 @@ func init() {
 	pulumi.RegisterOutputType(HoneypotProbeHoneypotBindListBindPortListArrayOutput{})
 	pulumi.RegisterOutputType(InstancePostPayModuleSwitchObjOutput{})
 	pulumi.RegisterOutputType(InstancePostPayModuleSwitchObjPtrOutput{})
+	pulumi.RegisterOutputType(NormalizationRuleTimeoutsOutput{})
+	pulumi.RegisterOutputType(NormalizationRuleTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(PlaybookPlaybookInputConfigOutput{})
+	pulumi.RegisterOutputType(PlaybookPlaybookInputConfigArrayOutput{})
+	pulumi.RegisterOutputType(PlaybookPlaybookOutputConfigOutput{})
+	pulumi.RegisterOutputType(PlaybookPlaybookOutputConfigArrayOutput{})
+	pulumi.RegisterOutputType(PlaybookTimeoutsOutput{})
+	pulumi.RegisterOutputType(PlaybookTimeoutsPtrOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseActionConfigOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseActionConfigArrayOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseActionConfigDisposeParamOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseActionConfigDisposeParamPtrOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseExecutionConditionOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseExecutionConditionPtrOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseExecutionConditionGroupOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseExecutionConditionGroupArrayOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseExecutionConditionGroupConditionOutput{})
+	pulumi.RegisterOutputType(ResponseRuleResponseExecutionConditionGroupConditionArrayOutput{})
+	pulumi.RegisterOutputType(ResponseRuleTimeoutsOutput{})
+	pulumi.RegisterOutputType(ResponseRuleTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(SasTrailServiceTrailOutput{})
-	pulumi.RegisterOutputType(SasTrailServiceTrailPtrOutput{})
+	pulumi.RegisterOutputType(SasTrailServiceTrailArrayOutput{})
 	pulumi.RegisterOutputType(GetAntiBruteForceRulesRuleOutput{})
 	pulumi.RegisterOutputType(GetAntiBruteForceRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetAssetsAssetOutput{})
@@ -5156,6 +10385,7 @@ func init() {
 	pulumi.RegisterOutputType(GetCheckItemConfigsConfigCustomConfigOutput{})
 	pulumi.RegisterOutputType(GetCheckItemConfigsConfigCustomConfigArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckItemConfigsConfigDescriptionOutput{})
+	pulumi.RegisterOutputType(GetCheckItemConfigsConfigDescriptionArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureStandardOutput{})
@@ -5164,6 +10394,16 @@ func init() {
 	pulumi.RegisterOutputType(GetCheckStructuresStructureStandardRequirementArrayOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureStandardRequirementSectionOutput{})
 	pulumi.RegisterOutputType(GetCheckStructuresStructureStandardRequirementSectionArrayOutput{})
+	pulumi.RegisterOutputType(GetCustomCheckItemsItemOutput{})
+	pulumi.RegisterOutputType(GetCustomCheckItemsItemArrayOutput{})
+	pulumi.RegisterOutputType(GetDataSetRecordsRecordOutput{})
+	pulumi.RegisterOutputType(GetDataSetRecordsRecordArrayOutput{})
+	pulumi.RegisterOutputType(GetDataSetsSetOutput{})
+	pulumi.RegisterOutputType(GetDataSetsSetArrayOutput{})
+	pulumi.RegisterOutputType(GetDataStoragesDataStorageOutput{})
+	pulumi.RegisterOutputType(GetDataStoragesDataStorageArrayOutput{})
+	pulumi.RegisterOutputType(GetDetectionRulesRuleOutput{})
+	pulumi.RegisterOutputType(GetDetectionRulesRuleArrayOutput{})
 	pulumi.RegisterOutputType(GetHoneyPotsPotOutput{})
 	pulumi.RegisterOutputType(GetHoneyPotsPotArrayOutput{})
 	pulumi.RegisterOutputType(GetHoneypotImagesImageOutput{})
@@ -5182,6 +10422,18 @@ func init() {
 	pulumi.RegisterOutputType(GetHoneypotProbesProbeHoneypotBindListBindPortListArrayOutput{})
 	pulumi.RegisterOutputType(GetInstancesInstanceOutput{})
 	pulumi.RegisterOutputType(GetInstancesInstanceArrayOutput{})
+	pulumi.RegisterOutputType(GetNormalizationRulesRuleOutput{})
+	pulumi.RegisterOutputType(GetNormalizationRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetPlaybooksPlaybookOutput{})
+	pulumi.RegisterOutputType(GetPlaybooksPlaybookArrayOutput{})
+	pulumi.RegisterOutputType(GetPlaybooksPlaybookPlaybookInputConfigOutput{})
+	pulumi.RegisterOutputType(GetPlaybooksPlaybookPlaybookInputConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetPlaybooksPlaybookPlaybookOutputConfigOutput{})
+	pulumi.RegisterOutputType(GetPlaybooksPlaybookPlaybookOutputConfigArrayOutput{})
+	pulumi.RegisterOutputType(GetResponseRulesRuleOutput{})
+	pulumi.RegisterOutputType(GetResponseRulesRuleArrayOutput{})
+	pulumi.RegisterOutputType(GetScaDetailsDetailOutput{})
+	pulumi.RegisterOutputType(GetScaDetailsDetailArrayOutput{})
 	pulumi.RegisterOutputType(GetVulWhitelistsWhitelistOutput{})
 	pulumi.RegisterOutputType(GetVulWhitelistsWhitelistArrayOutput{})
 	pulumi.RegisterOutputType(GetWebLockConfigsConfigOutput{})

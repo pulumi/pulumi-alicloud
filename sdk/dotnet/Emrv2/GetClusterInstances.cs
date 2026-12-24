@@ -852,17 +852,17 @@ namespace Pulumi.AliCloud.Emrv2
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Cluster ecs instance IDS.
+        /// (List) A list of Cluster ecs instance IDS.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly ImmutableArray<string> InstanceStates;
         /// <summary>
-        /// A list of Emr Cluster ecs instances. Each element contains the following attributes:
+        /// A list of Emr Cluster ecs instances.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetClusterInstancesInstanceResult> Instances;
         public readonly int? MaxResults;
         /// <summary>
-        /// A list of Cluster ecs instance names.
+        /// (List) A list of Cluster ecs instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string NextToken;

@@ -16,23 +16,39 @@ public final class GetCharacterSetNamesPlainArgs extends com.pulumi.resources.In
     public static final GetCharacterSetNamesPlainArgs Empty = new GetCharacterSetNamesPlainArgs();
 
     /**
-     * Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`.
+     * Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      * 
      */
     @Import(name="engine", required=true)
     private String engine;
 
     /**
-     * @return Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`.
+     * @return Database type. Supported values:
+     * - `MySQL`: MySQL.
+     * - `SQLServer`: SQL Server.
+     * - `PostgreSQL`: PostgreSQL.
+     * - `MariaDB`: MariaDB.
      * 
      */
     public String engine() {
         return this.engine;
     }
 
+    /**
+     * File name where to save data source results (after running `pulumi up`).
+     * 
+     */
     @Import(name="outputFile")
     private @Nullable String outputFile;
 
+    /**
+     * @return File name where to save data source results (after running `pulumi up`).
+     * 
+     */
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
@@ -63,7 +79,11 @@ public final class GetCharacterSetNamesPlainArgs extends com.pulumi.resources.In
         }
 
         /**
-         * @param engine Database type. Options are `MySQL`, `SQLServer`, `PostgreSQL`, `MariaDB`.
+         * @param engine Database type. Supported values:
+         * - `MySQL`: MySQL.
+         * - `SQLServer`: SQL Server.
+         * - `PostgreSQL`: PostgreSQL.
+         * - `MariaDB`: MariaDB.
          * 
          * @return builder
          * 
@@ -73,6 +93,12 @@ public final class GetCharacterSetNamesPlainArgs extends com.pulumi.resources.In
             return this;
         }
 
+        /**
+         * @param outputFile File name where to save data source results (after running `pulumi up`).
+         * 
+         * @return builder
+         * 
+         */
         public Builder outputFile(@Nullable String outputFile) {
             $.outputFile = outputFile;
             return this;

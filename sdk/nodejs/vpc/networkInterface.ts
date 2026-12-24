@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * For information about Elastic Network Interface and how to use it, see [Elastic Network Interface](https://www.alibabacloud.com/help/doc-detail/58496.html).
  *
- * > **NOTE** Only one of privateIps or privateIpsCount can be specified when assign private IPs.
+ * > **NOTE:** Only one of privateIps or privateIpsCount can be specified when assign private IPs.
  *
  * ## Example Usage
  *
@@ -96,62 +96,107 @@ export class NetworkInterface extends pulumi.CustomResource {
         return obj['__pulumiType'] === NetworkInterface.__pulumiType;
     }
 
+    /**
+     * Whether to delete the ENI when it is released.
+     */
     declare public readonly deleteOnRelease: pulumi.Output<boolean>;
     /**
      * Description of the ENI. This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Default value is null.
      */
     declare public readonly description: pulumi.Output<string | undefined>;
+    /**
+     * The instance type of the ENI.
+     */
     declare public readonly instanceType: pulumi.Output<string>;
+    /**
+     * The number of IPv4 prefixes to assign to the ENI. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     */
     declare public readonly ipv4PrefixCount: pulumi.Output<number>;
+    /**
+     * A list of IPv4 prefixes to assign to the ENI. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     */
     declare public readonly ipv4Prefixes: pulumi.Output<string[]>;
+    /**
+     * The number of IPv6 addresses to assign to the ENI. It conflicts with `ipv6Addresses`.
+     */
     declare public readonly ipv6AddressCount: pulumi.Output<number>;
+    /**
+     * A list of IPv6 addresses to assign to the ENI. It conflicts with `ipv6AddressCount`.
+     */
     declare public readonly ipv6Addresses: pulumi.Output<string[]>;
     /**
-     * (Available in 1.54.0+) The MAC address of an ENI.
+     * (String, Available since v1.54.0) The MAC address of an ENI.
      */
     declare public /*out*/ readonly mac: pulumi.Output<string>;
     /**
-     * Name of the ENI. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-", ".", "_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
+     * Deprecated, use `networkInterfaceName` instead.
      *
      * @deprecated Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
      */
     declare public readonly name: pulumi.Output<string>;
+    /**
+     * Name of the ENI.
+     */
     declare public readonly networkInterfaceName: pulumi.Output<string>;
+    /**
+     * The traffic mode of the ENI.
+     */
     declare public readonly networkInterfaceTrafficMode: pulumi.Output<string>;
+    /**
+     * The primary private IP of the ENI. This parameter conflicts with `privateIp`.
+     */
     declare public readonly primaryIpAddress: pulumi.Output<string>;
     /**
-     * The primary private IP of the ENI.
+     * Deprecated, use `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      *
      * @deprecated Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
      */
     declare public readonly privateIp: pulumi.Output<string>;
+    /**
+     * List of secondary private IPs to assign to the ENI. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
+     */
     declare public readonly privateIpAddresses: pulumi.Output<string[]>;
     /**
-     * List of secondary private IPs to assign to the ENI. Don't use both privateIps and privateIpsCount in the same ENI resource block.
+     * Deprecated, use `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead
      */
     declare public readonly privateIps: pulumi.Output<string[]>;
     /**
-     * Number of secondary private IPs to assign to the ENI. Don't use both privateIps and privateIpsCount in the same ENI resource block.
+     * Deprecated, use `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead
      */
     declare public readonly privateIpsCount: pulumi.Output<number>;
+    /**
+     * The queue number of the ENI.
+     */
     declare public readonly queueNumber: pulumi.Output<number>;
     /**
      * The Id of resource group which the network interface belongs.
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
+    /**
+     * Number of secondary private IPs to assign to the ENI. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
+     */
     declare public readonly secondaryPrivateIpAddressCount: pulumi.Output<number>;
+    /**
+     * A list of security group ids to associate with. This parameter conflicts with `securityGroups`.
+     */
     declare public readonly securityGroupIds: pulumi.Output<string[]>;
     /**
-     * A list of security group ids to associate with.
+     * Deprecated, use `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
      *
      * @deprecated Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead
      */
     declare public readonly securityGroups: pulumi.Output<string[]>;
+    /**
+     * Whether to enable SourceDestCheck of the ENI.
+     */
     declare public readonly sourceDestCheck: pulumi.Output<boolean | undefined>;
+    /**
+     * (String) The status of the ENI.
+     */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
      * A mapping of tags to assign to the resource.
@@ -240,62 +285,107 @@ export class NetworkInterface extends pulumi.CustomResource {
  * Input properties used for looking up and filtering NetworkInterface resources.
  */
 export interface NetworkInterfaceState {
+    /**
+     * Whether to delete the ENI when it is released.
+     */
     deleteOnRelease?: pulumi.Input<boolean | undefined>;
     /**
      * Description of the ENI. This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Default value is null.
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * The instance type of the ENI.
+     */
     instanceType?: pulumi.Input<string | undefined>;
+    /**
+     * The number of IPv4 prefixes to assign to the ENI. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     */
     ipv4PrefixCount?: pulumi.Input<number | undefined>;
+    /**
+     * A list of IPv4 prefixes to assign to the ENI. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     */
     ipv4Prefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The number of IPv6 addresses to assign to the ENI. It conflicts with `ipv6Addresses`.
+     */
     ipv6AddressCount?: pulumi.Input<number | undefined>;
+    /**
+     * A list of IPv6 addresses to assign to the ENI. It conflicts with `ipv6AddressCount`.
+     */
     ipv6Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Available in 1.54.0+) The MAC address of an ENI.
+     * (String, Available since v1.54.0) The MAC address of an ENI.
      */
     mac?: pulumi.Input<string | undefined>;
     /**
-     * Name of the ENI. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-", ".", "_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
+     * Deprecated, use `networkInterfaceName` instead.
      *
      * @deprecated Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the ENI.
+     */
     networkInterfaceName?: pulumi.Input<string | undefined>;
+    /**
+     * The traffic mode of the ENI.
+     */
     networkInterfaceTrafficMode?: pulumi.Input<string | undefined>;
+    /**
+     * The primary private IP of the ENI. This parameter conflicts with `privateIp`.
+     */
     primaryIpAddress?: pulumi.Input<string | undefined>;
     /**
-     * The primary private IP of the ENI.
+     * Deprecated, use `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      *
      * @deprecated Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
      */
     privateIp?: pulumi.Input<string | undefined>;
+    /**
+     * List of secondary private IPs to assign to the ENI. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
+     */
     privateIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * List of secondary private IPs to assign to the ENI. Don't use both privateIps and privateIpsCount in the same ENI resource block.
+     * Deprecated, use `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead
      */
     privateIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Number of secondary private IPs to assign to the ENI. Don't use both privateIps and privateIpsCount in the same ENI resource block.
+     * Deprecated, use `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead
      */
     privateIpsCount?: pulumi.Input<number | undefined>;
+    /**
+     * The queue number of the ENI.
+     */
     queueNumber?: pulumi.Input<number | undefined>;
     /**
      * The Id of resource group which the network interface belongs.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Number of secondary private IPs to assign to the ENI. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
+     */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
+    /**
+     * A list of security group ids to associate with. This parameter conflicts with `securityGroups`.
+     */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A list of security group ids to associate with.
+     * Deprecated, use `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
      *
      * @deprecated Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead
      */
     securityGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Whether to enable SourceDestCheck of the ENI.
+     */
     sourceDestCheck?: pulumi.Input<boolean | undefined>;
+    /**
+     * (String) The status of the ENI.
+     */
     status?: pulumi.Input<string | undefined>;
     /**
      * A mapping of tags to assign to the resource.
@@ -311,57 +401,99 @@ export interface NetworkInterfaceState {
  * The set of arguments for constructing a NetworkInterface resource.
  */
 export interface NetworkInterfaceArgs {
+    /**
+     * Whether to delete the ENI when it is released.
+     */
     deleteOnRelease?: pulumi.Input<boolean | undefined>;
     /**
      * Description of the ENI. This description can have a string of 2 to 256 characters, It cannot begin with http:// or https://. Default value is null.
      */
     description?: pulumi.Input<string | undefined>;
+    /**
+     * The instance type of the ENI.
+     */
     instanceType?: pulumi.Input<string | undefined>;
+    /**
+     * The number of IPv4 prefixes to assign to the ENI. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     */
     ipv4PrefixCount?: pulumi.Input<number | undefined>;
+    /**
+     * A list of IPv4 prefixes to assign to the ENI. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     */
     ipv4Prefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * The number of IPv6 addresses to assign to the ENI. It conflicts with `ipv6Addresses`.
+     */
     ipv6AddressCount?: pulumi.Input<number | undefined>;
+    /**
+     * A list of IPv6 addresses to assign to the ENI. It conflicts with `ipv6AddressCount`.
+     */
     ipv6Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Name of the ENI. This name can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-", ".", "_", and must not begin or end with a hyphen, and must not begin with http:// or https://. Default value is null.
+     * Deprecated, use `networkInterfaceName` instead.
      *
      * @deprecated Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
      */
     name?: pulumi.Input<string | undefined>;
+    /**
+     * Name of the ENI.
+     */
     networkInterfaceName?: pulumi.Input<string | undefined>;
+    /**
+     * The traffic mode of the ENI.
+     */
     networkInterfaceTrafficMode?: pulumi.Input<string | undefined>;
+    /**
+     * The primary private IP of the ENI. This parameter conflicts with `privateIp`.
+     */
     primaryIpAddress?: pulumi.Input<string | undefined>;
     /**
-     * The primary private IP of the ENI.
+     * Deprecated, use `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      *
      * @deprecated Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
      */
     privateIp?: pulumi.Input<string | undefined>;
+    /**
+     * List of secondary private IPs to assign to the ENI. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
+     */
     privateIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * List of secondary private IPs to assign to the ENI. Don't use both privateIps and privateIpsCount in the same ENI resource block.
+     * Deprecated, use `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead
      */
     privateIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Number of secondary private IPs to assign to the ENI. Don't use both privateIps and privateIpsCount in the same ENI resource block.
+     * Deprecated, use `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead
      */
     privateIpsCount?: pulumi.Input<number | undefined>;
+    /**
+     * The queue number of the ENI.
+     */
     queueNumber?: pulumi.Input<number | undefined>;
     /**
      * The Id of resource group which the network interface belongs.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
+    /**
+     * Number of secondary private IPs to assign to the ENI. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
+     */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
+    /**
+     * A list of security group ids to associate with. This parameter conflicts with `securityGroups`.
+     */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * A list of security group ids to associate with.
+     * Deprecated, use `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
      *
      * @deprecated Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead
      */
     securityGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * Whether to enable SourceDestCheck of the ENI.
+     */
     sourceDestCheck?: pulumi.Input<boolean | undefined>;
     /**
      * A mapping of tags to assign to the resource.

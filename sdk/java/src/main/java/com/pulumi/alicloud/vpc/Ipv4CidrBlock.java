@@ -96,14 +96,14 @@ public class Ipv4CidrBlock extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.ipv4IpamPoolId);
     }
     /**
-     * The ID of the region where the VPC resides.
+     * (String) The ID of the region where the VPC resides.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return The ID of the region where the VPC resides.
+     * @return (String) The ID of the region where the VPC resides.
      * 
      */
     public Output<String> regionId() {

@@ -55,10 +55,35 @@ export type ClientUserDefineRule = import("./clientUserDefineRule").ClientUserDe
 export const ClientUserDefineRule: typeof import("./clientUserDefineRule").ClientUserDefineRule = null as any;
 utilities.lazyLoad(exports, ["ClientUserDefineRule"], () => require("./clientUserDefineRule"));
 
+export { CustomCheckItemArgs, CustomCheckItemState } from "./customCheckItem";
+export type CustomCheckItem = import("./customCheckItem").CustomCheckItem;
+export const CustomCheckItem: typeof import("./customCheckItem").CustomCheckItem = null as any;
+utilities.lazyLoad(exports, ["CustomCheckItem"], () => require("./customCheckItem"));
+
 export { CycleTaskArgs, CycleTaskState } from "./cycleTask";
 export type CycleTask = import("./cycleTask").CycleTask;
 export const CycleTask: typeof import("./cycleTask").CycleTask = null as any;
 utilities.lazyLoad(exports, ["CycleTask"], () => require("./cycleTask"));
+
+export { DataSetArgs, DataSetState } from "./dataSet";
+export type DataSet = import("./dataSet").DataSet;
+export const DataSet: typeof import("./dataSet").DataSet = null as any;
+utilities.lazyLoad(exports, ["DataSet"], () => require("./dataSet"));
+
+export { DataSetRecordArgs, DataSetRecordState } from "./dataSetRecord";
+export type DataSetRecord = import("./dataSetRecord").DataSetRecord;
+export const DataSetRecord: typeof import("./dataSetRecord").DataSetRecord = null as any;
+utilities.lazyLoad(exports, ["DataSetRecord"], () => require("./dataSetRecord"));
+
+export { DataStorageArgs, DataStorageState } from "./dataStorage";
+export type DataStorage = import("./dataStorage").DataStorage;
+export const DataStorage: typeof import("./dataStorage").DataStorage = null as any;
+utilities.lazyLoad(exports, ["DataStorage"], () => require("./dataStorage"));
+
+export { DetectionRuleArgs, DetectionRuleState } from "./detectionRule";
+export type DetectionRule = import("./detectionRule").DetectionRule;
+export const DetectionRule: typeof import("./detectionRule").DetectionRule = null as any;
+utilities.lazyLoad(exports, ["DetectionRule"], () => require("./detectionRule"));
 
 export { FileUploadLimitArgs, FileUploadLimitState } from "./fileUploadLimit";
 export type FileUploadLimit = import("./fileUploadLimit").FileUploadLimit;
@@ -100,6 +125,31 @@ export const getCheckStructures: typeof import("./getCheckStructures").getCheckS
 export const getCheckStructuresOutput: typeof import("./getCheckStructures").getCheckStructuresOutput = null as any;
 utilities.lazyLoad(exports, ["getCheckStructures","getCheckStructuresOutput"], () => require("./getCheckStructures"));
 
+export { GetCustomCheckItemsArgs, GetCustomCheckItemsResult, GetCustomCheckItemsOutputArgs } from "./getCustomCheckItems";
+export const getCustomCheckItems: typeof import("./getCustomCheckItems").getCustomCheckItems = null as any;
+export const getCustomCheckItemsOutput: typeof import("./getCustomCheckItems").getCustomCheckItemsOutput = null as any;
+utilities.lazyLoad(exports, ["getCustomCheckItems","getCustomCheckItemsOutput"], () => require("./getCustomCheckItems"));
+
+export { GetDataSetRecordsArgs, GetDataSetRecordsResult, GetDataSetRecordsOutputArgs } from "./getDataSetRecords";
+export const getDataSetRecords: typeof import("./getDataSetRecords").getDataSetRecords = null as any;
+export const getDataSetRecordsOutput: typeof import("./getDataSetRecords").getDataSetRecordsOutput = null as any;
+utilities.lazyLoad(exports, ["getDataSetRecords","getDataSetRecordsOutput"], () => require("./getDataSetRecords"));
+
+export { GetDataSetsArgs, GetDataSetsResult, GetDataSetsOutputArgs } from "./getDataSets";
+export const getDataSets: typeof import("./getDataSets").getDataSets = null as any;
+export const getDataSetsOutput: typeof import("./getDataSets").getDataSetsOutput = null as any;
+utilities.lazyLoad(exports, ["getDataSets","getDataSetsOutput"], () => require("./getDataSets"));
+
+export { GetDataStoragesResult } from "./getDataStorages";
+export const getDataStorages: typeof import("./getDataStorages").getDataStorages = null as any;
+export const getDataStoragesOutput: typeof import("./getDataStorages").getDataStoragesOutput = null as any;
+utilities.lazyLoad(exports, ["getDataStorages","getDataStoragesOutput"], () => require("./getDataStorages"));
+
+export { GetDetectionRulesArgs, GetDetectionRulesResult, GetDetectionRulesOutputArgs } from "./getDetectionRules";
+export const getDetectionRules: typeof import("./getDetectionRules").getDetectionRules = null as any;
+export const getDetectionRulesOutput: typeof import("./getDetectionRules").getDetectionRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getDetectionRules","getDetectionRulesOutput"], () => require("./getDetectionRules"));
+
 export { GetHoneyPotsArgs, GetHoneyPotsResult, GetHoneyPotsOutputArgs } from "./getHoneyPots";
 export const getHoneyPots: typeof import("./getHoneyPots").getHoneyPots = null as any;
 export const getHoneyPotsOutput: typeof import("./getHoneyPots").getHoneyPotsOutput = null as any;
@@ -135,10 +185,30 @@ export const getLogShipper: typeof import("./getLogShipper").getLogShipper = nul
 export const getLogShipperOutput: typeof import("./getLogShipper").getLogShipperOutput = null as any;
 utilities.lazyLoad(exports, ["getLogShipper","getLogShipperOutput"], () => require("./getLogShipper"));
 
+export { GetNormalizationRulesArgs, GetNormalizationRulesResult, GetNormalizationRulesOutputArgs } from "./getNormalizationRules";
+export const getNormalizationRules: typeof import("./getNormalizationRules").getNormalizationRules = null as any;
+export const getNormalizationRulesOutput: typeof import("./getNormalizationRules").getNormalizationRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getNormalizationRules","getNormalizationRulesOutput"], () => require("./getNormalizationRules"));
+
+export { GetPlaybooksArgs, GetPlaybooksResult, GetPlaybooksOutputArgs } from "./getPlaybooks";
+export const getPlaybooks: typeof import("./getPlaybooks").getPlaybooks = null as any;
+export const getPlaybooksOutput: typeof import("./getPlaybooks").getPlaybooksOutput = null as any;
+utilities.lazyLoad(exports, ["getPlaybooks","getPlaybooksOutput"], () => require("./getPlaybooks"));
+
 export { GetRdDefaultSyncListResult } from "./getRdDefaultSyncList";
 export const getRdDefaultSyncList: typeof import("./getRdDefaultSyncList").getRdDefaultSyncList = null as any;
 export const getRdDefaultSyncListOutput: typeof import("./getRdDefaultSyncList").getRdDefaultSyncListOutput = null as any;
 utilities.lazyLoad(exports, ["getRdDefaultSyncList","getRdDefaultSyncListOutput"], () => require("./getRdDefaultSyncList"));
+
+export { GetResponseRulesArgs, GetResponseRulesResult, GetResponseRulesOutputArgs } from "./getResponseRules";
+export const getResponseRules: typeof import("./getResponseRules").getResponseRules = null as any;
+export const getResponseRulesOutput: typeof import("./getResponseRules").getResponseRulesOutput = null as any;
+utilities.lazyLoad(exports, ["getResponseRules","getResponseRulesOutput"], () => require("./getResponseRules"));
+
+export { GetScaDetailsArgs, GetScaDetailsResult, GetScaDetailsOutputArgs } from "./getScaDetails";
+export const getScaDetails: typeof import("./getScaDetails").getScaDetails = null as any;
+export const getScaDetailsOutput: typeof import("./getScaDetails").getScaDetailsOutput = null as any;
+utilities.lazyLoad(exports, ["getScaDetails","getScaDetailsOutput"], () => require("./getScaDetails"));
 
 export { GetVulWhitelistsArgs, GetVulWhitelistsResult, GetVulWhitelistsOutputArgs } from "./getVulWhitelists";
 export const getVulWhitelists: typeof import("./getVulWhitelists").getVulWhitelists = null as any;
@@ -195,15 +265,30 @@ export type MonitorAccount = import("./monitorAccount").MonitorAccount;
 export const MonitorAccount: typeof import("./monitorAccount").MonitorAccount = null as any;
 utilities.lazyLoad(exports, ["MonitorAccount"], () => require("./monitorAccount"));
 
+export { NormalizationRuleArgs, NormalizationRuleState } from "./normalizationRule";
+export type NormalizationRule = import("./normalizationRule").NormalizationRule;
+export const NormalizationRule: typeof import("./normalizationRule").NormalizationRule = null as any;
+utilities.lazyLoad(exports, ["NormalizationRule"], () => require("./normalizationRule"));
+
 export { OssScanConfigArgs, OssScanConfigState } from "./ossScanConfig";
 export type OssScanConfig = import("./ossScanConfig").OssScanConfig;
 export const OssScanConfig: typeof import("./ossScanConfig").OssScanConfig = null as any;
 utilities.lazyLoad(exports, ["OssScanConfig"], () => require("./ossScanConfig"));
 
+export { PlaybookArgs, PlaybookState } from "./playbook";
+export type Playbook = import("./playbook").Playbook;
+export const Playbook: typeof import("./playbook").Playbook = null as any;
+utilities.lazyLoad(exports, ["Playbook"], () => require("./playbook"));
+
 export { RdDefaultSyncListArgs, RdDefaultSyncListState } from "./rdDefaultSyncList";
 export type RdDefaultSyncList = import("./rdDefaultSyncList").RdDefaultSyncList;
 export const RdDefaultSyncList: typeof import("./rdDefaultSyncList").RdDefaultSyncList = null as any;
 utilities.lazyLoad(exports, ["RdDefaultSyncList"], () => require("./rdDefaultSyncList"));
+
+export { ResponseRuleArgs, ResponseRuleState } from "./responseRule";
+export type ResponseRule = import("./responseRule").ResponseRule;
+export const ResponseRule: typeof import("./responseRule").ResponseRule = null as any;
+utilities.lazyLoad(exports, ["ResponseRule"], () => require("./responseRule"));
 
 export { SasTrailArgs, SasTrailState } from "./sasTrail";
 export type SasTrail = import("./sasTrail").SasTrail;
@@ -250,8 +335,18 @@ const _module = {
                 return new ClientFileProtect(name, <any>undefined, { urn })
             case "alicloud:threatdetection/clientUserDefineRule:ClientUserDefineRule":
                 return new ClientUserDefineRule(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/customCheckItem:CustomCheckItem":
+                return new CustomCheckItem(name, <any>undefined, { urn })
             case "alicloud:threatdetection/cycleTask:CycleTask":
                 return new CycleTask(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/dataSet:DataSet":
+                return new DataSet(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/dataSetRecord:DataSetRecord":
+                return new DataSetRecord(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/dataStorage:DataStorage":
+                return new DataStorage(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/detectionRule:DetectionRule":
+                return new DetectionRule(name, <any>undefined, { urn })
             case "alicloud:threatdetection/fileUploadLimit:FileUploadLimit":
                 return new FileUploadLimit(name, <any>undefined, { urn })
             case "alicloud:threatdetection/honeyPot:HoneyPot":
@@ -272,10 +367,16 @@ const _module = {
                 return new MaliciousFileWhitelistConfig(name, <any>undefined, { urn })
             case "alicloud:threatdetection/monitorAccount:MonitorAccount":
                 return new MonitorAccount(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/normalizationRule:NormalizationRule":
+                return new NormalizationRule(name, <any>undefined, { urn })
             case "alicloud:threatdetection/ossScanConfig:OssScanConfig":
                 return new OssScanConfig(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/playbook:Playbook":
+                return new Playbook(name, <any>undefined, { urn })
             case "alicloud:threatdetection/rdDefaultSyncList:RdDefaultSyncList":
                 return new RdDefaultSyncList(name, <any>undefined, { urn })
+            case "alicloud:threatdetection/responseRule:ResponseRule":
+                return new ResponseRule(name, <any>undefined, { urn })
             case "alicloud:threatdetection/sasTrail:SasTrail":
                 return new SasTrail(name, <any>undefined, { urn })
             case "alicloud:threatdetection/serviceLinkedRole:ServiceLinkedRole":
@@ -299,7 +400,12 @@ pulumi.runtime.registerResourceModule("alicloud", "threatdetection/baselineStrat
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/checkConfig", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/clientFileProtect", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/clientUserDefineRule", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/customCheckItem", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/cycleTask", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/dataSet", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/dataSetRecord", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/dataStorage", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/detectionRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/fileUploadLimit", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/honeyPot", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/honeypotNode", _module)
@@ -310,8 +416,11 @@ pulumi.runtime.registerResourceModule("alicloud", "threatdetection/instance", _m
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/logMeta", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/maliciousFileWhitelistConfig", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/monitorAccount", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/normalizationRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/ossScanConfig", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/playbook", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/rdDefaultSyncList", _module)
+pulumi.runtime.registerResourceModule("alicloud", "threatdetection/responseRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/sasTrail", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/serviceLinkedRole", _module)
 pulumi.runtime.registerResourceModule("alicloud", "threatdetection/vulWhitelist", _module)

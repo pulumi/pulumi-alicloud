@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Hbr Restore Jobs of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.133.0+.
+// > **NOTE:** Available since v1.133.0.
 //
 // ## Example Usage
 //
@@ -70,15 +70,15 @@ type GetRestoreJobsArgs struct {
 	OutputFile *string `pulumi:"outputFile"`
 	// The list of restore job IDs.
 	RestoreIds []string `pulumi:"restoreIds"`
-	// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+	// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
 	RestoreType string `pulumi:"restoreType"`
-	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
 	SourceTypes []string `pulumi:"sourceTypes"`
 	// The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
 	Status *string `pulumi:"status"`
 	// The name of target OSS bucket.
 	TargetBuckets []string `pulumi:"targetBuckets"`
-	// Valid while sourceType equals `NAS`. The list of destination File System IDs.
+	// Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
 	TargetFileSystemIds []string `pulumi:"targetFileSystemIds"`
 	// The ID of target ECS instance.
 	TargetInstanceIds []string `pulumi:"targetInstanceIds"`
@@ -89,18 +89,27 @@ type GetRestoreJobsArgs struct {
 // A collection of values returned by getRestoreJobs.
 type GetRestoreJobsResult struct {
 	// The provider-assigned unique ID for this managed resource.
-	Id                  string              `pulumi:"id"`
-	Ids                 []string            `pulumi:"ids"`
-	Jobs                []GetRestoreJobsJob `pulumi:"jobs"`
-	OutputFile          *string             `pulumi:"outputFile"`
-	RestoreIds          []string            `pulumi:"restoreIds"`
-	RestoreType         string              `pulumi:"restoreType"`
-	SourceTypes         []string            `pulumi:"sourceTypes"`
-	Status              *string             `pulumi:"status"`
-	TargetBuckets       []string            `pulumi:"targetBuckets"`
-	TargetFileSystemIds []string            `pulumi:"targetFileSystemIds"`
-	TargetInstanceIds   []string            `pulumi:"targetInstanceIds"`
-	VaultIds            []string            `pulumi:"vaultIds"`
+	Id string `pulumi:"id"`
+	// (List) A list of restore job IDs.
+	Ids []string `pulumi:"ids"`
+	// A list of Hbr restore jobs.
+	Jobs       []GetRestoreJobsJob `pulumi:"jobs"`
+	OutputFile *string             `pulumi:"outputFile"`
+	RestoreIds []string            `pulumi:"restoreIds"`
+	// (String) The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
+	RestoreType string `pulumi:"restoreType"`
+	// (String) The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
+	SourceTypes []string `pulumi:"sourceTypes"`
+	// (String) The status of restore job.
+	Status *string `pulumi:"status"`
+	// (String) The name of target ofo OSS bucket.
+	TargetBuckets []string `pulumi:"targetBuckets"`
+	// (String) The ID of destination file system.
+	TargetFileSystemIds []string `pulumi:"targetFileSystemIds"`
+	// (String) The ID of target ECS instance.
+	TargetInstanceIds []string `pulumi:"targetInstanceIds"`
+	// (String) The ID of backup vault.
+	VaultIds []string `pulumi:"vaultIds"`
 }
 
 func GetRestoreJobsOutput(ctx *pulumi.Context, args GetRestoreJobsOutputArgs, opts ...pulumi.InvokeOption) GetRestoreJobsResultOutput {
@@ -114,15 +123,15 @@ type GetRestoreJobsOutputArgs struct {
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The list of restore job IDs.
 	RestoreIds pulumi.StringArrayInput `pulumi:"restoreIds"`
-	// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`, `UDM_ECS_ROLLBACK`.
+	// The Recovery Destination Types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
 	RestoreType pulumi.StringInput `pulumi:"restoreType"`
-	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`,`UDM_ECS_ROLLBACK`.
+	// The list of data source types. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
 	SourceTypes pulumi.StringArrayInput `pulumi:"sourceTypes"`
 	// The status of restore job. Valid values: `CANCELED`, `CANCELING`, `COMPLETE`, `CREATED`, `EXPIRED`, `FAILED`, `PARTIAL_COMPLETE`, `QUEUED`, `RUNNING`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The name of target OSS bucket.
 	TargetBuckets pulumi.StringArrayInput `pulumi:"targetBuckets"`
-	// Valid while sourceType equals `NAS`. The list of destination File System IDs.
+	// Valid while `sourceType` equals `NAS` or `CPFS`. The list of destination File System IDs.
 	TargetFileSystemIds pulumi.StringArrayInput `pulumi:"targetFileSystemIds"`
 	// The ID of target ECS instance.
 	TargetInstanceIds pulumi.StringArrayInput `pulumi:"targetInstanceIds"`
@@ -154,10 +163,12 @@ func (o GetRestoreJobsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
+// (List) A list of restore job IDs.
 func (o GetRestoreJobsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
+// A list of Hbr restore jobs.
 func (o GetRestoreJobsResultOutput) Jobs() GetRestoreJobsJobArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []GetRestoreJobsJob { return v.Jobs }).(GetRestoreJobsJobArrayOutput)
 }
@@ -170,30 +181,37 @@ func (o GetRestoreJobsResultOutput) RestoreIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []string { return v.RestoreIds }).(pulumi.StringArrayOutput)
 }
 
+// (String) The type of recovery destination. Valid Values: `ECS_FILE`, `OSS`, `NAS`, `OTS_TABLE`, `UDM_ECS_ROLLBACK`, `CPFS`.
 func (o GetRestoreJobsResultOutput) RestoreType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) string { return v.RestoreType }).(pulumi.StringOutput)
 }
 
+// (String) The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`, `OTS_TABLE`, `UDM_ECS`, `CPFS`, `COMMON_FILE_SYSTEM`.
 func (o GetRestoreJobsResultOutput) SourceTypes() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []string { return v.SourceTypes }).(pulumi.StringArrayOutput)
 }
 
+// (String) The status of restore job.
 func (o GetRestoreJobsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
+// (String) The name of target ofo OSS bucket.
 func (o GetRestoreJobsResultOutput) TargetBuckets() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []string { return v.TargetBuckets }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of destination file system.
 func (o GetRestoreJobsResultOutput) TargetFileSystemIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []string { return v.TargetFileSystemIds }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of target ECS instance.
 func (o GetRestoreJobsResultOutput) TargetInstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []string { return v.TargetInstanceIds }).(pulumi.StringArrayOutput)
 }
 
+// (String) The ID of backup vault.
 func (o GetRestoreJobsResultOutput) VaultIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRestoreJobsResult) []string { return v.VaultIds }).(pulumi.StringArrayOutput)
 }

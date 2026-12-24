@@ -22,12 +22,12 @@ public final class GetTransitRouterMulticastDomainSourcesResult {
     private List<String> ids;
     private @Nullable String outputFile;
     /**
-     * @return A list of Transit Router Multicast Domain Source Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Multicast Domain Source Entries.
      * 
      */
     private List<GetTransitRouterMulticastDomainSourcesSource> sources;
     /**
-     * @return The ID of the multicast domain to which the multicast source belongs.
+     * @return (String) The ID of the multicast domain to which the multicast source belongs.
      * 
      */
     private String transitRouterMulticastDomainId;
@@ -47,14 +47,14 @@ public final class GetTransitRouterMulticastDomainSourcesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Transit Router Multicast Domain Source Entries. Each element contains the following attributes:
+     * @return A list of Transit Router Multicast Domain Source Entries.
      * 
      */
     public List<GetTransitRouterMulticastDomainSourcesSource> sources() {
         return this.sources;
     }
     /**
-     * @return The ID of the multicast domain to which the multicast source belongs.
+     * @return (String) The ID of the multicast domain to which the multicast source belongs.
      * 
      */
     public String transitRouterMulticastDomainId() {

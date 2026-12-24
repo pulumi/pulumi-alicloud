@@ -16,7 +16,7 @@ public final class VpcFirewallControlPolicyOrderState extends com.pulumi.resourc
     public static final VpcFirewallControlPolicyOrderState Empty = new VpcFirewallControlPolicyOrderState();
 
     /**
-     * The unique identifier ID of the access control policy.&#92;
+     * The unique identifier ID of the access control policy.
      * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
      * 
      */
@@ -24,7 +24,7 @@ public final class VpcFirewallControlPolicyOrderState extends com.pulumi.resourc
     private @Nullable Output<String> aclUuid;
 
     /**
-     * @return The unique identifier ID of the access control policy.&#92;
+     * @return The unique identifier ID of the access control policy.
      * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
      * 
      */
@@ -129,7 +129,7 @@ public final class VpcFirewallControlPolicyOrderState extends com.pulumi.resourc
         }
 
         /**
-         * @param aclUuid The unique identifier ID of the access control policy.&#92;
+         * @param aclUuid The unique identifier ID of the access control policy.
          * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
          * 
          * @return builder
@@ -141,7 +141,7 @@ public final class VpcFirewallControlPolicyOrderState extends com.pulumi.resourc
         }
 
         /**
-         * @param aclUuid The unique identifier ID of the access control policy.&#92;
+         * @param aclUuid The unique identifier ID of the access control policy.
          * When modifying an access control policy, you must provide its unique identifier ID. You can obtain this ID by calling the [DescribeVpcFirewallControlPolicy](https://help.aliyun.com/document_detail/159758.html) API.
          * 
          * @return builder

@@ -75,6 +75,8 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:polardb/gateway:Gateway example gw-abc12345678
  * ```
  * 
+ * &gt; **NOTE:** `payType`, `vpcId`, `vswitchId`, `dbType` and `dbClusterClass` are read back from the gateway attribute API after import. `dbType` and `dbClusterClass` are also `Computed`: when they are omitted in the configuration, the read-back values are kept without forcing replacement. The API does not return `zoneId`, `securityGroupId`, `autoRenew`, `period` or `usedTime`, so these arguments stay empty in the imported state; setting any of them in the configuration after import will show a difference and force replacement, since they are all `ForceNew`. When `zoneId` is omitted in the configuration, it is inferred from `vswitchId` at creation time, which keeps the imported state consistent with the configuration.
+ * 
  */
 @ResourceType(type="alicloud:polardb/gateway:Gateway")
 public class Gateway extends com.pulumi.resources.CustomResource {
@@ -93,140 +95,140 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoRenew);
     }
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was created.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.290.0) The time when the PolarDB gateway was created.
+     * @return (String, Available since v1.290.0) The time when the PolarDB gateway was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * (Available since v1.290.0) The current gateway version.
+     * (String, Available since v1.290.0) The current gateway version.
      * 
      */
     @Export(name="currentVersion", refs={String.class}, tree="[0]")
     private Output<String> currentVersion;
 
     /**
-     * @return (Available since v1.290.0) The current gateway version.
+     * @return (String, Available since v1.290.0) The current gateway version.
      * 
      */
     public Output<String> currentVersion() {
         return this.currentVersion;
     }
     /**
-     * The specifications of the PolarDB gateway.
+     * The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     @Export(name="dbClusterClass", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> dbClusterClass;
+    private Output<String> dbClusterClass;
 
     /**
-     * @return The specifications of the PolarDB gateway.
+     * @return The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
-    public Output<Optional<String>> dbClusterClass() {
-        return Codegen.optional(this.dbClusterClass);
+    public Output<String> dbClusterClass() {
+        return this.dbClusterClass;
     }
     /**
-     * The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     @Export(name="dbType", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> dbType;
+    private Output<String> dbType;
 
     /**
-     * @return The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * @return The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
-    public Output<Optional<String>> dbType() {
-        return Codegen.optional(this.dbType);
+    public Output<String> dbType() {
+        return this.dbType;
     }
     /**
-     * (Available since v1.290.0) The description of the PolarDB gateway.
+     * (String, Available since v1.290.0) The description of the PolarDB gateway.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output<String> description;
 
     /**
-     * @return (Available since v1.290.0) The description of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The description of the PolarDB gateway.
      * 
      */
     public Output<String> description() {
         return this.description;
     }
     /**
-     * (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The endpoints of the PolarDB gateway.
      * 
      */
     @Export(name="endpoints", refs={List.class,GatewayEndpoint.class}, tree="[0,1]")
     private Output<List<GatewayEndpoint>> endpoints;
 
     /**
-     * @return (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+     * @return (Available since v1.290.0) The endpoints of the PolarDB gateway.
      * 
      */
     public Output<List<GatewayEndpoint>> endpoints() {
         return this.endpoints;
     }
     /**
-     * (Available since v1.290.0) The expiration time of the PolarDB gateway.
+     * (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
      * 
      */
     @Export(name="expireTime", refs={String.class}, tree="[0]")
     private Output<String> expireTime;
 
     /**
-     * @return (Available since v1.290.0) The expiration time of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
      * 
      */
     public Output<String> expireTime() {
         return this.expireTime;
     }
     /**
-     * (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+     * (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
      * 
      */
     @Export(name="expired", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> expired;
 
     /**
-     * @return (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+     * @return (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
      * 
      */
     public Output<Boolean> expired() {
         return this.expired;
     }
     /**
-     * (Available since v1.290.0) The latest available gateway version.
+     * (String, Available since v1.290.0) The latest available gateway version.
      * 
      */
     @Export(name="latestVersion", refs={String.class}, tree="[0]")
     private Output<String> latestVersion;
 
     /**
-     * @return (Available since v1.290.0) The latest available gateway version.
+     * @return (String, Available since v1.290.0) The latest available gateway version.
      * 
      */
     public Output<String> latestVersion() {
         return this.latestVersion;
     }
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
      * 
      */
     @Export(name="modifyTime", refs={String.class}, tree="[0]")
     private Output<String> modifyTime;
 
     /**
-     * @return (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+     * @return (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
      * 
      */
     public Output<String> modifyTime() {
@@ -261,28 +263,28 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.period);
     }
     /**
-     * (Available since v1.290.0) The region ID of the PolarDB gateway.
+     * (String, Available since v1.290.0) The region ID of the PolarDB gateway.
      * 
      */
     @Export(name="regionId", refs={String.class}, tree="[0]")
     private Output<String> regionId;
 
     /**
-     * @return (Available since v1.290.0) The region ID of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The region ID of the PolarDB gateway.
      * 
      */
     public Output<String> regionId() {
         return this.regionId;
     }
     /**
-     * (Available since v1.290.0) The running gateway version.
+     * (String, Available since v1.290.0) The running gateway version.
      * 
      */
     @Export(name="runningVersion", refs={String.class}, tree="[0]")
     private Output<String> runningVersion;
 
     /**
-     * @return (Available since v1.290.0) The running gateway version.
+     * @return (String, Available since v1.290.0) The running gateway version.
      * 
      */
     public Output<String> runningVersion() {
@@ -303,28 +305,28 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityGroupId);
     }
     /**
-     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
      * 
      */
     @Export(name="securityIpArrays", refs={List.class,GatewaySecurityIpArray.class}, tree="[0,1]")
     private Output<List<GatewaySecurityIpArray>> securityIpArrays;
 
     /**
-     * @return (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+     * @return (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
      * 
      */
     public Output<List<GatewaySecurityIpArray>> securityIpArrays() {
         return this.securityIpArrays;
     }
     /**
-     * (Available since v1.290.0) The status of the PolarDB gateway.
+     * (String, Available since v1.290.0) The status of the PolarDB gateway.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.290.0) The status of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The status of the PolarDB gateway.
      * 
      */
     public Output<String> status() {
@@ -373,14 +375,14 @@ public class Gateway extends com.pulumi.resources.CustomResource {
         return this.vswitchId;
     }
     /**
-     * The zone ID of the PolarDB gateway.
+     * The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      * 
      */
     @Export(name="zoneId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> zoneId;
 
     /**
-     * @return The zone ID of the PolarDB gateway.
+     * @return The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      * 
      */
     public Output<Optional<String>> zoneId() {

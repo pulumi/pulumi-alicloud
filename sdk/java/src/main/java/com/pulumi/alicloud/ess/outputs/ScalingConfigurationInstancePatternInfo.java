@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ScalingConfigurationInstancePatternInfo {
     /**
-     * @return Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+     * @return Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
      * 
      */
     private @Nullable List<String> architectures;
     /**
-     * @return Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+     * @return Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
      * 
      */
     private @Nullable String burstablePerformance;
@@ -30,7 +30,7 @@ public final class ScalingConfigurationInstancePatternInfo {
      */
     private @Nullable Integer cores;
     /**
-     * @return CPU architecture N of the instance types. Valid values: x86,Arm.
+     * @return CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
      * 
      */
     private @Nullable List<String> cpuArchitectures;
@@ -45,12 +45,12 @@ public final class ScalingConfigurationInstancePatternInfo {
      */
     private @Nullable List<String> gpuSpecs;
     /**
-     * @return Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+     * @return Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
      * 
      */
     private @Nullable List<String> instanceCategories;
     /**
-     * @return The instance family level in instancePatternInfo.
+     * @return The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      * 
      */
     private @Nullable String instanceFamilyLevel;
@@ -132,14 +132,14 @@ public final class ScalingConfigurationInstancePatternInfo {
 
     private ScalingConfigurationInstancePatternInfo() {}
     /**
-     * @return Architecture N of instance type N. Valid values: X86, Heterogeneous, BareMetal, Arm, SuperComputeCluster.
+     * @return Architecture N of instance type N. Valid values: `X86`, `Heterogeneous`, `BareMetal`, `Arm`, `SuperComputeCluster`.
      * 
      */
     public List<String> architectures() {
         return this.architectures == null ? List.of() : this.architectures;
     }
     /**
-     * @return Specifies whether to include burstable instance types.  Valid values: Exclude, Include, Required.
+     * @return Specifies whether to include burstable instance types.  Valid values: `Exclude`, `Include`, `Required`.
      * 
      */
     public Optional<String> burstablePerformance() {
@@ -153,7 +153,7 @@ public final class ScalingConfigurationInstancePatternInfo {
         return Optional.ofNullable(this.cores);
     }
     /**
-     * @return CPU architecture N of the instance types. Valid values: x86,Arm.
+     * @return CPU architecture N of the instance types. Valid values: `x86`,`Arm`.
      * 
      */
     public List<String> cpuArchitectures() {
@@ -174,14 +174,14 @@ public final class ScalingConfigurationInstancePatternInfo {
         return this.gpuSpecs == null ? List.of() : this.gpuSpecs;
     }
     /**
-     * @return Category N of the instances type. Valid values: General-purpose, Compute-optimized, Memory-optimized, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
+     * @return Category N of the instances type. Valid values: `General-purpose`, `Compute-optimized`, `Memory-optimized`, Big data, Local SSDs, Enhanced, Shared, Compute-optimized with GPU, Visual Compute-optimized, Heterogeneous Service, Compute-optimized with FPGA, Compute-optimized with NPU, ECS Bare Metal, High Performance Compute.
      * 
      */
     public List<String> instanceCategories() {
         return this.instanceCategories == null ? List.of() : this.instanceCategories;
     }
     /**
-     * @return The instance family level in instancePatternInfo.
+     * @return The instance family level in instancePatternInfo. Valid values: `EntryLevel`, `EnterpriseLevel`, `CreditEntryLevel`.
      * 
      */
     public Optional<String> instanceFamilyLevel() {

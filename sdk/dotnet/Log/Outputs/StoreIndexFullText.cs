@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Log.Outputs
     public sealed class StoreIndexFullText
     {
         /// <summary>
-        /// Whether the case sensitive. Default to false.
+        /// Whether the case sensitive. Default to `False`.
         /// </summary>
         public readonly bool? CaseSensitive;
         /// <summary>
-        /// Whether includes the chinese. Default to false.
+        /// Whether includes the chinese. Default to `False`.
         /// </summary>
         public readonly bool? IncludeChinese;
         /// <summary>

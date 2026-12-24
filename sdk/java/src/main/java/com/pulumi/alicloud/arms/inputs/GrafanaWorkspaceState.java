@@ -20,7 +20,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     /**
      * Value Description:
      * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
      * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
      * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
      * 
@@ -31,7 +31,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     /**
      * @return Value Description:
      * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+     * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
      * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
      * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
      * 
@@ -61,7 +61,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
 
     /**
      * Whether to automatically renew. Value range:
-     * - true: Automatic renewal. Default value: true.
+     * - true: Automatic renewal. Default value: `true`.
      * - false: Do not renew automatically.
      * 
      */
@@ -70,7 +70,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
 
     /**
      * @return Whether to automatically renew. Value range:
-     * - true: Automatic renewal. Default value: true.
+     * - true: Automatic renewal. Default value: `true`.
      * - false: Do not renew automatically.
      * 
      */
@@ -79,14 +79,14 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -134,7 +134,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     /**
      * The time of the instance package. Valid values:
      * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
      * 
      */
     @Import(name="duration")
@@ -143,7 +143,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     /**
      * @return The time of the instance package. Valid values:
      * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+     * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
      * 
      */
     public Optional<Output<String>> duration() {
@@ -166,8 +166,8 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The edition. **Valid values:**
-     * - standard: ` Beta Edition(For internal testing only)  `
+     * The edition. Valid values:
+     * - standard: `Beta Edition(For internal testing only)`
      * - personal_edition: Developer Edition
      * - experts_edition: Pro Edition
      * - advanced_edition: Advanced Edition
@@ -177,8 +177,8 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<String> grafanaWorkspaceEdition;
 
     /**
-     * @return The edition. **Valid values:**
-     * - standard: ` Beta Edition(For internal testing only)  `
+     * @return The edition. Valid values:
+     * - standard: `Beta Edition(For internal testing only)`
      * - personal_edition: Developer Edition
      * - experts_edition: Pro Edition
      * - advanced_edition: Advanced Edition
@@ -204,14 +204,14 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()&#39;~! {@literal @}#$%^&amp; *-_+ =
+     * The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) &#39; ~ ! {@literal @} # $ % ^ &amp; * - _ + =`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()&#39;~! {@literal @}#$%^&amp; *-_+ =
+     * @return The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) &#39; ~ ! {@literal @} # $ % ^ &amp; * - _ + =`.
      * 
      */
     public Optional<Output<String>> password() {
@@ -234,14 +234,14 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -264,14 +264,14 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -335,7 +335,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         /**
          * @param accountNumber Value Description:
          * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-         * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+         * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
          * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
          * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
          * 
@@ -350,7 +350,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         /**
          * @param accountNumber Value Description:
          * GrafanaWorkspaceEdition is standard, this parameter is invalid.
-         * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: 1.
+         * GrafanaWorkspaceEdition is personal_edition. This parameter is invalid. Default value: `1`.
          * The value of GrafanaWorkspaceEdition is experts_edition. The values are respectively 10, 30, and 50. The default value is 10.
          * The value of GrafanaWorkspaceEdition is advanced_edition. This parameter is invalid. The default value is 100.
          * 
@@ -388,7 +388,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param autoRenew Whether to automatically renew. Value range:
-         * - true: Automatic renewal. Default value: true.
+         * - true: Automatic renewal. Default value: `true`.
          * - false: Do not renew automatically.
          * 
          * @return builder
@@ -401,7 +401,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
 
         /**
          * @param autoRenew Whether to automatically renew. Value range:
-         * - true: Automatic renewal. Default value: true.
+         * - true: Automatic renewal. Default value: `true`.
          * - false: Do not renew automatically.
          * 
          * @return builder
@@ -412,7 +412,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -423,7 +423,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -485,7 +485,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         /**
          * @param duration The time of the instance package. Valid values:
          * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-         * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+         * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
          * 
          * @return builder
          * 
@@ -498,7 +498,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         /**
          * @param duration The time of the instance package. Valid values:
          * - PricingCycle is Month, indicating monthly payment. The value range is 1 to 9.
-         * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: 1.
+         * - PricingCycle is set to Year, indicating annual payment. The value range is 1 to 3. Default value: `1`.
          * 
          * @return builder
          * 
@@ -529,8 +529,8 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param grafanaWorkspaceEdition The edition. **Valid values:**
-         * - standard: ` Beta Edition(For internal testing only)  `
+         * @param grafanaWorkspaceEdition The edition. Valid values:
+         * - standard: `Beta Edition(For internal testing only)`
          * - personal_edition: Developer Edition
          * - experts_edition: Pro Edition
          * - advanced_edition: Advanced Edition
@@ -544,8 +544,8 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param grafanaWorkspaceEdition The edition. **Valid values:**
-         * - standard: ` Beta Edition(For internal testing only)  `
+         * @param grafanaWorkspaceEdition The edition. Valid values:
+         * - standard: `Beta Edition(For internal testing only)`
          * - personal_edition: Developer Edition
          * - experts_edition: Pro Edition
          * - advanced_edition: Advanced Edition
@@ -579,7 +579,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param password The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()&#39;~! {@literal @}#$%^&amp; *-_+ =
+         * @param password The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) &#39; ~ ! {@literal @} # $ % ^ &amp; * - _ + =`.
          * 
          * @return builder
          * 
@@ -590,7 +590,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param password The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be:()&#39;~! {@literal @}#$%^&amp; *-_+ =
+         * @param password The password of the instance. It is 8 to 30 characters in length and must contain three types of characters: uppercase and lowercase letters, numbers, and special symbols. Special symbols can be: `( ) &#39; ~ ! {@literal @} # $ % ^ &amp; * - _ + =`.
          * 
          * @return builder
          * 
@@ -621,7 +621,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -632,7 +632,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -663,7 +663,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -674,7 +674,7 @@ public final class GrafanaWorkspaceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

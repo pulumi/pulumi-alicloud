@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetBackendServersBackendServer {
     /**
-     * @return backend server ID.
+     * @return (String) backend server ID.
      * 
      */
     private String id;
     /**
-     * @return Type of the backend server.
+     * @return (String) Type of the backend server.
      * 
      */
     private String serverType;
     /**
-     * @return Weight associated to the ECS instance.
+     * @return (Int) Weight associated to the ECS instance.
      * 
      */
     private Integer weight;
 
     private GetBackendServersBackendServer() {}
     /**
-     * @return backend server ID.
+     * @return (String) backend server ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Type of the backend server.
+     * @return (String) Type of the backend server.
      * 
      */
     public String serverType() {
         return this.serverType;
     }
     /**
-     * @return Weight associated to the ECS instance.
+     * @return (Int) Weight associated to the ECS instance.
      * 
      */
     public Integer weight() {

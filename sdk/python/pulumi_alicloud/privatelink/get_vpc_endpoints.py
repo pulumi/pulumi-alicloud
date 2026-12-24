@@ -72,7 +72,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter(name="connectionStatus")
     def connection_status(self) -> Optional[_builtins.str]:
         """
-        The status of Connection.
+        (String) The status of Connection.
         """
         return pulumi.get(self, "connection_status")
 
@@ -85,7 +85,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter
     def endpoints(self) -> Sequence['outputs.GetVpcEndpointsEndpointResult']:
         """
-        A list of Privatelink Vpc Endpoints. Each element contains the following attributes:
+        A list of Privatelink Vpc Endpoints.
         """
         return pulumi.get(self, "endpoints")
 
@@ -111,7 +111,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Vpc Endpoint names.
+        (List) A list of Vpc Endpoint names.
         """
         return pulumi.get(self, "names")
 
@@ -124,7 +124,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter(name="serviceName")
     def service_name(self) -> Optional[_builtins.str]:
         """
-        The name of the terminal node service associated with the terminal node.
+        (String) The name of the terminal node service associated with the terminal node.
         """
         return pulumi.get(self, "service_name")
 
@@ -132,7 +132,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of Vpc Endpoint.
+        (String) The status of Vpc Endpoint.
         """
         return pulumi.get(self, "status")
 
@@ -140,7 +140,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        Tag tags of Vpc Endpoint.
+        (Map) Tag tags of Vpc Endpoint.
         """
         return pulumi.get(self, "tags")
 
@@ -148,7 +148,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter(name="vpcEndpointName")
     def vpc_endpoint_name(self) -> Optional[_builtins.str]:
         """
-        The name of Vpc Endpoint.
+        (String) The name of Vpc Endpoint.
         """
         return pulumi.get(self, "vpc_endpoint_name")
 
@@ -156,7 +156,7 @@ class GetVpcEndpointsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The private network to which the terminal node belongs.
+        (String) The private network to which the terminal node belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -212,13 +212,13 @@ def get_vpc_endpoints(connection_status: Optional[_builtins.str] = None,
     ```
 
 
-    :param _builtins.str connection_status: The status of Connection.
+    :param _builtins.str connection_status: The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Vpc Endpoint IDs.
     :param _builtins.str name_regex: A regex string to filter results by Vpc Endpoint name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str service_name: The name of the terminal node service associated with the terminal node.
-    :param _builtins.str status: The status of Vpc Endpoint.
+    :param _builtins.str status: The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
     :param Mapping[str, _builtins.str] tags: Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
     :param _builtins.str vpc_endpoint_name: The name of Vpc Endpoint.
     :param _builtins.str vpc_id: The private network to which the terminal node belongs..
@@ -281,13 +281,13 @@ def get_vpc_endpoints_output(connection_status: pulumi.Input[Optional[_builtins.
     ```
 
 
-    :param _builtins.str connection_status: The status of Connection.
+    :param _builtins.str connection_status: The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
     :param _builtins.bool enable_details: Default to `false`. Set it to `true` can output more details about resource attributes.
     :param Sequence[_builtins.str] ids: A list of Vpc Endpoint IDs.
     :param _builtins.str name_regex: A regex string to filter results by Vpc Endpoint name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str service_name: The name of the terminal node service associated with the terminal node.
-    :param _builtins.str status: The status of Vpc Endpoint.
+    :param _builtins.str status: The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
     :param Mapping[str, _builtins.str] tags: Query the instance bound to the tag. The format of the incoming value is `json` string, including `TagKey` and `TagValue`. `TagKey` cannot be null, and `TagValue` can be empty. Format example `{"key1":"value1"}`.
     :param _builtins.str vpc_endpoint_name: The name of Vpc Endpoint.
     :param _builtins.str vpc_id: The private network to which the terminal node belongs..

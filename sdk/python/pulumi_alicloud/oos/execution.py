@@ -34,11 +34,14 @@ class ExecutionArgs:
 
         :param pulumi.Input[_builtins.str] template_name: The name of execution template.
         :param pulumi.Input[_builtins.str] description: The description of OOS Execution.
-        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS Execution.
-        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS execution. Supported values:
+               - `Automatic`: Do not pause (default).
+               - `FirstBatchPause`: Pause after the first batch.
+               - `EveryBatchPause`: Pause after each batch.
+        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         :param pulumi.Input[_builtins.str] parameters: The parameters required by the template. Default to `{}`.
         :param pulumi.Input[_builtins.str] parent_execution_id: The id of parent execution.
-        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check.
+        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check. If not specified, the mode returned by the server is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_content: The content of template. When the user selects an existing template to create and execute a task, it is not necessary to pass in this field.
         :param pulumi.Input[_builtins.str] template_version: The version of execution template.
@@ -91,7 +94,10 @@ class ExecutionArgs:
     @pulumi.getter(name="loopMode")
     def loop_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The loop mode of OOS Execution.
+        The loop mode of OOS execution. Supported values:
+        - `Automatic`: Do not pause (default).
+        - `FirstBatchPause`: Pause after the first batch.
+        - `EveryBatchPause`: Pause after each batch.
         """
         return pulumi.get(self, "loop_mode")
 
@@ -103,7 +109,7 @@ class ExecutionArgs:
     @pulumi.getter
     def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         """
         return pulumi.get(self, "mode")
 
@@ -139,7 +145,7 @@ class ExecutionArgs:
     @pulumi.getter(name="safetyCheck")
     def safety_check(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of safety check.
+        The mode of safety check. If not specified, the mode returned by the server is used.
         """
         return pulumi.get(self, "safety_check")
 
@@ -212,28 +218,31 @@ class _ExecutionState:
         """
         Input properties used for looking up and filtering Execution resources.
 
-        :param pulumi.Input[_builtins.str] counters: The counters of OOS Execution.
-        :param pulumi.Input[_builtins.str] create_date: The time when the execution was created.
+        :param pulumi.Input[_builtins.str] counters: (String) The counters of OOS Execution.
+        :param pulumi.Input[_builtins.str] create_date: (String) The time when the execution was created.
         :param pulumi.Input[_builtins.str] description: The description of OOS Execution.
-        :param pulumi.Input[_builtins.str] end_date: The time when the execution was ended.
-        :param pulumi.Input[_builtins.str] executed_by: The user who execute the template.
-        :param pulumi.Input[_builtins.bool] is_parent: Whether to include subtasks.
-        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS Execution.
-        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
-        :param pulumi.Input[_builtins.str] outputs: The outputs of OOS Execution.
+        :param pulumi.Input[_builtins.str] end_date: (String) The time when the execution was ended.
+        :param pulumi.Input[_builtins.str] executed_by: (String) The user who execute the template.
+        :param pulumi.Input[_builtins.bool] is_parent: (Bool) Whether to include subtasks.
+        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS execution. Supported values:
+               - `Automatic`: Do not pause (default).
+               - `FirstBatchPause`: Pause after the first batch.
+               - `EveryBatchPause`: Pause after each batch.
+        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
+        :param pulumi.Input[_builtins.str] outputs: (String) The outputs of OOS Execution.
         :param pulumi.Input[_builtins.str] parameters: The parameters required by the template. Default to `{}`.
         :param pulumi.Input[_builtins.str] parent_execution_id: The id of parent execution.
-        :param pulumi.Input[_builtins.str] ram_role: The role that executes the current template.
-        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check.
-        :param pulumi.Input[_builtins.str] start_date: The time when the execution was started.
-        :param pulumi.Input[_builtins.str] status: The status of OOS Execution.
-        :param pulumi.Input[_builtins.str] status_message: The message of status.
+        :param pulumi.Input[_builtins.str] ram_role: (String) The role that executes the current template.
+        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check. If not specified, the mode returned by the server is used.
+        :param pulumi.Input[_builtins.str] start_date: (String) The time when the execution was started.
+        :param pulumi.Input[_builtins.str] status: (String) The status of OOS Execution.
+        :param pulumi.Input[_builtins.str] status_message: (String) The message of status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_content: The content of template. When the user selects an existing template to create and execute a task, it is not necessary to pass in this field.
-        :param pulumi.Input[_builtins.str] template_id: The id of template.
+        :param pulumi.Input[_builtins.str] template_id: (String) The id of template.
         :param pulumi.Input[_builtins.str] template_name: The name of execution template.
         :param pulumi.Input[_builtins.str] template_version: The version of execution template.
-        :param pulumi.Input[_builtins.str] update_date: The time when the execution was updated.
+        :param pulumi.Input[_builtins.str] update_date: (String) The time when the execution was updated.
         """
         if counters is not None:
             pulumi.set(__self__, "counters", counters)
@@ -284,7 +293,7 @@ class _ExecutionState:
     @pulumi.getter
     def counters(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The counters of OOS Execution.
+        (String) The counters of OOS Execution.
         """
         return pulumi.get(self, "counters")
 
@@ -296,7 +305,7 @@ class _ExecutionState:
     @pulumi.getter(name="createDate")
     def create_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the execution was created.
+        (String) The time when the execution was created.
         """
         return pulumi.get(self, "create_date")
 
@@ -320,7 +329,7 @@ class _ExecutionState:
     @pulumi.getter(name="endDate")
     def end_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the execution was ended.
+        (String) The time when the execution was ended.
         """
         return pulumi.get(self, "end_date")
 
@@ -332,7 +341,7 @@ class _ExecutionState:
     @pulumi.getter(name="executedBy")
     def executed_by(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The user who execute the template.
+        (String) The user who execute the template.
         """
         return pulumi.get(self, "executed_by")
 
@@ -344,7 +353,7 @@ class _ExecutionState:
     @pulumi.getter(name="isParent")
     def is_parent(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to include subtasks.
+        (Bool) Whether to include subtasks.
         """
         return pulumi.get(self, "is_parent")
 
@@ -356,7 +365,10 @@ class _ExecutionState:
     @pulumi.getter(name="loopMode")
     def loop_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The loop mode of OOS Execution.
+        The loop mode of OOS execution. Supported values:
+        - `Automatic`: Do not pause (default).
+        - `FirstBatchPause`: Pause after the first batch.
+        - `EveryBatchPause`: Pause after each batch.
         """
         return pulumi.get(self, "loop_mode")
 
@@ -368,7 +380,7 @@ class _ExecutionState:
     @pulumi.getter
     def mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         """
         return pulumi.get(self, "mode")
 
@@ -380,7 +392,7 @@ class _ExecutionState:
     @pulumi.getter
     def outputs(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The outputs of OOS Execution.
+        (String) The outputs of OOS Execution.
         """
         return pulumi.get(self, "outputs")
 
@@ -416,7 +428,7 @@ class _ExecutionState:
     @pulumi.getter(name="ramRole")
     def ram_role(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The role that executes the current template.
+        (String) The role that executes the current template.
         """
         return pulumi.get(self, "ram_role")
 
@@ -428,7 +440,7 @@ class _ExecutionState:
     @pulumi.getter(name="safetyCheck")
     def safety_check(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The mode of safety check.
+        The mode of safety check. If not specified, the mode returned by the server is used.
         """
         return pulumi.get(self, "safety_check")
 
@@ -440,7 +452,7 @@ class _ExecutionState:
     @pulumi.getter(name="startDate")
     def start_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the execution was started.
+        (String) The time when the execution was started.
         """
         return pulumi.get(self, "start_date")
 
@@ -452,7 +464,7 @@ class _ExecutionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of OOS Execution.
+        (String) The status of OOS Execution.
         """
         return pulumi.get(self, "status")
 
@@ -464,7 +476,7 @@ class _ExecutionState:
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The message of status.
+        (String) The message of status.
         """
         return pulumi.get(self, "status_message")
 
@@ -500,7 +512,7 @@ class _ExecutionState:
     @pulumi.getter(name="templateId")
     def template_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The id of template.
+        (String) The id of template.
         """
         return pulumi.get(self, "template_id")
 
@@ -536,7 +548,7 @@ class _ExecutionState:
     @pulumi.getter(name="updateDate")
     def update_date(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The time when the execution was updated.
+        (String) The time when the execution was updated.
         """
         return pulumi.get(self, "update_date")
 
@@ -567,6 +579,8 @@ class Execution(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.93.0.
 
+        > **NOTE:** For executions launched by a trigger task (e.g. `ACS::TimerTrigger`, `ACS::EventTrigger` or `ACS::AlarmTrigger`), the parent execution stays in `Waiting` until the trigger end date and only reaches `Success` at that time. Terraform completes the creation as soon as such an execution reaches `Waiting` or `Running` instead of waiting for a terminal state, and destroying it cancels and removes the waiting execution with force.
+
         ## Example Usage
 
         ```python
@@ -610,7 +624,7 @@ class Execution(pulumi.CustomResource):
         example = alicloud.oos.Execution("example",
             template_name=default_template.template_name,
             description="From TF Test",
-            parameters="\\\\t\\\\t\\\\t\\\\t{\\\\\\"Status\\\\\\":\\\\\\"Running\\\\\\"}\\n",
+            parameters="    {\\\\\\"Status\\\\\\":\\\\\\"Running\\\\\\"}\\n",
             tags={
                 "Created": "TF",
                 "For": "execution Test",
@@ -631,11 +645,14 @@ class Execution(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] description: The description of OOS Execution.
-        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS Execution.
-        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS execution. Supported values:
+               - `Automatic`: Do not pause (default).
+               - `FirstBatchPause`: Pause after the first batch.
+               - `EveryBatchPause`: Pause after each batch.
+        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         :param pulumi.Input[_builtins.str] parameters: The parameters required by the template. Default to `{}`.
         :param pulumi.Input[_builtins.str] parent_execution_id: The id of parent execution.
-        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check.
+        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check. If not specified, the mode returned by the server is used.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_content: The content of template. When the user selects an existing template to create and execute a task, it is not necessary to pass in this field.
         :param pulumi.Input[_builtins.str] template_name: The name of execution template.
@@ -651,6 +668,8 @@ class Execution(pulumi.CustomResource):
         Provides a OOS Execution resource. For information about Alicloud OOS Execution and how to use it, see [What is Resource Alicloud OOS Execution](https://www.alibabacloud.com/help/doc-detail/120771.htm).
 
         > **NOTE:** Available since v1.93.0.
+
+        > **NOTE:** For executions launched by a trigger task (e.g. `ACS::TimerTrigger`, `ACS::EventTrigger` or `ACS::AlarmTrigger`), the parent execution stays in `Waiting` until the trigger end date and only reaches `Success` at that time. Terraform completes the creation as soon as such an execution reaches `Waiting` or `Running` instead of waiting for a terminal state, and destroying it cancels and removes the waiting execution with force.
 
         ## Example Usage
 
@@ -695,7 +714,7 @@ class Execution(pulumi.CustomResource):
         example = alicloud.oos.Execution("example",
             template_name=default_template.template_name,
             description="From TF Test",
-            parameters="\\\\t\\\\t\\\\t\\\\t{\\\\\\"Status\\\\\\":\\\\\\"Running\\\\\\"}\\n",
+            parameters="    {\\\\\\"Status\\\\\\":\\\\\\"Running\\\\\\"}\\n",
             tags={
                 "Created": "TF",
                 "For": "execution Test",
@@ -810,28 +829,31 @@ class Execution(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] counters: The counters of OOS Execution.
-        :param pulumi.Input[_builtins.str] create_date: The time when the execution was created.
+        :param pulumi.Input[_builtins.str] counters: (String) The counters of OOS Execution.
+        :param pulumi.Input[_builtins.str] create_date: (String) The time when the execution was created.
         :param pulumi.Input[_builtins.str] description: The description of OOS Execution.
-        :param pulumi.Input[_builtins.str] end_date: The time when the execution was ended.
-        :param pulumi.Input[_builtins.str] executed_by: The user who execute the template.
-        :param pulumi.Input[_builtins.bool] is_parent: Whether to include subtasks.
-        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS Execution.
-        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
-        :param pulumi.Input[_builtins.str] outputs: The outputs of OOS Execution.
+        :param pulumi.Input[_builtins.str] end_date: (String) The time when the execution was ended.
+        :param pulumi.Input[_builtins.str] executed_by: (String) The user who execute the template.
+        :param pulumi.Input[_builtins.bool] is_parent: (Bool) Whether to include subtasks.
+        :param pulumi.Input[_builtins.str] loop_mode: The loop mode of OOS execution. Supported values:
+               - `Automatic`: Do not pause (default).
+               - `FirstBatchPause`: Pause after the first batch.
+               - `EveryBatchPause`: Pause after each batch.
+        :param pulumi.Input[_builtins.str] mode: The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
+        :param pulumi.Input[_builtins.str] outputs: (String) The outputs of OOS Execution.
         :param pulumi.Input[_builtins.str] parameters: The parameters required by the template. Default to `{}`.
         :param pulumi.Input[_builtins.str] parent_execution_id: The id of parent execution.
-        :param pulumi.Input[_builtins.str] ram_role: The role that executes the current template.
-        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check.
-        :param pulumi.Input[_builtins.str] start_date: The time when the execution was started.
-        :param pulumi.Input[_builtins.str] status: The status of OOS Execution.
-        :param pulumi.Input[_builtins.str] status_message: The message of status.
+        :param pulumi.Input[_builtins.str] ram_role: (String) The role that executes the current template.
+        :param pulumi.Input[_builtins.str] safety_check: The mode of safety check. If not specified, the mode returned by the server is used.
+        :param pulumi.Input[_builtins.str] start_date: (String) The time when the execution was started.
+        :param pulumi.Input[_builtins.str] status: (String) The status of OOS Execution.
+        :param pulumi.Input[_builtins.str] status_message: (String) The message of status.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
         :param pulumi.Input[_builtins.str] template_content: The content of template. When the user selects an existing template to create and execute a task, it is not necessary to pass in this field.
-        :param pulumi.Input[_builtins.str] template_id: The id of template.
+        :param pulumi.Input[_builtins.str] template_id: (String) The id of template.
         :param pulumi.Input[_builtins.str] template_name: The name of execution template.
         :param pulumi.Input[_builtins.str] template_version: The version of execution template.
-        :param pulumi.Input[_builtins.str] update_date: The time when the execution was updated.
+        :param pulumi.Input[_builtins.str] update_date: (String) The time when the execution was updated.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -915,7 +937,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter
     def counters(self) -> pulumi.Output[_builtins.str]:
         """
-        The counters of OOS Execution.
+        (String) The counters of OOS Execution.
         """
         return pulumi.get(self, "counters")
 
@@ -923,7 +945,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="createDate")
     def create_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the execution was created.
+        (String) The time when the execution was created.
         """
         return pulumi.get(self, "create_date")
 
@@ -939,7 +961,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="endDate")
     def end_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the execution was ended.
+        (String) The time when the execution was ended.
         """
         return pulumi.get(self, "end_date")
 
@@ -947,7 +969,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="executedBy")
     def executed_by(self) -> pulumi.Output[_builtins.str]:
         """
-        The user who execute the template.
+        (String) The user who execute the template.
         """
         return pulumi.get(self, "executed_by")
 
@@ -955,7 +977,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="isParent")
     def is_parent(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to include subtasks.
+        (Bool) Whether to include subtasks.
         """
         return pulumi.get(self, "is_parent")
 
@@ -963,7 +985,10 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="loopMode")
     def loop_mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The loop mode of OOS Execution.
+        The loop mode of OOS execution. Supported values:
+        - `Automatic`: Do not pause (default).
+        - `FirstBatchPause`: Pause after the first batch.
+        - `EveryBatchPause`: Pause after each batch.
         """
         return pulumi.get(self, "loop_mode")
 
@@ -971,7 +996,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter
     def mode(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`.
+        The mode of OOS Execution. Valid: `Automatic`, `Debug`. Default to `Automatic`. Valid values: `Automatic`, `Debug`.
         """
         return pulumi.get(self, "mode")
 
@@ -979,7 +1004,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter
     def outputs(self) -> pulumi.Output[_builtins.str]:
         """
-        The outputs of OOS Execution.
+        (String) The outputs of OOS Execution.
         """
         return pulumi.get(self, "outputs")
 
@@ -1003,15 +1028,15 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="ramRole")
     def ram_role(self) -> pulumi.Output[_builtins.str]:
         """
-        The role that executes the current template.
+        (String) The role that executes the current template.
         """
         return pulumi.get(self, "ram_role")
 
     @_builtins.property
     @pulumi.getter(name="safetyCheck")
-    def safety_check(self) -> pulumi.Output[Optional[_builtins.str]]:
+    def safety_check(self) -> pulumi.Output[_builtins.str]:
         """
-        The mode of safety check.
+        The mode of safety check. If not specified, the mode returned by the server is used.
         """
         return pulumi.get(self, "safety_check")
 
@@ -1019,7 +1044,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="startDate")
     def start_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the execution was started.
+        (String) The time when the execution was started.
         """
         return pulumi.get(self, "start_date")
 
@@ -1027,7 +1052,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of OOS Execution.
+        (String) The status of OOS Execution.
         """
         return pulumi.get(self, "status")
 
@@ -1035,7 +1060,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="statusMessage")
     def status_message(self) -> pulumi.Output[_builtins.str]:
         """
-        The message of status.
+        (String) The message of status.
         """
         return pulumi.get(self, "status_message")
 
@@ -1059,7 +1084,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="templateId")
     def template_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The id of template.
+        (String) The id of template.
         """
         return pulumi.get(self, "template_id")
 
@@ -1083,7 +1108,7 @@ class Execution(pulumi.CustomResource):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> pulumi.Output[_builtins.str]:
         """
-        The time when the execution was updated.
+        (String) The time when the execution was updated.
         """
         return pulumi.get(self, "update_date")
 

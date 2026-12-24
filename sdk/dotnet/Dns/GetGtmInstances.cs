@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.151.0+.
+        /// &gt; **NOTE:** Available since v1.151.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -43,7 +43,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.151.0+.
+        /// &gt; **NOTE:** Available since v1.151.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -72,7 +72,7 @@ namespace Pulumi.AliCloud.Dns
         /// <summary>
         /// This data source provides the Alidns Gtm Instances of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.151.0+.
+        /// &gt; **NOTE:** Available since v1.151.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -173,9 +173,18 @@ namespace Pulumi.AliCloud.Dns
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// A list of Alidns Gtm Instances.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetGtmInstancesInstanceResult> Instances;
         public readonly string? Lang;
+        /// <summary>
+        /// (String) File name where to save data source results (after running `pulumi preview`).
+        /// </summary>
         public readonly string OutputFile;
+        /// <summary>
+        /// (String) The ID of the resource group.
+        /// </summary>
         public readonly string? ResourceGroupId;
 
         [OutputConstructor]

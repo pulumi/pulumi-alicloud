@@ -31,15 +31,15 @@ class AccountPasswordPolicyArgs:
         """
         The set of arguments for constructing a AccountPasswordPolicy resource.
 
-        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to false.
-        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
-        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
-        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
-        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
-        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to `false`.
+        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
+        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
+        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
+        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
+        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
         """
         if hard_expiry is not None:
             pulumi.set(__self__, "hard_expiry", hard_expiry)
@@ -64,7 +64,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="hardExpiry")
     def hard_expiry(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if a password can expire in a hard way. Default to false.
+        Specifies if a password can expire in a hard way. Default to `false`.
         """
         return pulumi.get(self, "hard_expiry")
 
@@ -76,7 +76,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="maxLoginAttempts")
     def max_login_attempts(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+        Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
         """
         return pulumi.get(self, "max_login_attempts")
 
@@ -88,7 +88,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="maxPasswordAge")
     def max_password_age(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+        The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
         """
         return pulumi.get(self, "max_password_age")
 
@@ -100,7 +100,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="minimumPasswordLength")
     def minimum_password_length(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+        Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
         """
         return pulumi.get(self, "minimum_password_length")
 
@@ -112,7 +112,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="passwordReusePrevention")
     def password_reuse_prevention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+        User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
         """
         return pulumi.get(self, "password_reuse_prevention")
 
@@ -124,7 +124,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="requireLowercaseCharacters")
     def require_lowercase_characters(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+        Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_lowercase_characters")
 
@@ -136,7 +136,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="requireNumbers")
     def require_numbers(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a number in the password is mandatory. Default to true.
+        Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_numbers")
 
@@ -148,7 +148,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="requireSymbols")
     def require_symbols(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+        Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_symbols")
 
@@ -160,7 +160,7 @@ class AccountPasswordPolicyArgs:
     @pulumi.getter(name="requireUppercaseCharacters")
     def require_uppercase_characters(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+        Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_uppercase_characters")
 
@@ -184,15 +184,15 @@ class _AccountPasswordPolicyState:
         """
         Input properties used for looking up and filtering AccountPasswordPolicy resources.
 
-        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to false.
-        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
-        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
-        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
-        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
-        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to `false`.
+        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
+        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
+        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
+        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
+        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
         """
         if hard_expiry is not None:
             pulumi.set(__self__, "hard_expiry", hard_expiry)
@@ -217,7 +217,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="hardExpiry")
     def hard_expiry(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if a password can expire in a hard way. Default to false.
+        Specifies if a password can expire in a hard way. Default to `false`.
         """
         return pulumi.get(self, "hard_expiry")
 
@@ -229,7 +229,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="maxLoginAttempts")
     def max_login_attempts(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+        Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
         """
         return pulumi.get(self, "max_login_attempts")
 
@@ -241,7 +241,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="maxPasswordAge")
     def max_password_age(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+        The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
         """
         return pulumi.get(self, "max_password_age")
 
@@ -253,7 +253,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="minimumPasswordLength")
     def minimum_password_length(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+        Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
         """
         return pulumi.get(self, "minimum_password_length")
 
@@ -265,7 +265,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="passwordReusePrevention")
     def password_reuse_prevention(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+        User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
         """
         return pulumi.get(self, "password_reuse_prevention")
 
@@ -277,7 +277,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="requireLowercaseCharacters")
     def require_lowercase_characters(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+        Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_lowercase_characters")
 
@@ -289,7 +289,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="requireNumbers")
     def require_numbers(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a number in the password is mandatory. Default to true.
+        Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_numbers")
 
@@ -301,7 +301,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="requireSymbols")
     def require_symbols(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+        Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_symbols")
 
@@ -313,7 +313,7 @@ class _AccountPasswordPolicyState:
     @pulumi.getter(name="requireUppercaseCharacters")
     def require_uppercase_characters(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+        Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_uppercase_characters")
 
@@ -371,6 +371,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
             password_reuse_prevention=5,
             max_login_attempts=3)
         ```
+
         For not specified values sets defaults.
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -386,15 +387,15 @@ class AccountPasswordPolicy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to false.
-        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
-        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
-        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
-        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
-        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to `false`.
+        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
+        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
+        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
+        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
+        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
         """
         ...
     @overload
@@ -435,6 +436,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
             password_reuse_prevention=5,
             max_login_attempts=3)
         ```
+
         For not specified values sets defaults.
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -516,15 +518,15 @@ class AccountPasswordPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to false.
-        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
-        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
-        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
-        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
-        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to true.
-        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+        :param pulumi.Input[_builtins.bool] hard_expiry: Specifies if a password can expire in a hard way. Default to `false`.
+        :param pulumi.Input[_builtins.int] max_login_attempts: Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
+        :param pulumi.Input[_builtins.int] max_password_age: The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
+        :param pulumi.Input[_builtins.int] minimum_password_length: Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
+        :param pulumi.Input[_builtins.int] password_reuse_prevention: User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
+        :param pulumi.Input[_builtins.bool] require_lowercase_characters: Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_numbers: Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_symbols: Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
+        :param pulumi.Input[_builtins.bool] require_uppercase_characters: Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -569,7 +571,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="hardExpiry")
     def hard_expiry(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies if a password can expire in a hard way. Default to false.
+        Specifies if a password can expire in a hard way. Default to `false`.
         """
         return pulumi.get(self, "hard_expiry")
 
@@ -577,7 +579,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="maxLoginAttempts")
     def max_login_attempts(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to 5.
+        Maximum logon attempts with an incorrect password within an hour. Valid value range: [0-32]. Default to `5`.
         """
         return pulumi.get(self, "max_login_attempts")
 
@@ -585,7 +587,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="maxPasswordAge")
     def max_password_age(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to 0.
+        The number of days after which password expires. A value of 0 indicates that the password never expires. Valid value range: [0-1095]. Default to `0`.
         """
         return pulumi.get(self, "max_password_age")
 
@@ -593,7 +595,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="minimumPasswordLength")
     def minimum_password_length(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        Minimal required length of password for a user. Valid value range: [8-32]. Default to 12.
+        Minimal required length of password for a user. Valid value range: [8-32]. Default to `12`.
         """
         return pulumi.get(self, "minimum_password_length")
 
@@ -601,7 +603,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="passwordReusePrevention")
     def password_reuse_prevention(self) -> pulumi.Output[Optional[_builtins.int]]:
         """
-        User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to 0.
+        User is not allowed to use the latest number of passwords specified in this parameter. A value of 0 indicates the password history check policy is disabled. Valid value range: [0-24]. Default to `0`.
         """
         return pulumi.get(self, "password_reuse_prevention")
 
@@ -609,7 +611,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="requireLowercaseCharacters")
     def require_lowercase_characters(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a lowercase character in the password is mandatory. Default to true.
+        Specifies if the occurrence of a lowercase character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_lowercase_characters")
 
@@ -617,7 +619,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="requireNumbers")
     def require_numbers(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a number in the password is mandatory. Default to true.
+        Specifies if the occurrence of a number in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_numbers")
 
@@ -625,7 +627,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="requireSymbols")
     def require_symbols(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of a special character in the password is mandatory. Default to true.
+        Specifies if the occurrence of a special character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_symbols")
 
@@ -633,7 +635,7 @@ class AccountPasswordPolicy(pulumi.CustomResource):
     @pulumi.getter(name="requireUppercaseCharacters")
     def require_uppercase_characters(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
-        Specifies if the occurrence of an uppercase character in the password is mandatory. Default to true.
+        Specifies if the occurrence of an uppercase character in the password is mandatory. Default to `true`.
         """
         return pulumi.get(self, "require_uppercase_characters")
 

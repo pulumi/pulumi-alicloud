@@ -16,7 +16,7 @@ import (
 //
 // For information about Web Application Firewall(WAF) Protection Module and how to use it, see [What is Protection Module](https://www.alibabacloud.com/help/en/doc-detail/160775.htm).
 //
-// > **NOTE:** Available in v1.141.0+.
+// > **NOTE:** Available since v1.141.0+.
 //
 // ## Example Usage
 //
@@ -102,12 +102,7 @@ type ProtectionModule struct {
 	Domain pulumi.StringOutput `pulumi:"domain"`
 	// The ID of the WAF instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-	// * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-	// * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-	// * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-	// * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-	// * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+	// The protection mode of the specified protection module. Supported values:
 	Mode pulumi.IntOutput `pulumi:"mode"`
 	// The status of the resource. Valid values: `0`, `1`.
 	Status pulumi.IntPtrOutput `pulumi:"status"`
@@ -161,12 +156,7 @@ type protectionModuleState struct {
 	Domain *string `pulumi:"domain"`
 	// The ID of the WAF instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-	// * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-	// * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-	// * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-	// * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-	// * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+	// The protection mode of the specified protection module. Supported values:
 	Mode *int `pulumi:"mode"`
 	// The status of the resource. Valid values: `0`, `1`.
 	Status *int `pulumi:"status"`
@@ -179,12 +169,7 @@ type ProtectionModuleState struct {
 	Domain pulumi.StringPtrInput
 	// The ID of the WAF instance.
 	InstanceId pulumi.StringPtrInput
-	// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-	// * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-	// * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-	// * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-	// * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-	// * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+	// The protection mode of the specified protection module. Supported values:
 	Mode pulumi.IntPtrInput
 	// The status of the resource. Valid values: `0`, `1`.
 	Status pulumi.IntPtrInput
@@ -207,12 +192,7 @@ type protectionModuleArgs struct {
 	Domain string `pulumi:"domain"`
 	// The ID of the WAF instance.
 	InstanceId string `pulumi:"instanceId"`
-	// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-	// * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-	// * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-	// * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-	// * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-	// * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+	// The protection mode of the specified protection module. Supported values:
 	Mode int `pulumi:"mode"`
 	// The status of the resource. Valid values: `0`, `1`.
 	Status *int `pulumi:"status"`
@@ -226,12 +206,7 @@ type ProtectionModuleArgs struct {
 	Domain pulumi.StringInput
 	// The ID of the WAF instance.
 	InstanceId pulumi.StringInput
-	// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-	// * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-	// * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-	// * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-	// * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-	// * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+	// The protection mode of the specified protection module. Supported values:
 	Mode pulumi.IntInput
 	// The status of the resource. Valid values: `0`, `1`.
 	Status pulumi.IntPtrInput
@@ -339,12 +314,7 @@ func (o ProtectionModuleOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ProtectionModule) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The protection mode of the specified protection module. **NOTE:** The value of the Mode parameter varies based on the value of the `defenseType` parameter.
-// * The `defenseType` is `waf`. `0`: block mode. `1`: warn mode.
-// * The `defenseType` is `dld`. `0`: warn mode. `1`: block mode.
-// * The `defenseType` is `acCc`. `0`: prevention mode. `1`: protection-emergency mode.
-// * The `defenseType` is `antifraud`. `0`: warn mode. `1`: block mode. `2`: strict interception mode.
-// * The `defenseType` is `normalized`. `0`: warn mode. `1`: block mode.
+// The protection mode of the specified protection module. Supported values:
 func (o ProtectionModuleOutput) Mode() pulumi.IntOutput {
 	return o.ApplyT(func(v *ProtectionModule) pulumi.IntOutput { return v.Mode }).(pulumi.IntOutput)
 }

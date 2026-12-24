@@ -104,13 +104,13 @@ namespace Pulumi.AliCloud.ActionTrail
     public partial class HistoryDeliveryJob : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (Int) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<int> Status { get; private set; } = null!;
@@ -182,13 +182,13 @@ namespace Pulumi.AliCloud.ActionTrail
     public sealed class HistoryDeliveryJobState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource
+        /// (String) The creation time of the resource
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (Int) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<int>? Status { get; set; }

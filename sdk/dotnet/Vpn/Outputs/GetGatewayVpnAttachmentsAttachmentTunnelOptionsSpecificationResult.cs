@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationResult
     {
         /// <summary>
-        /// The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
+        /// (String) The ID of the user gateway associated with the tunnel.&gt; This parameter is required when creating a dual-tunnel mode IPsec-VPN connection.
         /// </summary>
         public readonly string CustomerGatewayId;
         /// <summary>
-        /// Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
+        /// (Bool) Whether the DPD (peer alive detection) function is enabled for the tunnel. Value:-**true** (default): enable the DPD function. IPsec initiator will send DPD message to check whether the peer device is alive. If the peer device does not receive a correct response within the set time, it is considered that the peer has been disconnected. IPsec will delete ISAKMP SA and the corresponding IPsec SA, and the security tunnel will also be deleted.-**false**: If the DPD function is disabled, the IPsec initiator does not send DPD detection packets.
         /// </summary>
         public readonly bool EnableDpd;
         /// <summary>
-        /// Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
+        /// (Bool) Whether the NAT crossing function is enabled for the tunnel. Value:-**true** (default): Enables the NAT Traversal function. When enabled, the IKE negotiation process deletes the verification process of the UDP port number and realizes the discovery function of the NAT gateway device in the tunnel.-**false**: does not enable the NAT Traversal function.
         /// </summary>
         public readonly bool EnableNatTraversal;
         /// <summary>
-        /// The local internet IP in Tunnel.
+        /// (String) The local internet IP in Tunnel.
         /// </summary>
         public readonly string InternetIp;
         /// <summary>
-        /// The role of Tunnel.
+        /// (String) The role of Tunnel.
         /// </summary>
         public readonly string Role;
         /// <summary>
-        /// The state of Tunnel.
+        /// (String) The state of Tunnel.
         /// </summary>
         public readonly string State;
         /// <summary>
@@ -44,25 +44,25 @@ namespace Pulumi.AliCloud.Vpn.Outputs
         /// <summary>
         /// Add the BGP configuration for the tunnel.&gt; After you enable the BGP function for IPsec connections (that is, specify **EnableTunnelsBgp** as **true**), you must configure this parameter.
         /// </summary>
-        public readonly Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult TunnelBgpConfig;
+        public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult> TunnelBgpConfigs;
         /// <summary>
-        /// The tunnel ID of IPsec-VPN connection.
+        /// (String) The tunnel ID of IPsec-VPN connection.
         /// </summary>
         public readonly string TunnelId;
         /// <summary>
         /// Configuration information for the first phase negotiation.
         /// </summary>
-        public readonly Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult TunnelIkeConfig;
+        public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult> TunnelIkeConfigs;
         /// <summary>
-        /// The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
+        /// (Int) The order in which the tunnel was created.-**1**: First tunnel.-**2**: The second tunnel.
         /// </summary>
         public readonly int TunnelIndex;
         /// <summary>
         /// Configuration information for the second-stage negotiation.
         /// </summary>
-        public readonly Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult TunnelIpsecConfig;
+        public readonly ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult> TunnelIpsecConfigs;
         /// <summary>
-        /// The zoneNo of tunnel.
+        /// (String) The zoneNo of tunnel.
         /// </summary>
         public readonly string ZoneNo;
 
@@ -82,15 +82,15 @@ namespace Pulumi.AliCloud.Vpn.Outputs
 
             string status,
 
-            Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult tunnelBgpConfig,
+            ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelBgpConfigResult> tunnelBgpConfigs,
 
             string tunnelId,
 
-            Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult tunnelIkeConfig,
+            ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIkeConfigResult> tunnelIkeConfigs,
 
             int tunnelIndex,
 
-            Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult tunnelIpsecConfig,
+            ImmutableArray<Outputs.GetGatewayVpnAttachmentsAttachmentTunnelOptionsSpecificationTunnelIpsecConfigResult> tunnelIpsecConfigs,
 
             string zoneNo)
         {
@@ -101,11 +101,11 @@ namespace Pulumi.AliCloud.Vpn.Outputs
             Role = role;
             State = state;
             Status = status;
-            TunnelBgpConfig = tunnelBgpConfig;
+            TunnelBgpConfigs = tunnelBgpConfigs;
             TunnelId = tunnelId;
-            TunnelIkeConfig = tunnelIkeConfig;
+            TunnelIkeConfigs = tunnelIkeConfigs;
             TunnelIndex = tunnelIndex;
-            TunnelIpsecConfig = tunnelIpsecConfig;
+            TunnelIpsecConfigs = tunnelIpsecConfigs;
             ZoneNo = zoneNo;
         }
     }

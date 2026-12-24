@@ -107,14 +107,14 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Cache Rule Id.
+     * (Int) Cache Rule Id.
      * 
      */
     @Import(name="cacheRuleId")
     private @Nullable Output<Integer> cacheRuleId;
 
     /**
-     * @return Cache Rule Id.
+     * @return (Int) Cache Rule Id.
      * 
      */
     public Optional<Output<Integer>> cacheRuleId() {
@@ -248,14 +248,14 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+     * Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
      * 
      */
     @Import(name="postBodySizeLimit")
     private @Nullable Output<String> postBodySizeLimit;
 
     /**
-     * @return Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+     * @return Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
      * 
      */
     public Optional<Output<String>> postBodySizeLimit() {
@@ -402,14 +402,14 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     @Import(name="siteVersion")
     private @Nullable Output<Integer> siteVersion;
 
     /**
-     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+     * @return The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
      * 
      */
     public Optional<Output<Integer>> siteVersion() {
@@ -656,7 +656,7 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheRuleId Cache Rule Id.
+         * @param cacheRuleId (Int) Cache Rule Id.
          * 
          * @return builder
          * 
@@ -667,7 +667,7 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cacheRuleId Cache Rule Id.
+         * @param cacheRuleId (Int) Cache Rule Id.
          * 
          * @return builder
          * 
@@ -851,7 +851,7 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param postBodySizeLimit Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+         * @param postBodySizeLimit Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
          * 
          * @return builder
          * 
@@ -862,7 +862,7 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param postBodySizeLimit Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to 8 KB.
+         * @param postBodySizeLimit Body size limit. The value is a numeric value in KB. Body sizes from 1 KB to 8 KB are supported. If the value is empty, it defaults to `8` KB.
          * 
          * @return builder
          * 
@@ -1065,7 +1065,7 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 
@@ -1076,7 +1076,7 @@ public final class CacheRuleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+         * @param siteVersion The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
          * 
          * @return builder
          * 

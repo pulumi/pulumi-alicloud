@@ -19,7 +19,7 @@ public final class GetHoneypotPresetsResult {
     private @Nullable Integer currentPage;
     private @Nullable Boolean enableDetails;
     /**
-     * @return Honeypot mirror name.
+     * @return (String) Honeypot mirror name.
      * 
      */
     private @Nullable String honeypotImageName;
@@ -29,13 +29,13 @@ public final class GetHoneypotPresetsResult {
      */
     private String id;
     /**
-     * @return A list of Honeypot Preset IDs.
+     * @return (List) A list of Honeypot Preset IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String lang;
     /**
-     * @return Unique id of management node.
+     * @return (String) Unique id of management node.
      * 
      */
     private @Nullable String nodeId;
@@ -44,12 +44,12 @@ public final class GetHoneypotPresetsResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return Honeypot template custom name.
+     * @return (String) Honeypot template custom name.
      * 
      */
     private @Nullable String presetName;
     /**
-     * @return A list of Honeypot Preset Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Preset Entries.
      * 
      */
     private List<GetHoneypotPresetsPreset> presets;
@@ -62,7 +62,7 @@ public final class GetHoneypotPresetsResult {
         return Optional.ofNullable(this.enableDetails);
     }
     /**
-     * @return Honeypot mirror name.
+     * @return (String) Honeypot mirror name.
      * 
      */
     public Optional<String> honeypotImageName() {
@@ -76,7 +76,7 @@ public final class GetHoneypotPresetsResult {
         return this.id;
     }
     /**
-     * @return A list of Honeypot Preset IDs.
+     * @return (List) A list of Honeypot Preset IDs.
      * 
      */
     public List<String> ids() {
@@ -86,7 +86,7 @@ public final class GetHoneypotPresetsResult {
         return Optional.ofNullable(this.lang);
     }
     /**
-     * @return Unique id of management node.
+     * @return (String) Unique id of management node.
      * 
      */
     public Optional<String> nodeId() {
@@ -105,14 +105,14 @@ public final class GetHoneypotPresetsResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return Honeypot template custom name.
+     * @return (String) Honeypot template custom name.
      * 
      */
     public Optional<String> presetName() {
         return Optional.ofNullable(this.presetName);
     }
     /**
-     * @return A list of Honeypot Preset Entries. Each element contains the following attributes:
+     * @return A list of Honeypot Preset Entries.
      * 
      */
     public List<GetHoneypotPresetsPreset> presets() {

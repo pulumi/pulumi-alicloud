@@ -15,12 +15,12 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplateApplicationsApplication {
     /**
-     * @return The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.&gt; Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+     * @return (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.&gt; Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
      * 
      */
     private List<String> aliyunUids;
     /**
-     * @return The UTC time of the quota increase application.
+     * @return (String) The UTC time of the quota increase application.
      * 
      */
     private String applyTime;
@@ -35,7 +35,7 @@ public final class GetTemplateApplicationsApplication {
      */
     private String batchQuotaApplicationId;
     /**
-     * @return The value of the quota request.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+     * @return (Float) The value of the quota request.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
     private Double desireValue;
@@ -45,17 +45,17 @@ public final class GetTemplateApplicationsApplication {
      */
     private List<GetTemplateApplicationsApplicationDimension> dimensions;
     /**
-     * @return The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).&gt; If the current account does not select the effective time, the default is the submission time.
+     * @return (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).&gt; If the current account does not select the effective time, the default is the submission time.
      * 
      */
     private String effectiveTime;
     /**
-     * @return The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).&gt; If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+     * @return (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).&gt; If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the quota application batch.
+     * @return (String) The ID of the quota application batch.
      * 
      */
     private String id;
@@ -70,26 +70,29 @@ public final class GetTemplateApplicationsApplication {
      */
     private String quotaActionCode;
     /**
-     * @return The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+     * @return The quota type. Supported values:
+     * - `CommonQuota`: Common quota.
+     * - `FlowControl`: Flow control.
+     * - `WhiteListLabel`: Whitelist label.
      * 
      */
     private String quotaCategory;
     /**
-     * @return Reason for quota application.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+     * @return (String) Reason for quota application.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
     private String reason;
 
     private GetTemplateApplicationsApplication() {}
     /**
-     * @return The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.&gt; Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
+     * @return (List) The list of Alibaba Cloud accounts (primary accounts) of the resource directory members to which the quota is applied.&gt; Only 50 members can apply for quota increase in batch at a time. For more information about the members of the resource directory, see Query the list of all members in the resource directory.
      * 
      */
     public List<String> aliyunUids() {
         return this.aliyunUids;
     }
     /**
-     * @return The UTC time of the quota increase application.
+     * @return (String) The UTC time of the quota increase application.
      * 
      */
     public String applyTime() {
@@ -110,7 +113,7 @@ public final class GetTemplateApplicationsApplication {
         return this.batchQuotaApplicationId;
     }
     /**
-     * @return The value of the quota request.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+     * @return (Float) The value of the quota request.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
     public Double desireValue() {
@@ -124,21 +127,21 @@ public final class GetTemplateApplicationsApplication {
         return this.dimensions;
     }
     /**
-     * @return The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).&gt; If the current account does not select the effective time, the default is the submission time.
+     * @return (String) The UTC time when the quota takes effect. This parameter applies only to the equity quota (WhiteListLabel).&gt; If the current account does not select the effective time, the default is the submission time.
      * 
      */
     public String effectiveTime() {
         return this.effectiveTime;
     }
     /**
-     * @return The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).&gt; If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
+     * @return (String) The UTC time when the quota expires. This parameter applies only to the equity quota (WhiteListLabel).&gt; If No Expiration Time is selected for the current account, the expiration time is 99 years from the effective time of the current quota.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the quota application batch.
+     * @return (String) The ID of the quota application batch.
      * 
      */
     public String id() {
@@ -159,14 +162,17 @@ public final class GetTemplateApplicationsApplication {
         return this.quotaActionCode;
     }
     /**
-     * @return The quota type. Value: `CommonQuota`, `FlowControl` and `WhiteListLabel`.
+     * @return The quota type. Supported values:
+     * - `CommonQuota`: Common quota.
+     * - `FlowControl`: Flow control.
+     * - `WhiteListLabel`: Whitelist label.
      * 
      */
     public String quotaCategory() {
         return this.quotaCategory;
     }
     /**
-     * @return Reason for quota application.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
+     * @return (String) Reason for quota application.&gt; The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
     public String reason() {

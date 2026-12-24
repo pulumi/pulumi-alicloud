@@ -107,14 +107,14 @@ public final class GetRouteTablesPlainArgs extends com.pulumi.resources.InvokeAr
     }
 
     /**
-     * The route table type.
+     * The route table type. Valid values: `System`, `Custom`.
      * 
      */
     @Import(name="routeTableType")
     private @Nullable String routeTableType;
 
     /**
-     * @return The route table type.
+     * @return The route table type. Valid values: `System`, `Custom`.
      * 
      */
     public Optional<String> routeTableType() {
@@ -308,7 +308,7 @@ public final class GetRouteTablesPlainArgs extends com.pulumi.resources.InvokeAr
         }
 
         /**
-         * @param routeTableType The route table type.
+         * @param routeTableType The route table type. Valid values: `System`, `Custom`.
          * 
          * @return builder
          * 

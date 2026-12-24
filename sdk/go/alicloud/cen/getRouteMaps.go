@@ -13,7 +13,7 @@ import (
 
 // This data source provides CEN Route Maps available to the user.
 //
-// > **NOTE:** Available in v1.87.0+.
+// > **NOTE:** Available since v1.87.0+.
 //
 // ## Example Usage
 //
@@ -24,25 +24,56 @@ import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cen"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
 // )
 //
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
-//			this, err := cen.GetRouteMaps(ctx, &cen.GetRouteMapsArgs{
-//				CenId: "cen-ihdlgo87ai********",
-//				Ids: []string{
-//					"cen-ihdlgo87ai:cenrmap-bnh97kb3mn********",
-//				},
-//				DescriptionRegex:  pulumi.StringRef("datasource_test"),
-//				CenRegionId:       pulumi.StringRef("cn-hangzhou"),
-//				TransmitDirection: pulumi.StringRef("RegionIn"),
-//				Status:            pulumi.StringRef("Active"),
-//			}, nil)
+//			cfg := config.New(ctx, "")
+//			childRegion := "cn-hangzhou"
+//			if param := cfg.Get("childRegion"); param != "" {
+//				childRegion = param
+//			}
+//			example, err := cen.NewInstance(ctx, "example", &cen.InstanceArgs{
+//				CenInstanceName: pulumi.String("tf_example"),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			ctx.Export("firstCenRouteMapId", this.Maps[0].RouteMapId)
+//			exampleTransitRouter, err := cen.NewTransitRouter(ctx, "example", &cen.TransitRouterArgs{
+//				CenId: example.ID(),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			exampleRouteMap, err := cen.NewRouteMap(ctx, "example", &cen.RouteMapArgs{
+//				CenId:             example.ID(),
+//				CenRegionId:       exampleTransitRouter.RegionId,
+//				MapResult:         pulumi.String("Permit"),
+//				Priority:          pulumi.Int(3),
+//				TransmitDirection: pulumi.String("RegionIn"),
+//				Description:       pulumi.String("datasource_test"),
+//				DestinationRegionIds: pulumi.StringArray{
+//					pulumi.String(childRegion),
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			this := cen.GetRouteMapsOutput(ctx, cen.GetRouteMapsOutputArgs{
+//				CenId: example.ID(),
+//				Ids: pulumi.StringArray{
+//					exampleRouteMap.ID(),
+//				},
+//				DescriptionRegex:  pulumi.String("datasource_test"),
+//				CenRegionId:       pulumi.String(childRegion),
+//				TransmitDirection: pulumi.String("RegionIn"),
+//				Status:            pulumi.String("Active"),
+//			}, nil)
+//			ctx.Export("firstCenRouteMapId", this.ApplyT(func(this cen.GetRouteMapsResult) (*string, error) {
+//				return this.Maps[0].RouteMapId, nil
+//			}).(pulumi.StringPtrOutput))
 //			return nil
 //		})
 //	}
@@ -70,29 +101,29 @@ type GetRouteMapsArgs struct {
 	Ids []string `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the route map, including `Creating`, `Active` and `Deleting`.
+	// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status *string `pulumi:"status"`
-	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection *string `pulumi:"transmitDirection"`
 }
 
 // A collection of values returned by getRouteMaps.
 type GetRouteMapsResult struct {
-	// The ID of the CEN instance.
+	// (String) The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
-	// The ID of the region to which the CEN instance belongs.
+	// (String) The ID of the region to which the CEN instance belongs.
 	CenRegionId      *string `pulumi:"cenRegionId"`
 	DescriptionRegex *string `pulumi:"descriptionRegex"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `routeMapId`.
+	// (List) A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `routeMapId`.
 	Ids []string `pulumi:"ids"`
-	// A list of CEN instances. Each element contains the following attributes:
+	// A list of CEN instances.
 	Maps       []GetRouteMapsMap `pulumi:"maps"`
 	OutputFile *string           `pulumi:"outputFile"`
-	// The status of the route map.
+	// (String) The status of the route map.
 	Status *string `pulumi:"status"`
-	// The direction in which the route map is applied.
+	// (String) The direction in which the route map is applied.
 	TransmitDirection *string `pulumi:"transmitDirection"`
 }
 
@@ -113,9 +144,9 @@ type GetRouteMapsOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the route map, including `Creating`, `Active` and `Deleting`.
+	// The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
-	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+	// The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
 	TransmitDirection pulumi.StringPtrInput `pulumi:"transmitDirection"`
 }
 
@@ -138,12 +169,12 @@ func (o GetRouteMapsResultOutput) ToGetRouteMapsResultOutputWithContext(ctx cont
 	return o
 }
 
-// The ID of the CEN instance.
+// (String) The ID of the CEN instance.
 func (o GetRouteMapsResultOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) string { return v.CenId }).(pulumi.StringOutput)
 }
 
-// The ID of the region to which the CEN instance belongs.
+// (String) The ID of the region to which the CEN instance belongs.
 func (o GetRouteMapsResultOutput) CenRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) *string { return v.CenRegionId }).(pulumi.StringPtrOutput)
 }
@@ -157,12 +188,12 @@ func (o GetRouteMapsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `routeMapId`.
+// (List) A list of CEN route map IDs. Each item formats as `<cen_id>:<route_map_id>`. Before 1.161.0, its element is `routeMapId`.
 func (o GetRouteMapsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of CEN instances. Each element contains the following attributes:
+// A list of CEN instances.
 func (o GetRouteMapsResultOutput) Maps() GetRouteMapsMapArrayOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) []GetRouteMapsMap { return v.Maps }).(GetRouteMapsMapArrayOutput)
 }
@@ -171,12 +202,12 @@ func (o GetRouteMapsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the route map.
+// (String) The status of the route map.
 func (o GetRouteMapsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The direction in which the route map is applied.
+// (String) The direction in which the route map is applied.
 func (o GetRouteMapsResultOutput) TransmitDirection() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetRouteMapsResult) *string { return v.TransmitDirection }).(pulumi.StringPtrOutput)
 }

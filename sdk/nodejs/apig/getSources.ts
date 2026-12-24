@@ -77,7 +77,7 @@ export interface GetSourcesArgs {
 export interface GetSourcesResult {
     readonly enableDetails?: boolean;
     /**
-     * **NOTE:** This field is only available when `enableDetails` is `true`. The ID of the gateway instance.
+     * (String) The ID of the gateway instance.
      */
     readonly gatewayId?: string;
     /**
@@ -85,25 +85,25 @@ export interface GetSourcesResult {
      */
     readonly id: string;
     /**
-     * A list of Source IDs.
+     * (List) A list of Source IDs.
      */
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of name of Sources.
+     * (List) A list of name of Sources.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * A list of Source Entries. Each element contains the following attributes:
+     * A list of Source Entries.
      */
     readonly sources: outputs.apig.GetSourcesSource[];
     /**
-     * **NOTE:** This field is only available when `enableDetails` is `true`. The type of the source.
+     * (String) The type of the source.
      */
     readonly type?: string;
 }

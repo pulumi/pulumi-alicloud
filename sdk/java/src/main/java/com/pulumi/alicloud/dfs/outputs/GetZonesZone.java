@@ -18,7 +18,7 @@ public final class GetZonesZone {
      */
     private List<GetZonesZoneOption> options;
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     private String zoneId;
@@ -32,7 +32,7 @@ public final class GetZonesZone {
         return this.options;
     }
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     public String zoneId() {

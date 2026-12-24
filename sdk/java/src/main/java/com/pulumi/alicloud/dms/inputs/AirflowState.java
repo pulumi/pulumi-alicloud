@@ -17,14 +17,14 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
     public static final AirflowState Empty = new AirflowState();
 
     /**
-     * AirflowId
+     * (String) AirflowId
      * 
      */
     @Import(name="airflowId")
     private @Nullable Output<String> airflowId;
 
     /**
-     * @return AirflowId
+     * @return (String) AirflowId
      * 
      */
     public Optional<Output<String>> airflowId() {
@@ -47,14 +47,24 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Airflow instance specifications
+     * Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      * 
      */
     @Import(name="appSpec")
     private @Nullable Output<String> appSpec;
 
     /**
-     * @return Airflow instance specifications
+     * @return Airflow instance specifications. Supported values:
+     * - `SMALL`: Small specification.
+     * - `MEDIUM`: Medium specification.
+     * - `LARGE`: Large specification.
+     * - `XLARGE`: Extra large specification.
+     * - `X2LARGE`: Double extra large specification.
      * 
      */
     public Optional<Output<String>> appSpec() {
@@ -137,14 +147,14 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The region ID of the resource
+     * (String) The region ID of the resource
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The region ID of the resource
+     * @return (String) The region ID of the resource
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -312,7 +322,7 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param airflowId AirflowId
+         * @param airflowId (String) AirflowId
          * 
          * @return builder
          * 
@@ -323,7 +333,7 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param airflowId AirflowId
+         * @param airflowId (String) AirflowId
          * 
          * @return builder
          * 
@@ -354,7 +364,12 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appSpec Airflow instance specifications
+         * @param appSpec Airflow instance specifications. Supported values:
+         * - `SMALL`: Small specification.
+         * - `MEDIUM`: Medium specification.
+         * - `LARGE`: Large specification.
+         * - `XLARGE`: Extra large specification.
+         * - `X2LARGE`: Double extra large specification.
          * 
          * @return builder
          * 
@@ -365,7 +380,12 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param appSpec Airflow instance specifications
+         * @param appSpec Airflow instance specifications. Supported values:
+         * - `SMALL`: Small specification.
+         * - `MEDIUM`: Medium specification.
+         * - `LARGE`: Large specification.
+         * - `XLARGE`: Extra large specification.
+         * - `X2LARGE`: Double extra large specification.
          * 
          * @return builder
          * 
@@ -480,7 +500,7 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 
@@ -491,7 +511,7 @@ public final class AirflowState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId The region ID of the resource
+         * @param regionId (String) The region ID of the resource
          * 
          * @return builder
          * 

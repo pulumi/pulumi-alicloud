@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         public Input<string>? DecodeType { get; set; }
 
         /// <summary>
-        /// Match field. Valid values: URL, URLPath, IP, Referer, User-Agent, Params, Cookie, Content-Type, Content-Length, X-Forwarded-For, Post-Body, Http-Method, Header, Host, HttpCode, and SensitiveInfo.
+        /// Match field. Valid values: `URL`, `URLPath`, `IP`, `Referer`, `User-Agent`, `Params`, `Cookie`, `Content-Type`, `Content-Length`, `X-Forwarded-For`, `Post-Body`, `Http-Method`, `Header`, `Host`, `HttpCode`, and `SensitiveInfo`.
         /// 
         /// &gt; **NOTE:**  Support for matching fields is based on the display in the WAF console. HttpCode and SensitiveInfo are the matching fields supported by the information leakage prevention rule (dlp).
         /// </summary>
@@ -36,7 +36,7 @@ namespace Pulumi.AliCloud.Wafv3.Inputs
         public Input<string>? Position { get; set; }
 
         /// <summary>
-        /// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: [0,20]. A smaller value indicates a higher priority. The priority value must be unique.
+        /// The priority of the current extraction configuration. Each traffic can match at most one extraction policy. Valid values: `0`, `20`. A smaller value indicates a higher priority. The priority value must be unique.
         /// </summary>
         [Input("priority")]
         public Input<int>? Priority { get; set; }

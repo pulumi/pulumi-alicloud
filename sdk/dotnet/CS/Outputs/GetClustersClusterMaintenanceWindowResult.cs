@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetClustersClusterMaintenanceWindowResult
     {
         /// <summary>
-        /// The duration of the maintenance window.
+        /// (String) The duration of the maintenance window.
         /// </summary>
         public readonly string Duration;
         /// <summary>
-        /// Indicates whether to enable the maintenance window.
+        /// (Bool) Indicates whether to enable the maintenance window.
         /// </summary>
         public readonly bool Enable;
         /// <summary>
-        /// Maintenance start time.
+        /// (String) Maintenance start time.
         /// </summary>
         public readonly string MaintenanceTime;
         /// <summary>
-        /// The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
+        /// (String) The recurrence rule for the maintenance window, defined using RFC5545 Recurrence Rule syntax.
         /// </summary>
         public readonly string Recurrence;
         /// <summary>
-        /// The maintenance cycle.
+        /// (String) The maintenance cycle.
         /// </summary>
         public readonly string WeeklyPeriod;
 

@@ -129,7 +129,7 @@ type Account struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
 	AccountPasswordWo pulumi.StringPtrOutput `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrOutput `pulumi:"accountPasswordWoVersion"`
 	// The privilege of account access database. Default value: `RoleReadWrite`
 	// - `RoleReadOnly`: This value is only for Redis and Memcache
@@ -137,7 +137,7 @@ type Account struct {
 	AccountPrivilege pulumi.StringOutput `pulumi:"accountPrivilege"`
 	// Privilege type of account.
 	// - Normal: Common privilege.
-	//   Default to Normal.
+	//   Default to `Normal`.
 	AccountType pulumi.StringOutput `pulumi:"accountType"`
 	// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -147,7 +147,7 @@ type Account struct {
 	KmsEncryptedPassword pulumi.StringPtrOutput `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a Tair (Redis OSS-Compatible) And Memcache (KVStore) account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapOutput `pulumi:"kmsEncryptionContext"`
-	// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+	// (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -208,7 +208,7 @@ type accountState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
 	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
 	// The privilege of account access database. Default value: `RoleReadWrite`
 	// - `RoleReadOnly`: This value is only for Redis and Memcache
@@ -216,7 +216,7 @@ type accountState struct {
 	AccountPrivilege *string `pulumi:"accountPrivilege"`
 	// Privilege type of account.
 	// - Normal: Common privilege.
-	//   Default to Normal.
+	//   Default to `Normal`.
 	AccountType *string `pulumi:"accountType"`
 	// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
 	Description *string `pulumi:"description"`
@@ -226,7 +226,7 @@ type accountState struct {
 	KmsEncryptedPassword *string `pulumi:"kmsEncryptedPassword"`
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a Tair (Redis OSS-Compatible) And Memcache (KVStore) account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext map[string]string `pulumi:"kmsEncryptionContext"`
-	// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+	// (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
 	Status *string `pulumi:"status"`
 }
 
@@ -241,7 +241,7 @@ type AccountState struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
 	AccountPasswordWo pulumi.StringPtrInput
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrInput
 	// The privilege of account access database. Default value: `RoleReadWrite`
 	// - `RoleReadOnly`: This value is only for Redis and Memcache
@@ -249,7 +249,7 @@ type AccountState struct {
 	AccountPrivilege pulumi.StringPtrInput
 	// Privilege type of account.
 	// - Normal: Common privilege.
-	//   Default to Normal.
+	//   Default to `Normal`.
 	AccountType pulumi.StringPtrInput
 	// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
 	Description pulumi.StringPtrInput
@@ -259,7 +259,7 @@ type AccountState struct {
 	KmsEncryptedPassword pulumi.StringPtrInput
 	// An KMS encryption context used to decrypt `kmsEncryptedPassword` before creating or updating a Tair (Redis OSS-Compatible) And Memcache (KVStore) account with `kmsEncryptedPassword`. See [Encryption Context](https://www.alibabacloud.com/help/doc-detail/42975.htm). It is valid when `kmsEncryptedPassword` is set.
 	KmsEncryptionContext pulumi.StringMapInput
-	// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+	// (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
 	Status pulumi.StringPtrInput
 }
 
@@ -284,7 +284,7 @@ type accountArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
 	AccountPasswordWo *string `pulumi:"accountPasswordWo"`
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion *int `pulumi:"accountPasswordWoVersion"`
 	// The privilege of account access database. Default value: `RoleReadWrite`
 	// - `RoleReadOnly`: This value is only for Redis and Memcache
@@ -292,7 +292,7 @@ type accountArgs struct {
 	AccountPrivilege *string `pulumi:"accountPrivilege"`
 	// Privilege type of account.
 	// - Normal: Common privilege.
-	//   Default to Normal.
+	//   Default to `Normal`.
 	AccountType *string `pulumi:"accountType"`
 	// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
 	Description *string `pulumi:"description"`
@@ -316,7 +316,7 @@ type AccountArgs struct {
 	// **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
 	// The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`.
 	AccountPasswordWo pulumi.StringPtrInput
-	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+	// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 	AccountPasswordWoVersion pulumi.IntPtrInput
 	// The privilege of account access database. Default value: `RoleReadWrite`
 	// - `RoleReadOnly`: This value is only for Redis and Memcache
@@ -324,7 +324,7 @@ type AccountArgs struct {
 	AccountPrivilege pulumi.StringPtrInput
 	// Privilege type of account.
 	// - Normal: Common privilege.
-	//   Default to Normal.
+	//   Default to `Normal`.
 	AccountType pulumi.StringPtrInput
 	// Database description. It cannot begin with https://. It must start with a Chinese character or English letter. It can include Chinese and English characters, underlines (_), hyphens (-), and numbers. The length may be 2-256 characters.
 	Description pulumi.StringPtrInput
@@ -442,7 +442,7 @@ func (o AccountOutput) AccountPasswordWo() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringPtrOutput { return v.AccountPasswordWo }).(pulumi.StringPtrOutput)
 }
 
-// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+// The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`.
 func (o AccountOutput) AccountPasswordWoVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Account) pulumi.IntPtrOutput { return v.AccountPasswordWoVersion }).(pulumi.IntPtrOutput)
 }
@@ -456,7 +456,7 @@ func (o AccountOutput) AccountPrivilege() pulumi.StringOutput {
 
 // Privilege type of account.
 //   - Normal: Common privilege.
-//     Default to Normal.
+//     Default to `Normal`.
 func (o AccountOutput) AccountType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.AccountType }).(pulumi.StringOutput)
 }
@@ -481,7 +481,7 @@ func (o AccountOutput) KmsEncryptionContext() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringMapOutput { return v.KmsEncryptionContext }).(pulumi.StringMapOutput)
 }
 
-// The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
+// (String) The status of Tair (Redis OSS-Compatible) And Memcache (KVStore) Account.
 func (o AccountOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Account) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

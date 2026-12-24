@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.ServiceMesh.Outputs
     public sealed class GetServiceMeshesMeshMeshConfigKialiResult
     {
         /// <summary>
-        /// Whether to enable CNI.
+        /// (Bool) Whether to enable CNI.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// The service address of the Kiali.
+        /// (String) The service address of the Kiali.
         /// </summary>
         public readonly string Url;
 

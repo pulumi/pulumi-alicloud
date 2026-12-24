@@ -67,12 +67,10 @@ import * as utilities from "../utilities";
  * });
  * const defaultCluster = new alicloud.ackone.Cluster("default", {
  *     network: {
- *         vpcId: _default.id,
+ *         vpcId: defaultManagedKubernetes.vpcId,
  *         vswitches: [defaultSwitch.id],
  *     },
  *     argocdEnabled: false,
- * }, {
- *     dependsOn: [defaultManagedKubernetes],
  * });
  * const defaultMembershipAttachment = new alicloud.ackone.MembershipAttachment("default", {
  *     clusterId: defaultCluster.id,

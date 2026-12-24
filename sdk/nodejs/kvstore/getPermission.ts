@@ -37,7 +37,7 @@ export function getPermission(args?: GetPermissionArgs, opts?: pulumi.InvokeOpti
  */
 export interface GetPermissionArgs {
     /**
-     * Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      */
     enable?: string;
 }
@@ -52,7 +52,7 @@ export interface GetPermissionResult {
      */
     readonly id: string;
     /**
-     * The current service enable status.
+     * (String) The current service enable status.
      */
     readonly status: string;
 }
@@ -89,7 +89,7 @@ export function getPermissionOutput(args?: GetPermissionOutputArgs, opts?: pulum
  */
 export interface GetPermissionOutputArgs {
     /**
-     * Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: "On" or "Off". Default to "Off".
+     * Setting the value to `On` to assigns a RAM role to Tair (Redis OSS-Compatible) And Memcache (KVStore). If has been enabled, return the result. Valid values: `On` or `Off`. Default to `Off`.
      */
     enable?: pulumi.Input<string | undefined>;
 }

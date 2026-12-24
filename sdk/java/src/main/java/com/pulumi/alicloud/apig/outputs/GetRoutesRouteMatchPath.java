@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetRoutesRouteMatchPath {
     /**
-     * @return The matching rule for the query parameter.
+     * @return (String) The matching rule for the query parameter.
      * 
      */
     private String type;
     /**
-     * @return The parameter value.
+     * @return (String) The parameter value.
      * 
      */
     private String value;
 
     private GetRoutesRouteMatchPath() {}
     /**
-     * @return The matching rule for the query parameter.
+     * @return (String) The matching rule for the query parameter.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The parameter value.
+     * @return (String) The parameter value.
      * 
      */
     public String value() {

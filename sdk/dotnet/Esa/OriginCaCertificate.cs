@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> Certificate { get; private set; } = null!;
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// OriginCaCertificate Id
+        /// (String) OriginCaCertificate Id
         /// </summary>
         [Output("originCaCertificateId")]
         public Output<string> OriginCaCertificateId { get; private set; } = null!;
@@ -116,7 +116,7 @@ namespace Pulumi.AliCloud.Esa
         public Output<string> SiteId { get; private set; } = null!;
 
         /// <summary>
-        /// Certificate status.
+        /// (String) Certificate status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Certificate { get; set; }
 
         /// <summary>
-        /// Creation time.
+        /// (String) Creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -212,7 +212,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// OriginCaCertificate Id
+        /// (String) OriginCaCertificate Id
         /// </summary>
         [Input("originCaCertificateId")]
         public Input<string>? OriginCaCertificateId { get; set; }
@@ -224,7 +224,7 @@ namespace Pulumi.AliCloud.Esa
         public Input<string>? SiteId { get; set; }
 
         /// <summary>
-        /// Certificate status.
+        /// (String) Certificate status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

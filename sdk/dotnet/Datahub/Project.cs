@@ -53,19 +53,19 @@ namespace Pulumi.AliCloud.Datahub
     public partial class Project : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Comment of the datahub project. It cannot be longer than 255 characters.
+        /// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         /// </summary>
         [Output("comment")]
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+        /// (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        /// (String) Last modify time of the datahub project. It is the same as `CreateTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Output("lastModifyTime")]
         public Output<string> LastModifyTime { get; private set; } = null!;
@@ -123,7 +123,7 @@ namespace Pulumi.AliCloud.Datahub
     public sealed class ProjectArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comment of the datahub project. It cannot be longer than 255 characters.
+        /// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         /// </summary>
         [Input("comment")]
         public Input<string>? Comment { get; set; }
@@ -143,19 +143,19 @@ namespace Pulumi.AliCloud.Datahub
     public sealed class ProjectState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comment of the datahub project. It cannot be longer than 255 characters.
+        /// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         /// </summary>
         [Input("comment")]
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+        /// (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        /// (String) Last modify time of the datahub project. It is the same as `CreateTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Input("lastModifyTime")]
         public Input<string>? LastModifyTime { get; set; }

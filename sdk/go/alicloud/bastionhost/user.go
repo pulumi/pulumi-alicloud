@@ -150,33 +150,34 @@ type User struct {
 	// Specify the New of the User That Created a Different Mobile Phone Number from Your.
 	Mobile pulumi.StringPtrOutput `pulumi:"mobile"`
 	// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-	// * CN: Mainland China (+86)
-	// * HK: hong Kong, China (+852)
-	// * MO: Macau, China (+853)
-	// * TW: Taiwan, China (+886)
-	// * RU: Russian (+7)
-	// * SG: Singapore (+65)
-	// * MY: malaysia (+60)
-	// * ID: Indonesia (+62)
-	// * DE: Germany (+49)
-	// * AU: Australia (+61)
-	// * US: United States (+1)
-	// * AE: dubai (+971)
-	// * JP: Japan (+81) Introducing the Long-Range
-	// * GB: United Kingdom (+44)
-	// * IN: India (+91)
-	// * KR: South Korea (+82)
-	// * PH: philippines (+63)
-	// * CH: Switzerland (+41)
-	// * SE: Sweden (+46)
+	// * `CN`: Mainland China (+86)
+	// * `HK`: hong Kong, China (+852)
+	// * `MO`: Macau, China (+853)
+	// * `TW`: Taiwan, China (+886)
+	// * `RU`: Russian (+7)
+	// * `SG`: Singapore (+65)
+	// * `MY`: malaysia (+60)
+	// * `ID`: Indonesia (+62)
+	// * `DE`: Germany (+49)
+	// * `AU`: Australia (+61)
+	// * `US`: United States (+1)
+	// * `AE`: dubai (+971)
+	// * `JP`: Japan (+81) Introducing the Long-Range
+	// * `GB`: United Kingdom (+44)
+	// * `IN`: India (+91)
+	// * `KR`: South Korea (+82)
+	// * `PH`: philippines (+63)
+	// * `CH`: Switzerland (+41)
+	// * `SE`: Sweden (+46)
 	MobileCountryCode pulumi.StringOutput `pulumi:"mobileCountryCode"`
 	// Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
 	Password pulumi.StringPtrOutput `pulumi:"password"`
 	// Specify the New of the User That Created the Source. Valid Values:
-	// * Local: Local User
-	// * Ram: Ram User
+	// * `Local`: Local User
+	// * `Ram`: Ram User
 	// * AD: AD-authenticated User
 	// * LDAP: LDAP-authenticated User
+	//
 	// > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
 	Source pulumi.StringOutput `pulumi:"source"`
 	// Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
@@ -185,7 +186,7 @@ type User struct {
 	//
 	// > **NOTE:** Set to `Frozen` to lock the account, or `Normal` to unlock it. `RemoteDNChanged` is only returned by the API to indicate that the user's remote DN (Distinguished Name) setting is incorrect; configuring it takes no effect.
 	Status pulumi.StringOutput `pulumi:"status"`
-	// The User ID.
+	// (String) The User ID.
 	UserId pulumi.StringOutput `pulumi:"userId"`
 	// Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
 	UserName pulumi.StringOutput `pulumi:"userName"`
@@ -248,33 +249,34 @@ type userState struct {
 	// Specify the New of the User That Created a Different Mobile Phone Number from Your.
 	Mobile *string `pulumi:"mobile"`
 	// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-	// * CN: Mainland China (+86)
-	// * HK: hong Kong, China (+852)
-	// * MO: Macau, China (+853)
-	// * TW: Taiwan, China (+886)
-	// * RU: Russian (+7)
-	// * SG: Singapore (+65)
-	// * MY: malaysia (+60)
-	// * ID: Indonesia (+62)
-	// * DE: Germany (+49)
-	// * AU: Australia (+61)
-	// * US: United States (+1)
-	// * AE: dubai (+971)
-	// * JP: Japan (+81) Introducing the Long-Range
-	// * GB: United Kingdom (+44)
-	// * IN: India (+91)
-	// * KR: South Korea (+82)
-	// * PH: philippines (+63)
-	// * CH: Switzerland (+41)
-	// * SE: Sweden (+46)
+	// * `CN`: Mainland China (+86)
+	// * `HK`: hong Kong, China (+852)
+	// * `MO`: Macau, China (+853)
+	// * `TW`: Taiwan, China (+886)
+	// * `RU`: Russian (+7)
+	// * `SG`: Singapore (+65)
+	// * `MY`: malaysia (+60)
+	// * `ID`: Indonesia (+62)
+	// * `DE`: Germany (+49)
+	// * `AU`: Australia (+61)
+	// * `US`: United States (+1)
+	// * `AE`: dubai (+971)
+	// * `JP`: Japan (+81) Introducing the Long-Range
+	// * `GB`: United Kingdom (+44)
+	// * `IN`: India (+91)
+	// * `KR`: South Korea (+82)
+	// * `PH`: philippines (+63)
+	// * `CH`: Switzerland (+41)
+	// * `SE`: Sweden (+46)
 	MobileCountryCode *string `pulumi:"mobileCountryCode"`
 	// Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
 	Password *string `pulumi:"password"`
 	// Specify the New of the User That Created the Source. Valid Values:
-	// * Local: Local User
-	// * Ram: Ram User
+	// * `Local`: Local User
+	// * `Ram`: Ram User
 	// * AD: AD-authenticated User
 	// * LDAP: LDAP-authenticated User
+	//
 	// > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
 	Source *string `pulumi:"source"`
 	// Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
@@ -283,7 +285,7 @@ type userState struct {
 	//
 	// > **NOTE:** Set to `Frozen` to lock the account, or `Normal` to unlock it. `RemoteDNChanged` is only returned by the API to indicate that the user's remote DN (Distinguished Name) setting is incorrect; configuring it takes no effect.
 	Status *string `pulumi:"status"`
-	// The User ID.
+	// (String) The User ID.
 	UserId *string `pulumi:"userId"`
 	// Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
 	UserName *string `pulumi:"userName"`
@@ -301,33 +303,34 @@ type UserState struct {
 	// Specify the New of the User That Created a Different Mobile Phone Number from Your.
 	Mobile pulumi.StringPtrInput
 	// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-	// * CN: Mainland China (+86)
-	// * HK: hong Kong, China (+852)
-	// * MO: Macau, China (+853)
-	// * TW: Taiwan, China (+886)
-	// * RU: Russian (+7)
-	// * SG: Singapore (+65)
-	// * MY: malaysia (+60)
-	// * ID: Indonesia (+62)
-	// * DE: Germany (+49)
-	// * AU: Australia (+61)
-	// * US: United States (+1)
-	// * AE: dubai (+971)
-	// * JP: Japan (+81) Introducing the Long-Range
-	// * GB: United Kingdom (+44)
-	// * IN: India (+91)
-	// * KR: South Korea (+82)
-	// * PH: philippines (+63)
-	// * CH: Switzerland (+41)
-	// * SE: Sweden (+46)
+	// * `CN`: Mainland China (+86)
+	// * `HK`: hong Kong, China (+852)
+	// * `MO`: Macau, China (+853)
+	// * `TW`: Taiwan, China (+886)
+	// * `RU`: Russian (+7)
+	// * `SG`: Singapore (+65)
+	// * `MY`: malaysia (+60)
+	// * `ID`: Indonesia (+62)
+	// * `DE`: Germany (+49)
+	// * `AU`: Australia (+61)
+	// * `US`: United States (+1)
+	// * `AE`: dubai (+971)
+	// * `JP`: Japan (+81) Introducing the Long-Range
+	// * `GB`: United Kingdom (+44)
+	// * `IN`: India (+91)
+	// * `KR`: South Korea (+82)
+	// * `PH`: philippines (+63)
+	// * `CH`: Switzerland (+41)
+	// * `SE`: Sweden (+46)
 	MobileCountryCode pulumi.StringPtrInput
 	// Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
 	Password pulumi.StringPtrInput
 	// Specify the New of the User That Created the Source. Valid Values:
-	// * Local: Local User
-	// * Ram: Ram User
+	// * `Local`: Local User
+	// * `Ram`: Ram User
 	// * AD: AD-authenticated User
 	// * LDAP: LDAP-authenticated User
+	//
 	// > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
 	Source pulumi.StringPtrInput
 	// Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
@@ -336,7 +339,7 @@ type UserState struct {
 	//
 	// > **NOTE:** Set to `Frozen` to lock the account, or `Normal` to unlock it. `RemoteDNChanged` is only returned by the API to indicate that the user's remote DN (Distinguished Name) setting is incorrect; configuring it takes no effect.
 	Status pulumi.StringPtrInput
-	// The User ID.
+	// (String) The User ID.
 	UserId pulumi.StringPtrInput
 	// Specify the New User Name. This Parameter Is Only by Letters, Lowercase Letters, Numbers, and Underscores (_), Supports up to 128 Characters.
 	UserName pulumi.StringPtrInput
@@ -364,33 +367,34 @@ type userArgs struct {
 	// Specify the New of the User That Created a Different Mobile Phone Number from Your.
 	Mobile *string `pulumi:"mobile"`
 	// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-	// * CN: Mainland China (+86)
-	// * HK: hong Kong, China (+852)
-	// * MO: Macau, China (+853)
-	// * TW: Taiwan, China (+886)
-	// * RU: Russian (+7)
-	// * SG: Singapore (+65)
-	// * MY: malaysia (+60)
-	// * ID: Indonesia (+62)
-	// * DE: Germany (+49)
-	// * AU: Australia (+61)
-	// * US: United States (+1)
-	// * AE: dubai (+971)
-	// * JP: Japan (+81) Introducing the Long-Range
-	// * GB: United Kingdom (+44)
-	// * IN: India (+91)
-	// * KR: South Korea (+82)
-	// * PH: philippines (+63)
-	// * CH: Switzerland (+41)
-	// * SE: Sweden (+46)
+	// * `CN`: Mainland China (+86)
+	// * `HK`: hong Kong, China (+852)
+	// * `MO`: Macau, China (+853)
+	// * `TW`: Taiwan, China (+886)
+	// * `RU`: Russian (+7)
+	// * `SG`: Singapore (+65)
+	// * `MY`: malaysia (+60)
+	// * `ID`: Indonesia (+62)
+	// * `DE`: Germany (+49)
+	// * `AU`: Australia (+61)
+	// * `US`: United States (+1)
+	// * `AE`: dubai (+971)
+	// * `JP`: Japan (+81) Introducing the Long-Range
+	// * `GB`: United Kingdom (+44)
+	// * `IN`: India (+91)
+	// * `KR`: South Korea (+82)
+	// * `PH`: philippines (+63)
+	// * `CH`: Switzerland (+41)
+	// * `SE`: Sweden (+46)
 	MobileCountryCode *string `pulumi:"mobileCountryCode"`
 	// Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
 	Password *string `pulumi:"password"`
 	// Specify the New of the User That Created the Source. Valid Values:
-	// * Local: Local User
-	// * Ram: Ram User
+	// * `Local`: Local User
+	// * `Ram`: Ram User
 	// * AD: AD-authenticated User
 	// * LDAP: LDAP-authenticated User
+	//
 	// > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
 	Source string `pulumi:"source"`
 	// Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
@@ -416,33 +420,34 @@ type UserArgs struct {
 	// Specify the New of the User That Created a Different Mobile Phone Number from Your.
 	Mobile pulumi.StringPtrInput
 	// Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-	// * CN: Mainland China (+86)
-	// * HK: hong Kong, China (+852)
-	// * MO: Macau, China (+853)
-	// * TW: Taiwan, China (+886)
-	// * RU: Russian (+7)
-	// * SG: Singapore (+65)
-	// * MY: malaysia (+60)
-	// * ID: Indonesia (+62)
-	// * DE: Germany (+49)
-	// * AU: Australia (+61)
-	// * US: United States (+1)
-	// * AE: dubai (+971)
-	// * JP: Japan (+81) Introducing the Long-Range
-	// * GB: United Kingdom (+44)
-	// * IN: India (+91)
-	// * KR: South Korea (+82)
-	// * PH: philippines (+63)
-	// * CH: Switzerland (+41)
-	// * SE: Sweden (+46)
+	// * `CN`: Mainland China (+86)
+	// * `HK`: hong Kong, China (+852)
+	// * `MO`: Macau, China (+853)
+	// * `TW`: Taiwan, China (+886)
+	// * `RU`: Russian (+7)
+	// * `SG`: Singapore (+65)
+	// * `MY`: malaysia (+60)
+	// * `ID`: Indonesia (+62)
+	// * `DE`: Germany (+49)
+	// * `AU`: Australia (+61)
+	// * `US`: United States (+1)
+	// * `AE`: dubai (+971)
+	// * `JP`: Japan (+81) Introducing the Long-Range
+	// * `GB`: United Kingdom (+44)
+	// * `IN`: India (+91)
+	// * `KR`: South Korea (+82)
+	// * `PH`: philippines (+63)
+	// * `CH`: Switzerland (+41)
+	// * `SE`: Sweden (+46)
 	MobileCountryCode pulumi.StringPtrInput
 	// Specify the New User's Password. Supports up to 128 Characters. Description of the New User as the Source of the Local User That Is, Source Value for Local, this Parameter Is Required.
 	Password pulumi.StringPtrInput
 	// Specify the New of the User That Created the Source. Valid Values:
-	// * Local: Local User
-	// * Ram: Ram User
+	// * `Local`: Local User
+	// * `Ram`: Ram User
 	// * AD: AD-authenticated User
 	// * LDAP: LDAP-authenticated User
+	//
 	// > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
 	Source pulumi.StringInput
 	// Specify the Newly Created User Is Uniquely Identified. Indicates That the Parameter Is a Bastion Host Corresponding to the User with the Ram User's Unique Identifier. The Newly Created User Source Grant Permission to a RAM User (That Is, Source Used as a Ram), this Parameter Is Required. You Can Call Access Control of Listusers Interface from the Return Data Userid to Obtain the Parameters.
@@ -568,25 +573,25 @@ func (o UserOutput) Mobile() pulumi.StringPtrOutput {
 }
 
 // Specify the New Create User Mobile Phone Number of the International Domain Name. The Default Value Is the CN. Valid Values:
-// * CN: Mainland China (+86)
-// * HK: hong Kong, China (+852)
-// * MO: Macau, China (+853)
-// * TW: Taiwan, China (+886)
-// * RU: Russian (+7)
-// * SG: Singapore (+65)
-// * MY: malaysia (+60)
-// * ID: Indonesia (+62)
-// * DE: Germany (+49)
-// * AU: Australia (+61)
-// * US: United States (+1)
-// * AE: dubai (+971)
-// * JP: Japan (+81) Introducing the Long-Range
-// * GB: United Kingdom (+44)
-// * IN: India (+91)
-// * KR: South Korea (+82)
-// * PH: philippines (+63)
-// * CH: Switzerland (+41)
-// * SE: Sweden (+46)
+// * `CN`: Mainland China (+86)
+// * `HK`: hong Kong, China (+852)
+// * `MO`: Macau, China (+853)
+// * `TW`: Taiwan, China (+886)
+// * `RU`: Russian (+7)
+// * `SG`: Singapore (+65)
+// * `MY`: malaysia (+60)
+// * `ID`: Indonesia (+62)
+// * `DE`: Germany (+49)
+// * `AU`: Australia (+61)
+// * `US`: United States (+1)
+// * `AE`: dubai (+971)
+// * `JP`: Japan (+81) Introducing the Long-Range
+// * `GB`: United Kingdom (+44)
+// * `IN`: India (+91)
+// * `KR`: South Korea (+82)
+// * `PH`: philippines (+63)
+// * `CH`: Switzerland (+41)
+// * `SE`: Sweden (+46)
 func (o UserOutput) MobileCountryCode() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.MobileCountryCode }).(pulumi.StringOutput)
 }
@@ -597,10 +602,11 @@ func (o UserOutput) Password() pulumi.StringPtrOutput {
 }
 
 // Specify the New of the User That Created the Source. Valid Values:
-// * Local: Local User
-// * Ram: Ram User
+// * `Local`: Local User
+// * `Ram`: Ram User
 // * AD: AD-authenticated User
 // * LDAP: LDAP-authenticated User
+//
 // > **NOTE:** From version 1.199.0, `source` can be set to `AD`, `LDAP`.
 func (o UserOutput) Source() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Source }).(pulumi.StringOutput)
@@ -618,7 +624,7 @@ func (o UserOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// The User ID.
+// (String) The User ID.
 func (o UserOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *User) pulumi.StringOutput { return v.UserId }).(pulumi.StringOutput)
 }

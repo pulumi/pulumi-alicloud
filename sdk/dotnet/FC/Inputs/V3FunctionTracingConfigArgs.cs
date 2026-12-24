@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         private InputMap<string>? _params;
 
         /// <summary>
-        /// Tracing parameters
+        /// (Map) Tracing parameters
         /// </summary>
         public InputMap<string> Params
         {
@@ -25,7 +25,7 @@ namespace Pulumi.AliCloud.FC.Inputs
         }
 
         /// <summary>
-        /// The tracing protocol type. Currently, only Jaeger is supported.
+        /// (String) The tracing protocol type. Currently, only Jaeger is supported.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

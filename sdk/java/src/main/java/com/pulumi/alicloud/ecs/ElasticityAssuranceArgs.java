@@ -3,6 +3,7 @@
 
 package com.pulumi.alicloud.ecs;
 
+import com.pulumi.alicloud.ecs.inputs.ElasticityAssuranceRecurrenceRuleArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
@@ -21,14 +22,14 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
     public static final ElasticityAssuranceArgs Empty = new ElasticityAssuranceArgs();
 
     /**
-     * The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+     * The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
      * 
      */
     @Import(name="assuranceTimes")
     private @Nullable Output<String> assuranceTimes;
 
     /**
-     * @return The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+     * @return The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
      * 
      */
     public Optional<Output<String>> assuranceTimes() {
@@ -59,7 +60,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+     * The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
      * - Default value when `PeriodUnit` is set to Month: 1.
      * - Default value when `PeriodUnit` is set to Year: 12.
      * 
@@ -70,7 +71,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
     private @Nullable Output<Integer> autoRenewPeriod;
 
     /**
-     * @return The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+     * @return The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
      * - Default value when `PeriodUnit` is set to Month: 1.
      * - Default value when `PeriodUnit` is set to Year: 12.
      * 
@@ -86,7 +87,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
      * - Month: Month
      * - Year: Year
      * 
-     * Default value: Year
+     * Default value: `Year`
      * 
      */
     @Import(name="autoRenewPeriodUnit")
@@ -97,7 +98,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
      * - Month: Month
      * - Year: Year
      * 
-     * Default value: Year
+     * Default value: `Year`
      * 
      */
     public Optional<Output<String>> autoRenewPeriodUnit() {
@@ -120,14 +121,18 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+     * The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+     * 
+     * &gt; **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
      * 
      */
     @Import(name="instanceAmount", required=true)
     private Output<Integer> instanceAmount;
 
     /**
-     * @return The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+     * @return The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+     * 
+     * &gt; **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
      * 
      */
     public Output<Integer> instanceAmount() {
@@ -138,30 +143,38 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
      * Instance type. Currently, only one instance type is supported.
      * 
      */
-    @Import(name="instanceType", required=true)
-    private Output<String> instanceType;
+    @Import(name="instanceTypes", required=true)
+    private Output<List<String>> instanceTypes;
 
     /**
      * @return Instance type. Currently, only one instance type is supported.
      * 
      */
-    public Output<String> instanceType() {
-        return this.instanceType;
+    public Output<List<String>> instanceTypes() {
+        return this.instanceTypes;
     }
 
     /**
-     * Length of purchase. The unit of duration is determined by the &#39;period_unit&#39; parameter. Default value: 1.
+     * Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
      * - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+     * - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+     * - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+     * - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+     * - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return Length of purchase. The unit of duration is determined by the &#39;period_unit&#39; parameter. Default value: 1.
+     * @return Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
      * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
      * - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+     * - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+     * - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+     * - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+     * - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -169,14 +182,14 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+     * Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
      * 
      */
     @Import(name="periodUnit")
     private @Nullable Output<String> periodUnit;
 
     /**
-     * @return Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+     * @return Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
      * 
      */
     public Optional<Output<String>> periodUnit() {
@@ -211,6 +224,21 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
      */
     public Optional<Output<String>> privatePoolOptionsName() {
         return Optional.ofNullable(this.privatePoolOptionsName);
+    }
+
+    /**
+     * The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+     * 
+     */
+    @Import(name="recurrenceRules")
+    private @Nullable Output<List<ElasticityAssuranceRecurrenceRuleArgs>> recurrenceRules;
+
+    /**
+     * @return The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+     * 
+     */
+    public Optional<Output<List<ElasticityAssuranceRecurrenceRuleArgs>>> recurrenceRules() {
+        return Optional.ofNullable(this.recurrenceRules);
     }
 
     /**
@@ -282,11 +310,12 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         this.autoRenewPeriodUnit = $.autoRenewPeriodUnit;
         this.description = $.description;
         this.instanceAmount = $.instanceAmount;
-        this.instanceType = $.instanceType;
+        this.instanceTypes = $.instanceTypes;
         this.period = $.period;
         this.periodUnit = $.periodUnit;
         this.privatePoolOptionsMatchCriteria = $.privatePoolOptionsMatchCriteria;
         this.privatePoolOptionsName = $.privatePoolOptionsName;
+        this.recurrenceRules = $.recurrenceRules;
         this.resourceGroupId = $.resourceGroupId;
         this.startTime = $.startTime;
         this.tags = $.tags;
@@ -312,7 +341,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param assuranceTimes The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+         * @param assuranceTimes The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
          * 
          * @return builder
          * 
@@ -323,7 +352,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param assuranceTimes The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: Unlimited.
+         * @param assuranceTimes The total number of times that the elasticity assurance can be applied. Set the value to Unlimited. This value indicates that the elasticity assurance can be applied an unlimited number of times within its effective duration. Default value: `Unlimited`.
          * 
          * @return builder
          * 
@@ -362,7 +391,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param autoRenewPeriod The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+         * @param autoRenewPeriod The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
          * - Default value when `PeriodUnit` is set to Month: 1.
          * - Default value when `PeriodUnit` is set to Year: 12.
          * 
@@ -377,7 +406,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param autoRenewPeriod The auto-renewal period. Unit: month. Valid values: 1, 2, 3, 6, 12, 24, and 36.
+         * @param autoRenewPeriod The auto-renewal period. Unit: month. Valid values: `1`, `2`, `3`, `6`, `12`, `24`, and `36`.
          * - Default value when `PeriodUnit` is set to Month: 1.
          * - Default value when `PeriodUnit` is set to Year: 12.
          * 
@@ -395,7 +424,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
          * - Month: Month
          * - Year: Year
          * 
-         * Default value: Year
+         * Default value: `Year`
          * 
          * @return builder
          * 
@@ -410,7 +439,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
          * - Month: Month
          * - Year: Year
          * 
-         * Default value: Year
+         * Default value: `Year`
          * 
          * @return builder
          * 
@@ -441,7 +470,9 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param instanceAmount The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+         * @param instanceAmount The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+         * 
+         * &gt; **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
          * 
          * @return builder
          * 
@@ -452,7 +483,9 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param instanceAmount The total number of instances for which to reserve the capacity of an instance type. Valid values: 1 to 1000. **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
+         * @param instanceAmount The total number of instances for which to reserve the capacity of an instance type. Valid values: `1` to `1000`.
+         * 
+         * &gt; **NOTE:** From version 1.261.0, `instanceAmount` can be modified.
          * 
          * @return builder
          * 
@@ -462,30 +495,44 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param instanceType Instance type. Currently, only one instance type is supported.
+         * @param instanceTypes Instance type. Currently, only one instance type is supported.
          * 
          * @return builder
          * 
          */
-        public Builder instanceType(Output<String> instanceType) {
-            $.instanceType = instanceType;
+        public Builder instanceTypes(Output<List<String>> instanceTypes) {
+            $.instanceTypes = instanceTypes;
             return this;
         }
 
         /**
-         * @param instanceType Instance type. Currently, only one instance type is supported.
+         * @param instanceTypes Instance type. Currently, only one instance type is supported.
          * 
          * @return builder
          * 
          */
-        public Builder instanceType(String instanceType) {
-            return instanceType(Output.of(instanceType));
+        public Builder instanceTypes(List<String> instanceTypes) {
+            return instanceTypes(Output.of(instanceTypes));
         }
 
         /**
-         * @param period Length of purchase. The unit of duration is determined by the &#39;period_unit&#39; parameter. Default value: 1.
+         * @param instanceTypes Instance type. Currently, only one instance type is supported.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder instanceTypes(String... instanceTypes) {
+            return instanceTypes(List.of(instanceTypes));
+        }
+
+        /**
+         * @param period Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
          * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
          * - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+         * - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+         * - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+         * - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+         * - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
          * 
          * @return builder
          * 
@@ -496,9 +543,13 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param period Length of purchase. The unit of duration is determined by the &#39;period_unit&#39; parameter. Default value: 1.
+         * @param period Length of purchase. The unit of duration is determined by the `periodUnit` parameter. Default value: `1`.
          * - When the `periodUnit` parameter is set to Month, the valid values are 1, 2, 3, 4, 5, 6, 7, 8, and 9.
          * - When the `periodUnit` parameter is set to Year, the valid values are 1, 2, 3, 4, and 5.
+         * - When creating a time-division assurance with `periodUnit` set to `Day`, `period` is required and must be between `1` and `365` days.
+         * - When importing an existing time-division assurance, the provider derives `period` and `periodUnit` from the remote start and end times and sets `periodDerived` to `true`. Omitting `period` or `periodUnit` from the post-import configuration retains the derived remote values; keep `recurrenceRules` in the configuration because the schedule of a time-division assurance cannot be omitted. If the remote interval cannot be represented as a valid purchase period (for example after a renewal extends it beyond `365` days), the provider keeps `period` unset instead of failing the import or refresh; the post-import plan still succeeds with `period` and `periodUnit` omitted, and a configured `period` can be added.
+         * - A derived `period` is only a best-effort reconstruction of the current remote interval and can differ from the purchased period after a renewal. Configuring `period` records the purchased value in state once, replacing a derived value without recreating the assurance; it does not change the purchased duration on the service. Configuring `period` explicitly, even when it equals the derived value, clears `periodDerived` and marks the period as configured. To change the purchased duration, recreate the assurance.
+         * - **NOTE:** The purchased period of an existing time-division assurance cannot be changed in place. A derived `period` (`periodDerived` is `true`) can be replaced once by a configured value without recreating the assurance, including when the configured value is unknown during planning; the resolved value is adopted in state without changing the purchased duration on the service. Once a configured `period` is in state (`periodDerived` is `false`), changing `period` plans a replacement that recreates the assurance with the new purchase duration. Changing `periodUnit` for an existing time-division assurance also plans a replacement. Replacement decisions for an already configured period require `period` and `periodUnit` to be known during planning. If either value is unknown and resolves to an in-place change, apply fails without changing the service; run plan again with known values to produce the replacement. When a replacement is planned for a time-division assurance, omitted `period` and `periodUnit` values keep the current state values (including a derived `period`) for the replacement; keep `recurrenceRules` in the configuration and set `period` explicitly to purchase a different duration.
          * 
          * @return builder
          * 
@@ -508,7 +559,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param periodUnit Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+         * @param periodUnit Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
          * 
          * @return builder
          * 
@@ -519,7 +570,7 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param periodUnit Duration unit. Value range:-Month: Month-Year: YearDefault value: Year
+         * @param periodUnit Duration unit. Valid values: `Month`, `Year`, `Day`. Defaults to `Year` for a new assurance without a derived value. **NOTE:** The duration unit of an existing time-division assurance cannot be changed in place; recreate the assurance with the desired unit. Time-division elasticity assurances are prepaid and do not support refunds: destroying one releases it through the refund API without returning a refund, and if the service rejects the release the assurance remains in state and destroy fails.
          * 
          * @return builder
          * 
@@ -568,6 +619,37 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
          */
         public Builder privatePoolOptionsName(String privatePoolOptionsName) {
             return privatePoolOptionsName(Output.of(privatePoolOptionsName));
+        }
+
+        /**
+         * @param recurrenceRules The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder recurrenceRules(@Nullable Output<List<ElasticityAssuranceRecurrenceRuleArgs>> recurrenceRules) {
+            $.recurrenceRules = recurrenceRules;
+            return this;
+        }
+
+        /**
+         * @param recurrenceRules The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder recurrenceRules(List<ElasticityAssuranceRecurrenceRuleArgs> recurrenceRules) {
+            return recurrenceRules(Output.of(recurrenceRules));
+        }
+
+        /**
+         * @param recurrenceRules The list of recurrence rules for the time-division elasticity assurance. A maximum of `20` rules can be specified. When `periodUnit` is set to `Day`, this parameter must be specified to create a time-division elasticity assurance. Start and end hours are interpreted in UTC. Each rule must span at least `4` hours, and the cumulative assured time across the rules must be at least `10%` of the total purchase period. The rules are stored as a set, so the order in which they are declared does not matter. **NOTE:** The rules can be updated in place and the modified schedule takes effect the next day. If the service rejects a schedule change that alters the total assured duration, replace the assurance instead. See `recurrenceRules` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder recurrenceRules(ElasticityAssuranceRecurrenceRuleArgs... recurrenceRules) {
+            return recurrenceRules(List.of(recurrenceRules));
         }
 
         /**
@@ -668,8 +750,8 @@ public final class ElasticityAssuranceArgs extends com.pulumi.resources.Resource
             if ($.instanceAmount == null) {
                 throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "instanceAmount");
             }
-            if ($.instanceType == null) {
-                throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "instanceType");
+            if ($.instanceTypes == null) {
+                throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "instanceTypes");
             }
             if ($.zoneIds == null) {
                 throw new MissingRequiredPropertyException("ElasticityAssuranceArgs", "zoneIds");

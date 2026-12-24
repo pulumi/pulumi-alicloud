@@ -13,37 +13,37 @@ import java.util.Objects;
 @CustomType
 public final class GetImagesImage {
     /**
-     * @return The creation time of the image.
+     * @return (String) The creation time of the image.
      * 
      */
     private String createTime;
     /**
-     * @return The size of data disk of the image.
+     * @return (Int) The size of data disk of the image.
      * 
      */
     private Integer dataDiskSize;
     /**
-     * @return The description of the image.
+     * @return (String) The description of the image.
      * 
      */
     private String description;
     /**
-     * @return The Gpu Category of the image.
+     * @return (Bool) The Gpu Category of the image.
      * 
      */
     private Boolean gpuCategory;
     /**
-     * @return The ID of the Image.
+     * @return (String) The ID of the Image.
      * 
      */
     private String id;
     /**
-     * @return The image id of the image.
+     * @return (String) The image id of the image.
      * 
      */
     private String imageId;
     /**
-     * @return The image name.
+     * @return (String) The image name.
      * 
      */
     private String imageName;
@@ -53,17 +53,17 @@ public final class GetImagesImage {
      */
     private String imageType;
     /**
-     * @return The os type of the image.
+     * @return The operating system type of the image. Valid values: `Windows` and `Linux`.
      * 
      */
     private String osType;
     /**
-     * @return The progress of the image.
+     * @return (String) The progress of the image.
      * 
      */
     private String progress;
     /**
-     * @return The size of the image.
+     * @return (Int) The size of the image.
      * 
      */
     private Integer size;
@@ -75,49 +75,49 @@ public final class GetImagesImage {
 
     private GetImagesImage() {}
     /**
-     * @return The creation time of the image.
+     * @return (String) The creation time of the image.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The size of data disk of the image.
+     * @return (Int) The size of data disk of the image.
      * 
      */
     public Integer dataDiskSize() {
         return this.dataDiskSize;
     }
     /**
-     * @return The description of the image.
+     * @return (String) The description of the image.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The Gpu Category of the image.
+     * @return (Bool) The Gpu Category of the image.
      * 
      */
     public Boolean gpuCategory() {
         return this.gpuCategory;
     }
     /**
-     * @return The ID of the Image.
+     * @return (String) The ID of the Image.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The image id of the image.
+     * @return (String) The image id of the image.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return The image name.
+     * @return (String) The image name.
      * 
      */
     public String imageName() {
@@ -131,21 +131,21 @@ public final class GetImagesImage {
         return this.imageType;
     }
     /**
-     * @return The os type of the image.
+     * @return The operating system type of the image. Valid values: `Windows` and `Linux`.
      * 
      */
     public String osType() {
         return this.osType;
     }
     /**
-     * @return The progress of the image.
+     * @return (String) The progress of the image.
      * 
      */
     public String progress() {
         return this.progress;
     }
     /**
-     * @return The size of the image.
+     * @return (Int) The size of the image.
      * 
      */
     public Integer size() {

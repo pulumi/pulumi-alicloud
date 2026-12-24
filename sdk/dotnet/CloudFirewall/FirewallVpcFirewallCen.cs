@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// 
     /// &gt; **NOTE:** Available since v1.194.0.
     /// 
+    /// &gt; **NOTE:** The service documents `FirewallVpcZoneId`, `FirewallVpcStandbyZoneId`, `FirewallVpcCidrBlock` and `FirewallVswitchCidrBlock` as taking effect only when the first VPC firewall is created in the local region of the CEN. `VswitchId` instead identifies the interface vSwitch in each protected VPC and is read from that firewall's own ENI; it is not the shared firewall VPC's vSwitch. For later firewalls, the service may return the existing shared values for the four documented arguments and `FirewallVswitchZoneId`, so Read preserves the configured values of those five arguments during normal refresh. All six arguments are `ForceNew`: changing any of them destroys the firewall and creates a new one, which interrupts the protected traffic during the rebuild. Importing a later firewall can therefore plan a replacement when the five firewall VPC arguments are configured, while `VswitchId` is compared with the vSwitch reported for that firewall's own ENI. The provider does not infer primary or standby zones from `FirewallServiceZones`, whose list order has no published contract. The manually selected acceptance scenarios use same-region CEN attachments; cross-region behavior is outside the required acceptance scope.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -28,18 +30,74 @@ namespace Pulumi.AliCloud.CloudFirewall
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     // These resource primary keys should be replaced with your actual values.
-    ///     var @default = new AliCloud.CloudFirewall.FirewallVpcFirewallCen("default", new()
+    ///     var current = AliCloud.GetAccount.Invoke();
+    /// 
+    ///     var currentGetRegions = AliCloud.GetRegions.Invoke(new()
     ///     {
-    ///         CenId = "cen-xxx",
+    ///         Current = true,
+    ///     });
+    /// 
+    ///     var @default = AliCloud.GetZones.Invoke(new()
+    ///     {
+    ///         AvailableResourceCreation = "VSwitch",
+    ///     });
+    /// 
+    ///     var defaultNetwork = new AliCloud.Vpc.Network("default", new()
+    ///     {
+    ///         VpcName = "tf-example-vpc-firewall-cen",
+    ///         CidrBlock = "192.168.0.0/16",
+    ///     });
+    /// 
+    ///     var defaultSwitch = new AliCloud.Vpc.Switch("default", new()
+    ///     {
+    ///         VpcId = defaultNetwork.Id,
+    ///         CidrBlock = "192.168.10.0/24",
+    ///         ZoneId = @default.Apply(@default =&gt; @default.Apply(getZonesResult =&gt; getZonesResult.Zones[0]?.Id)),
+    ///         VswitchName = "tf-example-vpc-firewall-cen",
+    ///     });
+    /// 
+    ///     var second = new AliCloud.Vpc.Network("second", new()
+    ///     {
+    ///         VpcName = "tf-example-vpc-firewall-cen-second",
+    ///         CidrBlock = "172.16.0.0/12",
+    ///     });
+    /// 
+    ///     var defaultInstance = new AliCloud.Cen.Instance("default", new()
+    ///     {
+    ///         CenInstanceName = "tf-example-vpc-firewall-cen",
+    ///         Description = "tf-example-vpc-firewall-cen",
+    ///     });
+    /// 
+    ///     var defaultInstanceAttachment = new AliCloud.Cen.InstanceAttachment("default", new()
+    ///     {
+    ///         InstanceId = defaultInstance.Id,
+    ///         ChildInstanceId = defaultNetwork.Id,
+    ///         ChildInstanceType = "VPC",
+    ///         ChildInstanceRegionId = currentGetRegions.Apply(getRegionsResult =&gt; getRegionsResult.Ids[0]),
+    ///         ChildInstanceOwnerId = Output.Create(current.Apply(getAccountResult =&gt; getAccountResult.Id)).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+    ///     });
+    /// 
+    ///     var secondInstanceAttachment = new AliCloud.Cen.InstanceAttachment("second", new()
+    ///     {
+    ///         InstanceId = defaultInstance.Id,
+    ///         ChildInstanceId = second.Id,
+    ///         ChildInstanceType = "VPC",
+    ///         ChildInstanceRegionId = currentGetRegions.Apply(getRegionsResult =&gt; getRegionsResult.Ids[0]),
+    ///         ChildInstanceOwnerId = Output.Create(current.Apply(getAccountResult =&gt; getAccountResult.Id)).Apply(x =&gt; int.Parse(x, System.Globalization.CultureInfo.InvariantCulture)),
+    ///     });
+    /// 
+    ///     var defaultFirewallVpcFirewallCen = new AliCloud.CloudFirewall.FirewallVpcFirewallCen("default", new()
+    ///     {
+    ///         CenId = secondInstanceAttachment.InstanceId,
     ///         LocalVpc = new AliCloud.CloudFirewall.Inputs.FirewallVpcFirewallCenLocalVpcArgs
     ///         {
-    ///             NetworkInstanceId = "vpc-xxx",
+    ///             NetworkInstanceId = defaultInstanceAttachment.ChildInstanceId,
     ///         },
     ///         Status = "open",
-    ///         MemberUid = "14151*****827022",
-    ///         VpcRegion = "cn-hangzhou",
-    ///         VpcFirewallName = "tf-vpc-firewall-name",
+    ///         MemberUid = current.Apply(getAccountResult =&gt; getAccountResult.Id),
+    ///         VpcRegion = currentGetRegions.Apply(getRegionsResult =&gt; getRegionsResult.Ids[0]),
+    ///         VpcFirewallName = "tf-example-vpc-firewall-cen",
+    ///         VswitchId = defaultSwitch.Id,
     ///     });
     /// 
     /// });
@@ -65,10 +123,40 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string> CenId { get; private set; } = null!;
 
         /// <summary>
-        /// Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        /// (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
         /// </summary>
         [Output("connectType")]
         public Output<string> ConnectType { get; private set; } = null!;
+
+        /// <summary>
+        /// The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Output("firewallVpcCidrBlock")]
+        public Output<string> FirewallVpcCidrBlock { get; private set; } = null!;
+
+        /// <summary>
+        /// The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Output("firewallVpcStandbyZoneId")]
+        public Output<string> FirewallVpcStandbyZoneId { get; private set; } = null!;
+
+        /// <summary>
+        /// The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Output("firewallVpcZoneId")]
+        public Output<string> FirewallVpcZoneId { get; private set; } = null!;
+
+        /// <summary>
+        /// The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `FirewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Output("firewallVswitchCidrBlock")]
+        public Output<string> FirewallVswitchCidrBlock { get; private set; } = null!;
+
+        /// <summary>
+        /// The zone ID of the vSwitch used by the firewall.
+        /// </summary>
+        [Output("firewallVswitchZoneId")]
+        public Output<string> FirewallVswitchZoneId { get; private set; } = null!;
 
         /// <summary>
         /// The language type of the requested and received messages. Valid values:
@@ -89,13 +177,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> MemberUid { get; private set; } = null!;
 
         /// <summary>
-        /// Firewall switch status.
+        /// The switch status of the VPC firewall. Supported values:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// VPC firewall ID
+        /// (String) VPC firewall ID
         /// </summary>
         [Output("vpcFirewallId")]
         public Output<string> VpcFirewallId { get; private set; } = null!;
@@ -111,6 +199,12 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// </summary>
         [Output("vpcRegion")]
         public Output<string> VpcRegion { get; private set; } = null!;
+
+        /// <summary>
+        /// The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+        /// </summary>
+        [Output("vswitchId")]
+        public Output<string> VswitchId { get; private set; } = null!;
 
 
         /// <summary>
@@ -165,6 +259,36 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string> CenId { get; set; } = null!;
 
         /// <summary>
+        /// The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVpcCidrBlock")]
+        public Input<string>? FirewallVpcCidrBlock { get; set; }
+
+        /// <summary>
+        /// The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVpcStandbyZoneId")]
+        public Input<string>? FirewallVpcStandbyZoneId { get; set; }
+
+        /// <summary>
+        /// The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVpcZoneId")]
+        public Input<string>? FirewallVpcZoneId { get; set; }
+
+        /// <summary>
+        /// The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `FirewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVswitchCidrBlock")]
+        public Input<string>? FirewallVswitchCidrBlock { get; set; }
+
+        /// <summary>
+        /// The zone ID of the vSwitch used by the firewall.
+        /// </summary>
+        [Input("firewallVswitchZoneId")]
+        public Input<string>? FirewallVswitchZoneId { get; set; }
+
+        /// <summary>
         /// The language type of the requested and received messages. Valid values:
         /// </summary>
         [Input("lang")]
@@ -183,7 +307,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberUid { get; set; }
 
         /// <summary>
-        /// Firewall switch status.
+        /// The switch status of the VPC firewall. Supported values:
         /// </summary>
         [Input("status", required: true)]
         public Input<string> Status { get; set; } = null!;
@@ -200,6 +324,12 @@ namespace Pulumi.AliCloud.CloudFirewall
         [Input("vpcRegion", required: true)]
         public Input<string> VpcRegion { get; set; } = null!;
 
+        /// <summary>
+        /// The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+        /// </summary>
+        [Input("vswitchId")]
+        public Input<string>? VswitchId { get; set; }
+
         public FirewallVpcFirewallCenArgs()
         {
         }
@@ -215,10 +345,40 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? CenId { get; set; }
 
         /// <summary>
-        /// Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
+        /// (String) Intercommunication type, value: expressconnect: Express Channel cen: Cloud Enterprise Network
         /// </summary>
         [Input("connectType")]
         public Input<string>? ConnectType { get; set; }
+
+        /// <summary>
+        /// The CIDR block of the VPC used by the firewall. The subnet mask must not be greater than 28 bits. Defaults to `10.0.0.0/8`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVpcCidrBlock")]
+        public Input<string>? FirewallVpcCidrBlock { get; set; }
+
+        /// <summary>
+        /// The standby zone ID of the firewall. The firewall switches to the standby zone only when the primary zone is unavailable. If you do not set it, the service allocates a standby zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVpcStandbyZoneId")]
+        public Input<string>? FirewallVpcStandbyZoneId { get; set; }
+
+        /// <summary>
+        /// The primary zone ID of the firewall. If you are sensitive to business latency, you can specify the same zone as the vSwitch of the business VPC. If you do not set it, the service allocates a zone automatically. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVpcZoneId")]
+        public Input<string>? FirewallVpcZoneId { get; set; }
+
+        /// <summary>
+        /// The CIDR block of the vSwitch used by the firewall. The subnet mask must not be greater than 29 bits and the CIDR block must be a subnet of `FirewallVpcCidrBlock`. Defaults to `10.219.219.216/29`. Only takes effect when a VPC firewall is created for the first time in the local region of the CEN.
+        /// </summary>
+        [Input("firewallVswitchCidrBlock")]
+        public Input<string>? FirewallVswitchCidrBlock { get; set; }
+
+        /// <summary>
+        /// The zone ID of the vSwitch used by the firewall.
+        /// </summary>
+        [Input("firewallVswitchZoneId")]
+        public Input<string>? FirewallVswitchZoneId { get; set; }
 
         /// <summary>
         /// The language type of the requested and received messages. Valid values:
@@ -239,13 +399,13 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? MemberUid { get; set; }
 
         /// <summary>
-        /// Firewall switch status.
+        /// The switch status of the VPC firewall. Supported values:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// VPC firewall ID
+        /// (String) VPC firewall ID
         /// </summary>
         [Input("vpcFirewallId")]
         public Input<string>? VpcFirewallId { get; set; }
@@ -261,6 +421,12 @@ namespace Pulumi.AliCloud.CloudFirewall
         /// </summary>
         [Input("vpcRegion")]
         public Input<string>? VpcRegion { get; set; }
+
+        /// <summary>
+        /// The ID of the vSwitch to which the Cloud Firewall interface belongs. The firewall places its interface on this vSwitch. Read refreshes the argument from the interface vSwitch reported by the service, so remote changes are detected and import compares the authoritative per-firewall value.
+        /// </summary>
+        [Input("vswitchId")]
+        public Input<string>? VswitchId { get; set; }
 
         public FirewallVpcFirewallCenState()
         {

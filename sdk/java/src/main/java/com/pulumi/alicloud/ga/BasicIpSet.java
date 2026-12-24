@@ -143,14 +143,14 @@ public class BasicIpSet extends com.pulumi.resources.CustomResource {
         return this.ispType;
     }
     /**
-     * The status of the Basic Ip Set instance.
+     * (String) The status of the Basic Ip Set instance.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Basic Ip Set instance.
+     * @return (String) The status of the Basic Ip Set instance.
      * 
      */
     public Output<String> status() {

@@ -30,20 +30,21 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const msServerGroup = alicloud.getZones({
- *     availableDiskCategory: "cloud_efficiency",
+ *     availableDiskCategory: "cloud_essd",
  *     availableResourceCreation: "VSwitch",
  * });
  * const msServerGroupGetInstanceTypes = msServerGroup.then(msServerGroup => alicloud.ecs.getInstanceTypes({
  *     availabilityZone: msServerGroup.zones?.[0]?.id,
  *     cpuCoreCount: 2,
  *     memorySize: 8,
- *     instanceTypeFamily: "ecs.g6",
+ *     systemDiskCategory: "cloud_essd",
  * }));
- * const image = alicloud.ecs.getImages({
+ * const image = msServerGroupGetInstanceTypes.then(msServerGroupGetInstanceTypes => alicloud.ecs.getImages({
+ *     instanceType: msServerGroupGetInstanceTypes.instanceTypes?.[0]?.id,
  *     nameRegex: "^ubuntu_18.*64",
  *     mostRecent: true,
  *     owners: "system",
- * });
+ * }));
  * const config = new pulumi.Config();
  * const slbMasterSlaveServerGroup = config.get("slbMasterSlaveServerGroup") || "forSlbMasterSlaveServerGroup";
  * const main = new alicloud.vpc.Network("main", {
@@ -71,7 +72,7 @@ import * as utilities from "../utilities";
  *         internetMaxBandwidthOut: 10,
  *         availabilityZone: msServerGroup.then(msServerGroup => msServerGroup.zones?.[0]?.id),
  *         instanceChargeType: "PostPaid",
- *         systemDiskCategory: "cloud_efficiency",
+ *         systemDiskCategory: "cloud_essd",
  *         vswitchId: mainSwitch.id,
  *     }));
  * }
@@ -98,12 +99,14 @@ import * as utilities from "../utilities";
  *             port: 100,
  *             weight: 100,
  *             serverType: "Master",
+ *             description: "master-server",
  *         },
  *         {
  *             serverId: msServerGroupInstance[1].id,
  *             port: 100,
  *             weight: 100,
  *             serverType: "Slave",
+ *             description: "slave-server",
  *         },
  *     ],
  * });
@@ -176,7 +179,7 @@ export class MasterSlaveServerGroup extends pulumi.CustomResource {
     }
 
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      */
     declare public readonly deleteProtectionValidation: pulumi.Output<boolean | undefined>;
     /**
@@ -188,7 +191,9 @@ export class MasterSlaveServerGroup extends pulumi.CustomResource {
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+     * A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
      */
     declare public readonly servers: pulumi.Output<outputs.slb.MasterSlaveServerGroupServer[] | undefined>;
 
@@ -229,7 +234,7 @@ export class MasterSlaveServerGroup extends pulumi.CustomResource {
  */
 export interface MasterSlaveServerGroupState {
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      */
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
     /**
@@ -241,7 +246,9 @@ export interface MasterSlaveServerGroupState {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+     * A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
      */
     servers?: pulumi.Input<pulumi.Input<inputs.slb.MasterSlaveServerGroupServer>[] | undefined>;
 }
@@ -251,7 +258,7 @@ export interface MasterSlaveServerGroupState {
  */
 export interface MasterSlaveServerGroupArgs {
     /**
-     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to false.
+     * Checking DeleteProtection of SLB instance before deleting. If true, this resource will not be deleted when its SLB instance enabled DeleteProtection. Default to `false`.
      */
     deleteProtectionValidation?: pulumi.Input<boolean | undefined>;
     /**
@@ -263,7 +270,9 @@ export interface MasterSlaveServerGroupArgs {
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * A list of ECS instances to be added. Only two ECS instances can be supported in one resource. See `servers` below.
+     * A list of backend servers (ECS instances, ENIs or ECI container groups) to be added. Only two servers can be supported in one resource. See `servers` below.
+     *
+     * > **NOTE:** The parameter is immutable after resource creation. Changing any value in `servers`, including `description`, forces the master slave server group to be replaced (destroyed and recreated).
      */
     servers?: pulumi.Input<pulumi.Input<inputs.slb.MasterSlaveServerGroupServer>[] | undefined>;
 }

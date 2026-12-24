@@ -12,13 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterVbrAttachmentsAttachment {
     /**
-     * @return ID of the region where the conflicted VBR is located.
+     * @return (Bool) Auto publish route enabled.
      * 
      */
     private Boolean autoPublishRouteEnabled;
+    /**
+     * @return (String) The ID of the CEN Transit Router VBR Attachment.
+     * 
+     */
     private String id;
     /**
-     * @return Type of the resource.
+     * @return (String) Type of the resource.
      * 
      */
     private String resourceType;
@@ -27,41 +31,49 @@ public final class GetTransitRouterVbrAttachmentsAttachment {
      * 
      */
     private String status;
+    /**
+     * @return (String) The description of the transit router attachment.
+     * 
+     */
     private String transitRouterAttachmentDescription;
     /**
-     * @return ID of the transit router VBR attachment.
+     * @return (String) ID of the transit router attachment.
      * 
      */
     private String transitRouterAttachmentId;
     /**
-     * @return Name of the transit router attachment.
+     * @return (String) Name of the transit router attachment.
      * 
      */
     private String transitRouterAttachmentName;
     /**
-     * @return ID of the VBR.
+     * @return (String) ID of the VBR.
      * 
      */
     private String vbrId;
     /**
-     * @return The Owner ID of the VBR.
+     * @return (String) The Owner ID of the VBR.
      * 
      */
     private String vbrOwnerId;
 
     private GetTransitRouterVbrAttachmentsAttachment() {}
     /**
-     * @return ID of the region where the conflicted VBR is located.
+     * @return (Bool) Auto publish route enabled.
      * 
      */
     public Boolean autoPublishRouteEnabled() {
         return this.autoPublishRouteEnabled;
     }
+    /**
+     * @return (String) The ID of the CEN Transit Router VBR Attachment.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return Type of the resource.
+     * @return (String) Type of the resource.
      * 
      */
     public String resourceType() {
@@ -74,32 +86,36 @@ public final class GetTransitRouterVbrAttachmentsAttachment {
     public String status() {
         return this.status;
     }
+    /**
+     * @return (String) The description of the transit router attachment.
+     * 
+     */
     public String transitRouterAttachmentDescription() {
         return this.transitRouterAttachmentDescription;
     }
     /**
-     * @return ID of the transit router VBR attachment.
+     * @return (String) ID of the transit router attachment.
      * 
      */
     public String transitRouterAttachmentId() {
         return this.transitRouterAttachmentId;
     }
     /**
-     * @return Name of the transit router attachment.
+     * @return (String) Name of the transit router attachment.
      * 
      */
     public String transitRouterAttachmentName() {
         return this.transitRouterAttachmentName;
     }
     /**
-     * @return ID of the VBR.
+     * @return (String) ID of the VBR.
      * 
      */
     public String vbrId() {
         return this.vbrId;
     }
     /**
-     * @return The Owner ID of the VBR.
+     * @return (String) The Owner ID of the VBR.
      * 
      */
     public String vbrOwnerId() {

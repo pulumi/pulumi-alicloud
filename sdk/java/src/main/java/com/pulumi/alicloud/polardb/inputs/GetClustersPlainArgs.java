@@ -17,14 +17,20 @@ public final class GetClustersPlainArgs extends com.pulumi.resources.InvokeArgs 
     public static final GetClustersPlainArgs Empty = new GetClustersPlainArgs();
 
     /**
-     * Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     @Import(name="dbType")
     private @Nullable String dbType;
 
     /**
-     * @return Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * @return Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      * 
      */
     public Optional<String> dbType() {
@@ -140,7 +146,10 @@ public final class GetClustersPlainArgs extends com.pulumi.resources.InvokeArgs 
         }
 
         /**
-         * @param dbType Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+         * @param dbType Database type. If no value is specified, all types are returned. Supported values:
+         * - `MySQL`: PolarDB for MySQL.
+         * - `PostgreSQL`: PolarDB for PostgreSQL.
+         * - `Oracle`: PolarDB for Oracle.
          * 
          * @return builder
          * 

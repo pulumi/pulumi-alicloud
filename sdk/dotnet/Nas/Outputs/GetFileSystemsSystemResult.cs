@@ -14,21 +14,37 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetFileSystemsSystemResult
     {
         /// <summary>
-        /// (Optional, Available in v1.140.0+) The capacity of the file system.
+        /// (List, Available since v2.1.0) The automatic capacity expansion configuration.
+        /// </summary>
+        public readonly ImmutableArray<Outputs.GetFileSystemsSystemAutoUpgradeConfigResult> AutoUpgradeConfigs;
+        /// <summary>
+        /// (Computed, Int, Available since v2.7.0) The maximum throughput of the file system. Unit: MB/s. This parameter is returned only when the `FileSystemType` is `Cpfs`.
+        /// </summary>
+        public readonly int Bandwidth;
+        /// <summary>
+        /// (Computed, Int, Available in v1.140.0+) The capacity of the file system.
         /// </summary>
         public readonly int Capacity;
         /// <summary>
-        /// Time of creation.
+        /// (Computed, String, Available since v2.7.0) The billing method of the file system. Valid values: `PayAsYouGo`, `Subscription`.
+        /// </summary>
+        public readonly string ChargeType;
+        /// <summary>
+        /// (String) Time of creation.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Description of the FileSystem.
+        /// (String) Description of the FileSystem.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// (Optional, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
+        /// (Computed, Int, Available in v1.121.2+) Whether the file system is encrypted. Valid values: `0` (The file system is not encrypted), `1` (The file system is encrypted with a managed secret key), `2` (User management key).
         /// </summary>
         public readonly int EncryptType;
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The expiration time of the file system. This parameter is empty for pay-as-you-go file systems.
+        /// </summary>
+        public readonly string ExpiredTime;
         /// <summary>
         /// The type of the file system. Filter file systems by the specified type. If not specified, all file system types are returned.
         /// Valid values:
@@ -39,15 +55,15 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string FileSystemType;
         /// <summary>
-        /// ID of the FileSystem.
+        /// (String) ID of the FileSystem.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Optional, Available in v1.140.0+) The id of the KMS key.
+        /// (Computed, String, Available in v1.140.0+) The id of the KMS key.
         /// </summary>
         public readonly string KmsKeyId;
         /// <summary>
-        /// MeteredSize of the FileSystem.
+        /// (Int) MeteredSize of the FileSystem.
         /// </summary>
         public readonly int MeteredSize;
         /// <summary>
@@ -58,9 +74,25 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string ProtocolType;
         /// <summary>
-        /// ID of the region where the FileSystem is located.
+        /// (Computed, String, Available since v2.7.0) The vswitch ID of the quorum node. This parameter is returned only when the `FileSystemType` is `Cpfs`.
+        /// </summary>
+        public readonly string QuorumVswId;
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The redundancy type of the file system. Valid values: `LRS`, `ZRS`.
+        /// </summary>
+        public readonly string RedundancyType;
+        /// <summary>
+        /// (String) ID of the region where the FileSystem is located.
         /// </summary>
         public readonly string RegionId;
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The ID of the resource group.
+        /// </summary>
+        public readonly string ResourceGroupId;
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The status of the file system.
+        /// </summary>
+        public readonly string Status;
         /// <summary>
         /// The storage type of the file system.
         /// * Valid values:
@@ -69,19 +101,39 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string StorageType;
         /// <summary>
-        /// (Optional, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
+        /// (Computed, Map, Available since v2.7.0) The tags of the file system. Only the tags carried by the `DescribeFileSystems` response are returned; tags with the `Aliyun`, `acs:`, `http://`, `https://` or `sae.do.not.delete` system prefixes are filtered out.
+        /// </summary>
+        public readonly ImmutableDictionary<string, string> Tags;
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The version of the file system. This parameter is returned only when the `FileSystemType` is `Cpfs`.
+        /// </summary>
+        public readonly string Version;
+        /// <summary>
+        /// (Computed, String, Available since v2.7.0) The ID of the VPC. This parameter is returned only when a mount target is created for the file system.
+        /// </summary>
+        public readonly string VpcId;
+        /// <summary>
+        /// (Computed, String, Available in v1.140.0+) The id of the zone. Each region consists of multiple isolated locations known as zones. Each zone has an independent power supply and network.
         /// </summary>
         public readonly string ZoneId;
 
         [OutputConstructor]
         private GetFileSystemsSystemResult(
+            ImmutableArray<Outputs.GetFileSystemsSystemAutoUpgradeConfigResult> autoUpgradeConfigs,
+
+            int bandwidth,
+
             int capacity,
+
+            string chargeType,
 
             string createTime,
 
             string description,
 
             int encryptType,
+
+            string expiredTime,
 
             string fileSystemType,
 
@@ -93,23 +145,48 @@ namespace Pulumi.AliCloud.Nas.Outputs
 
             string protocolType,
 
+            string quorumVswId,
+
+            string redundancyType,
+
             string regionId,
+
+            string resourceGroupId,
+
+            string status,
 
             string storageType,
 
+            ImmutableDictionary<string, string> tags,
+
+            string version,
+
+            string vpcId,
+
             string zoneId)
         {
+            AutoUpgradeConfigs = autoUpgradeConfigs;
+            Bandwidth = bandwidth;
             Capacity = capacity;
+            ChargeType = chargeType;
             CreateTime = createTime;
             Description = description;
             EncryptType = encryptType;
+            ExpiredTime = expiredTime;
             FileSystemType = fileSystemType;
             Id = id;
             KmsKeyId = kmsKeyId;
             MeteredSize = meteredSize;
             ProtocolType = protocolType;
+            QuorumVswId = quorumVswId;
+            RedundancyType = redundancyType;
             RegionId = regionId;
+            ResourceGroupId = resourceGroupId;
+            Status = status;
             StorageType = storageType;
+            Tags = tags;
+            Version = version;
+            VpcId = vpcId;
             ZoneId = zoneId;
         }
     }

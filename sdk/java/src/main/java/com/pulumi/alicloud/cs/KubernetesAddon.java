@@ -83,7 +83,7 @@ import javax.annotation.Nullable;
  *         var defaultManagedKubernetes = new ManagedKubernetes("defaultManagedKubernetes", ManagedKubernetesArgs.builder()
  *             .namePrefix(name)
  *             .clusterSpec("ack.pro.small")
- *             .workerVswitchIds(defaultSwitch.id())
+ *             .vswitchIds(defaultSwitch.id())
  *             .newNatGateway(false)
  *             .podCidr(StdFunctions.cidrsubnet(CidrsubnetArgs.builder()
  *                 .input("10.0.0.0/8")
@@ -127,8 +127,10 @@ import javax.annotation.Nullable;
  * }
  * }
  * </pre>
+ * 
  * **Installing of addon**
  * When a cluster is created, some system addons and those specified at the time of cluster creation will be installed, so when an addon resource is applied:
+ * 
  * * If the addon already exists in the cluster and its version is the same as the specified version, it will be skipped and will not be reinstalled.
  * * If the addon already exists in the cluster and its version is different from the specified version, the addon will be upgraded.
  * * If the addon does not exist in the cluster, it will be installed.
@@ -143,11 +145,13 @@ import javax.annotation.Nullable;
  * $ pulumi import alicloud:cs/kubernetesAddon:KubernetesAddon my_addon &lt;cluster_id&gt;:&lt;addon_name&gt;
  * ```
  * 
+ * Terraform v1.12 and later also supports importing an addon with its `clusterId` and `name` identity attributes:
+ * 
  */
 @ResourceType(type="alicloud:cs/kubernetesAddon:KubernetesAddon")
 public class KubernetesAddon extends com.pulumi.resources.CustomResource {
     /**
-     * (Deprecated since v1.273.0) Is the addon ready for upgrade.
+     * (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
      * 
      * @deprecated Field &#39;can_upgrade&#39; has been deprecated from provider version 1.273.0. Please compare &#39;next_version&#39; and &#39;current_version&#39; of DataSource &#39;alicloud_cs_kubernetes_addons&#39; to replace it
      * 
@@ -157,7 +161,7 @@ public class KubernetesAddon extends com.pulumi.resources.CustomResource {
     private Output<Boolean> canUpgrade;
 
     /**
-     * @return (Deprecated since v1.273.0) Is the addon ready for upgrade.
+     * @return (Deprecated since v1.273.0, Bool) Is the addon ready for upgrade.
      * 
      */
     public Output<Boolean> canUpgrade() {
@@ -220,7 +224,7 @@ public class KubernetesAddon extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * (Deprecated since v1.273.0) The version which addon can be upgraded to.
+     * (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
      * 
      * @deprecated Field &#39;next_version&#39; has been deprecated from provider version 1.273.0. Please use &#39;next_version&#39; of DataSource &#39;alicloud_cs_kubernetes_addons&#39; to replace it
      * 
@@ -230,21 +234,21 @@ public class KubernetesAddon extends com.pulumi.resources.CustomResource {
     private Output<String> nextVersion;
 
     /**
-     * @return (Deprecated since v1.273.0) The version which addon can be upgraded to.
+     * @return (Deprecated since v1.273.0, String) The version which addon can be upgraded to.
      * 
      */
     public Output<String> nextVersion() {
         return this.nextVersion;
     }
     /**
-     * Is it a mandatory addon to be installed.
+     * (Bool) Is it a mandatory addon to be installed.
      * 
      */
     @Export(name="required", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> required;
 
     /**
-     * @return Is it a mandatory addon to be installed.
+     * @return (Bool) Is it a mandatory addon to be installed.
      * 
      */
     public Output<Boolean> required() {

@@ -99,7 +99,7 @@ class _HoneypotPresetState:
         Input properties used for looking up and filtering HoneypotPreset resources.
 
         :param pulumi.Input[_builtins.str] honeypot_image_name: Honeypot mirror name
-        :param pulumi.Input[_builtins.str] honeypot_preset_id: Unique ID of honeypot Template
+        :param pulumi.Input[_builtins.str] honeypot_preset_id: (String) Unique ID of honeypot Template
         :param pulumi.Input['HoneypotPresetMetaArgs'] meta: Honeypot template custom parameters. See `meta` below.
         :param pulumi.Input[_builtins.str] node_id: Unique id of management node
         :param pulumi.Input[_builtins.str] preset_name: Honeypot template custom name
@@ -131,7 +131,7 @@ class _HoneypotPresetState:
     @pulumi.getter(name="honeypotPresetId")
     def honeypot_preset_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Unique ID of honeypot Template
+        (String) Unique ID of honeypot Template
         """
         return pulumi.get(self, "honeypot_preset_id")
 
@@ -356,7 +356,7 @@ class HoneypotPreset(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] honeypot_image_name: Honeypot mirror name
-        :param pulumi.Input[_builtins.str] honeypot_preset_id: Unique ID of honeypot Template
+        :param pulumi.Input[_builtins.str] honeypot_preset_id: (String) Unique ID of honeypot Template
         :param pulumi.Input[Union['HoneypotPresetMetaArgs', 'HoneypotPresetMetaArgsDict', 'outputs.HoneypotPresetMeta']] meta: Honeypot template custom parameters. See `meta` below.
         :param pulumi.Input[_builtins.str] node_id: Unique id of management node
         :param pulumi.Input[_builtins.str] preset_name: Honeypot template custom name
@@ -400,7 +400,7 @@ class HoneypotPreset(pulumi.CustomResource):
     @pulumi.getter(name="honeypotPresetId")
     def honeypot_preset_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Unique ID of honeypot Template
+        (String) Unique ID of honeypot Template
         """
         return pulumi.get(self, "honeypot_preset_id")
 

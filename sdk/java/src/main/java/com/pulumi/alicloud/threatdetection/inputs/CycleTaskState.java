@@ -47,14 +47,14 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Interval period.
+     * The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
      * 
      */
     @Import(name="intervalPeriod")
     private @Nullable Output<Integer> intervalPeriod;
 
     /**
-     * @return Interval period.
+     * @return The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
      * 
      */
     public Optional<Output<Integer>> intervalPeriod() {
@@ -138,9 +138,6 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The task name.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
      * 
      */
     @Import(name="taskName")
@@ -148,9 +145,6 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The task name.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
      * 
      */
     public Optional<Output<String>> taskName() {
@@ -158,20 +152,20 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The task type.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+     * The task type. Supported values:
+     * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+     * - `IMAGE_SCAN`: Image scan.
+     * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
      * 
      */
     @Import(name="taskType")
     private @Nullable Output<String> taskType;
 
     /**
-     * @return The task type.
-     * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-     * - **IMAGE_SCAN**: Image scan.
-     * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+     * @return The task type. Supported values:
+     * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+     * - `IMAGE_SCAN`: Image scan.
+     * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
      * 
      */
     public Optional<Output<String>> taskType() {
@@ -254,7 +248,7 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param intervalPeriod Interval period.
+         * @param intervalPeriod The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
          * 
          * @return builder
          * 
@@ -265,7 +259,7 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param intervalPeriod Interval period.
+         * @param intervalPeriod The interval between consecutive scan cycles. The unit is determined by `periodUnit` (`day` or `hour`).
          * 
          * @return builder
          * 
@@ -381,9 +375,6 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param taskName The task name.
-         * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-         * - **IMAGE_SCAN**: Image scan.
-         * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
          * 
          * @return builder
          * 
@@ -395,9 +386,6 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param taskName The task name.
-         * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-         * - **IMAGE_SCAN**: Image scan.
-         * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
          * 
          * @return builder
          * 
@@ -407,10 +395,10 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskType The task type.
-         * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-         * - **IMAGE_SCAN**: Image scan.
-         * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+         * @param taskType The task type. Supported values:
+         * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+         * - `IMAGE_SCAN`: Image scan.
+         * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
          * 
          * @return builder
          * 
@@ -421,10 +409,10 @@ public final class CycleTaskState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param taskType The task type.
-         * - **VIRUS_VUL_SCHEDULE_SCAN**: scans for viruses.
-         * - **IMAGE_SCAN**: Image scan.
-         * - **EMG_VUL_SCHEDULE_SCAN**: Emergency vulnerability scanning.
+         * @param taskType The task type. Supported values:
+         * - `VIRUS_VUL_SCHEDULE_SCAN`: Scans for viruses.
+         * - `IMAGE_SCAN`: Image scan.
+         * - `EMG_VUL_SCHEDULE_SCAN`: Emergency vulnerability scanning.
          * 
          * @return builder
          * 

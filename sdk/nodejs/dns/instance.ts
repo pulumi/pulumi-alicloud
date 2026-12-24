@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * > **DEPRECATED:** This resource has been renamed to alicloud.dns.AlidnsInstance from version 1.95.0.
  *
- * > **NOTE:** Available in v1.80.0+.
+ * > **NOTE:** Available since v1.80.0.
  *
  * ## Example Usage
  *
@@ -86,6 +86,9 @@ export class Instance extends pulumi.CustomResource {
      * Number of domain names bound.
      */
     declare public readonly domainNumbers: pulumi.Output<string>;
+    /**
+     * The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     */
     declare public readonly paymentType: pulumi.Output<string | undefined>;
     /**
      * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
@@ -104,7 +107,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly versionCode: pulumi.Output<string>;
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      */
     declare public /*out*/ readonly versionName: pulumi.Output<string>;
 
@@ -166,6 +169,9 @@ export interface InstanceState {
      * Number of domain names bound.
      */
     domainNumbers?: pulumi.Input<string | undefined>;
+    /**
+     * The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     */
     paymentType?: pulumi.Input<string | undefined>;
     /**
      * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
@@ -184,7 +190,7 @@ export interface InstanceState {
      */
     versionCode?: pulumi.Input<string | undefined>;
     /**
-     * Paid package version name.
+     * (String) Paid package version name.
      */
     versionName?: pulumi.Input<string | undefined>;
 }
@@ -201,6 +207,9 @@ export interface InstanceArgs {
      * Number of domain names bound.
      */
     domainNumbers: pulumi.Input<string>;
+    /**
+     * The billing method of the DNS instance. Valid values: `Subscription`. Default value: `Subscription`.
+     */
     paymentType?: pulumi.Input<string | undefined>;
     /**
      * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.

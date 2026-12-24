@@ -11,74 +11,74 @@ import java.util.Objects;
 @CustomType
 public final class GetResourceDirectoriesDirectory {
     /**
-     * @return The ID of resource directory.
+     * @return (String) The ID of resource directory.
      * 
      */
     private String id;
     /**
-     * @return The ID of the master account.
+     * @return (String) The ID of the master account.
      * 
      */
     private String masterAccountId;
     /**
-     * @return The name of the master account.
+     * @return (String) The name of the master account.
      * 
      */
     private String masterAccountName;
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     private String resourceDirectoryId;
     /**
-     * @return The ID of the root folder.
+     * @return (String) The ID of the root folder.
      * 
      */
     private String rootFolderId;
     /**
-     * @return (Available in 1.120.0+.) The status of the control policy.
+     * @return (String, Available in 1.120.0+.) The status of the control policy.
      * 
      */
     private String status;
 
     private GetResourceDirectoriesDirectory() {}
     /**
-     * @return The ID of resource directory.
+     * @return (String) The ID of resource directory.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the master account.
+     * @return (String) The ID of the master account.
      * 
      */
     public String masterAccountId() {
         return this.masterAccountId;
     }
     /**
-     * @return The name of the master account.
+     * @return (String) The name of the master account.
      * 
      */
     public String masterAccountName() {
         return this.masterAccountName;
     }
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     public String resourceDirectoryId() {
         return this.resourceDirectoryId;
     }
     /**
-     * @return The ID of the root folder.
+     * @return (String) The ID of the root folder.
      * 
      */
     public String rootFolderId() {
         return this.rootFolderId;
     }
     /**
-     * @return (Available in 1.120.0+.) The status of the control policy.
+     * @return (String, Available in 1.120.0+.) The status of the control policy.
      * 
      */
     public String status() {

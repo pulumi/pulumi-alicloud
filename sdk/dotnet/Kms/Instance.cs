@@ -326,13 +326,13 @@ namespace Pulumi.AliCloud.Kms
         public Output<ImmutableArray<Outputs.InstanceBindVpc>> BindVpcs { get; private set; } = null!;
 
         /// <summary>
-        /// KMS instance certificate chain in PEM format.
+        /// (String) KMS instance certificate chain in PEM format.
         /// </summary>
         [Output("caCertificateChainPem")]
         public Output<string> CaCertificateChainPem { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -344,13 +344,13 @@ namespace Pulumi.AliCloud.Kms
         public Output<bool?> DeletionProtection { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.233.1) Instance expiration time.
+        /// (String, Available since v1.233.1) Instance expiration time.
         /// </summary>
         [Output("endDate")]
         public Output<string> EndDate { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to force deletion even without backup.
+        /// Whether to force deletion even without backup. Valid values: `True`, `False`.
         /// 
         /// &gt; **NOTE:** This parameter only takes effect when deletion is triggered.
         /// </summary>
@@ -364,19 +364,19 @@ namespace Pulumi.AliCloud.Kms
         public Output<string> InstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// Maximum number of stored keys. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// Maximum number of stored keys. Valid values: `100` to `100000`. A subscription instance includes `1000` keys by default. Software key management instances expand the quota in increments of `10` keys on the International site and `100` keys on the China site, up to `100000` keys on both sites; hardware key management instances do not support key quota expansion. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Output("keyNum")]
         public Output<int?> KeyNum { get; private set; } = null!;
 
         /// <summary>
-        /// Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+        /// Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances. Valid values: `0`, `1`.
         /// </summary>
         [Output("log")]
         public Output<string> Log { get; private set; } = null!;
 
         /// <summary>
-        /// Instance log capacity. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+        /// Instance log capacity. Unit: GB. Valid values: `0`, or `1000` to `500000` in increments of `1000`. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
         /// </summary>
         [Output("logStorage")]
         public Output<int> LogStorage { get; private set; } = null!;
@@ -384,50 +384,59 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The billing method. Valid values:
         /// 
-        /// - Subscription: the subscription billing method.
-        /// - PayAsYouGo: the pay-as-you-go billing method.
+        /// - `Subscription`: the subscription billing method.
+        /// - `PayAsYouGo`: the pay-as-you-go billing method.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// The subscription duration. Unit: month. The value must be an integral multiple of 12.
+        /// The subscription duration. Unit: month. The value must be an integral multiple of 12. Default Value: `1`.
         /// 
         /// &gt; **NOTE:**   This parameter is required if you create a subscription instance.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
+        /// 
+        /// &gt; **NOTE:** An imported instance records no `Period` in the state. The provider never submits the duration outside creation, so the default value showing up against the empty imported state is not reported as a change. The suppression applies only to an instance that already exists; it never applies while the instance is being created, which keeps the duration in the create request.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// KMS Instance commodity type (software/hardware)
+        /// KMS Instance commodity type. Valid values:
         /// </summary>
         [Output("productVersion")]
         public Output<string> ProductVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The auto-renewal period. Unit: month.
+        /// The auto-renewal period, in months. Valid values: `0` to `36`.
         /// 
         /// &gt; **NOTE:**   This parameter is required if the `RenewalStatus` parameter is set to `AutoRenewal`.
+        /// 
+        /// &gt; **NOTE:** While `RenewStatus` is `ManualRenewal` the backend reports the period as `0`, because a manual-renewal instance acts on no period. The provider suppresses that zero only while the configured value is still the one recorded at the last apply, so an explicit change to `RenewPeriod` keeps showing up as a change and is pushed to the instance. The configured period also acts on the instance once `RenewStatus` switches to `AutoRenewal`.
         /// </summary>
         [Output("renewPeriod")]
         public Output<int?> RenewPeriod { get; private set; } = null!;
 
         /// <summary>
+        /// (Int, Available since v2.8.0) The `RenewPeriod` of the last applied configuration. Read-only bookkeeping: while `RenewStatus` is `ManualRenewal` the backend reports no period, so this record is what tells the provider that a reported `0` is the backend's placeholder rather than the configured value, while an explicit change to `RenewPeriod` stays a real change.
+        /// </summary>
+        [Output("renewPeriodLastApplied")]
+        public Output<int> RenewPeriodLastApplied { get; private set; } = null!;
+
+        /// <summary>
         /// The renewal status of the specified instance. Valid values:
         /// 
-        /// - AutoRenewal: The instance is automatically renewed.
-        /// - ManualRenewal: The instance is manually renewed.
-        /// - NotRenewal: The instance is not renewed.
+        /// - `AutoRenewal`: The instance is automatically renewed.
+        /// - `ManualRenewal`: The instance is manually renewed.
         /// </summary>
         [Output("renewStatus")]
         public Output<string> RenewStatus { get; private set; } = null!;
 
         /// <summary>
         /// Automatic renewal period unit, value:
-        /// - M: Month.
-        /// - Y: Year.
+        /// - `M`: Month.
+        /// - `Y`: Year.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -435,7 +444,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<string?> RenewalPeriodUnit { get; private set; } = null!;
 
         /// <summary>
-        /// Maximum number of Secrets. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// Maximum number of Secrets. Valid values: `0` to `100000`, in increments of `100`. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Output("secretNum")]
         public Output<int?> SecretNum { get; private set; } = null!;
@@ -447,7 +456,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<int?> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// Instance status.
+        /// (String) Instance status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -465,7 +474,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// The number of managed accesses. The maximum number of VPCs that can access this KMS instance. Valid values: `1` to `1000`, in increments of `1`. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Output("vpcNum")]
         public Output<int?> VpcNum { get; private set; } = null!;
@@ -477,16 +486,28 @@ namespace Pulumi.AliCloud.Kms
         public Output<ImmutableArray<string>> VswitchIds { get; private set; } = null!;
 
         /// <summary>
+        /// (List, Available since v2.8.0) The `VswitchIds` of the last applied configuration. Read-only bookkeeping: it lets the provider tell a configured entry that was removed from the configuration apart from the standby entries the backend appends to `VswitchIds` and `ZoneIds`, so removing a configured entry still forces a replacement instead of being silently swallowed.
+        /// </summary>
+        [Output("vswitchIdsLastApplieds")]
+        public Output<ImmutableArray<string>> VswitchIdsLastApplieds { get; private set; } = null!;
+
+        /// <summary>
         /// The IDs of the zones in which the KMS instance is deployed. Each zone must be available for KMS.
         /// 
         /// &gt; **NOTE:** A KMS instance is always deployed across two zones, so `ZoneIds` must list both of them. Two combinations are supported, written here as the number of `VswitchIds` to the number of `ZoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch's own zone.
         /// 
-        /// &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `ZoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+        /// &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
         /// 
         /// &gt; **NOTE:** Since v1.290.0 `VswitchIds` and `ZoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
         /// </summary>
         [Output("zoneIds")]
         public Output<ImmutableArray<string>> ZoneIds { get; private set; } = null!;
+
+        /// <summary>
+        /// (List, Available since v2.8.0) The `ZoneIds` of the last applied configuration. Read-only bookkeeping for `ZoneIds`, same purpose as `VswitchIdsLastApplied`.
+        /// </summary>
+        [Output("zoneIdsLastApplieds")]
+        public Output<ImmutableArray<string>> ZoneIdsLastApplieds { get; private set; } = null!;
 
 
         /// <summary>
@@ -553,7 +574,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// Whether to force deletion even without backup.
+        /// Whether to force deletion even without backup. Valid values: `True`, `False`.
         /// 
         /// &gt; **NOTE:** This parameter only takes effect when deletion is triggered.
         /// </summary>
@@ -567,19 +588,19 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// Maximum number of stored keys. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// Maximum number of stored keys. Valid values: `100` to `100000`. A subscription instance includes `1000` keys by default. Software key management instances expand the quota in increments of `10` keys on the International site and `100` keys on the China site, up to `100000` keys on both sites; hardware key management instances do not support key quota expansion. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Input("keyNum")]
         public Input<int>? KeyNum { get; set; }
 
         /// <summary>
-        /// Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+        /// Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances. Valid values: `0`, `1`.
         /// </summary>
         [Input("log")]
         public Input<string>? Log { get; set; }
 
         /// <summary>
-        /// Instance log capacity. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+        /// Instance log capacity. Unit: GB. Valid values: `0`, or `1000` to `500000` in increments of `1000`. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
         /// </summary>
         [Input("logStorage")]
         public Input<int>? LogStorage { get; set; }
@@ -587,32 +608,36 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The billing method. Valid values:
         /// 
-        /// - Subscription: the subscription billing method.
-        /// - PayAsYouGo: the pay-as-you-go billing method.
+        /// - `Subscription`: the subscription billing method.
+        /// - `PayAsYouGo`: the pay-as-you-go billing method.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The subscription duration. Unit: month. The value must be an integral multiple of 12.
+        /// The subscription duration. Unit: month. The value must be an integral multiple of 12. Default Value: `1`.
         /// 
         /// &gt; **NOTE:**   This parameter is required if you create a subscription instance.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
+        /// 
+        /// &gt; **NOTE:** An imported instance records no `Period` in the state. The provider never submits the duration outside creation, so the default value showing up against the empty imported state is not reported as a change. The suppression applies only to an instance that already exists; it never applies while the instance is being created, which keeps the duration in the create request.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// KMS Instance commodity type (software/hardware)
+        /// KMS Instance commodity type. Valid values:
         /// </summary>
         [Input("productVersion")]
         public Input<string>? ProductVersion { get; set; }
 
         /// <summary>
-        /// The auto-renewal period. Unit: month.
+        /// The auto-renewal period, in months. Valid values: `0` to `36`.
         /// 
         /// &gt; **NOTE:**   This parameter is required if the `RenewalStatus` parameter is set to `AutoRenewal`.
+        /// 
+        /// &gt; **NOTE:** While `RenewStatus` is `ManualRenewal` the backend reports the period as `0`, because a manual-renewal instance acts on no period. The provider suppresses that zero only while the configured value is still the one recorded at the last apply, so an explicit change to `RenewPeriod` keeps showing up as a change and is pushed to the instance. The configured period also acts on the instance once `RenewStatus` switches to `AutoRenewal`.
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
@@ -620,17 +645,16 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The renewal status of the specified instance. Valid values:
         /// 
-        /// - AutoRenewal: The instance is automatically renewed.
-        /// - ManualRenewal: The instance is manually renewed.
-        /// - NotRenewal: The instance is not renewed.
+        /// - `AutoRenewal`: The instance is automatically renewed.
+        /// - `ManualRenewal`: The instance is manually renewed.
         /// </summary>
         [Input("renewStatus")]
         public Input<string>? RenewStatus { get; set; }
 
         /// <summary>
         /// Automatic renewal period unit, value:
-        /// - M: Month.
-        /// - Y: Year.
+        /// - `M`: Month.
+        /// - `Y`: Year.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -638,7 +662,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? RenewalPeriodUnit { get; set; }
 
         /// <summary>
-        /// Maximum number of Secrets. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// Maximum number of Secrets. Valid values: `0` to `100000`, in increments of `100`. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Input("secretNum")]
         public Input<int>? SecretNum { get; set; }
@@ -668,7 +692,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<string> VpcId { get; set; } = null!;
 
         /// <summary>
-        /// The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// The number of managed accesses. The maximum number of VPCs that can access this KMS instance. Valid values: `1` to `1000`, in increments of `1`. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Input("vpcNum")]
         public Input<int>? VpcNum { get; set; }
@@ -693,7 +717,7 @@ namespace Pulumi.AliCloud.Kms
         /// 
         /// &gt; **NOTE:** A KMS instance is always deployed across two zones, so `ZoneIds` must list both of them. Two combinations are supported, written here as the number of `VswitchIds` to the number of `ZoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch's own zone.
         /// 
-        /// &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `ZoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+        /// &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
         /// 
         /// &gt; **NOTE:** Since v1.290.0 `VswitchIds` and `ZoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
         /// </summary>
@@ -724,13 +748,13 @@ namespace Pulumi.AliCloud.Kms
         }
 
         /// <summary>
-        /// KMS instance certificate chain in PEM format.
+        /// (String) KMS instance certificate chain in PEM format.
         /// </summary>
         [Input("caCertificateChainPem")]
         public Input<string>? CaCertificateChainPem { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -742,13 +766,13 @@ namespace Pulumi.AliCloud.Kms
         public Input<bool>? DeletionProtection { get; set; }
 
         /// <summary>
-        /// (Available since v1.233.1) Instance expiration time.
+        /// (String, Available since v1.233.1) Instance expiration time.
         /// </summary>
         [Input("endDate")]
         public Input<string>? EndDate { get; set; }
 
         /// <summary>
-        /// Whether to force deletion even without backup.
+        /// Whether to force deletion even without backup. Valid values: `True`, `False`.
         /// 
         /// &gt; **NOTE:** This parameter only takes effect when deletion is triggered.
         /// </summary>
@@ -762,19 +786,19 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? InstanceName { get; set; }
 
         /// <summary>
-        /// Maximum number of stored keys. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// Maximum number of stored keys. Valid values: `100` to `100000`. A subscription instance includes `1000` keys by default. Software key management instances expand the quota in increments of `10` keys on the International site and `100` keys on the China site, up to `100000` keys on both sites; hardware key management instances do not support key quota expansion. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Input("keyNum")]
         public Input<int>? KeyNum { get; set; }
 
         /// <summary>
-        /// Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+        /// Instance Audit Log Switch. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances. Valid values: `0`, `1`.
         /// </summary>
         [Input("log")]
         public Input<string>? Log { get; set; }
 
         /// <summary>
-        /// Instance log capacity. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
+        /// Instance log capacity. Unit: GB. Valid values: `0`, or `1000` to `500000` in increments of `1000`. This attribute was limited to Subscription (prepaid) payment type before v1.264.0. As of v1.264.0, it is also supported for PayAsYouGo (postpaid) instances.
         /// </summary>
         [Input("logStorage")]
         public Input<int>? LogStorage { get; set; }
@@ -782,50 +806,59 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// The billing method. Valid values:
         /// 
-        /// - Subscription: the subscription billing method.
-        /// - PayAsYouGo: the pay-as-you-go billing method.
+        /// - `Subscription`: the subscription billing method.
+        /// - `PayAsYouGo`: the pay-as-you-go billing method.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// The subscription duration. Unit: month. The value must be an integral multiple of 12.
+        /// The subscription duration. Unit: month. The value must be an integral multiple of 12. Default Value: `1`.
         /// 
         /// &gt; **NOTE:**   This parameter is required if you create a subscription instance.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource creation, update. If modified in isolation without other property changes, Terraform will not trigger any action.
+        /// 
+        /// &gt; **NOTE:** An imported instance records no `Period` in the state. The provider never submits the duration outside creation, so the default value showing up against the empty imported state is not reported as a change. The suppression applies only to an instance that already exists; it never applies while the instance is being created, which keeps the duration in the create request.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// KMS Instance commodity type (software/hardware)
+        /// KMS Instance commodity type. Valid values:
         /// </summary>
         [Input("productVersion")]
         public Input<string>? ProductVersion { get; set; }
 
         /// <summary>
-        /// The auto-renewal period. Unit: month.
+        /// The auto-renewal period, in months. Valid values: `0` to `36`.
         /// 
         /// &gt; **NOTE:**   This parameter is required if the `RenewalStatus` parameter is set to `AutoRenewal`.
+        /// 
+        /// &gt; **NOTE:** While `RenewStatus` is `ManualRenewal` the backend reports the period as `0`, because a manual-renewal instance acts on no period. The provider suppresses that zero only while the configured value is still the one recorded at the last apply, so an explicit change to `RenewPeriod` keeps showing up as a change and is pushed to the instance. The configured period also acts on the instance once `RenewStatus` switches to `AutoRenewal`.
         /// </summary>
         [Input("renewPeriod")]
         public Input<int>? RenewPeriod { get; set; }
 
         /// <summary>
+        /// (Int, Available since v2.8.0) The `RenewPeriod` of the last applied configuration. Read-only bookkeeping: while `RenewStatus` is `ManualRenewal` the backend reports no period, so this record is what tells the provider that a reported `0` is the backend's placeholder rather than the configured value, while an explicit change to `RenewPeriod` stays a real change.
+        /// </summary>
+        [Input("renewPeriodLastApplied")]
+        public Input<int>? RenewPeriodLastApplied { get; set; }
+
+        /// <summary>
         /// The renewal status of the specified instance. Valid values:
         /// 
-        /// - AutoRenewal: The instance is automatically renewed.
-        /// - ManualRenewal: The instance is manually renewed.
-        /// - NotRenewal: The instance is not renewed.
+        /// - `AutoRenewal`: The instance is automatically renewed.
+        /// - `ManualRenewal`: The instance is manually renewed.
         /// </summary>
         [Input("renewStatus")]
         public Input<string>? RenewStatus { get; set; }
 
         /// <summary>
         /// Automatic renewal period unit, value:
-        /// - M: Month.
-        /// - Y: Year.
+        /// - `M`: Month.
+        /// - `Y`: Year.
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
         /// </summary>
@@ -833,7 +866,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? RenewalPeriodUnit { get; set; }
 
         /// <summary>
-        /// Maximum number of Secrets. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// Maximum number of Secrets. Valid values: `0` to `100000`, in increments of `100`. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Input("secretNum")]
         public Input<int>? SecretNum { get; set; }
@@ -845,7 +878,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<int>? Spec { get; set; }
 
         /// <summary>
-        /// Instance status.
+        /// (String) Instance status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -869,7 +902,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The number of managed accesses. The maximum number of VPCs that can access this KMS instance. The attribute is valid when the attribute `PaymentType` is `Subscription`.
+        /// The number of managed accesses. The maximum number of VPCs that can access this KMS instance. Valid values: `1` to `1000`, in increments of `1`. The attribute is valid when the attribute `PaymentType` is `Subscription`.
         /// </summary>
         [Input("vpcNum")]
         public Input<int>? VpcNum { get; set; }
@@ -886,6 +919,18 @@ namespace Pulumi.AliCloud.Kms
             set => _vswitchIds = value;
         }
 
+        [Input("vswitchIdsLastApplieds")]
+        private InputList<string>? _vswitchIdsLastApplieds;
+
+        /// <summary>
+        /// (List, Available since v2.8.0) The `VswitchIds` of the last applied configuration. Read-only bookkeeping: it lets the provider tell a configured entry that was removed from the configuration apart from the standby entries the backend appends to `VswitchIds` and `ZoneIds`, so removing a configured entry still forces a replacement instead of being silently swallowed.
+        /// </summary>
+        public InputList<string> VswitchIdsLastApplieds
+        {
+            get => _vswitchIdsLastApplieds ?? (_vswitchIdsLastApplieds = new InputList<string>());
+            set => _vswitchIdsLastApplieds = value;
+        }
+
         [Input("zoneIds")]
         private InputList<string>? _zoneIds;
 
@@ -894,7 +939,7 @@ namespace Pulumi.AliCloud.Kms
         /// 
         /// &gt; **NOTE:** A KMS instance is always deployed across two zones, so `ZoneIds` must list both of them. Two combinations are supported, written here as the number of `VswitchIds` to the number of `ZoneIds`: `1:2` and `2:2`. With `2:2` the two lists are paired by position - the first zone hosts the first vSwitch, the second zone hosts the second vSwitch - so order them consistently. With a single vSwitch the order carries no meaning, because the API derives that vSwitch's own zone.
         /// 
-        /// &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. Since `ZoneIds` is `ForceNew`, every subsequent plan then proposes to destroy and recreate the instance, and each new instance is completed the same way. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed.
+        /// &gt; **NOTE:** Do not declare a single zone. The API accepts it and picks the second zone itself, so the created instance spans two zones while the configuration lists one. A difference in the number of zones is a real difference, not an ordering one, so it is not suppressed. Starting from v2.8.0, a normal `pulumi up` records the applied configuration in the `*_last_applied` attributes: on state written by this version the backend-picked second zone is treated as a standby entry, so subsequent plans of an unchanged configuration converge to no change. On legacy state without these records, or right after `pulumi import`, the first plan still proposes to destroy and recreate the instance (see the note under Attributes Reference); one real apply then records the configuration, and subsequent plans of an unchanged configuration converge.
         /// 
         /// &gt; **NOTE:** Since v1.290.0 `VswitchIds` and `ZoneIds` are ordered lists instead of sets. Previously the provider reordered each list independently before submitting it, which could pair a vSwitch with a zone it does not belong to. The change applies to instances created from v1.290.0 on. Existing instances are not replaced by the upgrade and keep the pairing they were created with: the API does not report the order back, so a difference in order alone never produces a diff, and reordering either list in the configuration of an existing instance has no effect. Re-pairing an existing instance means recreating it, with `pulumi up -replace`.
         /// </summary>
@@ -902,6 +947,18 @@ namespace Pulumi.AliCloud.Kms
         {
             get => _zoneIds ?? (_zoneIds = new InputList<string>());
             set => _zoneIds = value;
+        }
+
+        [Input("zoneIdsLastApplieds")]
+        private InputList<string>? _zoneIdsLastApplieds;
+
+        /// <summary>
+        /// (List, Available since v2.8.0) The `ZoneIds` of the last applied configuration. Read-only bookkeeping for `ZoneIds`, same purpose as `VswitchIdsLastApplied`.
+        /// </summary>
+        public InputList<string> ZoneIdsLastApplieds
+        {
+            get => _zoneIdsLastApplieds ?? (_zoneIdsLastApplieds = new InputList<string>());
+            set => _zoneIdsLastApplieds = value;
         }
 
         public InstanceState()

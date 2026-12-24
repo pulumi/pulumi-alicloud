@@ -93,14 +93,14 @@ class Sync(pulumi.CustomResource):
         from typing import Any
         import pulumi_alicloud as alicloud
 
-        root = alicloud.sslcertificatesservice.PcaCertificate("root",
+        root = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("root",
             organization="a",
             years=1,
             locality="a",
             organization_unit="a",
             state="a",
             common_name="cbc.certqa.cn")
-        sub = alicloud.sslcertificatesservice.PcaCertificate("sub",
+        sub = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("sub",
             parent_identifier=root.id,
             organization="a",
             years=1,
@@ -165,14 +165,14 @@ class Sync(pulumi.CustomResource):
         from typing import Any
         import pulumi_alicloud as alicloud
 
-        root = alicloud.sslcertificatesservice.PcaCertificate("root",
+        root = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("root",
             organization="a",
             years=1,
             locality="a",
             organization_unit="a",
             state="a",
             common_name="cbc.certqa.cn")
-        sub = alicloud.sslcertificatesservice.PcaCertificate("sub",
+        sub = alicloud.sslcertificatesservicepcacertificate.SslCertificatesServicePcaCertificate("sub",
             parent_identifier=root.id,
             organization="a",
             years=1,

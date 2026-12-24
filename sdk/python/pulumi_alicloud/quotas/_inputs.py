@@ -41,13 +41,23 @@ __all__ = [
 
 class ApplicationInfoDimensionArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+    """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+    """
 
 @pulumi.input_type
 class ApplicationInfoDimensionArgs:
     def __init__(__self__, *,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        :param pulumi.Input[_builtins.str] value: The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -56,6 +66,9 @@ class ApplicationInfoDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The key of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        """
         return pulumi.get(self, "key")
 
     @key.setter
@@ -65,6 +78,9 @@ class ApplicationInfoDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value of the dimension. You must configure `dimensions.N.key` and `dimensions.N.value` at the same time. The value range of N varies based on the number of dimensions that are supported by the related Alibaba Cloud service. You can call the [ListProductQuotaDimensions](https://next.api.aliyun.com/document/quotas/2020-05-10/ListProductQuotaDimensions) operation to query the dimensions that are supported by an Alibaba Cloud service. The number of elements in the returned array is N.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -75,11 +91,11 @@ class ApplicationInfoDimensionArgs:
 class QuotaAlarmQuotaDimensionArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Key of quota_dimensions.
+    The Key of `quota_dimensions`.
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Value of quota_dimensions.
+    The Value of `quota_dimensions`.
     """
 
 @pulumi.input_type
@@ -88,8 +104,8 @@ class QuotaAlarmQuotaDimensionArgs:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] key: The Key of quota_dimensions.
-        :param pulumi.Input[_builtins.str] value: The Value of quota_dimensions.
+        :param pulumi.Input[_builtins.str] key: The Key of `quota_dimensions`.
+        :param pulumi.Input[_builtins.str] value: The Value of `quota_dimensions`.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -100,7 +116,7 @@ class QuotaAlarmQuotaDimensionArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Key of quota_dimensions.
+        The Key of `quota_dimensions`.
         """
         return pulumi.get(self, "key")
 
@@ -112,7 +128,7 @@ class QuotaAlarmQuotaDimensionArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Value of quota_dimensions.
+        The Value of `quota_dimensions`.
         """
         return pulumi.get(self, "value")
 
@@ -222,19 +238,19 @@ class TemplateApplicationsDimensionArgs:
 class TemplateApplicationsQuotaApplicationDetailArgsDict(TypedDict):
     aliyun_uid: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Alibaba Cloud account (primary account).
+    (String) Alibaba Cloud account (primary account).
     """
     application_id: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The ID of the quota promotion request.
+    (String) The ID of the quota promotion request.
     """
     approve_value: NotRequired[pulumi.Input[Optional[_builtins.float]]]
     """
-    The approved quota value of the quota increase request.
+    (Float) The approved quota value of the quota increase request.
     """
     audit_reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Approval comments on quota increase applications.
+    (String) Approval comments on quota increase applications.
     """
     dimensions: NotRequired[pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]]
     """
@@ -248,38 +264,37 @@ class TemplateApplicationsQuotaApplicationDetailArgsDict(TypedDict):
     """
     notice_type: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    Whether to send notification of quota application result. Value:
-    - 0 (default): No.
-    - 3: Yes.
+    Whether to send notification of the quota application result. Supported values:
     """
-    period: NotRequired[pulumi.Input[Optional['TemplateApplicationsQuotaApplicationDetailPeriodArgsDict']]]
+    periods: NotRequired[pulumi.Input[Optional[Sequence[pulumi.Input['TemplateApplicationsQuotaApplicationDetailPeriodArgsDict']]]]]
     """
-    Quota calculation period.
+    Quota calculation period. See `period` below.
     """
     quota_arn: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Quota ARN.
+    (String) Quota ARN.
     """
     quota_description: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The quota description.
+    (String) The quota description.
     """
     quota_name: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The quota name.
+    (String) The quota name.
     """
     quota_unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Quota unit.
+    (String) Quota unit.
     """
     reason: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
     Reason for quota application.
+
     > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
     """
     status: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The approval status of the quota promotion application. Value:
+    (String) The approval status of the quota promotion application. Value:
     - Disagree: reject.
     - Approve: approved.
     - Process: under review.
@@ -296,7 +311,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
                  dimensions: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  env_language: pulumi.Input[Optional[_builtins.str]] = None,
                  notice_type: pulumi.Input[Optional[_builtins.int]] = None,
-                 period: pulumi.Input[Optional['TemplateApplicationsQuotaApplicationDetailPeriodArgs']] = None,
+                 periods: pulumi.Input[Optional[Sequence[pulumi.Input['TemplateApplicationsQuotaApplicationDetailPeriodArgs']]]] = None,
                  quota_arn: pulumi.Input[Optional[_builtins.str]] = None,
                  quota_description: pulumi.Input[Optional[_builtins.str]] = None,
                  quota_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -304,25 +319,24 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
                  reason: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] aliyun_uid: Alibaba Cloud account (primary account).
-        :param pulumi.Input[_builtins.str] application_id: The ID of the quota promotion request.
-        :param pulumi.Input[_builtins.float] approve_value: The approved quota value of the quota increase request.
-        :param pulumi.Input[_builtins.str] audit_reason: Approval comments on quota increase applications.
+        :param pulumi.Input[_builtins.str] aliyun_uid: (String) Alibaba Cloud account (primary account).
+        :param pulumi.Input[_builtins.str] application_id: (String) The ID of the quota promotion request.
+        :param pulumi.Input[_builtins.float] approve_value: (Float) The approved quota value of the quota increase request.
+        :param pulumi.Input[_builtins.str] audit_reason: (String) Approval comments on quota increase applications.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] dimensions: Quota dimension. See `dimensions` below.
         :param pulumi.Input[_builtins.str] env_language: The language of the quota application result notification. Value:
                - zh (default): Chinese.
                - en: English.
-        :param pulumi.Input[_builtins.int] notice_type: Whether to send notification of quota application result. Value:
-               - 0 (default): No.
-               - 3: Yes.
-        :param pulumi.Input['TemplateApplicationsQuotaApplicationDetailPeriodArgs'] period: Quota calculation period.
-        :param pulumi.Input[_builtins.str] quota_arn: Quota ARN.
-        :param pulumi.Input[_builtins.str] quota_description: The quota description.
-        :param pulumi.Input[_builtins.str] quota_name: The quota name.
-        :param pulumi.Input[_builtins.str] quota_unit: Quota unit.
+        :param pulumi.Input[_builtins.int] notice_type: Whether to send notification of the quota application result. Supported values:
+        :param pulumi.Input[Sequence[pulumi.Input['TemplateApplicationsQuotaApplicationDetailPeriodArgs']]] periods: Quota calculation period. See `period` below.
+        :param pulumi.Input[_builtins.str] quota_arn: (String) Quota ARN.
+        :param pulumi.Input[_builtins.str] quota_description: (String) The quota description.
+        :param pulumi.Input[_builtins.str] quota_name: (String) The quota name.
+        :param pulumi.Input[_builtins.str] quota_unit: (String) Quota unit.
         :param pulumi.Input[_builtins.str] reason: Reason for quota application.
+               
                > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
-        :param pulumi.Input[_builtins.str] status: The approval status of the quota promotion application. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The approval status of the quota promotion application. Value:
                - Disagree: reject.
                - Approve: approved.
                - Process: under review.
@@ -342,8 +356,8 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
             pulumi.set(__self__, "env_language", env_language)
         if notice_type is not None:
             pulumi.set(__self__, "notice_type", notice_type)
-        if period is not None:
-            pulumi.set(__self__, "period", period)
+        if periods is not None:
+            pulumi.set(__self__, "periods", periods)
         if quota_arn is not None:
             pulumi.set(__self__, "quota_arn", quota_arn)
         if quota_description is not None:
@@ -361,7 +375,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="aliyunUid")
     def aliyun_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Alibaba Cloud account (primary account).
+        (String) Alibaba Cloud account (primary account).
         """
         return pulumi.get(self, "aliyun_uid")
 
@@ -373,7 +387,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="applicationId")
     def application_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the quota promotion request.
+        (String) The ID of the quota promotion request.
         """
         return pulumi.get(self, "application_id")
 
@@ -385,7 +399,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="approveValue")
     def approve_value(self) -> pulumi.Input[Optional[_builtins.float]]:
         """
-        The approved quota value of the quota increase request.
+        (Float) The approved quota value of the quota increase request.
         """
         return pulumi.get(self, "approve_value")
 
@@ -397,7 +411,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="auditReason")
     def audit_reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Approval comments on quota increase applications.
+        (String) Approval comments on quota increase applications.
         """
         return pulumi.get(self, "audit_reason")
 
@@ -435,9 +449,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="noticeType")
     def notice_type(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Whether to send notification of quota application result. Value:
-        - 0 (default): No.
-        - 3: Yes.
+        Whether to send notification of the quota application result. Supported values:
         """
         return pulumi.get(self, "notice_type")
 
@@ -447,21 +459,21 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
 
     @_builtins.property
     @pulumi.getter
-    def period(self) -> pulumi.Input[Optional['TemplateApplicationsQuotaApplicationDetailPeriodArgs']]:
+    def periods(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['TemplateApplicationsQuotaApplicationDetailPeriodArgs']]]]:
         """
-        Quota calculation period.
+        Quota calculation period. See `period` below.
         """
-        return pulumi.get(self, "period")
+        return pulumi.get(self, "periods")
 
-    @period.setter
-    def period(self, value: pulumi.Input[Optional['TemplateApplicationsQuotaApplicationDetailPeriodArgs']]):
-        pulumi.set(self, "period", value)
+    @periods.setter
+    def periods(self, value: pulumi.Input[Optional[Sequence[pulumi.Input['TemplateApplicationsQuotaApplicationDetailPeriodArgs']]]]):
+        pulumi.set(self, "periods", value)
 
     @_builtins.property
     @pulumi.getter(name="quotaArn")
     def quota_arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Quota ARN.
+        (String) Quota ARN.
         """
         return pulumi.get(self, "quota_arn")
 
@@ -473,7 +485,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="quotaDescription")
     def quota_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The quota description.
+        (String) The quota description.
         """
         return pulumi.get(self, "quota_description")
 
@@ -485,7 +497,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="quotaName")
     def quota_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The quota name.
+        (String) The quota name.
         """
         return pulumi.get(self, "quota_name")
 
@@ -497,7 +509,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter(name="quotaUnit")
     def quota_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Quota unit.
+        (String) Quota unit.
         """
         return pulumi.get(self, "quota_unit")
 
@@ -510,6 +522,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     def reason(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         Reason for quota application.
+
         > **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
         """
         return pulumi.get(self, "reason")
@@ -522,7 +535,7 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The approval status of the quota promotion application. Value:
+        (String) The approval status of the quota promotion application. Value:
         - Disagree: reject.
         - Approve: approved.
         - Process: under review.
@@ -538,11 +551,11 @@ class TemplateApplicationsQuotaApplicationDetailArgs:
 class TemplateApplicationsQuotaApplicationDetailPeriodArgsDict(TypedDict):
     period_unit: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    Quota calculation cycle unit.
+    (String) Quota calculation cycle unit.
     """
     period_value: NotRequired[pulumi.Input[Optional[_builtins.int]]]
     """
-    The quota calculation period value.
+    (Int) The quota calculation period value.
     """
 
 @pulumi.input_type
@@ -551,8 +564,8 @@ class TemplateApplicationsQuotaApplicationDetailPeriodArgs:
                  period_unit: pulumi.Input[Optional[_builtins.str]] = None,
                  period_value: pulumi.Input[Optional[_builtins.int]] = None):
         """
-        :param pulumi.Input[_builtins.str] period_unit: Quota calculation cycle unit.
-        :param pulumi.Input[_builtins.int] period_value: The quota calculation period value.
+        :param pulumi.Input[_builtins.str] period_unit: (String) Quota calculation cycle unit.
+        :param pulumi.Input[_builtins.int] period_value: (Int) The quota calculation period value.
         """
         if period_unit is not None:
             pulumi.set(__self__, "period_unit", period_unit)
@@ -563,7 +576,7 @@ class TemplateApplicationsQuotaApplicationDetailPeriodArgs:
     @pulumi.getter(name="periodUnit")
     def period_unit(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Quota calculation cycle unit.
+        (String) Quota calculation cycle unit.
         """
         return pulumi.get(self, "period_unit")
 
@@ -575,7 +588,7 @@ class TemplateApplicationsQuotaApplicationDetailPeriodArgs:
     @pulumi.getter(name="periodValue")
     def period_value(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The quota calculation period value.
+        (Int) The quota calculation period value.
         """
         return pulumi.get(self, "period_value")
 
@@ -587,11 +600,11 @@ class TemplateApplicationsQuotaApplicationDetailPeriodArgs:
 class TemplateQuotaDimensionArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Key of quota_dimensions.
+    The Key of `quota_dimensions`.
     """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
     """
-    The Value of quota_dimensions.
+    The Value of `quota_dimensions`.
     """
 
 @pulumi.input_type
@@ -600,8 +613,8 @@ class TemplateQuotaDimensionArgs:
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
         """
-        :param pulumi.Input[_builtins.str] key: The Key of quota_dimensions.
-        :param pulumi.Input[_builtins.str] value: The Value of quota_dimensions.
+        :param pulumi.Input[_builtins.str] key: The Key of `quota_dimensions`.
+        :param pulumi.Input[_builtins.str] value: The Value of `quota_dimensions`.
         """
         if key is not None:
             pulumi.set(__self__, "key", key)
@@ -612,7 +625,7 @@ class TemplateQuotaDimensionArgs:
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Key of quota_dimensions.
+        The Key of `quota_dimensions`.
         """
         return pulumi.get(self, "key")
 
@@ -624,7 +637,7 @@ class TemplateQuotaDimensionArgs:
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Value of quota_dimensions.
+        The Value of `quota_dimensions`.
         """
         return pulumi.get(self, "value")
 
@@ -635,13 +648,23 @@ class TemplateQuotaDimensionArgs:
 
 class GetApplicationInfosDimensionArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The key of dimensions.
+    """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value of dimensions.
+    """
 
 @pulumi.input_type
 class GetApplicationInfosDimensionArgs:
     def __init__(__self__, *,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of dimensions.
+        :param pulumi.Input[_builtins.str] value: The value of dimensions.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -650,6 +673,9 @@ class GetApplicationInfosDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The key of dimensions.
+        """
         return pulumi.get(self, "key")
 
     @key.setter
@@ -659,6 +685,9 @@ class GetApplicationInfosDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value of dimensions.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -668,13 +697,23 @@ class GetApplicationInfosDimensionArgs:
 
 class GetQuotaAlarmsQuotaDimensionArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The key of `quota_dimensions`.
+    """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value of `quota_dimensions`.
+    """
 
 @pulumi.input_type
 class GetQuotaAlarmsQuotaDimensionArgs:
     def __init__(__self__, *,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of `quota_dimensions`.
+        :param pulumi.Input[_builtins.str] value: The value of `quota_dimensions`.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -683,6 +722,9 @@ class GetQuotaAlarmsQuotaDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The key of `quota_dimensions`.
+        """
         return pulumi.get(self, "key")
 
     @key.setter
@@ -692,6 +734,9 @@ class GetQuotaAlarmsQuotaDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value of `quota_dimensions`.
+        """
         return pulumi.get(self, "value")
 
     @value.setter
@@ -701,13 +746,23 @@ class GetQuotaAlarmsQuotaDimensionArgs:
 
 class GetQuotaApplicationsDimensionArgsDict(TypedDict):
     key: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The key of dimensions.
+    """
     value: NotRequired[pulumi.Input[Optional[_builtins.str]]]
+    """
+    The value of dimensions.
+    """
 
 @pulumi.input_type
 class GetQuotaApplicationsDimensionArgs:
     def __init__(__self__, *,
                  key: pulumi.Input[Optional[_builtins.str]] = None,
                  value: pulumi.Input[Optional[_builtins.str]] = None):
+        """
+        :param pulumi.Input[_builtins.str] key: The key of dimensions.
+        :param pulumi.Input[_builtins.str] value: The value of dimensions.
+        """
         if key is not None:
             pulumi.set(__self__, "key", key)
         if value is not None:
@@ -716,6 +771,9 @@ class GetQuotaApplicationsDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def key(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The key of dimensions.
+        """
         return pulumi.get(self, "key")
 
     @key.setter
@@ -725,6 +783,9 @@ class GetQuotaApplicationsDimensionArgs:
     @_builtins.property
     @pulumi.getter
     def value(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The value of dimensions.
+        """
         return pulumi.get(self, "value")
 
     @value.setter

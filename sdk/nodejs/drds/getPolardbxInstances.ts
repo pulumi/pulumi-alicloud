@@ -56,11 +56,11 @@ export interface GetPolardbxInstancesArgs {
      */
     outputFile?: string;
     /**
-     * Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+     * Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
      */
     pageNumber?: number;
     /**
-     * Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+     * Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
      */
     pageSize?: number;
     /**
@@ -79,7 +79,7 @@ export interface GetPolardbxInstancesArgs {
 export interface GetPolardbxInstancesResult {
     readonly descriptionRegex?: string;
     /**
-     * A list of PolarDB-X instance descriptions.
+     * (List) A list of PolarDB-X instance descriptions.
      */
     readonly descriptions: string[];
     /**
@@ -88,18 +88,18 @@ export interface GetPolardbxInstancesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of PolarDB-X instances. Each element contains the following attributes:
+     * A list of PolarDB-X instances.
      */
     readonly instances: outputs.drds.GetPolardbxInstancesInstance[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The ID of the resource group the instance belongs to.
+     * (String) The ID of the resource group the instance belongs to.
      */
     readonly resourceGroupId?: string;
     /**
-     * Status of the instance.
+     * (String) Status of the instance.
      */
     readonly status?: string;
     /**
@@ -157,11 +157,11 @@ export interface GetPolardbxInstancesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * Number of the returned page. Valid values: 1 to `10000`. Default: `1`.
+     * Number of the returned page. Valid values: `1` to `10000`. Default: `1`.
      */
     pageNumber?: pulumi.Input<number | undefined>;
     /**
-     * Number of entries per page. Valid values: 1 to `1000`. Default: `100`.
+     * Number of entries per page. Valid values: `1` to `1000`. Default: `100`.
      */
     pageSize?: pulumi.Input<number | undefined>;
     /**

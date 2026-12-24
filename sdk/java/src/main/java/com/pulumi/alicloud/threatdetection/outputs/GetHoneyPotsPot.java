@@ -17,12 +17,12 @@ public final class GetHoneyPotsPot {
      */
     private String honeypotId;
     /**
-     * @return The image ID of the honeypot.
+     * @return (String) The image ID of the honeypot.
      * 
      */
     private String honeypotImageId;
     /**
-     * @return Honeypot mirror name.
+     * @return (String) Honeypot mirror name.
      * 
      */
     private String honeypotImageName;
@@ -32,7 +32,7 @@ public final class GetHoneyPotsPot {
      */
     private String honeypotName;
     /**
-     * @return Honeypot ID. The value is the same as `honeypotId`.
+     * @return (String) Honeypot ID. The value is the same as `honeypotId`.
      * 
      */
     private String id;
@@ -42,17 +42,17 @@ public final class GetHoneyPotsPot {
      */
     private String nodeId;
     /**
-     * @return The custom parameter ID of honeypot.
+     * @return (String) The custom parameter ID of honeypot.
      * 
      */
     private String presetId;
     /**
-     * @return Honeypot status.
+     * @return (List) Honeypot status.
      * 
      */
     private List<String> states;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
@@ -66,14 +66,14 @@ public final class GetHoneyPotsPot {
         return this.honeypotId;
     }
     /**
-     * @return The image ID of the honeypot.
+     * @return (String) The image ID of the honeypot.
      * 
      */
     public String honeypotImageId() {
         return this.honeypotImageId;
     }
     /**
-     * @return Honeypot mirror name.
+     * @return (String) Honeypot mirror name.
      * 
      */
     public String honeypotImageName() {
@@ -87,7 +87,7 @@ public final class GetHoneyPotsPot {
         return this.honeypotName;
     }
     /**
-     * @return Honeypot ID. The value is the same as `honeypotId`.
+     * @return (String) Honeypot ID. The value is the same as `honeypotId`.
      * 
      */
     public String id() {
@@ -101,21 +101,21 @@ public final class GetHoneyPotsPot {
         return this.nodeId;
     }
     /**
-     * @return The custom parameter ID of honeypot.
+     * @return (String) The custom parameter ID of honeypot.
      * 
      */
     public String presetId() {
         return this.presetId;
     }
     /**
-     * @return Honeypot status.
+     * @return (List) Honeypot status.
      * 
      */
     public List<String> states() {
         return this.states;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {

@@ -111,45 +111,45 @@ export interface GetIpamIpamPoolsResult {
      */
     readonly id: string;
     /**
-     * A list of Ipam Pool IDs.
+     * (List) A list of Ipam Pool IDs.
      */
     readonly ids: string[];
     /**
-     * The first ID of the resource.
+     * (String) The first ID of the resource.
      */
     readonly ipamPoolId?: string;
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      */
     readonly ipamPoolName?: string;
     /**
-     * Ipam scope id.
+     * (String) Ipam scope id.
      */
     readonly ipamScopeId?: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Ipam Pools.
+     * (List) A list of name of Ipam Pools.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The effective region of the IPAM address pool.
+     * (String) The effective region of the IPAM address pool.
      */
     readonly poolRegionId?: string;
     /**
-     * A list of Ipam Pool Entries. Each element contains the following attributes:
+     * A list of Ipam Pool Entries.
      */
     readonly pools: outputs.vpc.GetIpamIpamPoolsPool[];
     /**
-     * The ID of the resource group.
+     * (String) The ID of the resource group.
      */
     readonly resourceGroupId?: string;
     /**
-     * The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
+     * (String) The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
      */
     readonly sourceIpamPoolId?: string;
     /**
-     * The tag of the resource.
+     * (Map) The tag of the resource.
      */
     readonly tags?: {[key: string]: string};
 }

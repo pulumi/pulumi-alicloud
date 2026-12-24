@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigWafBaseConfigResult
     {
         /// <summary>
-        /// The batch operation on rules.
+        /// (String) The batch operation on rules.
         /// </summary>
         public readonly string RuleBatchOperationConfig;
         /// <summary>

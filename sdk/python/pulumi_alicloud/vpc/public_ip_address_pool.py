@@ -29,7 +29,7 @@ class PublicIpAddressPoolArgs:
         """
         The set of arguments for constructing a PublicIpAddressPool resource.
 
-        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool.
+        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         :param pulumi.Input[_builtins.str] description: Description.
         :param pulumi.Input[_builtins.str] isp: The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`. Default Value: `BGP`.
         :param pulumi.Input[_builtins.str] public_ip_address_pool_name: The name of the VPC Public IP address pool.
@@ -58,7 +58,7 @@ class PublicIpAddressPoolArgs:
     @pulumi.getter(name="bizType")
     def biz_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the VPC Public IP address pool.
+        The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         """
         return pulumi.get(self, "biz_type")
 
@@ -160,21 +160,21 @@ class _PublicIpAddressPoolState:
         """
         Input properties used for looking up and filtering PublicIpAddressPool resources.
 
-        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description.
-        :param pulumi.Input[_builtins.bool] ip_address_remaining: Whether there is a free IP address.
+        :param pulumi.Input[_builtins.bool] ip_address_remaining: (Bool) Whether there is a free IP address.
         :param pulumi.Input[_builtins.str] isp: The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`. Default Value: `BGP`.
-        :param pulumi.Input[_builtins.str] public_ip_address_pool_id: The resource ID in terraform of VPC Public Ip Address Pool.
+        :param pulumi.Input[_builtins.str] public_ip_address_pool_id: (String) The resource ID in terraform of VPC Public Ip Address Pool.
         :param pulumi.Input[_builtins.str] public_ip_address_pool_name: The name of the VPC Public IP address pool.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID of the VPC Public IP address pool.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_protection_types: Security protection level.
                - If the configuration is empty, the default value is DDoS protection (Basic edition).
                - `AntiDDoS_Enhanced` indicates DDoS protection (enhanced version).
-        :param pulumi.Input[_builtins.str] status: The status of the VPC Public IP address pool.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC Public IP address pool.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of PrefixList.
-        :param pulumi.Input[_builtins.int] total_ip_num: The total number of public IP address pools.
-        :param pulumi.Input[_builtins.int] used_ip_num: The number of used IP addresses in the public IP address pool.
+        :param pulumi.Input[_builtins.int] total_ip_num: (Int) The total number of public IP address pools.
+        :param pulumi.Input[_builtins.int] used_ip_num: (Int) The number of used IP addresses in the public IP address pool.
         """
         if biz_type is not None:
             pulumi.set(__self__, "biz_type", biz_type)
@@ -207,7 +207,7 @@ class _PublicIpAddressPoolState:
     @pulumi.getter(name="bizType")
     def biz_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the VPC Public IP address pool.
+        The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         """
         return pulumi.get(self, "biz_type")
 
@@ -219,7 +219,7 @@ class _PublicIpAddressPoolState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -243,7 +243,7 @@ class _PublicIpAddressPoolState:
     @pulumi.getter(name="ipAddressRemaining")
     def ip_address_remaining(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether there is a free IP address.
+        (Bool) Whether there is a free IP address.
         """
         return pulumi.get(self, "ip_address_remaining")
 
@@ -267,7 +267,7 @@ class _PublicIpAddressPoolState:
     @pulumi.getter(name="publicIpAddressPoolId")
     def public_ip_address_pool_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource ID in terraform of VPC Public Ip Address Pool.
+        (String) The resource ID in terraform of VPC Public Ip Address Pool.
         """
         return pulumi.get(self, "public_ip_address_pool_id")
 
@@ -317,7 +317,7 @@ class _PublicIpAddressPoolState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the VPC Public IP address pool.
+        (String) The status of the VPC Public IP address pool.
         """
         return pulumi.get(self, "status")
 
@@ -341,7 +341,7 @@ class _PublicIpAddressPoolState:
     @pulumi.getter(name="totalIpNum")
     def total_ip_num(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The total number of public IP address pools.
+        (Int) The total number of public IP address pools.
         """
         return pulumi.get(self, "total_ip_num")
 
@@ -353,7 +353,7 @@ class _PublicIpAddressPoolState:
     @pulumi.getter(name="usedIpNum")
     def used_ip_num(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The number of used IP addresses in the public IP address pool.
+        (Int) The number of used IP addresses in the public IP address pool.
         """
         return pulumi.get(self, "used_ip_num")
 
@@ -416,7 +416,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool.
+        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         :param pulumi.Input[_builtins.str] description: Description.
         :param pulumi.Input[_builtins.str] isp: The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`. Default Value: `BGP`.
         :param pulumi.Input[_builtins.str] public_ip_address_pool_name: The name of the VPC Public IP address pool.
@@ -544,21 +544,21 @@ class PublicIpAddressPool(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] biz_type: The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[_builtins.str] description: Description.
-        :param pulumi.Input[_builtins.bool] ip_address_remaining: Whether there is a free IP address.
+        :param pulumi.Input[_builtins.bool] ip_address_remaining: (Bool) Whether there is a free IP address.
         :param pulumi.Input[_builtins.str] isp: The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`. Default Value: `BGP`.
-        :param pulumi.Input[_builtins.str] public_ip_address_pool_id: The resource ID in terraform of VPC Public Ip Address Pool.
+        :param pulumi.Input[_builtins.str] public_ip_address_pool_id: (String) The resource ID in terraform of VPC Public Ip Address Pool.
         :param pulumi.Input[_builtins.str] public_ip_address_pool_name: The name of the VPC Public IP address pool.
         :param pulumi.Input[_builtins.str] resource_group_id: The resource group ID of the VPC Public IP address pool.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_protection_types: Security protection level.
                - If the configuration is empty, the default value is DDoS protection (Basic edition).
                - `AntiDDoS_Enhanced` indicates DDoS protection (enhanced version).
-        :param pulumi.Input[_builtins.str] status: The status of the VPC Public IP address pool.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the VPC Public IP address pool.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of PrefixList.
-        :param pulumi.Input[_builtins.int] total_ip_num: The total number of public IP address pools.
-        :param pulumi.Input[_builtins.int] used_ip_num: The number of used IP addresses in the public IP address pool.
+        :param pulumi.Input[_builtins.int] total_ip_num: (Int) The total number of public IP address pools.
+        :param pulumi.Input[_builtins.int] used_ip_num: (Int) The number of used IP addresses in the public IP address pool.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -615,7 +615,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
     @pulumi.getter(name="bizType")
     def biz_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the VPC Public IP address pool.
+        The name of the VPC Public IP address pool. Valid values: `Default`, `CloudBox`.
         """
         return pulumi.get(self, "biz_type")
 
@@ -623,7 +623,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -639,7 +639,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
     @pulumi.getter(name="ipAddressRemaining")
     def ip_address_remaining(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether there is a free IP address.
+        (Bool) Whether there is a free IP address.
         """
         return pulumi.get(self, "ip_address_remaining")
 
@@ -655,7 +655,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
     @pulumi.getter(name="publicIpAddressPoolId")
     def public_ip_address_pool_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The resource ID in terraform of VPC Public Ip Address Pool.
+        (String) The resource ID in terraform of VPC Public Ip Address Pool.
         """
         return pulumi.get(self, "public_ip_address_pool_id")
 
@@ -689,7 +689,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the VPC Public IP address pool.
+        (String) The status of the VPC Public IP address pool.
         """
         return pulumi.get(self, "status")
 
@@ -705,7 +705,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
     @pulumi.getter(name="totalIpNum")
     def total_ip_num(self) -> pulumi.Output[_builtins.int]:
         """
-        The total number of public IP address pools.
+        (Int) The total number of public IP address pools.
         """
         return pulumi.get(self, "total_ip_num")
 
@@ -713,7 +713,7 @@ class PublicIpAddressPool(pulumi.CustomResource):
     @pulumi.getter(name="usedIpNum")
     def used_ip_num(self) -> pulumi.Output[_builtins.int]:
         """
-        The number of used IP addresses in the public IP address pool.
+        (Int) The number of used IP addresses in the public IP address pool.
         """
         return pulumi.get(self, "used_ip_num")
 

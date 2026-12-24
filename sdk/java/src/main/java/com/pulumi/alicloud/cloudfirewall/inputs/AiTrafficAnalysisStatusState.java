@@ -16,14 +16,14 @@ public final class AiTrafficAnalysisStatusState extends com.pulumi.resources.Res
     public static final AiTrafficAnalysisStatusState Empty = new AiTrafficAnalysisStatusState();
 
     /**
-     * Status
+     * Status. Valid values: `Open`, `Close`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status
+     * @return Status. Valid values: `Open`, `Close`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -55,7 +55,7 @@ public final class AiTrafficAnalysisStatusState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status Status
+         * @param status Status. Valid values: `Open`, `Close`.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class AiTrafficAnalysisStatusState extends com.pulumi.resources.Res
         }
 
         /**
-         * @param status Status
+         * @param status Status. Valid values: `Open`, `Close`.
          * 
          * @return builder
          * 

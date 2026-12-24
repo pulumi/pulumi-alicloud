@@ -35,7 +35,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
      * 
      * @deprecated Field &#39;document&#39; has been deprecated from provider version 1.114.0. New field &#39;policy_document&#39; instead.
      * 
@@ -45,7 +45,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> document;
 
     /**
-     * @return Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+     * @return Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
      * 
      * @deprecated Field &#39;document&#39; has been deprecated from provider version 1.114.0. New field &#39;policy_document&#39; instead.
      * 
@@ -56,14 +56,14 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+     * Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
      * 
      */
     @Import(name="force")
     private @Nullable Output<Boolean> force;
 
     /**
-     * @return Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+     * @return Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
      * 
      */
     public Optional<Output<Boolean>> force() {
@@ -92,14 +92,14 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The content of the policy. The maximum length is 6144 bytes.
+     * The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
      * 
      */
     @Import(name="policyDocument")
     private @Nullable Output<String> policyDocument;
 
     /**
-     * @return The content of the policy. The maximum length is 6144 bytes.
+     * @return The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
      * 
      */
     public Optional<Output<String>> policyDocument() {
@@ -141,7 +141,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+     * Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
      * 
      * @deprecated Field &#39;statement&#39; has been deprecated from version 1.49.0, and use field &#39;document&#39; to replace.
      * 
@@ -151,7 +151,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<PolicyStatementArgs>> statements;
 
     /**
-     * @return Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+     * @return Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
      * 
      * @deprecated Field &#39;statement&#39; has been deprecated from version 1.49.0, and use field &#39;document&#39; to replace.
      * 
@@ -177,7 +177,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
      * 
      * @deprecated Field &#39;version&#39; has been deprecated from version 1.49.0, and use field &#39;document&#39; to replace.
      * 
@@ -187,7 +187,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> version;
 
     /**
-     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
      * 
      * @deprecated Field &#39;version&#39; has been deprecated from version 1.49.0, and use field &#39;document&#39; to replace.
      * 
@@ -252,7 +252,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param document Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+         * @param document Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
          * 
          * @return builder
          * 
@@ -266,7 +266,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param document Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead.
+         * @param document Field `document` has been deprecated from provider version 1.114.0. New field `policyDocument` instead. This parameter conflicts with `policyDocument`, `version`, `statement`.
          * 
          * @return builder
          * 
@@ -279,7 +279,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param force Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+         * @param force Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param force Specifies whether to force delete the Policy. Default value: `false`. Valid values:
+         * @param force Set to `true` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `false`.
          * 
          * @return builder
          * 
@@ -327,7 +327,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyDocument The content of the policy. The maximum length is 6144 bytes.
+         * @param policyDocument The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
          * 
          * @return builder
          * 
@@ -338,7 +338,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param policyDocument The content of the policy. The maximum length is 6144 bytes.
+         * @param policyDocument The policy as a JSON string, up to 6144 bytes. Use `jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `document` or `statement` form; it conflicts with `document`, `version`, and `statement`.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statements Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+         * @param statements Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
          * 
          * @return builder
          * 
@@ -408,7 +408,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statements Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+         * @param statements Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
          * 
          * @return builder
          * 
@@ -421,7 +421,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param statements Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below.
+         * @param statements Field `statement` has been deprecated from provider version 1.49.0. New field `document` instead. See `statement` below. This parameter conflicts with `document`.
          * 
          * @return builder
          * 
@@ -455,7 +455,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
          * 
          * @return builder
          * 
@@ -469,7 +469,7 @@ public final class PolicyArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `document`.
          * 
          * @return builder
          * 

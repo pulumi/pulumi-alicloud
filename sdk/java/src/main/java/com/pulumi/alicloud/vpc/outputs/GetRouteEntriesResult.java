@@ -15,12 +15,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetRouteEntriesResult {
     /**
-     * @return The destination CIDR block of the route entry.
+     * @return (String) The destination CIDR block of the route entry.
      * 
      */
     private @Nullable String cidrBlock;
     /**
-     * @return A list of Route Entries. Each element contains the following attributes:
+     * @return A list of Route Entries.
      * 
      */
     private List<GetRouteEntriesEntry> entries;
@@ -30,32 +30,32 @@ public final class GetRouteEntriesResult {
      */
     private String id;
     /**
-     * @return The instance ID of the next hop.
+     * @return (String) The instance ID of the next hop.
      * 
      */
     private @Nullable String instanceId;
     private @Nullable String outputFile;
     /**
-     * @return The ID of the router table to which the route entry belongs.
+     * @return (String) The ID of the router table to which the route entry belongs.
      * 
      */
     private String routeTableId;
     /**
-     * @return The type of the route entry.
+     * @return (String) The type of the route entry.
      * 
      */
     private @Nullable String type;
 
     private GetRouteEntriesResult() {}
     /**
-     * @return The destination CIDR block of the route entry.
+     * @return (String) The destination CIDR block of the route entry.
      * 
      */
     public Optional<String> cidrBlock() {
         return Optional.ofNullable(this.cidrBlock);
     }
     /**
-     * @return A list of Route Entries. Each element contains the following attributes:
+     * @return A list of Route Entries.
      * 
      */
     public List<GetRouteEntriesEntry> entries() {
@@ -69,7 +69,7 @@ public final class GetRouteEntriesResult {
         return this.id;
     }
     /**
-     * @return The instance ID of the next hop.
+     * @return (String) The instance ID of the next hop.
      * 
      */
     public Optional<String> instanceId() {
@@ -79,14 +79,14 @@ public final class GetRouteEntriesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The ID of the router table to which the route entry belongs.
+     * @return (String) The ID of the router table to which the route entry belongs.
      * 
      */
     public String routeTableId() {
         return this.routeTableId;
     }
     /**
-     * @return The type of the route entry.
+     * @return (String) The type of the route entry.
      * 
      */
     public Optional<String> type() {

@@ -57,7 +57,7 @@ class GetChildInstanceRouteEntryToAttachmentsResult:
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetChildInstanceRouteEntryToAttachmentsAttachmentResult']:
         """
-        A list of Child Instance Route Entry To Attachment Entries. Each element contains the following attributes:
+        A list of Child Instance Route Entry To Attachment Entries.
         """
         return pulumi.get(self, "attachments")
 
@@ -65,7 +65,7 @@ class GetChildInstanceRouteEntryToAttachmentsResult:
     @pulumi.getter(name="cenId")
     def cen_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the CEN instance.
+        (String) The ID of the CEN instance.
         """
         return pulumi.get(self, "cen_id")
 
@@ -73,7 +73,7 @@ class GetChildInstanceRouteEntryToAttachmentsResult:
     @pulumi.getter(name="childInstanceRouteTableId")
     def child_instance_route_table_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "child_instance_route_table_id")
 
@@ -89,7 +89,7 @@ class GetChildInstanceRouteEntryToAttachmentsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
+        (List) Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
         """
         return pulumi.get(self, "ids")
 
@@ -102,7 +102,7 @@ class GetChildInstanceRouteEntryToAttachmentsResult:
     @pulumi.getter(name="serviceType")
     def service_type(self) -> Optional[_builtins.str]:
         """
-        ServiceType
+        (String) ServiceType
         """
         return pulumi.get(self, "service_type")
 
@@ -110,7 +110,7 @@ class GetChildInstanceRouteEntryToAttachmentsResult:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> _builtins.str:
         """
-        TransitRouterAttachmentId
+        (String) TransitRouterAttachmentId
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -141,7 +141,7 @@ def get_child_instance_route_entry_to_attachments(cen_id: Optional[_builtins.str
     """
     This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -159,7 +159,8 @@ def get_child_instance_route_entry_to_attachments(cen_id: Optional[_builtins.str
     :param _builtins.str child_instance_route_table_id: The first ID of the resource
     :param Sequence[_builtins.str] ids: Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str service_type: ServiceType
+    :param _builtins.str service_type: The route hosting type. Supported values:
+           - `TR`: The route is hosted by a transit router.
     :param _builtins.str transit_router_attachment_id: TransitRouterAttachmentId
     """
     __args__ = dict()
@@ -191,7 +192,7 @@ def get_child_instance_route_entry_to_attachments_output(cen_id: pulumi.Input[Op
     """
     This data source provides Cen Child Instance Route Entry To Attachment available to the user.[What is Child Instance Route Entry To Attachment](https://www.alibabacloud.com/help/en/cen/developer-reference/api-cbn-2017-09-12-createcenchildinstancerouteentrytoattachment)
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0+.
 
     ## Example Usage
 
@@ -209,7 +210,8 @@ def get_child_instance_route_entry_to_attachments_output(cen_id: pulumi.Input[Op
     :param _builtins.str child_instance_route_table_id: The first ID of the resource
     :param Sequence[_builtins.str] ids: Limit search to a list of specific IDs.The value is formulated as `<cen_id>:<child_instance_route_table_id>:<transit_router_attachment_id>:<destination_cidr_block>`.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str service_type: ServiceType
+    :param _builtins.str service_type: The route hosting type. Supported values:
+           - `TR`: The route is hosted by a transit router.
     :param _builtins.str transit_router_attachment_id: TransitRouterAttachmentId
     """
     __args__ = dict()

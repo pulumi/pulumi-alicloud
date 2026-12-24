@@ -283,7 +283,7 @@ namespace Pulumi.AliCloud.CloudMonitor
     public sealed class GetServiceHybridDoubleWritesResult
     {
         /// <summary>
-        /// A list of Hybrid Double Writes. Each element contains the following attributes:
+        /// A list of Hybrid Double Writes.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceHybridDoubleWritesHybridDoubleWriteResult> HybridDoubleWrites;
         /// <summary>
@@ -292,20 +292,20 @@ namespace Pulumi.AliCloud.CloudMonitor
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Target Namespace.
+        /// (String) Target Namespace.
         /// </summary>
         public readonly string? Namespace;
         public readonly string? OutputFile;
         /// <summary>
-        /// Source Namespace.
+        /// (String) Source Namespace.
         /// </summary>
         public readonly string? SourceNamespace;
         /// <summary>
-        /// Source UserId.
+        /// (String) Source UserId.
         /// </summary>
         public readonly string? SourceUserId;
         /// <summary>
-        /// Target UserId.
+        /// (String) Target UserId.
         /// </summary>
         public readonly string? UserId;
 

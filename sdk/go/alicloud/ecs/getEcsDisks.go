@@ -84,7 +84,7 @@ type GetEcsDisksArgs struct {
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
 	Category *string `pulumi:"category"`
 	// Indicates whether the automatic snapshot is deleted when the disk is released.
 	DeleteAutoSnapshot *bool `pulumi:"deleteAutoSnapshot"`
@@ -94,7 +94,7 @@ type GetEcsDisksArgs struct {
 	DiskName *string `pulumi:"diskName"`
 	// The disk type. Valid values: `system`, `data`, `all`.
 	DiskType *string `pulumi:"diskType"`
-	// Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+	// Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
 	// Indicates whether the automatic snapshot is deleted when the disk is released.
 	EnableAutoSnapshot *bool `pulumi:"enableAutoSnapshot"`
@@ -130,7 +130,7 @@ type GetEcsDisksArgs struct {
 	Status *string `pulumi:"status"`
 	// A map of tags assigned to the disks.
 	Tags map[string]string `pulumi:"tags"`
-	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.
 	Type *string `pulumi:"type"`
@@ -141,65 +141,65 @@ type GetEcsDisksArgs struct {
 // A collection of values returned by getEcsDisks.
 type GetEcsDisksResult struct {
 	AdditionalAttributes []string `pulumi:"additionalAttributes"`
-	// Query cloud disks based on the automatic snapshot policy ID.
+	// (String) Query cloud disks based on the automatic snapshot policy ID.
 	AutoSnapshotPolicyId *string `pulumi:"autoSnapshotPolicyId"`
-	// Availability zone of the disk.
+	// (String) Availability zone of the disk.
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead
 	AvailabilityZone *string `pulumi:"availabilityZone"`
-	// Disk category.
+	// (String) Disk category.
 	Category *string `pulumi:"category"`
-	// Indicates whether the automatic snapshot is deleted when the disk is released.
+	// (Bool) Indicates whether the automatic snapshot is deleted when the disk is released.
 	DeleteAutoSnapshot *bool `pulumi:"deleteAutoSnapshot"`
-	// Indicates whether the disk is released together with the instance.
+	// (Bool) Indicates whether the disk is released together with the instance.
 	DeleteWithInstance *bool `pulumi:"deleteWithInstance"`
-	// The disk name.
+	// (String) The disk name.
 	DiskName *string `pulumi:"diskName"`
-	// The type of the disk.
+	// (String) The type of the disk.
 	DiskType *string `pulumi:"diskType"`
-	// A list of Ecs Disks. Each element contains the following attributes:
+	// A list of Ecs Disks.
 	Disks  []GetEcsDisksDisk `pulumi:"disks"`
 	DryRun *bool             `pulumi:"dryRun"`
-	// Whether the disk implements an automatic snapshot policy.
+	// (Bool) Whether the disk implements an automatic snapshot policy.
 	EnableAutoSnapshot *bool `pulumi:"enableAutoSnapshot"`
-	// Whether the disk implements an automatic snapshot policy.
+	// (Bool) Whether the disk implements an automatic snapshot policy.
 	EnableAutomatedSnapshotPolicy *bool `pulumi:"enableAutomatedSnapshotPolicy"`
 	EnableShared                  *bool `pulumi:"enableShared"`
-	// Indicate whether the disk is encrypted or not.
+	// (String) Indicate whether the disk is encrypted or not.
 	Encrypted *string `pulumi:"encrypted"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The instance ID of the disk mount.
+	// (String) The instance ID of the disk mount.
 	InstanceId *string `pulumi:"instanceId"`
-	// The ID of the KMS key that is used for the cloud disk.
+	// (String) The ID of the KMS key that is used for the cloud disk.
 	KmsKeyId  *string `pulumi:"kmsKeyId"`
 	NameRegex *string `pulumi:"nameRegex"`
-	// A list of Disk names.
+	// (List) A list of Disk names.
 	Names []string `pulumi:"names"`
 	// The reasons why the disk was locked.
 	OperationLocks []GetEcsDisksOperationLock `pulumi:"operationLocks"`
 	OutputFile     *string                    `pulumi:"outputFile"`
 	PageNumber     *int                       `pulumi:"pageNumber"`
 	PageSize       *int                       `pulumi:"pageSize"`
-	// Payment method for disk.
+	// (String) Payment method for disk.
 	PaymentType *string `pulumi:"paymentType"`
-	// Whether the disk is unmountable.
+	// (Bool) Whether the disk is unmountable.
 	Portable *bool `pulumi:"portable"`
-	// The Id of resource group.
+	// (String) The Id of resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+	// (String) Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
 	SnapshotId *string `pulumi:"snapshotId"`
-	// Current status.
+	// (String) Current status.
 	Status *string `pulumi:"status"`
-	// A map of tags assigned to the disk.
+	// (Map) A map of tags assigned to the disk.
 	Tags       map[string]string `pulumi:"tags"`
 	TotalCount int               `pulumi:"totalCount"`
-	// The type of the disk.
+	// (String) The type of the disk.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.
 	Type *string `pulumi:"type"`
-	// The zone id.
+	// (String) The zone id.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -218,7 +218,7 @@ type GetEcsDisksOutputArgs struct {
 	//
 	// Deprecated: Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead
 	AvailabilityZone pulumi.StringPtrInput `pulumi:"availabilityZone"`
-	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`.
+	// Disk category. Valid values: `cloud`, `cloudEfficiency`, `cloudEssd`, `cloudSsd`, `ephemeralSsd`, `cloudAuto`, `cloudEssdEntry`, `cloudRegionalDiskAuto`.
 	Category pulumi.StringPtrInput `pulumi:"category"`
 	// Indicates whether the automatic snapshot is deleted when the disk is released.
 	DeleteAutoSnapshot pulumi.BoolPtrInput `pulumi:"deleteAutoSnapshot"`
@@ -228,7 +228,7 @@ type GetEcsDisksOutputArgs struct {
 	DiskName pulumi.StringPtrInput `pulumi:"diskName"`
 	// The disk type. Valid values: `system`, `data`, `all`.
 	DiskType pulumi.StringPtrInput `pulumi:"diskType"`
-	// Specifies whether to check the validity of the request without actually making the request.request Default value: false. Valid values:
+	// Specifies whether to check the validity of the request without actually making the request.request Default value: `false`. Valid values:
 	DryRun pulumi.BoolPtrInput `pulumi:"dryRun"`
 	// Indicates whether the automatic snapshot is deleted when the disk is released.
 	EnableAutoSnapshot pulumi.BoolPtrInput `pulumi:"enableAutoSnapshot"`
@@ -264,7 +264,7 @@ type GetEcsDisksOutputArgs struct {
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// A map of tags assigned to the disks.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead.
+	// Field `type` has been deprecated from provider version 1.122.0. New field `diskType` instead. Valid values: `system`, `data`, `all`.
 	//
 	// Deprecated: Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.
 	Type pulumi.StringPtrInput `pulumi:"type"`
@@ -295,44 +295,44 @@ func (o GetEcsDisksResultOutput) AdditionalAttributes() pulumi.StringArrayOutput
 	return o.ApplyT(func(v GetEcsDisksResult) []string { return v.AdditionalAttributes }).(pulumi.StringArrayOutput)
 }
 
-// Query cloud disks based on the automatic snapshot policy ID.
+// (String) Query cloud disks based on the automatic snapshot policy ID.
 func (o GetEcsDisksResultOutput) AutoSnapshotPolicyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.AutoSnapshotPolicyId }).(pulumi.StringPtrOutput)
 }
 
-// Availability zone of the disk.
+// (String) Availability zone of the disk.
 //
 // Deprecated: Field 'availability_zone' has been deprecated from provider version 1.122.0. New field 'zone_id' instead
 func (o GetEcsDisksResultOutput) AvailabilityZone() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.AvailabilityZone }).(pulumi.StringPtrOutput)
 }
 
-// Disk category.
+// (String) Disk category.
 func (o GetEcsDisksResultOutput) Category() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.Category }).(pulumi.StringPtrOutput)
 }
 
-// Indicates whether the automatic snapshot is deleted when the disk is released.
+// (Bool) Indicates whether the automatic snapshot is deleted when the disk is released.
 func (o GetEcsDisksResultOutput) DeleteAutoSnapshot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *bool { return v.DeleteAutoSnapshot }).(pulumi.BoolPtrOutput)
 }
 
-// Indicates whether the disk is released together with the instance.
+// (Bool) Indicates whether the disk is released together with the instance.
 func (o GetEcsDisksResultOutput) DeleteWithInstance() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *bool { return v.DeleteWithInstance }).(pulumi.BoolPtrOutput)
 }
 
-// The disk name.
+// (String) The disk name.
 func (o GetEcsDisksResultOutput) DiskName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.DiskName }).(pulumi.StringPtrOutput)
 }
 
-// The type of the disk.
+// (String) The type of the disk.
 func (o GetEcsDisksResultOutput) DiskType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.DiskType }).(pulumi.StringPtrOutput)
 }
 
-// A list of Ecs Disks. Each element contains the following attributes:
+// A list of Ecs Disks.
 func (o GetEcsDisksResultOutput) Disks() GetEcsDisksDiskArrayOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) []GetEcsDisksDisk { return v.Disks }).(GetEcsDisksDiskArrayOutput)
 }
@@ -341,12 +341,12 @@ func (o GetEcsDisksResultOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *bool { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// Whether the disk implements an automatic snapshot policy.
+// (Bool) Whether the disk implements an automatic snapshot policy.
 func (o GetEcsDisksResultOutput) EnableAutoSnapshot() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *bool { return v.EnableAutoSnapshot }).(pulumi.BoolPtrOutput)
 }
 
-// Whether the disk implements an automatic snapshot policy.
+// (Bool) Whether the disk implements an automatic snapshot policy.
 func (o GetEcsDisksResultOutput) EnableAutomatedSnapshotPolicy() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *bool { return v.EnableAutomatedSnapshotPolicy }).(pulumi.BoolPtrOutput)
 }
@@ -355,7 +355,7 @@ func (o GetEcsDisksResultOutput) EnableShared() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *bool { return v.EnableShared }).(pulumi.BoolPtrOutput)
 }
 
-// Indicate whether the disk is encrypted or not.
+// (String) Indicate whether the disk is encrypted or not.
 func (o GetEcsDisksResultOutput) Encrypted() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.Encrypted }).(pulumi.StringPtrOutput)
 }
@@ -369,12 +369,12 @@ func (o GetEcsDisksResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The instance ID of the disk mount.
+// (String) The instance ID of the disk mount.
 func (o GetEcsDisksResultOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the KMS key that is used for the cloud disk.
+// (String) The ID of the KMS key that is used for the cloud disk.
 func (o GetEcsDisksResultOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
@@ -383,7 +383,7 @@ func (o GetEcsDisksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Disk names.
+// (List) A list of Disk names.
 func (o GetEcsDisksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -405,32 +405,32 @@ func (o GetEcsDisksResultOutput) PageSize() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *int { return v.PageSize }).(pulumi.IntPtrOutput)
 }
 
-// Payment method for disk.
+// (String) Payment method for disk.
 func (o GetEcsDisksResultOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// Whether the disk is unmountable.
+// (Bool) Whether the disk is unmountable.
 func (o GetEcsDisksResultOutput) Portable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *bool { return v.Portable }).(pulumi.BoolPtrOutput)
 }
 
-// The Id of resource group.
+// (String) The Id of resource group.
 func (o GetEcsDisksResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
+// (String) Snapshot used to create the disk. It is null if no snapshot is used to create the disk.
 func (o GetEcsDisksResultOutput) SnapshotId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.SnapshotId }).(pulumi.StringPtrOutput)
 }
 
-// Current status.
+// (String) Current status.
 func (o GetEcsDisksResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A map of tags assigned to the disk.
+// (Map) A map of tags assigned to the disk.
 func (o GetEcsDisksResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
@@ -439,14 +439,14 @@ func (o GetEcsDisksResultOutput) TotalCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) int { return v.TotalCount }).(pulumi.IntOutput)
 }
 
-// The type of the disk.
+// (String) The type of the disk.
 //
 // Deprecated: Field 'type' has been deprecated from provider version 1.122.0. New field 'disk_type' instead.
 func (o GetEcsDisksResultOutput) Type() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.Type }).(pulumi.StringPtrOutput)
 }
 
-// The zone id.
+// (String) The zone id.
 func (o GetEcsDisksResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEcsDisksResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

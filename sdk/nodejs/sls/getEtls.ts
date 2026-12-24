@@ -106,7 +106,7 @@ export interface GetEtlsArgs {
  */
 export interface GetEtlsResult {
     /**
-     * A list of Etl Entries. Each element contains the following attributes:
+     * A list of Etl Entries.
      */
     readonly etls: outputs.sls.GetEtlsEtl[];
     /**
@@ -114,17 +114,17 @@ export interface GetEtlsResult {
      */
     readonly id: string;
     /**
-     * A list of Etl IDs.
+     * (List) A list of Etl IDs.
      */
     readonly ids: string[];
     /**
-     * Destination Logstore Name.
+     * (String) Destination Logstore Name.
      */
     readonly logstore: string;
     readonly offset?: number;
     readonly outputFile?: string;
     /**
-     * Target Project name.
+     * (String) Target Project name.
      */
     readonly project: string;
     readonly size?: number;

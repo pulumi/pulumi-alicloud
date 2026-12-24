@@ -16,14 +16,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     public static final GetZonesPlainArgs Empty = new GetZonesPlainArgs();
 
     /**
-     * Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
+     * Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
      * 
      */
     @Import(name="availableSlbAddressIpVersion")
     private @Nullable String availableSlbAddressIpVersion;
 
     /**
-     * @return Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
+     * @return Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
      * 
      */
     public Optional<String> availableSlbAddressIpVersion() {
@@ -31,20 +31,14 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Filter the results by a slb instance network type. Valid values:
-     * * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-     * * classic_internet: a public-facing SLB instance.
-     * * classic_intranet: an internal SLB instance that is deployed in a classic network.
+     * Filter the results by a slb instance network type. Supported values:
      * 
      */
     @Import(name="availableSlbAddressType")
     private @Nullable String availableSlbAddressType;
 
     /**
-     * @return Filter the results by a slb instance network type. Valid values:
-     * * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-     * * classic_internet: a public-facing SLB instance.
-     * * classic_intranet: an internal SLB instance that is deployed in a classic network.
+     * @return Filter the results by a slb instance network type. Supported values:
      * 
      */
     public Optional<String> availableSlbAddressType() {
@@ -52,7 +46,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+     * Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
      * 
      * @deprecated The parameter enableDetails has been deprecated from version v1.154.0+
      * 
@@ -62,7 +56,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
     private @Nullable Boolean enableDetails;
 
     /**
-     * @return Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+     * @return Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
      * 
      * @deprecated The parameter enableDetails has been deprecated from version v1.154.0+
      * 
@@ -147,7 +141,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param availableSlbAddressIpVersion Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`.
+         * @param availableSlbAddressIpVersion Filter the results by a slb instance address version. Can be either `ipv4`, or `ipv6`. Valid values: `ipv4`, `ipv6`.
          * 
          * @return builder
          * 
@@ -158,10 +152,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param availableSlbAddressType Filter the results by a slb instance network type. Valid values:
-         * * vpc: an internal SLB instance that is deployed in a virtual private cloud (VPC).
-         * * classic_internet: a public-facing SLB instance.
-         * * classic_intranet: an internal SLB instance that is deployed in a classic network.
+         * @param availableSlbAddressType Filter the results by a slb instance network type. Supported values:
          * 
          * @return builder
          * 
@@ -172,7 +163,7 @@ public final class GetZonesPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param enableDetails Default to false and only output `id` in the `zones` block. Set it to true can output more details.
+         * @param enableDetails Default to `false` and only output `id` in the `zones` block. Set it to true can output more details.
          * 
          * @return builder
          * 

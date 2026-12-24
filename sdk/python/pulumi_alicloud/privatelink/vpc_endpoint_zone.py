@@ -119,8 +119,8 @@ class _VpcEndpointZoneState:
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_id: The endpoint ID.
         :param pulumi.Input[_builtins.str] eni_ip: The IP address of the endpoint ENI.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
-        :param pulumi.Input[_builtins.str] status: The state of the zone.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the zone.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch in the zone.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID.
         """
@@ -179,7 +179,7 @@ class _VpcEndpointZoneState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+        (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -191,7 +191,7 @@ class _VpcEndpointZoneState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The state of the zone.
+        (String) The state of the zone.
         """
         return pulumi.get(self, "status")
 
@@ -449,8 +449,8 @@ class VpcEndpointZone(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] dry_run: Specifies whether to perform only a dry run, without performing the actual request. Valid values:
         :param pulumi.Input[_builtins.str] endpoint_id: The endpoint ID.
         :param pulumi.Input[_builtins.str] eni_ip: The IP address of the endpoint ENI.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
-        :param pulumi.Input[_builtins.str] status: The state of the zone.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+        :param pulumi.Input[_builtins.str] status: (String) The state of the zone.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the vSwitch in the zone.
         :param pulumi.Input[_builtins.str] zone_id: The zone ID.
         """
@@ -515,7 +515,7 @@ class VpcEndpointZone(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.235.0) The ID of the region to which the endpoint service belongs.
+        (String, Available since v1.235.0) The ID of the region to which the endpoint service belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -523,7 +523,7 @@ class VpcEndpointZone(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The state of the zone.
+        (String) The state of the zone.
         """
         return pulumi.get(self, "status")
 

@@ -62,7 +62,7 @@ import * as utilities from "../utilities";
  *     extensionName: "uuid-ossp",
  *     dbInstanceId: defaultqsmpIy.id,
  *     databaseName: defaultPPmRVa.databaseName,
- *     isLaexampleVersion: true,
+ *     isLatestVersion: true,
  * });
  * ```
  *
@@ -116,7 +116,7 @@ export class DbExtension extends pulumi.CustomResource {
     }
 
     /**
-     * Plug-in current version.
+     * (String) Plug-in current version.
      */
     declare public /*out*/ readonly currentVersion: pulumi.Output<string>;
     /**
@@ -130,11 +130,11 @@ export class DbExtension extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * Plug-in description.
+     * (String) Plug-in description.
      */
     declare public /*out*/ readonly description: pulumi.Output<string>;
     /**
-     * Plug-in id.
+     * (String) Plug-in id.
      */
     declare public /*out*/ readonly extensionId: pulumi.Output<string>;
     /**
@@ -142,7 +142,7 @@ export class DbExtension extends pulumi.CustomResource {
      */
     declare public readonly extensionName: pulumi.Output<string>;
     /**
-     * Whether the instance needs to be restarted for installation.
+     * (Bool) Whether the instance needs to be restarted for installation.
      */
     declare public /*out*/ readonly isInstallNeedRestart: pulumi.Output<boolean>;
     /**
@@ -150,11 +150,11 @@ export class DbExtension extends pulumi.CustomResource {
      */
     declare public readonly isLatestVersion: pulumi.Output<boolean>;
     /**
-     * Plug-in latest version.
+     * (String) Plug-in latest version.
      */
     declare public /*out*/ readonly latestVersion: pulumi.Output<string>;
     /**
-     * The status of the extension.
+     * (String) The status of the extension.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -213,7 +213,7 @@ export class DbExtension extends pulumi.CustomResource {
  */
 export interface DbExtensionState {
     /**
-     * Plug-in current version.
+     * (String) Plug-in current version.
      */
     currentVersion?: pulumi.Input<string | undefined>;
     /**
@@ -227,11 +227,11 @@ export interface DbExtensionState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * Plug-in description.
+     * (String) Plug-in description.
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Plug-in id.
+     * (String) Plug-in id.
      */
     extensionId?: pulumi.Input<string | undefined>;
     /**
@@ -239,7 +239,7 @@ export interface DbExtensionState {
      */
     extensionName?: pulumi.Input<string | undefined>;
     /**
-     * Whether the instance needs to be restarted for installation.
+     * (Bool) Whether the instance needs to be restarted for installation.
      */
     isInstallNeedRestart?: pulumi.Input<boolean | undefined>;
     /**
@@ -247,11 +247,11 @@ export interface DbExtensionState {
      */
     isLatestVersion?: pulumi.Input<boolean | undefined>;
     /**
-     * Plug-in latest version.
+     * (String) Plug-in latest version.
      */
     latestVersion?: pulumi.Input<string | undefined>;
     /**
-     * The status of the extension.
+     * (String) The status of the extension.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -13,42 +13,42 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceTopicsTopic {
     /**
-     * @return The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     private Integer createTime;
     /**
-     * @return The id of the Topic. Its value is same as Topic Name.
+     * @return (String) The id of the Topic. Its value is same as Topic Name.
      * 
      */
     private String id;
     /**
-     * @return The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     private Integer lastModifyTime;
     /**
-     * @return Indicates whether the log management feature is enabled.
+     * @return (Bool) Indicates whether the log management feature is enabled.
      * 
      */
     private Boolean loggingEnabled;
     /**
-     * @return The maximum size of a message body that can be sent to the topic. Unit: bytes.
+     * @return (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
      * 
      */
     private Integer maxMessageSize;
     /**
-     * @return The number of messages in the topic.
+     * @return (Int) The number of messages in the topic.
      * 
      */
     private Integer messageCount;
     /**
-     * @return The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+     * @return (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
      * 
      */
     private Integer messageRetentionPeriod;
     /**
-     * @return The inner url of the topic.
+     * @return (String) The inner url of the topic.
      * 
      */
     private String topicInnerUrl;
@@ -58,63 +58,63 @@ public final class GetServiceTopicsTopic {
      */
     private String topicName;
     /**
-     * @return The url of the topic.
+     * @return (String) The url of the topic.
      * 
      */
     private String topicUrl;
 
     private GetServiceTopicsTopic() {}
     /**
-     * @return The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the topic was created. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return The id of the Topic. Its value is same as Topic Name.
+     * @return (String) The id of the Topic. Its value is same as Topic Name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
+     * @return (Int) The time when the topic was last modified. This value is a UNIX timestamp representing the number of milliseconds that have elapsed since the epoch time January 1, 1970, 00:00:00 UTC.
      * 
      */
     public Integer lastModifyTime() {
         return this.lastModifyTime;
     }
     /**
-     * @return Indicates whether the log management feature is enabled.
+     * @return (Bool) Indicates whether the log management feature is enabled.
      * 
      */
     public Boolean loggingEnabled() {
         return this.loggingEnabled;
     }
     /**
-     * @return The maximum size of a message body that can be sent to the topic. Unit: bytes.
+     * @return (Int) The maximum size of a message body that can be sent to the topic. Unit: bytes.
      * 
      */
     public Integer maxMessageSize() {
         return this.maxMessageSize;
     }
     /**
-     * @return The number of messages in the topic.
+     * @return (Int) The number of messages in the topic.
      * 
      */
     public Integer messageCount() {
         return this.messageCount;
     }
     /**
-     * @return The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
+     * @return (Int) The maximum period for which a message can be retained in the topic. A message that is sent to the topic can be retained for a specified period. After the specified period ends, the message is deleted no matter whether it is pushed to the specified endpoints. Unit: seconds.
      * 
      */
     public Integer messageRetentionPeriod() {
         return this.messageRetentionPeriod;
     }
     /**
-     * @return The inner url of the topic.
+     * @return (String) The inner url of the topic.
      * 
      */
     public String topicInnerUrl() {
@@ -128,7 +128,7 @@ public final class GetServiceTopicsTopic {
         return this.topicName;
     }
     /**
-     * @return The url of the topic.
+     * @return (String) The url of the topic.
      * 
      */
     public String topicUrl() {

@@ -63,7 +63,7 @@ namespace Pulumi.AliCloud.alikafka
         public Output<string> ConsumerId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.268.0) The timestamp of when the group was created.
+        /// (Int, Available since v1.268.0) The timestamp of when the group was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.alikafka
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.268.0) The region ID.
+        /// (String, Available since v1.268.0) The region ID.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -197,7 +197,7 @@ namespace Pulumi.AliCloud.alikafka
         public Input<string>? ConsumerId { get; set; }
 
         /// <summary>
-        /// (Available since v1.268.0) The timestamp of when the group was created.
+        /// (Int, Available since v1.268.0) The timestamp of when the group was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -216,7 +216,7 @@ namespace Pulumi.AliCloud.alikafka
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// (Available since v1.268.0) The region ID.
+        /// (String, Available since v1.268.0) The region ID.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

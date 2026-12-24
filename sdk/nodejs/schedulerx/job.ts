@@ -191,7 +191,7 @@ export class Job extends pulumi.CustomResource {
      */
     declare public readonly groupId: pulumi.Output<string>;
     /**
-     * JobId
+     * (Int) JobId
      */
     declare public /*out*/ readonly jobId: pulumi.Output<number>;
     /**
@@ -203,7 +203,7 @@ export class Job extends pulumi.CustomResource {
      */
     declare public readonly jobName: pulumi.Output<string>;
     /**
-     * Job Type
+     * The job type. Supported values:
      */
     declare public readonly jobType: pulumi.Output<string>;
     /**
@@ -227,11 +227,13 @@ export class Job extends pulumi.CustomResource {
      */
     declare public readonly namespaceSource: pulumi.Output<string | undefined>;
     /**
-     * User-defined parameters, which can be obtained at runtime.
+     * User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
      */
     declare public readonly parameters: pulumi.Output<string | undefined>;
     /**
      * Task status. The values are as follows:
+     * - `Enable`: Enabled and can be triggered normally.
+     * - `Disable`: Disabled and will not be triggered.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
@@ -243,7 +245,21 @@ export class Job extends pulumi.CustomResource {
      */
     declare public readonly taskDispatchMode: pulumi.Output<string | undefined>;
     /**
-     * K8s task type custom task template
+     * {{% examples %}}
+     * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+     *
+     * ```yaml
+     * apiVersion: v1
+     * kind: Pod
+     * metadata:
+     * name: example-{JOB_ID}
+     * namespace: {NAMESPACE}
+     * spec:
+     * containers:
+     * - name: example
+     * image: python
+     * ```
+     * {{% /examples %}}
      */
     declare public readonly template: pulumi.Output<string | undefined>;
     /**
@@ -381,7 +397,7 @@ export interface JobState {
      */
     groupId?: pulumi.Input<string | undefined>;
     /**
-     * JobId
+     * (Int) JobId
      */
     jobId?: pulumi.Input<number | undefined>;
     /**
@@ -393,7 +409,7 @@ export interface JobState {
      */
     jobName?: pulumi.Input<string | undefined>;
     /**
-     * Job Type
+     * The job type. Supported values:
      */
     jobType?: pulumi.Input<string | undefined>;
     /**
@@ -417,11 +433,13 @@ export interface JobState {
      */
     namespaceSource?: pulumi.Input<string | undefined>;
     /**
-     * User-defined parameters, which can be obtained at runtime.
+     * User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
      */
     parameters?: pulumi.Input<string | undefined>;
     /**
      * Task status. The values are as follows:
+     * - `Enable`: Enabled and can be triggered normally.
+     * - `Disable`: Disabled and will not be triggered.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -433,7 +451,21 @@ export interface JobState {
      */
     taskDispatchMode?: pulumi.Input<string | undefined>;
     /**
-     * K8s task type custom task template
+     * {{% examples %}}
+     * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+     *
+     * ```yaml
+     * apiVersion: v1
+     * kind: Pod
+     * metadata:
+     * name: example-{JOB_ID}
+     * namespace: {NAMESPACE}
+     * spec:
+     * containers:
+     * - name: example
+     * image: python
+     * ```
+     * {{% /examples %}}
      */
     template?: pulumi.Input<string | undefined>;
     /**
@@ -493,7 +525,7 @@ export interface JobArgs {
      */
     jobName: pulumi.Input<string>;
     /**
-     * Job Type
+     * The job type. Supported values:
      */
     jobType: pulumi.Input<string>;
     /**
@@ -517,11 +549,13 @@ export interface JobArgs {
      */
     namespaceSource?: pulumi.Input<string | undefined>;
     /**
-     * User-defined parameters, which can be obtained at runtime.
+     * User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
      */
     parameters?: pulumi.Input<string | undefined>;
     /**
      * Task status. The values are as follows:
+     * - `Enable`: Enabled and can be triggered normally.
+     * - `Disable`: Disabled and will not be triggered.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -533,7 +567,21 @@ export interface JobArgs {
      */
     taskDispatchMode?: pulumi.Input<string | undefined>;
     /**
-     * K8s task type custom task template
+     * {{% examples %}}
+     * The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
+     *
+     * ```yaml
+     * apiVersion: v1
+     * kind: Pod
+     * metadata:
+     * name: example-{JOB_ID}
+     * namespace: {NAMESPACE}
+     * spec:
+     * containers:
+     * - name: example
+     * image: python
+     * ```
+     * {{% /examples %}}
      */
     template?: pulumi.Input<string | undefined>;
     /**

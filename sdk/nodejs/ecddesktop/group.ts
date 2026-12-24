@@ -133,23 +133,23 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly comments: pulumi.Output<string | undefined>;
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      */
     declare public /*out*/ readonly cpu: pulumi.Output<number>;
     /**
-     * The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The ID of the Alibaba Cloud account that created the desktop group.
+     * (String) The ID of the Alibaba Cloud account that created the desktop group.
      */
     declare public /*out*/ readonly creator: pulumi.Output<string>;
     /**
-     * The category of the data disk.
+     * (String) The category of the data disk.
      */
     declare public /*out*/ readonly dataDiskCategory: pulumi.Output<string>;
     /**
-     * The size of the data disk. Unit: GiB.
+     * (String) The size of the data disk. Unit: GiB.
      */
     declare public /*out*/ readonly dataDiskSize: pulumi.Output<string>;
     /**
@@ -161,7 +161,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly directoryId: pulumi.Output<string>;
     /**
-     * The type of the directory.
+     * (String) The type of the directory.
      */
     declare public /*out*/ readonly directoryType: pulumi.Output<string>;
     /**
@@ -169,15 +169,15 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly endUserIds: pulumi.Output<string[] | undefined>;
     /**
-     * The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      */
     declare public /*out*/ readonly expiredTime: pulumi.Output<string>;
     /**
-     * The number of GPUs.
+     * (Float) The number of GPUs.
      */
     declare public /*out*/ readonly gpuCount: pulumi.Output<number>;
     /**
-     * The GPU specifications.
+     * (String) The GPU specifications.
      */
     declare public /*out*/ readonly gpuSpec: pulumi.Output<string>;
     /**
@@ -189,7 +189,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly maxDesktopsCount: pulumi.Output<number>;
     /**
-     * The memory size. Unit: MiB.
+     * (Int) The memory size. Unit: MiB.
      */
     declare public /*out*/ readonly memory: pulumi.Output<number>;
     /**
@@ -201,15 +201,15 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly officeSiteId: pulumi.Output<string>;
     /**
-     * The name of the office network.
+     * (String) The name of the office network.
      */
     declare public /*out*/ readonly officeSiteName: pulumi.Output<string>;
     /**
-     * The type of the account system of the office network.
+     * (String) The type of the account system of the office network.
      */
     declare public /*out*/ readonly officeSiteType: pulumi.Output<string>;
     /**
-     * The name of the desktop template.
+     * (String) The name of the desktop template.
      */
     declare public /*out*/ readonly ownBundleName: pulumi.Output<string>;
     /**
@@ -221,11 +221,11 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly policyGroupId: pulumi.Output<string>;
     /**
-     * The name of the policy group.
+     * (String) The name of the policy group.
      */
     declare public /*out*/ readonly policyGroupName: pulumi.Output<string>;
     /**
-     * The type of the resource.
+     * (Int) The type of the resource.
      */
     declare public /*out*/ readonly resType: pulumi.Output<number>;
     /**
@@ -233,11 +233,11 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly scaleStrategyId: pulumi.Output<string | undefined>;
     /**
-     * The category of the system disk.
+     * (String) The category of the system disk.
      */
     declare public /*out*/ readonly systemDiskCategory: pulumi.Output<string>;
     /**
-     * The size of the system disk. Unit: GiB.
+     * (Int) The size of the system disk. Unit: GiB.
      */
     declare public /*out*/ readonly systemDiskSize: pulumi.Output<number>;
 
@@ -354,23 +354,23 @@ export interface GroupState {
      */
     comments?: pulumi.Input<string | undefined>;
     /**
-     * The number of vCPUs.
+     * (Int) The number of vCPUs.
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the desktop group was created. The time follows the ISO 8601 standard in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the Alibaba Cloud account that created the desktop group.
+     * (String) The ID of the Alibaba Cloud account that created the desktop group.
      */
     creator?: pulumi.Input<string | undefined>;
     /**
-     * The category of the data disk.
+     * (String) The category of the data disk.
      */
     dataDiskCategory?: pulumi.Input<string | undefined>;
     /**
-     * The size of the data disk. Unit: GiB.
+     * (String) The size of the data disk. Unit: GiB.
      */
     dataDiskSize?: pulumi.Input<string | undefined>;
     /**
@@ -382,7 +382,7 @@ export interface GroupState {
      */
     directoryId?: pulumi.Input<string | undefined>;
     /**
-     * The type of the directory.
+     * (String) The type of the directory.
      */
     directoryType?: pulumi.Input<string | undefined>;
     /**
@@ -390,15 +390,15 @@ export interface GroupState {
      */
     endUserIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
+     * (String) The time when the subscription desktop group expires. The time follows the ISO 8601 standard in UTC.
      */
     expiredTime?: pulumi.Input<string | undefined>;
     /**
-     * The number of GPUs.
+     * (Float) The number of GPUs.
      */
     gpuCount?: pulumi.Input<number | undefined>;
     /**
-     * The GPU specifications.
+     * (String) The GPU specifications.
      */
     gpuSpec?: pulumi.Input<string | undefined>;
     /**
@@ -410,7 +410,7 @@ export interface GroupState {
      */
     maxDesktopsCount?: pulumi.Input<number | undefined>;
     /**
-     * The memory size. Unit: MiB.
+     * (Int) The memory size. Unit: MiB.
      */
     memory?: pulumi.Input<number | undefined>;
     /**
@@ -422,15 +422,15 @@ export interface GroupState {
      */
     officeSiteId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the office network.
+     * (String) The name of the office network.
      */
     officeSiteName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the account system of the office network.
+     * (String) The type of the account system of the office network.
      */
     officeSiteType?: pulumi.Input<string | undefined>;
     /**
-     * The name of the desktop template.
+     * (String) The name of the desktop template.
      */
     ownBundleName?: pulumi.Input<string | undefined>;
     /**
@@ -442,11 +442,11 @@ export interface GroupState {
      */
     policyGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the policy group.
+     * (String) The name of the policy group.
      */
     policyGroupName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the resource.
+     * (Int) The type of the resource.
      */
     resType?: pulumi.Input<number | undefined>;
     /**
@@ -454,11 +454,11 @@ export interface GroupState {
      */
     scaleStrategyId?: pulumi.Input<string | undefined>;
     /**
-     * The category of the system disk.
+     * (String) The category of the system disk.
      */
     systemDiskCategory?: pulumi.Input<string | undefined>;
     /**
-     * The size of the system disk. Unit: GiB.
+     * (Int) The size of the system disk. Unit: GiB.
      */
     systemDiskSize?: pulumi.Input<number | undefined>;
 }

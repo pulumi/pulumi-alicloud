@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetPrefixListsList {
     /**
-     * @return The time when the prefix list was created.
+     * @return (String) The time when the prefix list was created.
      * 
      */
     private String createTime;
@@ -24,27 +24,27 @@ public final class GetPrefixListsList {
      */
     private List<GetPrefixListsListEntry> entrys;
     /**
-     * @return The ID of the Prefix List.
+     * @return (String) The ID of the Prefix List.
      * 
      */
     private String id;
     /**
-     * @return The IP version of the prefix list.
+     * @return (String) The IP version of the prefix list.
      * 
      */
     private String ipVersion;
     /**
-     * @return The maximum number of entries for CIDR address blocks in the prefix list.
+     * @return (Int) The maximum number of entries for CIDR address blocks in the prefix list.
      * 
      */
     private Integer maxEntries;
     /**
-     * @return The description of the prefix list.
+     * @return (String) The description of the prefix list.
      * 
      */
     private String prefixListDescription;
     /**
-     * @return The ID of the query Prefix List.
+     * @return (String) The ID of the query Prefix List.
      * 
      */
     private String prefixListId;
@@ -54,14 +54,14 @@ public final class GetPrefixListsList {
      */
     private String prefixListName;
     /**
-     * @return The share type of the prefix list.
+     * @return (String) The share type of the prefix list.
      * 
      */
     private String shareType;
 
     private GetPrefixListsList() {}
     /**
-     * @return The time when the prefix list was created.
+     * @return (String) The time when the prefix list was created.
      * 
      */
     public String createTime() {
@@ -75,35 +75,35 @@ public final class GetPrefixListsList {
         return this.entrys;
     }
     /**
-     * @return The ID of the Prefix List.
+     * @return (String) The ID of the Prefix List.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The IP version of the prefix list.
+     * @return (String) The IP version of the prefix list.
      * 
      */
     public String ipVersion() {
         return this.ipVersion;
     }
     /**
-     * @return The maximum number of entries for CIDR address blocks in the prefix list.
+     * @return (Int) The maximum number of entries for CIDR address blocks in the prefix list.
      * 
      */
     public Integer maxEntries() {
         return this.maxEntries;
     }
     /**
-     * @return The description of the prefix list.
+     * @return (String) The description of the prefix list.
      * 
      */
     public String prefixListDescription() {
         return this.prefixListDescription;
     }
     /**
-     * @return The ID of the query Prefix List.
+     * @return (String) The ID of the query Prefix List.
      * 
      */
     public String prefixListId() {
@@ -117,7 +117,7 @@ public final class GetPrefixListsList {
         return this.prefixListName;
     }
     /**
-     * @return The share type of the prefix list.
+     * @return (String) The share type of the prefix list.
      * 
      */
     public String shareType() {

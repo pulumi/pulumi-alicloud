@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ProjectPropertiesTableLifecycle {
     /**
-     * @return Project type
+     * @return (String) Project type
      * 
      */
     private @Nullable String type;
@@ -24,7 +24,7 @@ public final class ProjectPropertiesTableLifecycle {
 
     private ProjectPropertiesTableLifecycle() {}
     /**
-     * @return Project type
+     * @return (String) Project type
      * 
      */
     public Optional<String> type() {

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDefenseRulesRuleConfigTimeConfigTimePeriodResult
     {
         /// <summary>
-        /// The end time of each day when the rule is effective.
+        /// (Int) The end time of each day when the rule is effective.
         /// </summary>
         public readonly int End;
         /// <summary>
-        /// The start time of each day when the rule is effective.
+        /// (Int) The start time of each day when the rule is effective.
         /// </summary>
         public readonly int Start;
 

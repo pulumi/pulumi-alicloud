@@ -45,7 +45,7 @@ public final class BgpPolicyContent {
      */
     private @Nullable List<BgpPolicyContentFingerPrintRuleList> fingerPrintRuleLists;
     /**
-     * @return Smart mode. Valid values: weak, hard, and default.
+     * @return Smart mode. Valid values: `weak`, `hard`, and `default`.
      * 
      */
     private @Nullable String intelligenceLevel;
@@ -127,7 +127,7 @@ public final class BgpPolicyContent {
         return this.fingerPrintRuleLists == null ? List.of() : this.fingerPrintRuleLists;
     }
     /**
-     * @return Smart mode. Valid values: weak, hard, and default.
+     * @return Smart mode. Valid values: `weak`, `hard`, and `default`.
      * 
      */
     public Optional<String> intelligenceLevel() {

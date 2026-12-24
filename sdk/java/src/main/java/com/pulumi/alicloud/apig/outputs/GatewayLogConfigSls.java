@@ -5,6 +5,7 @@ package com.pulumi.alicloud.apig.outputs;
 
 import com.pulumi.core.annotations.CustomType;
 import java.lang.Boolean;
+import java.lang.String;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -12,18 +13,30 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayLogConfigSls {
     /**
-     * @return The Simple Log Service configuration for the gateway.
+     * @return Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
      * 
      */
     private @Nullable Boolean enable;
+    /**
+     * @return The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+     * 
+     */
+    private @Nullable String projectName;
 
     private GatewayLogConfigSls() {}
     /**
-     * @return The Simple Log Service configuration for the gateway.
+     * @return Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `false`.
      * 
      */
     public Optional<Boolean> enable() {
         return Optional.ofNullable(this.enable);
+    }
+    /**
+     * @return The name of an existing SLS project. It takes effect together with `enable`: when `enable` is `true`, the gateway writes its logs to this project. When `enable` is `false`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+     * 
+     */
+    public Optional<String> projectName() {
+        return Optional.ofNullable(this.projectName);
     }
 
     public static Builder builder() {
@@ -36,10 +49,12 @@ public final class GatewayLogConfigSls {
     @CustomType.Builder
     public static final class Builder {
         private @Nullable Boolean enable;
+        private @Nullable String projectName;
         public Builder() {}
         public Builder(GatewayLogConfigSls defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.enable = defaults.enable;
+    	      this.projectName = defaults.projectName;
         }
 
         @CustomType.Setter
@@ -48,9 +63,16 @@ public final class GatewayLogConfigSls {
             this.enable = enable;
             return this;
         }
+        @CustomType.Setter
+        public Builder projectName(@Nullable String projectName) {
+
+            this.projectName = projectName;
+            return this;
+        }
         public GatewayLogConfigSls build() {
             final var _resultValue = new GatewayLogConfigSls();
             _resultValue.enable = enable;
+            _resultValue.projectName = projectName;
             return _resultValue;
         }
     }

@@ -26,22 +26,22 @@ public final class GetClustersCluster {
      */
     private List<GetClustersClusterAccessInfo> accessInfos;
     /**
-     * @return Whether flexible expansion is allowed.
+     * @return (Bool) Whether flexible expansion is allowed.
      * 
      */
     private Boolean autoScalingAllowed;
     /**
-     * @return Whether to allow expansion by load.
+     * @return (Bool) Whether to allow expansion by load.
      * 
      */
     private Boolean autoScalingByLoadAllowed;
     /**
-     * @return Whether to enable elastic expansion.
+     * @return (Bool) Whether to enable elastic expansion.
      * 
      */
     private Boolean autoScalingEnable;
     /**
-     * @return Whether to allow the use of elastic scaling bidding instances.
+     * @return (Bool) Whether to allow the use of elastic scaling bidding instances.
      * 
      */
     private Boolean autoScalingSpotWithLimitAllowed;
@@ -51,58 +51,62 @@ public final class GetClustersCluster {
      */
     private List<GetClustersClusterBootstrapActionList> bootstrapActionLists;
     /**
-     * @return The result of the boot operation.
+     * @return (Bool) The result of the boot operation.
      * 
      */
     private Boolean bootstrapFailed;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The ID of the associated cluster.
      * 
      */
     private String clusterId;
     /**
-     * @return The ClusterName.
+     * @return The cluster name.
      * 
      */
     private String clusterName;
     /**
-     * @return Cluster tag, no need to pay attention.
+     * @return (String) Cluster tag, no need to pay attention.
      * 
      */
     private String createResource;
     /**
-     * @return The creation time of the resource.
+     * @return (String) Creation time.
      * 
      */
     private String createTime;
     /**
-     * @return How to create a cluster.
+     * @return How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
      * 
      */
     private String createType;
     /**
-     * @return The hosting type of the cluster.
+     * @return The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
      * 
      */
     private String depositType;
     /**
-     * @return High security cluster.
+     * @return (Bool) High security cluster.
      * 
      */
     private Boolean easEnable;
     /**
-     * @return The expiration time of the cluster.
+     * @return (String) Timeout time.
      * 
      */
     private String expiredTime;
     /**
-     * @return Additional information for Stack.
+     * @return (String) Additional information for Stack.
      * 
      */
     private String extraInfo;
+    /**
+     * @return (Bool) Whether the cluster has an uncompleted order.
+     * 
+     */
     private Boolean hasUncompletedOrder;
     /**
-     * @return High availability cluster.
+     * @return (Bool) High availability cluster.
      * 
      */
     private Boolean highAvailabilityEnable;
@@ -116,39 +120,43 @@ public final class GetClustersCluster {
      * 
      */
     private List<GetClustersClusterHostPoolInfo> hostPoolInfos;
+    /**
+     * @return (String) The ID of the Cluster.
+     * 
+     */
     private String id;
     /**
-     * @return The ID of the image used to create the cluster.
+     * @return (String) The ID of the image used to create the cluster.
      * 
      */
     private String imageId;
     /**
-     * @return Whether to use Hive local Metabase.
+     * @return (Bool) Whether to use Hive local Metabase.
      * 
      */
     private Boolean localMetaDb;
     /**
-     * @return The host type of the cluster. The default is ECS.
+     * @return The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
      * 
      */
     private String machineType;
     /**
-     * @return Metadata type:
+     * @return (String) Metadata type.
      * 
      */
     private String metaStoreType;
     /**
-     * @return Cluster network type.
+     * @return (String) Cluster network type.
      * 
      */
     private String netType;
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     private String paymentType;
     /**
-     * @return The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * @return (String) Package year and month time (days).
      * 
      */
     private Integer period;
@@ -158,22 +166,22 @@ public final class GetClustersCluster {
      */
     private List<GetClustersClusterRelateClusterInfo> relateClusterInfos;
     /**
-     * @return Whether to allow disk expansion:
+     * @return (Bool) Whether to allow disk expansion.
      * 
      */
     private Boolean resizeDiskEnable;
     /**
-     * @return The time (in seconds) that has been running.
+     * @return (Int) The time (in seconds) that has been running.
      * 
      */
     private Integer runningTime;
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The name of the security group.
+     * @return (String) The name of the security group.
      * 
      */
     private String securityGroupName;
@@ -183,37 +191,37 @@ public final class GetClustersCluster {
      */
     private List<GetClustersClusterSoftwareInfo> softwareInfos;
     /**
-     * @return Cluster startup time.
+     * @return (String) Cluster startup time.
      * 
      */
     private String startTime;
     /**
-     * @return The cluster status.
+     * @return (String) The status of the associated cluster.
      * 
      */
     private String status;
     /**
-     * @return Cluster stop time.
+     * @return (String) Cluster stop time.
      * 
      */
     private String stopTime;
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return Disk type.
+     * @return (String) Disk type.
      * 
      */
     private String type;
     /**
-     * @return The EMR permission name used.
+     * @return (String) The EMR permission name used.
      * 
      */
     private String userDefinedEmrEcsRole;
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     private String userId;
@@ -223,12 +231,12 @@ public final class GetClustersCluster {
      */
     private String vpcId;
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     private String vswitchId;
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     private String zoneId;
@@ -242,28 +250,28 @@ public final class GetClustersCluster {
         return this.accessInfos;
     }
     /**
-     * @return Whether flexible expansion is allowed.
+     * @return (Bool) Whether flexible expansion is allowed.
      * 
      */
     public Boolean autoScalingAllowed() {
         return this.autoScalingAllowed;
     }
     /**
-     * @return Whether to allow expansion by load.
+     * @return (Bool) Whether to allow expansion by load.
      * 
      */
     public Boolean autoScalingByLoadAllowed() {
         return this.autoScalingByLoadAllowed;
     }
     /**
-     * @return Whether to enable elastic expansion.
+     * @return (Bool) Whether to enable elastic expansion.
      * 
      */
     public Boolean autoScalingEnable() {
         return this.autoScalingEnable;
     }
     /**
-     * @return Whether to allow the use of elastic scaling bidding instances.
+     * @return (Bool) Whether to allow the use of elastic scaling bidding instances.
      * 
      */
     public Boolean autoScalingSpotWithLimitAllowed() {
@@ -277,80 +285,84 @@ public final class GetClustersCluster {
         return this.bootstrapActionLists;
     }
     /**
-     * @return The result of the boot operation.
+     * @return (Bool) The result of the boot operation.
      * 
      */
     public Boolean bootstrapFailed() {
         return this.bootstrapFailed;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The ID of the associated cluster.
      * 
      */
     public String clusterId() {
         return this.clusterId;
     }
     /**
-     * @return The ClusterName.
+     * @return The cluster name.
      * 
      */
     public String clusterName() {
         return this.clusterName;
     }
     /**
-     * @return Cluster tag, no need to pay attention.
+     * @return (String) Cluster tag, no need to pay attention.
      * 
      */
     public String createResource() {
         return this.createResource;
     }
     /**
-     * @return The creation time of the resource.
+     * @return (String) Creation time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return How to create a cluster.
+     * @return How to create a cluster. Valid values: `ON-DEMAND`, `MANUAL`.
      * 
      */
     public String createType() {
         return this.createType;
     }
     /**
-     * @return The hosting type of the cluster.
+     * @return The hosting type of the cluster. Valid values: `HALF_MANAGED`, `MANAGED`.
      * 
      */
     public String depositType() {
         return this.depositType;
     }
     /**
-     * @return High security cluster.
+     * @return (Bool) High security cluster.
      * 
      */
     public Boolean easEnable() {
         return this.easEnable;
     }
     /**
-     * @return The expiration time of the cluster.
+     * @return (String) Timeout time.
      * 
      */
     public String expiredTime() {
         return this.expiredTime;
     }
     /**
-     * @return Additional information for Stack.
+     * @return (String) Additional information for Stack.
      * 
      */
     public String extraInfo() {
         return this.extraInfo;
     }
+    /**
+     * @return (Bool) Whether the cluster has an uncompleted order.
+     * 
+     */
     public Boolean hasUncompletedOrder() {
         return this.hasUncompletedOrder;
     }
     /**
-     * @return High availability cluster.
+     * @return (Bool) High availability cluster.
      * 
      */
     public Boolean highAvailabilityEnable() {
@@ -370,53 +382,57 @@ public final class GetClustersCluster {
     public List<GetClustersClusterHostPoolInfo> hostPoolInfos() {
         return this.hostPoolInfos;
     }
+    /**
+     * @return (String) The ID of the Cluster.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the image used to create the cluster.
+     * @return (String) The ID of the image used to create the cluster.
      * 
      */
     public String imageId() {
         return this.imageId;
     }
     /**
-     * @return Whether to use Hive local Metabase.
+     * @return (Bool) Whether to use Hive local Metabase.
      * 
      */
     public Boolean localMetaDb() {
         return this.localMetaDb;
     }
     /**
-     * @return The host type of the cluster. The default is ECS.
+     * @return The host type of the cluster. The default is ECS. Valid values: `DOCKER`, `ECS`, `PYHSICAL_MACHINE`, `ECS_FROM_ECM_HOSTPOOL`.
      * 
      */
     public String machineType() {
         return this.machineType;
     }
     /**
-     * @return Metadata type:
+     * @return (String) Metadata type.
      * 
      */
     public String metaStoreType() {
         return this.metaStoreType;
     }
     /**
-     * @return Cluster network type.
+     * @return (String) Cluster network type.
      * 
      */
     public String netType() {
         return this.netType;
     }
     /**
-     * @return The payment type of the resource.
+     * @return (String) The payment type of the resource.
      * 
      */
     public String paymentType() {
         return this.paymentType;
     }
     /**
-     * @return The package year and month time of the machine group. The Valid Values : `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * @return (String) Package year and month time (days).
      * 
      */
     public Integer period() {
@@ -430,28 +446,28 @@ public final class GetClustersCluster {
         return this.relateClusterInfos;
     }
     /**
-     * @return Whether to allow disk expansion:
+     * @return (Bool) Whether to allow disk expansion.
      * 
      */
     public Boolean resizeDiskEnable() {
         return this.resizeDiskEnable;
     }
     /**
-     * @return The time (in seconds) that has been running.
+     * @return (Int) The time (in seconds) that has been running.
      * 
      */
     public Integer runningTime() {
         return this.runningTime;
     }
     /**
-     * @return The ID of the security group.
+     * @return (String) The ID of the security group.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The name of the security group.
+     * @return (String) The name of the security group.
      * 
      */
     public String securityGroupName() {
@@ -465,49 +481,49 @@ public final class GetClustersCluster {
         return this.softwareInfos;
     }
     /**
-     * @return Cluster startup time.
+     * @return (String) Cluster startup time.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return The cluster status.
+     * @return (String) The status of the associated cluster.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Cluster stop time.
+     * @return (String) Cluster stop time.
      * 
      */
     public String stopTime() {
         return this.stopTime;
     }
     /**
-     * @return A mapping of tags to assign to the resource.
+     * @return (Map) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return Disk type.
+     * @return (String) Disk type.
      * 
      */
     public String type() {
         return this.type;
     }
     /**
-     * @return The EMR permission name used.
+     * @return (String) The EMR permission name used.
      * 
      */
     public String userDefinedEmrEcsRole() {
         return this.userDefinedEmrEcsRole;
     }
     /**
-     * @return The user ID.
+     * @return (String) The user ID.
      * 
      */
     public String userId() {
@@ -521,14 +537,14 @@ public final class GetClustersCluster {
         return this.vpcId;
     }
     /**
-     * @return The vswitch id.
+     * @return (String) The vswitch id.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return The zone ID.
+     * @return (String) The zone ID.
      * 
      */
     public String zoneId() {

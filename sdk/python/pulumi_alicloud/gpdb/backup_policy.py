@@ -29,25 +29,22 @@ class BackupPolicyArgs:
         The set of arguments for constructing a BackupPolicy resource.
 
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
+               
                > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Value Description:
-               - **Monday**: Monday.
-               - **Tuesday**: Tuesday.
-               - **Wednesday**: Wednesday.
-               - **Thursday**: Thursday.
-               - **Friday**: Friday.
-               - **Saturday**: Saturday.
-               - **Sunday**: Sunday.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
-        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
         :param pulumi.Input[_builtins.bool] enable_recovery_point: Whether to enable automatic recovery points. Value Description:
                - **true**: enabled.
                - **false**: Closed.
-        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Value Description:
-               - **1**: Hourly.
-               - **2**: Every two hours.
-               - **4**: Every four hours.
-               - **8**: Every eight hours.
+        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Supported values:
         """
         pulumi.set(__self__, "db_instance_id", db_instance_id)
         pulumi.set(__self__, "preferred_backup_period", preferred_backup_period)
@@ -64,6 +61,7 @@ class BackupPolicyArgs:
     def db_instance_id(self) -> pulumi.Input[_builtins.str]:
         """
         The instance ID.
+
         > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
         """
         return pulumi.get(self, "db_instance_id")
@@ -76,14 +74,14 @@ class BackupPolicyArgs:
     @pulumi.getter(name="preferredBackupPeriod")
     def preferred_backup_period(self) -> pulumi.Input[_builtins.str]:
         """
-        Data backup cycle. Separate multiple values with commas (,). Value Description:
-        - **Monday**: Monday.
-        - **Tuesday**: Tuesday.
-        - **Wednesday**: Wednesday.
-        - **Thursday**: Thursday.
-        - **Friday**: Friday.
-        - **Saturday**: Saturday.
-        - **Sunday**: Sunday.
+        Data backup cycle. Separate multiple values with commas (,). Supported values:
+        - `Monday`: Monday.
+        - `Tuesday`: Tuesday.
+        - `Wednesday`: Wednesday.
+        - `Thursday`: Thursday.
+        - `Friday`: Friday.
+        - `Saturday`: Saturday.
+        - `Sunday`: Sunday.
         """
         return pulumi.get(self, "preferred_backup_period")
 
@@ -107,7 +105,7 @@ class BackupPolicyArgs:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Data backup retention days.
+        Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -133,11 +131,7 @@ class BackupPolicyArgs:
     @pulumi.getter(name="recoveryPointPeriod")
     def recovery_point_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Recovery point frequency. Value Description:
-        - **1**: Hourly.
-        - **2**: Every two hours.
-        - **4**: Every four hours.
-        - **8**: Every eight hours.
+        Recovery point frequency. Supported values:
         """
         return pulumi.get(self, "recovery_point_period")
 
@@ -158,26 +152,23 @@ class _BackupPolicyState:
         """
         Input properties used for looking up and filtering BackupPolicy resources.
 
-        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
+               
                > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
         :param pulumi.Input[_builtins.bool] enable_recovery_point: Whether to enable automatic recovery points. Value Description:
                - **true**: enabled.
                - **false**: Closed.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Value Description:
-               - **Monday**: Monday.
-               - **Tuesday**: Tuesday.
-               - **Wednesday**: Wednesday.
-               - **Thursday**: Thursday.
-               - **Friday**: Friday.
-               - **Saturday**: Saturday.
-               - **Sunday**: Sunday.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
-        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Value Description:
-               - **1**: Hourly.
-               - **2**: Every two hours.
-               - **4**: Every four hours.
-               - **8**: Every eight hours.
+        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Supported values:
         """
         if backup_retention_period is not None:
             pulumi.set(__self__, "backup_retention_period", backup_retention_period)
@@ -196,7 +187,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Data backup retention days.
+        Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -209,6 +200,7 @@ class _BackupPolicyState:
     def db_instance_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The instance ID.
+
         > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
         """
         return pulumi.get(self, "db_instance_id")
@@ -235,14 +227,14 @@ class _BackupPolicyState:
     @pulumi.getter(name="preferredBackupPeriod")
     def preferred_backup_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Data backup cycle. Separate multiple values with commas (,). Value Description:
-        - **Monday**: Monday.
-        - **Tuesday**: Tuesday.
-        - **Wednesday**: Wednesday.
-        - **Thursday**: Thursday.
-        - **Friday**: Friday.
-        - **Saturday**: Saturday.
-        - **Sunday**: Sunday.
+        Data backup cycle. Separate multiple values with commas (,). Supported values:
+        - `Monday`: Monday.
+        - `Tuesday`: Tuesday.
+        - `Wednesday`: Wednesday.
+        - `Thursday`: Thursday.
+        - `Friday`: Friday.
+        - `Saturday`: Saturday.
+        - `Sunday`: Sunday.
         """
         return pulumi.get(self, "preferred_backup_period")
 
@@ -266,11 +258,7 @@ class _BackupPolicyState:
     @pulumi.getter(name="recoveryPointPeriod")
     def recovery_point_period(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Recovery point frequency. Value Description:
-        - **1**: Hourly.
-        - **2**: Every two hours.
-        - **4**: Every four hours.
-        - **8**: Every eight hours.
+        Recovery point frequency. Supported values:
         """
         return pulumi.get(self, "recovery_point_period")
 
@@ -382,26 +370,23 @@ class BackupPolicy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
+               
                > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
         :param pulumi.Input[_builtins.bool] enable_recovery_point: Whether to enable automatic recovery points. Value Description:
                - **true**: enabled.
                - **false**: Closed.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Value Description:
-               - **Monday**: Monday.
-               - **Tuesday**: Tuesday.
-               - **Wednesday**: Wednesday.
-               - **Thursday**: Thursday.
-               - **Friday**: Friday.
-               - **Saturday**: Saturday.
-               - **Sunday**: Sunday.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
-        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Value Description:
-               - **1**: Hourly.
-               - **2**: Every two hours.
-               - **4**: Every four hours.
-               - **8**: Every eight hours.
+        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Supported values:
         """
         ...
     @overload
@@ -562,26 +547,23 @@ class BackupPolicy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days.
+        :param pulumi.Input[_builtins.int] backup_retention_period: Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
         :param pulumi.Input[_builtins.str] db_instance_id: The instance ID.
+               
                > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
         :param pulumi.Input[_builtins.bool] enable_recovery_point: Whether to enable automatic recovery points. Value Description:
                - **true**: enabled.
                - **false**: Closed.
-        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Value Description:
-               - **Monday**: Monday.
-               - **Tuesday**: Tuesday.
-               - **Wednesday**: Wednesday.
-               - **Thursday**: Thursday.
-               - **Friday**: Friday.
-               - **Saturday**: Saturday.
-               - **Sunday**: Sunday.
+        :param pulumi.Input[_builtins.str] preferred_backup_period: Data backup cycle. Separate multiple values with commas (,). Supported values:
+               - `Monday`: Monday.
+               - `Tuesday`: Tuesday.
+               - `Wednesday`: Wednesday.
+               - `Thursday`: Thursday.
+               - `Friday`: Friday.
+               - `Saturday`: Saturday.
+               - `Sunday`: Sunday.
         :param pulumi.Input[_builtins.str] preferred_backup_time: Data backup time. Format: HH:mmZ-HH:mmZ(UTC time).
-        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Value Description:
-               - **1**: Hourly.
-               - **2**: Every two hours.
-               - **4**: Every four hours.
-               - **8**: Every eight hours.
+        :param pulumi.Input[_builtins.str] recovery_point_period: Recovery point frequency. Supported values:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -617,7 +599,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="backupRetentionPeriod")
     def backup_retention_period(self) -> pulumi.Output[_builtins.int]:
         """
-        Data backup retention days.
+        Data backup retention days. Valid values: `1` to `7`. Default value: `7`.
         """
         return pulumi.get(self, "backup_retention_period")
 
@@ -626,6 +608,7 @@ class BackupPolicy(pulumi.CustomResource):
     def db_instance_id(self) -> pulumi.Output[_builtins.str]:
         """
         The instance ID.
+
         > **NOTE:**  You can call the DescribeDBInstances operation to view the details of all AnalyticDB PostgreSQL instances in the target region, including the instance ID.
         """
         return pulumi.get(self, "db_instance_id")
@@ -644,14 +627,14 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="preferredBackupPeriod")
     def preferred_backup_period(self) -> pulumi.Output[_builtins.str]:
         """
-        Data backup cycle. Separate multiple values with commas (,). Value Description:
-        - **Monday**: Monday.
-        - **Tuesday**: Tuesday.
-        - **Wednesday**: Wednesday.
-        - **Thursday**: Thursday.
-        - **Friday**: Friday.
-        - **Saturday**: Saturday.
-        - **Sunday**: Sunday.
+        Data backup cycle. Separate multiple values with commas (,). Supported values:
+        - `Monday`: Monday.
+        - `Tuesday`: Tuesday.
+        - `Wednesday`: Wednesday.
+        - `Thursday`: Thursday.
+        - `Friday`: Friday.
+        - `Saturday`: Saturday.
+        - `Sunday`: Sunday.
         """
         return pulumi.get(self, "preferred_backup_period")
 
@@ -667,11 +650,7 @@ class BackupPolicy(pulumi.CustomResource):
     @pulumi.getter(name="recoveryPointPeriod")
     def recovery_point_period(self) -> pulumi.Output[_builtins.str]:
         """
-        Recovery point frequency. Value Description:
-        - **1**: Hourly.
-        - **2**: Every two hours.
-        - **4**: Every four hours.
-        - **8**: Every eight hours.
+        Recovery point frequency. Supported values:
         """
         return pulumi.get(self, "recovery_point_period")
 

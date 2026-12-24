@@ -38,14 +38,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      * 
      */
     @Import(name="allocationStrategy")
     private @Nullable Output<String> allocationStrategy;
 
     /**
-     * @return The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * @return The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      * 
      */
     public Optional<Output<String>> allocationStrategy() {
@@ -53,14 +53,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+     * Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
      * 
      */
     @Import(name="autoRebalance")
     private @Nullable Output<Boolean> autoRebalance;
 
     /**
-     * @return Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+     * @return Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
      * 
      */
     public Optional<Output<Boolean>> autoRebalance() {
@@ -83,14 +83,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+     * The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
      * 
      */
     @Import(name="balanceMode")
     private @Nullable Output<String> balanceMode;
 
     /**
-     * @return The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+     * @return The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
      * 
      */
     public Optional<Output<String>> balanceMode() {
@@ -98,14 +98,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     @Import(name="capacityOptionsCompensateWithOnDemand")
     private @Nullable Output<Boolean> capacityOptionsCompensateWithOnDemand;
 
     /**
-     * @return Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+     * @return Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<Boolean>> capacityOptionsCompensateWithOnDemand() {
@@ -113,14 +113,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 0.
+     * The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
      * 
      */
     @Import(name="capacityOptionsOnDemandBaseCapacity")
     private @Nullable Output<Integer> capacityOptionsOnDemandBaseCapacity;
 
     /**
-     * @return The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 0.
+     * @return The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
      * 
      */
     public Optional<Output<Integer>> capacityOptionsOnDemandBaseCapacity() {
@@ -128,14 +128,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. &#39;on_demand_base_capacity&#39; specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 100.
+     * The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `onDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
      * 
      */
     @Import(name="capacityOptionsOnDemandPercentageAboveBaseCapacity")
     private @Nullable Output<Integer> capacityOptionsOnDemandPercentageAboveBaseCapacity;
 
     /**
-     * @return The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. &#39;on_demand_base_capacity&#39; specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 100.
+     * @return The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `onDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
      * 
      */
     public Optional<Output<Integer>> capacityOptionsOnDemandPercentageAboveBaseCapacity() {
@@ -143,14 +143,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+     * The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
      * 
      */
     @Import(name="capacityOptionsPriceComparisonMode")
     private @Nullable Output<String> capacityOptionsPriceComparisonMode;
 
     /**
-     * @return The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+     * @return The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
      * 
      */
     public Optional<Output<String>> capacityOptionsPriceComparisonMode() {
@@ -158,14 +158,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify &#39;compensate_with_on_demand&#39;, it may result in a higher percentage of pay-as-you-go instances compared to the value of &#39;on_demand_percentage_above_base_capacity&#39;. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify &#39;compensate_with_on_demand&#39;, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+     * Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `onDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
      * 
      */
     @Import(name="capacityOptionsSpotAutoReplaceOnDemand")
     private @Nullable Output<Boolean> capacityOptionsSpotAutoReplaceOnDemand;
 
     /**
-     * @return Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify &#39;compensate_with_on_demand&#39;, it may result in a higher percentage of pay-as-you-go instances compared to the value of &#39;on_demand_percentage_above_base_capacity&#39;. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify &#39;compensate_with_on_demand&#39;, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+     * @return Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `onDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<Boolean>> capacityOptionsSpotAutoReplaceOnDemand() {
@@ -173,14 +173,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+     * Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     @Import(name="compensateWithOnDemand")
     private @Nullable Output<Boolean> compensateWithOnDemand;
 
     /**
-     * @return Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+     * @return Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
      * 
      */
     public Optional<Output<Boolean>> compensateWithOnDemand() {
@@ -237,14 +237,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Expected number of ECS instances in the scaling group. Value range: [min_size, maxSize].
+     * Expected number of ECS instances in the scaling group. Value range: [`minSize`, `maxSize`].
      * 
      */
     @Import(name="desiredCapacity")
     private @Nullable Output<Integer> desiredCapacity;
 
     /**
-     * @return Expected number of ECS instances in the scaling group. Value range: [min_size, maxSize].
+     * @return Expected number of ECS instances in the scaling group. Value range: [`minSize`, `maxSize`].
      * 
      */
     public Optional<Output<Integer>> desiredCapacity() {
@@ -267,14 +267,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+     * Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
      * 
      */
     @Import(name="groupType")
     private @Nullable Output<String> groupType;
 
     /**
-     * @return Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+     * @return Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
      * 
      */
     public Optional<Output<String>> groupType() {
@@ -282,14 +282,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+     * Resource type within scaling group. Default to `ECS`. It conflicts with `healthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
      * 
      */
     @Import(name="healthCheckType")
     private @Nullable Output<String> healthCheckType;
 
     /**
-     * @return Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+     * @return Resource type within scaling group. Default to `ECS`. It conflicts with `healthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
      * 
      */
     public Optional<Output<String>> healthCheckType() {
@@ -297,14 +297,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+     * The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
      * 
      */
     @Import(name="healthCheckTypes")
     private @Nullable Output<List<String>> healthCheckTypes;
 
     /**
-     * @return The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+     * @return The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
      * 
      */
     public Optional<Output<List<String>>> healthCheckTypes() {
@@ -413,7 +413,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
+     * 
+     * &gt; **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
      * 
      */
     @Import(name="maxSize", required=true)
@@ -421,7 +422,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
+     * 
+     * &gt; **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
      * 
      */
     public Output<Integer> maxSize() {
@@ -430,7 +432,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
+     * 
+     * &gt; **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
      * 
      */
     @Import(name="minSize", required=true)
@@ -438,7 +441,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-     * **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
+     * 
+     * &gt; **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
      * 
      */
     public Output<Integer> minSize() {
@@ -446,14 +450,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+     * Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
      * 
      */
     @Import(name="multiAzPolicy")
     private @Nullable Output<String> multiAzPolicy;
 
     /**
-     * @return Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+     * @return Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
      * 
      */
     public Optional<Output<String>> multiAzPolicy() {
@@ -559,14 +563,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+     * The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
      * 
      */
     @Import(name="scalingPolicy")
     private @Nullable Output<String> scalingPolicy;
 
     /**
-     * @return The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+     * @return The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
      * 
      */
     public Optional<Output<String>> scalingPolicy() {
@@ -574,14 +578,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      * 
      */
     @Import(name="spotAllocationStrategy")
     private @Nullable Output<String> spotAllocationStrategy;
 
     /**
-     * @return The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+     * @return The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
      * 
      */
     public Optional<Output<String>> spotAllocationStrategy() {
@@ -619,14 +623,14 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+     * The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
      * 
      */
     @Import(name="stopInstanceTimeout")
     private @Nullable Output<Integer> stopInstanceTimeout;
 
     /**
-     * @return The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+     * @return The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
      * 
      */
     public Optional<Output<Integer>> stopInstanceTimeout() {
@@ -653,7 +657,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * It has been deprecated from version 1.7.1 and new field &#39;vswitch_ids&#39; replaces it.
+     * It has been deprecated from version 1.7.1 and new field `vswitchIds` replaces it.
      * 
      * @deprecated Field &#39;vswitch_id&#39; has been deprecated from provider version 1.7.1, and new field &#39;vswitch_ids&#39; can replace it.
      * 
@@ -663,7 +667,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> vswitchId;
 
     /**
-     * @return It has been deprecated from version 1.7.1 and new field &#39;vswitch_ids&#39; replaces it.
+     * @return It has been deprecated from version 1.7.1 and new field `vswitchIds` replaces it.
      * 
      * @deprecated Field &#39;vswitch_id&#39; has been deprecated from provider version 1.7.1, and new field &#39;vswitch_ids&#39; can replace it.
      * 
@@ -785,7 +789,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allocationStrategy The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+         * @param allocationStrategy The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
          * 
          * @return builder
          * 
@@ -796,7 +800,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param allocationStrategy The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+         * @param allocationStrategy The allocation policy of instances. Auto Scaling selects instance types based on the allocation policy to create instances. The policy can be applied to pay-as-you-go instances and preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
          * 
          * @return builder
          * 
@@ -806,7 +810,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRebalance Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+         * @param autoRebalance Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
          * 
          * @return builder
          * 
@@ -817,7 +821,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param autoRebalance Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: false, true.
+         * @param autoRebalance Specifies whether to enable automatic rebalancing for the scaling group. This parameter takes effect only when BalancedOnly is enabled for a zone-balanced scaling group. Valid values: `false`, `true`.
          * 
          * @return builder
          * 
@@ -848,7 +852,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param balanceMode The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+         * @param balanceMode The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
          * 
          * @return builder
          * 
@@ -859,7 +863,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param balanceMode The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: BalancedBestEffort, BalancedOnly.
+         * @param balanceMode The zone balancing mode. This parameter takes effect only when zone balancing is enabled. Valid values: `BalancedBestEffort`, `BalancedOnly`.
          * 
          * @return builder
          * 
@@ -869,7 +873,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsCompensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+         * @param capacityOptionsCompensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -880,7 +884,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsCompensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+         * @param capacityOptionsCompensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -890,7 +894,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsOnDemandBaseCapacity The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 0.
+         * @param capacityOptionsOnDemandBaseCapacity The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
          * 
          * @return builder
          * 
@@ -901,7 +905,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsOnDemandBaseCapacity The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: 0 to 1000. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 0.
+         * @param capacityOptionsOnDemandBaseCapacity The minimum number of pay-as-you-go instances that must be contained in the scaling group. When the actual number of pay-as-you-go instances in the scaling group drops below the value of this parameter, Auto Scaling preferentially creates pay-as-you-go instances. Valid values: `0` to `1000`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 0.
          * 
          * @return builder
          * 
@@ -911,7 +915,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsOnDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. &#39;on_demand_base_capacity&#39; specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 100.
+         * @param capacityOptionsOnDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `onDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
          * 
          * @return builder
          * 
@@ -922,7 +926,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsOnDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. &#39;on_demand_base_capacity&#39; specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: 0 to 100. If you set &#39;multi_az_policy&#39; to COMPOSABLE, the default value of this parameter is 100.
+         * @param capacityOptionsOnDemandPercentageAboveBaseCapacity The percentage of pay-as-you-go instances in the excess instances when the minimum number of pay-as-you-go instances is reached. `onDemandBaseCapacity` specifies the minimum number of pay-as-you-go instances that must be contained in the scaling group. Valid values: `0` to `100`. If you set `multiAzPolicy` to COMPOSABLE, the default value of this parameter is 100.
          * 
          * @return builder
          * 
@@ -932,7 +936,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsPriceComparisonMode The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+         * @param capacityOptionsPriceComparisonMode The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
          * 
          * @return builder
          * 
@@ -943,7 +947,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsPriceComparisonMode The price comparison mode. Valid values: PricePerUnit,PricePerVCpu. Default value: PricePerUnit.
+         * @param capacityOptionsPriceComparisonMode The price comparison mode. Valid values: `PricePerUnit`,`PricePerVCpu`. Default value: `PricePerUnit`.
          * 
          * @return builder
          * 
@@ -953,7 +957,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsSpotAutoReplaceOnDemand Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify &#39;compensate_with_on_demand&#39;, it may result in a higher percentage of pay-as-you-go instances compared to the value of &#39;on_demand_percentage_above_base_capacity&#39;. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify &#39;compensate_with_on_demand&#39;, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+         * @param capacityOptionsSpotAutoReplaceOnDemand Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `onDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -964,7 +968,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param capacityOptionsSpotAutoReplaceOnDemand Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify &#39;compensate_with_on_demand&#39;, it may result in a higher percentage of pay-as-you-go instances compared to the value of &#39;on_demand_percentage_above_base_capacity&#39;. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify &#39;compensate_with_on_demand&#39;, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: true, false.
+         * @param capacityOptionsSpotAutoReplaceOnDemand Specifies whether to replace pay-as-you-go instances with preemptible instances. If you specify `compensateWithOnDemand`, it may result in a higher percentage of pay-as-you-go instances compared to the value of `onDemandPercentageAboveBaseCapacity`. If you specify this parameter, Auto Scaling preferentially deploys preemptible instances to replace the surplus pay-as-you-go instances when preemptible instance types are available. If you specify `compensateWithOnDemand`, Auto Scaling creates pay-as-you-go instances when preemptible instance types are insufficient. To avoid retaining these pay-as-you-go instances for extended periods, Auto Scaling attempts to replace them with preemptible instances when sufficient preemptible instance types become available. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -974,7 +978,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+         * @param compensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -985,7 +989,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param compensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set &#39;multi_az_policy&#39; to COST_OPTIMIZED. Valid values: true, false.
+         * @param compensateWithOnDemand Specifies whether to automatically create pay-as-you-go instances to meet the requirement on the number of ECS instances when the expected capacity of preemptible instances cannot be provided due to reasons such as cost-related issues and insufficient resources. This parameter is supported only if you set `multiAzPolicy` to COST_OPTIMIZED. Valid values: `true`, `false`.
          * 
          * @return builder
          * 
@@ -1074,7 +1078,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredCapacity Expected number of ECS instances in the scaling group. Value range: [min_size, maxSize].
+         * @param desiredCapacity Expected number of ECS instances in the scaling group. Value range: [`minSize`, `maxSize`].
          * 
          * @return builder
          * 
@@ -1085,7 +1089,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param desiredCapacity Expected number of ECS instances in the scaling group. Value range: [min_size, maxSize].
+         * @param desiredCapacity Expected number of ECS instances in the scaling group. Value range: [`minSize`, `maxSize`].
          * 
          * @return builder
          * 
@@ -1116,7 +1120,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupType Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+         * @param groupType Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
          * 
          * @return builder
          * 
@@ -1127,7 +1131,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupType Resource type within scaling group. Optional values: ECS, ECI. Default to ECS.
+         * @param groupType Resource type within scaling group. Optional values: ECS, ECI. Default to `ECS`. Valid values: `ECS`, `ECI`.
          * 
          * @return builder
          * 
@@ -1137,7 +1141,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckType Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+         * @param healthCheckType Resource type within scaling group. Default to `ECS`. It conflicts with `healthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
          * 
          * @return builder
          * 
@@ -1148,7 +1152,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckType Resource type within scaling group. Optional values: ECS, ECI, NONE, LOAD_BALANCER. Default to ECS.
+         * @param healthCheckType Resource type within scaling group. Default to `ECS`. It conflicts with `healthCheckTypes`. Valid values: `ECS`, `NONE`, `LOAD_BALANCER`.
          * 
          * @return builder
          * 
@@ -1158,7 +1162,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckTypes The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+         * @param healthCheckTypes The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
          * 
          * @return builder
          * 
@@ -1169,7 +1173,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckTypes The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+         * @param healthCheckTypes The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
          * 
          * @return builder
          * 
@@ -1179,7 +1183,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param healthCheckTypes The health check modes of the scaling group. Valid values: ECS, NONE, LOAD_BALANCER.
+         * @param healthCheckTypes The health check modes of the scaling group. Valid values: `ECS`, NONE, LOAD_BALANCER. It conflicts with `healthCheckType`.
          * 
          * @return builder
          * 
@@ -1351,7 +1355,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param maxSize Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-         * **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
+         * 
+         * &gt; **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
          * 
          * @return builder
          * 
@@ -1363,7 +1368,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param maxSize Maximum number of ECS instances in the scaling group. Value range: [0, 2000].
-         * **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
+         * 
+         * &gt; **NOTE:** From version 1.204.1, `maxSize` can be set to `2000`.
          * 
          * @return builder
          * 
@@ -1374,7 +1380,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param minSize Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-         * **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
+         * 
+         * &gt; **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
          * 
          * @return builder
          * 
@@ -1386,7 +1393,8 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param minSize Minimum number of ECS instances in the scaling group. Value range: [0, 2000].
-         * **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
+         * 
+         * &gt; **NOTE:** From version 1.204.1, `minSize` can be set to `2000`.
          * 
          * @return builder
          * 
@@ -1396,7 +1404,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param multiAzPolicy Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+         * @param multiAzPolicy Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
          * 
          * @return builder
          * 
@@ -1407,7 +1415,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param multiAzPolicy Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0).
+         * @param multiAzPolicy Multi-AZ scaling group ECS instance expansion and contraction strategy. PRIORITY, COMPOSABLE, BALANCE or COST_OPTIMIZED(Available since v1.54.0). Default Value: `PRIORITY`. Valid values: `PRIORITY`, `BALANCE`, `COST_OPTIMIZED`, `COMPOSABLE`.
          * 
          * @return builder
          * 
@@ -1575,7 +1583,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingPolicy The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+         * @param scalingPolicy The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
          * 
          * @return builder
          * 
@@ -1586,7 +1594,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param scalingPolicy The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease.
+         * @param scalingPolicy The reclaim mode of the scaling group. Optional values: recycle, release, forceRecycle, forceRelease. Valid values: `recycle`, `release`, `forceRecycle`, `forceRelease`.
          * 
          * @return builder
          * 
@@ -1596,7 +1604,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotAllocationStrategy The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+         * @param spotAllocationStrategy The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
          * 
          * @return builder
          * 
@@ -1607,7 +1615,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param spotAllocationStrategy The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE.
+         * @param spotAllocationStrategy The allocation policy of preemptible instances. You can use this parameter to individually specify the allocation policy for preemptible instances. This parameter takes effect only if you set MultiAZPolicy to COMPOSABLE. Valid values: `priority`, `lowestPrice`.
          * 
          * @return builder
          * 
@@ -1659,7 +1667,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stopInstanceTimeout The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+         * @param stopInstanceTimeout The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
          * 
          * @return builder
          * 
@@ -1670,7 +1678,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param stopInstanceTimeout The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: 30 to 240.
+         * @param stopInstanceTimeout The period of time required by the ECS instance to enter the Stopped state. Unit: seconds. Valid values: `30` to `240`.
          * 
          * @return builder
          * 
@@ -1705,7 +1713,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId It has been deprecated from version 1.7.1 and new field &#39;vswitch_ids&#39; replaces it.
+         * @param vswitchId It has been deprecated from version 1.7.1 and new field `vswitchIds` replaces it.
          * 
          * @return builder
          * 
@@ -1719,7 +1727,7 @@ public final class ScalingGroupArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vswitchId It has been deprecated from version 1.7.1 and new field &#39;vswitch_ids&#39; replaces it.
+         * @param vswitchId It has been deprecated from version 1.7.1 and new field `vswitchIds` replaces it.
          * 
          * @return builder
          * 

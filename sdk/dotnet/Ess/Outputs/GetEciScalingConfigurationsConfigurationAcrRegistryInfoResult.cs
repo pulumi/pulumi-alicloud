@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetEciScalingConfigurationsConfigurationAcrRegistryInfoResult
     {
         /// <summary>
-        /// Domains of the ACR registry.
+        /// (List) Domains of the ACR registry.
         /// </summary>
         public readonly ImmutableArray<string> Domains;
         /// <summary>
-        /// ID of the ACR instance.
+        /// (String) ID of the ACR instance.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Name of the ACR instance.
+        /// (String) Name of the ACR instance.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// Region ID of the ACR instance.
+        /// (String) Region ID of the ACR instance.
         /// </summary>
         public readonly string RegionId;
 

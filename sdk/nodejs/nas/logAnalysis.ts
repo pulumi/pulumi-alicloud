@@ -82,19 +82,19 @@ export class LogAnalysis extends pulumi.CustomResource {
      */
     declare public readonly fileSystemId: pulumi.Output<string>;
     /**
-     * The name of the Logstore that receives NAS logs.
+     * (String) The name of the Logstore that receives NAS logs.
      */
     declare public /*out*/ readonly logstore: pulumi.Output<string>;
     /**
-     * The name of the project that receives NAS logs.
+     * (String) The name of the project that receives NAS logs.
      */
     declare public /*out*/ readonly project: pulumi.Output<string>;
     /**
-     * The Simple Log Service region of the log project.
+     * (String) The Simple Log Service region of the log project.
      */
     declare public /*out*/ readonly region: pulumi.Output<string>;
     /**
-     * The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      */
     declare public /*out*/ readonly roleArn: pulumi.Output<string>;
 
@@ -141,19 +141,19 @@ export interface LogAnalysisState {
      */
     fileSystemId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the Logstore that receives NAS logs.
+     * (String) The name of the Logstore that receives NAS logs.
      */
     logstore?: pulumi.Input<string | undefined>;
     /**
-     * The name of the project that receives NAS logs.
+     * (String) The name of the project that receives NAS logs.
      */
     project?: pulumi.Input<string | undefined>;
     /**
-     * The Simple Log Service region of the log project.
+     * (String) The Simple Log Service region of the log project.
      */
     region?: pulumi.Input<string | undefined>;
     /**
-     * The ARN of the service role used by NAS to deliver logs to Simple Log Service.
+     * (String) The ARN of the service role used by NAS to deliver logs to Simple Log Service.
      */
     roleArn?: pulumi.Input<string | undefined>;
 }

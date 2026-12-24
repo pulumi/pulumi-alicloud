@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CS.Inputs
     public sealed class ServerlessKubernetesAddonArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ACK add-on configurations. For more config information, see cs_kubernetes_addon_metadata.
+        /// The ACK add-on configurations. For more config information, see `CsKubernetesAddonMetadata`.
         /// </summary>
         [Input("config")]
         public Input<string>? Config { get; set; }
@@ -22,33 +22,6 @@ namespace Pulumi.AliCloud.CS.Inputs
         /// Disables the automatic installation of a component. Default is `False`.
         /// 
         /// The following example is the definition of addons block, The type of this field is list:
-        /// 
-        /// ```
-        /// # install nginx ingress, conflict with ALB ingress
-        /// addons {
-        /// name = "nginx-ingress-controller"
-        /// # use internet
-        /// config = "{\"IngressSlbNetworkType\":\"internet",\"IngressSlbSpec\":\"slb.s2.small\"}"
-        /// # if use intranet, detail below.
-        /// # config = "{\"IngressSlbNetworkType\":\"intranet",\"IngressSlbSpec\":\"slb.s2.small\"}"
-        /// }
-        /// # install ALB ingress, conflict with nginx ingress
-        /// addons {
-        /// name = "alb-ingress-controller"
-        /// }
-        /// # install metric server
-        /// addons {
-        /// name = "metrics-server"
-        /// }
-        /// # install knative
-        /// addons {
-        /// name = "knative"
-        /// }
-        /// # install prometheus
-        /// addons {
-        /// name = "arms-prometheus"
-        /// }
-        /// ```
         /// </summary>
         [Input("disabled")]
         public Input<bool>? Disabled { get; set; }

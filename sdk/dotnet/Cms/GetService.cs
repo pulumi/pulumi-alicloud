@@ -14,9 +14,9 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+        /// For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+
+        /// &gt; **NOTE:** Available since v1.111.0+
         /// 
         /// &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
         /// 
@@ -44,9 +44,9 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+        /// For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+
+        /// &gt; **NOTE:** Available since v1.111.0+
         /// 
         /// &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
         /// 
@@ -74,9 +74,9 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// Using this data source can open CMS service automatically. If the service has been opened, it will return opened.
         /// 
-        /// For information about CMS and how to use it, see [What is CMS](https://help.aliyun.com/product/28572.html).
+        /// For information about CMS and how to use it, see [What is CMS](https://www.alibabacloud.com/help/product/28572.html).
         /// 
-        /// &gt; **NOTE:** Available in v1.111.0+
+        /// &gt; **NOTE:** Available since v1.111.0+
         /// 
         /// &gt; **DEPRECATED:**  This data source has been deprecated from version `1.219.0`. The Cloud Monitor Service is no longer needed to open in the product dimension and the OpenAPI has been taken [offline](https://api.alibabacloud.com/api/Cms/2019-01-01/OpenCmsService).
         /// 
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Cms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current service enable status.
+        /// (String) The current service enable status.
         /// </summary>
         public readonly string Status;
 

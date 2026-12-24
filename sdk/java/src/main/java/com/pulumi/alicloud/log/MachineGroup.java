@@ -19,6 +19,8 @@ import javax.annotation.Nullable;
  * Log Service manages all the ECS instances whose logs need to be collected by using the Logtail client in the form of machine groups.
  *  [Refer to details](https://www.alibabacloud.com/help/doc-detail/28966.htm)
  * 
+ * &gt; **NOTE:** Available since v1.9.5.
+ * 
  * ## Example Usage
  * 
  * Basic Usage
@@ -107,14 +109,14 @@ public class MachineGroup extends com.pulumi.resources.CustomResource {
         return this.identifyLists;
     }
     /**
-     * The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default to &#34;ip&#34;.
+     * The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default value: `ip`.
      * 
      */
     @Export(name="identifyType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> identifyType;
 
     /**
-     * @return The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default to &#34;ip&#34;.
+     * @return The machine identification type, including IP and user-defined identity. Valid values are &#34;ip&#34; and &#34;userdefined&#34;. Default value: `ip`.
      * 
      */
     public Output<Optional<String>> identifyType() {

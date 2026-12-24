@@ -85,13 +85,13 @@ type GetAntiBruteForceRulesArgs struct {
 type GetAntiBruteForceRulesResult struct {
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Anti Brute Force Rule IDs.
+	// (List) A list of Anti Brute Force Rule IDs.
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of name of Anti Brute Force Rules.
+	// (List) A list of name of Anti Brute Force Rules.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Anti Brute Force Rule Entries. Each element contains the following attributes:
+	// A list of Anti Brute Force Rule Entries.
 	Rules []GetAntiBruteForceRulesRule `pulumi:"rules"`
 }
 
@@ -134,7 +134,7 @@ func (o GetAntiBruteForceRulesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Anti Brute Force Rule IDs.
+// (List) A list of Anti Brute Force Rule IDs.
 func (o GetAntiBruteForceRulesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
@@ -143,7 +143,7 @@ func (o GetAntiBruteForceRulesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of name of Anti Brute Force Rules.
+// (List) A list of name of Anti Brute Force Rules.
 func (o GetAntiBruteForceRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -152,7 +152,7 @@ func (o GetAntiBruteForceRulesResultOutput) OutputFile() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetAntiBruteForceRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Anti Brute Force Rule Entries. Each element contains the following attributes:
+// A list of Anti Brute Force Rule Entries.
 func (o GetAntiBruteForceRulesResultOutput) Rules() GetAntiBruteForceRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetAntiBruteForceRulesResult) []GetAntiBruteForceRulesRule { return v.Rules }).(GetAntiBruteForceRulesRuleArrayOutput)
 }

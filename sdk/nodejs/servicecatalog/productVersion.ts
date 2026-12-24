@@ -93,7 +93,7 @@ export class ProductVersion extends pulumi.CustomResource {
      */
     declare public readonly active: pulumi.Output<boolean | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -113,7 +113,9 @@ export class ProductVersion extends pulumi.CustomResource {
      */
     declare public readonly productVersionName: pulumi.Output<string>;
     /**
-     * Template Type
+     * The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      */
     declare public readonly templateType: pulumi.Output<string>;
     /**
@@ -179,7 +181,7 @@ export interface ProductVersionState {
      */
     active?: pulumi.Input<boolean | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -199,7 +201,9 @@ export interface ProductVersionState {
      */
     productVersionName?: pulumi.Input<string | undefined>;
     /**
-     * Template Type
+     * The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      */
     templateType?: pulumi.Input<string | undefined>;
     /**
@@ -233,7 +237,9 @@ export interface ProductVersionArgs {
      */
     productVersionName: pulumi.Input<string>;
     /**
-     * Template Type
+     * The template type. Supported values:
+     * - `RosTerraformTemplate`: Terraform template supported by ROS.
+     * - `RosStandardTemplate`: Standard ROS template.
      */
     templateType: pulumi.Input<string>;
     /**

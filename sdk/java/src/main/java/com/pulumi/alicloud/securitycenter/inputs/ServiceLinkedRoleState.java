@@ -16,14 +16,14 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
     public static final ServiceLinkedRoleState Empty = new ServiceLinkedRoleState();
 
     /**
-     * The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Boolean> status;
 
     /**
-     * @return The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+     * @return (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
      * 
      */
     public Optional<Output<Boolean>> status() {
@@ -55,7 +55,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+         * @param status (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
          * 
          * @return builder
          * 
@@ -66,7 +66,7 @@ public final class ServiceLinkedRoleState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
+         * @param status (Bool) The status of the service Associated role. Valid Values: `true`: Created. `false`: not created.
          * 
          * @return builder
          * 

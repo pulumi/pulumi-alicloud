@@ -83,7 +83,7 @@ export interface GetAddressBooksArgs {
  */
 export interface GetAddressBooksResult {
     /**
-     * A list of Address Book Entries. Each element contains the following attributes:
+     * A list of Address Book Entries.
      */
     readonly books: outputs.wafv3.GetAddressBooksBook[];
     readonly enableDetails?: boolean;
@@ -92,13 +92,13 @@ export interface GetAddressBooksResult {
      */
     readonly id: string;
     /**
-     * A list of Address Book IDs.
+     * (List) A list of Address Book IDs.
      */
     readonly ids: string[];
     readonly instanceId: string;
     readonly nameRegex?: string;
     /**
-     * A list of name of Address Books.
+     * (List) A list of name of Address Books.
      */
     readonly names: string[];
     readonly outputFile?: string;

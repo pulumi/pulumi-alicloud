@@ -35,6 +35,26 @@ export type AlertRuleV2 = import("./alertRuleV2").AlertRuleV2;
 export const AlertRuleV2: typeof import("./alertRuleV2").AlertRuleV2 = null as any;
 utilities.lazyLoad(exports, ["AlertRuleV2"], () => require("./alertRuleV2"));
 
+export { AlertWebhookArgs, AlertWebhookState } from "./alertWebhook";
+export type AlertWebhook = import("./alertWebhook").AlertWebhook;
+export const AlertWebhook: typeof import("./alertWebhook").AlertWebhook = null as any;
+utilities.lazyLoad(exports, ["AlertWebhook"], () => require("./alertWebhook"));
+
+export { CloudResourceArgs, CloudResourceState } from "./cloudResource";
+export type CloudResource = import("./cloudResource").CloudResource;
+export const CloudResource: typeof import("./cloudResource").CloudResource = null as any;
+utilities.lazyLoad(exports, ["CloudResource"], () => require("./cloudResource"));
+
+export { ContactArgs, ContactState } from "./contact";
+export type Contact = import("./contact").Contact;
+export const Contact: typeof import("./contact").Contact = null as any;
+utilities.lazyLoad(exports, ["Contact"], () => require("./contact"));
+
+export { ContactGroupArgs, ContactGroupState } from "./contactGroup";
+export type ContactGroup = import("./contactGroup").ContactGroup;
+export const ContactGroup: typeof import("./contactGroup").ContactGroup = null as any;
+utilities.lazyLoad(exports, ["ContactGroup"], () => require("./contactGroup"));
+
 export { DatasetArgs, DatasetState } from "./dataset";
 export type Dataset = import("./dataset").Dataset;
 export const Dataset: typeof import("./dataset").Dataset = null as any;
@@ -44,6 +64,11 @@ export { DynamicTagGroupArgs, DynamicTagGroupState } from "./dynamicTagGroup";
 export type DynamicTagGroup = import("./dynamicTagGroup").DynamicTagGroup;
 export const DynamicTagGroup: typeof import("./dynamicTagGroup").DynamicTagGroup = null as any;
 utilities.lazyLoad(exports, ["DynamicTagGroup"], () => require("./dynamicTagGroup"));
+
+export { EntityStoreArgs, EntityStoreState } from "./entityStore";
+export type EntityStore = import("./entityStore").EntityStore;
+export const EntityStore: typeof import("./entityStore").EntityStore = null as any;
+utilities.lazyLoad(exports, ["EntityStore"], () => require("./entityStore"));
 
 export { EventNotifyPolicyArgs, EventNotifyPolicyState } from "./eventNotifyPolicy";
 export type EventNotifyPolicy = import("./eventNotifyPolicy").EventNotifyPolicy;
@@ -65,10 +90,25 @@ export const getAlarmContacts: typeof import("./getAlarmContacts").getAlarmConta
 export const getAlarmContactsOutput: typeof import("./getAlarmContacts").getAlarmContactsOutput = null as any;
 utilities.lazyLoad(exports, ["getAlarmContacts","getAlarmContactsOutput"], () => require("./getAlarmContacts"));
 
+export { GetAlertMetricGroupsArgs, GetAlertMetricGroupsResult, GetAlertMetricGroupsOutputArgs } from "./getAlertMetricGroups";
+export const getAlertMetricGroups: typeof import("./getAlertMetricGroups").getAlertMetricGroups = null as any;
+export const getAlertMetricGroupsOutput: typeof import("./getAlertMetricGroups").getAlertMetricGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getAlertMetricGroups","getAlertMetricGroupsOutput"], () => require("./getAlertMetricGroups"));
+
 export { GetAlertRulesV2Args, GetAlertRulesV2Result, GetAlertRulesV2OutputArgs } from "./getAlertRulesV2";
 export const getAlertRulesV2: typeof import("./getAlertRulesV2").getAlertRulesV2 = null as any;
 export const getAlertRulesV2Output: typeof import("./getAlertRulesV2").getAlertRulesV2Output = null as any;
 utilities.lazyLoad(exports, ["getAlertRulesV2","getAlertRulesV2Output"], () => require("./getAlertRulesV2"));
+
+export { GetContactGroupsArgs, GetContactGroupsResult, GetContactGroupsOutputArgs } from "./getContactGroups";
+export const getContactGroups: typeof import("./getContactGroups").getContactGroups = null as any;
+export const getContactGroupsOutput: typeof import("./getContactGroups").getContactGroupsOutput = null as any;
+utilities.lazyLoad(exports, ["getContactGroups","getContactGroupsOutput"], () => require("./getContactGroups"));
+
+export { GetContactsArgs, GetContactsResult, GetContactsOutputArgs } from "./getContacts";
+export const getContacts: typeof import("./getContacts").getContacts = null as any;
+export const getContactsOutput: typeof import("./getContacts").getContactsOutput = null as any;
+utilities.lazyLoad(exports, ["getContacts","getContactsOutput"], () => require("./getContacts"));
 
 export { GetDatasetsArgs, GetDatasetsResult, GetDatasetsOutputArgs } from "./getDatasets";
 export const getDatasets: typeof import("./getDatasets").getDatasets = null as any;
@@ -109,6 +149,11 @@ export { GetHybridMonitorSlsTasksArgs, GetHybridMonitorSlsTasksResult, GetHybrid
 export const getHybridMonitorSlsTasks: typeof import("./getHybridMonitorSlsTasks").getHybridMonitorSlsTasks = null as any;
 export const getHybridMonitorSlsTasksOutput: typeof import("./getHybridMonitorSlsTasks").getHybridMonitorSlsTasksOutput = null as any;
 utilities.lazyLoad(exports, ["getHybridMonitorSlsTasks","getHybridMonitorSlsTasksOutput"], () => require("./getHybridMonitorSlsTasks"));
+
+export { GetMetricListArgs, GetMetricListResult, GetMetricListOutputArgs } from "./getMetricList";
+export const getMetricList: typeof import("./getMetricList").getMetricList = null as any;
+export const getMetricListOutput: typeof import("./getMetricList").getMetricListOutput = null as any;
+utilities.lazyLoad(exports, ["getMetricList","getMetricListOutput"], () => require("./getMetricList"));
 
 export { GetMetricRuleBlackListsArgs, GetMetricRuleBlackListsResult, GetMetricRuleBlackListsOutputArgs } from "./getMetricRuleBlackLists";
 export const getMetricRuleBlackLists: typeof import("./getMetricRuleBlackLists").getMetricRuleBlackLists = null as any;
@@ -170,6 +215,11 @@ export type IntegrationPolicy = import("./integrationPolicy").IntegrationPolicy;
 export const IntegrationPolicy: typeof import("./integrationPolicy").IntegrationPolicy = null as any;
 utilities.lazyLoad(exports, ["IntegrationPolicy"], () => require("./integrationPolicy"));
 
+export { MaintainWindowArgs, MaintainWindowState } from "./maintainWindow";
+export type MaintainWindow = import("./maintainWindow").MaintainWindow;
+export const MaintainWindow: typeof import("./maintainWindow").MaintainWindow = null as any;
+utilities.lazyLoad(exports, ["MaintainWindow"], () => require("./maintainWindow"));
+
 export { MetricRuleBlackListArgs, MetricRuleBlackListState } from "./metricRuleBlackList";
 export type MetricRuleBlackList = import("./metricRuleBlackList").MetricRuleBlackList;
 export const MetricRuleBlackList: typeof import("./metricRuleBlackList").MetricRuleBlackList = null as any;
@@ -215,6 +265,11 @@ export type SlsGroup = import("./slsGroup").SlsGroup;
 export const SlsGroup: typeof import("./slsGroup").SlsGroup = null as any;
 utilities.lazyLoad(exports, ["SlsGroup"], () => require("./slsGroup"));
 
+export { SubscriptionArgs, SubscriptionState } from "./subscription";
+export type Subscription = import("./subscription").Subscription;
+export const Subscription: typeof import("./subscription").Subscription = null as any;
+utilities.lazyLoad(exports, ["Subscription"], () => require("./subscription"));
+
 export { WorkspaceArgs, WorkspaceState } from "./workspace";
 export type Workspace = import("./workspace").Workspace;
 export const Workspace: typeof import("./workspace").Workspace = null as any;
@@ -237,10 +292,20 @@ const _module = {
                 return new AlarmContactGroup(name, <any>undefined, { urn })
             case "alicloud:cms/alertRuleV2:AlertRuleV2":
                 return new AlertRuleV2(name, <any>undefined, { urn })
+            case "alicloud:cms/alertWebhook:AlertWebhook":
+                return new AlertWebhook(name, <any>undefined, { urn })
+            case "alicloud:cms/cloudResource:CloudResource":
+                return new CloudResource(name, <any>undefined, { urn })
+            case "alicloud:cms/contact:Contact":
+                return new Contact(name, <any>undefined, { urn })
+            case "alicloud:cms/contactGroup:ContactGroup":
+                return new ContactGroup(name, <any>undefined, { urn })
             case "alicloud:cms/dataset:Dataset":
                 return new Dataset(name, <any>undefined, { urn })
             case "alicloud:cms/dynamicTagGroup:DynamicTagGroup":
                 return new DynamicTagGroup(name, <any>undefined, { urn })
+            case "alicloud:cms/entityStore:EntityStore":
+                return new EntityStore(name, <any>undefined, { urn })
             case "alicloud:cms/eventNotifyPolicy:EventNotifyPolicy":
                 return new EventNotifyPolicy(name, <any>undefined, { urn })
             case "alicloud:cms/eventRule:EventRule":
@@ -253,6 +318,8 @@ const _module = {
                 return new HybridMonitorSlsTask(name, <any>undefined, { urn })
             case "alicloud:cms/integrationPolicy:IntegrationPolicy":
                 return new IntegrationPolicy(name, <any>undefined, { urn })
+            case "alicloud:cms/maintainWindow:MaintainWindow":
+                return new MaintainWindow(name, <any>undefined, { urn })
             case "alicloud:cms/metricRuleBlackList:MetricRuleBlackList":
                 return new MetricRuleBlackList(name, <any>undefined, { urn })
             case "alicloud:cms/metricRuleTemplate:MetricRuleTemplate":
@@ -271,6 +338,8 @@ const _module = {
                 return new SiteMonitor(name, <any>undefined, { urn })
             case "alicloud:cms/slsGroup:SlsGroup":
                 return new SlsGroup(name, <any>undefined, { urn })
+            case "alicloud:cms/subscription:Subscription":
+                return new Subscription(name, <any>undefined, { urn })
             case "alicloud:cms/workspace:Workspace":
                 return new Workspace(name, <any>undefined, { urn })
             default:
@@ -284,14 +353,20 @@ pulumi.runtime.registerResourceModule("alicloud", "cms/alarm", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/alarmContact", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/alarmContactGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/alertRuleV2", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cms/alertWebhook", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cms/cloudResource", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cms/contact", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cms/contactGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/dataset", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/dynamicTagGroup", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cms/entityStore", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/eventNotifyPolicy", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/eventRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/groupMetricRule", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/hybridMonitorFcTask", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/hybridMonitorSlsTask", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/integrationPolicy", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cms/maintainWindow", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/metricRuleBlackList", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/metricRuleTemplate", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/monitorGroup", _module)
@@ -301,4 +376,5 @@ pulumi.runtime.registerResourceModule("alicloud", "cms/prometheusInstance", _mod
 pulumi.runtime.registerResourceModule("alicloud", "cms/prometheusView", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/siteMonitor", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/slsGroup", _module)
+pulumi.runtime.registerResourceModule("alicloud", "cms/subscription", _module)
 pulumi.runtime.registerResourceModule("alicloud", "cms/workspace", _module)

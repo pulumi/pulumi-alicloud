@@ -35,6 +35,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &CopyImage{}
 	case "alicloud:ecs/dedicatedHost:DedicatedHost":
 		r = &DedicatedHost{}
+	case "alicloud:ecs/diagnosticReport:DiagnosticReport":
+		r = &DiagnosticReport{}
 	case "alicloud:ecs/disk:Disk":
 		r = &Disk{}
 	case "alicloud:ecs/diskAttachment:DiskAttachment":
@@ -113,6 +115,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &KeyPairAttachment{}
 	case "alicloud:ecs/launchTemplate:LaunchTemplate":
 		r = &LaunchTemplate{}
+	case "alicloud:ecs/planMaintenanceWindow:PlanMaintenanceWindow":
+		r = &PlanMaintenanceWindow{}
 	case "alicloud:ecs/ramRoleAttachment:RamRoleAttachment":
 		r = &RamRoleAttachment{}
 	case "alicloud:ecs/reservedInstance:ReservedInstance":
@@ -123,6 +127,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &SecurityGroupRule{}
 	case "alicloud:ecs/snapshot:Snapshot":
 		r = &Snapshot{}
+	case "alicloud:ecs/snapshotLock:SnapshotLock":
+		r = &SnapshotLock{}
 	case "alicloud:ecs/snapshotPolicy:SnapshotPolicy":
 		r = &SnapshotPolicy{}
 	case "alicloud:ecs/storageCapacityUnit:StorageCapacityUnit":
@@ -173,6 +179,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"ecs/dedicatedHost",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"ecs/diagnosticReport",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
@@ -372,6 +383,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"ecs/planMaintenanceWindow",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"ecs/ramRoleAttachment",
 		&module{version},
 	)
@@ -393,6 +409,11 @@ func init() {
 	pulumi.RegisterResourceModule(
 		"alicloud",
 		"ecs/snapshot",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"ecs/snapshotLock",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

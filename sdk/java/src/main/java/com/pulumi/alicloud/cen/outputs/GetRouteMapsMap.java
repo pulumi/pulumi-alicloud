@@ -14,7 +14,7 @@ import java.util.Objects;
 @CustomType
 public final class GetRouteMapsMap {
     /**
-     * @return A match statement. It indicates the mode in which the as-path attribute is matched.
+     * @return (String) A match statement. It indicates the mode in which the as-path attribute is matched.
      * 
      */
     private String asPathMatchMode;
@@ -29,144 +29,149 @@ public final class GetRouteMapsMap {
      */
     private String cenRegionId;
     /**
-     * @return A match statement. It indicates the mode in which the prefix attribute is matched.
+     * @return (String) A match statement. It indicates the mode in which the prefix attribute is matched.
      * 
      */
     private String cidrMatchMode;
     /**
-     * @return A match statement. It indicates the mode in which the community attribute is matched.
+     * @return (String) A match statement. It indicates the mode in which the community attribute is matched.
      * 
      */
     private String communityMatchMode;
     /**
-     * @return An action statement. It indicates the mode in which the community attribute is operated.
+     * @return (String) An action statement. It indicates the mode in which the community attribute is operated.
      * 
      */
     private String communityOperateMode;
     /**
-     * @return The description of the route map.
+     * @return (String) The description of the route map.
      * 
      */
     private String description;
     /**
-     * @return A match statement that indicates the list of IDs of the destination instances.
+     * @return (List) A match statement that indicates the list of IDs of the destination instances.
      * 
      */
     private List<String> destinationChildInstanceTypes;
     /**
-     * @return A match statement that indicates the prefix list.
+     * @return (List) A match statement that indicates the prefix list.
      * 
      */
     private List<String> destinationCidrBlocks;
     /**
-     * @return A match statement that indicates the list of IDs of the destination instances.
+     * @return (List) A match statement that indicates the list of IDs of the destination instances.
      * 
      */
     private List<String> destinationInstanceIds;
     /**
-     * @return Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+     * @return (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
      * 
      */
     private Boolean destinationInstanceIdsReverseMatch;
     /**
-     * @return A match statement that indicates the list of IDs of the destination route tables.
+     * @return (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+     * 
+     */
+    private List<String> destinationRegionIds;
+    /**
+     * @return (List) A match statement that indicates the list of IDs of the destination route tables.
      * 
      */
     private List<String> destinationRouteTableIds;
     /**
-     * @return The ID of the route map. It formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, it is `routeMapId`.
+     * @return (String) The ID of the route map. It formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, it is `routeMapId`.
      * 
      */
     private String id;
     /**
-     * @return The action that is performed to a route if the route meets all the match conditions.
+     * @return (String) The action that is performed to a route if the route meets all the match conditions.
      * 
      */
     private String mapResult;
     /**
-     * @return A match statement that indicates the As path list.
+     * @return (List) A match statement that indicates the As path list.
      * 
      */
     private List<String> matchAsns;
     /**
-     * @return A match statement that indicates the community set.
+     * @return (List) A match statement that indicates the community set.
      * 
      */
     private List<String> matchCommunitySets;
     /**
-     * @return The priority of the next route map that is associated with the current route map.
+     * @return (Int) The priority of the next route map that is associated with the current route map.
      * 
      */
     private Integer nextPriority;
     /**
-     * @return An action statement that operates the community attribute.
+     * @return (List) An action statement that operates the community attribute.
      * 
      */
     private List<String> operateCommunitySets;
     /**
-     * @return An action statement that modifies the preference of the route.
+     * @return (Int) An action statement that modifies the preference of the route.
      * 
      */
     private Integer preference;
     /**
-     * @return Indicates AS Path prepending when a regional gateway receives or publishes a route.
+     * @return (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
      * 
      */
     private List<String> prependAsPaths;
     /**
-     * @return The priority of the route map.
+     * @return (Int) The priority of the route map.
      * 
      */
     private Integer priority;
     /**
-     * @return The ID of the route map.
+     * @return (String) The ID of the route map.
      * 
      */
     private String routeMapId;
     /**
-     * @return A match statement that indicates the list of route types.
+     * @return (List) A match statement that indicates the list of route types.
      * 
      */
     private List<String> routeTypes;
     /**
-     * @return A match statement that indicates the list of IDs of the source instances.
+     * @return (List) A match statement that indicates the list of IDs of the source instances.
      * 
      */
     private List<String> sourceChildInstanceTypes;
     /**
-     * @return A match statement that indicates the list of IDs of the source instances.
+     * @return (List) A match statement that indicates the list of IDs of the source instances.
      * 
      */
     private List<String> sourceInstanceIds;
     /**
-     * @return Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+     * @return (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
      * 
      */
     private Boolean sourceInstanceIdsReverseMatch;
     /**
-     * @return A match statement that indicates the list of IDs of the source regions.
+     * @return (List) A match statement that indicates the list of IDs of the source regions.
      * 
      */
     private List<String> sourceRegionIds;
     /**
-     * @return A match statement that indicates the list of IDs of the source route tables.
+     * @return (List) A match statement that indicates the list of IDs of the source route tables.
      * 
      */
     private List<String> sourceRouteTableIds;
     /**
-     * @return The status of the route map, including `Creating`, `Active` and `Deleting`.
+     * @return The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     private String status;
     /**
-     * @return The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+     * @return The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     private String transmitDirection;
 
     private GetRouteMapsMap() {}
     /**
-     * @return A match statement. It indicates the mode in which the as-path attribute is matched.
+     * @return (String) A match statement. It indicates the mode in which the as-path attribute is matched.
      * 
      */
     public String asPathMatchMode() {
@@ -187,189 +192,196 @@ public final class GetRouteMapsMap {
         return this.cenRegionId;
     }
     /**
-     * @return A match statement. It indicates the mode in which the prefix attribute is matched.
+     * @return (String) A match statement. It indicates the mode in which the prefix attribute is matched.
      * 
      */
     public String cidrMatchMode() {
         return this.cidrMatchMode;
     }
     /**
-     * @return A match statement. It indicates the mode in which the community attribute is matched.
+     * @return (String) A match statement. It indicates the mode in which the community attribute is matched.
      * 
      */
     public String communityMatchMode() {
         return this.communityMatchMode;
     }
     /**
-     * @return An action statement. It indicates the mode in which the community attribute is operated.
+     * @return (String) An action statement. It indicates the mode in which the community attribute is operated.
      * 
      */
     public String communityOperateMode() {
         return this.communityOperateMode;
     }
     /**
-     * @return The description of the route map.
+     * @return (String) The description of the route map.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return A match statement that indicates the list of IDs of the destination instances.
+     * @return (List) A match statement that indicates the list of IDs of the destination instances.
      * 
      */
     public List<String> destinationChildInstanceTypes() {
         return this.destinationChildInstanceTypes;
     }
     /**
-     * @return A match statement that indicates the prefix list.
+     * @return (List) A match statement that indicates the prefix list.
      * 
      */
     public List<String> destinationCidrBlocks() {
         return this.destinationCidrBlocks;
     }
     /**
-     * @return A match statement that indicates the list of IDs of the destination instances.
+     * @return (List) A match statement that indicates the list of IDs of the destination instances.
      * 
      */
     public List<String> destinationInstanceIds() {
         return this.destinationInstanceIds;
     }
     /**
-     * @return Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
+     * @return (Bool) Indicates whether to enable the reverse match method of the DestinationInstanceIds match condition.
      * 
      */
     public Boolean destinationInstanceIdsReverseMatch() {
         return this.destinationInstanceIdsReverseMatch;
     }
     /**
-     * @return A match statement that indicates the list of IDs of the destination route tables.
+     * @return (List) A match statement that indicates the list of IDs of the destination regions. (Available since v2.8.0)
+     * 
+     */
+    public List<String> destinationRegionIds() {
+        return this.destinationRegionIds;
+    }
+    /**
+     * @return (List) A match statement that indicates the list of IDs of the destination route tables.
      * 
      */
     public List<String> destinationRouteTableIds() {
         return this.destinationRouteTableIds;
     }
     /**
-     * @return The ID of the route map. It formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, it is `routeMapId`.
+     * @return (String) The ID of the route map. It formats as `&lt;cen_id&gt;:&lt;route_map_id&gt;`. Before 1.161.0, it is `routeMapId`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The action that is performed to a route if the route meets all the match conditions.
+     * @return (String) The action that is performed to a route if the route meets all the match conditions.
      * 
      */
     public String mapResult() {
         return this.mapResult;
     }
     /**
-     * @return A match statement that indicates the As path list.
+     * @return (List) A match statement that indicates the As path list.
      * 
      */
     public List<String> matchAsns() {
         return this.matchAsns;
     }
     /**
-     * @return A match statement that indicates the community set.
+     * @return (List) A match statement that indicates the community set.
      * 
      */
     public List<String> matchCommunitySets() {
         return this.matchCommunitySets;
     }
     /**
-     * @return The priority of the next route map that is associated with the current route map.
+     * @return (Int) The priority of the next route map that is associated with the current route map.
      * 
      */
     public Integer nextPriority() {
         return this.nextPriority;
     }
     /**
-     * @return An action statement that operates the community attribute.
+     * @return (List) An action statement that operates the community attribute.
      * 
      */
     public List<String> operateCommunitySets() {
         return this.operateCommunitySets;
     }
     /**
-     * @return An action statement that modifies the preference of the route.
+     * @return (Int) An action statement that modifies the preference of the route.
      * 
      */
     public Integer preference() {
         return this.preference;
     }
     /**
-     * @return Indicates AS Path prepending when a regional gateway receives or publishes a route.
+     * @return (List) Indicates AS Path prepending when a regional gateway receives or publishes a route.
      * 
      */
     public List<String> prependAsPaths() {
         return this.prependAsPaths;
     }
     /**
-     * @return The priority of the route map.
+     * @return (Int) The priority of the route map.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return The ID of the route map.
+     * @return (String) The ID of the route map.
      * 
      */
     public String routeMapId() {
         return this.routeMapId;
     }
     /**
-     * @return A match statement that indicates the list of route types.
+     * @return (List) A match statement that indicates the list of route types.
      * 
      */
     public List<String> routeTypes() {
         return this.routeTypes;
     }
     /**
-     * @return A match statement that indicates the list of IDs of the source instances.
+     * @return (List) A match statement that indicates the list of IDs of the source instances.
      * 
      */
     public List<String> sourceChildInstanceTypes() {
         return this.sourceChildInstanceTypes;
     }
     /**
-     * @return A match statement that indicates the list of IDs of the source instances.
+     * @return (List) A match statement that indicates the list of IDs of the source instances.
      * 
      */
     public List<String> sourceInstanceIds() {
         return this.sourceInstanceIds;
     }
     /**
-     * @return Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
+     * @return (Bool) Indicates whether to enable the reverse match method of the SourceInstanceIds match condition.
      * 
      */
     public Boolean sourceInstanceIdsReverseMatch() {
         return this.sourceInstanceIdsReverseMatch;
     }
     /**
-     * @return A match statement that indicates the list of IDs of the source regions.
+     * @return (List) A match statement that indicates the list of IDs of the source regions.
      * 
      */
     public List<String> sourceRegionIds() {
         return this.sourceRegionIds;
     }
     /**
-     * @return A match statement that indicates the list of IDs of the source route tables.
+     * @return (List) A match statement that indicates the list of IDs of the source route tables.
      * 
      */
     public List<String> sourceRouteTableIds() {
         return this.sourceRouteTableIds;
     }
     /**
-     * @return The status of the route map, including `Creating`, `Active` and `Deleting`.
+     * @return The status of the route map, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The direction in which the route map is applied, including `RegionIn` and `RegionOut`.
+     * @return The direction in which the route map is applied, including `RegionIn` and `RegionOut`. Valid values: `RegionIn`, `RegionOut`.
      * 
      */
     public String transmitDirection() {
@@ -396,6 +408,7 @@ public final class GetRouteMapsMap {
         private List<String> destinationCidrBlocks;
         private List<String> destinationInstanceIds;
         private Boolean destinationInstanceIdsReverseMatch;
+        private List<String> destinationRegionIds;
         private List<String> destinationRouteTableIds;
         private String id;
         private String mapResult;
@@ -429,6 +442,7 @@ public final class GetRouteMapsMap {
     	      this.destinationCidrBlocks = defaults.destinationCidrBlocks;
     	      this.destinationInstanceIds = defaults.destinationInstanceIds;
     	      this.destinationInstanceIdsReverseMatch = defaults.destinationInstanceIdsReverseMatch;
+    	      this.destinationRegionIds = defaults.destinationRegionIds;
     	      this.destinationRouteTableIds = defaults.destinationRouteTableIds;
     	      this.id = defaults.id;
     	      this.mapResult = defaults.mapResult;
@@ -546,6 +560,17 @@ public final class GetRouteMapsMap {
             }
             this.destinationInstanceIdsReverseMatch = destinationInstanceIdsReverseMatch;
             return this;
+        }
+        @CustomType.Setter
+        public Builder destinationRegionIds(List<String> destinationRegionIds) {
+            if (destinationRegionIds == null) {
+              throw new MissingRequiredPropertyException("GetRouteMapsMap", "destinationRegionIds");
+            }
+            this.destinationRegionIds = destinationRegionIds;
+            return this;
+        }
+        public Builder destinationRegionIds(String... destinationRegionIds) {
+            return destinationRegionIds(List.of(destinationRegionIds));
         }
         @CustomType.Setter
         public Builder destinationRouteTableIds(List<String> destinationRouteTableIds) {
@@ -742,6 +767,7 @@ public final class GetRouteMapsMap {
             _resultValue.destinationCidrBlocks = destinationCidrBlocks;
             _resultValue.destinationInstanceIds = destinationInstanceIds;
             _resultValue.destinationInstanceIdsReverseMatch = destinationInstanceIdsReverseMatch;
+            _resultValue.destinationRegionIds = destinationRegionIds;
             _resultValue.destinationRouteTableIds = destinationRouteTableIds;
             _resultValue.id = id;
             _resultValue.mapResult = mapResult;

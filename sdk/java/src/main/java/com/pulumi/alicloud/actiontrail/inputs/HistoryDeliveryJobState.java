@@ -17,14 +17,14 @@ public final class HistoryDeliveryJobState extends com.pulumi.resources.Resource
     public static final HistoryDeliveryJobState Empty = new HistoryDeliveryJobState();
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -32,14 +32,14 @@ public final class HistoryDeliveryJobState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The status of the resource
+     * (Int) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the resource
+     * @return (Int) The status of the resource
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -88,7 +88,7 @@ public final class HistoryDeliveryJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -99,7 +99,7 @@ public final class HistoryDeliveryJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -109,7 +109,7 @@ public final class HistoryDeliveryJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (Int) The status of the resource
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class HistoryDeliveryJobState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (Int) The status of the resource
          * 
          * @return builder
          * 

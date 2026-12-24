@@ -20,39 +20,39 @@ public final class GetRegistryEnterpriseSyncRulesResult {
      */
     private String id;
     /**
-     * @return A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
+     * @return (List) A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
      * 
      */
     private List<String> ids;
     /**
-     * @return ID of Container Registry Enterprise Edition local instance.
+     * @return (String) ID of Container Registry Enterprise Edition local instance.
      * 
      */
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of sync rule names.
+     * @return (List) A list of sync rule names.
      * 
      */
     private List<String> names;
     /**
-     * @return Name of Container Registry Enterprise Edition local namespace.
+     * @return (String) Name of Container Registry Enterprise Edition local namespace.
      * 
      */
     private @Nullable String namespaceName;
     private @Nullable String outputFile;
     /**
-     * @return Name of Container Registry Enterprise Edition local repo.
+     * @return (String) Name of Container Registry Enterprise Edition local repo.
      * 
      */
     private @Nullable String repoName;
     /**
-     * @return A list of matched Container Registry Enterprise Edition sync rules. Each element contains the following attributes:
+     * @return A list of matched Container Registry Enterprise Edition sync rules.
      * 
      */
     private List<GetRegistryEnterpriseSyncRulesRule> rules;
     /**
-     * @return ID of Container Registry Enterprise Edition target instance.
+     * @return (String) ID of Container Registry Enterprise Edition target instance.
      * 
      */
     private @Nullable String targetInstanceId;
@@ -66,14 +66,14 @@ public final class GetRegistryEnterpriseSyncRulesResult {
         return this.id;
     }
     /**
-     * @return A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
+     * @return (List) A list of matched Container Registry Enterprise Edition sync rules. Its element is a sync rule uuid.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return ID of Container Registry Enterprise Edition local instance.
+     * @return (String) ID of Container Registry Enterprise Edition local instance.
      * 
      */
     public String instanceId() {
@@ -83,14 +83,14 @@ public final class GetRegistryEnterpriseSyncRulesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of sync rule names.
+     * @return (List) A list of sync rule names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return Name of Container Registry Enterprise Edition local namespace.
+     * @return (String) Name of Container Registry Enterprise Edition local namespace.
      * 
      */
     public Optional<String> namespaceName() {
@@ -100,21 +100,21 @@ public final class GetRegistryEnterpriseSyncRulesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Name of Container Registry Enterprise Edition local repo.
+     * @return (String) Name of Container Registry Enterprise Edition local repo.
      * 
      */
     public Optional<String> repoName() {
         return Optional.ofNullable(this.repoName);
     }
     /**
-     * @return A list of matched Container Registry Enterprise Edition sync rules. Each element contains the following attributes:
+     * @return A list of matched Container Registry Enterprise Edition sync rules.
      * 
      */
     public List<GetRegistryEnterpriseSyncRulesRule> rules() {
         return this.rules;
     }
     /**
-     * @return ID of Container Registry Enterprise Edition target instance.
+     * @return (String) ID of Container Registry Enterprise Edition target instance.
      * 
      */
     public Optional<String> targetInstanceId() {

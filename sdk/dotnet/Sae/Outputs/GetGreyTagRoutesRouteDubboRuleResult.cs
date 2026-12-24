@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Sae.Outputs
     public sealed class GetGreyTagRoutesRouteDubboRuleResult
     {
         /// <summary>
-        /// The conditional Patterns for Grayscale Rules.
+        /// (String) The Conditional Patterns for Grayscale Rules.
         /// </summary>
         public readonly string Condition;
         /// <summary>
-        /// The service group.
+        /// (String) The service group.
         /// </summary>
         public readonly string Group;
         /// <summary>
@@ -26,15 +26,15 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetGreyTagRoutesRouteDubboRuleItemResult> Items;
         /// <summary>
-        /// The method name
+        /// (String) The method name
         /// </summary>
         public readonly string MethodName;
         /// <summary>
-        /// The service name.
+        /// (String) The service name.
         /// </summary>
         public readonly string ServiceName;
         /// <summary>
-        /// The service version.
+        /// (String) The service version.
         /// </summary>
         public readonly string Version;
 

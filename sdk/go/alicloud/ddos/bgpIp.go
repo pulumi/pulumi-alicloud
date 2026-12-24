@@ -100,7 +100,7 @@ type BgpIp struct {
 	//
 	// Deprecated: Field `resourceGroupId` has been deprecated from provider version 1.259.0.
 	ResourceGroupId pulumi.StringPtrOutput `pulumi:"resourceGroupId"`
-	// The status of the IP address.
+	// (String) The status of the IP address.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -150,7 +150,7 @@ type bgpIpState struct {
 	//
 	// Deprecated: Field `resourceGroupId` has been deprecated from provider version 1.259.0.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the IP address.
+	// (String) The status of the IP address.
 	Status *string `pulumi:"status"`
 }
 
@@ -165,7 +165,7 @@ type BgpIpState struct {
 	//
 	// Deprecated: Field `resourceGroupId` has been deprecated from provider version 1.259.0.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the IP address.
+	// (String) The status of the IP address.
 	Status pulumi.StringPtrInput
 }
 
@@ -315,7 +315,7 @@ func (o BgpIpOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *BgpIp) pulumi.StringPtrOutput { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the IP address.
+// (String) The status of the IP address.
 func (o BgpIpOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *BgpIp) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -92,20 +92,20 @@ class _BackupState:
         """
         Input properties used for looking up and filtering Backup resources.
 
-        :param pulumi.Input[_builtins.str] backup_db_names: Backup DB Names.
-        :param pulumi.Input[_builtins.str] backup_download_url: Backup Download URL.
-        :param pulumi.Input[_builtins.str] backup_end_time: The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
-        :param pulumi.Input[_builtins.str] backup_id: Backup Id.
-        :param pulumi.Input[_builtins.str] backup_intranet_download_url: Backup Intranet DownloadURL.
-        :param pulumi.Input[_builtins.str] backup_job_id: The backup task ID.
+        :param pulumi.Input[_builtins.str] backup_db_names: (String) Backup DB Names.
+        :param pulumi.Input[_builtins.str] backup_download_url: (String) Backup Download URL.
+        :param pulumi.Input[_builtins.str] backup_end_time: (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        :param pulumi.Input[_builtins.str] backup_id: (String) Backup Id.
+        :param pulumi.Input[_builtins.str] backup_intranet_download_url: (String) Backup Intranet DownloadURL.
+        :param pulumi.Input[_builtins.str] backup_job_id: (String) The backup task ID.
         :param pulumi.Input[_builtins.str] backup_method: Backup Method. Valid values: `Snapshot`, `Physical`, `Logical`. Default value: `Physical`.
-        :param pulumi.Input[_builtins.str] backup_mode: Backup Mode. Valid values: `Automated`, `Manual`.
+        :param pulumi.Input[_builtins.str] backup_mode: (String) Backup Mode. Valid values: `Automated`, `Manual`.
         :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention days. Valid values: `7` - `730`, `-1` (Long-term retention). Not passing means consistent with the default backup policy.
-        :param pulumi.Input[_builtins.int] backup_size: Backup Size in Bytes.
-        :param pulumi.Input[_builtins.str] backup_start_time: The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
-        :param pulumi.Input[_builtins.str] backup_type: Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+        :param pulumi.Input[_builtins.int] backup_size: (Int) Backup Size in Bytes.
+        :param pulumi.Input[_builtins.str] backup_start_time: (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        :param pulumi.Input[_builtins.str] backup_type: (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the MongoDB instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Success`, `Failed`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid values: `Success`, `Failed`.
         """
         if backup_db_names is not None:
             pulumi.set(__self__, "backup_db_names", backup_db_names)
@@ -140,7 +140,7 @@ class _BackupState:
     @pulumi.getter(name="backupDbNames")
     def backup_db_names(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup DB Names.
+        (String) Backup DB Names.
         """
         return pulumi.get(self, "backup_db_names")
 
@@ -152,7 +152,7 @@ class _BackupState:
     @pulumi.getter(name="backupDownloadUrl")
     def backup_download_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup Download URL.
+        (String) Backup Download URL.
         """
         return pulumi.get(self, "backup_download_url")
 
@@ -164,7 +164,7 @@ class _BackupState:
     @pulumi.getter(name="backupEndTime")
     def backup_end_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         """
         return pulumi.get(self, "backup_end_time")
 
@@ -176,7 +176,7 @@ class _BackupState:
     @pulumi.getter(name="backupId")
     def backup_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup Id.
+        (String) Backup Id.
         """
         return pulumi.get(self, "backup_id")
 
@@ -188,7 +188,7 @@ class _BackupState:
     @pulumi.getter(name="backupIntranetDownloadUrl")
     def backup_intranet_download_url(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup Intranet DownloadURL.
+        (String) Backup Intranet DownloadURL.
         """
         return pulumi.get(self, "backup_intranet_download_url")
 
@@ -200,7 +200,7 @@ class _BackupState:
     @pulumi.getter(name="backupJobId")
     def backup_job_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The backup task ID.
+        (String) The backup task ID.
         """
         return pulumi.get(self, "backup_job_id")
 
@@ -224,7 +224,7 @@ class _BackupState:
     @pulumi.getter(name="backupMode")
     def backup_mode(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup Mode. Valid values: `Automated`, `Manual`.
+        (String) Backup Mode. Valid values: `Automated`, `Manual`.
         """
         return pulumi.get(self, "backup_mode")
 
@@ -248,7 +248,7 @@ class _BackupState:
     @pulumi.getter(name="backupSize")
     def backup_size(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Backup Size in Bytes.
+        (Int) Backup Size in Bytes.
         """
         return pulumi.get(self, "backup_size")
 
@@ -260,7 +260,7 @@ class _BackupState:
     @pulumi.getter(name="backupStartTime")
     def backup_start_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         """
         return pulumi.get(self, "backup_start_time")
 
@@ -272,7 +272,7 @@ class _BackupState:
     @pulumi.getter(name="backupType")
     def backup_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+        (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -296,7 +296,7 @@ class _BackupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource. Valid values: `Success`, `Failed`.
+        (String) The status of the resource. Valid values: `Success`, `Failed`.
         """
         return pulumi.get(self, "status")
 
@@ -527,20 +527,20 @@ class Backup(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] backup_db_names: Backup DB Names.
-        :param pulumi.Input[_builtins.str] backup_download_url: Backup Download URL.
-        :param pulumi.Input[_builtins.str] backup_end_time: The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
-        :param pulumi.Input[_builtins.str] backup_id: Backup Id.
-        :param pulumi.Input[_builtins.str] backup_intranet_download_url: Backup Intranet DownloadURL.
-        :param pulumi.Input[_builtins.str] backup_job_id: The backup task ID.
+        :param pulumi.Input[_builtins.str] backup_db_names: (String) Backup DB Names.
+        :param pulumi.Input[_builtins.str] backup_download_url: (String) Backup Download URL.
+        :param pulumi.Input[_builtins.str] backup_end_time: (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        :param pulumi.Input[_builtins.str] backup_id: (String) Backup Id.
+        :param pulumi.Input[_builtins.str] backup_intranet_download_url: (String) Backup Intranet DownloadURL.
+        :param pulumi.Input[_builtins.str] backup_job_id: (String) The backup task ID.
         :param pulumi.Input[_builtins.str] backup_method: Backup Method. Valid values: `Snapshot`, `Physical`, `Logical`. Default value: `Physical`.
-        :param pulumi.Input[_builtins.str] backup_mode: Backup Mode. Valid values: `Automated`, `Manual`.
+        :param pulumi.Input[_builtins.str] backup_mode: (String) Backup Mode. Valid values: `Automated`, `Manual`.
         :param pulumi.Input[_builtins.int] backup_retention_period: Backup retention days. Valid values: `7` - `730`, `-1` (Long-term retention). Not passing means consistent with the default backup policy.
-        :param pulumi.Input[_builtins.int] backup_size: Backup Size in Bytes.
-        :param pulumi.Input[_builtins.str] backup_start_time: The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
-        :param pulumi.Input[_builtins.str] backup_type: Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+        :param pulumi.Input[_builtins.int] backup_size: (Int) Backup Size in Bytes.
+        :param pulumi.Input[_builtins.str] backup_start_time: (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        :param pulumi.Input[_builtins.str] backup_type: (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
         :param pulumi.Input[_builtins.str] db_instance_id: The ID of the MongoDB instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource. Valid values: `Success`, `Failed`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource. Valid values: `Success`, `Failed`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -600,7 +600,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupDbNames")
     def backup_db_names(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup DB Names.
+        (String) Backup DB Names.
         """
         return pulumi.get(self, "backup_db_names")
 
@@ -608,7 +608,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupDownloadUrl")
     def backup_download_url(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup Download URL.
+        (String) Backup Download URL.
         """
         return pulumi.get(self, "backup_download_url")
 
@@ -616,7 +616,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupEndTime")
     def backup_end_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         """
         return pulumi.get(self, "backup_end_time")
 
@@ -624,7 +624,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupId")
     def backup_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup Id.
+        (String) Backup Id.
         """
         return pulumi.get(self, "backup_id")
 
@@ -632,7 +632,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupIntranetDownloadUrl")
     def backup_intranet_download_url(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup Intranet DownloadURL.
+        (String) Backup Intranet DownloadURL.
         """
         return pulumi.get(self, "backup_intranet_download_url")
 
@@ -640,7 +640,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupJobId")
     def backup_job_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The backup task ID.
+        (String) The backup task ID.
         """
         return pulumi.get(self, "backup_job_id")
 
@@ -656,7 +656,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupMode")
     def backup_mode(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup Mode. Valid values: `Automated`, `Manual`.
+        (String) Backup Mode. Valid values: `Automated`, `Manual`.
         """
         return pulumi.get(self, "backup_mode")
 
@@ -672,7 +672,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupSize")
     def backup_size(self) -> pulumi.Output[_builtins.int]:
         """
-        Backup Size in Bytes.
+        (Int) Backup Size in Bytes.
         """
         return pulumi.get(self, "backup_size")
 
@@ -680,7 +680,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupStartTime")
     def backup_start_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         """
         return pulumi.get(self, "backup_start_time")
 
@@ -688,7 +688,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter(name="backupType")
     def backup_type(self) -> pulumi.Output[_builtins.str]:
         """
-        Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
+        (String) Backup Type. Valid values: `FullBackup`, `IncrementalBackup`.
         """
         return pulumi.get(self, "backup_type")
 
@@ -704,7 +704,7 @@ class Backup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource. Valid values: `Success`, `Failed`.
+        (String) The status of the resource. Valid values: `Success`, `Failed`.
         """
         return pulumi.get(self, "status")
 

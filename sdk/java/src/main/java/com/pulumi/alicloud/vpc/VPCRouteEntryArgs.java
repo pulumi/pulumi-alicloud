@@ -80,7 +80,7 @@ public final class VPCRouteEntryArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the next hop of the custom route entry. Valid values:
+     * The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -100,7 +100,7 @@ public final class VPCRouteEntryArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> nexthopType;
 
     /**
-     * @return The type of the next hop of the custom route entry. Valid values:
+     * @return The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -291,7 +291,7 @@ public final class VPCRouteEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nexthopType The type of the next hop of the custom route entry. Valid values:
+         * @param nexthopType The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
          * - `Instance` (default): The ECS Instance.
          * - `HaVip`: a highly available virtual IP address.
          * - `RouterInterface`: indicates the router interface.
@@ -315,7 +315,7 @@ public final class VPCRouteEntryArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param nexthopType The type of the next hop of the custom route entry. Valid values:
+         * @param nexthopType The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
          * - `Instance` (default): The ECS Instance.
          * - `HaVip`: a highly available virtual IP address.
          * - `RouterInterface`: indicates the router interface.

@@ -7,17 +7,18 @@ import com.pulumi.alicloud.fc.outputs.GetV3TriggersTriggerHttpTrigger;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 
 @CustomType
 public final class GetV3TriggersTrigger {
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     private String createTime;
     /**
-     * @return Description of the trigger
+     * @return (String) Description of the trigger
      * 
      */
     private String description;
@@ -25,73 +26,73 @@ public final class GetV3TriggersTrigger {
      * @return HTTP trigger information
      * 
      */
-    private GetV3TriggersTriggerHttpTrigger httpTrigger;
+    private List<GetV3TriggersTriggerHttpTrigger> httpTriggers;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The role required by the event source (such as OSS) to call the function.
+     * @return (String) The role required by the event source (such as OSS) to call the function.
      * 
      */
     private String invocationRole;
     /**
-     * @return The last modified time of the trigger
+     * @return (String) The last modified time of the trigger
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The version or alias of the function
+     * @return (String) The version or alias of the function
      * 
      */
     private String qualifier;
     /**
-     * @return Trigger Event source ARN
+     * @return (String) Trigger Event source ARN
      * 
      */
     private String sourceArn;
     /**
-     * @return The state of the trigger
+     * @return (String) The state of the trigger
      * 
      */
     private String status;
     /**
-     * @return Resource identity of the function
+     * @return (String) Resource identity of the function
      * 
      */
     private String targetArn;
     /**
-     * @return Trigger configuration. The configuration varies for different types of triggers.
+     * @return (String) Trigger configuration. The configuration varies for different types of triggers.
      * 
      */
     private String triggerConfig;
     /**
-     * @return Trigger ID
+     * @return (String) Trigger ID
      * 
      */
     private String triggerId;
     /**
-     * @return Trigger Name
+     * @return (String) Trigger Name
      * 
      */
     private String triggerName;
     /**
-     * @return The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * @return (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      * 
      */
     private String triggerType;
 
     private GetV3TriggersTrigger() {}
     /**
-     * @return Creation time
+     * @return (String) Creation time
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Description of the trigger
+     * @return (String) Description of the trigger
      * 
      */
     public String description() {
@@ -101,81 +102,81 @@ public final class GetV3TriggersTrigger {
      * @return HTTP trigger information
      * 
      */
-    public GetV3TriggersTriggerHttpTrigger httpTrigger() {
-        return this.httpTrigger;
+    public List<GetV3TriggersTriggerHttpTrigger> httpTriggers() {
+        return this.httpTriggers;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The role required by the event source (such as OSS) to call the function.
+     * @return (String) The role required by the event source (such as OSS) to call the function.
      * 
      */
     public String invocationRole() {
         return this.invocationRole;
     }
     /**
-     * @return The last modified time of the trigger
+     * @return (String) The last modified time of the trigger
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The version or alias of the function
+     * @return (String) The version or alias of the function
      * 
      */
     public String qualifier() {
         return this.qualifier;
     }
     /**
-     * @return Trigger Event source ARN
+     * @return (String) Trigger Event source ARN
      * 
      */
     public String sourceArn() {
         return this.sourceArn;
     }
     /**
-     * @return The state of the trigger
+     * @return (String) The state of the trigger
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Resource identity of the function
+     * @return (String) Resource identity of the function
      * 
      */
     public String targetArn() {
         return this.targetArn;
     }
     /**
-     * @return Trigger configuration. The configuration varies for different types of triggers.
+     * @return (String) Trigger configuration. The configuration varies for different types of triggers.
      * 
      */
     public String triggerConfig() {
         return this.triggerConfig;
     }
     /**
-     * @return Trigger ID
+     * @return (String) Trigger ID
      * 
      */
     public String triggerId() {
         return this.triggerId;
     }
     /**
-     * @return Trigger Name
+     * @return (String) Trigger Name
      * 
      */
     public String triggerName() {
         return this.triggerName;
     }
     /**
-     * @return The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, cdn_events, mnsTopic and eventbridge.
+     * @return (String) The type of the trigger. Currently, the supported types include oss, log, http, timer, tablestore, `cdnEvents`, `mnsTopic` and eventbridge.
      * 
      */
     public String triggerType() {
@@ -193,7 +194,7 @@ public final class GetV3TriggersTrigger {
     public static final class Builder {
         private String createTime;
         private String description;
-        private GetV3TriggersTriggerHttpTrigger httpTrigger;
+        private List<GetV3TriggersTriggerHttpTrigger> httpTriggers;
         private String id;
         private String invocationRole;
         private String lastModifiedTime;
@@ -210,7 +211,7 @@ public final class GetV3TriggersTrigger {
     	      Objects.requireNonNull(defaults);
     	      this.createTime = defaults.createTime;
     	      this.description = defaults.description;
-    	      this.httpTrigger = defaults.httpTrigger;
+    	      this.httpTriggers = defaults.httpTriggers;
     	      this.id = defaults.id;
     	      this.invocationRole = defaults.invocationRole;
     	      this.lastModifiedTime = defaults.lastModifiedTime;
@@ -241,12 +242,15 @@ public final class GetV3TriggersTrigger {
             return this;
         }
         @CustomType.Setter
-        public Builder httpTrigger(GetV3TriggersTriggerHttpTrigger httpTrigger) {
-            if (httpTrigger == null) {
-              throw new MissingRequiredPropertyException("GetV3TriggersTrigger", "httpTrigger");
+        public Builder httpTriggers(List<GetV3TriggersTriggerHttpTrigger> httpTriggers) {
+            if (httpTriggers == null) {
+              throw new MissingRequiredPropertyException("GetV3TriggersTrigger", "httpTriggers");
             }
-            this.httpTrigger = httpTrigger;
+            this.httpTriggers = httpTriggers;
             return this;
+        }
+        public Builder httpTriggers(GetV3TriggersTriggerHttpTrigger... httpTriggers) {
+            return httpTriggers(List.of(httpTriggers));
         }
         @CustomType.Setter
         public Builder id(String id) {
@@ -340,7 +344,7 @@ public final class GetV3TriggersTrigger {
             final var _resultValue = new GetV3TriggersTrigger();
             _resultValue.createTime = createTime;
             _resultValue.description = description;
-            _resultValue.httpTrigger = httpTrigger;
+            _resultValue.httpTriggers = httpTriggers;
             _resultValue.id = id;
             _resultValue.invocationRole = invocationRole;
             _resultValue.lastModifiedTime = lastModifiedTime;

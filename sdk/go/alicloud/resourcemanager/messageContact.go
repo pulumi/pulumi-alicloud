@@ -72,10 +72,10 @@ import (
 type MessageContact struct {
 	pulumi.CustomResourceState
 
-	// The time when the contact was created.
+	// (String) The time when the contact was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The email address of the contact.
-	// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+	// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
 	EmailAddress pulumi.StringOutput `pulumi:"emailAddress"`
 	// The name of the contact.
 	// The name must be unique in your resource directory.
@@ -89,17 +89,16 @@ type MessageContact struct {
 	//
 	// > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 	//
-	// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+	// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
 	PhoneNumber pulumi.StringPtrOutput `pulumi:"phoneNumber"`
-	// The status of the contact.
+	// (String) The status of the contact.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The job title of the contact.Valid values:
-	// - FinanceDirector
-	// - TechnicalDirector
-	// - MaintenanceDirector
-	// - CEO
-	// - ProjectDirector
-	// - Other
+	// - `TechnicalDirector`
+	// - `MaintenanceDirector`
+	// - `CEO`
+	// - `ProjectDirector`
+	// - `Other`
 	Title pulumi.StringOutput `pulumi:"title"`
 }
 
@@ -145,10 +144,10 @@ func GetMessageContact(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering MessageContact resources.
 type messageContactState struct {
-	// The time when the contact was created.
+	// (String) The time when the contact was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The email address of the contact.
-	// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+	// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
 	EmailAddress *string `pulumi:"emailAddress"`
 	// The name of the contact.
 	// The name must be unique in your resource directory.
@@ -162,25 +161,24 @@ type messageContactState struct {
 	//
 	// > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 	//
-	// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+	// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
 	PhoneNumber *string `pulumi:"phoneNumber"`
-	// The status of the contact.
+	// (String) The status of the contact.
 	Status *string `pulumi:"status"`
 	// The job title of the contact.Valid values:
-	// - FinanceDirector
-	// - TechnicalDirector
-	// - MaintenanceDirector
-	// - CEO
-	// - ProjectDirector
-	// - Other
+	// - `TechnicalDirector`
+	// - `MaintenanceDirector`
+	// - `CEO`
+	// - `ProjectDirector`
+	// - `Other`
 	Title *string `pulumi:"title"`
 }
 
 type MessageContactState struct {
-	// The time when the contact was created.
+	// (String) The time when the contact was created.
 	CreateTime pulumi.StringPtrInput
 	// The email address of the contact.
-	// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+	// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
 	EmailAddress pulumi.StringPtrInput
 	// The name of the contact.
 	// The name must be unique in your resource directory.
@@ -194,17 +192,16 @@ type MessageContactState struct {
 	//
 	// > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 	//
-	// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+	// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
 	PhoneNumber pulumi.StringPtrInput
-	// The status of the contact.
+	// (String) The status of the contact.
 	Status pulumi.StringPtrInput
 	// The job title of the contact.Valid values:
-	// - FinanceDirector
-	// - TechnicalDirector
-	// - MaintenanceDirector
-	// - CEO
-	// - ProjectDirector
-	// - Other
+	// - `TechnicalDirector`
+	// - `MaintenanceDirector`
+	// - `CEO`
+	// - `ProjectDirector`
+	// - `Other`
 	Title pulumi.StringPtrInput
 }
 
@@ -220,7 +217,7 @@ func MessageContactExists(ctx *pulumi.Context,
 
 type messageContactArgs struct {
 	// The email address of the contact.
-	// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+	// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
 	EmailAddress string `pulumi:"emailAddress"`
 	// The name of the contact.
 	// The name must be unique in your resource directory.
@@ -234,22 +231,21 @@ type messageContactArgs struct {
 	//
 	// > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 	//
-	// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+	// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
 	PhoneNumber *string `pulumi:"phoneNumber"`
 	// The job title of the contact.Valid values:
-	// - FinanceDirector
-	// - TechnicalDirector
-	// - MaintenanceDirector
-	// - CEO
-	// - ProjectDirector
-	// - Other
+	// - `TechnicalDirector`
+	// - `MaintenanceDirector`
+	// - `CEO`
+	// - `ProjectDirector`
+	// - `Other`
 	Title string `pulumi:"title"`
 }
 
 // The set of arguments for constructing a MessageContact resource.
 type MessageContactArgs struct {
 	// The email address of the contact.
-	// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+	// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
 	EmailAddress pulumi.StringInput
 	// The name of the contact.
 	// The name must be unique in your resource directory.
@@ -263,15 +259,14 @@ type MessageContactArgs struct {
 	//
 	// > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 	//
-	// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+	// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
 	PhoneNumber pulumi.StringPtrInput
 	// The job title of the contact.Valid values:
-	// - FinanceDirector
-	// - TechnicalDirector
-	// - MaintenanceDirector
-	// - CEO
-	// - ProjectDirector
-	// - Other
+	// - `TechnicalDirector`
+	// - `MaintenanceDirector`
+	// - `CEO`
+	// - `ProjectDirector`
+	// - `Other`
 	Title pulumi.StringInput
 }
 
@@ -362,13 +357,13 @@ func (o MessageContactOutput) ToMessageContactOutputWithContext(ctx context.Cont
 	return o
 }
 
-// The time when the contact was created.
+// (String) The time when the contact was created.
 func (o MessageContactOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *MessageContact) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
 // The email address of the contact.
-// After you specify an email address, you need to call SendEmailVerificationForMessageContact to send verification information to the email address. After the verification is passed, the email address takes effect.
+// After you specify an email address, you need to call [SendEmailVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendemailverificationformessagecontact) to send verification information to the email address. After the verification is passed, the email address takes effect.
 func (o MessageContactOutput) EmailAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v *MessageContact) pulumi.StringOutput { return v.EmailAddress }).(pulumi.StringOutput)
 }
@@ -391,23 +386,22 @@ func (o MessageContactOutput) MessageTypes() pulumi.StringArrayOutput {
 //
 // > **NOTE:**  Only mobile phone numbers in the `86-` format in the Chinese mainland are supported.
 //
-// After you specify a mobile phone number, you need to call SendPhoneVerificationForMessageContact to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
+// After you specify a mobile phone number, you need to call [SendPhoneVerificationForMessageContact](https://www.alibabacloud.com/help/en/resource-management/resource-directory/developer-reference/api-resourcedirectorymaster-2022-04-19-sendphoneverificationformessagecontact) to send verification information to the mobile phone number. After the verification is passed, the mobile phone number takes effect.
 func (o MessageContactOutput) PhoneNumber() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *MessageContact) pulumi.StringPtrOutput { return v.PhoneNumber }).(pulumi.StringPtrOutput)
 }
 
-// The status of the contact.
+// (String) The status of the contact.
 func (o MessageContactOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *MessageContact) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
 // The job title of the contact.Valid values:
-// - FinanceDirector
-// - TechnicalDirector
-// - MaintenanceDirector
-// - CEO
-// - ProjectDirector
-// - Other
+// - `TechnicalDirector`
+// - `MaintenanceDirector`
+// - `CEO`
+// - `ProjectDirector`
+// - `Other`
 func (o MessageContactOutput) Title() pulumi.StringOutput {
 	return o.ApplyT(func(v *MessageContact) pulumi.StringOutput { return v.Title }).(pulumi.StringOutput)
 }

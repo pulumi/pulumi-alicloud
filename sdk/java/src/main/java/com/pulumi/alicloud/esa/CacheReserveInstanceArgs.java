@@ -68,14 +68,14 @@ public final class CacheReserveInstanceArgs extends com.pulumi.resources.Resourc
     }
 
     /**
-     * Specifies whether to enable auto payment.
+     * Specifies whether to enable auto payment. Valid values: `Subscription`.
      * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
 
     /**
-     * @return Specifies whether to enable auto payment.
+     * @return Specifies whether to enable auto payment. Valid values: `Subscription`.
      * 
      */
     public Output<String> paymentType() {
@@ -209,7 +209,7 @@ public final class CacheReserveInstanceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param paymentType Specifies whether to enable auto payment.
+         * @param paymentType Specifies whether to enable auto payment. Valid values: `Subscription`.
          * 
          * @return builder
          * 
@@ -220,7 +220,7 @@ public final class CacheReserveInstanceArgs extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param paymentType Specifies whether to enable auto payment.
+         * @param paymentType Specifies whether to enable auto payment. Valid values: `Subscription`.
          * 
          * @return builder
          * 

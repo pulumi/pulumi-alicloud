@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCaCertificatesResult {
     /**
-     * @return A list of SLB ca certificates. Each element contains the following attributes:
+     * @return A list of SLB ca certificates.
      * 
      */
     private List<GetCaCertificatesCertificate> certificates;
@@ -26,31 +26,31 @@ public final class GetCaCertificatesResult {
      */
     private String id;
     /**
-     * @return A list of SLB ca certificates IDs.
+     * @return (List) A list of SLB ca certificates IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of SLB ca certificates names.
+     * @return (List) A list of SLB ca certificates names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The resource group Id of CA certificate.
+     * @return (String) The resource group Id of CA certificate.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return (Available in v1.66.0+) A mapping of tags to assign to the resource.
+     * @return (Map, Available in v1.66.0+) A mapping of tags to assign to the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
 
     private GetCaCertificatesResult() {}
     /**
-     * @return A list of SLB ca certificates. Each element contains the following attributes:
+     * @return A list of SLB ca certificates.
      * 
      */
     public List<GetCaCertificatesCertificate> certificates() {
@@ -64,7 +64,7 @@ public final class GetCaCertificatesResult {
         return this.id;
     }
     /**
-     * @return A list of SLB ca certificates IDs.
+     * @return (List) A list of SLB ca certificates IDs.
      * 
      */
     public List<String> ids() {
@@ -74,7 +74,7 @@ public final class GetCaCertificatesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of SLB ca certificates names.
+     * @return (List) A list of SLB ca certificates names.
      * 
      */
     public List<String> names() {
@@ -84,14 +84,14 @@ public final class GetCaCertificatesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The resource group Id of CA certificate.
+     * @return (String) The resource group Id of CA certificate.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return (Available in v1.66.0+) A mapping of tags to assign to the resource.
+     * @return (Map, Available in v1.66.0+) A mapping of tags to assign to the resource.
      * 
      */
     public Map<String,String> tags() {

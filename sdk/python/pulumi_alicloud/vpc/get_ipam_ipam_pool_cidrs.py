@@ -48,7 +48,7 @@ class GetIpamIpamPoolCidrsResult:
     @pulumi.getter
     def cidr(self) -> Optional[_builtins.str]:
         """
-        The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
+        (String) The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
         """
         return pulumi.get(self, "cidr")
 
@@ -56,7 +56,7 @@ class GetIpamIpamPoolCidrsResult:
     @pulumi.getter
     def cidrs(self) -> Sequence['outputs.GetIpamIpamPoolCidrsCidrResult']:
         """
-        A list of Ipam Pool Cidr Entries. Each element contains the following attributes:
+        A list of Ipam Pool Cidr Entries.
         """
         return pulumi.get(self, "cidrs")
 
@@ -72,7 +72,7 @@ class GetIpamIpamPoolCidrsResult:
     @pulumi.getter(name="ipamPoolId")
     def ipam_pool_id(self) -> _builtins.str:
         """
-        The ID of the IPAM pool instance.
+        (String) The ID of the IPAM pool instance.
         """
         return pulumi.get(self, "ipam_pool_id")
 

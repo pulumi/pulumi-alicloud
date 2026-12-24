@@ -109,14 +109,14 @@ public final class NatFirewallState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -370,7 +370,7 @@ public final class NatFirewallState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
          * 
          * @return builder
          * 
@@ -381,7 +381,7 @@ public final class NatFirewallState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status The status of the resource. Valid values: `normal`, `opening`, `closed`, `open`, `close`, `configuring`, `closing`.
          * 
          * @return builder
          * 

@@ -97,7 +97,9 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetAssetsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+        /// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+        /// 
+        /// &gt; **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
         /// </summary>
         [Input("criteria")]
         public string? Criteria { get; set; }
@@ -125,22 +127,20 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-        /// - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-        /// - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+        /// - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+        /// - `AND`: indicates that the relationship between multiple search conditions is **AND**.
         /// </summary>
         [Input("logicalExp")]
         public string? LogicalExp { get; set; }
 
         /// <summary>
         /// The type of asset to query. Value:
-        /// - **ecs**: server.
-        /// - **cloud_product**: Cloud product.
         /// </summary>
         [Input("machineTypes")]
         public string? MachineTypes { get; set; }
 
         /// <summary>
-        /// Specifies whether to internationalize the name of the default group. Default value: false
+        /// Specifies whether to internationalize the name of the default group. Default value: `False`
         /// </summary>
         [Input("noGroupTrace")]
         public bool? NoGroupTrace { get; set; }
@@ -166,7 +166,9 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetAssetsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter. **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
+        /// Set the conditions for searching assets. This parameter is in JSON format. Note the case when you enter the parameter.
+        /// 
+        /// &gt; **NOTE:** You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset.
         /// </summary>
         [Input("criteria")]
         public Input<string>? Criteria { get; set; }
@@ -194,22 +196,20 @@ namespace Pulumi.AliCloud.ThreatDetection
 
         /// <summary>
         /// Set the logical relationship between multiple search conditions. The default value is **OR**. Valid values:
-        /// - **OR**: indicates that the relationship between multiple search conditions is **OR**.
-        /// - **AND**: indicates that the relationship between multiple search conditions is **AND**.
+        /// - `OR`: indicates that the relationship between multiple search conditions is **OR**.
+        /// - `AND`: indicates that the relationship between multiple search conditions is **AND**.
         /// </summary>
         [Input("logicalExp")]
         public Input<string>? LogicalExp { get; set; }
 
         /// <summary>
         /// The type of asset to query. Value:
-        /// - **ecs**: server.
-        /// - **cloud_product**: Cloud product.
         /// </summary>
         [Input("machineTypes")]
         public Input<string>? MachineTypes { get; set; }
 
         /// <summary>
-        /// Specifies whether to internationalize the name of the default group. Default value: false
+        /// Specifies whether to internationalize the name of the default group. Default value: `False`
         /// </summary>
         [Input("noGroupTrace")]
         public Input<bool>? NoGroupTrace { get; set; }
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetAssetsResult
     {
         /// <summary>
-        /// A list of Asset Entries. Each element contains the following attributes:
+        /// A list of Asset Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAssetsAssetResult> Assets;
         public readonly string? Criteria;
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Asset IDs.
+        /// (List) A list of Asset IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly int? Importance;

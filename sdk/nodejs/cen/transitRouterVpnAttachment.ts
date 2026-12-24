@@ -167,12 +167,12 @@ export class TransitRouterVpnAttachment extends pulumi.CustomResource {
      */
     declare public readonly cenId: pulumi.Output<string>;
     /**
-     * The billing method.
-     * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+     * The billing method. Supported values:
+     * - `POSTPAY`: Pay-as-you-go billing method (default).
      */
     declare public readonly chargeType: pulumi.Output<string>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -183,11 +183,11 @@ export class TransitRouterVpnAttachment extends pulumi.CustomResource {
      */
     declare public readonly orderType: pulumi.Output<string>;
     /**
-     * The ID of the region where the transit router is deployed.
+     * (String) The ID of the region where the transit router is deployed.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Status.
+     * (String) Status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -200,7 +200,7 @@ export class TransitRouterVpnAttachment extends pulumi.CustomResource {
      */
     declare public readonly transitRouterAttachmentDescription: pulumi.Output<string | undefined>;
     /**
-     * . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
      */
@@ -301,12 +301,12 @@ export interface TransitRouterVpnAttachmentState {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The billing method.
-     * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+     * The billing method. Supported values:
+     * - `POSTPAY`: Pay-as-you-go billing method (default).
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -317,11 +317,11 @@ export interface TransitRouterVpnAttachmentState {
      */
     orderType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region where the transit router is deployed.
+     * (String) The ID of the region where the transit router is deployed.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Status.
+     * (String) Status.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -334,7 +334,7 @@ export interface TransitRouterVpnAttachmentState {
      */
     transitRouterAttachmentDescription?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
      */
@@ -382,8 +382,8 @@ export interface TransitRouterVpnAttachmentArgs {
      */
     cenId?: pulumi.Input<string | undefined>;
     /**
-     * The billing method.
-     * Set the value to `POSTPAY`, which is the default value and specifies the pay-as-you-go billing method.
+     * The billing method. Supported values:
+     * - `POSTPAY`: Pay-as-you-go billing method (default).
      */
     chargeType?: pulumi.Input<string | undefined>;
     /**
@@ -403,7 +403,7 @@ export interface TransitRouterVpnAttachmentArgs {
      */
     transitRouterAttachmentDescription?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'transit_router_attachment_name' has been deprecated from provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
+     * . Field `transitRouterAttachmentName` has been deprecated from provider version 1.274.0. New field `transitRouterVpnAttachmentName` instead.
      *
      * @deprecated Field 'transit_router_attachment_name' has been deprecated since provider version 1.274.0. New field 'transit_router_vpn_attachment_name' instead.
      */

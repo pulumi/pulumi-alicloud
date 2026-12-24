@@ -23,19 +23,19 @@ public final class GetRouterInterfacesResult {
      */
     private String id;
     /**
-     * @return A list of Router Interface IDs.
+     * @return (List) A list of Router Interface IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String includeReservationData;
     /**
-     * @return A list of Router Interface Entries. Each element contains the following attributes:
+     * @return A list of Router Interface Entries.
      * 
      */
     private List<GetRouterInterfacesInterface> interfaces;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Router Interfaces.
+     * @return (List) A list of name of Router Interfaces.
      * 
      */
     private List<String> names;
@@ -55,7 +55,7 @@ public final class GetRouterInterfacesResult {
         return this.id;
     }
     /**
-     * @return A list of Router Interface IDs.
+     * @return (List) A list of Router Interface IDs.
      * 
      */
     public List<String> ids() {
@@ -65,7 +65,7 @@ public final class GetRouterInterfacesResult {
         return Optional.ofNullable(this.includeReservationData);
     }
     /**
-     * @return A list of Router Interface Entries. Each element contains the following attributes:
+     * @return A list of Router Interface Entries.
      * 
      */
     public List<GetRouterInterfacesInterface> interfaces() {
@@ -75,7 +75,7 @@ public final class GetRouterInterfacesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Router Interfaces.
+     * @return (List) A list of name of Router Interfaces.
      * 
      */
     public List<String> names() {

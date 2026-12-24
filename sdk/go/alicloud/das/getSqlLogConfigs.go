@@ -72,12 +72,12 @@ type GetSqlLogConfigsArgs struct {
 
 // A collection of values returned by getSqlLogConfigs.
 type GetSqlLogConfigsResult struct {
-	// A list of Sql Log Config Entries. Each element contains the following attributes:
+	// A list of Sql Log Config Entries.
 	Configs []GetSqlLogConfigsConfig `pulumi:"configs"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// The ID of the database instance.
+	// (String) The ID of the database instance.
 	InstanceId string  `pulumi:"instanceId"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -116,7 +116,7 @@ func (o GetSqlLogConfigsResultOutput) ToGetSqlLogConfigsResultOutputWithContext(
 	return o
 }
 
-// A list of Sql Log Config Entries. Each element contains the following attributes:
+// A list of Sql Log Config Entries.
 func (o GetSqlLogConfigsResultOutput) Configs() GetSqlLogConfigsConfigArrayOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsResult) []GetSqlLogConfigsConfig { return v.Configs }).(GetSqlLogConfigsConfigArrayOutput)
 }
@@ -130,7 +130,7 @@ func (o GetSqlLogConfigsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the database instance.
+// (String) The ID of the database instance.
 func (o GetSqlLogConfigsResultOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSqlLogConfigsResult) string { return v.InstanceId }).(pulumi.StringOutput)
 }

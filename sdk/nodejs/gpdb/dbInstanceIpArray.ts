@@ -118,7 +118,7 @@ export class DbInstanceIpArray extends pulumi.CustomResource {
      */
     declare public readonly dbInstanceId: pulumi.Output<string>;
     /**
-     * The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+     * The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
      */
     declare public readonly dbInstanceIpArrayAttribute: pulumi.Output<string | undefined>;
     /**
@@ -194,7 +194,7 @@ export interface DbInstanceIpArrayState {
      */
     dbInstanceId?: pulumi.Input<string | undefined>;
     /**
-     * The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+     * The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
      */
     dbInstanceIpArrayAttribute?: pulumi.Input<string | undefined>;
     /**
@@ -231,7 +231,7 @@ export interface DbInstanceIpArrayArgs {
      */
     dbInstanceId: pulumi.Input<string>;
     /**
-     * The default is empty. To distinguish between different attribute values, the console does not display groups with the 'hidden' attribute.
+     * The default is empty. To distinguish between different attribute values, the console does not display groups with the `hidden` attribute.
      */
     dbInstanceIpArrayAttribute?: pulumi.Input<string | undefined>;
     /**

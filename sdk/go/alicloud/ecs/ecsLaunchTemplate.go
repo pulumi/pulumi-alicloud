@@ -17,6 +17,8 @@ import (
 //
 // > **NOTE:** Available since v1.120.0.
 //
+// > **NOTE:** During ordinary refreshes, the `securityOptions` block is read back into state only when it is already present in state (for example after it was configured). Managing a template created without `securityOptions` does not add this block to state, so plans that do not update the template leave out-of-band `SecurityOptions` values untouched. Import restores the block and its public `trustedSystemMode` value when the remote object contains readable security options, but never restores the unreadable `enableSecureBoot` value. Creating a new version (for example by changing another versioned argument) is a full snapshot that does not carry out-of-band `SecurityOptions`, so those values are cleared by such an update. Declaring `securityOptions` for an imported template creates a new version, or replaces the template when `enableSecureBoot` changes.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -38,12 +40,6 @@ import (
 //			_default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{
 //				AvailableDiskCategory:     pulumi.StringRef("cloud_efficiency"),
 //				AvailableResourceCreation: pulumi.StringRef("VSwitch"),
-//			}, nil)
-//			if err != nil {
-//				return err
-//			}
-//			defaultGetInstanceTypes, err := ecs.GetInstanceTypes(ctx, &ecs.GetInstanceTypesArgs{
-//				AvailabilityZone: pulumi.StringRef(_default.Zones[0].Id),
 //			}, nil)
 //			if err != nil {
 //				return err
@@ -85,7 +81,7 @@ import (
 //				HostName:                    pulumi.String("terraform-example"),
 //				InstanceChargeType:          pulumi.String("PrePaid"),
 //				InstanceName:                pulumi.String("terraform-example"),
-//				InstanceType:                pulumi.String(defaultGetInstanceTypes.InstanceTypes[0].Id),
+//				InstanceType:                pulumi.String("ecs.s6-c1m1.small"),
 //				InternetChargeType:          pulumi.String("PayByBandwidth"),
 //				InternetMaxBandwidthIn:      pulumi.Int(5),
 //				InternetMaxBandwidthOut:     pulumi.Int(5),
@@ -167,11 +163,11 @@ type EcsLaunchTemplate struct {
 	AutoReleaseTime pulumi.StringPtrOutput `pulumi:"autoReleaseTime"`
 	// Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internetChargeType` is set to `PrePaid`.
 	AutoRenew pulumi.BoolOutput `pulumi:"autoRenew"`
-	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
 	AutoRenewPeriod pulumi.IntOutput `pulumi:"autoRenewPeriod"`
 	// The list of data disks created with instance. See `dataDisks` below.
 	DataDisks EcsLaunchTemplateDataDiskArrayOutput `pulumi:"dataDisks"`
-	// The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+	// The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
 	DefaultVersionNumber pulumi.IntOutput `pulumi:"defaultVersionNumber"`
 	// The Deployment Set Id.
 	DeploymentSetId pulumi.StringPtrOutput `pulumi:"deploymentSetId"`
@@ -184,7 +180,8 @@ type EcsLaunchTemplate struct {
 	// Whether to enable access to instance metadata. Valid values:
 	// - enabled: Enabled.
 	// - disabled: Disabled.
-	//   **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
 	HttpEndpoint pulumi.StringOutput `pulumi:"httpEndpoint"`
 	// The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
 	//
@@ -193,19 +190,20 @@ type EcsLaunchTemplate struct {
 	// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
 	// - optional: Not mandatory.
 	// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-	//   **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpTokens` can be modified.
 	HttpTokens pulumi.StringOutput `pulumi:"httpTokens"`
 	// The Image ID.
 	ImageId pulumi.StringPtrOutput `pulumi:"imageId"`
 	// The options of images. See `imageOptions` below.
 	ImageOptions EcsLaunchTemplateImageOptionsOutput `pulumi:"imageOptions"`
-	// Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+	// Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
 	ImageOwnerAlias pulumi.StringPtrOutput `pulumi:"imageOwnerAlias"`
 	// Billing methods. Valid values: `PostPaid`, `PrePaid`.
 	InstanceChargeType pulumi.StringPtrOutput `pulumi:"instanceChargeType"`
 	// The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
 	InstanceName pulumi.StringPtrOutput `pulumi:"instanceName"`
-	// Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+	// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
 	InstanceType pulumi.StringPtrOutput `pulumi:"instanceType"`
 	// Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
 	InternetChargeType pulumi.StringPtrOutput `pulumi:"internetChargeType"`
@@ -219,7 +217,7 @@ type EcsLaunchTemplate struct {
 	// - Ignore this parameter for Windows instances. It is null by default. Even if you enter this parameter, only the  Password content is used.
 	// - The password logon method for Linux instances is set to forbidden upon initialization.
 	KeyPairName pulumi.StringPtrOutput `pulumi:"keyPairName"`
-	// The latest version number of the launch template.
+	// (Int) The latest version number of the launch template.
 	LatestVersionNumber pulumi.IntOutput `pulumi:"latestVersionNumber"`
 	// The name of Launch Template.
 	LaunchTemplateName pulumi.StringOutput `pulumi:"launchTemplateName"`
@@ -251,6 +249,8 @@ type EcsLaunchTemplate struct {
 	SecurityGroupId pulumi.StringPtrOutput `pulumi:"securityGroupId"`
 	// The ID of security group N to which to assign the instance.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
+	// The security options of the instance. See `securityOptions` below.
+	SecurityOptions EcsLaunchTemplateSecurityOptionsPtrOutput `pulumi:"securityOptions"`
 	// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
 	SpotDuration pulumi.StringPtrOutput `pulumi:"spotDuration"`
 	// Sets the maximum hourly instance price. Supports up to three decimal places.
@@ -259,11 +259,11 @@ type EcsLaunchTemplate struct {
 	SpotStrategy pulumi.StringPtrOutput `pulumi:"spotStrategy"`
 	// The System Disk. See `systemDisk` below.
 	SystemDisk EcsLaunchTemplateSystemDiskOutput `pulumi:"systemDisk"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskCategory pulumi.StringOutput `pulumi:"systemDiskCategory"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskDescription pulumi.StringOutput `pulumi:"systemDiskDescription"`
@@ -271,7 +271,7 @@ type EcsLaunchTemplate struct {
 	//
 	// Deprecated: Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskName pulumi.StringOutput `pulumi:"systemDiskName"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskSize pulumi.IntOutput `pulumi:"systemDiskSize"`
@@ -285,9 +285,9 @@ type EcsLaunchTemplate struct {
 	TemplateTags pulumi.StringMapOutput `pulumi:"templateTags"`
 	// Whether to update the default version of the launch template to the latest version automatically. It is conflict with `defaultVersionNumber`.
 	UpdateDefaultVersionNumber pulumi.BoolPtrOutput `pulumi:"updateDefaultVersionNumber"`
-	// The User Data.
+	// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
 	UserData pulumi.StringOutput `pulumi:"userData"`
-	// It has been deprecated from version 1.120.0, and use field `userData` instead.
+	// It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
 	//
 	// Deprecated: Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.
 	Userdata pulumi.StringOutput `pulumi:"userdata"`
@@ -335,11 +335,11 @@ type ecsLaunchTemplateState struct {
 	AutoReleaseTime *string `pulumi:"autoReleaseTime"`
 	// Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internetChargeType` is set to `PrePaid`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// The list of data disks created with instance. See `dataDisks` below.
 	DataDisks []EcsLaunchTemplateDataDisk `pulumi:"dataDisks"`
-	// The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+	// The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
 	DefaultVersionNumber *int `pulumi:"defaultVersionNumber"`
 	// The Deployment Set Id.
 	DeploymentSetId *string `pulumi:"deploymentSetId"`
@@ -352,7 +352,8 @@ type ecsLaunchTemplateState struct {
 	// Whether to enable access to instance metadata. Valid values:
 	// - enabled: Enabled.
 	// - disabled: Disabled.
-	//   **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
 	HttpEndpoint *string `pulumi:"httpEndpoint"`
 	// The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
 	//
@@ -361,19 +362,20 @@ type ecsLaunchTemplateState struct {
 	// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
 	// - optional: Not mandatory.
 	// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-	//   **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpTokens` can be modified.
 	HttpTokens *string `pulumi:"httpTokens"`
 	// The Image ID.
 	ImageId *string `pulumi:"imageId"`
 	// The options of images. See `imageOptions` below.
 	ImageOptions *EcsLaunchTemplateImageOptions `pulumi:"imageOptions"`
-	// Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+	// Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
 	ImageOwnerAlias *string `pulumi:"imageOwnerAlias"`
 	// Billing methods. Valid values: `PostPaid`, `PrePaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
 	InstanceName *string `pulumi:"instanceName"`
-	// Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+	// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
 	InstanceType *string `pulumi:"instanceType"`
 	// Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
@@ -387,7 +389,7 @@ type ecsLaunchTemplateState struct {
 	// - Ignore this parameter for Windows instances. It is null by default. Even if you enter this parameter, only the  Password content is used.
 	// - The password logon method for Linux instances is set to forbidden upon initialization.
 	KeyPairName *string `pulumi:"keyPairName"`
-	// The latest version number of the launch template.
+	// (Int) The latest version number of the launch template.
 	LatestVersionNumber *int `pulumi:"latestVersionNumber"`
 	// The name of Launch Template.
 	LaunchTemplateName *string `pulumi:"launchTemplateName"`
@@ -419,6 +421,8 @@ type ecsLaunchTemplateState struct {
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// The ID of security group N to which to assign the instance.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
+	// The security options of the instance. See `securityOptions` below.
+	SecurityOptions *EcsLaunchTemplateSecurityOptions `pulumi:"securityOptions"`
 	// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
 	SpotDuration *string `pulumi:"spotDuration"`
 	// Sets the maximum hourly instance price. Supports up to three decimal places.
@@ -427,11 +431,11 @@ type ecsLaunchTemplateState struct {
 	SpotStrategy *string `pulumi:"spotStrategy"`
 	// The System Disk. See `systemDisk` below.
 	SystemDisk *EcsLaunchTemplateSystemDisk `pulumi:"systemDisk"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskCategory *string `pulumi:"systemDiskCategory"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskDescription *string `pulumi:"systemDiskDescription"`
@@ -439,7 +443,7 @@ type ecsLaunchTemplateState struct {
 	//
 	// Deprecated: Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskName *string `pulumi:"systemDiskName"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskSize *int `pulumi:"systemDiskSize"`
@@ -453,9 +457,9 @@ type ecsLaunchTemplateState struct {
 	TemplateTags map[string]string `pulumi:"templateTags"`
 	// Whether to update the default version of the launch template to the latest version automatically. It is conflict with `defaultVersionNumber`.
 	UpdateDefaultVersionNumber *bool `pulumi:"updateDefaultVersionNumber"`
-	// The User Data.
+	// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
-	// It has been deprecated from version 1.120.0, and use field `userData` instead.
+	// It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
 	//
 	// Deprecated: Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.
 	Userdata *string `pulumi:"userdata"`
@@ -474,11 +478,11 @@ type EcsLaunchTemplateState struct {
 	AutoReleaseTime pulumi.StringPtrInput
 	// Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internetChargeType` is set to `PrePaid`.
 	AutoRenew pulumi.BoolPtrInput
-	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// The list of data disks created with instance. See `dataDisks` below.
 	DataDisks EcsLaunchTemplateDataDiskArrayInput
-	// The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+	// The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
 	DefaultVersionNumber pulumi.IntPtrInput
 	// The Deployment Set Id.
 	DeploymentSetId pulumi.StringPtrInput
@@ -491,7 +495,8 @@ type EcsLaunchTemplateState struct {
 	// Whether to enable access to instance metadata. Valid values:
 	// - enabled: Enabled.
 	// - disabled: Disabled.
-	//   **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
 	HttpEndpoint pulumi.StringPtrInput
 	// The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
 	//
@@ -500,19 +505,20 @@ type EcsLaunchTemplateState struct {
 	// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
 	// - optional: Not mandatory.
 	// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-	//   **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpTokens` can be modified.
 	HttpTokens pulumi.StringPtrInput
 	// The Image ID.
 	ImageId pulumi.StringPtrInput
 	// The options of images. See `imageOptions` below.
 	ImageOptions EcsLaunchTemplateImageOptionsPtrInput
-	// Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+	// Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
 	ImageOwnerAlias pulumi.StringPtrInput
 	// Billing methods. Valid values: `PostPaid`, `PrePaid`.
 	InstanceChargeType pulumi.StringPtrInput
 	// The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
 	InstanceName pulumi.StringPtrInput
-	// Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+	// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
 	InstanceType pulumi.StringPtrInput
 	// Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
 	InternetChargeType pulumi.StringPtrInput
@@ -526,7 +532,7 @@ type EcsLaunchTemplateState struct {
 	// - Ignore this parameter for Windows instances. It is null by default. Even if you enter this parameter, only the  Password content is used.
 	// - The password logon method for Linux instances is set to forbidden upon initialization.
 	KeyPairName pulumi.StringPtrInput
-	// The latest version number of the launch template.
+	// (Int) The latest version number of the launch template.
 	LatestVersionNumber pulumi.IntPtrInput
 	// The name of Launch Template.
 	LaunchTemplateName pulumi.StringPtrInput
@@ -558,6 +564,8 @@ type EcsLaunchTemplateState struct {
 	SecurityGroupId pulumi.StringPtrInput
 	// The ID of security group N to which to assign the instance.
 	SecurityGroupIds pulumi.StringArrayInput
+	// The security options of the instance. See `securityOptions` below.
+	SecurityOptions EcsLaunchTemplateSecurityOptionsPtrInput
 	// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
 	SpotDuration pulumi.StringPtrInput
 	// Sets the maximum hourly instance price. Supports up to three decimal places.
@@ -566,11 +574,11 @@ type EcsLaunchTemplateState struct {
 	SpotStrategy pulumi.StringPtrInput
 	// The System Disk. See `systemDisk` below.
 	SystemDisk EcsLaunchTemplateSystemDiskPtrInput
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskCategory pulumi.StringPtrInput
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskDescription pulumi.StringPtrInput
@@ -578,7 +586,7 @@ type EcsLaunchTemplateState struct {
 	//
 	// Deprecated: Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskName pulumi.StringPtrInput
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskSize pulumi.IntPtrInput
@@ -592,9 +600,9 @@ type EcsLaunchTemplateState struct {
 	TemplateTags pulumi.StringMapInput
 	// Whether to update the default version of the launch template to the latest version automatically. It is conflict with `defaultVersionNumber`.
 	UpdateDefaultVersionNumber pulumi.BoolPtrInput
-	// The User Data.
+	// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
-	// It has been deprecated from version 1.120.0, and use field `userData` instead.
+	// It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
 	//
 	// Deprecated: Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.
 	Userdata pulumi.StringPtrInput
@@ -623,11 +631,11 @@ type ecsLaunchTemplateArgs struct {
 	AutoReleaseTime *string `pulumi:"autoReleaseTime"`
 	// Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internetChargeType` is set to `PrePaid`.
 	AutoRenew *bool `pulumi:"autoRenew"`
-	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// The list of data disks created with instance. See `dataDisks` below.
 	DataDisks []EcsLaunchTemplateDataDisk `pulumi:"dataDisks"`
-	// The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+	// The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
 	DefaultVersionNumber *int `pulumi:"defaultVersionNumber"`
 	// The Deployment Set Id.
 	DeploymentSetId *string `pulumi:"deploymentSetId"`
@@ -640,7 +648,8 @@ type ecsLaunchTemplateArgs struct {
 	// Whether to enable access to instance metadata. Valid values:
 	// - enabled: Enabled.
 	// - disabled: Disabled.
-	//   **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
 	HttpEndpoint *string `pulumi:"httpEndpoint"`
 	// The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
 	//
@@ -649,19 +658,20 @@ type ecsLaunchTemplateArgs struct {
 	// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
 	// - optional: Not mandatory.
 	// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-	//   **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpTokens` can be modified.
 	HttpTokens *string `pulumi:"httpTokens"`
 	// The Image ID.
 	ImageId *string `pulumi:"imageId"`
 	// The options of images. See `imageOptions` below.
 	ImageOptions *EcsLaunchTemplateImageOptions `pulumi:"imageOptions"`
-	// Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+	// Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
 	ImageOwnerAlias *string `pulumi:"imageOwnerAlias"`
 	// Billing methods. Valid values: `PostPaid`, `PrePaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
 	// The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
 	InstanceName *string `pulumi:"instanceName"`
-	// Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+	// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
 	InstanceType *string `pulumi:"instanceType"`
 	// Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
@@ -705,6 +715,8 @@ type ecsLaunchTemplateArgs struct {
 	SecurityGroupId *string `pulumi:"securityGroupId"`
 	// The ID of security group N to which to assign the instance.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
+	// The security options of the instance. See `securityOptions` below.
+	SecurityOptions *EcsLaunchTemplateSecurityOptions `pulumi:"securityOptions"`
 	// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
 	SpotDuration *string `pulumi:"spotDuration"`
 	// Sets the maximum hourly instance price. Supports up to three decimal places.
@@ -713,11 +725,11 @@ type ecsLaunchTemplateArgs struct {
 	SpotStrategy *string `pulumi:"spotStrategy"`
 	// The System Disk. See `systemDisk` below.
 	SystemDisk *EcsLaunchTemplateSystemDisk `pulumi:"systemDisk"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskCategory *string `pulumi:"systemDiskCategory"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskDescription *string `pulumi:"systemDiskDescription"`
@@ -725,7 +737,7 @@ type ecsLaunchTemplateArgs struct {
 	//
 	// Deprecated: Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskName *string `pulumi:"systemDiskName"`
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskSize *int `pulumi:"systemDiskSize"`
@@ -739,9 +751,9 @@ type ecsLaunchTemplateArgs struct {
 	TemplateTags map[string]string `pulumi:"templateTags"`
 	// Whether to update the default version of the launch template to the latest version automatically. It is conflict with `defaultVersionNumber`.
 	UpdateDefaultVersionNumber *bool `pulumi:"updateDefaultVersionNumber"`
-	// The User Data.
+	// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
-	// It has been deprecated from version 1.120.0, and use field `userData` instead.
+	// It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
 	//
 	// Deprecated: Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.
 	Userdata *string `pulumi:"userdata"`
@@ -761,11 +773,11 @@ type EcsLaunchTemplateArgs struct {
 	AutoReleaseTime pulumi.StringPtrInput
 	// Specifies whether to enable auto-renewal for the instance. This parameter is valid only if `internetChargeType` is set to `PrePaid`.
 	AutoRenew pulumi.BoolPtrInput
-	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+	// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// The list of data disks created with instance. See `dataDisks` below.
 	DataDisks EcsLaunchTemplateDataDiskArrayInput
-	// The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+	// The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
 	DefaultVersionNumber pulumi.IntPtrInput
 	// The Deployment Set Id.
 	DeploymentSetId pulumi.StringPtrInput
@@ -778,7 +790,8 @@ type EcsLaunchTemplateArgs struct {
 	// Whether to enable access to instance metadata. Valid values:
 	// - enabled: Enabled.
 	// - disabled: Disabled.
-	//   **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
 	HttpEndpoint pulumi.StringPtrInput
 	// The HTTP PUT response hop limit required for instance metadata requests. Valid values: `1` to `64`.
 	//
@@ -787,19 +800,20 @@ type EcsLaunchTemplateArgs struct {
 	// Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
 	// - optional: Not mandatory.
 	// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-	//   **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+	//
+	// > **NOTE:** From version 1.260.0, `httpTokens` can be modified.
 	HttpTokens pulumi.StringPtrInput
 	// The Image ID.
 	ImageId pulumi.StringPtrInput
 	// The options of images. See `imageOptions` below.
 	ImageOptions EcsLaunchTemplateImageOptionsPtrInput
-	// Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+	// Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
 	ImageOwnerAlias pulumi.StringPtrInput
 	// Billing methods. Valid values: `PostPaid`, `PrePaid`.
 	InstanceChargeType pulumi.StringPtrInput
 	// The name of the instance. The name must be `2` to `128` characters in length. It must start with a letter and cannot start with http:// or https://. It can contain letters, digits, colons (:), underscores (_), periods (.), commas (,), brackets ([]), and hyphens (-).
 	InstanceName pulumi.StringPtrInput
-	// Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+	// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
 	InstanceType pulumi.StringPtrInput
 	// Internet bandwidth billing method. Valid values: `PayByTraffic`, `PayByBandwidth`.
 	InternetChargeType pulumi.StringPtrInput
@@ -843,6 +857,8 @@ type EcsLaunchTemplateArgs struct {
 	SecurityGroupId pulumi.StringPtrInput
 	// The ID of security group N to which to assign the instance.
 	SecurityGroupIds pulumi.StringArrayInput
+	// The security options of the instance. See `securityOptions` below.
+	SecurityOptions EcsLaunchTemplateSecurityOptionsPtrInput
 	// The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
 	SpotDuration pulumi.StringPtrInput
 	// Sets the maximum hourly instance price. Supports up to three decimal places.
@@ -851,11 +867,11 @@ type EcsLaunchTemplateArgs struct {
 	SpotStrategy pulumi.StringPtrInput
 	// The System Disk. See `systemDisk` below.
 	SystemDisk EcsLaunchTemplateSystemDiskPtrInput
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskCategory pulumi.StringPtrInput
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskDescription pulumi.StringPtrInput
@@ -863,7 +879,7 @@ type EcsLaunchTemplateArgs struct {
 	//
 	// Deprecated: Field 'system_disk_name' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskName pulumi.StringPtrInput
-	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+	// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 	//
 	// Deprecated: Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 	SystemDiskSize pulumi.IntPtrInput
@@ -877,9 +893,9 @@ type EcsLaunchTemplateArgs struct {
 	TemplateTags pulumi.StringMapInput
 	// Whether to update the default version of the launch template to the latest version automatically. It is conflict with `defaultVersionNumber`.
 	UpdateDefaultVersionNumber pulumi.BoolPtrInput
-	// The User Data.
+	// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
-	// It has been deprecated from version 1.120.0, and use field `userData` instead.
+	// It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
 	//
 	// Deprecated: Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.
 	Userdata pulumi.StringPtrInput
@@ -990,7 +1006,7 @@ func (o EcsLaunchTemplateOutput) AutoRenew() pulumi.BoolOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.BoolOutput { return v.AutoRenew }).(pulumi.BoolOutput)
 }
 
-// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: 1.
+// The auto-renewal period of the instance. Valid values when `periodUnit` is set to `Month`: 1, 2, 3, 6, 12, 24, 36, 48, and 60. Default value: `1`.
 func (o EcsLaunchTemplateOutput) AutoRenewPeriod() pulumi.IntOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.IntOutput { return v.AutoRenewPeriod }).(pulumi.IntOutput)
 }
@@ -1000,7 +1016,7 @@ func (o EcsLaunchTemplateOutput) DataDisks() EcsLaunchTemplateDataDiskArrayOutpu
 	return o.ApplyT(func(v *EcsLaunchTemplate) EcsLaunchTemplateDataDiskArrayOutput { return v.DataDisks }).(EcsLaunchTemplateDataDiskArrayOutput)
 }
 
-// The version number of the default launch template version. Default to 1. It is conflict with `updateDefaultVersionNumber`.
+// The version number of the default launch template version. Default to `1`. It is conflict with `updateDefaultVersionNumber`.
 func (o EcsLaunchTemplateOutput) DefaultVersionNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.IntOutput { return v.DefaultVersionNumber }).(pulumi.IntOutput)
 }
@@ -1026,9 +1042,10 @@ func (o EcsLaunchTemplateOutput) HostName() pulumi.StringPtrOutput {
 }
 
 // Whether to enable access to instance metadata. Valid values:
-//   - enabled: Enabled.
-//   - disabled: Disabled.
-//     **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
+// - enabled: Enabled.
+// - disabled: Disabled.
+//
+// > **NOTE:** From version 1.260.0, `httpEndpoint` can be modified.
 func (o EcsLaunchTemplateOutput) HttpEndpoint() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringOutput { return v.HttpEndpoint }).(pulumi.StringOutput)
 }
@@ -1041,9 +1058,10 @@ func (o EcsLaunchTemplateOutput) HttpPutResponseHopLimit() pulumi.IntOutput {
 }
 
 // Whether to use the hardened mode (IMDSv2) when accessing instance metadata. Valid values:
-//   - optional: Not mandatory.
-//   - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
-//     **NOTE:** From version 1.260.0, `httpTokens` can be modified.
+// - optional: Not mandatory.
+// - required: Mandatory. After this value is set, the normal mode cannot access instance metadata.
+//
+// > **NOTE:** From version 1.260.0, `httpTokens` can be modified.
 func (o EcsLaunchTemplateOutput) HttpTokens() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringOutput { return v.HttpTokens }).(pulumi.StringOutput)
 }
@@ -1058,7 +1076,7 @@ func (o EcsLaunchTemplateOutput) ImageOptions() EcsLaunchTemplateImageOptionsOut
 	return o.ApplyT(func(v *EcsLaunchTemplate) EcsLaunchTemplateImageOptionsOutput { return v.ImageOptions }).(EcsLaunchTemplateImageOptionsOutput)
 }
 
-// Mirror source. Valid values: `system`, `self`, `others`, `marketplace`, `""`. Default to: `""`.
+// Mirror source. Valid values: `marketplace`, `others`, `self`, `system`. Default to: `""`.
 func (o EcsLaunchTemplateOutput) ImageOwnerAlias() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringPtrOutput { return v.ImageOwnerAlias }).(pulumi.StringPtrOutput)
 }
@@ -1073,7 +1091,7 @@ func (o EcsLaunchTemplateOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringPtrOutput { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
-// Instance type. For more information, call resourceAlicloudInstances to obtain the latest instance type list.
+// Instance type. For more information, refer to `data.alicloud_instance_types` to query the available instance types.
 func (o EcsLaunchTemplateOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringPtrOutput { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
@@ -1105,7 +1123,7 @@ func (o EcsLaunchTemplateOutput) KeyPairName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringPtrOutput { return v.KeyPairName }).(pulumi.StringPtrOutput)
 }
 
-// The latest version number of the launch template.
+// (Int) The latest version number of the launch template.
 func (o EcsLaunchTemplateOutput) LatestVersionNumber() pulumi.IntOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.IntOutput { return v.LatestVersionNumber }).(pulumi.IntOutput)
 }
@@ -1179,6 +1197,11 @@ func (o EcsLaunchTemplateOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
+// The security options of the instance. See `securityOptions` below.
+func (o EcsLaunchTemplateOutput) SecurityOptions() EcsLaunchTemplateSecurityOptionsPtrOutput {
+	return o.ApplyT(func(v *EcsLaunchTemplate) EcsLaunchTemplateSecurityOptionsPtrOutput { return v.SecurityOptions }).(EcsLaunchTemplateSecurityOptionsPtrOutput)
+}
+
 // The protection period of the preemptible instance. Unit: hours. Valid values: `0`, `1`, `2`, `3`, `4`, `5`, and `6`. Default to: `1`.
 func (o EcsLaunchTemplateOutput) SpotDuration() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringPtrOutput { return v.SpotDuration }).(pulumi.StringPtrOutput)
@@ -1199,14 +1222,14 @@ func (o EcsLaunchTemplateOutput) SystemDisk() EcsLaunchTemplateSystemDiskOutput 
 	return o.ApplyT(func(v *EcsLaunchTemplate) EcsLaunchTemplateSystemDiskOutput { return v.SystemDisk }).(EcsLaunchTemplateSystemDiskOutput)
 }
 
-// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. Valid values: `all`, `cloud`, `ephemeralSsd`, `cloudEssd`, `cloudEfficiency`, `cloudSsd`, `localDisk`. This parameter conflicts with `systemDisk`.
 //
 // Deprecated: Field 'system_disk_category' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 func (o EcsLaunchTemplateOutput) SystemDiskCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringOutput { return v.SystemDiskCategory }).(pulumi.StringOutput)
 }
 
-// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 //
 // Deprecated: Field 'system_disk_description' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 func (o EcsLaunchTemplateOutput) SystemDiskDescription() pulumi.StringOutput {
@@ -1220,7 +1243,7 @@ func (o EcsLaunchTemplateOutput) SystemDiskName() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringOutput { return v.SystemDiskName }).(pulumi.StringOutput)
 }
 
-// It has been deprecated from version 1.120.0, and use field `systemDisk` instead.
+// It has been deprecated from version 1.120.0, and use field `systemDisk` instead. This parameter conflicts with `systemDisk`.
 //
 // Deprecated: Field 'system_disk_size' has been deprecated from provider version 1.120.0. New field 'system_disk' instead.
 func (o EcsLaunchTemplateOutput) SystemDiskSize() pulumi.IntOutput {
@@ -1249,12 +1272,12 @@ func (o EcsLaunchTemplateOutput) UpdateDefaultVersionNumber() pulumi.BoolPtrOutp
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.BoolPtrOutput { return v.UpdateDefaultVersionNumber }).(pulumi.BoolPtrOutput)
 }
 
-// The User Data.
+// The custom data of the instance, which is a script that runs when the instance starts. The value must be Base64-encoded, and the provider does not encode it. The raw data can be up to 32 KB. This parameter conflicts with `userdata`, which has been deprecated from version 1.120.0; use `userData` instead. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64-encoded content of `echo hello ecs!`.
 func (o EcsLaunchTemplateOutput) UserData() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsLaunchTemplate) pulumi.StringOutput { return v.UserData }).(pulumi.StringOutput)
 }
 
-// It has been deprecated from version 1.120.0, and use field `userData` instead.
+// It has been deprecated from version 1.120.0, and use field `userData` instead. This parameter conflicts with `userData`.
 //
 // Deprecated: Field 'userdata' has been deprecated from provider version 1.120.0. New field 'user_data' instead.
 func (o EcsLaunchTemplateOutput) Userdata() pulumi.StringOutput {

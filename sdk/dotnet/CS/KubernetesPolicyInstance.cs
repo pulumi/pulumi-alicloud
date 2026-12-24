@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.CS
     public partial class KubernetesPolicyInstance : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Policy Governance Implementation Actions
+        /// Policy Governance Implementation Actions. Valid values: `Warn`, `Deny`.
         /// </summary>
         [Output("action")]
         public Output<string> Action { get; private set; } = null!;
@@ -213,7 +213,7 @@ namespace Pulumi.AliCloud.CS
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// Rule Instance Name
+        /// (String) Rule Instance Name
         /// </summary>
         [Output("instanceName")]
         public Output<string> InstanceName { get; private set; } = null!;
@@ -283,7 +283,7 @@ namespace Pulumi.AliCloud.CS
     public sealed class KubernetesPolicyInstanceArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Policy Governance Implementation Actions
+        /// Policy Governance Implementation Actions. Valid values: `Warn`, `Deny`.
         /// </summary>
         [Input("action")]
         public Input<string>? Action { get; set; }
@@ -333,7 +333,7 @@ namespace Pulumi.AliCloud.CS
     public sealed class KubernetesPolicyInstanceState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Policy Governance Implementation Actions
+        /// Policy Governance Implementation Actions. Valid values: `Warn`, `Deny`.
         /// </summary>
         [Input("action")]
         public Input<string>? Action { get; set; }
@@ -345,7 +345,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// Rule Instance Name
+        /// (String) Rule Instance Name
         /// </summary>
         [Input("instanceName")]
         public Input<string>? InstanceName { get; set; }

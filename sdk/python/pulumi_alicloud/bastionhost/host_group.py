@@ -82,7 +82,7 @@ class _HostGroupState:
         Input properties used for looking up and filtering HostGroup resources.
 
         :param pulumi.Input[_builtins.str] comment: Specify the New Host Group of Notes, Supports up to 500 Characters.
-        :param pulumi.Input[_builtins.str] host_group_id: Host Group ID.
+        :param pulumi.Input[_builtins.str] host_group_id: (String) Host Group ID.
         :param pulumi.Input[_builtins.str] host_group_name: Specify the New Host Group Name, Supports up to 128 Characters.
         :param pulumi.Input[_builtins.str] instance_id: Specify the New Host Group Where the Bastion Host ID of.
         """
@@ -111,7 +111,7 @@ class _HostGroupState:
     @pulumi.getter(name="hostGroupId")
     def host_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Host Group ID.
+        (String) Host Group ID.
         """
         return pulumi.get(self, "host_group_id")
 
@@ -325,7 +325,7 @@ class HostGroup(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] comment: Specify the New Host Group of Notes, Supports up to 500 Characters.
-        :param pulumi.Input[_builtins.str] host_group_id: Host Group ID.
+        :param pulumi.Input[_builtins.str] host_group_id: (String) Host Group ID.
         :param pulumi.Input[_builtins.str] host_group_name: Specify the New Host Group Name, Supports up to 128 Characters.
         :param pulumi.Input[_builtins.str] instance_id: Specify the New Host Group Where the Bastion Host ID of.
         """
@@ -365,7 +365,7 @@ class HostGroup(pulumi.CustomResource):
     @pulumi.getter(name="hostGroupId")
     def host_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        Host Group ID.
+        (String) Host Group ID.
         """
         return pulumi.get(self, "host_group_id")
 

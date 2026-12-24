@@ -146,7 +146,7 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly code: pulumi.Output<outputs.fc.V3FunctionCode | undefined>;
     /**
-     * The code package size of the function returned by the system, in byte Example : 1024
+     * (Int) The code package size of the function returned by the system, in byte Example : 1024
      */
     declare public /*out*/ readonly codeSize: pulumi.Output<number>;
     /**
@@ -154,7 +154,7 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly cpu: pulumi.Output<number>;
     /**
-     * The creation time of the function.
+     * (String) The creation time of the function.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -182,11 +182,11 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly environmentVariables: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * ARN of function
+     * (String) ARN of function
      */
     declare public /*out*/ readonly functionArn: pulumi.Output<string>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     declare public /*out*/ readonly functionId: pulumi.Output<string>;
     /**
@@ -210,7 +210,10 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly instanceConcurrency: pulumi.Output<number>;
     /**
-     * Instance isolation mode
+     * The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      */
     declare public readonly instanceIsolationMode: pulumi.Output<string>;
     /**
@@ -226,19 +229,19 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly invocationRestriction: pulumi.Output<outputs.fc.V3FunctionInvocationRestriction | undefined>;
     /**
-     * Last time the function was Updated
+     * (String) Last modified time of invocation restriction
      */
     declare public /*out*/ readonly lastModifiedTime: pulumi.Output<string>;
     /**
-     * The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      */
     declare public /*out*/ readonly lastUpdateStatus: pulumi.Output<string>;
     /**
-     * The reason that caused the last function to update the Operation State to the current value
+     * (String) The reason that caused the last function to update the Operation State to the current value
      */
     declare public /*out*/ readonly lastUpdateStatusReason: pulumi.Output<string>;
     /**
-     * Status code of the reason that caused the last function update operation status to the current value
+     * (String) Status code of the reason that caused the last function update operation status to the current value
      */
     declare public /*out*/ readonly lastUpdateStatusReasonCode: pulumi.Output<string>;
     /**
@@ -250,7 +253,7 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly logConfig: pulumi.Output<outputs.fc.V3FunctionLogConfig | undefined>;
     /**
-     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      */
     declare public readonly memorySize: pulumi.Output<number>;
     /**
@@ -270,7 +273,7 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly role: pulumi.Output<string | undefined>;
     /**
-     * Function runtime type
+     * Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      */
     declare public readonly runtime: pulumi.Output<string>;
     /**
@@ -282,15 +285,15 @@ export class V3Function extends pulumi.CustomResource {
      */
     declare public readonly sessionAffinityConfig: pulumi.Output<string | undefined>;
     /**
-     * Function Status
+     * (String) Function Status
      */
     declare public /*out*/ readonly state: pulumi.Output<string>;
     /**
-     * The reason why the function is in the current state
+     * (String) The reason why the function is in the current state
      */
     declare public /*out*/ readonly stateReason: pulumi.Output<string>;
     /**
-     * The status code of the reason the function is in the current state.
+     * (String) The status code of the reason the function is in the current state.
      */
     declare public /*out*/ readonly stateReasonCode: pulumi.Output<string>;
     /**
@@ -304,7 +307,7 @@ export class V3Function extends pulumi.CustomResource {
     /**
      * Tracing configuration
      */
-    declare public /*out*/ readonly tracingConfig: pulumi.Output<outputs.fc.V3FunctionTracingConfig>;
+    declare public /*out*/ readonly tracingConfigs: pulumi.Output<outputs.fc.V3FunctionTracingConfig[]>;
     /**
      * VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.
      */
@@ -363,7 +366,7 @@ export class V3Function extends pulumi.CustomResource {
             resourceInputs["stateReasonCode"] = state?.stateReasonCode;
             resourceInputs["tags"] = state?.tags;
             resourceInputs["timeout"] = state?.timeout;
-            resourceInputs["tracingConfig"] = state?.tracingConfig;
+            resourceInputs["tracingConfigs"] = state?.tracingConfigs;
             resourceInputs["vpcConfig"] = state?.vpcConfig;
         } else {
             const args = argsOrState as V3FunctionArgs | undefined;
@@ -414,7 +417,7 @@ export class V3Function extends pulumi.CustomResource {
             resourceInputs["state"] = undefined /*out*/;
             resourceInputs["stateReason"] = undefined /*out*/;
             resourceInputs["stateReasonCode"] = undefined /*out*/;
-            resourceInputs["tracingConfig"] = undefined /*out*/;
+            resourceInputs["tracingConfigs"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
         super(V3Function.__pulumiType, name, resourceInputs, opts);
@@ -432,7 +435,7 @@ export interface V3FunctionState {
      */
     code?: pulumi.Input<inputs.fc.V3FunctionCode | undefined>;
     /**
-     * The code package size of the function returned by the system, in byte Example : 1024
+     * (Int) The code package size of the function returned by the system, in byte Example : 1024
      */
     codeSize?: pulumi.Input<number | undefined>;
     /**
@@ -440,7 +443,7 @@ export interface V3FunctionState {
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * The creation time of the function.
+     * (String) The creation time of the function.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -468,11 +471,11 @@ export interface V3FunctionState {
      */
     environmentVariables?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * ARN of function
+     * (String) ARN of function
      */
     functionArn?: pulumi.Input<string | undefined>;
     /**
-     * The first ID of the resource
+     * (String) The first ID of the resource
      */
     functionId?: pulumi.Input<string | undefined>;
     /**
@@ -496,7 +499,10 @@ export interface V3FunctionState {
      */
     instanceConcurrency?: pulumi.Input<number | undefined>;
     /**
-     * Instance isolation mode
+     * The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      */
     instanceIsolationMode?: pulumi.Input<string | undefined>;
     /**
@@ -512,19 +518,19 @@ export interface V3FunctionState {
      */
     invocationRestriction?: pulumi.Input<inputs.fc.V3FunctionInvocationRestriction | undefined>;
     /**
-     * Last time the function was Updated
+     * (String) Last modified time of invocation restriction
      */
     lastModifiedTime?: pulumi.Input<string | undefined>;
     /**
-     * The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
+     * (String) The status of the last function update operation. When the function is created successfully, the value is Successful. Optional values are Successful, Failed, and InProgress.
      */
     lastUpdateStatus?: pulumi.Input<string | undefined>;
     /**
-     * The reason that caused the last function to update the Operation State to the current value
+     * (String) The reason that caused the last function to update the Operation State to the current value
      */
     lastUpdateStatusReason?: pulumi.Input<string | undefined>;
     /**
-     * Status code of the reason that caused the last function update operation status to the current value
+     * (String) Status code of the reason that caused the last function update operation status to the current value
      */
     lastUpdateStatusReasonCode?: pulumi.Input<string | undefined>;
     /**
@@ -536,7 +542,7 @@ export interface V3FunctionState {
      */
     logConfig?: pulumi.Input<inputs.fc.V3FunctionLogConfig | undefined>;
     /**
-     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      */
     memorySize?: pulumi.Input<number | undefined>;
     /**
@@ -556,7 +562,7 @@ export interface V3FunctionState {
      */
     role?: pulumi.Input<string | undefined>;
     /**
-     * Function runtime type
+     * Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      */
     runtime?: pulumi.Input<string | undefined>;
     /**
@@ -568,15 +574,15 @@ export interface V3FunctionState {
      */
     sessionAffinityConfig?: pulumi.Input<string | undefined>;
     /**
-     * Function Status
+     * (String) Function Status
      */
     state?: pulumi.Input<string | undefined>;
     /**
-     * The reason why the function is in the current state
+     * (String) The reason why the function is in the current state
      */
     stateReason?: pulumi.Input<string | undefined>;
     /**
-     * The status code of the reason the function is in the current state.
+     * (String) The status code of the reason the function is in the current state.
      */
     stateReasonCode?: pulumi.Input<string | undefined>;
     /**
@@ -590,7 +596,7 @@ export interface V3FunctionState {
     /**
      * Tracing configuration
      */
-    tracingConfig?: pulumi.Input<inputs.fc.V3FunctionTracingConfig | undefined>;
+    tracingConfigs?: pulumi.Input<pulumi.Input<inputs.fc.V3FunctionTracingConfig>[] | undefined>;
     /**
      * VPC configuration. After this parameter is configured, the function can access the specified VPC resources. See `vpcConfig` below.
      */
@@ -656,7 +662,10 @@ export interface V3FunctionArgs {
      */
     instanceConcurrency?: pulumi.Input<number | undefined>;
     /**
-     * Instance isolation mode
+     * The instance isolation mode. Supported values:
+     * - `SHARE`: Shared isolation mode.
+     * - `REQUEST_EXCLUSIVE`: Request-exclusive isolation mode.
+     * - `SESSION_EXCLUSIVE`: Session-exclusive isolation mode.
      */
     instanceIsolationMode?: pulumi.Input<string | undefined>;
     /**
@@ -680,7 +689,7 @@ export interface V3FunctionArgs {
      */
     logConfig?: pulumi.Input<inputs.fc.V3FunctionLogConfig | undefined>;
     /**
-     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB. At the same time, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4.
+     * The memory specification of the function. The unit is MB. The memory size is a multiple of 64MB. The minimum value is 128MB and the maximum value is 32GB for CPU instances, while GPU instances support larger memory that depends on the card type (up to 122880MB for the `fc.gpu.ada` series). For CPU instances, the ratio of cpu to memorySize (calculated by GB) should be between 1:1 and 1:4; GPU instances follow the memory range of the selected card type instead.
      */
     memorySize?: pulumi.Input<number | undefined>;
     /**
@@ -700,7 +709,7 @@ export interface V3FunctionArgs {
      */
     role?: pulumi.Input<string | undefined>;
     /**
-     * Function runtime type
+     * Function runtime type. Valid values: `python3.10`, `python3.9`, `python3`, `nodejs20`, `nodejs18`, `nodejs16`, `nodejs14`, `java11`, `java8`, `php7.2`, `dotnetcore3.1`, `go1`, `custom.debian10`, `custom`, `custom-container`, `python3.12`, `custom.debian11`, `custom.debian12`.
      */
     runtime: pulumi.Input<string>;
     /**

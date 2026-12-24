@@ -200,7 +200,7 @@ type AddonRelease struct {
 	AddonVersion pulumi.StringOutput `pulumi:"addonVersion"`
 	// The installed locale.
 	AliyunLang pulumi.StringOutput `pulumi:"aliyunLang"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Environment id.
 	EnvironmentId pulumi.StringOutput `pulumi:"environmentId"`
@@ -255,7 +255,7 @@ type addonReleaseState struct {
 	AddonVersion *string `pulumi:"addonVersion"`
 	// The installed locale.
 	AliyunLang *string `pulumi:"aliyunLang"`
-	// Creation time.
+	// (String) Creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// Environment id.
 	EnvironmentId *string `pulumi:"environmentId"`
@@ -272,7 +272,7 @@ type AddonReleaseState struct {
 	AddonVersion pulumi.StringPtrInput
 	// The installed locale.
 	AliyunLang pulumi.StringPtrInput
-	// Creation time.
+	// (String) Creation time.
 	CreateTime pulumi.StringPtrInput
 	// Environment id.
 	EnvironmentId pulumi.StringPtrInput
@@ -428,7 +428,7 @@ func (o AddonReleaseOutput) AliyunLang() pulumi.StringOutput {
 	return o.ApplyT(func(v *AddonRelease) pulumi.StringOutput { return v.AliyunLang }).(pulumi.StringOutput)
 }
 
-// Creation time.
+// (String) Creation time.
 func (o AddonReleaseOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AddonRelease) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

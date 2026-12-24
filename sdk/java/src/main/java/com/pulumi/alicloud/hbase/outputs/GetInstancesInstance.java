@@ -15,92 +15,92 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The Backup Status of the instance.
+     * @return (String) The Backup Status of the instance.
      * 
      */
     private String backupStatus;
     /**
-     * @return Core node disk size, unit:GB.
+     * @return (Int) Core node disk size, unit:GB.
      * 
      */
     private Integer coreDiskSize;
     /**
-     * @return Cloud_ssd or cloud_efficiency
+     * @return (String) `cloudSsd` or `cloudEfficiency`
      * 
      */
     private String coreDiskType;
     /**
-     * @return Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+     * @return (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
      * 
      */
     private String coreInstanceType;
     /**
-     * @return Same with &#34;coreInstanceQuantity&#34;
+     * @return (Int) Same with &#34;`coreInstanceQuantity`&#34;
      * 
      */
     private Integer coreNodeCount;
     /**
-     * @return The created time of the instance.
+     * @return (String) The created time of the instance.
      * 
      */
     private String createdTime;
     /**
-     * @return The switch of delete protection.
+     * @return (Bool) The switch of delete protection.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return The engine of the instance.
+     * @return (String) The engine of the instance.
      * 
      */
     private String engine;
     /**
-     * @return The engineVersion of the instance.
+     * @return (String) The `engineVersion` of the instance.
      * 
      */
     private String engineVersion;
     /**
-     * @return The expire time of the instance.
+     * @return (String) The expire time of the instance.
      * 
      */
     private String expireTime;
     /**
-     * @return The ID of the HBase instance.
+     * @return (String) The ID of the HBase instance.
      * 
      */
     private String id;
     /**
-     * @return Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+     * @return (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
      * 
      */
     private String masterInstanceType;
     /**
-     * @return The node count of master
+     * @return (Int) The node count of master
      * 
      */
     private Integer masterNodeCount;
     /**
-     * @return The name of the HBase instance.
+     * @return (String) The name of the HBase instance.
      * 
      */
     private String name;
     /**
-     * @return Classic network or VPC.
+     * @return (String) Classic network or VPC.
      * 
      */
     private String networkType;
     /**
-     * @return Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+     * @return (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
      * 
      */
     private String payType;
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     private String regionId;
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     private String status;
@@ -110,143 +110,143 @@ public final class GetInstancesInstance {
      */
     private @Nullable Map<String,String> tags;
     /**
-     * @return VPC ID the instance belongs to.
+     * @return (String) VPC ID the instance belongs to.
      * 
      */
     private String vpcId;
     /**
-     * @return VSwitch ID the instance belongs to.
+     * @return (String) VSwitch ID the instance belongs to.
      * 
      */
     private String vswitchId;
     /**
-     * @return Zone ID the instance belongs to.
+     * @return (String) Zone ID the instance belongs to.
      * 
      */
     private String zoneId;
 
     private GetInstancesInstance() {}
     /**
-     * @return The Backup Status of the instance.
+     * @return (String) The Backup Status of the instance.
      * 
      */
     public String backupStatus() {
         return this.backupStatus;
     }
     /**
-     * @return Core node disk size, unit:GB.
+     * @return (Int) Core node disk size, unit:GB.
      * 
      */
     public Integer coreDiskSize() {
         return this.coreDiskSize;
     }
     /**
-     * @return Cloud_ssd or cloud_efficiency
+     * @return (String) `cloudSsd` or `cloudEfficiency`
      * 
      */
     public String coreDiskType() {
         return this.coreDiskType;
     }
     /**
-     * @return Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+     * @return (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
      * 
      */
     public String coreInstanceType() {
         return this.coreInstanceType;
     }
     /**
-     * @return Same with &#34;coreInstanceQuantity&#34;
+     * @return (Int) Same with &#34;`coreInstanceQuantity`&#34;
      * 
      */
     public Integer coreNodeCount() {
         return this.coreNodeCount;
     }
     /**
-     * @return The created time of the instance.
+     * @return (String) The created time of the instance.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return The switch of delete protection.
+     * @return (Bool) The switch of delete protection.
      * 
      */
     public Boolean deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return The engine of the instance.
+     * @return (String) The engine of the instance.
      * 
      */
     public String engine() {
         return this.engine;
     }
     /**
-     * @return The engineVersion of the instance.
+     * @return (String) The `engineVersion` of the instance.
      * 
      */
     public String engineVersion() {
         return this.engineVersion;
     }
     /**
-     * @return The expire time of the instance.
+     * @return (String) The expire time of the instance.
      * 
      */
     public String expireTime() {
         return this.expireTime;
     }
     /**
-     * @return The ID of the HBase instance.
+     * @return (String) The ID of the HBase instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
+     * @return (String) Like hbase.sn2.2xlarge, hbase.sn2.4xlarge, hbase.sn2.8xlarge and so on.
      * 
      */
     public String masterInstanceType() {
         return this.masterInstanceType;
     }
     /**
-     * @return The node count of master
+     * @return (Int) The node count of master
      * 
      */
     public Integer masterNodeCount() {
         return this.masterNodeCount;
     }
     /**
-     * @return The name of the HBase instance.
+     * @return (String) The name of the HBase instance.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Classic network or VPC.
+     * @return (String) Classic network or VPC.
      * 
      */
     public String networkType() {
         return this.networkType;
     }
     /**
-     * @return Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
+     * @return (String) Billing method. Value options are `PostPaid` for  Pay-As-You-Go and `PrePaid` for yearly or monthly subscription.
      * 
      */
     public String payType() {
         return this.payType;
     }
     /**
-     * @return Region ID the instance belongs to.
+     * @return (String) Region ID the instance belongs to.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return Status of the instance.
+     * @return (String) Status of the instance.
      * 
      */
     public String status() {
@@ -260,21 +260,21 @@ public final class GetInstancesInstance {
         return this.tags == null ? Map.of() : this.tags;
     }
     /**
-     * @return VPC ID the instance belongs to.
+     * @return (String) VPC ID the instance belongs to.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return VSwitch ID the instance belongs to.
+     * @return (String) VSwitch ID the instance belongs to.
      * 
      */
     public String vswitchId() {
         return this.vswitchId;
     }
     /**
-     * @return Zone ID the instance belongs to.
+     * @return (String) Zone ID the instance belongs to.
      * 
      */
     public String zoneId() {

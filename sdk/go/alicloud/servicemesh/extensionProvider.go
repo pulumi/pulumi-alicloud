@@ -14,7 +14,7 @@ import (
 
 // Provides a Service Mesh Extension Provider resource.
 //
-// For information about Service Mesh Extension Provider and how to use it, see [What is Extension Provider](https://help.aliyun.com/document_detail/461549.html).
+// For information about Service Mesh Extension Provider and how to use it, see [CreateExtensionProvider API](https://www.alibabacloud.com/help/en/doc-detail/461549.html).
 //
 // > **NOTE:** Available since v1.191.0.
 //
@@ -136,7 +136,7 @@ import (
 //						}
 //						return pulumi.String(tmp4), nil
 //					}).(pulumi.StringOutput),
-//					VswitcheLists: pulumi.Array{
+//					VswitcheLists: pulumi.StringArray{
 //						pulumi.All(defaultGetSwitches.ApplyT(func(defaultGetSwitches vpc.GetSwitchesResult) (pulumi.Int, error) {
 //							return pulumi.Int(len(defaultGetSwitches.Ids)), nil
 //						}).(pulumi.IntOutput), defaultGetSwitches, defaultSwitch[0].ID()).ApplyT(func(_args []interface{}) (*string, error) {

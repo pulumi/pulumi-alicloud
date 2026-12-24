@@ -167,9 +167,13 @@ import javax.annotation.Nullable;
  * 
  * 📚 Need more examples? VIEW MORE EXAMPLES
  * 
- * ## Ignoring Changes to tags and userData
+ * ## Import
  * 
- * &gt; **NOTE:** You can utilize the generic Terraform resource lifecycle configuration block with `ignoreChanges` to create a  a autoscaler group, then ignore any changes to that tags and userData caused externally (e.g. Application Autoscaling).
+ * Cs Kubernetes Autoscaler can be imported using the id, e.g.
+ * 
+ * ```sh
+ * $ pulumi import alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler example &lt;id&gt;
+ * ```
  * 
  */
 @ResourceType(type="alicloud:cs/kubernetesAutoscaler:KubernetesAutoscaler")
@@ -189,28 +193,28 @@ public class KubernetesAutoscaler extends com.pulumi.resources.CustomResource {
         return this.clusterId;
     }
     /**
-     * The coolDownDuration option of cluster-autoscaler.
+     * The `coolDownDuration` option of cluster-autoscaler.
      * 
      */
     @Export(name="coolDownDuration", refs={String.class}, tree="[0]")
     private Output<String> coolDownDuration;
 
     /**
-     * @return The coolDownDuration option of cluster-autoscaler.
+     * @return The `coolDownDuration` option of cluster-autoscaler.
      * 
      */
     public Output<String> coolDownDuration() {
         return this.coolDownDuration;
     }
     /**
-     * The deferScaleInDuration option of cluster-autoscaler.
+     * The `deferScaleInDuration` option of cluster-autoscaler.
      * 
      */
     @Export(name="deferScaleInDuration", refs={String.class}, tree="[0]")
     private Output<String> deferScaleInDuration;
 
     /**
-     * @return The deferScaleInDuration option of cluster-autoscaler.
+     * @return The `deferScaleInDuration` option of cluster-autoscaler.
      * 
      */
     public Output<String> deferScaleInDuration() {
@@ -231,14 +235,14 @@ public class KubernetesAutoscaler extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.nodepools);
     }
     /**
-     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+     * Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
      * 
      */
     @Export(name="useEcsRamRoleToken", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> useEcsRamRoleToken;
 
     /**
-     * @return Enable autoscaler access to alibabacloud service by ecs ramrole token. default: false
+     * @return Enable autoscaler access to alibabacloud service by ecs ramrole token. default: `false`
      * 
      */
     public Output<Optional<Boolean>> useEcsRamRoleToken() {

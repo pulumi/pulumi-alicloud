@@ -36,7 +36,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -65,22 +65,14 @@ public final class SimpleapplicationserverFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var instanceImageType = SimpleapplicationserverFunctions.getImages(GetImagesArgs.builder()
-     *             .instanceImageType("system")
+     *             .imageType("system")
      *             .build());
      * 
-     *         ctx.export("simpleApplicationServerImageId1", ids.get("images")[0].get("id"));
+     *         ctx.export("simpleApplicationServerImageId1", instanceImageType.images()[0].id());
      *     }
      * }
      * }
      * </pre>
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional, ForceNew, Computed)  A list of Image IDs.
-     * * `imageType` - (Optional, ForceNew) The image type. Valid values: `app`, `custom`, `system`.
-     * * `nameRegex` - (Optional, ForceNew) A regex string to filter results by Image name.
-     * * `platform` - (Available in v1.161.0) The platform of Image supported. Valid values: [&#34;Linux&#34;, &#34;Windows&#34;].
-     * * `outputFile` - (Optional) File name where to save data source results (after running `pulumi preview`).
      * 
      */
     public static Output<GetImagesResult> getImages() {
@@ -89,7 +81,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -118,22 +110,14 @@ public final class SimpleapplicationserverFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var instanceImageType = SimpleapplicationserverFunctions.getImages(GetImagesArgs.builder()
-     *             .instanceImageType("system")
+     *             .imageType("system")
      *             .build());
      * 
-     *         ctx.export("simpleApplicationServerImageId1", ids.get("images")[0].get("id"));
+     *         ctx.export("simpleApplicationServerImageId1", instanceImageType.images()[0].id());
      *     }
      * }
      * }
      * </pre>
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional, ForceNew, Computed)  A list of Image IDs.
-     * * `imageType` - (Optional, ForceNew) The image type. Valid values: `app`, `custom`, `system`.
-     * * `nameRegex` - (Optional, ForceNew) A regex string to filter results by Image name.
-     * * `platform` - (Available in v1.161.0) The platform of Image supported. Valid values: [&#34;Linux&#34;, &#34;Windows&#34;].
-     * * `outputFile` - (Optional) File name where to save data source results (after running `pulumi preview`).
      * 
      */
     public static CompletableFuture<GetImagesResult> getImagesPlain() {
@@ -142,7 +126,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -171,22 +155,14 @@ public final class SimpleapplicationserverFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var instanceImageType = SimpleapplicationserverFunctions.getImages(GetImagesArgs.builder()
-     *             .instanceImageType("system")
+     *             .imageType("system")
      *             .build());
      * 
-     *         ctx.export("simpleApplicationServerImageId1", ids.get("images")[0].get("id"));
+     *         ctx.export("simpleApplicationServerImageId1", instanceImageType.images()[0].id());
      *     }
      * }
      * }
      * </pre>
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional, ForceNew, Computed)  A list of Image IDs.
-     * * `imageType` - (Optional, ForceNew) The image type. Valid values: `app`, `custom`, `system`.
-     * * `nameRegex` - (Optional, ForceNew) A regex string to filter results by Image name.
-     * * `platform` - (Available in v1.161.0) The platform of Image supported. Valid values: [&#34;Linux&#34;, &#34;Windows&#34;].
-     * * `outputFile` - (Optional) File name where to save data source results (after running `pulumi preview`).
      * 
      */
     public static Output<GetImagesResult> getImages(GetImagesArgs args) {
@@ -195,7 +171,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -224,22 +200,14 @@ public final class SimpleapplicationserverFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var instanceImageType = SimpleapplicationserverFunctions.getImages(GetImagesArgs.builder()
-     *             .instanceImageType("system")
+     *             .imageType("system")
      *             .build());
      * 
-     *         ctx.export("simpleApplicationServerImageId1", ids.get("images")[0].get("id"));
+     *         ctx.export("simpleApplicationServerImageId1", instanceImageType.images()[0].id());
      *     }
      * }
      * }
      * </pre>
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional, ForceNew, Computed)  A list of Image IDs.
-     * * `imageType` - (Optional, ForceNew) The image type. Valid values: `app`, `custom`, `system`.
-     * * `nameRegex` - (Optional, ForceNew) A regex string to filter results by Image name.
-     * * `platform` - (Available in v1.161.0) The platform of Image supported. Valid values: [&#34;Linux&#34;, &#34;Windows&#34;].
-     * * `outputFile` - (Optional) File name where to save data source results (after running `pulumi preview`).
      * 
      */
     public static CompletableFuture<GetImagesResult> getImagesPlain(GetImagesPlainArgs args) {
@@ -248,7 +216,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -277,22 +245,14 @@ public final class SimpleapplicationserverFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var instanceImageType = SimpleapplicationserverFunctions.getImages(GetImagesArgs.builder()
-     *             .instanceImageType("system")
+     *             .imageType("system")
      *             .build());
      * 
-     *         ctx.export("simpleApplicationServerImageId1", ids.get("images")[0].get("id"));
+     *         ctx.export("simpleApplicationServerImageId1", instanceImageType.images()[0].id());
      *     }
      * }
      * }
      * </pre>
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional, ForceNew, Computed)  A list of Image IDs.
-     * * `imageType` - (Optional, ForceNew) The image type. Valid values: `app`, `custom`, `system`.
-     * * `nameRegex` - (Optional, ForceNew) A regex string to filter results by Image name.
-     * * `platform` - (Available in v1.161.0) The platform of Image supported. Valid values: [&#34;Linux&#34;, &#34;Windows&#34;].
-     * * `outputFile` - (Optional) File name where to save data source results (after running `pulumi preview`).
      * 
      */
     public static Output<GetImagesResult> getImages(GetImagesArgs args, InvokeOptions options) {
@@ -301,7 +261,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -330,22 +290,14 @@ public final class SimpleapplicationserverFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var instanceImageType = SimpleapplicationserverFunctions.getImages(GetImagesArgs.builder()
-     *             .instanceImageType("system")
+     *             .imageType("system")
      *             .build());
      * 
-     *         ctx.export("simpleApplicationServerImageId1", ids.get("images")[0].get("id"));
+     *         ctx.export("simpleApplicationServerImageId1", instanceImageType.images()[0].id());
      *     }
      * }
      * }
      * </pre>
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional, ForceNew, Computed)  A list of Image IDs.
-     * * `imageType` - (Optional, ForceNew) The image type. Valid values: `app`, `custom`, `system`.
-     * * `nameRegex` - (Optional, ForceNew) A regex string to filter results by Image name.
-     * * `platform` - (Available in v1.161.0) The platform of Image supported. Valid values: [&#34;Linux&#34;, &#34;Windows&#34;].
-     * * `outputFile` - (Optional) File name where to save data source results (after running `pulumi preview`).
      * 
      */
     public static Output<GetImagesResult> getImages(GetImagesArgs args, InvokeOutputOptions options) {
@@ -354,7 +306,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -383,22 +335,14 @@ public final class SimpleapplicationserverFunctions {
      * 
      *     public static void stack(Context ctx) {
      *         final var instanceImageType = SimpleapplicationserverFunctions.getImages(GetImagesArgs.builder()
-     *             .instanceImageType("system")
+     *             .imageType("system")
      *             .build());
      * 
-     *         ctx.export("simpleApplicationServerImageId1", ids.get("images")[0].get("id"));
+     *         ctx.export("simpleApplicationServerImageId1", instanceImageType.images()[0].id());
      *     }
      * }
      * }
      * </pre>
-     * 
-     * The following arguments are supported:
-     * 
-     * * `ids` - (Optional, ForceNew, Computed)  A list of Image IDs.
-     * * `imageType` - (Optional, ForceNew) The image type. Valid values: `app`, `custom`, `system`.
-     * * `nameRegex` - (Optional, ForceNew) A regex string to filter results by Image name.
-     * * `platform` - (Available in v1.161.0) The platform of Image supported. Valid values: [&#34;Linux&#34;, &#34;Windows&#34;].
-     * * `outputFile` - (Optional) File name where to save data source results (after running `pulumi preview`).
      * 
      */
     public static CompletableFuture<GetImagesResult> getImagesPlain(GetImagesPlainArgs args, InvokeOptions options) {
@@ -407,7 +351,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -457,7 +401,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -507,7 +451,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -557,7 +501,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -607,7 +551,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -657,7 +601,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -707,7 +651,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Instances of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -757,7 +701,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Custom Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -807,7 +751,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Custom Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -857,7 +801,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Custom Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -907,7 +851,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Custom Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -957,7 +901,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Custom Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1007,7 +951,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Custom Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1057,7 +1001,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Custom Images of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1107,7 +1051,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1172,7 +1116,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1237,7 +1181,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1302,7 +1246,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1367,7 +1311,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1432,7 +1376,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1497,7 +1441,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Disks of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1562,7 +1506,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Firewall Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1610,7 +1554,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Firewall Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1658,7 +1602,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Firewall Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1706,7 +1650,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Firewall Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1754,7 +1698,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Firewall Rules of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -1802,7 +1746,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -1851,7 +1795,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -1900,7 +1844,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -1949,7 +1893,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -1998,7 +1942,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -2047,7 +1991,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -2096,7 +2040,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Plans of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.135.0+.
+     * &gt; **NOTE:** Available since v1.135.0.
      * 
      * ## Example Usage
      * 
@@ -2145,7 +2089,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -2207,7 +2151,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -2269,7 +2213,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -2331,7 +2275,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -2393,7 +2337,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -2455,7 +2399,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 
@@ -2517,7 +2461,7 @@ public final class SimpleapplicationserverFunctions {
     /**
      * This data source provides the Simple Application Server Snapshots of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.143.0+.
+     * &gt; **NOTE:** Available since v1.143.0.
      * 
      * ## Example Usage
      * 

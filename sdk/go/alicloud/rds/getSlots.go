@@ -70,7 +70,7 @@ type GetSlotsResult struct {
 	Id              string  `pulumi:"id"`
 	OutputFile      *string `pulumi:"outputFile"`
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// A list of Rds Replication Slots. Each element contains the following attributes:
+	// A list of Rds Replication Slots.
 	Slots []GetSlotsSlot `pulumi:"slots"`
 }
 
@@ -125,7 +125,7 @@ func (o GetSlotsResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetSlotsResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// A list of Rds Replication Slots. Each element contains the following attributes:
+// A list of Rds Replication Slots.
 func (o GetSlotsResultOutput) Slots() GetSlotsSlotArrayOutput {
 	return o.ApplyT(func(v GetSlotsResult) []GetSlotsSlot { return v.Slots }).(GetSlotsSlotArrayOutput)
 }

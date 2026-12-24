@@ -76,14 +76,22 @@ public final class GetScalingRulesPlainArgs extends com.pulumi.resources.InvokeA
     }
 
     /**
-     * Type of scaling rule.
+     * The type of the scaling rule. Supported values:
+     * - `SimpleScalingRule`: Simple scaling rule.
+     * - `TargetTrackingScalingRule`: Target tracking scaling rule.
+     * - `StepScalingRule`: Step scaling rule.
+     * - `PredictiveScalingRule`: Predictive scaling rule.
      * 
      */
     @Import(name="type")
     private @Nullable String type;
 
     /**
-     * @return Type of scaling rule.
+     * @return The type of the scaling rule. Supported values:
+     * - `SimpleScalingRule`: Simple scaling rule.
+     * - `TargetTrackingScalingRule`: Target tracking scaling rule.
+     * - `StepScalingRule`: Step scaling rule.
+     * - `PredictiveScalingRule`: Predictive scaling rule.
      * 
      */
     public Optional<String> type() {
@@ -173,7 +181,11 @@ public final class GetScalingRulesPlainArgs extends com.pulumi.resources.InvokeA
         }
 
         /**
-         * @param type Type of scaling rule.
+         * @param type The type of the scaling rule. Supported values:
+         * - `SimpleScalingRule`: Simple scaling rule.
+         * - `TargetTrackingScalingRule`: Target tracking scaling rule.
+         * - `StepScalingRule`: Step scaling rule.
+         * - `PredictiveScalingRule`: Predictive scaling rule.
          * 
          * @return builder
          * 

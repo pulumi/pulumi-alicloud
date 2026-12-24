@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class GetBackupsBackupResult
     {
         /// <summary>
-        /// Backup DB Names.
+        /// (String) Backup DB Names.
         /// </summary>
         public readonly string BackupDbNames;
         /// <summary>
-        /// Backup Download URL.
+        /// (String) Backup Download URL.
         /// </summary>
         public readonly string BackupDownloadUrl;
         /// <summary>
-        /// The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        /// (String) The end time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         /// </summary>
         public readonly string BackupEndTime;
         /// <summary>
@@ -30,39 +30,39 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly string BackupId;
         /// <summary>
-        /// Backup Intranet DownloadURL.
+        /// (String) Backup Intranet DownloadURL.
         /// </summary>
         public readonly string BackupIntranetDownloadUrl;
         /// <summary>
-        /// **NOTE:** This field is only available when `EnableDetails` is `True`. The backup task ID.
+        /// (String) The backup task ID.
         /// </summary>
         public readonly string BackupJobId;
         /// <summary>
-        /// Backup Method.
+        /// (String) Backup Method.
         /// </summary>
         public readonly string BackupMethod;
         /// <summary>
-        /// Backup Mode.
+        /// (String) Backup Mode.
         /// </summary>
         public readonly string BackupMode;
         /// <summary>
-        /// Backup Size.
+        /// (Int) Backup Size.
         /// </summary>
         public readonly int BackupSize;
         /// <summary>
-        /// The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
+        /// (String) The start time of this backup, in the format of `yyyy-MM-ddTHH:mm:ssZ` (UTC time).
         /// </summary>
         public readonly string BackupStartTime;
         /// <summary>
-        /// Backup Type.
+        /// (String) Backup Type.
         /// </summary>
         public readonly string BackupType;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string Status;
 

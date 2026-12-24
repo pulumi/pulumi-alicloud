@@ -36,14 +36,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was created.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.290.0) The time when the PolarDB gateway was created.
+     * @return (String, Available since v1.290.0) The time when the PolarDB gateway was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -51,14 +51,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The current gateway version.
+     * (String, Available since v1.290.0) The current gateway version.
      * 
      */
     @Import(name="currentVersion")
     private @Nullable Output<String> currentVersion;
 
     /**
-     * @return (Available since v1.290.0) The current gateway version.
+     * @return (String, Available since v1.290.0) The current gateway version.
      * 
      */
     public Optional<Output<String>> currentVersion() {
@@ -66,14 +66,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The specifications of the PolarDB gateway.
+     * The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     @Import(name="dbClusterClass")
     private @Nullable Output<String> dbClusterClass;
 
     /**
-     * @return The specifications of the PolarDB gateway.
+     * @return The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     public Optional<Output<String>> dbClusterClass() {
@@ -81,14 +81,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     @Import(name="dbType")
     private @Nullable Output<String> dbType;
 
     /**
-     * @return The database engine. Valid values: `MySQL`, `PostgreSQL`.
+     * @return The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
      * 
      */
     public Optional<Output<String>> dbType() {
@@ -96,14 +96,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The description of the PolarDB gateway.
+     * (String, Available since v1.290.0) The description of the PolarDB gateway.
      * 
      */
     @Import(name="description")
     private @Nullable Output<String> description;
 
     /**
-     * @return (Available since v1.290.0) The description of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The description of the PolarDB gateway.
      * 
      */
     public Optional<Output<String>> description() {
@@ -111,14 +111,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The endpoints of the PolarDB gateway.
      * 
      */
     @Import(name="endpoints")
     private @Nullable Output<List<GatewayEndpointArgs>> endpoints;
 
     /**
-     * @return (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+     * @return (Available since v1.290.0) The endpoints of the PolarDB gateway.
      * 
      */
     public Optional<Output<List<GatewayEndpointArgs>>> endpoints() {
@@ -126,14 +126,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The expiration time of the PolarDB gateway.
+     * (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
      * 
      */
     @Import(name="expireTime")
     private @Nullable Output<String> expireTime;
 
     /**
-     * @return (Available since v1.290.0) The expiration time of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
      * 
      */
     public Optional<Output<String>> expireTime() {
@@ -141,14 +141,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+     * (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
      * 
      */
     @Import(name="expired")
     private @Nullable Output<Boolean> expired;
 
     /**
-     * @return (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+     * @return (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
      * 
      */
     public Optional<Output<Boolean>> expired() {
@@ -156,14 +156,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The latest available gateway version.
+     * (String, Available since v1.290.0) The latest available gateway version.
      * 
      */
     @Import(name="latestVersion")
     private @Nullable Output<String> latestVersion;
 
     /**
-     * @return (Available since v1.290.0) The latest available gateway version.
+     * @return (String, Available since v1.290.0) The latest available gateway version.
      * 
      */
     public Optional<Output<String>> latestVersion() {
@@ -171,14 +171,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+     * (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
      * 
      */
     @Import(name="modifyTime")
     private @Nullable Output<String> modifyTime;
 
     /**
-     * @return (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+     * @return (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
      * 
      */
     public Optional<Output<String>> modifyTime() {
@@ -216,14 +216,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The region ID of the PolarDB gateway.
+     * (String, Available since v1.290.0) The region ID of the PolarDB gateway.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.290.0) The region ID of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The region ID of the PolarDB gateway.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -231,14 +231,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The running gateway version.
+     * (String, Available since v1.290.0) The running gateway version.
      * 
      */
     @Import(name="runningVersion")
     private @Nullable Output<String> runningVersion;
 
     /**
-     * @return (Available since v1.290.0) The running gateway version.
+     * @return (String, Available since v1.290.0) The running gateway version.
      * 
      */
     public Optional<Output<String>> runningVersion() {
@@ -261,14 +261,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+     * (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
      * 
      */
     @Import(name="securityIpArrays")
     private @Nullable Output<List<GatewaySecurityIpArrayArgs>> securityIpArrays;
 
     /**
-     * @return (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+     * @return (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
      * 
      */
     public Optional<Output<List<GatewaySecurityIpArrayArgs>>> securityIpArrays() {
@@ -276,14 +276,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.290.0) The status of the PolarDB gateway.
+     * (String, Available since v1.290.0) The status of the PolarDB gateway.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return (Available since v1.290.0) The status of the PolarDB gateway.
+     * @return (String, Available since v1.290.0) The status of the PolarDB gateway.
      * 
      */
     public Optional<Output<String>> status() {
@@ -336,14 +336,14 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zone ID of the PolarDB gateway.
+     * The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return The zone ID of the PolarDB gateway.
+     * @return The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -417,7 +417,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.290.0) The time when the PolarDB gateway was created.
+         * @param createTime (String, Available since v1.290.0) The time when the PolarDB gateway was created.
          * 
          * @return builder
          * 
@@ -428,7 +428,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.290.0) The time when the PolarDB gateway was created.
+         * @param createTime (String, Available since v1.290.0) The time when the PolarDB gateway was created.
          * 
          * @return builder
          * 
@@ -438,7 +438,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param currentVersion (Available since v1.290.0) The current gateway version.
+         * @param currentVersion (String, Available since v1.290.0) The current gateway version.
          * 
          * @return builder
          * 
@@ -449,7 +449,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param currentVersion (Available since v1.290.0) The current gateway version.
+         * @param currentVersion (String, Available since v1.290.0) The current gateway version.
          * 
          * @return builder
          * 
@@ -459,7 +459,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The specifications of the PolarDB gateway.
+         * @param dbClusterClass The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -470,7 +470,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbClusterClass The specifications of the PolarDB gateway.
+         * @param dbClusterClass The specifications of the PolarDB gateway. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`.
+         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`.
+         * @param dbType The database engine. Valid values: `MySQL`, `PostgreSQL`. If not specified, the value returned by the gateway attribute API is used, so omitting it does not force replacement.
          * 
          * @return builder
          * 
@@ -501,7 +501,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description (Available since v1.290.0) The description of the PolarDB gateway.
+         * @param description (String, Available since v1.290.0) The description of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -512,7 +512,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param description (Available since v1.290.0) The description of the PolarDB gateway.
+         * @param description (String, Available since v1.290.0) The description of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -522,7 +522,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoints (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+         * @param endpoints (Available since v1.290.0) The endpoints of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -533,7 +533,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoints (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+         * @param endpoints (Available since v1.290.0) The endpoints of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -543,7 +543,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endpoints (Available since v1.290.0) The endpoints of the PolarDB gateway. Each item contains the following attributes:
+         * @param endpoints (Available since v1.290.0) The endpoints of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -553,7 +553,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expireTime (Available since v1.290.0) The expiration time of the PolarDB gateway.
+         * @param expireTime (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -564,7 +564,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expireTime (Available since v1.290.0) The expiration time of the PolarDB gateway.
+         * @param expireTime (String, Available since v1.290.0) The expiration time of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -574,7 +574,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expired (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+         * @param expired (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
          * 
          * @return builder
          * 
@@ -585,7 +585,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param expired (Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
+         * @param expired (Bool, Available since v1.290.0) Indicates whether the PolarDB gateway has expired.
          * 
          * @return builder
          * 
@@ -595,7 +595,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestVersion (Available since v1.290.0) The latest available gateway version.
+         * @param latestVersion (String, Available since v1.290.0) The latest available gateway version.
          * 
          * @return builder
          * 
@@ -606,7 +606,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param latestVersion (Available since v1.290.0) The latest available gateway version.
+         * @param latestVersion (String, Available since v1.290.0) The latest available gateway version.
          * 
          * @return builder
          * 
@@ -616,7 +616,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+         * @param modifyTime (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
          * 
          * @return builder
          * 
@@ -627,7 +627,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyTime (Available since v1.290.0) The time when the PolarDB gateway was last modified.
+         * @param modifyTime (String, Available since v1.290.0) The time when the PolarDB gateway was last modified.
          * 
          * @return builder
          * 
@@ -679,7 +679,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.290.0) The region ID of the PolarDB gateway.
+         * @param regionId (String, Available since v1.290.0) The region ID of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -690,7 +690,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.290.0) The region ID of the PolarDB gateway.
+         * @param regionId (String, Available since v1.290.0) The region ID of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -700,7 +700,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runningVersion (Available since v1.290.0) The running gateway version.
+         * @param runningVersion (String, Available since v1.290.0) The running gateway version.
          * 
          * @return builder
          * 
@@ -711,7 +711,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param runningVersion (Available since v1.290.0) The running gateway version.
+         * @param runningVersion (String, Available since v1.290.0) The running gateway version.
          * 
          * @return builder
          * 
@@ -742,7 +742,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityIpArrays (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+         * @param securityIpArrays (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -753,7 +753,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityIpArrays (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+         * @param securityIpArrays (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -763,7 +763,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param securityIpArrays (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway. Each item contains the following attributes:
+         * @param securityIpArrays (Available since v1.290.0) The IP whitelist groups of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -773,7 +773,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.290.0) The status of the PolarDB gateway.
+         * @param status (String, Available since v1.290.0) The status of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -784,7 +784,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status (Available since v1.290.0) The status of the PolarDB gateway.
+         * @param status (String, Available since v1.290.0) The status of the PolarDB gateway.
          * 
          * @return builder
          * 
@@ -857,7 +857,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The zone ID of the PolarDB gateway.
+         * @param zoneId The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
          * 
          * @return builder
          * 
@@ -868,7 +868,7 @@ public final class GatewayState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The zone ID of the PolarDB gateway.
+         * @param zoneId The zone ID of the PolarDB gateway. If not specified, it is inferred from the zone of the specified `vswitchId`.
          * 
          * @return builder
          * 

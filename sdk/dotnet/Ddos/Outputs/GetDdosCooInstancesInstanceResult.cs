@@ -14,67 +14,67 @@ namespace Pulumi.AliCloud.Ddos.Outputs
     public sealed class GetDdosCooInstancesInstanceResult
     {
         /// <summary>
-        /// The instance's elastic defend bandwidth.
+        /// (Int) The instance's elastic defend bandwidth.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The instance's base defend bandwidth.
+        /// (Int) The instance's base defend bandwidth.
         /// </summary>
         public readonly int BaseBandwidth;
         /// <summary>
-        /// The creation time of the instance.
+        /// (Int) The creation time of the instance.
         /// </summary>
         public readonly int CreateTime;
         /// <summary>
-        /// The debt status of the instance.
+        /// (Int) The debt status of the instance.
         /// </summary>
         public readonly int DebtStatus;
         /// <summary>
-        /// The instance's count of domain retransmission config.
+        /// (Int) The instance's count of domain retransmission config.
         /// </summary>
         public readonly int DomainCount;
         /// <summary>
-        /// The edition of the instance.
+        /// (Int) The edition of the instance.
         /// </summary>
         public readonly int Edition;
         /// <summary>
-        /// The enabled of the instance.
+        /// (Int) The enabled of the instance.
         /// </summary>
         public readonly int Enabled;
         /// <summary>
-        /// The expiry time of the instance.
+        /// (Int) The expiry time of the instance.
         /// </summary>
         public readonly int ExpireTime;
         /// <summary>
-        /// The instance's id.
+        /// (String) The instance's id.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The ip mode of the instance.
+        /// (String) The ip mode of the instance.
         /// </summary>
         public readonly string IpMode;
         /// <summary>
-        /// The ip version of the instance.
+        /// (String) The ip version of the instance.
         /// </summary>
         public readonly string IpVersion;
         /// <summary>
-        /// The instance's remark.
+        /// (String) The instance's remark.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The instance's count of port retransmission config.
+        /// (Int) The instance's count of port retransmission config.
         /// </summary>
         public readonly int PortCount;
         /// <summary>
-        /// The remark of the instance.
+        /// (String) The remark of the instance.
         /// </summary>
         public readonly string Remark;
         /// <summary>
-        /// The instance's business bandwidth.
+        /// (Int) The instance's business bandwidth.
         /// </summary>
         public readonly int ServiceBandwidth;
         /// <summary>
-        /// The status of the instance.
+        /// (Int) The status of the instance.
         /// </summary>
         public readonly int Status;
 

@@ -101,7 +101,7 @@ import (
 type RedirectRule struct {
 	pulumi.CustomResourceState
 
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntOutput `pulumi:"configId"`
 	// Indicates whether the feature of retaining the query string is enabled. Valid values:
 	//
@@ -120,7 +120,7 @@ type RedirectRule struct {
 	Sequence pulumi.IntOutput `pulumi:"sequence"`
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId pulumi.StringOutput `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrOutput `pulumi:"siteVersion"`
 	// The response code that you want to use to indicate URL redirection. Valid values:
 	//
@@ -133,8 +133,6 @@ type RedirectRule struct {
 	// The destination URL to which requests are redirected.
 	TargetUrl pulumi.StringOutput `pulumi:"targetUrl"`
 	// The redirection type. Value range:
-	// - static: static mode.
-	// - dynamic: dynamic mode.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -183,7 +181,7 @@ func GetRedirectRule(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RedirectRule resources.
 type redirectRuleState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId *int `pulumi:"configId"`
 	// Indicates whether the feature of retaining the query string is enabled. Valid values:
 	//
@@ -202,7 +200,7 @@ type redirectRuleState struct {
 	Sequence *int `pulumi:"sequence"`
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId *string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// The response code that you want to use to indicate URL redirection. Valid values:
 	//
@@ -215,13 +213,11 @@ type redirectRuleState struct {
 	// The destination URL to which requests are redirected.
 	TargetUrl *string `pulumi:"targetUrl"`
 	// The redirection type. Value range:
-	// - static: static mode.
-	// - dynamic: dynamic mode.
 	Type *string `pulumi:"type"`
 }
 
 type RedirectRuleState struct {
-	// Config Id
+	// (Int) Config Id
 	ConfigId pulumi.IntPtrInput
 	// Indicates whether the feature of retaining the query string is enabled. Valid values:
 	//
@@ -240,7 +236,7 @@ type RedirectRuleState struct {
 	Sequence pulumi.IntPtrInput
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId pulumi.StringPtrInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// The response code that you want to use to indicate URL redirection. Valid values:
 	//
@@ -253,8 +249,6 @@ type RedirectRuleState struct {
 	// The destination URL to which requests are redirected.
 	TargetUrl pulumi.StringPtrInput
 	// The redirection type. Value range:
-	// - static: static mode.
-	// - dynamic: dynamic mode.
 	Type pulumi.StringPtrInput
 }
 
@@ -286,7 +280,7 @@ type redirectRuleArgs struct {
 	Sequence *int `pulumi:"sequence"`
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId string `pulumi:"siteId"`
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion *int `pulumi:"siteVersion"`
 	// The response code that you want to use to indicate URL redirection. Valid values:
 	//
@@ -299,8 +293,6 @@ type redirectRuleArgs struct {
 	// The destination URL to which requests are redirected.
 	TargetUrl string `pulumi:"targetUrl"`
 	// The redirection type. Value range:
-	// - static: static mode.
-	// - dynamic: dynamic mode.
 	Type string `pulumi:"type"`
 }
 
@@ -323,7 +315,7 @@ type RedirectRuleArgs struct {
 	Sequence pulumi.IntPtrInput
 	// The website ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/doc-detail/2850189.html) operation.
 	SiteId pulumi.StringInput
-	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+	// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 	SiteVersion pulumi.IntPtrInput
 	// The response code that you want to use to indicate URL redirection. Valid values:
 	//
@@ -336,8 +328,6 @@ type RedirectRuleArgs struct {
 	// The destination URL to which requests are redirected.
 	TargetUrl pulumi.StringInput
 	// The redirection type. Value range:
-	// - static: static mode.
-	// - dynamic: dynamic mode.
 	Type pulumi.StringInput
 }
 
@@ -428,7 +418,7 @@ func (o RedirectRuleOutput) ToRedirectRuleOutputWithContext(ctx context.Context)
 	return o
 }
 
-// Config Id
+// (Int) Config Id
 func (o RedirectRuleOutput) ConfigId() pulumi.IntOutput {
 	return o.ApplyT(func(v *RedirectRule) pulumi.IntOutput { return v.ConfigId }).(pulumi.IntOutput)
 }
@@ -468,7 +458,7 @@ func (o RedirectRuleOutput) SiteId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RedirectRule) pulumi.StringOutput { return v.SiteId }).(pulumi.StringOutput)
 }
 
-// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to version 0.
+// The version number of the site configuration. For sites that have enabled configuration version management, this parameter can be used to specify the effective version of the configuration site, which defaults to `version` 0.
 func (o RedirectRuleOutput) SiteVersion() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *RedirectRule) pulumi.IntPtrOutput { return v.SiteVersion }).(pulumi.IntPtrOutput)
 }
@@ -490,8 +480,6 @@ func (o RedirectRuleOutput) TargetUrl() pulumi.StringOutput {
 }
 
 // The redirection type. Value range:
-// - static: static mode.
-// - dynamic: dynamic mode.
 func (o RedirectRuleOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *RedirectRule) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

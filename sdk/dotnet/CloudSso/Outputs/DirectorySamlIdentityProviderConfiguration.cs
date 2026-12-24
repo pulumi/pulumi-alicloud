@@ -18,11 +18,11 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string? BindingType;
         /// <summary>
-        /// Certificate ID list
+        /// (List) Certificate ID list
         /// </summary>
         public readonly ImmutableArray<string> CertificateIds;
         /// <summary>
-        /// CreateTime
+        /// (String) CreateTime
         /// </summary>
         public readonly string? CreateTime;
         /// <summary>
@@ -38,11 +38,11 @@ namespace Pulumi.AliCloud.CloudSso.Outputs
         /// </summary>
         public readonly string? LoginUrl;
         /// <summary>
-        /// SSOStatus
+        /// SSOStatus. Valid values: `Disabled`, `Enabled`.
         /// </summary>
         public readonly string? SsoStatus;
         /// <summary>
-        /// UpdateTime
+        /// (String) UpdateTime
         /// </summary>
         public readonly string? UpdateTime;
         /// <summary>

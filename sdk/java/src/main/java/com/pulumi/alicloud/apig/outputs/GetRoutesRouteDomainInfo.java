@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetRoutesRouteDomainInfo {
     /**
-     * @return The ID of the second-level domain name.
+     * @return (String) The ID of the second-level domain name.
      * 
      */
     private String domainId;
     /**
-     * @return The parameter name.
+     * @return (String) The parameter name.
      * 
      */
     private String name;
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     private String protocol;
 
     private GetRoutesRouteDomainInfo() {}
     /**
-     * @return The ID of the second-level domain name.
+     * @return (String) The ID of the second-level domain name.
      * 
      */
     public String domainId() {
         return this.domainId;
     }
     /**
-     * @return The parameter name.
+     * @return (String) The parameter name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return The domain protocol, such as HTTP or HTTPS.
+     * @return (String) The domain protocol, such as HTTP or HTTPS.
      * 
      */
     public String protocol() {

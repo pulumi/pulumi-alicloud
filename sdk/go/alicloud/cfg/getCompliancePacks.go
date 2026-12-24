@@ -66,7 +66,7 @@ type GetCompliancePacksArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+	// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
 	Status *string `pulumi:"status"`
 }
 
@@ -77,12 +77,12 @@ type GetCompliancePacksResult struct {
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Compliance Pack names.
+	// (List) A list of Compliance Pack names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// A list of Config Compliance Packs. Each element contains the following attributes:
+	// A list of Config Compliance Packs.
 	Packs []GetCompliancePacksPack `pulumi:"packs"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -101,7 +101,7 @@ type GetCompliancePacksOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the resource. Valid values `ACTIVE`, `CREATING`.
+	// The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -141,7 +141,7 @@ func (o GetCompliancePacksResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCompliancePacksResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Compliance Pack names.
+// (List) A list of Compliance Pack names.
 func (o GetCompliancePacksResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetCompliancePacksResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -150,12 +150,12 @@ func (o GetCompliancePacksResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCompliancePacksResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// A list of Config Compliance Packs. Each element contains the following attributes:
+// A list of Config Compliance Packs.
 func (o GetCompliancePacksResultOutput) Packs() GetCompliancePacksPackArrayOutput {
 	return o.ApplyT(func(v GetCompliancePacksResult) []GetCompliancePacksPack { return v.Packs }).(GetCompliancePacksPackArrayOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetCompliancePacksResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetCompliancePacksResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

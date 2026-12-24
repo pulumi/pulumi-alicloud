@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Havips of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.120.0+.
+ * > **NOTE:** Available since v1.120.0+.
  *
  * ## Example Usage
  *
@@ -54,7 +54,7 @@ export interface GetHavipsArgs {
      */
     outputFile?: string;
     /**
-     * The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`.
+     * The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
      */
     status?: string;
 }
@@ -63,6 +63,9 @@ export interface GetHavipsArgs {
  * A collection of values returned by getHavips.
  */
 export interface GetHavipsResult {
+    /**
+     * A list of Havips.
+     */
     readonly havips: outputs.vpc.GetHavipsHavip[];
     /**
      * The provider-assigned unique ID for this managed resource.
@@ -70,14 +73,20 @@ export interface GetHavipsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Ha Vip names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The status.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Havips of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.120.0+.
+ * > **NOTE:** Available since v1.120.0+.
  *
  * ## Example Usage
  *
@@ -122,7 +131,7 @@ export interface GetHavipsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`.
+     * The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
      */
     status?: pulumi.Input<string | undefined>;
 }

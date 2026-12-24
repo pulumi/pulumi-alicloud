@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.Rds
     public partial class RdsInstanceCrossBackupPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The status of the overall cross-region backup switch on the instance. Valid values:
+        /// (String) The status of the overall cross-region backup switch on the instance. Valid values:
         /// - Disabled
         /// - Enable
         /// </summary>
@@ -105,7 +105,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> BackupEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Output("backupEnabledTime")]
         public Output<string> BackupEnabledTime { get; private set; } = null!;
@@ -117,13 +117,13 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> CrossBackupRegion { get; private set; } = null!;
 
         /// <summary>
-        /// The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+        /// (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
         /// </summary>
         [Output("crossBackupType")]
         public Output<string> CrossBackupType { get; private set; } = null!;
 
         /// <summary>
-        /// The state of the instance. For more information, see Instance status.
+        /// (String) The state of the instance. For more information, see Instance status.
         /// </summary>
         [Output("dbInstanceStatus")]
         public Output<string> DbInstanceStatus { get; private set; } = null!;
@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Rds
         public Output<string> InstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The lock status of the instance. Valid values:
+        /// (String) The lock status of the instance. Valid values:
         /// - Unlock: The instance is not locked.
         /// - ManualLock: The instance is manually locked.
         /// - LockByExpiration: The instance is locked upon expiration.
@@ -147,26 +147,26 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The status of the cross-region log backup feature on the instance. Valid values:
-        /// - Enable: Enables the feature.
-        /// - Disabled: Disables the feature.
+        /// - `Enable`: Enables the feature.
+        /// - `Disabled`: Disables the feature.
         /// </summary>
         [Output("logBackupEnabled")]
         public Output<string> LogBackupEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Output("logBackupEnabledTime")]
         public Output<string> LogBackupEnabledTime { get; private set; } = null!;
 
         /// <summary>
-        /// The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+        /// (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
         /// </summary>
         [Output("retentType")]
         public Output<string> RetentType { get; private set; } = null!;
 
         /// <summary>
-        /// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+        /// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         /// </summary>
         [Output("retention")]
         public Output<int> Retention { get; private set; } = null!;
@@ -231,14 +231,14 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The status of the cross-region log backup feature on the instance. Valid values:
-        /// - Enable: Enables the feature.
-        /// - Disabled: Disables the feature.
+        /// - `Enable`: Enables the feature.
+        /// - `Disabled`: Disables the feature.
         /// </summary>
         [Input("logBackupEnabled")]
         public Input<string>? LogBackupEnabled { get; set; }
 
         /// <summary>
-        /// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+        /// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         /// </summary>
         [Input("retention")]
         public Input<int>? Retention { get; set; }
@@ -252,7 +252,7 @@ namespace Pulumi.AliCloud.Rds
     public sealed class RdsInstanceCrossBackupPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The status of the overall cross-region backup switch on the instance. Valid values:
+        /// (String) The status of the overall cross-region backup switch on the instance. Valid values:
         /// - Disabled
         /// - Enable
         /// </summary>
@@ -260,7 +260,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? BackupEnabled { get; set; }
 
         /// <summary>
-        /// The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Input("backupEnabledTime")]
         public Input<string>? BackupEnabledTime { get; set; }
@@ -272,13 +272,13 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? CrossBackupRegion { get; set; }
 
         /// <summary>
-        /// The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+        /// (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
         /// </summary>
         [Input("crossBackupType")]
         public Input<string>? CrossBackupType { get; set; }
 
         /// <summary>
-        /// The state of the instance. For more information, see Instance status.
+        /// (String) The state of the instance. For more information, see Instance status.
         /// </summary>
         [Input("dbInstanceStatus")]
         public Input<string>? DbInstanceStatus { get; set; }
@@ -290,7 +290,7 @@ namespace Pulumi.AliCloud.Rds
         public Input<string>? InstanceId { get; set; }
 
         /// <summary>
-        /// The lock status of the instance. Valid values:
+        /// (String) The lock status of the instance. Valid values:
         /// - Unlock: The instance is not locked.
         /// - ManualLock: The instance is manually locked.
         /// - LockByExpiration: The instance is locked upon expiration.
@@ -302,26 +302,26 @@ namespace Pulumi.AliCloud.Rds
 
         /// <summary>
         /// The status of the cross-region log backup feature on the instance. Valid values:
-        /// - Enable: Enables the feature.
-        /// - Disabled: Disables the feature.
+        /// - `Enable`: Enables the feature.
+        /// - `Disabled`: Disables the feature.
         /// </summary>
         [Input("logBackupEnabled")]
         public Input<string>? LogBackupEnabled { get; set; }
 
         /// <summary>
-        /// The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+        /// (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
         /// </summary>
         [Input("logBackupEnabledTime")]
         public Input<string>? LogBackupEnabledTime { get; set; }
 
         /// <summary>
-        /// The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+        /// (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
         /// </summary>
         [Input("retentType")]
         public Input<string>? RetentType { get; set; }
 
         /// <summary>
-        /// The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+        /// The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
         /// </summary>
         [Input("retention")]
         public Input<int>? Retention { get; set; }

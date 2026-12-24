@@ -12,98 +12,98 @@ import java.util.Objects;
 @CustomType
 public final class GetIpsecServersServerIkeConfig {
     /**
-     * @return The IKE authentication algorithm.
+     * @return (String) The IKE authentication algorithm.
      * 
      */
     private String ikeAuthAlg;
     /**
-     * @return The IKE encryption algorithm.
+     * @return (String) The IKE encryption algorithm.
      * 
      */
     private String ikeEncAlg;
     /**
-     * @return The IKE lifetime. Unit: seconds.
+     * @return (Int) The IKE lifetime. Unit: seconds.
      * 
      */
     private Integer ikeLifetime;
     /**
-     * @return The IKE negotiation mode.
+     * @return (String) The IKE negotiation mode.
      * 
      */
     private String ikeMode;
     /**
-     * @return Diffie-Hellman key exchange algorithm.
+     * @return (String) Diffie-Hellman key exchange algorithm.
      * 
      */
     private String ikePfs;
     /**
-     * @return The IKE version.
+     * @return (String) The IKE version.
      * 
      */
     private String ikeVersion;
     /**
-     * @return IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+     * @return (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
      * 
      */
     private String localId;
     /**
-     * @return The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+     * @return (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
      * 
      */
     private String remoteId;
 
     private GetIpsecServersServerIkeConfig() {}
     /**
-     * @return The IKE authentication algorithm.
+     * @return (String) The IKE authentication algorithm.
      * 
      */
     public String ikeAuthAlg() {
         return this.ikeAuthAlg;
     }
     /**
-     * @return The IKE encryption algorithm.
+     * @return (String) The IKE encryption algorithm.
      * 
      */
     public String ikeEncAlg() {
         return this.ikeEncAlg;
     }
     /**
-     * @return The IKE lifetime. Unit: seconds.
+     * @return (Int) The IKE lifetime. Unit: seconds.
      * 
      */
     public Integer ikeLifetime() {
         return this.ikeLifetime;
     }
     /**
-     * @return The IKE negotiation mode.
+     * @return (String) The IKE negotiation mode.
      * 
      */
     public String ikeMode() {
         return this.ikeMode;
     }
     /**
-     * @return Diffie-Hellman key exchange algorithm.
+     * @return (String) Diffie-Hellman key exchange algorithm.
      * 
      */
     public String ikePfs() {
         return this.ikePfs;
     }
     /**
-     * @return The IKE version.
+     * @return (String) The IKE version.
      * 
      */
     public String ikeVersion() {
         return this.ikeVersion;
     }
     /**
-     * @return IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+     * @return (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
      * 
      */
     public String localId() {
         return this.localId;
     }
     /**
-     * @return The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+     * @return (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
      * 
      */
     public String remoteId() {

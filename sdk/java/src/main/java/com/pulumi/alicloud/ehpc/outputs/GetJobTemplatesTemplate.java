@@ -13,230 +13,230 @@ import java.util.Objects;
 @CustomType
 public final class GetJobTemplatesTemplate {
     /**
-     * @return Queue Jobs, Is of the Form: 1-10:2.
+     * @return (String) Queue Jobs, Is of the Form: 1-10:2.
      * 
      */
     private String arrayRequest;
     /**
-     * @return Job Maximum Run Time.
+     * @return (String) Job Maximum Run Time.
      * 
      */
     private String clockTime;
     /**
-     * @return Job Commands.
+     * @return (String) Job Commands.
      * 
      */
     private String commandLine;
     /**
-     * @return A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+     * @return (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
      * 
      */
     private Integer gpu;
     /**
-     * @return The ID of the Job Template.
+     * @return (String) The ID of the Job Template.
      * 
      */
     private String id;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private String jobTemplateId;
     /**
-     * @return A Job Template Name.
+     * @return (String) A Job Template Name.
      * 
      */
     private String jobTemplateName;
     /**
-     * @return A Single Compute Node Maximum Memory.
+     * @return (String) A Single Compute Node Maximum Memory.
      * 
      */
     private String mem;
     /**
-     * @return Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+     * @return (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
      * 
      */
     private Integer node;
     /**
-     * @return Job Commands the Directory.
+     * @return (String) Job Commands the Directory.
      * 
      */
     private String packagePath;
     /**
-     * @return The Job Priority.Possible Values: 0~9.
+     * @return (Int) The Job Priority.Possible Values: 0~9.
      * 
      */
     private Integer priority;
     /**
-     * @return The Job Queue.
+     * @return (String) The Job Queue.
      * 
      */
     private String queue;
     /**
-     * @return If the Job Is Support for the Re-Run.
+     * @return (Bool) If the Job Is Support for the Re-Run.
      * 
      */
     private Boolean reRunable;
     /**
-     * @return The name of the user who performed the job.
+     * @return (String) The name of the user who performed the job.
      * 
      */
     private String runasUser;
     /**
-     * @return Error Output Path.
+     * @return (String) Error Output Path.
      * 
      */
     private String stderrRedirectPath;
     /**
-     * @return Standard Output Path and.
+     * @return (String) Standard Output Path and.
      * 
      */
     private String stdoutRedirectPath;
     /**
-     * @return A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+     * @return (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
      * 
      */
     private Integer task;
     /**
-     * @return A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+     * @return (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
      * 
      */
     private Integer thread;
     /**
-     * @return The Job of the Environment Variable.
+     * @return (String) The Job of the Environment Variable.
      * 
      */
     private String variables;
 
     private GetJobTemplatesTemplate() {}
     /**
-     * @return Queue Jobs, Is of the Form: 1-10:2.
+     * @return (String) Queue Jobs, Is of the Form: 1-10:2.
      * 
      */
     public String arrayRequest() {
         return this.arrayRequest;
     }
     /**
-     * @return Job Maximum Run Time.
+     * @return (String) Job Maximum Run Time.
      * 
      */
     public String clockTime() {
         return this.clockTime;
     }
     /**
-     * @return Job Commands.
+     * @return (String) Job Commands.
      * 
      */
     public String commandLine() {
         return this.commandLine;
     }
     /**
-     * @return A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
+     * @return (Int) A Single Compute Node Using the GPU Number.Possible Values: 1~20000.
      * 
      */
     public Integer gpu() {
         return this.gpu;
     }
     /**
-     * @return The ID of the Job Template.
+     * @return (String) The ID of the Job Template.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public String jobTemplateId() {
         return this.jobTemplateId;
     }
     /**
-     * @return A Job Template Name.
+     * @return (String) A Job Template Name.
      * 
      */
     public String jobTemplateName() {
         return this.jobTemplateName;
     }
     /**
-     * @return A Single Compute Node Maximum Memory.
+     * @return (String) A Single Compute Node Maximum Memory.
      * 
      */
     public String mem() {
         return this.mem;
     }
     /**
-     * @return Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
+     * @return (Int) Submit a Task Is Required for Computing the Number of Data Nodes to Be. Possible Values: 1~5000 .
      * 
      */
     public Integer node() {
         return this.node;
     }
     /**
-     * @return Job Commands the Directory.
+     * @return (String) Job Commands the Directory.
      * 
      */
     public String packagePath() {
         return this.packagePath;
     }
     /**
-     * @return The Job Priority.Possible Values: 0~9.
+     * @return (Int) The Job Priority.Possible Values: 0~9.
      * 
      */
     public Integer priority() {
         return this.priority;
     }
     /**
-     * @return The Job Queue.
+     * @return (String) The Job Queue.
      * 
      */
     public String queue() {
         return this.queue;
     }
     /**
-     * @return If the Job Is Support for the Re-Run.
+     * @return (Bool) If the Job Is Support for the Re-Run.
      * 
      */
     public Boolean reRunable() {
         return this.reRunable;
     }
     /**
-     * @return The name of the user who performed the job.
+     * @return (String) The name of the user who performed the job.
      * 
      */
     public String runasUser() {
         return this.runasUser;
     }
     /**
-     * @return Error Output Path.
+     * @return (String) Error Output Path.
      * 
      */
     public String stderrRedirectPath() {
         return this.stderrRedirectPath;
     }
     /**
-     * @return Standard Output Path and.
+     * @return (String) Standard Output Path and.
      * 
      */
     public String stdoutRedirectPath() {
         return this.stdoutRedirectPath;
     }
     /**
-     * @return A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
+     * @return (Int) A Single Compute Node Required Number of Tasks. Possible Values: 1~20000 .
      * 
      */
     public Integer task() {
         return this.task;
     }
     /**
-     * @return A Single Task and the Number of Required Threads.Possible Values: 1~20000.
+     * @return (Int) A Single Task and the Number of Required Threads.Possible Values: 1~20000.
      * 
      */
     public Integer thread() {
         return this.thread;
     }
     /**
-     * @return The Job of the Environment Variable.
+     * @return (String) The Job of the Environment Variable.
      * 
      */
     public String variables() {

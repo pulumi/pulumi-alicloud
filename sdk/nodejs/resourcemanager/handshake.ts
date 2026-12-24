@@ -79,23 +79,23 @@ export class Handshake extends pulumi.CustomResource {
     }
 
     /**
-     * The time when the invitation was created. The time is displayed in UTC.
+     * (String) The time when the invitation was created. The time is displayed in UTC.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
-     * The time when the invitation expires. The time is displayed in UTC.
+     * (String) The time when the invitation expires. The time is displayed in UTC.
      */
     declare public /*out*/ readonly expireTime: pulumi.Output<string>;
     /**
-     * The ID of the management account of the resource directory.
+     * (String) The ID of the management account of the resource directory.
      */
     declare public /*out*/ readonly masterAccountId: pulumi.Output<string>;
     /**
-     * The name of the management account of the resource directory.
+     * (String) The name of the management account of the resource directory.
      */
     declare public /*out*/ readonly masterAccountName: pulumi.Output<string>;
     /**
-     * The time when the invitation was modified. The time is displayed in UTC.
+     * (String) The time when the invitation was modified. The time is displayed in UTC.
      */
     declare public /*out*/ readonly modifyTime: pulumi.Output<string>;
     /**
@@ -104,11 +104,11 @@ export class Handshake extends pulumi.CustomResource {
      */
     declare public readonly note: pulumi.Output<string | undefined>;
     /**
-     * The ID of the resource directory.
+     * (String) The ID of the resource directory.
      */
     declare public /*out*/ readonly resourceDirectoryId: pulumi.Output<string>;
     /**
-     * The status of the invitation.
+     * (String) The status of the invitation.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -175,23 +175,23 @@ export class Handshake extends pulumi.CustomResource {
  */
 export interface HandshakeState {
     /**
-     * The time when the invitation was created. The time is displayed in UTC.
+     * (String) The time when the invitation was created. The time is displayed in UTC.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
-     * The time when the invitation expires. The time is displayed in UTC.
+     * (String) The time when the invitation expires. The time is displayed in UTC.
      */
     expireTime?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the management account of the resource directory.
+     * (String) The ID of the management account of the resource directory.
      */
     masterAccountId?: pulumi.Input<string | undefined>;
     /**
-     * The name of the management account of the resource directory.
+     * (String) The name of the management account of the resource directory.
      */
     masterAccountName?: pulumi.Input<string | undefined>;
     /**
-     * The time when the invitation was modified. The time is displayed in UTC.
+     * (String) The time when the invitation was modified. The time is displayed in UTC.
      */
     modifyTime?: pulumi.Input<string | undefined>;
     /**
@@ -200,11 +200,11 @@ export interface HandshakeState {
      */
     note?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the resource directory.
+     * (String) The ID of the resource directory.
      */
     resourceDirectoryId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the invitation.
+     * (String) The status of the invitation.
      */
     status?: pulumi.Input<string | undefined>;
     /**

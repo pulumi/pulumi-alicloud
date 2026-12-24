@@ -11,24 +11,40 @@ import java.util.Objects;
 @CustomType
 public final class GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter {
     /**
-     * @return The method that is used to filter logs imported from Log Service.
+     * @return (String) The method that is used to filter logs imported from Log Service.
      * 
      */
     private String operator;
+    /**
+     * @return (String) The name of the key that is used to aggregate logs imported from Log Service.
+     * 
+     */
     private String slsKeyName;
+    /**
+     * @return (String) The value of the key that is used to filter logs imported from Log Service.
+     * 
+     */
     private String value;
 
     private GetHybridMonitorSlsTasksTaskSlsProcessConfigFilterFilter() {}
     /**
-     * @return The method that is used to filter logs imported from Log Service.
+     * @return (String) The method that is used to filter logs imported from Log Service.
      * 
      */
     public String operator() {
         return this.operator;
     }
+    /**
+     * @return (String) The name of the key that is used to aggregate logs imported from Log Service.
+     * 
+     */
     public String slsKeyName() {
         return this.slsKeyName;
     }
+    /**
+     * @return (String) The value of the key that is used to filter logs imported from Log Service.
+     * 
+     */
     public String value() {
         return this.value;
     }

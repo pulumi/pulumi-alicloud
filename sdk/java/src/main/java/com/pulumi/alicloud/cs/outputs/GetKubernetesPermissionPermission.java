@@ -12,74 +12,74 @@ import java.util.Objects;
 @CustomType
 public final class GetKubernetesPermissionPermission {
     /**
-     * @return Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
+     * @return (Bool) Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
      * 
      */
     private Boolean isOwner;
     /**
-     * @return Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
+     * @return (Bool) Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
      * 
      */
     private Boolean isRamRole;
     /**
-     * @return The permission settings to manage ACK clusters.
+     * @return (String) The permission settings to manage ACK clusters.
      * 
      */
     private String resourceId;
     /**
-     * @return The authorization type. Valid values `cluster`, `namespace` and `console`.
+     * @return (String) The authorization type. Valid values `cluster`, `namespace` and `console`.
      * 
      */
     private String resourceType;
     /**
-     * @return The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
+     * @return (String) The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
      * 
      */
     private String roleName;
     /**
-     * @return The predefined role. Valid values `admin`,`ops`,`dev`,`restricted` and `custom`.
+     * @return (String) The predefined role. Valid values `all-clusters`, `cluster`, `namespace`.
      * 
      */
     private String roleType;
 
     private GetKubernetesPermissionPermission() {}
     /**
-     * @return Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
+     * @return (Bool) Indicates whether the permissions are granted to the cluster owner. Valid values `false`, `true`.
      * 
      */
     public Boolean isOwner() {
         return this.isOwner;
     }
     /**
-     * @return Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
+     * @return (Bool) Indicates whether the permissions are granted to the RAM role. Valid values `false`, `true`.
      * 
      */
     public Boolean isRamRole() {
         return this.isRamRole;
     }
     /**
-     * @return The permission settings to manage ACK clusters.
+     * @return (String) The permission settings to manage ACK clusters.
      * 
      */
     public String resourceId() {
         return this.resourceId;
     }
     /**
-     * @return The authorization type. Valid values `cluster`, `namespace` and `console`.
+     * @return (String) The authorization type. Valid values `cluster`, `namespace` and `console`.
      * 
      */
     public String resourceType() {
         return this.resourceType;
     }
     /**
-     * @return The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
+     * @return (String) The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
      * 
      */
     public String roleName() {
         return this.roleName;
     }
     /**
-     * @return The predefined role. Valid values `admin`,`ops`,`dev`,`restricted` and `custom`.
+     * @return (String) The predefined role. Valid values `all-clusters`, `cluster`, `namespace`.
      * 
      */
     public String roleType() {

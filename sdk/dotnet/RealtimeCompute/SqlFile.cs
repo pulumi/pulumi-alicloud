@@ -101,7 +101,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
     public partial class SqlFile : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether the SQL query script runs in batch mode.
+        /// Whether the SQL query script runs in batch mode. Supported values:
         /// </summary>
         [Output("batchMode")]
         public Output<string> BatchMode { get; private set; } = null!;
@@ -137,13 +137,13 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Output<string> SessionClusterName { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the SQL file.
+        /// (String) The ID of the SQL file.
         /// </summary>
         [Output("sqlFileId")]
         public Output<string> SqlFileId { get; private set; } = null!;
 
         /// <summary>
-        /// The SQL script content.
+        /// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         /// </summary>
         [Output("sqlScript")]
         public Output<string> SqlScript { get; private set; } = null!;
@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
     public sealed class SqlFileArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the SQL query script runs in batch mode.
+        /// Whether the SQL query script runs in batch mode. Supported values:
         /// </summary>
         [Input("batchMode")]
         public Input<string>? BatchMode { get; set; }
@@ -237,7 +237,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string> SessionClusterName { get; set; } = null!;
 
         /// <summary>
-        /// The SQL script content.
+        /// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         /// </summary>
         [Input("sqlScript", required: true)]
         public Input<string> SqlScript { get; set; } = null!;
@@ -257,7 +257,7 @@ namespace Pulumi.AliCloud.RealtimeCompute
     public sealed class SqlFileState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether the SQL query script runs in batch mode.
+        /// Whether the SQL query script runs in batch mode. Supported values:
         /// </summary>
         [Input("batchMode")]
         public Input<string>? BatchMode { get; set; }
@@ -293,13 +293,13 @@ namespace Pulumi.AliCloud.RealtimeCompute
         public Input<string>? SessionClusterName { get; set; }
 
         /// <summary>
-        /// The ID of the SQL file.
+        /// (String) The ID of the SQL file.
         /// </summary>
         [Input("sqlFileId")]
         public Input<string>? SqlFileId { get; set; }
 
         /// <summary>
-        /// The SQL script content.
+        /// The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
         /// </summary>
         [Input("sqlScript")]
         public Input<string>? SqlScript { get; set; }

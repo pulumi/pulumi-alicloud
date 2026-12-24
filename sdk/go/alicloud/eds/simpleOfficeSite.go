@@ -69,7 +69,7 @@ import (
 type SimpleOfficeSite struct {
 	pulumi.CustomResourceState
 
-	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
 	//
 	// Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 	Bandwidth pulumi.IntOutput `pulumi:"bandwidth"`
@@ -95,7 +95,7 @@ type SimpleOfficeSite struct {
 	OfficeSiteName pulumi.StringPtrOutput `pulumi:"officeSiteName"`
 	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoEnabled pulumi.BoolOutput `pulumi:"ssoEnabled"`
-	// Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+	// (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -132,7 +132,7 @@ func GetSimpleOfficeSite(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SimpleOfficeSite resources.
 type simpleOfficeSiteState struct {
-	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
 	//
 	// Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 	Bandwidth *int `pulumi:"bandwidth"`
@@ -158,12 +158,12 @@ type simpleOfficeSiteState struct {
 	OfficeSiteName *string `pulumi:"officeSiteName"`
 	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoEnabled *bool `pulumi:"ssoEnabled"`
-	// Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+	// (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
 	Status *string `pulumi:"status"`
 }
 
 type SimpleOfficeSiteState struct {
-	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
 	//
 	// Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 	Bandwidth pulumi.IntPtrInput
@@ -189,7 +189,7 @@ type SimpleOfficeSiteState struct {
 	OfficeSiteName pulumi.StringPtrInput
 	// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
 	SsoEnabled pulumi.BoolPtrInput
-	// Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+	// (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
 	Status pulumi.StringPtrInput
 }
 
@@ -204,7 +204,7 @@ func SimpleOfficeSiteExists(ctx *pulumi.Context,
 }
 
 type simpleOfficeSiteArgs struct {
-	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
 	//
 	// Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 	Bandwidth *int `pulumi:"bandwidth"`
@@ -234,7 +234,7 @@ type simpleOfficeSiteArgs struct {
 
 // The set of arguments for constructing a SimpleOfficeSite resource.
 type SimpleOfficeSiteArgs struct {
-	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+	// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
 	//
 	// Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 	Bandwidth pulumi.IntPtrInput
@@ -349,7 +349,7 @@ func (o SimpleOfficeSiteOutput) ToSimpleOfficeSiteOutputWithContext(ctx context.
 	return o
 }
 
-// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `eds.NetworkPackage`.
 //
 // Deprecated: Field 'bandwidth' has been deprecated from provider version 1.142.0.
 func (o SimpleOfficeSiteOutput) Bandwidth() pulumi.IntOutput {
@@ -408,7 +408,7 @@ func (o SimpleOfficeSiteOutput) SsoEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *SimpleOfficeSite) pulumi.BoolOutput { return v.SsoEnabled }).(pulumi.BoolOutput)
 }
 
-// Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+// (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
 func (o SimpleOfficeSiteOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *SimpleOfficeSite) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

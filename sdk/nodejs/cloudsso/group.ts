@@ -100,7 +100,7 @@ export class Group extends pulumi.CustomResource {
      */
     declare public readonly directoryId: pulumi.Output<string>;
     /**
-     * The GroupId of the group.
+     * (String) The GroupId of the group.
      */
     declare public /*out*/ readonly groupId: pulumi.Output<string>;
     /**
@@ -156,7 +156,7 @@ export interface GroupState {
      */
     directoryId?: pulumi.Input<string | undefined>;
     /**
-     * The GroupId of the group.
+     * (String) The GroupId of the group.
      */
     groupId?: pulumi.Input<string | undefined>;
     /**

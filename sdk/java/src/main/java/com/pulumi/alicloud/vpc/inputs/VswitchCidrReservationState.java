@@ -16,14 +16,14 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
     public static final VswitchCidrReservationState Empty = new VswitchCidrReservationState();
 
     /**
-     * Reserved network segment CIdrBlock.
+     * Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      * 
      */
     @Import(name="cidrReservationCidr")
     private @Nullable Output<String> cidrReservationCidr;
 
     /**
-     * @return Reserved network segment CIdrBlock.
+     * @return Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
      * 
      */
     public Optional<Output<String>> cidrReservationCidr() {
@@ -61,14 +61,14 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      * 
      */
     @Import(name="cidrReservationType")
     private @Nullable Output<String> cidrReservationType;
 
     /**
-     * @return Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+     * @return Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
      * 
      */
     public Optional<Output<String>> cidrReservationType() {
@@ -76,14 +76,14 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -106,14 +106,14 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -121,14 +121,14 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The id of the vpc instance to which the reserved CIDR block belongs.
+     * (String) The id of the vpc instance to which the reserved CIDR block belongs.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The id of the vpc instance to which the reserved CIDR block belongs.
+     * @return (String) The id of the vpc instance to which the reserved CIDR block belongs.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -136,14 +136,14 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The resource attribute field of the resource ID.
+     * (String) The resource attribute field of the resource ID.
      * 
      */
     @Import(name="vswitchCidrReservationId")
     private @Nullable Output<String> vswitchCidrReservationId;
 
     /**
-     * @return The resource attribute field of the resource ID.
+     * @return (String) The resource attribute field of the resource ID.
      * 
      */
     public Optional<Output<String>> vswitchCidrReservationId() {
@@ -215,7 +215,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param cidrReservationCidr Reserved network segment CIdrBlock.
+         * @param cidrReservationCidr Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param cidrReservationCidr Reserved network segment CIdrBlock.
+         * @param cidrReservationCidr Reserved network segment CIdrBlock. Exactly one of `cidrReservationCidr` and `cidrReservationMask` must be specified.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: Prefix.
+         * @param cidrReservationType Reserved CIDR Block Type.Valid values: `Prefix`. Default value: `Prefix`.
          * 
          * @return builder
          * 
@@ -299,7 +299,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the resource.
+         * @param createTime (String) The creation time of the resource.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcId The id of the vpc instance to which the reserved CIDR block belongs.
+         * @param vpcId (String) The id of the vpc instance to which the reserved CIDR block belongs.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcId The id of the vpc instance to which the reserved CIDR block belongs.
+         * @param vpcId (String) The id of the vpc instance to which the reserved CIDR block belongs.
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vswitchCidrReservationId The resource attribute field of the resource ID.
+         * @param vswitchCidrReservationId (String) The resource attribute field of the resource ID.
          * 
          * @return builder
          * 
@@ -394,7 +394,7 @@ public final class VswitchCidrReservationState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vswitchCidrReservationId The resource attribute field of the resource ID.
+         * @param vswitchCidrReservationId (String) The resource attribute field of the resource ID.
          * 
          * @return builder
          * 

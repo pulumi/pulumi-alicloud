@@ -104,7 +104,9 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The billing type.
+        /// The billing type. Supported values:
+        /// - `PostPaid`: Pay-as-you-go.
+        /// - `PrePaid`: Subscription.
         /// </summary>
         [Output("chargeType")]
         public Output<string?> ChargeType { get; private set; } = null!;
@@ -134,7 +136,7 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Output<string?> InstanceGroupName { get; private set; } = null!;
 
         /// <summary>
-        /// Instance group specifications.
+        /// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         /// </summary>
         [Output("instanceGroupSpec")]
         public Output<string> InstanceGroupSpec { get; private set; } = null!;
@@ -160,7 +162,10 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The unit of time for purchasing resources.
+        /// The unit of time for purchasing resources. Supported values:
+        /// - `Month`: Month.
+        /// - `Year`: Year.
+        /// - `Hour`: Hour. Only supported when `ChargeType` is `PostPaid`.
         /// </summary>
         [Output("periodUnit")]
         public Output<string?> PeriodUnit { get; private set; } = null!;
@@ -172,7 +177,7 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Output<string?> PolicyGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// Instance group status
+        /// (String) Instance group status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -248,7 +253,9 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The billing type.
+        /// The billing type. Supported values:
+        /// - `PostPaid`: Pay-as-you-go.
+        /// - `PrePaid`: Subscription.
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
@@ -278,7 +285,7 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Input<string>? InstanceGroupName { get; set; }
 
         /// <summary>
-        /// Instance group specifications.
+        /// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         /// </summary>
         [Input("instanceGroupSpec", required: true)]
         public Input<string> InstanceGroupSpec { get; set; } = null!;
@@ -304,7 +311,10 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The unit of time for purchasing resources.
+        /// The unit of time for purchasing resources. Supported values:
+        /// - `Month`: Month.
+        /// - `Year`: Year.
+        /// - `Hour`: Hour. Only supported when `ChargeType` is `PostPaid`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -348,7 +358,9 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The billing type.
+        /// The billing type. Supported values:
+        /// - `PostPaid`: Pay-as-you-go.
+        /// - `PrePaid`: Subscription.
         /// </summary>
         [Input("chargeType")]
         public Input<string>? ChargeType { get; set; }
@@ -378,7 +390,7 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Input<string>? InstanceGroupName { get; set; }
 
         /// <summary>
-        /// Instance group specifications.
+        /// The specification of the instance group. Available specifications are published by the `DescribeSpec` API; for example `acp.basic.small`.
         /// </summary>
         [Input("instanceGroupSpec")]
         public Input<string>? InstanceGroupSpec { get; set; }
@@ -404,7 +416,10 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The unit of time for purchasing resources.
+        /// The unit of time for purchasing resources. Supported values:
+        /// - `Month`: Month.
+        /// - `Year`: Year.
+        /// - `Hour`: Hour. Only supported when `ChargeType` is `PostPaid`.
         /// </summary>
         [Input("periodUnit")]
         public Input<string>? PeriodUnit { get; set; }
@@ -416,7 +431,7 @@ namespace Pulumi.AliCloud.cloudPhoneInstance
         public Input<string>? PolicyGroupId { get; set; }
 
         /// <summary>
-        /// Instance group status
+        /// (String) Instance group status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

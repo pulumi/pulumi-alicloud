@@ -14,12 +14,12 @@ import java.util.Objects;
 @CustomType
 public final class GetCustomDomainsDomain {
     /**
-     * @return The account id.
+     * @return (String) The account id.
      * 
      */
     private String accountId;
     /**
-     * @return The API version of the Function Compute service.
+     * @return (String) The API version of the Function Compute service.
      * 
      */
     private String apiVersion;
@@ -27,29 +27,29 @@ public final class GetCustomDomainsDomain {
      * @return The configuration of HTTPS certificate.
      * 
      */
-    private GetCustomDomainsDomainCertConfig certConfig;
+    private List<GetCustomDomainsDomainCertConfig> certConfigs;
     /**
-     * @return The created time of the custom domain.
+     * @return (String) The created time of the custom domain.
      * 
      */
     private String createdTime;
     /**
-     * @return The custom domain name.
+     * @return (String) The custom domain name.
      * 
      */
     private String domainName;
     /**
-     * @return The custom domain id, same as domain name.
+     * @return (String) The custom domain id, same as domain name.
      * 
      */
     private String id;
     /**
-     * @return The last modified time of the custom domain.
+     * @return (String) The last modified time of the custom domain.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The custom domain protocol.
+     * @return (String) The custom domain protocol.
      * 
      */
     private String protocol;
@@ -61,14 +61,14 @@ public final class GetCustomDomainsDomain {
 
     private GetCustomDomainsDomain() {}
     /**
-     * @return The account id.
+     * @return (String) The account id.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The API version of the Function Compute service.
+     * @return (String) The API version of the Function Compute service.
      * 
      */
     public String apiVersion() {
@@ -78,39 +78,39 @@ public final class GetCustomDomainsDomain {
      * @return The configuration of HTTPS certificate.
      * 
      */
-    public GetCustomDomainsDomainCertConfig certConfig() {
-        return this.certConfig;
+    public List<GetCustomDomainsDomainCertConfig> certConfigs() {
+        return this.certConfigs;
     }
     /**
-     * @return The created time of the custom domain.
+     * @return (String) The created time of the custom domain.
      * 
      */
     public String createdTime() {
         return this.createdTime;
     }
     /**
-     * @return The custom domain name.
+     * @return (String) The custom domain name.
      * 
      */
     public String domainName() {
         return this.domainName;
     }
     /**
-     * @return The custom domain id, same as domain name.
+     * @return (String) The custom domain id, same as domain name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The last modified time of the custom domain.
+     * @return (String) The last modified time of the custom domain.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The custom domain protocol.
+     * @return (String) The custom domain protocol.
      * 
      */
     public String protocol() {
@@ -135,7 +135,7 @@ public final class GetCustomDomainsDomain {
     public static final class Builder {
         private String accountId;
         private String apiVersion;
-        private GetCustomDomainsDomainCertConfig certConfig;
+        private List<GetCustomDomainsDomainCertConfig> certConfigs;
         private String createdTime;
         private String domainName;
         private String id;
@@ -147,7 +147,7 @@ public final class GetCustomDomainsDomain {
     	      Objects.requireNonNull(defaults);
     	      this.accountId = defaults.accountId;
     	      this.apiVersion = defaults.apiVersion;
-    	      this.certConfig = defaults.certConfig;
+    	      this.certConfigs = defaults.certConfigs;
     	      this.createdTime = defaults.createdTime;
     	      this.domainName = defaults.domainName;
     	      this.id = defaults.id;
@@ -173,12 +173,15 @@ public final class GetCustomDomainsDomain {
             return this;
         }
         @CustomType.Setter
-        public Builder certConfig(GetCustomDomainsDomainCertConfig certConfig) {
-            if (certConfig == null) {
-              throw new MissingRequiredPropertyException("GetCustomDomainsDomain", "certConfig");
+        public Builder certConfigs(List<GetCustomDomainsDomainCertConfig> certConfigs) {
+            if (certConfigs == null) {
+              throw new MissingRequiredPropertyException("GetCustomDomainsDomain", "certConfigs");
             }
-            this.certConfig = certConfig;
+            this.certConfigs = certConfigs;
             return this;
+        }
+        public Builder certConfigs(GetCustomDomainsDomainCertConfig... certConfigs) {
+            return certConfigs(List.of(certConfigs));
         }
         @CustomType.Setter
         public Builder createdTime(String createdTime) {
@@ -235,7 +238,7 @@ public final class GetCustomDomainsDomain {
             final var _resultValue = new GetCustomDomainsDomain();
             _resultValue.accountId = accountId;
             _resultValue.apiVersion = apiVersion;
-            _resultValue.certConfig = certConfig;
+            _resultValue.certConfigs = certConfigs;
             _resultValue.createdTime = createdTime;
             _resultValue.domainName = domainName;
             _resultValue.id = id;

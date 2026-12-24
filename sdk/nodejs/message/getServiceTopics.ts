@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *
@@ -75,25 +75,25 @@ export interface GetServiceTopicsResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Topic names.
+     * (List) A list of Topic names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     readonly pageNumber?: number;
     readonly pageSize?: number;
     /**
-     * The name of the topic.
+     * (String) The name of the topic.
      */
     readonly topicName?: string;
     /**
-     * A list of Topics. Each element contains the following attributes:
+     * A list of Topics.
      */
     readonly topics: outputs.message.GetServiceTopicsTopic[];
 }
 /**
  * This data source provides the Message Notification Service Topics of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *

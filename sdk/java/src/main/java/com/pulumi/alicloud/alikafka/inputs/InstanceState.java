@@ -38,6 +38,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The configurations of Confluent. See `confluentConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
      * 
      */
@@ -46,6 +47,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The configurations of Confluent. See `confluentConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
      * 
      */
@@ -69,14 +71,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+     * The deployment type of the instance.
+     * 
+     * &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
      * 
      */
     @Import(name="deployType")
     private @Nullable Output<Integer> deployType;
 
     /**
-     * @return The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+     * @return The deployment type of the instance.
+     * 
+     * &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
      * 
      */
     public Optional<Output<Integer>> deployType() {
@@ -85,6 +91,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
      * 
      */
@@ -93,6 +100,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
      * 
      */
@@ -116,14 +124,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
      * 
      */
     @Import(name="domainEndpoint")
     private @Nullable Output<String> domainEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+     * @return (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
      * 
      */
     public Optional<Output<String>> domainEndpoint() {
@@ -176,14 +184,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The EndPoint to access the kafka instance.
+     * (String) The EndPoint to access the kafka instance.
      * 
      */
     @Import(name="endPoint")
     private @Nullable Output<String> endPoint;
 
     /**
-     * @return The EndPoint to access the kafka instance.
+     * @return (String) The EndPoint to access the kafka instance.
      * 
      */
     public Optional<Output<String>> endPoint() {
@@ -191,14 +199,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.214.1) The number of available groups.
+     * (Int, Available since v1.214.1) The number of available groups.
      * 
      */
     @Import(name="groupLeft")
     private @Nullable Output<Integer> groupLeft;
 
     /**
-     * @return (Available since v1.214.1) The number of available groups.
+     * @return (Int, Available since v1.214.1) The number of available groups.
      * 
      */
     public Optional<Output<Integer>> groupLeft() {
@@ -206,14 +214,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.214.1) The number of used groups.
+     * (Int, Available since v1.214.1) The number of used groups.
      * 
      */
     @Import(name="groupUsed")
     private @Nullable Output<Integer> groupUsed;
 
     /**
-     * @return (Available since v1.214.1) The number of used groups.
+     * @return (Int, Available since v1.214.1) The number of used groups.
      * 
      */
     public Optional<Output<Integer>> groupUsed() {
@@ -270,14 +278,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.214.1) The method that you use to purchase partitions.
+     * (Int, Available since v1.214.1) The method that you use to purchase partitions.
      * 
      */
     @Import(name="isPartitionBuy")
     private @Nullable Output<Integer> isPartitionBuy;
 
     /**
-     * @return (Available since v1.214.1) The method that you use to purchase partitions.
+     * @return (Int, Available since v1.214.1) The method that you use to purchase partitions.
      * 
      */
     public Optional<Output<Integer>> isPartitionBuy() {
@@ -302,12 +310,16 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
      * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
+     * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
      * @return Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
+     * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
      * 
      */
     public Optional<Output<String>> name() {
@@ -317,6 +329,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
      * 
+     * &gt; **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
+     * 
      */
     @Import(name="paidType")
     private @Nullable Output<String> paidType;
@@ -324,20 +338,22 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
      * 
+     * &gt; **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
+     * 
      */
     public Optional<Output<String>> paidType() {
         return Optional.ofNullable(this.paidType);
     }
 
     /**
-     * (Available since v1.214.1) The number of available partitions.
+     * (Int, Available since v1.214.1) The number of available partitions.
      * 
      */
     @Import(name="partitionLeft")
     private @Nullable Output<Integer> partitionLeft;
 
     /**
-     * @return (Available since v1.214.1) The number of available partitions.
+     * @return (Int, Available since v1.214.1) The number of available partitions.
      * 
      */
     public Optional<Output<Integer>> partitionLeft() {
@@ -360,14 +376,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.214.1) The number of used partitions.
+     * (Int, Available since v1.214.1) The number of used partitions.
      * 
      */
     @Import(name="partitionUsed")
     private @Nullable Output<Integer> partitionUsed;
 
     /**
-     * @return (Available since v1.214.1) The number of used partitions.
+     * @return (Int, Available since v1.214.1) The number of used partitions.
      * 
      */
     public Optional<Output<Integer>> partitionUsed() {
@@ -375,14 +391,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+     * The instance password.
+     * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+     * @return The instance password.
+     * 
+     * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
      * 
      */
     public Optional<Output<String>> password() {
@@ -390,14 +410,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     @Import(name="resourceGroupId")
     private @Nullable Output<String> resourceGroupId;
 
     /**
-     * @return The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * @return The ID of the resource group.
+     * 
+     * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      * 
      */
     public Optional<Output<String>> resourceGroupId() {
@@ -405,14 +429,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
      * 
      */
     @Import(name="saslDomainEndpoint")
     private @Nullable Output<String> saslDomainEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+     * @return (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
      * 
      */
     public Optional<Output<String>> saslDomainEndpoint() {
@@ -451,6 +475,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
      * 
      */
@@ -459,6 +484,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
      * 
      */
@@ -490,8 +516,12 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * The instance edition. Default value: `normal`. Valid values:
      * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
      * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+     * 
+     * &gt; **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
      * 
      */
     @Import(name="specType")
@@ -500,8 +530,12 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The instance edition. Default value: `normal`. Valid values:
      * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
      * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+     * 
+     * &gt; **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
      * 
      */
     public Optional<Output<String>> specType() {
@@ -509,14 +543,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+     * (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
      * 
      */
     @Import(name="sslDomainEndpoint")
     private @Nullable Output<String> sslDomainEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+     * @return (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
      * 
      */
     public Optional<Output<String>> sslDomainEndpoint() {
@@ -524,14 +558,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+     * (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
      * 
      */
     @Import(name="sslEndpoint")
     private @Nullable Output<String> sslEndpoint;
 
     /**
-     * @return (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+     * @return (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
      * 
      */
     public Optional<Output<String>> sslEndpoint() {
@@ -539,14 +573,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the instance.
+     * (Int) The status of the instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the instance.
+     * @return (Int) The status of the instance.
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -569,14 +603,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.214.1) The number of available topics.
+     * (Int, Available since v1.214.1) The number of available topics.
      * 
      */
     @Import(name="topicLeft")
     private @Nullable Output<Integer> topicLeft;
 
     /**
-     * @return (Available since v1.214.1) The number of available topics.
+     * @return (Int, Available since v1.214.1) The number of available topics.
      * 
      */
     public Optional<Output<Integer>> topicLeft() {
@@ -584,14 +618,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.214.1) The number of purchased topics.
+     * (Int, Available since v1.214.1) The number of purchased topics.
      * 
      */
     @Import(name="topicNumOfBuy")
     private @Nullable Output<Integer> topicNumOfBuy;
 
     /**
-     * @return (Available since v1.214.1) The number of purchased topics.
+     * @return (Int, Available since v1.214.1) The number of purchased topics.
      * 
      */
     public Optional<Output<Integer>> topicNumOfBuy() {
@@ -626,14 +660,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.214.1) The number of used topics.
+     * (Int, Available since v1.214.1) The number of used topics.
      * 
      */
     @Import(name="topicUsed")
     private @Nullable Output<Integer> topicUsed;
 
     /**
-     * @return (Available since v1.214.1) The number of used topics.
+     * @return (Int, Available since v1.214.1) The number of used topics.
      * 
      */
     public Optional<Output<Integer>> topicUsed() {
@@ -656,14 +690,14 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+     * (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
      * 
      */
     @Import(name="vpcSaslDomainEndpoint")
     private @Nullable Output<String> vpcSaslDomainEndpoint;
 
     /**
-     * @return (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+     * @return (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
      * 
      */
     public Optional<Output<String>> vpcSaslDomainEndpoint() {
@@ -687,6 +721,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * The IDs of the vSwitches with which the instance is associated.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
      * 
      */
@@ -695,6 +730,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return The IDs of the vSwitches with which the instance is associated.
+     * 
      * &gt; **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
      * 
      */
@@ -703,14 +739,18 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+     * The zone ID of the instance. The value can be in zone x or region id-x format.
+     * 
+     * &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+     * @return The zone ID of the instance. The value can be in zone x or region id-x format.
+     * 
+     * &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -807,6 +847,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param confluentConfig The configurations of Confluent. See `confluentConfig` below.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
          * 
          * @return builder
@@ -819,6 +860,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param confluentConfig The configurations of Confluent. See `confluentConfig` below.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `confluentConfig` is required.
          * 
          * @return builder
@@ -850,7 +892,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deployType The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+         * @param deployType The deployment type of the instance.
+         * 
+         * &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
          * 
          * @return builder
          * 
@@ -861,7 +905,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param deployType The deployment type of the instance. **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
+         * @param deployType The deployment type of the instance.
+         * 
+         * &gt; **NOTE:** From version 1.161.0, this attribute supports to be updated. Valid values:
          * 
          * @return builder
          * 
@@ -872,6 +918,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param diskSize The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
          * 
          * @return builder
@@ -884,6 +931,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param diskSize The disk size of the instance. When modify this value, it only supports adjust to a greater value.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafka`, `diskSize` is required.
          * 
          * @return builder
@@ -915,7 +963,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainEndpoint (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+         * @param domainEndpoint (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
          * 
          * @return builder
          * 
@@ -926,7 +974,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param domainEndpoint (Available since v1.234.0) The default endpoint of the instance in domain name mode.
+         * @param domainEndpoint (String, Available since v1.234.0) The default endpoint of the instance in domain name mode.
          * 
          * @return builder
          * 
@@ -999,7 +1047,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endPoint The EndPoint to access the kafka instance.
+         * @param endPoint (String) The EndPoint to access the kafka instance.
          * 
          * @return builder
          * 
@@ -1010,7 +1058,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endPoint The EndPoint to access the kafka instance.
+         * @param endPoint (String) The EndPoint to access the kafka instance.
          * 
          * @return builder
          * 
@@ -1020,7 +1068,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupLeft (Available since v1.214.1) The number of available groups.
+         * @param groupLeft (Int, Available since v1.214.1) The number of available groups.
          * 
          * @return builder
          * 
@@ -1031,7 +1079,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupLeft (Available since v1.214.1) The number of available groups.
+         * @param groupLeft (Int, Available since v1.214.1) The number of available groups.
          * 
          * @return builder
          * 
@@ -1041,7 +1089,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupUsed (Available since v1.214.1) The number of used groups.
+         * @param groupUsed (Int, Available since v1.214.1) The number of used groups.
          * 
          * @return builder
          * 
@@ -1052,7 +1100,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param groupUsed (Available since v1.214.1) The number of used groups.
+         * @param groupUsed (Int, Available since v1.214.1) The number of used groups.
          * 
          * @return builder
          * 
@@ -1129,7 +1177,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isPartitionBuy (Available since v1.214.1) The method that you use to purchase partitions.
+         * @param isPartitionBuy (Int, Available since v1.214.1) The method that you use to purchase partitions.
          * 
          * @return builder
          * 
@@ -1140,7 +1188,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param isPartitionBuy (Available since v1.214.1) The method that you use to purchase partitions.
+         * @param isPartitionBuy (Int, Available since v1.214.1) The method that you use to purchase partitions.
          * 
          * @return builder
          * 
@@ -1173,6 +1221,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param name Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
          * 
+         * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
+         * 
          * @return builder
          * 
          */
@@ -1184,6 +1234,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param name Name of your Kafka instance. The length should between 3 and 64 characters. If not set, will use instance id as instance name.
          * 
+         * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, this parameter is not supported. The name of a serverless instance cannot be specified and is managed by the system.
+         * 
          * @return builder
          * 
          */
@@ -1193,6 +1245,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paidType The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
+         * 
+         * &gt; **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
          * 
          * @return builder
          * 
@@ -1205,6 +1259,8 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param paidType The billing method of the instance. Default value: `PostPaid`. Valid values: `PostPaid`, `PrePaid`. When modify this value, it only support adjust from `PostPaid` to `PrePaid`.
          * 
+         * &gt; **NOTE:** When you create an instance, the provider maps `paidType` and `instanceType` to the `PaidType` parameter of the corresponding order API. `PostPaid` instances are created by calling the `CreatePostPayOrder` API, with `PaidType` set to `1` when `instanceType` is `alikafka` or `alikafkaConfluent` and `3` when `instanceType` is `alikafkaServerless`. `PrePaid` instances are created by calling the `CreatePrePayOrder` API, with `PaidType` set to `0` when `instanceType` is `alikafka` or `alikafkaServerless` and `4` when `instanceType` is `alikafkaConfluent`. After creation, adjusting the billing method from `PostPaid` to `PrePaid` is performed by calling the `ConvertPostPayOrder` API.
+         * 
          * @return builder
          * 
          */
@@ -1213,7 +1269,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionLeft (Available since v1.214.1) The number of available partitions.
+         * @param partitionLeft (Int, Available since v1.214.1) The number of available partitions.
          * 
          * @return builder
          * 
@@ -1224,7 +1280,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionLeft (Available since v1.214.1) The number of available partitions.
+         * @param partitionLeft (Int, Available since v1.214.1) The number of available partitions.
          * 
          * @return builder
          * 
@@ -1255,7 +1311,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionUsed (Available since v1.214.1) The number of used partitions.
+         * @param partitionUsed (Int, Available since v1.214.1) The number of used partitions.
          * 
          * @return builder
          * 
@@ -1266,7 +1322,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param partitionUsed (Available since v1.214.1) The number of used partitions.
+         * @param partitionUsed (Int, Available since v1.214.1) The number of used partitions.
          * 
          * @return builder
          * 
@@ -1276,7 +1332,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+         * @param password The instance password.
+         * 
+         * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
          * 
          * @return builder
          * 
@@ -1287,7 +1345,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The instance password. **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
+         * @param password The instance password.
+         * 
+         * &gt; **NOTE:** If `instanceType` is set to `alikafkaConfluent`, `password` is required.
          * 
          * @return builder
          * 
@@ -1297,7 +1357,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 
@@ -1308,7 +1370,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param resourceGroupId The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+         * @param resourceGroupId The ID of the resource group.
+         * 
+         * &gt; **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
          * 
          * @return builder
          * 
@@ -1318,7 +1382,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param saslDomainEndpoint (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+         * @param saslDomainEndpoint (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
          * 
          * @return builder
          * 
@@ -1329,7 +1393,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param saslDomainEndpoint (Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
+         * @param saslDomainEndpoint (String, Available since v1.234.0) The Simple Authentication and Security Layer (SASL) endpoint of the instance in domain name mode.
          * 
          * @return builder
          * 
@@ -1392,6 +1456,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param serverlessConfig The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
          * 
          * @return builder
@@ -1404,6 +1469,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param serverlessConfig The parameters configured for the serverless ApsaraMQ for Kafka instance. See `serverlessConfig` below.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafkaServerless`, `serverlessConfig` is required.
          * 
          * @return builder
@@ -1443,8 +1509,12 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param specType The instance edition. Default value: `normal`. Valid values:
          * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-         * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+         * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
          * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+         * 
+         * &gt; **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+         * 
+         * &gt; **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
          * 
          * @return builder
          * 
@@ -1457,8 +1527,12 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param specType The instance edition. Default value: `normal`. Valid values:
          * - If `instanceType` is set to `alikafka`. Valid values: `normal`, `professional`, `professionalForHighRead`.
-         * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`. **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+         * - If `instanceType` is set to `alikafkaServerless`. Valid values: `basic`, `normal`, `professional`.
          * - If `instanceType` is set to `alikafkaConfluent`. Valid values: `professional`, `enterprise`.
+         * 
+         * &gt; **NOTE:** `basic` is not supported when `paidType` is set to `PrePaid`.
+         * 
+         * &gt; **NOTE:** If `specType` is `basic`, `serverlessConfig` must use the larger minimum capacities of the `basic` edition. See `serverlessConfig` below.
          * 
          * @return builder
          * 
@@ -1468,7 +1542,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslDomainEndpoint (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+         * @param sslDomainEndpoint (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
          * 
          * @return builder
          * 
@@ -1479,7 +1553,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslDomainEndpoint (Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
+         * @param sslDomainEndpoint (String, Available since v1.234.0) The SSL endpoint of the instance in domain name mode.
          * 
          * @return builder
          * 
@@ -1489,7 +1563,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslEndpoint (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+         * @param sslEndpoint (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
          * 
          * @return builder
          * 
@@ -1500,7 +1574,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sslEndpoint (Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
+         * @param sslEndpoint (String, Available since v1.234.0) The Secure Sockets Layer (SSL) endpoint of the instance in IP address mode.
          * 
          * @return builder
          * 
@@ -1510,7 +1584,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the instance.
+         * @param status (Int) The status of the instance.
          * 
          * @return builder
          * 
@@ -1521,7 +1595,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the instance.
+         * @param status (Int) The status of the instance.
          * 
          * @return builder
          * 
@@ -1552,7 +1626,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topicLeft (Available since v1.214.1) The number of available topics.
+         * @param topicLeft (Int, Available since v1.214.1) The number of available topics.
          * 
          * @return builder
          * 
@@ -1563,7 +1637,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topicLeft (Available since v1.214.1) The number of available topics.
+         * @param topicLeft (Int, Available since v1.214.1) The number of available topics.
          * 
          * @return builder
          * 
@@ -1573,7 +1647,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topicNumOfBuy (Available since v1.214.1) The number of purchased topics.
+         * @param topicNumOfBuy (Int, Available since v1.214.1) The number of purchased topics.
          * 
          * @return builder
          * 
@@ -1584,7 +1658,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topicNumOfBuy (Available since v1.214.1) The number of purchased topics.
+         * @param topicNumOfBuy (Int, Available since v1.214.1) The number of purchased topics.
          * 
          * @return builder
          * 
@@ -1627,7 +1701,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topicUsed (Available since v1.214.1) The number of used topics.
+         * @param topicUsed (Int, Available since v1.214.1) The number of used topics.
          * 
          * @return builder
          * 
@@ -1638,7 +1712,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param topicUsed (Available since v1.214.1) The number of used topics.
+         * @param topicUsed (Int, Available since v1.214.1) The number of used topics.
          * 
          * @return builder
          * 
@@ -1669,7 +1743,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcSaslDomainEndpoint (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+         * @param vpcSaslDomainEndpoint (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
          * 
          * @return builder
          * 
@@ -1680,7 +1754,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcSaslDomainEndpoint (Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
+         * @param vpcSaslDomainEndpoint (String, Available since v1.283.0) The IP-based endpoint for SASL access over a VPC.
          * 
          * @return builder
          * 
@@ -1712,6 +1786,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param vswitchIds The IDs of the vSwitches with which the instance is associated.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
          * 
          * @return builder
@@ -1724,6 +1799,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param vswitchIds The IDs of the vSwitches with which the instance is associated.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
          * 
          * @return builder
@@ -1735,6 +1811,7 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param vswitchIds The IDs of the vSwitches with which the instance is associated.
+         * 
          * &gt; **NOTE:** If `instanceType` is set to `alikafka` or `alikafkaServerless`, `vswitchIds` is required. When `instanceType` is set to `alikafkaConfluent`, you must specify at least one of the `vswitchId` and `vswitchIds`, and if you specify both `vswitchId` and `vswitchIds`, only the `vswitchIds` takes effect.
          * 
          * @return builder
@@ -1745,7 +1822,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+         * @param zoneId The zone ID of the instance. The value can be in zone x or region id-x format.
+         * 
+         * &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
          * 
          * @return builder
          * 
@@ -1756,7 +1835,9 @@ public final class InstanceState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The zone ID of the instance. The value can be in zone x or region id-x format. **NOTE**: When the available zone is insufficient, another availability zone may be deployed.
+         * @param zoneId The zone ID of the instance. The value can be in zone x or region id-x format.
+         * 
+         * &gt; **NOTE:** : When the available zone is insufficient, another availability zone may be deployed.
          * 
          * @return builder
          * 

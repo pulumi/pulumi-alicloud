@@ -15,14 +15,14 @@ public final class DeploymentDeploymentTargetArgs extends com.pulumi.resources.R
     public static final DeploymentDeploymentTargetArgs Empty = new DeploymentDeploymentTargetArgs();
 
     /**
-     * Deployment mode, valid values: PER_JOB or SESSION
+     * Deployment mode, valid values: `PER_JOB` or `SESSION`
      * 
      */
     @Import(name="mode", required=true)
     private Output<String> mode;
 
     /**
-     * @return Deployment mode, valid values: PER_JOB or SESSION
+     * @return Deployment mode, valid values: `PER_JOB` or `SESSION`
      * 
      */
     public Output<String> mode() {
@@ -70,7 +70,7 @@ public final class DeploymentDeploymentTargetArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param mode Deployment mode, valid values: PER_JOB or SESSION
+         * @param mode Deployment mode, valid values: `PER_JOB` or `SESSION`
          * 
          * @return builder
          * 
@@ -81,7 +81,7 @@ public final class DeploymentDeploymentTargetArgs extends com.pulumi.resources.R
         }
 
         /**
-         * @param mode Deployment mode, valid values: PER_JOB or SESSION
+         * @param mode Deployment mode, valid values: `PER_JOB` or `SESSION`
          * 
          * @return builder
          * 

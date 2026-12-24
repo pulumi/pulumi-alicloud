@@ -74,7 +74,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<string> AapName { get; private set; } = null!;
 
         /// <summary>
-        /// Create timestamp, e.g. "2022-08-10T08:03:30Z".
+        /// (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? AapName { get; set; }
 
         /// <summary>
-        /// Create timestamp, e.g. "2022-08-10T08:03:30Z".
+        /// (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

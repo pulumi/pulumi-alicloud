@@ -18,6 +18,8 @@ namespace Pulumi.AliCloud.Apig
     /// 
     /// &gt; **NOTE:** Available since v1.240.0.
     /// 
+    /// &gt; **NOTE:** Reading or importing a gateway requires the `apig:ListGatewayFeatures` permission. Changing `LogConfig` additionally requires the `apig:UpdateGatewayFeature` permission.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -27,6 +29,7 @@ namespace Pulumi.AliCloud.Apig
     /// using System.Linq;
     /// using Pulumi;
     /// using AliCloud = Pulumi.AliCloud;
+    /// using Random = Pulumi.Random;
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
@@ -44,6 +47,18 @@ namespace Pulumi.AliCloud.Apig
     ///         VpcId = defaultGetNetworks.Apply(getNetworksResult =&gt; getNetworksResult.Ids[0]),
     ///     });
     /// 
+    ///     var defaultInteger = new Random.Integer("default", new()
+    ///     {
+    ///         Max = 99999,
+    ///         Min = 10000,
+    ///     });
+    /// 
+    ///     var defaultProject = new AliCloud.Log.Project("default", new()
+    ///     {
+    ///         ProjectName = $"terraform-example-{defaultInteger.Result}",
+    ///         Description = name,
+    ///     });
+    /// 
     ///     var defaultGateway = new AliCloud.Apig.Gateway("default", new()
     ///     {
     ///         NetworkAccessConfig = new AliCloud.Apig.Inputs.GatewayNetworkAccessConfigArgs
@@ -54,7 +69,8 @@ namespace Pulumi.AliCloud.Apig
     ///         {
     ///             Sls = new AliCloud.Apig.Inputs.GatewayLogConfigSlsArgs
     ///             {
-    ///                 Enable = false,
+    ///                 Enable = true,
+    ///                 ProjectName = defaultProject.ProjectName,
     ///             },
     ///         },
     ///         ResourceGroupId = @default.Apply(@default =&gt; @default.Apply(getResourceGroupsResult =&gt; getResourceGroupsResult.Ids[1])),
@@ -98,13 +114,13 @@ namespace Pulumi.AliCloud.Apig
     public partial class Gateway : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The source from which the gateway was created.
+        /// (String) The source from which the gateway was created.
         /// </summary>
         [Output("createFrom")]
         public Output<string> CreateFrom { get; private set; } = null!;
 
         /// <summary>
-        /// The creation timestamp. Unit: milliseconds.
+        /// (Int) The creation timestamp. Unit: milliseconds.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -116,7 +132,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<ImmutableArray<Outputs.GatewayEnvironment>> Environments { get; private set; } = null!;
 
         /// <summary>
-        /// Timestamp indicating when the subscription expires. Unit: milliseconds.
+        /// (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
         /// </summary>
         [Output("expireTime")]
         public Output<int> ExpireTime { get; private set; } = null!;
@@ -151,7 +167,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<ImmutableArray<Outputs.GatewayLoadBalancer>> LoadBalancers { get; private set; } = null!;
 
         /// <summary>
-        /// The log configuration for the gateway instance. See `LogConfig` below. **Note: The parameter is immutable after resource creation.**
+        /// The log configuration for the gateway instance. See `LogConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         /// </summary>
         [Output("logConfig")]
         public Output<Outputs.GatewayLogConfig?> LogConfig { get; private set; } = null!;
@@ -164,8 +180,8 @@ namespace Pulumi.AliCloud.Apig
 
         /// <summary>
         /// Payment type. Valid values:
-        /// - PayAsYouGo: Pay-as-you-go.
-        /// - Subscription: Subscription.
+        /// - `PayAsYouGo`: Pay-as-you-go.
+        /// - `Subscription`: Subscription.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -183,14 +199,30 @@ namespace Pulumi.AliCloud.Apig
         public Output<ImmutableArray<Outputs.GatewaySecurityGroup>> SecurityGroups { get; private set; } = null!;
 
         /// <summary>
-        /// Gateway specification:
-        /// - apigw.small.x1: Small specification.
+        /// Gateway specification. Supported values:
+        /// - `apigw.small.x1`: Small specification.
+        /// - `apigw.small.x2`: Small specification 2.
+        /// - `apigw.small.x4`: Small specification 4.
+        /// - `apigw.medium.x1`: Medium specification.
+        /// - `apigw.medium.x2`: Medium specification 2.
+        /// - `apigw.medium.x3`: Medium specification 3.
+        /// - `apigw.large.x1`: Large specification.
+        /// - `apigw.large.x2`: Large specification 2.
+        /// - `apigw.large.x3`: Large specification 3.
+        /// - `apigw.large.x4`: Large specification 4.
+        /// - `apigw.dev.x1`: Developer specification.
+        /// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+        /// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+        /// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+        /// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+        /// 
+        /// &gt; **NOTE:** `Spec` is required when `GatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `GatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         /// </summary>
         [Output("spec")]
         public Output<string?> Spec { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the gateway.
+        /// (String) The status of the load balancer.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -202,19 +234,19 @@ namespace Pulumi.AliCloud.Apig
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The target version of the gateway instance.
+        /// (String) The target version of the gateway instance.
         /// </summary>
         [Output("targetVersion")]
         public Output<string> TargetVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The timestamp when the gateway was last updated. Unit: milliseconds.
+        /// (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
         /// </summary>
         [Output("updateTime")]
         public Output<int> UpdateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The current running version of the gateway instance.
+        /// (String) The current running version of the gateway instance.
         /// </summary>
         [Output("version")]
         public Output<string> Version { get; private set; } = null!;
@@ -232,7 +264,7 @@ namespace Pulumi.AliCloud.Apig
         public Output<Outputs.GatewayVswitch?> Vswitch { get; private set; } = null!;
 
         /// <summary>
-        /// The availability zone selection option for the gateway. See `ZoneConfig` below. **Note: The parameter is immutable after resource creation.**
+        /// The availability zone selection option for the gateway. See `ZoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         /// </summary>
         [Output("zoneConfig")]
         public Output<Outputs.GatewayZoneConfig> ZoneConfig { get; private set; } = null!;
@@ -313,7 +345,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? GatewayType { get; set; }
 
         /// <summary>
-        /// The log configuration for the gateway instance. See `LogConfig` below. **Note: The parameter is immutable after resource creation.**
+        /// The log configuration for the gateway instance. See `LogConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         /// </summary>
         [Input("logConfig")]
         public Input<Inputs.GatewayLogConfigArgs>? LogConfig { get; set; }
@@ -326,8 +358,8 @@ namespace Pulumi.AliCloud.Apig
 
         /// <summary>
         /// Payment type. Valid values:
-        /// - PayAsYouGo: Pay-as-you-go.
-        /// - Subscription: Subscription.
+        /// - `PayAsYouGo`: Pay-as-you-go.
+        /// - `Subscription`: Subscription.
         /// </summary>
         [Input("paymentType", required: true)]
         public Input<string> PaymentType { get; set; } = null!;
@@ -339,8 +371,24 @@ namespace Pulumi.AliCloud.Apig
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// Gateway specification:
-        /// - apigw.small.x1: Small specification.
+        /// Gateway specification. Supported values:
+        /// - `apigw.small.x1`: Small specification.
+        /// - `apigw.small.x2`: Small specification 2.
+        /// - `apigw.small.x4`: Small specification 4.
+        /// - `apigw.medium.x1`: Medium specification.
+        /// - `apigw.medium.x2`: Medium specification 2.
+        /// - `apigw.medium.x3`: Medium specification 3.
+        /// - `apigw.large.x1`: Large specification.
+        /// - `apigw.large.x2`: Large specification 2.
+        /// - `apigw.large.x3`: Large specification 3.
+        /// - `apigw.large.x4`: Large specification 4.
+        /// - `apigw.dev.x1`: Developer specification.
+        /// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+        /// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+        /// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+        /// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+        /// 
+        /// &gt; **NOTE:** `Spec` is required when `GatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `GatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         /// </summary>
         [Input("spec")]
         public Input<string>? Spec { get; set; }
@@ -370,7 +418,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<Inputs.GatewayVswitchArgs>? Vswitch { get; set; }
 
         /// <summary>
-        /// The availability zone selection option for the gateway. See `ZoneConfig` below. **Note: The parameter is immutable after resource creation.**
+        /// The availability zone selection option for the gateway. See `ZoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         /// </summary>
         [Input("zoneConfig", required: true)]
         public Input<Inputs.GatewayZoneConfigArgs> ZoneConfig { get; set; } = null!;
@@ -396,13 +444,13 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GatewayState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The source from which the gateway was created.
+        /// (String) The source from which the gateway was created.
         /// </summary>
         [Input("createFrom")]
         public Input<string>? CreateFrom { get; set; }
 
         /// <summary>
-        /// The creation timestamp. Unit: milliseconds.
+        /// (Int) The creation timestamp. Unit: milliseconds.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -420,7 +468,7 @@ namespace Pulumi.AliCloud.Apig
         }
 
         /// <summary>
-        /// Timestamp indicating when the subscription expires. Unit: milliseconds.
+        /// (Int) Timestamp indicating when the subscription expires. Unit: milliseconds.
         /// </summary>
         [Input("expireTime")]
         public Input<int>? ExpireTime { get; set; }
@@ -461,7 +509,7 @@ namespace Pulumi.AliCloud.Apig
         }
 
         /// <summary>
-        /// The log configuration for the gateway instance. See `LogConfig` below. **Note: The parameter is immutable after resource creation.**
+        /// The log configuration for the gateway instance. See `LogConfig` below. Removing this block disables SLS logging and clears the SLS project configured on the gateway.
         /// </summary>
         [Input("logConfig")]
         public Input<Inputs.GatewayLogConfigGetArgs>? LogConfig { get; set; }
@@ -474,8 +522,8 @@ namespace Pulumi.AliCloud.Apig
 
         /// <summary>
         /// Payment type. Valid values:
-        /// - PayAsYouGo: Pay-as-you-go.
-        /// - Subscription: Subscription.
+        /// - `PayAsYouGo`: Pay-as-you-go.
+        /// - `Subscription`: Subscription.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -499,14 +547,30 @@ namespace Pulumi.AliCloud.Apig
         }
 
         /// <summary>
-        /// Gateway specification:
-        /// - apigw.small.x1: Small specification.
+        /// Gateway specification. Supported values:
+        /// - `apigw.small.x1`: Small specification.
+        /// - `apigw.small.x2`: Small specification 2.
+        /// - `apigw.small.x4`: Small specification 4.
+        /// - `apigw.medium.x1`: Medium specification.
+        /// - `apigw.medium.x2`: Medium specification 2.
+        /// - `apigw.medium.x3`: Medium specification 3.
+        /// - `apigw.large.x1`: Large specification.
+        /// - `apigw.large.x2`: Large specification 2.
+        /// - `apigw.large.x3`: Large specification 3.
+        /// - `apigw.large.x4`: Large specification 4.
+        /// - `apigw.dev.x1`: Developer specification.
+        /// - `apigw.serverless.v2`: API multi-tenant Serverless V2 specification.
+        /// - `aigw.serverless.v2`: General V2 transition specification for AI Serverless.
+        /// - `aigw.serverless.v2.standard`: AI multi-tenant V2 standard specification.
+        /// - `aigw.serverless.v2.enterprise`: AI multi-tenant V2 enterprise specification.
+        /// 
+        /// &gt; **NOTE:** `Spec` is required when `GatewayEdition` is `Serverless` or `MultiTenantServerless`. `apigw.serverless.v2` is allowed only with the API `GatewayType`; `aigw.serverless.v2` is a transitional V2 input that must be normalized by `gatewayMode` or the request is rejected.
         /// </summary>
         [Input("spec")]
         public Input<string>? Spec { get; set; }
 
         /// <summary>
-        /// The status of the gateway.
+        /// (String) The status of the load balancer.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -524,19 +588,19 @@ namespace Pulumi.AliCloud.Apig
         }
 
         /// <summary>
-        /// The target version of the gateway instance.
+        /// (String) The target version of the gateway instance.
         /// </summary>
         [Input("targetVersion")]
         public Input<string>? TargetVersion { get; set; }
 
         /// <summary>
-        /// The timestamp when the gateway was last updated. Unit: milliseconds.
+        /// (Int) The timestamp when the gateway was last updated. Unit: milliseconds.
         /// </summary>
         [Input("updateTime")]
         public Input<int>? UpdateTime { get; set; }
 
         /// <summary>
-        /// The current running version of the gateway instance.
+        /// (String) The current running version of the gateway instance.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
@@ -554,7 +618,7 @@ namespace Pulumi.AliCloud.Apig
         public Input<Inputs.GatewayVswitchGetArgs>? Vswitch { get; set; }
 
         /// <summary>
-        /// The availability zone selection option for the gateway. See `ZoneConfig` below. **Note: The parameter is immutable after resource creation.**
+        /// The availability zone selection option for the gateway. See `ZoneConfig` below. **Note: The parameter is immutable after resource creation. This parameter is not returned by the API and must be manually configured after import.**
         /// </summary>
         [Input("zoneConfig")]
         public Input<Inputs.GatewayZoneConfigGetArgs>? ZoneConfig { get; set; }

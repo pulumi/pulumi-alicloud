@@ -14,22 +14,22 @@ import java.util.Objects;
 @CustomType
 public final class GetCompliancePacksPack {
     /**
-     * @return The Aliyun User Id.
+     * @return (String) The Aliyun User Id.
      * 
      */
     private String accountId;
     /**
-     * @return The Compliance Package ID.
+     * @return (String) The Compliance Package ID.
      * 
      */
     private String compliancePackId;
     /**
-     * @return The Compliance Package Name.
+     * @return (String) The Compliance Package Name.
      * 
      */
     private String compliancePackName;
     /**
-     * @return The template ID of the Compliance Package.
+     * @return (String) The template ID of the Compliance Package.
      * 
      */
     private String compliancePackTemplateId;
@@ -39,50 +39,50 @@ public final class GetCompliancePacksPack {
      */
     private List<GetCompliancePacksPackConfigRule> configRules;
     /**
-     * @return The description of compliance pack.
+     * @return (String) The description of compliance pack.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Compliance Pack.
+     * @return (String) The ID of the Compliance Pack.
      * 
      */
     private String id;
     /**
-     * @return The Ris Level.
+     * @return (Int) The Ris Level.
      * 
      */
     private Integer riskLevel;
     /**
-     * @return The status of the resource. Valid values `ACTIVE`, `CREATING`.
+     * @return The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
      * 
      */
     private String status;
 
     private GetCompliancePacksPack() {}
     /**
-     * @return The Aliyun User Id.
+     * @return (String) The Aliyun User Id.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return The Compliance Package ID.
+     * @return (String) The Compliance Package ID.
      * 
      */
     public String compliancePackId() {
         return this.compliancePackId;
     }
     /**
-     * @return The Compliance Package Name.
+     * @return (String) The Compliance Package Name.
      * 
      */
     public String compliancePackName() {
         return this.compliancePackName;
     }
     /**
-     * @return The template ID of the Compliance Package.
+     * @return (String) The template ID of the Compliance Package.
      * 
      */
     public String compliancePackTemplateId() {
@@ -96,28 +96,28 @@ public final class GetCompliancePacksPack {
         return this.configRules;
     }
     /**
-     * @return The description of compliance pack.
+     * @return (String) The description of compliance pack.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Compliance Pack.
+     * @return (String) The ID of the Compliance Pack.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The Ris Level.
+     * @return (Int) The Ris Level.
      * 
      */
     public Integer riskLevel() {
         return this.riskLevel;
     }
     /**
-     * @return The status of the resource. Valid values `ACTIVE`, `CREATING`.
+     * @return The status of the resource. Valid values `ACTIVE`, `CREATING`, `INACTIVE`.
      * 
      */
     public String status() {

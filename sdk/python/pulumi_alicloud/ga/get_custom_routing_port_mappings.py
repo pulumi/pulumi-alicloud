@@ -60,7 +60,7 @@ class GetCustomRoutingPortMappingsResult:
     @pulumi.getter(name="acceleratorId")
     def accelerator_id(self) -> _builtins.str:
         """
-        The ID of the GA instance.
+        (String) The ID of the GA instance.
         """
         return pulumi.get(self, "accelerator_id")
 
@@ -68,7 +68,7 @@ class GetCustomRoutingPortMappingsResult:
     @pulumi.getter(name="customRoutingPortMappings")
     def custom_routing_port_mappings(self) -> Sequence['outputs.GetCustomRoutingPortMappingsCustomRoutingPortMappingResult']:
         """
-        A list of Custom Routing Port Mappings. Each element contains the following attributes:
+        A list of Custom Routing Port Mappings.
         """
         return pulumi.get(self, "custom_routing_port_mappings")
 
@@ -76,7 +76,7 @@ class GetCustomRoutingPortMappingsResult:
     @pulumi.getter(name="endpointGroupId")
     def endpoint_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the endpoint group.
+        (String) The ID of the endpoint group.
         """
         return pulumi.get(self, "endpoint_group_id")
 
@@ -92,7 +92,7 @@ class GetCustomRoutingPortMappingsResult:
     @pulumi.getter(name="listenerId")
     def listener_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the listener.
+        (String) The ID of the listener.
         """
         return pulumi.get(self, "listener_id")
 
@@ -115,7 +115,7 @@ class GetCustomRoutingPortMappingsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The access policy of traffic for the backend instance.
+        (String) The access policy of traffic for the backend instance.
         """
         return pulumi.get(self, "status")
 

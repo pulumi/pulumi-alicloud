@@ -19,24 +19,24 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Image Acceleration Information (Obsolete).
      * 
      */
-    private GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo;
+    private List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+     * @return (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
      * 
      */
     private String accelerationType;
     /**
-     * @return ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+     * @return (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
      * 
      */
     private String acrInstanceId;
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     private List<String> commands;
     /**
-     * @return Container start command.
+     * @return (List) Container start command.
      * 
      */
     private List<String> entrypoints;
@@ -44,14 +44,14 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Function custom health check configuration.
      * 
      */
-    private GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig;
+    private List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs;
     /**
-     * @return The container Image address.
+     * @return (String) The container Image address.
      * 
      */
     private String image;
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     private Integer port;
@@ -61,7 +61,7 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      */
     private List<GetV3FunctionsFunctionCustomContainerConfigRegistryConfig> registryConfigs;
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     private String resolvedImageUri;
@@ -71,32 +71,32 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Image Acceleration Information (Obsolete).
      * 
      */
-    public GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo() {
-        return this.accelerationInfo;
+    public List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos() {
+        return this.accelerationInfos;
     }
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete).
+     * @return (String) Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete).
      * 
      */
     public String accelerationType() {
         return this.accelerationType;
     }
     /**
-     * @return ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
+     * @return (String) ACR Enterprise version Image Repository ID, which must be entered when using ACR Enterprise version image. (Obsolete).
      * 
      */
     public String acrInstanceId() {
         return this.acrInstanceId;
     }
     /**
-     * @return Lifecycle Initialization Phase Callback Instructions.
+     * @return (List) Lifecycle Initialization Phase Callback Instructions.
      * 
      */
     public List<String> commands() {
         return this.commands;
     }
     /**
-     * @return Container start command.
+     * @return (List) Container start command.
      * 
      */
     public List<String> entrypoints() {
@@ -106,18 +106,18 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
      * @return Function custom health check configuration.
      * 
      */
-    public GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig() {
-        return this.healthCheckConfig;
+    public List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs() {
+        return this.healthCheckConfigs;
     }
     /**
-     * @return The container Image address.
+     * @return (String) The container Image address.
      * 
      */
     public String image() {
         return this.image;
     }
     /**
-     * @return The listening port of the HTTP Server.
+     * @return (Int) The listening port of the HTTP Server.
      * 
      */
     public Integer port() {
@@ -131,7 +131,7 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         return this.registryConfigs;
     }
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     public String resolvedImageUri() {
@@ -147,12 +147,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
     }
     @CustomType.Builder
     public static final class Builder {
-        private GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo;
+        private List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos;
         private String accelerationType;
         private String acrInstanceId;
         private List<String> commands;
         private List<String> entrypoints;
-        private GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig;
+        private List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs;
         private String image;
         private Integer port;
         private List<GetV3FunctionsFunctionCustomContainerConfigRegistryConfig> registryConfigs;
@@ -160,12 +160,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         public Builder() {}
         public Builder(GetV3FunctionsFunctionCustomContainerConfig defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.accelerationInfo = defaults.accelerationInfo;
+    	      this.accelerationInfos = defaults.accelerationInfos;
     	      this.accelerationType = defaults.accelerationType;
     	      this.acrInstanceId = defaults.acrInstanceId;
     	      this.commands = defaults.commands;
     	      this.entrypoints = defaults.entrypoints;
-    	      this.healthCheckConfig = defaults.healthCheckConfig;
+    	      this.healthCheckConfigs = defaults.healthCheckConfigs;
     	      this.image = defaults.image;
     	      this.port = defaults.port;
     	      this.registryConfigs = defaults.registryConfigs;
@@ -173,12 +173,15 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         }
 
         @CustomType.Setter
-        public Builder accelerationInfo(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo accelerationInfo) {
-            if (accelerationInfo == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "accelerationInfo");
+        public Builder accelerationInfos(List<GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo> accelerationInfos) {
+            if (accelerationInfos == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "accelerationInfos");
             }
-            this.accelerationInfo = accelerationInfo;
+            this.accelerationInfos = accelerationInfos;
             return this;
+        }
+        public Builder accelerationInfos(GetV3FunctionsFunctionCustomContainerConfigAccelerationInfo... accelerationInfos) {
+            return accelerationInfos(List.of(accelerationInfos));
         }
         @CustomType.Setter
         public Builder accelerationType(String accelerationType) {
@@ -219,12 +222,15 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
             return entrypoints(List.of(entrypoints));
         }
         @CustomType.Setter
-        public Builder healthCheckConfig(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig healthCheckConfig) {
-            if (healthCheckConfig == null) {
-              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "healthCheckConfig");
+        public Builder healthCheckConfigs(List<GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig> healthCheckConfigs) {
+            if (healthCheckConfigs == null) {
+              throw new MissingRequiredPropertyException("GetV3FunctionsFunctionCustomContainerConfig", "healthCheckConfigs");
             }
-            this.healthCheckConfig = healthCheckConfig;
+            this.healthCheckConfigs = healthCheckConfigs;
             return this;
+        }
+        public Builder healthCheckConfigs(GetV3FunctionsFunctionCustomContainerConfigHealthCheckConfig... healthCheckConfigs) {
+            return healthCheckConfigs(List.of(healthCheckConfigs));
         }
         @CustomType.Setter
         public Builder image(String image) {
@@ -263,12 +269,12 @@ public final class GetV3FunctionsFunctionCustomContainerConfig {
         }
         public GetV3FunctionsFunctionCustomContainerConfig build() {
             final var _resultValue = new GetV3FunctionsFunctionCustomContainerConfig();
-            _resultValue.accelerationInfo = accelerationInfo;
+            _resultValue.accelerationInfos = accelerationInfos;
             _resultValue.accelerationType = accelerationType;
             _resultValue.acrInstanceId = acrInstanceId;
             _resultValue.commands = commands;
             _resultValue.entrypoints = entrypoints;
-            _resultValue.healthCheckConfig = healthCheckConfig;
+            _resultValue.healthCheckConfigs = healthCheckConfigs;
             _resultValue.image = image;
             _resultValue.port = port;
             _resultValue.registryConfigs = registryConfigs;

@@ -104,7 +104,7 @@ export class HostGroup extends pulumi.CustomResource {
      */
     declare public readonly comment: pulumi.Output<string | undefined>;
     /**
-     * Host Group ID.
+     * (String) Host Group ID.
      */
     declare public /*out*/ readonly hostGroupId: pulumi.Output<string>;
     /**
@@ -160,7 +160,7 @@ export interface HostGroupState {
      */
     comment?: pulumi.Input<string | undefined>;
     /**
-     * Host Group ID.
+     * (String) Host Group ID.
      */
     hostGroupId?: pulumi.Input<string | undefined>;
     /**

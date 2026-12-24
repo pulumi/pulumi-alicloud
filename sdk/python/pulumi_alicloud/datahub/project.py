@@ -24,7 +24,7 @@ class ProjectArgs:
         """
         The set of arguments for constructing a Project resource.
 
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         :param pulumi.Input[_builtins.str] name: The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         """
         if comment is not None:
@@ -36,7 +36,7 @@ class ProjectArgs:
     @pulumi.getter
     def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comment of the datahub project. It cannot be longer than 255 characters.
+        Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         """
         return pulumi.get(self, "comment")
 
@@ -67,9 +67,9 @@ class _ProjectState:
         """
         Input properties used for looking up and filtering Project resources.
 
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters.
-        :param pulumi.Input[_builtins.str] create_time: Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
-        :param pulumi.Input[_builtins.str] last_modify_time: Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] last_modify_time: (String) Last modify time of the datahub project. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         :param pulumi.Input[_builtins.str] name: The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         """
         if comment is not None:
@@ -85,7 +85,7 @@ class _ProjectState:
     @pulumi.getter
     def comment(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Comment of the datahub project. It cannot be longer than 255 characters.
+        Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         """
         return pulumi.get(self, "comment")
 
@@ -97,7 +97,7 @@ class _ProjectState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+        (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -109,7 +109,7 @@ class _ProjectState:
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        (String) Last modify time of the datahub project. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "last_modify_time")
 
@@ -176,7 +176,7 @@ class Project(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         :param pulumi.Input[_builtins.str] name: The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         """
         ...
@@ -271,9 +271,9 @@ class Project(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters.
-        :param pulumi.Input[_builtins.str] create_time: Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
-        :param pulumi.Input[_builtins.str] last_modify_time: Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] comment: Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
+        :param pulumi.Input[_builtins.str] create_time: (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+        :param pulumi.Input[_builtins.str] last_modify_time: (String) Last modify time of the datahub project. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         :param pulumi.Input[_builtins.str] name: The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -304,7 +304,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter
     def comment(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Comment of the datahub project. It cannot be longer than 255 characters.
+        Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
         """
         return pulumi.get(self, "comment")
 
@@ -312,7 +312,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+        (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "create_time")
 
@@ -320,7 +320,7 @@ class Project(pulumi.CustomResource):
     @pulumi.getter(name="lastModifyTime")
     def last_modify_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        (String) Last modify time of the datahub project. It is the same as `create_time` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         """
         return pulumi.get(self, "last_modify_time")
 

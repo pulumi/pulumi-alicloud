@@ -13,7 +13,7 @@ import (
 
 // This data source provides the ECS instance type families of Alibaba Cloud.
 //
-// > **NOTE:** Available in 1.54.0+
+// > **NOTE:** Available since v1.54.0
 //
 // ## Example Usage
 //
@@ -68,12 +68,13 @@ type GetInstanceTypeFamiliesArgs struct {
 
 // A collection of values returned by getInstanceTypeFamilies.
 type GetInstanceTypeFamiliesResult struct {
+	// A list of instance type families.
 	Families []GetInstanceTypeFamiliesFamily `pulumi:"families"`
-	// The generation of the instance type family.
+	// (String) The generation of the instance type family.
 	Generation *string `pulumi:"generation"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of instance type family IDs.
+	// (List) A list of instance type family IDs.
 	Ids                []string `pulumi:"ids"`
 	InstanceChargeType *string  `pulumi:"instanceChargeType"`
 	OutputFile         *string  `pulumi:"outputFile"`
@@ -119,11 +120,12 @@ func (o GetInstanceTypeFamiliesResultOutput) ToGetInstanceTypeFamiliesResultOutp
 	return o
 }
 
+// A list of instance type families.
 func (o GetInstanceTypeFamiliesResultOutput) Families() GetInstanceTypeFamiliesFamilyArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypeFamiliesResult) []GetInstanceTypeFamiliesFamily { return v.Families }).(GetInstanceTypeFamiliesFamilyArrayOutput)
 }
 
-// The generation of the instance type family.
+// (String) The generation of the instance type family.
 func (o GetInstanceTypeFamiliesResultOutput) Generation() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstanceTypeFamiliesResult) *string { return v.Generation }).(pulumi.StringPtrOutput)
 }
@@ -133,7 +135,7 @@ func (o GetInstanceTypeFamiliesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstanceTypeFamiliesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of instance type family IDs.
+// (List) A list of instance type family IDs.
 func (o GetInstanceTypeFamiliesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstanceTypeFamiliesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }

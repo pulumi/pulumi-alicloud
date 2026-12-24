@@ -13,6 +13,7 @@ import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Export;
 import com.pulumi.core.annotations.ResourceType;
 import com.pulumi.core.internal.Codegen;
+import java.lang.Boolean;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
@@ -88,7 +89,6 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .vswitch(GatewayVswitchArgs.builder()
  *                 .vswitchId(defaultvswitch.id())
- *                 .name(defaultvswitch.vswitchName())
  *                 .build())
  *             .zoneConfig(GatewayZoneConfigArgs.builder()
  *                 .selectOption("Auto")
@@ -147,14 +147,14 @@ public class Service extends com.pulumi.resources.CustomResource {
         return this.addresses;
     }
     /**
-     * Creation timestamp.
+     * (Int) Creation timestamp.
      * 
      */
     @Export(name="createTimestamp", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTimestamp;
 
     /**
-     * @return Creation timestamp.
+     * @return (Int) Creation timestamp.
      * 
      */
     public Output<Integer> createTimestamp() {
@@ -217,14 +217,14 @@ public class Service extends com.pulumi.resources.CustomResource {
         return this.healthCheckConfig;
     }
     /**
-     * Health status.
+     * (String) Health status.
      * 
      */
     @Export(name="healthStatus", refs={String.class}, tree="[0]")
     private Output<String> healthStatus;
 
     /**
-     * @return Health status.
+     * @return (String) Health status.
      * 
      */
     public Output<String> healthStatus() {
@@ -273,28 +273,28 @@ public class Service extends com.pulumi.resources.CustomResource {
         return this.outlierDetectionConfig;
     }
     /**
-     * Outlier endpoints.
+     * (List) Outlier endpoints.
      * 
      */
     @Export(name="outlierEndpoints", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> outlierEndpoints;
 
     /**
-     * @return Outlier endpoints.
+     * @return (List) Outlier endpoints.
      * 
      */
     public Output<List<String>> outlierEndpoints() {
         return this.outlierEndpoints;
     }
     /**
-     * Port information derived by the gateway. Each element contains:
+     * Port information derived by the gateway.
      * 
      */
     @Export(name="ports", refs={List.class,ServicePort.class}, tree="[0,1]")
     private Output<List<ServicePort>> ports;
 
     /**
-     * @return Port information derived by the gateway. Each element contains:
+     * @return Port information derived by the gateway.
      * 
      */
     public Output<List<ServicePort>> ports() {
@@ -347,28 +347,28 @@ public class Service extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * Runtime detail error code.
+     * (String) Runtime detail error code.
      * 
      */
     @Export(name="runtimeDetailErrorCode", refs={String.class}, tree="[0]")
     private Output<String> runtimeDetailErrorCode;
 
     /**
-     * @return Runtime detail error code.
+     * @return (String) Runtime detail error code.
      * 
      */
     public Output<String> runtimeDetailErrorCode() {
         return this.runtimeDetailErrorCode;
     }
     /**
-     * Runtime detail status.
+     * (String) Runtime detail status.
      * 
      */
     @Export(name="runtimeDetailStatus", refs={String.class}, tree="[0]")
     private Output<String> runtimeDetailStatus;
 
     /**
-     * @return Runtime detail status.
+     * @return (String) Runtime detail status.
      * 
      */
     public Output<String> runtimeDetailStatus() {
@@ -409,32 +409,46 @@ public class Service extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceType);
     }
     /**
-     * Unhealthy endpoints.
+     * (List) Unhealthy endpoints.
      * 
      */
     @Export(name="unhealthyEndpoints", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> unhealthyEndpoints;
 
     /**
-     * @return Unhealthy endpoints.
+     * @return (List) Unhealthy endpoints.
      * 
      */
     public Output<List<String>> unhealthyEndpoints() {
         return this.unhealthyEndpoints;
     }
     /**
-     * Update timestamp.
+     * (Int) Update timestamp.
      * 
      */
     @Export(name="updateTimestamp", refs={Integer.class}, tree="[0]")
     private Output<Integer> updateTimestamp;
 
     /**
-     * @return Update timestamp.
+     * @return (Int) Update timestamp.
      * 
      */
     public Output<Integer> updateTimestamp() {
         return this.updateTimestamp;
+    }
+    /**
+     * Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     * 
+     */
+    @Export(name="useSocks5Proxy", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> useSocks5Proxy;
+
+    /**
+     * @return Specifies whether to access the backend service through your VPC. When set to `true`, the service accesses backend services through your VPC; when set to `false`, it uses the shared gateway egress. If omitted when the service is created, the default value depends on the service source type; if the API does not return this value, the provider records `false` and the service keeps the historical egress rule. For an existing service, omitting or removing this argument keeps the current setting; set it explicitly to `true` or `false` to change it.
+     * 
+     */
+    public Output<Boolean> useSocks5Proxy() {
+        return this.useSocks5Proxy;
     }
 
     /**

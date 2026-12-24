@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.88.0+
+ * > **NOTE:** Available since v1.88.0.
  *
  * ## Example Usage
  *
@@ -54,7 +54,7 @@ export interface GetEnterpriseInstancesArgs {
      */
     envType?: string;
     /**
-     * A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `nameRegex`.
      */
     instanceAliasRegex?: string;
     /**
@@ -62,15 +62,15 @@ export interface GetEnterpriseInstancesArgs {
      */
     instanceSource?: string;
     /**
-     * The ID of the database instance.
+     * The type of the database instance.
      */
     instanceType?: string;
     /**
-     * A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `instanceAliasRegex`.
      */
     nameRegex?: string;
     /**
-     * The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+     * The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
      */
     netType?: string;
     /**
@@ -82,7 +82,7 @@ export interface GetEnterpriseInstancesArgs {
      */
     searchKey?: string;
     /**
-     * Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+     * Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
      */
     status?: string;
     /**
@@ -96,7 +96,7 @@ export interface GetEnterpriseInstancesArgs {
  */
 export interface GetEnterpriseInstancesResult {
     /**
-     * The type of the environment to which the database instance belongs..
+     * (String) The type of the environment to which the database instance belongs..
      */
     readonly envType?: string;
     /**
@@ -104,32 +104,32 @@ export interface GetEnterpriseInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of DMS Enterprise IDs (Each of them consists of host:port).
+     * (List) A list of DMS Enterprise IDs (Each of them consists of host:port).
      */
     readonly ids: string[];
     readonly instanceAliasRegex?: string;
     /**
-     * The ID of the database instance.
+     * (String) The ID of the database instance.
      */
     readonly instanceSource?: string;
     /**
-     * The ID of the database instance.
+     * (String) The ID of the database instance.
      */
     readonly instanceType?: string;
     /**
-     * A list of KMS keys. Each element contains the following attributes:
+     * A list of KMS keys.
      */
     readonly instances: outputs.dms.GetEnterpriseInstancesInstance[];
     readonly nameRegex?: string;
     /**
-     * A list of DMS Enterprise names.
+     * (List) A list of DMS Enterprise names.
      */
     readonly names: string[];
     readonly netType?: string;
     readonly outputFile?: string;
     readonly searchKey?: string;
     /**
-     * The status of the database instance.
+     * (String) The status of the database instance.
      */
     readonly status?: string;
     readonly tid?: number;
@@ -137,7 +137,7 @@ export interface GetEnterpriseInstancesResult {
 /**
  * This data source provides a list of DMS Enterprise Instances in an Alibaba Cloud account according to the specified filters.
  *
- * > **NOTE:** Available in 1.88.0+
+ * > **NOTE:** Available since v1.88.0.
  *
  * ## Example Usage
  *
@@ -182,7 +182,7 @@ export interface GetEnterpriseInstancesOutputArgs {
      */
     envType?: pulumi.Input<string | undefined>;
     /**
-     * A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `nameRegex`.
      */
     instanceAliasRegex?: pulumi.Input<string | undefined>;
     /**
@@ -190,15 +190,15 @@ export interface GetEnterpriseInstancesOutputArgs {
      */
     instanceSource?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the database instance.
+     * The type of the database instance.
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * A regex string to filter the results by the DMS Enterprise Instance instance_alias.
+     * A regex string to filter the results by the DMS Enterprise Instance `instanceAlias`. It conflicts with `instanceAliasRegex`.
      */
     nameRegex?: pulumi.Input<string | undefined>;
     /**
-     * The network type of the database instance. Valid values: CLASSIC and VPC. For more information about the valid values, see the description of the RegisterInstance operation.
+     * The network type of the database instance. Valid values: `CLASSIC` and `VPC`. For more information about the valid values, see the description of the RegisterInstance operation.
      */
     netType?: pulumi.Input<string | undefined>;
     /**
@@ -210,7 +210,7 @@ export interface GetEnterpriseInstancesOutputArgs {
      */
     searchKey?: pulumi.Input<string | undefined>;
     /**
-     * Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+     * Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
      */
     status?: pulumi.Input<string | undefined>;
     /**

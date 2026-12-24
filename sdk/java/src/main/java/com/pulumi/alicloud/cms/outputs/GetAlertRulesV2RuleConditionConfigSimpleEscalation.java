@@ -19,12 +19,12 @@ public final class GetAlertRulesV2RuleConditionConfigSimpleEscalation {
      */
     private List<GetAlertRulesV2RuleConditionConfigSimpleEscalationEscalation> escalations;
     /**
-     * @return Metric Name.
+     * @return (String) Metric Name.
      * 
      */
     private String metricName;
     /**
-     * @return Collection Period (Seconds).
+     * @return (Int) Collection Period (Seconds).
      * 
      */
     private Integer period;
@@ -38,14 +38,14 @@ public final class GetAlertRulesV2RuleConditionConfigSimpleEscalation {
         return this.escalations;
     }
     /**
-     * @return Metric Name.
+     * @return (String) Metric Name.
      * 
      */
     public String metricName() {
         return this.metricName;
     }
     /**
-     * @return Collection Period (Seconds).
+     * @return (Int) Collection Period (Seconds).
      * 
      */
     public Integer period() {

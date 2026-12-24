@@ -87,43 +87,43 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<int> CacheSize { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Output("cacheSizePostpaid")]
         public Output<int> CacheSizePostpaid { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of cache size for every `Subscription` clusters in DBInstance.
+        /// (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
         /// </summary>
         [Output("cacheSizePrepaid")]
         public Output<int> CacheSizePrepaid { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Output("clusterCountPostpaid")]
         public Output<int> ClusterCountPostpaid { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of cluster counts for `Subscription` clusters in DBInstance.
+        /// (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
         /// </summary>
         [Output("clusterCountPrepaid")]
         public Output<int> ClusterCountPrepaid { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Output("cpuPostpaid")]
         public Output<int> CpuPostpaid { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        /// (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
         /// </summary>
         [Output("cpuPrepaid")]
         public Output<int> CpuPrepaid { get; private set; } = null!;
 
         /// <summary>
-        /// The class for default cluster in DBInstance. DbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        /// The class for default cluster in DBInstance. `DbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         /// </summary>
         [Output("dbInstanceClass")]
         public Output<string> DbInstanceClass { get; private set; } = null!;
@@ -147,31 +147,31 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<bool?> EnablePublicNetwork { get; private set; } = null!;
 
         /// <summary>
-        /// The engine of DBInstance. Always `Selectdb`.
+        /// (String) The engine of DBInstance. Always `Selectdb`.
         /// </summary>
         [Output("engine")]
         public Output<string> Engine { get; private set; } = null!;
 
         /// <summary>
-        /// The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+        /// The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `UpgradedEngineMinorVersion`.
         /// </summary>
         [Output("engineMinorVersion")]
         public Output<string> EngineMinorVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The time when DBInstance is created.
+        /// (String) The time when DBInstance is created.
         /// </summary>
         [Output("gmtCreated")]
         public Output<string> GmtCreated { get; private set; } = null!;
 
         /// <summary>
-        /// The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        /// (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
         /// </summary>
         [Output("gmtExpired")]
         public Output<string> GmtExpired { get; private set; } = null!;
 
         /// <summary>
-        /// The time when DBInstance is modified.
+        /// (String) The time when DBInstance is modified.
         /// </summary>
         [Output("gmtModified")]
         public Output<string> GmtModified { get; private set; } = null!;
@@ -183,25 +183,25 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<ImmutableArray<Outputs.DbInstanceInstanceNetInfo>> InstanceNetInfos { get; private set; } = null!;
 
         /// <summary>
-        /// The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        /// (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
         /// </summary>
         [Output("lockMode")]
         public Output<string> LockMode { get; private set; } = null!;
 
         /// <summary>
-        /// The reason why the instance is locked.
+        /// (String) The reason why the instance is locked.
         /// </summary>
         [Output("lockReason")]
         public Output<string> LockReason { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Output("memoryPostpaid")]
         public Output<int> MemoryPostpaid { get; private set; } = null!;
 
         /// <summary>
-        /// The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        /// (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
         /// </summary>
         [Output("memoryPrepaid")]
         public Output<int> MemoryPrepaid { get; private set; } = null!;
@@ -213,19 +213,19 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
-        /// It is valid when PaymentType is `Subscription`. Valid values are `Year`, `Month`.
+        /// It is valid when `PaymentType` is `Subscription`. Valid values are `Year`, `Month`.
         /// </summary>
         [Output("period")]
         public Output<string?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The duration that you will buy DBInstance. It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DBInstance. It is valid when `PaymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Output("periodTime")]
         public Output<int?> PeriodTime { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the instance.
+        /// (String) The region ID of the instance.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -237,13 +237,13 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<ImmutableArray<Outputs.DbInstanceSecurityIpList>> SecurityIpLists { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        /// (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The sub domain of DBInstance.
+        /// (String) The sub domain of DBInstance.
         /// </summary>
         [Output("subDomain")]
         public Output<string> SubDomain { get; private set; } = null!;
@@ -257,7 +257,7 @@ namespace Pulumi.AliCloud.SelectDB
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.
+        /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead. This parameter conflicts with `EngineMinorVersion`.
         /// </summary>
         [Output("upgradedEngineMinorVersion")]
         [Obsolete(@"Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.")]
@@ -354,7 +354,7 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<int> CacheSize { get; set; } = null!;
 
         /// <summary>
-        /// The class for default cluster in DBInstance. DbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        /// The class for default cluster in DBInstance. `DbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         /// </summary>
         [Input("dbInstanceClass", required: true)]
         public Input<string> DbInstanceClass { get; set; } = null!;
@@ -384,7 +384,7 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<bool>? EnablePublicNetwork { get; set; }
 
         /// <summary>
-        /// The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+        /// The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `UpgradedEngineMinorVersion`.
         /// </summary>
         [Input("engineMinorVersion")]
         public Input<string>? EngineMinorVersion { get; set; }
@@ -396,13 +396,13 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<string> PaymentType { get; set; } = null!;
 
         /// <summary>
-        /// It is valid when PaymentType is `Subscription`. Valid values are `Year`, `Month`.
+        /// It is valid when `PaymentType` is `Subscription`. Valid values are `Year`, `Month`.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DBInstance. It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DBInstance. It is valid when `PaymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Input("periodTime")]
         public Input<int>? PeriodTime { get; set; }
@@ -422,7 +422,7 @@ namespace Pulumi.AliCloud.SelectDB
         }
 
         /// <summary>
-        /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.
+        /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead. This parameter conflicts with `EngineMinorVersion`.
         /// </summary>
         [Input("upgradedEngineMinorVersion")]
         [Obsolete(@"Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.")]
@@ -477,43 +477,43 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<int>? CacheSize { get; set; }
 
         /// <summary>
-        /// The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of cache size for every `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Input("cacheSizePostpaid")]
         public Input<int>? CacheSizePostpaid { get; set; }
 
         /// <summary>
-        /// The sum of cache size for every `Subscription` clusters in DBInstance.
+        /// (Int) The sum of cache size for every `Subscription` clusters in DBInstance.
         /// </summary>
         [Input("cacheSizePrepaid")]
         public Input<int>? CacheSizePrepaid { get; set; }
 
         /// <summary>
-        /// The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of cluster counts for `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Input("clusterCountPostpaid")]
         public Input<int>? ClusterCountPostpaid { get; set; }
 
         /// <summary>
-        /// The sum of cluster counts for `Subscription` clusters in DBInstance.
+        /// (Int) The sum of cluster counts for `Subscription` clusters in DBInstance.
         /// </summary>
         [Input("clusterCountPrepaid")]
         public Input<int>? ClusterCountPrepaid { get; set; }
 
         /// <summary>
-        /// The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of cpu resource amount for every `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Input("cpuPostpaid")]
         public Input<int>? CpuPostpaid { get; set; }
 
         /// <summary>
-        /// The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
+        /// (Int) The sum of cpu resource amount for every `Subscription` clusters in DBInstance.
         /// </summary>
         [Input("cpuPrepaid")]
         public Input<int>? CpuPrepaid { get; set; }
 
         /// <summary>
-        /// The class for default cluster in DBInstance. DbClusterClass has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
+        /// The class for default cluster in DBInstance. `DbClusterClass` has a range of class from `selectdb.xlarge` to `selectdb.256xlarge`.
         /// </summary>
         [Input("dbInstanceClass")]
         public Input<string>? DbInstanceClass { get; set; }
@@ -543,31 +543,31 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<bool>? EnablePublicNetwork { get; set; }
 
         /// <summary>
-        /// The engine of DBInstance. Always `Selectdb`.
+        /// (String) The engine of DBInstance. Always `Selectdb`.
         /// </summary>
         [Input("engine")]
         public Input<string>? Engine { get; set; }
 
         /// <summary>
-        /// The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`.
+        /// The DBInstance minor version. Valid values: `3.0.12`,`4.0.4`. This parameter conflicts with `UpgradedEngineMinorVersion`.
         /// </summary>
         [Input("engineMinorVersion")]
         public Input<string>? EngineMinorVersion { get; set; }
 
         /// <summary>
-        /// The time when DBInstance is created.
+        /// (String) The time when DBInstance is created.
         /// </summary>
         [Input("gmtCreated")]
         public Input<string>? GmtCreated { get; set; }
 
         /// <summary>
-        /// The time when DBInstance will be expired. Available on `Subscription` DBInstance.
+        /// (String) The time when DBInstance will be expired. Available on `Subscription` DBInstance.
         /// </summary>
         [Input("gmtExpired")]
         public Input<string>? GmtExpired { get; set; }
 
         /// <summary>
-        /// The time when DBInstance is modified.
+        /// (String) The time when DBInstance is modified.
         /// </summary>
         [Input("gmtModified")]
         public Input<string>? GmtModified { get; set; }
@@ -585,25 +585,25 @@ namespace Pulumi.AliCloud.SelectDB
         }
 
         /// <summary>
-        /// The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
+        /// (String) The lock mode of the instance. Set the value to lock, which specifies that the instance is locked when it automatically expires or has an overdue payment.
         /// </summary>
         [Input("lockMode")]
         public Input<string>? LockMode { get; set; }
 
         /// <summary>
-        /// The reason why the instance is locked.
+        /// (String) The reason why the instance is locked.
         /// </summary>
         [Input("lockReason")]
         public Input<string>? LockReason { get; set; }
 
         /// <summary>
-        /// The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
+        /// (Int) The sum of memory resource amount offor every `PayAsYouGo` clusters in DBInstance.
         /// </summary>
         [Input("memoryPostpaid")]
         public Input<int>? MemoryPostpaid { get; set; }
 
         /// <summary>
-        /// The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
+        /// (Int) The sum of memory resource amount offor every `Subscription` clusters in DBInstance.
         /// </summary>
         [Input("memoryPrepaid")]
         public Input<int>? MemoryPrepaid { get; set; }
@@ -615,19 +615,19 @@ namespace Pulumi.AliCloud.SelectDB
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
-        /// It is valid when PaymentType is `Subscription`. Valid values are `Year`, `Month`.
+        /// It is valid when `PaymentType` is `Subscription`. Valid values are `Year`, `Month`.
         /// </summary>
         [Input("period")]
         public Input<string>? Period { get; set; }
 
         /// <summary>
-        /// The duration that you will buy DBInstance. It is valid when PaymentType is `Subscription`. Valid values: [1~9], 12, 24, 36.
+        /// The duration that you will buy DBInstance. It is valid when `PaymentType` is `Subscription`. Valid values: `1~9`, 12, 24, 36.
         /// </summary>
         [Input("periodTime")]
         public Input<int>? PeriodTime { get; set; }
 
         /// <summary>
-        /// The region ID of the instance.
+        /// (String) The region ID of the instance.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -645,13 +645,13 @@ namespace Pulumi.AliCloud.SelectDB
         }
 
         /// <summary>
-        /// The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
+        /// (String) The status of the resource. Valid values: `ACTIVATION`,`STOPPED`,`STARTING`,`RESTART`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The sub domain of DBInstance.
+        /// (String) The sub domain of DBInstance.
         /// </summary>
         [Input("subDomain")]
         public Input<string>? SubDomain { get; set; }
@@ -671,7 +671,7 @@ namespace Pulumi.AliCloud.SelectDB
         }
 
         /// <summary>
-        /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.
+        /// Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead. This parameter conflicts with `EngineMinorVersion`.
         /// </summary>
         [Input("upgradedEngineMinorVersion")]
         [Obsolete(@"Field `UpgradedEngineMinorVersion` has been deprecated from provider version 1.248.0. New field `EngineMinorVersion` instead.")]

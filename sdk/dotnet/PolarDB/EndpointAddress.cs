@@ -93,7 +93,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> ConnectionPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// Connection cluster or endpoint string.
+        /// (String) Connection cluster or endpoint string.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -111,19 +111,19 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<string> DbEndpointId { get; private set; } = null!;
 
         /// <summary>
-        /// The ip address of connection string.
+        /// (String) The ip address of connection string.
         /// </summary>
         [Output("ipAddress")]
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+        /// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
         /// </summary>
         [Output("netType")]
         public Output<string?> NetType { get; private set; } = null!;
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
@@ -193,13 +193,13 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string> DbEndpointId { get; set; } = null!;
 
         /// <summary>
-        /// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+        /// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }
@@ -219,7 +219,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? ConnectionPrefix { get; set; }
 
         /// <summary>
-        /// Connection cluster or endpoint string.
+        /// (String) Connection cluster or endpoint string.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -237,19 +237,19 @@ namespace Pulumi.AliCloud.PolarDB
         public Input<string>? DbEndpointId { get; set; }
 
         /// <summary>
-        /// The ip address of connection string.
+        /// (String) The ip address of connection string.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`.
+        /// Internet connection net type. Valid value: `Public`. Default to `Public`. Currently supported only `Public`. Valid values: `Public`.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }
 
         /// <summary>
-        /// Port of the specified endpoint. Valid values: 3000 to 5999.
+        /// Port of the specified endpoint. Valid values: `3000` to `5999`.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }

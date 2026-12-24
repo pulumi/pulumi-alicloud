@@ -47,14 +47,16 @@ public final class ProductArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of the product
+     * The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      * 
      */
     @Import(name="productType", required=true)
     private Output<String> productType;
 
     /**
-     * @return The type of the product
+     * @return The type of the product. Supported values:
+     * - `Ros`: Resource Orchestration Service (ROS).
      * 
      */
     public Output<String> productType() {
@@ -146,7 +148,8 @@ public final class ProductArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productType The type of the product
+         * @param productType The type of the product. Supported values:
+         * - `Ros`: Resource Orchestration Service (ROS).
          * 
          * @return builder
          * 
@@ -157,7 +160,8 @@ public final class ProductArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param productType The type of the product
+         * @param productType The type of the product. Supported values:
+         * - `Ros`: Resource Orchestration Service (ROS).
          * 
          * @return builder
          * 

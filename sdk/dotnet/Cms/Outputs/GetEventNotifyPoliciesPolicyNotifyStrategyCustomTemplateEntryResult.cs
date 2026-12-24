@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms.Outputs
     public sealed class GetEventNotifyPoliciesPolicyNotifyStrategyCustomTemplateEntryResult
     {
         /// <summary>
-        /// The UUID of the template.
+        /// (String) The UUID of the template.
         /// </summary>
         public readonly string TemplateUuid;
 

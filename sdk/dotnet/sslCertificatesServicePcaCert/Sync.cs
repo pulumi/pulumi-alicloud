@@ -32,7 +32,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
     /// 
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
-    ///     var root = new AliCloud.SslCertificatesService.PcaCertificate("root", new()
+    ///     var root = new AliCloud.SslCertificatesServicePcaCertificate.SslCertificatesServicePcaCertificate("root", new()
     ///     {
     ///         Organization = "a",
     ///         Years = 1,
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.sslCertificatesServicePcaCert
     ///         CommonName = "cbc.certqa.cn",
     ///     });
     /// 
-    ///     var sub = new AliCloud.SslCertificatesService.PcaCertificate("sub", new()
+    ///     var sub = new AliCloud.SslCertificatesServicePcaCertificate.SslCertificatesServicePcaCertificate("sub", new()
     ///     {
     ///         ParentIdentifier = root.Id,
     ///         Organization = "a",

@@ -42,6 +42,7 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.vpc.SwitchArgs;
  * import com.pulumi.alicloud.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster;
  * import com.pulumi.alicloud.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbClusterArgs;
+ * import com.pulumi.alicloud.clickhouseenterprisedbcluster.inputs.ClickHouseEnterpriseDbClusterMultiZoneArgs;
  * import com.pulumi.alicloud.clickhouseenterprisedbcluster.Account;
  * import com.pulumi.alicloud.clickhouseenterprisedbcluster.AccountArgs;
  * import com.pulumi.alicloud.clickhouseenterprisedbcluster.inputs.AccountDmlAuthSettingArgs;
@@ -62,8 +63,12 @@ import javax.annotation.Nullable;
  *         final var name = config.get("name").orElse("terraform-example");
  *         final var regionId = config.get("regionId").orElse("cn-beijing");
  *         final var vswIpRangeI = config.get("vswIpRangeI").orElse("172.16.1.0/24");
+ *         final var vswIpRangeL = config.get("vswIpRangeL").orElse("172.16.2.0/24");
+ *         final var vswIpRangeK = config.get("vswIpRangeK").orElse("172.16.3.0/24");
  *         final var vpcIpRange = config.get("vpcIpRange").orElse("172.16.0.0/12");
  *         final var zoneIdI = config.get("zoneIdI").orElse("cn-beijing-i");
+ *         final var zoneIdL = config.get("zoneIdL").orElse("cn-beijing-l");
+ *         final var zoneIdK = config.get("zoneIdK").orElse("cn-beijing-k");
  *         var defaultktKLuM = new Network("defaultktKLuM", NetworkArgs.builder()
  *             .cidrBlock(vpcIpRange)
  *             .build());
@@ -74,12 +79,37 @@ import javax.annotation.Nullable;
  *             .cidrBlock(vswIpRangeI)
  *             .build());
  * 
+ *         var defaultylyLu8 = new Switch("defaultylyLu8", SwitchArgs.builder()
+ *             .vpcId(defaultktKLuM.id())
+ *             .zoneId(zoneIdL)
+ *             .cidrBlock(vswIpRangeL)
+ *             .build());
+ * 
+ *         var defaultRNbPh8 = new Switch("defaultRNbPh8", SwitchArgs.builder()
+ *             .vpcId(defaultktKLuM.id())
+ *             .zoneId(zoneIdK)
+ *             .cidrBlock(vswIpRangeK)
+ *             .build());
+ * 
  *         var defaultWrovOd = new ClickHouseEnterpriseDbCluster("defaultWrovOd", ClickHouseEnterpriseDbClusterArgs.builder()
  *             .zoneId(zoneIdI)
  *             .vpcId(defaultktKLuM.id())
  *             .scaleMin("8")
  *             .scaleMax("16")
  *             .vswitchId(defaultTQWN3k.id())
+ *             .multiZones(            
+ *                 ClickHouseEnterpriseDbClusterMultiZoneArgs.builder()
+ *                     .zoneId(zoneIdI)
+ *                     .vswitchIds(defaultTQWN3k.id())
+ *                     .build(),
+ *                 ClickHouseEnterpriseDbClusterMultiZoneArgs.builder()
+ *                     .zoneId(zoneIdL)
+ *                     .vswitchIds(defaultylyLu8.id())
+ *                     .build(),
+ *                 ClickHouseEnterpriseDbClusterMultiZoneArgs.builder()
+ *                     .zoneId(zoneIdK)
+ *                     .vswitchIds(defaultRNbPh8.id())
+ *                     .build())
  *             .build());
  * 
  *         var default_ = new Account("default", AccountArgs.builder()
@@ -133,6 +163,8 @@ public class Account extends com.pulumi.resources.CustomResource {
      * - `NormalAccount`: Normal account number.
      * - `SuperAccount`: The privileged account.
      * 
+     * &gt; **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `alicloud.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletionPolicy = &#34;ABANDON&#34;`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
+     * 
      */
     @Export(name="accountType", refs={String.class}, tree="[0]")
     private Output<String> accountType;
@@ -141,6 +173,8 @@ public class Account extends com.pulumi.resources.CustomResource {
      * @return The type of the database account. Valid values:
      * - `NormalAccount`: Normal account number.
      * - `SuperAccount`: The privileged account.
+     * 
+     * &gt; **NOTE:** A `SuperAccount` cannot be deleted on its own: the cloud side only removes it together with its cluster. While the cluster is retained, removing the account resource from the configuration fails the apply with the original cloud rejection, and the account is kept in the Terraform state, which matches the cloud side where it still exists. To remove the account, release the cluster first: destroy the `alicloud.clickhouseenterprisedbcluster.ClickHouseEnterpriseDbCluster` resource or release the cluster out of band, then refresh the state. Once the cluster is released, the account is removed on the cloud side and the account resource is removed from the state automatically on the next refresh. A whole-stack `terraform destroy` fails for the same reason: the account is destroyed before the cluster (reverse creation order, so the cluster necessarily still exists at that point) and its rejected delete stops the apply before the cluster is destroyed. A `NormalAccount` delete is not affected. To let a single-run whole-stack `terraform destroy` succeed, opt the account out of the account delete with `deletionPolicy = &#34;ABANDON&#34;`: the account delete then returns success before the account delete request is built and the destroy continues with the cluster release, which collects the account on the cloud side together with the released cluster.
      * 
      */
     public Output<String> accountType() {
@@ -159,6 +193,32 @@ public class Account extends com.pulumi.resources.CustomResource {
      */
     public Output<String> dbInstanceId() {
         return this.dbInstanceId;
+    }
+    /**
+     * The provider-local opt-out of the account delete. Valid values:
+     * - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `accountType` note above.
+     * - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+     * 
+     * The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+     * 
+     * &gt; **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
+     * 
+     */
+    @Export(name="deletionPolicy", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> deletionPolicy;
+
+    /**
+     * @return The provider-local opt-out of the account delete. Valid values:
+     * - `DELETE`: (Default) The account is deleted through the account delete API when the resource is destroyed. A `SuperAccount` delete is still rejected while its cluster is retained, see the `accountType` note above.
+     * - `ABANDON`: The account is not deleted: destroying the resource returns success before the account delete request is built, so the account is removed from the Terraform state while the cloud account keeps existing.
+     * 
+     * The policy is provider-local: it is never sent to the cloud side, and changing it on an existing account only updates the state in place, without any account mutation API. Apply `ABANDON` once to an existing account (or declare it at creation) and a later removal of the resource block, or a whole-stack `terraform destroy`, skips the account delete. A state written before this field existed carries no value and is treated as `DELETE`; the first refresh and an import fill the default into the state, keeping the post-import plan clean.
+     * 
+     * &gt; **NOTE:** With `ABANDON` applied, both of the following leave the privileged account live on the cloud side and no longer tracked by Terraform: removing only the account resource from the configuration, and a cluster release that subsequently fails. In both cases the account stays on the cloud side until its cluster is actually released, which collects it together with the cluster, and re-adding the resource block with the same account name fails while the account still exists.
+     * 
+     */
+    public Output<Optional<String>> deletionPolicy() {
+        return Codegen.optional(this.deletionPolicy);
     }
     /**
      * Note information.
@@ -189,7 +249,7 @@ public class Account extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dmlAuthSetting);
     }
     /**
-     * Database account password. Set the following rules.
+     * Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
      * - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
      * - Oh-! {@literal @}#$%^&amp; *()_+-= is a special character.
      * - Length is 8~32 characters.
@@ -199,7 +259,7 @@ public class Account extends com.pulumi.resources.CustomResource {
     private Output<String> password;
 
     /**
-     * @return Database account password. Set the following rules.
+     * @return Database account password. This parameter is not returned by the API and must be manually configured after import. Set the following rules.
      * - Consists of at least three of uppercase letters, lowercase letters, numbers, and special characters.
      * - Oh-! {@literal @}#$%^&amp; *()_+-= is a special character.
      * - Length is 8~32 characters.

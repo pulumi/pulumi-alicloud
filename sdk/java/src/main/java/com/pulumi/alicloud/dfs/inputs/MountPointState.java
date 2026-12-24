@@ -46,14 +46,14 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the Mount point resource.
+     * (String) The creation time of the Mount point resource.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the Mount point resource.
+     * @return (String) The creation time of the Mount point resource.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -91,14 +91,14 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+     * (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
      * 
      */
     @Import(name="mountPointId")
     private @Nullable Output<String> mountPointId;
 
     /**
-     * @return The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+     * @return (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
      * 
      */
     public Optional<Output<String>> mountPointId() {
@@ -121,14 +121,14 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.242.0) The region ID of the Mount Point.
+     * (String, Available since v1.242.0) The region ID of the Mount Point.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return (Available since v1.242.0) The region ID of the Mount Point.
+     * @return (String, Available since v1.242.0) The region ID of the Mount Point.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -257,7 +257,7 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the Mount point resource.
+         * @param createTime (String) The creation time of the Mount point resource.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the Mount point resource.
+         * @param createTime (String) The creation time of the Mount point resource.
          * 
          * @return builder
          * 
@@ -320,7 +320,7 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mountPointId The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+         * @param mountPointId (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param mountPointId The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
+         * @param mountPointId (String) The unique identifier of the Mount point, which is used to retrieve the specified mount point resources.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.242.0) The region ID of the Mount Point.
+         * @param regionId (String, Available since v1.242.0) The region ID of the Mount Point.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class MountPointState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param regionId (Available since v1.242.0) The region ID of the Mount Point.
+         * @param regionId (String, Available since v1.242.0) The region ID of the Mount Point.
          * 
          * @return builder
          * 

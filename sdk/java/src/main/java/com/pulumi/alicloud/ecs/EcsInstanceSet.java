@@ -159,14 +159,18 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoReleaseTime);
     }
     /**
-     * Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * Whether to enable auto-renewal for the instance.
+     * 
+     * &gt; **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     @Export(name="autoRenew", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> autoRenew;
 
     /**
-     * @return Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * @return Whether to enable auto-renewal for the instance.
+     * 
+     * &gt; **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     public Output<Optional<Boolean>> autoRenew() {
@@ -176,7 +180,8 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
      * Auto renewal period of an instance, in the unit of month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     @Export(name="autoRenewPeriod", refs={Integer.class}, tree="[0]")
@@ -186,7 +191,8 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
      * @return Auto renewal period of an instance, in the unit of month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     public Output<Optional<Integer>> autoRenewPeriod() {
@@ -347,42 +353,42 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.instanceChargeType);
     }
     /**
-     * A list of ECS Instance ID.
+     * (List) A list of ECS Instance ID.
      * 
      */
     @Export(name="instanceIds", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> instanceIds;
 
     /**
-     * @return A list of ECS Instance ID.
+     * @return (List) A list of ECS Instance ID.
      * 
      */
     public Output<List<String>> instanceIds() {
         return this.instanceIds;
     }
     /**
-     * The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+     * The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with `http://` or `https://`.
      * 
      */
     @Export(name="instanceName", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> instanceName;
 
     /**
-     * @return The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+     * @return The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as &#34;-&#34;,&#34;.&#34;,&#34;_&#34;, and must not begin with a hyphen, and must not begin with `http://` or `https://`.
      * 
      */
     public Output<Optional<String>> instanceName() {
         return Codegen.optional(this.instanceName);
     }
     /**
-     * The type of instance to start.
+     * The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return The type of instance to start.
+     * @return The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
      * 
      */
     public Output<String> instanceType() {
@@ -518,7 +524,8 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
      * The duration that you will buy the resource, in month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     @Export(name="period", refs={Integer.class}, tree="[0]")
@@ -528,21 +535,26 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
      * @return The duration that you will buy the resource, in month. Valid values:
      * - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
      * - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-     *   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * 
+     * &gt; **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     public Output<Optional<Integer>> period() {
         return Codegen.optional(this.period);
     }
     /**
-     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+     * 
+     * &gt; **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     @Export(name="periodUnit", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> periodUnit;
 
     /**
-     * @return The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+     * @return The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+     * 
+     * &gt; **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
      * 
      */
     public Output<Optional<String>> periodUnit() {
@@ -609,14 +621,18 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
         return this.securityGroupIds;
     }
     /**
-     * The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+     * The hourly price threshold of a instance. Three decimals is allowed at most.
+     * 
+     * &gt; **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
      * 
      */
     @Export(name="spotPriceLimit", refs={Double.class}, tree="[0]")
     private Output<Double> spotPriceLimit;
 
     /**
-     * @return The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+     * @return The hourly price threshold of a instance. Three decimals is allowed at most.
+     * 
+     * &gt; **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
      * 
      */
     public Output<Double> spotPriceLimit() {
@@ -627,7 +643,8 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
      * - `NoSpot`: A regular Pay-As-You-Go instance.
      * - `SpotWithPriceLimit`: A price threshold for a spot instance.
      * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-     *   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+     * 
+     * &gt; **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
      * 
      */
     @Export(name="spotStrategy", refs={String.class}, tree="[0]")
@@ -638,7 +655,8 @@ public class EcsInstanceSet extends com.pulumi.resources.CustomResource {
      * - `NoSpot`: A regular Pay-As-You-Go instance.
      * - `SpotWithPriceLimit`: A price threshold for a spot instance.
      * - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-     *   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+     * 
+     * &gt; **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
      * 
      */
     public Output<String> spotStrategy() {

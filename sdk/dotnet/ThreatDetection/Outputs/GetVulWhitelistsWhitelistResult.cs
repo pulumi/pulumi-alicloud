@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetVulWhitelistsWhitelistResult
     {
         /// <summary>
-        /// The ID of the Vul Whitelist.
+        /// (String) The ID of the Vul Whitelist.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Reason for adding whitelist.
+        /// (String) Reason for adding whitelist.
         /// </summary>
         public readonly string Reason;
         /// <summary>
-        /// Set the effective range of the whitelist.
+        /// (String) Set the effective range of the whitelist.
         /// </summary>
         public readonly string TargetInfo;
         /// <summary>
-        /// The ID of the Vul Whitelist.
+        /// (String) The ID of the Vul Whitelist.
         /// </summary>
         public readonly string VulWhitelistId;
         /// <summary>
-        /// Information about the vulnerability to be added to the whitelist.
+        /// (String) Information about the vulnerability to be added to the whitelist.
         /// </summary>
         public readonly string Whitelist;
 

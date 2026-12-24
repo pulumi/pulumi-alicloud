@@ -84,7 +84,7 @@ class _GlobalSecurityIpGroupState:
         :param pulumi.Input[_builtins.str] global_ip_list: The IP address in the whitelist template.
                
                > **NOTE:**   Multiple IP addresses are separated by commas (,). You can create up to 1,000 IP addresses or CIDR blocks for all IP whitelists.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the IP whitelist template.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the IP whitelist template.
         """
         if global_ip_group_name is not None:
             pulumi.set(__self__, "global_ip_group_name", global_ip_group_name)
@@ -127,7 +127,7 @@ class _GlobalSecurityIpGroupState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the IP whitelist template.
+        (String) The region ID of the IP whitelist template.
         """
         return pulumi.get(self, "region_id")
 
@@ -297,7 +297,7 @@ class GlobalSecurityIpGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] global_ip_list: The IP address in the whitelist template.
                
                > **NOTE:**   Multiple IP addresses are separated by commas (,). You can create up to 1,000 IP addresses or CIDR blocks for all IP whitelists.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the IP whitelist template.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the IP whitelist template.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -346,7 +346,7 @@ class GlobalSecurityIpGroup(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the IP whitelist template.
+        (String) The region ID of the IP whitelist template.
         """
         return pulumi.get(self, "region_id")
 

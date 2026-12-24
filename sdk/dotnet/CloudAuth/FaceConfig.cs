@@ -12,11 +12,11 @@ namespace Pulumi.AliCloud.CloudAuth
     /// <summary>
     /// Provides a Cloudauth Face Config resource.
     /// 
-    /// For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://help.aliyun.com/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
+    /// For information about Cloudauth Face Config and how to use it, see [What is Face Config](https://www.alibabacloud.com/help/zh/id-verification/cloudauth/product-overview/end-of-integration-announcement-on-id-verification).
     /// 
     /// &gt; **NOTE:** Available since v1.137.0.
     /// 
-    /// &gt; **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://help.aliyun.com/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
+    /// &gt; **NOTE:** In order to provide you with more perfect product capabilities, the real person certification service has stopped access, it is recommended that you use the upgraded version of the [real person certification financial real person certification service](https://www.alibabacloud.com/help/zh/id-verification/product-overview/what-is-id-verification-for-financial-services). Users that have access to real person authentication are not affected.
     /// 
     /// ## Example Usage
     /// 
@@ -83,13 +83,15 @@ namespace Pulumi.AliCloud.CloudAuth
         public Output<string> BizName { get; private set; } = null!;
 
         /// <summary>
-        /// Scene type. **NOTE:** The BizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        /// Scene type.
+        /// 
+        /// &gt; **NOTE:** The BizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         /// </summary>
         [Output("bizType")]
         public Output<string> BizType { get; private set; } = null!;
 
         /// <summary>
-        /// Last Modified Date.
+        /// (String) Last Modified Date.
         /// </summary>
         [Output("gmtModified")]
         public Output<string> GmtModified { get; private set; } = null!;
@@ -147,7 +149,9 @@ namespace Pulumi.AliCloud.CloudAuth
         public Input<string> BizName { get; set; } = null!;
 
         /// <summary>
-        /// Scene type. **NOTE:** The BizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        /// Scene type.
+        /// 
+        /// &gt; **NOTE:** The BizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         /// </summary>
         [Input("bizType", required: true)]
         public Input<string> BizType { get; set; } = null!;
@@ -167,13 +171,15 @@ namespace Pulumi.AliCloud.CloudAuth
         public Input<string>? BizName { get; set; }
 
         /// <summary>
-        /// Scene type. **NOTE:** The BizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
+        /// Scene type.
+        /// 
+        /// &gt; **NOTE:** The BizType cannot exceed 32 characters and can only use English letters, numbers and dashes (-).
         /// </summary>
         [Input("bizType")]
         public Input<string>? BizType { get; set; }
 
         /// <summary>
-        /// Last Modified Date.
+        /// (String) Last Modified Date.
         /// </summary>
         [Input("gmtModified")]
         public Input<string>? GmtModified { get; set; }

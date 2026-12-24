@@ -11,20 +11,28 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceClassesClass {
     /**
-     * @return KVStore available instance class.
+     * @return (String) KVStore available instance class.
      * 
      */
     private String instanceClass;
+    /**
+     * @return (String) The price of the instance class.
+     * 
+     */
     private String price;
 
     private GetInstanceClassesClass() {}
     /**
-     * @return KVStore available instance class.
+     * @return (String) KVStore available instance class.
      * 
      */
     public String instanceClass() {
         return this.instanceClass;
     }
+    /**
+     * @return (String) The price of the instance class.
+     * 
+     */
     public String price() {
         return this.price;
     }

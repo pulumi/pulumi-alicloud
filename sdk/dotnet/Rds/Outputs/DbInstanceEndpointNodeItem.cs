@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Rds.Outputs
         /// </summary>
         public readonly string NodeId;
         /// <summary>
-        /// The weight of the node. Read requests are distributed based on the weight.Valid values: 0 to 100.
+        /// The weight of the node. Read requests are distributed based on the weight.Valid values: `0` to `100`.
         /// </summary>
         public readonly int Weight;
 

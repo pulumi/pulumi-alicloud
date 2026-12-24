@@ -59,14 +59,14 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -134,14 +134,14 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Target Schema
+     * Target schema name, for example `public`.
      * 
      */
     @Import(name="destSchema")
     private @Nullable Output<String> destSchema;
 
     /**
-     * @return Target Schema
+     * @return Target schema name, for example `public`.
      * 
      */
     public Optional<Output<String>> destSchema() {
@@ -239,14 +239,14 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The job ID.
+     * (String) The job ID.
      * 
      */
     @Import(name="jobId")
     private @Nullable Output<String> jobId;
 
     /**
-     * @return The job ID.
+     * @return (String) The job ID.
      * 
      */
     public Optional<Output<String>> jobId() {
@@ -286,9 +286,9 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
     /**
      * The configuration mode. Valid values:
      * 
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      * 
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      * 
      */
     @Import(name="mode")
@@ -297,9 +297,9 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The configuration mode. Valid values:
      * 
-     * 1.  basic: In basic mode, you must configure the configuration parameters.
+     * 1. basic: In basic mode, you must configure the configuration parameters.
      * 
-     * 2.  professional: In professional mode, you can submit a YAML configuration file.
+     * 2. professional: In professional mode, you can submit a YAML configuration file.
      * 
      */
     public Optional<Output<String>> mode() {
@@ -337,14 +337,14 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Service status, value:
+     * (String) Service status, value:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Service status, value:
+     * @return (String) Service status, value:
      * 
      */
     public Optional<Output<String>> status() {
@@ -357,7 +357,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
      * - true
      * - false
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     @Import(name="tryRun")
@@ -369,7 +369,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
      * - true
      * - false
      * 
-     * Default value: false.
+     * Default value: `false`.
      * 
      */
     public Optional<Output<Boolean>> tryRun() {
@@ -518,7 +518,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -529,7 +529,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the resource
+         * @param createTime (String) The creation time of the resource
          * 
          * @return builder
          * 
@@ -633,7 +633,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destSchema Target Schema
+         * @param destSchema Target schema name, for example `public`.
          * 
          * @return builder
          * 
@@ -644,7 +644,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param destSchema Target Schema
+         * @param destSchema Target schema name, for example `public`.
          * 
          * @return builder
          * 
@@ -780,7 +780,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobId The job ID.
+         * @param jobId (String) The job ID.
          * 
          * @return builder
          * 
@@ -791,7 +791,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param jobId The job ID.
+         * @param jobId (String) The job ID.
          * 
          * @return builder
          * 
@@ -855,9 +855,9 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param mode The configuration mode. Valid values:
          * 
-         * 1.  basic: In basic mode, you must configure the configuration parameters.
+         * 1. basic: In basic mode, you must configure the configuration parameters.
          * 
-         * 2.  professional: In professional mode, you can submit a YAML configuration file.
+         * 2. professional: In professional mode, you can submit a YAML configuration file.
          * 
          * @return builder
          * 
@@ -870,9 +870,9 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         /**
          * @param mode The configuration mode. Valid values:
          * 
-         * 1.  basic: In basic mode, you must configure the configuration parameters.
+         * 1. basic: In basic mode, you must configure the configuration parameters.
          * 
-         * 2.  professional: In professional mode, you can submit a YAML configuration file.
+         * 2. professional: In professional mode, you can submit a YAML configuration file.
          * 
          * @return builder
          * 
@@ -934,7 +934,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Service status, value:
+         * @param status (String) Service status, value:
          * 
          * @return builder
          * 
@@ -945,7 +945,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Service status, value:
+         * @param status (String) Service status, value:
          * 
          * @return builder
          * 
@@ -960,7 +960,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
          * - true
          * - false
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 
@@ -976,7 +976,7 @@ public final class StreamingJobState extends com.pulumi.resources.ResourceArgs {
          * - true
          * - false
          * 
-         * Default value: false.
+         * Default value: `false`.
          * 
          * @return builder
          * 

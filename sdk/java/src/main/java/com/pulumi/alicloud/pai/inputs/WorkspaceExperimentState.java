@@ -3,9 +3,11 @@
 
 package com.pulumi.alicloud.pai.inputs;
 
+import com.pulumi.alicloud.pai.inputs.WorkspaceExperimentLabelArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -16,14 +18,14 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
     public static final WorkspaceExperimentState Empty = new WorkspaceExperimentState();
 
     /**
-     * Experimental Visibility
+     * Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
      * 
      */
     @Import(name="accessibility")
     private @Nullable Output<String> accessibility;
 
     /**
-     * @return Experimental Visibility
+     * @return Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
      * 
      */
     public Optional<Output<String>> accessibility() {
@@ -46,14 +48,14 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
     }
 
     /**
-     * GmtCreateTime is time when this entity is created.
+     * (String) GmtCreateTime is time when this entity is created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return GmtCreateTime is time when this entity is created.
+     * @return (String) GmtCreateTime is time when this entity is created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -73,6 +75,21 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
      */
     public Optional<Output<String>> experimentName() {
         return Optional.ofNullable(this.experimentName);
+    }
+
+    /**
+     * Labels are tags of the experiment. See `labels` below.
+     * 
+     */
+    @Import(name="labels")
+    private @Nullable Output<List<WorkspaceExperimentLabelArgs>> labels;
+
+    /**
+     * @return Labels are tags of the experiment. See `labels` below.
+     * 
+     */
+    public Optional<Output<List<WorkspaceExperimentLabelArgs>>> labels() {
+        return Optional.ofNullable(this.labels);
     }
 
     /**
@@ -97,6 +114,7 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
         this.artifactUri = $.artifactUri;
         this.createTime = $.createTime;
         this.experimentName = $.experimentName;
+        this.labels = $.labels;
         this.workspaceId = $.workspaceId;
     }
 
@@ -119,7 +137,7 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param accessibility Experimental Visibility
+         * @param accessibility Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
          * 
          * @return builder
          * 
@@ -130,7 +148,7 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param accessibility Experimental Visibility
+         * @param accessibility Experimental Visibility. Valid values: `PRIVATE`, `PUBLIC`.
          * 
          * @return builder
          * 
@@ -161,7 +179,7 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime GmtCreateTime is time when this entity is created.
+         * @param createTime (String) GmtCreateTime is time when this entity is created.
          * 
          * @return builder
          * 
@@ -172,7 +190,7 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
         }
 
         /**
-         * @param createTime GmtCreateTime is time when this entity is created.
+         * @param createTime (String) GmtCreateTime is time when this entity is created.
          * 
          * @return builder
          * 
@@ -200,6 +218,37 @@ public final class WorkspaceExperimentState extends com.pulumi.resources.Resourc
          */
         public Builder experimentName(String experimentName) {
             return experimentName(Output.of(experimentName));
+        }
+
+        /**
+         * @param labels Labels are tags of the experiment. See `labels` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder labels(@Nullable Output<List<WorkspaceExperimentLabelArgs>> labels) {
+            $.labels = labels;
+            return this;
+        }
+
+        /**
+         * @param labels Labels are tags of the experiment. See `labels` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder labels(List<WorkspaceExperimentLabelArgs> labels) {
+            return labels(Output.of(labels));
+        }
+
+        /**
+         * @param labels Labels are tags of the experiment. See `labels` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder labels(WorkspaceExperimentLabelArgs... labels) {
+            return labels(List.of(labels));
         }
 
         /**

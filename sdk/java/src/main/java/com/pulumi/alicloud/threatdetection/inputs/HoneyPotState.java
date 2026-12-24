@@ -17,14 +17,14 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
     public static final HoneyPotState Empty = new HoneyPotState();
 
     /**
-     * Honeypot ID.
+     * (String) Honeypot ID.
      * 
      */
     @Import(name="honeypotId")
     private @Nullable Output<String> honeypotId;
 
     /**
-     * @return Honeypot ID.
+     * @return (String) Honeypot ID.
      * 
      */
     public Optional<Output<String>> honeypotId() {
@@ -92,14 +92,14 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The custom parameter ID of honeypot.
+     * (String) The custom parameter ID of honeypot.
      * 
      */
     @Import(name="presetId")
     private @Nullable Output<String> presetId;
 
     /**
-     * @return The custom parameter ID of honeypot.
+     * @return (String) The custom parameter ID of honeypot.
      * 
      */
     public Optional<Output<String>> presetId() {
@@ -107,14 +107,14 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Honeypot status.
+     * (List) Honeypot status.
      * 
      */
     @Import(name="states")
     private @Nullable Output<List<String>> states;
 
     /**
-     * @return Honeypot status.
+     * @return (List) Honeypot status.
      * 
      */
     public Optional<Output<List<String>>> states() {
@@ -122,14 +122,14 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -168,7 +168,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param honeypotId Honeypot ID.
+         * @param honeypotId (String) Honeypot ID.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param honeypotId Honeypot ID.
+         * @param honeypotId (String) Honeypot ID.
          * 
          * @return builder
          * 
@@ -273,7 +273,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param presetId The custom parameter ID of honeypot.
+         * @param presetId (String) The custom parameter ID of honeypot.
          * 
          * @return builder
          * 
@@ -284,7 +284,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param presetId The custom parameter ID of honeypot.
+         * @param presetId (String) The custom parameter ID of honeypot.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param states Honeypot status.
+         * @param states (List) Honeypot status.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param states Honeypot status.
+         * @param states (List) Honeypot status.
          * 
          * @return builder
          * 
@@ -315,7 +315,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param states Honeypot status.
+         * @param states (List) Honeypot status.
          * 
          * @return builder
          * 
@@ -325,7 +325,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -336,7 +336,7 @@ public final class HoneyPotState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

@@ -77,14 +77,14 @@ public final class BasicIpSetState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the Basic Ip Set instance.
+     * (String) The status of the Basic Ip Set instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Basic Ip Set instance.
+     * @return (String) The status of the Basic Ip Set instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -204,7 +204,7 @@ public final class BasicIpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Basic Ip Set instance.
+         * @param status (String) The status of the Basic Ip Set instance.
          * 
          * @return builder
          * 
@@ -215,7 +215,7 @@ public final class BasicIpSetState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the Basic Ip Set instance.
+         * @param status (String) The status of the Basic Ip Set instance.
          * 
          * @return builder
          * 

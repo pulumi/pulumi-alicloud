@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly bool? AutoPayOrder;
         /// <summary>
-        /// Auto renew for prepaid, ’true’ or ‘false’ . Default value: false.
+        /// Auto renew for prepaid, ’true’ or ‘false’ . Default value: `False`.
         /// </summary>
         public readonly bool? AutoRenew;
         /// <summary>
@@ -26,7 +26,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly int? AutoRenewDuration;
         /// <summary>
-        /// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        /// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         /// </summary>
         public readonly string? AutoRenewDurationUnit;
         /// <summary>
@@ -34,7 +34,7 @@ namespace Pulumi.AliCloud.Emrv2.Outputs
         /// </summary>
         public readonly int PaymentDuration;
         /// <summary>
-        /// If paymentType is Subscription, this should be specified. Supported value: Month or Year.
+        /// If paymentType is Subscription, this should be specified. Supported value: Month or Year. Valid values: `Month`, `Year`.
         /// </summary>
         public readonly string PaymentDurationUnit;
 

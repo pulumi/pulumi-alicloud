@@ -37,10 +37,10 @@ namespace Pulumi.AliCloud.CS
     /// &gt; **NOTE:** From version 1.120.0, Support for cluster migration from Standard cluster to professional.
     /// 
     /// &gt; **NOTE:** From version 1.177.0, `Runtime`,`EnableSsh`,`RdsInstances`,`ExcludeAutoscalerNodes`,`WorkerNumber`,`WorkerInstanceTypes`,`Password`,`KeyName`,`KmsEncryptedPassword`,`KmsEncryptionContext`,`WorkerInstanceChargeType`,`WorkerPeriod`,`WorkerPeriodUnit`,`WorkerAutoRenew`,`WorkerAutoRenewPeriod`,`WorkerDiskCategory`,`WorkerDiskSize`,`WorkerDataDisks`,`NodeNameMode`,`NodePortRange`,`OsType`,`Platform`,`ImageId`,`CpuPolicy`,`UserData`,`Taints`,`WorkerDiskPerformanceLevel`,`WorkerDiskSnapshotPolicyId`,`InstallCloudMonitor` are deprecated.
-    /// We Suggest you using resource **`alicloud.cs.NodePool`** to manage your cluster worker nodes.
+    /// We Suggest you using resource `alicloud.cs.NodePool` to manage your cluster worker nodes.
     /// 
     /// &gt; **NOTE:** From version 1.212.0, `Runtime`,`EnableSsh`,`RdsInstances`,`ExcludeAutoscalerNodes`,`WorkerNumber`,`WorkerInstanceTypes`,`Password`,`KeyName`,`KmsEncryptedPassword`,`KmsEncryptionContext`,`WorkerInstanceChargeType`,`WorkerPeriod`,`WorkerPeriodUnit`,`WorkerAutoRenew`,`WorkerAutoRenewPeriod`,`WorkerDiskCategory`,`WorkerDiskSize`,`WorkerDataDisks`,`NodeNameMode`,`NodePortRange`,`OsType`,`Platform`,`ImageId`,`CpuPolicy`,`UserData`,`Taints`,`WorkerDiskPerformanceLevel`,`WorkerDiskSnapshotPolicyId`,`InstallCloudMonitor`,`KubeConfig`,`AvailabilityZone` are removed.
-    /// Please use resource **`alicloud.cs.NodePool`** to manage your cluster worker nodes.
+    /// Please use resource `alicloud.cs.NodePool` to manage your cluster worker nodes.
     /// 
     /// ## Example Usage
     /// 
@@ -480,6 +480,31 @@ namespace Pulumi.AliCloud.CS
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
     /// 
+    /// ### Extended version support
+    /// 
+    /// Set `SupportPolicy = "Extended"` on an ACK Pro cluster to enable extended version support. The same argument can be added to an existing cluster to update its policy without recreating it.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var extended = AliCloud.CS.GetKubernetesVersion.Invoke(new()
+    ///     {
+    ///         ClusterType = "ManagedKubernetes",
+    ///         Profile = "Default",
+    ///         SupportPolicy = "Extended",
+    ///         KubernetesVersion = kubernetesVersion,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// Query results depend on ACK's current version lifecycle and regional availability. Use the exact version you intend to deploy rather than a fixed index into the metadata list.
+    /// 
     /// ## Import
     /// 
     /// Kubernetes managed cluster can be imported using the id, e.g. Then complete the main.tf accords to the result of `pulumi preview`.
@@ -492,7 +517,7 @@ namespace Pulumi.AliCloud.CS
     public partial class ManagedKubernetes : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The addon you want to install in cluster. See `Addons` below. Only works for **Create** Operation, use resource CsKubernetesAddon to manage addons if cluster is created.
+        /// The addon you want to install in cluster. See `Addons` below. Only works for **Create** Operation, use resource `CsKubernetesAddon` to manage addons if cluster is created.
         /// </summary>
         [Output("addons")]
         public Output<ImmutableArray<Outputs.ManagedKubernetesAddon>> Addons { get; private set; } = null!;
@@ -516,30 +541,28 @@ namespace Pulumi.AliCloud.CS
         public Output<Outputs.ManagedKubernetesAutoMode?> AutoMode { get; private set; } = null!;
 
         /// <summary>
-        /// (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute CertificateAuthority of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+        /// (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `CertificateAuthority` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Output("certificateAuthorities")]
         [Obsolete(@"Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public Output<ImmutableArray<Outputs.ManagedKubernetesCertificateAuthority>> CertificateAuthorities { get; private set; } = null!;
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Output("clientCert")]
         [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Output<string?> ClientCert { get; private set; } = null!;
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Output("clientKey")]
         [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Output<string?> ClientKey { get; private set; } = null!;
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-        /// 
-        /// *Removed params*
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         /// </summary>
         [Output("clusterCaCert")]
         [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
@@ -553,11 +576,11 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-        /// * ack.standard : Basic managed clusters.
-        /// * ack.pro.small : Professional managed clusters.
-        /// * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-        /// * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-        /// * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+        /// * `ack.standard` : Basic managed clusters.
+        /// * `ack.pro.small` : Professional managed clusters.
+        /// * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+        /// * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+        /// * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
         /// 
         /// ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         /// </summary>
@@ -617,7 +640,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// Whether to disable encryption for Kubernetes Secrets. Default value is `False`. Set to `True` to disable encryption.
         /// 
-        /// &gt; **Note:** When enabling encryption, you must explicitly set `DisableEncryption = false` along with `EncryptionProviderKey`. When disabling encryption, you only need to set `DisableEncryption = true`, and the `EncryptionProviderKey` will be ignored.
+        /// &gt; **NOTE:** When enabling encryption, you must explicitly set `DisableEncryption = false` along with `EncryptionProviderKey`. When disabling encryption, you only need to set `DisableEncryption = true`, and the `EncryptionProviderKey` will be ignored.
         /// </summary>
         [Output("disableEncryption")]
         public Output<bool> DisableEncryption { get; private set; } = null!;
@@ -631,7 +654,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
         /// 
-        /// &gt; **Note:** To enable encryption, you must specify both `EncryptionProviderKey` and `DisableEncryption = false`. When `DisableEncryption` is set to `True`, changes to `EncryptionProviderKey` will be ignored.
+        /// &gt; **NOTE:** To enable encryption, you must specify both `EncryptionProviderKey` and `DisableEncryption = false`. When `DisableEncryption` is set to `True`, changes to `EncryptionProviderKey` will be ignored.
         /// </summary>
         [Output("encryptionProviderKey")]
         public Output<string?> EncryptionProviderKey { get; private set; } = null!;
@@ -643,13 +666,13 @@ namespace Pulumi.AliCloud.CS
         public Output<string> IpStack { get; private set; } = null!;
 
         /// <summary>
-        /// Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+        /// Enable to create advanced security group. default: `False`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `SecurityGroupId`.
         /// </summary>
         [Output("isEnterpriseSecurityGroup")]
         public Output<bool> IsEnterpriseSecurityGroup { get; private set; } = null!;
 
         /// <summary>
-        /// The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        /// The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         /// </summary>
         [Output("loadBalancerSpec")]
         [Obsolete(@"Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU")]
@@ -668,25 +691,25 @@ namespace Pulumi.AliCloud.CS
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The kubernetes cluster name's prefix. It is conflict with `Name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
+        /// The kubernetes cluster name's prefix. It is conflict with `Name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
         /// </summary>
         [Output("namePrefix")]
         public Output<string?> NamePrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of nat gateway used to launch kubernetes cluster.
+        /// (String) The ID of nat gateway used to launch kubernetes cluster.
         /// </summary>
         [Output("natGatewayId")]
         public Output<string> NatGatewayId { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        /// Whether to create a new nat gateway while creating kubernetes cluster. Default to `True`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
         /// </summary>
         [Output("newNatGateway")]
         public Output<bool?> NewNatGateway { get; private set; } = null!;
 
         /// <summary>
-        /// The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        /// The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         /// </summary>
         [Output("nodeCidrMask")]
         public Output<int?> NodeCidrMask { get; private set; } = null!;
@@ -738,10 +761,10 @@ namespace Pulumi.AliCloud.CS
         public Output<ImmutableArray<string>> RetainResources { get; private set; } = null!;
 
         /// <summary>
-        /// (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        /// (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         /// </summary>
-        [Output("rrsaMetadata")]
-        public Output<Outputs.ManagedKubernetesRrsaMetadata> RrsaMetadata { get; private set; } = null!;
+        [Output("rrsaMetadatas")]
+        public Output<ImmutableArray<Outputs.ManagedKubernetesRrsaMetadata>> RrsaMetadatas { get; private set; } = null!;
 
         /// <summary>
         /// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
@@ -767,34 +790,40 @@ namespace Pulumi.AliCloud.CS
         public Output<string?> ServiceCidr { get; private set; } = null!;
 
         /// <summary>
-        /// Configure whether to save certificate authority data for your cluster to attribute `CertificateAuthority`. For cluster security, recommended configuration as `True`. Will be removed with attribute CertificateAuthority removed.
+        /// Configure whether to save certificate authority data for your cluster to attribute `CertificateAuthority`. For cluster security, recommended configuration as `True`. Will be removed with attribute `CertificateAuthority` removed.
         /// </summary>
         [Output("skipSetCertificateAuthority")]
         public Output<bool?> SkipSetCertificateAuthority { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of APIServer load balancer.
+        /// (String) The ID of APIServer load balancer.
         /// </summary>
         [Output("slbId")]
         public Output<string> SlbId { get; private set; } = null!;
 
         /// <summary>
-        /// The public ip of load balancer.
+        /// (String) The public ip of load balancer.
         /// </summary>
         [Output("slbInternet")]
         public Output<string> SlbInternet { get; private set; } = null!;
 
         /// <summary>
-        /// Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        /// Whether to create internet load balancer for API Server. Default to `True`. Only works for **Create** Operation.
         /// </summary>
         [Output("slbInternetEnabled")]
         public Output<bool?> SlbInternetEnabled { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of private load balancer where the current cluster master node is located.
+        /// (String) The ID of private load balancer where the current cluster master node is located.
         /// </summary>
         [Output("slbIntranet")]
         public Output<string> SlbIntranet { get; private set; } = null!;
+
+        /// <summary>
+        /// Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+        /// </summary>
+        [Output("supportPolicy")]
+        public Output<string> SupportPolicy { get; private set; } = null!;
 
         /// <summary>
         /// Default nil, A map of tags assigned to the kubernetes cluster and work nodes. See `Tags` below.
@@ -818,7 +847,7 @@ namespace Pulumi.AliCloud.CS
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update.
         /// 
-        /// *Network params*
+        /// Network params
         /// </summary>
         [Output("upgradePolicy")]
         public Output<Outputs.ManagedKubernetesUpgradePolicy?> UpgradePolicy { get; private set; } = null!;
@@ -830,19 +859,19 @@ namespace Pulumi.AliCloud.CS
         public Output<string?> UserCa { get; private set; } = null!;
 
         /// <summary>
-        /// Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see ClusterAutoUpgrade for more information.
+        /// Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `ClusterAutoUpgrade` for more information.
         /// </summary>
         [Output("version")]
         public Output<string> Version { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of VPC where the current cluster is located.
+        /// (String) The ID of VPC where the current cluster is located.
         /// </summary>
         [Output("vpcId")]
         public Output<string> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The vSwitches of the control plane.
+        /// The vSwitches of the control plane. Exactly one of `VswitchIds`, `WorkerVswitchIds`, `ZoneIds` must be specified.
         /// 
         /// &gt; **NOTE:** Please take of note before updating the `VswitchIds`:
         /// * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -854,7 +883,7 @@ namespace Pulumi.AliCloud.CS
         public Output<ImmutableArray<string>> VswitchIds { get; private set; } = null!;
 
         /// <summary>
-        /// The RamRole Name attached to worker node.
+        /// (String) The RamRole Name attached to worker node.
         /// </summary>
         [Output("workerRamRoleName")]
         public Output<string> WorkerRamRoleName { get; private set; } = null!;
@@ -922,7 +951,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<Inputs.ManagedKubernetesAddonArgs>? _addons;
 
         /// <summary>
-        /// The addon you want to install in cluster. See `Addons` below. Only works for **Create** Operation, use resource CsKubernetesAddon to manage addons if cluster is created.
+        /// The addon you want to install in cluster. See `Addons` below. Only works for **Create** Operation, use resource `CsKubernetesAddon` to manage addons if cluster is created.
         /// </summary>
         public InputList<Inputs.ManagedKubernetesAddonArgs> Addons
         {
@@ -955,23 +984,21 @@ namespace Pulumi.AliCloud.CS
         public Input<Inputs.ManagedKubernetesAutoModeArgs>? AutoMode { get; set; }
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Input("clientCert")]
         [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Input<string>? ClientCert { get; set; }
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Input("clientKey")]
         [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Input<string>? ClientKey { get; set; }
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-        /// 
-        /// *Removed params*
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         /// </summary>
         [Input("clusterCaCert")]
         [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
@@ -985,11 +1012,11 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-        /// * ack.standard : Basic managed clusters.
-        /// * ack.pro.small : Professional managed clusters.
-        /// * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-        /// * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-        /// * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+        /// * `ack.standard` : Basic managed clusters.
+        /// * `ack.pro.small` : Professional managed clusters.
+        /// * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+        /// * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+        /// * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
         /// 
         /// ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         /// </summary>
@@ -1055,7 +1082,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// Whether to disable encryption for Kubernetes Secrets. Default value is `False`. Set to `True` to disable encryption.
         /// 
-        /// &gt; **Note:** When enabling encryption, you must explicitly set `DisableEncryption = false` along with `EncryptionProviderKey`. When disabling encryption, you only need to set `DisableEncryption = true`, and the `EncryptionProviderKey` will be ignored.
+        /// &gt; **NOTE:** When enabling encryption, you must explicitly set `DisableEncryption = false` along with `EncryptionProviderKey`. When disabling encryption, you only need to set `DisableEncryption = true`, and the `EncryptionProviderKey` will be ignored.
         /// </summary>
         [Input("disableEncryption")]
         public Input<bool>? DisableEncryption { get; set; }
@@ -1069,7 +1096,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
         /// 
-        /// &gt; **Note:** To enable encryption, you must specify both `EncryptionProviderKey` and `DisableEncryption = false`. When `DisableEncryption` is set to `True`, changes to `EncryptionProviderKey` will be ignored.
+        /// &gt; **NOTE:** To enable encryption, you must specify both `EncryptionProviderKey` and `DisableEncryption = false`. When `DisableEncryption` is set to `True`, changes to `EncryptionProviderKey` will be ignored.
         /// </summary>
         [Input("encryptionProviderKey")]
         public Input<string>? EncryptionProviderKey { get; set; }
@@ -1081,13 +1108,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? IpStack { get; set; }
 
         /// <summary>
-        /// Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+        /// Enable to create advanced security group. default: `False`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `SecurityGroupId`.
         /// </summary>
         [Input("isEnterpriseSecurityGroup")]
         public Input<bool>? IsEnterpriseSecurityGroup { get; set; }
 
         /// <summary>
-        /// The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        /// The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         /// </summary>
         [Input("loadBalancerSpec")]
         [Obsolete(@"Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU")]
@@ -1106,19 +1133,19 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The kubernetes cluster name's prefix. It is conflict with `Name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
+        /// The kubernetes cluster name's prefix. It is conflict with `Name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
         /// </summary>
         [Input("namePrefix")]
         public Input<string>? NamePrefix { get; set; }
 
         /// <summary>
-        /// Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        /// Whether to create a new nat gateway while creating kubernetes cluster. Default to `True`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
         /// </summary>
         [Input("newNatGateway")]
         public Input<bool>? NewNatGateway { get; set; }
 
         /// <summary>
-        /// The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        /// The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         /// </summary>
         [Input("nodeCidrMask")]
         public Input<int>? NodeCidrMask { get; set; }
@@ -1205,16 +1232,22 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ServiceCidr { get; set; }
 
         /// <summary>
-        /// Configure whether to save certificate authority data for your cluster to attribute `CertificateAuthority`. For cluster security, recommended configuration as `True`. Will be removed with attribute CertificateAuthority removed.
+        /// Configure whether to save certificate authority data for your cluster to attribute `CertificateAuthority`. For cluster security, recommended configuration as `True`. Will be removed with attribute `CertificateAuthority` removed.
         /// </summary>
         [Input("skipSetCertificateAuthority")]
         public Input<bool>? SkipSetCertificateAuthority { get; set; }
 
         /// <summary>
-        /// Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        /// Whether to create internet load balancer for API Server. Default to `True`. Only works for **Create** Operation.
         /// </summary>
         [Input("slbInternetEnabled")]
         public Input<bool>? SlbInternetEnabled { get; set; }
+
+        /// <summary>
+        /// Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+        /// </summary>
+        [Input("supportPolicy")]
+        public Input<string>? SupportPolicy { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
@@ -1244,7 +1277,7 @@ namespace Pulumi.AliCloud.CS
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update.
         /// 
-        /// *Network params*
+        /// Network params
         /// </summary>
         [Input("upgradePolicy")]
         public Input<Inputs.ManagedKubernetesUpgradePolicyArgs>? UpgradePolicy { get; set; }
@@ -1256,7 +1289,7 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? UserCa { get; set; }
 
         /// <summary>
-        /// Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see ClusterAutoUpgrade for more information.
+        /// Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `ClusterAutoUpgrade` for more information.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
@@ -1265,7 +1298,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<string>? _vswitchIds;
 
         /// <summary>
-        /// The vSwitches of the control plane.
+        /// The vSwitches of the control plane. Exactly one of `VswitchIds`, `WorkerVswitchIds`, `ZoneIds` must be specified.
         /// 
         /// &gt; **NOTE:** Please take of note before updating the `VswitchIds`:
         /// * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -1316,7 +1349,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<Inputs.ManagedKubernetesAddonGetArgs>? _addons;
 
         /// <summary>
-        /// The addon you want to install in cluster. See `Addons` below. Only works for **Create** Operation, use resource CsKubernetesAddon to manage addons if cluster is created.
+        /// The addon you want to install in cluster. See `Addons` below. Only works for **Create** Operation, use resource `CsKubernetesAddon` to manage addons if cluster is created.
         /// </summary>
         public InputList<Inputs.ManagedKubernetesAddonGetArgs> Addons
         {
@@ -1352,7 +1385,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<Inputs.ManagedKubernetesCertificateAuthorityGetArgs>? _certificateAuthorities;
 
         /// <summary>
-        /// (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute CertificateAuthority of new DataSource `alicloud.cs.getClusterCredential` to replace it.
+        /// (List, Deprecated from v1.248.0) Nested attribute containing certificate authority data for your cluster. Please use the attribute `CertificateAuthority` of new DataSource `alicloud.cs.getClusterCredential` to replace it.
         /// </summary>
         [Obsolete(@"Field 'certificate_authority' has been deprecated from provider version 1.248.0. Please use the attribute 'certificate_authority' of new DataSource 'alicloud_cs_cluster_credential' to replace it.")]
         public InputList<Inputs.ManagedKubernetesCertificateAuthorityGetArgs> CertificateAuthorities
@@ -1362,23 +1395,21 @@ namespace Pulumi.AliCloud.CS
         }
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-cert.pem) for replace it.
         /// </summary>
         [Input("clientCert")]
         [Obsolete(@"Field 'client_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-cert.pem) for replace it.")]
         public Input<string>? ClientCert { get; set; }
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.client_key attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.client_key` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/client-key.pem) for replace it.
         /// </summary>
         [Input("clientKey")]
         [Obsolete(@"Field 'client_key' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.client_key' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/client-key.pem) for replace it.")]
         public Input<string>? ClientKey { get; set; }
 
         /// <summary>
-        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the certificate_authority.cluster_cert attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
-        /// 
-        /// *Removed params*
+        /// From version 1.248.0, new DataSource `alicloud.cs.getClusterCredential` is recommended to manage cluster's kubeconfig, you can also save the `certificate_authority.cluster_cert` attribute content of new DataSource `alicloud.cs.getClusterCredential` to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.
         /// </summary>
         [Input("clusterCaCert")]
         [Obsolete(@"Field 'cluster_ca_cert' has been deprecated from provider version 1.248.0. From version 1.248.0, new DataSource 'alicloud_cs_cluster_credential' is recommended to manage cluster's kubeconfig, you can also save the 'certificate_authority.cluster_cert' attribute content of new DataSource 'alicloud_cs_cluster_credential' to an appropriate path(like ~/.kube/cluster-ca-cert.pem) for replace it.")]
@@ -1392,11 +1423,11 @@ namespace Pulumi.AliCloud.CS
 
         /// <summary>
         /// The cluster specifications of kubernetes cluster, which can be empty. Valid values:
-        /// * ack.standard : Basic managed clusters.
-        /// * ack.pro.small : Professional managed clusters.
-        /// * ack.pro.xlarge : ACK Pro Provisioned Control Plane (Pro XL).
-        /// * ack.pro.2xlarge : ACK Pro Provisioned Control Plane (Pro 2XL).
-        /// * ack.pro.4xlarge : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
+        /// * `ack.standard` : Basic managed clusters.
+        /// * `ack.pro.small` : Professional managed clusters.
+        /// * `ack.pro.xlarge` : ACK Pro Provisioned Control Plane (Pro XL).
+        /// * `ack.pro.2xlarge` : ACK Pro Provisioned Control Plane (Pro 2XL).
+        /// * `ack.pro.4xlarge` : ACK Pro Provisioned Control Plane (Pro 4XL). Requires whitelist access from customer service.
         /// 
         /// ACK Pro Provisioned Control Plane (Pro XL/2XL/4XL) tiers pre-allocate and dedicate control plane resources to ensure consistently high API concurrency and pod scheduling performance, making them suitable for AI training/inference, ultra-large-scale clusters, and mission-critical workloads. For details, see [Cluster management fees](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/product-overview/cluster-management-fee) and [ACK Pro Provisioned Control Plane](https://www.alibabacloud.com/help/en/ack/ack-managed-and-ack-dedicated/user-guide/ack-pro-provisioned-control-plane).
         /// </summary>
@@ -1474,7 +1505,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// Whether to disable encryption for Kubernetes Secrets. Default value is `False`. Set to `True` to disable encryption.
         /// 
-        /// &gt; **Note:** When enabling encryption, you must explicitly set `DisableEncryption = false` along with `EncryptionProviderKey`. When disabling encryption, you only need to set `DisableEncryption = true`, and the `EncryptionProviderKey` will be ignored.
+        /// &gt; **NOTE:** When enabling encryption, you must explicitly set `DisableEncryption = false` along with `EncryptionProviderKey`. When disabling encryption, you only need to set `DisableEncryption = true`, and the `EncryptionProviderKey` will be ignored.
         /// </summary>
         [Input("disableEncryption")]
         public Input<bool>? DisableEncryption { get; set; }
@@ -1488,7 +1519,7 @@ namespace Pulumi.AliCloud.CS
         /// <summary>
         /// The ID of the Key Management Service (KMS) key that is used to encrypt Kubernetes Secrets.
         /// 
-        /// &gt; **Note:** To enable encryption, you must specify both `EncryptionProviderKey` and `DisableEncryption = false`. When `DisableEncryption` is set to `True`, changes to `EncryptionProviderKey` will be ignored.
+        /// &gt; **NOTE:** To enable encryption, you must specify both `EncryptionProviderKey` and `DisableEncryption = false`. When `DisableEncryption` is set to `True`, changes to `EncryptionProviderKey` will be ignored.
         /// </summary>
         [Input("encryptionProviderKey")]
         public Input<string>? EncryptionProviderKey { get; set; }
@@ -1500,13 +1531,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? IpStack { get; set; }
 
         /// <summary>
-        /// Enable to create advanced security group. default: false. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm).
+        /// Enable to create advanced security group. default: `False`. Only works for **Create** Operation. See [Advanced security group](https://www.alibabacloud.com/help/doc-detail/120621.htm). It conflicts with `SecurityGroupId`.
         /// </summary>
         [Input("isEnterpriseSecurityGroup")]
         public Input<bool>? IsEnterpriseSecurityGroup { get; set; }
 
         /// <summary>
-        /// The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU.
+        /// The cluster api server load balancer instance specification. For more information on how to select a LB instance specification, see [SLB instance overview](https://help.aliyun.com/document_detail/85931.html). Only works for **Create** Operation. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU. Valid values: `slb.s1.small`, `slb.s2.small`, `slb.s2.medium`, `slb.s3.small`, `slb.s3.medium`, `slb.s3.large`.
         /// </summary>
         [Input("loadBalancerSpec")]
         [Obsolete(@"Field 'load_balancer_spec' has been deprecated from provider version 1.232.0. The spec will not take effect because the charge of the load balancer has been changed to PayByCLCU")]
@@ -1525,25 +1556,25 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The kubernetes cluster name's prefix. It is conflict with `Name`. If it is specified, terraform will use it to build the only cluster name. Default to "Terraform-Creation".
+        /// The kubernetes cluster name's prefix. It is conflict with `Name`. If it is specified, terraform will use it to build the only cluster name. Default to `Terraform-Creation`.
         /// </summary>
         [Input("namePrefix")]
         public Input<string>? NamePrefix { get; set; }
 
         /// <summary>
-        /// The ID of nat gateway used to launch kubernetes cluster.
+        /// (String) The ID of nat gateway used to launch kubernetes cluster.
         /// </summary>
         [Input("natGatewayId")]
         public Input<string>? NatGatewayId { get; set; }
 
         /// <summary>
-        /// Whether to create a new nat gateway while creating kubernetes cluster. Default to true. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
+        /// Whether to create a new nat gateway while creating kubernetes cluster. Default to `True`. Then openapi in Alibaba Cloud are not all on intranet, So turn this option on is a good choice. Only works for **Create** Operation.
         /// </summary>
         [Input("newNatGateway")]
         public Input<bool>? NewNatGateway { get; set; }
 
         /// <summary>
-        /// The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: 24
+        /// The node cidr block to specific how many pods can run on single node. 24-28 is allowed. 24 means 2^(32-24)-1=255 and the node can run at most 255 pods. default: `24`
         /// </summary>
         [Input("nodeCidrMask")]
         public Input<int>? NodeCidrMask { get; set; }
@@ -1606,11 +1637,17 @@ namespace Pulumi.AliCloud.CS
             set => _retainResources = value;
         }
 
+        [Input("rrsaMetadatas")]
+        private InputList<Inputs.ManagedKubernetesRrsaMetadataGetArgs>? _rrsaMetadatas;
+
         /// <summary>
-        /// (Optional, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
+        /// (Computed, Available since v1.185.0) Nested attribute containing RRSA related data for your cluster.
         /// </summary>
-        [Input("rrsaMetadata")]
-        public Input<Inputs.ManagedKubernetesRrsaMetadataGetArgs>? RrsaMetadata { get; set; }
+        public InputList<Inputs.ManagedKubernetesRrsaMetadataGetArgs> RrsaMetadatas
+        {
+            get => _rrsaMetadatas ?? (_rrsaMetadatas = new InputList<Inputs.ManagedKubernetesRrsaMetadataGetArgs>());
+            set => _rrsaMetadatas = value;
+        }
 
         /// <summary>
         /// The ID of the security group to which the ECS instances in the cluster belong. If it is not specified, a new Security group will be built.
@@ -1636,34 +1673,40 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? ServiceCidr { get; set; }
 
         /// <summary>
-        /// Configure whether to save certificate authority data for your cluster to attribute `CertificateAuthority`. For cluster security, recommended configuration as `True`. Will be removed with attribute CertificateAuthority removed.
+        /// Configure whether to save certificate authority data for your cluster to attribute `CertificateAuthority`. For cluster security, recommended configuration as `True`. Will be removed with attribute `CertificateAuthority` removed.
         /// </summary>
         [Input("skipSetCertificateAuthority")]
         public Input<bool>? SkipSetCertificateAuthority { get; set; }
 
         /// <summary>
-        /// The ID of APIServer load balancer.
+        /// (String) The ID of APIServer load balancer.
         /// </summary>
         [Input("slbId")]
         public Input<string>? SlbId { get; set; }
 
         /// <summary>
-        /// The public ip of load balancer.
+        /// (String) The public ip of load balancer.
         /// </summary>
         [Input("slbInternet")]
         public Input<string>? SlbInternet { get; set; }
 
         /// <summary>
-        /// Whether to create internet load balancer for API Server. Default to true. Only works for **Create** Operation.
+        /// Whether to create internet load balancer for API Server. Default to `True`. Only works for **Create** Operation.
         /// </summary>
         [Input("slbInternetEnabled")]
         public Input<bool>? SlbInternetEnabled { get; set; }
 
         /// <summary>
-        /// The ID of private load balancer where the current cluster master node is located.
+        /// (String) The ID of private load balancer where the current cluster master node is located.
         /// </summary>
         [Input("slbIntranet")]
         public Input<string>? SlbIntranet { get; set; }
+
+        /// <summary>
+        /// Kubernetes version support policy. Valid values: `Standard` and `Extended`. `Extended` is available only for ACK Pro clusters using the Default profile. When omitted during creation, ACK chooses its configured default; Terraform reads the effective value from the cluster. Existing clusters can change the policy without recreation. ACK validates whether disabling extended support is allowed for the current version. Enabling this policy may incur extended support charges when the version enters its extended support period.
+        /// </summary>
+        [Input("supportPolicy")]
+        public Input<string>? SupportPolicy { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
@@ -1693,7 +1736,7 @@ namespace Pulumi.AliCloud.CS
         /// 
         /// &gt; **NOTE:** This parameter only applies during resource update.
         /// 
-        /// *Network params*
+        /// Network params
         /// </summary>
         [Input("upgradePolicy")]
         public Input<Inputs.ManagedKubernetesUpgradePolicyGetArgs>? UpgradePolicy { get; set; }
@@ -1705,13 +1748,13 @@ namespace Pulumi.AliCloud.CS
         public Input<string>? UserCa { get; set; }
 
         /// <summary>
-        /// Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see ClusterAutoUpgrade for more information.
+        /// Desired Kubernetes version. If you do not specify a value, the latest available version at resource creation is used and no upgrades will occur except you set a higher version number. The value must be configured and increased to upgrade the version when desired. Downgrades are not supported by ACK. Do not specify if cluster auto upgrade is enabled, see `ClusterAutoUpgrade` for more information.
         /// </summary>
         [Input("version")]
         public Input<string>? Version { get; set; }
 
         /// <summary>
-        /// The ID of VPC where the current cluster is located.
+        /// (String) The ID of VPC where the current cluster is located.
         /// </summary>
         [Input("vpcId")]
         public Input<string>? VpcId { get; set; }
@@ -1720,7 +1763,7 @@ namespace Pulumi.AliCloud.CS
         private InputList<string>? _vswitchIds;
 
         /// <summary>
-        /// The vSwitches of the control plane.
+        /// The vSwitches of the control plane. Exactly one of `VswitchIds`, `WorkerVswitchIds`, `ZoneIds` must be specified.
         /// 
         /// &gt; **NOTE:** Please take of note before updating the `VswitchIds`:
         /// * This parameter overwrites the existing configuration. You must specify all vSwitches of the control plane.
@@ -1735,7 +1778,7 @@ namespace Pulumi.AliCloud.CS
         }
 
         /// <summary>
-        /// The RamRole Name attached to worker node.
+        /// (String) The RamRole Name attached to worker node.
         /// </summary>
         [Input("workerRamRoleName")]
         public Input<string>? WorkerRamRoleName { get; set; }

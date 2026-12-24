@@ -85,7 +85,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Capacity Reservation IDs.
+        (List) A list of Capacity Reservation IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -93,7 +93,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        Instance type. Currently, you can only set the capacity reservation service for one instance type.
+        (String) Instance type. Currently, you can only set the capacity reservation service for one instance type.
         """
         return pulumi.get(self, "instance_type")
 
@@ -106,7 +106,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Capacity Reservations.
+        (List) A list of name of Capacity Reservations.
         """
         return pulumi.get(self, "names")
 
@@ -119,7 +119,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> Optional[_builtins.str]:
         """
-        The payment type of the resource
+        (String) The payment type of the resource
         """
         return pulumi.get(self, "payment_type")
 
@@ -127,7 +127,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter
     def platform(self) -> Optional[_builtins.str]:
         """
-        platform of the capacity reservation.
+        (String) platform of the capacity reservation.
         """
         return pulumi.get(self, "platform")
 
@@ -135,7 +135,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter
     def reservations(self) -> Sequence['outputs.GetCapacityReservationsReservationResult']:
         """
-        A list of Capacity Reservation Entries. Each element contains the following attributes:
+        A list of Capacity Reservation Entries.
         """
         return pulumi.get(self, "reservations")
 
@@ -143,7 +143,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The resource group id
+        (String) The resource group id
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -151,7 +151,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the capacity reservation.
+        (String) The status of the capacity reservation.
         """
         return pulumi.get(self, "status")
 
@@ -159,7 +159,7 @@ class GetCapacityReservationsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        A mapping of tags to assign to the Capacity Reservation.
+        (Optional, Map) A mapping of tags to assign to the Capacity Reservation.
         """
         return pulumi.get(self, "tags")
 
@@ -199,7 +199,7 @@ def get_capacity_reservations(capacity_reservation_ids: Optional[Sequence[_built
     """
     This data source provides Ecs Capacity Reservation available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0
 
     ## Example Usage
 
@@ -215,14 +215,15 @@ def get_capacity_reservations(capacity_reservation_ids: Optional[Sequence[_built
     ```
 
 
+    :param Sequence[_builtins.str] capacity_reservation_ids: A list of Capacity Reservation IDs.
     :param Sequence[_builtins.str] ids: A list of Capacity Reservation IDs.
     :param _builtins.str instance_type: Instance type. Currently, you can only set the capacity reservation service for one instance type.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str payment_type: The payment type of the resource. value range `PostPaid`, `PrePaid`.
-    :param _builtins.str platform: platform of the capacity reservation , value range `windows`, `linux`, `all`.
+    :param _builtins.str payment_type: The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
+    :param _builtins.str platform: platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
     :param _builtins.str resource_group_id: The resource group id.
-    :param _builtins.str status: The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+    :param _builtins.str status: The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
     :param Mapping[str, _builtins.str] tags: The tag of the resource.
     """
     __args__ = dict()
@@ -267,7 +268,7 @@ def get_capacity_reservations_output(capacity_reservation_ids: pulumi.Input[Opti
     """
     This data source provides Ecs Capacity Reservation available to the user.
 
-    > **NOTE:** Available in 1.195.0+
+    > **NOTE:** Available since v1.195.0
 
     ## Example Usage
 
@@ -283,14 +284,15 @@ def get_capacity_reservations_output(capacity_reservation_ids: pulumi.Input[Opti
     ```
 
 
+    :param Sequence[_builtins.str] capacity_reservation_ids: A list of Capacity Reservation IDs.
     :param Sequence[_builtins.str] ids: A list of Capacity Reservation IDs.
     :param _builtins.str instance_type: Instance type. Currently, you can only set the capacity reservation service for one instance type.
     :param _builtins.str name_regex: A regex string to filter results by Group Metric Rule name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str payment_type: The payment type of the resource. value range `PostPaid`, `PrePaid`.
-    :param _builtins.str platform: platform of the capacity reservation , value range `windows`, `linux`, `all`.
+    :param _builtins.str payment_type: The payment type of the resource. value range `PostPaid`, `PrePaid`. Valid values: `PostPaid`, `PrePaid`.
+    :param _builtins.str platform: platform of the capacity reservation , value range `windows`, `linux`, `all`. Valid values: `windows`, `linux`, `all`.
     :param _builtins.str resource_group_id: The resource group id.
-    :param _builtins.str status: The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
+    :param _builtins.str status: The status of the capacity reservation. value range `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`. Valid values: `All`, `Pending`, `Preparing`, `Prepared`, `Active`, `Released`.
     :param Mapping[str, _builtins.str] tags: The tag of the resource.
     """
     __args__ = dict()

@@ -13,9 +13,21 @@ namespace Pulumi.AliCloud.Cms.Outputs
     [OutputType]
     public sealed class GetMonitorGroupInstancesInstanceInstanceResult
     {
+        /// <summary>
+        /// (String) The category of instance.
+        /// </summary>
         public readonly string Category;
+        /// <summary>
+        /// (String) The id of instance.
+        /// </summary>
         public readonly string InstanceId;
+        /// <summary>
+        /// (String) The name of instance.
+        /// </summary>
         public readonly string InstanceName;
+        /// <summary>
+        /// (String) The region id of instance.
+        /// </summary>
         public readonly string RegionId;
 
         [OutputConstructor]

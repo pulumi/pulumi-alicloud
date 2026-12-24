@@ -88,11 +88,11 @@ export class NetworkRouteTable extends pulumi.CustomResource {
     }
 
     /**
-     * The binding type of the created routing table. Value: `Gateway`.
+     * The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      */
     declare public readonly associateType: pulumi.Output<string>;
     /**
-     * The creation time of the routing table.
+     * (String) The creation time of the routing table.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -100,7 +100,7 @@ export class NetworkRouteTable extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * Whether it is the default gateway route table.
+     * (Computed, Bool) Whether it is the default gateway route table.
      */
     declare public /*out*/ readonly isDefaultGatewayRouteTable: pulumi.Output<boolean>;
     /**
@@ -108,7 +108,7 @@ export class NetworkRouteTable extends pulumi.CustomResource {
      */
     declare public readonly networkId: pulumi.Output<string>;
     /**
-     * The ID of the routing table.
+     * (String) The ID of the routing table.
      */
     declare public /*out*/ readonly routeTableId: pulumi.Output<string>;
     /**
@@ -116,11 +116,11 @@ export class NetworkRouteTable extends pulumi.CustomResource {
      */
     declare public readonly routeTableName: pulumi.Output<string | undefined>;
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * (String) The type of the routing table. Value: `Custom`, `System`.
      */
     declare public /*out*/ readonly routeTableType: pulumi.Output<string>;
     /**
-     * The status of the routing table.
+     * (String) The status of the routing table.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -174,11 +174,11 @@ export class NetworkRouteTable extends pulumi.CustomResource {
  */
 export interface NetworkRouteTableState {
     /**
-     * The binding type of the created routing table. Value: `Gateway`.
+     * The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      */
     associateType?: pulumi.Input<string | undefined>;
     /**
-     * The creation time of the routing table.
+     * (String) The creation time of the routing table.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -186,7 +186,7 @@ export interface NetworkRouteTableState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * Whether it is the default gateway route table.
+     * (Computed, Bool) Whether it is the default gateway route table.
      */
     isDefaultGatewayRouteTable?: pulumi.Input<boolean | undefined>;
     /**
@@ -194,7 +194,7 @@ export interface NetworkRouteTableState {
      */
     networkId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the routing table.
+     * (String) The ID of the routing table.
      */
     routeTableId?: pulumi.Input<string | undefined>;
     /**
@@ -202,11 +202,11 @@ export interface NetworkRouteTableState {
      */
     routeTableName?: pulumi.Input<string | undefined>;
     /**
-     * The type of the routing table. Value: `Custom`, `System`.
+     * (String) The type of the routing table. Value: `Custom`, `System`.
      */
     routeTableType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the routing table.
+     * (String) The status of the routing table.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -216,7 +216,7 @@ export interface NetworkRouteTableState {
  */
 export interface NetworkRouteTableArgs {
     /**
-     * The binding type of the created routing table. Value: `Gateway`.
+     * The binding type of the created routing table. Value: `Gateway`. Valid values: `Gateway`.
      */
     associateType: pulumi.Input<string>;
     /**

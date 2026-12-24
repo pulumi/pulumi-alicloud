@@ -16,14 +16,14 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
     public static final CustomRoutingEndpointState Empty = new CustomRoutingEndpointState();
 
     /**
-     * The ID of the GA instance with which the endpoint is associated.
+     * (String) The ID of the GA instance with which the endpoint is associated.
      * 
      */
     @Import(name="acceleratorId")
     private @Nullable Output<String> acceleratorId;
 
     /**
-     * @return The ID of the GA instance with which the endpoint is associated.
+     * @return (String) The ID of the GA instance with which the endpoint is associated.
      * 
      */
     public Optional<Output<String>> acceleratorId() {
@@ -31,14 +31,14 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of the Custom Routing Endpoint.
+     * (String) The ID of the Custom Routing Endpoint.
      * 
      */
     @Import(name="customRoutingEndpointId")
     private @Nullable Output<String> customRoutingEndpointId;
 
     /**
-     * @return The ID of the Custom Routing Endpoint.
+     * @return (String) The ID of the Custom Routing Endpoint.
      * 
      */
     public Optional<Output<String>> customRoutingEndpointId() {
@@ -76,14 +76,14 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The ID of the listener with which the endpoint is associated.
+     * (String) The ID of the listener with which the endpoint is associated.
      * 
      */
     @Import(name="listenerId")
     private @Nullable Output<String> listenerId;
 
     /**
-     * @return The ID of the listener with which the endpoint is associated.
+     * @return (String) The ID of the listener with which the endpoint is associated.
      * 
      */
     public Optional<Output<String>> listenerId() {
@@ -91,14 +91,14 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The status of the Custom Routing Endpoint.
+     * (String) The status of the Custom Routing Endpoint.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint.
+     * @return (String) The status of the Custom Routing Endpoint.
      * 
      */
     public Optional<Output<String>> status() {
@@ -173,7 +173,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param acceleratorId The ID of the GA instance with which the endpoint is associated.
+         * @param acceleratorId (String) The ID of the GA instance with which the endpoint is associated.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param acceleratorId The ID of the GA instance with which the endpoint is associated.
+         * @param acceleratorId (String) The ID of the GA instance with which the endpoint is associated.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param customRoutingEndpointId The ID of the Custom Routing Endpoint.
+         * @param customRoutingEndpointId (String) The ID of the Custom Routing Endpoint.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param customRoutingEndpointId The ID of the Custom Routing Endpoint.
+         * @param customRoutingEndpointId (String) The ID of the Custom Routing Endpoint.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param listenerId The ID of the listener with which the endpoint is associated.
+         * @param listenerId (String) The ID of the listener with which the endpoint is associated.
          * 
          * @return builder
          * 
@@ -268,7 +268,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param listenerId The ID of the listener with which the endpoint is associated.
+         * @param listenerId (String) The ID of the listener with which the endpoint is associated.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint.
+         * @param status (String) The status of the Custom Routing Endpoint.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class CustomRoutingEndpointState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint.
+         * @param status (String) The status of the Custom Routing Endpoint.
          * 
          * @return builder
          * 

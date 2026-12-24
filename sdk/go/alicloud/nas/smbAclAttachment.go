@@ -15,7 +15,7 @@ import (
 // Provides a Nas Smb Acl resource.
 //
 // Alibaba Cloud SMB protocol file storage service supports user authentication based on AD domain system and permission access control at the file system level. Connecting and accessing the SMB file system as a domain user can implement the requirements for access control at the file and directory level in the SMB protocol file system. The current Alibaba Cloud SMB protocol file storage service does not support multi-user file and directory-level permission access control, and only provides file system-level authentication and access based on the whitelist mechanism that supports cloud accounts and source IP permission groups control.
-// > **NOTE:** Available in 1.186.0+.
+// > **NOTE:** Available since v1.186.0.
 //
 // ## Example Usage
 //
@@ -68,41 +68,33 @@ import (
 type SmbAclAttachment struct {
 	pulumi.CustomResourceState
 
-	// The method that is used to authenticate network identities.
+	// (String) The method that is used to authenticate network identities.
 	AuthMethod pulumi.StringOutput `pulumi:"authMethod"`
 	// Specifies whether to allow anonymous access. Valid values:
-	// true: The file system allows anonymous access.
-	// false: The file system denies anonymous access. Default value: false.
 	EnableAnonymousAccess pulumi.BoolPtrOutput `pulumi:"enableAnonymousAccess"`
-	// Specifies whether to enable the ACL feature.
-	// true: enables the ACL feature.
-	// false: disables the ACL feature.
+	// (String) Specifies whether to enable the ACL feature. Valid values:
 	Enabled pulumi.StringOutput `pulumi:"enabled"`
 	// Specifies whether to enable encryption in transit. Valid values:
-	// true: enables encryption in transit.
-	// false: disables encryption in transit. Default value: false.
 	EncryptData pulumi.BoolPtrOutput `pulumi:"encryptData"`
 	// The ID of the file system.
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
-	// The home directory of each user. Each user-specific home directory must meet the following requirements:\
-	// Each segment starts with a forward slash (/) or a backslash (\).
-	// Each segment does not contain the following special characters: <>":?*.
-	// Each segment is 0 to 255 characters in length.
-	// The total length is 0 to 32,767 characters.
-	// For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+	// The home directory of each user. Each user-specific home directory must meet the following requirements:
+	// - Each segment starts with a forward slash (`/`) or a backslash (`\`).
+	// - Each segment does not contain the following special characters: `<>":?*.`
+	// - Each segment is 0 to 255 characters in length.
+	// - The total length is 0 to 32,767 characters.
+	// - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
 	HomeDirPath pulumi.StringPtrOutput `pulumi:"homeDirPath"`
 	// The string that is generated after the system encodes the keytab file by using Base64.
 	Keytab pulumi.StringOutput `pulumi:"keytab"`
-	// RThe string that is generated after the system encodes the keytab file by using MD5.
+	// The string that is generated after the system encodes the keytab file by using MD5.
 	KeytabMd5 pulumi.StringOutput `pulumi:"keytabMd5"`
 	// Specifies whether to deny access from non-encrypted clients. Valid values:
-	// true: The file system denies access from non-encrypted clients.
-	// false: The file system allows access from non-encrypted clients. Default value: false.
 	RejectUnencryptedAccess pulumi.BoolPtrOutput `pulumi:"rejectUnencryptedAccess"`
 	// The ID of a super admin. The ID must meet the following requirements:
-	// The ID starts with S and does not contain letters except S.
-	// The ID contains at least three hyphens (-) as delimiters.
-	// Example: S-1-5-22 and S-1-5-22-23.
+	// - The ID starts with `S` and does not contain letters except `S`.
+	// - The ID contains at least three hyphens (`-`) as delimiters.
+	// - Example: `S-1-5-22` and `S-1-5-22-23`.
 	SuperAdminSid pulumi.StringPtrOutput `pulumi:"superAdminSid"`
 }
 
@@ -145,80 +137,64 @@ func GetSmbAclAttachment(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering SmbAclAttachment resources.
 type smbAclAttachmentState struct {
-	// The method that is used to authenticate network identities.
+	// (String) The method that is used to authenticate network identities.
 	AuthMethod *string `pulumi:"authMethod"`
 	// Specifies whether to allow anonymous access. Valid values:
-	// true: The file system allows anonymous access.
-	// false: The file system denies anonymous access. Default value: false.
 	EnableAnonymousAccess *bool `pulumi:"enableAnonymousAccess"`
-	// Specifies whether to enable the ACL feature.
-	// true: enables the ACL feature.
-	// false: disables the ACL feature.
+	// (String) Specifies whether to enable the ACL feature. Valid values:
 	Enabled *string `pulumi:"enabled"`
 	// Specifies whether to enable encryption in transit. Valid values:
-	// true: enables encryption in transit.
-	// false: disables encryption in transit. Default value: false.
 	EncryptData *bool `pulumi:"encryptData"`
 	// The ID of the file system.
 	FileSystemId *string `pulumi:"fileSystemId"`
-	// The home directory of each user. Each user-specific home directory must meet the following requirements:\
-	// Each segment starts with a forward slash (/) or a backslash (\).
-	// Each segment does not contain the following special characters: <>":?*.
-	// Each segment is 0 to 255 characters in length.
-	// The total length is 0 to 32,767 characters.
-	// For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+	// The home directory of each user. Each user-specific home directory must meet the following requirements:
+	// - Each segment starts with a forward slash (`/`) or a backslash (`\`).
+	// - Each segment does not contain the following special characters: `<>":?*.`
+	// - Each segment is 0 to 255 characters in length.
+	// - The total length is 0 to 32,767 characters.
+	// - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
 	HomeDirPath *string `pulumi:"homeDirPath"`
 	// The string that is generated after the system encodes the keytab file by using Base64.
 	Keytab *string `pulumi:"keytab"`
-	// RThe string that is generated after the system encodes the keytab file by using MD5.
+	// The string that is generated after the system encodes the keytab file by using MD5.
 	KeytabMd5 *string `pulumi:"keytabMd5"`
 	// Specifies whether to deny access from non-encrypted clients. Valid values:
-	// true: The file system denies access from non-encrypted clients.
-	// false: The file system allows access from non-encrypted clients. Default value: false.
 	RejectUnencryptedAccess *bool `pulumi:"rejectUnencryptedAccess"`
 	// The ID of a super admin. The ID must meet the following requirements:
-	// The ID starts with S and does not contain letters except S.
-	// The ID contains at least three hyphens (-) as delimiters.
-	// Example: S-1-5-22 and S-1-5-22-23.
+	// - The ID starts with `S` and does not contain letters except `S`.
+	// - The ID contains at least three hyphens (`-`) as delimiters.
+	// - Example: `S-1-5-22` and `S-1-5-22-23`.
 	SuperAdminSid *string `pulumi:"superAdminSid"`
 }
 
 type SmbAclAttachmentState struct {
-	// The method that is used to authenticate network identities.
+	// (String) The method that is used to authenticate network identities.
 	AuthMethod pulumi.StringPtrInput
 	// Specifies whether to allow anonymous access. Valid values:
-	// true: The file system allows anonymous access.
-	// false: The file system denies anonymous access. Default value: false.
 	EnableAnonymousAccess pulumi.BoolPtrInput
-	// Specifies whether to enable the ACL feature.
-	// true: enables the ACL feature.
-	// false: disables the ACL feature.
+	// (String) Specifies whether to enable the ACL feature. Valid values:
 	Enabled pulumi.StringPtrInput
 	// Specifies whether to enable encryption in transit. Valid values:
-	// true: enables encryption in transit.
-	// false: disables encryption in transit. Default value: false.
 	EncryptData pulumi.BoolPtrInput
 	// The ID of the file system.
 	FileSystemId pulumi.StringPtrInput
-	// The home directory of each user. Each user-specific home directory must meet the following requirements:\
-	// Each segment starts with a forward slash (/) or a backslash (\).
-	// Each segment does not contain the following special characters: <>":?*.
-	// Each segment is 0 to 255 characters in length.
-	// The total length is 0 to 32,767 characters.
-	// For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+	// The home directory of each user. Each user-specific home directory must meet the following requirements:
+	// - Each segment starts with a forward slash (`/`) or a backslash (`\`).
+	// - Each segment does not contain the following special characters: `<>":?*.`
+	// - Each segment is 0 to 255 characters in length.
+	// - The total length is 0 to 32,767 characters.
+	// - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
 	HomeDirPath pulumi.StringPtrInput
 	// The string that is generated after the system encodes the keytab file by using Base64.
 	Keytab pulumi.StringPtrInput
-	// RThe string that is generated after the system encodes the keytab file by using MD5.
+	// The string that is generated after the system encodes the keytab file by using MD5.
 	KeytabMd5 pulumi.StringPtrInput
 	// Specifies whether to deny access from non-encrypted clients. Valid values:
-	// true: The file system denies access from non-encrypted clients.
-	// false: The file system allows access from non-encrypted clients. Default value: false.
 	RejectUnencryptedAccess pulumi.BoolPtrInput
 	// The ID of a super admin. The ID must meet the following requirements:
-	// The ID starts with S and does not contain letters except S.
-	// The ID contains at least three hyphens (-) as delimiters.
-	// Example: S-1-5-22 and S-1-5-22-23.
+	// - The ID starts with `S` and does not contain letters except `S`.
+	// - The ID contains at least three hyphens (`-`) as delimiters.
+	// - Example: `S-1-5-22` and `S-1-5-22-23`.
 	SuperAdminSid pulumi.StringPtrInput
 }
 
@@ -234,68 +210,56 @@ func SmbAclAttachmentExists(ctx *pulumi.Context,
 
 type smbAclAttachmentArgs struct {
 	// Specifies whether to allow anonymous access. Valid values:
-	// true: The file system allows anonymous access.
-	// false: The file system denies anonymous access. Default value: false.
 	EnableAnonymousAccess *bool `pulumi:"enableAnonymousAccess"`
 	// Specifies whether to enable encryption in transit. Valid values:
-	// true: enables encryption in transit.
-	// false: disables encryption in transit. Default value: false.
 	EncryptData *bool `pulumi:"encryptData"`
 	// The ID of the file system.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The home directory of each user. Each user-specific home directory must meet the following requirements:\
-	// Each segment starts with a forward slash (/) or a backslash (\).
-	// Each segment does not contain the following special characters: <>":?*.
-	// Each segment is 0 to 255 characters in length.
-	// The total length is 0 to 32,767 characters.
-	// For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+	// The home directory of each user. Each user-specific home directory must meet the following requirements:
+	// - Each segment starts with a forward slash (`/`) or a backslash (`\`).
+	// - Each segment does not contain the following special characters: `<>":?*.`
+	// - Each segment is 0 to 255 characters in length.
+	// - The total length is 0 to 32,767 characters.
+	// - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
 	HomeDirPath *string `pulumi:"homeDirPath"`
 	// The string that is generated after the system encodes the keytab file by using Base64.
 	Keytab string `pulumi:"keytab"`
-	// RThe string that is generated after the system encodes the keytab file by using MD5.
+	// The string that is generated after the system encodes the keytab file by using MD5.
 	KeytabMd5 string `pulumi:"keytabMd5"`
 	// Specifies whether to deny access from non-encrypted clients. Valid values:
-	// true: The file system denies access from non-encrypted clients.
-	// false: The file system allows access from non-encrypted clients. Default value: false.
 	RejectUnencryptedAccess *bool `pulumi:"rejectUnencryptedAccess"`
 	// The ID of a super admin. The ID must meet the following requirements:
-	// The ID starts with S and does not contain letters except S.
-	// The ID contains at least three hyphens (-) as delimiters.
-	// Example: S-1-5-22 and S-1-5-22-23.
+	// - The ID starts with `S` and does not contain letters except `S`.
+	// - The ID contains at least three hyphens (`-`) as delimiters.
+	// - Example: `S-1-5-22` and `S-1-5-22-23`.
 	SuperAdminSid *string `pulumi:"superAdminSid"`
 }
 
 // The set of arguments for constructing a SmbAclAttachment resource.
 type SmbAclAttachmentArgs struct {
 	// Specifies whether to allow anonymous access. Valid values:
-	// true: The file system allows anonymous access.
-	// false: The file system denies anonymous access. Default value: false.
 	EnableAnonymousAccess pulumi.BoolPtrInput
 	// Specifies whether to enable encryption in transit. Valid values:
-	// true: enables encryption in transit.
-	// false: disables encryption in transit. Default value: false.
 	EncryptData pulumi.BoolPtrInput
 	// The ID of the file system.
 	FileSystemId pulumi.StringInput
-	// The home directory of each user. Each user-specific home directory must meet the following requirements:\
-	// Each segment starts with a forward slash (/) or a backslash (\).
-	// Each segment does not contain the following special characters: <>":?*.
-	// Each segment is 0 to 255 characters in length.
-	// The total length is 0 to 32,767 characters.
-	// For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+	// The home directory of each user. Each user-specific home directory must meet the following requirements:
+	// - Each segment starts with a forward slash (`/`) or a backslash (`\`).
+	// - Each segment does not contain the following special characters: `<>":?*.`
+	// - Each segment is 0 to 255 characters in length.
+	// - The total length is 0 to 32,767 characters.
+	// - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
 	HomeDirPath pulumi.StringPtrInput
 	// The string that is generated after the system encodes the keytab file by using Base64.
 	Keytab pulumi.StringInput
-	// RThe string that is generated after the system encodes the keytab file by using MD5.
+	// The string that is generated after the system encodes the keytab file by using MD5.
 	KeytabMd5 pulumi.StringInput
 	// Specifies whether to deny access from non-encrypted clients. Valid values:
-	// true: The file system denies access from non-encrypted clients.
-	// false: The file system allows access from non-encrypted clients. Default value: false.
 	RejectUnencryptedAccess pulumi.BoolPtrInput
 	// The ID of a super admin. The ID must meet the following requirements:
-	// The ID starts with S and does not contain letters except S.
-	// The ID contains at least three hyphens (-) as delimiters.
-	// Example: S-1-5-22 and S-1-5-22-23.
+	// - The ID starts with `S` and does not contain letters except `S`.
+	// - The ID contains at least three hyphens (`-`) as delimiters.
+	// - Example: `S-1-5-22` and `S-1-5-22-23`.
 	SuperAdminSid pulumi.StringPtrInput
 }
 
@@ -386,28 +350,22 @@ func (o SmbAclAttachmentOutput) ToSmbAclAttachmentOutputWithContext(ctx context.
 	return o
 }
 
-// The method that is used to authenticate network identities.
+// (String) The method that is used to authenticate network identities.
 func (o SmbAclAttachmentOutput) AuthMethod() pulumi.StringOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.StringOutput { return v.AuthMethod }).(pulumi.StringOutput)
 }
 
 // Specifies whether to allow anonymous access. Valid values:
-// true: The file system allows anonymous access.
-// false: The file system denies anonymous access. Default value: false.
 func (o SmbAclAttachmentOutput) EnableAnonymousAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.BoolPtrOutput { return v.EnableAnonymousAccess }).(pulumi.BoolPtrOutput)
 }
 
-// Specifies whether to enable the ACL feature.
-// true: enables the ACL feature.
-// false: disables the ACL feature.
+// (String) Specifies whether to enable the ACL feature. Valid values:
 func (o SmbAclAttachmentOutput) Enabled() pulumi.StringOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.StringOutput { return v.Enabled }).(pulumi.StringOutput)
 }
 
 // Specifies whether to enable encryption in transit. Valid values:
-// true: enables encryption in transit.
-// false: disables encryption in transit. Default value: false.
 func (o SmbAclAttachmentOutput) EncryptData() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.BoolPtrOutput { return v.EncryptData }).(pulumi.BoolPtrOutput)
 }
@@ -417,12 +375,12 @@ func (o SmbAclAttachmentOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.StringOutput { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The home directory of each user. Each user-specific home directory must meet the following requirements:\
-// Each segment starts with a forward slash (/) or a backslash (\).
-// Each segment does not contain the following special characters: <>":?*.
-// Each segment is 0 to 255 characters in length.
-// The total length is 0 to 32,767 characters.
-// For example, if you create a user named A and the home directory is /home, the file system automatically creates a directory named /home/A when User A logs on to the file system. If the /home/A directory already exists, the file system does not create the directory.
+// The home directory of each user. Each user-specific home directory must meet the following requirements:
+// - Each segment starts with a forward slash (`/`) or a backslash (`\`).
+// - Each segment does not contain the following special characters: `<>":?*.`
+// - Each segment is 0 to 255 characters in length.
+// - The total length is 0 to 32,767 characters.
+// - For example, if you create a user named `A` and the home directory is `/home`, the file system automatically creates a directory named `/home/A` when User A logs on to the file system. If the `/home/A` directory already exists, the file system does not create the directory.
 func (o SmbAclAttachmentOutput) HomeDirPath() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.StringPtrOutput { return v.HomeDirPath }).(pulumi.StringPtrOutput)
 }
@@ -432,22 +390,20 @@ func (o SmbAclAttachmentOutput) Keytab() pulumi.StringOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.StringOutput { return v.Keytab }).(pulumi.StringOutput)
 }
 
-// RThe string that is generated after the system encodes the keytab file by using MD5.
+// The string that is generated after the system encodes the keytab file by using MD5.
 func (o SmbAclAttachmentOutput) KeytabMd5() pulumi.StringOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.StringOutput { return v.KeytabMd5 }).(pulumi.StringOutput)
 }
 
 // Specifies whether to deny access from non-encrypted clients. Valid values:
-// true: The file system denies access from non-encrypted clients.
-// false: The file system allows access from non-encrypted clients. Default value: false.
 func (o SmbAclAttachmentOutput) RejectUnencryptedAccess() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.BoolPtrOutput { return v.RejectUnencryptedAccess }).(pulumi.BoolPtrOutput)
 }
 
 // The ID of a super admin. The ID must meet the following requirements:
-// The ID starts with S and does not contain letters except S.
-// The ID contains at least three hyphens (-) as delimiters.
-// Example: S-1-5-22 and S-1-5-22-23.
+// - The ID starts with `S` and does not contain letters except `S`.
+// - The ID contains at least three hyphens (`-`) as delimiters.
+// - Example: `S-1-5-22` and `S-1-5-22-23`.
 func (o SmbAclAttachmentOutput) SuperAdminSid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *SmbAclAttachment) pulumi.StringPtrOutput { return v.SuperAdminSid }).(pulumi.StringPtrOutput)
 }

@@ -106,9 +106,23 @@ public class MetricRuleTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.alertTemplates);
     }
     /**
+     * The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     * 
+     */
+    @Export(name="appendMode", refs={String.class}, tree="[0]")
+    private Output</* @Nullable */ String> appendMode;
+
+    /**
+     * @return The mode in which existing alert rules are handled when the alert template is applied to the application group. Valid values:
+     * 
+     */
+    public Output<Optional<String>> appendMode() {
+        return Codegen.optional(this.appendMode);
+    }
+    /**
      * The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      * 
      */
     @Export(name="applyMode", refs={String.class}, tree="[0]")
@@ -117,7 +131,7 @@ public class MetricRuleTemplate extends com.pulumi.resources.CustomResource {
     /**
      * @return The mode in which the alert template is applied. Valid values:
      * - `GROUP_INSTANCE_FIRST`: The metrics in the application group take precedence.
-     * - ` ALARM_TEMPLATE_FIRST  `: The metrics specified in the alert template take precedence.
+     * - `ALARM_TEMPLATE_FIRST`: The metrics specified in the alert template take precedence.
      * 
      */
     public Output<Optional<String>> applyMode() {
@@ -208,14 +222,14 @@ public class MetricRuleTemplate extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.notifyLevel);
     }
     /**
-     * The version of the alert template.
+     * (String) The version of the alert template.
      * 
      */
     @Export(name="restVersion", refs={String.class}, tree="[0]")
     private Output<String> restVersion;
 
     /**
-     * @return The version of the alert template.
+     * @return (String) The version of the alert template.
      * 
      */
     public Output<String> restVersion() {

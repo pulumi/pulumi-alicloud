@@ -14,51 +14,51 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsImagePipelinePipelineResult
     {
         /// <summary>
-        /// The IDs of Alibaba Cloud accounts to which the image was shared.
+        /// (List) The IDs of Alibaba Cloud accounts to which the image was shared.
         /// </summary>
         public readonly ImmutableArray<string> AddAccounts;
         /// <summary>
-        /// The source image.
+        /// (String) The source image.
         /// </summary>
         public readonly string BaseImage;
         /// <summary>
-        /// The type of the source image.
+        /// (String) The type of the source image.
         /// </summary>
         public readonly string BaseImageType;
         /// <summary>
-        /// The content of the image template.
+        /// (String) The content of the image template.
         /// </summary>
         public readonly string BuildContent;
         /// <summary>
-        /// The time when the image template was created.
+        /// (String) The time when the image template was created.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Indicates whether the intermediate instance was released when the image failed to be created.
+        /// (Bool) Indicates whether the intermediate instance was released when the image failed to be created.
         /// </summary>
         public readonly bool DeleteInstanceOnFailure;
         /// <summary>
-        /// The description of the image template.
+        /// (String) The description of the image template.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Image Pipeline.
+        /// (String) The ID of the Image Pipeline.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name prefix of the created image.
+        /// (String) The name prefix of the created image.
         /// </summary>
         public readonly string ImageName;
         /// <summary>
-        /// The ID of the image template.
+        /// (String) The ID of the image template.
         /// </summary>
         public readonly string ImagePipelineId;
         /// <summary>
-        /// The instance type of the intermediate instance.
+        /// (String) The instance type of the intermediate instance.
         /// </summary>
         public readonly string InstanceType;
         /// <summary>
-        /// The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
+        /// (Int) The size of the outbound public bandwidth for the intermediate instance. Unit: `Mbit/s`.
         /// </summary>
         public readonly int InternetMaxBandwidthOut;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// The system disk size of the intermediate instance. Unit: `GiB`.
+        /// (Int) The system disk size of the intermediate instance. Unit: `GiB`.
         /// </summary>
         public readonly int SystemDiskSize;
         /// <summary>
@@ -78,11 +78,11 @@ namespace Pulumi.AliCloud.Ecs.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The IDs of regions to which to distribute the created image.
+        /// (List) The IDs of regions to which to distribute the created image.
         /// </summary>
         public readonly ImmutableArray<string> ToRegionIds;
         /// <summary>
-        /// The vswitch id.
+        /// (String) The vswitch id.
         /// </summary>
         public readonly string VswitchId;
 

@@ -137,7 +137,7 @@ namespace Pulumi.AliCloud.starRocks
         public Output<bool?> AutoRenew { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the node group.
+        /// (String) The creation time of the node group.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -191,7 +191,7 @@ namespace Pulumi.AliCloud.starRocks
         public Output<string?> LocalStorageInstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the node group.
+        /// (String) The ID of the node group.
         /// </summary>
         [Output("nodeGroupId")]
         public Output<string> NodeGroupId { get; private set; } = null!;
@@ -231,7 +231,7 @@ namespace Pulumi.AliCloud.starRocks
         public Output<string?> PromotionOptionNo { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the node group.
+        /// (String) The region ID of the node group.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -254,7 +254,7 @@ namespace Pulumi.AliCloud.starRocks
         public Output<string?> SpecType { get; private set; } = null!;
 
         /// <summary>
-        /// Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+        /// (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -461,7 +461,7 @@ namespace Pulumi.AliCloud.starRocks
         public Input<bool>? AutoRenew { get; set; }
 
         /// <summary>
-        /// The creation time of the node group.
+        /// (String) The creation time of the node group.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -515,7 +515,7 @@ namespace Pulumi.AliCloud.starRocks
         public Input<string>? LocalStorageInstanceType { get; set; }
 
         /// <summary>
-        /// The ID of the node group.
+        /// (String) The ID of the node group.
         /// </summary>
         [Input("nodeGroupId")]
         public Input<string>? NodeGroupId { get; set; }
@@ -555,7 +555,7 @@ namespace Pulumi.AliCloud.starRocks
         public Input<string>? PromotionOptionNo { get; set; }
 
         /// <summary>
-        /// The region ID of the node group.
+        /// (String) The region ID of the node group.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
@@ -578,7 +578,7 @@ namespace Pulumi.AliCloud.starRocks
         public Input<string>? SpecType { get; set; }
 
         /// <summary>
-        /// Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
+        /// (String) Node group status, including the following values:_FAILED: Creation failed._CONFIG: Modifying configuration._TIMEZONE: Modifying timezone._SCALING_OUT: Elastic scaling out._SCALING_IN: Elastic scaling in._OUT: Scaling out._IN: Scaling in._UP: Scaling up (upgrading configuration)._DOWN: Scaling down (downgrading configuration)._PUBLIC_NETWORK: Enabling public network._PUBLIC_NETWORK: Disabling public network._AZ: Switching availability zones.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

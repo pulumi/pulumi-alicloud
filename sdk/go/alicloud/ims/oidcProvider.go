@@ -20,6 +20,8 @@ import (
 //
 // > **NOTE:** Available since v1.210.0.
 //
+// > **NOTE:** The `fingerprints` value in the example below is a historical sample and does not match the current certificate of `https://oauth.aliyun.com`. `fingerprints` is the SHA-1 verification fingerprint of a CA certificate in the issuer's current HTTPS certificate chain, and the value changes whenever the issuer rotates its certificate. Replace it with the fingerprint of the issuer's current certificate before running `pulumi up`; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -68,6 +70,8 @@ import (
 //
 // ```
 //
+// The `fingerprints` value in this example is a historical sample. Before you run `pulumi up`, replace it with the SHA-1 fingerprint of a CA certificate in the issuer's current HTTPS certificate chain; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`. See the note at the top of this page and the `fingerprints` argument reference below for how to obtain and rotate the fingerprint.
+//
 // 📚 Need more examples? VIEW MORE EXAMPLES
 //
 // ## Import
@@ -80,15 +84,15 @@ import (
 type OidcProvider struct {
 	pulumi.CustomResourceState
 
-	// ARN of OIDC identity provider.
+	// (String) ARN of OIDC identity provider.
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// Client ID.
 	ClientIds pulumi.StringArrayOutput `pulumi:"clientIds"`
-	// Creation Time (UTC time).
+	// (String) Creation Time (UTC time).
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Description of OIDC identity provider.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The authentication fingerprint of the HTTPS CA certificate.
+	// The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
 	Fingerprints pulumi.StringArrayOutput `pulumi:"fingerprints"`
 	// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
 	// Unit: hours. Value range: 1~168.
@@ -135,15 +139,15 @@ func GetOidcProvider(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering OidcProvider resources.
 type oidcProviderState struct {
-	// ARN of OIDC identity provider.
+	// (String) ARN of OIDC identity provider.
 	Arn *string `pulumi:"arn"`
 	// Client ID.
 	ClientIds []string `pulumi:"clientIds"`
-	// Creation Time (UTC time).
+	// (String) Creation Time (UTC time).
 	CreateTime *string `pulumi:"createTime"`
 	// Description of OIDC identity provider.
 	Description *string `pulumi:"description"`
-	// The authentication fingerprint of the HTTPS CA certificate.
+	// The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
 	Fingerprints []string `pulumi:"fingerprints"`
 	// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
 	// Unit: hours. Value range: 1~168.
@@ -155,15 +159,15 @@ type oidcProviderState struct {
 }
 
 type OidcProviderState struct {
-	// ARN of OIDC identity provider.
+	// (String) ARN of OIDC identity provider.
 	Arn pulumi.StringPtrInput
 	// Client ID.
 	ClientIds pulumi.StringArrayInput
-	// Creation Time (UTC time).
+	// (String) Creation Time (UTC time).
 	CreateTime pulumi.StringPtrInput
 	// Description of OIDC identity provider.
 	Description pulumi.StringPtrInput
-	// The authentication fingerprint of the HTTPS CA certificate.
+	// The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
 	Fingerprints pulumi.StringArrayInput
 	// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
 	// Unit: hours. Value range: 1~168.
@@ -189,7 +193,7 @@ type oidcProviderArgs struct {
 	ClientIds []string `pulumi:"clientIds"`
 	// Description of OIDC identity provider.
 	Description *string `pulumi:"description"`
-	// The authentication fingerprint of the HTTPS CA certificate.
+	// The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
 	Fingerprints []string `pulumi:"fingerprints"`
 	// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
 	// Unit: hours. Value range: 1~168.
@@ -206,7 +210,7 @@ type OidcProviderArgs struct {
 	ClientIds pulumi.StringArrayInput
 	// Description of OIDC identity provider.
 	Description pulumi.StringPtrInput
-	// The authentication fingerprint of the HTTPS CA certificate.
+	// The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
 	Fingerprints pulumi.StringArrayInput
 	// The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
 	// Unit: hours. Value range: 1~168.
@@ -304,7 +308,7 @@ func (o OidcProviderOutput) ToOidcProviderOutputWithContext(ctx context.Context)
 	return o
 }
 
-// ARN of OIDC identity provider.
+// (String) ARN of OIDC identity provider.
 func (o OidcProviderOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *OidcProvider) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
@@ -314,7 +318,7 @@ func (o OidcProviderOutput) ClientIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OidcProvider) pulumi.StringArrayOutput { return v.ClientIds }).(pulumi.StringArrayOutput)
 }
 
-// Creation Time (UTC time).
+// (String) Creation Time (UTC time).
 func (o OidcProviderOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *OidcProvider) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -324,7 +328,7 @@ func (o OidcProviderOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *OidcProvider) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The authentication fingerprint of the HTTPS CA certificate.
+// The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl sClient -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
 func (o OidcProviderOutput) Fingerprints() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *OidcProvider) pulumi.StringArrayOutput { return v.Fingerprints }).(pulumi.StringArrayOutput)
 }

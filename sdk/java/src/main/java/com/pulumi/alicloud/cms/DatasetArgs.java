@@ -47,14 +47,14 @@ public final class DatasetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The schema definition of the dataset, in JSON format.
+     * The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
      * 
      */
     @Import(name="schema", required=true)
     private Output<String> schema;
 
     /**
-     * @return The schema definition of the dataset, in JSON format.
+     * @return The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
      * 
      */
     public Output<String> schema() {
@@ -146,7 +146,7 @@ public final class DatasetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schema The schema definition of the dataset, in JSON format.
+         * @param schema The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class DatasetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param schema The schema definition of the dataset, in JSON format.
+         * @param schema The schema definition of the dataset, in JSON format. Each key is a field name and its value is an object that declares the field `type`, for example `{&#34;metric&#34;:{&#34;type&#34;:&#34;text&#34;}}`.
          * 
          * @return builder
          * 

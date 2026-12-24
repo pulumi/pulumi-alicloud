@@ -11,7 +11,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.123.1.
  *
- * > **NOTE** Only one of `privateIpAddresses` or `secondaryPrivateIpAddressCount` can be specified when assign private IPs.
+ * > **NOTE:** Only one of `privateIpAddresses` or `secondaryPrivateIpAddressCount` can be specified when assign private IPs.
  *
  * ## Example Usage
  *
@@ -119,23 +119,27 @@ export class EcsNetworkInterface extends pulumi.CustomResource {
      */
     declare public readonly instanceType: pulumi.Output<string>;
     /**
-     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
+     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
      */
     declare public readonly ipv4PrefixCount: pulumi.Output<number>;
     /**
-     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
      */
     declare public readonly ipv4Prefixes: pulumi.Output<string[]>;
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      */
     declare public readonly ipv6AddressCount: pulumi.Output<number>;
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
      */
     declare public readonly ipv6Addresses: pulumi.Output<string[]>;
     /**
-     * The MAC address of the ENI.
+     * (String) The MAC address of the ENI.
      */
     declare public /*out*/ readonly mac: pulumi.Output<string>;
     /**
@@ -153,27 +157,27 @@ export class EcsNetworkInterface extends pulumi.CustomResource {
      */
     declare public readonly networkInterfaceTrafficMode: pulumi.Output<string>;
     /**
-     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `privateIp`.
      */
     declare public readonly primaryIpAddress: pulumi.Output<string>;
     /**
-     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
+     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      *
      * @deprecated Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
      */
     declare public readonly privateIp: pulumi.Output<string>;
     /**
-     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      */
     declare public readonly privateIpAddresses: pulumi.Output<string[]>;
     /**
-     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead
      */
     declare public readonly privateIps: pulumi.Output<string[]>;
     /**
-     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead
+     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead
      */
@@ -187,15 +191,19 @@ export class EcsNetworkInterface extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
     /**
-     * The number of private IP addresses that can be automatically created by ECS.
+     * The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      */
     declare public readonly secondaryPrivateIpAddressCount: pulumi.Output<number>;
     /**
-     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+     *
+     * > **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      */
     declare public readonly securityGroupIds: pulumi.Output<string[]>;
     /**
-     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+     *
+     * > **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      *
      * @deprecated Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead
      */
@@ -205,7 +213,7 @@ export class EcsNetworkInterface extends pulumi.CustomResource {
      */
     declare public readonly sourceDestCheck: pulumi.Output<boolean | undefined>;
     /**
-     * The status of the ENI.
+     * (String) The status of the ENI.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -308,23 +316,27 @@ export interface EcsNetworkInterfaceState {
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
+     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
      */
     ipv4PrefixCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
      */
     ipv4Prefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      */
     ipv6AddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
      */
     ipv6Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The MAC address of the ENI.
+     * (String) The MAC address of the ENI.
      */
     mac?: pulumi.Input<string | undefined>;
     /**
@@ -342,27 +354,27 @@ export interface EcsNetworkInterfaceState {
      */
     networkInterfaceTrafficMode?: pulumi.Input<string | undefined>;
     /**
-     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `privateIp`.
      */
     primaryIpAddress?: pulumi.Input<string | undefined>;
     /**
-     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
+     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      *
      * @deprecated Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
      */
     privateIp?: pulumi.Input<string | undefined>;
     /**
-     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      */
     privateIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead
      */
     privateIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead
+     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead
      */
@@ -376,15 +388,19 @@ export interface EcsNetworkInterfaceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The number of private IP addresses that can be automatically created by ECS.
+     * The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
     /**
-     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+     *
+     * > **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+     *
+     * > **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      *
      * @deprecated Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead
      */
@@ -394,7 +410,7 @@ export interface EcsNetworkInterfaceState {
      */
     sourceDestCheck?: pulumi.Input<boolean | undefined>;
     /**
-     * The status of the ENI.
+     * (String) The status of the ENI.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -424,19 +440,23 @@ export interface EcsNetworkInterfaceArgs {
      */
     instanceType?: pulumi.Input<string | undefined>;
     /**
-     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
+     * The number of IPv4 prefixes that can be automatically created by ECS. Valid values: `1` to `10`. This parameter conflicts with `ipv4Prefixes`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv4Prefixes` and `ipv4PrefixCount` parameters.
      */
     ipv4PrefixCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10.
+     * A list of IPv4 prefixes to be assigned to the ENI. Support up to 10. This parameter conflicts with `ipv4PrefixCount`, `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIpsCount`.
      */
     ipv4Prefixes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: 1 to 10. **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
+     * The number of IPv6 addresses to randomly generate for the primary ENI. Valid values: `1` to `10`. It conflicts with `ipv6Addresses`.
+     *
+     * > **NOTE:** You cannot specify both the `ipv6Addresses` and `ipv6AddressCount` parameters.
      */
     ipv6AddressCount?: pulumi.Input<number | undefined>;
     /**
-     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10.
+     * A list of IPv6 address to be assigned to the primary ENI. Support up to 10. It conflicts with `ipv6AddressCount`.
      */
     ipv6Addresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -454,27 +474,27 @@ export interface EcsNetworkInterfaceArgs {
      */
     networkInterfaceTrafficMode?: pulumi.Input<string | undefined>;
     /**
-     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random.
+     * The primary private IP address of the ENI. The specified IP address must be available within the CIDR block of the VSwitch. If this parameter is not specified, an available IP address is assigned from the VSwitch CIDR block at random. This parameter conflicts with `privateIp`.
      */
     primaryIpAddress?: pulumi.Input<string | undefined>;
     /**
-     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead
+     * Field `privateIp` has been deprecated from provider version 1.123.1. New field `primaryIpAddress` instead. This parameter conflicts with `primaryIpAddress`.
      *
      * @deprecated Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
      */
     privateIp?: pulumi.Input<string | undefined>;
     /**
-     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs.
+     * Specifies secondary private IP address N of the ENI. This IP address must be an available IP address within the CIDR block of the VSwitch to which the ENI belongs. This parameter conflicts with `privateIps`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      */
     privateIpAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead
+     * Field `privateIps` has been deprecated from provider version 1.123.1. New field `privateIpAddresses` instead. This parameter conflicts with `privateIpAddresses`, `secondaryPrivateIpAddressCount`, `privateIpsCount`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips' has been deprecated from provider version 1.123.1. New field 'private_ip_addresses' instead
      */
     privateIps?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead
+     * Field `privateIpsCount` has been deprecated from provider version 1.123.1. New field `secondaryPrivateIpAddressCount` instead. This parameter conflicts with `secondaryPrivateIpAddressCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      *
      * @deprecated Field 'private_ips_count' has been deprecated from provider version 1.123.1. New field 'secondary_private_ip_address_count' instead
      */
@@ -488,15 +508,19 @@ export interface EcsNetworkInterfaceArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The number of private IP addresses that can be automatically created by ECS.
+     * The number of private IP addresses that can be automatically created by ECS. This parameter conflicts with `privateIpsCount`, `privateIpAddresses`, `privateIps`, `ipv4Prefixes`, `ipv4PrefixCount`.
      */
     secondaryPrivateIpAddressCount?: pulumi.Input<number | undefined>;
     /**
-     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * The ID of security group N. The security groups and the ENI must belong to the same VPC. The valid values of N are based on the maximum number of security groups to which an ENI can be added. This parameter conflicts with `securityGroups`.
+     *
+     * > **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      */
     securityGroupIds?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
+     * Field `securityGroups` has been deprecated from provider version 1.123.1. New field `securityGroupIds` instead. This parameter conflicts with `securityGroupIds`.
+     *
+     * > **NOTE:** Either `securityGroupIds` or `securityGroups` must be set with valid security group IDs.
      *
      * @deprecated Field 'security_groups' has been deprecated from provider version 1.123.1. New field 'security_group_ids' instead
      */

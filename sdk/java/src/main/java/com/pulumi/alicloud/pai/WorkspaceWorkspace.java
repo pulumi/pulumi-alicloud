@@ -75,14 +75,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:pai/workspaceWorkspace:WorkspaceWorkspace")
 public class WorkspaceWorkspace extends com.pulumi.resources.CustomResource {
     /**
-     * The UTC time when the workspace is created. The time format is ISO8601.
+     * (String) The UTC time when the workspace is created. The time format is ISO8601.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The UTC time when the workspace is created. The time format is ISO8601.
+     * @return (String) The UTC time when the workspace is created. The time format is ISO8601.
      * 
      */
     public Output<String> createTime() {
@@ -149,14 +149,14 @@ public class WorkspaceWorkspace extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * Workspace state, possible values:
+     * (String) Workspace state, possible values:
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Workspace state, possible values:
+     * @return (String) Workspace state, possible values:
      * 
      */
     public Output<String> status() {

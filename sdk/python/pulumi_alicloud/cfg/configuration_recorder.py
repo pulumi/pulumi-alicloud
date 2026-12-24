@@ -24,7 +24,7 @@ class ConfigurationRecorderArgs:
         """
         The set of arguments for constructing a ConfigurationRecorder resource.
 
-        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
                * If you use an ordinary account, the `resource_types` supports the update operation after the process of creation is completed.
                * If you use an enterprise account, the `resource_types` does not support updating.
@@ -38,7 +38,7 @@ class ConfigurationRecorderArgs:
     @pulumi.getter(name="enterpriseEdition")
     def enterprise_edition(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
         """
         return pulumi.get(self, "enterprise_edition")
 
@@ -72,13 +72,13 @@ class _ConfigurationRecorderState:
         """
         Input properties used for looking up and filtering ConfigurationRecorder resources.
 
-        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
-        :param pulumi.Input[_builtins.str] organization_enable_status: Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
-        :param pulumi.Input[_builtins.int] organization_master_id: The ID of the Enterprise management account.
+        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
+        :param pulumi.Input[_builtins.str] organization_enable_status: (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+        :param pulumi.Input[_builtins.int] organization_master_id: (Int) The ID of the Enterprise management account.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
                * If you use an ordinary account, the `resource_types` supports the update operation after the process of creation is completed.
                * If you use an enterprise account, the `resource_types` does not support updating.
-        :param pulumi.Input[_builtins.str] status: Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+        :param pulumi.Input[_builtins.str] status: (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
         """
         if enterprise_edition is not None:
             pulumi.set(__self__, "enterprise_edition", enterprise_edition)
@@ -95,7 +95,7 @@ class _ConfigurationRecorderState:
     @pulumi.getter(name="enterpriseEdition")
     def enterprise_edition(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
-        Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
         """
         return pulumi.get(self, "enterprise_edition")
 
@@ -107,7 +107,7 @@ class _ConfigurationRecorderState:
     @pulumi.getter(name="organizationEnableStatus")
     def organization_enable_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+        (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
         """
         return pulumi.get(self, "organization_enable_status")
 
@@ -119,7 +119,7 @@ class _ConfigurationRecorderState:
     @pulumi.getter(name="organizationMasterId")
     def organization_master_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The ID of the Enterprise management account.
+        (Int) The ID of the Enterprise management account.
         """
         return pulumi.get(self, "organization_master_id")
 
@@ -145,7 +145,7 @@ class _ConfigurationRecorderState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+        (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
         """
         return pulumi.get(self, "status")
 
@@ -196,7 +196,7 @@ class ConfigurationRecorder(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
                * If you use an ordinary account, the `resource_types` supports the update operation after the process of creation is completed.
                * If you use an enterprise account, the `resource_types` does not support updating.
@@ -291,13 +291,13 @@ class ConfigurationRecorder(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
-        :param pulumi.Input[_builtins.str] organization_enable_status: Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
-        :param pulumi.Input[_builtins.int] organization_master_id: The ID of the Enterprise management account.
+        :param pulumi.Input[_builtins.bool] enterprise_edition: Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
+        :param pulumi.Input[_builtins.str] organization_enable_status: (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+        :param pulumi.Input[_builtins.int] organization_master_id: (Int) The ID of the Enterprise management account.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] resource_types: A list of resource types to be monitored. [Resource types that support Cloud Config.](https://www.alibabacloud.com/help/en/doc-detail/127411.htm)
                * If you use an ordinary account, the `resource_types` supports the update operation after the process of creation is completed.
                * If you use an enterprise account, the `resource_types` does not support updating.
-        :param pulumi.Input[_builtins.str] status: Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+        :param pulumi.Input[_builtins.str] status: (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -330,7 +330,7 @@ class ConfigurationRecorder(pulumi.CustomResource):
     @pulumi.getter(name="enterpriseEdition")
     def enterprise_edition(self) -> pulumi.Output[_builtins.bool]:
         """
-        Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource alicloud_config_aggregator.
+        Whether to use the enterprise version configuration audit. Valid values: `true` and `false`. Default value `false`. For enterprise accounts, We recommend you to use the resource `cfg.Aggregator`.
         """
         return pulumi.get(self, "enterprise_edition")
 
@@ -338,7 +338,7 @@ class ConfigurationRecorder(pulumi.CustomResource):
     @pulumi.getter(name="organizationEnableStatus")
     def organization_enable_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
+        (String) Enterprise version configuration audit enabled status. Values: `REGISTRABLE`: Not enabled, `BUILDING`: Building and `REGISTERED`: Enabled.
         """
         return pulumi.get(self, "organization_enable_status")
 
@@ -346,7 +346,7 @@ class ConfigurationRecorder(pulumi.CustomResource):
     @pulumi.getter(name="organizationMasterId")
     def organization_master_id(self) -> pulumi.Output[_builtins.int]:
         """
-        The ID of the Enterprise management account.
+        (Int) The ID of the Enterprise management account.
         """
         return pulumi.get(self, "organization_master_id")
 
@@ -364,7 +364,7 @@ class ConfigurationRecorder(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
+        (String) Status of resource monitoring. Values: `REGISTRABLE`: Not registered, `BUILDING`: Under construction, `REGISTERED`: Registered and `REBUILDING`: Rebuilding.
         """
         return pulumi.get(self, "status")
 

@@ -6,6 +6,27 @@ import * as inputs from "../types/input";
 import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
+/**
+ * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+ *
+ * > **NOTE:** Available since v1.62.0.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * export = async () => {
+ *     const instance = await alicloud.yundun.getDBAuditInstance({
+ *         descriptionRegex: "^dbaudit",
+ *     });
+ *     return {
+ *         instance: instanceAlicloudYundunDbauditInstance.map(__item => __item.id),
+ *     };
+ * }
+ * ```
+ */
 export function getDBAuditInstance(args?: GetDBAuditInstanceArgs, opts?: pulumi.InvokeOptions): Promise<GetDBAuditInstanceResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -21,9 +42,32 @@ export function getDBAuditInstance(args?: GetDBAuditInstanceArgs, opts?: pulumi.
  * A collection of arguments for invoking getDBAuditInstance.
  */
 export interface GetDBAuditInstanceArgs {
+    /**
+     * A regex string to filter results by the instance description.
+     */
     descriptionRegex?: string;
+    /**
+     * Matched instance IDs to filter data source result.
+     */
     ids?: string[];
+    /**
+     * File name to persist data source output.
+     */
     outputFile?: string;
+    /**
+     * A map of tags assigned to the dbaudit instance. It must be in the format:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as alicloud from "@pulumi/alicloud";
+     *
+     * const instance = alicloud.yundun.getDBAuditInstance({
+     *     tags: {
+     *         tagKey1: "tagValue1",
+     *     },
+     * });
+     * ```
+     */
     tags?: {[key: string]: string};
 }
 
@@ -32,16 +76,46 @@ export interface GetDBAuditInstanceArgs {
  */
 export interface GetDBAuditInstanceResult {
     readonly descriptionRegex?: string;
+    /**
+     * (List) A list of instance descriptions.
+     */
     readonly descriptions: string[];
     /**
      * The provider-assigned unique ID for this managed resource.
      */
     readonly id: string;
     readonly ids: string[];
+    /**
+     * A list of apis.
+     */
     readonly instances: outputs.yundun.GetDBAuditInstanceInstance[];
     readonly outputFile?: string;
+    /**
+     * (Optional, Map) A map of tags assigned to the dbaudit instance.
+     */
     readonly tags?: {[key: string]: string};
 }
+/**
+ * This data source provides a list of cloud DBAudit instances in an Alibaba Cloud account according to the specified filters.
+ *
+ * > **NOTE:** Available since v1.62.0.
+ *
+ * ## Example Usage
+ *
+ * ```typescript
+ * import * as pulumi from "@pulumi/pulumi";
+ * import * as alicloud from "@pulumi/alicloud";
+ *
+ * export = async () => {
+ *     const instance = await alicloud.yundun.getDBAuditInstance({
+ *         descriptionRegex: "^dbaudit",
+ *     });
+ *     return {
+ *         instance: instanceAlicloudYundunDbauditInstance.map(__item => __item.id),
+ *     };
+ * }
+ * ```
+ */
 export function getDBAuditInstanceOutput(args?: GetDBAuditInstanceOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetDBAuditInstanceResult> {
     args = args || {};
     opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts || {});
@@ -57,8 +131,31 @@ export function getDBAuditInstanceOutput(args?: GetDBAuditInstanceOutputArgs, op
  * A collection of arguments for invoking getDBAuditInstance.
  */
 export interface GetDBAuditInstanceOutputArgs {
+    /**
+     * A regex string to filter results by the instance description.
+     */
     descriptionRegex?: pulumi.Input<string | undefined>;
+    /**
+     * Matched instance IDs to filter data source result.
+     */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
+    /**
+     * File name to persist data source output.
+     */
     outputFile?: pulumi.Input<string | undefined>;
+    /**
+     * A map of tags assigned to the dbaudit instance. It must be in the format:
+     *
+     * ```typescript
+     * import * as pulumi from "@pulumi/pulumi";
+     * import * as alicloud from "@pulumi/alicloud";
+     *
+     * const instance = alicloud.yundun.getDBAuditInstance({
+     *     tags: {
+     *         tagKey1: "tagValue1",
+     *     },
+     * });
+     * ```
+     */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
 }

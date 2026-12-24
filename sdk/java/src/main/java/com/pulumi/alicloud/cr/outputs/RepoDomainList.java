@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class RepoDomainList {
     /**
-     * @return Domain of internal endpoint, only in some regions.
+     * @return (String) Domain of internal endpoint, only in some regions.
      * 
      */
     private @Nullable String internal;
     /**
-     * @return Domain of public endpoint.
+     * @return (String) Domain of public endpoint.
      * 
      */
     private @Nullable String public_;
     /**
-     * @return Domain of vpc endpoint.
+     * @return (String) Domain of vpc endpoint.
      * 
      */
     private @Nullable String vpc;
 
     private RepoDomainList() {}
     /**
-     * @return Domain of internal endpoint, only in some regions.
+     * @return (String) Domain of internal endpoint, only in some regions.
      * 
      */
     public Optional<String> internal() {
         return Optional.ofNullable(this.internal);
     }
     /**
-     * @return Domain of public endpoint.
+     * @return (String) Domain of public endpoint.
      * 
      */
     public Optional<String> public_() {
         return Optional.ofNullable(this.public_);
     }
     /**
-     * @return Domain of vpc endpoint.
+     * @return (String) Domain of vpc endpoint.
      * 
      */
     public Optional<String> vpc() {

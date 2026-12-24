@@ -16,12 +16,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAggregateDeliveriesResult {
     /**
-     * @return The ID of the Aggregator.
+     * @return (String) The ID of the Aggregator.
      * 
      */
     private String aggregatorId;
     /**
-     * @return A list of Config Aggregate Deliveries. Each element contains the following attributes:
+     * @return A list of Config Aggregate Deliveries.
      * 
      */
     private List<GetAggregateDeliveriesDelivery> deliveries;
@@ -33,27 +33,27 @@ public final class GetAggregateDeliveriesResult {
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Aggregate Delivery names.
+     * @return (List) A list of Aggregate Delivery names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+     * @return (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
      * 
      */
     private @Nullable Integer status;
 
     private GetAggregateDeliveriesResult() {}
     /**
-     * @return The ID of the Aggregator.
+     * @return (String) The ID of the Aggregator.
      * 
      */
     public String aggregatorId() {
         return this.aggregatorId;
     }
     /**
-     * @return A list of Config Aggregate Deliveries. Each element contains the following attributes:
+     * @return A list of Config Aggregate Deliveries.
      * 
      */
     public List<GetAggregateDeliveriesDelivery> deliveries() {
@@ -73,7 +73,7 @@ public final class GetAggregateDeliveriesResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Aggregate Delivery names.
+     * @return (List) A list of Aggregate Delivery names.
      * 
      */
     public List<String> names() {
@@ -83,7 +83,7 @@ public final class GetAggregateDeliveriesResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
+     * @return (Int) The status of the delivery method. Valid values: `0`: The delivery method is disabled. `1`: The delivery destination is enabled.
      * 
      */
     public Optional<Integer> status() {

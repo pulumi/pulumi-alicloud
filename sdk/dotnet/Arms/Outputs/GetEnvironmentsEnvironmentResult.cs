@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetEnvironmentsEnvironmentResult
     {
         /// <summary>
-        /// The ID of the resource bound to the environment instance.
+        /// (String) The ID of the resource bound to the environment instance.
         /// </summary>
         public readonly string BindResourceId;
         /// <summary>
-        /// The resource type.
+        /// (String) The resource type.
         /// </summary>
         public readonly string BindResourceType;
         /// <summary>
-        /// The CIDR block that is bound to the VPC.
+        /// (String) The CIDR block that is bound to the VPC.
         /// </summary>
         public readonly string BindVpcCidr;
         /// <summary>
-        /// The ID of the environment instance.
+        /// (String) The ID of the environment instance.
         /// </summary>
         public readonly string EnvironmentId;
         /// <summary>
-        /// The name of the environment instance.
+        /// (String) The name of the environment instance.
         /// </summary>
         public readonly string EnvironmentName;
         /// <summary>
@@ -38,27 +38,27 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string EnvironmentType;
         /// <summary>
-        /// The unique ID of the Grafana data source.
+        /// (String) The unique ID of the Grafana data source.
         /// </summary>
         public readonly string GrafanaDatasourceUid;
         /// <summary>
-        /// The unique ID of the Grafana directory.
+        /// (String) The unique ID of the Grafana directory.
         /// </summary>
         public readonly string GrafanaFolderUid;
         /// <summary>
-        /// The ID of the environment instance.
+        /// (String) The ID of the environment instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether agents or exporters are managed.
+        /// (String) Indicates whether agents or exporters are managed.
         /// </summary>
         public readonly string ManagedType;
         /// <summary>
-        /// The ID of the Prometheus instance.
+        /// (String) The ID of the Prometheus instance.
         /// </summary>
         public readonly string PrometheusInstanceId;
         /// <summary>
-        /// The region ID.
+        /// (String) The region ID.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         public readonly string UserId;
 

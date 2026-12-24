@@ -7,11 +7,11 @@ import * as outputs from "../types/output";
 import * as utilities from "../utilities";
 
 /**
- * This data source provides the ots search index of the current Alibaba Cloud user.
+ * This data source provides the OTS search indexes of the current Alibaba Cloud user.
  *
  * For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0+.
  *
  * ## Example Usage
  *
@@ -23,9 +23,9 @@ import * as utilities from "../utilities";
  *     instanceName: "sample-instance",
  *     tableName: "sample-table",
  *     nameRegex: "sample-search-index",
- *     outputFile: "search-indexs.txt",
+ *     outputFile: "search-indexes.txt",
  * });
- * export const firstSearchIndexId = searchIndexDs.then(searchIndexDs => searchIndexDs.indexs[0].id);
+ * export const firstSearchIndexId = searchIndexDs.then(searchIndexDs => searchIndexDs.indexes?.[0]?.id);
  * ```
  */
 export function getSearchIndexes(args: GetSearchIndexesArgs, opts?: pulumi.InvokeOptions): Promise<GetSearchIndexesResult> {
@@ -74,34 +74,34 @@ export interface GetSearchIndexesResult {
      */
     readonly id: string;
     /**
-     * A list of search index IDs.
+     * (List) A list of search index IDs.
      */
     readonly ids: string[];
     /**
-     * A list of indexes. Each element contains the following attributes:
+     * A list of indexes.
      */
     readonly indexes: outputs.ots.GetSearchIndexesIndex[];
     /**
-     * The OTS instance name.
+     * (String) The OTS instance name.
      */
     readonly instanceName: string;
     readonly nameRegex?: string;
     /**
-     * A list of search index  names.
+     * (List) A list of search index  names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The table name of the OTS which could not be changed.
+     * (String) The table name of the OTS which could not be changed.
      */
     readonly tableName: string;
 }
 /**
- * This data source provides the ots search index of the current Alibaba Cloud user.
+ * This data source provides the OTS search indexes of the current Alibaba Cloud user.
  *
  * For information about OTS search index and how to use it, see [Search index overview](https://www.alibabacloud.com/help/en/tablestore/latest/search-index-overview).
  *
- * > **NOTE:** Available in v1.187.0+.
+ * > **NOTE:** Available since v1.187.0+.
  *
  * ## Example Usage
  *
@@ -113,9 +113,9 @@ export interface GetSearchIndexesResult {
  *     instanceName: "sample-instance",
  *     tableName: "sample-table",
  *     nameRegex: "sample-search-index",
- *     outputFile: "search-indexs.txt",
+ *     outputFile: "search-indexes.txt",
  * });
- * export const firstSearchIndexId = searchIndexDs.then(searchIndexDs => searchIndexDs.indexs[0].id);
+ * export const firstSearchIndexId = searchIndexDs.then(searchIndexDs => searchIndexDs.indexes?.[0]?.id);
  * ```
  */
 export function getSearchIndexesOutput(args: GetSearchIndexesOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetSearchIndexesResult> {

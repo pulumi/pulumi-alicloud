@@ -135,7 +135,7 @@ namespace Pulumi.AliCloud.Governance
         public Output<int?> PayerAccountId { get; private set; } = null!;
 
         /// <summary>
-        /// Account registration status. Value:
+        /// (String) Account registration status. Value:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -327,7 +327,7 @@ namespace Pulumi.AliCloud.Governance
         public Input<int>? PayerAccountId { get; set; }
 
         /// <summary>
-        /// Account registration status. Value:
+        /// (String) Account registration status. Value:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

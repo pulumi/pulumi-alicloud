@@ -16,218 +16,218 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetFunctionsFunction {
     /**
-     * @return The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+     * @return (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
      * 
      */
     private Integer caPort;
     /**
-     * @return Checksum (crc64) of the function code.
+     * @return (String) Checksum (crc64) of the function code.
      * 
      */
     private String codeChecksum;
     /**
-     * @return Function code size in bytes.
+     * @return (Int) Function code size in bytes.
      * 
      */
     private Integer codeSize;
     /**
-     * @return Function creation time.
+     * @return (String) Function creation time.
      * 
      */
     private String creationTime;
     /**
-     * @return The configuration for custom container runtime. It contains following attributes:
+     * @return (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
      * 
      */
     private @Nullable GetFunctionsFunctionCustomContainerConfig customContainerConfig;
     /**
-     * @return Function description.
+     * @return (String) Function description.
      * 
      */
     private String description;
     /**
-     * @return A map that defines environment variables for the function.
+     * @return (Map) A map that defines environment variables for the function.
      * 
      */
     private Map<String,String> environmentVariables;
     /**
-     * @return Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+     * @return (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
      * 
      */
     private String handler;
     /**
-     * @return Function ID.
+     * @return (String) Function ID.
      * 
      */
     private String id;
     /**
-     * @return The maximum length of time, in seconds, that the function&#39;s initialization should be run for.
+     * @return (Int) The maximum length of time, in seconds, that the function&#39;s initialization should be run for.
      * 
      */
     private Integer initializationTimeout;
     /**
-     * @return The entry point of the function&#39;s [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+     * @return (String) The entry point of the function&#39;s [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
      * 
      */
     private String initializer;
     /**
-     * @return The maximum number of requests can be executed concurrently within the single function instance.
+     * @return (Int) The maximum number of requests can be executed concurrently within the single function instance.
      * 
      */
     private Integer instanceConcurrency;
     /**
-     * @return The instance type of the function.
+     * @return (String) The instance type of the function.
      * 
      */
     private String instanceType;
     /**
-     * @return Function last modification time.
+     * @return (String) Function last modification time.
      * 
      */
     private String lastModificationTime;
     /**
-     * @return Amount of memory in MB the function can use at runtime.
+     * @return (Int) Amount of memory in MB the function can use at runtime.
      * 
      */
     private Integer memorySize;
     /**
-     * @return Function name.
+     * @return (String) Function name.
      * 
      */
     private String name;
     /**
-     * @return Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+     * @return (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
      * 
      */
     private String runtime;
     /**
-     * @return Maximum amount of time the function can run in seconds.
+     * @return (Int) Maximum amount of time the function can run in seconds.
      * 
      */
     private Integer timeout;
 
     private GetFunctionsFunction() {}
     /**
-     * @return The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
+     * @return (Int) The port that the function listen to, only valid for [custom runtime](https://www.alibabacloud.com/help/doc-detail/132044.htm) and [custom container runtime](https://www.alibabacloud.com/help/doc-detail/179368.htm).
      * 
      */
     public Integer caPort() {
         return this.caPort;
     }
     /**
-     * @return Checksum (crc64) of the function code.
+     * @return (String) Checksum (crc64) of the function code.
      * 
      */
     public String codeChecksum() {
         return this.codeChecksum;
     }
     /**
-     * @return Function code size in bytes.
+     * @return (Int) Function code size in bytes.
      * 
      */
     public Integer codeSize() {
         return this.codeSize;
     }
     /**
-     * @return Function creation time.
+     * @return (String) Function creation time.
      * 
      */
     public String creationTime() {
         return this.creationTime;
     }
     /**
-     * @return The configuration for custom container runtime. It contains following attributes:
+     * @return (Optional) The configuration for custom container runtime, at most 1 item. The data source Read backfills this block from the server response when the function uses a custom container;.
      * 
      */
     public Optional<GetFunctionsFunctionCustomContainerConfig> customContainerConfig() {
         return Optional.ofNullable(this.customContainerConfig);
     }
     /**
-     * @return Function description.
+     * @return (String) Function description.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return A map that defines environment variables for the function.
+     * @return (Map) A map that defines environment variables for the function.
      * 
      */
     public Map<String,String> environmentVariables() {
         return this.environmentVariables;
     }
     /**
-     * @return Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
+     * @return (String) Function [entry point](https://www.alibabacloud.com/help/doc-detail/62213.htm) in the code.
      * 
      */
     public String handler() {
         return this.handler;
     }
     /**
-     * @return Function ID.
+     * @return (String) Function ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The maximum length of time, in seconds, that the function&#39;s initialization should be run for.
+     * @return (Int) The maximum length of time, in seconds, that the function&#39;s initialization should be run for.
      * 
      */
     public Integer initializationTimeout() {
         return this.initializationTimeout;
     }
     /**
-     * @return The entry point of the function&#39;s [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
+     * @return (String) The entry point of the function&#39;s [initialization](https://www.alibabacloud.com/help/doc-detail/157704.htm).
      * 
      */
     public String initializer() {
         return this.initializer;
     }
     /**
-     * @return The maximum number of requests can be executed concurrently within the single function instance.
+     * @return (Int) The maximum number of requests can be executed concurrently within the single function instance.
      * 
      */
     public Integer instanceConcurrency() {
         return this.instanceConcurrency;
     }
     /**
-     * @return The instance type of the function.
+     * @return (String) The instance type of the function.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return Function last modification time.
+     * @return (String) Function last modification time.
      * 
      */
     public String lastModificationTime() {
         return this.lastModificationTime;
     }
     /**
-     * @return Amount of memory in MB the function can use at runtime.
+     * @return (Int) Amount of memory in MB the function can use at runtime.
      * 
      */
     public Integer memorySize() {
         return this.memorySize;
     }
     /**
-     * @return Function name.
+     * @return (String) Function name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
+     * @return (String) Function runtime. The list of possible values is [available here](https://www.alibabacloud.com/help/doc-detail/52077.htm).
      * 
      */
     public String runtime() {
         return this.runtime;
     }
     /**
-     * @return Maximum amount of time the function can run in seconds.
+     * @return (Int) Maximum amount of time the function can run in seconds.
      * 
      */
     public Integer timeout() {

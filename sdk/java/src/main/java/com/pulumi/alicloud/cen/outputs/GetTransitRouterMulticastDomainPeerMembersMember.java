@@ -11,22 +11,22 @@ import java.util.Objects;
 @CustomType
 public final class GetTransitRouterMulticastDomainPeerMembersMember {
     /**
-     * @return The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+     * @return (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
      * 
      */
     private String groupIpAddress;
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;peer_transit_router_multicast_domain_id&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;peer_transit_router_multicast_domain_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The multicast domain ID of the peer transit router.
+     * @return (String) The multicast domain ID of the peer transit router.
      * 
      */
     private String peerTransitRouterMulticastDomainId;
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     private String status;
@@ -38,28 +38,28 @@ public final class GetTransitRouterMulticastDomainPeerMembersMember {
 
     private GetTransitRouterMulticastDomainPeerMembersMember() {}
     /**
-     * @return The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
+     * @return (String) The IP address of the multicast group to which the multicast member belongs. Value range: **224.0.0.1** to **239.255.255.254**.If the multicast group you specified does not exist in the current multicast domain, the system will automatically create a new multicast group for you in the current multicast domain.
      * 
      */
     public String groupIpAddress() {
         return this.groupIpAddress;
     }
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;peer_transit_router_multicast_domain_id&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;transit_router_multicast_domain_id&gt;:&lt;group_ip_address&gt;:&lt;peer_transit_router_multicast_domain_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The multicast domain ID of the peer transit router.
+     * @return (String) The multicast domain ID of the peer transit router.
      * 
      */
     public String peerTransitRouterMulticastDomainId() {
         return this.peerTransitRouterMulticastDomainId;
     }
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public String status() {

@@ -61,7 +61,7 @@ class InstanceDataDisk(dict):
                - cloud_ssd: Full Flash cloud disk
                - local_hdd: local hdd disk
                - local_ssd: local disk ssd.
-        :param _builtins.str disk_id: Cloud Disk ID.
+        :param _builtins.str disk_id: (String) Cloud Disk ID.
         :param _builtins.str encrypt_key_id: The ID of the KMS key used by the cloud disk.
         :param _builtins.bool encrypted: Whether to encrypt the cloud disk. Value range:  true: Yes  false (default): No.
         :param _builtins.int size: Data disk size, unit: GB.
@@ -93,7 +93,7 @@ class InstanceDataDisk(dict):
     @pulumi.getter(name="diskId")
     def disk_id(self) -> Optional[_builtins.str]:
         """
-        Cloud Disk ID.
+        (String) Cloud Disk ID.
         """
         return pulumi.get(self, "disk_id")
 
@@ -187,10 +187,10 @@ class LoadBalancerBackendServer(dict):
                  type: Optional[_builtins.str] = None,
                  weight: Optional[_builtins.int] = None):
         """
-        :param _builtins.str server_id: Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+        :param _builtins.str server_id: Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
         :param _builtins.str ip: IP address of the backend server  Example value: 192.168.0.5.
         :param _builtins.int port: Port used by the backend server.
-        :param _builtins.str type: Backend server type  Example value: ens.
+        :param _builtins.str type: Backend server type  Example value: ens. Valid values: `ens`.
         :param _builtins.int weight: Weight of the backend server  Example value: 100.
         """
         pulumi.set(__self__, "server_id", server_id)
@@ -207,7 +207,7 @@ class LoadBalancerBackendServer(dict):
     @pulumi.getter(name="serverId")
     def server_id(self) -> _builtins.str:
         """
-        Backend server instance ID  Example value: i-5vb5h5njxiuhn48a * * * *.
+        Backend server instance ID  Example value: i-5vb5h5njxiuhn48a.
         """
         return pulumi.get(self, "server_id")
 
@@ -231,7 +231,7 @@ class LoadBalancerBackendServer(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Backend server type  Example value: ens.
+        Backend server type  Example value: ens. Valid values: `ens`.
         """
         return pulumi.get(self, "type")
 
@@ -295,13 +295,13 @@ class SecurityGroupPermission(dict):
         :param _builtins.str description: Rule description information
         :param _builtins.str dest_cidr_ip: Destination IP address segment for outbound authorization
                Example value: 0.0.0.0/0
-        :param _builtins.str direction: Authorized direction
+        :param _builtins.str direction: Authorized direction. Valid values: `ingress`, `egress`.
                Example value: ingress
-        :param _builtins.str ip_protocol: IP protocol
+        :param _builtins.str ip_protocol: IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
                Example value: TCP
         :param _builtins.str ipv6_dest_cidr_ip: The target IPv6 address segment.
         :param _builtins.str ipv6_source_cidr_ip: The source IPv6 address segment.
-        :param _builtins.str policy: Authorization Policy
+        :param _builtins.str policy: Authorization Policy. Valid values: `Accept`, `Drop`.
                Example value: Accept
         :param _builtins.str port_range: Source end port range.
         :param _builtins.int priority: Rule Priority
@@ -364,7 +364,7 @@ class SecurityGroupPermission(dict):
     @pulumi.getter
     def direction(self) -> Optional[_builtins.str]:
         """
-        Authorized direction
+        Authorized direction. Valid values: `ingress`, `egress`.
         Example value: ingress
         """
         return pulumi.get(self, "direction")
@@ -373,7 +373,7 @@ class SecurityGroupPermission(dict):
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> Optional[_builtins.str]:
         """
-        IP protocol
+        IP protocol. Valid values: `TCP`, `UDP`, `ICMP`, `ALL`.
         Example value: TCP
         """
         return pulumi.get(self, "ip_protocol")
@@ -398,7 +398,7 @@ class SecurityGroupPermission(dict):
     @pulumi.getter
     def policy(self) -> Optional[_builtins.str]:
         """
-        Authorization Policy
+        Authorization Policy. Valid values: `Accept`, `Drop`.
         Example value: Accept
         """
         return pulumi.get(self, "policy")
@@ -449,11 +449,11 @@ class GetBucketLifecyclesRuleResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str bucket_name: The name of the ENS bucket whose lifecycle rules are to be listed.
-        :param _builtins.int expiration_days: The number of days after the last update of the object before the lifecycle rule takes effect.
-        :param _builtins.str id: The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
-        :param _builtins.str prefix: The prefix that the rule applies to.
+        :param _builtins.int expiration_days: (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
+        :param _builtins.str id: (String) The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
+        :param _builtins.str prefix: (String) The prefix that the rule applies to.
         :param _builtins.str rule_id: A specific rule ID used to filter results to a single rule.
-        :param _builtins.str status: The rule status. Valid values: `Enabled`, `Disabled`.
+        :param _builtins.str status: (String) The rule status. Valid values: `Enabled`, `Disabled`.
         """
         pulumi.set(__self__, "bucket_name", bucket_name)
         pulumi.set(__self__, "expiration_days", expiration_days)
@@ -474,7 +474,7 @@ class GetBucketLifecyclesRuleResult(dict):
     @pulumi.getter(name="expirationDays")
     def expiration_days(self) -> _builtins.int:
         """
-        The number of days after the last update of the object before the lifecycle rule takes effect.
+        (Int) The number of days after the last update of the object before the lifecycle rule takes effect.
         """
         return pulumi.get(self, "expiration_days")
 
@@ -482,7 +482,7 @@ class GetBucketLifecyclesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
+        (String) The ID of the lifecycle rule, formatted as `<bucket_name>:<rule_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -490,7 +490,7 @@ class GetBucketLifecyclesRuleResult(dict):
     @pulumi.getter
     def prefix(self) -> _builtins.str:
         """
-        The prefix that the rule applies to.
+        (String) The prefix that the rule applies to.
         """
         return pulumi.get(self, "prefix")
 
@@ -506,7 +506,7 @@ class GetBucketLifecyclesRuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The rule status. Valid values: `Enabled`, `Disabled`.
+        (String) The rule status. Valid values: `Enabled`, `Disabled`.
         """
         return pulumi.get(self, "status")
 
@@ -520,9 +520,9 @@ class GetKeyPairsPairResult(dict):
                  key_pair_name: _builtins.str,
                  version: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
-        :param _builtins.str id: The ID of the Key Pair.
-        :param _builtins.str key_pair_finger_print: Fingerprint of the key pair.
+        :param _builtins.str create_time: (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        :param _builtins.str id: (String) The ID of the Key Pair.
+        :param _builtins.str key_pair_finger_print: (String) Fingerprint of the key pair.
         :param _builtins.str key_pair_name: The name of the key pair.
         :param _builtins.str version: The version number.
         """
@@ -536,7 +536,7 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
+        (String) The creation time of the key pair. The date format is in accordance with ISO8601 notation and uses UTC time. The format is yyyy-MM-ddTHH:mm:ssZ.
         """
         return pulumi.get(self, "create_time")
 
@@ -544,7 +544,7 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Key Pair.
+        (String) The ID of the Key Pair.
         """
         return pulumi.get(self, "id")
 
@@ -552,7 +552,7 @@ class GetKeyPairsPairResult(dict):
     @pulumi.getter(name="keyPairFingerPrint")
     def key_pair_finger_print(self) -> _builtins.str:
         """
-        Fingerprint of the key pair.
+        (String) Fingerprint of the key pair.
         """
         return pulumi.get(self, "key_pair_finger_print")
 
@@ -594,23 +594,23 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
                  status: _builtins.str,
                  unhealthy_threshold: _builtins.int):
         """
-        :param _builtins.int backend_server_port: **NOTE:** This field is only available when `enable_details` is `true`. The port used by the backend server of the load balancer instance.
-        :param _builtins.str description: The description of the listener.
-        :param _builtins.str eip_transmit: **NOTE:** This field is only available when `enable_details` is `true`. Whether EIP transparent transmission is enabled.
-        :param _builtins.int established_timeout: **NOTE:** This field is only available when `enable_details` is `true`. The timeout period of the connection. Unit: seconds.
-        :param _builtins.int health_check_connect_port: **NOTE:** This field is only available when `enable_details` is `true`. The port used for health checks.
-        :param _builtins.int health_check_connect_timeout: **NOTE:** This field is only available when `enable_details` is `true`. The amount of time to wait for a response from the health check. Unit: seconds.
-        :param _builtins.str health_check_exp: **NOTE:** This field is only available when `enable_details` is `true`. The expected response string for the UDP listener health check.
-        :param _builtins.int health_check_interval: **NOTE:** This field is only available when `enable_details` is `true`. The interval between two consecutive health checks. Unit: seconds.
-        :param _builtins.str health_check_req: **NOTE:** This field is only available when `enable_details` is `true`. The request string for the UDP listener health check.
-        :param _builtins.int healthy_threshold: **NOTE:** This field is only available when `enable_details` is `true`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
-        :param _builtins.str id: The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
-        :param _builtins.int listener_port: The frontend port used by the load balancer instance.
+        :param _builtins.int backend_server_port: (Int) The port used by the backend server of the load balancer instance.
+        :param _builtins.str description: (String) The description of the listener.
+        :param _builtins.str eip_transmit: (String) Whether EIP transparent transmission is enabled.
+        :param _builtins.int established_timeout: (Int) The timeout period of the connection. Unit: seconds.
+        :param _builtins.int health_check_connect_port: (Int) The port used for health checks.
+        :param _builtins.int health_check_connect_timeout: (Int) The amount of time to wait for a response from the health check. Unit: seconds.
+        :param _builtins.str health_check_exp: (String) The expected response string for the UDP listener health check.
+        :param _builtins.int health_check_interval: (Int) The interval between two consecutive health checks. Unit: seconds.
+        :param _builtins.str health_check_req: (String) The request string for the UDP listener health check.
+        :param _builtins.int healthy_threshold: (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+        :param _builtins.str id: (String) The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
+        :param _builtins.int listener_port: (Int) The frontend port used by the load balancer instance.
         :param _builtins.str load_balancer_id: The ID of the load balancer instance.
-        :param _builtins.str protocol: The protocol of the listener. The value is `udp`.
-        :param _builtins.str scheduler: **NOTE:** This field is only available when `enable_details` is `true`. The scheduling algorithm.
-        :param _builtins.str status: The status of the listener.
-        :param _builtins.int unhealthy_threshold: **NOTE:** This field is only available when `enable_details` is `true`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+        :param _builtins.str protocol: (String) The protocol of the listener. The value is `udp`.
+        :param _builtins.str scheduler: (String) The scheduling algorithm.
+        :param _builtins.str status: (String) The status of the listener.
+        :param _builtins.int unhealthy_threshold: (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
         """
         pulumi.set(__self__, "backend_server_port", backend_server_port)
         pulumi.set(__self__, "description", description)
@@ -634,7 +634,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="backendServerPort")
     def backend_server_port(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The port used by the backend server of the load balancer instance.
+        (Int) The port used by the backend server of the load balancer instance.
         """
         return pulumi.get(self, "backend_server_port")
 
@@ -642,7 +642,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the listener.
+        (String) The description of the listener.
         """
         return pulumi.get(self, "description")
 
@@ -650,7 +650,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="eipTransmit")
     def eip_transmit(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Whether EIP transparent transmission is enabled.
+        (String) Whether EIP transparent transmission is enabled.
         """
         return pulumi.get(self, "eip_transmit")
 
@@ -658,7 +658,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="establishedTimeout")
     def established_timeout(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The timeout period of the connection. Unit: seconds.
+        (Int) The timeout period of the connection. Unit: seconds.
         """
         return pulumi.get(self, "established_timeout")
 
@@ -666,7 +666,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="healthCheckConnectPort")
     def health_check_connect_port(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The port used for health checks.
+        (Int) The port used for health checks.
         """
         return pulumi.get(self, "health_check_connect_port")
 
@@ -674,7 +674,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="healthCheckConnectTimeout")
     def health_check_connect_timeout(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The amount of time to wait for a response from the health check. Unit: seconds.
+        (Int) The amount of time to wait for a response from the health check. Unit: seconds.
         """
         return pulumi.get(self, "health_check_connect_timeout")
 
@@ -682,7 +682,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="healthCheckExp")
     def health_check_exp(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The expected response string for the UDP listener health check.
+        (String) The expected response string for the UDP listener health check.
         """
         return pulumi.get(self, "health_check_exp")
 
@@ -690,7 +690,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="healthCheckInterval")
     def health_check_interval(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The interval between two consecutive health checks. Unit: seconds.
+        (Int) The interval between two consecutive health checks. Unit: seconds.
         """
         return pulumi.get(self, "health_check_interval")
 
@@ -698,7 +698,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="healthCheckReq")
     def health_check_req(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The request string for the UDP listener health check.
+        (String) The request string for the UDP listener health check.
         """
         return pulumi.get(self, "health_check_req")
 
@@ -706,7 +706,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="healthyThreshold")
     def healthy_threshold(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The number of consecutive successful health checks that must occur before a backend server is declared healthy.
+        (Int) The number of consecutive successful health checks that must occur before a backend server is declared healthy.
         """
         return pulumi.get(self, "healthy_threshold")
 
@@ -714,7 +714,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
+        (String) The ID of the listener. The value is formulated as `<load_balancer_id>:<listener_port>`.
         """
         return pulumi.get(self, "id")
 
@@ -722,7 +722,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="listenerPort")
     def listener_port(self) -> _builtins.int:
         """
-        The frontend port used by the load balancer instance.
+        (Int) The frontend port used by the load balancer instance.
         """
         return pulumi.get(self, "listener_port")
 
@@ -738,7 +738,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The protocol of the listener. The value is `udp`.
+        (String) The protocol of the listener. The value is `udp`.
         """
         return pulumi.get(self, "protocol")
 
@@ -746,7 +746,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter
     def scheduler(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The scheduling algorithm.
+        (String) The scheduling algorithm.
         """
         return pulumi.get(self, "scheduler")
 
@@ -754,7 +754,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the listener.
+        (String) The status of the listener.
         """
         return pulumi.get(self, "status")
 
@@ -762,7 +762,7 @@ class GetLoadBalancerUdpListenersListenerResult(dict):
     @pulumi.getter(name="unhealthyThreshold")
     def unhealthy_threshold(self) -> _builtins.int:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
+        (Int) The number of consecutive failed health checks that must occur before a backend server is declared unhealthy.
         """
         return pulumi.get(self, "unhealthy_threshold")
 
@@ -781,16 +781,20 @@ class GetNetworkRouteTablesTableResult(dict):
                  route_table_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str associate_type: The binding type of the routing table. Value: `VSwitch`, `Gateway`.
-        :param _builtins.str create_time: The creation time of the routing table.
-        :param _builtins.str description: The description of the routing table.
-        :param _builtins.str id: The ID of the routing table. Same as `route_table_id`.
-        :param _builtins.bool is_default_gateway_route_table: Whether it is the default gateway route table.
+        :param _builtins.str associate_type: The binding type of the routing table. Supported values:
+               - `VSwitch`: VSwitch.
+               - `Gateway`: Gateway.
+        :param _builtins.str create_time: (String) The creation time of the routing table.
+        :param _builtins.str description: (String) The description of the routing table.
+        :param _builtins.str id: (String) The ID of the routing table. Same as `route_table_id`.
+        :param _builtins.bool is_default_gateway_route_table: (Bool) Whether it is the default gateway route table.
         :param _builtins.str network_id: The network ID.
         :param _builtins.str route_table_id: The ID of the routing table.
         :param _builtins.str route_table_name: The name of the routing table.
-        :param _builtins.str route_table_type: The type of the routing table. Value: `Custom`, `System`.
-        :param _builtins.str status: The status of the routing table.
+        :param _builtins.str route_table_type: The type of the routing table. Supported values:
+               - `Custom`: Custom.
+               - `System`: System.
+        :param _builtins.str status: (String) The status of the routing table.
         """
         pulumi.set(__self__, "associate_type", associate_type)
         pulumi.set(__self__, "create_time", create_time)
@@ -807,7 +811,9 @@ class GetNetworkRouteTablesTableResult(dict):
     @pulumi.getter(name="associateType")
     def associate_type(self) -> _builtins.str:
         """
-        The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+        The binding type of the routing table. Supported values:
+        - `VSwitch`: VSwitch.
+        - `Gateway`: Gateway.
         """
         return pulumi.get(self, "associate_type")
 
@@ -815,7 +821,7 @@ class GetNetworkRouteTablesTableResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the routing table.
+        (String) The creation time of the routing table.
         """
         return pulumi.get(self, "create_time")
 
@@ -823,7 +829,7 @@ class GetNetworkRouteTablesTableResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the routing table.
+        (String) The description of the routing table.
         """
         return pulumi.get(self, "description")
 
@@ -831,7 +837,7 @@ class GetNetworkRouteTablesTableResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the routing table. Same as `route_table_id`.
+        (String) The ID of the routing table. Same as `route_table_id`.
         """
         return pulumi.get(self, "id")
 
@@ -839,7 +845,7 @@ class GetNetworkRouteTablesTableResult(dict):
     @pulumi.getter(name="isDefaultGatewayRouteTable")
     def is_default_gateway_route_table(self) -> _builtins.bool:
         """
-        Whether it is the default gateway route table.
+        (Bool) Whether it is the default gateway route table.
         """
         return pulumi.get(self, "is_default_gateway_route_table")
 
@@ -871,7 +877,9 @@ class GetNetworkRouteTablesTableResult(dict):
     @pulumi.getter(name="routeTableType")
     def route_table_type(self) -> _builtins.str:
         """
-        The type of the routing table. Value: `Custom`, `System`.
+        The type of the routing table. Supported values:
+        - `Custom`: Custom.
+        - `System`: System.
         """
         return pulumi.get(self, "route_table_type")
 
@@ -879,7 +887,7 @@ class GetNetworkRouteTablesTableResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the routing table.
+        (String) The status of the routing table.
         """
         return pulumi.get(self, "status")
 
@@ -895,10 +903,10 @@ class GetSecurityGroupsGroupResult(dict):
                  security_group_id: _builtins.str,
                  security_group_name: _builtins.str):
         """
-        :param _builtins.str create_time: Creation time of the security group, UTC time.
-        :param _builtins.str description: Rule description information.
-        :param _builtins.str id: The ID of the Security Group.
-        :param _builtins.int instance_count: Number of instances associated with a security group.
+        :param _builtins.str create_time: (String) Creation time of the security group, UTC time.
+        :param _builtins.str description: (String) Rule description information.
+        :param _builtins.str id: (String) The ID of the Security Group.
+        :param _builtins.int instance_count: (Int) Number of instances associated with a security group.
         :param Sequence['GetSecurityGroupsGroupPermissionArgs'] permissions: A collection of rules for a security group instance.
         :param _builtins.str security_group_id: The ID of the Security Group.
         :param _builtins.str security_group_name: The name of the Security Group.
@@ -915,7 +923,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Creation time of the security group, UTC time.
+        (String) Creation time of the security group, UTC time.
         """
         return pulumi.get(self, "create_time")
 
@@ -923,7 +931,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Rule description information.
+        (String) Rule description information.
         """
         return pulumi.get(self, "description")
 
@@ -931,7 +939,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Security Group.
+        (String) The ID of the Security Group.
         """
         return pulumi.get(self, "id")
 
@@ -939,7 +947,7 @@ class GetSecurityGroupsGroupResult(dict):
     @pulumi.getter(name="instanceCount")
     def instance_count(self) -> _builtins.int:
         """
-        Number of instances associated with a security group.
+        (Int) Number of instances associated with a security group.
         """
         return pulumi.get(self, "instance_count")
 
@@ -984,18 +992,18 @@ class GetSecurityGroupsGroupPermissionResult(dict):
                  source_cidr_ip: _builtins.str,
                  source_port_range: _builtins.str):
         """
-        :param _builtins.str creation_time: Creation time, UTC time.
-        :param _builtins.str description: Rule description information.
-        :param _builtins.str dest_cidr_ip: Destination IP address segment for outbound authorization.
-        :param _builtins.str direction: Authorized direction.
-        :param _builtins.str ip_protocol: IP protocol.
-        :param _builtins.str ipv6_dest_cidr_ip: The target IPv6 address segment.
-        :param _builtins.str ipv6_source_cidr_ip: The source IPv6 address segment.
-        :param _builtins.str policy: Authorization Policy.
-        :param _builtins.str port_range: Source end port range.
-        :param _builtins.int priority: Rule Priority.
-        :param _builtins.str source_cidr_ip: Source IP address segment, used for inbound authorization.
-        :param _builtins.str source_port_range: The port range of the source security group.
+        :param _builtins.str creation_time: (String) Creation time, UTC time.
+        :param _builtins.str description: (String) Rule description information.
+        :param _builtins.str dest_cidr_ip: (String) Destination IP address segment for outbound authorization.
+        :param _builtins.str direction: (String) Authorized direction.
+        :param _builtins.str ip_protocol: (String) IP protocol.
+        :param _builtins.str ipv6_dest_cidr_ip: (String) The target IPv6 address segment.
+        :param _builtins.str ipv6_source_cidr_ip: (String) The source IPv6 address segment.
+        :param _builtins.str policy: (String) Authorization Policy.
+        :param _builtins.str port_range: (String) Source end port range.
+        :param _builtins.int priority: (Int) Rule Priority.
+        :param _builtins.str source_cidr_ip: (String) Source IP address segment, used for inbound authorization.
+        :param _builtins.str source_port_range: (String) The port range of the source security group.
         """
         pulumi.set(__self__, "creation_time", creation_time)
         pulumi.set(__self__, "description", description)
@@ -1014,7 +1022,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Creation time, UTC time.
+        (String) Creation time, UTC time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -1022,7 +1030,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Rule description information.
+        (String) Rule description information.
         """
         return pulumi.get(self, "description")
 
@@ -1030,7 +1038,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="destCidrIp")
     def dest_cidr_ip(self) -> _builtins.str:
         """
-        Destination IP address segment for outbound authorization.
+        (String) Destination IP address segment for outbound authorization.
         """
         return pulumi.get(self, "dest_cidr_ip")
 
@@ -1038,7 +1046,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter
     def direction(self) -> _builtins.str:
         """
-        Authorized direction.
+        (String) Authorized direction.
         """
         return pulumi.get(self, "direction")
 
@@ -1046,7 +1054,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="ipProtocol")
     def ip_protocol(self) -> _builtins.str:
         """
-        IP protocol.
+        (String) IP protocol.
         """
         return pulumi.get(self, "ip_protocol")
 
@@ -1054,7 +1062,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="ipv6DestCidrIp")
     def ipv6_dest_cidr_ip(self) -> _builtins.str:
         """
-        The target IPv6 address segment.
+        (String) The target IPv6 address segment.
         """
         return pulumi.get(self, "ipv6_dest_cidr_ip")
 
@@ -1062,7 +1070,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="ipv6SourceCidrIp")
     def ipv6_source_cidr_ip(self) -> _builtins.str:
         """
-        The source IPv6 address segment.
+        (String) The source IPv6 address segment.
         """
         return pulumi.get(self, "ipv6_source_cidr_ip")
 
@@ -1070,7 +1078,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        Authorization Policy.
+        (String) Authorization Policy.
         """
         return pulumi.get(self, "policy")
 
@@ -1078,7 +1086,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="portRange")
     def port_range(self) -> _builtins.str:
         """
-        Source end port range.
+        (String) Source end port range.
         """
         return pulumi.get(self, "port_range")
 
@@ -1086,7 +1094,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        Rule Priority.
+        (Int) Rule Priority.
         """
         return pulumi.get(self, "priority")
 
@@ -1094,7 +1102,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="sourceCidrIp")
     def source_cidr_ip(self) -> _builtins.str:
         """
-        Source IP address segment, used for inbound authorization.
+        (String) Source IP address segment, used for inbound authorization.
         """
         return pulumi.get(self, "source_cidr_ip")
 
@@ -1102,7 +1110,7 @@ class GetSecurityGroupsGroupPermissionResult(dict):
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> _builtins.str:
         """
-        The port range of the source security group.
+        (String) The port range of the source security group.
         """
         return pulumi.get(self, "source_port_range")
 

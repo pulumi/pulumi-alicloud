@@ -98,14 +98,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:pai/workspaceRun:WorkspaceRun")
 public class WorkspaceRun extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource
+     * @return (String) The creation time of the resource
      * 
      */
     public Output<String> createTime() {
@@ -154,14 +154,22 @@ public class WorkspaceRun extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.sourceId);
     }
     /**
-     * Resource attribute fields representing the source type
+     * The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     * 
+     * &gt; **NOTE:** The default is empty (not set).
      * 
      */
     @Export(name="sourceType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> sourceType;
 
     /**
-     * @return Resource attribute fields representing the source type
+     * @return The source type of the PAI workload associated with the run. Supported values:
+     * - `TrainingService`: PAI TrainingService.
+     * - `DLC`: Data Lake Compute (DLC).
+     * 
+     * &gt; **NOTE:** The default is empty (not set).
      * 
      */
     public Output<Optional<String>> sourceType() {

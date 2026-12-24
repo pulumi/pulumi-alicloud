@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class PrefixListPrefixListAssociation
     {
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+        /// (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
         /// </summary>
         public readonly string? OwnerId;
         /// <summary>
-        /// The ID of the query Prefix List.
+        /// (String) The instance ID of the prefix list.
         /// </summary>
         public readonly string? PrefixListId;
         /// <summary>
-        /// Reason when the association fails.
+        /// (String) Reason when the association fails.
         /// </summary>
         public readonly string? Reason;
         /// <summary>
-        /// The region ID of the prefix list to be queried.
+        /// (String) The region ID of the prefix list to be queried.
         /// </summary>
         public readonly string? RegionId;
         /// <summary>
-        /// The ID of the associated resource.
+        /// (String) The ID of the associated resource.
         /// </summary>
         public readonly string? ResourceId;
         /// <summary>
-        /// The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+        /// (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
         /// </summary>
         public readonly string? ResourceType;
         /// <summary>
-        /// The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+        /// (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
         /// </summary>
         public readonly string? ResourceUid;
         /// <summary>
-        /// Resource attribute fields that represent the status of the resource.
+        /// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         /// </summary>
         public readonly string? Status;
 

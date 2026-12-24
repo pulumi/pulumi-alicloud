@@ -58,11 +58,11 @@ import (
 type RdsServiceLinkedRole struct {
 	pulumi.CustomResourceState
 
-	// The Alibaba Cloud Resource Name (ARN) of the role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 	Arn pulumi.StringOutput `pulumi:"arn"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId pulumi.StringOutput `pulumi:"roleId"`
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName pulumi.StringOutput `pulumi:"roleName"`
 	// The product name for SLR. RDS can automatically create the following service-linked roles: `AliyunServiceRoleForRdsPgsqlOnEcs`, `AliyunServiceRoleForRDSProxyOnEcs`.
 	ServiceName pulumi.StringOutput `pulumi:"serviceName"`
@@ -101,22 +101,22 @@ func GetRdsServiceLinkedRole(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering RdsServiceLinkedRole resources.
 type rdsServiceLinkedRoleState struct {
-	// The Alibaba Cloud Resource Name (ARN) of the role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 	Arn *string `pulumi:"arn"`
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId *string `pulumi:"roleId"`
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName *string `pulumi:"roleName"`
 	// The product name for SLR. RDS can automatically create the following service-linked roles: `AliyunServiceRoleForRdsPgsqlOnEcs`, `AliyunServiceRoleForRDSProxyOnEcs`.
 	ServiceName *string `pulumi:"serviceName"`
 }
 
 type RdsServiceLinkedRoleState struct {
-	// The Alibaba Cloud Resource Name (ARN) of the role.
+	// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 	Arn pulumi.StringPtrInput
-	// The ID of the role.
+	// (String) The ID of the role.
 	RoleId pulumi.StringPtrInput
-	// The name of the role.
+	// (String) The name of the role.
 	RoleName pulumi.StringPtrInput
 	// The product name for SLR. RDS can automatically create the following service-linked roles: `AliyunServiceRoleForRdsPgsqlOnEcs`, `AliyunServiceRoleForRDSProxyOnEcs`.
 	ServiceName pulumi.StringPtrInput
@@ -230,17 +230,17 @@ func (o RdsServiceLinkedRoleOutput) ToRdsServiceLinkedRoleOutputWithContext(ctx 
 	return o
 }
 
-// The Alibaba Cloud Resource Name (ARN) of the role.
+// (String) The Alibaba Cloud Resource Name (ARN) of the role.
 func (o RdsServiceLinkedRoleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsServiceLinkedRole) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
 
-// The ID of the role.
+// (String) The ID of the role.
 func (o RdsServiceLinkedRoleOutput) RoleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsServiceLinkedRole) pulumi.StringOutput { return v.RoleId }).(pulumi.StringOutput)
 }
 
-// The name of the role.
+// (String) The name of the role.
 func (o RdsServiceLinkedRoleOutput) RoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *RdsServiceLinkedRole) pulumi.StringOutput { return v.RoleName }).(pulumi.StringOutput)
 }

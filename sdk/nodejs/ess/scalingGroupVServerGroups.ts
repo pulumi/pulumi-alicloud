@@ -75,7 +75,7 @@ export class ScalingGroupVServerGroups extends pulumi.CustomResource {
     }
 
     /**
-     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
      */
     declare public readonly force: pulumi.Output<boolean | undefined>;
     /**
@@ -125,7 +125,7 @@ export class ScalingGroupVServerGroups extends pulumi.CustomResource {
  */
 export interface ScalingGroupVServerGroupsState {
     /**
-     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**
@@ -143,7 +143,7 @@ export interface ScalingGroupVServerGroupsState {
  */
 export interface ScalingGroupVServerGroupsArgs {
     /**
-     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to true.
+     * If instances of scaling group are attached/removed from slb backend server when attach/detach vserver group from scaling group. Default to `true`.
      */
     force?: pulumi.Input<boolean | undefined>;
     /**

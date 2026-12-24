@@ -41,7 +41,7 @@ class TrafficMirrorSessionArgs:
         :param pulumi.Input[_builtins.str] traffic_mirror_target_id: The ID of the mirror destination. You can specify only an ENI or a Server Load Balancer (SLB) instance as a mirror destination.
         :param pulumi.Input[_builtins.str] traffic_mirror_target_type: The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
-               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable traffic mirror sessions. default to `false`.
         :param pulumi.Input[_builtins.int] packet_length: Maximum Transmission Unit (MTU).
@@ -138,7 +138,7 @@ class TrafficMirrorSessionArgs:
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to PreCheck only this request, value:
-        - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         """
         return pulumi.get(self, "dry_run")
@@ -253,13 +253,13 @@ class _TrafficMirrorSessionState:
         Input properties used for looking up and filtering TrafficMirrorSession resources.
 
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
-               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable traffic mirror sessions. default to `false`.
         :param pulumi.Input[_builtins.int] packet_length: Maximum Transmission Unit (MTU).
         :param pulumi.Input[_builtins.int] priority: The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of this resource.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_id: The ID of the filter.
         :param pulumi.Input[_builtins.str] traffic_mirror_session_description: The description of the traffic mirror session. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
@@ -303,7 +303,7 @@ class _TrafficMirrorSessionState:
     def dry_run(self) -> pulumi.Input[Optional[_builtins.bool]]:
         """
         Whether to PreCheck only this request, value:
-        - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         """
         return pulumi.get(self, "dry_run")
@@ -364,7 +364,7 @@ class _TrafficMirrorSessionState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -577,7 +577,7 @@ class TrafficMirrorSession(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
-               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable traffic mirror sessions. default to `false`.
         :param pulumi.Input[_builtins.int] packet_length: Maximum Transmission Unit (MTU).
@@ -776,13 +776,13 @@ class TrafficMirrorSession(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to PreCheck only this request, value:
-               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+               - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
                - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         :param pulumi.Input[_builtins.bool] enabled: Specifies whether to enable traffic mirror sessions. default to `false`.
         :param pulumi.Input[_builtins.int] packet_length: Maximum Transmission Unit (MTU).
         :param pulumi.Input[_builtins.int] priority: The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tags of this resource.
         :param pulumi.Input[_builtins.str] traffic_mirror_filter_id: The ID of the filter.
         :param pulumi.Input[_builtins.str] traffic_mirror_session_description: The description of the traffic mirror session. The description must be `2` to `256` characters in length and cannot start with `http://` or `https://`.
@@ -851,7 +851,7 @@ class TrafficMirrorSession(pulumi.CustomResource):
     def dry_run(self) -> pulumi.Output[Optional[_builtins.bool]]:
         """
         Whether to PreCheck only this request, value:
-        - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code 'DryRunOperation' is returned '.
+        - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
         - **false** (default): Sends a normal request and directly creates a mirror session after checking.
         """
         return pulumi.get(self, "dry_run")
@@ -892,7 +892,7 @@ class TrafficMirrorSession(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

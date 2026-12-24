@@ -39,12 +39,16 @@ class SupabaseProjectArgs:
                - 1~128 characters in length.
                - Can only contain English letters, numbers, dashes (-) and underscores (_).
                - Must begin with an English letter or an underscore (_).
-        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance.
+        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: The IP address whitelist.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
         :param pulumi.Input[_builtins.str] zone_id: The Zone ID.
-        :param pulumi.Input[_builtins.str] disk_performance_level: cloud disk performance level
+        :param pulumi.Input[_builtins.str] disk_performance_level: The cloud disk performance level. Default value: `PL0`. Supported values:
+               - `PL0`: PL0 performance level.
+               - `PL1`: PL1 performance level.
+               - `PL2`: PL2 performance level.
+               - `PL3`: PL3 performance level.
         :param pulumi.Input[_builtins.int] storage_size: The storage capacity of the instance. Unit: GB.
         """
         pulumi.set(__self__, "account_password", account_password)
@@ -93,7 +97,7 @@ class SupabaseProjectArgs:
     @pulumi.getter(name="projectSpec")
     def project_spec(self) -> pulumi.Input[_builtins.str]:
         """
-        The performance level of the Supabase instance.
+        The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         """
         return pulumi.get(self, "project_spec")
 
@@ -153,7 +157,11 @@ class SupabaseProjectArgs:
     @pulumi.getter(name="diskPerformanceLevel")
     def disk_performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        cloud disk performance level
+        The cloud disk performance level. Default value: `PL0`. Supported values:
+        - `PL0`: PL0 performance level.
+        - `PL1`: PL1 performance level.
+        - `PL2`: PL2 performance level.
+        - `PL3`: PL3 performance level.
         """
         return pulumi.get(self, "disk_performance_level")
 
@@ -196,16 +204,20 @@ class _SupabaseProjectState:
                - Consists of three or more of uppercase letters, lowercase letters, numbers, and special characters.
                - Support for special characters:! @#$%^& *()_+-=
                - Length is 8~32 characters.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] disk_performance_level: cloud disk performance level
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] disk_performance_level: The cloud disk performance level. Default value: `PL0`. Supported values:
+               - `PL0`: PL0 performance level.
+               - `PL1`: PL1 performance level.
+               - `PL2`: PL2 performance level.
+               - `PL3`: PL3 performance level.
         :param pulumi.Input[_builtins.str] project_name: The project name. The naming rules are as follows:
                - 1~128 characters in length.
                - Can only contain English letters, numbers, dashes (-) and underscores (_).
                - Must begin with an English letter or an underscore (_).
-        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: The IP address whitelist.
-        :param pulumi.Input[_builtins.str] status: The status of the Supabase instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Supabase instance.
         :param pulumi.Input[_builtins.int] storage_size: The storage capacity of the instance. Unit: GB.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
@@ -255,7 +267,7 @@ class _SupabaseProjectState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -267,7 +279,11 @@ class _SupabaseProjectState:
     @pulumi.getter(name="diskPerformanceLevel")
     def disk_performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        cloud disk performance level
+        The cloud disk performance level. Default value: `PL0`. Supported values:
+        - `PL0`: PL0 performance level.
+        - `PL1`: PL1 performance level.
+        - `PL2`: PL2 performance level.
+        - `PL3`: PL3 performance level.
         """
         return pulumi.get(self, "disk_performance_level")
 
@@ -294,7 +310,7 @@ class _SupabaseProjectState:
     @pulumi.getter(name="projectSpec")
     def project_spec(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The performance level of the Supabase instance.
+        The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         """
         return pulumi.get(self, "project_spec")
 
@@ -306,7 +322,7 @@ class _SupabaseProjectState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -330,7 +346,7 @@ class _SupabaseProjectState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Supabase instance.
+        (String) The status of the Supabase instance.
         """
         return pulumi.get(self, "status")
 
@@ -450,12 +466,16 @@ class SupabaseProject(pulumi.CustomResource):
                - Consists of three or more of uppercase letters, lowercase letters, numbers, and special characters.
                - Support for special characters:! @#$%^& *()_+-=
                - Length is 8~32 characters.
-        :param pulumi.Input[_builtins.str] disk_performance_level: cloud disk performance level
+        :param pulumi.Input[_builtins.str] disk_performance_level: The cloud disk performance level. Default value: `PL0`. Supported values:
+               - `PL0`: PL0 performance level.
+               - `PL1`: PL1 performance level.
+               - `PL2`: PL2 performance level.
+               - `PL3`: PL3 performance level.
         :param pulumi.Input[_builtins.str] project_name: The project name. The naming rules are as follows:
                - 1~128 characters in length.
                - Can only contain English letters, numbers, dashes (-) and underscores (_).
                - Must begin with an English letter or an underscore (_).
-        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance.
+        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: The IP address whitelist.
         :param pulumi.Input[_builtins.int] storage_size: The storage capacity of the instance. Unit: GB.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
@@ -603,16 +623,20 @@ class SupabaseProject(pulumi.CustomResource):
                - Consists of three or more of uppercase letters, lowercase letters, numbers, and special characters.
                - Support for special characters:! @#$%^& *()_+-=
                - Length is 8~32 characters.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] disk_performance_level: cloud disk performance level
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] disk_performance_level: The cloud disk performance level. Default value: `PL0`. Supported values:
+               - `PL0`: PL0 performance level.
+               - `PL1`: PL1 performance level.
+               - `PL2`: PL2 performance level.
+               - `PL3`: PL3 performance level.
         :param pulumi.Input[_builtins.str] project_name: The project name. The naming rules are as follows:
                - 1~128 characters in length.
                - Can only contain English letters, numbers, dashes (-) and underscores (_).
                - Must begin with an English letter or an underscore (_).
-        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance.
-        :param pulumi.Input[_builtins.str] region_id: The region ID.
+        :param pulumi.Input[_builtins.str] project_spec: The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] security_ip_lists: The IP address whitelist.
-        :param pulumi.Input[_builtins.str] status: The status of the Supabase instance.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Supabase instance.
         :param pulumi.Input[_builtins.int] storage_size: The storage capacity of the instance. Unit: GB.
         :param pulumi.Input[_builtins.str] vpc_id: The VPC ID.
         :param pulumi.Input[_builtins.str] vswitch_id: The vSwitch ID.
@@ -681,7 +705,7 @@ class SupabaseProject(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -689,7 +713,11 @@ class SupabaseProject(pulumi.CustomResource):
     @pulumi.getter(name="diskPerformanceLevel")
     def disk_performance_level(self) -> pulumi.Output[_builtins.str]:
         """
-        cloud disk performance level
+        The cloud disk performance level. Default value: `PL0`. Supported values:
+        - `PL0`: PL0 performance level.
+        - `PL1`: PL1 performance level.
+        - `PL2`: PL2 performance level.
+        - `PL3`: PL3 performance level.
         """
         return pulumi.get(self, "disk_performance_level")
 
@@ -708,7 +736,7 @@ class SupabaseProject(pulumi.CustomResource):
     @pulumi.getter(name="projectSpec")
     def project_spec(self) -> pulumi.Output[_builtins.str]:
         """
-        The performance level of the Supabase instance.
+        The performance level of the Supabase instance, for example `1C2G` (1 core, 2 GB).
         """
         return pulumi.get(self, "project_spec")
 
@@ -716,7 +744,7 @@ class SupabaseProject(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -732,7 +760,7 @@ class SupabaseProject(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Supabase instance.
+        (String) The status of the Supabase instance.
         """
         return pulumi.get(self, "status")
 

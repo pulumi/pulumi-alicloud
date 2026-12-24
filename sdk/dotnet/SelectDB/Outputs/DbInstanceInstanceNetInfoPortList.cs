@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
     public sealed class DbInstanceInstanceNetInfoPortList
     {
         /// <summary>
-        /// The port that is used to connect.
+        /// (String) The port that is used to connect.
         /// </summary>
         public readonly string? Port;
         /// <summary>
-        /// The protocol of the port.
+        /// (String) The protocol of the port.
         /// </summary>
         public readonly string? Protocol;
 

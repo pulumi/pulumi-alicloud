@@ -46,14 +46,14 @@ public final class BgpNetworkState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The state of the advertised BGP network.
+     * (String) The state of the advertised BGP network.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The state of the advertised BGP network.
+     * @return (String) The state of the advertised BGP network.
      * 
      */
     public Optional<Output<String>> status() {
@@ -145,7 +145,7 @@ public final class BgpNetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the advertised BGP network.
+         * @param status (String) The state of the advertised BGP network.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class BgpNetworkState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The state of the advertised BGP network.
+         * @param status (String) The state of the advertised BGP network.
          * 
          * @return builder
          * 

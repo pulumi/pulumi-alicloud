@@ -16,14 +16,14 @@ public final class ProjectPropertiesTableLifecycleArgs extends com.pulumi.resour
     public static final ProjectPropertiesTableLifecycleArgs Empty = new ProjectPropertiesTableLifecycleArgs();
 
     /**
-     * Project type
+     * (String) Project type
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Project type
+     * @return (String) Project type
      * 
      */
     public Optional<Output<String>> type() {
@@ -71,7 +71,7 @@ public final class ProjectPropertiesTableLifecycleArgs extends com.pulumi.resour
         }
 
         /**
-         * @param type Project type
+         * @param type (String) Project type
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class ProjectPropertiesTableLifecycleArgs extends com.pulumi.resour
         }
 
         /**
-         * @param type Project type
+         * @param type (String) Project type
          * 
          * @return builder
          * 

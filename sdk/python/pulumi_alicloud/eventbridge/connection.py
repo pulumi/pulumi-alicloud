@@ -102,7 +102,7 @@ class _ConnectionState:
 
         :param pulumi.Input['ConnectionAuthParametersArgs'] auth_parameters: The parameters that are configured for authentication. See `auth_parameters` below.
         :param pulumi.Input[_builtins.str] connection_name: The name of the connection.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the Connection.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the Connection.
         :param pulumi.Input[_builtins.str] description: The description of the connection.
         :param pulumi.Input['ConnectionNetworkParametersArgs'] network_parameters: The parameters that are configured for the network. See `network_parameters` below.
         """
@@ -145,7 +145,7 @@ class _ConnectionState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the Connection.
+        (String) The creation time of the Connection.
         """
         return pulumi.get(self, "create_time")
 
@@ -447,7 +447,7 @@ class Connection(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['ConnectionAuthParametersArgs', 'ConnectionAuthParametersArgsDict', 'outputs.ConnectionAuthParameters']] auth_parameters: The parameters that are configured for authentication. See `auth_parameters` below.
         :param pulumi.Input[_builtins.str] connection_name: The name of the connection.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the Connection.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the Connection.
         :param pulumi.Input[_builtins.str] description: The description of the connection.
         :param pulumi.Input[Union['ConnectionNetworkParametersArgs', 'ConnectionNetworkParametersArgsDict', 'outputs.ConnectionNetworkParameters']] network_parameters: The parameters that are configured for the network. See `network_parameters` below.
         """
@@ -498,7 +498,7 @@ class Connection(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the Connection.
+        (String) The creation time of the Connection.
         """
         return pulumi.get(self, "create_time")
 

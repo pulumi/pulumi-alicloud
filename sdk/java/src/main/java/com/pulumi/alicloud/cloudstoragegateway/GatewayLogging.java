@@ -198,14 +198,14 @@ public class GatewayLogging extends com.pulumi.resources.CustomResource {
         return this.slsProject;
     }
     /**
-     * The status of the resource. Valid values: `Enabled`, `Disable`.
+     * The status of the resource. Valid values: `Enabled`, `Disabled`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource. Valid values: `Enabled`, `Disable`.
+     * @return The status of the resource. Valid values: `Enabled`, `Disabled`.
      * 
      */
     public Output<String> status() {

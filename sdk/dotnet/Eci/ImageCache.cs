@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.Eci
     public partial class ImageCache : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the container group job that is used to create the image cache.
+        /// (String) The ID of the container group job that is used to create the image cache.
         /// </summary>
         [Output("containerGroupId")]
         public Output<string> ContainerGroupId { get; private set; } = null!;
@@ -153,7 +153,7 @@ namespace Pulumi.AliCloud.Eci
         public Output<string> SecurityGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the image cache.
+        /// (String) The status of the image cache.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -297,7 +297,7 @@ namespace Pulumi.AliCloud.Eci
     public sealed class ImageCacheState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the container group job that is used to create the image cache.
+        /// (String) The ID of the container group job that is used to create the image cache.
         /// </summary>
         [Input("containerGroupId")]
         public Input<string>? ContainerGroupId { get; set; }
@@ -363,7 +363,7 @@ namespace Pulumi.AliCloud.Eci
         public Input<string>? SecurityGroupId { get; set; }
 
         /// <summary>
-        /// The status of the image cache.
+        /// (String) The status of the image cache.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

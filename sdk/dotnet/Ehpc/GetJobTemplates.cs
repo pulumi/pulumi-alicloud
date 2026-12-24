@@ -199,7 +199,7 @@ namespace Pulumi.AliCloud.Ehpc
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Ehpc Job Templates. Each element contains the following attributes:
+        /// A list of Ehpc Job Templates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetJobTemplatesTemplateResult> Templates;
 

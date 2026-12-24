@@ -39,9 +39,9 @@ class TrailArgs:
         """
         The set of arguments for constructing a Trail resource.
 
-        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `event_selectors`. Configure both arguments together.
         :param pulumi.Input[_builtins.str] event_rw: The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
-        :param pulumi.Input[_builtins.str] event_selectors: The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        :param pulumi.Input[_builtins.str] event_selectors: The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `data_event_trail_region` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         :param pulumi.Input[_builtins.bool] is_organization_trail: Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] max_compute_project_arn: The ARN of the MaxCompute project to which you want to deliver events.
         :param pulumi.Input[_builtins.str] max_compute_write_role_arn: The ARN of the role that is assumed by ActionTrail to deliver events to the MaxCompute project.
@@ -54,7 +54,7 @@ class TrailArgs:
         :param pulumi.Input[_builtins.str] sls_project_arn: The ARN of the Simple Log Service project to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] sls_write_role_arn: The ARN of the role that ActionTrail assumes to deliver operation events to the Simple Log Service project.
         :param pulumi.Input[_builtins.str] status: The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
-        :param pulumi.Input[_builtins.str] trail_name: The name of the trail to be created.
+        :param pulumi.Input[_builtins.str] trail_name: The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trail_name` and the deprecated `name` argument. Changing the name replaces the trail.
         :param pulumi.Input[_builtins.str] trail_region: The region of the trail.
         """
         if data_event_trail_region is not None:
@@ -105,7 +105,7 @@ class TrailArgs:
     @pulumi.getter(name="dataEventTrailRegion")
     def data_event_trail_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `event_selectors`. Configure both arguments together.
         """
         return pulumi.get(self, "data_event_trail_region")
 
@@ -129,7 +129,7 @@ class TrailArgs:
     @pulumi.getter(name="eventSelectors")
     def event_selectors(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `data_event_trail_region` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         """
         return pulumi.get(self, "event_selectors")
 
@@ -288,7 +288,7 @@ class TrailArgs:
     @pulumi.getter(name="trailName")
     def trail_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the trail to be created.
+        The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trail_name` and the deprecated `name` argument. Changing the name replaces the trail.
         """
         return pulumi.get(self, "trail_name")
 
@@ -334,10 +334,10 @@ class _TrailState:
         """
         Input properties used for looking up and filtering Trail resources.
 
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.256.0) The time when the trail was created.
-        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.256.0) The time when the trail was created.
+        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `event_selectors`. Configure both arguments together.
         :param pulumi.Input[_builtins.str] event_rw: The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
-        :param pulumi.Input[_builtins.str] event_selectors: The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        :param pulumi.Input[_builtins.str] event_selectors: The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `data_event_trail_region` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         :param pulumi.Input[_builtins.bool] is_organization_trail: Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] max_compute_project_arn: The ARN of the MaxCompute project to which you want to deliver events.
         :param pulumi.Input[_builtins.str] max_compute_write_role_arn: The ARN of the role that is assumed by ActionTrail to deliver events to the MaxCompute project.
@@ -346,12 +346,12 @@ class _TrailState:
         :param pulumi.Input[_builtins.str] oss_bucket_name: The OSS bucket to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] oss_key_prefix: The prefix of the file name in the OSS bucket to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] oss_write_role_arn: The name of the RAM role that the user allows ActionTrail to access OSS service.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.256.0) The home region of the trail.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.256.0) The home region of the trail.
         :param pulumi.Input[_builtins.str] role_name: Field `role_name` has been deprecated from provider version 1.118.0.
         :param pulumi.Input[_builtins.str] sls_project_arn: The ARN of the Simple Log Service project to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] sls_write_role_arn: The ARN of the role that ActionTrail assumes to deliver operation events to the Simple Log Service project.
         :param pulumi.Input[_builtins.str] status: The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
-        :param pulumi.Input[_builtins.str] trail_name: The name of the trail to be created.
+        :param pulumi.Input[_builtins.str] trail_name: The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trail_name` and the deprecated `name` argument. Changing the name replaces the trail.
         :param pulumi.Input[_builtins.str] trail_region: The region of the trail.
         """
         if create_time is not None:
@@ -406,7 +406,7 @@ class _TrailState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.256.0) The time when the trail was created.
+        (String, Available since v1.256.0) The time when the trail was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -418,7 +418,7 @@ class _TrailState:
     @pulumi.getter(name="dataEventTrailRegion")
     def data_event_trail_region(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `event_selectors`. Configure both arguments together.
         """
         return pulumi.get(self, "data_event_trail_region")
 
@@ -442,7 +442,7 @@ class _TrailState:
     @pulumi.getter(name="eventSelectors")
     def event_selectors(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `data_event_trail_region` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         """
         return pulumi.get(self, "event_selectors")
 
@@ -552,7 +552,7 @@ class _TrailState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.256.0) The home region of the trail.
+        (String, Available since v1.256.0) The home region of the trail.
         """
         return pulumi.get(self, "region_id")
 
@@ -613,7 +613,7 @@ class _TrailState:
     @pulumi.getter(name="trailName")
     def trail_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of the trail to be created.
+        The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trail_name` and the deprecated `name` argument. Changing the name replaces the trail.
         """
         return pulumi.get(self, "trail_name")
 
@@ -667,6 +667,8 @@ class Trail(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.95.0.
 
+        > **NOTE:** At least one of `oss_bucket_name`, `sls_project_arn`, and `max_compute_project_arn` must be specified to define the delivery target of the trail. Omitting all three is rejected by the ActionTrail `CreateTrail`/`UpdateTrail` API at apply time, so set one of them to avoid an apply-time error.
+
         ## Example Usage
 
         Basic Usage
@@ -708,9 +710,9 @@ class Trail(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `event_selectors`. Configure both arguments together.
         :param pulumi.Input[_builtins.str] event_rw: The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
-        :param pulumi.Input[_builtins.str] event_selectors: The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        :param pulumi.Input[_builtins.str] event_selectors: The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `data_event_trail_region` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         :param pulumi.Input[_builtins.bool] is_organization_trail: Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] max_compute_project_arn: The ARN of the MaxCompute project to which you want to deliver events.
         :param pulumi.Input[_builtins.str] max_compute_write_role_arn: The ARN of the role that is assumed by ActionTrail to deliver events to the MaxCompute project.
@@ -723,7 +725,7 @@ class Trail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] sls_project_arn: The ARN of the Simple Log Service project to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] sls_write_role_arn: The ARN of the role that ActionTrail assumes to deliver operation events to the Simple Log Service project.
         :param pulumi.Input[_builtins.str] status: The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
-        :param pulumi.Input[_builtins.str] trail_name: The name of the trail to be created.
+        :param pulumi.Input[_builtins.str] trail_name: The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trail_name` and the deprecated `name` argument. Changing the name replaces the trail.
         :param pulumi.Input[_builtins.str] trail_region: The region of the trail.
         """
         ...
@@ -740,6 +742,8 @@ class Trail(pulumi.CustomResource):
         For information about Actiontrail Trail and how to use it, see [What is Trail](https://www.alibabacloud.com/help/en/actiontrail/latest/api-actiontrail-2020-07-06-createtrail).
 
         > **NOTE:** Available since v1.95.0.
+
+        > **NOTE:** At least one of `oss_bucket_name`, `sls_project_arn`, and `max_compute_project_arn` must be specified to define the delivery target of the trail. Omitting all three is rejected by the ActionTrail `CreateTrail`/`UpdateTrail` API at apply time, so set one of them to avoid an apply-time error.
 
         ## Example Usage
 
@@ -876,10 +880,10 @@ class Trail(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: (Available since v1.256.0) The time when the trail was created.
-        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        :param pulumi.Input[_builtins.str] create_time: (String, Available since v1.256.0) The time when the trail was created.
+        :param pulumi.Input[_builtins.str] data_event_trail_region: The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `event_selectors`. Configure both arguments together.
         :param pulumi.Input[_builtins.str] event_rw: The read/write type of the events to be delivered. Default value: `All`. Valid values: `Read`, `Write`, `All`.
-        :param pulumi.Input[_builtins.str] event_selectors: The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        :param pulumi.Input[_builtins.str] event_selectors: The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `data_event_trail_region` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         :param pulumi.Input[_builtins.bool] is_organization_trail: Specifies whether to create a multi-account trail. Default value: `false`. Valid values:
         :param pulumi.Input[_builtins.str] max_compute_project_arn: The ARN of the MaxCompute project to which you want to deliver events.
         :param pulumi.Input[_builtins.str] max_compute_write_role_arn: The ARN of the role that is assumed by ActionTrail to deliver events to the MaxCompute project.
@@ -888,12 +892,12 @@ class Trail(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] oss_bucket_name: The OSS bucket to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] oss_key_prefix: The prefix of the file name in the OSS bucket to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] oss_write_role_arn: The name of the RAM role that the user allows ActionTrail to access OSS service.
-        :param pulumi.Input[_builtins.str] region_id: (Available since v1.256.0) The home region of the trail.
+        :param pulumi.Input[_builtins.str] region_id: (String, Available since v1.256.0) The home region of the trail.
         :param pulumi.Input[_builtins.str] role_name: Field `role_name` has been deprecated from provider version 1.118.0.
         :param pulumi.Input[_builtins.str] sls_project_arn: The ARN of the Simple Log Service project to which the trail delivers logs.
         :param pulumi.Input[_builtins.str] sls_write_role_arn: The ARN of the role that ActionTrail assumes to deliver operation events to the Simple Log Service project.
         :param pulumi.Input[_builtins.str] status: The status of the trail. Default value: `Enable`. Valid values: `Enable`, `Disable`.
-        :param pulumi.Input[_builtins.str] trail_name: The name of the trail to be created.
+        :param pulumi.Input[_builtins.str] trail_name: The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trail_name` and the deprecated `name` argument. Changing the name replaces the trail.
         :param pulumi.Input[_builtins.str] trail_region: The region of the trail.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -969,7 +973,7 @@ class Trail(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.256.0) The time when the trail was created.
+        (String, Available since v1.256.0) The time when the trail was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -977,7 +981,7 @@ class Trail(pulumi.CustomResource):
     @pulumi.getter(name="dataEventTrailRegion")
     def data_event_trail_region(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The regions where the trail tracks data events. The value is a comma-separated list of region IDs.
+        The regions where the trail tracks data events, as a comma-separated string of region IDs. Required when configuring `event_selectors`. Configure both arguments together.
         """
         return pulumi.get(self, "data_event_trail_region")
 
@@ -993,7 +997,7 @@ class Trail(pulumi.CustomResource):
     @pulumi.getter(name="eventSelectors")
     def event_selectors(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The configuration of the data event selector. This parameter is a JSON array that can contain a maximum of 20 elements.
+        The data event selectors as a JSON string encoding an array of up to 20 objects. Use `jsonencode` and configure `data_event_trail_region` with it. Each object identifies a supported service with `ServiceName`. `ReadWriteType` selects the data event type. Valid values: `Read`, `Write`, `All`. The `EventName` and `ResourceArn` filters use `Equals` and `NotEquals` arrays, with at most 10 values in total per filter. See [PutDataEventSelector](https://www.alibabacloud.com/help/en/actiontrail/developer-reference/api-actiontrail-2020-07-06-putdataeventselector) for supported selector structure.
         """
         return pulumi.get(self, "event_selectors")
 
@@ -1067,7 +1071,7 @@ class Trail(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.256.0) The home region of the trail.
+        (String, Available since v1.256.0) The home region of the trail.
         """
         return pulumi.get(self, "region_id")
 
@@ -1108,7 +1112,7 @@ class Trail(pulumi.CustomResource):
     @pulumi.getter(name="trailName")
     def trail_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of the trail to be created.
+        The trail name, unique within the account. It must be 6 to 36 characters long, start with a lowercase letter, and contain only lowercase letters, digits, hyphens (-), and underscores (_). Specify exactly one of `trail_name` and the deprecated `name` argument. Changing the name replaces the trail.
         """
         return pulumi.get(self, "trail_name")
 

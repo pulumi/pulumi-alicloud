@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Scdn Domains of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.131.0+.
+ * > **NOTE:** Available since v1.131.0.
  *
  * ## Example Usage
  *
@@ -63,7 +63,7 @@ export interface GetDomainsArgs {
      */
     resourceGroupId?: string;
     /**
-     * The status of the resource. Valid values: "checkFailed", "checking", "configureFailed", "configuring", "offline", "online".
+     * The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      */
     status?: string;
 }
@@ -72,6 +72,9 @@ export interface GetDomainsArgs {
  * A collection of values returned by getDomains.
  */
 export interface GetDomainsResult {
+    /**
+     * A list of Scdn Domains.
+     */
     readonly domains: outputs.scdn.GetDomainsDomain[];
     readonly enableDetails?: boolean;
     /**
@@ -80,15 +83,24 @@ export interface GetDomainsResult {
     readonly id: string;
     readonly ids: string[];
     readonly nameRegex?: string;
+    /**
+     * (List) A list of Domain names.
+     */
     readonly names: string[];
     readonly outputFile?: string;
+    /**
+     * (String) The Resource Group ID.
+     */
     readonly resourceGroupId?: string;
+    /**
+     * (String) The status of the resource.
+     */
     readonly status?: string;
 }
 /**
  * This data source provides the Scdn Domains of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.131.0+.
+ * > **NOTE:** Available since v1.131.0.
  *
  * ## Example Usage
  *
@@ -142,7 +154,7 @@ export interface GetDomainsOutputArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource. Valid values: "checkFailed", "checking", "configureFailed", "configuring", "offline", "online".
+     * The status of the resource. Valid values: `checkFailed`, `checking`, `configureFailed`, `configuring`, `offline`, `online`.
      */
     status?: pulumi.Input<string | undefined>;
 }

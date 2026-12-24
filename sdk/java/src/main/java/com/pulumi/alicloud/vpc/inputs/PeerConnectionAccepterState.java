@@ -18,14 +18,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     public static final PeerConnectionAccepterState Empty = new PeerConnectionAccepterState();
 
     /**
-     * The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+     * (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
      * 
      */
     @Import(name="acceptingOwnerUid")
     private @Nullable Output<Integer> acceptingOwnerUid;
 
     /**
-     * @return The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+     * @return (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
      * 
      */
     public Optional<Output<Integer>> acceptingOwnerUid() {
@@ -33,14 +33,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+     * (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
      * 
      */
     @Import(name="acceptingRegionId")
     private @Nullable Output<String> acceptingRegionId;
 
     /**
-     * @return The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+     * @return (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
      * 
      */
     public Optional<Output<String>> acceptingRegionId() {
@@ -48,14 +48,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The VPC ID of the receiving end of the VPC peer connection.
+     * (String) The VPC ID of the receiving end of the VPC peer connection.
      * 
      */
     @Import(name="acceptingVpcId")
     private @Nullable Output<String> acceptingVpcId;
 
     /**
-     * @return The VPC ID of the receiving end of the VPC peer connection.
+     * @return (String) The VPC ID of the receiving end of the VPC peer connection.
      * 
      */
     public Optional<Output<String>> acceptingVpcId() {
@@ -78,14 +78,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The creation time of the VPC peer connection. Use UTC time in the format&#39; YYYY-MM-DDThh:mm:ssZ &#39;.
+     * (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the VPC peer connection. Use UTC time in the format&#39; YYYY-MM-DDThh:mm:ssZ &#39;.
+     * @return (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -155,14 +155,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     }
 
     /**
-     * Link Type
+     * Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
      * 
      */
     @Import(name="linkType")
     private @Nullable Output<String> linkType;
 
     /**
-     * @return Link Type
+     * @return Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
      * 
      */
     public Optional<Output<String>> linkType() {
@@ -187,14 +187,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The ID of the region where you want to query VPC peering connections.
+     * (String) The ID of the region where you want to query VPC peering connections.
      * 
      */
     @Import(name="regionId")
     private @Nullable Output<String> regionId;
 
     /**
-     * @return The ID of the region where you want to query VPC peering connections.
+     * @return (String) The ID of the region where you want to query VPC peering connections.
      * 
      */
     public Optional<Output<String>> regionId() {
@@ -221,14 +221,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -236,14 +236,14 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
     }
 
     /**
-     * The VPC ID of the initiator of the VPC peering connection.
+     * (String) The VPC ID of the initiator of the VPC peering connection.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The VPC ID of the initiator of the VPC peering connection.
+     * @return (String) The VPC ID of the initiator of the VPC peering connection.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -289,7 +289,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param acceptingOwnerUid The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+         * @param acceptingOwnerUid (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
          * 
          * @return builder
          * 
@@ -300,7 +300,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param acceptingOwnerUid The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
+         * @param acceptingOwnerUid (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.-to-peer connection to the VPC account.-account VPC peer-to-peer connection.
          * 
          * @return builder
          * 
@@ -310,7 +310,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param acceptingRegionId The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+         * @param acceptingRegionId (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
          * 
          * @return builder
          * 
@@ -321,7 +321,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param acceptingRegionId The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
+         * @param acceptingRegionId (String) The region ID of the recipient of the VPC peering connection to be created.-to-peer connection in the same region, enter the same region ID as the region ID of the initiator.-region VPC peer-to-peer connection, enter a region ID that is different from the region ID of the initiator.
          * 
          * @return builder
          * 
@@ -331,7 +331,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param acceptingVpcId The VPC ID of the receiving end of the VPC peer connection.
+         * @param acceptingVpcId (String) The VPC ID of the receiving end of the VPC peer connection.
          * 
          * @return builder
          * 
@@ -342,7 +342,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param acceptingVpcId The VPC ID of the receiving end of the VPC peer connection.
+         * @param acceptingVpcId (String) The VPC ID of the receiving end of the VPC peer connection.
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the VPC peer connection. Use UTC time in the format&#39; YYYY-MM-DDThh:mm:ssZ &#39;.
+         * @param createTime (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
          * 
          * @return builder
          * 
@@ -384,7 +384,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param createTime The creation time of the VPC peer connection. Use UTC time in the format&#39; YYYY-MM-DDThh:mm:ssZ &#39;.
+         * @param createTime (String) The creation time of the VPC peer connection. Use UTC time in the format `YYYY-MM-DDThh:mm:ssZ`.
          * 
          * @return builder
          * 
@@ -480,7 +480,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param linkType Link Type
+         * @param linkType Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
          * 
          * @return builder
          * 
@@ -491,7 +491,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param linkType Link Type
+         * @param linkType Link Type. Valid values: `Platinum`, `Gold`, `Silver`.
          * 
          * @return builder
          * 
@@ -524,7 +524,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param regionId The ID of the region where you want to query VPC peering connections.
+         * @param regionId (String) The ID of the region where you want to query VPC peering connections.
          * 
          * @return builder
          * 
@@ -535,7 +535,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param regionId The ID of the region where you want to query VPC peering connections.
+         * @param regionId (String) The ID of the region where you want to query VPC peering connections.
          * 
          * @return builder
          * 
@@ -570,7 +570,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -581,7 +581,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -591,7 +591,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcId The VPC ID of the initiator of the VPC peering connection.
+         * @param vpcId (String) The VPC ID of the initiator of the VPC peering connection.
          * 
          * @return builder
          * 
@@ -602,7 +602,7 @@ public final class PeerConnectionAccepterState extends com.pulumi.resources.Reso
         }
 
         /**
-         * @param vpcId The VPC ID of the initiator of the VPC peering connection.
+         * @param vpcId (String) The VPC ID of the initiator of the VPC peering connection.
          * 
          * @return builder
          * 

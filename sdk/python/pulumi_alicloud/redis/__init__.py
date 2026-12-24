@@ -8,6 +8,9 @@ import typing
 # Export this package's modules as members:
 from .backup import *
 from .get_global_security_ip_groups import *
+from .get_tair_ai_gateway_instances import *
 from .global_security_ip_group import *
+from .tair_ai_gateway_instance import *
 from .tair_instance import *
+from ._inputs import *
 from . import outputs

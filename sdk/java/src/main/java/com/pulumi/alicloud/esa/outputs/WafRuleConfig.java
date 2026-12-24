@@ -51,7 +51,7 @@ public final class WafRuleConfig {
      */
     private @Nullable Integer id;
     /**
-     * @return The ID of the managed rule group (deprecated).
+     * @return (Int) The ID of the managed rule group (deprecated).
      * 
      */
     private @Nullable Integer managedGroupId;
@@ -162,7 +162,7 @@ public final class WafRuleConfig {
         return Optional.ofNullable(this.id);
     }
     /**
-     * @return The ID of the managed rule group (deprecated).
+     * @return (Int) The ID of the managed rule group (deprecated).
      * 
      */
     public Optional<Integer> managedGroupId() {

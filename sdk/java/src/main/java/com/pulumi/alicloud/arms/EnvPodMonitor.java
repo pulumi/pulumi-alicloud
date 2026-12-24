@@ -172,7 +172,7 @@ import javax.annotation.Nullable;
  *       app: arms-prometheus-ack-arms-prometheus
  *       release: arms-prometheus
  *   namespaceSelector:
- *     any: true    
+ *     any: true
  *   podMetricsEndpoints:
  *   - interval: 30s
  *     targetPort: 9335
@@ -202,14 +202,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:arms/envPodMonitor:EnvPodMonitor")
 public class EnvPodMonitor extends com.pulumi.resources.CustomResource {
     /**
-     * Language environment, default is Chinese zh | en.
+     * Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      * 
      */
     @Export(name="aliyunLang", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> aliyunLang;
 
     /**
-     * @return Language environment, default is Chinese zh | en.
+     * @return Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      * 
      */
     public Output<Optional<String>> aliyunLang() {
@@ -230,14 +230,14 @@ public class EnvPodMonitor extends com.pulumi.resources.CustomResource {
         return this.configYaml;
     }
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Export(name="envPodMonitorName", refs={String.class}, tree="[0]")
     private Output<String> envPodMonitorName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Output<String> envPodMonitorName() {
@@ -258,28 +258,28 @@ public class EnvPodMonitor extends com.pulumi.resources.CustomResource {
         return this.environmentId;
     }
     /**
-     * Resource namespace.
+     * (String) Resource namespace.
      * 
      */
     @Export(name="namespace", refs={String.class}, tree="[0]")
     private Output<String> namespace;
 
     /**
-     * @return Resource namespace.
+     * @return (String) Resource namespace.
      * 
      */
     public Output<String> namespace() {
         return this.namespace;
     }
     /**
-     * PodMonitor status.
+     * (String) PodMonitor status.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return PodMonitor status.
+     * @return (String) PodMonitor status.
      * 
      */
     public Output<String> status() {

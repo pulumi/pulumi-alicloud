@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.DataWorks
         public Output<ImmutableArray<Outputs.ProjectMemberRole>> Roles { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the user in project
+        /// (String) The status of the user in project
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -208,7 +208,7 @@ namespace Pulumi.AliCloud.DataWorks
         }
 
         /// <summary>
-        /// The status of the user in project
+        /// (String) The status of the user in project
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -23,7 +23,7 @@ public final class NetworkAclIngressAclEntry {
      */
     private @Nullable String entryType;
     /**
-     * @return The IP protocol version of the route entry. Valid values: &#34;Ipv4&#34; and &#34;ipv6&#39;
+     * @return The IP protocol version of the route entry. Valid values: `Ipv4` and &#34;ipv6&#39;
      * 
      */
     private @Nullable String ipVersion;
@@ -80,7 +80,7 @@ public final class NetworkAclIngressAclEntry {
         return Optional.ofNullable(this.entryType);
     }
     /**
-     * @return The IP protocol version of the route entry. Valid values: &#34;Ipv4&#34; and &#34;ipv6&#39;
+     * @return The IP protocol version of the route entry. Valid values: `Ipv4` and &#34;ipv6&#39;
      * 
      */
     public Optional<String> ipVersion() {

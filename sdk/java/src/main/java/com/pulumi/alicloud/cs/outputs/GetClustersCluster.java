@@ -4,6 +4,7 @@
 package com.pulumi.alicloud.cs.outputs;
 
 import com.pulumi.alicloud.cs.outputs.GetClustersClusterAutoMode;
+import com.pulumi.alicloud.cs.outputs.GetClustersClusterConnection;
 import com.pulumi.alicloud.cs.outputs.GetClustersClusterMaintenanceWindow;
 import com.pulumi.alicloud.cs.outputs.GetClustersClusterOperationPolicy;
 import com.pulumi.core.annotations.CustomType;
@@ -17,12 +18,12 @@ import java.util.Objects;
 @CustomType
 public final class GetClustersCluster {
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Intelligent managed mode configuration.
+     * @return Intelligent managed mode configuration.
      * 
      */
-    private GetClustersClusterAutoMode autoMode;
+    private List<GetClustersClusterAutoMode> autoModes;
     /**
-     * @return The local domain name of the cluster.
+     * @return (String) The local domain name of the cluster.
      * 
      */
     private String clusterDomain;
@@ -57,42 +58,47 @@ public final class GetClustersCluster {
      */
     private String clusterType;
     /**
-     * @return The current version of the cluster.
+     * @return (Available since v2.3.0)
+     * 
+     */
+    private List<GetClustersClusterConnection> connections;
+    /**
+     * @return (String) The current version of the cluster.
      * 
      */
     private String currentVersion;
     /**
-     * @return Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
+     * @return (Bool) Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
      * 
      */
     private Boolean deletionProtection;
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     private String id;
     /**
-     * @return The IP protocol stack of the cluster.
+     * @return (String) The IP protocol stack of the cluster.
      * 
      */
     private String ipStack;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Cluster maintenance window.
+     * @return Cluster maintenance window.
      * 
      */
-    private GetClustersClusterMaintenanceWindow maintenanceWindow;
+    private List<GetClustersClusterMaintenanceWindow> maintenanceWindows;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of IP addresses per node, determined by specifying the CIDR block of the network.
+     * @return (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
      * 
      */
     private String nodeCidrMask;
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The automatic operations and maintenance policy for the cluster.
+     * @return The automatic operations and maintenance policy for the cluster.
      * 
      */
-    private GetClustersClusterOperationPolicy operationPolicy;
+    private List<GetClustersClusterOperationPolicy> operationPolicies;
     /**
-     * @return The CIDR block for the pod network.
+     * @return (String) The CIDR block for the pod network.
      * 
      */
     private String podCidr;
@@ -106,66 +112,66 @@ public final class GetClustersCluster {
      */
     private String profile;
     /**
-     * @return kube-proxy proxy mode.
+     * @return (String) kube-proxy proxy mode.
      * 
      */
     private String proxyMode;
     /**
-     * @return The region ID where the cluster is deployed.
+     * @return (String) The region ID where the cluster is deployed.
      * 
      */
     private String regionId;
     /**
-     * @return The resource group ID of the cluster.
+     * @return (String) The resource group ID of the cluster.
      * 
      */
     private String resourceGroupId;
     /**
-     * @return The security group ID for the control plane.
+     * @return (String) The security group ID for the control plane.
      * 
      */
     private String securityGroupId;
     /**
-     * @return The Service CIDR block.
+     * @return (String) The Service CIDR block.
      * 
      */
     private String serviceCidr;
     /**
-     * @return Cluster operational status.
+     * @return (String) Cluster operational status.
      * 
      */
     private String state;
     /**
-     * @return Cluster resource tags.
+     * @return (Map) Cluster resource tags.
      * 
      */
     private Map<String,String> tags;
     /**
-     * @return Cluster time zone.
+     * @return (String) Cluster time zone.
      * 
      */
     private String timezone;
     /**
-     * @return The Virtual Private Cloud (VPC) used by the cluster.
+     * @return (String) The Virtual Private Cloud (VPC) used by the cluster.
      * 
      */
     private String vpcId;
     /**
-     * @return Virtual switches for the cluster control plane.
+     * @return (List) Virtual switches for the cluster control plane.
      * 
      */
     private List<String> vswitchIds;
 
     private GetClustersCluster() {}
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Intelligent managed mode configuration.
+     * @return Intelligent managed mode configuration.
      * 
      */
-    public GetClustersClusterAutoMode autoMode() {
-        return this.autoMode;
+    public List<GetClustersClusterAutoMode> autoModes() {
+        return this.autoModes;
     }
     /**
-     * @return The local domain name of the cluster.
+     * @return (String) The local domain name of the cluster.
      * 
      */
     public String clusterDomain() {
@@ -210,56 +216,63 @@ public final class GetClustersCluster {
         return this.clusterType;
     }
     /**
-     * @return The current version of the cluster.
+     * @return (Available since v2.3.0)
+     * 
+     */
+    public List<GetClustersClusterConnection> connections() {
+        return this.connections;
+    }
+    /**
+     * @return (String) The current version of the cluster.
      * 
      */
     public String currentVersion() {
         return this.currentVersion;
     }
     /**
-     * @return Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
+     * @return (Bool) Cluster deletion protection prevents accidental deletion of the cluster through the console or API.
      * 
      */
     public Boolean deletionProtection() {
         return this.deletionProtection;
     }
     /**
-     * @return The ID of the resource supplied above.
+     * @return (String) The ID of the resource supplied above.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The IP protocol stack of the cluster.
+     * @return (String) The IP protocol stack of the cluster.
      * 
      */
     public String ipStack() {
         return this.ipStack;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. Cluster maintenance window.
+     * @return Cluster maintenance window.
      * 
      */
-    public GetClustersClusterMaintenanceWindow maintenanceWindow() {
-        return this.maintenanceWindow;
+    public List<GetClustersClusterMaintenanceWindow> maintenanceWindows() {
+        return this.maintenanceWindows;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The number of IP addresses per node, determined by specifying the CIDR block of the network.
+     * @return (String) The number of IP addresses per node, determined by specifying the CIDR block of the network.
      * 
      */
     public String nodeCidrMask() {
         return this.nodeCidrMask;
     }
     /**
-     * @return **NOTE:** This field is only available when `enableDetails` is `true`. The automatic operations and maintenance policy for the cluster.
+     * @return The automatic operations and maintenance policy for the cluster.
      * 
      */
-    public GetClustersClusterOperationPolicy operationPolicy() {
-        return this.operationPolicy;
+    public List<GetClustersClusterOperationPolicy> operationPolicies() {
+        return this.operationPolicies;
     }
     /**
-     * @return The CIDR block for the pod network.
+     * @return (String) The CIDR block for the pod network.
      * 
      */
     public String podCidr() {
@@ -277,70 +290,70 @@ public final class GetClustersCluster {
         return this.profile;
     }
     /**
-     * @return kube-proxy proxy mode.
+     * @return (String) kube-proxy proxy mode.
      * 
      */
     public String proxyMode() {
         return this.proxyMode;
     }
     /**
-     * @return The region ID where the cluster is deployed.
+     * @return (String) The region ID where the cluster is deployed.
      * 
      */
     public String regionId() {
         return this.regionId;
     }
     /**
-     * @return The resource group ID of the cluster.
+     * @return (String) The resource group ID of the cluster.
      * 
      */
     public String resourceGroupId() {
         return this.resourceGroupId;
     }
     /**
-     * @return The security group ID for the control plane.
+     * @return (String) The security group ID for the control plane.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return The Service CIDR block.
+     * @return (String) The Service CIDR block.
      * 
      */
     public String serviceCidr() {
         return this.serviceCidr;
     }
     /**
-     * @return Cluster operational status.
+     * @return (String) Cluster operational status.
      * 
      */
     public String state() {
         return this.state;
     }
     /**
-     * @return Cluster resource tags.
+     * @return (Map) Cluster resource tags.
      * 
      */
     public Map<String,String> tags() {
         return this.tags;
     }
     /**
-     * @return Cluster time zone.
+     * @return (String) Cluster time zone.
      * 
      */
     public String timezone() {
         return this.timezone;
     }
     /**
-     * @return The Virtual Private Cloud (VPC) used by the cluster.
+     * @return (String) The Virtual Private Cloud (VPC) used by the cluster.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return Virtual switches for the cluster control plane.
+     * @return (List) Virtual switches for the cluster control plane.
      * 
      */
     public List<String> vswitchIds() {
@@ -356,19 +369,20 @@ public final class GetClustersCluster {
     }
     @CustomType.Builder
     public static final class Builder {
-        private GetClustersClusterAutoMode autoMode;
+        private List<GetClustersClusterAutoMode> autoModes;
         private String clusterDomain;
         private String clusterId;
         private String clusterName;
         private String clusterSpec;
         private String clusterType;
+        private List<GetClustersClusterConnection> connections;
         private String currentVersion;
         private Boolean deletionProtection;
         private String id;
         private String ipStack;
-        private GetClustersClusterMaintenanceWindow maintenanceWindow;
+        private List<GetClustersClusterMaintenanceWindow> maintenanceWindows;
         private String nodeCidrMask;
-        private GetClustersClusterOperationPolicy operationPolicy;
+        private List<GetClustersClusterOperationPolicy> operationPolicies;
         private String podCidr;
         private String profile;
         private String proxyMode;
@@ -384,19 +398,20 @@ public final class GetClustersCluster {
         public Builder() {}
         public Builder(GetClustersCluster defaults) {
     	      Objects.requireNonNull(defaults);
-    	      this.autoMode = defaults.autoMode;
+    	      this.autoModes = defaults.autoModes;
     	      this.clusterDomain = defaults.clusterDomain;
     	      this.clusterId = defaults.clusterId;
     	      this.clusterName = defaults.clusterName;
     	      this.clusterSpec = defaults.clusterSpec;
     	      this.clusterType = defaults.clusterType;
+    	      this.connections = defaults.connections;
     	      this.currentVersion = defaults.currentVersion;
     	      this.deletionProtection = defaults.deletionProtection;
     	      this.id = defaults.id;
     	      this.ipStack = defaults.ipStack;
-    	      this.maintenanceWindow = defaults.maintenanceWindow;
+    	      this.maintenanceWindows = defaults.maintenanceWindows;
     	      this.nodeCidrMask = defaults.nodeCidrMask;
-    	      this.operationPolicy = defaults.operationPolicy;
+    	      this.operationPolicies = defaults.operationPolicies;
     	      this.podCidr = defaults.podCidr;
     	      this.profile = defaults.profile;
     	      this.proxyMode = defaults.proxyMode;
@@ -412,12 +427,15 @@ public final class GetClustersCluster {
         }
 
         @CustomType.Setter
-        public Builder autoMode(GetClustersClusterAutoMode autoMode) {
-            if (autoMode == null) {
-              throw new MissingRequiredPropertyException("GetClustersCluster", "autoMode");
+        public Builder autoModes(List<GetClustersClusterAutoMode> autoModes) {
+            if (autoModes == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "autoModes");
             }
-            this.autoMode = autoMode;
+            this.autoModes = autoModes;
             return this;
+        }
+        public Builder autoModes(GetClustersClusterAutoMode... autoModes) {
+            return autoModes(List.of(autoModes));
         }
         @CustomType.Setter
         public Builder clusterDomain(String clusterDomain) {
@@ -460,6 +478,17 @@ public final class GetClustersCluster {
             return this;
         }
         @CustomType.Setter
+        public Builder connections(List<GetClustersClusterConnection> connections) {
+            if (connections == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "connections");
+            }
+            this.connections = connections;
+            return this;
+        }
+        public Builder connections(GetClustersClusterConnection... connections) {
+            return connections(List.of(connections));
+        }
+        @CustomType.Setter
         public Builder currentVersion(String currentVersion) {
             if (currentVersion == null) {
               throw new MissingRequiredPropertyException("GetClustersCluster", "currentVersion");
@@ -492,12 +521,15 @@ public final class GetClustersCluster {
             return this;
         }
         @CustomType.Setter
-        public Builder maintenanceWindow(GetClustersClusterMaintenanceWindow maintenanceWindow) {
-            if (maintenanceWindow == null) {
-              throw new MissingRequiredPropertyException("GetClustersCluster", "maintenanceWindow");
+        public Builder maintenanceWindows(List<GetClustersClusterMaintenanceWindow> maintenanceWindows) {
+            if (maintenanceWindows == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "maintenanceWindows");
             }
-            this.maintenanceWindow = maintenanceWindow;
+            this.maintenanceWindows = maintenanceWindows;
             return this;
+        }
+        public Builder maintenanceWindows(GetClustersClusterMaintenanceWindow... maintenanceWindows) {
+            return maintenanceWindows(List.of(maintenanceWindows));
         }
         @CustomType.Setter
         public Builder nodeCidrMask(String nodeCidrMask) {
@@ -508,12 +540,15 @@ public final class GetClustersCluster {
             return this;
         }
         @CustomType.Setter
-        public Builder operationPolicy(GetClustersClusterOperationPolicy operationPolicy) {
-            if (operationPolicy == null) {
-              throw new MissingRequiredPropertyException("GetClustersCluster", "operationPolicy");
+        public Builder operationPolicies(List<GetClustersClusterOperationPolicy> operationPolicies) {
+            if (operationPolicies == null) {
+              throw new MissingRequiredPropertyException("GetClustersCluster", "operationPolicies");
             }
-            this.operationPolicy = operationPolicy;
+            this.operationPolicies = operationPolicies;
             return this;
+        }
+        public Builder operationPolicies(GetClustersClusterOperationPolicy... operationPolicies) {
+            return operationPolicies(List.of(operationPolicies));
         }
         @CustomType.Setter
         public Builder podCidr(String podCidr) {
@@ -616,19 +651,20 @@ public final class GetClustersCluster {
         }
         public GetClustersCluster build() {
             final var _resultValue = new GetClustersCluster();
-            _resultValue.autoMode = autoMode;
+            _resultValue.autoModes = autoModes;
             _resultValue.clusterDomain = clusterDomain;
             _resultValue.clusterId = clusterId;
             _resultValue.clusterName = clusterName;
             _resultValue.clusterSpec = clusterSpec;
             _resultValue.clusterType = clusterType;
+            _resultValue.connections = connections;
             _resultValue.currentVersion = currentVersion;
             _resultValue.deletionProtection = deletionProtection;
             _resultValue.id = id;
             _resultValue.ipStack = ipStack;
-            _resultValue.maintenanceWindow = maintenanceWindow;
+            _resultValue.maintenanceWindows = maintenanceWindows;
             _resultValue.nodeCidrMask = nodeCidrMask;
-            _resultValue.operationPolicy = operationPolicy;
+            _resultValue.operationPolicies = operationPolicies;
             _resultValue.podCidr = podCidr;
             _resultValue.profile = profile;
             _resultValue.proxyMode = proxyMode;

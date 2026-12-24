@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 public final class DiJobTableMappingSourceObjectSelectionRule {
     private @Nullable String action;
     /**
-     * @return Expression, such as mysql_table_1
+     * @return Expression, such as `mysqlTable1`
      * 
      */
     private @Nullable String expression;
     /**
-     * @return Expression type, value range: Exact/Regex
+     * @return Expression type. Valid values: `Exact`.
      * 
      */
     private @Nullable String expressionType;
@@ -37,14 +37,14 @@ public final class DiJobTableMappingSourceObjectSelectionRule {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return Expression, such as mysql_table_1
+     * @return Expression, such as `mysqlTable1`
      * 
      */
     public Optional<String> expression() {
         return Optional.ofNullable(this.expression);
     }
     /**
-     * @return Expression type, value range: Exact/Regex
+     * @return Expression type. Valid values: `Exact`.
      * 
      */
     public Optional<String> expressionType() {

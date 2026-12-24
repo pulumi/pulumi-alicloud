@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Nas.Outputs
     public sealed class GetAutoSnapshotPoliciesPolicyResult
     {
         /// <summary>
-        /// The ID of the automatic snapshot policy.
+        /// (String) The ID of the automatic snapshot policy.
         /// </summary>
         public readonly string AutoSnapshotPolicyId;
         /// <summary>
-        /// The name of the automatic snapshot policy.
+        /// (String) The name of the automatic snapshot policy.
         /// </summary>
         public readonly string AutoSnapshotPolicyName;
         /// <summary>
-        /// The time when the automatic snapshot policy was created.
+        /// (String) The time when the automatic snapshot policy was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The number of file systems to which the automatic snapshot policy applies.
+        /// (Int) The number of file systems to which the automatic snapshot policy applies.
         /// </summary>
         public readonly int FileSystemNums;
         /// <summary>
-        /// ID of the Auto Snapshot Policy.
+        /// (String) ID of the Auto Snapshot Policy.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The day on which an auto snapshot was created.
+        /// (List) The day on which an auto snapshot was created.
         /// </summary>
         public readonly ImmutableArray<string> RepeatWeekdays;
         /// <summary>
-        /// The number of days for which you want to retain auto snapshots.
+        /// (Int) The number of days for which you want to retain auto snapshots.
         /// </summary>
         public readonly int RetentionDays;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Nas.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The point in time at which an auto snapshot was created. Unit: hours.
+        /// (List) The point in time at which an auto snapshot was created. Unit: hours.
         /// </summary>
         public readonly ImmutableArray<string> TimePoints;
 

@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetEtlsResult {
     /**
-     * @return A list of Etl Entries. Each element contains the following attributes:
+     * @return A list of Etl Entries.
      * 
      */
     private List<GetEtlsEtl> etls;
@@ -26,19 +26,19 @@ public final class GetEtlsResult {
      */
     private String id;
     /**
-     * @return A list of Etl IDs.
+     * @return (List) A list of Etl IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return Destination Logstore Name.
+     * @return (String) Destination Logstore Name.
      * 
      */
     private String logstore;
     private @Nullable Integer offset;
     private @Nullable String outputFile;
     /**
-     * @return Target Project name.
+     * @return (String) Target Project name.
      * 
      */
     private String project;
@@ -46,7 +46,7 @@ public final class GetEtlsResult {
 
     private GetEtlsResult() {}
     /**
-     * @return A list of Etl Entries. Each element contains the following attributes:
+     * @return A list of Etl Entries.
      * 
      */
     public List<GetEtlsEtl> etls() {
@@ -60,14 +60,14 @@ public final class GetEtlsResult {
         return this.id;
     }
     /**
-     * @return A list of Etl IDs.
+     * @return (List) A list of Etl IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return Destination Logstore Name.
+     * @return (String) Destination Logstore Name.
      * 
      */
     public String logstore() {
@@ -80,7 +80,7 @@ public final class GetEtlsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return Target Project name.
+     * @return (String) Target Project name.
      * 
      */
     public String project() {

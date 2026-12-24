@@ -62,14 +62,14 @@ public final class VpcAccessState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the Vpc Access.
+     * (String) The ID of the Vpc Access.
      * 
      */
     @Import(name="vpcAccessId")
     private @Nullable Output<String> vpcAccessId;
 
     /**
-     * @return The ID of the Vpc Access.
+     * @return (String) The ID of the Vpc Access.
      * 
      */
     public Optional<Output<String>> vpcAccessId() {
@@ -199,7 +199,7 @@ public final class VpcAccessState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcAccessId The ID of the Vpc Access.
+         * @param vpcAccessId (String) The ID of the Vpc Access.
          * 
          * @return builder
          * 
@@ -210,7 +210,7 @@ public final class VpcAccessState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcAccessId The ID of the Vpc Access.
+         * @param vpcAccessId (String) The ID of the Vpc Access.
          * 
          * @return builder
          * 

@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  *
  * > **DEPRECATED:**  This resource has been deprecated from version `1.260.0`.
  *
- * > **NOTE:** Deprecated since v1.260.0.
+ * > **DEPRECATED:** Deprecated since v1.260.0.
  *
  * ## Example Usage
  *

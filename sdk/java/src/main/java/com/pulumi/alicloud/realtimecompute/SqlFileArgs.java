@@ -17,14 +17,14 @@ public final class SqlFileArgs extends com.pulumi.resources.ResourceArgs {
     public static final SqlFileArgs Empty = new SqlFileArgs();
 
     /**
-     * Whether the SQL query script runs in batch mode.
+     * Whether the SQL query script runs in batch mode. Supported values:
      * 
      */
     @Import(name="batchMode")
     private @Nullable Output<String> batchMode;
 
     /**
-     * @return Whether the SQL query script runs in batch mode.
+     * @return Whether the SQL query script runs in batch mode. Supported values:
      * 
      */
     public Optional<Output<String>> batchMode() {
@@ -107,14 +107,14 @@ public final class SqlFileArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The SQL script content.
+     * The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      * 
      */
     @Import(name="sqlScript", required=true)
     private Output<String> sqlScript;
 
     /**
-     * @return The SQL script content.
+     * @return The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
      * 
      */
     public Output<String> sqlScript() {
@@ -168,7 +168,7 @@ public final class SqlFileArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param batchMode Whether the SQL query script runs in batch mode.
+         * @param batchMode Whether the SQL query script runs in batch mode. Supported values:
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class SqlFileArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param batchMode Whether the SQL query script runs in batch mode.
+         * @param batchMode Whether the SQL query script runs in batch mode. Supported values:
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class SqlFileArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlScript The SQL script content.
+         * @param sqlScript The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class SqlFileArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param sqlScript The SQL script content.
+         * @param sqlScript The content of the SQL query script that runs in the session cluster, for example `SELECT * FROM orders;` or `SELECT 1;`.
          * 
          * @return builder
          * 

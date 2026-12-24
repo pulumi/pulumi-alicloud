@@ -19,6 +19,8 @@ import (
 //
 // > **NOTE:** Terraform will auto build api app while it uses `apigateway.App` to build api app.
 //
+// > **NOTE:** Reading `appKey`, `appSecret` and `appCode` requires the `apigateway:DescribeAppSecurity` permission. Accounts that only grant the app CRUD actions will fail on `pulumi preview` or `pulumi up` for existing apps after upgrading.
+//
 // ## Example Usage
 //
 // # Basic Usage
@@ -60,7 +62,13 @@ import (
 type App struct {
 	pulumi.CustomResourceState
 
-	// The description of the app. Defaults to null.
+	// (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+	AppCode pulumi.StringOutput `pulumi:"appCode"`
+	// (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+	AppKey pulumi.StringOutput `pulumi:"appKey"`
+	// (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+	AppSecret pulumi.StringOutput `pulumi:"appSecret"`
+	// The description of the app. Defaults to `null`.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// The name of the app.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -75,6 +83,11 @@ func NewApp(ctx *pulumi.Context,
 		args = &AppArgs{}
 	}
 
+	secrets := pulumi.AdditionalSecretOutputs([]string{
+		"appCode",
+		"appSecret",
+	})
+	opts = append(opts, secrets)
 	opts = internal.PkgResourceDefaultOpts(opts)
 	var resource App
 	err := ctx.RegisterResource("alicloud:apigateway/app:App", name, args, &resource, opts...)
@@ -98,7 +111,13 @@ func GetApp(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering App resources.
 type appState struct {
-	// The description of the app. Defaults to null.
+	// (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+	AppCode *string `pulumi:"appCode"`
+	// (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+	AppKey *string `pulumi:"appKey"`
+	// (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+	AppSecret *string `pulumi:"appSecret"`
+	// The description of the app. Defaults to `null`.
 	Description *string `pulumi:"description"`
 	// The name of the app.
 	Name *string `pulumi:"name"`
@@ -107,7 +126,13 @@ type appState struct {
 }
 
 type AppState struct {
-	// The description of the app. Defaults to null.
+	// (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+	AppCode pulumi.StringPtrInput
+	// (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+	AppKey pulumi.StringPtrInput
+	// (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+	AppSecret pulumi.StringPtrInput
+	// The description of the app. Defaults to `null`.
 	Description pulumi.StringPtrInput
 	// The name of the app.
 	Name pulumi.StringPtrInput
@@ -126,7 +151,7 @@ func AppExists(ctx *pulumi.Context,
 }
 
 type appArgs struct {
-	// The description of the app. Defaults to null.
+	// The description of the app. Defaults to `null`.
 	Description *string `pulumi:"description"`
 	// The name of the app.
 	Name *string `pulumi:"name"`
@@ -136,7 +161,7 @@ type appArgs struct {
 
 // The set of arguments for constructing a App resource.
 type AppArgs struct {
-	// The description of the app. Defaults to null.
+	// The description of the app. Defaults to `null`.
 	Description pulumi.StringPtrInput
 	// The name of the app.
 	Name pulumi.StringPtrInput
@@ -231,7 +256,22 @@ func (o AppOutput) ToAppOutputWithContext(ctx context.Context) AppOutput {
 	return o
 }
 
-// The description of the app. Defaults to null.
+// (Computed, Sensitive, String, Available since v2.7.0) The APPCode of the app, which can be used as an alternative credential to call APIs. It is stored in the Terraform state as sensitive data.
+func (o AppOutput) AppCode() pulumi.StringOutput {
+	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.AppCode }).(pulumi.StringOutput)
+}
+
+// (Computed, String, Available since v2.7.0) The key of the app, used as the identity to call APIs.
+func (o AppOutput) AppKey() pulumi.StringOutput {
+	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.AppKey }).(pulumi.StringOutput)
+}
+
+// (Computed, Sensitive, String, Available since v2.7.0) The secret of the app. It is stored in the Terraform state as sensitive data and is required together with `appKey` to call APIs.
+func (o AppOutput) AppSecret() pulumi.StringOutput {
+	return o.ApplyT(func(v *App) pulumi.StringOutput { return v.AppSecret }).(pulumi.StringOutput)
+}
+
+// The description of the app. Defaults to `null`.
 func (o AppOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *App) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }

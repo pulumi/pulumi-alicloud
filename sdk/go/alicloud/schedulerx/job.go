@@ -181,13 +181,13 @@ type Job struct {
 	FailTimes pulumi.IntPtrOutput `pulumi:"failTimes"`
 	// The application ID, which is obtained from the **application management** page of the console.
 	GroupId pulumi.StringOutput `pulumi:"groupId"`
-	// JobId
+	// (Int) JobId
 	JobId pulumi.IntOutput `pulumi:"jobId"`
 	// Task monitoring information See `jobMonitorInfo` below.
 	JobMonitorInfo JobJobMonitorInfoPtrOutput `pulumi:"jobMonitorInfo"`
 	// JobName
 	JobName pulumi.StringOutput `pulumi:"jobName"`
-	// Job Type
+	// The job type. Supported values:
 	JobType pulumi.StringOutput `pulumi:"jobType"`
 	// Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `mapTaskXattrs` below.
 	MapTaskXattrs JobMapTaskXattrsPtrOutput `pulumi:"mapTaskXattrs"`
@@ -199,15 +199,17 @@ type Job struct {
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
 	// Special third parties are required.
 	NamespaceSource pulumi.StringPtrOutput `pulumi:"namespaceSource"`
-	// User-defined parameters, which can be obtained at runtime.
+	// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
 	Parameters pulumi.StringPtrOutput `pulumi:"parameters"`
 	// Task status. The values are as follows:
+	// - `Enable`: Enabled and can be triggered normally.
+	// - `Disable`: Disabled and will not be triggered.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// Success Notification Switch
 	SuccessNoticeEnable pulumi.BoolPtrOutput `pulumi:"successNoticeEnable"`
 	// Advanced configuration of parallel grid tasks, push model or pull model
 	TaskDispatchMode pulumi.StringPtrOutput `pulumi:"taskDispatchMode"`
-	// K8s task type custom task template
+	// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
 	Template pulumi.StringPtrOutput `pulumi:"template"`
 	// Time configuration information See `timeConfig` below.
 	TimeConfig JobTimeConfigOutput `pulumi:"timeConfig"`
@@ -281,13 +283,13 @@ type jobState struct {
 	FailTimes *int `pulumi:"failTimes"`
 	// The application ID, which is obtained from the **application management** page of the console.
 	GroupId *string `pulumi:"groupId"`
-	// JobId
+	// (Int) JobId
 	JobId *int `pulumi:"jobId"`
 	// Task monitoring information See `jobMonitorInfo` below.
 	JobMonitorInfo *JobJobMonitorInfo `pulumi:"jobMonitorInfo"`
 	// JobName
 	JobName *string `pulumi:"jobName"`
-	// Job Type
+	// The job type. Supported values:
 	JobType *string `pulumi:"jobType"`
 	// Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `mapTaskXattrs` below.
 	MapTaskXattrs *JobMapTaskXattrs `pulumi:"mapTaskXattrs"`
@@ -299,15 +301,17 @@ type jobState struct {
 	Namespace *string `pulumi:"namespace"`
 	// Special third parties are required.
 	NamespaceSource *string `pulumi:"namespaceSource"`
-	// User-defined parameters, which can be obtained at runtime.
+	// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
 	Parameters *string `pulumi:"parameters"`
 	// Task status. The values are as follows:
+	// - `Enable`: Enabled and can be triggered normally.
+	// - `Disable`: Disabled and will not be triggered.
 	Status *string `pulumi:"status"`
 	// Success Notification Switch
 	SuccessNoticeEnable *bool `pulumi:"successNoticeEnable"`
 	// Advanced configuration of parallel grid tasks, push model or pull model
 	TaskDispatchMode *string `pulumi:"taskDispatchMode"`
-	// K8s task type custom task template
+	// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
 	Template *string `pulumi:"template"`
 	// Time configuration information See `timeConfig` below.
 	TimeConfig *JobTimeConfig `pulumi:"timeConfig"`
@@ -334,13 +338,13 @@ type JobState struct {
 	FailTimes pulumi.IntPtrInput
 	// The application ID, which is obtained from the **application management** page of the console.
 	GroupId pulumi.StringPtrInput
-	// JobId
+	// (Int) JobId
 	JobId pulumi.IntPtrInput
 	// Task monitoring information See `jobMonitorInfo` below.
 	JobMonitorInfo JobJobMonitorInfoPtrInput
 	// JobName
 	JobName pulumi.StringPtrInput
-	// Job Type
+	// The job type. Supported values:
 	JobType pulumi.StringPtrInput
 	// Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `mapTaskXattrs` below.
 	MapTaskXattrs JobMapTaskXattrsPtrInput
@@ -352,15 +356,17 @@ type JobState struct {
 	Namespace pulumi.StringPtrInput
 	// Special third parties are required.
 	NamespaceSource pulumi.StringPtrInput
-	// User-defined parameters, which can be obtained at runtime.
+	// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
 	Parameters pulumi.StringPtrInput
 	// Task status. The values are as follows:
+	// - `Enable`: Enabled and can be triggered normally.
+	// - `Disable`: Disabled and will not be triggered.
 	Status pulumi.StringPtrInput
 	// Success Notification Switch
 	SuccessNoticeEnable pulumi.BoolPtrInput
 	// Advanced configuration of parallel grid tasks, push model or pull model
 	TaskDispatchMode pulumi.StringPtrInput
-	// K8s task type custom task template
+	// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
 	Template pulumi.StringPtrInput
 	// Time configuration information See `timeConfig` below.
 	TimeConfig JobTimeConfigPtrInput
@@ -401,7 +407,7 @@ type jobArgs struct {
 	JobMonitorInfo *JobJobMonitorInfo `pulumi:"jobMonitorInfo"`
 	// JobName
 	JobName string `pulumi:"jobName"`
-	// Job Type
+	// The job type. Supported values:
 	JobType string `pulumi:"jobType"`
 	// Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `mapTaskXattrs` below.
 	MapTaskXattrs *JobMapTaskXattrs `pulumi:"mapTaskXattrs"`
@@ -413,15 +419,17 @@ type jobArgs struct {
 	Namespace string `pulumi:"namespace"`
 	// Special third parties are required.
 	NamespaceSource *string `pulumi:"namespaceSource"`
-	// User-defined parameters, which can be obtained at runtime.
+	// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
 	Parameters *string `pulumi:"parameters"`
 	// Task status. The values are as follows:
+	// - `Enable`: Enabled and can be triggered normally.
+	// - `Disable`: Disabled and will not be triggered.
 	Status *string `pulumi:"status"`
 	// Success Notification Switch
 	SuccessNoticeEnable *bool `pulumi:"successNoticeEnable"`
 	// Advanced configuration of parallel grid tasks, push model or pull model
 	TaskDispatchMode *string `pulumi:"taskDispatchMode"`
-	// K8s task type custom task template
+	// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
 	Template *string `pulumi:"template"`
 	// Time configuration information See `timeConfig` below.
 	TimeConfig JobTimeConfig `pulumi:"timeConfig"`
@@ -453,7 +461,7 @@ type JobArgs struct {
 	JobMonitorInfo JobJobMonitorInfoPtrInput
 	// JobName
 	JobName pulumi.StringInput
-	// Job Type
+	// The job type. Supported values:
 	JobType pulumi.StringInput
 	// Advanced configuration, limited to parallel computing, memory grid, and grid computing. See `mapTaskXattrs` below.
 	MapTaskXattrs JobMapTaskXattrsPtrInput
@@ -465,15 +473,17 @@ type JobArgs struct {
 	Namespace pulumi.StringInput
 	// Special third parties are required.
 	NamespaceSource pulumi.StringPtrInput
-	// User-defined parameters, which can be obtained at runtime.
+	// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
 	Parameters pulumi.StringPtrInput
 	// Task status. The values are as follows:
+	// - `Enable`: Enabled and can be triggered normally.
+	// - `Disable`: Disabled and will not be triggered.
 	Status pulumi.StringPtrInput
 	// Success Notification Switch
 	SuccessNoticeEnable pulumi.BoolPtrInput
 	// Advanced configuration of parallel grid tasks, push model or pull model
 	TaskDispatchMode pulumi.StringPtrInput
-	// K8s task type custom task template
+	// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
 	Template pulumi.StringPtrInput
 	// Time configuration information See `timeConfig` below.
 	TimeConfig JobTimeConfigInput
@@ -607,7 +617,7 @@ func (o JobOutput) GroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringOutput { return v.GroupId }).(pulumi.StringOutput)
 }
 
-// JobId
+// (Int) JobId
 func (o JobOutput) JobId() pulumi.IntOutput {
 	return o.ApplyT(func(v *Job) pulumi.IntOutput { return v.JobId }).(pulumi.IntOutput)
 }
@@ -622,7 +632,7 @@ func (o JobOutput) JobName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringOutput { return v.JobName }).(pulumi.StringOutput)
 }
 
-// Job Type
+// The job type. Supported values:
 func (o JobOutput) JobType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringOutput { return v.JobType }).(pulumi.StringOutput)
 }
@@ -652,12 +662,14 @@ func (o JobOutput) NamespaceSource() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringPtrOutput { return v.NamespaceSource }).(pulumi.StringPtrOutput)
 }
 
-// User-defined parameters, which can be obtained at runtime.
+// User-defined parameters, which can be obtained at runtime. For HTTP jobs, pass parameters in query string format, for example `key1=value1&key2=value2`.
 func (o JobOutput) Parameters() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringPtrOutput { return v.Parameters }).(pulumi.StringPtrOutput)
 }
 
 // Task status. The values are as follows:
+// - `Enable`: Enabled and can be triggered normally.
+// - `Disable`: Disabled and will not be triggered.
 func (o JobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -672,7 +684,7 @@ func (o JobOutput) TaskDispatchMode() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringPtrOutput { return v.TaskDispatchMode }).(pulumi.StringPtrOutput)
 }
 
-// K8s task type custom task template
+// The custom task template for Kubernetes task types, in YAML format and with the structure of a Kubernetes Pod definition. Before the job runs, the `{JOB_ID}` and `{NAMESPACE}` placeholders in the template are replaced with the actual job ID and namespace. For example:
 func (o JobOutput) Template() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Job) pulumi.StringPtrOutput { return v.Template }).(pulumi.StringPtrOutput)
 }

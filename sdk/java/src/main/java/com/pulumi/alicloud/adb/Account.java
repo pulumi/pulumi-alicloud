@@ -216,14 +216,14 @@ public class Account extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.kmsEncryptionContext);
     }
     /**
-     * (Available since v1.273.0) The status of the account.
+     * (String, Available since v1.273.0) The status of the account.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return (Available since v1.273.0) The status of the account.
+     * @return (String, Available since v1.273.0) The status of the account.
      * 
      */
     public Output<String> status() {

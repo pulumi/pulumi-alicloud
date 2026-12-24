@@ -16,14 +16,14 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     public static final ProjectState Empty = new ProjectState();
 
     /**
-     * Comment of the datahub project. It cannot be longer than 255 characters.
+     * Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      * 
      */
     @Import(name="comment")
     private @Nullable Output<String> comment;
 
     /**
-     * @return Comment of the datahub project. It cannot be longer than 255 characters.
+     * @return Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
      * 
      */
     public Optional<Output<String>> comment() {
@@ -31,14 +31,14 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+     * (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+     * @return (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -46,14 +46,14 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     @Import(name="lastModifyTime")
     private @Nullable Output<String> lastModifyTime;
 
     /**
-     * @return Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+     * @return (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
      * 
      */
     public Optional<Output<String>> lastModifyTime() {
@@ -103,7 +103,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub project. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
          * 
          * @return builder
          * 
@@ -114,7 +114,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param comment Comment of the datahub project. It cannot be longer than 255 characters.
+         * @param comment Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
          * 
          * @return builder
          * 
@@ -124,7 +124,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+         * @param createTime (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+         * @param createTime (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -145,7 +145,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+         * @param lastModifyTime (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class ProjectState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param lastModifyTime Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+         * @param lastModifyTime (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
          * 
          * @return builder
          * 

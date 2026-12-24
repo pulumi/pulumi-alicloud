@@ -149,11 +149,15 @@ export class GatewayBlockVolume extends pulumi.CustomResource {
      */
     declare public readonly chapEnabled: pulumi.Output<boolean>;
     /**
-     * The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+     *
+     * > **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
      */
     declare public readonly chapInPassword: pulumi.Output<string | undefined>;
     /**
-     * The Inbound CHAP user. The `chapInUser` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * The Inbound CHAP user. The `chapInUser` must be 1 to 32 characters in length, and can contain letters and digits.
+     *
+     * > **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
      */
     declare public readonly chapInUser: pulumi.Output<string | undefined>;
     /**
@@ -169,15 +173,19 @@ export class GatewayBlockVolume extends pulumi.CustomResource {
      */
     declare public readonly gatewayId: pulumi.Output<string>;
     /**
-     * The ID of the index.
+     * (String) The ID of the index.
      */
     declare public /*out*/ readonly indexId: pulumi.Output<string>;
     /**
-     * Whether to delete the source data. Default value `true`. **NOTE:** When `isSourceDeletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+     * Whether to delete the source data. Default value `true`.
+     *
+     * > **NOTE:** When `isSourceDeletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
      */
     declare public readonly isSourceDeletion: pulumi.Output<boolean | undefined>;
     /**
-     * The Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+     * The Cache disk to local path.
+     *
+     * > **NOTE:** When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
      */
     declare public readonly localPath: pulumi.Output<string | undefined>;
     /**
@@ -205,7 +213,7 @@ export class GatewayBlockVolume extends pulumi.CustomResource {
      */
     declare public readonly size: pulumi.Output<number>;
     /**
-     * The status of volume. Valid values:
+     * (String) The status of volume. Valid values:
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -292,11 +300,15 @@ export interface GatewayBlockVolumeState {
      */
     chapEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+     *
+     * > **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
      */
     chapInPassword?: pulumi.Input<string | undefined>;
     /**
-     * The Inbound CHAP user. The `chapInUser` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * The Inbound CHAP user. The `chapInUser` must be 1 to 32 characters in length, and can contain letters and digits.
+     *
+     * > **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
      */
     chapInUser?: pulumi.Input<string | undefined>;
     /**
@@ -312,15 +324,19 @@ export interface GatewayBlockVolumeState {
      */
     gatewayId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the index.
+     * (String) The ID of the index.
      */
     indexId?: pulumi.Input<string | undefined>;
     /**
-     * Whether to delete the source data. Default value `true`. **NOTE:** When `isSourceDeletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+     * Whether to delete the source data. Default value `true`.
+     *
+     * > **NOTE:** When `isSourceDeletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
      */
     isSourceDeletion?: pulumi.Input<boolean | undefined>;
     /**
-     * The Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+     * The Cache disk to local path.
+     *
+     * > **NOTE:** When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
      */
     localPath?: pulumi.Input<string | undefined>;
     /**
@@ -348,7 +364,7 @@ export interface GatewayBlockVolumeState {
      */
     size?: pulumi.Input<number | undefined>;
     /**
-     * The status of volume. Valid values:
+     * (String) The status of volume. Valid values:
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -366,11 +382,15 @@ export interface GatewayBlockVolumeArgs {
      */
     chapEnabled?: pulumi.Input<boolean | undefined>;
     /**
-     * The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication. **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * The password for inbound authentication when the block volume enables iSCSI access to CHAP authentication.
+     *
+     * > **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
      */
     chapInPassword?: pulumi.Input<string | undefined>;
     /**
-     * The Inbound CHAP user. The `chapInUser` must be 1 to 32 characters in length, and can contain letters and digits. **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
+     * The Inbound CHAP user. The `chapInUser` must be 1 to 32 characters in length, and can contain letters and digits.
+     *
+     * > **NOTE:** When the `chapEnabled` is  `true` is,The `chapInPassword` is valid.
      */
     chapInUser?: pulumi.Input<string | undefined>;
     /**
@@ -386,11 +406,15 @@ export interface GatewayBlockVolumeArgs {
      */
     gatewayId: pulumi.Input<string>;
     /**
-     * Whether to delete the source data. Default value `true`. **NOTE:** When `isSourceDeletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
+     * Whether to delete the source data. Default value `true`.
+     *
+     * > **NOTE:** When `isSourceDeletion` is `true`, the data in the OSS Bucket on the cloud is also deleted when deleting the block gateway volume. Please operate with caution.
      */
     isSourceDeletion?: pulumi.Input<boolean | undefined>;
     /**
-     * The Cache disk to local path. **NOTE:**  When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
+     * The Cache disk to local path.
+     *
+     * > **NOTE:** When the `cacheMode` is  `Cache` is,The `chapInPassword` is valid.
      */
     localPath?: pulumi.Input<string | undefined>;
     /**

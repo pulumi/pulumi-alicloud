@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
     public sealed class GetVpcEndpointZonesZoneResult
     {
         /// <summary>
-        /// Terminal node network card.
+        /// (String) Terminal node network card.
         /// </summary>
         public readonly string EniId;
         /// <summary>
-        /// IP address of the terminal node network card.
+        /// (String) IP address of the terminal node network card.
         /// </summary>
         public readonly string EniIp;
         /// <summary>
-        /// The ID of the Vpc Endpoint Zone.
+        /// (String) The ID of the Vpc Endpoint Zone.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -30,15 +30,15 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The vSwitch id.
+        /// (String) The vSwitch id.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>
-        /// The Zone Domain.
+        /// (String) The Zone Domain.
         /// </summary>
         public readonly string ZoneDomain;
         /// <summary>
-        /// The Zone Id.
+        /// (String) The Zone Id.
         /// </summary>
         public readonly string ZoneId;
 

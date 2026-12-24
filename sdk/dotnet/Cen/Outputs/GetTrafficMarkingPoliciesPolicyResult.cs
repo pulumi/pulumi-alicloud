@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Cen.Outputs
     public sealed class GetTrafficMarkingPoliciesPolicyResult
     {
         /// <summary>
-        /// The description of the Traffic Marking Policy.
+        /// The traffic marking policy description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the resource. The value is formatted `&lt;transit_router_id&gt;:&lt;traffic_marking_policy_id&gt;`.
+        /// (String) The ID of the resource. The value is formatted `&lt;transit_router_id&gt;:&lt;traffic_marking_policy_id&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
+        /// (Int) The DSCP(Differentiated Services Code Point) of the Traffic Marking Policy.
         /// </summary>
         public readonly int MarkingDscp;
         /// <summary>
-        /// The Priority of the Traffic Marking Policy.
+        /// (Int) The Priority of the Traffic Marking Policy.
         /// </summary>
         public readonly int Priority;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource.  Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The ID of the Traffic Marking Policy.
+        /// (String) The ID of the Traffic Marking Policy.
         /// </summary>
         public readonly string TrafficMarkingPolicyId;
         /// <summary>
-        /// The name of the Traffic Marking Policy.
+        /// (String) The name of the Traffic Marking Policy.
         /// </summary>
         public readonly string TrafficMarkingPolicyName;
         /// <summary>

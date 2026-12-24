@@ -108,14 +108,14 @@ public final class GatewayVpnAttachmentHealthCheckConfigArgs extends com.pulumi.
     }
 
     /**
-     * The negotiation status of Tunnel.
+     * (String) The negotiation status of Tunnel.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The negotiation status of Tunnel.
+     * @return (String) The negotiation status of Tunnel.
      * 
      */
     public Optional<Output<String>> status() {
@@ -279,7 +279,7 @@ public final class GatewayVpnAttachmentHealthCheckConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 
@@ -290,7 +290,7 @@ public final class GatewayVpnAttachmentHealthCheckConfigArgs extends com.pulumi.
         }
 
         /**
-         * @param status The negotiation status of Tunnel.
+         * @param status (String) The negotiation status of Tunnel.
          * 
          * @return builder
          * 

@@ -31,7 +31,7 @@ public final class UserPolicyAttachmentState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Permission policy type.
+     * Permission policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -40,7 +40,7 @@ public final class UserPolicyAttachmentState extends com.pulumi.resources.Resour
     private @Nullable Output<String> policyType;
 
     /**
-     * @return Permission policy type.
+     * @return Permission policy type. Valid values: `System`, `Custom`.
      * - Custom: Custom policy.
      * - System: System policy.
      * 
@@ -112,7 +112,7 @@ public final class UserPolicyAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param policyType Permission policy type.
+         * @param policyType Permission policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 
@@ -125,7 +125,7 @@ public final class UserPolicyAttachmentState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param policyType Permission policy type.
+         * @param policyType Permission policy type. Valid values: `System`, `Custom`.
          * - Custom: Custom policy.
          * - System: System policy.
          * 

@@ -76,11 +76,11 @@ export interface GetIpaDomainsArgs {
  */
 export interface GetIpaDomainsResult {
     /**
-     * The accelerated domain names.
+     * (String) The accelerated domain names.
      */
     readonly domainName?: string;
     /**
-     * A list of Dcdn Ipa Domains. Each element contains the following attributes:
+     * A list of Dcdn Ipa Domains.
      */
     readonly domains: outputs.dcdn.GetIpaDomainsDomain[];
     readonly enableDetails?: boolean;
@@ -90,12 +90,12 @@ export interface GetIpaDomainsResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * A list of Dcdn Ipa Domain names.
+     * (List) A list of Dcdn Ipa Domain names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the accelerated domain name.
+     * (String) The status of the accelerated domain name.
      */
     readonly status?: string;
 }

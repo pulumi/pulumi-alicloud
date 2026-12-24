@@ -16,14 +16,14 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
     public static final ShardingInstanceZoneInfoArgs Empty = new ShardingInstanceZoneInfoArgs();
 
     /**
-     * The ID of the node.
+     * (String) The ID of the node.
      * 
      */
     @Import(name="insName")
     private @Nullable Output<String> insName;
 
     /**
-     * @return The ID of the node.
+     * @return (String) The ID of the node.
      * 
      */
     public Optional<Output<String>> insName() {
@@ -31,14 +31,14 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The type of the node.
+     * (String) The type of the node.
      * 
      */
     @Import(name="nodeType")
     private @Nullable Output<String> nodeType;
 
     /**
-     * @return The type of the node.
+     * @return (String) The type of the node.
      * 
      */
     public Optional<Output<String>> nodeType() {
@@ -46,14 +46,14 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The role ID.
+     * (String) The role ID.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The role ID.
+     * @return (String) The role ID.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -61,14 +61,14 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
     }
 
     /**
-     * The role of the node.
+     * (String) The role of the node.
      * 
      */
     @Import(name="roleType")
     private @Nullable Output<String> roleType;
 
     /**
-     * @return The role of the node.
+     * @return (String) The role of the node.
      * 
      */
     public Optional<Output<String>> roleType() {
@@ -121,7 +121,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param insName The ID of the node.
+         * @param insName (String) The ID of the node.
          * 
          * @return builder
          * 
@@ -132,7 +132,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param insName The ID of the node.
+         * @param insName (String) The ID of the node.
          * 
          * @return builder
          * 
@@ -142,7 +142,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param nodeType The type of the node.
+         * @param nodeType (String) The type of the node.
          * 
          * @return builder
          * 
@@ -153,7 +153,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param nodeType The type of the node.
+         * @param nodeType (String) The type of the node.
          * 
          * @return builder
          * 
@@ -163,7 +163,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param roleId The role ID.
+         * @param roleId (String) The role ID.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param roleId The role ID.
+         * @param roleId (String) The role ID.
          * 
          * @return builder
          * 
@@ -184,7 +184,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param roleType The role of the node.
+         * @param roleType (String) The role of the node.
          * 
          * @return builder
          * 
@@ -195,7 +195,7 @@ public final class ShardingInstanceZoneInfoArgs extends com.pulumi.resources.Res
         }
 
         /**
-         * @param roleType The role of the node.
+         * @param roleType (String) The role of the node.
          * 
          * @return builder
          * 

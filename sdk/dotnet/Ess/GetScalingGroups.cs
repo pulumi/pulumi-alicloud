@@ -325,7 +325,7 @@ namespace Pulumi.AliCloud.Ess
     public sealed class GetScalingGroupsResult
     {
         /// <summary>
-        /// A list of scaling groups. Each element contains the following attributes:
+        /// A list of scaling groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScalingGroupsGroupResult> Groups;
         /// <summary>
@@ -333,12 +333,12 @@ namespace Pulumi.AliCloud.Ess
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of scaling group ids.
+        /// (List) A list of scaling group ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of scaling group names.
+        /// (List) A list of scaling group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

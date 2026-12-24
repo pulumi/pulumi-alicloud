@@ -13,7 +13,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.194.0.
  *
- * > **NOTE** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
+ * > **NOTE:** Since v1.276.0. Set `newOrder = -1` or omit the argument to let the Cloud Backend manage policy ordering automatically. You can also use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` to manage the policy ordering.<br>
  *   If you want manged the policy order in parallel **do not** set the `newOrder`, instead use `alicloud.cloudfirewall.VpcFirewallControlPolicyOrder` manage the policy order.
  *
  * ## Example Usage
@@ -108,11 +108,11 @@ export class FirewallVpcFirewallControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly aclAction: pulumi.Output<string>;
     /**
-     * Access control over VPC firewalls strategy unique identifier.
+     * (String) Access control over VPC firewalls strategy unique identifier.
      */
     declare public /*out*/ readonly aclUuid: pulumi.Output<string>;
     /**
-     * Policy specifies the application ID.
+     * (String) Policy specifies the application ID.
      */
     declare public /*out*/ readonly applicationId: pulumi.Output<string>;
     /**
@@ -126,7 +126,7 @@ export class FirewallVpcFirewallControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly applicationNameLists: pulumi.Output<string[] | undefined>;
     /**
-     * (Available since v1.267.0) The time when the policy was created.
+     * (Int, Available since v1.267.0) The time when the policy was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -136,17 +136,17 @@ export class FirewallVpcFirewallControlPolicy extends pulumi.CustomResource {
     /**
      * The destination port in the access control policy.
      *
-     * ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      */
     declare public readonly destPort: pulumi.Output<string>;
     /**
      * Access control policy in the access traffic of the destination port address book name.
      *
-     * ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      */
     declare public readonly destPortGroup: pulumi.Output<string | undefined>;
     /**
-     * Port Address Book port list.
+     * (List) Port Address Book port list.
      */
     declare public /*out*/ readonly destPortGroupPorts: pulumi.Output<string[]>;
     /**
@@ -161,11 +161,11 @@ export class FirewallVpcFirewallControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly destination: pulumi.Output<string>;
     /**
-     * Destination address book defined in the address list.
+     * (List) Destination address book defined in the address list.
      */
     declare public /*out*/ readonly destinationGroupCidrs: pulumi.Output<string[]>;
     /**
-     * The destination address book type in the access control policy.
+     * (String) The destination address book type in the access control policy.
      */
     declare public /*out*/ readonly destinationGroupType: pulumi.Output<string>;
     /**
@@ -181,7 +181,7 @@ export class FirewallVpcFirewallControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly endTime: pulumi.Output<number | undefined>;
     /**
-     * Control strategy of hits per second.
+     * (Int) Control strategy of hits per second.
      */
     declare public /*out*/ readonly hitTimes: pulumi.Output<number>;
     /**
@@ -227,11 +227,11 @@ export class FirewallVpcFirewallControlPolicy extends pulumi.CustomResource {
      */
     declare public readonly source: pulumi.Output<string>;
     /**
-     * SOURCE address of the address list.
+     * (List) SOURCE address of the address list.
      */
     declare public /*out*/ readonly sourceGroupCidrs: pulumi.Output<string[]>;
     /**
-     * The source address type in the access control policy.
+     * (String) The source address type in the access control policy.
      */
     declare public /*out*/ readonly sourceGroupType: pulumi.Output<string>;
     /**
@@ -369,11 +369,11 @@ export interface FirewallVpcFirewallControlPolicyState {
      */
     aclAction?: pulumi.Input<string | undefined>;
     /**
-     * Access control over VPC firewalls strategy unique identifier.
+     * (String) Access control over VPC firewalls strategy unique identifier.
      */
     aclUuid?: pulumi.Input<string | undefined>;
     /**
-     * Policy specifies the application ID.
+     * (String) Policy specifies the application ID.
      */
     applicationId?: pulumi.Input<string | undefined>;
     /**
@@ -387,7 +387,7 @@ export interface FirewallVpcFirewallControlPolicyState {
      */
     applicationNameLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * (Available since v1.267.0) The time when the policy was created.
+     * (Int, Available since v1.267.0) The time when the policy was created.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -397,17 +397,17 @@ export interface FirewallVpcFirewallControlPolicyState {
     /**
      * The destination port in the access control policy.
      *
-     * ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      */
     destPort?: pulumi.Input<string | undefined>;
     /**
      * Access control policy in the access traffic of the destination port address book name.
      *
-     * ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      */
     destPortGroup?: pulumi.Input<string | undefined>;
     /**
-     * Port Address Book port list.
+     * (List) Port Address Book port list.
      */
     destPortGroupPorts?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -422,11 +422,11 @@ export interface FirewallVpcFirewallControlPolicyState {
      */
     destination?: pulumi.Input<string | undefined>;
     /**
-     * Destination address book defined in the address list.
+     * (List) Destination address book defined in the address list.
      */
     destinationGroupCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The destination address book type in the access control policy.
+     * (String) The destination address book type in the access control policy.
      */
     destinationGroupType?: pulumi.Input<string | undefined>;
     /**
@@ -442,7 +442,7 @@ export interface FirewallVpcFirewallControlPolicyState {
      */
     endTime?: pulumi.Input<number | undefined>;
     /**
-     * Control strategy of hits per second.
+     * (Int) Control strategy of hits per second.
      */
     hitTimes?: pulumi.Input<number | undefined>;
     /**
@@ -488,11 +488,11 @@ export interface FirewallVpcFirewallControlPolicyState {
      */
     source?: pulumi.Input<string | undefined>;
     /**
-     * SOURCE address of the address list.
+     * (List) SOURCE address of the address list.
      */
     sourceGroupCidrs?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The source address type in the access control policy.
+     * (String) The source address type in the access control policy.
      */
     sourceGroupType?: pulumi.Input<string | undefined>;
     /**
@@ -536,13 +536,13 @@ export interface FirewallVpcFirewallControlPolicyArgs {
     /**
      * The destination port in the access control policy.
      *
-     * ->**Note:** If `destPortType` is set to `port`, `destPort` is mandatory.
+     * > **NOTE:** If `destPortType` is set to `port`, `destPort` is mandatory.
      */
     destPort?: pulumi.Input<string | undefined>;
     /**
      * Access control policy in the access traffic of the destination port address book name.
      *
-     * ->**Note:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
+     * > **NOTE:** If `destPortType` is set to `group`, `destPortGroup` is mandatory.
      */
     destPortGroup?: pulumi.Input<string | undefined>;
     /**

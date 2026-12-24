@@ -184,9 +184,9 @@ type EnvFeature struct {
 	EnvironmentId pulumi.StringOutput `pulumi:"environmentId"`
 	// Version information of the Feature. You can query Feature information by using ListEnvironmentFeatures.
 	FeatureVersion pulumi.StringOutput `pulumi:"featureVersion"`
-	// Namespace.
+	// (String) Namespace.
 	Namespace pulumi.StringOutput `pulumi:"namespace"`
-	// Status.
+	// (String) Status.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -235,9 +235,9 @@ type envFeatureState struct {
 	EnvironmentId *string `pulumi:"environmentId"`
 	// Version information of the Feature. You can query Feature information by using ListEnvironmentFeatures.
 	FeatureVersion *string `pulumi:"featureVersion"`
-	// Namespace.
+	// (String) Namespace.
 	Namespace *string `pulumi:"namespace"`
-	// Status.
+	// (String) Status.
 	Status *string `pulumi:"status"`
 }
 
@@ -248,9 +248,9 @@ type EnvFeatureState struct {
 	EnvironmentId pulumi.StringPtrInput
 	// Version information of the Feature. You can query Feature information by using ListEnvironmentFeatures.
 	FeatureVersion pulumi.StringPtrInput
-	// Namespace.
+	// (String) Namespace.
 	Namespace pulumi.StringPtrInput
-	// Status.
+	// (String) Status.
 	Status pulumi.StringPtrInput
 }
 
@@ -385,12 +385,12 @@ func (o EnvFeatureOutput) FeatureVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvFeature) pulumi.StringOutput { return v.FeatureVersion }).(pulumi.StringOutput)
 }
 
-// Namespace.
+// (String) Namespace.
 func (o EnvFeatureOutput) Namespace() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvFeature) pulumi.StringOutput { return v.Namespace }).(pulumi.StringOutput)
 }
 
-// Status.
+// (String) Status.
 func (o EnvFeatureOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvFeature) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -104,7 +104,7 @@ export class RewriteUrlRule extends pulumi.CustomResource {
     }
 
     /**
-     * ConfigId
+     * (Int) ConfigId
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
@@ -124,7 +124,7 @@ export class RewriteUrlRule extends pulumi.CustomResource {
      */
     declare public readonly rule: pulumi.Output<string | undefined>;
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
      * ‒ on: open.
      * ‒ off: close.
      */
@@ -201,7 +201,7 @@ export class RewriteUrlRule extends pulumi.CustomResource {
  */
 export interface RewriteUrlRuleState {
     /**
-     * ConfigId
+     * (Int) ConfigId
      */
     configId?: pulumi.Input<number | undefined>;
     /**
@@ -221,7 +221,7 @@ export interface RewriteUrlRuleState {
      */
     rule?: pulumi.Input<string | undefined>;
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
      * ‒ on: open.
      * ‒ off: close.
      */
@@ -269,7 +269,7 @@ export interface RewriteUrlRuleArgs {
      */
     rule?: pulumi.Input<string | undefined>;
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
      * ‒ on: open.
      * ‒ off: close.
      */

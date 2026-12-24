@@ -22,11 +22,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly string? Certificate;
         /// <summary>
-        /// Certificate creation time
+        /// (String) Certificate creation time
         /// </summary>
         public readonly string? CreationDate;
         /// <summary>
-        /// Certificate Fingerprint
+        /// (String) Certificate Fingerprint
         /// </summary>
         public readonly string? Fingerprint;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.Oss.Outputs
         /// </summary>
         public readonly string? PrivateKey;
         /// <summary>
-        /// Cname status
+        /// (String) Certificate Status
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// Certificate Type
+        /// (String) Certificate Type
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// Certificate validity period end time
+        /// (String) Certificate validity period end time
         /// </summary>
         public readonly string? ValidEndDate;
         /// <summary>
-        /// Certificate validity period start time
+        /// (String) Certificate validity period start time
         /// </summary>
         public readonly string? ValidStartDate;
 

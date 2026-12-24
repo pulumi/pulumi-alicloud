@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Dfs.Outputs
     public sealed class GetAccessGroupsGroupResult
     {
         /// <summary>
-        /// The length of `Description` does not exceed 100 bytes.
+        /// (String) The length of `Description` does not exceed 100 bytes.
         /// </summary>
         public readonly string AccessGroupId;
         /// <summary>
-        /// The Name of Access Group. The length Of `AccessGroupName` does not exceed 100 bytes.
+        /// (String) The Name of Access Group. The length Of `AccessGroupName` does not exceed 100 bytes.
         /// </summary>
         public readonly string AccessGroupName;
         /// <summary>
-        /// The CreateTime of Access Group.
+        /// (String) The CreateTime of Access Group.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The Description of Access Group. The length Of `Description` does not exceed 100 bytes.
+        /// (String) The Description of Access Group. The length Of `Description` does not exceed 100 bytes.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the Access Group.
+        /// (String) The ID of the Access Group.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The Number of attached mountpoint.
+        /// (Int) The Number of attached mountpoint.
         /// </summary>
         public readonly int MountPointCount;
         /// <summary>
-        /// The NetworkType of Access Group. Valid values: `VPC`.
+        /// (String) The NetworkType of Access Group. Valid values: `VPC`.
         /// </summary>
         public readonly string NetworkType;
         /// <summary>
-        /// The Number of access rule.
+        /// (Int) The Number of access rule.
         /// </summary>
         public readonly int RuleCount;
 

@@ -14,107 +14,107 @@ namespace Pulumi.AliCloud.ExpressConnect.Outputs
     public sealed class GetPhysicalConnectionsConnectionResult
     {
         /// <summary>
-        /// The Physical Leased Line Access Point ID.
+        /// (String) The Physical Leased Line Access Point ID.
         /// </summary>
         public readonly string AccessPointId;
         /// <summary>
-        /// To Connect a Device Physical Location.
+        /// (String) To Connect a Device Physical Location.
         /// </summary>
         public readonly string AdLocation;
         /// <summary>
-        /// On the Bandwidth of the ECC Service and Physical Connection.
+        /// (String) On the Bandwidth of the ECC Service and Physical Connection.
         /// </summary>
         public readonly string Bandwidth;
         /// <summary>
-        /// The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
+        /// (String) The Physical Connection to Which the Payment Status: Normal, financiallocked, securitylocked.
         /// </summary>
         public readonly string BusinessStatus;
         /// <summary>
-        /// Operators for Physical Connection Circuit Provided Coding.
+        /// (String) Operators for Physical Connection Circuit Provided Coding.
         /// </summary>
         public readonly string CircuitCode;
         /// <summary>
-        /// The Representative of the Creation Time Resources Attribute Field.
+        /// (String) The Representative of the Creation Time Resources Attribute Field.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The Physical Connection to Which the Description.
+        /// (String) The Physical Connection to Which the Description.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The Physical Connection to Which the Activation Time.
+        /// (String) The Physical Connection to Which the Activation Time.
         /// </summary>
         public readonly string EnabledTime;
         /// <summary>
-        /// The Expiration Time.
+        /// (String) The Expiration Time.
         /// </summary>
         public readonly string EndTime;
         /// <summary>
-        /// HasReservationData.
+        /// (String) HasReservationData.
         /// </summary>
         public readonly string HasReservationData;
         /// <summary>
-        /// The ID of the Physical Connection.
+        /// (String) The ID of the Physical Connection.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
+        /// (String) Provides Access to the Physical Line Operator Value CT: China Telecom, CU: China Unicom, CM: china Mobile, CO: Other Chinese, Equinix:Equinix, Other: Other Overseas.
         /// </summary>
         public readonly string LineOperator;
         /// <summary>
-        /// Loa State.
+        /// (String) Loa State.
         /// </summary>
         public readonly string LoaStatus;
         /// <summary>
-        /// on Behalf of the Pay-as-You-Type of Resource Attribute Field.
+        /// (String) on Behalf of the Pay-as-You-Type of Resource Attribute Field.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
-        /// and an on-Premises Data Center Location.
+        /// (String) and an on-Premises Data Center Location.
         /// </summary>
         public readonly string PeerLocation;
         /// <summary>
-        /// on Behalf of the Resource Level Id of the Resources Property Fields.
+        /// (String) on Behalf of the Resource Level Id of the Resources Property Fields.
         /// </summary>
         public readonly string PhysicalConnectionId;
         /// <summary>
-        /// on Behalf of the Resource Name of the Resources-Attribute Field.
+        /// (String) on Behalf of the Resource Name of the Resources-Attribute Field.
         /// </summary>
         public readonly string PhysicalConnectionName;
         /// <summary>
-        /// To Connect a Device Port: The Port Number of.
+        /// (String) To Connect a Device Port: The Port Number of.
         /// </summary>
         public readonly string PortNumber;
         /// <summary>
-        /// The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
+        /// (String) The Physical Leased Line Access Port Type Value 100Base-T: Fast Electrical Ports, 1000Base-T (the Default): gigabit Electrical Ports, 1000Base-LX: Gigabit Singlemode Optical Ports (10Km), 10GBase-T: Gigabit Electrical Port, 10GBase-LR: Gigabit Singlemode Optical Ports (10Km).
         /// </summary>
         public readonly string PortType;
         /// <summary>
-        /// Redundant Physical Connection to Which the ID.
+        /// (String) Redundant Physical Connection to Which the ID.
         /// </summary>
         public readonly string RedundantPhysicalConnectionId;
         /// <summary>
-        /// The Renewal of the Entry into Force of the Time.
+        /// (String) The Renewal of the Entry into Force of the Time.
         /// </summary>
         public readonly string ReservationActiveTime;
         /// <summary>
-        /// Renewal Type.
+        /// (String) Renewal Type.
         /// </summary>
         public readonly string ReservationInternetChargeType;
         /// <summary>
-        /// Renewal Order Type.
+        /// (String) Renewal Order Type.
         /// </summary>
         public readonly string ReservationOrderType;
         /// <summary>
-        /// The Physical Connection to Which the Specifications.
+        /// (String) The Physical Connection to Which the Specifications.
         /// </summary>
         public readonly string Spec;
         /// <summary>
-        /// Resources on Behalf of a State of the Resource Attribute Field.
+        /// Resources on Behalf of a State of the Resource Attribute Field. Valid values: `Allocated`, `Allocating`, `Allocation Failed`, `Approved`, `Canceled`, `Confirmed`, `Enabled`, `Initial`, `Rejected`, `Terminated`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Physical Private Line of Type. Default Value: VPC.
+        /// (String) Physical Private Line of Type. Default Value: `VPC`.
         /// </summary>
         public readonly string Type;
 

@@ -32,7 +32,7 @@ class OidcProviderArgs:
         :param pulumi.Input[_builtins.str] oidc_provider_name: The name of the OIDC identity provider.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_ids: Client ID.
         :param pulumi.Input[_builtins.str] description: Description of OIDC identity provider.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl s_client -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
         :param pulumi.Input[_builtins.int] issuance_limit_time: The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
                Unit: hours. Value range: 1~168.
         """
@@ -99,7 +99,7 @@ class OidcProviderArgs:
     @pulumi.getter
     def fingerprints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The authentication fingerprint of the HTTPS CA certificate.
+        The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl s_client -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
         """
         return pulumi.get(self, "fingerprints")
 
@@ -135,11 +135,11 @@ class _OidcProviderState:
         """
         Input properties used for looking up and filtering OidcProvider resources.
 
-        :param pulumi.Input[_builtins.str] arn: ARN of OIDC identity provider.
+        :param pulumi.Input[_builtins.str] arn: (String) ARN of OIDC identity provider.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_ids: Client ID.
-        :param pulumi.Input[_builtins.str] create_time: Creation Time (UTC time).
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation Time (UTC time).
         :param pulumi.Input[_builtins.str] description: Description of OIDC identity provider.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl s_client -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
         :param pulumi.Input[_builtins.int] issuance_limit_time: The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
                Unit: hours. Value range: 1~168.
         :param pulumi.Input[_builtins.str] issuer_url: The issuer URL of the OIDC identity provider.
@@ -166,7 +166,7 @@ class _OidcProviderState:
     @pulumi.getter
     def arn(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        ARN of OIDC identity provider.
+        (String) ARN of OIDC identity provider.
         """
         return pulumi.get(self, "arn")
 
@@ -190,7 +190,7 @@ class _OidcProviderState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation Time (UTC time).
+        (String) Creation Time (UTC time).
         """
         return pulumi.get(self, "create_time")
 
@@ -214,7 +214,7 @@ class _OidcProviderState:
     @pulumi.getter
     def fingerprints(self) -> pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.str]]]]:
         """
-        The authentication fingerprint of the HTTPS CA certificate.
+        The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl s_client -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
         """
         return pulumi.get(self, "fingerprints")
 
@@ -282,6 +282,8 @@ class OidcProvider(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.210.0.
 
+        > **NOTE:** The `fingerprints` value in the example below is a historical sample and does not match the current certificate of `https://oauth.aliyun.com`. `fingerprints` is the SHA-1 verification fingerprint of a CA certificate in the issuer's current HTTPS certificate chain, and the value changes whenever the issuer rotates its certificate. Replace it with the fingerprint of the issuer's current certificate before running `pulumi up`; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`.
+
         ## Example Usage
 
         Basic Usage
@@ -309,6 +311,8 @@ class OidcProvider(pulumi.CustomResource):
             issuer_url="https://oauth.aliyun.com")
         ```
 
+        The `fingerprints` value in this example is a historical sample. Before you run `pulumi up`, replace it with the SHA-1 fingerprint of a CA certificate in the issuer's current HTTPS certificate chain; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`. See the note at the top of this page and the `fingerprints` argument reference below for how to obtain and rotate the fingerprint.
+
         📚 Need more examples? VIEW MORE EXAMPLES
 
         ## Import
@@ -324,7 +328,7 @@ class OidcProvider(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_ids: Client ID.
         :param pulumi.Input[_builtins.str] description: Description of OIDC identity provider.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl s_client -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
         :param pulumi.Input[_builtins.int] issuance_limit_time: The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
                Unit: hours. Value range: 1~168.
         :param pulumi.Input[_builtins.str] issuer_url: The issuer URL of the OIDC identity provider.
@@ -345,6 +349,8 @@ class OidcProvider(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.210.0.
 
+        > **NOTE:** The `fingerprints` value in the example below is a historical sample and does not match the current certificate of `https://oauth.aliyun.com`. `fingerprints` is the SHA-1 verification fingerprint of a CA certificate in the issuer's current HTTPS certificate chain, and the value changes whenever the issuer rotates its certificate. Replace it with the fingerprint of the issuer's current certificate before running `pulumi up`; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`.
+
         ## Example Usage
 
         Basic Usage
@@ -371,6 +377,8 @@ class OidcProvider(pulumi.CustomResource):
             description=oidc_provider_name,
             issuer_url="https://oauth.aliyun.com")
         ```
+
+        The `fingerprints` value in this example is a historical sample. Before you run `pulumi up`, replace it with the SHA-1 fingerprint of a CA certificate in the issuer's current HTTPS certificate chain; otherwise the OIDC identity provider is not created and the API returns `EntityNotExist.OIDCDiscovery.Fingerprint`. See the note at the top of this page and the `fingerprints` argument reference below for how to obtain and rotate the fingerprint.
 
         📚 Need more examples? VIEW MORE EXAMPLES
 
@@ -450,11 +458,11 @@ class OidcProvider(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] arn: ARN of OIDC identity provider.
+        :param pulumi.Input[_builtins.str] arn: (String) ARN of OIDC identity provider.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] client_ids: Client ID.
-        :param pulumi.Input[_builtins.str] create_time: Creation Time (UTC time).
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation Time (UTC time).
         :param pulumi.Input[_builtins.str] description: Description of OIDC identity provider.
-        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate.
+        :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] fingerprints: The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl s_client -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
         :param pulumi.Input[_builtins.int] issuance_limit_time: The earliest time when an external IdP is allowed to issue an ID Token. If the iat field in the ID Token is greater than the current time, the request is rejected.
                Unit: hours. Value range: 1~168.
         :param pulumi.Input[_builtins.str] issuer_url: The issuer URL of the OIDC identity provider.
@@ -500,7 +508,7 @@ class OidcProvider(pulumi.CustomResource):
     @pulumi.getter
     def arn(self) -> pulumi.Output[_builtins.str]:
         """
-        ARN of OIDC identity provider.
+        (String) ARN of OIDC identity provider.
         """
         return pulumi.get(self, "arn")
 
@@ -516,7 +524,7 @@ class OidcProvider(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation Time (UTC time).
+        (String) Creation Time (UTC time).
         """
         return pulumi.get(self, "create_time")
 
@@ -532,7 +540,7 @@ class OidcProvider(pulumi.CustomResource):
     @pulumi.getter
     def fingerprints(self) -> pulumi.Output[Optional[Sequence[_builtins.str]]]:
         """
-        The authentication fingerprint of the HTTPS CA certificate.
+        The authentication fingerprint of the HTTPS CA certificate. Each fingerprint is the SHA-1 digest of a CA certificate in the issuer's current HTTPS certificate chain (for example, the trust anchor). An OIDC identity provider can have at most 5 fingerprints, and the last remaining fingerprint cannot be deleted. Obtain a fingerprint by inspecting the issuer endpoint: run `openssl s_client -connect <issuer-host>:443 -servername <issuer-host> -showcerts` to print the certificate chain; if it prints multiple certificate blocks, take the last block, save it as a certificate file (for example `certificate.crt`), and compute its fingerprint with `openssl x509 -in certificate.crt -fingerprint -sha1 -noout`; then remove the colons and convert the result to upper case (the API accepts only letters and digits). The RAM console can also calculate the fingerprint automatically; compare its result with the locally computed value. To rotate the issuer certificate, add the new certificate's fingerprint first and keep the old fingerprint for at least one day; then rotate the IdP certificate, confirm that STS tokens can still be obtained with the new certificate, and finally remove the old fingerprint.
         """
         return pulumi.get(self, "fingerprints")
 

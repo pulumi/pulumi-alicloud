@@ -14,59 +14,59 @@ namespace Pulumi.AliCloud.Wafv3.Outputs
     public sealed class GetDomainsDomainListenResult
     {
         /// <summary>
-        /// The ID of the certificate to be added. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        /// (String) The ID of the certificate to be added. This parameter is used only if the value of `HttpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
         /// </summary>
         public readonly string CertId;
         /// <summary>
-        /// The type of encryption suite to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        /// (Int) The type of encryption suite to add. This parameter is used only if the value of `HttpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
         /// </summary>
         public readonly int CipherSuite;
         /// <summary>
-        /// The specific custom encryption suite to add.
+        /// (List) The specific custom encryption suite to add.
         /// </summary>
         public readonly ImmutableArray<string> CustomCiphers;
         /// <summary>
-        /// Whether TSL1.3 version is supported. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        /// (Bool) Whether TSL1.3 version is supported. This parameter is used only if the value of `HttpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
         /// </summary>
         public readonly bool EnableTlsv3;
         /// <summary>
-        /// Whether to enable exclusive IP address. This parameter is used only when the value of **ipv6_enabled** is **false** (indicating that IPv6 is not enabled) and the value of **protection_resource** is **share** (indicating that a shared cluster is used).
+        /// (Bool) Whether to enable exclusive IP address. This parameter is used only when the value of `Ipv6Enabled` is **false** (indicating that IPv6 is not enabled) and the value of `ProtectionResource` is **share** (indicating that a shared cluster is used).
         /// </summary>
         public readonly bool ExclusiveIp;
         /// <summary>
-        /// Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `HttpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
+        /// (Bool) Whether to enable the forced jump of HTTPS. This parameter is used only when the value of `HttpsPorts` is not empty (indicating that the domain name uses HTTPS protocol) and the value of httports is empty (indicating that the domain name does not use HTTP protocol).
         /// </summary>
         public readonly bool FocusHttps;
         /// <summary>
-        /// Whether to turn on http2. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        /// (Bool) Whether to turn on http2. This parameter is used only if the value of `HttpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
         /// </summary>
         public readonly bool Http2Enabled;
         /// <summary>
-        /// The listening port of the HTTP protocol.
+        /// (List) The listening port of the HTTP protocol.
         /// </summary>
         public readonly ImmutableArray<int> HttpPorts;
         /// <summary>
-        /// The listening port of the HTTPS protocol.
+        /// (List) The listening port of the HTTPS protocol.
         /// </summary>
         public readonly ImmutableArray<int> HttpsPorts;
         /// <summary>
-        /// Whether IPv6 is turned on.
+        /// (Bool) Whether IPv6 is turned on.
         /// </summary>
         public readonly bool Ipv6Enabled;
         /// <summary>
-        /// The type of protection resource to use.
+        /// (String) The type of protection resource to use.
         /// </summary>
         public readonly string ProtectionResource;
         /// <summary>
-        /// The version of TLS to add. This parameter is used only if the value of **https_ports** is not empty (indicating that the domain name uses the HTTPS protocol).
+        /// (String) The version of TLS to add. This parameter is used only if the value of `HttpsPorts` is not empty (indicating that the domain name uses the HTTPS protocol).
         /// </summary>
         public readonly string TlsVersion;
         /// <summary>
-        /// WAF obtains the real IP address of the client.
+        /// (Int) WAF obtains the real IP address of the client.
         /// </summary>
         public readonly int XffHeaderMode;
         /// <summary>
-        /// Set the list of custom fields used to obtain the client IP address.
+        /// (List) Set the list of custom fields used to obtain the client IP address.
         /// </summary>
         public readonly ImmutableArray<string> XffHeaders;
 

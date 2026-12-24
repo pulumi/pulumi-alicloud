@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetIntegrationExportersResult {
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     private String clusterId;
@@ -26,12 +26,12 @@ public final class GetIntegrationExportersResult {
     private String id;
     private List<String> ids;
     /**
-     * @return A list of Integration Exporters. Each element contains the following attributes:
+     * @return A list of Integration Exporters.
      * 
      */
     private List<GetIntegrationExportersIntegrationExporter> integrationExporters;
     /**
-     * @return The type of prometheus integration.
+     * @return (String) The type of prometheus integration.
      * 
      */
     private String integrationType;
@@ -39,7 +39,7 @@ public final class GetIntegrationExportersResult {
 
     private GetIntegrationExportersResult() {}
     /**
-     * @return The ID of the Prometheus instance.
+     * @return (String) The ID of the Prometheus instance.
      * 
      */
     public String clusterId() {
@@ -56,14 +56,14 @@ public final class GetIntegrationExportersResult {
         return this.ids;
     }
     /**
-     * @return A list of Integration Exporters. Each element contains the following attributes:
+     * @return A list of Integration Exporters.
      * 
      */
     public List<GetIntegrationExportersIntegrationExporter> integrationExporters() {
         return this.integrationExporters;
     }
     /**
-     * @return The type of prometheus integration.
+     * @return (String) The type of prometheus integration.
      * 
      */
     public String integrationType() {

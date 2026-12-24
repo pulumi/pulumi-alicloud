@@ -58,7 +58,8 @@ class ContainerGroupArgs:
         :param pulumi.Input[Sequence[pulumi.Input['ContainerGroupContainerArgs']]] containers: The list of containers. See `containers` below.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the container group belongs. Container groups within the same security group can access each other.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-               **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
+               
+               > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
         :param pulumi.Input[Sequence[pulumi.Input['ContainerGroupAcrRegistryInfoArgs']]] acr_registry_infos: The ACR enterprise edition example properties. See `acr_registry_info` below.
         :param pulumi.Input[_builtins.bool] auto_create_eip: Specifies whether to automatically create an EIP and bind the EIP to the elastic container instance.
         :param pulumi.Input[_builtins.bool] auto_match_image_cache: Specifies whether to automatically match the image cache. Default value: `false`. Valid values: `true` and `false`.
@@ -76,7 +77,9 @@ class ContainerGroupArgs:
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
         :param pulumi.Input[_builtins.str] plain_http_registry: The address of the self-built mirror warehouse. When creating an image cache from an image in a self-built image repository using the HTTP protocol, you need to configure this parameter so that the ECI uses the HTTP protocol to pull the image to avoid image pull failure due to different protocols.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
         :param pulumi.Input['ContainerGroupSecurityContextArgs'] security_context: The security context of the container group. See `security_context` below.
         :param pulumi.Input[_builtins.float] spot_price_limit: The maximum hourly price of the ECI spot instance.
@@ -186,7 +189,8 @@ class ContainerGroupArgs:
     def vswitch_id(self) -> pulumi.Input[_builtins.str]:
         """
         The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-        **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
+
+        > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -402,7 +406,9 @@ class ContainerGroupArgs:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
+        The ID of the resource group.
+
+        > **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -564,25 +570,28 @@ class _ContainerGroupState:
         :param pulumi.Input[Sequence[pulumi.Input['ContainerGroupInitContainerArgs']]] init_containers: The list of initContainers. See `init_containers` below.
         :param pulumi.Input[_builtins.str] insecure_registry: The address of the self-built mirror warehouse. When creating an image cache using an image in a self-built image repository with a self-signed certificate, you need to configure this parameter to skip certificate authentication to avoid image pull failure due to certificate authentication failure.
         :param pulumi.Input[_builtins.str] instance_type: The type of the ECS instance.
-        :param pulumi.Input[_builtins.str] internet_ip: (Available since v1.170.0) The Public IP of the container group.
-        :param pulumi.Input[_builtins.str] intranet_ip: (Available since v1.170.0) The Private IP of the container group.
+        :param pulumi.Input[_builtins.str] internet_ip: (String, Available since v1.170.0) The Public IP of the container group.
+        :param pulumi.Input[_builtins.str] intranet_ip: (String, Available since v1.170.0) The Private IP of the container group.
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
         :param pulumi.Input[_builtins.str] plain_http_registry: The address of the self-built mirror warehouse. When creating an image cache from an image in a self-built image repository using the HTTP protocol, you need to configure this parameter so that the ECI uses the HTTP protocol to pull the image to avoid image pull failure due to different protocols.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
         :param pulumi.Input['ContainerGroupSecurityContextArgs'] security_context: The security context of the container group. See `security_context` below.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the container group belongs. Container groups within the same security group can access each other.
         :param pulumi.Input[_builtins.float] spot_price_limit: The maximum hourly price of the ECI spot instance.
         :param pulumi.Input[_builtins.str] spot_strategy: Filter the results by ECI spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
-        :param pulumi.Input[_builtins.str] status: The status of container group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of container group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.int] termination_grace_period_seconds: The buffer time during which the program handles operations before the program stops. Unit: seconds.
         :param pulumi.Input[Sequence[pulumi.Input['ContainerGroupVolumeArgs']]] volumes: The list of volumes. See `volumes` below.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-               **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
+               
+               > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
         """
         if acr_registry_infos is not None:
@@ -848,7 +857,7 @@ class _ContainerGroupState:
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.170.0) The Public IP of the container group.
+        (String, Available since v1.170.0) The Public IP of the container group.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -860,7 +869,7 @@ class _ContainerGroupState:
     @pulumi.getter(name="intranetIp")
     def intranet_ip(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Available since v1.170.0) The Private IP of the container group.
+        (String, Available since v1.170.0) The Private IP of the container group.
         """
         return pulumi.get(self, "intranet_ip")
 
@@ -908,7 +917,9 @@ class _ContainerGroupState:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the resource group. **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
+        The ID of the resource group.
+
+        > **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -980,7 +991,7 @@ class _ContainerGroupState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of container group.
+        (String) The status of container group.
         """
         return pulumi.get(self, "status")
 
@@ -1031,7 +1042,8 @@ class _ContainerGroupState:
     def vswitch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-        **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
+
+        > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1205,6 +1217,8 @@ class ContainerGroup(pulumi.CustomResource):
         $ pulumi import alicloud:eci/containerGroup:ContainerGroup example <container_group_id>
         ```
 
+        > **NOTE:** `acr_registry_info` (including `arn_service` and `arn_user`) cannot be read back from the API, so it is not reconstructed on import. Configuring these role ARNs after import requires replacement of the container group; review the plan before applying.
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
@@ -1227,7 +1241,9 @@ class ContainerGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
         :param pulumi.Input[_builtins.str] plain_http_registry: The address of the self-built mirror warehouse. When creating an image cache from an image in a self-built image repository using the HTTP protocol, you need to configure this parameter so that the ECI uses the HTTP protocol to pull the image to avoid image pull failure due to different protocols.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
         :param pulumi.Input[Union['ContainerGroupSecurityContextArgs', 'ContainerGroupSecurityContextArgsDict', 'outputs.ContainerGroupSecurityContext']] security_context: The security context of the container group. See `security_context` below.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the container group belongs. Container groups within the same security group can access each other.
@@ -1239,7 +1255,8 @@ class ContainerGroup(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] termination_grace_period_seconds: The buffer time during which the program handles operations before the program stops. Unit: seconds.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContainerGroupVolumeArgs', 'ContainerGroupVolumeArgsDict', 'outputs.ContainerGroupVolume']]]] volumes: The list of volumes. See `volumes` below.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-               **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
+               
+               > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
         """
         ...
@@ -1363,6 +1380,8 @@ class ContainerGroup(pulumi.CustomResource):
         ```sh
         $ pulumi import alicloud:eci/containerGroup:ContainerGroup example <container_group_id>
         ```
+
+        > **NOTE:** `acr_registry_info` (including `arn_service` and `arn_user`) cannot be read back from the API, so it is not reconstructed on import. Configuring these role ARNs after import requires replacement of the container group; review the plan before applying.
 
 
         :param str resource_name: The name of the resource.
@@ -1526,25 +1545,28 @@ class ContainerGroup(pulumi.CustomResource):
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContainerGroupInitContainerArgs', 'ContainerGroupInitContainerArgsDict', 'outputs.ContainerGroupInitContainer']]]] init_containers: The list of initContainers. See `init_containers` below.
         :param pulumi.Input[_builtins.str] insecure_registry: The address of the self-built mirror warehouse. When creating an image cache using an image in a self-built image repository with a self-signed certificate, you need to configure this parameter to skip certificate authentication to avoid image pull failure due to certificate authentication failure.
         :param pulumi.Input[_builtins.str] instance_type: The type of the ECS instance.
-        :param pulumi.Input[_builtins.str] internet_ip: (Available since v1.170.0) The Public IP of the container group.
-        :param pulumi.Input[_builtins.str] intranet_ip: (Available since v1.170.0) The Private IP of the container group.
+        :param pulumi.Input[_builtins.str] internet_ip: (String, Available since v1.170.0) The Public IP of the container group.
+        :param pulumi.Input[_builtins.str] intranet_ip: (String, Available since v1.170.0) The Private IP of the container group.
         :param pulumi.Input[_builtins.float] memory: The amount of memory resources allocated to the container group.
         :param pulumi.Input[_builtins.str] plain_http_registry: The address of the self-built mirror warehouse. When creating an image cache from an image in a self-built image repository using the HTTP protocol, you need to configure this parameter so that the ECI uses the HTTP protocol to pull the image to avoid image pull failure due to different protocols.
         :param pulumi.Input[_builtins.str] ram_role_name: The RAM role that the container group assumes. ECI and ECS share the same RAM role.
-        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group. **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
+               
+               > **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
         :param pulumi.Input[_builtins.str] restart_policy: The restart policy of the container group. Valid values: `Always`, `Never`, `OnFailure`.
         :param pulumi.Input[Union['ContainerGroupSecurityContextArgs', 'ContainerGroupSecurityContextArgsDict', 'outputs.ContainerGroupSecurityContext']] security_context: The security context of the container group. See `security_context` below.
         :param pulumi.Input[_builtins.str] security_group_id: The ID of the security group to which the container group belongs. Container groups within the same security group can access each other.
         :param pulumi.Input[_builtins.float] spot_price_limit: The maximum hourly price of the ECI spot instance.
         :param pulumi.Input[_builtins.str] spot_strategy: Filter the results by ECI spot type. Valid values: `NoSpot`, `SpotWithPriceLimit` and `SpotAsPriceGo`. Default to `NoSpot`.
-        :param pulumi.Input[_builtins.str] status: The status of container group.
+        :param pulumi.Input[_builtins.str] status: (String) The status of container group.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: A mapping of tags to assign to the resource.
                - Key: It can be up to 64 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It cannot be a null string.
                - Value: It can be up to 128 characters in length. It cannot begin with "aliyun", "acs:", "http://", or "https://". It can be a null string.
         :param pulumi.Input[_builtins.int] termination_grace_period_seconds: The buffer time during which the program handles operations before the program stops. Unit: seconds.
         :param pulumi.Input[Sequence[pulumi.Input[Union['ContainerGroupVolumeArgs', 'ContainerGroupVolumeArgsDict', 'outputs.ContainerGroupVolume']]]] volumes: The list of volumes. See `volumes` below.
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-               **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
+               
+               > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
         :param pulumi.Input[_builtins.str] zone_id: The ID of the zone where you want to deploy the container group. If no value is specified, the system assigns a zone to the container group. By default, no value is specified.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -1790,7 +1812,7 @@ class ContainerGroup(pulumi.CustomResource):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.170.0) The Public IP of the container group.
+        (String, Available since v1.170.0) The Public IP of the container group.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -1798,7 +1820,7 @@ class ContainerGroup(pulumi.CustomResource):
     @pulumi.getter(name="intranetIp")
     def intranet_ip(self) -> pulumi.Output[_builtins.str]:
         """
-        (Available since v1.170.0) The Private IP of the container group.
+        (String, Available since v1.170.0) The Private IP of the container group.
         """
         return pulumi.get(self, "intranet_ip")
 
@@ -1830,7 +1852,9 @@ class ContainerGroup(pulumi.CustomResource):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the resource group. **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
+        The ID of the resource group.
+
+        > **NOTE:** From version 1.208.0, `resource_group_id` can be modified.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -1878,7 +1902,7 @@ class ContainerGroup(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of container group.
+        (String) The status of container group.
         """
         return pulumi.get(self, "status")
 
@@ -1913,7 +1937,8 @@ class ContainerGroup(pulumi.CustomResource):
     def vswitch_id(self) -> pulumi.Output[_builtins.str]:
         """
         The ID of the VSwitch. Currently, container groups can only be deployed in VPC networks. The number of IP addresses in the VSwitch CIDR block determines the maximum number of container groups that can be created in the VSwitch. Before you can create an ECI instance, plan the CIDR block of the VSwitch.
-        **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
+
+        > **NOTE:** From version 1.208.0, You can specify up to 10 `vswitch_id`. Separate multiple vSwitch IDs with commas (,), such as vsw-***,vsw-***.  attribute `vswitch_id` updating diff will be ignored when you set multiple vSwitchIds, there is only one valid `vswitch_id` exists in the set vSwitchIds.
         """
         return pulumi.get(self, "vswitch_id")
 

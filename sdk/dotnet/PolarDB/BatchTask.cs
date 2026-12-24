@@ -67,7 +67,7 @@ namespace Pulumi.AliCloud.PolarDB
     public partial class BatchTask : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ID of the batch operation returned by the API.
+        /// (String) The ID of the batch operation returned by the API.
         /// </summary>
         [Output("batchId")]
         public Output<string> BatchId { get; private set; } = null!;
@@ -97,7 +97,7 @@ namespace Pulumi.AliCloud.PolarDB
         public Output<ImmutableArray<Outputs.BatchTaskTaskParam>> TaskParams { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+        /// (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
         /// </summary>
         [Output("taskStatus")]
         public Output<string> TaskStatus { get; private set; } = null!;
@@ -205,7 +205,7 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class BatchTaskState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ID of the batch operation returned by the API.
+        /// (String) The ID of the batch operation returned by the API.
         /// </summary>
         [Input("batchId")]
         public Input<string>? BatchId { get; set; }
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.PolarDB
         }
 
         /// <summary>
-        /// The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+        /// (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
         /// </summary>
         [Input("taskStatus")]
         public Input<string>? TaskStatus { get; set; }

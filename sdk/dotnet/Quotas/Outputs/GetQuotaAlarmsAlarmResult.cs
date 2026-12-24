@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Quotas.Outputs
     public sealed class GetQuotaAlarmsAlarmResult
     {
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string AlarmId;
         /// <summary>
-        /// The ID of the Quota Alarm.
+        /// (String) The ID of the Quota Alarm.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -34,19 +34,19 @@ namespace Pulumi.AliCloud.Quotas.Outputs
         /// </summary>
         public readonly string QuotaAlarmName;
         /// <summary>
-        /// The Quota Dimensions.
+        /// The Quota Dimensions. See `QuotaDimensions` below.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetQuotaAlarmsAlarmQuotaDimensionResult> QuotaDimensions;
         /// <summary>
-        /// The threshold of Quota Alarm.
+        /// (Float) The threshold of Quota Alarm.
         /// </summary>
         public readonly double Threshold;
         /// <summary>
-        /// The threshold percent of Quota Alarm.
+        /// (Float) The threshold percent of Quota Alarm.
         /// </summary>
         public readonly double ThresholdPercent;
         /// <summary>
-        /// The WebHook of Quota Alarm.
+        /// (String) The WebHook of Quota Alarm.
         /// </summary>
         public readonly string WebHook;
 

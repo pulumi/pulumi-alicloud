@@ -425,7 +425,7 @@ class CheckConfig(pulumi.CustomResource):
         Threat Detection Check Config can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_threat_detection_check_config.example 
+        $ terraform import alicloud_threat_detection_check_config.example
         ```
 
 
@@ -502,7 +502,7 @@ class CheckConfig(pulumi.CustomResource):
         Threat Detection Check Config can be imported using the id, e.g.
 
         ```sh
-        $ terraform import alicloud_threat_detection_check_config.example 
+        $ terraform import alicloud_threat_detection_check_config.example
         ```
 
 

@@ -13,47 +13,47 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return List of CEN Bandwidth Package IDs in the specified CEN instance.
+     * @return (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
      * 
      */
     private List<String> cenBandwidthPackageIds;
     /**
-     * @return ID of the CEN instance.
+     * @return (String) ID of the CEN instance.
      * 
      */
     private String cenId;
     /**
-     * @return Name of the CEN instance.
+     * @return (String) Name of the CEN instance.
      * 
      */
     private String cenInstanceName;
     /**
-     * @return The creation time of the CEN Instance.
+     * @return (String) The creation time of the CEN Instance.
      * 
      */
     private String createTime;
     /**
-     * @return Description of the CEN instance.
+     * @return (String) Description of the CEN instance.
      * 
      */
     private String description;
     /**
-     * @return ID of the CEN instance.
+     * @return (String) ID of the CEN instance.
      * 
      */
     private String id;
     /**
-     * @return Name of the CEN instance.
+     * @return (String) Name of the CEN instance.
      * 
      */
     private String name;
     /**
-     * @return Indicates the allowed level of CIDR block overlapping.
+     * @return (String) Indicates the allowed level of CIDR block overlapping.
      * 
      */
     private String protectionLevel;
     /**
-     * @return The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+     * @return The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     private String status;
@@ -65,63 +65,63 @@ public final class GetInstancesInstance {
 
     private GetInstancesInstance() {}
     /**
-     * @return List of CEN Bandwidth Package IDs in the specified CEN instance.
+     * @return (List) List of CEN Bandwidth Package IDs in the specified CEN instance.
      * 
      */
     public List<String> cenBandwidthPackageIds() {
         return this.cenBandwidthPackageIds;
     }
     /**
-     * @return ID of the CEN instance.
+     * @return (String) ID of the CEN instance.
      * 
      */
     public String cenId() {
         return this.cenId;
     }
     /**
-     * @return Name of the CEN instance.
+     * @return (String) Name of the CEN instance.
      * 
      */
     public String cenInstanceName() {
         return this.cenInstanceName;
     }
     /**
-     * @return The creation time of the CEN Instance.
+     * @return (String) The creation time of the CEN Instance.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Description of the CEN instance.
+     * @return (String) Description of the CEN instance.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return ID of the CEN instance.
+     * @return (String) ID of the CEN instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Name of the CEN instance.
+     * @return (String) Name of the CEN instance.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return Indicates the allowed level of CIDR block overlapping.
+     * @return (String) Indicates the allowed level of CIDR block overlapping.
      * 
      */
     public String protectionLevel() {
         return this.protectionLevel;
     }
     /**
-     * @return The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`.
+     * @return The status of CEN instance. Valid value: `Active`, `Creating` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      * 
      */
     public String status() {

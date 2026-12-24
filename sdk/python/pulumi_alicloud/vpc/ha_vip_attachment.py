@@ -30,8 +30,8 @@ class HAVipAttachmentArgs:
         :param pulumi.Input[_builtins.str] instance_id: The ID of the ECS instance bound to the HaVip instance.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot.
         :param pulumi.Input[_builtins.str] ha_vip_id: The ID of the HaVip instance.
-        :param pulumi.Input[_builtins.str] havip_id: . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        :param pulumi.Input[_builtins.str] havip_id: . Field `havip_id` has been deprecated from provider version 1.259.0. New field `ha_vip_id` instead.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         """
         pulumi.set(__self__, "instance_id", instance_id)
         if force is not None:
@@ -87,7 +87,7 @@ class HAVipAttachmentArgs:
     @_utilities.deprecated("""Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.""")
     def havip_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        . Field `havip_id` has been deprecated from provider version 1.259.0. New field `ha_vip_id` instead.
         """
         return pulumi.get(self, "havip_id")
 
@@ -99,7 +99,7 @@ class HAVipAttachmentArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         """
         return pulumi.get(self, "instance_type")
 
@@ -122,10 +122,10 @@ class _HAVipAttachmentState:
 
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot.
         :param pulumi.Input[_builtins.str] ha_vip_id: The ID of the HaVip instance.
-        :param pulumi.Input[_builtins.str] havip_id: . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        :param pulumi.Input[_builtins.str] havip_id: . Field `havip_id` has been deprecated from provider version 1.259.0. New field `ha_vip_id` instead.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the ECS instance bound to the HaVip instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         if force is not None:
             pulumi.set(__self__, "force", force)
@@ -172,7 +172,7 @@ class _HAVipAttachmentState:
     @_utilities.deprecated("""Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.""")
     def havip_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        . Field `havip_id` has been deprecated from provider version 1.259.0. New field `ha_vip_id` instead.
         """
         return pulumi.get(self, "havip_id")
 
@@ -196,7 +196,7 @@ class _HAVipAttachmentState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         """
         return pulumi.get(self, "instance_type")
 
@@ -208,7 +208,7 @@ class _HAVipAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -302,9 +302,9 @@ class HAVipAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot.
         :param pulumi.Input[_builtins.str] ha_vip_id: The ID of the HaVip instance.
-        :param pulumi.Input[_builtins.str] havip_id: . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        :param pulumi.Input[_builtins.str] havip_id: . Field `havip_id` has been deprecated from provider version 1.259.0. New field `ha_vip_id` instead.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the ECS instance bound to the HaVip instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         """
         ...
     @overload
@@ -443,10 +443,10 @@ class HAVipAttachment(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] force: Specifies whether to force delete the snapshot.
         :param pulumi.Input[_builtins.str] ha_vip_id: The ID of the HaVip instance.
-        :param pulumi.Input[_builtins.str] havip_id: . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        :param pulumi.Input[_builtins.str] havip_id: . Field `havip_id` has been deprecated from provider version 1.259.0. New field `ha_vip_id` instead.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the ECS instance bound to the HaVip instance.
-        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] instance_type: The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -499,7 +499,7 @@ class HAVipAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'havip_id' has been deprecated since provider version 1.211.0. New field 'ha_vip_id' instead.""")
     def havip_id(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'havip_id' has been deprecated from provider version 1.259.0. New field 'ha_vip_id' instead.
+        . Field `havip_id` has been deprecated from provider version 1.259.0. New field `ha_vip_id` instead.
         """
         return pulumi.get(self, "havip_id")
 
@@ -515,7 +515,7 @@ class HAVipAttachment(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+        The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
         """
         return pulumi.get(self, "instance_type")
 
@@ -523,7 +523,7 @@ class HAVipAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

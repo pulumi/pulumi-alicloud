@@ -29,8 +29,26 @@ namespace Pulumi.AliCloud.Cms
     /// return await Deployment.RunAsync(() =&gt; 
     /// {
     ///     var config = new Config();
-    ///     var name = config.Get("name") ?? "terraform-example";
-    ///     var @default = new AliCloud.Cms.EventNotifyPolicy("default", new()
+    ///     var name = config.Get("name") ?? "terraform-example-cms-notify-policy";
+    ///     var @default = new AliCloud.Log.Project("default", new()
+    ///     {
+    ///         ProjectName = name,
+    ///     });
+    /// 
+    ///     var defaultWorkspace = new AliCloud.Cms.Workspace("default", new()
+    ///     {
+    ///         WorkspaceName = name,
+    ///         SlsProject = @default.ProjectName,
+    ///     });
+    /// 
+    ///     var defaultAlertWebhook = new AliCloud.Cms.AlertWebhook("default", new()
+    ///     {
+    ///         Name = $"{name}-receiver",
+    ///         Url = "https://example.invalid/cms-events",
+    ///         Workspace = defaultWorkspace.WorkspaceName,
+    ///     });
+    /// 
+    ///     var defaultEventNotifyPolicy = new AliCloud.Cms.EventNotifyPolicy("default", new()
     ///     {
     ///         Description = "Event notification policy managed by Terraform",
     ///         ResponsePlan = new AliCloud.Cms.Inputs.EventNotifyPolicyResponsePlanArgs
@@ -78,12 +96,11 @@ namespace Pulumi.AliCloud.Cms
     ///                     {
     ///                         new AliCloud.Cms.Inputs.EventNotifyPolicyNotifyStrategyRouteChannelArgs
     ///                         {
+    ///                             ChannelType = "WEBHOOK",
     ///                             Receivers = new[]
     ///                             {
-    ///                                 "tf-example-group",
+    ///                                 defaultAlertWebhook.Id,
     ///                             },
-    ///                             ChannelType = "DING",
-    ///                             EnabledSubChannels = new() { },
     ///                         },
     ///                     },
     ///                 },
@@ -106,8 +123,128 @@ namespace Pulumi.AliCloud.Cms
     ///                 },
     ///             },
     ///         },
-    ///         Workspace = "default-workspace-cn-hangzhou",
-    ///         Name = "tf-list-enp-0716a",
+    ///         Workspace = defaultWorkspace.Id,
+    ///         Name = name,
+    ///     });
+    /// 
+    ///     return new Dictionary&lt;string, object?&gt;
+    ///     {
+    ///         ["responsePlanId"] = defaultEventNotifyPolicy.ResponsePlanId,
+    ///     };
+    /// });
+    /// ```
+    /// 
+    /// A notification policy needs at least one route channel with a non-empty
+    /// `Receivers` list, so the example creates a Cms 2.0 webhook with
+    /// `alicloud.cms.AlertWebhook` and references its ID directly. The CMS 1.0
+    /// `alicloud.cms.AlarmContact` and `alicloud.cms.AlarmContactGroup` resources
+    /// manage CMS 1.0 contact objects and do not provide the CMS 2.0 receiver IDs used
+    /// here. See `notify_strategy-routes-channels`
+    /// for the other receiver types and for optional workspace filtering.
+    /// 
+    /// ### Subscription Referencing the Response Plan
+    /// 
+    /// The response plan is a sub-entity of the notification policy. The policy exports the plan id as the computed `ResponsePlanId` attribute, and the subscription references that attribute directly through `pushing_setting.response_plan_id`, so Terraform creates the policy before the subscription and destroys the subscription before the policy. Both resources must belong to the same workspace; the example creates them from the same `alicloud_cms_workspace.default`.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var name = config.Get("name") ?? "terraform-example-cms-policy-response-plan";
+    ///     var @default = new AliCloud.Log.Project("default", new()
+    ///     {
+    ///         ProjectName = name,
+    ///     });
+    /// 
+    ///     var defaultWorkspace = new AliCloud.Cms.Workspace("default", new()
+    ///     {
+    ///         WorkspaceName = name,
+    ///         SlsProject = @default.ProjectName,
+    ///     });
+    /// 
+    ///     var defaultAlertWebhook = new AliCloud.Cms.AlertWebhook("default", new()
+    ///     {
+    ///         Name = $"{name}-receiver",
+    ///         Url = "https://example.invalid/cms-events",
+    ///         Workspace = defaultWorkspace.WorkspaceName,
+    ///     });
+    /// 
+    ///     var defaultEventNotifyPolicy = new AliCloud.Cms.EventNotifyPolicy("default", new()
+    ///     {
+    ///         Workspace = defaultWorkspace.WorkspaceName,
+    ///         Name = name,
+    ///         Description = "Response plan managed by Terraform",
+    ///         ResponsePlan = new AliCloud.Cms.Inputs.EventNotifyPolicyResponsePlanArgs
+    ///         {
+    ///             RepeatNotifySetting = new AliCloud.Cms.Inputs.EventNotifyPolicyResponsePlanRepeatNotifySettingArgs
+    ///             {
+    ///                 EndIncidentState = "resolved",
+    ///                 RepeatInterval = 30,
+    ///             },
+    ///             AutoRecoverSeconds = 600,
+    ///         },
+    ///         NotifyStrategy = new AliCloud.Cms.Inputs.EventNotifyPolicyNotifyStrategyArgs
+    ///         {
+    ///             Description = "Notify strategy for the response plan",
+    ///             IgnoreRestoredNotification = false,
+    ///             GroupingSetting = new AliCloud.Cms.Inputs.EventNotifyPolicyNotifyStrategyGroupingSettingArgs
+    ///             {
+    ///                 GroupingKeys = new[]
+    ///                 {
+    ///                     "severity",
+    ///                 },
+    ///                 PeriodMin = 5,
+    ///                 Times = 1,
+    ///                 SilenceSec = 300,
+    ///             },
+    ///             Routes = new[]
+    ///             {
+    ///                 new AliCloud.Cms.Inputs.EventNotifyPolicyNotifyStrategyRouteArgs
+    ///                 {
+    ///                     EffectTimeRange = new AliCloud.Cms.Inputs.EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs
+    ///                     {
+    ///                         TimeZone = "Asia/Shanghai",
+    ///                         StartTimeInMinute = 0,
+    ///                         EndTimeInMinute = 1439,
+    ///                         DayInWeeks = new[]
+    ///                         {
+    ///                             1,
+    ///                             2,
+    ///                             3,
+    ///                             4,
+    ///                             5,
+    ///                         },
+    ///                     },
+    ///                     Channels = new[]
+    ///                     {
+    ///                         new AliCloud.Cms.Inputs.EventNotifyPolicyNotifyStrategyRouteChannelArgs
+    ///                         {
+    ///                             ChannelType = "WEBHOOK",
+    ///                             Receivers = new[]
+    ///                             {
+    ///                                 defaultAlertWebhook.Id,
+    ///                             },
+    ///                         },
+    ///                     },
+    ///                 },
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    ///     var defaultSubscription = new AliCloud.Cms.Subscription("default", new()
+    ///     {
+    ///         SubscriptionName = name,
+    ///         Workspace = defaultWorkspace.WorkspaceName,
+    ///         Description = "Event subscription that references the response plan",
+    ///         PushingSetting = new AliCloud.Cms.Inputs.SubscriptionPushingSettingArgs
+    ///         {
+    ///             ResponsePlanId = defaultEventNotifyPolicy.ResponsePlanId,
+    ///         },
     ///     });
     /// 
     /// });
@@ -127,7 +264,7 @@ namespace Pulumi.AliCloud.Cms
     public partial class EventNotifyPolicy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -163,31 +300,37 @@ namespace Pulumi.AliCloud.Cms
         public Output<Outputs.EventNotifyPolicyResponsePlan?> ResponsePlan { get; private set; } = null!;
 
         /// <summary>
+        /// (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `Uuid` when `ResponsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+        /// </summary>
+        [Output("responsePlanId")]
+        public Output<string> ResponsePlanId { get; private set; } = null!;
+
+        /// <summary>
         /// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `Subscription` below.
         /// </summary>
         [Output("subscription")]
         public Output<Outputs.EventNotifyPolicySubscription?> Subscription { get; private set; } = null!;
 
         /// <summary>
-        /// The update time.
+        /// (String) The update time.
         /// </summary>
         [Output("updateTime")]
         public Output<string> UpdateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         [Output("userId")]
         public Output<string> UserId { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identifier of the notification policy, which is generated by the server on creation.
+        /// (String) The unique identifier of the notification policy, which is generated by the server on creation.
         /// </summary>
         [Output("uuid")]
         public Output<string> Uuid { get; private set; } = null!;
 
         /// <summary>
-        /// The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+        /// (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
         /// </summary>
         [Output("version")]
         public Output<int> Version { get; private set; } = null!;
@@ -295,7 +438,7 @@ namespace Pulumi.AliCloud.Cms
     public sealed class EventNotifyPolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time.
+        /// (String) The creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -331,31 +474,37 @@ namespace Pulumi.AliCloud.Cms
         public Input<Inputs.EventNotifyPolicyResponsePlanGetArgs>? ResponsePlan { get; set; }
 
         /// <summary>
+        /// (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `Uuid` when `ResponsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+        /// </summary>
+        [Input("responsePlanId")]
+        public Input<string>? ResponsePlanId { get; set; }
+
+        /// <summary>
         /// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `Subscription` below.
         /// </summary>
         [Input("subscription")]
         public Input<Inputs.EventNotifyPolicySubscriptionGetArgs>? Subscription { get; set; }
 
         /// <summary>
-        /// The update time.
+        /// (String) The update time.
         /// </summary>
         [Input("updateTime")]
         public Input<string>? UpdateTime { get; set; }
 
         /// <summary>
-        /// The user ID.
+        /// (String) The user ID.
         /// </summary>
         [Input("userId")]
         public Input<string>? UserId { get; set; }
 
         /// <summary>
-        /// The unique identifier of the notification policy, which is generated by the server on creation.
+        /// (String) The unique identifier of the notification policy, which is generated by the server on creation.
         /// </summary>
         [Input("uuid")]
         public Input<string>? Uuid { get; set; }
 
         /// <summary>
-        /// The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+        /// (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
         /// </summary>
         [Input("version")]
         public Input<int>? Version { get; set; }

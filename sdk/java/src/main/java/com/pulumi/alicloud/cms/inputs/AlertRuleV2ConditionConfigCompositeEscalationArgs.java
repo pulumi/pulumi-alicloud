@@ -19,14 +19,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
     public static final AlertRuleV2ConditionConfigCompositeEscalationArgs Empty = new AlertRuleV2ConditionConfigCompositeEscalationArgs();
 
     /**
-     * Trigger Condition List See `escalations` below.
+     * Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     @Import(name="escalations")
     private @Nullable Output<List<AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs>> escalations;
 
     /**
-     * @return Trigger Condition List See `escalations` below.
+     * @return Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
      * 
      */
     public Optional<Output<List<AlertRuleV2ConditionConfigCompositeEscalationEscalationArgs>>> escalations() {
@@ -34,14 +34,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
     }
 
     /**
-     * The logical relationship between multiple metrics
+     * The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
      * 
      */
     @Import(name="relation")
     private @Nullable Output<String> relation;
 
     /**
-     * @return The logical relationship between multiple metrics
+     * @return The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
      * 
      */
     public Optional<Output<String>> relation() {
@@ -49,14 +49,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
     }
 
     /**
-     * Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     @Import(name="severity")
     private @Nullable Output<String> severity;
 
     /**
-     * @return Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+     * @return Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
      * 
      */
     public Optional<Output<String>> severity() {
@@ -64,14 +64,14 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
     }
 
     /**
-     * Consecutive Trigger Count
+     * Consecutive trigger count.
      * 
      */
     @Import(name="times")
     private @Nullable Output<Integer> times;
 
     /**
-     * @return Consecutive Trigger Count
+     * @return Consecutive trigger count.
      * 
      */
     public Optional<Output<Integer>> times() {
@@ -106,7 +106,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param escalations Trigger Condition List See `escalations` below.
+         * @param escalations Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          * 
          * @return builder
          * 
@@ -117,7 +117,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param escalations Trigger Condition List See `escalations` below.
+         * @param escalations Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          * 
          * @return builder
          * 
@@ -127,7 +127,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param escalations Trigger Condition List See `escalations` below.
+         * @param escalations Ordered trigger condition list. At least one entry is required for a Cloud Monitoring `SIMPLE` condition. See `escalations` below.
          * 
          * @return builder
          * 
@@ -137,7 +137,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param relation The logical relationship between multiple metrics
+         * @param relation The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
          * 
          * @return builder
          * 
@@ -148,7 +148,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param relation The logical relationship between multiple metrics
+         * @param relation The logical relationship between multiple metrics. Required for a Cloud Monitoring `COMPOSITE` condition.
          * 
          * @return builder
          * 
@@ -158,7 +158,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -169,7 +169,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param severity Severity level. Valid values: CRITICAL, ERROR, WARNING, and INFO
+         * @param severity Severity level. Valid values: `CRITICAL`, `ERROR`, `WARNING`, and `INFO`.
          * 
          * @return builder
          * 
@@ -179,7 +179,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class AlertRuleV2ConditionConfigCompositeEscalationArgs extends com
         }
 
         /**
-         * @param times Consecutive Trigger Count
+         * @param times Consecutive trigger count.
          * 
          * @return builder
          * 

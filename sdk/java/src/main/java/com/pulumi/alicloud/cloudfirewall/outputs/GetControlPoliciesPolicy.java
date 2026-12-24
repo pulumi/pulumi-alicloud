@@ -24,12 +24,12 @@ public final class GetControlPoliciesPolicy {
      */
     private String aclUuid;
     /**
-     * @return The application ID in the access control policy.
+     * @return (String) The application ID in the access control policy.
      * 
      */
     private String applicationId;
     /**
-     * @return The type of the application that the access control policy supports.
+     * @return (String) The type of the application that the access control policy supports.
      * 
      */
     private String applicationName;
@@ -39,22 +39,22 @@ public final class GetControlPoliciesPolicy {
      */
     private String description;
     /**
-     * @return The destination port in the access control policy.
+     * @return (String) The destination port in the access control policy.
      * 
      */
     private String destPort;
     /**
-     * @return The name of the destination port address book in the access control policy.
+     * @return (String) The name of the destination port address book in the access control policy.
      * 
      */
     private String destPortGroup;
     /**
-     * @return The ports in the destination port address book.
+     * @return (List) The ports in the destination port address book.
      * 
      */
     private List<String> destPortGroupPorts;
     /**
-     * @return The type of the destination port in the access control policy.
+     * @return (String) The type of the destination port in the access control policy.
      * 
      */
     private String destPortType;
@@ -64,17 +64,17 @@ public final class GetControlPoliciesPolicy {
      */
     private String destination;
     /**
-     * @return The CIDR blocks in the destination address book.
+     * @return (List) The CIDR blocks in the destination address book.
      * 
      */
     private List<String> destinationGroupCidrs;
     /**
-     * @return The type of the destination address book in the access control policy.
+     * @return (String) The type of the destination address book in the access control policy.
      * 
      */
     private String destinationGroupType;
     /**
-     * @return The type of the destination address in the access control policy.
+     * @return (String) The type of the destination address in the access control policy.
      * 
      */
     private String destinationType;
@@ -84,37 +84,37 @@ public final class GetControlPoliciesPolicy {
      */
     private String direction;
     /**
-     * @return The DNS resolution result.
+     * @return (String) The DNS resolution result.
      * 
      */
     private String dnsResult;
     /**
-     * @return The timestamp of the DNS resolution result.
+     * @return (String) The timestamp of the DNS resolution result.
      * 
      */
     private String dnsResultTime;
     /**
-     * @return The number of hits for the access control policy.
+     * @return (String) The number of hits for the access control policy.
      * 
      */
     private String hitTimes;
     /**
-     * @return The ID of the Control Policy. It formats as `&lt;acl_uuid&gt;:&lt;direction&gt;`.
+     * @return (String) The ID of the Control Policy. It formats as `&lt;acl_uuid&gt;:&lt;direction&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The priority of the access control policy.
+     * @return (Int) The priority of the access control policy.
      * 
      */
     private Integer order;
     /**
-     * @return The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+     * @return The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
      * 
      */
     private String proto;
     /**
-     * @return Indicates whether the access control policy is enabled.
+     * @return (Bool) Indicates whether the access control policy is enabled.
      * 
      */
     private Boolean release;
@@ -124,17 +124,17 @@ public final class GetControlPoliciesPolicy {
      */
     private String source;
     /**
-     * @return The CIDR blocks in the source address book.
+     * @return (List) The CIDR blocks in the source address book.
      * 
      */
     private List<String> sourceGroupCidrs;
     /**
-     * @return The type of the source address book in the access control policy.
+     * @return (String) The type of the source address book in the access control policy.
      * 
      */
     private String sourceGroupType;
     /**
-     * @return The type of the source address in the access control policy.
+     * @return (String) The type of the source address in the access control policy.
      * 
      */
     private String sourceType;
@@ -155,14 +155,14 @@ public final class GetControlPoliciesPolicy {
         return this.aclUuid;
     }
     /**
-     * @return The application ID in the access control policy.
+     * @return (String) The application ID in the access control policy.
      * 
      */
     public String applicationId() {
         return this.applicationId;
     }
     /**
-     * @return The type of the application that the access control policy supports.
+     * @return (String) The type of the application that the access control policy supports.
      * 
      */
     public String applicationName() {
@@ -176,28 +176,28 @@ public final class GetControlPoliciesPolicy {
         return this.description;
     }
     /**
-     * @return The destination port in the access control policy.
+     * @return (String) The destination port in the access control policy.
      * 
      */
     public String destPort() {
         return this.destPort;
     }
     /**
-     * @return The name of the destination port address book in the access control policy.
+     * @return (String) The name of the destination port address book in the access control policy.
      * 
      */
     public String destPortGroup() {
         return this.destPortGroup;
     }
     /**
-     * @return The ports in the destination port address book.
+     * @return (List) The ports in the destination port address book.
      * 
      */
     public List<String> destPortGroupPorts() {
         return this.destPortGroupPorts;
     }
     /**
-     * @return The type of the destination port in the access control policy.
+     * @return (String) The type of the destination port in the access control policy.
      * 
      */
     public String destPortType() {
@@ -211,21 +211,21 @@ public final class GetControlPoliciesPolicy {
         return this.destination;
     }
     /**
-     * @return The CIDR blocks in the destination address book.
+     * @return (List) The CIDR blocks in the destination address book.
      * 
      */
     public List<String> destinationGroupCidrs() {
         return this.destinationGroupCidrs;
     }
     /**
-     * @return The type of the destination address book in the access control policy.
+     * @return (String) The type of the destination address book in the access control policy.
      * 
      */
     public String destinationGroupType() {
         return this.destinationGroupType;
     }
     /**
-     * @return The type of the destination address in the access control policy.
+     * @return (String) The type of the destination address in the access control policy.
      * 
      */
     public String destinationType() {
@@ -239,49 +239,49 @@ public final class GetControlPoliciesPolicy {
         return this.direction;
     }
     /**
-     * @return The DNS resolution result.
+     * @return (String) The DNS resolution result.
      * 
      */
     public String dnsResult() {
         return this.dnsResult;
     }
     /**
-     * @return The timestamp of the DNS resolution result.
+     * @return (String) The timestamp of the DNS resolution result.
      * 
      */
     public String dnsResultTime() {
         return this.dnsResultTime;
     }
     /**
-     * @return The number of hits for the access control policy.
+     * @return (String) The number of hits for the access control policy.
      * 
      */
     public String hitTimes() {
         return this.hitTimes;
     }
     /**
-     * @return The ID of the Control Policy. It formats as `&lt;acl_uuid&gt;:&lt;direction&gt;`.
+     * @return (String) The ID of the Control Policy. It formats as `&lt;acl_uuid&gt;:&lt;direction&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The priority of the access control policy.
+     * @return (Int) The priority of the access control policy.
      * 
      */
     public Integer order() {
         return this.order;
     }
     /**
-     * @return The type of the protocol in the access control policy. Valid values: If `direction` is  `in`, the valid value is `ANY`. If `direction` is `out`, the valid values are `ANY`, `TCP`, `UDP`, `ICMP`.
+     * @return The type of the protocol in the access control policy. Valid values: `ANY`, `ICMP`, `TCP`, `UDP`.
      * 
      */
     public String proto() {
         return this.proto;
     }
     /**
-     * @return Indicates whether the access control policy is enabled.
+     * @return (Bool) Indicates whether the access control policy is enabled.
      * 
      */
     public Boolean release() {
@@ -295,21 +295,21 @@ public final class GetControlPoliciesPolicy {
         return this.source;
     }
     /**
-     * @return The CIDR blocks in the source address book.
+     * @return (List) The CIDR blocks in the source address book.
      * 
      */
     public List<String> sourceGroupCidrs() {
         return this.sourceGroupCidrs;
     }
     /**
-     * @return The type of the source address book in the access control policy.
+     * @return (String) The type of the source address book in the access control policy.
      * 
      */
     public String sourceGroupType() {
         return this.sourceGroupType;
     }
     /**
-     * @return The type of the source address in the access control policy.
+     * @return (String) The type of the source address in the access control policy.
      * 
      */
     public String sourceType() {

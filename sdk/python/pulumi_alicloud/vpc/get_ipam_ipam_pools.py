@@ -80,7 +80,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Ipam Pool IDs.
+        (List) A list of Ipam Pool IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -88,7 +88,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter(name="ipamPoolId")
     def ipam_pool_id(self) -> Optional[_builtins.str]:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "ipam_pool_id")
 
@@ -96,7 +96,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter(name="ipamPoolName")
     def ipam_pool_name(self) -> Optional[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "ipam_pool_name")
 
@@ -104,7 +104,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter(name="ipamScopeId")
     def ipam_scope_id(self) -> Optional[_builtins.str]:
         """
-        Ipam scope id.
+        (String) Ipam scope id.
         """
         return pulumi.get(self, "ipam_scope_id")
 
@@ -117,7 +117,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Ipam Pools.
+        (List) A list of name of Ipam Pools.
         """
         return pulumi.get(self, "names")
 
@@ -130,7 +130,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter(name="poolRegionId")
     def pool_region_id(self) -> Optional[_builtins.str]:
         """
-        The effective region of the IPAM address pool.
+        (String) The effective region of the IPAM address pool.
         """
         return pulumi.get(self, "pool_region_id")
 
@@ -138,7 +138,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter
     def pools(self) -> Sequence['outputs.GetIpamIpamPoolsPoolResult']:
         """
-        A list of Ipam Pool Entries. Each element contains the following attributes:
+        A list of Ipam Pool Entries.
         """
         return pulumi.get(self, "pools")
 
@@ -146,7 +146,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -154,7 +154,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter(name="sourceIpamPoolId")
     def source_ipam_pool_id(self) -> Optional[_builtins.str]:
         """
-        The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
+        (String) The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
         """
         return pulumi.get(self, "source_ipam_pool_id")
 
@@ -162,7 +162,7 @@ class GetIpamIpamPoolsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the resource.
+        (Map) The tag of the resource.
         """
         return pulumi.get(self, "tags")
 

@@ -62,11 +62,17 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enable auto-renewal for the bandwidth package. Only applicable when `PaymentType` is `PrePaid`. Valid values: `True`, `False`. Default to `False`.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        /// 
-        /// -&gt;**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
         /// </summary>
         [Output("autoRenew")]
         public Output<bool?> AutoRenew { get; private set; } = null!;
+
+        /// <summary>
+        /// The duration of each auto-renewal period, in months. Only applicable when `AutoRenew` is set to `True`. Valid values: `1` to `12`. Default to `1`.
+        /// 
+        /// &gt; **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+        /// </summary>
+        [Output("autoRenewDuration")]
+        public Output<int?> AutoRenewDuration { get; private set; } = null!;
 
         /// <summary>
         /// The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
@@ -75,26 +81,26 @@ namespace Pulumi.AliCloud.Cen
         public Output<int> Bandwidth { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the bandwidth package. Defaults to null.
+        /// The name of the bandwidth package. Defaults to `Null`.
         /// </summary>
         [Output("cenBandwidthPackageName")]
         public Output<string> CenBandwidthPackageName { get; private set; } = null!;
 
         /// <summary>
-        /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead.
+        /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Output("chargeType")]
         [Obsolete(@"Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.")]
         public Output<string> ChargeType { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the bandwidth package. Default to null.
+        /// The description of the bandwidth package. Default to `Null`.
         /// </summary>
         [Output("description")]
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The time of the bandwidth package to expire.
+        /// (String) The time of the bandwidth package to expire.
         /// </summary>
         [Output("expiredTime")]
         public Output<string> ExpiredTime { get; private set; } = null!;
@@ -112,7 +118,7 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> GeographicRegionBId { get; private set; } = null!;
 
         /// <summary>
-        /// Field `GeographicRegionIds` has been deprecated from version 1.97.0. Use `GeographicRegionAId` and `GeographicRegionBId` instead.
+        /// Field `GeographicRegionIds` has been deprecated from version 1.97.0. Use `GeographicRegionAId` and `GeographicRegionBId` instead. This parameter conflicts with `GeographicRegionAId`, `GeographicRegionBId`.
         /// </summary>
         [Output("geographicRegionIds")]
         [Obsolete(@"Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.")]
@@ -126,23 +132,30 @@ namespace Pulumi.AliCloud.Cen
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        /// The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `ChargeType`.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
 
         /// <summary>
         /// The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Output("period")]
         public Output<int?> Period { get; private set; } = null!;
 
         /// <summary>
-        /// The association status of the bandwidth package.
+        /// (String) The association status of the bandwidth package.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
+
+        /// <summary>
+        /// The tags of the resource.
+        /// </summary>
+        [Output("tags")]
+        public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
 
         /// <summary>
@@ -194,11 +207,17 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enable auto-renewal for the bandwidth package. Only applicable when `PaymentType` is `PrePaid`. Valid values: `True`, `False`. Default to `False`.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        /// 
-        /// -&gt;**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
+
+        /// <summary>
+        /// The duration of each auto-renewal period, in months. Only applicable when `AutoRenew` is set to `True`. Valid values: `1` to `12`. Default to `1`.
+        /// 
+        /// &gt; **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+        /// </summary>
+        [Input("autoRenewDuration")]
+        public Input<int>? AutoRenewDuration { get; set; }
 
         /// <summary>
         /// The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
@@ -207,20 +226,20 @@ namespace Pulumi.AliCloud.Cen
         public Input<int> Bandwidth { get; set; } = null!;
 
         /// <summary>
-        /// The name of the bandwidth package. Defaults to null.
+        /// The name of the bandwidth package. Defaults to `Null`.
         /// </summary>
         [Input("cenBandwidthPackageName")]
         public Input<string>? CenBandwidthPackageName { get; set; }
 
         /// <summary>
-        /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead.
+        /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("chargeType")]
         [Obsolete(@"Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
-        /// The description of the bandwidth package. Default to null.
+        /// The description of the bandwidth package. Default to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
@@ -241,7 +260,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _geographicRegionIds;
 
         /// <summary>
-        /// Field `GeographicRegionIds` has been deprecated from version 1.97.0. Use `GeographicRegionAId` and `GeographicRegionBId` instead.
+        /// Field `GeographicRegionIds` has been deprecated from version 1.97.0. Use `GeographicRegionAId` and `GeographicRegionBId` instead. This parameter conflicts with `GeographicRegionAId`, `GeographicRegionBId`.
         /// </summary>
         [Obsolete(@"Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.")]
         public InputList<string> GeographicRegionIds
@@ -258,17 +277,30 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        /// The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `ChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
         /// The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
+
+        [Input("tags")]
+        private InputMap<string>? _tags;
+
+        /// <summary>
+        /// The tags of the resource.
+        /// </summary>
+        public InputMap<string> Tags
+        {
+            get => _tags ?? (_tags = new InputMap<string>());
+            set => _tags = value;
+        }
 
         public BandwidthPackageArgs()
         {
@@ -282,11 +314,17 @@ namespace Pulumi.AliCloud.Cen
         /// Whether to enable auto-renewal for the bandwidth package. Only applicable when `PaymentType` is `PrePaid`. Valid values: `True`, `False`. Default to `False`.
         /// 
         /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        /// 
-        /// -&gt;**NOTE:** PrePaid mode will deduct fees from the account directly and the bandwidth package can't be deleted before expired time.
         /// </summary>
         [Input("autoRenew")]
         public Input<bool>? AutoRenew { get; set; }
+
+        /// <summary>
+        /// The duration of each auto-renewal period, in months. Only applicable when `AutoRenew` is set to `True`. Valid values: `1` to `12`. Default to `1`.
+        /// 
+        /// &gt; **NOTE:** The parameter only takes effect during resource creation and is not refreshed from the API. Explicitly modifying it forces the bandwidth package to be recreated, while importing an existing package whose state does not hold the attribute does not trigger a replacement.
+        /// </summary>
+        [Input("autoRenewDuration")]
+        public Input<int>? AutoRenewDuration { get; set; }
 
         /// <summary>
         /// The bandwidth in Mbps of the bandwidth package. Cannot be less than 2Mbps.
@@ -295,26 +333,26 @@ namespace Pulumi.AliCloud.Cen
         public Input<int>? Bandwidth { get; set; }
 
         /// <summary>
-        /// The name of the bandwidth package. Defaults to null.
+        /// The name of the bandwidth package. Defaults to `Null`.
         /// </summary>
         [Input("cenBandwidthPackageName")]
         public Input<string>? CenBandwidthPackageName { get; set; }
 
         /// <summary>
-        /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead.
+        /// Field `ChargeType` has been deprecated from version 1.97.0. Use `PaymentType` and instead. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `PaymentType`.
         /// </summary>
         [Input("chargeType")]
         [Obsolete(@"Field 'charge_type' has been deprecated from version 1.98.0. Use 'payment_type' and instead.")]
         public Input<string>? ChargeType { get; set; }
 
         /// <summary>
-        /// The description of the bandwidth package. Default to null.
+        /// The description of the bandwidth package. Default to `Null`.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The time of the bandwidth package to expire.
+        /// (String) The time of the bandwidth package to expire.
         /// </summary>
         [Input("expiredTime")]
         public Input<string>? ExpiredTime { get; set; }
@@ -335,7 +373,7 @@ namespace Pulumi.AliCloud.Cen
         private InputList<string>? _geographicRegionIds;
 
         /// <summary>
-        /// Field `GeographicRegionIds` has been deprecated from version 1.97.0. Use `GeographicRegionAId` and `GeographicRegionBId` instead.
+        /// Field `GeographicRegionIds` has been deprecated from version 1.97.0. Use `GeographicRegionAId` and `GeographicRegionBId` instead. This parameter conflicts with `GeographicRegionAId`, `GeographicRegionBId`.
         /// </summary>
         [Obsolete(@"Field 'geographic_region_ids' has been deprecated from version 1.98.0. Use 'geographic_region_a_id' and 'geographic_region_b_id' instead.")]
         public InputList<string> GeographicRegionIds
@@ -352,23 +390,36 @@ namespace Pulumi.AliCloud.Cen
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time.
+        /// The billing method. Valid value: `PostPaid` | `PrePaid`. Default to `PrePaid`. If set to PrePaid, the bandwidth package can't be deleted before expired time. Valid values: `PostPaid`, `PrePaid`. This parameter conflicts with `ChargeType`.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
 
         /// <summary>
         /// The purchase period in month. Valid value: `1`, `2`, `3`, `6`, `12`.
+        /// 
         /// &gt; **NOTE:** The attribute `Period` is only used to create Subscription instance or modify the PayAsYouGo instance to Subscription. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
         /// </summary>
         [Input("period")]
         public Input<int>? Period { get; set; }
 
         /// <summary>
-        /// The association status of the bandwidth package.
+        /// (String) The association status of the bandwidth package.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
+
+        [Input("tags")]
+        private InputMap<string>? _tags;
+
+        /// <summary>
+        /// The tags of the resource.
+        /// </summary>
+        public InputMap<string> Tags
+        {
+            get => _tags ?? (_tags = new InputMap<string>());
+            set => _tags = value;
+        }
 
         public BandwidthPackageState()
         {

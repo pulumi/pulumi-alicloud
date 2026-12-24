@@ -62,14 +62,14 @@ public final class ReceiversState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource. `0` means uploading, `1` means upload completed.
+     * (Int) The status of the resource. `0` means uploading, `1` means upload completed.
      * 
      */
     @Import(name="status")
     private @Nullable Output<Integer> status;
 
     /**
-     * @return The status of the resource. `0` means uploading, `1` means upload completed.
+     * @return (Int) The status of the resource. `0` means uploading, `1` means upload completed.
      * 
      */
     public Optional<Output<Integer>> status() {
@@ -167,7 +167,7 @@ public final class ReceiversState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. `0` means uploading, `1` means upload completed.
+         * @param status (Int) The status of the resource. `0` means uploading, `1` means upload completed.
          * 
          * @return builder
          * 
@@ -178,7 +178,7 @@ public final class ReceiversState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource. `0` means uploading, `1` means upload completed.
+         * @param status (Int) The status of the resource. `0` means uploading, `1` means upload completed.
          * 
          * @return builder
          * 

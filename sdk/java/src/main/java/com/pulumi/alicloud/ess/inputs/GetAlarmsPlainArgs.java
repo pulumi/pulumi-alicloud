@@ -31,14 +31,14 @@ public final class GetAlarmsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     @Import(name="metricType")
     private @Nullable String metricType;
 
     /**
-     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+     * @return The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
      * 
      */
     public Optional<String> metricType() {
@@ -140,7 +140,7 @@ public final class GetAlarmsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param metricType The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to system.
+         * @param metricType The type for the alarm&#39;s associated metric. Supported value: system, custom. &#34;system&#34; means the metric data is collected by Aliyun Cloud Monitor Service(CMS), &#34;custom&#34; means the metric data is upload to CMS by users. Defaults to `system`. Valid values: `system`, `custom`.
          * 
          * @return builder
          * 

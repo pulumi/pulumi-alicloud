@@ -83,11 +83,11 @@ export class Certificate extends pulumi.CustomResource {
     }
 
     /**
-     * The encryption algorithm of the certificate.
+     * (String) The encryption algorithm of the certificate.
      */
     declare public /*out*/ readonly algorithm: pulumi.Output<string>;
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      */
     declare public /*out*/ readonly certIdentifier: pulumi.Output<string>;
     /**
@@ -95,63 +95,63 @@ export class Certificate extends pulumi.CustomResource {
      */
     declare public readonly certificateId: pulumi.Output<number>;
     /**
-     * The name of the certificate.
+     * (String) The name of the certificate.
      */
     declare public /*out*/ readonly certificateName: pulumi.Output<string>;
     /**
-     * The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+     * (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
      */
     declare public /*out*/ readonly certificateSource: pulumi.Output<string>;
     /**
-     * The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+     * (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
      */
     declare public /*out*/ readonly certificateStatus: pulumi.Output<string>;
     /**
-     * The common name of the certificate.
+     * (String) The common name of the certificate.
      */
     declare public /*out*/ readonly commonName: pulumi.Output<string>;
     /**
-     * All domain names covered by the certificate, separated by commas.
+     * (String) All domain names covered by the certificate, separated by commas.
      */
     declare public /*out*/ readonly domain: pulumi.Output<string>;
     /**
-     * Indicates whether the private key of the certificate is held on the server side.
+     * (Bool) Indicates whether the private key of the certificate is held on the server side.
      */
     declare public /*out*/ readonly existPrivateKey: pulumi.Output<boolean>;
     /**
-     * The public key fingerprint of the certificate.
+     * (String) The public key fingerprint of the certificate.
      */
     declare public /*out*/ readonly fingerPrint: pulumi.Output<string>;
     /**
-     * The ID of the certificate instance that issued this certificate.
+     * (String) The ID of the certificate instance that issued this certificate.
      */
     declare public /*out*/ readonly instanceId: pulumi.Output<string>;
     /**
-     * The certificate authority that issued the certificate.
+     * (String) The certificate authority that issued the certificate.
      */
     declare public /*out*/ readonly issuer: pulumi.Output<string>;
     /**
-     * The key length of the certificate algorithm.
+     * (Int) The key length of the certificate algorithm.
      */
     declare public /*out*/ readonly keySize: pulumi.Output<number>;
     /**
-     * The end of the certificate validity period.
+     * (Int) The end of the certificate validity period.
      */
     declare public /*out*/ readonly notAfter: pulumi.Output<number>;
     /**
-     * The start of the certificate validity period.
+     * (Int) The start of the certificate validity period.
      */
     declare public /*out*/ readonly notBefore: pulumi.Output<number>;
     /**
-     * The serial number of the certificate.
+     * (String) The serial number of the certificate.
      */
     declare public /*out*/ readonly serial: pulumi.Output<string>;
     /**
-     * The subject alternative names of the certificate.
+     * (List) The subject alternative names of the certificate.
      */
     declare public /*out*/ readonly subjectAlternativeNames: pulumi.Output<string[]>;
     /**
-     * The Alibaba Cloud services the certificate is currently deployed to.
+     * (List) The Alibaba Cloud services the certificate is currently deployed to.
      */
     declare public /*out*/ readonly usingProductLists: pulumi.Output<string[]>;
 
@@ -220,11 +220,11 @@ export class Certificate extends pulumi.CustomResource {
  */
 export interface CertificateState {
     /**
-     * The encryption algorithm of the certificate.
+     * (String) The encryption algorithm of the certificate.
      */
     algorithm?: pulumi.Input<string | undefined>;
     /**
-     * The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
+     * (String) The global certificate identifier, formatted as the certificate ID plus `-` plus the site region ID. Alibaba Cloud services such as ALB, CDN and WAF reference a certificate by this value.
      */
     certIdentifier?: pulumi.Input<string | undefined>;
     /**
@@ -232,63 +232,63 @@ export interface CertificateState {
      */
     certificateId?: pulumi.Input<number | undefined>;
     /**
-     * The name of the certificate.
+     * (String) The name of the certificate.
      */
     certificateName?: pulumi.Input<string | undefined>;
     /**
-     * The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
+     * (String) The source of the certificate. Valid values: `BUY`, `UPLOAD` and `TEST`.
      */
     certificateSource?: pulumi.Input<string | undefined>;
     /**
-     * The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
+     * (String) The status of the certificate. Valid values: `issued`, `revoked`, `willExpire` and `expired`.
      */
     certificateStatus?: pulumi.Input<string | undefined>;
     /**
-     * The common name of the certificate.
+     * (String) The common name of the certificate.
      */
     commonName?: pulumi.Input<string | undefined>;
     /**
-     * All domain names covered by the certificate, separated by commas.
+     * (String) All domain names covered by the certificate, separated by commas.
      */
     domain?: pulumi.Input<string | undefined>;
     /**
-     * Indicates whether the private key of the certificate is held on the server side.
+     * (Bool) Indicates whether the private key of the certificate is held on the server side.
      */
     existPrivateKey?: pulumi.Input<boolean | undefined>;
     /**
-     * The public key fingerprint of the certificate.
+     * (String) The public key fingerprint of the certificate.
      */
     fingerPrint?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the certificate instance that issued this certificate.
+     * (String) The ID of the certificate instance that issued this certificate.
      */
     instanceId?: pulumi.Input<string | undefined>;
     /**
-     * The certificate authority that issued the certificate.
+     * (String) The certificate authority that issued the certificate.
      */
     issuer?: pulumi.Input<string | undefined>;
     /**
-     * The key length of the certificate algorithm.
+     * (Int) The key length of the certificate algorithm.
      */
     keySize?: pulumi.Input<number | undefined>;
     /**
-     * The end of the certificate validity period.
+     * (Int) The end of the certificate validity period.
      */
     notAfter?: pulumi.Input<number | undefined>;
     /**
-     * The start of the certificate validity period.
+     * (Int) The start of the certificate validity period.
      */
     notBefore?: pulumi.Input<number | undefined>;
     /**
-     * The serial number of the certificate.
+     * (String) The serial number of the certificate.
      */
     serial?: pulumi.Input<string | undefined>;
     /**
-     * The subject alternative names of the certificate.
+     * (List) The subject alternative names of the certificate.
      */
     subjectAlternativeNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The Alibaba Cloud services the certificate is currently deployed to.
+     * (List) The Alibaba Cloud services the certificate is currently deployed to.
      */
     usingProductLists?: pulumi.Input<pulumi.Input<string>[] | undefined>;
 }

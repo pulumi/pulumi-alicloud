@@ -109,7 +109,7 @@ export class TransitRouterMulticastDomainAssociation extends pulumi.CustomResour
     }
 
     /**
-     * The status of the Transit Router Multicast Domain Association.
+     * (String) The status of the Transit Router Multicast Domain Association.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -168,7 +168,7 @@ export class TransitRouterMulticastDomainAssociation extends pulumi.CustomResour
  */
 export interface TransitRouterMulticastDomainAssociationState {
     /**
-     * The status of the Transit Router Multicast Domain Association.
+     * (String) The status of the Transit Router Multicast Domain Association.
      */
     status?: pulumi.Input<string | undefined>;
     /**

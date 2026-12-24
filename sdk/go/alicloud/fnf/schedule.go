@@ -35,11 +35,12 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			example, err := fnf.NewFlow(ctx, "example", &fnf.FlowArgs{
-//				Definition: pulumi.String(`  version: v1beta1
-//	  type: flow
-//	  steps:
-//	    - type: pass
-//	      name: helloworld
+//				Definition: pulumi.String(`version: v1beta1
+//
+// type: flow
+// steps:
+//   - type: pass
+//     name: helloworld
 //
 // `),
 //
@@ -83,15 +84,15 @@ type Schedule struct {
 	CronExpression pulumi.StringOutput `pulumi:"cronExpression"`
 	// The description of the time-based schedule to be created.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
 	Enable pulumi.BoolPtrOutput `pulumi:"enable"`
 	// The name of the flow bound to the time-based schedule you want to create.
 	FlowName pulumi.StringOutput `pulumi:"flowName"`
-	// The time when the time-based schedule was last updated.
+	// (String) The time when the time-based schedule was last updated.
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
 	// The trigger message of the time-based schedule to be created. It must be in JSON object format.
 	Payload pulumi.StringPtrOutput `pulumi:"payload"`
-	// The ID of the time-based schedule.
+	// (String) The ID of the time-based schedule.
 	ScheduleId pulumi.StringOutput `pulumi:"scheduleId"`
 	// The name of the time-based schedule to be created.
 	ScheduleName pulumi.StringOutput `pulumi:"scheduleName"`
@@ -140,15 +141,15 @@ type scheduleState struct {
 	CronExpression *string `pulumi:"cronExpression"`
 	// The description of the time-based schedule to be created.
 	Description *string `pulumi:"description"`
-	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
 	Enable *bool `pulumi:"enable"`
 	// The name of the flow bound to the time-based schedule you want to create.
 	FlowName *string `pulumi:"flowName"`
-	// The time when the time-based schedule was last updated.
+	// (String) The time when the time-based schedule was last updated.
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// The trigger message of the time-based schedule to be created. It must be in JSON object format.
 	Payload *string `pulumi:"payload"`
-	// The ID of the time-based schedule.
+	// (String) The ID of the time-based schedule.
 	ScheduleId *string `pulumi:"scheduleId"`
 	// The name of the time-based schedule to be created.
 	ScheduleName *string `pulumi:"scheduleName"`
@@ -159,15 +160,15 @@ type ScheduleState struct {
 	CronExpression pulumi.StringPtrInput
 	// The description of the time-based schedule to be created.
 	Description pulumi.StringPtrInput
-	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
 	Enable pulumi.BoolPtrInput
 	// The name of the flow bound to the time-based schedule you want to create.
 	FlowName pulumi.StringPtrInput
-	// The time when the time-based schedule was last updated.
+	// (String) The time when the time-based schedule was last updated.
 	LastModifiedTime pulumi.StringPtrInput
 	// The trigger message of the time-based schedule to be created. It must be in JSON object format.
 	Payload pulumi.StringPtrInput
-	// The ID of the time-based schedule.
+	// (String) The ID of the time-based schedule.
 	ScheduleId pulumi.StringPtrInput
 	// The name of the time-based schedule to be created.
 	ScheduleName pulumi.StringPtrInput
@@ -188,7 +189,7 @@ type scheduleArgs struct {
 	CronExpression string `pulumi:"cronExpression"`
 	// The description of the time-based schedule to be created.
 	Description *string `pulumi:"description"`
-	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
 	Enable *bool `pulumi:"enable"`
 	// The name of the flow bound to the time-based schedule you want to create.
 	FlowName string `pulumi:"flowName"`
@@ -204,7 +205,7 @@ type ScheduleArgs struct {
 	CronExpression pulumi.StringInput
 	// The description of the time-based schedule to be created.
 	Description pulumi.StringPtrInput
-	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+	// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
 	Enable pulumi.BoolPtrInput
 	// The name of the flow bound to the time-based schedule you want to create.
 	FlowName pulumi.StringInput
@@ -311,7 +312,7 @@ func (o ScheduleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`.
+// Specifies whether to enable the time-based schedule you want to create. Valid values: `false`, `true`. Default Value: `true`.
 func (o ScheduleOutput) Enable() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.BoolPtrOutput { return v.Enable }).(pulumi.BoolPtrOutput)
 }
@@ -321,7 +322,7 @@ func (o ScheduleOutput) FlowName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.FlowName }).(pulumi.StringOutput)
 }
 
-// The time when the time-based schedule was last updated.
+// (String) The time when the time-based schedule was last updated.
 func (o ScheduleOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
@@ -331,7 +332,7 @@ func (o ScheduleOutput) Payload() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringPtrOutput { return v.Payload }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the time-based schedule.
+// (String) The ID of the time-based schedule.
 func (o ScheduleOutput) ScheduleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Schedule) pulumi.StringOutput { return v.ScheduleId }).(pulumi.StringOutput)
 }

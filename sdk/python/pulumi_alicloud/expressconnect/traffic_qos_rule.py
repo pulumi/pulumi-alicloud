@@ -39,8 +39,8 @@ class TrafficQosRuleArgs:
         :param pulumi.Input[_builtins.int] priority: QoS rule priority. Value range: `1` to `9000`. The larger the number, the higher the priority. The priority of a QoS rule cannot be repeated in the same QoS policy.
         :param pulumi.Input[_builtins.str] protocol: QoS rule protocol type, value:
                - `ALL`
-               - **ICMP(IPv4)**
-               - **ICMPv6(IPv6)* *
+               - `ICMP(IPv4)`
+               - `ICMPv6(IPv6)`
                - `TCP`
                - `UDP`
                - `GRE`
@@ -48,20 +48,20 @@ class TrafficQosRuleArgs:
                - `Telnet`
                - `HTTP`
                - `HTTPS`
-               - **MS SQL**
+               - `MS SQL`
                - `Oracle`
                - `MySql`
                - `RDP`
-               - `PostgreSQL`
                - `Redis`
+               - `Postgre SQL`
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
         :param pulumi.Input[_builtins.str] queue_id: The QoS queue ID.
         :param pulumi.Input[_builtins.str] dst_cidr: The traffic of the QoS rule matches the Destination IPv4 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] dst_ipv6_cidr: The QoS rule traffic matches the Destination IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] dst_port_range: QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
                - `ALL`:-1/-1, not editable.
                - **ICMP(IPv4)**:-1/-1, non-editable.
@@ -82,15 +82,15 @@ class TrafficQosRuleArgs:
         :param pulumi.Input[_builtins.int] match_dscp: The DSCP value of the traffic matched by the QoS rule. Value range: `0` to `63`. If not, the value is - 1.
         :param pulumi.Input[_builtins.int] remarking_dscp: Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
         :param pulumi.Input[_builtins.str] rule_description: The description of the QoS rule.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] rule_name: The name of the QoS rule.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] src_cidr: The QoS rule traffic matches the source IPv4 CIDR block.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] src_ipv6_cidr: The QoS rule traffic matches the source IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] src_port_range: The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
         """
         pulumi.set(__self__, "priority", priority)
@@ -136,8 +136,8 @@ class TrafficQosRuleArgs:
         """
         QoS rule protocol type, value:
         - `ALL`
-        - **ICMP(IPv4)**
-        - **ICMPv6(IPv6)* *
+        - `ICMP(IPv4)`
+        - `ICMPv6(IPv6)`
         - `TCP`
         - `UDP`
         - `GRE`
@@ -145,12 +145,12 @@ class TrafficQosRuleArgs:
         - `Telnet`
         - `HTTP`
         - `HTTPS`
-        - **MS SQL**
+        - `MS SQL`
         - `Oracle`
         - `MySql`
         - `RDP`
-        - `PostgreSQL`
         - `Redis`
+        - `Postgre SQL`
         """
         return pulumi.get(self, "protocol")
 
@@ -188,7 +188,7 @@ class TrafficQosRuleArgs:
         """
         The traffic of the QoS rule matches the Destination IPv4 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         """
         return pulumi.get(self, "dst_cidr")
 
@@ -202,7 +202,7 @@ class TrafficQosRuleArgs:
         """
         The QoS rule traffic matches the Destination IPv6 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         """
         return pulumi.get(self, "dst_ipv6_cidr")
 
@@ -267,7 +267,7 @@ class TrafficQosRuleArgs:
     def rule_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the QoS rule.
-        The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 256 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "rule_description")
 
@@ -280,7 +280,7 @@ class TrafficQosRuleArgs:
     def rule_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the QoS rule.
-        The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 128 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "rule_name")
 
@@ -294,7 +294,7 @@ class TrafficQosRuleArgs:
         """
         The QoS rule traffic matches the source IPv4 CIDR block.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         """
         return pulumi.get(self, "src_cidr")
 
@@ -308,7 +308,7 @@ class TrafficQosRuleArgs:
         """
         The QoS rule traffic matches the source IPv6 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         """
         return pulumi.get(self, "src_ipv6_cidr")
 
@@ -353,10 +353,10 @@ class _TrafficQosRuleState:
 
         :param pulumi.Input[_builtins.str] dst_cidr: The traffic of the QoS rule matches the Destination IPv4 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] dst_ipv6_cidr: The QoS rule traffic matches the Destination IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] dst_port_range: QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
                - `ALL`:-1/-1, not editable.
                - **ICMP(IPv4)**:-1/-1, non-editable.
@@ -378,8 +378,8 @@ class _TrafficQosRuleState:
         :param pulumi.Input[_builtins.int] priority: QoS rule priority. Value range: `1` to `9000`. The larger the number, the higher the priority. The priority of a QoS rule cannot be repeated in the same QoS policy.
         :param pulumi.Input[_builtins.str] protocol: QoS rule protocol type, value:
                - `ALL`
-               - **ICMP(IPv4)**
-               - **ICMPv6(IPv6)* *
+               - `ICMP(IPv4)`
+               - `ICMPv6(IPv6)`
                - `TCP`
                - `UDP`
                - `GRE`
@@ -387,28 +387,28 @@ class _TrafficQosRuleState:
                - `Telnet`
                - `HTTP`
                - `HTTPS`
-               - **MS SQL**
+               - `MS SQL`
                - `Oracle`
                - `MySql`
                - `RDP`
-               - `PostgreSQL`
                - `Redis`
+               - `Postgre SQL`
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
         :param pulumi.Input[_builtins.str] queue_id: The QoS queue ID.
         :param pulumi.Input[_builtins.int] remarking_dscp: Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
         :param pulumi.Input[_builtins.str] rule_description: The description of the QoS rule.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
-        :param pulumi.Input[_builtins.str] rule_id: The ID of the QoS rule.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
+        :param pulumi.Input[_builtins.str] rule_id: (String) The ID of the QoS rule.
         :param pulumi.Input[_builtins.str] rule_name: The name of the QoS rule.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] src_cidr: The QoS rule traffic matches the source IPv4 CIDR block.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] src_ipv6_cidr: The QoS rule traffic matches the source IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] src_port_range: The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
-        :param pulumi.Input[_builtins.str] status: The status of the QoS rule. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the QoS rule. Value:
         """
         if dst_cidr is not None:
             pulumi.set(__self__, "dst_cidr", dst_cidr)
@@ -449,7 +449,7 @@ class _TrafficQosRuleState:
         """
         The traffic of the QoS rule matches the Destination IPv4 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         """
         return pulumi.get(self, "dst_cidr")
 
@@ -463,7 +463,7 @@ class _TrafficQosRuleState:
         """
         The QoS rule traffic matches the Destination IPv6 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         """
         return pulumi.get(self, "dst_ipv6_cidr")
 
@@ -529,8 +529,8 @@ class _TrafficQosRuleState:
         """
         QoS rule protocol type, value:
         - `ALL`
-        - **ICMP(IPv4)**
-        - **ICMPv6(IPv6)* *
+        - `ICMP(IPv4)`
+        - `ICMPv6(IPv6)`
         - `TCP`
         - `UDP`
         - `GRE`
@@ -538,12 +538,12 @@ class _TrafficQosRuleState:
         - `Telnet`
         - `HTTP`
         - `HTTPS`
-        - **MS SQL**
+        - `MS SQL`
         - `Oracle`
         - `MySql`
         - `RDP`
-        - `PostgreSQL`
         - `Redis`
+        - `Postgre SQL`
         """
         return pulumi.get(self, "protocol")
 
@@ -592,7 +592,7 @@ class _TrafficQosRuleState:
     def rule_description(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The description of the QoS rule.
-        The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 256 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "rule_description")
 
@@ -604,7 +604,7 @@ class _TrafficQosRuleState:
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the QoS rule.
+        (String) The ID of the QoS rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -617,7 +617,7 @@ class _TrafficQosRuleState:
     def rule_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
         The name of the QoS rule.
-        The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 128 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "rule_name")
 
@@ -631,7 +631,7 @@ class _TrafficQosRuleState:
         """
         The QoS rule traffic matches the source IPv4 CIDR block.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         """
         return pulumi.get(self, "src_cidr")
 
@@ -645,7 +645,7 @@ class _TrafficQosRuleState:
         """
         The QoS rule traffic matches the source IPv6 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         """
         return pulumi.get(self, "src_ipv6_cidr")
 
@@ -669,7 +669,7 @@ class _TrafficQosRuleState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the QoS rule. Value:
+        (String) The status of the QoS rule. Value:
         """
         return pulumi.get(self, "status")
 
@@ -764,10 +764,10 @@ class TrafficQosRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dst_cidr: The traffic of the QoS rule matches the Destination IPv4 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] dst_ipv6_cidr: The QoS rule traffic matches the Destination IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] dst_port_range: QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
                - `ALL`:-1/-1, not editable.
                - **ICMP(IPv4)**:-1/-1, non-editable.
@@ -789,8 +789,8 @@ class TrafficQosRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] priority: QoS rule priority. Value range: `1` to `9000`. The larger the number, the higher the priority. The priority of a QoS rule cannot be repeated in the same QoS policy.
         :param pulumi.Input[_builtins.str] protocol: QoS rule protocol type, value:
                - `ALL`
-               - **ICMP(IPv4)**
-               - **ICMPv6(IPv6)* *
+               - `ICMP(IPv4)`
+               - `ICMPv6(IPv6)`
                - `TCP`
                - `UDP`
                - `GRE`
@@ -798,25 +798,25 @@ class TrafficQosRule(pulumi.CustomResource):
                - `Telnet`
                - `HTTP`
                - `HTTPS`
-               - **MS SQL**
+               - `MS SQL`
                - `Oracle`
                - `MySql`
                - `RDP`
-               - `PostgreSQL`
                - `Redis`
+               - `Postgre SQL`
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
         :param pulumi.Input[_builtins.str] queue_id: The QoS queue ID.
         :param pulumi.Input[_builtins.int] remarking_dscp: Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
         :param pulumi.Input[_builtins.str] rule_description: The description of the QoS rule.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] rule_name: The name of the QoS rule.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] src_cidr: The QoS rule traffic matches the source IPv4 CIDR block.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] src_ipv6_cidr: The QoS rule traffic matches the source IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] src_port_range: The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
         """
         ...
@@ -983,10 +983,10 @@ class TrafficQosRule(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] dst_cidr: The traffic of the QoS rule matches the Destination IPv4 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] dst_ipv6_cidr: The QoS rule traffic matches the Destination IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] dst_port_range: QoS rule traffic matches the destination port number range. Value range: `0` to `65535`. If not, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same. The corresponding destination port number range is fixed for different protocol types. The values are as follows:
                - `ALL`:-1/-1, not editable.
                - **ICMP(IPv4)**:-1/-1, non-editable.
@@ -1008,8 +1008,8 @@ class TrafficQosRule(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] priority: QoS rule priority. Value range: `1` to `9000`. The larger the number, the higher the priority. The priority of a QoS rule cannot be repeated in the same QoS policy.
         :param pulumi.Input[_builtins.str] protocol: QoS rule protocol type, value:
                - `ALL`
-               - **ICMP(IPv4)**
-               - **ICMPv6(IPv6)* *
+               - `ICMP(IPv4)`
+               - `ICMPv6(IPv6)`
                - `TCP`
                - `UDP`
                - `GRE`
@@ -1017,28 +1017,28 @@ class TrafficQosRule(pulumi.CustomResource):
                - `Telnet`
                - `HTTP`
                - `HTTPS`
-               - **MS SQL**
+               - `MS SQL`
                - `Oracle`
                - `MySql`
                - `RDP`
-               - `PostgreSQL`
                - `Redis`
+               - `Postgre SQL`
         :param pulumi.Input[_builtins.str] qos_id: The QoS policy ID.
         :param pulumi.Input[_builtins.str] queue_id: The QoS queue ID.
         :param pulumi.Input[_builtins.int] remarking_dscp: Modify The DSCP value in the flow. Value range: `0` to `63`. If the value is not modified, the value is - 1.
         :param pulumi.Input[_builtins.str] rule_description: The description of the QoS rule.
-               The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
-        :param pulumi.Input[_builtins.str] rule_id: The ID of the QoS rule.
+               The length is 0 to 256 characters and cannot start with `http://` or `https`.
+        :param pulumi.Input[_builtins.str] rule_id: (String) The ID of the QoS rule.
         :param pulumi.Input[_builtins.str] rule_name: The name of the QoS rule.
-               The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+               The length is 0 to 128 characters and cannot start with `http://` or `https`.
         :param pulumi.Input[_builtins.str] src_cidr: The QoS rule traffic matches the source IPv4 CIDR block.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         :param pulumi.Input[_builtins.str] src_ipv6_cidr: The QoS rule traffic matches the source IPv6 network segment.
                
-               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+               > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         :param pulumi.Input[_builtins.str] src_port_range: The source port number of the QoS rule traffic matching. The value range is `0` to `65535`. If the traffic does not match, the value is - 1. Currently, only a single port number is supported, and the start and end of the port number must be the same.
-        :param pulumi.Input[_builtins.str] status: The status of the QoS rule. Value:
+        :param pulumi.Input[_builtins.str] status: (String) The status of the QoS rule. Value:
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -1106,7 +1106,7 @@ class TrafficQosRule(pulumi.CustomResource):
         """
         The traffic of the QoS rule matches the Destination IPv4 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         """
         return pulumi.get(self, "dst_cidr")
 
@@ -1116,7 +1116,7 @@ class TrafficQosRule(pulumi.CustomResource):
         """
         The QoS rule traffic matches the Destination IPv6 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         """
         return pulumi.get(self, "dst_ipv6_cidr")
 
@@ -1166,8 +1166,8 @@ class TrafficQosRule(pulumi.CustomResource):
         """
         QoS rule protocol type, value:
         - `ALL`
-        - **ICMP(IPv4)**
-        - **ICMPv6(IPv6)* *
+        - `ICMP(IPv4)`
+        - `ICMPv6(IPv6)`
         - `TCP`
         - `UDP`
         - `GRE`
@@ -1175,12 +1175,12 @@ class TrafficQosRule(pulumi.CustomResource):
         - `Telnet`
         - `HTTP`
         - `HTTPS`
-        - **MS SQL**
+        - `MS SQL`
         - `Oracle`
         - `MySql`
         - `RDP`
-        - `PostgreSQL`
         - `Redis`
+        - `Postgre SQL`
         """
         return pulumi.get(self, "protocol")
 
@@ -1213,7 +1213,7 @@ class TrafficQosRule(pulumi.CustomResource):
     def rule_description(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The description of the QoS rule.
-        The length is 0 to 256 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 256 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "rule_description")
 
@@ -1221,7 +1221,7 @@ class TrafficQosRule(pulumi.CustomResource):
     @pulumi.getter(name="ruleId")
     def rule_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the QoS rule.
+        (String) The ID of the QoS rule.
         """
         return pulumi.get(self, "rule_id")
 
@@ -1230,7 +1230,7 @@ class TrafficQosRule(pulumi.CustomResource):
     def rule_name(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
         The name of the QoS rule.
-        The length is 0 to 128 characters and cannot start with 'http:// 'or 'https.
+        The length is 0 to 128 characters and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "rule_name")
 
@@ -1240,7 +1240,7 @@ class TrafficQosRule(pulumi.CustomResource):
         """
         The QoS rule traffic matches the source IPv4 CIDR block.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcIPv6Cidr` or **DstIPv6Cidr**.
         """
         return pulumi.get(self, "src_cidr")
 
@@ -1250,7 +1250,7 @@ class TrafficQosRule(pulumi.CustomResource):
         """
         The QoS rule traffic matches the source IPv6 network segment.
 
-        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr * *.
+        > **NOTE:**  If this parameter is not supported, enter `SrcCidr` or **DstCidr**.
         """
         return pulumi.get(self, "src_ipv6_cidr")
 
@@ -1266,7 +1266,7 @@ class TrafficQosRule(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the QoS rule. Value:
+        (String) The status of the QoS rule. Value:
         """
         return pulumi.get(self, "status")
 

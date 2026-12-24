@@ -23,13 +23,13 @@ public final class GetSaslUsersResult {
     private String instanceId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of Sasl User names.
+     * @return (List) A list of Sasl User names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return A list of Sasl Users. Each element contains the following attributes:
+     * @return A list of Sasl Users.
      * 
      */
     private List<GetSaslUsersUser> users;
@@ -52,7 +52,7 @@ public final class GetSaslUsersResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of Sasl User names.
+     * @return (List) A list of Sasl User names.
      * 
      */
     public List<String> names() {
@@ -62,7 +62,7 @@ public final class GetSaslUsersResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return A list of Sasl Users. Each element contains the following attributes:
+     * @return A list of Sasl Users.
      * 
      */
     public List<GetSaslUsersUser> users() {

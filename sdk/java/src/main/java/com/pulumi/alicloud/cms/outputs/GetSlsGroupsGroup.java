@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetSlsGroupsGroup {
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     private String createTime;
     /**
-     * @return The ID of the Sls Group. Its value is same as Queue Name.
+     * @return (String) The ID of the Sls Group. Its value is same as Queue Name.
      * 
      */
     private String id;
@@ -28,26 +28,26 @@ public final class GetSlsGroupsGroup {
      */
     private List<GetSlsGroupsGroupSlsGroupConfig> slsGroupConfigs;
     /**
-     * @return The Description of the Sls Group.
+     * @return (String) The Description of the Sls Group.
      * 
      */
     private String slsGroupDescription;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private String slsGroupName;
 
     private GetSlsGroupsGroup() {}
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The ID of the Sls Group. Its value is same as Queue Name.
+     * @return (String) The ID of the Sls Group. Its value is same as Queue Name.
      * 
      */
     public String id() {
@@ -61,14 +61,14 @@ public final class GetSlsGroupsGroup {
         return this.slsGroupConfigs;
     }
     /**
-     * @return The Description of the Sls Group.
+     * @return (String) The Description of the Sls Group.
      * 
      */
     public String slsGroupDescription() {
         return this.slsGroupDescription;
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public String slsGroupName() {

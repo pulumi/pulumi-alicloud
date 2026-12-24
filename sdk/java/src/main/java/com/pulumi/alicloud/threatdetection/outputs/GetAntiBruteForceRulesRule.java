@@ -14,98 +14,98 @@ import java.util.Objects;
 @CustomType
 public final class GetAntiBruteForceRulesRule {
     /**
-     * @return The ID of the defense rule.
+     * @return (String) The ID of the defense rule.
      * 
      */
     private String antiBruteForceRuleId;
     /**
-     * @return The name of the defense rule.
+     * @return (String) The name of the defense rule.
      * 
      */
     private String antiBruteForceRuleName;
     /**
-     * @return Specifies whether to set the defense rule as the default rule.
+     * @return (Bool) Specifies whether to set the defense rule as the default rule.
      * 
      */
     private Boolean defaultRule;
     /**
-     * @return The threshold for the number of failed user logins when the brute-force defense rule takes effect.
+     * @return (Int) The threshold for the number of failed user logins when the brute-force defense rule takes effect.
      * 
      */
     private Integer failCount;
     /**
-     * @return The period of time during which logons from an account are not allowed. Unit: minutes.
+     * @return (Int) The period of time during which logons from an account are not allowed. Unit: minutes.
      * 
      */
     private Integer forbiddenTime;
     /**
-     * @return The ID of the defense rule.
+     * @return (String) The ID of the defense rule.
      * 
      */
     private String id;
     /**
-     * @return The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
+     * @return (Int) The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
      * 
      */
     private Integer span;
     /**
-     * @return An array consisting of the UUIDs of servers to which the defense rule is applied.
+     * @return (List) An array consisting of the UUIDs of servers to which the defense rule is applied.
      * 
      */
     private List<String> uuidLists;
 
     private GetAntiBruteForceRulesRule() {}
     /**
-     * @return The ID of the defense rule.
+     * @return (String) The ID of the defense rule.
      * 
      */
     public String antiBruteForceRuleId() {
         return this.antiBruteForceRuleId;
     }
     /**
-     * @return The name of the defense rule.
+     * @return (String) The name of the defense rule.
      * 
      */
     public String antiBruteForceRuleName() {
         return this.antiBruteForceRuleName;
     }
     /**
-     * @return Specifies whether to set the defense rule as the default rule.
+     * @return (Bool) Specifies whether to set the defense rule as the default rule.
      * 
      */
     public Boolean defaultRule() {
         return this.defaultRule;
     }
     /**
-     * @return The threshold for the number of failed user logins when the brute-force defense rule takes effect.
+     * @return (Int) The threshold for the number of failed user logins when the brute-force defense rule takes effect.
      * 
      */
     public Integer failCount() {
         return this.failCount;
     }
     /**
-     * @return The period of time during which logons from an account are not allowed. Unit: minutes.
+     * @return (Int) The period of time during which logons from an account are not allowed. Unit: minutes.
      * 
      */
     public Integer forbiddenTime() {
         return this.forbiddenTime;
     }
     /**
-     * @return The ID of the defense rule.
+     * @return (String) The ID of the defense rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
+     * @return (Int) The period of time during which logon failures from an account are measured. Unit: minutes. If Span is set to 10, the defense rule takes effect when the logon failures measured within 10 minutes reaches the specified threshold. The IP address of attackers cannot be used to log on to the server in the specified period of time.
      * 
      */
     public Integer span() {
         return this.span;
     }
     /**
-     * @return An array consisting of the UUIDs of servers to which the defense rule is applied.
+     * @return (List) An array consisting of the UUIDs of servers to which the defense rule is applied.
      * 
      */
     public List<String> uuidLists() {

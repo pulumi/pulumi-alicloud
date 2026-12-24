@@ -16,6 +16,12 @@ namespace Pulumi.AliCloud.ResourceManager
     /// 
     /// &gt; **NOTE:** Available since v1.111.0.
     /// 
+    /// &gt; **NOTE:** Cross-site resource sharing is not supported: the owner and the target account must be on the same site (China site or international site), otherwise the association fails with `InvalidTarget.SiteMismatch`.
+    /// 
+    /// &gt; **NOTE:** Do not re-run `pulumi up` after a standalone `alicloud.resourcemanager.SharedTarget` timed out: Terraform replaces the tainted resource, which resets an already accepted share, and the receiver immediately loses access. Accept the share within the create timeout in parallel, run `terraform untaint` after the acceptance, use `WaitForAssociation = false`, or use the inline `Targets` of `alicloud.resourcemanager.ResourceShare` instead.
+    /// 
+    /// &gt; **NOTE:** The shared resources such as prefix lists are regional, so both sides must use the same region.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -67,7 +73,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public partial class SharedTarget : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.259.0) The time when the association of the entity was created.
+        /// (String, Available since v1.259.0) The time when the association of the entity was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -79,7 +85,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Output<string> ResourceShareId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of shared target.
+        /// (String) The status of shared target.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -89,6 +95,12 @@ namespace Pulumi.AliCloud.ResourceManager
         /// </summary>
         [Output("targetId")]
         public Output<string> TargetId { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether to wait for the association to become Associated before the create returns. Defaults to `True`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `False` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `alicloud.resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `WaitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+        /// </summary>
+        [Output("waitForAssociation")]
+        public Output<bool?> WaitForAssociation { get; private set; } = null!;
 
 
         /// <summary>
@@ -148,6 +160,12 @@ namespace Pulumi.AliCloud.ResourceManager
         [Input("targetId", required: true)]
         public Input<string> TargetId { get; set; } = null!;
 
+        /// <summary>
+        /// Whether to wait for the association to become Associated before the create returns. Defaults to `True`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `False` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `alicloud.resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `WaitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+        /// </summary>
+        [Input("waitForAssociation")]
+        public Input<bool>? WaitForAssociation { get; set; }
+
         public SharedTargetArgs()
         {
         }
@@ -157,7 +175,7 @@ namespace Pulumi.AliCloud.ResourceManager
     public sealed class SharedTargetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.259.0) The time when the association of the entity was created.
+        /// (String, Available since v1.259.0) The time when the association of the entity was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -169,7 +187,7 @@ namespace Pulumi.AliCloud.ResourceManager
         public Input<string>? ResourceShareId { get; set; }
 
         /// <summary>
-        /// The status of shared target.
+        /// (String) The status of shared target.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -179,6 +197,12 @@ namespace Pulumi.AliCloud.ResourceManager
         /// </summary>
         [Input("targetId")]
         public Input<string>? TargetId { get; set; }
+
+        /// <summary>
+        /// Whether to wait for the association to become Associated before the create returns. Defaults to `True`, which keeps the behavior of the shares inside a resource directory. An account outside the resource directory must accept the resource share invitation before the association leaves `Associating`, so a cross-account shared target would time out while waiting: set it to `False` to return once the invitation is generated, and let the receiver accept the share through the console or the `AcceptResourceShareInvitation` API (see also `alicloud.resourcemanager.ResourceShareAccepter`, available since v2.5.0). The flag only gates the create-time wait: an association that already reads `Failed` still fails the create, so skipping the wait never skips the failure; toggling it on an existing target is an in-place update that neither disassociates the target nor re-issues the association, and importing an existing association into a `WaitForAssociation = false` configuration plans the same in-place update instead of a replacement.
+        /// </summary>
+        [Input("waitForAssociation")]
+        public Input<bool>? WaitForAssociation { get; set; }
 
         public SharedTargetState()
         {

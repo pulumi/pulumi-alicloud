@@ -123,11 +123,13 @@ class ServiceMeshLoadBalancer(dict):
                  pilot_public_eip_id: Optional[_builtins.str] = None,
                  pilot_public_loadbalancer_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str api_server_loadbalancer_id: The Instance ID of APIServer Load Balancer
+        :param _builtins.str api_server_loadbalancer_id: (String) The Instance ID of APIServer Load Balancer
         :param _builtins.bool api_server_public_eip: Indicates whether to use the IP address of a public network exposed API Server
-        :param _builtins.bool pilot_public_eip: Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
+        :param _builtins.bool pilot_public_eip: Indicates whether to use the IP address of a public network exposure Istio Pilot.
+               
+               > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
         :param _builtins.str pilot_public_eip_id: the EIP instance id of Pilot load balancer.
-        :param _builtins.str pilot_public_loadbalancer_id: The Instance ID of Pilot Load Balancer
+        :param _builtins.str pilot_public_loadbalancer_id: (String) The Instance ID of Pilot Load Balancer
         """
         if api_server_loadbalancer_id is not None:
             pulumi.set(__self__, "api_server_loadbalancer_id", api_server_loadbalancer_id)
@@ -144,7 +146,7 @@ class ServiceMeshLoadBalancer(dict):
     @pulumi.getter(name="apiServerLoadbalancerId")
     def api_server_loadbalancer_id(self) -> Optional[_builtins.str]:
         """
-        The Instance ID of APIServer Load Balancer
+        (String) The Instance ID of APIServer Load Balancer
         """
         return pulumi.get(self, "api_server_loadbalancer_id")
 
@@ -160,7 +162,9 @@ class ServiceMeshLoadBalancer(dict):
     @pulumi.getter(name="pilotPublicEip")
     def pilot_public_eip(self) -> Optional[_builtins.bool]:
         """
-        Indicates whether to use the IP address of a public network exposure Istio Pilot. **Note**: This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
+        Indicates whether to use the IP address of a public network exposure Istio Pilot.
+
+        > **NOTE:** : This field has been deprecated and is readonly as of 1.232.0. Use pilot_public_eip_id instead.
         """
         return pulumi.get(self, "pilot_public_eip")
 
@@ -176,7 +180,7 @@ class ServiceMeshLoadBalancer(dict):
     @pulumi.getter(name="pilotPublicLoadbalancerId")
     def pilot_public_loadbalancer_id(self) -> Optional[_builtins.str]:
         """
-        The Instance ID of Pilot Load Balancer
+        (String) The Instance ID of Pilot Load Balancer
         """
         return pulumi.get(self, "pilot_public_loadbalancer_id")
 
@@ -223,7 +227,7 @@ class ServiceMeshMeshConfig(dict):
                  opa: Optional['outputs.ServiceMeshMeshConfigOpa'] = None,
                  outbound_traffic_policy: Optional[_builtins.str] = None,
                  pilot: Optional['outputs.ServiceMeshMeshConfigPilot'] = None,
-                 prometheus: Optional['outputs.ServiceMeshMeshConfigPrometheus'] = None,
+                 prometheuses: Optional[Sequence['outputs.ServiceMeshMeshConfigPrometheus']] = None,
                  proxy: Optional['outputs.ServiceMeshMeshConfigProxy'] = None,
                  sidecar_injector: Optional['outputs.ServiceMeshMeshConfigSidecarInjector'] = None,
                  telemetry: Optional[_builtins.bool] = None,
@@ -237,9 +241,9 @@ class ServiceMeshMeshConfig(dict):
         :param _builtins.str include_ip_ranges: The IP ADDRESS range
         :param 'ServiceMeshMeshConfigKialiArgs' kiali: Kiali configuration See `kiali` below.
         :param 'ServiceMeshMeshConfigOpaArgs' opa: The open-door policy of agent (OPA) plug-in information See `opa` below.
-        :param _builtins.str outbound_traffic_policy: Out to the traffic policy
+        :param _builtins.str outbound_traffic_policy: Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         :param 'ServiceMeshMeshConfigPilotArgs' pilot: Link trace sampling information See `pilot` below.
-        :param 'ServiceMeshMeshConfigPrometheusArgs' prometheus: Prometheus configuration
+        :param Sequence['ServiceMeshMeshConfigPrometheusArgs'] prometheuses: Prometheus configuration
         :param 'ServiceMeshMeshConfigProxyArgs' proxy: Proxy configuration, the fields under this structure have service segment default values, if not explicitly specified, you need to manually add them based on the return value of the server after the instance is created. See `proxy` below.
         :param 'ServiceMeshMeshConfigSidecarInjectorArgs' sidecar_injector: Sidecar injector configuration See `sidecar_injector` below.
         :param _builtins.bool telemetry: Whether to enable acquisition Prometheus metrics (it is recommended that you use [Alibaba Cloud Prometheus monitoring](https://arms.console.aliyun.com/)
@@ -265,8 +269,8 @@ class ServiceMeshMeshConfig(dict):
             pulumi.set(__self__, "outbound_traffic_policy", outbound_traffic_policy)
         if pilot is not None:
             pulumi.set(__self__, "pilot", pilot)
-        if prometheus is not None:
-            pulumi.set(__self__, "prometheus", prometheus)
+        if prometheuses is not None:
+            pulumi.set(__self__, "prometheuses", prometheuses)
         if proxy is not None:
             pulumi.set(__self__, "proxy", proxy)
         if sidecar_injector is not None:
@@ -344,7 +348,7 @@ class ServiceMeshMeshConfig(dict):
     @pulumi.getter(name="outboundTrafficPolicy")
     def outbound_traffic_policy(self) -> Optional[_builtins.str]:
         """
-        Out to the traffic policy
+        Out to the traffic policy. Valid values: `ALLOW_ANY`, `REGISTRY_ONLY`.
         """
         return pulumi.get(self, "outbound_traffic_policy")
 
@@ -358,11 +362,11 @@ class ServiceMeshMeshConfig(dict):
 
     @_builtins.property
     @pulumi.getter
-    def prometheus(self) -> Optional['outputs.ServiceMeshMeshConfigPrometheus']:
+    def prometheuses(self) -> Optional[Sequence['outputs.ServiceMeshMeshConfigPrometheus']]:
         """
         Prometheus configuration
         """
-        return pulumi.get(self, "prometheus")
+        return pulumi.get(self, "prometheuses")
 
     @_builtins.property
     @pulumi.getter
@@ -646,11 +650,11 @@ class ServiceMeshMeshConfigKiali(dict):
                  url: Optional[_builtins.str] = None,
                  use_populated_arms_prometheus: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str aggregated_kiali_address: When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
-        :param _builtins.str auth_strategy: The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+        :param _builtins.str aggregated_kiali_address: (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+        :param _builtins.str auth_strategy: The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
         :param _builtins.str custom_prometheus_url: When the mesh topology cannot automatically use the integrated ARMS Prometheus, you need to use this property to specify a custom Prometheus HTTP API Url. The corresponding Prometheus instance needs to have been configured to collect Istio metrics in the cluster within the service mesh.
-        :param _builtins.str distributed_kiali_access_tokens: The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
-        :param _builtins.str distributed_kiali_addresses: When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+        :param _builtins.str distributed_kiali_access_tokens: (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+        :param _builtins.str distributed_kiali_addresses: (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
         :param _builtins.bool enabled: Enable CNI
         :param _builtins.bool integrate_clb: Whether to integrate CLB for mesh topology services to provide external access.
         :param _builtins.str kiali_arms_auth_tokens: When the mesh topology automatically uses the integrated ARMS Prometheus, if the ARMS Prometheus instance in the cluster has token authentication enabled, you need to use this property to provide the corresponding authentication token for the mesh topology. The key of the property is the Kubernetes cluster id, and the value is the authentication token of the ARMS Prometheus instance corresponding to the cluster. (Service mesh instance version 1.15.3.113 or above is required)
@@ -658,8 +662,8 @@ class ServiceMeshMeshConfigKiali(dict):
         :param 'ServiceMeshMeshConfigKialiOpenIdConfigArgs' open_id_config: When the mesh topology's authentication policy is openid, the configuration used when the mesh topology and OIDC application are connected. If the authentication policy is openid, this configuration must be provided. See `open_id_config` below.
         :param 'ServiceMeshMeshConfigKialiRamOauthConfigArgs' ram_oauth_config: When the authentication strategy of the mesh topology is ramoauth, the mesh topology will be connected to the RAM OAuth application to log in with the Alibaba Cloud account. In this case, this attribute must be provided to configure the connection with the RAM OAuth application. See `ram_oauth_config` below.
         :param 'ServiceMeshMeshConfigKialiServerConfigArgs' server_config: When you need to configure external access to the mesh topology through ASM gateway or other means, and access the mesh topology through a custom domain name or address, you need to specify this property. (The service mesh instance version must be 1.16.4.5 or above) See `server_config` below.
-        :param _builtins.str url: Kiali service address
-        :param _builtins.bool use_populated_arms_prometheus: Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+        :param _builtins.str url: (String) Kiali service address
+        :param _builtins.bool use_populated_arms_prometheus: (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
         """
         if aggregated_kiali_address is not None:
             pulumi.set(__self__, "aggregated_kiali_address", aggregated_kiali_address)
@@ -694,7 +698,7 @@ class ServiceMeshMeshConfigKiali(dict):
     @pulumi.getter(name="aggregatedKialiAddress")
     def aggregated_kiali_address(self) -> Optional[_builtins.str]:
         """
-        When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
+        (String) When the mesh topology is deployed in managed mode and integrated with CLB to provide external access, the external access address is automatically generated.
         """
         return pulumi.get(self, "aggregated_kiali_address")
 
@@ -702,7 +706,7 @@ class ServiceMeshMeshConfigKiali(dict):
     @pulumi.getter(name="authStrategy")
     def auth_strategy(self) -> Optional[_builtins.str]:
         """
-        The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies.
+        The authentication strategy used when logging into the mesh topology. In data plane deployment mode, the mesh topology can use token, openid, or ramoauth authentication strategies; in managed mode, the mesh topology can use openid or ramoauth authentication strategies. Valid values: `token`, `openid`, `ramoauth`.
         """
         return pulumi.get(self, "auth_strategy")
 
@@ -718,7 +722,7 @@ class ServiceMeshMeshConfigKiali(dict):
     @pulumi.getter(name="distributedKialiAccessTokens")
     def distributed_kiali_access_tokens(self) -> Optional[_builtins.str]:
         """
-        The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
+        (String) The login token provided when the mesh topology is deployed in data plane deployment mode. When the mesh topology authentication strategy is token, this token can be used to log in to the mesh topology service. The key of the property is the Kubernetes cluster id, and the value of the property is the login token of the mesh topology service in the cluster.
         """
         return pulumi.get(self, "distributed_kiali_access_tokens")
 
@@ -726,7 +730,7 @@ class ServiceMeshMeshConfigKiali(dict):
     @pulumi.getter(name="distributedKialiAddresses")
     def distributed_kiali_addresses(self) -> Optional[_builtins.str]:
         """
-        When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
+        (String) When the mesh topology is deployed in data plane deployment mode and integrated with CLB to provide external access, the external access address is automatically generated. The key of the attribute is the Kubernetes cluster id, and the value is the external access address of the mesh topology service in the cluster.
         """
         return pulumi.get(self, "distributed_kiali_addresses")
 
@@ -790,7 +794,7 @@ class ServiceMeshMeshConfigKiali(dict):
     @pulumi.getter
     def url(self) -> Optional[_builtins.str]:
         """
-        Kiali service address
+        (String) Kiali service address
         """
         return pulumi.get(self, "url")
 
@@ -798,7 +802,7 @@ class ServiceMeshMeshConfigKiali(dict):
     @pulumi.getter(name="usePopulatedArmsPrometheus")
     def use_populated_arms_prometheus(self) -> Optional[_builtins.bool]:
         """
-        Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
+        (Bool) Whether the mesh topology automatically uses the integrated ARMS Prometheus. When the integrated ARMS Prometheus is automatically used, there is no need to specify the dependent Prometheus HTTP API Url.
         """
         return pulumi.get(self, "use_populated_arms_prometheus")
 
@@ -949,7 +953,7 @@ class ServiceMeshMeshConfigKialiServerConfig(dict):
         :param _builtins.str web_fqdn: The domain name or address used when accessing the mesh topology in a custom way
         :param _builtins.int web_port: The port used when accessing the mesh topology in a custom way
         :param _builtins.str web_root: The root path of the service when accessing the mesh topology in a custom way
-        :param _builtins.str web_schema: The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+        :param _builtins.str web_schema: The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
         """
         if web_fqdn is not None:
             pulumi.set(__self__, "web_fqdn", web_fqdn)
@@ -988,7 +992,7 @@ class ServiceMeshMeshConfigKialiServerConfig(dict):
     @pulumi.getter(name="webSchema")
     def web_schema(self) -> Optional[_builtins.str]:
         """
-        The protocol used when accessing the mesh topology in a custom way. Can only be http or https
+        The protocol used when accessing the mesh topology in a custom way. Can only be http or https. Valid values: `http`, `https`.
         """
         return pulumi.get(self, "web_schema")
 
@@ -1172,8 +1176,8 @@ class ServiceMeshMeshConfigPrometheus(dict):
                  external_url: Optional[_builtins.str] = None,
                  use_external: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str external_url: Prometheus service addresses (enabled external Prometheus when the system automatically populates)
-        :param _builtins.bool use_external: Whether to enable external Prometheus
+        :param _builtins.str external_url: (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+        :param _builtins.bool use_external: (Bool) Whether to enable external Prometheus
         """
         if external_url is not None:
             pulumi.set(__self__, "external_url", external_url)
@@ -1184,7 +1188,7 @@ class ServiceMeshMeshConfigPrometheus(dict):
     @pulumi.getter(name="externalUrl")
     def external_url(self) -> Optional[_builtins.str]:
         """
-        Prometheus service addresses (enabled external Prometheus when the system automatically populates)
+        (String) Prometheus service addresses (enabled external Prometheus when the system automatically populates)
         """
         return pulumi.get(self, "external_url")
 
@@ -1192,7 +1196,7 @@ class ServiceMeshMeshConfigPrometheus(dict):
     @pulumi.getter(name="useExternal")
     def use_external(self) -> Optional[_builtins.bool]:
         """
-        Whether to enable external Prometheus
+        (Bool) Whether to enable external Prometheus
         """
         return pulumi.get(self, "use_external")
 
@@ -1339,7 +1343,7 @@ class ServiceMeshMeshConfigSidecarInjector(dict):
         :param _builtins.str limit_memory: Sidecar injector Pods on the throttle
         :param _builtins.str request_cpu: Sidecar injector Pods on the requested resource
         :param _builtins.str request_memory: Sidecar injector Pods on the requested resource
-        :param _builtins.str sidecar_injector_webhook_as_yaml: Other automatic injection Sidecar configuration (in YAML format)
+        :param _builtins.str sidecar_injector_webhook_as_yaml: (String) Other automatic injection Sidecar configuration (in YAML format)
         """
         if auto_injection_policy_enabled is not None:
             pulumi.set(__self__, "auto_injection_policy_enabled", auto_injection_policy_enabled)
@@ -1418,7 +1422,7 @@ class ServiceMeshMeshConfigSidecarInjector(dict):
     @pulumi.getter(name="sidecarInjectorWebhookAsYaml")
     def sidecar_injector_webhook_as_yaml(self) -> Optional[_builtins.str]:
         """
-        Other automatic injection Sidecar configuration (in YAML format)
+        (String) Other automatic injection Sidecar configuration (in YAML format)
         """
         return pulumi.get(self, "sidecar_injector_webhook_as_yaml")
 
@@ -1478,8 +1482,8 @@ class ServiceMeshNetwork(dict):
         suggest = None
         if key == "vpcId":
             suggest = "vpc_id"
-        elif key == "vswitcheList":
-            suggest = "vswitche_list"
+        elif key == "vswitcheLists":
+            suggest = "vswitche_lists"
         elif key == "securityGroupId":
             suggest = "security_group_id"
 
@@ -1496,15 +1500,15 @@ class ServiceMeshNetwork(dict):
 
     def __init__(__self__, *,
                  vpc_id: _builtins.str,
-                 vswitche_list: _builtins.str,
+                 vswitche_lists: Sequence[_builtins.str],
                  security_group_id: Optional[_builtins.str] = None):
         """
         :param _builtins.str vpc_id: VPC ID
-        :param _builtins.str vswitche_list: Virtual Switch ID
-        :param _builtins.str security_group_id: Security group ID
+        :param Sequence[_builtins.str] vswitche_lists: Virtual Switch ID
+        :param _builtins.str security_group_id: (String) Security group ID
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
-        pulumi.set(__self__, "vswitche_list", vswitche_list)
+        pulumi.set(__self__, "vswitche_lists", vswitche_lists)
         if security_group_id is not None:
             pulumi.set(__self__, "security_group_id", security_group_id)
 
@@ -1517,18 +1521,18 @@ class ServiceMeshNetwork(dict):
         return pulumi.get(self, "vpc_id")
 
     @_builtins.property
-    @pulumi.getter(name="vswitcheList")
-    def vswitche_list(self) -> _builtins.str:
+    @pulumi.getter(name="vswitcheLists")
+    def vswitche_lists(self) -> Sequence[_builtins.str]:
         """
         Virtual Switch ID
         """
-        return pulumi.get(self, "vswitche_list")
+        return pulumi.get(self, "vswitche_lists")
 
     @_builtins.property
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> Optional[_builtins.str]:
         """
-        Security group ID
+        (String) Security group ID
         """
         return pulumi.get(self, "security_group_id")
 
@@ -1573,7 +1577,7 @@ class UserPermissionPermission(dict):
                - `istio-admin`:  The administrator.
                - `istio-ops`: The administrator of the service mesh resource.
                - `istio-readonly`: The read only permission.
-        :param _builtins.str role_type: The role type. Valid Value: `custom`.
+        :param _builtins.str role_type: The role type. Valid Value: `custom`. Valid values: `custom`.
         :param _builtins.str service_mesh_id: The service mesh id.
         """
         if is_custom is not None:
@@ -1618,7 +1622,7 @@ class UserPermissionPermission(dict):
     @pulumi.getter(name="roleType")
     def role_type(self) -> Optional[_builtins.str]:
         """
-        The role type. Valid Value: `custom`.
+        The role type. Valid Value: `custom`. Valid values: `custom`.
         """
         return pulumi.get(self, "role_type")
 
@@ -1640,9 +1644,9 @@ class GetExtensionProvidersProviderResult(dict):
                  service_mesh_id: _builtins.str,
                  type: _builtins.str):
         """
-        :param _builtins.str config: The config of the Service Mesh Extension Provider.
-        :param _builtins.str extension_provider_name: The name of the Service Mesh Extension Provider.
-        :param _builtins.str id: The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
+        :param _builtins.str config: (String) The config of the Service Mesh Extension Provider.
+        :param _builtins.str extension_provider_name: (String) The name of the Service Mesh Extension Provider.
+        :param _builtins.str id: (String) The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
         :param _builtins.str service_mesh_id: The ID of the Service Mesh.
         :param _builtins.str type: The type of the Service Mesh Extension Provider. Valid values: `httpextauth`, `grpcextauth`.
         """
@@ -1656,7 +1660,7 @@ class GetExtensionProvidersProviderResult(dict):
     @pulumi.getter
     def config(self) -> _builtins.str:
         """
-        The config of the Service Mesh Extension Provider.
+        (String) The config of the Service Mesh Extension Provider.
         """
         return pulumi.get(self, "config")
 
@@ -1664,7 +1668,7 @@ class GetExtensionProvidersProviderResult(dict):
     @pulumi.getter(name="extensionProviderName")
     def extension_provider_name(self) -> _builtins.str:
         """
-        The name of the Service Mesh Extension Provider.
+        (String) The name of the Service Mesh Extension Provider.
         """
         return pulumi.get(self, "extension_provider_name")
 
@@ -1672,7 +1676,7 @@ class GetExtensionProvidersProviderResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
+        (String) The ID of the Service Mesh Extension Provider. It formats as `<service_mesh_id>:<type>:<extension_provider_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -1713,22 +1717,22 @@ class GetServiceMeshesMeshResult(dict):
                  status: _builtins.str,
                  version: _builtins.str):
         """
-        :param Sequence[_builtins.str] clusters: The Cluster List.
-        :param _builtins.str create_time: The created time of the Service Mesh instance.
-        :param _builtins.str edition: Grid instance version type. **Note:** `edition` takes effect only if `enable_details` is set to `true`.
-        :param Sequence['GetServiceMeshesMeshEndpointArgs'] endpoints: The endpoint details. **Note:** `endpoints` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str error_message: The returned error message.
-        :param _builtins.str id: The ID of the Service Mesh instance.
-        :param _builtins.str istio_operator_version: (Available since v1.170.0) The Istio Operator Version. **Note:** `istio_operator_version` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str kube_config: The content of Kube config. **Note:** `kube_config` takes effect only if `enable_details` is set to `true`.
-        :param Sequence['GetServiceMeshesMeshLoadBalancerArgs'] load_balancers: The configuration of the Load Balancer. **Note:** `load_balancer` takes effect only if `enable_details` is set to `true`.
-        :param Sequence['GetServiceMeshesMeshMeshConfigArgs'] mesh_configs: The configuration of the Service grid. **Note:** `mesh_config` takes effect only if `enable_details` is set to `true`.
-        :param Sequence['GetServiceMeshesMeshNetworkArgs'] networks: The configuration of the Service grid network. **Note:** `network` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str service_mesh_id: The ID of the Service Mesh instance.
-        :param _builtins.str service_mesh_name: The name of the Service Mesh instance.
-        :param _builtins.str sidecar_version: (Available since v1.170.0) The SideCar Version. **Note:** `sidecar_version` takes effect only if `enable_details` is set to `true`.
+        :param Sequence[_builtins.str] clusters: (List) The Cluster List.
+        :param _builtins.str create_time: (String) The created time of the Service Mesh instance.
+        :param _builtins.str edition: (String) Grid instance version type.
+        :param Sequence['GetServiceMeshesMeshEndpointArgs'] endpoints: The endpoint details.
+        :param _builtins.str error_message: (String) The returned error message.
+        :param _builtins.str id: (String) The ID of the Service Mesh instance.
+        :param _builtins.str istio_operator_version: (String, Available since v1.170.0) The Istio Operator Version.
+        :param _builtins.str kube_config: (String) The content of Kube config.
+        :param Sequence['GetServiceMeshesMeshLoadBalancerArgs'] load_balancers: The configuration of the Load Balancer.
+        :param Sequence['GetServiceMeshesMeshMeshConfigArgs'] mesh_configs: The configuration of the Service grid.
+        :param Sequence['GetServiceMeshesMeshNetworkArgs'] networks: The configuration of the Service grid network.
+        :param _builtins.str service_mesh_id: (String) The ID of the Service Mesh instance.
+        :param _builtins.str service_mesh_name: (String) The name of the Service Mesh instance.
+        :param _builtins.str sidecar_version: (String, Available since v1.170.0) The SideCar Version.
         :param _builtins.str status: The status of the Service Mesh. Valid values: `running`, `initial`.
-        :param _builtins.str version: The version of the Service Mesh instance.
+        :param _builtins.str version: (String) The version of the Service Mesh instance.
         """
         pulumi.set(__self__, "clusters", clusters)
         pulumi.set(__self__, "create_time", create_time)
@@ -1751,7 +1755,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter
     def clusters(self) -> Sequence[_builtins.str]:
         """
-        The Cluster List.
+        (List) The Cluster List.
         """
         return pulumi.get(self, "clusters")
 
@@ -1759,7 +1763,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The created time of the Service Mesh instance.
+        (String) The created time of the Service Mesh instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -1767,7 +1771,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter
     def edition(self) -> _builtins.str:
         """
-        Grid instance version type. **Note:** `edition` takes effect only if `enable_details` is set to `true`.
+        (String) Grid instance version type.
         """
         return pulumi.get(self, "edition")
 
@@ -1775,7 +1779,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter
     def endpoints(self) -> Sequence['outputs.GetServiceMeshesMeshEndpointResult']:
         """
-        The endpoint details. **Note:** `endpoints` takes effect only if `enable_details` is set to `true`.
+        The endpoint details.
         """
         return pulumi.get(self, "endpoints")
 
@@ -1783,7 +1787,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="errorMessage")
     def error_message(self) -> _builtins.str:
         """
-        The returned error message.
+        (String) The returned error message.
         """
         return pulumi.get(self, "error_message")
 
@@ -1791,7 +1795,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Service Mesh instance.
+        (String) The ID of the Service Mesh instance.
         """
         return pulumi.get(self, "id")
 
@@ -1799,7 +1803,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="istioOperatorVersion")
     def istio_operator_version(self) -> _builtins.str:
         """
-        (Available since v1.170.0) The Istio Operator Version. **Note:** `istio_operator_version` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.170.0) The Istio Operator Version.
         """
         return pulumi.get(self, "istio_operator_version")
 
@@ -1807,7 +1811,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="kubeConfig")
     def kube_config(self) -> _builtins.str:
         """
-        The content of Kube config. **Note:** `kube_config` takes effect only if `enable_details` is set to `true`.
+        (String) The content of Kube config.
         """
         return pulumi.get(self, "kube_config")
 
@@ -1815,7 +1819,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="loadBalancers")
     def load_balancers(self) -> Sequence['outputs.GetServiceMeshesMeshLoadBalancerResult']:
         """
-        The configuration of the Load Balancer. **Note:** `load_balancer` takes effect only if `enable_details` is set to `true`.
+        The configuration of the Load Balancer.
         """
         return pulumi.get(self, "load_balancers")
 
@@ -1823,7 +1827,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="meshConfigs")
     def mesh_configs(self) -> Sequence['outputs.GetServiceMeshesMeshMeshConfigResult']:
         """
-        The configuration of the Service grid. **Note:** `mesh_config` takes effect only if `enable_details` is set to `true`.
+        The configuration of the Service grid.
         """
         return pulumi.get(self, "mesh_configs")
 
@@ -1831,7 +1835,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter
     def networks(self) -> Sequence['outputs.GetServiceMeshesMeshNetworkResult']:
         """
-        The configuration of the Service grid network. **Note:** `network` takes effect only if `enable_details` is set to `true`.
+        The configuration of the Service grid network.
         """
         return pulumi.get(self, "networks")
 
@@ -1839,7 +1843,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="serviceMeshId")
     def service_mesh_id(self) -> _builtins.str:
         """
-        The ID of the Service Mesh instance.
+        (String) The ID of the Service Mesh instance.
         """
         return pulumi.get(self, "service_mesh_id")
 
@@ -1847,7 +1851,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="serviceMeshName")
     def service_mesh_name(self) -> _builtins.str:
         """
-        The name of the Service Mesh instance.
+        (String) The name of the Service Mesh instance.
         """
         return pulumi.get(self, "service_mesh_name")
 
@@ -1855,7 +1859,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter(name="sidecarVersion")
     def sidecar_version(self) -> _builtins.str:
         """
-        (Available since v1.170.0) The SideCar Version. **Note:** `sidecar_version` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.170.0) The SideCar Version.
         """
         return pulumi.get(self, "sidecar_version")
 
@@ -1871,7 +1875,7 @@ class GetServiceMeshesMeshResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        The version of the Service Mesh instance.
+        (String) The version of the Service Mesh instance.
         """
         return pulumi.get(self, "version")
 
@@ -1884,10 +1888,10 @@ class GetServiceMeshesMeshEndpointResult(dict):
                  public_api_server_endpoint: _builtins.str,
                  public_pilot_endpoint: _builtins.str):
         """
-        :param _builtins.str intranet_api_server_endpoint: The internal address of the API Server.
-        :param _builtins.str intranet_pilot_endpoint: The internal address of the Istio Pilot.
-        :param _builtins.str public_api_server_endpoint: The public address of the API Server.
-        :param _builtins.str public_pilot_endpoint: The public address of the Istio Pilot.
+        :param _builtins.str intranet_api_server_endpoint: (String) The internal address of the API Server.
+        :param _builtins.str intranet_pilot_endpoint: (String) The internal address of the Istio Pilot.
+        :param _builtins.str public_api_server_endpoint: (String) The public address of the API Server.
+        :param _builtins.str public_pilot_endpoint: (String) The public address of the Istio Pilot.
         """
         pulumi.set(__self__, "intranet_api_server_endpoint", intranet_api_server_endpoint)
         pulumi.set(__self__, "intranet_pilot_endpoint", intranet_pilot_endpoint)
@@ -1898,7 +1902,7 @@ class GetServiceMeshesMeshEndpointResult(dict):
     @pulumi.getter(name="intranetApiServerEndpoint")
     def intranet_api_server_endpoint(self) -> _builtins.str:
         """
-        The internal address of the API Server.
+        (String) The internal address of the API Server.
         """
         return pulumi.get(self, "intranet_api_server_endpoint")
 
@@ -1906,7 +1910,7 @@ class GetServiceMeshesMeshEndpointResult(dict):
     @pulumi.getter(name="intranetPilotEndpoint")
     def intranet_pilot_endpoint(self) -> _builtins.str:
         """
-        The internal address of the Istio Pilot.
+        (String) The internal address of the Istio Pilot.
         """
         return pulumi.get(self, "intranet_pilot_endpoint")
 
@@ -1914,7 +1918,7 @@ class GetServiceMeshesMeshEndpointResult(dict):
     @pulumi.getter(name="publicApiServerEndpoint")
     def public_api_server_endpoint(self) -> _builtins.str:
         """
-        The public address of the API Server.
+        (String) The public address of the API Server.
         """
         return pulumi.get(self, "public_api_server_endpoint")
 
@@ -1922,7 +1926,7 @@ class GetServiceMeshesMeshEndpointResult(dict):
     @pulumi.getter(name="publicPilotEndpoint")
     def public_pilot_endpoint(self) -> _builtins.str:
         """
-        The public address of the Istio Pilot.
+        (String) The public address of the Istio Pilot.
         """
         return pulumi.get(self, "public_pilot_endpoint")
 
@@ -1935,10 +1939,10 @@ class GetServiceMeshesMeshLoadBalancerResult(dict):
                  pilot_public_eip: _builtins.bool,
                  pilot_public_loadbalancer_id: _builtins.str):
         """
-        :param _builtins.str api_server_loadbalancer_id: The IP address of a public network exposed API Server corresponding to the Load Balance.
-        :param _builtins.bool api_server_public_eip: Whether to use the IP address of a public network exposed the API Server.
-        :param _builtins.bool pilot_public_eip: Whether to use the IP address of a public network exposure the Istio Pilot.
-        :param _builtins.str pilot_public_loadbalancer_id: The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+        :param _builtins.str api_server_loadbalancer_id: (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
+        :param _builtins.bool api_server_public_eip: (Bool) Whether to use the IP address of a public network exposed the API Server.
+        :param _builtins.bool pilot_public_eip: (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
+        :param _builtins.str pilot_public_loadbalancer_id: (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
         """
         pulumi.set(__self__, "api_server_loadbalancer_id", api_server_loadbalancer_id)
         pulumi.set(__self__, "api_server_public_eip", api_server_public_eip)
@@ -1949,7 +1953,7 @@ class GetServiceMeshesMeshLoadBalancerResult(dict):
     @pulumi.getter(name="apiServerLoadbalancerId")
     def api_server_loadbalancer_id(self) -> _builtins.str:
         """
-        The IP address of a public network exposed API Server corresponding to the Load Balance.
+        (String) The IP address of a public network exposed API Server corresponding to the Load Balance.
         """
         return pulumi.get(self, "api_server_loadbalancer_id")
 
@@ -1957,7 +1961,7 @@ class GetServiceMeshesMeshLoadBalancerResult(dict):
     @pulumi.getter(name="apiServerPublicEip")
     def api_server_public_eip(self) -> _builtins.bool:
         """
-        Whether to use the IP address of a public network exposed the API Server.
+        (Bool) Whether to use the IP address of a public network exposed the API Server.
         """
         return pulumi.get(self, "api_server_public_eip")
 
@@ -1965,7 +1969,7 @@ class GetServiceMeshesMeshLoadBalancerResult(dict):
     @pulumi.getter(name="pilotPublicEip")
     def pilot_public_eip(self) -> _builtins.bool:
         """
-        Whether to use the IP address of a public network exposure the Istio Pilot.
+        (Bool) Whether to use the IP address of a public network exposure the Istio Pilot.
         """
         return pulumi.get(self, "pilot_public_eip")
 
@@ -1973,7 +1977,7 @@ class GetServiceMeshesMeshLoadBalancerResult(dict):
     @pulumi.getter(name="pilotPublicLoadbalancerId")
     def pilot_public_loadbalancer_id(self) -> _builtins.str:
         """
-        The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
+        (String) The IP address of a public network exposure Istio Pilot corresponds to the Load Balance.
         """
         return pulumi.get(self, "pilot_public_loadbalancer_id")
 
@@ -2000,18 +2004,18 @@ class GetServiceMeshesMeshMeshConfigResult(dict):
         :param Sequence['GetServiceMeshesMeshMeshConfigAccessLogArgs'] access_logs: The configuration of the access logging.
         :param Sequence['GetServiceMeshesMeshMeshConfigAuditArgs'] audits: The configuration of the Service grid audit.
         :param Sequence['GetServiceMeshesMeshMeshConfigControlPlaneLogArgs'] control_plane_logs: (Available since v1.174.0) The configuration of the control plane logging.
-        :param _builtins.bool customized_zipkin: Whether or not to enable the use of a custom zipkin.
-        :param _builtins.bool enable_locality_lb: Whether to enable service can access the service through the nearest node access.
-        :param _builtins.str include_ip_ranges: The IP ADDRESS range.
+        :param _builtins.bool customized_zipkin: (Bool) Whether or not to enable the use of a custom zipkin.
+        :param _builtins.bool enable_locality_lb: (Bool) Whether to enable service can access the service through the nearest node access.
+        :param _builtins.str include_ip_ranges: (String) The IP ADDRESS range.
         :param Sequence['GetServiceMeshesMeshMeshConfigKialiArgs'] kialis: The configuration of the Kiali.
         :param Sequence['GetServiceMeshesMeshMeshConfigOpaArgs'] opas: The open-door policy of agent (OPA) plug-in information.
-        :param _builtins.str outbound_traffic_policy: The policy of the Out to the traffic.
+        :param _builtins.str outbound_traffic_policy: (String) The policy of the Out to the traffic.
         :param Sequence['GetServiceMeshesMeshMeshConfigPilotArgs'] pilots: The configuration of the Link trace sampling.
         :param Sequence['GetServiceMeshesMeshMeshConfigPrometheusArgs'] prometheuses: the configuration of the Prometheus.
         :param Sequence['GetServiceMeshesMeshMeshConfigProxyArgs'] proxies: The configuration of the Proxy.
         :param Sequence['GetServiceMeshesMeshMeshConfigSidecarInjectorArgs'] sidecar_injectors: The configuration of the Sidecar injector.
-        :param _builtins.bool telemetry: Whether to enable acquisition Prometheus metrics.
-        :param _builtins.bool tracing: Whether to enable link trace.
+        :param _builtins.bool telemetry: (Bool) Whether to enable acquisition Prometheus metrics.
+        :param _builtins.bool tracing: (Bool) Whether to enable link trace.
         """
         pulumi.set(__self__, "access_logs", access_logs)
         pulumi.set(__self__, "audits", audits)
@@ -2057,7 +2061,7 @@ class GetServiceMeshesMeshMeshConfigResult(dict):
     @pulumi.getter(name="customizedZipkin")
     def customized_zipkin(self) -> _builtins.bool:
         """
-        Whether or not to enable the use of a custom zipkin.
+        (Bool) Whether or not to enable the use of a custom zipkin.
         """
         return pulumi.get(self, "customized_zipkin")
 
@@ -2065,7 +2069,7 @@ class GetServiceMeshesMeshMeshConfigResult(dict):
     @pulumi.getter(name="enableLocalityLb")
     def enable_locality_lb(self) -> _builtins.bool:
         """
-        Whether to enable service can access the service through the nearest node access.
+        (Bool) Whether to enable service can access the service through the nearest node access.
         """
         return pulumi.get(self, "enable_locality_lb")
 
@@ -2073,7 +2077,7 @@ class GetServiceMeshesMeshMeshConfigResult(dict):
     @pulumi.getter(name="includeIpRanges")
     def include_ip_ranges(self) -> _builtins.str:
         """
-        The IP ADDRESS range.
+        (String) The IP ADDRESS range.
         """
         return pulumi.get(self, "include_ip_ranges")
 
@@ -2097,7 +2101,7 @@ class GetServiceMeshesMeshMeshConfigResult(dict):
     @pulumi.getter(name="outboundTrafficPolicy")
     def outbound_traffic_policy(self) -> _builtins.str:
         """
-        The policy of the Out to the traffic.
+        (String) The policy of the Out to the traffic.
         """
         return pulumi.get(self, "outbound_traffic_policy")
 
@@ -2137,7 +2141,7 @@ class GetServiceMeshesMeshMeshConfigResult(dict):
     @pulumi.getter
     def telemetry(self) -> _builtins.bool:
         """
-        Whether to enable acquisition Prometheus metrics.
+        (Bool) Whether to enable acquisition Prometheus metrics.
         """
         return pulumi.get(self, "telemetry")
 
@@ -2145,7 +2149,7 @@ class GetServiceMeshesMeshMeshConfigResult(dict):
     @pulumi.getter
     def tracing(self) -> _builtins.bool:
         """
-        Whether to enable link trace.
+        (Bool) Whether to enable link trace.
         """
         return pulumi.get(self, "tracing")
 
@@ -2156,8 +2160,8 @@ class GetServiceMeshesMeshMeshConfigAccessLogResult(dict):
                  enabled: _builtins.bool,
                  project: _builtins.str):
         """
-        :param _builtins.bool enabled: Whether to enable CNI.
-        :param _builtins.str project: The Service grid audit that to the project.
+        :param _builtins.bool enabled: (Bool) Whether to enable CNI.
+        :param _builtins.str project: (String) The Service grid audit that to the project.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "project", project)
@@ -2166,7 +2170,7 @@ class GetServiceMeshesMeshMeshConfigAccessLogResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable CNI.
+        (Bool) Whether to enable CNI.
         """
         return pulumi.get(self, "enabled")
 
@@ -2174,7 +2178,7 @@ class GetServiceMeshesMeshMeshConfigAccessLogResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The Service grid audit that to the project.
+        (String) The Service grid audit that to the project.
         """
         return pulumi.get(self, "project")
 
@@ -2185,8 +2189,8 @@ class GetServiceMeshesMeshMeshConfigAuditResult(dict):
                  enabled: _builtins.bool,
                  project: _builtins.str):
         """
-        :param _builtins.bool enabled: Whether to enable CNI.
-        :param _builtins.str project: The Service grid audit that to the project.
+        :param _builtins.bool enabled: (Bool) Whether to enable CNI.
+        :param _builtins.str project: (String) The Service grid audit that to the project.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "project", project)
@@ -2195,7 +2199,7 @@ class GetServiceMeshesMeshMeshConfigAuditResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable CNI.
+        (Bool) Whether to enable CNI.
         """
         return pulumi.get(self, "enabled")
 
@@ -2203,7 +2207,7 @@ class GetServiceMeshesMeshMeshConfigAuditResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The Service grid audit that to the project.
+        (String) The Service grid audit that to the project.
         """
         return pulumi.get(self, "project")
 
@@ -2214,8 +2218,8 @@ class GetServiceMeshesMeshMeshConfigControlPlaneLogResult(dict):
                  enabled: _builtins.bool,
                  project: _builtins.str):
         """
-        :param _builtins.bool enabled: Whether to enable CNI.
-        :param _builtins.str project: The Service grid audit that to the project.
+        :param _builtins.bool enabled: (Bool) Whether to enable CNI.
+        :param _builtins.str project: (String) The Service grid audit that to the project.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "project", project)
@@ -2224,7 +2228,7 @@ class GetServiceMeshesMeshMeshConfigControlPlaneLogResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable CNI.
+        (Bool) Whether to enable CNI.
         """
         return pulumi.get(self, "enabled")
 
@@ -2232,7 +2236,7 @@ class GetServiceMeshesMeshMeshConfigControlPlaneLogResult(dict):
     @pulumi.getter
     def project(self) -> _builtins.str:
         """
-        The Service grid audit that to the project.
+        (String) The Service grid audit that to the project.
         """
         return pulumi.get(self, "project")
 
@@ -2243,8 +2247,8 @@ class GetServiceMeshesMeshMeshConfigKialiResult(dict):
                  enabled: _builtins.bool,
                  url: _builtins.str):
         """
-        :param _builtins.bool enabled: Whether to enable CNI.
-        :param _builtins.str url: The service address of the Kiali.
+        :param _builtins.bool enabled: (Bool) Whether to enable CNI.
+        :param _builtins.str url: (String) The service address of the Kiali.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "url", url)
@@ -2253,7 +2257,7 @@ class GetServiceMeshesMeshMeshConfigKialiResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable CNI.
+        (Bool) Whether to enable CNI.
         """
         return pulumi.get(self, "enabled")
 
@@ -2261,7 +2265,7 @@ class GetServiceMeshesMeshMeshConfigKialiResult(dict):
     @pulumi.getter
     def url(self) -> _builtins.str:
         """
-        The service address of the Kiali.
+        (String) The service address of the Kiali.
         """
         return pulumi.get(self, "url")
 
@@ -2276,12 +2280,12 @@ class GetServiceMeshesMeshMeshConfigOpaResult(dict):
                  request_cpu: _builtins.str,
                  request_memory: _builtins.str):
         """
-        :param _builtins.bool enabled: Whether to enable CNI.
-        :param _builtins.str limit_cpu: Sidecar injector Pods on the throttle.
-        :param _builtins.str limit_memory: The memory limit  of the Sidecar injector Pods.
-        :param _builtins.str log_level: The log level of the OPA proxy container .
-        :param _builtins.str request_cpu: The requested cpu the Sidecar injector Pods.
-        :param _builtins.str request_memory: The requested memory the Sidecar injector Pods.
+        :param _builtins.bool enabled: (Bool) Whether to enable CNI.
+        :param _builtins.str limit_cpu: (String) Sidecar injector Pods on the throttle.
+        :param _builtins.str limit_memory: (String) The memory limit  of the Sidecar injector Pods.
+        :param _builtins.str log_level: (String) The log level of the OPA proxy container .
+        :param _builtins.str request_cpu: (String) The requested cpu the Sidecar injector Pods.
+        :param _builtins.str request_memory: (String) The requested memory the Sidecar injector Pods.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "limit_cpu", limit_cpu)
@@ -2294,7 +2298,7 @@ class GetServiceMeshesMeshMeshConfigOpaResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable CNI.
+        (Bool) Whether to enable CNI.
         """
         return pulumi.get(self, "enabled")
 
@@ -2302,7 +2306,7 @@ class GetServiceMeshesMeshMeshConfigOpaResult(dict):
     @pulumi.getter(name="limitCpu")
     def limit_cpu(self) -> _builtins.str:
         """
-        Sidecar injector Pods on the throttle.
+        (String) Sidecar injector Pods on the throttle.
         """
         return pulumi.get(self, "limit_cpu")
 
@@ -2310,7 +2314,7 @@ class GetServiceMeshesMeshMeshConfigOpaResult(dict):
     @pulumi.getter(name="limitMemory")
     def limit_memory(self) -> _builtins.str:
         """
-        The memory limit  of the Sidecar injector Pods.
+        (String) The memory limit  of the Sidecar injector Pods.
         """
         return pulumi.get(self, "limit_memory")
 
@@ -2318,7 +2322,7 @@ class GetServiceMeshesMeshMeshConfigOpaResult(dict):
     @pulumi.getter(name="logLevel")
     def log_level(self) -> _builtins.str:
         """
-        The log level of the OPA proxy container .
+        (String) The log level of the OPA proxy container .
         """
         return pulumi.get(self, "log_level")
 
@@ -2326,7 +2330,7 @@ class GetServiceMeshesMeshMeshConfigOpaResult(dict):
     @pulumi.getter(name="requestCpu")
     def request_cpu(self) -> _builtins.str:
         """
-        The requested cpu the Sidecar injector Pods.
+        (String) The requested cpu the Sidecar injector Pods.
         """
         return pulumi.get(self, "request_cpu")
 
@@ -2334,7 +2338,7 @@ class GetServiceMeshesMeshMeshConfigOpaResult(dict):
     @pulumi.getter(name="requestMemory")
     def request_memory(self) -> _builtins.str:
         """
-        The requested memory the Sidecar injector Pods.
+        (String) The requested memory the Sidecar injector Pods.
         """
         return pulumi.get(self, "request_memory")
 
@@ -2345,8 +2349,8 @@ class GetServiceMeshesMeshMeshConfigPilotResult(dict):
                  http10_enabled: _builtins.bool,
                  trace_sampling: _builtins.float):
         """
-        :param _builtins.bool http10_enabled: Whether to support the HTTP1.0.
-        :param _builtins.float trace_sampling: The  percentage of the Link trace sampling.
+        :param _builtins.bool http10_enabled: (Bool) Whether to support the HTTP1.0.
+        :param _builtins.float trace_sampling: (Float) The  percentage of the Link trace sampling.
         """
         pulumi.set(__self__, "http10_enabled", http10_enabled)
         pulumi.set(__self__, "trace_sampling", trace_sampling)
@@ -2355,7 +2359,7 @@ class GetServiceMeshesMeshMeshConfigPilotResult(dict):
     @pulumi.getter(name="http10Enabled")
     def http10_enabled(self) -> _builtins.bool:
         """
-        Whether to support the HTTP1.0.
+        (Bool) Whether to support the HTTP1.0.
         """
         return pulumi.get(self, "http10_enabled")
 
@@ -2363,7 +2367,7 @@ class GetServiceMeshesMeshMeshConfigPilotResult(dict):
     @pulumi.getter(name="traceSampling")
     def trace_sampling(self) -> _builtins.float:
         """
-        The  percentage of the Link trace sampling.
+        (Float) The  percentage of the Link trace sampling.
         """
         return pulumi.get(self, "trace_sampling")
 
@@ -2374,8 +2378,8 @@ class GetServiceMeshesMeshMeshConfigPrometheusResult(dict):
                  external_url: _builtins.str,
                  use_external: _builtins.bool):
         """
-        :param _builtins.str external_url: The  service addresses of the Prometheus.
-        :param _builtins.bool use_external: Whether to enable external Prometheus.
+        :param _builtins.str external_url: (String) The  service addresses of the Prometheus.
+        :param _builtins.bool use_external: (Bool) Whether to enable external Prometheus.
         """
         pulumi.set(__self__, "external_url", external_url)
         pulumi.set(__self__, "use_external", use_external)
@@ -2384,7 +2388,7 @@ class GetServiceMeshesMeshMeshConfigPrometheusResult(dict):
     @pulumi.getter(name="externalUrl")
     def external_url(self) -> _builtins.str:
         """
-        The  service addresses of the Prometheus.
+        (String) The  service addresses of the Prometheus.
         """
         return pulumi.get(self, "external_url")
 
@@ -2392,7 +2396,7 @@ class GetServiceMeshesMeshMeshConfigPrometheusResult(dict):
     @pulumi.getter(name="useExternal")
     def use_external(self) -> _builtins.bool:
         """
-        Whether to enable external Prometheus.
+        (Bool) Whether to enable external Prometheus.
         """
         return pulumi.get(self, "use_external")
 
@@ -2406,11 +2410,11 @@ class GetServiceMeshesMeshMeshConfigProxyResult(dict):
                  request_cpu: _builtins.str,
                  request_memory: _builtins.str):
         """
-        :param _builtins.str cluster_domain: The domain name of the Cluster.
-        :param _builtins.str limit_cpu: Sidecar injector Pods on the throttle.
-        :param _builtins.str limit_memory: The memory limit  of the Sidecar injector Pods.
-        :param _builtins.str request_cpu: The requested cpu the Sidecar injector Pods.
-        :param _builtins.str request_memory: The requested memory the Sidecar injector Pods.
+        :param _builtins.str cluster_domain: (String) The domain name of the Cluster.
+        :param _builtins.str limit_cpu: (String) Sidecar injector Pods on the throttle.
+        :param _builtins.str limit_memory: (String) The memory limit  of the Sidecar injector Pods.
+        :param _builtins.str request_cpu: (String) The requested cpu the Sidecar injector Pods.
+        :param _builtins.str request_memory: (String) The requested memory the Sidecar injector Pods.
         """
         pulumi.set(__self__, "cluster_domain", cluster_domain)
         pulumi.set(__self__, "limit_cpu", limit_cpu)
@@ -2422,7 +2426,7 @@ class GetServiceMeshesMeshMeshConfigProxyResult(dict):
     @pulumi.getter(name="clusterDomain")
     def cluster_domain(self) -> _builtins.str:
         """
-        The domain name of the Cluster.
+        (String) The domain name of the Cluster.
         """
         return pulumi.get(self, "cluster_domain")
 
@@ -2430,7 +2434,7 @@ class GetServiceMeshesMeshMeshConfigProxyResult(dict):
     @pulumi.getter(name="limitCpu")
     def limit_cpu(self) -> _builtins.str:
         """
-        Sidecar injector Pods on the throttle.
+        (String) Sidecar injector Pods on the throttle.
         """
         return pulumi.get(self, "limit_cpu")
 
@@ -2438,7 +2442,7 @@ class GetServiceMeshesMeshMeshConfigProxyResult(dict):
     @pulumi.getter(name="limitMemory")
     def limit_memory(self) -> _builtins.str:
         """
-        The memory limit  of the Sidecar injector Pods.
+        (String) The memory limit  of the Sidecar injector Pods.
         """
         return pulumi.get(self, "limit_memory")
 
@@ -2446,7 +2450,7 @@ class GetServiceMeshesMeshMeshConfigProxyResult(dict):
     @pulumi.getter(name="requestCpu")
     def request_cpu(self) -> _builtins.str:
         """
-        The requested cpu the Sidecar injector Pods.
+        (String) The requested cpu the Sidecar injector Pods.
         """
         return pulumi.get(self, "request_cpu")
 
@@ -2454,7 +2458,7 @@ class GetServiceMeshesMeshMeshConfigProxyResult(dict):
     @pulumi.getter(name="requestMemory")
     def request_memory(self) -> _builtins.str:
         """
-        The requested memory the Sidecar injector Pods.
+        (String) The requested memory the Sidecar injector Pods.
         """
         return pulumi.get(self, "request_memory")
 
@@ -2471,14 +2475,14 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
                  request_memory: _builtins.str,
                  sidecar_injector_webhook_as_yaml: _builtins.str):
         """
-        :param _builtins.bool auto_injection_policy_enabled: Whether to enable by Pod Annotations automatic injection Sidecar.
-        :param _builtins.bool enable_namespaces_by_default: Whether it is the all namespaces you turn on the auto injection capabilities.
+        :param _builtins.bool auto_injection_policy_enabled: (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
+        :param _builtins.bool enable_namespaces_by_default: (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
         :param Sequence['GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationArgs'] init_cni_configurations: The configuration of the CNI
-        :param _builtins.str limit_cpu: Sidecar injector Pods on the throttle.
-        :param _builtins.str limit_memory: The memory limit  of the Sidecar injector Pods.
-        :param _builtins.str request_cpu: The requested cpu the Sidecar injector Pods.
-        :param _builtins.str request_memory: The requested memory the Sidecar injector Pods.
-        :param _builtins.str sidecar_injector_webhook_as_yaml: Other automatic injection Sidecar configuration (in YAML format).
+        :param _builtins.str limit_cpu: (String) Sidecar injector Pods on the throttle.
+        :param _builtins.str limit_memory: (String) The memory limit  of the Sidecar injector Pods.
+        :param _builtins.str request_cpu: (String) The requested cpu the Sidecar injector Pods.
+        :param _builtins.str request_memory: (String) The requested memory the Sidecar injector Pods.
+        :param _builtins.str sidecar_injector_webhook_as_yaml: (String) Other automatic injection Sidecar configuration (in YAML format).
         """
         pulumi.set(__self__, "auto_injection_policy_enabled", auto_injection_policy_enabled)
         pulumi.set(__self__, "enable_namespaces_by_default", enable_namespaces_by_default)
@@ -2493,7 +2497,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
     @pulumi.getter(name="autoInjectionPolicyEnabled")
     def auto_injection_policy_enabled(self) -> _builtins.bool:
         """
-        Whether to enable by Pod Annotations automatic injection Sidecar.
+        (Bool) Whether to enable by Pod Annotations automatic injection Sidecar.
         """
         return pulumi.get(self, "auto_injection_policy_enabled")
 
@@ -2501,7 +2505,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
     @pulumi.getter(name="enableNamespacesByDefault")
     def enable_namespaces_by_default(self) -> _builtins.bool:
         """
-        Whether it is the all namespaces you turn on the auto injection capabilities.
+        (Bool) Whether it is the all namespaces you turn on the auto injection capabilities.
         """
         return pulumi.get(self, "enable_namespaces_by_default")
 
@@ -2517,7 +2521,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
     @pulumi.getter(name="limitCpu")
     def limit_cpu(self) -> _builtins.str:
         """
-        Sidecar injector Pods on the throttle.
+        (String) Sidecar injector Pods on the throttle.
         """
         return pulumi.get(self, "limit_cpu")
 
@@ -2525,7 +2529,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
     @pulumi.getter(name="limitMemory")
     def limit_memory(self) -> _builtins.str:
         """
-        The memory limit  of the Sidecar injector Pods.
+        (String) The memory limit  of the Sidecar injector Pods.
         """
         return pulumi.get(self, "limit_memory")
 
@@ -2533,7 +2537,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
     @pulumi.getter(name="requestCpu")
     def request_cpu(self) -> _builtins.str:
         """
-        The requested cpu the Sidecar injector Pods.
+        (String) The requested cpu the Sidecar injector Pods.
         """
         return pulumi.get(self, "request_cpu")
 
@@ -2541,7 +2545,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
     @pulumi.getter(name="requestMemory")
     def request_memory(self) -> _builtins.str:
         """
-        The requested memory the Sidecar injector Pods.
+        (String) The requested memory the Sidecar injector Pods.
         """
         return pulumi.get(self, "request_memory")
 
@@ -2549,7 +2553,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorResult(dict):
     @pulumi.getter(name="sidecarInjectorWebhookAsYaml")
     def sidecar_injector_webhook_as_yaml(self) -> _builtins.str:
         """
-        Other automatic injection Sidecar configuration (in YAML format).
+        (String) Other automatic injection Sidecar configuration (in YAML format).
         """
         return pulumi.get(self, "sidecar_injector_webhook_as_yaml")
 
@@ -2560,8 +2564,8 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationResult(di
                  enabled: _builtins.bool,
                  exclude_namespaces: _builtins.str):
         """
-        :param _builtins.bool enabled: Whether to enable CNI.
-        :param _builtins.str exclude_namespaces: The excluded namespace of the CNI.
+        :param _builtins.bool enabled: (Bool) Whether to enable CNI.
+        :param _builtins.str exclude_namespaces: (String) The excluded namespace of the CNI.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "exclude_namespaces", exclude_namespaces)
@@ -2570,7 +2574,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationResult(di
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Whether to enable CNI.
+        (Bool) Whether to enable CNI.
         """
         return pulumi.get(self, "enabled")
 
@@ -2578,7 +2582,7 @@ class GetServiceMeshesMeshMeshConfigSidecarInjectorInitCniConfigurationResult(di
     @pulumi.getter(name="excludeNamespaces")
     def exclude_namespaces(self) -> _builtins.str:
         """
-        The excluded namespace of the CNI.
+        (String) The excluded namespace of the CNI.
         """
         return pulumi.get(self, "exclude_namespaces")
 
@@ -2590,9 +2594,9 @@ class GetServiceMeshesMeshNetworkResult(dict):
                  vpc_id: _builtins.str,
                  vswitche_lists: Sequence[_builtins.str]):
         """
-        :param _builtins.str security_group_id: The ID of the Security group
-        :param _builtins.str vpc_id: The ID of the VPC.
-        :param Sequence[_builtins.str] vswitche_lists: The list of Virtual Switch.
+        :param _builtins.str security_group_id: (String) The ID of the Security group
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param Sequence[_builtins.str] vswitche_lists: (List) The list of Virtual Switch.
         """
         pulumi.set(__self__, "security_group_id", security_group_id)
         pulumi.set(__self__, "vpc_id", vpc_id)
@@ -2602,7 +2606,7 @@ class GetServiceMeshesMeshNetworkResult(dict):
     @pulumi.getter(name="securityGroupId")
     def security_group_id(self) -> _builtins.str:
         """
-        The ID of the Security group
+        (String) The ID of the Security group
         """
         return pulumi.get(self, "security_group_id")
 
@@ -2610,7 +2614,7 @@ class GetServiceMeshesMeshNetworkResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2618,7 +2622,7 @@ class GetServiceMeshesMeshNetworkResult(dict):
     @pulumi.getter(name="vswitcheLists")
     def vswitche_lists(self) -> Sequence[_builtins.str]:
         """
-        The list of Virtual Switch.
+        (List) The list of Virtual Switch.
         """
         return pulumi.get(self, "vswitche_lists")
 
@@ -2631,10 +2635,10 @@ class GetVersionsVersionResult(dict):
                  version: _builtins.str):
         """
         :param _builtins.str edition: The edition of the ASM instance. Valid values:
-               - Default: Standard Edition
-               - Pro: Professional Edition
-        :param _builtins.str id: The ASM version id. It formats as `<edition>:<version>`.
-        :param _builtins.str version: A list of Service Mesh Service Meshes. Each element contains the following attributes:
+               - `Default`: `Standard` Edition
+               - `Pro`: Professional Edition
+        :param _builtins.str id: (String) The ASM version id. It formats as `<edition>:<version>`.
+        :param _builtins.str version: (String) The AMS version.
         """
         pulumi.set(__self__, "edition", edition)
         pulumi.set(__self__, "id", id)
@@ -2645,8 +2649,8 @@ class GetVersionsVersionResult(dict):
     def edition(self) -> _builtins.str:
         """
         The edition of the ASM instance. Valid values:
-        - Default: Standard Edition
-        - Pro: Professional Edition
+        - `Default`: `Standard` Edition
+        - `Pro`: Professional Edition
         """
         return pulumi.get(self, "edition")
 
@@ -2654,7 +2658,7 @@ class GetVersionsVersionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ASM version id. It formats as `<edition>:<version>`.
+        (String) The ASM version id. It formats as `<edition>:<version>`.
         """
         return pulumi.get(self, "id")
 
@@ -2662,7 +2666,7 @@ class GetVersionsVersionResult(dict):
     @pulumi.getter
     def version(self) -> _builtins.str:
         """
-        A list of Service Mesh Service Meshes. Each element contains the following attributes:
+        (String) The AMS version.
         """
         return pulumi.get(self, "version")
 

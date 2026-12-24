@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetNetworkAclsResult {
+    /**
+     * @return A list of Network Acls.
+     * 
+     */
     private List<GetNetworkAclsAcl> acls;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -22,15 +26,43 @@ public final class GetNetworkAclsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Network Acl names.
+     * 
+     */
     private List<String> names;
+    /**
+     * @return (String) The name of the network ACL.
+     * 
+     */
     private @Nullable String networkAclName;
     private @Nullable String outputFile;
+    /**
+     * @return (String) The ID of the associated resource.
+     * 
+     */
     private @Nullable String resourceId;
+    /**
+     * @return (String) The type of the associated resource.
+     * 
+     */
     private @Nullable String resourceType;
+    /**
+     * @return (String) The state of the associated resource.
+     * 
+     */
     private @Nullable String status;
+    /**
+     * @return (String) The ID of the associated VPC.
+     * 
+     */
     private @Nullable String vpcId;
 
     private GetNetworkAclsResult() {}
+    /**
+     * @return A list of Network Acls.
+     * 
+     */
     public List<GetNetworkAclsAcl> acls() {
         return this.acls;
     }
@@ -47,24 +79,48 @@ public final class GetNetworkAclsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Network Acl names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
+    /**
+     * @return (String) The name of the network ACL.
+     * 
+     */
     public Optional<String> networkAclName() {
         return Optional.ofNullable(this.networkAclName);
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return (String) The ID of the associated resource.
+     * 
+     */
     public Optional<String> resourceId() {
         return Optional.ofNullable(this.resourceId);
     }
+    /**
+     * @return (String) The type of the associated resource.
+     * 
+     */
     public Optional<String> resourceType() {
         return Optional.ofNullable(this.resourceType);
     }
+    /**
+     * @return (String) The state of the associated resource.
+     * 
+     */
     public Optional<String> status() {
         return Optional.ofNullable(this.status);
     }
+    /**
+     * @return (String) The ID of the associated VPC.
+     * 
+     */
     public Optional<String> vpcId() {
         return Optional.ofNullable(this.vpcId);
     }

@@ -226,7 +226,7 @@ namespace Pulumi.AliCloud.ThreatDetection
     public sealed class GetCheckItemConfigsResult
     {
         /// <summary>
-        /// A list of Check Item Config Entries. Each element contains the following attributes:
+        /// A list of Check Item Config Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetCheckItemConfigsConfigResult> Configs;
         /// <summary>
@@ -234,7 +234,7 @@ namespace Pulumi.AliCloud.ThreatDetection
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Check Item Config IDs.
+        /// (List) A list of Check Item Config IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? Lang;

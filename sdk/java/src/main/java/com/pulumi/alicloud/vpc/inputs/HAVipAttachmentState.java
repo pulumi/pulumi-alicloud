@@ -47,7 +47,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * . Field &#39;havip_id&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_id&#39; instead.
+     * . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
      * 
      * @deprecated Field &#39;havip_id&#39; has been deprecated since provider version 1.211.0. New field &#39;ha_vip_id&#39; instead.
      * 
@@ -57,7 +57,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
     private @Nullable Output<String> havipId;
 
     /**
-     * @return . Field &#39;havip_id&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_id&#39; instead.
+     * @return . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
      * 
      * @deprecated Field &#39;havip_id&#39; has been deprecated since provider version 1.211.0. New field &#39;ha_vip_id&#39; instead.
      * 
@@ -83,14 +83,14 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+     * The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
      * 
      */
     @Import(name="instanceType")
     private @Nullable Output<String> instanceType;
 
     /**
-     * @return The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+     * @return The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
      * 
      */
     public Optional<Output<String>> instanceType() {
@@ -98,14 +98,14 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
     }
 
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Optional<Output<String>> status() {
@@ -184,7 +184,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param havipId . Field &#39;havip_id&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_id&#39; instead.
+         * @param havipId . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
          * 
          * @return builder
          * 
@@ -198,7 +198,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param havipId . Field &#39;havip_id&#39; has been deprecated from provider version 1.259.0. New field &#39;ha_vip_id&#39; instead.
+         * @param havipId . Field `havipId` has been deprecated from provider version 1.259.0. New field `haVipId` instead.
          * 
          * @return builder
          * 
@@ -232,7 +232,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceType The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+         * @param instanceType The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
          * 
          * @return builder
          * 
@@ -243,7 +243,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param instanceType The type of the instance to be associated with the HAVIP. Valid values: * `EcsInstance`: an ECS instance * `NetworkInterface`: an ENI. If you want to associate the HAVIP with an ENI, this parameter is required.
+         * @param instanceType The type of the instance to be associated with the HAVIP. Valid values: `EcsInstance` (an ECS instance) and `NetworkInterface` (an ENI). If you want to associate the HAVIP with an ENI, this parameter is required.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class HAVipAttachmentState extends com.pulumi.resources.ResourceArg
         }
 
         /**
-         * @param status The status of the resource
+         * @param status (String) The status of the resource
          * 
          * @return builder
          * 

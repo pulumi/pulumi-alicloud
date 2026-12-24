@@ -12,98 +12,98 @@ import java.util.Objects;
 @CustomType
 public final class GetSchedulesSchedule {
     /**
-     * @return The CRON expression of the time-based schedule to be created.
+     * @return (String) The CRON expression of the time-based schedule to be created.
      * 
      */
     private String cronExpression;
     /**
-     * @return The description of the time-based schedule to be created.
+     * @return (String) The description of the time-based schedule to be created.
      * 
      */
     private String description;
     /**
-     * @return Specifies whether to enable the time-based schedule you want to create.
+     * @return (Bool) Specifies whether to enable the time-based schedule you want to create.
      * 
      */
     private Boolean enable;
     /**
-     * @return The ID of the Schedule.
+     * @return (String) The ID of the Schedule.
      * 
      */
     private String id;
     /**
-     * @return The time when the time-based schedule was last updated.
+     * @return (String) The time when the time-based schedule was last updated.
      * 
      */
     private String lastModifiedTime;
     /**
-     * @return The trigger message of the time-based schedule to be created. It must be in JSON object format.
+     * @return (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
      * 
      */
     private String payload;
     /**
-     * @return The ID of the time-based schedule.
+     * @return (String) The ID of the time-based schedule.
      * 
      */
     private String scheduleId;
     /**
-     * @return The name of the time-based schedule to be created.
+     * @return (String) The name of the time-based schedule to be created.
      * 
      */
     private String scheduleName;
 
     private GetSchedulesSchedule() {}
     /**
-     * @return The CRON expression of the time-based schedule to be created.
+     * @return (String) The CRON expression of the time-based schedule to be created.
      * 
      */
     public String cronExpression() {
         return this.cronExpression;
     }
     /**
-     * @return The description of the time-based schedule to be created.
+     * @return (String) The description of the time-based schedule to be created.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return Specifies whether to enable the time-based schedule you want to create.
+     * @return (Bool) Specifies whether to enable the time-based schedule you want to create.
      * 
      */
     public Boolean enable() {
         return this.enable;
     }
     /**
-     * @return The ID of the Schedule.
+     * @return (String) The ID of the Schedule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The time when the time-based schedule was last updated.
+     * @return (String) The time when the time-based schedule was last updated.
      * 
      */
     public String lastModifiedTime() {
         return this.lastModifiedTime;
     }
     /**
-     * @return The trigger message of the time-based schedule to be created. It must be in JSON object format.
+     * @return (String) The trigger message of the time-based schedule to be created. It must be in JSON object format.
      * 
      */
     public String payload() {
         return this.payload;
     }
     /**
-     * @return The ID of the time-based schedule.
+     * @return (String) The ID of the time-based schedule.
      * 
      */
     public String scheduleId() {
         return this.scheduleId;
     }
     /**
-     * @return The name of the time-based schedule to be created.
+     * @return (String) The name of the time-based schedule to be created.
      * 
      */
     public String scheduleName() {

@@ -109,9 +109,9 @@ public class CustomDeploymentSet extends com.pulumi.resources.CustomResource {
     /**
      * Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
      * 
-     * Default value: 3
+     * Default value: `3`
      * 
-     * &gt; **NOTE:**  This parameter takes effect only when &#39;Strategy = AvailabilityGroup.
+     * &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
      * 
      */
     @Export(name="groupCount", refs={Integer.class}, tree="[0]")
@@ -120,9 +120,9 @@ public class CustomDeploymentSet extends com.pulumi.resources.CustomResource {
     /**
      * @return Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
      * 
-     * Default value: 3
+     * Default value: `3`
      * 
-     * &gt; **NOTE:**  This parameter takes effect only when &#39;Strategy = AvailabilityGroup.
+     * &gt; **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
      * 
      */
     public Output<Optional<Integer>> groupCount() {
@@ -133,7 +133,7 @@ public class CustomDeploymentSet extends com.pulumi.resources.CustomResource {
      * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
      * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
      * 
-     * Default value: CancelMembershipAndStart.
+     * Default value: `CancelMembershipAndStart`.
      * 
      */
     @Export(name="onUnableToRedeployFailedInstance", refs={String.class}, tree="[0]")
@@ -144,21 +144,21 @@ public class CustomDeploymentSet extends com.pulumi.resources.CustomResource {
      * - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
      * - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
      * 
-     * Default value: CancelMembershipAndStart.
+     * Default value: `CancelMembershipAndStart`.
      * 
      */
     public Output<Optional<String>> onUnableToRedeployFailedInstance() {
         return Codegen.optional(this.onUnableToRedeployFailedInstance);
     }
     /**
-     * The status of the resource
+     * (String) The status of the resource
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return (String) The status of the resource
      * 
      */
     public Output<String> status() {
@@ -170,7 +170,7 @@ public class CustomDeploymentSet extends com.pulumi.resources.CustomResource {
      * - `AvailabilityGroup`: the high availability policy of the deployment set group.
      * - `LowLatency`: Network low latency policy.
      * 
-     * Default value: Availability.
+     * Default value: `Availability`.
      * 
      */
     @Export(name="strategy", refs={String.class}, tree="[0]")
@@ -182,7 +182,7 @@ public class CustomDeploymentSet extends com.pulumi.resources.CustomResource {
      * - `AvailabilityGroup`: the high availability policy of the deployment set group.
      * - `LowLatency`: Network low latency policy.
      * 
-     * Default value: Availability.
+     * Default value: `Availability`.
      * 
      */
     public Output<String> strategy() {

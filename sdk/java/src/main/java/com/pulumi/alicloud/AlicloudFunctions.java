@@ -4,6 +4,12 @@
 package com.pulumi.alicloud;
 
 import com.pulumi.alicloud.Utilities;
+import com.pulumi.alicloud.inputs.ArnBuildArgs;
+import com.pulumi.alicloud.inputs.ArnBuildPlainArgs;
+import com.pulumi.alicloud.inputs.ArnParseArgs;
+import com.pulumi.alicloud.inputs.ArnParsePlainArgs;
+import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+import com.pulumi.alicloud.inputs.GetAppStreamingAppsPlainArgs;
 import com.pulumi.alicloud.inputs.GetFileCrc64ChecksumArgs;
 import com.pulumi.alicloud.inputs.GetFileCrc64ChecksumPlainArgs;
 import com.pulumi.alicloud.inputs.GetMscSubContactVerificationMessageArgs;
@@ -18,7 +24,9 @@ import com.pulumi.alicloud.inputs.GetRegionsArgs;
 import com.pulumi.alicloud.inputs.GetRegionsPlainArgs;
 import com.pulumi.alicloud.inputs.GetZonesArgs;
 import com.pulumi.alicloud.inputs.GetZonesPlainArgs;
+import com.pulumi.alicloud.outputs.ArnParseResult;
 import com.pulumi.alicloud.outputs.GetAccountResult;
+import com.pulumi.alicloud.outputs.GetAppStreamingAppsResult;
 import com.pulumi.alicloud.outputs.GetCallerIdentityResult;
 import com.pulumi.alicloud.outputs.GetFileCrc64ChecksumResult;
 import com.pulumi.alicloud.outputs.GetMscSubContactVerificationMessageResult;
@@ -33,11 +41,190 @@ import com.pulumi.deployment.Deployment;
 import com.pulumi.deployment.InvokeOptions;
 import com.pulumi.deployment.InvokeOutputOptions;
 import com.pulumi.resources.InvokeArgs;
+import java.lang.String;
+import java.lang.Void;
 import java.util.concurrent.CompletableFuture;
 
 public final class AlicloudFunctions {
     /**
+     * Builds an ARN from its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     */
+    public static Output<Void> arnBuild(String service, String region, String accountId, String resource) {
+        return arnBuild(service, region, accountId, resource, InvokeOptions.Empty);
+    }
+    /**
+     * Builds an ARN from its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     */
+    public static CompletableFuture<Void> arnBuildPlain(String service, String region, String accountId, String resource) {
+        return arnBuildPlain(service, region, accountId, resource, InvokeOptions.Empty);
+    }
+    /**
+     * Builds an ARN from its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     */
+    public static Output<Void> arnBuild(String service, String region, String accountId, String resource, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:index/arnBuild:arnBuild", TypeShape.of(Void.class), ArnBuildPlainArgs.builder().service(service).region(region).accountId(accountId).resource(resource).build(), Utilities.withVersion(options));
+    }
+    /**
+     * Builds an ARN from its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     */
+    public static Output<Void> arnBuild(String service, String region, String accountId, String resource, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:index/arnBuild:arnBuild", TypeShape.of(Void.class), ArnBuildPlainArgs.builder().service(service).region(region).accountId(accountId).resource(resource).build(), Utilities.withVersion(options));
+    }
+    /**
+     * Builds an ARN from its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     */
+    public static CompletableFuture<Void> arnBuildPlain(String service, String region, String accountId, String resource, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:index/arnBuild:arnBuild", TypeShape.of(Void.class), ArnBuildPlainArgs.builder().service(service).region(region).accountId(accountId).resource(resource).build(), Utilities.withVersion(options));
+    }
+    /**
+     * Parses an ARN into its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     * ## Return Type
+     * 
+     * An object with the following attributes:
+     * 
+     * * `service` (String) RAM code of the Alibaba Cloud service, such as `ecs`, `oss`, `ram`, `fc`, `mns`, `fnf`, or `kms`.
+     * * `region` (String) Region of the resource, such as `cn-hangzhou`. Empty for services that carry no region component, such as `ram`.
+     * * `accountId` (String) ID of the Alibaba Cloud account.
+     * * `resource` (String) Service-specific resource path, typically composed of a resource type and identifier, such as `instance/i-bp1234567890abcdef`.
+     * 
+     */
+    public static Output<ArnParseResult> arnParse(String arn) {
+        return arnParse(arn, InvokeOptions.Empty);
+    }
+    /**
+     * Parses an ARN into its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     * ## Return Type
+     * 
+     * An object with the following attributes:
+     * 
+     * * `service` (String) RAM code of the Alibaba Cloud service, such as `ecs`, `oss`, `ram`, `fc`, `mns`, `fnf`, or `kms`.
+     * * `region` (String) Region of the resource, such as `cn-hangzhou`. Empty for services that carry no region component, such as `ram`.
+     * * `accountId` (String) ID of the Alibaba Cloud account.
+     * * `resource` (String) Service-specific resource path, typically composed of a resource type and identifier, such as `instance/i-bp1234567890abcdef`.
+     * 
+     */
+    public static CompletableFuture<ArnParseResult> arnParsePlain(String arn) {
+        return arnParsePlain(arn, InvokeOptions.Empty);
+    }
+    /**
+     * Parses an ARN into its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     * ## Return Type
+     * 
+     * An object with the following attributes:
+     * 
+     * * `service` (String) RAM code of the Alibaba Cloud service, such as `ecs`, `oss`, `ram`, `fc`, `mns`, `fnf`, or `kms`.
+     * * `region` (String) Region of the resource, such as `cn-hangzhou`. Empty for services that carry no region component, such as `ram`.
+     * * `accountId` (String) ID of the Alibaba Cloud account.
+     * * `resource` (String) Service-specific resource path, typically composed of a resource type and identifier, such as `instance/i-bp1234567890abcdef`.
+     * 
+     */
+    public static Output<ArnParseResult> arnParse(String arn, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:index/arnParse:arnParse", TypeShape.of(ArnParseResult.class), ArnParsePlainArgs.builder().arn(arn).build(), Utilities.withVersion(options));
+    }
+    /**
+     * Parses an ARN into its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     * ## Return Type
+     * 
+     * An object with the following attributes:
+     * 
+     * * `service` (String) RAM code of the Alibaba Cloud service, such as `ecs`, `oss`, `ram`, `fc`, `mns`, `fnf`, or `kms`.
+     * * `region` (String) Region of the resource, such as `cn-hangzhou`. Empty for services that carry no region component, such as `ram`.
+     * * `accountId` (String) ID of the Alibaba Cloud account.
+     * * `resource` (String) Service-specific resource path, typically composed of a resource type and identifier, such as `instance/i-bp1234567890abcdef`.
+     * 
+     */
+    public static Output<ArnParseResult> arnParse(String arn, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:index/arnParse:arnParse", TypeShape.of(ArnParseResult.class), ArnParsePlainArgs.builder().arn(arn).build(), Utilities.withVersion(options));
+    }
+    /**
+     * Parses an ARN into its constituent parts.
+     * 
+     * See the [Alibaba Cloud documentation](https://www.alibabacloud.com/help/en/ram/policy-elements) for additional information on Alibaba Cloud Resource Names (ARNs).
+     * 
+     * &gt; **NOTE:** Available since v2.0.0-beta3.
+     * 
+     * ## Signature
+     * 
+     * ## Return Type
+     * 
+     * An object with the following attributes:
+     * 
+     * * `service` (String) RAM code of the Alibaba Cloud service, such as `ecs`, `oss`, `ram`, `fc`, `mns`, `fnf`, or `kms`.
+     * * `region` (String) Region of the resource, such as `cn-hangzhou`. Empty for services that carry no region component, such as `ram`.
+     * * `accountId` (String) ID of the Alibaba Cloud account.
+     * * `resource` (String) Service-specific resource path, typically composed of a resource type and identifier, such as `instance/i-bp1234567890abcdef`.
+     * 
+     */
+    public static CompletableFuture<ArnParseResult> arnParsePlain(String arn, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:index/arnParse:arnParse", TypeShape.of(ArnParseResult.class), ArnParsePlainArgs.builder().arn(arn).build(), Utilities.withVersion(options));
+    }
+    /**
      * This data source provides information about the current account.
+     * 
+     * &gt; **NOTE:** Available since v1.15.0+.
      * 
      * ## Example Usage
      * 
@@ -77,6 +264,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides information about the current account.
      * 
+     * &gt; **NOTE:** Available since v1.15.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -114,6 +303,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides information about the current account.
+     * 
+     * &gt; **NOTE:** Available since v1.15.0+.
      * 
      * ## Example Usage
      * 
@@ -153,6 +344,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides information about the current account.
      * 
+     * &gt; **NOTE:** Available since v1.15.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -190,6 +383,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides information about the current account.
+     * 
+     * &gt; **NOTE:** Available since v1.15.0+.
      * 
      * ## Example Usage
      * 
@@ -229,6 +424,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides information about the current account.
      * 
+     * &gt; **NOTE:** Available since v1.15.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -267,6 +464,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides information about the current account.
      * 
+     * &gt; **NOTE:** Available since v1.15.0+.
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -303,9 +502,625 @@ public final class AlicloudFunctions {
         return Deployment.getInstance().invokeAsync("alicloud:index/getAccount:getAccount", TypeShape.of(GetAccountResult.class), args, Utilities.withVersion(options));
     }
     /**
+     * This data source provides the published applications of App Streaming (WUYING Cloud App) under the current Alibaba Cloud account.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Using a RAM user or STS credential requires the `appstreaming:ListPublishedApps` permission.
+     * 
+     * &gt; **NOTE:** The `appstream-center` API is served only from `cn-shanghai` and `ap-southeast-1`. Configure the provider `region` to one of them.
+     * 
+     * &gt; **NOTE:** The endpoint can be overridden with the `ALIBABA_CLOUD_ENDPOINT_APPSTREAM_CENTER` environment variable.
+     * 
+     * &gt; **NOTE:** The result is counted per delivery group and application combination. An application deployed in several published delivery groups is returned once per group and appears once in `ids`. Records are sorted by `appInstanceGroupId` and then `appId`, and repeated delivery group and application records are collapsed, so the result stays stable across refreshes.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .build());
+     * 
+     *         ctx.export("appStreamingAppIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by application and delivery group
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .appName("office")
+     *             .appInstanceGroupName("office-group")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAppStreamingAppsResult> getAppStreamingApps() {
+        return getAppStreamingApps(GetAppStreamingAppsArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the published applications of App Streaming (WUYING Cloud App) under the current Alibaba Cloud account.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Using a RAM user or STS credential requires the `appstreaming:ListPublishedApps` permission.
+     * 
+     * &gt; **NOTE:** The `appstream-center` API is served only from `cn-shanghai` and `ap-southeast-1`. Configure the provider `region` to one of them.
+     * 
+     * &gt; **NOTE:** The endpoint can be overridden with the `ALIBABA_CLOUD_ENDPOINT_APPSTREAM_CENTER` environment variable.
+     * 
+     * &gt; **NOTE:** The result is counted per delivery group and application combination. An application deployed in several published delivery groups is returned once per group and appears once in `ids`. Records are sorted by `appInstanceGroupId` and then `appId`, and repeated delivery group and application records are collapsed, so the result stays stable across refreshes.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .build());
+     * 
+     *         ctx.export("appStreamingAppIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by application and delivery group
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .appName("office")
+     *             .appInstanceGroupName("office-group")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAppStreamingAppsResult> getAppStreamingAppsPlain() {
+        return getAppStreamingAppsPlain(GetAppStreamingAppsPlainArgs.Empty, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the published applications of App Streaming (WUYING Cloud App) under the current Alibaba Cloud account.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Using a RAM user or STS credential requires the `appstreaming:ListPublishedApps` permission.
+     * 
+     * &gt; **NOTE:** The `appstream-center` API is served only from `cn-shanghai` and `ap-southeast-1`. Configure the provider `region` to one of them.
+     * 
+     * &gt; **NOTE:** The endpoint can be overridden with the `ALIBABA_CLOUD_ENDPOINT_APPSTREAM_CENTER` environment variable.
+     * 
+     * &gt; **NOTE:** The result is counted per delivery group and application combination. An application deployed in several published delivery groups is returned once per group and appears once in `ids`. Records are sorted by `appInstanceGroupId` and then `appId`, and repeated delivery group and application records are collapsed, so the result stays stable across refreshes.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .build());
+     * 
+     *         ctx.export("appStreamingAppIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by application and delivery group
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .appName("office")
+     *             .appInstanceGroupName("office-group")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAppStreamingAppsResult> getAppStreamingApps(GetAppStreamingAppsArgs args) {
+        return getAppStreamingApps(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the published applications of App Streaming (WUYING Cloud App) under the current Alibaba Cloud account.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Using a RAM user or STS credential requires the `appstreaming:ListPublishedApps` permission.
+     * 
+     * &gt; **NOTE:** The `appstream-center` API is served only from `cn-shanghai` and `ap-southeast-1`. Configure the provider `region` to one of them.
+     * 
+     * &gt; **NOTE:** The endpoint can be overridden with the `ALIBABA_CLOUD_ENDPOINT_APPSTREAM_CENTER` environment variable.
+     * 
+     * &gt; **NOTE:** The result is counted per delivery group and application combination. An application deployed in several published delivery groups is returned once per group and appears once in `ids`. Records are sorted by `appInstanceGroupId` and then `appId`, and repeated delivery group and application records are collapsed, so the result stays stable across refreshes.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .build());
+     * 
+     *         ctx.export("appStreamingAppIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by application and delivery group
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .appName("office")
+     *             .appInstanceGroupName("office-group")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAppStreamingAppsResult> getAppStreamingAppsPlain(GetAppStreamingAppsPlainArgs args) {
+        return getAppStreamingAppsPlain(args, InvokeOptions.Empty);
+    }
+    /**
+     * This data source provides the published applications of App Streaming (WUYING Cloud App) under the current Alibaba Cloud account.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Using a RAM user or STS credential requires the `appstreaming:ListPublishedApps` permission.
+     * 
+     * &gt; **NOTE:** The `appstream-center` API is served only from `cn-shanghai` and `ap-southeast-1`. Configure the provider `region` to one of them.
+     * 
+     * &gt; **NOTE:** The endpoint can be overridden with the `ALIBABA_CLOUD_ENDPOINT_APPSTREAM_CENTER` environment variable.
+     * 
+     * &gt; **NOTE:** The result is counted per delivery group and application combination. An application deployed in several published delivery groups is returned once per group and appears once in `ids`. Records are sorted by `appInstanceGroupId` and then `appId`, and repeated delivery group and application records are collapsed, so the result stays stable across refreshes.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .build());
+     * 
+     *         ctx.export("appStreamingAppIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by application and delivery group
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .appName("office")
+     *             .appInstanceGroupName("office-group")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAppStreamingAppsResult> getAppStreamingApps(GetAppStreamingAppsArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invoke("alicloud:index/getAppStreamingApps:getAppStreamingApps", TypeShape.of(GetAppStreamingAppsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the published applications of App Streaming (WUYING Cloud App) under the current Alibaba Cloud account.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Using a RAM user or STS credential requires the `appstreaming:ListPublishedApps` permission.
+     * 
+     * &gt; **NOTE:** The `appstream-center` API is served only from `cn-shanghai` and `ap-southeast-1`. Configure the provider `region` to one of them.
+     * 
+     * &gt; **NOTE:** The endpoint can be overridden with the `ALIBABA_CLOUD_ENDPOINT_APPSTREAM_CENTER` environment variable.
+     * 
+     * &gt; **NOTE:** The result is counted per delivery group and application combination. An application deployed in several published delivery groups is returned once per group and appears once in `ids`. Records are sorted by `appInstanceGroupId` and then `appId`, and repeated delivery group and application records are collapsed, so the result stays stable across refreshes.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .build());
+     * 
+     *         ctx.export("appStreamingAppIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by application and delivery group
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .appName("office")
+     *             .appInstanceGroupName("office-group")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static Output<GetAppStreamingAppsResult> getAppStreamingApps(GetAppStreamingAppsArgs args, InvokeOutputOptions options) {
+        return Deployment.getInstance().invoke("alicloud:index/getAppStreamingApps:getAppStreamingApps", TypeShape.of(GetAppStreamingAppsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
+     * This data source provides the published applications of App Streaming (WUYING Cloud App) under the current Alibaba Cloud account.
+     * 
+     * &gt; **NOTE:** Available since v2.8.0.
+     * 
+     * &gt; **NOTE:** Using a RAM user or STS credential requires the `appstreaming:ListPublishedApps` permission.
+     * 
+     * &gt; **NOTE:** The `appstream-center` API is served only from `cn-shanghai` and `ap-southeast-1`. Configure the provider `region` to one of them.
+     * 
+     * &gt; **NOTE:** The endpoint can be overridden with the `ALIBABA_CLOUD_ENDPOINT_APPSTREAM_CENTER` environment variable.
+     * 
+     * &gt; **NOTE:** The result is counted per delivery group and application combination. An application deployed in several published delivery groups is returned once per group and appears once in `ids`. Records are sorted by `appInstanceGroupId` and then `appId`, and repeated delivery group and application records are collapsed, so the result stays stable across refreshes.
+     * 
+     * ## Example Usage
+     * 
+     * Basic Usage
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var default = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .build());
+     * 
+     *         ctx.export("appStreamingAppIds", default_.ids());
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     * Filter by application and delivery group
+     * 
+     * <pre>
+     * {@code
+     * package generated_program;
+     * 
+     * import com.pulumi.Context;
+     * import com.pulumi.Pulumi;
+     * import com.pulumi.core.Output;
+     * import com.pulumi.alicloud.AlicloudFunctions;
+     * import com.pulumi.alicloud.inputs.GetAppStreamingAppsArgs;
+     * import java.util.ArrayList;
+     * import java.util.Arrays;
+     * import java.util.Map;
+     * import java.io.File;
+     * import java.nio.file.Files;
+     * import java.nio.file.Paths;
+     * 
+     * public class App {
+     *     public static void main(String[] args) {
+     *         Pulumi.run(App::stack);
+     *     }
+     * 
+     *     public static void stack(Context ctx) {
+     *         final var filtered = AlicloudFunctions.getAppStreamingApps(GetAppStreamingAppsArgs.builder()
+     *             .productType("CloudApp")
+     *             .appName("office")
+     *             .appInstanceGroupName("office-group")
+     *             .build());
+     * 
+     *     }
+     * }
+     * }
+     * </pre>
+     * 
+     */
+    public static CompletableFuture<GetAppStreamingAppsResult> getAppStreamingAppsPlain(GetAppStreamingAppsPlainArgs args, InvokeOptions options) {
+        return Deployment.getInstance().invokeAsync("alicloud:index/getAppStreamingApps:getAppStreamingApps", TypeShape.of(GetAppStreamingAppsResult.class), args, Utilities.withVersion(options));
+    }
+    /**
      * This data source provides the identity of the current user.
      * 
-     * &gt; **NOTE:** Available in 1.65.0+.
+     * &gt; **NOTE:** Available since v1.65.0.
      * 
      * ## Example Usage
      * 
@@ -345,7 +1160,7 @@ public final class AlicloudFunctions {
     /**
      * This data source provides the identity of the current user.
      * 
-     * &gt; **NOTE:** Available in 1.65.0+.
+     * &gt; **NOTE:** Available since v1.65.0.
      * 
      * ## Example Usage
      * 
@@ -385,7 +1200,7 @@ public final class AlicloudFunctions {
     /**
      * This data source provides the identity of the current user.
      * 
-     * &gt; **NOTE:** Available in 1.65.0+.
+     * &gt; **NOTE:** Available since v1.65.0.
      * 
      * ## Example Usage
      * 
@@ -425,7 +1240,7 @@ public final class AlicloudFunctions {
     /**
      * This data source provides the identity of the current user.
      * 
-     * &gt; **NOTE:** Available in 1.65.0+.
+     * &gt; **NOTE:** Available since v1.65.0.
      * 
      * ## Example Usage
      * 
@@ -465,7 +1280,7 @@ public final class AlicloudFunctions {
     /**
      * This data source provides the identity of the current user.
      * 
-     * &gt; **NOTE:** Available in 1.65.0+.
+     * &gt; **NOTE:** Available since v1.65.0.
      * 
      * ## Example Usage
      * 
@@ -505,7 +1320,7 @@ public final class AlicloudFunctions {
     /**
      * This data source provides the identity of the current user.
      * 
-     * &gt; **NOTE:** Available in 1.65.0+.
+     * &gt; **NOTE:** Available since v1.65.0.
      * 
      * ## Example Usage
      * 
@@ -545,7 +1360,7 @@ public final class AlicloudFunctions {
     /**
      * This data source provides the identity of the current user.
      * 
-     * &gt; **NOTE:** Available in 1.65.0+.
+     * &gt; **NOTE:** Available since v1.65.0.
      * 
      * ## Example Usage
      * 
@@ -585,7 +1400,7 @@ public final class AlicloudFunctions {
     /**
      * This data source compute file crc64 checksum.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+.
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -628,7 +1443,7 @@ public final class AlicloudFunctions {
     /**
      * This data source compute file crc64 checksum.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+.
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -671,7 +1486,7 @@ public final class AlicloudFunctions {
     /**
      * This data source compute file crc64 checksum.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+.
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -714,7 +1529,7 @@ public final class AlicloudFunctions {
     /**
      * This data source compute file crc64 checksum.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+.
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -757,7 +1572,7 @@ public final class AlicloudFunctions {
     /**
      * This data source compute file crc64 checksum.
      * 
-     * &gt; **NOTE:** Available in 1.59.0+.
+     * &gt; **NOTE:** Available since v1.59.0+.
      * 
      * ## Example Usage
      * 
@@ -2061,6 +2876,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides Alibaba Cloud regions.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2101,6 +2918,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides Alibaba Cloud regions.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * ## Example Usage
      * 
@@ -2143,6 +2962,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides Alibaba Cloud regions.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2183,6 +3004,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides Alibaba Cloud regions.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * ## Example Usage
      * 
@@ -2225,6 +3048,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides Alibaba Cloud regions.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2265,6 +3090,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides Alibaba Cloud regions.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * ## Example Usage
      * 
@@ -2307,6 +3134,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides Alibaba Cloud regions.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * ## Example Usage
      * 
      * <pre>
@@ -2347,6 +3176,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * &gt; **NOTE:** If one zone is sold out, it will not be exported.
      * 
@@ -2392,6 +3223,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * &gt; **NOTE:** If one zone is sold out, it will not be exported.
      * 
      * ## Example Usage
@@ -2435,6 +3268,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * &gt; **NOTE:** If one zone is sold out, it will not be exported.
      * 
@@ -2480,6 +3315,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * &gt; **NOTE:** If one zone is sold out, it will not be exported.
      * 
      * ## Example Usage
@@ -2523,6 +3360,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * &gt; **NOTE:** If one zone is sold out, it will not be exported.
      * 
@@ -2568,6 +3407,8 @@ public final class AlicloudFunctions {
     /**
      * This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
      * 
+     * &gt; **NOTE:** Available since v0.1.0
+     * 
      * &gt; **NOTE:** If one zone is sold out, it will not be exported.
      * 
      * ## Example Usage
@@ -2611,6 +3452,8 @@ public final class AlicloudFunctions {
     }
     /**
      * This data source provides availability zones that can be accessed by an Alibaba Cloud account within the region configured in the provider.
+     * 
+     * &gt; **NOTE:** Available since v0.1.0
      * 
      * &gt; **NOTE:** If one zone is sold out, it will not be exported.
      * 

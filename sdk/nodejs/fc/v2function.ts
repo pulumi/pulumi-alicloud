@@ -79,7 +79,7 @@ export class V2Function extends pulumi.CustomResource {
      */
     declare public readonly cpu: pulumi.Output<number | undefined>;
     /**
-     * create time of function.
+     * (String) create time of function.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -111,7 +111,7 @@ export class V2Function extends pulumi.CustomResource {
      */
     declare public readonly environmentVariables: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+     * (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
      */
     declare public /*out*/ readonly functionArn: pulumi.Output<string>;
     /**
@@ -153,6 +153,7 @@ export class V2Function extends pulumi.CustomResource {
     declare public readonly instanceType: pulumi.Output<string>;
     /**
      * List of layers.
+     *
      * > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
      */
     declare public readonly layers: pulumi.Output<string[] | undefined>;
@@ -279,7 +280,7 @@ export interface V2FunctionState {
      */
     cpu?: pulumi.Input<number | undefined>;
     /**
-     * create time of function.
+     * (String) create time of function.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -311,7 +312,7 @@ export interface V2FunctionState {
      */
     environmentVariables?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
+     * (String) The Function Compute service function arn. It formats as `acs:fc:<region>:<uid>:services/<serviceName>.LATEST/functions/<functionName>`.
      */
     functionArn?: pulumi.Input<string | undefined>;
     /**
@@ -353,6 +354,7 @@ export interface V2FunctionState {
     instanceType?: pulumi.Input<string | undefined>;
     /**
      * List of layers.
+     *
      * > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
      */
     layers?: pulumi.Input<pulumi.Input<string>[] | undefined>;
@@ -461,6 +463,7 @@ export interface V2FunctionArgs {
     instanceType?: pulumi.Input<string | undefined>;
     /**
      * List of layers.
+     *
      * > **NOTE:**  Multiple layers will be merged in the order of array subscripts from large to small, and the contents of layers with small subscripts will overwrite the files with the same name of layers with large subscripts.
      */
     layers?: pulumi.Input<pulumi.Input<string>[] | undefined>;

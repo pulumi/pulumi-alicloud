@@ -13,12 +13,12 @@ import java.util.Objects;
 @CustomType
 public final class GetUsersUser {
     /**
-     * @return The create time of the user.
+     * @return (String) The create time of the user.
      * 
      */
     private String createTime;
     /**
-     * @return The description of user.
+     * @return (String) The description of user.
      * 
      */
     private String description;
@@ -28,27 +28,27 @@ public final class GetUsersUser {
      */
     private String directoryId;
     /**
-     * @return The display name of user.
+     * @return (String) The display name of user.
      * 
      */
     private String displayName;
     /**
-     * @return The User&#39;s Contact Email Address.
+     * @return (String) The User&#39;s Contact Email Address.
      * 
      */
     private String email;
     /**
-     * @return The first name of user.
+     * @return (String) The first name of user.
      * 
      */
     private String firstName;
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     private String id;
     /**
-     * @return The last name of user.
+     * @return (String) The last name of user.
      * 
      */
     private String lastName;
@@ -58,36 +58,36 @@ public final class GetUsersUser {
      */
     private List<GetUsersUserMfaDevice> mfaDevices;
     /**
-     * @return ProvisionType.
+     * @return ProvisionType. Valid values: `Manual`, `Synchronized`.
      * 
      */
     private String provisionType;
     /**
-     * @return User status. Valid values: `Enabled` and `Disabled`.
+     * @return The status of user. Valid values: `Disabled`, `Enabled`.
      * 
      */
     private String status;
     /**
-     * @return The User ID of the group.
+     * @return (String) The User ID of the group.
      * 
      */
     private String userId;
     /**
-     * @return The name of user.
+     * @return (String) The name of user.
      * 
      */
     private String userName;
 
     private GetUsersUser() {}
     /**
-     * @return The create time of the user.
+     * @return (String) The create time of the user.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The description of user.
+     * @return (String) The description of user.
      * 
      */
     public String description() {
@@ -101,35 +101,35 @@ public final class GetUsersUser {
         return this.directoryId;
     }
     /**
-     * @return The display name of user.
+     * @return (String) The display name of user.
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return The User&#39;s Contact Email Address.
+     * @return (String) The User&#39;s Contact Email Address.
      * 
      */
     public String email() {
         return this.email;
     }
     /**
-     * @return The first name of user.
+     * @return (String) The first name of user.
      * 
      */
     public String firstName() {
         return this.firstName;
     }
     /**
-     * @return The ID of the User.
+     * @return (String) The ID of the User.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The last name of user.
+     * @return (String) The last name of user.
      * 
      */
     public String lastName() {
@@ -143,28 +143,28 @@ public final class GetUsersUser {
         return this.mfaDevices;
     }
     /**
-     * @return ProvisionType.
+     * @return ProvisionType. Valid values: `Manual`, `Synchronized`.
      * 
      */
     public String provisionType() {
         return this.provisionType;
     }
     /**
-     * @return User status. Valid values: `Enabled` and `Disabled`.
+     * @return The status of user. Valid values: `Disabled`, `Enabled`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return The User ID of the group.
+     * @return (String) The User ID of the group.
      * 
      */
     public String userId() {
         return this.userId;
     }
     /**
-     * @return The name of user.
+     * @return (String) The name of user.
      * 
      */
     public String userName() {

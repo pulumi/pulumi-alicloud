@@ -84,15 +84,15 @@ export class AccessGroup extends pulumi.CustomResource {
     }
 
     /**
-     * The name of the permission group.
+     * The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
      */
     declare public readonly accessGroupName: pulumi.Output<string>;
     /**
-     * Permission group types, including Vpc.
+     * Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
      */
     declare public readonly accessGroupType: pulumi.Output<string>;
     /**
-     * (Available since v1.218.0) Creation time.
+     * (String, Available since v1.218.0) Creation time.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -100,9 +100,10 @@ export class AccessGroup extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * File system type.
+     * File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
      *
      * Value:
+     *
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      *
@@ -110,17 +111,17 @@ export class AccessGroup extends pulumi.CustomResource {
      */
     declare public readonly fileSystemType: pulumi.Output<string | undefined>;
     /**
-     * Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+     * Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * (Available since v1.256.0) The region ID.
+     * (String, Available since v1.256.0) The region ID.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
     /**
-     * Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+     * Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
      *
      * @deprecated Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
      */
@@ -168,15 +169,15 @@ export class AccessGroup extends pulumi.CustomResource {
  */
 export interface AccessGroupState {
     /**
-     * The name of the permission group.
+     * The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
      */
     accessGroupName?: pulumi.Input<string | undefined>;
     /**
-     * Permission group types, including Vpc.
+     * Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
      */
     accessGroupType?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.218.0) Creation time.
+     * (String, Available since v1.218.0) Creation time.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -184,9 +185,10 @@ export interface AccessGroupState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * File system type.
+     * File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
      *
      * Value:
+     *
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      *
@@ -194,17 +196,17 @@ export interface AccessGroupState {
      */
     fileSystemType?: pulumi.Input<string | undefined>;
     /**
-     * Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+     * Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * (Available since v1.256.0) The region ID.
+     * (String, Available since v1.256.0) The region ID.
      */
     regionId?: pulumi.Input<string | undefined>;
     /**
-     * Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+     * Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
      *
      * @deprecated Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
      */
@@ -216,11 +218,11 @@ export interface AccessGroupState {
  */
 export interface AccessGroupArgs {
     /**
-     * The name of the permission group.
+     * The name of the permission group. Exactly one of `accessGroupName`, `name` must be specified.
      */
     accessGroupName?: pulumi.Input<string | undefined>;
     /**
-     * Permission group types, including Vpc.
+     * Permission group types, including Vpc. Exactly one of `accessGroupType`, `type` must be specified.
      */
     accessGroupType?: pulumi.Input<string | undefined>;
     /**
@@ -228,9 +230,10 @@ export interface AccessGroupArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * File system type.
+     * File system type. Default Value: `standard`. Valid values: `standard`, `extreme`.
      *
      * Value:
+     *
      * - standard (default): Universal NAS
      * - extreme: extreme NAS
      *
@@ -238,13 +241,13 @@ export interface AccessGroupArgs {
      */
     fileSystemType?: pulumi.Input<string | undefined>;
     /**
-     * Field 'name' has been deprecated from provider version 1.218.0. New field 'access_group_name' instead.
+     * Field `name` has been deprecated from provider version 1.218.0. New field `accessGroupName` instead. Exactly one of `accessGroupName`, `name` must be specified.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.218.0. New field 'access_group_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * Field 'type' has been deprecated from provider version 1.218.0. New field 'access_group_type' instead.
+     * Field `type` has been deprecated from provider version 1.218.0. New field `accessGroupType` instead.
      *
      * @deprecated Field 'type' has been deprecated since provider version 1.218.0. New field 'access_group_type' instead.
      */

@@ -23,7 +23,7 @@ public final class GetKubernetesPermissionResult {
      */
     private List<GetKubernetesPermissionPermission> permissions;
     /**
-     * @return The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
+     * @return (String) The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
      * 
      */
     private String uid;
@@ -44,7 +44,7 @@ public final class GetKubernetesPermissionResult {
         return this.permissions;
     }
     /**
-     * @return The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
+     * @return (String) The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
      * 
      */
     public String uid() {

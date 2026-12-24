@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Nas
     public partial class Fileset : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The time when Fileset was created.
+        /// (String) The time when Fileset was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -122,13 +122,13 @@ namespace Pulumi.AliCloud.Nas
         public Output<string> FileSystemPath { get; private set; } = null!;
 
         /// <summary>
-        /// Fileset ID
+        /// (String) Fileset ID
         /// </summary>
         [Output("filesetId")]
         public Output<string> FilesetId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of Fileset. Includes:
+        /// (String) The status of Fileset. Includes:
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Nas
     public sealed class FilesetState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The time when Fileset was created.
+        /// (String) The time when Fileset was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -258,13 +258,13 @@ namespace Pulumi.AliCloud.Nas
         public Input<string>? FileSystemPath { get; set; }
 
         /// <summary>
-        /// Fileset ID
+        /// (String) Fileset ID
         /// </summary>
         [Input("filesetId")]
         public Input<string>? FilesetId { get; set; }
 
         /// <summary>
-        /// The status of Fileset. Includes:
+        /// (String) The status of Fileset. Includes:
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

@@ -6,6 +6,7 @@ package com.pulumi.alicloud.servicemesh.outputs;
 import com.pulumi.core.annotations.CustomType;
 import com.pulumi.exceptions.MissingRequiredPropertyException;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -13,7 +14,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServiceMeshNetwork {
     /**
-     * @return Security group ID
+     * @return (String) Security group ID
      * 
      */
     private @Nullable String securityGroupId;
@@ -26,11 +27,11 @@ public final class ServiceMeshNetwork {
      * @return Virtual Switch ID
      * 
      */
-    private String vswitcheList;
+    private List<String> vswitcheLists;
 
     private ServiceMeshNetwork() {}
     /**
-     * @return Security group ID
+     * @return (String) Security group ID
      * 
      */
     public Optional<String> securityGroupId() {
@@ -47,8 +48,8 @@ public final class ServiceMeshNetwork {
      * @return Virtual Switch ID
      * 
      */
-    public String vswitcheList() {
-        return this.vswitcheList;
+    public List<String> vswitcheLists() {
+        return this.vswitcheLists;
     }
 
     public static Builder builder() {
@@ -62,13 +63,13 @@ public final class ServiceMeshNetwork {
     public static final class Builder {
         private @Nullable String securityGroupId;
         private String vpcId;
-        private String vswitcheList;
+        private List<String> vswitcheLists;
         public Builder() {}
         public Builder(ServiceMeshNetwork defaults) {
     	      Objects.requireNonNull(defaults);
     	      this.securityGroupId = defaults.securityGroupId;
     	      this.vpcId = defaults.vpcId;
-    	      this.vswitcheList = defaults.vswitcheList;
+    	      this.vswitcheLists = defaults.vswitcheLists;
         }
 
         @CustomType.Setter
@@ -86,18 +87,21 @@ public final class ServiceMeshNetwork {
             return this;
         }
         @CustomType.Setter
-        public Builder vswitcheList(String vswitcheList) {
-            if (vswitcheList == null) {
-              throw new MissingRequiredPropertyException("ServiceMeshNetwork", "vswitcheList");
+        public Builder vswitcheLists(List<String> vswitcheLists) {
+            if (vswitcheLists == null) {
+              throw new MissingRequiredPropertyException("ServiceMeshNetwork", "vswitcheLists");
             }
-            this.vswitcheList = vswitcheList;
+            this.vswitcheLists = vswitcheLists;
             return this;
+        }
+        public Builder vswitcheLists(String... vswitcheLists) {
+            return vswitcheLists(List.of(vswitcheLists));
         }
         public ServiceMeshNetwork build() {
             final var _resultValue = new ServiceMeshNetwork();
             _resultValue.securityGroupId = securityGroupId;
             _resultValue.vpcId = vpcId;
-            _resultValue.vswitcheList = vswitcheList;
+            _resultValue.vswitcheLists = vswitcheLists;
             return _resultValue;
         }
     }

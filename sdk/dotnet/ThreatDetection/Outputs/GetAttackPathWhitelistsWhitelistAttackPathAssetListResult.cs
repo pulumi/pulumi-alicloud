@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class GetAttackPathWhitelistsWhitelistAttackPathAssetListResult
     {
         /// <summary>
-        /// The subtype of the cloud product asset.
+        /// (Int) The subtype of the cloud product asset.
         /// </summary>
         public readonly int AssetSubType;
         /// <summary>
-        /// The type of the cloud product asset.
+        /// (Int) The type of the cloud product asset.
         /// </summary>
         public readonly int AssetType;
         /// <summary>
-        /// The instance ID of the cloud product asset.
+        /// (String) The instance ID of the cloud product asset.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// The type of the whitelist node.
+        /// (String) The type of the whitelist node.
         /// </summary>
         public readonly string NodeType;
         /// <summary>
-        /// The region ID of the cloud product asset instance.
+        /// (String) The region ID of the cloud product asset instance.
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The vendor of the cloud product asset.
+        /// (Int) The vendor of the cloud product asset.
         /// </summary>
         public readonly int Vendor;
 

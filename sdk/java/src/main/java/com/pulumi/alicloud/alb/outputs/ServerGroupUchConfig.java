@@ -12,7 +12,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class ServerGroupUchConfig {
     /**
-     * @return The parameter type. Only QueryString can be filled.
+     * @return The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
      * 
      */
     private @Nullable String type;
@@ -24,7 +24,7 @@ public final class ServerGroupUchConfig {
 
     private ServerGroupUchConfig() {}
     /**
-     * @return The parameter type. Only QueryString can be filled.
+     * @return The parameter type. Only QueryString can be filled. Valid values: `QueryString`.
      * 
      */
     public Optional<String> type() {

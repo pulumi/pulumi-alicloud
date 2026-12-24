@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetLifecycleHooksHookResult
     {
         /// <summary>
-        /// Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
+        /// (String) Defines the action the Auto Scaling group should take when the lifecycle hook timeout elapses.
         /// </summary>
         public readonly string DefaultResult;
         /// <summary>
-        /// Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the DefaultResult parameter.
+        /// (Int) Defines the amount of time, in seconds, that can elapse before the lifecycle hook times out. When the lifecycle hook times out, Auto Scaling performs the action defined in the `DefaultResult` parameter.
         /// </summary>
         public readonly int HeartbeatTimeout;
         /// <summary>
-        /// ID of the lifecycle hook.
+        /// (String) ID of the lifecycle hook.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Type of Scaling activity attached to lifecycle hook.
+        /// (String) Type of Scaling activity attached to lifecycle hook.
         /// </summary>
         public readonly string LifecycleTransition;
         /// <summary>
-        /// Name of the lifecycle hook.
+        /// (String) Name of the lifecycle hook.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// The Arn of notification target.
+        /// (String) The Arn of notification target.
         /// </summary>
         public readonly string NotificationArn;
         /// <summary>
-        /// Additional information that you want to include when Auto Scaling sends a message to the notification target.
+        /// (String) Additional information that you want to include when Auto Scaling sends a message to the notification target.
         /// </summary>
         public readonly string NotificationMetadata;
         /// <summary>

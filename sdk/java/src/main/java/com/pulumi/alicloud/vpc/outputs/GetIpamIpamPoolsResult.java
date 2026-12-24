@@ -21,54 +21,54 @@ public final class GetIpamIpamPoolsResult {
      */
     private String id;
     /**
-     * @return A list of Ipam Pool IDs.
+     * @return (List) A list of Ipam Pool IDs.
      * 
      */
     private List<String> ids;
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     private @Nullable String ipamPoolId;
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     private @Nullable String ipamPoolName;
     /**
-     * @return Ipam scope id.
+     * @return (String) Ipam scope id.
      * 
      */
     private @Nullable String ipamScopeId;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Ipam Pools.
+     * @return (List) A list of name of Ipam Pools.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return The effective region of the IPAM address pool.
+     * @return (String) The effective region of the IPAM address pool.
      * 
      */
     private @Nullable String poolRegionId;
     /**
-     * @return A list of Ipam Pool Entries. Each element contains the following attributes:
+     * @return A list of Ipam Pool Entries.
      * 
      */
     private List<GetIpamIpamPoolsPool> pools;
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     private @Nullable String resourceGroupId;
     /**
-     * @return The instance ID of the source IPAM address pool.&gt; If this parameter is not entered, the created address pool is the parent address pool.
+     * @return (String) The instance ID of the source IPAM address pool.&gt; If this parameter is not entered, the created address pool is the parent address pool.
      * 
      */
     private @Nullable String sourceIpamPoolId;
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     private @Nullable Map<String,String> tags;
@@ -82,28 +82,28 @@ public final class GetIpamIpamPoolsResult {
         return this.id;
     }
     /**
-     * @return A list of Ipam Pool IDs.
+     * @return (List) A list of Ipam Pool IDs.
      * 
      */
     public List<String> ids() {
         return this.ids;
     }
     /**
-     * @return The first ID of the resource.
+     * @return (String) The first ID of the resource.
      * 
      */
     public Optional<String> ipamPoolId() {
         return Optional.ofNullable(this.ipamPoolId);
     }
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<String> ipamPoolName() {
         return Optional.ofNullable(this.ipamPoolName);
     }
     /**
-     * @return Ipam scope id.
+     * @return (String) Ipam scope id.
      * 
      */
     public Optional<String> ipamScopeId() {
@@ -113,7 +113,7 @@ public final class GetIpamIpamPoolsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Ipam Pools.
+     * @return (List) A list of name of Ipam Pools.
      * 
      */
     public List<String> names() {
@@ -123,35 +123,35 @@ public final class GetIpamIpamPoolsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The effective region of the IPAM address pool.
+     * @return (String) The effective region of the IPAM address pool.
      * 
      */
     public Optional<String> poolRegionId() {
         return Optional.ofNullable(this.poolRegionId);
     }
     /**
-     * @return A list of Ipam Pool Entries. Each element contains the following attributes:
+     * @return A list of Ipam Pool Entries.
      * 
      */
     public List<GetIpamIpamPoolsPool> pools() {
         return this.pools;
     }
     /**
-     * @return The ID of the resource group.
+     * @return (String) The ID of the resource group.
      * 
      */
     public Optional<String> resourceGroupId() {
         return Optional.ofNullable(this.resourceGroupId);
     }
     /**
-     * @return The instance ID of the source IPAM address pool.&gt; If this parameter is not entered, the created address pool is the parent address pool.
+     * @return (String) The instance ID of the source IPAM address pool.&gt; If this parameter is not entered, the created address pool is the parent address pool.
      * 
      */
     public Optional<String> sourceIpamPoolId() {
         return Optional.ofNullable(this.sourceIpamPoolId);
     }
     /**
-     * @return The tag of the resource.
+     * @return (Map) The tag of the resource.
      * 
      */
     public Map<String,String> tags() {

@@ -24,7 +24,7 @@ class AliasArgs:
         """
         The set of arguments for constructing a Alias resource.
 
-        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         :param pulumi.Input[_builtins.str] key_id: The id of the key.
                
                > **NOTE:** Each alias represents only one master key(CMK).
@@ -40,7 +40,7 @@ class AliasArgs:
     @pulumi.getter(name="aliasName")
     def alias_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         """
         return pulumi.get(self, "alias_name")
 
@@ -75,7 +75,7 @@ class _AliasState:
         """
         Input properties used for looking up and filtering Alias resources.
 
-        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         :param pulumi.Input[_builtins.str] key_id: The id of the key.
                
                > **NOTE:** Each alias represents only one master key(CMK).
@@ -93,7 +93,7 @@ class _AliasState:
     @pulumi.getter(name="aliasName")
     def alias_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         """
         return pulumi.get(self, "alias_name")
 
@@ -138,6 +138,8 @@ class Alias(pulumi.CustomResource):
 
         Basic Usage
 
+        This example creates both a key and its alias and requires an available default customer-managed key slot in the provider region. To add only an alias to a key you already manage, omit the key resource and set `key_id` to that key's ID.
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -161,7 +163,7 @@ class Alias(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         :param pulumi.Input[_builtins.str] key_id: The id of the key.
                
                > **NOTE:** Each alias represents only one master key(CMK).
@@ -184,6 +186,8 @@ class Alias(pulumi.CustomResource):
         ## Example Usage
 
         Basic Usage
+
+        This example creates both a key and its alias and requires an available default customer-managed key slot in the provider region. To add only an alias to a key you already manage, omit the key resource and set `key_id` to that key's ID.
 
         ```python
         import pulumi
@@ -257,7 +261,7 @@ class Alias(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        :param pulumi.Input[_builtins.str] alias_name: The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         :param pulumi.Input[_builtins.str] key_id: The id of the key.
                
                > **NOTE:** Each alias represents only one master key(CMK).
@@ -288,7 +292,7 @@ class Alias(pulumi.CustomResource):
     @pulumi.getter(name="aliasName")
     def alias_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must contain prefix `alias/`.
+        The alias of CMK. `Encrypt`、`GenerateDataKey`、`DescribeKey` can be called using aliases. Length of characters other than prefixes: minimum length of 1 character and maximum length of 255 characters. Must start with `alias/` and contain only letters, digits, underscores (_), hyphens (-), and forward slashes (/). The `alias/acs` prefix is reserved for service keys and cannot be used for a custom alias.
         """
         return pulumi.get(self, "alias_name")
 

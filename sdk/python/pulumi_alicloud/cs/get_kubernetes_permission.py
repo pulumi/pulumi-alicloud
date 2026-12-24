@@ -58,7 +58,7 @@ class GetKubernetesPermissionResult:
     @pulumi.getter
     def uid(self) -> _builtins.str:
         """
-        The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
+        (String) The ID of the RAM user. If you want to query the permissions of a RAM role, specify the ID of the RAM role.
         """
         return pulumi.get(self, "uid")
 

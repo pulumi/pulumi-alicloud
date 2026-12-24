@@ -13,7 +13,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetCiphertextResult {
     /**
-     * @return The ciphertext of the data key encrypted with the primary CMK version.
+     * @return (String) The ciphertext of the data key encrypted with the primary CMK version.
      * 
      */
     private String ciphertextBlob;
@@ -28,7 +28,7 @@ public final class GetCiphertextResult {
 
     private GetCiphertextResult() {}
     /**
-     * @return The ciphertext of the data key encrypted with the primary CMK version.
+     * @return (String) The ciphertext of the data key encrypted with the primary CMK version.
      * 
      */
     public String ciphertextBlob() {

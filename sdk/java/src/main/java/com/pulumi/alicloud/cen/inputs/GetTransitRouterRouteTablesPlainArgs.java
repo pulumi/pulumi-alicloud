@@ -62,14 +62,14 @@ public final class GetTransitRouterRouteTablesPlainArgs extends com.pulumi.resou
     }
 
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     @Import(name="status")
     private @Nullable String status;
 
     /**
-     * @return The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * @return The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     public Optional<String> status() {
@@ -122,14 +122,14 @@ public final class GetTransitRouterRouteTablesPlainArgs extends com.pulumi.resou
     }
 
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     @Import(name="transitRouterRouteTableStatus")
     private @Nullable String transitRouterRouteTableStatus;
 
     /**
-     * @return The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * @return The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      * 
      */
     public Optional<String> transitRouterRouteTableStatus() {
@@ -227,7 +227,7 @@ public final class GetTransitRouterRouteTablesPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param status The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+         * @param status The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
          * 
          * @return builder
          * 
@@ -291,7 +291,7 @@ public final class GetTransitRouterRouteTablesPlainArgs extends com.pulumi.resou
         }
 
         /**
-         * @param transitRouterRouteTableStatus The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+         * @param transitRouterRouteTableStatus The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
          * 
          * @return builder
          * 

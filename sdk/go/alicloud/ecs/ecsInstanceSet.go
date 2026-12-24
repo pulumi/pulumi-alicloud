@@ -135,12 +135,15 @@ type EcsInstanceSet struct {
 	Amount pulumi.IntPtrOutput `pulumi:"amount"`
 	// The automatic release time of the `PostPaid` instance.
 	AutoReleaseTime pulumi.StringPtrOutput `pulumi:"autoReleaseTime"`
-	// Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// Whether to enable auto-renewal for the instance.
+	//
+	// > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenew pulumi.BoolPtrOutput `pulumi:"autoRenew"`
 	// Auto renewal period of an instance, in the unit of month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenewPeriod pulumi.IntPtrOutput `pulumi:"autoRenewPeriod"`
 	// Indicate how to check instance ready to use. Valid values:
 	BootCheckOsWithAssistant pulumi.BoolPtrOutput `pulumi:"bootCheckOsWithAssistant"`
@@ -164,11 +167,11 @@ type EcsInstanceSet struct {
 	ImageId pulumi.StringOutput `pulumi:"imageId"`
 	// The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
 	InstanceChargeType pulumi.StringPtrOutput `pulumi:"instanceChargeType"`
-	// A list of ECS Instance ID.
+	// (List) A list of ECS Instance ID.
 	InstanceIds pulumi.StringArrayOutput `pulumi:"instanceIds"`
-	// The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+	// The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
 	InstanceName pulumi.StringPtrOutput `pulumi:"instanceName"`
-	// The type of instance to start.
+	// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
 	InstanceType pulumi.StringOutput `pulumi:"instanceType"`
 	// The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringOutput `pulumi:"internetChargeType"`
@@ -191,9 +194,12 @@ type EcsInstanceSet struct {
 	// The duration that you will buy the resource, in month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
 	Period pulumi.IntPtrOutput `pulumi:"period"`
-	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+	//
+	// > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
 	PeriodUnit pulumi.StringPtrOutput `pulumi:"periodUnit"`
 	// The Instance RAM role name.
 	RamRoleName pulumi.StringPtrOutput `pulumi:"ramRoleName"`
@@ -205,13 +211,16 @@ type EcsInstanceSet struct {
 	SecurityEnhancementStrategy pulumi.StringPtrOutput `pulumi:"securityEnhancementStrategy"`
 	// A list of security group ids to associate with.
 	SecurityGroupIds pulumi.StringArrayOutput `pulumi:"securityGroupIds"`
-	// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+	// The hourly price threshold of a instance. Three decimals is allowed at most.
+	//
+	// > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
 	SpotPriceLimit pulumi.Float64Output `pulumi:"spotPriceLimit"`
 	// The spot strategy of a Pay-As-You-Go instance. Valid values:
 	// - `NoSpot`: A regular Pay-As-You-Go instance.
 	// - `SpotWithPriceLimit`: A price threshold for a spot instance.
 	// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-	//   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+	//
+	// > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
 	SpotStrategy pulumi.StringOutput `pulumi:"spotStrategy"`
 	// The ID of the automatic snapshot policy applied to the system disk.
 	SystemDiskAutoSnapshotPolicyId pulumi.StringPtrOutput `pulumi:"systemDiskAutoSnapshotPolicyId"`
@@ -285,12 +294,15 @@ type ecsInstanceSetState struct {
 	Amount *int `pulumi:"amount"`
 	// The automatic release time of the `PostPaid` instance.
 	AutoReleaseTime *string `pulumi:"autoReleaseTime"`
-	// Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// Whether to enable auto-renewal for the instance.
+	//
+	// > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// Auto renewal period of an instance, in the unit of month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// Indicate how to check instance ready to use. Valid values:
 	BootCheckOsWithAssistant *bool `pulumi:"bootCheckOsWithAssistant"`
@@ -314,11 +326,11 @@ type ecsInstanceSetState struct {
 	ImageId *string `pulumi:"imageId"`
 	// The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// A list of ECS Instance ID.
+	// (List) A list of ECS Instance ID.
 	InstanceIds []string `pulumi:"instanceIds"`
-	// The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+	// The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
 	InstanceName *string `pulumi:"instanceName"`
-	// The type of instance to start.
+	// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
 	InstanceType *string `pulumi:"instanceType"`
 	// The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
@@ -341,9 +353,12 @@ type ecsInstanceSetState struct {
 	// The duration that you will buy the resource, in month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
 	Period *int `pulumi:"period"`
-	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+	//
+	// > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The Instance RAM role name.
 	RamRoleName *string `pulumi:"ramRoleName"`
@@ -355,13 +370,16 @@ type ecsInstanceSetState struct {
 	SecurityEnhancementStrategy *string `pulumi:"securityEnhancementStrategy"`
 	// A list of security group ids to associate with.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+	// The hourly price threshold of a instance. Three decimals is allowed at most.
+	//
+	// > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
 	SpotPriceLimit *float64 `pulumi:"spotPriceLimit"`
 	// The spot strategy of a Pay-As-You-Go instance. Valid values:
 	// - `NoSpot`: A regular Pay-As-You-Go instance.
 	// - `SpotWithPriceLimit`: A price threshold for a spot instance.
 	// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-	//   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+	//
+	// > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
 	SpotStrategy *string `pulumi:"spotStrategy"`
 	// The ID of the automatic snapshot policy applied to the system disk.
 	SystemDiskAutoSnapshotPolicyId *string `pulumi:"systemDiskAutoSnapshotPolicyId"`
@@ -390,12 +408,15 @@ type EcsInstanceSetState struct {
 	Amount pulumi.IntPtrInput
 	// The automatic release time of the `PostPaid` instance.
 	AutoReleaseTime pulumi.StringPtrInput
-	// Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// Whether to enable auto-renewal for the instance.
+	//
+	// > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenew pulumi.BoolPtrInput
 	// Auto renewal period of an instance, in the unit of month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// Indicate how to check instance ready to use. Valid values:
 	BootCheckOsWithAssistant pulumi.BoolPtrInput
@@ -419,11 +440,11 @@ type EcsInstanceSetState struct {
 	ImageId pulumi.StringPtrInput
 	// The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
 	InstanceChargeType pulumi.StringPtrInput
-	// A list of ECS Instance ID.
+	// (List) A list of ECS Instance ID.
 	InstanceIds pulumi.StringArrayInput
-	// The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+	// The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
 	InstanceName pulumi.StringPtrInput
-	// The type of instance to start.
+	// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
 	InstanceType pulumi.StringPtrInput
 	// The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
@@ -446,9 +467,12 @@ type EcsInstanceSetState struct {
 	// The duration that you will buy the resource, in month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
 	Period pulumi.IntPtrInput
-	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+	//
+	// > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
 	PeriodUnit pulumi.StringPtrInput
 	// The Instance RAM role name.
 	RamRoleName pulumi.StringPtrInput
@@ -460,13 +484,16 @@ type EcsInstanceSetState struct {
 	SecurityEnhancementStrategy pulumi.StringPtrInput
 	// A list of security group ids to associate with.
 	SecurityGroupIds pulumi.StringArrayInput
-	// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+	// The hourly price threshold of a instance. Three decimals is allowed at most.
+	//
+	// > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
 	SpotPriceLimit pulumi.Float64PtrInput
 	// The spot strategy of a Pay-As-You-Go instance. Valid values:
 	// - `NoSpot`: A regular Pay-As-You-Go instance.
 	// - `SpotWithPriceLimit`: A price threshold for a spot instance.
 	// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-	//   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+	//
+	// > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
 	SpotStrategy pulumi.StringPtrInput
 	// The ID of the automatic snapshot policy applied to the system disk.
 	SystemDiskAutoSnapshotPolicyId pulumi.StringPtrInput
@@ -505,12 +532,15 @@ type ecsInstanceSetArgs struct {
 	Amount *int `pulumi:"amount"`
 	// The automatic release time of the `PostPaid` instance.
 	AutoReleaseTime *string `pulumi:"autoReleaseTime"`
-	// Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// Whether to enable auto-renewal for the instance.
+	//
+	// > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenew *bool `pulumi:"autoRenew"`
 	// Auto renewal period of an instance, in the unit of month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenewPeriod *int `pulumi:"autoRenewPeriod"`
 	// Indicate how to check instance ready to use. Valid values:
 	BootCheckOsWithAssistant *bool `pulumi:"bootCheckOsWithAssistant"`
@@ -534,9 +564,9 @@ type ecsInstanceSetArgs struct {
 	ImageId string `pulumi:"imageId"`
 	// The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
 	InstanceChargeType *string `pulumi:"instanceChargeType"`
-	// The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+	// The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
 	InstanceName *string `pulumi:"instanceName"`
-	// The type of instance to start.
+	// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
 	InstanceType string `pulumi:"instanceType"`
 	// The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType *string `pulumi:"internetChargeType"`
@@ -559,9 +589,12 @@ type ecsInstanceSetArgs struct {
 	// The duration that you will buy the resource, in month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
 	Period *int `pulumi:"period"`
-	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+	//
+	// > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
 	PeriodUnit *string `pulumi:"periodUnit"`
 	// The Instance RAM role name.
 	RamRoleName *string `pulumi:"ramRoleName"`
@@ -573,13 +606,16 @@ type ecsInstanceSetArgs struct {
 	SecurityEnhancementStrategy *string `pulumi:"securityEnhancementStrategy"`
 	// A list of security group ids to associate with.
 	SecurityGroupIds []string `pulumi:"securityGroupIds"`
-	// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+	// The hourly price threshold of a instance. Three decimals is allowed at most.
+	//
+	// > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
 	SpotPriceLimit *float64 `pulumi:"spotPriceLimit"`
 	// The spot strategy of a Pay-As-You-Go instance. Valid values:
 	// - `NoSpot`: A regular Pay-As-You-Go instance.
 	// - `SpotWithPriceLimit`: A price threshold for a spot instance.
 	// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-	//   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+	//
+	// > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
 	SpotStrategy *string `pulumi:"spotStrategy"`
 	// The ID of the automatic snapshot policy applied to the system disk.
 	SystemDiskAutoSnapshotPolicyId *string `pulumi:"systemDiskAutoSnapshotPolicyId"`
@@ -609,12 +645,15 @@ type EcsInstanceSetArgs struct {
 	Amount pulumi.IntPtrInput
 	// The automatic release time of the `PostPaid` instance.
 	AutoReleaseTime pulumi.StringPtrInput
-	// Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// Whether to enable auto-renewal for the instance.
+	//
+	// > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenew pulumi.BoolPtrInput
 	// Auto renewal period of an instance, in the unit of month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
 	AutoRenewPeriod pulumi.IntPtrInput
 	// Indicate how to check instance ready to use. Valid values:
 	BootCheckOsWithAssistant pulumi.BoolPtrInput
@@ -638,9 +677,9 @@ type EcsInstanceSetArgs struct {
 	ImageId pulumi.StringInput
 	// The billing method of the instance. Valid values: `PrePaid`, `PostPaid`.
 	InstanceChargeType pulumi.StringPtrInput
-	// The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+	// The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
 	InstanceName pulumi.StringPtrInput
-	// The type of instance to start.
+	// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
 	InstanceType pulumi.StringInput
 	// The Internet charge type of the instance. Valid values: `PayByBandwidth`, `PayByTraffic`.
 	InternetChargeType pulumi.StringPtrInput
@@ -663,9 +702,12 @@ type EcsInstanceSetArgs struct {
 	// The duration that you will buy the resource, in month. Valid values:
 	// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
 	// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-	//   **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+	//
+	// > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
 	Period pulumi.IntPtrInput
-	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+	// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+	//
+	// > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
 	PeriodUnit pulumi.StringPtrInput
 	// The Instance RAM role name.
 	RamRoleName pulumi.StringPtrInput
@@ -677,13 +719,16 @@ type EcsInstanceSetArgs struct {
 	SecurityEnhancementStrategy pulumi.StringPtrInput
 	// A list of security group ids to associate with.
 	SecurityGroupIds pulumi.StringArrayInput
-	// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+	// The hourly price threshold of a instance. Three decimals is allowed at most.
+	//
+	// > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
 	SpotPriceLimit pulumi.Float64PtrInput
 	// The spot strategy of a Pay-As-You-Go instance. Valid values:
 	// - `NoSpot`: A regular Pay-As-You-Go instance.
 	// - `SpotWithPriceLimit`: A price threshold for a spot instance.
 	// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-	//   **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+	//
+	// > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
 	SpotStrategy pulumi.StringPtrInput
 	// The ID of the automatic snapshot policy applied to the system disk.
 	SystemDiskAutoSnapshotPolicyId pulumi.StringPtrInput
@@ -804,15 +849,18 @@ func (o EcsInstanceSetOutput) AutoReleaseTime() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringPtrOutput { return v.AutoReleaseTime }).(pulumi.StringPtrOutput)
 }
 
-// Whether to enable auto-renewal for the instance. **Note:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
+// Whether to enable auto-renewal for the instance.
+//
+// > **NOTE:** `autoRenew` is valid only when `instanceChargeType` is set to `PrePaid`.
 func (o EcsInstanceSetOutput) AutoRenew() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.BoolPtrOutput { return v.AutoRenew }).(pulumi.BoolPtrOutput)
 }
 
 // Auto renewal period of an instance, in the unit of month. Valid values:
-//   - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
-//   - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-//     **Note:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
+// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `6`, `12`.
+// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
+//
+// > **NOTE:** `autoRenewPeriod` is valid only when `instanceChargeType` is set to `PrePaid`.
 func (o EcsInstanceSetOutput) AutoRenewPeriod() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.IntPtrOutput { return v.AutoRenewPeriod }).(pulumi.IntPtrOutput)
 }
@@ -872,17 +920,17 @@ func (o EcsInstanceSetOutput) InstanceChargeType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringPtrOutput { return v.InstanceChargeType }).(pulumi.StringPtrOutput)
 }
 
-// A list of ECS Instance ID.
+// (List) A list of ECS Instance ID.
 func (o EcsInstanceSetOutput) InstanceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringArrayOutput { return v.InstanceIds }).(pulumi.StringArrayOutput)
 }
 
-// The name of the ECS. This instanceName can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
+// The name of the ECS. This `instanceName` can have a string of 2 to 128 characters, must contain only alphanumeric characters or hyphens, such as "-",".","_", and must not begin with a hyphen, and must not begin with `http://` or `https://`.
 func (o EcsInstanceSetOutput) InstanceName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringPtrOutput { return v.InstanceName }).(pulumi.StringPtrOutput)
 }
 
-// The type of instance to start.
+// The type of instance to start. The value must start with `ecs.`, for example `ecs.g6.large`.
 func (o EcsInstanceSetOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringOutput { return v.InstanceType }).(pulumi.StringOutput)
 }
@@ -933,14 +981,17 @@ func (o EcsInstanceSetOutput) PasswordInherit() pulumi.BoolPtrOutput {
 }
 
 // The duration that you will buy the resource, in month. Valid values:
-//   - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
-//   - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
-//     **Note:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
+// - When `periodUnit` is `Month`, Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`, `48`, `60`.
+// - When `periodUnit` is `Week`, Valid values: `1`, `2`, `3`.
+//
+// > **NOTE:** `period` is valid only when `instanceChargeType` is set to `PrePaid`.
 func (o EcsInstanceSetOutput) Period() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.IntPtrOutput { return v.Period }).(pulumi.IntPtrOutput)
 }
 
-// The duration unit that you will buy the resource. Valid values: `Week`, `Month`. **Note:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
+// The duration unit that you will buy the resource. Valid values: `Week`, `Month`.
+//
+// > **NOTE:** `periodUnit` is valid only when `instanceChargeType` is set to `PrePaid`.
 func (o EcsInstanceSetOutput) PeriodUnit() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringPtrOutput { return v.PeriodUnit }).(pulumi.StringPtrOutput)
 }
@@ -967,16 +1018,19 @@ func (o EcsInstanceSetOutput) SecurityGroupIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringArrayOutput { return v.SecurityGroupIds }).(pulumi.StringArrayOutput)
 }
 
-// The hourly price threshold of a instance. Three decimals is allowed at most. **Note:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
+// The hourly price threshold of a instance. Three decimals is allowed at most.
+//
+// > **NOTE:** `spotPriceLimit` takes effect only if `spotStrategy` is set to `SpotWithPriceLimit`.
 func (o EcsInstanceSetOutput) SpotPriceLimit() pulumi.Float64Output {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.Float64Output { return v.SpotPriceLimit }).(pulumi.Float64Output)
 }
 
 // The spot strategy of a Pay-As-You-Go instance. Valid values:
-//   - `NoSpot`: A regular Pay-As-You-Go instance.
-//   - `SpotWithPriceLimit`: A price threshold for a spot instance.
-//   - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
-//     **Note:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
+// - `NoSpot`: A regular Pay-As-You-Go instance.
+// - `SpotWithPriceLimit`: A price threshold for a spot instance.
+// - `SpotAsPriceGo`: A price that is based on the highest Pay-As-You-Go instance.
+//
+// > **NOTE:** `spotStrategy` takes effect only if `instanceChargeType` is set to `PostPaid`.
 func (o EcsInstanceSetOutput) SpotStrategy() pulumi.StringOutput {
 	return o.ApplyT(func(v *EcsInstanceSet) pulumi.StringOutput { return v.SpotStrategy }).(pulumi.StringOutput)
 }

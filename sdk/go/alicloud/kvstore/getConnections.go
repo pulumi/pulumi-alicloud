@@ -13,7 +13,7 @@ import (
 
 // This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
 //
-// > **NOTE:** Available in v1.101.0+.
+// > **NOTE:** Available since v1.101.0.
 //
 // ## Example Usage
 //
@@ -62,11 +62,11 @@ type GetConnectionsArgs struct {
 
 // A collection of values returned by getConnections.
 type GetConnectionsResult struct {
-	// Public network details of the specified resource. contains the following attributes:
+	// Public network details of the specified resource.
 	Connections []GetConnectionsConnection `pulumi:"connections"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
+	// (List) A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
 	Ids        string  `pulumi:"ids"`
 	OutputFile *string `pulumi:"outputFile"`
 }
@@ -103,7 +103,7 @@ func (o GetConnectionsResultOutput) ToGetConnectionsResultOutputWithContext(ctx 
 	return o
 }
 
-// Public network details of the specified resource. contains the following attributes:
+// Public network details of the specified resource.
 func (o GetConnectionsResultOutput) Connections() GetConnectionsConnectionArrayOutput {
 	return o.ApplyT(func(v GetConnectionsResult) []GetConnectionsConnection { return v.Connections }).(GetConnectionsConnectionArrayOutput)
 }
@@ -113,7 +113,7 @@ func (o GetConnectionsResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
+// (List) A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
 func (o GetConnectionsResultOutput) Ids() pulumi.StringOutput {
 	return o.ApplyT(func(v GetConnectionsResult) string { return v.Ids }).(pulumi.StringOutput)
 }

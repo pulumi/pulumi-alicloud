@@ -13,7 +13,9 @@ namespace Pulumi.AliCloud.Emrv2.Inputs
     public sealed class ClusterNodeGroupSystemDiskGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The type of the data disk. Valid values: `CloudEfficiency`, `CloudEssd`, `Cloud`, `LocalHddPro`, `LocalDisk`, `LocalSsdPro`. **NOTE:** Since version v1.230.0, the categories `Cloud`, `LocalHddPro`, `LocalDisk`, `LocalSsdPro` are available.
+        /// The type of the data disk. Valid values: `Cloud`, `CloudEfficiency`, `CloudEssd`, `CloudSsd`, `LocalDisk`, `LocalHddPro`, `LocalSsdPro`.
+        /// 
+        /// &gt; **NOTE:** Since version v1.230.0, the categories `Cloud`, `LocalHddPro`, `LocalDisk`, `LocalSsdPro` are available.
         /// </summary>
         [Input("category", required: true)]
         public Input<string> Category { get; set; } = null!;

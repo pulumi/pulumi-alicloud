@@ -14,6 +14,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the server certificate list.
         /// 
+        /// &gt; **NOTE:** Available since v1.21.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -39,6 +41,8 @@ namespace Pulumi.AliCloud.Slb
         /// <summary>
         /// This data source provides the server certificate list.
         /// 
+        /// &gt; **NOTE:** Available since v1.21.0.
+        /// 
         /// ## Example Usage
         /// 
         /// ```csharp
@@ -63,6 +67,8 @@ namespace Pulumi.AliCloud.Slb
 
         /// <summary>
         /// This data source provides the server certificate list.
+        /// 
+        /// &gt; **NOTE:** Available since v1.21.0.
         /// 
         /// ## Example Usage
         /// 
@@ -193,7 +199,7 @@ namespace Pulumi.AliCloud.Slb
     public sealed class GetServerCertificatesResult
     {
         /// <summary>
-        /// A list of SLB server certificates. Each element contains the following attributes:
+        /// A list of SLB server certificates.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServerCertificatesCertificateResult> Certificates;
         /// <summary>
@@ -201,21 +207,21 @@ namespace Pulumi.AliCloud.Slb
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of SLB server certificates IDs.
+        /// (List) A list of SLB server certificates IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of SLB server certificates names.
+        /// (List) A list of SLB server certificates names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The Id of resource group which the slb server certificates belongs.
+        /// (Optional, String) The Id of resource group which the slb server certificates belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// (Available in v1.66.0+) A mapping of tags to assign to the resource.
+        /// (Optional, Map) A mapping of tags to assign to the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
 

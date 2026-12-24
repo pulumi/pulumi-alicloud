@@ -9,7 +9,7 @@ import com.pulumi.alicloud.alb.inputs.ListenerState;
 import com.pulumi.alicloud.alb.outputs.ListenerAccessLogTracingConfig;
 import com.pulumi.alicloud.alb.outputs.ListenerAclConfig;
 import com.pulumi.alicloud.alb.outputs.ListenerCaCertificate;
-import com.pulumi.alicloud.alb.outputs.ListenerCertificates;
+import com.pulumi.alicloud.alb.outputs.ListenerCertificate;
 import com.pulumi.alicloud.alb.outputs.ListenerDefaultAction;
 import com.pulumi.alicloud.alb.outputs.ListenerQuicConfig;
 import com.pulumi.alicloud.alb.outputs.ListenerXForwardedForConfig;
@@ -47,29 +47,23 @@ import javax.annotation.Nullable;
  * import com.pulumi.alicloud.alb.inputs.GetZonesArgs;
  * import com.pulumi.alicloud.resourcemanager.ResourcemanagerFunctions;
  * import com.pulumi.alicloud.resourcemanager.inputs.GetResourceGroupsArgs;
- * import com.pulumi.alicloud.ecs.EcsFunctions;
- * import com.pulumi.alicloud.ecs.inputs.GetInstanceTypesArgs;
- * import com.pulumi.alicloud.ecs.inputs.GetImagesArgs;
  * import com.pulumi.alicloud.vpc.Network;
  * import com.pulumi.alicloud.vpc.NetworkArgs;
  * import com.pulumi.alicloud.vpc.Switch;
  * import com.pulumi.alicloud.vpc.SwitchArgs;
  * import com.pulumi.std.StdFunctions;
  * import com.pulumi.std.inputs.FormatArgs;
- * import com.pulumi.alicloud.ecs.SecurityGroup;
- * import com.pulumi.alicloud.ecs.SecurityGroupArgs;
  * import com.pulumi.alicloud.alb.LoadBalancer;
  * import com.pulumi.alicloud.alb.LoadBalancerArgs;
  * import com.pulumi.alicloud.alb.inputs.LoadBalancerLoadBalancerBillingConfigArgs;
  * import com.pulumi.alicloud.alb.inputs.LoadBalancerZoneMappingArgs;
  * import com.pulumi.alicloud.alb.inputs.LoadBalancerModificationProtectionConfigArgs;
- * import com.pulumi.alicloud.ecs.Instance;
- * import com.pulumi.alicloud.ecs.InstanceArgs;
  * import com.pulumi.alicloud.alb.ServerGroup;
  * import com.pulumi.alicloud.alb.ServerGroupArgs;
  * import com.pulumi.alicloud.alb.inputs.ServerGroupHealthCheckConfigArgs;
  * import com.pulumi.alicloud.alb.inputs.ServerGroupStickySessionConfigArgs;
  * import com.pulumi.alicloud.alb.inputs.ServerGroupServerArgs;
+ * import com.pulumi.std.inputs.CidrhostArgs;
  * import com.pulumi.alicloud.alb.Listener;
  * import com.pulumi.alicloud.alb.ListenerArgs;
  * import com.pulumi.alicloud.alb.inputs.ListenerDefaultActionArgs;
@@ -97,17 +91,6 @@ import javax.annotation.Nullable;
  *         final var defaultGetResourceGroups = ResourcemanagerFunctions.getResourceGroups(GetResourceGroupsArgs.builder()
  *             .build());
  * 
- *         final var defaultGetInstanceTypes = EcsFunctions.getInstanceTypes(GetInstanceTypesArgs.builder()
- *             .availabilityZone(default_.zones()[0].id())
- *             .cpuCoreCount(1)
- *             .memorySize(2.0)
- *             .build());
- * 
- *         final var defaultGetImages = EcsFunctions.getImages(GetImagesArgs.builder()
- *             .nameRegex("^ubuntu_18.*64")
- *             .owners("system")
- *             .build());
- * 
  *         var defaultNetwork = new Network("defaultNetwork", NetworkArgs.builder()
  *             .vpcName(name)
  *             .cidrBlock("10.4.0.0/16")
@@ -129,12 +112,6 @@ import javax.annotation.Nullable;
  * 
  *         
  * }
- *         var defaultSecurityGroup = new SecurityGroup("defaultSecurityGroup", SecurityGroupArgs.builder()
- *             .securityGroupName(name)
- *             .description(name)
- *             .vpcId(defaultNetwork.id())
- *             .build());
- * 
  *         var defaultLoadBalancer = new LoadBalancer("defaultLoadBalancer", LoadBalancerArgs.builder()
  *             .vpcId(defaultNetwork.id())
  *             .addressType("Internet")
@@ -160,17 +137,9 @@ import javax.annotation.Nullable;
  *                 .build())
  *             .build());
  * 
- *         var defaultInstance = new Instance("defaultInstance", InstanceArgs.builder()
- *             .availabilityZone(default_.zones()[0].id())
- *             .instanceName(name)
- *             .imageId(defaultGetImages.images()[0].id())
- *             .instanceType(defaultGetInstanceTypes.instanceTypes()[0].id())
- *             .securityGroups(defaultSecurityGroup.id())
- *             .vswitchId(defaultSwitch.get(0).id())
- *             .build());
- * 
  *         var defaultServerGroup = new ServerGroup("defaultServerGroup", ServerGroupArgs.builder()
  *             .protocol("HTTP")
+ *             .serverGroupType("Ip")
  *             .vpcId(defaultNetwork.id())
  *             .serverGroupName(name)
  *             .resourceGroupId(defaultGetResourceGroups.groups()[0].id())
@@ -199,9 +168,15 @@ import javax.annotation.Nullable;
  *             .servers(ServerGroupServerArgs.builder()
  *                 .description(name)
  *                 .port(80)
- *                 .serverId(defaultInstance.id())
- *                 .serverIp(defaultInstance.privateIp())
- *                 .serverType("Ecs")
+ *                 .serverId(StdFunctions.cidrhost(CidrhostArgs.builder()
+ *                     .input(defaultSwitch.get(0).cidrBlock())
+ *                     .host(2)
+ *                     .build()).applyValue(_invoke -> _invoke.result()))
+ *                 .serverIp(StdFunctions.cidrhost(CidrhostArgs.builder()
+ *                     .input(defaultSwitch.get(0).cidrBlock())
+ *                     .host(2)
+ *                     .build()).applyValue(_invoke -> _invoke.result()))
+ *                 .serverType("Ip")
  *                 .weight(10)
  *                 .build())
  *             .build());
@@ -272,7 +247,9 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.accessLogTracingConfig);
     }
     /**
-     * The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+     * The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+     * 
+     * &gt; **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
      * 
      * @deprecated Field &#39;acl_config&#39; has been deprecated from provider version 1.163.0 and it will be removed in the future version. Please use the new resource &#39;alicloud_alb_listener_acl_attachment&#39;.
      * 
@@ -282,7 +259,9 @@ public class Listener extends com.pulumi.resources.CustomResource {
     private Output<ListenerAclConfig> aclConfig;
 
     /**
-     * @return The configurations of the access control lists (ACLs). See `aclConfig` below for details. **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
+     * @return The configurations of the access control lists (ACLs). See `aclConfig` below for details.
+     * 
+     * &gt; **NOTE:** Field `aclConfig` has been deprecated from provider version 1.163.0, and it will be removed in the future version. Please use the new resource `alicloud.alb.ListenerAclAttachment`.,
      * 
      */
     public Output<ListenerAclConfig> aclConfig() {
@@ -320,14 +299,14 @@ public class Listener extends com.pulumi.resources.CustomResource {
      * The list of certificates. See `certificates` below.
      * 
      */
-    @Export(name="certificates", refs={ListenerCertificates.class}, tree="[0]")
-    private Output</* @Nullable */ ListenerCertificates> certificates;
+    @Export(name="certificates", refs={List.class,ListenerCertificate.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<ListenerCertificate>> certificates;
 
     /**
      * @return The list of certificates. See `certificates` below.
      * 
      */
-    public Output<Optional<ListenerCertificates>> certificates() {
+    public Output<Optional<List<ListenerCertificate>>> certificates() {
         return Codegen.optional(this.certificates);
     }
     /**
@@ -359,42 +338,42 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.dryRun);
     }
     /**
-     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     @Export(name="gzipEnabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> gzipEnabled;
 
     /**
-     * @return Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: True Or False. Default Value: TRUE.
+     * @return Whether to Enable Gzip Compression, as a Specific File Type on a Compression. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     public Output<Boolean> gzipEnabled() {
         return this.gzipEnabled;
     }
     /**
-     * Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+     * Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     @Export(name="http2Enabled", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> http2Enabled;
 
     /**
-     * @return Whether to Enable HTTP/2 Features. Valid Values: True Or False. Default Value: TRUE.
+     * @return Whether to Enable HTTP/2 Features. Valid Values: `True` Or False. Default Value: `TRUE`.
      * 
      */
     public Output<Boolean> http2Enabled() {
         return this.http2Enabled;
     }
     /**
-     * Specify the Connection Idle Timeout Value: 0~600 Seconds.
+     * Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
      * 
      */
     @Export(name="idleTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> idleTimeout;
 
     /**
-     * @return Specify the Connection Idle Timeout Value: 0~600 Seconds.
+     * @return Specify the Connection Idle Timeout Value in seconds. Valid values: `1` to `600`. If you do not specify this parameter when creating the resource, the API default value `15` is used. For backward compatibility, `0` is accepted as a legacy value with a warning and is treated as unset: it is not sent to the API and produces no plan change. For an existing resource, omitting this parameter or setting the legacy value `0` keeps the current value rather than resetting it to `15`.
      * 
      */
     public Output<Integer> idleTimeout() {
@@ -429,14 +408,14 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return this.listenerPort;
     }
     /**
-     * Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+     * Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
      * 
      */
     @Export(name="listenerProtocol", refs={String.class}, tree="[0]")
     private Output<String> listenerProtocol;
 
     /**
-     * @return Snooping Protocols. Valid Values: HTTP, HTTPS Or QuIC.
+     * @return Snooping Protocols. Valid Values: `HTTP`, `HTTPS`, `QUIC`.
      * 
      */
     public Output<String> listenerProtocol() {
@@ -471,14 +450,14 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return this.quicConfig;
     }
     /**
-     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      * 
      */
     @Export(name="requestTimeout", refs={Integer.class}, tree="[0]")
     private Output<Integer> requestTimeout;
 
     /**
-     * @return The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: 60 seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
+     * @return The Specified Request Timeout Time. Value: 0~600 Seconds. Default Value: `60` seconds. If the Timeout Time Within the Back-End Server Has Not Answered the SLB Will Give up Waiting, the Client Returns the HTTP 504 Error Code.
      * 
      */
     public Output<Integer> requestTimeout() {
@@ -499,14 +478,26 @@ public class Listener extends com.pulumi.resources.CustomResource {
         return this.securityPolicyId;
     }
     /**
-     * The Current IP Address of the Listened State
+     * The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The Current IP Address of the Listened State
+     * @return The current status of the listener. Supported values:
+     * - `Provisioning`: Provisioning.
+     * - `Running`: Running.
+     * - `Configuring`: Configuring.
+     * - `Stopped`: Stopped.
+     * 
+     * &gt; **NOTE:** When `status` is updated, `Running` starts the listener and `Stopped` stops the listener.
      * 
      */
     public Output<String> status() {

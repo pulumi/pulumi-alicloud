@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -78,7 +78,7 @@ namespace Pulumi.AliCloud.Kms
         /// <summary>
         /// This data source provides a list of KMS Secret Versions in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.88.0+.
+        /// &gt; **NOTE:** Available since v1.88.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -112,7 +112,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetSecretVersionsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Default to false and only output `SecretName`, `VersionId`, `VersionStages`. Set it to true can output more details.
+        /// Default to `False` and only output `SecretName`, `VersionId`, `VersionStages`. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         public bool? EnableDetails { get; set; }
@@ -162,7 +162,7 @@ namespace Pulumi.AliCloud.Kms
     public sealed class GetSecretVersionsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// Default to false and only output `SecretName`, `VersionId`, `VersionStages`. Set it to true can output more details.
+        /// Default to `False` and only output `SecretName`, `VersionId`, `VersionStages`. Set it to true can output more details.
         /// </summary>
         [Input("enableDetails")]
         public Input<bool>? EnableDetails { get; set; }
@@ -219,18 +219,18 @@ namespace Pulumi.AliCloud.Kms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Kms Secret Version ids.
+        /// (List) A list of Kms Secret Version ids.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? IncludeDeprecated;
         public readonly string? OutputFile;
         /// <summary>
-        /// The name of the secret.
+        /// (String) The name of the secret.
         /// </summary>
         public readonly string SecretName;
         public readonly string? VersionStage;
         /// <summary>
-        /// A list of KMS Secret Versions. Each element contains the following attributes:
+        /// A list of KMS Secret Versions.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSecretVersionsVersionResult> Versions;
 

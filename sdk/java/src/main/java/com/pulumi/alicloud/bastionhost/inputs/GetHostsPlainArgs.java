@@ -108,14 +108,14 @@ public final class GetHostsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Specify the new create the host&#39;s operating system. Valid values: Linux Windows.
+     * Specify the new create the host&#39;s operating system. Valid values: `Linux`, `Windows`.
      * 
      */
     @Import(name="osType")
     private @Nullable String osType;
 
     /**
-     * @return Specify the new create the host&#39;s operating system. Valid values: Linux Windows.
+     * @return Specify the new create the host&#39;s operating system. Valid values: `Linux`, `Windows`.
      * 
      */
     public Optional<String> osType() {
@@ -138,14 +138,14 @@ public final class GetHostsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+     * Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
      * 
      */
     @Import(name="source")
     private @Nullable String source;
 
     /**
-     * @return Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+     * @return Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
      * 
      */
     public Optional<String> source() {
@@ -168,14 +168,18 @@ public final class GetHostsPlainArgs extends com.pulumi.resources.InvokeArgs {
     }
 
     /**
-     * The source instance state.
+     * The source instance state. Supported values:
+     * - `Normal`: Normal.
+     * - `Release`: Released.
      * 
      */
     @Import(name="sourceInstanceState")
     private @Nullable String sourceInstanceState;
 
     /**
-     * @return The source instance state.
+     * @return The source instance state. Supported values:
+     * - `Normal`: Normal.
+     * - `Release`: Released.
      * 
      */
     public Optional<String> sourceInstanceState() {
@@ -293,7 +297,7 @@ public final class GetHostsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param osType Specify the new create the host&#39;s operating system. Valid values: Linux Windows.
+         * @param osType Specify the new create the host&#39;s operating system. Valid values: `Linux`, `Windows`.
          * 
          * @return builder
          * 
@@ -315,7 +319,7 @@ public final class GetHostsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param source Specify the new create a host of source. Valid values: Local: localhost Ecs:ECS instance Rds:RDS exclusive cluster host.
+         * @param source Specify the new create a host of source. Valid values: `Ecs`, `Local`, `Rds`.
          * 
          * @return builder
          * 
@@ -337,7 +341,9 @@ public final class GetHostsPlainArgs extends com.pulumi.resources.InvokeArgs {
         }
 
         /**
-         * @param sourceInstanceState The source instance state.
+         * @param sourceInstanceState The source instance state. Supported values:
+         * - `Normal`: Normal.
+         * - `Release`: Released.
          * 
          * @return builder
          * 

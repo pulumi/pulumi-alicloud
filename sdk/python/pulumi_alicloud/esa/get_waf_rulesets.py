@@ -85,7 +85,7 @@ class GetWafRulesetsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Waf Ruleset names.
+        (List) A list of Waf Ruleset names.
         """
         return pulumi.get(self, "names")
 
@@ -98,7 +98,7 @@ class GetWafRulesetsResult:
     @pulumi.getter
     def phase(self) -> _builtins.str:
         """
-        The WAF operation phase.
+        (String) The WAF operation phase.
         """
         return pulumi.get(self, "phase")
 
@@ -111,7 +111,7 @@ class GetWafRulesetsResult:
     @pulumi.getter
     def sets(self) -> Sequence['outputs.GetWafRulesetsSetResult']:
         """
-        A list of Waf Rulesets. Each element contains the following attributes:
+        A list of Waf Rulesets.
         """
         return pulumi.get(self, "sets")
 
@@ -129,7 +129,7 @@ class GetWafRulesetsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the rule set.
+        (String) The status of the rule set.
         """
         return pulumi.get(self, "status")
 

@@ -123,15 +123,15 @@ type GetEnvCustomJobsArgs struct {
 
 // A collection of values returned by getEnvCustomJobs.
 type GetEnvCustomJobsResult struct {
-	// The ID of the environment instance.
+	// (String) The ID of the environment instance.
 	EnvironmentId string `pulumi:"environmentId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id  string   `pulumi:"id"`
 	Ids []string `pulumi:"ids"`
-	// A list of ARMS Env Custom Jobs. Each element contains the following attributes:
+	// A list of ARMS Env Custom Jobs.
 	Jobs      []GetEnvCustomJobsJob `pulumi:"jobs"`
 	NameRegex *string               `pulumi:"nameRegex"`
-	// A list of ARMS Env Custom Job names.
+	// (List) A list of ARMS Env Custom Job names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
 }
@@ -172,7 +172,7 @@ func (o GetEnvCustomJobsResultOutput) ToGetEnvCustomJobsResultOutputWithContext(
 	return o
 }
 
-// The ID of the environment instance.
+// (String) The ID of the environment instance.
 func (o GetEnvCustomJobsResultOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsResult) string { return v.EnvironmentId }).(pulumi.StringOutput)
 }
@@ -186,7 +186,7 @@ func (o GetEnvCustomJobsResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// A list of ARMS Env Custom Jobs. Each element contains the following attributes:
+// A list of ARMS Env Custom Jobs.
 func (o GetEnvCustomJobsResultOutput) Jobs() GetEnvCustomJobsJobArrayOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsResult) []GetEnvCustomJobsJob { return v.Jobs }).(GetEnvCustomJobsJobArrayOutput)
 }
@@ -195,7 +195,7 @@ func (o GetEnvCustomJobsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of ARMS Env Custom Job names.
+// (List) A list of ARMS Env Custom Job names.
 func (o GetEnvCustomJobsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetEnvCustomJobsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }

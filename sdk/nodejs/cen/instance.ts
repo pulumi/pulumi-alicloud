@@ -81,7 +81,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly cenInstanceName: pulumi.Output<string>;
     /**
-     * The time when the CEN instance was created.
+     * (String) The time when the CEN instance was created.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -89,13 +89,13 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+     * . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
      */
     declare public readonly name: pulumi.Output<string>;
     /**
-     * The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      */
     declare public readonly protectionLevel: pulumi.Output<string>;
     /**
@@ -103,7 +103,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+     * (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -159,7 +159,7 @@ export interface InstanceState {
      */
     cenInstanceName?: pulumi.Input<string | undefined>;
     /**
-     * The time when the CEN instance was created.
+     * (String) The time when the CEN instance was created.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -167,13 +167,13 @@ export interface InstanceState {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+     * . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      */
     protectionLevel?: pulumi.Input<string | undefined>;
     /**
@@ -181,7 +181,7 @@ export interface InstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
+     * (String) The state of the CEN instance.   Creating: The CEN instance is being created. Active: The CEN instance is running. Deleting: The CEN instance is being deleted.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -205,13 +205,13 @@ export interface InstanceArgs {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'name' has been deprecated from provider version 1.246.0. New field 'cen_instance_name' instead.
+     * . Field `name` has been deprecated from provider version 1.246.0. New field `cenInstanceName` instead.
      *
      * @deprecated Field 'name' has been deprecated since provider version 1.98.0. New field 'cen_instance_name' instead.
      */
     name?: pulumi.Input<string | undefined>;
     /**
-     * The level of CIDR block overlapping. Valid values:  REDUCED: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
+     * The level of CIDR block overlapping. Valid values:  `REDUCED`: Overlapped CIDR blocks are allowed. However, the overlapped CIDR blocks cannot be the same.
      */
     protectionLevel?: pulumi.Input<string | undefined>;
     /**

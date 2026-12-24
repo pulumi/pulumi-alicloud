@@ -114,7 +114,7 @@ type EnvCustomJob struct {
 	EnvCustomJobName pulumi.StringOutput `pulumi:"envCustomJobName"`
 	// Environment id.
 	EnvironmentId pulumi.StringOutput `pulumi:"environmentId"`
-	// Status: run, stop.
+	// Status: run, stop. Valid values: `run`, `stop`.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -165,7 +165,7 @@ type envCustomJobState struct {
 	EnvCustomJobName *string `pulumi:"envCustomJobName"`
 	// Environment id.
 	EnvironmentId *string `pulumi:"environmentId"`
-	// Status: run, stop.
+	// Status: run, stop. Valid values: `run`, `stop`.
 	Status *string `pulumi:"status"`
 }
 
@@ -178,7 +178,7 @@ type EnvCustomJobState struct {
 	EnvCustomJobName pulumi.StringPtrInput
 	// Environment id.
 	EnvironmentId pulumi.StringPtrInput
-	// Status: run, stop.
+	// Status: run, stop. Valid values: `run`, `stop`.
 	Status pulumi.StringPtrInput
 }
 
@@ -201,7 +201,7 @@ type envCustomJobArgs struct {
 	EnvCustomJobName string `pulumi:"envCustomJobName"`
 	// Environment id.
 	EnvironmentId string `pulumi:"environmentId"`
-	// Status: run, stop.
+	// Status: run, stop. Valid values: `run`, `stop`.
 	Status *string `pulumi:"status"`
 }
 
@@ -215,7 +215,7 @@ type EnvCustomJobArgs struct {
 	EnvCustomJobName pulumi.StringInput
 	// Environment id.
 	EnvironmentId pulumi.StringInput
-	// Status: run, stop.
+	// Status: run, stop. Valid values: `run`, `stop`.
 	Status pulumi.StringPtrInput
 }
 
@@ -326,7 +326,7 @@ func (o EnvCustomJobOutput) EnvironmentId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvCustomJob) pulumi.StringOutput { return v.EnvironmentId }).(pulumi.StringOutput)
 }
 
-// Status: run, stop.
+// Status: run, stop. Valid values: `run`, `stop`.
 func (o EnvCustomJobOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *EnvCustomJob) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -76,7 +76,7 @@ namespace Pulumi.AliCloud.Eflo
     public partial class ExperimentPlanTemplate : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -96,7 +96,7 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string?> TemplateDescription { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the template.
+        /// (String) The ID of the template.
         /// </summary>
         [Output("templateId")]
         public Output<string> TemplateId { get; private set; } = null!;
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.Eflo
     public sealed class ExperimentPlanTemplateState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -220,7 +220,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? TemplateDescription { get; set; }
 
         /// <summary>
-        /// The ID of the template.
+        /// (String) The ID of the template.
         /// </summary>
         [Input("templateId")]
         public Input<string>? TemplateId { get; set; }

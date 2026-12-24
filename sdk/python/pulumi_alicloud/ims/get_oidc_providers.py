@@ -59,7 +59,7 @@ class GetOidcProvidersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Oidc Provider IDs.
+        (List) A list of Oidc Provider IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -72,7 +72,7 @@ class GetOidcProvidersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of name of Oidc Providers.
+        (List) A list of name of Oidc Providers.
         """
         return pulumi.get(self, "names")
 
@@ -85,7 +85,7 @@ class GetOidcProvidersResult:
     @pulumi.getter
     def providers(self) -> Sequence['outputs.GetOidcProvidersProviderResult']:
         """
-        A list of Oidc Provider Entries. Each element contains the following attributes:
+        A list of Oidc Provider Entries.
         """
         return pulumi.get(self, "providers")
 

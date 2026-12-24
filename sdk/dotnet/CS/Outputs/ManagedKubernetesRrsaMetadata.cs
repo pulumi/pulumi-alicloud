@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class ManagedKubernetesRrsaMetadata
     {
         /// <summary>
-        /// Whether the RRSA feature has been enabled.
+        /// (Bool) Whether the RRSA feature has been enabled.
         /// </summary>
         public readonly bool? Enabled;
         /// <summary>
-        /// The arn of OIDC provider that was registered in RAM.
+        /// (String) The arn of OIDC provider that was registered in RAM.
         /// </summary>
         public readonly string? RamOidcProviderArn;
         /// <summary>
-        /// The name of OIDC Provider that was registered in RAM.
+        /// (String) The name of OIDC Provider that was registered in RAM.
         /// </summary>
         public readonly string? RamOidcProviderName;
         /// <summary>
-        /// The issuer URL of RRSA OIDC Token.
+        /// (String) The issuer URL of RRSA OIDC Token.
         /// </summary>
         public readonly string? RrsaOidcIssuerUrl;
 

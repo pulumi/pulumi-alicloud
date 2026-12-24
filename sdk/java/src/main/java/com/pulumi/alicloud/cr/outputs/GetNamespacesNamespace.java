@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetNamespacesNamespace {
     /**
-     * @return Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+     * @return (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
      * 
      */
     private Boolean autoCreate;
     /**
-     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * @return (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
      * 
      */
     private String defaultVisibility;
     /**
-     * @return Name of Container Registry namespace.
+     * @return (String) Name of Container Registry namespace.
      * 
      */
     private String name;
 
     private GetNamespacesNamespace() {}
     /**
-     * @return Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
+     * @return (Bool) Boolean, when it set to true, repositories are automatically created when pushing new images. If it set to false, you create repository for images before pushing.
      * 
      */
     public Boolean autoCreate() {
         return this.autoCreate;
     }
     /**
-     * @return `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
+     * @return (String) `PUBLIC` or `PRIVATE`, default repository visibility in this namespace.
      * 
      */
     public String defaultVisibility() {
         return this.defaultVisibility;
     }
     /**
-     * @return Name of Container Registry namespace.
+     * @return (String) Name of Container Registry namespace.
      * 
      */
     public String name() {

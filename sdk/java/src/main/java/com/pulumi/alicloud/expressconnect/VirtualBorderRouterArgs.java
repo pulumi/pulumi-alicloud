@@ -92,7 +92,7 @@ public final class VirtualBorderRouterArgs extends com.pulumi.resources.Resource
     /**
      * Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      * 
      */
     @Import(name="detectMultiplier")
@@ -101,7 +101,7 @@ public final class VirtualBorderRouterArgs extends com.pulumi.resources.Resource
     /**
      * @return Multiple of detection time.
      * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-     * Valid values: **3 to 10 * *.
+     * Valid values: `3` to `10`.
      * 
      */
     public Optional<Output<Integer>> detectMultiplier() {
@@ -304,14 +304,14 @@ public final class VirtualBorderRouterArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * Status of the VBR
+     * The status of the VBR. Supported values:
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Status of the VBR
+     * @return The status of the VBR. Supported values:
      * 
      */
     public Optional<Output<String>> status() {
@@ -527,7 +527,7 @@ public final class VirtualBorderRouterArgs extends com.pulumi.resources.Resource
         /**
          * @param detectMultiplier Multiple of detection time.
          * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-         * Valid values: **3 to 10 * *.
+         * Valid values: `3` to `10`.
          * 
          * @return builder
          * 
@@ -540,7 +540,7 @@ public final class VirtualBorderRouterArgs extends com.pulumi.resources.Resource
         /**
          * @param detectMultiplier Multiple of detection time.
          * That is, the maximum number of connection packet losses allowed by the receiver to send messages, which is used to detect whether the link is normal.
-         * Valid values: **3 to 10 * *.
+         * Valid values: `3` to `10`.
          * 
          * @return builder
          * 
@@ -823,7 +823,7 @@ public final class VirtualBorderRouterArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Status of the VBR
+         * @param status The status of the VBR. Supported values:
          * 
          * @return builder
          * 
@@ -834,7 +834,7 @@ public final class VirtualBorderRouterArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param status Status of the VBR
+         * @param status The status of the VBR. Supported values:
          * 
          * @return builder
          * 

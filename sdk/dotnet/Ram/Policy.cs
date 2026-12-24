@@ -16,7 +16,7 @@ namespace Pulumi.AliCloud.Ram
     /// 
     /// &gt; **NOTE:** Available since v1.0.0.
     /// 
-    /// &gt; **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `Force`  with `True` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+    /// &gt; **NOTE:** To have Terraform detach this policy from RAM users, groups, and roles and delete its non-default versions before deletion, set `force = true` and run `pulumi up` while the policy is still in the configuration. The delete operation uses the value saved in state.
     /// 
     /// &gt; **NOTE:** Each strategy can have a maximum of five versions. When the number of versions reaches five, the oldest version is not automatically deleted by default. You need to explicitly set `RotateStrategy = DeleteOldestNonDefaultVersionWhenLimitExceeded` to automatically delete the oldest version.
     /// 
@@ -45,22 +45,22 @@ namespace Pulumi.AliCloud.Ram
     ///     var policy = new AliCloud.Ram.Policy("policy", new()
     ///     {
     ///         PolicyName = $"tf-example-{@default.Result}",
-    ///         PolicyDocument = @"  {
-    ///     \""Statement\"": [
-    ///       {
-    ///         \""Action\"": [
-    ///           \""oss:ListObjects\"",
-    ///           \""oss:GetObject\""
-    ///         ],
-    ///         \""Effect\"": \""Allow\"",
-    ///         \""Resource\"": [
-    ///           \""acs:oss:*:*:mybucket\"",
-    ///           \""acs:oss:*:*:mybucket/*\""
-    ///         ]
-    ///       }
-    ///     ],
-    ///       \""Version\"": \""1\""
-    ///   }
+    ///         PolicyDocument = @"{
+    ///   \""Statement\"": [
+    ///     {
+    ///       \""Action\"": [
+    ///         \""oss:ListObjects\"",
+    ///         \""oss:GetObject\""
+    ///       ],
+    ///       \""Effect\"": \""Allow\"",
+    ///       \""Resource\"": [
+    ///         \""acs:oss:*:*:mybucket\"",
+    ///         \""acs:oss:*:*:mybucket/*\""
+    ///       ]
+    ///     }
+    ///   ],
+    ///     \""Version\"": \""1\""
+    /// }
     /// ",
     ///         Description = "this is a policy test",
     ///     });
@@ -82,19 +82,19 @@ namespace Pulumi.AliCloud.Ram
     public partial class Policy : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Number of attachments of the policy.
+        /// (Int) Number of attachments of the policy.
         /// </summary>
         [Output("attachmentCount")]
         public Output<int> AttachmentCount { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.246.0) The create time of the policy.
+        /// (String, Available since v1.246.0) The create time of the policy.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// The default version ID of the policy.
+        /// (String) The default version ID of the policy.
         /// </summary>
         [Output("defaultVersion")]
         public Output<string> DefaultVersion { get; private set; } = null!;
@@ -106,14 +106,14 @@ namespace Pulumi.AliCloud.Ram
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead.
+        /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead. This parameter conflicts with `PolicyDocument`, `Version`, `Statement`.
         /// </summary>
         [Output("document")]
         [Obsolete(@"Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.")]
         public Output<string> Document { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to force delete the Policy. Default value: `False`. Valid values:
+        /// Set to `True` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `False`.
         /// </summary>
         [Output("force")]
         public Output<bool?> Force { get; private set; } = null!;
@@ -126,7 +126,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// The content of the policy. The maximum length is 6144 bytes.
+        /// The policy as a JSON string, up to 6144 bytes. Use `Jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `Document` or `Statement` form; it conflicts with `Document`, `Version`, and `Statement`.
         /// </summary>
         [Output("policyDocument")]
         public Output<string> PolicyDocument { get; private set; } = null!;
@@ -146,7 +146,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<string?> RotateStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Statement` has been deprecated from provider version 1.49.0. New field `Document` instead. See `Statement` below.
+        /// Field `Statement` has been deprecated from provider version 1.49.0. New field `Document` instead. See `Statement` below. This parameter conflicts with `Document`.
         /// </summary>
         [Output("statements")]
         [Obsolete(@"Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
@@ -159,20 +159,20 @@ namespace Pulumi.AliCloud.Ram
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The type of the policy.
+        /// (String) The type of the policy.
         /// </summary>
         [Output("type")]
         public Output<string> Type { get; private set; } = null!;
 
         /// <summary>
-        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `Document`.
         /// </summary>
         [Output("version")]
         [Obsolete(@"Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public Output<string?> Version { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the default policy version.
+        /// (String) The ID of the default policy version.
         /// </summary>
         [Output("versionId")]
         public Output<string> VersionId { get; private set; } = null!;
@@ -230,14 +230,14 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead.
+        /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead. This parameter conflicts with `PolicyDocument`, `Version`, `Statement`.
         /// </summary>
         [Input("document")]
         [Obsolete(@"Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
-        /// Specifies whether to force delete the Policy. Default value: `False`. Valid values:
+        /// Set to `True` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `False`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -250,7 +250,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The content of the policy. The maximum length is 6144 bytes.
+        /// The policy as a JSON string, up to 6144 bytes. Use `Jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `Document` or `Statement` form; it conflicts with `Document`, `Version`, and `Statement`.
         /// </summary>
         [Input("policyDocument")]
         public Input<string>? PolicyDocument { get; set; }
@@ -273,7 +273,7 @@ namespace Pulumi.AliCloud.Ram
         private InputList<Inputs.PolicyStatementArgs>? _statements;
 
         /// <summary>
-        /// Field `Statement` has been deprecated from provider version 1.49.0. New field `Document` instead. See `Statement` below.
+        /// Field `Statement` has been deprecated from provider version 1.49.0. New field `Document` instead. See `Statement` below. This parameter conflicts with `Document`.
         /// </summary>
         [Obsolete(@"Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public InputList<Inputs.PolicyStatementArgs> Statements
@@ -295,7 +295,7 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `Document`.
         /// </summary>
         [Input("version")]
         [Obsolete(@"Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
@@ -310,19 +310,19 @@ namespace Pulumi.AliCloud.Ram
     public sealed class PolicyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Number of attachments of the policy.
+        /// (Int) Number of attachments of the policy.
         /// </summary>
         [Input("attachmentCount")]
         public Input<int>? AttachmentCount { get; set; }
 
         /// <summary>
-        /// (Available since v1.246.0) The create time of the policy.
+        /// (String, Available since v1.246.0) The create time of the policy.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// The default version ID of the policy.
+        /// (String) The default version ID of the policy.
         /// </summary>
         [Input("defaultVersion")]
         public Input<string>? DefaultVersion { get; set; }
@@ -334,14 +334,14 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead.
+        /// Field `Document` has been deprecated from provider version 1.114.0. New field `PolicyDocument` instead. This parameter conflicts with `PolicyDocument`, `Version`, `Statement`.
         /// </summary>
         [Input("document")]
         [Obsolete(@"Field 'document' has been deprecated from provider version 1.114.0. New field 'policy_document' instead.")]
         public Input<string>? Document { get; set; }
 
         /// <summary>
-        /// Specifies whether to force delete the Policy. Default value: `False`. Valid values:
+        /// Set to `True` to detach the policy from users, groups, and roles and delete its non-default versions before deletion. Defaults to `False`.
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -354,7 +354,7 @@ namespace Pulumi.AliCloud.Ram
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The content of the policy. The maximum length is 6144 bytes.
+        /// The policy as a JSON string, up to 6144 bytes. Use `Jsonencode` or a JSON heredoc. Supply this argument unless using the deprecated `Document` or `Statement` form; it conflicts with `Document`, `Version`, and `Statement`.
         /// </summary>
         [Input("policyDocument")]
         public Input<string>? PolicyDocument { get; set; }
@@ -377,7 +377,7 @@ namespace Pulumi.AliCloud.Ram
         private InputList<Inputs.PolicyStatementGetArgs>? _statements;
 
         /// <summary>
-        /// Field `Statement` has been deprecated from provider version 1.49.0. New field `Document` instead. See `Statement` below.
+        /// Field `Statement` has been deprecated from provider version 1.49.0. New field `Document` instead. See `Statement` below. This parameter conflicts with `Document`.
         /// </summary>
         [Obsolete(@"Field 'statement' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public InputList<Inputs.PolicyStatementGetArgs> Statements
@@ -399,20 +399,20 @@ namespace Pulumi.AliCloud.Ram
         }
 
         /// <summary>
-        /// The type of the policy.
+        /// (String) The type of the policy.
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
 
         /// <summary>
-        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead.
+        /// Field `Version` has been deprecated from provider version 1.49.0. New field `Document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `Document`.
         /// </summary>
         [Input("version")]
         [Obsolete(@"Field 'version' has been deprecated from version 1.49.0, and use field 'document' to replace. ")]
         public Input<string>? Version { get; set; }
 
         /// <summary>
-        /// The ID of the default policy version.
+        /// (String) The ID of the default policy version.
         /// </summary>
         [Input("versionId")]
         public Input<string>? VersionId { get; set; }

@@ -138,7 +138,7 @@ import (
 type Index struct {
 	pulumi.CustomResourceState
 
-	// Field index
+	// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
 	Keys pulumi.StringPtrOutput `pulumi:"keys"`
 	// Full-text index See `line` below.
 	Line IndexLinePtrOutput `pulumi:"line"`
@@ -192,7 +192,7 @@ func GetIndex(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Index resources.
 type indexState struct {
-	// Field index
+	// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
 	Keys *string `pulumi:"keys"`
 	// Full-text index See `line` below.
 	Line *IndexLine `pulumi:"line"`
@@ -211,7 +211,7 @@ type indexState struct {
 }
 
 type IndexState struct {
-	// Field index
+	// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
 	Keys pulumi.StringPtrInput
 	// Full-text index See `line` below.
 	Line IndexLinePtrInput
@@ -240,7 +240,7 @@ func IndexExists(ctx *pulumi.Context,
 }
 
 type indexArgs struct {
-	// Field index
+	// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
 	Keys *string `pulumi:"keys"`
 	// Full-text index See `line` below.
 	Line *IndexLine `pulumi:"line"`
@@ -260,7 +260,7 @@ type indexArgs struct {
 
 // The set of arguments for constructing a Index resource.
 type IndexArgs struct {
-	// Field index
+	// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
 	Keys pulumi.StringPtrInput
 	// Full-text index See `line` below.
 	Line IndexLinePtrInput
@@ -365,7 +365,7 @@ func (o IndexOutput) ToIndexOutputWithContext(ctx context.Context) IndexOutput {
 	return o
 }
 
-// Field index
+// Field index. The value must be a JSON-encoded string, as shown in the example (`keys = jsonencode({...})`); the provider converts it to the `keys` object accepted by the `CreateIndex` API.
 func (o IndexOutput) Keys() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Index) pulumi.StringPtrOutput { return v.Keys }).(pulumi.StringPtrOutput)
 }

@@ -34,7 +34,7 @@ class VbrPconnAssociationArgs:
 
         :param pulumi.Input[_builtins.str] physical_connection_id: The ID of the leased line instance.
         :param pulumi.Input[_builtins.str] vbr_id: The ID of the VBR instance.
-        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: **0 to 2999**.
+        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: `0` to `2999`.
                
                > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether IPv6 is enabled. Value:
@@ -97,7 +97,7 @@ class VbrPconnAssociationArgs:
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> pulumi.Input[_builtins.int]:
         """
-        VLAN ID of the VBR. Valid values: **0 to 2999**.
+        VLAN ID of the VBR. Valid values: `0` to `2999`.
 
         > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         """
@@ -216,7 +216,7 @@ class _VbrPconnAssociationState:
         """
         Input properties used for looking up and filtering VbrPconnAssociation resources.
 
-        :param pulumi.Input[_builtins.str] circuit_code: (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+        :param pulumi.Input[_builtins.str] circuit_code: (Computed, String) The circuit code provided by the operator for the physical connection.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether IPv6 is enabled. Value:
         :param pulumi.Input[_builtins.str] local_gateway_ip: The Alibaba cloud IP address of the VBR instance.
         :param pulumi.Input[_builtins.str] local_ipv6_gateway_ip: The IPv6 address on the Alibaba Cloud side of the VBR instance.
@@ -231,9 +231,9 @@ class _VbrPconnAssociationState:
         :param pulumi.Input[_builtins.str] peering_subnet_mask: The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.
                The two IP addresses must be in the same subnet.
         :param pulumi.Input[_builtins.str] physical_connection_id: The ID of the leased line instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] vbr_id: The ID of the VBR instance.
-        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: **0 to 2999**.
+        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: `0` to `2999`.
                
                > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         """
@@ -266,7 +266,7 @@ class _VbrPconnAssociationState:
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+        (Computed, String) The circuit code provided by the operator for the physical connection.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -380,7 +380,7 @@ class _VbrPconnAssociationState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -404,7 +404,7 @@ class _VbrPconnAssociationState:
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        VLAN ID of the VBR. Valid values: **0 to 2999**.
+        VLAN ID of the VBR. Valid values: `0` to `2999`.
 
         > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         """
@@ -509,7 +509,7 @@ class VbrPconnAssociation(pulumi.CustomResource):
                The two IP addresses must be in the same subnet.
         :param pulumi.Input[_builtins.str] physical_connection_id: The ID of the leased line instance.
         :param pulumi.Input[_builtins.str] vbr_id: The ID of the VBR instance.
-        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: **0 to 2999**.
+        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: `0` to `2999`.
                
                > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         """
@@ -660,7 +660,7 @@ class VbrPconnAssociation(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] circuit_code: (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+        :param pulumi.Input[_builtins.str] circuit_code: (Computed, String) The circuit code provided by the operator for the physical connection.
         :param pulumi.Input[_builtins.bool] enable_ipv6: Whether IPv6 is enabled. Value:
         :param pulumi.Input[_builtins.str] local_gateway_ip: The Alibaba cloud IP address of the VBR instance.
         :param pulumi.Input[_builtins.str] local_ipv6_gateway_ip: The IPv6 address on the Alibaba Cloud side of the VBR instance.
@@ -675,9 +675,9 @@ class VbrPconnAssociation(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] peering_subnet_mask: The subnet mask of the Alibaba Cloud side and the client side of the VBR instance.
                The two IP addresses must be in the same subnet.
         :param pulumi.Input[_builtins.str] physical_connection_id: The ID of the leased line instance.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] vbr_id: The ID of the VBR instance.
-        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: **0 to 2999**.
+        :param pulumi.Input[_builtins.int] vlan_id: VLAN ID of the VBR. Valid values: `0` to `2999`.
                
                > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         """
@@ -733,7 +733,7 @@ class VbrPconnAssociation(pulumi.CustomResource):
     @pulumi.getter(name="circuitCode")
     def circuit_code(self) -> pulumi.Output[_builtins.str]:
         """
-        (Optional, ForceNew, Computed) The circuit code provided by the operator for the physical connection.
+        (Computed, String) The circuit code provided by the operator for the physical connection.
         """
         return pulumi.get(self, "circuit_code")
 
@@ -811,7 +811,7 @@ class VbrPconnAssociation(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -827,7 +827,7 @@ class VbrPconnAssociation(pulumi.CustomResource):
     @pulumi.getter(name="vlanId")
     def vlan_id(self) -> pulumi.Output[_builtins.int]:
         """
-        VLAN ID of the VBR. Valid values: **0 to 2999**.
+        VLAN ID of the VBR. Valid values: `0` to `2999`.
 
         > **NOTE:**  only the owner of the physical connection can specify this parameter. The VLAN ID of two VBRs under the same physical connection cannot be the same.
         """

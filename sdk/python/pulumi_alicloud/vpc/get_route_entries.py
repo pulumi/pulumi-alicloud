@@ -54,7 +54,7 @@ class GetRouteEntriesResult:
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> Optional[_builtins.str]:
         """
-        The destination CIDR block of the route entry.
+        (String) The destination CIDR block of the route entry.
         """
         return pulumi.get(self, "cidr_block")
 
@@ -62,7 +62,7 @@ class GetRouteEntriesResult:
     @pulumi.getter
     def entries(self) -> Sequence['outputs.GetRouteEntriesEntryResult']:
         """
-        A list of Route Entries. Each element contains the following attributes:
+        A list of Route Entries.
         """
         return pulumi.get(self, "entries")
 
@@ -78,7 +78,7 @@ class GetRouteEntriesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The instance ID of the next hop.
+        (String) The instance ID of the next hop.
         """
         return pulumi.get(self, "instance_id")
 
@@ -91,7 +91,7 @@ class GetRouteEntriesResult:
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> _builtins.str:
         """
-        The ID of the router table to which the route entry belongs.
+        (String) The ID of the router table to which the route entry belongs.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -99,7 +99,7 @@ class GetRouteEntriesResult:
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        The type of the route entry.
+        (String) The type of the route entry.
         """
         return pulumi.get(self, "type")
 
@@ -128,7 +128,7 @@ def get_route_entries(cidr_block: Optional[_builtins.str] = None,
     """
     This data source provides a list of Route Entries owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available in 1.37.0+.
+    > **NOTE:** Available since v1.37.0+.
 
     ## Example Usage
 
@@ -146,7 +146,7 @@ def get_route_entries(cidr_block: Optional[_builtins.str] = None,
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "tf-testAccRouteEntryConfig"
+        name = "tf-exampleAccRouteEntryConfig"
     foo_network = alicloud.vpc.Network("foo",
         name=name,
         cidr_block="10.1.0.0/21")
@@ -192,7 +192,12 @@ def get_route_entries(cidr_block: Optional[_builtins.str] = None,
     :param _builtins.str instance_id: The instance ID of the next hop.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str route_table_id: The ID of the router table to which the route entry belongs.
-    :param _builtins.str type: The type of the route entry.
+    :param _builtins.str type: The type of the route entry. Supported values:
+           - `Custom`: Custom route.
+           - `System`: System route.
+           - `BGP`: BGP route.
+           - `CEN`: Cloud Enterprise Network (CEN) route.
+           - `ECR`: Express Connect Router route.
     """
     __args__ = dict()
     __args__['cidrBlock'] = cidr_block
@@ -220,7 +225,7 @@ def get_route_entries_output(cidr_block: pulumi.Input[Optional[_builtins.str]] =
     """
     This data source provides a list of Route Entries owned by an Alibaba Cloud account.
 
-    > **NOTE:** Available in 1.37.0+.
+    > **NOTE:** Available since v1.37.0+.
 
     ## Example Usage
 
@@ -238,7 +243,7 @@ def get_route_entries_output(cidr_block: pulumi.Input[Optional[_builtins.str]] =
     config = pulumi.Config()
     name = config.get("name")
     if name is None:
-        name = "tf-testAccRouteEntryConfig"
+        name = "tf-exampleAccRouteEntryConfig"
     foo_network = alicloud.vpc.Network("foo",
         name=name,
         cidr_block="10.1.0.0/21")
@@ -284,7 +289,12 @@ def get_route_entries_output(cidr_block: pulumi.Input[Optional[_builtins.str]] =
     :param _builtins.str instance_id: The instance ID of the next hop.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     :param _builtins.str route_table_id: The ID of the router table to which the route entry belongs.
-    :param _builtins.str type: The type of the route entry.
+    :param _builtins.str type: The type of the route entry. Supported values:
+           - `Custom`: Custom route.
+           - `System`: System route.
+           - `BGP`: BGP route.
+           - `CEN`: Cloud Enterprise Network (CEN) route.
+           - `ECR`: Express Connect Router route.
     """
     __args__ = dict()
     __args__['cidrBlock'] = cidr_block

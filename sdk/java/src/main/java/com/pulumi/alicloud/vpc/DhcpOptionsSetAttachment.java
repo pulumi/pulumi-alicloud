@@ -118,14 +118,14 @@ public class DhcpOptionsSetAttachment extends com.pulumi.resources.CustomResourc
         return Codegen.optional(this.dryRun);
     }
     /**
-     * The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+     * (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
+     * @return (String) The status of the VPC network that is associated with the DHCP options set.  Valid values: `InUse` or `Pending`.
      * 
      */
     public Output<String> status() {

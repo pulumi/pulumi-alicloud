@@ -70,7 +70,8 @@ import (
 //	}
 //
 // ```
-// Creating a PayAsYouGo eflo node
+//
+// # Creating a PayAsYouGo eflo node
 //
 // ```go
 // package main
@@ -179,11 +180,11 @@ type Node struct {
 	Classify pulumi.StringPtrOutput `pulumi:"classify"`
 	// Cluster id
 	ClusterId pulumi.StringOutput `pulumi:"clusterId"`
-	// Node Model
+	// Node Model. This parameter conflicts with `machineType`.
 	//
 	// Deprecated: Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
 	ComputingServer pulumi.StringOutput `pulumi:"computingServer"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The data disk of the cloud disk to be attached to the node. See `dataDisk` below.
 	DataDisks NodeDataDiskArrayOutput `pulumi:"dataDisks"`
@@ -205,13 +206,17 @@ type Node struct {
 	MachineType pulumi.StringOutput `pulumi:"machineType"`
 	// node group id
 	NodeGroupId pulumi.StringOutput `pulumi:"nodeGroupId"`
-	// node type
+	// The node type. Supported values:
+	// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+	// - `ebs-enhanced`: Enhanced EBS node specification.
+	// - `cpfs-enhanced`: Enhanced CPFS node specification.
+	// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
 	NodeType pulumi.StringOutput `pulumi:"nodeType"`
 	// Down payment ratio
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentRatio pulumi.StringPtrOutput `pulumi:"paymentRatio"`
-	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
 	// The default is Subscription.
 	PaymentType pulumi.StringOutput `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
@@ -222,15 +227,15 @@ type Node struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	ProductForm pulumi.StringPtrOutput `pulumi:"productForm"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
-	// Automatic renewal period, in months.
+	// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrOutput `pulumi:"renewPeriod"`
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// The default ManualRenewal.
 	RenewalStatus pulumi.StringPtrOutput `pulumi:"renewalStatus"`
@@ -244,11 +249,11 @@ type Node struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum pulumi.StringPtrOutput `pulumi:"stageNum"`
-	// The status of the resource
+	// The status of the resource. Valid values: `Unused`, `Using`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
-	// Custom Data
+	// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringOutput `pulumi:"userData"`
 	// VPC ID
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -305,11 +310,11 @@ type nodeState struct {
 	Classify *string `pulumi:"classify"`
 	// Cluster id
 	ClusterId *string `pulumi:"clusterId"`
-	// Node Model
+	// Node Model. This parameter conflicts with `machineType`.
 	//
 	// Deprecated: Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
 	ComputingServer *string `pulumi:"computingServer"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
 	// The data disk of the cloud disk to be attached to the node. See `dataDisk` below.
 	DataDisks []NodeDataDisk `pulumi:"dataDisks"`
@@ -331,13 +336,17 @@ type nodeState struct {
 	MachineType *string `pulumi:"machineType"`
 	// node group id
 	NodeGroupId *string `pulumi:"nodeGroupId"`
-	// node type
+	// The node type. Supported values:
+	// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+	// - `ebs-enhanced`: Enhanced EBS node specification.
+	// - `cpfs-enhanced`: Enhanced CPFS node specification.
+	// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
 	NodeType *string `pulumi:"nodeType"`
 	// Down payment ratio
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentRatio *string `pulumi:"paymentRatio"`
-	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
 	// The default is Subscription.
 	PaymentType *string `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
@@ -348,15 +357,15 @@ type nodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	ProductForm *string `pulumi:"productForm"`
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId *string `pulumi:"regionId"`
-	// Automatic renewal period, in months.
+	// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// The default ManualRenewal.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -370,11 +379,11 @@ type nodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum *string `pulumi:"stageNum"`
-	// The status of the resource
+	// The status of the resource. Valid values: `Unused`, `Using`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
-	// Custom Data
+	// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
 	// VPC ID
 	VpcId *string `pulumi:"vpcId"`
@@ -395,11 +404,11 @@ type NodeState struct {
 	Classify pulumi.StringPtrInput
 	// Cluster id
 	ClusterId pulumi.StringPtrInput
-	// Node Model
+	// Node Model. This parameter conflicts with `machineType`.
 	//
 	// Deprecated: Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
 	ComputingServer pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
 	// The data disk of the cloud disk to be attached to the node. See `dataDisk` below.
 	DataDisks NodeDataDiskArrayInput
@@ -421,13 +430,17 @@ type NodeState struct {
 	MachineType pulumi.StringPtrInput
 	// node group id
 	NodeGroupId pulumi.StringPtrInput
-	// node type
+	// The node type. Supported values:
+	// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+	// - `ebs-enhanced`: Enhanced EBS node specification.
+	// - `cpfs-enhanced`: Enhanced CPFS node specification.
+	// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
 	NodeType pulumi.StringPtrInput
 	// Down payment ratio
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentRatio pulumi.StringPtrInput
-	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
 	// The default is Subscription.
 	PaymentType pulumi.StringPtrInput
 	// Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
@@ -438,15 +451,15 @@ type NodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	ProductForm pulumi.StringPtrInput
-	// The region ID of the resource
+	// (String) The region ID of the resource
 	RegionId pulumi.StringPtrInput
-	// Automatic renewal period, in months.
+	// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrInput
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// The default ManualRenewal.
 	RenewalStatus pulumi.StringPtrInput
@@ -460,11 +473,11 @@ type NodeState struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum pulumi.StringPtrInput
-	// The status of the resource
+	// The status of the resource. Valid values: `Unused`, `Using`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
-	// Custom Data
+	// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
 	// VPC ID
 	VpcId pulumi.StringPtrInput
@@ -495,7 +508,7 @@ type nodeArgs struct {
 	Classify *string `pulumi:"classify"`
 	// Cluster id
 	ClusterId *string `pulumi:"clusterId"`
-	// Node Model
+	// Node Model. This parameter conflicts with `machineType`.
 	//
 	// Deprecated: Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
 	ComputingServer *string `pulumi:"computingServer"`
@@ -519,13 +532,17 @@ type nodeArgs struct {
 	MachineType *string `pulumi:"machineType"`
 	// node group id
 	NodeGroupId *string `pulumi:"nodeGroupId"`
-	// node type
+	// The node type. Supported values:
+	// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+	// - `ebs-enhanced`: Enhanced EBS node specification.
+	// - `cpfs-enhanced`: Enhanced CPFS node specification.
+	// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
 	NodeType *string `pulumi:"nodeType"`
 	// Down payment ratio
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentRatio *string `pulumi:"paymentRatio"`
-	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
 	// The default is Subscription.
 	PaymentType *string `pulumi:"paymentType"`
 	// Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
@@ -536,13 +553,13 @@ type nodeArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	ProductForm *string `pulumi:"productForm"`
-	// Automatic renewal period, in months.
+	// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod *int `pulumi:"renewPeriod"`
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// The default ManualRenewal.
 	RenewalStatus *string `pulumi:"renewalStatus"`
@@ -556,11 +573,11 @@ type nodeArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum *string `pulumi:"stageNum"`
-	// The status of the resource
+	// The status of the resource. Valid values: `Unused`, `Using`.
 	Status *string `pulumi:"status"`
 	// The tag of the resource
 	Tags map[string]string `pulumi:"tags"`
-	// Custom Data
+	// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData *string `pulumi:"userData"`
 	// VPC ID
 	VpcId *string `pulumi:"vpcId"`
@@ -582,7 +599,7 @@ type NodeArgs struct {
 	Classify pulumi.StringPtrInput
 	// Cluster id
 	ClusterId pulumi.StringPtrInput
-	// Node Model
+	// Node Model. This parameter conflicts with `machineType`.
 	//
 	// Deprecated: Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
 	ComputingServer pulumi.StringPtrInput
@@ -606,13 +623,17 @@ type NodeArgs struct {
 	MachineType pulumi.StringPtrInput
 	// node group id
 	NodeGroupId pulumi.StringPtrInput
-	// node type
+	// The node type. Supported values:
+	// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+	// - `ebs-enhanced`: Enhanced EBS node specification.
+	// - `cpfs-enhanced`: Enhanced CPFS node specification.
+	// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
 	NodeType pulumi.StringPtrInput
 	// Down payment ratio
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	PaymentRatio pulumi.StringPtrInput
-	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+	// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
 	// The default is Subscription.
 	PaymentType pulumi.StringPtrInput
 	// Prepaid cycle. The unit is Month, please enter an integer multiple of 12 for the annual payment product.
@@ -623,13 +644,13 @@ type NodeArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	ProductForm pulumi.StringPtrInput
-	// Automatic renewal period, in months.
+	// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 	//
 	// > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 	RenewPeriod pulumi.IntPtrInput
 	// Automatic renewal status, value:
-	// - AutoRenewal: automatic renewal.
-	// - ManualRenewal: manual renewal.
+	// - `AutoRenewal`: automatic renewal.
+	// - `ManualRenewal`: manual renewal.
 	//
 	// The default ManualRenewal.
 	RenewalStatus pulumi.StringPtrInput
@@ -643,11 +664,11 @@ type NodeArgs struct {
 	//
 	// > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
 	StageNum pulumi.StringPtrInput
-	// The status of the resource
+	// The status of the resource. Valid values: `Unused`, `Using`.
 	Status pulumi.StringPtrInput
 	// The tag of the resource
 	Tags pulumi.StringMapInput
-	// Custom Data
+	// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 	UserData pulumi.StringPtrInput
 	// VPC ID
 	VpcId pulumi.StringPtrInput
@@ -763,14 +784,14 @@ func (o NodeOutput) ClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.ClusterId }).(pulumi.StringOutput)
 }
 
-// Node Model
+// Node Model. This parameter conflicts with `machineType`.
 //
 // Deprecated: Field 'computing_server' has been deprecated from provider version 1.261.0. New field 'machine_type' instead.
 func (o NodeOutput) ComputingServer() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.ComputingServer }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o NodeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -822,7 +843,11 @@ func (o NodeOutput) NodeGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.NodeGroupId }).(pulumi.StringOutput)
 }
 
-// node type
+// The node type. Supported values:
+// - `zeroLeni-ebs`: EBS node specification `zeroLeni-ebs`.
+// - `ebs-enhanced`: Enhanced EBS node specification.
+// - `cpfs-enhanced`: Enhanced CPFS node specification.
+// - `zeroLeni-cpfs`: CPFS node specification `zeroLeni-cpfs`.
 func (o NodeOutput) NodeType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.NodeType }).(pulumi.StringOutput)
 }
@@ -834,7 +859,7 @@ func (o NodeOutput) PaymentRatio() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringPtrOutput { return v.PaymentRatio }).(pulumi.StringPtrOutput)
 }
 
-// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume.
+// The payment method of the node. Value range: Subscription: fixed fee installment; PayAsYouGo: pay by volume. Valid values: `Subscription`, `PayAsYouGo`.
 // The default is Subscription.
 func (o NodeOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.PaymentType }).(pulumi.StringOutput)
@@ -854,12 +879,12 @@ func (o NodeOutput) ProductForm() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringPtrOutput { return v.ProductForm }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the resource
+// (String) The region ID of the resource
 func (o NodeOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// Automatic renewal period, in months.
+// Automatic renewal period, in months. Valid values: `1`, `2`, `3`, `6`, `12`.
 //
 // > **NOTE:**  When setting `RenewalStatus` to `AutoRenewal`, it must be set.
 func (o NodeOutput) RenewPeriod() pulumi.IntPtrOutput {
@@ -867,8 +892,8 @@ func (o NodeOutput) RenewPeriod() pulumi.IntPtrOutput {
 }
 
 // Automatic renewal status, value:
-// - AutoRenewal: automatic renewal.
-// - ManualRenewal: manual renewal.
+// - `AutoRenewal`: automatic renewal.
+// - `ManualRenewal`: manual renewal.
 //
 // The default ManualRenewal.
 func (o NodeOutput) RenewalStatus() pulumi.StringPtrOutput {
@@ -894,7 +919,7 @@ func (o NodeOutput) StageNum() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringPtrOutput { return v.StageNum }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource
+// The status of the resource. Valid values: `Unused`, `Using`.
 func (o NodeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -904,7 +929,7 @@ func (o NodeOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringMapOutput { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// Custom Data
+// The custom executable shell script of the node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
 func (o NodeOutput) UserData() pulumi.StringOutput {
 	return o.ApplyT(func(v *Node) pulumi.StringOutput { return v.UserData }).(pulumi.StringOutput)
 }

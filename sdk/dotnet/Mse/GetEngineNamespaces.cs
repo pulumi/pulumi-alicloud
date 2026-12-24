@@ -276,7 +276,7 @@ namespace Pulumi.AliCloud.Mse
         /// <summary>
         /// File name where to save data source results (after running `pulumi preview`).
         /// 
-        /// **NOTE:** You must set `ClusterId` or `InstanceId` or both.
+        /// &gt; **NOTE:** You must set `ClusterId` or `InstanceId` or both.
         /// </summary>
         [Input("outputFile")]
         public string? OutputFile { get; set; }
@@ -322,7 +322,7 @@ namespace Pulumi.AliCloud.Mse
         /// <summary>
         /// File name where to save data source results (after running `pulumi preview`).
         /// 
-        /// **NOTE:** You must set `ClusterId` or `InstanceId` or both.
+        /// &gt; **NOTE:** You must set `ClusterId` or `InstanceId` or both.
         /// </summary>
         [Input("outputFile")]
         public Input<string>? OutputFile { get; set; }
@@ -346,7 +346,7 @@ namespace Pulumi.AliCloud.Mse
         public readonly ImmutableArray<string> Ids;
         public readonly string? InstanceId;
         /// <summary>
-        /// A list of Mse Engine Namespaces. Each element contains the following attributes:
+        /// A list of Mse Engine Namespaces.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetEngineNamespacesNamespaceResult> Namespaces;
         public readonly string? OutputFile;

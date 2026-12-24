@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.RocketMQ.Outputs
         /// </summary>
         public readonly int? MaxRetryTimes;
         /// <summary>
-        /// Consume retry policy.
+        /// Consume retry policy. Valid values: `DefaultRetryPolicy`, `FixedRetryPolicy`, `BackoffRetryPolicy`.
         /// </summary>
         public readonly string? RetryPolicy;
 

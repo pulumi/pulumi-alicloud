@@ -21,7 +21,7 @@ public final class TrafficMirrorSessionState extends com.pulumi.resources.Resour
 
     /**
      * Whether to PreCheck only this request, value:
-     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
      * 
      */
@@ -30,7 +30,7 @@ public final class TrafficMirrorSessionState extends com.pulumi.resources.Resour
 
     /**
      * @return Whether to PreCheck only this request, value:
-     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+     * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
      * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
      * 
      */
@@ -99,14 +99,14 @@ public final class TrafficMirrorSessionState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -272,7 +272,7 @@ public final class TrafficMirrorSessionState extends com.pulumi.resources.Resour
 
         /**
          * @param dryRun Whether to PreCheck only this request, value:
-         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
          * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
          * 
          * @return builder
@@ -285,7 +285,7 @@ public final class TrafficMirrorSessionState extends com.pulumi.resources.Resour
 
         /**
          * @param dryRun Whether to PreCheck only this request, value:
-         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code &#39;DryRunOperation&#39; is returned &#39;.
+         * - **true**: sends a check request and does not create a mirror session. Check items include whether required parameters are filled in, request format, and restrictions. If the check fails, the corresponding error is returned. If the check passes, the error code `DryRunOperation` is returned.
          * - **false** (default): Sends a normal request and directly creates a mirror session after checking.
          * 
          * @return builder
@@ -380,7 +380,7 @@ public final class TrafficMirrorSessionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -391,7 +391,7 @@ public final class TrafficMirrorSessionState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 

@@ -88,6 +88,7 @@ import (
 //				VswitchId:        exampleSwitch.ID(),
 //				LoadBalancerSpec: pulumi.String("slb.s2.small"),
 //				AddressType:      pulumi.String("intranet"),
+//				DeleteProtection: pulumi.String("on"),
 //			})
 //			if err != nil {
 //				return err
@@ -104,9 +105,10 @@ import (
 //				return err
 //			}
 //			_, err = privatelink.NewVpcEndpointServiceResource(ctx, "example", &privatelink.VpcEndpointServiceResourceArgs{
-//				ServiceId:    exampleVpcEndpointService.ID(),
-//				ResourceId:   exampleApplicationLoadBalancer.ID(),
-//				ResourceType: pulumi.String("slb"),
+//				ServiceId:            exampleVpcEndpointService.ID(),
+//				ResourceId:           exampleApplicationLoadBalancer.ID(),
+//				ResourceType:         pulumi.String("slb"),
+//				AutoAllocatedEnabled: pulumi.Bool(true),
 //			})
 //			if err != nil {
 //				return err
@@ -129,16 +131,30 @@ import (
 type VpcEndpointServiceResource struct {
 	pulumi.CustomResourceState
 
+	// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+	AutoAllocatedEnabled pulumi.BoolOutput `pulumi:"autoAllocatedEnabled"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrOutput `pulumi:"dryRun"`
-	// (Available since v1.235.0) The ID of the region where the service resource is deployed.
+	// (String, Available since 待发布) The IP address of the service resource.
+	Ip pulumi.StringOutput `pulumi:"ip"`
+	// (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
+	// (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+	RelatedDeprecatedEndpointCount pulumi.IntOutput `pulumi:"relatedDeprecatedEndpointCount"`
+	// (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+	RelatedEndpointCount pulumi.IntOutput `pulumi:"relatedEndpointCount"`
 	// The service resource ID.
 	ResourceId pulumi.StringOutput `pulumi:"resourceId"`
+	// (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+	ResourceSupportIpv6 pulumi.BoolOutput `pulumi:"resourceSupportIpv6"`
 	// Service resource type, value:
 	ResourceType pulumi.StringOutput `pulumi:"resourceType"`
 	// The endpoint service ID.
 	ServiceId pulumi.StringOutput `pulumi:"serviceId"`
+	// (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+	VpcId pulumi.StringOutput `pulumi:"vpcId"`
+	// (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+	VswitchId pulumi.StringOutput `pulumi:"vswitchId"`
 	// The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
 }
@@ -182,31 +198,59 @@ func GetVpcEndpointServiceResource(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering VpcEndpointServiceResource resources.
 type vpcEndpointServiceResourceState struct {
+	// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+	AutoAllocatedEnabled *bool `pulumi:"autoAllocatedEnabled"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
-	// (Available since v1.235.0) The ID of the region where the service resource is deployed.
+	// (String, Available since 待发布) The IP address of the service resource.
+	Ip *string `pulumi:"ip"`
+	// (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
 	RegionId *string `pulumi:"regionId"`
+	// (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+	RelatedDeprecatedEndpointCount *int `pulumi:"relatedDeprecatedEndpointCount"`
+	// (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+	RelatedEndpointCount *int `pulumi:"relatedEndpointCount"`
 	// The service resource ID.
 	ResourceId *string `pulumi:"resourceId"`
+	// (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+	ResourceSupportIpv6 *bool `pulumi:"resourceSupportIpv6"`
 	// Service resource type, value:
 	ResourceType *string `pulumi:"resourceType"`
 	// The endpoint service ID.
 	ServiceId *string `pulumi:"serviceId"`
+	// (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+	VpcId *string `pulumi:"vpcId"`
+	// (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+	VswitchId *string `pulumi:"vswitchId"`
 	// The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 type VpcEndpointServiceResourceState struct {
+	// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+	AutoAllocatedEnabled pulumi.BoolPtrInput
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrInput
-	// (Available since v1.235.0) The ID of the region where the service resource is deployed.
+	// (String, Available since 待发布) The IP address of the service resource.
+	Ip pulumi.StringPtrInput
+	// (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
 	RegionId pulumi.StringPtrInput
+	// (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+	RelatedDeprecatedEndpointCount pulumi.IntPtrInput
+	// (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+	RelatedEndpointCount pulumi.IntPtrInput
 	// The service resource ID.
 	ResourceId pulumi.StringPtrInput
+	// (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+	ResourceSupportIpv6 pulumi.BoolPtrInput
 	// Service resource type, value:
 	ResourceType pulumi.StringPtrInput
 	// The endpoint service ID.
 	ServiceId pulumi.StringPtrInput
+	// (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+	VpcId pulumi.StringPtrInput
+	// (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+	VswitchId pulumi.StringPtrInput
 	// The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).
 	ZoneId pulumi.StringPtrInput
 }
@@ -222,6 +266,8 @@ func VpcEndpointServiceResourceExists(ctx *pulumi.Context,
 }
 
 type vpcEndpointServiceResourceArgs struct {
+	// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+	AutoAllocatedEnabled *bool `pulumi:"autoAllocatedEnabled"`
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun *bool `pulumi:"dryRun"`
 	// The service resource ID.
@@ -236,6 +282,8 @@ type vpcEndpointServiceResourceArgs struct {
 
 // The set of arguments for constructing a VpcEndpointServiceResource resource.
 type VpcEndpointServiceResourceArgs struct {
+	// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+	AutoAllocatedEnabled pulumi.BoolPtrInput
 	// Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 	DryRun pulumi.BoolPtrInput
 	// The service resource ID.
@@ -335,19 +383,44 @@ func (o VpcEndpointServiceResourceOutput) ToVpcEndpointServiceResourceOutputWith
 	return o
 }
 
+// Specifies whether the service resource is automatically allocated. A zone must keep at least one automatically allocated service resource: disabling or detaching the last one while other service resources remain in the zone is rejected, so when several service resources in one zone are removed, keep the automatically allocated one for last. Removing this argument keeps the current server-side value unchanged. Valid values:
+func (o VpcEndpointServiceResourceOutput) AutoAllocatedEnabled() pulumi.BoolOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.BoolOutput { return v.AutoAllocatedEnabled }).(pulumi.BoolOutput)
+}
+
 // Specifies whether to perform only a dry run, without performing the actual request. Valid values:
 func (o VpcEndpointServiceResourceOutput) DryRun() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.BoolPtrOutput { return v.DryRun }).(pulumi.BoolPtrOutput)
 }
 
-// (Available since v1.235.0) The ID of the region where the service resource is deployed.
+// (String, Available since 待发布) The IP address of the service resource.
+func (o VpcEndpointServiceResourceOutput) Ip() pulumi.StringOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.StringOutput { return v.Ip }).(pulumi.StringOutput)
+}
+
+// (String, Available since v1.235.0) The ID of the region where the service resource is deployed.
 func (o VpcEndpointServiceResourceOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
+}
+
+// (Int, Available since 待发布) The number of endpoint connections, in a smooth migration, that are associated with the replaced service resource.
+func (o VpcEndpointServiceResourceOutput) RelatedDeprecatedEndpointCount() pulumi.IntOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.IntOutput { return v.RelatedDeprecatedEndpointCount }).(pulumi.IntOutput)
+}
+
+// (Int, Available since 待发布) The number of endpoint connections associated with the service resource.
+func (o VpcEndpointServiceResourceOutput) RelatedEndpointCount() pulumi.IntOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.IntOutput { return v.RelatedEndpointCount }).(pulumi.IntOutput)
 }
 
 // The service resource ID.
 func (o VpcEndpointServiceResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.StringOutput { return v.ResourceId }).(pulumi.StringOutput)
+}
+
+// (Bool, Available since 待发布) Whether the endpoint service supports IPv6.
+func (o VpcEndpointServiceResourceOutput) ResourceSupportIpv6() pulumi.BoolOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.BoolOutput { return v.ResourceSupportIpv6 }).(pulumi.BoolOutput)
 }
 
 // Service resource type, value:
@@ -358,6 +431,16 @@ func (o VpcEndpointServiceResourceOutput) ResourceType() pulumi.StringOutput {
 // The endpoint service ID.
 func (o VpcEndpointServiceResourceOutput) ServiceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.StringOutput { return v.ServiceId }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) The ID of the VPC to which the service resource belongs.
+func (o VpcEndpointServiceResourceOutput) VpcId() pulumi.StringOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.StringOutput { return v.VpcId }).(pulumi.StringOutput)
+}
+
+// (String, Available since 待发布) The ID of the vSwitch to which the service resource belongs.
+func (o VpcEndpointServiceResourceOutput) VswitchId() pulumi.StringOutput {
+	return o.ApplyT(func(v *VpcEndpointServiceResource) pulumi.StringOutput { return v.VswitchId }).(pulumi.StringOutput)
 }
 
 // The ID of the zone to which the service resource belongs. (valid when the resource type is nlb/alb).

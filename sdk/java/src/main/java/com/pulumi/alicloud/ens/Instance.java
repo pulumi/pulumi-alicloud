@@ -120,14 +120,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ens/instance:Instance")
 public class Instance extends com.pulumi.resources.CustomResource {
     /**
-     * The number of instances created, with a minimum of 1 and a maximum of 100
+     * The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
      * 
      */
     @Export(name="amount", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> amount;
 
     /**
-     * @return The number of instances created, with a minimum of 1 and a maximum of 100
+     * @return The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
      * 
      */
     public Output<Optional<Integer>> amount() {
@@ -135,7 +135,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     }
     /**
      * The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: &#39;yyyy-MM-ddTHH:mm:ssZ &#39;.
-     * - If the second (&#39;ss&#39;) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (&#39;mm&#39;).
+     * - If the second (`ss`) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (`mm`).
      * - The minimum release time is one hour after the current time.
      * 
      */
@@ -144,7 +144,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: &#39;yyyy-MM-ddTHH:mm:ssZ &#39;.
-     * - If the second (&#39;ss&#39;) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (&#39;mm&#39;).
+     * - If the second (`ss`) value is not &#39;00&#39;, it is automatically taken as the start of the current minute (`mm`).
      * - The minimum release time is one hour after the current time.
      * 
      */
@@ -284,14 +284,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.hostName;
     }
     /**
-     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
      * 
      */
     @Export(name="imageId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> imageId;
 
     /**
-     * @return The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+     * @return The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
      * 
      */
     public Output<Optional<String>> imageId() {
@@ -394,20 +394,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.internetMaxBandwidthOut;
     }
     /**
-     * The IP type. Value:
-     * - ipv4 (default):IPv4
-     * - ipv6:IPv6
-     * - ipv4Andipv6:IPv4 and IPv6
+     * The IP type. Supported values:
      * 
      */
     @Export(name="ipType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> ipType;
 
     /**
-     * @return The IP type. Value:
-     * - ipv4 (default):IPv4
-     * - ipv6:IPv6
-     * - ipv4Andipv6:IPv4 and IPv6
+     * @return The IP type. Supported values:
      * 
      */
     public Output<Optional<String>> ipType() {
@@ -488,18 +482,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.passwordInherit);
     }
     /**
-     * Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-     * - Subscription: prepaid, annual and monthly
-     * - PayAsYouGo: Pay by volume
+     * Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+     * - `Subscription`: prepaid, annual and monthly
+     * - `PayAsYouGo`: Pay by volume
      * 
      */
     @Export(name="paymentType", refs={String.class}, tree="[0]")
     private Output<String> paymentType;
 
     /**
-     * @return Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-     * - Subscription: prepaid, annual and monthly
-     * - PayAsYouGo: Pay by volume
+     * @return Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+     * - `Subscription`: prepaid, annual and monthly
+     * - `PayAsYouGo`: Pay by volume
      * 
      */
     public Output<String> paymentType() {
@@ -610,18 +604,18 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.schedulingPriceStrategy);
     }
     /**
-     * Scheduling policy. Optional values:
-     * - Concentrate for node-level scheduling
-     * - For regional scheduling, Concentrate, Disperse
+     * Scheduling policy. Supported values:
+     * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+     * - `Disperse`: Disperse scheduling; supported for regional scheduling.
      * 
      */
     @Export(name="schedulingStrategy", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> schedulingStrategy;
 
     /**
-     * @return Scheduling policy. Optional values:
-     * - Concentrate for node-level scheduling
-     * - For regional scheduling, Concentrate, Disperse
+     * @return Scheduling policy. Supported values:
+     * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+     * - `Disperse`: Disperse scheduling; supported for regional scheduling.
      * 
      */
     public Output<Optional<String>> schedulingStrategy() {
@@ -642,7 +636,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.securityId;
     }
     /**
-     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the &#39;InstanceChargeType&#39; parameter is set to &#39;PostPaid. Value range:
+     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
      * - NoSpot: normal pay-as-you-go instance (default)
      * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
      * 
@@ -651,7 +645,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> spotStrategy;
 
     /**
-     * @return The bidding strategy for pay-as-you-go instances. It takes effect when the value of the &#39;InstanceChargeType&#39; parameter is set to &#39;PostPaid. Value range:
+     * @return The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
      * - NoSpot: normal pay-as-you-go instance (default)
      * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
      * 
@@ -660,28 +654,34 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.spotStrategy);
     }
     /**
-     * Status of the instance
+     * The status of the instance. Supported values:
+     * - `Running`: Running.
+     * - `Stopped`: Stopped.
+     * - `Expired`: Expired.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Status of the instance
+     * @return The status of the instance. Supported values:
+     * - `Running`: Running.
+     * - `Stopped`: Stopped.
+     * - `Expired`: Expired.
      * 
      */
     public Output<String> status() {
         return this.status;
     }
     /**
-     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
      * 
      */
     @Export(name="systemDisk", refs={InstanceSystemDisk.class}, tree="[0]")
     private Output</* @Nullable */ InstanceSystemDisk> systemDisk;
 
     /**
-     * @return System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+     * @return System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
      * 
      */
     public Output<Optional<InstanceSystemDisk>> systemDisk() {

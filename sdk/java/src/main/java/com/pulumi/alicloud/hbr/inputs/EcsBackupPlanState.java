@@ -169,14 +169,16 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Windows operating system with application consistency using VSS, e.g: `{&#92;&#34;UseVSS&#92;&#34;:false}`.
+     * Windows operating system with application consistency using VSS, for example `{&#34;UseVSS&#34;:false}`.
+     * - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
      * 
      */
     @Import(name="options")
     private @Nullable Output<String> options;
 
     /**
-     * @return Windows operating system with application consistency using VSS, e.g: `{&#92;&#34;UseVSS&#92;&#34;:false}`.
+     * @return Windows operating system with application consistency using VSS, for example `{&#34;UseVSS&#34;:false}`.
+     * - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
      * 
      */
     public Optional<Output<String>> options() {
@@ -184,14 +186,18 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`. **Note** If `path` is empty, it means that all directories will be backed up.
+     * List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
+     * 
+     * &gt; **NOTE:** If `path` is empty, it means that all directories will be backed up.
      * 
      */
     @Import(name="paths")
     private @Nullable Output<List<String>> paths;
 
     /**
-     * @return List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`. **Note** If `path` is empty, it means that all directories will be backed up.
+     * @return List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
+     * 
+     * &gt; **NOTE:** If `path` is empty, it means that all directories will be backed up.
      * 
      */
     public Optional<Output<List<String>>> paths() {
@@ -246,7 +252,7 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+     * Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
      * 
      * @deprecated Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
      * 
@@ -256,7 +262,7 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<Boolean> updatePaths;
 
     /**
-     * @return Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+     * @return Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
      * 
      * @deprecated Attribute updatePaths has been deprecated in v1.139.0+ and you do not need to set it anymore.
      * 
@@ -532,7 +538,8 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param options Windows operating system with application consistency using VSS, e.g: `{&#92;&#34;UseVSS&#92;&#34;:false}`.
+         * @param options Windows operating system with application consistency using VSS, for example `{&#34;UseVSS&#34;:false}`.
+         * - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
          * 
          * @return builder
          * 
@@ -543,7 +550,8 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param options Windows operating system with application consistency using VSS, e.g: `{&#92;&#34;UseVSS&#92;&#34;:false}`.
+         * @param options Windows operating system with application consistency using VSS, for example `{&#34;UseVSS&#34;:false}`.
+         * - `UseVSS`: Specifies whether to use VSS to define backup paths for Windows ECS instances. Set it to `true` when application consistency is required. After VSS is enabled, multiple backup directories cannot be backed up at the same time.
          * 
          * @return builder
          * 
@@ -553,7 +561,9 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param paths List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`. **Note** If `path` is empty, it means that all directories will be backed up.
+         * @param paths List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
+         * 
+         * &gt; **NOTE:** If `path` is empty, it means that all directories will be backed up.
          * 
          * @return builder
          * 
@@ -564,7 +574,9 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param paths List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`. **Note** If `path` is empty, it means that all directories will be backed up.
+         * @param paths List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
+         * 
+         * &gt; **NOTE:** If `path` is empty, it means that all directories will be backed up.
          * 
          * @return builder
          * 
@@ -574,7 +586,9 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param paths List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`. **Note** If `path` is empty, it means that all directories will be backed up.
+         * @param paths List of backup path. e.g. `[&#34;/home&#34;, &#34;/var&#34;]`.
+         * 
+         * &gt; **NOTE:** If `path` is empty, it means that all directories will be backed up.
          * 
          * @return builder
          * 
@@ -649,7 +663,7 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param updatePaths Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+         * @param updatePaths Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
          * 
          * @return builder
          * 
@@ -663,7 +677,7 @@ public final class EcsBackupPlanState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param updatePaths Attribute updatePaths has been deprecated in v1.139.0+, and you do not need to set it anymore.
+         * @param updatePaths Attribute `updatePaths` has been deprecated in v1.139.0+, and you do not need to set it anymore.
          * 
          * @return builder
          * 

@@ -54,6 +54,7 @@ __all__ = [
     'BucketReplicationProgress',
     'BucketReplicationRtc',
     'BucketReplicationSourceSelectionCriteria',
+    'BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker',
     'BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects',
     'BucketResponseHeaderRule',
     'BucketResponseHeaderRuleFilters',
@@ -238,13 +239,13 @@ class BucketCnameCertificate(dict):
         """
         :param _builtins.str cert_id: Certificate Identifier
         :param _builtins.str certificate: The certificate public key.
-        :param _builtins.str creation_date: Certificate creation time
-        :param _builtins.str fingerprint: Certificate Fingerprint
+        :param _builtins.str creation_date: (String) Certificate creation time
+        :param _builtins.str fingerprint: (String) Certificate Fingerprint
         :param _builtins.str private_key: The certificate private key.
-        :param _builtins.str status: Cname status
-        :param _builtins.str type: Certificate Type
-        :param _builtins.str valid_end_date: Certificate validity period end time
-        :param _builtins.str valid_start_date: Certificate validity period start time
+        :param _builtins.str status: (String) Certificate Status
+        :param _builtins.str type: (String) Certificate Type
+        :param _builtins.str valid_end_date: (String) Certificate validity period end time
+        :param _builtins.str valid_start_date: (String) Certificate validity period start time
         """
         if cert_id is not None:
             pulumi.set(__self__, "cert_id", cert_id)
@@ -285,7 +286,7 @@ class BucketCnameCertificate(dict):
     @pulumi.getter(name="creationDate")
     def creation_date(self) -> Optional[_builtins.str]:
         """
-        Certificate creation time
+        (String) Certificate creation time
         """
         return pulumi.get(self, "creation_date")
 
@@ -293,7 +294,7 @@ class BucketCnameCertificate(dict):
     @pulumi.getter
     def fingerprint(self) -> Optional[_builtins.str]:
         """
-        Certificate Fingerprint
+        (String) Certificate Fingerprint
         """
         return pulumi.get(self, "fingerprint")
 
@@ -309,7 +310,7 @@ class BucketCnameCertificate(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Cname status
+        (String) Certificate Status
         """
         return pulumi.get(self, "status")
 
@@ -317,7 +318,7 @@ class BucketCnameCertificate(dict):
     @pulumi.getter
     def type(self) -> Optional[_builtins.str]:
         """
-        Certificate Type
+        (String) Certificate Type
         """
         return pulumi.get(self, "type")
 
@@ -325,7 +326,7 @@ class BucketCnameCertificate(dict):
     @pulumi.getter(name="validEndDate")
     def valid_end_date(self) -> Optional[_builtins.str]:
         """
-        Certificate validity period end time
+        (String) Certificate validity period end time
         """
         return pulumi.get(self, "valid_end_date")
 
@@ -333,7 +334,7 @@ class BucketCnameCertificate(dict):
     @pulumi.getter(name="validStartDate")
     def valid_start_date(self) -> Optional[_builtins.str]:
         """
-        Certificate validity period start time
+        (String) Certificate validity period start time
         """
         return pulumi.get(self, "valid_start_date")
 
@@ -372,7 +373,7 @@ class BucketCorsCorsRule(dict):
                  expose_headers: Optional[Sequence[_builtins.str]] = None,
                  max_age_seconds: Optional[_builtins.int] = None):
         """
-        :param Sequence[_builtins.str] allowed_methods: The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+        :param Sequence[_builtins.str] allowed_methods: The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
         :param Sequence[_builtins.str] allowed_headers: Specifies whether the headers specified by Access-Control-Request-Headers in the OPTIONS preflight request are allowed. You can use only one asterisk (*) as the wildcard for allowed header. .
         :param Sequence[_builtins.str] allowed_origins: The origins from which cross-origin requests are allowed. .
         :param Sequence[_builtins.str] expose_headers: The response headers for allowed access requests from applications, such as an XMLHttpRequest object in JavaScript. .
@@ -392,7 +393,7 @@ class BucketCorsCorsRule(dict):
     @pulumi.getter(name="allowedMethods")
     def allowed_methods(self) -> Sequence[_builtins.str]:
         """
-        The cross-origin request method that is allowed. Valid values: GET, PUT, DELETE, POST, and HEAD.
+        The cross-origin request method that is allowed. Valid values: `GET`, `PUT`, `DELETE`, `POST`, and `HEAD`.
         """
         return pulumi.get(self, "allowed_methods")
 
@@ -670,7 +671,7 @@ class BucketInventoryDestinationOssBucketDestination(dict):
         """
         :param _builtins.str account_id: The account ID granted by the Bucket owner.
         :param _builtins.str bucket: The name of the bucket.
-        :param 'BucketInventoryDestinationOssBucketDestinationEncryptionArgs' encryption: The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+        :param 'BucketInventoryDestinationOssBucketDestinationEncryptionArgs' encryption: The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
         :param _builtins.str format: The file format of the manifest file.
         :param _builtins.str role_arn: The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket. The format is acs:ram::uid:role/rolename.
         """
@@ -707,7 +708,7 @@ class BucketInventoryDestinationOssBucketDestination(dict):
     @pulumi.getter
     def encryption(self) -> Optional['outputs.BucketInventoryDestinationOssBucketDestinationEncryption']:
         """
-        The encryption method of the manifest file. Valid value: SSE-OSS: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
+        The encryption method of the manifest file. Valid value: `SSE-OSS`: Use the OSS fully managed key for encryption and decryption. SSE-KMS: Use the default KMS-managed CMK(Customer Master Key) or a specified CMK for encryption and decryption. See `encryption` below.
         """
         return pulumi.get(self, "encryption")
 
@@ -1491,9 +1492,10 @@ class BucketLifecycleRuleNoncurrentVersionTransition(dict):
                  return_to_std_when_visit: Optional[_builtins.bool] = None):
         """
         :param _builtins.int days: Specifies the number of days noncurrent object versions transition.
-        :param _builtins.str storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param _builtins.str storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param _builtins.bool is_access_time: Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `access_monitor` first.
-        :param _builtins.bool return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        :param _builtins.bool return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+               `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         pulumi.set(__self__, "days", days)
         pulumi.set(__self__, "storage_class", storage_class)
@@ -1514,7 +1516,7 @@ class BucketLifecycleRuleNoncurrentVersionTransition(dict):
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> _builtins.str:
         """
-        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         """
         return pulumi.get(self, "storage_class")
 
@@ -1530,7 +1532,8 @@ class BucketLifecycleRuleNoncurrentVersionTransition(dict):
     @pulumi.getter(name="returnToStdWhenVisit")
     def return_to_std_when_visit(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+        `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         return pulumi.get(self, "return_to_std_when_visit")
 
@@ -1567,11 +1570,12 @@ class BucketLifecycleRuleTransition(dict):
                  is_access_time: Optional[_builtins.bool] = None,
                  return_to_std_when_visit: Optional[_builtins.bool] = None):
         """
-        :param _builtins.str storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        :param _builtins.str storage_class: The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         :param _builtins.str created_before_date: Specifies the time before which the rules take effect. The date must conform to the ISO8601 format and always be UTC 00:00. For example: 2002-10-11T00:00:00.000Z indicates that parts created before 2002-10-11T00:00:00.000Z are deleted, and parts created after this time (including this time) are not deleted.
         :param _builtins.int days: Specifies the number of days noncurrent object versions transition.
         :param _builtins.bool is_access_time: Specifies whether the lifecycle rule applies to objects based on their last access time. If set to `true`, the rule applies to objects based on their last access time; if set to `false`, the rule applies to objects based on their last modified time. If configure the rule based on the last access time, please enable `access_monitor` first.
-        :param _builtins.bool return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        :param _builtins.bool return_to_std_when_visit: Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+               `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         pulumi.set(__self__, "storage_class", storage_class)
         if created_before_date is not None:
@@ -1587,7 +1591,7 @@ class BucketLifecycleRuleTransition(dict):
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> _builtins.str:
         """
-        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to "Standard". "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
+        The [storage class](https://www.alibabacloud.com/help/doc-detail/51374.htm) to apply. Can be "Standard", "IA", "Archive", "ColdArchive" and "DeepColdArchive". Defaults to `Standard`. "ColdArchive" is available since 1.203.0. "DeepColdArchive" is available since 1.209.0.
         """
         return pulumi.get(self, "storage_class")
 
@@ -1619,7 +1623,8 @@ class BucketLifecycleRuleTransition(dict):
     @pulumi.getter(name="returnToStdWhenVisit")
     def return_to_std_when_visit(self) -> Optional[_builtins.bool]:
         """
-        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard.
+        Specifies whether to convert the storage class of non-Standard objects back to Standard after the objects are accessed. It takes effect only when the IsAccessTime parameter is set to true. If set to `true`, converts the storage class of the objects to Standard; if set to `false`, does not convert the storage class of the objects to Standard. When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` must be set to `IA`; otherwise OSS rejects the request with a 400 error (error code `0014-00000053`).
+        `NOTE`: When `is_access_time` is set to `true` and `return_to_std_when_visit` is set to `true`, `storage_class` can only be set to `IA`; otherwise the request fails with a 400 error and the error code `0014-00000053`. If `is_access_time` is not set to `true`, the provider does not send `return_to_std_when_visit` in the request, and this parameter takes no effect without an error. Before you configure a rule based on the last access time, `access_monitor` must be enabled on the bucket; otherwise the request fails with a 400 MalformedXML error. For more information, see [OSS error code 0014-00000053](https://help.aliyun.com/zh/oss/user-guide/0014-00000053).
         """
         return pulumi.get(self, "return_to_std_when_visit")
 
@@ -1717,8 +1722,8 @@ class BucketObjectWormConfigurationRuleDefaultRetention(dict):
                  years: Optional[_builtins.int] = None):
         """
         :param _builtins.int days: The number of days for compliant retention. This parameter is mutually exclusive with the Years parameter; only one of them can be specified.
-        :param _builtins.str mode: Compliance retention mode.
-        :param _builtins.int years: Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+        :param _builtins.str mode: Compliance retention mode. Valid values: `COMPLIANCE`.
+        :param _builtins.int years: Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
         """
         if days is not None:
             pulumi.set(__self__, "days", days)
@@ -1739,7 +1744,7 @@ class BucketObjectWormConfigurationRuleDefaultRetention(dict):
     @pulumi.getter
     def mode(self) -> Optional[_builtins.str]:
         """
-        Compliance retention mode.
+        Compliance retention mode. Valid values: `COMPLIANCE`.
         """
         return pulumi.get(self, "mode")
 
@@ -1747,7 +1752,7 @@ class BucketObjectWormConfigurationRuleDefaultRetention(dict):
     @pulumi.getter
     def years(self) -> Optional[_builtins.int]:
         """
-        Default retention period in years. Valid values: 1 to 100. You can specify either Days or Years, but not both.
+        Default retention period in years. Valid values: `1` to `100`. You can specify either Days or Years, but not both.
         """
         return pulumi.get(self, "years")
 
@@ -2033,8 +2038,8 @@ class BucketReplicationProgress(dict):
                  historical_object: Optional[_builtins.str] = None,
                  new_object: Optional[_builtins.str] = None):
         """
-        :param _builtins.str historical_object: The percentage of the replicated historical data. This element is valid only when historical_object_replication is set to enabled.
-        :param _builtins.str new_object: The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+        :param _builtins.str historical_object: (String) The percentage of the replicated historical data. This element is valid only when `historical_object_replication` is set to enabled.
+        :param _builtins.str new_object: (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
         """
         if historical_object is not None:
             pulumi.set(__self__, "historical_object", historical_object)
@@ -2045,7 +2050,7 @@ class BucketReplicationProgress(dict):
     @pulumi.getter(name="historicalObject")
     def historical_object(self) -> Optional[_builtins.str]:
         """
-        The percentage of the replicated historical data. This element is valid only when historical_object_replication is set to enabled.
+        (String) The percentage of the replicated historical data. This element is valid only when `historical_object_replication` is set to enabled.
         """
         return pulumi.get(self, "historical_object")
 
@@ -2053,7 +2058,7 @@ class BucketReplicationProgress(dict):
     @pulumi.getter(name="newObject")
     def new_object(self) -> Optional[_builtins.str]:
         """
-        The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
+        (String) The time used to distinguish new data from historical data. Data that is written to the source bucket before the time is replicated to the destination bucket as new data. The value of this element is in GMT.
         """
         return pulumi.get(self, "new_object")
 
@@ -2093,7 +2098,9 @@ class BucketReplicationSourceSelectionCriteria(dict):
     @staticmethod
     def __key_warning(key: str):
         suggest = None
-        if key == "sseKmsEncryptedObjects":
+        if key == "incrementalDeleteMarker":
+            suggest = "incremental_delete_marker"
+        elif key == "sseKmsEncryptedObjects":
             suggest = "sse_kms_encrypted_objects"
 
         if suggest:
@@ -2108,12 +2115,24 @@ class BucketReplicationSourceSelectionCriteria(dict):
         return super().get(key, default)
 
     def __init__(__self__, *,
+                 incremental_delete_marker: Optional['outputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker'] = None,
                  sse_kms_encrypted_objects: Optional['outputs.BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects'] = None):
         """
+        :param 'BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarkerArgs' incremental_delete_marker: Specifies whether to replicate delete markers generated in the source bucket. See `incremental_delete_marker` below.
         :param 'BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjectsArgs' sse_kms_encrypted_objects: Filter source objects encrypted by using SSE-KMS. See `sse_kms_encrypted_objects` below.
         """
+        if incremental_delete_marker is not None:
+            pulumi.set(__self__, "incremental_delete_marker", incremental_delete_marker)
         if sse_kms_encrypted_objects is not None:
             pulumi.set(__self__, "sse_kms_encrypted_objects", sse_kms_encrypted_objects)
+
+    @_builtins.property
+    @pulumi.getter(name="incrementalDeleteMarker")
+    def incremental_delete_marker(self) -> Optional['outputs.BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker']:
+        """
+        Specifies whether to replicate delete markers generated in the source bucket. See `incremental_delete_marker` below.
+        """
+        return pulumi.get(self, "incremental_delete_marker")
 
     @_builtins.property
     @pulumi.getter(name="sseKmsEncryptedObjects")
@@ -2125,11 +2144,11 @@ class BucketReplicationSourceSelectionCriteria(dict):
 
 
 @pulumi.output_type
-class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects(dict):
+class BucketReplicationSourceSelectionCriteriaIncrementalDeleteMarker(dict):
     def __init__(__self__, *,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str status: The status of the data replication task. Can be starting, doing and closing.
+        :param _builtins.str status: (String) The status of the data replication task. Can be starting, doing and closing.
         """
         if status is not None:
             pulumi.set(__self__, "status", status)
@@ -2138,7 +2157,26 @@ class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the data replication task. Can be starting, doing and closing.
+        (String) The status of the data replication task. Can be starting, doing and closing.
+        """
+        return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class BucketReplicationSourceSelectionCriteriaSseKmsEncryptedObjects(dict):
+    def __init__(__self__, *,
+                 status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str status: (String) The status of the data replication task. Can be starting, doing and closing.
+        """
+        if status is not None:
+            pulumi.set(__self__, "status", status)
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the data replication task. Can be starting, doing and closing.
         """
         return pulumi.get(self, "status")
 
@@ -2917,16 +2955,22 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirect(dict):
         :param _builtins.bool mirror_follow_redirect: If the result of the image back-to-source acquisition is 3xx, whether to continue to jump to the specified Location to obtain data. It takes effect only when the RedirectType is set to Mirror.
         :param 'BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorHeadersArgs' mirror_headers: Specifies the Header carried when the image returns to the source. It takes effect only when the RedirectType is set to Mirror. See `mirror_headers` below.
         :param _builtins.bool mirror_is_express_tunnel: Whether it is a mirror back-to-source high-speed Channel
-        :param 'BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesArgs' mirror_multi_alternates: Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
+        :param 'BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternatesArgs' mirror_multi_alternates: Mirror back-to-source multi-source station configuration container.
+               
+               > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
         :param _builtins.bool mirror_pass_original_slashes: Transparent transmission/to source Station
         :param _builtins.bool mirror_pass_query_string: Same as PassQueryString and takes precedence over PassQueryString. It takes effect only when the RedirectType is set to Mirror.
         :param _builtins.bool mirror_proxy_pass: Whether mirroring back to source does not save data
-        :param 'BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersArgs' mirror_return_headers: The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
+        :param 'BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeadersArgs' mirror_return_headers: The container that saves the image back to the source and returns the response header rule.
+               
+               > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
         :param _builtins.str mirror_role: Roles used when mirroring back-to-source
         :param _builtins.bool mirror_save_oss_meta: Mirror back-to-source back-to-source OSS automatically saves user metadata
         :param _builtins.bool mirror_sni: Transparent transmission of SNI
         :param _builtins.bool mirror_switch_all_errors: It is used to judge the status of active-standby switching. The judgment logic of active-standby switching is that the source station returns an error. If MirrorSwitchAllErrors is true, it is considered a failure except the following status code: 200,206,301,302,303,307,404; If false, only the source Station Returns 5xx or times out is considered a failure.
-        :param 'BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsArgs' mirror_taggings: Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
+        :param 'BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggingsArgs' mirror_taggings: Save the label according to the parameters when saving the file from the mirror back to the source.
+               
+               > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
         :param _builtins.str mirror_tunnel_id: Mirror back-to-source leased line back-to-source tunnel ID
         :param _builtins.str mirror_url: The address of the origin of the image. It takes effect only when the RedirectType is set to Mirror. The origin address must start with http:// or https:// and end with a forward slash (/). OSS takes the Object name after the Origin address to form the origin URL.
         :param _builtins.str mirror_url_probe: Mirror back-to-source Master-backup back-to-source switching decision URL
@@ -3139,7 +3183,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirect(dict):
     @pulumi.getter(name="mirrorMultiAlternates")
     def mirror_multi_alternates(self) -> Optional['outputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorMultiAlternates']:
         """
-        Mirror back-to-source multi-source station configuration container. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
+        Mirror back-to-source multi-source station configuration container.
+
+        > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_multi_alternates` below.
         """
         return pulumi.get(self, "mirror_multi_alternates")
 
@@ -3171,7 +3217,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirect(dict):
     @pulumi.getter(name="mirrorReturnHeaders")
     def mirror_return_headers(self) -> Optional['outputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorReturnHeaders']:
         """
-        The container that saves the image back to the source and returns the response header rule. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
+        The container that saves the image back to the source and returns the response header rule.
+
+        > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_return_headers` below.
         """
         return pulumi.get(self, "mirror_return_headers")
 
@@ -3211,7 +3259,9 @@ class BucketWebsiteRoutingRulesRoutingRuleRedirect(dict):
     @pulumi.getter(name="mirrorTaggings")
     def mirror_taggings(self) -> Optional['outputs.BucketWebsiteRoutingRulesRoutingRuleRedirectMirrorTaggings']:
         """
-        Save the label according to the parameters when saving the file from the mirror back to the source. **NOTE:**: If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
+        Save the label according to the parameters when saving the file from the mirror back to the source.
+
+        > **NOTE:** : If you want to clean one configuration, you must set the configuration to empty value, removing from code cannot make effect. See `mirror_taggings` below.
         """
         return pulumi.get(self, "mirror_taggings")
 
@@ -3725,13 +3775,13 @@ class GetBucketInventoriesInventoryResult(dict):
         """
         :param Sequence['GetBucketInventoriesInventoryDestinationArgs'] destinations: Holds the container that holds the location of the inventory results.
         :param Sequence['GetBucketInventoriesInventoryFilterArgs'] filters: Container for inventory filtering rules.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str included_object_versions: Whether the Object version information is included in the list.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str included_object_versions: (String) Whether the Object version information is included in the list.
         :param Sequence['GetBucketInventoriesInventoryIncrementalInventoryArgs'] incremental_inventories: Configuration container for incremental inventory.
-        :param _builtins.str inventory_id: The ID of the inventory rule.
-        :param _builtins.bool is_enabled: Identification of whether the manifest feature is enabled.
-        :param Sequence['GetBucketInventoriesInventoryOptionalFieldArgs'] optional_fields: Sets the configuration items included in the manifest results.
-        :param Sequence['GetBucketInventoriesInventoryScheduleArgs'] schedules: Container for storing inventory export cycle information.
+        :param _builtins.str inventory_id: (String) The ID of the inventory rule.
+        :param _builtins.bool is_enabled: (Bool) Incremental inventory enabled.
+        :param Sequence['GetBucketInventoriesInventoryOptionalFieldArgs'] optional_fields: Configuration container for incremental manifest file properties.
+        :param Sequence['GetBucketInventoriesInventoryScheduleArgs'] schedules: Incremental inventory export cycle container.
         """
         pulumi.set(__self__, "destinations", destinations)
         pulumi.set(__self__, "filters", filters)
@@ -3763,7 +3813,7 @@ class GetBucketInventoriesInventoryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3771,7 +3821,7 @@ class GetBucketInventoriesInventoryResult(dict):
     @pulumi.getter(name="includedObjectVersions")
     def included_object_versions(self) -> _builtins.str:
         """
-        Whether the Object version information is included in the list.
+        (String) Whether the Object version information is included in the list.
         """
         return pulumi.get(self, "included_object_versions")
 
@@ -3787,7 +3837,7 @@ class GetBucketInventoriesInventoryResult(dict):
     @pulumi.getter(name="inventoryId")
     def inventory_id(self) -> _builtins.str:
         """
-        The ID of the inventory rule.
+        (String) The ID of the inventory rule.
         """
         return pulumi.get(self, "inventory_id")
 
@@ -3795,7 +3845,7 @@ class GetBucketInventoriesInventoryResult(dict):
     @pulumi.getter(name="isEnabled")
     def is_enabled(self) -> _builtins.bool:
         """
-        Identification of whether the manifest feature is enabled.
+        (Bool) Incremental inventory enabled.
         """
         return pulumi.get(self, "is_enabled")
 
@@ -3803,7 +3853,7 @@ class GetBucketInventoriesInventoryResult(dict):
     @pulumi.getter(name="optionalFields")
     def optional_fields(self) -> Sequence['outputs.GetBucketInventoriesInventoryOptionalFieldResult']:
         """
-        Sets the configuration items included in the manifest results.
+        Configuration container for incremental manifest file properties.
         """
         return pulumi.get(self, "optional_fields")
 
@@ -3811,7 +3861,7 @@ class GetBucketInventoriesInventoryResult(dict):
     @pulumi.getter
     def schedules(self) -> Sequence['outputs.GetBucketInventoriesInventoryScheduleResult']:
         """
-        Container for storing inventory export cycle information.
+        Incremental inventory export cycle container.
         """
         return pulumi.get(self, "schedules")
 
@@ -3844,12 +3894,12 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationResult(dict):
                  prefix: _builtins.str,
                  role_arn: _builtins.str):
         """
-        :param _builtins.str account_id: The account ID granted by the Bucket owner.
+        :param _builtins.str account_id: (String) The account ID granted by the Bucket owner.
         :param _builtins.str bucket: The name of the bucket.
         :param Sequence['GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionArgs'] encryptions: The encryption method of the manifest file.
-        :param _builtins.str format: The file format of the manifest file.
-        :param _builtins.str prefix: The match prefix of the filter rule.
-        :param _builtins.str role_arn: The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+        :param _builtins.str format: (String) The file format of the manifest file.
+        :param _builtins.str prefix: (String) The match prefix of the filter rule.
+        :param _builtins.str role_arn: (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "bucket", bucket)
@@ -3862,7 +3912,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The account ID granted by the Bucket owner.
+        (String) The account ID granted by the Bucket owner.
         """
         return pulumi.get(self, "account_id")
 
@@ -3886,7 +3936,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationResult(dict):
     @pulumi.getter
     def format(self) -> _builtins.str:
         """
-        The file format of the manifest file.
+        (String) The file format of the manifest file.
         """
         return pulumi.get(self, "format")
 
@@ -3894,7 +3944,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationResult(dict):
     @pulumi.getter
     def prefix(self) -> _builtins.str:
         """
-        The match prefix of the filter rule.
+        (String) The match prefix of the filter rule.
         """
         return pulumi.get(self, "prefix")
 
@@ -3902,7 +3952,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationResult(dict):
     @pulumi.getter(name="roleArn")
     def role_arn(self) -> _builtins.str:
         """
-        The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
+        (String) The name of the role that has the permission to read all files in the source Bucket and write files to the target Bucket.
         """
         return pulumi.get(self, "role_arn")
 
@@ -3914,7 +3964,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionResu
                  sseoss: _builtins.str):
         """
         :param Sequence['GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsekmArgs'] ssekms: The container that holds the SSE-KMS encryption key.
-        :param _builtins.str sseoss: The container that holds the SSE-OSS encryption method.
+        :param _builtins.str sseoss: (String) The container that holds the SSE-OSS encryption method.
         """
         pulumi.set(__self__, "ssekms", ssekms)
         pulumi.set(__self__, "sseoss", sseoss)
@@ -3931,7 +3981,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionResu
     @pulumi.getter
     def sseoss(self) -> _builtins.str:
         """
-        The container that holds the SSE-OSS encryption method.
+        (String) The container that holds the SSE-OSS encryption method.
         """
         return pulumi.get(self, "sseoss")
 
@@ -3941,7 +3991,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsek
     def __init__(__self__, *,
                  key_id: _builtins.str):
         """
-        :param _builtins.str key_id: KMS key ID.
+        :param _builtins.str key_id: (String) KMS key ID.
         """
         pulumi.set(__self__, "key_id", key_id)
 
@@ -3949,7 +3999,7 @@ class GetBucketInventoriesInventoryDestinationOssBucketDestinationEncryptionSsek
     @pulumi.getter(name="keyId")
     def key_id(self) -> _builtins.str:
         """
-        KMS key ID.
+        (String) KMS key ID.
         """
         return pulumi.get(self, "key_id")
 
@@ -3964,12 +4014,12 @@ class GetBucketInventoriesInventoryFilterResult(dict):
                  storage_class: _builtins.str,
                  upper_size_bound: _builtins.int):
         """
-        :param _builtins.int last_modify_begin_time_stamp: The start timestamp of the last modification time of the filter file, in seconds.
-        :param _builtins.int last_modify_end_time_stamp: The end timestamp of the last modification time of the filter file, in seconds.
-        :param _builtins.int lower_size_bound: The minimum size of the filter file, in B.
-        :param _builtins.str prefix: The match prefix of the filter rule.
-        :param _builtins.str storage_class: The storage type of the filter file.
-        :param _builtins.int upper_size_bound: The maximum size of the filter file, in B.
+        :param _builtins.int last_modify_begin_time_stamp: (Int) The start timestamp of the last modification time of the filter file, in seconds.
+        :param _builtins.int last_modify_end_time_stamp: (Int) The end timestamp of the last modification time of the filter file, in seconds.
+        :param _builtins.int lower_size_bound: (Int) The minimum size of the filter file, in B.
+        :param _builtins.str prefix: (String) The match prefix of the filter rule.
+        :param _builtins.str storage_class: (String) The storage type of the filter file.
+        :param _builtins.int upper_size_bound: (Int) The maximum size of the filter file, in B.
         """
         pulumi.set(__self__, "last_modify_begin_time_stamp", last_modify_begin_time_stamp)
         pulumi.set(__self__, "last_modify_end_time_stamp", last_modify_end_time_stamp)
@@ -3982,7 +4032,7 @@ class GetBucketInventoriesInventoryFilterResult(dict):
     @pulumi.getter(name="lastModifyBeginTimeStamp")
     def last_modify_begin_time_stamp(self) -> _builtins.int:
         """
-        The start timestamp of the last modification time of the filter file, in seconds.
+        (Int) The start timestamp of the last modification time of the filter file, in seconds.
         """
         return pulumi.get(self, "last_modify_begin_time_stamp")
 
@@ -3990,7 +4040,7 @@ class GetBucketInventoriesInventoryFilterResult(dict):
     @pulumi.getter(name="lastModifyEndTimeStamp")
     def last_modify_end_time_stamp(self) -> _builtins.int:
         """
-        The end timestamp of the last modification time of the filter file, in seconds.
+        (Int) The end timestamp of the last modification time of the filter file, in seconds.
         """
         return pulumi.get(self, "last_modify_end_time_stamp")
 
@@ -3998,7 +4048,7 @@ class GetBucketInventoriesInventoryFilterResult(dict):
     @pulumi.getter(name="lowerSizeBound")
     def lower_size_bound(self) -> _builtins.int:
         """
-        The minimum size of the filter file, in B.
+        (Int) The minimum size of the filter file, in B.
         """
         return pulumi.get(self, "lower_size_bound")
 
@@ -4006,7 +4056,7 @@ class GetBucketInventoriesInventoryFilterResult(dict):
     @pulumi.getter
     def prefix(self) -> _builtins.str:
         """
-        The match prefix of the filter rule.
+        (String) The match prefix of the filter rule.
         """
         return pulumi.get(self, "prefix")
 
@@ -4014,7 +4064,7 @@ class GetBucketInventoriesInventoryFilterResult(dict):
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> _builtins.str:
         """
-        The storage type of the filter file.
+        (String) The storage type of the filter file.
         """
         return pulumi.get(self, "storage_class")
 
@@ -4022,7 +4072,7 @@ class GetBucketInventoriesInventoryFilterResult(dict):
     @pulumi.getter(name="upperSizeBound")
     def upper_size_bound(self) -> _builtins.int:
         """
-        The maximum size of the filter file, in B.
+        (Int) The maximum size of the filter file, in B.
         """
         return pulumi.get(self, "upper_size_bound")
 
@@ -4034,9 +4084,9 @@ class GetBucketInventoriesInventoryIncrementalInventoryResult(dict):
                  optional_fields: Sequence['outputs.GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldResult'],
                  schedules: Sequence['outputs.GetBucketInventoriesInventoryIncrementalInventoryScheduleResult']):
         """
-        :param _builtins.bool is_enabled: Identification of whether the manifest feature is enabled.
-        :param Sequence['GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldArgs'] optional_fields: Sets the configuration items included in the manifest results.
-        :param Sequence['GetBucketInventoriesInventoryIncrementalInventoryScheduleArgs'] schedules: Container for storing inventory export cycle information.
+        :param _builtins.bool is_enabled: (Bool) Incremental inventory enabled.
+        :param Sequence['GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldArgs'] optional_fields: Configuration container for incremental manifest file properties.
+        :param Sequence['GetBucketInventoriesInventoryIncrementalInventoryScheduleArgs'] schedules: Incremental inventory export cycle container.
         """
         pulumi.set(__self__, "is_enabled", is_enabled)
         pulumi.set(__self__, "optional_fields", optional_fields)
@@ -4046,7 +4096,7 @@ class GetBucketInventoriesInventoryIncrementalInventoryResult(dict):
     @pulumi.getter(name="isEnabled")
     def is_enabled(self) -> _builtins.bool:
         """
-        Identification of whether the manifest feature is enabled.
+        (Bool) Incremental inventory enabled.
         """
         return pulumi.get(self, "is_enabled")
 
@@ -4054,7 +4104,7 @@ class GetBucketInventoriesInventoryIncrementalInventoryResult(dict):
     @pulumi.getter(name="optionalFields")
     def optional_fields(self) -> Sequence['outputs.GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldResult']:
         """
-        Sets the configuration items included in the manifest results.
+        Configuration container for incremental manifest file properties.
         """
         return pulumi.get(self, "optional_fields")
 
@@ -4062,7 +4112,7 @@ class GetBucketInventoriesInventoryIncrementalInventoryResult(dict):
     @pulumi.getter
     def schedules(self) -> Sequence['outputs.GetBucketInventoriesInventoryIncrementalInventoryScheduleResult']:
         """
-        Container for storing inventory export cycle information.
+        Incremental inventory export cycle container.
         """
         return pulumi.get(self, "schedules")
 
@@ -4072,7 +4122,7 @@ class GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldResult(dict)
     def __init__(__self__, *,
                  fields: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] fields: The configuration items contained in the manifest results.
+        :param Sequence[_builtins.str] fields: (List) The configuration items contained in the manifest results.
         """
         pulumi.set(__self__, "fields", fields)
 
@@ -4080,7 +4130,7 @@ class GetBucketInventoriesInventoryIncrementalInventoryOptionalFieldResult(dict)
     @pulumi.getter
     def fields(self) -> Sequence[_builtins.str]:
         """
-        The configuration items contained in the manifest results.
+        (List) The configuration items contained in the manifest results.
         """
         return pulumi.get(self, "fields")
 
@@ -4090,7 +4140,7 @@ class GetBucketInventoriesInventoryIncrementalInventoryScheduleResult(dict):
     def __init__(__self__, *,
                  frequency: _builtins.int):
         """
-        :param _builtins.int frequency: Period for manifest file export.
+        :param _builtins.int frequency: (String) Period for manifest file export.
         """
         pulumi.set(__self__, "frequency", frequency)
 
@@ -4098,7 +4148,7 @@ class GetBucketInventoriesInventoryIncrementalInventoryScheduleResult(dict):
     @pulumi.getter
     def frequency(self) -> _builtins.int:
         """
-        Period for manifest file export.
+        (String) Period for manifest file export.
         """
         return pulumi.get(self, "frequency")
 
@@ -4108,7 +4158,7 @@ class GetBucketInventoriesInventoryOptionalFieldResult(dict):
     def __init__(__self__, *,
                  fields: Sequence[_builtins.str]):
         """
-        :param Sequence[_builtins.str] fields: The configuration items contained in the manifest results.
+        :param Sequence[_builtins.str] fields: (List) The configuration items contained in the manifest results.
         """
         pulumi.set(__self__, "fields", fields)
 
@@ -4116,7 +4166,7 @@ class GetBucketInventoriesInventoryOptionalFieldResult(dict):
     @pulumi.getter
     def fields(self) -> Sequence[_builtins.str]:
         """
-        The configuration items contained in the manifest results.
+        (List) The configuration items contained in the manifest results.
         """
         return pulumi.get(self, "fields")
 
@@ -4126,7 +4176,7 @@ class GetBucketInventoriesInventoryScheduleResult(dict):
     def __init__(__self__, *,
                  frequency: _builtins.str):
         """
-        :param _builtins.str frequency: Period for manifest file export.
+        :param _builtins.str frequency: (String) Period for manifest file export.
         """
         pulumi.set(__self__, "frequency", frequency)
 
@@ -4134,7 +4184,7 @@ class GetBucketInventoriesInventoryScheduleResult(dict):
     @pulumi.getter
     def frequency(self) -> _builtins.str:
         """
-        Period for manifest file export.
+        (String) Period for manifest file export.
         """
         return pulumi.get(self, "frequency")
 
@@ -4155,22 +4205,24 @@ class GetBucketObjectsObjectResult(dict):
                  last_modification_time: _builtins.str,
                  server_side_encryption: _builtins.str,
                  sse_kms_key_id: _builtins.str,
-                 storage_class: _builtins.str):
+                 storage_class: _builtins.str,
+                 x_oss_hash_crc64ecma: _builtins.str):
         """
-        :param _builtins.str acl: Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
-        :param _builtins.str cache_control: Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param _builtins.str content_disposition: Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param _builtins.str content_encoding: Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param _builtins.str content_length: Size of the object in bytes.
-        :param _builtins.str content_md5: MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
-        :param _builtins.str content_type: Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
-        :param _builtins.str etag: ETag generated for the object (MD5 sum of the object content).
-        :param _builtins.str expires: Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
-        :param _builtins.str key: Object key.
-        :param _builtins.str last_modification_time: Last modification time of the object.
-        :param _builtins.str server_side_encryption: Server-side encryption of the object in OSS. It can be empty or `AES256`.
-        :param _builtins.str sse_kms_key_id: If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
-        :param _builtins.str storage_class: Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+        :param _builtins.str acl: (String) Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
+        :param _builtins.str cache_control: (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        :param _builtins.str content_disposition: (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        :param _builtins.str content_encoding: (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        :param _builtins.str content_length: (String) Size of the object in bytes.
+        :param _builtins.str content_md5: (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+        :param _builtins.str content_type: (String) Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
+        :param _builtins.str etag: (String) ETag generated for the object (MD5 sum of the object content).
+        :param _builtins.str expires: (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        :param _builtins.str key: (String) Object key.
+        :param _builtins.str last_modification_time: (String) Last modification time of the object.
+        :param _builtins.str server_side_encryption: (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
+        :param _builtins.str sse_kms_key_id: (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+        :param _builtins.str storage_class: (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+        :param _builtins.str x_oss_hash_crc64ecma: (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
         """
         pulumi.set(__self__, "acl", acl)
         pulumi.set(__self__, "cache_control", cache_control)
@@ -4186,12 +4238,13 @@ class GetBucketObjectsObjectResult(dict):
         pulumi.set(__self__, "server_side_encryption", server_side_encryption)
         pulumi.set(__self__, "sse_kms_key_id", sse_kms_key_id)
         pulumi.set(__self__, "storage_class", storage_class)
+        pulumi.set(__self__, "x_oss_hash_crc64ecma", x_oss_hash_crc64ecma)
 
     @_builtins.property
     @pulumi.getter
     def acl(self) -> _builtins.str:
         """
-        Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
+        (String) Object access control list. Possible values: `default`, `private`, `public-read` and `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -4199,7 +4252,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="cacheControl")
     def cache_control(self) -> _builtins.str:
         """
-        Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        (String) Caching behavior along the request/reply chain. Read [RFC2616 Cache-Control](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         """
         return pulumi.get(self, "cache_control")
 
@@ -4207,7 +4260,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="contentDisposition")
     def content_disposition(self) -> _builtins.str:
         """
-        Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        (String) Presentational information for the object. Read [RFC2616 Content-Disposition](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         """
         return pulumi.get(self, "content_disposition")
 
@@ -4215,7 +4268,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="contentEncoding")
     def content_encoding(self) -> _builtins.str:
         """
-        Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        (String) Content encodings that have been applied to the object and thus what decoding mechanisms must be applied to obtain the media-type referenced by the Content-Type header field. Read [RFC2616 Content-Encoding](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         """
         return pulumi.get(self, "content_encoding")
 
@@ -4223,7 +4276,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="contentLength")
     def content_length(self) -> _builtins.str:
         """
-        Size of the object in bytes.
+        (String) Size of the object in bytes.
         """
         return pulumi.get(self, "content_length")
 
@@ -4231,7 +4284,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="contentMd5")
     def content_md5(self) -> _builtins.str:
         """
-        MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
+        (String) MD5 value of the content. Read [MD5](https://www.alibabacloud.com/help/doc-detail/31978.htm) for computing method.
         """
         return pulumi.get(self, "content_md5")
 
@@ -4239,7 +4292,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="contentType")
     def content_type(self) -> _builtins.str:
         """
-        Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
+        (String) Standard MIME type describing the format of the object data, e.g. "application/octet-stream".
         """
         return pulumi.get(self, "content_type")
 
@@ -4247,7 +4300,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter
     def etag(self) -> _builtins.str:
         """
-        ETag generated for the object (MD5 sum of the object content).
+        (String) ETag generated for the object (MD5 sum of the object content).
         """
         return pulumi.get(self, "etag")
 
@@ -4255,7 +4308,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter
     def expires(self) -> _builtins.str:
         """
-        Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
+        (String) Expiration date for the the request/response. Read [RFC2616 Expires](https://www.ietf.org/rfc/rfc2616.txt) for further details.
         """
         return pulumi.get(self, "expires")
 
@@ -4263,7 +4316,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter
     def key(self) -> _builtins.str:
         """
-        Object key.
+        (String) Object key.
         """
         return pulumi.get(self, "key")
 
@@ -4271,7 +4324,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="lastModificationTime")
     def last_modification_time(self) -> _builtins.str:
         """
-        Last modification time of the object.
+        (String) Last modification time of the object.
         """
         return pulumi.get(self, "last_modification_time")
 
@@ -4279,7 +4332,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="serverSideEncryption")
     def server_side_encryption(self) -> _builtins.str:
         """
-        Server-side encryption of the object in OSS. It can be empty or `AES256`.
+        (String) Server-side encryption of the object in OSS. It can be empty or `AES256`.
         """
         return pulumi.get(self, "server_side_encryption")
 
@@ -4287,7 +4340,7 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="sseKmsKeyId")
     def sse_kms_key_id(self) -> _builtins.str:
         """
-        If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
+        (String) If present, specifies the ID of the Key Management Service(KMS) master encryption key that was used for the object.
         """
         return pulumi.get(self, "sse_kms_key_id")
 
@@ -4295,9 +4348,17 @@ class GetBucketObjectsObjectResult(dict):
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> _builtins.str:
         """
-        Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+        (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
         """
         return pulumi.get(self, "storage_class")
+
+    @_builtins.property
+    @pulumi.getter(name="xOssHashCrc64ecma")
+    def x_oss_hash_crc64ecma(self) -> _builtins.str:
+        """
+        (String) The CRC64-ECMA checksum of the object content, which is the value of the `x-oss-hash-crc64ecma` response header returned by OSS. Available since v2.1.0.
+        """
+        return pulumi.get(self, "x_oss_hash_crc64ecma")
 
 
 @pulumi.output_type
@@ -4310,36 +4371,36 @@ class GetBucketsBucketResult(dict):
                  intranet_endpoint: _builtins.str,
                  lifecycle_rules: Sequence['outputs.GetBucketsBucketLifecycleRuleResult'],
                  location: _builtins.str,
-                 logging: 'outputs.GetBucketsBucketLoggingResult',
+                 loggings: Sequence['outputs.GetBucketsBucketLoggingResult'],
                  name: _builtins.str,
                  owner: _builtins.str,
                  policy: _builtins.str,
                  redundancy_type: _builtins.str,
-                 referer_config: 'outputs.GetBucketsBucketRefererConfigResult',
-                 server_side_encryption_rule: 'outputs.GetBucketsBucketServerSideEncryptionRuleResult',
+                 referer_configs: Sequence['outputs.GetBucketsBucketRefererConfigResult'],
+                 server_side_encryption_rules: Sequence['outputs.GetBucketsBucketServerSideEncryptionRuleResult'],
                  storage_class: _builtins.str,
                  tags: Mapping[str, _builtins.str],
-                 versioning: 'outputs.GetBucketsBucketVersioningResult',
-                 website: 'outputs.GetBucketsBucketWebsiteResult'):
+                 versionings: Sequence['outputs.GetBucketsBucketVersioningResult'],
+                 websites: Sequence['outputs.GetBucketsBucketWebsiteResult']):
         """
-        :param _builtins.str acl: Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
-        :param Sequence['GetBucketsBucketCorsRuleArgs'] cors_rules: A list of CORS rule configurations. Each element contains the following attributes:
-        :param _builtins.str creation_date: Bucket creation date.
-        :param _builtins.str extranet_endpoint: Internet domain name for accessing the bucket from outside.
-        :param _builtins.str intranet_endpoint: Intranet domain name for accessing the bucket from an ECS instance in the same region.
-        :param Sequence['GetBucketsBucketLifecycleRuleArgs'] lifecycle_rules: A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
-        :param _builtins.str location: Region of the data center where the bucket is located.
-        :param 'GetBucketsBucketLoggingArgs' logging: A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
-        :param _builtins.str name: Bucket name.
-        :param _builtins.str owner: Bucket owner.
-        :param _builtins.str policy: The policies configured for a specified bucket.
-        :param _builtins.str redundancy_type: Redundancy type. Possible values: `LRS`, and `ZRS`.
-        :param 'GetBucketsBucketRefererConfigArgs' referer_config: A list of one element containing referer configuration. It contains the following attributes:
-        :param 'GetBucketsBucketServerSideEncryptionRuleArgs' server_side_encryption_rule: A configuration of default encryption for a bucket. It contains the following attributes:
-        :param _builtins.str storage_class: Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
-        :param Mapping[str, _builtins.str] tags: A mapping of tags.
-        :param 'GetBucketsBucketVersioningArgs' versioning: If present , the versioning state has been set on the bucket. It contains the following attribute.
-        :param 'GetBucketsBucketWebsiteArgs' website: A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+        :param _builtins.str acl: (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+        :param Sequence['GetBucketsBucketCorsRuleArgs'] cors_rules: A list of CORS rule configurations.
+        :param _builtins.str creation_date: (String) Bucket creation date.
+        :param _builtins.str extranet_endpoint: (String) Internet domain name for accessing the bucket from outside.
+        :param _builtins.str intranet_endpoint: (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
+        :param Sequence['GetBucketsBucketLifecycleRuleArgs'] lifecycle_rules: A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
+        :param _builtins.str location: (String) Region of the data center where the bucket is located.
+        :param Sequence['GetBucketsBucketLoggingArgs'] loggings: A list of one element containing configuration parameters used for storing access log information.
+        :param _builtins.str name: (String) Bucket name.
+        :param _builtins.str owner: (String) Bucket owner.
+        :param _builtins.str policy: (String) The policies configured for a specified bucket.
+        :param _builtins.str redundancy_type: (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
+        :param Sequence['GetBucketsBucketRefererConfigArgs'] referer_configs: A list of one element containing referer configuration.
+        :param Sequence['GetBucketsBucketServerSideEncryptionRuleArgs'] server_side_encryption_rules: A configuration of default encryption for a bucket.
+        :param _builtins.str storage_class: (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+        :param Mapping[str, _builtins.str] tags: (Map) A mapping of tags.
+        :param Sequence['GetBucketsBucketVersioningArgs'] versionings: If present , the versioning state has been set on the bucket. It contains the following attribute.
+        :param Sequence['GetBucketsBucketWebsiteArgs'] websites: A list of one element containing configuration parameters used when the bucket is used as a website.
         """
         pulumi.set(__self__, "acl", acl)
         pulumi.set(__self__, "cors_rules", cors_rules)
@@ -4348,23 +4409,23 @@ class GetBucketsBucketResult(dict):
         pulumi.set(__self__, "intranet_endpoint", intranet_endpoint)
         pulumi.set(__self__, "lifecycle_rules", lifecycle_rules)
         pulumi.set(__self__, "location", location)
-        pulumi.set(__self__, "logging", logging)
+        pulumi.set(__self__, "loggings", loggings)
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "owner", owner)
         pulumi.set(__self__, "policy", policy)
         pulumi.set(__self__, "redundancy_type", redundancy_type)
-        pulumi.set(__self__, "referer_config", referer_config)
-        pulumi.set(__self__, "server_side_encryption_rule", server_side_encryption_rule)
+        pulumi.set(__self__, "referer_configs", referer_configs)
+        pulumi.set(__self__, "server_side_encryption_rules", server_side_encryption_rules)
         pulumi.set(__self__, "storage_class", storage_class)
         pulumi.set(__self__, "tags", tags)
-        pulumi.set(__self__, "versioning", versioning)
-        pulumi.set(__self__, "website", website)
+        pulumi.set(__self__, "versionings", versionings)
+        pulumi.set(__self__, "websites", websites)
 
     @_builtins.property
     @pulumi.getter
     def acl(self) -> _builtins.str:
         """
-        Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
+        (String) Bucket access control list. Possible values: `private`, `public-read` and `public-read-write`.
         """
         return pulumi.get(self, "acl")
 
@@ -4372,7 +4433,7 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter(name="corsRules")
     def cors_rules(self) -> Sequence['outputs.GetBucketsBucketCorsRuleResult']:
         """
-        A list of CORS rule configurations. Each element contains the following attributes:
+        A list of CORS rule configurations.
         """
         return pulumi.get(self, "cors_rules")
 
@@ -4380,7 +4441,7 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter(name="creationDate")
     def creation_date(self) -> _builtins.str:
         """
-        Bucket creation date.
+        (String) Bucket creation date.
         """
         return pulumi.get(self, "creation_date")
 
@@ -4388,7 +4449,7 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter(name="extranetEndpoint")
     def extranet_endpoint(self) -> _builtins.str:
         """
-        Internet domain name for accessing the bucket from outside.
+        (String) Internet domain name for accessing the bucket from outside.
         """
         return pulumi.get(self, "extranet_endpoint")
 
@@ -4396,7 +4457,7 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter(name="intranetEndpoint")
     def intranet_endpoint(self) -> _builtins.str:
         """
-        Intranet domain name for accessing the bucket from an ECS instance in the same region.
+        (String) Intranet domain name for accessing the bucket from an ECS instance in the same region.
         """
         return pulumi.get(self, "intranet_endpoint")
 
@@ -4404,7 +4465,7 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter(name="lifecycleRules")
     def lifecycle_rules(self) -> Sequence['outputs.GetBucketsBucketLifecycleRuleResult']:
         """
-        A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis. Each element contains the following attributes:
+        A list CORS of lifecycle configurations. When Lifecycle is enabled, OSS automatically deletes the objects or transitions the objects (to another storage class) corresponding the lifecycle rules on a regular basis.
         """
         return pulumi.get(self, "lifecycle_rules")
 
@@ -4412,23 +4473,23 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter
     def location(self) -> _builtins.str:
         """
-        Region of the data center where the bucket is located.
+        (String) Region of the data center where the bucket is located.
         """
         return pulumi.get(self, "location")
 
     @_builtins.property
     @pulumi.getter
-    def logging(self) -> 'outputs.GetBucketsBucketLoggingResult':
+    def loggings(self) -> Sequence['outputs.GetBucketsBucketLoggingResult']:
         """
-        A list of one element containing configuration parameters used for storing access log information. It contains the following attributes:
+        A list of one element containing configuration parameters used for storing access log information.
         """
-        return pulumi.get(self, "logging")
+        return pulumi.get(self, "loggings")
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Bucket name.
+        (String) Bucket name.
         """
         return pulumi.get(self, "name")
 
@@ -4436,7 +4497,7 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter
     def owner(self) -> _builtins.str:
         """
-        Bucket owner.
+        (String) Bucket owner.
         """
         return pulumi.get(self, "owner")
 
@@ -4444,7 +4505,7 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The policies configured for a specified bucket.
+        (String) The policies configured for a specified bucket.
         """
         return pulumi.get(self, "policy")
 
@@ -4452,31 +4513,31 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter(name="redundancyType")
     def redundancy_type(self) -> _builtins.str:
         """
-        Redundancy type. Possible values: `LRS`, and `ZRS`.
+        (String) Redundancy type. Possible values: `LRS`, and `ZRS`.
         """
         return pulumi.get(self, "redundancy_type")
 
     @_builtins.property
-    @pulumi.getter(name="refererConfig")
-    def referer_config(self) -> 'outputs.GetBucketsBucketRefererConfigResult':
+    @pulumi.getter(name="refererConfigs")
+    def referer_configs(self) -> Sequence['outputs.GetBucketsBucketRefererConfigResult']:
         """
-        A list of one element containing referer configuration. It contains the following attributes:
+        A list of one element containing referer configuration.
         """
-        return pulumi.get(self, "referer_config")
+        return pulumi.get(self, "referer_configs")
 
     @_builtins.property
-    @pulumi.getter(name="serverSideEncryptionRule")
-    def server_side_encryption_rule(self) -> 'outputs.GetBucketsBucketServerSideEncryptionRuleResult':
+    @pulumi.getter(name="serverSideEncryptionRules")
+    def server_side_encryption_rules(self) -> Sequence['outputs.GetBucketsBucketServerSideEncryptionRuleResult']:
         """
-        A configuration of default encryption for a bucket. It contains the following attributes:
+        A configuration of default encryption for a bucket.
         """
-        return pulumi.get(self, "server_side_encryption_rule")
+        return pulumi.get(self, "server_side_encryption_rules")
 
     @_builtins.property
     @pulumi.getter(name="storageClass")
     def storage_class(self) -> _builtins.str:
         """
-        Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
+        (String) Object storage type. Possible values: `Standard`, `IA`, `Archive` and `ColdArchive`.
         """
         return pulumi.get(self, "storage_class")
 
@@ -4484,25 +4545,25 @@ class GetBucketsBucketResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        A mapping of tags.
+        (Map) A mapping of tags.
         """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter
-    def versioning(self) -> 'outputs.GetBucketsBucketVersioningResult':
+    def versionings(self) -> Sequence['outputs.GetBucketsBucketVersioningResult']:
         """
         If present , the versioning state has been set on the bucket. It contains the following attribute.
         """
-        return pulumi.get(self, "versioning")
+        return pulumi.get(self, "versionings")
 
     @_builtins.property
     @pulumi.getter
-    def website(self) -> 'outputs.GetBucketsBucketWebsiteResult':
+    def websites(self) -> Sequence['outputs.GetBucketsBucketWebsiteResult']:
         """
-        A list of one element containing configuration parameters used when the bucket is used as a website. It contains the following attributes:
+        A list of one element containing configuration parameters used when the bucket is used as a website.
         """
-        return pulumi.get(self, "website")
+        return pulumi.get(self, "websites")
 
 
 @pulumi.output_type
@@ -4514,11 +4575,11 @@ class GetBucketsBucketCorsRuleResult(dict):
                  expose_headers: Sequence[_builtins.str],
                  max_age_seconds: _builtins.int):
         """
-        :param Sequence[_builtins.str] allowed_headers: Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
-        :param Sequence[_builtins.str] allowed_methods: Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
-        :param Sequence[_builtins.str] allowed_origins: The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\\*". If "\\*" is specified, cross-domain requests of all origins are allowed.
-        :param Sequence[_builtins.str] expose_headers: Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\\*" is not allowed.
-        :param _builtins.int max_age_seconds: Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
+        :param Sequence[_builtins.str] allowed_headers: (List) Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
+        :param Sequence[_builtins.str] allowed_methods: (List) Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
+        :param Sequence[_builtins.str] allowed_origins: (List) The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\\*". If "\\*" is specified, cross-domain requests of all origins are allowed.
+        :param Sequence[_builtins.str] expose_headers: (List) Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\\*" is not allowed.
+        :param _builtins.int max_age_seconds: (Int) Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
         """
         pulumi.set(__self__, "allowed_headers", allowed_headers)
         pulumi.set(__self__, "allowed_methods", allowed_methods)
@@ -4530,7 +4591,7 @@ class GetBucketsBucketCorsRuleResult(dict):
     @pulumi.getter(name="allowedHeaders")
     def allowed_headers(self) -> Sequence[_builtins.str]:
         """
-        Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
+        (List) Control whether the headers specified by Access-Control-Request-Headers in the OPTIONS prefetch command are allowed. Each header specified by Access-Control-Request-Headers must match a value in AllowedHeader. Each rule allows up to one wildcard “*” .
         """
         return pulumi.get(self, "allowed_headers")
 
@@ -4538,7 +4599,7 @@ class GetBucketsBucketCorsRuleResult(dict):
     @pulumi.getter(name="allowedMethods")
     def allowed_methods(self) -> Sequence[_builtins.str]:
         """
-        Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
+        (List) Specify the allowed methods for cross-domain requests. Possible values: `GET`, `PUT`, `DELETE`, `POST` and `HEAD`.
         """
         return pulumi.get(self, "allowed_methods")
 
@@ -4546,7 +4607,7 @@ class GetBucketsBucketCorsRuleResult(dict):
     @pulumi.getter(name="allowedOrigins")
     def allowed_origins(self) -> Sequence[_builtins.str]:
         """
-        The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\\*". If "\\*" is specified, cross-domain requests of all origins are allowed.
+        (List) The origins allowed for cross-domain requests. Multiple elements can be used to specify multiple allowed origins. Each rule allows up to one wildcard "\\*". If "\\*" is specified, cross-domain requests of all origins are allowed.
         """
         return pulumi.get(self, "allowed_origins")
 
@@ -4554,7 +4615,7 @@ class GetBucketsBucketCorsRuleResult(dict):
     @pulumi.getter(name="exposeHeaders")
     def expose_headers(self) -> Sequence[_builtins.str]:
         """
-        Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\\*" is not allowed.
+        (List) Specify the response headers allowing users to access from an application (for example, a Javascript XMLHttpRequest object). The wildcard "\\*" is not allowed.
         """
         return pulumi.get(self, "expose_headers")
 
@@ -4562,7 +4623,7 @@ class GetBucketsBucketCorsRuleResult(dict):
     @pulumi.getter(name="maxAgeSeconds")
     def max_age_seconds(self) -> _builtins.int:
         """
-        Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
+        (Int) Specify the cache time for the returned result of a browser prefetch (OPTIONS) request to a specific resource.
         """
         return pulumi.get(self, "max_age_seconds")
 
@@ -4571,17 +4632,17 @@ class GetBucketsBucketCorsRuleResult(dict):
 class GetBucketsBucketLifecycleRuleResult(dict):
     def __init__(__self__, *,
                  enabled: _builtins.bool,
-                 expiration: 'outputs.GetBucketsBucketLifecycleRuleExpirationResult',
+                 expirations: Sequence['outputs.GetBucketsBucketLifecycleRuleExpirationResult'],
                  id: _builtins.str,
                  prefix: _builtins.str):
         """
-        :param _builtins.bool enabled: Indicate whether the rule is enabled or not.
-        :param 'GetBucketsBucketLifecycleRuleExpirationArgs' expiration: A list of one element containing expiration attributes of an object. It contains the following attributes:
-        :param _builtins.str id: Unique ID of the rule.
-        :param _builtins.str prefix: Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+        :param _builtins.bool enabled: (Bool) Indicate whether the rule is enabled or not.
+        :param Sequence['GetBucketsBucketLifecycleRuleExpirationArgs'] expirations: A list of one element containing expiration attributes of an object.
+        :param _builtins.str id: (String) Unique ID of the rule.
+        :param _builtins.str prefix: (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
         """
         pulumi.set(__self__, "enabled", enabled)
-        pulumi.set(__self__, "expiration", expiration)
+        pulumi.set(__self__, "expirations", expirations)
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "prefix", prefix)
 
@@ -4589,23 +4650,23 @@ class GetBucketsBucketLifecycleRuleResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Indicate whether the rule is enabled or not.
+        (Bool) Indicate whether the rule is enabled or not.
         """
         return pulumi.get(self, "enabled")
 
     @_builtins.property
     @pulumi.getter
-    def expiration(self) -> 'outputs.GetBucketsBucketLifecycleRuleExpirationResult':
+    def expirations(self) -> Sequence['outputs.GetBucketsBucketLifecycleRuleExpirationResult']:
         """
-        A list of one element containing expiration attributes of an object. It contains the following attributes:
+        A list of one element containing expiration attributes of an object.
         """
-        return pulumi.get(self, "expiration")
+        return pulumi.get(self, "expirations")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Unique ID of the rule.
+        (String) Unique ID of the rule.
         """
         return pulumi.get(self, "id")
 
@@ -4613,7 +4674,7 @@ class GetBucketsBucketLifecycleRuleResult(dict):
     @pulumi.getter
     def prefix(self) -> _builtins.str:
         """
-        Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
+        (String) Prefix applicable to a rule. Only those objects with a matching prefix can be affected by the rule.
         """
         return pulumi.get(self, "prefix")
 
@@ -4624,8 +4685,8 @@ class GetBucketsBucketLifecycleRuleExpirationResult(dict):
                  date: _builtins.str,
                  days: _builtins.int):
         """
-        :param _builtins.str date: Date after which the rule to take effect. The format is like 2017-03-09.
-        :param _builtins.int days: Indicate the number of days after the last object update until the rules take effect.
+        :param _builtins.str date: (String) Date after which the rule to take effect. The format is like 2017-03-09.
+        :param _builtins.int days: (Int) Indicate the number of days after the last object update until the rules take effect.
         """
         pulumi.set(__self__, "date", date)
         pulumi.set(__self__, "days", days)
@@ -4634,7 +4695,7 @@ class GetBucketsBucketLifecycleRuleExpirationResult(dict):
     @pulumi.getter
     def date(self) -> _builtins.str:
         """
-        Date after which the rule to take effect. The format is like 2017-03-09.
+        (String) Date after which the rule to take effect. The format is like 2017-03-09.
         """
         return pulumi.get(self, "date")
 
@@ -4642,7 +4703,7 @@ class GetBucketsBucketLifecycleRuleExpirationResult(dict):
     @pulumi.getter
     def days(self) -> _builtins.int:
         """
-        Indicate the number of days after the last object update until the rules take effect.
+        (Int) Indicate the number of days after the last object update until the rules take effect.
         """
         return pulumi.get(self, "days")
 
@@ -4653,8 +4714,8 @@ class GetBucketsBucketLoggingResult(dict):
                  target_bucket: _builtins.str,
                  target_prefix: _builtins.str):
         """
-        :param _builtins.str target_bucket: Bucket for storing access logs.
-        :param _builtins.str target_prefix: Prefix of the saved access log file paths.
+        :param _builtins.str target_bucket: (String) Bucket for storing access logs.
+        :param _builtins.str target_prefix: (String) Prefix of the saved access log file paths.
         """
         pulumi.set(__self__, "target_bucket", target_bucket)
         pulumi.set(__self__, "target_prefix", target_prefix)
@@ -4663,7 +4724,7 @@ class GetBucketsBucketLoggingResult(dict):
     @pulumi.getter(name="targetBucket")
     def target_bucket(self) -> _builtins.str:
         """
-        Bucket for storing access logs.
+        (String) Bucket for storing access logs.
         """
         return pulumi.get(self, "target_bucket")
 
@@ -4671,7 +4732,7 @@ class GetBucketsBucketLoggingResult(dict):
     @pulumi.getter(name="targetPrefix")
     def target_prefix(self) -> _builtins.str:
         """
-        Prefix of the saved access log file paths.
+        (String) Prefix of the saved access log file paths.
         """
         return pulumi.get(self, "target_prefix")
 
@@ -4682,8 +4743,8 @@ class GetBucketsBucketRefererConfigResult(dict):
                  allow_empty: _builtins.bool,
                  referers: Sequence[_builtins.str]):
         """
-        :param _builtins.bool allow_empty: Indicate whether the access request referer field can be empty.
-        :param Sequence[_builtins.str] referers: Referer access whitelist.
+        :param _builtins.bool allow_empty: (Bool) Indicate whether the access request referer field can be empty.
+        :param Sequence[_builtins.str] referers: (List) Referer access whitelist.
         """
         pulumi.set(__self__, "allow_empty", allow_empty)
         pulumi.set(__self__, "referers", referers)
@@ -4692,7 +4753,7 @@ class GetBucketsBucketRefererConfigResult(dict):
     @pulumi.getter(name="allowEmpty")
     def allow_empty(self) -> _builtins.bool:
         """
-        Indicate whether the access request referer field can be empty.
+        (Bool) Indicate whether the access request referer field can be empty.
         """
         return pulumi.get(self, "allow_empty")
 
@@ -4700,7 +4761,7 @@ class GetBucketsBucketRefererConfigResult(dict):
     @pulumi.getter
     def referers(self) -> Sequence[_builtins.str]:
         """
-        Referer access whitelist.
+        (List) Referer access whitelist.
         """
         return pulumi.get(self, "referers")
 
@@ -4711,8 +4772,8 @@ class GetBucketsBucketServerSideEncryptionRuleResult(dict):
                  kms_master_key_id: _builtins.str,
                  sse_algorithm: _builtins.str):
         """
-        :param _builtins.str kms_master_key_id: The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
-        :param _builtins.str sse_algorithm: The server-side encryption algorithm to use.
+        :param _builtins.str kms_master_key_id: (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+        :param _builtins.str sse_algorithm: (String) The server-side encryption algorithm to use.
         """
         pulumi.set(__self__, "kms_master_key_id", kms_master_key_id)
         pulumi.set(__self__, "sse_algorithm", sse_algorithm)
@@ -4721,7 +4782,7 @@ class GetBucketsBucketServerSideEncryptionRuleResult(dict):
     @pulumi.getter(name="kmsMasterKeyId")
     def kms_master_key_id(self) -> _builtins.str:
         """
-        The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
+        (String) The alibaba cloud KMS master key ID used for the SSE-KMS encryption.
         """
         return pulumi.get(self, "kms_master_key_id")
 
@@ -4729,7 +4790,7 @@ class GetBucketsBucketServerSideEncryptionRuleResult(dict):
     @pulumi.getter(name="sseAlgorithm")
     def sse_algorithm(self) -> _builtins.str:
         """
-        The server-side encryption algorithm to use.
+        (String) The server-side encryption algorithm to use.
         """
         return pulumi.get(self, "sse_algorithm")
 
@@ -4739,7 +4800,7 @@ class GetBucketsBucketVersioningResult(dict):
     def __init__(__self__, *,
                  status: _builtins.str):
         """
-        :param _builtins.str status: A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+        :param _builtins.str status: (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
         """
         pulumi.set(__self__, "status", status)
 
@@ -4747,7 +4808,7 @@ class GetBucketsBucketVersioningResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        A bucket versioning state. Possible values:`Enabled` and `Suspended`.
+        (String) A bucket versioning state. Possible values:`Enabled` and `Suspended`.
         """
         return pulumi.get(self, "status")
 
@@ -4758,8 +4819,8 @@ class GetBucketsBucketWebsiteResult(dict):
                  error_document: _builtins.str,
                  index_document: _builtins.str):
         """
-        :param _builtins.str error_document: Key of the HTML document containing the error page.
-        :param _builtins.str index_document: Key of the HTML document containing the home page.
+        :param _builtins.str error_document: (String) Key of the HTML document containing the error page.
+        :param _builtins.str index_document: (String) Key of the HTML document containing the home page.
         """
         pulumi.set(__self__, "error_document", error_document)
         pulumi.set(__self__, "index_document", index_document)
@@ -4768,7 +4829,7 @@ class GetBucketsBucketWebsiteResult(dict):
     @pulumi.getter(name="errorDocument")
     def error_document(self) -> _builtins.str:
         """
-        Key of the HTML document containing the error page.
+        (String) Key of the HTML document containing the error page.
         """
         return pulumi.get(self, "error_document")
 
@@ -4776,7 +4837,7 @@ class GetBucketsBucketWebsiteResult(dict):
     @pulumi.getter(name="indexDocument")
     def index_document(self) -> _builtins.str:
         """
-        Key of the HTML document containing the home page.
+        (String) Key of the HTML document containing the home page.
         """
         return pulumi.get(self, "index_document")
 
@@ -4792,13 +4853,13 @@ class GetInstanceAttachmentsAttachmentResult(dict):
                  vpc_id: _builtins.str,
                  vpc_name: _builtins.str):
         """
-        :param _builtins.str domain: The domain of the instance attachment.
-        :param _builtins.str endpoint: The access endpoint of the instance attachment.
-        :param _builtins.str id: The resource ID, the value is same as "instance_name".
+        :param _builtins.str domain: (String) The domain of the instance attachment.
+        :param _builtins.str endpoint: (String) The access endpoint of the instance attachment.
+        :param _builtins.str id: (String) The resource ID, the value is same as "`instance_name`".
         :param _builtins.str instance_name: The name of OTS instance.
-        :param _builtins.str region: The region of the instance attachment.
-        :param _builtins.str vpc_id: The ID of attaching VPC to instance.
-        :param _builtins.str vpc_name: The name of attaching VPC to instance.
+        :param _builtins.str region: (String) The region of the instance attachment.
+        :param _builtins.str vpc_id: (String) The ID of attaching VPC to instance.
+        :param _builtins.str vpc_name: (String) The name of attaching VPC to instance.
         """
         pulumi.set(__self__, "domain", domain)
         pulumi.set(__self__, "endpoint", endpoint)
@@ -4812,7 +4873,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def domain(self) -> _builtins.str:
         """
-        The domain of the instance attachment.
+        (String) The domain of the instance attachment.
         """
         return pulumi.get(self, "domain")
 
@@ -4820,7 +4881,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def endpoint(self) -> _builtins.str:
         """
-        The access endpoint of the instance attachment.
+        (String) The access endpoint of the instance attachment.
         """
         return pulumi.get(self, "endpoint")
 
@@ -4828,7 +4889,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID, the value is same as "instance_name".
+        (String) The resource ID, the value is same as "`instance_name`".
         """
         return pulumi.get(self, "id")
 
@@ -4844,7 +4905,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def region(self) -> _builtins.str:
         """
-        The region of the instance attachment.
+        (String) The region of the instance attachment.
         """
         return pulumi.get(self, "region")
 
@@ -4852,7 +4913,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of attaching VPC to instance.
+        (String) The ID of attaching VPC to instance.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -4860,7 +4921,7 @@ class GetInstanceAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="vpcName")
     def vpc_name(self) -> _builtins.str:
         """
-        The name of attaching VPC to instance.
+        (String) The name of attaching VPC to instance.
         """
         return pulumi.get(self, "vpc_name")
 
@@ -4883,19 +4944,20 @@ class GetInstancesInstanceResult(dict):
                  tags: Mapping[str, _builtins.str],
                  user_id: _builtins.str):
         """
-        :param _builtins.str cluster_type: The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
-        :param _builtins.str create_time: The create time of the instance.
-        :param _builtins.str description: The description of the instance.
-        :param _builtins.str id: ID of the instance.
-        :param _builtins.str name: Instance name.
-        :param Sequence[_builtins.str] network_source_acls: (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
-        :param Sequence[_builtins.str] network_type_acls: (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
-        :param _builtins.str policy: (Available since v1.221.0) instance policy, json string.
-        :param _builtins.int policy_version: (Available since v1.221.0) instance policy version.
-        :param _builtins.str resource_group_id: (Available since v1.221.0) The resource group the instance belongs to.
-        :param _builtins.str status: Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
-        :param _builtins.int table_quota: (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+        :param _builtins.str cluster_type: (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+        :param _builtins.str create_time: (String) The create time of the instance.
+        :param _builtins.str description: (String) The description of the instance.
+        :param _builtins.str id: (String) ID of the instance.
+        :param _builtins.str name: (String) Instance name.
+        :param Sequence[_builtins.str] network_source_acls: (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+        :param Sequence[_builtins.str] network_type_acls: (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+        :param _builtins.str policy: (String, Available since v1.221.0) instance policy, json string.
+        :param _builtins.int policy_version: (Int, Available since v1.221.0) instance policy version.
+        :param _builtins.str resource_group_id: (String, Available since v1.221.0) The resource group the instance belongs to.
+        :param _builtins.str status: (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+        :param _builtins.int table_quota: (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
         :param Mapping[str, _builtins.str] tags: A map of tags assigned to the instance. It must be in the format:
+               
                ```python
                import pulumi
                import pulumi_alicloud as alicloud
@@ -4905,7 +4967,7 @@ class GetInstancesInstanceResult(dict):
                    "tagKey2": "tagValue2",
                })
                ```
-        :param _builtins.str user_id: The user id of the instance.
+        :param _builtins.str user_id: (String) The user id of the instance.
         """
         pulumi.set(__self__, "cluster_type", cluster_type)
         pulumi.set(__self__, "create_time", create_time)
@@ -4926,7 +4988,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="clusterType")
     def cluster_type(self) -> _builtins.str:
         """
-        The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
+        (String) The cluster type of the instance. Possible values: `SSD`, `HYBRID`.
         """
         return pulumi.get(self, "cluster_type")
 
@@ -4934,7 +4996,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The create time of the instance.
+        (String) The create time of the instance.
         """
         return pulumi.get(self, "create_time")
 
@@ -4942,7 +5004,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the instance.
+        (String) The description of the instance.
         """
         return pulumi.get(self, "description")
 
@@ -4950,7 +5012,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the instance.
+        (String) ID of the instance.
         """
         return pulumi.get(self, "id")
 
@@ -4958,7 +5020,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Instance name.
+        (String) Instance name.
         """
         return pulumi.get(self, "name")
 
@@ -4966,7 +5028,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkSourceAcls")
     def network_source_acls(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
+        (Set, Available since v1.221.0) The set of request sources that are allowed access. Possible values: `TRUST_PROXY`.
         """
         return pulumi.get(self, "network_source_acls")
 
@@ -4974,7 +5036,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="networkTypeAcls")
     def network_type_acls(self) -> Sequence[_builtins.str]:
         """
-        (Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
+        (Set, Available since v1.221.0) The set of network types that are allowed access. Possible values: `CLASSIC`, `VPC`, `INTERNET`.
         """
         return pulumi.get(self, "network_type_acls")
 
@@ -4982,7 +5044,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        (Available since v1.221.0) instance policy, json string.
+        (String, Available since v1.221.0) instance policy, json string.
         """
         return pulumi.get(self, "policy")
 
@@ -4990,7 +5052,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="policyVersion")
     def policy_version(self) -> _builtins.int:
         """
-        (Available since v1.221.0) instance policy version.
+        (Int, Available since v1.221.0) instance policy version.
         """
         return pulumi.get(self, "policy_version")
 
@@ -4998,7 +5060,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> _builtins.str:
         """
-        (Available since v1.221.0) The resource group the instance belongs to.
+        (String, Available since v1.221.0) The resource group the instance belongs to.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -5006,7 +5068,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
+        (String) Instance status. Possible values: `Running`, `Disabled`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -5014,7 +5076,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="tableQuota")
     def table_quota(self) -> _builtins.int:
         """
-        (Available since v1.221.0) The instance quota which indicating the maximum number of tables.
+        (Int, Available since v1.221.0) The instance quota which indicating the maximum number of tables.
         """
         return pulumi.get(self, "table_quota")
 
@@ -5023,6 +5085,7 @@ class GetInstancesInstanceResult(dict):
     def tags(self) -> Mapping[str, _builtins.str]:
         """
         A map of tags assigned to the instance. It must be in the format:
+
         ```python
         import pulumi
         import pulumi_alicloud as alicloud
@@ -5039,7 +5102,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="userId")
     def user_id(self) -> _builtins.str:
         """
-        The user id of the instance.
+        (String) The user id of the instance.
         """
         return pulumi.get(self, "user_id")
 
@@ -5055,12 +5118,13 @@ class GetTablesTableResult(dict):
                  table_name: _builtins.str,
                  time_to_live: _builtins.int):
         """
-        :param _builtins.str id: ID of the table. The value is `<instance_name>:<table_name>`.
+        :param Sequence['GetTablesTableDefinedColumnArgs'] defined_columns: The property of `TableMeta` which indicates the structure information of a table.
+        :param _builtins.str id: (String) ID of the table. The value is `<instance_name>:<table_name>`.
         :param _builtins.str instance_name: The name of OTS instance.
-        :param _builtins.int max_version: The maximum number of versions stored in this table.
+        :param _builtins.int max_version: (Int) The maximum number of versions stored in this table.
         :param Sequence['GetTablesTablePrimaryKeyArgs'] primary_keys: The property of `TableMeta` which indicates the structure information of a table.
-        :param _builtins.str table_name: The table name of the OTS which could not be changed.
-        :param _builtins.int time_to_live: The retention time of data stored in this table.
+        :param _builtins.str table_name: (String) The table name of the OTS which could not be changed.
+        :param _builtins.int time_to_live: (Int) The retention time of data stored in this table.
         """
         pulumi.set(__self__, "defined_columns", defined_columns)
         pulumi.set(__self__, "id", id)
@@ -5073,13 +5137,16 @@ class GetTablesTableResult(dict):
     @_builtins.property
     @pulumi.getter(name="definedColumns")
     def defined_columns(self) -> Sequence['outputs.GetTablesTableDefinedColumnResult']:
+        """
+        The property of `TableMeta` which indicates the structure information of a table.
+        """
         return pulumi.get(self, "defined_columns")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the table. The value is `<instance_name>:<table_name>`.
+        (String) ID of the table. The value is `<instance_name>:<table_name>`.
         """
         return pulumi.get(self, "id")
 
@@ -5095,7 +5162,7 @@ class GetTablesTableResult(dict):
     @pulumi.getter(name="maxVersion")
     def max_version(self) -> _builtins.int:
         """
-        The maximum number of versions stored in this table.
+        (Int) The maximum number of versions stored in this table.
         """
         return pulumi.get(self, "max_version")
 
@@ -5111,7 +5178,7 @@ class GetTablesTableResult(dict):
     @pulumi.getter(name="tableName")
     def table_name(self) -> _builtins.str:
         """
-        The table name of the OTS which could not be changed.
+        (String) The table name of the OTS which could not be changed.
         """
         return pulumi.get(self, "table_name")
 
@@ -5119,7 +5186,7 @@ class GetTablesTableResult(dict):
     @pulumi.getter(name="timeToLive")
     def time_to_live(self) -> _builtins.int:
         """
-        The retention time of data stored in this table.
+        (Int) The retention time of data stored in this table.
         """
         return pulumi.get(self, "time_to_live")
 
@@ -5129,17 +5196,27 @@ class GetTablesTableDefinedColumnResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
                  type: _builtins.str):
+        """
+        :param _builtins.str name: (String) Name for defined column.
+        :param _builtins.str type: (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        (String) Name for defined column.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         return pulumi.get(self, "type")
 
 
@@ -5148,17 +5225,27 @@ class GetTablesTablePrimaryKeyResult(dict):
     def __init__(__self__, *,
                  name: _builtins.str,
                  type: _builtins.str):
+        """
+        :param _builtins.str name: (String) Name for defined column.
+        :param _builtins.str type: (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         pulumi.set(__self__, "name", name)
         pulumi.set(__self__, "type", type)
 
     @_builtins.property
     @pulumi.getter
     def name(self) -> _builtins.str:
+        """
+        (String) Name for defined column.
+        """
         return pulumi.get(self, "name")
 
     @_builtins.property
     @pulumi.getter
     def type(self) -> _builtins.str:
+        """
+        (String) Type for defined column. `Integer`, `String`, `Binary`, `Double` or `Boolean` is allowed.
+        """
         return pulumi.get(self, "type")
 
 

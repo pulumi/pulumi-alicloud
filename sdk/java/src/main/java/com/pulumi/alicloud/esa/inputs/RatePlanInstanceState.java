@@ -67,14 +67,14 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The time when the plan was purchased.
+     * (String) The time when the plan was purchased.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The time when the plan was purchased.
+     * @return (String) The time when the plan was purchased.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -82,14 +82,14 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The instance status.
+     * (String) The instance status.
      * 
      */
     @Import(name="instanceStatus")
     private @Nullable Output<String> instanceStatus;
 
     /**
-     * @return The instance status.
+     * @return (String) The instance status.
      * 
      */
     public Optional<Output<String>> instanceStatus() {
@@ -152,14 +152,14 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * The plan status.
+     * (String) The plan status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The plan status.
+     * @return (String) The plan status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -290,7 +290,7 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the plan was purchased.
+         * @param createTime (String) The time when the plan was purchased.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param createTime The time when the plan was purchased.
+         * @param createTime (String) The time when the plan was purchased.
          * 
          * @return builder
          * 
@@ -311,7 +311,7 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param instanceStatus The instance status.
+         * @param instanceStatus (String) The instance status.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param instanceStatus The instance status.
+         * @param instanceStatus (String) The instance status.
          * 
          * @return builder
          * 
@@ -405,7 +405,7 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The plan status.
+         * @param status (String) The plan status.
          * 
          * @return builder
          * 
@@ -416,7 +416,7 @@ public final class RatePlanInstanceState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status The plan status.
+         * @param status (String) The plan status.
          * 
          * @return builder
          * 

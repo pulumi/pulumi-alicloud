@@ -14,39 +14,39 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
     public sealed class GetVpcEndpointsEndpointResult
     {
         /// <summary>
-        /// The Bandwidth.
+        /// (Int) The Bandwidth.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// The status of Connection.
+        /// The status of Connection. Valid values: `Pending`, `Connecting`, `Connected`, `Disconnecting`, `Disconnected`, `Deleting`, `ServiceDeleted`.
         /// </summary>
         public readonly string ConnectionStatus;
         /// <summary>
-        /// The status of Endpoint Business.
+        /// (String) The status of Endpoint Business.
         /// </summary>
         public readonly string EndpointBusinessStatus;
         /// <summary>
-        /// The description of Vpc Endpoint.
+        /// (String) The description of Vpc Endpoint.
         /// </summary>
         public readonly string EndpointDescription;
         /// <summary>
-        /// The Endpoint Domain.
+        /// (String) The Endpoint Domain.
         /// </summary>
         public readonly string EndpointDomain;
         /// <summary>
-        /// The ID of the Vpc Endpoint.
+        /// (String) The ID of the Vpc Endpoint.
         /// </summary>
         public readonly string EndpointId;
         /// <summary>
-        /// The ID of the Vpc Endpoint.
+        /// (String) The ID of the Vpc Endpoint.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The security group associated with the terminal node network card.
+        /// (List) The security group associated with the terminal node network card.
         /// </summary>
         public readonly ImmutableArray<string> SecurityGroupIds;
         /// <summary>
-        /// The terminal node service associated with the terminal node.
+        /// (String) The terminal node service associated with the terminal node.
         /// </summary>
         public readonly string ServiceId;
         /// <summary>
@@ -54,7 +54,7 @@ namespace Pulumi.AliCloud.PrivateLink.Outputs
         /// </summary>
         public readonly string ServiceName;
         /// <summary>
-        /// The status of Vpc Endpoint.
+        /// The status of Vpc Endpoint. Valid values: `Active`, `Creating`, `Deleted`, `Deleting`, `Inactive`, `Pending`.
         /// </summary>
         public readonly string Status;
         /// <summary>

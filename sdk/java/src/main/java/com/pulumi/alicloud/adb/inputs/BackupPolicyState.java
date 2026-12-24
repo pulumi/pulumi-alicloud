@@ -17,14 +17,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     public static final BackupPolicyState Empty = new BackupPolicyState();
 
     /**
-     * Cluster backup retention days, Fixed for 7 days, not modified.
+     * (String) Cluster backup retention days, Fixed for 7 days, not modified.
      * 
      */
     @Import(name="backupRetentionPeriod")
     private @Nullable Output<String> backupRetentionPeriod;
 
     /**
-     * @return Cluster backup retention days, Fixed for 7 days, not modified.
+     * @return (String) Cluster backup retention days, Fixed for 7 days, not modified.
      * 
      */
     public Optional<Output<String>> backupRetentionPeriod() {
@@ -47,14 +47,14 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      * 
      */
     @Import(name="preferredBackupPeriods")
     private @Nullable Output<List<String>> preferredBackupPeriods;
 
     /**
-     * @return ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+     * @return ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
      * 
      */
     public Optional<Output<List<String>>> preferredBackupPeriods() {
@@ -104,7 +104,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod Cluster backup retention days, Fixed for 7 days, not modified.
+         * @param backupRetentionPeriod (String) Cluster backup retention days, Fixed for 7 days, not modified.
          * 
          * @return builder
          * 
@@ -115,7 +115,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param backupRetentionPeriod Cluster backup retention days, Fixed for 7 days, not modified.
+         * @param backupRetentionPeriod (String) Cluster backup retention days, Fixed for 7 days, not modified.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriods ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+         * @param preferredBackupPeriods ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
          * 
          * @return builder
          * 
@@ -157,7 +157,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriods ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+         * @param preferredBackupPeriods ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
          * 
          * @return builder
          * 
@@ -167,7 +167,7 @@ public final class BackupPolicyState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param preferredBackupPeriods ADB Cluster backup period. Valid values: [Monday, Tuesday, Wednesday, Thursday, Friday, Saturday, Sunday].
+         * @param preferredBackupPeriods ADB Cluster backup period. Valid values: `Monday`, `Tuesday`, `Wednesday`, `Thursday`, `Friday`, `Saturday`, `Sunday`.
          * 
          * @return builder
          * 

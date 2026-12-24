@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetRulesRuleRuleActionFixedResponseConfigResult
     {
         /// <summary>
-        /// The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
+        /// (String) The fixed response. The response cannot exceed 1 KB in size and can contain only ASCII characters.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The format of the fixed response.
+        /// (String) The format of the fixed response.
         /// </summary>
         public readonly string ContentType;
         /// <summary>
-        /// The redirect method.
+        /// (String) The redirect method.
         /// </summary>
         public readonly string HttpCode;
 

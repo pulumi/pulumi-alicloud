@@ -12,8 +12,9 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-//	Manages an asynchronous invocation configuration for a FC Function or Alias.\
-//	 For the detailed information, please refer to the [developer guide](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-putfunctionasyncinvokeconfig).
+// Manages an asynchronous invocation configuration for a FC Function or Alias.
+//
+//	For the detailed information, please refer to the [developer guide](https://www.alibabacloud.com/help/en/fc/developer-reference/api-fc-open-2021-04-06-putfunctionasyncinvokeconfig).
 //
 // > **NOTE:** Available since v1.100.0.
 //
@@ -23,7 +24,7 @@ import (
 //
 // ### Destination Configuration
 //
-// > **NOTE** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
+// > **NOTE:** Ensure the FC Function RAM Role has necessary permissions for the destination, such as `mns:SendMessage`, `mns:PublishMessage` or `fc:InvokeFunction`, otherwise the API will return a generic error.
 //
 // ```go
 // package main
@@ -63,42 +64,42 @@ import (
 //			}
 //			defaultRole, err := ram.NewRole(ctx, "default", &ram.RoleArgs{
 //				Name: pulumi.Sprintf("examplerole%v", defaultInteger.Result),
-//				Document: pulumi.String(`\t{
+//				Document: pulumi.String(` {
+//	  \"Statement\": [
+//	    {
+//	   \"Action\": \"sts:AssumeRole\",
+//	   \"Effect\": \"Allow\",
+//	   \"Principal\": {
+//	     \"Service\": [
+//	    \"fc.aliyuncs.com\"
+//	     ]
+//	   }
+//	    }
+//	  ],
+//	  \"Version\": \"1\"
+//	 }
 //
-// \t\t\"Statement\": [
-// \t\t  {
-// \t\t\t\"Action\": \"sts:AssumeRole\",
-// \t\t\t\"Effect\": \"Allow\",
-// \t\t\t\"Principal\": {
-// \t\t\t  \"Service\": [
-// \t\t\t\t\"fc.aliyuncs.com\"
-// \t\t\t  ]
-// \t\t\t}
-// \t\t  }
-// \t\t],
-// \t\t\"Version\": \"1\"
-// \t}
 // `),
 //
-//		Description: pulumi.String("this is a example"),
-//		Force:       pulumi.Bool(true),
-//	})
-//	if err != nil {
-//		return err
-//	}
-//	defaultPolicy, err := ram.NewPolicy(ctx, "default", &ram.PolicyArgs{
-//		PolicyName: pulumi.Sprintf("examplepolicy%v", defaultInteger.Result),
-//		PolicyDocument: pulumi.String(`\t{
+//				Description: pulumi.String("this is a example"),
+//				Force:       pulumi.Bool(true),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultPolicy, err := ram.NewPolicy(ctx, "default", &ram.PolicyArgs{
+//				PolicyName: pulumi.Sprintf("examplepolicy%v", defaultInteger.Result),
+//				PolicyDocument: pulumi.String(` {
+//	  \"Version\": \"1\",
+//	  \"Statement\": [
+//	    {
+//	   \"Action\": \"mns:*\",
+//	   \"Resource\": \"*\",
+//	   \"Effect\": \"Allow\"
+//	    }
+//	  ]
+//	   }
 //
-// \t\t\"Version\": \"1\",
-// \t\t\"Statement\": [
-// \t\t  {
-// \t\t\t\"Action\": \"mns:*\",
-// \t\t\t\"Resource\": \"*\",
-// \t\t\t\"Effect\": \"Allow\"
-// \t\t  }
-// \t\t]
-// \t  }
 // `),
 //
 //			})
@@ -203,17 +204,17 @@ import (
 type FunctionAsyncInvokeConfig struct {
 	pulumi.CustomResourceState
 
-	// The date this resource was created.
+	// (String) The date this resource was created.
 	CreatedTime pulumi.StringOutput `pulumi:"createdTime"`
 	// Configuration block with destination configuration. See `destinationConfig` below.
 	DestinationConfig FunctionAsyncInvokeConfigDestinationConfigPtrOutput `pulumi:"destinationConfig"`
 	// Name of the Function Compute Function.
 	FunctionName pulumi.StringOutput `pulumi:"functionName"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModifiedTime pulumi.StringOutput `pulumi:"lastModifiedTime"`
 	// Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
 	MaximumEventAgeInSeconds pulumi.IntPtrOutput `pulumi:"maximumEventAgeInSeconds"`
-	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
 	MaximumRetryAttempts pulumi.IntPtrOutput `pulumi:"maximumRetryAttempts"`
 	// Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
 	Qualifier pulumi.StringPtrOutput `pulumi:"qualifier"`
@@ -259,17 +260,17 @@ func GetFunctionAsyncInvokeConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering FunctionAsyncInvokeConfig resources.
 type functionAsyncInvokeConfigState struct {
-	// The date this resource was created.
+	// (String) The date this resource was created.
 	CreatedTime *string `pulumi:"createdTime"`
 	// Configuration block with destination configuration. See `destinationConfig` below.
 	DestinationConfig *FunctionAsyncInvokeConfigDestinationConfig `pulumi:"destinationConfig"`
 	// Name of the Function Compute Function.
 	FunctionName *string `pulumi:"functionName"`
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModifiedTime *string `pulumi:"lastModifiedTime"`
 	// Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
 	MaximumEventAgeInSeconds *int `pulumi:"maximumEventAgeInSeconds"`
-	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
 	MaximumRetryAttempts *int `pulumi:"maximumRetryAttempts"`
 	// Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
 	Qualifier *string `pulumi:"qualifier"`
@@ -280,17 +281,17 @@ type functionAsyncInvokeConfigState struct {
 }
 
 type FunctionAsyncInvokeConfigState struct {
-	// The date this resource was created.
+	// (String) The date this resource was created.
 	CreatedTime pulumi.StringPtrInput
 	// Configuration block with destination configuration. See `destinationConfig` below.
 	DestinationConfig FunctionAsyncInvokeConfigDestinationConfigPtrInput
 	// Name of the Function Compute Function.
 	FunctionName pulumi.StringPtrInput
-	// The date this resource was last modified.
+	// (String) The date this resource was last modified.
 	LastModifiedTime pulumi.StringPtrInput
 	// Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
 	MaximumEventAgeInSeconds pulumi.IntPtrInput
-	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
 	MaximumRetryAttempts pulumi.IntPtrInput
 	// Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
 	Qualifier pulumi.StringPtrInput
@@ -317,7 +318,7 @@ type functionAsyncInvokeConfigArgs struct {
 	FunctionName string `pulumi:"functionName"`
 	// Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
 	MaximumEventAgeInSeconds *int `pulumi:"maximumEventAgeInSeconds"`
-	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
 	MaximumRetryAttempts *int `pulumi:"maximumRetryAttempts"`
 	// Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
 	Qualifier *string `pulumi:"qualifier"`
@@ -335,7 +336,7 @@ type FunctionAsyncInvokeConfigArgs struct {
 	FunctionName pulumi.StringInput
 	// Maximum age of a request that Function Compute sends to a function for processing in seconds. Valid values between 1 and 2592000 (between 60 and 21600 before v1.167.0).
 	MaximumEventAgeInSeconds pulumi.IntPtrInput
-	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+	// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
 	MaximumRetryAttempts pulumi.IntPtrInput
 	// Function Compute Function published version, `LATEST`, or Function Compute Alias name. The default value is `LATEST`.
 	Qualifier pulumi.StringPtrInput
@@ -432,7 +433,7 @@ func (o FunctionAsyncInvokeConfigOutput) ToFunctionAsyncInvokeConfigOutputWithCo
 	return o
 }
 
-// The date this resource was created.
+// (String) The date this resource was created.
 func (o FunctionAsyncInvokeConfigOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *FunctionAsyncInvokeConfig) pulumi.StringOutput { return v.CreatedTime }).(pulumi.StringOutput)
 }
@@ -449,7 +450,7 @@ func (o FunctionAsyncInvokeConfigOutput) FunctionName() pulumi.StringOutput {
 	return o.ApplyT(func(v *FunctionAsyncInvokeConfig) pulumi.StringOutput { return v.FunctionName }).(pulumi.StringOutput)
 }
 
-// The date this resource was last modified.
+// (String) The date this resource was last modified.
 func (o FunctionAsyncInvokeConfigOutput) LastModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *FunctionAsyncInvokeConfig) pulumi.StringOutput { return v.LastModifiedTime }).(pulumi.StringOutput)
 }
@@ -459,7 +460,7 @@ func (o FunctionAsyncInvokeConfigOutput) MaximumEventAgeInSeconds() pulumi.IntPt
 	return o.ApplyT(func(v *FunctionAsyncInvokeConfig) pulumi.IntPtrOutput { return v.MaximumEventAgeInSeconds }).(pulumi.IntPtrOutput)
 }
 
-// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to 2.
+// Maximum number of times to retry when the function returns an error. Valid values between 0 and 8 (between 0 and 2 before v1.167.0). Defaults to `2`.
 func (o FunctionAsyncInvokeConfigOutput) MaximumRetryAttempts() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *FunctionAsyncInvokeConfig) pulumi.IntPtrOutput { return v.MaximumRetryAttempts }).(pulumi.IntPtrOutput)
 }

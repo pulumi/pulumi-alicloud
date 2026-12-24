@@ -19,13 +19,13 @@ public final class GetInstanceKeywordsResult {
      */
     private String id;
     /**
-     * @return A list of keywords.
+     * @return (List) A list of keywords.
      * 
      */
     private List<String> ids;
     private String key;
     /**
-     * @return An array that consists of reserved keywords.
+     * @return (List) An array that consists of reserved keywords.
      * 
      */
     private List<String> keywords;
@@ -40,7 +40,7 @@ public final class GetInstanceKeywordsResult {
         return this.id;
     }
     /**
-     * @return A list of keywords.
+     * @return (List) A list of keywords.
      * 
      */
     public List<String> ids() {
@@ -50,7 +50,7 @@ public final class GetInstanceKeywordsResult {
         return this.key;
     }
     /**
-     * @return An array that consists of reserved keywords.
+     * @return (List) An array that consists of reserved keywords.
      * 
      */
     public List<String> keywords() {

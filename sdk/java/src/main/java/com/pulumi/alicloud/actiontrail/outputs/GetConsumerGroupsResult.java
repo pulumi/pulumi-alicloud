@@ -15,9 +15,13 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetConsumerGroupsResult {
     private @Nullable String consumerIdRegex;
+    /**
+     * @return (List) A list of consumer group ids.
+     * 
+     */
     private List<String> consumerIds;
     /**
-     * @return A list of consumer group. Each element contains the following attributes:
+     * @return A list of consumer group. Each element contains the following attributes. See `groups` for the optional argument block.
      * 
      */
     private List<GetConsumerGroupsGroup> groups;
@@ -28,12 +32,12 @@ public final class GetConsumerGroupsResult {
     private String id;
     private List<String> ids;
     /**
-     * @return The instanceId of the instance.
+     * @return (String) The `instanceId` of the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return A list of consumer group names.
+     * @return (List) A list of consumer group names.
      * 
      */
     private List<String> names;
@@ -43,11 +47,15 @@ public final class GetConsumerGroupsResult {
     public Optional<String> consumerIdRegex() {
         return Optional.ofNullable(this.consumerIdRegex);
     }
+    /**
+     * @return (List) A list of consumer group ids.
+     * 
+     */
     public List<String> consumerIds() {
         return this.consumerIds;
     }
     /**
-     * @return A list of consumer group. Each element contains the following attributes:
+     * @return A list of consumer group. Each element contains the following attributes. See `groups` for the optional argument block.
      * 
      */
     public List<GetConsumerGroupsGroup> groups() {
@@ -64,14 +72,14 @@ public final class GetConsumerGroupsResult {
         return this.ids;
     }
     /**
-     * @return The instanceId of the instance.
+     * @return (String) The `instanceId` of the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return A list of consumer group names.
+     * @return (List) A list of consumer group names.
      * 
      */
     public List<String> names() {

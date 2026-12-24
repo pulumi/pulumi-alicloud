@@ -12,42 +12,42 @@ import java.util.Objects;
 @CustomType
 public final class GetEnterpriseInstancesInstance {
     /**
-     * @return The name of the data link for the database instance.
+     * @return (String) The name of the data link for the database instance.
      * 
      */
     private String dataLinkName;
     /**
-     * @return The logon password of the database instance.
+     * @return (String) The logon password of the database instance.
      * 
      */
     private String databasePassword;
     /**
-     * @return The logon username of the database instance.
+     * @return (String) The logon username of the database instance.
      * 
      */
     private String databaseUser;
     /**
-     * @return The ID of the database administrator (DBA) of the database instance.
+     * @return (String) The ID of the database administrator (DBA) of the database instance.
      * 
      */
     private String dbaId;
     /**
-     * @return The nickname of the DBA.
+     * @return (String) The nickname of the DBA.
      * 
      */
     private String dbaNickName;
     /**
-     * @return Indicates whether the online data description language (DDL) service was enabled for the database instance.
+     * @return (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
      * 
      */
     private Integer ddlOnline;
     /**
-     * @return The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+     * @return (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
      * 
      */
     private String ecsInstanceId;
     /**
-     * @return The region where the database instance resides.
+     * @return (String) The region where the database instance resides.
      * 
      */
     private String ecsRegion;
@@ -57,26 +57,34 @@ public final class GetEnterpriseInstancesInstance {
      */
     private String envType;
     /**
-     * @return The timeout period for exporting the database instance.
+     * @return (Int) The timeout period for exporting the database instance.
      * 
      */
     private Integer exportTimeout;
     /**
-     * @return The endpoint of the database instance.
+     * @return (String) The endpoint of the database instance.
      * 
      */
     private String host;
+    /**
+     * @return (String) The ID of the DMS Enterprise Instance.
+     * 
+     */
     private String id;
     /**
-     * @return The alias of the database instance.
+     * @return (String) The alias of the database instance.
      * 
      */
     private String instanceAlias;
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     private String instanceId;
+    /**
+     * @return (String) The name of the database instance.
+     * 
+     */
     private String instanceName;
     /**
      * @return The source of the database instance.
@@ -84,98 +92,98 @@ public final class GetEnterpriseInstancesInstance {
      */
     private String instanceSource;
     /**
-     * @return The ID of the database instance.
+     * @return The type of the database instance.
      * 
      */
     private String instanceType;
     /**
-     * @return The connection port of the database instance.
+     * @return (Int) The connection port of the database instance.
      * 
      */
     private Integer port;
     /**
-     * @return The timeout period for querying the database instance.
+     * @return (Int) The timeout period for querying the database instance.
      * 
      */
     private Integer queryTimeout;
     /**
-     * @return The ID of the security rule for the database instance.
+     * @return (String) The ID of the security rule for the database instance.
      * 
      */
     private String safeRuleId;
     /**
-     * @return The system ID (SID) of the database instance.
+     * @return (String) The system ID (SID) of the database instance.
      * 
      */
     private String sid;
     /**
-     * @return Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+     * @return Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
      * 
      */
     private String status;
     /**
-     * @return Indicates whether cross-database query was enabled for the database instance.
+     * @return (Int) Indicates whether cross-database query was enabled for the database instance.
      * 
      */
     private Integer useDsql;
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+     * @return (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
      * 
      */
     private String vpcId;
 
     private GetEnterpriseInstancesInstance() {}
     /**
-     * @return The name of the data link for the database instance.
+     * @return (String) The name of the data link for the database instance.
      * 
      */
     public String dataLinkName() {
         return this.dataLinkName;
     }
     /**
-     * @return The logon password of the database instance.
+     * @return (String) The logon password of the database instance.
      * 
      */
     public String databasePassword() {
         return this.databasePassword;
     }
     /**
-     * @return The logon username of the database instance.
+     * @return (String) The logon username of the database instance.
      * 
      */
     public String databaseUser() {
         return this.databaseUser;
     }
     /**
-     * @return The ID of the database administrator (DBA) of the database instance.
+     * @return (String) The ID of the database administrator (DBA) of the database instance.
      * 
      */
     public String dbaId() {
         return this.dbaId;
     }
     /**
-     * @return The nickname of the DBA.
+     * @return (String) The nickname of the DBA.
      * 
      */
     public String dbaNickName() {
         return this.dbaNickName;
     }
     /**
-     * @return Indicates whether the online data description language (DDL) service was enabled for the database instance.
+     * @return (Int) Indicates whether the online data description language (DDL) service was enabled for the database instance.
      * 
      */
     public Integer ddlOnline() {
         return this.ddlOnline;
     }
     /**
-     * @return The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
+     * @return (String) The ID of the Elastic Compute Service (ECS) instance to which the database instance belongs.
      * 
      */
     public String ecsInstanceId() {
         return this.ecsInstanceId;
     }
     /**
-     * @return The region where the database instance resides.
+     * @return (String) The region where the database instance resides.
      * 
      */
     public String ecsRegion() {
@@ -189,36 +197,44 @@ public final class GetEnterpriseInstancesInstance {
         return this.envType;
     }
     /**
-     * @return The timeout period for exporting the database instance.
+     * @return (Int) The timeout period for exporting the database instance.
      * 
      */
     public Integer exportTimeout() {
         return this.exportTimeout;
     }
     /**
-     * @return The endpoint of the database instance.
+     * @return (String) The endpoint of the database instance.
      * 
      */
     public String host() {
         return this.host;
     }
+    /**
+     * @return (String) The ID of the DMS Enterprise Instance.
+     * 
+     */
     public String id() {
         return this.id;
     }
     /**
-     * @return The alias of the database instance.
+     * @return (String) The alias of the database instance.
      * 
      */
     public String instanceAlias() {
         return this.instanceAlias;
     }
     /**
-     * @return The ID of the database instance.
+     * @return (String) The ID of the database instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
+    /**
+     * @return (String) The name of the database instance.
+     * 
+     */
     public String instanceName() {
         return this.instanceName;
     }
@@ -230,56 +246,56 @@ public final class GetEnterpriseInstancesInstance {
         return this.instanceSource;
     }
     /**
-     * @return The ID of the database instance.
+     * @return The type of the database instance.
      * 
      */
     public String instanceType() {
         return this.instanceType;
     }
     /**
-     * @return The connection port of the database instance.
+     * @return (Int) The connection port of the database instance.
      * 
      */
     public Integer port() {
         return this.port;
     }
     /**
-     * @return The timeout period for querying the database instance.
+     * @return (Int) The timeout period for querying the database instance.
      * 
      */
     public Integer queryTimeout() {
         return this.queryTimeout;
     }
     /**
-     * @return The ID of the security rule for the database instance.
+     * @return (String) The ID of the security rule for the database instance.
      * 
      */
     public String safeRuleId() {
         return this.safeRuleId;
     }
     /**
-     * @return The system ID (SID) of the database instance.
+     * @return (String) The system ID (SID) of the database instance.
      * 
      */
     public String sid() {
         return this.sid;
     }
     /**
-     * @return Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `UNKNOWN`, `DELETED`, `DISABLE`.
+     * @return Filter the results by status of the DMS Enterprise Instances. Valid values: `NORMAL`, `UNAVAILABLE`, `DELETED`, `DISABLE`.
      * 
      */
     public String status() {
         return this.status;
     }
     /**
-     * @return Indicates whether cross-database query was enabled for the database instance.
+     * @return (Int) Indicates whether cross-database query was enabled for the database instance.
      * 
      */
     public Integer useDsql() {
         return this.useDsql;
     }
     /**
-     * @return The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
+     * @return (String) The ID of the Virtual Private Cloud (VPC) to which the database instance belongs.
      * 
      */
     public String vpcId() {

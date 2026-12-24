@@ -39,7 +39,7 @@ import * as utilities from "../utilities";
  * Dcdn Kv Namespace can be imported using the id, e.g.
  *
  * ```sh
- * $ terraform import alicloud_dcdn_kv_namespace.example 
+ * $ terraform import alicloud_dcdn_kv_namespace.example
  * ```
  */
 export class KvNamespace extends pulumi.CustomResource {
@@ -90,7 +90,7 @@ export class KvNamespace extends pulumi.CustomResource {
      */
     declare public readonly namespace: pulumi.Output<string>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -140,7 +140,7 @@ export interface KvNamespaceState {
      */
     namespace?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource
+     * (String) The status of the resource
      */
     status?: pulumi.Input<string | undefined>;
 }

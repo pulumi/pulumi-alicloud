@@ -20,14 +20,14 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
     public static final NodePoolManagementArgs Empty = new NodePoolManagementArgs();
 
     /**
-     * Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see csKubernetesAddon for installation.
+     * Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resourceIds` when it is queried. Turning `autoRepair` back on makes the retained policy take effect again. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `csKubernetesAddon` for installation.
      * 
      */
     @Import(name="autoRepair")
     private @Nullable Output<Boolean> autoRepair;
 
     /**
-     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see csKubernetesAddon for installation.
+     * @return Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resourceIds` when it is queried. Turning `autoRepair` back on makes the retained policy take effect again. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `csKubernetesAddon` for installation.
      * 
      */
     public Optional<Output<Boolean>> autoRepair() {
@@ -110,14 +110,14 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+     * Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
      * 
      */
     @Import(name="enable")
     private @Nullable Output<Boolean> enable;
 
     /**
-     * @return Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+     * @return Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
      * 
      */
     public Optional<Output<Boolean>> enable() {
@@ -125,14 +125,14 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     @Import(name="maxUnavailable")
     private @Nullable Output<Integer> maxUnavailable;
 
     /**
-     * @return Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+     * @return Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
      * 
      */
     public Optional<Output<Integer>> maxUnavailable() {
@@ -140,7 +140,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge&#39; has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.
      * 
@@ -150,7 +150,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
     private @Nullable Output<Integer> surge;
 
     /**
-     * @return Number of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return Number of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge&#39; has been deprecated from provider version 1.219.0. Number of additional nodes. You have to specify one of surge, surge_percentage.
      * 
@@ -161,7 +161,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge_percentage&#39; has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.
      * 
@@ -171,7 +171,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
     private @Nullable Output<Integer> surgePercentage;
 
     /**
-     * @return Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+     * @return Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
      * 
      * @deprecated Field &#39;surge_percentage&#39; has been deprecated from provider version 1.219.0. Proportion of additional nodes. You have to specify one of surge, surge_percentage.
      * 
@@ -215,7 +215,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param autoRepair Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see csKubernetesAddon for installation.
+         * @param autoRepair Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resourceIds` when it is queried. Turning `autoRepair` back on makes the retained policy take effect again. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `csKubernetesAddon` for installation.
          * 
          * @return builder
          * 
@@ -226,7 +226,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param autoRepair Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` and `ack-node-problem-detector` addons to be installed; see csKubernetesAddon for installation.
+         * @param autoRepair Whether to enable automatic repair. Valid values: `true`: Automatic repair. `false`: not automatically repaired. Setting it to `false` suspends automatic repair without clearing the bound policy: `auto_repair_policy.auto_repair_policy_id` is retained, the policy just stops taking effect, and the policy no longer reports this node pool in `resourceIds` when it is queried. Turning `autoRepair` back on makes the retained policy take effect again. When `autoRepair` is `true`, this feature requires the `node-lifecycle-controller` add-on at version `v2.3.13-b581b592` or later and the `ack-node-problem-detector` add-on at version `1.2.41` or later; the service validates the installed versions and the error message contains the required minimum when an add-on is missing or too old. See `csKubernetesAddon` for installation.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param enable Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+         * @param enable Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -352,7 +352,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param enable Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true.
+         * @param enable Specifies whether to enable the managed node pool feature. Valid values: `true`: enables the managed node pool feature. `false`: disables the managed node pool feature. Other parameters in this section take effect only when you specify enable=true. Default Value: `true`.
          * 
          * @return builder
          * 
@@ -362,7 +362,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param maxUnavailable Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+         * @param maxUnavailable Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
          * 
          * @return builder
          * 
@@ -373,7 +373,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param maxUnavailable Maximum number of unavailable nodes. Default value: 1. Value range:&#92;[1,1000&#92;].
+         * @param maxUnavailable Maximum number of unavailable nodes. Default value: `1`. Value range:&#92;[1,1000&#92;].
          * 
          * @return builder
          * 
@@ -383,7 +383,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param surge Number of additional nodes. You have to specify one of surge, surge_percentage.
+         * @param surge Number of additional nodes. You have to specify one of surge, `surgePercentage`.
          * 
          * @return builder
          * 
@@ -397,7 +397,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param surge Number of additional nodes. You have to specify one of surge, surge_percentage.
+         * @param surge Number of additional nodes. You have to specify one of surge, `surgePercentage`.
          * 
          * @return builder
          * 
@@ -410,7 +410,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param surgePercentage Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+         * @param surgePercentage Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
          * 
          * @return builder
          * 
@@ -424,7 +424,7 @@ public final class NodePoolManagementArgs extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param surgePercentage Proportion of additional nodes. You have to specify one of surge, surge_percentage.
+         * @param surgePercentage Proportion of additional nodes. You have to specify one of surge, `surgePercentage`.
          * 
          * @return builder
          * 

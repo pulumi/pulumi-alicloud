@@ -109,14 +109,14 @@ public final class NodeGroupAttachmentArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * User-defined data
+     * The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     @Import(name="userData")
     private @Nullable Output<String> userData;
 
     /**
-     * @return User-defined data
+     * @return The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
      * 
      */
     public Optional<Output<String>> userData() {
@@ -322,7 +322,7 @@ public final class NodeGroupAttachmentArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param userData User-defined data
+         * @param userData The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class NodeGroupAttachmentArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param userData User-defined data
+         * @param userData The custom executable shell script of the attached node. It must be Base64-encoded, and the original data cannot exceed 16 KB. For example, `ZWNobyBoZWxsbyBlY3Mh` is the Base64 encoding of `echo hello ecs!`.
          * 
          * @return builder
          * 

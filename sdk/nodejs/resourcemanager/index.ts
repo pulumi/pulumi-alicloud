@@ -180,6 +180,11 @@ export type ResourceShare = import("./resourceShare").ResourceShare;
 export const ResourceShare: typeof import("./resourceShare").ResourceShare = null as any;
 utilities.lazyLoad(exports, ["ResourceShare"], () => require("./resourceShare"));
 
+export { ResourceShareAccepterArgs, ResourceShareAccepterState } from "./resourceShareAccepter";
+export type ResourceShareAccepter = import("./resourceShareAccepter").ResourceShareAccepter;
+export const ResourceShareAccepter: typeof import("./resourceShareAccepter").ResourceShareAccepter = null as any;
+utilities.lazyLoad(exports, ["ResourceShareAccepter"], () => require("./resourceShareAccepter"));
+
 export { RoleArgs, RoleState } from "./role";
 export type Role = import("./role").Role;
 export const Role: typeof import("./role").Role = null as any;
@@ -248,6 +253,8 @@ const _module = {
                 return new ResourceGroupSettings(name, <any>undefined, { urn })
             case "alicloud:resourcemanager/resourceShare:ResourceShare":
                 return new ResourceShare(name, <any>undefined, { urn })
+            case "alicloud:resourcemanager/resourceShareAccepter:ResourceShareAccepter":
+                return new ResourceShareAccepter(name, <any>undefined, { urn })
             case "alicloud:resourcemanager/role:Role":
                 return new Role(name, <any>undefined, { urn })
             case "alicloud:resourcemanager/savedQuery:SavedQuery":
@@ -282,6 +289,7 @@ pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/resourceDirec
 pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/resourceGroup", _module)
 pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/resourceGroupSettings", _module)
 pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/resourceShare", _module)
+pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/resourceShareAccepter", _module)
 pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/role", _module)
 pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/savedQuery", _module)
 pulumi.runtime.registerResourceModule("alicloud", "resourcemanager/serviceLinkedRole", _module)

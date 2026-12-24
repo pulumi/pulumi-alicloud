@@ -5,6 +5,7 @@ package com.pulumi.alicloud.cloudsso.inputs;
 
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
+import java.lang.Boolean;
 import java.lang.String;
 import java.util.Map;
 import java.util.Objects;
@@ -17,14 +18,14 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     public static final UserState Empty = new UserState();
 
     /**
-     * (Available since v1.262.1) The time when the user was created.
+     * (String, Available since v1.262.1) The time when the user was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.262.1) The time when the user was created.
+     * @return (String, Available since v1.262.1) The time when the user was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -107,6 +108,21 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
+     * Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+     * 
+     */
+    @Import(name="generateRandomPassword")
+    private @Nullable Output<Boolean> generateRandomPassword;
+
+    /**
+     * @return Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+     * 
+     */
+    public Optional<Output<Boolean>> generateRandomPassword() {
+        return Optional.ofNullable(this.generateRandomPassword);
+    }
+
+    /**
      * The last name of the user. The last name can be up to 64 characters in length.
      * 
      */
@@ -137,18 +153,33 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+     * The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
      * 
      */
     @Import(name="password")
     private @Nullable Output<String> password;
 
     /**
-     * @return The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+     * @return The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
      * 
      */
     public Optional<Output<String>> password() {
         return Optional.ofNullable(this.password);
+    }
+
+    /**
+     * Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+     * 
+     */
+    @Import(name="requirePasswordResetForNextLogin")
+    private @Nullable Output<Boolean> requirePasswordResetForNextLogin;
+
+    /**
+     * @return Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+     * 
+     */
+    public Optional<Output<Boolean>> requirePasswordResetForNextLogin() {
+        return Optional.ofNullable(this.requirePasswordResetForNextLogin);
     }
 
     /**
@@ -182,14 +213,14 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the user.
+     * (String) The ID of the user.
      * 
      */
     @Import(name="userId")
     private @Nullable Output<String> userId;
 
     /**
-     * @return The ID of the user.
+     * @return (String) The ID of the user.
      * 
      */
     public Optional<Output<String>> userId() {
@@ -220,9 +251,11 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         this.displayName = $.displayName;
         this.email = $.email;
         this.firstName = $.firstName;
+        this.generateRandomPassword = $.generateRandomPassword;
         this.lastName = $.lastName;
         this.mfaAuthenticationSettings = $.mfaAuthenticationSettings;
         this.password = $.password;
+        this.requirePasswordResetForNextLogin = $.requirePasswordResetForNextLogin;
         this.status = $.status;
         this.tags = $.tags;
         this.userId = $.userId;
@@ -248,7 +281,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.262.1) The time when the user was created.
+         * @param createTime (String, Available since v1.262.1) The time when the user was created.
          * 
          * @return builder
          * 
@@ -259,7 +292,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.262.1) The time when the user was created.
+         * @param createTime (String, Available since v1.262.1) The time when the user was created.
          * 
          * @return builder
          * 
@@ -374,6 +407,27 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
+         * @param generateRandomPassword Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder generateRandomPassword(@Nullable Output<Boolean> generateRandomPassword) {
+            $.generateRandomPassword = generateRandomPassword;
+            return this;
+        }
+
+        /**
+         * @param generateRandomPassword Specifies whether to generate a random password. Default value: `false`. When set to `true`, the system generates a random password and `password` is not required. When set to `false` or left empty, the new password must be specified by `password`. This parameter conflicts with `password`. This argument is write-only: it is applied through the `ResetUserPassword` operation and is not returned by the API. The generated password is not stored in the Terraform state or logs, so combine it with `requirePasswordResetForNextLogin = true` or reset the password separately.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder generateRandomPassword(Boolean generateRandomPassword) {
+            return generateRandomPassword(Output.of(generateRandomPassword));
+        }
+
+        /**
          * @param lastName The last name of the user. The last name can be up to 64 characters in length.
          * 
          * @return builder
@@ -416,7 +470,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+         * @param password The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
          * 
          * @return builder
          * 
@@ -427,13 +481,34 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param password The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length.
+         * @param password The new password. The password must contain the following types of characters: uppercase letters, lowercase letters, digits, and special characters. The password must be 8 to 32 characters in length. This argument can only set a new password: it is write-only and is not read back from the API, and once set it cannot be removed or cleared because the API cannot unset an existing password. Removing `password` from the configuration without setting `generateRandomPassword = true` is rejected at plan time for in-place updates (changing the ForceNew `directoryId` or `userName` replaces the user and creates a new user without the old password). To change the password, specify a new value or set `generateRandomPassword = true`.
          * 
          * @return builder
          * 
          */
         public Builder password(String password) {
             return password(Output.of(password));
+        }
+
+        /**
+         * @param requirePasswordResetForNextLogin Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder requirePasswordResetForNextLogin(@Nullable Output<Boolean> requirePasswordResetForNextLogin) {
+            $.requirePasswordResetForNextLogin = requirePasswordResetForNextLogin;
+            return this;
+        }
+
+        /**
+         * @param requirePasswordResetForNextLogin Specifies whether the user must reset the password at the next logon. Default value: `false`. When set to `true`, the user must change the password at the next logon. This argument is write-only and is not read back from the API. Changing it requires a new `password` or `generateRandomPassword = true`, because the flag is only applied together with a password reset. While the argument is set to `true`, it is also sent whenever the password is reset.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder requirePasswordResetForNextLogin(Boolean requirePasswordResetForNextLogin) {
+            return requirePasswordResetForNextLogin(Output.of(requirePasswordResetForNextLogin));
         }
 
         /**
@@ -479,7 +554,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userId The ID of the user.
+         * @param userId (String) The ID of the user.
          * 
          * @return builder
          * 
@@ -490,7 +565,7 @@ public final class UserState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userId The ID of the user.
+         * @param userId (String) The ID of the user.
          * 
          * @return builder
          * 

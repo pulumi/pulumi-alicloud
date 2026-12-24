@@ -451,7 +451,7 @@ namespace Pulumi.AliCloud.CloudMonitor
     public sealed class GetServiceMetricAlarmRulesResult
     {
         /// <summary>
-        /// The monitoring dimensions for the specified resource.
+        /// (String) The monitoring dimensions for the specified resource.
         /// </summary>
         public readonly string? Dimensions;
         public readonly bool? EnableDetails;
@@ -460,32 +460,32 @@ namespace Pulumi.AliCloud.CloudMonitor
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Metric Alarm Rule IDs.
+        /// (List) A list of Metric Alarm Rule IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// The ID of the alarm rule.
+        /// (String) The ID of the alarm rule.
         /// </summary>
         public readonly string? MetricAlarmRuleId;
         /// <summary>
-        /// The name of the metric.
+        /// (String) The name of the cloud service metric.
         /// </summary>
         public readonly string? MetricName;
         /// <summary>
-        /// The namespace of the cloud service metric data.
+        /// (String) The namespace of the cloud service metric data.
         /// </summary>
         public readonly string? Namespace;
         public readonly string? OutputFile;
         /// <summary>
-        /// Alert rule name.
+        /// (String) Alert rule name.
         /// </summary>
         public readonly string? RuleName;
         /// <summary>
-        /// A list of Metric Alarm Rule Entries. Each element contains the following attributes:
+        /// A list of Metric Alarm Rule Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleResult> Rules;
         /// <summary>
-        /// The enabled status of the alarm rule.
+        /// (Bool) The enabled status of the alarm rule.
         /// </summary>
         public readonly bool? Status;
 

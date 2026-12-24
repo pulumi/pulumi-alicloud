@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 /**
  * Provides a Alikms Key Version resource. For information about Alikms Key Version and how to use it, see [What is Resource Alikms Key Version](https://www.alibabacloud.com/help/doc-detail/133838.htm).
  * 
- * &gt; **NOTE:** Available in v1.85.0+.
+ * &gt; **NOTE:** Available since v1.85.0.
  * 
  * ## Example Usage
  * 
@@ -88,14 +88,14 @@ public class KeyVersion extends com.pulumi.resources.CustomResource {
         return this.keyId;
     }
     /**
-     * The id of the Alikms key version.
+     * (String) The id of the Alikms key version.
      * 
      */
     @Export(name="keyVersionId", refs={String.class}, tree="[0]")
     private Output<String> keyVersionId;
 
     /**
-     * @return The id of the Alikms key version.
+     * @return (String) The id of the Alikms key version.
      * 
      */
     public Output<String> keyVersionId() {

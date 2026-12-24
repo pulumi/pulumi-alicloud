@@ -71,7 +71,7 @@ type GetAggregateConfigRulesArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+	// The risk level. Supported values:
 	RiskLevel *int `pulumi:"riskLevel"`
 	// The state of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
 	Status *string `pulumi:"status"`
@@ -79,23 +79,23 @@ type GetAggregateConfigRulesArgs struct {
 
 // A collection of values returned by getAggregateConfigRules.
 type GetAggregateConfigRulesResult struct {
-	// The name of the rule.
+	// (String) The name of the rule.
 	AggregateConfigRuleName *string `pulumi:"aggregateConfigRuleName"`
-	// The ID of Aggregator.
+	// (String) The ID of Aggregator.
 	AggregatorId  string `pulumi:"aggregatorId"`
 	EnableDetails *bool  `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Aggregate Config Rule names.
+	// (List) A list of Aggregate Config Rule names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
+	// (Int) The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
 	RiskLevel *int `pulumi:"riskLevel"`
-	// A list of Config Aggregate Config Rules. Each element contains the following attributes:
+	// A list of Config Aggregate Config Rules.
 	Rules []GetAggregateConfigRulesRule `pulumi:"rules"`
-	// The status of the rule.
+	// (String) The status of the rule.
 	Status *string `pulumi:"status"`
 }
 
@@ -118,7 +118,7 @@ type GetAggregateConfigRulesOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The Risk Level. Valid values `1`: critical, `2`: warning, `3`: info.
+	// The risk level. Supported values:
 	RiskLevel pulumi.IntPtrInput `pulumi:"riskLevel"`
 	// The state of the config rule, valid values: `ACTIVE`, `DELETING`, `EVALUATING` and `INACTIVE`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
@@ -143,12 +143,12 @@ func (o GetAggregateConfigRulesResultOutput) ToGetAggregateConfigRulesResultOutp
 	return o
 }
 
-// The name of the rule.
+// (String) The name of the rule.
 func (o GetAggregateConfigRulesResultOutput) AggregateConfigRuleName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) *string { return v.AggregateConfigRuleName }).(pulumi.StringPtrOutput)
 }
 
-// The ID of Aggregator.
+// (String) The ID of Aggregator.
 func (o GetAggregateConfigRulesResultOutput) AggregatorId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) string { return v.AggregatorId }).(pulumi.StringOutput)
 }
@@ -170,7 +170,7 @@ func (o GetAggregateConfigRulesResultOutput) NameRegex() pulumi.StringPtrOutput 
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Aggregate Config Rule names.
+// (List) A list of Aggregate Config Rule names.
 func (o GetAggregateConfigRulesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -179,17 +179,17 @@ func (o GetAggregateConfigRulesResultOutput) OutputFile() pulumi.StringPtrOutput
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
+// (Int) The risk level of the resources that are not compliant with the rule. Valid values: `1`: critical, `2`: warning, `3`: info.
 func (o GetAggregateConfigRulesResultOutput) RiskLevel() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) *int { return v.RiskLevel }).(pulumi.IntPtrOutput)
 }
 
-// A list of Config Aggregate Config Rules. Each element contains the following attributes:
+// A list of Config Aggregate Config Rules.
 func (o GetAggregateConfigRulesResultOutput) Rules() GetAggregateConfigRulesRuleArrayOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) []GetAggregateConfigRulesRule { return v.Rules }).(GetAggregateConfigRulesRuleArrayOutput)
 }
 
-// The status of the rule.
+// (String) The status of the rule.
 func (o GetAggregateConfigRulesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAggregateConfigRulesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

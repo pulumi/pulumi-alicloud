@@ -89,14 +89,14 @@ public final class EipInstanceAttachmentState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The status of the EIP.
+     * (String) The status of the EIP.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the EIP.
+     * @return (String) The status of the EIP.
      * 
      */
     public Optional<Output<String>> status() {
@@ -228,7 +228,7 @@ public final class EipInstanceAttachmentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the EIP.
+         * @param status (String) The status of the EIP.
          * 
          * @return builder
          * 
@@ -239,7 +239,7 @@ public final class EipInstanceAttachmentState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param status The status of the EIP.
+         * @param status (String) The status of the EIP.
          * 
          * @return builder
          * 

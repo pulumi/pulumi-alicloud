@@ -28,6 +28,9 @@ __all__ = [
     'MultiAccountDeliveryChannelResourceSnapshotDelivery',
     'MultiAccountDeliveryChannelResourceSnapshotDeliverySlsProperties',
     'ResourceGroupRegionStatus',
+    'ResourceShareAccepterInvitationFailedDetail',
+    'ResourceShareAccepterSharedResource',
+    'ResourceShareAccepterTimeouts',
     'ResourceShareResource',
     'ResourceShareResourceProperty',
     'GetAccountDeletionCheckTaskAbandonAbleCheckResult',
@@ -178,6 +181,7 @@ class DeliveryChannelResourceChangeDelivery(dict):
         :param _builtins.str target_type: The type of the delivery destination.
                
                Valid values:
+               
                - SLS
         """
         if enabled is not None:
@@ -224,6 +228,7 @@ class DeliveryChannelResourceChangeDelivery(dict):
         The type of the delivery destination.
 
         Valid values:
+
         - SLS
         """
         return pulumi.get(self, "target_type")
@@ -306,6 +311,7 @@ class DeliveryChannelResourceSnapshotDelivery(dict):
         :param _builtins.str target_type: The type of the delivery destination.
                
                Valid values:
+               
                - `OSS` for standard delivery
                - `OSS` or `SLS` for custom delivery
         """
@@ -373,6 +379,7 @@ class DeliveryChannelResourceSnapshotDelivery(dict):
         The type of the delivery destination.
 
         Valid values:
+
         - `OSS` for standard delivery
         - `OSS` or `SLS` for custom delivery
         """
@@ -501,6 +508,7 @@ class MultiAccountDeliveryChannelResourceChangeDelivery(dict):
         :param _builtins.str target_type: The type of the delivery destination.
                
                Valid values:
+               
                - SLS
         """
         if enabled is not None:
@@ -547,6 +555,7 @@ class MultiAccountDeliveryChannelResourceChangeDelivery(dict):
         The type of the delivery destination.
 
         Valid values:
+
         - SLS
         """
         return pulumi.get(self, "target_type")
@@ -629,6 +638,7 @@ class MultiAccountDeliveryChannelResourceSnapshotDelivery(dict):
         :param _builtins.str target_type: The type of the delivery destination.
                
                Valid values:
+               
                - `OSS` for standard delivery
                - `OSS` or `SLS` for custom delivery
         """
@@ -696,6 +706,7 @@ class MultiAccountDeliveryChannelResourceSnapshotDelivery(dict):
         The type of the delivery destination.
 
         Valid values:
+
         - `OSS` for standard delivery
         - `OSS` or `SLS` for custom delivery
         """
@@ -755,8 +766,8 @@ class ResourceGroupRegionStatus(dict):
                  region_id: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str region_id: The status of the region.
-        :param _builtins.str status: The status of the resource group.
+        :param _builtins.str region_id: (String) The ID of the region.
+        :param _builtins.str status: (String) The status of the resource group.
         """
         if region_id is not None:
             pulumi.set(__self__, "region_id", region_id)
@@ -767,7 +778,7 @@ class ResourceGroupRegionStatus(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
         """
-        The status of the region.
+        (String) The ID of the region.
         """
         return pulumi.get(self, "region_id")
 
@@ -775,9 +786,264 @@ class ResourceGroupRegionStatus(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the resource group.
+        (String) The status of the resource group.
         """
         return pulumi.get(self, "status")
+
+
+@pulumi.output_type
+class ResourceShareAccepterInvitationFailedDetail(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "associateType":
+            suggest = "associate_type"
+        elif key == "failureDescription":
+            suggest = "failure_description"
+        elif key == "failureReason":
+            suggest = "failure_reason"
+        elif key == "operationType":
+            suggest = "operation_type"
+        elif key == "resourceArn":
+            suggest = "resource_arn"
+        elif key == "resourceId":
+            suggest = "resource_id"
+        elif key == "resourceType":
+            suggest = "resource_type"
+        elif key == "statusMessage":
+            suggest = "status_message"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResourceShareAccepterInvitationFailedDetail. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResourceShareAccepterInvitationFailedDetail.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResourceShareAccepterInvitationFailedDetail.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 associate_type: _builtins.str,
+                 failure_description: _builtins.str,
+                 failure_reason: _builtins.str,
+                 operation_type: _builtins.str,
+                 resource_arn: _builtins.str,
+                 resource_id: _builtins.str,
+                 resource_type: _builtins.str,
+                 status: _builtins.str,
+                 status_message: _builtins.str):
+        """
+        :param _builtins.str associate_type: (String) The associate type of the failure detail, e.g. `ResourceShare`.
+        :param _builtins.str failure_description: (String) The human-readable description of the failure.
+        :param _builtins.str failure_reason: (String) The machine-readable reason of the failure.
+        :param _builtins.str operation_type: (String) The operation of the failure detail, e.g. `Associate`.
+        :param _builtins.str resource_arn: (String) The ARN of the resource that failed to be associated.
+        :param _builtins.str resource_id: (String) The ID of the resource that failed to be associated.
+        :param _builtins.str resource_type: (String) The type of the resource that failed to be associated.
+        :param _builtins.str status: (String) The status of the failure detail.
+        :param _builtins.str status_message: (String) The status message of the failure detail.
+        """
+        pulumi.set(__self__, "associate_type", associate_type)
+        pulumi.set(__self__, "failure_description", failure_description)
+        pulumi.set(__self__, "failure_reason", failure_reason)
+        pulumi.set(__self__, "operation_type", operation_type)
+        pulumi.set(__self__, "resource_arn", resource_arn)
+        pulumi.set(__self__, "resource_id", resource_id)
+        pulumi.set(__self__, "resource_type", resource_type)
+        pulumi.set(__self__, "status", status)
+        pulumi.set(__self__, "status_message", status_message)
+
+    @_builtins.property
+    @pulumi.getter(name="associateType")
+    def associate_type(self) -> _builtins.str:
+        """
+        (String) The associate type of the failure detail, e.g. `ResourceShare`.
+        """
+        return pulumi.get(self, "associate_type")
+
+    @_builtins.property
+    @pulumi.getter(name="failureDescription")
+    def failure_description(self) -> _builtins.str:
+        """
+        (String) The human-readable description of the failure.
+        """
+        return pulumi.get(self, "failure_description")
+
+    @_builtins.property
+    @pulumi.getter(name="failureReason")
+    def failure_reason(self) -> _builtins.str:
+        """
+        (String) The machine-readable reason of the failure.
+        """
+        return pulumi.get(self, "failure_reason")
+
+    @_builtins.property
+    @pulumi.getter(name="operationType")
+    def operation_type(self) -> _builtins.str:
+        """
+        (String) The operation of the failure detail, e.g. `Associate`.
+        """
+        return pulumi.get(self, "operation_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceArn")
+    def resource_arn(self) -> _builtins.str:
+        """
+        (String) The ARN of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> _builtins.str:
+        """
+        (String) The ID of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        (String) The type of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_type")
+
+    @_builtins.property
+    @pulumi.getter
+    def status(self) -> _builtins.str:
+        """
+        (String) The status of the failure detail.
+        """
+        return pulumi.get(self, "status")
+
+    @_builtins.property
+    @pulumi.getter(name="statusMessage")
+    def status_message(self) -> _builtins.str:
+        """
+        (String) The status message of the failure detail.
+        """
+        return pulumi.get(self, "status_message")
+
+
+@pulumi.output_type
+class ResourceShareAccepterSharedResource(dict):
+    @staticmethod
+    def __key_warning(key: str):
+        suggest = None
+        if key == "resourceArn":
+            suggest = "resource_arn"
+        elif key == "resourceId":
+            suggest = "resource_id"
+        elif key == "resourceStatus":
+            suggest = "resource_status"
+        elif key == "resourceStatusMessage":
+            suggest = "resource_status_message"
+        elif key == "resourceType":
+            suggest = "resource_type"
+
+        if suggest:
+            pulumi.log.warn(f"Key '{key}' not found in ResourceShareAccepterSharedResource. Access the value via the '{suggest}' property getter instead.")
+
+    def __getitem__(self, key: str) -> Any:
+        ResourceShareAccepterSharedResource.__key_warning(key)
+        return super().__getitem__(key)
+
+    def get(self, key: str, default = None) -> Any:
+        ResourceShareAccepterSharedResource.__key_warning(key)
+        return super().get(key, default)
+
+    def __init__(__self__, *,
+                 resource_arn: _builtins.str,
+                 resource_id: _builtins.str,
+                 resource_status: _builtins.str,
+                 resource_status_message: _builtins.str,
+                 resource_type: _builtins.str):
+        """
+        :param _builtins.str resource_arn: (String) The ARN of the resource that failed to be associated.
+        :param _builtins.str resource_id: (String) The ID of the resource that failed to be associated.
+        :param _builtins.str resource_status: (String) The association status of the shared resource, e.g. `Associated`.
+        :param _builtins.str resource_status_message: (String) The message attached to the association status of the shared resource.
+        :param _builtins.str resource_type: (String) The type of the resource that failed to be associated.
+        """
+        pulumi.set(__self__, "resource_arn", resource_arn)
+        pulumi.set(__self__, "resource_id", resource_id)
+        pulumi.set(__self__, "resource_status", resource_status)
+        pulumi.set(__self__, "resource_status_message", resource_status_message)
+        pulumi.set(__self__, "resource_type", resource_type)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceArn")
+    def resource_arn(self) -> _builtins.str:
+        """
+        (String) The ARN of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_arn")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceId")
+    def resource_id(self) -> _builtins.str:
+        """
+        (String) The ID of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_id")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceStatus")
+    def resource_status(self) -> _builtins.str:
+        """
+        (String) The association status of the shared resource, e.g. `Associated`.
+        """
+        return pulumi.get(self, "resource_status")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceStatusMessage")
+    def resource_status_message(self) -> _builtins.str:
+        """
+        (String) The message attached to the association status of the shared resource.
+        """
+        return pulumi.get(self, "resource_status_message")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceType")
+    def resource_type(self) -> _builtins.str:
+        """
+        (String) The type of the resource that failed to be associated.
+        """
+        return pulumi.get(self, "resource_type")
+
+
+@pulumi.output_type
+class ResourceShareAccepterTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
 
 
 @pulumi.output_type
@@ -809,14 +1075,14 @@ class ResourceShareResource(dict):
                
                The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
                
-               > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+               > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         :param _builtins.str resource_type: Shared resource type.
                
                The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
                
                For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
                
-               > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+               > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         """
         if resource_id is not None:
             pulumi.set(__self__, "resource_id", resource_id)
@@ -831,7 +1097,7 @@ class ResourceShareResource(dict):
 
         The value range of N: 1 to 5, that is, a maximum of 5 shared resources are added at a time.
 
-        > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+        > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         """
         return pulumi.get(self, "resource_id")
 
@@ -845,7 +1111,7 @@ class ResourceShareResource(dict):
 
         For the types of resources that support sharing, see [Cloud services that support sharing](https://www.alibabacloud.com/help/en/resource-management/resource-sharing/product-overview/services-that-work-with-resource-sharing).
 
-        > **NOTE:**  'Resources.N.ResourceId' and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
+        > **NOTE:**  `Resources.N.ResourceId` and'resources. N.ResourceType' appear in pairs and need to be set at the same time.
         """
         return pulumi.get(self, "resource_type")
 
@@ -905,9 +1171,9 @@ class GetAccountDeletionCheckTaskAbandonAbleCheckResult(dict):
                  check_name: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str check_id: The ID of the check item.
-        :param _builtins.str check_name: The name of the cloud service to which the check item belongs.
-        :param _builtins.str description: The description of the check item.
+        :param _builtins.str check_id: (String) The ID of the check item.
+        :param _builtins.str check_name: (String) The name of the cloud service to which the check item belongs.
+        :param _builtins.str description: (String) The description of the check item.
         """
         pulumi.set(__self__, "check_id", check_id)
         pulumi.set(__self__, "check_name", check_name)
@@ -917,7 +1183,7 @@ class GetAccountDeletionCheckTaskAbandonAbleCheckResult(dict):
     @pulumi.getter(name="checkId")
     def check_id(self) -> _builtins.str:
         """
-        The ID of the check item.
+        (String) The ID of the check item.
         """
         return pulumi.get(self, "check_id")
 
@@ -925,7 +1191,7 @@ class GetAccountDeletionCheckTaskAbandonAbleCheckResult(dict):
     @pulumi.getter(name="checkName")
     def check_name(self) -> _builtins.str:
         """
-        The name of the cloud service to which the check item belongs.
+        (String) The name of the cloud service to which the check item belongs.
         """
         return pulumi.get(self, "check_name")
 
@@ -933,7 +1199,7 @@ class GetAccountDeletionCheckTaskAbandonAbleCheckResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the check item.
+        (String) The description of the check item.
         """
         return pulumi.get(self, "description")
 
@@ -945,9 +1211,9 @@ class GetAccountDeletionCheckTaskNotAllowReasonResult(dict):
                  check_name: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str check_id: The ID of the check item.
-        :param _builtins.str check_name: The name of the cloud service to which the check item belongs.
-        :param _builtins.str description: The description of the check item.
+        :param _builtins.str check_id: (String) The ID of the check item.
+        :param _builtins.str check_name: (String) The name of the cloud service to which the check item belongs.
+        :param _builtins.str description: (String) The description of the check item.
         """
         pulumi.set(__self__, "check_id", check_id)
         pulumi.set(__self__, "check_name", check_name)
@@ -957,7 +1223,7 @@ class GetAccountDeletionCheckTaskNotAllowReasonResult(dict):
     @pulumi.getter(name="checkId")
     def check_id(self) -> _builtins.str:
         """
-        The ID of the check item.
+        (String) The ID of the check item.
         """
         return pulumi.get(self, "check_id")
 
@@ -965,7 +1231,7 @@ class GetAccountDeletionCheckTaskNotAllowReasonResult(dict):
     @pulumi.getter(name="checkName")
     def check_name(self) -> _builtins.str:
         """
-        The name of the cloud service to which the check item belongs.
+        (String) The name of the cloud service to which the check item belongs.
         """
         return pulumi.get(self, "check_name")
 
@@ -973,7 +1239,7 @@ class GetAccountDeletionCheckTaskNotAllowReasonResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the check item.
+        (String) The description of the check item.
         """
         return pulumi.get(self, "description")
 
@@ -996,20 +1262,20 @@ class GetAccountsAccountResult(dict):
                  tags: Mapping[str, _builtins.str],
                  type: _builtins.str):
         """
-        :param _builtins.str account_id: The Alibaba Cloud account ID of the member.
-        :param _builtins.str account_name: (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `account_name` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str deletion_status: (Available since v1.264.0) The deletion status of the member.
-        :param _builtins.str display_name: The display name of the member.
-        :param _builtins.str folder_id: The ID of the folder.
-        :param _builtins.str id: The ID of the Account.
-        :param _builtins.str join_method: The way in which the member joins the resource directory.
-        :param _builtins.str join_time: The time when the member joined the resource directory.
-        :param _builtins.str modify_time: The time when the member was modified.
-        :param _builtins.str payer_account_id: (Available since v1.124.3) The ID of the settlement account. **Note:** `payer_account_id` takes effect only if `enable_details` is set to `true`.
-        :param _builtins.str resource_directory_id: The ID of the resource directory.
+        :param _builtins.str account_id: (String) The Alibaba Cloud account ID of the member.
+        :param _builtins.str account_name: (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
+        :param _builtins.str deletion_status: (String, Available since v1.264.0) The deletion status of the member.
+        :param _builtins.str display_name: (String) The display name of the member.
+        :param _builtins.str folder_id: (String) The ID of the folder.
+        :param _builtins.str id: (String) The ID of the Account.
+        :param _builtins.str join_method: (String) The way in which the member joins the resource directory.
+        :param _builtins.str join_time: (String) The time when the member joined the resource directory.
+        :param _builtins.str modify_time: (String) The time when the member was modified.
+        :param _builtins.str payer_account_id: (String, Available since v1.124.3) The ID of the settlement account.
+        :param _builtins.str resource_directory_id: (String) The ID of the resource directory.
         :param _builtins.str status: The status of account. Valid values: `CreateCancelled`, `CreateExpired`, `CreateFailed`, `CreateSuccess`, `CreateVerifying`, `InviteSuccess`, `PromoteCancelled`, `PromoteExpired`, `PromoteFailed`, `PromoteSuccess`, `PromoteVerifying`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param _builtins.str type: The type of the member.
+        :param _builtins.str type: (String) The type of the member.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "account_name", account_name)
@@ -1030,7 +1296,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The Alibaba Cloud account ID of the member.
+        (String) The Alibaba Cloud account ID of the member.
         """
         return pulumi.get(self, "account_id")
 
@@ -1038,7 +1304,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `account_name` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
         """
         return pulumi.get(self, "account_name")
 
@@ -1046,7 +1312,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="deletionStatus")
     def deletion_status(self) -> _builtins.str:
         """
-        (Available since v1.264.0) The deletion status of the member.
+        (String, Available since v1.264.0) The deletion status of the member.
         """
         return pulumi.get(self, "deletion_status")
 
@@ -1054,7 +1320,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        The display name of the member.
+        (String) The display name of the member.
         """
         return pulumi.get(self, "display_name")
 
@@ -1062,7 +1328,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="folderId")
     def folder_id(self) -> _builtins.str:
         """
-        The ID of the folder.
+        (String) The ID of the folder.
         """
         return pulumi.get(self, "folder_id")
 
@@ -1070,7 +1336,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Account.
+        (String) The ID of the Account.
         """
         return pulumi.get(self, "id")
 
@@ -1078,7 +1344,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="joinMethod")
     def join_method(self) -> _builtins.str:
         """
-        The way in which the member joins the resource directory.
+        (String) The way in which the member joins the resource directory.
         """
         return pulumi.get(self, "join_method")
 
@@ -1086,7 +1352,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="joinTime")
     def join_time(self) -> _builtins.str:
         """
-        The time when the member joined the resource directory.
+        (String) The time when the member joined the resource directory.
         """
         return pulumi.get(self, "join_time")
 
@@ -1094,7 +1360,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the member was modified.
+        (String) The time when the member was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -1102,7 +1368,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="payerAccountId")
     def payer_account_id(self) -> _builtins.str:
         """
-        (Available since v1.124.3) The ID of the settlement account. **Note:** `payer_account_id` takes effect only if `enable_details` is set to `true`.
+        (String, Available since v1.124.3) The ID of the settlement account.
         """
         return pulumi.get(self, "payer_account_id")
 
@@ -1110,7 +1376,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> _builtins.str:
         """
-        The ID of the resource directory.
+        (String) The ID of the resource directory.
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -1134,7 +1400,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the member.
+        (String) The type of the member.
         """
         return pulumi.get(self, "type")
 
@@ -1151,14 +1417,14 @@ class GetControlPoliciesPolicyResult(dict):
                  policy_id: _builtins.str,
                  policy_type: _builtins.str):
         """
-        :param _builtins.int attachment_count: The count of policy attachment.
-        :param _builtins.str control_policy_name: The name of policy.
-        :param _builtins.str description: The description of policy.
-        :param _builtins.str effect_scope: The effect scope.
-        :param _builtins.str id: The ID of the Control Policy.
-        :param _builtins.str policy_document: The policy document.
-        :param _builtins.str policy_id: The ID of policy.
-        :param _builtins.str policy_type: The type of policy.
+        :param _builtins.int attachment_count: (Int) The count of policy attachment.
+        :param _builtins.str control_policy_name: (String) The name of policy.
+        :param _builtins.str description: (String) The description of policy.
+        :param _builtins.str effect_scope: (String) The effect scope.
+        :param _builtins.str id: (String) The ID of the Control Policy.
+        :param _builtins.str policy_document: (String) The policy document.
+        :param _builtins.str policy_id: (String) The ID of policy.
+        :param _builtins.str policy_type: The policy type of control policy. Valid values `System` and `Custom`.
         """
         pulumi.set(__self__, "attachment_count", attachment_count)
         pulumi.set(__self__, "control_policy_name", control_policy_name)
@@ -1173,7 +1439,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter(name="attachmentCount")
     def attachment_count(self) -> _builtins.int:
         """
-        The count of policy attachment.
+        (Int) The count of policy attachment.
         """
         return pulumi.get(self, "attachment_count")
 
@@ -1181,7 +1447,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter(name="controlPolicyName")
     def control_policy_name(self) -> _builtins.str:
         """
-        The name of policy.
+        (String) The name of policy.
         """
         return pulumi.get(self, "control_policy_name")
 
@@ -1189,7 +1455,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of policy.
+        (String) The description of policy.
         """
         return pulumi.get(self, "description")
 
@@ -1197,7 +1463,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter(name="effectScope")
     def effect_scope(self) -> _builtins.str:
         """
-        The effect scope.
+        (String) The effect scope.
         """
         return pulumi.get(self, "effect_scope")
 
@@ -1205,7 +1471,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Control Policy.
+        (String) The ID of the Control Policy.
         """
         return pulumi.get(self, "id")
 
@@ -1213,7 +1479,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> _builtins.str:
         """
-        The policy document.
+        (String) The policy document.
         """
         return pulumi.get(self, "policy_document")
 
@@ -1221,7 +1487,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> _builtins.str:
         """
-        The ID of policy.
+        (String) The ID of policy.
         """
         return pulumi.get(self, "policy_id")
 
@@ -1229,7 +1495,7 @@ class GetControlPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> _builtins.str:
         """
-        The type of policy.
+        The policy type of control policy. Valid values `System` and `Custom`.
         """
         return pulumi.get(self, "policy_type")
 
@@ -1244,12 +1510,12 @@ class GetControlPolicyAttachmentsAttachmentResult(dict):
                  policy_name: _builtins.str,
                  policy_type: _builtins.str):
         """
-        :param _builtins.str attach_date: The attach date.
-        :param _builtins.str description: The description of policy.
-        :param _builtins.str id: The ID of the Control Policy Attachment.
-        :param _builtins.str policy_id: The ID of policy.
-        :param _builtins.str policy_name: The name of policy.
-        :param _builtins.str policy_type: The type of policy.
+        :param _builtins.str attach_date: (String) The attach date.
+        :param _builtins.str description: (String) The description of policy.
+        :param _builtins.str id: (String) The ID of the Control Policy Attachment.
+        :param _builtins.str policy_id: (String) The ID of policy.
+        :param _builtins.str policy_name: (String) The name of policy.
+        :param _builtins.str policy_type: The policy type of control policy. Valid values: `Custom` and `System`.
         """
         pulumi.set(__self__, "attach_date", attach_date)
         pulumi.set(__self__, "description", description)
@@ -1262,7 +1528,7 @@ class GetControlPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="attachDate")
     def attach_date(self) -> _builtins.str:
         """
-        The attach date.
+        (String) The attach date.
         """
         return pulumi.get(self, "attach_date")
 
@@ -1270,7 +1536,7 @@ class GetControlPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of policy.
+        (String) The description of policy.
         """
         return pulumi.get(self, "description")
 
@@ -1278,7 +1544,7 @@ class GetControlPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Control Policy Attachment.
+        (String) The ID of the Control Policy Attachment.
         """
         return pulumi.get(self, "id")
 
@@ -1286,7 +1552,7 @@ class GetControlPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="policyId")
     def policy_id(self) -> _builtins.str:
         """
-        The ID of policy.
+        (String) The ID of policy.
         """
         return pulumi.get(self, "policy_id")
 
@@ -1294,7 +1560,7 @@ class GetControlPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        The name of policy.
+        (String) The name of policy.
         """
         return pulumi.get(self, "policy_name")
 
@@ -1302,7 +1568,7 @@ class GetControlPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> _builtins.str:
         """
-        The type of policy.
+        The policy type of control policy. Valid values: `Custom` and `System`.
         """
         return pulumi.get(self, "policy_type")
 
@@ -1315,10 +1581,10 @@ class GetDelegatedAdministratorsAdministratorResult(dict):
                  id: _builtins.str,
                  service_principal: _builtins.str):
         """
-        :param _builtins.str account_id: The ID of the member account.
-        :param _builtins.str delegation_enabled_time: The time when the member was specified as a delegated administrator account.
-        :param _builtins.str id: The ID of the Delegated Administrator.
-        :param _builtins.str service_principal: The identity of the trusted service.
+        :param _builtins.str account_id: (String) The ID of the member account.
+        :param _builtins.str delegation_enabled_time: (String) The time when the member was specified as a delegated administrator account.
+        :param _builtins.str id: (String) The ID of the Delegated Administrator.
+        :param _builtins.str service_principal: The identification of the trusted service.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "delegation_enabled_time", delegation_enabled_time)
@@ -1329,7 +1595,7 @@ class GetDelegatedAdministratorsAdministratorResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The ID of the member account.
+        (String) The ID of the member account.
         """
         return pulumi.get(self, "account_id")
 
@@ -1337,7 +1603,7 @@ class GetDelegatedAdministratorsAdministratorResult(dict):
     @pulumi.getter(name="delegationEnabledTime")
     def delegation_enabled_time(self) -> _builtins.str:
         """
-        The time when the member was specified as a delegated administrator account.
+        (String) The time when the member was specified as a delegated administrator account.
         """
         return pulumi.get(self, "delegation_enabled_time")
 
@@ -1345,7 +1611,7 @@ class GetDelegatedAdministratorsAdministratorResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Delegated Administrator.
+        (String) The ID of the Delegated Administrator.
         """
         return pulumi.get(self, "id")
 
@@ -1353,7 +1619,7 @@ class GetDelegatedAdministratorsAdministratorResult(dict):
     @pulumi.getter(name="servicePrincipal")
     def service_principal(self) -> _builtins.str:
         """
-        The identity of the trusted service.
+        The identification of the trusted service.
         """
         return pulumi.get(self, "service_principal")
 
@@ -1366,10 +1632,12 @@ class GetFoldersFolderResult(dict):
                  id: _builtins.str,
                  parent_folder_id: _builtins.str):
         """
-        :param _builtins.str folder_id: The ID of the Folder.
-        :param _builtins.str folder_name: The Name of the Folder.
-        :param _builtins.str id: The ID of the Resource Manager Folder.
-        :param _builtins.str parent_folder_id: The ID of the parent folder. **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
+        :param _builtins.str folder_id: (String) The ID of the Folder.
+        :param _builtins.str folder_name: (String) The Name of the Folder.
+        :param _builtins.str id: (String) The ID of the Resource Manager Folder.
+        :param _builtins.str parent_folder_id: The ID of the parent folder.
+               
+               > **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
         """
         pulumi.set(__self__, "folder_id", folder_id)
         pulumi.set(__self__, "folder_name", folder_name)
@@ -1380,7 +1648,7 @@ class GetFoldersFolderResult(dict):
     @pulumi.getter(name="folderId")
     def folder_id(self) -> _builtins.str:
         """
-        The ID of the Folder.
+        (String) The ID of the Folder.
         """
         return pulumi.get(self, "folder_id")
 
@@ -1388,7 +1656,7 @@ class GetFoldersFolderResult(dict):
     @pulumi.getter(name="folderName")
     def folder_name(self) -> _builtins.str:
         """
-        The Name of the Folder.
+        (String) The Name of the Folder.
         """
         return pulumi.get(self, "folder_name")
 
@@ -1396,7 +1664,7 @@ class GetFoldersFolderResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Resource Manager Folder.
+        (String) The ID of the Resource Manager Folder.
         """
         return pulumi.get(self, "id")
 
@@ -1404,7 +1672,9 @@ class GetFoldersFolderResult(dict):
     @pulumi.getter(name="parentFolderId")
     def parent_folder_id(self) -> _builtins.str:
         """
-        The ID of the parent folder. **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
+        The ID of the parent folder.
+
+        > **NOTE:** If `parent_folder_id` is not set, the information of the first-level subfolders of the Root folder is queried.
         """
         return pulumi.get(self, "parent_folder_id")
 
@@ -1426,19 +1696,19 @@ class GetHandshakesHandshakeResult(dict):
                  target_entity: _builtins.str,
                  target_type: _builtins.str):
         """
-        :param _builtins.str expire_time: The time when the invitation expires.
-        :param _builtins.str handshake_id: The ID of the invitation.
-        :param _builtins.str id: The ID of the resource.
-        :param _builtins.str invited_account_real_name: (Available in v1.114.0+) The real name of the invited account.
-        :param _builtins.str master_account_id: The ID of the master account of the resource directory.
-        :param _builtins.str master_account_name: The name of the master account of the resource directory.
-        :param _builtins.str master_account_real_name: (Available in v1.114.0+) The real name of the master account of the resource directory.
-        :param _builtins.str modify_time: The time when the invitation was modified.
-        :param _builtins.str note: The invitation note.
-        :param _builtins.str resource_directory_id: The ID of the resource directory.
+        :param _builtins.str expire_time: (String) The time when the invitation expires.
+        :param _builtins.str handshake_id: (String) The ID of the invitation.
+        :param _builtins.str id: (String) The ID of the resource.
+        :param _builtins.str invited_account_real_name: (String, Available in v1.114.0+) The real name of the invited account.
+        :param _builtins.str master_account_id: (String) The ID of the master account of the resource directory.
+        :param _builtins.str master_account_name: (String) The name of the master account of the resource directory.
+        :param _builtins.str master_account_real_name: (String, Available in v1.114.0+) The real name of the master account of the resource directory.
+        :param _builtins.str modify_time: (String) The time when the invitation was modified.
+        :param _builtins.str note: (String) The invitation note.
+        :param _builtins.str resource_directory_id: (String) The ID of the resource directory.
         :param _builtins.str status: The status of handshake, valid values: `Accepted`, `Cancelled`, `Declined`, `Deleted`, `Expired` and `Pending`.
-        :param _builtins.str target_entity: The ID or logon email address of the invited account.
-        :param _builtins.str target_type: The type of the invited account.
+        :param _builtins.str target_entity: (String) The ID or logon email address of the invited account.
+        :param _builtins.str target_type: (String) The type of the invited account.
         """
         pulumi.set(__self__, "expire_time", expire_time)
         pulumi.set(__self__, "handshake_id", handshake_id)
@@ -1458,7 +1728,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="expireTime")
     def expire_time(self) -> _builtins.str:
         """
-        The time when the invitation expires.
+        (String) The time when the invitation expires.
         """
         return pulumi.get(self, "expire_time")
 
@@ -1466,7 +1736,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="handshakeId")
     def handshake_id(self) -> _builtins.str:
         """
-        The ID of the invitation.
+        (String) The ID of the invitation.
         """
         return pulumi.get(self, "handshake_id")
 
@@ -1474,7 +1744,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "id")
 
@@ -1482,7 +1752,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="invitedAccountRealName")
     def invited_account_real_name(self) -> _builtins.str:
         """
-        (Available in v1.114.0+) The real name of the invited account.
+        (String, Available in v1.114.0+) The real name of the invited account.
         """
         return pulumi.get(self, "invited_account_real_name")
 
@@ -1490,7 +1760,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> _builtins.str:
         """
-        The ID of the master account of the resource directory.
+        (String) The ID of the master account of the resource directory.
         """
         return pulumi.get(self, "master_account_id")
 
@@ -1498,7 +1768,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> _builtins.str:
         """
-        The name of the master account of the resource directory.
+        (String) The name of the master account of the resource directory.
         """
         return pulumi.get(self, "master_account_name")
 
@@ -1506,7 +1776,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="masterAccountRealName")
     def master_account_real_name(self) -> _builtins.str:
         """
-        (Available in v1.114.0+) The real name of the master account of the resource directory.
+        (String, Available in v1.114.0+) The real name of the master account of the resource directory.
         """
         return pulumi.get(self, "master_account_real_name")
 
@@ -1514,7 +1784,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="modifyTime")
     def modify_time(self) -> _builtins.str:
         """
-        The time when the invitation was modified.
+        (String) The time when the invitation was modified.
         """
         return pulumi.get(self, "modify_time")
 
@@ -1522,7 +1792,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter
     def note(self) -> _builtins.str:
         """
-        The invitation note.
+        (String) The invitation note.
         """
         return pulumi.get(self, "note")
 
@@ -1530,7 +1800,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> _builtins.str:
         """
-        The ID of the resource directory.
+        (String) The ID of the resource directory.
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -1546,7 +1816,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="targetEntity")
     def target_entity(self) -> _builtins.str:
         """
-        The ID or logon email address of the invited account.
+        (String) The ID or logon email address of the invited account.
         """
         return pulumi.get(self, "target_entity")
 
@@ -1554,7 +1824,7 @@ class GetHandshakesHandshakeResult(dict):
     @pulumi.getter(name="targetType")
     def target_type(self) -> _builtins.str:
         """
-        The type of the invited account.
+        (String) The type of the invited account.
         """
         return pulumi.get(self, "target_type")
 
@@ -1570,13 +1840,13 @@ class GetPoliciesPolicyResult(dict):
                  policy_type: _builtins.str,
                  update_date: _builtins.str):
         """
-        :param _builtins.int attachment_count: The number of times the policy is referenced.
-        :param _builtins.str default_version: The default version of the policy.
-        :param _builtins.str description: The description of the policy.
-        :param _builtins.str id: The ID of the policy.
-        :param _builtins.str policy_name: The name of the policy.
+        :param _builtins.int attachment_count: (Int) The number of times the policy is referenced.
+        :param _builtins.str default_version: (String) The default version of the policy.
+        :param _builtins.str description: (String) The description of the policy.
+        :param _builtins.str id: (String) The ID of the policy.
+        :param _builtins.str policy_name: (String) The name of the policy.
         :param _builtins.str policy_type: The type of the policy. If you do not specify this parameter, the system lists all types of policies. Valid values: `Custom` and `System`.
-        :param _builtins.str update_date: The time when the policy was updated.
+        :param _builtins.str update_date: (String) The time when the policy was updated.
         """
         pulumi.set(__self__, "attachment_count", attachment_count)
         pulumi.set(__self__, "default_version", default_version)
@@ -1590,7 +1860,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="attachmentCount")
     def attachment_count(self) -> _builtins.int:
         """
-        The number of times the policy is referenced.
+        (Int) The number of times the policy is referenced.
         """
         return pulumi.get(self, "attachment_count")
 
@@ -1598,7 +1868,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="defaultVersion")
     def default_version(self) -> _builtins.str:
         """
-        The default version of the policy.
+        (String) The default version of the policy.
         """
         return pulumi.get(self, "default_version")
 
@@ -1606,7 +1876,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the policy.
+        (String) The description of the policy.
         """
         return pulumi.get(self, "description")
 
@@ -1614,7 +1884,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the policy.
+        (String) The ID of the policy.
         """
         return pulumi.get(self, "id")
 
@@ -1622,7 +1892,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="policyName")
     def policy_name(self) -> _builtins.str:
         """
-        The name of the policy.
+        (String) The name of the policy.
         """
         return pulumi.get(self, "policy_name")
 
@@ -1638,7 +1908,7 @@ class GetPoliciesPolicyResult(dict):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> _builtins.str:
         """
-        The time when the policy was updated.
+        (String) The time when the policy was updated.
         """
         return pulumi.get(self, "update_date")
 
@@ -1655,9 +1925,9 @@ class GetPolicyAttachmentsAttachmentResult(dict):
                  principal_type: _builtins.str,
                  resource_group_id: _builtins.str):
         """
-        :param _builtins.str attach_date: The time when the policy was attached.
-        :param _builtins.str description: The description of the policy.
-        :param _builtins.str id: The ID of the Resource Manager Policy Attachment.
+        :param _builtins.str attach_date: (String) The time when the policy was attached.
+        :param _builtins.str description: (String) The description of the policy.
+        :param _builtins.str id: (String) The ID of the Resource Manager Policy Attachment.
         :param _builtins.str policy_name: The name of the policy. The name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
         :param _builtins.str policy_type: The type of the policy. Valid values: `Custom` and `System`.
         :param _builtins.str principal_name: The name of the object to which the policy is attached.
@@ -1677,7 +1947,7 @@ class GetPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter(name="attachDate")
     def attach_date(self) -> _builtins.str:
         """
-        The time when the policy was attached.
+        (String) The time when the policy was attached.
         """
         return pulumi.get(self, "attach_date")
 
@@ -1685,7 +1955,7 @@ class GetPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the policy.
+        (String) The description of the policy.
         """
         return pulumi.get(self, "description")
 
@@ -1693,7 +1963,7 @@ class GetPolicyAttachmentsAttachmentResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Resource Manager Policy Attachment.
+        (String) The ID of the Resource Manager Policy Attachment.
         """
         return pulumi.get(self, "id")
 
@@ -1746,10 +2016,10 @@ class GetPolicyVersionsVersionResult(dict):
                  policy_document: _builtins.str,
                  version_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the resource, the value is `<policy_name>`:`<version_id>`.
-        :param _builtins.bool is_default_version: Indicates whether the policy version is the default version.
-        :param _builtins.str policy_document: (Available in v1.114.0+) The policy document of the policy version.
-        :param _builtins.str version_id: The ID of the policy version.
+        :param _builtins.str id: (String) The ID of the resource, the value is `<policy_name>`:`<version_id>`.
+        :param _builtins.bool is_default_version: (Bool) Indicates whether the policy version is the default version.
+        :param _builtins.str policy_document: (String, Available in v1.114.0+) The policy document of the policy version.
+        :param _builtins.str version_id: (String) The ID of the policy version.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "is_default_version", is_default_version)
@@ -1760,7 +2030,7 @@ class GetPolicyVersionsVersionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource, the value is `<policy_name>`:`<version_id>`.
+        (String) The ID of the resource, the value is `<policy_name>`:`<version_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1768,7 +2038,7 @@ class GetPolicyVersionsVersionResult(dict):
     @pulumi.getter(name="isDefaultVersion")
     def is_default_version(self) -> _builtins.bool:
         """
-        Indicates whether the policy version is the default version.
+        (Bool) Indicates whether the policy version is the default version.
         """
         return pulumi.get(self, "is_default_version")
 
@@ -1776,7 +2046,7 @@ class GetPolicyVersionsVersionResult(dict):
     @pulumi.getter(name="policyDocument")
     def policy_document(self) -> _builtins.str:
         """
-        (Available in v1.114.0+) The policy document of the policy version.
+        (String, Available in v1.114.0+) The policy document of the policy version.
         """
         return pulumi.get(self, "policy_document")
 
@@ -1784,7 +2054,7 @@ class GetPolicyVersionsVersionResult(dict):
     @pulumi.getter(name="versionId")
     def version_id(self) -> _builtins.str:
         """
-        The ID of the policy version.
+        (String) The ID of the policy version.
         """
         return pulumi.get(self, "version_id")
 
@@ -1799,12 +2069,12 @@ class GetResourceDirectoriesDirectoryResult(dict):
                  root_folder_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str id: The ID of resource directory.
-        :param _builtins.str master_account_id: The ID of the master account.
-        :param _builtins.str master_account_name: The name of the master account.
-        :param _builtins.str resource_directory_id: The ID of the resource directory.
-        :param _builtins.str root_folder_id: The ID of the root folder.
-        :param _builtins.str status: (Available in 1.120.0+.) The status of the control policy.
+        :param _builtins.str id: (String) The ID of resource directory.
+        :param _builtins.str master_account_id: (String) The ID of the master account.
+        :param _builtins.str master_account_name: (String) The name of the master account.
+        :param _builtins.str resource_directory_id: (String) The ID of the resource directory.
+        :param _builtins.str root_folder_id: (String) The ID of the root folder.
+        :param _builtins.str status: (String, Available in 1.120.0+.) The status of the control policy.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "master_account_id", master_account_id)
@@ -1817,7 +2087,7 @@ class GetResourceDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of resource directory.
+        (String) The ID of resource directory.
         """
         return pulumi.get(self, "id")
 
@@ -1825,7 +2095,7 @@ class GetResourceDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="masterAccountId")
     def master_account_id(self) -> _builtins.str:
         """
-        The ID of the master account.
+        (String) The ID of the master account.
         """
         return pulumi.get(self, "master_account_id")
 
@@ -1833,7 +2103,7 @@ class GetResourceDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="masterAccountName")
     def master_account_name(self) -> _builtins.str:
         """
-        The name of the master account.
+        (String) The name of the master account.
         """
         return pulumi.get(self, "master_account_name")
 
@@ -1841,7 +2111,7 @@ class GetResourceDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="resourceDirectoryId")
     def resource_directory_id(self) -> _builtins.str:
         """
-        The ID of the resource directory.
+        (String) The ID of the resource directory.
         """
         return pulumi.get(self, "resource_directory_id")
 
@@ -1849,7 +2119,7 @@ class GetResourceDirectoriesDirectoryResult(dict):
     @pulumi.getter(name="rootFolderId")
     def root_folder_id(self) -> _builtins.str:
         """
-        The ID of the root folder.
+        (String) The ID of the root folder.
         """
         return pulumi.get(self, "root_folder_id")
 
@@ -1857,7 +2127,7 @@ class GetResourceDirectoriesDirectoryResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        (Available in 1.120.0+.) The status of the control policy.
+        (String, Available in 1.120.0+.) The status of the control policy.
         """
         return pulumi.get(self, "status")
 
@@ -1873,13 +2143,15 @@ class GetResourceGroupsGroupResult(dict):
                  resource_group_name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_id: The ID of the Alibaba Cloud account to which the resource group belongs.
-        :param _builtins.str display_name: The display name of the resource group.
-        :param _builtins.str id: The ID of the resource group.
-        :param _builtins.str name: The unique identifier of the resource group.
+        :param _builtins.str account_id: (String) The ID of the Alibaba Cloud account to which the resource group belongs.
+        :param _builtins.str display_name: (String) The display name of the resource group.
+        :param _builtins.str id: (String) The ID of the resource group.
+        :param _builtins.str name: (String) The unique identifier of the resource group.
         :param Sequence['GetResourceGroupsGroupRegionStatusArgs'] region_statuses: (Available since v1.114.0) The status of the resource group in all regions.
-        :param _builtins.str resource_group_name: (Available since v1.114.0) The unique identifier of the resource group.
-        :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+        :param _builtins.str resource_group_name: (String, Available since v1.114.0) The unique identifier of the resource group.
+        :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+               
+               > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
         """
         pulumi.set(__self__, "account_id", account_id)
         pulumi.set(__self__, "display_name", display_name)
@@ -1893,7 +2165,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter(name="accountId")
     def account_id(self) -> _builtins.str:
         """
-        The ID of the Alibaba Cloud account to which the resource group belongs.
+        (String) The ID of the Alibaba Cloud account to which the resource group belongs.
         """
         return pulumi.get(self, "account_id")
 
@@ -1901,7 +2173,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter(name="displayName")
     def display_name(self) -> _builtins.str:
         """
-        The display name of the resource group.
+        (String) The display name of the resource group.
         """
         return pulumi.get(self, "display_name")
 
@@ -1909,7 +2181,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "id")
 
@@ -1917,7 +2189,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The unique identifier of the resource group.
+        (String) The unique identifier of the resource group.
         """
         return pulumi.get(self, "name")
 
@@ -1933,7 +2205,7 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter(name="resourceGroupName")
     def resource_group_name(self) -> _builtins.str:
         """
-        (Available since v1.114.0) The unique identifier of the resource group.
+        (String, Available since v1.114.0) The unique identifier of the resource group.
         """
         return pulumi.get(self, "resource_group_name")
 
@@ -1941,7 +2213,9 @@ class GetResourceGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+        The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+
+        > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1952,8 +2226,10 @@ class GetResourceGroupsGroupRegionStatusResult(dict):
                  region_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str region_id: The region ID.
-        :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+        :param _builtins.str region_id: (String) The region ID.
+        :param _builtins.str status: The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+               
+               > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
         """
         pulumi.set(__self__, "region_id", region_id)
         pulumi.set(__self__, "status", status)
@@ -1962,7 +2238,7 @@ class GetResourceGroupsGroupRegionStatusResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID.
+        (String) The region ID.
         """
         return pulumi.get(self, "region_id")
 
@@ -1970,7 +2246,9 @@ class GetResourceGroupsGroupRegionStatusResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`. **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
+        The status of the resource group. Valid values: `Creating`, `Deleted`, `Deleting`, `OK` and `PendingDelete`.
+
+        > **NOTE:** From version 1.114.0, `status` can be set to `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1984,11 +2262,11 @@ class GetResourceSharesShareResult(dict):
                  resource_share_owner: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Resource Share.
-        :param _builtins.str resource_share_id: The ID of the resource share.
+        :param _builtins.str id: (String) The ID of the Resource Share.
+        :param _builtins.str resource_share_id: (String) The ID of the resource share.
         :param _builtins.str resource_share_name: The name of resource share.
-        :param _builtins.str resource_share_owner: The owner of resource share.
-        :param _builtins.str status: The status of resource share.
+        :param _builtins.str resource_share_owner: The owner of resource share, Valid values: `Self` and `OtherAccounts`.
+        :param _builtins.str status: The status of resource share. Valid values: `Active`,`Deleted` and `Deleting`.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "resource_share_id", resource_share_id)
@@ -2000,7 +2278,7 @@ class GetResourceSharesShareResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Resource Share.
+        (String) The ID of the Resource Share.
         """
         return pulumi.get(self, "id")
 
@@ -2008,7 +2286,7 @@ class GetResourceSharesShareResult(dict):
     @pulumi.getter(name="resourceShareId")
     def resource_share_id(self) -> _builtins.str:
         """
-        The ID of the resource share.
+        (String) The ID of the resource share.
         """
         return pulumi.get(self, "resource_share_id")
 
@@ -2024,7 +2302,7 @@ class GetResourceSharesShareResult(dict):
     @pulumi.getter(name="resourceShareOwner")
     def resource_share_owner(self) -> _builtins.str:
         """
-        The owner of resource share.
+        The owner of resource share, Valid values: `Self` and `OtherAccounts`.
         """
         return pulumi.get(self, "resource_share_owner")
 
@@ -2032,7 +2310,7 @@ class GetResourceSharesShareResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of resource share.
+        The status of resource share. Valid values: `Active`,`Deleted` and `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -2049,14 +2327,14 @@ class GetRolesRoleResult(dict):
                  role_name: _builtins.str,
                  update_date: _builtins.str):
         """
-        :param _builtins.str arn: The Alibaba Cloud Resource Name (ARN) of the RAM role.
-        :param _builtins.str assume_role_policy_document: (Available in v1.114.0+) The assume role policy document.
-        :param _builtins.str description: The description of the RAM role.
-        :param _builtins.str id: The ID of the role.
-        :param _builtins.int max_session_duration: The maximum session duration of the RAM role.
-        :param _builtins.str role_id: The ID of the role.
-        :param _builtins.str role_name: The name of the role.
-        :param _builtins.str update_date: The time when the RAM role was updated.
+        :param _builtins.str arn: (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        :param _builtins.str assume_role_policy_document: (String, Available in v1.114.0+) The assume role policy document.
+        :param _builtins.str description: (String) The description of the RAM role.
+        :param _builtins.str id: (String) The ID of the role.
+        :param _builtins.int max_session_duration: (Int) The maximum session duration of the RAM role.
+        :param _builtins.str role_id: (String) The ID of the role.
+        :param _builtins.str role_name: (String) The name of the role.
+        :param _builtins.str update_date: (String) The time when the RAM role was updated.
         """
         pulumi.set(__self__, "arn", arn)
         pulumi.set(__self__, "assume_role_policy_document", assume_role_policy_document)
@@ -2071,7 +2349,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def arn(self) -> _builtins.str:
         """
-        The Alibaba Cloud Resource Name (ARN) of the RAM role.
+        (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
         """
         return pulumi.get(self, "arn")
 
@@ -2079,7 +2357,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="assumeRolePolicyDocument")
     def assume_role_policy_document(self) -> _builtins.str:
         """
-        (Available in v1.114.0+) The assume role policy document.
+        (String, Available in v1.114.0+) The assume role policy document.
         """
         return pulumi.get(self, "assume_role_policy_document")
 
@@ -2087,7 +2365,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the RAM role.
+        (String) The description of the RAM role.
         """
         return pulumi.get(self, "description")
 
@@ -2095,7 +2373,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the role.
+        (String) The ID of the role.
         """
         return pulumi.get(self, "id")
 
@@ -2103,7 +2381,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="maxSessionDuration")
     def max_session_duration(self) -> _builtins.int:
         """
-        The maximum session duration of the RAM role.
+        (Int) The maximum session duration of the RAM role.
         """
         return pulumi.get(self, "max_session_duration")
 
@@ -2111,7 +2389,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="roleId")
     def role_id(self) -> _builtins.str:
         """
-        The ID of the role.
+        (String) The ID of the role.
         """
         return pulumi.get(self, "role_id")
 
@@ -2119,7 +2397,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="roleName")
     def role_name(self) -> _builtins.str:
         """
-        The name of the role.
+        (String) The name of the role.
         """
         return pulumi.get(self, "role_name")
 
@@ -2127,7 +2405,7 @@ class GetRolesRoleResult(dict):
     @pulumi.getter(name="updateDate")
     def update_date(self) -> _builtins.str:
         """
-        The time when the RAM role was updated.
+        (String) The time when the RAM role was updated.
         """
         return pulumi.get(self, "update_date")
 
@@ -2141,10 +2419,10 @@ class GetSharedResourcesResourceResult(dict):
                  resource_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
-        :param _builtins.str resource_id: The ID of the shared resource.
+        :param _builtins.str id: (String) The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
+        :param _builtins.str resource_id: (String) The ID of the shared resource.
         :param _builtins.str resource_share_id: The resource share ID of resource manager.
-        :param _builtins.str resource_type: The type of shared resource.
+        :param _builtins.str resource_type: (String) The type of shared resource.
         :param _builtins.str status: The status of share resource. Valid values: `Associated`, `Associating`, `Disassociated`, `Disassociating` and `Failed`.
         """
         pulumi.set(__self__, "id", id)
@@ -2157,7 +2435,7 @@ class GetSharedResourcesResourceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
+        (String) The ID of the Shared Resource. It formats as `<resource_id>:<resource_type>`.
         """
         return pulumi.get(self, "id")
 
@@ -2165,7 +2443,7 @@ class GetSharedResourcesResourceResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        The ID of the shared resource.
+        (String) The ID of the shared resource.
         """
         return pulumi.get(self, "resource_id")
 
@@ -2181,7 +2459,7 @@ class GetSharedResourcesResourceResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of shared resource.
+        (String) The type of shared resource.
         """
         return pulumi.get(self, "resource_type")
 
@@ -2202,10 +2480,10 @@ class GetSharedTargetsTargetResult(dict):
                  status: _builtins.str,
                  target_id: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Shared Target.
+        :param _builtins.str id: (String) The ID of the Shared Target.
         :param _builtins.str resource_share_id: The resource share ID of resource manager.
         :param _builtins.str status: The status of share resource. Valid values: `Associated`, `Associating`, `Disassociated`, `Disassociating` and `Failed`.
-        :param _builtins.str target_id: The ID of the Shared Target.
+        :param _builtins.str target_id: (String) The ID of the Shared Target.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "resource_share_id", resource_share_id)
@@ -2216,7 +2494,7 @@ class GetSharedTargetsTargetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Shared Target.
+        (String) The ID of the Shared Target.
         """
         return pulumi.get(self, "id")
 
@@ -2240,7 +2518,7 @@ class GetSharedTargetsTargetResult(dict):
     @pulumi.getter(name="targetId")
     def target_id(self) -> _builtins.str:
         """
-        The ID of the Shared Target.
+        (String) The ID of the Shared Target.
         """
         return pulumi.get(self, "target_id")
 

@@ -81,14 +81,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:threatdetection/webLockConfig:WebLockConfig")
 public class WebLockConfig extends com.pulumi.resources.CustomResource {
     /**
-     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+     * Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
      * 
      */
     @Export(name="defenceMode", refs={String.class}, tree="[0]")
     private Output<String> defenceMode;
 
     /**
-     * @return Protection mode. Value:-**block**: Intercept-**audit**: Alarm
+     * @return Protection mode. Value:-**block**: Intercept-**audit**: Alarm. Valid values: `block`, `audit`.
      * 
      */
     public Output<String> defenceMode() {
@@ -179,14 +179,14 @@ public class WebLockConfig extends com.pulumi.resources.CustomResource {
         return this.localBackupDir;
     }
     /**
-     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+     * Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
      * 
      */
     @Export(name="mode", refs={String.class}, tree="[0]")
     private Output<String> mode;
 
     /**
-     * @return Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory.
+     * @return Specify the protected directory mode. Value:-**whitelist**: whitelist mode, which protects the added protected directories and file types.-**blacklist**: blacklist mode, which protects all unexcluded subdirectories, file types, and specified files under the added protection directory. Valid values: `whitelist`, `blacklist`.
      * 
      */
     public Output<String> mode() {

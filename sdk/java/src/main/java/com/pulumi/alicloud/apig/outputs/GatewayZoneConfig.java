@@ -11,14 +11,14 @@ import java.util.Objects;
 @CustomType
 public final class GatewayZoneConfig {
     /**
-     * @return Zone selection option.
+     * @return Zone selection option. Valid values: `Auto`, `Manual`.
      * 
      */
     private String selectOption;
 
     private GatewayZoneConfig() {}
     /**
-     * @return Zone selection option.
+     * @return Zone selection option. Valid values: `Auto`, `Manual`.
      * 
      */
     public String selectOption() {

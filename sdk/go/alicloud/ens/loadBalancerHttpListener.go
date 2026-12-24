@@ -135,7 +135,7 @@ type LoadBalancerHttpListener struct {
 	RequestTimeout pulumi.IntPtrOutput `pulumi:"requestTimeout"`
 	// The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
 	Scheduler pulumi.StringPtrOutput `pulumi:"scheduler"`
-	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
 	UnhealthyThreshold pulumi.IntPtrOutput `pulumi:"unhealthyThreshold"`
@@ -215,7 +215,7 @@ type loadBalancerHttpListenerState struct {
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
 	Scheduler *string `pulumi:"scheduler"`
-	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
 	Status *string `pulumi:"status"`
 	// The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
 	UnhealthyThreshold *int `pulumi:"unhealthyThreshold"`
@@ -260,7 +260,7 @@ type LoadBalancerHttpListenerState struct {
 	RequestTimeout pulumi.IntPtrInput
 	// The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
 	Scheduler pulumi.StringPtrInput
-	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
 	Status pulumi.StringPtrInput
 	// The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
 	UnhealthyThreshold pulumi.IntPtrInput
@@ -315,7 +315,7 @@ type loadBalancerHttpListenerArgs struct {
 	RequestTimeout *int `pulumi:"requestTimeout"`
 	// The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
 	Scheduler *string `pulumi:"scheduler"`
-	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
 	Status *string `pulumi:"status"`
 	// The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
 	UnhealthyThreshold *int `pulumi:"unhealthyThreshold"`
@@ -361,7 +361,7 @@ type LoadBalancerHttpListenerArgs struct {
 	RequestTimeout pulumi.IntPtrInput
 	// The scheduling algorithm. Valid values: `wrr` (Weighted Round Robin, default), `wlc` (Weighted Least Connections), `rr` (Round Robin), `sch` (Source IP Hash), `qch` (QUIC Connection ID Hash), `iqch` (iQUIC CID Hash).
 	Scheduler pulumi.StringPtrInput
-	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+	// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
 	Status pulumi.StringPtrInput
 	// The number of consecutive failed health checks required before the backend server is considered unhealthy. Valid values: `2` to `10`. Default: `3`.
 	UnhealthyThreshold pulumi.IntPtrInput
@@ -546,7 +546,7 @@ func (o LoadBalancerHttpListenerOutput) Scheduler() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *LoadBalancerHttpListener) pulumi.StringPtrOutput { return v.Scheduler }).(pulumi.StringPtrOutput)
 }
 
-// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state.
+// The status of the listener. Set it to `running` to start the listener or `stopped` to stop it. If not specified, the listener is created in the `stopped` state. Valid values: `running`, `stopped`.
 func (o LoadBalancerHttpListenerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadBalancerHttpListener) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

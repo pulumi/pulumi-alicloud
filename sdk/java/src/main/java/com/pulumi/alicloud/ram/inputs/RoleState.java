@@ -20,14 +20,29 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     public static final RoleState Empty = new RoleState();
 
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+     * 
+     */
+    @Import(name="allowConsoleLogin")
+    private @Nullable Output<Boolean> allowConsoleLogin;
+
+    /**
+     * @return Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+     * 
+     */
+    public Optional<Output<Boolean>> allowConsoleLogin() {
+        return Optional.ofNullable(this.allowConsoleLogin);
+    }
+
+    /**
+     * (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      * 
      */
     @Import(name="arn")
     private @Nullable Output<String> arn;
 
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      * 
      */
     public Optional<Output<String>> arn() {
@@ -35,14 +50,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+     * The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
      * 
      */
     @Import(name="assumeRolePolicyDocument")
     private @Nullable Output<String> assumeRolePolicyDocument;
 
     /**
-     * @return The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+     * @return The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
      * 
      */
     public Optional<Output<String>> assumeRolePolicyDocument() {
@@ -50,14 +65,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * (Available since v1.252.0) The time when the RAM role was created.
+     * (String, Available since v1.252.0) The time when the RAM role was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.252.0) The time when the RAM role was created.
+     * @return (String, Available since v1.252.0) The time when the RAM role was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -80,7 +95,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
      * 
      * @deprecated Field &#39;document&#39; has been deprecated from provider version 1.252.0. New field &#39;assume_role_policy_document&#39; instead.
      * 
@@ -90,7 +105,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> document;
 
     /**
-     * @return Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+     * @return Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
      * 
      * @deprecated Field &#39;document&#39; has been deprecated from provider version 1.252.0. New field &#39;assume_role_policy_document&#39; instead.
      * 
@@ -101,14 +116,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Specifies whether to force delete the Role. Default value: `false`. Valid values:
+     * Set to `true` to detach policies from the role before deletion. Defaults to `false`.
      * 
      */
     @Import(name="force")
     private @Nullable Output<Boolean> force;
 
     /**
-     * @return Specifies whether to force delete the Role. Default value: `false`. Valid values:
+     * @return Set to `true` to detach policies from the role before deletion. Defaults to `false`.
      * 
      */
     public Optional<Output<Boolean>> force() {
@@ -152,7 +167,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;ram_users&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -162,7 +177,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> ramUsers;
 
     /**
-     * @return Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;ram_users&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -173,14 +188,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The ID of the RAM role.
+     * (String) The ID of the RAM role.
      * 
      */
     @Import(name="roleId")
     private @Nullable Output<String> roleId;
 
     /**
-     * @return The ID of the RAM role.
+     * @return (String) The ID of the RAM role.
      * 
      */
     public Optional<Output<String>> roleId() {
@@ -188,14 +203,14 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The name of the RAM role.
+     * The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
      * 
      */
     @Import(name="roleName")
     private @Nullable Output<String> roleName;
 
     /**
-     * @return The name of the RAM role.
+     * @return The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
      * 
      */
     public Optional<Output<String>> roleName() {
@@ -203,7 +218,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;services&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -213,7 +228,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<List<String>> services;
 
     /**
-     * @return Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;services&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -239,7 +254,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;version&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -249,7 +264,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> version;
 
     /**
-     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;version&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -262,6 +277,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
     private RoleState() {}
 
     private RoleState(RoleState $) {
+        this.allowConsoleLogin = $.allowConsoleLogin;
         this.arn = $.arn;
         this.assumeRolePolicyDocument = $.assumeRolePolicyDocument;
         this.createTime = $.createTime;
@@ -297,7 +313,28 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The Alibaba Cloud Resource Name (ARN) of the RAM role.
+         * @param allowConsoleLogin Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowConsoleLogin(@Nullable Output<Boolean> allowConsoleLogin) {
+            $.allowConsoleLogin = allowConsoleLogin;
+            return this;
+        }
+
+        /**
+         * @param allowConsoleLogin Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder allowConsoleLogin(Boolean allowConsoleLogin) {
+            return allowConsoleLogin(Output.of(allowConsoleLogin));
+        }
+
+        /**
+         * @param arn (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
          * 
          * @return builder
          * 
@@ -308,7 +345,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param arn The Alibaba Cloud Resource Name (ARN) of the RAM role.
+         * @param arn (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
          * 
          * @return builder
          * 
@@ -318,7 +355,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param assumeRolePolicyDocument The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+         * @param assumeRolePolicyDocument The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
          * 
          * @return builder
          * 
@@ -329,7 +366,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param assumeRolePolicyDocument The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+         * @param assumeRolePolicyDocument The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
          * 
          * @return builder
          * 
@@ -339,7 +376,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.252.0) The time when the RAM role was created.
+         * @param createTime (String, Available since v1.252.0) The time when the RAM role was created.
          * 
          * @return builder
          * 
@@ -350,7 +387,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime (Available since v1.252.0) The time when the RAM role was created.
+         * @param createTime (String, Available since v1.252.0) The time when the RAM role was created.
          * 
          * @return builder
          * 
@@ -381,7 +418,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param document Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+         * @param document Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
          * 
          * @return builder
          * 
@@ -395,7 +432,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param document Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+         * @param document Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
          * 
          * @return builder
          * 
@@ -408,7 +445,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param force Specifies whether to force delete the Role. Default value: `false`. Valid values:
+         * @param force Set to `true` to detach policies from the role before deletion. Defaults to `false`.
          * 
          * @return builder
          * 
@@ -419,7 +456,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param force Specifies whether to force delete the Role. Default value: `false`. Valid values:
+         * @param force Set to `true` to detach policies from the role before deletion. Defaults to `false`.
          * 
          * @return builder
          * 
@@ -477,7 +514,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ramUsers Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param ramUsers Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 
@@ -491,7 +528,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ramUsers Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param ramUsers Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 
@@ -504,7 +541,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ramUsers Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param ramUsers Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 
@@ -517,7 +554,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleId The ID of the RAM role.
+         * @param roleId (String) The ID of the RAM role.
          * 
          * @return builder
          * 
@@ -528,7 +565,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleId The ID of the RAM role.
+         * @param roleId (String) The ID of the RAM role.
          * 
          * @return builder
          * 
@@ -538,7 +575,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleName The name of the RAM role.
+         * @param roleName The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
          * 
          * @return builder
          * 
@@ -549,7 +586,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param roleName The name of the RAM role.
+         * @param roleName The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
          * 
          * @return builder
          * 
@@ -559,7 +596,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param services Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param services Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 
@@ -573,7 +610,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param services Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param services Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 
@@ -586,7 +623,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param services Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param services Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 
@@ -620,7 +657,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 
@@ -634,7 +671,7 @@ public final class RoleState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+         * @param version Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
          * 
          * @return builder
          * 

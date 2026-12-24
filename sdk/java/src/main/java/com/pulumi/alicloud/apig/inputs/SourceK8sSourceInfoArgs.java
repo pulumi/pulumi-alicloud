@@ -3,9 +3,11 @@
 
 package com.pulumi.alicloud.apig.inputs;
 
+import com.pulumi.alicloud.apig.inputs.SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs;
 import com.pulumi.core.Output;
 import com.pulumi.core.annotations.Import;
 import java.lang.String;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import javax.annotation.Nullable;
@@ -14,6 +16,21 @@ import javax.annotation.Nullable;
 public final class SourceK8sSourceInfoArgs extends com.pulumi.resources.ResourceArgs {
 
     public static final SourceK8sSourceInfoArgs Empty = new SourceK8sSourceInfoArgs();
+
+    /**
+     * The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+     * 
+     */
+    @Import(name="authorizeSecurityGroupRules")
+    private @Nullable Output<List<SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs>> authorizeSecurityGroupRules;
+
+    /**
+     * @return The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+     * 
+     */
+    public Optional<Output<List<SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs>>> authorizeSecurityGroupRules() {
+        return Optional.ofNullable(this.authorizeSecurityGroupRules);
+    }
 
     /**
      * The ID of the ACK cluster.
@@ -33,6 +50,7 @@ public final class SourceK8sSourceInfoArgs extends com.pulumi.resources.Resource
     private SourceK8sSourceInfoArgs() {}
 
     private SourceK8sSourceInfoArgs(SourceK8sSourceInfoArgs $) {
+        this.authorizeSecurityGroupRules = $.authorizeSecurityGroupRules;
         this.clusterId = $.clusterId;
     }
 
@@ -52,6 +70,37 @@ public final class SourceK8sSourceInfoArgs extends com.pulumi.resources.Resource
 
         public Builder(SourceK8sSourceInfoArgs defaults) {
             $ = new SourceK8sSourceInfoArgs(Objects.requireNonNull(defaults));
+        }
+
+        /**
+         * @param authorizeSecurityGroupRules The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authorizeSecurityGroupRules(@Nullable Output<List<SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs>> authorizeSecurityGroupRules) {
+            $.authorizeSecurityGroupRules = authorizeSecurityGroupRules;
+            return this;
+        }
+
+        /**
+         * @param authorizeSecurityGroupRules The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authorizeSecurityGroupRules(List<SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs> authorizeSecurityGroupRules) {
+            return authorizeSecurityGroupRules(Output.of(authorizeSecurityGroupRules));
+        }
+
+        /**
+         * @param authorizeSecurityGroupRules The gateway security group authorization rules. This parameter is only used during creation and is not returned by the API; it must be manually configured after import. Adding non-empty rules to an imported Source produces a `ForceNew` replacement plan. Review the plan and schedule a replacement window before applying it. Empty rules, empty strings and empty port ranges are rejected. See `authorizeSecurityGroupRules` below.
+         * 
+         * @return builder
+         * 
+         */
+        public Builder authorizeSecurityGroupRules(SourceK8sSourceInfoAuthorizeSecurityGroupRuleArgs... authorizeSecurityGroupRules) {
+            return authorizeSecurityGroupRules(List.of(authorizeSecurityGroupRules));
         }
 
         /**

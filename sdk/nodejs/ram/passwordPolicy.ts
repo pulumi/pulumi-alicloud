@@ -100,24 +100,24 @@ export class PasswordPolicy extends pulumi.CustomResource {
     /**
      * Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
      * Value range: 0~32.
-     * Default value: 0, which means that the password retry constraint is not enabled.
+     * Default value: `0`, which means that the password retry constraint is not enabled.
      */
     declare public readonly maxLoginAttemps: pulumi.Output<number | undefined>;
     /**
      * Password validity period.
      * Value range: 0~1095. Unit: days.
-     * Default value: 0, which means never expires.
+     * Default value: `0`, which means never expires.
      */
     declare public readonly maxPasswordAge: pulumi.Output<number | undefined>;
     /**
      * The minimum number of unique characters in the password.
-     * Valid values: 0 to 8.
+     * Valid values: `0` to `8`.
      * The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
      */
     declare public readonly minimumPasswordDifferentCharacter: pulumi.Output<number | undefined>;
     /**
      * The minimum number of characters in the password.
-     * Valid values: 8 to 32. Default value: 8.
+     * Valid values: `8` to `32`. Default value: `8`.
      */
     declare public readonly minimumPasswordLength: pulumi.Output<number>;
     /**
@@ -129,7 +129,7 @@ export class PasswordPolicy extends pulumi.CustomResource {
     /**
      * Historical password check policy.
      * Do not use the previous N Passwords. The value range of N is 0 to 24.
-     * Default value: 0, indicating that the historical password check policy is not enabled.
+     * Default value: `0`, indicating that the historical password check policy is not enabled.
      */
     declare public readonly passwordReusePrevention: pulumi.Output<number | undefined>;
     /**
@@ -213,24 +213,24 @@ export interface PasswordPolicyState {
     /**
      * Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
      * Value range: 0~32.
-     * Default value: 0, which means that the password retry constraint is not enabled.
+     * Default value: `0`, which means that the password retry constraint is not enabled.
      */
     maxLoginAttemps?: pulumi.Input<number | undefined>;
     /**
      * Password validity period.
      * Value range: 0~1095. Unit: days.
-     * Default value: 0, which means never expires.
+     * Default value: `0`, which means never expires.
      */
     maxPasswordAge?: pulumi.Input<number | undefined>;
     /**
      * The minimum number of unique characters in the password.
-     * Valid values: 0 to 8.
+     * Valid values: `0` to `8`.
      * The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
      */
     minimumPasswordDifferentCharacter?: pulumi.Input<number | undefined>;
     /**
      * The minimum number of characters in the password.
-     * Valid values: 8 to 32. Default value: 8.
+     * Valid values: `8` to `32`. Default value: `8`.
      */
     minimumPasswordLength?: pulumi.Input<number | undefined>;
     /**
@@ -242,7 +242,7 @@ export interface PasswordPolicyState {
     /**
      * Historical password check policy.
      * Do not use the previous N Passwords. The value range of N is 0 to 24.
-     * Default value: 0, indicating that the historical password check policy is not enabled.
+     * Default value: `0`, indicating that the historical password check policy is not enabled.
      */
     passwordReusePrevention?: pulumi.Input<number | undefined>;
     /**
@@ -284,24 +284,24 @@ export interface PasswordPolicyArgs {
     /**
      * Password retry constraint. After entering the wrong password continuously for the set number of times, the account will be locked for one hour.
      * Value range: 0~32.
-     * Default value: 0, which means that the password retry constraint is not enabled.
+     * Default value: `0`, which means that the password retry constraint is not enabled.
      */
     maxLoginAttemps?: pulumi.Input<number | undefined>;
     /**
      * Password validity period.
      * Value range: 0~1095. Unit: days.
-     * Default value: 0, which means never expires.
+     * Default value: `0`, which means never expires.
      */
     maxPasswordAge?: pulumi.Input<number | undefined>;
     /**
      * The minimum number of unique characters in the password.
-     * Valid values: 0 to 8.
+     * Valid values: `0` to `8`.
      * The default value is 0, which indicates that no limits are imposed on the number of unique characters in a password.
      */
     minimumPasswordDifferentCharacter?: pulumi.Input<number | undefined>;
     /**
      * The minimum number of characters in the password.
-     * Valid values: 8 to 32. Default value: 8.
+     * Valid values: `8` to `32`. Default value: `8`.
      */
     minimumPasswordLength?: pulumi.Input<number | undefined>;
     /**
@@ -313,7 +313,7 @@ export interface PasswordPolicyArgs {
     /**
      * Historical password check policy.
      * Do not use the previous N Passwords. The value range of N is 0 to 24.
-     * Default value: 0, indicating that the historical password check policy is not enabled.
+     * Default value: `0`, indicating that the historical password check policy is not enabled.
      */
     passwordReusePrevention?: pulumi.Input<number | undefined>;
     /**

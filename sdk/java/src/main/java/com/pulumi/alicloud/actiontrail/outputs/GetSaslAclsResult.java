@@ -15,17 +15,17 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetSaslAclsResult {
     /**
-     * @return The resource name of the sasl acl.
+     * @return (String) The resource name of the sasl acl.
      * 
      */
     private String aclResourceName;
     /**
-     * @return The resource type of the sasl acl.
+     * @return (String) The resource type of the sasl acl.
      * 
      */
     private String aclResourceType;
     /**
-     * @return A list of sasl acls. Each element contains the following attributes:
+     * @return A list of sasl acls.
      * 
      */
     private List<GetSaslAclsAcl> acls;
@@ -37,28 +37,28 @@ public final class GetSaslAclsResult {
     private String instanceId;
     private @Nullable String outputFile;
     /**
-     * @return The username of the sasl acl.
+     * @return (String) The username of the sasl acl.
      * 
      */
     private String username;
 
     private GetSaslAclsResult() {}
     /**
-     * @return The resource name of the sasl acl.
+     * @return (String) The resource name of the sasl acl.
      * 
      */
     public String aclResourceName() {
         return this.aclResourceName;
     }
     /**
-     * @return The resource type of the sasl acl.
+     * @return (String) The resource type of the sasl acl.
      * 
      */
     public String aclResourceType() {
         return this.aclResourceType;
     }
     /**
-     * @return A list of sasl acls. Each element contains the following attributes:
+     * @return A list of sasl acls.
      * 
      */
     public List<GetSaslAclsAcl> acls() {
@@ -78,7 +78,7 @@ public final class GetSaslAclsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The username of the sasl acl.
+     * @return (String) The username of the sasl acl.
      * 
      */
     public String username() {

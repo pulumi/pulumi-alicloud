@@ -15,7 +15,7 @@ import (
 //
 // > **NOTE:** Available since v1.63.0.
 //
-// > **NOTE**: Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
+// > **NOTE:** Using this data provider will allow you to conceal secret data within your resource definitions but does not take care of protecting that data in all Terraform logging and state output. Please take care to secure your secret data beyond just the Terraform configuration.
 //
 // ## Example Usage
 //
@@ -71,7 +71,7 @@ type LookupCiphertextArgs struct {
 
 // A collection of values returned by getCiphertext.
 type LookupCiphertextResult struct {
-	// The ciphertext of the data key encrypted with the primary CMK version.
+	// (String) The ciphertext of the data key encrypted with the primary CMK version.
 	CiphertextBlob    string            `pulumi:"ciphertextBlob"`
 	EncryptionContext map[string]string `pulumi:"encryptionContext"`
 	// The provider-assigned unique ID for this managed resource.
@@ -114,7 +114,7 @@ func (o LookupCiphertextResultOutput) ToLookupCiphertextResultOutputWithContext(
 	return o
 }
 
-// The ciphertext of the data key encrypted with the primary CMK version.
+// (String) The ciphertext of the data key encrypted with the primary CMK version.
 func (o LookupCiphertextResultOutput) CiphertextBlob() pulumi.StringOutput {
 	return o.ApplyT(func(v LookupCiphertextResult) string { return v.CiphertextBlob }).(pulumi.StringOutput)
 }

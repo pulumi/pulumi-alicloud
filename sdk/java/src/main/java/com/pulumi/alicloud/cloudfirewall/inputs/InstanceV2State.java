@@ -33,14 +33,14 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time.
+     * (String) The creation time.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time.
+     * @return (String) The creation time.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -48,14 +48,14 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The end time.
+     * (String) The end time.
      * 
      */
     @Import(name="endTime")
     private @Nullable Output<String> endTime;
 
     /**
-     * @return The end time.
+     * @return (String) The end time.
      * 
      */
     public Optional<Output<String>> endTime() {
@@ -63,14 +63,18 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     @Import(name="modifyType")
     private @Nullable Output<String> modifyType;
 
     /**
-     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -80,6 +84,8 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     /**
      * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
+     * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
+     * 
      */
     @Import(name="paymentType")
     private @Nullable Output<String> paymentType;
@@ -87,20 +93,26 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
+     * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
+     * 
      */
     public Optional<Output<String>> paymentType() {
         return Optional.ofNullable(this.paymentType);
     }
 
     /**
-     * The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+     * The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+     * 
+     * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+     * @return The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+     * 
+     * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -138,14 +150,14 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The release time.
+     * (String) The release time.
      * 
      */
     @Import(name="releaseTime")
     private @Nullable Output<String> releaseTime;
 
     /**
-     * @return The release time.
+     * @return (String) The release time.
      * 
      */
     public Optional<Output<String>> releaseTime() {
@@ -153,14 +165,18 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * The auto-renewal duration.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     @Import(name="renewalDuration")
     private @Nullable Output<Integer> renewalDuration;
 
     /**
-     * @return The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * @return The auto-renewal duration.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     public Optional<Output<Integer>> renewalDuration() {
@@ -225,6 +241,8 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     /**
      * The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
      * 
+     * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+     * 
      */
     @Import(name="spec")
     private @Nullable Output<String> spec;
@@ -232,20 +250,22 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
      * 
+     * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+     * 
      */
     public Optional<Output<String>> spec() {
         return Optional.ofNullable(this.spec);
     }
 
     /**
-     * The status of Cloud Firewall Instance.
+     * (String) The status of Cloud Firewall Instance.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of Cloud Firewall Instance.
+     * @return (String) The status of Cloud Firewall Instance.
      * 
      */
     public Optional<Output<String>> status() {
@@ -253,14 +273,14 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The user status of Cloud Firewall Instance.
+     * (String) The user status of Cloud Firewall Instance.
      * 
      */
     @Import(name="userStatus")
     private @Nullable Output<String> userStatus;
 
     /**
-     * @return The user status of Cloud Firewall Instance.
+     * @return (String) The user status of Cloud Firewall Instance.
      * 
      */
     public Optional<Output<String>> userStatus() {
@@ -328,7 +348,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (String) The creation time.
          * 
          * @return builder
          * 
@@ -339,7 +359,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time.
+         * @param createTime (String) The creation time.
          * 
          * @return builder
          * 
@@ -349,7 +369,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime The end time.
+         * @param endTime (String) The end time.
          * 
          * @return builder
          * 
@@ -360,7 +380,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param endTime The end time.
+         * @param endTime (String) The end time.
          * 
          * @return builder
          * 
@@ -370,7 +390,9 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
          * 
          * @return builder
          * 
@@ -381,7 +403,9 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
          * 
          * @return builder
          * 
@@ -392,6 +416,8 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
          * 
          * @return builder
          * 
@@ -404,6 +430,8 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         /**
          * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
+         * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
+         * 
          * @return builder
          * 
          */
@@ -412,7 +440,9 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+         * @param period The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+         * 
+         * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
          * 
          * @return builder
          * 
@@ -423,7 +453,9 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+         * @param period The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+         * 
+         * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
          * 
          * @return builder
          * 
@@ -475,7 +507,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param releaseTime The release time.
+         * @param releaseTime (String) The release time.
          * 
          * @return builder
          * 
@@ -486,7 +518,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param releaseTime The release time.
+         * @param releaseTime (String) The release time.
          * 
          * @return builder
          * 
@@ -496,7 +528,9 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDuration The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+         * @param renewalDuration The auto-renewal duration.
+         * 
+         * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -507,7 +541,9 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDuration The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+         * @param renewalDuration The auto-renewal duration.
+         * 
+         * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -592,6 +628,8 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         /**
          * @param spec The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
          * 
+         * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+         * 
          * @return builder
          * 
          */
@@ -603,6 +641,8 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         /**
          * @param spec The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
          * 
+         * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+         * 
          * @return builder
          * 
          */
@@ -611,7 +651,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of Cloud Firewall Instance.
+         * @param status (String) The status of Cloud Firewall Instance.
          * 
          * @return builder
          * 
@@ -622,7 +662,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of Cloud Firewall Instance.
+         * @param status (String) The status of Cloud Firewall Instance.
          * 
          * @return builder
          * 
@@ -632,7 +672,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userStatus The user status of Cloud Firewall Instance.
+         * @param userStatus (String) The user status of Cloud Firewall Instance.
          * 
          * @return builder
          * 
@@ -643,7 +683,7 @@ public final class InstanceV2State extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param userStatus The user status of Cloud Firewall Instance.
+         * @param userStatus (String) The user status of Cloud Firewall Instance.
          * 
          * @return builder
          * 

@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Slb.Outputs
     public sealed class GetListenersSlbListenerResult
     {
         /// <summary>
-        /// Port opened on the backend server to receive requests.
+        /// (Int) Port opened on the backend server to receive requests.
         /// </summary>
         public readonly int BackendPort;
         /// <summary>
-        /// Peak bandwidth. If the value is set to -1, the listener is not limited by bandwidth.
+        /// (Int) Peak bandwidth. If the value is set to -1, the listener is not limited by bandwidth.
         /// </summary>
         public readonly int Bandwidth;
         /// <summary>
-        /// ID of the CA certificate (only required when two-way authentication is used). Only available when the protocol is `Https`.
+        /// (String) ID of the CA certificate (only required when two-way authentication is used). Only available when the protocol is `Https`.
         /// </summary>
         public readonly string CaCertificateId;
         /// <summary>
-        /// Cookie configured by the backend server. Only available when the StickySessionType is `Server`.
+        /// (String) Cookie configured by the backend server. Only available when the `StickySessionType` is `Server`.
         /// </summary>
         public readonly string Cookie;
         /// <summary>
-        /// Cookie timeout in seconds. Only available when the StickySessionType is `Insert`.
+        /// (Int) Cookie timeout in seconds. Only available when the `StickySessionType` is `Insert`.
         /// </summary>
         public readonly int CookieTimeout;
         /// <summary>
-        /// The description of slb listener.
+        /// (String) The description of slb listener.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Whether to enable https listener support http2 or not. Valid values are `On` and `Off`. Default to `On`.
+        /// (String) Whether to enable https listener support http2 or not. Valid values are `On` and `Off`. Default to `On`.
         /// </summary>
         public readonly string EnableHttp2;
         /// <summary>
-        /// Connection timeout in seconds for the Layer 4 TCP listener. Only available when the protocol is `Tcp`.
+        /// (Int) Connection timeout in seconds for the Layer 4 TCP listener. Only available when the protocol is `Tcp`.
         /// </summary>
         public readonly int EstablishedTimeout;
         /// <summary>
@@ -50,59 +50,63 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly int FrontendPort;
         /// <summary>
-        /// Indicate whether Gzip compression is enabled or not. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
+        /// (String) Indicate whether Gzip compression is enabled or not. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
         /// </summary>
         public readonly string Gzip;
         /// <summary>
-        /// Indicate whether health check is enabled of not. Possible values are `On` and `Off`.
+        /// (String) Indicate whether health check is enabled of not. Possible values are `On` and `Off`.
         /// </summary>
         public readonly string HealthCheck;
         /// <summary>
-        /// Port used for health check.
+        /// (Int) Port used for health check.
         /// </summary>
         public readonly int HealthCheckConnectPort;
         /// <summary>
-        /// Amount of time in seconds to wait for the response for a health check.
+        /// (Int) Amount of time in seconds to wait for the response for a health check.
         /// </summary>
         public readonly int HealthCheckConnectTimeout;
         /// <summary>
-        /// Domain name used for health check. The SLB sends HTTP head requests to the backend server, the domain is useful when the backend server verifies the host field in the requests. Only available when the protocol is `Http`, `Https` or `Tcp` (in this case HealthCheckType must be `Http`).
+        /// (String) Domain name used for health check. The SLB sends HTTP head requests to the backend server, the domain is useful when the backend server verifies the host field in the requests. Only available when the protocol is `Http`, `Https` or `Tcp` (in this case `HealthCheckType` must be `Http`).
         /// </summary>
         public readonly string HealthCheckDomain;
         /// <summary>
-        /// HTTP status codes indicating that the health check is normal. It can contain several comma-separated values such as "http_2xx,http_3xx". Only available when the protocol is `Http`, `Https` or `Tcp` (in this case HealthCheckType must be `Http`).
+        /// (String) HTTP status codes indicating that the health check is normal. It can contain several comma-separated values such as "`Http2xx`,`Http3xx`". Only available when the protocol is `Http`, `Https` or `Tcp` (in this case `HealthCheckType` must be `Http`).
         /// </summary>
         public readonly string HealthCheckHttpCode;
         /// <summary>
-        /// Time interval between two consecutive health checks.
+        /// (Int) Time interval between two consecutive health checks.
         /// </summary>
         public readonly int HealthCheckInterval;
         /// <summary>
-        /// Amount of time in seconds to wait for the response from a health check. If an ECS instance sends no response within the specified timeout period, the health check fails. Only available when the protocol is `Http` or `Https`.
+        /// (Int) Amount of time in seconds to wait for the response from a health check. If an ECS instance sends no response within the specified timeout period, the health check fails. Only available when the protocol is `Http` or `Https`.
         /// </summary>
         public readonly int HealthCheckTimeout;
         /// <summary>
-        /// Health check method. Possible values are `Tcp` and `Http`. Only available when the protocol is `Tcp`.
+        /// (String) Health check method. Possible values are `Tcp` and `Http`. Only available when the protocol is `Tcp`.
         /// </summary>
         public readonly string HealthCheckType;
         /// <summary>
-        /// URI used for health check. Only available when the protocol is `Http`, `Https` or `Tcp` (in this case HealthCheckType must be `Http`).
+        /// (String) URI used for health check. Only available when the protocol is `Http`, `Https` or `Tcp` (in this case `HealthCheckType` must be `Http`).
         /// </summary>
         public readonly string HealthCheckUri;
         /// <summary>
-        /// Number of consecutive successes of health check performed on the same ECS instance (from failure to success).
+        /// (Int) Number of consecutive successes of health check performed on the same ECS instance (from failure to success).
         /// </summary>
         public readonly int HealthyThreshold;
         /// <summary>
-        /// Timeout of http or https listener established connection idle timeout. Valid value range: [1-60] in seconds. Default to 15.
+        /// (String, Available since v2.3.0) The listener ID, in the format of `&lt;load_balancer_id&gt;:&lt;protocol&gt;:&lt;frontend_port&gt;`. It is the same as the import ID of `alicloud.slb.Listener`.
+        /// </summary>
+        public readonly string Id;
+        /// <summary>
+        /// (Int) Timeout of http or https listener established connection idle timeout. Valid value range: [1-60] in seconds. Default to `15`.
         /// </summary>
         public readonly int IdleTimeout;
         /// <summary>
-        /// ID of the active/standby server group.
+        /// (String) ID of the active/standby server group.
         /// </summary>
         public readonly string MasterSlaveServerGroupId;
         /// <summary>
-        /// Timeout value of the TCP connection in seconds. If the value is 0, the session persistence function is disabled. Only available when the protocol is `Tcp`.
+        /// (Int) Timeout value of the TCP connection in seconds. If the value is 0, the session persistence function is disabled. Only available when the protocol is `Tcp`.
         /// </summary>
         public readonly int PersistenceTimeout;
         /// <summary>
@@ -110,64 +114,67 @@ namespace Pulumi.AliCloud.Slb.Outputs
         /// </summary>
         public readonly string Protocol;
         /// <summary>
-        /// Whether to support carrying the client source address to the backend server through the Proxy Protocol. Valid values are `True` and `False`. Default to `False`.
+        /// (Bool) Whether to support carrying the client source address to the backend server through the Proxy Protocol. Valid values are `True` and `False`. Default to `False`.
         /// </summary>
         public readonly bool ProxyProtocolV2Enabled;
         /// <summary>
-        /// Timeout of http or https listener request (which does not get response from backend) timeout. Valid value range: [1-180] in seconds. Default to 60.
+        /// (Int) Timeout of http or https listener request (which does not get response from backend) timeout. Valid value range: [1-180] in seconds. Default to `60`.
         /// </summary>
         public readonly int RequestTimeout;
         /// <summary>
-        /// Algorithm used to distribute traffic. Possible values: `Wrr` (weighted round robin), `Wlc` (weighted least connection) and `Rr` (round robin).
+        /// (String) Algorithm used to distribute traffic. Possible values: `Wrr` (weighted round robin), `Wlc` (weighted least connection) and `Rr` (round robin).
         /// </summary>
         public readonly string Scheduler;
         /// <summary>
-        /// Security status. Only available when the protocol is `Https`.
+        /// (String) Security status. Only available when the protocol is `Https`.
         /// </summary>
         public readonly string SecurityStatus;
+        /// <summary>
+        /// (String) ID of the server certificate. Only available when the protocol is `Https`.
+        /// </summary>
         public readonly string ServerCertificateId;
         /// <summary>
-        /// ID of the linked VServer group.
+        /// (String) ID of the linked VServer group.
         /// </summary>
         public readonly string ServerGroupId;
         /// <summary>
-        /// ID of the server certificate. Only available when the protocol is `Https`.
+        /// (String) ID of the server certificate. Only available when the protocol is `Https`.
         /// </summary>
         public readonly string SslCertificateId;
         /// <summary>
-        /// Listener status.
+        /// (String) Listener status.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Indicate whether session persistence is enabled or not. If enabled, all session requests from the same client are sent to the same backend server. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
+        /// (String) Indicate whether session persistence is enabled or not. If enabled, all session requests from the same client are sent to the same backend server. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
         /// </summary>
         public readonly string StickySession;
         /// <summary>
-        /// Method used to handle the cookie. Possible values are `Insert` (cookie added to the response) and `Server` (cookie set by the backend server). Only available when the protocol is `Http` or `Https` and StickySession is `On`.
+        /// (String) Method used to handle the cookie. Possible values are `Insert` (cookie added to the response) and `Server` (cookie set by the backend server). Only available when the protocol is `Http` or `Https` and `StickySession` is `On`.
         /// </summary>
         public readonly string StickySessionType;
         /// <summary>
-        /// Https listener TLS cipher policy. Valid values are `TlsCipherPolicy10`, `TlsCipherPolicy11`, `TlsCipherPolicy12`, `TlsCipherPolicy12Strict`. Default to `TlsCipherPolicy10`.
+        /// (String) Https listener TLS cipher policy. Valid values are `TlsCipherPolicy10`, `TlsCipherPolicy11`, `TlsCipherPolicy12`, `TlsCipherPolicy12Strict`. Default to `TlsCipherPolicy10`.
         /// </summary>
         public readonly string TlsCipherPolicy;
         /// <summary>
-        /// Number of consecutive failures of health check performed on the same ECS instance (from success to failure).
+        /// (Int) Number of consecutive failures of health check performed on the same ECS instance (from success to failure).
         /// </summary>
         public readonly int UnhealthyThreshold;
         /// <summary>
-        /// Indicate whether the HTTP header field "X-Forwarded-For" is added or not; it allows the backend server to know about the user's IP address. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
+        /// (String) Indicate whether the HTTP header field "X-Forwarded-For" is added or not; it allows the backend server to know about the user's IP address. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
         /// </summary>
         public readonly string XForwardedFor;
         /// <summary>
-        /// Indicate whether the HTTP header field "X-Forwarded-For_SLBID" is added or not; it allows the backend server to know about the SLB ID. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
+        /// (String) Indicate whether the HTTP header field `X-Forwarded-For_SLBID` is added or not; it allows the backend server to know about the SLB ID. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
         /// </summary>
         public readonly string XForwardedForSlbId;
         /// <summary>
-        /// Indicate whether the HTTP header field "X-Forwarded-For_SLBIP" is added or not; it allows the backend server to know about the SLB IP address. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
+        /// (String) Indicate whether the HTTP header field `X-Forwarded-For_SLBIP` is added or not; it allows the backend server to know about the SLB IP address. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
         /// </summary>
         public readonly string XForwardedForSlbIp;
         /// <summary>
-        /// Indicate whether the HTTP header field "X-Forwarded-For_proto" is added or not; it allows the backend server to know about the user's protocol. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
+        /// (String) Indicate whether the HTTP header field `X-Forwarded-For_proto` is added or not; it allows the backend server to know about the user's protocol. Possible values are `On` and `Off`. Only available when the protocol is `Http` or `Https`.
         /// </summary>
         public readonly string XForwardedForSlbProto;
 
@@ -212,6 +219,8 @@ namespace Pulumi.AliCloud.Slb.Outputs
             string healthCheckUri,
 
             int healthyThreshold,
+
+            string id,
 
             int idleTimeout,
 
@@ -273,6 +282,7 @@ namespace Pulumi.AliCloud.Slb.Outputs
             HealthCheckType = healthCheckType;
             HealthCheckUri = healthCheckUri;
             HealthyThreshold = healthyThreshold;
+            Id = id;
             IdleTimeout = idleTimeout;
             MasterSlaveServerGroupId = masterSlaveServerGroupId;
             PersistenceTimeout = persistenceTimeout;

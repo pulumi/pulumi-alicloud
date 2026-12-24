@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetResolverZonesZoneResult
     {
         /// <summary>
-        /// The status of the Zone.
+        /// The status of the Zone. Valid values: `NORMAL`, `SOLD_OUT`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The zone ID.
+        /// (String) The zone ID.
         /// </summary>
         public readonly string ZoneId;
 

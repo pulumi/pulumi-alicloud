@@ -16,14 +16,14 @@ public final class GatewaySecurityIpArrayArgs extends com.pulumi.resources.Resou
     public static final GatewaySecurityIpArrayArgs Empty = new GatewaySecurityIpArrayArgs();
 
     /**
-     * The IP addresses in the whitelist group.
+     * (String) The IP addresses in the whitelist group.
      * 
      */
     @Import(name="ipList")
     private @Nullable Output<String> ipList;
 
     /**
-     * @return The IP addresses in the whitelist group.
+     * @return (String) The IP addresses in the whitelist group.
      * 
      */
     public Optional<Output<String>> ipList() {
@@ -31,14 +31,14 @@ public final class GatewaySecurityIpArrayArgs extends com.pulumi.resources.Resou
     }
 
     /**
-     * The whitelist group name.
+     * (String) The whitelist group name.
      * 
      */
     @Import(name="name")
     private @Nullable Output<String> name;
 
     /**
-     * @return The whitelist group name.
+     * @return (String) The whitelist group name.
      * 
      */
     public Optional<Output<String>> name() {
@@ -71,7 +71,7 @@ public final class GatewaySecurityIpArrayArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ipList The IP addresses in the whitelist group.
+         * @param ipList (String) The IP addresses in the whitelist group.
          * 
          * @return builder
          * 
@@ -82,7 +82,7 @@ public final class GatewaySecurityIpArrayArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param ipList The IP addresses in the whitelist group.
+         * @param ipList (String) The IP addresses in the whitelist group.
          * 
          * @return builder
          * 
@@ -92,7 +92,7 @@ public final class GatewaySecurityIpArrayArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name The whitelist group name.
+         * @param name (String) The whitelist group name.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class GatewaySecurityIpArrayArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param name The whitelist group name.
+         * @param name (String) The whitelist group name.
          * 
          * @return builder
          * 

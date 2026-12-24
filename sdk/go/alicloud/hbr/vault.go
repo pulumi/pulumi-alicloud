@@ -68,21 +68,21 @@ import (
 type Vault struct {
 	pulumi.CustomResourceState
 
-	// (Available since v1.243.0) The time when the backup vault was created.
+	// (String, Available since v1.243.0) The time when the backup vault was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The description of Vault. Defaults to an empty string.
+	// The description of Vault. The default is an empty string.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+	// Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
 	// - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
 	// - `KMS`: Use Alibaba Cloud Kms to encryption.
 	EncryptType pulumi.StringOutput `pulumi:"encryptType"`
-	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
 	KmsKeyId pulumi.StringPtrOutput `pulumi:"kmsKeyId"`
-	// (Available since v1.243.0) The ID of the region in which the backup vault resides.
+	// (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the Vault.
+	// (String) The status of the Vault.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapOutput `pulumi:"tags"`
@@ -92,7 +92,9 @@ type Vault struct {
 	VaultStorageClass pulumi.StringOutput `pulumi:"vaultStorageClass"`
 	// The type of Vault. Valid values:
 	// - `STANDARD`: Standard backup vault.
-	// - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+	// - `OTS_BACKUP`: Backup vault for Tablestore.
+	//
+	// > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
 	VaultType pulumi.StringOutput `pulumi:"vaultType"`
 	// Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
 	WormEnabled pulumi.BoolPtrOutput `pulumi:"wormEnabled"`
@@ -131,21 +133,21 @@ func GetVault(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Vault resources.
 type vaultState struct {
-	// (Available since v1.243.0) The time when the backup vault was created.
+	// (String, Available since v1.243.0) The time when the backup vault was created.
 	CreateTime *string `pulumi:"createTime"`
-	// The description of Vault. Defaults to an empty string.
+	// The description of Vault. The default is an empty string.
 	Description *string `pulumi:"description"`
-	// Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+	// Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
 	// - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
 	// - `KMS`: Use Alibaba Cloud Kms to encryption.
 	EncryptType *string `pulumi:"encryptType"`
-	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
-	// (Available since v1.243.0) The ID of the region in which the backup vault resides.
+	// (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
 	RegionId *string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the Vault.
+	// (String) The status of the Vault.
 	Status *string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -155,28 +157,30 @@ type vaultState struct {
 	VaultStorageClass *string `pulumi:"vaultStorageClass"`
 	// The type of Vault. Valid values:
 	// - `STANDARD`: Standard backup vault.
-	// - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+	// - `OTS_BACKUP`: Backup vault for Tablestore.
+	//
+	// > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
 	VaultType *string `pulumi:"vaultType"`
 	// Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
 	WormEnabled *bool `pulumi:"wormEnabled"`
 }
 
 type VaultState struct {
-	// (Available since v1.243.0) The time when the backup vault was created.
+	// (String, Available since v1.243.0) The time when the backup vault was created.
 	CreateTime pulumi.StringPtrInput
-	// The description of Vault. Defaults to an empty string.
+	// The description of Vault. The default is an empty string.
 	Description pulumi.StringPtrInput
-	// Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+	// Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
 	// - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
 	// - `KMS`: Use Alibaba Cloud Kms to encryption.
 	EncryptType pulumi.StringPtrInput
-	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
 	KmsKeyId pulumi.StringPtrInput
-	// (Available since v1.243.0) The ID of the region in which the backup vault resides.
+	// (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
 	RegionId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the Vault.
+	// (String) The status of the Vault.
 	Status pulumi.StringPtrInput
 	// The tag of the resource.
 	Tags pulumi.StringMapInput
@@ -186,7 +190,9 @@ type VaultState struct {
 	VaultStorageClass pulumi.StringPtrInput
 	// The type of Vault. Valid values:
 	// - `STANDARD`: Standard backup vault.
-	// - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+	// - `OTS_BACKUP`: Backup vault for Tablestore.
+	//
+	// > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
 	VaultType pulumi.StringPtrInput
 	// Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
 	WormEnabled pulumi.BoolPtrInput
@@ -203,13 +209,13 @@ func VaultExists(ctx *pulumi.Context,
 }
 
 type vaultArgs struct {
-	// The description of Vault. Defaults to an empty string.
+	// The description of Vault. The default is an empty string.
 	Description *string `pulumi:"description"`
-	// Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+	// Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
 	// - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
 	// - `KMS`: Use Alibaba Cloud Kms to encryption.
 	EncryptType *string `pulumi:"encryptType"`
-	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
 	KmsKeyId *string `pulumi:"kmsKeyId"`
 	// The ID of the resource group.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
@@ -221,7 +227,9 @@ type vaultArgs struct {
 	VaultStorageClass *string `pulumi:"vaultStorageClass"`
 	// The type of Vault. Valid values:
 	// - `STANDARD`: Standard backup vault.
-	// - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+	// - `OTS_BACKUP`: Backup vault for Tablestore.
+	//
+	// > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
 	VaultType *string `pulumi:"vaultType"`
 	// Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
 	WormEnabled *bool `pulumi:"wormEnabled"`
@@ -229,13 +237,13 @@ type vaultArgs struct {
 
 // The set of arguments for constructing a Vault resource.
 type VaultArgs struct {
-	// The description of Vault. Defaults to an empty string.
+	// The description of Vault. The default is an empty string.
 	Description pulumi.StringPtrInput
-	// Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+	// Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
 	// - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
 	// - `KMS`: Use Alibaba Cloud Kms to encryption.
 	EncryptType pulumi.StringPtrInput
-	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+	// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
 	KmsKeyId pulumi.StringPtrInput
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringPtrInput
@@ -247,7 +255,9 @@ type VaultArgs struct {
 	VaultStorageClass pulumi.StringPtrInput
 	// The type of Vault. Valid values:
 	// - `STANDARD`: Standard backup vault.
-	// - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+	// - `OTS_BACKUP`: Backup vault for Tablestore.
+	//
+	// > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
 	VaultType pulumi.StringPtrInput
 	// Indicates whether the immutable backup feature is enabled. Valid values: `true`, `false`.
 	WormEnabled pulumi.BoolPtrInput
@@ -340,29 +350,29 @@ func (o VaultOutput) ToVaultOutputWithContext(ctx context.Context) VaultOutput {
 	return o
 }
 
-// (Available since v1.243.0) The time when the backup vault was created.
+// (String, Available since v1.243.0) The time when the backup vault was created.
 func (o VaultOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of Vault. Defaults to an empty string.
+// The description of Vault. The default is an empty string.
 func (o VaultOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Source Encryption Type，It is valid only when vaultType is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
+// Source Encryption Type，It is valid only when `vaultType` is `STANDARD` or `OTS_BACKUP`. Default value: `HBR_PRIVATE`. Valid values:
 // - `HBR_PRIVATE`: HBR is fully hosted, uses the backup service's own encryption method.
 // - `KMS`: Use Alibaba Cloud Kms to encryption.
 func (o VaultOutput) EncryptType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.EncryptType }).(pulumi.StringOutput)
 }
 
-// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when encryptType is `KMS`.
+// The key id or alias name of Alibaba Cloud Kms. It is required and valid only when `encryptType` is `KMS`.
 func (o VaultOutput) KmsKeyId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringPtrOutput { return v.KmsKeyId }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.243.0) The ID of the region in which the backup vault resides.
+// (String, Available since v1.243.0) The ID of the region in which the backup vault resides.
 func (o VaultOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -372,7 +382,7 @@ func (o VaultOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the Vault.
+// (String) The status of the Vault.
 func (o VaultOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
@@ -394,7 +404,9 @@ func (o VaultOutput) VaultStorageClass() pulumi.StringOutput {
 
 // The type of Vault. Valid values:
 // - `STANDARD`: Standard backup vault.
-// - `OTS_BACKUP`: Backup vault for Tablestore. **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
+// - `OTS_BACKUP`: Backup vault for Tablestore.
+//
+// > **NOTE:** We recommend that you use `STANDARD`. The cloud backup product will upgrade the backup vault, and the `vaultType` will be changed from `OTS_BACKUP` to `STANDARD`.
 func (o VaultOutput) VaultType() pulumi.StringOutput {
 	return o.ApplyT(func(v *Vault) pulumi.StringOutput { return v.VaultType }).(pulumi.StringOutput)
 }

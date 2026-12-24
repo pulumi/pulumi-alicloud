@@ -16,9 +16,9 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// <summary>
         /// Alert condition for multiple metrics.
         /// </summary>
-        public readonly Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult CompositeExpression;
+        public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult> CompositeExpressions;
         /// <summary>
-        /// Alarm contact groups.
+        /// (String) Alarm contact groups.
         /// </summary>
         public readonly string ContactGroups;
         /// <summary>
@@ -27,19 +27,19 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// </summary>
         public readonly string Dimensions;
         /// <summary>
-        /// The time range during which the alert rule is effective.
+        /// (String) The time range during which the alert rule is effective.
         /// </summary>
         public readonly string EffectiveInterval;
         /// <summary>
-        /// Subject of alert emails.
+        /// (String) Subject of alert emails.
         /// </summary>
         public readonly string EmailSubject;
         /// <summary>
         /// The trigger conditions for alert levels.
         /// </summary>
-        public readonly Outputs.GetServiceMetricAlarmRulesRuleEscalationsResult Escalations;
+        public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleEscalationResult> Escalations;
         /// <summary>
-        /// The ID of the resource supplied above.
+        /// (String) The ID of the resource supplied above.
         /// </summary>
         public readonly string Id;
         /// <summary>
@@ -67,23 +67,23 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// </summary>
         public readonly string Namespace;
         /// <summary>
-        /// The policy to apply when no monitoring data is available.
+        /// (String) The policy to apply when no monitoring data is available.
         /// </summary>
         public readonly string NoDataPolicy;
         /// <summary>
-        /// The time range during which the alarm rule is inactive.
+        /// (String) The time range during which the alarm rule is inactive.
         /// </summary>
         public readonly string NoEffectiveInterval;
         /// <summary>
-        /// The statistical period of the metric.
+        /// (Int) Aggregation period of the metric.
         /// </summary>
         public readonly string Period;
         /// <summary>
         /// Prometheus alert.
         /// </summary>
-        public readonly Outputs.GetServiceMetricAlarmRulesRulePrometheusResult Prometheus;
+        public readonly ImmutableArray<Outputs.GetServiceMetricAlarmRulesRulePrometheusResult> Prometheuses;
         /// <summary>
-        /// Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
+        /// (String) Resource information, for example: `[{"instanceId":"i-uf6j91r34rnwawoo****"}]`, `[{"userId":"100931896542****"}]`.
         /// </summary>
         public readonly string Resources;
         /// <summary>
@@ -95,15 +95,15 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// </summary>
         public readonly string RuleName;
         /// <summary>
-        /// Specifies whether to send recovery notifications.
+        /// (Bool) Specifies whether to send recovery notifications.
         /// </summary>
         public readonly bool SendOk;
         /// <summary>
-        /// Channel silence period.
+        /// (String) Channel silence period.
         /// </summary>
         public readonly string SilenceTime;
         /// <summary>
-        /// The type of the alarm rule.
+        /// (String) The type of the alarm rule.
         /// </summary>
         public readonly string SourceType;
         /// <summary>
@@ -113,13 +113,13 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
         /// </summary>
         public readonly bool Status;
         /// <summary>
-        /// The URL address specified for callback when an alert is triggered.
+        /// (String) The URL address specified for callback when an alert is triggered.
         /// </summary>
         public readonly string Webhook;
 
         [OutputConstructor]
         private GetServiceMetricAlarmRulesRuleResult(
-            Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult compositeExpression,
+            ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleCompositeExpressionResult> compositeExpressions,
 
             string contactGroups,
 
@@ -129,7 +129,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
 
             string emailSubject,
 
-            Outputs.GetServiceMetricAlarmRulesRuleEscalationsResult escalations,
+            ImmutableArray<Outputs.GetServiceMetricAlarmRulesRuleEscalationResult> escalations,
 
             string id,
 
@@ -147,7 +147,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
 
             string period,
 
-            Outputs.GetServiceMetricAlarmRulesRulePrometheusResult prometheus,
+            ImmutableArray<Outputs.GetServiceMetricAlarmRulesRulePrometheusResult> prometheuses,
 
             string resources,
 
@@ -163,7 +163,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
 
             string webhook)
         {
-            CompositeExpression = compositeExpression;
+            CompositeExpressions = compositeExpressions;
             ContactGroups = contactGroups;
             Dimensions = dimensions;
             EffectiveInterval = effectiveInterval;
@@ -177,7 +177,7 @@ namespace Pulumi.AliCloud.CloudMonitor.Outputs
             NoDataPolicy = noDataPolicy;
             NoEffectiveInterval = noEffectiveInterval;
             Period = period;
-            Prometheus = prometheus;
+            Prometheuses = prometheuses;
             Resources = resources;
             RuleName = ruleName;
             SendOk = sendOk;

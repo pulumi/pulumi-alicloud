@@ -144,28 +144,28 @@ public class Application extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.aiDbClusterId);
     }
     /**
-     * The type of the application. Valid value `polarclaw`.
+     * The type of the application. Supported values:
      * 
      */
     @Export(name="applicationType", refs={String.class}, tree="[0]")
     private Output<String> applicationType;
 
     /**
-     * @return The type of the application. Valid value `polarclaw`.
+     * @return The type of the application. Supported values:
      * 
      */
     public Output<String> applicationType() {
         return this.applicationType;
     }
     /**
-     * The architecture of the application. Valid value `x86`.
+     * The CPU architecture of the application. Supported values:
      * 
      */
     @Export(name="architecture", refs={String.class}, tree="[0]")
     private Output<String> architecture;
 
     /**
-     * @return The architecture of the application. Valid value `x86`.
+     * @return The CPU architecture of the application. Supported values:
      * 
      */
     public Output<String> architecture() {
@@ -312,14 +312,20 @@ public class Application extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.modelName);
     }
     /**
-     * The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+     * The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
      * 
      */
     @Export(name="modifyMode", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> modifyMode;
 
     /**
-     * @return The method for modifying the IP whitelist. Valid values are `Cover`, `Append`, `Delete`.
+     * @return The method for modifying the IP whitelist. Supported values:
+     * - `Cover`: Overwrites the original IP whitelist (default).
+     * - `Append`: Appends IP addresses.
+     * - `Delete`: Deletes IP addresses.
      * 
      */
     public Output<Optional<String>> modifyMode() {
@@ -355,6 +361,7 @@ public class Application extends com.pulumi.resources.CustomResource {
     }
     /**
      * The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -363,6 +370,7 @@ public class Application extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The subscription duration in months. It is valid when `payType` is `PrePaid`. Valid values: `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `12`, `24`, `36`.
+     * 
      * &gt; **NOTE:** The attribute `period` is only used to create Subscription instance. Once effect, it will not be modified that means running `pulumi up` will not effect the resource.
      * 
      */
@@ -426,14 +434,14 @@ public class Application extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.securityIpLists);
     }
     /**
-     * The status of the application.
+     * (String) The status of the application.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the application.
+     * @return (String) The status of the application.
      * 
      */
     public Output<String> status() {

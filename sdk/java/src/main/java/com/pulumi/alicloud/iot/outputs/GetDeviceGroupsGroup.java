@@ -12,37 +12,37 @@ import java.util.Objects;
 @CustomType
 public final class GetDeviceGroupsGroup {
     /**
-     * @return The Group CreateTime.
+     * @return (String) The Group CreateTime.
      * 
      */
     private String createTime;
     /**
-     * @return The Group Number of activated devices.
+     * @return (String) The Group Number of activated devices.
      * 
      */
     private String deviceActive;
     /**
-     * @return The Group Total number of devices.
+     * @return (String) The Group Total number of devices.
      * 
      */
     private String deviceCount;
     /**
-     * @return The Group Number of online devices.
+     * @return (String) The Group Number of online devices.
      * 
      */
     private String deviceOnline;
     /**
-     * @return The Error_Message of the device group.
+     * @return (String) The `errorMessage` of the device group.
      * 
      */
     private String errorMessage;
     /**
-     * @return The GroupDesc of the device group.
+     * @return (String) The GroupDesc of the device group.
      * 
      */
     private String groupDesc;
     /**
-     * @return The GroupId of the device group.
+     * @return (String) The GroupId of the device group.
      * 
      */
     private String groupId;
@@ -52,61 +52,61 @@ public final class GetDeviceGroupsGroup {
      */
     private String groupName;
     /**
-     * @return The ID of the device group.
+     * @return (String) The ID of the device group.
      * 
      */
     private String id;
     /**
-     * @return Whether the call is successful.
+     * @return (Bool) Whether the call is successful.
      * 
      */
     private Boolean success;
 
     private GetDeviceGroupsGroup() {}
     /**
-     * @return The Group CreateTime.
+     * @return (String) The Group CreateTime.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The Group Number of activated devices.
+     * @return (String) The Group Number of activated devices.
      * 
      */
     public String deviceActive() {
         return this.deviceActive;
     }
     /**
-     * @return The Group Total number of devices.
+     * @return (String) The Group Total number of devices.
      * 
      */
     public String deviceCount() {
         return this.deviceCount;
     }
     /**
-     * @return The Group Number of online devices.
+     * @return (String) The Group Number of online devices.
      * 
      */
     public String deviceOnline() {
         return this.deviceOnline;
     }
     /**
-     * @return The Error_Message of the device group.
+     * @return (String) The `errorMessage` of the device group.
      * 
      */
     public String errorMessage() {
         return this.errorMessage;
     }
     /**
-     * @return The GroupDesc of the device group.
+     * @return (String) The GroupDesc of the device group.
      * 
      */
     public String groupDesc() {
         return this.groupDesc;
     }
     /**
-     * @return The GroupId of the device group.
+     * @return (String) The GroupId of the device group.
      * 
      */
     public String groupId() {
@@ -120,14 +120,14 @@ public final class GetDeviceGroupsGroup {
         return this.groupName;
     }
     /**
-     * @return The ID of the device group.
+     * @return (String) The ID of the device group.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Whether the call is successful.
+     * @return (Bool) Whether the call is successful.
      * 
      */
     public Boolean success() {

@@ -11,62 +11,62 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesSlbRule {
     /**
-     * @return Domain name in the HTTP request where the rule applies (e.g. &#34;*.aliyun.com&#34;).
+     * @return (String) Domain name in the HTTP request where the rule applies (e.g. &#34;*.aliyun.com&#34;).
      * 
      */
     private String domain;
     /**
-     * @return Rule ID.
+     * @return (String) Rule ID.
      * 
      */
     private String id;
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     private String name;
     /**
-     * @return ID of the linked VServer group.
+     * @return (String) ID of the linked VServer group.
      * 
      */
     private String serverGroupId;
     /**
-     * @return Path in the HTTP request where the rule applies (e.g. &#34;/image&#34;).
+     * @return (String) Path in the HTTP request where the rule applies (e.g. &#34;/image&#34;).
      * 
      */
     private String url;
 
     private GetRulesSlbRule() {}
     /**
-     * @return Domain name in the HTTP request where the rule applies (e.g. &#34;*.aliyun.com&#34;).
+     * @return (String) Domain name in the HTTP request where the rule applies (e.g. &#34;*.aliyun.com&#34;).
      * 
      */
     public String domain() {
         return this.domain;
     }
     /**
-     * @return Rule ID.
+     * @return (String) Rule ID.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Rule name.
+     * @return (String) Rule name.
      * 
      */
     public String name() {
         return this.name;
     }
     /**
-     * @return ID of the linked VServer group.
+     * @return (String) ID of the linked VServer group.
      * 
      */
     public String serverGroupId() {
         return this.serverGroupId;
     }
     /**
-     * @return Path in the HTTP request where the rule applies (e.g. &#34;/image&#34;).
+     * @return (String) Path in the HTTP request where the rule applies (e.g. &#34;/image&#34;).
      * 
      */
     public String url() {

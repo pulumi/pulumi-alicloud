@@ -87,7 +87,7 @@ type ControlPolicy struct {
 	// The new name of the access control policy.
 	// The name must be 1 to 128 characters in length. The name can contain letters, digits, and hyphens (-) and must start with a letter.
 	ControlPolicyName pulumi.StringOutput `pulumi:"controlPolicyName"`
-	// The time when the access control policy was created.
+	// (String) The time when the access control policy was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The new description of the access control policy.
 	// The description must be 1 to 1,024 characters in length. The description can contain letters, digits, underscores (\_), and hyphens (-) and must start with a letter.
@@ -149,7 +149,7 @@ type controlPolicyState struct {
 	// The new name of the access control policy.
 	// The name must be 1 to 128 characters in length. The name can contain letters, digits, and hyphens (-) and must start with a letter.
 	ControlPolicyName *string `pulumi:"controlPolicyName"`
-	// The time when the access control policy was created.
+	// (String) The time when the access control policy was created.
 	CreateTime *string `pulumi:"createTime"`
 	// The new description of the access control policy.
 	// The description must be 1 to 1,024 characters in length. The description can contain letters, digits, underscores (\_), and hyphens (-) and must start with a letter.
@@ -173,7 +173,7 @@ type ControlPolicyState struct {
 	// The new name of the access control policy.
 	// The name must be 1 to 128 characters in length. The name can contain letters, digits, and hyphens (-) and must start with a letter.
 	ControlPolicyName pulumi.StringPtrInput
-	// The time when the access control policy was created.
+	// (String) The time when the access control policy was created.
 	CreateTime pulumi.StringPtrInput
 	// The new description of the access control policy.
 	// The description must be 1 to 1,024 characters in length. The description can contain letters, digits, underscores (\_), and hyphens (-) and must start with a letter.
@@ -341,7 +341,7 @@ func (o ControlPolicyOutput) ControlPolicyName() pulumi.StringOutput {
 	return o.ApplyT(func(v *ControlPolicy) pulumi.StringOutput { return v.ControlPolicyName }).(pulumi.StringOutput)
 }
 
-// The time when the access control policy was created.
+// (String) The time when the access control policy was created.
 func (o ControlPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *ControlPolicy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }

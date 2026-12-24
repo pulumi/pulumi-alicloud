@@ -13,7 +13,7 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
     public sealed class DirectoryPasswordPolicyGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether to restrict login after Password Expiration
+        /// (Bool) Whether to restrict login after Password Expiration
         /// </summary>
         [Input("hardExpire")]
         public Input<bool>? HardExpire { get; set; }
@@ -31,7 +31,7 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
         public Input<int>? MaxPasswordAge { get; set; }
 
         /// <summary>
-        /// Maximum password length.
+        /// (Int) Maximum password length.
         /// </summary>
         [Input("maxPasswordLength")]
         public Input<int>? MaxPasswordLength { get; set; }
@@ -61,25 +61,25 @@ namespace Pulumi.AliCloud.CloudSso.Inputs
         public Input<int>? PasswordReusePrevention { get; set; }
 
         /// <summary>
-        /// Whether lowercase letters are required in the password.
+        /// (Bool) Whether lowercase letters are required in the password.
         /// </summary>
         [Input("requireLowerCaseChars")]
         public Input<bool>? RequireLowerCaseChars { get; set; }
 
         /// <summary>
-        /// Whether numbers are required in the password.
+        /// (Bool) Whether numbers are required in the password.
         /// </summary>
         [Input("requireNumbers")]
         public Input<bool>? RequireNumbers { get; set; }
 
         /// <summary>
-        /// Whether symbols are required in the password.
+        /// (Bool) Whether symbols are required in the password.
         /// </summary>
         [Input("requireSymbols")]
         public Input<bool>? RequireSymbols { get; set; }
 
         /// <summary>
-        /// Whether uppercase letters are required in the password.
+        /// (Bool) Whether uppercase letters are required in the password.
         /// </summary>
         [Input("requireUpperCaseChars")]
         public Input<bool>? RequireUpperCaseChars { get; set; }

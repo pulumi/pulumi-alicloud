@@ -31,14 +31,14 @@ public final class RouterExpressConnectRouterRegionArgs extends com.pulumi.resou
     }
 
     /**
-     * Represents the forwarding mode of the current region.
+     * Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
      * 
      */
     @Import(name="transitMode")
     private @Nullable Output<String> transitMode;
 
     /**
-     * @return Represents the forwarding mode of the current region.
+     * @return Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
      * 
      */
     public Optional<Output<String>> transitMode() {
@@ -92,7 +92,7 @@ public final class RouterExpressConnectRouterRegionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param transitMode Represents the forwarding mode of the current region.
+         * @param transitMode Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
          * 
          * @return builder
          * 
@@ -103,7 +103,7 @@ public final class RouterExpressConnectRouterRegionArgs extends com.pulumi.resou
         }
 
         /**
-         * @param transitMode Represents the forwarding mode of the current region.
+         * @param transitMode Represents the forwarding mode of the current region. Valid values: `NearBy`, `ECMP`.
          * 
          * @return builder
          * 

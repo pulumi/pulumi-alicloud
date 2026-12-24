@@ -12,27 +12,27 @@ import java.util.Objects;
 @CustomType
 public final class GetInstancesInstance {
     /**
-     * @return The timestamp (in seconds) indicating when the WAF instance expires.
+     * @return (Int) The timestamp (in seconds) indicating when the WAF instance expires.
      * 
      */
     private Integer endDate;
     /**
-     * @return The ID of the WAF instance.
+     * @return (String) The ID of the WAF instance.
      * 
      */
     private String id;
     /**
-     * @return Indicates whether the WAF instance has overdue payments.
+     * @return (Int) Indicates whether the WAF instance has overdue payments.
      * 
      */
     private Integer inDebt;
     /**
-     * @return The ID of WAF the instance.
+     * @return (String) The ID of WAF the instance.
      * 
      */
     private String instanceId;
     /**
-     * @return The number of days before the trial period of the WAF instance expires.
+     * @return (Int) The number of days before the trial period of the WAF instance expires.
      * 
      */
     private Integer remainDay;
@@ -41,44 +41,48 @@ public final class GetInstancesInstance {
      * 
      */
     private Integer status;
+    /**
+     * @return (String) The billing method of the WAF instance.
+     * 
+     */
     private String subscriptionType;
     /**
-     * @return Indicates whether this is a trial instance.
+     * @return (Int) Indicates whether this is a trial instance.
      * 
      */
     private Integer trial;
 
     private GetInstancesInstance() {}
     /**
-     * @return The timestamp (in seconds) indicating when the WAF instance expires.
+     * @return (Int) The timestamp (in seconds) indicating when the WAF instance expires.
      * 
      */
     public Integer endDate() {
         return this.endDate;
     }
     /**
-     * @return The ID of the WAF instance.
+     * @return (String) The ID of the WAF instance.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return Indicates whether the WAF instance has overdue payments.
+     * @return (Int) Indicates whether the WAF instance has overdue payments.
      * 
      */
     public Integer inDebt() {
         return this.inDebt;
     }
     /**
-     * @return The ID of WAF the instance.
+     * @return (String) The ID of WAF the instance.
      * 
      */
     public String instanceId() {
         return this.instanceId;
     }
     /**
-     * @return The number of days before the trial period of the WAF instance expires.
+     * @return (Int) The number of days before the trial period of the WAF instance expires.
      * 
      */
     public Integer remainDay() {
@@ -91,11 +95,15 @@ public final class GetInstancesInstance {
     public Integer status() {
         return this.status;
     }
+    /**
+     * @return (String) The billing method of the WAF instance.
+     * 
+     */
     public String subscriptionType() {
         return this.subscriptionType;
     }
     /**
-     * @return Indicates whether this is a trial instance.
+     * @return (Int) Indicates whether this is a trial instance.
      * 
      */
     public Integer trial() {

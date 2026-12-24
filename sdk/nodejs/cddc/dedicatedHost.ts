@@ -131,7 +131,7 @@ export class DedicatedHost extends pulumi.CustomResource {
      */
     declare public readonly dedicatedHostGroupId: pulumi.Output<string>;
     /**
-     * The ID of the host.
+     * (String) The ID of the host.
      */
     declare public /*out*/ readonly dedicatedHostId: pulumi.Output<string>;
     /**
@@ -147,7 +147,9 @@ export class DedicatedHost extends pulumi.CustomResource {
      */
     declare public readonly imageCategory: pulumi.Output<string | undefined>;
     /**
-     * Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * Host password.
+     *
+     * > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      */
     declare public readonly osPassword: pulumi.Output<string | undefined>;
     /**
@@ -159,7 +161,7 @@ export class DedicatedHost extends pulumi.CustomResource {
      */
     declare public readonly period: pulumi.Output<string | undefined>;
     /**
-     * The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+     * (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -267,7 +269,7 @@ export interface DedicatedHostState {
      */
     dedicatedHostGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the host.
+     * (String) The ID of the host.
      */
     dedicatedHostId?: pulumi.Input<string | undefined>;
     /**
@@ -283,7 +285,9 @@ export interface DedicatedHostState {
      */
     imageCategory?: pulumi.Input<string | undefined>;
     /**
-     * Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * Host password.
+     *
+     * > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      */
     osPassword?: pulumi.Input<string | undefined>;
     /**
@@ -295,7 +299,7 @@ export interface DedicatedHostState {
      */
     period?: pulumi.Input<string | undefined>;
     /**
-     * The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
+     * (String) The state of the host. Valid values: `0:` The host is being created. `1`: The host is running. `2`: The host is faulty. `3`: The host is ready for deactivation. `4`: The host is being maintained. `5`: The host is deactivated. `6`: The host is restarting. `7`: The host is locked.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -348,7 +352,9 @@ export interface DedicatedHostArgs {
      */
     imageCategory?: pulumi.Input<string | undefined>;
     /**
-     * Host password. **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
+     * Host password.
+     *
+     * > **NOTE:** The creation of a host password is supported only when the database type is `Tair-PMem`.
      */
     osPassword?: pulumi.Input<string | undefined>;
     /**

@@ -12,17 +12,17 @@ import java.util.Objects;
 @CustomType
 public final class GetInstanceAttachmentsAttachment {
     /**
-     * @return The time when the network is associated with the CEN instance.
+     * @return (String) The time when the network is associated with the CEN instance.
      * 
      */
     private String childInstanceAttachTime;
     /**
-     * @return The ID of the network.
+     * @return (String) The ID of the network.
      * 
      */
     private String childInstanceId;
     /**
-     * @return The ID of the account to which the network belongs.
+     * @return (Int) The ID of the account to which the network belongs.
      * 
      */
     private Integer childInstanceOwnerId;
@@ -37,7 +37,7 @@ public final class GetInstanceAttachmentsAttachment {
      */
     private String childInstanceType;
     /**
-     * @return The ID of the CEN Instance Attachment.
+     * @return (String) The ID of the CEN Instance Attachment.
      * 
      */
     private String id;
@@ -47,28 +47,28 @@ public final class GetInstanceAttachmentsAttachment {
      */
     private String instanceId;
     /**
-     * @return The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+     * @return The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
      * 
      */
     private String status;
 
     private GetInstanceAttachmentsAttachment() {}
     /**
-     * @return The time when the network is associated with the CEN instance.
+     * @return (String) The time when the network is associated with the CEN instance.
      * 
      */
     public String childInstanceAttachTime() {
         return this.childInstanceAttachTime;
     }
     /**
-     * @return The ID of the network.
+     * @return (String) The ID of the network.
      * 
      */
     public String childInstanceId() {
         return this.childInstanceId;
     }
     /**
-     * @return The ID of the account to which the network belongs.
+     * @return (Int) The ID of the account to which the network belongs.
      * 
      */
     public Integer childInstanceOwnerId() {
@@ -89,7 +89,7 @@ public final class GetInstanceAttachmentsAttachment {
         return this.childInstanceType;
     }
     /**
-     * @return The ID of the CEN Instance Attachment.
+     * @return (String) The ID of the CEN Instance Attachment.
      * 
      */
     public String id() {
@@ -103,7 +103,7 @@ public final class GetInstanceAttachmentsAttachment {
         return this.instanceId;
     }
     /**
-     * @return The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`.
+     * @return The status of the Cen Child Instance Attachment. Valid value: `Attaching`, `Attached` and `Aetaching`. Valid values: `Aetaching`, `Attached`, `Attaching`.
      * 
      */
     public String status() {

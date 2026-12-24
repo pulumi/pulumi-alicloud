@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.DatabaseFilesystem.Outputs
     public sealed class GetInstancesInstanceEcsListResult
     {
         /// <summary>
-        /// The ID of the ECS instance.
+        /// (String) The ID of the ECS instance.
         /// </summary>
         public readonly string EcsId;
 

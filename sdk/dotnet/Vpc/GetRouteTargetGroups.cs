@@ -607,6 +607,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The member list of the route target group.
         /// In active/standby mode, the following restrictions apply to route target group members:
+        /// 
         /// 1. The route target group must contain exactly two members.
         /// 2. The route target group members must belong to different zones. See `RouteTargetMemberList` below.
         /// </summary>
@@ -685,6 +686,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// The member list of the route target group.
         /// In active/standby mode, the following restrictions apply to route target group members:
+        /// 
         /// 1. The route target group must contain exactly two members.
         /// 2. The route target group members must belong to different zones. See `RouteTargetMemberList` below.
         /// </summary>
@@ -723,7 +725,7 @@ namespace Pulumi.AliCloud.Vpc
     public sealed class GetRouteTargetGroupsResult
     {
         /// <summary>
-        /// A list of Route Target Group Entries. Each element contains the following attributes:
+        /// A list of Route Target Group Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteTargetGroupsGroupResult> Groups;
         /// <summary>
@@ -731,21 +733,21 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Route Target Group IDs.
+        /// (List) A list of Route Target Group IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Route Target Groups.
+        /// (List) A list of name of Route Target Groups.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// The ID of the resource group to which the route target group belongs.
+        /// (String) The ID of the resource group to which the route target group belongs.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The ID of the route target group.
+        /// (String) The ID of the route target group.
         /// </summary>
         public readonly string? RouteTargetGroupId;
         /// <summary>
@@ -753,11 +755,11 @@ namespace Pulumi.AliCloud.Vpc
         /// </summary>
         public readonly ImmutableArray<Outputs.GetRouteTargetGroupsRouteTargetMemberListResult> RouteTargetMemberLists;
         /// <summary>
-        /// The tags of the route target group.
+        /// (Map) The tags of the route target group.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The ID of the VPC to which the route target group belongs.
+        /// (String) The ID of the VPC to which the route target group belongs.
         /// </summary>
         public readonly string? VpcId;
 

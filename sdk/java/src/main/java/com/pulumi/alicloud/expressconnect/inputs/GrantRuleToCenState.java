@@ -46,14 +46,14 @@ public final class GrantRuleToCenState extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * (Available since v1.263.0) The time when the instance was created.
+     * (String, Available since v1.263.0) The time when the instance was created.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return (Available since v1.263.0) The time when the instance was created.
+     * @return (String, Available since v1.263.0) The time when the instance was created.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -145,7 +145,7 @@ public final class GrantRuleToCenState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime (Available since v1.263.0) The time when the instance was created.
+         * @param createTime (String, Available since v1.263.0) The time when the instance was created.
          * 
          * @return builder
          * 
@@ -156,7 +156,7 @@ public final class GrantRuleToCenState extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param createTime (Available since v1.263.0) The time when the instance was created.
+         * @param createTime (String, Available since v1.263.0) The time when the instance was created.
          * 
          * @return builder
          * 

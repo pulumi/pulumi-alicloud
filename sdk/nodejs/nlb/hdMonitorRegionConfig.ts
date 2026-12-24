@@ -87,7 +87,7 @@ export class HdMonitorRegionConfig extends pulumi.CustomResource {
      */
     declare public readonly metricStore: pulumi.Output<string>;
     /**
-     * The ID of the region in which the resource resides.
+     * (String) The ID of the region in which the resource resides.
      */
     declare public /*out*/ readonly regionId: pulumi.Output<string>;
 
@@ -137,7 +137,7 @@ export interface HdMonitorRegionConfigState {
      */
     metricStore?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the region in which the resource resides.
+     * (String) The ID of the region in which the resource resides.
      */
     regionId?: pulumi.Input<string | undefined>;
 }

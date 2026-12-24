@@ -78,7 +78,7 @@ public final class RewriteUrlRuleArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
      * ‒ on: open.
      * ‒ off: close.
      * 
@@ -87,7 +87,7 @@ public final class RewriteUrlRuleArgs extends com.pulumi.resources.ResourceArgs 
     private @Nullable Output<String> ruleEnable;
 
     /**
-     * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+     * @return Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
      * ‒ on: open.
      * ‒ off: close.
      * 
@@ -289,7 +289,7 @@ public final class RewriteUrlRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+         * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
          * ‒ on: open.
          * ‒ off: close.
          * 
@@ -302,7 +302,7 @@ public final class RewriteUrlRuleArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
+         * @param ruleEnable Rule switch. When adding global configuration, this parameter does not need to be set. Value range: Valid values: `on`, `off`.
          * ‒ on: open.
          * ‒ off: close.
          * 

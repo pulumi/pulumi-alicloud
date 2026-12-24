@@ -11,26 +11,26 @@ import java.util.Objects;
 @CustomType
 public final class GetHybridMonitorDatasDataLabel {
     /**
-     * @return Label key.
+     * @return (String) Label key.
      * 
      */
     private String key;
     /**
-     * @return Label value.
+     * @return (String) Label value.
      * 
      */
     private String value;
 
     private GetHybridMonitorDatasDataLabel() {}
     /**
-     * @return Label key.
+     * @return (String) Label key.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Label value.
+     * @return (String) Label value.
      * 
      */
     public String value() {

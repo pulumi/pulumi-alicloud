@@ -38,6 +38,7 @@ namespace Pulumi.AliCloud.ResourceManager.Inputs
         /// The type of the delivery destination.
         /// 
         /// Valid values:
+        /// 
         /// - SLS
         /// </summary>
         [Input("targetType")]

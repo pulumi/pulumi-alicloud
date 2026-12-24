@@ -21,13 +21,13 @@ public final class GetPortfoliosResult {
      */
     private String id;
     /**
-     * @return A list of Portfolio IDs.
+     * @return (List) A list of Portfolio IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of name of Portfolios.
+     * @return (List) A list of name of Portfolios.
      * 
      */
     private List<String> names;
@@ -35,7 +35,7 @@ public final class GetPortfoliosResult {
     private @Nullable Integer pageNumber;
     private @Nullable Integer pageSize;
     /**
-     * @return A list of Portfolio Entries. Each element contains the following attributes:
+     * @return A list of Portfolio Entries.
      * 
      */
     private List<GetPortfoliosPortfolio> portfolios;
@@ -53,7 +53,7 @@ public final class GetPortfoliosResult {
         return this.id;
     }
     /**
-     * @return A list of Portfolio IDs.
+     * @return (List) A list of Portfolio IDs.
      * 
      */
     public List<String> ids() {
@@ -63,7 +63,7 @@ public final class GetPortfoliosResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of name of Portfolios.
+     * @return (List) A list of name of Portfolios.
      * 
      */
     public List<String> names() {
@@ -79,7 +79,7 @@ public final class GetPortfoliosResult {
         return Optional.ofNullable(this.pageSize);
     }
     /**
-     * @return A list of Portfolio Entries. Each element contains the following attributes:
+     * @return A list of Portfolio Entries.
      * 
      */
     public List<GetPortfoliosPortfolio> portfolios() {

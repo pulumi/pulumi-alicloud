@@ -17,6 +17,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** The DynamoDB type account does not support deletion. When destroying the Terraform resource, the DynamoDB account will be removed from state but not deleted from the cloud.
  *
+ * > **NOTE:** The password source (`accountPassword`, `accountPasswordWo` or `kmsEncryptedPassword`) and the write-only companion `accountPasswordWoVersion` are not returned by the API and must be manually configured after import.
+ *
  * ## Example Usage
  *
  * ```typescript
@@ -64,6 +66,8 @@ import * as utilities from "../utilities";
  * ```sh
  * $ pulumi import alicloud:polardb/account:Account example <db_cluster_id>:<account_name>
  * ```
+ *
+ * After importing, configure a password source (`accountPassword`, `accountPasswordWo` or `kmsEncryptedPassword`) manually; for write-only passwords also configure the matching `accountPasswordWoVersion`.
  */
 export class Account extends pulumi.CustomResource {
     /**
@@ -123,7 +127,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly accountName: pulumi.Output<string>;
     /**
-     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
      * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
      * - Be 8 to 32 characters in length.
      * - Special characters include !@#$%^&*()_+-=.
@@ -135,15 +139,15 @@ export class Account extends pulumi.CustomResource {
     declare public readonly accountPasswordValidTime: pulumi.Output<string>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      */
     declare public readonly accountPasswordWo: pulumi.Output<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
      */
     declare public readonly accountPasswordWoVersion: pulumi.Output<number | undefined>;
     /**
-     * The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+     * The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
      */
     declare public readonly accountType: pulumi.Output<string>;
     /**
@@ -151,11 +155,11 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly dbClusterId: pulumi.Output<string>;
     /**
-     * (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+     * (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
      */
     declare public /*out*/ readonly dynamodbAuthPassword: pulumi.Output<string>;
     /**
-     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      */
     declare public readonly kmsEncryptedPassword: pulumi.Output<string | undefined>;
     /**
@@ -163,7 +167,7 @@ export class Account extends pulumi.CustomResource {
      */
     declare public readonly kmsEncryptionContext: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * (Available since v1.265.0) The status of the database account.
+     * (String, Available since v1.265.0) The status of the database account.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -245,7 +249,7 @@ export interface AccountState {
      */
     accountName?: pulumi.Input<string | undefined>;
     /**
-     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
      * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
      * - Be 8 to 32 characters in length.
      * - Special characters include !@#$%^&*()_+-=.
@@ -257,15 +261,15 @@ export interface AccountState {
     accountPasswordValidTime?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      */
     accountPasswordWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
      */
     accountPasswordWoVersion?: pulumi.Input<number | undefined>;
     /**
-     * The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+     * The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
      */
     accountType?: pulumi.Input<string | undefined>;
     /**
@@ -273,11 +277,11 @@ export interface AccountState {
      */
     dbClusterId?: pulumi.Input<string | undefined>;
     /**
-     * (Sensitive, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
+     * (Sensitive, String, Available since v1.285.0) The DynamoDB authentication password. Only available for DynamoDB account type.
      */
     dynamodbAuthPassword?: pulumi.Input<string | undefined>;
     /**
-     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      */
     kmsEncryptedPassword?: pulumi.Input<string | undefined>;
     /**
@@ -285,7 +289,7 @@ export interface AccountState {
      */
     kmsEncryptionContext?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * (Available since v1.265.0) The status of the database account.
+     * (String, Available since v1.265.0) The status of the database account.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -313,7 +317,7 @@ export interface AccountArgs {
      */
     accountName: pulumi.Input<string>;
     /**
-     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. Must  meet the following requirements:
+     * The account password. It conflicts with `kmsEncryptedPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import. Must  meet the following requirements:
      * - Contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters.
      * - Be 8 to 32 characters in length.
      * - Special characters include !@#$%^&*()_+-=.
@@ -325,15 +329,15 @@ export interface AccountArgs {
     accountPasswordValidTime?: pulumi.Input<string | undefined>;
     /**
      * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
-     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * The write-only password of the account. It is only sent to the server when the resource is created or the `accountPasswordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `accountPasswordWoVersion`. It conflicts with `accountPassword` and `kmsEncryptedPassword`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      */
     accountPasswordWo?: pulumi.Input<string | undefined>;
     /**
-     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes.
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `accountPasswordWo` changes. This parameter must be specified together with `accountPasswordWo`. This parameter is not returned by the API and must be manually configured after import.
      */
     accountPasswordWoVersion?: pulumi.Input<number | undefined>;
     /**
-     * The account type. Default value:`Normal`. Valid values: `Normal`, `Super`.
+     * The account type. Default value:`Normal`. Valid values: `DynamoDB`, `Normal`, `Super`.
      */
     accountType?: pulumi.Input<string | undefined>;
     /**
@@ -341,7 +345,7 @@ export interface AccountArgs {
      */
     dbClusterId: pulumi.Input<string>;
     /**
-     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set.
+     * An KMS encrypts password used to a db account. It conflicts with `accountPassword` and `accountPasswordWo`, and one of `accountPassword`, `kmsEncryptedPassword` and `accountPasswordWo` must be set. This parameter is not returned by the API and must be manually configured after import.
      */
     kmsEncryptedPassword?: pulumi.Input<string | undefined>;
     /**

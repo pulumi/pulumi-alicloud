@@ -14,35 +14,35 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// The VPCs associated with the zone. **Note:** `BindVpcs` takes effect only if `EnableDetails` is set to `True`.
+        /// The VPCs associated with the zone.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetZonesZoneBindVpcResult> BindVpcs;
         /// <summary>
-        /// The time when the zone was created.
+        /// (Int) The time when the zone was created.
         /// </summary>
         public readonly int CreateTimestamp;
         /// <summary>
-        /// The ID of the Private Zone.
+        /// (String) The ID of the Private Zone.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Indicates whether the zone is a reverse lookup zone.
+        /// (Bool) Indicates whether the zone is a reverse lookup zone.
         /// </summary>
         public readonly bool IsPtr;
         /// <summary>
-        /// The Name of the Zone.
+        /// (String) The Name of the Zone.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Indicates whether the recursive resolution proxy for subdomain names is enabled.
+        /// (String) Indicates whether the recursive resolution proxy for subdomain names is enabled.
         /// </summary>
         public readonly string ProxyPattern;
         /// <summary>
-        /// The number of Domain Name System (DNS) records added in the zone.
+        /// (Int) The number of Domain Name System (DNS) records added in the zone.
         /// </summary>
         public readonly int RecordCount;
         /// <summary>
-        /// The description of the zone.
+        /// (String) The description of the zone.
         /// </summary>
         public readonly string Remark;
         /// <summary>
@@ -50,19 +50,19 @@ namespace Pulumi.AliCloud.Pvtz.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone. **Note:** `SlaveDns` takes effect only if `EnableDetails` is set to `True`.
+        /// (Bool) Indicates whether the secondary Domain Name System (DNS) feature is enabled for the zone.
         /// </summary>
         public readonly bool SlaveDns;
         /// <summary>
-        /// The time when the DNS record was updated.
+        /// (Int) The time when the DNS record was updated.
         /// </summary>
         public readonly int UpdateTimestamp;
         /// <summary>
-        /// The ID of the Zone.
+        /// (String) The ID of the Zone.
         /// </summary>
         public readonly string ZoneId;
         /// <summary>
-        /// The Name of the Private Zone.
+        /// (String) The Name of the Private Zone.
         /// </summary>
         public readonly string ZoneName;
 

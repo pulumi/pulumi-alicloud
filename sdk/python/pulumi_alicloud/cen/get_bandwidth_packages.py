@@ -68,7 +68,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of specific CEN Bandwidth Package IDs.
+        (List) A list of specific CEN Bandwidth Package IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -81,7 +81,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the CEN instance that are associated with the bandwidth package.
+        (String) The ID of the CEN instance that are associated with the bandwidth package.
         """
         return pulumi.get(self, "instance_id")
 
@@ -94,7 +94,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        (Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
+        (List, Available in 1.98.0+) - A list of CEN Bandwidth Package Names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +107,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def packages(self) -> Sequence['outputs.GetBandwidthPackagesPackageResult']:
         """
-        A list of CEN bandwidth package. Each element contains the following attributes:
+        A list of CEN bandwidth package.
         """
         return pulumi.get(self, "packages")
 
@@ -115,7 +115,7 @@ class GetBandwidthPackagesResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
+        (String) Status of the CEN Bandwidth Package in CEN instance, including `Idle` and `InUse`.
         """
         return pulumi.get(self, "status")
 
@@ -147,6 +147,8 @@ def get_bandwidth_packages(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides CEN Bandwidth Packages available to the user.
 
+    > **NOTE:** Available since v1.18.0+
+
     ## Example Usage
 
     ```python
@@ -164,7 +166,7 @@ def get_bandwidth_packages(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str instance_id: ID of a CEN instance.
     :param _builtins.str name_regex: A regex string to filter CEN Bandwidth Package by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+    :param _builtins.str status: Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -196,6 +198,8 @@ def get_bandwidth_packages_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     """
     This data source provides CEN Bandwidth Packages available to the user.
 
+    > **NOTE:** Available since v1.18.0+
+
     ## Example Usage
 
     ```python
@@ -213,7 +217,7 @@ def get_bandwidth_packages_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     :param _builtins.str instance_id: ID of a CEN instance.
     :param _builtins.str name_regex: A regex string to filter CEN Bandwidth Package by name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`.
+    :param _builtins.str status: Status of the CEN Bandwidth Package in CEN instance, Valid value: `Idle` and `InUse`. Valid values: `Idle`, `InUse`.
     """
     __args__ = dict()
     __args__['ids'] = ids

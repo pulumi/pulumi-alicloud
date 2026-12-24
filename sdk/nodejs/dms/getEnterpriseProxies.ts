@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *
@@ -61,13 +61,16 @@ export interface GetEnterpriseProxiesResult {
     readonly id: string;
     readonly ids: string[];
     readonly outputFile?: string;
+    /**
+     * A list of Dms Enterprise Proxies.
+     */
     readonly proxies: outputs.dms.GetEnterpriseProxiesProxy[];
     readonly tid?: string;
 }
 /**
  * This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
  *
- * > **NOTE:** Available in v1.188.0+.
+ * > **NOTE:** Available since v1.188.0+.
  *
  * ## Example Usage
  *

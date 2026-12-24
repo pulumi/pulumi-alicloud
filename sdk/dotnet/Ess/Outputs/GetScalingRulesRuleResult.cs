@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.Ess.Outputs
     public sealed class GetScalingRulesRuleResult
     {
         /// <summary>
-        /// Adjustment type of the scaling rule.
+        /// (String) Adjustment type of the scaling rule.
         /// </summary>
         public readonly string AdjustmentType;
         /// <summary>
-        /// Adjustment value of the scaling rule.
+        /// (Int) Adjustment value of the scaling rule.
         /// </summary>
         public readonly int AdjustmentValue;
         /// <summary>
-        /// Cooldown time of the scaling rule.
+        /// (Int) Cooldown time of the scaling rule.
         /// </summary>
         public readonly int Cooldown;
         /// <summary>
-        /// (Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: true, false.
+        /// (Bool, Available since v1.250.0) Indicates whether scale-in is disabled. This parameter is available only if you set ScalingRuleType to TargetTrackingScalingRule. Valid values: `True`, `False`.
         /// </summary>
         public readonly bool DisableScaleIn;
         /// <summary>
-        /// (Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
+        /// (Int, Available since v1.250.0) The warm-up period during which a series of preparation measures are taken on new instances. Auto Scaling does not monitor the metric data of instances that are being warmed up.
         /// </summary>
         public readonly int EstimatedInstanceWarmup;
         /// <summary>
@@ -38,55 +38,55 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScalingRulesRuleHybridMetricResult> HybridMetrics;
         /// <summary>
-        /// (Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
+        /// (String, Available since v1.250.0) The ID of the Hybrid Cloud Monitoring namespace.
         /// </summary>
         public readonly string HybridMonitorNamespace;
         /// <summary>
-        /// (Available since v1.250.0) The reference ID of the metric in the metric expression.
+        /// (String, Available since v1.250.0) The reference ID of the metric in the metric expression.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// (Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
+        /// (Int, Available since v1.242.0) The maximum number of ECS instances that can be added to the scaling group.
         /// </summary>
         public readonly int InitialMaxSize;
         /// <summary>
-        /// (Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
+        /// (String, Available since v1.250.0) The name of the Hybrid Cloud Monitoring metric.
         /// </summary>
         public readonly string MetricName;
         /// <summary>
-        /// (Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
+        /// (String, Available since v1.250.0) The type of the event-triggered task that is associated with the scaling rule.
         /// </summary>
         public readonly string MetricType;
         /// <summary>
-        /// Min adjustment magnitude of scaling rule.
+        /// (Int) Min adjustment magnitude of scaling rule.
         /// </summary>
         public readonly int MinAdjustmentMagnitude;
         /// <summary>
-        /// Name of the scaling rule.
+        /// (String) Name of the scaling rule.
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// (Available since v1.242.0) The mode of the predictive scaling rule.
+        /// (String, Available since v1.242.0) The mode of the predictive scaling rule.
         /// </summary>
         public readonly string PredictiveScalingMode;
         /// <summary>
-        /// (Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
+        /// (Int, Available since v1.242.0) The amount of buffer time before the prediction task is executed. By default, all prediction tasks that are automatically created by a predictive scaling rule are executed on the hour. You can set a buffer time to execute prediction tasks and prepare resources in advance.
         /// </summary>
         public readonly int PredictiveTaskBufferTime;
         /// <summary>
-        /// (Available since v1.242.0) The action on the predicted maximum value.
+        /// (String, Available since v1.242.0) The action on the predicted maximum value.
         /// </summary>
         public readonly string PredictiveValueBehavior;
         /// <summary>
-        /// (Available since v1.242.0) The ratio based on which the predicted value is increased if you set PredictiveValueBehavior to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
+        /// (Int, Available since v1.242.0) The ratio based on which the predicted value is increased if you set `PredictiveValueBehavior` to PredictiveValueOverrideMaxWithBuffer. If the predicted value that is increased by this ratio is greater than the initial maximum capacity, the increased value is used as the maximum value for prediction tasks.
         /// </summary>
         public readonly int PredictiveValueBuffer;
         /// <summary>
-        /// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
+        /// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-in operation.
         /// </summary>
         public readonly int ScaleInEvaluationCount;
         /// <summary>
-        /// (Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
+        /// (Int, Available since v1.250.0) After you create a target tracking scaling rule, an event-triggered task is automatically created and associated with the scaling rule. This parameter defines the number of consecutive times the alert condition must be satisfied before the event-triggered task initiates a scale-out operation.
         /// </summary>
         public readonly int ScaleOutEvaluationCount;
         /// <summary>
@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly string ScalingGroupId;
         /// <summary>
-        /// Ari of scaling rule.
+        /// (String) Ari of scaling rule.
         /// </summary>
         public readonly string ScalingRuleAri;
         /// <summary>
@@ -102,11 +102,15 @@ namespace Pulumi.AliCloud.Ess.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetScalingRulesRuleStepAdjustmentResult> StepAdjustments;
         /// <summary>
-        /// (Available since v1.242.0) The target value of the metric.
+        /// (Float, Available since v1.242.0) The target value of the metric.
         /// </summary>
         public readonly double TargetValue;
         /// <summary>
-        /// Type of scaling rule.
+        /// The type of the scaling rule. Supported values:
+        /// - `SimpleScalingRule`: Simple scaling rule.
+        /// - `TargetTrackingScalingRule`: Target tracking scaling rule.
+        /// - `StepScalingRule`: Step scaling rule.
+        /// - `PredictiveScalingRule`: Predictive scaling rule.
         /// </summary>
         public readonly string Type;
 

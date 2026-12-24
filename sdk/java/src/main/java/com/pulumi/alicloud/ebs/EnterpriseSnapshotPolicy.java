@@ -101,14 +101,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ebs/enterpriseSnapshotPolicy:EnterpriseSnapshotPolicy")
 public class EnterpriseSnapshotPolicy extends com.pulumi.resources.CustomResource {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return The creation time of the resource.
+     * @return (String) The creation time of the resource.
      * 
      */
     public Output<String> createTime() {
@@ -213,14 +213,18 @@ public class EnterpriseSnapshotPolicy extends com.pulumi.resources.CustomResourc
         return this.specialRetainRules;
     }
     /**
-     * The status of the resource.
+     * The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return The status of the resource. Supported values:
+     * - `DISABLED`: The policy is disabled.
+     * - `ENABLED`: The policy is enabled.
      * 
      */
     public Output<String> status() {
@@ -255,14 +259,16 @@ public class EnterpriseSnapshotPolicy extends com.pulumi.resources.CustomResourc
         return Codegen.optional(this.tags);
     }
     /**
-     * Represents the target type of resource binding.
+     * The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      * 
      */
     @Export(name="targetType", refs={String.class}, tree="[0]")
     private Output<String> targetType;
 
     /**
-     * @return Represents the target type of resource binding.
+     * @return The target type of resource binding. Supported values:
+     * - `DISK`: Disk.
      * 
      */
     public Output<String> targetType() {

@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetV3FunctionsFunctionVpcConfig {
     /**
-     * @return Security group ID.
+     * @return (String) Security group ID.
      * 
      */
     private String securityGroupId;
     /**
-     * @return VPC network ID.
+     * @return (String) VPC network ID.
      * 
      */
     private String vpcId;
     /**
-     * @return Switch List.
+     * @return (List) Switch List.
      * 
      */
     private List<String> vswitchIds;
 
     private GetV3FunctionsFunctionVpcConfig() {}
     /**
-     * @return Security group ID.
+     * @return (String) Security group ID.
      * 
      */
     public String securityGroupId() {
         return this.securityGroupId;
     }
     /**
-     * @return VPC network ID.
+     * @return (String) VPC network ID.
      * 
      */
     public String vpcId() {
         return this.vpcId;
     }
     /**
-     * @return Switch List.
+     * @return (List) Switch List.
      * 
      */
     public List<String> vswitchIds() {

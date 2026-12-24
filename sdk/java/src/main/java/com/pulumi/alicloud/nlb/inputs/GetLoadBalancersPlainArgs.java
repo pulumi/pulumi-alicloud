@@ -17,14 +17,14 @@ public final class GetLoadBalancersPlainArgs extends com.pulumi.resources.Invoke
     public static final GetLoadBalancersPlainArgs Empty = new GetLoadBalancersPlainArgs();
 
     /**
-     * The IP version. Valid values: `ipv4`, `DualStack`.
+     * The IP version. Valid values: `Ipv4`, `DualStack`.
      * 
      */
     @Import(name="addressIpVersion")
     private @Nullable String addressIpVersion;
 
     /**
-     * @return The IP version. Valid values: `ipv4`, `DualStack`.
+     * @return The IP version. Valid values: `Ipv4`, `DualStack`.
      * 
      */
     public Optional<String> addressIpVersion() {
@@ -181,9 +181,17 @@ public final class GetLoadBalancersPlainArgs extends com.pulumi.resources.Invoke
         return Optional.ofNullable(this.status);
     }
 
+    /**
+     * A mapping of tags to assign to the resource.
+     * 
+     */
     @Import(name="tags")
     private @Nullable Map<String,String> tags;
 
+    /**
+     * @return A mapping of tags to assign to the resource.
+     * 
+     */
     public Optional<Map<String,String>> tags() {
         return Optional.ofNullable(this.tags);
     }
@@ -256,7 +264,7 @@ public final class GetLoadBalancersPlainArgs extends com.pulumi.resources.Invoke
         }
 
         /**
-         * @param addressIpVersion The IP version. Valid values: `ipv4`, `DualStack`.
+         * @param addressIpVersion The IP version. Valid values: `Ipv4`, `DualStack`.
          * 
          * @return builder
          * 
@@ -396,6 +404,12 @@ public final class GetLoadBalancersPlainArgs extends com.pulumi.resources.Invoke
             return this;
         }
 
+        /**
+         * @param tags A mapping of tags to assign to the resource.
+         * 
+         * @return builder
+         * 
+         */
         public Builder tags(@Nullable Map<String,String> tags) {
             $.tags = tags;
             return this;

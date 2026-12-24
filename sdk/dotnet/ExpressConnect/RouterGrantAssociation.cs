@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Output<string> InstanceType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -218,7 +218,7 @@ namespace Pulumi.AliCloud.ExpressConnect
         public Input<string>? InstanceType { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

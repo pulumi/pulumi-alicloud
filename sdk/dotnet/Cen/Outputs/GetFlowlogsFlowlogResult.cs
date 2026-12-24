@@ -18,7 +18,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// The createTime of flowlog.
+        /// (String) The createTime of flowlog.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -38,15 +38,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string FlowLogVersion;
         /// <summary>
-        /// The ID of FlowLog.
+        /// (String) The ID of FlowLog.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: **60** or **600 * *. Default value: **600 * *.
+        /// The duration of the capture window for the flow log to capture traffic. Unit: seconds. Valid values: `60` or `600`. The default value is `600`.
         /// </summary>
         public readonly int Interval;
         /// <summary>
-        /// (Available since v1.236.0) Log Format.
+        /// (String, Available since v1.236.0) Log Format.
         /// </summary>
         public readonly string LogFormatString;
         /// <summary>
@@ -58,7 +58,7 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string ProjectName;
         /// <summary>
-        /// (Available since v1.236.0) Total number of records.
+        /// (String, Available since v1.236.0) Total number of records.
         /// </summary>
         public readonly string RecordTotal;
         /// <summary>
@@ -66,15 +66,15 @@ namespace Pulumi.AliCloud.Cen.Outputs
         /// </summary>
         public readonly string RegionId;
         /// <summary>
-        /// The status of the flow log. Valid values:-**Active**: started.-**InActive**: not started.
+        /// The status of the flow log. Valid values: `Active` (started) and `InActive` (not started).
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// The tag of the resource.
+        /// (Map) The tag of the resource.
         /// </summary>
         public readonly ImmutableDictionary<string, string> Tags;
         /// <summary>
-        /// (Available since v1.236.0) Cross-region Connection ID or VBR connection ID.&gt; This parameter is required.
+        /// (String, Available since v1.236.0) Cross-region Connection ID or VBR connection ID.&gt; This parameter is required.
         /// </summary>
         public readonly string TransitRouterAttachmentId;
         /// <summary>

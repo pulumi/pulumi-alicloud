@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
     public sealed class ShardingInstanceConfigServerList
     {
         /// <summary>
-        /// The connection address of the Config Server node.
+        /// (String) The connection address of the Config Server node.
         /// </summary>
         public readonly string? ConnectString;
         /// <summary>
-        /// The max connections of the Config Server node.
+        /// (Int) The max connections of the Config Server node.
         /// </summary>
         public readonly int? MaxConnections;
         /// <summary>
-        /// The maximum IOPS of the Config Server node.
+        /// (Int) The maximum IOPS of the Config Server node.
         /// </summary>
         public readonly int? MaxIops;
         /// <summary>
@@ -30,11 +30,11 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly string? NodeClass;
         /// <summary>
-        /// The description of the Config Server node.
+        /// (String) The description of the Config Server node.
         /// </summary>
         public readonly string? NodeDescription;
         /// <summary>
-        /// The ID of the Config Server node.
+        /// (String) The ID of the Config Server node.
         /// </summary>
         public readonly string? NodeId;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.MongoDB.Outputs
         /// </summary>
         public readonly int? NodeStorage;
         /// <summary>
-        /// The connection port of the Config Server node.
+        /// (Int) The connection port of the Config Server node.
         /// </summary>
         public readonly int? Port;
 

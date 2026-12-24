@@ -82,14 +82,14 @@ public final class WafRulesetArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * Rule Set Status
+     * Rule Set Status. Valid values: `On`, `Off`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Rule Set Status
+     * @return Rule Set Status. Valid values: `On`, `Off`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -213,7 +213,7 @@ public final class WafRulesetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Rule Set Status
+         * @param status Rule Set Status. Valid values: `On`, `Off`.
          * 
          * @return builder
          * 
@@ -224,7 +224,7 @@ public final class WafRulesetArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status Rule Set Status
+         * @param status Rule Set Status. Valid values: `On`, `Off`.
          * 
          * @return builder
          * 

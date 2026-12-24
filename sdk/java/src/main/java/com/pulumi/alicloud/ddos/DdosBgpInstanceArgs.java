@@ -134,14 +134,14 @@ public final class DdosBgpInstanceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+     * The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+     * @return The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -385,7 +385,7 @@ public final class DdosBgpInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
          * 
          * @return builder
          * 
@@ -396,7 +396,7 @@ public final class DdosBgpInstanceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: [1~9], 12, 24, 36. Default to 12. At present, the provider does not support modify &#34;period&#34;.
+         * @param period The duration that you will buy Ddosbgp instance (in month). Valid values: `1~9`, 12, 24, 36. Default to `12`. At present, the provider does not support modify &#34;period&#34;.
          * 
          * @return builder
          * 

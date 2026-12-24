@@ -29,9 +29,9 @@ class BasicDefenseThresholdArgs:
         """
         The set of arguments for constructing a BasicDefenseThreshold resource.
 
-        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`,`blackhole`.
+        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
         :param pulumi.Input[_builtins.int] bps: Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
         :param pulumi.Input[_builtins.str] internet_ip: The Internet IP address.
         :param pulumi.Input[_builtins.bool] is_auto: Whether it is the system default threshold. Value:
@@ -53,7 +53,7 @@ class BasicDefenseThresholdArgs:
     @pulumi.getter(name="ddosType")
     def ddos_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The type of the threshold to query. Valid values: `defense`,`blackhole`.
+        The type of the threshold to query. Valid values: `defense`.
         """
         return pulumi.get(self, "ddos_type")
 
@@ -77,7 +77,7 @@ class BasicDefenseThresholdArgs:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+        The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -150,13 +150,13 @@ class _BasicDefenseThresholdState:
         Input properties used for looking up and filtering BasicDefenseThreshold resources.
 
         :param pulumi.Input[_builtins.int] bps: Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
-        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`,`blackhole`.
+        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
         :param pulumi.Input[_builtins.str] internet_ip: The Internet IP address.
         :param pulumi.Input[_builtins.bool] is_auto: Whether it is the system default threshold. Value:
-        :param pulumi.Input[_builtins.int] max_bps: The maximum traffic scrubbing threshold. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.int] max_pps: The maximum packet scrubbing threshold. Unit: pps.
+        :param pulumi.Input[_builtins.int] max_bps: (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.int] max_pps: (Int) The maximum packet scrubbing threshold. Unit: pps.
         :param pulumi.Input[_builtins.int] pps: The current message number cleaning threshold. Unit: pps.
         """
         if bps is not None:
@@ -194,7 +194,7 @@ class _BasicDefenseThresholdState:
     @pulumi.getter(name="ddosType")
     def ddos_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the threshold to query. Valid values: `defense`,`blackhole`.
+        The type of the threshold to query. Valid values: `defense`.
         """
         return pulumi.get(self, "ddos_type")
 
@@ -218,7 +218,7 @@ class _BasicDefenseThresholdState:
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+        The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -254,7 +254,7 @@ class _BasicDefenseThresholdState:
     @pulumi.getter(name="maxBps")
     def max_bps(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum traffic scrubbing threshold. Unit: Mbit/s.
+        (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
         """
         return pulumi.get(self, "max_bps")
 
@@ -266,7 +266,7 @@ class _BasicDefenseThresholdState:
     @pulumi.getter(name="maxPps")
     def max_pps(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The maximum packet scrubbing threshold. Unit: pps.
+        (Int) The maximum packet scrubbing threshold. Unit: pps.
         """
         return pulumi.get(self, "max_pps")
 
@@ -347,9 +347,9 @@ class BasicDefenseThreshold(pulumi.CustomResource):
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] bps: Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
-        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`,`blackhole`.
+        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
         :param pulumi.Input[_builtins.str] internet_ip: The Internet IP address.
         :param pulumi.Input[_builtins.bool] is_auto: Whether it is the system default threshold. Value:
         :param pulumi.Input[_builtins.int] pps: The current message number cleaning threshold. Unit: pps.
@@ -476,13 +476,13 @@ class BasicDefenseThreshold(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.int] bps: Specifies the traffic scrubbing threshold. Unit: Mbit/s. The traffic scrubbing threshold cannot exceed the peak inbound or outbound Internet traffic, whichever is larger, of the asset.
-        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`,`blackhole`.
+        :param pulumi.Input[_builtins.str] ddos_type: The type of the threshold to query. Valid values: `defense`.
         :param pulumi.Input[_builtins.str] instance_id: The ID of the instance.
-        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+        :param pulumi.Input[_builtins.str] instance_type: The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
         :param pulumi.Input[_builtins.str] internet_ip: The Internet IP address.
         :param pulumi.Input[_builtins.bool] is_auto: Whether it is the system default threshold. Value:
-        :param pulumi.Input[_builtins.int] max_bps: The maximum traffic scrubbing threshold. Unit: Mbit/s.
-        :param pulumi.Input[_builtins.int] max_pps: The maximum packet scrubbing threshold. Unit: pps.
+        :param pulumi.Input[_builtins.int] max_bps: (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
+        :param pulumi.Input[_builtins.int] max_pps: (Int) The maximum packet scrubbing threshold. Unit: pps.
         :param pulumi.Input[_builtins.int] pps: The current message number cleaning threshold. Unit: pps.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -536,7 +536,7 @@ class BasicDefenseThreshold(pulumi.CustomResource):
     @pulumi.getter(name="ddosType")
     def ddos_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the threshold to query. Valid values: `defense`,`blackhole`.
+        The type of the threshold to query. Valid values: `defense`.
         """
         return pulumi.get(self, "ddos_type")
 
@@ -552,7 +552,7 @@ class BasicDefenseThreshold(pulumi.CustomResource):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+        The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
         """
         return pulumi.get(self, "instance_type")
 
@@ -576,7 +576,7 @@ class BasicDefenseThreshold(pulumi.CustomResource):
     @pulumi.getter(name="maxBps")
     def max_bps(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum traffic scrubbing threshold. Unit: Mbit/s.
+        (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
         """
         return pulumi.get(self, "max_bps")
 
@@ -584,7 +584,7 @@ class BasicDefenseThreshold(pulumi.CustomResource):
     @pulumi.getter(name="maxPps")
     def max_pps(self) -> pulumi.Output[_builtins.int]:
         """
-        The maximum packet scrubbing threshold. Unit: pps.
+        (Int) The maximum packet scrubbing threshold. Unit: pps.
         """
         return pulumi.get(self, "max_pps")
 

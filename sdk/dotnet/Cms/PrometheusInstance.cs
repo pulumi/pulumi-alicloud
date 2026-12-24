@@ -77,19 +77,23 @@ namespace Pulumi.AliCloud.Cms
         public Output<int?> ArchiveDuration { get; private set; } = null!;
 
         /// <summary>
-        /// The policy for password-free read access.
+        /// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         /// </summary>
         [Output("authFreeReadPolicy")]
         public Output<string?> AuthFreeReadPolicy { get; private set; } = null!;
 
         /// <summary>
-        /// The policy for password-free write access.
+        /// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         /// </summary>
         [Output("authFreeWritePolicy")]
         public Output<string?> AuthFreeWritePolicy { get; private set; } = null!;
 
         /// <summary>
-        /// Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+        /// (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -107,7 +111,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<bool?> EnableAuthFreeWrite { get; private set; } = null!;
 
         /// <summary>
-        /// Payment Type.
+        /// (String) Payment Type.
         /// </summary>
         [Output("paymentType")]
         public Output<string> PaymentType { get; private set; } = null!;
@@ -119,7 +123,7 @@ namespace Pulumi.AliCloud.Cms
         public Output<string> PrometheusInstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
@@ -189,13 +193,17 @@ namespace Pulumi.AliCloud.Cms
         public Input<int>? ArchiveDuration { get; set; }
 
         /// <summary>
-        /// The policy for password-free read access.
+        /// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         /// </summary>
         [Input("authFreeReadPolicy")]
         public Input<string>? AuthFreeReadPolicy { get; set; }
 
         /// <summary>
-        /// The policy for password-free write access.
+        /// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         /// </summary>
         [Input("authFreeWritePolicy")]
         public Input<string>? AuthFreeWritePolicy { get; set; }
@@ -245,19 +253,23 @@ namespace Pulumi.AliCloud.Cms
         public Input<int>? ArchiveDuration { get; set; }
 
         /// <summary>
-        /// The policy for password-free read access.
+        /// The policy for password-free read access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free read access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free read access.
         /// </summary>
         [Input("authFreeReadPolicy")]
         public Input<string>? AuthFreeReadPolicy { get; set; }
 
         /// <summary>
-        /// The policy for password-free write access.
+        /// The policy for password-free write access, as a JSON string. For example: `{"SourceIp":["192.168.1.0/24","172.168.2.22"],"SourceVpc":["vpc-xx1","vpc-xx2"]}`.
+        /// - `SourceIp`: A list of IP addresses or CIDR blocks allowed for password-free write access.
+        /// - `SourceVpc`: A list of VPC IDs allowed for password-free write access.
         /// </summary>
         [Input("authFreeWritePolicy")]
         public Input<string>? AuthFreeWritePolicy { get; set; }
 
         /// <summary>
-        /// Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
+        /// (String) Instance creation time, using UTC +0 time, in the format of yyyy-MM-ddTHH:mmZ.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -275,7 +287,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<bool>? EnableAuthFreeWrite { get; set; }
 
         /// <summary>
-        /// Payment Type.
+        /// (String) Payment Type.
         /// </summary>
         [Input("paymentType")]
         public Input<string>? PaymentType { get; set; }
@@ -287,7 +299,7 @@ namespace Pulumi.AliCloud.Cms
         public Input<string>? PrometheusInstanceName { get; set; }
 
         /// <summary>
-        /// The region ID of the resource.
+        /// (String) The region ID of the resource.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }

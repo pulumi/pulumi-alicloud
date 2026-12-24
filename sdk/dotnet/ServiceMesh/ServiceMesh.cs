@@ -34,29 +34,25 @@ namespace Pulumi.AliCloud.ServiceMesh
         public Output<ImmutableArray<string>> ClusterIds { get; private set; } = null!;
 
         /// <summary>
-        /// Cluster specification
+        /// Cluster specification. Valid values: `Standard`, `Enterprise`, `Ultimate`.
         /// </summary>
         [Output("clusterSpec")]
         public Output<string> ClusterSpec { get; private set; } = null!;
 
         /// <summary>
-        /// Service grid creation time
+        /// (String) Service grid creation time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
         /// Whether to customize Prometheus. Value:
-        /// -'true': custom Prometheus.
-        /// -'false': Do not customize Prometheus.
-        /// 
-        /// Default value: 'false '.
         /// </summary>
         [Output("customizedPrometheus")]
         public Output<bool?> CustomizedPrometheus { get; private set; } = null!;
 
         /// <summary>
-        /// Grid instance version type (for example: the standard, the Pro version, etc.)
+        /// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         /// </summary>
         [Output("edition")]
         public Output<string?> Edition { get; private set; } = null!;
@@ -69,16 +65,12 @@ namespace Pulumi.AliCloud.ServiceMesh
 
         /// <summary>
         /// Whether to forcibly delete the ASM instance. Value:
-        /// -'true': force deletion of ASM instance
-        /// -'false': no forced deletion of ASM instance
-        /// 
-        /// Default value: false
         /// </summary>
         [Output("force")]
         public Output<bool?> Force { get; private set; } = null!;
 
         /// <summary>
-        /// Kubeconfig configuration content
+        /// (String) Kubeconfig configuration content
         /// </summary>
         [Output("kubeconfig")]
         public Output<string> Kubeconfig { get; private set; } = null!;
@@ -114,7 +106,7 @@ namespace Pulumi.AliCloud.ServiceMesh
         public Output<string?> ServiceMeshName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -190,23 +182,19 @@ namespace Pulumi.AliCloud.ServiceMesh
         }
 
         /// <summary>
-        /// Cluster specification
+        /// Cluster specification. Valid values: `Standard`, `Enterprise`, `Ultimate`.
         /// </summary>
         [Input("clusterSpec")]
         public Input<string>? ClusterSpec { get; set; }
 
         /// <summary>
         /// Whether to customize Prometheus. Value:
-        /// -'true': custom Prometheus.
-        /// -'false': Do not customize Prometheus.
-        /// 
-        /// Default value: 'false '.
         /// </summary>
         [Input("customizedPrometheus")]
         public Input<bool>? CustomizedPrometheus { get; set; }
 
         /// <summary>
-        /// Grid instance version type (for example: the standard, the Pro version, etc.)
+        /// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         /// </summary>
         [Input("edition")]
         public Input<string>? Edition { get; set; }
@@ -219,10 +207,6 @@ namespace Pulumi.AliCloud.ServiceMesh
 
         /// <summary>
         /// Whether to forcibly delete the ASM instance. Value:
-        /// -'true': force deletion of ASM instance
-        /// -'false': no forced deletion of ASM instance
-        /// 
-        /// Default value: false
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
@@ -296,29 +280,25 @@ namespace Pulumi.AliCloud.ServiceMesh
         }
 
         /// <summary>
-        /// Cluster specification
+        /// Cluster specification. Valid values: `Standard`, `Enterprise`, `Ultimate`.
         /// </summary>
         [Input("clusterSpec")]
         public Input<string>? ClusterSpec { get; set; }
 
         /// <summary>
-        /// Service grid creation time
+        /// (String) Service grid creation time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
         /// Whether to customize Prometheus. Value:
-        /// -'true': custom Prometheus.
-        /// -'false': Do not customize Prometheus.
-        /// 
-        /// Default value: 'false '.
         /// </summary>
         [Input("customizedPrometheus")]
         public Input<bool>? CustomizedPrometheus { get; set; }
 
         /// <summary>
-        /// Grid instance version type (for example: the standard, the Pro version, etc.)
+        /// Grid instance version type (for example: the standard, the Pro version, etc.) Valid values: `Default`, `Pro`.
         /// </summary>
         [Input("edition")]
         public Input<string>? Edition { get; set; }
@@ -331,16 +311,12 @@ namespace Pulumi.AliCloud.ServiceMesh
 
         /// <summary>
         /// Whether to forcibly delete the ASM instance. Value:
-        /// -'true': force deletion of ASM instance
-        /// -'false': no forced deletion of ASM instance
-        /// 
-        /// Default value: false
         /// </summary>
         [Input("force")]
         public Input<bool>? Force { get; set; }
 
         /// <summary>
-        /// Kubeconfig configuration content
+        /// (String) Kubeconfig configuration content
         /// </summary>
         [Input("kubeconfig")]
         public Input<string>? Kubeconfig { get; set; }
@@ -376,7 +352,7 @@ namespace Pulumi.AliCloud.ServiceMesh
         public Input<string>? ServiceMeshName { get; set; }
 
         /// <summary>
-        /// The status of the resource
+        /// (String) The status of the resource
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

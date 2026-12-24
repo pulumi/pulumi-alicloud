@@ -18,14 +18,14 @@ public final class CiphertextState extends com.pulumi.resources.ResourceArgs {
     public static final CiphertextState Empty = new CiphertextState();
 
     /**
-     * The ciphertext of the data key encrypted with the primary CMK version.
+     * (String) The ciphertext of the data key encrypted with the primary CMK version.
      * 
      */
     @Import(name="ciphertextBlob")
     private @Nullable Output<String> ciphertextBlob;
 
     /**
-     * @return The ciphertext of the data key encrypted with the primary CMK version.
+     * @return (String) The ciphertext of the data key encrypted with the primary CMK version.
      * 
      */
     public Optional<Output<String>> ciphertextBlob() {
@@ -95,14 +95,14 @@ public final class CiphertextState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      * 
      */
     @Import(name="plaintextWoVersion")
     private @Nullable Output<Integer> plaintextWoVersion;
 
     /**
-     * @return The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+     * @return The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
      * 
      */
     public Optional<Output<Integer>> plaintextWoVersion() {
@@ -139,7 +139,7 @@ public final class CiphertextState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ciphertextBlob The ciphertext of the data key encrypted with the primary CMK version.
+         * @param ciphertextBlob (String) The ciphertext of the data key encrypted with the primary CMK version.
          * 
          * @return builder
          * 
@@ -150,7 +150,7 @@ public final class CiphertextState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ciphertextBlob The ciphertext of the data key encrypted with the primary CMK version.
+         * @param ciphertextBlob (String) The ciphertext of the data key encrypted with the primary CMK version.
          * 
          * @return builder
          * 
@@ -246,7 +246,7 @@ public final class CiphertextState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
          * 
          * @return builder
          * 
@@ -257,7 +257,7 @@ public final class CiphertextState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value.
+         * @param plaintextWoVersion The version of the write-only plaintext. The write-only plaintext is re-sent to the server only when this argument changes, so changing it recreates the resource with the new `plaintextWo` value. This parameter must be specified together with `plaintextWo`.
          * 
          * @return builder
          * 

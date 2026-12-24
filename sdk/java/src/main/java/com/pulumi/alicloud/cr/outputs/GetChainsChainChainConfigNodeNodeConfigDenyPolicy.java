@@ -13,50 +13,50 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetChainsChainChainConfigNodeNodeConfigDenyPolicy {
     /**
-     * @return The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+     * @return (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
      * 
      */
     private @Nullable String action;
     /**
-     * @return The count of scanning vulnerabilities that triggers blocking.
+     * @return (String) The count of scanning vulnerabilities that triggers blocking.
      * 
      */
     private String issueCount;
     /**
-     * @return The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+     * @return (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
      * 
      */
     private String issueLevel;
     /**
-     * @return The logic of trigger blocking. Valid values: `AND`, `OR`.
+     * @return (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
      * 
      */
     private String logic;
 
     private GetChainsChainChainConfigNodeNodeConfigDenyPolicy() {}
     /**
-     * @return The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
+     * @return (Optional, String) The action of trigger blocking. Valid values: `BLOCK`, `BLOCK_RETAG`, `BLOCK_DELETE_TAG`. While `Block` means block the delivery chain from continuing to execute, `BLOCK_RETAG` means block overwriting push image tag, `BLOCK_DELETE_TAG` means block deletion of mirror tags.
      * 
      */
     public Optional<String> action() {
         return Optional.ofNullable(this.action);
     }
     /**
-     * @return The count of scanning vulnerabilities that triggers blocking.
+     * @return (String) The count of scanning vulnerabilities that triggers blocking.
      * 
      */
     public String issueCount() {
         return this.issueCount;
     }
     /**
-     * @return The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
+     * @return (String) The level of scanning vulnerability that triggers blocking. Valid values: `LOW`, `MEDIUM`, `HIGH`, `UNKNOWN`.
      * 
      */
     public String issueLevel() {
         return this.issueLevel;
     }
     /**
-     * @return The logic of trigger blocking. Valid values: `AND`, `OR`.
+     * @return (String) The logic of trigger blocking. Valid values: `AND`, `OR`.
      * 
      */
     public String logic() {

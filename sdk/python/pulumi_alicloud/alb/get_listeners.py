@@ -82,11 +82,17 @@ class GetListenersResult:
     @_builtins.property
     @pulumi.getter(name="listenerProtocol")
     def listener_protocol(self) -> Optional[_builtins.str]:
+        """
+        (String) Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
+        """
         return pulumi.get(self, "listener_protocol")
 
     @_builtins.property
     @pulumi.getter
     def listeners(self) -> Sequence['outputs.GetListenersListenerResult']:
+        """
+        A list of Alb Listeners.
+        """
         return pulumi.get(self, "listeners")
 
     @_builtins.property
@@ -102,6 +108,9 @@ class GetListenersResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The association status between the ACL and the listener.  Valid values: `Associating`, `Associated` Or `Dissociating`. `Associating`: The ACL is being associated with the listener. `Associated`: The ACL is associated with the listener. `Dissociating`: The ACL is being disassociated from the listener.
+        """
         return pulumi.get(self, "status")
 
 
@@ -133,7 +142,7 @@ def get_listeners(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Application Load Balancer (ALB) Listeners of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.133.0+.
+    > **NOTE:** Available since v1.133.0.
 
     ## Example Usage
 
@@ -154,7 +163,7 @@ def get_listeners(enable_details: Optional[_builtins.bool] = None,
     :param _builtins.str listener_protocol: Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
     :param Sequence[_builtins.str] load_balancer_ids: The load balancer ids.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+    :param _builtins.str status: The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details
@@ -188,7 +197,7 @@ def get_listeners_output(enable_details: pulumi.Input[Optional[_builtins.bool]] 
     """
     This data source provides the Application Load Balancer (ALB) Listeners of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.133.0+.
+    > **NOTE:** Available since v1.133.0.
 
     ## Example Usage
 
@@ -209,7 +218,7 @@ def get_listeners_output(enable_details: pulumi.Input[Optional[_builtins.bool]] 
     :param _builtins.str listener_protocol: Snooping Protocols. Valid Values: `HTTP`, `HTTPS` Or `QUIC`.
     :param Sequence[_builtins.str] load_balancer_ids: The load balancer ids.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The state of the listener. Valid Values: `Running` Or `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
+    :param _builtins.str status: The state of the listener. Valid Values: `Configuring`, `Provisioning`, `Running`, `Stopped`. `Running`: The listener is running. `Stopped`: The listener is stopped.
     """
     __args__ = dict()
     __args__['enableDetails'] = enable_details

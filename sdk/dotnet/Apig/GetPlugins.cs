@@ -376,7 +376,7 @@ namespace Pulumi.AliCloud.Apig
     public sealed class GetPluginsResult
     {
         /// <summary>
-        /// The filter parameter for the gateway instance ID.
+        /// (String) The filter parameter for the gateway instance ID.
         /// </summary>
         public readonly string? GatewayId;
         /// <summary>
@@ -384,20 +384,20 @@ namespace Pulumi.AliCloud.Apig
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Plugin IDs.
+        /// (List) A list of Plugin IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? OutputFile;
         /// <summary>
-        /// The plugin class ID.
+        /// (String) The plugin class ID.
         /// </summary>
         public readonly string? PluginClassId;
         /// <summary>
-        /// The filter parameter for the plugin class name.
+        /// (String) The filter parameter for the plugin class name.
         /// </summary>
         public readonly string? PluginClassName;
         /// <summary>
-        /// A list of Plugin Entries. Each element contains the following attributes:
+        /// A list of Plugin Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPluginsPluginResult> Plugins;
 

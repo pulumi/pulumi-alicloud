@@ -133,7 +133,7 @@ namespace Pulumi.AliCloud.Ecs
     public partial class EcsSnapshot : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Whether ECS reports the snapshot as available. This read-only value can be `True` while `Status` is still `Progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `WaitUntil` policy.
+        /// (Bool) Whether ECS reports the snapshot as available. This read-only value can be `True` while `Status` is still `Progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `WaitUntil` policy.
         /// </summary>
         [Output("available")]
         public Output<bool> Available { get; private set; } = null!;
@@ -145,7 +145,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Category { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.239.0) The time when the snapshot was created.
+        /// (String, Available since v1.239.0) The time when the snapshot was created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -190,19 +190,23 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> Name { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.239.0) The region ID of the snapshot.
+        /// (String, Available since v1.239.0) The region ID of the snapshot.
         /// </summary>
         [Output("regionId")]
         public Output<string> RegionId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the resource group. **NOTE:** From version 1.239.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** From version 1.239.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string?> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `RetentionDays` can be modified.
+        /// The retention period of the snapshot. Valid values: `1` to `65536`.
+        /// 
+        /// &gt; **NOTE:** From version 1.231.0, `RetentionDays` can be modified.
         /// </summary>
         [Output("retentionDays")]
         public Output<int?> RetentionDays { get; private set; } = null!;
@@ -214,7 +218,7 @@ namespace Pulumi.AliCloud.Ecs
         public Output<string> SnapshotName { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the Snapshot.
+        /// (String) The status of the Snapshot.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -226,7 +230,9 @@ namespace Pulumi.AliCloud.Ecs
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Local waiting policy for creation only. Valid values: `Accomplished`, which waits for `Status=accomplished`, and `Available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `WaitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `WaitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`SnapshotName`, `Name`, `Description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `RetentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        /// Local waiting policy for creation only. Valid values: `Accomplished`, `Available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `WaitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `WaitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`SnapshotName`, `Name`, `Description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+        /// 
+        /// &gt; **NOTE:** Independently of this policy, `RetentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         /// </summary>
         [Output("waitUntil")]
         public Output<string?> WaitUntil { get; private set; } = null!;
@@ -323,13 +329,17 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **NOTE:** From version 1.239.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** From version 1.239.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `RetentionDays` can be modified.
+        /// The retention period of the snapshot. Valid values: `1` to `65536`.
+        /// 
+        /// &gt; **NOTE:** From version 1.231.0, `RetentionDays` can be modified.
         /// </summary>
         [Input("retentionDays")]
         public Input<int>? RetentionDays { get; set; }
@@ -353,7 +363,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// Local waiting policy for creation only. Valid values: `Accomplished`, which waits for `Status=accomplished`, and `Available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `WaitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `WaitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`SnapshotName`, `Name`, `Description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `RetentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        /// Local waiting policy for creation only. Valid values: `Accomplished`, `Available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `WaitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `WaitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`SnapshotName`, `Name`, `Description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+        /// 
+        /// &gt; **NOTE:** Independently of this policy, `RetentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         /// </summary>
         [Input("waitUntil")]
         public Input<string>? WaitUntil { get; set; }
@@ -367,7 +379,7 @@ namespace Pulumi.AliCloud.Ecs
     public sealed class EcsSnapshotState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Whether ECS reports the snapshot as available. This read-only value can be `True` while `Status` is still `Progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `WaitUntil` policy.
+        /// (Bool) Whether ECS reports the snapshot as available. This read-only value can be `True` while `Status` is still `Progressing`, allowing the operations described in the availability note above. It reflects the most recent refresh, not the configured `WaitUntil` policy.
         /// </summary>
         [Input("available")]
         public Input<bool>? Available { get; set; }
@@ -379,7 +391,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Category { get; set; }
 
         /// <summary>
-        /// (Available since v1.239.0) The time when the snapshot was created.
+        /// (String, Available since v1.239.0) The time when the snapshot was created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -424,19 +436,23 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? Name { get; set; }
 
         /// <summary>
-        /// (Available since v1.239.0) The region ID of the snapshot.
+        /// (String, Available since v1.239.0) The region ID of the snapshot.
         /// </summary>
         [Input("regionId")]
         public Input<string>? RegionId { get; set; }
 
         /// <summary>
-        /// The ID of the resource group. **NOTE:** From version 1.239.0, `ResourceGroupId` can be modified.
+        /// The ID of the resource group.
+        /// 
+        /// &gt; **NOTE:** From version 1.239.0, `ResourceGroupId` can be modified.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The retention period of the snapshot. Valid values: `1` to `65536`. **NOTE:** From version 1.231.0, `RetentionDays` can be modified.
+        /// The retention period of the snapshot. Valid values: `1` to `65536`.
+        /// 
+        /// &gt; **NOTE:** From version 1.231.0, `RetentionDays` can be modified.
         /// </summary>
         [Input("retentionDays")]
         public Input<int>? RetentionDays { get; set; }
@@ -448,7 +464,7 @@ namespace Pulumi.AliCloud.Ecs
         public Input<string>? SnapshotName { get; set; }
 
         /// <summary>
-        /// The status of the Snapshot.
+        /// (String) The status of the Snapshot.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -466,7 +482,9 @@ namespace Pulumi.AliCloud.Ecs
         }
 
         /// <summary>
-        /// Local waiting policy for creation only. Valid values: `Accomplished`, which waits for `Status=accomplished`, and `Available`, which waits for `Available=true`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `WaitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `WaitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`SnapshotName`, `Name`, `Description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected. **NOTE:** Independently of this policy, `RetentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
+        /// Local waiting policy for creation only. Valid values: `Accomplished`, `Available`. When omitted, creation still waits for `Status=accomplished`, but no default waiting policy is inserted into state, avoiding a new `WaitUntil` default-value diff for existing configurations. This argument is not sent to ECS or read from ECS. Changing only `WaitUntil` neither recreates nor modifies the snapshot and is not a readiness barrier; it affects subsequent creation only. Metadata updates (`SnapshotName`, `Name`, `Description`) do not wait for background upload after ECS accepts the update; Read preserves the actual status. Resource-group and tag updates are also unaffected.
+        /// 
+        /// &gt; **NOTE:** Independently of this policy, `RetentionDays` changes, including mixed attribute updates, must wait for `Status=accomplished` before sending the update, with no additional wait afterward.
         /// </summary>
         [Input("waitUntil")]
         public Input<string>? WaitUntil { get; set; }

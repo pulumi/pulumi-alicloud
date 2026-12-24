@@ -9,17 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN Bandwidth Limits available to the user.
  *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const bwl = alicloud.cen.getBandwidthLimits({
- *     instanceIds: ["cen-id1"],
- * });
- * export const firstCenBandwidthLimitsLocalRegionId = bwl.then(bwl => bwl.limits?.[0]?.localRegionId);
- * ```
+ * > **NOTE:** Available since v1.19.0+.
  */
 export function getBandwidthLimits(args?: GetBandwidthLimitsArgs, opts?: pulumi.InvokeOptions): Promise<GetBandwidthLimitsResult> {
     args = args || {};
@@ -54,7 +44,7 @@ export interface GetBandwidthLimitsResult {
     readonly id: string;
     readonly instanceIds?: string[];
     /**
-     * A list of CEN Bandwidth Limits. Each element contains the following attributes:
+     * A list of CEN Bandwidth Limits.
      */
     readonly limits: outputs.cen.GetBandwidthLimitsLimit[];
     readonly outputFile?: string;
@@ -62,17 +52,7 @@ export interface GetBandwidthLimitsResult {
 /**
  * This data source provides CEN Bandwidth Limits available to the user.
  *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const bwl = alicloud.cen.getBandwidthLimits({
- *     instanceIds: ["cen-id1"],
- * });
- * export const firstCenBandwidthLimitsLocalRegionId = bwl.then(bwl => bwl.limits?.[0]?.localRegionId);
- * ```
+ * > **NOTE:** Available since v1.19.0+.
  */
 export function getBandwidthLimitsOutput(args?: GetBandwidthLimitsOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetBandwidthLimitsResult> {
     args = args || {};

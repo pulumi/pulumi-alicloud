@@ -32,14 +32,14 @@ public final class GetTransitRoutersPlainArgs extends com.pulumi.resources.Invok
     }
 
     /**
-     * A list of resource id. The element value is same as &lt;cen_id&gt;:&lt;transit_router_id&gt;`.
+     * A list of resource id. The element value is same as `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
      * 
      */
     @Import(name="ids")
     private @Nullable List<String> ids;
 
     /**
-     * @return A list of resource id. The element value is same as &lt;cen_id&gt;:&lt;transit_router_id&gt;`.
+     * @return A list of resource id. The element value is same as `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
      * 
      */
     public Optional<List<String>> ids() {
@@ -163,7 +163,7 @@ public final class GetTransitRoutersPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param ids A list of resource id. The element value is same as &lt;cen_id&gt;:&lt;transit_router_id&gt;`.
+         * @param ids A list of resource id. The element value is same as `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
          * 
          * @return builder
          * 
@@ -174,7 +174,7 @@ public final class GetTransitRoutersPlainArgs extends com.pulumi.resources.Invok
         }
 
         /**
-         * @param ids A list of resource id. The element value is same as &lt;cen_id&gt;:&lt;transit_router_id&gt;`.
+         * @param ids A list of resource id. The element value is same as `&lt;cen_id&gt;:&lt;transit_router_id&gt;`.
          * 
          * @return builder
          * 

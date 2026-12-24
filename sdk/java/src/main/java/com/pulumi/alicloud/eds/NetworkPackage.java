@@ -87,28 +87,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:eds/networkPackage:NetworkPackage")
 public class NetworkPackage extends com.pulumi.resources.CustomResource {
     /**
-     * The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      * 
      */
     @Export(name="bandwidth", refs={Integer.class}, tree="[0]")
     private Output<Integer> bandwidth;
 
     /**
-     * @return The bandwidth of package public network bandwidth peak. Valid values: 1~200. Unit:Mbps.
+     * @return The bandwidth of package public network bandwidth peak. Valid values: `1~200`. Unit:Mbps.
      * 
      */
     public Output<Integer> bandwidth() {
         return this.bandwidth;
     }
     /**
-     * The internet charge type  of  package.
+     * (Computed, String) The internet charge type  of  package.
      * 
      */
     @Export(name="internetChargeType", refs={String.class}, tree="[0]")
     private Output<String> internetChargeType;
 
     /**
-     * @return The internet charge type  of  package.
+     * @return (Computed, String) The internet charge type  of  package.
      * 
      */
     public Output<String> internetChargeType() {
@@ -129,14 +129,14 @@ public class NetworkPackage extends com.pulumi.resources.CustomResource {
         return this.officeSiteId;
     }
     /**
-     * The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+     * (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
+     * @return (String) The status of network package. Valid values: `Creating`, `InUse`, `Releasing`,`Released`.
      * 
      */
     public Output<String> status() {

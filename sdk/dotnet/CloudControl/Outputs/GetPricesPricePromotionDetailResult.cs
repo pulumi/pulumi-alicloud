@@ -14,15 +14,15 @@ namespace Pulumi.AliCloud.CloudControl.Outputs
     public sealed class GetPricesPricePromotionDetailResult
     {
         /// <summary>
-        /// Offer Description.
+        /// (String) Offer Description.
         /// </summary>
         public readonly string PromotionDesc;
         /// <summary>
-        /// Offer logo.
+        /// (Int) Offer logo.
         /// </summary>
         public readonly int PromotionId;
         /// <summary>
-        /// Offer Name.
+        /// (String) Offer Name.
         /// </summary>
         public readonly string PromotionName;
 

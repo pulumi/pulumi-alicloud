@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.Ocean.Outputs
     public sealed class GetBaseInstancesInstanceResult
     {
         /// <summary>
-        /// The product code of the OceanBase cluster.
+        /// (String) The product code of the OceanBase cluster.
         /// </summary>
         public readonly string CommodityCode;
         /// <summary>
-        /// The number of CPU cores of the cluster.
+        /// (Int) The number of CPU cores of the cluster.
         /// </summary>
         public readonly int Cpu;
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The size of the storage space, in GB.
+        /// (String) The size of the storage space, in GB.
         /// </summary>
         public readonly string DiskSize;
         /// <summary>
-        /// The ID of the Instance.
+        /// (String) The ID of the Instance.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Cluster specification information.
+        /// (String) Cluster specification information.
         /// </summary>
         public readonly string InstanceClass;
         /// <summary>
@@ -42,15 +42,15 @@ namespace Pulumi.AliCloud.Ocean.Outputs
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// OceanBase cluster name.
+        /// OceanBase cluster name. The length is 1 to 20 English or Chinese characters. If this parameter is not specified, the default value is the InstanceId of the cluster.
         /// </summary>
         public readonly string InstanceName;
         /// <summary>
-        /// The number of nodes in the cluster.
+        /// (String) The number of nodes in the cluster.
         /// </summary>
         public readonly string NodeNum;
         /// <summary>
-        /// The payment method of the instance.
+        /// (String) The payment method of the instance.
         /// </summary>
         public readonly string PaymentType;
         /// <summary>
@@ -58,15 +58,15 @@ namespace Pulumi.AliCloud.Ocean.Outputs
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Series of OceanBase clusters.
+        /// (String) Series of OceanBase clusters.
         /// </summary>
         public readonly string Series;
         /// <summary>
-        /// The status of the resource.
+        /// The status of the Instance. Value range: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`. Valid values: `PENDING_CREATE`, `ONLINE`, `TENANT_CREATING`, `TENANT_SPEC_MODIFYING`, `EXPANDING`, `REDUCING`, `SPEC_UPGRADING`, `DISK_UPGRADING`, `WHITE_LIST_MODIFYING`, `PARAMETER_MODIFYING`, `SSL_MODIFYING`, `PREPAID_EXPIRE_CLOSED`, `ARREARS_CLOSED`, `PENDING_DELETE`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Information about the zone where the cluster is deployed.
+        /// (List) Information about the zone where the cluster is deployed.
         /// </summary>
         public readonly ImmutableArray<string> Zones;
 

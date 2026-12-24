@@ -72,37 +72,37 @@ namespace Pulumi.AliCloud.Eflo
         public Output<string> Cidr { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Modification time.
+        /// (String) Modification time.
         /// </summary>
         [Output("gmtModified")]
         public Output<string> GmtModified { get; private set; } = null!;
 
         /// <summary>
-        /// Error message.
+        /// (String) Error message.
         /// </summary>
         [Output("message")]
         public Output<string> Message { get; private set; } = null!;
 
         /// <summary>
-        /// Resource Group ID.
+        /// (String) Resource Group ID.
         /// </summary>
         [Output("resourceGroupId")]
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The id of the subnet.
+        /// (String) The id of the subnet.
         /// </summary>
         [Output("subnetId")]
         public Output<string> SubnetId { get; private set; } = null!;
@@ -116,8 +116,8 @@ namespace Pulumi.AliCloud.Eflo
         /// <summary>
         /// Eflo subnet usage type. optional value:
         /// - General type is not filled in
-        /// - OOB:OOB type
-        /// - LB: LB type
+        /// - `OOB`:OOB type
+        /// - `LB`: LB type
         /// </summary>
         [Output("type")]
         public Output<string?> Type { get; private set; } = null!;
@@ -195,8 +195,8 @@ namespace Pulumi.AliCloud.Eflo
         /// <summary>
         /// Eflo subnet usage type. optional value:
         /// - General type is not filled in
-        /// - OOB:OOB type
-        /// - LB: LB type
+        /// - `OOB`:OOB type
+        /// - `LB`: LB type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -228,37 +228,37 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? Cidr { get; set; }
 
         /// <summary>
-        /// The creation time of the resource.
+        /// (String) The creation time of the resource.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Modification time.
+        /// (String) Modification time.
         /// </summary>
         [Input("gmtModified")]
         public Input<string>? GmtModified { get; set; }
 
         /// <summary>
-        /// Error message.
+        /// (String) Error message.
         /// </summary>
         [Input("message")]
         public Input<string>? Message { get; set; }
 
         /// <summary>
-        /// Resource Group ID.
+        /// (String) Resource Group ID.
         /// </summary>
         [Input("resourceGroupId")]
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The id of the subnet.
+        /// (String) The id of the subnet.
         /// </summary>
         [Input("subnetId")]
         public Input<string>? SubnetId { get; set; }
@@ -272,8 +272,8 @@ namespace Pulumi.AliCloud.Eflo
         /// <summary>
         /// Eflo subnet usage type. optional value:
         /// - General type is not filled in
-        /// - OOB:OOB type
-        /// - LB: LB type
+        /// - `OOB`:OOB type
+        /// - `LB`: LB type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }

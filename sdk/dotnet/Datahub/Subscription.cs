@@ -68,19 +68,19 @@ namespace Pulumi.AliCloud.Datahub
     public partial class Subscription : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Comment of the datahub subscription. It cannot be longer than 255 characters.
+        /// Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         /// </summary>
         [Output("comment")]
         public Output<string?> Comment { get; private set; } = null!;
 
         /// <summary>
-        /// Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+        /// (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        /// (String) Last modify time of the datahub subscription. It is the same as `CreateTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Output("lastModifyTime")]
         public Output<string> LastModifyTime { get; private set; } = null!;
@@ -92,7 +92,7 @@ namespace Pulumi.AliCloud.Datahub
         public Output<string> ProjectName { get; private set; } = null!;
 
         /// <summary>
-        /// The identidy of the subscription, generate from server side.
+        /// (String) The identidy of the subscription, generate from server side.
         /// </summary>
         [Output("subId")]
         public Output<string> SubId { get; private set; } = null!;
@@ -150,7 +150,7 @@ namespace Pulumi.AliCloud.Datahub
     public sealed class SubscriptionArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comment of the datahub subscription. It cannot be longer than 255 characters.
+        /// Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         /// </summary>
         [Input("comment")]
         public Input<string>? Comment { get; set; }
@@ -176,19 +176,19 @@ namespace Pulumi.AliCloud.Datahub
     public sealed class SubscriptionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Comment of the datahub subscription. It cannot be longer than 255 characters.
+        /// Comment of the datahub subscription. It cannot be longer than 255 characters. Default Value: `subscription added by terraform`.
         /// </summary>
         [Input("comment")]
         public Input<string>? Comment { get; set; }
 
         /// <summary>
-        /// Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
+        /// (String) Create time of the datahub subscription. It is a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// Last modify time of the datahub subscription. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+        /// (String) Last modify time of the datahub subscription. It is the same as `CreateTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
         /// </summary>
         [Input("lastModifyTime")]
         public Input<string>? LastModifyTime { get; set; }
@@ -200,7 +200,7 @@ namespace Pulumi.AliCloud.Datahub
         public Input<string>? ProjectName { get; set; }
 
         /// <summary>
-        /// The identidy of the subscription, generate from server side.
+        /// (String) The identidy of the subscription, generate from server side.
         /// </summary>
         [Input("subId")]
         public Input<string>? SubId { get; set; }

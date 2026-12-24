@@ -151,7 +151,7 @@ public class VPCRouteEntry extends com.pulumi.resources.CustomResource {
         return this.nexthopId;
     }
     /**
-     * The type of the next hop of the custom route entry. Valid values:
+     * The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -171,7 +171,7 @@ public class VPCRouteEntry extends com.pulumi.resources.CustomResource {
     private Output<String> nexthopType;
 
     /**
-     * @return The type of the next hop of the custom route entry. Valid values:
+     * @return The type of the next hop of the custom route entry. Valid values: `HaVip`, `RouterInterface`, `NetworkInterface`, `VpnGateway`, `IPv6Gateway`, `NatGateway`, `Attachment`, `VpcPeer`, `Ipv4Gateway`, `GatewayEndpoint`, `Ecr`, `GatewayLoadBalancerEndpoint`, `Instance`.
      * - `Instance` (default): The ECS Instance.
      * - `HaVip`: a highly available virtual IP address.
      * - `RouterInterface`: indicates the router interface.
@@ -233,14 +233,14 @@ public class VPCRouteEntry extends com.pulumi.resources.CustomResource {
         return this.routeTableId;
     }
     /**
-     * The status of the route entry.
+     * (String) The status of the route entry.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the route entry.
+     * @return (String) The status of the route entry.
      * 
      */
     public Output<String> status() {

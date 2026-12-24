@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ebs.Outputs
     public sealed class GetRegionsRegionZoneResult
     {
         /// <summary>
-        /// The ID of the zone.
+        /// (String) The ID of the zone.
         /// </summary>
         public readonly string ZoneId;
 

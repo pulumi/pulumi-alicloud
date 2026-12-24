@@ -21,7 +21,7 @@ public final class DataworksFunctions {
     /**
      * This data source provides the Data Works Folders of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -75,7 +75,7 @@ public final class DataworksFunctions {
     /**
      * This data source provides the Data Works Folders of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -129,7 +129,7 @@ public final class DataworksFunctions {
     /**
      * This data source provides the Data Works Folders of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -183,7 +183,7 @@ public final class DataworksFunctions {
     /**
      * This data source provides the Data Works Folders of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -237,7 +237,7 @@ public final class DataworksFunctions {
     /**
      * This data source provides the Data Works Folders of the current Alibaba Cloud user.
      * 
-     * &gt; **NOTE:** Available in v1.131.0+.
+     * &gt; **NOTE:** Available since v1.131.0.
      * 
      * ## Example Usage
      * 
@@ -293,7 +293,7 @@ public final class DataworksFunctions {
      * 
      * For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
      * 
-     * &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+     * &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
      * 
      * ## Example Usage
      * 
@@ -337,7 +337,7 @@ public final class DataworksFunctions {
      * 
      * For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
      * 
-     * &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+     * &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
      * 
      * ## Example Usage
      * 
@@ -381,7 +381,7 @@ public final class DataworksFunctions {
      * 
      * For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
      * 
-     * &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+     * &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
      * 
      * ## Example Usage
      * 
@@ -425,7 +425,7 @@ public final class DataworksFunctions {
      * 
      * For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
      * 
-     * &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+     * &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
      * 
      * ## Example Usage
      * 
@@ -469,7 +469,7 @@ public final class DataworksFunctions {
      * 
      * For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
      * 
-     * &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+     * &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
      * 
      * ## Example Usage
      * 
@@ -513,7 +513,7 @@ public final class DataworksFunctions {
      * 
      * For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
      * 
-     * &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+     * &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
      * 
      * ## Example Usage
      * 
@@ -557,7 +557,7 @@ public final class DataworksFunctions {
      * 
      * For information about DataWorks and how to use it, see [What is DataWorks](https://www.alibabacloud.com/help/en/product/72772.htm).
      * 
-     * &gt; **NOTE:** Available in v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
+     * &gt; **NOTE:** Available since v1.118.0+. After the version 1.141.0, the data source is renamed as `alicloud.dataworks.getService`.
      * 
      * ## Example Usage
      * 

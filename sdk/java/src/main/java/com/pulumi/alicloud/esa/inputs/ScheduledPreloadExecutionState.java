@@ -47,14 +47,14 @@ public final class ScheduledPreloadExecutionState extends com.pulumi.resources.R
     }
 
     /**
-     * The ID of the prefetch plan.
+     * (String) The ID of the prefetch plan.
      * 
      */
     @Import(name="scheduledPreloadExecutionId")
     private @Nullable Output<String> scheduledPreloadExecutionId;
 
     /**
-     * @return The ID of the prefetch plan.
+     * @return (String) The ID of the prefetch plan.
      * 
      */
     public Optional<Output<String>> scheduledPreloadExecutionId() {
@@ -107,14 +107,14 @@ public final class ScheduledPreloadExecutionState extends com.pulumi.resources.R
     }
 
     /**
-     * The status of the prefetch plan, including the following statuses.
+     * (String) The status of the prefetch plan, including the following statuses.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the prefetch plan, including the following statuses.
+     * @return (String) The status of the prefetch plan, including the following statuses.
      * 
      */
     public Optional<Output<String>> status() {
@@ -194,7 +194,7 @@ public final class ScheduledPreloadExecutionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param scheduledPreloadExecutionId The ID of the prefetch plan.
+         * @param scheduledPreloadExecutionId (String) The ID of the prefetch plan.
          * 
          * @return builder
          * 
@@ -205,7 +205,7 @@ public final class ScheduledPreloadExecutionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param scheduledPreloadExecutionId The ID of the prefetch plan.
+         * @param scheduledPreloadExecutionId (String) The ID of the prefetch plan.
          * 
          * @return builder
          * 
@@ -278,7 +278,7 @@ public final class ScheduledPreloadExecutionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the prefetch plan, including the following statuses.
+         * @param status (String) The status of the prefetch plan, including the following statuses.
          * 
          * @return builder
          * 
@@ -289,7 +289,7 @@ public final class ScheduledPreloadExecutionState extends com.pulumi.resources.R
         }
 
         /**
-         * @param status The status of the prefetch plan, including the following statuses.
+         * @param status (String) The status of the prefetch plan, including the following statuses.
          * 
          * @return builder
          * 

@@ -91,7 +91,7 @@ namespace Pulumi.AliCloud.Vpn
         public Output<bool?> AutoPropagate { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the VPN gateway was created.
+        /// (Int) The time when the VPN gateway was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -109,19 +109,26 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string?> DisasterRecoveryVswitchId { get; private set; } = null!;
 
         /// <summary>
-        /// VPN gateway type
+        /// The VPN gateway type. Supported values:
+        /// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
         /// </summary>
         [Output("gatewayType")]
         public Output<string> GatewayType { get; private set; } = null!;
 
         /// <summary>
-        /// Type of Gateway
+        /// The network type of the VPN gateway. Supported values:
         /// </summary>
         [Output("networkType")]
         public Output<string?> NetworkType { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the resource.
+        /// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        /// </summary>
+        [Output("resourceGroupId")]
+        public Output<string> ResourceGroupId { get; private set; } = null!;
+
+        /// <summary>
+        /// (String) The status of the resource.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -145,7 +152,8 @@ namespace Pulumi.AliCloud.Vpn
         public Output<string?> VpnGatewayName { get; private set; } = null!;
 
         /// <summary>
-        /// The Type of Vpn
+        /// The type of the enhanced VPN gateway. Supported values:
+        /// - `Normal`: Normal type (default).
         /// </summary>
         [Output("vpnType")]
         public Output<string?> VpnType { get; private set; } = null!;
@@ -221,16 +229,23 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? DisasterRecoveryVswitchId { get; set; }
 
         /// <summary>
-        /// VPN gateway type
+        /// The VPN gateway type. Supported values:
+        /// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
         /// </summary>
         [Input("gatewayType", required: true)]
         public Input<string> GatewayType { get; set; } = null!;
 
         /// <summary>
-        /// Type of Gateway
+        /// The network type of the VPN gateway. Supported values:
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
+
+        /// <summary>
+        /// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
 
         [Input("tags")]
         private InputMap<string>? _tags;
@@ -257,7 +272,8 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? VpnGatewayName { get; set; }
 
         /// <summary>
-        /// The Type of Vpn
+        /// The type of the enhanced VPN gateway. Supported values:
+        /// - `Normal`: Normal type (default).
         /// </summary>
         [Input("vpnType")]
         public Input<string>? VpnType { get; set; }
@@ -283,7 +299,7 @@ namespace Pulumi.AliCloud.Vpn
         public Input<bool>? AutoPropagate { get; set; }
 
         /// <summary>
-        /// The time when the VPN gateway was created.
+        /// (Int) The time when the VPN gateway was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -301,19 +317,26 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? DisasterRecoveryVswitchId { get; set; }
 
         /// <summary>
-        /// VPN gateway type
+        /// The VPN gateway type. Supported values:
+        /// - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
         /// </summary>
         [Input("gatewayType")]
         public Input<string>? GatewayType { get; set; }
 
         /// <summary>
-        /// Type of Gateway
+        /// The network type of the VPN gateway. Supported values:
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        /// </summary>
+        [Input("resourceGroupId")]
+        public Input<string>? ResourceGroupId { get; set; }
+
+        /// <summary>
+        /// (String) The status of the resource.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -343,7 +366,8 @@ namespace Pulumi.AliCloud.Vpn
         public Input<string>? VpnGatewayName { get; set; }
 
         /// <summary>
-        /// The Type of Vpn
+        /// The type of the enhanced VPN gateway. Supported values:
+        /// - `Normal`: Normal type (default).
         /// </summary>
         [Input("vpnType")]
         public Input<string>? VpnType { get; set; }

@@ -144,7 +144,7 @@ type ServiceMonitoringAgentProcess struct {
 
 	// The ID of the instance.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The ID of the process.
+	// (String) The ID of the process.
 	ProcessId pulumi.StringOutput `pulumi:"processId"`
 	// The name of the process.
 	ProcessName pulumi.StringOutput `pulumi:"processName"`
@@ -190,7 +190,7 @@ func GetServiceMonitoringAgentProcess(ctx *pulumi.Context,
 type serviceMonitoringAgentProcessState struct {
 	// The ID of the instance.
 	InstanceId *string `pulumi:"instanceId"`
-	// The ID of the process.
+	// (String) The ID of the process.
 	ProcessId *string `pulumi:"processId"`
 	// The name of the process.
 	ProcessName *string `pulumi:"processName"`
@@ -201,7 +201,7 @@ type serviceMonitoringAgentProcessState struct {
 type ServiceMonitoringAgentProcessState struct {
 	// The ID of the instance.
 	InstanceId pulumi.StringPtrInput
-	// The ID of the process.
+	// (String) The ID of the process.
 	ProcessId pulumi.StringPtrInput
 	// The name of the process.
 	ProcessName pulumi.StringPtrInput
@@ -330,7 +330,7 @@ func (o ServiceMonitoringAgentProcessOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMonitoringAgentProcess) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The ID of the process.
+// (String) The ID of the process.
 func (o ServiceMonitoringAgentProcessOutput) ProcessId() pulumi.StringOutput {
 	return o.ApplyT(func(v *ServiceMonitoringAgentProcess) pulumi.StringOutput { return v.ProcessId }).(pulumi.StringOutput)
 }

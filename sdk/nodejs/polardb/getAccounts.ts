@@ -91,7 +91,7 @@ export interface GetAccountsArgs {
  */
 export interface GetAccountsResult {
     /**
-     * A list of PolarDB cluster accounts. Each element contains the following attributes:
+     * A list of PolarDB cluster accounts.
      */
     readonly accounts: outputs.polardb.GetAccountsAccount[];
     readonly dbClusterId: string;
@@ -101,7 +101,7 @@ export interface GetAccountsResult {
     readonly id: string;
     readonly nameRegex?: string;
     /**
-     * Account name of the cluster.
+     * (List) Account name of the cluster.
      */
     readonly names: string[];
 }

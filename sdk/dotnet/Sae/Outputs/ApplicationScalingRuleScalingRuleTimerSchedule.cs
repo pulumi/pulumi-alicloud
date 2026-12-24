@@ -20,7 +20,9 @@ namespace Pulumi.AliCloud.Sae.Outputs
         public readonly int? MaxReplicas;
         public readonly int? MinReplicas;
         /// <summary>
-        /// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. &gt; **NOTE:** The attribute is valid when the attribute `ScalingRuleType` is `Timing`.
+        /// This parameter can specify the number of instances to be applied or the minimum number of surviving instances per deployment. value range [1,50]. -&gt;
+        /// 
+        /// &gt; **NOTE:** The attribute is valid when the attribute `ScalingRuleType` is `Timing`.
         /// </summary>
         public readonly int? TargetReplicas;
 

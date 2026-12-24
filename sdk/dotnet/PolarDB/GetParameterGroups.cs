@@ -157,7 +157,7 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetParameterGroupsArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The type of the database engine. Only `MySQL` is supported.
+        /// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
         /// </summary>
         [Input("dbType")]
         public string? DbType { get; set; }
@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetParameterGroupsInvokeArgs : global::Pulumi.InvokeArgs
     {
         /// <summary>
-        /// The type of the database engine. Only `MySQL` is supported.
+        /// The type of the database engine. Only `MySQL` is supported. Valid values: `MySQL`.
         /// </summary>
         [Input("dbType")]
         public Input<string>? DbType { get; set; }
@@ -247,15 +247,15 @@ namespace Pulumi.AliCloud.PolarDB
     public sealed class GetParameterGroupsResult
     {
         /// <summary>
-        /// The type of the database engine.
+        /// (String) The type of the database engine.
         /// </summary>
         public readonly string? DbType;
         /// <summary>
-        /// The version number of the database engine.
+        /// (String) The version number of the database engine.
         /// </summary>
         public readonly string? DbVersion;
         /// <summary>
-        /// A list of PolarDB Parameter Groups. Each element contains the following attributes:
+        /// A list of PolarDB Parameter Groups.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetParameterGroupsGroupResult> Groups;
         /// <summary>
@@ -265,7 +265,7 @@ namespace Pulumi.AliCloud.PolarDB
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Parameter Group names.
+        /// (List) A list of Parameter Group names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

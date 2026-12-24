@@ -28,7 +28,9 @@ namespace Pulumi.AliCloud.Cms.Outputs
         /// </summary>
         public readonly string? ParameterOne;
         /// <summary>
-        /// The value of the function that is used to aggregate logs imported from Log Service. **Note:** This parameter is required only if the `Function` parameter is set to `Distribution`. This parameter specifies the upper limit of the statistical interval.
+        /// The value of the function that is used to aggregate logs imported from Log Service.
+        /// 
+        /// &gt; **NOTE:** This parameter is required only if the `Function` parameter is set to `Distribution`. This parameter specifies the upper limit of the statistical interval.
         /// </summary>
         public readonly string? ParameterTwo;
         /// <summary>

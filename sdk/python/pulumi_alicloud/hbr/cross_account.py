@@ -19,32 +19,25 @@ __all__ = ['CrossAccountArgs', 'CrossAccount']
 @pulumi.input_type
 class CrossAccountArgs:
     def __init__(__self__, *,
-                 cross_account_role_name: pulumi.Input[_builtins.str],
                  cross_account_user_id: pulumi.Input[_builtins.int],
-                 alias: pulumi.Input[Optional[_builtins.str]] = None):
+                 alias: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_account_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_account_type: pulumi.Input[Optional[_builtins.str]] = None):
         """
         The set of arguments for constructing a CrossAccount resource.
 
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of RAM role that the backup account authorizes the management account to manage its resources
         :param pulumi.Input[_builtins.int] cross_account_user_id: The uid of the backup account.
-        :param pulumi.Input[_builtins.str] alias: Backup account alias
+        :param pulumi.Input[_builtins.str] alias: Backup account alias. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.str] cross_account_type: The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
         """
-        pulumi.set(__self__, "cross_account_role_name", cross_account_role_name)
         pulumi.set(__self__, "cross_account_user_id", cross_account_user_id)
         if alias is not None:
             pulumi.set(__self__, "alias", alias)
-
-    @_builtins.property
-    @pulumi.getter(name="crossAccountRoleName")
-    def cross_account_role_name(self) -> pulumi.Input[_builtins.str]:
-        """
-        The name of RAM role that the backup account authorizes the management account to manage its resources
-        """
-        return pulumi.get(self, "cross_account_role_name")
-
-    @cross_account_role_name.setter
-    def cross_account_role_name(self, value: pulumi.Input[_builtins.str]):
-        pulumi.set(self, "cross_account_role_name", value)
+        if cross_account_role_name is not None:
+            pulumi.set(__self__, "cross_account_role_name", cross_account_role_name)
+        if cross_account_type is not None:
+            pulumi.set(__self__, "cross_account_type", cross_account_type)
 
     @_builtins.property
     @pulumi.getter(name="crossAccountUserId")
@@ -62,13 +55,37 @@ class CrossAccountArgs:
     @pulumi.getter
     def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup account alias
+        Backup account alias. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
         """
         return pulumi.get(self, "alias")
 
     @alias.setter
     def alias(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "alias", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossAccountRoleName")
+    def cross_account_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        """
+        return pulumi.get(self, "cross_account_role_name")
+
+    @cross_account_role_name.setter
+    def cross_account_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cross_account_role_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossAccountType")
+    def cross_account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+        """
+        return pulumi.get(self, "cross_account_type")
+
+    @cross_account_type.setter
+    def cross_account_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cross_account_type", value)
 
 
 @pulumi.input_type
@@ -77,13 +94,15 @@ class _CrossAccountState:
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  create_time: pulumi.Input[Optional[_builtins.int]] = None,
                  cross_account_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_account_type: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_account_user_id: pulumi.Input[Optional[_builtins.int]] = None):
         """
         Input properties used for looking up and filtering CrossAccount resources.
 
-        :param pulumi.Input[_builtins.str] alias: Backup account alias
-        :param pulumi.Input[_builtins.int] create_time: Timestamp of the creation time
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of RAM role that the backup account authorizes the management account to manage its resources
+        :param pulumi.Input[_builtins.str] alias: Backup account alias. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Timestamp of the creation time
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.str] cross_account_type: The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The uid of the backup account.
         """
         if alias is not None:
@@ -92,6 +111,8 @@ class _CrossAccountState:
             pulumi.set(__self__, "create_time", create_time)
         if cross_account_role_name is not None:
             pulumi.set(__self__, "cross_account_role_name", cross_account_role_name)
+        if cross_account_type is not None:
+            pulumi.set(__self__, "cross_account_type", cross_account_type)
         if cross_account_user_id is not None:
             pulumi.set(__self__, "cross_account_user_id", cross_account_user_id)
 
@@ -99,7 +120,7 @@ class _CrossAccountState:
     @pulumi.getter
     def alias(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Backup account alias
+        Backup account alias. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
         """
         return pulumi.get(self, "alias")
 
@@ -111,7 +132,7 @@ class _CrossAccountState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Timestamp of the creation time
+        (Int) Timestamp of the creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -123,13 +144,25 @@ class _CrossAccountState:
     @pulumi.getter(name="crossAccountRoleName")
     def cross_account_role_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of RAM role that the backup account authorizes the management account to manage its resources
+        The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
         """
         return pulumi.get(self, "cross_account_role_name")
 
     @cross_account_role_name.setter
     def cross_account_role_name(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "cross_account_role_name", value)
+
+    @_builtins.property
+    @pulumi.getter(name="crossAccountType")
+    def cross_account_type(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+        """
+        return pulumi.get(self, "cross_account_type")
+
+    @cross_account_type.setter
+    def cross_account_type(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "cross_account_type", value)
 
     @_builtins.property
     @pulumi.getter(name="crossAccountUserId")
@@ -152,6 +185,7 @@ class CrossAccount(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_account_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_account_type: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_account_user_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         """
@@ -175,13 +209,16 @@ class CrossAccount(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.hbr.CrossAccount("default",
-            cross_account_user_id=1,
+        default = alicloud.resourcemanager.get_accounts()
+        default_cross_account = alicloud.hbr.CrossAccount("default",
+            cross_account_user_id=output(default.accounts[0].id).apply(lambda x: int(x)),
             cross_account_role_name=name,
             alias=name)
         ```
 
-        📚 Need more examples? VIEW MORE EXAMPLES
+        Resource Directory Mode
+
+        The resource-directory mode does not require `cross_account_role_name` or `alias`. The member account ID must belong to the configured resource directory.
 
         ## Import
 
@@ -191,11 +228,18 @@ class CrossAccount(pulumi.CustomResource):
         $ pulumi import alicloud:hbr/crossAccount:CrossAccount example <cross_account_user_id>:<cross_account_role_name>
         ```
 
+        For a resource-directory relationship, use `<cross_account_user_id>:` with the trailing colon preserved:
+
+        ```sh
+        $ pulumi import alicloud:hbr/crossAccount:CrossAccount resource_directory <cross_account_user_id>:
+        ```
+
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alias: Backup account alias
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of RAM role that the backup account authorizes the management account to manage its resources
+        :param pulumi.Input[_builtins.str] alias: Backup account alias. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.str] cross_account_type: The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The uid of the backup account.
         """
         ...
@@ -225,13 +269,16 @@ class CrossAccount(pulumi.CustomResource):
         name = config.get("name")
         if name is None:
             name = "terraform-example"
-        default = alicloud.hbr.CrossAccount("default",
-            cross_account_user_id=1,
+        default = alicloud.resourcemanager.get_accounts()
+        default_cross_account = alicloud.hbr.CrossAccount("default",
+            cross_account_user_id=output(default.accounts[0].id).apply(lambda x: int(x)),
             cross_account_role_name=name,
             alias=name)
         ```
 
-        📚 Need more examples? VIEW MORE EXAMPLES
+        Resource Directory Mode
+
+        The resource-directory mode does not require `cross_account_role_name` or `alias`. The member account ID must belong to the configured resource directory.
 
         ## Import
 
@@ -239,6 +286,12 @@ class CrossAccount(pulumi.CustomResource):
 
         ```sh
         $ pulumi import alicloud:hbr/crossAccount:CrossAccount example <cross_account_user_id>:<cross_account_role_name>
+        ```
+
+        For a resource-directory relationship, use `<cross_account_user_id>:` with the trailing colon preserved:
+
+        ```sh
+        $ pulumi import alicloud:hbr/crossAccount:CrossAccount resource_directory <cross_account_user_id>:
         ```
 
 
@@ -259,6 +312,7 @@ class CrossAccount(pulumi.CustomResource):
                  opts: Optional[pulumi.ResourceOptions] = None,
                  alias: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_account_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+                 cross_account_type: pulumi.Input[Optional[_builtins.str]] = None,
                  cross_account_user_id: pulumi.Input[Optional[_builtins.int]] = None,
                  __props__=None):
         opts = pulumi.ResourceOptions.merge(_utilities.get_resource_opts_defaults(), opts)
@@ -270,9 +324,8 @@ class CrossAccount(pulumi.CustomResource):
             __props__ = CrossAccountArgs.__new__(CrossAccountArgs)
 
             __props__.__dict__["alias"] = alias
-            if cross_account_role_name is None and not opts.urn:
-                raise TypeError("Missing required property 'cross_account_role_name'")
             __props__.__dict__["cross_account_role_name"] = cross_account_role_name
+            __props__.__dict__["cross_account_type"] = cross_account_type
             if cross_account_user_id is None and not opts.urn:
                 raise TypeError("Missing required property 'cross_account_user_id'")
             __props__.__dict__["cross_account_user_id"] = cross_account_user_id
@@ -290,6 +343,7 @@ class CrossAccount(pulumi.CustomResource):
             alias: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.int]] = None,
             cross_account_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+            cross_account_type: pulumi.Input[Optional[_builtins.str]] = None,
             cross_account_user_id: pulumi.Input[Optional[_builtins.int]] = None) -> 'CrossAccount':
         """
         Get an existing CrossAccount resource's state with the given name, id, and optional extra
@@ -298,9 +352,10 @@ class CrossAccount(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] alias: Backup account alias
-        :param pulumi.Input[_builtins.int] create_time: Timestamp of the creation time
-        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of RAM role that the backup account authorizes the management account to manage its resources
+        :param pulumi.Input[_builtins.str] alias: Backup account alias. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.int] create_time: (Int) Timestamp of the creation time
+        :param pulumi.Input[_builtins.str] cross_account_role_name: The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
+        :param pulumi.Input[_builtins.str] cross_account_type: The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
         :param pulumi.Input[_builtins.int] cross_account_user_id: The uid of the backup account.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -310,6 +365,7 @@ class CrossAccount(pulumi.CustomResource):
         __props__.__dict__["alias"] = alias
         __props__.__dict__["create_time"] = create_time
         __props__.__dict__["cross_account_role_name"] = cross_account_role_name
+        __props__.__dict__["cross_account_type"] = cross_account_type
         __props__.__dict__["cross_account_user_id"] = cross_account_user_id
         return CrossAccount(resource_name, opts=opts, __props__=__props__)
 
@@ -319,11 +375,13 @@ class CrossAccount(pulumi.CustomResource):
             alias: pulumi.Input[Optional[_builtins.str]] = None,
             create_time: pulumi.Input[Optional[_builtins.int]] = None,
             cross_account_role_name: pulumi.Input[Optional[_builtins.str]] = None,
+            cross_account_type: pulumi.Input[Optional[_builtins.str]] = None,
             cross_account_user_id: pulumi.Input[Optional[_builtins.int]] = None) -> pulumi.Output[bool]:
         __props__: dict = {}
         __props__["alias"] = alias
         __props__["createTime"] = create_time
         __props__["crossAccountRoleName"] = cross_account_role_name
+        __props__["crossAccountType"] = cross_account_type
         __props__["crossAccountUserId"] = cross_account_user_id
         return pulumi.runtime.exists_resource(None, 'alicloud:hbr/crossAccount:CrossAccount', id, __props__, opts or pulumi.ResourceOptions())
 
@@ -331,7 +389,7 @@ class CrossAccount(pulumi.CustomResource):
     @pulumi.getter
     def alias(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Backup account alias
+        Backup account alias. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
         """
         return pulumi.get(self, "alias")
 
@@ -339,7 +397,7 @@ class CrossAccount(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Timestamp of the creation time
+        (Int) Timestamp of the creation time
         """
         return pulumi.get(self, "create_time")
 
@@ -347,9 +405,17 @@ class CrossAccount(pulumi.CustomResource):
     @pulumi.getter(name="crossAccountRoleName")
     def cross_account_role_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of RAM role that the backup account authorizes the management account to manage its resources
+        The name of the RAM role that the backup account authorizes the management account to manage its resources. It is required when `cross_account_type` is `CROSS_ACCOUNT` and must not be set when `cross_account_type` is `CROSS_ACCOUNT_BY_RD`.
         """
         return pulumi.get(self, "cross_account_role_name")
+
+    @_builtins.property
+    @pulumi.getter(name="crossAccountType")
+    def cross_account_type(self) -> pulumi.Output[_builtins.str]:
+        """
+        The cross-account mode. Valid values: `CROSS_ACCOUNT` (RAM-role based) and `CROSS_ACCOUNT_BY_RD` (resource-directory based). Defaults to `CROSS_ACCOUNT`.
+        """
+        return pulumi.get(self, "cross_account_type")
 
     @_builtins.property
     @pulumi.getter(name="crossAccountUserId")

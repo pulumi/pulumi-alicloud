@@ -40,14 +40,18 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+     * The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      * 
      */
     @Import(name="cidrBlock")
     private @Nullable Output<String> cidrBlock;
 
     /**
-     * @return The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+     * @return The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
      * 
      */
     public Optional<Output<String>> cidrBlock() {
@@ -55,14 +59,14 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The creation time of the VSwitch.
+     * (String) The creation time of the VSwitch.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the VSwitch.
+     * @return (String) The creation time of the VSwitch.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -100,14 +104,14 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The IPv6 CIDR block of the VSwitch.
+     * (String) The IPv6 CIDR block of the VSwitch.
      * 
      */
     @Import(name="ipv6CidrBlock")
     private @Nullable Output<String> ipv6CidrBlock;
 
     /**
-     * @return The IPv6 CIDR block of the VSwitch.
+     * @return (String) The IPv6 CIDR block of the VSwitch.
      * 
      */
     public Optional<Output<String>> ipv6CidrBlock() {
@@ -172,14 +176,14 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the resource.
+     * @return (String) The status of the resource.
      * 
      */
     public Optional<Output<String>> status() {
@@ -202,14 +206,18 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+     * The VPC ID.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+     * @return The VPC ID.
+     * 
+     * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -251,14 +259,18 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+     * The AZ for the VSwitch.
+     * 
+     * &gt; **NOTE:** Required for a VPC VSwitch.
      * 
      */
     @Import(name="zoneId")
     private @Nullable Output<String> zoneId;
 
     /**
-     * @return The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+     * @return The AZ for the VSwitch.
+     * 
+     * &gt; **NOTE:** Required for a VPC VSwitch.
      * 
      */
     public Optional<Output<String>> zoneId() {
@@ -331,7 +343,9 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cidrBlock The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+         * @param cidrBlock The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+         * 
+         * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
          * 
          * @return builder
          * 
@@ -342,7 +356,9 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param cidrBlock The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
+         * @param cidrBlock The IPv4 CIDR block of the VSwitch. The subnet mask must be `16` to `29` bits in length.
+         * 
+         * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `cidrBlock` is required.
          * 
          * @return builder
          * 
@@ -352,7 +368,7 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the VSwitch.
+         * @param createTime (String) The creation time of the VSwitch.
          * 
          * @return builder
          * 
@@ -363,7 +379,7 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param createTime The creation time of the VSwitch.
+         * @param createTime (String) The creation time of the VSwitch.
          * 
          * @return builder
          * 
@@ -415,7 +431,7 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6CidrBlock The IPv6 CIDR block of the VSwitch.
+         * @param ipv6CidrBlock (String) The IPv6 CIDR block of the VSwitch.
          * 
          * @return builder
          * 
@@ -426,7 +442,7 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param ipv6CidrBlock The IPv6 CIDR block of the VSwitch.
+         * @param ipv6CidrBlock (String) The IPv6 CIDR block of the VSwitch.
          * 
          * @return builder
          * 
@@ -511,7 +527,7 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -522,7 +538,7 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param status The status of the resource.
+         * @param status (String) The status of the resource.
          * 
          * @return builder
          * 
@@ -553,7 +569,9 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+         * @param vpcId The VPC ID.
+         * 
+         * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
          * 
          * @return builder
          * 
@@ -564,7 +582,9 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param vpcId The VPC ID. **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
+         * @param vpcId The VPC ID.
+         * 
+         * &gt; **NOTE:** From version 1.233.0, if you do not set `isDefault`, or set `isDefault` to `false`, `vpcId` is required.
          * 
          * @return builder
          * 
@@ -620,7 +640,9 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+         * @param zoneId The AZ for the VSwitch.
+         * 
+         * &gt; **NOTE:** Required for a VPC VSwitch.
          * 
          * @return builder
          * 
@@ -631,7 +653,9 @@ public final class SwitchState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param zoneId The AZ for the VSwitch. **Note:** Required for a VPC VSwitch.
+         * @param zoneId The AZ for the VSwitch.
+         * 
+         * &gt; **NOTE:** Required for a VPC VSwitch.
          * 
          * @return builder
          * 

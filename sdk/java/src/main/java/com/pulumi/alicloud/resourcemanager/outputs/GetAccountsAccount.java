@@ -12,57 +12,57 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccount {
     /**
-     * @return The Alibaba Cloud account ID of the member.
+     * @return (String) The Alibaba Cloud account ID of the member.
      * 
      */
     private String accountId;
     /**
-     * @return (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `accountName` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
      * 
      */
     private String accountName;
     /**
-     * @return (Available since v1.264.0) The deletion status of the member.
+     * @return (String, Available since v1.264.0) The deletion status of the member.
      * 
      */
     private String deletionStatus;
     /**
-     * @return The display name of the member.
+     * @return (String) The display name of the member.
      * 
      */
     private String displayName;
     /**
-     * @return The ID of the folder.
+     * @return (String) The ID of the folder.
      * 
      */
     private String folderId;
     /**
-     * @return The ID of the Account.
+     * @return (String) The ID of the Account.
      * 
      */
     private String id;
     /**
-     * @return The way in which the member joins the resource directory.
+     * @return (String) The way in which the member joins the resource directory.
      * 
      */
     private String joinMethod;
     /**
-     * @return The time when the member joined the resource directory.
+     * @return (String) The time when the member joined the resource directory.
      * 
      */
     private String joinTime;
     /**
-     * @return The time when the member was modified.
+     * @return (String) The time when the member was modified.
      * 
      */
     private String modifyTime;
     /**
-     * @return (Available since v1.124.3) The ID of the settlement account. **Note:** `payerAccountId` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.124.3) The ID of the settlement account.
      * 
      */
     private String payerAccountId;
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     private String resourceDirectoryId;
@@ -77,84 +77,84 @@ public final class GetAccountsAccount {
      */
     private Map<String,String> tags;
     /**
-     * @return The type of the member.
+     * @return (String) The type of the member.
      * 
      */
     private String type;
 
     private GetAccountsAccount() {}
     /**
-     * @return The Alibaba Cloud account ID of the member.
+     * @return (String) The Alibaba Cloud account ID of the member.
      * 
      */
     public String accountId() {
         return this.accountId;
     }
     /**
-     * @return (Available since v1.125.0) The Alibaba Cloud account name of the member. **Note:** `accountName` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.125.0) The Alibaba Cloud account name of the member.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return (Available since v1.264.0) The deletion status of the member.
+     * @return (String, Available since v1.264.0) The deletion status of the member.
      * 
      */
     public String deletionStatus() {
         return this.deletionStatus;
     }
     /**
-     * @return The display name of the member.
+     * @return (String) The display name of the member.
      * 
      */
     public String displayName() {
         return this.displayName;
     }
     /**
-     * @return The ID of the folder.
+     * @return (String) The ID of the folder.
      * 
      */
     public String folderId() {
         return this.folderId;
     }
     /**
-     * @return The ID of the Account.
+     * @return (String) The ID of the Account.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The way in which the member joins the resource directory.
+     * @return (String) The way in which the member joins the resource directory.
      * 
      */
     public String joinMethod() {
         return this.joinMethod;
     }
     /**
-     * @return The time when the member joined the resource directory.
+     * @return (String) The time when the member joined the resource directory.
      * 
      */
     public String joinTime() {
         return this.joinTime;
     }
     /**
-     * @return The time when the member was modified.
+     * @return (String) The time when the member was modified.
      * 
      */
     public String modifyTime() {
         return this.modifyTime;
     }
     /**
-     * @return (Available since v1.124.3) The ID of the settlement account. **Note:** `payerAccountId` takes effect only if `enableDetails` is set to `true`.
+     * @return (String, Available since v1.124.3) The ID of the settlement account.
      * 
      */
     public String payerAccountId() {
         return this.payerAccountId;
     }
     /**
-     * @return The ID of the resource directory.
+     * @return (String) The ID of the resource directory.
      * 
      */
     public String resourceDirectoryId() {
@@ -175,7 +175,7 @@ public final class GetAccountsAccount {
         return this.tags;
     }
     /**
-     * @return The type of the member.
+     * @return (String) The type of the member.
      * 
      */
     public String type() {

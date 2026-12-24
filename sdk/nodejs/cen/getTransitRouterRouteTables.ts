@@ -73,7 +73,7 @@ export interface GetTransitRouterRouteTablesArgs {
      */
     outputFile?: string;
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      */
     status?: string;
     /**
@@ -89,7 +89,7 @@ export interface GetTransitRouterRouteTablesArgs {
      */
     transitRouterRouteTableNames?: string[];
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      */
     transitRouterRouteTableStatus?: string;
     /**
@@ -109,16 +109,16 @@ export interface GetTransitRouterRouteTablesResult {
     readonly ids: string[];
     readonly nameRegex?: string;
     /**
-     * A list of Transit Router Route Table names.
+     * (List) A list of Transit Router Route Table names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the route table.
+     * (String) The status of the route table.
      */
     readonly status?: string;
     /**
-     * A list of Transit Router Route Tables. Each element contains the following attributes:
+     * A list of Transit Router Route Tables.
      */
     readonly tables: outputs.cen.GetTransitRouterRouteTablesTable[];
     readonly transitRouterId: string;
@@ -126,7 +126,7 @@ export interface GetTransitRouterRouteTablesResult {
     readonly transitRouterRouteTableNames?: string[];
     readonly transitRouterRouteTableStatus?: string;
     /**
-     * The type of the route table.
+     * (String) The type of the route table.
      */
     readonly transitRouterRouteTableType?: string;
 }
@@ -197,7 +197,7 @@ export interface GetTransitRouterRouteTablesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -213,7 +213,7 @@ export interface GetTransitRouterRouteTablesOutputArgs {
      */
     transitRouterRouteTableNames?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The status of the route table. Valid values: `Creating`, `Active`, `Deleting`.
+     * The status of the route table. Valid values: `Active`, `Creating`, `Deleting`, `Updating`.
      */
     transitRouterRouteTableStatus?: pulumi.Input<string | undefined>;
     /**

@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Oss.Outputs
     public sealed class GetBucketsBucketLifecycleRuleExpirationResult
     {
         /// <summary>
-        /// Date after which the rule to take effect. The format is like 2017-03-09.
+        /// (String) Date after which the rule to take effect. The format is like 2017-03-09.
         /// </summary>
         public readonly string Date;
         /// <summary>
-        /// Indicate the number of days after the last object update until the rules take effect.
+        /// (Int) Indicate the number of days after the last object update until the rules take effect.
         /// </summary>
         public readonly int Days;
 

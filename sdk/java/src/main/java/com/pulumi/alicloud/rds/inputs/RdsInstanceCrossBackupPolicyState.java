@@ -17,7 +17,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     public static final RdsInstanceCrossBackupPolicyState Empty = new RdsInstanceCrossBackupPolicyState();
 
     /**
-     * The status of the overall cross-region backup switch on the instance. Valid values:
+     * (String) The status of the overall cross-region backup switch on the instance. Valid values:
      * - Disabled
      * - Enable
      * 
@@ -26,7 +26,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     private @Nullable Output<String> backupEnabled;
 
     /**
-     * @return The status of the overall cross-region backup switch on the instance. Valid values:
+     * @return (String) The status of the overall cross-region backup switch on the instance. Valid values:
      * - Disabled
      * - Enable
      * 
@@ -36,14 +36,14 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     }
 
     /**
-     * The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Import(name="backupEnabledTime")
     private @Nullable Output<String> backupEnabledTime;
 
     /**
-     * @return The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> backupEnabledTime() {
@@ -66,14 +66,14 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     }
 
     /**
-     * The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+     * (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
      * 
      */
     @Import(name="crossBackupType")
     private @Nullable Output<String> crossBackupType;
 
     /**
-     * @return The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+     * @return (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
      * 
      */
     public Optional<Output<String>> crossBackupType() {
@@ -81,14 +81,14 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     }
 
     /**
-     * The state of the instance. For more information, see Instance status.
+     * (String) The state of the instance. For more information, see Instance status.
      * 
      */
     @Import(name="dbInstanceStatus")
     private @Nullable Output<String> dbInstanceStatus;
 
     /**
-     * @return The state of the instance. For more information, see Instance status.
+     * @return (String) The state of the instance. For more information, see Instance status.
      * 
      */
     public Optional<Output<String>> dbInstanceStatus() {
@@ -111,7 +111,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     }
 
     /**
-     * The lock status of the instance. Valid values:
+     * (String) The lock status of the instance. Valid values:
      * - Unlock: The instance is not locked.
      * - ManualLock: The instance is manually locked.
      * - LockByExpiration: The instance is locked upon expiration.
@@ -123,7 +123,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     private @Nullable Output<String> lockMode;
 
     /**
-     * @return The lock status of the instance. Valid values:
+     * @return (String) The lock status of the instance. Valid values:
      * - Unlock: The instance is not locked.
      * - ManualLock: The instance is manually locked.
      * - LockByExpiration: The instance is locked upon expiration.
@@ -137,8 +137,8 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
 
     /**
      * The status of the cross-region log backup feature on the instance. Valid values:
-     * - Enable: Enables the feature.
-     * - Disabled: Disables the feature.
+     * - `Enable`: Enables the feature.
+     * - `Disabled`: Disables the feature.
      * 
      */
     @Import(name="logBackupEnabled")
@@ -146,8 +146,8 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
 
     /**
      * @return The status of the cross-region log backup feature on the instance. Valid values:
-     * - Enable: Enables the feature.
-     * - Disabled: Disables the feature.
+     * - `Enable`: Enables the feature.
+     * - `Disabled`: Disables the feature.
      * 
      */
     public Optional<Output<String>> logBackupEnabled() {
@@ -155,14 +155,14 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     }
 
     /**
-     * The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     @Import(name="logBackupEnabledTime")
     private @Nullable Output<String> logBackupEnabledTime;
 
     /**
-     * @return The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+     * @return (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
      * 
      */
     public Optional<Output<String>> logBackupEnabledTime() {
@@ -170,14 +170,14 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     }
 
     /**
-     * The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+     * (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
      * 
      */
     @Import(name="retentType")
     private @Nullable Output<String> retentType;
 
     /**
-     * @return The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+     * @return (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
      * 
      */
     public Optional<Output<String>> retentType() {
@@ -185,14 +185,14 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
     }
 
     /**
-     * The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+     * The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
      * 
      */
     @Import(name="retention")
     private @Nullable Output<Integer> retention;
 
     /**
-     * @return The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+     * @return The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
      * 
      */
     public Optional<Output<Integer>> retention() {
@@ -234,7 +234,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param backupEnabled The status of the overall cross-region backup switch on the instance. Valid values:
+         * @param backupEnabled (String) The status of the overall cross-region backup switch on the instance. Valid values:
          * - Disabled
          * - Enable
          * 
@@ -247,7 +247,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param backupEnabled The status of the overall cross-region backup switch on the instance. Valid values:
+         * @param backupEnabled (String) The status of the overall cross-region backup switch on the instance. Valid values:
          * - Disabled
          * - Enable
          * 
@@ -259,7 +259,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param backupEnabledTime The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param backupEnabledTime (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -270,7 +270,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param backupEnabledTime The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param backupEnabledTime (String) The time when cross-region backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -301,7 +301,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param crossBackupType The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+         * @param crossBackupType (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
          * 
          * @return builder
          * 
@@ -312,7 +312,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param crossBackupType The policy that is used to save cross-region backups of the instance. Default value: 1. The default value 1 indicates that all cross-region backups are saved.
+         * @param crossBackupType (String) The policy that is used to save cross-region backups of the instance. Default value: `1`. The default value 1 indicates that all cross-region backups are saved.
          * 
          * @return builder
          * 
@@ -322,7 +322,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param dbInstanceStatus The state of the instance. For more information, see Instance status.
+         * @param dbInstanceStatus (String) The state of the instance. For more information, see Instance status.
          * 
          * @return builder
          * 
@@ -333,7 +333,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param dbInstanceStatus The state of the instance. For more information, see Instance status.
+         * @param dbInstanceStatus (String) The state of the instance. For more information, see Instance status.
          * 
          * @return builder
          * 
@@ -364,7 +364,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param lockMode The lock status of the instance. Valid values:
+         * @param lockMode (String) The lock status of the instance. Valid values:
          * - Unlock: The instance is not locked.
          * - ManualLock: The instance is manually locked.
          * - LockByExpiration: The instance is locked upon expiration.
@@ -380,7 +380,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param lockMode The lock status of the instance. Valid values:
+         * @param lockMode (String) The lock status of the instance. Valid values:
          * - Unlock: The instance is not locked.
          * - ManualLock: The instance is manually locked.
          * - LockByExpiration: The instance is locked upon expiration.
@@ -396,8 +396,8 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
 
         /**
          * @param logBackupEnabled The status of the cross-region log backup feature on the instance. Valid values:
-         * - Enable: Enables the feature.
-         * - Disabled: Disables the feature.
+         * - `Enable`: Enables the feature.
+         * - `Disabled`: Disables the feature.
          * 
          * @return builder
          * 
@@ -409,8 +409,8 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
 
         /**
          * @param logBackupEnabled The status of the cross-region log backup feature on the instance. Valid values:
-         * - Enable: Enables the feature.
-         * - Disabled: Disables the feature.
+         * - `Enable`: Enables the feature.
+         * - `Disabled`: Disables the feature.
          * 
          * @return builder
          * 
@@ -420,7 +420,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param logBackupEnabledTime The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param logBackupEnabledTime (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -431,7 +431,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param logBackupEnabledTime The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
+         * @param logBackupEnabledTime (String) The time when cross-region log backup was enabled on the instance. The time follows the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is displayed in UTC.
          * 
          * @return builder
          * 
@@ -441,7 +441,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param retentType The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+         * @param retentType (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
          * 
          * @return builder
          * 
@@ -452,7 +452,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param retentType The policy that is used to retain cross-region backups of the instance. Default value: 1. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
+         * @param retentType (String) The policy that is used to retain cross-region backups of the instance. Default value: `1`. The default value 1 indicate that cross-region backups are retained based on the specified retention period.
          * 
          * @return builder
          * 
@@ -462,7 +462,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
          * 
          * @return builder
          * 
@@ -473,7 +473,7 @@ public final class RdsInstanceCrossBackupPolicyState extends com.pulumi.resource
         }
 
         /**
-         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
          * 
          * @return builder
          * 

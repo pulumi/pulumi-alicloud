@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source provides CEN Private Zones available to the user.
  *
- * > **NOTE:** Available in v1.88.0+.
+ * > **NOTE:** Available since v1.88.0+.
  *
  * ## Example Usage
  *
@@ -45,13 +45,13 @@ export interface GetPrivateZonesArgs {
      */
     cenId: string;
     /**
-     * The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+     * The service region is the target region of the PrivateZone service accessed through CEN.
      */
     hostRegionId?: string;
     /**
      * A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-     * **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
-     * * ` hostRegionId  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+     *
+     * > **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
      */
     ids?: string[];
     /**
@@ -59,7 +59,7 @@ export interface GetPrivateZonesArgs {
      */
     outputFile?: string;
     /**
-     * The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+     * The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      */
     status?: string;
 }
@@ -69,11 +69,11 @@ export interface GetPrivateZonesArgs {
  */
 export interface GetPrivateZonesResult {
     /**
-     * The ID of the CEN instance.
+     * (String) The ID of the CEN instance.
      */
     readonly cenId: string;
     /**
-     * The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+     * (String) The service region. The service region is the target region of the PrivateZone service accessed through CEN.
      */
     readonly hostRegionId?: string;
     /**
@@ -81,24 +81,23 @@ export interface GetPrivateZonesResult {
      */
     readonly id: string;
     /**
-     * A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-     * **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
+     * (List) A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * The status of the PrivateZone service.
+     * (String) The status of the PrivateZone service.
      */
     readonly status?: string;
     /**
-     * A list of CEN private zones. Each element contains the following attributes:
+     * A list of CEN private zones.
      */
     readonly zones: outputs.cen.GetPrivateZonesZone[];
 }
 /**
  * This data source provides CEN Private Zones available to the user.
  *
- * > **NOTE:** Available in v1.88.0+.
+ * > **NOTE:** Available since v1.88.0+.
  *
  * ## Example Usage
  *
@@ -134,13 +133,13 @@ export interface GetPrivateZonesOutputArgs {
      */
     cenId: pulumi.Input<string>;
     /**
-     * The service region. The service region is the target region of the PrivateZone service accessed through CEN.
+     * The service region is the target region of the PrivateZone service accessed through CEN.
      */
     hostRegionId?: pulumi.Input<string | undefined>;
     /**
      * A list of CEN private zone IDs. Each element format as `<cen_id>:<access_region_id>`.
-     * **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
-     * * ` hostRegionId  ` - (Optional) The service region is the target region of the PrivateZone service accessed through CEN.
+     *
+     * > **NOTE:** Before 1.162.0, each element same as `accessRegionId`.
      */
     ids?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
@@ -148,7 +147,7 @@ export interface GetPrivateZonesOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`.
+     * The status of the PrivateZone service, including `Creating`, `Active` and `Deleting`. Valid values: `Active`, `Creating`, `Deleting`.
      */
     status?: pulumi.Input<string | undefined>;
 }

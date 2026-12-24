@@ -61,7 +61,7 @@ import javax.annotation.Nullable;
  *                 .layer4RuleLists(BgpPolicyContentLayer4RuleListArgs.builder()
  *                     .method("hex")
  *                     .match("1")
- *                     .action("1")
+ *                     .action("block")
  *                     .limited(0)
  *                     .conditionLists(BgpPolicyContentLayer4RuleListConditionListArgs.builder()
  *                         .arg("3C")
@@ -123,14 +123,14 @@ public class BgpPolicy extends com.pulumi.resources.CustomResource {
         return this.policyName;
     }
     /**
-     * Type
+     * The type of the policy, for example `l4`.
      * 
      */
     @Export(name="type", refs={String.class}, tree="[0]")
     private Output<String> type;
 
     /**
-     * @return Type
+     * @return The type of the policy, for example `l4`.
      * 
      */
     public Output<String> type() {

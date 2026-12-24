@@ -133,11 +133,11 @@ type AccessPoint struct {
 
 	// The name of the permission group.
 	AccessGroup pulumi.StringOutput `pulumi:"accessGroup"`
-	// The ID of the access point.
+	// (String) The ID of the access point.
 	AccessPointId pulumi.StringOutput `pulumi:"accessPointId"`
 	// The name of the access point.
 	AccessPointName pulumi.StringPtrOutput `pulumi:"accessPointName"`
-	// The time when the access point was created.
+	// (String) The time when the access point was created.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// Specifies whether to enable the RAM policy. Default value: `false`. Valid values:
 	EnabledRam pulumi.BoolPtrOutput `pulumi:"enabledRam"`
@@ -145,13 +145,13 @@ type AccessPoint struct {
 	FileSystemId pulumi.StringOutput `pulumi:"fileSystemId"`
 	// The Posix user. See `posixUser` below.
 	PosixUser AccessPointPosixUserOutput `pulumi:"posixUser"`
-	// (Available since v1.254.0) The region ID.
+	// (String, Available since v1.254.0) The region ID.
 	RegionId pulumi.StringOutput `pulumi:"regionId"`
 	// The root directory of the access point.
 	RootPath pulumi.StringOutput `pulumi:"rootPath"`
 	// Root permissions. See `rootPathPermission` below.
 	RootPathPermission AccessPointRootPathPermissionOutput `pulumi:"rootPathPermission"`
-	// The status of the access point.
+	// (String) The status of the access point.
 	Status pulumi.StringOutput `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId pulumi.StringOutput `pulumi:"vpcId"`
@@ -203,11 +203,11 @@ func GetAccessPoint(ctx *pulumi.Context,
 type accessPointState struct {
 	// The name of the permission group.
 	AccessGroup *string `pulumi:"accessGroup"`
-	// The ID of the access point.
+	// (String) The ID of the access point.
 	AccessPointId *string `pulumi:"accessPointId"`
 	// The name of the access point.
 	AccessPointName *string `pulumi:"accessPointName"`
-	// The time when the access point was created.
+	// (String) The time when the access point was created.
 	CreateTime *string `pulumi:"createTime"`
 	// Specifies whether to enable the RAM policy. Default value: `false`. Valid values:
 	EnabledRam *bool `pulumi:"enabledRam"`
@@ -215,13 +215,13 @@ type accessPointState struct {
 	FileSystemId *string `pulumi:"fileSystemId"`
 	// The Posix user. See `posixUser` below.
 	PosixUser *AccessPointPosixUser `pulumi:"posixUser"`
-	// (Available since v1.254.0) The region ID.
+	// (String, Available since v1.254.0) The region ID.
 	RegionId *string `pulumi:"regionId"`
 	// The root directory of the access point.
 	RootPath *string `pulumi:"rootPath"`
 	// Root permissions. See `rootPathPermission` below.
 	RootPathPermission *AccessPointRootPathPermission `pulumi:"rootPathPermission"`
-	// The status of the access point.
+	// (String) The status of the access point.
 	Status *string `pulumi:"status"`
 	// The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
@@ -232,11 +232,11 @@ type accessPointState struct {
 type AccessPointState struct {
 	// The name of the permission group.
 	AccessGroup pulumi.StringPtrInput
-	// The ID of the access point.
+	// (String) The ID of the access point.
 	AccessPointId pulumi.StringPtrInput
 	// The name of the access point.
 	AccessPointName pulumi.StringPtrInput
-	// The time when the access point was created.
+	// (String) The time when the access point was created.
 	CreateTime pulumi.StringPtrInput
 	// Specifies whether to enable the RAM policy. Default value: `false`. Valid values:
 	EnabledRam pulumi.BoolPtrInput
@@ -244,13 +244,13 @@ type AccessPointState struct {
 	FileSystemId pulumi.StringPtrInput
 	// The Posix user. See `posixUser` below.
 	PosixUser AccessPointPosixUserPtrInput
-	// (Available since v1.254.0) The region ID.
+	// (String, Available since v1.254.0) The region ID.
 	RegionId pulumi.StringPtrInput
 	// The root directory of the access point.
 	RootPath pulumi.StringPtrInput
 	// Root permissions. See `rootPathPermission` below.
 	RootPathPermission AccessPointRootPathPermissionPtrInput
-	// The status of the access point.
+	// (String) The status of the access point.
 	Status pulumi.StringPtrInput
 	// The ID of the VPC.
 	VpcId pulumi.StringPtrInput
@@ -403,7 +403,7 @@ func (o AccessPointOutput) AccessGroup() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPoint) pulumi.StringOutput { return v.AccessGroup }).(pulumi.StringOutput)
 }
 
-// The ID of the access point.
+// (String) The ID of the access point.
 func (o AccessPointOutput) AccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPoint) pulumi.StringOutput { return v.AccessPointId }).(pulumi.StringOutput)
 }
@@ -413,7 +413,7 @@ func (o AccessPointOutput) AccessPointName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *AccessPoint) pulumi.StringPtrOutput { return v.AccessPointName }).(pulumi.StringPtrOutput)
 }
 
-// The time when the access point was created.
+// (String) The time when the access point was created.
 func (o AccessPointOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPoint) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -433,7 +433,7 @@ func (o AccessPointOutput) PosixUser() AccessPointPosixUserOutput {
 	return o.ApplyT(func(v *AccessPoint) AccessPointPosixUserOutput { return v.PosixUser }).(AccessPointPosixUserOutput)
 }
 
-// (Available since v1.254.0) The region ID.
+// (String, Available since v1.254.0) The region ID.
 func (o AccessPointOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPoint) pulumi.StringOutput { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -448,7 +448,7 @@ func (o AccessPointOutput) RootPathPermission() AccessPointRootPathPermissionOut
 	return o.ApplyT(func(v *AccessPoint) AccessPointRootPathPermissionOutput { return v.RootPathPermission }).(AccessPointRootPathPermissionOutput)
 }
 
-// The status of the access point.
+// (String) The status of the access point.
 func (o AccessPointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *AccessPoint) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

@@ -117,12 +117,12 @@ class _BatchTaskState:
         """
         Input properties used for looking up and filtering BatchTask resources.
 
-        :param pulumi.Input[_builtins.str] batch_id: The ID of the batch operation returned by the API.
+        :param pulumi.Input[_builtins.str] batch_id: (String) The ID of the batch operation returned by the API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of PolarDB application IDs to which the task will be applied.
         :param pulumi.Input[_builtins.str] region_id: The region ID where the PolarDB applications are located. If not specified, the provider's region is used.
         :param pulumi.Input[_builtins.str] task_name: The name of the batch task.
         :param pulumi.Input[Sequence[pulumi.Input['BatchTaskTaskParamArgs']]] task_params: The parameters for the task. See `task_params` below.
-        :param pulumi.Input[_builtins.str] task_status: The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+        :param pulumi.Input[_builtins.str] task_status: (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
         :param pulumi.Input[_builtins.str] task_type: The type of the batch task. Valid values: `polarclaw_install_skills`, `polarclaw_uninstall_skills`.
         """
         if batch_id is not None:
@@ -144,7 +144,7 @@ class _BatchTaskState:
     @pulumi.getter(name="batchId")
     def batch_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the batch operation returned by the API.
+        (String) The ID of the batch operation returned by the API.
         """
         return pulumi.get(self, "batch_id")
 
@@ -204,7 +204,7 @@ class _BatchTaskState:
     @pulumi.getter(name="taskStatus")
     def task_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+        (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
         """
         return pulumi.get(self, "task_status")
 
@@ -401,12 +401,12 @@ class BatchTask(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] batch_id: The ID of the batch operation returned by the API.
+        :param pulumi.Input[_builtins.str] batch_id: (String) The ID of the batch operation returned by the API.
         :param pulumi.Input[Sequence[pulumi.Input[_builtins.str]]] instance_ids: A list of PolarDB application IDs to which the task will be applied.
         :param pulumi.Input[_builtins.str] region_id: The region ID where the PolarDB applications are located. If not specified, the provider's region is used.
         :param pulumi.Input[_builtins.str] task_name: The name of the batch task.
         :param pulumi.Input[Sequence[pulumi.Input[Union['BatchTaskTaskParamArgs', 'BatchTaskTaskParamArgsDict', 'outputs.BatchTaskTaskParam']]]] task_params: The parameters for the task. See `task_params` below.
-        :param pulumi.Input[_builtins.str] task_status: The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+        :param pulumi.Input[_builtins.str] task_status: (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
         :param pulumi.Input[_builtins.str] task_type: The type of the batch task. Valid values: `polarclaw_install_skills`, `polarclaw_uninstall_skills`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -446,7 +446,7 @@ class BatchTask(pulumi.CustomResource):
     @pulumi.getter(name="batchId")
     def batch_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the batch operation returned by the API.
+        (String) The ID of the batch operation returned by the API.
         """
         return pulumi.get(self, "batch_id")
 
@@ -486,7 +486,7 @@ class BatchTask(pulumi.CustomResource):
     @pulumi.getter(name="taskStatus")
     def task_status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
+        (String) The status of the task. Valid values may include `Running`, `Success`, `Failed`, etc.
         """
         return pulumi.get(self, "task_status")
 

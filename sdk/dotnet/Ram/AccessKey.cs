@@ -132,19 +132,19 @@ namespace Pulumi.AliCloud.Ram
     public partial class AccessKey : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.246.0) The create time of the AccessKey.
+        /// (String, Available since v1.246.0) The create time of the AccessKey.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output EncryptedSecret | base64 --decode | keybase pgp decrypt`.
+        /// (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output EncryptedSecret | base64 --decode | keybase pgp decrypt`.
         /// </summary>
         [Output("encryptedSecret")]
         public Output<string> EncryptedSecret { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+        /// (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
         /// </summary>
         [Output("keyFingerprint")]
         public Output<string> KeyFingerprint { get; private set; } = null!;
@@ -156,7 +156,7 @@ namespace Pulumi.AliCloud.Ram
         public Output<string?> PgpKey { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+        /// (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
         /// If you use this, please protect your backend state file judiciously.
         /// Alternatively, you may supply a `PgpKey` instead, which will prevent the secret from being stored in plaintext,
         /// at the cost of preventing the use of the secret key in automation.
@@ -172,8 +172,8 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The status of the AccessKey. Value:
-        /// - Active: Activated.
-        /// - Inactive: Disabled.
+        /// - `Active`: Activated.
+        /// - `Inactive`: Disabled.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -248,8 +248,8 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The status of the AccessKey. Value:
-        /// - Active: Activated.
-        /// - Inactive: Disabled.
+        /// - `Active`: Activated.
+        /// - `Inactive`: Disabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -269,19 +269,19 @@ namespace Pulumi.AliCloud.Ram
     public sealed class AccessKeyState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.246.0) The create time of the AccessKey.
+        /// (String, Available since v1.246.0) The create time of the AccessKey.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
 
         /// <summary>
-        /// (Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output EncryptedSecret | base64 --decode | keybase pgp decrypt`.
+        /// (String, Available since v1.47.0) The encrypted secret, base64 encoded. &gt; NOTE: The encrypted secret may be decrypted using the command line, for example: `terraform output EncryptedSecret | base64 --decode | keybase pgp decrypt`.
         /// </summary>
         [Input("encryptedSecret")]
         public Input<string>? EncryptedSecret { get; set; }
 
         /// <summary>
-        /// (Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
+        /// (String, Available since v1.47.0) The fingerprint of the PGP key used to encrypt the secret
         /// </summary>
         [Input("keyFingerprint")]
         public Input<string>? KeyFingerprint { get; set; }
@@ -296,7 +296,7 @@ namespace Pulumi.AliCloud.Ram
         private Input<string>? _secret;
 
         /// <summary>
-        /// (Available since v1.98.0) The secret access key. Note that this will be written to the state file.
+        /// (Sensitive, String, Available since v1.98.0) The secret access key. Note that this will be written to the state file.
         /// If you use this, please protect your backend state file judiciously.
         /// Alternatively, you may supply a `PgpKey` instead, which will prevent the secret from being stored in plaintext,
         /// at the cost of preventing the use of the secret key in automation.
@@ -319,8 +319,8 @@ namespace Pulumi.AliCloud.Ram
 
         /// <summary>
         /// The status of the AccessKey. Value:
-        /// - Active: Activated.
-        /// - Inactive: Disabled.
+        /// - `Active`: Activated.
+        /// - `Inactive`: Disabled.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

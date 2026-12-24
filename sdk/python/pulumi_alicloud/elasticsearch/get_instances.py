@@ -61,6 +61,9 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def descriptions(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Elasticsearch instance descriptions.
+        """
         return pulumi.get(self, "descriptions")
 
     @_builtins.property
@@ -74,11 +77,17 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
+        """
+        (List) A list of Elasticsearch instance IDs.
+        """
         return pulumi.get(self, "ids")
 
     @_builtins.property
     @pulumi.getter
     def instances(self) -> Sequence['outputs.GetInstancesInstanceResult']:
+        """
+        A list of Elasticsearch instances.
+        """
         return pulumi.get(self, "instances")
 
     @_builtins.property
@@ -89,11 +98,17 @@ class GetInstancesResult:
     @_builtins.property
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
+        """
+        (Map) A map of tags assigned to the instance.
+        """
         return pulumi.get(self, "tags")
 
     @_builtins.property
     @pulumi.getter
     def version(self) -> Optional[_builtins.str]:
+        """
+        (String) Elasticsearch version includes `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`.
+        """
         return pulumi.get(self, "version")
 
 
@@ -120,7 +135,27 @@ def get_instances(description_regex: Optional[_builtins.str] = None,
                   version: Optional[_builtins.str] = None,
                   opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetInstancesResult:
     """
-    Use this data source to access information about an existing resource.
+    The `elasticsearch_get_instances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+    Filters support description regex, searches by tags, and other filters which are listed below.
+
+    > **NOTE:** Available since v1.30.0.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    instances = alicloud.elasticsearch.get_instances(description_regex="myes",
+        version="5.5.3_with_X-Pack")
+    ```
+
+
+    :param _builtins.str description_regex: A regex string to apply to the instance description.
+    :param Sequence[_builtins.str] ids: A list of Elasticsearch instance IDs.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param Mapping[str, _builtins.str] tags: A map of tags assigned to instances.
+    :param _builtins.str version: Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex
@@ -147,7 +182,27 @@ def get_instances_output(description_regex: pulumi.Input[Optional[_builtins.str]
                          version: pulumi.Input[Optional[_builtins.str]] = None,
                          opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetInstancesResult]:
     """
-    Use this data source to access information about an existing resource.
+    The `elasticsearch_get_instances` data source provides a collection of Elasticsearch instances available in Alicloud account.
+    Filters support description regex, searches by tags, and other filters which are listed below.
+
+    > **NOTE:** Available since v1.30.0.
+
+    ## Example Usage
+
+    ```python
+    import pulumi
+    import pulumi_alicloud as alicloud
+
+    instances = alicloud.elasticsearch.get_instances(description_regex="myes",
+        version="5.5.3_with_X-Pack")
+    ```
+
+
+    :param _builtins.str description_regex: A regex string to apply to the instance description.
+    :param Sequence[_builtins.str] ids: A list of Elasticsearch instance IDs.
+    :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
+    :param Mapping[str, _builtins.str] tags: A map of tags assigned to instances.
+    :param _builtins.str version: Elasticsearch version. Options are `5.5.3_with_X-Pack`, `6.3.2_with_X-Pack` and `6.7.0_with_X-Pack`. If no value is specified, all versions are returned.
     """
     __args__ = dict()
     __args__['descriptionRegex'] = description_regex

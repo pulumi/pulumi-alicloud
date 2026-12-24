@@ -115,7 +115,7 @@ class _BackendModelState:
 
         :param pulumi.Input[_builtins.str] backend_id: The ID of the Backend.
         :param pulumi.Input[_builtins.str] backend_model_data: The backend model data in JSON format. The structure varies by `backend_type`. See [CreateBackendModel](https://www.alibabacloud.com/help/en/api-gateway/developer-reference/api-cloudapi-2016-07-14-createbackendmodel) for more details.
-        :param pulumi.Input[_builtins.str] backend_model_id: The ID of the Backend Model.
+        :param pulumi.Input[_builtins.str] backend_model_id: (String) The ID of the Backend Model.
         :param pulumi.Input[_builtins.str] backend_type: The type of the Backend. Valid values: `HTTP`, `VPC`, `FC_EVENT`, `FC_EVENT_V3`, `FC_HTTP`, `FC_HTTP_V3`, `OSS`, `MOCK`, `EVENTBRIDGE`.
         :param pulumi.Input[_builtins.str] description: The description of the Backend Model.
         :param pulumi.Input[_builtins.str] stage_name: The stage name of the Backend Model. Valid values: `RELEASE`, `PRE`, `TEST`.
@@ -161,7 +161,7 @@ class _BackendModelState:
     @pulumi.getter(name="backendModelId")
     def backend_model_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the Backend Model.
+        (String) The ID of the Backend Model.
         """
         return pulumi.get(self, "backend_model_id")
 
@@ -392,7 +392,7 @@ class BackendModel(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] backend_id: The ID of the Backend.
         :param pulumi.Input[_builtins.str] backend_model_data: The backend model data in JSON format. The structure varies by `backend_type`. See [CreateBackendModel](https://www.alibabacloud.com/help/en/api-gateway/developer-reference/api-cloudapi-2016-07-14-createbackendmodel) for more details.
-        :param pulumi.Input[_builtins.str] backend_model_id: The ID of the Backend Model.
+        :param pulumi.Input[_builtins.str] backend_model_id: (String) The ID of the Backend Model.
         :param pulumi.Input[_builtins.str] backend_type: The type of the Backend. Valid values: `HTTP`, `VPC`, `FC_EVENT`, `FC_EVENT_V3`, `FC_HTTP`, `FC_HTTP_V3`, `OSS`, `MOCK`, `EVENTBRIDGE`.
         :param pulumi.Input[_builtins.str] description: The description of the Backend Model.
         :param pulumi.Input[_builtins.str] stage_name: The stage name of the Backend Model. Valid values: `RELEASE`, `PRE`, `TEST`.
@@ -447,7 +447,7 @@ class BackendModel(pulumi.CustomResource):
     @pulumi.getter(name="backendModelId")
     def backend_model_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the Backend Model.
+        (String) The ID of the Backend Model.
         """
         return pulumi.get(self, "backend_model_id")
 

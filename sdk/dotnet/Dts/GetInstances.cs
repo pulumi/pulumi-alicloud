@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Dts
         /// <summary>
         /// This data source provides Dts Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/data-transmission-service/latest/createdtsinstance)
         /// 
-        /// &gt; **NOTE:** Available in 1.198.0+
+        /// &gt; **NOTE:** Available since v1.198.0.
         /// 
         /// ## Example Usage
         /// 
@@ -48,7 +48,7 @@ namespace Pulumi.AliCloud.Dts
         /// <summary>
         /// This data source provides Dts Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/data-transmission-service/latest/createdtsinstance)
         /// 
-        /// &gt; **NOTE:** Available in 1.198.0+
+        /// &gt; **NOTE:** Available since v1.198.0.
         /// 
         /// ## Example Usage
         /// 
@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Dts
         /// <summary>
         /// This data source provides Dts Instance available to the user.[What is Instance](https://www.alibabacloud.com/help/en/data-transmission-service/latest/createdtsinstance)
         /// 
-        /// &gt; **NOTE:** Available in 1.198.0+
+        /// &gt; **NOTE:** Available since v1.198.0.
         /// 
         /// ## Example Usage
         /// 
@@ -212,23 +212,23 @@ namespace Pulumi.AliCloud.Dts
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Instance IDs.
+        /// (List) A list of Instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of Instance Entries. Each element contains the following attributes:
+        /// A list of Instance Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of Instance names.
+        /// (List) A list of Instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// Resource Group ID.
+        /// (String) Resource Group ID.
         /// </summary>
         public readonly string? ResourceGroupId;
 

@@ -97,45 +97,45 @@ type GetInstancesArgs struct {
 
 // A collection of values returned by getInstances.
 type GetInstancesResult struct {
-	// The architecture type of the instance.
+	// (String) The architecture type of the instance.
 	ArchitectureType *string `pulumi:"architectureType"`
 	EditionType      *string `pulumi:"editionType"`
 	EnableDetails    *bool   `pulumi:"enableDetails"`
-	// The engine version of the instance.
+	// (String) The engine version of the instance.
 	EngineVersion  *string `pulumi:"engineVersion"`
 	Expired        *string `pulumi:"expired"`
 	GlobalInstance *bool   `pulumi:"globalInstance"`
 	// The provider-assigned unique ID for this managed resource.
 	Id string `pulumi:"id"`
-	// A list of KVStore Instance IDs.
+	// (List) A list of KVStore Instance IDs.
 	Ids []string `pulumi:"ids"`
-	// Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
+	// (String) Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
 	InstanceClass *string `pulumi:"instanceClass"`
-	// Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
+	// (String) Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
 	InstanceType *string `pulumi:"instanceType"`
-	// A list of KVStore Instances. Its every element contains the following attributes:
+	// A list of KVStore Instances.
 	Instances []GetInstancesInstance `pulumi:"instances"`
 	NameRegex *string                `pulumi:"nameRegex"`
-	// A list of KVStore Instance names.
+	// (List) A list of KVStore Instance names.
 	Names []string `pulumi:"names"`
-	// The network type of the instance.
+	// (String) The network type of the instance.
 	NetworkType *string `pulumi:"networkType"`
 	OutputFile  *string `pulumi:"outputFile"`
-	// Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+	// (String) Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
 	PaymentType *string `pulumi:"paymentType"`
-	// The ID of the resource group to which the instance belongs.
+	// (String) The ID of the resource group to which the instance belongs.
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
+	// (String) The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
 	SearchKey *string `pulumi:"searchKey"`
-	// Status of the instance.
+	// (String) Status of the instance.
 	Status *string `pulumi:"status"`
-	// A mapping of tags to assign to the resource.
+	// (Map) A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// VPC ID the instance belongs to.
+	// (String) VPC ID the instance belongs to.
 	VpcId *string `pulumi:"vpcId"`
-	// VSwitch ID the instance belongs to.
+	// (String) VSwitch ID the instance belongs to.
 	VswitchId *string `pulumi:"vswitchId"`
-	// The ID of zone.
+	// (String) The ID of zone.
 	ZoneId *string `pulumi:"zoneId"`
 }
 
@@ -207,7 +207,7 @@ func (o GetInstancesResultOutput) ToGetInstancesResultOutputWithContext(ctx cont
 	return o
 }
 
-// The architecture type of the instance.
+// (String) The architecture type of the instance.
 func (o GetInstancesResultOutput) ArchitectureType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.ArchitectureType }).(pulumi.StringPtrOutput)
 }
@@ -220,7 +220,7 @@ func (o GetInstancesResultOutput) EnableDetails() pulumi.BoolPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *bool { return v.EnableDetails }).(pulumi.BoolPtrOutput)
 }
 
-// The engine version of the instance.
+// (String) The engine version of the instance.
 func (o GetInstancesResultOutput) EngineVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.EngineVersion }).(pulumi.StringPtrOutput)
 }
@@ -238,22 +238,22 @@ func (o GetInstancesResultOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetInstancesResult) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// A list of KVStore Instance IDs.
+// (List) A list of KVStore Instance IDs.
 func (o GetInstancesResultOutput) Ids() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Ids }).(pulumi.StringArrayOutput)
 }
 
-// Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
+// (String) Type of the applied Tair (Redis OSS-Compatible) And Memcached (KVStore) Classic Instance. For more information, see [Instance type table](https://www.alibabacloud.com/help/en/redis/product-overview/overview-4).
 func (o GetInstancesResultOutput) InstanceClass() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.InstanceClass }).(pulumi.StringPtrOutput)
 }
 
-// Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
+// (String) Database type. Valid Values: `Memcache`, `Redis`. If no value is specified, all types are returned.
 func (o GetInstancesResultOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// A list of KVStore Instances. Its every element contains the following attributes:
+// A list of KVStore Instances.
 func (o GetInstancesResultOutput) Instances() GetInstancesInstanceArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []GetInstancesInstance { return v.Instances }).(GetInstancesInstanceArrayOutput)
 }
@@ -262,12 +262,12 @@ func (o GetInstancesResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of KVStore Instance names.
+// (List) A list of KVStore Instance names.
 func (o GetInstancesResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetInstancesResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
 
-// The network type of the instance.
+// (String) The network type of the instance.
 func (o GetInstancesResultOutput) NetworkType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.NetworkType }).(pulumi.StringPtrOutput)
 }
@@ -276,42 +276,42 @@ func (o GetInstancesResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
+// (String) Billing method. Valid Values: `PostPaid` for  Pay-As-You-Go and `PrePaid` for subscription.
 func (o GetInstancesResultOutput) PaymentType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.PaymentType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the resource group to which the instance belongs.
+// (String) The ID of the resource group to which the instance belongs.
 func (o GetInstancesResultOutput) ResourceGroupId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.ResourceGroupId }).(pulumi.StringPtrOutput)
 }
 
-// The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
+// (String) The keyword used for fuzzy search. The keyword can be based on an instance name or an instance ID.
 func (o GetInstancesResultOutput) SearchKey() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.SearchKey }).(pulumi.StringPtrOutput)
 }
 
-// Status of the instance.
+// (String) Status of the instance.
 func (o GetInstancesResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// A mapping of tags to assign to the resource.
+// (Map) A mapping of tags to assign to the resource.
 func (o GetInstancesResultOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetInstancesResult) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// VPC ID the instance belongs to.
+// (String) VPC ID the instance belongs to.
 func (o GetInstancesResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }
 
-// VSwitch ID the instance belongs to.
+// (String) VSwitch ID the instance belongs to.
 func (o GetInstancesResultOutput) VswitchId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.VswitchId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of zone.
+// (String) The ID of zone.
 func (o GetInstancesResultOutput) ZoneId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetInstancesResult) *string { return v.ZoneId }).(pulumi.StringPtrOutput)
 }

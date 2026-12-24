@@ -62,14 +62,14 @@ public final class DomainNewSourceArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+     * The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+     * @return The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -183,7 +183,7 @@ public final class DomainNewSourceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param type The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+         * @param type The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
          * 
          * @return builder
          * 
@@ -194,7 +194,7 @@ public final class DomainNewSourceArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param type The type of the source. Valid values are `ipaddr`, `domain` and `oss`.
+         * @param type The type of the source. Valid values are `common`, `domain`, `ipaddr`, `oss`.
          * 
          * @return builder
          * 

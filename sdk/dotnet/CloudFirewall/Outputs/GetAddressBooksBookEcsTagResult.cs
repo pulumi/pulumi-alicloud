@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.CloudFirewall.Outputs
     public sealed class GetAddressBooksBookEcsTagResult
     {
         /// <summary>
-        /// The key of ECS tag that to be matched.
+        /// (String) The key of ECS tag that to be matched.
         /// </summary>
         public readonly string TagKey;
         /// <summary>
-        /// The value of ECS tag that to be matched.
+        /// (String) The value of ECS tag that to be matched.
         /// </summary>
         public readonly string TagValue;
 

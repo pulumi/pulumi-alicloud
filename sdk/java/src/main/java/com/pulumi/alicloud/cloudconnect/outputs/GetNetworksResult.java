@@ -20,18 +20,18 @@ public final class GetNetworksResult {
      */
     private String id;
     /**
-     * @return A list of CCN instances IDs.
+     * @return (List) A list of CCN instances IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of CCN instances names.
+     * @return (List) A list of CCN instances names.
      * 
      */
     private List<String> names;
     /**
-     * @return A list of CCN instances. Each element contains the following attributes:
+     * @return A list of CCN instances.
      * 
      */
     private List<GetNetworksNetwork> networks;
@@ -46,7 +46,7 @@ public final class GetNetworksResult {
         return this.id;
     }
     /**
-     * @return A list of CCN instances IDs.
+     * @return (List) A list of CCN instances IDs.
      * 
      */
     public List<String> ids() {
@@ -56,14 +56,14 @@ public final class GetNetworksResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of CCN instances names.
+     * @return (List) A list of CCN instances names.
      * 
      */
     public List<String> names() {
         return this.names;
     }
     /**
-     * @return A list of CCN instances. Each element contains the following attributes:
+     * @return A list of CCN instances.
      * 
      */
     public List<GetNetworksNetwork> networks() {

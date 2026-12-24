@@ -375,21 +375,21 @@ namespace Pulumi.AliCloud.Ram
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// (Available since v1.42.0) A list of Policy names.
+        /// (List, Available since v1.42.0) A list of Policy names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         /// <summary>
-        /// A list of Policy. Each element contains the following attributes:
+        /// A list of Policy.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetPoliciesPolicyResult> Policies;
         public readonly string? RoleName;
         /// <summary>
-        /// (Available since v1.262.1) The tags of the Policy.
+        /// (Map, Available since v1.262.1) The tags of the Policy.
         /// </summary>
         public readonly ImmutableDictionary<string, string>? Tags;
         /// <summary>
-        /// The type of the policy.
+        /// (String) The type of the policy.
         /// </summary>
         public readonly string? Type;
         public readonly string? UserName;

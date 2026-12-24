@@ -83,7 +83,7 @@ export class InstanceMember extends pulumi.CustomResource {
     }
 
     /**
-     * When the cloud firewall member account was added.> use second-level timestamp format.
+     * (Int) When the cloud firewall member account was added.> use second-level timestamp format.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -91,7 +91,7 @@ export class InstanceMember extends pulumi.CustomResource {
      */
     declare public readonly memberDesc: pulumi.Output<string | undefined>;
     /**
-     * The name of the cloud firewall member account.
+     * (String) The name of the cloud firewall member account.
      */
     declare public /*out*/ readonly memberDisplayName: pulumi.Output<string>;
     /**
@@ -99,11 +99,11 @@ export class InstanceMember extends pulumi.CustomResource {
      */
     declare public readonly memberUid: pulumi.Output<string>;
     /**
-     * The last modification time of the cloud firewall member account.> use second-level timestamp format.
+     * (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
      */
     declare public /*out*/ readonly modifyTime: pulumi.Output<number>;
     /**
-     * The resource attribute field that represents the resource status.
+     * (String) The resource attribute field that represents the resource status.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -148,7 +148,7 @@ export class InstanceMember extends pulumi.CustomResource {
  */
 export interface InstanceMemberState {
     /**
-     * When the cloud firewall member account was added.> use second-level timestamp format.
+     * (Int) When the cloud firewall member account was added.> use second-level timestamp format.
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -156,7 +156,7 @@ export interface InstanceMemberState {
      */
     memberDesc?: pulumi.Input<string | undefined>;
     /**
-     * The name of the cloud firewall member account.
+     * (String) The name of the cloud firewall member account.
      */
     memberDisplayName?: pulumi.Input<string | undefined>;
     /**
@@ -164,11 +164,11 @@ export interface InstanceMemberState {
      */
     memberUid?: pulumi.Input<string | undefined>;
     /**
-     * The last modification time of the cloud firewall member account.> use second-level timestamp format.
+     * (Int) The last modification time of the cloud firewall member account.> use second-level timestamp format.
      */
     modifyTime?: pulumi.Input<number | undefined>;
     /**
-     * The resource attribute field that represents the resource status.
+     * (String) The resource attribute field that represents the resource status.
      */
     status?: pulumi.Input<string | undefined>;
 }

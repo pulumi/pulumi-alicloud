@@ -89,6 +89,7 @@ type CommonBandwithPackageAttachment struct {
 	pulumi.CustomResourceState
 
 	// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+	//
 	// > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
 	BandwidthPackageBandwidth pulumi.StringOutput `pulumi:"bandwidthPackageBandwidth"`
 	// The ID of the Internet Shared Bandwidth instance.
@@ -103,9 +104,9 @@ type CommonBandwithPackageAttachment struct {
 	//
 	// > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
-	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
 	IpType pulumi.StringPtrOutput `pulumi:"ipType"`
-	// The status of the Internet Shared Bandwidth instance.
+	// (String) The status of the Internet Shared Bandwidth instance.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -146,6 +147,7 @@ func GetCommonBandwithPackageAttachment(ctx *pulumi.Context,
 // Input properties used for looking up and filtering CommonBandwithPackageAttachment resources.
 type commonBandwithPackageAttachmentState struct {
 	// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+	//
 	// > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
 	BandwidthPackageBandwidth *string `pulumi:"bandwidthPackageBandwidth"`
 	// The ID of the Internet Shared Bandwidth instance.
@@ -160,14 +162,15 @@ type commonBandwithPackageAttachmentState struct {
 	//
 	// > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
 	InstanceId *string `pulumi:"instanceId"`
-	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
 	IpType *string `pulumi:"ipType"`
-	// The status of the Internet Shared Bandwidth instance.
+	// (String) The status of the Internet Shared Bandwidth instance.
 	Status *string `pulumi:"status"`
 }
 
 type CommonBandwithPackageAttachmentState struct {
 	// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+	//
 	// > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
 	BandwidthPackageBandwidth pulumi.StringPtrInput
 	// The ID of the Internet Shared Bandwidth instance.
@@ -182,9 +185,9 @@ type CommonBandwithPackageAttachmentState struct {
 	//
 	// > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
 	InstanceId pulumi.StringPtrInput
-	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
 	IpType pulumi.StringPtrInput
-	// The status of the Internet Shared Bandwidth instance.
+	// (String) The status of the Internet Shared Bandwidth instance.
 	Status pulumi.StringPtrInput
 }
 
@@ -200,6 +203,7 @@ func CommonBandwithPackageAttachmentExists(ctx *pulumi.Context,
 
 type commonBandwithPackageAttachmentArgs struct {
 	// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+	//
 	// > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
 	BandwidthPackageBandwidth *string `pulumi:"bandwidthPackageBandwidth"`
 	// The ID of the Internet Shared Bandwidth instance.
@@ -214,13 +218,14 @@ type commonBandwithPackageAttachmentArgs struct {
 	//
 	// > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
 	IpType *string `pulumi:"ipType"`
 }
 
 // The set of arguments for constructing a CommonBandwithPackageAttachment resource.
 type CommonBandwithPackageAttachmentArgs struct {
 	// The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+	//
 	// > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
 	BandwidthPackageBandwidth pulumi.StringPtrInput
 	// The ID of the Internet Shared Bandwidth instance.
@@ -235,7 +240,7 @@ type CommonBandwithPackageAttachmentArgs struct {
 	//
 	// > **NOTE:** If both `EipAddress` and `AllocationId` are specified, you can specify up to 50 EIP IDs for `AllocationId`, and specify up to 50 EIPs for `EipAddress`.
 	InstanceId pulumi.StringInput
-	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+	// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
 	IpType pulumi.StringPtrInput
 }
 
@@ -327,6 +332,7 @@ func (o CommonBandwithPackageAttachmentOutput) ToCommonBandwithPackageAttachment
 }
 
 // The maximum bandwidth for the EIP. This value cannot be larger than the maximum bandwidth of the Internet Shared Bandwidth instance. Unit: Mbit/s.
+//
 // > **NOTE:**  From version 1.261.0, If you want to cancel the maximum bandwidth configuration for the EIP, you can set `bandwidthPackageBandwidth` to `Cancelled`.
 func (o CommonBandwithPackageAttachmentOutput) BandwidthPackageBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackageAttachment) pulumi.StringOutput { return v.BandwidthPackageBandwidth }).(pulumi.StringOutput)
@@ -355,12 +361,12 @@ func (o CommonBandwithPackageAttachmentOutput) InstanceId() pulumi.StringOutput 
 	return o.ApplyT(func(v *CommonBandwithPackageAttachment) pulumi.StringOutput { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance.
+// The type of IP address. Set the value to `EIP` to associate EIPs with the Internet Shared Bandwidth instance. Valid values: `EIP`.
 func (o CommonBandwithPackageAttachmentOutput) IpType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *CommonBandwithPackageAttachment) pulumi.StringPtrOutput { return v.IpType }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Internet Shared Bandwidth instance.
+// (String) The status of the Internet Shared Bandwidth instance.
 func (o CommonBandwithPackageAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *CommonBandwithPackageAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

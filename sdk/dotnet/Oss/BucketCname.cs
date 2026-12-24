@@ -41,7 +41,7 @@ namespace Pulumi.AliCloud.Oss
     ///     var defaultZaWJfG = new AliCloud.Oss.BucketCnameToken("defaultZaWJfG", new()
     ///     {
     ///         Bucket = createBucket.BucketName,
-    ///         Domain = "tftestacc.com",
+    ///         Domain = "tf-example-acc.com",
     ///     });
     /// 
     ///     var defaultnHqm5p = new AliCloud.Dns.AlidnsRecord("defaultnHqm5p", new()
@@ -50,7 +50,7 @@ namespace Pulumi.AliCloud.Oss
     ///         Line = "default",
     ///         Rr = "_dnsauth",
     ///         Type = "TXT",
-    ///         DomainName = "tftestacc.com",
+    ///         DomainName = "tf-example-acc.com",
     ///         Priority = 1,
     ///         Value = defaultZaWJfG.Token,
     ///         Ttl = 600,
@@ -115,7 +115,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<string?> PreviousCertId { get; private set; } = null!;
 
         /// <summary>
-        /// Cname status
+        /// (String) Certificate Status
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -247,7 +247,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<string>? PreviousCertId { get; set; }
 
         /// <summary>
-        /// Cname status
+        /// (String) Certificate Status
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

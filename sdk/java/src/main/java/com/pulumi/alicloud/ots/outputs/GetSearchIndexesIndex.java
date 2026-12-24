@@ -12,22 +12,22 @@ import java.util.Objects;
 @CustomType
 public final class GetSearchIndexesIndex {
     /**
-     * @return The creation time of the index.
+     * @return (Int) The creation time of the index.
      * 
      */
     private Integer createTime;
     /**
-     * @return Timestamp for sync phase.
+     * @return (Int) Timestamp for sync phase.
      * 
      */
     private Integer currentSyncTimestamp;
     /**
-     * @return The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
+     * @return (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The index name of the OTS Table which could not be changed.
+     * @return (String) The index name of the OTS Table which could not be changed.
      * 
      */
     private String indexName;
@@ -37,32 +37,32 @@ public final class GetSearchIndexesIndex {
      */
     private String instanceName;
     /**
-     * @return Last update time for metering data..
+     * @return (Int) Last update time for metering data.
      * 
      */
     private Integer meteringLastUpdateTime;
     /**
-     * @return Reserve related resources for the index.
+     * @return (Int) Reserve related resources for the index.
      * 
      */
     private Integer reservedReadCu;
     /**
-     * @return The number of rows of data for index.
+     * @return (Int) The number of rows of data for index.
      * 
      */
     private Integer rowCount;
     /**
-     * @return JSON representation of the schema of index.
+     * @return (String) JSON representation of the schema of index.
      * 
      */
     private String schema;
     /**
-     * @return Storage space occupied by index.
+     * @return (Int) Storage space occupied by index.
      * 
      */
     private Integer storageSize;
     /**
-     * @return The synchronization state of the index.
+     * @return (String) The synchronization state of the index.
      * 
      */
     private String syncPhase;
@@ -72,35 +72,35 @@ public final class GetSearchIndexesIndex {
      */
     private String tableName;
     /**
-     * @return TTL of index.
+     * @return (Int) TTL of index.
      * 
      */
     private Integer timeToLive;
 
     private GetSearchIndexesIndex() {}
     /**
-     * @return The creation time of the index.
+     * @return (Int) The creation time of the index.
      * 
      */
     public Integer createTime() {
         return this.createTime;
     }
     /**
-     * @return Timestamp for sync phase.
+     * @return (Int) Timestamp for sync phase.
      * 
      */
     public Integer currentSyncTimestamp() {
         return this.currentSyncTimestamp;
     }
     /**
-     * @return The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
+     * @return (String) The resource ID. The value is `&lt;instance_name&gt;:&lt;table_name&gt;:&lt;indexName&gt;:&lt;indexType&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The index name of the OTS Table which could not be changed.
+     * @return (String) The index name of the OTS Table which could not be changed.
      * 
      */
     public String indexName() {
@@ -114,42 +114,42 @@ public final class GetSearchIndexesIndex {
         return this.instanceName;
     }
     /**
-     * @return Last update time for metering data..
+     * @return (Int) Last update time for metering data.
      * 
      */
     public Integer meteringLastUpdateTime() {
         return this.meteringLastUpdateTime;
     }
     /**
-     * @return Reserve related resources for the index.
+     * @return (Int) Reserve related resources for the index.
      * 
      */
     public Integer reservedReadCu() {
         return this.reservedReadCu;
     }
     /**
-     * @return The number of rows of data for index.
+     * @return (Int) The number of rows of data for index.
      * 
      */
     public Integer rowCount() {
         return this.rowCount;
     }
     /**
-     * @return JSON representation of the schema of index.
+     * @return (String) JSON representation of the schema of index.
      * 
      */
     public String schema() {
         return this.schema;
     }
     /**
-     * @return Storage space occupied by index.
+     * @return (Int) Storage space occupied by index.
      * 
      */
     public Integer storageSize() {
         return this.storageSize;
     }
     /**
-     * @return The synchronization state of the index.
+     * @return (String) The synchronization state of the index.
      * 
      */
     public String syncPhase() {
@@ -163,7 +163,7 @@ public final class GetSearchIndexesIndex {
         return this.tableName;
     }
     /**
-     * @return TTL of index.
+     * @return (Int) TTL of index.
      * 
      */
     public Integer timeToLive() {

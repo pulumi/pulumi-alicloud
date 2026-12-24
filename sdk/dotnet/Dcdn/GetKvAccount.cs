@@ -128,7 +128,7 @@ namespace Pulumi.AliCloud.Dcdn
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The current kv account enable status.
+        /// (String) The current kv account enable status.
         /// </summary>
         public readonly string Status;
 

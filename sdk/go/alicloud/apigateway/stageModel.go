@@ -60,19 +60,19 @@ import (
 type StageModel struct {
 	pulumi.CustomResourceState
 
-	// The creation time of the Stage Model.
+	// (String) The creation time of the Stage Model.
 	CreatedTime pulumi.StringOutput `pulumi:"createdTime"`
 	// The description of the Stage Model.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// The last modified time of the Stage Model.
+	// (String) The last modified time of the Stage Model.
 	ModifiedTime pulumi.StringOutput `pulumi:"modifiedTime"`
 	// The alias of the Stage Model.
 	StageModelAlias pulumi.StringOutput `pulumi:"stageModelAlias"`
-	// The ID of the Stage Model.
+	// (String) The ID of the Stage Model.
 	StageModelId pulumi.StringOutput `pulumi:"stageModelId"`
-	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
 	StageModelName pulumi.StringOutput `pulumi:"stageModelName"`
-	// The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+	// (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
 	Type pulumi.StringOutput `pulumi:"type"`
 }
 
@@ -112,36 +112,36 @@ func GetStageModel(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering StageModel resources.
 type stageModelState struct {
-	// The creation time of the Stage Model.
+	// (String) The creation time of the Stage Model.
 	CreatedTime *string `pulumi:"createdTime"`
 	// The description of the Stage Model.
 	Description *string `pulumi:"description"`
-	// The last modified time of the Stage Model.
+	// (String) The last modified time of the Stage Model.
 	ModifiedTime *string `pulumi:"modifiedTime"`
 	// The alias of the Stage Model.
 	StageModelAlias *string `pulumi:"stageModelAlias"`
-	// The ID of the Stage Model.
+	// (String) The ID of the Stage Model.
 	StageModelId *string `pulumi:"stageModelId"`
-	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
 	StageModelName *string `pulumi:"stageModelName"`
-	// The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+	// (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
 	Type *string `pulumi:"type"`
 }
 
 type StageModelState struct {
-	// The creation time of the Stage Model.
+	// (String) The creation time of the Stage Model.
 	CreatedTime pulumi.StringPtrInput
 	// The description of the Stage Model.
 	Description pulumi.StringPtrInput
-	// The last modified time of the Stage Model.
+	// (String) The last modified time of the Stage Model.
 	ModifiedTime pulumi.StringPtrInput
 	// The alias of the Stage Model.
 	StageModelAlias pulumi.StringPtrInput
-	// The ID of the Stage Model.
+	// (String) The ID of the Stage Model.
 	StageModelId pulumi.StringPtrInput
-	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
 	StageModelName pulumi.StringPtrInput
-	// The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+	// (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
 	Type pulumi.StringPtrInput
 }
 
@@ -160,7 +160,7 @@ type stageModelArgs struct {
 	Description *string `pulumi:"description"`
 	// The alias of the Stage Model.
 	StageModelAlias string `pulumi:"stageModelAlias"`
-	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
 	StageModelName string `pulumi:"stageModelName"`
 }
 
@@ -170,7 +170,7 @@ type StageModelArgs struct {
 	Description pulumi.StringPtrInput
 	// The alias of the Stage Model.
 	StageModelAlias pulumi.StringInput
-	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+	// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
 	StageModelName pulumi.StringInput
 }
 
@@ -261,7 +261,7 @@ func (o StageModelOutput) ToStageModelOutputWithContext(ctx context.Context) Sta
 	return o
 }
 
-// The creation time of the Stage Model.
+// (String) The creation time of the Stage Model.
 func (o StageModelOutput) CreatedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *StageModel) pulumi.StringOutput { return v.CreatedTime }).(pulumi.StringOutput)
 }
@@ -271,7 +271,7 @@ func (o StageModelOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *StageModel) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// The last modified time of the Stage Model.
+// (String) The last modified time of the Stage Model.
 func (o StageModelOutput) ModifiedTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *StageModel) pulumi.StringOutput { return v.ModifiedTime }).(pulumi.StringOutput)
 }
@@ -281,17 +281,17 @@ func (o StageModelOutput) StageModelAlias() pulumi.StringOutput {
 	return o.ApplyT(func(v *StageModel) pulumi.StringOutput { return v.StageModelAlias }).(pulumi.StringOutput)
 }
 
-// The ID of the Stage Model.
+// (String) The ID of the Stage Model.
 func (o StageModelOutput) StageModelId() pulumi.StringOutput {
 	return o.ApplyT(func(v *StageModel) pulumi.StringOutput { return v.StageModelId }).(pulumi.StringOutput)
 }
 
-// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: cannot be `RELEASE`, `PRE`, or `TEST`.
+// The name of the Stage Model. It must be 2-10 uppercase letters or digits. Valid values: `cannot` be `RELEASE`, `PRE`, or `TEST`.
 func (o StageModelOutput) StageModelName() pulumi.StringOutput {
 	return o.ApplyT(func(v *StageModel) pulumi.StringOutput { return v.StageModelName }).(pulumi.StringOutput)
 }
 
-// The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
+// (String) The type of the Stage Model. Valid values: `SYSTEM`, `CUSTOM`.
 func (o StageModelOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *StageModel) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }

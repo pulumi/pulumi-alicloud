@@ -30,14 +30,14 @@ public final class IntegrationExporterArgs extends com.pulumi.resources.Resource
     }
 
     /**
-     * The type of prometheus integration.
+     * The type of prometheus integration. Supported values:
      * 
      */
     @Import(name="integrationType", required=true)
     private Output<String> integrationType;
 
     /**
-     * @return The type of prometheus integration.
+     * @return The type of prometheus integration. Supported values:
      * 
      */
     public Output<String> integrationType() {
@@ -107,7 +107,7 @@ public final class IntegrationExporterArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param integrationType The type of prometheus integration.
+         * @param integrationType The type of prometheus integration. Supported values:
          * 
          * @return builder
          * 
@@ -118,7 +118,7 @@ public final class IntegrationExporterArgs extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param integrationType The type of prometheus integration.
+         * @param integrationType The type of prometheus integration. Supported values:
          * 
          * @return builder
          * 

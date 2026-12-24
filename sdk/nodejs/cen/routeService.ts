@@ -123,7 +123,7 @@ export class RouteService extends pulumi.CustomResource {
      */
     declare public readonly hostVpcId: pulumi.Output<string>;
     /**
-     * The status of the cloud service.
+     * (String) The status of the cloud service.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -208,7 +208,7 @@ export interface RouteServiceState {
      */
     hostVpcId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the cloud service.
+     * (String) The status of the cloud service.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -14,9 +14,9 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type VscMountPointInstance struct {
-	// The ID of the ECS instance to which the HDFS file system is mounted.
+	// (String) The ID of the ECS instance to which the HDFS file system is mounted.
 	InstanceId *string `pulumi:"instanceId"`
-	// The status of the ECS instance on which the HDFS file system is mounted.
+	// (String) The status of the ECS instance on which the HDFS file system is mounted.
 	Status *string `pulumi:"status"`
 	// The VSC list of mounted HDFS file systems.
 	Vscs []VscMountPointInstanceVsc `pulumi:"vscs"`
@@ -34,9 +34,9 @@ type VscMountPointInstanceInput interface {
 }
 
 type VscMountPointInstanceArgs struct {
-	// The ID of the ECS instance to which the HDFS file system is mounted.
+	// (String) The ID of the ECS instance to which the HDFS file system is mounted.
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
-	// The status of the ECS instance on which the HDFS file system is mounted.
+	// (String) The status of the ECS instance on which the HDFS file system is mounted.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The VSC list of mounted HDFS file systems.
 	Vscs VscMountPointInstanceVscArrayInput `pulumi:"vscs"`
@@ -93,12 +93,12 @@ func (o VscMountPointInstanceOutput) ToVscMountPointInstanceOutputWithContext(ct
 	return o
 }
 
-// The ID of the ECS instance to which the HDFS file system is mounted.
+// (String) The ID of the ECS instance to which the HDFS file system is mounted.
 func (o VscMountPointInstanceOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VscMountPointInstance) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// The status of the ECS instance on which the HDFS file system is mounted.
+// (String) The status of the ECS instance on which the HDFS file system is mounted.
 func (o VscMountPointInstanceOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VscMountPointInstance) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -129,11 +129,11 @@ func (o VscMountPointInstanceArrayOutput) Index(i pulumi.IntInput) VscMountPoint
 }
 
 type VscMountPointInstanceVsc struct {
-	// VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+	// (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
 	VscId *string `pulumi:"vscId"`
-	// VSC Mount status.
+	// (String) VSC Mount status.
 	VscStatus *string `pulumi:"vscStatus"`
-	// The VSC type.
+	// (String) The VSC type.
 	VscType *string `pulumi:"vscType"`
 }
 
@@ -149,11 +149,11 @@ type VscMountPointInstanceVscInput interface {
 }
 
 type VscMountPointInstanceVscArgs struct {
-	// VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+	// (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
 	VscId pulumi.StringPtrInput `pulumi:"vscId"`
-	// VSC Mount status.
+	// (String) VSC Mount status.
 	VscStatus pulumi.StringPtrInput `pulumi:"vscStatus"`
-	// The VSC type.
+	// (String) The VSC type.
 	VscType pulumi.StringPtrInput `pulumi:"vscType"`
 }
 
@@ -208,17 +208,17 @@ func (o VscMountPointInstanceVscOutput) ToVscMountPointInstanceVscOutputWithCont
 	return o
 }
 
-// VSC Channel primary key representation, used to retrieve the specified VSC Channel.
+// (String) VSC Channel primary key representation, used to retrieve the specified VSC Channel.
 func (o VscMountPointInstanceVscOutput) VscId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VscMountPointInstanceVsc) *string { return v.VscId }).(pulumi.StringPtrOutput)
 }
 
-// VSC Mount status.
+// (String) VSC Mount status.
 func (o VscMountPointInstanceVscOutput) VscStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VscMountPointInstanceVsc) *string { return v.VscStatus }).(pulumi.StringPtrOutput)
 }
 
-// The VSC type.
+// (String) The VSC type.
 func (o VscMountPointInstanceVscOutput) VscType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VscMountPointInstanceVsc) *string { return v.VscType }).(pulumi.StringPtrOutput)
 }
@@ -244,21 +244,21 @@ func (o VscMountPointInstanceVscArrayOutput) Index(i pulumi.IntInput) VscMountPo
 }
 
 type GetAccessGroupsGroup struct {
-	// The length of `description` does not exceed 100 bytes.
+	// (String) The length of `description` does not exceed 100 bytes.
 	AccessGroupId string `pulumi:"accessGroupId"`
-	// The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
+	// (String) The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
 	AccessGroupName string `pulumi:"accessGroupName"`
-	// The CreateTime of Access Group.
+	// (String) The CreateTime of Access Group.
 	CreateTime string `pulumi:"createTime"`
-	// The Description of Access Group. The length Of `description` does not exceed 100 bytes.
+	// (String) The Description of Access Group. The length Of `description` does not exceed 100 bytes.
 	Description string `pulumi:"description"`
-	// The ID of the Access Group.
+	// (String) The ID of the Access Group.
 	Id string `pulumi:"id"`
-	// The Number of attached mountpoint.
+	// (Int) The Number of attached mountpoint.
 	MountPointCount int `pulumi:"mountPointCount"`
-	// The NetworkType of Access Group. Valid values: `VPC`.
+	// (String) The NetworkType of Access Group. Valid values: `VPC`.
 	NetworkType string `pulumi:"networkType"`
-	// The Number of access rule.
+	// (Int) The Number of access rule.
 	RuleCount int `pulumi:"ruleCount"`
 }
 
@@ -274,21 +274,21 @@ type GetAccessGroupsGroupInput interface {
 }
 
 type GetAccessGroupsGroupArgs struct {
-	// The length of `description` does not exceed 100 bytes.
+	// (String) The length of `description` does not exceed 100 bytes.
 	AccessGroupId pulumi.StringInput `pulumi:"accessGroupId"`
-	// The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
+	// (String) The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
 	AccessGroupName pulumi.StringInput `pulumi:"accessGroupName"`
-	// The CreateTime of Access Group.
+	// (String) The CreateTime of Access Group.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The Description of Access Group. The length Of `description` does not exceed 100 bytes.
+	// (String) The Description of Access Group. The length Of `description` does not exceed 100 bytes.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Access Group.
+	// (String) The ID of the Access Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The Number of attached mountpoint.
+	// (Int) The Number of attached mountpoint.
 	MountPointCount pulumi.IntInput `pulumi:"mountPointCount"`
-	// The NetworkType of Access Group. Valid values: `VPC`.
+	// (String) The NetworkType of Access Group. Valid values: `VPC`.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
-	// The Number of access rule.
+	// (Int) The Number of access rule.
 	RuleCount pulumi.IntInput `pulumi:"ruleCount"`
 }
 
@@ -343,42 +343,42 @@ func (o GetAccessGroupsGroupOutput) ToGetAccessGroupsGroupOutputWithContext(ctx 
 	return o
 }
 
-// The length of `description` does not exceed 100 bytes.
+// (String) The length of `description` does not exceed 100 bytes.
 func (o GetAccessGroupsGroupOutput) AccessGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.AccessGroupId }).(pulumi.StringOutput)
 }
 
-// The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
+// (String) The Name of Access Group. The length Of `accessGroupName` does not exceed 100 bytes.
 func (o GetAccessGroupsGroupOutput) AccessGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.AccessGroupName }).(pulumi.StringOutput)
 }
 
-// The CreateTime of Access Group.
+// (String) The CreateTime of Access Group.
 func (o GetAccessGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The Description of Access Group. The length Of `description` does not exceed 100 bytes.
+// (String) The Description of Access Group. The length Of `description` does not exceed 100 bytes.
 func (o GetAccessGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Access Group.
+// (String) The ID of the Access Group.
 func (o GetAccessGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The Number of attached mountpoint.
+// (Int) The Number of attached mountpoint.
 func (o GetAccessGroupsGroupOutput) MountPointCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) int { return v.MountPointCount }).(pulumi.IntOutput)
 }
 
-// The NetworkType of Access Group. Valid values: `VPC`.
+// (String) The NetworkType of Access Group. Valid values: `VPC`.
 func (o GetAccessGroupsGroupOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
-// The Number of access rule.
+// (Int) The Number of access rule.
 func (o GetAccessGroupsGroupOutput) RuleCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessGroupsGroup) int { return v.RuleCount }).(pulumi.IntOutput)
 }
@@ -406,19 +406,19 @@ func (o GetAccessGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetAccessGroup
 type GetAccessRulesRule struct {
 	// The resource ID of the Access Group.
 	AccessGroupId string `pulumi:"accessGroupId"`
-	// The ID of the Access Rule.
+	// (String) The ID of the Access Rule.
 	AccessRuleId string `pulumi:"accessRuleId"`
-	// The created time of the Access Rule.
+	// (String) The created time of the Access Rule.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the Access Rule.
+	// (String) The description of the Access Rule.
 	Description string `pulumi:"description"`
-	// The resource ID of Access Rule.
+	// (String) The resource ID of Access Rule.
 	Id string `pulumi:"id"`
-	// The NetworkSegment of the Access Rule.
+	// (String) The NetworkSegment of the Access Rule.
 	NetworkSegment string `pulumi:"networkSegment"`
-	// The priority of the Access Rule.
+	// (Int) The priority of the Access Rule.
 	Priority int `pulumi:"priority"`
-	// RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+	// (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
 	RwAccessType string `pulumi:"rwAccessType"`
 }
 
@@ -436,19 +436,19 @@ type GetAccessRulesRuleInput interface {
 type GetAccessRulesRuleArgs struct {
 	// The resource ID of the Access Group.
 	AccessGroupId pulumi.StringInput `pulumi:"accessGroupId"`
-	// The ID of the Access Rule.
+	// (String) The ID of the Access Rule.
 	AccessRuleId pulumi.StringInput `pulumi:"accessRuleId"`
-	// The created time of the Access Rule.
+	// (String) The created time of the Access Rule.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the Access Rule.
+	// (String) The description of the Access Rule.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The resource ID of Access Rule.
+	// (String) The resource ID of Access Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The NetworkSegment of the Access Rule.
+	// (String) The NetworkSegment of the Access Rule.
 	NetworkSegment pulumi.StringInput `pulumi:"networkSegment"`
-	// The priority of the Access Rule.
+	// (Int) The priority of the Access Rule.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+	// (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
 	RwAccessType pulumi.StringInput `pulumi:"rwAccessType"`
 }
 
@@ -508,37 +508,37 @@ func (o GetAccessRulesRuleOutput) AccessGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.AccessGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the Access Rule.
+// (String) The ID of the Access Rule.
 func (o GetAccessRulesRuleOutput) AccessRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.AccessRuleId }).(pulumi.StringOutput)
 }
 
-// The created time of the Access Rule.
+// (String) The created time of the Access Rule.
 func (o GetAccessRulesRuleOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the Access Rule.
+// (String) The description of the Access Rule.
 func (o GetAccessRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The resource ID of Access Rule.
+// (String) The resource ID of Access Rule.
 func (o GetAccessRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The NetworkSegment of the Access Rule.
+// (String) The NetworkSegment of the Access Rule.
 func (o GetAccessRulesRuleOutput) NetworkSegment() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.NetworkSegment }).(pulumi.StringOutput)
 }
 
-// The priority of the Access Rule.
+// (Int) The priority of the Access Rule.
 func (o GetAccessRulesRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
+// (String) RWAccessType of the Access Rule. Valid values: `RDONLY`, `RDWR`.
 func (o GetAccessRulesRuleOutput) RwAccessType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetAccessRulesRule) string { return v.RwAccessType }).(pulumi.StringOutput)
 }
@@ -564,37 +564,37 @@ func (o GetAccessRulesRuleArrayOutput) Index(i pulumi.IntInput) GetAccessRulesRu
 }
 
 type GetFileSystemsSystem struct {
-	// The creation time of the File system.
+	// (String) The creation time of the File system.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the File system.
+	// (String) The description of the File system.
 	Description string `pulumi:"description"`
-	// The ID of the File System.
+	// (String) The ID of the File System.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The name of the File system.
+	// (String) The name of the File system.
 	FileSystemName string `pulumi:"fileSystemName"`
-	// The ID of the File System.
+	// (String) The ID of the File System.
 	Id string `pulumi:"id"`
-	// The number of Mount points.
+	// (Int) The number of Mount points.
 	MountPointCount int `pulumi:"mountPointCount"`
-	// The number of directories.
+	// (Int) The number of directories.
 	NumberOfDirectories int `pulumi:"numberOfDirectories"`
-	// The number of files.
+	// (Int) The number of files.
 	NumberOfFiles int `pulumi:"numberOfFiles"`
-	// The protocol type. Valid values: `HDFS`.
+	// (String) The protocol type. Valid values: `HDFS`.
 	ProtocolType string `pulumi:"protocolType"`
-	// The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+	// (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
 	ProvisionedThroughputInMiBps int `pulumi:"provisionedThroughputInMiBps"`
-	// The capacity budget of the File system.
+	// (Int) The capacity budget of the File system.
 	SpaceCapacity int `pulumi:"spaceCapacity"`
-	// Storage package Id.
+	// (String) Storage package Id.
 	StoragePackageId string `pulumi:"storagePackageId"`
-	// The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+	// (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
 	StorageType string `pulumi:"storageType"`
-	// The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+	// (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
 	ThroughputMode string `pulumi:"throughputMode"`
-	// The used space of the File system.
+	// (Float) The used space of the File system.
 	UsedSpaceSize float64 `pulumi:"usedSpaceSize"`
-	// The zone ID of the File system.
+	// (String) The zone ID of the File system.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -610,37 +610,37 @@ type GetFileSystemsSystemInput interface {
 }
 
 type GetFileSystemsSystemArgs struct {
-	// The creation time of the File system.
+	// (String) The creation time of the File system.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the File system.
+	// (String) The description of the File system.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the File System.
+	// (String) The ID of the File System.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The name of the File system.
+	// (String) The name of the File system.
 	FileSystemName pulumi.StringInput `pulumi:"fileSystemName"`
-	// The ID of the File System.
+	// (String) The ID of the File System.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The number of Mount points.
+	// (Int) The number of Mount points.
 	MountPointCount pulumi.IntInput `pulumi:"mountPointCount"`
-	// The number of directories.
+	// (Int) The number of directories.
 	NumberOfDirectories pulumi.IntInput `pulumi:"numberOfDirectories"`
-	// The number of files.
+	// (Int) The number of files.
 	NumberOfFiles pulumi.IntInput `pulumi:"numberOfFiles"`
-	// The protocol type. Valid values: `HDFS`.
+	// (String) The protocol type. Valid values: `HDFS`.
 	ProtocolType pulumi.StringInput `pulumi:"protocolType"`
-	// The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+	// (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
 	ProvisionedThroughputInMiBps pulumi.IntInput `pulumi:"provisionedThroughputInMiBps"`
-	// The capacity budget of the File system.
+	// (Int) The capacity budget of the File system.
 	SpaceCapacity pulumi.IntInput `pulumi:"spaceCapacity"`
-	// Storage package Id.
+	// (String) Storage package Id.
 	StoragePackageId pulumi.StringInput `pulumi:"storagePackageId"`
-	// The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+	// (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
-	// The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+	// (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
 	ThroughputMode pulumi.StringInput `pulumi:"throughputMode"`
-	// The used space of the File system.
+	// (Float) The used space of the File system.
 	UsedSpaceSize pulumi.Float64Input `pulumi:"usedSpaceSize"`
-	// The zone ID of the File system.
+	// (String) The zone ID of the File system.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -695,82 +695,82 @@ func (o GetFileSystemsSystemOutput) ToGetFileSystemsSystemOutputWithContext(ctx 
 	return o
 }
 
-// The creation time of the File system.
+// (String) The creation time of the File system.
 func (o GetFileSystemsSystemOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the File system.
+// (String) The description of the File system.
 func (o GetFileSystemsSystemOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the File System.
+// (String) The ID of the File System.
 func (o GetFileSystemsSystemOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The name of the File system.
+// (String) The name of the File system.
 func (o GetFileSystemsSystemOutput) FileSystemName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.FileSystemName }).(pulumi.StringOutput)
 }
 
-// The ID of the File System.
+// (String) The ID of the File System.
 func (o GetFileSystemsSystemOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The number of Mount points.
+// (Int) The number of Mount points.
 func (o GetFileSystemsSystemOutput) MountPointCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.MountPointCount }).(pulumi.IntOutput)
 }
 
-// The number of directories.
+// (Int) The number of directories.
 func (o GetFileSystemsSystemOutput) NumberOfDirectories() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.NumberOfDirectories }).(pulumi.IntOutput)
 }
 
-// The number of files.
+// (Int) The number of files.
 func (o GetFileSystemsSystemOutput) NumberOfFiles() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.NumberOfFiles }).(pulumi.IntOutput)
 }
 
-// The protocol type. Valid values: `HDFS`.
+// (String) The protocol type. Valid values: `HDFS`.
 func (o GetFileSystemsSystemOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ProtocolType }).(pulumi.StringOutput)
 }
 
-// The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
+// (Int) The preset throughput of the File system. Valid values: `1` to `1024`, Unit: MB/s.
 func (o GetFileSystemsSystemOutput) ProvisionedThroughputInMiBps() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.ProvisionedThroughputInMiBps }).(pulumi.IntOutput)
 }
 
-// The capacity budget of the File system.
+// (Int) The capacity budget of the File system.
 func (o GetFileSystemsSystemOutput) SpaceCapacity() pulumi.IntOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) int { return v.SpaceCapacity }).(pulumi.IntOutput)
 }
 
-// Storage package Id.
+// (String) Storage package Id.
 func (o GetFileSystemsSystemOutput) StoragePackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.StoragePackageId }).(pulumi.StringOutput)
 }
 
-// The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+// (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
 func (o GetFileSystemsSystemOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.StorageType }).(pulumi.StringOutput)
 }
 
-// The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
+// (String) The throughput mode of the File system. Valid values: `Provisioned`, `Standard`.
 func (o GetFileSystemsSystemOutput) ThroughputMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ThroughputMode }).(pulumi.StringOutput)
 }
 
-// The used space of the File system.
+// (Float) The used space of the File system.
 func (o GetFileSystemsSystemOutput) UsedSpaceSize() pulumi.Float64Output {
 	return o.ApplyT(func(v GetFileSystemsSystem) float64 { return v.UsedSpaceSize }).(pulumi.Float64Output)
 }
 
-// The zone ID of the File system.
+// (String) The zone ID of the File system.
 func (o GetFileSystemsSystemOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetFileSystemsSystem) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -796,27 +796,27 @@ func (o GetFileSystemsSystemArrayOutput) Index(i pulumi.IntInput) GetFileSystems
 }
 
 type GetMountPointsPoint struct {
-	// The ID of the Access Group.
+	// (String) The ID of the Access Group.
 	AccessGroupId string `pulumi:"accessGroupId"`
-	// The created time of the Mount Point.
+	// (String) The created time of the Mount Point.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the Mount Point.
+	// (String) The description of the Mount Point.
 	Description string `pulumi:"description"`
 	// The ID of the File System.
 	FileSystemId string `pulumi:"fileSystemId"`
-	// The ID of the Mount Point.
+	// (String) The ID of the Mount Point.
 	Id string `pulumi:"id"`
-	// The domain name of the Mount Point.
+	// (String) The domain name of the Mount Point.
 	MountPointDomain string `pulumi:"mountPointDomain"`
-	// The ID of the Mount Point.
+	// (String) The ID of the Mount Point.
 	MountPointId string `pulumi:"mountPointId"`
-	// The network type of the Mount Point. Valid values: `VPC`.
+	// (String) The network type of the Mount Point. Valid values: `VPC`.
 	NetworkType string `pulumi:"networkType"`
 	// The status of the Mount Point. Valid values: `Active`, `Inactive`.
 	Status string `pulumi:"status"`
-	// The ID of the VPC network.
+	// (String) The ID of the VPC network.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -832,27 +832,27 @@ type GetMountPointsPointInput interface {
 }
 
 type GetMountPointsPointArgs struct {
-	// The ID of the Access Group.
+	// (String) The ID of the Access Group.
 	AccessGroupId pulumi.StringInput `pulumi:"accessGroupId"`
-	// The created time of the Mount Point.
+	// (String) The created time of the Mount Point.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the Mount Point.
+	// (String) The description of the Mount Point.
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of the File System.
 	FileSystemId pulumi.StringInput `pulumi:"fileSystemId"`
-	// The ID of the Mount Point.
+	// (String) The ID of the Mount Point.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The domain name of the Mount Point.
+	// (String) The domain name of the Mount Point.
 	MountPointDomain pulumi.StringInput `pulumi:"mountPointDomain"`
-	// The ID of the Mount Point.
+	// (String) The ID of the Mount Point.
 	MountPointId pulumi.StringInput `pulumi:"mountPointId"`
-	// The network type of the Mount Point. Valid values: `VPC`.
+	// (String) The network type of the Mount Point. Valid values: `VPC`.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// The status of the Mount Point. Valid values: `Active`, `Inactive`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the VPC network.
+	// (String) The ID of the VPC network.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -907,17 +907,17 @@ func (o GetMountPointsPointOutput) ToGetMountPointsPointOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the Access Group.
+// (String) The ID of the Access Group.
 func (o GetMountPointsPointOutput) AccessGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.AccessGroupId }).(pulumi.StringOutput)
 }
 
-// The created time of the Mount Point.
+// (String) The created time of the Mount Point.
 func (o GetMountPointsPointOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the Mount Point.
+// (String) The description of the Mount Point.
 func (o GetMountPointsPointOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -927,22 +927,22 @@ func (o GetMountPointsPointOutput) FileSystemId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.FileSystemId }).(pulumi.StringOutput)
 }
 
-// The ID of the Mount Point.
+// (String) The ID of the Mount Point.
 func (o GetMountPointsPointOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The domain name of the Mount Point.
+// (String) The domain name of the Mount Point.
 func (o GetMountPointsPointOutput) MountPointDomain() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.MountPointDomain }).(pulumi.StringOutput)
 }
 
-// The ID of the Mount Point.
+// (String) The ID of the Mount Point.
 func (o GetMountPointsPointOutput) MountPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.MountPointId }).(pulumi.StringOutput)
 }
 
-// The network type of the Mount Point. Valid values: `VPC`.
+// (String) The network type of the Mount Point. Valid values: `VPC`.
 func (o GetMountPointsPointOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.NetworkType }).(pulumi.StringOutput)
 }
@@ -952,12 +952,12 @@ func (o GetMountPointsPointOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the VPC network.
+// (String) The ID of the VPC network.
 func (o GetMountPointsPointOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetMountPointsPointOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetMountPointsPoint) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -985,7 +985,7 @@ func (o GetMountPointsPointArrayOutput) Index(i pulumi.IntInput) GetMountPointsP
 type GetZonesZone struct {
 	// A list of available configurations of the Zone.
 	Options []GetZonesZoneOption `pulumi:"options"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -1003,7 +1003,7 @@ type GetZonesZoneInput interface {
 type GetZonesZoneArgs struct {
 	// A list of available configurations of the Zone.
 	Options GetZonesZoneOptionArrayInput `pulumi:"options"`
-	// The zone ID.
+	// (String) The zone ID.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -1063,7 +1063,7 @@ func (o GetZonesZoneOutput) Options() GetZonesZoneOptionArrayOutput {
 	return o.ApplyT(func(v GetZonesZone) []GetZonesZoneOption { return v.Options }).(GetZonesZoneOptionArrayOutput)
 }
 
-// The zone ID.
+// (String) The zone ID.
 func (o GetZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -1089,9 +1089,9 @@ func (o GetZonesZoneArrayOutput) Index(i pulumi.IntInput) GetZonesZoneOutput {
 }
 
 type GetZonesZoneOption struct {
-	// The protocol type. Valid values: `HDFS`.
+	// (String) The protocol type. Valid values: `HDFS`.
 	ProtocolType string `pulumi:"protocolType"`
-	// The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+	// (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
 	StorageType string `pulumi:"storageType"`
 }
 
@@ -1107,9 +1107,9 @@ type GetZonesZoneOptionInput interface {
 }
 
 type GetZonesZoneOptionArgs struct {
-	// The protocol type. Valid values: `HDFS`.
+	// (String) The protocol type. Valid values: `HDFS`.
 	ProtocolType pulumi.StringInput `pulumi:"protocolType"`
-	// The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+	// (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
 	StorageType pulumi.StringInput `pulumi:"storageType"`
 }
 
@@ -1164,12 +1164,12 @@ func (o GetZonesZoneOptionOutput) ToGetZonesZoneOptionOutputWithContext(ctx cont
 	return o
 }
 
-// The protocol type. Valid values: `HDFS`.
+// (String) The protocol type. Valid values: `HDFS`.
 func (o GetZonesZoneOptionOutput) ProtocolType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneOption) string { return v.ProtocolType }).(pulumi.StringOutput)
 }
 
-// The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
+// (String) The storage specifications of the File system. Valid values: `PERFORMANCE`, `STANDARD`.
 func (o GetZonesZoneOptionOutput) StorageType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetZonesZoneOption) string { return v.StorageType }).(pulumi.StringOutput)
 }

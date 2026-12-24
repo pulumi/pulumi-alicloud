@@ -82,23 +82,23 @@ export interface GetCustomRoutingEndpointTrafficPoliciesArgs {
  */
 export interface GetCustomRoutingEndpointTrafficPoliciesResult {
     /**
-     * The ID of the GA instance to which the endpoint belongs.
+     * (String) The ID of the GA instance to which the endpoint belongs.
      */
     readonly acceleratorId: string;
     /**
-     * The IP address of the traffic policy.
+     * (String) The IP address of the traffic policy.
      */
     readonly address?: string;
     /**
-     * A list of Custom Routing Endpoint Traffic Policies. Each element contains the following attributes:
+     * A list of Custom Routing Endpoint Traffic Policies.
      */
     readonly customRoutingEndpointTrafficPolicies: outputs.ga.GetCustomRoutingEndpointTrafficPoliciesCustomRoutingEndpointTrafficPolicy[];
     /**
-     * The ID of the Custom Routing Endpoint Group.
+     * (String) The ID of the Custom Routing Endpoint Group.
      */
     readonly endpointGroupId?: string;
     /**
-     * The ID of the Custom Routing Endpoint.
+     * (String) The ID of the Custom Routing Endpoint.
      */
     readonly endpointId?: string;
     /**
@@ -107,7 +107,7 @@ export interface GetCustomRoutingEndpointTrafficPoliciesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The ID of the custom routing listener to which the endpoint belongs.
+     * (String) The ID of the custom routing listener to which the endpoint belongs.
      */
     readonly listenerId?: string;
     readonly outputFile?: string;

@@ -119,7 +119,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> ClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Remote Write configuration item.
+        /// (String) The name of the Remote Write configuration item.
         /// </summary>
         [Output("remoteWriteName")]
         public Output<string> RemoteWriteName { get; private set; } = null!;
@@ -203,7 +203,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ClusterId { get; set; }
 
         /// <summary>
-        /// The name of the Remote Write configuration item.
+        /// (String) The name of the Remote Write configuration item.
         /// </summary>
         [Input("remoteWriteName")]
         public Input<string>? RemoteWriteName { get; set; }

@@ -65,6 +65,9 @@ class GetEnterpriseProxiesResult:
     @_builtins.property
     @pulumi.getter
     def proxies(self) -> Sequence['outputs.GetEnterpriseProxiesProxyResult']:
+        """
+        A list of Dms Enterprise Proxies.
+        """
         return pulumi.get(self, "proxies")
 
     @_builtins.property
@@ -93,7 +96,7 @@ def get_enterprise_proxies(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 
@@ -132,7 +135,7 @@ def get_enterprise_proxies_output(ids: pulumi.Input[Optional[Sequence[pulumi.Inp
     """
     This data source provides the Dms Enterprise Proxies of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.188.0+.
+    > **NOTE:** Available since v1.188.0+.
 
     ## Example Usage
 

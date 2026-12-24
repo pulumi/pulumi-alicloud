@@ -16,7 +16,7 @@ public final class TemplateScratchSourceResource {
      */
     private String resourceId;
     /**
-     * @return The type of the Source resource.
+     * @return The type of the Source Resource.
      * 
      */
     private String resourceType;
@@ -30,7 +30,7 @@ public final class TemplateScratchSourceResource {
         return this.resourceId;
     }
     /**
-     * @return The type of the Source resource.
+     * @return The type of the Source Resource.
      * 
      */
     public String resourceType() {

@@ -83,14 +83,14 @@ public final class AlertQueryListArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * default disable, whether to use power sql. support auto, enable, disable.
+     * default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
      * 
      */
     @Import(name="powerSqlMode")
     private @Nullable Output<String> powerSqlMode;
 
     /**
-     * @return default disable, whether to use power sql. support auto, enable, disable.
+     * @return default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
      * 
      */
     public Optional<Output<String>> powerSqlMode() {
@@ -344,7 +344,7 @@ public final class AlertQueryListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param powerSqlMode default disable, whether to use power sql. support auto, enable, disable.
+         * @param powerSqlMode default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
          * 
          * @return builder
          * 
@@ -355,7 +355,7 @@ public final class AlertQueryListArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param powerSqlMode default disable, whether to use power sql. support auto, enable, disable.
+         * @param powerSqlMode default disable, whether to use power sql. support auto, enable, disable. Valid values: `auto`, `enable`, `disable`.
          * 
          * @return builder
          * 

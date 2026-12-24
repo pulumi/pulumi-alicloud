@@ -83,7 +83,7 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly cidrBlock: pulumi.Output<string>;
     /**
-     * Creation time, timestamp (MS).
+     * (String) Creation time, timestamp (MS).
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -99,7 +99,7 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly networkName: pulumi.Output<string | undefined>;
     /**
-     * The status of the network instance. Pending: Configuring, Available: Available.
+     * (String) The status of the network instance. Pending: Configuring, Available: Available.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -151,7 +151,7 @@ export interface NetworkState {
      */
     cidrBlock?: pulumi.Input<string | undefined>;
     /**
-     * Creation time, timestamp (MS).
+     * (String) Creation time, timestamp (MS).
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -167,7 +167,7 @@ export interface NetworkState {
      */
     networkName?: pulumi.Input<string | undefined>;
     /**
-     * The status of the network instance. Pending: Configuring, Available: Available.
+     * (String) The status of the network instance. Pending: Configuring, Available: Available.
      */
     status?: pulumi.Input<string | undefined>;
 }

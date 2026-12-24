@@ -118,7 +118,7 @@ class _VscState:
 
         :param pulumi.Input[_builtins.str] node_id: The ID of the Node.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the Vsc.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Vsc.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vsc_name: The name of the Vsc.
         :param pulumi.Input[_builtins.str] vsc_type: The type of the Vsc. Default value: `primary`. Valid values: `primary`.
@@ -164,7 +164,7 @@ class _VscState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Vsc.
+        (String) The status of the Vsc.
         """
         return pulumi.get(self, "status")
 
@@ -373,7 +373,7 @@ class Vsc(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] node_id: The ID of the Node.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group.
-        :param pulumi.Input[_builtins.str] status: The status of the Vsc.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Vsc.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
         :param pulumi.Input[_builtins.str] vsc_name: The name of the Vsc.
         :param pulumi.Input[_builtins.str] vsc_type: The type of the Vsc. Default value: `primary`. Valid values: `primary`.
@@ -428,7 +428,7 @@ class Vsc(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Vsc.
+        (String) The status of the Vsc.
         """
         return pulumi.get(self, "status")
 

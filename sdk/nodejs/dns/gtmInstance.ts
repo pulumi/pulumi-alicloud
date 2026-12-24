@@ -106,7 +106,7 @@ export class GtmInstance extends pulumi.CustomResource {
      */
     declare public readonly alertGroups: pulumi.Output<string[] | undefined>;
     /**
-     * The access type of the CNAME domain name. Valid value: `PUBLIC`.
+     * The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
      */
     declare public readonly cnameType: pulumi.Output<string>;
     /**
@@ -114,7 +114,7 @@ export class GtmInstance extends pulumi.CustomResource {
      */
     declare public readonly forceUpdate: pulumi.Output<boolean | undefined>;
     /**
-     * The quota of detection tasks.
+     * The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
      */
     declare public readonly healthCheckTaskCount: pulumi.Output<number>;
     /**
@@ -130,11 +130,11 @@ export class GtmInstance extends pulumi.CustomResource {
      */
     declare public readonly packageEdition: pulumi.Output<string>;
     /**
-     * The Payment Type of the resource. Valid value: `Subscription`.
+     * The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
-     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
      */
     declare public readonly period: pulumi.Output<number>;
     /**
@@ -166,9 +166,9 @@ export class GtmInstance extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string | undefined>;
     /**
-     * The quota of SMS notifications.
+     * The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
      */
-    declare public readonly smsNotificationCount: pulumi.Output<number>;
+    declare public readonly smsNotificationCount: pulumi.Output<number | undefined>;
     /**
      * The type of the access policy. Valid values: `GEO`, `LATENCY`.
      */
@@ -228,9 +228,6 @@ export class GtmInstance extends pulumi.CustomResource {
             if (args?.period === undefined && !opts.urn) {
                 throw new Error("Missing required property 'period'");
             }
-            if (args?.smsNotificationCount === undefined && !opts.urn) {
-                throw new Error("Missing required property 'smsNotificationCount'");
-            }
             resourceInputs["alertConfigs"] = args?.alertConfigs;
             resourceInputs["alertGroups"] = args?.alertGroups;
             resourceInputs["cnameType"] = args?.cnameType;
@@ -270,7 +267,7 @@ export interface GtmInstanceState {
      */
     alertGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The access type of the CNAME domain name. Valid value: `PUBLIC`.
+     * The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
      */
     cnameType?: pulumi.Input<string | undefined>;
     /**
@@ -278,7 +275,7 @@ export interface GtmInstanceState {
      */
     forceUpdate?: pulumi.Input<boolean | undefined>;
     /**
-     * The quota of detection tasks.
+     * The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
      */
     healthCheckTaskCount?: pulumi.Input<number | undefined>;
     /**
@@ -294,11 +291,11 @@ export interface GtmInstanceState {
      */
     packageEdition?: pulumi.Input<string | undefined>;
     /**
-     * The Payment Type of the resource. Valid value: `Subscription`.
+     * The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
-     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
      */
     period?: pulumi.Input<number | undefined>;
     /**
@@ -330,7 +327,7 @@ export interface GtmInstanceState {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The quota of SMS notifications.
+     * The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
      */
     smsNotificationCount?: pulumi.Input<number | undefined>;
     /**
@@ -356,7 +353,7 @@ export interface GtmInstanceArgs {
      */
     alertGroups?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The access type of the CNAME domain name. Valid value: `PUBLIC`.
+     * The access type of the CNAME domain name. Valid value: `PUBLIC`. Valid values: `PUBLIC`.
      */
     cnameType?: pulumi.Input<string | undefined>;
     /**
@@ -364,7 +361,7 @@ export interface GtmInstanceArgs {
      */
     forceUpdate?: pulumi.Input<boolean | undefined>;
     /**
-     * The quota of detection tasks.
+     * The quota of detection tasks. This parameter is not returned by the API and must be manually configured after import.
      */
     healthCheckTaskCount: pulumi.Input<number>;
     /**
@@ -380,11 +377,11 @@ export interface GtmInstanceArgs {
      */
     packageEdition: pulumi.Input<string>;
     /**
-     * The Payment Type of the resource. Valid value: `Subscription`.
+     * The Payment Type of the resource. Valid value: `Subscription`. Valid values: `Subscription`.
      */
     paymentType: pulumi.Input<string>;
     /**
-     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products.
+     * Creating a pre-paid instance, it must be set, the unit is month, please enter an integer multiple of 12 for annually paid products. This parameter is not returned by the API and must be manually configured after import.
      */
     period: pulumi.Input<number>;
     /**
@@ -416,9 +413,9 @@ export interface GtmInstanceArgs {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The quota of SMS notifications.
+     * The quota of SMS notifications. Valid values: `0` to `100000`; an explicit `0` is a legal quota and is sent as configured. Removing it from the configuration of an existing instance forces replacement. This parameter is not returned by the API and must be manually configured after import. International-site orders do not support this parameter: do not set it when creating an instance with an international account, otherwise the order is rejected with `InvalidParameter: SmsNotificationCount`. Domestic-site orders require the SMS notification module: a domestic order that omits this parameter is rejected with `COMMODITY.INVALID_COMPONENT`.
      */
-    smsNotificationCount: pulumi.Input<number>;
+    smsNotificationCount?: pulumi.Input<number | undefined>;
     /**
      * The type of the access policy. Valid values: `GEO`, `LATENCY`.
      */

@@ -16,15 +16,19 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetVpcEndpointConnectionsResult {
     /**
-     * @return A list of Privatelink Vpc Endpoint Connections. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Connections.
      * 
      */
     private List<GetVpcEndpointConnectionsConnection> connections;
     /**
-     * @return The ID of the Vpc Endpoint.
+     * @return (String) The ID of the Vpc Endpoint.
      * 
      */
     private @Nullable String endpointId;
+    /**
+     * @return (Int) The owner ID of the endpoint.
+     * 
+     */
     private @Nullable Integer endpointOwnerId;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -32,33 +36,37 @@ public final class GetVpcEndpointConnectionsResult {
      */
     private String id;
     /**
-     * @return A list of Vpc Endpoint Connection IDs.
+     * @return (List) A list of Vpc Endpoint Connection IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String outputFile;
     private String serviceId;
     /**
-     * @return The status of Vpc Endpoint Connection.
+     * @return (String) The status of Vpc Endpoint Connection.
      * 
      */
     private @Nullable String status;
 
     private GetVpcEndpointConnectionsResult() {}
     /**
-     * @return A list of Privatelink Vpc Endpoint Connections. Each element contains the following attributes:
+     * @return A list of Privatelink Vpc Endpoint Connections.
      * 
      */
     public List<GetVpcEndpointConnectionsConnection> connections() {
         return this.connections;
     }
     /**
-     * @return The ID of the Vpc Endpoint.
+     * @return (String) The ID of the Vpc Endpoint.
      * 
      */
     public Optional<String> endpointId() {
         return Optional.ofNullable(this.endpointId);
     }
+    /**
+     * @return (Int) The owner ID of the endpoint.
+     * 
+     */
     public Optional<Integer> endpointOwnerId() {
         return Optional.ofNullable(this.endpointOwnerId);
     }
@@ -70,7 +78,7 @@ public final class GetVpcEndpointConnectionsResult {
         return this.id;
     }
     /**
-     * @return A list of Vpc Endpoint Connection IDs.
+     * @return (List) A list of Vpc Endpoint Connection IDs.
      * 
      */
     public List<String> ids() {
@@ -83,7 +91,7 @@ public final class GetVpcEndpointConnectionsResult {
         return this.serviceId;
     }
     /**
-     * @return The status of Vpc Endpoint Connection.
+     * @return (String) The status of Vpc Endpoint Connection.
      * 
      */
     public Optional<String> status() {

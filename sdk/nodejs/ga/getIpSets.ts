@@ -70,11 +70,11 @@ export interface GetIpSetsResult {
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * A list of Ga Ip Sets. Each element contains the following attributes:
+     * A list of Ga Ip Sets.
      */
     readonly sets: outputs.ga.GetIpSetsSet[];
     /**
-     * The status of the acceleration region.
+     * (String) The status of the acceleration region.
      */
     readonly status?: string;
 }

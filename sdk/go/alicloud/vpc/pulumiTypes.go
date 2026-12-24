@@ -14,7 +14,7 @@ import (
 var _ = internal.GetEnvOrDefault
 
 type DhcpOptionsSetAssociateVpc struct {
-	// The status of the VPC associated with the DHCP option set.
+	// (String) The status of the VPC associated with the DHCP option set.
 	AssociateStatus *string `pulumi:"associateStatus"`
 	// The ID of the VPC network that is associated with the DHCP options set.
 	VpcId string `pulumi:"vpcId"`
@@ -32,7 +32,7 @@ type DhcpOptionsSetAssociateVpcInput interface {
 }
 
 type DhcpOptionsSetAssociateVpcArgs struct {
-	// The status of the VPC associated with the DHCP option set.
+	// (String) The status of the VPC associated with the DHCP option set.
 	AssociateStatus pulumi.StringPtrInput `pulumi:"associateStatus"`
 	// The ID of the VPC network that is associated with the DHCP options set.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -89,7 +89,7 @@ func (o DhcpOptionsSetAssociateVpcOutput) ToDhcpOptionsSetAssociateVpcOutputWith
 	return o
 }
 
-// The status of the VPC associated with the DHCP option set.
+// (String) The status of the VPC associated with the DHCP option set.
 func (o DhcpOptionsSetAssociateVpcOutput) AssociateStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v DhcpOptionsSetAssociateVpc) *string { return v.AssociateStatus }).(pulumi.StringPtrOutput)
 }
@@ -122,7 +122,9 @@ func (o DhcpOptionsSetAssociateVpcArrayOutput) Index(i pulumi.IntInput) DhcpOpti
 type NatGatewayAccessMode struct {
 	// The mode of Access. Valid values:
 	ModeValue *string `pulumi:"modeValue"`
-	// The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
+	// The type of Tunnel. Valid values: `geneve`.
+	//
+	// > **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
 	TunnelType *string `pulumi:"tunnelType"`
 }
 
@@ -140,7 +142,9 @@ type NatGatewayAccessModeInput interface {
 type NatGatewayAccessModeArgs struct {
 	// The mode of Access. Valid values:
 	ModeValue pulumi.StringPtrInput `pulumi:"modeValue"`
-	// The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
+	// The type of Tunnel. Valid values: `geneve`.
+	//
+	// > **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
 	TunnelType pulumi.StringPtrInput `pulumi:"tunnelType"`
 }
 
@@ -226,7 +230,9 @@ func (o NatGatewayAccessModeOutput) ModeValue() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NatGatewayAccessMode) *string { return v.ModeValue }).(pulumi.StringPtrOutput)
 }
 
-// The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
+// The type of Tunnel. Valid values: `geneve`.
+//
+// > **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
 func (o NatGatewayAccessModeOutput) TunnelType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NatGatewayAccessMode) *string { return v.TunnelType }).(pulumi.StringPtrOutput)
 }
@@ -265,7 +271,9 @@ func (o NatGatewayAccessModePtrOutput) ModeValue() pulumi.StringPtrOutput {
 	}).(pulumi.StringPtrOutput)
 }
 
-// The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
+// The type of Tunnel. Valid values: `geneve`.
+//
+// > **NOTE:** `tunnelType` takes effect only if `modeValue` is set to `tunnel`.
 func (o NatGatewayAccessModePtrOutput) TunnelType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *NatGatewayAccessMode) *string {
 		if v == nil {
@@ -392,7 +400,7 @@ type NetworkAclEgressAclEntry struct {
 	// system system rules
 	// service Cloud service rules
 	EntryType *string `pulumi:"entryType"`
-	// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+	// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
 	IpVersion *string `pulumi:"ipVersion"`
 	// Name of the outbound rule entry. Currently, this name is displayed in the console.
 	// The name must be 1 to 128 characters in length and cannot start with http:// or https.
@@ -436,7 +444,7 @@ type NetworkAclEgressAclEntryArgs struct {
 	// system system rules
 	// service Cloud service rules
 	EntryType pulumi.StringPtrInput `pulumi:"entryType"`
-	// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+	// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
 	// Name of the outbound rule entry. Currently, this name is displayed in the console.
 	// The name must be 1 to 128 characters in length and cannot start with http:// or https.
@@ -528,7 +536,7 @@ func (o NetworkAclEgressAclEntryOutput) EntryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclEgressAclEntry) *string { return v.EntryType }).(pulumi.StringPtrOutput)
 }
 
-// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
 func (o NetworkAclEgressAclEntryOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclEgressAclEntry) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
@@ -891,7 +899,7 @@ type NetworkAclIngressAclEntry struct {
 	Description *string `pulumi:"description"`
 	// The route entry type. Value
 	EntryType *string `pulumi:"entryType"`
-	// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+	// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
 	IpVersion *string `pulumi:"ipVersion"`
 	// The name of the inbound rule entry. Currently, this name is displayed in the console.
 	// The name must be 1 to 128 characters in length and cannot start with http:// or https.
@@ -932,7 +940,7 @@ type NetworkAclIngressAclEntryArgs struct {
 	Description pulumi.StringPtrInput `pulumi:"description"`
 	// The route entry type. Value
 	EntryType pulumi.StringPtrInput `pulumi:"entryType"`
-	// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+	// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
 	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
 	// The name of the inbound rule entry. Currently, this name is displayed in the console.
 	// The name must be 1 to 128 characters in length and cannot start with http:// or https.
@@ -1018,7 +1026,7 @@ func (o NetworkAclIngressAclEntryOutput) EntryType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclIngressAclEntry) *string { return v.EntryType }).(pulumi.StringPtrOutput)
 }
 
-// The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+// The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
 func (o NetworkAclIngressAclEntryOutput) IpVersion() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclIngressAclEntry) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
 }
@@ -1083,7 +1091,7 @@ type NetworkAclResource struct {
 	ResourceId string `pulumi:"resourceId"`
 	// The type of the associated resource.
 	ResourceType string `pulumi:"resourceType"`
-	// The state of the network ACL.
+	// (String) The state of the associated resource
 	Status *string `pulumi:"status"`
 }
 
@@ -1103,7 +1111,7 @@ type NetworkAclResourceArgs struct {
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
 	// The type of the associated resource.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// The state of the network ACL.
+	// (String) The state of the associated resource
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -1168,7 +1176,7 @@ func (o NetworkAclResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v NetworkAclResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The state of the network ACL.
+// (String) The state of the associated resource
 func (o NetworkAclResourceOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v NetworkAclResource) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -1323,128 +1331,303 @@ func (o NetworkIpv6CidrBlockArrayOutput) Index(i pulumi.IntInput) NetworkIpv6Cid
 	}).(NetworkIpv6CidrBlockOutput)
 }
 
-type PrefixListEntry struct {
+type PrefixListEntryType struct {
 	// The CIDR address block of the prefix list.
 	Cidr *string `pulumi:"cidr"`
 	// The description of the cidr entry. It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
 	Description *string `pulumi:"description"`
 }
 
-// PrefixListEntryInput is an input type that accepts PrefixListEntryArgs and PrefixListEntryOutput values.
-// You can construct a concrete instance of `PrefixListEntryInput` via:
+// PrefixListEntryTypeInput is an input type that accepts PrefixListEntryTypeArgs and PrefixListEntryTypeOutput values.
+// You can construct a concrete instance of `PrefixListEntryTypeInput` via:
 //
-//	PrefixListEntryArgs{...}
-type PrefixListEntryInput interface {
+//	PrefixListEntryTypeArgs{...}
+type PrefixListEntryTypeInput interface {
 	pulumi.Input
 
-	ToPrefixListEntryOutput() PrefixListEntryOutput
-	ToPrefixListEntryOutputWithContext(context.Context) PrefixListEntryOutput
+	ToPrefixListEntryTypeOutput() PrefixListEntryTypeOutput
+	ToPrefixListEntryTypeOutputWithContext(context.Context) PrefixListEntryTypeOutput
 }
 
-type PrefixListEntryArgs struct {
+type PrefixListEntryTypeArgs struct {
 	// The CIDR address block of the prefix list.
 	Cidr pulumi.StringPtrInput `pulumi:"cidr"`
 	// The description of the cidr entry. It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
 	Description pulumi.StringPtrInput `pulumi:"description"`
 }
 
-func (PrefixListEntryArgs) ElementType() reflect.Type {
-	return reflect.TypeOf((*PrefixListEntry)(nil)).Elem()
+func (PrefixListEntryTypeArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrefixListEntryType)(nil)).Elem()
 }
 
-func (i PrefixListEntryArgs) ToPrefixListEntryOutput() PrefixListEntryOutput {
-	return i.ToPrefixListEntryOutputWithContext(context.Background())
+func (i PrefixListEntryTypeArgs) ToPrefixListEntryTypeOutput() PrefixListEntryTypeOutput {
+	return i.ToPrefixListEntryTypeOutputWithContext(context.Background())
 }
 
-func (i PrefixListEntryArgs) ToPrefixListEntryOutputWithContext(ctx context.Context) PrefixListEntryOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PrefixListEntryOutput)
+func (i PrefixListEntryTypeArgs) ToPrefixListEntryTypeOutputWithContext(ctx context.Context) PrefixListEntryTypeOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrefixListEntryTypeOutput)
 }
 
-// PrefixListEntryArrayInput is an input type that accepts PrefixListEntryArray and PrefixListEntryArrayOutput values.
-// You can construct a concrete instance of `PrefixListEntryArrayInput` via:
+// PrefixListEntryTypeArrayInput is an input type that accepts PrefixListEntryTypeArray and PrefixListEntryTypeArrayOutput values.
+// You can construct a concrete instance of `PrefixListEntryTypeArrayInput` via:
 //
-//	PrefixListEntryArray{ PrefixListEntryArgs{...} }
-type PrefixListEntryArrayInput interface {
+//	PrefixListEntryTypeArray{ PrefixListEntryTypeArgs{...} }
+type PrefixListEntryTypeArrayInput interface {
 	pulumi.Input
 
-	ToPrefixListEntryArrayOutput() PrefixListEntryArrayOutput
-	ToPrefixListEntryArrayOutputWithContext(context.Context) PrefixListEntryArrayOutput
+	ToPrefixListEntryTypeArrayOutput() PrefixListEntryTypeArrayOutput
+	ToPrefixListEntryTypeArrayOutputWithContext(context.Context) PrefixListEntryTypeArrayOutput
 }
 
-type PrefixListEntryArray []PrefixListEntryInput
+type PrefixListEntryTypeArray []PrefixListEntryTypeInput
 
-func (PrefixListEntryArray) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PrefixListEntry)(nil)).Elem()
+func (PrefixListEntryTypeArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PrefixListEntryType)(nil)).Elem()
 }
 
-func (i PrefixListEntryArray) ToPrefixListEntryArrayOutput() PrefixListEntryArrayOutput {
-	return i.ToPrefixListEntryArrayOutputWithContext(context.Background())
+func (i PrefixListEntryTypeArray) ToPrefixListEntryTypeArrayOutput() PrefixListEntryTypeArrayOutput {
+	return i.ToPrefixListEntryTypeArrayOutputWithContext(context.Background())
 }
 
-func (i PrefixListEntryArray) ToPrefixListEntryArrayOutputWithContext(ctx context.Context) PrefixListEntryArrayOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(PrefixListEntryArrayOutput)
+func (i PrefixListEntryTypeArray) ToPrefixListEntryTypeArrayOutputWithContext(ctx context.Context) PrefixListEntryTypeArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrefixListEntryTypeArrayOutput)
 }
 
-type PrefixListEntryOutput struct{ *pulumi.OutputState }
+type PrefixListEntryTypeOutput struct{ *pulumi.OutputState }
 
-func (PrefixListEntryOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*PrefixListEntry)(nil)).Elem()
+func (PrefixListEntryTypeOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrefixListEntryType)(nil)).Elem()
 }
 
-func (o PrefixListEntryOutput) ToPrefixListEntryOutput() PrefixListEntryOutput {
+func (o PrefixListEntryTypeOutput) ToPrefixListEntryTypeOutput() PrefixListEntryTypeOutput {
 	return o
 }
 
-func (o PrefixListEntryOutput) ToPrefixListEntryOutputWithContext(ctx context.Context) PrefixListEntryOutput {
+func (o PrefixListEntryTypeOutput) ToPrefixListEntryTypeOutputWithContext(ctx context.Context) PrefixListEntryTypeOutput {
 	return o
 }
 
 // The CIDR address block of the prefix list.
-func (o PrefixListEntryOutput) Cidr() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrefixListEntry) *string { return v.Cidr }).(pulumi.StringPtrOutput)
+func (o PrefixListEntryTypeOutput) Cidr() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PrefixListEntryType) *string { return v.Cidr }).(pulumi.StringPtrOutput)
 }
 
 // The description of the cidr entry. It must be 2 to 256 characters in length and must start with a letter or Chinese, but cannot start with `http://` or `https://`.
-func (o PrefixListEntryOutput) Description() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v PrefixListEntry) *string { return v.Description }).(pulumi.StringPtrOutput)
+func (o PrefixListEntryTypeOutput) Description() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PrefixListEntryType) *string { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-type PrefixListEntryArrayOutput struct{ *pulumi.OutputState }
+type PrefixListEntryTypeArrayOutput struct{ *pulumi.OutputState }
 
-func (PrefixListEntryArrayOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((*[]PrefixListEntry)(nil)).Elem()
+func (PrefixListEntryTypeArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]PrefixListEntryType)(nil)).Elem()
 }
 
-func (o PrefixListEntryArrayOutput) ToPrefixListEntryArrayOutput() PrefixListEntryArrayOutput {
+func (o PrefixListEntryTypeArrayOutput) ToPrefixListEntryTypeArrayOutput() PrefixListEntryTypeArrayOutput {
 	return o
 }
 
-func (o PrefixListEntryArrayOutput) ToPrefixListEntryArrayOutputWithContext(ctx context.Context) PrefixListEntryArrayOutput {
+func (o PrefixListEntryTypeArrayOutput) ToPrefixListEntryTypeArrayOutputWithContext(ctx context.Context) PrefixListEntryTypeArrayOutput {
 	return o
 }
 
-func (o PrefixListEntryArrayOutput) Index(i pulumi.IntInput) PrefixListEntryOutput {
-	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PrefixListEntry {
-		return vs[0].([]PrefixListEntry)[vs[1].(int)]
-	}).(PrefixListEntryOutput)
+func (o PrefixListEntryTypeArrayOutput) Index(i pulumi.IntInput) PrefixListEntryTypeOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) PrefixListEntryType {
+		return vs[0].([]PrefixListEntryType)[vs[1].(int)]
+	}).(PrefixListEntryTypeOutput)
+}
+
+type PrefixListEntryTimeouts struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create *string `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete *string `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update *string `pulumi:"update"`
+}
+
+// PrefixListEntryTimeoutsInput is an input type that accepts PrefixListEntryTimeoutsArgs and PrefixListEntryTimeoutsOutput values.
+// You can construct a concrete instance of `PrefixListEntryTimeoutsInput` via:
+//
+//	PrefixListEntryTimeoutsArgs{...}
+type PrefixListEntryTimeoutsInput interface {
+	pulumi.Input
+
+	ToPrefixListEntryTimeoutsOutput() PrefixListEntryTimeoutsOutput
+	ToPrefixListEntryTimeoutsOutputWithContext(context.Context) PrefixListEntryTimeoutsOutput
+}
+
+type PrefixListEntryTimeoutsArgs struct {
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Create pulumi.StringPtrInput `pulumi:"create"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+	Delete pulumi.StringPtrInput `pulumi:"delete"`
+	// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+	Update pulumi.StringPtrInput `pulumi:"update"`
+}
+
+func (PrefixListEntryTimeoutsArgs) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrefixListEntryTimeouts)(nil)).Elem()
+}
+
+func (i PrefixListEntryTimeoutsArgs) ToPrefixListEntryTimeoutsOutput() PrefixListEntryTimeoutsOutput {
+	return i.ToPrefixListEntryTimeoutsOutputWithContext(context.Background())
+}
+
+func (i PrefixListEntryTimeoutsArgs) ToPrefixListEntryTimeoutsOutputWithContext(ctx context.Context) PrefixListEntryTimeoutsOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrefixListEntryTimeoutsOutput)
+}
+
+func (i PrefixListEntryTimeoutsArgs) ToPrefixListEntryTimeoutsPtrOutput() PrefixListEntryTimeoutsPtrOutput {
+	return i.ToPrefixListEntryTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i PrefixListEntryTimeoutsArgs) ToPrefixListEntryTimeoutsPtrOutputWithContext(ctx context.Context) PrefixListEntryTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrefixListEntryTimeoutsOutput).ToPrefixListEntryTimeoutsPtrOutputWithContext(ctx)
+}
+
+// PrefixListEntryTimeoutsPtrInput is an input type that accepts PrefixListEntryTimeoutsArgs, PrefixListEntryTimeoutsPtr and PrefixListEntryTimeoutsPtrOutput values.
+// You can construct a concrete instance of `PrefixListEntryTimeoutsPtrInput` via:
+//
+//	        PrefixListEntryTimeoutsArgs{...}
+//
+//	or:
+//
+//	        nil
+type PrefixListEntryTimeoutsPtrInput interface {
+	pulumi.Input
+
+	ToPrefixListEntryTimeoutsPtrOutput() PrefixListEntryTimeoutsPtrOutput
+	ToPrefixListEntryTimeoutsPtrOutputWithContext(context.Context) PrefixListEntryTimeoutsPtrOutput
+}
+
+type prefixListEntryTimeoutsPtrType PrefixListEntryTimeoutsArgs
+
+func PrefixListEntryTimeoutsPtr(v *PrefixListEntryTimeoutsArgs) PrefixListEntryTimeoutsPtrInput {
+	return (*prefixListEntryTimeoutsPtrType)(v)
+}
+
+func (*prefixListEntryTimeoutsPtrType) ElementType() reflect.Type {
+	return reflect.TypeOf((**PrefixListEntryTimeouts)(nil)).Elem()
+}
+
+func (i *prefixListEntryTimeoutsPtrType) ToPrefixListEntryTimeoutsPtrOutput() PrefixListEntryTimeoutsPtrOutput {
+	return i.ToPrefixListEntryTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (i *prefixListEntryTimeoutsPtrType) ToPrefixListEntryTimeoutsPtrOutputWithContext(ctx context.Context) PrefixListEntryTimeoutsPtrOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(PrefixListEntryTimeoutsPtrOutput)
+}
+
+type PrefixListEntryTimeoutsOutput struct{ *pulumi.OutputState }
+
+func (PrefixListEntryTimeoutsOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*PrefixListEntryTimeouts)(nil)).Elem()
+}
+
+func (o PrefixListEntryTimeoutsOutput) ToPrefixListEntryTimeoutsOutput() PrefixListEntryTimeoutsOutput {
+	return o
+}
+
+func (o PrefixListEntryTimeoutsOutput) ToPrefixListEntryTimeoutsOutputWithContext(ctx context.Context) PrefixListEntryTimeoutsOutput {
+	return o
+}
+
+func (o PrefixListEntryTimeoutsOutput) ToPrefixListEntryTimeoutsPtrOutput() PrefixListEntryTimeoutsPtrOutput {
+	return o.ToPrefixListEntryTimeoutsPtrOutputWithContext(context.Background())
+}
+
+func (o PrefixListEntryTimeoutsOutput) ToPrefixListEntryTimeoutsPtrOutputWithContext(ctx context.Context) PrefixListEntryTimeoutsPtrOutput {
+	return o.ApplyTWithContext(ctx, func(_ context.Context, v PrefixListEntryTimeouts) *PrefixListEntryTimeouts {
+		return &v
+	}).(PrefixListEntryTimeoutsPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PrefixListEntryTimeoutsOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PrefixListEntryTimeouts) *string { return v.Create }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PrefixListEntryTimeoutsOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PrefixListEntryTimeouts) *string { return v.Delete }).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PrefixListEntryTimeoutsOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v PrefixListEntryTimeouts) *string { return v.Update }).(pulumi.StringPtrOutput)
+}
+
+type PrefixListEntryTimeoutsPtrOutput struct{ *pulumi.OutputState }
+
+func (PrefixListEntryTimeoutsPtrOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((**PrefixListEntryTimeouts)(nil)).Elem()
+}
+
+func (o PrefixListEntryTimeoutsPtrOutput) ToPrefixListEntryTimeoutsPtrOutput() PrefixListEntryTimeoutsPtrOutput {
+	return o
+}
+
+func (o PrefixListEntryTimeoutsPtrOutput) ToPrefixListEntryTimeoutsPtrOutputWithContext(ctx context.Context) PrefixListEntryTimeoutsPtrOutput {
+	return o
+}
+
+func (o PrefixListEntryTimeoutsPtrOutput) Elem() PrefixListEntryTimeoutsOutput {
+	return o.ApplyT(func(v *PrefixListEntryTimeouts) PrefixListEntryTimeouts {
+		if v != nil {
+			return *v
+		}
+		var ret PrefixListEntryTimeouts
+		return ret
+	}).(PrefixListEntryTimeoutsOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PrefixListEntryTimeoutsPtrOutput) Create() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PrefixListEntryTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Create
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+func (o PrefixListEntryTimeoutsPtrOutput) Delete() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PrefixListEntryTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Delete
+	}).(pulumi.StringPtrOutput)
+}
+
+// A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+func (o PrefixListEntryTimeoutsPtrOutput) Update() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v *PrefixListEntryTimeouts) *string {
+		if v == nil {
+			return nil
+		}
+		return v.Update
+	}).(pulumi.StringPtrOutput)
 }
 
 type PrefixListPrefixListAssociation struct {
-	// The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+	// (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
 	OwnerId *string `pulumi:"ownerId"`
-	// The ID of the query Prefix List.
+	// (String) The instance ID of the prefix list.
 	PrefixListId *string `pulumi:"prefixListId"`
-	// Reason when the association fails.
+	// (String) Reason when the association fails.
 	Reason *string `pulumi:"reason"`
-	// The region ID of the prefix list to be queried.
+	// (String) The region ID of the prefix list to be queried.
 	RegionId *string `pulumi:"regionId"`
-	// The ID of the associated resource.
+	// (String) The ID of the associated resource.
 	ResourceId *string `pulumi:"resourceId"`
-	// The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+	// (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
 	ResourceType *string `pulumi:"resourceType"`
-	// The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+	// (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
 	ResourceUid *string `pulumi:"resourceUid"`
-	// Resource attribute fields that represent the status of the resource.
+	// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
 	Status *string `pulumi:"status"`
 }
 
@@ -1460,21 +1643,21 @@ type PrefixListPrefixListAssociationInput interface {
 }
 
 type PrefixListPrefixListAssociationArgs struct {
-	// The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+	// (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
 	OwnerId pulumi.StringPtrInput `pulumi:"ownerId"`
-	// The ID of the query Prefix List.
+	// (String) The instance ID of the prefix list.
 	PrefixListId pulumi.StringPtrInput `pulumi:"prefixListId"`
-	// Reason when the association fails.
+	// (String) Reason when the association fails.
 	Reason pulumi.StringPtrInput `pulumi:"reason"`
-	// The region ID of the prefix list to be queried.
+	// (String) The region ID of the prefix list to be queried.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
-	// The ID of the associated resource.
+	// (String) The ID of the associated resource.
 	ResourceId pulumi.StringPtrInput `pulumi:"resourceId"`
-	// The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+	// (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
 	ResourceType pulumi.StringPtrInput `pulumi:"resourceType"`
-	// The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+	// (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
 	ResourceUid pulumi.StringPtrInput `pulumi:"resourceUid"`
-	// Resource attribute fields that represent the status of the resource.
+	// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -1529,42 +1712,42 @@ func (o PrefixListPrefixListAssociationOutput) ToPrefixListPrefixListAssociation
 	return o
 }
 
-// The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+// (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
 func (o PrefixListPrefixListAssociationOutput) OwnerId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.OwnerId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the query Prefix List.
+// (String) The instance ID of the prefix list.
 func (o PrefixListPrefixListAssociationOutput) PrefixListId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.PrefixListId }).(pulumi.StringPtrOutput)
 }
 
-// Reason when the association fails.
+// (String) Reason when the association fails.
 func (o PrefixListPrefixListAssociationOutput) Reason() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.Reason }).(pulumi.StringPtrOutput)
 }
 
-// The region ID of the prefix list to be queried.
+// (String) The region ID of the prefix list to be queried.
 func (o PrefixListPrefixListAssociationOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the associated resource.
+// (String) The ID of the associated resource.
 func (o PrefixListPrefixListAssociationOutput) ResourceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.ResourceId }).(pulumi.StringPtrOutput)
 }
 
-// The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+// (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
 func (o PrefixListPrefixListAssociationOutput) ResourceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.ResourceType }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+// (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
 func (o PrefixListPrefixListAssociationOutput) ResourceUid() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.ResourceUid }).(pulumi.StringPtrOutput)
 }
 
-// Resource attribute fields that represent the status of the resource.
+// (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
 func (o PrefixListPrefixListAssociationOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v PrefixListPrefixListAssociation) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
@@ -1590,9 +1773,9 @@ func (o PrefixListPrefixListAssociationArrayOutput) Index(i pulumi.IntInput) Pre
 }
 
 type RouteTargetGroupRouteTargetMemberList struct {
-	// Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+	// (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
 	EnableStatus *string `pulumi:"enableStatus"`
-	// The health check status of the current route target configuration.
+	// (String) The health check status of the current route target configuration.
 	HealthCheckStatus *string `pulumi:"healthCheckStatus"`
 	// The instance ID of the route target member.
 	MemberId string `pulumi:"memberId"`
@@ -1602,8 +1785,9 @@ type RouteTargetGroupRouteTargetMemberList struct {
 	// Sets the weight attribute for the current route target configuration.
 	//
 	// In active-standby mode, the weight can only be set to 0 or 100:
-	// - Only one route target configuration can be set to 100, serving as the active instance.
-	// - Only one route target configuration can be set to 0, serving as the standby instance.
+	//
+	// * Only one route target configuration can be set to 100, serving as the active instance.
+	// * Only one route target configuration can be set to 0, serving as the standby instance.
 	Weight int `pulumi:"weight"`
 }
 
@@ -1619,9 +1803,9 @@ type RouteTargetGroupRouteTargetMemberListInput interface {
 }
 
 type RouteTargetGroupRouteTargetMemberListArgs struct {
-	// Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+	// (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
 	EnableStatus pulumi.StringPtrInput `pulumi:"enableStatus"`
-	// The health check status of the current route target configuration.
+	// (String) The health check status of the current route target configuration.
 	HealthCheckStatus pulumi.StringPtrInput `pulumi:"healthCheckStatus"`
 	// The instance ID of the route target member.
 	MemberId pulumi.StringInput `pulumi:"memberId"`
@@ -1631,8 +1815,9 @@ type RouteTargetGroupRouteTargetMemberListArgs struct {
 	// Sets the weight attribute for the current route target configuration.
 	//
 	// In active-standby mode, the weight can only be set to 0 or 100:
-	// - Only one route target configuration can be set to 100, serving as the active instance.
-	// - Only one route target configuration can be set to 0, serving as the standby instance.
+	//
+	// * Only one route target configuration can be set to 100, serving as the active instance.
+	// * Only one route target configuration can be set to 0, serving as the standby instance.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -1687,12 +1872,12 @@ func (o RouteTargetGroupRouteTargetMemberListOutput) ToRouteTargetGroupRouteTarg
 	return o
 }
 
-// Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+// (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
 func (o RouteTargetGroupRouteTargetMemberListOutput) EnableStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteTargetGroupRouteTargetMemberList) *string { return v.EnableStatus }).(pulumi.StringPtrOutput)
 }
 
-// The health check status of the current route target configuration.
+// (String) The health check status of the current route target configuration.
 func (o RouteTargetGroupRouteTargetMemberListOutput) HealthCheckStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v RouteTargetGroupRouteTargetMemberList) *string { return v.HealthCheckStatus }).(pulumi.StringPtrOutput)
 }
@@ -1711,8 +1896,9 @@ func (o RouteTargetGroupRouteTargetMemberListOutput) MemberType() pulumi.StringO
 // Sets the weight attribute for the current route target configuration.
 //
 // In active-standby mode, the weight can only be set to 0 or 100:
-// - Only one route target configuration can be set to 100, serving as the active instance.
-// - Only one route target configuration can be set to 0, serving as the standby instance.
+//
+// * Only one route target configuration can be set to 100, serving as the active instance.
+// * Only one route target configuration can be set to 0, serving as the standby instance.
 func (o RouteTargetGroupRouteTargetMemberListOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v RouteTargetGroupRouteTargetMemberList) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -1738,13 +1924,33 @@ func (o RouteTargetGroupRouteTargetMemberListArrayOutput) Index(i pulumi.IntInpu
 }
 
 type TrafficMirrorFilterEgressRuleType struct {
-	Action                        string  `pulumi:"action"`
-	DestinationCidrBlock          *string `pulumi:"destinationCidrBlock"`
-	DestinationPortRange          *string `pulumi:"destinationPortRange"`
-	Priority                      *int    `pulumi:"priority"`
-	Protocol                      string  `pulumi:"protocol"`
-	SourceCidrBlock               *string `pulumi:"sourceCidrBlock"`
-	SourcePortRange               *string `pulumi:"sourcePortRange"`
+	// The collection policy of the outbound rule. Valid values:
+	Action string `pulumi:"action"`
+	// The destination CIDR block of the network traffic for the outbound rule.
+	DestinationCidrBlock *string `pulumi:"destinationCidrBlock"`
+	// The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	//
+	// > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+	DestinationPortRange *string `pulumi:"destinationPortRange"`
+	// The IP version of the instance. Valid values:
+	// - `IPv4`: IPv4 version.
+	// - `IPv6`: IPv6 version.
+	IpVersion *string `pulumi:"ipVersion"`
+	// The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+	Priority *int `pulumi:"priority"`
+	// The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+	// - `ALL`: All protocols.
+	// - `ICMP`: Internet Control Message Protocol.
+	// - `TCP`: Transmission Control Protocol.
+	// - `UDP`: User Datagram Protocol.
+	//
+	// > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+	Protocol string `pulumi:"protocol"`
+	// The source CIDR block of the network traffic for the outbound rule.
+	SourceCidrBlock *string `pulumi:"sourceCidrBlock"`
+	// The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	SourcePortRange *string `pulumi:"sourcePortRange"`
+	// The status of the outbound rule.
 	TrafficMirrorFilterRuleStatus *string `pulumi:"trafficMirrorFilterRuleStatus"`
 }
 
@@ -1760,13 +1966,33 @@ type TrafficMirrorFilterEgressRuleTypeInput interface {
 }
 
 type TrafficMirrorFilterEgressRuleTypeArgs struct {
-	Action                        pulumi.StringInput    `pulumi:"action"`
-	DestinationCidrBlock          pulumi.StringPtrInput `pulumi:"destinationCidrBlock"`
-	DestinationPortRange          pulumi.StringPtrInput `pulumi:"destinationPortRange"`
-	Priority                      pulumi.IntPtrInput    `pulumi:"priority"`
-	Protocol                      pulumi.StringInput    `pulumi:"protocol"`
-	SourceCidrBlock               pulumi.StringPtrInput `pulumi:"sourceCidrBlock"`
-	SourcePortRange               pulumi.StringPtrInput `pulumi:"sourcePortRange"`
+	// The collection policy of the outbound rule. Valid values:
+	Action pulumi.StringInput `pulumi:"action"`
+	// The destination CIDR block of the network traffic for the outbound rule.
+	DestinationCidrBlock pulumi.StringPtrInput `pulumi:"destinationCidrBlock"`
+	// The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	//
+	// > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+	DestinationPortRange pulumi.StringPtrInput `pulumi:"destinationPortRange"`
+	// The IP version of the instance. Valid values:
+	// - `IPv4`: IPv4 version.
+	// - `IPv6`: IPv6 version.
+	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
+	// The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+	// - `ALL`: All protocols.
+	// - `ICMP`: Internet Control Message Protocol.
+	// - `TCP`: Transmission Control Protocol.
+	// - `UDP`: User Datagram Protocol.
+	//
+	// > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// The source CIDR block of the network traffic for the outbound rule.
+	SourceCidrBlock pulumi.StringPtrInput `pulumi:"sourceCidrBlock"`
+	// The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	SourcePortRange pulumi.StringPtrInput `pulumi:"sourcePortRange"`
+	// The status of the outbound rule.
 	TrafficMirrorFilterRuleStatus pulumi.StringPtrInput `pulumi:"trafficMirrorFilterRuleStatus"`
 }
 
@@ -1821,34 +2047,57 @@ func (o TrafficMirrorFilterEgressRuleTypeOutput) ToTrafficMirrorFilterEgressRule
 	return o
 }
 
+// The collection policy of the outbound rule. Valid values:
 func (o TrafficMirrorFilterEgressRuleTypeOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) string { return v.Action }).(pulumi.StringOutput)
 }
 
+// The destination CIDR block of the network traffic for the outbound rule.
 func (o TrafficMirrorFilterEgressRuleTypeOutput) DestinationCidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) *string { return v.DestinationCidrBlock }).(pulumi.StringPtrOutput)
 }
 
+// The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+//
+// > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
 func (o TrafficMirrorFilterEgressRuleTypeOutput) DestinationPortRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) *string { return v.DestinationPortRange }).(pulumi.StringPtrOutput)
 }
 
+// The IP version of the instance. Valid values:
+// - `IPv4`: IPv4 version.
+// - `IPv6`: IPv6 version.
+func (o TrafficMirrorFilterEgressRuleTypeOutput) IpVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
+}
+
+// The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
 func (o TrafficMirrorFilterEgressRuleTypeOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
+// The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+// - `ALL`: All protocols.
+// - `ICMP`: Internet Control Message Protocol.
+// - `TCP`: Transmission Control Protocol.
+// - `UDP`: User Datagram Protocol.
+//
+// > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
 func (o TrafficMirrorFilterEgressRuleTypeOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
+// The source CIDR block of the network traffic for the outbound rule.
 func (o TrafficMirrorFilterEgressRuleTypeOutput) SourceCidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) *string { return v.SourceCidrBlock }).(pulumi.StringPtrOutput)
 }
 
+// The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
 func (o TrafficMirrorFilterEgressRuleTypeOutput) SourcePortRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) *string { return v.SourcePortRange }).(pulumi.StringPtrOutput)
 }
 
+// The status of the outbound rule.
 func (o TrafficMirrorFilterEgressRuleTypeOutput) TrafficMirrorFilterRuleStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterEgressRuleType) *string { return v.TrafficMirrorFilterRuleStatus }).(pulumi.StringPtrOutput)
 }
@@ -1874,13 +2123,33 @@ func (o TrafficMirrorFilterEgressRuleTypeArrayOutput) Index(i pulumi.IntInput) T
 }
 
 type TrafficMirrorFilterIngressRuleType struct {
-	Action                        string  `pulumi:"action"`
-	DestinationCidrBlock          *string `pulumi:"destinationCidrBlock"`
-	DestinationPortRange          *string `pulumi:"destinationPortRange"`
-	Priority                      *int    `pulumi:"priority"`
-	Protocol                      string  `pulumi:"protocol"`
-	SourceCidrBlock               *string `pulumi:"sourceCidrBlock"`
-	SourcePortRange               *string `pulumi:"sourcePortRange"`
+	// The collection policy of the inbound rule. Valid values:
+	Action string `pulumi:"action"`
+	// The destination CIDR block of the network traffic for the inbound rule.
+	DestinationCidrBlock *string `pulumi:"destinationCidrBlock"`
+	// The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	//
+	// > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+	DestinationPortRange *string `pulumi:"destinationPortRange"`
+	// The IP version of the instance. Valid values:
+	// - `IPv4`: IPv4 version.
+	// - `IPv6`: IPv6 version.
+	IpVersion *string `pulumi:"ipVersion"`
+	// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+	Priority *int `pulumi:"priority"`
+	// The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+	// - `ALL`: All protocols.
+	// - `ICMP`: Internet Control Message Protocol.
+	// - `TCP`: Transmission Control Protocol.
+	// - `UDP`: User Datagram Protocol.
+	//
+	// > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+	Protocol string `pulumi:"protocol"`
+	// The source CIDR block of the network traffic for the inbound rule.
+	SourceCidrBlock *string `pulumi:"sourceCidrBlock"`
+	// The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	SourcePortRange *string `pulumi:"sourcePortRange"`
+	// The status of the inbound rule.
 	TrafficMirrorFilterRuleStatus *string `pulumi:"trafficMirrorFilterRuleStatus"`
 }
 
@@ -1896,13 +2165,33 @@ type TrafficMirrorFilterIngressRuleTypeInput interface {
 }
 
 type TrafficMirrorFilterIngressRuleTypeArgs struct {
-	Action                        pulumi.StringInput    `pulumi:"action"`
-	DestinationCidrBlock          pulumi.StringPtrInput `pulumi:"destinationCidrBlock"`
-	DestinationPortRange          pulumi.StringPtrInput `pulumi:"destinationPortRange"`
-	Priority                      pulumi.IntPtrInput    `pulumi:"priority"`
-	Protocol                      pulumi.StringInput    `pulumi:"protocol"`
-	SourceCidrBlock               pulumi.StringPtrInput `pulumi:"sourceCidrBlock"`
-	SourcePortRange               pulumi.StringPtrInput `pulumi:"sourcePortRange"`
+	// The collection policy of the inbound rule. Valid values:
+	Action pulumi.StringInput `pulumi:"action"`
+	// The destination CIDR block of the network traffic for the inbound rule.
+	DestinationCidrBlock pulumi.StringPtrInput `pulumi:"destinationCidrBlock"`
+	// The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	//
+	// > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
+	DestinationPortRange pulumi.StringPtrInput `pulumi:"destinationPortRange"`
+	// The IP version of the instance. Valid values:
+	// - `IPv4`: IPv4 version.
+	// - `IPv6`: IPv6 version.
+	IpVersion pulumi.StringPtrInput `pulumi:"ipVersion"`
+	// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+	Priority pulumi.IntPtrInput `pulumi:"priority"`
+	// The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+	// - `ALL`: All protocols.
+	// - `ICMP`: Internet Control Message Protocol.
+	// - `TCP`: Transmission Control Protocol.
+	// - `UDP`: User Datagram Protocol.
+	//
+	// > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+	Protocol pulumi.StringInput `pulumi:"protocol"`
+	// The source CIDR block of the network traffic for the inbound rule.
+	SourceCidrBlock pulumi.StringPtrInput `pulumi:"sourceCidrBlock"`
+	// The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+	SourcePortRange pulumi.StringPtrInput `pulumi:"sourcePortRange"`
+	// The status of the inbound rule.
 	TrafficMirrorFilterRuleStatus pulumi.StringPtrInput `pulumi:"trafficMirrorFilterRuleStatus"`
 }
 
@@ -1957,34 +2246,57 @@ func (o TrafficMirrorFilterIngressRuleTypeOutput) ToTrafficMirrorFilterIngressRu
 	return o
 }
 
+// The collection policy of the inbound rule. Valid values:
 func (o TrafficMirrorFilterIngressRuleTypeOutput) Action() pulumi.StringOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) string { return v.Action }).(pulumi.StringOutput)
 }
 
+// The destination CIDR block of the network traffic for the inbound rule.
 func (o TrafficMirrorFilterIngressRuleTypeOutput) DestinationCidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) *string { return v.DestinationCidrBlock }).(pulumi.StringPtrOutput)
 }
 
+// The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+//
+// > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `sourcePortRange`, `destinationPortRange`, which indicates that all ports are allowed.
 func (o TrafficMirrorFilterIngressRuleTypeOutput) DestinationPortRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) *string { return v.DestinationPortRange }).(pulumi.StringPtrOutput)
 }
 
+// The IP version of the instance. Valid values:
+// - `IPv4`: IPv4 version.
+// - `IPv6`: IPv6 version.
+func (o TrafficMirrorFilterIngressRuleTypeOutput) IpVersion() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) *string { return v.IpVersion }).(pulumi.StringPtrOutput)
+}
+
+// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
 func (o TrafficMirrorFilterIngressRuleTypeOutput) Priority() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) *int { return v.Priority }).(pulumi.IntPtrOutput)
 }
 
+// The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+// - `ALL`: All protocols.
+// - `ICMP`: Internet Control Message Protocol.
+// - `TCP`: Transmission Control Protocol.
+// - `UDP`: User Datagram Protocol.
+//
+// > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
 func (o TrafficMirrorFilterIngressRuleTypeOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
+// The source CIDR block of the network traffic for the inbound rule.
 func (o TrafficMirrorFilterIngressRuleTypeOutput) SourceCidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) *string { return v.SourceCidrBlock }).(pulumi.StringPtrOutput)
 }
 
+// The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
 func (o TrafficMirrorFilterIngressRuleTypeOutput) SourcePortRange() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) *string { return v.SourcePortRange }).(pulumi.StringPtrOutput)
 }
 
+// The status of the inbound rule.
 func (o TrafficMirrorFilterIngressRuleTypeOutput) TrafficMirrorFilterRuleStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v TrafficMirrorFilterIngressRuleType) *string { return v.TrafficMirrorFilterRuleStatus }).(pulumi.StringPtrOutput)
 }
@@ -2010,12 +2322,12 @@ func (o TrafficMirrorFilterIngressRuleTypeArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type VPCRouteEntryNextHop struct {
-	// Whether the route is available.
+	// (Int) Whether the route is available.
 	Enabled *int `pulumi:"enabled"`
-	// The region of the next instance.
+	// (String) The region of the next instance.
 	NextHopRegionId *string `pulumi:"nextHopRegionId"`
 	// Next hop information.
-	NextHopRelatedInfo *VPCRouteEntryNextHopNextHopRelatedInfo `pulumi:"nextHopRelatedInfo"`
+	NextHopRelatedInfos []VPCRouteEntryNextHopNextHopRelatedInfo `pulumi:"nextHopRelatedInfos"`
 	// ID of next hop
 	NexthopId *string `pulumi:"nexthopId"`
 	// type of next hop
@@ -2036,12 +2348,12 @@ type VPCRouteEntryNextHopInput interface {
 }
 
 type VPCRouteEntryNextHopArgs struct {
-	// Whether the route is available.
+	// (Int) Whether the route is available.
 	Enabled pulumi.IntPtrInput `pulumi:"enabled"`
-	// The region of the next instance.
+	// (String) The region of the next instance.
 	NextHopRegionId pulumi.StringPtrInput `pulumi:"nextHopRegionId"`
 	// Next hop information.
-	NextHopRelatedInfo VPCRouteEntryNextHopNextHopRelatedInfoPtrInput `pulumi:"nextHopRelatedInfo"`
+	NextHopRelatedInfos VPCRouteEntryNextHopNextHopRelatedInfoArrayInput `pulumi:"nextHopRelatedInfos"`
 	// ID of next hop
 	NexthopId pulumi.StringPtrInput `pulumi:"nexthopId"`
 	// type of next hop
@@ -2101,19 +2413,19 @@ func (o VPCRouteEntryNextHopOutput) ToVPCRouteEntryNextHopOutputWithContext(ctx 
 	return o
 }
 
-// Whether the route is available.
+// (Int) Whether the route is available.
 func (o VPCRouteEntryNextHopOutput) Enabled() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v VPCRouteEntryNextHop) *int { return v.Enabled }).(pulumi.IntPtrOutput)
 }
 
-// The region of the next instance.
+// (String) The region of the next instance.
 func (o VPCRouteEntryNextHopOutput) NextHopRegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VPCRouteEntryNextHop) *string { return v.NextHopRegionId }).(pulumi.StringPtrOutput)
 }
 
 // Next hop information.
-func (o VPCRouteEntryNextHopOutput) NextHopRelatedInfo() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
-	return o.ApplyT(func(v VPCRouteEntryNextHop) *VPCRouteEntryNextHopNextHopRelatedInfo { return v.NextHopRelatedInfo }).(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput)
+func (o VPCRouteEntryNextHopOutput) NextHopRelatedInfos() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
+	return o.ApplyT(func(v VPCRouteEntryNextHop) []VPCRouteEntryNextHopNextHopRelatedInfo { return v.NextHopRelatedInfos }).(VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput)
 }
 
 // ID of next hop
@@ -2152,11 +2464,11 @@ func (o VPCRouteEntryNextHopArrayOutput) Index(i pulumi.IntInput) VPCRouteEntryN
 }
 
 type VPCRouteEntryNextHopNextHopRelatedInfo struct {
-	// InstanceId
+	// (String) InstanceId
 	InstanceId *string `pulumi:"instanceId"`
-	// InstanceType
+	// (String) InstanceType
 	InstanceType *string `pulumi:"instanceType"`
-	// The region of the instance associated with the next hop.
+	// (String) The region of the instance associated with the next hop.
 	RegionId *string `pulumi:"regionId"`
 }
 
@@ -2172,11 +2484,11 @@ type VPCRouteEntryNextHopNextHopRelatedInfoInput interface {
 }
 
 type VPCRouteEntryNextHopNextHopRelatedInfoArgs struct {
-	// InstanceId
+	// (String) InstanceId
 	InstanceId pulumi.StringPtrInput `pulumi:"instanceId"`
-	// InstanceType
+	// (String) InstanceType
 	InstanceType pulumi.StringPtrInput `pulumi:"instanceType"`
-	// The region of the instance associated with the next hop.
+	// (String) The region of the instance associated with the next hop.
 	RegionId pulumi.StringPtrInput `pulumi:"regionId"`
 }
 
@@ -2192,45 +2504,29 @@ func (i VPCRouteEntryNextHopNextHopRelatedInfoArgs) ToVPCRouteEntryNextHopNextHo
 	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoOutput)
 }
 
-func (i VPCRouteEntryNextHopNextHopRelatedInfoArgs) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
-	return i.ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Background())
-}
-
-func (i VPCRouteEntryNextHopNextHopRelatedInfoArgs) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoOutput).ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx)
-}
-
-// VPCRouteEntryNextHopNextHopRelatedInfoPtrInput is an input type that accepts VPCRouteEntryNextHopNextHopRelatedInfoArgs, VPCRouteEntryNextHopNextHopRelatedInfoPtr and VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput values.
-// You can construct a concrete instance of `VPCRouteEntryNextHopNextHopRelatedInfoPtrInput` via:
+// VPCRouteEntryNextHopNextHopRelatedInfoArrayInput is an input type that accepts VPCRouteEntryNextHopNextHopRelatedInfoArray and VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput values.
+// You can construct a concrete instance of `VPCRouteEntryNextHopNextHopRelatedInfoArrayInput` via:
 //
-//	        VPCRouteEntryNextHopNextHopRelatedInfoArgs{...}
-//
-//	or:
-//
-//	        nil
-type VPCRouteEntryNextHopNextHopRelatedInfoPtrInput interface {
+//	VPCRouteEntryNextHopNextHopRelatedInfoArray{ VPCRouteEntryNextHopNextHopRelatedInfoArgs{...} }
+type VPCRouteEntryNextHopNextHopRelatedInfoArrayInput interface {
 	pulumi.Input
 
-	ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput
-	ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput
+	ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutput() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput
+	ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(context.Context) VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput
 }
 
-type vpcrouteEntryNextHopNextHopRelatedInfoPtrType VPCRouteEntryNextHopNextHopRelatedInfoArgs
+type VPCRouteEntryNextHopNextHopRelatedInfoArray []VPCRouteEntryNextHopNextHopRelatedInfoInput
 
-func VPCRouteEntryNextHopNextHopRelatedInfoPtr(v *VPCRouteEntryNextHopNextHopRelatedInfoArgs) VPCRouteEntryNextHopNextHopRelatedInfoPtrInput {
-	return (*vpcrouteEntryNextHopNextHopRelatedInfoPtrType)(v)
+func (VPCRouteEntryNextHopNextHopRelatedInfoArray) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
 }
 
-func (*vpcrouteEntryNextHopNextHopRelatedInfoPtrType) ElementType() reflect.Type {
-	return reflect.TypeOf((**VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
+func (i VPCRouteEntryNextHopNextHopRelatedInfoArray) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutput() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
+	return i.ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(context.Background())
 }
 
-func (i *vpcrouteEntryNextHopNextHopRelatedInfoPtrType) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
-	return i.ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Background())
-}
-
-func (i *vpcrouteEntryNextHopNextHopRelatedInfoPtrType) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
-	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput)
+func (i VPCRouteEntryNextHopNextHopRelatedInfoArray) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
+	return pulumi.ToOutputWithContext(ctx, i).(VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput)
 }
 
 type VPCRouteEntryNextHopNextHopRelatedInfoOutput struct{ *pulumi.OutputState }
@@ -2247,91 +2543,47 @@ func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) ToVPCRouteEntryNextHopNext
 	return o
 }
 
-func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
-	return o.ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(context.Background())
-}
-
-func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
-	return o.ApplyTWithContext(ctx, func(_ context.Context, v VPCRouteEntryNextHopNextHopRelatedInfo) *VPCRouteEntryNextHopNextHopRelatedInfo {
-		return &v
-	}).(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput)
-}
-
-// InstanceId
+// (String) InstanceId
 func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) InstanceId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VPCRouteEntryNextHopNextHopRelatedInfo) *string { return v.InstanceId }).(pulumi.StringPtrOutput)
 }
 
-// InstanceType
+// (String) InstanceType
 func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) InstanceType() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VPCRouteEntryNextHopNextHopRelatedInfo) *string { return v.InstanceType }).(pulumi.StringPtrOutput)
 }
 
-// The region of the instance associated with the next hop.
+// (String) The region of the instance associated with the next hop.
 func (o VPCRouteEntryNextHopNextHopRelatedInfoOutput) RegionId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VPCRouteEntryNextHopNextHopRelatedInfo) *string { return v.RegionId }).(pulumi.StringPtrOutput)
 }
 
-type VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput struct{ *pulumi.OutputState }
+type VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput struct{ *pulumi.OutputState }
 
-func (VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) ElementType() reflect.Type {
-	return reflect.TypeOf((**VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
+func (VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) ElementType() reflect.Type {
+	return reflect.TypeOf((*[]VPCRouteEntryNextHopNextHopRelatedInfo)(nil)).Elem()
 }
 
-func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutput() VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+func (o VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutput() VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
 	return o
 }
 
-func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoPtrOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput {
+func (o VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) ToVPCRouteEntryNextHopNextHopRelatedInfoArrayOutputWithContext(ctx context.Context) VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput {
 	return o
 }
 
-func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) Elem() VPCRouteEntryNextHopNextHopRelatedInfoOutput {
-	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) VPCRouteEntryNextHopNextHopRelatedInfo {
-		if v != nil {
-			return *v
-		}
-		var ret VPCRouteEntryNextHopNextHopRelatedInfo
-		return ret
+func (o VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput) Index(i pulumi.IntInput) VPCRouteEntryNextHopNextHopRelatedInfoOutput {
+	return pulumi.All(o, i).ApplyT(func(vs []interface{}) VPCRouteEntryNextHopNextHopRelatedInfo {
+		return vs[0].([]VPCRouteEntryNextHopNextHopRelatedInfo)[vs[1].(int)]
 	}).(VPCRouteEntryNextHopNextHopRelatedInfoOutput)
 }
 
-// InstanceId
-func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) InstanceId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) *string {
-		if v == nil {
-			return nil
-		}
-		return v.InstanceId
-	}).(pulumi.StringPtrOutput)
-}
-
-// InstanceType
-func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) InstanceType() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) *string {
-		if v == nil {
-			return nil
-		}
-		return v.InstanceType
-	}).(pulumi.StringPtrOutput)
-}
-
-// The region of the instance associated with the next hop.
-func (o VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput) RegionId() pulumi.StringPtrOutput {
-	return o.ApplyT(func(v *VPCRouteEntryNextHopNextHopRelatedInfo) *string {
-		if v == nil {
-			return nil
-		}
-		return v.RegionId
-	}).(pulumi.StringPtrOutput)
-}
-
 type VPCRouteEntryRoutePublishTarget struct {
-	// Route Publish Status
+	// (String) Route Publish Status
 	PublishStatus *string `pulumi:"publishStatus"`
 	// Route publish target instance id.
 	TargetInstanceId *string `pulumi:"targetInstanceId"`
-	// Route publish target type
+	// Route publish target type. Valid values: `ECR`.
 	TargetType string `pulumi:"targetType"`
 }
 
@@ -2347,11 +2599,11 @@ type VPCRouteEntryRoutePublishTargetInput interface {
 }
 
 type VPCRouteEntryRoutePublishTargetArgs struct {
-	// Route Publish Status
+	// (String) Route Publish Status
 	PublishStatus pulumi.StringPtrInput `pulumi:"publishStatus"`
 	// Route publish target instance id.
 	TargetInstanceId pulumi.StringPtrInput `pulumi:"targetInstanceId"`
-	// Route publish target type
+	// Route publish target type. Valid values: `ECR`.
 	TargetType pulumi.StringInput `pulumi:"targetType"`
 }
 
@@ -2406,7 +2658,7 @@ func (o VPCRouteEntryRoutePublishTargetOutput) ToVPCRouteEntryRoutePublishTarget
 	return o
 }
 
-// Route Publish Status
+// (String) Route Publish Status
 func (o VPCRouteEntryRoutePublishTargetOutput) PublishStatus() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v VPCRouteEntryRoutePublishTarget) *string { return v.PublishStatus }).(pulumi.StringPtrOutput)
 }
@@ -2416,7 +2668,7 @@ func (o VPCRouteEntryRoutePublishTargetOutput) TargetInstanceId() pulumi.StringP
 	return o.ApplyT(func(v VPCRouteEntryRoutePublishTarget) *string { return v.TargetInstanceId }).(pulumi.StringPtrOutput)
 }
 
-// Route publish target type
+// Route publish target type. Valid values: `ECR`.
 func (o VPCRouteEntryRoutePublishTargetOutput) TargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v VPCRouteEntryRoutePublishTarget) string { return v.TargetType }).(pulumi.StringOutput)
 }
@@ -2442,31 +2694,31 @@ func (o VPCRouteEntryRoutePublishTargetArrayOutput) Index(i pulumi.IntInput) VPC
 }
 
 type GetBgpGroupsGroup struct {
-	// The key used by the BGP group.
+	// (String) The key used by the BGP group.
 	AuthKey string `pulumi:"authKey"`
-	// The name of the BGP group.
+	// (String) The name of the BGP group.
 	BgpGroupName string `pulumi:"bgpGroupName"`
-	// Description of the BGP group.
+	// (String) Description of the BGP group.
 	Description string `pulumi:"description"`
-	// The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+	// (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
 	Hold string `pulumi:"hold"`
-	// The ID of the Bgp Group.
+	// (String) The ID of the Bgp Group.
 	Id string `pulumi:"id"`
-	// IP version.
+	// (String) IP version.
 	IpVersion string `pulumi:"ipVersion"`
-	// Whether the AS number is false.
+	// (Bool) Whether the AS number is false.
 	IsFakeAsn bool `pulumi:"isFakeAsn"`
-	// The keepalive time.
+	// (String) The keepalive time.
 	Keepalive string `pulumi:"keepalive"`
-	// The local AS number.
+	// (Int) The local AS number.
 	LocalAsn int `pulumi:"localAsn"`
-	// The autonomous system (AS) number of the BGP peer.
+	// (Int) The autonomous system (AS) number of the BGP peer.
 	PeerAsn int `pulumi:"peerAsn"`
-	// Routing limits.
+	// (String) Routing limits.
 	RouteLimit string `pulumi:"routeLimit"`
-	// The ID of the VBR.
+	// The ID of the virtual border router (VBR) that is associated with the BGP group.
 	RouterId string `pulumi:"routerId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
 	Status string `pulumi:"status"`
 }
 
@@ -2482,31 +2734,31 @@ type GetBgpGroupsGroupInput interface {
 }
 
 type GetBgpGroupsGroupArgs struct {
-	// The key used by the BGP group.
+	// (String) The key used by the BGP group.
 	AuthKey pulumi.StringInput `pulumi:"authKey"`
-	// The name of the BGP group.
+	// (String) The name of the BGP group.
 	BgpGroupName pulumi.StringInput `pulumi:"bgpGroupName"`
-	// Description of the BGP group.
+	// (String) Description of the BGP group.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+	// (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
 	Hold pulumi.StringInput `pulumi:"hold"`
-	// The ID of the Bgp Group.
+	// (String) The ID of the Bgp Group.
 	Id pulumi.StringInput `pulumi:"id"`
-	// IP version.
+	// (String) IP version.
 	IpVersion pulumi.StringInput `pulumi:"ipVersion"`
-	// Whether the AS number is false.
+	// (Bool) Whether the AS number is false.
 	IsFakeAsn pulumi.BoolInput `pulumi:"isFakeAsn"`
-	// The keepalive time.
+	// (String) The keepalive time.
 	Keepalive pulumi.StringInput `pulumi:"keepalive"`
-	// The local AS number.
+	// (Int) The local AS number.
 	LocalAsn pulumi.IntInput `pulumi:"localAsn"`
-	// The autonomous system (AS) number of the BGP peer.
+	// (Int) The autonomous system (AS) number of the BGP peer.
 	PeerAsn pulumi.IntInput `pulumi:"peerAsn"`
-	// Routing limits.
+	// (String) Routing limits.
 	RouteLimit pulumi.StringInput `pulumi:"routeLimit"`
-	// The ID of the VBR.
+	// The ID of the virtual border router (VBR) that is associated with the BGP group.
 	RouterId pulumi.StringInput `pulumi:"routerId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2561,67 +2813,67 @@ func (o GetBgpGroupsGroupOutput) ToGetBgpGroupsGroupOutputWithContext(ctx contex
 	return o
 }
 
-// The key used by the BGP group.
+// (String) The key used by the BGP group.
 func (o GetBgpGroupsGroupOutput) AuthKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.AuthKey }).(pulumi.StringOutput)
 }
 
-// The name of the BGP group.
+// (String) The name of the BGP group.
 func (o GetBgpGroupsGroupOutput) BgpGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.BgpGroupName }).(pulumi.StringOutput)
 }
 
-// Description of the BGP group.
+// (String) Description of the BGP group.
 func (o GetBgpGroupsGroupOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+// (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
 func (o GetBgpGroupsGroupOutput) Hold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.Hold }).(pulumi.StringOutput)
 }
 
-// The ID of the Bgp Group.
+// (String) The ID of the Bgp Group.
 func (o GetBgpGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// IP version.
+// (String) IP version.
 func (o GetBgpGroupsGroupOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.IpVersion }).(pulumi.StringOutput)
 }
 
-// Whether the AS number is false.
+// (Bool) Whether the AS number is false.
 func (o GetBgpGroupsGroupOutput) IsFakeAsn() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) bool { return v.IsFakeAsn }).(pulumi.BoolOutput)
 }
 
-// The keepalive time.
+// (String) The keepalive time.
 func (o GetBgpGroupsGroupOutput) Keepalive() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.Keepalive }).(pulumi.StringOutput)
 }
 
-// The local AS number.
+// (Int) The local AS number.
 func (o GetBgpGroupsGroupOutput) LocalAsn() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) int { return v.LocalAsn }).(pulumi.IntOutput)
 }
 
-// The autonomous system (AS) number of the BGP peer.
+// (Int) The autonomous system (AS) number of the BGP peer.
 func (o GetBgpGroupsGroupOutput) PeerAsn() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) int { return v.PeerAsn }).(pulumi.IntOutput)
 }
 
-// Routing limits.
+// (String) Routing limits.
 func (o GetBgpGroupsGroupOutput) RouteLimit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.RouteLimit }).(pulumi.StringOutput)
 }
 
-// The ID of the VBR.
+// The ID of the virtual border router (VBR) that is associated with the BGP group.
 func (o GetBgpGroupsGroupOutput) RouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.RouterId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
 func (o GetBgpGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2647,13 +2899,13 @@ func (o GetBgpGroupsGroupArrayOutput) Index(i pulumi.IntInput) GetBgpGroupsGroup
 }
 
 type GetBgpNetworksNetwork struct {
-	// Advertised BGP networks.
+	// (String) Advertised BGP networks.
 	DstCidrBlock string `pulumi:"dstCidrBlock"`
-	// The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
+	// (String) The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
 	Id string `pulumi:"id"`
-	// The ID of the vRouter.
+	// The ID of the router to which the route table belongs.
 	RouterId string `pulumi:"routerId"`
-	// The state of the advertised BGP network.
+	// The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
 	Status string `pulumi:"status"`
 }
 
@@ -2669,13 +2921,13 @@ type GetBgpNetworksNetworkInput interface {
 }
 
 type GetBgpNetworksNetworkArgs struct {
-	// Advertised BGP networks.
+	// (String) Advertised BGP networks.
 	DstCidrBlock pulumi.StringInput `pulumi:"dstCidrBlock"`
-	// The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
+	// (String) The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the vRouter.
+	// The ID of the router to which the route table belongs.
 	RouterId pulumi.StringInput `pulumi:"routerId"`
-	// The state of the advertised BGP network.
+	// The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2730,22 +2982,22 @@ func (o GetBgpNetworksNetworkOutput) ToGetBgpNetworksNetworkOutputWithContext(ct
 	return o
 }
 
-// Advertised BGP networks.
+// (String) Advertised BGP networks.
 func (o GetBgpNetworksNetworkOutput) DstCidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpNetworksNetwork) string { return v.DstCidrBlock }).(pulumi.StringOutput)
 }
 
-// The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
+// (String) The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
 func (o GetBgpNetworksNetworkOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpNetworksNetwork) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the vRouter.
+// The ID of the router to which the route table belongs.
 func (o GetBgpNetworksNetworkOutput) RouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpNetworksNetwork) string { return v.RouterId }).(pulumi.StringOutput)
 }
 
-// The state of the advertised BGP network.
+// The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
 func (o GetBgpNetworksNetworkOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpNetworksNetwork) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -2771,43 +3023,43 @@ func (o GetBgpNetworksNetworkArrayOutput) Index(i pulumi.IntInput) GetBgpNetwork
 }
 
 type GetBgpPeersPeer struct {
-	// The authentication key of the BGP group.
+	// (String) The authentication key of the BGP group.
 	AuthKey string `pulumi:"authKey"`
-	// The BFD hop count.
+	// (Int) The BFD hop count.
 	BfdMultiHop int `pulumi:"bfdMultiHop"`
-	// The ID of the BGP group.
+	// The ID of the BGP group to which the BGP peer that you want to query belongs.
 	BgpGroupId string `pulumi:"bgpGroupId"`
-	// The ID of the BGP neighbor.
+	// (String) The ID of the BGP neighbor.
 	BgpPeerId string `pulumi:"bgpPeerId"`
-	// The name of the BGP neighbor.
+	// (String) The name of the BGP neighbor.
 	BgpPeerName string `pulumi:"bgpPeerName"`
-	// The status of the BGP connection.
+	// (String) The status of the BGP connection.
 	BgpStatus string `pulumi:"bgpStatus"`
-	// The description of the BGP group.
+	// (String) The description of the BGP group.
 	Description string `pulumi:"description"`
-	// Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+	// (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
 	EnableBfd bool `pulumi:"enableBfd"`
-	// The hold time.
+	// (String) The hold time.
 	Hold string `pulumi:"hold"`
-	// The ID of the Bgp Peer.
+	// (String) The ID of the Bgp Peer.
 	Id string `pulumi:"id"`
-	// The IP version.
+	// (String) The IP version.
 	IpVersion string `pulumi:"ipVersion"`
-	// Indicates whether a fake AS number is used.
+	// (Bool) Indicates whether a fake AS number is used.
 	IsFake bool `pulumi:"isFake"`
-	// The keepalive time.
+	// (String) The keepalive time.
 	Keepalive string `pulumi:"keepalive"`
-	// The AS number of the device on the Alibaba Cloud side.
+	// (String) The AS number of the device on the Alibaba Cloud side.
 	LocalAsn string `pulumi:"localAsn"`
-	// The autonomous system (AS) number of the BGP peer.
+	// (String) The autonomous system (AS) number of the BGP peer.
 	PeerAsn string `pulumi:"peerAsn"`
-	// The IP address of the BGP neighbor.
+	// (String) The IP address of the BGP neighbor.
 	PeerIpAddress string `pulumi:"peerIpAddress"`
-	// The limit on routes.
+	// (String) The limit on routes.
 	RouteLimit string `pulumi:"routeLimit"`
-	// The ID of the router.
+	// The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
 	RouterId string `pulumi:"routerId"`
-	// The status of the BGP peer.
+	// The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
 	Status string `pulumi:"status"`
 }
 
@@ -2823,43 +3075,43 @@ type GetBgpPeersPeerInput interface {
 }
 
 type GetBgpPeersPeerArgs struct {
-	// The authentication key of the BGP group.
+	// (String) The authentication key of the BGP group.
 	AuthKey pulumi.StringInput `pulumi:"authKey"`
-	// The BFD hop count.
+	// (Int) The BFD hop count.
 	BfdMultiHop pulumi.IntInput `pulumi:"bfdMultiHop"`
-	// The ID of the BGP group.
+	// The ID of the BGP group to which the BGP peer that you want to query belongs.
 	BgpGroupId pulumi.StringInput `pulumi:"bgpGroupId"`
-	// The ID of the BGP neighbor.
+	// (String) The ID of the BGP neighbor.
 	BgpPeerId pulumi.StringInput `pulumi:"bgpPeerId"`
-	// The name of the BGP neighbor.
+	// (String) The name of the BGP neighbor.
 	BgpPeerName pulumi.StringInput `pulumi:"bgpPeerName"`
-	// The status of the BGP connection.
+	// (String) The status of the BGP connection.
 	BgpStatus pulumi.StringInput `pulumi:"bgpStatus"`
-	// The description of the BGP group.
+	// (String) The description of the BGP group.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+	// (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
 	EnableBfd pulumi.BoolInput `pulumi:"enableBfd"`
-	// The hold time.
+	// (String) The hold time.
 	Hold pulumi.StringInput `pulumi:"hold"`
-	// The ID of the Bgp Peer.
+	// (String) The ID of the Bgp Peer.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The IP version.
+	// (String) The IP version.
 	IpVersion pulumi.StringInput `pulumi:"ipVersion"`
-	// Indicates whether a fake AS number is used.
+	// (Bool) Indicates whether a fake AS number is used.
 	IsFake pulumi.BoolInput `pulumi:"isFake"`
-	// The keepalive time.
+	// (String) The keepalive time.
 	Keepalive pulumi.StringInput `pulumi:"keepalive"`
-	// The AS number of the device on the Alibaba Cloud side.
+	// (String) The AS number of the device on the Alibaba Cloud side.
 	LocalAsn pulumi.StringInput `pulumi:"localAsn"`
-	// The autonomous system (AS) number of the BGP peer.
+	// (String) The autonomous system (AS) number of the BGP peer.
 	PeerAsn pulumi.StringInput `pulumi:"peerAsn"`
-	// The IP address of the BGP neighbor.
+	// (String) The IP address of the BGP neighbor.
 	PeerIpAddress pulumi.StringInput `pulumi:"peerIpAddress"`
-	// The limit on routes.
+	// (String) The limit on routes.
 	RouteLimit pulumi.StringInput `pulumi:"routeLimit"`
-	// The ID of the router.
+	// The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
 	RouterId pulumi.StringInput `pulumi:"routerId"`
-	// The status of the BGP peer.
+	// The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -2914,97 +3166,97 @@ func (o GetBgpPeersPeerOutput) ToGetBgpPeersPeerOutputWithContext(ctx context.Co
 	return o
 }
 
-// The authentication key of the BGP group.
+// (String) The authentication key of the BGP group.
 func (o GetBgpPeersPeerOutput) AuthKey() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.AuthKey }).(pulumi.StringOutput)
 }
 
-// The BFD hop count.
+// (Int) The BFD hop count.
 func (o GetBgpPeersPeerOutput) BfdMultiHop() pulumi.IntOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) int { return v.BfdMultiHop }).(pulumi.IntOutput)
 }
 
-// The ID of the BGP group.
+// The ID of the BGP group to which the BGP peer that you want to query belongs.
 func (o GetBgpPeersPeerOutput) BgpGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.BgpGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the BGP neighbor.
+// (String) The ID of the BGP neighbor.
 func (o GetBgpPeersPeerOutput) BgpPeerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.BgpPeerId }).(pulumi.StringOutput)
 }
 
-// The name of the BGP neighbor.
+// (String) The name of the BGP neighbor.
 func (o GetBgpPeersPeerOutput) BgpPeerName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.BgpPeerName }).(pulumi.StringOutput)
 }
 
-// The status of the BGP connection.
+// (String) The status of the BGP connection.
 func (o GetBgpPeersPeerOutput) BgpStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.BgpStatus }).(pulumi.StringOutput)
 }
 
-// The description of the BGP group.
+// (String) The description of the BGP group.
 func (o GetBgpPeersPeerOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+// (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
 func (o GetBgpPeersPeerOutput) EnableBfd() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) bool { return v.EnableBfd }).(pulumi.BoolOutput)
 }
 
-// The hold time.
+// (String) The hold time.
 func (o GetBgpPeersPeerOutput) Hold() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.Hold }).(pulumi.StringOutput)
 }
 
-// The ID of the Bgp Peer.
+// (String) The ID of the Bgp Peer.
 func (o GetBgpPeersPeerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The IP version.
+// (String) The IP version.
 func (o GetBgpPeersPeerOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.IpVersion }).(pulumi.StringOutput)
 }
 
-// Indicates whether a fake AS number is used.
+// (Bool) Indicates whether a fake AS number is used.
 func (o GetBgpPeersPeerOutput) IsFake() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) bool { return v.IsFake }).(pulumi.BoolOutput)
 }
 
-// The keepalive time.
+// (String) The keepalive time.
 func (o GetBgpPeersPeerOutput) Keepalive() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.Keepalive }).(pulumi.StringOutput)
 }
 
-// The AS number of the device on the Alibaba Cloud side.
+// (String) The AS number of the device on the Alibaba Cloud side.
 func (o GetBgpPeersPeerOutput) LocalAsn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.LocalAsn }).(pulumi.StringOutput)
 }
 
-// The autonomous system (AS) number of the BGP peer.
+// (String) The autonomous system (AS) number of the BGP peer.
 func (o GetBgpPeersPeerOutput) PeerAsn() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.PeerAsn }).(pulumi.StringOutput)
 }
 
-// The IP address of the BGP neighbor.
+// (String) The IP address of the BGP neighbor.
 func (o GetBgpPeersPeerOutput) PeerIpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.PeerIpAddress }).(pulumi.StringOutput)
 }
 
-// The limit on routes.
+// (String) The limit on routes.
 func (o GetBgpPeersPeerOutput) RouteLimit() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.RouteLimit }).(pulumi.StringOutput)
 }
 
-// The ID of the router.
+// The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
 func (o GetBgpPeersPeerOutput) RouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.RouterId }).(pulumi.StringOutput)
 }
 
-// The status of the BGP peer.
+// The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
 func (o GetBgpPeersPeerOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetBgpPeersPeer) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -3030,47 +3282,47 @@ func (o GetBgpPeersPeerArrayOutput) Index(i pulumi.IntInput) GetBgpPeersPeerOutp
 }
 
 type GetCommonBandwidthPackagesPackage struct {
-	// The peak bandwidth of the Internet Shared Bandwidth instance.
+	// (String) The peak bandwidth of the Internet Shared Bandwidth instance.
 	Bandwidth string `pulumi:"bandwidth"`
-	// The resource ID of bandwidth package.
+	// (String) The resource ID of bandwidth package.
 	BandwidthPackageId string `pulumi:"bandwidthPackageId"`
 	// The name of bandwidth package.
 	BandwidthPackageName string `pulumi:"bandwidthPackageName"`
-	// The business status of the Common Bandwidth Package instance.
+	// (String) The business status of the Common Bandwidth Package instance.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// The deletion protection of bandwidth package.
+	// (Bool) The deletion protection of bandwidth package.
 	DeletionProtection bool `pulumi:"deletionProtection"`
-	// The description of the Common Bandwidth Package instance.
+	// (String) The description of the Common Bandwidth Package instance.
 	Description string `pulumi:"description"`
-	// The expired time of bandwidth package.
+	// (String) The expired time of bandwidth package.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// Is has reservation data.
+	// (Bool) Is has reservation data.
 	HasReservationData bool `pulumi:"hasReservationData"`
-	// ID of the Common Bandwidth Package.
+	// (String) ID of the Common Bandwidth Package.
 	Id string `pulumi:"id"`
-	// The internet charge type of bandwidth package.
+	// (String) The internet charge type of bandwidth package.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// ISP of the Common Bandwidth Package.
+	// (String) ISP of the Common Bandwidth Package.
 	Isp string `pulumi:"isp"`
-	// Name of the Common Bandwidth Package.
+	// (String) Name of the Common Bandwidth Package.
 	Name string `pulumi:"name"`
-	// The payment type of bandwidth package.
+	// (String) The payment type of bandwidth package.
 	PaymentType string `pulumi:"paymentType"`
-	// Public ip addresses that in the Common Bandwidth Pakcage.
+	// The `publicIpAddresses` mapping.
 	PublicIpAddresses []GetCommonBandwidthPackagesPackagePublicIpAddress `pulumi:"publicIpAddresses"`
-	// The ratio of bandwidth package.
+	// (Int) The ratio of bandwidth package.
 	Ratio int `pulumi:"ratio"`
-	// The active time of reservation.
+	// (String) The active time of reservation.
 	ReservationActiveTime string `pulumi:"reservationActiveTime"`
-	// The bandwidth of reservation.
+	// (String) The bandwidth of reservation.
 	ReservationBandwidth string `pulumi:"reservationBandwidth"`
-	// The charge type of reservation internet.
+	// (String) The charge type of reservation internet.
 	ReservationInternetChargeType string `pulumi:"reservationInternetChargeType"`
-	// The type of reservation order.
+	// (String) The type of reservation order.
 	ReservationOrderType string `pulumi:"reservationOrderType"`
 	// The Id of resource group which the common bandwidth package belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The service managed.
+	// (Int) The service managed.
 	ServiceManaged int `pulumi:"serviceManaged"`
 	// The status of bandwidth package. Valid values: `Available` and `Pending`.
 	Status string `pulumi:"status"`
@@ -3088,47 +3340,47 @@ type GetCommonBandwidthPackagesPackageInput interface {
 }
 
 type GetCommonBandwidthPackagesPackageArgs struct {
-	// The peak bandwidth of the Internet Shared Bandwidth instance.
+	// (String) The peak bandwidth of the Internet Shared Bandwidth instance.
 	Bandwidth pulumi.StringInput `pulumi:"bandwidth"`
-	// The resource ID of bandwidth package.
+	// (String) The resource ID of bandwidth package.
 	BandwidthPackageId pulumi.StringInput `pulumi:"bandwidthPackageId"`
 	// The name of bandwidth package.
 	BandwidthPackageName pulumi.StringInput `pulumi:"bandwidthPackageName"`
-	// The business status of the Common Bandwidth Package instance.
+	// (String) The business status of the Common Bandwidth Package instance.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// The deletion protection of bandwidth package.
+	// (Bool) The deletion protection of bandwidth package.
 	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
-	// The description of the Common Bandwidth Package instance.
+	// (String) The description of the Common Bandwidth Package instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The expired time of bandwidth package.
+	// (String) The expired time of bandwidth package.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// Is has reservation data.
+	// (Bool) Is has reservation data.
 	HasReservationData pulumi.BoolInput `pulumi:"hasReservationData"`
-	// ID of the Common Bandwidth Package.
+	// (String) ID of the Common Bandwidth Package.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The internet charge type of bandwidth package.
+	// (String) The internet charge type of bandwidth package.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// ISP of the Common Bandwidth Package.
+	// (String) ISP of the Common Bandwidth Package.
 	Isp pulumi.StringInput `pulumi:"isp"`
-	// Name of the Common Bandwidth Package.
+	// (String) Name of the Common Bandwidth Package.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The payment type of bandwidth package.
+	// (String) The payment type of bandwidth package.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// Public ip addresses that in the Common Bandwidth Pakcage.
+	// The `publicIpAddresses` mapping.
 	PublicIpAddresses GetCommonBandwidthPackagesPackagePublicIpAddressArrayInput `pulumi:"publicIpAddresses"`
-	// The ratio of bandwidth package.
+	// (Int) The ratio of bandwidth package.
 	Ratio pulumi.IntInput `pulumi:"ratio"`
-	// The active time of reservation.
+	// (String) The active time of reservation.
 	ReservationActiveTime pulumi.StringInput `pulumi:"reservationActiveTime"`
-	// The bandwidth of reservation.
+	// (String) The bandwidth of reservation.
 	ReservationBandwidth pulumi.StringInput `pulumi:"reservationBandwidth"`
-	// The charge type of reservation internet.
+	// (String) The charge type of reservation internet.
 	ReservationInternetChargeType pulumi.StringInput `pulumi:"reservationInternetChargeType"`
-	// The type of reservation order.
+	// (String) The type of reservation order.
 	ReservationOrderType pulumi.StringInput `pulumi:"reservationOrderType"`
 	// The Id of resource group which the common bandwidth package belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The service managed.
+	// (Int) The service managed.
 	ServiceManaged pulumi.IntInput `pulumi:"serviceManaged"`
 	// The status of bandwidth package. Valid values: `Available` and `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -3185,12 +3437,12 @@ func (o GetCommonBandwidthPackagesPackageOutput) ToGetCommonBandwidthPackagesPac
 	return o
 }
 
-// The peak bandwidth of the Internet Shared Bandwidth instance.
+// (String) The peak bandwidth of the Internet Shared Bandwidth instance.
 func (o GetCommonBandwidthPackagesPackageOutput) Bandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.Bandwidth }).(pulumi.StringOutput)
 }
 
-// The resource ID of bandwidth package.
+// (String) The resource ID of bandwidth package.
 func (o GetCommonBandwidthPackagesPackageOutput) BandwidthPackageId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.BandwidthPackageId }).(pulumi.StringOutput)
 }
@@ -3200,84 +3452,84 @@ func (o GetCommonBandwidthPackagesPackageOutput) BandwidthPackageName() pulumi.S
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.BandwidthPackageName }).(pulumi.StringOutput)
 }
 
-// The business status of the Common Bandwidth Package instance.
+// (String) The business status of the Common Bandwidth Package instance.
 func (o GetCommonBandwidthPackagesPackageOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The deletion protection of bandwidth package.
+// (Bool) The deletion protection of bandwidth package.
 func (o GetCommonBandwidthPackagesPackageOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The description of the Common Bandwidth Package instance.
+// (String) The description of the Common Bandwidth Package instance.
 func (o GetCommonBandwidthPackagesPackageOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The expired time of bandwidth package.
+// (String) The expired time of bandwidth package.
 func (o GetCommonBandwidthPackagesPackageOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// Is has reservation data.
+// (Bool) Is has reservation data.
 func (o GetCommonBandwidthPackagesPackageOutput) HasReservationData() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) bool { return v.HasReservationData }).(pulumi.BoolOutput)
 }
 
-// ID of the Common Bandwidth Package.
+// (String) ID of the Common Bandwidth Package.
 func (o GetCommonBandwidthPackagesPackageOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The internet charge type of bandwidth package.
+// (String) The internet charge type of bandwidth package.
 func (o GetCommonBandwidthPackagesPackageOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// ISP of the Common Bandwidth Package.
+// (String) ISP of the Common Bandwidth Package.
 func (o GetCommonBandwidthPackagesPackageOutput) Isp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.Isp }).(pulumi.StringOutput)
 }
 
-// Name of the Common Bandwidth Package.
+// (String) Name of the Common Bandwidth Package.
 func (o GetCommonBandwidthPackagesPackageOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The payment type of bandwidth package.
+// (String) The payment type of bandwidth package.
 func (o GetCommonBandwidthPackagesPackageOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// Public ip addresses that in the Common Bandwidth Pakcage.
+// The `publicIpAddresses` mapping.
 func (o GetCommonBandwidthPackagesPackageOutput) PublicIpAddresses() GetCommonBandwidthPackagesPackagePublicIpAddressArrayOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) []GetCommonBandwidthPackagesPackagePublicIpAddress {
 		return v.PublicIpAddresses
 	}).(GetCommonBandwidthPackagesPackagePublicIpAddressArrayOutput)
 }
 
-// The ratio of bandwidth package.
+// (Int) The ratio of bandwidth package.
 func (o GetCommonBandwidthPackagesPackageOutput) Ratio() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) int { return v.Ratio }).(pulumi.IntOutput)
 }
 
-// The active time of reservation.
+// (String) The active time of reservation.
 func (o GetCommonBandwidthPackagesPackageOutput) ReservationActiveTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.ReservationActiveTime }).(pulumi.StringOutput)
 }
 
-// The bandwidth of reservation.
+// (String) The bandwidth of reservation.
 func (o GetCommonBandwidthPackagesPackageOutput) ReservationBandwidth() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.ReservationBandwidth }).(pulumi.StringOutput)
 }
 
-// The charge type of reservation internet.
+// (String) The charge type of reservation internet.
 func (o GetCommonBandwidthPackagesPackageOutput) ReservationInternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.ReservationInternetChargeType }).(pulumi.StringOutput)
 }
 
-// The type of reservation order.
+// (String) The type of reservation order.
 func (o GetCommonBandwidthPackagesPackageOutput) ReservationOrderType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.ReservationOrderType }).(pulumi.StringOutput)
 }
@@ -3287,7 +3539,7 @@ func (o GetCommonBandwidthPackagesPackageOutput) ResourceGroupId() pulumi.String
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The service managed.
+// (Int) The service managed.
 func (o GetCommonBandwidthPackagesPackageOutput) ServiceManaged() pulumi.IntOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackage) int { return v.ServiceManaged }).(pulumi.IntOutput)
 }
@@ -3318,9 +3570,12 @@ func (o GetCommonBandwidthPackagesPackageArrayOutput) Index(i pulumi.IntInput) G
 }
 
 type GetCommonBandwidthPackagesPackagePublicIpAddress struct {
-	AllocationId                     string `pulumi:"allocationId"`
+	// (String) The ID of the EIP instance.
+	AllocationId string `pulumi:"allocationId"`
+	// (String) The IP relation status of bandwidth package.
 	BandwidthPackageIpRelationStatus string `pulumi:"bandwidthPackageIpRelationStatus"`
-	IpAddress                        string `pulumi:"ipAddress"`
+	// (String) The address of the EIP.
+	IpAddress string `pulumi:"ipAddress"`
 }
 
 // GetCommonBandwidthPackagesPackagePublicIpAddressInput is an input type that accepts GetCommonBandwidthPackagesPackagePublicIpAddressArgs and GetCommonBandwidthPackagesPackagePublicIpAddressOutput values.
@@ -3335,9 +3590,12 @@ type GetCommonBandwidthPackagesPackagePublicIpAddressInput interface {
 }
 
 type GetCommonBandwidthPackagesPackagePublicIpAddressArgs struct {
-	AllocationId                     pulumi.StringInput `pulumi:"allocationId"`
+	// (String) The ID of the EIP instance.
+	AllocationId pulumi.StringInput `pulumi:"allocationId"`
+	// (String) The IP relation status of bandwidth package.
 	BandwidthPackageIpRelationStatus pulumi.StringInput `pulumi:"bandwidthPackageIpRelationStatus"`
-	IpAddress                        pulumi.StringInput `pulumi:"ipAddress"`
+	// (String) The address of the EIP.
+	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
 }
 
 func (GetCommonBandwidthPackagesPackagePublicIpAddressArgs) ElementType() reflect.Type {
@@ -3391,16 +3649,19 @@ func (o GetCommonBandwidthPackagesPackagePublicIpAddressOutput) ToGetCommonBandw
 	return o
 }
 
+// (String) The ID of the EIP instance.
 func (o GetCommonBandwidthPackagesPackagePublicIpAddressOutput) AllocationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackagePublicIpAddress) string { return v.AllocationId }).(pulumi.StringOutput)
 }
 
+// (String) The IP relation status of bandwidth package.
 func (o GetCommonBandwidthPackagesPackagePublicIpAddressOutput) BandwidthPackageIpRelationStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackagePublicIpAddress) string {
 		return v.BandwidthPackageIpRelationStatus
 	}).(pulumi.StringOutput)
 }
 
+// (String) The address of the EIP.
 func (o GetCommonBandwidthPackagesPackagePublicIpAddressOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetCommonBandwidthPackagesPackagePublicIpAddress) string { return v.IpAddress }).(pulumi.StringOutput)
 }
@@ -3426,27 +3687,23 @@ func (o GetCommonBandwidthPackagesPackagePublicIpAddressArrayOutput) Index(i pul
 }
 
 type GetDhcpOptionsSetsSet struct {
-	// The Number of VPCs bound by the DHCP option set.
+	// (Int) The Number of VPCs bound by the DHCP option set.
 	AssociateVpcCount int `pulumi:"associateVpcCount"`
-	// The description of the DHCP options set. The description must be 2 to 256
+	// (String) The description of the DHCP options set. The description must be 2 to 256
 	// characters in length and cannot start with `http://` or `https://`.
 	DhcpOptionsSetDescription string `pulumi:"dhcpOptionsSetDescription"`
-	// The resource ID in terraform of Dhcp Options Set.
+	// (String) The resource ID in terraform of Dhcp Options Set.
 	DhcpOptionsSetId string `pulumi:"dhcpOptionsSetId"`
-	// The root domain, for example, example.com. After a DHCP options set is associated with a
-	// Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-	// ECS instances in the VPC network.
+	// The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	DhcpOptionsSetName string `pulumi:"dhcpOptionsSetName"`
-	// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-	// Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-	// instances in the VPC network.
+	// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
 	DomainName string `pulumi:"domainName"`
-	// The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+	// (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
 	// addresses must be separated with commas (,).
 	DomainNameServers string `pulumi:"domainNameServers"`
-	// The resource ID in terraform of Dhcp Options Set.
+	// (String) The resource ID in terraform of Dhcp Options Set.
 	Id string `pulumi:"id"`
-	// The ID of the account to which the DHCP options set belongs.
+	// (String) The ID of the account to which the DHCP options set belongs.
 	OwnerId string `pulumi:"ownerId"`
 	// The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
 	Status string `pulumi:"status"`
@@ -3464,27 +3721,23 @@ type GetDhcpOptionsSetsSetInput interface {
 }
 
 type GetDhcpOptionsSetsSetArgs struct {
-	// The Number of VPCs bound by the DHCP option set.
+	// (Int) The Number of VPCs bound by the DHCP option set.
 	AssociateVpcCount pulumi.IntInput `pulumi:"associateVpcCount"`
-	// The description of the DHCP options set. The description must be 2 to 256
+	// (String) The description of the DHCP options set. The description must be 2 to 256
 	// characters in length and cannot start with `http://` or `https://`.
 	DhcpOptionsSetDescription pulumi.StringInput `pulumi:"dhcpOptionsSetDescription"`
-	// The resource ID in terraform of Dhcp Options Set.
+	// (String) The resource ID in terraform of Dhcp Options Set.
 	DhcpOptionsSetId pulumi.StringInput `pulumi:"dhcpOptionsSetId"`
-	// The root domain, for example, example.com. After a DHCP options set is associated with a
-	// Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-	// ECS instances in the VPC network.
+	// The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 	DhcpOptionsSetName pulumi.StringInput `pulumi:"dhcpOptionsSetName"`
-	// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-	// Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-	// instances in the VPC network.
+	// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
 	DomainName pulumi.StringInput `pulumi:"domainName"`
-	// The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+	// (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
 	// addresses must be separated with commas (,).
 	DomainNameServers pulumi.StringInput `pulumi:"domainNameServers"`
-	// The resource ID in terraform of Dhcp Options Set.
+	// (String) The resource ID in terraform of Dhcp Options Set.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the account to which the DHCP options set belongs.
+	// (String) The ID of the account to which the DHCP options set belongs.
 	OwnerId pulumi.StringInput `pulumi:"ownerId"`
 	// The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -3541,48 +3794,44 @@ func (o GetDhcpOptionsSetsSetOutput) ToGetDhcpOptionsSetsSetOutputWithContext(ct
 	return o
 }
 
-// The Number of VPCs bound by the DHCP option set.
+// (Int) The Number of VPCs bound by the DHCP option set.
 func (o GetDhcpOptionsSetsSetOutput) AssociateVpcCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) int { return v.AssociateVpcCount }).(pulumi.IntOutput)
 }
 
-// The description of the DHCP options set. The description must be 2 to 256
+// (String) The description of the DHCP options set. The description must be 2 to 256
 // characters in length and cannot start with `http://` or `https://`.
 func (o GetDhcpOptionsSetsSetOutput) DhcpOptionsSetDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) string { return v.DhcpOptionsSetDescription }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of Dhcp Options Set.
+// (String) The resource ID in terraform of Dhcp Options Set.
 func (o GetDhcpOptionsSetsSetOutput) DhcpOptionsSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) string { return v.DhcpOptionsSetId }).(pulumi.StringOutput)
 }
 
-// The root domain, for example, example.com. After a DHCP options set is associated with a
-// Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-// ECS instances in the VPC network.
+// The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
 func (o GetDhcpOptionsSetsSetOutput) DhcpOptionsSetName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) string { return v.DhcpOptionsSetName }).(pulumi.StringOutput)
 }
 
-// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-// Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-// instances in the VPC network.
+// The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
 func (o GetDhcpOptionsSetsSetOutput) DomainName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) string { return v.DomainName }).(pulumi.StringOutput)
 }
 
-// The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+// (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
 // addresses must be separated with commas (,).
 func (o GetDhcpOptionsSetsSetOutput) DomainNameServers() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) string { return v.DomainNameServers }).(pulumi.StringOutput)
 }
 
-// The resource ID in terraform of Dhcp Options Set.
+// (String) The resource ID in terraform of Dhcp Options Set.
 func (o GetDhcpOptionsSetsSetOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the account to which the DHCP options set belongs.
+// (String) The ID of the account to which the DHCP options set belongs.
 func (o GetDhcpOptionsSetsSetOutput) OwnerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetDhcpOptionsSetsSet) string { return v.OwnerId }).(pulumi.StringOutput)
 }
@@ -3613,9 +3862,9 @@ func (o GetDhcpOptionsSetsSetArrayOutput) Index(i pulumi.IntInput) GetDhcpOption
 }
 
 type GetEnhancedNatAvailableZonesZone struct {
-	// Name of the available zone.
+	// (String) Name of the available zone.
 	LocalName string `pulumi:"localName"`
-	// The ID of the available zone.
+	// (String) The ID of the available zone.
 	ZoneId string `pulumi:"zoneId"`
 }
 
@@ -3631,9 +3880,9 @@ type GetEnhancedNatAvailableZonesZoneInput interface {
 }
 
 type GetEnhancedNatAvailableZonesZoneArgs struct {
-	// Name of the available zone.
+	// (String) Name of the available zone.
 	LocalName pulumi.StringInput `pulumi:"localName"`
-	// The ID of the available zone.
+	// (String) The ID of the available zone.
 	ZoneId pulumi.StringInput `pulumi:"zoneId"`
 }
 
@@ -3688,12 +3937,12 @@ func (o GetEnhancedNatAvailableZonesZoneOutput) ToGetEnhancedNatAvailableZonesZo
 	return o
 }
 
-// Name of the available zone.
+// (String) Name of the available zone.
 func (o GetEnhancedNatAvailableZonesZoneOutput) LocalName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnhancedNatAvailableZonesZone) string { return v.LocalName }).(pulumi.StringOutput)
 }
 
-// The ID of the available zone.
+// (String) The ID of the available zone.
 func (o GetEnhancedNatAvailableZonesZoneOutput) ZoneId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetEnhancedNatAvailableZonesZone) string { return v.ZoneId }).(pulumi.StringOutput)
 }
@@ -3723,11 +3972,11 @@ type GetForwardEntriesEntry struct {
 	ExternalIp string `pulumi:"externalIp"`
 	// The public port.
 	ExternalPort string `pulumi:"externalPort"`
-	// The forward entry ID.
+	// (String) The forward entry ID.
 	ForwardEntryId string `pulumi:"forwardEntryId"`
 	// The name of forward entry.
 	ForwardEntryName string `pulumi:"forwardEntryName"`
-	// The ID of the Forward Entry.
+	// (String) The ID of the Forward Entry.
 	Id string `pulumi:"id"`
 	// The private IP address.
 	InternalIp string `pulumi:"internalIp"`
@@ -3735,7 +3984,7 @@ type GetForwardEntriesEntry struct {
 	InternalPort string `pulumi:"internalPort"`
 	// The ip protocol. Valid values: `any`,`tcp` and `udp`.
 	IpProtocol string `pulumi:"ipProtocol"`
-	// The forward entry name.
+	// (String) The forward entry name.
 	Name string `pulumi:"name"`
 	// The status of forward entry. Valid values: `Available`, `Deleting` and `Pending`.
 	Status string `pulumi:"status"`
@@ -3757,11 +4006,11 @@ type GetForwardEntriesEntryArgs struct {
 	ExternalIp pulumi.StringInput `pulumi:"externalIp"`
 	// The public port.
 	ExternalPort pulumi.StringInput `pulumi:"externalPort"`
-	// The forward entry ID.
+	// (String) The forward entry ID.
 	ForwardEntryId pulumi.StringInput `pulumi:"forwardEntryId"`
 	// The name of forward entry.
 	ForwardEntryName pulumi.StringInput `pulumi:"forwardEntryName"`
-	// The ID of the Forward Entry.
+	// (String) The ID of the Forward Entry.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The private IP address.
 	InternalIp pulumi.StringInput `pulumi:"internalIp"`
@@ -3769,7 +4018,7 @@ type GetForwardEntriesEntryArgs struct {
 	InternalPort pulumi.StringInput `pulumi:"internalPort"`
 	// The ip protocol. Valid values: `any`,`tcp` and `udp`.
 	IpProtocol pulumi.StringInput `pulumi:"ipProtocol"`
-	// The forward entry name.
+	// (String) The forward entry name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The status of forward entry. Valid values: `Available`, `Deleting` and `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -3836,7 +4085,7 @@ func (o GetForwardEntriesEntryOutput) ExternalPort() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardEntriesEntry) string { return v.ExternalPort }).(pulumi.StringOutput)
 }
 
-// The forward entry ID.
+// (String) The forward entry ID.
 func (o GetForwardEntriesEntryOutput) ForwardEntryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardEntriesEntry) string { return v.ForwardEntryId }).(pulumi.StringOutput)
 }
@@ -3846,7 +4095,7 @@ func (o GetForwardEntriesEntryOutput) ForwardEntryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardEntriesEntry) string { return v.ForwardEntryName }).(pulumi.StringOutput)
 }
 
-// The ID of the Forward Entry.
+// (String) The ID of the Forward Entry.
 func (o GetForwardEntriesEntryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardEntriesEntry) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -3866,7 +4115,7 @@ func (o GetForwardEntriesEntryOutput) IpProtocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardEntriesEntry) string { return v.IpProtocol }).(pulumi.StringOutput)
 }
 
-// The forward entry name.
+// (String) The forward entry name.
 func (o GetForwardEntriesEntryOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetForwardEntriesEntry) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -3897,27 +4146,27 @@ func (o GetForwardEntriesEntryArrayOutput) Index(i pulumi.IntInput) GetForwardEn
 }
 
 type GetHavipsHavip struct {
-	// EIP bound to HaVip.
+	// (List) EIP bound to HaVip.
 	AssociatedEipAddresses []string `pulumi:"associatedEipAddresses"`
-	// An ECS instance that is bound to HaVip.
+	// (List) An ECS instance that is bound to HaVip.
 	AssociatedInstances []string `pulumi:"associatedInstances"`
-	// Dependence of a HaVip instance.
+	// (String) Dependence of a HaVip instance.
 	Description string `pulumi:"description"`
-	// The  ID of the resource.
+	// (String) The  ID of the resource.
 	HavipId string `pulumi:"havipId"`
-	// The name of the HaVip instance.
+	// (String) The name of the HaVip instance.
 	HavipName string `pulumi:"havipName"`
-	// The ID of the Ha Vip.
+	// (String) The ID of the Ha Vip.
 	Id string `pulumi:"id"`
-	// IP address of private network.
+	// (String) IP address of private network.
 	IpAddress string `pulumi:"ipAddress"`
-	// The primary instance ID bound to HaVip.
+	// (String) The primary instance ID bound to HaVip.
 	MasterInstanceId string `pulumi:"masterInstanceId"`
-	// The status.
+	// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
 	Status string `pulumi:"status"`
-	// The VPC ID to which the HaVip instance belongs.
+	// (String) The VPC ID to which the HaVip instance belongs.
 	VpcId string `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -3933,27 +4182,27 @@ type GetHavipsHavipInput interface {
 }
 
 type GetHavipsHavipArgs struct {
-	// EIP bound to HaVip.
+	// (List) EIP bound to HaVip.
 	AssociatedEipAddresses pulumi.StringArrayInput `pulumi:"associatedEipAddresses"`
-	// An ECS instance that is bound to HaVip.
+	// (List) An ECS instance that is bound to HaVip.
 	AssociatedInstances pulumi.StringArrayInput `pulumi:"associatedInstances"`
-	// Dependence of a HaVip instance.
+	// (String) Dependence of a HaVip instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The  ID of the resource.
+	// (String) The  ID of the resource.
 	HavipId pulumi.StringInput `pulumi:"havipId"`
-	// The name of the HaVip instance.
+	// (String) The name of the HaVip instance.
 	HavipName pulumi.StringInput `pulumi:"havipName"`
-	// The ID of the Ha Vip.
+	// (String) The ID of the Ha Vip.
 	Id pulumi.StringInput `pulumi:"id"`
-	// IP address of private network.
+	// (String) IP address of private network.
 	IpAddress pulumi.StringInput `pulumi:"ipAddress"`
-	// The primary instance ID bound to HaVip.
+	// (String) The primary instance ID bound to HaVip.
 	MasterInstanceId pulumi.StringInput `pulumi:"masterInstanceId"`
-	// The status.
+	// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The VPC ID to which the HaVip instance belongs.
+	// (String) The VPC ID to which the HaVip instance belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The vswitch id.
+	// (String) The vswitch id.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -4008,57 +4257,57 @@ func (o GetHavipsHavipOutput) ToGetHavipsHavipOutputWithContext(ctx context.Cont
 	return o
 }
 
-// EIP bound to HaVip.
+// (List) EIP bound to HaVip.
 func (o GetHavipsHavipOutput) AssociatedEipAddresses() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHavipsHavip) []string { return v.AssociatedEipAddresses }).(pulumi.StringArrayOutput)
 }
 
-// An ECS instance that is bound to HaVip.
+// (List) An ECS instance that is bound to HaVip.
 func (o GetHavipsHavipOutput) AssociatedInstances() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetHavipsHavip) []string { return v.AssociatedInstances }).(pulumi.StringArrayOutput)
 }
 
-// Dependence of a HaVip instance.
+// (String) Dependence of a HaVip instance.
 func (o GetHavipsHavipOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The  ID of the resource.
+// (String) The  ID of the resource.
 func (o GetHavipsHavipOutput) HavipId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.HavipId }).(pulumi.StringOutput)
 }
 
-// The name of the HaVip instance.
+// (String) The name of the HaVip instance.
 func (o GetHavipsHavipOutput) HavipName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.HavipName }).(pulumi.StringOutput)
 }
 
-// The ID of the Ha Vip.
+// (String) The ID of the Ha Vip.
 func (o GetHavipsHavipOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// IP address of private network.
+// (String) IP address of private network.
 func (o GetHavipsHavipOutput) IpAddress() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.IpAddress }).(pulumi.StringOutput)
 }
 
-// The primary instance ID bound to HaVip.
+// (String) The primary instance ID bound to HaVip.
 func (o GetHavipsHavipOutput) MasterInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.MasterInstanceId }).(pulumi.StringOutput)
 }
 
-// The status.
+// The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
 func (o GetHavipsHavipOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The VPC ID to which the HaVip instance belongs.
+// (String) The VPC ID to which the HaVip instance belongs.
 func (o GetHavipsHavipOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The vswitch id.
+// (String) The vswitch id.
 func (o GetHavipsHavipOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetHavipsHavip) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -4086,31 +4335,31 @@ func (o GetHavipsHavipArrayOutput) Index(i pulumi.IntInput) GetHavipsHavipOutput
 type GetIpamIpamPoolAllocationsAllocation struct {
 	// The allocated address segment.
 	Cidr string `pulumi:"cidr"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolAllocationDescription string `pulumi:"ipamPoolAllocationDescription"`
 	// The instance ID of the ipam pool allocation.
 	IpamPoolAllocationId string `pulumi:"ipamPoolAllocationId"`
-	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName string `pulumi:"ipamPoolAllocationName"`
 	// The ID of the IPAM Pool.
 	IpamPoolId string `pulumi:"ipamPoolId"`
-	// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+	// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
 	RegionId string `pulumi:"regionId"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	ResourceId string `pulumi:"resourceId"`
-	// The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+	// (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
 	ResourceOwnerId int `pulumi:"resourceOwnerId"`
-	// The region of the resource.
+	// (String) The region of the resource.
 	ResourceRegionId string `pulumi:"resourceRegionId"`
-	// The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+	// (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
 	ResourceType string `pulumi:"resourceType"`
-	// The source address segment.
+	// (String) The source address segment.
 	SourceCidr string `pulumi:"sourceCidr"`
-	// The status of the instance. Value:-**Created**: indicates that the creation is complete.
+	// (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
 	Status string `pulumi:"status"`
 	// Total number of records.
 	TotalCount int `pulumi:"totalCount"`
@@ -4130,31 +4379,31 @@ type GetIpamIpamPoolAllocationsAllocationInput interface {
 type GetIpamIpamPoolAllocationsAllocationArgs struct {
 	// The allocated address segment.
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// Instance creation time.
+	// (String) Instance creation time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolAllocationDescription pulumi.StringInput `pulumi:"ipamPoolAllocationDescription"`
 	// The instance ID of the ipam pool allocation.
 	IpamPoolAllocationId pulumi.StringInput `pulumi:"ipamPoolAllocationId"`
-	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+	// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 	IpamPoolAllocationName pulumi.StringInput `pulumi:"ipamPoolAllocationName"`
 	// The ID of the IPAM Pool.
 	IpamPoolId pulumi.StringInput `pulumi:"ipamPoolId"`
-	// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+	// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The ID of the resource.
+	// (String) The ID of the resource.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+	// (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
 	ResourceOwnerId pulumi.IntInput `pulumi:"resourceOwnerId"`
-	// The region of the resource.
+	// (String) The region of the resource.
 	ResourceRegionId pulumi.StringInput `pulumi:"resourceRegionId"`
-	// The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+	// (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// The source address segment.
+	// (String) The source address segment.
 	SourceCidr pulumi.StringInput `pulumi:"sourceCidr"`
-	// The status of the instance. Value:-**Created**: indicates that the creation is complete.
+	// (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
 	Status pulumi.StringInput `pulumi:"status"`
 	// Total number of records.
 	TotalCount pulumi.IntInput `pulumi:"totalCount"`
@@ -4216,17 +4465,17 @@ func (o GetIpamIpamPoolAllocationsAllocationOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// Instance creation time.
+// (String) Instance creation time.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+// (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) IpamPoolAllocationDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.IpamPoolAllocationDescription }).(pulumi.StringOutput)
 }
@@ -4236,7 +4485,7 @@ func (o GetIpamIpamPoolAllocationsAllocationOutput) IpamPoolAllocationId() pulum
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.IpamPoolAllocationId }).(pulumi.StringOutput)
 }
 
-// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+// The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) IpamPoolAllocationName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.IpamPoolAllocationName }).(pulumi.StringOutput)
 }
@@ -4246,37 +4495,37 @@ func (o GetIpamIpamPoolAllocationsAllocationOutput) IpamPoolId() pulumi.StringOu
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.IpamPoolId }).(pulumi.StringOutput)
 }
 
-// When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+// (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource.
+// (String) The ID of the resource.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+// (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) ResourceOwnerId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) int { return v.ResourceOwnerId }).(pulumi.IntOutput)
 }
 
-// The region of the resource.
+// (String) The region of the resource.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) ResourceRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.ResourceRegionId }).(pulumi.StringOutput)
 }
 
-// The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+// (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The source address segment.
+// (String) The source address segment.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) SourceCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.SourceCidr }).(pulumi.StringOutput)
 }
 
-// The status of the instance. Value:-**Created**: indicates that the creation is complete.
+// (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
 func (o GetIpamIpamPoolAllocationsAllocationOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolAllocationsAllocation) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4309,11 +4558,11 @@ func (o GetIpamIpamPoolAllocationsAllocationArrayOutput) Index(i pulumi.IntInput
 type GetIpamIpamPoolCidrsCidr struct {
 	// The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
 	Cidr string `pulumi:"cidr"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The ID of the IPAM pool instance.
 	IpamPoolId string `pulumi:"ipamPoolId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status string `pulumi:"status"`
 }
 
@@ -4331,11 +4580,11 @@ type GetIpamIpamPoolCidrsCidrInput interface {
 type GetIpamIpamPoolCidrsCidrArgs struct {
 	// The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the IPAM pool instance.
 	IpamPoolId pulumi.StringInput `pulumi:"ipamPoolId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -4395,7 +4644,7 @@ func (o GetIpamIpamPoolCidrsCidrOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsCidr) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetIpamIpamPoolCidrsCidrOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsCidr) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4405,7 +4654,7 @@ func (o GetIpamIpamPoolCidrsCidrOutput) IpamPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsCidr) string { return v.IpamPoolId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o GetIpamIpamPoolCidrsCidrOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolCidrsCidr) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4431,25 +4680,25 @@ func (o GetIpamIpamPoolCidrsCidrArrayOutput) Index(i pulumi.IntInput) GetIpamIpa
 }
 
 type GetIpamIpamPoolsPool struct {
-	// The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+	// (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 	AllocationDefaultCidrMask int `pulumi:"allocationDefaultCidrMask"`
-	// The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+	// (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 	AllocationMaxCidrMask int `pulumi:"allocationMaxCidrMask"`
-	// The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+	// (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 	AllocationMinCidrMask int `pulumi:"allocationMinCidrMask"`
-	// Whether the automatic import function is enabled for the address pool.
+	// (Bool) Whether the automatic import function is enabled for the address pool.
 	AutoImport bool `pulumi:"autoImport"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+	// (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
 	HasSubPool bool `pulumi:"hasSubPool"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The IP protocol version. Currently, only **IPv4** is supported * *.
+	// (String) The IP protocol version. Currently, only **IPv4** is supported **.
 	IpVersion string `pulumi:"ipVersion"`
-	// Ipam id.
+	// (String) Ipam id.
 	IpamId string `pulumi:"ipamId"`
-	// The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolDescription string `pulumi:"ipamPoolDescription"`
 	// The first ID of the resource.
 	IpamPoolId string `pulumi:"ipamPoolId"`
@@ -4457,17 +4706,17 @@ type GetIpamIpamPoolsPool struct {
 	IpamPoolName string `pulumi:"ipamPoolName"`
 	// Ipam scope id.
 	IpamScopeId string `pulumi:"ipamScopeId"`
-	// The depth of the IPAM address pool. Value range: **0 to 10 * *.
+	// (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
 	PoolDepth int `pulumi:"poolDepth"`
 	// The effective region of the IPAM address pool.
 	PoolRegionId string `pulumi:"poolRegionId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
 	// The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
 	SourceIpamPoolId string `pulumi:"sourceIpamPoolId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -4485,25 +4734,25 @@ type GetIpamIpamPoolsPoolInput interface {
 }
 
 type GetIpamIpamPoolsPoolArgs struct {
-	// The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+	// (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 	AllocationDefaultCidrMask pulumi.IntInput `pulumi:"allocationDefaultCidrMask"`
-	// The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+	// (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 	AllocationMaxCidrMask pulumi.IntInput `pulumi:"allocationMaxCidrMask"`
-	// The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+	// (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 	AllocationMinCidrMask pulumi.IntInput `pulumi:"allocationMinCidrMask"`
-	// Whether the automatic import function is enabled for the address pool.
+	// (Bool) Whether the automatic import function is enabled for the address pool.
 	AutoImport pulumi.BoolInput `pulumi:"autoImport"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+	// (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
 	HasSubPool pulumi.BoolInput `pulumi:"hasSubPool"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The IP protocol version. Currently, only **IPv4** is supported * *.
+	// (String) The IP protocol version. Currently, only **IPv4** is supported **.
 	IpVersion pulumi.StringInput `pulumi:"ipVersion"`
-	// Ipam id.
+	// (String) Ipam id.
 	IpamId pulumi.StringInput `pulumi:"ipamId"`
-	// The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamPoolDescription pulumi.StringInput `pulumi:"ipamPoolDescription"`
 	// The first ID of the resource.
 	IpamPoolId pulumi.StringInput `pulumi:"ipamPoolId"`
@@ -4511,17 +4760,17 @@ type GetIpamIpamPoolsPoolArgs struct {
 	IpamPoolName pulumi.StringInput `pulumi:"ipamPoolName"`
 	// Ipam scope id.
 	IpamScopeId pulumi.StringInput `pulumi:"ipamScopeId"`
-	// The depth of the IPAM address pool. Value range: **0 to 10 * *.
+	// (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
 	PoolDepth pulumi.IntInput `pulumi:"poolDepth"`
 	// The effective region of the IPAM address pool.
 	PoolRegionId pulumi.StringInput `pulumi:"poolRegionId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
 	// The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
 	SourceIpamPoolId pulumi.StringInput `pulumi:"sourceIpamPoolId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -4578,52 +4827,52 @@ func (o GetIpamIpamPoolsPoolOutput) ToGetIpamIpamPoolsPoolOutputWithContext(ctx 
 	return o
 }
 
-// The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+// (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 func (o GetIpamIpamPoolsPoolOutput) AllocationDefaultCidrMask() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) int { return v.AllocationDefaultCidrMask }).(pulumi.IntOutput)
 }
 
-// The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+// (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 func (o GetIpamIpamPoolsPoolOutput) AllocationMaxCidrMask() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) int { return v.AllocationMaxCidrMask }).(pulumi.IntOutput)
 }
 
-// The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+// (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
 func (o GetIpamIpamPoolsPoolOutput) AllocationMinCidrMask() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) int { return v.AllocationMinCidrMask }).(pulumi.IntOutput)
 }
 
-// Whether the automatic import function is enabled for the address pool.
+// (Bool) Whether the automatic import function is enabled for the address pool.
 func (o GetIpamIpamPoolsPoolOutput) AutoImport() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) bool { return v.AutoImport }).(pulumi.BoolOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetIpamIpamPoolsPoolOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+// (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
 func (o GetIpamIpamPoolsPoolOutput) HasSubPool() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) bool { return v.HasSubPool }).(pulumi.BoolOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetIpamIpamPoolsPoolOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The IP protocol version. Currently, only **IPv4** is supported * *.
+// (String) The IP protocol version. Currently, only **IPv4** is supported **.
 func (o GetIpamIpamPoolsPoolOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.IpVersion }).(pulumi.StringOutput)
 }
 
-// Ipam id.
+// (String) Ipam id.
 func (o GetIpamIpamPoolsPoolOutput) IpamId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.IpamId }).(pulumi.StringOutput)
 }
 
-// The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+// (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 func (o GetIpamIpamPoolsPoolOutput) IpamPoolDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.IpamPoolDescription }).(pulumi.StringOutput)
 }
@@ -4643,7 +4892,7 @@ func (o GetIpamIpamPoolsPoolOutput) IpamScopeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.IpamScopeId }).(pulumi.StringOutput)
 }
 
-// The depth of the IPAM address pool. Value range: **0 to 10 * *.
+// (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
 func (o GetIpamIpamPoolsPoolOutput) PoolDepth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) int { return v.PoolDepth }).(pulumi.IntOutput)
 }
@@ -4653,7 +4902,7 @@ func (o GetIpamIpamPoolsPoolOutput) PoolRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.PoolRegionId }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o GetIpamIpamPoolsPoolOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -4668,7 +4917,7 @@ func (o GetIpamIpamPoolsPoolOutput) SourceIpamPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.SourceIpamPoolId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetIpamIpamPoolsPoolOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamPoolsPool) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4699,13 +4948,13 @@ func (o GetIpamIpamPoolsPoolArrayOutput) Index(i pulumi.IntInput) GetIpamIpamPoo
 }
 
 type GetIpamIpamScopesScope struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
 	// The id of the Ipam instance.
 	IpamId string `pulumi:"ipamId"`
-	// The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// (String) The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamScopeDescription string `pulumi:"ipamScopeDescription"`
 	// The first ID of the resource.
 	IpamScopeId string `pulumi:"ipamScopeId"`
@@ -4713,11 +4962,11 @@ type GetIpamIpamScopesScope struct {
 	IpamScopeName string `pulumi:"ipamScopeName"`
 	// IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
 	IpamScopeType string `pulumi:"ipamScopeType"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId string `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -4735,13 +4984,13 @@ type GetIpamIpamScopesScopeInput interface {
 }
 
 type GetIpamIpamScopesScopeArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The id of the Ipam instance.
 	IpamId pulumi.StringInput `pulumi:"ipamId"`
-	// The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+	// (String) The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 	IpamScopeDescription pulumi.StringInput `pulumi:"ipamScopeDescription"`
 	// The first ID of the resource.
 	IpamScopeId pulumi.StringInput `pulumi:"ipamScopeId"`
@@ -4749,11 +4998,11 @@ type GetIpamIpamScopesScopeArgs struct {
 	IpamScopeName pulumi.StringInput `pulumi:"ipamScopeName"`
 	// IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
 	IpamScopeType pulumi.StringInput `pulumi:"ipamScopeType"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -4810,12 +5059,12 @@ func (o GetIpamIpamScopesScopeOutput) ToGetIpamIpamScopesScopeOutputWithContext(
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetIpamIpamScopesScopeOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetIpamIpamScopesScopeOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -4825,7 +5074,7 @@ func (o GetIpamIpamScopesScopeOutput) IpamId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.IpamId }).(pulumi.StringOutput)
 }
 
-// The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+// (String) The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
 func (o GetIpamIpamScopesScopeOutput) IpamScopeDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.IpamScopeDescription }).(pulumi.StringOutput)
 }
@@ -4845,7 +5094,7 @@ func (o GetIpamIpamScopesScopeOutput) IpamScopeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.IpamScopeType }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o GetIpamIpamScopesScopeOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -4855,7 +5104,7 @@ func (o GetIpamIpamScopesScopeOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetIpamIpamScopesScopeOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamScopesScope) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -4886,31 +5135,31 @@ func (o GetIpamIpamScopesScopeArrayOutput) Index(i pulumi.IntInput) GetIpamIpamS
 }
 
 type GetIpamIpamsIpam struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+	// (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
 	DefaultResourceDiscoveryAssociationId string `pulumi:"defaultResourceDiscoveryAssociationId"`
-	// After IPAM is created, the system creates resource discovery by default.
+	// (String) After IPAM is created, the system creates resource discovery by default.
 	DefaultResourceDiscoveryId string `pulumi:"defaultResourceDiscoveryId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+	// (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 	IpamDescription string `pulumi:"ipamDescription"`
 	// The first ID of the resource.
 	IpamId string `pulumi:"ipamId"`
 	// The name of the resource.
 	IpamName string `pulumi:"ipamName"`
-	// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+	// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
 	PrivateDefaultScopeId string `pulumi:"privateDefaultScopeId"`
-	// After an IPAM is created, the public network IPAM is created by default.
+	// (String) After an IPAM is created, the public network IPAM is created by default.
 	PublicDefaultScopeId string `pulumi:"publicDefaultScopeId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId string `pulumi:"regionId"`
-	// The number of resource discovery objects associated with IPAM.
+	// (Int) The number of resource discovery objects associated with IPAM.
 	ResourceDiscoveryAssociationCount int `pulumi:"resourceDiscoveryAssociationCount"`
 	// The ID of the resource group.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status string `pulumi:"status"`
 	// The tag of the resource.
 	Tags map[string]string `pulumi:"tags"`
@@ -4928,31 +5177,31 @@ type GetIpamIpamsIpamInput interface {
 }
 
 type GetIpamIpamsIpamArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+	// (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
 	DefaultResourceDiscoveryAssociationId pulumi.StringInput `pulumi:"defaultResourceDiscoveryAssociationId"`
-	// After IPAM is created, the system creates resource discovery by default.
+	// (String) After IPAM is created, the system creates resource discovery by default.
 	DefaultResourceDiscoveryId pulumi.StringInput `pulumi:"defaultResourceDiscoveryId"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+	// (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 	IpamDescription pulumi.StringInput `pulumi:"ipamDescription"`
 	// The first ID of the resource.
 	IpamId pulumi.StringInput `pulumi:"ipamId"`
 	// The name of the resource.
 	IpamName pulumi.StringInput `pulumi:"ipamName"`
-	// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+	// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
 	PrivateDefaultScopeId pulumi.StringInput `pulumi:"privateDefaultScopeId"`
-	// After an IPAM is created, the public network IPAM is created by default.
+	// (String) After an IPAM is created, the public network IPAM is created by default.
 	PublicDefaultScopeId pulumi.StringInput `pulumi:"publicDefaultScopeId"`
-	// The region ID of the resource.
+	// (String) The region ID of the resource.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The number of resource discovery objects associated with IPAM.
+	// (Int) The number of resource discovery objects associated with IPAM.
 	ResourceDiscoveryAssociationCount pulumi.IntInput `pulumi:"resourceDiscoveryAssociationCount"`
 	// The ID of the resource group.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The tag of the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -5009,27 +5258,27 @@ func (o GetIpamIpamsIpamOutput) ToGetIpamIpamsIpamOutputWithContext(ctx context.
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetIpamIpamsIpamOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+// (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
 func (o GetIpamIpamsIpamOutput) DefaultResourceDiscoveryAssociationId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.DefaultResourceDiscoveryAssociationId }).(pulumi.StringOutput)
 }
 
-// After IPAM is created, the system creates resource discovery by default.
+// (String) After IPAM is created, the system creates resource discovery by default.
 func (o GetIpamIpamsIpamOutput) DefaultResourceDiscoveryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.DefaultResourceDiscoveryId }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetIpamIpamsIpamOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+// (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
 func (o GetIpamIpamsIpamOutput) IpamDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.IpamDescription }).(pulumi.StringOutput)
 }
@@ -5044,22 +5293,22 @@ func (o GetIpamIpamsIpamOutput) IpamName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.IpamName }).(pulumi.StringOutput)
 }
 
-// After an IPAM is created, the scope of the private network IPAM created by the system by default.
+// (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
 func (o GetIpamIpamsIpamOutput) PrivateDefaultScopeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.PrivateDefaultScopeId }).(pulumi.StringOutput)
 }
 
-// After an IPAM is created, the public network IPAM is created by default.
+// (String) After an IPAM is created, the public network IPAM is created by default.
 func (o GetIpamIpamsIpamOutput) PublicDefaultScopeId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.PublicDefaultScopeId }).(pulumi.StringOutput)
 }
 
-// The region ID of the resource.
+// (String) The region ID of the resource.
 func (o GetIpamIpamsIpamOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The number of resource discovery objects associated with IPAM.
+// (Int) The number of resource discovery objects associated with IPAM.
 func (o GetIpamIpamsIpamOutput) ResourceDiscoveryAssociationCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) int { return v.ResourceDiscoveryAssociationCount }).(pulumi.IntOutput)
 }
@@ -5069,7 +5318,7 @@ func (o GetIpamIpamsIpamOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetIpamIpamsIpamOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpamIpamsIpam) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5100,37 +5349,37 @@ func (o GetIpamIpamsIpamArrayOutput) Index(i pulumi.IntInput) GetIpamIpamsIpamOu
 }
 
 type GetIpsecServersServer struct {
-	// The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+	// (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
 	ClientIpPool string `pulumi:"clientIpPool"`
-	// The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+	// (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
 	CreateTime string `pulumi:"createTime"`
-	// Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+	// (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
 	EffectImmediately bool `pulumi:"effectImmediately"`
-	// The ID of the Ipsec Server.
+	// (String) The ID of the Ipsec Server.
 	Id string `pulumi:"id"`
-	// The ID of the Identity as a Service (IDaaS) instance.
+	// (String) The ID of the Identity as a Service (IDaaS) instance.
 	IdaasInstanceId string `pulumi:"idaasInstanceId"`
 	// The configurations of Phase 1 negotiations.
 	IkeConfigs []GetIpsecServersServerIkeConfig `pulumi:"ikeConfigs"`
-	// The public IP address of the VPN gateway.
+	// (String) The public IP address of the VPN gateway.
 	InternetIp string `pulumi:"internetIp"`
 	// The configuration of Phase 2 negotiations.
 	IpsecConfigs []GetIpsecServersServerIpsecConfig `pulumi:"ipsecConfigs"`
-	// The ID of the IPsec server.
+	// (String) The ID of the IPsec server.
 	IpsecServerId string `pulumi:"ipsecServerId"`
 	// The name of the IPsec server.
 	IpsecServerName string `pulumi:"ipsecServerName"`
-	// Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+	// (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
 	LocalSubnet string `pulumi:"localSubnet"`
-	// The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+	// (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
 	MaxConnections int `pulumi:"maxConnections"`
-	// Whether the two-factor authentication function has been turned on.
+	// (Bool) Whether the two-factor authentication function has been turned on.
 	MultiFactorAuthEnabled bool `pulumi:"multiFactorAuthEnabled"`
-	// The number of clients that have connected to the IPsec server.
+	// (Int) The number of clients that have connected to the IPsec server.
 	OnlineClientCount int `pulumi:"onlineClientCount"`
-	// The pre-shared key.
+	// (String) The pre-shared key.
 	Psk string `pulumi:"psk"`
-	// Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
+	// (Bool) Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
 	PskEnabled bool `pulumi:"pskEnabled"`
 	// The ID of the VPN gateway.
 	VpnGatewayId string `pulumi:"vpnGatewayId"`
@@ -5148,37 +5397,37 @@ type GetIpsecServersServerInput interface {
 }
 
 type GetIpsecServersServerArgs struct {
-	// The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+	// (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
 	ClientIpPool pulumi.StringInput `pulumi:"clientIpPool"`
-	// The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+	// (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+	// (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
 	EffectImmediately pulumi.BoolInput `pulumi:"effectImmediately"`
-	// The ID of the Ipsec Server.
+	// (String) The ID of the Ipsec Server.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the Identity as a Service (IDaaS) instance.
+	// (String) The ID of the Identity as a Service (IDaaS) instance.
 	IdaasInstanceId pulumi.StringInput `pulumi:"idaasInstanceId"`
 	// The configurations of Phase 1 negotiations.
 	IkeConfigs GetIpsecServersServerIkeConfigArrayInput `pulumi:"ikeConfigs"`
-	// The public IP address of the VPN gateway.
+	// (String) The public IP address of the VPN gateway.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
 	// The configuration of Phase 2 negotiations.
 	IpsecConfigs GetIpsecServersServerIpsecConfigArrayInput `pulumi:"ipsecConfigs"`
-	// The ID of the IPsec server.
+	// (String) The ID of the IPsec server.
 	IpsecServerId pulumi.StringInput `pulumi:"ipsecServerId"`
 	// The name of the IPsec server.
 	IpsecServerName pulumi.StringInput `pulumi:"ipsecServerName"`
-	// Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+	// (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
 	LocalSubnet pulumi.StringInput `pulumi:"localSubnet"`
-	// The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+	// (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
 	MaxConnections pulumi.IntInput `pulumi:"maxConnections"`
-	// Whether the two-factor authentication function has been turned on.
+	// (Bool) Whether the two-factor authentication function has been turned on.
 	MultiFactorAuthEnabled pulumi.BoolInput `pulumi:"multiFactorAuthEnabled"`
-	// The number of clients that have connected to the IPsec server.
+	// (Int) The number of clients that have connected to the IPsec server.
 	OnlineClientCount pulumi.IntInput `pulumi:"onlineClientCount"`
-	// The pre-shared key.
+	// (String) The pre-shared key.
 	Psk pulumi.StringInput `pulumi:"psk"`
-	// Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
+	// (Bool) Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
 	PskEnabled pulumi.BoolInput `pulumi:"pskEnabled"`
 	// The ID of the VPN gateway.
 	VpnGatewayId pulumi.StringInput `pulumi:"vpnGatewayId"`
@@ -5235,27 +5484,27 @@ func (o GetIpsecServersServerOutput) ToGetIpsecServersServerOutputWithContext(ct
 	return o
 }
 
-// The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+// (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
 func (o GetIpsecServersServerOutput) ClientIpPool() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.ClientIpPool }).(pulumi.StringOutput)
 }
 
-// The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+// (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
 func (o GetIpsecServersServerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+// (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
 func (o GetIpsecServersServerOutput) EffectImmediately() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) bool { return v.EffectImmediately }).(pulumi.BoolOutput)
 }
 
-// The ID of the Ipsec Server.
+// (String) The ID of the Ipsec Server.
 func (o GetIpsecServersServerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the Identity as a Service (IDaaS) instance.
+// (String) The ID of the Identity as a Service (IDaaS) instance.
 func (o GetIpsecServersServerOutput) IdaasInstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.IdaasInstanceId }).(pulumi.StringOutput)
 }
@@ -5265,7 +5514,7 @@ func (o GetIpsecServersServerOutput) IkeConfigs() GetIpsecServersServerIkeConfig
 	return o.ApplyT(func(v GetIpsecServersServer) []GetIpsecServersServerIkeConfig { return v.IkeConfigs }).(GetIpsecServersServerIkeConfigArrayOutput)
 }
 
-// The public IP address of the VPN gateway.
+// (String) The public IP address of the VPN gateway.
 func (o GetIpsecServersServerOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.InternetIp }).(pulumi.StringOutput)
 }
@@ -5275,7 +5524,7 @@ func (o GetIpsecServersServerOutput) IpsecConfigs() GetIpsecServersServerIpsecCo
 	return o.ApplyT(func(v GetIpsecServersServer) []GetIpsecServersServerIpsecConfig { return v.IpsecConfigs }).(GetIpsecServersServerIpsecConfigArrayOutput)
 }
 
-// The ID of the IPsec server.
+// (String) The ID of the IPsec server.
 func (o GetIpsecServersServerOutput) IpsecServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.IpsecServerId }).(pulumi.StringOutput)
 }
@@ -5285,32 +5534,32 @@ func (o GetIpsecServersServerOutput) IpsecServerName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.IpsecServerName }).(pulumi.StringOutput)
 }
 
-// Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+// (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
 func (o GetIpsecServersServerOutput) LocalSubnet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.LocalSubnet }).(pulumi.StringOutput)
 }
 
-// The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+// (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
 func (o GetIpsecServersServerOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) int { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// Whether the two-factor authentication function has been turned on.
+// (Bool) Whether the two-factor authentication function has been turned on.
 func (o GetIpsecServersServerOutput) MultiFactorAuthEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) bool { return v.MultiFactorAuthEnabled }).(pulumi.BoolOutput)
 }
 
-// The number of clients that have connected to the IPsec server.
+// (Int) The number of clients that have connected to the IPsec server.
 func (o GetIpsecServersServerOutput) OnlineClientCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) int { return v.OnlineClientCount }).(pulumi.IntOutput)
 }
 
-// The pre-shared key.
+// (String) The pre-shared key.
 func (o GetIpsecServersServerOutput) Psk() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) string { return v.Psk }).(pulumi.StringOutput)
 }
 
-// Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
+// (Bool) Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
 func (o GetIpsecServersServerOutput) PskEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIpsecServersServer) bool { return v.PskEnabled }).(pulumi.BoolOutput)
 }
@@ -5341,21 +5590,21 @@ func (o GetIpsecServersServerArrayOutput) Index(i pulumi.IntInput) GetIpsecServe
 }
 
 type GetIpsecServersServerIkeConfig struct {
-	// The IKE authentication algorithm.
+	// (String) The IKE authentication algorithm.
 	IkeAuthAlg string `pulumi:"ikeAuthAlg"`
-	// The IKE encryption algorithm.
+	// (String) The IKE encryption algorithm.
 	IkeEncAlg string `pulumi:"ikeEncAlg"`
-	// The IKE lifetime. Unit: seconds.
+	// (Int) The IKE lifetime. Unit: seconds.
 	IkeLifetime int `pulumi:"ikeLifetime"`
-	// The IKE negotiation mode.
+	// (String) The IKE negotiation mode.
 	IkeMode string `pulumi:"ikeMode"`
-	// Diffie-Hellman key exchange algorithm.
+	// (String) Diffie-Hellman key exchange algorithm.
 	IkePfs string `pulumi:"ikePfs"`
-	// The IKE version.
+	// (String) The IKE version.
 	IkeVersion string `pulumi:"ikeVersion"`
-	// IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+	// (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
 	LocalId string `pulumi:"localId"`
-	// The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+	// (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
 	RemoteId string `pulumi:"remoteId"`
 }
 
@@ -5371,21 +5620,21 @@ type GetIpsecServersServerIkeConfigInput interface {
 }
 
 type GetIpsecServersServerIkeConfigArgs struct {
-	// The IKE authentication algorithm.
+	// (String) The IKE authentication algorithm.
 	IkeAuthAlg pulumi.StringInput `pulumi:"ikeAuthAlg"`
-	// The IKE encryption algorithm.
+	// (String) The IKE encryption algorithm.
 	IkeEncAlg pulumi.StringInput `pulumi:"ikeEncAlg"`
-	// The IKE lifetime. Unit: seconds.
+	// (Int) The IKE lifetime. Unit: seconds.
 	IkeLifetime pulumi.IntInput `pulumi:"ikeLifetime"`
-	// The IKE negotiation mode.
+	// (String) The IKE negotiation mode.
 	IkeMode pulumi.StringInput `pulumi:"ikeMode"`
-	// Diffie-Hellman key exchange algorithm.
+	// (String) Diffie-Hellman key exchange algorithm.
 	IkePfs pulumi.StringInput `pulumi:"ikePfs"`
-	// The IKE version.
+	// (String) The IKE version.
 	IkeVersion pulumi.StringInput `pulumi:"ikeVersion"`
-	// IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+	// (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
 	LocalId pulumi.StringInput `pulumi:"localId"`
-	// The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+	// (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
 	RemoteId pulumi.StringInput `pulumi:"remoteId"`
 }
 
@@ -5440,42 +5689,42 @@ func (o GetIpsecServersServerIkeConfigOutput) ToGetIpsecServersServerIkeConfigOu
 	return o
 }
 
-// The IKE authentication algorithm.
+// (String) The IKE authentication algorithm.
 func (o GetIpsecServersServerIkeConfigOutput) IkeAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) string { return v.IkeAuthAlg }).(pulumi.StringOutput)
 }
 
-// The IKE encryption algorithm.
+// (String) The IKE encryption algorithm.
 func (o GetIpsecServersServerIkeConfigOutput) IkeEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) string { return v.IkeEncAlg }).(pulumi.StringOutput)
 }
 
-// The IKE lifetime. Unit: seconds.
+// (Int) The IKE lifetime. Unit: seconds.
 func (o GetIpsecServersServerIkeConfigOutput) IkeLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) int { return v.IkeLifetime }).(pulumi.IntOutput)
 }
 
-// The IKE negotiation mode.
+// (String) The IKE negotiation mode.
 func (o GetIpsecServersServerIkeConfigOutput) IkeMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) string { return v.IkeMode }).(pulumi.StringOutput)
 }
 
-// Diffie-Hellman key exchange algorithm.
+// (String) Diffie-Hellman key exchange algorithm.
 func (o GetIpsecServersServerIkeConfigOutput) IkePfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) string { return v.IkePfs }).(pulumi.StringOutput)
 }
 
-// The IKE version.
+// (String) The IKE version.
 func (o GetIpsecServersServerIkeConfigOutput) IkeVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) string { return v.IkeVersion }).(pulumi.StringOutput)
 }
 
-// IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+// (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
 func (o GetIpsecServersServerIkeConfigOutput) LocalId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) string { return v.LocalId }).(pulumi.StringOutput)
 }
 
-// The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+// (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
 func (o GetIpsecServersServerIkeConfigOutput) RemoteId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIkeConfig) string { return v.RemoteId }).(pulumi.StringOutput)
 }
@@ -5501,13 +5750,13 @@ func (o GetIpsecServersServerIkeConfigArrayOutput) Index(i pulumi.IntInput) GetI
 }
 
 type GetIpsecServersServerIpsecConfig struct {
-	// IPsec authentication algorithm.
+	// (String) IPsec authentication algorithm.
 	IpsecAuthAlg string `pulumi:"ipsecAuthAlg"`
-	// IPsec encryption algorithm.
+	// (String) IPsec encryption algorithm.
 	IpsecEncAlg string `pulumi:"ipsecEncAlg"`
-	// IPsec survival time. Unit: seconds.
+	// (Int) IPsec survival time. Unit: seconds.
 	IpsecLifetime int `pulumi:"ipsecLifetime"`
-	// Diffie-Hellman key exchange algorithm.
+	// (String) Diffie-Hellman key exchange algorithm.
 	IpsecPfs string `pulumi:"ipsecPfs"`
 }
 
@@ -5523,13 +5772,13 @@ type GetIpsecServersServerIpsecConfigInput interface {
 }
 
 type GetIpsecServersServerIpsecConfigArgs struct {
-	// IPsec authentication algorithm.
+	// (String) IPsec authentication algorithm.
 	IpsecAuthAlg pulumi.StringInput `pulumi:"ipsecAuthAlg"`
-	// IPsec encryption algorithm.
+	// (String) IPsec encryption algorithm.
 	IpsecEncAlg pulumi.StringInput `pulumi:"ipsecEncAlg"`
-	// IPsec survival time. Unit: seconds.
+	// (Int) IPsec survival time. Unit: seconds.
 	IpsecLifetime pulumi.IntInput `pulumi:"ipsecLifetime"`
-	// Diffie-Hellman key exchange algorithm.
+	// (String) Diffie-Hellman key exchange algorithm.
 	IpsecPfs pulumi.StringInput `pulumi:"ipsecPfs"`
 }
 
@@ -5584,22 +5833,22 @@ func (o GetIpsecServersServerIpsecConfigOutput) ToGetIpsecServersServerIpsecConf
 	return o
 }
 
-// IPsec authentication algorithm.
+// (String) IPsec authentication algorithm.
 func (o GetIpsecServersServerIpsecConfigOutput) IpsecAuthAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIpsecConfig) string { return v.IpsecAuthAlg }).(pulumi.StringOutput)
 }
 
-// IPsec encryption algorithm.
+// (String) IPsec encryption algorithm.
 func (o GetIpsecServersServerIpsecConfigOutput) IpsecEncAlg() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIpsecConfig) string { return v.IpsecEncAlg }).(pulumi.StringOutput)
 }
 
-// IPsec survival time. Unit: seconds.
+// (Int) IPsec survival time. Unit: seconds.
 func (o GetIpsecServersServerIpsecConfigOutput) IpsecLifetime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIpsecConfig) int { return v.IpsecLifetime }).(pulumi.IntOutput)
 }
 
-// Diffie-Hellman key exchange algorithm.
+// (String) Diffie-Hellman key exchange algorithm.
 func (o GetIpsecServersServerIpsecConfigOutput) IpsecPfs() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpsecServersServerIpsecConfig) string { return v.IpsecPfs }).(pulumi.StringOutput)
 }
@@ -5625,21 +5874,21 @@ func (o GetIpsecServersServerIpsecConfigArrayOutput) Index(i pulumi.IntInput) Ge
 }
 
 type GetIpv4GatewaysGateway struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// Indicates whether the IPv4 gateway is activated.
+	// (Bool) Indicates whether the IPv4 gateway is activated.
 	Enabled bool `pulumi:"enabled"`
-	// The ID of the Ipv4 Gateway.
+	// (String) The ID of the Ipv4 Gateway.
 	Id string `pulumi:"id"`
-	// The description of the IPv4 gateway.
+	// (String) The description of the IPv4 gateway.
 	Ipv4GatewayDescription string `pulumi:"ipv4GatewayDescription"`
-	// The resource attribute field that represents the resource level 1 ID.
+	// (String) The resource attribute field that represents the resource level 1 ID.
 	Ipv4GatewayId string `pulumi:"ipv4GatewayId"`
 	// The name of the IPv4 gateway.
 	Ipv4GatewayName string `pulumi:"ipv4GatewayName"`
-	// ID of the route table associated with IPv4 Gateway.
+	// (String) ID of the route table associated with IPv4 Gateway.
 	Ipv4GatewayRouteTableId string `pulumi:"ipv4GatewayRouteTableId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
 	Status string `pulumi:"status"`
 	// The ID of the VPC associated with the IPv4 Gateway.
 	VpcId string `pulumi:"vpcId"`
@@ -5657,21 +5906,21 @@ type GetIpv4GatewaysGatewayInput interface {
 }
 
 type GetIpv4GatewaysGatewayArgs struct {
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// Indicates whether the IPv4 gateway is activated.
+	// (Bool) Indicates whether the IPv4 gateway is activated.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The ID of the Ipv4 Gateway.
+	// (String) The ID of the Ipv4 Gateway.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The description of the IPv4 gateway.
+	// (String) The description of the IPv4 gateway.
 	Ipv4GatewayDescription pulumi.StringInput `pulumi:"ipv4GatewayDescription"`
-	// The resource attribute field that represents the resource level 1 ID.
+	// (String) The resource attribute field that represents the resource level 1 ID.
 	Ipv4GatewayId pulumi.StringInput `pulumi:"ipv4GatewayId"`
 	// The name of the IPv4 gateway.
 	Ipv4GatewayName pulumi.StringInput `pulumi:"ipv4GatewayName"`
-	// ID of the route table associated with IPv4 Gateway.
+	// (String) ID of the route table associated with IPv4 Gateway.
 	Ipv4GatewayRouteTableId pulumi.StringInput `pulumi:"ipv4GatewayRouteTableId"`
-	// The status of the resource.
+	// The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the VPC associated with the IPv4 Gateway.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -5728,27 +5977,27 @@ func (o GetIpv4GatewaysGatewayOutput) ToGetIpv4GatewaysGatewayOutputWithContext(
 	return o
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetIpv4GatewaysGatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Indicates whether the IPv4 gateway is activated.
+// (Bool) Indicates whether the IPv4 gateway is activated.
 func (o GetIpv4GatewaysGatewayOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the Ipv4 Gateway.
+// (String) The ID of the Ipv4 Gateway.
 func (o GetIpv4GatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The description of the IPv4 gateway.
+// (String) The description of the IPv4 gateway.
 func (o GetIpv4GatewaysGatewayOutput) Ipv4GatewayDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) string { return v.Ipv4GatewayDescription }).(pulumi.StringOutput)
 }
 
-// The resource attribute field that represents the resource level 1 ID.
+// (String) The resource attribute field that represents the resource level 1 ID.
 func (o GetIpv4GatewaysGatewayOutput) Ipv4GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) string { return v.Ipv4GatewayId }).(pulumi.StringOutput)
 }
@@ -5758,12 +6007,12 @@ func (o GetIpv4GatewaysGatewayOutput) Ipv4GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) string { return v.Ipv4GatewayName }).(pulumi.StringOutput)
 }
 
-// ID of the route table associated with IPv4 Gateway.
+// (String) ID of the route table associated with IPv4 Gateway.
 func (o GetIpv4GatewaysGatewayOutput) Ipv4GatewayRouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) string { return v.Ipv4GatewayRouteTableId }).(pulumi.StringOutput)
 }
 
-// The status of the resource.
+// The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
 func (o GetIpv4GatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv4GatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5796,23 +6045,25 @@ func (o GetIpv4GatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetIpv4Gatew
 type GetIpv6AddressesAddress struct {
 	// The ID of the instance that is assigned the IPv6 address.
 	AssociatedInstanceId string `pulumi:"associatedInstanceId"`
-	// The type of the instance that is assigned the IPv6 address.
+	// (String) The type of the instance that is assigned the IPv6 address.
 	AssociatedInstanceType string `pulumi:"associatedInstanceType"`
-	// The time when the IPv6 address was created.
+	// (String) The time when the IPv6 address was created.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Ipv6 Address.
+	// (String) The ID of the Ipv6 Address.
 	Id string `pulumi:"id"`
-	// The address of the Ipv6 Address.
+	// (String) The address of the Ipv6 Address.
 	Ipv6Address string `pulumi:"ipv6Address"`
-	// The ID of the IPv6 address.
+	// (String) The ID of the IPv6 address.
 	Ipv6AddressId string `pulumi:"ipv6AddressId"`
-	// The name of the IPv6 address.
+	// (String) The name of the IPv6 address.
 	Ipv6AddressName string `pulumi:"ipv6AddressName"`
-	// The ID of the IPv6 gateway to which the IPv6 address belongs.
+	// (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
 	Ipv6GatewayId string `pulumi:"ipv6GatewayId"`
-	// The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+	// (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
 	NetworkType string `pulumi:"networkType"`
 	// The status of the IPv6 address. Valid values:`Pending` or `Available`.
+	// - `Pending`: The IPv6 address is being configured.
+	// - `Available`: The IPv6 address is available.
 	Status string `pulumi:"status"`
 	// The ID of the VPC to which the IPv6 address belongs.
 	VpcId string `pulumi:"vpcId"`
@@ -5834,23 +6085,25 @@ type GetIpv6AddressesAddressInput interface {
 type GetIpv6AddressesAddressArgs struct {
 	// The ID of the instance that is assigned the IPv6 address.
 	AssociatedInstanceId pulumi.StringInput `pulumi:"associatedInstanceId"`
-	// The type of the instance that is assigned the IPv6 address.
+	// (String) The type of the instance that is assigned the IPv6 address.
 	AssociatedInstanceType pulumi.StringInput `pulumi:"associatedInstanceType"`
-	// The time when the IPv6 address was created.
+	// (String) The time when the IPv6 address was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Ipv6 Address.
+	// (String) The ID of the Ipv6 Address.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The address of the Ipv6 Address.
+	// (String) The address of the Ipv6 Address.
 	Ipv6Address pulumi.StringInput `pulumi:"ipv6Address"`
-	// The ID of the IPv6 address.
+	// (String) The ID of the IPv6 address.
 	Ipv6AddressId pulumi.StringInput `pulumi:"ipv6AddressId"`
-	// The name of the IPv6 address.
+	// (String) The name of the IPv6 address.
 	Ipv6AddressName pulumi.StringInput `pulumi:"ipv6AddressName"`
-	// The ID of the IPv6 gateway to which the IPv6 address belongs.
+	// (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
 	Ipv6GatewayId pulumi.StringInput `pulumi:"ipv6GatewayId"`
-	// The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+	// (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// The status of the IPv6 address. Valid values:`Pending` or `Available`.
+	// - `Pending`: The IPv6 address is being configured.
+	// - `Available`: The IPv6 address is available.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the VPC to which the IPv6 address belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -5914,47 +6167,49 @@ func (o GetIpv6AddressesAddressOutput) AssociatedInstanceId() pulumi.StringOutpu
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.AssociatedInstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the instance that is assigned the IPv6 address.
+// (String) The type of the instance that is assigned the IPv6 address.
 func (o GetIpv6AddressesAddressOutput) AssociatedInstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.AssociatedInstanceType }).(pulumi.StringOutput)
 }
 
-// The time when the IPv6 address was created.
+// (String) The time when the IPv6 address was created.
 func (o GetIpv6AddressesAddressOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Ipv6 Address.
+// (String) The ID of the Ipv6 Address.
 func (o GetIpv6AddressesAddressOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The address of the Ipv6 Address.
+// (String) The address of the Ipv6 Address.
 func (o GetIpv6AddressesAddressOutput) Ipv6Address() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.Ipv6Address }).(pulumi.StringOutput)
 }
 
-// The ID of the IPv6 address.
+// (String) The ID of the IPv6 address.
 func (o GetIpv6AddressesAddressOutput) Ipv6AddressId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.Ipv6AddressId }).(pulumi.StringOutput)
 }
 
-// The name of the IPv6 address.
+// (String) The name of the IPv6 address.
 func (o GetIpv6AddressesAddressOutput) Ipv6AddressName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.Ipv6AddressName }).(pulumi.StringOutput)
 }
 
-// The ID of the IPv6 gateway to which the IPv6 address belongs.
+// (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
 func (o GetIpv6AddressesAddressOutput) Ipv6GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.Ipv6GatewayId }).(pulumi.StringOutput)
 }
 
-// The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+// (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
 func (o GetIpv6AddressesAddressOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.NetworkType }).(pulumi.StringOutput)
 }
 
 // The status of the IPv6 address. Valid values:`Pending` or `Available`.
+// - `Pending`: The IPv6 address is being configured.
+// - `Available`: The IPv6 address is available.
 func (o GetIpv6AddressesAddressOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6AddressesAddress) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -5990,9 +6245,9 @@ func (o GetIpv6AddressesAddressArrayOutput) Index(i pulumi.IntInput) GetIpv6Addr
 }
 
 type GetIpv6CidrBlocksBlock struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The additional IPv6 CIDR block to be removed.
+	// (String) The additional IPv6 CIDR block to be removed.
 	Ipv6CidrBlock string `pulumi:"ipv6CidrBlock"`
 }
 
@@ -6008,9 +6263,9 @@ type GetIpv6CidrBlocksBlockInput interface {
 }
 
 type GetIpv6CidrBlocksBlockArgs struct {
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The additional IPv6 CIDR block to be removed.
+	// (String) The additional IPv6 CIDR block to be removed.
 	Ipv6CidrBlock pulumi.StringInput `pulumi:"ipv6CidrBlock"`
 }
 
@@ -6065,12 +6320,12 @@ func (o GetIpv6CidrBlocksBlockOutput) ToGetIpv6CidrBlocksBlockOutputWithContext(
 	return o
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetIpv6CidrBlocksBlockOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6CidrBlocksBlock) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The additional IPv6 CIDR block to be removed.
+// (String) The additional IPv6 CIDR block to be removed.
 func (o GetIpv6CidrBlocksBlockOutput) Ipv6CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6CidrBlocksBlock) string { return v.Ipv6CidrBlock }).(pulumi.StringOutput)
 }
@@ -6096,21 +6351,21 @@ func (o GetIpv6CidrBlocksBlockArrayOutput) Index(i pulumi.IntInput) GetIpv6CidrB
 }
 
 type GetIpv6EgressRulesRule struct {
-	// The description of the egress-only rule.
+	// (String) The description of the egress-only rule.
 	Description string `pulumi:"description"`
-	// The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
+	// (String) The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
 	Id string `pulumi:"id"`
-	// The ID of the instance to which the egress-only rule is applied.
+	// The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the instance to which the egress-only rule is applied.
+	// (String) The type of the instance to which the egress-only rule is applied.
 	InstanceType string `pulumi:"instanceType"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	Ipv6EgressRuleId string `pulumi:"ipv6EgressRuleId"`
 	// The name of the resource.
 	Ipv6EgressRuleName string `pulumi:"ipv6EgressRuleName"`
 	// The ID of the IPv6 gateway.
 	Ipv6GatewayId string `pulumi:"ipv6GatewayId"`
-	// The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+	// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
 	Status string `pulumi:"status"`
 }
 
@@ -6126,21 +6381,21 @@ type GetIpv6EgressRulesRuleInput interface {
 }
 
 type GetIpv6EgressRulesRuleArgs struct {
-	// The description of the egress-only rule.
+	// (String) The description of the egress-only rule.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
+	// (String) The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of the instance to which the egress-only rule is applied.
+	// The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The type of the instance to which the egress-only rule is applied.
+	// (String) The type of the instance to which the egress-only rule is applied.
 	InstanceType pulumi.StringInput `pulumi:"instanceType"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	Ipv6EgressRuleId pulumi.StringInput `pulumi:"ipv6EgressRuleId"`
 	// The name of the resource.
 	Ipv6EgressRuleName pulumi.StringInput `pulumi:"ipv6EgressRuleName"`
 	// The ID of the IPv6 gateway.
 	Ipv6GatewayId pulumi.StringInput `pulumi:"ipv6GatewayId"`
-	// The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+	// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6195,27 +6450,27 @@ func (o GetIpv6EgressRulesRuleOutput) ToGetIpv6EgressRulesRuleOutputWithContext(
 	return o
 }
 
-// The description of the egress-only rule.
+// (String) The description of the egress-only rule.
 func (o GetIpv6EgressRulesRuleOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesRule) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
+// (String) The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
 func (o GetIpv6EgressRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of the instance to which the egress-only rule is applied.
+// The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
 func (o GetIpv6EgressRulesRuleOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesRule) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the instance to which the egress-only rule is applied.
+// (String) The type of the instance to which the egress-only rule is applied.
 func (o GetIpv6EgressRulesRuleOutput) InstanceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesRule) string { return v.InstanceType }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetIpv6EgressRulesRuleOutput) Ipv6EgressRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesRule) string { return v.Ipv6EgressRuleId }).(pulumi.StringOutput)
 }
@@ -6230,7 +6485,7 @@ func (o GetIpv6EgressRulesRuleOutput) Ipv6GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesRule) string { return v.Ipv6GatewayId }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
 func (o GetIpv6EgressRulesRuleOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6EgressRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6256,25 +6511,25 @@ func (o GetIpv6EgressRulesRuleArrayOutput) Index(i pulumi.IntInput) GetIpv6Egres
 }
 
 type GetIpv6GatewaysGateway struct {
-	// The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+	// (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the IPv6 gateway.
+	// (String) The description of the IPv6 gateway.
 	Description string `pulumi:"description"`
-	// The time when the IPv6 gateway expires.
+	// (String) The time when the IPv6 gateway expires.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The ID of the Ipv6 Gateway.
+	// (String) The ID of the Ipv6 Gateway.
 	Id string `pulumi:"id"`
-	// The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+	// (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
 	InstanceChargeType string `pulumi:"instanceChargeType"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	Ipv6GatewayId string `pulumi:"ipv6GatewayId"`
 	// The name of the IPv6 gateway.
 	Ipv6GatewayName string `pulumi:"ipv6GatewayName"`
-	// The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+	// (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
 	Spec string `pulumi:"spec"`
-	// The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+	// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
 	Status string `pulumi:"status"`
 	// The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
 	VpcId string `pulumi:"vpcId"`
@@ -6292,25 +6547,25 @@ type GetIpv6GatewaysGatewayInput interface {
 }
 
 type GetIpv6GatewaysGatewayArgs struct {
-	// The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+	// (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the IPv6 gateway.
+	// (String) The description of the IPv6 gateway.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The time when the IPv6 gateway expires.
+	// (String) The time when the IPv6 gateway expires.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The ID of the Ipv6 Gateway.
+	// (String) The ID of the Ipv6 Gateway.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+	// (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
 	InstanceChargeType pulumi.StringInput `pulumi:"instanceChargeType"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	Ipv6GatewayId pulumi.StringInput `pulumi:"ipv6GatewayId"`
 	// The name of the IPv6 gateway.
 	Ipv6GatewayName pulumi.StringInput `pulumi:"ipv6GatewayName"`
-	// The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+	// (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
 	Spec pulumi.StringInput `pulumi:"spec"`
-	// The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+	// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -6367,37 +6622,37 @@ func (o GetIpv6GatewaysGatewayOutput) ToGetIpv6GatewaysGatewayOutputWithContext(
 	return o
 }
 
-// The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+// (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
 func (o GetIpv6GatewaysGatewayOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetIpv6GatewaysGatewayOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the IPv6 gateway.
+// (String) The description of the IPv6 gateway.
 func (o GetIpv6GatewaysGatewayOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The time when the IPv6 gateway expires.
+// (String) The time when the IPv6 gateway expires.
 func (o GetIpv6GatewaysGatewayOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Ipv6 Gateway.
+// (String) The ID of the Ipv6 Gateway.
 func (o GetIpv6GatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+// (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
 func (o GetIpv6GatewaysGatewayOutput) InstanceChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.InstanceChargeType }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetIpv6GatewaysGatewayOutput) Ipv6GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.Ipv6GatewayId }).(pulumi.StringOutput)
 }
@@ -6407,12 +6662,12 @@ func (o GetIpv6GatewaysGatewayOutput) Ipv6GatewayName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.Ipv6GatewayName }).(pulumi.StringOutput)
 }
 
-// The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+// (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
 func (o GetIpv6GatewaysGatewayOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.Spec }).(pulumi.StringOutput)
 }
 
-// The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+// The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
 func (o GetIpv6GatewaysGatewayOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6GatewaysGateway) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6443,21 +6698,21 @@ func (o GetIpv6GatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetIpv6Gatew
 }
 
 type GetIpv6InternetBandwidthsBandwidth struct {
-	// The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+	// (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The ID of the Ipv6 Internet Bandwidth.
+	// (String) The ID of the Ipv6 Internet Bandwidth.
 	Id string `pulumi:"id"`
-	// The metering method of the Internet bandwidth resources of the IPv6 gateway.
+	// (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
 	InternetChargeType string `pulumi:"internetChargeType"`
 	// The ID of the IPv6 address.
 	Ipv6AddressId string `pulumi:"ipv6AddressId"`
-	// The ID of the IPv6 gateway.
+	// (String) The ID of the IPv6 gateway.
 	Ipv6GatewayId string `pulumi:"ipv6GatewayId"`
 	// The ID of the Ipv6 Internet Bandwidth.
 	Ipv6InternetBandwidthId string `pulumi:"ipv6InternetBandwidthId"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType string `pulumi:"paymentType"`
-	// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+	// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
 	Status string `pulumi:"status"`
 }
 
@@ -6473,21 +6728,21 @@ type GetIpv6InternetBandwidthsBandwidthInput interface {
 }
 
 type GetIpv6InternetBandwidthsBandwidthArgs struct {
-	// The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+	// (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The ID of the Ipv6 Internet Bandwidth.
+	// (String) The ID of the Ipv6 Internet Bandwidth.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The metering method of the Internet bandwidth resources of the IPv6 gateway.
+	// (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
 	// The ID of the IPv6 address.
 	Ipv6AddressId pulumi.StringInput `pulumi:"ipv6AddressId"`
-	// The ID of the IPv6 gateway.
+	// (String) The ID of the IPv6 gateway.
 	Ipv6GatewayId pulumi.StringInput `pulumi:"ipv6GatewayId"`
 	// The ID of the Ipv6 Internet Bandwidth.
 	Ipv6InternetBandwidthId pulumi.StringInput `pulumi:"ipv6InternetBandwidthId"`
-	// The payment type of the resource.
+	// (String) The payment type of the resource.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
-	// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+	// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -6542,17 +6797,17 @@ func (o GetIpv6InternetBandwidthsBandwidthOutput) ToGetIpv6InternetBandwidthsBan
 	return o
 }
 
-// The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+// (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
 func (o GetIpv6InternetBandwidthsBandwidthOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The ID of the Ipv6 Internet Bandwidth.
+// (String) The ID of the Ipv6 Internet Bandwidth.
 func (o GetIpv6InternetBandwidthsBandwidthOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The metering method of the Internet bandwidth resources of the IPv6 gateway.
+// (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
 func (o GetIpv6InternetBandwidthsBandwidthOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
@@ -6562,7 +6817,7 @@ func (o GetIpv6InternetBandwidthsBandwidthOutput) Ipv6AddressId() pulumi.StringO
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) string { return v.Ipv6AddressId }).(pulumi.StringOutput)
 }
 
-// The ID of the IPv6 gateway.
+// (String) The ID of the IPv6 gateway.
 func (o GetIpv6InternetBandwidthsBandwidthOutput) Ipv6GatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) string { return v.Ipv6GatewayId }).(pulumi.StringOutput)
 }
@@ -6572,12 +6827,12 @@ func (o GetIpv6InternetBandwidthsBandwidthOutput) Ipv6InternetBandwidthId() pulu
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) string { return v.Ipv6InternetBandwidthId }).(pulumi.StringOutput)
 }
 
-// The payment type of the resource.
+// (String) The payment type of the resource.
 func (o GetIpv6InternetBandwidthsBandwidthOutput) PaymentType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) string { return v.PaymentType }).(pulumi.StringOutput)
 }
 
-// The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+// The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
 func (o GetIpv6InternetBandwidthsBandwidthOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetIpv6InternetBandwidthsBandwidth) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -6603,41 +6858,41 @@ func (o GetIpv6InternetBandwidthsBandwidthArrayOutput) Index(i pulumi.IntInput) 
 }
 
 type GetNatGatewaysGateway struct {
-	// The state of the NAT gateway.
+	// (String) The state of the NAT gateway.
 	BusinessStatus string `pulumi:"businessStatus"`
-	// Indicates whether deletion protection is enabled.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection bool `pulumi:"deletionProtection"`
-	// The description of the NAT gateway.
+	// (String) The description of the NAT gateway.
 	Description string `pulumi:"description"`
-	// Indicates whether the traffic monitoring feature is enabled.
+	// (Bool) Indicates whether the traffic monitoring feature is enabled.
 	EcsMetricEnabled bool `pulumi:"ecsMetricEnabled"`
-	// The time when the NAT gateway expires.
+	// (String) The time when the NAT gateway expires.
 	ExpiredTime string `pulumi:"expiredTime"`
-	// The ID of the DNAT table.
+	// (List) The ID of the DNAT table.
 	ForwardTableIds []string `pulumi:"forwardTableIds"`
-	// The ID of the NAT gateway.
+	// (String) The ID of the NAT gateway.
 	Id string `pulumi:"id"`
-	// The metering method of the NAT gateway.
+	// (String) The metering method of the NAT gateway.
 	InternetChargeType string `pulumi:"internetChargeType"`
-	// The ip address of the bind eip.
+	// (List) The ip address of the bind eip.
 	IpLists []string `pulumi:"ipLists"`
-	// Name of the NAT gateway.
+	// (String) Name of the NAT gateway.
 	Name string `pulumi:"name"`
-	// The ID of the NAT gateway.
+	// (String) The ID of the NAT gateway.
 	NatGatewayId string `pulumi:"natGatewayId"`
 	// The name of NAT gateway.
 	NatGatewayName string `pulumi:"natGatewayName"`
 	// The nat type of NAT gateway. Valid values `Enhanced` and `Normal`.
 	NatType string `pulumi:"natType"`
-	// (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
+	// (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
 	NetworkType string `pulumi:"networkType"`
 	// The payment type of NAT gateway. Valid values `PayAsYouGo` and `Subscription`.
 	PaymentType string `pulumi:"paymentType"`
 	// The resource group id of NAT gateway.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The ID of the SNAT table that is associated with the NAT gateway.
+	// (List) The ID of the SNAT table that is associated with the NAT gateway.
 	SnatTableIds []string `pulumi:"snatTableIds"`
-	// The specification of the NAT gateway.
+	// (String) The specification of the NAT gateway.
 	Spec string `pulumi:"spec"`
 	// The specification of NAT gateway. Valid values `Middle`, `Large`, `Small` and `XLarge.1`. Default value is `Small`.
 	Specification string `pulumi:"specification"`
@@ -6647,7 +6902,7 @@ type GetNatGatewaysGateway struct {
 	Tags map[string]string `pulumi:"tags"`
 	// The ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
-	// The ID of the vSwitch to which the NAT gateway belongs.
+	// (String) The ID of the vSwitch to which the NAT gateway belongs.
 	VswitchId string `pulumi:"vswitchId"`
 }
 
@@ -6663,41 +6918,41 @@ type GetNatGatewaysGatewayInput interface {
 }
 
 type GetNatGatewaysGatewayArgs struct {
-	// The state of the NAT gateway.
+	// (String) The state of the NAT gateway.
 	BusinessStatus pulumi.StringInput `pulumi:"businessStatus"`
-	// Indicates whether deletion protection is enabled.
+	// (Bool) Indicates whether deletion protection is enabled.
 	DeletionProtection pulumi.BoolInput `pulumi:"deletionProtection"`
-	// The description of the NAT gateway.
+	// (String) The description of the NAT gateway.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Indicates whether the traffic monitoring feature is enabled.
+	// (Bool) Indicates whether the traffic monitoring feature is enabled.
 	EcsMetricEnabled pulumi.BoolInput `pulumi:"ecsMetricEnabled"`
-	// The time when the NAT gateway expires.
+	// (String) The time when the NAT gateway expires.
 	ExpiredTime pulumi.StringInput `pulumi:"expiredTime"`
-	// The ID of the DNAT table.
+	// (List) The ID of the DNAT table.
 	ForwardTableIds pulumi.StringArrayInput `pulumi:"forwardTableIds"`
-	// The ID of the NAT gateway.
+	// (String) The ID of the NAT gateway.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The metering method of the NAT gateway.
+	// (String) The metering method of the NAT gateway.
 	InternetChargeType pulumi.StringInput `pulumi:"internetChargeType"`
-	// The ip address of the bind eip.
+	// (List) The ip address of the bind eip.
 	IpLists pulumi.StringArrayInput `pulumi:"ipLists"`
-	// Name of the NAT gateway.
+	// (String) Name of the NAT gateway.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The ID of the NAT gateway.
+	// (String) The ID of the NAT gateway.
 	NatGatewayId pulumi.StringInput `pulumi:"natGatewayId"`
 	// The name of NAT gateway.
 	NatGatewayName pulumi.StringInput `pulumi:"natGatewayName"`
 	// The nat type of NAT gateway. Valid values `Enhanced` and `Normal`.
 	NatType pulumi.StringInput `pulumi:"natType"`
-	// (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
+	// (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
 	NetworkType pulumi.StringInput `pulumi:"networkType"`
 	// The payment type of NAT gateway. Valid values `PayAsYouGo` and `Subscription`.
 	PaymentType pulumi.StringInput `pulumi:"paymentType"`
 	// The resource group id of NAT gateway.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The ID of the SNAT table that is associated with the NAT gateway.
+	// (List) The ID of the SNAT table that is associated with the NAT gateway.
 	SnatTableIds pulumi.StringArrayInput `pulumi:"snatTableIds"`
-	// The specification of the NAT gateway.
+	// (String) The specification of the NAT gateway.
 	Spec pulumi.StringInput `pulumi:"spec"`
 	// The specification of NAT gateway. Valid values `Middle`, `Large`, `Small` and `XLarge.1`. Default value is `Small`.
 	Specification pulumi.StringInput `pulumi:"specification"`
@@ -6707,7 +6962,7 @@ type GetNatGatewaysGatewayArgs struct {
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// The ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// The ID of the vSwitch to which the NAT gateway belongs.
+	// (String) The ID of the vSwitch to which the NAT gateway belongs.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 }
 
@@ -6762,57 +7017,57 @@ func (o GetNatGatewaysGatewayOutput) ToGetNatGatewaysGatewayOutputWithContext(ct
 	return o
 }
 
-// The state of the NAT gateway.
+// (String) The state of the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) BusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.BusinessStatus }).(pulumi.StringOutput)
 }
 
-// Indicates whether deletion protection is enabled.
+// (Bool) Indicates whether deletion protection is enabled.
 func (o GetNatGatewaysGatewayOutput) DeletionProtection() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) bool { return v.DeletionProtection }).(pulumi.BoolOutput)
 }
 
-// The description of the NAT gateway.
+// (String) The description of the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Indicates whether the traffic monitoring feature is enabled.
+// (Bool) Indicates whether the traffic monitoring feature is enabled.
 func (o GetNatGatewaysGatewayOutput) EcsMetricEnabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) bool { return v.EcsMetricEnabled }).(pulumi.BoolOutput)
 }
 
-// The time when the NAT gateway expires.
+// (String) The time when the NAT gateway expires.
 func (o GetNatGatewaysGatewayOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// The ID of the DNAT table.
+// (List) The ID of the DNAT table.
 func (o GetNatGatewaysGatewayOutput) ForwardTableIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) []string { return v.ForwardTableIds }).(pulumi.StringArrayOutput)
 }
 
-// The ID of the NAT gateway.
+// (String) The ID of the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The metering method of the NAT gateway.
+// (String) The metering method of the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) InternetChargeType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.InternetChargeType }).(pulumi.StringOutput)
 }
 
-// The ip address of the bind eip.
+// (List) The ip address of the bind eip.
 func (o GetNatGatewaysGatewayOutput) IpLists() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) []string { return v.IpLists }).(pulumi.StringArrayOutput)
 }
 
-// Name of the NAT gateway.
+// (String) Name of the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The ID of the NAT gateway.
+// (String) The ID of the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) NatGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.NatGatewayId }).(pulumi.StringOutput)
 }
@@ -6827,7 +7082,7 @@ func (o GetNatGatewaysGatewayOutput) NatType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.NatType }).(pulumi.StringOutput)
 }
 
-// (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
+// (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
 func (o GetNatGatewaysGatewayOutput) NetworkType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.NetworkType }).(pulumi.StringOutput)
 }
@@ -6842,12 +7097,12 @@ func (o GetNatGatewaysGatewayOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The ID of the SNAT table that is associated with the NAT gateway.
+// (List) The ID of the SNAT table that is associated with the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) SnatTableIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) []string { return v.SnatTableIds }).(pulumi.StringArrayOutput)
 }
 
-// The specification of the NAT gateway.
+// (String) The specification of the NAT gateway.
 func (o GetNatGatewaysGatewayOutput) Spec() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.Spec }).(pulumi.StringOutput)
 }
@@ -6872,7 +7127,7 @@ func (o GetNatGatewaysGatewayOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// The ID of the vSwitch to which the NAT gateway belongs.
+// (String) The ID of the vSwitch to which the NAT gateway belongs.
 func (o GetNatGatewaysGatewayOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatGatewaysGateway) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -6898,23 +7153,23 @@ func (o GetNatGatewaysGatewayArrayOutput) Index(i pulumi.IntInput) GetNatGateway
 }
 
 type GetNatIpCidrsCidr struct {
-	// The time when the CIDR block was created.
+	// (String) The time when the CIDR block was created.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Nat Ip Cidr.
+	// (String) The ID of the Nat Ip Cidr.
 	Id string `pulumi:"id"`
-	// Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+	// (Bool) Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
 	IsDefault bool `pulumi:"isDefault"`
-	// The ID of the VPC NAT gateway.
+	// NAT IP ADDRESS range to the security group of the Kafka VPC NAT gateway instance ID.
 	NatGatewayId string `pulumi:"natGatewayId"`
-	// The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
+	// (String) The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
 	NatIpCidr string `pulumi:"natIpCidr"`
-	// NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the`  http:// ` Or `https://` at the beginning.
+	// (String) NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the `http://` Or `https://` at the beginning.
 	NatIpCidrDescription string `pulumi:"natIpCidrDescription"`
-	// NAT IP ADDRESS instance ID.
+	// (String) NAT IP ADDRESS instance ID.
 	NatIpCidrId string `pulumi:"natIpCidrId"`
-	// NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
+	// The name of the CIDR block that you want to query. Support up to `20`.
 	NatIpCidrName string `pulumi:"natIpCidrName"`
-	// The status of the CIDR block of the NAT gateway. If the value is `Available`, the CIDR block is available.
+	// The status of the NAT IP address. Valid values:`Available`.
 	Status string `pulumi:"status"`
 }
 
@@ -6930,23 +7185,23 @@ type GetNatIpCidrsCidrInput interface {
 }
 
 type GetNatIpCidrsCidrArgs struct {
-	// The time when the CIDR block was created.
+	// (String) The time when the CIDR block was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Nat Ip Cidr.
+	// (String) The ID of the Nat Ip Cidr.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+	// (Bool) Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
 	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
-	// The ID of the VPC NAT gateway.
+	// NAT IP ADDRESS range to the security group of the Kafka VPC NAT gateway instance ID.
 	NatGatewayId pulumi.StringInput `pulumi:"natGatewayId"`
-	// The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
+	// (String) The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
 	NatIpCidr pulumi.StringInput `pulumi:"natIpCidr"`
-	// NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the`  http:// ` Or `https://` at the beginning.
+	// (String) NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the `http://` Or `https://` at the beginning.
 	NatIpCidrDescription pulumi.StringInput `pulumi:"natIpCidrDescription"`
-	// NAT IP ADDRESS instance ID.
+	// (String) NAT IP ADDRESS instance ID.
 	NatIpCidrId pulumi.StringInput `pulumi:"natIpCidrId"`
-	// NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
+	// The name of the CIDR block that you want to query. Support up to `20`.
 	NatIpCidrName pulumi.StringInput `pulumi:"natIpCidrName"`
-	// The status of the CIDR block of the NAT gateway. If the value is `Available`, the CIDR block is available.
+	// The status of the NAT IP address. Valid values:`Available`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -7001,47 +7256,47 @@ func (o GetNatIpCidrsCidrOutput) ToGetNatIpCidrsCidrOutputWithContext(ctx contex
 	return o
 }
 
-// The time when the CIDR block was created.
+// (String) The time when the CIDR block was created.
 func (o GetNatIpCidrsCidrOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Nat Ip Cidr.
+// (String) The ID of the Nat Ip Cidr.
 func (o GetNatIpCidrsCidrOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+// (Bool) Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
 func (o GetNatIpCidrsCidrOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
 
-// The ID of the VPC NAT gateway.
+// NAT IP ADDRESS range to the security group of the Kafka VPC NAT gateway instance ID.
 func (o GetNatIpCidrsCidrOutput) NatGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.NatGatewayId }).(pulumi.StringOutput)
 }
 
-// The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
+// (String) The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
 func (o GetNatIpCidrsCidrOutput) NatIpCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.NatIpCidr }).(pulumi.StringOutput)
 }
 
-// NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the`  http:// ` Or `https://` at the beginning.
+// (String) NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the `http://` Or `https://` at the beginning.
 func (o GetNatIpCidrsCidrOutput) NatIpCidrDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.NatIpCidrDescription }).(pulumi.StringOutput)
 }
 
-// NAT IP ADDRESS instance ID.
+// (String) NAT IP ADDRESS instance ID.
 func (o GetNatIpCidrsCidrOutput) NatIpCidrId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.NatIpCidrId }).(pulumi.StringOutput)
 }
 
-// NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
+// The name of the CIDR block that you want to query. Support up to `20`.
 func (o GetNatIpCidrsCidrOutput) NatIpCidrName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.NatIpCidrName }).(pulumi.StringOutput)
 }
 
-// The status of the CIDR block of the NAT gateway. If the value is `Available`, the CIDR block is available.
+// The status of the NAT IP address. Valid values:`Available`.
 func (o GetNatIpCidrsCidrOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpCidrsCidr) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -7067,21 +7322,21 @@ func (o GetNatIpCidrsCidrArrayOutput) Index(i pulumi.IntInput) GetNatIpCidrsCidr
 }
 
 type GetNatIpsIp struct {
-	// The ID of the Nat Ip.
+	// (String) The ID of the Nat Ip.
 	Id string `pulumi:"id"`
-	// Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+	// (Bool) Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
 	IsDefault bool `pulumi:"isDefault"`
-	// The ID of the Virtual Private Cloud (VPC) NAT gateway to which the NAT IP address belongs.
+	// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 	NatGatewayId string `pulumi:"natGatewayId"`
-	// The NAT IP address that is queried.
+	// (String) The NAT IP address that is queried.
 	NatIp string `pulumi:"natIp"`
-	// The CIDR block to which the NAT IP address belongs.
+	// NAT IP ADDRESS of the address segment.
 	NatIpCidr string `pulumi:"natIpCidr"`
-	// The description of the NAT IP address.
+	// (String) The description of the NAT IP address.
 	NatIpDescription string `pulumi:"natIpDescription"`
-	// The ID of the NAT IP address.
+	// (String) The ID of the NAT IP address.
 	NatIpId string `pulumi:"natIpId"`
-	// The name of the NAT IP address.
+	// NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
 	NatIpName string `pulumi:"natIpName"`
 	// The status of the NAT IP address. Valid values: `Available`, `Deleting` and `Creating`.
 	Status string `pulumi:"status"`
@@ -7099,21 +7354,21 @@ type GetNatIpsIpInput interface {
 }
 
 type GetNatIpsIpArgs struct {
-	// The ID of the Nat Ip.
+	// (String) The ID of the Nat Ip.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+	// (Bool) Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
 	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
-	// The ID of the Virtual Private Cloud (VPC) NAT gateway to which the NAT IP address belongs.
+	// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 	NatGatewayId pulumi.StringInput `pulumi:"natGatewayId"`
-	// The NAT IP address that is queried.
+	// (String) The NAT IP address that is queried.
 	NatIp pulumi.StringInput `pulumi:"natIp"`
-	// The CIDR block to which the NAT IP address belongs.
+	// NAT IP ADDRESS of the address segment.
 	NatIpCidr pulumi.StringInput `pulumi:"natIpCidr"`
-	// The description of the NAT IP address.
+	// (String) The description of the NAT IP address.
 	NatIpDescription pulumi.StringInput `pulumi:"natIpDescription"`
-	// The ID of the NAT IP address.
+	// (String) The ID of the NAT IP address.
 	NatIpId pulumi.StringInput `pulumi:"natIpId"`
-	// The name of the NAT IP address.
+	// NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
 	NatIpName pulumi.StringInput `pulumi:"natIpName"`
 	// The status of the NAT IP address. Valid values: `Available`, `Deleting` and `Creating`.
 	Status pulumi.StringInput `pulumi:"status"`
@@ -7170,42 +7425,42 @@ func (o GetNatIpsIpOutput) ToGetNatIpsIpOutputWithContext(ctx context.Context) G
 	return o
 }
 
-// The ID of the Nat Ip.
+// (String) The ID of the Nat Ip.
 func (o GetNatIpsIpOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpsIp) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+// (Bool) Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
 func (o GetNatIpsIpOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNatIpsIp) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
 
-// The ID of the Virtual Private Cloud (VPC) NAT gateway to which the NAT IP address belongs.
+// The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
 func (o GetNatIpsIpOutput) NatGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpsIp) string { return v.NatGatewayId }).(pulumi.StringOutput)
 }
 
-// The NAT IP address that is queried.
+// (String) The NAT IP address that is queried.
 func (o GetNatIpsIpOutput) NatIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpsIp) string { return v.NatIp }).(pulumi.StringOutput)
 }
 
-// The CIDR block to which the NAT IP address belongs.
+// NAT IP ADDRESS of the address segment.
 func (o GetNatIpsIpOutput) NatIpCidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpsIp) string { return v.NatIpCidr }).(pulumi.StringOutput)
 }
 
-// The description of the NAT IP address.
+// (String) The description of the NAT IP address.
 func (o GetNatIpsIpOutput) NatIpDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpsIp) string { return v.NatIpDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the NAT IP address.
+// (String) The ID of the NAT IP address.
 func (o GetNatIpsIpOutput) NatIpId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpsIp) string { return v.NatIpId }).(pulumi.StringOutput)
 }
 
-// The name of the NAT IP address.
+// NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
 func (o GetNatIpsIpOutput) NatIpName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNatIpsIp) string { return v.NatIpName }).(pulumi.StringOutput)
 }
@@ -7236,21 +7491,21 @@ func (o GetNatIpsIpArrayOutput) Index(i pulumi.IntInput) GetNatIpsIpOutput {
 }
 
 type GetNetworkAclsAcl struct {
-	// Description of network ACL information.
+	// (String) Description of the entry direction rule.
 	Description string `pulumi:"description"`
 	// Output direction rule information.
 	EgressAclEntries []GetNetworkAclsAclEgressAclEntry `pulumi:"egressAclEntries"`
-	// The ID of the Network Acl.
+	// (String) The ID of the Network Acl.
 	Id string `pulumi:"id"`
 	// Entry direction rule information.
 	IngressAclEntries []GetNetworkAclsAclIngressAclEntry `pulumi:"ingressAclEntries"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	NetworkAclId string `pulumi:"networkAclId"`
 	// The name of the network ACL.
 	NetworkAclName string `pulumi:"networkAclName"`
 	// The associated resource.
 	Resources []GetNetworkAclsAclResource `pulumi:"resources"`
-	// The state of the network ACL.
+	// The state of the network ACL. Valid values: `Available` and `Modifying`.
 	Status string `pulumi:"status"`
 	// The ID of the associated VPC.
 	VpcId string `pulumi:"vpcId"`
@@ -7268,21 +7523,21 @@ type GetNetworkAclsAclInput interface {
 }
 
 type GetNetworkAclsAclArgs struct {
-	// Description of network ACL information.
+	// (String) Description of the entry direction rule.
 	Description pulumi.StringInput `pulumi:"description"`
 	// Output direction rule information.
 	EgressAclEntries GetNetworkAclsAclEgressAclEntryArrayInput `pulumi:"egressAclEntries"`
-	// The ID of the Network Acl.
+	// (String) The ID of the Network Acl.
 	Id pulumi.StringInput `pulumi:"id"`
 	// Entry direction rule information.
 	IngressAclEntries GetNetworkAclsAclIngressAclEntryArrayInput `pulumi:"ingressAclEntries"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	NetworkAclId pulumi.StringInput `pulumi:"networkAclId"`
 	// The name of the network ACL.
 	NetworkAclName pulumi.StringInput `pulumi:"networkAclName"`
 	// The associated resource.
 	Resources GetNetworkAclsAclResourceArrayInput `pulumi:"resources"`
-	// The state of the network ACL.
+	// The state of the network ACL. Valid values: `Available` and `Modifying`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the associated VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
@@ -7339,7 +7594,7 @@ func (o GetNetworkAclsAclOutput) ToGetNetworkAclsAclOutputWithContext(ctx contex
 	return o
 }
 
-// Description of network ACL information.
+// (String) Description of the entry direction rule.
 func (o GetNetworkAclsAclOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAcl) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -7349,7 +7604,7 @@ func (o GetNetworkAclsAclOutput) EgressAclEntries() GetNetworkAclsAclEgressAclEn
 	return o.ApplyT(func(v GetNetworkAclsAcl) []GetNetworkAclsAclEgressAclEntry { return v.EgressAclEntries }).(GetNetworkAclsAclEgressAclEntryArrayOutput)
 }
 
-// The ID of the Network Acl.
+// (String) The ID of the Network Acl.
 func (o GetNetworkAclsAclOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAcl) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -7359,7 +7614,7 @@ func (o GetNetworkAclsAclOutput) IngressAclEntries() GetNetworkAclsAclIngressAcl
 	return o.ApplyT(func(v GetNetworkAclsAcl) []GetNetworkAclsAclIngressAclEntry { return v.IngressAclEntries }).(GetNetworkAclsAclIngressAclEntryArrayOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetNetworkAclsAclOutput) NetworkAclId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAcl) string { return v.NetworkAclId }).(pulumi.StringOutput)
 }
@@ -7374,7 +7629,7 @@ func (o GetNetworkAclsAclOutput) Resources() GetNetworkAclsAclResourceArrayOutpu
 	return o.ApplyT(func(v GetNetworkAclsAcl) []GetNetworkAclsAclResource { return v.Resources }).(GetNetworkAclsAclResourceArrayOutput)
 }
 
-// The state of the network ACL.
+// The state of the network ACL. Valid values: `Available` and `Modifying`.
 func (o GetNetworkAclsAclOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAcl) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -7405,17 +7660,17 @@ func (o GetNetworkAclsAclArrayOutput) Index(i pulumi.IntInput) GetNetworkAclsAcl
 }
 
 type GetNetworkAclsAclEgressAclEntry struct {
-	// Give the description information of the direction rule.
+	// (String) Description of the entry direction rule.
 	Description string `pulumi:"description"`
-	// The destination address segment.
+	// (String) The destination address segment.
 	DestinationCidrIp string `pulumi:"destinationCidrIp"`
-	// The name of the entry for the direction rule.
+	// (String) The name of the entry direction rule entry.
 	NetworkAclEntryName string `pulumi:"networkAclEntryName"`
-	// The  authorization policy.
+	// (String) The authorization policy.
 	Policy string `pulumi:"policy"`
-	// Destination port range.
+	// (String) Source port range.
 	Port string `pulumi:"port"`
-	// Transport  layer protocol.
+	// (String) Transport layer protocol.
 	Protocol string `pulumi:"protocol"`
 }
 
@@ -7431,17 +7686,17 @@ type GetNetworkAclsAclEgressAclEntryInput interface {
 }
 
 type GetNetworkAclsAclEgressAclEntryArgs struct {
-	// Give the description information of the direction rule.
+	// (String) Description of the entry direction rule.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The destination address segment.
+	// (String) The destination address segment.
 	DestinationCidrIp pulumi.StringInput `pulumi:"destinationCidrIp"`
-	// The name of the entry for the direction rule.
+	// (String) The name of the entry direction rule entry.
 	NetworkAclEntryName pulumi.StringInput `pulumi:"networkAclEntryName"`
-	// The  authorization policy.
+	// (String) The authorization policy.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// Destination port range.
+	// (String) Source port range.
 	Port pulumi.StringInput `pulumi:"port"`
-	// Transport  layer protocol.
+	// (String) Transport layer protocol.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
 }
 
@@ -7496,32 +7751,32 @@ func (o GetNetworkAclsAclEgressAclEntryOutput) ToGetNetworkAclsAclEgressAclEntry
 	return o
 }
 
-// Give the description information of the direction rule.
+// (String) Description of the entry direction rule.
 func (o GetNetworkAclsAclEgressAclEntryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclEgressAclEntry) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The destination address segment.
+// (String) The destination address segment.
 func (o GetNetworkAclsAclEgressAclEntryOutput) DestinationCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclEgressAclEntry) string { return v.DestinationCidrIp }).(pulumi.StringOutput)
 }
 
-// The name of the entry for the direction rule.
+// (String) The name of the entry direction rule entry.
 func (o GetNetworkAclsAclEgressAclEntryOutput) NetworkAclEntryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclEgressAclEntry) string { return v.NetworkAclEntryName }).(pulumi.StringOutput)
 }
 
-// The  authorization policy.
+// (String) The authorization policy.
 func (o GetNetworkAclsAclEgressAclEntryOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclEgressAclEntry) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// Destination port range.
+// (String) Source port range.
 func (o GetNetworkAclsAclEgressAclEntryOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclEgressAclEntry) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// Transport  layer protocol.
+// (String) Transport layer protocol.
 func (o GetNetworkAclsAclEgressAclEntryOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclEgressAclEntry) string { return v.Protocol }).(pulumi.StringOutput)
 }
@@ -7547,17 +7802,17 @@ func (o GetNetworkAclsAclEgressAclEntryArrayOutput) Index(i pulumi.IntInput) Get
 }
 
 type GetNetworkAclsAclIngressAclEntry struct {
-	// Description of the entry direction rule.
+	// (String) Description of the entry direction rule.
 	Description string `pulumi:"description"`
-	// The name of the entry direction rule entry.
+	// (String) The name of the entry direction rule entry.
 	NetworkAclEntryName string `pulumi:"networkAclEntryName"`
-	// The authorization policy.
+	// (String) The authorization policy.
 	Policy string `pulumi:"policy"`
-	// Source port range.
+	// (String) Source port range.
 	Port string `pulumi:"port"`
-	// Transport layer protocol.
+	// (String) Transport layer protocol.
 	Protocol string `pulumi:"protocol"`
-	// The source address field.
+	// (String) The source address field.
 	SourceCidrIp string `pulumi:"sourceCidrIp"`
 }
 
@@ -7573,17 +7828,17 @@ type GetNetworkAclsAclIngressAclEntryInput interface {
 }
 
 type GetNetworkAclsAclIngressAclEntryArgs struct {
-	// Description of the entry direction rule.
+	// (String) Description of the entry direction rule.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The name of the entry direction rule entry.
+	// (String) The name of the entry direction rule entry.
 	NetworkAclEntryName pulumi.StringInput `pulumi:"networkAclEntryName"`
-	// The authorization policy.
+	// (String) The authorization policy.
 	Policy pulumi.StringInput `pulumi:"policy"`
-	// Source port range.
+	// (String) Source port range.
 	Port pulumi.StringInput `pulumi:"port"`
-	// Transport layer protocol.
+	// (String) Transport layer protocol.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The source address field.
+	// (String) The source address field.
 	SourceCidrIp pulumi.StringInput `pulumi:"sourceCidrIp"`
 }
 
@@ -7638,32 +7893,32 @@ func (o GetNetworkAclsAclIngressAclEntryOutput) ToGetNetworkAclsAclIngressAclEnt
 	return o
 }
 
-// Description of the entry direction rule.
+// (String) Description of the entry direction rule.
 func (o GetNetworkAclsAclIngressAclEntryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclIngressAclEntry) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The name of the entry direction rule entry.
+// (String) The name of the entry direction rule entry.
 func (o GetNetworkAclsAclIngressAclEntryOutput) NetworkAclEntryName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclIngressAclEntry) string { return v.NetworkAclEntryName }).(pulumi.StringOutput)
 }
 
-// The authorization policy.
+// (String) The authorization policy.
 func (o GetNetworkAclsAclIngressAclEntryOutput) Policy() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclIngressAclEntry) string { return v.Policy }).(pulumi.StringOutput)
 }
 
-// Source port range.
+// (String) Source port range.
 func (o GetNetworkAclsAclIngressAclEntryOutput) Port() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclIngressAclEntry) string { return v.Port }).(pulumi.StringOutput)
 }
 
-// Transport layer protocol.
+// (String) Transport layer protocol.
 func (o GetNetworkAclsAclIngressAclEntryOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclIngressAclEntry) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The source address field.
+// (String) The source address field.
 func (o GetNetworkAclsAclIngressAclEntryOutput) SourceCidrIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclIngressAclEntry) string { return v.SourceCidrIp }).(pulumi.StringOutput)
 }
@@ -7691,9 +7946,9 @@ func (o GetNetworkAclsAclIngressAclEntryArrayOutput) Index(i pulumi.IntInput) Ge
 type GetNetworkAclsAclResource struct {
 	// The ID of the associated resource.
 	ResourceId string `pulumi:"resourceId"`
-	// The type of the associated resource.
+	// The type of the associated resource. Valid values `VSwitch`. `resourceType` and `resourceId` need to be specified at the same time to take effect.
 	ResourceType string `pulumi:"resourceType"`
-	// The state of the associated resource.
+	// The state of the network ACL. Valid values: `Available` and `Modifying`.
 	Status string `pulumi:"status"`
 }
 
@@ -7711,9 +7966,9 @@ type GetNetworkAclsAclResourceInput interface {
 type GetNetworkAclsAclResourceArgs struct {
 	// The ID of the associated resource.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The type of the associated resource.
+	// The type of the associated resource. Valid values `VSwitch`. `resourceType` and `resourceId` need to be specified at the same time to take effect.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// The state of the associated resource.
+	// The state of the network ACL. Valid values: `Available` and `Modifying`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -7773,12 +8028,12 @@ func (o GetNetworkAclsAclResourceOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclResource) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The type of the associated resource.
+// The type of the associated resource. Valid values `VSwitch`. `resourceType` and `resourceId` need to be specified at the same time to take effect.
 func (o GetNetworkAclsAclResourceOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclResource) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The state of the associated resource.
+// The state of the network ACL. Valid values: `Available` and `Modifying`.
 func (o GetNetworkAclsAclResourceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworkAclsAclResource) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -7806,45 +8061,45 @@ func (o GetNetworkAclsAclResourceArrayOutput) Index(i pulumi.IntInput) GetNetwor
 type GetNetworksVpc struct {
 	// Filter results by a specific CIDR block. For example: "172.16.0.0/12".
 	CidrBlock string `pulumi:"cidrBlock"`
-	// Time of creation.
+	// (String) Time of creation.
 	CreationTime string `pulumi:"creationTime"`
-	// Description of the VPC
+	// (String) Description of the VPC
 	Description string `pulumi:"description"`
 	// The ID of dhcp options set.
 	DhcpOptionsSetId string `pulumi:"dhcpOptionsSetId"`
-	// The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+	// (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
 	DhcpOptionsSetStatus string `pulumi:"dhcpOptionsSetStatus"`
-	// Indicates whether the Domain Name System (DNS) feature is enabled.
+	// (String) Indicates whether the Domain Name System (DNS) feature is enabled.
 	DnsHostnameStatus string `pulumi:"dnsHostnameStatus"`
-	// ID of the VPC.
+	// (String) ID of the VPC.
 	Id string `pulumi:"id"`
-	// The IPv6 CIDR block of the VPC.
+	// (String) The IPv6 CIDR block of the VPC.
 	Ipv6CidrBlock string `pulumi:"ipv6CidrBlock"`
 	// Indicate whether the VPC is the default one in the specified region.
 	IsDefault bool `pulumi:"isDefault"`
-	// ID of the region where the VPC is located.
+	// (String) ID of the region where the VPC is located.
 	RegionId string `pulumi:"regionId"`
 	// The Id of resource group which VPC belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// Route table ID of the VRouter.
+	// (String) Route table ID of the VRouter.
 	RouteTableId string `pulumi:"routeTableId"`
-	// The ID of the VRouter.
+	// (String) The ID of the VRouter.
 	RouterId string `pulumi:"routerId"`
-	// A list of secondary IPv4 CIDR blocks of the VPC.
+	// (List) A list of secondary IPv4 CIDR blocks of the VPC.
 	SecondaryCidrBlocks []string `pulumi:"secondaryCidrBlocks"`
-	// Filter results by a specific status. Valid value are `Pending` and `Available`.
+	// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
 	Status string `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags map[string]string `pulumi:"tags"`
-	// A list of user CIDRs.
+	// (List) A list of user CIDRs.
 	UserCidrs []string `pulumi:"userCidrs"`
-	// ID of the VPC.
+	// (String) ID of the VPC.
 	VpcId string `pulumi:"vpcId"`
 	// The name of the VPC.
 	VpcName string `pulumi:"vpcName"`
-	// ID of the VRouter.
+	// (String) ID of the VRouter.
 	VrouterId string `pulumi:"vrouterId"`
-	// List of vSwitch IDs in the specified VPC
+	// (List) List of vSwitch IDs in the specified VPC
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -7862,45 +8117,45 @@ type GetNetworksVpcInput interface {
 type GetNetworksVpcArgs struct {
 	// Filter results by a specific CIDR block. For example: "172.16.0.0/12".
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// Time of creation.
+	// (String) Time of creation.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Description of the VPC
+	// (String) Description of the VPC
 	Description pulumi.StringInput `pulumi:"description"`
 	// The ID of dhcp options set.
 	DhcpOptionsSetId pulumi.StringInput `pulumi:"dhcpOptionsSetId"`
-	// The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+	// (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
 	DhcpOptionsSetStatus pulumi.StringInput `pulumi:"dhcpOptionsSetStatus"`
-	// Indicates whether the Domain Name System (DNS) feature is enabled.
+	// (String) Indicates whether the Domain Name System (DNS) feature is enabled.
 	DnsHostnameStatus pulumi.StringInput `pulumi:"dnsHostnameStatus"`
-	// ID of the VPC.
+	// (String) ID of the VPC.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The IPv6 CIDR block of the VPC.
+	// (String) The IPv6 CIDR block of the VPC.
 	Ipv6CidrBlock pulumi.StringInput `pulumi:"ipv6CidrBlock"`
 	// Indicate whether the VPC is the default one in the specified region.
 	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
-	// ID of the region where the VPC is located.
+	// (String) ID of the region where the VPC is located.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The Id of resource group which VPC belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// Route table ID of the VRouter.
+	// (String) Route table ID of the VRouter.
 	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
-	// The ID of the VRouter.
+	// (String) The ID of the VRouter.
 	RouterId pulumi.StringInput `pulumi:"routerId"`
-	// A list of secondary IPv4 CIDR blocks of the VPC.
+	// (List) A list of secondary IPv4 CIDR blocks of the VPC.
 	SecondaryCidrBlocks pulumi.StringArrayInput `pulumi:"secondaryCidrBlocks"`
-	// Filter results by a specific status. Valid value are `Pending` and `Available`.
+	// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// A mapping of tags to assign to the resource.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
-	// A list of user CIDRs.
+	// (List) A list of user CIDRs.
 	UserCidrs pulumi.StringArrayInput `pulumi:"userCidrs"`
-	// ID of the VPC.
+	// (String) ID of the VPC.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 	// The name of the VPC.
 	VpcName pulumi.StringInput `pulumi:"vpcName"`
-	// ID of the VRouter.
+	// (String) ID of the VRouter.
 	VrouterId pulumi.StringInput `pulumi:"vrouterId"`
-	// List of vSwitch IDs in the specified VPC
+	// (List) List of vSwitch IDs in the specified VPC
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -7960,12 +8215,12 @@ func (o GetNetworksVpcOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// Time of creation.
+// (String) Time of creation.
 func (o GetNetworksVpcOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Description of the VPC
+// (String) Description of the VPC
 func (o GetNetworksVpcOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -7975,22 +8230,22 @@ func (o GetNetworksVpcOutput) DhcpOptionsSetId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.DhcpOptionsSetId }).(pulumi.StringOutput)
 }
 
-// The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+// (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
 func (o GetNetworksVpcOutput) DhcpOptionsSetStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.DhcpOptionsSetStatus }).(pulumi.StringOutput)
 }
 
-// Indicates whether the Domain Name System (DNS) feature is enabled.
+// (String) Indicates whether the Domain Name System (DNS) feature is enabled.
 func (o GetNetworksVpcOutput) DnsHostnameStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.DnsHostnameStatus }).(pulumi.StringOutput)
 }
 
-// ID of the VPC.
+// (String) ID of the VPC.
 func (o GetNetworksVpcOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The IPv6 CIDR block of the VPC.
+// (String) The IPv6 CIDR block of the VPC.
 func (o GetNetworksVpcOutput) Ipv6CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.Ipv6CidrBlock }).(pulumi.StringOutput)
 }
@@ -8000,7 +8255,7 @@ func (o GetNetworksVpcOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetNetworksVpc) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
 
-// ID of the region where the VPC is located.
+// (String) ID of the region where the VPC is located.
 func (o GetNetworksVpcOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -8010,22 +8265,22 @@ func (o GetNetworksVpcOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// Route table ID of the VRouter.
+// (String) Route table ID of the VRouter.
 func (o GetNetworksVpcOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// The ID of the VRouter.
+// (String) The ID of the VRouter.
 func (o GetNetworksVpcOutput) RouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.RouterId }).(pulumi.StringOutput)
 }
 
-// A list of secondary IPv4 CIDR blocks of the VPC.
+// (List) A list of secondary IPv4 CIDR blocks of the VPC.
 func (o GetNetworksVpcOutput) SecondaryCidrBlocks() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworksVpc) []string { return v.SecondaryCidrBlocks }).(pulumi.StringArrayOutput)
 }
 
-// Filter results by a specific status. Valid value are `Pending` and `Available`.
+// Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
 func (o GetNetworksVpcOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -8035,12 +8290,12 @@ func (o GetNetworksVpcOutput) Tags() pulumi.StringMapOutput {
 	return o.ApplyT(func(v GetNetworksVpc) map[string]string { return v.Tags }).(pulumi.StringMapOutput)
 }
 
-// A list of user CIDRs.
+// (List) A list of user CIDRs.
 func (o GetNetworksVpcOutput) UserCidrs() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworksVpc) []string { return v.UserCidrs }).(pulumi.StringArrayOutput)
 }
 
-// ID of the VPC.
+// (String) ID of the VPC.
 func (o GetNetworksVpcOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -8050,12 +8305,12 @@ func (o GetNetworksVpcOutput) VpcName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.VpcName }).(pulumi.StringOutput)
 }
 
-// ID of the VRouter.
+// (String) ID of the VRouter.
 func (o GetNetworksVpcOutput) VrouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetNetworksVpc) string { return v.VrouterId }).(pulumi.StringOutput)
 }
 
-// List of vSwitch IDs in the specified VPC
+// (List) List of vSwitch IDs in the specified VPC
 func (o GetNetworksVpcOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetNetworksVpc) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
@@ -8081,21 +8336,21 @@ func (o GetNetworksVpcArrayOutput) Index(i pulumi.IntInput) GetNetworksVpcOutput
 }
 
 type GetPbrRouteEntriesEntry struct {
-	// The creation time of the VPN Pbr Route Entry.
+	// (String) The creation time of the VPN Pbr Route Entry.
 	CreateTime string `pulumi:"createTime"`
-	// The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
+	// (String) The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
 	Id string `pulumi:"id"`
-	// The next hop of the policy-based route.
+	// (String) The next hop of the policy-based route.
 	NextHop string `pulumi:"nextHop"`
-	// The destination CIDR block of the policy-based route.
+	// (String) The destination CIDR block of the policy-based route.
 	RouteDest string `pulumi:"routeDest"`
-	// The source CIDR block of the policy-based route.
+	// (String) The source CIDR block of the policy-based route.
 	RouteSource string `pulumi:"routeSource"`
-	// The status of the VPN Pbr Route Entry.
+	// (String) The status of the VPN Pbr Route Entry.
 	Status string `pulumi:"status"`
 	// The ID of the VPN gateway.
 	VpnGatewayId string `pulumi:"vpnGatewayId"`
-	// The weight of the policy-based route. Valid values: 0 and 100.
+	// (Int) The weight of the policy-based route. Valid values: `0` and `100`.
 	Weight int `pulumi:"weight"`
 }
 
@@ -8111,21 +8366,21 @@ type GetPbrRouteEntriesEntryInput interface {
 }
 
 type GetPbrRouteEntriesEntryArgs struct {
-	// The creation time of the VPN Pbr Route Entry.
+	// (String) The creation time of the VPN Pbr Route Entry.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
+	// (String) The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The next hop of the policy-based route.
+	// (String) The next hop of the policy-based route.
 	NextHop pulumi.StringInput `pulumi:"nextHop"`
-	// The destination CIDR block of the policy-based route.
+	// (String) The destination CIDR block of the policy-based route.
 	RouteDest pulumi.StringInput `pulumi:"routeDest"`
-	// The source CIDR block of the policy-based route.
+	// (String) The source CIDR block of the policy-based route.
 	RouteSource pulumi.StringInput `pulumi:"routeSource"`
-	// The status of the VPN Pbr Route Entry.
+	// (String) The status of the VPN Pbr Route Entry.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the VPN gateway.
 	VpnGatewayId pulumi.StringInput `pulumi:"vpnGatewayId"`
-	// The weight of the policy-based route. Valid values: 0 and 100.
+	// (Int) The weight of the policy-based route. Valid values: `0` and `100`.
 	Weight pulumi.IntInput `pulumi:"weight"`
 }
 
@@ -8180,32 +8435,32 @@ func (o GetPbrRouteEntriesEntryOutput) ToGetPbrRouteEntriesEntryOutputWithContex
 	return o
 }
 
-// The creation time of the VPN Pbr Route Entry.
+// (String) The creation time of the VPN Pbr Route Entry.
 func (o GetPbrRouteEntriesEntryOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
+// (String) The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
 func (o GetPbrRouteEntriesEntryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The next hop of the policy-based route.
+// (String) The next hop of the policy-based route.
 func (o GetPbrRouteEntriesEntryOutput) NextHop() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) string { return v.NextHop }).(pulumi.StringOutput)
 }
 
-// The destination CIDR block of the policy-based route.
+// (String) The destination CIDR block of the policy-based route.
 func (o GetPbrRouteEntriesEntryOutput) RouteDest() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) string { return v.RouteDest }).(pulumi.StringOutput)
 }
 
-// The source CIDR block of the policy-based route.
+// (String) The source CIDR block of the policy-based route.
 func (o GetPbrRouteEntriesEntryOutput) RouteSource() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) string { return v.RouteSource }).(pulumi.StringOutput)
 }
 
-// The status of the VPN Pbr Route Entry.
+// (String) The status of the VPN Pbr Route Entry.
 func (o GetPbrRouteEntriesEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -8215,7 +8470,7 @@ func (o GetPbrRouteEntriesEntryOutput) VpnGatewayId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) string { return v.VpnGatewayId }).(pulumi.StringOutput)
 }
 
-// The weight of the policy-based route. Valid values: 0 and 100.
+// (Int) The weight of the policy-based route. Valid values: `0` and `100`.
 func (o GetPbrRouteEntriesEntryOutput) Weight() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPbrRouteEntriesEntry) int { return v.Weight }).(pulumi.IntOutput)
 }
@@ -8241,21 +8496,21 @@ func (o GetPbrRouteEntriesEntryArrayOutput) Index(i pulumi.IntInput) GetPbrRoute
 }
 
 type GetPeerConnectionsConnection struct {
-	// The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
+	// (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
 	AcceptingAliUid int `pulumi:"acceptingAliUid"`
-	// The region ID of the recipient of the VPC peering connection to be created.
+	// (String) The region ID of the recipient of the VPC peering connection to be created.
 	AcceptingRegionId string `pulumi:"acceptingRegionId"`
-	// The VPC ID of the receiving end of the VPC peer connection.
+	// (String) The VPC ID of the receiving end of the VPC peer connection.
 	AcceptingVpcId string `pulumi:"acceptingVpcId"`
-	// The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
+	// (Int) The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
 	Bandwidth int `pulumi:"bandwidth"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the VPC peer connection to be created.
+	// (String) The description of the VPC peer connection to be created.
 	Description string `pulumi:"description"`
-	// The ID of the PeerConnection.
+	// (String) The ID of the PeerConnection.
 	Id string `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PeerConnectionId string `pulumi:"peerConnectionId"`
 	// The name of the resource.
 	PeerConnectionName string `pulumi:"peerConnectionName"`
@@ -8277,21 +8532,21 @@ type GetPeerConnectionsConnectionInput interface {
 }
 
 type GetPeerConnectionsConnectionArgs struct {
-	// The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
+	// (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
 	AcceptingAliUid pulumi.IntInput `pulumi:"acceptingAliUid"`
-	// The region ID of the recipient of the VPC peering connection to be created.
+	// (String) The region ID of the recipient of the VPC peering connection to be created.
 	AcceptingRegionId pulumi.StringInput `pulumi:"acceptingRegionId"`
-	// The VPC ID of the receiving end of the VPC peer connection.
+	// (String) The VPC ID of the receiving end of the VPC peer connection.
 	AcceptingVpcId pulumi.StringInput `pulumi:"acceptingVpcId"`
-	// The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
+	// (Int) The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
 	Bandwidth pulumi.IntInput `pulumi:"bandwidth"`
-	// The creation time of the resource.
+	// (String) The creation time of the resource.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the VPC peer connection to be created.
+	// (String) The description of the VPC peer connection to be created.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the PeerConnection.
+	// (String) The ID of the PeerConnection.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	PeerConnectionId pulumi.StringInput `pulumi:"peerConnectionId"`
 	// The name of the resource.
 	PeerConnectionName pulumi.StringInput `pulumi:"peerConnectionName"`
@@ -8352,42 +8607,42 @@ func (o GetPeerConnectionsConnectionOutput) ToGetPeerConnectionsConnectionOutput
 	return o
 }
 
-// The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
+// (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
 func (o GetPeerConnectionsConnectionOutput) AcceptingAliUid() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) int { return v.AcceptingAliUid }).(pulumi.IntOutput)
 }
 
-// The region ID of the recipient of the VPC peering connection to be created.
+// (String) The region ID of the recipient of the VPC peering connection to be created.
 func (o GetPeerConnectionsConnectionOutput) AcceptingRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) string { return v.AcceptingRegionId }).(pulumi.StringOutput)
 }
 
-// The VPC ID of the receiving end of the VPC peer connection.
+// (String) The VPC ID of the receiving end of the VPC peer connection.
 func (o GetPeerConnectionsConnectionOutput) AcceptingVpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) string { return v.AcceptingVpcId }).(pulumi.StringOutput)
 }
 
-// The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
+// (Int) The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
 func (o GetPeerConnectionsConnectionOutput) Bandwidth() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) int { return v.Bandwidth }).(pulumi.IntOutput)
 }
 
-// The creation time of the resource.
+// (String) The creation time of the resource.
 func (o GetPeerConnectionsConnectionOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the VPC peer connection to be created.
+// (String) The description of the VPC peer connection to be created.
 func (o GetPeerConnectionsConnectionOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the PeerConnection.
+// (String) The ID of the PeerConnection.
 func (o GetPeerConnectionsConnectionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetPeerConnectionsConnectionOutput) PeerConnectionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPeerConnectionsConnection) string { return v.PeerConnectionId }).(pulumi.StringOutput)
 }
@@ -8428,23 +8683,23 @@ func (o GetPeerConnectionsConnectionArrayOutput) Index(i pulumi.IntInput) GetPee
 }
 
 type GetPrefixListsList struct {
-	// The time when the prefix list was created.
+	// (String) The time when the prefix list was created.
 	CreateTime string `pulumi:"createTime"`
 	// The CIDR address block list of the prefix list.
 	Entrys []GetPrefixListsListEntry `pulumi:"entrys"`
-	// The ID of the Prefix List.
+	// (String) The ID of the Prefix List.
 	Id string `pulumi:"id"`
-	// The IP version of the prefix list.
+	// (String) The IP version of the prefix list.
 	IpVersion string `pulumi:"ipVersion"`
-	// The maximum number of entries for CIDR address blocks in the prefix list.
+	// (Int) The maximum number of entries for CIDR address blocks in the prefix list.
 	MaxEntries int `pulumi:"maxEntries"`
-	// The description of the prefix list.
+	// (String) The description of the prefix list.
 	PrefixListDescription string `pulumi:"prefixListDescription"`
-	// The ID of the query Prefix List.
+	// (String) The ID of the query Prefix List.
 	PrefixListId string `pulumi:"prefixListId"`
 	// The name of the prefix list.
 	PrefixListName string `pulumi:"prefixListName"`
-	// The share type of the prefix list.
+	// (String) The share type of the prefix list.
 	ShareType string `pulumi:"shareType"`
 }
 
@@ -8460,23 +8715,23 @@ type GetPrefixListsListInput interface {
 }
 
 type GetPrefixListsListArgs struct {
-	// The time when the prefix list was created.
+	// (String) The time when the prefix list was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
 	// The CIDR address block list of the prefix list.
 	Entrys GetPrefixListsListEntryArrayInput `pulumi:"entrys"`
-	// The ID of the Prefix List.
+	// (String) The ID of the Prefix List.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The IP version of the prefix list.
+	// (String) The IP version of the prefix list.
 	IpVersion pulumi.StringInput `pulumi:"ipVersion"`
-	// The maximum number of entries for CIDR address blocks in the prefix list.
+	// (Int) The maximum number of entries for CIDR address blocks in the prefix list.
 	MaxEntries pulumi.IntInput `pulumi:"maxEntries"`
-	// The description of the prefix list.
+	// (String) The description of the prefix list.
 	PrefixListDescription pulumi.StringInput `pulumi:"prefixListDescription"`
-	// The ID of the query Prefix List.
+	// (String) The ID of the query Prefix List.
 	PrefixListId pulumi.StringInput `pulumi:"prefixListId"`
 	// The name of the prefix list.
 	PrefixListName pulumi.StringInput `pulumi:"prefixListName"`
-	// The share type of the prefix list.
+	// (String) The share type of the prefix list.
 	ShareType pulumi.StringInput `pulumi:"shareType"`
 }
 
@@ -8531,7 +8786,7 @@ func (o GetPrefixListsListOutput) ToGetPrefixListsListOutputWithContext(ctx cont
 	return o
 }
 
-// The time when the prefix list was created.
+// (String) The time when the prefix list was created.
 func (o GetPrefixListsListOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsList) string { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -8541,27 +8796,27 @@ func (o GetPrefixListsListOutput) Entrys() GetPrefixListsListEntryArrayOutput {
 	return o.ApplyT(func(v GetPrefixListsList) []GetPrefixListsListEntry { return v.Entrys }).(GetPrefixListsListEntryArrayOutput)
 }
 
-// The ID of the Prefix List.
+// (String) The ID of the Prefix List.
 func (o GetPrefixListsListOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsList) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The IP version of the prefix list.
+// (String) The IP version of the prefix list.
 func (o GetPrefixListsListOutput) IpVersion() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsList) string { return v.IpVersion }).(pulumi.StringOutput)
 }
 
-// The maximum number of entries for CIDR address blocks in the prefix list.
+// (Int) The maximum number of entries for CIDR address blocks in the prefix list.
 func (o GetPrefixListsListOutput) MaxEntries() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPrefixListsList) int { return v.MaxEntries }).(pulumi.IntOutput)
 }
 
-// The description of the prefix list.
+// (String) The description of the prefix list.
 func (o GetPrefixListsListOutput) PrefixListDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsList) string { return v.PrefixListDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the query Prefix List.
+// (String) The ID of the query Prefix List.
 func (o GetPrefixListsListOutput) PrefixListId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsList) string { return v.PrefixListId }).(pulumi.StringOutput)
 }
@@ -8571,7 +8826,7 @@ func (o GetPrefixListsListOutput) PrefixListName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsList) string { return v.PrefixListName }).(pulumi.StringOutput)
 }
 
-// The share type of the prefix list.
+// (String) The share type of the prefix list.
 func (o GetPrefixListsListOutput) ShareType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsList) string { return v.ShareType }).(pulumi.StringOutput)
 }
@@ -8597,9 +8852,9 @@ func (o GetPrefixListsListArrayOutput) Index(i pulumi.IntInput) GetPrefixListsLi
 }
 
 type GetPrefixListsListEntry struct {
-	// The CIDR address block of the prefix list.
+	// (String) The CIDR address block of the prefix list.
 	Cidr string `pulumi:"cidr"`
-	// The description of the cidr entry.
+	// (String) The description of the cidr entry.
 	Description string `pulumi:"description"`
 }
 
@@ -8615,9 +8870,9 @@ type GetPrefixListsListEntryInput interface {
 }
 
 type GetPrefixListsListEntryArgs struct {
-	// The CIDR address block of the prefix list.
+	// (String) The CIDR address block of the prefix list.
 	Cidr pulumi.StringInput `pulumi:"cidr"`
-	// The description of the cidr entry.
+	// (String) The description of the cidr entry.
 	Description pulumi.StringInput `pulumi:"description"`
 }
 
@@ -8672,12 +8927,12 @@ func (o GetPrefixListsListEntryOutput) ToGetPrefixListsListEntryOutputWithContex
 	return o
 }
 
-// The CIDR address block of the prefix list.
+// (String) The CIDR address block of the prefix list.
 func (o GetPrefixListsListEntryOutput) Cidr() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsListEntry) string { return v.Cidr }).(pulumi.StringOutput)
 }
 
-// The description of the cidr entry.
+// (String) The description of the cidr entry.
 func (o GetPrefixListsListEntryOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPrefixListsListEntry) string { return v.Description }).(pulumi.StringOutput)
 }
@@ -8705,17 +8960,17 @@ func (o GetPrefixListsListEntryArrayOutput) Index(i pulumi.IntInput) GetPrefixLi
 type GetPublicIpAddressPoolCidrBlocksBlock struct {
 	// The CIDR block.
 	CidrBlock string `pulumi:"cidrBlock"`
-	// The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+	// (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the Public Ip Address Pool Cidr Block.
+	// (String) The ID of the Public Ip Address Pool Cidr Block.
 	Id string `pulumi:"id"`
 	// The ID of the Vpc Public IP address pool.
 	PublicIpAddressPoolId string `pulumi:"publicIpAddressPoolId"`
 	// The status of the CIDR block in the Vpc Public IP address pool. Valid values: `Created`, `Modifying`, `Deleting`.
 	Status string `pulumi:"status"`
-	// The number of occupied IP addresses in the CIDR block.
+	// (Int) The number of occupied IP addresses in the CIDR block.
 	TotalIpNum int `pulumi:"totalIpNum"`
-	// The total number of available IP addresses in the CIDR block.
+	// (Int) The total number of available IP addresses in the CIDR block.
 	UsedIpNum int `pulumi:"usedIpNum"`
 }
 
@@ -8733,17 +8988,17 @@ type GetPublicIpAddressPoolCidrBlocksBlockInput interface {
 type GetPublicIpAddressPoolCidrBlocksBlockArgs struct {
 	// The CIDR block.
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+	// (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the Public Ip Address Pool Cidr Block.
+	// (String) The ID of the Public Ip Address Pool Cidr Block.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The ID of the Vpc Public IP address pool.
 	PublicIpAddressPoolId pulumi.StringInput `pulumi:"publicIpAddressPoolId"`
 	// The status of the CIDR block in the Vpc Public IP address pool. Valid values: `Created`, `Modifying`, `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The number of occupied IP addresses in the CIDR block.
+	// (Int) The number of occupied IP addresses in the CIDR block.
 	TotalIpNum pulumi.IntInput `pulumi:"totalIpNum"`
-	// The total number of available IP addresses in the CIDR block.
+	// (Int) The total number of available IP addresses in the CIDR block.
 	UsedIpNum pulumi.IntInput `pulumi:"usedIpNum"`
 }
 
@@ -8803,12 +9058,12 @@ func (o GetPublicIpAddressPoolCidrBlocksBlockOutput) CidrBlock() pulumi.StringOu
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksBlock) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+// (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
 func (o GetPublicIpAddressPoolCidrBlocksBlockOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksBlock) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the Public Ip Address Pool Cidr Block.
+// (String) The ID of the Public Ip Address Pool Cidr Block.
 func (o GetPublicIpAddressPoolCidrBlocksBlockOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksBlock) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -8823,12 +9078,12 @@ func (o GetPublicIpAddressPoolCidrBlocksBlockOutput) Status() pulumi.StringOutpu
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksBlock) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The number of occupied IP addresses in the CIDR block.
+// (Int) The number of occupied IP addresses in the CIDR block.
 func (o GetPublicIpAddressPoolCidrBlocksBlockOutput) TotalIpNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksBlock) int { return v.TotalIpNum }).(pulumi.IntOutput)
 }
 
-// The total number of available IP addresses in the CIDR block.
+// (Int) The total number of available IP addresses in the CIDR block.
 func (o GetPublicIpAddressPoolCidrBlocksBlockOutput) UsedIpNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksBlock) int { return v.UsedIpNum }).(pulumi.IntOutput)
 }
@@ -8854,29 +9109,29 @@ func (o GetPublicIpAddressPoolCidrBlocksBlockArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetPublicIpAddressPoolsPool struct {
-	// The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+	// (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
 	CreateTime string `pulumi:"createTime"`
-	// The description of the Vpc Public Ip Address Pool.
+	// (String) The description of the Vpc Public Ip Address Pool.
 	Description string `pulumi:"description"`
-	// The ID of the Vpc Public Ip Address Pool.
+	// (String) The ID of the Vpc Public Ip Address Pool.
 	Id string `pulumi:"id"`
-	// Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+	// (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
 	IpAddressRemaining bool `pulumi:"ipAddressRemaining"`
-	// The Internet service provider.
+	// The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
 	Isp string `pulumi:"isp"`
-	// The ID of the Vpc Public Ip Address Pool.
+	// (String) The ID of the Vpc Public Ip Address Pool.
 	PublicIpAddressPoolId string `pulumi:"publicIpAddressPoolId"`
-	// The name of the Vpc Public Ip Address Pool.
+	// The name of the VPC Public IP address pool.
 	PublicIpAddressPoolName string `pulumi:"publicIpAddressPoolName"`
-	// The region ID of the Vpc Public Ip Address Pool.
+	// (String) The region ID of the Vpc Public Ip Address Pool.
 	RegionId string `pulumi:"regionId"`
-	// The status of the Vpc Public Ip Address Pool.
+	// The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
 	Status string `pulumi:"status"`
-	// The total number of IP addresses in the Vpc Public Ip Address Pool.
+	// (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
 	TotalIpNum int `pulumi:"totalIpNum"`
-	// The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+	// (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
 	UsedIpNum int `pulumi:"usedIpNum"`
-	// The user type.
+	// (String) The user type.
 	UserType string `pulumi:"userType"`
 }
 
@@ -8892,29 +9147,29 @@ type GetPublicIpAddressPoolsPoolInput interface {
 }
 
 type GetPublicIpAddressPoolsPoolArgs struct {
-	// The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+	// (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The description of the Vpc Public Ip Address Pool.
+	// (String) The description of the Vpc Public Ip Address Pool.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The ID of the Vpc Public Ip Address Pool.
+	// (String) The ID of the Vpc Public Ip Address Pool.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+	// (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
 	IpAddressRemaining pulumi.BoolInput `pulumi:"ipAddressRemaining"`
-	// The Internet service provider.
+	// The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
 	Isp pulumi.StringInput `pulumi:"isp"`
-	// The ID of the Vpc Public Ip Address Pool.
+	// (String) The ID of the Vpc Public Ip Address Pool.
 	PublicIpAddressPoolId pulumi.StringInput `pulumi:"publicIpAddressPoolId"`
-	// The name of the Vpc Public Ip Address Pool.
+	// The name of the VPC Public IP address pool.
 	PublicIpAddressPoolName pulumi.StringInput `pulumi:"publicIpAddressPoolName"`
-	// The region ID of the Vpc Public Ip Address Pool.
+	// (String) The region ID of the Vpc Public Ip Address Pool.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
-	// The status of the Vpc Public Ip Address Pool.
+	// The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The total number of IP addresses in the Vpc Public Ip Address Pool.
+	// (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
 	TotalIpNum pulumi.IntInput `pulumi:"totalIpNum"`
-	// The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+	// (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
 	UsedIpNum pulumi.IntInput `pulumi:"usedIpNum"`
-	// The user type.
+	// (String) The user type.
 	UserType pulumi.StringInput `pulumi:"userType"`
 }
 
@@ -8969,62 +9224,62 @@ func (o GetPublicIpAddressPoolsPoolOutput) ToGetPublicIpAddressPoolsPoolOutputWi
 	return o
 }
 
-// The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+// (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
 func (o GetPublicIpAddressPoolsPoolOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The description of the Vpc Public Ip Address Pool.
+// (String) The description of the Vpc Public Ip Address Pool.
 func (o GetPublicIpAddressPoolsPoolOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpc Public Ip Address Pool.
+// (String) The ID of the Vpc Public Ip Address Pool.
 func (o GetPublicIpAddressPoolsPoolOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+// (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
 func (o GetPublicIpAddressPoolsPoolOutput) IpAddressRemaining() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) bool { return v.IpAddressRemaining }).(pulumi.BoolOutput)
 }
 
-// The Internet service provider.
+// The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
 func (o GetPublicIpAddressPoolsPoolOutput) Isp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.Isp }).(pulumi.StringOutput)
 }
 
-// The ID of the Vpc Public Ip Address Pool.
+// (String) The ID of the Vpc Public Ip Address Pool.
 func (o GetPublicIpAddressPoolsPoolOutput) PublicIpAddressPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.PublicIpAddressPoolId }).(pulumi.StringOutput)
 }
 
-// The name of the Vpc Public Ip Address Pool.
+// The name of the VPC Public IP address pool.
 func (o GetPublicIpAddressPoolsPoolOutput) PublicIpAddressPoolName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.PublicIpAddressPoolName }).(pulumi.StringOutput)
 }
 
-// The region ID of the Vpc Public Ip Address Pool.
+// (String) The region ID of the Vpc Public Ip Address Pool.
 func (o GetPublicIpAddressPoolsPoolOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.RegionId }).(pulumi.StringOutput)
 }
 
-// The status of the Vpc Public Ip Address Pool.
+// The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
 func (o GetPublicIpAddressPoolsPoolOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The total number of IP addresses in the Vpc Public Ip Address Pool.
+// (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
 func (o GetPublicIpAddressPoolsPoolOutput) TotalIpNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) int { return v.TotalIpNum }).(pulumi.IntOutput)
 }
 
-// The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+// (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
 func (o GetPublicIpAddressPoolsPoolOutput) UsedIpNum() pulumi.IntOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) int { return v.UsedIpNum }).(pulumi.IntOutput)
 }
 
-// The user type.
+// (String) The user type.
 func (o GetPublicIpAddressPoolsPoolOutput) UserType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolsPool) string { return v.UserType }).(pulumi.StringOutput)
 }
@@ -9054,13 +9309,18 @@ type GetRouteEntriesEntry struct {
 	CidrBlock string `pulumi:"cidrBlock"`
 	// The instance ID of the next hop.
 	InstanceId string `pulumi:"instanceId"`
-	// The type of the next hop.
+	// (String) The type of the next hop.
 	NextHopType string `pulumi:"nextHopType"`
 	// The ID of the router table to which the route entry belongs.
 	RouteTableId string `pulumi:"routeTableId"`
-	// The status of the route entry.
+	// (String) The status of the route entry.
 	Status string `pulumi:"status"`
-	// The type of the route entry.
+	// The type of the route entry. Supported values:
+	// - `Custom`: Custom route.
+	// - `System`: System route.
+	// - `BGP`: BGP route.
+	// - `CEN`: Cloud Enterprise Network (CEN) route.
+	// - `ECR`: Express Connect Router route.
 	Type string `pulumi:"type"`
 }
 
@@ -9080,13 +9340,18 @@ type GetRouteEntriesEntryArgs struct {
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
 	// The instance ID of the next hop.
 	InstanceId pulumi.StringInput `pulumi:"instanceId"`
-	// The type of the next hop.
+	// (String) The type of the next hop.
 	NextHopType pulumi.StringInput `pulumi:"nextHopType"`
 	// The ID of the router table to which the route entry belongs.
 	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
-	// The status of the route entry.
+	// (String) The status of the route entry.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The type of the route entry.
+	// The type of the route entry. Supported values:
+	// - `Custom`: Custom route.
+	// - `System`: System route.
+	// - `BGP`: BGP route.
+	// - `CEN`: Cloud Enterprise Network (CEN) route.
+	// - `ECR`: Express Connect Router route.
 	Type pulumi.StringInput `pulumi:"type"`
 }
 
@@ -9151,7 +9416,7 @@ func (o GetRouteEntriesEntryOutput) InstanceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.InstanceId }).(pulumi.StringOutput)
 }
 
-// The type of the next hop.
+// (String) The type of the next hop.
 func (o GetRouteEntriesEntryOutput) NextHopType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.NextHopType }).(pulumi.StringOutput)
 }
@@ -9161,12 +9426,17 @@ func (o GetRouteEntriesEntryOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.RouteTableId }).(pulumi.StringOutput)
 }
 
-// The status of the route entry.
+// (String) The status of the route entry.
 func (o GetRouteEntriesEntryOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The type of the route entry.
+// The type of the route entry. Supported values:
+// - `Custom`: Custom route.
+// - `System`: System route.
+// - `BGP`: BGP route.
+// - `CEN`: Cloud Enterprise Network (CEN) route.
+// - `ECR`: Express Connect Router route.
 func (o GetRouteEntriesEntryOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteEntriesEntry) string { return v.Type }).(pulumi.StringOutput)
 }
@@ -9192,19 +9462,19 @@ func (o GetRouteEntriesEntryArrayOutput) Index(i pulumi.IntInput) GetRouteEntrie
 }
 
 type GetRouteTablesTable struct {
-	// The description of the route table instance.
+	// (String) The description of the route table instance.
 	Description string `pulumi:"description"`
-	// ID of the Route Table.
+	// (String) ID of the Route Table.
 	Id string `pulumi:"id"`
-	// Name of the route table.
+	// (String) Name of the route table.
 	Name string `pulumi:"name"`
 	// The Id of resource group which route tables belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The route table id.
+	// (String) The route table id.
 	RouteTableId string `pulumi:"routeTableId"`
 	// The route table name.
 	RouteTableName string `pulumi:"routeTableName"`
-	// The route table type.
+	// The route table type. Valid values: `System`, `Custom`.
 	RouteTableType string `pulumi:"routeTableType"`
 	// The router ID.
 	RouterId string `pulumi:"routerId"`
@@ -9216,7 +9486,7 @@ type GetRouteTablesTable struct {
 	Tags map[string]string `pulumi:"tags"`
 	// Vpc id of the route table.
 	VpcId string `pulumi:"vpcId"`
-	// A list of vswitch id.
+	// (List) A list of vswitch id.
 	VswitchIds []string `pulumi:"vswitchIds"`
 }
 
@@ -9232,19 +9502,19 @@ type GetRouteTablesTableInput interface {
 }
 
 type GetRouteTablesTableArgs struct {
-	// The description of the route table instance.
+	// (String) The description of the route table instance.
 	Description pulumi.StringInput `pulumi:"description"`
-	// ID of the Route Table.
+	// (String) ID of the Route Table.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Name of the route table.
+	// (String) Name of the route table.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The Id of resource group which route tables belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The route table id.
+	// (String) The route table id.
 	RouteTableId pulumi.StringInput `pulumi:"routeTableId"`
 	// The route table name.
 	RouteTableName pulumi.StringInput `pulumi:"routeTableName"`
-	// The route table type.
+	// The route table type. Valid values: `System`, `Custom`.
 	RouteTableType pulumi.StringInput `pulumi:"routeTableType"`
 	// The router ID.
 	RouterId pulumi.StringInput `pulumi:"routerId"`
@@ -9256,7 +9526,7 @@ type GetRouteTablesTableArgs struct {
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// Vpc id of the route table.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// A list of vswitch id.
+	// (List) A list of vswitch id.
 	VswitchIds pulumi.StringArrayInput `pulumi:"vswitchIds"`
 }
 
@@ -9311,17 +9581,17 @@ func (o GetRouteTablesTableOutput) ToGetRouteTablesTableOutputWithContext(ctx co
 	return o
 }
 
-// The description of the route table instance.
+// (String) The description of the route table instance.
 func (o GetRouteTablesTableOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// ID of the Route Table.
+// (String) ID of the Route Table.
 func (o GetRouteTablesTableOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Name of the route table.
+// (String) Name of the route table.
 func (o GetRouteTablesTableOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -9331,7 +9601,7 @@ func (o GetRouteTablesTableOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The route table id.
+// (String) The route table id.
 func (o GetRouteTablesTableOutput) RouteTableId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.RouteTableId }).(pulumi.StringOutput)
 }
@@ -9341,7 +9611,7 @@ func (o GetRouteTablesTableOutput) RouteTableName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.RouteTableName }).(pulumi.StringOutput)
 }
 
-// The route table type.
+// The route table type. Valid values: `System`, `Custom`.
 func (o GetRouteTablesTableOutput) RouteTableType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.RouteTableType }).(pulumi.StringOutput)
 }
@@ -9371,7 +9641,7 @@ func (o GetRouteTablesTableOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// A list of vswitch id.
+// (List) A list of vswitch id.
 func (o GetRouteTablesTableOutput) VswitchIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetRouteTablesTable) []string { return v.VswitchIds }).(pulumi.StringArrayOutput)
 }
@@ -9397,29 +9667,30 @@ func (o GetRouteTablesTableArrayOutput) Index(i pulumi.IntInput) GetRouteTablesT
 }
 
 type GetRouteTargetGroupsGroup struct {
-	// The configuration mode of the route target group.
+	// (String) The configuration mode of the route target group.
 	ConfigMode string `pulumi:"configMode"`
-	// The time when the route target group was created.
+	// (String) The time when the route target group was created.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id string `pulumi:"id"`
-	// The region ID of the VPC to which the route target group belongs.
+	// (String) The region ID of the VPC to which the route target group belongs.
 	RegionId string `pulumi:"regionId"`
 	// The ID of the resource group to which the route target group belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
-	// The description of the route target group.
+	// (String) The description of the route target group.
 	RouteTargetGroupDescription string `pulumi:"routeTargetGroupDescription"`
 	// The ID of the route target group.
 	// A maximum of 50 instance IDs can be specified in a single query.
 	RouteTargetGroupId string `pulumi:"routeTargetGroupId"`
-	// The name of the route target group.
+	// (String) The name of the route target group.
 	RouteTargetGroupName string `pulumi:"routeTargetGroupName"`
 	// The member list of the route target group.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists []GetRouteTargetGroupsGroupRouteTargetMemberList `pulumi:"routeTargetMemberLists"`
-	// The status of the route target group. Valid values: `Pending`, `Available`.
+	// (String) The status of the route target group. Valid values: `Pending`, `Available`.
 	Status string `pulumi:"status"`
 	// The tags of the route target group.
 	Tags map[string]string `pulumi:"tags"`
@@ -9439,29 +9710,30 @@ type GetRouteTargetGroupsGroupInput interface {
 }
 
 type GetRouteTargetGroupsGroupArgs struct {
-	// The configuration mode of the route target group.
+	// (String) The configuration mode of the route target group.
 	ConfigMode pulumi.StringInput `pulumi:"configMode"`
-	// The time when the route target group was created.
+	// (String) The time when the route target group was created.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the resource supplied above.
+	// (String) The ID of the resource supplied above.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The region ID of the VPC to which the route target group belongs.
+	// (String) The region ID of the VPC to which the route target group belongs.
 	RegionId pulumi.StringInput `pulumi:"regionId"`
 	// The ID of the resource group to which the route target group belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
-	// The description of the route target group.
+	// (String) The description of the route target group.
 	RouteTargetGroupDescription pulumi.StringInput `pulumi:"routeTargetGroupDescription"`
 	// The ID of the route target group.
 	// A maximum of 50 instance IDs can be specified in a single query.
 	RouteTargetGroupId pulumi.StringInput `pulumi:"routeTargetGroupId"`
-	// The name of the route target group.
+	// (String) The name of the route target group.
 	RouteTargetGroupName pulumi.StringInput `pulumi:"routeTargetGroupName"`
 	// The member list of the route target group.
 	// In active/standby mode, the following restrictions apply to route target group members:
+	//
 	// 1. The route target group must contain exactly two members.
 	// 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 	RouteTargetMemberLists GetRouteTargetGroupsGroupRouteTargetMemberListArrayInput `pulumi:"routeTargetMemberLists"`
-	// The status of the route target group. Valid values: `Pending`, `Available`.
+	// (String) The status of the route target group. Valid values: `Pending`, `Available`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The tags of the route target group.
 	Tags pulumi.StringMapInput `pulumi:"tags"`
@@ -9520,22 +9792,22 @@ func (o GetRouteTargetGroupsGroupOutput) ToGetRouteTargetGroupsGroupOutputWithCo
 	return o
 }
 
-// The configuration mode of the route target group.
+// (String) The configuration mode of the route target group.
 func (o GetRouteTargetGroupsGroupOutput) ConfigMode() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.ConfigMode }).(pulumi.StringOutput)
 }
 
-// The time when the route target group was created.
+// (String) The time when the route target group was created.
 func (o GetRouteTargetGroupsGroupOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the resource supplied above.
+// (String) The ID of the resource supplied above.
 func (o GetRouteTargetGroupsGroupOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The region ID of the VPC to which the route target group belongs.
+// (String) The region ID of the VPC to which the route target group belongs.
 func (o GetRouteTargetGroupsGroupOutput) RegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.RegionId }).(pulumi.StringOutput)
 }
@@ -9545,7 +9817,7 @@ func (o GetRouteTargetGroupsGroupOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The description of the route target group.
+// (String) The description of the route target group.
 func (o GetRouteTargetGroupsGroupOutput) RouteTargetGroupDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.RouteTargetGroupDescription }).(pulumi.StringOutput)
 }
@@ -9556,13 +9828,14 @@ func (o GetRouteTargetGroupsGroupOutput) RouteTargetGroupId() pulumi.StringOutpu
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.RouteTargetGroupId }).(pulumi.StringOutput)
 }
 
-// The name of the route target group.
+// (String) The name of the route target group.
 func (o GetRouteTargetGroupsGroupOutput) RouteTargetGroupName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.RouteTargetGroupName }).(pulumi.StringOutput)
 }
 
 // The member list of the route target group.
 // In active/standby mode, the following restrictions apply to route target group members:
+//
 // 1. The route target group must contain exactly two members.
 // 2. The route target group members must belong to different zones. See `routeTargetMemberList` below.
 func (o GetRouteTargetGroupsGroupOutput) RouteTargetMemberLists() GetRouteTargetGroupsGroupRouteTargetMemberListArrayOutput {
@@ -9571,7 +9844,7 @@ func (o GetRouteTargetGroupsGroupOutput) RouteTargetMemberLists() GetRouteTarget
 	}).(GetRouteTargetGroupsGroupRouteTargetMemberListArrayOutput)
 }
 
-// The status of the route target group. Valid values: `Pending`, `Available`.
+// (String) The status of the route target group. Valid values: `Pending`, `Available`.
 func (o GetRouteTargetGroupsGroupOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouteTargetGroupsGroup) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -9873,29 +10146,29 @@ func (o GetRouteTargetGroupsRouteTargetMemberListArrayOutput) Index(i pulumi.Int
 }
 
 type GetRouterInterfacesInterface struct {
-	// ID of the access point used by the VBR.
+	// (String) ID of the access point used by the VBR.
 	AccessPointId string `pulumi:"accessPointId"`
-	// Router interface creation time.
+	// (String) Router interface creation time.
 	CreationTime string `pulumi:"creationTime"`
-	// Router interface description.
+	// (String) Router interface description.
 	Description string `pulumi:"description"`
-	// Source IP address used to perform health check on the physical connection.
+	// (String) Source IP address used to perform health check on the physical connection.
 	HealthCheckSourceIp string `pulumi:"healthCheckSourceIp"`
-	// Destination IP address used to perform health check on the physical connection.
+	// (String) Destination IP address used to perform health check on the physical connection.
 	HealthCheckTargetIp string `pulumi:"healthCheckTargetIp"`
-	// Router interface ID.
+	// (String) Router interface ID.
 	Id string `pulumi:"id"`
-	// Router interface name.
+	// (String) Router interface name.
 	Name string `pulumi:"name"`
 	// ID of the peer router interface.
 	OppositeInterfaceId string `pulumi:"oppositeInterfaceId"`
 	// Account ID of the owner of the peer router interface.
 	OppositeInterfaceOwnerId string `pulumi:"oppositeInterfaceOwnerId"`
-	// Peer router region ID.
+	// (String) Peer router region ID.
 	OppositeRegionId string `pulumi:"oppositeRegionId"`
-	// Peer router ID.
+	// (String) Peer router ID.
 	OppositeRouterId string `pulumi:"oppositeRouterId"`
-	// Router type in the peer region. Possible values: `VRouter` and `VBR`.
+	// (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
 	OppositeRouterType string `pulumi:"oppositeRouterType"`
 	// Role of the router interface. Valid values are `InitiatingSide` (connection initiator) and
 	// `AcceptingSide` (connection receiver). The value of this parameter must be `InitiatingSide` if the `routerType` is set to `VBR`.
@@ -9908,7 +10181,7 @@ type GetRouterInterfacesInterface struct {
 	Specification string `pulumi:"specification"`
 	// Expected status. Valid values are `Active`, `Inactive` and `Idle`.
 	Status string `pulumi:"status"`
-	// ID of the VPC that owns the router in the local region.
+	// (String) ID of the VPC that owns the router in the local region.
 	VpcId string `pulumi:"vpcId"`
 }
 
@@ -9924,29 +10197,29 @@ type GetRouterInterfacesInterfaceInput interface {
 }
 
 type GetRouterInterfacesInterfaceArgs struct {
-	// ID of the access point used by the VBR.
+	// (String) ID of the access point used by the VBR.
 	AccessPointId pulumi.StringInput `pulumi:"accessPointId"`
-	// Router interface creation time.
+	// (String) Router interface creation time.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Router interface description.
+	// (String) Router interface description.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Source IP address used to perform health check on the physical connection.
+	// (String) Source IP address used to perform health check on the physical connection.
 	HealthCheckSourceIp pulumi.StringInput `pulumi:"healthCheckSourceIp"`
-	// Destination IP address used to perform health check on the physical connection.
+	// (String) Destination IP address used to perform health check on the physical connection.
 	HealthCheckTargetIp pulumi.StringInput `pulumi:"healthCheckTargetIp"`
-	// Router interface ID.
+	// (String) Router interface ID.
 	Id pulumi.StringInput `pulumi:"id"`
-	// Router interface name.
+	// (String) Router interface name.
 	Name pulumi.StringInput `pulumi:"name"`
 	// ID of the peer router interface.
 	OppositeInterfaceId pulumi.StringInput `pulumi:"oppositeInterfaceId"`
 	// Account ID of the owner of the peer router interface.
 	OppositeInterfaceOwnerId pulumi.StringInput `pulumi:"oppositeInterfaceOwnerId"`
-	// Peer router region ID.
+	// (String) Peer router region ID.
 	OppositeRegionId pulumi.StringInput `pulumi:"oppositeRegionId"`
-	// Peer router ID.
+	// (String) Peer router ID.
 	OppositeRouterId pulumi.StringInput `pulumi:"oppositeRouterId"`
-	// Router type in the peer region. Possible values: `VRouter` and `VBR`.
+	// (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
 	OppositeRouterType pulumi.StringInput `pulumi:"oppositeRouterType"`
 	// Role of the router interface. Valid values are `InitiatingSide` (connection initiator) and
 	// `AcceptingSide` (connection receiver). The value of this parameter must be `InitiatingSide` if the `routerType` is set to `VBR`.
@@ -9959,7 +10232,7 @@ type GetRouterInterfacesInterfaceArgs struct {
 	Specification pulumi.StringInput `pulumi:"specification"`
 	// Expected status. Valid values are `Active`, `Inactive` and `Idle`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// ID of the VPC that owns the router in the local region.
+	// (String) ID of the VPC that owns the router in the local region.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
 }
 
@@ -10014,37 +10287,37 @@ func (o GetRouterInterfacesInterfaceOutput) ToGetRouterInterfacesInterfaceOutput
 	return o
 }
 
-// ID of the access point used by the VBR.
+// (String) ID of the access point used by the VBR.
 func (o GetRouterInterfacesInterfaceOutput) AccessPointId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.AccessPointId }).(pulumi.StringOutput)
 }
 
-// Router interface creation time.
+// (String) Router interface creation time.
 func (o GetRouterInterfacesInterfaceOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Router interface description.
+// (String) Router interface description.
 func (o GetRouterInterfacesInterfaceOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Source IP address used to perform health check on the physical connection.
+// (String) Source IP address used to perform health check on the physical connection.
 func (o GetRouterInterfacesInterfaceOutput) HealthCheckSourceIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.HealthCheckSourceIp }).(pulumi.StringOutput)
 }
 
-// Destination IP address used to perform health check on the physical connection.
+// (String) Destination IP address used to perform health check on the physical connection.
 func (o GetRouterInterfacesInterfaceOutput) HealthCheckTargetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.HealthCheckTargetIp }).(pulumi.StringOutput)
 }
 
-// Router interface ID.
+// (String) Router interface ID.
 func (o GetRouterInterfacesInterfaceOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// Router interface name.
+// (String) Router interface name.
 func (o GetRouterInterfacesInterfaceOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -10059,17 +10332,17 @@ func (o GetRouterInterfacesInterfaceOutput) OppositeInterfaceOwnerId() pulumi.St
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeInterfaceOwnerId }).(pulumi.StringOutput)
 }
 
-// Peer router region ID.
+// (String) Peer router region ID.
 func (o GetRouterInterfacesInterfaceOutput) OppositeRegionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeRegionId }).(pulumi.StringOutput)
 }
 
-// Peer router ID.
+// (String) Peer router ID.
 func (o GetRouterInterfacesInterfaceOutput) OppositeRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeRouterId }).(pulumi.StringOutput)
 }
 
-// Router type in the peer region. Possible values: `VRouter` and `VBR`.
+// (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
 func (o GetRouterInterfacesInterfaceOutput) OppositeRouterType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.OppositeRouterType }).(pulumi.StringOutput)
 }
@@ -10100,7 +10373,7 @@ func (o GetRouterInterfacesInterfaceOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// ID of the VPC that owns the router in the local region.
+// (String) ID of the VPC that owns the router in the local region.
 func (o GetRouterInterfacesInterfaceOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetRouterInterfacesInterface) string { return v.VpcId }).(pulumi.StringOutput)
 }
@@ -10126,9 +10399,9 @@ func (o GetRouterInterfacesInterfaceArrayOutput) Index(i pulumi.IntInput) GetRou
 }
 
 type GetSnatEntriesEntry struct {
-	// The ID of the Snat Entry.
+	// (String) The ID of the Snat Entry.
 	Id string `pulumi:"id"`
-	// The ID of snat entry.
+	// (String) The ID of snat entry.
 	SnatEntryId string `pulumi:"snatEntryId"`
 	// The name of snat entry.
 	SnatEntryName string `pulumi:"snatEntryName"`
@@ -10154,9 +10427,9 @@ type GetSnatEntriesEntryInput interface {
 }
 
 type GetSnatEntriesEntryArgs struct {
-	// The ID of the Snat Entry.
+	// (String) The ID of the Snat Entry.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The ID of snat entry.
+	// (String) The ID of snat entry.
 	SnatEntryId pulumi.StringInput `pulumi:"snatEntryId"`
 	// The name of snat entry.
 	SnatEntryName pulumi.StringInput `pulumi:"snatEntryName"`
@@ -10221,12 +10494,12 @@ func (o GetSnatEntriesEntryOutput) ToGetSnatEntriesEntryOutputWithContext(ctx co
 	return o
 }
 
-// The ID of the Snat Entry.
+// (String) The ID of the Snat Entry.
 func (o GetSnatEntriesEntryOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnatEntriesEntry) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The ID of snat entry.
+// (String) The ID of snat entry.
 func (o GetSnatEntriesEntryOutput) SnatEntryId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSnatEntriesEntry) string { return v.SnatEntryId }).(pulumi.StringOutput)
 }
@@ -10277,17 +10550,17 @@ func (o GetSnatEntriesEntryArrayOutput) Index(i pulumi.IntInput) GetSnatEntriesE
 }
 
 type GetSslVpnClientCertsCert struct {
-	// The time of creation.
+	// (String) The time of creation.
 	CreateTime string `pulumi:"createTime"`
-	// The expiration time of the client certificate.
+	// (Int) The expiration time of the client certificate.
 	EndTime int `pulumi:"endTime"`
-	// ID of the SSL-VPN client certificate.
+	// (String) ID of the SSL-VPN client certificate.
 	Id string `pulumi:"id"`
-	// The name of the SSL-VPN client certificate.
+	// (String) The name of the SSL-VPN client certificate.
 	Name string `pulumi:"name"`
 	// Use the SSL-VPN server ID as the search key.
 	SslVpnServerId string `pulumi:"sslVpnServerId"`
-	// The status of the client certificate. valid value:expiring-soon, normal, expired.
+	// (String) The status of the client certificate. valid values: `expiring-soon`, `normal` and `expired`.
 	Status string `pulumi:"status"`
 }
 
@@ -10303,17 +10576,17 @@ type GetSslVpnClientCertsCertInput interface {
 }
 
 type GetSslVpnClientCertsCertArgs struct {
-	// The time of creation.
+	// (String) The time of creation.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The expiration time of the client certificate.
+	// (Int) The expiration time of the client certificate.
 	EndTime pulumi.IntInput `pulumi:"endTime"`
-	// ID of the SSL-VPN client certificate.
+	// (String) ID of the SSL-VPN client certificate.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The name of the SSL-VPN client certificate.
+	// (String) The name of the SSL-VPN client certificate.
 	Name pulumi.StringInput `pulumi:"name"`
 	// Use the SSL-VPN server ID as the search key.
 	SslVpnServerId pulumi.StringInput `pulumi:"sslVpnServerId"`
-	// The status of the client certificate. valid value:expiring-soon, normal, expired.
+	// (String) The status of the client certificate. valid values: `expiring-soon`, `normal` and `expired`.
 	Status pulumi.StringInput `pulumi:"status"`
 }
 
@@ -10368,22 +10641,22 @@ func (o GetSslVpnClientCertsCertOutput) ToGetSslVpnClientCertsCertOutputWithCont
 	return o
 }
 
-// The time of creation.
+// (String) The time of creation.
 func (o GetSslVpnClientCertsCertOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsCert) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The expiration time of the client certificate.
+// (Int) The expiration time of the client certificate.
 func (o GetSslVpnClientCertsCertOutput) EndTime() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsCert) int { return v.EndTime }).(pulumi.IntOutput)
 }
 
-// ID of the SSL-VPN client certificate.
+// (String) ID of the SSL-VPN client certificate.
 func (o GetSslVpnClientCertsCertOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsCert) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The name of the SSL-VPN client certificate.
+// (String) The name of the SSL-VPN client certificate.
 func (o GetSslVpnClientCertsCertOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsCert) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -10393,7 +10666,7 @@ func (o GetSslVpnClientCertsCertOutput) SslVpnServerId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsCert) string { return v.SslVpnServerId }).(pulumi.StringOutput)
 }
 
-// The status of the client certificate. valid value:expiring-soon, normal, expired.
+// (String) The status of the client certificate. valid values: `expiring-soon`, `normal` and `expired`.
 func (o GetSslVpnClientCertsCertOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnClientCertsCert) string { return v.Status }).(pulumi.StringOutput)
 }
@@ -10419,29 +10692,29 @@ func (o GetSslVpnClientCertsCertArrayOutput) Index(i pulumi.IntInput) GetSslVpnC
 }
 
 type GetSslVpnServersServer struct {
-	// The encryption algorithm used.
+	// (String) The encryption algorithm used.
 	Cipher string `pulumi:"cipher"`
-	// The IP address pool of the client.
+	// (String) The IP address pool of the client.
 	ClientIpPool string `pulumi:"clientIpPool"`
-	// Whether to compress.
+	// (Bool) Whether to compress.
 	Compress bool `pulumi:"compress"`
-	// The number of current connections.
+	// (Int) The number of current connections.
 	Connections int `pulumi:"connections"`
-	// The time of creation.
+	// (String) The time of creation.
 	CreateTime string `pulumi:"createTime"`
-	// The ID of the SSL-VPN server.
+	// (String) The ID of the SSL-VPN server.
 	Id string `pulumi:"id"`
-	// The public IP.
+	// (String) The public IP.
 	InternetIp string `pulumi:"internetIp"`
-	// The local subnet of the VPN connection.
+	// (String) The local subnet of the VPN connection.
 	LocalSubnet string `pulumi:"localSubnet"`
-	// The maximum number of connections.
+	// (Int) The maximum number of connections.
 	MaxConnections int `pulumi:"maxConnections"`
-	// The name of the SSL-VPN server.
+	// (String) The name of the SSL-VPN server.
 	Name string `pulumi:"name"`
-	// The port used by the SSL-VPN server.
+	// (Int) The port used by the SSL-VPN server.
 	Port int `pulumi:"port"`
-	// The protocol used by the SSL-VPN server.
+	// (String) The protocol used by the SSL-VPN server.
 	Proto string `pulumi:"proto"`
 	// Use the VPN gateway ID as the search key.
 	VpnGatewayId string `pulumi:"vpnGatewayId"`
@@ -10459,29 +10732,29 @@ type GetSslVpnServersServerInput interface {
 }
 
 type GetSslVpnServersServerArgs struct {
-	// The encryption algorithm used.
+	// (String) The encryption algorithm used.
 	Cipher pulumi.StringInput `pulumi:"cipher"`
-	// The IP address pool of the client.
+	// (String) The IP address pool of the client.
 	ClientIpPool pulumi.StringInput `pulumi:"clientIpPool"`
-	// Whether to compress.
+	// (Bool) Whether to compress.
 	Compress pulumi.BoolInput `pulumi:"compress"`
-	// The number of current connections.
+	// (Int) The number of current connections.
 	Connections pulumi.IntInput `pulumi:"connections"`
-	// The time of creation.
+	// (String) The time of creation.
 	CreateTime pulumi.StringInput `pulumi:"createTime"`
-	// The ID of the SSL-VPN server.
+	// (String) The ID of the SSL-VPN server.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The public IP.
+	// (String) The public IP.
 	InternetIp pulumi.StringInput `pulumi:"internetIp"`
-	// The local subnet of the VPN connection.
+	// (String) The local subnet of the VPN connection.
 	LocalSubnet pulumi.StringInput `pulumi:"localSubnet"`
-	// The maximum number of connections.
+	// (Int) The maximum number of connections.
 	MaxConnections pulumi.IntInput `pulumi:"maxConnections"`
-	// The name of the SSL-VPN server.
+	// (String) The name of the SSL-VPN server.
 	Name pulumi.StringInput `pulumi:"name"`
-	// The port used by the SSL-VPN server.
+	// (Int) The port used by the SSL-VPN server.
 	Port pulumi.IntInput `pulumi:"port"`
-	// The protocol used by the SSL-VPN server.
+	// (String) The protocol used by the SSL-VPN server.
 	Proto pulumi.StringInput `pulumi:"proto"`
 	// Use the VPN gateway ID as the search key.
 	VpnGatewayId pulumi.StringInput `pulumi:"vpnGatewayId"`
@@ -10538,62 +10811,62 @@ func (o GetSslVpnServersServerOutput) ToGetSslVpnServersServerOutputWithContext(
 	return o
 }
 
-// The encryption algorithm used.
+// (String) The encryption algorithm used.
 func (o GetSslVpnServersServerOutput) Cipher() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.Cipher }).(pulumi.StringOutput)
 }
 
-// The IP address pool of the client.
+// (String) The IP address pool of the client.
 func (o GetSslVpnServersServerOutput) ClientIpPool() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.ClientIpPool }).(pulumi.StringOutput)
 }
 
-// Whether to compress.
+// (Bool) Whether to compress.
 func (o GetSslVpnServersServerOutput) Compress() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) bool { return v.Compress }).(pulumi.BoolOutput)
 }
 
-// The number of current connections.
+// (Int) The number of current connections.
 func (o GetSslVpnServersServerOutput) Connections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) int { return v.Connections }).(pulumi.IntOutput)
 }
 
-// The time of creation.
+// (String) The time of creation.
 func (o GetSslVpnServersServerOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The ID of the SSL-VPN server.
+// (String) The ID of the SSL-VPN server.
 func (o GetSslVpnServersServerOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The public IP.
+// (String) The public IP.
 func (o GetSslVpnServersServerOutput) InternetIp() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.InternetIp }).(pulumi.StringOutput)
 }
 
-// The local subnet of the VPN connection.
+// (String) The local subnet of the VPN connection.
 func (o GetSslVpnServersServerOutput) LocalSubnet() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.LocalSubnet }).(pulumi.StringOutput)
 }
 
-// The maximum number of connections.
+// (Int) The maximum number of connections.
 func (o GetSslVpnServersServerOutput) MaxConnections() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) int { return v.MaxConnections }).(pulumi.IntOutput)
 }
 
-// The name of the SSL-VPN server.
+// (String) The name of the SSL-VPN server.
 func (o GetSslVpnServersServerOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.Name }).(pulumi.StringOutput)
 }
 
-// The port used by the SSL-VPN server.
+// (Int) The port used by the SSL-VPN server.
 func (o GetSslVpnServersServerOutput) Port() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) int { return v.Port }).(pulumi.IntOutput)
 }
 
-// The protocol used by the SSL-VPN server.
+// (String) The protocol used by the SSL-VPN server.
 func (o GetSslVpnServersServerOutput) Proto() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSslVpnServersServer) string { return v.Proto }).(pulumi.StringOutput)
 }
@@ -10624,23 +10897,23 @@ func (o GetSslVpnServersServerArrayOutput) Index(i pulumi.IntInput) GetSslVpnSer
 }
 
 type GetSwitchesVswitch struct {
-	// The available ip address count of the vSwitch.
+	// (Int) The available ip address count of the vSwitch.
 	AvailableIpAddressCount int `pulumi:"availableIpAddressCount"`
 	// Filter results by a specific CIDR block. For example: "172.16.0.0/12".
 	CidrBlock string `pulumi:"cidrBlock"`
-	// Time of creation.
+	// (String) Time of creation.
 	CreationTime string `pulumi:"creationTime"`
-	// Description of the vSwitch.
+	// (String) Description of the vSwitch.
 	Description string `pulumi:"description"`
-	// Whether the IPv6 function is enabled in the vSwitch.
+	// (Bool) Whether the IPv6 function is enabled in the vSwitch.
 	EnableIpv6 bool `pulumi:"enableIpv6"`
-	// ID of the vSwitch.
+	// (String) ID of the vSwitch.
 	Id string `pulumi:"id"`
-	// The IPv6 CIDR block of the switch.
+	// (String) The IPv6 CIDR block of the switch.
 	Ipv6CidrBlock string `pulumi:"ipv6CidrBlock"`
 	// Indicate whether the vSwitch is created by the system.
 	IsDefault bool `pulumi:"isDefault"`
-	// Name of the vSwitch.
+	// (String) Name of the vSwitch.
 	Name string `pulumi:"name"`
 	// The Id of resource group which VSWitch belongs.
 	ResourceGroupId string `pulumi:"resourceGroupId"`
@@ -10652,7 +10925,7 @@ type GetSwitchesVswitch struct {
 	Tags map[string]string `pulumi:"tags"`
 	// ID of the VPC that owns the vSwitch.
 	VpcId string `pulumi:"vpcId"`
-	// ID of the vSwitch.
+	// (String) ID of the vSwitch.
 	VswitchId string `pulumi:"vswitchId"`
 	// The name of the vSwitch.
 	VswitchName string `pulumi:"vswitchName"`
@@ -10672,23 +10945,23 @@ type GetSwitchesVswitchInput interface {
 }
 
 type GetSwitchesVswitchArgs struct {
-	// The available ip address count of the vSwitch.
+	// (Int) The available ip address count of the vSwitch.
 	AvailableIpAddressCount pulumi.IntInput `pulumi:"availableIpAddressCount"`
 	// Filter results by a specific CIDR block. For example: "172.16.0.0/12".
 	CidrBlock pulumi.StringInput `pulumi:"cidrBlock"`
-	// Time of creation.
+	// (String) Time of creation.
 	CreationTime pulumi.StringInput `pulumi:"creationTime"`
-	// Description of the vSwitch.
+	// (String) Description of the vSwitch.
 	Description pulumi.StringInput `pulumi:"description"`
-	// Whether the IPv6 function is enabled in the vSwitch.
+	// (Bool) Whether the IPv6 function is enabled in the vSwitch.
 	EnableIpv6 pulumi.BoolInput `pulumi:"enableIpv6"`
-	// ID of the vSwitch.
+	// (String) ID of the vSwitch.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The IPv6 CIDR block of the switch.
+	// (String) The IPv6 CIDR block of the switch.
 	Ipv6CidrBlock pulumi.StringInput `pulumi:"ipv6CidrBlock"`
 	// Indicate whether the vSwitch is created by the system.
 	IsDefault pulumi.BoolInput `pulumi:"isDefault"`
-	// Name of the vSwitch.
+	// (String) Name of the vSwitch.
 	Name pulumi.StringInput `pulumi:"name"`
 	// The Id of resource group which VSWitch belongs.
 	ResourceGroupId pulumi.StringInput `pulumi:"resourceGroupId"`
@@ -10700,7 +10973,7 @@ type GetSwitchesVswitchArgs struct {
 	Tags pulumi.StringMapInput `pulumi:"tags"`
 	// ID of the VPC that owns the vSwitch.
 	VpcId pulumi.StringInput `pulumi:"vpcId"`
-	// ID of the vSwitch.
+	// (String) ID of the vSwitch.
 	VswitchId pulumi.StringInput `pulumi:"vswitchId"`
 	// The name of the vSwitch.
 	VswitchName pulumi.StringInput `pulumi:"vswitchName"`
@@ -10759,7 +11032,7 @@ func (o GetSwitchesVswitchOutput) ToGetSwitchesVswitchOutputWithContext(ctx cont
 	return o
 }
 
-// The available ip address count of the vSwitch.
+// (Int) The available ip address count of the vSwitch.
 func (o GetSwitchesVswitchOutput) AvailableIpAddressCount() pulumi.IntOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) int { return v.AvailableIpAddressCount }).(pulumi.IntOutput)
 }
@@ -10769,27 +11042,27 @@ func (o GetSwitchesVswitchOutput) CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.CidrBlock }).(pulumi.StringOutput)
 }
 
-// Time of creation.
+// (String) Time of creation.
 func (o GetSwitchesVswitchOutput) CreationTime() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.CreationTime }).(pulumi.StringOutput)
 }
 
-// Description of the vSwitch.
+// (String) Description of the vSwitch.
 func (o GetSwitchesVswitchOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// Whether the IPv6 function is enabled in the vSwitch.
+// (Bool) Whether the IPv6 function is enabled in the vSwitch.
 func (o GetSwitchesVswitchOutput) EnableIpv6() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) bool { return v.EnableIpv6 }).(pulumi.BoolOutput)
 }
 
-// ID of the vSwitch.
+// (String) ID of the vSwitch.
 func (o GetSwitchesVswitchOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The IPv6 CIDR block of the switch.
+// (String) The IPv6 CIDR block of the switch.
 func (o GetSwitchesVswitchOutput) Ipv6CidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.Ipv6CidrBlock }).(pulumi.StringOutput)
 }
@@ -10799,7 +11072,7 @@ func (o GetSwitchesVswitchOutput) IsDefault() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) bool { return v.IsDefault }).(pulumi.BoolOutput)
 }
 
-// Name of the vSwitch.
+// (String) Name of the vSwitch.
 func (o GetSwitchesVswitchOutput) Name() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.Name }).(pulumi.StringOutput)
 }
@@ -10829,7 +11102,7 @@ func (o GetSwitchesVswitchOutput) VpcId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.VpcId }).(pulumi.StringOutput)
 }
 
-// ID of the vSwitch.
+// (String) ID of the vSwitch.
 func (o GetSwitchesVswitchOutput) VswitchId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetSwitchesVswitch) string { return v.VswitchId }).(pulumi.StringOutput)
 }
@@ -10865,27 +11138,27 @@ func (o GetSwitchesVswitchArrayOutput) Index(i pulumi.IntInput) GetSwitchesVswit
 }
 
 type GetTrafficMirrorFilterEgressRulesRule struct {
-	// The destination CIDR block of the outbound traffic.
+	// (String) The destination CIDR block of the outbound traffic.
 	DestinationCidrBlock string `pulumi:"destinationCidrBlock"`
-	// The destination port range of the outbound traffic.
+	// (String) The destination port range of the outbound traffic.
 	DestinationPortRange string `pulumi:"destinationPortRange"`
-	// The ID of the Traffic Mirror Filter Egress Rule.
+	// (String) The ID of the Traffic Mirror Filter Egress Rule.
 	Id string `pulumi:"id"`
-	// The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+	// (Int) The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
 	Priority int `pulumi:"priority"`
-	// The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+	// (String) The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
 	Protocol string `pulumi:"protocol"`
-	// The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+	// (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
 	RuleAction string `pulumi:"ruleAction"`
-	// The source CIDR block of the outbound traffic.
+	// (String) The source CIDR block of the outbound traffic.
 	SourceCidrBlock string `pulumi:"sourceCidrBlock"`
-	// The source port range of the outbound traffic.
+	// (String) The source port range of the outbound traffic.
 	SourcePortRange string `pulumi:"sourcePortRange"`
 	// The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
 	Status string `pulumi:"status"`
-	// The ID of the filter associated with the outbound rule.
+	// The ID of the Traffic Mirror Filter.
 	TrafficMirrorFilterId string `pulumi:"trafficMirrorFilterId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	TrafficMirrorFilterRuleId string `pulumi:"trafficMirrorFilterRuleId"`
 }
 
@@ -10901,27 +11174,27 @@ type GetTrafficMirrorFilterEgressRulesRuleInput interface {
 }
 
 type GetTrafficMirrorFilterEgressRulesRuleArgs struct {
-	// The destination CIDR block of the outbound traffic.
+	// (String) The destination CIDR block of the outbound traffic.
 	DestinationCidrBlock pulumi.StringInput `pulumi:"destinationCidrBlock"`
-	// The destination port range of the outbound traffic.
+	// (String) The destination port range of the outbound traffic.
 	DestinationPortRange pulumi.StringInput `pulumi:"destinationPortRange"`
-	// The ID of the Traffic Mirror Filter Egress Rule.
+	// (String) The ID of the Traffic Mirror Filter Egress Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+	// (Int) The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+	// (String) The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+	// (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
 	RuleAction pulumi.StringInput `pulumi:"ruleAction"`
-	// The source CIDR block of the outbound traffic.
+	// (String) The source CIDR block of the outbound traffic.
 	SourceCidrBlock pulumi.StringInput `pulumi:"sourceCidrBlock"`
-	// The source port range of the outbound traffic.
+	// (String) The source port range of the outbound traffic.
 	SourcePortRange pulumi.StringInput `pulumi:"sourcePortRange"`
 	// The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the filter associated with the outbound rule.
+	// The ID of the Traffic Mirror Filter.
 	TrafficMirrorFilterId pulumi.StringInput `pulumi:"trafficMirrorFilterId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	TrafficMirrorFilterRuleId pulumi.StringInput `pulumi:"trafficMirrorFilterRuleId"`
 }
 
@@ -10976,42 +11249,42 @@ func (o GetTrafficMirrorFilterEgressRulesRuleOutput) ToGetTrafficMirrorFilterEgr
 	return o
 }
 
-// The destination CIDR block of the outbound traffic.
+// (String) The destination CIDR block of the outbound traffic.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) DestinationCidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.DestinationCidrBlock }).(pulumi.StringOutput)
 }
 
-// The destination port range of the outbound traffic.
+// (String) The destination port range of the outbound traffic.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) DestinationPortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.DestinationPortRange }).(pulumi.StringOutput)
 }
 
-// The ID of the Traffic Mirror Filter Egress Rule.
+// (String) The ID of the Traffic Mirror Filter Egress Rule.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+// (Int) The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+// (String) The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+// (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) RuleAction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.RuleAction }).(pulumi.StringOutput)
 }
 
-// The source CIDR block of the outbound traffic.
+// (String) The source CIDR block of the outbound traffic.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) SourceCidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.SourceCidrBlock }).(pulumi.StringOutput)
 }
 
-// The source port range of the outbound traffic.
+// (String) The source port range of the outbound traffic.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) SourcePortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.SourcePortRange }).(pulumi.StringOutput)
 }
@@ -11021,12 +11294,12 @@ func (o GetTrafficMirrorFilterEgressRulesRuleOutput) Status() pulumi.StringOutpu
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the filter associated with the outbound rule.
+// The ID of the Traffic Mirror Filter.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) TrafficMirrorFilterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.TrafficMirrorFilterId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetTrafficMirrorFilterEgressRulesRuleOutput) TrafficMirrorFilterRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterEgressRulesRule) string { return v.TrafficMirrorFilterRuleId }).(pulumi.StringOutput)
 }
@@ -11052,27 +11325,27 @@ func (o GetTrafficMirrorFilterEgressRulesRuleArrayOutput) Index(i pulumi.IntInpu
 }
 
 type GetTrafficMirrorFilterIngressRulesRule struct {
-	// The destination CIDR block of the inbound traffic.
+	// (String) The destination CIDR block of the inbound traffic.
 	DestinationCidrBlock string `pulumi:"destinationCidrBlock"`
-	// The destination port range of the inbound traffic.
+	// (String) The destination port range of the inbound traffic.
 	DestinationPortRange string `pulumi:"destinationPortRange"`
-	// The ID of the Traffic Mirror Filter Egress Rule.
+	// (String) The ID of the Traffic Mirror Filter Egress Rule.
 	Id string `pulumi:"id"`
-	// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+	// (Int) The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
 	Priority int `pulumi:"priority"`
-	// The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+	// (String) The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
 	Protocol string `pulumi:"protocol"`
-	// The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+	// (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
 	RuleAction string `pulumi:"ruleAction"`
-	// The source CIDR block of the inbound traffic.
+	// (String) The source CIDR block of the inbound traffic.
 	SourceCidrBlock string `pulumi:"sourceCidrBlock"`
-	// The source port range of the inbound traffic.
+	// (String) The source port range of the inbound traffic.
 	SourcePortRange string `pulumi:"sourcePortRange"`
 	// The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
 	Status string `pulumi:"status"`
-	// The ID of the filter associated with the inbound rule.
+	// The ID of the Traffic Mirror Filter.
 	TrafficMirrorFilterId string `pulumi:"trafficMirrorFilterId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	TrafficMirrorFilterRuleId string `pulumi:"trafficMirrorFilterRuleId"`
 }
 
@@ -11088,27 +11361,27 @@ type GetTrafficMirrorFilterIngressRulesRuleInput interface {
 }
 
 type GetTrafficMirrorFilterIngressRulesRuleArgs struct {
-	// The destination CIDR block of the inbound traffic.
+	// (String) The destination CIDR block of the inbound traffic.
 	DestinationCidrBlock pulumi.StringInput `pulumi:"destinationCidrBlock"`
-	// The destination port range of the inbound traffic.
+	// (String) The destination port range of the inbound traffic.
 	DestinationPortRange pulumi.StringInput `pulumi:"destinationPortRange"`
-	// The ID of the Traffic Mirror Filter Egress Rule.
+	// (String) The ID of the Traffic Mirror Filter Egress Rule.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+	// (Int) The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
 	Priority pulumi.IntInput `pulumi:"priority"`
-	// The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+	// (String) The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
 	Protocol pulumi.StringInput `pulumi:"protocol"`
-	// The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+	// (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
 	RuleAction pulumi.StringInput `pulumi:"ruleAction"`
-	// The source CIDR block of the inbound traffic.
+	// (String) The source CIDR block of the inbound traffic.
 	SourceCidrBlock pulumi.StringInput `pulumi:"sourceCidrBlock"`
-	// The source port range of the inbound traffic.
+	// (String) The source port range of the inbound traffic.
 	SourcePortRange pulumi.StringInput `pulumi:"sourcePortRange"`
 	// The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The ID of the filter associated with the inbound rule.
+	// The ID of the Traffic Mirror Filter.
 	TrafficMirrorFilterId pulumi.StringInput `pulumi:"trafficMirrorFilterId"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	TrafficMirrorFilterRuleId pulumi.StringInput `pulumi:"trafficMirrorFilterRuleId"`
 }
 
@@ -11163,42 +11436,42 @@ func (o GetTrafficMirrorFilterIngressRulesRuleOutput) ToGetTrafficMirrorFilterIn
 	return o
 }
 
-// The destination CIDR block of the inbound traffic.
+// (String) The destination CIDR block of the inbound traffic.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) DestinationCidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.DestinationCidrBlock }).(pulumi.StringOutput)
 }
 
-// The destination port range of the inbound traffic.
+// (String) The destination port range of the inbound traffic.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) DestinationPortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.DestinationPortRange }).(pulumi.StringOutput)
 }
 
-// The ID of the Traffic Mirror Filter Egress Rule.
+// (String) The ID of the Traffic Mirror Filter Egress Rule.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+// (Int) The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) int { return v.Priority }).(pulumi.IntOutput)
 }
 
-// The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+// (String) The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) Protocol() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.Protocol }).(pulumi.StringOutput)
 }
 
-// The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+// (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) RuleAction() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.RuleAction }).(pulumi.StringOutput)
 }
 
-// The source CIDR block of the inbound traffic.
+// (String) The source CIDR block of the inbound traffic.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) SourceCidrBlock() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.SourceCidrBlock }).(pulumi.StringOutput)
 }
 
-// The source port range of the inbound traffic.
+// (String) The source port range of the inbound traffic.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) SourcePortRange() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.SourcePortRange }).(pulumi.StringOutput)
 }
@@ -11208,12 +11481,12 @@ func (o GetTrafficMirrorFilterIngressRulesRuleOutput) Status() pulumi.StringOutp
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The ID of the filter associated with the inbound rule.
+// The ID of the Traffic Mirror Filter.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) TrafficMirrorFilterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.TrafficMirrorFilterId }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetTrafficMirrorFilterIngressRulesRuleOutput) TrafficMirrorFilterRuleId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFilterIngressRulesRule) string { return v.TrafficMirrorFilterRuleId }).(pulumi.StringOutput)
 }
@@ -11239,13 +11512,13 @@ func (o GetTrafficMirrorFilterIngressRulesRuleArrayOutput) Index(i pulumi.IntInp
 }
 
 type GetTrafficMirrorFiltersFilter struct {
-	// The ID of the Traffic Mirror Filter.
+	// (String) The ID of the Traffic Mirror Filter.
 	Id string `pulumi:"id"`
 	// The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
 	Status string `pulumi:"status"`
-	// The description of the filter.
+	// (String) The description of the filter.
 	TrafficMirrorFilterDescription string `pulumi:"trafficMirrorFilterDescription"`
-	// The ID of the filter.
+	// (String) The ID of the filter.
 	TrafficMirrorFilterId string `pulumi:"trafficMirrorFilterId"`
 	// The name of the filter. The name must be `2` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
 	TrafficMirrorFilterName string `pulumi:"trafficMirrorFilterName"`
@@ -11263,13 +11536,13 @@ type GetTrafficMirrorFiltersFilterInput interface {
 }
 
 type GetTrafficMirrorFiltersFilterArgs struct {
-	// The ID of the Traffic Mirror Filter.
+	// (String) The ID of the Traffic Mirror Filter.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The description of the filter.
+	// (String) The description of the filter.
 	TrafficMirrorFilterDescription pulumi.StringInput `pulumi:"trafficMirrorFilterDescription"`
-	// The ID of the filter.
+	// (String) The ID of the filter.
 	TrafficMirrorFilterId pulumi.StringInput `pulumi:"trafficMirrorFilterId"`
 	// The name of the filter. The name must be `2` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
 	TrafficMirrorFilterName pulumi.StringInput `pulumi:"trafficMirrorFilterName"`
@@ -11326,7 +11599,7 @@ func (o GetTrafficMirrorFiltersFilterOutput) ToGetTrafficMirrorFiltersFilterOutp
 	return o
 }
 
-// The ID of the Traffic Mirror Filter.
+// (String) The ID of the Traffic Mirror Filter.
 func (o GetTrafficMirrorFiltersFilterOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFiltersFilter) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -11336,12 +11609,12 @@ func (o GetTrafficMirrorFiltersFilterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFiltersFilter) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The description of the filter.
+// (String) The description of the filter.
 func (o GetTrafficMirrorFiltersFilterOutput) TrafficMirrorFilterDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFiltersFilter) string { return v.TrafficMirrorFilterDescription }).(pulumi.StringOutput)
 }
 
-// The ID of the filter.
+// (String) The ID of the filter.
 func (o GetTrafficMirrorFiltersFilterOutput) TrafficMirrorFilterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorFiltersFilter) string { return v.TrafficMirrorFilterId }).(pulumi.StringOutput)
 }
@@ -11372,33 +11645,33 @@ func (o GetTrafficMirrorFiltersFilterArrayOutput) Index(i pulumi.IntInput) GetTr
 }
 
 type GetTrafficMirrorSessionsSession struct {
-	// Indicates whether traffic mirror sessions are enabled. default to `false`.
+	// Specifies whether to enable traffic mirror sessions. default to `false`.
 	Enabled bool `pulumi:"enabled"`
-	// The ID of the Traffic Mirror Session.
+	// (String) The ID of the Traffic Mirror Session.
 	Id string `pulumi:"id"`
-	// The maximum transmission unit (MTU).
+	// (Int) The maximum transmission unit (MTU).
 	PacketLength int `pulumi:"packetLength"`
-	// The priority of the traffic mirror session. A smaller value indicates a higher priority.
+	// The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
 	Priority int `pulumi:"priority"`
 	// The state of the traffic mirror session. Valid values: `Creating`, `Created`, `Modifying` and `Deleting`.
 	Status string `pulumi:"status"`
 	// The ID of the filter.
 	TrafficMirrorFilterId string `pulumi:"trafficMirrorFilterId"`
-	// The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+	// (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
 	TrafficMirrorSessionBusinessStatus string `pulumi:"trafficMirrorSessionBusinessStatus"`
-	// The description of the traffic mirror session.
+	// (String) The description of the traffic mirror session.
 	TrafficMirrorSessionDescription string `pulumi:"trafficMirrorSessionDescription"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	TrafficMirrorSessionId string `pulumi:"trafficMirrorSessionId"`
-	// The name of the traffic mirror session.
+	// The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
 	TrafficMirrorSessionName string `pulumi:"trafficMirrorSessionName"`
-	// The ID of the mirror source.
+	// (List) The ID of the mirror source.
 	TrafficMirrorSourceIds []string `pulumi:"trafficMirrorSourceIds"`
 	// The ID of the mirror destination. You can specify only an ENI or a Server Load Balancer (SLB) instance as a mirror destination.
 	TrafficMirrorTargetId string `pulumi:"trafficMirrorTargetId"`
-	// The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+	// (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
 	TrafficMirrorTargetType string `pulumi:"trafficMirrorTargetType"`
-	// You can specify VNIs to distinguish different mirrored traffic.
+	// (Int) You can specify VNIs to distinguish different mirrored traffic.
 	VirtualNetworkId int `pulumi:"virtualNetworkId"`
 }
 
@@ -11414,33 +11687,33 @@ type GetTrafficMirrorSessionsSessionInput interface {
 }
 
 type GetTrafficMirrorSessionsSessionArgs struct {
-	// Indicates whether traffic mirror sessions are enabled. default to `false`.
+	// Specifies whether to enable traffic mirror sessions. default to `false`.
 	Enabled pulumi.BoolInput `pulumi:"enabled"`
-	// The ID of the Traffic Mirror Session.
+	// (String) The ID of the Traffic Mirror Session.
 	Id pulumi.StringInput `pulumi:"id"`
-	// The maximum transmission unit (MTU).
+	// (Int) The maximum transmission unit (MTU).
 	PacketLength pulumi.IntInput `pulumi:"packetLength"`
-	// The priority of the traffic mirror session. A smaller value indicates a higher priority.
+	// The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
 	Priority pulumi.IntInput `pulumi:"priority"`
 	// The state of the traffic mirror session. Valid values: `Creating`, `Created`, `Modifying` and `Deleting`.
 	Status pulumi.StringInput `pulumi:"status"`
 	// The ID of the filter.
 	TrafficMirrorFilterId pulumi.StringInput `pulumi:"trafficMirrorFilterId"`
-	// The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+	// (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
 	TrafficMirrorSessionBusinessStatus pulumi.StringInput `pulumi:"trafficMirrorSessionBusinessStatus"`
-	// The description of the traffic mirror session.
+	// (String) The description of the traffic mirror session.
 	TrafficMirrorSessionDescription pulumi.StringInput `pulumi:"trafficMirrorSessionDescription"`
-	// The first ID of the resource.
+	// (String) The first ID of the resource.
 	TrafficMirrorSessionId pulumi.StringInput `pulumi:"trafficMirrorSessionId"`
-	// The name of the traffic mirror session.
+	// The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
 	TrafficMirrorSessionName pulumi.StringInput `pulumi:"trafficMirrorSessionName"`
-	// The ID of the mirror source.
+	// (List) The ID of the mirror source.
 	TrafficMirrorSourceIds pulumi.StringArrayInput `pulumi:"trafficMirrorSourceIds"`
 	// The ID of the mirror destination. You can specify only an ENI or a Server Load Balancer (SLB) instance as a mirror destination.
 	TrafficMirrorTargetId pulumi.StringInput `pulumi:"trafficMirrorTargetId"`
-	// The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+	// (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
 	TrafficMirrorTargetType pulumi.StringInput `pulumi:"trafficMirrorTargetType"`
-	// You can specify VNIs to distinguish different mirrored traffic.
+	// (Int) You can specify VNIs to distinguish different mirrored traffic.
 	VirtualNetworkId pulumi.IntInput `pulumi:"virtualNetworkId"`
 }
 
@@ -11495,22 +11768,22 @@ func (o GetTrafficMirrorSessionsSessionOutput) ToGetTrafficMirrorSessionsSession
 	return o
 }
 
-// Indicates whether traffic mirror sessions are enabled. default to `false`.
+// Specifies whether to enable traffic mirror sessions. default to `false`.
 func (o GetTrafficMirrorSessionsSessionOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) bool { return v.Enabled }).(pulumi.BoolOutput)
 }
 
-// The ID of the Traffic Mirror Session.
+// (String) The ID of the Traffic Mirror Session.
 func (o GetTrafficMirrorSessionsSessionOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.Id }).(pulumi.StringOutput)
 }
 
-// The maximum transmission unit (MTU).
+// (Int) The maximum transmission unit (MTU).
 func (o GetTrafficMirrorSessionsSessionOutput) PacketLength() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) int { return v.PacketLength }).(pulumi.IntOutput)
 }
 
-// The priority of the traffic mirror session. A smaller value indicates a higher priority.
+// The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
 func (o GetTrafficMirrorSessionsSessionOutput) Priority() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) int { return v.Priority }).(pulumi.IntOutput)
 }
@@ -11525,27 +11798,27 @@ func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorFilterId() pulumi.St
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.TrafficMirrorFilterId }).(pulumi.StringOutput)
 }
 
-// The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+// (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
 func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorSessionBusinessStatus() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.TrafficMirrorSessionBusinessStatus }).(pulumi.StringOutput)
 }
 
-// The description of the traffic mirror session.
+// (String) The description of the traffic mirror session.
 func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorSessionDescription() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.TrafficMirrorSessionDescription }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource.
+// (String) The first ID of the resource.
 func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorSessionId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.TrafficMirrorSessionId }).(pulumi.StringOutput)
 }
 
-// The name of the traffic mirror session.
+// The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
 func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorSessionName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.TrafficMirrorSessionName }).(pulumi.StringOutput)
 }
 
-// The ID of the mirror source.
+// (List) The ID of the mirror source.
 func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorSourceIds() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) []string { return v.TrafficMirrorSourceIds }).(pulumi.StringArrayOutput)
 }
@@ -11555,12 +11828,12 @@ func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorTargetId() pulumi.St
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.TrafficMirrorTargetId }).(pulumi.StringOutput)
 }
 
-// The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+// (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
 func (o GetTrafficMirrorSessionsSessionOutput) TrafficMirrorTargetType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) string { return v.TrafficMirrorTargetType }).(pulumi.StringOutput)
 }
 
-// You can specify VNIs to distinguish different mirrored traffic.
+// (Int) You can specify VNIs to distinguish different mirrored traffic.
 func (o GetTrafficMirrorSessionsSessionOutput) VirtualNetworkId() pulumi.IntOutput {
 	return o.ApplyT(func(v GetTrafficMirrorSessionsSession) int { return v.VirtualNetworkId }).(pulumi.IntOutput)
 }
@@ -11588,11 +11861,11 @@ func (o GetTrafficMirrorSessionsSessionArrayOutput) Index(i pulumi.IntInput) Get
 type GetVpcFlowLogsLog struct {
 	// The Description of flow log.
 	Description string `pulumi:"description"`
-	// The flow log ID.
+	// (String) The flow log ID.
 	FlowLogId string `pulumi:"flowLogId"`
 	// The flow log name.
 	FlowLogName string `pulumi:"flowLogName"`
-	// The ID of the Flow Log.
+	// (String) The ID of the Flow Log.
 	Id string `pulumi:"id"`
 	// The log store name.
 	LogStoreName string `pulumi:"logStoreName"`
@@ -11600,11 +11873,11 @@ type GetVpcFlowLogsLog struct {
 	ProjectName string `pulumi:"projectName"`
 	// The resource id.
 	ResourceId string `pulumi:"resourceId"`
-	// The resource type.
+	// The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
 	ResourceType string `pulumi:"resourceType"`
-	// The status of flow log.
+	// The status of  flow log. Valid values: `Active`, `Inactive`.
 	Status string `pulumi:"status"`
-	// The traffic type.
+	// The traffic type. Valid values: `All`, `Allow`, `Drop`.
 	TrafficType string `pulumi:"trafficType"`
 }
 
@@ -11622,11 +11895,11 @@ type GetVpcFlowLogsLogInput interface {
 type GetVpcFlowLogsLogArgs struct {
 	// The Description of flow log.
 	Description pulumi.StringInput `pulumi:"description"`
-	// The flow log ID.
+	// (String) The flow log ID.
 	FlowLogId pulumi.StringInput `pulumi:"flowLogId"`
 	// The flow log name.
 	FlowLogName pulumi.StringInput `pulumi:"flowLogName"`
-	// The ID of the Flow Log.
+	// (String) The ID of the Flow Log.
 	Id pulumi.StringInput `pulumi:"id"`
 	// The log store name.
 	LogStoreName pulumi.StringInput `pulumi:"logStoreName"`
@@ -11634,11 +11907,11 @@ type GetVpcFlowLogsLogArgs struct {
 	ProjectName pulumi.StringInput `pulumi:"projectName"`
 	// The resource id.
 	ResourceId pulumi.StringInput `pulumi:"resourceId"`
-	// The resource type.
+	// The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
 	ResourceType pulumi.StringInput `pulumi:"resourceType"`
-	// The status of flow log.
+	// The status of  flow log. Valid values: `Active`, `Inactive`.
 	Status pulumi.StringInput `pulumi:"status"`
-	// The traffic type.
+	// The traffic type. Valid values: `All`, `Allow`, `Drop`.
 	TrafficType pulumi.StringInput `pulumi:"trafficType"`
 }
 
@@ -11698,7 +11971,7 @@ func (o GetVpcFlowLogsLogOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.Description }).(pulumi.StringOutput)
 }
 
-// The flow log ID.
+// (String) The flow log ID.
 func (o GetVpcFlowLogsLogOutput) FlowLogId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.FlowLogId }).(pulumi.StringOutput)
 }
@@ -11708,7 +11981,7 @@ func (o GetVpcFlowLogsLogOutput) FlowLogName() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.FlowLogName }).(pulumi.StringOutput)
 }
 
-// The ID of the Flow Log.
+// (String) The ID of the Flow Log.
 func (o GetVpcFlowLogsLogOutput) Id() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.Id }).(pulumi.StringOutput)
 }
@@ -11728,17 +12001,17 @@ func (o GetVpcFlowLogsLogOutput) ResourceId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.ResourceId }).(pulumi.StringOutput)
 }
 
-// The resource type.
+// The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
 func (o GetVpcFlowLogsLogOutput) ResourceType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.ResourceType }).(pulumi.StringOutput)
 }
 
-// The status of flow log.
+// The status of  flow log. Valid values: `Active`, `Inactive`.
 func (o GetVpcFlowLogsLogOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.Status }).(pulumi.StringOutput)
 }
 
-// The traffic type.
+// The traffic type. Valid values: `All`, `Allow`, `Drop`.
 func (o GetVpcFlowLogsLogOutput) TrafficType() pulumi.StringOutput {
 	return o.ApplyT(func(v GetVpcFlowLogsLog) string { return v.TrafficType }).(pulumi.StringOutput)
 }
@@ -11782,8 +12055,10 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkAclResourceArrayInput)(nil)).Elem(), NetworkAclResourceArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkIpv6CidrBlockInput)(nil)).Elem(), NetworkIpv6CidrBlockArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*NetworkIpv6CidrBlockArrayInput)(nil)).Elem(), NetworkIpv6CidrBlockArray{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListEntryInput)(nil)).Elem(), PrefixListEntryArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListEntryArrayInput)(nil)).Elem(), PrefixListEntryArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListEntryTypeInput)(nil)).Elem(), PrefixListEntryTypeArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListEntryTypeArrayInput)(nil)).Elem(), PrefixListEntryTypeArray{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListEntryTimeoutsInput)(nil)).Elem(), PrefixListEntryTimeoutsArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListEntryTimeoutsPtrInput)(nil)).Elem(), PrefixListEntryTimeoutsArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListPrefixListAssociationInput)(nil)).Elem(), PrefixListPrefixListAssociationArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*PrefixListPrefixListAssociationArrayInput)(nil)).Elem(), PrefixListPrefixListAssociationArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*RouteTargetGroupRouteTargetMemberListInput)(nil)).Elem(), RouteTargetGroupRouteTargetMemberListArgs{})
@@ -11795,7 +12070,7 @@ func init() {
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopInput)(nil)).Elem(), VPCRouteEntryNextHopArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopArrayInput)(nil)).Elem(), VPCRouteEntryNextHopArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopNextHopRelatedInfoInput)(nil)).Elem(), VPCRouteEntryNextHopNextHopRelatedInfoArgs{})
-	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopNextHopRelatedInfoPtrInput)(nil)).Elem(), VPCRouteEntryNextHopNextHopRelatedInfoArgs{})
+	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryNextHopNextHopRelatedInfoArrayInput)(nil)).Elem(), VPCRouteEntryNextHopNextHopRelatedInfoArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryRoutePublishTargetInput)(nil)).Elem(), VPCRouteEntryRoutePublishTargetArgs{})
 	pulumi.RegisterInputType(reflect.TypeOf((*VPCRouteEntryRoutePublishTargetArrayInput)(nil)).Elem(), VPCRouteEntryRoutePublishTargetArray{})
 	pulumi.RegisterInputType(reflect.TypeOf((*GetBgpGroupsGroupInput)(nil)).Elem(), GetBgpGroupsGroupArgs{})
@@ -11920,8 +12195,10 @@ func init() {
 	pulumi.RegisterOutputType(NetworkAclResourceArrayOutput{})
 	pulumi.RegisterOutputType(NetworkIpv6CidrBlockOutput{})
 	pulumi.RegisterOutputType(NetworkIpv6CidrBlockArrayOutput{})
-	pulumi.RegisterOutputType(PrefixListEntryOutput{})
-	pulumi.RegisterOutputType(PrefixListEntryArrayOutput{})
+	pulumi.RegisterOutputType(PrefixListEntryTypeOutput{})
+	pulumi.RegisterOutputType(PrefixListEntryTypeArrayOutput{})
+	pulumi.RegisterOutputType(PrefixListEntryTimeoutsOutput{})
+	pulumi.RegisterOutputType(PrefixListEntryTimeoutsPtrOutput{})
 	pulumi.RegisterOutputType(PrefixListPrefixListAssociationOutput{})
 	pulumi.RegisterOutputType(PrefixListPrefixListAssociationArrayOutput{})
 	pulumi.RegisterOutputType(RouteTargetGroupRouteTargetMemberListOutput{})
@@ -11933,7 +12210,7 @@ func init() {
 	pulumi.RegisterOutputType(VPCRouteEntryNextHopOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryNextHopArrayOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryNextHopNextHopRelatedInfoOutput{})
-	pulumi.RegisterOutputType(VPCRouteEntryNextHopNextHopRelatedInfoPtrOutput{})
+	pulumi.RegisterOutputType(VPCRouteEntryNextHopNextHopRelatedInfoArrayOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryRoutePublishTargetOutput{})
 	pulumi.RegisterOutputType(VPCRouteEntryRoutePublishTargetArrayOutput{})
 	pulumi.RegisterOutputType(GetBgpGroupsGroupOutput{})

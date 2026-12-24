@@ -46,14 +46,14 @@ public final class PrometheusMonitoringState extends com.pulumi.resources.Resour
     }
 
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Import(name="monitoringName")
     private @Nullable Output<String> monitoringName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<Output<String>> monitoringName() {
@@ -76,14 +76,14 @@ public final class PrometheusMonitoringState extends com.pulumi.resources.Resour
     }
 
     /**
-     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      * 
      */
     @Import(name="type")
     private @Nullable Output<String> type;
 
     /**
-     * @return Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+     * @return Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
      * 
      */
     public Optional<Output<String>> type() {
@@ -161,7 +161,7 @@ public final class PrometheusMonitoringState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param monitoringName The name of the resource.
+         * @param monitoringName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -172,7 +172,7 @@ public final class PrometheusMonitoringState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param monitoringName The name of the resource.
+         * @param monitoringName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -203,7 +203,7 @@ public final class PrometheusMonitoringState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
          * 
          * @return builder
          * 
@@ -214,7 +214,7 @@ public final class PrometheusMonitoringState extends com.pulumi.resources.Resour
         }
 
         /**
-         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
+         * @param type Monitoring type: `serviceMonitor`, `podMonitor`, `customJob`, `probe`. Valid values: `serviceMonitor`, `podMonitor`, `customJob`, `probe`.
          * 
          * @return builder
          * 

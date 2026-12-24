@@ -20,14 +20,14 @@ public final class ClusterV2ManagerManagerNode {
     private @Nullable Integer duration;
     private @Nullable Boolean enableHt;
     /**
-     * @return The expiration time of the management node.
+     * @return (String) The expiration time of the management node.
      * 
      */
     private @Nullable String expiredTime;
     private @Nullable String imageId;
     private @Nullable String instanceChargeType;
     /**
-     * @return The instance ID of the management node.
+     * @return (String) The instance ID of the management node.
      * 
      */
     private @Nullable String instanceId;
@@ -52,7 +52,7 @@ public final class ClusterV2ManagerManagerNode {
         return Optional.ofNullable(this.enableHt);
     }
     /**
-     * @return The expiration time of the management node.
+     * @return (String) The expiration time of the management node.
      * 
      */
     public Optional<String> expiredTime() {
@@ -65,7 +65,7 @@ public final class ClusterV2ManagerManagerNode {
         return Optional.ofNullable(this.instanceChargeType);
     }
     /**
-     * @return The instance ID of the management node.
+     * @return (String) The instance ID of the management node.
      * 
      */
     public Optional<String> instanceId() {

@@ -82,7 +82,7 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> ConnectionPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// Connection cluster string.
+        /// (String) Connection cluster string.
         /// </summary>
         [Output("connectionString")]
         public Output<string> ConnectionString { get; private set; } = null!;
@@ -94,13 +94,13 @@ namespace Pulumi.AliCloud.Adb
         public Output<string> DbClusterId { get; private set; } = null!;
 
         /// <summary>
-        /// The ip address of connection string.
+        /// (String) The ip address of connection string.
         /// </summary>
         [Output("ipAddress")]
         public Output<string> IpAddress { get; private set; } = null!;
 
         /// <summary>
-        /// Connection cluster port.
+        /// (String) Connection cluster port.
         /// </summary>
         [Output("port")]
         public Output<string> Port { get; private set; } = null!;
@@ -178,7 +178,7 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? ConnectionPrefix { get; set; }
 
         /// <summary>
-        /// Connection cluster string.
+        /// (String) Connection cluster string.
         /// </summary>
         [Input("connectionString")]
         public Input<string>? ConnectionString { get; set; }
@@ -190,13 +190,13 @@ namespace Pulumi.AliCloud.Adb
         public Input<string>? DbClusterId { get; set; }
 
         /// <summary>
-        /// The ip address of connection string.
+        /// (String) The ip address of connection string.
         /// </summary>
         [Input("ipAddress")]
         public Input<string>? IpAddress { get; set; }
 
         /// <summary>
-        /// Connection cluster port.
+        /// (String) Connection cluster port.
         /// </summary>
         [Input("port")]
         public Input<string>? Port { get; set; }

@@ -94,7 +94,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
 
         /// <summary>
         /// Network type of the connection address. Valid values:
-        /// - Public: Public network.
+        /// - `Public`: Public network.
         /// </summary>
         [Output("netType")]
         public Output<string> NetType { get; private set; } = null!;
@@ -159,7 +159,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
 
         /// <summary>
         /// Network type of the connection address. Valid values:
-        /// - Public: Public network.
+        /// - `Public`: Public network.
         /// </summary>
         [Input("netType", required: true)]
         public Input<string> NetType { get; set; } = null!;
@@ -186,7 +186,7 @@ namespace Pulumi.AliCloud.clickHouseEnterpriseDbCluster
 
         /// <summary>
         /// Network type of the connection address. Valid values:
-        /// - Public: Public network.
+        /// - `Public`: Public network.
         /// </summary>
         [Input("netType")]
         public Input<string>? NetType { get; set; }

@@ -79,7 +79,7 @@ type BucketArchiveDirectRead struct {
 
 	// The name of the bucket
 	Bucket pulumi.StringOutput `pulumi:"bucket"`
-	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
 	Enabled pulumi.BoolOutput `pulumi:"enabled"`
 }
 
@@ -121,14 +121,14 @@ func GetBucketArchiveDirectRead(ctx *pulumi.Context,
 type bucketArchiveDirectReadState struct {
 	// The name of the bucket
 	Bucket *string `pulumi:"bucket"`
-	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
 	Enabled *bool `pulumi:"enabled"`
 }
 
 type BucketArchiveDirectReadState struct {
 	// The name of the bucket
 	Bucket pulumi.StringPtrInput
-	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
 	Enabled pulumi.BoolPtrInput
 }
 
@@ -145,7 +145,7 @@ func BucketArchiveDirectReadExists(ctx *pulumi.Context,
 type bucketArchiveDirectReadArgs struct {
 	// The name of the bucket
 	Bucket string `pulumi:"bucket"`
-	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
 	Enabled bool `pulumi:"enabled"`
 }
 
@@ -153,7 +153,7 @@ type bucketArchiveDirectReadArgs struct {
 type BucketArchiveDirectReadArgs struct {
 	// The name of the bucket
 	Bucket pulumi.StringInput
-	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+	// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
 	Enabled pulumi.BoolInput
 }
 
@@ -249,7 +249,7 @@ func (o BucketArchiveDirectReadOutput) Bucket() pulumi.StringOutput {
 	return o.ApplyT(func(v *BucketArchiveDirectRead) pulumi.StringOutput { return v.Bucket }).(pulumi.StringOutput)
 }
 
-// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: true and false.
+// Specifies whether to enable real-time access of Archive objects for a bucket. Valid values: `true` and `false`.
 func (o BucketArchiveDirectReadOutput) Enabled() pulumi.BoolOutput {
 	return o.ApplyT(func(v *BucketArchiveDirectRead) pulumi.BoolOutput { return v.Enabled }).(pulumi.BoolOutput)
 }

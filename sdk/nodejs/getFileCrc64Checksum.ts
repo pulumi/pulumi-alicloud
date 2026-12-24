@@ -7,7 +7,7 @@ import * as utilities from "./utilities";
 /**
  * This data source compute file crc64 checksum.
  *
- * > **NOTE:** Available in 1.59.0+.
+ * > **NOTE:** Available since v1.59.0+.
  *
  * ## Example Usage
  *
@@ -37,6 +37,9 @@ export interface GetFileCrc64ChecksumArgs {
      * The name of the file to be computed crc64 checksum.
      */
     filename: string;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: string;
 }
 
@@ -45,7 +48,7 @@ export interface GetFileCrc64ChecksumArgs {
  */
 export interface GetFileCrc64ChecksumResult {
     /**
-     * the file checksum of crc64.
+     * (String) the file checksum of crc64.
      */
     readonly checksum: string;
     readonly filename: string;
@@ -58,7 +61,7 @@ export interface GetFileCrc64ChecksumResult {
 /**
  * This data source compute file crc64 checksum.
  *
- * > **NOTE:** Available in 1.59.0+.
+ * > **NOTE:** Available since v1.59.0+.
  *
  * ## Example Usage
  *
@@ -88,5 +91,8 @@ export interface GetFileCrc64ChecksumOutputArgs {
      * The name of the file to be computed crc64 checksum.
      */
     filename: pulumi.Input<string>;
+    /**
+     * File name where to save data source results (after running `pulumi preview`).
+     */
     outputFile?: pulumi.Input<string | undefined>;
 }

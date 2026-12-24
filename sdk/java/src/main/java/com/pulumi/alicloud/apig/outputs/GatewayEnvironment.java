@@ -12,38 +12,38 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GatewayEnvironment {
     /**
-     * @return The alias of the environment.
+     * @return (String) The alias of the environment.
      * 
      */
     private @Nullable String alias;
     /**
-     * @return The ID of the environment.
+     * @return (String) The ID of the environment.
      * 
      */
     private @Nullable String environmentId;
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     private @Nullable String name;
 
     private GatewayEnvironment() {}
     /**
-     * @return The alias of the environment.
+     * @return (String) The alias of the environment.
      * 
      */
     public Optional<String> alias() {
         return Optional.ofNullable(this.alias);
     }
     /**
-     * @return The ID of the environment.
+     * @return (String) The ID of the environment.
      * 
      */
     public Optional<String> environmentId() {
         return Optional.ofNullable(this.environmentId);
     }
     /**
-     * @return The name of the availability zone for the gateway.
+     * @return (String) The name of the availability zone for the gateway.
      * 
      */
     public Optional<String> name() {

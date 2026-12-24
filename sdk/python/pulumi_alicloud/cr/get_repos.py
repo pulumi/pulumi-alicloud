@@ -70,7 +70,7 @@ class GetReposResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of matched Container Registry Repositories. Its element is set to `names`.
+        (List) A list of matched Container Registry Repositories. Its element is set to `names`.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetReposResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of repository names.
+        (List) A list of repository names.
         """
         return pulumi.get(self, "names")
 
@@ -91,7 +91,7 @@ class GetReposResult:
     @pulumi.getter
     def namespace(self) -> Optional[_builtins.str]:
         """
-        Name of container registry namespace where repo is located.
+        (String) Name of container registry namespace where repo is located.
         """
         return pulumi.get(self, "namespace")
 
@@ -104,7 +104,7 @@ class GetReposResult:
     @pulumi.getter
     def repos(self) -> Sequence['outputs.GetReposRepoResult']:
         """
-        A list of matched Container Registry Namespaces. Each element contains the following attributes:
+        A list of matched Container Registry Namespaces.
         """
         return pulumi.get(self, "repos")
 
@@ -131,11 +131,11 @@ def get_repos(enable_details: Optional[_builtins.bool] = None,
               output_file: Optional[_builtins.str] = None,
               opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetReposResult:
     """
-    > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+    > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
 
     This data source provides a list Container Registry repositories on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.35.0+
+    > **NOTE:** Available since v1.35.0.
 
     ## Example Usage
 
@@ -178,11 +178,11 @@ def get_repos_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = No
                      output_file: pulumi.Input[Optional[_builtins.str]] = None,
                      opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetReposResult]:
     """
-    > **DEPRECATION NOTICE:** This data source is deprecated and will be removed in a future release.
+    > **DEPRECATED:** This data source has been deprecated and will be removed in a future release.
 
     This data source provides a list Container Registry repositories on Alibaba Cloud.
 
-    > **NOTE:** Available in v1.35.0+
+    > **NOTE:** Available since v1.35.0.
 
     ## Example Usage
 

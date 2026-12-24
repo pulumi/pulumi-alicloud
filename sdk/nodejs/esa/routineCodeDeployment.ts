@@ -95,7 +95,7 @@ export class RoutineCodeDeployment extends pulumi.CustomResource {
      */
     declare public readonly codeVersions: pulumi.Output<outputs.esa.RoutineCodeDeploymentCodeVersion[]>;
     /**
-     * The ID of the deployment record.
+     * (String) The ID of the deployment record.
      */
     declare public /*out*/ readonly deploymentId: pulumi.Output<string>;
     /**
@@ -160,7 +160,7 @@ export interface RoutineCodeDeploymentState {
      */
     codeVersions?: pulumi.Input<pulumi.Input<inputs.esa.RoutineCodeDeploymentCodeVersion>[] | undefined>;
     /**
-     * The ID of the deployment record.
+     * (String) The ID of the deployment record.
      */
     deploymentId?: pulumi.Input<string | undefined>;
     /**

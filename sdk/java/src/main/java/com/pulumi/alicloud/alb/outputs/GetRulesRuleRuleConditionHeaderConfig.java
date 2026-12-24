@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRuleRuleConditionHeaderConfig {
     /**
-     * @return The key of the query string.
+     * @return (String) The key of the response header field.
      * 
      */
     private String key;
     /**
-     * @return Add one or more IP addresses or IP address segments.
+     * @return (List) Add one or more IP addresses or IP address segments.
      * 
      */
     private List<String> values;
 
     private GetRulesRuleRuleConditionHeaderConfig() {}
     /**
-     * @return The key of the query string.
+     * @return (String) The key of the response header field.
      * 
      */
     public String key() {
         return this.key;
     }
     /**
-     * @return Add one or more IP addresses or IP address segments.
+     * @return (List) Add one or more IP addresses or IP address segments.
      * 
      */
     public List<String> values() {

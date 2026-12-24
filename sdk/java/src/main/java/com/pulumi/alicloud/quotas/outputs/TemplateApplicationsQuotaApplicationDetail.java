@@ -8,6 +8,7 @@ import com.pulumi.core.annotations.CustomType;
 import java.lang.Double;
 import java.lang.Integer;
 import java.lang.String;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -16,22 +17,22 @@ import javax.annotation.Nullable;
 @CustomType
 public final class TemplateApplicationsQuotaApplicationDetail {
     /**
-     * @return Alibaba Cloud account (primary account).
+     * @return (String) Alibaba Cloud account (primary account).
      * 
      */
     private @Nullable String aliyunUid;
     /**
-     * @return The ID of the quota promotion request.
+     * @return (String) The ID of the quota promotion request.
      * 
      */
     private @Nullable String applicationId;
     /**
-     * @return The approved quota value of the quota increase request.
+     * @return (Float) The approved quota value of the quota increase request.
      * 
      */
     private @Nullable Double approveValue;
     /**
-     * @return Approval comments on quota increase applications.
+     * @return (String) Approval comments on quota increase applications.
      * 
      */
     private @Nullable String auditReason;
@@ -48,45 +49,44 @@ public final class TemplateApplicationsQuotaApplicationDetail {
      */
     private @Nullable String envLanguage;
     /**
-     * @return Whether to send notification of quota application result. Value:
-     * - 0 (default): No.
-     * - 3: Yes.
+     * @return Whether to send notification of the quota application result. Supported values:
      * 
      */
     private @Nullable Integer noticeType;
     /**
-     * @return Quota calculation period.
+     * @return Quota calculation period. See `period` below.
      * 
      */
-    private @Nullable TemplateApplicationsQuotaApplicationDetailPeriod period;
+    private @Nullable List<TemplateApplicationsQuotaApplicationDetailPeriod> periods;
     /**
-     * @return Quota ARN.
+     * @return (String) Quota ARN.
      * 
      */
     private @Nullable String quotaArn;
     /**
-     * @return The quota description.
+     * @return (String) The quota description.
      * 
      */
     private @Nullable String quotaDescription;
     /**
-     * @return The quota name.
+     * @return (String) The quota name.
      * 
      */
     private @Nullable String quotaName;
     /**
-     * @return Quota unit.
+     * @return (String) Quota unit.
      * 
      */
     private @Nullable String quotaUnit;
     /**
      * @return Reason for quota application.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
     private @Nullable String reason;
     /**
-     * @return The approval status of the quota promotion application. Value:
+     * @return (String) The approval status of the quota promotion application. Value:
      * - Disagree: reject.
      * - Approve: approved.
      * - Process: under review.
@@ -97,28 +97,28 @@ public final class TemplateApplicationsQuotaApplicationDetail {
 
     private TemplateApplicationsQuotaApplicationDetail() {}
     /**
-     * @return Alibaba Cloud account (primary account).
+     * @return (String) Alibaba Cloud account (primary account).
      * 
      */
     public Optional<String> aliyunUid() {
         return Optional.ofNullable(this.aliyunUid);
     }
     /**
-     * @return The ID of the quota promotion request.
+     * @return (String) The ID of the quota promotion request.
      * 
      */
     public Optional<String> applicationId() {
         return Optional.ofNullable(this.applicationId);
     }
     /**
-     * @return The approved quota value of the quota increase request.
+     * @return (Float) The approved quota value of the quota increase request.
      * 
      */
     public Optional<Double> approveValue() {
         return Optional.ofNullable(this.approveValue);
     }
     /**
-     * @return Approval comments on quota increase applications.
+     * @return (String) Approval comments on quota increase applications.
      * 
      */
     public Optional<String> auditReason() {
@@ -141,44 +141,42 @@ public final class TemplateApplicationsQuotaApplicationDetail {
         return Optional.ofNullable(this.envLanguage);
     }
     /**
-     * @return Whether to send notification of quota application result. Value:
-     * - 0 (default): No.
-     * - 3: Yes.
+     * @return Whether to send notification of the quota application result. Supported values:
      * 
      */
     public Optional<Integer> noticeType() {
         return Optional.ofNullable(this.noticeType);
     }
     /**
-     * @return Quota calculation period.
+     * @return Quota calculation period. See `period` below.
      * 
      */
-    public Optional<TemplateApplicationsQuotaApplicationDetailPeriod> period() {
-        return Optional.ofNullable(this.period);
+    public List<TemplateApplicationsQuotaApplicationDetailPeriod> periods() {
+        return this.periods == null ? List.of() : this.periods;
     }
     /**
-     * @return Quota ARN.
+     * @return (String) Quota ARN.
      * 
      */
     public Optional<String> quotaArn() {
         return Optional.ofNullable(this.quotaArn);
     }
     /**
-     * @return The quota description.
+     * @return (String) The quota description.
      * 
      */
     public Optional<String> quotaDescription() {
         return Optional.ofNullable(this.quotaDescription);
     }
     /**
-     * @return The quota name.
+     * @return (String) The quota name.
      * 
      */
     public Optional<String> quotaName() {
         return Optional.ofNullable(this.quotaName);
     }
     /**
-     * @return Quota unit.
+     * @return (String) Quota unit.
      * 
      */
     public Optional<String> quotaUnit() {
@@ -186,6 +184,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
     }
     /**
      * @return Reason for quota application.
+     * 
      * &gt; **NOTE:**  The quota request is approved by the technical support of each cloud service. If you want to increase the chance of passing, please fill in a reasonable application value and detailed application reasons when applying for quota.
      * 
      */
@@ -193,7 +192,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
         return Optional.ofNullable(this.reason);
     }
     /**
-     * @return The approval status of the quota promotion application. Value:
+     * @return (String) The approval status of the quota promotion application. Value:
      * - Disagree: reject.
      * - Approve: approved.
      * - Process: under review.
@@ -220,7 +219,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
         private @Nullable Map<String,String> dimensions;
         private @Nullable String envLanguage;
         private @Nullable Integer noticeType;
-        private @Nullable TemplateApplicationsQuotaApplicationDetailPeriod period;
+        private @Nullable List<TemplateApplicationsQuotaApplicationDetailPeriod> periods;
         private @Nullable String quotaArn;
         private @Nullable String quotaDescription;
         private @Nullable String quotaName;
@@ -237,7 +236,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
     	      this.dimensions = defaults.dimensions;
     	      this.envLanguage = defaults.envLanguage;
     	      this.noticeType = defaults.noticeType;
-    	      this.period = defaults.period;
+    	      this.periods = defaults.periods;
     	      this.quotaArn = defaults.quotaArn;
     	      this.quotaDescription = defaults.quotaDescription;
     	      this.quotaName = defaults.quotaName;
@@ -289,10 +288,13 @@ public final class TemplateApplicationsQuotaApplicationDetail {
             return this;
         }
         @CustomType.Setter
-        public Builder period(@Nullable TemplateApplicationsQuotaApplicationDetailPeriod period) {
+        public Builder periods(@Nullable List<TemplateApplicationsQuotaApplicationDetailPeriod> periods) {
 
-            this.period = period;
+            this.periods = periods;
             return this;
+        }
+        public Builder periods(TemplateApplicationsQuotaApplicationDetailPeriod... periods) {
+            return periods(List.of(periods));
         }
         @CustomType.Setter
         public Builder quotaArn(@Nullable String quotaArn) {
@@ -339,7 +341,7 @@ public final class TemplateApplicationsQuotaApplicationDetail {
             _resultValue.dimensions = dimensions;
             _resultValue.envLanguage = envLanguage;
             _resultValue.noticeType = noticeType;
-            _resultValue.period = period;
+            _resultValue.periods = periods;
             _resultValue.quotaArn = quotaArn;
             _resultValue.quotaDescription = quotaDescription;
             _resultValue.quotaName = quotaName;

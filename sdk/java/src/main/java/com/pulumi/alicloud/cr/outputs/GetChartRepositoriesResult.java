@@ -19,11 +19,27 @@ public final class GetChartRepositoriesResult {
      * 
      */
     private String id;
+    /**
+     * @return (List) A list of matched Container Registry Enterprise Edition repositories.
+     * 
+     */
     private List<String> ids;
+    /**
+     * @return (String) The ID of the Container Registry instance.
+     * 
+     */
     private String instanceId;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of repository names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Cr Chart Repositories.
+     * 
+     */
     private List<GetChartRepositoriesRepository> repositories;
 
     private GetChartRepositoriesResult() {}
@@ -34,21 +50,37 @@ public final class GetChartRepositoriesResult {
     public String id() {
         return this.id;
     }
+    /**
+     * @return (List) A list of matched Container Registry Enterprise Edition repositories.
+     * 
+     */
     public List<String> ids() {
         return this.ids;
     }
+    /**
+     * @return (String) The ID of the Container Registry instance.
+     * 
+     */
     public String instanceId() {
         return this.instanceId;
     }
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of repository names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Cr Chart Repositories.
+     * 
+     */
     public List<GetChartRepositoriesRepository> repositories() {
         return this.repositories;
     }

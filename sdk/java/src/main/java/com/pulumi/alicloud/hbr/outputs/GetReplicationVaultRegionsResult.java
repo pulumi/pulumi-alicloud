@@ -20,6 +20,10 @@ public final class GetReplicationVaultRegionsResult {
      */
     private String id;
     private @Nullable String outputFile;
+    /**
+     * @return A list of Ros Regions.
+     * 
+     */
     private List<GetReplicationVaultRegionsRegion> regions;
 
     private GetReplicationVaultRegionsResult() {}
@@ -33,6 +37,10 @@ public final class GetReplicationVaultRegionsResult {
     public Optional<String> outputFile() {
         return Optional.ofNullable(this.outputFile);
     }
+    /**
+     * @return A list of Ros Regions.
+     * 
+     */
     public List<GetReplicationVaultRegionsRegion> regions() {
         return this.regions;
     }

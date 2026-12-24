@@ -14,125 +14,125 @@ namespace Pulumi.AliCloud.Eds.Outputs
     public sealed class GetSimpleOfficeSitesSiteResult
     {
         /// <summary>
-        /// The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource alicloud_ecd_network_packages.
+        /// (Deprecated from 1.142.0, Int) The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new datasource `alicloud.eds.getNetworkPackages`.
         /// </summary>
         [Obsolete(@"Field 'bandwidth' has been deprecated from provider version 1.142.0.")]
         public readonly int Bandwidth;
         /// <summary>
-        /// Cloud Enterprise Network Instance Id.
+        /// (String) Cloud Enterprise Network Instance Id.
         /// </summary>
         public readonly string CenId;
         /// <summary>
-        /// Workspace Corresponds to the Security Office Network of IPv4 Segment.
+        /// (String) Workspace Corresponds to the Security Office Network of IPv4 Segment.
         /// </summary>
         public readonly string CidrBlock;
         /// <summary>
-        /// Workspace Creation Time.
+        /// (String) Workspace Creation Time.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Security Group ID.
+        /// (String) Security Group ID.
         /// </summary>
         public readonly string CustomSecurityGroupId;
         /// <summary>
-        /// Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
+        /// (String) Connect to the Cloud Desktop Allows the Use of the Access Mode of. Possible Values: the Internet: Only Allows the Client to Public Cloud Desktop. Virtual Private Cloud (VPC): Only Allows in the Virtual Private Cloud (VPC) in the Client to Connect to the Cloud Desktop. Any: Not by Way of Limitation. Use Client to Connect to the Cloud Desktop When It Is Possible to Choose the Connection.
         /// </summary>
         public readonly string DesktopAccessType;
         /// <summary>
-        /// The Desktop Vpc Endpoint.
+        /// (String) The Desktop Vpc Endpoint.
         /// </summary>
         public readonly string DesktopVpcEndpoint;
         /// <summary>
-        /// Enterprise Ad Corresponding DNS Address.
+        /// (List) Enterprise Ad Corresponding DNS Address.
         /// </summary>
         public readonly ImmutableArray<string> DnsAddresses;
         /// <summary>
-        /// Easy-to-Use DNS Name.
+        /// (String) Easy-to-Use DNS Name.
         /// </summary>
         public readonly string DnsUserName;
         /// <summary>
-        /// Enterprise of Ad Domain Name.
+        /// (String) Enterprise of Ad Domain Name.
         /// </summary>
         public readonly string DomainName;
         /// <summary>
-        /// Domain of the User Who Will Administer This Target Application Password.
+        /// (String) Domain of the User Who Will Administer This Target Application Password.
         /// </summary>
         public readonly string DomainPassword;
         /// <summary>
-        /// The Domain Administrator's Username.
+        /// (String) The Domain Administrator's Username.
         /// </summary>
         public readonly string DomainUserName;
         /// <summary>
-        /// Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
+        /// (Bool) Whether to Use Cloud Desktop User Empowerment of Local Administrator Permissions.
         /// </summary>
         public readonly bool EnableAdminAccess;
         /// <summary>
-        /// Enable Cross-Desktop Access.
+        /// (Bool) Enable Cross-Desktop Access.
         /// </summary>
         public readonly bool EnableCrossDesktopAccess;
         /// <summary>
-        /// Whether the Open Internet Access Function.
+        /// (Deprecated from 1.142.0, Bool) Whether the Open Internet Access Function.
         /// </summary>
         [Obsolete(@"Field 'enable_internet_access' has been deprecated from provider version 1.142.0.")]
         public readonly bool EnableInternetAccess;
         /// <summary>
-        /// NAS File System ID.
+        /// (List) NAS File System ID.
         /// </summary>
         public readonly ImmutableArray<string> FileSystemIds;
         /// <summary>
-        /// The ID of the Simple Office Site.
+        /// (String) The ID of the Simple Office Site.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether to Enable Multi-Factor Authentication MFA.
+        /// (Bool) Whether to Enable Multi-Factor Authentication MFA.
         /// </summary>
         public readonly bool MfaEnabled;
         /// <summary>
-        /// Internet Access ID.
+        /// (String) Internet Access ID.
         /// </summary>
         public readonly string NetworkPackageId;
         /// <summary>
-        /// The Workspace ID.
+        /// (String) The Workspace ID.
         /// </summary>
         public readonly string OfficeSiteId;
         /// <summary>
-        /// Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
+        /// (String) Workspace Account System Type. Possible Values: Simple: Convenient Account. AD_CONNECTOR: Enterprise Ad Account.
         /// </summary>
         public readonly string OfficeSiteType;
         /// <summary>
-        /// The simple office site name.
+        /// (String) The simple office site name.
         /// </summary>
         public readonly string SimpleOfficeSiteName;
         /// <summary>
-        /// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        /// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
         /// </summary>
         public readonly bool SsoEnabled;
         /// <summary>
-        /// Whether to Enable Single Sign-on (SSO) for User-Based SSO.
+        /// (Bool) Whether to Enable Single Sign-on (SSO) for User-Based SSO.
         /// </summary>
         public readonly bool SsoStatus;
         /// <summary>
-        /// Workspace State. Possible Values: Registering: Registered in the Registered: Registered.
+        /// Workspace State. Valid values: `REGISTERED`,`REGISTERING`.
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// AD Subdomain of the DNS Address.
+        /// (List) AD Subdomain of the DNS Address.
         /// </summary>
         public readonly ImmutableArray<string> SubDnsAddresses;
         /// <summary>
-        /// AD Domain DNS Name.
+        /// (String) AD Domain DNS Name.
         /// </summary>
         public readonly string SubDomainName;
         /// <summary>
-        /// AD Trust Password.
+        /// (String) AD Trust Password.
         /// </summary>
         public readonly string TrustPassword;
         /// <summary>
-        /// Security Office VPC ID.
+        /// (String) Security Office VPC ID.
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// The vswitch ids.
+        /// (List) The vswitch ids.
         /// </summary>
         public readonly ImmutableArray<string> VswitchIds;
 

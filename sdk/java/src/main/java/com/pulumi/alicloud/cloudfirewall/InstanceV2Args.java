@@ -34,14 +34,18 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     @Import(name="modifyType")
     private @Nullable Output<String> modifyType;
 
     /**
-     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+     * @return The type of modification. Valid values: `Upgrade`, `Downgrade`.
+     * 
+     * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
      * 
      */
     public Optional<Output<String>> modifyType() {
@@ -51,6 +55,8 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
+     * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
+     * 
      */
     @Import(name="paymentType", required=true)
     private Output<String> paymentType;
@@ -58,20 +64,26 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * @return The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
      * 
+     * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
+     * 
      */
     public Output<String> paymentType() {
         return this.paymentType;
     }
 
     /**
-     * The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+     * The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+     * 
+     * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
      * 
      */
     @Import(name="period")
     private @Nullable Output<Integer> period;
 
     /**
-     * @return The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+     * @return The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+     * 
+     * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
      * 
      */
     public Optional<Output<Integer>> period() {
@@ -109,14 +121,18 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * The auto-renewal duration.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     @Import(name="renewalDuration")
     private @Nullable Output<Integer> renewalDuration;
 
     /**
-     * @return The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+     * @return The auto-renewal duration.
+     * 
+     * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
      * 
      */
     public Optional<Output<Integer>> renewalDuration() {
@@ -181,12 +197,16 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
     /**
      * The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
      * 
+     * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+     * 
      */
     @Import(name="spec", required=true)
     private Output<String> spec;
 
     /**
      * @return The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+     * 
+     * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
      * 
      */
     public Output<String> spec() {
@@ -249,7 +269,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
          * 
          * @return builder
          * 
@@ -260,7 +282,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`. **NOTE:** The `modifyType` is required when you execute an update operation.
+         * @param modifyType The type of modification. Valid values: `Upgrade`, `Downgrade`.
+         * 
+         * &gt; **NOTE:** The `modifyType` is required when you execute an update operation.
          * 
          * @return builder
          * 
@@ -271,6 +295,8 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
+         * 
+         * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
          * 
          * @return builder
          * 
@@ -283,6 +309,8 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         /**
          * @param paymentType The payment type of the resource. Valid values: `PayAsYouGo`, `Subscription`.
          * 
+         * &gt; **NOTE:** The billing method of an existing instance cannot be converted through the API. Changing this value on an existing instance is rejected unless the instance has already been converted to the target billing method in the Cloud Firewall console; in that case the state is aligned with the converted instance without destroying or recreating it. A change of this value combined with a change of `productType` or `spec` is rejected during planning, so no replacement is planned.
+         * 
          * @return builder
          * 
          */
@@ -291,7 +319,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+         * @param period The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+         * 
+         * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
          * 
          * @return builder
          * 
@@ -302,7 +332,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param period The prepaid period. **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
+         * @param period The prepaid period, in months. Supported values: integer months; for annual billing products, the value must be a multiple of `12`.
+         * 
+         * &gt; **NOTE:** If `paymentType` is set to `Subscription`, `period` is required.
          * 
          * @return builder
          * 
@@ -354,7 +386,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDuration The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+         * @param renewalDuration The auto-renewal duration.
+         * 
+         * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -365,7 +399,9 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param renewalDuration The auto-renewal duration. **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
+         * @param renewalDuration The auto-renewal duration.
+         * 
+         * &gt; **NOTE:** `renewalDuration` takes effect only if `paymentType` is set to `Subscription`, and `renewalStatus` is set to `AutoRenewal`.
          * 
          * @return builder
          * 
@@ -450,6 +486,8 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
         /**
          * @param spec The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
          * 
+         * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
+         * 
          * @return builder
          * 
          */
@@ -460,6 +498,8 @@ public final class InstanceV2Args extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param spec The edition of the Cloud Firewall instance. Valid values: `paygVersion`, `premiumVersion`, `enterpriseVersion`,`ultimateVersion`.
+         * 
+         * &gt; **NOTE:** Changing `spec` replaces the instance; an in-place edition change of an existing instance is not supported through this resource.
          * 
          * @return builder
          * 

@@ -27,11 +27,27 @@ class ServiceArgs:
         """
         The set of arguments for constructing a Service resource.
 
-        :param pulumi.Input[_builtins.str] service_config: Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
-        :param pulumi.Input[_builtins.str] develop: Whether to enter the development mode.
-        :param pulumi.Input[_builtins.str] status: Service Current Status.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace id
+        :param pulumi.Input[_builtins.str] service_config: Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
+        :param pulumi.Input[_builtins.str] develop: Specifies whether to enter development mode. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.str] status: The service status. Supported values:
+               - `Creating`: Creating.
+               - `Deploying`: Waiting for deployment to complete.
+               - `Stopped`: Stopped.
+               - `Failed`: Deployment failed.
+               - `Stopping`: Stopping.
+               - `Updating`: Updating; the instance is updated.
+               - `HotUpdate`: Hot updating; the instance is not updated.
+               - `Waiting`: Waiting for the instance to start.
+               - `DeleteFailed`: Deletion failed.
+               - `Starting`: Starting.
+               - `Running`: Running.
+               - `Scaling`: Scaling.
+               - `Deleting`: Deleting.
+               - `Pending`: Waiting for processing.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The custom label.
+        :param pulumi.Input[_builtins.str] workspace_id: The workspace ID.
         """
         pulumi.set(__self__, "service_config", service_config)
         if develop is not None:
@@ -47,7 +63,7 @@ class ServiceArgs:
     @pulumi.getter(name="serviceConfig")
     def service_config(self) -> pulumi.Input[_builtins.str]:
         """
-        Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+        Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
         """
         return pulumi.get(self, "service_config")
 
@@ -59,7 +75,7 @@ class ServiceArgs:
     @pulumi.getter
     def develop(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to enter the development mode.
+        Specifies whether to enter development mode. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "develop")
 
@@ -71,7 +87,23 @@ class ServiceArgs:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service Current Status.
+        The service status. Supported values:
+        - `Creating`: Creating.
+        - `Deploying`: Waiting for deployment to complete.
+        - `Stopped`: Stopped.
+        - `Failed`: Deployment failed.
+        - `Stopping`: Stopping.
+        - `Updating`: Updating; the instance is updated.
+        - `HotUpdate`: Hot updating; the instance is not updated.
+        - `Waiting`: Waiting for the instance to start.
+        - `DeleteFailed`: Deletion failed.
+        - `Starting`: Starting.
+        - `Running`: Running.
+        - `Scaling`: Scaling.
+        - `Deleting`: Deleting.
+        - `Pending`: Waiting for processing.
+
+        > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
         """
         return pulumi.get(self, "status")
 
@@ -83,7 +115,7 @@ class ServiceArgs:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The tag of the resource.
+        The custom label.
         """
         return pulumi.get(self, "tags")
 
@@ -95,7 +127,7 @@ class ServiceArgs:
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace id
+        The workspace ID.
         """
         return pulumi.get(self, "workspace_id")
 
@@ -111,19 +143,37 @@ class _ServiceState:
                  develop: pulumi.Input[Optional[_builtins.str]] = None,
                  region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  service_config: pulumi.Input[Optional[_builtins.str]] = None,
+                 service_uid: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  workspace_id: pulumi.Input[Optional[_builtins.str]] = None):
         """
         Input properties used for looking up and filtering Service resources.
 
-        :param pulumi.Input[_builtins.str] create_time: Creation time of the service
-        :param pulumi.Input[_builtins.str] develop: Whether to enter the development mode.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.str] service_config: Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
-        :param pulumi.Input[_builtins.str] status: Service Current Status.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace id
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time of the service
+        :param pulumi.Input[_builtins.str] develop: Specifies whether to enter development mode. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.str] service_config: Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
+        :param pulumi.Input[_builtins.str] service_uid: (String, Available since v2.1.0) Unique Service ID
+        :param pulumi.Input[_builtins.str] status: The service status. Supported values:
+               - `Creating`: Creating.
+               - `Deploying`: Waiting for deployment to complete.
+               - `Stopped`: Stopped.
+               - `Failed`: Deployment failed.
+               - `Stopping`: Stopping.
+               - `Updating`: Updating; the instance is updated.
+               - `HotUpdate`: Hot updating; the instance is not updated.
+               - `Waiting`: Waiting for the instance to start.
+               - `DeleteFailed`: Deletion failed.
+               - `Starting`: Starting.
+               - `Running`: Running.
+               - `Scaling`: Scaling.
+               - `Deleting`: Deleting.
+               - `Pending`: Waiting for processing.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The custom label.
+        :param pulumi.Input[_builtins.str] workspace_id: The workspace ID.
         """
         if create_time is not None:
             pulumi.set(__self__, "create_time", create_time)
@@ -133,6 +183,8 @@ class _ServiceState:
             pulumi.set(__self__, "region_id", region_id)
         if service_config is not None:
             pulumi.set(__self__, "service_config", service_config)
+        if service_uid is not None:
+            pulumi.set(__self__, "service_uid", service_uid)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -144,7 +196,7 @@ class _ServiceState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Creation time of the service
+        (String) Creation time of the service
         """
         return pulumi.get(self, "create_time")
 
@@ -156,7 +208,7 @@ class _ServiceState:
     @pulumi.getter
     def develop(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Whether to enter the development mode.
+        Specifies whether to enter development mode. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "develop")
 
@@ -168,7 +220,7 @@ class _ServiceState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -180,7 +232,7 @@ class _ServiceState:
     @pulumi.getter(name="serviceConfig")
     def service_config(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+        Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
         """
         return pulumi.get(self, "service_config")
 
@@ -189,10 +241,38 @@ class _ServiceState:
         pulumi.set(self, "service_config", value)
 
     @_builtins.property
+    @pulumi.getter(name="serviceUid")
+    def service_uid(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        (String, Available since v2.1.0) Unique Service ID
+        """
+        return pulumi.get(self, "service_uid")
+
+    @service_uid.setter
+    def service_uid(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "service_uid", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Service Current Status.
+        The service status. Supported values:
+        - `Creating`: Creating.
+        - `Deploying`: Waiting for deployment to complete.
+        - `Stopped`: Stopped.
+        - `Failed`: Deployment failed.
+        - `Stopping`: Stopping.
+        - `Updating`: Updating; the instance is updated.
+        - `HotUpdate`: Hot updating; the instance is not updated.
+        - `Waiting`: Waiting for the instance to start.
+        - `DeleteFailed`: Deletion failed.
+        - `Starting`: Starting.
+        - `Running`: Running.
+        - `Scaling`: Scaling.
+        - `Deleting`: Deleting.
+        - `Pending`: Waiting for processing.
+
+        > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
         """
         return pulumi.get(self, "status")
 
@@ -204,7 +284,7 @@ class _ServiceState:
     @pulumi.getter
     def tags(self) -> pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]]:
         """
-        The tag of the resource.
+        The custom label.
         """
         return pulumi.get(self, "tags")
 
@@ -216,7 +296,7 @@ class _ServiceState:
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Workspace id
+        The workspace ID.
         """
         return pulumi.get(self, "workspace_id")
 
@@ -294,11 +374,27 @@ class Service(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] develop: Whether to enter the development mode.
-        :param pulumi.Input[_builtins.str] service_config: Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
-        :param pulumi.Input[_builtins.str] status: Service Current Status.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace id
+        :param pulumi.Input[_builtins.str] develop: Specifies whether to enter development mode. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.str] service_config: Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
+        :param pulumi.Input[_builtins.str] status: The service status. Supported values:
+               - `Creating`: Creating.
+               - `Deploying`: Waiting for deployment to complete.
+               - `Stopped`: Stopped.
+               - `Failed`: Deployment failed.
+               - `Stopping`: Stopping.
+               - `Updating`: Updating; the instance is updated.
+               - `HotUpdate`: Hot updating; the instance is not updated.
+               - `Waiting`: Waiting for the instance to start.
+               - `DeleteFailed`: Deletion failed.
+               - `Starting`: Starting.
+               - `Running`: Running.
+               - `Scaling`: Scaling.
+               - `Deleting`: Deleting.
+               - `Pending`: Waiting for processing.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The custom label.
+        :param pulumi.Input[_builtins.str] workspace_id: The workspace ID.
         """
         ...
     @overload
@@ -399,6 +495,7 @@ class Service(pulumi.CustomResource):
             __props__.__dict__["workspace_id"] = workspace_id
             __props__.__dict__["create_time"] = None
             __props__.__dict__["region_id"] = None
+            __props__.__dict__["service_uid"] = None
         super(Service, __self__).__init__(
             'alicloud:pai/service:Service',
             resource_name,
@@ -413,6 +510,7 @@ class Service(pulumi.CustomResource):
             develop: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_config: pulumi.Input[Optional[_builtins.str]] = None,
+            service_uid: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.str]] = None) -> 'Service':
@@ -423,13 +521,30 @@ class Service(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] create_time: Creation time of the service
-        :param pulumi.Input[_builtins.str] develop: Whether to enter the development mode.
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
-        :param pulumi.Input[_builtins.str] service_config: Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
-        :param pulumi.Input[_builtins.str] status: Service Current Status.
-        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource.
-        :param pulumi.Input[_builtins.str] workspace_id: Workspace id
+        :param pulumi.Input[_builtins.str] create_time: (String) Creation time of the service
+        :param pulumi.Input[_builtins.str] develop: Specifies whether to enter development mode. Valid values: `true`, `false`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
+        :param pulumi.Input[_builtins.str] service_config: Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
+        :param pulumi.Input[_builtins.str] service_uid: (String, Available since v2.1.0) Unique Service ID
+        :param pulumi.Input[_builtins.str] status: The service status. Supported values:
+               - `Creating`: Creating.
+               - `Deploying`: Waiting for deployment to complete.
+               - `Stopped`: Stopped.
+               - `Failed`: Deployment failed.
+               - `Stopping`: Stopping.
+               - `Updating`: Updating; the instance is updated.
+               - `HotUpdate`: Hot updating; the instance is not updated.
+               - `Waiting`: Waiting for the instance to start.
+               - `DeleteFailed`: Deletion failed.
+               - `Starting`: Starting.
+               - `Running`: Running.
+               - `Scaling`: Scaling.
+               - `Deleting`: Deleting.
+               - `Pending`: Waiting for processing.
+               
+               > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
+        :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The custom label.
+        :param pulumi.Input[_builtins.str] workspace_id: The workspace ID.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -439,6 +554,7 @@ class Service(pulumi.CustomResource):
         __props__.__dict__["develop"] = develop
         __props__.__dict__["region_id"] = region_id
         __props__.__dict__["service_config"] = service_config
+        __props__.__dict__["service_uid"] = service_uid
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["workspace_id"] = workspace_id
@@ -451,6 +567,7 @@ class Service(pulumi.CustomResource):
             develop: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
             service_config: pulumi.Input[Optional[_builtins.str]] = None,
+            service_uid: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             workspace_id: pulumi.Input[Optional[_builtins.str]] = None) -> pulumi.Output[bool]:
@@ -459,6 +576,7 @@ class Service(pulumi.CustomResource):
         __props__["develop"] = develop
         __props__["regionId"] = region_id
         __props__["serviceConfig"] = service_config
+        __props__["serviceUid"] = service_uid
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["workspaceId"] = workspace_id
@@ -468,7 +586,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Creation time of the service
+        (String) Creation time of the service
         """
         return pulumi.get(self, "create_time")
 
@@ -476,7 +594,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter
     def develop(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Whether to enter the development mode.
+        Specifies whether to enter development mode. Valid values: `true`, `false`.
         """
         return pulumi.get(self, "develop")
 
@@ -484,7 +602,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -492,15 +610,39 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="serviceConfig")
     def service_config(self) -> pulumi.Output[_builtins.str]:
         """
-        Service configuration information. Please refer to https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services
+        Service configuration information, as a JSON string. Please refer to [Parameters of Model Services](https://www.alibabacloud.com/help/en/pai/user-guide/parameters-of-model-services). Key fields include:
         """
         return pulumi.get(self, "service_config")
+
+    @_builtins.property
+    @pulumi.getter(name="serviceUid")
+    def service_uid(self) -> pulumi.Output[_builtins.str]:
+        """
+        (String, Available since v2.1.0) Unique Service ID
+        """
+        return pulumi.get(self, "service_uid")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        Service Current Status.
+        The service status. Supported values:
+        - `Creating`: Creating.
+        - `Deploying`: Waiting for deployment to complete.
+        - `Stopped`: Stopped.
+        - `Failed`: Deployment failed.
+        - `Stopping`: Stopping.
+        - `Updating`: Updating; the instance is updated.
+        - `HotUpdate`: Hot updating; the instance is not updated.
+        - `Waiting`: Waiting for the instance to start.
+        - `DeleteFailed`: Deletion failed.
+        - `Starting`: Starting.
+        - `Running`: Running.
+        - `Scaling`: Scaling.
+        - `Deleting`: Deleting.
+        - `Pending`: Waiting for processing.
+
+        > **NOTE:** When `status` is updated, `Running` starts the service and `Stopped` stops the service.
         """
         return pulumi.get(self, "status")
 
@@ -508,7 +650,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter
     def tags(self) -> pulumi.Output[Optional[Mapping[str, _builtins.str]]]:
         """
-        The tag of the resource.
+        The custom label.
         """
         return pulumi.get(self, "tags")
 
@@ -516,7 +658,7 @@ class Service(pulumi.CustomResource):
     @pulumi.getter(name="workspaceId")
     def workspace_id(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Workspace id
+        The workspace ID.
         """
         return pulumi.get(self, "workspace_id")
 

@@ -12,62 +12,62 @@ import java.util.Objects;
 @CustomType
 public final class GetTunnelsTunnelChannel {
     /**
-     * @return The id of the channel.
+     * @return (String) The id of the channel.
      * 
      */
     private String channelId;
     /**
-     * @return The latest consumption time of the channel, unix time in nanosecond
+     * @return (Int) The latest consumption time of the channel, unix time in nanosecond
      * 
      */
     private Integer channelRpo;
     /**
-     * @return The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+     * @return (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
      * 
      */
     private String channelStatus;
     /**
-     * @return The type of the channel, valid values: `BaseData`, `Stream`.
+     * @return (String) The type of the channel, valid values: `BaseData`, `Stream`.
      * 
      */
     private String channelType;
     /**
-     * @return The client id of the channel.
+     * @return (String) The client id of the channel.
      * 
      */
     private String clientId;
 
     private GetTunnelsTunnelChannel() {}
     /**
-     * @return The id of the channel.
+     * @return (String) The id of the channel.
      * 
      */
     public String channelId() {
         return this.channelId;
     }
     /**
-     * @return The latest consumption time of the channel, unix time in nanosecond
+     * @return (Int) The latest consumption time of the channel, unix time in nanosecond
      * 
      */
     public Integer channelRpo() {
         return this.channelRpo;
     }
     /**
-     * @return The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
+     * @return (String) The status of the channel, valid values: `WAIT`, `OPEN`, `CLOSING`, `CLOSE`, `TERMINATED`.
      * 
      */
     public String channelStatus() {
         return this.channelStatus;
     }
     /**
-     * @return The type of the channel, valid values: `BaseData`, `Stream`.
+     * @return (String) The type of the channel, valid values: `BaseData`, `Stream`.
      * 
      */
     public String channelType() {
         return this.channelType;
     }
     /**
-     * @return The client id of the channel.
+     * @return (String) The client id of the channel.
      * 
      */
     public String clientId() {

@@ -18,7 +18,7 @@ public final class GetVpcFirewallsFirewallPeerVpcPeerVpcCidrTableList {
      */
     private List<GetVpcFirewallsFirewallPeerVpcPeerVpcCidrTableListPeerRouteEntryList> peerRouteEntryLists;
     /**
-     * @return The ID of the route table of the peer VPC.
+     * @return (String) The ID of the route table of the peer VPC.
      * 
      */
     private String peerRouteTableId;
@@ -32,7 +32,7 @@ public final class GetVpcFirewallsFirewallPeerVpcPeerVpcCidrTableList {
         return this.peerRouteEntryLists;
     }
     /**
-     * @return The ID of the route table of the peer VPC.
+     * @return (String) The ID of the route table of the peer VPC.
      * 
      */
     public String peerRouteTableId() {

@@ -67,7 +67,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
      * 
@@ -77,7 +77,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
      * 
@@ -284,7 +284,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
          * 
          * @return builder
          * 
@@ -298,7 +298,7 @@ public final class NetworkAclArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param name . Field &#39;name&#39; has been deprecated from provider version 1.122.0. New field &#39;network_acl_name&#39; instead.
+         * @param name . Field `name` has been deprecated from provider version 1.122.0. New field `networkAclName` instead.
          * 
          * @return builder
          * 

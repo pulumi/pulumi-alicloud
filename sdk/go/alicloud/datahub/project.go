@@ -64,11 +64,11 @@ import (
 type Project struct {
 	pulumi.CustomResourceState
 
-	// Comment of the datahub project. It cannot be longer than 255 characters.
+	// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
 	Comment pulumi.StringPtrOutput `pulumi:"comment"`
-	// Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+	// (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+	// (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 	LastModifyTime pulumi.StringOutput `pulumi:"lastModifyTime"`
 	// The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
 	Name pulumi.StringOutput `pulumi:"name"`
@@ -104,22 +104,22 @@ func GetProject(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Project resources.
 type projectState struct {
-	// Comment of the datahub project. It cannot be longer than 255 characters.
+	// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
 	Comment *string `pulumi:"comment"`
-	// Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+	// (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
 	CreateTime *string `pulumi:"createTime"`
-	// Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+	// (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 	LastModifyTime *string `pulumi:"lastModifyTime"`
 	// The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
 	Name *string `pulumi:"name"`
 }
 
 type ProjectState struct {
-	// Comment of the datahub project. It cannot be longer than 255 characters.
+	// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
 	Comment pulumi.StringPtrInput
-	// Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+	// (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
 	CreateTime pulumi.StringPtrInput
-	// Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+	// (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 	LastModifyTime pulumi.StringPtrInput
 	// The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
 	Name pulumi.StringPtrInput
@@ -136,7 +136,7 @@ func ProjectExists(ctx *pulumi.Context,
 }
 
 type projectArgs struct {
-	// Comment of the datahub project. It cannot be longer than 255 characters.
+	// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
 	Comment *string `pulumi:"comment"`
 	// The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
 	Name *string `pulumi:"name"`
@@ -144,7 +144,7 @@ type projectArgs struct {
 
 // The set of arguments for constructing a Project resource.
 type ProjectArgs struct {
-	// Comment of the datahub project. It cannot be longer than 255 characters.
+	// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
 	Comment pulumi.StringPtrInput
 	// The name of the datahub project. Its length is limited to 3-32 and only characters such as letters, digits and '_' are allowed. It is case-insensitive.
 	Name pulumi.StringPtrInput
@@ -237,17 +237,17 @@ func (o ProjectOutput) ToProjectOutputWithContext(ctx context.Context) ProjectOu
 	return o
 }
 
-// Comment of the datahub project. It cannot be longer than 255 characters.
+// Comment of the datahub project. It cannot be longer than 255 characters. Default Value: `project added by terraform`.
 func (o ProjectOutput) Comment() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringPtrOutput { return v.Comment }).(pulumi.StringPtrOutput)
 }
 
-// Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
+// (String) Create time of the datahub project. It is a human-readable string rather than 64-bits UTC.
 func (o ProjectOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// Last modify time of the datahub project. It is the same as *create_time* at the beginning. It is also a human-readable string rather than 64-bits UTC.
+// (String) Last modify time of the datahub project. It is the same as `createTime` at the beginning. It is also a human-readable string rather than 64-bits UTC.
 func (o ProjectOutput) LastModifyTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *Project) pulumi.StringOutput { return v.LastModifyTime }).(pulumi.StringOutput)
 }

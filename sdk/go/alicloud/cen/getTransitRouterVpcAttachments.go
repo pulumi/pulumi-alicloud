@@ -24,7 +24,6 @@ import (
 //
 // import (
 //
-//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cen"
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/vpc"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
@@ -39,27 +38,34 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := alicloud.GetZones(ctx, &alicloud.GetZonesArgs{}, nil)
+//			_default, err := cen.GetTransitRouterAvailableResources(ctx, &cen.GetTransitRouterAvailableResourcesArgs{}, nil)
 //			if err != nil {
 //				return err
 //			}
-//			defaultGetNetworks, err := vpc.GetNetworks(ctx, &vpc.GetNetworksArgs{
-//				NameRegex: pulumi.StringRef("^default-NODELETING$"),
-//			}, nil)
+//			masterZone := _default.Resources[0].MasterZones[0]
+//			slaveZone := _default.Resources[0].SlaveZones[1]
+//			defaultNetwork, err := vpc.NewNetwork(ctx, "default", &vpc.NetworkArgs{
+//				VpcName:   pulumi.String(name),
+//				CidrBlock: pulumi.String("192.168.0.0/16"),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			defaultGetSwitches, err := vpc.GetSwitches(ctx, &vpc.GetSwitchesArgs{
-//				VpcId:  pulumi.StringRef(defaultGetNetworks.Ids[0]),
-//				ZoneId: pulumi.StringRef(_default.Ids[0]),
-//			}, nil)
+//			defaultMaster, err := vpc.NewSwitch(ctx, "default_master", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("192.168.1.0/24"),
+//				VpcId:       defaultNetwork.ID(),
+//				ZoneId:      pulumi.String(masterZone),
+//			})
 //			if err != nil {
 //				return err
 //			}
-//			defaultMaster, err := vpc.GetSwitches(ctx, &vpc.GetSwitchesArgs{
-//				VpcId:  pulumi.StringRef(defaultGetNetworks.Ids[0]),
-//				ZoneId: pulumi.StringRef(_default.Ids[1]),
-//			}, nil)
+//			defaultSwitch, err := vpc.NewSwitch(ctx, "default", &vpc.SwitchArgs{
+//				VswitchName: pulumi.String(name),
+//				CidrBlock:   pulumi.String("192.168.2.0/24"),
+//				VpcId:       defaultNetwork.ID(),
+//				ZoneId:      pulumi.String(slaveZone),
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -78,18 +84,18 @@ import (
 //			}
 //			defaultTransitRouterVpcAttachment, err := cen.NewTransitRouterVpcAttachment(ctx, "default", &cen.TransitRouterVpcAttachmentArgs{
 //				CenId:                              defaultInstance.ID(),
-//				VpcId:                              pulumi.String(defaultGetNetworks.Ids[0]),
+//				VpcId:                              defaultNetwork.ID(),
 //				TransitRouterId:                    defaultTransitRouter.TransitRouterId,
 //				TransitRouterAttachmentName:        pulumi.String(name),
 //				TransitRouterAttachmentDescription: pulumi.String(name),
 //				ZoneMappings: cen.TransitRouterVpcAttachmentZoneMappingArray{
 //					&cen.TransitRouterVpcAttachmentZoneMappingArgs{
-//						VswitchId: pulumi.String(defaultMaster.Vswitches[0].Id),
-//						ZoneId:    pulumi.String(defaultMaster.Vswitches[0].ZoneId),
+//						VswitchId: defaultMaster.ID(),
+//						ZoneId:    pulumi.String(masterZone),
 //					},
 //					&cen.TransitRouterVpcAttachmentZoneMappingArgs{
-//						VswitchId: pulumi.String(defaultGetSwitches.Vswitches[0].Id),
-//						ZoneId:    pulumi.String(defaultGetSwitches.Vswitches[0].ZoneId),
+//						VswitchId: defaultSwitch.ID(),
+//						ZoneId:    pulumi.String(slaveZone),
 //					},
 //				},
 //			})
@@ -128,6 +134,8 @@ type GetTransitRouterVpcAttachmentsArgs struct {
 	Ids []string `pulumi:"ids"`
 	// A regex string to filter results by Transit Router VPC Attachment name.
 	NameRegex *string `pulumi:"nameRegex"`
+	// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+	OrderType *string `pulumi:"orderType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
 	// The status of the Transit Router VPC Attachment. Valid Values: `Attached`, `Attaching`, `Detaching`.
@@ -142,24 +150,26 @@ type GetTransitRouterVpcAttachmentsArgs struct {
 
 // A collection of values returned by getTransitRouterVpcAttachments.
 type GetTransitRouterVpcAttachmentsResult struct {
-	// A list of Transit Router VPC Attachments. Each element contains the following attributes:
+	// A list of Transit Router VPC Attachments.
 	Attachments []GetTransitRouterVpcAttachmentsAttachment `pulumi:"attachments"`
-	// (Available since v1.224.0) The ID of the CEN instance.
+	// (String, Available since v1.224.0) The ID of the CEN instance.
 	CenId string `pulumi:"cenId"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Transit Router VPC Attachment names.
-	Names      []string `pulumi:"names"`
-	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the Transit Router VPC Attachment.
+	// (List) A list of Transit Router VPC Attachment names.
+	Names []string `pulumi:"names"`
+	// (String, Available since v2.7.0) The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+	OrderType  *string `pulumi:"orderType"`
+	OutputFile *string `pulumi:"outputFile"`
+	// (String) The status of the Transit Router VPC Attachment.
 	Status *string `pulumi:"status"`
-	// The ID of the Transit Router VPC Attachment.
+	// (String) The ID of the Transit Router VPC Attachment.
 	TransitRouterAttachmentId *string `pulumi:"transitRouterAttachmentId"`
-	// (Available since v1.224.0) The ID of the transit router.
+	// (String, Available since v1.224.0) The ID of the transit router.
 	TransitRouterId *string `pulumi:"transitRouterId"`
-	// The ID of the VPC.
+	// (String) The ID of the VPC.
 	VpcId *string `pulumi:"vpcId"`
 }
 
@@ -176,6 +186,8 @@ type GetTransitRouterVpcAttachmentsOutputArgs struct {
 	Ids pulumi.StringArrayInput `pulumi:"ids"`
 	// A regex string to filter results by Transit Router VPC Attachment name.
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
+	// The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+	OrderType pulumi.StringPtrInput `pulumi:"orderType"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
 	// The status of the Transit Router VPC Attachment. Valid Values: `Attached`, `Attaching`, `Detaching`.
@@ -207,14 +219,14 @@ func (o GetTransitRouterVpcAttachmentsResultOutput) ToGetTransitRouterVpcAttachm
 	return o
 }
 
-// A list of Transit Router VPC Attachments. Each element contains the following attributes:
+// A list of Transit Router VPC Attachments.
 func (o GetTransitRouterVpcAttachmentsResultOutput) Attachments() GetTransitRouterVpcAttachmentsAttachmentArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) []GetTransitRouterVpcAttachmentsAttachment {
 		return v.Attachments
 	}).(GetTransitRouterVpcAttachmentsAttachmentArrayOutput)
 }
 
-// (Available since v1.224.0) The ID of the CEN instance.
+// (String, Available since v1.224.0) The ID of the CEN instance.
 func (o GetTransitRouterVpcAttachmentsResultOutput) CenId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) string { return v.CenId }).(pulumi.StringOutput)
 }
@@ -232,31 +244,36 @@ func (o GetTransitRouterVpcAttachmentsResultOutput) NameRegex() pulumi.StringPtr
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Transit Router VPC Attachment names.
+// (List) A list of Transit Router VPC Attachment names.
 func (o GetTransitRouterVpcAttachmentsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
+}
+
+// (String, Available since v2.7.0) The entity that pays the fees of the network instance. Valid values: `PayByCenOwner`, `PayByResourceOwner`.
+func (o GetTransitRouterVpcAttachmentsResultOutput) OrderType() pulumi.StringPtrOutput {
+	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) *string { return v.OrderType }).(pulumi.StringPtrOutput)
 }
 
 func (o GetTransitRouterVpcAttachmentsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Transit Router VPC Attachment.
+// (String) The status of the Transit Router VPC Attachment.
 func (o GetTransitRouterVpcAttachmentsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Transit Router VPC Attachment.
+// (String) The ID of the Transit Router VPC Attachment.
 func (o GetTransitRouterVpcAttachmentsResultOutput) TransitRouterAttachmentId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) *string { return v.TransitRouterAttachmentId }).(pulumi.StringPtrOutput)
 }
 
-// (Available since v1.224.0) The ID of the transit router.
+// (String, Available since v1.224.0) The ID of the transit router.
 func (o GetTransitRouterVpcAttachmentsResultOutput) TransitRouterId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) *string { return v.TransitRouterId }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the VPC.
+// (String) The ID of the VPC.
 func (o GetTransitRouterVpcAttachmentsResultOutput) VpcId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterVpcAttachmentsResult) *string { return v.VpcId }).(pulumi.StringPtrOutput)
 }

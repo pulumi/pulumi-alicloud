@@ -6,6 +6,7 @@ package com.pulumi.alicloud.hbase;
 import com.pulumi.alicloud.Utilities;
 import com.pulumi.alicloud.hbase.InstanceArgs;
 import com.pulumi.alicloud.hbase.inputs.InstanceState;
+import com.pulumi.alicloud.hbase.outputs.InstanceIpWhitelist;
 import com.pulumi.alicloud.hbase.outputs.InstanceSlbConnAddr;
 import com.pulumi.alicloud.hbase.outputs.InstanceUiProxyConnAddr;
 import com.pulumi.alicloud.hbase.outputs.InstanceZkConnAddr;
@@ -24,7 +25,7 @@ import javax.annotation.Nullable;
 /**
  * Provides a HBase instance resource supports replica set instances only. The HBase provides stable, reliable, and automatic scalable database services.
  * It offers a full range of database solutions, such as disaster recovery, backup, recovery, monitoring, and alarms.
- * You can see detail product introduction [here](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
+ * You can see detail product introduction in [ApsaraDB for HBase documentation](https://www.alibabacloud.com/help/en/apsaradb-for-hbase/latest/createcluster)
  * 
  * &gt; **NOTE:** Available since v1.67.0.
  * 
@@ -131,35 +132,35 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.account);
     }
     /**
-     * Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+     * Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
      * 
      */
     @Export(name="autoRenew", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> autoRenew;
 
     /**
-     * @return Valid values are `true`, `false`, system default to `false`, valid when payType = PrePaid.
+     * @return Valid values are `true`, `false`, system default to `false`, valid when `payType` = PrePaid.
      * 
      */
     public Output<Boolean> autoRenew() {
         return this.autoRenew;
     }
     /**
-     * 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+     * 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
      * 
      */
     @Export(name="coldStorageSize", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> coldStorageSize;
 
     /**
-     * @return 0 or [800, 100000000], step:10-GB increments. 0 means isColdStorage = false. [800, 100000000] means isColdStorage = true.
+     * @return 0 or [800, 100000000], step:10-GB increments. 0 means `isColdStorage` = false. [800, 100000000] means `isColdStorage` = true. Default Value: `0`.
      * 
      */
     public Output<Optional<Integer>> coldStorageSize() {
         return Codegen.optional(this.coldStorageSize);
     }
     /**
-     * User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+     * User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
      * - Custom storage space, value range: [20, 64000].
      * - Cluster [400, 64000], step:40-GB increments.
      * - Single [20-500GB], step:1-GB increments.
@@ -169,7 +170,7 @@ public class Instance extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ Integer> coreDiskSize;
 
     /**
-     * @return User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need core_disk_size, space.Unit: GB. Value range:
+     * @return User-defined HBase instance one core node&#39;s storage. Valid when engine=hbase/hbaseue. Bds engine no need `coreDiskSize`, space.Unit: GB. Default Value: `400`. Value range:
      * - Custom storage space, value range: [20, 64000].
      * - Cluster [400, 64000], step:40-GB increments.
      * - Single [20-500GB], step:1-GB increments.
@@ -179,28 +180,28 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.coreDiskSize);
     }
     /**
-     * Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+     * Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
      * 
      */
     @Export(name="coreDiskType", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> coreDiskType;
 
     /**
-     * @return Valid values are `cloudSsd`, `cloudEssdPl1`, `cloudEfficiency`, `localHddPro`, `localSsdPro`，``, localDisk size is fixed. When engine=bds, no need to set disk type(or empty string).
+     * @return Valid values are `cloudEfficiency`, `cloudEssdPl0`, `cloudEssdPl1`, `cloudSsd`, `localHddPro`, `localSsdPro`. The size of a `localDisk` is fixed. When engine=bds, no need to set disk type(or empty string).
      * 
      */
     public Output<Optional<String>> coreDiskType() {
         return Codegen.optional(this.coreDiskType);
     }
     /**
-     * Default=2, [1-200]. If coreInstanceQuantity &gt; 1, this is cluster&#39;s instance. If coreInstanceQuantity = 1, this is a single instance.
+     * Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` &gt; 1, this is cluster&#39;s instance. If `coreInstanceQuantity` = 1, this is a single instance.
      * 
      */
     @Export(name="coreInstanceQuantity", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> coreInstanceQuantity;
 
     /**
-     * @return Default=2, [1-200]. If coreInstanceQuantity &gt; 1, this is cluster&#39;s instance. If coreInstanceQuantity = 1, this is a single instance.
+     * @return Default=2, minimum 1, no fixed maximum: the upper limit is determined by the server side and can be raised by submitting a ticket. If `coreInstanceQuantity` &gt; 1, this is cluster&#39;s instance. If `coreInstanceQuantity` = 1, this is a single instance.
      * 
      */
     public Output<Optional<Integer>> coreInstanceQuantity() {
@@ -221,42 +222,42 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.coreInstanceType;
     }
     /**
-     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+     * The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
      * 
      */
     @Export(name="deletionProtection", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> deletionProtection;
 
     /**
-     * @return The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster.
+     * @return The switch of delete protection. True: delete protect, False: no delete protect. You must set false when you want to delete cluster. Default Value: `true`.
      * 
      */
     public Output<Optional<Boolean>> deletionProtection() {
         return Codegen.optional(this.deletionProtection);
     }
     /**
-     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+     * 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
      * 
      */
     @Export(name="duration", refs={Integer.class}, tree="[0]")
     private Output<Integer> duration;
 
     /**
-     * @return 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when payType = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
+     * @return 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 24, 36, valid when `payType` = PrePaid,  unit: month. 12, 24, 36 mean 1, 2, 3 years.
      * 
      */
     public Output<Integer> duration() {
         return this.duration;
     }
     /**
-     * Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+     * Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
      * 
      */
     @Export(name="engine", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> engine;
 
     /**
-     * @return Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, core_instance_quantity=1.
+     * @return Valid values are &#34;hbase/hbaseue/bds&#34;. The following types are supported after v1.73.0: `hbaseue` and `bds`. Single hbase instance need to set engine=hbase, `coreInstanceQuantity`=1. Default Value: `hbase`.
      * 
      */
     public Output<Optional<String>> engine() {
@@ -277,14 +278,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.engineVersion;
     }
     /**
-     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+     * The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
      * 
      */
     @Export(name="immediateDeleteFlag", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> immediateDeleteFlag;
 
     /**
-     * @return The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false.
+     * @return The switch of delete immediate. True: delete immediate, False: delete delay. You will not found the cluster no matter set true or false. Default Value: `false`.
      * 
      */
     public Output<Optional<Boolean>> immediateDeleteFlag() {
@@ -303,6 +304,24 @@ public class Instance extends com.pulumi.resources.CustomResource {
      */
     public Output<String> ipWhite() {
         return this.ipWhite;
+    }
+    /**
+     * The ip whitelist. See `ipWhitelist` below.
+     * 
+     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * 
+     */
+    @Export(name="ipWhitelists", refs={List.class,InstanceIpWhitelist.class}, tree="[0,1]")
+    private Output</* @Nullable */ List<InstanceIpWhitelist>> ipWhitelists;
+
+    /**
+     * @return The ip whitelist. See `ipWhitelist` below.
+     * 
+     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * 
+     */
+    public Output<Optional<List<InstanceIpWhitelist>>> ipWhitelists() {
+        return Codegen.optional(this.ipWhitelists);
     }
     /**
      * The end time of the operation and maintenance time period of the instance, in the format of HH:mmZ (UTC time), for example 04:00Z.
@@ -333,14 +352,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.maintainStartTime;
     }
     /**
-     * Count nodes of the master node.
+     * (Int) Count nodes of the master node.
      * 
      */
     @Export(name="masterInstanceQuantity", refs={Integer.class}, tree="[0]")
     private Output<Integer> masterInstanceQuantity;
 
     /**
-     * @return Count nodes of the master node.
+     * @return (Int) Count nodes of the master node.
      * 
      */
     public Output<Integer> masterInstanceQuantity() {
@@ -417,18 +436,14 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return this.securityGroups;
     }
     /**
-     * The slb service addresses of the cluster. See `slbConnAddrs` below.
-     * 
-     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
      * 
      */
     @Export(name="slbConnAddrs", refs={List.class,InstanceSlbConnAddr.class}, tree="[0,1]")
     private Output<List<InstanceSlbConnAddr>> slbConnAddrs;
 
     /**
-     * @return The slb service addresses of the cluster. See `slbConnAddrs` below.
-     * 
-     * &gt; **NOTE:** Now only instance name can be change. The others(instance_type, disk_size, coreInstanceQuantity and so on) will be supported in the furture.
+     * @return (Available in 1.105.0+) The slb service addresses of the cluster. See `slbConnAddrs` below.
      * 
      */
     public Output<List<InstanceSlbConnAddr>> slbConnAddrs() {
@@ -449,70 +464,70 @@ public class Instance extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+     * (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
      * 
      */
     @Export(name="uiProxyConnAddrs", refs={List.class,InstanceUiProxyConnAddr.class}, tree="[0,1]")
     private Output<List<InstanceUiProxyConnAddr>> uiProxyConnAddrs;
 
     /**
-     * @return The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
+     * @return (Available in 1.105.0+) The Web UI proxy addresses of the cluster. See `uiProxyConnAddrs` below.
      * 
      */
     public Output<List<InstanceUiProxyConnAddr>> uiProxyConnAddrs() {
         return this.uiProxyConnAddrs;
     }
     /**
-     * The id of the VPC.
+     * The id of the VPC. If not specified, the VPC ID of the vswitch is used.
      * 
      */
     @Export(name="vpcId", refs={String.class}, tree="[0]")
-    private Output</* @Nullable */ String> vpcId;
+    private Output<String> vpcId;
 
     /**
-     * @return The id of the VPC.
+     * @return The id of the VPC. If not specified, the VPC ID of the vswitch is used.
      * 
      */
-    public Output<Optional<String>> vpcId() {
-        return Codegen.optional(this.vpcId);
+    public Output<String> vpcId() {
+        return this.vpcId;
     }
     /**
-     * If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+     * If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
      * 
      */
     @Export(name="vswitchId", refs={String.class}, tree="[0]")
     private Output</* @Nullable */ String> vswitchId;
 
     /**
-     * @return If vswitchId is not empty, that mean netType = vpc and has a same region. If vswitchId is empty, net_type=classic. Intl site not support classic network.
+     * @return If `vswitchId` is not empty, that mean `netType` = vpc and has a same region. If `vswitchId` is empty, `netType`=classic. Intl site not support classic network.
      * 
      */
     public Output<Optional<String>> vswitchId() {
         return Codegen.optional(this.vswitchId);
     }
     /**
-     * The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+     * (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
      * 
      */
     @Export(name="zkConnAddrs", refs={List.class,InstanceZkConnAddr.class}, tree="[0,1]")
     private Output<List<InstanceZkConnAddr>> zkConnAddrs;
 
     /**
-     * @return The zookeeper addresses of the cluster. See `zkConnAddrs` below.
+     * @return (Available in 1.105.0+) The zookeeper addresses of the cluster. See `zkConnAddrs` below.
      * 
      */
     public Output<List<InstanceZkConnAddr>> zkConnAddrs() {
         return this.zkConnAddrs;
     }
     /**
-     * The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     @Export(name="zoneId", refs={String.class}, tree="[0]")
     private Output<String> zoneId;
 
     /**
-     * @return The Zone to launch the HBase instance. If vswitchId is not empty, this zoneId can be &#34;&#34; or consistent.
+     * @return The Zone to launch the HBase instance. If `vswitchId` is not empty, this `zoneId` can be &#34;&#34; or consistent.
      * 
      */
     public Output<String> zoneId() {

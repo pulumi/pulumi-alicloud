@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetResourceDirectoriesResult {
     /**
-     * @return A list of resource directories. Each element contains the following attributes:
+     * @return A list of resource directories.
      * 
      */
     private List<GetResourceDirectoriesDirectory> directories;
@@ -28,7 +28,7 @@ public final class GetResourceDirectoriesResult {
 
     private GetResourceDirectoriesResult() {}
     /**
-     * @return A list of resource directories. Each element contains the following attributes:
+     * @return A list of resource directories.
      * 
      */
     public List<GetResourceDirectoriesDirectory> directories() {

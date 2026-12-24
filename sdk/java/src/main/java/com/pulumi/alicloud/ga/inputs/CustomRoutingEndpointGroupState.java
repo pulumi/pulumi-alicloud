@@ -91,14 +91,14 @@ public final class CustomRoutingEndpointGroupState extends com.pulumi.resources.
     }
 
     /**
-     * The status of the Custom Routing Endpoint Group.
+     * (String) The status of the Custom Routing Endpoint Group.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint Group.
+     * @return (String) The status of the Custom Routing Endpoint Group.
      * 
      */
     public Optional<Output<String>> status() {
@@ -240,7 +240,7 @@ public final class CustomRoutingEndpointGroupState extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint Group.
+         * @param status (String) The status of the Custom Routing Endpoint Group.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class CustomRoutingEndpointGroupState extends com.pulumi.resources.
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint Group.
+         * @param status (String) The status of the Custom Routing Endpoint Group.
          * 
          * @return builder
          * 

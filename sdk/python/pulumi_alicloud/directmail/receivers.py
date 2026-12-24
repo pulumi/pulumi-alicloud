@@ -84,7 +84,7 @@ class _ReceiversState:
         :param pulumi.Input[_builtins.str] description: The description of receivers and 1-50 characters in length.
         :param pulumi.Input[_builtins.str] receivers_alias: The alias of receivers. Must email address and less than 30 characters in length.
         :param pulumi.Input[_builtins.str] receivers_name: The name of the resource. The length that cannot be repeated is 1-30 characters.
-        :param pulumi.Input[_builtins.int] status: The status of the resource. `0` means uploading, `1` means upload completed.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the resource. `0` means uploading, `1` means upload completed.
         """
         if description is not None:
             pulumi.set(__self__, "description", description)
@@ -135,7 +135,7 @@ class _ReceiversState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of the resource. `0` means uploading, `1` means upload completed.
+        (Int) The status of the resource. `0` means uploading, `1` means upload completed.
         """
         return pulumi.get(self, "status")
 
@@ -301,7 +301,7 @@ class Receivers(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: The description of receivers and 1-50 characters in length.
         :param pulumi.Input[_builtins.str] receivers_alias: The alias of receivers. Must email address and less than 30 characters in length.
         :param pulumi.Input[_builtins.str] receivers_name: The name of the resource. The length that cannot be repeated is 1-30 characters.
-        :param pulumi.Input[_builtins.int] status: The status of the resource. `0` means uploading, `1` means upload completed.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the resource. `0` means uploading, `1` means upload completed.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -355,7 +355,7 @@ class Receivers(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of the resource. `0` means uploading, `1` means upload completed.
+        (Int) The status of the resource. `0` means uploading, `1` means upload completed.
         """
         return pulumi.get(self, "status")
 

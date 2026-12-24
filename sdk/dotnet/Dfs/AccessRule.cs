@@ -69,13 +69,13 @@ namespace Pulumi.AliCloud.Dfs
         public Output<string> AccessGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+        /// (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
         /// </summary>
         [Output("accessRuleId")]
         public Output<string> AccessRuleId { get; private set; } = null!;
 
         /// <summary>
-        /// Permission rule resource creation time.
+        /// (String) Permission rule resource creation time.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -99,7 +99,7 @@ namespace Pulumi.AliCloud.Dfs
         public Output<int> Priority { get; private set; } = null!;
 
         /// <summary>
-        /// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        /// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         /// </summary>
         [Output("rwAccessType")]
         public Output<string> RwAccessType { get; private set; } = null!;
@@ -175,7 +175,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<int> Priority { get; set; } = null!;
 
         /// <summary>
-        /// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        /// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         /// </summary>
         [Input("rwAccessType", required: true)]
         public Input<string> RwAccessType { get; set; } = null!;
@@ -195,13 +195,13 @@ namespace Pulumi.AliCloud.Dfs
         public Input<string>? AccessGroupId { get; set; }
 
         /// <summary>
-        /// The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
+        /// (String) The unique identity of the permission rule, which is used to retrieve the permission rule for a specific day in the permission group.
         /// </summary>
         [Input("accessRuleId")]
         public Input<string>? AccessRuleId { get; set; }
 
         /// <summary>
-        /// Permission rule resource creation time.
+        /// (String) Permission rule resource creation time.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -225,7 +225,7 @@ namespace Pulumi.AliCloud.Dfs
         public Input<int>? Priority { get; set; }
 
         /// <summary>
-        /// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only.
+        /// The read and write permissions of the authorized object on the file system. Value: RDWR: readable and writable RDONLY: Read only. Valid values: `RDWR`, `RDONLY`.
         /// </summary>
         [Input("rwAccessType")]
         public Input<string>? RwAccessType { get; set; }

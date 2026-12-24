@@ -56,7 +56,7 @@ class GetGatewayZonesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of Zone IDs.
+        (List) A list of Zone IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -74,7 +74,7 @@ class GetGatewayZonesResult:
     @pulumi.getter
     def zones(self) -> Sequence['outputs.GetGatewayZonesZoneResult']:
         """
-        A list of Zone Entries. Each element contains the following attributes:
+        A list of Zone Entries.
         """
         return pulumi.get(self, "zones")
 

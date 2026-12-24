@@ -14,27 +14,27 @@ namespace Pulumi.AliCloud.CS.Outputs
     public sealed class GetKubernetesPermissionPermissionResult
     {
         /// <summary>
-        /// Indicates whether the permissions are granted to the cluster owner. Valid values `False`, `True`.
+        /// (Bool) Indicates whether the permissions are granted to the cluster owner. Valid values `False`, `True`.
         /// </summary>
         public readonly bool IsOwner;
         /// <summary>
-        /// Indicates whether the permissions are granted to the RAM role. Valid values `False`, `True`.
+        /// (Bool) Indicates whether the permissions are granted to the RAM role. Valid values `False`, `True`.
         /// </summary>
         public readonly bool IsRamRole;
         /// <summary>
-        /// The permission settings to manage ACK clusters.
+        /// (String) The permission settings to manage ACK clusters.
         /// </summary>
         public readonly string ResourceId;
         /// <summary>
-        /// The authorization type. Valid values `Cluster`, `Namespace` and `Console`.
+        /// (String) The authorization type. Valid values `Cluster`, `Namespace` and `Console`.
         /// </summary>
         public readonly string ResourceType;
         /// <summary>
-        /// The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
+        /// (String) The name of the predefined role. If a custom role is assigned, the value is the name of the assigined custom role.
         /// </summary>
         public readonly string RoleName;
         /// <summary>
-        /// The predefined role. Valid values `Admin`,`Ops`,`Dev`,`Restricted` and `Custom`.
+        /// (String) The predefined role. Valid values `all-clusters`, `Cluster`, `Namespace`.
         /// </summary>
         public readonly string RoleType;
 

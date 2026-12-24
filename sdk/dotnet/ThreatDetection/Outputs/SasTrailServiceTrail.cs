@@ -14,13 +14,11 @@ namespace Pulumi.AliCloud.ThreatDetection.Outputs
     public sealed class SasTrailServiceTrail
     {
         /// <summary>
-        /// Service tracking on status. The value is:
-        /// - **on:** Open
-        /// - **off:** off.
+        /// (String) Service tracking on status. The value is:
         /// </summary>
         public readonly string? Config;
         /// <summary>
-        /// The timestamp of the last service update. Unit: milliseconds.
+        /// (Int) The timestamp of the last service update. Unit: milliseconds.
         /// </summary>
         public readonly int? UpdateTime;
 

@@ -87,11 +87,11 @@ export class ImageLib extends pulumi.CustomResource {
      */
     declare public readonly bizTypes: pulumi.Output<string[] | undefined>;
     /**
-     * The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+     * The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
      */
     declare public readonly category: pulumi.Output<string>;
     /**
-     * Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+     * Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
      */
     declare public readonly enable: pulumi.Output<boolean>;
     /**
@@ -99,7 +99,7 @@ export class ImageLib extends pulumi.CustomResource {
      */
     declare public readonly imageLibName: pulumi.Output<string>;
     /**
-     * The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+     * The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
      */
     declare public readonly scene: pulumi.Output<string>;
 
@@ -152,11 +152,11 @@ export interface ImageLibState {
      */
     bizTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+     * The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
      */
     category?: pulumi.Input<string | undefined>;
     /**
-     * Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+     * Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
      */
     enable?: pulumi.Input<boolean | undefined>;
     /**
@@ -164,7 +164,7 @@ export interface ImageLibState {
      */
     imageLibName?: pulumi.Input<string | undefined>;
     /**
-     * The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+     * The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
      */
     scene?: pulumi.Input<string | undefined>;
 }
@@ -178,11 +178,11 @@ export interface ImageLibArgs {
      */
     bizTypes?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The category of the image library. Valid values: BLACK: a blacklist, WHITE: a whitelist, REVIEW: a review list
+     * The category of the image library. Valid values: `BLACK`: a blacklist, WHITE: a whitelist, REVIEW: a review list
      */
     category: pulumi.Input<string>;
     /**
-     * Specifies whether to enable the image library. Valid values: true: Enable the image library. This is the default value. false: Disable the image library.
+     * Specifies whether to enable the image library. Valid values: `true`: Enable the image library. This is the default value. false: Disable the image library.
      */
     enable?: pulumi.Input<boolean | undefined>;
     /**
@@ -190,7 +190,7 @@ export interface ImageLibArgs {
      */
     imageLibName: pulumi.Input<string>;
     /**
-     * The moderation scenario to which the custom image library applies. Valid values: PORN: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
+     * The moderation scenario to which the custom image library applies. Valid values: `PORN`: pornography detection, AD: ad detection, ILLEGAL: terrorist content detection
      */
     scene: pulumi.Input<string>;
 }

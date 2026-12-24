@@ -132,66 +132,66 @@ export interface GetEcsNetworkInterfacesResult {
     readonly id: string;
     readonly ids: string[];
     /**
-     * The instance id.
+     * (String) The instance id.
      */
     readonly instanceId?: string;
     /**
-     * A list of Ecs Network Interfaces. Each element contains the following attributes:
+     * A list of Ecs Network Interfaces.
      */
     readonly interfaces: outputs.ecs.GetEcsNetworkInterfacesInterface[];
     /**
-     * The network interface name.
+     * (String) The network interface name.
      *
      * @deprecated Field 'name' has been deprecated from provider version 1.123.1. New field 'network_interface_name' instead
      */
     readonly name?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Network Interface names.
+     * (List) A list of Network Interface names.
      */
     readonly names: string[];
     /**
-     * The network interface name.
+     * (String) The network interface name.
      */
     readonly networkInterfaceName?: string;
     readonly outputFile?: string;
     /**
-     * The primary private IP address of the ENI.
+     * (String) The primary private IP address of the ENI.
      */
     readonly primaryIpAddress?: string;
     /**
-     * The primary private IP address of the ENI.
+     * (String) The primary private IP address of the ENI.
      *
      * @deprecated Field 'private_ip' has been deprecated from provider version 1.123.1. New field 'primary_ip_address' instead
      */
     readonly privateIp?: string;
     /**
-     * The resource group id.
+     * (String) The resource group id.
      */
     readonly resourceGroupId?: string;
     readonly securityGroupId?: string;
     /**
-     * Whether the user of the elastic network card is a cloud product or a virtual vendor.
+     * (Bool) Whether the user of the elastic network card is a cloud product or a virtual vendor.
      */
     readonly serviceManaged?: boolean;
     /**
-     * The status of the ENI.
+     * (String) The status of the ENI.
      */
     readonly status?: string;
     /**
-     * The tags.
+     * (Map) The tags.
      */
     readonly tags?: {[key: string]: string};
     /**
-     * The type of the ENI.
+     * (String) The type of the ENI.
      */
     readonly type?: string;
     /**
-     * The Vpc Id.
+     * (String) The Vpc Id.
      */
     readonly vpcId?: string;
     /**
-     * The vswitch id.
+     * (String) The vswitch id.
      */
     readonly vswitchId?: string;
 }

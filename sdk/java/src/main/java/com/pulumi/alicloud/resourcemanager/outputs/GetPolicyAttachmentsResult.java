@@ -15,7 +15,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetPolicyAttachmentsResult {
     /**
-     * @return A list of Resource Manager Policy Attachment. Each element contains the following attributes:
+     * @return A list of Resource Manager Policy Attachment.
      * 
      */
     private List<GetPolicyAttachmentsAttachment> attachments;
@@ -25,41 +25,41 @@ public final class GetPolicyAttachmentsResult {
      */
     private String id;
     /**
-     * @return A list of Resource Manager Policy Attachment IDs.
+     * @return (List) A list of Resource Manager Policy Attachment IDs.
      * 
      */
     private List<String> ids;
     private @Nullable String language;
     private @Nullable String outputFile;
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     private @Nullable String policyName;
     /**
-     * @return The type of the policy.
+     * @return (String) The type of the policy.
      * 
      */
     private @Nullable String policyType;
     /**
-     * @return The name of the object to which the policy is attached.
+     * @return (String) The name of the object to which the policy is attached.
      * 
      */
     private @Nullable String principalName;
     /**
-     * @return The type of the object to which the policy is attached.
+     * @return (String) The type of the object to which the policy is attached.
      * 
      */
     private @Nullable String principalType;
     /**
-     * @return The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
+     * @return (String) The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     private @Nullable String resourceGroupId;
 
     private GetPolicyAttachmentsResult() {}
     /**
-     * @return A list of Resource Manager Policy Attachment. Each element contains the following attributes:
+     * @return A list of Resource Manager Policy Attachment.
      * 
      */
     public List<GetPolicyAttachmentsAttachment> attachments() {
@@ -73,7 +73,7 @@ public final class GetPolicyAttachmentsResult {
         return this.id;
     }
     /**
-     * @return A list of Resource Manager Policy Attachment IDs.
+     * @return (List) A list of Resource Manager Policy Attachment IDs.
      * 
      */
     public List<String> ids() {
@@ -86,35 +86,35 @@ public final class GetPolicyAttachmentsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return The name of the policy.
+     * @return (String) The name of the policy.
      * 
      */
     public Optional<String> policyName() {
         return Optional.ofNullable(this.policyName);
     }
     /**
-     * @return The type of the policy.
+     * @return (String) The type of the policy.
      * 
      */
     public Optional<String> policyType() {
         return Optional.ofNullable(this.policyType);
     }
     /**
-     * @return The name of the object to which the policy is attached.
+     * @return (String) The name of the object to which the policy is attached.
      * 
      */
     public Optional<String> principalName() {
         return Optional.ofNullable(this.principalName);
     }
     /**
-     * @return The type of the object to which the policy is attached.
+     * @return (String) The type of the object to which the policy is attached.
      * 
      */
     public Optional<String> principalType() {
         return Optional.ofNullable(this.principalType);
     }
     /**
-     * @return The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
+     * @return (String) The ID of the resource group or the ID of the Alibaba Cloud account to which the resource group belongs.
      * 
      */
     public Optional<String> resourceGroupId() {

@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<bool> AllowEmptyReferer { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+        /// Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `True`, `False`.
         /// </summary>
         [Output("allowTruncateQueryString")]
         public Output<bool> AllowTruncateQueryString { get; private set; } = null!;
@@ -107,7 +107,7 @@ namespace Pulumi.AliCloud.Oss
         public Output<ImmutableArray<string>> RefererLists { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+        /// Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `True`, `False`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
         /// </summary>
         [Output("truncatePath")]
         public Output<bool?> TruncatePath { get; private set; } = null!;
@@ -165,7 +165,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<bool> AllowEmptyReferer { get; set; } = null!;
 
         /// <summary>
-        /// Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+        /// Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `True`, `False`.
         /// </summary>
         [Input("allowTruncateQueryString")]
         public Input<bool>? AllowTruncateQueryString { get; set; }
@@ -201,7 +201,7 @@ namespace Pulumi.AliCloud.Oss
         }
 
         /// <summary>
-        /// Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+        /// Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `True`, `False`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
         /// </summary>
         [Input("truncatePath")]
         public Input<bool>? TruncatePath { get; set; }
@@ -221,7 +221,7 @@ namespace Pulumi.AliCloud.Oss
         public Input<bool>? AllowEmptyReferer { get; set; }
 
         /// <summary>
-        /// Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: true, false.
+        /// Specifies whether to truncate the query string in the URL when the Referer is matched. Valid values: `True`, `False`.
         /// </summary>
         [Input("allowTruncateQueryString")]
         public Input<bool>? AllowTruncateQueryString { get; set; }
@@ -257,7 +257,7 @@ namespace Pulumi.AliCloud.Oss
         }
 
         /// <summary>
-        /// Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: true, false. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
+        /// Specifies whether to truncate the path and parts that follow the path in the URL when the Referer is matched. Valid values: `True`, `False`. If TruncatePath is set to true, the value of AllowTruncateQueryString must be also true because the query string follows the path component. When the path is truncated, the query string is also truncated.
         /// </summary>
         [Input("truncatePath")]
         public Input<bool>? TruncatePath { get; set; }

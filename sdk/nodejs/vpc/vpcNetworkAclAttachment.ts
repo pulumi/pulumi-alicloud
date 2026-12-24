@@ -107,7 +107,7 @@ export class VpcNetworkAclAttachment extends pulumi.CustomResource {
      */
     declare public readonly resourceType: pulumi.Output<string>;
     /**
-     * The status of the Network Acl Attachment.
+     * (String) The status of the Network Acl Attachment.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -166,7 +166,7 @@ export interface VpcNetworkAclAttachmentState {
      */
     resourceType?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Network Acl Attachment.
+     * (String) The status of the Network Acl Attachment.
      */
     status?: pulumi.Input<string | undefined>;
 }

@@ -91,7 +91,7 @@ export class ClientKey extends pulumi.CustomResource {
      */
     declare public readonly aapName: pulumi.Output<string>;
     /**
-     * Create timestamp, e.g. "2022-08-10T08:03:30Z".
+     * (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -161,7 +161,7 @@ export interface ClientKeyState {
      */
     aapName?: pulumi.Input<string | undefined>;
     /**
-     * Create timestamp, e.g. "2022-08-10T08:03:30Z".
+     * (String) Create timestamp, e.g. "2022-08-10T08:03:30Z".
      */
     createTime?: pulumi.Input<string | undefined>;
     /**

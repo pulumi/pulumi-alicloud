@@ -39,7 +39,6 @@ import (
 //				ZoneId:                           pulumi.String("cn-heyuan-b"),
 //				DedicatedBlockStorageClusterName: pulumi.String("dedicated_block_storage_cluster_name"),
 //				TotalCapacity:                    pulumi.String("61440"),
-//				RegionId:                         "cn-heyuan",
 //			})
 //			if err != nil {
 //				return err
@@ -62,35 +61,35 @@ import (
 type DedicatedBlockStorageCluster struct {
 	pulumi.CustomResourceState
 
-	// The available capacity of the dedicated block storage cluster. Unit: GiB.
+	// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
 	AvailableCapacity pulumi.StringOutput `pulumi:"availableCapacity"`
-	// The type of cloud disk that can be created by a dedicated block storage cluster.
+	// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
 	Category pulumi.StringOutput `pulumi:"category"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	DedicatedBlockStorageClusterId pulumi.StringOutput `pulumi:"dedicatedBlockStorageClusterId"`
 	// The name of the resource
 	DedicatedBlockStorageClusterName pulumi.StringOutput `pulumi:"dedicatedBlockStorageClusterName"`
-	// Capacity to be delivered in GB.
+	// (String) Capacity to be delivered in GB.
 	DeliveryCapacity pulumi.StringOutput `pulumi:"deliveryCapacity"`
 	// The description of the dedicated block storage cluster.
 	Description pulumi.StringOutput `pulumi:"description"`
-	// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+	// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
 	ExpiredTime pulumi.StringOutput `pulumi:"expiredTime"`
-	// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+	// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
 	PerformanceLevel pulumi.StringOutput `pulumi:"performanceLevel"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId pulumi.StringOutput `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringOutput `pulumi:"status"`
-	// This parameter is not supported.
+	// (String) This parameter is not supported.
 	SupportedCategory pulumi.StringOutput `pulumi:"supportedCategory"`
 	// The total capacity of the dedicated block storage cluster. Unit: GiB.
 	TotalCapacity pulumi.StringOutput `pulumi:"totalCapacity"`
 	// The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
 	Type pulumi.StringOutput `pulumi:"type"`
-	// The used (created disk) capacity of the current cluster, in GB
+	// (String) The used (created disk) capacity of the current cluster, in GB
 	UsedCapacity pulumi.StringOutput `pulumi:"usedCapacity"`
 	// The zone ID  of the resource
 	ZoneId pulumi.StringOutput `pulumi:"zoneId"`
@@ -138,70 +137,70 @@ func GetDedicatedBlockStorageCluster(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering DedicatedBlockStorageCluster resources.
 type dedicatedBlockStorageClusterState struct {
-	// The available capacity of the dedicated block storage cluster. Unit: GiB.
+	// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
 	AvailableCapacity *string `pulumi:"availableCapacity"`
-	// The type of cloud disk that can be created by a dedicated block storage cluster.
+	// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
 	Category *string `pulumi:"category"`
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime *string `pulumi:"createTime"`
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	DedicatedBlockStorageClusterId *string `pulumi:"dedicatedBlockStorageClusterId"`
 	// The name of the resource
 	DedicatedBlockStorageClusterName *string `pulumi:"dedicatedBlockStorageClusterName"`
-	// Capacity to be delivered in GB.
+	// (String) Capacity to be delivered in GB.
 	DeliveryCapacity *string `pulumi:"deliveryCapacity"`
 	// The description of the dedicated block storage cluster.
 	Description *string `pulumi:"description"`
-	// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+	// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
 	ExpiredTime *string `pulumi:"expiredTime"`
-	// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+	// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
 	PerformanceLevel *string `pulumi:"performanceLevel"`
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId *string `pulumi:"resourceGroupId"`
-	// The status of the resource
+	// (String) The status of the resource
 	Status *string `pulumi:"status"`
-	// This parameter is not supported.
+	// (String) This parameter is not supported.
 	SupportedCategory *string `pulumi:"supportedCategory"`
 	// The total capacity of the dedicated block storage cluster. Unit: GiB.
 	TotalCapacity *string `pulumi:"totalCapacity"`
 	// The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
 	Type *string `pulumi:"type"`
-	// The used (created disk) capacity of the current cluster, in GB
+	// (String) The used (created disk) capacity of the current cluster, in GB
 	UsedCapacity *string `pulumi:"usedCapacity"`
 	// The zone ID  of the resource
 	ZoneId *string `pulumi:"zoneId"`
 }
 
 type DedicatedBlockStorageClusterState struct {
-	// The available capacity of the dedicated block storage cluster. Unit: GiB.
+	// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
 	AvailableCapacity pulumi.StringPtrInput
-	// The type of cloud disk that can be created by a dedicated block storage cluster.
+	// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
 	Category pulumi.StringPtrInput
-	// The creation time of the resource
+	// (String) The creation time of the resource
 	CreateTime pulumi.StringPtrInput
-	// The first ID of the resource
+	// (String) The first ID of the resource
 	DedicatedBlockStorageClusterId pulumi.StringPtrInput
 	// The name of the resource
 	DedicatedBlockStorageClusterName pulumi.StringPtrInput
-	// Capacity to be delivered in GB.
+	// (String) Capacity to be delivered in GB.
 	DeliveryCapacity pulumi.StringPtrInput
 	// The description of the dedicated block storage cluster.
 	Description pulumi.StringPtrInput
-	// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+	// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
 	ExpiredTime pulumi.StringPtrInput
-	// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+	// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
 	PerformanceLevel pulumi.StringPtrInput
-	// The ID of the resource group
+	// (String) The ID of the resource group
 	ResourceGroupId pulumi.StringPtrInput
-	// The status of the resource
+	// (String) The status of the resource
 	Status pulumi.StringPtrInput
-	// This parameter is not supported.
+	// (String) This parameter is not supported.
 	SupportedCategory pulumi.StringPtrInput
 	// The total capacity of the dedicated block storage cluster. Unit: GiB.
 	TotalCapacity pulumi.StringPtrInput
 	// The dedicated block storage cluster performance type. Possible values:-Standard: Basic type. This type of dedicated block storage cluster can create an ESSD PL0 cloud disk.-Premium: performance type. This type of dedicated block storage cluster can create an ESSD PL1 cloud disk.
 	Type pulumi.StringPtrInput
-	// The used (created disk) capacity of the current cluster, in GB
+	// (String) The used (created disk) capacity of the current cluster, in GB
 	UsedCapacity pulumi.StringPtrInput
 	// The zone ID  of the resource
 	ZoneId pulumi.StringPtrInput
@@ -331,22 +330,22 @@ func (o DedicatedBlockStorageClusterOutput) ToDedicatedBlockStorageClusterOutput
 	return o
 }
 
-// The available capacity of the dedicated block storage cluster. Unit: GiB.
+// (String) The available capacity of the dedicated block storage cluster. Unit: GiB.
 func (o DedicatedBlockStorageClusterOutput) AvailableCapacity() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.AvailableCapacity }).(pulumi.StringOutput)
 }
 
-// The type of cloud disk that can be created by a dedicated block storage cluster.
+// (String) The type of cloud disk that can be created by a dedicated block storage cluster.
 func (o DedicatedBlockStorageClusterOutput) Category() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.Category }).(pulumi.StringOutput)
 }
 
-// The creation time of the resource
+// (String) The creation time of the resource
 func (o DedicatedBlockStorageClusterOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
 
-// The first ID of the resource
+// (String) The first ID of the resource
 func (o DedicatedBlockStorageClusterOutput) DedicatedBlockStorageClusterId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.DedicatedBlockStorageClusterId }).(pulumi.StringOutput)
 }
@@ -356,7 +355,7 @@ func (o DedicatedBlockStorageClusterOutput) DedicatedBlockStorageClusterName() p
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.DedicatedBlockStorageClusterName }).(pulumi.StringOutput)
 }
 
-// Capacity to be delivered in GB.
+// (String) Capacity to be delivered in GB.
 func (o DedicatedBlockStorageClusterOutput) DeliveryCapacity() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.DeliveryCapacity }).(pulumi.StringOutput)
 }
@@ -366,27 +365,27 @@ func (o DedicatedBlockStorageClusterOutput) Description() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.Description }).(pulumi.StringOutput)
 }
 
-// The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
+// (String) The expiration time of the dedicated block storage cluster, in the Unix timestamp format, in seconds.
 func (o DedicatedBlockStorageClusterOutput) ExpiredTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.ExpiredTime }).(pulumi.StringOutput)
 }
 
-// Cloud disk performance level, possible values:-PL0.-PL1.-PL2.-PL3.> Only valid in SupportedCategory = cloud_essd.
+// (String) Cloud disk performance level, possible values: `PL0`, `PL1`, `PL2` and `PL3`. Only valid in SupportedCategory = `cloudEssd`.
 func (o DedicatedBlockStorageClusterOutput) PerformanceLevel() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.PerformanceLevel }).(pulumi.StringOutput)
 }
 
-// The ID of the resource group
+// (String) The ID of the resource group
 func (o DedicatedBlockStorageClusterOutput) ResourceGroupId() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.ResourceGroupId }).(pulumi.StringOutput)
 }
 
-// The status of the resource
+// (String) The status of the resource
 func (o DedicatedBlockStorageClusterOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }
 
-// This parameter is not supported.
+// (String) This parameter is not supported.
 func (o DedicatedBlockStorageClusterOutput) SupportedCategory() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.SupportedCategory }).(pulumi.StringOutput)
 }
@@ -401,7 +400,7 @@ func (o DedicatedBlockStorageClusterOutput) Type() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.Type }).(pulumi.StringOutput)
 }
 
-// The used (created disk) capacity of the current cluster, in GB
+// (String) The used (created disk) capacity of the current cluster, in GB
 func (o DedicatedBlockStorageClusterOutput) UsedCapacity() pulumi.StringOutput {
 	return o.ApplyT(func(v *DedicatedBlockStorageCluster) pulumi.StringOutput { return v.UsedCapacity }).(pulumi.StringOutput)
 }

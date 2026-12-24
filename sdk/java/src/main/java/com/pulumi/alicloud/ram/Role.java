@@ -25,7 +25,7 @@ import javax.annotation.Nullable;
  * 
  * &gt; **NOTE:** Available since v1.0.0.
  * 
- * &gt; **NOTE:** When you want to destroy this resource forcefully(means remove all the relationships associated with it automatically and then destroy it) without set `force`  with `true` at beginning, you need add `force = true` to configuration file and run `pulumi preview`, then you can delete resource forcefully.
+ * &gt; **NOTE:** To have Terraform detach policies before deleting this role, set `force = true` and run `pulumi up` while the role is still in the configuration. The delete operation uses the value saved in state.
  * 
  * ## Example Usage
  * 
@@ -101,42 +101,56 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ram/role:Role")
 public class Role extends com.pulumi.resources.CustomResource {
     /**
-     * The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+     * 
+     */
+    @Export(name="allowConsoleLogin", refs={Boolean.class}, tree="[0]")
+    private Output<Boolean> allowConsoleLogin;
+
+    /**
+     * @return Specifies whether the RAM role is allowed to log on to the console. When this argument is omitted on creation, the parameter is not sent and the service decides; when it is removed from an existing role, the current value is preserved. Set `false` to disable console logon.
+     * 
+     */
+    public Output<Boolean> allowConsoleLogin() {
+        return this.allowConsoleLogin;
+    }
+    /**
+     * (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      * 
      */
     @Export(name="arn", refs={String.class}, tree="[0]")
     private Output<String> arn;
 
     /**
-     * @return The Alibaba Cloud Resource Name (ARN) of the RAM role.
+     * @return (String) The Alibaba Cloud Resource Name (ARN) of the RAM role.
      * 
      */
     public Output<String> arn() {
         return this.arn;
     }
     /**
-     * The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+     * The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
      * 
      */
     @Export(name="assumeRolePolicyDocument", refs={String.class}, tree="[0]")
     private Output<String> assumeRolePolicyDocument;
 
     /**
-     * @return The trust policy that specifies one or more trusted entities to assume the RAM role. The trusted entities can be Alibaba Cloud accounts, Alibaba Cloud services, or identity providers (IdPs).
+     * @return The trust policy as a JSON string. Use `jsonencode` or a JSON heredoc to specify the accounts, services, or identity providers allowed to assume the role. On creation, this argument is required unless at least one of the deprecated `document`, `ramUsers`, or `services` arguments is provided. Conflicts with the deprecated `document`, `version`, `ramUsers`, and `services` arguments.
      * 
      */
     public Output<String> assumeRolePolicyDocument() {
         return this.assumeRolePolicyDocument;
     }
     /**
-     * (Available since v1.252.0) The time when the RAM role was created.
+     * (String, Available since v1.252.0) The time when the RAM role was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.252.0) The time when the RAM role was created.
+     * @return (String, Available since v1.252.0) The time when the RAM role was created.
      * 
      */
     public Output<String> createTime() {
@@ -157,7 +171,7 @@ public class Role extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.description);
     }
     /**
-     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+     * Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
      * 
      * @deprecated Field &#39;document&#39; has been deprecated from provider version 1.252.0. New field &#39;assume_role_policy_document&#39; instead.
      * 
@@ -167,21 +181,21 @@ public class Role extends com.pulumi.resources.CustomResource {
     private Output<String> document;
 
     /**
-     * @return Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead.
+     * @return Field `document` has been deprecated from provider version 1.252.0. New field `assumeRolePolicyDocument` instead. This parameter conflicts with `assumeRolePolicyDocument`, `version`, `ramUsers`, `services`.
      * 
      */
     public Output<String> document() {
         return this.document;
     }
     /**
-     * Specifies whether to force delete the Role. Default value: `false`. Valid values:
+     * Set to `true` to detach policies from the role before deletion. Defaults to `false`.
      * 
      */
     @Export(name="force", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> force;
 
     /**
-     * @return Specifies whether to force delete the Role. Default value: `false`. Valid values:
+     * @return Set to `true` to detach policies from the role before deletion. Defaults to `false`.
      * 
      */
     public Output<Optional<Boolean>> force() {
@@ -219,7 +233,7 @@ public class Role extends com.pulumi.resources.CustomResource {
         return this.name;
     }
     /**
-     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;ram_users&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -229,42 +243,42 @@ public class Role extends com.pulumi.resources.CustomResource {
     private Output<List<String>> ramUsers;
 
     /**
-     * @return Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `ramUsers` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      */
     public Output<List<String>> ramUsers() {
         return this.ramUsers;
     }
     /**
-     * The ID of the RAM role.
+     * (String) The ID of the RAM role.
      * 
      */
     @Export(name="roleId", refs={String.class}, tree="[0]")
     private Output<String> roleId;
 
     /**
-     * @return The ID of the RAM role.
+     * @return (String) The ID of the RAM role.
      * 
      */
     public Output<String> roleId() {
         return this.roleId;
     }
     /**
-     * The name of the RAM role.
+     * The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
      * 
      */
     @Export(name="roleName", refs={String.class}, tree="[0]")
     private Output<String> roleName;
 
     /**
-     * @return The name of the RAM role.
+     * @return The role name, 1 to 64 characters long. Use letters, digits, periods (.), or hyphens (-). Conflicts with the deprecated `name` argument. Changing the name replaces the role.
      * 
      */
     public Output<String> roleName() {
         return this.roleName;
     }
     /**
-     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;services&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -274,7 +288,7 @@ public class Role extends com.pulumi.resources.CustomResource {
     private Output<List<String>> services;
 
     /**
-     * @return Field `services` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `services` has been deprecated from provider version 1.49.0. New field `document` instead. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      */
     public Output<List<String>> services() {
@@ -295,7 +309,7 @@ public class Role extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      * @deprecated Field &#39;version&#39; has been deprecated from provider version 1.49.0. New field &#39;document&#39; instead.
      * 
@@ -305,7 +319,7 @@ public class Role extends com.pulumi.resources.CustomResource {
     private Output</* @Nullable */ String> version;
 
     /**
-     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead.
+     * @return Field `version` has been deprecated from provider version 1.49.0. New field `document` instead. Default Value: `1`. Valid values: `1`. This parameter conflicts with `assumeRolePolicyDocument`, `document`.
      * 
      */
     public Output<Optional<String>> version() {

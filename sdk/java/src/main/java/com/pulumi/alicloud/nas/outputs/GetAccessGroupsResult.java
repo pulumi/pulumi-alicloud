@@ -16,23 +16,23 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetAccessGroupsResult {
     /**
-     * @return (Available in 1.95.0+) The name of the AccessGroup.
+     * @return (String, Available in 1.95.0+) The name of the AccessGroup.
      * 
      */
     private @Nullable String accessGroupName;
     /**
-     * @return (Available in 1.95.0+) The type of the AccessGroup.
+     * @return (String, Available in 1.95.0+) The type of the AccessGroup.
      * 
      */
     private @Nullable String accessGroupType;
     /**
-     * @return Description of the AccessGroup.
+     * @return (String) Description of the AccessGroup.
      * 
      */
     private @Nullable String description;
     private @Nullable String fileSystemType;
     /**
-     * @return A list of AccessGroups. Each element contains the following attributes:
+     * @return A list of AccessGroups.
      * 
      */
     private List<GetAccessGroupsGroup> groups;
@@ -42,19 +42,19 @@ public final class GetAccessGroupsResult {
      */
     private String id;
     /**
-     * @return A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`.
+     * @return (List) A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`.
      * 
      */
     private List<String> ids;
     private @Nullable String nameRegex;
     /**
-     * @return A list of AccessGroup names.
+     * @return (List) A list of AccessGroup names.
      * 
      */
     private List<String> names;
     private @Nullable String outputFile;
     /**
-     * @return (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `accessGroupType` after version 1.95.0.
+     * @return (String) AccessGroupType of the AccessGroup. It is the same as `accessGroupType` since version 1.95.0.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.95.0. New field &#39;access_group_type&#39; replaces it.
      * 
@@ -65,21 +65,21 @@ public final class GetAccessGroupsResult {
 
     private GetAccessGroupsResult() {}
     /**
-     * @return (Available in 1.95.0+) The name of the AccessGroup.
+     * @return (String, Available in 1.95.0+) The name of the AccessGroup.
      * 
      */
     public Optional<String> accessGroupName() {
         return Optional.ofNullable(this.accessGroupName);
     }
     /**
-     * @return (Available in 1.95.0+) The type of the AccessGroup.
+     * @return (String, Available in 1.95.0+) The type of the AccessGroup.
      * 
      */
     public Optional<String> accessGroupType() {
         return Optional.ofNullable(this.accessGroupType);
     }
     /**
-     * @return Description of the AccessGroup.
+     * @return (String) Description of the AccessGroup.
      * 
      */
     public Optional<String> description() {
@@ -89,7 +89,7 @@ public final class GetAccessGroupsResult {
         return Optional.ofNullable(this.fileSystemType);
     }
     /**
-     * @return A list of AccessGroups. Each element contains the following attributes:
+     * @return A list of AccessGroups.
      * 
      */
     public List<GetAccessGroupsGroup> groups() {
@@ -103,7 +103,7 @@ public final class GetAccessGroupsResult {
         return this.id;
     }
     /**
-     * @return A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`.
+     * @return (List) A list of AccessGroup IDs, the value is set to `names`. After version 1.95.0 the item value as `&lt;access_group_id&gt;:&lt;file_system_type&gt;`.
      * 
      */
     public List<String> ids() {
@@ -113,7 +113,7 @@ public final class GetAccessGroupsResult {
         return Optional.ofNullable(this.nameRegex);
     }
     /**
-     * @return A list of AccessGroup names.
+     * @return (List) A list of AccessGroup names.
      * 
      */
     public List<String> names() {
@@ -123,7 +123,7 @@ public final class GetAccessGroupsResult {
         return Optional.ofNullable(this.outputFile);
     }
     /**
-     * @return (Deprecated in v1.95.0+) AccessGroupType of the AccessGroup. The Field replace by `accessGroupType` after version 1.95.0.
+     * @return (String) AccessGroupType of the AccessGroup. It is the same as `accessGroupType` since version 1.95.0.
      * 
      * @deprecated Field &#39;type&#39; has been deprecated from provider version 1.95.0. New field &#39;access_group_type&#39; replaces it.
      * 

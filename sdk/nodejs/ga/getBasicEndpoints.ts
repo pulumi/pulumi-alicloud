@@ -78,7 +78,7 @@ export interface GetBasicEndpointsArgs {
      */
     outputFile?: string;
     /**
-     * The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+     * The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
      */
     status?: string;
 }
@@ -88,19 +88,19 @@ export interface GetBasicEndpointsArgs {
  */
 export interface GetBasicEndpointsResult {
     /**
-     * The ID of the Basic Endpoint Group.
+     * (String) The ID of the Basic Endpoint Group.
      */
     readonly endpointGroupId: string;
     /**
-     * The ID of the Basic Endpoint.
+     * (String) The ID of the Basic Endpoint.
      */
     readonly endpointId?: string;
     /**
-     * The type of the Basic Endpoint.
+     * (String) The type of the Basic Endpoint.
      */
     readonly endpointType?: string;
     /**
-     * A list of Global Accelerator Basic Endpoints. Each element contains the following attributes:
+     * A list of Global Accelerator Basic Endpoints.
      */
     readonly endpoints: outputs.ga.GetBasicEndpointsEndpoint[];
     /**
@@ -111,12 +111,12 @@ export interface GetBasicEndpointsResult {
     readonly name?: string;
     readonly nameRegex?: string;
     /**
-     * A list of Global Accelerator Basic Endpoint names.
+     * (List) A list of Global Accelerator Basic Endpoint names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * The status of the Basic Endpoint.
+     * (String) The status of the Basic Endpoint.
      */
     readonly status?: string;
 }
@@ -192,7 +192,7 @@ export interface GetBasicEndpointsOutputArgs {
      */
     outputFile?: pulumi.Input<string | undefined>;
     /**
-     * The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
+     * The status of the Global Accelerator Basic Endpoint. Valid Value: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`. Valid values: `init`, `active`, `updating`, `binding`, `unbinding`, `deleting`, `bound`.
      */
     status?: pulumi.Input<string | undefined>;
 }

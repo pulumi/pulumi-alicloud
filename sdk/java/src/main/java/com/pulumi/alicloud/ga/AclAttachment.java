@@ -181,14 +181,14 @@ public class AclAttachment extends com.pulumi.resources.CustomResource {
         return this.listenerId;
     }
     /**
-     * The status of the Acl Attachment.
+     * (String) The status of the Acl Attachment.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the Acl Attachment.
+     * @return (String) The status of the Acl Attachment.
      * 
      */
     public Output<String> status() {

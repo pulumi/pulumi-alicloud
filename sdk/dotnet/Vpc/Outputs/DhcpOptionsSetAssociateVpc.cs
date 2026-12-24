@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class DhcpOptionsSetAssociateVpc
     {
         /// <summary>
-        /// The status of the VPC associated with the DHCP option set.
+        /// (String) The status of the VPC associated with the DHCP option set.
         /// </summary>
         public readonly string? AssociateStatus;
         /// <summary>

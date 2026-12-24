@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// Provides a list of alarm contact owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available in v1.99.0+.
+        /// &gt; **NOTE:** Available since v1.99.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -49,7 +49,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// Provides a list of alarm contact owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available in v1.99.0+.
+        /// &gt; **NOTE:** Available since v1.99.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Cms
         /// <summary>
         /// Provides a list of alarm contact owned by an Alibaba Cloud account.
         /// 
-        /// &gt; **NOTE:** Available in v1.99.0+.
+        /// &gt; **NOTE:** Available since v1.99.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -217,7 +217,7 @@ namespace Pulumi.AliCloud.Cms
         public readonly string? ChanelType;
         public readonly string? ChanelValue;
         /// <summary>
-        /// A list of alarm contacts. Each element contains the following attributes:
+        /// A list of alarm contacts.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAlarmContactsContactResult> Contacts;
         /// <summary>
@@ -225,12 +225,12 @@ namespace Pulumi.AliCloud.Cms
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of alarm contact IDs.
+        /// (List) A list of alarm contact IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of alarm contact names.
+        /// (List) A list of alarm contact names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

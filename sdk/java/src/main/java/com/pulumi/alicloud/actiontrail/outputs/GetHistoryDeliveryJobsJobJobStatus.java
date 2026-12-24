@@ -12,7 +12,7 @@ import java.util.Objects;
 @CustomType
 public final class GetHistoryDeliveryJobsJobJobStatus {
     /**
-     * @return The region of the delivery job.
+     * @return (String) The region of the delivery job.
      * 
      */
     private String region;
@@ -24,7 +24,7 @@ public final class GetHistoryDeliveryJobsJobJobStatus {
 
     private GetHistoryDeliveryJobsJobJobStatus() {}
     /**
-     * @return The region of the delivery job.
+     * @return (String) The region of the delivery job.
      * 
      */
     public String region() {

@@ -78,7 +78,7 @@ export class DefaultPatchBaseline extends pulumi.CustomResource {
     }
 
     /**
-     * The ID of the patch baseline.
+     * (String) The ID of the patch baseline.
      */
     declare public /*out*/ readonly patchBaselineId: pulumi.Output<string>;
     /**
@@ -119,7 +119,7 @@ export class DefaultPatchBaseline extends pulumi.CustomResource {
  */
 export interface DefaultPatchBaselineState {
     /**
-     * The ID of the patch baseline.
+     * (String) The ID of the patch baseline.
      */
     patchBaselineId?: pulumi.Input<string | undefined>;
     /**

@@ -119,12 +119,12 @@ export class Instance extends pulumi.CustomResource {
     }
 
     /**
-     * The number of instances created, with a minimum of 1 and a maximum of 100
+     * The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
      */
     declare public readonly amount: pulumi.Output<number | undefined>;
     /**
      * The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-     * - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+     * - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
      * - The minimum release time is one hour after the current time.
      */
     declare public readonly autoReleaseTime: pulumi.Output<string | undefined>;
@@ -171,7 +171,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly hostName: pulumi.Output<string>;
     /**
-     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
      */
     declare public readonly imageId: pulumi.Output<string | undefined>;
     /**
@@ -205,10 +205,7 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly internetMaxBandwidthOut: pulumi.Output<number>;
     /**
-     * The IP type. Value:
-     * - ipv4 (default):IPv4
-     * - ipv6:IPv6
-     * - ipv4Andipv6:IPv4 and IPv6
+     * The IP type. Supported values:
      */
     declare public readonly ipType: pulumi.Output<string | undefined>;
     /**
@@ -234,9 +231,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly passwordInherit: pulumi.Output<boolean | undefined>;
     /**
-     * Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-     * - Subscription: prepaid, annual and monthly
-     * - PayAsYouGo: Pay by volume
+     * Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+     * - `Subscription`: prepaid, annual and monthly
+     * - `PayAsYouGo`: Pay by volume
      */
     declare public readonly paymentType: pulumi.Output<string>;
     /**
@@ -274,9 +271,9 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly schedulingPriceStrategy: pulumi.Output<string | undefined>;
     /**
-     * Scheduling policy. Optional values:
-     * - Concentrate for node-level scheduling
-     * - For regional scheduling, Concentrate, Disperse
+     * Scheduling policy. Supported values:
+     * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+     * - `Disperse`: Disperse scheduling; supported for regional scheduling.
      */
     declare public readonly schedulingStrategy: pulumi.Output<string | undefined>;
     /**
@@ -284,17 +281,20 @@ export class Instance extends pulumi.CustomResource {
      */
     declare public readonly securityId: pulumi.Output<string>;
     /**
-     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
      * - NoSpot: normal pay-as-you-go instance (default)
      * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
      */
     declare public readonly spotStrategy: pulumi.Output<string | undefined>;
     /**
-     * Status of the instance
+     * The status of the instance. Supported values:
+     * - `Running`: Running.
+     * - `Stopped`: Stopped.
+     * - `Expired`: Expired.
      */
     declare public readonly status: pulumi.Output<string>;
     /**
-     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
      */
     declare public readonly systemDisk: pulumi.Output<outputs.ens.InstanceSystemDisk | undefined>;
     /**
@@ -429,12 +429,12 @@ export class Instance extends pulumi.CustomResource {
  */
 export interface InstanceState {
     /**
-     * The number of instances created, with a minimum of 1 and a maximum of 100
+     * The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
      */
     amount?: pulumi.Input<number | undefined>;
     /**
      * The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-     * - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+     * - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
      * - The minimum release time is one hour after the current time.
      */
     autoReleaseTime?: pulumi.Input<string | undefined>;
@@ -481,7 +481,7 @@ export interface InstanceState {
      */
     hostName?: pulumi.Input<string | undefined>;
     /**
-     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
      */
     imageId?: pulumi.Input<string | undefined>;
     /**
@@ -515,10 +515,7 @@ export interface InstanceState {
      */
     internetMaxBandwidthOut?: pulumi.Input<number | undefined>;
     /**
-     * The IP type. Value:
-     * - ipv4 (default):IPv4
-     * - ipv6:IPv6
-     * - ipv4Andipv6:IPv4 and IPv6
+     * The IP type. Supported values:
      */
     ipType?: pulumi.Input<string | undefined>;
     /**
@@ -544,9 +541,9 @@ export interface InstanceState {
      */
     passwordInherit?: pulumi.Input<boolean | undefined>;
     /**
-     * Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-     * - Subscription: prepaid, annual and monthly
-     * - PayAsYouGo: Pay by volume
+     * Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+     * - `Subscription`: prepaid, annual and monthly
+     * - `PayAsYouGo`: Pay by volume
      */
     paymentType?: pulumi.Input<string | undefined>;
     /**
@@ -584,9 +581,9 @@ export interface InstanceState {
      */
     schedulingPriceStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Scheduling policy. Optional values:
-     * - Concentrate for node-level scheduling
-     * - For regional scheduling, Concentrate, Disperse
+     * Scheduling policy. Supported values:
+     * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+     * - `Disperse`: Disperse scheduling; supported for regional scheduling.
      */
     schedulingStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -594,17 +591,20 @@ export interface InstanceState {
      */
     securityId?: pulumi.Input<string | undefined>;
     /**
-     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
      * - NoSpot: normal pay-as-you-go instance (default)
      * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Status of the instance
+     * The status of the instance. Supported values:
+     * - `Running`: Running.
+     * - `Stopped`: Stopped.
+     * - `Expired`: Expired.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
      */
     systemDisk?: pulumi.Input<inputs.ens.InstanceSystemDisk | undefined>;
     /**
@@ -630,12 +630,12 @@ export interface InstanceState {
  */
 export interface InstanceArgs {
     /**
-     * The number of instances created, with a minimum of 1 and a maximum of 100
+     * The number of instances created, with a minimum of 1 and a maximum of 100. Default Value: `1`.
      */
     amount?: pulumi.Input<number | undefined>;
     /**
      * The automatic release time of the pay-as-you-go instance. According to the [ISO 8601] standard, UTC +0 time is used. The format is: 'yyyy-MM-ddTHH:mm:ssZ '.
-     * - If the second ('ss') value is not '00', it is automatically taken as the start of the current minute ('mm').
+     * - If the second (`ss`) value is not '00', it is automatically taken as the start of the current minute (`mm`).
      * - The minimum release time is one hour after the current time.
      */
     autoReleaseTime?: pulumi.Input<string | undefined>;
@@ -682,7 +682,7 @@ export interface InstanceArgs {
      */
     hostName?: pulumi.Input<string | undefined>;
     /**
-     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h * * * *
+     * The image ID of the instance. The arm version card cannot be filled in. Other specifications are required. Example value: m-5si16wo6simkt267p8b7h
      */
     imageId?: pulumi.Input<string | undefined>;
     /**
@@ -716,10 +716,7 @@ export interface InstanceArgs {
      */
     internetMaxBandwidthOut?: pulumi.Input<number | undefined>;
     /**
-     * The IP type. Value:
-     * - ipv4 (default):IPv4
-     * - ipv6:IPv6
-     * - ipv4Andipv6:IPv4 and IPv6
+     * The IP type. Supported values:
      */
     ipType?: pulumi.Input<string | undefined>;
     /**
@@ -745,9 +742,9 @@ export interface InstanceArgs {
      */
     passwordInherit?: pulumi.Input<boolean | undefined>;
     /**
-     * Instance payment method. Since v1.230.0, you can modify payment_type. Optional values:
-     * - Subscription: prepaid, annual and monthly
-     * - PayAsYouGo: Pay by volume
+     * Instance payment method. Since v1.230.0, you can modify `paymentType`. Optional values:
+     * - `Subscription`: prepaid, annual and monthly
+     * - `PayAsYouGo`: Pay by volume
      */
     paymentType: pulumi.Input<string>;
     /**
@@ -785,9 +782,9 @@ export interface InstanceArgs {
      */
     schedulingPriceStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Scheduling policy. Optional values:
-     * - Concentrate for node-level scheduling
-     * - For regional scheduling, Concentrate, Disperse
+     * Scheduling policy. Supported values:
+     * - `Concentrate`: Concentrate scheduling; required for node-level scheduling.
+     * - `Disperse`: Disperse scheduling; supported for regional scheduling.
      */
     schedulingStrategy?: pulumi.Input<string | undefined>;
     /**
@@ -795,17 +792,20 @@ export interface InstanceArgs {
      */
     securityId?: pulumi.Input<string | undefined>;
     /**
-     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the 'InstanceChargeType' parameter is set to 'PostPaid. Value range:
+     * The bidding strategy for pay-as-you-go instances. It takes effect when the value of the `InstanceChargeType` parameter is set to `PostPaid`. Valid values:
      * - NoSpot: normal pay-as-you-go instance (default)
      * - SpotAsPriceGo: The system automatically bids, following the actual price in the current market.
      */
     spotStrategy?: pulumi.Input<string | undefined>;
     /**
-     * Status of the instance
+     * The status of the instance. Supported values:
+     * - `Running`: Running.
+     * - `Stopped`: Stopped.
+     * - `Expired`: Expired.
      */
     status?: pulumi.Input<string | undefined>;
     /**
-     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is x86_pm,x86_bmi,x86_bm,pc_bmi, or arm_bmi. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
+     * System Disk Specification. SystemDisk is a non-required parameter when InstanceType is `x86Pm`,`x86Bmi`,`x86Bm`,`pcBmi`, or `armBmi`. SystemDisk is a required parameter when instanceType is other specification families. See `systemDisk` below.
      */
     systemDisk?: pulumi.Input<inputs.ens.InstanceSystemDisk | undefined>;
     /**

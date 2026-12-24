@@ -28,7 +28,7 @@ class PolicyArgs:
 
         :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The content must be 1 to 2,048 characters in length.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy. name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
-        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to v1.
+        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to `v1`.
         :param pulumi.Input[_builtins.str] description: The description of the policy. The description must be 1 to 1,024 characters in length.
         """
         pulumi.set(__self__, "policy_document", policy_document)
@@ -70,7 +70,7 @@ class PolicyArgs:
     @_utilities.deprecated("""Field 'default_version' has been deprecated from provider version 1.90.0""")
     def default_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the policy. Default to v1.
+        The version of the policy. Default to `v1`.
         """
         return pulumi.get(self, "default_version")
 
@@ -102,11 +102,11 @@ class _PolicyState:
         """
         Input properties used for looking up and filtering Policy resources.
 
-        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to v1.
+        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to `v1`.
         :param pulumi.Input[_builtins.str] description: The description of the policy. The description must be 1 to 1,024 characters in length.
         :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The content must be 1 to 2,048 characters in length.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy. name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
-        :param pulumi.Input[_builtins.str] policy_type: The type of the policy. Valid values: `Custom`, `System`.
+        :param pulumi.Input[_builtins.str] policy_type: (String) The type of the policy. Valid values: `Custom`, `System`.
         """
         if default_version is not None:
             warnings.warn("""Field 'default_version' has been deprecated from provider version 1.90.0""", DeprecationWarning)
@@ -127,7 +127,7 @@ class _PolicyState:
     @_utilities.deprecated("""Field 'default_version' has been deprecated from provider version 1.90.0""")
     def default_version(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The version of the policy. Default to v1.
+        The version of the policy. Default to `v1`.
         """
         return pulumi.get(self, "default_version")
 
@@ -175,7 +175,7 @@ class _PolicyState:
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the policy. Valid values: `Custom`, `System`.
+        (String) The type of the policy. Valid values: `Custom`, `System`.
         """
         return pulumi.get(self, "policy_type")
 
@@ -196,7 +196,7 @@ class Policy(pulumi.CustomResource):
                  policy_name: pulumi.Input[Optional[_builtins.str]] = None,
                  __props__=None):
         """
-        Provides a Resource Manager Policy resource.\\
+        Provides a Resource Manager Policy resource.
         For information about Resource Manager Policy and how to use it, see [What is Resource Manager Policy](https://www.alibabacloud.com/help/en/doc-detail/93732.htm).
 
         > **NOTE:** Available since v1.83.0.
@@ -215,14 +215,14 @@ class Policy(pulumi.CustomResource):
             name = "tfexample"
         example = alicloud.resourcemanager.Policy("example",
             policy_name=name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         ```
 
@@ -239,7 +239,7 @@ class Policy(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to v1.
+        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to `v1`.
         :param pulumi.Input[_builtins.str] description: The description of the policy. The description must be 1 to 1,024 characters in length.
         :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The content must be 1 to 2,048 characters in length.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy. name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
@@ -251,7 +251,7 @@ class Policy(pulumi.CustomResource):
                  args: PolicyArgs,
                  opts: Optional[pulumi.ResourceOptions] = None):
         """
-        Provides a Resource Manager Policy resource.\\
+        Provides a Resource Manager Policy resource.
         For information about Resource Manager Policy and how to use it, see [What is Resource Manager Policy](https://www.alibabacloud.com/help/en/doc-detail/93732.htm).
 
         > **NOTE:** Available since v1.83.0.
@@ -270,14 +270,14 @@ class Policy(pulumi.CustomResource):
             name = "tfexample"
         example = alicloud.resourcemanager.Policy("example",
             policy_name=name,
-            policy_document=\"\"\"\\t\\t{
-        \\t\\t\\t\\"Statement\\": [{
-        \\t\\t\\t\\t\\"Action\\": [\\"oss:*\\"],
-        \\t\\t\\t\\t\\"Effect\\": \\"Allow\\",
-        \\t\\t\\t\\t\\"Resource\\": [\\"acs:oss:*:*:*\\"]
-        \\t\\t\\t}],
-        \\t\\t\\t\\"Version\\": \\"1\\"
-        \\t\\t}
+            policy_document=\"\"\"  {
+           \\"Statement\\": [{
+            \\"Action\\": [\\"oss:*\\"],
+            \\"Effect\\": \\"Allow\\",
+            \\"Resource\\": [\\"acs:oss:*:*:*\\"]
+           }],
+           \\"Version\\": \\"1\\"
+          }
         \"\"\")
         ```
 
@@ -351,11 +351,11 @@ class Policy(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to v1.
+        :param pulumi.Input[_builtins.str] default_version: The version of the policy. Default to `v1`.
         :param pulumi.Input[_builtins.str] description: The description of the policy. The description must be 1 to 1,024 characters in length.
         :param pulumi.Input[_builtins.str] policy_document: The content of the policy. The content must be 1 to 2,048 characters in length.
         :param pulumi.Input[_builtins.str] policy_name: The name of the policy. name must be 1 to 128 characters in length and can contain letters, digits, and hyphens (-).
-        :param pulumi.Input[_builtins.str] policy_type: The type of the policy. Valid values: `Custom`, `System`.
+        :param pulumi.Input[_builtins.str] policy_type: (String) The type of the policy. Valid values: `Custom`, `System`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -389,7 +389,7 @@ class Policy(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'default_version' has been deprecated from provider version 1.90.0""")
     def default_version(self) -> pulumi.Output[_builtins.str]:
         """
-        The version of the policy. Default to v1.
+        The version of the policy. Default to `v1`.
         """
         return pulumi.get(self, "default_version")
 
@@ -421,7 +421,7 @@ class Policy(pulumi.CustomResource):
     @pulumi.getter(name="policyType")
     def policy_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the policy. Valid values: `Custom`, `System`.
+        (String) The type of the policy. Valid values: `Custom`, `System`.
         """
         return pulumi.get(self, "policy_type")
 

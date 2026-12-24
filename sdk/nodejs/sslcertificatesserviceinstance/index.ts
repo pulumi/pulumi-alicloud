@@ -10,11 +10,6 @@ export type Certificate = import("./certificate").Certificate;
 export const Certificate: typeof import("./certificate").Certificate = null as any;
 utilities.lazyLoad(exports, ["Certificate"], () => require("./certificate"));
 
-export { CertificatesArgs, CertificatesResult, CertificatesOutputArgs } from "./certificates";
-export const certificates: typeof import("./certificates").certificates = null as any;
-export const certificatesOutput: typeof import("./certificates").certificatesOutput = null as any;
-utilities.lazyLoad(exports, ["certificates","certificatesOutput"], () => require("./certificates"));
-
 export { GetCertificatesArgs, GetCertificatesResult, GetCertificatesOutputArgs } from "./getCertificates";
 export const getCertificates: typeof import("./getCertificates").getCertificates = null as any;
 export const getCertificatesOutput: typeof import("./getCertificates").getCertificatesOutput = null as any;

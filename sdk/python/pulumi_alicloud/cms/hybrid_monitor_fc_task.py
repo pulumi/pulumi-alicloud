@@ -81,7 +81,7 @@ class _HybridMonitorFcTaskState:
         """
         Input properties used for looking up and filtering HybridMonitorFcTask resources.
 
-        :param pulumi.Input[_builtins.str] hybrid_monitor_fc_task_id: The ID of the monitoring task.
+        :param pulumi.Input[_builtins.str] hybrid_monitor_fc_task_id: (String) The ID of the monitoring task.
         :param pulumi.Input[_builtins.str] namespace: The index warehouse where the host belongs.
         :param pulumi.Input[_builtins.str] target_user_id: The ID of the member account. If you call API operations by using a management account, you can connect the Alibaba Cloud services that are activated for a member account in Resource Directory to Hybrid Cloud Monitoring. You can use Resource Directory to monitor Alibaba Cloud services across enterprise accounts.
         :param pulumi.Input[_builtins.str] yarm_config: The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
@@ -99,7 +99,7 @@ class _HybridMonitorFcTaskState:
     @pulumi.getter(name="hybridMonitorFcTaskId")
     def hybrid_monitor_fc_task_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the monitoring task.
+        (String) The ID of the monitoring task.
         """
         return pulumi.get(self, "hybrid_monitor_fc_task_id")
 
@@ -340,7 +340,7 @@ class HybridMonitorFcTask(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] hybrid_monitor_fc_task_id: The ID of the monitoring task.
+        :param pulumi.Input[_builtins.str] hybrid_monitor_fc_task_id: (String) The ID of the monitoring task.
         :param pulumi.Input[_builtins.str] namespace: The index warehouse where the host belongs.
         :param pulumi.Input[_builtins.str] target_user_id: The ID of the member account. If you call API operations by using a management account, you can connect the Alibaba Cloud services that are activated for a member account in Resource Directory to Hybrid Cloud Monitoring. You can use Resource Directory to monitor Alibaba Cloud services across enterprise accounts.
         :param pulumi.Input[_builtins.str] yarm_config: The configuration file of the Alibaba Cloud service that you want to monitor by using Hybrid Cloud Monitoring.
@@ -373,7 +373,7 @@ class HybridMonitorFcTask(pulumi.CustomResource):
     @pulumi.getter(name="hybridMonitorFcTaskId")
     def hybrid_monitor_fc_task_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the monitoring task.
+        (String) The ID of the monitoring task.
         """
         return pulumi.get(self, "hybrid_monitor_fc_task_id")
 

@@ -21,8 +21,12 @@ func (m *module) Version() semver.Version {
 
 func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi.Resource, err error) {
 	switch typ {
+	case "alicloud:ims/externalApplication:ExternalApplication":
+		r = &ExternalApplication{}
 	case "alicloud:ims/oidcProvider:OidcProvider":
 		r = &OidcProvider{}
+	case "alicloud:ims/user:User":
+		r = &User{}
 	default:
 		return nil, fmt.Errorf("unknown resource type: %s", typ)
 	}
@@ -38,7 +42,17 @@ func init() {
 	}
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"ims/externalApplication",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"ims/oidcProvider",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"ims/user",
 		&module{version},
 	)
 }

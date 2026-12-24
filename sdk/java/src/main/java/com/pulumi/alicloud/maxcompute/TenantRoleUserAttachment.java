@@ -108,14 +108,14 @@ public class TenantRoleUserAttachment extends com.pulumi.resources.CustomResourc
         return this.accountId;
     }
     /**
-     * Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+     * Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
      * 
      */
     @Export(name="tenantRole", refs={String.class}, tree="[0]")
     private Output<String> tenantRole;
 
     /**
-     * @return Tenant role. By default, admin and superAdministrator are available. You can add more roles in the console.
+     * @return Tenant role. By default, admin and `superAdministrator` are available. You can add more roles in the console.
      * 
      */
     public Output<String> tenantRole() {

@@ -82,13 +82,15 @@ export class Acl extends pulumi.CustomResource {
     }
 
     /**
-     * The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
+     * The entries of the Acl. See `aclEntries` below.
+     *
+     * > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
      *
      * @deprecated Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.
      */
     declare public readonly aclEntries: pulumi.Output<outputs.ga.AclAclEntry[]>;
     /**
-     * The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+     * The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
      */
     declare public readonly aclName: pulumi.Output<string | undefined>;
     /**
@@ -100,11 +102,13 @@ export class Acl extends pulumi.CustomResource {
      */
     declare public readonly dryRun: pulumi.Output<boolean | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -155,13 +159,15 @@ export class Acl extends pulumi.CustomResource {
  */
 export interface AclState {
     /**
-     * The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
+     * The entries of the Acl. See `aclEntries` below.
+     *
+     * > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
      *
      * @deprecated Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.
      */
     aclEntries?: pulumi.Input<pulumi.Input<inputs.ga.AclAclEntry>[] | undefined>;
     /**
-     * The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+     * The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
      */
     aclName?: pulumi.Input<string | undefined>;
     /**
@@ -173,11 +179,13 @@ export interface AclState {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the resource.
+     * (String) The status of the resource.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -191,13 +199,15 @@ export interface AclState {
  */
 export interface AclArgs {
     /**
-     * The entries of the Acl. See `aclEntries` below. **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
+     * The entries of the Acl. See `aclEntries` below.
+     *
+     * > **NOTE:** "Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`."
      *
      * @deprecated Field `aclEntries` has been deprecated from provider version 1.190.0 and it will be removed in the future version. Please use the new resource `alicloud.ga.AclEntryAttachment`.
      */
     aclEntries?: pulumi.Input<pulumi.Input<inputs.ga.AclAclEntry>[] | undefined>;
     /**
-     * The name of the ACL. The name must be `2` to `128` characters in length, and can contain letters, digits, periods (.), hyphens (-) and underscores (_). It must start with a letter.
+     * The name of the ACL. The name must be `1` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
      */
     aclName?: pulumi.Input<string | undefined>;
     /**
@@ -209,7 +219,9 @@ export interface AclArgs {
      */
     dryRun?: pulumi.Input<boolean | undefined>;
     /**
-     * The ID of the resource group. **Note:** Once you set a value of this property, you cannot set it to an empty string anymore.
+     * The ID of the resource group.
+     *
+     * > **NOTE:** Once you set a value of this property, you cannot set it to an empty string anymore.
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**

@@ -14,47 +14,47 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
     public sealed class GetProjectsProjectResult
     {
         /// <summary>
-        /// Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
+        /// (String) Project description information. The length is 1 to 256 English or Chinese characters. The default value is blank.
         /// </summary>
         public readonly string Comment;
         /// <summary>
-        /// View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
+        /// (String) View the current storage size of the Project. The storage size is the same as the measurement size, that is, the compressed logical storage size collected by the Project.
         /// </summary>
         public readonly string CostStorage;
         /// <summary>
-        /// Represents the creation time of the project
+        /// (String) Represents the creation time of the project
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
+        /// (String) Used to implement computing resource allocation.If the calculation Quota is not specified, the default Quota resource will be consumed by jobs initiated by the project. For more information about computing resource usage, see [Computing Resource Usage](https://www.alibabacloud.com/help/en/maxcompute/user-guide/use-of-computing-resources).
         /// </summary>
         public readonly string DefaultQuota;
         /// <summary>
         /// IP whitelist
         /// </summary>
-        public readonly Outputs.GetProjectsProjectIpWhiteListResult IpWhiteList;
+        public readonly ImmutableArray<Outputs.GetProjectsProjectIpWhiteListResult> IpWhiteLists;
         /// <summary>
-        /// Project owner
+        /// (String) Project owner
         /// </summary>
         public readonly string Owner;
         /// <summary>
-        /// The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
+        /// (String) The name begins with a letter, containing letters, digits, and underscores (_). It can be 3 to 28 characters in length and is globally unique.
         /// </summary>
         public readonly string ProjectName;
         /// <summary>
         /// Project base attributes
         /// </summary>
-        public readonly Outputs.GetProjectsProjectPropertiesResult Properties;
+        public readonly ImmutableArray<Outputs.GetProjectsProjectPropertyResult> Properties;
         /// <summary>
         /// Security-related attributes
         /// </summary>
-        public readonly Outputs.GetProjectsProjectSecurityPropertiesResult SecurityProperties;
+        public readonly ImmutableArray<Outputs.GetProjectsProjectSecurityPropertyResult> SecurityProperties;
         /// <summary>
-        /// The project status. Default value: AVAILABLE. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
+        /// (String) The project status. Default value: `AVAILABLE`. Value: (AVAILABLE/READONLY/FROZEN/DELETING)
         /// </summary>
         public readonly string Status;
         /// <summary>
-        /// Project type
+        /// (String) Optional: When creating a table, the Lifecycle clause is optional. If the Lifecycle of the table is not set, the table is permanently valid.mandatory: the Lifecycle clause is required. You must set the Lifecycle of the table.inherit: If you do not set the lifecycle of the table when creating a table, the lifecycle of the table is the value of ODPS. table.lifecycle.value, and the ODPS. table.lifecycle.value attribute sets the lifecycle of the table.
         /// </summary>
         public readonly string Type;
 
@@ -68,15 +68,15 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
 
             string defaultQuota,
 
-            Outputs.GetProjectsProjectIpWhiteListResult ipWhiteList,
+            ImmutableArray<Outputs.GetProjectsProjectIpWhiteListResult> ipWhiteLists,
 
             string owner,
 
             string projectName,
 
-            Outputs.GetProjectsProjectPropertiesResult properties,
+            ImmutableArray<Outputs.GetProjectsProjectPropertyResult> properties,
 
-            Outputs.GetProjectsProjectSecurityPropertiesResult securityProperties,
+            ImmutableArray<Outputs.GetProjectsProjectSecurityPropertyResult> securityProperties,
 
             string status,
 
@@ -86,7 +86,7 @@ namespace Pulumi.AliCloud.MaxCompute.Outputs
             CostStorage = costStorage;
             CreateTime = createTime;
             DefaultQuota = defaultQuota;
-            IpWhiteList = ipWhiteList;
+            IpWhiteLists = ipWhiteLists;
             Owner = owner;
             ProjectName = projectName;
             Properties = properties;

@@ -32,15 +32,7 @@ namespace Pulumi.AliCloud.Esa
     ///     var name = config.Get("name") ?? "terraform-example";
     ///     var @default = AliCloud.Esa.GetSites.Invoke(new()
     ///     {
-    ///         PlanSubscribeType = "enterpriseplan",
-    ///     });
-    /// 
-    ///     var resourceSiteHttpExample = new AliCloud.Esa.Site("resource_Site_http_example", new()
-    ///     {
-    ///         SiteName = "chenxin0116.site",
-    ///         InstanceId = @default.Apply(@default =&gt; @default.Apply(getSitesResult =&gt; getSitesResult.Sites[0]?.InstanceId)),
-    ///         Coverage = "overseas",
-    ///         AccessType = "NS",
+    ///         PlanSubscribeType = "advancedplan",
     ///     });
     /// 
     ///     var defaultSiteDeliveryTask = new AliCloud.Esa.SiteDeliveryTask("default", new()
@@ -49,7 +41,7 @@ namespace Pulumi.AliCloud.Esa
     ///         {
     ///             StandardAuthParam = new AliCloud.Esa.Inputs.SiteDeliveryTaskHttpDeliveryStandardAuthParamArgs
     ///             {
-    ///                 PrivateKey = "***",
+    ///                 PrivateKey = "terraform-example-key",
     ///                 UrlPath = "v1/log/upload",
     ///                 ExpiredTime = 300,
     ///             },
@@ -65,11 +57,11 @@ namespace Pulumi.AliCloud.Esa
     ///         },
     ///         DataCenter = "global",
     ///         DiscardRate = 0.0,
-    ///         TaskName = "dcdn-example-task",
+    ///         TaskName = $"{name}-task",
     ///         BusinessType = "dcdn_log_access_l1",
     ///         FieldName = "ConsoleLog,CPUTime,Duration,ErrorCode,ErrorMessage,ResponseSize,ResponseStatus,RoutineName,ClientRequestID,LogTimestamp,FetchStatus,SubRequestID",
     ///         DeliveryType = "http",
-    ///         SiteId = resourceSiteHttpExample.Id,
+    ///         SiteId = Output.Create(@default.Apply(@default =&gt; @default.Apply(getSitesResult =&gt; getSitesResult.Sites[0]?.Id))).Apply(x =&gt; x.ToString(System.Globalization.CultureInfo.InvariantCulture)),
     ///     });
     /// 
     /// });
@@ -84,12 +76,24 @@ namespace Pulumi.AliCloud.Esa
     /// ```sh
     /// $ pulumi import alicloud:esa/siteDeliveryTask:SiteDeliveryTask example &lt;site_id&gt;:&lt;task_name&gt;
     /// ```
+    /// 
+    /// The API can omit or mask `http_delivery.standard_auth_param.private_key`, `kafka_delivery.password`, `s3_delivery.secret_key`, and `s3_delivery.access_key`. Import therefore cannot recover those credentials. After importing an HTTP, Kafka, or S3 task, run `pulumi preview` and review any credential or delivery-block differences before applying.
+    /// 
+    /// The API can also omit non-secret values. During a normal refresh, the provider retains existing configured values for omitted response fields. It also treats the observed HTTP `MaxRetry = 0` and `standard_auth_param.expired_time = 0` responses, and Kafka `UserName = ""` and `MachanismType = ""` responses, as placeholders; other present response values remain authoritative. A new import has no prior configuration to retain, so it cannot faithfully reconstruct `http_delivery.max_retry`, `http_delivery.standard_auth_param.url_path`, `http_delivery.standard_auth_param.expired_time`, `oss_delivery.aliuid`, `kafka_delivery.user_name`, `kafka_delivery.machanism_type`, `s3_delivery.prefix_path`, or `s3_delivery.s3_cmpt` when the API omits them or returns these placeholders. Review those differences as well; do not suppress them in configuration.
+    /// 
+    /// A normal apply rejects delivery-block changes because the update API cannot apply them. To adopt the credentials and delivery configuration from Terraform, deliberately replace the imported task and its interruption window:
+    /// 
+    /// ```sh
+    /// $ pulumi up -replace=alicloud_esa_site_delivery_task.example
+    /// ```
+    /// 
+    /// This destroys and recreates the task with the configured delivery values. You can instead run `terraform destroy` followed by `pulumi up`. Do not suppress these differences: after a successful replacement and refresh, a subsequent plan must be empty.
     /// </summary>
     [AliCloudResourceType("alicloud:esa/siteDeliveryTask:SiteDeliveryTask")]
     public partial class SiteDeliveryTask : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Real-time log type. Valid values:
+        /// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
         /// - `DcdnLogAccessL1 (default)`: access log.
         /// </summary>
         [Output("businessType")]
@@ -122,7 +126,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// HTTP delivery configuration parameters. See `HttpDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Output("httpDelivery")]
         public Output<Outputs.SiteDeliveryTaskHttpDelivery?> HttpDelivery { get; private set; } = null!;
@@ -130,7 +134,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// Kafka delivery configuration parameters. See `KafkaDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Output("kafkaDelivery")]
         public Output<Outputs.SiteDeliveryTaskKafkaDelivery?> KafkaDelivery { get; private set; } = null!;
@@ -138,7 +142,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// OSS delivery configuration. See `OssDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Output("ossDelivery")]
         public Output<Outputs.SiteDeliveryTaskOssDelivery?> OssDelivery { get; private set; } = null!;
@@ -146,7 +150,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// S3/S3 compatible delivery configuration parameters. See `S3Delivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Output("s3Delivery")]
         public Output<Outputs.SiteDeliveryTaskS3Delivery?> S3Delivery { get; private set; } = null!;
@@ -160,7 +164,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// SLS delivery configuration. See `SlsDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Output("slsDelivery")]
         public Output<Outputs.SiteDeliveryTaskSlsDelivery?> SlsDelivery { get; private set; } = null!;
@@ -224,7 +228,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class SiteDeliveryTaskArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Real-time log type. Valid values:
+        /// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
         /// - `DcdnLogAccessL1 (default)`: access log.
         /// </summary>
         [Input("businessType", required: true)]
@@ -257,7 +261,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// HTTP delivery configuration parameters. See `HttpDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("httpDelivery")]
         public Input<Inputs.SiteDeliveryTaskHttpDeliveryArgs>? HttpDelivery { get; set; }
@@ -265,7 +269,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// Kafka delivery configuration parameters. See `KafkaDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("kafkaDelivery")]
         public Input<Inputs.SiteDeliveryTaskKafkaDeliveryArgs>? KafkaDelivery { get; set; }
@@ -273,7 +277,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// OSS delivery configuration. See `OssDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("ossDelivery")]
         public Input<Inputs.SiteDeliveryTaskOssDeliveryArgs>? OssDelivery { get; set; }
@@ -281,7 +285,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// S3/S3 compatible delivery configuration parameters. See `S3Delivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("s3Delivery")]
         public Input<Inputs.SiteDeliveryTaskS3DeliveryArgs>? S3Delivery { get; set; }
@@ -295,7 +299,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// SLS delivery configuration. See `SlsDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("slsDelivery")]
         public Input<Inputs.SiteDeliveryTaskSlsDeliveryArgs>? SlsDelivery { get; set; }
@@ -321,7 +325,7 @@ namespace Pulumi.AliCloud.Esa
     public sealed class SiteDeliveryTaskState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Real-time log type. Valid values:
+        /// Real-time log type. The service does not apply in-place changes to this field. To change it, destroy and recreate the task; the provider rejects an in-place update instead of leaving the remote value unchanged. Valid values:
         /// - `DcdnLogAccessL1 (default)`: access log.
         /// </summary>
         [Input("businessType")]
@@ -354,7 +358,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// HTTP delivery configuration parameters. See `HttpDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("httpDelivery")]
         public Input<Inputs.SiteDeliveryTaskHttpDeliveryGetArgs>? HttpDelivery { get; set; }
@@ -362,7 +366,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// Kafka delivery configuration parameters. See `KafkaDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("kafkaDelivery")]
         public Input<Inputs.SiteDeliveryTaskKafkaDeliveryGetArgs>? KafkaDelivery { get; set; }
@@ -370,7 +374,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// OSS delivery configuration. See `OssDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("ossDelivery")]
         public Input<Inputs.SiteDeliveryTaskOssDeliveryGetArgs>? OssDelivery { get; set; }
@@ -378,7 +382,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// S3/S3 compatible delivery configuration parameters. See `S3Delivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("s3Delivery")]
         public Input<Inputs.SiteDeliveryTaskS3DeliveryGetArgs>? S3Delivery { get; set; }
@@ -392,7 +396,7 @@ namespace Pulumi.AliCloud.Esa
         /// <summary>
         /// SLS delivery configuration. See `SlsDelivery` below.
         /// 
-        /// &gt; **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
+        /// &gt; **NOTE:** This block is immutable after resource creation. To change it, destroy and recreate the task; the provider rejects an in-place update instead of reporting success without applying the new configuration.
         /// </summary>
         [Input("slsDelivery")]
         public Input<Inputs.SiteDeliveryTaskSlsDeliveryGetArgs>? SlsDelivery { get; set; }

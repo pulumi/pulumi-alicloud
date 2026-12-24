@@ -13,26 +13,26 @@ import java.util.Objects;
 @CustomType
 public final class GetTemplateScratchesScratchSourceTag {
     /**
-     * @return Source label.
+     * @return (Map) Source label.
      * 
      */
     private Map<String,String> resourceTags;
     /**
-     * @return Source resource type filter list.
+     * @return (List) Source Resource type filter list.
      * 
      */
     private List<String> resourceTypeFilters;
 
     private GetTemplateScratchesScratchSourceTag() {}
     /**
-     * @return Source label.
+     * @return (Map) Source label.
      * 
      */
     public Map<String,String> resourceTags() {
         return this.resourceTags;
     }
     /**
-     * @return Source resource type filter list.
+     * @return (List) Source Resource type filter list.
      * 
      */
     public List<String> resourceTypeFilters() {

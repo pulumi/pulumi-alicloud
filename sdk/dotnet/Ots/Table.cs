@@ -12,10 +12,14 @@ namespace Pulumi.AliCloud.Ots
     /// <summary>
     /// Provides an OTS table resource.
     /// 
-    /// &gt; **NOTE:** From Provider version 1.10.0, the provider field 'ots_instance_name' has been deprecated and
-    /// you should use resource alicloud_ots_table's new field 'instance_name' and 'table_name' to re-import this resource.
+    /// &gt; **NOTE:** From Provider version 1.10.0, the provider field `OtsInstanceName` has been deprecated and
+    /// you should use resource alicloud_ots_table's new field `InstanceName` and `TableName` to re-import this resource.
     /// 
     /// &gt; **NOTE:** Available since v1.9.2.
+    /// 
+    /// &gt; **NOTE:** Stream enabled outside Terraform, for example by an OTS tunnel, is preserved while it is unmanaged. A configured `StreamSpecification` block is managed by Terraform. Importing a table with Stream enabled adopts that Stream into Terraform management immediately, so include the desired block in the configuration; without it, the next plan proposes removing Stream. Removing a managed block or setting `EnableStream = false` disables Stream explicitly.
+    /// 
+    /// &gt; **NOTE:** A table can have at most one primary key with `AutoIncrement` enabled, the primary key with `AutoIncrement` enabled cannot be the first primary key (the partition key) of the table, and `EnableLocalTxn` cannot be enabled together with a primary key that enables `AutoIncrement`.
     /// 
     /// ## Example Usage
     /// 
@@ -51,7 +55,7 @@ namespace Pulumi.AliCloud.Ots
     ///     var defaultTable = new AliCloud.Ots.Table("default", new()
     ///     {
     ///         InstanceName = defaultInstance.Name,
-    ///         TableName = "tf_example",
+    ///         TableName = "terraform_example",
     ///         TimeToLive = -1,
     ///         MaxVersion = 1,
     ///         EnableSse = true,
@@ -92,6 +96,112 @@ namespace Pulumi.AliCloud.Ots
     ///                 Type = "Binary",
     ///             },
     ///         },
+    ///         StreamSpecification = new AliCloud.Ots.Inputs.TableStreamSpecificationArgs
+    ///         {
+    ///             EnableStream = true,
+    ///             ExpirationTime = 24,
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Auto-Increment Primary Key
+    /// 
+    /// The following example creates a table whose second primary key column is an auto-increment column. The first primary key column is the partition key and cannot be auto-incremented.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// using Random = Pulumi.Random;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var name = config.Get("name") ?? "tf-example";
+    ///     var @default = new Random.Integer("default", new()
+    ///     {
+    ///         Min = 10000,
+    ///         Max = 99999,
+    ///     });
+    /// 
+    ///     var defaultInstance = new AliCloud.Ots.Instance("default", new()
+    ///     {
+    ///         Name = $"{name}-{@default.Result}",
+    ///         Description = name,
+    ///         AccessedBy = "Any",
+    ///     });
+    /// 
+    ///     var defaultTable = new AliCloud.Ots.Table("default", new()
+    ///     {
+    ///         InstanceName = defaultInstance.Name,
+    ///         TableName = "terraform_example_auto_increment",
+    ///         TimeToLive = -1,
+    ///         MaxVersion = 1,
+    ///         PrimaryKeys = new[]
+    ///         {
+    ///             new AliCloud.Ots.Inputs.TablePrimaryKeyArgs
+    ///             {
+    ///                 Name = "pk1",
+    ///                 Type = "Integer",
+    ///             },
+    ///             new AliCloud.Ots.Inputs.TablePrimaryKeyArgs
+    ///             {
+    ///                 Name = "pk2",
+    ///                 Type = "Integer",
+    ///                 AutoIncrement = true,
+    ///             },
+    ///         },
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
+    /// ### Local Transaction
+    /// 
+    /// The following example creates a table with local transactions enabled.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// using Random = Pulumi.Random;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     var name = config.Get("name") ?? "tf-example";
+    ///     var @default = new Random.Integer("default", new()
+    ///     {
+    ///         Min = 10000,
+    ///         Max = 99999,
+    ///     });
+    /// 
+    ///     var defaultInstance = new AliCloud.Ots.Instance("default", new()
+    ///     {
+    ///         Name = $"{name}-{@default.Result}",
+    ///         Description = name,
+    ///         AccessedBy = "Any",
+    ///     });
+    /// 
+    ///     var defaultTable = new AliCloud.Ots.Table("default", new()
+    ///     {
+    ///         InstanceName = defaultInstance.Name,
+    ///         TableName = "terraform_example_local_txn",
+    ///         TimeToLive = -1,
+    ///         MaxVersion = 1,
+    ///         EnableLocalTxn = true,
+    ///         PrimaryKeys = new[]
+    ///         {
+    ///             new AliCloud.Ots.Inputs.TablePrimaryKeyArgs
+    ///             {
+    ///                 Name = "pk1",
+    ///                 Type = "Integer",
+    ///             },
+    ///         },
     ///     });
     /// 
     /// });
@@ -123,13 +233,19 @@ namespace Pulumi.AliCloud.Ots
         public Output<ImmutableArray<Outputs.TableDefinedColumn>> DefinedColumns { get; private set; } = null!;
 
         /// <summary>
-        /// The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+        /// The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
         /// </summary>
         [Output("deviationCellVersionInSec")]
         public Output<string?> DeviationCellVersionInSec { get; private set; } = null!;
 
         /// <summary>
-        /// Whether enable OTS server side encryption. Default value is false.
+        /// Specifies whether to enable local transactions for the table. Defaults to `False`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `False` in state and declaring `True` for an imported table forces a new resource.
+        /// </summary>
+        [Output("enableLocalTxn")]
+        public Output<bool?> EnableLocalTxn { get; private set; } = null!;
+
+        /// <summary>
+        /// Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Output("enableSse")]
         public Output<bool?> EnableSse { get; private set; } = null!;
@@ -153,22 +269,34 @@ namespace Pulumi.AliCloud.Ots
         public Output<ImmutableArray<Outputs.TablePrimaryKey>> PrimaryKeys { get; private set; } = null!;
 
         /// <summary>
-        /// . The key ID of secret. `SseKeyId` is valid only when `SseKeyType` is set to `SSE_BYOK`.
+        /// . The key ID of secret. `SseKeyId` is valid only when `SseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Output("sseKeyId")]
         public Output<string?> SseKeyId { get; private set; } = null!;
 
         /// <summary>
-        /// The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+        /// The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Output("sseKeyType")]
         public Output<string?> SseKeyType { get; private set; } = null!;
 
         /// <summary>
-        /// The arn of role that can access kms service. `SseRoleArn` is valid only when `SseKeyType` is set to `SSE_BYOK`.
+        /// The arn of role that can access kms service. `SseRoleArn` is valid only when `SseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Output("sseRoleArn")]
         public Output<string?> SseRoleArn { get; private set; } = null!;
+
+        /// <summary>
+        /// The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `StreamSpecification` below.
+        /// </summary>
+        [Output("streamSpecification")]
+        public Output<Outputs.TableStreamSpecification?> StreamSpecification { get; private set; } = null!;
+
+        /// <summary>
+        /// (Bool) Whether Terraform manages the table's Stream configuration. It is `True` when the configuration declares a `StreamSpecification` block or when an imported table already has Stream enabled. It is `False` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+        /// </summary>
+        [Output("streamSpecificationManaged")]
+        public Output<bool> StreamSpecificationManaged { get; private set; } = null!;
 
         /// <summary>
         /// The table name of the OTS instance. If changed, a new table would be created.
@@ -247,13 +375,19 @@ namespace Pulumi.AliCloud.Ots
         }
 
         /// <summary>
-        /// The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+        /// The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
         /// </summary>
         [Input("deviationCellVersionInSec")]
         public Input<string>? DeviationCellVersionInSec { get; set; }
 
         /// <summary>
-        /// Whether enable OTS server side encryption. Default value is false.
+        /// Specifies whether to enable local transactions for the table. Defaults to `False`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `False` in state and declaring `True` for an imported table forces a new resource.
+        /// </summary>
+        [Input("enableLocalTxn")]
+        public Input<bool>? EnableLocalTxn { get; set; }
+
+        /// <summary>
+        /// Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("enableSse")]
         public Input<bool>? EnableSse { get; set; }
@@ -283,22 +417,28 @@ namespace Pulumi.AliCloud.Ots
         }
 
         /// <summary>
-        /// . The key ID of secret. `SseKeyId` is valid only when `SseKeyType` is set to `SSE_BYOK`.
+        /// . The key ID of secret. `SseKeyId` is valid only when `SseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("sseKeyId")]
         public Input<string>? SseKeyId { get; set; }
 
         /// <summary>
-        /// The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+        /// The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("sseKeyType")]
         public Input<string>? SseKeyType { get; set; }
 
         /// <summary>
-        /// The arn of role that can access kms service. `SseRoleArn` is valid only when `SseKeyType` is set to `SSE_BYOK`.
+        /// The arn of role that can access kms service. `SseRoleArn` is valid only when `SseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("sseRoleArn")]
         public Input<string>? SseRoleArn { get; set; }
+
+        /// <summary>
+        /// The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `StreamSpecification` below.
+        /// </summary>
+        [Input("streamSpecification")]
+        public Input<Inputs.TableStreamSpecificationArgs>? StreamSpecification { get; set; }
 
         /// <summary>
         /// The table name of the OTS instance. If changed, a new table would be created.
@@ -339,13 +479,19 @@ namespace Pulumi.AliCloud.Ots
         }
 
         /// <summary>
-        /// The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to 86400.
+        /// The max version offset of the table. The valid value is 1-9223372036854775807. Defaults to `86400`.
         /// </summary>
         [Input("deviationCellVersionInSec")]
         public Input<string>? DeviationCellVersionInSec { get; set; }
 
         /// <summary>
-        /// Whether enable OTS server side encryption. Default value is false.
+        /// Specifies whether to enable local transactions for the table. Defaults to `False`. This field can only be set when the table is created; it cannot be enabled for an existing table through Terraform, and changing it forces a new resource. The value is not returned by the table describe API, so after `pulumi import` it is `False` in state and declaring `True` for an imported table forces a new resource.
+        /// </summary>
+        [Input("enableLocalTxn")]
+        public Input<bool>? EnableLocalTxn { get; set; }
+
+        /// <summary>
+        /// Whether enable OTS server side encryption. Default value is false. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("enableSse")]
         public Input<bool>? EnableSse { get; set; }
@@ -375,22 +521,34 @@ namespace Pulumi.AliCloud.Ots
         }
 
         /// <summary>
-        /// . The key ID of secret. `SseKeyId` is valid only when `SseKeyType` is set to `SSE_BYOK`.
+        /// . The key ID of secret. `SseKeyId` is valid only when `SseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("sseKeyId")]
         public Input<string>? SseKeyId { get; set; }
 
         /// <summary>
-        /// The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed.
+        /// The key type of OTS server side encryption. `SSE_KMS_SERVICE`, `SSE_BYOK` is allowed. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("sseKeyType")]
         public Input<string>? SseKeyType { get; set; }
 
         /// <summary>
-        /// The arn of role that can access kms service. `SseRoleArn` is valid only when `SseKeyType` is set to `SSE_BYOK`.
+        /// The arn of role that can access kms service. `SseRoleArn` is valid only when `SseKeyType` is set to `SSE_BYOK`. **Note: The parameter is immutable after resource creation.
         /// </summary>
         [Input("sseRoleArn")]
         public Input<string>? SseRoleArn { get; set; }
+
+        /// <summary>
+        /// The stream configuration of the table. Only one block is allowed. Stream records the incremental changes of the table data, and the records expire after the configured retention period. See `StreamSpecification` below.
+        /// </summary>
+        [Input("streamSpecification")]
+        public Input<Inputs.TableStreamSpecificationGetArgs>? StreamSpecification { get; set; }
+
+        /// <summary>
+        /// (Bool) Whether Terraform manages the table's Stream configuration. It is `True` when the configuration declares a `StreamSpecification` block or when an imported table already has Stream enabled. It is `False` when importing a table without Stream or for a Stream enabled only outside Terraform. This read-only marker tells an explicitly removed managed block apart from an external Stream that must be preserved.
+        /// </summary>
+        [Input("streamSpecificationManaged")]
+        public Input<bool>? StreamSpecificationManaged { get; set; }
 
         /// <summary>
         /// The table name of the OTS instance. If changed, a new table would be created.

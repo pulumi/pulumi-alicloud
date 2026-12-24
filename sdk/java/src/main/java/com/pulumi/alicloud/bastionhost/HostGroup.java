@@ -126,14 +126,14 @@ public class HostGroup extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.comment);
     }
     /**
-     * Host Group ID.
+     * (String) Host Group ID.
      * 
      */
     @Export(name="hostGroupId", refs={String.class}, tree="[0]")
     private Output<String> hostGroupId;
 
     /**
-     * @return Host Group ID.
+     * @return (String) Host Group ID.
      * 
      */
     public Output<String> hostGroupId() {

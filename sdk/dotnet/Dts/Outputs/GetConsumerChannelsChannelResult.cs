@@ -14,31 +14,31 @@ namespace Pulumi.AliCloud.Dts.Outputs
     public sealed class GetConsumerChannelsChannelResult
     {
         /// <summary>
-        /// The ID of the consumer group.
+        /// (String) The ID of the consumer group.
         /// </summary>
         public readonly string ConsumerGroupId;
         /// <summary>
-        /// The name of the consumer group.
+        /// (String) The name of the consumer group.
         /// </summary>
         public readonly string ConsumerGroupName;
         /// <summary>
-        /// The username of the consumer group.
+        /// (String) The username of the consumer group.
         /// </summary>
         public readonly string ConsumerGroupUserName;
         /// <summary>
-        /// The time point when the client consumed the last message in the subscription channel.
+        /// (String) The time point when the client consumed the last message in the subscription channel.
         /// </summary>
         public readonly string ConsumptionCheckpoint;
         /// <summary>
-        /// The ID of the Consumer Channel.
+        /// (String) The ID of the Consumer Channel.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
+        /// (Int) The message delay time, for the current time data subscription channel in the earliest time of unconsumed messages of the difference, in Unix timestamp format, which is measured in seconds.
         /// </summary>
         public readonly int MessageDelay;
         /// <summary>
-        /// The total number of unconsumed messages.
+        /// (Int) The total number of unconsumed messages.
         /// </summary>
         public readonly int UnconsumedData;
 

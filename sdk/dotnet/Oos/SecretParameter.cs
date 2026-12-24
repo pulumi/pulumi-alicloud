@@ -79,7 +79,7 @@ namespace Pulumi.AliCloud.Oos
         public Output<string?> Constraints { get; private set; } = null!;
 
         /// <summary>
-        /// Parameter creation time
+        /// (String) Parameter creation time
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.Oos
         public Input<string>? Constraints { get; set; }
 
         /// <summary>
-        /// Parameter creation time
+        /// (String) Parameter creation time
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

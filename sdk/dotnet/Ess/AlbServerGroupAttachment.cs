@@ -159,7 +159,7 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-        /// server group from scaling group. Default to false.
+        /// server group from scaling group. Default to `False`.
         /// </summary>
         [Output("forceAttach")]
         public Output<bool?> ForceAttach { get; private set; } = null!;
@@ -236,7 +236,7 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-        /// server group from scaling group. Default to false.
+        /// server group from scaling group. Default to `False`.
         /// </summary>
         [Input("forceAttach")]
         public Input<bool>? ForceAttach { get; set; }
@@ -275,7 +275,7 @@ namespace Pulumi.AliCloud.Ess
 
         /// <summary>
         /// If instances of scaling group are attached/removed from slb backend server when attach/detach alb
-        /// server group from scaling group. Default to false.
+        /// server group from scaling group. Default to `False`.
         /// </summary>
         [Input("forceAttach")]
         public Input<bool>? ForceAttach { get; set; }

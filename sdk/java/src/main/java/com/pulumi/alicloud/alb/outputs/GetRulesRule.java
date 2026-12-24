@@ -15,22 +15,27 @@ import java.util.Objects;
 @CustomType
 public final class GetRulesRule {
     /**
-     * @return The ID of the Rule.
+     * @return The direction of the forwarding rule. Valid values: `Request`, `Response`.
+     * 
+     */
+    private String direction;
+    /**
+     * @return (String) The ID of the Rule.
      * 
      */
     private String id;
     /**
-     * @return The ID of the listener to which the forwarding rule belongs.
+     * @return (String) The ID of the listener to which the forwarding rule belongs.
      * 
      */
     private String listenerId;
     /**
-     * @return The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
+     * @return (String) The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
      * 
      */
     private String loadBalancerId;
     /**
-     * @return The priority of the rule.
+     * @return (Int) The priority of the rule.
      * 
      */
     private Integer priority;
@@ -45,12 +50,12 @@ public final class GetRulesRule {
      */
     private List<GetRulesRuleRuleCondition> ruleConditions;
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     private String ruleId;
     /**
-     * @return The name of the forwarding rule.
+     * @return (String) The name of the forwarding rule.
      * 
      */
     private String ruleName;
@@ -62,28 +67,35 @@ public final class GetRulesRule {
 
     private GetRulesRule() {}
     /**
-     * @return The ID of the Rule.
+     * @return The direction of the forwarding rule. Valid values: `Request`, `Response`.
+     * 
+     */
+    public String direction() {
+        return this.direction;
+    }
+    /**
+     * @return (String) The ID of the Rule.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the listener to which the forwarding rule belongs.
+     * @return (String) The ID of the listener to which the forwarding rule belongs.
      * 
      */
     public String listenerId() {
         return this.listenerId;
     }
     /**
-     * @return The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
+     * @return (String) The ID of the Application Load Balancer (ALB) instance to which the forwarding rule belongs.
      * 
      */
     public String loadBalancerId() {
         return this.loadBalancerId;
     }
     /**
-     * @return The priority of the rule.
+     * @return (Int) The priority of the rule.
      * 
      */
     public Integer priority() {
@@ -104,14 +116,14 @@ public final class GetRulesRule {
         return this.ruleConditions;
     }
     /**
-     * @return The ID of the Rule.
+     * @return (String) The ID of the Rule.
      * 
      */
     public String ruleId() {
         return this.ruleId;
     }
     /**
-     * @return The name of the forwarding rule.
+     * @return (String) The name of the forwarding rule.
      * 
      */
     public String ruleName() {
@@ -134,6 +146,7 @@ public final class GetRulesRule {
     }
     @CustomType.Builder
     public static final class Builder {
+        private String direction;
         private String id;
         private String listenerId;
         private String loadBalancerId;
@@ -146,6 +159,7 @@ public final class GetRulesRule {
         public Builder() {}
         public Builder(GetRulesRule defaults) {
     	      Objects.requireNonNull(defaults);
+    	      this.direction = defaults.direction;
     	      this.id = defaults.id;
     	      this.listenerId = defaults.listenerId;
     	      this.loadBalancerId = defaults.loadBalancerId;
@@ -157,6 +171,14 @@ public final class GetRulesRule {
     	      this.status = defaults.status;
         }
 
+        @CustomType.Setter
+        public Builder direction(String direction) {
+            if (direction == null) {
+              throw new MissingRequiredPropertyException("GetRulesRule", "direction");
+            }
+            this.direction = direction;
+            return this;
+        }
         @CustomType.Setter
         public Builder id(String id) {
             if (id == null) {
@@ -237,6 +259,7 @@ public final class GetRulesRule {
         }
         public GetRulesRule build() {
             final var _resultValue = new GetRulesRule();
+            _resultValue.direction = direction;
             _resultValue.id = id;
             _resultValue.listenerId = listenerId;
             _resultValue.loadBalancerId = loadBalancerId;

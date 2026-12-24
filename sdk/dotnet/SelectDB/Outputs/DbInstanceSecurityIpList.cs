@@ -14,23 +14,23 @@ namespace Pulumi.AliCloud.SelectDB.Outputs
     public sealed class DbInstanceSecurityIpList
     {
         /// <summary>
-        /// Security group name.
+        /// (String) Security group name.
         /// </summary>
         public readonly string? GroupName;
         /// <summary>
-        /// The tag of Security group.
+        /// (String) The tag of Security group.
         /// </summary>
         public readonly string? GroupTag;
         /// <summary>
-        /// The network type of Security group.
+        /// (String) The network type of Security group.
         /// </summary>
         public readonly string? ListNetType;
         /// <summary>
-        /// The IP list of Security group. Each single IP value should be Separated by comma.
+        /// (String) The IP list of Security group. Each single IP value should be Separated by comma.
         /// </summary>
         public readonly string? SecurityIpList;
         /// <summary>
-        /// The IP address type. Valid values: `Ipv4`, `Ipv6` (not supported).
+        /// (String) The IP address type. Valid values: `Ipv4`, `Ipv6` (not supported).
         /// </summary>
         public readonly string? SecurityIpType;
 

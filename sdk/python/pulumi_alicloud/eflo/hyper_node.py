@@ -43,7 +43,7 @@ class HyperNodeArgs:
         """
         The set of arguments for constructing a HyperNode resource.
 
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID
         :param pulumi.Input[Sequence[pulumi.Input['HyperNodeDataDiskArgs']]] data_disks: List of disk information of attaching to each sub computing node.  See `data_disk` below.
                
@@ -57,7 +57,7 @@ class HyperNodeArgs:
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
         :param pulumi.Input[_builtins.int] renewal_duration: Number of auto-renewal cycles
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] server_arch: Hyper Node Architecture
         :param pulumi.Input[_builtins.str] stage_num: The number of installments of the hyper computing node of the fixed fee installment.
@@ -111,7 +111,7 @@ class HyperNodeArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -235,7 +235,7 @@ class HyperNodeArgs:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -371,7 +371,7 @@ class _HyperNodeState:
         Input properties used for looking up and filtering HyperNode resources.
 
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[Sequence[pulumi.Input['HyperNodeDataDiskArgs']]] data_disks: List of disk information of attaching to each sub computing node.  See `data_disk` below.
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
@@ -383,16 +383,16 @@ class _HyperNodeState:
         :param pulumi.Input[_builtins.int] payment_duration: The duration of the instance purchase, in units.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.int] renewal_duration: Number of auto-renewal cycles
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] server_arch: Hyper Node Architecture
         :param pulumi.Input[_builtins.str] stage_num: The number of installments of the hyper computing node of the fixed fee installment.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] user_data: Custom user data for the sub computing node
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the vpc to which the sub computing node
@@ -460,7 +460,7 @@ class _HyperNodeState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -560,7 +560,7 @@ class _HyperNodeState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -572,7 +572,7 @@ class _HyperNodeState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -596,7 +596,7 @@ class _HyperNodeState:
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -646,7 +646,7 @@ class _HyperNodeState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -803,9 +803,9 @@ class HyperNode(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] payment_duration: The duration of the instance purchase, in units.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
         :param pulumi.Input[_builtins.int] renewal_duration: Number of auto-renewal cycles
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] server_arch: Hyper Node Architecture
         :param pulumi.Input[_builtins.str] stage_num: The number of installments of the hyper computing node of the fixed fee installment.
@@ -980,7 +980,7 @@ class HyperNode(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] cluster_id: Cluster ID
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
         :param pulumi.Input[Sequence[pulumi.Input[Union['HyperNodeDataDiskArgs', 'HyperNodeDataDiskArgsDict', 'outputs.HyperNodeDataDisk']]]] data_disks: List of disk information of attaching to each sub computing node.  See `data_disk` below.
                
                > **NOTE:** This parameter only applies during resource update. If modified in isolation without other property changes, Terraform will not trigger any action.
@@ -992,16 +992,16 @@ class HyperNode(pulumi.CustomResource):
         :param pulumi.Input[_builtins.int] payment_duration: The duration of the instance purchase, in units.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource
-        :param pulumi.Input[_builtins.str] region_id: The region ID of the resource
+        :param pulumi.Input[_builtins.str] payment_type: The payment type of the resource. Valid values: `Subscription`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The region ID of the resource
         :param pulumi.Input[_builtins.int] renewal_duration: Number of auto-renewal cycles
-        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        :param pulumi.Input[_builtins.str] renewal_status: Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group
         :param pulumi.Input[_builtins.str] server_arch: Hyper Node Architecture
         :param pulumi.Input[_builtins.str] stage_num: The number of installments of the hyper computing node of the fixed fee installment.
                
                > **NOTE:** The parameter is immutable after resource creation. It only applies during resource creation and has no effect when modified post-creation.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] user_data: Custom user data for the sub computing node
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the vpc to which the sub computing node
@@ -1098,7 +1098,7 @@ class HyperNode(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1166,7 +1166,7 @@ class HyperNode(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The payment type of the resource
+        The payment type of the resource. Valid values: `Subscription`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1174,7 +1174,7 @@ class HyperNode(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The region ID of the resource
+        (String) The region ID of the resource
         """
         return pulumi.get(self, "region_id")
 
@@ -1190,7 +1190,7 @@ class HyperNode(pulumi.CustomResource):
     @pulumi.getter(name="renewalStatus")
     def renewal_status(self) -> pulumi.Output[_builtins.str]:
         """
-        Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal.
+        Automatic renewal status. Value: AutoRenewal: automatic renewal. ManualRenewal: manual renewal. The default ManualRenewal. Valid values: `AutoRenewal`, `ManualRenewal`.
         """
         return pulumi.get(self, "renewal_status")
 
@@ -1224,7 +1224,7 @@ class HyperNode(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 

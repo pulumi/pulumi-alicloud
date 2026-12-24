@@ -16,7 +16,7 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetGrantRuleToCensResult {
     /**
-     * @return A list of Express Connect Grant Rule To Cens. Each element contains the following attributes:
+     * @return A list of Express Connect Grant Rule To Cens.
      * 
      */
     private List<GetGrantRuleToCensCen> cens;
@@ -33,7 +33,7 @@ public final class GetGrantRuleToCensResult {
 
     private GetGrantRuleToCensResult() {}
     /**
-     * @return A list of Express Connect Grant Rule To Cens. Each element contains the following attributes:
+     * @return A list of Express Connect Grant Rule To Cens.
      * 
      */
     public List<GetGrantRuleToCensCen> cens() {

@@ -83,7 +83,7 @@ class GetStoresResult:
     @pulumi.getter
     def name(self) -> Optional[_builtins.str]:
         """
-        The name of the instance.
+        (String) The name of the instance.
         """
         return pulumi.get(self, "name")
 
@@ -96,7 +96,7 @@ class GetStoresResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the instance. **NOTE:** This field is only available when `enable_details` is `true`.
+        (String) The status of the instance.
         """
         return pulumi.get(self, "status")
 
@@ -104,7 +104,7 @@ class GetStoresResult:
     @pulumi.getter
     def stores(self) -> Sequence['outputs.GetStoresStoreResult']:
         """
-        A list of Kv Cache Store entries. Each element contains the following attributes:
+        A list of Kv Cache Store entries.
         """
         return pulumi.get(self, "stores")
 
@@ -112,7 +112,7 @@ class GetStoresResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The zone ID of the instance.
+        (String) The zone ID of the instance.
         """
         return pulumi.get(self, "zone_id")
 

@@ -18,19 +18,19 @@ namespace Pulumi.AliCloud.Sddp.Outputs
         /// </summary>
         public readonly int Category;
         /// <summary>
-        /// Sensitive Data Identification Rules Belongs Type Name.
+        /// (String) Sensitive Data Identification Rules Belongs Type Name.
         /// </summary>
         public readonly string CategoryName;
         /// <summary>
-        /// Sensitive Data Identification Rules the Content.
+        /// (String) Sensitive Data Identification Rules the Content.
         /// </summary>
         public readonly string Content;
         /// <summary>
-        /// The Content Classification.
+        /// The content category. Supported values:
         /// </summary>
         public readonly string ContentCategory;
         /// <summary>
-        /// Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
+        /// (String) Sensitive Data Identification Rules the Creation Time of the Number of Milliseconds.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
@@ -38,27 +38,27 @@ namespace Pulumi.AliCloud.Sddp.Outputs
         /// </summary>
         public readonly int CustomType;
         /// <summary>
-        /// Sensitive Data Identification a Description of the Rule Information.
+        /// (String) Sensitive Data Identification a Description of the Rule Information.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Sensitive Data Identification Rules, Founder of Account Display Name.
+        /// (String) Sensitive Data Identification Rules, Founder of Account Display Name.
         /// </summary>
         public readonly string DisplayName;
         /// <summary>
-        /// Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
+        /// (String) Sensitive Data Identification Rules to the Modified Time of the Number of Milliseconds.
         /// </summary>
         public readonly string GmtModified;
         /// <summary>
-        /// The ID of the Rule.
+        /// (String) The ID of the Rule.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Sensitive Data Identification Rules, Founder Of Account Login.
+        /// (String) Sensitive Data Identification Rules, Founder Of Account Login.
         /// </summary>
         public readonly string LoginName;
         /// <summary>
-        /// The Primary Key.
+        /// (String) The Primary Key.
         /// </summary>
         public readonly string MajorKey;
         /// <summary>
@@ -66,7 +66,7 @@ namespace Pulumi.AliCloud.Sddp.Outputs
         /// </summary>
         public readonly string Name;
         /// <summary>
-        /// Product Code.
+        /// (String) Product Code.
         /// </summary>
         public readonly string ProductCode;
         /// <summary>
@@ -78,27 +78,27 @@ namespace Pulumi.AliCloud.Sddp.Outputs
         /// </summary>
         public readonly string RiskLevelId;
         /// <summary>
-        /// Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
+        /// (String) Sensitive Data Identification Rules the Risk Level of. S1: Weak Risk Level S2: Moderate Risk Level S3: High Risk Level S4: the Highest Risk Level.
         /// </summary>
         public readonly string RiskLevelName;
         /// <summary>
-        /// The first ID of the resource.
+        /// (String) The first ID of the resource.
         /// </summary>
         public readonly string RuleId;
         /// <summary>
-        /// Triggered the Alarm Conditions.
+        /// (String) Triggered the Alarm Conditions.
         /// </summary>
         public readonly string StatExpress;
         /// <summary>
-        /// Sensitive Data Identification Rules Detection State of.
+        /// Sensitive Data Identification Rules Detection State of. Valid values: `0`, `1`.
         /// </summary>
         public readonly int Status;
         /// <summary>
-        /// The Target.
+        /// (String) The Target.
         /// </summary>
         public readonly string Target;
         /// <summary>
-        /// The User ID.
+        /// (String) The User ID.
         /// </summary>
         public readonly string UserId;
         /// <summary>

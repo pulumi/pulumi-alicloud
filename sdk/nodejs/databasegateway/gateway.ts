@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
  *
  * For information about Database Gateway Gateway and how to use it, see [What is Gateway](https://www.alibabacloud.com/help/doc-detail/123415.htm).
  *
- * > **NOTE:** Available in v1.135.0+.
+ * > **NOTE:** Available since v1.135.0+.
  *
  * ## Example Usage
  *
@@ -80,7 +80,7 @@ export class Gateway extends pulumi.CustomResource {
      */
     declare public readonly gatewayName: pulumi.Output<string>;
     /**
-     * The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+     * (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -127,7 +127,7 @@ export interface GatewayState {
      */
     gatewayName?: pulumi.Input<string | undefined>;
     /**
-     * The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
+     * (String) The status of gateway. Valid values: `EXCEPTION`, `NEW`, `RUNNING`, `STOPPED`.
      */
     status?: pulumi.Input<string | undefined>;
 }

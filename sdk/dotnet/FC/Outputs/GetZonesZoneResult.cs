@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.FC.Outputs
     public sealed class GetZonesZoneResult
     {
         /// <summary>
-        /// ID of the zone.
+        /// (String) ID of the zone.
         /// </summary>
         public readonly string Id;
 

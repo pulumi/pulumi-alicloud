@@ -12,42 +12,7 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.66.0+.
  *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const _this = alicloud.polardb.getNodeClasses({
- *     dbType: "MySQL",
- *     dbVersion: "8.0",
- *     payType: "PostPaid",
- *     category: "Normal",
- * });
- * const _default = new alicloud.vpc.Network("default", {
- *     vpcName: "terraform-example",
- *     cidrBlock: "172.16.0.0/16",
- * });
- * const defaultSwitch = new alicloud.vpc.Switch("default", {
- *     vpcId: _default.id,
- *     cidrBlock: "172.16.0.0/24",
- *     zoneId: _this.then(_this => _this.classes?.[0]?.zoneId),
- *     vswitchName: "terraform-example",
- * });
- * const cluster = new alicloud.polardb.Cluster("cluster", {
- *     dbType: "MySQL",
- *     dbVersion: "8.0",
- *     payType: "PostPaid",
- *     dbNodeCount: 2,
- *     dbNodeClass: _this.then(_this => _this.classes?.[0]?.supportedEngines?.[0]?.availableResources?.[0]?.dbNodeClass),
- *     vswitchId: defaultSwitch.id,
- * });
- * const polardbClustersDs = alicloud.polardb.getClustersOutput({
- *     descriptionRegex: cluster.id,
- *     status: "Running",
- * });
- * export const firstPolardbClusterId = polardbClustersDs.apply(polardbClustersDs => polardbClustersDs.clusters?.[0]?.id);
- * ```
+ * > **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
  */
 export function getClusters(args?: GetClustersArgs, opts?: pulumi.InvokeOptions): Promise<GetClustersResult> {
     args = args || {};
@@ -67,7 +32,10 @@ export function getClusters(args?: GetClustersArgs, opts?: pulumi.InvokeOptions)
  */
 export interface GetClustersArgs {
     /**
-     * Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      */
     dbType?: string;
     /**
@@ -99,16 +67,19 @@ export interface GetClustersArgs {
  */
 export interface GetClustersResult {
     /**
-     * A list of PolarDB clusters. Each element contains the following attributes:
+     * A list of PolarDB clusters.
      */
     readonly clusters: outputs.polardb.GetClustersCluster[];
     /**
-     * Database type. Value options: MySQL, PostgreSQL and Oracle.
+     * (String) Database type. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      */
     readonly dbType?: string;
     readonly descriptionRegex?: string;
     /**
-     * A list of RDS cluster descriptions.
+     * (List) A list of RDS cluster descriptions.
      */
     readonly descriptions: string[];
     /**
@@ -116,12 +87,12 @@ export interface GetClustersResult {
      */
     readonly id: string;
     /**
-     * A list of RDS cluster IDs.
+     * (List) A list of RDS cluster IDs.
      */
     readonly ids: string[];
     readonly outputFile?: string;
     /**
-     * Status of the cluster.
+     * (String) Status of the cluster.
      */
     readonly status?: string;
     readonly tags?: {[key: string]: string};
@@ -132,42 +103,7 @@ export interface GetClustersResult {
  *
  * > **NOTE:** Available since v1.66.0+.
  *
- * ## Example Usage
- *
- * ```typescript
- * import * as pulumi from "@pulumi/pulumi";
- * import * as alicloud from "@pulumi/alicloud";
- *
- * const _this = alicloud.polardb.getNodeClasses({
- *     dbType: "MySQL",
- *     dbVersion: "8.0",
- *     payType: "PostPaid",
- *     category: "Normal",
- * });
- * const _default = new alicloud.vpc.Network("default", {
- *     vpcName: "terraform-example",
- *     cidrBlock: "172.16.0.0/16",
- * });
- * const defaultSwitch = new alicloud.vpc.Switch("default", {
- *     vpcId: _default.id,
- *     cidrBlock: "172.16.0.0/24",
- *     zoneId: _this.then(_this => _this.classes?.[0]?.zoneId),
- *     vswitchName: "terraform-example",
- * });
- * const cluster = new alicloud.polardb.Cluster("cluster", {
- *     dbType: "MySQL",
- *     dbVersion: "8.0",
- *     payType: "PostPaid",
- *     dbNodeCount: 2,
- *     dbNodeClass: _this.then(_this => _this.classes?.[0]?.supportedEngines?.[0]?.availableResources?.[0]?.dbNodeClass),
- *     vswitchId: defaultSwitch.id,
- * });
- * const polardbClustersDs = alicloud.polardb.getClustersOutput({
- *     descriptionRegex: cluster.id,
- *     status: "Running",
- * });
- * export const firstPolardbClusterId = polardbClustersDs.apply(polardbClustersDs => polardbClustersDs.clusters?.[0]?.id);
- * ```
+ * > **NOTE:** The data source calls `DescribeDBClusterEndpoints` for each matched cluster to fill `connectionString` and `port`, so the RAM user must be granted the `polardb:DescribeDBClusterEndpoints` action in addition to `polardb:DescribeDBClusters`. If that endpoint query fails with a permission, throttling, network or other service error, the whole data source query fails instead of returning empty values. Only a cluster that really has no private endpoint keeps both attributes empty.
  */
 export function getClustersOutput(args?: GetClustersOutputArgs, opts?: pulumi.InvokeOutputOptions): pulumi.Output<GetClustersResult> {
     args = args || {};
@@ -187,7 +123,10 @@ export function getClustersOutput(args?: GetClustersOutputArgs, opts?: pulumi.In
  */
 export interface GetClustersOutputArgs {
     /**
-     * Database type. Options are `MySQL`, `Oracle` and `PostgreSQL`. If no value is specified, all types are returned.
+     * Database type. If no value is specified, all types are returned. Supported values:
+     * - `MySQL`: PolarDB for MySQL.
+     * - `PostgreSQL`: PolarDB for PostgreSQL.
+     * - `Oracle`: PolarDB for Oracle.
      */
     dbType?: pulumi.Input<string | undefined>;
     /**

@@ -17,52 +17,52 @@ public final class GetCommandsCommandInvokeDesktop {
      */
     private String desktopId;
     /**
-     * @return Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+     * @return (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
      * 
      */
     private Integer dropped;
     /**
-     * @return Command of the Failure Or Perform the Reason for the Failure of the Code.
+     * @return (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
      * 
      */
     private String errorCode;
     /**
-     * @return Command of the Failure Or Perform the Reason for the Failure of the Details.
+     * @return (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
      * 
      */
     private String errorInfo;
     /**
-     * @return Command of the Failure Or Perform the Reason for the Failure of the Details.
+     * @return (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
      * 
      */
     private String exitCode;
     /**
-     * @return The Script Process until the End of Time.
+     * @return (String) The Script Process until the End of Time.
      * 
      */
     private String finishTime;
     /**
-     * @return A Single Cloud Desktop Script Progress Status.
+     * @return (String) A Single Cloud Desktop Script Progress Status.
      * 
      */
     private String invocationStatus;
     /**
-     * @return Script the Output of the Process.
+     * @return (String) Script the Output of the Process.
      * 
      */
     private String output;
     /**
-     * @return Command in the Desktop Implementation.
+     * @return (Int) Command in the Desktop Implementation.
      * 
      */
     private Integer repeats;
     /**
-     * @return The Script Process on the Desktop, in the Start Timing of the Execution.
+     * @return (String) The Script Process on the Desktop, in the Start Timing of the Execution.
      * 
      */
     private String startTime;
     /**
-     * @return If You Use the invocation Indicates That the Call of the Time.
+     * @return (String) If You Use the invocation Indicates That the Call of the Time.
      * 
      */
     private String stopTime;
@@ -76,70 +76,70 @@ public final class GetCommandsCommandInvokeDesktop {
         return this.desktopId;
     }
     /**
-     * @return Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
+     * @return (Int) Output Field Text Length Exceeds 24 KB of Truncated Discarded Text Length.
      * 
      */
     public Integer dropped() {
         return this.dropped;
     }
     /**
-     * @return Command of the Failure Or Perform the Reason for the Failure of the Code.
+     * @return (String) Command of the Failure Or Perform the Reason for the Failure of the Code.
      * 
      */
     public String errorCode() {
         return this.errorCode;
     }
     /**
-     * @return Command of the Failure Or Perform the Reason for the Failure of the Details.
+     * @return (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
      * 
      */
     public String errorInfo() {
         return this.errorInfo;
     }
     /**
-     * @return Command of the Failure Or Perform the Reason for the Failure of the Details.
+     * @return (String) Command of the Failure Or Perform the Reason for the Failure of the Details.
      * 
      */
     public String exitCode() {
         return this.exitCode;
     }
     /**
-     * @return The Script Process until the End of Time.
+     * @return (String) The Script Process until the End of Time.
      * 
      */
     public String finishTime() {
         return this.finishTime;
     }
     /**
-     * @return A Single Cloud Desktop Script Progress Status.
+     * @return (String) A Single Cloud Desktop Script Progress Status.
      * 
      */
     public String invocationStatus() {
         return this.invocationStatus;
     }
     /**
-     * @return Script the Output of the Process.
+     * @return (String) Script the Output of the Process.
      * 
      */
     public String output() {
         return this.output;
     }
     /**
-     * @return Command in the Desktop Implementation.
+     * @return (Int) Command in the Desktop Implementation.
      * 
      */
     public Integer repeats() {
         return this.repeats;
     }
     /**
-     * @return The Script Process on the Desktop, in the Start Timing of the Execution.
+     * @return (String) The Script Process on the Desktop, in the Start Timing of the Execution.
      * 
      */
     public String startTime() {
         return this.startTime;
     }
     /**
-     * @return If You Use the invocation Indicates That the Call of the Time.
+     * @return (String) If You Use the invocation Indicates That the Call of the Time.
      * 
      */
     public String stopTime() {

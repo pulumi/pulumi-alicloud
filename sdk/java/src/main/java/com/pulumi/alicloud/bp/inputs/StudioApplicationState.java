@@ -64,14 +64,14 @@ public final class StudioApplicationState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The instance list. Support the creation of instances in the existing vpc under the application. See the following `Block instances`.
+     * The instance list. Support the creation of instances in the existing vpc under the application. See `instances` below.
      * 
      */
     @Import(name="instances")
     private @Nullable Output<List<StudioApplicationInstanceArgs>> instances;
 
     /**
-     * @return The instance list. Support the creation of instances in the existing vpc under the application. See the following `Block instances`.
+     * @return The instance list. Support the creation of instances in the existing vpc under the application. See `instances` below.
      * 
      */
     public Optional<Output<List<StudioApplicationInstanceArgs>>> instances() {
@@ -94,14 +94,14 @@ public final class StudioApplicationState extends com.pulumi.resources.ResourceA
     }
 
     /**
-     * The status of the Application.
+     * (String) The status of the Application.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Application.
+     * @return (String) The status of the Application.
      * 
      */
     public Optional<Output<String>> status() {
@@ -233,7 +233,7 @@ public final class StudioApplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param instances The instance list. Support the creation of instances in the existing vpc under the application. See the following `Block instances`.
+         * @param instances The instance list. Support the creation of instances in the existing vpc under the application. See `instances` below.
          * 
          * @return builder
          * 
@@ -244,7 +244,7 @@ public final class StudioApplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param instances The instance list. Support the creation of instances in the existing vpc under the application. See the following `Block instances`.
+         * @param instances The instance list. Support the creation of instances in the existing vpc under the application. See `instances` below.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class StudioApplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param instances The instance list. Support the creation of instances in the existing vpc under the application. See the following `Block instances`.
+         * @param instances The instance list. Support the creation of instances in the existing vpc under the application. See `instances` below.
          * 
          * @return builder
          * 
@@ -285,7 +285,7 @@ public final class StudioApplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the Application.
+         * @param status (String) The status of the Application.
          * 
          * @return builder
          * 
@@ -296,7 +296,7 @@ public final class StudioApplicationState extends com.pulumi.resources.ResourceA
         }
 
         /**
-         * @param status The status of the Application.
+         * @param status (String) The status of the Application.
          * 
          * @return builder
          * 

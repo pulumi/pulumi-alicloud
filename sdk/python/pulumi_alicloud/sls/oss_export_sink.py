@@ -117,12 +117,12 @@ class _OssExportSinkState:
         Input properties used for looking up and filtering OssExportSink resources.
 
         :param pulumi.Input['OssExportSinkConfigurationArgs'] configuration: OSSExportConfiguration See `configuration` below.
-        :param pulumi.Input[_builtins.int] create_time: Creation time. Example value: 1718787534
+        :param pulumi.Input[_builtins.int] create_time: (Int) Creation time. Example value: 1718787534
         :param pulumi.Input[_builtins.str] description: The description of the job.
         :param pulumi.Input[_builtins.str] display_name: The display name of the job.
         :param pulumi.Input[_builtins.str] job_name: The unique identifier of the OSS data shipping job.
         :param pulumi.Input[_builtins.str] project: The name of the project.
-        :param pulumi.Input[_builtins.str] status: The status of the post task. Example value: RUNNING
+        :param pulumi.Input[_builtins.str] status: (String) The status of the post task. Example value: RUNNING
         """
         if configuration is not None:
             pulumi.set(__self__, "configuration", configuration)
@@ -155,7 +155,7 @@ class _OssExportSinkState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        Creation time. Example value: 1718787534
+        (Int) Creation time. Example value: 1718787534
         """
         return pulumi.get(self, "create_time")
 
@@ -215,7 +215,7 @@ class _OssExportSinkState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the post task. Example value: RUNNING
+        (String) The status of the post task. Example value: RUNNING
         """
         return pulumi.get(self, "status")
 
@@ -244,6 +244,8 @@ class OssExportSink(pulumi.CustomResource):
         For information about Log Service (SLS) Oss Export Sink and how to use it, see [What is Oss Export Sink](https://www.alibabacloud.com/help/en/sls/developer-reference/api-sls-2020-12-30-createossexport).
 
         > **NOTE:** Available since v1.237.0.
+
+        > **NOTE:** `sls.OssExportSink` and `log.OssExport` provide the same capability of shipping data from a Logstore to OSS. This resource is based on the new SLS OSS export interface (CreateOSSExport of SLS API 2020-12-30), while `log.OssExport` is based on the old interface and is no longer maintained. It is recommended to use this resource for new configurations. For details about the deprecated `log.OssExport`, see alicloud_log_oss_export.
 
         ## Example Usage
 
@@ -303,7 +305,7 @@ class OssExportSink(pulumi.CustomResource):
                     }),
                     "buffer_interval": "300",
                     "buffer_size": "256",
-                    "endpoint": "https://oss-cn-shanghai-internal.aliyuncs.com",
+                    "endpoint": "https://oss-cn-hangzhou-internal.aliyuncs.com",
                 },
                 "from_time": 1732165733,
                 "to_time": 1732166733,
@@ -346,6 +348,8 @@ class OssExportSink(pulumi.CustomResource):
 
         > **NOTE:** Available since v1.237.0.
 
+        > **NOTE:** `sls.OssExportSink` and `log.OssExport` provide the same capability of shipping data from a Logstore to OSS. This resource is based on the new SLS OSS export interface (CreateOSSExport of SLS API 2020-12-30), while `log.OssExport` is based on the old interface and is no longer maintained. It is recommended to use this resource for new configurations. For details about the deprecated `log.OssExport`, see alicloud_log_oss_export.
+
         ## Example Usage
 
         Basic Usage
@@ -404,7 +408,7 @@ class OssExportSink(pulumi.CustomResource):
                     }),
                     "buffer_interval": "300",
                     "buffer_size": "256",
-                    "endpoint": "https://oss-cn-shanghai-internal.aliyuncs.com",
+                    "endpoint": "https://oss-cn-hangzhou-internal.aliyuncs.com",
                 },
                 "from_time": 1732165733,
                 "to_time": 1732166733,
@@ -493,12 +497,12 @@ class OssExportSink(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[Union['OssExportSinkConfigurationArgs', 'OssExportSinkConfigurationArgsDict', 'outputs.OssExportSinkConfiguration']] configuration: OSSExportConfiguration See `configuration` below.
-        :param pulumi.Input[_builtins.int] create_time: Creation time. Example value: 1718787534
+        :param pulumi.Input[_builtins.int] create_time: (Int) Creation time. Example value: 1718787534
         :param pulumi.Input[_builtins.str] description: The description of the job.
         :param pulumi.Input[_builtins.str] display_name: The display name of the job.
         :param pulumi.Input[_builtins.str] job_name: The unique identifier of the OSS data shipping job.
         :param pulumi.Input[_builtins.str] project: The name of the project.
-        :param pulumi.Input[_builtins.str] status: The status of the post task. Example value: RUNNING
+        :param pulumi.Input[_builtins.str] status: (String) The status of the post task. Example value: RUNNING
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -545,7 +549,7 @@ class OssExportSink(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        Creation time. Example value: 1718787534
+        (Int) Creation time. Example value: 1718787534
         """
         return pulumi.get(self, "create_time")
 
@@ -585,7 +589,7 @@ class OssExportSink(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the post task. Example value: RUNNING
+        (String) The status of the post task. Example value: RUNNING
         """
         return pulumi.get(self, "status")
 

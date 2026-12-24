@@ -25,6 +25,7 @@ class GatewayEnhancedVpnGatewayArgs:
                  description: pulumi.Input[Optional[_builtins.str]] = None,
                  disaster_recovery_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  network_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpn_gateway_name: pulumi.Input[Optional[_builtins.str]] = None,
                  vpn_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -32,15 +33,18 @@ class GatewayEnhancedVpnGatewayArgs:
         """
         The set of arguments for constructing a GatewayEnhancedVpnGateway resource.
 
-        :param pulumi.Input[_builtins.str] gateway_type: VPN gateway type
+        :param pulumi.Input[_builtins.str] gateway_type: The VPN gateway type. Supported values:
+               - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the VPN gateway belongs.
         :param pulumi.Input[_builtins.bool] auto_propagate: Specifies whether to automatically propagate BGP routes to the VPC
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.str] network_type: Type of Gateway
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Supported values:
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The Type of Vpn
+        :param pulumi.Input[_builtins.str] vpn_type: The type of the enhanced VPN gateway. Supported values:
+               - `Normal`: Normal type (default).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         pulumi.set(__self__, "gateway_type", gateway_type)
@@ -53,6 +57,8 @@ class GatewayEnhancedVpnGatewayArgs:
             pulumi.set(__self__, "disaster_recovery_vswitch_id", disaster_recovery_vswitch_id)
         if network_type is not None:
             pulumi.set(__self__, "network_type", network_type)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if tags is not None:
             pulumi.set(__self__, "tags", tags)
         if vpn_gateway_name is not None:
@@ -66,7 +72,8 @@ class GatewayEnhancedVpnGatewayArgs:
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> pulumi.Input[_builtins.str]:
         """
-        VPN gateway type
+        The VPN gateway type. Supported values:
+        - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -126,13 +133,25 @@ class GatewayEnhancedVpnGatewayArgs:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of Gateway
+        The network type of the VPN gateway. Supported values:
         """
         return pulumi.get(self, "network_type")
 
     @network_type.setter
     def network_type(self, value: pulumi.Input[Optional[_builtins.str]]):
         pulumi.set(self, "network_type", value)
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
 
     @_builtins.property
     @pulumi.getter
@@ -162,7 +181,8 @@ class GatewayEnhancedVpnGatewayArgs:
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Type of Vpn
+        The type of the enhanced VPN gateway. Supported values:
+        - `Normal`: Normal type (default).
         """
         return pulumi.get(self, "vpn_type")
 
@@ -192,6 +212,7 @@ class _GatewayEnhancedVpnGatewayState:
                  disaster_recovery_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_type: pulumi.Input[Optional[_builtins.str]] = None,
                  network_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  status: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -202,16 +223,19 @@ class _GatewayEnhancedVpnGatewayState:
         Input properties used for looking up and filtering GatewayEnhancedVpnGateway resources.
 
         :param pulumi.Input[_builtins.bool] auto_propagate: Specifies whether to automatically propagate BGP routes to the VPC
-        :param pulumi.Input[_builtins.int] create_time: The time when the VPN gateway was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the VPN gateway was created.
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.str] gateway_type: VPN gateway type
-        :param pulumi.Input[_builtins.str] network_type: Type of Gateway
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] gateway_type: The VPN gateway type. Supported values:
+               - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Supported values:
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the VPN gateway belongs.
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The Type of Vpn
+        :param pulumi.Input[_builtins.str] vpn_type: The type of the enhanced VPN gateway. Supported values:
+               - `Normal`: Normal type (default).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         if auto_propagate is not None:
@@ -226,6 +250,8 @@ class _GatewayEnhancedVpnGatewayState:
             pulumi.set(__self__, "gateway_type", gateway_type)
         if network_type is not None:
             pulumi.set(__self__, "network_type", network_type)
+        if resource_group_id is not None:
+            pulumi.set(__self__, "resource_group_id", resource_group_id)
         if status is not None:
             pulumi.set(__self__, "status", status)
         if tags is not None:
@@ -255,7 +281,7 @@ class _GatewayEnhancedVpnGatewayState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The time when the VPN gateway was created.
+        (Int) The time when the VPN gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -291,7 +317,8 @@ class _GatewayEnhancedVpnGatewayState:
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        VPN gateway type
+        The VPN gateway type. Supported values:
+        - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -303,7 +330,7 @@ class _GatewayEnhancedVpnGatewayState:
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Type of Gateway
+        The network type of the VPN gateway. Supported values:
         """
         return pulumi.get(self, "network_type")
 
@@ -312,10 +339,22 @@ class _GatewayEnhancedVpnGatewayState:
         pulumi.set(self, "network_type", value)
 
     @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Input[Optional[_builtins.str]]:
+        """
+        The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        """
+        return pulumi.get(self, "resource_group_id")
+
+    @resource_group_id.setter
+    def resource_group_id(self, value: pulumi.Input[Optional[_builtins.str]]):
+        pulumi.set(self, "resource_group_id", value)
+
+    @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -363,7 +402,8 @@ class _GatewayEnhancedVpnGatewayState:
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The Type of Vpn
+        The type of the enhanced VPN gateway. Supported values:
+        - `Normal`: Normal type (default).
         """
         return pulumi.get(self, "vpn_type")
 
@@ -395,6 +435,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
                  disaster_recovery_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_type: pulumi.Input[Optional[_builtins.str]] = None,
                  network_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vpn_gateway_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -470,12 +511,15 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
         :param pulumi.Input[_builtins.bool] auto_propagate: Specifies whether to automatically propagate BGP routes to the VPC
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.str] gateway_type: VPN gateway type
-        :param pulumi.Input[_builtins.str] network_type: Type of Gateway
+        :param pulumi.Input[_builtins.str] gateway_type: The VPN gateway type. Supported values:
+               - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Supported values:
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the VPN gateway belongs.
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The Type of Vpn
+        :param pulumi.Input[_builtins.str] vpn_type: The type of the enhanced VPN gateway. Supported values:
+               - `Normal`: Normal type (default).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         ...
@@ -568,6 +612,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
                  disaster_recovery_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
                  gateway_type: pulumi.Input[Optional[_builtins.str]] = None,
                  network_type: pulumi.Input[Optional[_builtins.str]] = None,
+                 resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
                  tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
                  vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
                  vpn_gateway_name: pulumi.Input[Optional[_builtins.str]] = None,
@@ -589,6 +634,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
                 raise TypeError("Missing required property 'gateway_type'")
             __props__.__dict__["gateway_type"] = gateway_type
             __props__.__dict__["network_type"] = network_type
+            __props__.__dict__["resource_group_id"] = resource_group_id
             __props__.__dict__["tags"] = tags
             if vpc_id is None and not opts.urn:
                 raise TypeError("Missing required property 'vpc_id'")
@@ -614,6 +660,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
             disaster_recovery_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
             gateway_type: pulumi.Input[Optional[_builtins.str]] = None,
             network_type: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -628,16 +675,19 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.bool] auto_propagate: Specifies whether to automatically propagate BGP routes to the VPC
-        :param pulumi.Input[_builtins.int] create_time: The time when the VPN gateway was created.
+        :param pulumi.Input[_builtins.int] create_time: (Int) The time when the VPN gateway was created.
         :param pulumi.Input[_builtins.str] description: The description of the VPN gateway.
         :param pulumi.Input[_builtins.str] disaster_recovery_vswitch_id: The ID of the backup VSwitch to which the VPN gateway is attached.
-        :param pulumi.Input[_builtins.str] gateway_type: VPN gateway type
-        :param pulumi.Input[_builtins.str] network_type: Type of Gateway
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] gateway_type: The VPN gateway type. Supported values:
+               - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
+        :param pulumi.Input[_builtins.str] network_type: The network type of the VPN gateway. Supported values:
+        :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The Tag of
         :param pulumi.Input[_builtins.str] vpc_id: The ID of the VPC to which the VPN gateway belongs.
         :param pulumi.Input[_builtins.str] vpn_gateway_name: The name of the VPN gateway.
-        :param pulumi.Input[_builtins.str] vpn_type: The Type of Vpn
+        :param pulumi.Input[_builtins.str] vpn_type: The type of the enhanced VPN gateway. Supported values:
+               - `Normal`: Normal type (default).
         :param pulumi.Input[_builtins.str] vswitch_id: The ID of the VSwitch to which the VPN gateway is attached.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -650,6 +700,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
         __props__.__dict__["disaster_recovery_vswitch_id"] = disaster_recovery_vswitch_id
         __props__.__dict__["gateway_type"] = gateway_type
         __props__.__dict__["network_type"] = network_type
+        __props__.__dict__["resource_group_id"] = resource_group_id
         __props__.__dict__["status"] = status
         __props__.__dict__["tags"] = tags
         __props__.__dict__["vpc_id"] = vpc_id
@@ -667,6 +718,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
             disaster_recovery_vswitch_id: pulumi.Input[Optional[_builtins.str]] = None,
             gateway_type: pulumi.Input[Optional[_builtins.str]] = None,
             network_type: pulumi.Input[Optional[_builtins.str]] = None,
+            resource_group_id: pulumi.Input[Optional[_builtins.str]] = None,
             status: pulumi.Input[Optional[_builtins.str]] = None,
             tags: pulumi.Input[Optional[Mapping[str, pulumi.Input[_builtins.str]]]] = None,
             vpc_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -680,6 +732,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
         __props__["disasterRecoveryVswitchId"] = disaster_recovery_vswitch_id
         __props__["gatewayType"] = gateway_type
         __props__["networkType"] = network_type
+        __props__["resourceGroupId"] = resource_group_id
         __props__["status"] = status
         __props__["tags"] = tags
         __props__["vpcId"] = vpc_id
@@ -700,7 +753,7 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.int]:
         """
-        The time when the VPN gateway was created.
+        (Int) The time when the VPN gateway was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -724,7 +777,8 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
     @pulumi.getter(name="gatewayType")
     def gateway_type(self) -> pulumi.Output[_builtins.str]:
         """
-        VPN gateway type
+        The VPN gateway type. Supported values:
+        - `Enhanced.SiteToSite`: Enhanced site-to-site VPN gateway, which supports IPsec-VPN only.
         """
         return pulumi.get(self, "gateway_type")
 
@@ -732,15 +786,23 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
     @pulumi.getter(name="networkType")
     def network_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        Type of Gateway
+        The network type of the VPN gateway. Supported values:
         """
         return pulumi.get(self, "network_type")
+
+    @_builtins.property
+    @pulumi.getter(name="resourceGroupId")
+    def resource_group_id(self) -> pulumi.Output[_builtins.str]:
+        """
+        The ID of the resource group to which the VPN gateway belongs. If not specified, the default resource group is used. Changing this parameter migrates the gateway to the new resource group in place via `MoveVpnResourceGroup`; the instance ID is preserved and the resource groups of the associated IPsec connections are updated together. Available since v2.5.0.
+        """
+        return pulumi.get(self, "resource_group_id")
 
     @_builtins.property
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -772,7 +834,8 @@ class GatewayEnhancedVpnGateway(pulumi.CustomResource):
     @pulumi.getter(name="vpnType")
     def vpn_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The Type of Vpn
+        The type of the enhanced VPN gateway. Supported values:
+        - `Normal`: Normal type (default).
         """
         return pulumi.get(self, "vpn_type")
 

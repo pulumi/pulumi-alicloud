@@ -11,98 +11,98 @@ import java.util.Objects;
 @CustomType
 public final class GetExpressSyncsSync {
     /**
-     * @return The name of the OSS Bucket.
+     * @return (String) The name of the OSS Bucket.
      * 
      */
     private String bucketName;
     /**
-     * @return The prefix of the OSS Bucket.
+     * @return (String) The prefix of the OSS Bucket.
      * 
      */
     private String bucketPrefix;
     /**
-     * @return The region of the OSS Bucket.
+     * @return (String) The region of the OSS Bucket.
      * 
      */
     private String bucketRegion;
     /**
-     * @return The description of the Express Sync.
+     * @return (String) The description of the Express Sync.
      * 
      */
     private String description;
     /**
-     * @return The ID of the Express Sync.
+     * @return (String) The ID of the Express Sync.
      * 
      */
     private String expressSyncId;
     /**
-     * @return The name of the Express Sync.
+     * @return (String) The name of the Express Sync.
      * 
      */
     private String expressSyncName;
     /**
-     * @return The resource ID in terraform of Express Sync. The value is formate as &lt;express_sync_id&gt;.
+     * @return (String) The resource ID in terraform of Express Sync. The value is formate as `&lt;express_sync_id&gt;`.
      * 
      */
     private String id;
     /**
-     * @return The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+     * @return (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
      * 
      */
     private String mnsTopic;
 
     private GetExpressSyncsSync() {}
     /**
-     * @return The name of the OSS Bucket.
+     * @return (String) The name of the OSS Bucket.
      * 
      */
     public String bucketName() {
         return this.bucketName;
     }
     /**
-     * @return The prefix of the OSS Bucket.
+     * @return (String) The prefix of the OSS Bucket.
      * 
      */
     public String bucketPrefix() {
         return this.bucketPrefix;
     }
     /**
-     * @return The region of the OSS Bucket.
+     * @return (String) The region of the OSS Bucket.
      * 
      */
     public String bucketRegion() {
         return this.bucketRegion;
     }
     /**
-     * @return The description of the Express Sync.
+     * @return (String) The description of the Express Sync.
      * 
      */
     public String description() {
         return this.description;
     }
     /**
-     * @return The ID of the Express Sync.
+     * @return (String) The ID of the Express Sync.
      * 
      */
     public String expressSyncId() {
         return this.expressSyncId;
     }
     /**
-     * @return The name of the Express Sync.
+     * @return (String) The name of the Express Sync.
      * 
      */
     public String expressSyncName() {
         return this.expressSyncName;
     }
     /**
-     * @return The resource ID in terraform of Express Sync. The value is formate as &lt;express_sync_id&gt;.
+     * @return (String) The resource ID in terraform of Express Sync. The value is formate as `&lt;express_sync_id&gt;`.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
+     * @return (String) The name of the message topic (Topic) corresponding to the Express Sync in the Alibaba Cloud Message Service MNS.
      * 
      */
     public String mnsTopic() {

@@ -100,14 +100,14 @@ public class BasicDefenseThreshold extends com.pulumi.resources.CustomResource {
         return this.bps;
     }
     /**
-     * The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * The type of the threshold to query. Valid values: `defense`.
      * 
      */
     @Export(name="ddosType", refs={String.class}, tree="[0]")
     private Output<String> ddosType;
 
     /**
-     * @return The type of the threshold to query. Valid values: `defense`,`blackhole`.
+     * @return The type of the threshold to query. Valid values: `defense`.
      * 
      */
     public Output<String> ddosType() {
@@ -128,14 +128,14 @@ public class BasicDefenseThreshold extends com.pulumi.resources.CustomResource {
         return this.instanceId;
     }
     /**
-     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      * 
      */
     @Export(name="instanceType", refs={String.class}, tree="[0]")
     private Output<String> instanceType;
 
     /**
-     * @return The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`.
+     * @return The instance type of the public IP address asset. Value: `ecs`,`slb`,`eip`. Valid values: `ecs`, `slb`, `eip`.
      * 
      */
     public Output<String> instanceType() {
@@ -170,28 +170,28 @@ public class BasicDefenseThreshold extends com.pulumi.resources.CustomResource {
         return this.isAuto;
     }
     /**
-     * The maximum traffic scrubbing threshold. Unit: Mbit/s.
+     * (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
      * 
      */
     @Export(name="maxBps", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxBps;
 
     /**
-     * @return The maximum traffic scrubbing threshold. Unit: Mbit/s.
+     * @return (Int) The maximum traffic scrubbing threshold. Unit: Mbit/s.
      * 
      */
     public Output<Integer> maxBps() {
         return this.maxBps;
     }
     /**
-     * The maximum packet scrubbing threshold. Unit: pps.
+     * (Int) The maximum packet scrubbing threshold. Unit: pps.
      * 
      */
     @Export(name="maxPps", refs={Integer.class}, tree="[0]")
     private Output<Integer> maxPps;
 
     /**
-     * @return The maximum packet scrubbing threshold. Unit: pps.
+     * @return (Int) The maximum packet scrubbing threshold. Unit: pps.
      * 
      */
     public Output<Integer> maxPps() {

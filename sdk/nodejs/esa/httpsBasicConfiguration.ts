@@ -105,49 +105,36 @@ export class HttpsBasicConfiguration extends pulumi.CustomResource {
     declare public readonly ciphersuite: pulumi.Output<string | undefined>;
     /**
      * Cipher suite group. Default is all cipher suites. Possible values:
-     * - all: All cipher suites.
-     * - strict: Strong cipher suites.
-     * - custom: Custom cipher suites.
      */
     declare public readonly ciphersuiteGroup: pulumi.Output<string | undefined>;
     /**
-     * ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+     * (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
      */
     declare public /*out*/ readonly configId: pulumi.Output<number>;
     /**
      * Indicates whether HTTP2 is enabled. Default is on. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     declare public readonly http2: pulumi.Output<string | undefined>;
     /**
      * Whether to enable HTTP3, which is enabled by default. The value can be:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     declare public readonly http3: pulumi.Output<string | undefined>;
     /**
      * Whether to enable HTTPS. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     declare public readonly https: pulumi.Output<string | undefined>;
     /**
      * Indicates whether OCSP is enabled. Default is off. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     declare public readonly ocspStapling: pulumi.Output<string | undefined>;
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-     * -  Match all incoming requests: value set to true
-     * -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
      */
     declare public readonly rule: pulumi.Output<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      */
     declare public readonly ruleEnable: pulumi.Output<string | undefined>;
     /**
@@ -159,31 +146,23 @@ export class HttpsBasicConfiguration extends pulumi.CustomResource {
      */
     declare public readonly sequence: pulumi.Output<number>;
     /**
-     * Site ID, which can be obtained by calling the ListSites interface.
+     * Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
      */
     declare public readonly siteId: pulumi.Output<string>;
     /**
      * Whether to enable TLS1.0. Default is disabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     declare public readonly tls10: pulumi.Output<string | undefined>;
     /**
      * Whether to enable TLS1.1. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     declare public readonly tls11: pulumi.Output<string | undefined>;
     /**
      * Whether to enable TLS1.2. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     declare public readonly tls12: pulumi.Output<string | undefined>;
     /**
      * Whether to enable TLS1.3. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     declare public readonly tls13: pulumi.Output<string | undefined>;
 
@@ -253,49 +232,36 @@ export interface HttpsBasicConfigurationState {
     ciphersuite?: pulumi.Input<string | undefined>;
     /**
      * Cipher suite group. Default is all cipher suites. Possible values:
-     * - all: All cipher suites.
-     * - strict: Strong cipher suites.
-     * - custom: Custom cipher suites.
      */
     ciphersuiteGroup?: pulumi.Input<string | undefined>;
     /**
-     * ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
+     * (Int) ConfigId of the configuration, which can be obtained by calling the [ListHttpsBasicConfigurations](https://www.alibabacloud.com/help/en/doc-detail/2867470.html) interface.
      */
     configId?: pulumi.Input<number | undefined>;
     /**
      * Indicates whether HTTP2 is enabled. Default is on. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     http2?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable HTTP3, which is enabled by default. The value can be:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     http3?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable HTTPS. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     https?: pulumi.Input<string | undefined>;
     /**
      * Indicates whether OCSP is enabled. Default is off. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     ocspStapling?: pulumi.Input<string | undefined>;
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-     * -  Match all incoming requests: value set to true
-     * -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
      */
     rule?: pulumi.Input<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**
@@ -307,31 +273,23 @@ export interface HttpsBasicConfigurationState {
      */
     sequence?: pulumi.Input<number | undefined>;
     /**
-     * Site ID, which can be obtained by calling the ListSites interface.
+     * Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
      */
     siteId?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable TLS1.0. Default is disabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls10?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable TLS1.1. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls11?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable TLS1.2. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls12?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable TLS1.3. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls13?: pulumi.Input<string | undefined>;
 }
@@ -346,45 +304,32 @@ export interface HttpsBasicConfigurationArgs {
     ciphersuite?: pulumi.Input<string | undefined>;
     /**
      * Cipher suite group. Default is all cipher suites. Possible values:
-     * - all: All cipher suites.
-     * - strict: Strong cipher suites.
-     * - custom: Custom cipher suites.
      */
     ciphersuiteGroup?: pulumi.Input<string | undefined>;
     /**
      * Indicates whether HTTP2 is enabled. Default is on. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     http2?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable HTTP3, which is enabled by default. The value can be:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     http3?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable HTTPS. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     https?: pulumi.Input<string | undefined>;
     /**
      * Indicates whether OCSP is enabled. Default is off. Possible values:
-     * - on: Enabled.
-     * - off: Disabled.
      */
     ocspStapling?: pulumi.Input<string | undefined>;
     /**
      * Rule content, using conditional expressions to match user requests. When adding global configuration, this parameter does not need to be set. There are two usage scenarios:
-     * -  Match all incoming requests: value set to true
-     * -  Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
+     * - Match all incoming requests: value set to true
+     * - Match specified request: Set the value to a custom expression, for example: (http.host eq \"video.example.com\")
      */
     rule?: pulumi.Input<string | undefined>;
     /**
      * Rule switch. When adding global configuration, this parameter does not need to be set. Value range:
-     * - on: open.
-     * - off: close.
      */
     ruleEnable?: pulumi.Input<string | undefined>;
     /**
@@ -396,31 +341,23 @@ export interface HttpsBasicConfigurationArgs {
      */
     sequence?: pulumi.Input<number | undefined>;
     /**
-     * Site ID, which can be obtained by calling the ListSites interface.
+     * Site ID, which can be obtained by calling the [ListSites](https://www.alibabacloud.com/help/en/edge-security-acceleration/esa/api-esa-2024-09-10-listsites) interface.
      */
     siteId: pulumi.Input<string>;
     /**
      * Whether to enable TLS1.0. Default is disabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls10?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable TLS1.1. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls11?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable TLS1.2. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls12?: pulumi.Input<string | undefined>;
     /**
      * Whether to enable TLS1.3. Default is enabled. Possible values:
-     * - on: Enable.
-     * - off: Disable.
      */
     tls13?: pulumi.Input<string | undefined>;
 }

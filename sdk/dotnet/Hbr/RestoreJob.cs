@@ -16,6 +16,8 @@ namespace Pulumi.AliCloud.Hbr
     /// 
     /// &gt; **NOTE:** Available since v1.133.0.
     /// 
+    /// &gt; **NOTE:** Creating a restore job succeeds once the job is accepted by the service (`RUNNING`) or already `COMPLETE`; the `Create` timeout only bounds this acceptance wait (default 3 minutes). If the job reaches `PARTIAL_COMPLETE` (partially successful per the HBR API), `FAILED`, `CANCELED` or `EXPIRED` within that window, creation fails with that terminal status; otherwise the terminal status is reflected by the `Status` attribute on refresh.
+    /// 
     /// ## Example Usage
     /// 
     /// Basic Usage
@@ -106,6 +108,40 @@ namespace Pulumi.AliCloud.Hbr
     /// });
     /// ```
     /// 
+    /// CPFS Agentless Restore
+    /// 
+    /// This example restores an existing CPFS backup point to a target CPFS file system. Set the vault, snapshot ID, snapshot hash and target file system variables to values from your existing CPFS backup infrastructure.
+    /// 
+    /// ```csharp
+    /// using System.Collections.Generic;
+    /// using System.Linq;
+    /// using Pulumi;
+    /// using AliCloud = Pulumi.AliCloud;
+    /// 
+    /// return await Deployment.RunAsync(() =&gt; 
+    /// {
+    ///     var config = new Config();
+    ///     // The ID of the backup vault that stores the CPFS snapshot.
+    ///     var cpfsVaultId = config.Require("cpfsVaultId");
+    ///     // The ID of the CPFS snapshot to restore.
+    ///     var cpfsSnapshotId = config.Require("cpfsSnapshotId");
+    ///     // The hash of the CPFS snapshot to restore.
+    ///     var cpfsSnapshotHash = config.Require("cpfsSnapshotHash");
+    ///     // The ID of the target CPFS file system.
+    ///     var cpfsTargetFileSystemId = config.Require("cpfsTargetFileSystemId");
+    ///     var cpfs = new AliCloud.Hbr.RestoreJob("cpfs", new()
+    ///     {
+    ///         VaultId = cpfsVaultId,
+    ///         SnapshotId = cpfsSnapshotId,
+    ///         SnapshotHash = cpfsSnapshotHash,
+    ///         SourceType = "CPFS",
+    ///         RestoreType = "CPFS",
+    ///         TargetFileSystemId = cpfsTargetFileSystemId,
+    ///     });
+    /// 
+    /// });
+    /// ```
+    /// 
     /// &gt; **NOTE:** This resource can only be created, cannot be modified or deleted. Therefore, any modification of the resource attribute will not affect exist resource.
     /// 
     /// 📚 Need more examples? VIEW MORE EXAMPLES
@@ -140,25 +176,29 @@ namespace Pulumi.AliCloud.Hbr
         public Output<int?> CrossAccountUserId { get; private set; } = null!;
 
         /// <summary>
-        /// The exclude path. **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The exclude path.
+        /// 
+        /// &gt; **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Output("exclude")]
         public Output<string?> Exclude { get; private set; } = null!;
 
         /// <summary>
-        /// The include path. **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while SourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The include path.
+        /// 
+        /// &gt; **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while SourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Output("include")]
         public Output<string?> Include { get; private set; } = null!;
 
         /// <summary>
-        /// Recovery options. **NOTE:** Required while SourceType equals `OSS` or `NAS`, invalid while SourceType equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
+        /// Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
         /// </summary>
         [Output("options")]
         public Output<string?> Options { get; private set; } = null!;
 
         /// <summary>
-        /// The details about the Tablestore instance. See the following `Block OtsDetail`.
+        /// The details about the Tablestore instance. See `OtsDetail` below.
         /// </summary>
         [Output("otsDetail")]
         public Output<Outputs.RestoreJobOtsDetail> OtsDetail { get; private set; } = null!;
@@ -170,7 +210,9 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> RestoreJobId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        /// The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+        /// 
+        /// &gt; **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         /// </summary>
         [Output("restoreType")]
         public Output<string> RestoreType { get; private set; } = null!;
@@ -188,19 +230,21 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string> SnapshotId { get; private set; } = null!;
 
         /// <summary>
-        /// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+        /// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
         /// </summary>
         [Output("sourceType")]
         public Output<string> SourceType { get; private set; } = null!;
 
         /// <summary>
-        /// The Restore Job Status.
+        /// (String) The Restore Job Status.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
 
         /// <summary>
-        /// The target name of OSS bucket. **NOTE:** Required while SourceType equals `OSS`,
+        /// The target name of OSS bucket.
+        /// 
+        /// &gt; **NOTE:** Required while SourceType equals `OSS`,
         /// </summary>
         [Output("targetBucket")]
         public Output<string?> TargetBucket { get; private set; } = null!;
@@ -212,10 +256,12 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> TargetClientId { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of destination File System. **NOTE:** While SourceType equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// The creation time of destination File System.
+        /// 
+        /// &gt; **NOTE:** While `SourceType` equals `NAS`, this parameter must be set. It is not required when `SourceType` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Output("targetCreateTime")]
-        public Output<string?> TargetCreateTime { get; private set; } = null!;
+        public Output<string> TargetCreateTime { get; private set; } = null!;
 
         /// <summary>
         /// The target data source ID.
@@ -224,43 +270,57 @@ namespace Pulumi.AliCloud.Hbr
         public Output<string?> TargetDataSourceId { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of destination File System. **NOTE:** Required while SourceType equals `NAS`
+        /// The ID of destination File System.
+        /// 
+        /// &gt; **NOTE:** Required while `SourceType` equals `NAS` or `CPFS`.
         /// </summary>
         [Output("targetFileSystemId")]
         public Output<string?> TargetFileSystemId { get; private set; } = null!;
 
         /// <summary>
-        /// The target ID of ECS instance. **NOTE:** Required while SourceType equals `ECS_FILE`
+        /// The target ID of ECS instance.
+        /// 
+        /// &gt; **NOTE:** Required while SourceType equals `ECS_FILE`
         /// </summary>
         [Output("targetInstanceId")]
         public Output<string?> TargetInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the Table store instance to which you want to restore data.**WARNING:** Required while SourceType equals `OTS_TABLE`.
+        /// The name of the Table store instance to which you want to restore data.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`.
         /// </summary>
         [Output("targetInstanceName")]
         public Output<string?> TargetInstanceName { get; private set; } = null!;
 
         /// <summary>
-        /// The target file path of (ECS) instance. **WARNING:** Required while SourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The target file path of (ECS) instance.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Output("targetPath")]
         public Output<string?> TargetPath { get; private set; } = null!;
 
         /// <summary>
-        /// The target prefix of the OSS object. **WARNING:** Required while SourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The target prefix of the OSS object.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Output("targetPrefix")]
         public Output<string?> TargetPrefix { get; private set; } = null!;
 
         /// <summary>
-        /// The name of the table that stores the restored data. **WARNING:** Required while SourceType equals `OTS_TABLE`.
+        /// The name of the table that stores the restored data.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`.
         /// </summary>
         [Output("targetTableName")]
         public Output<string?> TargetTableName { get; private set; } = null!;
 
         /// <summary>
-        /// The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while SourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        /// The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         /// </summary>
         [Output("targetTime")]
         public Output<string?> TargetTime { get; private set; } = null!;
@@ -342,25 +402,29 @@ namespace Pulumi.AliCloud.Hbr
         public Input<int>? CrossAccountUserId { get; set; }
 
         /// <summary>
-        /// The exclude path. **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The exclude path.
+        /// 
+        /// &gt; **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("exclude")]
         public Input<string>? Exclude { get; set; }
 
         /// <summary>
-        /// The include path. **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while SourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The include path.
+        /// 
+        /// &gt; **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while SourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("include")]
         public Input<string>? Include { get; set; }
 
         /// <summary>
-        /// Recovery options. **NOTE:** Required while SourceType equals `OSS` or `NAS`, invalid while SourceType equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
+        /// Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }
 
         /// <summary>
-        /// The details about the Tablestore instance. See the following `Block OtsDetail`.
+        /// The details about the Tablestore instance. See `OtsDetail` below.
         /// </summary>
         [Input("otsDetail")]
         public Input<Inputs.RestoreJobOtsDetailArgs>? OtsDetail { get; set; }
@@ -372,7 +436,9 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? RestoreJobId { get; set; }
 
         /// <summary>
-        /// The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        /// The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+        /// 
+        /// &gt; **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         /// </summary>
         [Input("restoreType", required: true)]
         public Input<string> RestoreType { get; set; } = null!;
@@ -390,13 +456,15 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string> SnapshotId { get; set; } = null!;
 
         /// <summary>
-        /// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+        /// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
         /// </summary>
         [Input("sourceType", required: true)]
         public Input<string> SourceType { get; set; } = null!;
 
         /// <summary>
-        /// The target name of OSS bucket. **NOTE:** Required while SourceType equals `OSS`,
+        /// The target name of OSS bucket.
+        /// 
+        /// &gt; **NOTE:** Required while SourceType equals `OSS`,
         /// </summary>
         [Input("targetBucket")]
         public Input<string>? TargetBucket { get; set; }
@@ -408,7 +476,9 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? TargetClientId { get; set; }
 
         /// <summary>
-        /// The creation time of destination File System. **NOTE:** While SourceType equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// The creation time of destination File System.
+        /// 
+        /// &gt; **NOTE:** While `SourceType` equals `NAS`, this parameter must be set. It is not required when `SourceType` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("targetCreateTime")]
         public Input<string>? TargetCreateTime { get; set; }
@@ -420,43 +490,57 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? TargetDataSourceId { get; set; }
 
         /// <summary>
-        /// The ID of destination File System. **NOTE:** Required while SourceType equals `NAS`
+        /// The ID of destination File System.
+        /// 
+        /// &gt; **NOTE:** Required while `SourceType` equals `NAS` or `CPFS`.
         /// </summary>
         [Input("targetFileSystemId")]
         public Input<string>? TargetFileSystemId { get; set; }
 
         /// <summary>
-        /// The target ID of ECS instance. **NOTE:** Required while SourceType equals `ECS_FILE`
+        /// The target ID of ECS instance.
+        /// 
+        /// &gt; **NOTE:** Required while SourceType equals `ECS_FILE`
         /// </summary>
         [Input("targetInstanceId")]
         public Input<string>? TargetInstanceId { get; set; }
 
         /// <summary>
-        /// The name of the Table store instance to which you want to restore data.**WARNING:** Required while SourceType equals `OTS_TABLE`.
+        /// The name of the Table store instance to which you want to restore data.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`.
         /// </summary>
         [Input("targetInstanceName")]
         public Input<string>? TargetInstanceName { get; set; }
 
         /// <summary>
-        /// The target file path of (ECS) instance. **WARNING:** Required while SourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The target file path of (ECS) instance.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("targetPath")]
         public Input<string>? TargetPath { get; set; }
 
         /// <summary>
-        /// The target prefix of the OSS object. **WARNING:** Required while SourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The target prefix of the OSS object.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("targetPrefix")]
         public Input<string>? TargetPrefix { get; set; }
 
         /// <summary>
-        /// The name of the table that stores the restored data. **WARNING:** Required while SourceType equals `OTS_TABLE`.
+        /// The name of the table that stores the restored data.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`.
         /// </summary>
         [Input("targetTableName")]
         public Input<string>? TargetTableName { get; set; }
 
         /// <summary>
-        /// The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while SourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        /// The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         /// </summary>
         [Input("targetTime")]
         public Input<string>? TargetTime { get; set; }
@@ -500,25 +584,29 @@ namespace Pulumi.AliCloud.Hbr
         public Input<int>? CrossAccountUserId { get; set; }
 
         /// <summary>
-        /// The exclude path. **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The exclude path.
+        /// 
+        /// &gt; **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/excludePath]`, up to 255 characters. **WARNING:** If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("exclude")]
         public Input<string>? Exclude { get; set; }
 
         /// <summary>
-        /// The include path. **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while SourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The include path.
+        /// 
+        /// &gt; **NOTE:** Invalid while SourceType equals `OSS` or `NAS`. It's a json string with format:`["/includePath"]`, Up to 255 characters. **WARNING:** The field is required while SourceType equals `OTS_TABLE` which means source table name. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("include")]
         public Input<string>? Include { get; set; }
 
         /// <summary>
-        /// Recovery options. **NOTE:** Required while SourceType equals `OSS` or `NAS`, invalid while SourceType equals `ECS_FILE`. It's a json string with format:`"{"includes":[],"excludes":[]}",`. Recovery options. When restores OTS_TABLE and real target time is the rangEnd time of the snapshot, it should be a string with format: `{"UI_TargetTime":1650032529018}`.
+        /// Recovery options, as a JSON string. For example: `{"includes":[],"excludes":[],"conflictPolicy":"OVERWRITE_EXISTING"}`.
         /// </summary>
         [Input("options")]
         public Input<string>? Options { get; set; }
 
         /// <summary>
-        /// The details about the Tablestore instance. See the following `Block OtsDetail`.
+        /// The details about the Tablestore instance. See `OtsDetail` below.
         /// </summary>
         [Input("otsDetail")]
         public Input<Inputs.RestoreJobOtsDetailGetArgs>? OtsDetail { get; set; }
@@ -530,7 +618,9 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? RestoreJobId { get; set; }
 
         /// <summary>
-        /// The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`. **Note**: Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
+        /// The type of recovery destination. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS_ROLLBACK`,`CPFS`.
+        /// 
+        /// &gt; **NOTE:** : Currently, there is a one-to-one correspondence between the data source type with the recovery destination type.
         /// </summary>
         [Input("restoreType")]
         public Input<string>? RestoreType { get; set; }
@@ -548,19 +638,21 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? SnapshotId { get; set; }
 
         /// <summary>
-        /// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`.
+        /// The type of data source. Valid values: `ECS_FILE`, `NAS`, `OSS`,`OTS_TABLE`,`UDM_ECS`,`CPFS`.
         /// </summary>
         [Input("sourceType")]
         public Input<string>? SourceType { get; set; }
 
         /// <summary>
-        /// The Restore Job Status.
+        /// (String) The Restore Job Status.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
 
         /// <summary>
-        /// The target name of OSS bucket. **NOTE:** Required while SourceType equals `OSS`,
+        /// The target name of OSS bucket.
+        /// 
+        /// &gt; **NOTE:** Required while SourceType equals `OSS`,
         /// </summary>
         [Input("targetBucket")]
         public Input<string>? TargetBucket { get; set; }
@@ -572,7 +664,9 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? TargetClientId { get; set; }
 
         /// <summary>
-        /// The creation time of destination File System. **NOTE:** While SourceType equals `NAS`, this parameter must be set. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
+        /// The creation time of destination File System.
+        /// 
+        /// &gt; **NOTE:** While `SourceType` equals `NAS`, this parameter must be set. It is not required when `SourceType` is `CPFS`, and is backfilled from the API response for every source type when returned; it is `Computed` so an omitted value keeps the API-returned time in state without forcing replacement. **Note:** The time format of the API adopts the ISO 8601 format, such as `2021-07-09T15:45:30CST` or `2021-07-09T07:45:30Z`.
         /// </summary>
         [Input("targetCreateTime")]
         public Input<string>? TargetCreateTime { get; set; }
@@ -584,43 +678,57 @@ namespace Pulumi.AliCloud.Hbr
         public Input<string>? TargetDataSourceId { get; set; }
 
         /// <summary>
-        /// The ID of destination File System. **NOTE:** Required while SourceType equals `NAS`
+        /// The ID of destination File System.
+        /// 
+        /// &gt; **NOTE:** Required while `SourceType` equals `NAS` or `CPFS`.
         /// </summary>
         [Input("targetFileSystemId")]
         public Input<string>? TargetFileSystemId { get; set; }
 
         /// <summary>
-        /// The target ID of ECS instance. **NOTE:** Required while SourceType equals `ECS_FILE`
+        /// The target ID of ECS instance.
+        /// 
+        /// &gt; **NOTE:** Required while SourceType equals `ECS_FILE`
         /// </summary>
         [Input("targetInstanceId")]
         public Input<string>? TargetInstanceId { get; set; }
 
         /// <summary>
-        /// The name of the Table store instance to which you want to restore data.**WARNING:** Required while SourceType equals `OTS_TABLE`.
+        /// The name of the Table store instance to which you want to restore data.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`.
         /// </summary>
         [Input("targetInstanceName")]
         public Input<string>? TargetInstanceName { get; set; }
 
         /// <summary>
-        /// The target file path of (ECS) instance. **WARNING:** Required while SourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The target file path of (ECS) instance.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `NAS` or `ECS_FILE`, If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("targetPath")]
         public Input<string>? TargetPath { get; set; }
 
         /// <summary>
-        /// The target prefix of the OSS object. **WARNING:** Required while SourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
+        /// The target prefix of the OSS object.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OSS`. If this value filled in incorrectly, the task may not start correctly, so please check the parameters before executing the plan.
         /// </summary>
         [Input("targetPrefix")]
         public Input<string>? TargetPrefix { get; set; }
 
         /// <summary>
-        /// The name of the table that stores the restored data. **WARNING:** Required while SourceType equals `OTS_TABLE`.
+        /// The name of the table that stores the restored data.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`.
         /// </summary>
         [Input("targetTableName")]
         public Input<string>? TargetTableName { get; set; }
 
         /// <summary>
-        /// The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds. **WARNING:** Required while SourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
+        /// The time when data is restored to the Table store instance. This value is a UNIX timestamp. Unit: seconds.
+        /// 
+        /// &gt; **WARNING:** Required while SourceType equals `OTS_TABLE`. **Note:** The time when data is restored to the Tablestore instance. It should be 0 if restores data at the End time of the snapshot.
         /// </summary>
         [Input("targetTime")]
         public Input<string>? TargetTime { get; set; }

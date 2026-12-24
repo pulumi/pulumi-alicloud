@@ -47,14 +47,14 @@ public final class ChartRepositoryArgs extends com.pulumi.resources.ResourceArgs
     }
 
     /**
-     * The namespace to which the repository belongs.
+     * The name of the namespace.
      * 
      */
     @Import(name="repoNamespaceName", required=true)
     private Output<String> repoNamespaceName;
 
     /**
-     * @return The namespace to which the repository belongs.
+     * @return The name of the namespace.
      * 
      */
     public Output<String> repoNamespaceName() {
@@ -162,7 +162,7 @@ public final class ChartRepositoryArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param repoNamespaceName The namespace to which the repository belongs.
+         * @param repoNamespaceName The name of the namespace.
          * 
          * @return builder
          * 
@@ -173,7 +173,7 @@ public final class ChartRepositoryArgs extends com.pulumi.resources.ResourceArgs
         }
 
         /**
-         * @param repoNamespaceName The namespace to which the repository belongs.
+         * @param repoNamespaceName The name of the namespace.
          * 
          * @return builder
          * 

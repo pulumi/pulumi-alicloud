@@ -13,12 +13,12 @@ import javax.annotation.Nullable;
 @CustomType
 public final class GetServiceResult {
     /**
-     * @return The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
+     * @return (String) The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
      * 
      */
     private String changingAffectTime;
     /**
-     * @return The metering method for the next cycle.
+     * @return (String) The metering method for the next cycle.
      * 
      */
     private String changingChargeType;
@@ -29,31 +29,31 @@ public final class GetServiceResult {
      */
     private String id;
     /**
-     * @return The current billing method of the opened service, read back from the CDN service.
+     * @return (String) The current billing method of the opened service, read back from the CDN service.
      * 
      */
     private @Nullable String internetChargeType;
     /**
-     * @return The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
+     * @return (String) The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
      * 
      */
     private String openingTime;
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     private String status;
 
     private GetServiceResult() {}
     /**
-     * @return The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
+     * @return (String) The time when the metering method for the next cycle takes effect. The time is displayed in GMT.
      * 
      */
     public String changingAffectTime() {
         return this.changingAffectTime;
     }
     /**
-     * @return The metering method for the next cycle.
+     * @return (String) The metering method for the next cycle.
      * 
      */
     public String changingChargeType() {
@@ -70,21 +70,21 @@ public final class GetServiceResult {
         return this.id;
     }
     /**
-     * @return The current billing method of the opened service, read back from the CDN service.
+     * @return (String) The current billing method of the opened service, read back from the CDN service.
      * 
      */
     public Optional<String> internetChargeType() {
         return Optional.ofNullable(this.internetChargeType);
     }
     /**
-     * @return The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
+     * @return (String) The time when the CDN service was activated. The time follows the ISO 8601 standard in the yyyy-MM-ddThh:mmZ format.
      * 
      */
     public String openingTime() {
         return this.openingTime;
     }
     /**
-     * @return The current service enable status.
+     * @return (String) The current service enable status.
      * 
      */
     public String status() {

@@ -34,8 +34,8 @@ class AnycastEipAddressArgs:
         :param pulumi.Input[_builtins.str] anycast_eip_address_name: Anycast EIP instance name.
         :param pulumi.Input[_builtins.int] bandwidth: The peak bandwidth of the Anycast EIP instance, in Mbps.
         :param pulumi.Input[_builtins.str] description: Anycast EIP instance description
-        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
-        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of resource-bound tags.
         """
@@ -107,7 +107,7 @@ class AnycastEipAddressArgs:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+        The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -119,7 +119,7 @@ class AnycastEipAddressArgs:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -170,13 +170,13 @@ class _AnycastEipAddressState:
 
         :param pulumi.Input[_builtins.str] anycast_eip_address_name: Anycast EIP instance name.
         :param pulumi.Input[_builtins.int] bandwidth: The peak bandwidth of the Anycast EIP instance, in Mbps.
-        :param pulumi.Input[_builtins.str] create_time: Anycast EIP instance creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Anycast EIP instance creation time.
         :param pulumi.Input[_builtins.str] description: Anycast EIP instance description
-        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
-        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
         :param pulumi.Input[_builtins.str] service_location: Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of resource-bound tags.
         """
         if anycast_eip_address_name is not None:
@@ -228,7 +228,7 @@ class _AnycastEipAddressState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        Anycast EIP instance creation time.
+        (String) Anycast EIP instance creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -252,7 +252,7 @@ class _AnycastEipAddressState:
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+        The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -264,7 +264,7 @@ class _AnycastEipAddressState:
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -300,7 +300,7 @@ class _AnycastEipAddressState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -382,8 +382,8 @@ class AnycastEipAddress(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] anycast_eip_address_name: Anycast EIP instance name.
         :param pulumi.Input[_builtins.int] bandwidth: The peak bandwidth of the Anycast EIP instance, in Mbps.
         :param pulumi.Input[_builtins.str] description: Anycast EIP instance description
-        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
-        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
         :param pulumi.Input[_builtins.str] service_location: Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of resource-bound tags.
@@ -508,13 +508,13 @@ class AnycastEipAddress(pulumi.CustomResource):
         :param pulumi.ResourceOptions opts: Options for the resource.
         :param pulumi.Input[_builtins.str] anycast_eip_address_name: Anycast EIP instance name.
         :param pulumi.Input[_builtins.int] bandwidth: The peak bandwidth of the Anycast EIP instance, in Mbps.
-        :param pulumi.Input[_builtins.str] create_time: Anycast EIP instance creation time.
+        :param pulumi.Input[_builtins.str] create_time: (String) Anycast EIP instance creation time.
         :param pulumi.Input[_builtins.str] description: Anycast EIP instance description
-        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
-        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        :param pulumi.Input[_builtins.str] internet_charge_type: The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
+        :param pulumi.Input[_builtins.str] payment_type: The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         :param pulumi.Input[_builtins.str] resource_group_id: The ID of the resource group to which the instance belongs.
         :param pulumi.Input[_builtins.str] service_location: Anycast EIP instance access area. "international": Refers to areas outside of Mainland China.
-        :param pulumi.Input[_builtins.str] status: The status of the resource.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource.
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: List of resource-bound tags.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
@@ -579,7 +579,7 @@ class AnycastEipAddress(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        Anycast EIP instance creation time.
+        (String) Anycast EIP instance creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -595,7 +595,7 @@ class AnycastEipAddress(pulumi.CustomResource):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic.
+        The billing method of Anycast EIP instance. "PayByBandwidth": refers to the method of billing based on traffic. Default Value: `PayByTraffic`.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -603,7 +603,7 @@ class AnycastEipAddress(pulumi.CustomResource):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode
+        The payment model of Anycast EIP instance. "PayAsYouGo": Refers to the post-paid mode. Default Value: `PayAsYouGo`. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -627,7 +627,7 @@ class AnycastEipAddress(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 

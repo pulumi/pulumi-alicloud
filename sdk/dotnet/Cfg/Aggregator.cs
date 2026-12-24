@@ -71,6 +71,7 @@ namespace Pulumi.AliCloud.Cfg
     {
         /// <summary>
         /// The member accounts of the account group. See `AggregatorAccounts` below.
+        /// 
         /// &gt; **NOTE:** If `AggregatorType` is set to `CUSTOM`, `AggregatorAccounts` is required.
         /// </summary>
         [Output("aggregatorAccounts")]
@@ -92,7 +93,7 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> AggregatorType { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.262.0) The timestamp when the account group was created.
+        /// (Int, Available since v1.262.0) The timestamp when the account group was created.
         /// </summary>
         [Output("createTime")]
         public Output<int> CreateTime { get; private set; } = null!;
@@ -104,13 +105,15 @@ namespace Pulumi.AliCloud.Cfg
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `AggregatorType` is set to `FOLDER`, `FolderId` is required.
+        /// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+        /// 
+        /// &gt; **NOTE:** If `AggregatorType` is set to `FOLDER`, `FolderId` is required.
         /// </summary>
         [Output("folderId")]
         public Output<string?> FolderId { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the account group.
+        /// (String) The status of the account group.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -166,6 +169,7 @@ namespace Pulumi.AliCloud.Cfg
 
         /// <summary>
         /// The member accounts of the account group. See `AggregatorAccounts` below.
+        /// 
         /// &gt; **NOTE:** If `AggregatorType` is set to `CUSTOM`, `AggregatorAccounts` is required.
         /// </summary>
         public InputList<Inputs.AggregatorAggregatorAccountArgs> AggregatorAccounts
@@ -196,7 +200,9 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string> Description { get; set; } = null!;
 
         /// <summary>
-        /// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `AggregatorType` is set to `FOLDER`, `FolderId` is required.
+        /// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+        /// 
+        /// &gt; **NOTE:** If `AggregatorType` is set to `FOLDER`, `FolderId` is required.
         /// </summary>
         [Input("folderId")]
         public Input<string>? FolderId { get; set; }
@@ -214,6 +220,7 @@ namespace Pulumi.AliCloud.Cfg
 
         /// <summary>
         /// The member accounts of the account group. See `AggregatorAccounts` below.
+        /// 
         /// &gt; **NOTE:** If `AggregatorType` is set to `CUSTOM`, `AggregatorAccounts` is required.
         /// </summary>
         public InputList<Inputs.AggregatorAggregatorAccountGetArgs> AggregatorAccounts
@@ -238,7 +245,7 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? AggregatorType { get; set; }
 
         /// <summary>
-        /// (Available since v1.262.0) The timestamp when the account group was created.
+        /// (Int, Available since v1.262.0) The timestamp when the account group was created.
         /// </summary>
         [Input("createTime")]
         public Input<int>? CreateTime { get; set; }
@@ -250,13 +257,15 @@ namespace Pulumi.AliCloud.Cfg
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,). **NOTE:** If `AggregatorType` is set to `FOLDER`, `FolderId` is required.
+        /// The ID of the attached folder. You can specify multiple folder IDs. Separate the IDs with commas (,).
+        /// 
+        /// &gt; **NOTE:** If `AggregatorType` is set to `FOLDER`, `FolderId` is required.
         /// </summary>
         [Input("folderId")]
         public Input<string>? FolderId { get; set; }
 
         /// <summary>
-        /// The status of the account group.
+        /// (String) The status of the account group.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

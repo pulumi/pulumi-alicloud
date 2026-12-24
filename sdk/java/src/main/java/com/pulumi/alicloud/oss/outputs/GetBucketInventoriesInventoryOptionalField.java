@@ -12,14 +12,14 @@ import java.util.Objects;
 @CustomType
 public final class GetBucketInventoriesInventoryOptionalField {
     /**
-     * @return The configuration items contained in the manifest results.
+     * @return (List) The configuration items contained in the manifest results.
      * 
      */
     private List<String> fields;
 
     private GetBucketInventoriesInventoryOptionalField() {}
     /**
-     * @return The configuration items contained in the manifest results.
+     * @return (List) The configuration items contained in the manifest results.
      * 
      */
     public List<String> fields() {

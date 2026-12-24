@@ -18,27 +18,27 @@ namespace Pulumi.AliCloud.Gpdb.Outputs
         /// </summary>
         public readonly string DbInstanceId;
         /// <summary>
-        /// The first ID of the resource
+        /// (String) The first ID of the resource
         /// </summary>
         public readonly string LogBackupId;
         /// <summary>
-        /// Log file name (OSS path).
+        /// (String) Log file name (OSS path).
         /// </summary>
         public readonly string LogFileName;
         /// <summary>
-        /// Size of the backup log file. Unit: Byte.
+        /// (Int) Size of the backup log file. Unit: Byte.
         /// </summary>
         public readonly int LogFileSize;
         /// <summary>
-        /// The log timestamp.
+        /// (String) The log timestamp.
         /// </summary>
         public readonly string LogTime;
         /// <summary>
-        /// Total number of records.
+        /// (Int) Total number of records.
         /// </summary>
         public readonly int RecordTotal;
         /// <summary>
-        /// The node name.
+        /// (String) The node name.
         /// </summary>
         public readonly string SegmentName;
 

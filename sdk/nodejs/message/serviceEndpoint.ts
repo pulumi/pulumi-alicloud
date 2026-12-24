@@ -84,7 +84,6 @@ export class ServiceEndpoint extends pulumi.CustomResource {
     declare public readonly endpointEnabled: pulumi.Output<boolean>;
     /**
      * Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      */
     declare public readonly endpointType: pulumi.Output<string>;
 
@@ -129,7 +128,6 @@ export interface ServiceEndpointState {
     endpointEnabled?: pulumi.Input<boolean | undefined>;
     /**
      * Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      */
     endpointType?: pulumi.Input<string | undefined>;
 }
@@ -144,7 +142,6 @@ export interface ServiceEndpointArgs {
     endpointEnabled: pulumi.Input<boolean>;
     /**
      * Access point type. Value:
-     * - public: indicates a public access point. (Currently only public is supported)
      */
     endpointType: pulumi.Input<string>;
 }

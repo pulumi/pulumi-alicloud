@@ -13,7 +13,13 @@ namespace Pulumi.AliCloud.ServiceCatalog.Outputs
     [OutputType]
     public sealed class GetProvisionedProductsProductParameterResult
     {
+        /// <summary>
+        /// (String) The name of the parameter defined in the template.
+        /// </summary>
         public readonly string ParameterKey;
+        /// <summary>
+        /// (String) The Template parameter value entered by the user.
+        /// </summary>
         public readonly string ParameterValue;
 
         [OutputConstructor]

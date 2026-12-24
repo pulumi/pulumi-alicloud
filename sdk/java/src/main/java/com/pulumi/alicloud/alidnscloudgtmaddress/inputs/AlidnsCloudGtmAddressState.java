@@ -48,14 +48,14 @@ public final class AlidnsCloudGtmAddressState extends com.pulumi.resources.Resou
     }
 
     /**
-     * The creation time of the address.
+     * (String) The creation time of the address.
      * 
      */
     @Import(name="createTime")
     private @Nullable Output<String> createTime;
 
     /**
-     * @return The creation time of the address.
+     * @return (String) The creation time of the address.
      * 
      */
     public Optional<Output<String>> createTime() {
@@ -243,7 +243,7 @@ public final class AlidnsCloudGtmAddressState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param createTime The creation time of the address.
+         * @param createTime (String) The creation time of the address.
          * 
          * @return builder
          * 
@@ -254,7 +254,7 @@ public final class AlidnsCloudGtmAddressState extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param createTime The creation time of the address.
+         * @param createTime (String) The creation time of the address.
          * 
          * @return builder
          * 

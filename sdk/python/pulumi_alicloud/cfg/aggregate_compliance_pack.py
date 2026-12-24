@@ -31,13 +31,15 @@ class AggregateCompliancePackArgs:
         """
         The set of arguments for constructing a AggregateCompliancePack resource.
 
-        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name. **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name.
+               
+               > **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
         :param pulumi.Input[_builtins.str] aggregator_id: The ID of aggregator.
         :param pulumi.Input[_builtins.str] description: The description of compliance package.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: The Template ID of compliance package.
-        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         pulumi.set(__self__, "aggregate_compliance_pack_name", aggregate_compliance_pack_name)
         pulumi.set(__self__, "aggregator_id", aggregator_id)
@@ -57,7 +59,9 @@ class AggregateCompliancePackArgs:
     @pulumi.getter(name="aggregateCompliancePackName")
     def aggregate_compliance_pack_name(self) -> pulumi.Input[_builtins.str]:
         """
-        The name of compliance package name. **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
+        The name of compliance package name.
+
+        > **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
         """
         return pulumi.get(self, "aggregate_compliance_pack_name")
 
@@ -117,7 +121,7 @@ class AggregateCompliancePackArgs:
     @pulumi.getter(name="configRuleIds")
     def config_rule_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleIdArgs']]]]:
         """
-        A list of Config Rule IDs. See `config_rule_ids` below.
+        A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
         """
         return pulumi.get(self, "config_rule_ids")
 
@@ -130,7 +134,7 @@ class AggregateCompliancePackArgs:
     @_utilities.deprecated("""Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.""")
     def config_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleArgs']]]]:
         """
-        A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         return pulumi.get(self, "config_rules")
 
@@ -154,15 +158,17 @@ class _AggregateCompliancePackState:
         """
         Input properties used for looking up and filtering AggregateCompliancePack resources.
 
-        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name. **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
-        :param pulumi.Input[_builtins.str] aggregator_compliance_pack_id: The ID of the compliance package.
+        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name.
+               
+               > **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] aggregator_compliance_pack_id: (String) The ID of the compliance package.
         :param pulumi.Input[_builtins.str] aggregator_id: The ID of aggregator.
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: The Template ID of compliance package.
-        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleIdArgs']]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleArgs']]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         :param pulumi.Input[_builtins.str] description: The description of compliance package.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the Aggregate Compliance Pack.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Aggregate Compliance Pack.
         """
         if aggregate_compliance_pack_name is not None:
             pulumi.set(__self__, "aggregate_compliance_pack_name", aggregate_compliance_pack_name)
@@ -190,7 +196,9 @@ class _AggregateCompliancePackState:
     @pulumi.getter(name="aggregateCompliancePackName")
     def aggregate_compliance_pack_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The name of compliance package name. **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
+        The name of compliance package name.
+
+        > **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
         """
         return pulumi.get(self, "aggregate_compliance_pack_name")
 
@@ -202,7 +210,7 @@ class _AggregateCompliancePackState:
     @pulumi.getter(name="aggregatorCompliancePackId")
     def aggregator_compliance_pack_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the compliance package.
+        (String) The ID of the compliance package.
         """
         return pulumi.get(self, "aggregator_compliance_pack_id")
 
@@ -238,7 +246,7 @@ class _AggregateCompliancePackState:
     @pulumi.getter(name="configRuleIds")
     def config_rule_ids(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleIdArgs']]]]:
         """
-        A list of Config Rule IDs. See `config_rule_ids` below.
+        A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
         """
         return pulumi.get(self, "config_rule_ids")
 
@@ -251,7 +259,7 @@ class _AggregateCompliancePackState:
     @_utilities.deprecated("""Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.""")
     def config_rules(self) -> pulumi.Input[Optional[Sequence[pulumi.Input['AggregateCompliancePackConfigRuleArgs']]]]:
         """
-        A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         return pulumi.get(self, "config_rules")
 
@@ -287,7 +295,7 @@ class _AggregateCompliancePackState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the Aggregate Compliance Pack.
+        (String) The status of the Aggregate Compliance Pack.
         """
         return pulumi.get(self, "status")
 
@@ -376,11 +384,13 @@ class AggregateCompliancePack(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name. **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name.
+               
+               > **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
         :param pulumi.Input[_builtins.str] aggregator_id: The ID of aggregator.
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: The Template ID of compliance package.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleIdArgs', 'AggregateCompliancePackConfigRuleIdArgsDict', 'outputs.AggregateCompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleArgs', 'AggregateCompliancePackConfigRuleArgsDict', 'outputs.AggregateCompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleIdArgs', 'AggregateCompliancePackConfigRuleIdArgsDict', 'outputs.AggregateCompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleArgs', 'AggregateCompliancePackConfigRuleArgsDict', 'outputs.AggregateCompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         :param pulumi.Input[_builtins.str] description: The description of compliance package.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
         """
@@ -528,15 +538,17 @@ class AggregateCompliancePack(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name. **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
-        :param pulumi.Input[_builtins.str] aggregator_compliance_pack_id: The ID of the compliance package.
+        :param pulumi.Input[_builtins.str] aggregate_compliance_pack_name: The name of compliance package name.
+               
+               > **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
+        :param pulumi.Input[_builtins.str] aggregator_compliance_pack_id: (String) The ID of the compliance package.
         :param pulumi.Input[_builtins.str] aggregator_id: The ID of aggregator.
         :param pulumi.Input[_builtins.str] compliance_pack_template_id: The Template ID of compliance package.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleIdArgs', 'AggregateCompliancePackConfigRuleIdArgsDict', 'outputs.AggregateCompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below.
-        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleArgs', 'AggregateCompliancePackConfigRuleArgsDict', 'outputs.AggregateCompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleIdArgs', 'AggregateCompliancePackConfigRuleIdArgsDict', 'outputs.AggregateCompliancePackConfigRuleId']]]] config_rule_ids: A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
+        :param pulumi.Input[Sequence[pulumi.Input[Union['AggregateCompliancePackConfigRuleArgs', 'AggregateCompliancePackConfigRuleArgsDict', 'outputs.AggregateCompliancePackConfigRule']]]] config_rules: A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         :param pulumi.Input[_builtins.str] description: The description of compliance package.
         :param pulumi.Input[_builtins.int] risk_level: The Risk Level. Valid values:
-        :param pulumi.Input[_builtins.str] status: The status of the Aggregate Compliance Pack.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the Aggregate Compliance Pack.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -581,7 +593,9 @@ class AggregateCompliancePack(pulumi.CustomResource):
     @pulumi.getter(name="aggregateCompliancePackName")
     def aggregate_compliance_pack_name(self) -> pulumi.Output[_builtins.str]:
         """
-        The name of compliance package name. **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
+        The name of compliance package name.
+
+        > **NOTE:** From version 1.145.0, `aggregate_compliance_pack_name` can be modified.
         """
         return pulumi.get(self, "aggregate_compliance_pack_name")
 
@@ -589,7 +603,7 @@ class AggregateCompliancePack(pulumi.CustomResource):
     @pulumi.getter(name="aggregatorCompliancePackId")
     def aggregator_compliance_pack_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the compliance package.
+        (String) The ID of the compliance package.
         """
         return pulumi.get(self, "aggregator_compliance_pack_id")
 
@@ -613,7 +627,7 @@ class AggregateCompliancePack(pulumi.CustomResource):
     @pulumi.getter(name="configRuleIds")
     def config_rule_ids(self) -> pulumi.Output[Optional[Sequence['outputs.AggregateCompliancePackConfigRuleId']]]:
         """
-        A list of Config Rule IDs. See `config_rule_ids` below.
+        A list of Config Rule IDs. See `config_rule_ids` below. This parameter conflicts with `config_rules`.
         """
         return pulumi.get(self, "config_rule_ids")
 
@@ -622,7 +636,7 @@ class AggregateCompliancePack(pulumi.CustomResource):
     @_utilities.deprecated("""Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.""")
     def config_rules(self) -> pulumi.Output[Optional[Sequence['outputs.AggregateCompliancePackConfigRule']]]:
         """
-        A list of Config Rules. See `config_rules` below. **NOTE:** Field `config_rules` has been deprecated from provider version 1.141.0. New field `config_rule_ids` instead.
+        A list of Config Rules. See `config_rules` below. Use `config_rule_ids` instead. This parameter conflicts with `config_rule_ids`.
         """
         return pulumi.get(self, "config_rules")
 
@@ -646,7 +660,7 @@ class AggregateCompliancePack(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the Aggregate Compliance Pack.
+        (String) The status of the Aggregate Compliance Pack.
         """
         return pulumi.get(self, "status")
 

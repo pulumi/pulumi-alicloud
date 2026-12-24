@@ -18,7 +18,7 @@ public final class SimpleOfficeSiteState extends com.pulumi.resources.ResourceAr
     public static final SimpleOfficeSiteState Empty = new SimpleOfficeSiteState();
 
     /**
-     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      * 
      * @deprecated Field &#39;bandwidth&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -28,7 +28,7 @@ public final class SimpleOfficeSiteState extends com.pulumi.resources.ResourceAr
     private @Nullable Output<Integer> bandwidth;
 
     /**
-     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+     * @return The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
      * 
      * @deprecated Field &#39;bandwidth&#39; has been deprecated from provider version 1.142.0.
      * 
@@ -195,14 +195,14 @@ public final class SimpleOfficeSiteState extends com.pulumi.resources.ResourceAr
     }
 
     /**
-     * Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+     * (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+     * @return (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
      * 
      */
     public Optional<Output<String>> status() {
@@ -245,7 +245,7 @@ public final class SimpleOfficeSiteState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
          * 
          * @return builder
          * 
@@ -259,7 +259,7 @@ public final class SimpleOfficeSiteState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource alicloud_ecd_network_package.
+         * @param bandwidth The Internet Bandwidth Peak. It has been deprecated from version 1.142.0 and can be found in the new resource `alicloud.eds.NetworkPackage`.
          * 
          * @return builder
          * 
@@ -488,7 +488,7 @@ public final class SimpleOfficeSiteState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+         * @param status (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
          * 
          * @return builder
          * 
@@ -499,7 +499,7 @@ public final class SimpleOfficeSiteState extends com.pulumi.resources.ResourceAr
         }
 
         /**
-         * @param status Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
+         * @param status (String) Workspace State. Valid Values: `REGISTERED`,`REGISTERING`.
          * 
          * @return builder
          * 

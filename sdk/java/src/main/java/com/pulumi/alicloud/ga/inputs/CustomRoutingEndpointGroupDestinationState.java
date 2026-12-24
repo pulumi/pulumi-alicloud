@@ -18,14 +18,14 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
     public static final CustomRoutingEndpointGroupDestinationState Empty = new CustomRoutingEndpointGroupDestinationState();
 
     /**
-     * The ID of the GA instance.
+     * (String) The ID of the GA instance.
      * 
      */
     @Import(name="acceleratorId")
     private @Nullable Output<String> acceleratorId;
 
     /**
-     * @return The ID of the GA instance.
+     * @return (String) The ID of the GA instance.
      * 
      */
     public Optional<Output<String>> acceleratorId() {
@@ -33,14 +33,14 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
     }
 
     /**
-     * The ID of the Custom Routing Endpoint Group Destination.
+     * (String) The ID of the Custom Routing Endpoint Group Destination.
      * 
      */
     @Import(name="customRoutingEndpointGroupDestinationId")
     private @Nullable Output<String> customRoutingEndpointGroupDestinationId;
 
     /**
-     * @return The ID of the Custom Routing Endpoint Group Destination.
+     * @return (String) The ID of the Custom Routing Endpoint Group Destination.
      * 
      */
     public Optional<Output<String>> customRoutingEndpointGroupDestinationId() {
@@ -78,14 +78,14 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
     }
 
     /**
-     * The ID of the listener.
+     * (String) The ID of the listener.
      * 
      */
     @Import(name="listenerId")
     private @Nullable Output<String> listenerId;
 
     /**
-     * @return The ID of the listener.
+     * @return (String) The ID of the listener.
      * 
      */
     public Optional<Output<String>> listenerId() {
@@ -108,14 +108,14 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
     }
 
     /**
-     * The status of the Custom Routing Endpoint Group Destination.
+     * (String) The status of the Custom Routing Endpoint Group Destination.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Custom Routing Endpoint Group Destination.
+     * @return (String) The status of the Custom Routing Endpoint Group Destination.
      * 
      */
     public Optional<Output<String>> status() {
@@ -169,7 +169,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param acceleratorId The ID of the GA instance.
+         * @param acceleratorId (String) The ID of the GA instance.
          * 
          * @return builder
          * 
@@ -180,7 +180,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param acceleratorId The ID of the GA instance.
+         * @param acceleratorId (String) The ID of the GA instance.
          * 
          * @return builder
          * 
@@ -190,7 +190,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param customRoutingEndpointGroupDestinationId The ID of the Custom Routing Endpoint Group Destination.
+         * @param customRoutingEndpointGroupDestinationId (String) The ID of the Custom Routing Endpoint Group Destination.
          * 
          * @return builder
          * 
@@ -201,7 +201,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param customRoutingEndpointGroupDestinationId The ID of the Custom Routing Endpoint Group Destination.
+         * @param customRoutingEndpointGroupDestinationId (String) The ID of the Custom Routing Endpoint Group Destination.
          * 
          * @return builder
          * 
@@ -253,7 +253,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param listenerId The ID of the listener.
+         * @param listenerId (String) The ID of the listener.
          * 
          * @return builder
          * 
@@ -264,7 +264,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param listenerId The ID of the listener.
+         * @param listenerId (String) The ID of the listener.
          * 
          * @return builder
          * 
@@ -305,7 +305,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint Group Destination.
+         * @param status (String) The status of the Custom Routing Endpoint Group Destination.
          * 
          * @return builder
          * 
@@ -316,7 +316,7 @@ public final class CustomRoutingEndpointGroupDestinationState extends com.pulumi
         }
 
         /**
-         * @param status The status of the Custom Routing Endpoint Group Destination.
+         * @param status (String) The status of the Custom Routing Endpoint Group Destination.
          * 
          * @return builder
          * 

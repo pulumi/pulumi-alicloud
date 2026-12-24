@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -64,7 +64,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -114,7 +114,7 @@ namespace Pulumi.AliCloud.Vpc
         /// <summary>
         /// This data source provides the Vpc Ipv6 Addresses of the current Alibaba Cloud user.
         /// 
-        /// &gt; **NOTE:** Available in v1.142.0+.
+        /// &gt; **NOTE:** Available since v1.142.0+.
         /// 
         /// ## Example Usage
         /// 
@@ -173,6 +173,10 @@ namespace Pulumi.AliCloud.Vpc
 
         [Input("ids")]
         private List<string>? _ids;
+
+        /// <summary>
+        /// A list of Ipv6 Address IDs.
+        /// </summary>
         public List<string> Ids
         {
             get => _ids ?? (_ids = new List<string>());
@@ -221,6 +225,10 @@ namespace Pulumi.AliCloud.Vpc
 
         [Input("ids")]
         private InputList<string>? _ids;
+
+        /// <summary>
+        /// A list of Ipv6 Address IDs.
+        /// </summary>
         public InputList<string> Ids
         {
             get => _ids ?? (_ids = new InputList<string>());
@@ -263,17 +271,35 @@ namespace Pulumi.AliCloud.Vpc
     [OutputType]
     public sealed class GetIpv6AddressesResult
     {
+        /// <summary>
+        /// A list of Vpc Ipv6 Addresses.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetIpv6AddressesAddressResult> Addresses;
+        /// <summary>
+        /// (String) The ID of the instance that is assigned the IPv6 address.
+        /// </summary>
         public readonly string? AssociatedInstanceId;
         /// <summary>
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
         public readonly ImmutableArray<string> Ids;
+        /// <summary>
+        /// (List) A list of Ipv6 Address names.
+        /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
+        /// <summary>
+        /// (String) The status of the IPv6 address. Valid values:`Pending` or `Available`.
+        /// </summary>
         public readonly string? Status;
+        /// <summary>
+        /// (String) The ID of the VPC to which the IPv6 address belongs.
+        /// </summary>
         public readonly string? VpcId;
+        /// <summary>
+        /// (String) The ID of the vSwitch to which the IPv6 address belongs.
+        /// </summary>
         public readonly string? VswitchId;
 
         [OutputConstructor]

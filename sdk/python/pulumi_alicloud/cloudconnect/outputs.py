@@ -27,10 +27,11 @@ class GetNetworksNetworkResult(dict):
                  is_default: _builtins.bool,
                  name: _builtins.str):
         """
-        :param _builtins.str cidr_block: CidrBlock of the CCN instance.
-        :param _builtins.str id: ID of the CCN instance.
-        :param _builtins.bool is_default: IsDefault of the CCN instance.
-        :param _builtins.str name: Name of the CCN instance.
+        :param _builtins.str cidr_block: (String) CidrBlock of the CCN instance.
+        :param _builtins.str description: (String) The description of the CCN instance.
+        :param _builtins.str id: (String) ID of the CCN instance.
+        :param _builtins.bool is_default: (Bool) IsDefault of the CCN instance.
+        :param _builtins.str name: (String) Name of the CCN instance.
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "description", description)
@@ -42,20 +43,23 @@ class GetNetworksNetworkResult(dict):
     @pulumi.getter(name="cidrBlock")
     def cidr_block(self) -> _builtins.str:
         """
-        CidrBlock of the CCN instance.
+        (String) CidrBlock of the CCN instance.
         """
         return pulumi.get(self, "cidr_block")
 
     @_builtins.property
     @pulumi.getter
     def description(self) -> _builtins.str:
+        """
+        (String) The description of the CCN instance.
+        """
         return pulumi.get(self, "description")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the CCN instance.
+        (String) ID of the CCN instance.
         """
         return pulumi.get(self, "id")
 
@@ -63,7 +67,7 @@ class GetNetworksNetworkResult(dict):
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
         """
-        IsDefault of the CCN instance.
+        (Bool) IsDefault of the CCN instance.
         """
         return pulumi.get(self, "is_default")
 
@@ -71,7 +75,7 @@ class GetNetworksNetworkResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the CCN instance.
+        (String) Name of the CCN instance.
         """
         return pulumi.get(self, "name")
 

@@ -11,50 +11,50 @@ import java.util.Objects;
 @CustomType
 public final class GetSecretsSecretKmsConfig {
     /**
-     * @return The KMS instance ID.
+     * @return (String) The KMS instance ID.
      * 
      */
     private String kmsInstanceId;
     /**
-     * @return The KMS key ID.
+     * @return (String) The KMS key ID.
      * 
      */
     private String kmsKeyId;
     /**
-     * @return The KMS secret arn.
+     * @return (String) The KMS secret arn.
      * 
      */
     private String kmsSecretArn;
     /**
-     * @return The version ID.
+     * @return (String) The version ID.
      * 
      */
     private String versionId;
 
     private GetSecretsSecretKmsConfig() {}
     /**
-     * @return The KMS instance ID.
+     * @return (String) The KMS instance ID.
      * 
      */
     public String kmsInstanceId() {
         return this.kmsInstanceId;
     }
     /**
-     * @return The KMS key ID.
+     * @return (String) The KMS key ID.
      * 
      */
     public String kmsKeyId() {
         return this.kmsKeyId;
     }
     /**
-     * @return The KMS secret arn.
+     * @return (String) The KMS secret arn.
      * 
      */
     public String kmsSecretArn() {
         return this.kmsSecretArn;
     }
     /**
-     * @return The version ID.
+     * @return (String) The version ID.
      * 
      */
     public String versionId() {

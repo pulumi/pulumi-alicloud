@@ -28,8 +28,12 @@ class GatewayCacheDiskArgs:
 
         :param pulumi.Input[_builtins.int] cache_disk_size_in_gb: The capacity of the cache disk.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
-        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`. **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
-        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
+        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
+               
+               > **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+               
+               > **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
         """
         pulumi.set(__self__, "cache_disk_size_in_gb", cache_disk_size_in_gb)
         pulumi.set(__self__, "gateway_id", gateway_id)
@@ -66,7 +70,9 @@ class GatewayCacheDiskArgs:
     @pulumi.getter(name="cacheDiskCategory")
     def cache_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`. **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
+        The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
+
+        > **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
         """
         return pulumi.get(self, "cache_disk_category")
 
@@ -78,7 +84,9 @@ class GatewayCacheDiskArgs:
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
+        The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+
+        > **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
         """
         return pulumi.get(self, "performance_level")
 
@@ -100,13 +108,17 @@ class _GatewayCacheDiskState:
         """
         Input properties used for looking up and filtering GatewayCacheDisk resources.
 
-        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`. **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
+               
+               > **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
         :param pulumi.Input[_builtins.int] cache_disk_size_in_gb: The capacity of the cache disk.
-        :param pulumi.Input[_builtins.str] cache_id: The ID of the cache disk.
+        :param pulumi.Input[_builtins.str] cache_id: (String) The ID of the cache disk.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
-        :param pulumi.Input[_builtins.str] local_file_path: The path of the cache disk.
-        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
-        :param pulumi.Input[_builtins.int] status: The status of the Gateway Cache Disk.
+        :param pulumi.Input[_builtins.str] local_file_path: (String) The path of the cache disk.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+               
+               > **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the Gateway Cache Disk.
         """
         if cache_disk_category is not None:
             pulumi.set(__self__, "cache_disk_category", cache_disk_category)
@@ -127,7 +139,9 @@ class _GatewayCacheDiskState:
     @pulumi.getter(name="cacheDiskCategory")
     def cache_disk_category(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`. **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
+        The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
+
+        > **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
         """
         return pulumi.get(self, "cache_disk_category")
 
@@ -151,7 +165,7 @@ class _GatewayCacheDiskState:
     @pulumi.getter(name="cacheId")
     def cache_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the cache disk.
+        (String) The ID of the cache disk.
         """
         return pulumi.get(self, "cache_id")
 
@@ -175,7 +189,7 @@ class _GatewayCacheDiskState:
     @pulumi.getter(name="localFilePath")
     def local_file_path(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The path of the cache disk.
+        (String) The path of the cache disk.
         """
         return pulumi.get(self, "local_file_path")
 
@@ -187,7 +201,9 @@ class _GatewayCacheDiskState:
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
+        The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+
+        > **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
         """
         return pulumi.get(self, "performance_level")
 
@@ -199,7 +215,7 @@ class _GatewayCacheDiskState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.int]]:
         """
-        The status of the Gateway Cache Disk.
+        (Int) The status of the Gateway Cache Disk.
         """
         return pulumi.get(self, "status")
 
@@ -285,10 +301,14 @@ class GatewayCacheDisk(pulumi.CustomResource):
 
         :param str resource_name: The name of the resource.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`. **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
+               
+               > **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
         :param pulumi.Input[_builtins.int] cache_disk_size_in_gb: The capacity of the cache disk.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
-        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+               
+               > **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
         """
         ...
     @overload
@@ -423,13 +443,17 @@ class GatewayCacheDisk(pulumi.CustomResource):
         :param str resource_name: The unique name of the resulting resource.
         :param pulumi.Input[str] id: The unique provider ID of the resource to lookup.
         :param pulumi.ResourceOptions opts: Options for the resource.
-        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`. **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
+        :param pulumi.Input[_builtins.str] cache_disk_category: The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
+               
+               > **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
         :param pulumi.Input[_builtins.int] cache_disk_size_in_gb: The capacity of the cache disk.
-        :param pulumi.Input[_builtins.str] cache_id: The ID of the cache disk.
+        :param pulumi.Input[_builtins.str] cache_id: (String) The ID of the cache disk.
         :param pulumi.Input[_builtins.str] gateway_id: The ID of the gateway.
-        :param pulumi.Input[_builtins.str] local_file_path: The path of the cache disk.
-        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
-        :param pulumi.Input[_builtins.int] status: The status of the Gateway Cache Disk.
+        :param pulumi.Input[_builtins.str] local_file_path: (String) The path of the cache disk.
+        :param pulumi.Input[_builtins.str] performance_level: The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+               
+               > **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
+        :param pulumi.Input[_builtins.int] status: (Int) The status of the Gateway Cache Disk.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -468,7 +492,9 @@ class GatewayCacheDisk(pulumi.CustomResource):
     @pulumi.getter(name="cacheDiskCategory")
     def cache_disk_category(self) -> pulumi.Output[_builtins.str]:
         """
-        The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`. **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
+        The type of the cache disk. Valid values: `cloud_efficiency`, `cloud_ssd`, `cloud_essd`.
+
+        > **NOTE:** From version 1.227.0, `cache_disk_category` can be set to `cloud_essd`.
         """
         return pulumi.get(self, "cache_disk_category")
 
@@ -484,7 +510,7 @@ class GatewayCacheDisk(pulumi.CustomResource):
     @pulumi.getter(name="cacheId")
     def cache_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the cache disk.
+        (String) The ID of the cache disk.
         """
         return pulumi.get(self, "cache_id")
 
@@ -500,7 +526,7 @@ class GatewayCacheDisk(pulumi.CustomResource):
     @pulumi.getter(name="localFilePath")
     def local_file_path(self) -> pulumi.Output[_builtins.str]:
         """
-        The path of the cache disk.
+        (String) The path of the cache disk.
         """
         return pulumi.get(self, "local_file_path")
 
@@ -508,7 +534,9 @@ class GatewayCacheDisk(pulumi.CustomResource):
     @pulumi.getter(name="performanceLevel")
     def performance_level(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`. **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
+        The performance level (PL) of the Enterprise SSD (ESSD). Valid values: `PL1`, `PL2`, `PL3`.
+
+        > **NOTE:** If `cache_disk_category` is set to `cloud_essd`, `performance_level` is required.
         """
         return pulumi.get(self, "performance_level")
 
@@ -516,7 +544,7 @@ class GatewayCacheDisk(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.int]:
         """
-        The status of the Gateway Cache Disk.
+        (Int) The status of the Gateway Cache Disk.
         """
         return pulumi.get(self, "status")
 

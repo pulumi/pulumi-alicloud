@@ -34,7 +34,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
     }
 
     /**
-     * API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+     * API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as &lt;https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json&gt;.
      * 
      * &gt; **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.&gt;
      * 
@@ -43,7 +43,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
     private @Nullable Output<String> apiOverrideJson;
 
     /**
-     * @return API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+     * @return API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as &lt;https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json&gt;.
      * 
      * &gt; **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.&gt;
      * 
@@ -68,7 +68,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
     }
 
     /**
-     * Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.&#92;
+     * Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
      * Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
      * 
      */
@@ -76,7 +76,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
     private @Nullable Output<List<OpenApiExplorerApiMcpServerAdditionalApiDescriptionConstParameterArgs>> constParameters;
 
     /**
-     * @return Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.&#92;
+     * @return Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
      * Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
      * 
      */
@@ -197,7 +197,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
         }
 
         /**
-         * @param apiOverrideJson API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+         * @param apiOverrideJson API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as &lt;https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json&gt;.
          * 
          * &gt; **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.&gt;
          * 
@@ -210,7 +210,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
         }
 
         /**
-         * @param apiOverrideJson API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json.
+         * @param apiOverrideJson API structure definition information. You can use this parameter to directly modify the API description and parameter list. You can obtain the API definition information from an API endpoint such as &lt;https://api.aliyun.com/meta/v1/products/Ecs/versions/2014-05-26/apis/DescribeInstances/api.json&gt;.
          * 
          * &gt; **NOTE:** Note that required parameters must not be removed; otherwise, calls by the large model will continuously fail due to missing required parameters.&gt;
          * 
@@ -243,7 +243,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
         }
 
         /**
-         * @param constParameters Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.&#92;
+         * @param constParameters Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
          * Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
          * 
          * @return builder
@@ -255,7 +255,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
         }
 
         /**
-         * @param constParameters Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.&#92;
+         * @param constParameters Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
          * Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
          * 
          * @return builder
@@ -266,7 +266,7 @@ public final class OpenApiExplorerApiMcpServerAdditionalApiDescriptionArgs exten
         }
 
         /**
-         * @param constParameters Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.&#92;
+         * @param constParameters Constant configuration information. When the MCP Server needs to fix certain tool parameters to specific values, you can configure this parameter to enforce those fixed values.
          * Parameters configured as constants will not be returned as tool parameters through the MCP protocol. Large models cannot define these parameters. During execution, the MCP Server merges these constant values into the API call parameters.   See `constParameters` below.
          * 
          * @return builder

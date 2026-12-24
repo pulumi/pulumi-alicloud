@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Vpn.Outputs
     public sealed class GetGatewayVpnAttachmentsAttachmentIpsecConfigResult
     {
         /// <summary>
-        /// The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: **sha1**.
+        /// (String) The second stage negotiated authentication algorithm.Values: **md5**, **sha1**, **sha256**, **sha384**, **sha512**. Default value: `Sha1`.
         /// </summary>
         public readonly string IpsecAuthAlg;
         /// <summary>
-        /// The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: **aes**.
+        /// (String) The encryption algorithm negotiated in the second stage. Value: **aes**, **aes192**, **aes256**, **des**, or **3des**. Default value: `Aes`.
         /// </summary>
         public readonly string IpsecEncAlg;
         /// <summary>
-        /// The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: **86400**.
+        /// (Int) The life cycle of SA negotiated in the second stage. Unit: seconds.Value range: **0** to **86400**. Default value: `86400`.
         /// </summary>
         public readonly int IpsecLifetime;
         /// <summary>
-        /// The second stage negotiates the Diffie-Hellman key exchange algorithm used. Default value: **group2**.Values: **disabled**, **group1**, **group2**, **group5**, **group14**.
+        /// (String) The second stage negotiates the Diffie-Hellman key exchange algorithm used. Valid values: `Disabled`, `Group1`, `Group2`, `Group5` and `Group14`. Default value: `Group2`.
         /// </summary>
         public readonly string IpsecPfs;
 

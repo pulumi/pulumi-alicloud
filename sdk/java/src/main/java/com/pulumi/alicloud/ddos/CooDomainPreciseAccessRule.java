@@ -107,14 +107,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:ddos/cooDomainPreciseAccessRule:CooDomainPreciseAccessRule")
 public class CooDomainPreciseAccessRule extends com.pulumi.resources.CustomResource {
     /**
-     * Action to take on match. Valid values:
+     * Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
      * 
      */
     @Export(name="action", refs={String.class}, tree="[0]")
     private Output<String> action;
 
     /**
-     * @return Action to take on match. Valid values:
+     * @return Action to take on match. Valid values: `accept`, `block`, `challenge`, `watch`.
      * 
      */
     public Output<String> action() {
@@ -136,6 +136,7 @@ public class CooDomainPreciseAccessRule extends com.pulumi.resources.CustomResou
     }
     /**
      * Domain name of the website service.
+     * 
      * &gt; **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
      * 
      */
@@ -144,6 +145,7 @@ public class CooDomainPreciseAccessRule extends com.pulumi.resources.CustomResou
 
     /**
      * @return Domain name of the website service.
+     * 
      * &gt; **NOTE:**  The domain name must already have a website service forwarding rule configured. You can call [DescribeDomains](https://help.aliyun.com/document_detail/91724.html) to query all domain names.
      * 
      */

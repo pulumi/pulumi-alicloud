@@ -54,7 +54,7 @@ class GetAppsResult:
     @pulumi.getter
     def apps(self) -> Sequence['outputs.GetAppsAppResult']:
         """
-        A list of apps. Each element contains the following attributes:
+        A list of apps.
         """
         return pulumi.get(self, "apps")
 
@@ -70,7 +70,7 @@ class GetAppsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of app IDs.
+        (List) A list of app IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -83,7 +83,7 @@ class GetAppsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of app names.
+        (List) A list of app names.
         """
         return pulumi.get(self, "names")
 
@@ -120,6 +120,8 @@ def get_apps(ids: Optional[Sequence[_builtins.str]] = None,
              opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetAppsResult:
     """
     This data source provides the apps of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.23.0+.
 
     ## Example Usage
 
@@ -160,6 +162,8 @@ def get_apps_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtins.s
                     opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetAppsResult]:
     """
     This data source provides the apps of the current Alibaba Cloud user.
+
+    > **NOTE:** Available since v1.23.0+.
 
     ## Example Usage
 

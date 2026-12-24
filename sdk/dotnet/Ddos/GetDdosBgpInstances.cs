@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Ddos
         /// <summary>
         /// This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.183.0+ .
+        /// &gt; **NOTE:** Available since v1.183.0+ .
         /// 
         /// ## Example Usage
         /// 
@@ -57,7 +57,7 @@ namespace Pulumi.AliCloud.Ddos
         /// <summary>
         /// This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.183.0+ .
+        /// &gt; **NOTE:** Available since v1.183.0+ .
         /// 
         /// ## Example Usage
         /// 
@@ -100,7 +100,7 @@ namespace Pulumi.AliCloud.Ddos
         /// <summary>
         /// This data source provides a list of Anti-DDoS Advanced instances in an Alibaba Cloud account according to the specified filters.
         /// 
-        /// &gt; **NOTE:** Available in v1.183.0+ .
+        /// &gt; **NOTE:** Available since v1.183.0+ .
         /// 
         /// ## Example Usage
         /// 
@@ -215,16 +215,16 @@ namespace Pulumi.AliCloud.Ddos
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of instance IDs.
+        /// (List) A list of instance IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// A list of apis. Each element contains the following attributes:
+        /// A list of apis.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetDdosBgpInstancesInstanceResult> Instances;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of instance names.
+        /// (List) A list of instance names.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;

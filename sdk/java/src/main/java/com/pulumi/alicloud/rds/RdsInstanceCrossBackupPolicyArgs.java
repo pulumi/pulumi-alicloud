@@ -49,8 +49,8 @@ public final class RdsInstanceCrossBackupPolicyArgs extends com.pulumi.resources
 
     /**
      * The status of the cross-region log backup feature on the instance. Valid values:
-     * - Enable: Enables the feature.
-     * - Disabled: Disables the feature.
+     * - `Enable`: Enables the feature.
+     * - `Disabled`: Disables the feature.
      * 
      */
     @Import(name="logBackupEnabled")
@@ -58,8 +58,8 @@ public final class RdsInstanceCrossBackupPolicyArgs extends com.pulumi.resources
 
     /**
      * @return The status of the cross-region log backup feature on the instance. Valid values:
-     * - Enable: Enables the feature.
-     * - Disabled: Disables the feature.
+     * - `Enable`: Enables the feature.
+     * - `Disabled`: Disables the feature.
      * 
      */
     public Optional<Output<String>> logBackupEnabled() {
@@ -67,14 +67,14 @@ public final class RdsInstanceCrossBackupPolicyArgs extends com.pulumi.resources
     }
 
     /**
-     * The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+     * The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
      * 
      */
     @Import(name="retention")
     private @Nullable Output<Integer> retention;
 
     /**
-     * @return The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+     * @return The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
      * 
      */
     public Optional<Output<Integer>> retention() {
@@ -152,8 +152,8 @@ public final class RdsInstanceCrossBackupPolicyArgs extends com.pulumi.resources
 
         /**
          * @param logBackupEnabled The status of the cross-region log backup feature on the instance. Valid values:
-         * - Enable: Enables the feature.
-         * - Disabled: Disables the feature.
+         * - `Enable`: Enables the feature.
+         * - `Disabled`: Disables the feature.
          * 
          * @return builder
          * 
@@ -165,8 +165,8 @@ public final class RdsInstanceCrossBackupPolicyArgs extends com.pulumi.resources
 
         /**
          * @param logBackupEnabled The status of the cross-region log backup feature on the instance. Valid values:
-         * - Enable: Enables the feature.
-         * - Disabled: Disables the feature.
+         * - `Enable`: Enables the feature.
+         * - `Disabled`: Disables the feature.
          * 
          * @return builder
          * 
@@ -176,7 +176,7 @@ public final class RdsInstanceCrossBackupPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
          * 
          * @return builder
          * 
@@ -187,7 +187,7 @@ public final class RdsInstanceCrossBackupPolicyArgs extends com.pulumi.resources
         }
 
         /**
-         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: 7 to 1825. Default value: 7.
+         * @param retention The number of days for which the cross-region backup files of the instance are retained. Valid values: `7` to `1825`. Default value: `7`.
          * 
          * @return builder
          * 

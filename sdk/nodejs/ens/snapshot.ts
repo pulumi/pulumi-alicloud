@@ -85,7 +85,7 @@ export class Snapshot extends pulumi.CustomResource {
     }
 
     /**
-     * Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+     * (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -105,7 +105,7 @@ export class Snapshot extends pulumi.CustomResource {
      */
     declare public readonly snapshotName: pulumi.Output<string | undefined>;
     /**
-     * Snapshot Status. Valid values: creating, available, deleting, error.
+     * (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -153,7 +153,7 @@ export class Snapshot extends pulumi.CustomResource {
  */
 export interface SnapshotState {
     /**
-     * Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
+     * (String) Instance creation timeIt is expressed in accordance with the ISO8601 standard and uses UTC +0 time in the format of yyyy-MM-ddTHH:mm:ssZ.Example value: 2020-08-20 T14:52:28Z.
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -173,7 +173,7 @@ export interface SnapshotState {
      */
     snapshotName?: pulumi.Input<string | undefined>;
     /**
-     * Snapshot Status. Valid values: creating, available, deleting, error.
+     * (String) Snapshot Status. Valid values: `creating`, `available`, `deleting`, `error`.
      */
     status?: pulumi.Input<string | undefined>;
 }

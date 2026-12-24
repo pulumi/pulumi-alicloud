@@ -18,23 +18,23 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusCurrentMetricResult> CurrentMetrics;
         /// <summary>
-        /// The number of current instances.
+        /// (Int) The number of current instances.
         /// </summary>
         public readonly int CurrentReplicas;
         /// <summary>
-        /// The number of target instances.
+        /// (Int) The number of target instances.
         /// </summary>
         public readonly int DesiredReplicas;
         /// <summary>
-        /// The time of the last elastic expansion.
+        /// (String) The time of the last elastic expansion.
         /// </summary>
         public readonly string LastScaleTime;
         /// <summary>
-        /// The maximum number of instances.
+        /// (Int) The maximum number of instances.
         /// </summary>
         public readonly int MaxReplicas;
         /// <summary>
-        /// The minimum number of instances.
+        /// (Int) The minimum number of instances.
         /// </summary>
         public readonly int MinReplicas;
         /// <summary>
@@ -42,7 +42,7 @@ namespace Pulumi.AliCloud.Sae.Outputs
         /// </summary>
         public readonly ImmutableArray<Outputs.GetApplicationScalingRulesRuleScalingRuleMetricMetricsStatusNextScaleMetricResult> NextScaleMetrics;
         /// <summary>
-        /// The next cycle of monitoring indicator elasticity.
+        /// (Int) The next cycle of monitoring indicator elasticity.
         /// </summary>
         public readonly int NextScaleTimePeriod;
 

@@ -10,17 +10,41 @@ import java.util.Objects;
 
 @CustomType
 public final class GetProvisionedProductsProductOutput {
+    /**
+     * @return (String) Description of the output value defined in the template.
+     * 
+     */
     private String description;
+    /**
+     * @return (String) The name of the output value defined in the template.
+     * 
+     */
     private String outputKey;
+    /**
+     * @return (String) The content of the output value defined in the template.
+     * 
+     */
     private String outputValue;
 
     private GetProvisionedProductsProductOutput() {}
+    /**
+     * @return (String) Description of the output value defined in the template.
+     * 
+     */
     public String description() {
         return this.description;
     }
+    /**
+     * @return (String) The name of the output value defined in the template.
+     * 
+     */
     public String outputKey() {
         return this.outputKey;
     }
+    /**
+     * @return (String) The content of the output value defined in the template.
+     * 
+     */
     public String outputValue() {
         return this.outputValue;
     }

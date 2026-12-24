@@ -53,6 +53,9 @@ class GetIpv6InternetBandwidthsResult:
     @_builtins.property
     @pulumi.getter
     def bandwidths(self) -> Sequence['outputs.GetIpv6InternetBandwidthsBandwidthResult']:
+        """
+        A list of Vpc Ipv6 Internet Bandwidths.
+        """
         return pulumi.get(self, "bandwidths")
 
     @_builtins.property
@@ -71,11 +74,17 @@ class GetIpv6InternetBandwidthsResult:
     @_builtins.property
     @pulumi.getter(name="ipv6AddressId")
     def ipv6_address_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the IPv6 address.
+        """
         return pulumi.get(self, "ipv6_address_id")
 
     @_builtins.property
     @pulumi.getter(name="ipv6InternetBandwidthId")
     def ipv6_internet_bandwidth_id(self) -> Optional[_builtins.str]:
+        """
+        (String) The ID of the Ipv6 Internet Bandwidth.
+        """
         return pulumi.get(self, "ipv6_internet_bandwidth_id")
 
     @_builtins.property
@@ -86,6 +95,9 @@ class GetIpv6InternetBandwidthsResult:
     @_builtins.property
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
+        """
+        (String) The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+        """
         return pulumi.get(self, "status")
 
 
@@ -113,7 +125,7 @@ def get_ipv6_internet_bandwidths(ids: Optional[Sequence[_builtins.str]] = None,
     """
     This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.143.0+.
+    > **NOTE:** Available since v1.143.0+.
 
     ## Example Usage
 
@@ -138,7 +150,7 @@ def get_ipv6_internet_bandwidths(ids: Optional[Sequence[_builtins.str]] = None,
     :param _builtins.str ipv6_address_id: The ID of the IPv6 address.
     :param _builtins.str ipv6_internet_bandwidth_id: The ID of the Ipv6 Internet Bandwidth.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+    :param _builtins.str status: The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
     """
     __args__ = dict()
     __args__['ids'] = ids
@@ -166,7 +178,7 @@ def get_ipv6_internet_bandwidths_output(ids: pulumi.Input[Optional[Sequence[pulu
     """
     This data source provides the Vpc Ipv6 Internet Bandwidths of the current Alibaba Cloud user.
 
-    > **NOTE:** Available in v1.143.0+.
+    > **NOTE:** Available since v1.143.0+.
 
     ## Example Usage
 
@@ -191,7 +203,7 @@ def get_ipv6_internet_bandwidths_output(ids: pulumi.Input[Optional[Sequence[pulu
     :param _builtins.str ipv6_address_id: The ID of the IPv6 address.
     :param _builtins.str ipv6_internet_bandwidth_id: The ID of the Ipv6 Internet Bandwidth.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
-    :param _builtins.str status: The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+    :param _builtins.str status: The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
     """
     __args__ = dict()
     __args__['ids'] = ids

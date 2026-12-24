@@ -19,7 +19,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
     public static final ParameterArgs Empty = new ParameterArgs();
 
     /**
-     * The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+     * The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
      * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
      * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
      * * `MinLength`: The minimum length of the common parameter.
@@ -30,7 +30,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
     private @Nullable Output<String> constraints;
 
     /**
-     * @return The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+     * @return The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
      * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
      * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
      * * `MinLength`: The minimum length of the common parameter.
@@ -117,14 +117,14 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+     * The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = &#34;StringList&#34;`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
      * 
      */
     @Import(name="value")
     private @Nullable Output<String> value;
 
     /**
-     * @return The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+     * @return The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = &#34;StringList&#34;`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
      * 
      */
     public Optional<Output<String>> value() {
@@ -149,14 +149,14 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+     * The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
      * 
      */
     @Import(name="valueWoVersion")
     private @Nullable Output<Integer> valueWoVersion;
 
     /**
-     * @return The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+     * @return The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
      * 
      */
     public Optional<Output<Integer>> valueWoVersion() {
@@ -196,7 +196,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constraints The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+         * @param constraints The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
          * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
          * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
          * * `MinLength`: The minimum length of the common parameter.
@@ -211,7 +211,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param constraints The constraints of the common parameter. This value follows the json format. By default, this parameter is null. Valid values:
+         * @param constraints The constraints of the common parameter, as a JSON-encoded string object (for example, use `jsonencode({...})` in HCL). By default, this parameter is null. Valid values:
          * * `AllowedValues`: The value that is allowed for the common parameter. It must be an array string.
          * * `AllowedPattern`: The pattern that is allowed for the common parameter. It must be a regular expression.
          * * `MinLength`: The minimum length of the common parameter.
@@ -330,7 +330,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+         * @param value The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = &#34;StringList&#34;`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
          * 
          * @return builder
          * 
@@ -341,7 +341,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param value The value of the common parameter. The value must be `1` to `4096` characters in length. Exactly one of `value` and `valueWo` can be set.
+         * @param value The value of the common parameter. The value must be `1` to `4096` characters in length. For `type = &#34;StringList&#34;`, specify elements separated by commas, for example `value1,value2`; do not use a JSON array string. Exactly one of `value` and `valueWo` can be set.
          * 
          * @return builder
          * 
@@ -374,7 +374,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param valueWoVersion The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+         * @param valueWoVersion The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
          * 
          * @return builder
          * 
@@ -385,7 +385,7 @@ public final class ParameterArgs extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param valueWoVersion The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes.
+         * @param valueWoVersion The version of the write-only value. The write-only value is re-sent to the server only when this argument changes, so it must be changed whenever `valueWo` changes. This parameter must be specified together with `valueWo`.
          * 
          * @return builder
          * 

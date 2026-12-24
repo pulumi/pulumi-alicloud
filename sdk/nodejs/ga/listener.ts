@@ -22,24 +22,11 @@ import * as utilities from "../utilities";
  * import * as alicloud from "@pulumi/alicloud";
  *
  * const _default = new alicloud.ga.Accelerator("default", {
- *     duration: 1,
- *     autoUseCoupon: true,
- *     spec: "1",
- * });
- * const defaultBandwidthPackage = new alicloud.ga.BandwidthPackage("default", {
- *     bandwidth: 100,
- *     type: "Basic",
- *     bandwidthType: "Basic",
+ *     bandwidthBillingType: "CDT",
  *     paymentType: "PayAsYouGo",
- *     billingType: "PayBy95",
- *     ratio: 30,
- * });
- * const defaultBandwidthPackageAttachment = new alicloud.ga.BandwidthPackageAttachment("default", {
- *     acceleratorId: _default.id,
- *     bandwidthPackageId: defaultBandwidthPackage.id,
  * });
  * const defaultListener = new alicloud.ga.Listener("default", {
- *     acceleratorId: defaultBandwidthPackageAttachment.acceleratorId,
+ *     acceleratorId: _default.id,
  *     portRanges: [{
  *         fromPort: 80,
  *         toPort: 80,
@@ -102,6 +89,7 @@ export class Listener extends pulumi.CustomResource {
     declare public readonly acceleratorId: pulumi.Output<string>;
     /**
      * The certificates of the listener. See `certificates` below.
+     *
      * > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
      */
     declare public readonly certificates: pulumi.Output<outputs.ga.ListenerCertificate[] | undefined>;
@@ -121,6 +109,7 @@ export class Listener extends pulumi.CustomResource {
     declare public readonly forwardedForConfig: pulumi.Output<outputs.ga.ListenerForwardedForConfig | undefined>;
     /**
      * The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+     *
      * > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
      */
     declare public readonly httpVersion: pulumi.Output<string>;
@@ -143,6 +132,7 @@ export class Listener extends pulumi.CustomResource {
     declare public readonly name: pulumi.Output<string>;
     /**
      * The portRanges of the listener. See `portRanges` below.
+     *
      * > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
      */
     declare public readonly portRanges: pulumi.Output<outputs.ga.ListenerPortRange[]>;
@@ -156,15 +146,18 @@ export class Listener extends pulumi.CustomResource {
     declare public readonly proxyProtocol: pulumi.Output<boolean | undefined>;
     /**
      * The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+     *
      * > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
      */
     declare public readonly requestTimeout: pulumi.Output<number>;
     /**
-     * The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+     * The ID of the security policy.
+     *
+     * > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
      */
     declare public readonly securityPolicyId: pulumi.Output<string>;
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -235,6 +228,7 @@ export interface ListenerState {
     acceleratorId?: pulumi.Input<string | undefined>;
     /**
      * The certificates of the listener. See `certificates` below.
+     *
      * > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
      */
     certificates?: pulumi.Input<pulumi.Input<inputs.ga.ListenerCertificate>[] | undefined>;
@@ -254,6 +248,7 @@ export interface ListenerState {
     forwardedForConfig?: pulumi.Input<inputs.ga.ListenerForwardedForConfig | undefined>;
     /**
      * The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+     *
      * > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
      */
     httpVersion?: pulumi.Input<string | undefined>;
@@ -276,6 +271,7 @@ export interface ListenerState {
     name?: pulumi.Input<string | undefined>;
     /**
      * The portRanges of the listener. See `portRanges` below.
+     *
      * > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
      */
     portRanges?: pulumi.Input<pulumi.Input<inputs.ga.ListenerPortRange>[] | undefined>;
@@ -289,15 +285,18 @@ export interface ListenerState {
     proxyProtocol?: pulumi.Input<boolean | undefined>;
     /**
      * The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+     *
      * > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
      */
     requestTimeout?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+     * The ID of the security policy.
+     *
+     * > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
      */
     securityPolicyId?: pulumi.Input<string | undefined>;
     /**
-     * The status of the listener.
+     * (String) The status of the listener.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -312,6 +311,7 @@ export interface ListenerArgs {
     acceleratorId: pulumi.Input<string>;
     /**
      * The certificates of the listener. See `certificates` below.
+     *
      * > **NOTE:** This parameter needs to be configured only for monitoring of the `HTTPS` protocol.
      */
     certificates?: pulumi.Input<pulumi.Input<inputs.ga.ListenerCertificate>[] | undefined>;
@@ -331,6 +331,7 @@ export interface ListenerArgs {
     forwardedForConfig?: pulumi.Input<inputs.ga.ListenerForwardedForConfig | undefined>;
     /**
      * The maximum version of the HTTP protocol. Default Value: `http2`. Valid values: `http1.1`, `http2`, `http3`.
+     *
      * > **NOTE:** `httpVersion` is only valid when `protocol` is `HTTPS`.
      */
     httpVersion?: pulumi.Input<string | undefined>;
@@ -353,6 +354,7 @@ export interface ListenerArgs {
     name?: pulumi.Input<string | undefined>;
     /**
      * The portRanges of the listener. See `portRanges` below.
+     *
      * > **NOTE:** For `HTTP` or `HTTPS` protocol monitoring, only one monitoring port can be configured, that is, the start monitoring port and end monitoring port should be the same.
      */
     portRanges: pulumi.Input<pulumi.Input<inputs.ga.ListenerPortRange>[]>;
@@ -366,11 +368,14 @@ export interface ListenerArgs {
     proxyProtocol?: pulumi.Input<boolean | undefined>;
     /**
      * The timeout period for HTTP or HTTPS requests. Unit: seconds. Default Value: `60`. Valid values: `1` to `180`.
+     *
      * > **NOTE:** `requestTimeout` is only valid when `protocol` is `HTTP` or `HTTPS`.
      */
     requestTimeout?: pulumi.Input<number | undefined>;
     /**
-     * The ID of the security policy. **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
+     * The ID of the security policy.
+     *
+     * > **NOTE:** Only `HTTPS` listeners support this parameter. Valid values:
      */
     securityPolicyId?: pulumi.Input<string | undefined>;
 }

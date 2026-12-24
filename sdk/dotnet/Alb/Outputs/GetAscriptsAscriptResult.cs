@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Alb.Outputs
     public sealed class GetAscriptsAscriptResult
     {
         /// <summary>
-        /// Script identification.
+        /// (String) Script identification.
         /// </summary>
         public readonly string AscriptId;
         /// <summary>
@@ -22,33 +22,39 @@ namespace Pulumi.AliCloud.Alb.Outputs
         /// </summary>
         public readonly string AscriptName;
         /// <summary>
-        /// Whether scripts are enabled.
+        /// (Bool) Whether scripts are enabled.
         /// </summary>
         public readonly bool Enabled;
         /// <summary>
-        /// Whether extension parameters are enabled.
+        /// (Bool) Whether extension parameters are enabled.
         /// </summary>
         public readonly bool ExtAttributeEnabled;
         /// <summary>
         /// Extended attribute list.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetAscriptsAscriptExtAttributeResult> ExtAttributes;
+        /// <summary>
+        /// (String) The ID of the AScript.
+        /// </summary>
         public readonly string Id;
         /// <summary>
         /// Listener ID of script attribution
         /// </summary>
         public readonly string ListenerId;
+        /// <summary>
+        /// (String) The ID of the load balancer to which the listener belongs.
+        /// </summary>
         public readonly string LoadBalancerId;
         /// <summary>
-        /// Script execution location.
+        /// (String) Script execution location.
         /// </summary>
         public readonly string Position;
         /// <summary>
-        /// Script content.
+        /// (String) Script content.
         /// </summary>
         public readonly string ScriptContent;
         /// <summary>
-        /// Script status.
+        /// (String) Script status.
         /// </summary>
         public readonly string Status;
 

@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly string? Category;
         /// <summary>
-        /// Cloud Disk ID.
+        /// (String) Cloud Disk ID.
         /// </summary>
         public readonly string? DiskId;
         /// <summary>

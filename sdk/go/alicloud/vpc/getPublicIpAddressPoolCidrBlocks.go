@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Vpc Public Ip Address Pool Cidr Blocks of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.189.0+.
+// > **NOTE:** Available since v1.189.0+.
 //
 // > **NOTE:** Only users who have the required permissions can use the IP address pool feature of Elastic IP Address (EIP). To apply for the required permissions, [submit a ticket](https://smartservice.console.aliyun.com/service/create-ticket).
 //
@@ -82,17 +82,17 @@ type GetPublicIpAddressPoolCidrBlocksArgs struct {
 
 // A collection of values returned by getPublicIpAddressPoolCidrBlocks.
 type GetPublicIpAddressPoolCidrBlocksResult struct {
-	// A list of Vpc Public Ip Address Pool Cidr Blocks. Each element contains the following attributes:
+	// A list of Vpc Public Ip Address Pool Cidr Blocks.
 	Blocks []GetPublicIpAddressPoolCidrBlocksBlock `pulumi:"blocks"`
-	// The CIDR block.
+	// (String) The CIDR block.
 	CidrBlock *string `pulumi:"cidrBlock"`
 	// The provider-assigned unique ID for this managed resource.
 	Id         string   `pulumi:"id"`
 	Ids        []string `pulumi:"ids"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The ID of the Vpc Public IP address pool.
+	// (String) The ID of the Vpc Public IP address pool.
 	PublicIpAddressPoolId string `pulumi:"publicIpAddressPoolId"`
-	// The status of the CIDR block in the Vpc Public IP address pool.
+	// (String) The status of the CIDR block in the Vpc Public IP address pool.
 	Status *string `pulumi:"status"`
 }
 
@@ -134,14 +134,14 @@ func (o GetPublicIpAddressPoolCidrBlocksResultOutput) ToGetPublicIpAddressPoolCi
 	return o
 }
 
-// A list of Vpc Public Ip Address Pool Cidr Blocks. Each element contains the following attributes:
+// A list of Vpc Public Ip Address Pool Cidr Blocks.
 func (o GetPublicIpAddressPoolCidrBlocksResultOutput) Blocks() GetPublicIpAddressPoolCidrBlocksBlockArrayOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksResult) []GetPublicIpAddressPoolCidrBlocksBlock {
 		return v.Blocks
 	}).(GetPublicIpAddressPoolCidrBlocksBlockArrayOutput)
 }
 
-// The CIDR block.
+// (String) The CIDR block.
 func (o GetPublicIpAddressPoolCidrBlocksResultOutput) CidrBlock() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksResult) *string { return v.CidrBlock }).(pulumi.StringPtrOutput)
 }
@@ -159,12 +159,12 @@ func (o GetPublicIpAddressPoolCidrBlocksResultOutput) OutputFile() pulumi.String
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the Vpc Public IP address pool.
+// (String) The ID of the Vpc Public IP address pool.
 func (o GetPublicIpAddressPoolCidrBlocksResultOutput) PublicIpAddressPoolId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksResult) string { return v.PublicIpAddressPoolId }).(pulumi.StringOutput)
 }
 
-// The status of the CIDR block in the Vpc Public IP address pool.
+// (String) The status of the CIDR block in the Vpc Public IP address pool.
 func (o GetPublicIpAddressPoolCidrBlocksResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetPublicIpAddressPoolCidrBlocksResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

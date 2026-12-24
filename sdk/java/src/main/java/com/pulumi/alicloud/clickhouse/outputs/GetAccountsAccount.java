@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetAccountsAccount {
     /**
-     * @return In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+     * @return (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
      * 
      */
     private String accountDescription;
     /**
-     * @return Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+     * @return (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
      * 
      */
     private String accountName;
     /**
-     * @return The Valid Account type: `Normal`, `Super`.
+     * @return (String) The Valid Account type: `Normal`, `Super`.
      * 
      */
     private String accountType;
@@ -31,33 +31,33 @@ public final class GetAccountsAccount {
      */
     private String dbClusterId;
     /**
-     * @return The ID of the Account. Its value is same as Queue Name.
+     * @return (String) The ID of the Account. Its value is same as Queue Name.
      * 
      */
     private String id;
     /**
-     * @return The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * @return The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
      * 
      */
     private String status;
 
     private GetAccountsAccount() {}
     /**
-     * @return In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
+     * @return (String) In Chinese, English letter. May contain Chinese and English characters, lowercase letters, numbers, and underscores (_), the dash (-). Cannot start with http:// and https:// at the beginning. Length is from 2 to 256 characters.
      * 
      */
     public String accountDescription() {
         return this.accountDescription;
     }
     /**
-     * @return Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
+     * @return (String) Account name: lowercase letters, numbers, underscores, lowercase letter; length no more than 16 characters.
      * 
      */
     public String accountName() {
         return this.accountName;
     }
     /**
-     * @return The Valid Account type: `Normal`, `Super`.
+     * @return (String) The Valid Account type: `Normal`, `Super`.
      * 
      */
     public String accountType() {
@@ -71,14 +71,14 @@ public final class GetAccountsAccount {
         return this.dbClusterId;
     }
     /**
-     * @return The ID of the Account. Its value is same as Queue Name.
+     * @return (String) The ID of the Account. Its value is same as Queue Name.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`.
+     * @return The status of the resource. Valid Status: `Creating`,`Available`,`Deleting`. Valid values: `Creating`, `Available`, `Deleting`.
      * 
      */
     public String status() {

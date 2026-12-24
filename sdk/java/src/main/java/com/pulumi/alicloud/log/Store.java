@@ -62,13 +62,13 @@ import javax.annotation.Nullable;
  *             .build());
  * 
  *         var example = new Project("example", ProjectArgs.builder()
- *             .name(String.format("terraform-example-%s", default_.get("result")))
+ *             .projectName(String.format("terraform-example-%s", default_.get("result")))
  *             .description("terraform-example")
  *             .build());
  * 
  *         var exampleStore = new Store("exampleStore", StoreArgs.builder()
- *             .project(example.name())
- *             .name("example-store")
+ *             .projectName(example.projectName())
+ *             .logstoreName("example-store")
  *             .shardCount(3)
  *             .autoSplit(true)
  *             .maxSplitShardCount(60)
@@ -203,14 +203,14 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:log/store:Store")
 public class Store extends com.pulumi.resources.CustomResource {
     /**
-     * Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+     * Whether to append the log receive time and client IP address to logs. Defaults to `true`.
      * 
      */
     @Export(name="appendMeta", refs={Boolean.class}, tree="[0]")
     private Output</* @Nullable */ Boolean> appendMeta;
 
     /**
-     * @return Determines whether to append log meta automatically. The meta includes log receive time and client IP address. Default to `true`.
+     * @return Whether to append the log receive time and client IP address to logs. Defaults to `true`.
      * 
      */
     public Output<Optional<Boolean>> appendMeta() {
@@ -231,14 +231,14 @@ public class Store extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.autoSplit);
     }
     /**
-     * Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+     * (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
      * 
      */
     @Export(name="createTime", refs={Integer.class}, tree="[0]")
     private Output<Integer> createTime;
 
     /**
-     * @return Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
+     * @return (Int) Log library creation time. Unix timestamp format that represents the number of seconds from 1970-1-1 00:00:00 UTC calculation.
      * 
      */
     public Output<Integer> createTime() {
@@ -259,28 +259,28 @@ public class Store extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.enableWebTracking);
     }
     /**
-     * Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+     * Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
      * 
      */
     @Export(name="encryptConf", refs={StoreEncryptConf.class}, tree="[0]")
     private Output<StoreEncryptConf> encryptConf;
 
     /**
-     * @return Encrypted storage of data, providing data static protection capability, encryptConf can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
+     * @return Encrypted storage of data, providing data static protection capability, `encryptConf` can be updated since 1.188.0 (only enable change is supported when updating logstore). See `encryptConf` below.
      * 
      */
     public Output<StoreEncryptConf> encryptConf() {
         return this.encryptConf;
     }
     /**
-     * The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+     * The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
      * 
      */
     @Export(name="hotTtl", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> hotTtl;
 
     /**
-     * @return The ttl of hot storage. Default to 30, at least 30, hot storage ttl must be less than ttl.
+     * @return The ttl of hot storage. Default to `30`, at least 30, hot storage ttl must be less than ttl.
      * 
      */
     public Output<Optional<Integer>> hotTtl() {
@@ -357,7 +357,7 @@ public class Store extends com.pulumi.resources.CustomResource {
         return this.mode;
     }
     /**
-     * . Field &#39;name&#39; has been deprecated from provider version 1.215.0. New field &#39;logstore_name&#39; instead.
+     * . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
      * 
      * @deprecated Field &#39;name&#39; has been deprecated since provider version 1.215.0. New field &#39;logstore_name&#39; instead.
      * 
@@ -367,14 +367,14 @@ public class Store extends com.pulumi.resources.CustomResource {
     private Output<String> name;
 
     /**
-     * @return . Field &#39;name&#39; has been deprecated from provider version 1.215.0. New field &#39;logstore_name&#39; instead.
+     * @return . Field `name` has been deprecated from provider version 1.215.0. New field `logstoreName` instead.
      * 
      */
     public Output<String> name() {
         return this.name;
     }
     /**
-     * . Field &#39;project&#39; has been deprecated from provider version 1.215.0. New field &#39;project_name&#39; instead.
+     * . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
      * 
      * @deprecated Field &#39;project&#39; has been deprecated since provider version 1.215.0. New field &#39;project_name&#39; instead.
      * 
@@ -384,7 +384,7 @@ public class Store extends com.pulumi.resources.CustomResource {
     private Output<String> project;
 
     /**
-     * @return . Field &#39;project&#39; has been deprecated from provider version 1.215.0. New field &#39;project_name&#39; instead.
+     * @return . Field `project` has been deprecated from provider version 1.215.0. New field `projectName` instead.
      * 
      */
     public Output<String> project() {
@@ -405,28 +405,28 @@ public class Store extends com.pulumi.resources.CustomResource {
         return this.projectName;
     }
     /**
-     * The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+     * The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
      * 
      */
     @Export(name="retentionPeriod", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> retentionPeriod;
 
     /**
-     * @return The data retention time (in days). Valid values: [1-3650]. Default to 30. Log store data will be stored permanently when the value is 3650.
+     * @return The data retention period in days. Valid values: `1` to `3650`. Defaults to `30`. A value of `3650` retains data permanently.
      * 
      */
     public Output<Optional<Integer>> retentionPeriod() {
         return Codegen.optional(this.retentionPeriod);
     }
     /**
-     * The number of shards in this log store. Default to 2. You can modify it by &#34;Split&#34; or &#34;Merge&#34; operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+     * The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
      * 
      */
     @Export(name="shardCount", refs={Integer.class}, tree="[0]")
     private Output</* @Nullable */ Integer> shardCount;
 
     /**
-     * @return The number of shards in this log store. Default to 2. You can modify it by &#34;Split&#34; or &#34;Merge&#34; operations. [Refer to details](https://www.alibabacloud.com/help/zh/sls/product-overview/shard).
+     * @return The initial number of shards. Defaults to `2`. Use the [shard split or merge operations](https://www.alibabacloud.com/help/zh/sls/product-overview/shard) to change the shard count.
      * 
      */
     public Output<Optional<Integer>> shardCount() {

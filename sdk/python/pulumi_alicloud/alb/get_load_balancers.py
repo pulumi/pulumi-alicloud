@@ -87,7 +87,7 @@ class GetLoadBalancersResult:
     @pulumi.getter(name="addressType")
     def address_type(self) -> Optional[_builtins.str]:
         """
-        The type of IP address that the ALB instance uses to provide services.
+        (String) The type of IP address that the ALB instance uses to provide services.
         """
         return pulumi.get(self, "address_type")
 
@@ -95,7 +95,7 @@ class GetLoadBalancersResult:
     @pulumi.getter
     def balancers(self) -> Sequence['outputs.GetLoadBalancersBalancerResult']:
         """
-        A list of Alb Load Balancers. Each element contains the following attributes:
+        A list of Alb Load Balancers.
         """
         return pulumi.get(self, "balancers")
 
@@ -121,7 +121,7 @@ class GetLoadBalancersResult:
     @pulumi.getter(name="loadBalancerBusinessStatus")
     def load_balancer_business_status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.142.0) Load Balancing of the Service Status.
+        (String, Available since v1.142.0) Load Balancing of the Service Status.
         """
         return pulumi.get(self, "load_balancer_business_status")
 
@@ -130,7 +130,7 @@ class GetLoadBalancersResult:
     @_utilities.deprecated("""Field 'load_balancer_bussiness_status' has been deprecated from provider version 1.142.0 and it will be removed in the future version. Please use the new attribute 'load_balancer_business_status' instead.""")
     def load_balancer_bussiness_status(self) -> Optional[_builtins.str]:
         """
-        (Deprecated since v1.142.0) Load Balancing of the Service Status. **NOTE:** Field `load_balancer_bussiness_status` has been deprecated from provider version 1.142.0. New field `load_balancer_business_status` instead.
+        (Deprecated since v1.142.0, String) Load Balancing of the Service Status.
         """
         return pulumi.get(self, "load_balancer_bussiness_status")
 
@@ -143,7 +143,7 @@ class GetLoadBalancersResult:
     @pulumi.getter(name="loadBalancerName")
     def load_balancer_name(self) -> Optional[_builtins.str]:
         """
-        The name of the resource.
+        (String) The name of the resource.
         """
         return pulumi.get(self, "load_balancer_name")
 
@@ -156,7 +156,7 @@ class GetLoadBalancersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Load Balancer names.
+        (List) A list of Load Balancer names.
         """
         return pulumi.get(self, "names")
 
@@ -169,7 +169,7 @@ class GetLoadBalancersResult:
     @pulumi.getter(name="resourceGroupId")
     def resource_group_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the resource group.
+        (String) The ID of the resource group.
         """
         return pulumi.get(self, "resource_group_id")
 
@@ -177,7 +177,7 @@ class GetLoadBalancersResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.250.0) The zone status.
+        (String, Available since v1.250.0) The zone status.
         """
         return pulumi.get(self, "status")
 
@@ -185,7 +185,7 @@ class GetLoadBalancersResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tag of the resource.
+        (Map) The tag of the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -193,7 +193,7 @@ class GetLoadBalancersResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
+        (String) The ID of the virtual private cloud (VPC) where the ALB instance is deployed.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -206,7 +206,7 @@ class GetLoadBalancersResult:
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the zone to which the ALB instance belongs.
+        (String) The ID of the zone to which the ALB instance belongs.
         """
         return pulumi.get(self, "zone_id")
 
@@ -336,7 +336,7 @@ def get_load_balancers(address_type: Optional[_builtins.str] = None,
     :param _builtins.bool enable_details: Whether to query the detailed list of resource attributes. Default value: `false`.
     :param Sequence[_builtins.str] ids: A list of Load Balancer IDs.
     :param _builtins.str load_balancer_business_status: Load Balancing of the Service Status. Valid Values: `Abnormal`and `Normal`.
-    :param _builtins.str load_balancer_bussiness_status: Field `load_balancer_bussiness_status` has been deprecated from provider version 1.142.0. New field `load_balancer_business_status` instead.
+    :param _builtins.str load_balancer_bussiness_status: Field `load_balancer_bussiness_status` has been deprecated from provider version 1.142.0. New field `load_balancer_business_status` instead. Valid values: `Abnormal`, `Normal`.
     :param Sequence[_builtins.str] load_balancer_ids: The load balancer ids.
     :param _builtins.str load_balancer_name: The name of the resource.
     :param _builtins.str name_regex: A regex string to filter results by Load Balancer name.
@@ -485,7 +485,7 @@ def get_load_balancers_output(address_type: pulumi.Input[Optional[_builtins.str]
     :param _builtins.bool enable_details: Whether to query the detailed list of resource attributes. Default value: `false`.
     :param Sequence[_builtins.str] ids: A list of Load Balancer IDs.
     :param _builtins.str load_balancer_business_status: Load Balancing of the Service Status. Valid Values: `Abnormal`and `Normal`.
-    :param _builtins.str load_balancer_bussiness_status: Field `load_balancer_bussiness_status` has been deprecated from provider version 1.142.0. New field `load_balancer_business_status` instead.
+    :param _builtins.str load_balancer_bussiness_status: Field `load_balancer_bussiness_status` has been deprecated from provider version 1.142.0. New field `load_balancer_business_status` instead. Valid values: `Abnormal`, `Normal`.
     :param Sequence[_builtins.str] load_balancer_ids: The load balancer ids.
     :param _builtins.str load_balancer_name: The name of the resource.
     :param _builtins.str name_regex: A regex string to filter results by Load Balancer name.

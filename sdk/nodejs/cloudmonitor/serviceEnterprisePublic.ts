@@ -74,7 +74,7 @@ export class ServiceEnterprisePublic extends pulumi.CustomResource {
     }
 
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
 
@@ -106,7 +106,7 @@ export class ServiceEnterprisePublic extends pulumi.CustomResource {
  */
 export interface ServiceEnterprisePublicState {
     /**
-     * The creation time of the resource.
+     * (String) The creation time of the resource.
      */
     createTime?: pulumi.Input<string | undefined>;
 }

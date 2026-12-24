@@ -27,8 +27,8 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
      * 
      */
     @Deprecated
-    @Import(name="accelerationInfo")
-    private @Nullable Output<V3FunctionCustomContainerConfigAccelerationInfoArgs> accelerationInfo;
+    @Import(name="accelerationInfos")
+    private @Nullable Output<List<V3FunctionCustomContainerConfigAccelerationInfoArgs>> accelerationInfos;
 
     /**
      * @return (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
@@ -37,12 +37,12 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
      * 
      */
     @Deprecated
-    public Optional<Output<V3FunctionCustomContainerConfigAccelerationInfoArgs>> accelerationInfo() {
-        return Optional.ofNullable(this.accelerationInfo);
+    public Optional<Output<List<V3FunctionCustomContainerConfigAccelerationInfoArgs>>> accelerationInfos() {
+        return Optional.ofNullable(this.accelerationInfos);
     }
 
     /**
-     * Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -52,7 +52,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
     private @Nullable Output<String> accelerationType;
 
     /**
-     * @return Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+     * @return Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
      * 
      * @deprecated Field &#39;acceleration_type&#39; has been deprecated from provider version 1.228.0. Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
      * 
@@ -174,14 +174,14 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
     }
 
     /**
-     * The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     @Import(name="resolvedImageUri")
     private @Nullable Output<String> resolvedImageUri;
 
     /**
-     * @return The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+     * @return (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
      * 
      */
     public Optional<Output<String>> resolvedImageUri() {
@@ -191,7 +191,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
     private V3FunctionCustomContainerConfigArgs() {}
 
     private V3FunctionCustomContainerConfigArgs(V3FunctionCustomContainerConfigArgs $) {
-        this.accelerationInfo = $.accelerationInfo;
+        this.accelerationInfos = $.accelerationInfos;
         this.accelerationType = $.accelerationType;
         this.acrInstanceId = $.acrInstanceId;
         this.commands = $.commands;
@@ -222,7 +222,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param accelerationInfo (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
+         * @param accelerationInfos (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
          * 
          * @return builder
          * 
@@ -230,13 +230,13 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
          * 
          */
         @Deprecated
-        public Builder accelerationInfo(@Nullable Output<V3FunctionCustomContainerConfigAccelerationInfoArgs> accelerationInfo) {
-            $.accelerationInfo = accelerationInfo;
+        public Builder accelerationInfos(@Nullable Output<List<V3FunctionCustomContainerConfigAccelerationInfoArgs>> accelerationInfos) {
+            $.accelerationInfos = accelerationInfos;
             return this;
         }
 
         /**
-         * @param accelerationInfo (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
+         * @param accelerationInfos (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
          * 
          * @return builder
          * 
@@ -244,12 +244,25 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
          * 
          */
         @Deprecated
-        public Builder accelerationInfo(V3FunctionCustomContainerConfigAccelerationInfoArgs accelerationInfo) {
-            return accelerationInfo(Output.of(accelerationInfo));
+        public Builder accelerationInfos(List<V3FunctionCustomContainerConfigAccelerationInfoArgs> accelerationInfos) {
+            return accelerationInfos(Output.of(accelerationInfos));
         }
 
         /**
-         * @param accelerationType Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+         * @param accelerationInfos (Deprecated since v1.242.0) Image Acceleration Information (Obsolete)
+         * 
+         * @return builder
+         * 
+         * @deprecated Field &#39;acceleration_info&#39; has been deprecated from provider version 1.228.0. Image Acceleration Information (Obsolete)
+         * 
+         */
+        @Deprecated
+        public Builder accelerationInfos(V3FunctionCustomContainerConfigAccelerationInfoArgs... accelerationInfos) {
+            return accelerationInfos(List.of(accelerationInfos));
+        }
+
+        /**
+         * @param accelerationType Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
          * 
          * @return builder
          * 
@@ -263,7 +276,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param accelerationType Whether to enable Image acceleration. Default: The Default value, indicating that image acceleration is enabled. None: indicates that image acceleration is disabled. (Obsolete)
+         * @param accelerationType Whether to enable Image acceleration. Valid values: `Default` (image acceleration is enabled) and `None` (image acceleration is disabled). (Obsolete)
          * 
          * @return builder
          * 
@@ -449,7 +462,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resolvedImageUri The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+         * @param resolvedImageUri (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
          * 
          * @return builder
          * 
@@ -460,7 +473,7 @@ public final class V3FunctionCustomContainerConfigArgs extends com.pulumi.resour
         }
 
         /**
-         * @param resolvedImageUri The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
+         * @param resolvedImageUri (String) The actual digest version of the deployed Image. The code version specified by this digest is used when the function starts.
          * 
          * @return builder
          * 

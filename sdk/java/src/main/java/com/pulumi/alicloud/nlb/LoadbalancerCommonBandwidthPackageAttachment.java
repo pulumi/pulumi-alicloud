@@ -176,14 +176,14 @@ public class LoadbalancerCommonBandwidthPackageAttachment extends com.pulumi.res
         return this.loadBalancerId;
     }
     /**
-     * Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+     * (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+     * @return (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
      * 
      */
     public Output<String> status() {

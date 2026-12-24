@@ -9,7 +9,7 @@ import * as utilities from "../utilities";
 /**
  * This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
  *
- * > **NOTE:** Available in v1.101.0+.
+ * > **NOTE:** Available since v1.101.0.
  *
  * ## Example Usage
  *
@@ -51,7 +51,7 @@ export interface GetConnectionsArgs {
  */
 export interface GetConnectionsResult {
     /**
-     * Public network details of the specified resource. contains the following attributes:
+     * Public network details of the specified resource.
      */
     readonly connections: outputs.kvstore.GetConnectionsConnection[];
     /**
@@ -59,7 +59,7 @@ export interface GetConnectionsResult {
      */
     readonly id: string;
     /**
-     * A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
+     * (List) A list of Tair (Redis OSS-Compatible) And Memcache (KVStore) Instance ids.
      */
     readonly ids: string;
     readonly outputFile?: string;
@@ -67,7 +67,7 @@ export interface GetConnectionsResult {
 /**
  * This data source can query the public IP of the specified Tair (Redis OSS-Compatible) And Memcache (KVStore).
  *
- * > **NOTE:** Available in v1.101.0+.
+ * > **NOTE:** Available since v1.101.0.
  *
  * ## Example Usage
  *

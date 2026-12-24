@@ -51,7 +51,7 @@ class GetAliasesResult:
     @pulumi.getter
     def aliases(self) -> Sequence['outputs.GetAliasesAliasResult']:
         """
-        A list of KMS User alias. Each element contains the following attributes:
+        A list of KMS User alias.
         """
         return pulumi.get(self, "aliases")
 
@@ -67,7 +67,7 @@ class GetAliasesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of kms aliases IDs. The value is same as KMS alias_name.
+        (List) A list of kms aliases IDs. The value is same as KMS `alias_name`.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetAliasesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of KMS alias name.
+        (List) A list of KMS alias name.
         """
         return pulumi.get(self, "names")
 
@@ -126,7 +126,7 @@ def get_aliases(ids: Optional[Sequence[_builtins.str]] = None,
     ```
 
 
-    :param Sequence[_builtins.str] ids: A list of KMS aliases IDs. The value is same as KMS alias_name.
+    :param Sequence[_builtins.str] ids: A list of KMS aliases IDs. The value is same as KMS `alias_name`.
     :param _builtins.str name_regex: A regex string to filter the results by the KMS alias name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """
@@ -166,7 +166,7 @@ def get_aliases_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[_builtin
     ```
 
 
-    :param Sequence[_builtins.str] ids: A list of KMS aliases IDs. The value is same as KMS alias_name.
+    :param Sequence[_builtins.str] ids: A list of KMS aliases IDs. The value is same as KMS `alias_name`.
     :param _builtins.str name_regex: A regex string to filter the results by the KMS alias name.
     :param _builtins.str output_file: File name where to save data source results (after running `pulumi preview`).
     """

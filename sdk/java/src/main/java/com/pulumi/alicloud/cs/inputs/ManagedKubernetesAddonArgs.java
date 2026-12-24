@@ -17,14 +17,14 @@ public final class ManagedKubernetesAddonArgs extends com.pulumi.resources.Resou
     public static final ManagedKubernetesAddonArgs Empty = new ManagedKubernetesAddonArgs();
 
     /**
-     * If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+     * If this parameter is left empty, no configurations are required. For more config information, see `csKubernetesAddonMetadata`.
      * 
      */
     @Import(name="config")
     private @Nullable Output<String> config;
 
     /**
-     * @return If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+     * @return If this parameter is left empty, no configurations are required. For more config information, see `csKubernetesAddonMetadata`.
      * 
      */
     public Optional<Output<String>> config() {
@@ -42,9 +42,15 @@ public final class ManagedKubernetesAddonArgs extends com.pulumi.resources.Resou
      * 
      * `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
      * 
-     * The `main.tf`:
+     * Add the following `dynamic` block to the `alicloud.cs.ManagedKubernetes` resource in your `main.tf`:
      * 
-     * The `varibales.tf`:
+     * The `clusterAddons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
+     * 
+     * `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+     * 
+     * Append the optional components to the same list:
+     * 
+     * To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
      * 
      */
     @Import(name="disabled")
@@ -61,9 +67,15 @@ public final class ManagedKubernetesAddonArgs extends com.pulumi.resources.Resou
      * 
      * `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
      * 
-     * The `main.tf`:
+     * Add the following `dynamic` block to the `alicloud.cs.ManagedKubernetes` resource in your `main.tf`:
      * 
-     * The `varibales.tf`:
+     * The `clusterAddons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
+     * 
+     * `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+     * 
+     * Append the optional components to the same list:
+     * 
+     * To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
      * 
      */
     public Optional<Output<Boolean>> disabled() {
@@ -128,7 +140,7 @@ public final class ManagedKubernetesAddonArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param config If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+         * @param config If this parameter is left empty, no configurations are required. For more config information, see `csKubernetesAddonMetadata`.
          * 
          * @return builder
          * 
@@ -139,7 +151,7 @@ public final class ManagedKubernetesAddonArgs extends com.pulumi.resources.Resou
         }
 
         /**
-         * @param config If this parameter is left empty, no configurations are required. For more config information, see cs_kubernetes_addon_metadata.
+         * @param config If this parameter is left empty, no configurations are required. For more config information, see `csKubernetesAddonMetadata`.
          * 
          * @return builder
          * 
@@ -159,9 +171,15 @@ public final class ManagedKubernetesAddonArgs extends com.pulumi.resources.Resou
          * 
          * `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
          * 
-         * The `main.tf`:
+         * Add the following `dynamic` block to the `alicloud.cs.ManagedKubernetes` resource in your `main.tf`:
          * 
-         * The `varibales.tf`:
+         * The `clusterAddons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
+         * 
+         * `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+         * 
+         * Append the optional components to the same list:
+         * 
+         * To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
          * 
          * @return builder
          * 
@@ -182,9 +200,15 @@ public final class ManagedKubernetesAddonArgs extends com.pulumi.resources.Resou
          * 
          * `nginx-ingress-controller` - You can specific `IngressSlbNetworkType` in config. Options: internet|intranet.
          * 
-         * The `main.tf`:
+         * Add the following `dynamic` block to the `alicloud.cs.ManagedKubernetes` resource in your `main.tf`:
          * 
-         * The `varibales.tf`:
+         * The `clusterAddons` variable is declared in `variables.tf` as a `list(object({ name = string, config = string }))`. It needs one network plugin and one storage plugin, plus the optional components you use:
+         * 
+         * `flannel` and `terway-eniip` conflict with each other, and so do the `csi-plugin`/`csi-provisioner` pair and `flexvolume`. Replace the network or storage entries above when your cluster uses the other plugin.
+         * 
+         * Append the optional components to the same list:
+         * 
+         * To disable the automatic installation of an addon, declare the object type with an extra `disabled = bool` and set it on that entry:
          * 
          * @return builder
          * 

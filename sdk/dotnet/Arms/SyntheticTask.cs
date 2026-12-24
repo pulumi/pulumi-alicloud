@@ -279,7 +279,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> Frequency { get; private set; } = null!;
 
         /// <summary>
-        /// Classification of selected monitors.
+        /// The classification of selected monitors. Supported values:
         /// </summary>
         [Output("monitorCategory")]
         public Output<int> MonitorCategory { get; private set; } = null!;
@@ -303,7 +303,17 @@ namespace Pulumi.AliCloud.Arms
         public Output<string> ResourceGroupId { get; private set; } = null!;
 
         /// <summary>
-        /// task status.
+        /// The task status. Supported values:
+        /// - `CREATING`: The task is being created.
+        /// - `RUNNING`: The task is running.
+        /// - `PARTIAL_RUNNING`: The task is partially running.
+        /// - `STOP`: The task is stopped.
+        /// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+        /// - `EXCEPTION`: The task is abnormal.
+        /// - `DELETE`: The task is deleted.
+        /// - `DELETE_EXCEPTION`: Deletion failed.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -321,7 +331,7 @@ namespace Pulumi.AliCloud.Arms
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// The type of synthetic task.
+        /// The type of synthetic task. Supported values:
         /// </summary>
         [Output("taskType")]
         public Output<int> TaskType { get; private set; } = null!;
@@ -403,7 +413,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string> Frequency { get; set; } = null!;
 
         /// <summary>
-        /// Classification of selected monitors.
+        /// The classification of selected monitors. Supported values:
         /// </summary>
         [Input("monitorCategory", required: true)]
         public Input<int> MonitorCategory { get; set; } = null!;
@@ -433,7 +443,17 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// task status.
+        /// The task status. Supported values:
+        /// - `CREATING`: The task is being created.
+        /// - `RUNNING`: The task is running.
+        /// - `PARTIAL_RUNNING`: The task is partially running.
+        /// - `STOP`: The task is stopped.
+        /// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+        /// - `EXCEPTION`: The task is abnormal.
+        /// - `DELETE`: The task is deleted.
+        /// - `DELETE_EXCEPTION`: Deletion failed.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -457,7 +477,7 @@ namespace Pulumi.AliCloud.Arms
         }
 
         /// <summary>
-        /// The type of synthetic task.
+        /// The type of synthetic task. Supported values:
         /// </summary>
         [Input("taskType", required: true)]
         public Input<int> TaskType { get; set; } = null!;
@@ -501,7 +521,7 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? Frequency { get; set; }
 
         /// <summary>
-        /// Classification of selected monitors.
+        /// The classification of selected monitors. Supported values:
         /// </summary>
         [Input("monitorCategory")]
         public Input<int>? MonitorCategory { get; set; }
@@ -531,7 +551,17 @@ namespace Pulumi.AliCloud.Arms
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// task status.
+        /// The task status. Supported values:
+        /// - `CREATING`: The task is being created.
+        /// - `RUNNING`: The task is running.
+        /// - `PARTIAL_RUNNING`: The task is partially running.
+        /// - `STOP`: The task is stopped.
+        /// - `LIMIT_STOP`: The task is stopped due to a quota limit.
+        /// - `EXCEPTION`: The task is abnormal.
+        /// - `DELETE`: The task is deleted.
+        /// - `DELETE_EXCEPTION`: Deletion failed.
+        /// 
+        /// &gt; **NOTE:** When `Status` is updated, `RUNNING` starts the task and `STOP` stops the task.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -555,7 +585,7 @@ namespace Pulumi.AliCloud.Arms
         }
 
         /// <summary>
-        /// The type of synthetic task.
+        /// The type of synthetic task. Supported values:
         /// </summary>
         [Input("taskType")]
         public Input<int>? TaskType { get; set; }

@@ -36,7 +36,7 @@ export function getRdDefaultSyncList(opts?: pulumi.InvokeOptions): Promise<GetRd
  */
 export interface GetRdDefaultSyncListResult {
     /**
-     * The current list of synchronized resource directory folder ids.
+     * (List) The current list of synchronized resource directory folder ids.
      */
     readonly folderIds: string[];
     /**

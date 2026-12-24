@@ -14,6 +14,10 @@ import javax.annotation.Nullable;
 
 @CustomType
 public final class GetFaceConfigsResult {
+    /**
+     * @return A list of Cloudauth Face Configs.
+     * 
+     */
     private List<GetFaceConfigsConfig> configs;
     /**
      * @return The provider-assigned unique ID for this managed resource.
@@ -22,10 +26,18 @@ public final class GetFaceConfigsResult {
     private String id;
     private List<String> ids;
     private @Nullable String nameRegex;
+    /**
+     * @return (List) A list of Face Config names.
+     * 
+     */
     private List<String> names;
     private @Nullable String outputFile;
 
     private GetFaceConfigsResult() {}
+    /**
+     * @return A list of Cloudauth Face Configs.
+     * 
+     */
     public List<GetFaceConfigsConfig> configs() {
         return this.configs;
     }
@@ -42,6 +54,10 @@ public final class GetFaceConfigsResult {
     public Optional<String> nameRegex() {
         return Optional.ofNullable(this.nameRegex);
     }
+    /**
+     * @return (List) A list of Face Config names.
+     * 
+     */
     public List<String> names() {
         return this.names;
     }

@@ -22,7 +22,7 @@ namespace Pulumi.AliCloud.ApiGateway.Outputs
         /// </summary>
         public readonly string? AoneName;
         /// <summary>
-        /// The content type category of backend service which supports values of 'DEFAULT','CUSTOM' and 'CLIENT'.
+        /// The content type category of backend service which supports values of `DEFAULT`,`CUSTOM` and `CLIENT`.
         /// </summary>
         public readonly string? ContentTypeCategory;
         /// <summary>

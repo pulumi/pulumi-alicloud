@@ -61,7 +61,7 @@ export interface GetWafDomainsArgs {
  */
 export interface GetWafDomainsResult {
     /**
-     * A list of Dcdn Waf Domains. Each element contains the following attributes:
+     * A list of Dcdn Waf Domains.
      */
     readonly domains: outputs.dcdn.GetWafDomainsDomain[];
     readonly enableDetails?: boolean;

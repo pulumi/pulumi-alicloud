@@ -105,21 +105,21 @@ export class HaVipv2 extends pulumi.CustomResource {
     }
 
     /**
-     * EIP bound to HaVip
+     * (List) EIP bound to HaVip
      */
     declare public /*out*/ readonly associatedEipAddresses: pulumi.Output<string[]>;
     /**
-     * The type of the instance that is bound to the HaVip. Value:
+     * (Computed, String) The type of the instance that is bound to the HaVip. Value:
      * - `EcsInstance`: ECS instance.
      * - `NetworkInterface`: ENI instance.
      */
     declare public /*out*/ readonly associatedInstanceType: pulumi.Output<string>;
     /**
-     * The ID of the ECS instance to be associated with the HAVIP.
+     * (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
      */
     declare public /*out*/ readonly associatedInstances: pulumi.Output<string[]>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     declare public /*out*/ readonly createTime: pulumi.Output<string>;
     /**
@@ -127,7 +127,7 @@ export class HaVipv2 extends pulumi.CustomResource {
      */
     declare public readonly description: pulumi.Output<string | undefined>;
     /**
-     * The ID of the HaVip instance.
+     * (String) The ID of the HaVip instance.
      */
     declare public /*out*/ readonly haVipId: pulumi.Output<string>;
     /**
@@ -135,7 +135,7 @@ export class HaVipv2 extends pulumi.CustomResource {
      */
     declare public readonly haVipName: pulumi.Output<string>;
     /**
-     * . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+     * . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
      *
      * @deprecated Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
      */
@@ -145,7 +145,7 @@ export class HaVipv2 extends pulumi.CustomResource {
      */
     declare public readonly ipAddress: pulumi.Output<string>;
     /**
-     * The primary instance ID bound to HaVip
+     * (Computed, String) The primary instance ID bound to HaVip
      */
     declare public /*out*/ readonly masterInstanceId: pulumi.Output<string>;
     /**
@@ -153,7 +153,7 @@ export class HaVipv2 extends pulumi.CustomResource {
      */
     declare public readonly resourceGroupId: pulumi.Output<string>;
     /**
-     * The status of this resource instance.
+     * (String) The status of this resource instance.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -161,7 +161,7 @@ export class HaVipv2 extends pulumi.CustomResource {
      */
     declare public readonly tags: pulumi.Output<{[key: string]: string} | undefined>;
     /**
-     * The VPC ID to which the HaVip instance belongs
+     * (String) The VPC ID to which the HaVip instance belongs
      */
     declare public /*out*/ readonly vpcId: pulumi.Output<string>;
     /**
@@ -230,21 +230,21 @@ export class HaVipv2 extends pulumi.CustomResource {
  */
 export interface HaVipv2State {
     /**
-     * EIP bound to HaVip
+     * (List) EIP bound to HaVip
      */
     associatedEipAddresses?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The type of the instance that is bound to the HaVip. Value:
+     * (Computed, String) The type of the instance that is bound to the HaVip. Value:
      * - `EcsInstance`: ECS instance.
      * - `NetworkInterface`: ENI instance.
      */
     associatedInstanceType?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the ECS instance to be associated with the HAVIP.
+     * (Computed, List) The ID of the ECS instance to be associated with the HAVIP.
      */
     associatedInstances?: pulumi.Input<pulumi.Input<string>[] | undefined>;
     /**
-     * The creation time of the resource
+     * (String) The creation time of the resource
      */
     createTime?: pulumi.Input<string | undefined>;
     /**
@@ -252,7 +252,7 @@ export interface HaVipv2State {
      */
     description?: pulumi.Input<string | undefined>;
     /**
-     * The ID of the HaVip instance.
+     * (String) The ID of the HaVip instance.
      */
     haVipId?: pulumi.Input<string | undefined>;
     /**
@@ -260,7 +260,7 @@ export interface HaVipv2State {
      */
     haVipName?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+     * . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
      *
      * @deprecated Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
      */
@@ -270,7 +270,7 @@ export interface HaVipv2State {
      */
     ipAddress?: pulumi.Input<string | undefined>;
     /**
-     * The primary instance ID bound to HaVip
+     * (Computed, String) The primary instance ID bound to HaVip
      */
     masterInstanceId?: pulumi.Input<string | undefined>;
     /**
@@ -278,7 +278,7 @@ export interface HaVipv2State {
      */
     resourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * The status of this resource instance.
+     * (String) The status of this resource instance.
      */
     status?: pulumi.Input<string | undefined>;
     /**
@@ -286,7 +286,7 @@ export interface HaVipv2State {
      */
     tags?: pulumi.Input<{[key: string]: pulumi.Input<string>} | undefined>;
     /**
-     * The VPC ID to which the HaVip instance belongs
+     * (String) The VPC ID to which the HaVip instance belongs
      */
     vpcId?: pulumi.Input<string | undefined>;
     /**
@@ -310,7 +310,7 @@ export interface HaVipv2Args {
      */
     haVipName?: pulumi.Input<string | undefined>;
     /**
-     * . Field 'havip_name' has been deprecated from provider version 1.259.0. New field 'ha_vip_name' instead.
+     * . Field `havipName` has been deprecated from provider version 1.259.0. New field `haVipName` instead.
      *
      * @deprecated Field 'havip_name' has been deprecated from provider version 1.205.0. New field 'ha_vip_name' instead.
      */

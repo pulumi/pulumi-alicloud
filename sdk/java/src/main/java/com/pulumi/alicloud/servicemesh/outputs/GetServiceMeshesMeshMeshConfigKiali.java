@@ -12,26 +12,26 @@ import java.util.Objects;
 @CustomType
 public final class GetServiceMeshesMeshMeshConfigKiali {
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     private Boolean enabled;
     /**
-     * @return The service address of the Kiali.
+     * @return (String) The service address of the Kiali.
      * 
      */
     private String url;
 
     private GetServiceMeshesMeshMeshConfigKiali() {}
     /**
-     * @return Whether to enable CNI.
+     * @return (Bool) Whether to enable CNI.
      * 
      */
     public Boolean enabled() {
         return this.enabled;
     }
     /**
-     * @return The service address of the Kiali.
+     * @return (String) The service address of the Kiali.
      * 
      */
     public String url() {

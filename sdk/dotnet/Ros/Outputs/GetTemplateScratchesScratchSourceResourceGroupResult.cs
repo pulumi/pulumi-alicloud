@@ -14,11 +14,11 @@ namespace Pulumi.AliCloud.Ros.Outputs
     public sealed class GetTemplateScratchesScratchSourceResourceGroupResult
     {
         /// <summary>
-        /// The ID of the Source Resource Group.
+        /// (String) The ID of the Source Resource Group.
         /// </summary>
         public readonly string ResourceGroupId;
         /// <summary>
-        /// Source resource type filter list.
+        /// (List) Source Resource type filter list.
         /// </summary>
         public readonly ImmutableArray<string> ResourceTypeFilters;
 

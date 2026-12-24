@@ -13,7 +13,7 @@ import (
 
 // This data source provides the Cen Transit Router Multicast Domains of the current Alibaba Cloud user.
 //
-// > **NOTE:** Available in v1.195.0+.
+// > **NOTE:** Available since v1.195.0+.
 //
 // ## Example Usage
 //
@@ -72,7 +72,7 @@ type GetTransitRouterMulticastDomainsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the multicast domain. Valid Value: `Active`.
+	// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
 	Status *string `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
@@ -82,20 +82,20 @@ type GetTransitRouterMulticastDomainsArgs struct {
 
 // A collection of values returned by getTransitRouterMulticastDomains.
 type GetTransitRouterMulticastDomainsResult struct {
-	// A list of Cen Transit Router Multicast Domains. Each element contains the following attributes:
+	// A list of Cen Transit Router Multicast Domains.
 	Domains []GetTransitRouterMulticastDomainsDomain `pulumi:"domains"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Transit Router Multicast Domain names.
+	// (List) A list of Transit Router Multicast Domain names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the Transit Router Multicast Domain.
+	// (String) The status of the Transit Router Multicast Domain.
 	Status *string `pulumi:"status"`
-	// The ID of the transit router.
+	// (String) The ID of the transit router.
 	TransitRouterId string `pulumi:"transitRouterId"`
-	// The ID of the Transit Router Multicast Domain.
+	// (String) The ID of the Transit Router Multicast Domain.
 	TransitRouterMulticastDomainId *string `pulumi:"transitRouterMulticastDomainId"`
 }
 
@@ -112,7 +112,7 @@ type GetTransitRouterMulticastDomainsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the multicast domain. Valid Value: `Active`.
+	// The status of the multicast domain. Valid Value: `Active`. Valid values: `Active`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 	// The ID of the transit router.
 	TransitRouterId pulumi.StringInput `pulumi:"transitRouterId"`
@@ -139,7 +139,7 @@ func (o GetTransitRouterMulticastDomainsResultOutput) ToGetTransitRouterMulticas
 	return o
 }
 
-// A list of Cen Transit Router Multicast Domains. Each element contains the following attributes:
+// A list of Cen Transit Router Multicast Domains.
 func (o GetTransitRouterMulticastDomainsResultOutput) Domains() GetTransitRouterMulticastDomainsDomainArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsResult) []GetTransitRouterMulticastDomainsDomain {
 		return v.Domains
@@ -159,7 +159,7 @@ func (o GetTransitRouterMulticastDomainsResultOutput) NameRegex() pulumi.StringP
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Transit Router Multicast Domain names.
+// (List) A list of Transit Router Multicast Domain names.
 func (o GetTransitRouterMulticastDomainsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -168,17 +168,17 @@ func (o GetTransitRouterMulticastDomainsResultOutput) OutputFile() pulumi.String
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Transit Router Multicast Domain.
+// (String) The status of the Transit Router Multicast Domain.
 func (o GetTransitRouterMulticastDomainsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }
 
-// The ID of the transit router.
+// (String) The ID of the transit router.
 func (o GetTransitRouterMulticastDomainsResultOutput) TransitRouterId() pulumi.StringOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsResult) string { return v.TransitRouterId }).(pulumi.StringOutput)
 }
 
-// The ID of the Transit Router Multicast Domain.
+// (String) The ID of the Transit Router Multicast Domain.
 func (o GetTransitRouterMulticastDomainsResultOutput) TransitRouterMulticastDomainId() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetTransitRouterMulticastDomainsResult) *string { return v.TransitRouterMulticastDomainId }).(pulumi.StringPtrOutput)
 }

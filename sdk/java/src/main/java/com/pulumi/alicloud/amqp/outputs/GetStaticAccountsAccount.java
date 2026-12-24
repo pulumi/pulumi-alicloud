@@ -11,17 +11,17 @@ import java.util.Objects;
 @CustomType
 public final class GetStaticAccountsAccount {
     /**
-     * @return Access key.
+     * @return (String) Access key.
      * 
      */
     private String accessKey;
     /**
-     * @return Create time stamp. Unix timestamp, to millisecond level.
+     * @return (String) Create time stamp. Unix timestamp, to millisecond level.
      * 
      */
     private String createTime;
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;instance_id&gt;:&lt;access_key&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;instance_id&gt;:&lt;access_key&gt;`.
      * 
      */
     private String id;
@@ -31,38 +31,38 @@ public final class GetStaticAccountsAccount {
      */
     private String instanceId;
     /**
-     * @return The ID of the user&#39;s primary account.
+     * @return (String) The ID of the user&#39;s primary account.
      * 
      */
     private String masterUid;
     /**
-     * @return Static password.
+     * @return (Sensitive, String) Static password.
      * 
      */
     private String password;
     /**
-     * @return Static username.
+     * @return (String) Static username.
      * 
      */
     private String userName;
 
     private GetStaticAccountsAccount() {}
     /**
-     * @return Access key.
+     * @return (String) Access key.
      * 
      */
     public String accessKey() {
         return this.accessKey;
     }
     /**
-     * @return Create time stamp. Unix timestamp, to millisecond level.
+     * @return (String) Create time stamp. Unix timestamp, to millisecond level.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return The `key` of the resource supplied above.The value is formulated as `&lt;instance_id&gt;:&lt;access_key&gt;`.
+     * @return (String) The `key` of the resource supplied above.The value is formulated as `&lt;instance_id&gt;:&lt;access_key&gt;`.
      * 
      */
     public String id() {
@@ -76,21 +76,21 @@ public final class GetStaticAccountsAccount {
         return this.instanceId;
     }
     /**
-     * @return The ID of the user&#39;s primary account.
+     * @return (String) The ID of the user&#39;s primary account.
      * 
      */
     public String masterUid() {
         return this.masterUid;
     }
     /**
-     * @return Static password.
+     * @return (Sensitive, String) Static password.
      * 
      */
     public String password() {
         return this.password;
     }
     /**
-     * @return Static username.
+     * @return (String) Static username.
      * 
      */
     public String userName() {

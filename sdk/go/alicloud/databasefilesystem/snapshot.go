@@ -12,11 +12,11 @@ import (
 	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 )
 
-// > **NOTE:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://help.aliyun.com/en/dbfs/).
+// > **DEPRECATED:** This resource has been deprecated since v1.279.0 and will be removed in the future. See: [DBFS](https://www.alibabacloud.com/help/en/dbfs/).
 //
 // Provides a Database File System (DBFS) Snapshot resource.
 //
-// For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://help.aliyun.com/zh/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
+// For information about Database File System (DBFS) Snapshot and how to use it, see [What is Snapshot](https://www.alibabacloud.com/help/en/dbfs/developer-reference/api-dbfs-2020-04-18-createsnapshot).
 //
 // > **NOTE:** Available since v1.156.0.
 //
@@ -73,7 +73,9 @@ import (
 type Snapshot struct {
 	pulumi.CustomResourceState
 
-	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** From version 1.233.1, `description` can be modified.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
 	// Specifies whether to force delete the snapshot. Valid values:
 	Force pulumi.BoolPtrOutput `pulumi:"force"`
@@ -81,9 +83,11 @@ type Snapshot struct {
 	InstanceId pulumi.StringOutput `pulumi:"instanceId"`
 	// The retention period of the snapshot. Valid values: `1` to `65536`.
 	RetentionDays pulumi.IntPtrOutput `pulumi:"retentionDays"`
-	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+	//
+	// > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
 	SnapshotName pulumi.StringPtrOutput `pulumi:"snapshotName"`
-	// The status of the Snapshot.
+	// (String) The status of the Snapshot.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -120,7 +124,9 @@ func GetSnapshot(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Snapshot resources.
 type snapshotState struct {
-	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** From version 1.233.1, `description` can be modified.
 	Description *string `pulumi:"description"`
 	// Specifies whether to force delete the snapshot. Valid values:
 	Force *bool `pulumi:"force"`
@@ -128,14 +134,18 @@ type snapshotState struct {
 	InstanceId *string `pulumi:"instanceId"`
 	// The retention period of the snapshot. Valid values: `1` to `65536`.
 	RetentionDays *int `pulumi:"retentionDays"`
-	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+	//
+	// > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
 	SnapshotName *string `pulumi:"snapshotName"`
-	// The status of the Snapshot.
+	// (String) The status of the Snapshot.
 	Status *string `pulumi:"status"`
 }
 
 type SnapshotState struct {
-	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** From version 1.233.1, `description` can be modified.
 	Description pulumi.StringPtrInput
 	// Specifies whether to force delete the snapshot. Valid values:
 	Force pulumi.BoolPtrInput
@@ -143,9 +153,11 @@ type SnapshotState struct {
 	InstanceId pulumi.StringPtrInput
 	// The retention period of the snapshot. Valid values: `1` to `65536`.
 	RetentionDays pulumi.IntPtrInput
-	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+	//
+	// > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
 	SnapshotName pulumi.StringPtrInput
-	// The status of the Snapshot.
+	// (String) The status of the Snapshot.
 	Status pulumi.StringPtrInput
 }
 
@@ -160,7 +172,9 @@ func SnapshotExists(ctx *pulumi.Context,
 }
 
 type snapshotArgs struct {
-	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** From version 1.233.1, `description` can be modified.
 	Description *string `pulumi:"description"`
 	// Specifies whether to force delete the snapshot. Valid values:
 	Force *bool `pulumi:"force"`
@@ -168,13 +182,17 @@ type snapshotArgs struct {
 	InstanceId string `pulumi:"instanceId"`
 	// The retention period of the snapshot. Valid values: `1` to `65536`.
 	RetentionDays *int `pulumi:"retentionDays"`
-	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+	//
+	// > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
 	SnapshotName *string `pulumi:"snapshotName"`
 }
 
 // The set of arguments for constructing a Snapshot resource.
 type SnapshotArgs struct {
-	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+	// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+	//
+	// > **NOTE:** From version 1.233.1, `description` can be modified.
 	Description pulumi.StringPtrInput
 	// Specifies whether to force delete the snapshot. Valid values:
 	Force pulumi.BoolPtrInput
@@ -182,7 +200,9 @@ type SnapshotArgs struct {
 	InstanceId pulumi.StringInput
 	// The retention period of the snapshot. Valid values: `1` to `65536`.
 	RetentionDays pulumi.IntPtrInput
-	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+	// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+	//
+	// > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
 	SnapshotName pulumi.StringPtrInput
 }
 
@@ -273,7 +293,9 @@ func (o SnapshotOutput) ToSnapshotOutputWithContext(ctx context.Context) Snapsho
 	return o
 }
 
-// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`. **NOTE:** From version 1.233.1, `description` can be modified.
+// The description of the snapshot. The `description` must be `2` to `256` characters in length. It cannot start with `http://` or `https://`.
+//
+// > **NOTE:** From version 1.233.1, `description` can be modified.
 func (o SnapshotOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
@@ -293,12 +315,14 @@ func (o SnapshotOutput) RetentionDays() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.IntPtrOutput { return v.RetentionDays }).(pulumi.IntPtrOutput)
 }
 
-// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-). **NOTE:** From version 1.233.1, `snapshotName` can be modified.
+// The name of the snapshot. The `snapshotName` must be `2` to `128` characters in length. It must start with a large or small letter or Chinese, and cannot start with `http://`, `https://`, `auto` or `dbfs-auto`. It can contain numbers, colons (:), underscores (_), or hyphens (-).
+//
+// > **NOTE:** From version 1.233.1, `snapshotName` can be modified.
 func (o SnapshotOutput) SnapshotName() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringPtrOutput { return v.SnapshotName }).(pulumi.StringPtrOutput)
 }
 
-// The status of the Snapshot.
+// (String) The status of the Snapshot.
 func (o SnapshotOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *Snapshot) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

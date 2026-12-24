@@ -18,7 +18,7 @@ public final class GetAclsAcl {
      */
     private List<GetAclsAclAclEntry> aclEntries;
     /**
-     * @return The  ID of the Acl.
+     * @return (String) The  ID of the Acl.
      * 
      */
     private String aclId;
@@ -28,12 +28,12 @@ public final class GetAclsAcl {
      */
     private String aclName;
     /**
-     * @return The address ip version.
+     * @return (String) The address ip version.
      * 
      */
     private String addressIpVersion;
     /**
-     * @return The ID of the Acl. Its value is same as `aclId`.
+     * @return (String) The ID of the Acl. Its value is same as `aclId`.
      * 
      */
     private String id;
@@ -52,7 +52,7 @@ public final class GetAclsAcl {
         return this.aclEntries;
     }
     /**
-     * @return The  ID of the Acl.
+     * @return (String) The  ID of the Acl.
      * 
      */
     public String aclId() {
@@ -66,14 +66,14 @@ public final class GetAclsAcl {
         return this.aclName;
     }
     /**
-     * @return The address ip version.
+     * @return (String) The address ip version.
      * 
      */
     public String addressIpVersion() {
         return this.addressIpVersion;
     }
     /**
-     * @return The ID of the Acl. Its value is same as `aclId`.
+     * @return (String) The ID of the Acl. Its value is same as `aclId`.
      * 
      */
     public String id() {

@@ -13,37 +13,37 @@ namespace Pulumi.AliCloud.PolarDB.Inputs
     public sealed class GatewayEndpointGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The endpoint address.
+        /// (String) The endpoint address.
         /// </summary>
         [Input("address")]
         public Input<string>? Address { get; set; }
 
         /// <summary>
-        /// The endpoint ID.
+        /// (String) The endpoint ID.
         /// </summary>
         [Input("endpointId")]
         public Input<string>? EndpointId { get; set; }
 
         /// <summary>
-        /// The gateway ID.
+        /// (String) The gateway ID.
         /// </summary>
         [Input("gatewayId")]
         public Input<string>? GatewayId { get; set; }
 
         /// <summary>
-        /// The network type. Valid values: `Private`, `Public`.
+        /// (String) The network type. Valid values: `Private`, `Public`.
         /// </summary>
         [Input("networkType")]
         public Input<string>? NetworkType { get; set; }
 
         /// <summary>
-        /// The endpoint port.
+        /// (Int) The endpoint port.
         /// </summary>
         [Input("port")]
         public Input<int>? Port { get; set; }
 
         /// <summary>
-        /// The tunnel ID.
+        /// (String) The tunnel ID.
         /// </summary>
         [Input("tunnelId")]
         public Input<string>? TunnelId { get; set; }

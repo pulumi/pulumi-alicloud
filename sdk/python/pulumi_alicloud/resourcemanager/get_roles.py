@@ -67,7 +67,7 @@ class GetRolesResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of role IDs.
+        (List) A list of role IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -80,7 +80,7 @@ class GetRolesResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of role names.
+        (List) A list of role names.
         """
         return pulumi.get(self, "names")
 
@@ -93,7 +93,7 @@ class GetRolesResult:
     @pulumi.getter
     def roles(self) -> Sequence['outputs.GetRolesRoleResult']:
         """
-        A list of roles. Each element contains the following attributes:
+        A list of roles.
         """
         return pulumi.get(self, "roles")
 
@@ -121,7 +121,7 @@ def get_roles(enable_details: Optional[_builtins.bool] = None,
     """
     This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0.
 
     ## Example Usage
 
@@ -163,7 +163,7 @@ def get_roles_output(enable_details: pulumi.Input[Optional[_builtins.bool]] = No
     """
     This data source provides the Resource Manager Roles of the current Alibaba Cloud user.
 
-    > **NOTE:**  Available in 1.86.0+.
+    > **NOTE:** Available since v1.86.0.
 
     ## Example Usage
 

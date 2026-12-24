@@ -83,7 +83,7 @@ namespace Pulumi.AliCloud.CloudControl
         public Output<string> Product { get; private set; } = null!;
 
         /// <summary>
-        /// The collection of properties for the resource.
+        /// (String) The collection of properties for the resource.
         /// </summary>
         [Output("resourceAttributes")]
         public Output<string> ResourceAttributes { get; private set; } = null!;
@@ -215,7 +215,7 @@ namespace Pulumi.AliCloud.CloudControl
         public Input<string>? Product { get; set; }
 
         /// <summary>
-        /// The collection of properties for the resource.
+        /// (String) The collection of properties for the resource.
         /// </summary>
         [Input("resourceAttributes")]
         public Input<string>? ResourceAttributes { get; set; }

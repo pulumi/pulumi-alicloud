@@ -14,11 +14,13 @@ namespace Pulumi.AliCloud.alikafka.Outputs
     public sealed class InstanceServerlessConfig
     {
         /// <summary>
-        /// The reserved capacity for publishing messages. The minimum value is `60`.
+        /// The reserved capacity for publishing messages. The minimum value is `60`. If `SpecType` is `Basic`, the minimum value is `300` and the value must be a multiple of `300`.
         /// </summary>
         public readonly int? ReservedPublishCapacity;
         /// <summary>
-        /// The reserved capacity for subscribing to message. The minimum value is `20`.
+        /// The reserved capacity for subscribing to message. The minimum value is `20`. If `SpecType` is `Basic`, the minimum value is `100`, the value must be a multiple of `100`, and it cannot be greater than `ReservedPublishCapacity`.
+        /// 
+        /// &gt; **NOTE:** A `Basic` serverless instance ordered with a smaller capacity is rejected by the service with `Order.Create.Error` ("Failed to create order"), which does not say that the capacity is the cause.
         /// </summary>
         public readonly int? ReservedSubscribeCapacity;
 

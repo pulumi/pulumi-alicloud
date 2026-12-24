@@ -13,13 +13,13 @@ namespace Pulumi.AliCloud.CloudFirewall.Inputs
     public sealed class FirewallVpcFirewallCenLocalVpcVpcCidrTableListRouteEntryListGetArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The target network segment of the VPC.
+        /// (String) The target network segment of the VPC.
         /// </summary>
         [Input("destinationCidr")]
         public Input<string>? DestinationCidr { get; set; }
 
         /// <summary>
-        /// The ID of the next hop instance in the VPC.
+        /// (String) The ID of the next hop instance in the VPC.
         /// </summary>
         [Input("nextHopInstanceId")]
         public Input<string>? NextHopInstanceId { get; set; }

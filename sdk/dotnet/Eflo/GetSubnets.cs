@@ -12,9 +12,9 @@ namespace Pulumi.AliCloud.Eflo
     public static class GetSubnets
     {
         /// <summary>
-        /// This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+        /// This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.204.0+
+        /// &gt; **NOTE:** Available since v1.204.0
         /// 
         /// ## Example Usage
         /// 
@@ -45,9 +45,9 @@ namespace Pulumi.AliCloud.Eflo
             => global::Pulumi.Deployment.Instance.InvokeAsync<GetSubnetsResult>("alicloud:eflo/getSubnets:getSubnets", args ?? new GetSubnetsArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+        /// This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.204.0+
+        /// &gt; **NOTE:** Available since v1.204.0
         /// 
         /// ## Example Usage
         /// 
@@ -78,9 +78,9 @@ namespace Pulumi.AliCloud.Eflo
             => global::Pulumi.Deployment.Instance.Invoke<GetSubnetsResult>("alicloud:eflo/getSubnets:getSubnets", args ?? new GetSubnetsInvokeArgs(), options.WithDefaults());
 
         /// <summary>
-        /// This data source provides Eflo Subnet available to the user.[What is Subnet](https://help.aliyun.com/document_detail/604977.html)
+        /// This data source provides Eflo Subnet available to the user.[What is Subnet](https://www.alibabacloud.com/help/doc-detail/604977.html)
         /// 
-        /// &gt; **NOTE:** Available in 1.204.0+
+        /// &gt; **NOTE:** Available since v1.204.0
         /// 
         /// ## Example Usage
         /// 
@@ -116,6 +116,10 @@ namespace Pulumi.AliCloud.Eflo
     {
         [Input("ids")]
         private List<string>? _ids;
+
+        /// <summary>
+        /// A list of Subnet IDs.
+        /// </summary>
         public List<string> Ids
         {
             get => _ids ?? (_ids = new List<string>());
@@ -147,7 +151,7 @@ namespace Pulumi.AliCloud.Eflo
         public string? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
         /// </summary>
         [Input("status")]
         public string? Status { get; set; }
@@ -167,8 +171,8 @@ namespace Pulumi.AliCloud.Eflo
         /// <summary>
         /// Eflo subnet usage type, optional value:
         /// - General type is not filled in
-        /// - OOB:OOB type
-        /// - LB: LB type
+        /// - `OOB`:OOB type
+        /// - `LB`: LB type
         /// </summary>
         [Input("type")]
         public string? Type { get; set; }
@@ -195,6 +199,10 @@ namespace Pulumi.AliCloud.Eflo
     {
         [Input("ids")]
         private InputList<string>? _ids;
+
+        /// <summary>
+        /// A list of Subnet IDs.
+        /// </summary>
         public InputList<string> Ids
         {
             get => _ids ?? (_ids = new InputList<string>());
@@ -226,7 +234,7 @@ namespace Pulumi.AliCloud.Eflo
         public Input<string>? ResourceGroupId { get; set; }
 
         /// <summary>
-        /// The status of the resource.
+        /// The status of the resource. Valid values: `Available`, `Not Available`, `Executing`, `Deleting`.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }
@@ -246,8 +254,8 @@ namespace Pulumi.AliCloud.Eflo
         /// <summary>
         /// Eflo subnet usage type, optional value:
         /// - General type is not filled in
-        /// - OOB:OOB type
-        /// - LB: LB type
+        /// - `OOB`:OOB type
+        /// - `LB`: LB type
         /// </summary>
         [Input("type")]
         public Input<string>? Type { get; set; }
@@ -278,45 +286,48 @@ namespace Pulumi.AliCloud.Eflo
         /// The provider-assigned unique ID for this managed resource.
         /// </summary>
         public readonly string Id;
+        /// <summary>
+        /// (List) A list of Subnet IDs.
+        /// </summary>
         public readonly ImmutableArray<string> Ids;
         public readonly string? NameRegex;
         /// <summary>
-        /// A list of name of Subnets.
+        /// (List) A list of name of Subnets.
         /// </summary>
         public readonly ImmutableArray<string> Names;
         public readonly string? OutputFile;
         public readonly int? PageNumber;
         public readonly int? PageSize;
         /// <summary>
-        /// Resource Group ID.
+        /// (String) Resource Group ID.
         /// </summary>
         public readonly string? ResourceGroupId;
         /// <summary>
-        /// The status of the resource.
+        /// (String) The status of the resource.
         /// </summary>
         public readonly string? Status;
         /// <summary>
-        /// The Eflo subnet ID.
+        /// (String) The Eflo subnet ID.
         /// </summary>
         public readonly string? SubnetId;
         /// <summary>
-        /// The Subnet name.
+        /// (String) The Subnet name.
         /// </summary>
         public readonly string? SubnetName;
         /// <summary>
-        /// A list of Subnet Entries. Each element contains the following attributes:
+        /// A list of Subnet Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetSubnetsSubnetResult> Subnets;
         /// <summary>
-        /// Eflo subnet usage type.
+        /// (String) Eflo subnet usage type.
         /// </summary>
         public readonly string? Type;
         /// <summary>
-        /// Eflo VPD ID.
+        /// (String) Eflo VPD ID.
         /// </summary>
         public readonly string? VpdId;
         /// <summary>
-        /// The zone ID of the resource.
+        /// (String) The zone ID of the resource.
         /// </summary>
         public readonly string? ZoneId;
 

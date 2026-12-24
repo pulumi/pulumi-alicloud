@@ -16,14 +16,14 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
     public static final EnvPodMonitorState Empty = new EnvPodMonitorState();
 
     /**
-     * Language environment, default is Chinese zh | en.
+     * Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      * 
      */
     @Import(name="aliyunLang")
     private @Nullable Output<String> aliyunLang;
 
     /**
-     * @return Language environment, default is Chinese zh | en.
+     * @return Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
      * 
      */
     public Optional<Output<String>> aliyunLang() {
@@ -46,14 +46,14 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The name of the resource.
+     * (String) The name of the resource.
      * 
      */
     @Import(name="envPodMonitorName")
     private @Nullable Output<String> envPodMonitorName;
 
     /**
-     * @return The name of the resource.
+     * @return (String) The name of the resource.
      * 
      */
     public Optional<Output<String>> envPodMonitorName() {
@@ -76,14 +76,14 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * Resource namespace.
+     * (String) Resource namespace.
      * 
      */
     @Import(name="namespace")
     private @Nullable Output<String> namespace;
 
     /**
-     * @return Resource namespace.
+     * @return (String) Resource namespace.
      * 
      */
     public Optional<Output<String>> namespace() {
@@ -91,14 +91,14 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * PodMonitor status.
+     * (String) PodMonitor status.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return PodMonitor status.
+     * @return (String) PodMonitor status.
      * 
      */
     public Optional<Output<String>> status() {
@@ -135,7 +135,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param aliyunLang Language environment, default is Chinese zh | en.
+         * @param aliyunLang Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
          * 
          * @return builder
          * 
@@ -146,7 +146,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param aliyunLang Language environment, default is Chinese zh | en.
+         * @param aliyunLang Language environment, default is Chinese zh | en. Valid values: `zh`, `en`.
          * 
          * @return builder
          * 
@@ -177,7 +177,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param envPodMonitorName The name of the resource.
+         * @param envPodMonitorName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -188,7 +188,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param envPodMonitorName The name of the resource.
+         * @param envPodMonitorName (String) The name of the resource.
          * 
          * @return builder
          * 
@@ -219,7 +219,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param namespace Resource namespace.
+         * @param namespace (String) Resource namespace.
          * 
          * @return builder
          * 
@@ -230,7 +230,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param namespace Resource namespace.
+         * @param namespace (String) Resource namespace.
          * 
          * @return builder
          * 
@@ -240,7 +240,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status PodMonitor status.
+         * @param status (String) PodMonitor status.
          * 
          * @return builder
          * 
@@ -251,7 +251,7 @@ public final class EnvPodMonitorState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status PodMonitor status.
+         * @param status (String) PodMonitor status.
          * 
          * @return builder
          * 

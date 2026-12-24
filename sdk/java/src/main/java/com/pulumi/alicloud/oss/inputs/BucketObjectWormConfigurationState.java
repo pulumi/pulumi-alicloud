@@ -32,14 +32,14 @@ public final class BucketObjectWormConfigurationState extends com.pulumi.resourc
     }
 
     /**
-     * Specifies whether to enable the object-level compliance retention policy configuration.
+     * Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
      * 
      */
     @Import(name="objectWormEnabled")
     private @Nullable Output<String> objectWormEnabled;
 
     /**
-     * @return Specifies whether to enable the object-level compliance retention policy configuration.
+     * @return Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
      * 
      */
     public Optional<Output<String>> objectWormEnabled() {
@@ -109,7 +109,7 @@ public final class BucketObjectWormConfigurationState extends com.pulumi.resourc
         }
 
         /**
-         * @param objectWormEnabled Specifies whether to enable the object-level compliance retention policy configuration.
+         * @param objectWormEnabled Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
          * 
          * @return builder
          * 
@@ -120,7 +120,7 @@ public final class BucketObjectWormConfigurationState extends com.pulumi.resourc
         }
 
         /**
-         * @param objectWormEnabled Specifies whether to enable the object-level compliance retention policy configuration.
+         * @param objectWormEnabled Specifies whether to enable the object-level compliance retention policy configuration. Valid values: `Enabled`.
          * 
          * @return builder
          * 

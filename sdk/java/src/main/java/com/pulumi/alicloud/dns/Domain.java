@@ -74,28 +74,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:dns/domain:Domain")
 public class Domain extends com.pulumi.resources.CustomResource {
     /**
-     * A list of the dns server name.
+     * (Set) A list of the dns server name.
      * 
      */
     @Export(name="dnsServers", refs={List.class,String.class}, tree="[0,1]")
     private Output<List<String>> dnsServers;
 
     /**
-     * @return A list of the dns server name.
+     * @return (Set) A list of the dns server name.
      * 
      */
     public Output<List<String>> dnsServers() {
         return this.dnsServers;
     }
     /**
-     * The domain ID.
+     * (String) The domain ID.
      * 
      */
     @Export(name="domainId", refs={String.class}, tree="[0]")
     private Output<String> domainId;
 
     /**
-     * @return The domain ID.
+     * @return (String) The domain ID.
      * 
      */
     public Output<String> domainId() {

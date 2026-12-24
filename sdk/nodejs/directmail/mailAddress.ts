@@ -11,6 +11,8 @@ import * as utilities from "../utilities";
  *
  * > **NOTE:** Available since v1.134.0.
  *
+ * > **NOTE:** The `passwordWo` and `passwordWoVersion` arguments require Terraform v1.11.0 or later.
+ *
  * ## Example Usage
  *
  * Basic Usage
@@ -36,7 +38,7 @@ import * as utilities from "../utilities";
  * });
  * ```
  *
- * > **Note:**
+ * > **NOTE:**
  * A maximum of 10 mailing addresses can be added.
  * Individual users: Up to 10 mailing addresses can be deleted within a month.
  * Enterprise users: Up to 10 mailing addresses can be deleted within a month.
@@ -95,9 +97,22 @@ export class MailAddress extends pulumi.CustomResource {
      */
     declare public readonly accountName: pulumi.Output<string>;
     /**
-     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+     * The ID of the associated configuration set.
+     */
+    declare public readonly configSetId: pulumi.Output<string | undefined>;
+    /**
+     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
      */
     declare public readonly password: pulumi.Output<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+     */
+    declare public readonly passwordWo: pulumi.Output<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    declare public readonly passwordWoVersion: pulumi.Output<number | undefined>;
     /**
      * Return address.
      */
@@ -107,7 +122,7 @@ export class MailAddress extends pulumi.CustomResource {
      */
     declare public readonly sendtype: pulumi.Output<string>;
     /**
-     * Account Status freeze: 1, normal: 0.
+     * (String) Account Status freeze: 1, normal: 0.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -125,7 +140,10 @@ export class MailAddress extends pulumi.CustomResource {
         if (opts.id) {
             const state = argsOrState as MailAddressState | undefined;
             resourceInputs["accountName"] = state?.accountName;
+            resourceInputs["configSetId"] = state?.configSetId;
             resourceInputs["password"] = state?.password;
+            resourceInputs["passwordWo"] = state?.passwordWo;
+            resourceInputs["passwordWoVersion"] = state?.passwordWoVersion;
             resourceInputs["replyAddress"] = state?.replyAddress;
             resourceInputs["sendtype"] = state?.sendtype;
             resourceInputs["status"] = state?.status;
@@ -138,13 +156,16 @@ export class MailAddress extends pulumi.CustomResource {
                 throw new Error("Missing required property 'sendtype'");
             }
             resourceInputs["accountName"] = args?.accountName;
+            resourceInputs["configSetId"] = args?.configSetId;
             resourceInputs["password"] = args?.password ? pulumi.secret(args.password) : undefined;
+            resourceInputs["passwordWo"] = args?.passwordWo ? pulumi.secret(args.passwordWo) : undefined;
+            resourceInputs["passwordWoVersion"] = args?.passwordWoVersion;
             resourceInputs["replyAddress"] = args?.replyAddress;
             resourceInputs["sendtype"] = args?.sendtype;
             resourceInputs["status"] = undefined /*out*/;
         }
         opts = pulumi.mergeOptions(utilities.resourceOptsDefaults(), opts);
-        const secretOpts = { additionalSecretOutputs: ["password"] };
+        const secretOpts = { additionalSecretOutputs: ["password", "passwordWo"] };
         opts = pulumi.mergeOptions(opts, secretOpts);
         super(MailAddress.__pulumiType, name, resourceInputs, opts);
     }
@@ -159,9 +180,22 @@ export interface MailAddressState {
      */
     accountName?: pulumi.Input<string | undefined>;
     /**
-     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+     * The ID of the associated configuration set.
+     */
+    configSetId?: pulumi.Input<string | undefined>;
+    /**
+     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
     /**
      * Return address.
      */
@@ -171,7 +205,7 @@ export interface MailAddressState {
      */
     sendtype?: pulumi.Input<string | undefined>;
     /**
-     * Account Status freeze: 1, normal: 0.
+     * (String) Account Status freeze: 1, normal: 0.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -185,9 +219,22 @@ export interface MailAddressArgs {
      */
     accountName: pulumi.Input<string>;
     /**
-     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time.
+     * The ID of the associated configuration set.
+     */
+    configSetId?: pulumi.Input<string | undefined>;
+    /**
+     * Account password. The password must be length 10-20 string, contains numbers, uppercase letters, lowercase letters at the same time. It conflicts with `passwordWo`.
      */
     password?: pulumi.Input<string | undefined>;
+    /**
+     * **NOTE:** This field is write-only and its value will not be updated in state as part of read operations.
+     * The write-only password. It is only sent to the server when the resource is created or the `passwordWoVersion` changes and is never stored in the state or plan. It requires Terraform v1.11.0 or later and must be used together with `passwordWoVersion`. It conflicts with `password`.
+     */
+    passwordWo?: pulumi.Input<string | undefined>;
+    /**
+     * The version of the write-only password. The write-only password is re-sent to the server only when this argument changes, so it must be changed whenever `passwordWo` changes. This parameter must be specified together with `passwordWo`.
+     */
+    passwordWoVersion?: pulumi.Input<number | undefined>;
     /**
      * Return address.
      */

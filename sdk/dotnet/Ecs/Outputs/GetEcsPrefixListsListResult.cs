@@ -14,36 +14,39 @@ namespace Pulumi.AliCloud.Ecs.Outputs
     public sealed class GetEcsPrefixListsListResult
     {
         /// <summary>
-        /// The address family of the prefix list. Valid values:`IPv4`,`IPv6`.
+        /// The address family of the prefix list. Valid values: `IPv4`,`IPv6`. This parameter is empty by default, which indicates that all prefix lists are to be queried.
         /// </summary>
         public readonly string AddressFamily;
         /// <summary>
-        /// The amount of associated resources.
+        /// (Int) The amount of associated resources.
         /// </summary>
         public readonly int AssociationCount;
         /// <summary>
-        /// The time when the prefix list was created.
+        /// (String) The time when the prefix list was created.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the prefix list.
+        /// (String) The description of the entry.
         /// </summary>
         public readonly string Description;
+        /// <summary>
+        /// The entries of the prefix list.
+        /// </summary>
         public readonly ImmutableArray<Outputs.GetEcsPrefixListsListEntryResult> Entries;
         /// <summary>
-        /// The ID of the prefix list.
+        /// (String) The ID of the prefix list.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The maximum number of entries that the prefix list supports.
+        /// (Int) The maximum number of entries that the prefix list supports.
         /// </summary>
         public readonly int MaxEntries;
         /// <summary>
-        /// The ID of the prefix list.
+        /// (String) The ID of the prefix list.
         /// </summary>
         public readonly string PrefixListId;
         /// <summary>
-        /// The name of the prefix list.
+        /// (String) The name of the prefix list.
         /// </summary>
         public readonly string PrefixListName;
 

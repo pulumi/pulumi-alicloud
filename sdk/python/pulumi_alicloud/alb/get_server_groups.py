@@ -77,7 +77,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def groups(self) -> Sequence['outputs.GetServerGroupsGroupResult']:
         """
-        A list of Server Groups. Each element contains the following attributes:
+        A list of Server Groups.
         """
         return pulumi.get(self, "groups")
 
@@ -103,7 +103,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Server Group names.
+        (List) A list of Server Group names.
         """
         return pulumi.get(self, "names")
 
@@ -126,7 +126,7 @@ class GetServerGroupsResult:
     @pulumi.getter(name="serverGroupName")
     def server_group_name(self) -> Optional[_builtins.str]:
         """
-        The name of the Server Group.
+        (String) The name of the Server Group.
         """
         return pulumi.get(self, "server_group_name")
 
@@ -134,7 +134,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the server.
+        (String) The status of the server.
         """
         return pulumi.get(self, "status")
 
@@ -142,7 +142,7 @@ class GetServerGroupsResult:
     @pulumi.getter
     def tags(self) -> Optional[Mapping[str, _builtins.str]]:
         """
-        The tags of the resource. **Note:** `tags` takes effect only if `enable_details` is set to `true`.
+        (Map) The tags of the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -150,7 +150,7 @@ class GetServerGroupsResult:
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPC.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 

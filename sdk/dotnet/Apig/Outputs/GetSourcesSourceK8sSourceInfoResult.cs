@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GetSourcesSourceK8sSourceInfoResult
     {
         /// <summary>
-        /// The ID of the Nacos cluster.
+        /// (String) The ID of the Nacos cluster.
         /// </summary>
         public readonly string ClusterId;
 

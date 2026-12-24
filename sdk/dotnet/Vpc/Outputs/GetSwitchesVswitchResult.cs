@@ -14,7 +14,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
     public sealed class GetSwitchesVswitchResult
     {
         /// <summary>
-        /// The available ip address count of the vSwitch.
+        /// (Int) The available ip address count of the vSwitch.
         /// </summary>
         public readonly int AvailableIpAddressCount;
         /// <summary>
@@ -22,23 +22,23 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string CidrBlock;
         /// <summary>
-        /// Time of creation.
+        /// (String) Time of creation.
         /// </summary>
         public readonly string CreationTime;
         /// <summary>
-        /// Description of the vSwitch.
+        /// (String) Description of the vSwitch.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// Whether the IPv6 function is enabled in the vSwitch.
+        /// (Bool) Whether the IPv6 function is enabled in the vSwitch.
         /// </summary>
         public readonly bool EnableIpv6;
         /// <summary>
-        /// ID of the vSwitch.
+        /// (String) ID of the vSwitch.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The IPv6 CIDR block of the switch.
+        /// (String) The IPv6 CIDR block of the switch.
         /// </summary>
         public readonly string Ipv6CidrBlock;
         /// <summary>
@@ -46,7 +46,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly bool IsDefault;
         /// <summary>
-        /// Name of the vSwitch.
+        /// (String) Name of the vSwitch.
         /// </summary>
         public readonly string Name;
         /// <summary>
@@ -70,7 +70,7 @@ namespace Pulumi.AliCloud.Vpc.Outputs
         /// </summary>
         public readonly string VpcId;
         /// <summary>
-        /// ID of the vSwitch.
+        /// (String) ID of the vSwitch.
         /// </summary>
         public readonly string VswitchId;
         /// <summary>

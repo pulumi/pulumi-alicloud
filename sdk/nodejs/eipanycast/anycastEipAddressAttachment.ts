@@ -63,7 +63,7 @@ import * as utilities from "../utilities";
  *
  * Multiple Usage
  *
- * > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default * *. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
+ * > **NOTE:**  Anycast EIP supports binding cloud resource instances in multiple regions. Only one cloud resource instance is supported as the default origin station, and the rest are normal origin stations. When no access point is specified or an access point is added, the access request is forwarded to the default origin by default.  If you are bound for the first time, the Default value of the binding mode is **Default**. /li> li> If you are not binding for the first time, you can set the binding mode to **Default**, and the new Default origin will take effect. The original Default origin will be changed to a common origin.
  *
  * ```typescript
  * import * as pulumi from "@pulumi/pulumi";
@@ -210,8 +210,8 @@ export class AnycastEipAddressAttachment extends pulumi.CustomResource {
     declare public readonly anycastId: pulumi.Output<string>;
     /**
      * Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      */
     declare public readonly associationMode: pulumi.Output<string>;
     /**
@@ -224,12 +224,12 @@ export class AnycastEipAddressAttachment extends pulumi.CustomResource {
     declare public readonly bindInstanceRegionId: pulumi.Output<string>;
     /**
      * The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      */
     declare public readonly bindInstanceType: pulumi.Output<string>;
     /**
-     * Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+     * (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
      */
     declare public /*out*/ readonly bindTime: pulumi.Output<string>;
     /**
@@ -241,7 +241,7 @@ export class AnycastEipAddressAttachment extends pulumi.CustomResource {
      */
     declare public readonly privateIpAddress: pulumi.Output<string | undefined>;
     /**
-     * The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+     * (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
 
@@ -306,8 +306,8 @@ export interface AnycastEipAddressAttachmentState {
     anycastId?: pulumi.Input<string | undefined>;
     /**
      * Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      */
     associationMode?: pulumi.Input<string | undefined>;
     /**
@@ -320,12 +320,12 @@ export interface AnycastEipAddressAttachmentState {
     bindInstanceRegionId?: pulumi.Input<string | undefined>;
     /**
      * The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      */
     bindInstanceType?: pulumi.Input<string | undefined>;
     /**
-     * Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
+     * (String) Binding time.Time is expressed according to ISO8601 standard and UTC time is used. The format is: 'YYYY-MM-DDThh:mm:ssZ'.
      */
     bindTime?: pulumi.Input<string | undefined>;
     /**
@@ -337,7 +337,7 @@ export interface AnycastEipAddressAttachmentState {
      */
     privateIpAddress?: pulumi.Input<string | undefined>;
     /**
-     * The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
+     * (String) The status of the bound cloud resource instance. Value:BINDING: BINDING.Bound: Bound.UNBINDING: UNBINDING.DELETED: DELETED.MODIFYING: being modified.
      */
     status?: pulumi.Input<string | undefined>;
 }
@@ -352,8 +352,8 @@ export interface AnycastEipAddressAttachmentArgs {
     anycastId: pulumi.Input<string>;
     /**
      * Binding mode, value:
-     * - **Default**: The Default mode. The cloud resource instance to be bound is set as the Default origin.
-     * - **Normal**: In Normal mode, the cloud resource instance to be bound is set to the common source station.
+     * - `Default`: The Default mode. The cloud resource instance to be bound is set as the Default origin.
+     * - `Normal`: In Normal mode, the cloud resource instance to be bound is set to the common source station.
      */
     associationMode?: pulumi.Input<string | undefined>;
     /**
@@ -366,8 +366,8 @@ export interface AnycastEipAddressAttachmentArgs {
     bindInstanceRegionId: pulumi.Input<string>;
     /**
      * The type of the cloud resource instance to be bound. Value:
-     * - **SlbInstance**: a private network SLB instance.
-     * - **NetworkInterface**: ENI.
+     * - `SlbInstance`: a private network SLB instance.
+     * - `NetworkInterface`: ENI.
      */
     bindInstanceType: pulumi.Input<string>;
     /**

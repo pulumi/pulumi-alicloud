@@ -18,15 +18,15 @@ namespace Pulumi.AliCloud.Arms.Outputs
         /// </summary>
         public readonly string ClusterId;
         /// <summary>
-        /// The monitoring configuration. The value is a YAML string.
+        /// (String) The monitoring configuration. The value is a YAML string.
         /// </summary>
         public readonly string ConfigYaml;
         /// <summary>
-        /// The ID of the Prometheus Monitoring. It formats as `&lt;cluster_id&gt;:&lt;monitoring_name&gt;:&lt;type&gt;`.
+        /// (String) The ID of the Prometheus Monitoring. It formats as `&lt;cluster_id&gt;:&lt;monitoring_name&gt;:&lt;type&gt;`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// The name of the monitoring configuration.
+        /// (String) The name of the monitoring configuration.
         /// </summary>
         public readonly string MonitoringName;
         /// <summary>

@@ -62,6 +62,9 @@ class GetTransitRouterPeerAttachmentsResult:
     @_builtins.property
     @pulumi.getter
     def attachments(self) -> Sequence['outputs.GetTransitRouterPeerAttachmentsAttachmentResult']:
+        """
+        A list of CEN Transit Router peer Attachments.
+        """
         return pulumi.get(self, "attachments")
 
     @_builtins.property
@@ -81,7 +84,7 @@ class GetTransitRouterPeerAttachmentsResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Transit Router peer attachments IDs.
+        (List) A list of CEN Transit Router peer attachments IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -94,7 +97,7 @@ class GetTransitRouterPeerAttachmentsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of CEN Transit Router peer attachments names.
+        (List) A list of CEN Transit Router peer attachments names.
         """
         return pulumi.get(self, "names")
 
@@ -107,7 +110,7 @@ class GetTransitRouterPeerAttachmentsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the transit router attachment.
+        (String) The status of the transit router attachment.
         """
         return pulumi.get(self, "status")
 
@@ -115,7 +118,7 @@ class GetTransitRouterPeerAttachmentsResult:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> Optional[_builtins.str]:
         """
-        ID of the transit router attachment.
+        (String) ID of the transit router attachment.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -123,7 +126,7 @@ class GetTransitRouterPeerAttachmentsResult:
     @pulumi.getter(name="transitRouterId")
     def transit_router_id(self) -> Optional[_builtins.str]:
         """
-        ID of the transit router.
+        (String) ID of the transit router.
         """
         return pulumi.get(self, "transit_router_id")
 
@@ -157,7 +160,7 @@ def get_transit_router_peer_attachments(cen_id: Optional[_builtins.str] = None,
     """
     This data source provides CEN Transit Router peer attachments available to the user.
 
-    > **NOTE:** Available in 1.128.0+
+    > **NOTE:** Available since v1.128.0+
 
     ## Example Usage
 
@@ -211,7 +214,7 @@ def get_transit_router_peer_attachments_output(cen_id: pulumi.Input[Optional[_bu
     """
     This data source provides CEN Transit Router peer attachments available to the user.
 
-    > **NOTE:** Available in 1.128.0+
+    > **NOTE:** Available since v1.128.0+
 
     ## Example Usage
 

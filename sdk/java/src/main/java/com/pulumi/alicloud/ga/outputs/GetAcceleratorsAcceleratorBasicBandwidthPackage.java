@@ -12,38 +12,38 @@ import java.util.Objects;
 @CustomType
 public final class GetAcceleratorsAcceleratorBasicBandwidthPackage {
     /**
-     * @return Bandwidth value of cross-domain acceleration package.
+     * @return (Int) Bandwidth value of cross-domain acceleration package.
      * 
      */
     private Integer bandwidth;
     /**
-     * @return The bandwidth type of the basic bandwidth package.
+     * @return (String) The bandwidth type of the basic bandwidth package.
      * 
      */
     private String bandwidthType;
     /**
-     * @return Instance ID of the cross-domain acceleration package.
+     * @return (String) Instance ID of the cross-domain acceleration package.
      * 
      */
     private String instanceId;
 
     private GetAcceleratorsAcceleratorBasicBandwidthPackage() {}
     /**
-     * @return Bandwidth value of cross-domain acceleration package.
+     * @return (Int) Bandwidth value of cross-domain acceleration package.
      * 
      */
     public Integer bandwidth() {
         return this.bandwidth;
     }
     /**
-     * @return The bandwidth type of the basic bandwidth package.
+     * @return (String) The bandwidth type of the basic bandwidth package.
      * 
      */
     public String bandwidthType() {
         return this.bandwidthType;
     }
     /**
-     * @return Instance ID of the cross-domain acceleration package.
+     * @return (String) Instance ID of the cross-domain acceleration package.
      * 
      */
     public String instanceId() {

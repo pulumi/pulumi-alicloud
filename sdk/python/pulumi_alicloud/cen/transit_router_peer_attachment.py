@@ -27,6 +27,7 @@ class TransitRouterPeerAttachmentArgs:
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
                  default_link_type: pulumi.Input[Optional[_builtins.str]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 force: pulumi.Input[Optional[_builtins.bool]] = None,
                  peer_transit_router_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
                  route_table_association_enabled: pulumi.Input[Optional[_builtins.bool]] = None,
@@ -53,12 +54,13 @@ class TransitRouterPeerAttachmentArgs:
                
                > **NOTE:**   If you set `BandwidthType` to `DataTransfer`, you do not need to set this parameter.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] default_link_type: The default line type.
-               Valid values: Platinum and Gold.
+        :param pulumi.Input[_builtins.str] default_link_type: The default line type. Valid values: `Platinum`, `Gold`.
+               Valid values: `Platinum` and `Gold`.
                Platinum is supported only when BandwidthType is set to DataTransfer.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
+        :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the inter-region connection. The value is:
         :param pulumi.Input[_builtins.str] peer_transit_router_region_id: The ID of the region where the peer transit router is deployed.
-        :param pulumi.Input[_builtins.str] resource_type: The resource type to attachment. Only support `VR` and default value is `VR`.
+        :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.bool] route_table_association_enabled: Field `route_table_association_enabled` has been deprecated from provider version 1.230.0.
@@ -66,7 +68,7 @@ class TransitRouterPeerAttachmentArgs:
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the inter-region connection.
                This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.247.0. New field `transit_router_peer_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the local Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_peer_attachment_name: The new name of the inter-region connection.
                The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
@@ -86,6 +88,8 @@ class TransitRouterPeerAttachmentArgs:
             pulumi.set(__self__, "default_link_type", default_link_type)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
+        if force is not None:
+            pulumi.set(__self__, "force", force)
         if peer_transit_router_region_id is not None:
             pulumi.set(__self__, "peer_transit_router_region_id", peer_transit_router_region_id)
         if resource_type is not None:
@@ -198,8 +202,8 @@ class TransitRouterPeerAttachmentArgs:
     @pulumi.getter(name="defaultLinkType")
     def default_link_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The default line type.
-        Valid values: Platinum and Gold.
+        The default line type. Valid values: `Platinum`, `Gold`.
+        Valid values: `Platinum` and `Gold`.
         Platinum is supported only when BandwidthType is set to DataTransfer.
         """
         return pulumi.get(self, "default_link_type")
@@ -221,6 +225,18 @@ class TransitRouterPeerAttachmentArgs:
         pulumi.set(self, "dry_run", value)
 
     @_builtins.property
+    @pulumi.getter
+    def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to forcibly delete the inter-region connection. The value is:
+        """
+        return pulumi.get(self, "force")
+
+    @force.setter
+    def force(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "force", value)
+
+    @_builtins.property
     @pulumi.getter(name="peerTransitRouterRegionId")
     def peer_transit_router_region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
@@ -236,7 +252,7 @@ class TransitRouterPeerAttachmentArgs:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource type to attachment. Only support `VR` and default value is `VR`.
+        The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -302,7 +318,7 @@ class TransitRouterPeerAttachmentArgs:
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+        . Field `transit_router_attachment_name` has been deprecated from provider version 1.247.0. New field `transit_router_peer_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -347,6 +363,7 @@ class _TransitRouterPeerAttachmentState:
                  create_time: pulumi.Input[Optional[_builtins.str]] = None,
                  default_link_type: pulumi.Input[Optional[_builtins.str]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 force: pulumi.Input[Optional[_builtins.bool]] = None,
                  peer_transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_transit_router_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  region_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -376,25 +393,26 @@ class _TransitRouterPeerAttachmentState:
                
                > **NOTE:**   If you set `BandwidthType` to `DataTransfer`, you do not need to set this parameter.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] default_link_type: The default line type.
-               Valid values: Platinum and Gold.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] default_link_type: The default line type. Valid values: `Platinum`, `Gold`.
+               Valid values: `Platinum` and `Gold`.
                Platinum is supported only when BandwidthType is set to DataTransfer.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
+        :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the inter-region connection. The value is:
         :param pulumi.Input[_builtins.str] peer_transit_router_id: The ID of the peer transit router.
         :param pulumi.Input[_builtins.str] peer_transit_router_region_id: The ID of the region where the peer transit router is deployed.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the local Enterprise Edition transit router is deployed.
-        :param pulumi.Input[_builtins.str] resource_type: The resource type to attachment. Only support `VR` and default value is `VR`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the local Enterprise Edition transit router is deployed.
+        :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.bool] route_table_association_enabled: Field `route_table_association_enabled` has been deprecated from provider version 1.230.0.
         :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Field `route_table_propagation_enabled` has been deprecated from provider version 1.230.0.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the inter-region connection.
                This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID of the inter-region connection.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_id: (String) The ID of the inter-region connection.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.247.0. New field `transit_router_peer_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the local Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_peer_attachment_name: The new name of the inter-region connection.
                The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
@@ -415,6 +433,8 @@ class _TransitRouterPeerAttachmentState:
             pulumi.set(__self__, "default_link_type", default_link_type)
         if dry_run is not None:
             pulumi.set(__self__, "dry_run", dry_run)
+        if force is not None:
+            pulumi.set(__self__, "force", force)
         if peer_transit_router_id is not None:
             pulumi.set(__self__, "peer_transit_router_id", peer_transit_router_id)
         if peer_transit_router_region_id is not None:
@@ -523,7 +543,7 @@ class _TransitRouterPeerAttachmentState:
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -535,8 +555,8 @@ class _TransitRouterPeerAttachmentState:
     @pulumi.getter(name="defaultLinkType")
     def default_link_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The default line type.
-        Valid values: Platinum and Gold.
+        The default line type. Valid values: `Platinum`, `Gold`.
+        Valid values: `Platinum` and `Gold`.
         Platinum is supported only when BandwidthType is set to DataTransfer.
         """
         return pulumi.get(self, "default_link_type")
@@ -556,6 +576,18 @@ class _TransitRouterPeerAttachmentState:
     @dry_run.setter
     def dry_run(self, value: pulumi.Input[Optional[_builtins.bool]]):
         pulumi.set(self, "dry_run", value)
+
+    @_builtins.property
+    @pulumi.getter
+    def force(self) -> pulumi.Input[Optional[_builtins.bool]]:
+        """
+        Whether to forcibly delete the inter-region connection. The value is:
+        """
+        return pulumi.get(self, "force")
+
+    @force.setter
+    def force(self, value: pulumi.Input[Optional[_builtins.bool]]):
+        pulumi.set(self, "force", value)
 
     @_builtins.property
     @pulumi.getter(name="peerTransitRouterId")
@@ -585,7 +617,7 @@ class _TransitRouterPeerAttachmentState:
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the region where the local Enterprise Edition transit router is deployed.
+        (String) The ID of the region where the local Enterprise Edition transit router is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -597,7 +629,7 @@ class _TransitRouterPeerAttachmentState:
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The resource type to attachment. Only support `VR` and default value is `VR`.
+        The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -637,7 +669,7 @@ class _TransitRouterPeerAttachmentState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -674,7 +706,7 @@ class _TransitRouterPeerAttachmentState:
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The ID of the inter-region connection.
+        (String) The ID of the inter-region connection.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -687,7 +719,7 @@ class _TransitRouterPeerAttachmentState:
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+        . Field `transit_router_attachment_name` has been deprecated from provider version 1.247.0. New field `transit_router_peer_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 
@@ -734,6 +766,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
                  default_link_type: pulumi.Input[Optional[_builtins.str]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 force: pulumi.Input[Optional[_builtins.bool]] = None,
                  peer_transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_transit_router_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -791,7 +824,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
             cen_bandwidth_package_id=example_bandwidth_package_attachment.bandwidth_package_id,
             bandwidth=5,
             transit_router_attachment_description=name,
-            transit_router_attachment_name=name)
+            transit_router_peer_attachment_name=name)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -820,13 +853,14 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
                
                > **NOTE:**   If you set `BandwidthType` to `DataTransfer`, you do not need to set this parameter.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] default_link_type: The default line type.
-               Valid values: Platinum and Gold.
+        :param pulumi.Input[_builtins.str] default_link_type: The default line type. Valid values: `Platinum`, `Gold`.
+               Valid values: `Platinum` and `Gold`.
                Platinum is supported only when BandwidthType is set to DataTransfer.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
+        :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the inter-region connection. The value is:
         :param pulumi.Input[_builtins.str] peer_transit_router_id: The ID of the peer transit router.
         :param pulumi.Input[_builtins.str] peer_transit_router_region_id: The ID of the region where the peer transit router is deployed.
-        :param pulumi.Input[_builtins.str] resource_type: The resource type to attachment. Only support `VR` and default value is `VR`.
+        :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.bool] route_table_association_enabled: Field `route_table_association_enabled` has been deprecated from provider version 1.230.0.
@@ -834,7 +868,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the inter-region connection.
                This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.247.0. New field `transit_router_peer_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the local Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_peer_attachment_name: The new name of the inter-region connection.
                The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
@@ -891,7 +925,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
             cen_bandwidth_package_id=example_bandwidth_package_attachment.bandwidth_package_id,
             bandwidth=5,
             transit_router_attachment_description=name,
-            transit_router_attachment_name=name)
+            transit_router_peer_attachment_name=name)
         ```
 
         📚 Need more examples? VIEW MORE EXAMPLES
@@ -927,6 +961,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
                  cen_id: pulumi.Input[Optional[_builtins.str]] = None,
                  default_link_type: pulumi.Input[Optional[_builtins.str]] = None,
                  dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+                 force: pulumi.Input[Optional[_builtins.bool]] = None,
                  peer_transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
                  peer_transit_router_region_id: pulumi.Input[Optional[_builtins.str]] = None,
                  resource_type: pulumi.Input[Optional[_builtins.str]] = None,
@@ -953,6 +988,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
             __props__.__dict__["cen_id"] = cen_id
             __props__.__dict__["default_link_type"] = default_link_type
             __props__.__dict__["dry_run"] = dry_run
+            __props__.__dict__["force"] = force
             if peer_transit_router_id is None and not opts.urn:
                 raise TypeError("Missing required property 'peer_transit_router_id'")
             __props__.__dict__["peer_transit_router_id"] = peer_transit_router_id
@@ -987,6 +1023,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             default_link_type: pulumi.Input[Optional[_builtins.str]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            force: pulumi.Input[Optional[_builtins.bool]] = None,
             peer_transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
             peer_transit_router_region_id: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1020,25 +1057,26 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
                
                > **NOTE:**   If you set `BandwidthType` to `DataTransfer`, you do not need to set this parameter.
         :param pulumi.Input[_builtins.str] cen_id: The ID of the Cloud Enterprise Network (CEN) instance.
-        :param pulumi.Input[_builtins.str] create_time: The creation time of the resource
-        :param pulumi.Input[_builtins.str] default_link_type: The default line type.
-               Valid values: Platinum and Gold.
+        :param pulumi.Input[_builtins.str] create_time: (String) The creation time of the resource
+        :param pulumi.Input[_builtins.str] default_link_type: The default line type. Valid values: `Platinum`, `Gold`.
+               Valid values: `Platinum` and `Gold`.
                Platinum is supported only when BandwidthType is set to DataTransfer.
         :param pulumi.Input[_builtins.bool] dry_run: Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
+        :param pulumi.Input[_builtins.bool] force: Whether to forcibly delete the inter-region connection. The value is:
         :param pulumi.Input[_builtins.str] peer_transit_router_id: The ID of the peer transit router.
         :param pulumi.Input[_builtins.str] peer_transit_router_region_id: The ID of the region where the peer transit router is deployed.
-        :param pulumi.Input[_builtins.str] region_id: The ID of the region where the local Enterprise Edition transit router is deployed.
-        :param pulumi.Input[_builtins.str] resource_type: The resource type to attachment. Only support `VR` and default value is `VR`.
+        :param pulumi.Input[_builtins.str] region_id: (String) The ID of the region where the local Enterprise Edition transit router is deployed.
+        :param pulumi.Input[_builtins.str] resource_type: The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
                
                The following arguments will be discarded. Please use new fields as soon as possible:
         :param pulumi.Input[_builtins.bool] route_table_association_enabled: Field `route_table_association_enabled` has been deprecated from provider version 1.230.0.
         :param pulumi.Input[_builtins.bool] route_table_propagation_enabled: Field `route_table_propagation_enabled` has been deprecated from provider version 1.230.0.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[Mapping[str, pulumi.Input[_builtins.str]]] tags: The tag of the resource
         :param pulumi.Input[_builtins.str] transit_router_attachment_description: The new description of the inter-region connection.
                This parameter is optional. If you enter a description, it must be 1 to 256 characters in length, and cannot start with http:// or https://.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_id: The ID of the inter-region connection.
-        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_id: (String) The ID of the inter-region connection.
+        :param pulumi.Input[_builtins.str] transit_router_attachment_name: . Field `transit_router_attachment_name` has been deprecated from provider version 1.247.0. New field `transit_router_peer_attachment_name` instead.
         :param pulumi.Input[_builtins.str] transit_router_id: The ID of the local Enterprise Edition transit router.
         :param pulumi.Input[_builtins.str] transit_router_peer_attachment_name: The new name of the inter-region connection.
                The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
@@ -1055,6 +1093,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
         __props__.__dict__["create_time"] = create_time
         __props__.__dict__["default_link_type"] = default_link_type
         __props__.__dict__["dry_run"] = dry_run
+        __props__.__dict__["force"] = force
         __props__.__dict__["peer_transit_router_id"] = peer_transit_router_id
         __props__.__dict__["peer_transit_router_region_id"] = peer_transit_router_region_id
         __props__.__dict__["region_id"] = region_id
@@ -1081,6 +1120,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
             create_time: pulumi.Input[Optional[_builtins.str]] = None,
             default_link_type: pulumi.Input[Optional[_builtins.str]] = None,
             dry_run: pulumi.Input[Optional[_builtins.bool]] = None,
+            force: pulumi.Input[Optional[_builtins.bool]] = None,
             peer_transit_router_id: pulumi.Input[Optional[_builtins.str]] = None,
             peer_transit_router_region_id: pulumi.Input[Optional[_builtins.str]] = None,
             region_id: pulumi.Input[Optional[_builtins.str]] = None,
@@ -1103,6 +1143,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
         __props__["createTime"] = create_time
         __props__["defaultLinkType"] = default_link_type
         __props__["dryRun"] = dry_run
+        __props__["force"] = force
         __props__["peerTransitRouterId"] = peer_transit_router_id
         __props__["peerTransitRouterRegionId"] = peer_transit_router_region_id
         __props__["regionId"] = region_id
@@ -1170,7 +1211,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
     @pulumi.getter(name="createTime")
     def create_time(self) -> pulumi.Output[_builtins.str]:
         """
-        The creation time of the resource
+        (String) The creation time of the resource
         """
         return pulumi.get(self, "create_time")
 
@@ -1178,8 +1219,8 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
     @pulumi.getter(name="defaultLinkType")
     def default_link_type(self) -> pulumi.Output[_builtins.str]:
         """
-        The default line type.
-        Valid values: Platinum and Gold.
+        The default line type. Valid values: `Platinum`, `Gold`.
+        Valid values: `Platinum` and `Gold`.
         Platinum is supported only when BandwidthType is set to DataTransfer.
         """
         return pulumi.get(self, "default_link_type")
@@ -1191,6 +1232,14 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
         Whether to perform PreCheck on this request, including permissions and instance status verification. Value:
         """
         return pulumi.get(self, "dry_run")
+
+    @_builtins.property
+    @pulumi.getter
+    def force(self) -> pulumi.Output[Optional[_builtins.bool]]:
+        """
+        Whether to forcibly delete the inter-region connection. The value is:
+        """
+        return pulumi.get(self, "force")
 
     @_builtins.property
     @pulumi.getter(name="peerTransitRouterId")
@@ -1212,7 +1261,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
     @pulumi.getter(name="regionId")
     def region_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the region where the local Enterprise Edition transit router is deployed.
+        (String) The ID of the region where the local Enterprise Edition transit router is deployed.
         """
         return pulumi.get(self, "region_id")
 
@@ -1220,7 +1269,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> pulumi.Output[Optional[_builtins.str]]:
         """
-        The resource type to attachment. Only support `VR` and default value is `VR`.
+        The resource type of the transit router peer attachment. Defaults to `TR`. Valid values: `TR`.
 
         The following arguments will be discarded. Please use new fields as soon as possible:
         """
@@ -1248,7 +1297,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -1273,7 +1322,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
     @pulumi.getter(name="transitRouterAttachmentId")
     def transit_router_attachment_id(self) -> pulumi.Output[_builtins.str]:
         """
-        The ID of the inter-region connection.
+        (String) The ID of the inter-region connection.
         """
         return pulumi.get(self, "transit_router_attachment_id")
 
@@ -1282,7 +1331,7 @@ class TransitRouterPeerAttachment(pulumi.CustomResource):
     @_utilities.deprecated("""Field 'transit_router_attachment_name' has been deprecated since provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.""")
     def transit_router_attachment_name(self) -> pulumi.Output[_builtins.str]:
         """
-        . Field 'transit_router_attachment_name' has been deprecated from provider version 1.247.0. New field 'transit_router_peer_attachment_name' instead.
+        . Field `transit_router_attachment_name` has been deprecated from provider version 1.247.0. New field `transit_router_peer_attachment_name` instead.
         """
         return pulumi.get(self, "transit_router_attachment_name")
 

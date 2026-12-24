@@ -66,23 +66,23 @@ type GetAggregatorsArgs struct {
 	NameRegex *string `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile *string `pulumi:"outputFile"`
-	// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+	// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
 	Status *string `pulumi:"status"`
 }
 
 // A collection of values returned by getAggregators.
 type GetAggregatorsResult struct {
-	// A list of config aggregators. Each element contains the following attributes:
+	// A list of config aggregators.
 	Aggregators   []GetAggregatorsAggregator `pulumi:"aggregators"`
 	EnableDetails *bool                      `pulumi:"enableDetails"`
 	// The provider-assigned unique ID for this managed resource.
 	Id        string   `pulumi:"id"`
 	Ids       []string `pulumi:"ids"`
 	NameRegex *string  `pulumi:"nameRegex"`
-	// A list of Aggregator names.
+	// (List) A list of Aggregator names.
 	Names      []string `pulumi:"names"`
 	OutputFile *string  `pulumi:"outputFile"`
-	// The status of the resource.
+	// (String) The status of the resource.
 	Status *string `pulumi:"status"`
 }
 
@@ -101,7 +101,7 @@ type GetAggregatorsOutputArgs struct {
 	NameRegex pulumi.StringPtrInput `pulumi:"nameRegex"`
 	// File name where to save data source results (after running `pulumi preview`).
 	OutputFile pulumi.StringPtrInput `pulumi:"outputFile"`
-	// The status of the resource. Valid Values:  `0`: creating `1`: normal `2`: deleting.
+	// The status of the resource. Valid values: `Creating`, `Deleting`, `Normal`.
 	Status pulumi.StringPtrInput `pulumi:"status"`
 }
 
@@ -124,7 +124,7 @@ func (o GetAggregatorsResultOutput) ToGetAggregatorsResultOutputWithContext(ctx 
 	return o
 }
 
-// A list of config aggregators. Each element contains the following attributes:
+// A list of config aggregators.
 func (o GetAggregatorsResultOutput) Aggregators() GetAggregatorsAggregatorArrayOutput {
 	return o.ApplyT(func(v GetAggregatorsResult) []GetAggregatorsAggregator { return v.Aggregators }).(GetAggregatorsAggregatorArrayOutput)
 }
@@ -146,7 +146,7 @@ func (o GetAggregatorsResultOutput) NameRegex() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAggregatorsResult) *string { return v.NameRegex }).(pulumi.StringPtrOutput)
 }
 
-// A list of Aggregator names.
+// (List) A list of Aggregator names.
 func (o GetAggregatorsResultOutput) Names() pulumi.StringArrayOutput {
 	return o.ApplyT(func(v GetAggregatorsResult) []string { return v.Names }).(pulumi.StringArrayOutput)
 }
@@ -155,7 +155,7 @@ func (o GetAggregatorsResultOutput) OutputFile() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAggregatorsResult) *string { return v.OutputFile }).(pulumi.StringPtrOutput)
 }
 
-// The status of the resource.
+// (String) The status of the resource.
 func (o GetAggregatorsResultOutput) Status() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v GetAggregatorsResult) *string { return v.Status }).(pulumi.StringPtrOutput)
 }

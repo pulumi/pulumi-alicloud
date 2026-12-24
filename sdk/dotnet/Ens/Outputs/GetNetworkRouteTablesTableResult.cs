@@ -14,23 +14,25 @@ namespace Pulumi.AliCloud.Ens.Outputs
     public sealed class GetNetworkRouteTablesTableResult
     {
         /// <summary>
-        /// The binding type of the routing table. Value: `VSwitch`, `Gateway`.
+        /// The binding type of the routing table. Supported values:
+        /// - `VSwitch`: VSwitch.
+        /// - `Gateway`: Gateway.
         /// </summary>
         public readonly string AssociateType;
         /// <summary>
-        /// The creation time of the routing table.
+        /// (String) The creation time of the routing table.
         /// </summary>
         public readonly string CreateTime;
         /// <summary>
-        /// The description of the routing table.
+        /// (String) The description of the routing table.
         /// </summary>
         public readonly string Description;
         /// <summary>
-        /// The ID of the routing table. Same as `RouteTableId`.
+        /// (String) The ID of the routing table. Same as `RouteTableId`.
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// Whether it is the default gateway route table.
+        /// (Bool) Whether it is the default gateway route table.
         /// </summary>
         public readonly bool IsDefaultGatewayRouteTable;
         /// <summary>
@@ -46,11 +48,13 @@ namespace Pulumi.AliCloud.Ens.Outputs
         /// </summary>
         public readonly string RouteTableName;
         /// <summary>
-        /// The type of the routing table. Value: `Custom`, `System`.
+        /// The type of the routing table. Supported values:
+        /// - `Custom`: Custom.
+        /// - `System`: System.
         /// </summary>
         public readonly string RouteTableType;
         /// <summary>
-        /// The status of the routing table.
+        /// (String) The status of the routing table.
         /// </summary>
         public readonly string Status;
 

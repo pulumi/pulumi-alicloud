@@ -173,7 +173,7 @@ class DbInstancePlanPlanConfigPause(dict):
         """
         :param _builtins.str execute_time: The executed time of the Plan.
         :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: (Available since v1.231.0) The status of the plan task.
+        :param _builtins.str plan_task_status: (String, Available since v1.231.0) The status of the plan task.
         """
         if execute_time is not None:
             pulumi.set(__self__, "execute_time", execute_time)
@@ -202,7 +202,7 @@ class DbInstancePlanPlanConfigPause(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.231.0) The status of the plan task.
+        (String, Available since v1.231.0) The status of the plan task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -237,7 +237,7 @@ class DbInstancePlanPlanConfigResume(dict):
         """
         :param _builtins.str execute_time: The executed time of the Plan.
         :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: (Available since v1.231.0) The status of the plan task.
+        :param _builtins.str plan_task_status: (String, Available since v1.231.0) The status of the plan task.
         """
         if execute_time is not None:
             pulumi.set(__self__, "execute_time", execute_time)
@@ -266,7 +266,7 @@ class DbInstancePlanPlanConfigResume(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.231.0) The status of the plan task.
+        (String, Available since v1.231.0) The status of the plan task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -305,7 +305,7 @@ class DbInstancePlanPlanConfigScaleDown(dict):
         :param _builtins.str execute_time: The executed time of the Plan.
         :param _builtins.str instance_spec: The specification of segment nodes of the Plan.
         :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: (Available since v1.231.0) The status of the plan task.
+        :param _builtins.str plan_task_status: (String, Available since v1.231.0) The status of the plan task.
         """
         if execute_time is not None:
             pulumi.set(__self__, "execute_time", execute_time)
@@ -344,7 +344,7 @@ class DbInstancePlanPlanConfigScaleDown(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.231.0) The status of the plan task.
+        (String, Available since v1.231.0) The status of the plan task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -382,7 +382,7 @@ class DbInstancePlanPlanConfigScaleIn(dict):
         """
         :param _builtins.str execute_time: The executed time of the Plan.
         :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: (Available since v1.231.0) The status of the plan task.
+        :param _builtins.str plan_task_status: (String, Available since v1.231.0) The status of the plan task.
         :param _builtins.str segment_node_num: The segment Node Num of the Plan.
         """
         if execute_time is not None:
@@ -414,7 +414,7 @@ class DbInstancePlanPlanConfigScaleIn(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.231.0) The status of the plan task.
+        (String, Available since v1.231.0) The status of the plan task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -460,7 +460,7 @@ class DbInstancePlanPlanConfigScaleOut(dict):
         """
         :param _builtins.str execute_time: The executed time of the Plan.
         :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: (Available since v1.231.0) The status of the plan task.
+        :param _builtins.str plan_task_status: (String, Available since v1.231.0) The status of the plan task.
         :param _builtins.str segment_node_num: The segment Node Num of the Plan.
         """
         if execute_time is not None:
@@ -492,7 +492,7 @@ class DbInstancePlanPlanConfigScaleOut(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.231.0) The status of the plan task.
+        (String, Available since v1.231.0) The status of the plan task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -539,7 +539,7 @@ class DbInstancePlanPlanConfigScaleUp(dict):
         :param _builtins.str execute_time: The executed time of the Plan.
         :param _builtins.str instance_spec: The specification of segment nodes of the Plan.
         :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: (Available since v1.231.0) The status of the plan task.
+        :param _builtins.str plan_task_status: (String, Available since v1.231.0) The status of the plan task.
         """
         if execute_time is not None:
             pulumi.set(__self__, "execute_time", execute_time)
@@ -578,7 +578,7 @@ class DbInstancePlanPlanConfigScaleUp(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> Optional[_builtins.str]:
         """
-        (Available since v1.231.0) The status of the plan task.
+        (String, Available since v1.231.0) The status of the plan task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -613,7 +613,7 @@ class InstanceIpWhitelist(dict):
         """
         :param _builtins.str ip_group_attribute: The value of this parameter is empty by default. The attribute of the whitelist group.
                If the value contains `hidden`, this white list item will not output.
-        :param _builtins.str ip_group_name: IP whitelist group name.
+        :param _builtins.str ip_group_name: IP whitelist group name. Defaults to `default`, the built-in whitelist group; a group without a name is applied to the `default` group instead of creating a new one.
         :param _builtins.str security_ip_list: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
         """
         if ip_group_attribute is not None:
@@ -636,7 +636,7 @@ class InstanceIpWhitelist(dict):
     @pulumi.getter(name="ipGroupName")
     def ip_group_name(self) -> Optional[_builtins.str]:
         """
-        IP whitelist group name.
+        IP whitelist group name. Defaults to `default`, the built-in whitelist group; a group without a name is applied to the `default` group instead of creating a new one.
         """
         return pulumi.get(self, "ip_group_name")
 
@@ -772,10 +772,10 @@ class GetAccountsAccountResult(dict):
                  id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str account_description: The description of the account.
-        :param _builtins.str account_name: The name of the account.
+        :param _builtins.str account_description: (String) The description of the account.
+        :param _builtins.str account_name: (String) The name of the account.
         :param _builtins.str db_instance_id: The ID of the instance.
-        :param _builtins.str id: The ID of the Account. Its value is same as Queue Name.
+        :param _builtins.str id: (String) The ID of the Account. Its value is same as Queue Name.
         :param _builtins.str status: The status of the account. Valid values: `Active`, `Creating` and `Deleting`.
         """
         pulumi.set(__self__, "account_description", account_description)
@@ -788,7 +788,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountDescription")
     def account_description(self) -> _builtins.str:
         """
-        The description of the account.
+        (String) The description of the account.
         """
         return pulumi.get(self, "account_description")
 
@@ -796,7 +796,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter(name="accountName")
     def account_name(self) -> _builtins.str:
         """
-        The name of the account.
+        (String) The name of the account.
         """
         return pulumi.get(self, "account_name")
 
@@ -812,7 +812,7 @@ class GetAccountsAccountResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Account. Its value is same as Queue Name.
+        (String) The ID of the Account. Its value is same as Queue Name.
         """
         return pulumi.get(self, "id")
 
@@ -835,12 +835,12 @@ class GetApiKeysKeyResult(dict):
                  key_name: _builtins.str,
                  key_prefix: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str description: The description of the API key.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str key_id: The ID of the API key.
-        :param _builtins.str key_name: The name of the API key.
-        :param _builtins.str key_prefix: The prefix of the API key.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str description: (String) The description of the API key.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str key_id: (String) The ID of the API key.
+        :param _builtins.str key_name: (String) The name of the API key.
+        :param _builtins.str key_prefix: (String) The prefix of the API key.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -853,7 +853,7 @@ class GetApiKeysKeyResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -861,7 +861,7 @@ class GetApiKeysKeyResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the API key.
+        (String) The description of the API key.
         """
         return pulumi.get(self, "description")
 
@@ -869,7 +869,7 @@ class GetApiKeysKeyResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -877,7 +877,7 @@ class GetApiKeysKeyResult(dict):
     @pulumi.getter(name="keyId")
     def key_id(self) -> _builtins.str:
         """
-        The ID of the API key.
+        (String) The ID of the API key.
         """
         return pulumi.get(self, "key_id")
 
@@ -885,7 +885,7 @@ class GetApiKeysKeyResult(dict):
     @pulumi.getter(name="keyName")
     def key_name(self) -> _builtins.str:
         """
-        The name of the API key.
+        (String) The name of the API key.
         """
         return pulumi.get(self, "key_name")
 
@@ -893,7 +893,7 @@ class GetApiKeysKeyResult(dict):
     @pulumi.getter(name="keyPrefix")
     def key_prefix(self) -> _builtins.str:
         """
-        The prefix of the API key.
+        (String) The prefix of the API key.
         """
         return pulumi.get(self, "key_prefix")
 
@@ -915,16 +915,16 @@ class GetDataBackupsBackupResult(dict):
                  db_instance_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str backup_end_time: The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
-        :param _builtins.str backup_end_time_local: The end time of the backup (local time).
-        :param _builtins.str backup_method: Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+        :param _builtins.str backup_end_time: (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        :param _builtins.str backup_end_time_local: (String) The end time of the backup (local time).
+        :param _builtins.str backup_method: (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
         :param _builtins.str backup_mode: Backup mode.Full Backup Value Description:-**Automated**: The system is automatically backed up.-**Manual**: Manual backup.Recovery point value description:-**Automated**: The recovery point after a full backup.-**Manual**: The recovery point triggered manually by the user.-**Period**: The recovery point triggered periodically because of the backup policy.
-        :param _builtins.str backup_set_id: The ID of the backup set.
-        :param _builtins.int backup_size: The size of the backup file. Unit: Byte.
-        :param _builtins.str backup_start_time: The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
-        :param _builtins.str backup_start_time_local: The start time of the backup (local time).
-        :param _builtins.str bakset_name: The name of the recovery point or full backup set.
-        :param _builtins.int consistent_time: -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+        :param _builtins.str backup_set_id: (String) The ID of the backup set.
+        :param _builtins.int backup_size: (Int) The size of the backup file. Unit: Byte.
+        :param _builtins.str backup_start_time: (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        :param _builtins.str backup_start_time_local: (String) The start time of the backup (local time).
+        :param _builtins.str bakset_name: (String) The name of the recovery point or full backup set.
+        :param _builtins.int consistent_time: (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
         :param _builtins.str data_type: The backup type. Value Description:-**DATA**: Full backup.-**RESTOREPOI**: Recoverable point.
         :param _builtins.str db_instance_id: The instance ID.
         :param _builtins.str status: Backup set status. Value Description:-Success: The backup has been completed.-Failed: Backup Failed.If not, return all.
@@ -947,7 +947,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="backupEndTime")
     def backup_end_time(self) -> _builtins.str:
         """
-        The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        (String) The backup end time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
         """
         return pulumi.get(self, "backup_end_time")
 
@@ -955,7 +955,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="backupEndTimeLocal")
     def backup_end_time_local(self) -> _builtins.str:
         """
-        The end time of the backup (local time).
+        (String) The end time of the backup (local time).
         """
         return pulumi.get(self, "backup_end_time_local")
 
@@ -963,7 +963,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="backupMethod")
     def backup_method(self) -> _builtins.str:
         """
-        Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
+        (String) Backup method. Value Description:-**Physical**: Physical backup.-**Snapshot**: the Snapshot backup.
         """
         return pulumi.get(self, "backup_method")
 
@@ -979,7 +979,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="backupSetId")
     def backup_set_id(self) -> _builtins.str:
         """
-        The ID of the backup set.
+        (String) The ID of the backup set.
         """
         return pulumi.get(self, "backup_set_id")
 
@@ -987,7 +987,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="backupSize")
     def backup_size(self) -> _builtins.int:
         """
-        The size of the backup file. Unit: Byte.
+        (Int) The size of the backup file. Unit: Byte.
         """
         return pulumi.get(self, "backup_size")
 
@@ -995,7 +995,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="backupStartTime")
     def backup_start_time(self) -> _builtins.str:
         """
-        The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
+        (String) The backup start time. Format: yyyy-MM-ddTHH:mm:ssZ(UTC time).
         """
         return pulumi.get(self, "backup_start_time")
 
@@ -1003,7 +1003,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="backupStartTimeLocal")
     def backup_start_time_local(self) -> _builtins.str:
         """
-        The start time of the backup (local time).
+        (String) The start time of the backup (local time).
         """
         return pulumi.get(self, "backup_start_time_local")
 
@@ -1011,7 +1011,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="baksetName")
     def bakset_name(self) -> _builtins.str:
         """
-        The name of the recovery point or full backup set.
+        (String) The name of the recovery point or full backup set.
         """
         return pulumi.get(self, "bakset_name")
 
@@ -1019,7 +1019,7 @@ class GetDataBackupsBackupResult(dict):
     @pulumi.getter(name="consistentTime")
     def consistent_time(self) -> _builtins.int:
         """
-        -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
+        (Int) -Full backup: Returns the timestamp of the consistent point in time.-Recoverable point: Returns the timestamp of the recoverable point in time.
         """
         return pulumi.get(self, "consistent_time")
 
@@ -1061,15 +1061,15 @@ class GetDbExtensionsExtensionResult(dict):
                  latest_version: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str current_version: **NOTE:** This field is only available when `enable_details` is `true`. Plug-in current version.
-        :param _builtins.str description: Plug-in description.
-        :param _builtins.str extension_id: **NOTE:** This field is only available when `enable_details` is `true`. Plug-in id.
-        :param _builtins.str extension_name: The name of the extension to install.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.bool is_install_need_restart: **NOTE:** This field is only available when `enable_details` is `true`. Whether the instance needs to be restarted for installation.
-        :param _builtins.bool is_latest_version: **NOTE:** This field is only available when `enable_details` is `true`. Whether the extension is at its latest version.
-        :param _builtins.str latest_version: **NOTE:** This field is only available when `enable_details` is `true`. Plug-in latest version.
-        :param _builtins.str status: The status of the extension.
+        :param _builtins.str current_version: (String) Plug-in current version.
+        :param _builtins.str description: (String) Plug-in description.
+        :param _builtins.str extension_id: (String) Plug-in id.
+        :param _builtins.str extension_name: (String) The name of the extension to install.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.bool is_install_need_restart: (Bool) Whether the instance needs to be restarted for installation.
+        :param _builtins.bool is_latest_version: (Bool) Whether the extension is at its latest version.
+        :param _builtins.str latest_version: (String) Plug-in latest version.
+        :param _builtins.str status: (String) The status of the extension.
         """
         pulumi.set(__self__, "current_version", current_version)
         pulumi.set(__self__, "description", description)
@@ -1085,7 +1085,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter(name="currentVersion")
     def current_version(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Plug-in current version.
+        (String) Plug-in current version.
         """
         return pulumi.get(self, "current_version")
 
@@ -1093,7 +1093,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Plug-in description.
+        (String) Plug-in description.
         """
         return pulumi.get(self, "description")
 
@@ -1101,7 +1101,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter(name="extensionId")
     def extension_id(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Plug-in id.
+        (String) Plug-in id.
         """
         return pulumi.get(self, "extension_id")
 
@@ -1109,7 +1109,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter(name="extensionName")
     def extension_name(self) -> _builtins.str:
         """
-        The name of the extension to install.
+        (String) The name of the extension to install.
         """
         return pulumi.get(self, "extension_name")
 
@@ -1117,7 +1117,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -1125,7 +1125,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter(name="isInstallNeedRestart")
     def is_install_need_restart(self) -> _builtins.bool:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Whether the instance needs to be restarted for installation.
+        (Bool) Whether the instance needs to be restarted for installation.
         """
         return pulumi.get(self, "is_install_need_restart")
 
@@ -1133,7 +1133,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter(name="isLatestVersion")
     def is_latest_version(self) -> _builtins.bool:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Whether the extension is at its latest version.
+        (Bool) Whether the extension is at its latest version.
         """
         return pulumi.get(self, "is_latest_version")
 
@@ -1141,7 +1141,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter(name="latestVersion")
     def latest_version(self) -> _builtins.str:
         """
-        **NOTE:** This field is only available when `enable_details` is `true`. Plug-in latest version.
+        (String) Plug-in latest version.
         """
         return pulumi.get(self, "latest_version")
 
@@ -1149,7 +1149,7 @@ class GetDbExtensionsExtensionResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the extension.
+        (String) The status of the extension.
         """
         return pulumi.get(self, "status")
 
@@ -1168,15 +1168,16 @@ class GetDbInstancePlansPlanResult(dict):
                  plan_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str db_instance_plan_name: The name of the Plan.
-        :param _builtins.str id: The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
+        :param _builtins.str db_instance_plan_name: (String) The name of the Plan.
+        :param _builtins.str id: (String) The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
         :param Sequence['GetDbInstancePlansPlanPlanConfigArgs'] plan_configs: Plan configuration information.
-        :param _builtins.str plan_end_date: The end time of the Plan.
-        :param _builtins.str plan_id: The ID of DB Instance Plan.
+        :param _builtins.str plan_desc: (String) The description of the Plan.
+        :param _builtins.str plan_end_date: (String) The end time of the Plan.
+        :param _builtins.str plan_id: (String) The ID of DB Instance Plan.
         :param _builtins.str plan_schedule_type: Plan scheduling type. Valid values: `Postpone`, `Regular`.
-        :param _builtins.str plan_start_date: The start time of the Plan.
+        :param _builtins.str plan_start_date: (String) The start time of the Plan.
         :param _builtins.str plan_type: The type of the Plan. Valid values: `PauseResume`, `Resize`.
-        :param _builtins.str status: The Status of the Plan.
+        :param _builtins.str status: Planning Status. Valid values: `active`, `cancel`, `deleted`, `finished`.
         """
         pulumi.set(__self__, "db_instance_plan_name", db_instance_plan_name)
         pulumi.set(__self__, "id", id)
@@ -1193,7 +1194,7 @@ class GetDbInstancePlansPlanResult(dict):
     @pulumi.getter(name="dbInstancePlanName")
     def db_instance_plan_name(self) -> _builtins.str:
         """
-        The name of the Plan.
+        (String) The name of the Plan.
         """
         return pulumi.get(self, "db_instance_plan_name")
 
@@ -1201,7 +1202,7 @@ class GetDbInstancePlansPlanResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
+        (String) The ID of the resource. The value formats as `<db_instance_id>:<plan_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -1216,13 +1217,16 @@ class GetDbInstancePlansPlanResult(dict):
     @_builtins.property
     @pulumi.getter(name="planDesc")
     def plan_desc(self) -> _builtins.str:
+        """
+        (String) The description of the Plan.
+        """
         return pulumi.get(self, "plan_desc")
 
     @_builtins.property
     @pulumi.getter(name="planEndDate")
     def plan_end_date(self) -> _builtins.str:
         """
-        The end time of the Plan.
+        (String) The end time of the Plan.
         """
         return pulumi.get(self, "plan_end_date")
 
@@ -1230,7 +1234,7 @@ class GetDbInstancePlansPlanResult(dict):
     @pulumi.getter(name="planId")
     def plan_id(self) -> _builtins.str:
         """
-        The ID of DB Instance Plan.
+        (String) The ID of DB Instance Plan.
         """
         return pulumi.get(self, "plan_id")
 
@@ -1246,7 +1250,7 @@ class GetDbInstancePlansPlanResult(dict):
     @pulumi.getter(name="planStartDate")
     def plan_start_date(self) -> _builtins.str:
         """
-        The start time of the Plan.
+        (String) The start time of the Plan.
         """
         return pulumi.get(self, "plan_start_date")
 
@@ -1262,7 +1266,7 @@ class GetDbInstancePlansPlanResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The Status of the Plan.
+        Planning Status. Valid values: `active`, `cancel`, `deleted`, `finished`.
         """
         return pulumi.get(self, "status")
 
@@ -1325,9 +1329,9 @@ class GetDbInstancePlansPlanPlanConfigPauseResult(dict):
                  plan_cron_time: _builtins.str,
                  plan_task_status: _builtins.str):
         """
-        :param _builtins.str execute_time: The executed time of the Plan.
-        :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: The Status of the plan Task.
+        :param _builtins.str execute_time: (String) The executed time of the Plan.
+        :param _builtins.str plan_cron_time: (String) The Cron Time of the plan.
+        :param _builtins.str plan_task_status: (String) The Status of the plan Task.
         """
         pulumi.set(__self__, "execute_time", execute_time)
         pulumi.set(__self__, "plan_cron_time", plan_cron_time)
@@ -1337,7 +1341,7 @@ class GetDbInstancePlansPlanPlanConfigPauseResult(dict):
     @pulumi.getter(name="executeTime")
     def execute_time(self) -> _builtins.str:
         """
-        The executed time of the Plan.
+        (String) The executed time of the Plan.
         """
         return pulumi.get(self, "execute_time")
 
@@ -1345,7 +1349,7 @@ class GetDbInstancePlansPlanPlanConfigPauseResult(dict):
     @pulumi.getter(name="planCronTime")
     def plan_cron_time(self) -> _builtins.str:
         """
-        The Cron Time of the plan.
+        (String) The Cron Time of the plan.
         """
         return pulumi.get(self, "plan_cron_time")
 
@@ -1353,7 +1357,7 @@ class GetDbInstancePlansPlanPlanConfigPauseResult(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> _builtins.str:
         """
-        The Status of the plan Task.
+        (String) The Status of the plan Task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -1365,9 +1369,9 @@ class GetDbInstancePlansPlanPlanConfigResumeResult(dict):
                  plan_cron_time: _builtins.str,
                  plan_task_status: _builtins.str):
         """
-        :param _builtins.str execute_time: The executed time of the Plan.
-        :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: The Status of the plan Task.
+        :param _builtins.str execute_time: (String) The executed time of the Plan.
+        :param _builtins.str plan_cron_time: (String) The Cron Time of the plan.
+        :param _builtins.str plan_task_status: (String) The Status of the plan Task.
         """
         pulumi.set(__self__, "execute_time", execute_time)
         pulumi.set(__self__, "plan_cron_time", plan_cron_time)
@@ -1377,7 +1381,7 @@ class GetDbInstancePlansPlanPlanConfigResumeResult(dict):
     @pulumi.getter(name="executeTime")
     def execute_time(self) -> _builtins.str:
         """
-        The executed time of the Plan.
+        (String) The executed time of the Plan.
         """
         return pulumi.get(self, "execute_time")
 
@@ -1385,7 +1389,7 @@ class GetDbInstancePlansPlanPlanConfigResumeResult(dict):
     @pulumi.getter(name="planCronTime")
     def plan_cron_time(self) -> _builtins.str:
         """
-        The Cron Time of the plan.
+        (String) The Cron Time of the plan.
         """
         return pulumi.get(self, "plan_cron_time")
 
@@ -1393,7 +1397,7 @@ class GetDbInstancePlansPlanPlanConfigResumeResult(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> _builtins.str:
         """
-        The Status of the plan Task.
+        (String) The Status of the plan Task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -1406,10 +1410,10 @@ class GetDbInstancePlansPlanPlanConfigScaleInResult(dict):
                  plan_task_status: _builtins.str,
                  segment_node_num: _builtins.str):
         """
-        :param _builtins.str execute_time: The executed time of the Plan.
-        :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: The Status of the plan Task.
-        :param _builtins.str segment_node_num: The segment Node Num of the Plan.
+        :param _builtins.str execute_time: (String) The executed time of the Plan.
+        :param _builtins.str plan_cron_time: (String) The Cron Time of the plan.
+        :param _builtins.str plan_task_status: (String) The Status of the plan Task.
+        :param _builtins.str segment_node_num: (String) The segment Node Num of the Plan.
         """
         pulumi.set(__self__, "execute_time", execute_time)
         pulumi.set(__self__, "plan_cron_time", plan_cron_time)
@@ -1420,7 +1424,7 @@ class GetDbInstancePlansPlanPlanConfigScaleInResult(dict):
     @pulumi.getter(name="executeTime")
     def execute_time(self) -> _builtins.str:
         """
-        The executed time of the Plan.
+        (String) The executed time of the Plan.
         """
         return pulumi.get(self, "execute_time")
 
@@ -1428,7 +1432,7 @@ class GetDbInstancePlansPlanPlanConfigScaleInResult(dict):
     @pulumi.getter(name="planCronTime")
     def plan_cron_time(self) -> _builtins.str:
         """
-        The Cron Time of the plan.
+        (String) The Cron Time of the plan.
         """
         return pulumi.get(self, "plan_cron_time")
 
@@ -1436,7 +1440,7 @@ class GetDbInstancePlansPlanPlanConfigScaleInResult(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> _builtins.str:
         """
-        The Status of the plan Task.
+        (String) The Status of the plan Task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -1444,7 +1448,7 @@ class GetDbInstancePlansPlanPlanConfigScaleInResult(dict):
     @pulumi.getter(name="segmentNodeNum")
     def segment_node_num(self) -> _builtins.str:
         """
-        The segment Node Num of the Plan.
+        (String) The segment Node Num of the Plan.
         """
         return pulumi.get(self, "segment_node_num")
 
@@ -1457,10 +1461,10 @@ class GetDbInstancePlansPlanPlanConfigScaleOutResult(dict):
                  plan_task_status: _builtins.str,
                  segment_node_num: _builtins.str):
         """
-        :param _builtins.str execute_time: The executed time of the Plan.
-        :param _builtins.str plan_cron_time: The Cron Time of the plan.
-        :param _builtins.str plan_task_status: The Status of the plan Task.
-        :param _builtins.str segment_node_num: The segment Node Num of the Plan.
+        :param _builtins.str execute_time: (String) The executed time of the Plan.
+        :param _builtins.str plan_cron_time: (String) The Cron Time of the plan.
+        :param _builtins.str plan_task_status: (String) The Status of the plan Task.
+        :param _builtins.str segment_node_num: (String) The segment Node Num of the Plan.
         """
         pulumi.set(__self__, "execute_time", execute_time)
         pulumi.set(__self__, "plan_cron_time", plan_cron_time)
@@ -1471,7 +1475,7 @@ class GetDbInstancePlansPlanPlanConfigScaleOutResult(dict):
     @pulumi.getter(name="executeTime")
     def execute_time(self) -> _builtins.str:
         """
-        The executed time of the Plan.
+        (String) The executed time of the Plan.
         """
         return pulumi.get(self, "execute_time")
 
@@ -1479,7 +1483,7 @@ class GetDbInstancePlansPlanPlanConfigScaleOutResult(dict):
     @pulumi.getter(name="planCronTime")
     def plan_cron_time(self) -> _builtins.str:
         """
-        The Cron Time of the plan.
+        (String) The Cron Time of the plan.
         """
         return pulumi.get(self, "plan_cron_time")
 
@@ -1487,7 +1491,7 @@ class GetDbInstancePlansPlanPlanConfigScaleOutResult(dict):
     @pulumi.getter(name="planTaskStatus")
     def plan_task_status(self) -> _builtins.str:
         """
-        The Status of the plan Task.
+        (String) The Status of the plan Task.
         """
         return pulumi.get(self, "plan_task_status")
 
@@ -1495,7 +1499,7 @@ class GetDbInstancePlansPlanPlanConfigScaleOutResult(dict):
     @pulumi.getter(name="segmentNodeNum")
     def segment_node_num(self) -> _builtins.str:
         """
-        The segment Node Num of the Plan.
+        (String) The segment Node Num of the Plan.
         """
         return pulumi.get(self, "segment_node_num")
 
@@ -1513,12 +1517,17 @@ class GetInstancesInstanceResult(dict):
                  db_instance_class: _builtins.str,
                  db_instance_id: _builtins.str,
                  db_instance_mode: _builtins.str,
+                 db_instance_net_type: _builtins.str,
                  description: _builtins.str,
                  engine: _builtins.str,
                  engine_version: _builtins.str,
+                 expire_time: _builtins.str,
                  id: _builtins.str,
+                 instance_deploy_type: _builtins.str,
                  instance_network_type: _builtins.str,
                  ip_whitelists: Sequence['outputs.GetInstancesInstanceIpWhitelistResult'],
+                 lock_mode: _builtins.str,
+                 lock_reason: _builtins.str,
                  maintain_end_time: _builtins.str,
                  maintain_start_time: _builtins.str,
                  master_node_num: _builtins.str,
@@ -1535,33 +1544,42 @@ class GetInstancesInstanceResult(dict):
                  zone_id: _builtins.str):
         """
         :param _builtins.str availability_zone: Instance availability zone.
-        :param _builtins.str connection_string: The connection string of the instance.
-        :param _builtins.str cpu_cores: The number of CPU cores of the computing node. Unit: Core.
-        :param _builtins.str create_time: The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
-        :param _builtins.str db_instance_category: The db instance category. Valid values: `HighAvailability`, `Basic`.
-        :param _builtins.str db_instance_class: The db instance class.
-        :param _builtins.str db_instance_id: The db instance id.
-        :param _builtins.str db_instance_mode: The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+        :param _builtins.str charge_type: (String) The billing method of the instance.
+        :param _builtins.str connection_string: (String) The endpoint of the instance.
+        :param _builtins.str cpu_cores: (String) The number of CPU cores of the computing node. Unit: Core.
+        :param _builtins.str create_time: (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+        :param _builtins.str creation_time: (String) The time when the instance was created.
+        :param _builtins.str db_instance_category: (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
+        :param _builtins.str db_instance_class: (String) The db instance class.
+        :param _builtins.str db_instance_id: (String) The db instance id.
+        :param _builtins.str db_instance_mode: (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+        :param _builtins.str db_instance_net_type: (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
         :param _builtins.str description: The description of the instance.
-        :param _builtins.str engine: The database engine used by the instance.
-        :param _builtins.str engine_version: The version of the database engine used by the instance.
-        :param _builtins.str id: The ID of the db Instance.
-        :param _builtins.str instance_network_type: The network type of the instance.
+        :param _builtins.str engine: (String) The database engine used by the instance.
+        :param _builtins.str engine_version: (String) The version of the database engine used by the instance.
+        :param _builtins.str expire_time: (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+        :param _builtins.str id: (String) The ID of the db Instance.
+        :param _builtins.str instance_deploy_type: (String) The deployment type of the instance.
+        :param _builtins.str instance_network_type: The network type of the instance. Supported values:
+               - `VPC`: Virtual Private Cloud.
+               - `Classic`: Classic network.
         :param Sequence['GetInstancesInstanceIpWhitelistArgs'] ip_whitelists: The ip whitelist.
-        :param _builtins.str maintain_end_time: The end time of the maintenance window for the instance.
-        :param _builtins.str maintain_start_time: The start time of the maintenance window for the instance.
-        :param _builtins.str master_node_num: The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
-        :param _builtins.str memory_size: The memory size of the compute node.
-        :param _builtins.str payment_type: The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
-        :param _builtins.str region_id: Region ID the instance belongs to.
-        :param _builtins.str seg_node_num: Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+        :param _builtins.str lock_mode: (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+        :param _builtins.str lock_reason: (String) The reason why the instance is locked.
+        :param _builtins.str maintain_end_time: (String) The end time of the maintenance window for the instance.
+        :param _builtins.str maintain_start_time: (String) The start time of the maintenance window for the instance.
+        :param _builtins.str master_node_num: (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
+        :param _builtins.str memory_size: (String) The memory size of the compute node.
+        :param _builtins.str payment_type: (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+        :param _builtins.str region_id: (String) Region ID the instance belongs to.
+        :param _builtins.str seg_node_num: (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
         :param _builtins.str status: The status of the instance. Valid values: `Creating`, `DBInstanceClassChanging`, `DBInstanceNetTypeChanging`, `Deleting`, `EngineVersionUpgrading`, `GuardDBInstanceCreating`, `GuardSwitching`, `Importing`, `ImportingFromOtherInstance`, `Rebooting`, `Restoring`, `Running`, `Transfering`, `TransferingToOtherInstance`.
-        :param _builtins.int storage_size: The storage capacity. Unit: GB. Value: `50` to `4000`.
-        :param _builtins.str storage_type: The type of disks. Valid values: `cloud_essd`, `cloud_efficiency`.
-        :param Mapping[str, _builtins.str] tags: The tags of the instance.
-        :param _builtins.str vpc_id: The ID of the VPC。.
-        :param _builtins.str vswitch_id: The vswitch id.
-        :param _builtins.str zone_id: The zone ID of the instance.
+        :param _builtins.int storage_size: (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
+        :param _builtins.str storage_type: (String) The type of disks. Valid values: `cloud_essd`, `cloud_efficiency`.
+        :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
+        :param _builtins.str vpc_id: (String) The ID of the VPC.
+        :param _builtins.str vswitch_id: Used to retrieve instances belong to specified `vswitch` resources.
+        :param _builtins.str zone_id: (String) The zone ID of the instance.
         """
         pulumi.set(__self__, "availability_zone", availability_zone)
         pulumi.set(__self__, "charge_type", charge_type)
@@ -1573,12 +1591,17 @@ class GetInstancesInstanceResult(dict):
         pulumi.set(__self__, "db_instance_class", db_instance_class)
         pulumi.set(__self__, "db_instance_id", db_instance_id)
         pulumi.set(__self__, "db_instance_mode", db_instance_mode)
+        pulumi.set(__self__, "db_instance_net_type", db_instance_net_type)
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "engine", engine)
         pulumi.set(__self__, "engine_version", engine_version)
+        pulumi.set(__self__, "expire_time", expire_time)
         pulumi.set(__self__, "id", id)
+        pulumi.set(__self__, "instance_deploy_type", instance_deploy_type)
         pulumi.set(__self__, "instance_network_type", instance_network_type)
         pulumi.set(__self__, "ip_whitelists", ip_whitelists)
+        pulumi.set(__self__, "lock_mode", lock_mode)
+        pulumi.set(__self__, "lock_reason", lock_reason)
         pulumi.set(__self__, "maintain_end_time", maintain_end_time)
         pulumi.set(__self__, "maintain_start_time", maintain_start_time)
         pulumi.set(__self__, "master_node_num", master_node_num)
@@ -1605,13 +1628,16 @@ class GetInstancesInstanceResult(dict):
     @_builtins.property
     @pulumi.getter(name="chargeType")
     def charge_type(self) -> _builtins.str:
+        """
+        (String) The billing method of the instance.
+        """
         return pulumi.get(self, "charge_type")
 
     @_builtins.property
     @pulumi.getter(name="connectionString")
     def connection_string(self) -> _builtins.str:
         """
-        The connection string of the instance.
+        (String) The endpoint of the instance.
         """
         return pulumi.get(self, "connection_string")
 
@@ -1619,7 +1645,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="cpuCores")
     def cpu_cores(self) -> _builtins.str:
         """
-        The number of CPU cores of the computing node. Unit: Core.
+        (String) The number of CPU cores of the computing node. Unit: Core.
         """
         return pulumi.get(self, "cpu_cores")
 
@@ -1627,20 +1653,23 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
+        (String) The time when the instance was created. The time is in the YYYY-MM-DDThh:mm:ssZ format, such as 2011-05-30T12:11:4Z.
         """
         return pulumi.get(self, "create_time")
 
     @_builtins.property
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
+        """
+        (String) The time when the instance was created.
+        """
         return pulumi.get(self, "creation_time")
 
     @_builtins.property
     @pulumi.getter(name="dbInstanceCategory")
     def db_instance_category(self) -> _builtins.str:
         """
-        The db instance category. Valid values: `HighAvailability`, `Basic`.
+        (String) The db instance category. Valid values: `HighAvailability`, `Basic`.
         """
         return pulumi.get(self, "db_instance_category")
 
@@ -1648,7 +1677,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceClass")
     def db_instance_class(self) -> _builtins.str:
         """
-        The db instance class.
+        (String) The db instance class.
         """
         return pulumi.get(self, "db_instance_class")
 
@@ -1656,7 +1685,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceId")
     def db_instance_id(self) -> _builtins.str:
         """
-        The db instance id.
+        (String) The db instance id.
         """
         return pulumi.get(self, "db_instance_id")
 
@@ -1664,9 +1693,17 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="dbInstanceMode")
     def db_instance_mode(self) -> _builtins.str:
         """
-        The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
+        (String) The db instance mode. Valid values: `StorageElastic`, `Serverless`, `Classic`.
         """
         return pulumi.get(self, "db_instance_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="dbInstanceNetType")
+    def db_instance_net_type(self) -> _builtins.str:
+        """
+        (String) The network interface type of the instance. Valid values: `0` (public network), `1` (internal network), `2` (VPC).
+        """
+        return pulumi.get(self, "db_instance_net_type")
 
     @_builtins.property
     @pulumi.getter
@@ -1680,7 +1717,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def engine(self) -> _builtins.str:
         """
-        The database engine used by the instance.
+        (String) The database engine used by the instance.
         """
         return pulumi.get(self, "engine")
 
@@ -1688,23 +1725,41 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="engineVersion")
     def engine_version(self) -> _builtins.str:
         """
-        The version of the database engine used by the instance.
+        (String) The version of the database engine used by the instance.
         """
         return pulumi.get(self, "engine_version")
+
+    @_builtins.property
+    @pulumi.getter(name="expireTime")
+    def expire_time(self) -> _builtins.str:
+        """
+        (String) The expiration time of the instance. The time is in the YYYY-MM-DDThh:mm:ssZ format. This parameter is empty for pay-as-you-go instances.
+        """
+        return pulumi.get(self, "expire_time")
 
     @_builtins.property
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the db Instance.
+        (String) The ID of the db Instance.
         """
         return pulumi.get(self, "id")
+
+    @_builtins.property
+    @pulumi.getter(name="instanceDeployType")
+    def instance_deploy_type(self) -> _builtins.str:
+        """
+        (String) The deployment type of the instance.
+        """
+        return pulumi.get(self, "instance_deploy_type")
 
     @_builtins.property
     @pulumi.getter(name="instanceNetworkType")
     def instance_network_type(self) -> _builtins.str:
         """
-        The network type of the instance.
+        The network type of the instance. Supported values:
+        - `VPC`: Virtual Private Cloud.
+        - `Classic`: Classic network.
         """
         return pulumi.get(self, "instance_network_type")
 
@@ -1717,10 +1772,26 @@ class GetInstancesInstanceResult(dict):
         return pulumi.get(self, "ip_whitelists")
 
     @_builtins.property
+    @pulumi.getter(name="lockMode")
+    def lock_mode(self) -> _builtins.str:
+        """
+        (String) The lock mode of the instance. Valid values: `Unlock`, `ManualLock`, `LockByExpiration`, `LockByRestoration`, `LockByDiskQuota`, `LockReadInstanceByDiskQuota`.
+        """
+        return pulumi.get(self, "lock_mode")
+
+    @_builtins.property
+    @pulumi.getter(name="lockReason")
+    def lock_reason(self) -> _builtins.str:
+        """
+        (String) The reason why the instance is locked.
+        """
+        return pulumi.get(self, "lock_reason")
+
+    @_builtins.property
     @pulumi.getter(name="maintainEndTime")
     def maintain_end_time(self) -> _builtins.str:
         """
-        The end time of the maintenance window for the instance.
+        (String) The end time of the maintenance window for the instance.
         """
         return pulumi.get(self, "maintain_end_time")
 
@@ -1728,7 +1799,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="maintainStartTime")
     def maintain_start_time(self) -> _builtins.str:
         """
-        The start time of the maintenance window for the instance.
+        (String) The start time of the maintenance window for the instance.
         """
         return pulumi.get(self, "maintain_start_time")
 
@@ -1736,7 +1807,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="masterNodeNum")
     def master_node_num(self) -> _builtins.str:
         """
-        The number of Master nodes. Valid values: 1 to 2. if it is not filled in, the default value is 1 Master node.
+        (String) The number of Master nodes. Valid values: `1` to `2`. if it is not filled in, the default value is 1 Master node.
         """
         return pulumi.get(self, "master_node_num")
 
@@ -1744,7 +1815,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="memorySize")
     def memory_size(self) -> _builtins.str:
         """
-        The memory size of the compute node.
+        (String) The memory size of the compute node.
         """
         return pulumi.get(self, "memory_size")
 
@@ -1752,7 +1823,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
+        (String) The billing method of the instance. Valid values: `Subscription`, `PayAsYouGo`.
         """
         return pulumi.get(self, "payment_type")
 
@@ -1760,7 +1831,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        Region ID the instance belongs to.
+        (String) Region ID the instance belongs to.
         """
         return pulumi.get(self, "region_id")
 
@@ -1768,7 +1839,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="segNodeNum")
     def seg_node_num(self) -> _builtins.str:
         """
-        Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
+        (String) Calculate the number of nodes. The value range of the high-availability version of the storage elastic mode is 4 to 512, and the value must be a multiple of 4. The value range of the basic version of the storage elastic mode is 2 to 512, and the value must be a multiple of 2. The-Serverless version has a value range of 2 to 512. The value must be a multiple of 2.
         """
         return pulumi.get(self, "seg_node_num")
 
@@ -1784,7 +1855,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="storageSize")
     def storage_size(self) -> _builtins.int:
         """
-        The storage capacity. Unit: GB. Value: `50` to `4000`.
+        (Int) The storage capacity. Unit: GB. Value: `50` to `4000`.
         """
         return pulumi.get(self, "storage_size")
 
@@ -1792,7 +1863,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="storageType")
     def storage_type(self) -> _builtins.str:
         """
-        The type of disks. Valid values: `cloud_essd`, `cloud_efficiency`.
+        (String) The type of disks. Valid values: `cloud_essd`, `cloud_efficiency`.
         """
         return pulumi.get(self, "storage_type")
 
@@ -1800,7 +1871,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter
     def tags(self) -> Mapping[str, _builtins.str]:
         """
-        The tags of the instance.
+        A mapping of tags to assign to the resource.
         """
         return pulumi.get(self, "tags")
 
@@ -1808,7 +1879,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The ID of the VPC。.
+        (String) The ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -1816,7 +1887,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        Used to retrieve instances belong to specified `vswitch` resources.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -1824,7 +1895,7 @@ class GetInstancesInstanceResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The zone ID of the instance.
+        (String) The zone ID of the instance.
         """
         return pulumi.get(self, "zone_id")
 
@@ -1836,9 +1907,9 @@ class GetInstancesInstanceIpWhitelistResult(dict):
                  ip_group_name: _builtins.str,
                  security_ip_list: _builtins.str):
         """
-        :param _builtins.str ip_group_attribute: The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
-        :param _builtins.str ip_group_name: IP whitelist group name
-        :param _builtins.str security_ip_list: List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
+        :param _builtins.str ip_group_attribute: (String) The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
+        :param _builtins.str ip_group_name: (String) IP whitelist group name.
+        :param _builtins.str security_ip_list: (String) List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
         """
         pulumi.set(__self__, "ip_group_attribute", ip_group_attribute)
         pulumi.set(__self__, "ip_group_name", ip_group_name)
@@ -1848,7 +1919,7 @@ class GetInstancesInstanceIpWhitelistResult(dict):
     @pulumi.getter(name="ipGroupAttribute")
     def ip_group_attribute(self) -> _builtins.str:
         """
-        The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
+        (String) The value of this parameter is empty by default. The attribute of the whitelist group. The console does not display the whitelist group whose value of this parameter is hidden.
         """
         return pulumi.get(self, "ip_group_attribute")
 
@@ -1856,7 +1927,7 @@ class GetInstancesInstanceIpWhitelistResult(dict):
     @pulumi.getter(name="ipGroupName")
     def ip_group_name(self) -> _builtins.str:
         """
-        IP whitelist group name
+        (String) IP whitelist group name.
         """
         return pulumi.get(self, "ip_group_name")
 
@@ -1864,7 +1935,7 @@ class GetInstancesInstanceIpWhitelistResult(dict):
     @pulumi.getter(name="securityIpList")
     def security_ip_list(self) -> _builtins.str:
         """
-        List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
+        (String) List of IP addresses allowed to access all databases of an instance. The list contains up to 1,000 IP addresses, separated by commas. Supported formats include 0.0.0.0/0, 10.23.12.24 (IP), and 10.23.12.24/24 (Classless Inter-Domain Routing (CIDR) mode. /24 represents the length of the prefix in an IP address. The range of the prefix length is [1,32]). System default to `["127.0.0.1"]`.
         """
         return pulumi.get(self, "security_ip_list")
 
@@ -1881,12 +1952,12 @@ class GetLogBackupsLogbackupResult(dict):
                  segment_name: _builtins.str):
         """
         :param _builtins.str db_instance_id: The ID of the Master node of the instance.
-        :param _builtins.str log_backup_id: The first ID of the resource
-        :param _builtins.str log_file_name: Log file name (OSS path).
-        :param _builtins.int log_file_size: Size of the backup log file. Unit: Byte.
-        :param _builtins.str log_time: The log timestamp.
-        :param _builtins.int record_total: Total number of records.
-        :param _builtins.str segment_name: The node name.
+        :param _builtins.str log_backup_id: (String) The first ID of the resource
+        :param _builtins.str log_file_name: (String) Log file name (OSS path).
+        :param _builtins.int log_file_size: (Int) Size of the backup log file. Unit: Byte.
+        :param _builtins.str log_time: (String) The log timestamp.
+        :param _builtins.int record_total: (Int) Total number of records.
+        :param _builtins.str segment_name: (String) The node name.
         """
         pulumi.set(__self__, "db_instance_id", db_instance_id)
         pulumi.set(__self__, "log_backup_id", log_backup_id)
@@ -1908,7 +1979,7 @@ class GetLogBackupsLogbackupResult(dict):
     @pulumi.getter(name="logBackupId")
     def log_backup_id(self) -> _builtins.str:
         """
-        The first ID of the resource
+        (String) The first ID of the resource
         """
         return pulumi.get(self, "log_backup_id")
 
@@ -1916,7 +1987,7 @@ class GetLogBackupsLogbackupResult(dict):
     @pulumi.getter(name="logFileName")
     def log_file_name(self) -> _builtins.str:
         """
-        Log file name (OSS path).
+        (String) Log file name (OSS path).
         """
         return pulumi.get(self, "log_file_name")
 
@@ -1924,7 +1995,7 @@ class GetLogBackupsLogbackupResult(dict):
     @pulumi.getter(name="logFileSize")
     def log_file_size(self) -> _builtins.int:
         """
-        Size of the backup log file. Unit: Byte.
+        (Int) Size of the backup log file. Unit: Byte.
         """
         return pulumi.get(self, "log_file_size")
 
@@ -1932,7 +2003,7 @@ class GetLogBackupsLogbackupResult(dict):
     @pulumi.getter(name="logTime")
     def log_time(self) -> _builtins.str:
         """
-        The log timestamp.
+        (String) The log timestamp.
         """
         return pulumi.get(self, "log_time")
 
@@ -1940,7 +2011,7 @@ class GetLogBackupsLogbackupResult(dict):
     @pulumi.getter(name="recordTotal")
     def record_total(self) -> _builtins.int:
         """
-        Total number of records.
+        (Int) Total number of records.
         """
         return pulumi.get(self, "record_total")
 
@@ -1948,7 +2019,7 @@ class GetLogBackupsLogbackupResult(dict):
     @pulumi.getter(name="segmentName")
     def segment_name(self) -> _builtins.str:
         """
-        The node name.
+        (String) The node name.
         """
         return pulumi.get(self, "segment_name")
 
@@ -1959,8 +2030,8 @@ class GetZonesZoneResult(dict):
                  id: _builtins.str,
                  multi_zone_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str id: ID of the zone.
-        :param Sequence[_builtins.str] multi_zone_ids: A list of zone ids in which the multi zone.
+        :param _builtins.str id: (String) ID of the zone.
+        :param Sequence[_builtins.str] multi_zone_ids: (List) A list of zone ids in which the multi zone.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "multi_zone_ids", multi_zone_ids)
@@ -1969,7 +2040,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the zone.
+        (String) ID of the zone.
         """
         return pulumi.get(self, "id")
 
@@ -1977,7 +2048,7 @@ class GetZonesZoneResult(dict):
     @pulumi.getter(name="multiZoneIds")
     def multi_zone_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of zone ids in which the multi zone.
+        (List) A list of zone ids in which the multi zone.
         """
         return pulumi.get(self, "multi_zone_ids")
 

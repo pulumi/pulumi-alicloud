@@ -17,14 +17,14 @@ public final class RuleComplianceArgs extends com.pulumi.resources.ResourceArgs 
     public static final RuleComplianceArgs Empty = new RuleComplianceArgs();
 
     /**
-     * The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+     * (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
      * 
      */
     @Import(name="complianceType")
     private @Nullable Output<String> complianceType;
 
     /**
-     * @return The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+     * @return (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
      * 
      */
     public Optional<Output<String>> complianceType() {
@@ -32,14 +32,14 @@ public final class RuleComplianceArgs extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The count of compliance.
+     * (Int) The count of compliance.
      * 
      */
     @Import(name="count")
     private @Nullable Output<Integer> count;
 
     /**
-     * @return The count of compliance.
+     * @return (Int) The count of compliance.
      * 
      */
     public Optional<Output<Integer>> count() {
@@ -72,7 +72,7 @@ public final class RuleComplianceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param complianceType The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+         * @param complianceType (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
          * 
          * @return builder
          * 
@@ -83,7 +83,7 @@ public final class RuleComplianceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param complianceType The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
+         * @param complianceType (String) The type of compliance. Valid values: `COMPLIANT`, `NON_COMPLIANT`, `NOT_APPLICABLE`, `INSUFFICIENT_DATA`.
          * 
          * @return builder
          * 
@@ -93,7 +93,7 @@ public final class RuleComplianceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param count The count of compliance.
+         * @param count (Int) The count of compliance.
          * 
          * @return builder
          * 
@@ -104,7 +104,7 @@ public final class RuleComplianceArgs extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param count The count of compliance.
+         * @param count (Int) The count of compliance.
          * 
          * @return builder
          * 

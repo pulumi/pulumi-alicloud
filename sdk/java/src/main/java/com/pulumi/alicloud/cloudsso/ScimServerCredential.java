@@ -80,28 +80,28 @@ import javax.annotation.Nullable;
 @ResourceType(type="alicloud:cloudsso/scimServerCredential:ScimServerCredential")
 public class ScimServerCredential extends com.pulumi.resources.CustomResource {
     /**
-     * (Available since v1.245.0) The time when the SCIM credential was created.
+     * (String, Available since v1.245.0) The time when the SCIM credential was created.
      * 
      */
     @Export(name="createTime", refs={String.class}, tree="[0]")
     private Output<String> createTime;
 
     /**
-     * @return (Available since v1.245.0) The time when the SCIM credential was created.
+     * @return (String, Available since v1.245.0) The time when the SCIM credential was created.
      * 
      */
     public Output<String> createTime() {
         return this.createTime;
     }
     /**
-     * The ID of the SCIM credential.
+     * (String) The ID of the SCIM credential.
      * 
      */
     @Export(name="credentialId", refs={String.class}, tree="[0]")
     private Output<String> credentialId;
 
     /**
-     * @return The ID of the SCIM credential.
+     * @return (String) The ID of the SCIM credential.
      * 
      */
     public Output<String> credentialId() {
@@ -122,14 +122,14 @@ public class ScimServerCredential extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.credentialSecretFile);
     }
     /**
-     * (Available since v1.245.0) The type of the SCIM credential.
+     * (String, Available since v1.245.0) The type of the SCIM credential.
      * 
      */
     @Export(name="credentialType", refs={String.class}, tree="[0]")
     private Output<String> credentialType;
 
     /**
-     * @return (Available since v1.245.0) The type of the SCIM credential.
+     * @return (String, Available since v1.245.0) The type of the SCIM credential.
      * 
      */
     public Output<String> credentialType() {
@@ -150,14 +150,14 @@ public class ScimServerCredential extends com.pulumi.resources.CustomResource {
         return this.directoryId;
     }
     /**
-     * (Available since v1.245.0) The time when the SCIM credential expires.
+     * (String, Available since v1.245.0) The time when the SCIM credential expires.
      * 
      */
     @Export(name="expireTime", refs={String.class}, tree="[0]")
     private Output<String> expireTime;
 
     /**
-     * @return (Available since v1.245.0) The time when the SCIM credential expires.
+     * @return (String, Available since v1.245.0) The time when the SCIM credential expires.
      * 
      */
     public Output<String> expireTime() {

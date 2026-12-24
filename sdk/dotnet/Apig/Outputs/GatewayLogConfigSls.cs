@@ -14,14 +14,22 @@ namespace Pulumi.AliCloud.Apig.Outputs
     public sealed class GatewayLogConfigSls
     {
         /// <summary>
-        /// The Simple Log Service configuration for the gateway.
+        /// Whether to enable Simple Log Service for the gateway. If omitted, the current setting on the gateway is preserved instead of being planned back to `False`.
         /// </summary>
         public readonly bool? Enable;
+        /// <summary>
+        /// The name of an existing SLS project. It takes effect together with `Enable`: when `Enable` is `True`, the gateway writes its logs to this project. When `Enable` is `False`, the project name is kept in the gateway configuration but logging stays disabled. If omitted, the SLS project currently configured on the gateway is preserved instead of being planned back to empty. Changing or explicitly removing this value updates the log configuration of the gateway in place.
+        /// </summary>
+        public readonly string? ProjectName;
 
         [OutputConstructor]
-        private GatewayLogConfigSls(bool? enable)
+        private GatewayLogConfigSls(
+            bool? enable,
+
+            string? projectName)
         {
             Enable = enable;
+            ProjectName = projectName;
         }
     }
 }

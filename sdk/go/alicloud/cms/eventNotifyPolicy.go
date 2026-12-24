@@ -28,6 +28,7 @@ import (
 // import (
 //
 //	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cms"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/log"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
 //	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
 //
@@ -36,11 +37,32 @@ import (
 //	func main() {
 //		pulumi.Run(func(ctx *pulumi.Context) error {
 //			cfg := config.New(ctx, "")
-//			name := "terraform-example"
+//			name := "terraform-example-cms-notify-policy"
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_, err := cms.NewEventNotifyPolicy(ctx, "default", &cms.EventNotifyPolicyArgs{
+//			_default, err := log.NewProject(ctx, "default", &log.ProjectArgs{
+//				ProjectName: pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultWorkspace, err := cms.NewWorkspace(ctx, "default", &cms.WorkspaceArgs{
+//				WorkspaceName: pulumi.String(name),
+//				SlsProject:    _default.ProjectName,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultAlertWebhook, err := cms.NewAlertWebhook(ctx, "default", &cms.AlertWebhookArgs{
+//				Name:      pulumi.Sprintf("%v-receiver", name),
+//				Url:       pulumi.String("https://example.invalid/cms-events"),
+//				Workspace: defaultWorkspace.WorkspaceName,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultEventNotifyPolicy, err := cms.NewEventNotifyPolicy(ctx, "default", &cms.EventNotifyPolicyArgs{
 //				Description: pulumi.String("Event notification policy managed by Terraform"),
 //				ResponsePlan: &cms.EventNotifyPolicyResponsePlanArgs{
 //					RepeatNotifySetting: &cms.EventNotifyPolicyResponsePlanRepeatNotifySettingArgs{
@@ -76,11 +98,10 @@ import (
 //							},
 //							Channels: cms.EventNotifyPolicyNotifyStrategyRouteChannelArray{
 //								&cms.EventNotifyPolicyNotifyStrategyRouteChannelArgs{
+//									ChannelType: pulumi.String("WEBHOOK"),
 //									Receivers: pulumi.StringArray{
-//										pulumi.String("tf-example-group"),
+//										defaultAlertWebhook.ID(),
 //									},
-//									ChannelType:        pulumi.String("DING"),
-//									EnabledSubChannels: pulumi.StringArray{},
 //								},
 //							},
 //						},
@@ -99,8 +120,129 @@ import (
 //						},
 //					},
 //				},
-//				Workspace: pulumi.String("default-workspace-cn-hangzhou"),
-//				Name:      pulumi.String("tf-list-enp-0716a"),
+//				Workspace: defaultWorkspace.ID(),
+//				Name:      pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			ctx.Export("responsePlanId", defaultEventNotifyPolicy.ResponsePlanId)
+//			return nil
+//		})
+//	}
+//
+// ```
+//
+// A notification policy needs at least one route channel with a non-empty
+// `receivers` list, so the example creates a Cms 2.0 webhook with
+// `cms.AlertWebhook` and references its ID directly. The CMS 1.0
+// `cms.AlarmContact` and `cms.AlarmContactGroup` resources
+// manage CMS 1.0 contact objects and do not provide the CMS 2.0 receiver IDs used
+// here. See `notify_strategy-routes-channels`
+// for the other receiver types and for optional workspace filtering.
+//
+// ### Subscription Referencing the Response Plan
+//
+// The response plan is a sub-entity of the notification policy. The policy exports the plan id as the computed `responsePlanId` attribute, and the subscription references that attribute directly through `pushing_setting.response_plan_id`, so Terraform creates the policy before the subscription and destroys the subscription before the policy. Both resources must belong to the same workspace; the example creates them from the same `alicloud_cms_workspace.default`.
+//
+// ```go
+// package main
+//
+// import (
+//
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/cms"
+//	"github.com/pulumi/pulumi-alicloud/sdk/v4/go/alicloud/log"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi"
+//	"github.com/pulumi/pulumi/sdk/v3/go/pulumi/config"
+//
+// )
+//
+//	func main() {
+//		pulumi.Run(func(ctx *pulumi.Context) error {
+//			cfg := config.New(ctx, "")
+//			name := "terraform-example-cms-policy-response-plan"
+//			if param := cfg.Get("name"); param != "" {
+//				name = param
+//			}
+//			_default, err := log.NewProject(ctx, "default", &log.ProjectArgs{
+//				ProjectName: pulumi.String(name),
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultWorkspace, err := cms.NewWorkspace(ctx, "default", &cms.WorkspaceArgs{
+//				WorkspaceName: pulumi.String(name),
+//				SlsProject:    _default.ProjectName,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultAlertWebhook, err := cms.NewAlertWebhook(ctx, "default", &cms.AlertWebhookArgs{
+//				Name:      pulumi.Sprintf("%v-receiver", name),
+//				Url:       pulumi.String("https://example.invalid/cms-events"),
+//				Workspace: defaultWorkspace.WorkspaceName,
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			defaultEventNotifyPolicy, err := cms.NewEventNotifyPolicy(ctx, "default", &cms.EventNotifyPolicyArgs{
+//				Workspace:   defaultWorkspace.WorkspaceName,
+//				Name:        pulumi.String(name),
+//				Description: pulumi.String("Response plan managed by Terraform"),
+//				ResponsePlan: &cms.EventNotifyPolicyResponsePlanArgs{
+//					RepeatNotifySetting: &cms.EventNotifyPolicyResponsePlanRepeatNotifySettingArgs{
+//						EndIncidentState: pulumi.String("resolved"),
+//						RepeatInterval:   pulumi.Int(30),
+//					},
+//					AutoRecoverSeconds: pulumi.Int(600),
+//				},
+//				NotifyStrategy: &cms.EventNotifyPolicyNotifyStrategyArgs{
+//					Description:                pulumi.String("Notify strategy for the response plan"),
+//					IgnoreRestoredNotification: pulumi.Bool(false),
+//					GroupingSetting: &cms.EventNotifyPolicyNotifyStrategyGroupingSettingArgs{
+//						GroupingKeys: pulumi.StringArray{
+//							pulumi.String("severity"),
+//						},
+//						PeriodMin:  pulumi.Int(5),
+//						Times:      pulumi.Int(1),
+//						SilenceSec: pulumi.Int(300),
+//					},
+//					Routes: cms.EventNotifyPolicyNotifyStrategyRouteArray{
+//						&cms.EventNotifyPolicyNotifyStrategyRouteArgs{
+//							EffectTimeRange: &cms.EventNotifyPolicyNotifyStrategyRouteEffectTimeRangeArgs{
+//								TimeZone:          pulumi.String("Asia/Shanghai"),
+//								StartTimeInMinute: pulumi.Int(0),
+//								EndTimeInMinute:   pulumi.Int(1439),
+//								DayInWeeks: pulumi.IntArray{
+//									pulumi.Int(1),
+//									pulumi.Int(2),
+//									pulumi.Int(3),
+//									pulumi.Int(4),
+//									pulumi.Int(5),
+//								},
+//							},
+//							Channels: cms.EventNotifyPolicyNotifyStrategyRouteChannelArray{
+//								&cms.EventNotifyPolicyNotifyStrategyRouteChannelArgs{
+//									ChannelType: pulumi.String("WEBHOOK"),
+//									Receivers: pulumi.StringArray{
+//										defaultAlertWebhook.ID(),
+//									},
+//								},
+//							},
+//						},
+//					},
+//				},
+//			})
+//			if err != nil {
+//				return err
+//			}
+//			_, err = cms.NewSubscription(ctx, "default", &cms.SubscriptionArgs{
+//				SubscriptionName: pulumi.String(name),
+//				Workspace:        defaultWorkspace.WorkspaceName,
+//				Description:      pulumi.String("Event subscription that references the response plan"),
+//				PushingSetting: &cms.SubscriptionPushingSettingArgs{
+//					ResponsePlanId: defaultEventNotifyPolicy.ResponsePlanId,
+//				},
 //			})
 //			if err != nil {
 //				return err
@@ -123,7 +265,7 @@ import (
 type EventNotifyPolicy struct {
 	pulumi.CustomResourceState
 
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringOutput `pulumi:"createTime"`
 	// The description of the policy.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
@@ -135,15 +277,17 @@ type EventNotifyPolicy struct {
 	NotifyStrategy EventNotifyPolicyNotifyStrategyPtrOutput `pulumi:"notifyStrategy"`
 	// Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration. See `responsePlan` below.
 	ResponsePlan EventNotifyPolicyResponsePlanPtrOutput `pulumi:"responsePlan"`
+	// (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+	ResponsePlanId pulumi.StringOutput `pulumi:"responsePlanId"`
 	// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `subscription` below.
 	Subscription EventNotifyPolicySubscriptionPtrOutput `pulumi:"subscription"`
-	// The update time.
+	// (String) The update time.
 	UpdateTime pulumi.StringOutput `pulumi:"updateTime"`
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringOutput `pulumi:"userId"`
-	// The unique identifier of the notification policy, which is generated by the server on creation.
+	// (String) The unique identifier of the notification policy, which is generated by the server on creation.
 	Uuid pulumi.StringOutput `pulumi:"uuid"`
-	// The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+	// (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
 	Version pulumi.IntOutput `pulumi:"version"`
 	// The workspace ID, which is used to isolate notification policy resources for different business workspaces. Example: `default-cms-xxxx-cn-hangzhou`.
 	Workspace pulumi.StringOutput `pulumi:"workspace"`
@@ -182,7 +326,7 @@ func GetEventNotifyPolicy(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering EventNotifyPolicy resources.
 type eventNotifyPolicyState struct {
-	// The creation time.
+	// (String) The creation time.
 	CreateTime *string `pulumi:"createTime"`
 	// The description of the policy.
 	Description *string `pulumi:"description"`
@@ -194,22 +338,24 @@ type eventNotifyPolicyState struct {
 	NotifyStrategy *EventNotifyPolicyNotifyStrategy `pulumi:"notifyStrategy"`
 	// Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration. See `responsePlan` below.
 	ResponsePlan *EventNotifyPolicyResponsePlan `pulumi:"responsePlan"`
+	// (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+	ResponsePlanId *string `pulumi:"responsePlanId"`
 	// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `subscription` below.
 	Subscription *EventNotifyPolicySubscription `pulumi:"subscription"`
-	// The update time.
+	// (String) The update time.
 	UpdateTime *string `pulumi:"updateTime"`
-	// The user ID.
+	// (String) The user ID.
 	UserId *string `pulumi:"userId"`
-	// The unique identifier of the notification policy, which is generated by the server on creation.
+	// (String) The unique identifier of the notification policy, which is generated by the server on creation.
 	Uuid *string `pulumi:"uuid"`
-	// The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+	// (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
 	Version *int `pulumi:"version"`
 	// The workspace ID, which is used to isolate notification policy resources for different business workspaces. Example: `default-cms-xxxx-cn-hangzhou`.
 	Workspace *string `pulumi:"workspace"`
 }
 
 type EventNotifyPolicyState struct {
-	// The creation time.
+	// (String) The creation time.
 	CreateTime pulumi.StringPtrInput
 	// The description of the policy.
 	Description pulumi.StringPtrInput
@@ -221,15 +367,17 @@ type EventNotifyPolicyState struct {
 	NotifyStrategy EventNotifyPolicyNotifyStrategyPtrInput
 	// Response plan sub-entities: escalation, repeated notification, automatic recovery, and action integration. See `responsePlan` below.
 	ResponsePlan EventNotifyPolicyResponsePlanPtrInput
+	// (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+	ResponsePlanId pulumi.StringPtrInput
 	// Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `subscription` below.
 	Subscription EventNotifyPolicySubscriptionPtrInput
-	// The update time.
+	// (String) The update time.
 	UpdateTime pulumi.StringPtrInput
-	// The user ID.
+	// (String) The user ID.
 	UserId pulumi.StringPtrInput
-	// The unique identifier of the notification policy, which is generated by the server on creation.
+	// (String) The unique identifier of the notification policy, which is generated by the server on creation.
 	Uuid pulumi.StringPtrInput
-	// The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+	// (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
 	Version pulumi.IntPtrInput
 	// The workspace ID, which is used to isolate notification policy resources for different business workspaces. Example: `default-cms-xxxx-cn-hangzhou`.
 	Workspace pulumi.StringPtrInput
@@ -367,7 +515,7 @@ func (o EventNotifyPolicyOutput) ToEventNotifyPolicyOutputWithContext(ctx contex
 	return o
 }
 
-// The creation time.
+// (String) The creation time.
 func (o EventNotifyPolicyOutput) CreateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EventNotifyPolicy) pulumi.StringOutput { return v.CreateTime }).(pulumi.StringOutput)
 }
@@ -397,27 +545,32 @@ func (o EventNotifyPolicyOutput) ResponsePlan() EventNotifyPolicyResponsePlanPtr
 	return o.ApplyT(func(v *EventNotifyPolicy) EventNotifyPolicyResponsePlanPtrOutput { return v.ResponsePlan }).(EventNotifyPolicyResponsePlanPtrOutput)
 }
 
+// (Computed, String, Available since v2.7.0) The ID of the response plan defined by the notification policy. The response plan is created and deleted together with the notification policy and shares the notification policy UUID, so the value equals `uuid` when `responsePlan` is present. The value is empty when the policy has no response plan. Use a non-empty value wherever a Cms 2.0 API requires the response plan ID, for example the `pushingSetting.responsePlanId` field of an event subscription.
+func (o EventNotifyPolicyOutput) ResponsePlanId() pulumi.StringOutput {
+	return o.ApplyT(func(v *EventNotifyPolicy) pulumi.StringOutput { return v.ResponsePlanId }).(pulumi.StringOutput)
+}
+
 // Subscription sub-entities: event filtering, cross-workspace routing, and the switch for legacy product event subscription. See `subscription` below.
 func (o EventNotifyPolicyOutput) Subscription() EventNotifyPolicySubscriptionPtrOutput {
 	return o.ApplyT(func(v *EventNotifyPolicy) EventNotifyPolicySubscriptionPtrOutput { return v.Subscription }).(EventNotifyPolicySubscriptionPtrOutput)
 }
 
-// The update time.
+// (String) The update time.
 func (o EventNotifyPolicyOutput) UpdateTime() pulumi.StringOutput {
 	return o.ApplyT(func(v *EventNotifyPolicy) pulumi.StringOutput { return v.UpdateTime }).(pulumi.StringOutput)
 }
 
-// The user ID.
+// (String) The user ID.
 func (o EventNotifyPolicyOutput) UserId() pulumi.StringOutput {
 	return o.ApplyT(func(v *EventNotifyPolicy) pulumi.StringOutput { return v.UserId }).(pulumi.StringOutput)
 }
 
-// The unique identifier of the notification policy, which is generated by the server on creation.
+// (String) The unique identifier of the notification policy, which is generated by the server on creation.
 func (o EventNotifyPolicyOutput) Uuid() pulumi.StringOutput {
 	return o.ApplyT(func(v *EventNotifyPolicy) pulumi.StringOutput { return v.Uuid }).(pulumi.StringOutput)
 }
 
-// The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
+// (Int) The optimistic lock version of the policy. It is maintained by the server and increases on every successful update.
 func (o EventNotifyPolicyOutput) Version() pulumi.IntOutput {
 	return o.ApplyT(func(v *EventNotifyPolicy) pulumi.IntOutput { return v.Version }).(pulumi.IntOutput)
 }

@@ -204,24 +204,24 @@ namespace Pulumi.AliCloud.CR
         /// </summary>
         public readonly string Id;
         /// <summary>
-        /// A list of Artifact Subscription Rule IDs.
+        /// (List) A list of Artifact Subscription Rule IDs.
         /// </summary>
         public readonly ImmutableArray<string> Ids;
         /// <summary>
-        /// Instance ID.
+        /// (String) Instance ID.
         /// </summary>
         public readonly string InstanceId;
         /// <summary>
-        /// Namespace name.
+        /// (String) Namespace name.
         /// </summary>
         public readonly string? NamespaceName;
         public readonly string? OutputFile;
         /// <summary>
-        /// Repository name.
+        /// (String) Repository name.
         /// </summary>
         public readonly string? RepoName;
         /// <summary>
-        /// A list of Artifact Subscription Rule Entries. Each element contains the following attributes:
+        /// A list of Artifact Subscription Rule Entries.
         /// </summary>
         public readonly ImmutableArray<Outputs.GetArtifactSubscriptionRulesRuleResult> Rules;
 

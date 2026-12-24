@@ -26,6 +26,7 @@ __all__ = [
     'NetworkAclResource',
     'NetworkIpv6CidrBlock',
     'PrefixListEntry',
+    'PrefixListEntryTimeouts',
     'PrefixListPrefixListAssociation',
     'RouteTargetGroupRouteTargetMemberList',
     'TrafficMirrorFilterEgressRule',
@@ -113,7 +114,7 @@ class DhcpOptionsSetAssociateVpc(dict):
                  associate_status: Optional[_builtins.str] = None):
         """
         :param _builtins.str vpc_id: The ID of the VPC network that is associated with the DHCP options set.
-        :param _builtins.str associate_status: The status of the VPC associated with the DHCP option set.
+        :param _builtins.str associate_status: (String) The status of the VPC associated with the DHCP option set.
         """
         pulumi.set(__self__, "vpc_id", vpc_id)
         if associate_status is not None:
@@ -131,7 +132,7 @@ class DhcpOptionsSetAssociateVpc(dict):
     @pulumi.getter(name="associateStatus")
     def associate_status(self) -> Optional[_builtins.str]:
         """
-        The status of the VPC associated with the DHCP option set.
+        (String) The status of the VPC associated with the DHCP option set.
         """
         return pulumi.get(self, "associate_status")
 
@@ -162,7 +163,9 @@ class NatGatewayAccessMode(dict):
                  tunnel_type: Optional[_builtins.str] = None):
         """
         :param _builtins.str mode_value: The mode of Access. Valid values:
-        :param _builtins.str tunnel_type: The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
+        :param _builtins.str tunnel_type: The type of Tunnel. Valid values: `geneve`.
+               
+               > **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
         """
         if mode_value is not None:
             pulumi.set(__self__, "mode_value", mode_value)
@@ -181,7 +184,9 @@ class NatGatewayAccessMode(dict):
     @pulumi.getter(name="tunnelType")
     def tunnel_type(self) -> Optional[_builtins.str]:
         """
-        The type of Tunnel. Valid values: `geneve`. **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
+        The type of Tunnel. Valid values: `geneve`.
+
+        > **NOTE:** `tunnel_type` takes effect only if `mode_value` is set to `tunnel`.
         """
         return pulumi.get(self, "tunnel_type")
 
@@ -276,7 +281,7 @@ class NetworkAclEgressAclEntry(dict):
                custom custom rule
                system system rules
                service Cloud service rules
-        :param _builtins.str ip_version: The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        :param _builtins.str ip_version: The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         :param _builtins.str network_acl_entry_name: Name of the outbound rule entry. Currently, this name is displayed in the console.
                The name must be 1 to 128 characters in length and cannot start with http:// or https.
         :param _builtins.str policy: The action to be performed on network traffic that matches the rule. Valid values:
@@ -341,7 +346,7 @@ class NetworkAclEgressAclEntry(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> Optional[_builtins.str]:
         """
-        The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         """
         return pulumi.get(self, "ip_version")
 
@@ -646,7 +651,7 @@ class NetworkAclIngressAclEntry(dict):
         :param _builtins.str description: Description of the inbound rule. Currently, the description is only returned by the API and is not displayed in the console. To configure the name displayed in the console, use `network_acl_entry_name`.
                The description must be 1 to 256 characters in length and cannot start with http:// or https.
         :param _builtins.str entry_type: The route entry type. Value
-        :param _builtins.str ip_version: The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        :param _builtins.str ip_version: The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         :param _builtins.str network_acl_entry_name: The name of the inbound rule entry. Currently, this name is displayed in the console.
                The name must be 1 to 128 characters in length and cannot start with http:// or https.
         :param _builtins.str policy: The action to be performed on network traffic that matches the rule. Valid values:
@@ -701,7 +706,7 @@ class NetworkAclIngressAclEntry(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> Optional[_builtins.str]:
         """
-        The IP protocol version of the route entry. Valid values: "Ipv4" and "ipv6'
+        The IP protocol version of the route entry. Valid values: `Ipv4` and "ipv6'
         """
         return pulumi.get(self, "ip_version")
 
@@ -784,7 +789,7 @@ class NetworkAclResource(dict):
         """
         :param _builtins.str resource_id: The ID of the associated resource.
         :param _builtins.str resource_type: The type of the associated resource.
-        :param _builtins.str status: The state of the network ACL.
+        :param _builtins.str status: (String) The state of the associated resource
         """
         pulumi.set(__self__, "resource_id", resource_id)
         pulumi.set(__self__, "resource_type", resource_type)
@@ -811,7 +816,7 @@ class NetworkAclResource(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The state of the network ACL.
+        (String) The state of the associated resource
         """
         return pulumi.get(self, "status")
 
@@ -914,6 +919,49 @@ class PrefixListEntry(dict):
 
 
 @pulumi.output_type
+class PrefixListEntryTimeouts(dict):
+    def __init__(__self__, *,
+                 create: Optional[_builtins.str] = None,
+                 delete: Optional[_builtins.str] = None,
+                 update: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str create: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        :param _builtins.str delete: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        :param _builtins.str update: A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        if create is not None:
+            pulumi.set(__self__, "create", create)
+        if delete is not None:
+            pulumi.set(__self__, "delete", delete)
+        if update is not None:
+            pulumi.set(__self__, "update", update)
+
+    @_builtins.property
+    @pulumi.getter
+    def create(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "create")
+
+    @_builtins.property
+    @pulumi.getter
+    def delete(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours). Setting a timeout for a Delete operation is only applicable if changes are saved into state before the destroy operation occurs.
+        """
+        return pulumi.get(self, "delete")
+
+    @_builtins.property
+    @pulumi.getter
+    def update(self) -> Optional[_builtins.str]:
+        """
+        A string that can be [parsed as a duration](https://pkg.go.dev/time#ParseDuration) consisting of numbers and unit suffixes, such as "30s" or "2h45m". Valid time units are "s" (seconds), "m" (minutes), "h" (hours).
+        """
+        return pulumi.get(self, "update")
+
+
+@pulumi.output_type
 class PrefixListPrefixListAssociation(dict):
     @staticmethod
     def __key_warning(key: str):
@@ -952,14 +1000,14 @@ class PrefixListPrefixListAssociation(dict):
                  resource_uid: Optional[_builtins.str] = None,
                  status: Optional[_builtins.str] = None):
         """
-        :param _builtins.str owner_id: The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
-        :param _builtins.str prefix_list_id: The ID of the query Prefix List.
-        :param _builtins.str reason: Reason when the association fails.
-        :param _builtins.str region_id: The region ID of the prefix list to be queried.
-        :param _builtins.str resource_id: The ID of the associated resource.
-        :param _builtins.str resource_type: The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
-        :param _builtins.str resource_uid: The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
-        :param _builtins.str status: Resource attribute fields that represent the status of the resource.
+        :param _builtins.str owner_id: (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+        :param _builtins.str prefix_list_id: (String) The instance ID of the prefix list.
+        :param _builtins.str reason: (String) Reason when the association fails.
+        :param _builtins.str region_id: (String) The region ID of the prefix list to be queried.
+        :param _builtins.str resource_id: (String) The ID of the associated resource.
+        :param _builtins.str resource_type: (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+        :param _builtins.str resource_uid: (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+        :param _builtins.str status: (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         """
         if owner_id is not None:
             pulumi.set(__self__, "owner_id", owner_id)
@@ -982,7 +1030,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
+        (String) The ID of the Alibaba Cloud account (primary account) to which the prefix list belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -990,7 +1038,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the query Prefix List.
+        (String) The instance ID of the prefix list.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -998,7 +1046,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter
     def reason(self) -> Optional[_builtins.str]:
         """
-        Reason when the association fails.
+        (String) Reason when the association fails.
         """
         return pulumi.get(self, "reason")
 
@@ -1006,7 +1054,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
         """
-        The region ID of the prefix list to be queried.
+        (String) The region ID of the prefix list to be queried.
         """
         return pulumi.get(self, "region_id")
 
@@ -1014,7 +1062,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the associated resource.
+        (String) The ID of the associated resource.
         """
         return pulumi.get(self, "resource_id")
 
@@ -1022,7 +1070,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> Optional[_builtins.str]:
         """
-        The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
+        (String) The associated resource type. Value:-**vpcRouteTable**: The VPC route table.-**trRouteTable**: the routing table of the forwarding router.
         """
         return pulumi.get(self, "resource_type")
 
@@ -1030,7 +1078,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter(name="resourceUid")
     def resource_uid(self) -> Optional[_builtins.str]:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
+        (String) The ID of the Alibaba Cloud account (primary account) to which the resource bound to the prefix list belongs.
         """
         return pulumi.get(self, "resource_uid")
 
@@ -1038,7 +1086,7 @@ class PrefixListPrefixListAssociation(dict):
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        Resource attribute fields that represent the status of the resource.
+        (String) The association status of the prefix list. Value:-**Created**: Success.-**ModifyFailed**: is not associated with the latest version.-**Creating**: Creating.-**Modifying**: Modifying.-**Deleting**: Deleting.-**Deleted**: Deleted.
         """
         return pulumi.get(self, "status")
 
@@ -1081,10 +1129,11 @@ class RouteTargetGroupRouteTargetMemberList(dict):
         :param _builtins.int weight: Sets the weight attribute for the current route target configuration.
                
                In active-standby mode, the weight can only be set to 0 or 100:
-               - Only one route target configuration can be set to 100, serving as the active instance.
-               - Only one route target configuration can be set to 0, serving as the standby instance.
-        :param _builtins.str enable_status: Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
-        :param _builtins.str health_check_status: The health check status of the current route target configuration.
+               
+               * Only one route target configuration can be set to 100, serving as the active instance.
+               * Only one route target configuration can be set to 0, serving as the standby instance.
+        :param _builtins.str enable_status: (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+        :param _builtins.str health_check_status: (String) The health check status of the current route target configuration.
         """
         pulumi.set(__self__, "member_id", member_id)
         pulumi.set(__self__, "member_type", member_type)
@@ -1118,8 +1167,9 @@ class RouteTargetGroupRouteTargetMemberList(dict):
         Sets the weight attribute for the current route target configuration.
 
         In active-standby mode, the weight can only be set to 0 or 100:
-        - Only one route target configuration can be set to 100, serving as the active instance.
-        - Only one route target configuration can be set to 0, serving as the standby instance.
+
+        * Only one route target configuration can be set to 100, serving as the active instance.
+        * Only one route target configuration can be set to 0, serving as the standby instance.
         """
         return pulumi.get(self, "weight")
 
@@ -1127,7 +1177,7 @@ class RouteTargetGroupRouteTargetMemberList(dict):
     @pulumi.getter(name="enableStatus")
     def enable_status(self) -> Optional[_builtins.str]:
         """
-        Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
+        (String) Indicates the enable status of the current route target configuration. Valid values: `Enable`, `Disable`.
         """
         return pulumi.get(self, "enable_status")
 
@@ -1135,7 +1185,7 @@ class RouteTargetGroupRouteTargetMemberList(dict):
     @pulumi.getter(name="healthCheckStatus")
     def health_check_status(self) -> Optional[_builtins.str]:
         """
-        The health check status of the current route target configuration.
+        (String) The health check status of the current route target configuration.
         """
         return pulumi.get(self, "health_check_status")
 
@@ -1149,6 +1199,8 @@ class TrafficMirrorFilterEgressRule(dict):
             suggest = "destination_cidr_block"
         elif key == "destinationPortRange":
             suggest = "destination_port_range"
+        elif key == "ipVersion":
+            suggest = "ip_version"
         elif key == "sourceCidrBlock":
             suggest = "source_cidr_block"
         elif key == "sourcePortRange":
@@ -1172,16 +1224,40 @@ class TrafficMirrorFilterEgressRule(dict):
                  protocol: _builtins.str,
                  destination_cidr_block: Optional[_builtins.str] = None,
                  destination_port_range: Optional[_builtins.str] = None,
+                 ip_version: Optional[_builtins.str] = None,
                  priority: Optional[_builtins.int] = None,
                  source_cidr_block: Optional[_builtins.str] = None,
                  source_port_range: Optional[_builtins.str] = None,
                  traffic_mirror_filter_rule_status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: The collection policy of the outbound rule. Valid values:
+        :param _builtins.str protocol: The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+               - `ALL`: All protocols.
+               - `ICMP`: Internet Control Message Protocol.
+               - `TCP`: Transmission Control Protocol.
+               - `UDP`: User Datagram Protocol.
+               
+               > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        :param _builtins.str destination_cidr_block: The destination CIDR block of the network traffic for the outbound rule.
+        :param _builtins.str destination_port_range: The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+               
+               > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        :param _builtins.str ip_version: The IP version of the instance. Valid values:
+               - `IPv4`: IPv4 version.
+               - `IPv6`: IPv6 version.
+        :param _builtins.int priority: The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+        :param _builtins.str source_cidr_block: The source CIDR block of the network traffic for the outbound rule.
+        :param _builtins.str source_port_range: The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        :param _builtins.str traffic_mirror_filter_rule_status: The status of the outbound rule.
+        """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "protocol", protocol)
         if destination_cidr_block is not None:
             pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
         if destination_port_range is not None:
             pulumi.set(__self__, "destination_port_range", destination_port_range)
+        if ip_version is not None:
+            pulumi.set(__self__, "ip_version", ip_version)
         if priority is not None:
             pulumi.set(__self__, "priority", priority)
         if source_cidr_block is not None:
@@ -1194,41 +1270,83 @@ class TrafficMirrorFilterEgressRule(dict):
     @_builtins.property
     @pulumi.getter
     def action(self) -> _builtins.str:
+        """
+        The collection policy of the outbound rule. Valid values:
+        """
         return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> _builtins.str:
+        """
+        The protocol type of the network traffic to be mirrored for the outbound rule. Valid values:
+        - `ALL`: All protocols.
+        - `ICMP`: Internet Control Message Protocol.
+        - `TCP`: Transmission Control Protocol.
+        - `UDP`: User Datagram Protocol.
+
+        > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        """
         return pulumi.get(self, "protocol")
 
     @_builtins.property
     @pulumi.getter(name="destinationCidrBlock")
     def destination_cidr_block(self) -> Optional[_builtins.str]:
+        """
+        The destination CIDR block of the network traffic for the outbound rule.
+        """
         return pulumi.get(self, "destination_cidr_block")
 
     @_builtins.property
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> Optional[_builtins.str]:
+        """
+        The destination port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+
+        > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        """
         return pulumi.get(self, "destination_port_range")
+
+    @_builtins.property
+    @pulumi.getter(name="ipVersion")
+    def ip_version(self) -> Optional[_builtins.str]:
+        """
+        The IP version of the instance. Valid values:
+        - `IPv4`: IPv4 version.
+        - `IPv6`: IPv6 version.
+        """
+        return pulumi.get(self, "ip_version")
 
     @_builtins.property
     @pulumi.getter
     def priority(self) -> Optional[_builtins.int]:
+        """
+        The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 outbound rules for a filter.
+        """
         return pulumi.get(self, "priority")
 
     @_builtins.property
     @pulumi.getter(name="sourceCidrBlock")
     def source_cidr_block(self) -> Optional[_builtins.str]:
+        """
+        The source CIDR block of the network traffic for the outbound rule.
+        """
         return pulumi.get(self, "source_cidr_block")
 
     @_builtins.property
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> Optional[_builtins.str]:
+        """
+        The source port range of the network traffic for the outbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        """
         return pulumi.get(self, "source_port_range")
 
     @_builtins.property
     @pulumi.getter(name="trafficMirrorFilterRuleStatus")
     def traffic_mirror_filter_rule_status(self) -> Optional[_builtins.str]:
+        """
+        The status of the outbound rule.
+        """
         return pulumi.get(self, "traffic_mirror_filter_rule_status")
 
 
@@ -1241,6 +1359,8 @@ class TrafficMirrorFilterIngressRule(dict):
             suggest = "destination_cidr_block"
         elif key == "destinationPortRange":
             suggest = "destination_port_range"
+        elif key == "ipVersion":
+            suggest = "ip_version"
         elif key == "sourceCidrBlock":
             suggest = "source_cidr_block"
         elif key == "sourcePortRange":
@@ -1264,16 +1384,40 @@ class TrafficMirrorFilterIngressRule(dict):
                  protocol: _builtins.str,
                  destination_cidr_block: Optional[_builtins.str] = None,
                  destination_port_range: Optional[_builtins.str] = None,
+                 ip_version: Optional[_builtins.str] = None,
                  priority: Optional[_builtins.int] = None,
                  source_cidr_block: Optional[_builtins.str] = None,
                  source_port_range: Optional[_builtins.str] = None,
                  traffic_mirror_filter_rule_status: Optional[_builtins.str] = None):
+        """
+        :param _builtins.str action: The collection policy of the inbound rule. Valid values:
+        :param _builtins.str protocol: The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+               - `ALL`: All protocols.
+               - `ICMP`: Internet Control Message Protocol.
+               - `TCP`: Transmission Control Protocol.
+               - `UDP`: User Datagram Protocol.
+               
+               > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        :param _builtins.str destination_cidr_block: The destination CIDR block of the network traffic for the inbound rule.
+        :param _builtins.str destination_port_range: The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+               
+               > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        :param _builtins.str ip_version: The IP version of the instance. Valid values:
+               - `IPv4`: IPv4 version.
+               - `IPv6`: IPv6 version.
+        :param _builtins.int priority: The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+        :param _builtins.str source_cidr_block: The source CIDR block of the network traffic for the inbound rule.
+        :param _builtins.str source_port_range: The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        :param _builtins.str traffic_mirror_filter_rule_status: The status of the inbound rule.
+        """
         pulumi.set(__self__, "action", action)
         pulumi.set(__self__, "protocol", protocol)
         if destination_cidr_block is not None:
             pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
         if destination_port_range is not None:
             pulumi.set(__self__, "destination_port_range", destination_port_range)
+        if ip_version is not None:
+            pulumi.set(__self__, "ip_version", ip_version)
         if priority is not None:
             pulumi.set(__self__, "priority", priority)
         if source_cidr_block is not None:
@@ -1286,41 +1430,83 @@ class TrafficMirrorFilterIngressRule(dict):
     @_builtins.property
     @pulumi.getter
     def action(self) -> _builtins.str:
+        """
+        The collection policy of the inbound rule. Valid values:
+        """
         return pulumi.get(self, "action")
 
     @_builtins.property
     @pulumi.getter
     def protocol(self) -> _builtins.str:
+        """
+        The protocol type of the network traffic to be mirrored for the inbound rule. Valid values:
+        - `ALL`: All protocols.
+        - `ICMP`: Internet Control Message Protocol.
+        - `TCP`: Transmission Control Protocol.
+        - `UDP`: User Datagram Protocol.
+
+        > **NOTE:**  You can also use [IANA protocol numbers](https://www.iana.org/assignments/protocol-numbers).
+        """
         return pulumi.get(self, "protocol")
 
     @_builtins.property
     @pulumi.getter(name="destinationCidrBlock")
     def destination_cidr_block(self) -> Optional[_builtins.str]:
+        """
+        The destination CIDR block of the network traffic for the inbound rule.
+        """
         return pulumi.get(self, "destination_cidr_block")
 
     @_builtins.property
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> Optional[_builtins.str]:
+        """
+        The destination port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+
+        > **NOTE:**  If `protocol` is set to `ALL` or `ICMP`, you do not need to specify `source_port_range`, `destination_port_range`, which indicates that all ports are allowed.
+        """
         return pulumi.get(self, "destination_port_range")
+
+    @_builtins.property
+    @pulumi.getter(name="ipVersion")
+    def ip_version(self) -> Optional[_builtins.str]:
+        """
+        The IP version of the instance. Valid values:
+        - `IPv4`: IPv4 version.
+        - `IPv6`: IPv6 version.
+        """
+        return pulumi.get(self, "ip_version")
 
     @_builtins.property
     @pulumi.getter
     def priority(self) -> Optional[_builtins.int]:
+        """
+        The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value of N is 10, which means that you can configure up to 10 inbound rules for a filter.
+        """
         return pulumi.get(self, "priority")
 
     @_builtins.property
     @pulumi.getter(name="sourceCidrBlock")
     def source_cidr_block(self) -> Optional[_builtins.str]:
+        """
+        The source CIDR block of the network traffic for the inbound rule.
+        """
         return pulumi.get(self, "source_cidr_block")
 
     @_builtins.property
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> Optional[_builtins.str]:
+        """
+        The source port range of the network traffic for the inbound rule. Valid values: `1` to `65535`. Separate the start port and the end port with a forward slash (/). Examples: `1/200` and `80/80`.
+        """
         return pulumi.get(self, "source_port_range")
 
     @_builtins.property
     @pulumi.getter(name="trafficMirrorFilterRuleStatus")
     def traffic_mirror_filter_rule_status(self) -> Optional[_builtins.str]:
+        """
+        The status of the inbound rule.
+        """
         return pulumi.get(self, "traffic_mirror_filter_rule_status")
 
 
@@ -1331,8 +1517,8 @@ class VPCRouteEntryNextHop(dict):
         suggest = None
         if key == "nextHopRegionId":
             suggest = "next_hop_region_id"
-        elif key == "nextHopRelatedInfo":
-            suggest = "next_hop_related_info"
+        elif key == "nextHopRelatedInfos":
+            suggest = "next_hop_related_infos"
         elif key == "nexthopId":
             suggest = "nexthop_id"
         elif key == "nexthopType":
@@ -1352,14 +1538,14 @@ class VPCRouteEntryNextHop(dict):
     def __init__(__self__, *,
                  enabled: Optional[_builtins.int] = None,
                  next_hop_region_id: Optional[_builtins.str] = None,
-                 next_hop_related_info: Optional['outputs.VPCRouteEntryNextHopNextHopRelatedInfo'] = None,
+                 next_hop_related_infos: Optional[Sequence['outputs.VPCRouteEntryNextHopNextHopRelatedInfo']] = None,
                  nexthop_id: Optional[_builtins.str] = None,
                  nexthop_type: Optional[_builtins.str] = None,
                  weight: Optional[_builtins.int] = None):
         """
-        :param _builtins.int enabled: Whether the route is available.
-        :param _builtins.str next_hop_region_id: The region of the next instance.
-        :param 'VPCRouteEntryNextHopNextHopRelatedInfoArgs' next_hop_related_info: Next hop information.
+        :param _builtins.int enabled: (Int) Whether the route is available.
+        :param _builtins.str next_hop_region_id: (String) The region of the next instance.
+        :param Sequence['VPCRouteEntryNextHopNextHopRelatedInfoArgs'] next_hop_related_infos: Next hop information.
         :param _builtins.str nexthop_id: ID of next hop
         :param _builtins.str nexthop_type: type of next hop
         :param _builtins.int weight: The weight of the route entry.
@@ -1368,8 +1554,8 @@ class VPCRouteEntryNextHop(dict):
             pulumi.set(__self__, "enabled", enabled)
         if next_hop_region_id is not None:
             pulumi.set(__self__, "next_hop_region_id", next_hop_region_id)
-        if next_hop_related_info is not None:
-            pulumi.set(__self__, "next_hop_related_info", next_hop_related_info)
+        if next_hop_related_infos is not None:
+            pulumi.set(__self__, "next_hop_related_infos", next_hop_related_infos)
         if nexthop_id is not None:
             pulumi.set(__self__, "nexthop_id", nexthop_id)
         if nexthop_type is not None:
@@ -1381,7 +1567,7 @@ class VPCRouteEntryNextHop(dict):
     @pulumi.getter
     def enabled(self) -> Optional[_builtins.int]:
         """
-        Whether the route is available.
+        (Int) Whether the route is available.
         """
         return pulumi.get(self, "enabled")
 
@@ -1389,17 +1575,17 @@ class VPCRouteEntryNextHop(dict):
     @pulumi.getter(name="nextHopRegionId")
     def next_hop_region_id(self) -> Optional[_builtins.str]:
         """
-        The region of the next instance.
+        (String) The region of the next instance.
         """
         return pulumi.get(self, "next_hop_region_id")
 
     @_builtins.property
-    @pulumi.getter(name="nextHopRelatedInfo")
-    def next_hop_related_info(self) -> Optional['outputs.VPCRouteEntryNextHopNextHopRelatedInfo']:
+    @pulumi.getter(name="nextHopRelatedInfos")
+    def next_hop_related_infos(self) -> Optional[Sequence['outputs.VPCRouteEntryNextHopNextHopRelatedInfo']]:
         """
         Next hop information.
         """
-        return pulumi.get(self, "next_hop_related_info")
+        return pulumi.get(self, "next_hop_related_infos")
 
     @_builtins.property
     @pulumi.getter(name="nexthopId")
@@ -1454,9 +1640,9 @@ class VPCRouteEntryNextHopNextHopRelatedInfo(dict):
                  instance_type: Optional[_builtins.str] = None,
                  region_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str instance_id: InstanceId
-        :param _builtins.str instance_type: InstanceType
-        :param _builtins.str region_id: The region of the instance associated with the next hop.
+        :param _builtins.str instance_id: (String) InstanceId
+        :param _builtins.str instance_type: (String) InstanceType
+        :param _builtins.str region_id: (String) The region of the instance associated with the next hop.
         """
         if instance_id is not None:
             pulumi.set(__self__, "instance_id", instance_id)
@@ -1469,7 +1655,7 @@ class VPCRouteEntryNextHopNextHopRelatedInfo(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> Optional[_builtins.str]:
         """
-        InstanceId
+        (String) InstanceId
         """
         return pulumi.get(self, "instance_id")
 
@@ -1477,7 +1663,7 @@ class VPCRouteEntryNextHopNextHopRelatedInfo(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> Optional[_builtins.str]:
         """
-        InstanceType
+        (String) InstanceType
         """
         return pulumi.get(self, "instance_type")
 
@@ -1485,7 +1671,7 @@ class VPCRouteEntryNextHopNextHopRelatedInfo(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> Optional[_builtins.str]:
         """
-        The region of the instance associated with the next hop.
+        (String) The region of the instance associated with the next hop.
         """
         return pulumi.get(self, "region_id")
 
@@ -1518,8 +1704,8 @@ class VPCRouteEntryRoutePublishTarget(dict):
                  publish_status: Optional[_builtins.str] = None,
                  target_instance_id: Optional[_builtins.str] = None):
         """
-        :param _builtins.str target_type: Route publish target type
-        :param _builtins.str publish_status: Route Publish Status
+        :param _builtins.str target_type: Route publish target type. Valid values: `ECR`.
+        :param _builtins.str publish_status: (String) Route Publish Status
         :param _builtins.str target_instance_id: Route publish target instance id.
         """
         pulumi.set(__self__, "target_type", target_type)
@@ -1532,7 +1718,7 @@ class VPCRouteEntryRoutePublishTarget(dict):
     @pulumi.getter(name="targetType")
     def target_type(self) -> _builtins.str:
         """
-        Route publish target type
+        Route publish target type. Valid values: `ECR`.
         """
         return pulumi.get(self, "target_type")
 
@@ -1540,7 +1726,7 @@ class VPCRouteEntryRoutePublishTarget(dict):
     @pulumi.getter(name="publishStatus")
     def publish_status(self) -> Optional[_builtins.str]:
         """
-        Route Publish Status
+        (String) Route Publish Status
         """
         return pulumi.get(self, "publish_status")
 
@@ -1570,19 +1756,19 @@ class GetBgpGroupsGroupResult(dict):
                  router_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str auth_key: The key used by the BGP group.
-        :param _builtins.str bgp_group_name: The name of the BGP group.
-        :param _builtins.str description: Description of the BGP group.
-        :param _builtins.str hold: The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
-        :param _builtins.str id: The ID of the Bgp Group.
-        :param _builtins.str ip_version: IP version.
-        :param _builtins.bool is_fake_asn: Whether the AS number is false.
-        :param _builtins.str keepalive: The keepalive time.
-        :param _builtins.int local_asn: The local AS number.
-        :param _builtins.int peer_asn: The autonomous system (AS) number of the BGP peer.
-        :param _builtins.str route_limit: Routing limits.
-        :param _builtins.str router_id: The ID of the VBR.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str auth_key: (String) The key used by the BGP group.
+        :param _builtins.str bgp_group_name: (String) The name of the BGP group.
+        :param _builtins.str description: (String) Description of the BGP group.
+        :param _builtins.str hold: (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+        :param _builtins.str id: (String) The ID of the Bgp Group.
+        :param _builtins.str ip_version: (String) IP version.
+        :param _builtins.bool is_fake_asn: (Bool) Whether the AS number is false.
+        :param _builtins.str keepalive: (String) The keepalive time.
+        :param _builtins.int local_asn: (Int) The local AS number.
+        :param _builtins.int peer_asn: (Int) The autonomous system (AS) number of the BGP peer.
+        :param _builtins.str route_limit: (String) Routing limits.
+        :param _builtins.str router_id: The ID of the virtual border router (VBR) that is associated with the BGP group.
+        :param _builtins.str status: The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
         """
         pulumi.set(__self__, "auth_key", auth_key)
         pulumi.set(__self__, "bgp_group_name", bgp_group_name)
@@ -1602,7 +1788,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="authKey")
     def auth_key(self) -> _builtins.str:
         """
-        The key used by the BGP group.
+        (String) The key used by the BGP group.
         """
         return pulumi.get(self, "auth_key")
 
@@ -1610,7 +1796,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="bgpGroupName")
     def bgp_group_name(self) -> _builtins.str:
         """
-        The name of the BGP group.
+        (String) The name of the BGP group.
         """
         return pulumi.get(self, "bgp_group_name")
 
@@ -1618,7 +1804,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the BGP group.
+        (String) Description of the BGP group.
         """
         return pulumi.get(self, "description")
 
@@ -1626,7 +1812,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter
     def hold(self) -> _builtins.str:
         """
-        The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
+        (String) The hold time to wait for the incoming BGP message. If no message has been passed in after the hold time, the BGP neighbor is considered disconnected.
         """
         return pulumi.get(self, "hold")
 
@@ -1634,7 +1820,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Bgp Group.
+        (String) The ID of the Bgp Group.
         """
         return pulumi.get(self, "id")
 
@@ -1642,7 +1828,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> _builtins.str:
         """
-        IP version.
+        (String) IP version.
         """
         return pulumi.get(self, "ip_version")
 
@@ -1650,7 +1836,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="isFakeAsn")
     def is_fake_asn(self) -> _builtins.bool:
         """
-        Whether the AS number is false.
+        (Bool) Whether the AS number is false.
         """
         return pulumi.get(self, "is_fake_asn")
 
@@ -1658,7 +1844,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter
     def keepalive(self) -> _builtins.str:
         """
-        The keepalive time.
+        (String) The keepalive time.
         """
         return pulumi.get(self, "keepalive")
 
@@ -1666,7 +1852,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> _builtins.int:
         """
-        The local AS number.
+        (Int) The local AS number.
         """
         return pulumi.get(self, "local_asn")
 
@@ -1674,7 +1860,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> _builtins.int:
         """
-        The autonomous system (AS) number of the BGP peer.
+        (Int) The autonomous system (AS) number of the BGP peer.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -1682,7 +1868,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="routeLimit")
     def route_limit(self) -> _builtins.str:
         """
-        Routing limits.
+        (String) Routing limits.
         """
         return pulumi.get(self, "route_limit")
 
@@ -1690,7 +1876,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter(name="routerId")
     def router_id(self) -> _builtins.str:
         """
-        The ID of the VBR.
+        The ID of the virtual border router (VBR) that is associated with the BGP group.
         """
         return pulumi.get(self, "router_id")
 
@@ -1698,7 +1884,7 @@ class GetBgpGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Available`, `Deleting` and `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -1711,10 +1897,10 @@ class GetBgpNetworksNetworkResult(dict):
                  router_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str dst_cidr_block: Advertised BGP networks.
-        :param _builtins.str id: The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
-        :param _builtins.str router_id: The ID of the vRouter.
-        :param _builtins.str status: The state of the advertised BGP network.
+        :param _builtins.str dst_cidr_block: (String) Advertised BGP networks.
+        :param _builtins.str id: (String) The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
+        :param _builtins.str router_id: The ID of the router to which the route table belongs.
+        :param _builtins.str status: The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
         """
         pulumi.set(__self__, "dst_cidr_block", dst_cidr_block)
         pulumi.set(__self__, "id", id)
@@ -1725,7 +1911,7 @@ class GetBgpNetworksNetworkResult(dict):
     @pulumi.getter(name="dstCidrBlock")
     def dst_cidr_block(self) -> _builtins.str:
         """
-        Advertised BGP networks.
+        (String) Advertised BGP networks.
         """
         return pulumi.get(self, "dst_cidr_block")
 
@@ -1733,7 +1919,7 @@ class GetBgpNetworksNetworkResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
+        (String) The ID of the Bgp Network. The value formats as `<router_id>:<dst_cidr_block>`.
         """
         return pulumi.get(self, "id")
 
@@ -1741,7 +1927,7 @@ class GetBgpNetworksNetworkResult(dict):
     @pulumi.getter(name="routerId")
     def router_id(self) -> _builtins.str:
         """
-        The ID of the vRouter.
+        The ID of the router to which the route table belongs.
         """
         return pulumi.get(self, "router_id")
 
@@ -1749,7 +1935,7 @@ class GetBgpNetworksNetworkResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The state of the advertised BGP network.
+        The state of the advertised BGP network. Valid values: `Available`, `Pending`, `Deleting`.
         """
         return pulumi.get(self, "status")
 
@@ -1777,25 +1963,25 @@ class GetBgpPeersPeerResult(dict):
                  router_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str auth_key: The authentication key of the BGP group.
-        :param _builtins.int bfd_multi_hop: The BFD hop count.
-        :param _builtins.str bgp_group_id: The ID of the BGP group.
-        :param _builtins.str bgp_peer_id: The ID of the BGP neighbor.
-        :param _builtins.str bgp_peer_name: The name of the BGP neighbor.
-        :param _builtins.str bgp_status: The status of the BGP connection.
-        :param _builtins.str description: The description of the BGP group.
-        :param _builtins.bool enable_bfd: Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
-        :param _builtins.str hold: The hold time.
-        :param _builtins.str id: The ID of the Bgp Peer.
-        :param _builtins.str ip_version: The IP version.
-        :param _builtins.bool is_fake: Indicates whether a fake AS number is used.
-        :param _builtins.str keepalive: The keepalive time.
-        :param _builtins.str local_asn: The AS number of the device on the Alibaba Cloud side.
-        :param _builtins.str peer_asn: The autonomous system (AS) number of the BGP peer.
-        :param _builtins.str peer_ip_address: The IP address of the BGP neighbor.
-        :param _builtins.str route_limit: The limit on routes.
-        :param _builtins.str router_id: The ID of the router.
-        :param _builtins.str status: The status of the BGP peer.
+        :param _builtins.str auth_key: (String) The authentication key of the BGP group.
+        :param _builtins.int bfd_multi_hop: (Int) The BFD hop count.
+        :param _builtins.str bgp_group_id: The ID of the BGP group to which the BGP peer that you want to query belongs.
+        :param _builtins.str bgp_peer_id: (String) The ID of the BGP neighbor.
+        :param _builtins.str bgp_peer_name: (String) The name of the BGP neighbor.
+        :param _builtins.str bgp_status: (String) The status of the BGP connection.
+        :param _builtins.str description: (String) The description of the BGP group.
+        :param _builtins.bool enable_bfd: (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+        :param _builtins.str hold: (String) The hold time.
+        :param _builtins.str id: (String) The ID of the Bgp Peer.
+        :param _builtins.str ip_version: (String) The IP version.
+        :param _builtins.bool is_fake: (Bool) Indicates whether a fake AS number is used.
+        :param _builtins.str keepalive: (String) The keepalive time.
+        :param _builtins.str local_asn: (String) The AS number of the device on the Alibaba Cloud side.
+        :param _builtins.str peer_asn: (String) The autonomous system (AS) number of the BGP peer.
+        :param _builtins.str peer_ip_address: (String) The IP address of the BGP neighbor.
+        :param _builtins.str route_limit: (String) The limit on routes.
+        :param _builtins.str router_id: The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
+        :param _builtins.str status: The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
         """
         pulumi.set(__self__, "auth_key", auth_key)
         pulumi.set(__self__, "bfd_multi_hop", bfd_multi_hop)
@@ -1821,7 +2007,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="authKey")
     def auth_key(self) -> _builtins.str:
         """
-        The authentication key of the BGP group.
+        (String) The authentication key of the BGP group.
         """
         return pulumi.get(self, "auth_key")
 
@@ -1829,7 +2015,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="bfdMultiHop")
     def bfd_multi_hop(self) -> _builtins.int:
         """
-        The BFD hop count.
+        (Int) The BFD hop count.
         """
         return pulumi.get(self, "bfd_multi_hop")
 
@@ -1837,7 +2023,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="bgpGroupId")
     def bgp_group_id(self) -> _builtins.str:
         """
-        The ID of the BGP group.
+        The ID of the BGP group to which the BGP peer that you want to query belongs.
         """
         return pulumi.get(self, "bgp_group_id")
 
@@ -1845,7 +2031,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="bgpPeerId")
     def bgp_peer_id(self) -> _builtins.str:
         """
-        The ID of the BGP neighbor.
+        (String) The ID of the BGP neighbor.
         """
         return pulumi.get(self, "bgp_peer_id")
 
@@ -1853,7 +2039,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="bgpPeerName")
     def bgp_peer_name(self) -> _builtins.str:
         """
-        The name of the BGP neighbor.
+        (String) The name of the BGP neighbor.
         """
         return pulumi.get(self, "bgp_peer_name")
 
@@ -1861,7 +2047,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="bgpStatus")
     def bgp_status(self) -> _builtins.str:
         """
-        The status of the BGP connection.
+        (String) The status of the BGP connection.
         """
         return pulumi.get(self, "bgp_status")
 
@@ -1869,7 +2055,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the BGP group.
+        (String) The description of the BGP group.
         """
         return pulumi.get(self, "description")
 
@@ -1877,7 +2063,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="enableBfd")
     def enable_bfd(self) -> _builtins.bool:
         """
-        Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
+        (Bool) Indicates whether the Bidirectional Forwarding Detection (BFD) protocol is enabled.
         """
         return pulumi.get(self, "enable_bfd")
 
@@ -1885,7 +2071,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter
     def hold(self) -> _builtins.str:
         """
-        The hold time.
+        (String) The hold time.
         """
         return pulumi.get(self, "hold")
 
@@ -1893,7 +2079,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Bgp Peer.
+        (String) The ID of the Bgp Peer.
         """
         return pulumi.get(self, "id")
 
@@ -1901,7 +2087,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> _builtins.str:
         """
-        The IP version.
+        (String) The IP version.
         """
         return pulumi.get(self, "ip_version")
 
@@ -1909,7 +2095,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="isFake")
     def is_fake(self) -> _builtins.bool:
         """
-        Indicates whether a fake AS number is used.
+        (Bool) Indicates whether a fake AS number is used.
         """
         return pulumi.get(self, "is_fake")
 
@@ -1917,7 +2103,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter
     def keepalive(self) -> _builtins.str:
         """
-        The keepalive time.
+        (String) The keepalive time.
         """
         return pulumi.get(self, "keepalive")
 
@@ -1925,7 +2111,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="localAsn")
     def local_asn(self) -> _builtins.str:
         """
-        The AS number of the device on the Alibaba Cloud side.
+        (String) The AS number of the device on the Alibaba Cloud side.
         """
         return pulumi.get(self, "local_asn")
 
@@ -1933,7 +2119,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="peerAsn")
     def peer_asn(self) -> _builtins.str:
         """
-        The autonomous system (AS) number of the BGP peer.
+        (String) The autonomous system (AS) number of the BGP peer.
         """
         return pulumi.get(self, "peer_asn")
 
@@ -1941,7 +2127,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="peerIpAddress")
     def peer_ip_address(self) -> _builtins.str:
         """
-        The IP address of the BGP neighbor.
+        (String) The IP address of the BGP neighbor.
         """
         return pulumi.get(self, "peer_ip_address")
 
@@ -1949,7 +2135,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="routeLimit")
     def route_limit(self) -> _builtins.str:
         """
-        The limit on routes.
+        (String) The limit on routes.
         """
         return pulumi.get(self, "route_limit")
 
@@ -1957,7 +2143,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter(name="routerId")
     def router_id(self) -> _builtins.str:
         """
-        The ID of the router.
+        The ID of the virtual border router (VBR) that is associated with the BGP peer that you want to query.
         """
         return pulumi.get(self, "router_id")
 
@@ -1965,7 +2151,7 @@ class GetBgpPeersPeerResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the BGP peer.
+        The status of the BGP peer. Valid values: `Available`, `Deleted`, `Deleting`, `Modifying`, `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -1996,27 +2182,27 @@ class GetCommonBandwidthPackagesPackageResult(dict):
                  service_managed: _builtins.int,
                  status: _builtins.str):
         """
-        :param _builtins.str bandwidth: The peak bandwidth of the Internet Shared Bandwidth instance.
-        :param _builtins.str bandwidth_package_id: The resource ID of bandwidth package.
+        :param _builtins.str bandwidth: (String) The peak bandwidth of the Internet Shared Bandwidth instance.
+        :param _builtins.str bandwidth_package_id: (String) The resource ID of bandwidth package.
         :param _builtins.str bandwidth_package_name: The name of bandwidth package.
-        :param _builtins.str business_status: The business status of the Common Bandwidth Package instance.
-        :param _builtins.bool deletion_protection: The deletion protection of bandwidth package.
-        :param _builtins.str description: The description of the Common Bandwidth Package instance.
-        :param _builtins.str expired_time: The expired time of bandwidth package.
-        :param _builtins.bool has_reservation_data: Is has reservation data.
-        :param _builtins.str id: ID of the Common Bandwidth Package.
-        :param _builtins.str internet_charge_type: The internet charge type of bandwidth package.
-        :param _builtins.str isp: ISP of the Common Bandwidth Package.
-        :param _builtins.str name: Name of the Common Bandwidth Package.
-        :param _builtins.str payment_type: The payment type of bandwidth package.
-        :param Sequence['GetCommonBandwidthPackagesPackagePublicIpAddressArgs'] public_ip_addresses: Public ip addresses that in the Common Bandwidth Pakcage.
-        :param _builtins.int ratio: The ratio of bandwidth package.
-        :param _builtins.str reservation_active_time: The active time of reservation.
-        :param _builtins.str reservation_bandwidth: The bandwidth of reservation.
-        :param _builtins.str reservation_internet_charge_type: The charge type of reservation internet.
-        :param _builtins.str reservation_order_type: The type of reservation order.
+        :param _builtins.str business_status: (String) The business status of the Common Bandwidth Package instance.
+        :param _builtins.bool deletion_protection: (Bool) The deletion protection of bandwidth package.
+        :param _builtins.str description: (String) The description of the Common Bandwidth Package instance.
+        :param _builtins.str expired_time: (String) The expired time of bandwidth package.
+        :param _builtins.bool has_reservation_data: (Bool) Is has reservation data.
+        :param _builtins.str id: (String) ID of the Common Bandwidth Package.
+        :param _builtins.str internet_charge_type: (String) The internet charge type of bandwidth package.
+        :param _builtins.str isp: (String) ISP of the Common Bandwidth Package.
+        :param _builtins.str name: (String) Name of the Common Bandwidth Package.
+        :param _builtins.str payment_type: (String) The payment type of bandwidth package.
+        :param Sequence['GetCommonBandwidthPackagesPackagePublicIpAddressArgs'] public_ip_addresses: The `public_ip_addresses` mapping.
+        :param _builtins.int ratio: (Int) The ratio of bandwidth package.
+        :param _builtins.str reservation_active_time: (String) The active time of reservation.
+        :param _builtins.str reservation_bandwidth: (String) The bandwidth of reservation.
+        :param _builtins.str reservation_internet_charge_type: (String) The charge type of reservation internet.
+        :param _builtins.str reservation_order_type: (String) The type of reservation order.
         :param _builtins.str resource_group_id: The Id of resource group which the common bandwidth package belongs.
-        :param _builtins.int service_managed: The service managed.
+        :param _builtins.int service_managed: (Int) The service managed.
         :param _builtins.str status: The status of bandwidth package. Valid values: `Available` and `Pending`.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
@@ -2046,7 +2232,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.str:
         """
-        The peak bandwidth of the Internet Shared Bandwidth instance.
+        (String) The peak bandwidth of the Internet Shared Bandwidth instance.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -2054,7 +2240,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="bandwidthPackageId")
     def bandwidth_package_id(self) -> _builtins.str:
         """
-        The resource ID of bandwidth package.
+        (String) The resource ID of bandwidth package.
         """
         return pulumi.get(self, "bandwidth_package_id")
 
@@ -2070,7 +2256,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        The business status of the Common Bandwidth Package instance.
+        (String) The business status of the Common Bandwidth Package instance.
         """
         return pulumi.get(self, "business_status")
 
@@ -2078,7 +2264,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        The deletion protection of bandwidth package.
+        (Bool) The deletion protection of bandwidth package.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -2086,7 +2272,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Common Bandwidth Package instance.
+        (String) The description of the Common Bandwidth Package instance.
         """
         return pulumi.get(self, "description")
 
@@ -2094,7 +2280,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The expired time of bandwidth package.
+        (String) The expired time of bandwidth package.
         """
         return pulumi.get(self, "expired_time")
 
@@ -2102,7 +2288,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="hasReservationData")
     def has_reservation_data(self) -> _builtins.bool:
         """
-        Is has reservation data.
+        (Bool) Is has reservation data.
         """
         return pulumi.get(self, "has_reservation_data")
 
@@ -2110,7 +2296,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the Common Bandwidth Package.
+        (String) ID of the Common Bandwidth Package.
         """
         return pulumi.get(self, "id")
 
@@ -2118,7 +2304,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The internet charge type of bandwidth package.
+        (String) The internet charge type of bandwidth package.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -2126,7 +2312,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def isp(self) -> _builtins.str:
         """
-        ISP of the Common Bandwidth Package.
+        (String) ISP of the Common Bandwidth Package.
         """
         return pulumi.get(self, "isp")
 
@@ -2134,7 +2320,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the Common Bandwidth Package.
+        (String) Name of the Common Bandwidth Package.
         """
         return pulumi.get(self, "name")
 
@@ -2142,7 +2328,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of bandwidth package.
+        (String) The payment type of bandwidth package.
         """
         return pulumi.get(self, "payment_type")
 
@@ -2150,7 +2336,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="publicIpAddresses")
     def public_ip_addresses(self) -> Sequence['outputs.GetCommonBandwidthPackagesPackagePublicIpAddressResult']:
         """
-        Public ip addresses that in the Common Bandwidth Pakcage.
+        The `public_ip_addresses` mapping.
         """
         return pulumi.get(self, "public_ip_addresses")
 
@@ -2158,7 +2344,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter
     def ratio(self) -> _builtins.int:
         """
-        The ratio of bandwidth package.
+        (Int) The ratio of bandwidth package.
         """
         return pulumi.get(self, "ratio")
 
@@ -2166,7 +2352,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationActiveTime")
     def reservation_active_time(self) -> _builtins.str:
         """
-        The active time of reservation.
+        (String) The active time of reservation.
         """
         return pulumi.get(self, "reservation_active_time")
 
@@ -2174,7 +2360,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationBandwidth")
     def reservation_bandwidth(self) -> _builtins.str:
         """
-        The bandwidth of reservation.
+        (String) The bandwidth of reservation.
         """
         return pulumi.get(self, "reservation_bandwidth")
 
@@ -2182,7 +2368,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationInternetChargeType")
     def reservation_internet_charge_type(self) -> _builtins.str:
         """
-        The charge type of reservation internet.
+        (String) The charge type of reservation internet.
         """
         return pulumi.get(self, "reservation_internet_charge_type")
 
@@ -2190,7 +2376,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="reservationOrderType")
     def reservation_order_type(self) -> _builtins.str:
         """
-        The type of reservation order.
+        (String) The type of reservation order.
         """
         return pulumi.get(self, "reservation_order_type")
 
@@ -2206,7 +2392,7 @@ class GetCommonBandwidthPackagesPackageResult(dict):
     @pulumi.getter(name="serviceManaged")
     def service_managed(self) -> _builtins.int:
         """
-        The service managed.
+        (Int) The service managed.
         """
         return pulumi.get(self, "service_managed")
 
@@ -2225,6 +2411,11 @@ class GetCommonBandwidthPackagesPackagePublicIpAddressResult(dict):
                  allocation_id: _builtins.str,
                  bandwidth_package_ip_relation_status: _builtins.str,
                  ip_address: _builtins.str):
+        """
+        :param _builtins.str allocation_id: (String) The ID of the EIP instance.
+        :param _builtins.str bandwidth_package_ip_relation_status: (String) The IP relation status of bandwidth package.
+        :param _builtins.str ip_address: (String) The address of the EIP.
+        """
         pulumi.set(__self__, "allocation_id", allocation_id)
         pulumi.set(__self__, "bandwidth_package_ip_relation_status", bandwidth_package_ip_relation_status)
         pulumi.set(__self__, "ip_address", ip_address)
@@ -2232,16 +2423,25 @@ class GetCommonBandwidthPackagesPackagePublicIpAddressResult(dict):
     @_builtins.property
     @pulumi.getter(name="allocationId")
     def allocation_id(self) -> _builtins.str:
+        """
+        (String) The ID of the EIP instance.
+        """
         return pulumi.get(self, "allocation_id")
 
     @_builtins.property
     @pulumi.getter(name="bandwidthPackageIpRelationStatus")
     def bandwidth_package_ip_relation_status(self) -> _builtins.str:
+        """
+        (String) The IP relation status of bandwidth package.
+        """
         return pulumi.get(self, "bandwidth_package_ip_relation_status")
 
     @_builtins.property
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
+        """
+        (String) The address of the EIP.
+        """
         return pulumi.get(self, "ip_address")
 
 
@@ -2258,20 +2458,16 @@ class GetDhcpOptionsSetsSetResult(dict):
                  owner_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.int associate_vpc_count: The Number of VPCs bound by the DHCP option set.
-        :param _builtins.str dhcp_options_set_description: The description of the DHCP options set. The description must be 2 to 256
+        :param _builtins.int associate_vpc_count: (Int) The Number of VPCs bound by the DHCP option set.
+        :param _builtins.str dhcp_options_set_description: (String) The description of the DHCP options set. The description must be 2 to 256
                characters in length and cannot start with `http://` or `https://`.
-        :param _builtins.str dhcp_options_set_id: The resource ID in terraform of Dhcp Options Set.
-        :param _builtins.str dhcp_options_set_name: The root domain, for example, example.com. After a DHCP options set is associated with a
-               Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-               ECS instances in the VPC network.
-        :param _builtins.str domain_name: The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-               Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-               instances in the VPC network.
-        :param _builtins.str domain_name_servers: The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+        :param _builtins.str dhcp_options_set_id: (String) The resource ID in terraform of Dhcp Options Set.
+        :param _builtins.str dhcp_options_set_name: The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
+        :param _builtins.str domain_name: The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
+        :param _builtins.str domain_name_servers: (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
                addresses must be separated with commas (,).
-        :param _builtins.str id: The resource ID in terraform of Dhcp Options Set.
-        :param _builtins.str owner_id: The ID of the account to which the DHCP options set belongs.
+        :param _builtins.str id: (String) The resource ID in terraform of Dhcp Options Set.
+        :param _builtins.str owner_id: (String) The ID of the account to which the DHCP options set belongs.
         :param _builtins.str status: The status of the DHCP options set. Valid values: `Available`, `InUse` or `Pending`. `Available`: The DHCP options set is available for use. `InUse`: The DHCP options set is in use. `Pending`: The DHCP options set is being configured.
         """
         pulumi.set(__self__, "associate_vpc_count", associate_vpc_count)
@@ -2288,7 +2484,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter(name="associateVpcCount")
     def associate_vpc_count(self) -> _builtins.int:
         """
-        The Number of VPCs bound by the DHCP option set.
+        (Int) The Number of VPCs bound by the DHCP option set.
         """
         return pulumi.get(self, "associate_vpc_count")
 
@@ -2296,7 +2492,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter(name="dhcpOptionsSetDescription")
     def dhcp_options_set_description(self) -> _builtins.str:
         """
-        The description of the DHCP options set. The description must be 2 to 256
+        (String) The description of the DHCP options set. The description must be 2 to 256
         characters in length and cannot start with `http://` or `https://`.
         """
         return pulumi.get(self, "dhcp_options_set_description")
@@ -2305,7 +2501,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter(name="dhcpOptionsSetId")
     def dhcp_options_set_id(self) -> _builtins.str:
         """
-        The resource ID in terraform of Dhcp Options Set.
+        (String) The resource ID in terraform of Dhcp Options Set.
         """
         return pulumi.get(self, "dhcp_options_set_id")
 
@@ -2313,9 +2509,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter(name="dhcpOptionsSetName")
     def dhcp_options_set_name(self) -> _builtins.str:
         """
-        The root domain, for example, example.com. After a DHCP options set is associated with a
-        Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the
-        ECS instances in the VPC network.
+        The name of the DHCP options set.The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
         """
         return pulumi.get(self, "dhcp_options_set_name")
 
@@ -2323,9 +2517,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter(name="domainName")
     def domain_name(self) -> _builtins.str:
         """
-        The root domain, for example, example.com. After a DHCP options set is associated with a Virtual
-        Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS
-        instances in the VPC network.
+        The root domain, for example, example.com. After a DHCP options set is associated with a Virtual Private Cloud (VPC) network, the root domain in the DHCP options set is automatically synchronized to the ECS instances in the VPC network.
         """
         return pulumi.get(self, "domain_name")
 
@@ -2333,7 +2525,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter(name="domainNameServers")
     def domain_name_servers(self) -> _builtins.str:
         """
-        The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
+        (String) The DNS server IP addresses. Up to four DNS server IP addresses can be specified. IP
         addresses must be separated with commas (,).
         """
         return pulumi.get(self, "domain_name_servers")
@@ -2342,7 +2534,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The resource ID in terraform of Dhcp Options Set.
+        (String) The resource ID in terraform of Dhcp Options Set.
         """
         return pulumi.get(self, "id")
 
@@ -2350,7 +2542,7 @@ class GetDhcpOptionsSetsSetResult(dict):
     @pulumi.getter(name="ownerId")
     def owner_id(self) -> _builtins.str:
         """
-        The ID of the account to which the DHCP options set belongs.
+        (String) The ID of the account to which the DHCP options set belongs.
         """
         return pulumi.get(self, "owner_id")
 
@@ -2369,8 +2561,8 @@ class GetEnhancedNatAvailableZonesZoneResult(dict):
                  local_name: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.str local_name: Name of the available zone.
-        :param _builtins.str zone_id: The ID of the available zone.
+        :param _builtins.str local_name: (String) Name of the available zone.
+        :param _builtins.str zone_id: (String) The ID of the available zone.
         """
         pulumi.set(__self__, "local_name", local_name)
         pulumi.set(__self__, "zone_id", zone_id)
@@ -2379,7 +2571,7 @@ class GetEnhancedNatAvailableZonesZoneResult(dict):
     @pulumi.getter(name="localName")
     def local_name(self) -> _builtins.str:
         """
-        Name of the available zone.
+        (String) Name of the available zone.
         """
         return pulumi.get(self, "local_name")
 
@@ -2387,7 +2579,7 @@ class GetEnhancedNatAvailableZonesZoneResult(dict):
     @pulumi.getter(name="zoneId")
     def zone_id(self) -> _builtins.str:
         """
-        The ID of the available zone.
+        (String) The ID of the available zone.
         """
         return pulumi.get(self, "zone_id")
 
@@ -2408,13 +2600,13 @@ class GetForwardEntriesEntryResult(dict):
         """
         :param _builtins.str external_ip: The public IP address.
         :param _builtins.str external_port: The public port.
-        :param _builtins.str forward_entry_id: The forward entry ID.
+        :param _builtins.str forward_entry_id: (String) The forward entry ID.
         :param _builtins.str forward_entry_name: The name of forward entry.
-        :param _builtins.str id: The ID of the Forward Entry.
+        :param _builtins.str id: (String) The ID of the Forward Entry.
         :param _builtins.str internal_ip: The private IP address.
         :param _builtins.str internal_port: The internal port.
         :param _builtins.str ip_protocol: The ip protocol. Valid values: `any`,`tcp` and `udp`.
-        :param _builtins.str name: The forward entry name.
+        :param _builtins.str name: (String) The forward entry name.
         :param _builtins.str status: The status of forward entry. Valid values: `Available`, `Deleting` and `Pending`.
         """
         pulumi.set(__self__, "external_ip", external_ip)
@@ -2448,7 +2640,7 @@ class GetForwardEntriesEntryResult(dict):
     @pulumi.getter(name="forwardEntryId")
     def forward_entry_id(self) -> _builtins.str:
         """
-        The forward entry ID.
+        (String) The forward entry ID.
         """
         return pulumi.get(self, "forward_entry_id")
 
@@ -2464,7 +2656,7 @@ class GetForwardEntriesEntryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Forward Entry.
+        (String) The ID of the Forward Entry.
         """
         return pulumi.get(self, "id")
 
@@ -2496,7 +2688,7 @@ class GetForwardEntriesEntryResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The forward entry name.
+        (String) The forward entry name.
         """
         return pulumi.get(self, "name")
 
@@ -2524,17 +2716,17 @@ class GetHavipsHavipResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param Sequence[_builtins.str] associated_eip_addresses: EIP bound to HaVip.
-        :param Sequence[_builtins.str] associated_instances: An ECS instance that is bound to HaVip.
-        :param _builtins.str description: Dependence of a HaVip instance.
-        :param _builtins.str havip_id: The  ID of the resource.
-        :param _builtins.str havip_name: The name of the HaVip instance.
-        :param _builtins.str id: The ID of the Ha Vip.
-        :param _builtins.str ip_address: IP address of private network.
-        :param _builtins.str master_instance_id: The primary instance ID bound to HaVip.
-        :param _builtins.str status: The status.
-        :param _builtins.str vpc_id: The VPC ID to which the HaVip instance belongs.
-        :param _builtins.str vswitch_id: The vswitch id.
+        :param Sequence[_builtins.str] associated_eip_addresses: (List) EIP bound to HaVip.
+        :param Sequence[_builtins.str] associated_instances: (List) An ECS instance that is bound to HaVip.
+        :param _builtins.str description: (String) Dependence of a HaVip instance.
+        :param _builtins.str havip_id: (String) The  ID of the resource.
+        :param _builtins.str havip_name: (String) The name of the HaVip instance.
+        :param _builtins.str id: (String) The ID of the Ha Vip.
+        :param _builtins.str ip_address: (String) IP address of private network.
+        :param _builtins.str master_instance_id: (String) The primary instance ID bound to HaVip.
+        :param _builtins.str status: The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
+        :param _builtins.str vpc_id: (String) The VPC ID to which the HaVip instance belongs.
+        :param _builtins.str vswitch_id: (String) The vswitch id.
         """
         pulumi.set(__self__, "associated_eip_addresses", associated_eip_addresses)
         pulumi.set(__self__, "associated_instances", associated_instances)
@@ -2552,7 +2744,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="associatedEipAddresses")
     def associated_eip_addresses(self) -> Sequence[_builtins.str]:
         """
-        EIP bound to HaVip.
+        (List) EIP bound to HaVip.
         """
         return pulumi.get(self, "associated_eip_addresses")
 
@@ -2560,7 +2752,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="associatedInstances")
     def associated_instances(self) -> Sequence[_builtins.str]:
         """
-        An ECS instance that is bound to HaVip.
+        (List) An ECS instance that is bound to HaVip.
         """
         return pulumi.get(self, "associated_instances")
 
@@ -2568,7 +2760,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Dependence of a HaVip instance.
+        (String) Dependence of a HaVip instance.
         """
         return pulumi.get(self, "description")
 
@@ -2576,7 +2768,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="havipId")
     def havip_id(self) -> _builtins.str:
         """
-        The  ID of the resource.
+        (String) The  ID of the resource.
         """
         return pulumi.get(self, "havip_id")
 
@@ -2584,7 +2776,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="havipName")
     def havip_name(self) -> _builtins.str:
         """
-        The name of the HaVip instance.
+        (String) The name of the HaVip instance.
         """
         return pulumi.get(self, "havip_name")
 
@@ -2592,7 +2784,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ha Vip.
+        (String) The ID of the Ha Vip.
         """
         return pulumi.get(self, "id")
 
@@ -2600,7 +2792,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="ipAddress")
     def ip_address(self) -> _builtins.str:
         """
-        IP address of private network.
+        (String) IP address of private network.
         """
         return pulumi.get(self, "ip_address")
 
@@ -2608,7 +2800,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="masterInstanceId")
     def master_instance_id(self) -> _builtins.str:
         """
-        The primary instance ID bound to HaVip.
+        (String) The primary instance ID bound to HaVip.
         """
         return pulumi.get(self, "master_instance_id")
 
@@ -2616,7 +2808,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status.
+        The status of HaVip instance. Valid value: `Available`, `InUse` and `Pending`. Valid values: `Available`, `InUse`, `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -2624,7 +2816,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        The VPC ID to which the HaVip instance belongs.
+        (String) The VPC ID to which the HaVip instance belongs.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -2632,7 +2824,7 @@ class GetHavipsHavipResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The vswitch id.
+        (String) The vswitch id.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -2657,19 +2849,19 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
                  total_count: _builtins.int):
         """
         :param _builtins.str cidr: The allocated address segment.
-        :param _builtins.str create_time: Instance creation time.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str ipam_pool_allocation_description: The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        :param _builtins.str create_time: (String) Instance creation time.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str ipam_pool_allocation_description: (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param _builtins.str ipam_pool_allocation_id: The instance ID of the ipam pool allocation.
-        :param _builtins.str ipam_pool_allocation_name: The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        :param _builtins.str ipam_pool_allocation_name: The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         :param _builtins.str ipam_pool_id: The ID of the IPAM Pool.
-        :param _builtins.str region_id: When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
-        :param _builtins.str resource_id: The ID of the resource.
-        :param _builtins.int resource_owner_id: The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
-        :param _builtins.str resource_region_id: The region of the resource.
-        :param _builtins.str resource_type: The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
-        :param _builtins.str source_cidr: The source address segment.
-        :param _builtins.str status: The status of the instance. Value:-**Created**: indicates that the creation is complete.
+        :param _builtins.str region_id: (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+        :param _builtins.str resource_id: (String) The ID of the resource.
+        :param _builtins.int resource_owner_id: (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+        :param _builtins.str resource_region_id: (String) The region of the resource.
+        :param _builtins.str resource_type: (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+        :param _builtins.str source_cidr: (String) The source address segment.
+        :param _builtins.str status: (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
         :param _builtins.int total_count: Total number of records.
         """
         pulumi.set(__self__, "cidr", cidr)
@@ -2700,7 +2892,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        Instance creation time.
+        (String) Instance creation time.
         """
         return pulumi.get(self, "create_time")
 
@@ -2708,7 +2900,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -2716,7 +2908,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="ipamPoolAllocationDescription")
     def ipam_pool_allocation_description(self) -> _builtins.str:
         """
-        The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        (String) The description of the ipam pool alloctaion.It must be 1 to 256 characters in length and must start with an English letter or Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_allocation_description")
 
@@ -2732,7 +2924,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="ipamPoolAllocationName")
     def ipam_pool_allocation_name(self) -> _builtins.str:
         """
-        The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with 'http:// 'or 'https.
+        The name of the ipam pool allocation.It must be 1 to 128 characters in length and cannot start with `http://` or `https`.
         """
         return pulumi.get(self, "ipam_pool_allocation_name")
 
@@ -2748,7 +2940,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
+        (String) When the IPAM Pool to which CIDR is allocated has the region attribute, this attribute is the IPAM Pool region.When the IPAM Pool to which CIDR is allocated does not have the region attribute, this attribute is the IPAM region.
         """
         return pulumi.get(self, "region_id")
 
@@ -2756,7 +2948,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="resourceId")
     def resource_id(self) -> _builtins.str:
         """
-        The ID of the resource.
+        (String) The ID of the resource.
         """
         return pulumi.get(self, "resource_id")
 
@@ -2764,7 +2956,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="resourceOwnerId")
     def resource_owner_id(self) -> _builtins.int:
         """
-        The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
+        (Int) The ID of the Alibaba Cloud account (primary account) to which the resource belongs.
         """
         return pulumi.get(self, "resource_owner_id")
 
@@ -2772,7 +2964,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="resourceRegionId")
     def resource_region_id(self) -> _builtins.str:
         """
-        The region of the resource.
+        (String) The region of the resource.
         """
         return pulumi.get(self, "resource_region_id")
 
@@ -2780,7 +2972,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
+        (String) The type of resource. Value:-**VPC**: indicates that the resource type is VPC.-**IpamPool**: indicates that the resource type is a child address pool.-**Custom**: indicates that the resource type is a Custom reserved CIDR block.
         """
         return pulumi.get(self, "resource_type")
 
@@ -2788,7 +2980,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter(name="sourceCidr")
     def source_cidr(self) -> _builtins.str:
         """
-        The source address segment.
+        (String) The source address segment.
         """
         return pulumi.get(self, "source_cidr")
 
@@ -2796,7 +2988,7 @@ class GetIpamIpamPoolAllocationsAllocationResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the instance. Value:-**Created**: indicates that the creation is complete.
+        (String) The status of the instance. Value:-**Created**: indicates that the creation is complete.
         """
         return pulumi.get(self, "status")
 
@@ -2818,9 +3010,9 @@ class GetIpamIpamPoolCidrsCidrResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str cidr: The CIDR address segment to be preset.> currently, only IPv4 address segments are supported.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str ipam_pool_id: The ID of the IPAM pool instance.
-        :param _builtins.str status: The status of the resource
+        :param _builtins.str status: (String) The status of the resource
         """
         pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "id", id)
@@ -2839,7 +3031,7 @@ class GetIpamIpamPoolCidrsCidrResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -2855,7 +3047,7 @@ class GetIpamIpamPoolCidrsCidrResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -2884,25 +3076,25 @@ class GetIpamIpamPoolsPoolResult(dict):
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.int allocation_default_cidr_mask: The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
-        :param _builtins.int allocation_max_cidr_mask: The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
-        :param _builtins.int allocation_min_cidr_mask: The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
-        :param _builtins.bool auto_import: Whether the automatic import function is enabled for the address pool.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.bool has_sub_pool: Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str ip_version: The IP protocol version. Currently, only **IPv4** is supported * *.
-        :param _builtins.str ipam_id: Ipam id.
-        :param _builtins.str ipam_pool_description: The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        :param _builtins.int allocation_default_cidr_mask: (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        :param _builtins.int allocation_max_cidr_mask: (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        :param _builtins.int allocation_min_cidr_mask: (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        :param _builtins.bool auto_import: (Bool) Whether the automatic import function is enabled for the address pool.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.bool has_sub_pool: (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str ip_version: (String) The IP protocol version. Currently, only **IPv4** is supported **.
+        :param _builtins.str ipam_id: (String) Ipam id.
+        :param _builtins.str ipam_pool_description: (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param _builtins.str ipam_pool_id: The first ID of the resource.
         :param _builtins.str ipam_pool_name: The name of the resource.
         :param _builtins.str ipam_scope_id: Ipam scope id.
-        :param _builtins.int pool_depth: The depth of the IPAM address pool. Value range: **0 to 10 * *.
+        :param _builtins.int pool_depth: (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
         :param _builtins.str pool_region_id: The effective region of the IPAM address pool.
-        :param _builtins.str region_id: The region ID of the resource.
+        :param _builtins.str region_id: (String) The region ID of the resource.
         :param _builtins.str resource_group_id: The ID of the resource group.
         :param _builtins.str source_ipam_pool_id: The instance ID of the source IPAM address pool.> If this parameter is not entered, the created address pool is the parent address pool.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str status: (String) The status of the resource.
         :param Mapping[str, _builtins.str] tags: The tag of the resource.
         """
         pulumi.set(__self__, "allocation_default_cidr_mask", allocation_default_cidr_mask)
@@ -2930,7 +3122,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="allocationDefaultCidrMask")
     def allocation_default_cidr_mask(self) -> _builtins.int:
         """
-        The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        (Int) The default network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
         """
         return pulumi.get(self, "allocation_default_cidr_mask")
 
@@ -2938,7 +3130,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="allocationMaxCidrMask")
     def allocation_max_cidr_mask(self) -> _builtins.int:
         """
-        The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        (Int) The maximum network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
         """
         return pulumi.get(self, "allocation_max_cidr_mask")
 
@@ -2946,7 +3138,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="allocationMinCidrMask")
     def allocation_min_cidr_mask(self) -> _builtins.int:
         """
-        The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
+        (Int) The minimum Network mask assigned by the IPAM address pool.IPv4 network mask value range: **0 to 32** bits.
         """
         return pulumi.get(self, "allocation_min_cidr_mask")
 
@@ -2954,7 +3146,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="autoImport")
     def auto_import(self) -> _builtins.bool:
         """
-        Whether the automatic import function is enabled for the address pool.
+        (Bool) Whether the automatic import function is enabled for the address pool.
         """
         return pulumi.get(self, "auto_import")
 
@@ -2962,7 +3154,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -2970,7 +3162,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="hasSubPool")
     def has_sub_pool(self) -> _builtins.bool:
         """
-        Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
+        (Bool) Whether it is a child address pool. Value:-**true**: Yes.-**false**: No.
         """
         return pulumi.get(self, "has_sub_pool")
 
@@ -2978,7 +3170,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -2986,7 +3178,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> _builtins.str:
         """
-        The IP protocol version. Currently, only **IPv4** is supported * *.
+        (String) The IP protocol version. Currently, only **IPv4** is supported **.
         """
         return pulumi.get(self, "ip_version")
 
@@ -2994,7 +3186,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="ipamId")
     def ipam_id(self) -> _builtins.str:
         """
-        Ipam id.
+        (String) Ipam id.
         """
         return pulumi.get(self, "ipam_id")
 
@@ -3002,7 +3194,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="ipamPoolDescription")
     def ipam_pool_description(self) -> _builtins.str:
         """
-        The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        (String) The description of the IPAM address pool.It must be 2 to 256 characters in length and must start with an English letter or a Chinese character, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_pool_description")
 
@@ -3034,7 +3226,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="poolDepth")
     def pool_depth(self) -> _builtins.int:
         """
-        The depth of the IPAM address pool. Value range: **0 to 10 * *.
+        (Int) The depth of the IPAM address pool. Value range: **0 to 10**.
         """
         return pulumi.get(self, "pool_depth")
 
@@ -3050,7 +3242,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -3074,7 +3266,7 @@ class GetIpamIpamPoolsPoolResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -3102,16 +3294,16 @@ class GetIpamIpamScopesScopeResult(dict):
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str id: The ID of the resource supplied above.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
         :param _builtins.str ipam_id: The id of the Ipam instance.
-        :param _builtins.str ipam_scope_description: The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        :param _builtins.str ipam_scope_description: (String) The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         :param _builtins.str ipam_scope_id: The first ID of the resource.
         :param _builtins.str ipam_scope_name: The name of the resource.
         :param _builtins.str ipam_scope_type: IPAM scope of action type:**private**.> Currently, only the role scope of the private network is supported.
-        :param _builtins.str region_id: The region ID of the resource.
+        :param _builtins.str region_id: (String) The region ID of the resource.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str status: (String) The status of the resource.
         :param Mapping[str, _builtins.str] tags: The tag of the resource.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -3130,7 +3322,7 @@ class GetIpamIpamScopesScopeResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -3138,7 +3330,7 @@ class GetIpamIpamScopesScopeResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3154,7 +3346,7 @@ class GetIpamIpamScopesScopeResult(dict):
     @pulumi.getter(name="ipamScopeDescription")
     def ipam_scope_description(self) -> _builtins.str:
         """
-        The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with 'http:// 'or 'https. If it is not filled in, it is empty. The default value is empty.
+        (String) The description of the IPAM's scope of action.It must be 2 to 256 characters in length and must start with a lowercase letter, but cannot start with `http://` or `https`. If it is not filled in, it is empty. The default value is empty.
         """
         return pulumi.get(self, "ipam_scope_description")
 
@@ -3186,7 +3378,7 @@ class GetIpamIpamScopesScopeResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -3202,7 +3394,7 @@ class GetIpamIpamScopesScopeResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -3233,19 +3425,19 @@ class GetIpamIpamsIpamResult(dict):
                  status: _builtins.str,
                  tags: Mapping[str, _builtins.str]):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str default_resource_discovery_association_id: After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
-        :param _builtins.str default_resource_discovery_id: After IPAM is created, the system creates resource discovery by default.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str ipam_description: The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str default_resource_discovery_association_id: (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+        :param _builtins.str default_resource_discovery_id: (String) After IPAM is created, the system creates resource discovery by default.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str ipam_description: (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         :param _builtins.str ipam_id: The first ID of the resource.
         :param _builtins.str ipam_name: The name of the resource.
-        :param _builtins.str private_default_scope_id: After an IPAM is created, the scope of the private network IPAM created by the system by default.
-        :param _builtins.str public_default_scope_id: After an IPAM is created, the public network IPAM is created by default.
-        :param _builtins.str region_id: The region ID of the resource.
-        :param _builtins.int resource_discovery_association_count: The number of resource discovery objects associated with IPAM.
+        :param _builtins.str private_default_scope_id: (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        :param _builtins.str public_default_scope_id: (String) After an IPAM is created, the public network IPAM is created by default.
+        :param _builtins.str region_id: (String) The region ID of the resource.
+        :param _builtins.int resource_discovery_association_count: (Int) The number of resource discovery objects associated with IPAM.
         :param _builtins.str resource_group_id: The ID of the resource group.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str status: (String) The status of the resource.
         :param Mapping[str, _builtins.str] tags: The tag of the resource.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -3267,7 +3459,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -3275,7 +3467,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="defaultResourceDiscoveryAssociationId")
     def default_resource_discovery_association_id(self) -> _builtins.str:
         """
-        After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
+        (String) After an IPAM is created, the association between the resource discovery created by the system by default and the IPAM.
         """
         return pulumi.get(self, "default_resource_discovery_association_id")
 
@@ -3283,7 +3475,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="defaultResourceDiscoveryId")
     def default_resource_discovery_id(self) -> _builtins.str:
         """
-        After IPAM is created, the system creates resource discovery by default.
+        (String) After IPAM is created, the system creates resource discovery by default.
         """
         return pulumi.get(self, "default_resource_discovery_id")
 
@@ -3291,7 +3483,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3299,7 +3491,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="ipamDescription")
     def ipam_description(self) -> _builtins.str:
         """
-        The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with 'http: // 'or 'https. If the description is not filled in, it is blank. The default value is blank.
+        (String) The description of IPAM.It must be 2 to 256 characters in length and must start with an uppercase letter or a Chinese character, but cannot start with `http://` or `https`. If the description is not filled in, it is blank. The default value is blank.
         """
         return pulumi.get(self, "ipam_description")
 
@@ -3323,7 +3515,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="privateDefaultScopeId")
     def private_default_scope_id(self) -> _builtins.str:
         """
-        After an IPAM is created, the scope of the private network IPAM created by the system by default.
+        (String) After an IPAM is created, the scope of the private network IPAM created by the system by default.
         """
         return pulumi.get(self, "private_default_scope_id")
 
@@ -3331,7 +3523,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="publicDefaultScopeId")
     def public_default_scope_id(self) -> _builtins.str:
         """
-        After an IPAM is created, the public network IPAM is created by default.
+        (String) After an IPAM is created, the public network IPAM is created by default.
         """
         return pulumi.get(self, "public_default_scope_id")
 
@@ -3339,7 +3531,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the resource.
+        (String) The region ID of the resource.
         """
         return pulumi.get(self, "region_id")
 
@@ -3347,7 +3539,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter(name="resourceDiscoveryAssociationCount")
     def resource_discovery_association_count(self) -> _builtins.int:
         """
-        The number of resource discovery objects associated with IPAM.
+        (Int) The number of resource discovery objects associated with IPAM.
         """
         return pulumi.get(self, "resource_discovery_association_count")
 
@@ -3363,7 +3555,7 @@ class GetIpamIpamsIpamResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        (String) The status of the resource.
         """
         return pulumi.get(self, "status")
 
@@ -3397,22 +3589,22 @@ class GetIpsecServersServerResult(dict):
                  psk_enabled: _builtins.bool,
                  vpn_gateway_id: _builtins.str):
         """
-        :param _builtins.str client_ip_pool: The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
-        :param _builtins.str create_time: The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
-        :param _builtins.bool effect_immediately: Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
-        :param _builtins.str id: The ID of the Ipsec Server.
-        :param _builtins.str idaas_instance_id: The ID of the Identity as a Service (IDaaS) instance.
+        :param _builtins.str client_ip_pool: (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+        :param _builtins.str create_time: (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+        :param _builtins.bool effect_immediately: (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+        :param _builtins.str id: (String) The ID of the Ipsec Server.
+        :param _builtins.str idaas_instance_id: (String) The ID of the Identity as a Service (IDaaS) instance.
         :param Sequence['GetIpsecServersServerIkeConfigArgs'] ike_configs: The configurations of Phase 1 negotiations.
-        :param _builtins.str internet_ip: The public IP address of the VPN gateway.
+        :param _builtins.str internet_ip: (String) The public IP address of the VPN gateway.
         :param Sequence['GetIpsecServersServerIpsecConfigArgs'] ipsec_configs: The configuration of Phase 2 negotiations.
-        :param _builtins.str ipsec_server_id: The ID of the IPsec server.
+        :param _builtins.str ipsec_server_id: (String) The ID of the IPsec server.
         :param _builtins.str ipsec_server_name: The name of the IPsec server.
-        :param _builtins.str local_subnet: Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
-        :param _builtins.int max_connections: The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
-        :param _builtins.bool multi_factor_auth_enabled: Whether the two-factor authentication function has been turned on.
-        :param _builtins.int online_client_count: The number of clients that have connected to the IPsec server.
-        :param _builtins.str psk: The pre-shared key.
-        :param _builtins.bool psk_enabled: Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
+        :param _builtins.str local_subnet: (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+        :param _builtins.int max_connections: (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+        :param _builtins.bool multi_factor_auth_enabled: (Bool) Whether the two-factor authentication function has been turned on.
+        :param _builtins.int online_client_count: (Int) The number of clients that have connected to the IPsec server.
+        :param _builtins.str psk: (String) The pre-shared key.
+        :param _builtins.bool psk_enabled: (Bool) Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
         :param _builtins.str vpn_gateway_id: The ID of the VPN gateway.
         """
         pulumi.set(__self__, "client_ip_pool", client_ip_pool)
@@ -3437,7 +3629,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="clientIpPool")
     def client_ip_pool(self) -> _builtins.str:
         """
-        The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+        (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
         """
         return pulumi.get(self, "client_ip_pool")
 
@@ -3445,7 +3637,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+        (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
         """
         return pulumi.get(self, "create_time")
 
@@ -3453,7 +3645,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="effectImmediately")
     def effect_immediately(self) -> _builtins.bool:
         """
-        Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+        (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
         """
         return pulumi.get(self, "effect_immediately")
 
@@ -3461,7 +3653,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ipsec Server.
+        (String) The ID of the Ipsec Server.
         """
         return pulumi.get(self, "id")
 
@@ -3469,7 +3661,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="idaasInstanceId")
     def idaas_instance_id(self) -> _builtins.str:
         """
-        The ID of the Identity as a Service (IDaaS) instance.
+        (String) The ID of the Identity as a Service (IDaaS) instance.
         """
         return pulumi.get(self, "idaas_instance_id")
 
@@ -3485,7 +3677,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The public IP address of the VPN gateway.
+        (String) The public IP address of the VPN gateway.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -3501,7 +3693,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="ipsecServerId")
     def ipsec_server_id(self) -> _builtins.str:
         """
-        The ID of the IPsec server.
+        (String) The ID of the IPsec server.
         """
         return pulumi.get(self, "ipsec_server_id")
 
@@ -3517,7 +3709,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="localSubnet")
     def local_subnet(self) -> _builtins.str:
         """
-        Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+        (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
         """
         return pulumi.get(self, "local_subnet")
 
@@ -3525,7 +3717,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> _builtins.int:
         """
-        The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+        (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
         """
         return pulumi.get(self, "max_connections")
 
@@ -3533,7 +3725,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="multiFactorAuthEnabled")
     def multi_factor_auth_enabled(self) -> _builtins.bool:
         """
-        Whether the two-factor authentication function has been turned on.
+        (Bool) Whether the two-factor authentication function has been turned on.
         """
         return pulumi.get(self, "multi_factor_auth_enabled")
 
@@ -3541,7 +3733,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="onlineClientCount")
     def online_client_count(self) -> _builtins.int:
         """
-        The number of clients that have connected to the IPsec server.
+        (Int) The number of clients that have connected to the IPsec server.
         """
         return pulumi.get(self, "online_client_count")
 
@@ -3549,7 +3741,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter
     def psk(self) -> _builtins.str:
         """
-        The pre-shared key.
+        (String) The pre-shared key.
         """
         return pulumi.get(self, "psk")
 
@@ -3557,7 +3749,7 @@ class GetIpsecServersServerResult(dict):
     @pulumi.getter(name="pskEnabled")
     def psk_enabled(self) -> _builtins.bool:
         """
-        Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
+        (Bool) Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
         """
         return pulumi.get(self, "psk_enabled")
 
@@ -3582,14 +3774,14 @@ class GetIpsecServersServerIkeConfigResult(dict):
                  local_id: _builtins.str,
                  remote_id: _builtins.str):
         """
-        :param _builtins.str ike_auth_alg: The IKE authentication algorithm.
-        :param _builtins.str ike_enc_alg: The IKE encryption algorithm.
-        :param _builtins.int ike_lifetime: The IKE lifetime. Unit: seconds.
-        :param _builtins.str ike_mode: The IKE negotiation mode.
-        :param _builtins.str ike_pfs: Diffie-Hellman key exchange algorithm.
-        :param _builtins.str ike_version: The IKE version.
-        :param _builtins.str local_id: IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
-        :param _builtins.str remote_id: The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+        :param _builtins.str ike_auth_alg: (String) The IKE authentication algorithm.
+        :param _builtins.str ike_enc_alg: (String) The IKE encryption algorithm.
+        :param _builtins.int ike_lifetime: (Int) The IKE lifetime. Unit: seconds.
+        :param _builtins.str ike_mode: (String) The IKE negotiation mode.
+        :param _builtins.str ike_pfs: (String) Diffie-Hellman key exchange algorithm.
+        :param _builtins.str ike_version: (String) The IKE version.
+        :param _builtins.str local_id: (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+        :param _builtins.str remote_id: (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
         """
         pulumi.set(__self__, "ike_auth_alg", ike_auth_alg)
         pulumi.set(__self__, "ike_enc_alg", ike_enc_alg)
@@ -3604,7 +3796,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="ikeAuthAlg")
     def ike_auth_alg(self) -> _builtins.str:
         """
-        The IKE authentication algorithm.
+        (String) The IKE authentication algorithm.
         """
         return pulumi.get(self, "ike_auth_alg")
 
@@ -3612,7 +3804,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="ikeEncAlg")
     def ike_enc_alg(self) -> _builtins.str:
         """
-        The IKE encryption algorithm.
+        (String) The IKE encryption algorithm.
         """
         return pulumi.get(self, "ike_enc_alg")
 
@@ -3620,7 +3812,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="ikeLifetime")
     def ike_lifetime(self) -> _builtins.int:
         """
-        The IKE lifetime. Unit: seconds.
+        (Int) The IKE lifetime. Unit: seconds.
         """
         return pulumi.get(self, "ike_lifetime")
 
@@ -3628,7 +3820,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="ikeMode")
     def ike_mode(self) -> _builtins.str:
         """
-        The IKE negotiation mode.
+        (String) The IKE negotiation mode.
         """
         return pulumi.get(self, "ike_mode")
 
@@ -3636,7 +3828,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="ikePfs")
     def ike_pfs(self) -> _builtins.str:
         """
-        Diffie-Hellman key exchange algorithm.
+        (String) Diffie-Hellman key exchange algorithm.
         """
         return pulumi.get(self, "ike_pfs")
 
@@ -3644,7 +3836,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="ikeVersion")
     def ike_version(self) -> _builtins.str:
         """
-        The IKE version.
+        (String) The IKE version.
         """
         return pulumi.get(self, "ike_version")
 
@@ -3652,7 +3844,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="localId")
     def local_id(self) -> _builtins.str:
         """
-        IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
+        (String) IPsec server identifier. Supports the format of FQDN and IP address. The public IP address of the VPN gateway is selected by default.
         """
         return pulumi.get(self, "local_id")
 
@@ -3660,7 +3852,7 @@ class GetIpsecServersServerIkeConfigResult(dict):
     @pulumi.getter(name="remoteId")
     def remote_id(self) -> _builtins.str:
         """
-        The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
+        (String) The peer identifier. Supports the format of FQDN and IP address, which is empty by default.
         """
         return pulumi.get(self, "remote_id")
 
@@ -3673,10 +3865,10 @@ class GetIpsecServersServerIpsecConfigResult(dict):
                  ipsec_lifetime: _builtins.int,
                  ipsec_pfs: _builtins.str):
         """
-        :param _builtins.str ipsec_auth_alg: IPsec authentication algorithm.
-        :param _builtins.str ipsec_enc_alg: IPsec encryption algorithm.
-        :param _builtins.int ipsec_lifetime: IPsec survival time. Unit: seconds.
-        :param _builtins.str ipsec_pfs: Diffie-Hellman key exchange algorithm.
+        :param _builtins.str ipsec_auth_alg: (String) IPsec authentication algorithm.
+        :param _builtins.str ipsec_enc_alg: (String) IPsec encryption algorithm.
+        :param _builtins.int ipsec_lifetime: (Int) IPsec survival time. Unit: seconds.
+        :param _builtins.str ipsec_pfs: (String) Diffie-Hellman key exchange algorithm.
         """
         pulumi.set(__self__, "ipsec_auth_alg", ipsec_auth_alg)
         pulumi.set(__self__, "ipsec_enc_alg", ipsec_enc_alg)
@@ -3687,7 +3879,7 @@ class GetIpsecServersServerIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecAuthAlg")
     def ipsec_auth_alg(self) -> _builtins.str:
         """
-        IPsec authentication algorithm.
+        (String) IPsec authentication algorithm.
         """
         return pulumi.get(self, "ipsec_auth_alg")
 
@@ -3695,7 +3887,7 @@ class GetIpsecServersServerIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecEncAlg")
     def ipsec_enc_alg(self) -> _builtins.str:
         """
-        IPsec encryption algorithm.
+        (String) IPsec encryption algorithm.
         """
         return pulumi.get(self, "ipsec_enc_alg")
 
@@ -3703,7 +3895,7 @@ class GetIpsecServersServerIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecLifetime")
     def ipsec_lifetime(self) -> _builtins.int:
         """
-        IPsec survival time. Unit: seconds.
+        (Int) IPsec survival time. Unit: seconds.
         """
         return pulumi.get(self, "ipsec_lifetime")
 
@@ -3711,7 +3903,7 @@ class GetIpsecServersServerIpsecConfigResult(dict):
     @pulumi.getter(name="ipsecPfs")
     def ipsec_pfs(self) -> _builtins.str:
         """
-        Diffie-Hellman key exchange algorithm.
+        (String) Diffie-Hellman key exchange algorithm.
         """
         return pulumi.get(self, "ipsec_pfs")
 
@@ -3729,14 +3921,14 @@ class GetIpv4GatewaysGatewayResult(dict):
                  status: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.bool enabled: Indicates whether the IPv4 gateway is activated.
-        :param _builtins.str id: The ID of the Ipv4 Gateway.
-        :param _builtins.str ipv4_gateway_description: The description of the IPv4 gateway.
-        :param _builtins.str ipv4_gateway_id: The resource attribute field that represents the resource level 1 ID.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.bool enabled: (Bool) Indicates whether the IPv4 gateway is activated.
+        :param _builtins.str id: (String) The ID of the Ipv4 Gateway.
+        :param _builtins.str ipv4_gateway_description: (String) The description of the IPv4 gateway.
+        :param _builtins.str ipv4_gateway_id: (String) The resource attribute field that represents the resource level 1 ID.
         :param _builtins.str ipv4_gateway_name: The name of the IPv4 gateway.
-        :param _builtins.str ipv4_gateway_route_table_id: ID of the route table associated with IPv4 Gateway.
-        :param _builtins.str status: The status of the resource.
+        :param _builtins.str ipv4_gateway_route_table_id: (String) ID of the route table associated with IPv4 Gateway.
+        :param _builtins.str status: The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
         :param _builtins.str vpc_id: The ID of the VPC associated with the IPv4 Gateway.
         """
         pulumi.set(__self__, "create_time", create_time)
@@ -3753,7 +3945,7 @@ class GetIpv4GatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -3761,7 +3953,7 @@ class GetIpv4GatewaysGatewayResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Indicates whether the IPv4 gateway is activated.
+        (Bool) Indicates whether the IPv4 gateway is activated.
         """
         return pulumi.get(self, "enabled")
 
@@ -3769,7 +3961,7 @@ class GetIpv4GatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ipv4 Gateway.
+        (String) The ID of the Ipv4 Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -3777,7 +3969,7 @@ class GetIpv4GatewaysGatewayResult(dict):
     @pulumi.getter(name="ipv4GatewayDescription")
     def ipv4_gateway_description(self) -> _builtins.str:
         """
-        The description of the IPv4 gateway.
+        (String) The description of the IPv4 gateway.
         """
         return pulumi.get(self, "ipv4_gateway_description")
 
@@ -3785,7 +3977,7 @@ class GetIpv4GatewaysGatewayResult(dict):
     @pulumi.getter(name="ipv4GatewayId")
     def ipv4_gateway_id(self) -> _builtins.str:
         """
-        The resource attribute field that represents the resource level 1 ID.
+        (String) The resource attribute field that represents the resource level 1 ID.
         """
         return pulumi.get(self, "ipv4_gateway_id")
 
@@ -3801,7 +3993,7 @@ class GetIpv4GatewaysGatewayResult(dict):
     @pulumi.getter(name="ipv4GatewayRouteTableId")
     def ipv4_gateway_route_table_id(self) -> _builtins.str:
         """
-        ID of the route table associated with IPv4 Gateway.
+        (String) ID of the route table associated with IPv4 Gateway.
         """
         return pulumi.get(self, "ipv4_gateway_route_table_id")
 
@@ -3809,7 +4001,7 @@ class GetIpv4GatewaysGatewayResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource.
+        The status of the resource. Valid values: `Creating`, `Created`, `Deleting`, `Pending`, `Deleted`.
         """
         return pulumi.get(self, "status")
 
@@ -3839,15 +4031,17 @@ class GetIpv6AddressesAddressResult(dict):
                  vswitch_id: _builtins.str):
         """
         :param _builtins.str associated_instance_id: The ID of the instance that is assigned the IPv6 address.
-        :param _builtins.str associated_instance_type: The type of the instance that is assigned the IPv6 address.
-        :param _builtins.str create_time: The time when the IPv6 address was created.
-        :param _builtins.str id: The ID of the Ipv6 Address.
-        :param _builtins.str ipv6_address: The address of the Ipv6 Address.
-        :param _builtins.str ipv6_address_id: The ID of the IPv6 address.
-        :param _builtins.str ipv6_address_name: The name of the IPv6 address.
-        :param _builtins.str ipv6_gateway_id: The ID of the IPv6 gateway to which the IPv6 address belongs.
-        :param _builtins.str network_type: The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+        :param _builtins.str associated_instance_type: (String) The type of the instance that is assigned the IPv6 address.
+        :param _builtins.str create_time: (String) The time when the IPv6 address was created.
+        :param _builtins.str id: (String) The ID of the Ipv6 Address.
+        :param _builtins.str ipv6_address: (String) The address of the Ipv6 Address.
+        :param _builtins.str ipv6_address_id: (String) The ID of the IPv6 address.
+        :param _builtins.str ipv6_address_name: (String) The name of the IPv6 address.
+        :param _builtins.str ipv6_gateway_id: (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
+        :param _builtins.str network_type: (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
         :param _builtins.str status: The status of the IPv6 address. Valid values:`Pending` or `Available`.
+               - `Pending`: The IPv6 address is being configured.
+               - `Available`: The IPv6 address is available.
         :param _builtins.str vpc_id: The ID of the VPC to which the IPv6 address belongs.
         :param _builtins.str vswitch_id: The ID of the vSwitch to which the IPv6 address belongs.
         """
@@ -3876,7 +4070,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter(name="associatedInstanceType")
     def associated_instance_type(self) -> _builtins.str:
         """
-        The type of the instance that is assigned the IPv6 address.
+        (String) The type of the instance that is assigned the IPv6 address.
         """
         return pulumi.get(self, "associated_instance_type")
 
@@ -3884,7 +4078,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the IPv6 address was created.
+        (String) The time when the IPv6 address was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -3892,7 +4086,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ipv6 Address.
+        (String) The ID of the Ipv6 Address.
         """
         return pulumi.get(self, "id")
 
@@ -3900,7 +4094,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter(name="ipv6Address")
     def ipv6_address(self) -> _builtins.str:
         """
-        The address of the Ipv6 Address.
+        (String) The address of the Ipv6 Address.
         """
         return pulumi.get(self, "ipv6_address")
 
@@ -3908,7 +4102,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter(name="ipv6AddressId")
     def ipv6_address_id(self) -> _builtins.str:
         """
-        The ID of the IPv6 address.
+        (String) The ID of the IPv6 address.
         """
         return pulumi.get(self, "ipv6_address_id")
 
@@ -3916,7 +4110,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter(name="ipv6AddressName")
     def ipv6_address_name(self) -> _builtins.str:
         """
-        The name of the IPv6 address.
+        (String) The name of the IPv6 address.
         """
         return pulumi.get(self, "ipv6_address_name")
 
@@ -3924,7 +4118,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter(name="ipv6GatewayId")
     def ipv6_gateway_id(self) -> _builtins.str:
         """
-        The ID of the IPv6 gateway to which the IPv6 address belongs.
+        (String) The ID of the IPv6 gateway to which the IPv6 address belongs.
         """
         return pulumi.get(self, "ipv6_gateway_id")
 
@@ -3932,7 +4126,7 @@ class GetIpv6AddressesAddressResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
+        (String) The type of communication supported by the IPv6 address. Valid values:`Private` or `Public`. `Private`: communication within the private network. `Public`: communication over the public network
         """
         return pulumi.get(self, "network_type")
 
@@ -3941,6 +4135,8 @@ class GetIpv6AddressesAddressResult(dict):
     def status(self) -> _builtins.str:
         """
         The status of the IPv6 address. Valid values:`Pending` or `Available`.
+        - `Pending`: The IPv6 address is being configured.
+        - `Available`: The IPv6 address is available.
         """
         return pulumi.get(self, "status")
 
@@ -3967,8 +4163,8 @@ class GetIpv6CidrBlocksBlockResult(dict):
                  id: _builtins.str,
                  ipv6_cidr_block: _builtins.str):
         """
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str ipv6_cidr_block: The additional IPv6 CIDR block to be removed.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str ipv6_cidr_block: (String) The additional IPv6 CIDR block to be removed.
         """
         pulumi.set(__self__, "id", id)
         pulumi.set(__self__, "ipv6_cidr_block", ipv6_cidr_block)
@@ -3977,7 +4173,7 @@ class GetIpv6CidrBlocksBlockResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -3985,7 +4181,7 @@ class GetIpv6CidrBlocksBlockResult(dict):
     @pulumi.getter(name="ipv6CidrBlock")
     def ipv6_cidr_block(self) -> _builtins.str:
         """
-        The additional IPv6 CIDR block to be removed.
+        (String) The additional IPv6 CIDR block to be removed.
         """
         return pulumi.get(self, "ipv6_cidr_block")
 
@@ -4002,14 +4198,14 @@ class GetIpv6EgressRulesRuleResult(dict):
                  ipv6_gateway_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str description: The description of the egress-only rule.
-        :param _builtins.str id: The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
-        :param _builtins.str instance_id: The ID of the instance to which the egress-only rule is applied.
-        :param _builtins.str instance_type: The type of the instance to which the egress-only rule is applied.
-        :param _builtins.str ipv6_egress_rule_id: The first ID of the resource.
+        :param _builtins.str description: (String) The description of the egress-only rule.
+        :param _builtins.str id: (String) The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
+        :param _builtins.str instance_id: The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
+        :param _builtins.str instance_type: (String) The type of the instance to which the egress-only rule is applied.
+        :param _builtins.str ipv6_egress_rule_id: (String) The first ID of the resource.
         :param _builtins.str ipv6_egress_rule_name: The name of the resource.
         :param _builtins.str ipv6_gateway_id: The ID of the IPv6 gateway.
-        :param _builtins.str status: The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+        :param _builtins.str status: The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -4024,7 +4220,7 @@ class GetIpv6EgressRulesRuleResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the egress-only rule.
+        (String) The description of the egress-only rule.
         """
         return pulumi.get(self, "description")
 
@@ -4032,7 +4228,7 @@ class GetIpv6EgressRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
+        (String) The ID of the Ipv6 Egress Rule. The value formats as `<ipv6_gateway_id>:<ipv6_egress_rule_id>`.
         """
         return pulumi.get(self, "id")
 
@@ -4040,7 +4236,7 @@ class GetIpv6EgressRulesRuleResult(dict):
     @pulumi.getter(name="instanceId")
     def instance_id(self) -> _builtins.str:
         """
-        The ID of the instance to which the egress-only rule is applied.
+        The ID of the instance that is associated with the IPv6 address to which the egress-only rule is applied.
         """
         return pulumi.get(self, "instance_id")
 
@@ -4048,7 +4244,7 @@ class GetIpv6EgressRulesRuleResult(dict):
     @pulumi.getter(name="instanceType")
     def instance_type(self) -> _builtins.str:
         """
-        The type of the instance to which the egress-only rule is applied.
+        (String) The type of the instance to which the egress-only rule is applied.
         """
         return pulumi.get(self, "instance_type")
 
@@ -4056,7 +4252,7 @@ class GetIpv6EgressRulesRuleResult(dict):
     @pulumi.getter(name="ipv6EgressRuleId")
     def ipv6_egress_rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "ipv6_egress_rule_id")
 
@@ -4080,7 +4276,7 @@ class GetIpv6EgressRulesRuleResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid values: `Available`, `Pending` and `Deleting`.
+        The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -4100,16 +4296,16 @@ class GetIpv6GatewaysGatewayResult(dict):
                  status: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str business_status: The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str description: The description of the IPv6 gateway.
-        :param _builtins.str expired_time: The time when the IPv6 gateway expires.
-        :param _builtins.str id: The ID of the Ipv6 Gateway.
-        :param _builtins.str instance_charge_type: The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
-        :param _builtins.str ipv6_gateway_id: The first ID of the resource.
+        :param _builtins.str business_status: (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str description: (String) The description of the IPv6 gateway.
+        :param _builtins.str expired_time: (String) The time when the IPv6 gateway expires.
+        :param _builtins.str id: (String) The ID of the Ipv6 Gateway.
+        :param _builtins.str instance_charge_type: (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+        :param _builtins.str ipv6_gateway_id: (String) The first ID of the resource.
         :param _builtins.str ipv6_gateway_name: The name of the IPv6 gateway.
-        :param _builtins.str spec: The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
-        :param _builtins.str status: The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+        :param _builtins.str spec: (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+        :param _builtins.str status: The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
         :param _builtins.str vpc_id: The ID of the virtual private cloud (VPC) to which the IPv6 gateway belongs.
         """
         pulumi.set(__self__, "business_status", business_status)
@@ -4128,7 +4324,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
+        (String) The status of the IPv6 gateway. Valid values:`Normal`, `FinancialLocked` and `SecurityLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments. `SecurityLocked`: locked due to security reasons.
         """
         return pulumi.get(self, "business_status")
 
@@ -4136,7 +4332,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -4144,7 +4340,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the IPv6 gateway.
+        (String) The description of the IPv6 gateway.
         """
         return pulumi.get(self, "description")
 
@@ -4152,7 +4348,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the IPv6 gateway expires.
+        (String) The time when the IPv6 gateway expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -4160,7 +4356,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ipv6 Gateway.
+        (String) The ID of the Ipv6 Gateway.
         """
         return pulumi.get(self, "id")
 
@@ -4168,7 +4364,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter(name="instanceChargeType")
     def instance_charge_type(self) -> _builtins.str:
         """
-        The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
+        (String) The metering method of the IPv6 gateway. Valid values: `PayAsYouGo`.
         """
         return pulumi.get(self, "instance_charge_type")
 
@@ -4176,7 +4372,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter(name="ipv6GatewayId")
     def ipv6_gateway_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "ipv6_gateway_id")
 
@@ -4192,7 +4388,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
+        (String) The specification of the IPv6 gateway. Valid values: `Large`, `Medium` and `Small`. `Small` (default): Free Edition. `Medium`: Enterprise Edition . `Large`: Enhanced Enterprise Edition. The throughput capacity of an IPv6 gateway varies based on the edition. For more information, see [Editions of IPv6 gateways](https://www.alibabacloud.com/help/doc-detail/98926.htm).
         """
         return pulumi.get(self, "spec")
 
@@ -4200,7 +4396,7 @@ class GetIpv6GatewaysGatewayResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the IPv6 gateway. Valid values: `Available`, `Deleting`, `Pending`.
+        The status of the resource. Valid values: `Available`, `Deleting`, `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -4225,14 +4421,14 @@ class GetIpv6InternetBandwidthsBandwidthResult(dict):
                  payment_type: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.int bandwidth: The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
-        :param _builtins.str id: The ID of the Ipv6 Internet Bandwidth.
-        :param _builtins.str internet_charge_type: The metering method of the Internet bandwidth resources of the IPv6 gateway.
+        :param _builtins.int bandwidth: (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+        :param _builtins.str id: (String) The ID of the Ipv6 Internet Bandwidth.
+        :param _builtins.str internet_charge_type: (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
         :param _builtins.str ipv6_address_id: The ID of the IPv6 address.
-        :param _builtins.str ipv6_gateway_id: The ID of the IPv6 gateway.
+        :param _builtins.str ipv6_gateway_id: (String) The ID of the IPv6 gateway.
         :param _builtins.str ipv6_internet_bandwidth_id: The ID of the Ipv6 Internet Bandwidth.
-        :param _builtins.str payment_type: The payment type of the resource.
-        :param _builtins.str status: The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+        :param _builtins.str payment_type: (String) The payment type of the resource.
+        :param _builtins.str status: The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
         """
         pulumi.set(__self__, "bandwidth", bandwidth)
         pulumi.set(__self__, "id", id)
@@ -4247,7 +4443,7 @@ class GetIpv6InternetBandwidthsBandwidthResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
+        (Int) The amount of Internet bandwidth resources of the IPv6 address, Unit: `Mbit/s`.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -4255,7 +4451,7 @@ class GetIpv6InternetBandwidthsBandwidthResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Ipv6 Internet Bandwidth.
+        (String) The ID of the Ipv6 Internet Bandwidth.
         """
         return pulumi.get(self, "id")
 
@@ -4263,7 +4459,7 @@ class GetIpv6InternetBandwidthsBandwidthResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The metering method of the Internet bandwidth resources of the IPv6 gateway.
+        (String) The metering method of the Internet bandwidth resources of the IPv6 gateway.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -4279,7 +4475,7 @@ class GetIpv6InternetBandwidthsBandwidthResult(dict):
     @pulumi.getter(name="ipv6GatewayId")
     def ipv6_gateway_id(self) -> _builtins.str:
         """
-        The ID of the IPv6 gateway.
+        (String) The ID of the IPv6 gateway.
         """
         return pulumi.get(self, "ipv6_gateway_id")
 
@@ -4295,7 +4491,7 @@ class GetIpv6InternetBandwidthsBandwidthResult(dict):
     @pulumi.getter(name="paymentType")
     def payment_type(self) -> _builtins.str:
         """
-        The payment type of the resource.
+        (String) The payment type of the resource.
         """
         return pulumi.get(self, "payment_type")
 
@@ -4303,7 +4499,7 @@ class GetIpv6InternetBandwidthsBandwidthResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the resource. Valid values: `Normal`, `FinancialLocked` and `SecurityLocked`.
+        The status of the resource. Valid values: `FinacialLocked`, `Normal`, `SecurityLocked`.
         """
         return pulumi.get(self, "status")
 
@@ -4335,29 +4531,29 @@ class GetNatGatewaysGatewayResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_id: _builtins.str):
         """
-        :param _builtins.str business_status: The state of the NAT gateway.
-        :param _builtins.bool deletion_protection: Indicates whether deletion protection is enabled.
-        :param _builtins.str description: The description of the NAT gateway.
-        :param _builtins.bool ecs_metric_enabled: Indicates whether the traffic monitoring feature is enabled.
-        :param _builtins.str expired_time: The time when the NAT gateway expires.
-        :param Sequence[_builtins.str] forward_table_ids: The ID of the DNAT table.
-        :param _builtins.str id: The ID of the NAT gateway.
-        :param _builtins.str internet_charge_type: The metering method of the NAT gateway.
-        :param Sequence[_builtins.str] ip_lists: The ip address of the bind eip.
-        :param _builtins.str name: Name of the NAT gateway.
-        :param _builtins.str nat_gateway_id: The ID of the NAT gateway.
+        :param _builtins.str business_status: (String) The state of the NAT gateway.
+        :param _builtins.bool deletion_protection: (Bool) Indicates whether deletion protection is enabled.
+        :param _builtins.str description: (String) The description of the NAT gateway.
+        :param _builtins.bool ecs_metric_enabled: (Bool) Indicates whether the traffic monitoring feature is enabled.
+        :param _builtins.str expired_time: (String) The time when the NAT gateway expires.
+        :param Sequence[_builtins.str] forward_table_ids: (List) The ID of the DNAT table.
+        :param _builtins.str id: (String) The ID of the NAT gateway.
+        :param _builtins.str internet_charge_type: (String) The metering method of the NAT gateway.
+        :param Sequence[_builtins.str] ip_lists: (List) The ip address of the bind eip.
+        :param _builtins.str name: (String) Name of the NAT gateway.
+        :param _builtins.str nat_gateway_id: (String) The ID of the NAT gateway.
         :param _builtins.str nat_gateway_name: The name of NAT gateway.
         :param _builtins.str nat_type: The nat type of NAT gateway. Valid values `Enhanced` and `Normal`.
-        :param _builtins.str network_type: (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
+        :param _builtins.str network_type: (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
         :param _builtins.str payment_type: The payment type of NAT gateway. Valid values `PayAsYouGo` and `Subscription`.
         :param _builtins.str resource_group_id: The resource group id of NAT gateway.
-        :param Sequence[_builtins.str] snat_table_ids: The ID of the SNAT table that is associated with the NAT gateway.
-        :param _builtins.str spec: The specification of the NAT gateway.
+        :param Sequence[_builtins.str] snat_table_ids: (List) The ID of the SNAT table that is associated with the NAT gateway.
+        :param _builtins.str spec: (String) The specification of the NAT gateway.
         :param _builtins.str specification: The specification of NAT gateway. Valid values `Middle`, `Large`, `Small` and `XLarge.1`. Default value is `Small`.
         :param _builtins.str status: The status of NAT gateway. Valid values `Available`, `Converting`, `Creating`, `Deleting` and `Modifying`.
         :param Mapping[str, _builtins.str] tags: The tags of NAT gateway.
         :param _builtins.str vpc_id: The ID of the VPC.
-        :param _builtins.str vswitch_id: The ID of the vSwitch to which the NAT gateway belongs.
+        :param _builtins.str vswitch_id: (String) The ID of the vSwitch to which the NAT gateway belongs.
         """
         pulumi.set(__self__, "business_status", business_status)
         pulumi.set(__self__, "deletion_protection", deletion_protection)
@@ -4387,7 +4583,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="businessStatus")
     def business_status(self) -> _builtins.str:
         """
-        The state of the NAT gateway.
+        (String) The state of the NAT gateway.
         """
         return pulumi.get(self, "business_status")
 
@@ -4395,7 +4591,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="deletionProtection")
     def deletion_protection(self) -> _builtins.bool:
         """
-        Indicates whether deletion protection is enabled.
+        (Bool) Indicates whether deletion protection is enabled.
         """
         return pulumi.get(self, "deletion_protection")
 
@@ -4403,7 +4599,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the NAT gateway.
+        (String) The description of the NAT gateway.
         """
         return pulumi.get(self, "description")
 
@@ -4411,7 +4607,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="ecsMetricEnabled")
     def ecs_metric_enabled(self) -> _builtins.bool:
         """
-        Indicates whether the traffic monitoring feature is enabled.
+        (Bool) Indicates whether the traffic monitoring feature is enabled.
         """
         return pulumi.get(self, "ecs_metric_enabled")
 
@@ -4419,7 +4615,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="expiredTime")
     def expired_time(self) -> _builtins.str:
         """
-        The time when the NAT gateway expires.
+        (String) The time when the NAT gateway expires.
         """
         return pulumi.get(self, "expired_time")
 
@@ -4427,7 +4623,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="forwardTableIds")
     def forward_table_ids(self) -> Sequence[_builtins.str]:
         """
-        The ID of the DNAT table.
+        (List) The ID of the DNAT table.
         """
         return pulumi.get(self, "forward_table_ids")
 
@@ -4435,7 +4631,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the NAT gateway.
+        (String) The ID of the NAT gateway.
         """
         return pulumi.get(self, "id")
 
@@ -4443,7 +4639,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="internetChargeType")
     def internet_charge_type(self) -> _builtins.str:
         """
-        The metering method of the NAT gateway.
+        (String) The metering method of the NAT gateway.
         """
         return pulumi.get(self, "internet_charge_type")
 
@@ -4451,7 +4647,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="ipLists")
     def ip_lists(self) -> Sequence[_builtins.str]:
         """
-        The ip address of the bind eip.
+        (List) The ip address of the bind eip.
         """
         return pulumi.get(self, "ip_lists")
 
@@ -4459,7 +4655,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the NAT gateway.
+        (String) Name of the NAT gateway.
         """
         return pulumi.get(self, "name")
 
@@ -4467,7 +4663,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> _builtins.str:
         """
-        The ID of the NAT gateway.
+        (String) The ID of the NAT gateway.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -4491,7 +4687,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="networkType")
     def network_type(self) -> _builtins.str:
         """
-        (Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
+        (String, Available in 1.137.0+) Indicates the type of the created NAT gateway. Valid values `internet` and `intranet`.
         """
         return pulumi.get(self, "network_type")
 
@@ -4515,7 +4711,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="snatTableIds")
     def snat_table_ids(self) -> Sequence[_builtins.str]:
         """
-        The ID of the SNAT table that is associated with the NAT gateway.
+        (List) The ID of the SNAT table that is associated with the NAT gateway.
         """
         return pulumi.get(self, "snat_table_ids")
 
@@ -4523,7 +4719,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter
     def spec(self) -> _builtins.str:
         """
-        The specification of the NAT gateway.
+        (String) The specification of the NAT gateway.
         """
         return pulumi.get(self, "spec")
 
@@ -4563,7 +4759,7 @@ class GetNatGatewaysGatewayResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        The ID of the vSwitch to which the NAT gateway belongs.
+        (String) The ID of the vSwitch to which the NAT gateway belongs.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -4581,15 +4777,15 @@ class GetNatIpCidrsCidrResult(dict):
                  nat_ip_cidr_name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the CIDR block was created.
-        :param _builtins.str id: The ID of the Nat Ip Cidr.
-        :param _builtins.bool is_default: Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
-        :param _builtins.str nat_gateway_id: The ID of the VPC NAT gateway.
-        :param _builtins.str nat_ip_cidr: The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
-        :param _builtins.str nat_ip_cidr_description: NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the`  http:// ` Or `https://` at the beginning.
-        :param _builtins.str nat_ip_cidr_id: NAT IP ADDRESS instance ID.
-        :param _builtins.str nat_ip_cidr_name: NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
-        :param _builtins.str status: The status of the CIDR block of the NAT gateway. If the value is `Available`, the CIDR block is available.
+        :param _builtins.str create_time: (String) The time when the CIDR block was created.
+        :param _builtins.str id: (String) The ID of the Nat Ip Cidr.
+        :param _builtins.bool is_default: (Bool) Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+        :param _builtins.str nat_gateway_id: NAT IP ADDRESS range to the security group of the Kafka VPC NAT gateway instance ID.
+        :param _builtins.str nat_ip_cidr: (String) The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
+        :param _builtins.str nat_ip_cidr_description: (String) NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the `http://` Or `https://` at the beginning.
+        :param _builtins.str nat_ip_cidr_id: (String) NAT IP ADDRESS instance ID.
+        :param _builtins.str nat_ip_cidr_name: The name of the CIDR block that you want to query. Support up to `20`.
+        :param _builtins.str status: The status of the NAT IP address. Valid values:`Available`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -4605,7 +4801,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the CIDR block was created.
+        (String) The time when the CIDR block was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -4613,7 +4809,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Nat Ip Cidr.
+        (String) The ID of the Nat Ip Cidr.
         """
         return pulumi.get(self, "id")
 
@@ -4621,7 +4817,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
         """
-        Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+        (Bool) Whether it is the default NAT IP ADDRESS. Valid values:`true` or `false`.`true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
         """
         return pulumi.get(self, "is_default")
 
@@ -4629,7 +4825,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> _builtins.str:
         """
-        The ID of the VPC NAT gateway.
+        NAT IP ADDRESS range to the security group of the Kafka VPC NAT gateway instance ID.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -4637,7 +4833,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter(name="natIpCidr")
     def nat_ip_cidr(self) -> _builtins.str:
         """
-        The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
+        (String) The NAT CIDR block to be created. The CIDR block must meet the following conditions: It must be `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, or one of their subnets. The subnet mask must be `16` to `32` bits in lengths. To use a public CIDR block as the NAT CIDR block, the VPC to which the VPC NAT gateway belongs must be authorized to use public CIDR blocks. For more information, see [Create a VPC NAT gateway](https://www.alibabacloud.com/help/doc-detail/268230.htm).
         """
         return pulumi.get(self, "nat_ip_cidr")
 
@@ -4645,7 +4841,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter(name="natIpCidrDescription")
     def nat_ip_cidr_description(self) -> _builtins.str:
         """
-        NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the`  http:// ` Or `https://` at the beginning.
+        (String) NAT IP ADDRESS range to the description of. Length is from `2` to `256` characters, must start with a letter or the Chinese at the beginning, but not at the `http://` Or `https://` at the beginning.
         """
         return pulumi.get(self, "nat_ip_cidr_description")
 
@@ -4653,7 +4849,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter(name="natIpCidrId")
     def nat_ip_cidr_id(self) -> _builtins.str:
         """
-        NAT IP ADDRESS instance ID.
+        (String) NAT IP ADDRESS instance ID.
         """
         return pulumi.get(self, "nat_ip_cidr_id")
 
@@ -4661,7 +4857,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter(name="natIpCidrName")
     def nat_ip_cidr_name(self) -> _builtins.str:
         """
-        NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
+        The name of the CIDR block that you want to query. Support up to `20`.
         """
         return pulumi.get(self, "nat_ip_cidr_name")
 
@@ -4669,7 +4865,7 @@ class GetNatIpCidrsCidrResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the CIDR block of the NAT gateway. If the value is `Available`, the CIDR block is available.
+        The status of the NAT IP address. Valid values:`Available`.
         """
         return pulumi.get(self, "status")
 
@@ -4687,14 +4883,14 @@ class GetNatIpsIpResult(dict):
                  nat_ip_name: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Nat Ip.
-        :param _builtins.bool is_default: Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
-        :param _builtins.str nat_gateway_id: The ID of the Virtual Private Cloud (VPC) NAT gateway to which the NAT IP address belongs.
-        :param _builtins.str nat_ip: The NAT IP address that is queried.
-        :param _builtins.str nat_ip_cidr: The CIDR block to which the NAT IP address belongs.
-        :param _builtins.str nat_ip_description: The description of the NAT IP address.
-        :param _builtins.str nat_ip_id: The ID of the NAT IP address.
-        :param _builtins.str nat_ip_name: The name of the NAT IP address.
+        :param _builtins.str id: (String) The ID of the Nat Ip.
+        :param _builtins.bool is_default: (Bool) Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+        :param _builtins.str nat_gateway_id: The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
+        :param _builtins.str nat_ip: (String) The NAT IP address that is queried.
+        :param _builtins.str nat_ip_cidr: NAT IP ADDRESS of the address segment.
+        :param _builtins.str nat_ip_description: (String) The description of the NAT IP address.
+        :param _builtins.str nat_ip_id: (String) The ID of the NAT IP address.
+        :param _builtins.str nat_ip_name: NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
         :param _builtins.str status: The status of the NAT IP address. Valid values: `Available`, `Deleting` and `Creating`.
         """
         pulumi.set(__self__, "id", id)
@@ -4711,7 +4907,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Nat Ip.
+        (String) The ID of the Nat Ip.
         """
         return pulumi.get(self, "id")
 
@@ -4719,7 +4915,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter(name="isDefault")
     def is_default(self) -> _builtins.bool:
         """
-        Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
+        (Bool) Indicates whether the BGP Group is the default NAT IP ADDRESS. Valid values: `true`: is the default NAT IP ADDRESS. `false`: it is not the default NAT IP ADDRESS.
         """
         return pulumi.get(self, "is_default")
 
@@ -4727,7 +4923,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter(name="natGatewayId")
     def nat_gateway_id(self) -> _builtins.str:
         """
-        The ID of the Virtual Private Cloud (VPC) NAT gateway to which the NAT IP address belongs.
+        The ID of the Virtual Private Cloud (VPC) NAT gateway for which you want to create the NAT IP address.
         """
         return pulumi.get(self, "nat_gateway_id")
 
@@ -4735,7 +4931,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter(name="natIp")
     def nat_ip(self) -> _builtins.str:
         """
-        The NAT IP address that is queried.
+        (String) The NAT IP address that is queried.
         """
         return pulumi.get(self, "nat_ip")
 
@@ -4743,7 +4939,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter(name="natIpCidr")
     def nat_ip_cidr(self) -> _builtins.str:
         """
-        The CIDR block to which the NAT IP address belongs.
+        NAT IP ADDRESS of the address segment.
         """
         return pulumi.get(self, "nat_ip_cidr")
 
@@ -4751,7 +4947,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter(name="natIpDescription")
     def nat_ip_description(self) -> _builtins.str:
         """
-        The description of the NAT IP address.
+        (String) The description of the NAT IP address.
         """
         return pulumi.get(self, "nat_ip_description")
 
@@ -4759,7 +4955,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter(name="natIpId")
     def nat_ip_id(self) -> _builtins.str:
         """
-        The ID of the NAT IP address.
+        (String) The ID of the NAT IP address.
         """
         return pulumi.get(self, "nat_ip_id")
 
@@ -4767,7 +4963,7 @@ class GetNatIpsIpResult(dict):
     @pulumi.getter(name="natIpName")
     def nat_ip_name(self) -> _builtins.str:
         """
-        The name of the NAT IP address.
+        NAT IP ADDRESS the name of the root directory. Length is from `2` to `128` characters, must start with a letter or the Chinese at the beginning can contain numbers, half a period (.), underscore (_) and dash (-). But do not start with `http://` or `https://` at the beginning.
         """
         return pulumi.get(self, "nat_ip_name")
 
@@ -4793,14 +4989,14 @@ class GetNetworkAclsAclResult(dict):
                  status: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str description: Description of network ACL information.
+        :param _builtins.str description: (String) Description of the entry direction rule.
         :param Sequence['GetNetworkAclsAclEgressAclEntryArgs'] egress_acl_entries: Output direction rule information.
-        :param _builtins.str id: The ID of the Network Acl.
+        :param _builtins.str id: (String) The ID of the Network Acl.
         :param Sequence['GetNetworkAclsAclIngressAclEntryArgs'] ingress_acl_entries: Entry direction rule information.
-        :param _builtins.str network_acl_id: The first ID of the resource.
+        :param _builtins.str network_acl_id: (String) The first ID of the resource.
         :param _builtins.str network_acl_name: The name of the network ACL.
         :param Sequence['GetNetworkAclsAclResourceArgs'] resources: The associated resource.
-        :param _builtins.str status: The state of the network ACL.
+        :param _builtins.str status: The state of the network ACL. Valid values: `Available` and `Modifying`.
         :param _builtins.str vpc_id: The ID of the associated VPC.
         """
         pulumi.set(__self__, "description", description)
@@ -4817,7 +5013,7 @@ class GetNetworkAclsAclResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of network ACL information.
+        (String) Description of the entry direction rule.
         """
         return pulumi.get(self, "description")
 
@@ -4833,7 +5029,7 @@ class GetNetworkAclsAclResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Network Acl.
+        (String) The ID of the Network Acl.
         """
         return pulumi.get(self, "id")
 
@@ -4849,7 +5045,7 @@ class GetNetworkAclsAclResult(dict):
     @pulumi.getter(name="networkAclId")
     def network_acl_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "network_acl_id")
 
@@ -4873,7 +5069,7 @@ class GetNetworkAclsAclResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The state of the network ACL.
+        The state of the network ACL. Valid values: `Available` and `Modifying`.
         """
         return pulumi.get(self, "status")
 
@@ -4896,12 +5092,12 @@ class GetNetworkAclsAclEgressAclEntryResult(dict):
                  port: _builtins.str,
                  protocol: _builtins.str):
         """
-        :param _builtins.str description: Give the description information of the direction rule.
-        :param _builtins.str destination_cidr_ip: The destination address segment.
-        :param _builtins.str network_acl_entry_name: The name of the entry for the direction rule.
-        :param _builtins.str policy: The  authorization policy.
-        :param _builtins.str port: Destination port range.
-        :param _builtins.str protocol: Transport  layer protocol.
+        :param _builtins.str description: (String) Description of the entry direction rule.
+        :param _builtins.str destination_cidr_ip: (String) The destination address segment.
+        :param _builtins.str network_acl_entry_name: (String) The name of the entry direction rule entry.
+        :param _builtins.str policy: (String) The authorization policy.
+        :param _builtins.str port: (String) Source port range.
+        :param _builtins.str protocol: (String) Transport layer protocol.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "destination_cidr_ip", destination_cidr_ip)
@@ -4914,7 +5110,7 @@ class GetNetworkAclsAclEgressAclEntryResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Give the description information of the direction rule.
+        (String) Description of the entry direction rule.
         """
         return pulumi.get(self, "description")
 
@@ -4922,7 +5118,7 @@ class GetNetworkAclsAclEgressAclEntryResult(dict):
     @pulumi.getter(name="destinationCidrIp")
     def destination_cidr_ip(self) -> _builtins.str:
         """
-        The destination address segment.
+        (String) The destination address segment.
         """
         return pulumi.get(self, "destination_cidr_ip")
 
@@ -4930,7 +5126,7 @@ class GetNetworkAclsAclEgressAclEntryResult(dict):
     @pulumi.getter(name="networkAclEntryName")
     def network_acl_entry_name(self) -> _builtins.str:
         """
-        The name of the entry for the direction rule.
+        (String) The name of the entry direction rule entry.
         """
         return pulumi.get(self, "network_acl_entry_name")
 
@@ -4938,7 +5134,7 @@ class GetNetworkAclsAclEgressAclEntryResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The  authorization policy.
+        (String) The authorization policy.
         """
         return pulumi.get(self, "policy")
 
@@ -4946,7 +5142,7 @@ class GetNetworkAclsAclEgressAclEntryResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        Destination port range.
+        (String) Source port range.
         """
         return pulumi.get(self, "port")
 
@@ -4954,7 +5150,7 @@ class GetNetworkAclsAclEgressAclEntryResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Transport  layer protocol.
+        (String) Transport layer protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -4969,12 +5165,12 @@ class GetNetworkAclsAclIngressAclEntryResult(dict):
                  protocol: _builtins.str,
                  source_cidr_ip: _builtins.str):
         """
-        :param _builtins.str description: Description of the entry direction rule.
-        :param _builtins.str network_acl_entry_name: The name of the entry direction rule entry.
-        :param _builtins.str policy: The authorization policy.
-        :param _builtins.str port: Source port range.
-        :param _builtins.str protocol: Transport layer protocol.
-        :param _builtins.str source_cidr_ip: The source address field.
+        :param _builtins.str description: (String) Description of the entry direction rule.
+        :param _builtins.str network_acl_entry_name: (String) The name of the entry direction rule entry.
+        :param _builtins.str policy: (String) The authorization policy.
+        :param _builtins.str port: (String) Source port range.
+        :param _builtins.str protocol: (String) Transport layer protocol.
+        :param _builtins.str source_cidr_ip: (String) The source address field.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "network_acl_entry_name", network_acl_entry_name)
@@ -4987,7 +5183,7 @@ class GetNetworkAclsAclIngressAclEntryResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the entry direction rule.
+        (String) Description of the entry direction rule.
         """
         return pulumi.get(self, "description")
 
@@ -4995,7 +5191,7 @@ class GetNetworkAclsAclIngressAclEntryResult(dict):
     @pulumi.getter(name="networkAclEntryName")
     def network_acl_entry_name(self) -> _builtins.str:
         """
-        The name of the entry direction rule entry.
+        (String) The name of the entry direction rule entry.
         """
         return pulumi.get(self, "network_acl_entry_name")
 
@@ -5003,7 +5199,7 @@ class GetNetworkAclsAclIngressAclEntryResult(dict):
     @pulumi.getter
     def policy(self) -> _builtins.str:
         """
-        The authorization policy.
+        (String) The authorization policy.
         """
         return pulumi.get(self, "policy")
 
@@ -5011,7 +5207,7 @@ class GetNetworkAclsAclIngressAclEntryResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.str:
         """
-        Source port range.
+        (String) Source port range.
         """
         return pulumi.get(self, "port")
 
@@ -5019,7 +5215,7 @@ class GetNetworkAclsAclIngressAclEntryResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        Transport layer protocol.
+        (String) Transport layer protocol.
         """
         return pulumi.get(self, "protocol")
 
@@ -5027,7 +5223,7 @@ class GetNetworkAclsAclIngressAclEntryResult(dict):
     @pulumi.getter(name="sourceCidrIp")
     def source_cidr_ip(self) -> _builtins.str:
         """
-        The source address field.
+        (String) The source address field.
         """
         return pulumi.get(self, "source_cidr_ip")
 
@@ -5040,8 +5236,8 @@ class GetNetworkAclsAclResourceResult(dict):
                  status: _builtins.str):
         """
         :param _builtins.str resource_id: The ID of the associated resource.
-        :param _builtins.str resource_type: The type of the associated resource.
-        :param _builtins.str status: The state of the associated resource.
+        :param _builtins.str resource_type: The type of the associated resource. Valid values `VSwitch`. `resource_type` and `resource_id` need to be specified at the same time to take effect.
+        :param _builtins.str status: The state of the network ACL. Valid values: `Available` and `Modifying`.
         """
         pulumi.set(__self__, "resource_id", resource_id)
         pulumi.set(__self__, "resource_type", resource_type)
@@ -5059,7 +5255,7 @@ class GetNetworkAclsAclResourceResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The type of the associated resource.
+        The type of the associated resource. Valid values `VSwitch`. `resource_type` and `resource_id` need to be specified at the same time to take effect.
         """
         return pulumi.get(self, "resource_type")
 
@@ -5067,7 +5263,7 @@ class GetNetworkAclsAclResourceResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The state of the associated resource.
+        The state of the network ACL. Valid values: `Available` and `Modifying`.
         """
         return pulumi.get(self, "status")
 
@@ -5098,26 +5294,26 @@ class GetNetworksVpcResult(dict):
                  vswitch_ids: Sequence[_builtins.str]):
         """
         :param _builtins.str cidr_block: Filter results by a specific CIDR block. For example: "172.16.0.0/12".
-        :param _builtins.str creation_time: Time of creation.
-        :param _builtins.str description: Description of the VPC
+        :param _builtins.str creation_time: (String) Time of creation.
+        :param _builtins.str description: (String) Description of the VPC
         :param _builtins.str dhcp_options_set_id: The ID of dhcp options set.
-        :param _builtins.str dhcp_options_set_status: The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
-        :param _builtins.str dns_hostname_status: Indicates whether the Domain Name System (DNS) feature is enabled.
-        :param _builtins.str id: ID of the VPC.
-        :param _builtins.str ipv6_cidr_block: The IPv6 CIDR block of the VPC.
+        :param _builtins.str dhcp_options_set_status: (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+        :param _builtins.str dns_hostname_status: (String) Indicates whether the Domain Name System (DNS) feature is enabled.
+        :param _builtins.str id: (String) ID of the VPC.
+        :param _builtins.str ipv6_cidr_block: (String) The IPv6 CIDR block of the VPC.
         :param _builtins.bool is_default: Indicate whether the VPC is the default one in the specified region.
-        :param _builtins.str region_id: ID of the region where the VPC is located.
+        :param _builtins.str region_id: (String) ID of the region where the VPC is located.
         :param _builtins.str resource_group_id: The Id of resource group which VPC belongs.
-        :param _builtins.str route_table_id: Route table ID of the VRouter.
-        :param _builtins.str router_id: The ID of the VRouter.
-        :param Sequence[_builtins.str] secondary_cidr_blocks: A list of secondary IPv4 CIDR blocks of the VPC.
-        :param _builtins.str status: Filter results by a specific status. Valid value are `Pending` and `Available`.
+        :param _builtins.str route_table_id: (String) Route table ID of the VRouter.
+        :param _builtins.str router_id: (String) The ID of the VRouter.
+        :param Sequence[_builtins.str] secondary_cidr_blocks: (List) A list of secondary IPv4 CIDR blocks of the VPC.
+        :param _builtins.str status: Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
-        :param Sequence[_builtins.str] user_cidrs: A list of user CIDRs.
-        :param _builtins.str vpc_id: ID of the VPC.
+        :param Sequence[_builtins.str] user_cidrs: (List) A list of user CIDRs.
+        :param _builtins.str vpc_id: (String) ID of the VPC.
         :param _builtins.str vpc_name: The name of the VPC.
-        :param _builtins.str vrouter_id: ID of the VRouter.
-        :param Sequence[_builtins.str] vswitch_ids: List of vSwitch IDs in the specified VPC
+        :param _builtins.str vrouter_id: (String) ID of the VRouter.
+        :param Sequence[_builtins.str] vswitch_ids: (List) List of vSwitch IDs in the specified VPC
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -5153,7 +5349,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Time of creation.
+        (String) Time of creation.
         """
         return pulumi.get(self, "creation_time")
 
@@ -5161,7 +5357,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the VPC
+        (String) Description of the VPC
         """
         return pulumi.get(self, "description")
 
@@ -5177,7 +5373,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="dhcpOptionsSetStatus")
     def dhcp_options_set_status(self) -> _builtins.str:
         """
-        The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
+        (String) The status of the DHCP options set. Valid values: `Available`, `InUse`, `Deleted`, `Pending`.
         """
         return pulumi.get(self, "dhcp_options_set_status")
 
@@ -5185,7 +5381,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="dnsHostnameStatus")
     def dns_hostname_status(self) -> _builtins.str:
         """
-        Indicates whether the Domain Name System (DNS) feature is enabled.
+        (String) Indicates whether the Domain Name System (DNS) feature is enabled.
         """
         return pulumi.get(self, "dns_hostname_status")
 
@@ -5193,7 +5389,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the VPC.
+        (String) ID of the VPC.
         """
         return pulumi.get(self, "id")
 
@@ -5201,7 +5397,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="ipv6CidrBlock")
     def ipv6_cidr_block(self) -> _builtins.str:
         """
-        The IPv6 CIDR block of the VPC.
+        (String) The IPv6 CIDR block of the VPC.
         """
         return pulumi.get(self, "ipv6_cidr_block")
 
@@ -5217,7 +5413,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        ID of the region where the VPC is located.
+        (String) ID of the region where the VPC is located.
         """
         return pulumi.get(self, "region_id")
 
@@ -5233,7 +5429,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> _builtins.str:
         """
-        Route table ID of the VRouter.
+        (String) Route table ID of the VRouter.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -5241,7 +5437,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="routerId")
     def router_id(self) -> _builtins.str:
         """
-        The ID of the VRouter.
+        (String) The ID of the VRouter.
         """
         return pulumi.get(self, "router_id")
 
@@ -5249,7 +5445,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="secondaryCidrBlocks")
     def secondary_cidr_blocks(self) -> Sequence[_builtins.str]:
         """
-        A list of secondary IPv4 CIDR blocks of the VPC.
+        (List) A list of secondary IPv4 CIDR blocks of the VPC.
         """
         return pulumi.get(self, "secondary_cidr_blocks")
 
@@ -5257,7 +5453,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        Filter results by a specific status. Valid value are `Pending` and `Available`.
+        Filter results by a specific status. Valid value are `Pending` and `Available`. Valid values: `Available`, `Pending`.
         """
         return pulumi.get(self, "status")
 
@@ -5273,7 +5469,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="userCidrs")
     def user_cidrs(self) -> Sequence[_builtins.str]:
         """
-        A list of user CIDRs.
+        (List) A list of user CIDRs.
         """
         return pulumi.get(self, "user_cidrs")
 
@@ -5281,7 +5477,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        ID of the VPC.
+        (String) ID of the VPC.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -5297,7 +5493,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="vrouterId")
     def vrouter_id(self) -> _builtins.str:
         """
-        ID of the VRouter.
+        (String) ID of the VRouter.
         """
         return pulumi.get(self, "vrouter_id")
 
@@ -5305,7 +5501,7 @@ class GetNetworksVpcResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        List of vSwitch IDs in the specified VPC
+        (List) List of vSwitch IDs in the specified VPC
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -5322,14 +5518,14 @@ class GetPbrRouteEntriesEntryResult(dict):
                  vpn_gateway_id: _builtins.str,
                  weight: _builtins.int):
         """
-        :param _builtins.str create_time: The creation time of the VPN Pbr Route Entry.
-        :param _builtins.str id: The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
-        :param _builtins.str next_hop: The next hop of the policy-based route.
-        :param _builtins.str route_dest: The destination CIDR block of the policy-based route.
-        :param _builtins.str route_source: The source CIDR block of the policy-based route.
-        :param _builtins.str status: The status of the VPN Pbr Route Entry.
+        :param _builtins.str create_time: (String) The creation time of the VPN Pbr Route Entry.
+        :param _builtins.str id: (String) The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
+        :param _builtins.str next_hop: (String) The next hop of the policy-based route.
+        :param _builtins.str route_dest: (String) The destination CIDR block of the policy-based route.
+        :param _builtins.str route_source: (String) The source CIDR block of the policy-based route.
+        :param _builtins.str status: (String) The status of the VPN Pbr Route Entry.
         :param _builtins.str vpn_gateway_id: The ID of the VPN gateway.
-        :param _builtins.int weight: The weight of the policy-based route. Valid values: 0 and 100.
+        :param _builtins.int weight: (Int) The weight of the policy-based route. Valid values: `0` and `100`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "id", id)
@@ -5344,7 +5540,7 @@ class GetPbrRouteEntriesEntryResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the VPN Pbr Route Entry.
+        (String) The creation time of the VPN Pbr Route Entry.
         """
         return pulumi.get(self, "create_time")
 
@@ -5352,7 +5548,7 @@ class GetPbrRouteEntriesEntryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
+        (String) The id of the vpn pbr route entry. The value formats as `<vpn_gateway_id>:<next_hop>:<route_source>:<route_dest>`.
         """
         return pulumi.get(self, "id")
 
@@ -5360,7 +5556,7 @@ class GetPbrRouteEntriesEntryResult(dict):
     @pulumi.getter(name="nextHop")
     def next_hop(self) -> _builtins.str:
         """
-        The next hop of the policy-based route.
+        (String) The next hop of the policy-based route.
         """
         return pulumi.get(self, "next_hop")
 
@@ -5368,7 +5564,7 @@ class GetPbrRouteEntriesEntryResult(dict):
     @pulumi.getter(name="routeDest")
     def route_dest(self) -> _builtins.str:
         """
-        The destination CIDR block of the policy-based route.
+        (String) The destination CIDR block of the policy-based route.
         """
         return pulumi.get(self, "route_dest")
 
@@ -5376,7 +5572,7 @@ class GetPbrRouteEntriesEntryResult(dict):
     @pulumi.getter(name="routeSource")
     def route_source(self) -> _builtins.str:
         """
-        The source CIDR block of the policy-based route.
+        (String) The source CIDR block of the policy-based route.
         """
         return pulumi.get(self, "route_source")
 
@@ -5384,7 +5580,7 @@ class GetPbrRouteEntriesEntryResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the VPN Pbr Route Entry.
+        (String) The status of the VPN Pbr Route Entry.
         """
         return pulumi.get(self, "status")
 
@@ -5400,7 +5596,7 @@ class GetPbrRouteEntriesEntryResult(dict):
     @pulumi.getter
     def weight(self) -> _builtins.int:
         """
-        The weight of the policy-based route. Valid values: 0 and 100.
+        (Int) The weight of the policy-based route. Valid values: `0` and `100`.
         """
         return pulumi.get(self, "weight")
 
@@ -5420,14 +5616,14 @@ class GetPeerConnectionsConnectionResult(dict):
                  status: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.int accepting_ali_uid: The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
-        :param _builtins.str accepting_region_id: The region ID of the recipient of the VPC peering connection to be created.
-        :param _builtins.str accepting_vpc_id: The VPC ID of the receiving end of the VPC peer connection.
-        :param _builtins.int bandwidth: The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
-        :param _builtins.str create_time: The creation time of the resource.
-        :param _builtins.str description: The description of the VPC peer connection to be created.
-        :param _builtins.str id: The ID of the PeerConnection.
-        :param _builtins.str peer_connection_id: The first ID of the resource.
+        :param _builtins.int accepting_ali_uid: (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
+        :param _builtins.str accepting_region_id: (String) The region ID of the recipient of the VPC peering connection to be created.
+        :param _builtins.str accepting_vpc_id: (String) The VPC ID of the receiving end of the VPC peer connection.
+        :param _builtins.int bandwidth: (Int) The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
+        :param _builtins.str create_time: (String) The creation time of the resource.
+        :param _builtins.str description: (String) The description of the VPC peer connection to be created.
+        :param _builtins.str id: (String) The ID of the PeerConnection.
+        :param _builtins.str peer_connection_id: (String) The first ID of the resource.
         :param _builtins.str peer_connection_name: The name of the resource.
         :param _builtins.str status: The status of the resource. Valid values: `Accepting`, `Activated`, `Creating`, `Deleted`, `Deleting`, `Expired`, `Rejected`, `Updating`.
         :param _builtins.str vpc_id: The ID of the requester VPC.
@@ -5448,7 +5644,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter(name="acceptingAliUid")
     def accepting_ali_uid(self) -> _builtins.int:
         """
-        The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
+        (Int) The ID of the Alibaba Cloud account (primary account) of the receiving end of the VPC peering connection to be created.
         """
         return pulumi.get(self, "accepting_ali_uid")
 
@@ -5456,7 +5652,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter(name="acceptingRegionId")
     def accepting_region_id(self) -> _builtins.str:
         """
-        The region ID of the recipient of the VPC peering connection to be created.
+        (String) The region ID of the recipient of the VPC peering connection to be created.
         """
         return pulumi.get(self, "accepting_region_id")
 
@@ -5464,7 +5660,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter(name="acceptingVpcId")
     def accepting_vpc_id(self) -> _builtins.str:
         """
-        The VPC ID of the receiving end of the VPC peer connection.
+        (String) The VPC ID of the receiving end of the VPC peer connection.
         """
         return pulumi.get(self, "accepting_vpc_id")
 
@@ -5472,7 +5668,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter
     def bandwidth(self) -> _builtins.int:
         """
-        The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
+        (Int) The bandwidth of the VPC peering connection to be modified. Unit: Mbps.
         """
         return pulumi.get(self, "bandwidth")
 
@@ -5480,7 +5676,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The creation time of the resource.
+        (String) The creation time of the resource.
         """
         return pulumi.get(self, "create_time")
 
@@ -5488,7 +5684,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the VPC peer connection to be created.
+        (String) The description of the VPC peer connection to be created.
         """
         return pulumi.get(self, "description")
 
@@ -5496,7 +5692,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the PeerConnection.
+        (String) The ID of the PeerConnection.
         """
         return pulumi.get(self, "id")
 
@@ -5504,7 +5700,7 @@ class GetPeerConnectionsConnectionResult(dict):
     @pulumi.getter(name="peerConnectionId")
     def peer_connection_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "peer_connection_id")
 
@@ -5546,15 +5742,15 @@ class GetPrefixListsListResult(dict):
                  prefix_list_name: _builtins.str,
                  share_type: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the prefix list was created.
+        :param _builtins.str create_time: (String) The time when the prefix list was created.
         :param Sequence['GetPrefixListsListEntryArgs'] entrys: The CIDR address block list of the prefix list.
-        :param _builtins.str id: The ID of the Prefix List.
-        :param _builtins.str ip_version: The IP version of the prefix list.
-        :param _builtins.int max_entries: The maximum number of entries for CIDR address blocks in the prefix list.
-        :param _builtins.str prefix_list_description: The description of the prefix list.
-        :param _builtins.str prefix_list_id: The ID of the query Prefix List.
+        :param _builtins.str id: (String) The ID of the Prefix List.
+        :param _builtins.str ip_version: (String) The IP version of the prefix list.
+        :param _builtins.int max_entries: (Int) The maximum number of entries for CIDR address blocks in the prefix list.
+        :param _builtins.str prefix_list_description: (String) The description of the prefix list.
+        :param _builtins.str prefix_list_id: (String) The ID of the query Prefix List.
         :param _builtins.str prefix_list_name: The name of the prefix list.
-        :param _builtins.str share_type: The share type of the prefix list.
+        :param _builtins.str share_type: (String) The share type of the prefix list.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "entrys", entrys)
@@ -5570,7 +5766,7 @@ class GetPrefixListsListResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the prefix list was created.
+        (String) The time when the prefix list was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -5586,7 +5782,7 @@ class GetPrefixListsListResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Prefix List.
+        (String) The ID of the Prefix List.
         """
         return pulumi.get(self, "id")
 
@@ -5594,7 +5790,7 @@ class GetPrefixListsListResult(dict):
     @pulumi.getter(name="ipVersion")
     def ip_version(self) -> _builtins.str:
         """
-        The IP version of the prefix list.
+        (String) The IP version of the prefix list.
         """
         return pulumi.get(self, "ip_version")
 
@@ -5602,7 +5798,7 @@ class GetPrefixListsListResult(dict):
     @pulumi.getter(name="maxEntries")
     def max_entries(self) -> _builtins.int:
         """
-        The maximum number of entries for CIDR address blocks in the prefix list.
+        (Int) The maximum number of entries for CIDR address blocks in the prefix list.
         """
         return pulumi.get(self, "max_entries")
 
@@ -5610,7 +5806,7 @@ class GetPrefixListsListResult(dict):
     @pulumi.getter(name="prefixListDescription")
     def prefix_list_description(self) -> _builtins.str:
         """
-        The description of the prefix list.
+        (String) The description of the prefix list.
         """
         return pulumi.get(self, "prefix_list_description")
 
@@ -5618,7 +5814,7 @@ class GetPrefixListsListResult(dict):
     @pulumi.getter(name="prefixListId")
     def prefix_list_id(self) -> _builtins.str:
         """
-        The ID of the query Prefix List.
+        (String) The ID of the query Prefix List.
         """
         return pulumi.get(self, "prefix_list_id")
 
@@ -5634,7 +5830,7 @@ class GetPrefixListsListResult(dict):
     @pulumi.getter(name="shareType")
     def share_type(self) -> _builtins.str:
         """
-        The share type of the prefix list.
+        (String) The share type of the prefix list.
         """
         return pulumi.get(self, "share_type")
 
@@ -5645,8 +5841,8 @@ class GetPrefixListsListEntryResult(dict):
                  cidr: _builtins.str,
                  description: _builtins.str):
         """
-        :param _builtins.str cidr: The CIDR address block of the prefix list.
-        :param _builtins.str description: The description of the cidr entry.
+        :param _builtins.str cidr: (String) The CIDR address block of the prefix list.
+        :param _builtins.str description: (String) The description of the cidr entry.
         """
         pulumi.set(__self__, "cidr", cidr)
         pulumi.set(__self__, "description", description)
@@ -5655,7 +5851,7 @@ class GetPrefixListsListEntryResult(dict):
     @pulumi.getter
     def cidr(self) -> _builtins.str:
         """
-        The CIDR address block of the prefix list.
+        (String) The CIDR address block of the prefix list.
         """
         return pulumi.get(self, "cidr")
 
@@ -5663,7 +5859,7 @@ class GetPrefixListsListEntryResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the cidr entry.
+        (String) The description of the cidr entry.
         """
         return pulumi.get(self, "description")
 
@@ -5680,12 +5876,12 @@ class GetPublicIpAddressPoolCidrBlocksBlockResult(dict):
                  used_ip_num: _builtins.int):
         """
         :param _builtins.str cidr_block: The CIDR block.
-        :param _builtins.str create_time: The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
-        :param _builtins.str id: The ID of the Public Ip Address Pool Cidr Block.
+        :param _builtins.str create_time: (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+        :param _builtins.str id: (String) The ID of the Public Ip Address Pool Cidr Block.
         :param _builtins.str public_ip_address_pool_id: The ID of the Vpc Public IP address pool.
         :param _builtins.str status: The status of the CIDR block in the Vpc Public IP address pool. Valid values: `Created`, `Modifying`, `Deleting`.
-        :param _builtins.int total_ip_num: The number of occupied IP addresses in the CIDR block.
-        :param _builtins.int used_ip_num: The total number of available IP addresses in the CIDR block.
+        :param _builtins.int total_ip_num: (Int) The number of occupied IP addresses in the CIDR block.
+        :param _builtins.int used_ip_num: (Int) The total number of available IP addresses in the CIDR block.
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "create_time", create_time)
@@ -5707,7 +5903,7 @@ class GetPublicIpAddressPoolCidrBlocksBlockResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+        (String) The time when the CIDR block was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
         """
         return pulumi.get(self, "create_time")
 
@@ -5715,7 +5911,7 @@ class GetPublicIpAddressPoolCidrBlocksBlockResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Public Ip Address Pool Cidr Block.
+        (String) The ID of the Public Ip Address Pool Cidr Block.
         """
         return pulumi.get(self, "id")
 
@@ -5739,7 +5935,7 @@ class GetPublicIpAddressPoolCidrBlocksBlockResult(dict):
     @pulumi.getter(name="totalIpNum")
     def total_ip_num(self) -> _builtins.int:
         """
-        The number of occupied IP addresses in the CIDR block.
+        (Int) The number of occupied IP addresses in the CIDR block.
         """
         return pulumi.get(self, "total_ip_num")
 
@@ -5747,7 +5943,7 @@ class GetPublicIpAddressPoolCidrBlocksBlockResult(dict):
     @pulumi.getter(name="usedIpNum")
     def used_ip_num(self) -> _builtins.int:
         """
-        The total number of available IP addresses in the CIDR block.
+        (Int) The total number of available IP addresses in the CIDR block.
         """
         return pulumi.get(self, "used_ip_num")
 
@@ -5768,18 +5964,18 @@ class GetPublicIpAddressPoolsPoolResult(dict):
                  used_ip_num: _builtins.int,
                  user_type: _builtins.str):
         """
-        :param _builtins.str create_time: The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
-        :param _builtins.str description: The description of the Vpc Public Ip Address Pool.
-        :param _builtins.str id: The ID of the Vpc Public Ip Address Pool.
-        :param _builtins.bool ip_address_remaining: Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
-        :param _builtins.str isp: The Internet service provider.
-        :param _builtins.str public_ip_address_pool_id: The ID of the Vpc Public Ip Address Pool.
-        :param _builtins.str public_ip_address_pool_name: The name of the Vpc Public Ip Address Pool.
-        :param _builtins.str region_id: The region ID of the Vpc Public Ip Address Pool.
-        :param _builtins.str status: The status of the Vpc Public Ip Address Pool.
-        :param _builtins.int total_ip_num: The total number of IP addresses in the Vpc Public Ip Address Pool.
-        :param _builtins.int used_ip_num: The number of occupied IP addresses in the Vpc Public Ip Address Pool.
-        :param _builtins.str user_type: The user type.
+        :param _builtins.str create_time: (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+        :param _builtins.str description: (String) The description of the Vpc Public Ip Address Pool.
+        :param _builtins.str id: (String) The ID of the Vpc Public Ip Address Pool.
+        :param _builtins.bool ip_address_remaining: (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+        :param _builtins.str isp: The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
+        :param _builtins.str public_ip_address_pool_id: (String) The ID of the Vpc Public Ip Address Pool.
+        :param _builtins.str public_ip_address_pool_name: The name of the VPC Public IP address pool.
+        :param _builtins.str region_id: (String) The region ID of the Vpc Public Ip Address Pool.
+        :param _builtins.str status: The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
+        :param _builtins.int total_ip_num: (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
+        :param _builtins.int used_ip_num: (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+        :param _builtins.str user_type: (String) The user type.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "description", description)
@@ -5798,7 +5994,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
+        (String) The time when the Vpc Public Ip Address Pool was created. The time is displayed in YYYY-MM-DDThh:mm:ssZ format.
         """
         return pulumi.get(self, "create_time")
 
@@ -5806,7 +6002,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the Vpc Public Ip Address Pool.
+        (String) The description of the Vpc Public Ip Address Pool.
         """
         return pulumi.get(self, "description")
 
@@ -5814,7 +6010,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Vpc Public Ip Address Pool.
+        (String) The ID of the Vpc Public Ip Address Pool.
         """
         return pulumi.get(self, "id")
 
@@ -5822,7 +6018,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="ipAddressRemaining")
     def ip_address_remaining(self) -> _builtins.bool:
         """
-        Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
+        (Bool) Indicates whether the Vpc Public Ip Address Pool has idle IP addresses.
         """
         return pulumi.get(self, "ip_address_remaining")
 
@@ -5830,7 +6026,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter
     def isp(self) -> _builtins.str:
         """
-        The Internet service provider.
+        The Internet service provider. Valid values: `BGP`, `BGP_PRO`, `ChinaTelecom`, `ChinaUnicom`, `ChinaMobile`, `ChinaTelecom_L2`, `ChinaUnicom_L2`, `ChinaMobile_L2`, `BGP_FinanceCloud`.
         """
         return pulumi.get(self, "isp")
 
@@ -5838,7 +6034,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="publicIpAddressPoolId")
     def public_ip_address_pool_id(self) -> _builtins.str:
         """
-        The ID of the Vpc Public Ip Address Pool.
+        (String) The ID of the Vpc Public Ip Address Pool.
         """
         return pulumi.get(self, "public_ip_address_pool_id")
 
@@ -5846,7 +6042,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="publicIpAddressPoolName")
     def public_ip_address_pool_name(self) -> _builtins.str:
         """
-        The name of the Vpc Public Ip Address Pool.
+        The name of the VPC Public IP address pool.
         """
         return pulumi.get(self, "public_ip_address_pool_name")
 
@@ -5854,7 +6050,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the Vpc Public Ip Address Pool.
+        (String) The region ID of the Vpc Public Ip Address Pool.
         """
         return pulumi.get(self, "region_id")
 
@@ -5862,7 +6058,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the Vpc Public Ip Address Pool.
+        The status of the Vpc Public Ip Address Pool. Valid values: `Created`, `Deleting`, `Modifying`.
         """
         return pulumi.get(self, "status")
 
@@ -5870,7 +6066,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="totalIpNum")
     def total_ip_num(self) -> _builtins.int:
         """
-        The total number of IP addresses in the Vpc Public Ip Address Pool.
+        (Int) The total number of IP addresses in the Vpc Public Ip Address Pool.
         """
         return pulumi.get(self, "total_ip_num")
 
@@ -5878,7 +6074,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="usedIpNum")
     def used_ip_num(self) -> _builtins.int:
         """
-        The number of occupied IP addresses in the Vpc Public Ip Address Pool.
+        (Int) The number of occupied IP addresses in the Vpc Public Ip Address Pool.
         """
         return pulumi.get(self, "used_ip_num")
 
@@ -5886,7 +6082,7 @@ class GetPublicIpAddressPoolsPoolResult(dict):
     @pulumi.getter(name="userType")
     def user_type(self) -> _builtins.str:
         """
-        The user type.
+        (String) The user type.
         """
         return pulumi.get(self, "user_type")
 
@@ -5903,10 +6099,15 @@ class GetRouteEntriesEntryResult(dict):
         """
         :param _builtins.str cidr_block: The destination CIDR block of the route entry.
         :param _builtins.str instance_id: The instance ID of the next hop.
-        :param _builtins.str next_hop_type: The type of the next hop.
+        :param _builtins.str next_hop_type: (String) The type of the next hop.
         :param _builtins.str route_table_id: The ID of the router table to which the route entry belongs.
-        :param _builtins.str status: The status of the route entry.
-        :param _builtins.str type: The type of the route entry.
+        :param _builtins.str status: (String) The status of the route entry.
+        :param _builtins.str type: The type of the route entry. Supported values:
+               - `Custom`: Custom route.
+               - `System`: System route.
+               - `BGP`: BGP route.
+               - `CEN`: Cloud Enterprise Network (CEN) route.
+               - `ECR`: Express Connect Router route.
         """
         pulumi.set(__self__, "cidr_block", cidr_block)
         pulumi.set(__self__, "instance_id", instance_id)
@@ -5935,7 +6136,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter(name="nextHopType")
     def next_hop_type(self) -> _builtins.str:
         """
-        The type of the next hop.
+        (String) The type of the next hop.
         """
         return pulumi.get(self, "next_hop_type")
 
@@ -5951,7 +6152,7 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the route entry.
+        (String) The status of the route entry.
         """
         return pulumi.get(self, "status")
 
@@ -5959,7 +6160,12 @@ class GetRouteEntriesEntryResult(dict):
     @pulumi.getter
     def type(self) -> _builtins.str:
         """
-        The type of the route entry.
+        The type of the route entry. Supported values:
+        - `Custom`: Custom route.
+        - `System`: System route.
+        - `BGP`: BGP route.
+        - `CEN`: Cloud Enterprise Network (CEN) route.
+        - `ECR`: Express Connect Router route.
         """
         return pulumi.get(self, "type")
 
@@ -5981,19 +6187,19 @@ class GetRouteTablesTableResult(dict):
                  vpc_id: _builtins.str,
                  vswitch_ids: Sequence[_builtins.str]):
         """
-        :param _builtins.str description: The description of the route table instance.
-        :param _builtins.str id: ID of the Route Table.
-        :param _builtins.str name: Name of the route table.
+        :param _builtins.str description: (String) The description of the route table instance.
+        :param _builtins.str id: (String) ID of the Route Table.
+        :param _builtins.str name: (String) Name of the route table.
         :param _builtins.str resource_group_id: The Id of resource group which route tables belongs.
-        :param _builtins.str route_table_id: The route table id.
+        :param _builtins.str route_table_id: (String) The route table id.
         :param _builtins.str route_table_name: The route table name.
-        :param _builtins.str route_table_type: The route table type.
+        :param _builtins.str route_table_type: The route table type. Valid values: `System`, `Custom`.
         :param _builtins.str router_id: The router ID.
         :param _builtins.str router_type: The route type of route table. Valid values: `VRouter` and `VBR`.
         :param _builtins.str status: The status of resource. Valid values: `Available` and `Pending`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str vpc_id: Vpc id of the route table.
-        :param Sequence[_builtins.str] vswitch_ids: A list of vswitch id.
+        :param Sequence[_builtins.str] vswitch_ids: (List) A list of vswitch id.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "id", id)
@@ -6013,7 +6219,7 @@ class GetRouteTablesTableResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        The description of the route table instance.
+        (String) The description of the route table instance.
         """
         return pulumi.get(self, "description")
 
@@ -6021,7 +6227,7 @@ class GetRouteTablesTableResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the Route Table.
+        (String) ID of the Route Table.
         """
         return pulumi.get(self, "id")
 
@@ -6029,7 +6235,7 @@ class GetRouteTablesTableResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the route table.
+        (String) Name of the route table.
         """
         return pulumi.get(self, "name")
 
@@ -6045,7 +6251,7 @@ class GetRouteTablesTableResult(dict):
     @pulumi.getter(name="routeTableId")
     def route_table_id(self) -> _builtins.str:
         """
-        The route table id.
+        (String) The route table id.
         """
         return pulumi.get(self, "route_table_id")
 
@@ -6061,7 +6267,7 @@ class GetRouteTablesTableResult(dict):
     @pulumi.getter(name="routeTableType")
     def route_table_type(self) -> _builtins.str:
         """
-        The route table type.
+        The route table type. Valid values: `System`, `Custom`.
         """
         return pulumi.get(self, "route_table_type")
 
@@ -6109,7 +6315,7 @@ class GetRouteTablesTableResult(dict):
     @pulumi.getter(name="vswitchIds")
     def vswitch_ids(self) -> Sequence[_builtins.str]:
         """
-        A list of vswitch id.
+        (List) A list of vswitch id.
         """
         return pulumi.get(self, "vswitch_ids")
 
@@ -6130,20 +6336,21 @@ class GetRouteTargetGroupsGroupResult(dict):
                  tags: Mapping[str, _builtins.str],
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str config_mode: The configuration mode of the route target group.
-        :param _builtins.str create_time: The time when the route target group was created.
-        :param _builtins.str id: The ID of the resource supplied above.
-        :param _builtins.str region_id: The region ID of the VPC to which the route target group belongs.
+        :param _builtins.str config_mode: (String) The configuration mode of the route target group.
+        :param _builtins.str create_time: (String) The time when the route target group was created.
+        :param _builtins.str id: (String) The ID of the resource supplied above.
+        :param _builtins.str region_id: (String) The region ID of the VPC to which the route target group belongs.
         :param _builtins.str resource_group_id: The ID of the resource group to which the route target group belongs.
-        :param _builtins.str route_target_group_description: The description of the route target group.
+        :param _builtins.str route_target_group_description: (String) The description of the route target group.
         :param _builtins.str route_target_group_id: The ID of the route target group.
                A maximum of 50 instance IDs can be specified in a single query.
-        :param _builtins.str route_target_group_name: The name of the route target group.
+        :param _builtins.str route_target_group_name: (String) The name of the route target group.
         :param Sequence['GetRouteTargetGroupsGroupRouteTargetMemberListArgs'] route_target_member_lists: The member list of the route target group.
                In active/standby mode, the following restrictions apply to route target group members:
+               
                1. The route target group must contain exactly two members.
                2. The route target group members must belong to different zones. See `route_target_member_list` below.
-        :param _builtins.str status: The status of the route target group. Valid values: `Pending`, `Available`.
+        :param _builtins.str status: (String) The status of the route target group. Valid values: `Pending`, `Available`.
         :param Mapping[str, _builtins.str] tags: The tags of the route target group.
         :param _builtins.str vpc_id: The ID of the VPC to which the route target group belongs.
         """
@@ -6164,7 +6371,7 @@ class GetRouteTargetGroupsGroupResult(dict):
     @pulumi.getter(name="configMode")
     def config_mode(self) -> _builtins.str:
         """
-        The configuration mode of the route target group.
+        (String) The configuration mode of the route target group.
         """
         return pulumi.get(self, "config_mode")
 
@@ -6172,7 +6379,7 @@ class GetRouteTargetGroupsGroupResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time when the route target group was created.
+        (String) The time when the route target group was created.
         """
         return pulumi.get(self, "create_time")
 
@@ -6180,7 +6387,7 @@ class GetRouteTargetGroupsGroupResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the resource supplied above.
+        (String) The ID of the resource supplied above.
         """
         return pulumi.get(self, "id")
 
@@ -6188,7 +6395,7 @@ class GetRouteTargetGroupsGroupResult(dict):
     @pulumi.getter(name="regionId")
     def region_id(self) -> _builtins.str:
         """
-        The region ID of the VPC to which the route target group belongs.
+        (String) The region ID of the VPC to which the route target group belongs.
         """
         return pulumi.get(self, "region_id")
 
@@ -6204,7 +6411,7 @@ class GetRouteTargetGroupsGroupResult(dict):
     @pulumi.getter(name="routeTargetGroupDescription")
     def route_target_group_description(self) -> _builtins.str:
         """
-        The description of the route target group.
+        (String) The description of the route target group.
         """
         return pulumi.get(self, "route_target_group_description")
 
@@ -6221,7 +6428,7 @@ class GetRouteTargetGroupsGroupResult(dict):
     @pulumi.getter(name="routeTargetGroupName")
     def route_target_group_name(self) -> _builtins.str:
         """
-        The name of the route target group.
+        (String) The name of the route target group.
         """
         return pulumi.get(self, "route_target_group_name")
 
@@ -6231,6 +6438,7 @@ class GetRouteTargetGroupsGroupResult(dict):
         """
         The member list of the route target group.
         In active/standby mode, the following restrictions apply to route target group members:
+
         1. The route target group must contain exactly two members.
         2. The route target group members must belong to different zones. See `route_target_member_list` below.
         """
@@ -6240,7 +6448,7 @@ class GetRouteTargetGroupsGroupResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the route target group. Valid values: `Pending`, `Available`.
+        (String) The status of the route target group. Valid values: `Pending`, `Available`.
         """
         return pulumi.get(self, "status")
 
@@ -6407,25 +6615,25 @@ class GetRouterInterfacesInterfaceResult(dict):
                  status: _builtins.str,
                  vpc_id: _builtins.str):
         """
-        :param _builtins.str access_point_id: ID of the access point used by the VBR.
-        :param _builtins.str creation_time: Router interface creation time.
-        :param _builtins.str description: Router interface description.
-        :param _builtins.str health_check_source_ip: Source IP address used to perform health check on the physical connection.
-        :param _builtins.str health_check_target_ip: Destination IP address used to perform health check on the physical connection.
-        :param _builtins.str id: Router interface ID.
-        :param _builtins.str name: Router interface name.
+        :param _builtins.str access_point_id: (String) ID of the access point used by the VBR.
+        :param _builtins.str creation_time: (String) Router interface creation time.
+        :param _builtins.str description: (String) Router interface description.
+        :param _builtins.str health_check_source_ip: (String) Source IP address used to perform health check on the physical connection.
+        :param _builtins.str health_check_target_ip: (String) Destination IP address used to perform health check on the physical connection.
+        :param _builtins.str id: (String) Router interface ID.
+        :param _builtins.str name: (String) Router interface name.
         :param _builtins.str opposite_interface_id: ID of the peer router interface.
         :param _builtins.str opposite_interface_owner_id: Account ID of the owner of the peer router interface.
-        :param _builtins.str opposite_region_id: Peer router region ID.
-        :param _builtins.str opposite_router_id: Peer router ID.
-        :param _builtins.str opposite_router_type: Router type in the peer region. Possible values: `VRouter` and `VBR`.
+        :param _builtins.str opposite_region_id: (String) Peer router region ID.
+        :param _builtins.str opposite_router_id: (String) Peer router ID.
+        :param _builtins.str opposite_router_type: (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
         :param _builtins.str role: Role of the router interface. Valid values are `InitiatingSide` (connection initiator) and
                `AcceptingSide` (connection receiver). The value of this parameter must be `InitiatingSide` if the `router_type` is set to `VBR`.
         :param _builtins.str router_id: ID of the VRouter located in the local region.
         :param _builtins.str router_type: Router type in the local region. Valid values are `VRouter` and `VBR` (physical connection).
         :param _builtins.str specification: Specification of the link, such as `Small.1` (10Mb), `Middle.1` (100Mb), `Large.2` (2Gb), ...etc.
         :param _builtins.str status: Expected status. Valid values are `Active`, `Inactive` and `Idle`.
-        :param _builtins.str vpc_id: ID of the VPC that owns the router in the local region.
+        :param _builtins.str vpc_id: (String) ID of the VPC that owns the router in the local region.
         """
         pulumi.set(__self__, "access_point_id", access_point_id)
         pulumi.set(__self__, "creation_time", creation_time)
@@ -6450,7 +6658,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="accessPointId")
     def access_point_id(self) -> _builtins.str:
         """
-        ID of the access point used by the VBR.
+        (String) ID of the access point used by the VBR.
         """
         return pulumi.get(self, "access_point_id")
 
@@ -6458,7 +6666,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Router interface creation time.
+        (String) Router interface creation time.
         """
         return pulumi.get(self, "creation_time")
 
@@ -6466,7 +6674,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Router interface description.
+        (String) Router interface description.
         """
         return pulumi.get(self, "description")
 
@@ -6474,7 +6682,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="healthCheckSourceIp")
     def health_check_source_ip(self) -> _builtins.str:
         """
-        Source IP address used to perform health check on the physical connection.
+        (String) Source IP address used to perform health check on the physical connection.
         """
         return pulumi.get(self, "health_check_source_ip")
 
@@ -6482,7 +6690,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="healthCheckTargetIp")
     def health_check_target_ip(self) -> _builtins.str:
         """
-        Destination IP address used to perform health check on the physical connection.
+        (String) Destination IP address used to perform health check on the physical connection.
         """
         return pulumi.get(self, "health_check_target_ip")
 
@@ -6490,7 +6698,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        Router interface ID.
+        (String) Router interface ID.
         """
         return pulumi.get(self, "id")
 
@@ -6498,7 +6706,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Router interface name.
+        (String) Router interface name.
         """
         return pulumi.get(self, "name")
 
@@ -6522,7 +6730,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeRegionId")
     def opposite_region_id(self) -> _builtins.str:
         """
-        Peer router region ID.
+        (String) Peer router region ID.
         """
         return pulumi.get(self, "opposite_region_id")
 
@@ -6530,7 +6738,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeRouterId")
     def opposite_router_id(self) -> _builtins.str:
         """
-        Peer router ID.
+        (String) Peer router ID.
         """
         return pulumi.get(self, "opposite_router_id")
 
@@ -6538,7 +6746,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="oppositeRouterType")
     def opposite_router_type(self) -> _builtins.str:
         """
-        Router type in the peer region. Possible values: `VRouter` and `VBR`.
+        (String) Router type in the peer region. Possible values: `VRouter` and `VBR`.
         """
         return pulumi.get(self, "opposite_router_type")
 
@@ -6587,7 +6795,7 @@ class GetRouterInterfacesInterfaceResult(dict):
     @pulumi.getter(name="vpcId")
     def vpc_id(self) -> _builtins.str:
         """
-        ID of the VPC that owns the router in the local region.
+        (String) ID of the VPC that owns the router in the local region.
         """
         return pulumi.get(self, "vpc_id")
 
@@ -6603,8 +6811,8 @@ class GetSnatEntriesEntryResult(dict):
                  source_vswitch_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Snat Entry.
-        :param _builtins.str snat_entry_id: The ID of snat entry.
+        :param _builtins.str id: (String) The ID of the Snat Entry.
+        :param _builtins.str snat_entry_id: (String) The ID of snat entry.
         :param _builtins.str snat_entry_name: The name of snat entry.
         :param _builtins.str snat_ip: The public IP of the Snat Entry.
         :param _builtins.str source_cidr: The source CIDR block of the Snat Entry.
@@ -6623,7 +6831,7 @@ class GetSnatEntriesEntryResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Snat Entry.
+        (String) The ID of the Snat Entry.
         """
         return pulumi.get(self, "id")
 
@@ -6631,7 +6839,7 @@ class GetSnatEntriesEntryResult(dict):
     @pulumi.getter(name="snatEntryId")
     def snat_entry_id(self) -> _builtins.str:
         """
-        The ID of snat entry.
+        (String) The ID of snat entry.
         """
         return pulumi.get(self, "snat_entry_id")
 
@@ -6686,12 +6894,12 @@ class GetSslVpnClientCertsCertResult(dict):
                  ssl_vpn_server_id: _builtins.str,
                  status: _builtins.str):
         """
-        :param _builtins.str create_time: The time of creation.
-        :param _builtins.int end_time: The expiration time of the client certificate.
-        :param _builtins.str id: ID of the SSL-VPN client certificate.
-        :param _builtins.str name: The name of the SSL-VPN client certificate.
+        :param _builtins.str create_time: (String) The time of creation.
+        :param _builtins.int end_time: (Int) The expiration time of the client certificate.
+        :param _builtins.str id: (String) ID of the SSL-VPN client certificate.
+        :param _builtins.str name: (String) The name of the SSL-VPN client certificate.
         :param _builtins.str ssl_vpn_server_id: Use the SSL-VPN server ID as the search key.
-        :param _builtins.str status: The status of the client certificate. valid value:expiring-soon, normal, expired.
+        :param _builtins.str status: (String) The status of the client certificate. valid values: `expiring-soon`, `normal` and `expired`.
         """
         pulumi.set(__self__, "create_time", create_time)
         pulumi.set(__self__, "end_time", end_time)
@@ -6704,7 +6912,7 @@ class GetSslVpnClientCertsCertResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time of creation.
+        (String) The time of creation.
         """
         return pulumi.get(self, "create_time")
 
@@ -6712,7 +6920,7 @@ class GetSslVpnClientCertsCertResult(dict):
     @pulumi.getter(name="endTime")
     def end_time(self) -> _builtins.int:
         """
-        The expiration time of the client certificate.
+        (Int) The expiration time of the client certificate.
         """
         return pulumi.get(self, "end_time")
 
@@ -6720,7 +6928,7 @@ class GetSslVpnClientCertsCertResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the SSL-VPN client certificate.
+        (String) ID of the SSL-VPN client certificate.
         """
         return pulumi.get(self, "id")
 
@@ -6728,7 +6936,7 @@ class GetSslVpnClientCertsCertResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the SSL-VPN client certificate.
+        (String) The name of the SSL-VPN client certificate.
         """
         return pulumi.get(self, "name")
 
@@ -6744,7 +6952,7 @@ class GetSslVpnClientCertsCertResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of the client certificate. valid value:expiring-soon, normal, expired.
+        (String) The status of the client certificate. valid values: `expiring-soon`, `normal` and `expired`.
         """
         return pulumi.get(self, "status")
 
@@ -6766,18 +6974,18 @@ class GetSslVpnServersServerResult(dict):
                  proto: _builtins.str,
                  vpn_gateway_id: _builtins.str):
         """
-        :param _builtins.str cipher: The encryption algorithm used.
-        :param _builtins.str client_ip_pool: The IP address pool of the client.
-        :param _builtins.bool compress: Whether to compress.
-        :param _builtins.int connections: The number of current connections.
-        :param _builtins.str create_time: The time of creation.
-        :param _builtins.str id: The ID of the SSL-VPN server.
-        :param _builtins.str internet_ip: The public IP.
-        :param _builtins.str local_subnet: The local subnet of the VPN connection.
-        :param _builtins.int max_connections: The maximum number of connections.
-        :param _builtins.str name: The name of the SSL-VPN server.
-        :param _builtins.int port: The port used by the SSL-VPN server.
-        :param _builtins.str proto: The protocol used by the SSL-VPN server.
+        :param _builtins.str cipher: (String) The encryption algorithm used.
+        :param _builtins.str client_ip_pool: (String) The IP address pool of the client.
+        :param _builtins.bool compress: (Bool) Whether to compress.
+        :param _builtins.int connections: (Int) The number of current connections.
+        :param _builtins.str create_time: (String) The time of creation.
+        :param _builtins.str id: (String) The ID of the SSL-VPN server.
+        :param _builtins.str internet_ip: (String) The public IP.
+        :param _builtins.str local_subnet: (String) The local subnet of the VPN connection.
+        :param _builtins.int max_connections: (Int) The maximum number of connections.
+        :param _builtins.str name: (String) The name of the SSL-VPN server.
+        :param _builtins.int port: (Int) The port used by the SSL-VPN server.
+        :param _builtins.str proto: (String) The protocol used by the SSL-VPN server.
         :param _builtins.str vpn_gateway_id: Use the VPN gateway ID as the search key.
         """
         pulumi.set(__self__, "cipher", cipher)
@@ -6798,7 +7006,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter
     def cipher(self) -> _builtins.str:
         """
-        The encryption algorithm used.
+        (String) The encryption algorithm used.
         """
         return pulumi.get(self, "cipher")
 
@@ -6806,7 +7014,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter(name="clientIpPool")
     def client_ip_pool(self) -> _builtins.str:
         """
-        The IP address pool of the client.
+        (String) The IP address pool of the client.
         """
         return pulumi.get(self, "client_ip_pool")
 
@@ -6814,7 +7022,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter
     def compress(self) -> _builtins.bool:
         """
-        Whether to compress.
+        (Bool) Whether to compress.
         """
         return pulumi.get(self, "compress")
 
@@ -6822,7 +7030,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter
     def connections(self) -> _builtins.int:
         """
-        The number of current connections.
+        (Int) The number of current connections.
         """
         return pulumi.get(self, "connections")
 
@@ -6830,7 +7038,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter(name="createTime")
     def create_time(self) -> _builtins.str:
         """
-        The time of creation.
+        (String) The time of creation.
         """
         return pulumi.get(self, "create_time")
 
@@ -6838,7 +7046,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the SSL-VPN server.
+        (String) The ID of the SSL-VPN server.
         """
         return pulumi.get(self, "id")
 
@@ -6846,7 +7054,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter(name="internetIp")
     def internet_ip(self) -> _builtins.str:
         """
-        The public IP.
+        (String) The public IP.
         """
         return pulumi.get(self, "internet_ip")
 
@@ -6854,7 +7062,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter(name="localSubnet")
     def local_subnet(self) -> _builtins.str:
         """
-        The local subnet of the VPN connection.
+        (String) The local subnet of the VPN connection.
         """
         return pulumi.get(self, "local_subnet")
 
@@ -6862,7 +7070,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter(name="maxConnections")
     def max_connections(self) -> _builtins.int:
         """
-        The maximum number of connections.
+        (Int) The maximum number of connections.
         """
         return pulumi.get(self, "max_connections")
 
@@ -6870,7 +7078,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        The name of the SSL-VPN server.
+        (String) The name of the SSL-VPN server.
         """
         return pulumi.get(self, "name")
 
@@ -6878,7 +7086,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter
     def port(self) -> _builtins.int:
         """
-        The port used by the SSL-VPN server.
+        (Int) The port used by the SSL-VPN server.
         """
         return pulumi.get(self, "port")
 
@@ -6886,7 +7094,7 @@ class GetSslVpnServersServerResult(dict):
     @pulumi.getter
     def proto(self) -> _builtins.str:
         """
-        The protocol used by the SSL-VPN server.
+        (String) The protocol used by the SSL-VPN server.
         """
         return pulumi.get(self, "proto")
 
@@ -6920,21 +7128,21 @@ class GetSwitchesVswitchResult(dict):
                  vswitch_name: _builtins.str,
                  zone_id: _builtins.str):
         """
-        :param _builtins.int available_ip_address_count: The available ip address count of the vSwitch.
+        :param _builtins.int available_ip_address_count: (Int) The available ip address count of the vSwitch.
         :param _builtins.str cidr_block: Filter results by a specific CIDR block. For example: "172.16.0.0/12".
-        :param _builtins.str creation_time: Time of creation.
-        :param _builtins.str description: Description of the vSwitch.
-        :param _builtins.bool enable_ipv6: Whether the IPv6 function is enabled in the vSwitch.
-        :param _builtins.str id: ID of the vSwitch.
-        :param _builtins.str ipv6_cidr_block: The IPv6 CIDR block of the switch.
+        :param _builtins.str creation_time: (String) Time of creation.
+        :param _builtins.str description: (String) Description of the vSwitch.
+        :param _builtins.bool enable_ipv6: (Bool) Whether the IPv6 function is enabled in the vSwitch.
+        :param _builtins.str id: (String) ID of the vSwitch.
+        :param _builtins.str ipv6_cidr_block: (String) The IPv6 CIDR block of the switch.
         :param _builtins.bool is_default: Indicate whether the vSwitch is created by the system.
-        :param _builtins.str name: Name of the vSwitch.
+        :param _builtins.str name: (String) Name of the vSwitch.
         :param _builtins.str resource_group_id: The Id of resource group which VSWitch belongs.
         :param _builtins.str route_table_id: The route table ID of the vSwitch.
         :param _builtins.str status: The status of the vSwitch. Valid values: `Available` and `Pending`.
         :param Mapping[str, _builtins.str] tags: A mapping of tags to assign to the resource.
         :param _builtins.str vpc_id: ID of the VPC that owns the vSwitch.
-        :param _builtins.str vswitch_id: ID of the vSwitch.
+        :param _builtins.str vswitch_id: (String) ID of the vSwitch.
         :param _builtins.str vswitch_name: The name of the vSwitch.
         :param _builtins.str zone_id: The availability zone of the vSwitch.
         """
@@ -6960,7 +7168,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter(name="availableIpAddressCount")
     def available_ip_address_count(self) -> _builtins.int:
         """
-        The available ip address count of the vSwitch.
+        (Int) The available ip address count of the vSwitch.
         """
         return pulumi.get(self, "available_ip_address_count")
 
@@ -6976,7 +7184,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter(name="creationTime")
     def creation_time(self) -> _builtins.str:
         """
-        Time of creation.
+        (String) Time of creation.
         """
         return pulumi.get(self, "creation_time")
 
@@ -6984,7 +7192,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter
     def description(self) -> _builtins.str:
         """
-        Description of the vSwitch.
+        (String) Description of the vSwitch.
         """
         return pulumi.get(self, "description")
 
@@ -6992,7 +7200,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter(name="enableIpv6")
     def enable_ipv6(self) -> _builtins.bool:
         """
-        Whether the IPv6 function is enabled in the vSwitch.
+        (Bool) Whether the IPv6 function is enabled in the vSwitch.
         """
         return pulumi.get(self, "enable_ipv6")
 
@@ -7000,7 +7208,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        ID of the vSwitch.
+        (String) ID of the vSwitch.
         """
         return pulumi.get(self, "id")
 
@@ -7008,7 +7216,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter(name="ipv6CidrBlock")
     def ipv6_cidr_block(self) -> _builtins.str:
         """
-        The IPv6 CIDR block of the switch.
+        (String) The IPv6 CIDR block of the switch.
         """
         return pulumi.get(self, "ipv6_cidr_block")
 
@@ -7024,7 +7232,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter
     def name(self) -> _builtins.str:
         """
-        Name of the vSwitch.
+        (String) Name of the vSwitch.
         """
         return pulumi.get(self, "name")
 
@@ -7072,7 +7280,7 @@ class GetSwitchesVswitchResult(dict):
     @pulumi.getter(name="vswitchId")
     def vswitch_id(self) -> _builtins.str:
         """
-        ID of the vSwitch.
+        (String) ID of the vSwitch.
         """
         return pulumi.get(self, "vswitch_id")
 
@@ -7108,17 +7316,17 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
                  traffic_mirror_filter_id: _builtins.str,
                  traffic_mirror_filter_rule_id: _builtins.str):
         """
-        :param _builtins.str destination_cidr_block: The destination CIDR block of the outbound traffic.
-        :param _builtins.str destination_port_range: The destination port range of the outbound traffic.
-        :param _builtins.str id: The ID of the Traffic Mirror Filter Egress Rule.
-        :param _builtins.int priority: The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
-        :param _builtins.str protocol: The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
-        :param _builtins.str rule_action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
-        :param _builtins.str source_cidr_block: The source CIDR block of the outbound traffic.
-        :param _builtins.str source_port_range: The source port range of the outbound traffic.
+        :param _builtins.str destination_cidr_block: (String) The destination CIDR block of the outbound traffic.
+        :param _builtins.str destination_port_range: (String) The destination port range of the outbound traffic.
+        :param _builtins.str id: (String) The ID of the Traffic Mirror Filter Egress Rule.
+        :param _builtins.int priority: (Int) The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+        :param _builtins.str protocol: (String) The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+        :param _builtins.str rule_action: (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        :param _builtins.str source_cidr_block: (String) The source CIDR block of the outbound traffic.
+        :param _builtins.str source_port_range: (String) The source port range of the outbound traffic.
         :param _builtins.str status: The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
-        :param _builtins.str traffic_mirror_filter_id: The ID of the filter associated with the outbound rule.
-        :param _builtins.str traffic_mirror_filter_rule_id: The first ID of the resource.
+        :param _builtins.str traffic_mirror_filter_id: The ID of the Traffic Mirror Filter.
+        :param _builtins.str traffic_mirror_filter_rule_id: (String) The first ID of the resource.
         """
         pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
         pulumi.set(__self__, "destination_port_range", destination_port_range)
@@ -7136,7 +7344,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter(name="destinationCidrBlock")
     def destination_cidr_block(self) -> _builtins.str:
         """
-        The destination CIDR block of the outbound traffic.
+        (String) The destination CIDR block of the outbound traffic.
         """
         return pulumi.get(self, "destination_cidr_block")
 
@@ -7144,7 +7352,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> _builtins.str:
         """
-        The destination port range of the outbound traffic.
+        (String) The destination port range of the outbound traffic.
         """
         return pulumi.get(self, "destination_port_range")
 
@@ -7152,7 +7360,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Traffic Mirror Filter Egress Rule.
+        (String) The ID of the Traffic Mirror Filter Egress Rule.
         """
         return pulumi.get(self, "id")
 
@@ -7160,7 +7368,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+        (Int) The priority of the outbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
         """
         return pulumi.get(self, "priority")
 
@@ -7168,7 +7376,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+        (String) The transport protocol used by outbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
         """
         return pulumi.get(self, "protocol")
 
@@ -7176,7 +7384,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter(name="ruleAction")
     def rule_action(self) -> _builtins.str:
         """
-        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
         """
         return pulumi.get(self, "rule_action")
 
@@ -7184,7 +7392,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter(name="sourceCidrBlock")
     def source_cidr_block(self) -> _builtins.str:
         """
-        The source CIDR block of the outbound traffic.
+        (String) The source CIDR block of the outbound traffic.
         """
         return pulumi.get(self, "source_cidr_block")
 
@@ -7192,7 +7400,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> _builtins.str:
         """
-        The source port range of the outbound traffic.
+        (String) The source port range of the outbound traffic.
         """
         return pulumi.get(self, "source_port_range")
 
@@ -7208,7 +7416,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter(name="trafficMirrorFilterId")
     def traffic_mirror_filter_id(self) -> _builtins.str:
         """
-        The ID of the filter associated with the outbound rule.
+        The ID of the Traffic Mirror Filter.
         """
         return pulumi.get(self, "traffic_mirror_filter_id")
 
@@ -7216,7 +7424,7 @@ class GetTrafficMirrorFilterEgressRulesRuleResult(dict):
     @pulumi.getter(name="trafficMirrorFilterRuleId")
     def traffic_mirror_filter_rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "traffic_mirror_filter_rule_id")
 
@@ -7236,17 +7444,17 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
                  traffic_mirror_filter_id: _builtins.str,
                  traffic_mirror_filter_rule_id: _builtins.str):
         """
-        :param _builtins.str destination_cidr_block: The destination CIDR block of the inbound traffic.
-        :param _builtins.str destination_port_range: The destination port range of the inbound traffic.
-        :param _builtins.str id: The ID of the Traffic Mirror Filter Egress Rule.
-        :param _builtins.int priority: The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
-        :param _builtins.str protocol: The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
-        :param _builtins.str rule_action: The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
-        :param _builtins.str source_cidr_block: The source CIDR block of the inbound traffic.
-        :param _builtins.str source_port_range: The source port range of the inbound traffic.
+        :param _builtins.str destination_cidr_block: (String) The destination CIDR block of the inbound traffic.
+        :param _builtins.str destination_port_range: (String) The destination port range of the inbound traffic.
+        :param _builtins.str id: (String) The ID of the Traffic Mirror Filter Egress Rule.
+        :param _builtins.int priority: (Int) The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+        :param _builtins.str protocol: (String) The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+        :param _builtins.str rule_action: (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        :param _builtins.str source_cidr_block: (String) The source CIDR block of the inbound traffic.
+        :param _builtins.str source_port_range: (String) The source port range of the inbound traffic.
         :param _builtins.str status: The status of the resource. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`.
-        :param _builtins.str traffic_mirror_filter_id: The ID of the filter associated with the inbound rule.
-        :param _builtins.str traffic_mirror_filter_rule_id: The first ID of the resource.
+        :param _builtins.str traffic_mirror_filter_id: The ID of the Traffic Mirror Filter.
+        :param _builtins.str traffic_mirror_filter_rule_id: (String) The first ID of the resource.
         """
         pulumi.set(__self__, "destination_cidr_block", destination_cidr_block)
         pulumi.set(__self__, "destination_port_range", destination_port_range)
@@ -7264,7 +7472,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter(name="destinationCidrBlock")
     def destination_cidr_block(self) -> _builtins.str:
         """
-        The destination CIDR block of the inbound traffic.
+        (String) The destination CIDR block of the inbound traffic.
         """
         return pulumi.get(self, "destination_cidr_block")
 
@@ -7272,7 +7480,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter(name="destinationPortRange")
     def destination_port_range(self) -> _builtins.str:
         """
-        The destination port range of the inbound traffic.
+        (String) The destination port range of the inbound traffic.
         """
         return pulumi.get(self, "destination_port_range")
 
@@ -7280,7 +7488,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Traffic Mirror Filter Egress Rule.
+        (String) The ID of the Traffic Mirror Filter Egress Rule.
         """
         return pulumi.get(self, "id")
 
@@ -7288,7 +7496,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
+        (Int) The priority of the inbound rule. A smaller value indicates a higher priority. The maximum value is `10`, which indicates that you can configure at most 10 inbound rules for a filter.
         """
         return pulumi.get(self, "priority")
 
@@ -7296,7 +7504,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter
     def protocol(self) -> _builtins.str:
         """
-        The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
+        (String) The transport protocol used by inbound traffic that needs to be mirrored. Valid values: `ALL`, `ICMP`, `TCP`, `UDP`.
         """
         return pulumi.get(self, "protocol")
 
@@ -7304,7 +7512,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter(name="ruleAction")
     def rule_action(self) -> _builtins.str:
         """
-        The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
+        (String) The collection policy of the inbound rule. Valid values: `accept` or `drop`. `accept`: collects network traffic. `drop`: does not collect network traffic.
         """
         return pulumi.get(self, "rule_action")
 
@@ -7312,7 +7520,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter(name="sourceCidrBlock")
     def source_cidr_block(self) -> _builtins.str:
         """
-        The source CIDR block of the inbound traffic.
+        (String) The source CIDR block of the inbound traffic.
         """
         return pulumi.get(self, "source_cidr_block")
 
@@ -7320,7 +7528,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter(name="sourcePortRange")
     def source_port_range(self) -> _builtins.str:
         """
-        The source port range of the inbound traffic.
+        (String) The source port range of the inbound traffic.
         """
         return pulumi.get(self, "source_port_range")
 
@@ -7336,7 +7544,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter(name="trafficMirrorFilterId")
     def traffic_mirror_filter_id(self) -> _builtins.str:
         """
-        The ID of the filter associated with the inbound rule.
+        The ID of the Traffic Mirror Filter.
         """
         return pulumi.get(self, "traffic_mirror_filter_id")
 
@@ -7344,7 +7552,7 @@ class GetTrafficMirrorFilterIngressRulesRuleResult(dict):
     @pulumi.getter(name="trafficMirrorFilterRuleId")
     def traffic_mirror_filter_rule_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "traffic_mirror_filter_rule_id")
 
@@ -7358,10 +7566,10 @@ class GetTrafficMirrorFiltersFilterResult(dict):
                  traffic_mirror_filter_id: _builtins.str,
                  traffic_mirror_filter_name: _builtins.str):
         """
-        :param _builtins.str id: The ID of the Traffic Mirror Filter.
+        :param _builtins.str id: (String) The ID of the Traffic Mirror Filter.
         :param _builtins.str status: The state of the filter. Valid values:`Creating`, `Created`, `Modifying` and `Deleting`. `Creating`: The filter is being created. `Created`: The filter is created. `Modifying`: The filter is being modified. `Deleting`: The filter is being deleted.
-        :param _builtins.str traffic_mirror_filter_description: The description of the filter.
-        :param _builtins.str traffic_mirror_filter_id: The ID of the filter.
+        :param _builtins.str traffic_mirror_filter_description: (String) The description of the filter.
+        :param _builtins.str traffic_mirror_filter_id: (String) The ID of the filter.
         :param _builtins.str traffic_mirror_filter_name: The name of the filter. The name must be `2` to `128` characters in length, and can contain digits, periods (.), underscores (_), and hyphens (-). It must start with a letter and cannot start with `http://` or `https://`.
         """
         pulumi.set(__self__, "id", id)
@@ -7374,7 +7582,7 @@ class GetTrafficMirrorFiltersFilterResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Traffic Mirror Filter.
+        (String) The ID of the Traffic Mirror Filter.
         """
         return pulumi.get(self, "id")
 
@@ -7390,7 +7598,7 @@ class GetTrafficMirrorFiltersFilterResult(dict):
     @pulumi.getter(name="trafficMirrorFilterDescription")
     def traffic_mirror_filter_description(self) -> _builtins.str:
         """
-        The description of the filter.
+        (String) The description of the filter.
         """
         return pulumi.get(self, "traffic_mirror_filter_description")
 
@@ -7398,7 +7606,7 @@ class GetTrafficMirrorFiltersFilterResult(dict):
     @pulumi.getter(name="trafficMirrorFilterId")
     def traffic_mirror_filter_id(self) -> _builtins.str:
         """
-        The ID of the filter.
+        (String) The ID of the filter.
         """
         return pulumi.get(self, "traffic_mirror_filter_id")
 
@@ -7429,20 +7637,20 @@ class GetTrafficMirrorSessionsSessionResult(dict):
                  traffic_mirror_target_type: _builtins.str,
                  virtual_network_id: _builtins.int):
         """
-        :param _builtins.bool enabled: Indicates whether traffic mirror sessions are enabled. default to `false`.
-        :param _builtins.str id: The ID of the Traffic Mirror Session.
-        :param _builtins.int packet_length: The maximum transmission unit (MTU).
-        :param _builtins.int priority: The priority of the traffic mirror session. A smaller value indicates a higher priority.
+        :param _builtins.bool enabled: Specifies whether to enable traffic mirror sessions. default to `false`.
+        :param _builtins.str id: (String) The ID of the Traffic Mirror Session.
+        :param _builtins.int packet_length: (Int) The maximum transmission unit (MTU).
+        :param _builtins.int priority: The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
         :param _builtins.str status: The state of the traffic mirror session. Valid values: `Creating`, `Created`, `Modifying` and `Deleting`.
         :param _builtins.str traffic_mirror_filter_id: The ID of the filter.
-        :param _builtins.str traffic_mirror_session_business_status: The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
-        :param _builtins.str traffic_mirror_session_description: The description of the traffic mirror session.
-        :param _builtins.str traffic_mirror_session_id: The first ID of the resource.
-        :param _builtins.str traffic_mirror_session_name: The name of the traffic mirror session.
-        :param Sequence[_builtins.str] traffic_mirror_source_ids: The ID of the mirror source.
+        :param _builtins.str traffic_mirror_session_business_status: (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+        :param _builtins.str traffic_mirror_session_description: (String) The description of the traffic mirror session.
+        :param _builtins.str traffic_mirror_session_id: (String) The first ID of the resource.
+        :param _builtins.str traffic_mirror_session_name: The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
+        :param Sequence[_builtins.str] traffic_mirror_source_ids: (List) The ID of the mirror source.
         :param _builtins.str traffic_mirror_target_id: The ID of the mirror destination. You can specify only an ENI or a Server Load Balancer (SLB) instance as a mirror destination.
-        :param _builtins.str traffic_mirror_target_type: The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
-        :param _builtins.int virtual_network_id: You can specify VNIs to distinguish different mirrored traffic.
+        :param _builtins.str traffic_mirror_target_type: (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+        :param _builtins.int virtual_network_id: (Int) You can specify VNIs to distinguish different mirrored traffic.
         """
         pulumi.set(__self__, "enabled", enabled)
         pulumi.set(__self__, "id", id)
@@ -7463,7 +7671,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter
     def enabled(self) -> _builtins.bool:
         """
-        Indicates whether traffic mirror sessions are enabled. default to `false`.
+        Specifies whether to enable traffic mirror sessions. default to `false`.
         """
         return pulumi.get(self, "enabled")
 
@@ -7471,7 +7679,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Traffic Mirror Session.
+        (String) The ID of the Traffic Mirror Session.
         """
         return pulumi.get(self, "id")
 
@@ -7479,7 +7687,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="packetLength")
     def packet_length(self) -> _builtins.int:
         """
-        The maximum transmission unit (MTU).
+        (Int) The maximum transmission unit (MTU).
         """
         return pulumi.get(self, "packet_length")
 
@@ -7487,7 +7695,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter
     def priority(self) -> _builtins.int:
         """
-        The priority of the traffic mirror session. A smaller value indicates a higher priority.
+        The priority of the traffic mirror session. Valid values: `1` to `32766`. A smaller value indicates a higher priority. You cannot specify the same priority for traffic mirror sessions that are created in the same region with the same Alibaba Cloud account.
         """
         return pulumi.get(self, "priority")
 
@@ -7511,7 +7719,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="trafficMirrorSessionBusinessStatus")
     def traffic_mirror_session_business_status(self) -> _builtins.str:
         """
-        The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
+        (String) The state of the traffic mirror session. Valid values: `Normal` or `FinancialLocked`. `Normal`: working as expected. `FinancialLocked`: locked due to overdue payments.
         """
         return pulumi.get(self, "traffic_mirror_session_business_status")
 
@@ -7519,7 +7727,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="trafficMirrorSessionDescription")
     def traffic_mirror_session_description(self) -> _builtins.str:
         """
-        The description of the traffic mirror session.
+        (String) The description of the traffic mirror session.
         """
         return pulumi.get(self, "traffic_mirror_session_description")
 
@@ -7527,7 +7735,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="trafficMirrorSessionId")
     def traffic_mirror_session_id(self) -> _builtins.str:
         """
-        The first ID of the resource.
+        (String) The first ID of the resource.
         """
         return pulumi.get(self, "traffic_mirror_session_id")
 
@@ -7535,7 +7743,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="trafficMirrorSessionName")
     def traffic_mirror_session_name(self) -> _builtins.str:
         """
-        The name of the traffic mirror session.
+        The name of the traffic mirror session. The name must be `2` to `128` characters in length and can contain digits, underscores (_), and hyphens (-). It must start with a letter.
         """
         return pulumi.get(self, "traffic_mirror_session_name")
 
@@ -7543,7 +7751,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="trafficMirrorSourceIds")
     def traffic_mirror_source_ids(self) -> Sequence[_builtins.str]:
         """
-        The ID of the mirror source.
+        (List) The ID of the mirror source.
         """
         return pulumi.get(self, "traffic_mirror_source_ids")
 
@@ -7559,7 +7767,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="trafficMirrorTargetType")
     def traffic_mirror_target_type(self) -> _builtins.str:
         """
-        The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
+        (String) The type of the mirror destination. Valid values: `NetworkInterface` or `SLB`. `NetworkInterface`: an ENI. `SLB`: an internal-facing SLB instance
         """
         return pulumi.get(self, "traffic_mirror_target_type")
 
@@ -7567,7 +7775,7 @@ class GetTrafficMirrorSessionsSessionResult(dict):
     @pulumi.getter(name="virtualNetworkId")
     def virtual_network_id(self) -> _builtins.int:
         """
-        You can specify VNIs to distinguish different mirrored traffic.
+        (Int) You can specify VNIs to distinguish different mirrored traffic.
         """
         return pulumi.get(self, "virtual_network_id")
 
@@ -7587,15 +7795,15 @@ class GetVpcFlowLogsLogResult(dict):
                  traffic_type: _builtins.str):
         """
         :param _builtins.str description: The Description of flow log.
-        :param _builtins.str flow_log_id: The flow log ID.
+        :param _builtins.str flow_log_id: (String) The flow log ID.
         :param _builtins.str flow_log_name: The flow log name.
-        :param _builtins.str id: The ID of the Flow Log.
+        :param _builtins.str id: (String) The ID of the Flow Log.
         :param _builtins.str log_store_name: The log store name.
         :param _builtins.str project_name: The project name.
         :param _builtins.str resource_id: The resource id.
-        :param _builtins.str resource_type: The resource type.
-        :param _builtins.str status: The status of flow log.
-        :param _builtins.str traffic_type: The traffic type.
+        :param _builtins.str resource_type: The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
+        :param _builtins.str status: The status of  flow log. Valid values: `Active`, `Inactive`.
+        :param _builtins.str traffic_type: The traffic type. Valid values: `All`, `Allow`, `Drop`.
         """
         pulumi.set(__self__, "description", description)
         pulumi.set(__self__, "flow_log_id", flow_log_id)
@@ -7620,7 +7828,7 @@ class GetVpcFlowLogsLogResult(dict):
     @pulumi.getter(name="flowLogId")
     def flow_log_id(self) -> _builtins.str:
         """
-        The flow log ID.
+        (String) The flow log ID.
         """
         return pulumi.get(self, "flow_log_id")
 
@@ -7636,7 +7844,7 @@ class GetVpcFlowLogsLogResult(dict):
     @pulumi.getter
     def id(self) -> _builtins.str:
         """
-        The ID of the Flow Log.
+        (String) The ID of the Flow Log.
         """
         return pulumi.get(self, "id")
 
@@ -7668,7 +7876,7 @@ class GetVpcFlowLogsLogResult(dict):
     @pulumi.getter(name="resourceType")
     def resource_type(self) -> _builtins.str:
         """
-        The resource type.
+        The resource type. Valid values: `NetworkInterface`, `VPC`, `VSwitch`.
         """
         return pulumi.get(self, "resource_type")
 
@@ -7676,7 +7884,7 @@ class GetVpcFlowLogsLogResult(dict):
     @pulumi.getter
     def status(self) -> _builtins.str:
         """
-        The status of flow log.
+        The status of  flow log. Valid values: `Active`, `Inactive`.
         """
         return pulumi.get(self, "status")
 
@@ -7684,7 +7892,7 @@ class GetVpcFlowLogsLogResult(dict):
     @pulumi.getter(name="trafficType")
     def traffic_type(self) -> _builtins.str:
         """
-        The traffic type.
+        The traffic type. Valid values: `All`, `Allow`, `Drop`.
         """
         return pulumi.get(self, "traffic_type")
 

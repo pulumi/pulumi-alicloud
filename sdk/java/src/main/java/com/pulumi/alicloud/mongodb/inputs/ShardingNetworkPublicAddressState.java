@@ -33,14 +33,14 @@ public final class ShardingNetworkPublicAddressState extends com.pulumi.resource
     }
 
     /**
-     * The endpoint of the instance.
+     * (String) The endpoint of the instance.
      * 
      */
     @Import(name="networkAddresses")
     private @Nullable Output<List<ShardingNetworkPublicAddressNetworkAddressArgs>> networkAddresses;
 
     /**
-     * @return The endpoint of the instance.
+     * @return (String) The endpoint of the instance.
      * 
      */
     public Optional<Output<List<ShardingNetworkPublicAddressNetworkAddressArgs>>> networkAddresses() {
@@ -110,7 +110,7 @@ public final class ShardingNetworkPublicAddressState extends com.pulumi.resource
         }
 
         /**
-         * @param networkAddresses The endpoint of the instance.
+         * @param networkAddresses (String) The endpoint of the instance.
          * 
          * @return builder
          * 
@@ -121,7 +121,7 @@ public final class ShardingNetworkPublicAddressState extends com.pulumi.resource
         }
 
         /**
-         * @param networkAddresses The endpoint of the instance.
+         * @param networkAddresses (String) The endpoint of the instance.
          * 
          * @return builder
          * 
@@ -131,7 +131,7 @@ public final class ShardingNetworkPublicAddressState extends com.pulumi.resource
         }
 
         /**
-         * @param networkAddresses The endpoint of the instance.
+         * @param networkAddresses (String) The endpoint of the instance.
          * 
          * @return builder
          * 

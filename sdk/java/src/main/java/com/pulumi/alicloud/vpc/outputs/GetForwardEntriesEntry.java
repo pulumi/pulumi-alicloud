@@ -21,7 +21,7 @@ public final class GetForwardEntriesEntry {
      */
     private String externalPort;
     /**
-     * @return The forward entry ID.
+     * @return (String) The forward entry ID.
      * 
      */
     private String forwardEntryId;
@@ -31,7 +31,7 @@ public final class GetForwardEntriesEntry {
      */
     private String forwardEntryName;
     /**
-     * @return The ID of the Forward Entry.
+     * @return (String) The ID of the Forward Entry.
      * 
      */
     private String id;
@@ -51,7 +51,7 @@ public final class GetForwardEntriesEntry {
      */
     private String ipProtocol;
     /**
-     * @return The forward entry name.
+     * @return (String) The forward entry name.
      * 
      */
     private String name;
@@ -77,7 +77,7 @@ public final class GetForwardEntriesEntry {
         return this.externalPort;
     }
     /**
-     * @return The forward entry ID.
+     * @return (String) The forward entry ID.
      * 
      */
     public String forwardEntryId() {
@@ -91,7 +91,7 @@ public final class GetForwardEntriesEntry {
         return this.forwardEntryName;
     }
     /**
-     * @return The ID of the Forward Entry.
+     * @return (String) The ID of the Forward Entry.
      * 
      */
     public String id() {
@@ -119,7 +119,7 @@ public final class GetForwardEntriesEntry {
         return this.ipProtocol;
     }
     /**
-     * @return The forward entry name.
+     * @return (String) The forward entry name.
      * 
      */
     public String name() {

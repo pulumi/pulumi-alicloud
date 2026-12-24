@@ -16,27 +16,27 @@ import java.util.Objects;
 @CustomType
 public final class GetIpsecServersServer {
     /**
-     * @return The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+     * @return (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
      * 
      */
     private String clientIpPool;
     /**
-     * @return The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+     * @return (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
      * 
      */
     private String createTime;
     /**
-     * @return Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+     * @return (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
      * 
      */
     private Boolean effectImmediately;
     /**
-     * @return The ID of the Ipsec Server.
+     * @return (String) The ID of the Ipsec Server.
      * 
      */
     private String id;
     /**
-     * @return The ID of the Identity as a Service (IDaaS) instance.
+     * @return (String) The ID of the Identity as a Service (IDaaS) instance.
      * 
      */
     private String idaasInstanceId;
@@ -46,7 +46,7 @@ public final class GetIpsecServersServer {
      */
     private List<GetIpsecServersServerIkeConfig> ikeConfigs;
     /**
-     * @return The public IP address of the VPN gateway.
+     * @return (String) The public IP address of the VPN gateway.
      * 
      */
     private String internetIp;
@@ -56,7 +56,7 @@ public final class GetIpsecServersServer {
      */
     private List<GetIpsecServersServerIpsecConfig> ipsecConfigs;
     /**
-     * @return The ID of the IPsec server.
+     * @return (String) The ID of the IPsec server.
      * 
      */
     private String ipsecServerId;
@@ -66,32 +66,32 @@ public final class GetIpsecServersServer {
      */
     private String ipsecServerName;
     /**
-     * @return Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+     * @return (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
      * 
      */
     private String localSubnet;
     /**
-     * @return The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+     * @return (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
      * 
      */
     private Integer maxConnections;
     /**
-     * @return Whether the two-factor authentication function has been turned on.
+     * @return (Bool) Whether the two-factor authentication function has been turned on.
      * 
      */
     private Boolean multiFactorAuthEnabled;
     /**
-     * @return The number of clients that have connected to the IPsec server.
+     * @return (Int) The number of clients that have connected to the IPsec server.
      * 
      */
     private Integer onlineClientCount;
     /**
-     * @return The pre-shared key.
+     * @return (String) The pre-shared key.
      * 
      */
     private String psk;
     /**
-     * @return Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
+     * @return (Bool) Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
      * 
      */
     private Boolean pskEnabled;
@@ -103,35 +103,35 @@ public final class GetIpsecServersServer {
 
     private GetIpsecServersServer() {}
     /**
-     * @return The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
+     * @return (String) The CIDR block of the client, which is assigned an access address to the virtual NIC of the client.
      * 
      */
     public String clientIpPool() {
         return this.clientIpPool;
     }
     /**
-     * @return The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
+     * @return (String) The creation time of the IPsec server. T represents the delimiter, and Z represents UTC, which is World Standard Time.
      * 
      */
     public String createTime() {
         return this.createTime;
     }
     /**
-     * @return Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
+     * @return (Bool) Indicates whether the current IPsec tunnel is deleted and negotiations are reinitiated.
      * 
      */
     public Boolean effectImmediately() {
         return this.effectImmediately;
     }
     /**
-     * @return The ID of the Ipsec Server.
+     * @return (String) The ID of the Ipsec Server.
      * 
      */
     public String id() {
         return this.id;
     }
     /**
-     * @return The ID of the Identity as a Service (IDaaS) instance.
+     * @return (String) The ID of the Identity as a Service (IDaaS) instance.
      * 
      */
     public String idaasInstanceId() {
@@ -145,7 +145,7 @@ public final class GetIpsecServersServer {
         return this.ikeConfigs;
     }
     /**
-     * @return The public IP address of the VPN gateway.
+     * @return (String) The public IP address of the VPN gateway.
      * 
      */
     public String internetIp() {
@@ -159,7 +159,7 @@ public final class GetIpsecServersServer {
         return this.ipsecConfigs;
     }
     /**
-     * @return The ID of the IPsec server.
+     * @return (String) The ID of the IPsec server.
      * 
      */
     public String ipsecServerId() {
@@ -173,42 +173,42 @@ public final class GetIpsecServersServer {
         return this.ipsecServerName;
     }
     /**
-     * @return Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
+     * @return (String) Local network segment: the network segment on The VPC side that needs to be interconnected with the client network segment.
      * 
      */
     public String localSubnet() {
         return this.localSubnet;
     }
     /**
-     * @return The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
+     * @return (Int) The number of SSL connections of the VPN gateway. SSL-VPN the number of SSL connections shared with the IPsec server. For example, if the number of SSL connections is 5 and you have three SSL clients connected to the SSL-VPN, you can also use two clients to connect to the IPsec server.
      * 
      */
     public Integer maxConnections() {
         return this.maxConnections;
     }
     /**
-     * @return Whether the two-factor authentication function has been turned on.
+     * @return (Bool) Whether the two-factor authentication function has been turned on.
      * 
      */
     public Boolean multiFactorAuthEnabled() {
         return this.multiFactorAuthEnabled;
     }
     /**
-     * @return The number of clients that have connected to the IPsec server.
+     * @return (Int) The number of clients that have connected to the IPsec server.
      * 
      */
     public Integer onlineClientCount() {
         return this.onlineClientCount;
     }
     /**
-     * @return The pre-shared key.
+     * @return (String) The pre-shared key.
      * 
      */
     public String psk() {
         return this.psk;
     }
     /**
-     * @return Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
+     * @return (Bool) Whether to enable the pre-shared key authentication method. The value is only `true`, which indicates that the pre-shared key authentication method is enabled.
      * 
      */
     public Boolean pskEnabled() {

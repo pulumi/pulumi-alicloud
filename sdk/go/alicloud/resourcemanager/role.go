@@ -83,23 +83,19 @@ import (
 type Role struct {
 	pulumi.CustomResourceState
 
-	// The resource descriptor of the role.
+	// (String) The resource descriptor of the role.
 	Arn pulumi.StringOutput `pulumi:"arn"`
 	// The content of the permissions strategy that plays a role.
 	AssumeRolePolicyDocument pulumi.StringOutput `pulumi:"assumeRolePolicyDocument"`
 	// The description of the Resource Manager role.
 	Description pulumi.StringPtrOutput `pulumi:"description"`
-	// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+	// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
 	MaxSessionDuration pulumi.IntPtrOutput `pulumi:"maxSessionDuration"`
-	// This ID of Resource Manager role. The value is set to `roleName`.
+	// (String) This ID of Resource Manager role. The value is set to `roleName`.
 	RoleId pulumi.StringOutput `pulumi:"roleId"`
 	// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-	// _
-	// _## Attributes Reference
-	//
-	// The following attributes are exported:
 	RoleName pulumi.StringOutput `pulumi:"roleName"`
-	// Role update time.
+	// (String) Role update time.
 	UpdateDate pulumi.StringOutput `pulumi:"updateDate"`
 }
 
@@ -139,44 +135,36 @@ func GetRole(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering Role resources.
 type roleState struct {
-	// The resource descriptor of the role.
+	// (String) The resource descriptor of the role.
 	Arn *string `pulumi:"arn"`
 	// The content of the permissions strategy that plays a role.
 	AssumeRolePolicyDocument *string `pulumi:"assumeRolePolicyDocument"`
 	// The description of the Resource Manager role.
 	Description *string `pulumi:"description"`
-	// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+	// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
 	MaxSessionDuration *int `pulumi:"maxSessionDuration"`
-	// This ID of Resource Manager role. The value is set to `roleName`.
+	// (String) This ID of Resource Manager role. The value is set to `roleName`.
 	RoleId *string `pulumi:"roleId"`
 	// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-	// _
-	// _## Attributes Reference
-	//
-	// The following attributes are exported:
 	RoleName *string `pulumi:"roleName"`
-	// Role update time.
+	// (String) Role update time.
 	UpdateDate *string `pulumi:"updateDate"`
 }
 
 type RoleState struct {
-	// The resource descriptor of the role.
+	// (String) The resource descriptor of the role.
 	Arn pulumi.StringPtrInput
 	// The content of the permissions strategy that plays a role.
 	AssumeRolePolicyDocument pulumi.StringPtrInput
 	// The description of the Resource Manager role.
 	Description pulumi.StringPtrInput
-	// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+	// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
 	MaxSessionDuration pulumi.IntPtrInput
-	// This ID of Resource Manager role. The value is set to `roleName`.
+	// (String) This ID of Resource Manager role. The value is set to `roleName`.
 	RoleId pulumi.StringPtrInput
 	// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-	// _
-	// _## Attributes Reference
-	//
-	// The following attributes are exported:
 	RoleName pulumi.StringPtrInput
-	// Role update time.
+	// (String) Role update time.
 	UpdateDate pulumi.StringPtrInput
 }
 
@@ -195,13 +183,9 @@ type roleArgs struct {
 	AssumeRolePolicyDocument string `pulumi:"assumeRolePolicyDocument"`
 	// The description of the Resource Manager role.
 	Description *string `pulumi:"description"`
-	// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+	// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
 	MaxSessionDuration *int `pulumi:"maxSessionDuration"`
 	// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-	// _
-	// _## Attributes Reference
-	//
-	// The following attributes are exported:
 	RoleName string `pulumi:"roleName"`
 }
 
@@ -211,13 +195,9 @@ type RoleArgs struct {
 	AssumeRolePolicyDocument pulumi.StringInput
 	// The description of the Resource Manager role.
 	Description pulumi.StringPtrInput
-	// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+	// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
 	MaxSessionDuration pulumi.IntPtrInput
 	// Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-	// _
-	// _## Attributes Reference
-	//
-	// The following attributes are exported:
 	RoleName pulumi.StringInput
 }
 
@@ -308,7 +288,7 @@ func (o RoleOutput) ToRoleOutputWithContext(ctx context.Context) RoleOutput {
 	return o
 }
 
-// The resource descriptor of the role.
+// (String) The resource descriptor of the role.
 func (o RoleOutput) Arn() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.Arn }).(pulumi.StringOutput)
 }
@@ -323,26 +303,22 @@ func (o RoleOutput) Description() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringPtrOutput { return v.Description }).(pulumi.StringPtrOutput)
 }
 
-// Role maximum session time. Valid values: [3600-43200]. Default to `3600`.
+// Role maximum session time. Valid values: `3600-43200`. Default to `3600`.
 func (o RoleOutput) MaxSessionDuration() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *Role) pulumi.IntPtrOutput { return v.MaxSessionDuration }).(pulumi.IntPtrOutput)
 }
 
-// This ID of Resource Manager role. The value is set to `roleName`.
+// (String) This ID of Resource Manager role. The value is set to `roleName`.
 func (o RoleOutput) RoleId() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.RoleId }).(pulumi.StringOutput)
 }
 
 // Role Name. The length is 1 ~ 64 characters, which can include English letters, numbers, dots "." and dashes "-".
-// _
-// _## Attributes Reference
-//
-// The following attributes are exported:
 func (o RoleOutput) RoleName() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.RoleName }).(pulumi.StringOutput)
 }
 
-// Role update time.
+// (String) Role update time.
 func (o RoleOutput) UpdateDate() pulumi.StringOutput {
 	return o.ApplyT(func(v *Role) pulumi.StringOutput { return v.UpdateDate }).(pulumi.StringOutput)
 }

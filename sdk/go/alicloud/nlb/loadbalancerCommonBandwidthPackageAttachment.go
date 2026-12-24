@@ -148,7 +148,7 @@ type LoadbalancerCommonBandwidthPackageAttachment struct {
 	BandwidthPackageId pulumi.StringOutput `pulumi:"bandwidthPackageId"`
 	// The ID of the EIP bandwidth plan.
 	LoadBalancerId pulumi.StringOutput `pulumi:"loadBalancerId"`
-	// Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+	// (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
 	Status pulumi.StringOutput `pulumi:"status"`
 }
 
@@ -192,7 +192,7 @@ type loadbalancerCommonBandwidthPackageAttachmentState struct {
 	BandwidthPackageId *string `pulumi:"bandwidthPackageId"`
 	// The ID of the EIP bandwidth plan.
 	LoadBalancerId *string `pulumi:"loadBalancerId"`
-	// Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+	// (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
 	Status *string `pulumi:"status"`
 }
 
@@ -201,7 +201,7 @@ type LoadbalancerCommonBandwidthPackageAttachmentState struct {
 	BandwidthPackageId pulumi.StringPtrInput
 	// The ID of the EIP bandwidth plan.
 	LoadBalancerId pulumi.StringPtrInput
-	// Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+	// (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
 	Status pulumi.StringPtrInput
 }
 
@@ -327,7 +327,7 @@ func (o LoadbalancerCommonBandwidthPackageAttachmentOutput) LoadBalancerId() pul
 	return o.ApplyT(func(v *LoadbalancerCommonBandwidthPackageAttachment) pulumi.StringOutput { return v.LoadBalancerId }).(pulumi.StringOutput)
 }
 
-// Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
+// (String) Network-based load balancing instance status. Value:, indicating that the instance listener will no longer forward traffic.
 func (o LoadbalancerCommonBandwidthPackageAttachmentOutput) Status() pulumi.StringOutput {
 	return o.ApplyT(func(v *LoadbalancerCommonBandwidthPackageAttachment) pulumi.StringOutput { return v.Status }).(pulumi.StringOutput)
 }

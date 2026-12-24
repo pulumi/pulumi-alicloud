@@ -176,7 +176,7 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
         public Output<string> AvailableMode { get; private set; } = null!;
 
         /// <summary>
-        /// The creation time of the address.
+        /// (String) The creation time of the address.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -350,7 +350,7 @@ namespace Pulumi.AliCloud.alidnsCloudGtmAddress
         public Input<string>? AvailableMode { get; set; }
 
         /// <summary>
-        /// The creation time of the address.
+        /// (String) The creation time of the address.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }

@@ -31,14 +31,14 @@ public final class InstanceAttachmentState extends com.pulumi.resources.Resource
     }
 
     /**
-     * The ID of attaching VPC to instance.
+     * (String) The ID of attaching VPC to instance.
      * 
      */
     @Import(name="vpcId")
     private @Nullable Output<String> vpcId;
 
     /**
-     * @return The ID of attaching VPC to instance.
+     * @return (String) The ID of attaching VPC to instance.
      * 
      */
     public Optional<Output<String>> vpcId() {
@@ -124,7 +124,7 @@ public final class InstanceAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param vpcId The ID of attaching VPC to instance.
+         * @param vpcId (String) The ID of attaching VPC to instance.
          * 
          * @return builder
          * 
@@ -135,7 +135,7 @@ public final class InstanceAttachmentState extends com.pulumi.resources.Resource
         }
 
         /**
-         * @param vpcId The ID of attaching VPC to instance.
+         * @param vpcId (String) The ID of attaching VPC to instance.
          * 
          * @return builder
          * 

@@ -132,56 +132,56 @@ public class Template extends com.pulumi.resources.CustomResource {
         return this.content;
     }
     /**
-     * The creator of the template.
+     * (String) The creator of the template.
      * 
      */
     @Export(name="createdBy", refs={String.class}, tree="[0]")
     private Output<String> createdBy;
 
     /**
-     * @return The creator of the template.
+     * @return (String) The creator of the template.
      * 
      */
     public Output<String> createdBy() {
         return this.createdBy;
     }
     /**
-     * The time when the template is created.
+     * (String) The time when the template is created.
      * 
      */
     @Export(name="createdDate", refs={String.class}, tree="[0]")
     private Output<String> createdDate;
 
     /**
-     * @return The time when the template is created.
+     * @return (String) The time when the template is created.
      * 
      */
     public Output<String> createdDate() {
         return this.createdDate;
     }
     /**
-     * The description of the template.
+     * (String) The description of the template.
      * 
      */
     @Export(name="description", refs={String.class}, tree="[0]")
     private Output<String> description;
 
     /**
-     * @return The description of the template.
+     * @return (String) The description of the template.
      * 
      */
     public Output<String> description() {
         return this.description;
     }
     /**
-     * Is it triggered successfully.
+     * (Bool) Is it triggered successfully.
      * 
      */
     @Export(name="hasTrigger", refs={Boolean.class}, tree="[0]")
     private Output<Boolean> hasTrigger;
 
     /**
-     * @return Is it triggered successfully.
+     * @return (Bool) Is it triggered successfully.
      * 
      */
     public Output<Boolean> hasTrigger() {
@@ -202,14 +202,14 @@ public class Template extends com.pulumi.resources.CustomResource {
         return this.resourceGroupId;
     }
     /**
-     * The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+     * (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
      * 
      */
     @Export(name="shareType", refs={String.class}, tree="[0]")
     private Output<String> shareType;
 
     /**
-     * @return The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
+     * @return (String) The sharing type of the template. The sharing type of templates created by users are set to Private. The sharing type of common templates provided by OOS are set to Public.
      * 
      */
     public Output<String> shareType() {
@@ -230,28 +230,28 @@ public class Template extends com.pulumi.resources.CustomResource {
         return Codegen.optional(this.tags);
     }
     /**
-     * The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+     * (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
      * 
      */
     @Export(name="templateFormat", refs={String.class}, tree="[0]")
     private Output<String> templateFormat;
 
     /**
-     * @return The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
+     * @return (String) The format of the template. The format can be JSON or YAML. The system automatically identifies the format.
      * 
      */
     public Output<String> templateFormat() {
         return this.templateFormat;
     }
     /**
-     * The id of OOS Template.
+     * (String) The id of OOS Template.
      * 
      */
     @Export(name="templateId", refs={String.class}, tree="[0]")
     private Output<String> templateId;
 
     /**
-     * @return The id of OOS Template.
+     * @return (String) The id of OOS Template.
      * 
      */
     public Output<String> templateId() {
@@ -272,56 +272,56 @@ public class Template extends com.pulumi.resources.CustomResource {
         return this.templateName;
     }
     /**
-     * The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+     * (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
      * 
      */
     @Export(name="templateType", refs={String.class}, tree="[0]")
     private Output<String> templateType;
 
     /**
-     * @return The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
+     * @return (String) The type of OOS Template. `Automation` means the implementation of Alibaba Cloud API template, `Package` means represents a template for installing software.
      * 
      */
     public Output<String> templateType() {
         return this.templateType;
     }
     /**
-     * The version of OOS Template.
+     * (String) The version of OOS Template.
      * 
      */
     @Export(name="templateVersion", refs={String.class}, tree="[0]")
     private Output<String> templateVersion;
 
     /**
-     * @return The version of OOS Template.
+     * @return (String) The version of OOS Template.
      * 
      */
     public Output<String> templateVersion() {
         return this.templateVersion;
     }
     /**
-     * The user who updated the template.
+     * (String) The user who updated the template.
      * 
      */
     @Export(name="updatedBy", refs={String.class}, tree="[0]")
     private Output<String> updatedBy;
 
     /**
-     * @return The user who updated the template.
+     * @return (String) The user who updated the template.
      * 
      */
     public Output<String> updatedBy() {
         return this.updatedBy;
     }
     /**
-     * The time when the template was updated.
+     * (String) The time when the template was updated.
      * 
      */
     @Export(name="updatedDate", refs={String.class}, tree="[0]")
     private Output<String> updatedDate;
 
     /**
-     * @return The time when the template was updated.
+     * @return (String) The time when the template was updated.
      * 
      */
     public Output<String> updatedDate() {

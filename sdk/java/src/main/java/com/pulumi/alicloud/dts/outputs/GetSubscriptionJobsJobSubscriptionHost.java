@@ -11,38 +11,38 @@ import java.util.Objects;
 @CustomType
 public final class GetSubscriptionJobsJobSubscriptionHost {
     /**
-     * @return Classic network address.
+     * @return (String) Classic network address.
      * 
      */
     private String privateHost;
     /**
-     * @return Public network address.
+     * @return (String) Public network address.
      * 
      */
     private String publicHost;
     /**
-     * @return VPC network address.
+     * @return (String) VPC network address.
      * 
      */
     private String vpcHost;
 
     private GetSubscriptionJobsJobSubscriptionHost() {}
     /**
-     * @return Classic network address.
+     * @return (String) Classic network address.
      * 
      */
     public String privateHost() {
         return this.privateHost;
     }
     /**
-     * @return Public network address.
+     * @return (String) Public network address.
      * 
      */
     public String publicHost() {
         return this.publicHost;
     }
     /**
-     * @return VPC network address.
+     * @return (String) VPC network address.
      * 
      */
     public String vpcHost() {

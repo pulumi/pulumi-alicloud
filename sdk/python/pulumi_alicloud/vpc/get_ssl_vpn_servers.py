@@ -62,7 +62,7 @@ class GetSslVpnServersResult:
     @pulumi.getter
     def ids(self) -> Sequence[_builtins.str]:
         """
-        A list of SSL-VPN server IDs.
+        (List) A list of SSL-VPN server IDs.
         """
         return pulumi.get(self, "ids")
 
@@ -75,7 +75,7 @@ class GetSslVpnServersResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of SSL-VPN server names.
+        (List) A list of SSL-VPN server names.
         """
         return pulumi.get(self, "names")
 
@@ -88,7 +88,7 @@ class GetSslVpnServersResult:
     @pulumi.getter
     def servers(self) -> Sequence['outputs.GetSslVpnServersServerResult']:
         """
-        A list of SSL-VPN servers. Each element contains the following attributes:
+        A list of SSL-VPN servers.
         """
         return pulumi.get(self, "servers")
 
@@ -96,7 +96,7 @@ class GetSslVpnServersResult:
     @pulumi.getter(name="vpnGatewayId")
     def vpn_gateway_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the VPN gateway instance.
+        (String) The ID of the VPN gateway instance.
         """
         return pulumi.get(self, "vpn_gateway_id")
 
@@ -123,6 +123,8 @@ def get_ssl_vpn_servers(ids: Optional[Sequence[_builtins.str]] = None,
                         opts: Optional[pulumi.InvokeOptions] = None) -> AwaitableGetSslVpnServersResult:
     """
     The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.39.0+.
 
     ## Example Usage
 
@@ -165,6 +167,8 @@ def get_ssl_vpn_servers_output(ids: pulumi.Input[Optional[Sequence[pulumi.Input[
                                opts: Optional[Union[pulumi.InvokeOptions, pulumi.InvokeOutputOptions]] = None) -> pulumi.Output[GetSslVpnServersResult]:
     """
     The SSL-VPN servers data source lists lots of SSL-VPN servers resource information owned by an Alicloud account.
+
+    > **NOTE:** Available since v1.39.0+.
 
     ## Example Usage
 

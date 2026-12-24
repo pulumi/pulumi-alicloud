@@ -63,7 +63,7 @@ class GetDomainConfigsResult:
     @pulumi.getter(name="configId")
     def config_id(self) -> Optional[_builtins.str]:
         """
-        The ID of the feature configuration.
+        (String) The ID of the feature configuration.
         """
         return pulumi.get(self, "config_id")
 
@@ -71,7 +71,7 @@ class GetDomainConfigsResult:
     @pulumi.getter
     def configs(self) -> Sequence['outputs.GetDomainConfigsConfigResult']:
         """
-        A list of Domain Configs. Each element contains the following attributes:
+        A list of Domain Configs.
         """
         return pulumi.get(self, "configs")
 
@@ -84,7 +84,7 @@ class GetDomainConfigsResult:
     @pulumi.getter(name="functionName")
     def function_name(self) -> Optional[_builtins.str]:
         """
-        The name of the feature.
+        (String) The name of the feature.
         """
         return pulumi.get(self, "function_name")
 
@@ -110,7 +110,7 @@ class GetDomainConfigsResult:
     @pulumi.getter
     def names(self) -> Sequence[_builtins.str]:
         """
-        A list of Domain Config names.
+        (List) A list of Domain Config names.
         """
         return pulumi.get(self, "names")
 
@@ -123,7 +123,7 @@ class GetDomainConfigsResult:
     @pulumi.getter
     def status(self) -> Optional[_builtins.str]:
         """
-        The status of the configuration.
+        (String) The status of the configuration.
         """
         return pulumi.get(self, "status")
 

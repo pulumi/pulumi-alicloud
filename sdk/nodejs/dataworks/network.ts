@@ -123,7 +123,7 @@ export class Network extends pulumi.CustomResource {
     }
 
     /**
-     * Time when the network resource was created
+     * (Int) Time when the network resource was created
      */
     declare public /*out*/ readonly createTime: pulumi.Output<number>;
     /**
@@ -131,7 +131,7 @@ export class Network extends pulumi.CustomResource {
      */
     declare public readonly dwResourceGroupId: pulumi.Output<string>;
     /**
-     * Network Resource Status
+     * (String) Network Resource Status
      */
     declare public /*out*/ readonly status: pulumi.Output<string>;
     /**
@@ -188,7 +188,7 @@ export class Network extends pulumi.CustomResource {
  */
 export interface NetworkState {
     /**
-     * Time when the network resource was created
+     * (Int) Time when the network resource was created
      */
     createTime?: pulumi.Input<number | undefined>;
     /**
@@ -196,7 +196,7 @@ export interface NetworkState {
      */
     dwResourceGroupId?: pulumi.Input<string | undefined>;
     /**
-     * Network Resource Status
+     * (String) Network Resource Status
      */
     status?: pulumi.Input<string | undefined>;
     /**

@@ -214,8 +214,6 @@ public final class WaitingRoomState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * Waiting room enabled status. Value:
-     * - &#39;on&#39;: Enable waiting room
-     * - &#39;off&#39;: Disabled waiting room
      * 
      */
     @Import(name="status")
@@ -223,8 +221,6 @@ public final class WaitingRoomState extends com.pulumi.resources.ResourceArgs {
 
     /**
      * @return Waiting room enabled status. Value:
-     * - &#39;on&#39;: Enable waiting room
-     * - &#39;off&#39;: Disabled waiting room
      * 
      */
     public Optional<Output<String>> status() {
@@ -247,14 +243,14 @@ public final class WaitingRoomState extends com.pulumi.resources.ResourceArgs {
     }
 
     /**
-     * The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+     * (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
      * 
      */
     @Import(name="waitingRoomId")
     private @Nullable Output<String> waitingRoomId;
 
     /**
-     * @return The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+     * @return (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
      * 
      */
     public Optional<Output<String>> waitingRoomId() {
@@ -617,8 +613,6 @@ public final class WaitingRoomState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status Waiting room enabled status. Value:
-         * - &#39;on&#39;: Enable waiting room
-         * - &#39;off&#39;: Disabled waiting room
          * 
          * @return builder
          * 
@@ -630,8 +624,6 @@ public final class WaitingRoomState extends com.pulumi.resources.ResourceArgs {
 
         /**
          * @param status Waiting room enabled status. Value:
-         * - &#39;on&#39;: Enable waiting room
-         * - &#39;off&#39;: Disabled waiting room
          * 
          * @return builder
          * 
@@ -662,7 +654,7 @@ public final class WaitingRoomState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param waitingRoomId The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+         * @param waitingRoomId (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
          * 
          * @return builder
          * 
@@ -673,7 +665,7 @@ public final class WaitingRoomState extends com.pulumi.resources.ResourceArgs {
         }
 
         /**
-         * @param waitingRoomId The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
+         * @param waitingRoomId (String) The waiting room ID, which can be obtained by calling the [ListWaitingRooms](https://help.aliyun.com/document_detail/2850279.html) API.
          * 
          * @return builder
          * 

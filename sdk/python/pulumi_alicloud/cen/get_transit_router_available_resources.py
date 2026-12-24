@@ -58,7 +58,7 @@ class GetTransitRouterAvailableResourcesResult:
     @pulumi.getter
     def resources(self) -> Sequence['outputs.GetTransitRouterAvailableResourcesResourceResult']:
         """
-        A list of Cen Transit Router Available Resources. Each element contains the following attributes:
+        A list of Cen Transit Router Available Resources.
         """
         return pulumi.get(self, "resources")
 
@@ -66,7 +66,7 @@ class GetTransitRouterAvailableResourcesResult:
     @pulumi.getter(name="supportMulticast")
     def support_multicast(self) -> Optional[_builtins.bool]:
         """
-        (Available since v1.225.0) Indicates whether the zone supports the multicast feature.
+        (Bool, Available since v1.225.0) Indicates whether the zone supports the multicast feature.
         """
         return pulumi.get(self, "support_multicast")
 

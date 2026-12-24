@@ -23,7 +23,7 @@ public final class GetBucketObjectsResult {
     private @Nullable String keyPrefix;
     private @Nullable String keyRegex;
     /**
-     * @return A list of bucket objects. Each element contains the following attributes:
+     * @return A list of bucket objects.
      * 
      */
     private List<GetBucketObjectsObject> objects;
@@ -47,7 +47,7 @@ public final class GetBucketObjectsResult {
         return Optional.ofNullable(this.keyRegex);
     }
     /**
-     * @return A list of bucket objects. Each element contains the following attributes:
+     * @return A list of bucket objects.
      * 
      */
     public List<GetBucketObjectsObject> objects() {

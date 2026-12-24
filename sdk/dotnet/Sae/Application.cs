@@ -108,19 +108,21 @@ namespace Pulumi.AliCloud.Sae
     public partial class Application : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ARN of the RAM role required when pulling images across accounts. Only necessary if the ImageUrl is pointing to an ACR EE instance.
+        /// The ARN of the RAM role required when pulling images across accounts. Only necessary if the `ImageUrl` is pointing to an ACR EE instance.
         /// </summary>
         [Output("acrAssumeRoleArn")]
         public Output<string> AcrAssumeRoleArn { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the ACR EE instance. Only necessary if the ImageUrl is pointing to an ACR EE instance.
+        /// The ID of the ACR EE instance. Only necessary if the `ImageUrl` is pointing to an ACR EE instance.
         /// </summary>
         [Output("acrInstanceId")]
         public Output<string?> AcrInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `AppDescription` can be modified.
+        /// Application description information. No more than 1024 characters.
+        /// 
+        /// &gt; **NOTE:** From version 1.211.0, `AppDescription` can be modified.
         /// </summary>
         [Output("appDescription")]
         public Output<string?> AppDescription { get; private set; } = null!;
@@ -162,27 +164,27 @@ namespace Pulumi.AliCloud.Sae
         public Output<string?> Command { get; private set; } = null!;
 
         /// <summary>
-        /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.
+        /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `CommandArgsV2` instead. This parameter conflicts with `CommandArgsV2`.
         /// </summary>
         [Output("commandArgs")]
         [Obsolete(@"Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.")]
         public Output<string> CommandArgs { get; private set; } = null!;
 
         /// <summary>
-        /// The parameters of the image startup command.
+        /// The parameters of the image startup command. This parameter conflicts with `CommandArgs`.
         /// </summary>
         [Output("commandArgsV2s")]
         public Output<ImmutableArray<string>> CommandArgsV2s { get; private set; } = null!;
 
         /// <summary>
-        /// ConfigMap mount description. **NOTE:** Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.
+        /// ConfigMap mount description. Use `ConfigMapMountDescV2` instead. This parameter conflicts with `ConfigMapMountDescV2`.
         /// </summary>
         [Output("configMapMountDesc")]
         [Obsolete(@"Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.")]
         public Output<string> ConfigMapMountDesc { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `ConfigMapMountDescV2` below.
+        /// The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `ConfigMapMountDescV2` below. This parameter conflicts with `ConfigMapMountDesc`.
         /// </summary>
         [Output("configMapMountDescV2s")]
         public Output<ImmutableArray<Outputs.ApplicationConfigMapMountDescV2>> ConfigMapMountDescV2s { get; private set; } = null!;
@@ -194,14 +196,14 @@ namespace Pulumi.AliCloud.Sae
         public Output<int?> Cpu { get; private set; } = null!;
 
         /// <summary>
-        /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. **NOTE:** Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.
+        /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. Use `CustomHostAliasV2` instead. This parameter conflicts with `CustomHostAliasV2`.
         /// </summary>
         [Output("customHostAlias")]
         [Obsolete(@"Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.")]
         public Output<string> CustomHostAlias { get; private set; } = null!;
 
         /// <summary>
-        /// The custom mapping between the hostname and IP address in the container. See `CustomHostAliasV2` below.
+        /// The custom mapping between the hostname and IP address in the container. See `CustomHostAliasV2` below. This parameter conflicts with `CustomHostAlias`.
         /// </summary>
         [Output("customHostAliasV2s")]
         public Output<ImmutableArray<Outputs.ApplicationCustomHostAliasV2>> CustomHostAliasV2s { get; private set; } = null!;
@@ -231,7 +233,7 @@ namespace Pulumi.AliCloud.Sae
         public Output<bool> EnableGreyTagRoute { get; private set; } = null!;
 
         /// <summary>
-        /// Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        /// Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `Envs` below.
         /// </summary>
         [Output("envs")]
         public Output<string> Envs { get; private set; } = null!;
@@ -249,13 +251,13 @@ namespace Pulumi.AliCloud.Sae
         public Output<string?> ImageUrl { get; private set; } = null!;
 
         /// <summary>
-        /// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        /// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`PackagePath`" $JarStartArgs.
         /// </summary>
         [Output("jarStartArgs")]
         public Output<string?> JarStartArgs { get; private set; } = null!;
 
         /// <summary>
-        /// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        /// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`PackagePath`" $JarStartArgs.
         /// </summary>
         [Output("jarStartOptions")]
         public Output<string?> JarStartOptions { get; private set; } = null!;
@@ -273,15 +275,14 @@ namespace Pulumi.AliCloud.Sae
         public Output<Outputs.ApplicationKafkaConfigs?> KafkaConfigs { get; private set; } = null!;
 
         /// <summary>
-        /// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-        /// **NOTE:** Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.
+        /// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `LivenessV2` instead. This parameter conflicts with `LivenessV2`.
         /// </summary>
         [Output("liveness")]
         [Obsolete(@"Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.")]
         public Output<string> Liveness { get; private set; } = null!;
 
         /// <summary>
-        /// The liveness check settings of the container. See `LivenessV2` below.
+        /// The liveness check settings of the container. See `LivenessV2` below. This parameter conflicts with `Liveness`.
         /// </summary>
         [Output("livenessV2")]
         public Output<Outputs.ApplicationLivenessV2> LivenessV2 { get; private set; } = null!;
@@ -299,7 +300,10 @@ namespace Pulumi.AliCloud.Sae
         public Output<string> MicroRegistration { get; private set; } = null!;
 
         /// <summary>
-        /// Minimum Survival Instance Percentage. **NOTE:** When `MinReadyInstances` and `MinReadyInstanceRatio` are passed at the same time, and the value of `MinReadyInstanceRatio` is not -1, the `MinReadyInstanceRatio` parameter shall prevail. Assuming that `MinReadyInstances` is 5 and `MinReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        /// Minimum Survival Instance Percentage.
+        /// 
+        /// &gt; **NOTE:** When `MinReadyInstances` and `MinReadyInstanceRatio` are passed at the same time, and the value of `MinReadyInstanceRatio` is not -1, the `MinReadyInstanceRatio` parameter shall prevail. Assuming that `MinReadyInstances` is 5 and `MinReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        /// 
         /// * `-1`: Initialization value, indicating that percentages are not used.
         /// * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         /// </summary>
@@ -325,6 +329,12 @@ namespace Pulumi.AliCloud.Sae
         public Output<ImmutableArray<Outputs.ApplicationNasConfig>> NasConfigs { get; private set; } = null!;
 
         /// <summary>
+        /// The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+        /// </summary>
+        [Output("oidcRoleName")]
+        public Output<string?> OidcRoleName { get; private set; } = null!;
+
+        /// <summary>
         /// OSS AccessKey ID.
         /// </summary>
         [Output("ossAkId")]
@@ -337,14 +347,14 @@ namespace Pulumi.AliCloud.Sae
         public Output<string?> OssAkSecret { get; private set; } = null!;
 
         /// <summary>
-        /// OSS mount description information. **NOTE:** Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.
+        /// OSS mount description information. Use `OssMountDescsV2` instead. This parameter conflicts with `OssMountDescsV2`.
         /// </summary>
         [Output("ossMountDescs")]
         [Obsolete(@"Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.")]
         public Output<string> OssMountDescs { get; private set; } = null!;
 
         /// <summary>
-        /// The description of the mounted Object Storage Service (OSS) bucket. See `OssMountDescsV2` below.
+        /// The description of the mounted Object Storage Service (OSS) bucket. See `OssMountDescsV2` below. This parameter conflicts with `OssMountDescs`.
         /// </summary>
         [Output("ossMountDescsV2s")]
         public Output<ImmutableArray<Outputs.ApplicationOssMountDescsV2>> OssMountDescsV2s { get; private set; } = null!;
@@ -380,7 +390,7 @@ namespace Pulumi.AliCloud.Sae
         public Output<string> PhpArmsConfigLocation { get; private set; } = null!;
 
         /// <summary>
-        /// PHP configuration file content.
+        /// The content of the PHP configuration file that is mounted at `PhpConfigLocation`, in `key=value` format. For example, `k1=v1`.
         /// </summary>
         [Output("phpConfig")]
         public Output<string?> PhpConfig { get; private set; } = null!;
@@ -392,27 +402,27 @@ namespace Pulumi.AliCloud.Sae
         public Output<string?> PhpConfigLocation { get; private set; } = null!;
 
         /// <summary>
-        /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.
+        /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. Use `PostStartV2` instead. This parameter conflicts with `PostStartV2`.
         /// </summary>
         [Output("postStart")]
         [Obsolete(@"Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.")]
         public Output<string> PostStart { get; private set; } = null!;
 
         /// <summary>
-        /// The script that is run immediately after the container is started. See `PostStartV2` below.
+        /// The script that is run immediately after the container is started. See `PostStartV2` below. This parameter conflicts with `PostStart`.
         /// </summary>
         [Output("postStartV2")]
         public Output<Outputs.ApplicationPostStartV2> PostStartV2 { get; private set; } = null!;
 
         /// <summary>
-        /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.
+        /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. Use `PreStopV2` instead. This parameter conflicts with `PreStopV2`.
         /// </summary>
         [Output("preStop")]
         [Obsolete(@"Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.")]
         public Output<string> PreStop { get; private set; } = null!;
 
         /// <summary>
-        /// The script that is run before the container is stopped. See `PreStopV2` below.
+        /// The script that is run before the container is stopped. See `PreStopV2` below. This parameter conflicts with `PreStop`.
         /// </summary>
         [Output("preStopV2")]
         public Output<Outputs.ApplicationPreStopV2> PreStopV2 { get; private set; } = null!;
@@ -430,15 +440,14 @@ namespace Pulumi.AliCloud.Sae
         public Output<Outputs.ApplicationPvtzDiscoverySvc?> PvtzDiscoverySvc { get; private set; } = null!;
 
         /// <summary>
-        /// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`Exec`:{`Command`:[`Sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `Command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-        /// **NOTE:** Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.
+        /// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`Exec`:{`Command`:[`Sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `Command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `ReadinessV2` instead. This parameter conflicts with `ReadinessV2`.
         /// </summary>
         [Output("readiness")]
         [Obsolete(@"Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.")]
         public Output<string> Readiness { get; private set; } = null!;
 
         /// <summary>
-        /// The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `ReadinessV2` below.
+        /// The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `ReadinessV2` below. This parameter conflicts with `Readiness`.
         /// </summary>
         [Output("readinessV2")]
         public Output<Outputs.ApplicationReadinessV2> ReadinessV2 { get; private set; } = null!;
@@ -467,7 +476,7 @@ namespace Pulumi.AliCloud.Sae
         /// - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
         /// - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
         /// 
-        /// **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+        /// &gt; **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         /// </summary>
         [Output("slsConfigs")]
         public Output<string?> SlsConfigs { get; private set; } = null!;
@@ -485,7 +494,7 @@ namespace Pulumi.AliCloud.Sae
         public Output<ImmutableDictionary<string, string>?> Tags { get; private set; } = null!;
 
         /// <summary>
-        /// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        /// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         /// </summary>
         [Output("terminationGracePeriodSeconds")]
         public Output<int> TerminationGracePeriodSeconds { get; private set; } = null!;
@@ -497,28 +506,27 @@ namespace Pulumi.AliCloud.Sae
         public Output<string> Timezone { get; private set; } = null!;
 
         /// <summary>
-        /// Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-        /// **NOTE:** Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.
+        /// Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `TomcatConfigV2` instead. This parameter conflicts with `TomcatConfigV2`.
         /// </summary>
         [Output("tomcatConfig")]
         [Obsolete(@"Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.")]
         public Output<string> TomcatConfig { get; private set; } = null!;
 
         /// <summary>
-        /// The Tomcat configuration. See `TomcatConfigV2` below.
+        /// The Tomcat configuration. See `TomcatConfigV2` below. This parameter conflicts with `TomcatConfig`.
         /// </summary>
         [Output("tomcatConfigV2")]
         public Output<Outputs.ApplicationTomcatConfigV2> TomcatConfigV2 { get; private set; } = null!;
 
         /// <summary>
-        /// The update strategy. **NOTE:** Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.
+        /// The update strategy. Use `UpdateStrategyV2` instead. This parameter conflicts with `UpdateStrategyV2`.
         /// </summary>
         [Output("updateStrategy")]
         [Obsolete(@"Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.")]
         public Output<string> UpdateStrategy { get; private set; } = null!;
 
         /// <summary>
-        /// The release policy. See `UpdateStrategyV2` below.
+        /// The release policy. See `UpdateStrategyV2` below. This parameter conflicts with `UpdateStrategy`.
         /// </summary>
         [Output("updateStrategyV2")]
         public Output<Outputs.ApplicationUpdateStrategyV2> UpdateStrategyV2 { get; private set; } = null!;
@@ -530,7 +538,9 @@ namespace Pulumi.AliCloud.Sae
         public Output<string?> VpcId { get; private set; } = null!;
 
         /// <summary>
-        /// The vswitch id. **NOTE:** From version 1.211.0, `VswitchId` can be modified.
+        /// The vswitch id.
+        /// 
+        /// &gt; **NOTE:** From version 1.211.0, `VswitchId` can be modified.
         /// </summary>
         [Output("vswitchId")]
         public Output<string?> VswitchId { get; private set; } = null!;
@@ -599,19 +609,21 @@ namespace Pulumi.AliCloud.Sae
     public sealed class ApplicationArgs : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ARN of the RAM role required when pulling images across accounts. Only necessary if the ImageUrl is pointing to an ACR EE instance.
+        /// The ARN of the RAM role required when pulling images across accounts. Only necessary if the `ImageUrl` is pointing to an ACR EE instance.
         /// </summary>
         [Input("acrAssumeRoleArn")]
         public Input<string>? AcrAssumeRoleArn { get; set; }
 
         /// <summary>
-        /// The ID of the ACR EE instance. Only necessary if the ImageUrl is pointing to an ACR EE instance.
+        /// The ID of the ACR EE instance. Only necessary if the `ImageUrl` is pointing to an ACR EE instance.
         /// </summary>
         [Input("acrInstanceId")]
         public Input<string>? AcrInstanceId { get; set; }
 
         /// <summary>
-        /// Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `AppDescription` can be modified.
+        /// Application description information. No more than 1024 characters.
+        /// 
+        /// &gt; **NOTE:** From version 1.211.0, `AppDescription` can be modified.
         /// </summary>
         [Input("appDescription")]
         public Input<string>? AppDescription { get; set; }
@@ -653,7 +665,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? Command { get; set; }
 
         /// <summary>
-        /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.
+        /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `CommandArgsV2` instead. This parameter conflicts with `CommandArgsV2`.
         /// </summary>
         [Input("commandArgs")]
         [Obsolete(@"Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.")]
@@ -663,7 +675,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<string>? _commandArgsV2s;
 
         /// <summary>
-        /// The parameters of the image startup command.
+        /// The parameters of the image startup command. This parameter conflicts with `CommandArgs`.
         /// </summary>
         public InputList<string> CommandArgsV2s
         {
@@ -672,7 +684,7 @@ namespace Pulumi.AliCloud.Sae
         }
 
         /// <summary>
-        /// ConfigMap mount description. **NOTE:** Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.
+        /// ConfigMap mount description. Use `ConfigMapMountDescV2` instead. This parameter conflicts with `ConfigMapMountDescV2`.
         /// </summary>
         [Input("configMapMountDesc")]
         [Obsolete(@"Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.")]
@@ -682,7 +694,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<Inputs.ApplicationConfigMapMountDescV2Args>? _configMapMountDescV2s;
 
         /// <summary>
-        /// The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `ConfigMapMountDescV2` below.
+        /// The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `ConfigMapMountDescV2` below. This parameter conflicts with `ConfigMapMountDesc`.
         /// </summary>
         public InputList<Inputs.ApplicationConfigMapMountDescV2Args> ConfigMapMountDescV2s
         {
@@ -697,7 +709,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<int>? Cpu { get; set; }
 
         /// <summary>
-        /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. **NOTE:** Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.
+        /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. Use `CustomHostAliasV2` instead. This parameter conflicts with `CustomHostAliasV2`.
         /// </summary>
         [Input("customHostAlias")]
         [Obsolete(@"Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.")]
@@ -707,7 +719,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<Inputs.ApplicationCustomHostAliasV2Args>? _customHostAliasV2s;
 
         /// <summary>
-        /// The custom mapping between the hostname and IP address in the container. See `CustomHostAliasV2` below.
+        /// The custom mapping between the hostname and IP address in the container. See `CustomHostAliasV2` below. This parameter conflicts with `CustomHostAlias`.
         /// </summary>
         public InputList<Inputs.ApplicationCustomHostAliasV2Args> CustomHostAliasV2s
         {
@@ -740,7 +752,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<bool>? EnableGreyTagRoute { get; set; }
 
         /// <summary>
-        /// Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        /// Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `Envs` below.
         /// </summary>
         [Input("envs")]
         public Input<string>? Envs { get; set; }
@@ -758,13 +770,13 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? ImageUrl { get; set; }
 
         /// <summary>
-        /// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        /// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`PackagePath`" $JarStartArgs.
         /// </summary>
         [Input("jarStartArgs")]
         public Input<string>? JarStartArgs { get; set; }
 
         /// <summary>
-        /// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        /// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`PackagePath`" $JarStartArgs.
         /// </summary>
         [Input("jarStartOptions")]
         public Input<string>? JarStartOptions { get; set; }
@@ -782,15 +794,14 @@ namespace Pulumi.AliCloud.Sae
         public Input<Inputs.ApplicationKafkaConfigsArgs>? KafkaConfigs { get; set; }
 
         /// <summary>
-        /// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-        /// **NOTE:** Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.
+        /// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `LivenessV2` instead. This parameter conflicts with `LivenessV2`.
         /// </summary>
         [Input("liveness")]
         [Obsolete(@"Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.")]
         public Input<string>? Liveness { get; set; }
 
         /// <summary>
-        /// The liveness check settings of the container. See `LivenessV2` below.
+        /// The liveness check settings of the container. See `LivenessV2` below. This parameter conflicts with `Liveness`.
         /// </summary>
         [Input("livenessV2")]
         public Input<Inputs.ApplicationLivenessV2Args>? LivenessV2 { get; set; }
@@ -808,7 +819,10 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? MicroRegistration { get; set; }
 
         /// <summary>
-        /// Minimum Survival Instance Percentage. **NOTE:** When `MinReadyInstances` and `MinReadyInstanceRatio` are passed at the same time, and the value of `MinReadyInstanceRatio` is not -1, the `MinReadyInstanceRatio` parameter shall prevail. Assuming that `MinReadyInstances` is 5 and `MinReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        /// Minimum Survival Instance Percentage.
+        /// 
+        /// &gt; **NOTE:** When `MinReadyInstances` and `MinReadyInstanceRatio` are passed at the same time, and the value of `MinReadyInstanceRatio` is not -1, the `MinReadyInstanceRatio` parameter shall prevail. Assuming that `MinReadyInstances` is 5 and `MinReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        /// 
         /// * `-1`: Initialization value, indicating that percentages are not used.
         /// * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         /// </summary>
@@ -838,6 +852,12 @@ namespace Pulumi.AliCloud.Sae
             get => _nasConfigs ?? (_nasConfigs = new InputList<Inputs.ApplicationNasConfigArgs>());
             set => _nasConfigs = value;
         }
+
+        /// <summary>
+        /// The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+        /// </summary>
+        [Input("oidcRoleName")]
+        public Input<string>? OidcRoleName { get; set; }
 
         [Input("ossAkId")]
         private Input<string>? _ossAkId;
@@ -872,7 +892,7 @@ namespace Pulumi.AliCloud.Sae
         }
 
         /// <summary>
-        /// OSS mount description information. **NOTE:** Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.
+        /// OSS mount description information. Use `OssMountDescsV2` instead. This parameter conflicts with `OssMountDescsV2`.
         /// </summary>
         [Input("ossMountDescs")]
         [Obsolete(@"Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.")]
@@ -882,7 +902,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<Inputs.ApplicationOssMountDescsV2Args>? _ossMountDescsV2s;
 
         /// <summary>
-        /// The description of the mounted Object Storage Service (OSS) bucket. See `OssMountDescsV2` below.
+        /// The description of the mounted Object Storage Service (OSS) bucket. See `OssMountDescsV2` below. This parameter conflicts with `OssMountDescs`.
         /// </summary>
         public InputList<Inputs.ApplicationOssMountDescsV2Args> OssMountDescsV2s
         {
@@ -921,7 +941,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? PhpArmsConfigLocation { get; set; }
 
         /// <summary>
-        /// PHP configuration file content.
+        /// The content of the PHP configuration file that is mounted at `PhpConfigLocation`, in `key=value` format. For example, `k1=v1`.
         /// </summary>
         [Input("phpConfig")]
         public Input<string>? PhpConfig { get; set; }
@@ -933,27 +953,27 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? PhpConfigLocation { get; set; }
 
         /// <summary>
-        /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.
+        /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. Use `PostStartV2` instead. This parameter conflicts with `PostStartV2`.
         /// </summary>
         [Input("postStart")]
         [Obsolete(@"Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.")]
         public Input<string>? PostStart { get; set; }
 
         /// <summary>
-        /// The script that is run immediately after the container is started. See `PostStartV2` below.
+        /// The script that is run immediately after the container is started. See `PostStartV2` below. This parameter conflicts with `PostStart`.
         /// </summary>
         [Input("postStartV2")]
         public Input<Inputs.ApplicationPostStartV2Args>? PostStartV2 { get; set; }
 
         /// <summary>
-        /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.
+        /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. Use `PreStopV2` instead. This parameter conflicts with `PreStopV2`.
         /// </summary>
         [Input("preStop")]
         [Obsolete(@"Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.")]
         public Input<string>? PreStop { get; set; }
 
         /// <summary>
-        /// The script that is run before the container is stopped. See `PreStopV2` below.
+        /// The script that is run before the container is stopped. See `PreStopV2` below. This parameter conflicts with `PreStop`.
         /// </summary>
         [Input("preStopV2")]
         public Input<Inputs.ApplicationPreStopV2Args>? PreStopV2 { get; set; }
@@ -971,15 +991,14 @@ namespace Pulumi.AliCloud.Sae
         public Input<Inputs.ApplicationPvtzDiscoverySvcArgs>? PvtzDiscoverySvc { get; set; }
 
         /// <summary>
-        /// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`Exec`:{`Command`:[`Sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `Command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-        /// **NOTE:** Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.
+        /// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`Exec`:{`Command`:[`Sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `Command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `ReadinessV2` instead. This parameter conflicts with `ReadinessV2`.
         /// </summary>
         [Input("readiness")]
         [Obsolete(@"Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.")]
         public Input<string>? Readiness { get; set; }
 
         /// <summary>
-        /// The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `ReadinessV2` below.
+        /// The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `ReadinessV2` below. This parameter conflicts with `Readiness`.
         /// </summary>
         [Input("readinessV2")]
         public Input<Inputs.ApplicationReadinessV2Args>? ReadinessV2 { get; set; }
@@ -1008,7 +1027,7 @@ namespace Pulumi.AliCloud.Sae
         /// - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
         /// - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
         /// 
-        /// **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+        /// &gt; **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         /// </summary>
         [Input("slsConfigs")]
         public Input<string>? SlsConfigs { get; set; }
@@ -1032,7 +1051,7 @@ namespace Pulumi.AliCloud.Sae
         }
 
         /// <summary>
-        /// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        /// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         /// </summary>
         [Input("terminationGracePeriodSeconds")]
         public Input<int>? TerminationGracePeriodSeconds { get; set; }
@@ -1044,28 +1063,27 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? Timezone { get; set; }
 
         /// <summary>
-        /// Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-        /// **NOTE:** Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.
+        /// Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `TomcatConfigV2` instead. This parameter conflicts with `TomcatConfigV2`.
         /// </summary>
         [Input("tomcatConfig")]
         [Obsolete(@"Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.")]
         public Input<string>? TomcatConfig { get; set; }
 
         /// <summary>
-        /// The Tomcat configuration. See `TomcatConfigV2` below.
+        /// The Tomcat configuration. See `TomcatConfigV2` below. This parameter conflicts with `TomcatConfig`.
         /// </summary>
         [Input("tomcatConfigV2")]
         public Input<Inputs.ApplicationTomcatConfigV2Args>? TomcatConfigV2 { get; set; }
 
         /// <summary>
-        /// The update strategy. **NOTE:** Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.
+        /// The update strategy. Use `UpdateStrategyV2` instead. This parameter conflicts with `UpdateStrategyV2`.
         /// </summary>
         [Input("updateStrategy")]
         [Obsolete(@"Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.")]
         public Input<string>? UpdateStrategy { get; set; }
 
         /// <summary>
-        /// The release policy. See `UpdateStrategyV2` below.
+        /// The release policy. See `UpdateStrategyV2` below. This parameter conflicts with `UpdateStrategy`.
         /// </summary>
         [Input("updateStrategyV2")]
         public Input<Inputs.ApplicationUpdateStrategyV2Args>? UpdateStrategyV2 { get; set; }
@@ -1077,7 +1095,9 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The vswitch id. **NOTE:** From version 1.211.0, `VswitchId` can be modified.
+        /// The vswitch id.
+        /// 
+        /// &gt; **NOTE:** From version 1.211.0, `VswitchId` can be modified.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }
@@ -1103,19 +1123,21 @@ namespace Pulumi.AliCloud.Sae
     public sealed class ApplicationState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ARN of the RAM role required when pulling images across accounts. Only necessary if the ImageUrl is pointing to an ACR EE instance.
+        /// The ARN of the RAM role required when pulling images across accounts. Only necessary if the `ImageUrl` is pointing to an ACR EE instance.
         /// </summary>
         [Input("acrAssumeRoleArn")]
         public Input<string>? AcrAssumeRoleArn { get; set; }
 
         /// <summary>
-        /// The ID of the ACR EE instance. Only necessary if the ImageUrl is pointing to an ACR EE instance.
+        /// The ID of the ACR EE instance. Only necessary if the `ImageUrl` is pointing to an ACR EE instance.
         /// </summary>
         [Input("acrInstanceId")]
         public Input<string>? AcrInstanceId { get; set; }
 
         /// <summary>
-        /// Application description information. No more than 1024 characters. **NOTE:** From version 1.211.0, `AppDescription` can be modified.
+        /// Application description information. No more than 1024 characters.
+        /// 
+        /// &gt; **NOTE:** From version 1.211.0, `AppDescription` can be modified.
         /// </summary>
         [Input("appDescription")]
         public Input<string>? AppDescription { get; set; }
@@ -1157,7 +1179,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? Command { get; set; }
 
         /// <summary>
-        /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. **NOTE:** Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.
+        /// Mirror startup command parameters. The parameters required for the above start command. For example: 1d. Use `CommandArgsV2` instead. This parameter conflicts with `CommandArgsV2`.
         /// </summary>
         [Input("commandArgs")]
         [Obsolete(@"Field `CommandArgs` has been deprecated from provider version 1.211.0. New field `CommandArgsV2` instead.")]
@@ -1167,7 +1189,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<string>? _commandArgsV2s;
 
         /// <summary>
-        /// The parameters of the image startup command.
+        /// The parameters of the image startup command. This parameter conflicts with `CommandArgs`.
         /// </summary>
         public InputList<string> CommandArgsV2s
         {
@@ -1176,7 +1198,7 @@ namespace Pulumi.AliCloud.Sae
         }
 
         /// <summary>
-        /// ConfigMap mount description. **NOTE:** Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.
+        /// ConfigMap mount description. Use `ConfigMapMountDescV2` instead. This parameter conflicts with `ConfigMapMountDescV2`.
         /// </summary>
         [Input("configMapMountDesc")]
         [Obsolete(@"Field `ConfigMapMountDesc` has been deprecated from provider version 1.211.0. New field `ConfigMapMountDescV2` instead.")]
@@ -1186,7 +1208,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<Inputs.ApplicationConfigMapMountDescV2GetArgs>? _configMapMountDescV2s;
 
         /// <summary>
-        /// The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `ConfigMapMountDescV2` below.
+        /// The description of the ConfigMap that is mounted to the application. A ConfigMap that is created on the ConfigMaps page of a namespace is used to inject configurations into containers. See `ConfigMapMountDescV2` below. This parameter conflicts with `ConfigMapMountDesc`.
         /// </summary>
         public InputList<Inputs.ApplicationConfigMapMountDescV2GetArgs> ConfigMapMountDescV2s
         {
@@ -1201,7 +1223,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<int>? Cpu { get; set; }
 
         /// <summary>
-        /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. **NOTE:** Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.
+        /// Custom host mapping in the container. For example: [{`hostName`:`Samplehost`,`Ip`:`127.0.0.1`}]. Use `CustomHostAliasV2` instead. This parameter conflicts with `CustomHostAliasV2`.
         /// </summary>
         [Input("customHostAlias")]
         [Obsolete(@"Field `CustomHostAlias` has been deprecated from provider version 1.211.0. New field `CustomHostAliasV2` instead.")]
@@ -1211,7 +1233,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<Inputs.ApplicationCustomHostAliasV2GetArgs>? _customHostAliasV2s;
 
         /// <summary>
-        /// The custom mapping between the hostname and IP address in the container. See `CustomHostAliasV2` below.
+        /// The custom mapping between the hostname and IP address in the container. See `CustomHostAliasV2` below. This parameter conflicts with `CustomHostAlias`.
         /// </summary>
         public InputList<Inputs.ApplicationCustomHostAliasV2GetArgs> CustomHostAliasV2s
         {
@@ -1244,7 +1266,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<bool>? EnableGreyTagRoute { get; set; }
 
         /// <summary>
-        /// Container environment variable parameters. For example,`	[{"name":"envtmp","value":"0"}]`. The value description is as follows:
+        /// Container environment variable parameters. For example, `[{"name":"envtmp","value":"0"}]`. See `Envs` below.
         /// </summary>
         [Input("envs")]
         public Input<string>? Envs { get; set; }
@@ -1262,13 +1284,13 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? ImageUrl { get; set; }
 
         /// <summary>
-        /// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        /// The JAR package starts application parameters. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`PackagePath`" $JarStartArgs.
         /// </summary>
         [Input("jarStartArgs")]
         public Input<string>? JarStartArgs { get; set; }
 
         /// <summary>
-        /// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$package_path" $JarStartArgs.
+        /// The JAR package starts the application option. Application default startup command: $JAVA_HOME/bin/java $JarStartOptions -jar $CATALINA_OPTS "$`PackagePath`" $JarStartArgs.
         /// </summary>
         [Input("jarStartOptions")]
         public Input<string>? JarStartOptions { get; set; }
@@ -1286,15 +1308,14 @@ namespace Pulumi.AliCloud.Sae
         public Input<Inputs.ApplicationKafkaConfigsGetArgs>? KafkaConfigs { get; set; }
 
         /// <summary>
-        /// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported.
-        /// **NOTE:** Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.
+        /// Container health check. Containers that fail the health check will be shut down and restored. Currently, only the method of issuing commands in the container is supported. Use `LivenessV2` instead. This parameter conflicts with `LivenessV2`.
         /// </summary>
         [Input("liveness")]
         [Obsolete(@"Field `Liveness` has been deprecated from provider version 1.211.0. New field `LivenessV2` instead.")]
         public Input<string>? Liveness { get; set; }
 
         /// <summary>
-        /// The liveness check settings of the container. See `LivenessV2` below.
+        /// The liveness check settings of the container. See `LivenessV2` below. This parameter conflicts with `Liveness`.
         /// </summary>
         [Input("livenessV2")]
         public Input<Inputs.ApplicationLivenessV2GetArgs>? LivenessV2 { get; set; }
@@ -1312,7 +1333,10 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? MicroRegistration { get; set; }
 
         /// <summary>
-        /// Minimum Survival Instance Percentage. **NOTE:** When `MinReadyInstances` and `MinReadyInstanceRatio` are passed at the same time, and the value of `MinReadyInstanceRatio` is not -1, the `MinReadyInstanceRatio` parameter shall prevail. Assuming that `MinReadyInstances` is 5 and `MinReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        /// Minimum Survival Instance Percentage.
+        /// 
+        /// &gt; **NOTE:** When `MinReadyInstances` and `MinReadyInstanceRatio` are passed at the same time, and the value of `MinReadyInstanceRatio` is not -1, the `MinReadyInstanceRatio` parameter shall prevail. Assuming that `MinReadyInstances` is 5 and `MinReadyInstanceRatio` is 50, 50 is used to calculate the minimum number of surviving instances.The value description is as follows:
+        /// 
         /// * `-1`: Initialization value, indicating that percentages are not used.
         /// * `0~100`: The unit is percentage, rounded up. For example, if it is set to 50%, if there are currently 5 instances, the minimum number of surviving instances is 3.
         /// </summary>
@@ -1342,6 +1366,12 @@ namespace Pulumi.AliCloud.Sae
             get => _nasConfigs ?? (_nasConfigs = new InputList<Inputs.ApplicationNasConfigGetArgs>());
             set => _nasConfigs = value;
         }
+
+        /// <summary>
+        /// The RAM role for the identity authentication service. You must create an OpenID Connect (OIDC) identity provider and an identity provider role in the same region in advance. For more information, see [Create an OIDC identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createoidcprovider) and [Create a role-based SSO identity provider](https://www.alibabacloud.com/help/en/ram/developer-reference/api-ims-2019-08-15-createsamlprovider).
+        /// </summary>
+        [Input("oidcRoleName")]
+        public Input<string>? OidcRoleName { get; set; }
 
         [Input("ossAkId")]
         private Input<string>? _ossAkId;
@@ -1376,7 +1406,7 @@ namespace Pulumi.AliCloud.Sae
         }
 
         /// <summary>
-        /// OSS mount description information. **NOTE:** Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.
+        /// OSS mount description information. Use `OssMountDescsV2` instead. This parameter conflicts with `OssMountDescsV2`.
         /// </summary>
         [Input("ossMountDescs")]
         [Obsolete(@"Field `OssMountDescs` has been deprecated from provider version 1.211.0. New field `OssMountDescsV2` instead.")]
@@ -1386,7 +1416,7 @@ namespace Pulumi.AliCloud.Sae
         private InputList<Inputs.ApplicationOssMountDescsV2GetArgs>? _ossMountDescsV2s;
 
         /// <summary>
-        /// The description of the mounted Object Storage Service (OSS) bucket. See `OssMountDescsV2` below.
+        /// The description of the mounted Object Storage Service (OSS) bucket. See `OssMountDescsV2` below. This parameter conflicts with `OssMountDescs`.
         /// </summary>
         public InputList<Inputs.ApplicationOssMountDescsV2GetArgs> OssMountDescsV2s
         {
@@ -1425,7 +1455,7 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? PhpArmsConfigLocation { get; set; }
 
         /// <summary>
-        /// PHP configuration file content.
+        /// The content of the PHP configuration file that is mounted at `PhpConfigLocation`, in `key=value` format. For example, `k1=v1`.
         /// </summary>
         [Input("phpConfig")]
         public Input<string>? PhpConfig { get; set; }
@@ -1437,27 +1467,27 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? PhpConfigLocation { get; set; }
 
         /// <summary>
-        /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.
+        /// Execute the script after startup, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. Use `PostStartV2` instead. This parameter conflicts with `PostStartV2`.
         /// </summary>
         [Input("postStart")]
         [Obsolete(@"Field `PostStart` has been deprecated from provider version 1.211.0. New field `PostStartV2` instead.")]
         public Input<string>? PostStart { get; set; }
 
         /// <summary>
-        /// The script that is run immediately after the container is started. See `PostStartV2` below.
+        /// The script that is run immediately after the container is started. See `PostStartV2` below. This parameter conflicts with `PostStart`.
         /// </summary>
         [Input("postStartV2")]
         public Input<Inputs.ApplicationPostStartV2GetArgs>? PostStartV2 { get; set; }
 
         /// <summary>
-        /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. **NOTE:** Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.
+        /// Execute the script before stopping, the format is like: {`Exec`:{`Command`:[`Cat`,"/etc/group"]}}. Use `PreStopV2` instead. This parameter conflicts with `PreStopV2`.
         /// </summary>
         [Input("preStop")]
         [Obsolete(@"Field `PreStop` has been deprecated from provider version 1.211.0. New field `PreStopV2` instead.")]
         public Input<string>? PreStop { get; set; }
 
         /// <summary>
-        /// The script that is run before the container is stopped. See `PreStopV2` below.
+        /// The script that is run before the container is stopped. See `PreStopV2` below. This parameter conflicts with `PreStop`.
         /// </summary>
         [Input("preStopV2")]
         public Input<Inputs.ApplicationPreStopV2GetArgs>? PreStopV2 { get; set; }
@@ -1475,15 +1505,14 @@ namespace Pulumi.AliCloud.Sae
         public Input<Inputs.ApplicationPvtzDiscoverySvcGetArgs>? PvtzDiscoverySvc { get; set; }
 
         /// <summary>
-        /// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`Exec`:{`Command`:[`Sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `Command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`.
-        /// **NOTE:** Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.
+        /// Application startup status checks, containers that fail multiple health checks will be shut down and restarted. Containers that do not pass the health check will not receive SLB traffic. For example: {`Exec`:{`Command`:[`Sh`,"-c","cat /home/admin/start.sh"]},`initialDelaySeconds`:30,`periodSeconds`:30,"timeoutSeconds ":2}. Valid values: `Command`, `initialDelaySeconds`, `periodSeconds`, `timeoutSeconds`. Use `ReadinessV2` instead. This parameter conflicts with `ReadinessV2`.
         /// </summary>
         [Input("readiness")]
         [Obsolete(@"Field `Readiness` has been deprecated from provider version 1.211.0. New field `ReadinessV2` instead.")]
         public Input<string>? Readiness { get; set; }
 
         /// <summary>
-        /// The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `ReadinessV2` below.
+        /// The readiness check settings of the container. If a container fails this health check multiple times, the container is stopped and then restarted. See `ReadinessV2` below. This parameter conflicts with `Readiness`.
         /// </summary>
         [Input("readinessV2")]
         public Input<Inputs.ApplicationReadinessV2GetArgs>? ReadinessV2 { get; set; }
@@ -1512,7 +1541,7 @@ namespace Pulumi.AliCloud.Sae
         /// - Using SAE automatically created SLS resources: [{"logDir":"","logType":"stdout"},{"logDir":"/tmp/a.log"}].
         /// - Using custom SLS resources: [{"projectName":"test-sls","logType":"stdout","logDir":"","logstoreName":"sae","logtailName":""},{"projectName":"test","logDir":"/tmp/a.log","logstoreName":"sae","logtailName":""}].
         /// 
-        /// **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
+        /// &gt; **NOTE:** Projects that are automatically created with applications will be deleted along with the application deletion. Therefore, when selecting existing projects, you cannot choose projects automatically created by SAE.
         /// </summary>
         [Input("slsConfigs")]
         public Input<string>? SlsConfigs { get; set; }
@@ -1536,7 +1565,7 @@ namespace Pulumi.AliCloud.Sae
         }
 
         /// <summary>
-        /// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: [1,60].
+        /// Graceful offline timeout, the default is 30, the unit is seconds. The value range is 1~60. Valid values: `1`, `60`.
         /// </summary>
         [Input("terminationGracePeriodSeconds")]
         public Input<int>? TerminationGracePeriodSeconds { get; set; }
@@ -1548,28 +1577,27 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? Timezone { get; set; }
 
         /// <summary>
-        /// Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`.
-        /// **NOTE:** Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.
+        /// Tomcat file configuration, set to "{}" means to delete the configuration:  useDefaultConfig: Whether to use a custom configuration, if it is true, it means that the custom configuration is not used; if it is false, it means that the custom configuration is used. If you do not use custom configuration, the following parameter configuration will not take effect.  contextInputType: Select the access path of the application.  war: No need to fill in the custom path, the access path of the application is the WAR package name. root: No need to fill in the custom path, the access path of the application is /. custom: You need to fill in the custom path in the custom path below. contextPath: custom path, this parameter only needs to be configured when the contextInputType type is custom.  httpPort: The port range is 1024~65535. Ports less than 1024 need Root permission to operate. Because the container is configured with Admin permissions, please fill in a port greater than 1024. If not configured, the default is 8080. maxThreads: Configure the number of connections in the connection pool, the default size is 400. uriEncoding: Tomcat encoding format, including UTF-8, ISO-8859-1, GBK and GB2312. If not set, the default is ISO-8859-1. useBodyEncoding: Whether to use BodyEncoding for URL. Valid values: `contextInputType`, `contextPath`, `httpPort`, `maxThreads`, `uriEncoding`, `useBodyEncoding`, `useDefaultConfig`. Use `TomcatConfigV2` instead. This parameter conflicts with `TomcatConfigV2`.
         /// </summary>
         [Input("tomcatConfig")]
         [Obsolete(@"Field `TomcatConfig` has been deprecated from provider version 1.211.0. New field `TomcatConfigV2` instead.")]
         public Input<string>? TomcatConfig { get; set; }
 
         /// <summary>
-        /// The Tomcat configuration. See `TomcatConfigV2` below.
+        /// The Tomcat configuration. See `TomcatConfigV2` below. This parameter conflicts with `TomcatConfig`.
         /// </summary>
         [Input("tomcatConfigV2")]
         public Input<Inputs.ApplicationTomcatConfigV2GetArgs>? TomcatConfigV2 { get; set; }
 
         /// <summary>
-        /// The update strategy. **NOTE:** Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.
+        /// The update strategy. Use `UpdateStrategyV2` instead. This parameter conflicts with `UpdateStrategyV2`.
         /// </summary>
         [Input("updateStrategy")]
         [Obsolete(@"Field `UpdateStrategy` has been deprecated from provider version 1.211.0. New field `UpdateStrategyV2` instead.")]
         public Input<string>? UpdateStrategy { get; set; }
 
         /// <summary>
-        /// The release policy. See `UpdateStrategyV2` below.
+        /// The release policy. See `UpdateStrategyV2` below. This parameter conflicts with `UpdateStrategy`.
         /// </summary>
         [Input("updateStrategyV2")]
         public Input<Inputs.ApplicationUpdateStrategyV2GetArgs>? UpdateStrategyV2 { get; set; }
@@ -1581,7 +1609,9 @@ namespace Pulumi.AliCloud.Sae
         public Input<string>? VpcId { get; set; }
 
         /// <summary>
-        /// The vswitch id. **NOTE:** From version 1.211.0, `VswitchId` can be modified.
+        /// The vswitch id.
+        /// 
+        /// &gt; **NOTE:** From version 1.211.0, `VswitchId` can be modified.
         /// </summary>
         [Input("vswitchId")]
         public Input<string>? VswitchId { get; set; }

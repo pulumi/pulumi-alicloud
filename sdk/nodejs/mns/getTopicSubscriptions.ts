@@ -61,16 +61,16 @@ export interface GetTopicSubscriptionsResult {
     readonly id: string;
     readonly namePrefix?: string;
     /**
-     * A list of subscription names.
+     * (List) A list of subscription names.
      */
     readonly names: string[];
     readonly outputFile?: string;
     /**
-     * A list of subscriptions. Each element contains the following attributes:
+     * A list of subscriptions.
      */
     readonly subscriptions: outputs.mns.GetTopicSubscriptionsSubscription[];
     /**
-     * The topic which The subscription belongs to was named with the name.
+     * (String) The topic which The subscription belongs to was named with the name.
      */
     readonly topicName: string;
 }

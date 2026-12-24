@@ -23,6 +23,8 @@ import (
 //
 // # Basic Usage
 //
+// Before applying this configuration, create a Cloud Firewall instance and wait until it is available.
+//
 // ```go
 // package main
 //
@@ -41,13 +43,7 @@ import (
 //			if param := cfg.Get("name"); param != "" {
 //				name = param
 //			}
-//			_default, err := cloudfirewall.NewInstance(ctx, "default", &cloudfirewall.InstanceArgs{
-//				PaymentType: pulumi.String("PayAsYouGo"),
-//			})
-//			if err != nil {
-//				return err
-//			}
-//			_, err = cloudfirewall.NewIpsConfig(ctx, "default", &cloudfirewall.IpsConfigArgs{
+//			_, err := cloudfirewall.NewIpsConfig(ctx, "default", &cloudfirewall.IpsConfigArgs{
 //				Lang:       pulumi.String("zh"),
 //				MaxSdl:     pulumi.Int(1000),
 //				BasicRules: pulumi.Int(1),
@@ -55,9 +51,7 @@ import (
 //				CtiRules:   pulumi.Int(0),
 //				PatchRules: pulumi.Int(0),
 //				RuleClass:  pulumi.Int(1),
-//			}, pulumi.DependsOn([]pulumi.Resource{
-//				_default,
-//			}))
+//			})
 //			if err != nil {
 //				return err
 //			}
@@ -83,30 +77,19 @@ import (
 type IpsConfig struct {
 	pulumi.CustomResourceState
 
-	// Basic rule switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Basic rule switch. Valid values:
 	BasicRules pulumi.IntPtrOutput `pulumi:"basicRules"`
-	// Threat intelligence. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Threat intelligence. Valid values:
 	CtiRules pulumi.IntPtrOutput `pulumi:"ctiRules"`
 	// Language
 	Lang pulumi.StringPtrOutput `pulumi:"lang"`
-	// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+	// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
 	MaxSdl pulumi.IntPtrOutput `pulumi:"maxSdl"`
-	// Virtual patch switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Virtual patch switch. Valid values:
 	PatchRules pulumi.IntPtrOutput `pulumi:"patchRules"`
-	// The IPS rule Group. Value:
-	// - 1: loose rule Group.
-	// - 2: Medium rule Group.
-	// - 3: Strict rule groups.
+	// The IPS rule group. Supported values:
 	RuleClass pulumi.IntPtrOutput `pulumi:"ruleClass"`
-	// IPS defense mode. Value:
-	// - 1: Intercept mode.
-	// - 0: Observation mode (Default).
+	// The IPS defense mode. Supported values:
 	RunMode pulumi.IntPtrOutput `pulumi:"runMode"`
 }
 
@@ -140,58 +123,36 @@ func GetIpsConfig(ctx *pulumi.Context,
 
 // Input properties used for looking up and filtering IpsConfig resources.
 type ipsConfigState struct {
-	// Basic rule switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Basic rule switch. Valid values:
 	BasicRules *int `pulumi:"basicRules"`
-	// Threat intelligence. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Threat intelligence. Valid values:
 	CtiRules *int `pulumi:"ctiRules"`
 	// Language
 	Lang *string `pulumi:"lang"`
-	// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+	// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
 	MaxSdl *int `pulumi:"maxSdl"`
-	// Virtual patch switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Virtual patch switch. Valid values:
 	PatchRules *int `pulumi:"patchRules"`
-	// The IPS rule Group. Value:
-	// - 1: loose rule Group.
-	// - 2: Medium rule Group.
-	// - 3: Strict rule groups.
+	// The IPS rule group. Supported values:
 	RuleClass *int `pulumi:"ruleClass"`
-	// IPS defense mode. Value:
-	// - 1: Intercept mode.
-	// - 0: Observation mode (Default).
+	// The IPS defense mode. Supported values:
 	RunMode *int `pulumi:"runMode"`
 }
 
 type IpsConfigState struct {
-	// Basic rule switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Basic rule switch. Valid values:
 	BasicRules pulumi.IntPtrInput
-	// Threat intelligence. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Threat intelligence. Valid values:
 	CtiRules pulumi.IntPtrInput
 	// Language
 	Lang pulumi.StringPtrInput
-	// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+	// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
 	MaxSdl pulumi.IntPtrInput
-	// Virtual patch switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Virtual patch switch. Valid values:
 	PatchRules pulumi.IntPtrInput
-	// The IPS rule Group. Value:
-	// - 1: loose rule Group.
-	// - 2: Medium rule Group.
-	// - 3: Strict rule groups.
+	// The IPS rule group. Supported values:
 	RuleClass pulumi.IntPtrInput
-	// IPS defense mode. Value:
-	// - 1: Intercept mode.
-	// - 0: Observation mode (Default).
+	// The IPS defense mode. Supported values:
 	RunMode pulumi.IntPtrInput
 }
 
@@ -206,59 +167,37 @@ func IpsConfigExists(ctx *pulumi.Context,
 }
 
 type ipsConfigArgs struct {
-	// Basic rule switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Basic rule switch. Valid values:
 	BasicRules *int `pulumi:"basicRules"`
-	// Threat intelligence. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Threat intelligence. Valid values:
 	CtiRules *int `pulumi:"ctiRules"`
 	// Language
 	Lang *string `pulumi:"lang"`
-	// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+	// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
 	MaxSdl *int `pulumi:"maxSdl"`
-	// Virtual patch switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Virtual patch switch. Valid values:
 	PatchRules *int `pulumi:"patchRules"`
-	// The IPS rule Group. Value:
-	// - 1: loose rule Group.
-	// - 2: Medium rule Group.
-	// - 3: Strict rule groups.
+	// The IPS rule group. Supported values:
 	RuleClass *int `pulumi:"ruleClass"`
-	// IPS defense mode. Value:
-	// - 1: Intercept mode.
-	// - 0: Observation mode (Default).
+	// The IPS defense mode. Supported values:
 	RunMode *int `pulumi:"runMode"`
 }
 
 // The set of arguments for constructing a IpsConfig resource.
 type IpsConfigArgs struct {
-	// Basic rule switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Basic rule switch. Valid values:
 	BasicRules pulumi.IntPtrInput
-	// Threat intelligence. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Threat intelligence. Valid values:
 	CtiRules pulumi.IntPtrInput
 	// Language
 	Lang pulumi.StringPtrInput
-	// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+	// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
 	MaxSdl pulumi.IntPtrInput
-	// Virtual patch switch. Value:
-	// - 1: Open.
-	// - 0: Closed (Default).
+	// Virtual patch switch. Valid values:
 	PatchRules pulumi.IntPtrInput
-	// The IPS rule Group. Value:
-	// - 1: loose rule Group.
-	// - 2: Medium rule Group.
-	// - 3: Strict rule groups.
+	// The IPS rule group. Supported values:
 	RuleClass pulumi.IntPtrInput
-	// IPS defense mode. Value:
-	// - 1: Intercept mode.
-	// - 0: Observation mode (Default).
+	// The IPS defense mode. Supported values:
 	RunMode pulumi.IntPtrInput
 }
 
@@ -349,16 +288,12 @@ func (o IpsConfigOutput) ToIpsConfigOutputWithContext(ctx context.Context) IpsCo
 	return o
 }
 
-// Basic rule switch. Value:
-// - 1: Open.
-// - 0: Closed (Default).
+// Basic rule switch. Valid values:
 func (o IpsConfigOutput) BasicRules() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpsConfig) pulumi.IntPtrOutput { return v.BasicRules }).(pulumi.IntPtrOutput)
 }
 
-// Threat intelligence. Value:
-// - 1: Open.
-// - 0: Closed (Default).
+// Threat intelligence. Valid values:
 func (o IpsConfigOutput) CtiRules() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpsConfig) pulumi.IntPtrOutput { return v.CtiRules }).(pulumi.IntPtrOutput)
 }
@@ -368,29 +303,22 @@ func (o IpsConfigOutput) Lang() pulumi.StringPtrOutput {
 	return o.ApplyT(func(v *IpsConfig) pulumi.StringPtrOutput { return v.Lang }).(pulumi.StringPtrOutput)
 }
 
-// Sensitive data detection Daily detection traffic limit. Defaults to 0.
+// Sensitive data detection Daily detection traffic limit. Defaults to `0`.
 func (o IpsConfigOutput) MaxSdl() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpsConfig) pulumi.IntPtrOutput { return v.MaxSdl }).(pulumi.IntPtrOutput)
 }
 
-// Virtual patch switch. Value:
-// - 1: Open.
-// - 0: Closed (Default).
+// Virtual patch switch. Valid values:
 func (o IpsConfigOutput) PatchRules() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpsConfig) pulumi.IntPtrOutput { return v.PatchRules }).(pulumi.IntPtrOutput)
 }
 
-// The IPS rule Group. Value:
-// - 1: loose rule Group.
-// - 2: Medium rule Group.
-// - 3: Strict rule groups.
+// The IPS rule group. Supported values:
 func (o IpsConfigOutput) RuleClass() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpsConfig) pulumi.IntPtrOutput { return v.RuleClass }).(pulumi.IntPtrOutput)
 }
 
-// IPS defense mode. Value:
-// - 1: Intercept mode.
-// - 0: Observation mode (Default).
+// The IPS defense mode. Supported values:
 func (o IpsConfigOutput) RunMode() pulumi.IntPtrOutput {
 	return o.ApplyT(func(v *IpsConfig) pulumi.IntPtrOutput { return v.RunMode }).(pulumi.IntPtrOutput)
 }

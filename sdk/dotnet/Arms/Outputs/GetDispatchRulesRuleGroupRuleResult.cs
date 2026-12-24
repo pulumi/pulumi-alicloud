@@ -14,19 +14,19 @@ namespace Pulumi.AliCloud.Arms.Outputs
     public sealed class GetDispatchRulesRuleGroupRuleResult
     {
         /// <summary>
-        /// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+        /// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
         /// </summary>
         public readonly int GroupInterval;
         /// <summary>
-        /// The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
+        /// (Int) The duration for which the system waits after the first alert is sent. After the duration, all alerts are sent in a single notification to the handler.
         /// </summary>
         public readonly int GroupWaitTime;
         /// <summary>
-        /// The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
+        /// (List) The fields that are used to group events. Events with the same field content are assigned to a group. Alerts with the same specified grouping field are sent to the handler in separate notifications.
         /// </summary>
         public readonly ImmutableArray<string> GroupingFields;
         /// <summary>
-        /// The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to 600.
+        /// (Int) The silence period of repeated alerts. All alerts are repeatedly sent at specified intervals until the alerts are cleared. The minimum value is 61. Default to `600`.
         /// </summary>
         public readonly int RepeatInterval;
 

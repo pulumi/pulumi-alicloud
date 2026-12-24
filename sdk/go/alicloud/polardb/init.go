@@ -39,6 +39,8 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &Cluster{}
 	case "alicloud:polardb/clusterEndpoint:ClusterEndpoint":
 		r = &ClusterEndpoint{}
+	case "alicloud:polardb/crossCloud:CrossCloud":
+		r = &CrossCloud{}
 	case "alicloud:polardb/database:Database":
 		r = &Database{}
 	case "alicloud:polardb/dynamoItem:DynamoItem":
@@ -51,14 +53,38 @@ func (m *module) Construct(ctx *pulumi.Context, name, typ, urn string) (r pulumi
 		r = &EndpointAddress{}
 	case "alicloud:polardb/gateway:Gateway":
 		r = &Gateway{}
+	case "alicloud:polardb/gatewayBudgetPolicy:GatewayBudgetPolicy":
+		r = &GatewayBudgetPolicy{}
+	case "alicloud:polardb/gatewayConsumer:GatewayConsumer":
+		r = &GatewayConsumer{}
+	case "alicloud:polardb/gatewayConsumerGroup:GatewayConsumerGroup":
+		r = &GatewayConsumerGroup{}
+	case "alicloud:polardb/gatewayCostRule:GatewayCostRule":
+		r = &GatewayCostRule{}
+	case "alicloud:polardb/gatewayModelApi:GatewayModelApi":
+		r = &GatewayModelApi{}
+	case "alicloud:polardb/gatewayModelService:GatewayModelService":
+		r = &GatewayModelService{}
+	case "alicloud:polardb/gatewayRateLimitPolicy:GatewayRateLimitPolicy":
+		r = &GatewayRateLimitPolicy{}
 	case "alicloud:polardb/globalDatabaseNetwork:GlobalDatabaseNetwork":
 		r = &GlobalDatabaseNetwork{}
 	case "alicloud:polardb/globalSecurityIpGroup:GlobalSecurityIpGroup":
 		r = &GlobalSecurityIpGroup{}
+	case "alicloud:polardb/knowledgeBase:KnowledgeBase":
+		r = &KnowledgeBase{}
+	case "alicloud:polardb/networkChannel:NetworkChannel":
+		r = &NetworkChannel{}
 	case "alicloud:polardb/parameterGroup:ParameterGroup":
 		r = &ParameterGroup{}
+	case "alicloud:polardb/polarFs:PolarFs":
+		r = &PolarFs{}
+	case "alicloud:polardb/polarFsEndpoint:PolarFsEndpoint":
+		r = &PolarFsEndpoint{}
 	case "alicloud:polardb/primaryEndpoint:PrimaryEndpoint":
 		r = &PrimaryEndpoint{}
+	case "alicloud:polardb/search:Search":
+		r = &Search{}
 	case "alicloud:polardb/zonalAccount:ZonalAccount":
 		r = &ZonalAccount{}
 	case "alicloud:polardb/zonalDbCluster:ZonalDbCluster":
@@ -125,6 +151,11 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"polardb/crossCloud",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"polardb/database",
 		&module{version},
 	)
@@ -155,6 +186,41 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"polardb/gatewayBudgetPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/gatewayConsumer",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/gatewayConsumerGroup",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/gatewayCostRule",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/gatewayModelApi",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/gatewayModelService",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/gatewayRateLimitPolicy",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"polardb/globalDatabaseNetwork",
 		&module{version},
 	)
@@ -165,12 +231,37 @@ func init() {
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"polardb/knowledgeBase",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/networkChannel",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"polardb/parameterGroup",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(
 		"alicloud",
+		"polardb/polarFs",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/polarFsEndpoint",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
 		"polardb/primaryEndpoint",
+		&module{version},
+	)
+	pulumi.RegisterResourceModule(
+		"alicloud",
+		"polardb/search",
 		&module{version},
 	)
 	pulumi.RegisterResourceModule(

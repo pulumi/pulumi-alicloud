@@ -50,7 +50,7 @@ export interface GetInstancesResult {
      */
     readonly id: string;
     /**
-     * A list of Sddp Instances. Each element contains the following attributes:
+     * A list of Sddp Instances.
      */
     readonly instances: outputs.sddp.GetInstancesInstance[];
     readonly outputFile?: string;

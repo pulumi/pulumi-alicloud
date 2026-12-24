@@ -395,13 +395,13 @@ namespace Pulumi.AliCloud.Kms
     public partial class Secret : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// The ARN of the secret.
+        /// (String) The ARN of the secret.
         /// </summary>
         [Output("arn")]
         public Output<string> Arn { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.224.0) The time when the secret is created.
+        /// (String, Available since v1.224.0) The time when the secret is created.
         /// </summary>
         [Output("createTime")]
         public Output<string> CreateTime { get; private set; } = null!;
@@ -413,7 +413,9 @@ namespace Pulumi.AliCloud.Kms
         public Output<string?> Description { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        /// The ID of the KMS instance.
+        /// 
+        /// &gt; **NOTE:** In KMS 3.0, this parameter is required.
         /// </summary>
         [Output("dkmsInstanceId")]
         public Output<string?> DkmsInstanceId { get; private set; } = null!;
@@ -425,7 +427,9 @@ namespace Pulumi.AliCloud.Kms
         public Output<bool?> EnableAutomaticRotation { get; private set; } = null!;
 
         /// <summary>
-        /// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        /// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+        /// 
+        /// &gt; **NOTE:** In KMS 3.0, this parameter is required.
         /// </summary>
         [Output("encryptionKeyId")]
         public Output<string?> EncryptionKeyId { get; private set; } = null!;
@@ -443,7 +447,7 @@ namespace Pulumi.AliCloud.Kms
         public Output<bool?> ForceDeleteWithoutRecovery { get; private set; } = null!;
 
         /// <summary>
-        /// The time when the secret is scheduled to be deleted.
+        /// (String) The time when the secret is scheduled to be deleted.
         /// </summary>
         [Output("plannedDeleteTime")]
         public Output<string> PlannedDeleteTime { get; private set; } = null!;
@@ -455,7 +459,9 @@ namespace Pulumi.AliCloud.Kms
         public Output<string> Policy { get; private set; } = null!;
 
         /// <summary>
-        /// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `ForceDeleteWithoutRecovery` is set to `True`, `RecoveryWindowInDays` will be ignored.
+        /// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+        /// 
+        /// &gt; **NOTE:** If `ForceDeleteWithoutRecovery` is set to `True`, `RecoveryWindowInDays` will be ignored.
         /// </summary>
         [Output("recoveryWindowInDays")]
         public Output<int?> RecoveryWindowInDays { get; private set; } = null!;
@@ -467,7 +473,10 @@ namespace Pulumi.AliCloud.Kms
         public Output<string?> RotationInterval { get; private set; } = null!;
 
         /// <summary>
-        /// The data of the secret. **NOTE:** From version 1.204.1, `SecretData` updating diff will be ignored when `SecretType` is not `Generic`. The expected format of `SecretData` depends on `SecretType`:
+        /// The data of the secret.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `SecretData` updating diff will be ignored when `SecretType` is not `Generic`. The expected format of `SecretData` depends on `SecretType`:
+        /// 
         /// - `Generic`: any custom string.
         /// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"&lt;rds-account-name&gt;","AccountPassword":"&lt;rds-account-password&gt;"}]}`.
         /// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"&lt;access-key-id&gt;","AccessKeySecret":"&lt;access-key-secret&gt;"}]}`.
@@ -576,7 +585,9 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        /// The ID of the KMS instance.
+        /// 
+        /// &gt; **NOTE:** In KMS 3.0, this parameter is required.
         /// </summary>
         [Input("dkmsInstanceId")]
         public Input<string>? DkmsInstanceId { get; set; }
@@ -588,7 +599,9 @@ namespace Pulumi.AliCloud.Kms
         public Input<bool>? EnableAutomaticRotation { get; set; }
 
         /// <summary>
-        /// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        /// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+        /// 
+        /// &gt; **NOTE:** In KMS 3.0, this parameter is required.
         /// </summary>
         [Input("encryptionKeyId")]
         public Input<string>? EncryptionKeyId { get; set; }
@@ -612,7 +625,9 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `ForceDeleteWithoutRecovery` is set to `True`, `RecoveryWindowInDays` will be ignored.
+        /// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+        /// 
+        /// &gt; **NOTE:** If `ForceDeleteWithoutRecovery` is set to `True`, `RecoveryWindowInDays` will be ignored.
         /// </summary>
         [Input("recoveryWindowInDays")]
         public Input<int>? RecoveryWindowInDays { get; set; }
@@ -627,7 +642,10 @@ namespace Pulumi.AliCloud.Kms
         private Input<string>? _secretData;
 
         /// <summary>
-        /// The data of the secret. **NOTE:** From version 1.204.1, `SecretData` updating diff will be ignored when `SecretType` is not `Generic`. The expected format of `SecretData` depends on `SecretType`:
+        /// The data of the secret.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `SecretData` updating diff will be ignored when `SecretType` is not `Generic`. The expected format of `SecretData` depends on `SecretType`:
+        /// 
         /// - `Generic`: any custom string.
         /// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"&lt;rds-account-name&gt;","AccountPassword":"&lt;rds-account-password&gt;"}]}`.
         /// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"&lt;access-key-id&gt;","AccessKeySecret":"&lt;access-key-secret&gt;"}]}`.
@@ -707,13 +725,13 @@ namespace Pulumi.AliCloud.Kms
     public sealed class SecretState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// The ARN of the secret.
+        /// (String) The ARN of the secret.
         /// </summary>
         [Input("arn")]
         public Input<string>? Arn { get; set; }
 
         /// <summary>
-        /// (Available since v1.224.0) The time when the secret is created.
+        /// (String, Available since v1.224.0) The time when the secret is created.
         /// </summary>
         [Input("createTime")]
         public Input<string>? CreateTime { get; set; }
@@ -725,7 +743,9 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// The ID of the KMS instance. **NOTE:** In KMS 3.0, this parameter is required.
+        /// The ID of the KMS instance.
+        /// 
+        /// &gt; **NOTE:** In KMS 3.0, this parameter is required.
         /// </summary>
         [Input("dkmsInstanceId")]
         public Input<string>? DkmsInstanceId { get; set; }
@@ -737,7 +757,9 @@ namespace Pulumi.AliCloud.Kms
         public Input<bool>? EnableAutomaticRotation { get; set; }
 
         /// <summary>
-        /// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key. **NOTE:** In KMS 3.0, this parameter is required.
+        /// The ID of the KMS key used to encrypt the secret value. The key and the secret must belong to the same KMS instance, and the key must be a symmetric key.
+        /// 
+        /// &gt; **NOTE:** In KMS 3.0, this parameter is required.
         /// </summary>
         [Input("encryptionKeyId")]
         public Input<string>? EncryptionKeyId { get; set; }
@@ -755,7 +777,7 @@ namespace Pulumi.AliCloud.Kms
         public Input<bool>? ForceDeleteWithoutRecovery { get; set; }
 
         /// <summary>
-        /// The time when the secret is scheduled to be deleted.
+        /// (String) The time when the secret is scheduled to be deleted.
         /// </summary>
         [Input("plannedDeleteTime")]
         public Input<string>? PlannedDeleteTime { get; set; }
@@ -767,7 +789,9 @@ namespace Pulumi.AliCloud.Kms
         public Input<string>? Policy { get; set; }
 
         /// <summary>
-        /// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`. **NOTE:**  If `ForceDeleteWithoutRecovery` is set to `True`, `RecoveryWindowInDays` will be ignored.
+        /// Specifies the recovery period of the secret if you do not forcibly delete it. Unit: Days. Default value: `30`. Valid values: `7` to `30`.
+        /// 
+        /// &gt; **NOTE:** If `ForceDeleteWithoutRecovery` is set to `True`, `RecoveryWindowInDays` will be ignored.
         /// </summary>
         [Input("recoveryWindowInDays")]
         public Input<int>? RecoveryWindowInDays { get; set; }
@@ -782,7 +806,10 @@ namespace Pulumi.AliCloud.Kms
         private Input<string>? _secretData;
 
         /// <summary>
-        /// The data of the secret. **NOTE:** From version 1.204.1, `SecretData` updating diff will be ignored when `SecretType` is not `Generic`. The expected format of `SecretData` depends on `SecretType`:
+        /// The data of the secret.
+        /// 
+        /// &gt; **NOTE:** From version 1.204.1, `SecretData` updating diff will be ignored when `SecretType` is not `Generic`. The expected format of `SecretData` depends on `SecretType`:
+        /// 
         /// - `Generic`: any custom string.
         /// - `Rds`: a JSON string in the form `{"Accounts":[{"AccountName":"&lt;rds-account-name&gt;","AccountPassword":"&lt;rds-account-password&gt;"}]}`.
         /// - `RAMCredentials`: a JSON string in the form `{"AccessKeys":[{"AccessKeyId":"&lt;access-key-id&gt;","AccessKeySecret":"&lt;access-key-secret&gt;"}]}`.

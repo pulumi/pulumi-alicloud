@@ -84,7 +84,7 @@ namespace Pulumi.AliCloud.Gpdb
     ///         ExtensionName = "uuid-ossp",
     ///         DbInstanceId = defaultqsmpIy.Id,
     ///         DatabaseName = defaultPPmRVa.DatabaseName,
-    ///         IsLaexampleVersion = true,
+    ///         IsLatestVersion = true,
     ///     });
     /// 
     /// });
@@ -104,7 +104,7 @@ namespace Pulumi.AliCloud.Gpdb
     public partial class DbExtension : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// Plug-in current version.
+        /// (String) Plug-in current version.
         /// </summary>
         [Output("currentVersion")]
         public Output<string> CurrentVersion { get; private set; } = null!;
@@ -124,13 +124,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> DbInstanceId { get; private set; } = null!;
 
         /// <summary>
-        /// Plug-in description.
+        /// (String) Plug-in description.
         /// </summary>
         [Output("description")]
         public Output<string> Description { get; private set; } = null!;
 
         /// <summary>
-        /// Plug-in id.
+        /// (String) Plug-in id.
         /// </summary>
         [Output("extensionId")]
         public Output<string> ExtensionId { get; private set; } = null!;
@@ -142,7 +142,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<string> ExtensionName { get; private set; } = null!;
 
         /// <summary>
-        /// Whether the instance needs to be restarted for installation.
+        /// (Bool) Whether the instance needs to be restarted for installation.
         /// </summary>
         [Output("isInstallNeedRestart")]
         public Output<bool> IsInstallNeedRestart { get; private set; } = null!;
@@ -154,13 +154,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Output<bool> IsLatestVersion { get; private set; } = null!;
 
         /// <summary>
-        /// Plug-in latest version.
+        /// (String) Plug-in latest version.
         /// </summary>
         [Output("latestVersion")]
         public Output<string> LatestVersion { get; private set; } = null!;
 
         /// <summary>
-        /// The status of the extension.
+        /// (String) The status of the extension.
         /// </summary>
         [Output("status")]
         public Output<string> Status { get; private set; } = null!;
@@ -246,7 +246,7 @@ namespace Pulumi.AliCloud.Gpdb
     public sealed class DbExtensionState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// Plug-in current version.
+        /// (String) Plug-in current version.
         /// </summary>
         [Input("currentVersion")]
         public Input<string>? CurrentVersion { get; set; }
@@ -266,13 +266,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? DbInstanceId { get; set; }
 
         /// <summary>
-        /// Plug-in description.
+        /// (String) Plug-in description.
         /// </summary>
         [Input("description")]
         public Input<string>? Description { get; set; }
 
         /// <summary>
-        /// Plug-in id.
+        /// (String) Plug-in id.
         /// </summary>
         [Input("extensionId")]
         public Input<string>? ExtensionId { get; set; }
@@ -284,7 +284,7 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<string>? ExtensionName { get; set; }
 
         /// <summary>
-        /// Whether the instance needs to be restarted for installation.
+        /// (Bool) Whether the instance needs to be restarted for installation.
         /// </summary>
         [Input("isInstallNeedRestart")]
         public Input<bool>? IsInstallNeedRestart { get; set; }
@@ -296,13 +296,13 @@ namespace Pulumi.AliCloud.Gpdb
         public Input<bool>? IsLatestVersion { get; set; }
 
         /// <summary>
-        /// Plug-in latest version.
+        /// (String) Plug-in latest version.
         /// </summary>
         [Input("latestVersion")]
         public Input<string>? LatestVersion { get; set; }
 
         /// <summary>
-        /// The status of the extension.
+        /// (String) The status of the extension.
         /// </summary>
         [Input("status")]
         public Input<string>? Status { get; set; }

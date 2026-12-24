@@ -79,26 +79,26 @@ import javax.annotation.Nullable;
 public class LogMeta extends com.pulumi.resources.CustomResource {
     /**
      * The name of the exclusive Logstore where logs are stored. Value:
-     * - aegis-log-client: client event log
-     * - aegis-log-crack: Brute Force log
-     * - aegis-log-dns-query:DNS request log
-     * - aegis-log-login: login log
-     * - aegis-log-network: network connection log
-     * - aegis-log-process: process startup log
-     * - aegis-snapshot-host: account snapshot log
-     * - aegis-snapshot-port: port snapshot log
-     * - aegis-snapshot-process: process snapshot log
-     * - local-dns: local DNS log
-     * - sas-log-dns:DNS resolution log
-     * - sas-log-http:WEB access log
-     * - sas-log-session: Web session log
-     * - sas-security-log: alarm log
-     * - sas-vul-log: Vulnerability log
-     * - sas-cspm-log: Cloud platform configuration check log
-     * - sas-hc-log: baseline log
-     * - sas-rasp-log: Application Protection Log
-     * - sas-filedetect-log: file detection log
-     * - sas-net-block: Network Defense Log
+     * - `aegis-log-client`: client event log
+     * - `aegis-log-crack`: Brute Force log
+     * - `aegis-log-dns-query`:DNS request log
+     * - `aegis-log-login`: login log
+     * - `aegis-log-network`: network connection log
+     * - `aegis-log-process`: process startup log
+     * - `aegis-snapshot-host`: account snapshot log
+     * - `aegis-snapshot-port`: port snapshot log
+     * - `aegis-snapshot-process`: process snapshot log
+     * - `local-dns`: local DNS log
+     * - `sas-log-dns`:DNS resolution log
+     * - `sas-log-http`:WEB access log
+     * - `sas-log-session`: Web session log
+     * - `sas-security-log`: alarm log
+     * - `sas-vul-log`: Vulnerability log
+     * - `sas-cspm-log`: Cloud platform configuration check log
+     * - `sas-hc-log`: baseline log
+     * - `sas-rasp-log`: Application Protection Log
+     * - `sas-filedetect-log`: file detection log
+     * - `sas-net-block`: Network Defense Log
      * 
      */
     @Export(name="logMetaName", refs={String.class}, tree="[0]")
@@ -106,40 +106,40 @@ public class LogMeta extends com.pulumi.resources.CustomResource {
 
     /**
      * @return The name of the exclusive Logstore where logs are stored. Value:
-     * - aegis-log-client: client event log
-     * - aegis-log-crack: Brute Force log
-     * - aegis-log-dns-query:DNS request log
-     * - aegis-log-login: login log
-     * - aegis-log-network: network connection log
-     * - aegis-log-process: process startup log
-     * - aegis-snapshot-host: account snapshot log
-     * - aegis-snapshot-port: port snapshot log
-     * - aegis-snapshot-process: process snapshot log
-     * - local-dns: local DNS log
-     * - sas-log-dns:DNS resolution log
-     * - sas-log-http:WEB access log
-     * - sas-log-session: Web session log
-     * - sas-security-log: alarm log
-     * - sas-vul-log: Vulnerability log
-     * - sas-cspm-log: Cloud platform configuration check log
-     * - sas-hc-log: baseline log
-     * - sas-rasp-log: Application Protection Log
-     * - sas-filedetect-log: file detection log
-     * - sas-net-block: Network Defense Log
+     * - `aegis-log-client`: client event log
+     * - `aegis-log-crack`: Brute Force log
+     * - `aegis-log-dns-query`:DNS request log
+     * - `aegis-log-login`: login log
+     * - `aegis-log-network`: network connection log
+     * - `aegis-log-process`: process startup log
+     * - `aegis-snapshot-host`: account snapshot log
+     * - `aegis-snapshot-port`: port snapshot log
+     * - `aegis-snapshot-process`: process snapshot log
+     * - `local-dns`: local DNS log
+     * - `sas-log-dns`:DNS resolution log
+     * - `sas-log-http`:WEB access log
+     * - `sas-log-session`: Web session log
+     * - `sas-security-log`: alarm log
+     * - `sas-vul-log`: Vulnerability log
+     * - `sas-cspm-log`: Cloud platform configuration check log
+     * - `sas-hc-log`: baseline log
+     * - `sas-rasp-log`: Application Protection Log
+     * - `sas-filedetect-log`: file detection log
+     * - `sas-net-block`: Network Defense Log
      * 
      */
     public Output<String> logMetaName() {
         return this.logMetaName;
     }
     /**
-     * The status of the resource
+     * The status of the resource. Valid values: `disabled`, `enabled`.
      * 
      */
     @Export(name="status", refs={String.class}, tree="[0]")
     private Output<String> status;
 
     /**
-     * @return The status of the resource
+     * @return The status of the resource. Valid values: `disabled`, `enabled`.
      * 
      */
     public Output<String> status() {

@@ -11,7 +11,7 @@ import java.util.Objects;
 @CustomType
 public final class GetIndustrialPidProjectsProject {
     /**
-     * @return The ID of the Pid Project.
+     * @return (String) The ID of the Pid Project.
      * 
      */
     private String id;
@@ -21,12 +21,12 @@ public final class GetIndustrialPidProjectsProject {
      */
     private String pidOrganizationId;
     /**
-     * @return The description of Pid Project.
+     * @return (String) The description of Pid Project.
      * 
      */
     private String pidProjectDesc;
     /**
-     * @return The ID of Pid Project.
+     * @return (String) The ID of Pid Project.
      * 
      */
     private String pidProjectId;
@@ -38,7 +38,7 @@ public final class GetIndustrialPidProjectsProject {
 
     private GetIndustrialPidProjectsProject() {}
     /**
-     * @return The ID of the Pid Project.
+     * @return (String) The ID of the Pid Project.
      * 
      */
     public String id() {
@@ -52,14 +52,14 @@ public final class GetIndustrialPidProjectsProject {
         return this.pidOrganizationId;
     }
     /**
-     * @return The description of Pid Project.
+     * @return (String) The description of Pid Project.
      * 
      */
     public String pidProjectDesc() {
         return this.pidProjectDesc;
     }
     /**
-     * @return The ID of Pid Project.
+     * @return (String) The ID of Pid Project.
      * 
      */
     public String pidProjectId() {

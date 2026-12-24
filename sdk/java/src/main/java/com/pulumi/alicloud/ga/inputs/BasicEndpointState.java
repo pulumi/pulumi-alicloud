@@ -76,14 +76,14 @@ public final class BasicEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The ID of the Basic Endpoint.
+     * (String) The ID of the Basic Endpoint.
      * 
      */
     @Import(name="endpointId")
     private @Nullable Output<String> endpointId;
 
     /**
-     * @return The ID of the Basic Endpoint.
+     * @return (String) The ID of the Basic Endpoint.
      * 
      */
     public Optional<Output<String>> endpointId() {
@@ -151,14 +151,14 @@ public final class BasicEndpointState extends com.pulumi.resources.ResourceArgs 
     }
 
     /**
-     * The status of the Basic Endpoint.
+     * (String) The status of the Basic Endpoint.
      * 
      */
     @Import(name="status")
     private @Nullable Output<String> status;
 
     /**
-     * @return The status of the Basic Endpoint.
+     * @return (String) The status of the Basic Endpoint.
      * 
      */
     public Optional<Output<String>> status() {
@@ -283,7 +283,7 @@ public final class BasicEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param endpointId The ID of the Basic Endpoint.
+         * @param endpointId (String) The ID of the Basic Endpoint.
          * 
          * @return builder
          * 
@@ -294,7 +294,7 @@ public final class BasicEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param endpointId The ID of the Basic Endpoint.
+         * @param endpointId (String) The ID of the Basic Endpoint.
          * 
          * @return builder
          * 
@@ -388,7 +388,7 @@ public final class BasicEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the Basic Endpoint.
+         * @param status (String) The status of the Basic Endpoint.
          * 
          * @return builder
          * 
@@ -399,7 +399,7 @@ public final class BasicEndpointState extends com.pulumi.resources.ResourceArgs 
         }
 
         /**
-         * @param status The status of the Basic Endpoint.
+         * @param status (String) The status of the Basic Endpoint.
          * 
          * @return builder
          * 

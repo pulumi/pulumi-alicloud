@@ -62,7 +62,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public partial class AddressBook : global::Pulumi.CustomResource
     {
         /// <summary>
-        /// (Available since v1.286.0) The number of addresses in the Address Book.
+        /// (Int, Available since v1.286.0) The number of addresses in the Address Book.
         /// </summary>
         [Output("addressListCount")]
         public Output<int> AddressListCount { get; private set; } = null!;
@@ -111,7 +111,8 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The type of the Address Book. Valid values: `Ip`, `Ipv6`, `Domain`, `Port`, `Tag`, `Asset`, `assetIpv6`.
-        /// **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
+        /// 
+        /// &gt; **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
         /// </summary>
         [Output("groupType")]
         public Output<string> GroupType { get; private set; } = null!;
@@ -123,7 +124,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Output<string?> Lang { get; private set; } = null!;
 
         /// <summary>
-        /// (Available since v1.286.0) The number of times that the Address Book is referenced.
+        /// (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
         /// </summary>
         [Output("referenceCount")]
         public Output<int> ReferenceCount { get; private set; } = null!;
@@ -248,7 +249,8 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The type of the Address Book. Valid values: `Ip`, `Ipv6`, `Domain`, `Port`, `Tag`, `Asset`, `assetIpv6`.
-        /// **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
+        /// 
+        /// &gt; **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
         /// </summary>
         [Input("groupType", required: true)]
         public Input<string> GroupType { get; set; } = null!;
@@ -274,7 +276,7 @@ namespace Pulumi.AliCloud.CloudFirewall
     public sealed class AddressBookState : global::Pulumi.ResourceArgs
     {
         /// <summary>
-        /// (Available since v1.286.0) The number of addresses in the Address Book.
+        /// (Int, Available since v1.286.0) The number of addresses in the Address Book.
         /// </summary>
         [Input("addressListCount")]
         public Input<int>? AddressListCount { get; set; }
@@ -347,7 +349,8 @@ namespace Pulumi.AliCloud.CloudFirewall
 
         /// <summary>
         /// The type of the Address Book. Valid values: `Ip`, `Ipv6`, `Domain`, `Port`, `Tag`, `Asset`, `assetIpv6`.
-        /// **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
+        /// 
+        /// &gt; **NOTE:** From version 1.213.1, `GroupType` can be set to `Ipv6`, `Domain`, `Port`. From version 1.286.0, `GroupType` can be set to `Asset`, `assetIpv6`.
         /// </summary>
         [Input("groupType")]
         public Input<string>? GroupType { get; set; }
@@ -359,7 +362,7 @@ namespace Pulumi.AliCloud.CloudFirewall
         public Input<string>? Lang { get; set; }
 
         /// <summary>
-        /// (Available since v1.286.0) The number of times that the Address Book is referenced.
+        /// (Int, Available since v1.286.0) The number of times that the Address Book is referenced.
         /// </summary>
         [Input("referenceCount")]
         public Input<int>? ReferenceCount { get; set; }

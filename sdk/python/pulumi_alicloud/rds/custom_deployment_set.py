@@ -31,20 +31,20 @@ class CustomDeploymentSetArgs:
         :param pulumi.Input[_builtins.str] description: Deployment set description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.int] group_count: Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
                
-               Default value: 3
+               Default value: `3`
                
-               > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+               > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
                - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
                - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
                
-               Default value: CancelMembershipAndStart.
+               Default value: `CancelMembershipAndStart`.
         :param pulumi.Input[_builtins.str] strategy: Deployment strategy. Value range:
                - `Availability`: High Availability policy.
                - `AvailabilityGroup`: the high availability policy of the deployment set group.
                - `LowLatency`: Network low latency policy.
                
-               Default value: Availability.
+               Default value: `Availability`.
         """
         if custom_deployment_set_name is not None:
             pulumi.set(__self__, "custom_deployment_set_name", custom_deployment_set_name)
@@ -87,9 +87,9 @@ class CustomDeploymentSetArgs:
         """
         Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 
-        Default value: 3
+        Default value: `3`
 
-        > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+        > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         """
         return pulumi.get(self, "group_count")
 
@@ -105,7 +105,7 @@ class CustomDeploymentSetArgs:
         - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
         - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 
-        Default value: CancelMembershipAndStart.
+        Default value: `CancelMembershipAndStart`.
         """
         return pulumi.get(self, "on_unable_to_redeploy_failed_instance")
 
@@ -122,7 +122,7 @@ class CustomDeploymentSetArgs:
         - `AvailabilityGroup`: the high availability policy of the deployment set group.
         - `LowLatency`: Network low latency policy.
 
-        Default value: Availability.
+        Default value: `Availability`.
         """
         return pulumi.get(self, "strategy")
 
@@ -147,21 +147,21 @@ class _CustomDeploymentSetState:
         :param pulumi.Input[_builtins.str] description: Deployment set description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.int] group_count: Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
                
-               Default value: 3
+               Default value: `3`
                
-               > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+               > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
                - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
                - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
                
-               Default value: CancelMembershipAndStart.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+               Default value: `CancelMembershipAndStart`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] strategy: Deployment strategy. Value range:
                - `Availability`: High Availability policy.
                - `AvailabilityGroup`: the high availability policy of the deployment set group.
                - `LowLatency`: Network low latency policy.
                
-               Default value: Availability.
+               Default value: `Availability`.
         """
         if custom_deployment_set_name is not None:
             pulumi.set(__self__, "custom_deployment_set_name", custom_deployment_set_name)
@@ -206,9 +206,9 @@ class _CustomDeploymentSetState:
         """
         Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 
-        Default value: 3
+        Default value: `3`
 
-        > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+        > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         """
         return pulumi.get(self, "group_count")
 
@@ -224,7 +224,7 @@ class _CustomDeploymentSetState:
         - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
         - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 
-        Default value: CancelMembershipAndStart.
+        Default value: `CancelMembershipAndStart`.
         """
         return pulumi.get(self, "on_unable_to_redeploy_failed_instance")
 
@@ -236,7 +236,7 @@ class _CustomDeploymentSetState:
     @pulumi.getter
     def status(self) -> pulumi.Input[Optional[_builtins.str]]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -253,7 +253,7 @@ class _CustomDeploymentSetState:
         - `AvailabilityGroup`: the high availability policy of the deployment set group.
         - `LowLatency`: Network low latency policy.
 
-        Default value: Availability.
+        Default value: `Availability`.
         """
         return pulumi.get(self, "strategy")
 
@@ -320,20 +320,20 @@ class CustomDeploymentSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Deployment set description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.int] group_count: Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
                
-               Default value: 3
+               Default value: `3`
                
-               > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+               > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
                - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
                - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
                
-               Default value: CancelMembershipAndStart.
+               Default value: `CancelMembershipAndStart`.
         :param pulumi.Input[_builtins.str] strategy: Deployment strategy. Value range:
                - `Availability`: High Availability policy.
                - `AvailabilityGroup`: the high availability policy of the deployment set group.
                - `LowLatency`: Network low latency policy.
                
-               Default value: Availability.
+               Default value: `Availability`.
         """
         ...
     @overload
@@ -443,21 +443,21 @@ class CustomDeploymentSet(pulumi.CustomResource):
         :param pulumi.Input[_builtins.str] description: Deployment set description information. It must be 2 to 256 characters in length and cannot start with http:// or https.
         :param pulumi.Input[_builtins.int] group_count: Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
                
-               Default value: 3
+               Default value: `3`
                
-               > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+               > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         :param pulumi.Input[_builtins.str] on_unable_to_redeploy_failed_instance: After the instance in the deployment set is down and migrated, there is no emergency solution for the scattered instance inventory. Value range:
                - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
                - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
                
-               Default value: CancelMembershipAndStart.
-        :param pulumi.Input[_builtins.str] status: The status of the resource
+               Default value: `CancelMembershipAndStart`.
+        :param pulumi.Input[_builtins.str] status: (String) The status of the resource
         :param pulumi.Input[_builtins.str] strategy: Deployment strategy. Value range:
                - `Availability`: High Availability policy.
                - `AvailabilityGroup`: the high availability policy of the deployment set group.
                - `LowLatency`: Network low latency policy.
                
-               Default value: Availability.
+               Default value: `Availability`.
         """
         opts = pulumi.ResourceOptions.merge(opts, pulumi.ResourceOptions(id=id))
 
@@ -511,9 +511,9 @@ class CustomDeploymentSet(pulumi.CustomResource):
         """
         Set the number of groups for the deployment set group high availability policy. Value range: 1~7.
 
-        Default value: 3
+        Default value: `3`
 
-        > **NOTE:**  This parameter takes effect only when 'Strategy = AvailabilityGroup.
+        > **NOTE:**  This parameter takes effect only when `Strategy = AvailabilityGroup`.
         """
         return pulumi.get(self, "group_count")
 
@@ -525,7 +525,7 @@ class CustomDeploymentSet(pulumi.CustomResource):
         - `CancelMembershipAndStart`: removes the instance from the deployment set and starts the instance immediately after the instance is down and migrated.
         - `KeepStopped`: The deployment set of the instance is maintained. The instance remains in the stopped state.
 
-        Default value: CancelMembershipAndStart.
+        Default value: `CancelMembershipAndStart`.
         """
         return pulumi.get(self, "on_unable_to_redeploy_failed_instance")
 
@@ -533,7 +533,7 @@ class CustomDeploymentSet(pulumi.CustomResource):
     @pulumi.getter
     def status(self) -> pulumi.Output[_builtins.str]:
         """
-        The status of the resource
+        (String) The status of the resource
         """
         return pulumi.get(self, "status")
 
@@ -546,7 +546,7 @@ class CustomDeploymentSet(pulumi.CustomResource):
         - `AvailabilityGroup`: the high availability policy of the deployment set group.
         - `LowLatency`: Network low latency policy.
 
-        Default value: Availability.
+        Default value: `Availability`.
         """
         return pulumi.get(self, "strategy")
 
